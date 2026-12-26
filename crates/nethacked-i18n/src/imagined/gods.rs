@@ -72,8 +72,8 @@ mod tests {
 
     #[test]
     fn every_god_halu_gname_draws_has_a_ukrainian_name() {
-        for role in ROLES.iter() {
-            // static-ok: a test over every role
+        let roles = ROLES.iter(); // static-ok: a test over every role
+        for role in roles {
             let gods = get_pantheon_for_role(role.id);
             for god in [gods.lawful.name, gods.neutral.name, gods.chaotic.name] {
                 assert_ne!(drawn_god_uk(&god, Case::Genitive), god, "{god}");
