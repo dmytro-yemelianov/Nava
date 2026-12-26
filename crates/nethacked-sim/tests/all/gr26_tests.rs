@@ -143,6 +143,22 @@ fn an_ascension_to_another_god_doubles_nothing() {
     assert_eq!(score(false), 2 * score(true));
 }
 
+/// F227. The number of a neutral hero's helm says which way it turns her.
+// C: do_wear.c Helmet_on
+#[test]
+fn a_neutral_hero_turns_by_the_number_of_her_helm() {
+    for (o_id, turned) in [(41, Alignment::Chaotic), (42, Alignment::Lawful)] {
+        let mut w = quiet(1);
+        let pid = w.player_id;
+        w.arena.actors[pid].alignment = Alignment::Neutral;
+        w.gods.ualignbase = [Alignment::Neutral; 2];
+        let helm = give(&mut w, pid, K::HELM_OF_OPPOSITE_ALIGNMENT);
+        w.arena.items[helm].obj.o_id = o_id;
+        act(&mut w, ActionAst::Wear(0));
+        assert_eq!(w.arena.actors[pid].alignment, turned, "o_id {o_id}");
+    }
+}
+
 /// GR26-7. Each square comes into her view as it changes, though she is blind.
 // C: mklev.c mkinvpos
 #[test]
