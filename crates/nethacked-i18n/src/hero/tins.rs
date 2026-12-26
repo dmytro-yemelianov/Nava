@@ -234,8 +234,8 @@ impl Messages {
                     let how = if already { "even more" } else { "very" };
                     format!("Eating {way} food made your {fingers} {how} slippery.")
                 }
-                (Locale::Uk, true) => "Від жирної їжі ваші руки стають ще слизькішими.".into(),
-                (Locale::Uk, false) => "Від жирної їжі ваші руки стають дуже слизькими.".into(),
+                (Locale::Uk, true) => "Від жирної їжі ваші пальці стають ще слизькішими.".into(),
+                (Locale::Uk, false) => "Від жирної їжі ваші пальці стають дуже слизькими.".into(),
             }
         };
         crate::imagined::body_line(line, locale, "fingers", fingers)

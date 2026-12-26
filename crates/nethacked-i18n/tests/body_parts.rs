@@ -96,3 +96,23 @@ fn a_face_of_another_form_is_the_object_of_the_verb() {
         }
     }
 }
+
+#[test]
+fn wounded_legs_and_greasy_fingers_are_hers() {
+    use nethacked_i18n::{LegWork, WoundedLeg};
+    let hurt = |which, leg| Messages::legs_in_no_shape(which, leg, LegWork::Kicking, UK);
+    let left = hurt(WoundedLeg::Left, "rear leg");
+    assert!(left.starts_with("Ваша ліва задня нога болить, "), "{left}");
+    let both = hurt(WoundedLeg::Both, "lower pseudopod");
+    assert!(!both.contains("ноги"), "{both}");
+    let greasy = Messages::greasy_meal("deep fried", "foreclaws", false, UK);
+    assert!(
+        !greasy.contains("пальці") && !greasy.contains("руки"),
+        "{greasy}"
+    );
+    let slips = Messages::slips_from_your("Маркер", false, "claws", UK);
+    assert!(slips.contains("пазурів"), "{slips}");
+    for line in [left, both, greasy, slips] {
+        println!("{line}");
+    }
+}

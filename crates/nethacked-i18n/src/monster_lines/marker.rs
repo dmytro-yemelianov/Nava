@@ -111,7 +111,14 @@ impl Messages {
             tr(
                 locale,
                 format!("{who} {} from your {fingers}.", otense(plural, "slip")),
-                format!("{who}: вислизає у вас із рук."),
+                {
+                    let slips = if plural {
+                        "вислизають"
+                    } else {
+                        "вислизає"
+                    };
+                    format!("{who}: {slips} у вас із пальців.")
+                },
             )
         };
         crate::imagined::body_line(line, locale, "fingers", fingers)
