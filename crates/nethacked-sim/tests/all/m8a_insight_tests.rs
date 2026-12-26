@@ -97,16 +97,22 @@ fn the_end_tells_what_she_died_of() {
 fn she_sees_what_she_is_trapped_in() {
     let mut w = hero();
     let at = w.arena.actors[w.player_id].coord;
-    assert_eq!(w.self_lookat(), "valkyrie called wizard");
+    assert_eq!(w.self_lookat(), "human valkyrie called wizard");
     w.level.traps.insert(at, TrapRecord::new(TrapType::Pit, at));
     w.plight.utrap = 3;
     w.plight.utraptype = UTrapType::Pit;
-    assert_eq!(w.self_lookat(), "valkyrie called wizard, trapped in a pit");
+    assert_eq!(
+        w.self_lookat(),
+        "human valkyrie called wizard, trapped in a pit"
+    );
     w.set_locale(Locale::Uk);
-    assert_eq!(w.self_lookat(), "валькірія на ім'я wizard, у пастці: яма");
+    assert_eq!(
+        w.self_lookat(),
+        "валькірія (людина) на ім'я wizard, у пастці: яма"
+    );
     w.set_locale(Locale::En);
     w.plight.utraptype = UTrapType::Lava;
-    let lava = "valkyrie called wizard, sinking into lava";
+    let lava = "human valkyrie called wizard, sinking into lava";
     assert_eq!(w.self_lookat(), lava);
     w.make_hallucinated(100, false, &mut Vec::new());
     let looks: Vec<String> = (0..20).map(|_| w.self_lookat()).collect();

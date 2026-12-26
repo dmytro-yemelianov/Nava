@@ -249,19 +249,43 @@ fn a_chameleon_explodes_in_the_shape_it_had() {
     assert_eq!(*killer, Killer::an(want));
 }
 
-// C: explode.c explode: an unseen blast is "the explosion" in what she reads;
-// what killed her is known all the same (`generic`)
-#[test]
-fn a_blind_hero_dies_of_an_explosion() {
+/// The killer of a hero with one hit point left who cannot see the blast.
+fn killed_unseeing(hallucinates: bool, blast: impl Fn(&mut SimulationWorld)) -> Killer {
     let mut w = lit_room();
     grant(&mut w, Prop::Blinded);
+    if hallucinates {
+        w.hero.afflictions.transient.hallucinating = 1000;
+    }
     w.vision_recalc();
     let pid = w.player_id;
     (w.arena.actors[pid].hp, w.hero.base_hp) = (1, 1);
-    let spore = spawn(&mut w, M::GAS_SPORE, at(HERO.0 + 1, HERO.1));
+    blast(&mut w);
+    let game = w.ending.game.as_ref().expect("she died");
+    game.killer.clone()
+}
+
+fn kill_spore(w: &mut SimulationWorld) {
+    let spore = spawn(w, M::GAS_SPORE, at(HERO.0 + 1, HERO.1));
     w.xkilled(spore, XKILL_GIVEMSG, &mut Vec::new());
-    let killer = &w.ending.game.as_ref().expect("she died").killer;
-    assert_eq!(*killer, Killer::an("gas spore's explosion"));
+}
+
+// C: explode.c explode: an unseen blast is "an explosion"
+#[test]
+fn a_blind_hero_dies_of_an_explosion() {
+    assert_eq!(killed_unseeing(false, kill_spore), Killer::an("explosion"));
+    let sphere = |w: &mut SimulationWorld| morphed_sphere(w, &mut Vec::new());
+    assert_eq!(killed_unseeing(false, sphere), Killer::an("explosion"));
+}
+
+// C: explode.c explode: the imagined name takes the place of "explosion", and
+// what killed her is told as it was
+#[test]
+fn a_blind_hero_who_hallucinates_dies_of_what_exploded() {
+    let spore = Killer::an("gas spore's explosion");
+    assert_eq!(killed_unseeing(true, kill_spore), spore);
+    let sphere = |w: &mut SimulationWorld| morphed_sphere(w, &mut Vec::new());
+    let morphed = Killer::an("explosion of a chameleon morphed into a flaming sphere");
+    assert_eq!(killed_unseeing(true, sphere), morphed);
 }
 
 /// What the hero hears as she wields the shop's sword.

@@ -216,6 +216,7 @@ impl SimulationWorld {
         // "a saddled mumak" or "a saddled pony called Dobbin"
         let suppress = SUPPRESS_IT | SUPPRESS_INVISIBLE | SUPPRESS_HALLUCINATION;
         let en = nethacked_i18n::Locale::En;
+        let view = self.exact_view(mtmp, suppress);
         let what = x_monnam(&view, Article::A, None, suppress, true, en);
         let dmg = maybe_half_phys(self.rn1(5, 10), self.half_physical_damage());
         let killer = Killer::bare(format!("slipped while mounting {what}"));

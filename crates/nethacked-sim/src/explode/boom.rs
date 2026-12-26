@@ -161,7 +161,6 @@ impl SimulationWorld {
         };
         let monster = olet == MON_EXPLODE && !you_exploding;
         let unmorphed = monster.then(|| shape_explosion(killer)).flatten();
-        let spore = killer.contains("'s explosion") || killer.contains("s' explosion");
         let (mask, uhurt) = ([[0; 3]; 3], 0);
         Some(Boom {
             at,
@@ -179,7 +178,7 @@ impl SimulationWorld {
             str: str.unwrap_or_default(),
             unmorphed,
             killer: monster.then(|| killer.to_string()),
-            do_hallu: monster && spore && self.hallucination(),
+            do_hallu: monster && names_a_monster(killer) && self.hallucination(),
             mask,
             expltype,
             uhurt,
@@ -336,7 +335,7 @@ impl SimulationWorld {
         events: &mut Vec<GameEvent>,
     ) {
         if b.do_hallu {
-            (b.str, b.unmorphed) = (self.imagined_explosion(Some(20)), None);
+            b.str = self.imagined_explosion(Some(20));
         }
         if self.engulfing_u(mtmp) {
             self.engulfer_explosion_msg(b.adtyp, b.olet, events);
@@ -468,4 +467,18 @@ impl SimulationWorld {
             EXPL_NONE
         }
     }
+}
+
+/// Whether `killer` tells of a monster that exploded, and not of a kind of
+/// blast.
+// C: part of `explode` (explode.c), do_hallu
+fn names_a_monster(killer: &str) -> bool {
+    // typed: C looks for the four texts (explode.c explode)
+    let named = [
+        "'s explosion",
+        "s' explosion",
+        "explosion of an ",
+        "explosion of a ",
+    ];
+    named.iter().any(|s| killer.contains(s))
 }

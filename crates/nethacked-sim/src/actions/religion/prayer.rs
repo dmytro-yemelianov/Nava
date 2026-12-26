@@ -109,7 +109,7 @@ impl SimulationWorld {
     // not modelled: "Force the gods to be pleased?" of wizard mode (M8b)
     // C: pray.c dopray
     pub(crate) fn dopray(&mut self, events: &mut Vec<GameEvent>) {
-        self.rejected_atheism("with a prayer");
+        self.rejected_atheism(|_| "with a prayer".into());
         // set up p_type and p_alignment
         if !self.can_pray(true, events) {
             return;

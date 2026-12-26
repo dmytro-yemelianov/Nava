@@ -32,8 +32,13 @@ impl SimulationWorld {
     pub(super) fn imagine_the_map(&mut self, seen: &HashSet<Coord>, spotted: &HashSet<ActorId>) {
         self.level.shown.clear();
         if !self.hallucination() {
+            // not modelled: what she imagined stays on a square out of sight (M8c)
+            self.level.imagined_objects.clear();
             return;
         }
+        self.level
+            .imagined_objects
+            .retain(|at, _| !seen.contains(at));
         if self.plight.uswallow {
             return self.imagine_the_engulfer();
         }
@@ -52,8 +57,14 @@ impl SimulationWorld {
         monsters.retain(|&mon| mon != self.player_id);
         monsters.sort_unstable();
         for mon in monsters {
-            let looks = self.imagined_monster(mon);
-            self.level.show(self.arena.actors[mon].coord, looks);
+            let at = self.arena.actors[mon].coord;
+            let plays = self.arena.actors[mon].mon.m_ap_type == MApType::Object;
+            let plays = plays && seen.contains(&at) && self.disguise_in_sight(mon).is_some();
+            let looks = match plays {
+                true => Some(self.imagined_mimic(mon, at)),
+                false => self.imagined_monster(mon),
+            };
+            self.level.show(at, looks);
             for at in self.tail_in_sight(mon, seen) {
                 let looks = self.imagined_species_of(mon);
                 self.level.show(at, Some(looks));
@@ -93,17 +104,35 @@ impl SimulationWorld {
         }
     }
 
-    /// The look of `mon`, or of the object it plays; `None` for furniture,
+    /// The look of `mon` that plays no object in sight; `None` for furniture,
     /// which looks the same to her.
     // C: display.c display_monster
     fn imagined_monster(&self, mon: ActorId) -> Option<Shown> {
+        match self.disguise_shown(mon) {
+            Some((MApType::Furniture, _)) => None,
+            _ => Some(self.imagined_species_of(mon)),
+        }
+    }
+
+    /// The look of the mimic `mon` that plays an object in sight, at `at`: the
+    /// object, which she remembers; of a statue a monster, and of a mimic
+    /// that she senses any species, with an object to remember all the same.
+    // C: display.c display_monster, map_object
+    fn imagined_mimic(&mut self, mon: ActorId, at: Coord) -> Shown {
         let statue = u32::from(K::STATUE.obj_index().c_otyp());
-        Some(match self.disguise_shown(mon) {
-            Some((MApType::Furniture, _)) => return None,
-            Some((MApType::Object, otyp)) if otyp == statue => self.imagined_statue(),
-            Some((MApType::Object, _)) => self.any_object(),
-            _ => self.imagined_species_of(mon),
-        })
+        let mut looks = match self.arena.actors[mon].mon.mappearance == statue {
+            true => self.imagined_statue(),
+            false => self.any_object(),
+        };
+        let remembered = match looks {
+            Shown::Object { .. } => looks,
+            _ => self.any_object(),
+        };
+        self.level.imagined_objects.insert(at, remembered);
+        if self.disguise_shown(mon).is_none() {
+            looks = self.imagined_species_of(mon); // sensed
+        }
+        looks
     }
 
     /// Any species, of the gender of `mon`.

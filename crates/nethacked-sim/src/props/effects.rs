@@ -235,8 +235,7 @@ impl SimulationWorld {
     pub fn canspotself(&self) -> bool {
         let canseeself =
             self.blind() || self.plight.uswallow || (!self.invisible() && !self.plight.uundetected);
-        let senseself = self.unblind_telepat() || self.h_or_e(Prop::DetectMonsters);
-        canseeself || senseself
+        canseeself || self.senseself()
     }
 
     /// C `display_warning` over the level: each monster of

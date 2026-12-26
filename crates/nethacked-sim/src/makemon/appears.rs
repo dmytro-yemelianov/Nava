@@ -125,7 +125,11 @@ impl SimulationWorld {
         if self.oclass(obj) == Some(ItemClass::Coin) {
             self.arena.items[obj].quantity = 2; // to force pluralization
         }
-        if let Some(species) = body.filter(|_| kind != K::SLIME_MOLD) {
+        if kind == K::SLIME_MOLD {
+            // the fruit that was the hero's when it took the shape
+            let today = self.progress.history.fruits.current;
+            self.arena.items[obj].enchantment = body.map_or(today, |fid| fid as i8);
+        } else if let Some(species) = body {
             let species = self.species_index(MonsterSpeciesId(species as u16));
             self.put_corpsenm(obj, species);
         }

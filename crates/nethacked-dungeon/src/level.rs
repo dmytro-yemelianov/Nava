@@ -128,6 +128,10 @@ pub struct DungeonLevel {
     /// The squares the display drew otherwise than what lies there.
     #[serde(default, with = "coord_map", skip_serializing_if = "HashMap::is_empty")]
     pub shown: HashMap<Coord, Shown>,
+    /// The random object that a hallucinating hero remembers where she saw a
+    /// mimic play one (C `levl[x][y].glyph`), also under the monster `shown`.
+    #[serde(default, with = "coord_map", skip_serializing_if = "HashMap::is_empty")]
+    pub imagined_objects: HashMap<Coord, Shown>,
     /// What the hero last saw of each square of `memory`: written and forgotten with its glyph.
     #[serde(default, with = "coord_map", skip_serializing_if = "HashMap::is_empty")]
     pub last_seen: HashMap<Coord, LastSeen>,
@@ -231,6 +235,7 @@ impl DungeonLevel {
             memory: HashMap::new(),
             posed: HashMap::new(),
             shown: HashMap::new(),
+            imagined_objects: HashMap::new(),
             last_seen: HashMap::new(),
             updest: None,
             dndest: None,

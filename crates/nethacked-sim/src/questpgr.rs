@@ -8,7 +8,7 @@ mod onquest;
 mod tests;
 
 use nethacked_lua::Value;
-use nethacked_types::Coord;
+use nethacked_types::{Coord, BUFSZ};
 
 use crate::events::GameEvent;
 use crate::splev::lua::args::{get_table_option, get_table_str_opt};
@@ -17,6 +17,12 @@ use crate::world::{say, SimulationWorld};
 
 /// C `QTEXT_FILE`.
 const QTEXT_FILE: &str = "quest.lua";
+
+/// A text of `quest.lua` and whether C shows it in a window.
+struct QuestText {
+    text: String,
+    window: bool,
+}
 
 impl SimulationWorld {
     /// C `com_pager(msgid)`: a text for every role.
@@ -42,7 +48,7 @@ impl SimulationWorld {
         let Some(mesg) = self.pager_text(&filecode, "killed_nemesis", None) else {
             return false;
         };
-        let mesg = mesg.replace('\n', " ").to_lowercase();
+        let mesg = mesg.text.replace('\n', " ").to_lowercase();
         let bad = ["noxious", "poisonous", "toxic"];
         let after = bad.iter().find_map(|word| mesg.find(word));
         after.is_some_and(|i| mesg[i..].contains(" gas") || mesg[i..].contains(" fumes"))
@@ -62,8 +68,7 @@ impl SimulationWorld {
     /// C `com_pager_core(section, msgid, showerror, rawtext)`: a new state for every text, whose
     /// `nhlib.lua` draws, then the text `msgid` of `section` in `quest.lua`, or in the text
     /// `source` of a test. False when there is none.
-    // not modelled: the window of a text of several lines or with an `output`, and its synopsis
-    // for ^P (interface); the texts in Ukrainian (M8)
+    // not modelled: a text's synopsis, a line of ^P's list alone (M8b); the texts in Ukrainian (M8)
     // C: questpgr.c com_pager_core
     fn com_pager_core(
         &mut self,
@@ -73,15 +78,22 @@ impl SimulationWorld {
         events: &mut Vec<GameEvent>,
     ) -> bool {
         let text = self.pager_text(section, msgid, source);
-        if let Some(text) = &text {
-            self.deliver_by_pline(text, events);
+        match &text {
+            Some(told) if told.window => self.deliver_by_window(&told.text, events),
+            Some(told) => self.deliver_by_pline(&told.text, events),
+            None => {}
         }
         text.is_some()
     }
 
     /// The text of `com_pager_core`, not told (C `rawtext`).
     // C: questpgr.c com_pager_core
-    fn pager_text(&mut self, section: &str, msgid: &str, source: Option<&str>) -> Option<String> {
+    fn pager_text(
+        &mut self,
+        section: &str,
+        msgid: &str,
+        source: Option<&str>,
+    ) -> Option<QuestText> {
         let mut lua = self.nhl_init().ok()?;
         let read = match source {
             Some(text) => {
@@ -106,7 +118,7 @@ impl SimulationWorld {
         lua: &mut State,
         section: &str,
         msgid: &str,
-    ) -> Result<Option<String>, LoadError> {
+    ) -> Result<Option<QuestText>, LoadError> {
         let questtext = lua.global("questtext");
         let texts = lua.get(&questtext, &Value::str(section));
         let mut found = lua.get(&texts, &Value::str(msgid));
@@ -122,9 +134,19 @@ impl SimulationWorld {
         let entry = [found];
         let text = get_table_str_opt(lua, self, &entry, "text", None)?;
         let howtoput = ["pline", "window", "text", "menu", "default"];
-        get_table_option(lua, &entry, "output", Some("default"), &howtoput)?;
-        if text.is_some() {
-            return Ok(text);
+        let output = get_table_option(lua, &entry, "output", Some("default"), &howtoput)?;
+        // a text of several lines or a very long one goes to a window by default
+        let told = |text: String| {
+            let long = text.contains('\n') || text.len() >= BUFSZ - 1;
+            let window = match howtoput[output] {
+                "pline" => false,
+                "default" => long,
+                _ => true,
+            };
+            Some(QuestText { text, window })
+        };
+        if let Some(text) = text {
+            return Ok(told(text));
         }
         let nelems = lua.len(&entry[0]);
         if nelems < 2 {
@@ -132,9 +154,8 @@ impl SimulationWorld {
         }
         let n = i64::from(self.rn2(nelems as u32)) + 1;
         let line = lua.get(&entry[0], &Value::Int(n));
-        Ok(Some(
-            String::from_utf8_lossy(&lua.check_str(Some(&line), -1)?).into_owned(),
-        ))
+        let line = lua.check_str(Some(&line), -1)?;
+        Ok(told(String::from_utf8_lossy(&line).into_owned()))
     }
 
     /// C `deliver_by_pline(str)`: each line of `text`, converted.
@@ -149,6 +170,18 @@ impl SimulationWorld {
             }
             rest = next;
         }
+    }
+
+    /// C `deliver_by_window(msg, how)`: the converted lines on a page, the
+    /// empty ones too.
+    // C: questpgr.c deliver_by_window
+    fn deliver_by_window(&self, msg: &str, events: &mut Vec<GameEvent>) {
+        let msg = msg.strip_suffix('\n').unwrap_or(msg);
+        let lines = msg.split('\n').map(|line| self.convert_line(line));
+        events.push(GameEvent::Page {
+            title: String::new(),
+            lines: lines.collect(),
+        });
     }
 
     /// C `deliver_splev_message()`: what the level's file had to say, once.

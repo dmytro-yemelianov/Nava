@@ -13,9 +13,9 @@ Missing calls: observable (the callee or what it calls draws, prints or asks, so
 | done | 3222 | 2740 | 482 | 13,429 | 168 | 756 |
 | M6b | 338 | 320 | 18 | 541 | 1 | 59 |
 | M6c | 72 | 69 | 3 | 79 | 0 | 28 |
-| M8 | 262 | 112 | 150 | 5,948 | 19 | 52 |
+| M8 | 262 | 113 | 149 | 5,930 | 18 | 52 |
 | ui | 1186 | 209 | 977 | 27,957 | 17 | 91 |
-| **all** | 5080 | 3450 | 1630 | 47,954 | 205 | 986 |
+| **all** | 5080 | 3451 | 1629 | 47,936 | 204 | 986 |
 
 ## The plan's tree (M8a)
 
@@ -115,6 +115,14 @@ Missing calls: observable (the callee or what it calls draws, prints or asks, so
 ### X3
 
 2 ports, 2 ported, 0 missing calls, 0 unported functions reached.
+
+### Y1
+
+0 ports, 0 ported, 0 missing calls, 0 unported functions reached.
+
+### Y2
+
+0 ports, 0 ported, 0 missing calls, 0 unported functions reached.
 
 ### Z1
 
@@ -583,7 +591,6 @@ Silent calls are in italics.
 | pager.c `lookat` | *`altarmask_at`*, *`on_level`*, `look_at_object`, `trap_description` |
 | pager.c `mhidden_description` | *`Mgender`*, *`dealloc_obj`*, *`visible_region_at`* |
 | pager.c `object_from_map` | *`costly_spot`*, *`obj_stop_timers`*, *`sobj_at`* |
-| pager.c `self_lookat` | `y_monnam` |
 | pager.c `waterbody_name` | *`isok`*, *`on_level`* |
 | pickup.c `able_to_loot` | *`t_at`* |
 | pickup.c `boh_loss` | `obj_extract_self` |

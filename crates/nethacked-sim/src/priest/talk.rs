@@ -36,8 +36,11 @@ impl SimulationWorld {
         let rec = &self.arena.actors[priest];
         let coaligned = self.p_coaligned(rec);
         let strayed = self.alignment_record < 0;
-        let who = self.in_english(|w| mon_nam(&w.monster_view(priest), w.locale));
-        self.rejected_atheism(&format!("by consulting with {who}")); // KMH, conduct
+        // KMH, conduct; the name is made, and imagined, for the first time only
+        self.rejected_atheism(|w| {
+            let who = mon_nam(&w.monster_view(priest), w.locale);
+            format!("by consulting with {who}")
+        });
         let rec = &self.arena.actors[priest];
         if rec.is_fleeing || (!rec.mon.ispriest && coaligned && strayed) {
             let who = self.priest_monnam(rec, true);
