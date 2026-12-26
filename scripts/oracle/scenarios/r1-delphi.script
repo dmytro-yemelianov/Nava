@@ -1,0 +1,15 @@
+; r1-delphi: the sounds of Delphi
+@turns
+@want ^msg You hear (a strange wind|convulsive ravings|snoring snakes|someone say|a loud ZOT)
+@retry 20
+@cap 4000
+@timeout 200
+yn-default n
+setup
+key ^V
+line oracle
+probe
+log on
+repeat 3000 key s
+log off
+probe

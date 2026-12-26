@@ -1,0 +1,13 @@
+; r1-angry: an angry Oracle
+@turns
+@want ^msg .*in no mood for consultations
+@retry 30
+yn-default n
+setup
+probe
+log on
+key #
+ext chat
+yn l
+log off
+probe

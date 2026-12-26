@@ -1,0 +1,2 @@
+-- r1-novel-wish-guards: a novel wished by the title Guards! Guards! and read
+--@include mgroom

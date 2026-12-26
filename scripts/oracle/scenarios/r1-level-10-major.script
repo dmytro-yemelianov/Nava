@@ -1,0 +1,16 @@
+; r1-level-10-major: the price of a major consultation at level 10
+@turns
+@want ^ask [^\n]*\(1000 zorkmids
+@retry 30
+yn-default n
+setup
+set level 10
+probe
+log on
+key #
+ext chat
+yn l
+yn n
+yn y
+log off
+probe

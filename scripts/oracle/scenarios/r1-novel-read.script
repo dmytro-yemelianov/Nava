@@ -1,0 +1,16 @@
+; r1-novel-read: a novel read the first time and again
+@turns
+@want ^cmd key r
+@retry 30
+yn-default n
+setup
+probe
+log on
+key r
+yn a
+key r
+yn a
+key r
+yn a
+log off
+probe

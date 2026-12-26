@@ -1,0 +1,36 @@
+; r1-death-novel-wee: Death and a copy of The Wee Free Men
+@turns
+@want ^msg AH, SO YOU HAVE A COPY
+@retry 10
+yn-default n
+setup
+probe
+log on
+key ^W
+line novel named The Wee Free Men
+key #
+ext chat
+yn l
+key #
+ext chat
+yn l
+key #
+ext chat
+yn l
+key #
+ext chat
+yn l
+key #
+ext chat
+yn l
+key #
+ext chat
+yn l
+key #
+ext chat
+yn l
+key #
+ext chat
+yn l
+log off
+probe

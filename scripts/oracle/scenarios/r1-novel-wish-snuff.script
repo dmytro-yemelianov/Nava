@@ -1,0 +1,16 @@
+; r1-novel-wish-snuff: a novel wished by the title Snuff and read
+@turns
+@want ^msg [^\n]*(novel|Snuff)
+@retry 30
+yn-default n
+setup
+probe
+log on
+key ^W
+line novel named Snuff
+key i
+key r
+yn a
+key s
+log off
+probe

@@ -1,0 +1,14 @@
+; r1-minor-paid: a minor consultation paid whole
+@turns
+@want ^msg .*True to her word
+@retry 30
+yn-default n
+setup
+probe
+log on
+key #
+ext chat
+yn l
+yn y
+log off
+probe

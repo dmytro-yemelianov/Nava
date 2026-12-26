@@ -1,0 +1,16 @@
+; r1-novel-wish-colour: a novel wished by the title The Colour of Magic and read
+@turns
+@want ^msg [^\n]*(novel|The\ Colour\ of\ Magic)
+@retry 30
+yn-default n
+setup
+probe
+log on
+key ^W
+line novel named The Colour of Magic
+key i
+key r
+yn a
+key s
+log off
+probe

@@ -1,0 +1,16 @@
+; r1-minor-refused: minor and major both refused
+@turns
+@want ^ask "Then dost thou desire a major
+@retry 30
+yn-default n
+setup
+probe
+log on
+key #
+ext chat
+yn l
+yn n
+yn n
+key s
+log off
+probe

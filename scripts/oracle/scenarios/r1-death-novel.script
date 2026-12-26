@@ -1,0 +1,35 @@
+; r1-death-novel: Death spoken to by one who carries a novel
+@turns
+@want ^msg [^\n]*(SO YOU HAVE A COPY|I MAY HAVE|AH, SO)
+@retry 10
+@cap 500
+yn-default n
+setup
+probe
+log on
+key #
+ext chat
+yn l
+key #
+ext chat
+yn l
+key #
+ext chat
+yn l
+key #
+ext chat
+yn l
+key #
+ext chat
+yn l
+key #
+ext chat
+yn l
+key #
+ext chat
+yn l
+key #
+ext chat
+yn l
+log off
+probe

@@ -1,0 +1,140 @@
+# scenario: r1-novel-read
+# role: Valkyrie
+# race: human
+# gender: female
+# align: neutral
+# St: 18/05
+# Dx: 11
+# Co: 14
+# In: 9
+# Wi: 11
+# Ch: 7
+# hp: 900
+# hpmax: 900
+# pw: 500
+# pwmax: 500
+# xl: 1
+# exp: 0
+# dlvl: 1
+# nutrition: 900
+# moves: 1
+# luck: 0
+# encumbrance: Unencumbered
+# setup: r1-novel-read.lua
+# debug_flags: mongen=on hunger=off
+# seed: 940138693
+# now: 1797163200
+# script-hash: 88068e9f83c39c12
+# end-St: 18/05
+# end-Dx: 11
+# end-Co: 14
+# end-In: 9
+# end-Wi: 11
+# end-Ch: 7
+# end-hp: 909
+# end-hpmax: 909
+# end-pw: 501
+# end-pwmax: 501
+# end-xl: 2
+# end-exp: 20
+# end-dlvl: 1
+# end-nutrition: 900
+# end-moves: 4
+# end-luck: 0
+# end-encumbrance: Unencumbered
+level begin dnum=0 dlevel=1 depth=1 ledger=1 cols=80 rows=21 nroom=0 flags={"noteleport":0,"hardfloor":0,"nommap":0,"shortsighted":0,"has_temple":0,"has_shop":0,"has_vault":0,"has_zoo":0,"has_court":0,"has_morgue":0,"has_beehive":0,"has_barracks":0,"has_swamp":0,"has_town":0,"sokoban_rules":0,"is_maze_lev":0,"is_cavernous_lev":0,"arboreal":0,"rndmongen":0,"deathdrops":1,"graveyard":0,"noautosearch":0,"fumaroles":0,"stormy":0,"temperature":0,"nfountains":0,"nsinks":0,"debug_mongen":0} special={"rogue":0,"water":0,"air":0,"fire":0,"earth":0,"astral":0,"stronghold":0,"knox":0,"medusa":0,"oracle":0,"valley":0,"sanctum":0,"wiz1":0,"bigroom":0,"juiblex":0,"mineend":0,"sokoban":0,"endgame":0,"hell":0,"quest":0,"mines":0,"wtower":0,"vtower":0,"invocation":0}
+level looks 146:148 147:146 148:149 149:147 159:161 160:159 161:160 166:167 167:169 169:166 170:171 171:170 173:189 174:192 175:176 176:185 177:173 178:195 179:194 180:190 181:187 182:179 183:182 184:199 185:175 186:183 187:188 188:198 189:191 190:196 191:174 192:193 193:180 194:200 195:197 196:177 197:186 198:181 199:184 200:178 201:210 202:203 203:211 204:205 205:209 206:208 207:206 208:204 209:201 210:202 211:207 297:312 298:297 299:303 300:309 302:307 303:305 304:318 305:308 306:315 307:316 308:302 309:298 310:306 311:317 312:304 313:319 314:299 315:300 316:314 317:313 318:311 319:320 320:310 323:326 325:352 326:335 327:345 328:363 329:350 330:354 331:330 332:358 333:362 335:359 336:341 337:328 339:340 340:325 341:351 342:348 343:332 344:353 345:323 347:349 348:355 349:347 350:337 351:361 352:356 353:333 354:331 355:336 356:343 357:360 358:357 359:339 360:342 361:327 362:344 363:329 366:406 368:402 369:394 370:372 371:405 372:401 373:391 374:376 375:381 376:400 377:385 378:369 379:371 380:377 381:378 382:395 383:390 384:404 385:393 386:388 387:384 388:375 389:403 390:387 391:397 392:389 393:380 394:366 395:399 397:383 398:382 399:370 400:373 401:379 402:374 403:392 404:386 405:368 406:398 410:437 411:435 412:417 413:412 414:421 415:411 416:424 417:420 418:431 419:428 420:416 421:413 422:427 423:434 424:436 425:433 426:429 427:419 428:418 429:432 430:415 431:423 432:430 433:422 434:425 435:414 436:410 437:426 457:440 479:480 480:479
+level row 0 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 1 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 2 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 3 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 4 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 5 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000008{8}3/20{68}00 roomno=00{80}
+level row 6 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 7 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 8 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 9 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 10 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 11 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 12 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 13 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 14 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 15 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 16 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 17 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 18 typ=20202P{77}20 flags=0O0800{68}0100{8}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 19 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 20 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level doors n=0
+level dest updest=[10,5,10,5,-1,-1,-1,-1] dndest=[10,5,10,5,-1,-1,-1,-1]
+level stair 70,18 up=1 ladder=0 to=7,5 traversed=0
+level floor
+level regions n=0 list=[]
+level timers n=0 list=[]
+hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=23 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=71 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=0 ux0=6 uy0=5 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=500 uenmax=500 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 multi=0 mon_moving=0 int=9 wis=11 dex=11 con=14 cha=7 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[2,0,0,352321536]] track={"cnt":0,"pnt":0,"sq":[]} pack=[{"o_id":70,"otyp":408,"quan":1,"spe":0,"corpsenm":26,"owt":10,"age":1,"invlet":97,"oname":"The Last Hero"}]
+cmd key r
+ask What do you want to read? [a or ?*]
+cmd yn a
+rng rn2(41)=14 @noveltitle do_name.c:1633
+rng rn2(13)=5 @choose_passage files.c:3463
+win 'A good wizard, Rincewind,' said the Chair of Indefinite Studies.  'Not
+win particularly bright, but, frankly, I've never been quite happy with
+win intelligence.  An overrated talent, in my humble opinion.'
+win
+win Ponder's ears went red.
+win
+win [...]
+win
+win 'Mr Stibbons was right, was he?' said Ridcully, staring at Ponder.  'How
+win did you work that out so /exactly/, Mr Stibbons?'
+win
+win 'I, er...' Ponder felt the eyes of the wizards on him.  'I--' He stopped.
+win 'It was a lucky guess, sir.'
+win
+win The wizards relaxed.  They were extremely uneasy with cleverness, but
+win lucky guessing was what being a wizard was all about.
+win
+win   [The Last Hero, written by Terry Pratchett, illustrated by Paul Kidby]
+rng rn2(19)=17 @exercise attrib.c:509
+rng rnd(8)=7 @newhp attrib.c:1101
+rng rnd(2)=2 @newhp attrib.c:1103
+rng rn2(6)=0 @newpw exper.c:64
+msg Welcome to experience level 2.
+rng rn2(70)=63 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(73)=27 @moveloop_core allmain.c:360
+hero hp=909 hpmax=909 ulevel=2 moves=2 uexp=20 uen=501 uenmax=501 uhppeak=909 track={"cnt":1,"pnt":1,"sq":[[10,5]]}
+cmd key r
+ask What do you want to read? [a or ?*]
+cmd yn a
+rng rn2(41)=6 @noveltitle do_name.c:1633
+rng rn2(12)=2 @choose_passage files.c:3463
+win 'And they're /heroes/,' said Mr Betteridge of the Guild of Historians.
+win
+win 'And that means, exactly?' said the Patrician, sighing.
+win
+win 'They're good at doing what they want to do.'
+win
+win 'But they are also, as I understand it, very old men.'
+win
+win 'Very old /heroes/,' the historian corrected him.  'That just means
+win they've had a lot of /experience/ in doing what they want to do.
+win
+win Lord Vetinari sighed again.  He did not like to live in a world of
+win heroes.  You had civilisation, such as it was, and you had heroes.
+win
+win   [The Last Hero, written by Terry Pratchett, illustrated by Paul Kidby]
+rng rn2(70)=63 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(73)=67 @moveloop_core allmain.c:360
+hero moves=3 track={"cnt":2,"pnt":2,"sq":[[10,5],[10,5]]}
+cmd key r
+ask What do you want to read? [a or ?*]
+cmd yn a
+rng rn2(41)=3 @noveltitle do_name.c:1633
+rng rn2(11)=2 @choose_passage files.c:3463
+win On the /Kite/, the situation was being 'workshopped.'  This is the means by
+win which people who don't know anything get together to pool their ignorance.
+win
+win   [The Last Hero, written by Terry Pratchett, illustrated by Paul Kidby]
+rng rn2(70)=67 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(73)=67 @moveloop_core allmain.c:360
+hero moves=4 track={"cnt":3,"pnt":3,"sq":[[10,5],[10,5],[10,5]]}
