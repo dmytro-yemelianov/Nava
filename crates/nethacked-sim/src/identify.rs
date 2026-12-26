@@ -234,8 +234,6 @@ impl SimulationWorld {
 
     /// `discover_object(otyp, TRUE, TRUE, FALSE)` and the four knowledge bits,
     /// as `really_done` and `artifact_score` set them.
-    // not modelled: C's `disclose` of the end, its questions and its
-    // `display_inventory` (M8), whose name this shares
     // C: end.c really_done, artifact_score
     fn disclose(&mut self, id: ItemId) {
         if let Some(idx) = self.obj_idx(id) {
