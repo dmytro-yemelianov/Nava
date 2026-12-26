@@ -39,6 +39,7 @@ impl SimulationWorld {
     // C: objnam.c readobjnam
     pub fn parse_wish_text(&mut self, text: &str, wizard: bool) -> Parsed {
         let mut d = WishData::new(text);
+        d.ftype = self.progress.history.fruits.current;
         if ["nothing", "nil", "none"]
             .iter()
             .any(|no| eq_ci(d.bp(), no))

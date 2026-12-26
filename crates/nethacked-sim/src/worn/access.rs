@@ -77,10 +77,21 @@ impl SimulationWorld {
                 self.set_artifact_intrinsic(obj, true, mask, events);
             }
         }
-        // not modelled: u.uroleplay.nudist and iflags.tux_penalty, which the
-        // enlightenment alone reads (M8)
+        self.note_dress(obj);
         // not modelled: disp.botl and update_inventory, frontends draw every step (M3)
         self.apply_cancel_don();
+    }
+
+    /// The end of C `setworn` for the enlightenment: armor ends the nudist's
+    /// conduct, and a Monk in body armor fights and casts worse.
+    // C: worn.c setworn
+    fn note_dress(&mut self, obj: Option<ItemId>) {
+        if obj.is_some_and(|o| self.owornmask(o).intersects(WornMask::W_ARMOR)) {
+            self.progress.history.roleplay.nudist = false;
+        }
+        self.progress.history.tux_penalty = self.worn.uarm.is_some()
+            && self.role_is(nethacked_data::RoleId::Monk)
+            && self.role_spells().spelarmr != 0;
     }
 
     /// [`Self::setnotworn_said`] where nothing is to be said.
@@ -107,7 +118,10 @@ impl SimulationWorld {
             self.set_artifact_intrinsic(obj, false, wp, events);
             self.worn_parts().unblock(obj, wp);
         }
-        // not modelled: iflags.tux_penalty (M8); disp.botl, update_inventory (M3)
+        if self.worn.uarm.is_none() {
+            self.progress.history.tux_penalty = false;
+        }
+        // disp.botl and update_inventory: the frontends draw every step
         self.apply_cancel_don();
     }
 

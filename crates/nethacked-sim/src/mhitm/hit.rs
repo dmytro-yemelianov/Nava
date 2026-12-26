@@ -84,7 +84,8 @@ impl SimulationWorld {
         }
         let friendly = !self.arena.actors[magr].is_cancelled
             && self.could_seduce(magr, mdef, Some(mattk)) != 0;
-        let whom = mon_nam_too(&self.monster_view(mdef), mdef == magr, self.locale);
+        let same = (mdef == magr).then(|| self.pronoun_sex(mdef));
+        let whom = mon_nam_too(&self.monster_view(mdef), same, self.locale);
         let line = Messages::mon_misses_mon(&self.monster_view(magr), friendly, &whom, self.locale);
         say(events, &line);
     }
@@ -160,7 +161,8 @@ impl SimulationWorld {
             // an artifact's own line comes with its blow
             _ => (!weaponhit || !artifact).then_some(MmVerb::Hits),
         };
-        let whom = mon_nam_too(&self.monster_view(mdef), mdef == magr, self.locale);
+        let same = (mdef == magr).then(|| self.pronoun_sex(mdef));
+        let whom = mon_nam_too(&self.monster_view(mdef), same, self.locale);
         if let Some(verb) = verb {
             say(
                 events,
@@ -192,8 +194,7 @@ impl SimulationWorld {
         otemp: ItemId,
         events: &mut Vec<GameEvent>,
     ) {
-        // flags.verbose is on
-        if self.blind() || !self.mon_visible_id(magr) {
+        if !self.options.verbose || self.blind() || !self.mon_visible_id(magr) {
             return;
         }
         let Some(obj) = self.weapon_obj(otemp) else {

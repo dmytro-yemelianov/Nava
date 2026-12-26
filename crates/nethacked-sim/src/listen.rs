@@ -199,7 +199,7 @@ impl SimulationWorld {
             self.seemimic(mtmp, events);
             let really = FoundOut::Really(&what, plural, &mnm);
             say(events, &Messages::stethoscope_finds(really, loc));
-        } else if !spotted {
+        } else if self.options.verbose && !spotted {
             say(
                 events,
                 &Messages::stethoscope_finds(FoundOut::There(&mnm), loc),

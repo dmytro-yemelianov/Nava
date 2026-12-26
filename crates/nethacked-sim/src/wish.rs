@@ -124,7 +124,7 @@ pub struct WishData {
     pub fruitbuf: Vec<u8>,
 }
 
-/// C `svc.context.current_fruit`. Not modelled: named fruits (M8).
+/// C `svc.context.current_fruit` before the world sets it.
 const CURRENT_FRUIT: i8 = 1;
 
 impl WishData {

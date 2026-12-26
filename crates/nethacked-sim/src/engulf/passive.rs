@@ -209,8 +209,7 @@ impl SimulationWorld {
     // not modelled: hliquid, a hallucinating hero's liquid (M8)
     // C: part of uhitm.c passive
     fn passive_acid(&mut self, mon: ActorId, tmp: i32, events: &mut Vec<GameEvent>) {
-        // flags.verbose is on
-        if self.blind() {
+        if self.blind() || !self.options.verbose {
             say(
                 events,
                 Messages::engulf_line(EngulfLine::Splashed, self.locale),

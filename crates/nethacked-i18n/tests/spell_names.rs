@@ -25,6 +25,6 @@ fn every_spellbook_that_teaches_has_a_ukrainian_spell_name() {
 
 #[test]
 fn fruit_juice_is_said_in_ukrainian() {
-    let said = Messages::tastes_like_juice(false, false, false, Locale::Uk);
+    let said = Messages::tastes_like_juice("slime mold juice", false, false, false, Locale::Uk);
     assert_eq!(said, "На смак як сік слизовика.");
 }

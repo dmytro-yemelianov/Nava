@@ -7,17 +7,21 @@ use nethacked_types::Locale;
 use crate::grammar::{just_an, s_suffix};
 use crate::{capitalize_first, tn, Messages};
 
+pub mod display;
 pub mod look;
 mod naming;
 mod notice;
 mod priest;
 mod pronoun;
 mod states;
+mod unseen;
 
 pub use notice::noticed_nam;
 pub use priest::{priestname, Holy};
 pub use pronoun::{gender, mon_nam_too, monverbself, pronoun_gender, Sex};
 use states::with_state_uk;
+use unseen::unseen;
+pub use unseen::unseen_monster;
 
 /// C `ARTICLE_*` (hack.h:1010).
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -96,6 +100,8 @@ pub struct MonsterView {
     pub gendered: bool,
     /// A high cleric on the Astral Plane seen from afar (C `distant_monnam`).
     pub concealed: bool,
+    /// Where an imagined name is drawn from ([`display`]).
+    pub display: display::DisplayHandle,
 }
 
 /// What a shopkeeper's name is made of (C `shkname`).
@@ -181,28 +187,6 @@ pub fn x_monnam(
         (Some(keeper), _) if !hallu && disguise.is_none() => parts.shopkeeper(keeper, locale),
         (_, Locale::En) => parts.english(),
         (_, Locale::Uk) => parts.ukrainian(),
-    }
-}
-
-/// C `x_monnam`'s "it" (do_name.c:880): a monster the hero does not spot.
-/// Ukrainian says "щось", which keeps its form as a subject and as an object.
-pub fn unseen_monster(locale: Locale) -> &'static str {
-    match locale {
-        Locale::En => "it",
-        Locale::Uk => "щось",
-    }
-}
-
-/// [`unseen_monster`], or where that is `augmented` "someone" for a humanoid
-/// with a mind and "something" for the rest.
-// C: part of `x_monnam` (do_name.c)
-fn unseen(someone: bool, augmented: bool, locale: Locale) -> &'static str {
-    match (locale, someone, augmented) {
-        (_, _, false) => unseen_monster(locale),
-        (Locale::En, true, true) => "someone",
-        (Locale::En, false, true) => "something",
-        (Locale::Uk, true, true) => "хтось",
-        (Locale::Uk, false, true) => "щось",
     }
 }
 

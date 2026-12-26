@@ -95,16 +95,17 @@ impl Messages {
 
     /// C doread: the number of the credit card `o_id`. C reads `o_id` as an
     /// `int` but for the long product.
-    pub fn card_number(o_id: u32) -> String {
+    pub fn card_number(o_id: u32, dot: bool) -> String {
         let id = i64::from(o_id as i32);
         format!(
-            "\"{}0{} {}{}1 0{}{}0\".",
+            "\"{}0{} {}{}1 0{}{}0\"{}",
             id % 89 + 10,
             id % 4,
             (i64::from(o_id) * 499) % 899_999 + 100_000,
             id % 10,
             i64::from(id % 3 == 0),
             i64::from((o_id as i32).wrapping_mul(7)) % 10,
+            if dot { "." } else { "" },
         )
     }
 

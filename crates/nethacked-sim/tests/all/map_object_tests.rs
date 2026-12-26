@@ -22,7 +22,7 @@ fn at(x: usize, y: usize) -> Coord {
 
 /// The hero of `pack_hero`, at (10, 5), with `quantity` unseen objects of
 /// `kind` on the floor five columns east.
-fn afar(kind: K, quantity: u32) -> (SimulationWorld, ItemId) {
+pub(super) fn afar(kind: K, quantity: u32) -> (SimulationWorld, ItemId) {
     let mut w = hero();
     for (x, y) in (8..=16).flat_map(|x| (3..=7).map(move |y| (x, y))) {
         w.level.set_tile(at(x, y), Tile::Room);
@@ -34,9 +34,9 @@ fn afar(kind: K, quantity: u32) -> (SimulationWorld, ItemId) {
     (w, id)
 }
 
-const FAR: Coord = Coord { x: 15, y: 5 };
+pub(super) const FAR: Coord = Coord { x: 15, y: 5 };
 
-fn call_floor(w: &mut SimulationWorld, at: Coord) -> Vec<String> {
+pub(super) fn call_floor(w: &mut SimulationWorld, at: Coord) -> Vec<String> {
     let name = "x".into();
     act(w, ActionAst::CallFloor { name, at: Some(at) })
 }

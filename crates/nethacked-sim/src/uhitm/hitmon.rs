@@ -133,7 +133,7 @@ impl SimulationWorld {
         let Some(mclone) = self.clone_mon(mon, None, false, events) else {
             return false;
         };
-        let with = twoweap.then(|| self.yname_observe(obj.id));
+        let with = (twoweap && self.options.verbose).then(|| self.yname_observe(obj.id));
         let view = self.monster_view(mon);
         say(
             events,

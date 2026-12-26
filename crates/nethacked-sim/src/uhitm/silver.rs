@@ -88,6 +88,10 @@ impl SimulationWorld {
         silverhit: WornMask,
         events: &mut Vec<GameEvent>,
     ) {
+        // every caller, C hmonas, asks for flags.verbose first
+        if !self.options.verbose {
+            return;
+        }
         if !silverhit.intersects(RINGS) {
             return;
         }

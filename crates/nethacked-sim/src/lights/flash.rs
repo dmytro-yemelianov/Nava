@@ -48,7 +48,7 @@ impl SimulationWorld {
                 res = true;
             }
             self.flash_blinds(mtmp, otmp, events);
-        } else if useeit {
+        } else if useeit && self.options.verbose {
             // not modelled: shieldeff (M8)
             let view = self.monster_view(mtmp);
             let lit = self.level.lit_at(self.arena.actors[mtmp].coord);

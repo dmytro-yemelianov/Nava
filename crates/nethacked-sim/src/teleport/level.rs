@@ -179,8 +179,9 @@ impl SimulationWorld {
             }
         };
         let to = (newlevel.0 as i16, newlevel.1 as i16);
-        let post = Messages::materialize_on_level(self.locale); // flags.verbose
-        self.schedule_goto(to, 0, None, Some(post));
+        let post = Messages::materialize_on_level(self.locale);
+        let post = self.options.verbose.then_some(post);
+        self.schedule_goto(to, 0, None, post);
     }
 
     /// `level_tele` above the dungeon: how she comes back to the surface;

@@ -110,7 +110,9 @@ impl SimulationWorld {
             if digging.effort > 100 {
                 return false;
             }
-            say(events, Messages::continue_chewing(what, self.locale));
+            if self.options.verbose {
+                say(events, Messages::continue_chewing(what, self.locale));
+            }
         }
         self.watch_dig(None, at, false, events);
         true

@@ -258,9 +258,10 @@ impl SimulationWorld {
             say(events, Messages::fortunately_hard_helmet(self.locale));
             return Some(2);
         }
-        // flags.verbose is on
-        let hat = self.yname2_observe(uarmh);
-        say(events, &Messages::does_not_protect_you(&hat, self.locale));
+        if self.options.verbose {
+            let hat = self.yname2_observe(uarmh);
+            say(events, &Messages::does_not_protect_you(&hat, self.locale));
+        }
         Some(dmg)
     }
 }

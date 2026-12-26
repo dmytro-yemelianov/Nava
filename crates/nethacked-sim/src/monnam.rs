@@ -98,6 +98,7 @@ pub(crate) fn view_of(
         gendered: !is(mondata::is_neuter)
             && (is(mondata::humanoid) || unique || is(mondata::type_is_pname)),
         concealed: false,
+        display: Default::default(),
     }
 }
 
@@ -132,6 +133,7 @@ impl SimulationWorld {
         view.steed = steed.is_some_and(|steed| steed.mon.birth == mon.mon.birth);
         view.engulfer = self.plight.uswallow && self.is_stuck_to(mon);
         view.game_over = self.game_end().is_some();
+        view.display = self.display.handle();
         view.hallucinating = self.hallucination();
         view.holy = self.holy_of(mon);
         let astral = self.in_endgame();

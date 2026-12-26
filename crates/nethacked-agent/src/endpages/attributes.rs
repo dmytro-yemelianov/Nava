@@ -1,12 +1,11 @@
-//! The pages behind the DYWYPI questions (C `end.c disclose`): final
-//! enlightenment, vanquished and genocided species, conduct and the dungeon
-//! overview, each as C words it in its final (past tense) form.
+//! C `enlightenment` of the end of a game: background, basics and
+//! characteristics.
 
 use nethacked_data::get_pantheon_for_role;
 use nethacked_data::roles::race_stats;
-use nethacked_i18n::{an, makeplural, t_align, t_monster, Messages};
+use nethacked_i18n::{t_align, Messages};
 use nethacked_sim::progress::newuexp;
-use nethacked_sim::{attr_text, Attr, EndHow, GameEnd, GameEvent, SimulationWorld};
+use nethacked_sim::{attr_text, Attr, EndHow, GameEnd, SimulationWorld};
 use nethacked_types::{Alignment, Locale};
 
 use crate::rip::{dnum, hero_name};
@@ -91,7 +90,7 @@ fn background(w: &SimulationWorld, end: &GameEnd) -> Vec<String> {
 }
 
 // C: insight.c enlightenment (final mode: background, basics and
-// characteristics; the status and attribute sections are not modelled)
+// characteristics; the status and attribute sections are not modelled, M8)
 pub(crate) fn attributes_page(w: &SimulationWorld, end: &GameEnd) -> Vec<String> {
     let loc = w.locale;
     let g = Greeting::of(w);
@@ -130,117 +129,4 @@ pub(crate) fn attributes_page(w: &SimulationWorld, end: &GameEnd) -> Vec<String>
         out.push(Messages::enl_attribute(i, &characteristic(w, a), loc));
     }
     out
-}
-
-/// C `vanqsort_cmp` for `VANQ_MLVL_MNDX` (the default): monster level high
-/// to low, then `mons[]` order. `list` is in `mons[]` order.
-fn by_level(w: &SimulationWorld, list: &mut [(String, u32)]) {
-    let level = |n: &str| w.ruleset.monster(n).map_or(0, |d| d.level);
-    list.sort_by_key(|(name, _)| std::cmp::Reverse(level(name)));
-}
-
-/// One line of C `list_vanquished`, with C's leading spaces.
-fn vanquished_line(w: &SimulationWorld, name: &str, n: u32) -> String {
-    let loc = w.locale;
-    let def = w.ruleset.monster(name);
-    let shown = t_monster(name, loc);
-    let en = loc == Locale::En;
-    let buf = if def.is_some_and(|d| d.is_unique) {
-        let the = if en && !def.is_some_and(nethacked_data::mondata::type_is_pname) {
-            "the "
-        } else {
-            ""
-        };
-        let times = if n > 1 {
-            format!(" ({})", Messages::n_times(i64::from(n), loc))
-        } else {
-            String::new()
-        };
-        format!("{the}{shown}{times}")
-    } else if n == 1 {
-        if en {
-            an(&shown)
-        } else {
-            shown
-        }
-    } else {
-        let plural = if en { makeplural(&shown) } else { shown };
-        format!("{n:3} {plural}")
-    };
-    let lower = buf.to_lowercase();
-    let digit = buf.chars().nth(2).is_some_and(|c| c.is_ascii_digit());
-    let pfx = if lower.starts_with("the ") {
-        0
-    } else if lower.starts_with("an ") {
-        1
-    } else if lower.starts_with("a ") {
-        2
-    } else if !digit {
-        4
-    } else {
-        0
-    };
-    format!("{}{buf}", " ".repeat(pfx))
-}
-
-// C: insight.c list_vanquished (traditional order, no class headers)
-pub(crate) fn vanquished_page(w: &SimulationWorld) -> Vec<String> {
-    let mut list = w.vanquished();
-    by_level(w, &mut list);
-    let loc = w.locale;
-    let mut out = vec![Messages::vanquished_title(loc).to_string(), String::new()];
-    out.extend(list.iter().map(|(name, n)| vanquished_line(w, name, *n)));
-    if list.len() > 1 {
-        let total: u32 = list.iter().map(|(_, n)| n).sum();
-        out.extend([
-            String::new(),
-            Messages::vanquished_total(i64::from(total), loc),
-        ]);
-    }
-    out
-}
-
-// C: part of `show_conduct` (insight.c; final; only the conducts the sim tracks)
-pub(crate) fn conduct_page(w: &SimulationWorld) -> Vec<String> {
-    let loc = w.locale;
-    let c = &w.conducts;
-    let line = |k: &str| Messages::conduct_line(k, loc).to_string();
-    let mut out = vec![line("title"), line("reroll")];
-    let kept = [
-        (c.vegan(), "food"),
-        (c.atheist(), "atheist"),
-        (c.pacifist(), "pacifist"),
-        (c.illiterate(), "illiterate"),
-    ];
-    out.extend(kept.iter().filter(|(k, _)| *k).map(|(_, key)| line(key)));
-    let genocides = w.num_genocides();
-    if genocides == 0 {
-        out.push(line("genocideless"));
-    } else {
-        out.push(Messages::genocided_types(genocides as i64, loc));
-    }
-    let more = [
-        (c.polypileless(), "polypileless"),
-        (c.wishless(), "wishless"),
-    ];
-    out.extend(more.iter().filter(|(k, _)| *k).map(|(_, key)| line(key)));
-    out
-}
-
-/// The overview as the engine tells it at the end of a game.
-// C: end.c disclose, dump_everything
-pub(crate) fn overview_page(w: &mut SimulationWorld, end: &GameEnd) -> Vec<String> {
-    let why = if end.how >= EndHow::Panicked { 1 } else { 2 };
-    let mut events = Vec::new();
-    w.show_overview(why, end.how as i32, &mut events);
-    lines_of_events(events)
-}
-
-/// The lines the engine said.
-pub(crate) fn lines_of_events(events: Vec<GameEvent>) -> Vec<String> {
-    let text = |e| match e {
-        GameEvent::LogMessage { text } => Some(text),
-        _ => None,
-    };
-    events.into_iter().filter_map(text).collect()
 }

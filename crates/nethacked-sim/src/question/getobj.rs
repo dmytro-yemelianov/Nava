@@ -85,7 +85,9 @@ impl SimulationWorld {
             _ => digits.parse::<u32>().unwrap_or(u32::MAX),
         };
         let Some(ilet) = ilet.chars().next().filter(|k| *k != '\u{1b}') else {
-            say(events, Messages::never_mind(loc));
+            if self.options.verbose {
+                say(events, Messages::never_mind(loc));
+            }
             return Chosen::Nothing;
         };
         if ilet == '-' {

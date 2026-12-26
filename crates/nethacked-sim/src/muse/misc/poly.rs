@@ -10,7 +10,6 @@ use nethacked_types::{Coord, TrapType};
 use super::MUSE_POLY_TRAP;
 use crate::events::GameEvent;
 use crate::mdeath::{NC_SHOW_MSG, NC_VIA_WAND_OR_SPELL};
-use crate::memory::trapname;
 use crate::mkobj::species::Mndx;
 use crate::monmove::flags::nodiag;
 use crate::monmove::gait::gait;
@@ -149,11 +148,11 @@ impl SimulationWorld {
             let tseen = tseen.is_some_and(|t| t.tseen);
             let ptr = self.mdat(mon).map_or(nethacked_i18n::Gait::Walks, gait);
             let verb = Messages::locomotion(ptr, Messages::jump_verb(self.locale), self.locale);
-            let name = tseen.then(|| trapname(ttyp));
+            let name = tseen.then(|| self.trapname(ttyp));
             let view = self.augmented_view(mon); // Some_Monnam
             say(
                 events,
-                &Messages::jumps_onto_trap(&view, &verb, name, self.locale),
+                &Messages::jumps_onto_trap(&view, &verb, name.as_deref(), self.locale),
             );
         }
         let from = self.arena.actors[mon].coord;

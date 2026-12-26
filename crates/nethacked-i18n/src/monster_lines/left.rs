@@ -3,7 +3,7 @@
 
 use nethacked_types::Locale;
 
-use crate::monnam::{pronoun_gender, MonsterView};
+use crate::monnam::Sex;
 use crate::objnam::{xname, ObjView};
 use crate::Messages;
 
@@ -21,14 +21,14 @@ impl Messages {
     /// speak; `shk` is he for `mhis`.
     pub fn apprehensive_about_wielding(
         who: &str,
-        shk: &MonsterView,
+        his: Sex,
         wep: &ObjView,
         locale: Locale,
     ) -> String {
         let wep = xname(wep, locale);
         match locale {
             Locale::En => {
-                let his = pronoun_gender(shk, false).his(locale);
+                let his = his.his(locale);
                 format!("{who} looks apprehensive about your wielding {his} {wep}.")
             }
             Locale::Uk => {

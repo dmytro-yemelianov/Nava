@@ -9,7 +9,7 @@ Referenced is not the same as ported exactly.
 
 |  | Functions | Mechanics | Referenced | Tested |
 |---|---:|---:|---:|---:|
-| all | 5086 | 1664 | 1472 | 827 |
+| all | 5086 | 1664 | 1474 | 829 |
 
 ## By area
 
@@ -17,11 +17,11 @@ Referenced is not the same as ported exactly.
 |---|---:|---:|---:|---:|
 | combat | 251 | 169 | 169 | 107 |
 | hero | 229 | 90 | 89 | 36 |
-| interface | 1619 | 233 | 87 | 44 |
+| interface | 1619 | 233 | 89 | 45 |
 | items | 1305 | 541 | 517 | 262 |
 | levelgen | 572 | 125 | 115 | 37 |
 | monsters | 462 | 184 | 184 | 139 |
-| world | 648 | 322 | 311 | 202 |
+| world | 648 | 322 | 311 | 203 |
 
 ## By file
 
@@ -47,7 +47,7 @@ Referenced is not the same as ported exactly.
 | display.c | interface | 71 | 1 | 0 | 0 |
 | dlb.c | interface | 0 | 0 | 0 | 0 |
 | do.c | world | 44 | 33 | 25 | 19 |
-| do_name.c | interface | 57 | 12 | 11 | 6 |
+| do_name.c | interface | 57 | 12 | 11 | 7 |
 | do_wear.c | items | 79 | 42 | 40 | 22 |
 | dog.c | monsters | 21 | 9 | 9 | 6 |
 | dogmove.c | monsters | 20 | 9 | 9 | 8 |
@@ -69,7 +69,7 @@ Referenced is not the same as ported exactly.
 | hack.c | world | 95 | 45 | 44 | 29 |
 | hacklib.c | interface | 49 | 0 | 0 | 0 |
 | iactions.c | interface | 5 | 1 | 0 | 0 |
-| insight.c | interface | 46 | 8 | 6 | 0 |
+| insight.c | interface | 46 | 8 | 7 | 0 |
 | invent.c | items | 120 | 37 | 28 | 16 |
 | isaac64.c | interface | 8 | 0 | 0 | 0 |
 | light.c | items | 29 | 0 | 0 | 0 |
@@ -119,7 +119,7 @@ Referenced is not the same as ported exactly.
 | rip.c | interface | 2 | 0 | 0 | 0 |
 | rnd.c | interface | 15 | 4 | 4 | 3 |
 | role.c | hero | 47 | 12 | 12 | 3 |
-| rumors.c | interface | 17 | 5 | 2 | 0 |
+| rumors.c | interface | 17 | 5 | 3 | 0 |
 | save.c | interface | 26 | 5 | 2 | 2 |
 | selvar.c | interface | 26 | 5 | 5 | 0 |
 | sfbase.c | interface | 111 | 0 | 0 | 0 |
@@ -140,7 +140,7 @@ Referenced is not the same as ported exactly.
 | timeout.c | world | 54 | 19 | 19 | 11 |
 | topten.c | interface | 24 | 2 | 2 | 0 |
 | track.c | world | 6 | 0 | 0 | 0 |
-| trap.c | world | 124 | 73 | 73 | 49 |
+| trap.c | world | 124 | 73 | 73 | 50 |
 | u_init.c | hero | 17 | 6 | 6 | 6 |
 | uhitm.c | combat | 102 | 80 | 80 | 44 |
 | utf8map.c | interface | 6 | 0 | 0 | 0 |

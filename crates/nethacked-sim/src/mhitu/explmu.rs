@@ -109,8 +109,7 @@ impl SimulationWorld {
             if !self.blind() {
                 say(events, Messages::blast_of_light(Some(false), self.locale));
             }
-        } else {
-            // flags.verbose is on
+        } else if self.options.verbose {
             say(events, Messages::blast_of_light(None, self.locale));
         }
     }

@@ -165,7 +165,9 @@ impl SimulationWorld {
         }
         let spinach = way == SPINACH_TIN;
         if !eat {
-            say(events, TinLine::Discard.text(self.locale));
+            if self.options.verbose {
+                say(events, TinLine::Discard.text(self.locale));
+            }
             if !spinach && !self.hallucination() {
                 self.tin_becomes_known(tin);
             }

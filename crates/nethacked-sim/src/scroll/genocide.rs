@@ -237,8 +237,9 @@ impl SimulationWorld {
         }
         if !flagged(ptr, "geno") {
             if !self.deaf() {
-                // flags.verbose is on
-                for line in Messages::genocide_refused(self.locale) {
+                // the first line announces the voice
+                let skipped = usize::from(!self.options.verbose);
+                for line in &Messages::genocide_refused(self.locale)[skipped..] {
                     say(events, line);
                 }
             }

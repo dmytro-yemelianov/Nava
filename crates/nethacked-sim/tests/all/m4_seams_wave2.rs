@@ -226,13 +226,13 @@ fn pending_question_round_trips_through_save() {
     }
     // a save from before the field has no question, and C's starting counts
     let mut value = serde_json::to_value(world()).unwrap();
-    for key in ["pending", "lastinvnr", "pickup_encumbrance", "discosort"] {
+    for key in ["pending", "lastinvnr", "pickup_encumbrance", "options"] {
         value.as_object_mut().unwrap().remove(key);
     }
     let old: SimulationWorld = serde_json::from_value(value).unwrap();
     assert!(old.pending.is_none());
     assert_eq!(
-        (old.lastinvnr, old.pickup_encumbrance, old.discosort),
+        (old.lastinvnr, old.pickup_encumbrance, old.options.discosort),
         (51, 0, 'o')
     );
     // the menu's kinds

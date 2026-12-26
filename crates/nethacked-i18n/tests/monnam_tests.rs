@@ -2,8 +2,9 @@
 //! the names table does not reach, and Ukrainian.
 
 use nethacked_i18n::monnam::{
-    self, mon_nam, mon_nam_too, monverbself, x_monnam, Article, Holy, Keeper, MonsterView, Sex,
-    AUGMENT_IT, SUPPRESS_HALLUCINATION, SUPPRESS_INVISIBLE, SUPPRESS_MAPPEARANCE, SUPPRESS_NAME,
+    self, mon_nam, mon_nam_too, monverbself, pronoun_gender, x_monnam, Article, Holy, Keeper,
+    MonsterView, Sex, AUGMENT_IT, SUPPRESS_HALLUCINATION, SUPPRESS_INVISIBLE, SUPPRESS_MAPPEARANCE,
+    SUPPRESS_NAME,
 };
 use nethacked_i18n::Messages;
 use nethacked_types::Locale::{self, En, Uk};
@@ -105,16 +106,31 @@ fn a_minion_is_named_with_its_god() {
 #[test]
 fn a_monster_does_something_to_itself() {
     let mut view = seen("newt");
-    assert_eq!(mon_nam_too(&view, false, En), "the newt");
-    assert_eq!(mon_nam_too(&view, true, En), "itself");
+    assert_eq!(mon_nam_too(&view, None, En), "the newt");
+    assert_eq!(
+        mon_nam_too(&view, Some(pronoun_gender(&view, false)), En),
+        "itself"
+    );
     view.gendered = true;
     view.sex = Sex::Male;
-    assert_eq!(mon_nam_too(&view, true, En), "himself");
+    assert_eq!(
+        mon_nam_too(&view, Some(pronoun_gender(&view, false)), En),
+        "himself"
+    );
     view.sex = Sex::Female;
-    assert_eq!(mon_nam_too(&view, true, En), "herself");
-    assert_eq!(mon_nam_too(&view, true, Uk), "себе");
+    assert_eq!(
+        mon_nam_too(&view, Some(pronoun_gender(&view, false)), En),
+        "herself"
+    );
+    assert_eq!(
+        mon_nam_too(&view, Some(pronoun_gender(&view, false)), Uk),
+        "себе"
+    );
     view.spotted = false;
-    assert_eq!(mon_nam_too(&view, true, En), "itself");
+    assert_eq!(
+        mon_nam_too(&view, Some(pronoun_gender(&view, false)), En),
+        "itself"
+    );
 
     let line = |who, other, sex| monverbself(who, "hit", other, sex);
     assert_eq!(line("The newt", None, Sex::Neuter), "The newt hits itself");

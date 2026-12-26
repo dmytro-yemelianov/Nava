@@ -199,9 +199,10 @@ impl SimulationWorld {
             self.arena.actors[mon].mon.mstun = true;
             if self.canseemon(&self.arena.actors[mon]) {
                 let name = self.distant_name(obj, objnam::doname);
-                // not modelled: flags.verbose, which is on
-                let view = self.monster_view(mon);
-                say(events, &Messages::mon_spits_out(&view, &name, self.locale));
+                if self.options.verbose {
+                    let view = self.monster_view(mon);
+                    say(events, &Messages::mon_spits_out(&view, &name, self.locale));
+                }
             }
             return;
         }

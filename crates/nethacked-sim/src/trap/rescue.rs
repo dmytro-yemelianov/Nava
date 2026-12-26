@@ -17,12 +17,12 @@ impl SimulationWorld {
     pub(crate) fn back_on_ground(&mut self, rescued: bool, events: &mut Vec<GameEvent>) {
         let over = self.levitation() || self.flying();
         let here = self.hero_coord();
-        // not modelled: flags.verbose off, "Back" (M8)
         let surf = match self.level.get_tile(here).is_ice() {
             true => self.ice_descr(here),
             false => self.surface(here),
         };
-        let line = Messages::back_on_ground(rescued, over, surf, self.locale);
+        let verbose = self.options.verbose;
+        let line = Messages::back_on_ground(rescued, over, verbose, surf, self.locale);
         self.say_flagged(events, &line, PlnMsg::BackOnGround);
     }
 

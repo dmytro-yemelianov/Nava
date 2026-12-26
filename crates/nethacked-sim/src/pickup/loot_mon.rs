@@ -180,10 +180,10 @@ impl SimulationWorld {
         self.extract_from_minvent(mon, saddle, true, false, events);
         let what = self.thesimpleoname(saddle);
         let who = mon_nam(&self.monster_view(mon), loc);
-        say(
-            events,
-            &Messages::saddle_line(SaddleLine::TakenOff(&what, &who), loc),
-        );
+        if self.options.verbose {
+            let line = Messages::saddle_line(SaddleLine::TakenOff(&what, &who), loc);
+            say(events, &line);
+        }
         let drop = Messages::you_drop_one(&self.doname_observe(saddle), loc);
         self.hold_another_object(saddle, Some(drop), None, events);
         self.rnd(3); // C's `timepassed`, of which only "some" counts

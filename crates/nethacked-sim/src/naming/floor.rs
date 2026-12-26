@@ -2,9 +2,9 @@
 
 use nethacked_arena::ItemId;
 use nethacked_data::role_tables::{rank_of, role_stats, RoleStats};
+use nethacked_i18n::monnam::display::Helper;
 use nethacked_i18n::{objnam, Messages};
 use nethacked_types::Coord;
-use rand::Rng;
 
 use crate::events::GameEvent;
 use crate::pager::{MapObject, ObjGlyph};
@@ -58,7 +58,7 @@ impl SimulationWorld {
         let (what, plural) = (objnam::simpleonames(&view, locale), view.quan > 1);
         if self.hallucination() {
             let name = self.name_for_the_hero();
-            return Err(Messages::decides_to_call_you(&what, plural, name, locale));
+            return Err(Messages::decides_to_call_you(&what, plural, &name, locale));
         }
         // C's call_ok takes the generic types, which have a look
         let callable = |id| {
@@ -83,19 +83,26 @@ impl SimulationWorld {
 
     /// The `unames[]` of `namefloorobj`: what an object calls a hero who
     /// hallucinates. Only `roguename` draws from the game's stream.
-    fn name_for_the_hero(&mut self) -> &'static str {
-        // C rn2_on_display_rng: the engine has no second stream, so a copy of
-        // the first gives the numbers and the game's draws stay C's
-        let mut display = self.rng.clone();
+    // C: do_name.c namefloorobj
+    fn name_for_the_hero(&mut self) -> String {
+        // the game's draws are the same whether the word is replayed or drawn
+        let rogue = self.roguename();
+        if let Some(word) = self.display.recorded(Helper::NameFloorObj) {
+            return word.text;
+        }
         let role = role_stats(self.role_name());
-        let female = self.hero_female();
-        let named = |r: &RoleStats| r.name_female.filter(|_| female).unwrap_or(r.name);
+        let female = self.flags_female();
+        let body = match self.hero.upolyd() {
+            true => self.hero.mfemale,
+            false => female,
+        };
+        let named = |r: &RoleStats| r.name_female.filter(|_| body).unwrap_or(r.name);
         let role_name = role.map_or("Player", named);
-        let level = display.random_range(0..30) + 1;
+        let level = self.display.rnd(30);
         let rank = role.map_or("Player", |r| rank_of(r, level, female));
-        // not modelled: bogusmon, two of C's six names (M8)
-        let unames = [role_name, rank, self.roguename(), "Wibbly Wobbly"];
-        unames[display.random_range(0..unames.len())]
+        let (bogon, _) = self.display.bogusmon();
+        let unames = [role_name, rank, bogon, bogon, rogue, "Wibbly Wobbly"];
+        unames[self.display.rn2(unames.len() as u32) as usize].to_string()
     }
 
     /// One of the authors of rogue.

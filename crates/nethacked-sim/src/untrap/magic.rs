@@ -6,7 +6,6 @@ use nethacked_i18n::{LetGoBy, Messages};
 use nethacked_types::{Coord, TrapType};
 
 use crate::events::GameEvent;
-use crate::memory::trapname;
 use crate::mon_types::MTrap;
 use crate::mtrap::mintrapflags::{FORCETRAP, NOWEBMSG};
 use crate::mtravel::is_pit;
@@ -54,7 +53,7 @@ impl SimulationWorld {
             return false;
         }
         self.arena.actors[mon].mon.mtrapped = false;
-        let (loc, name) = (self.locale, trapname(ttyp));
+        let (loc, name) = (self.locale, self.trapname(ttyp));
         let tseen = self.level.traps.get(&at).is_some_and(|t| t.tseen);
         let yours = self.trap_madeby_u(at);
         let owner = tseen.then_some(yours);
@@ -63,13 +62,13 @@ impl SimulationWorld {
             let who = monnam_cap(&self.augmented_view(mon), loc);
             say(
                 events,
-                &Messages::mon_is_released(Some(&who), owner, name, loc),
+                &Messages::mon_is_released(Some(&who), owner, &name, loc),
             );
         } else if self.cansee(at) && tseen {
             *noticed = true;
             let line = match ttyp {
-                TrapType::Web => Messages::mon_is_released(None, owner, name, loc),
-                _ => Messages::bear_trap_opens(yours, name, loc),
+                TrapType::Web => Messages::mon_is_released(None, owner, &name, loc),
+                _ => Messages::bear_trap_opens(yours, &name, loc),
             };
             say(events, &line);
         }
@@ -85,14 +84,19 @@ impl SimulationWorld {
     fn hero_let_go(&mut self, at: Coord, events: &mut Vec<GameEvent>) {
         let trap = self.level.traps.get(&at);
         let yours = trap.is_some_and(|t| t.tseen && t.madeby_u);
+        let held = match self.plight.utraptype {
+            UTrapType::BearTrap => Some(TrapType::BearTrap),
+            UTrapType::Pit => Some(TrapType::Pit),
+            UTrapType::Web => Some(TrapType::Web),
+            _ => None,
+        };
+        let held = held.map(|kind| self.trapname(kind)).unwrap_or_default();
         let from = match self.plight.utraptype {
             UTrapType::Lava => LetGoBy::Named("molten lava", yours),
             // solidified lava, so not "floor" even if within a room
             UTrapType::InFloor => LetGoBy::Named("ground", yours),
             UTrapType::BuriedBall => LetGoBy::Anchor,
-            UTrapType::BearTrap => LetGoBy::Named(trapname(TrapType::BearTrap), yours),
-            UTrapType::Pit => LetGoBy::Named(trapname(TrapType::Pit), yours),
-            UTrapType::Web => LetGoBy::Named(trapname(TrapType::Web), yours),
+            UTrapType::BearTrap | UTrapType::Pit | UTrapType::Web => LetGoBy::Named(&held, yours),
             UTrapType::None => LetGoBy::Named("trap", yours),
         };
         let loc = self.locale;

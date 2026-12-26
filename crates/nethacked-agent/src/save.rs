@@ -47,11 +47,7 @@ struct SessionState {
 impl AgentSession {
     /// The save of this session: the world and the `^P` ring (C `dosave0`).
     pub fn save_bytes(&self) -> Vec<u8> {
-        let world = self
-            .world()
-            .to_save_json()
-            .and_then(|json| serde_json::from_str(&json))
-            .expect("the world serializes");
+        let world = self.world_value();
         let envelope = Envelope {
             magic: MAGIC.into(),
             format: SAVE_FORMAT_VERSION,
@@ -62,6 +58,20 @@ impl AgentSession {
             },
         };
         serde_json::to_vec(&envelope).expect("the envelope serializes")
+    }
+
+    /// The world as a save holds it, the time played added up to now (C
+    /// `dosave0`).
+    // C: save.c dosave0
+    fn world_value(&self) -> Value {
+        let world = self.world();
+        let mut value: Value = world
+            .to_save_json()
+            .and_then(|json| serde_json::from_str(&json))
+            .expect("the world serializes");
+        let time = world.progress.history.urealtime.settled(world.clock.now);
+        value["progress"]["history"]["urealtime"] = serde_json::json!(time);
+        value
     }
 
     /// Restore a save made under the vanilla rules; return the session and

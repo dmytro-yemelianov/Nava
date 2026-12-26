@@ -128,6 +128,10 @@ fn magic_action(name: &str, args: &ActionArgs) -> Option<Result<ActionAst, Strin
         "tin_here" => Ok(ActionAst::TinHere),
         "terrain" => Ok(ActionAst::Terrain),
         "genocided" => Ok(ActionAst::ListGenocided),
+        "attributes" => Ok(ActionAst::Attributes),
+        "conduct" => Ok(ActionAst::Conduct),
+        "vanquished" => Ok(ActionAst::Vanquished),
+        "chronicle" => Ok(ActionAst::Chronicle),
         "spells" => Ok(ActionAst::KnownSpells),
         "offer" => Ok(ActionAst::OfferHere),
         "engrave_with" => index().map(|item_index| ActionAst::EngraveWith {

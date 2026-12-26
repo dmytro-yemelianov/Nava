@@ -196,9 +196,10 @@ impl SimulationWorld {
     ) -> i32 {
         if vis {
             let view = self.monster_view(mon);
+            let sex = self.pronoun_sex(mon);
             say(
                 events,
-                &Messages::breathes_fire_on_itself(&view, self.locale),
+                &Messages::breathes_fire_on_itself(&view, sex, self.locale),
             );
         }
         if self.rn2(3) == 0 {

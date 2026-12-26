@@ -415,8 +415,6 @@ impl Tape {
 pub(crate) struct Replay {
     pub(crate) tape: Tape,
     pub(crate) raw: RawDraws,
-    /// C `wizard`: the game is played in the debug mode.
-    pub(crate) wizard: bool,
     /// The stubs entered since the last take (M5a X1).
     pub(crate) entered: crate::stubs::StubLog,
 }

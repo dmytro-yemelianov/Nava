@@ -408,8 +408,8 @@ fn door_sym(state: DoorState, horizontal: bool) -> usize {
     }
 }
 
-/// C `trapname(ttyp, FALSE)`: the trap's `defsyms[]` explanation.
-pub(crate) fn trapname(kind: TrapType) -> &'static str {
+/// C `trapname(ttyp, TRUE)`: the trap's `defsyms[]` explanation.
+pub(crate) fn true_trapname(kind: TrapType) -> &'static str {
     ttypname(kind.ttyp())
 }
 

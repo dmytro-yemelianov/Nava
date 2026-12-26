@@ -347,7 +347,9 @@ impl SimulationWorld {
     fn door_gives_way(&mut self, at: Coord, trapped: bool, events: &mut Vec<GameEvent>) {
         let shopdoor = !self.in_rooms(at, SHOPBASE).is_empty();
         if trapped {
-            self.kick_says(KickLine::DoorKicked, events);
+            if self.options.verbose {
+                self.kick_says(KickLine::DoorKicked, events);
+            }
             self.exercise(Attr::Str, false, events);
             self.kicked_door_is(at, DoorState::NoDoor, events);
             self.b_trapped("door", true, events);

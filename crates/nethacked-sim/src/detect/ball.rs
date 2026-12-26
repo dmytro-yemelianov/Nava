@@ -45,7 +45,9 @@ impl SimulationWorld {
         if self.hallucination() {
             return self.ball_is_groovy(obj, spe.into(), events);
         }
-        say(events, CrystalBallLine::MayLookFor.text(self.locale));
+        if self.options.verbose {
+            say(events, CrystalBallLine::MayLookFor.text(self.locale));
+        }
         let prompt = CrystalBallLine::WhatDoYouLookFor
             .text(self.locale)
             .to_owned();
@@ -152,7 +154,10 @@ impl SimulationWorld {
     ) {
         let symbol = symbol.filter(|ch| !matches!(ch, '\r' | '\n' | '\u{1b}' | '\0'));
         let Some(ch) = symbol else {
-            return say(events, Messages::never_mind(self.locale));
+            if self.options.verbose {
+                say(events, Messages::never_mind(self.locale));
+            }
+            return;
         };
         let spe = self.arena.items[obj].enchantment;
         let it = self.the_xname_observe(obj);

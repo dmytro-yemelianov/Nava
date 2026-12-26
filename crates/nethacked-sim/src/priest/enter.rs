@@ -192,8 +192,9 @@ impl SimulationWorld {
         }
         self.arena.actors[mtmp].is_peaceful = false;
         self.set_malign(mtmp);
-        // flags.verbose is on
-        say(events, Messages::frightened_unable_to_move(loc));
+        if self.options.verbose {
+            say(events, Messages::frightened_unable_to_move(loc));
+        }
         let text = "being terrified of a ghost".to_string();
         let why = MultiReason::Dynamic(DynamicReason { m_id: 0, text });
         self.nomul_helpless(3, NoMoveMsg::RegainComposure, why);

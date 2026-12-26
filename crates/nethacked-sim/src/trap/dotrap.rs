@@ -11,7 +11,6 @@ use super::hit::TrapHit;
 use super::make::undestroyable_trap;
 use super::pits::is_hole;
 use crate::events::GameEvent;
-use crate::memory::trapname;
 use crate::mon_types::MTrap;
 use crate::mtrap::mintrapflags::{
     FAILEDUNTRAP, FORCEBUNGLE, FORCETRAP, HURTLING, TOOKPLUNGE, VIASITTING,
@@ -107,20 +106,25 @@ impl SimulationWorld {
             // The "air currents" message is still appropriate -- even when the
             // hero isn't flying or levitating -- because it conveys the reason
             // why the player cannot escape the trap
-            let line = Messages::air_currents_pull_into(by_you, trapname(ttype), self.locale);
+            let line = Messages::air_currents_pull_into(
+                by_you,
+                crate::memory::true_trapname(ttype),
+                self.locale,
+            );
             say(events, &line);
         } else if !forcetrap {
             let owner = (by_you, ttype == TrapType::Arrow);
             if ttype.floor_trigger() && self.check_in_air(self.player_id, trflags) {
                 if already_seen {
                     let verb = self.u_locomotion("step");
-                    let line = Messages::go_over_trap(&verb, owner, trapname(ttype), self.locale);
+                    let line =
+                        Messages::go_over_trap(&verb, owner, &self.trapname(ttype), self.locale);
                     say(events, &line);
                 }
                 return;
             }
             if already_seen && self.escapes_trap(trap, ttype, trflags) {
-                let line = Messages::escape_trap(owner, trapname(ttype), self.locale);
+                let line = Messages::escape_trap(owner, &self.trapname(ttype), self.locale);
                 say(events, &line);
                 return;
             }
@@ -237,8 +241,11 @@ impl SimulationWorld {
             if is_pit(tt) {
                 let line = |v: &_, l| Messages::mon_climbs_out_of_pit(v, easily, l);
                 self.mon_says(mon, line, events);
-            } else if matches!(tt, TrapType::BearTrap | TrapType::Web) {
-                let line = |v: &_, l| Messages::mon_pulls_free_of(v, trapname(tt), l);
+            } else if matches!(tt, TrapType::BearTrap | TrapType::Web)
+                && self.canseemon(&self.arena.actors[mon])
+            {
+                let name = self.trapname(tt);
+                let line = |v: &_, l| Messages::mon_pulls_free_of(v, &name, l);
                 self.mon_says(mon, line, events);
             }
             self.arena.actors[mon].mon.mtrapped = false;

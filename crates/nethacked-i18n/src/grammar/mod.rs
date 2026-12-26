@@ -9,7 +9,7 @@ mod articles;
 mod number;
 mod verbs;
 
-pub use articles::{an, cap_an, cap_the, just_an, the};
+pub use articles::{an, cap_an, cap_the, just_an, the, the_with_fruits};
 pub use number::{makeplural, makesingular};
 pub use verbs::{otense, vtense};
 

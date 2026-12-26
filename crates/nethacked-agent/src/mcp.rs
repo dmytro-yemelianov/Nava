@@ -114,6 +114,10 @@ pub const M7_STEP_ACTIONS: &[&str] = &[
     "tin_here",
     "terrain",
     "genocided",
+    "attributes",
+    "conduct",
+    "vanquished",
+    "chronicle",
 ];
 
 /// The tools, scrolls, wands and doors, also in the schema enum: without

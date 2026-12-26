@@ -403,7 +403,7 @@ impl SimulationWorld {
     // C: part of polyself.c polymon
     fn say_form_commands(&mut self, events: &mut Vec<GameEvent>) {
         // selftouch may have made her another monster
-        let Some(uptr) = self.youmonst_data() else {
+        let Some(uptr) = self.youmonst_data().filter(|_| self.options.verbose) else {
             return;
         };
         let might_hide = is_hider(uptr) || hides_under(uptr);

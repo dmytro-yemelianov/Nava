@@ -23,8 +23,8 @@ impl SimulationWorld {
         let scroll = c_oclass(ItemClass::Scroll);
         let mut caught = None;
         // any monster-induced explosion, or a player-induced one other than
-        // a scroll of fire; not modelled: flags.verbose off
-        if b.kind < 0 || b.olet != scroll {
+        // a scroll of fire
+        if self.options.verbose && (b.kind < 0 || b.olet != scroll) {
             // not modelled: do_hallu's rndmonnam (reported)
             say(
                 events,

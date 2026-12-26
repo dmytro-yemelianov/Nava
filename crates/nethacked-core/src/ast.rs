@@ -158,6 +158,14 @@ pub enum ActionAst {
     Terrain,
     /// `#genocided` (C `dogenocided`).
     ListGenocided,
+    /// `^X` (C `doattributes`).
+    Attributes,
+    /// `#conduct` (C `doconduct`).
+    Conduct,
+    /// `#vanquished` (C `dovanquished`).
+    Vanquished,
+    /// `#chronicle` (C `do_gamelog`).
+    Chronicle,
     /// Engrave with a carried object (C `doengrave`'s `getobj`).
     EngraveWith {
         item_index: usize,

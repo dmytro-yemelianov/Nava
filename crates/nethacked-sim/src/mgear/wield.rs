@@ -76,6 +76,25 @@ impl SimulationWorld {
         })
     }
 
+    /// C `pronoun_gender(mtmp, PRONOUN_NO_IT | PRONOUN_HALLU)`, which picks
+    /// `noit_mhim`: seen or not.
+    // C: mondata.c pronoun_gender
+    pub(crate) fn noit_gender(&mut self, mon: ActorId) -> MonGender {
+        if self.hallucination() {
+            return self.mon_gender(mon);
+        }
+        let m = &self.arena.actors[mon];
+        let person = self
+            .ruleset
+            .monster_for_actor(m)
+            .is_some_and(|d| !is_neuter(d) && (humanoid(d) || d.is_unique || type_is_pname(d)));
+        match (person, m.sex) {
+            (false, _) => MonGender::Neuter,
+            (true, Some(nethacked_arena::ActorSex::Female)) => MonGender::Female,
+            (true, _) => MonGender::Male,
+        }
+    }
+
     /// C `pronoun_gender(mtmp, PRONOUN_HALLU)`, which picks `mhis`.
     // C: mondata.c pronoun_gender
     pub(crate) fn mon_gender(&mut self, mon: ActorId) -> MonGender {

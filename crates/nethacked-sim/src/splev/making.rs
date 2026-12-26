@@ -24,6 +24,8 @@ pub struct Achieveo {
     pub mines_prize_otyp: Option<ItemKindId>,
     pub soko_prize_oid: u32,
     pub soko_prize_otyp: Option<ItemKindId>,
+    /// C `minetn_reached`: the Mine Town achievement has been looked for.
+    pub minetn_reached: bool,
 }
 
 impl Achieveo {

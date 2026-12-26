@@ -307,7 +307,8 @@ impl SimulationWorld {
             let told = self.artifact_hit(Some(magr), mdef, mwep, &mut mhm.damage, dieroll, events);
             if !told {
                 if self.attack.vis {
-                    let whom = mon_nam_too(&self.monster_view(mdef), mdef == magr, self.locale);
+                    let same = (mdef == magr).then(|| self.pronoun_sex(mdef));
+                    let whom = mon_nam_too(&self.monster_view(mdef), same, self.locale);
                     let who = self.monster_view(magr);
                     say(events, &Messages::mon_hits_mon(&who, &whom, self.locale));
                 }

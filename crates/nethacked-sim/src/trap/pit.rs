@@ -358,9 +358,9 @@ impl SimulationWorld {
 
     /// C `climb_pit()`: the hero tries to leave the pit.
     // not modelled: `trapname` of a hallucinating hero, whose pit has another name (M8);
-    // the display's flush (the interface); the option `verbose`, on (M8)
+    // the display's flush (the interface)
     // C: trap.c climb_pit
-    pub(crate) fn climb_pit(&mut self, events: &mut Vec<GameEvent>) {
+    pub(crate) fn climb_pit(&mut self, by_command: bool, events: &mut Vec<GameEvent>) {
         if !self.plight.in_pit() {
             return;
         }
@@ -392,6 +392,8 @@ impl SimulationWorld {
             say(events, Messages::to_the_edge_of_the_pit(how, locale));
             self.fill_pit(here, events);
             self.vision.full_recalc = true; // vision limits change
+        } else if !(by_command || self.options.verbose) {
+            // C tells of a pit not climbed out of for `<`, else with `verbose`
         } else if let Some(steed) = self.usteed() {
             let steed = nethacked_i18n::monnam::y_monnam_cap(&self.monster_view(steed), locale);
             self.norep(events, &Messages::still_in_a_pit(Some(&steed), locale));

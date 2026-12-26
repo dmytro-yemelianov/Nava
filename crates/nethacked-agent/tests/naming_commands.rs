@@ -723,7 +723,7 @@ fn a_count_asks_for_the_order_first() {
         list[0].ends_with("alphabetical across all classes"),
         "{list:?}"
     );
-    assert_eq!(s.world().discosort, 'a');
+    assert_eq!(s.world().options.discosort, 'a');
     // the order stays, an escape ends the command, and no pick keeps it
     s.command(Command::Discoveries, &[across, Answer::Cancel]);
     assert_eq!(page(s.command(Command::Discoveries, &[])), list);

@@ -411,6 +411,14 @@ impl Messages {
         }
     }
 
+    /// C `wield_tool` of a welded weapon without `flags.verbose`.
+    pub fn cant_do_that(locale: Locale) -> &'static str {
+        match locale {
+            Locale::En => "You can't do that.",
+            Locale::Uk => "Ви не можете цього зробити.",
+        }
+    }
+
     /// C `wield_tool` (wield.c:711): "Since your weapon is welded to your
     /// hand, you cannot apply that pick-axe."
     pub fn tool_weapon_welded(hands: bool, verb: &str, o: &ObjView, locale: Locale) -> String {

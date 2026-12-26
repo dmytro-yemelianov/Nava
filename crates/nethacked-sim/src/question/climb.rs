@@ -57,7 +57,7 @@ impl SimulationWorld {
         }
         // "up" to get out of a pit...
         if self.plight.utrap != 0 && self.plight.utraptype == UTrapType::Pit {
-            self.climb_pit(events);
+            self.climb_pit(true, events);
             self.scheduler.hero_act(NORMAL_SPEED);
             return;
         }

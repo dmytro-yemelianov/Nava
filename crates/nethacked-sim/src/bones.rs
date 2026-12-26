@@ -119,7 +119,7 @@ impl SimulationWorld {
 
         if let Some(idx) = self.bones_storage.iter().position(|b| b.depth == depth_val) {
             let bones = self.bones_storage.remove(idx);
-
+            self.progress.history.roleplay.numbones += 1;
             // 1. Spawn the vengeful ghost at the death site
             self.make_bones_ghost(&bones, &mut events);
 

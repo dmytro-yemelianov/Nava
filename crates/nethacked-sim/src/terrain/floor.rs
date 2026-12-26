@@ -138,7 +138,7 @@ impl SimulationWorld {
             let dmg = self.d(if resists { 1 } else { 3 }, 6) as i32;
             let dmg = maybe_half_phys(dmg, self.half_physical_damage());
             self.losehp(dmg, Killer::by("molten lava"), events);
-        } else if !fills_up && sees {
+        } else if !fills_up && self.options.verbose && sees {
             say(events, FloorLine::SinksWithoutTrace.text(self.locale));
         }
     }

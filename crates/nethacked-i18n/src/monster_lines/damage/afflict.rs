@@ -353,7 +353,13 @@ impl Messages {
         if let (1, Some(pronoun)) = (i, inviting) {
             match locale {
                 Locale::En => t.push_str(&format!("  {pronoun} inviting you in.")),
-                Locale::Uk => t.push_str(&format!("  {pronoun} запрошує вас усередину.")),
+                Locale::Uk => {
+                    let verb = match pronoun {
+                        "Вони" => "запрошують",
+                        _ => "запрошує",
+                    };
+                    t.push_str(&format!("  {pronoun} {verb} вас усередину."))
+                }
             }
         }
         t

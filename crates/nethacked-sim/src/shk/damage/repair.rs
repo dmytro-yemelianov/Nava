@@ -9,7 +9,7 @@ use nethacked_i18n::{BallLine, Messages};
 use nethacked_types::{Coord, DoorState, Tile, TrapType};
 
 use crate::events::GameEvent;
-use crate::memory::trapname;
+use crate::memory::true_trapname;
 use crate::monmove::isok;
 use crate::props::effects::dist2;
 use crate::throw::flight::closed_door;
@@ -149,7 +149,7 @@ impl SimulationWorld {
             say(events, &line);
         } else if !catchup && tseen && self.cansee(at) {
             let pit = matches!(ttyp, TrapType::Hole | TrapType::Pit | TrapType::SpikedPit);
-            let line = Messages::shk_trap_mended(trapname(ttyp), pit, self.locale);
+            let line = Messages::shk_trap_mended(true_trapname(ttyp), pit, self.locale);
             say(events, &line);
         }
         if let Some(otmp) = kept {

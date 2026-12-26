@@ -32,9 +32,8 @@ impl SimulationWorld {
         ruleset: Arc<Ruleset>,
         ruleset_ref: RulesetRef,
     ) -> Self {
-        let (level, mut arena, stream) = blank_world(stream);
-        let player_id = ruleset.spawn_player_character(&config, level.stairs_up, &mut arena);
-        let mut sim = Self {
+        let (level, arena, stream, player_id) = blank_world(stream, &config, &ruleset);
+        let sim = Self {
             alignment_record: initial_record(&ruleset, &config),
             objects: crate::obj_classes::ObjClasses::new(&ruleset),
             ruleset,
@@ -73,6 +72,7 @@ impl SimulationWorld {
             role_id: Some(config.role),
             pantheon: None,
             rng: stream.rng,
+            display: crate::display::DisplayStream::new(stream.seed),
             seed: stream.seed,
             event_log: Default::default(),
             max_event_log_len: Some(DEFAULT_MAX_EVENT_LOG_LEN),
@@ -85,7 +85,8 @@ impl SimulationWorld {
             lastinvnr: default_lastinvnr(),
             pickup_encumbrance: 0,
             pending: None,
-            discosort: default_discosort(),
+            options: Default::default(),
+            play_mode: Default::default(),
             births: Default::default(),
             mvflags: Default::default(),
             pack_mvflags: Default::default(),
@@ -113,8 +114,14 @@ impl SimulationWorld {
             #[cfg(feature = "oracle")]
             replay: Default::default(),
         };
-        sim.newgame(player_id, &config);
-        sim
+        sim.begun(player_id, &config)
+    }
+
+    /// The world after `newgame`.
+    fn begun(mut self, player_id: ActorId, config: &CharacterConfig) -> Self {
+        self.progress.history.started_female = config.gender == nethacked_data::Gender::Female;
+        self.newgame(player_id, config);
+        self
     }
 
     /// C `u_init_misc`: `u.umonnum = u.umonster = gu.urole.mnum`.
@@ -176,6 +183,12 @@ impl SimulationWorld {
 }
 
 /// The empty level and arena a new game starts on, with its stream.
-fn blank_world(stream: impl Into<Stream>) -> (DungeonLevel, EntityArena, Stream) {
-    (DungeonLevel::default(), EntityArena::new(), stream.into())
+fn blank_world(
+    stream: impl Into<Stream>,
+    config: &CharacterConfig,
+    ruleset: &Ruleset,
+) -> (DungeonLevel, EntityArena, Stream, ActorId) {
+    let (level, mut arena) = (DungeonLevel::default(), EntityArena::new());
+    let player_id = ruleset.spawn_player_character(config, level.stairs_up, &mut arena);
+    (level, arena, stream.into(), player_id)
 }

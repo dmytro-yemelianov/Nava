@@ -412,9 +412,8 @@ fn a_hallucinating_hero_owed_in_a_currency_of_one_draw() {
         .items
         .retain(|_, i| i.location != ItemLocation::CarriedBy(w.player_id));
     eshk(&mut w, shk).robbed = 20;
-    // the id of the gold he takes; the draw of noit_mhim after the currency's, rn2(4), is not
-    // modelled (M8)
-    tape(&mut w, &[("rnd", 2, 1), CHIT]);
+    // the id of the gold he takes, the currency's draw, then noit_mhim's rn2(4)
+    tape(&mut w, &[("rnd", 2, 1), CHIT, ("rn2", 4, 0)]);
     let (taken, lines) = paybill(&mut w, Coord::new_unchecked(21, 8), 1);
     assert_eq!((taken, w.player_gold, w.tape_left()), (false, 10, 0));
     assert!(

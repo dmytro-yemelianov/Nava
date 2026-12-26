@@ -187,8 +187,9 @@ pub(super) fn to_astral(actual: &mut SimulationWorld) -> Vec<GameEvent> {
         dnum: i16::MIN,
         ..astral
     };
-    let post = Messages::materialize_on_level(actual.locale); // flags.verbose
-    actual.schedule_goto((astral.dnum, astral.dlevel), 0, None, Some(post));
+    let post = Messages::materialize_on_level(actual.locale);
+    let post = actual.options.verbose.then_some(post);
+    actual.schedule_goto((astral.dnum, astral.dlevel), 0, None, post);
     actual.ask_teleport(TeleportStage::Level { trycnt: 1 }, TeleportAfter::Nothing);
     let events = actual.step_player_action(ActionAst::Answer(Reply::Quit));
     actual.dungeon.topology.earth_level = earth;

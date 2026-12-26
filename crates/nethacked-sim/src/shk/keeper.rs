@@ -11,7 +11,6 @@ use nethacked_core::alignlim;
 use nethacked_data::monster_tables::SHTYPES;
 use nethacked_data::MonsterSpeciesId as M;
 use nethacked_dungeon::room::{rtype::SHOPBASE, ROOMOFFSET};
-use nethacked_i18n::monnam::pronoun_gender;
 use nethacked_i18n::Messages;
 use nethacked_types::{BranchId, Coord};
 
@@ -48,8 +47,8 @@ impl SimulationWorld {
     }
 
     /// C `noit_mhis(mon)` and its kin: the pronoun of `mon` as if it were seen.
-    pub(super) fn noit_pronoun(&self, mon: ActorId, which: Pronoun) -> &'static str {
-        let sex = pronoun_gender(&self.monster_view(mon), true);
+    pub(super) fn noit_pronoun(&mut self, mon: ActorId, which: Pronoun) -> &'static str {
+        let sex = self.noit_sex(mon);
         match which {
             Pronoun::His => sex.his(self.locale),
             Pronoun::He => sex.he(self.locale),

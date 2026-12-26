@@ -10,7 +10,6 @@ use nethacked_types::{Coord, DamageType, TrapType, MAXULEV};
 
 use crate::attributes::Attr;
 use crate::events::GameEvent;
-use crate::memory::trapname;
 use crate::monmove::carry::WT_TOOMUCH_DIAGONAL;
 use crate::mtrap::mintrapflags::{FAILEDUNTRAP, NOWEBMSG};
 use crate::question::PendingQuestion;
@@ -233,7 +232,7 @@ impl SimulationWorld {
         if self.rnl(5) == 0 {
             let which = (self.trap_madeby_u(at), under_u);
             let web = ttype == TrapType::Web;
-            let line = Messages::trap_is_difficult(which, trapname(ttype), web, loc);
+            let line = Messages::trap_is_difficult(which, &self.trapname(ttype), web, loc);
             say(events, &line);
             return Disarm::Fails;
         }
@@ -287,7 +286,7 @@ impl SimulationWorld {
                 self.rider_cant_reach(steed, events);
                 return false;
             }
-            let line = Messages::unable_to_reach_trap(trapname(ttype), loc);
+            let line = Messages::unable_to_reach_trap(&self.trapname(ttype), loc);
             say(events, &line);
             return false;
         }

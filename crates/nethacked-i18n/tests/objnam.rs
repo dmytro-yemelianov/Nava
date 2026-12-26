@@ -463,8 +463,8 @@ fn type_names_show_the_look_and_the_heros_name() {
 
 #[test]
 fn the_only_fruit_is_cs_default() {
-    assert_eq!(fruitname(false), "slime mold");
-    assert_eq!(fruitname(true), "slime mold juice");
+    assert_eq!(fruitname("slime mold", false), "slime mold");
+    assert_eq!(fruitname("slime mold", true), "slime mold juice");
 }
 
 #[test]

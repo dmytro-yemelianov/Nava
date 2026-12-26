@@ -151,7 +151,7 @@ impl SimulationWorld {
         } else if let Some(m) = digger {
             let view = self.monster_view(m);
             say(events, &Messages::mon_digs(&view, hole, dug.surface, loc));
-        } else if seen {
+        } else if seen && self.options.verbose {
             let crumbles = dug.old.is_wall() || dug.old == Tile::Stone; // IS_STWALL
             say(
                 events,

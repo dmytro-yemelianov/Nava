@@ -16,7 +16,6 @@ impl SimulationWorld {
     /// `at`, where the trap `desttrap` may be. Whether the step goes on to
     /// `at`: all failures and most escapes leave her where she is. The caller
     /// calls [`Self::reset_utrap`] once `utrap` is 0.
-    // not modelled: the option `verbose`, on (M8)
     // C: hack.c trapmove
     pub(crate) fn trapmove(
         &mut self,
@@ -48,7 +47,7 @@ impl SimulationWorld {
                     return true; // move into adjacent pit
                 }
                 // try to escape; position stays same regardless of success
-                self.climb_pit(events);
+                self.climb_pit(false, events);
             }
             UTrapType::Web => self.held_in_web(steed, events),
             UTrapType::Lava => self.held_in_lava(at, steed, events),
@@ -69,7 +68,9 @@ impl SimulationWorld {
     }
 
     fn still_held(&self, held: HeldIn<'_>, steed: Option<&str>, events: &mut Vec<GameEvent>) {
-        self.norep(events, &Messages::held_in(held, steed, self.locale));
+        if self.options.verbose {
+            self.norep(events, &Messages::held_in(held, steed, self.locale));
+        }
     }
 
     /// `trapmove` out of a web.
@@ -119,7 +120,9 @@ impl SimulationWorld {
         if ball.is_some_and(|(_, cc)| dist2(at, cc) <= 2) {
             // ugly hack: some message, else the next "you are chained to the
             // buried ball" would be suppressed by Norep
-            self.norep(events, Messages::within_the_chains_reach(self.locale));
+            if self.options.verbose {
+                self.norep(events, Messages::within_the_chains_reach(self.locale));
+            }
             return true;
         }
         self.plight.utrap -= 1;
