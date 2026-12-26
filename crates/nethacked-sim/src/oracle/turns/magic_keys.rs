@@ -42,6 +42,7 @@ pub(super) fn magic_command(
         "^E" => Command::WizDetect,
         "^W" => Command::WizWish,
         "^X" => Command::Act(ActionAst::Attributes),
+        "X" => Command::Act(ActionAst::TwoWeapon),
         "a" => return applied(answers, world),
         "E" => return engraving(answers, world),
         // Escape as a command does nothing: it closed the window before it

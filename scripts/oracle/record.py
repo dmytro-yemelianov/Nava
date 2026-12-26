@@ -509,6 +509,25 @@ def build_trace(trace, name, meta, lines, seed=0):
     return cap_trace(header, out, cap)
 
 
+# the `cmd` lines that go on with a command: its answers, and the key after a prefix
+ANSWER_CMDS = tuple(f"cmd {w}" for w in ("yn ", "pick ", "pickrow ", "line ", "ext "))
+ANSWER_CMDS += ("cmd key \\\\n",)
+PREFIX_CMD = re.compile(r"cmd key ([mFGg]|\d)$")
+
+
+def whole_commands(body, n):
+    """How many of the first `n` lines of `body` end with a whole command: up to
+    the start of the last command that begins at or before line `n`; `n` where
+    none begins there (a startup trace has no `cmd` line)."""
+    end, prefixed = n, False
+    for i, ln in enumerate(body[:n + 1]):
+        if ln.startswith("cmd "):
+            if not (prefixed or ln == "cmd line" or ln.startswith(ANSWER_CMDS)):
+                end = i
+            prefixed = PREFIX_CMD.match(ln) is not None
+    return end
+
+
 def cap_trace(header, body, cap=CAP):
     text = "\n".join(header + body) + "\n"
     full = len(text.encode())
@@ -522,6 +541,7 @@ def cap_trace(header, body, cap=CAP):
         if size > cap:
             break
         kept.append(ln)
+    kept = body[:whole_commands(body, len(kept))]
     return "\n".join(header + kept) + "\n"
 
 

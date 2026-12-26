@@ -10,7 +10,7 @@ r1-death-novel	whole	8
 r1-death-novel-snuff	whole	9
 r1-death-novel-wee	whole	9
 r1-death-sandman	whole	30
-r1-delphi	differs Draw	1144
+r1-delphi	whole	1144
 r1-hallu-major	whole	1
 r1-hallu-minor	whole	1
 r1-level-10-major	whole	1
@@ -23,7 +23,7 @@ r1-major-part	whole	1
 r1-major-whole	whole	1
 r1-minor-after-major	whole	1
 r1-minor-after-minor	whole	1
-r1-minor-again	unplayed command 3: key "X" has no action in replay_turns
+r1-minor-again	whole	5
 r1-minor-paid	whole	1
 r1-minor-refused	whole	2
 r1-no-gold	whole	1

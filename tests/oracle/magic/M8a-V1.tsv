@@ -1,5 +1,5 @@
-v1-acid-breath	unplayed command 20: no key
-v1-altar-drop	unplayed command 7: no item '?'
+v1-acid-breath	whole	21
+v1-altar-drop	whole	10
 v1-altar-glows	whole	3
 v1-altar-water	whole	3
 v1-altar-water-cursed	whole	3
@@ -33,7 +33,7 @@ v1-glow-weld	whole	4
 v1-glow-wield	whole	4
 v1-hands-stop	whole	7
 v1-helm-opposite	whole	1
-v1-hit-by-acid	unplayed command 25: no key
+v1-hit-by-acid	whole	26
 v1-jump-lava	whole	4
 v1-kick-water	whole	2
 v1-lava-book	whole	3

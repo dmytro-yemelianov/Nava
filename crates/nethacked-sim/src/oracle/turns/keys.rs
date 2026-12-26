@@ -131,6 +131,15 @@ fn kick_from_the_saddle(key: &str, answers: &[&str], world: &SimulationWorld) ->
     })
 }
 
+/// A group with no key: a prefix that nothing followed does nothing.
+// C: cmd.c rhack reads a prefix and waits for the key it is for
+fn no_key(prefix: &str, count: u32) -> Result<(Command, u32), String> {
+    match prefix {
+        "" => Err("no key".into()),
+        _ => Ok((Command::Inventory, count)),
+    }
+}
+
 /// The recorded keys of one command as the engine's action; the count (digits) is returned too.
 fn action_of(
     keys: &[&str],
@@ -147,7 +156,7 @@ fn action_of(
         _ => ("", &rest[..]),
     };
     let Some(&key) = rest.last() else {
-        return Err("no key".into());
+        return no_key(prefix, count);
     };
     if let Some((dir, (dx, dy))) = direction(key) {
         let at = Coord::new_unchecked((hero.x as i64 + dx) as usize, (hero.y as i64 + dy) as usize);
@@ -355,10 +364,18 @@ pub(super) fn group_action(
         .filter(|g| !is_answer(g))
         .filter_map(|g| g.strip_prefix("key "))
         .collect();
-    let answers: Vec<&str> = (group.iter())
+    let mut answers: Vec<&str> = (group.iter())
         .filter(|g| is_answer(g))
         .map(String::as_str)
         .collect();
+    // C: invent.c getobj; `?` and `*` list the objects, and the letter is picked there
+    let picked;
+    if let ["yn ?" | "yn *", row, ..] = answers[..] {
+        if let Some(letter) = row.strip_prefix("pick ") {
+            picked = format!("yn {letter}");
+            answers.splice(0..2, [picked.as_str()]);
+        }
+    }
     action_of(&keys, &answers, world)
 }
 
