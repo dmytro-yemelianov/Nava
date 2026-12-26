@@ -159,7 +159,7 @@ fn lookat(w: &mut SimulationWorld, c: Coord, cell: Cell) -> (String, String) {
     }
     let loc = w.locale;
     let text = match cell.kind {
-        CellKind::Hero => return (w.self_lookat(), w.self_seen()),
+        CellKind::Hero => return (self_look(w), String::new()),
         // the interior of an engulfer is `lookat_creature`'s; a ray is never in the map
         CellKind::Monster | CellKind::Warning | CellKind::Swallow | CellKind::Zap => String::new(),
         CellKind::Object => w.look_at_object(c).unwrap_or_default(),
@@ -171,6 +171,17 @@ fn lookat(w: &mut SimulationWorld, c: Coord, cell: Cell) -> (String, String) {
         CellKind::Blank => t_explain("unexplored area", loc),
     };
     (text, String::new())
+}
+
+/// C `pager.c lookat` of the hero: the note of how she is perceived is part of
+/// the description itself, so it stands inside the parentheses.
+fn self_look(w: &mut SimulationWorld) -> String {
+    let mut text = w.self_lookat();
+    let seen = w.self_seen();
+    if !seen.is_empty() {
+        text.push_str(&Messages::seen_note(&seen, w.locale));
+    }
+    text
 }
 
 /// C `pager.c lookat` for the map symbol a mimic shows at `c`, in sight or
