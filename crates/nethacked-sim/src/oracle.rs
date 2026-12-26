@@ -175,6 +175,7 @@ fn parse_line(t: &mut Trace, line: &str) -> Result<(), String> {
         "step" => parse_step(&text).ok_or("bad step line")?,
         "draws" => TraceEvent::Draws(text.parse().map_err(|_| "bad draws line")?),
         "probe" => TraceEvent::Probe(text),
+        "word" => return Ok(()), // imagined words (M8a): O2 replays them
         t if STATE_TAGS.contains(&t) => TraceEvent::State {
             tag: t.to_string(),
             text,
