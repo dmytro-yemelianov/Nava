@@ -30,7 +30,7 @@ use keys::{
     answers_after, asked_replies, cursor_moved, cursor_reply, group_action, is_answer, is_prefix,
     is_setup, picked, travel_action, travel_picking, Command,
 };
-use pages::{compared, shows_a_page, ATTRIBUTES};
+use pages::{compared, shows_a_page, shows_a_passage, ATTRIBUTES};
 use play::play;
 use setup::{ends_at_die, looked, set_up, told_of_her_load};
 
@@ -180,7 +180,8 @@ impl Turns {
     fn note_window(&mut self, line: &str, menu: bool) {
         let line = line.trim_end();
         self.enlightened |= menu && line.ends_with(ATTRIBUTES);
-        let shown = self.enlightened || shows_a_page(&self.group, menu);
+        let novel = self.draws.last().is_some_and(|d| shows_a_passage(&d.site));
+        let shown = self.enlightened || novel || shows_a_page(&self.group, menu);
         if !self.touched.outlived && shown && compared(line) {
             self.msgs.push(line.to_string());
         }

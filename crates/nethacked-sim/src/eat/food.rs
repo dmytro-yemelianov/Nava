@@ -70,7 +70,8 @@ impl SimulationWorld {
         true
     }
 
-    /// C `current_fruit`: her own, the only one (named fruits are M8's).
+    /// Her own fruit, of the name she gives now.
+    // C: part of `fprefx` (eat.c)
     fn is_own_fruit(&self, otmp: ItemId) -> bool {
         let item = &self.arena.items[otmp];
         item.buc != Buc::Cursed && item.enchantment == self.progress.history.fruits.current

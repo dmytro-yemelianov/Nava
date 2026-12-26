@@ -1,9 +1,14 @@
 //! "a", "an" and "the" (C `objnam.c` `just_an` to `The`, `rumors.c CapitalMon`).
 
+use std::cell::RefCell;
+use std::sync::OnceLock;
+
+use nethacked_data::display_words::BOGUSMONS;
 use nethacked_types::generated::grammar::CAPITAL_MONS;
 
-use super::{is_vowel, starts_ci};
+use super::{is_vowel, makesingular, starts_ci};
 use crate::capitalize_first;
+use crate::monnam::display::{is_personal_code, Word};
 
 /// C: objnam.c just_an: the article of `s`, "", "a " or "an ".
 pub fn just_an(s: &str) -> &'static str {
@@ -48,6 +53,39 @@ pub fn cap_an(s: &str) -> String {
     capitalize_first(&an(s))
 }
 
+thread_local! {
+    /// C `gf.ffruit` as [`the`] asks it: see [`KnownFruits`].
+    static FRUITS: RefCell<Vec<String>> = const { RefCell::new(Vec::new()) };
+}
+
+/// While it lives, [`the`] knows these named fruits, on this thread alone;
+/// then those it knew before.
+#[must_use]
+pub struct KnownFruits(Vec<String>);
+
+impl KnownFruits {
+    /// `names` are the fruits that are not called as an artifact without
+    /// "the" is.
+    pub fn new(names: Vec<String>) -> Self {
+        KnownFruits(FRUITS.replace(names))
+    }
+}
+
+impl Drop for KnownFruits {
+    fn drop(&mut self) {
+        FRUITS.replace(std::mem::take(&mut self.0));
+    }
+}
+
+/// Whether `s` is a named fruit, one or many: no proper name even when it is
+/// capitalized.
+// C: part of `the` (objnam.c)
+fn is_known_fruit(s: &str) -> bool {
+    FRUITS.with_borrow(|fruits| {
+        !fruits.is_empty() && (fruits.iter().any(|f| f == s) || fruits.contains(&makesingular(s)))
+    })
+}
+
 /// C: objnam.c the: `s` after "the " where it needs one. For a subject built by
 /// `xname`; a monster name goes by `type_is_pname` instead.
 pub fn the(s: &str) -> String {
@@ -58,22 +96,14 @@ pub fn the(s: &str) -> String {
     if starts_ci(s, "the ") {
         return format!("t{}", &s[1..]);
     }
-    let insert_the = !s.as_bytes()[0].is_ascii_uppercase() || capital_mon(s) || proper_takes_the(s);
+    let insert_the = !s.as_bytes()[0].is_ascii_uppercase()
+        || capital_mon(s)
+        || is_known_fruit(s)
+        || proper_takes_the(s);
     if insert_the {
         format!("the {s}")
     } else {
         s.into()
-    }
-}
-
-/// C `the` where the fruits are known: a fruit's name takes "the" even when
-/// capitalized, unless `artifact` says that it is an artifact's too.
-// C: objnam.c the
-pub fn the_with_fruits(s: &str, fruits: &[&str], artifact: impl Fn(&str) -> bool) -> String {
-    if fruits.contains(&s) && !artifact(s) {
-        format!("the {s}")
-    } else {
-        the(s)
     }
 }
 
@@ -116,11 +146,24 @@ fn proper_takes_the(s: &str) -> bool {
 
 /// C: rumors.c CapitalMon: whether `word` starts with the capitalized name of a
 /// monster that takes "the", as a full word ("Angel", "Angel corpse", not "Angela").
-/// Not modelled: the hallucinatory names of the list (bogusmon, M8).
+/// So does a made-up monster's, unless it is one's own name.
 fn capital_mon(word: &str) -> bool {
     word.starts_with(|c: char| c.is_ascii_uppercase())
-        && CAPITAL_MONS.iter().any(|nam| {
+        && CAPITAL_MONS.iter().chain(capital_bogons()).any(|nam| {
             word.strip_prefix(nam)
                 .is_some_and(|rest| matches!(rest.as_bytes().first(), None | Some(b' ' | b'\'')))
         })
+}
+
+/// C: rumors.c init_CapMons, its second half: the capitalized names of
+/// dat/bogusmon.txt that are a kind's or a title.
+fn capital_bogons() -> &'static [&'static str] {
+    static NAMES: OnceLock<Vec<&'static str>> = OnceLock::new();
+    NAMES.get_or_init(|| {
+        let named = BOGUSMONS.iter().map(|line| Word::of_bogon(line));
+        let kinds = named.filter(|(name, code)| {
+            name.starts_with(|c: char| c.is_ascii_uppercase()) && !is_personal_code(*code)
+        });
+        kinds.map(|(name, _)| name).collect()
+    })
 }

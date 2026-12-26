@@ -149,7 +149,7 @@ impl SimulationWorld {
                 let there = pile.into_iter().find(|id| self.obj_idx(*id) == Some(otyp));
                 match there {
                     Some(id) => self.real_object(id),
-                    None => made_up(self.view_of_type(otyp, body, false)),
+                    None => made_up(self.view_of_type(otyp, body, None, false)),
                 }
             }
         }
@@ -158,7 +158,13 @@ impl SimulationWorld {
     /// One object of the type, made for its name alone; `near`, seen up
     /// close (next to a hero who sees).
     // C: part of `object_from_map` (pager.c)
-    fn view_of_type(&mut self, otyp: ObjIdx, body: Option<Mndx>, near: bool) -> ObjView {
+    fn view_of_type(
+        &mut self,
+        otyp: ObjIdx,
+        body: Option<Mndx>,
+        fruit: Option<i8>,
+        near: bool,
+    ) -> ObjView {
         let id = match otyp.kind() {
             Some(kind) => self.mksobj(kind, false, false),
             // a look that the shuffle gave to no type: any object of its class
@@ -166,6 +172,10 @@ impl SimulationWorld {
         };
         if body.is_some() {
             self.put_corpsenm(id, body);
+        }
+        if otyp.kind() == Some(K::SLIME_MOLD) {
+            let today = self.progress.history.fruits.current;
+            self.arena.items[id].enchantment = fruit.unwrap_or(today);
         }
         if self.oclass(id) == Some(ItemClass::Coin) {
             self.arena.items[id].quantity = 2; // to force pluralization
@@ -231,13 +241,15 @@ impl SimulationWorld {
         };
         // C: "if located at adjacent spot, mark it as having been seen up close"
         let near = at.is_adjacent(self.hero_coord()) && self.observes();
-        // a mimic as a corpse or a statue (has_mcorpsenm); a slime mold's
-        // fruit is C's only one (M8)
-        let body = self.arena.actors[mon].mon.mcorpsenm;
-        let body = body.filter(|_| otyp.kind() != Some(K::SLIME_MOLD));
+        // a mimic as a corpse or a statue (has_mcorpsenm), or the fruit that was
+        // the hero's when it took the shape
+        let number = self.arena.actors[mon].mon.mcorpsenm;
+        let is_fruit = otyp.kind() == Some(K::SLIME_MOLD);
+        let fruit = number.filter(|_| is_fruit).map(|n| n as i8);
+        let body = number.filter(|_| !is_fruit);
         let body = body.and_then(|m| self.species_index(MonsterSpeciesId(m as u16)));
         let known = near || self.arena.actors[mon].mon.m_ap_dknown;
-        let obj = made_up(self.view_of_type(otyp, body, known));
+        let obj = made_up(self.view_of_type(otyp, body, fruit, known));
         self.arena.actors[mon].mon.m_ap_dknown |= obj.view.dknown; // M_AP_F_DKNOWN
         Some(self.name_on_map(obj, at))
     }

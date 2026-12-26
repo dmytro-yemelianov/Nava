@@ -100,7 +100,6 @@ impl SimulationWorld {
     /// C `check_special_room`'s switch: the message of the special room `roomno` of type
     /// `rt`; false for the types of C's default (a temple, a shop, a vault), whose `rt`
     /// C sets to 0.
-    // not modelled: SetVoice of the Oracle (M8)
     // C: hack.c check_special_room
     fn special_room_message(
         &mut self,

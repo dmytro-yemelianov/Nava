@@ -8,7 +8,6 @@ use nethacked_types::{BranchId, ConductTracker};
 
 use super::loader::script_of;
 use super::{Trace, TraceEvent};
-use crate::fruit::Fruit;
 use crate::world::SimulationWorld;
 
 /// Applies the script's items before its `log on` to `world`.
@@ -17,7 +16,12 @@ pub(super) fn stage(world: &mut SimulationWorld, script: &str) {
     for line in lines.take_while(|l| *l != "log on") {
         // C: record.py gives it to the game as the option `fruit:`
         if let Some(name) = line.strip_prefix("@fruit ") {
-            start_fruit(world, name);
+            world.first_fruit(&unescaped(name));
+        } else if let Some(wish) = line.strip_prefix("line ") {
+            // `made` is on no state line: the wish for her fruit made one
+            let fruits = &mut world.progress.history.fruits;
+            let fid = fruits.from_name(wish, false).map(|f| f.fid);
+            fruits.made |= fid == Some(fruits.current);
         } else if let Some(item) = line.strip_prefix("set ") {
             item_of(world, item);
         }
@@ -83,7 +87,7 @@ fn item_of(world: &mut SimulationWorld, item: &str) {
             let n = words.next().and_then(|n| n.parse().ok()).unwrap_or(0);
             conduct(world, value, n);
         }
-        "fruit" => new_fruit(world, &value.replace('_', " ")),
+        "fruit" => world.change_fruit(&value.replace('_', " ")),
         // the state lines tell the rest
         _ => super::staged::item(world, key, value, words.next().and_then(|n| n.parse().ok())),
     }
@@ -127,36 +131,16 @@ fn counted<'a>(c: &'a mut ConductTracker, field: &str) -> Option<&'a mut u32> {
     })
 }
 
-// not modelled: fruitadd's singular and "candied" forms (M8, card R2)
-/// The fruit of the game's start: the only one, of id 1.
-// C: options.c fruitadd
-fn start_fruit(world: &mut SimulationWorld, name: &str) {
-    let fruits = &mut world.progress.history.fruits;
-    fruits.pl_fruit = name.to_string();
-    for fruit in fruits.list.iter_mut().filter(|f| f.fid == 1) {
-        fruit.name = name.to_string();
+/// The text of a script's `@fruit`, whose `\xNN` record.py turns into its byte.
+fn unescaped(text: &str) -> String {
+    let mut parts = text.split("\\x");
+    let mut out = parts.next().unwrap_or_default().to_string();
+    for part in parts {
+        let code = part
+            .get(..2)
+            .and_then(|hex| u8::from_str_radix(hex, 16).ok());
+        out.extend(code.map(char::from));
+        out += part.get(2..).unwrap_or_default();
     }
-}
-
-/// A fruit named during the game: it replaces the current one while none of
-/// that was made, else it takes a new id.
-// C: options.c fruitadd
-fn new_fruit(world: &mut SimulationWorld, name: &str) {
-    let fruits = &mut world.progress.history.fruits;
-    fruits.pl_fruit = name.to_string();
-    if let Some(had) = fruits.from_name(name) {
-        fruits.current = had.fid;
-        return;
-    }
-    if !fruits.made {
-        let current = fruits.current;
-        for fruit in fruits.list.iter_mut().filter(|f| f.fid == current) {
-            fruit.name = name.to_string();
-        }
-        return;
-    }
-    let fid = fruits.list.iter().map(|f| f.fid).max().unwrap_or(0) + 1;
-    let name = name.to_string();
-    fruits.list.push(Fruit { fid, name });
-    fruits.current = fid;
+    out
 }

@@ -43,6 +43,20 @@ impl SimulationWorld {
     /// a trace has it and the game never does.
     // C: zap.c makewish
     pub fn wish_for(&mut self, line: &str, wizard: bool) -> Vec<GameEvent> {
+        // C: wizcmds.c wiz_wish
+        let verbose = self.options.verbose;
+        self.options.verbose &= !matches!(
+            &self.pending,
+            Some(PendingQuestion::Wish(q)) if q.giver == WishGiver::Debug
+        );
+        let events = self.wish_line(line, wizard);
+        self.options.verbose = verbose;
+        events
+    }
+
+    /// The turn itself.
+    // C: part of `makewish` (zap.c)
+    fn wish_line(&mut self, line: &str, wizard: bool) -> Vec<GameEvent> {
         let mut events = Vec::new();
         let Some(PendingQuestion::Wish(WishQuestion { tries, .. })) = self.pending else {
             return events;

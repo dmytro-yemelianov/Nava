@@ -32,7 +32,6 @@ use nethacked_arena::{CorpseSpecies, ItemId, ItemLocation, ItemRecord, ObjState}
 use nethacked_data::items::create_item_record;
 use nethacked_data::object_tables::DKNOWNS;
 use nethacked_data::{objclass_of, ItemDef, ItemKindId as K, Material};
-use nethacked_types::generated::grammar::SIR_TERRY_NOVELS;
 use nethacked_types::ONAME_RANDOM;
 use nethacked_types::{BranchId, Buc, ItemClass};
 
@@ -182,7 +181,7 @@ impl SimulationWorld {
             // boulder and a potion (here that is None), and leashmon (0 as made).
             Some(K::POT_OIL) => self.arena.items[id].obj.age = MAX_OIL_IN_FLASK,
             Some(K::SPE_NOVEL) => {
-                let title = self.noveltitle(None).1;
+                let title = self.noveltitle_of(id);
                 self.oname(id, title);
             }
             _ => {}
@@ -284,14 +283,5 @@ impl SimulationWorld {
             ),
             |o| objclass_of(o).uses_known,
         )
-    }
-
-    /// C `noveltitle(&novidx)`: a novel's number and title; a draw either
-    /// way, kept when `novidx` names no title.
-    // C: do_name.c noveltitle
-    pub fn noveltitle(&mut self, novidx: Option<usize>) -> (usize, &'static str) {
-        let j = self.rn2(SIR_TERRY_NOVELS.len() as u32) as usize;
-        let j = novidx.filter(|&n| n < SIR_TERRY_NOVELS.len()).unwrap_or(j);
-        (j, SIR_TERRY_NOVELS[j])
     }
 }

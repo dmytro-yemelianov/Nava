@@ -113,7 +113,7 @@ impl SimulationWorld {
             d.contents = TinContents::Spinach;
             return d.found(K::TIN);
         }
-        if d.fruit(&self.progress.history.fruits.name(false)) {
+        if self.by_fruit(d) {
             return d.found(K::SLIME_MOLD);
         }
         if let (None, Some(actualn)) = (d.oclass, d.actualn) {
@@ -135,6 +135,15 @@ impl SimulationWorld {
             }
         }
         Goto::Wiztrap
+    }
+
+    /// Whether the line is one of the game's fruits, which the wish takes.
+    // C: part of `readobjnam_postparse3` (objnam.c)
+    fn by_fruit(&self, d: &mut WishData) -> bool {
+        let fruits = &self.progress.history.fruits.list;
+        let found = fruits.iter().find(|f| d.fruit(&f.name)).map(|f| f.fid);
+        d.ftype = found.unwrap_or(d.ftype);
+        found.is_some()
     }
 
     /// The four lookups of C `readobjnam_postparse3`: the name, the look, the
@@ -194,17 +203,11 @@ impl SimulationWorld {
 
     /// Whether `name` means the type at `i`. "foo" also means "bar of foo",
     /// but "opening" no Bell of Opening, and a pudding's name no glob of it.
-    /// The looks that belong to no type mean nothing. The slime mold's row is
-    /// named "fruit" while a game runs: "slime mold" is only the hero's fruit.
+    /// The looks that belong to no type mean nothing. "Slime mold"
+    /// is only the hero's fruit.
     // C: objnam.c rnd_otyp_by_namedesc
-    // C: options.c initoptions_finish
     fn means(&self, name: &[u8], i: ObjIdx) -> bool {
-        let real = if i == K::SLIME_MOLD.obj_index() {
-            Some("fruit".into())
-        } else {
-            self.type_view(i).actual
-        };
-        let Some(real) = real else {
+        let Some(real) = self.name_in_play(i) else {
             return false;
         };
         let check_of = strstri(name, " of ").is_none();
@@ -244,8 +247,7 @@ impl SimulationWorld {
 
 impl WishData {
     /// Whether the line, without what C lets a fruit have before its name,
-    /// is the fruit `fname` (C `gf.ffruit`, which holds one fruit here). Not
-    /// modelled: named fruits and the fruits of bones (M8).
+    /// is the fruit `fname`, one or many.
     // C: objnam.c readobjnam_postparse3
     pub(super) fn fruit(&mut self, fname: &str) -> bool {
         let (mut cntf, mut blessedf, mut iscursedf) = (0, false, false);
@@ -300,8 +302,6 @@ impl WishData {
 mod tests {
     use super::*;
 
-    /// The hero's fruit is a slime mold until fruits can be named (M8); the
-    /// loop takes any name.
     #[test]
     fn a_fruit_takes_its_own_prefixes() {
         let mut d = WishData::new("2 blessed partly eaten kiwis");

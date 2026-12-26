@@ -31,6 +31,7 @@ mod level; // the words a new level is made with (L3)
 mod listen; // the stethoscope and the tipped hat
 mod lock; // locks and boxes: picking, forcing, doors (M6a L1)
 mod lock_doors; // doors held shut or blocked (M6a L1)
+mod lore; // the Oracle and the novels (M8a R1)
 mod marker; // writing with a marker (M7a G1)
 mod meal; // what monsters pick up and eat
 mod minion; // demons and minions
@@ -99,6 +100,7 @@ pub use leash::{HeldByPet, LeashLine, LeashedTo, MagicSound, NoLeash, WhistleLin
 pub use listen::{DeadJim, FoundOut, StatueHealth, SteSound, SteWords, TipLine};
 pub use lock::{BoxVerb, Forcing, LockAct, LockWork, NoForce, NoLock, NoLonger};
 pub use lock_doors::DoorHands;
+pub use lore::{LoreLine, Telling};
 pub use marker::{MarkerLine, Paper};
 pub use meal::{Fading, MealGift, MealSound};
 pub use minion::Environ;

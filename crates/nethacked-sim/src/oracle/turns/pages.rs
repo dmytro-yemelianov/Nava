@@ -28,6 +28,12 @@ pub(super) fn shows_a_page(group: &[String], menu: bool) -> bool {
     !menu && group.iter().any(|g| commands.contains(&g.as_str()))
 }
 
+/// Whether a window after the draw at `site` is a novel's passage.
+// C: files.c read_tribute, choose_passage
+pub(super) fn shows_a_passage(site: &str) -> bool {
+    site.contains("choose_passage")
+}
+
 /// Whether the line is compared.
 pub(super) fn compared(line: &str) -> bool {
     !line.trim_start().starts_with(ELAPSED)

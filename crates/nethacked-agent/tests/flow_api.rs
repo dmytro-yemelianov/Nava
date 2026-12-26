@@ -21,6 +21,7 @@ fn wizard() -> CharacterConfig {
         gender: Gender::Male,
         alignment: Alignment::Neutral,
         pettype: Default::default(),
+        fruit: String::new(),
     }
 }
 

@@ -17,6 +17,7 @@ mod state;
 pub(crate) mod text;
 
 pub use make::Wished;
+pub(crate) use names::name_to_mon;
 pub(crate) use prefix::SPE_LIM;
 pub(crate) use state::WT_IRON_BALL_INCR;
 pub(crate) use text::mungspaces;

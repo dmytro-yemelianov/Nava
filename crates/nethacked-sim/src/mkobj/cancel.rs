@@ -153,6 +153,7 @@ impl SimulationWorld {
     // C: zap.c blank_novel
     #[allow(clippy::ptr_arg)] // one shape for every port of the C zap
     pub(crate) fn blank_novel(&mut self, obj: ItemId, _events: &mut Vec<GameEvent>) {
+        self.arena.items[obj].obj.novelidx = None; // C's 0, which no spellbook uses
         self.arena.items[obj].obj.oname = None;
         self.container_weight(obj);
     }

@@ -10,16 +10,16 @@ Missing calls: observable (the callee or what it calls draws, prints or asks, so
 
 | Milestone of the file | Functions | Ported | Unported | Unported C lines | Missing calls: observable | silent |
 |---|---:|---:|---:|---:|---:|---:|
-| done | 3222 | 2735 | 487 | 13,760 | 179 | 763 |
+| done | 3222 | 2737 | 485 | 13,651 | 170 | 761 |
 | M6b | 338 | 320 | 18 | 541 | 1 | 59 |
 | M6c | 72 | 69 | 3 | 79 | 0 | 28 |
-| M8 | 262 | 108 | 154 | 6,151 | 21 | 52 |
-| ui | 1186 | 201 | 985 | 28,334 | 17 | 89 |
-| **all** | 5080 | 3433 | 1647 | 48,865 | 218 | 991 |
+| M8 | 262 | 111 | 151 | 6,002 | 20 | 53 |
+| ui | 1186 | 206 | 980 | 28,036 | 17 | 88 |
+| **all** | 5080 | 3443 | 1637 | 48,309 | 208 | 989 |
 
 ## The plan's tree (M8a)
 
-80 functions on the cards' **Ports** lines, 69 ported; 13 calls their Rust does not make and no marker excuses (0 observable, the rest silent; silent ones in italics); 5 unported functions they reach (52 C lines), 0 of them without an owner.
+80 functions on the cards' **Ports** lines, 77 ported; 12 calls their Rust does not make and no marker excuses (0 observable, the rest silent; silent ones in italics); 5 unported functions they reach (52 C lines), 0 of them without an owner.
 
 | Owner | Reached unported functions | C lines |
 |---|---:|---:|
@@ -55,16 +55,12 @@ Missing calls: observable (the callee or what it calls draws, prints or asks, so
 
 ### E2
 
-14 ports, 14 ported, 2 missing calls, 1 unported functions reached.
+14 ports, 14 ported, 2 missing calls, 0 unported functions reached.
 
 | Port | Missing calls |
 |---|---|
 | attrib.c `from_what` | *`is_art`* |
 | insight.c `attributes_enlightenment` | *`on_level`* |
-
-| Reached | Depth | From | C lines | Owner |
-|---|---:|---|---:|---|
-| objnam.c `reorder_fruit` | 1 | `attributes_enlightenment` | 32 | M8a card R2 |
 
 ### F1
 
@@ -80,7 +76,7 @@ Missing calls: observable (the callee or what it calls draws, prints or asks, so
 
 ### R1
 
-9 ports, 3 ported, 0 missing calls, 3 unported functions reached.
+9 ports, 8 ported, 0 missing calls, 3 unported functions reached.
 
 | Reached | Depth | From | C lines | Owner |
 |---|---:|---|---:|---|
@@ -90,11 +86,7 @@ Missing calls: observable (the callee or what it calls draws, prints or asks, so
 
 ### R2
 
-6 ports, 3 ported, 1 missing calls, 1 unported functions reached.
-
-| Port | Missing calls |
-|---|---|
-| options.c `fruitadd` | *`name_to_mon`* |
+6 ports, 6 ported, 0 missing calls, 1 unported functions reached.
 
 | Reached | Depth | From | C lines | Owner |
 |---|---:|---|---:|---|
@@ -199,7 +191,7 @@ Silent calls are in italics.
 | ball.c `drop_ball` | *`t_at`* |
 | ball.c `unplacebc_core` | *`on_level`* |
 | bones.c `drop_upon_death` | *`artifact_light`*, *`weight`*, `add_to_container`, `add_to_minv`, `curse`, `obj_extract_self`, `obj_no_longer_held`, `place_object` |
-| bones.c `resetobjs` | *`artifact_exists`*, *`cant_revive`*, *`dealloc_obj`*, *`exist_artifact`*, *`free_oname`*, *`get_obj_location`*, *`inside_shop`*, *`is_quest_artifact`*, *`tended_shop`*, *`weight`*, `curse`, `end_burn`, `obj_extract_self`, `set_corpsenm` |
+| bones.c `resetobjs` | *`artifact_exists`*, *`cant_revive`*, *`dealloc_obj`*, *`exist_artifact`*, *`free_oname`*, *`get_obj_location`*, *`inside_shop`*, *`is_quest_artifact`*, *`sanitize_name`*, *`tended_shop`*, *`weight`*, `curse`, `end_burn`, `obj_extract_self`, `set_corpsenm` |
 | bones.c `savebones` | *`dmonsfree`*, *`iter_mons`*, *`ledger_no`*, *`m_carrying`*, *`update_mlstmv`*, `drop_upon_death`, `m_dowear`, `mk_named_object`, `resetobjs` |
 | botl.c `bot_via_windowport` | *`acurr`*, *`money_cnt`*, *`unconscious`*, `near_capacity` |
 | botl.c `describe_level` | *`In_quest`*, *`dunlev`*, *`on_level`* |
@@ -592,7 +584,7 @@ Silent calls are in italics.
 | objnam.c `doname_base` | *`count_contents`* |
 | objnam.c `readobjnam` | *`consume_oeaten`*, *`genus`*, `obj_extract_self`, `place_object` |
 | objnam.c `readobjnam_postparse1` | `trapname` |
-| options.c `fruitadd` | *`name_to_mon`* |
+| objnam.c `the` | *`fruit_from_name`* |
 | options.c `initoptions_finish` | *`on_level`* |
 | pager.c `ice_descr` | *`db_under_typ`* |
 | pager.c `look_at_monster` | *`Mgender`*, *`dmgtype_fromattack`*, *`sticks`* |
@@ -740,7 +732,7 @@ Silent calls are in italics.
 | spell.c `cursed_book` | `rndcurse` |
 | spell.c `deadbook` | *`iter_mons`* |
 | spell.c `getspell` | *`cmdq_pop`* |
-| spell.c `study_book` | *`acurr`*, *`more_experienced`*, *`objdescr_is`*, *`set_occupation`*, `check_unpaid`, `cursed_book`, `discover_object`, `fall_asleep`, `learn` (callback), `newexplevel`, `noveltitle`, `record_achievement`, `trycall`, `useup` |
+| spell.c `study_book` | *`set_occupation`*, `learn` (callback) |
 | spell.c `throwspell` | *`on_level`* |
 | stairs.c `On_ladder` | *`stairway_at`* |
 | stairs.c `stairs_description` | *`dunlev`*, *`on_level`* |
@@ -848,7 +840,6 @@ Silent calls are in italics.
 | wield.c `setuwep` | *`is_art`* |
 | wizard.c `intervene` | *`on_level`* |
 | wizard.c `pick_nasty` | *`big_to_little`*, *`on_level`* |
-| wizcmds.c `wiz_wish` | `encumber_msg` |
 | worn.c `extract_from_minvent` | `obj_extract_self` |
 | worn.c `m_dowear_type` | *`is_art`* |
 | worn.c `mon_break_armor` | *`Mgender`* |

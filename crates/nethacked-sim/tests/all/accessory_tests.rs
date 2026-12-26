@@ -338,6 +338,7 @@ fn trace_world(t: &Trace) -> SimulationWorld {
         gender: Gender::Female,
         alignment: Alignment::Neutral,
         pettype: Default::default(),
+        fruit: String::new(),
     };
     let mut w = (1..)
         .map(|seed| SimulationWorld::new_with_character(seed, config.clone()))
