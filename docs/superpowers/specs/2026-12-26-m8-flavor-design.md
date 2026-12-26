@@ -48,6 +48,29 @@ The owner may change any of them.
    library, the highlights of C's status line, the debug-mode commands that
    only the C developers need.
 
+## The ground: wave 0
+
+Every part rests on it, whatever the cut into releases. Each item is one card.
+
+1. **The display's random stream.** C keeps two generators, and 19 of its files
+   besides `rnd.c` draw from the second. The world gets a second generator,
+   seeded and saved like the first. The two places that now draw from a copy of
+   the game's (`naming/floor.rs`, `naming/oname.rs`) move to it. A name asked for
+   by a read-only caller must still draw, so the stream needs an interior of its
+   own or a draw handed in by the caller; the card decides by the count of callers.
+2. **The helpers of hallucinated names on that stream**: `hcolor`, `hliquid`,
+   `rndmonnam` with the bogus names, `halu_gname`, `trapname`. The tables of
+   words are extracted from C, never typed.
+3. **The store of options.** One struct in the world with C's defaults, saved
+   with the game. Wave 0 holds only the fields that the markers of parts A and B read.
+4. **The mode of play**: normal, explore or debug. Today `wizard()` is false
+   outside the `oracle` feature.
+5. **A brief effect on squares** as an event, for the shield's flash, beams and
+   the marks of a target. A frontend may leave it out.
+6. **The achievements and the chronicle** as lists in the world.
+
+Exit of wave 0: no golden moves, since no rule of the game reads any of it yet.
+
 ## Open to the owner
 
 - The cut into three releases.
