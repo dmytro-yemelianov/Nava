@@ -132,9 +132,8 @@ impl SimulationWorld {
     /// carried container `container_index`: C `menu_loot`'s put-in of one
     /// object, which takes the turn even when `in_container` refuses it
     /// (pickup.c:3365-3376,3391).
-    // not modelled here: the menu's take-out (`out_container`, the command
-    // `TakeFromContainer`), and a count's `splitobj` and `unsplitobj`: the
-    // command puts a whole stack (M8)
+    // not modelled here: a count on the menu's take-out or put-in (`splitobj`,
+    // `unsplitobj`): the command moves a whole stack (M8)
     // C: pickup.c menu_loot
     pub(crate) fn handle_put_in_container(
         &mut self,
