@@ -321,6 +321,11 @@ class HeaderTests(unittest.TestCase):
                 wrong.append(trace.name)
         self.assertEqual(wrong, [])
 
+    def test_only_a_message_loses_its_addresses(self):
+        self.assertEqual(record.body_line("msg id=0x1032abcd0"), "msg id=0x?")
+        for line in ("poss 13,5 info=0x200000", "call mfndpos 61 flag=0x8440000"):
+            self.assertEqual(record.body_line(line), line)
+
 
 if __name__ == "__main__":
     unittest.main()
