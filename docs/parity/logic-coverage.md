@@ -9,7 +9,7 @@ Referenced is not the same as ported exactly.
 
 |  | Functions | Mechanics | Referenced | Tested |
 |---|---:|---:|---:|---:|
-| all | 5086 | 1664 | 1473 | 829 |
+| all | 5086 | 1664 | 1476 | 829 |
 
 ## By area
 
@@ -17,7 +17,7 @@ Referenced is not the same as ported exactly.
 |---|---:|---:|---:|---:|
 | combat | 251 | 169 | 169 | 107 |
 | hero | 229 | 90 | 89 | 36 |
-| interface | 1619 | 233 | 88 | 45 |
+| interface | 1619 | 233 | 91 | 45 |
 | items | 1305 | 541 | 517 | 262 |
 | levelgen | 572 | 125 | 115 | 37 |
 | monsters | 462 | 184 | 184 | 139 |
@@ -101,8 +101,8 @@ Referenced is not the same as ported exactly.
 | o_init.c | items | 27 | 7 | 7 | 4 |
 | objects.c | items | 1 | 0 | 0 | 0 |
 | objnam.c | items | 87 | 9 | 7 | 2 |
-| options.c | interface | 224 | 34 | 0 | 0 |
-| pager.c | interface | 46 | 10 | 1 | 1 |
+| options.c | interface | 224 | 34 | 1 | 0 |
+| pager.c | interface | 46 | 10 | 2 | 1 |
 | pickup.c | items | 66 | 32 | 27 | 19 |
 | pline.c | interface | 31 | 11 | 3 | 1 |
 | polyself.c | hero | 34 | 20 | 20 | 2 |
@@ -119,7 +119,7 @@ Referenced is not the same as ported exactly.
 | rip.c | interface | 2 | 0 | 0 | 0 |
 | rnd.c | interface | 15 | 4 | 4 | 3 |
 | role.c | hero | 47 | 12 | 12 | 3 |
-| rumors.c | interface | 17 | 5 | 2 | 0 |
+| rumors.c | interface | 17 | 5 | 3 | 0 |
 | save.c | interface | 26 | 5 | 2 | 2 |
 | selvar.c | interface | 26 | 5 | 5 | 0 |
 | sfbase.c | interface | 111 | 0 | 0 | 0 |

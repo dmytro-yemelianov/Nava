@@ -1,0 +1,24 @@
+; a1-mines-entry: entering the Gnomish Mines: the achievement and the chronicle
+@turns
+@want ^(menu|win) [^\n]*Gnomish Mines
+@lua -
+@retry 4
+@timeout 60
+@cap 400
+yn-default n
+setup
+key ^V
+line ?
+pick w
+probe
+log on
+key #
+ext conduct
+key \e
+key #
+ext chronicle
+key \e
+key #
+ext overview
+log off
+probe

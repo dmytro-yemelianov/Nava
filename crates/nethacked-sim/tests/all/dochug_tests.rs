@@ -331,7 +331,7 @@ const STOPS: &[(&str, usize, DiffKind, &str, &str)] = &[
     ("walk-traps-known", 14, DiffKind::Message, "oil lamp catches light", "the lamp burns; the trace does not say that she knows an oil lamp by its name, the engine's hero sees a lamp (M8)"),
     ("pet-nowhere", 5, DiffKind::Draw, "C made", "travel by the map of the debug mode's ^F: no line tells what the hero knows of the level (the debug mode's commands, M8)"),
     ("pet-cat", 257, DiffKind::Square, "pile.len", "the trace is older than the `timers` of an object (F151): when its lichen corpse rots away no line tells before it does (the kit's)"),
-    ("walk-hallu", 1, DiffKind::Message, "throws 2 darts", "Monnam of a hallucinating hero is a random name off the display generator (do_name.c rndmonnam); the engine says the true one (M8)"),
+    ("walk-hallu", 1, DiffKind::Word, "C made 1 imagined words", "Monnam of a hallucinating hero is a random name off the display generator (do_name.c rndmonnam); the engine does not ask for it (card V2)"),
 ];
 
 /// The row of [`STOPS`] the difference of `name` is.

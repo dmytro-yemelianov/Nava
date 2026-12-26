@@ -390,7 +390,9 @@ def check_probe_cut(ln):
 
 
 # C's `impossible()` prints an address (`del_light_source: ... id=0x1032...`),
-# which differs from run to run; the trace keeps the line without it.
+# which differs from run to run; the trace keeps the line without it.  Only a
+# message is rewritten: the `flag=` and `info=` of an mfndpos line are
+# numbers of the same shape (mfndpos.h NOTONL is 0x200000).
 POINTER = re.compile(r"\b0x[0-9a-f]{6,}\b")
 
 
@@ -406,7 +408,9 @@ def body_line(ln):
             raise RecordError(f"bad rng line: {ln}")
         # the kit renames a wrapped function to <name>_real: the draw is C's
         return f"rng {m.group(1)} @{re.sub('_real$', '', m.group(2))} {m.group(3) or '?:0'}"
-    return POINTER.sub("0x?", ln.rstrip())
+    if ln.startswith("msg "):
+        return POINTER.sub("0x?", ln.rstrip())
+    return ln.rstrip()
 
 
 def read_probe(lines):

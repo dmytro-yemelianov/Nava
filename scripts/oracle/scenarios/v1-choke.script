@@ -1,4 +1,5 @@
 ; v1-choke: hcolor: turning blue
+@turns
 @lua amulet-strangulation
 @want ^word hcolor .* @ choke_dialogue\(
 @seed 1268647712

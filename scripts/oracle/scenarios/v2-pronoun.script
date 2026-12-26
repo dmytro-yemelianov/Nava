@@ -1,0 +1,12 @@
+; v2-pronoun: a monster zaps itself: a hallucinated pronoun
+@turns
+@want ^msg [^\n]*zaps (himself|herself|itself|themselves|themself)
+@retry 30
+yn-default n
+setup
+set hallu 100
+probe
+log on
+repeat 12 key s
+log off
+probe

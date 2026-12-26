@@ -1,0 +1,43 @@
+r1-angry	differs Message	0
+r1-asleep	whole	2
+r1-cookie-blessed	whole	2
+r1-cookie-blind	whole	2
+r1-cookie-cursed	whole	2
+r1-cookie-hallu	whole	2
+r1-cookie-uncursed	whole	2
+r1-death-bare	differs Draw	0
+r1-death-novel	differs Draw	0
+r1-death-novel-snuff	differs Draw	1
+r1-death-novel-wee	differs Draw	1
+r1-death-sandman	differs Draw	1
+r1-delphi	differs Draw	1144
+r1-hallu-major	differs Draw	0
+r1-hallu-minor	differs Draw	0
+r1-level-10-major	differs Draw	0
+r1-level-10-minor	differs Draw	0
+r1-little-gold	differs Message	0
+r1-little-n	whole	2
+r1-major-after-minor	differs Draw	0
+r1-major-empty	differs Draw	0
+r1-major-part	differs Draw	0
+r1-major-whole	differs Draw	0
+r1-minor-after-major	differs Draw	0
+r1-minor-after-minor	differs Draw	0
+r1-minor-again	differs Draw	0
+r1-minor-paid	differs Draw	0
+r1-minor-refused	whole	2
+r1-no-gold	differs Message	0
+r1-novel-after-tribute	stub read_tribute	0
+r1-novel-blank	whole	4
+r1-novel-blind	whole	2
+r1-novel-confused	stub read_tribute	0
+r1-novel-hallu	stub read_tribute	0
+r1-novel-many	stub read_tribute	0
+r1-novel-read	stub read_tribute	0
+r1-novel-two	stub read_tribute	0
+r1-novel-wish-colour	stub read_tribute	2
+r1-novel-wish-guards	stub read_tribute	2
+r1-novel-wish-mort	stub read_tribute	2
+r1-novel-wish-snuff	stub read_tribute	2
+r1-novel-wish-wee	stub read_tribute	2
+r1-quit	whole	2

@@ -60,8 +60,12 @@ pub(super) enum Command {
     Act(ActionAst),
     /// `:` (C `dolook`), which takes no time and so has no action.
     Look,
-    /// `i` (C `ddoinv`): a window and no time.
+    /// Nothing for the engine to do: a key that only asked, or closed a window.
     Inventory,
+    /// `i` (C `ddoinv`): a window and no time.
+    Pack,
+    /// `#name` a monster: its square and the name.
+    NameMonster,
     /// `^E` (C `wiz_detect`): `findit`, and no time.
     WizDetect,
     /// `^W` (C `wiz_wish`), which takes no time.
@@ -70,18 +74,20 @@ pub(super) enum Command {
     ToAstral,
     /// `#polyself` of the debug mode, which takes no time.
     Polyself,
+    /// `#levelchange` of the debug mode to a higher level, which takes no time.
+    LevelChange(u32),
     /// `#wizcast` (C `dowizcast`) of the spell picked in its menu.
     WizCast(ItemKindId),
     /// A command the engine does not have: C's function and the card that
     /// calls it ([`super::magic_keys`]).
-    #[allow(dead_code)] // every command C was given has its action now
     NotPorted(&'static str, &'static str),
 }
 
 /// The answers C was given in the group beside the first `yn`, which picks a command's object
 /// or its direction.
 pub(super) fn asked_replies(group: &[String]) -> Vec<String> {
-    const TAKES_ONE: [&str; 12] = [
+    const TAKES_ONE: [&str; 13] = [
+        "ext chat", // the direction
         "ext ride",
         "ext rub",
         "ext wizcast",
@@ -162,7 +168,7 @@ fn action_of(
     }
     let action = match key {
         ":" => return Ok((Command::Look, count)),
-        "i" => return Ok((Command::Inventory, count)),
+        "i" => return Ok((Command::Pack, count)),
         "^V" if answers == ["line ?", "pickrow  astral:"] => return Ok((Command::ToAstral, count)),
         "s" => ActionAst::Search,
         "." => ActionAst::Wait,
@@ -295,7 +301,7 @@ fn escapes(line: &str) -> bool {
 
 /// The answers of a group whose cursor has picked its square, among its `keys`.
 pub(super) fn answers_after(keys: Vec<String>) -> impl Iterator<Item = String> {
-    let answers = ["yn ", "pick ", "pickrow "];
+    let answers = ["yn ", "pick ", "pickrow ", "line "];
     let of_cursor = |k: &String| !(escapes(k) || PICK_KEYS.contains(&k.as_str()));
     let after = keys.into_iter().skip_while(of_cursor);
     after.filter(move |k| answers.iter().any(|a| k.starts_with(a)))

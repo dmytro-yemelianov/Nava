@@ -13,11 +13,11 @@ dx-ball-for-object	whole	2
 dx-ball-for-trap	whole	2
 dx-ball-hallu-1	whole	4
 dx-ball-hallu-2	whole	4
-dx-ball-hallu-3	differs Message	0
+dx-ball-hallu-3	differs Word	0
 dx-ball-hallu-4	whole	4
 dx-ball-hallu-5	whole	4
 dx-ball-hallu-6	whole	4
-dx-ball-hallu-empty	differs Message	0
+dx-ball-hallu-empty	differs Word	0
 dx-ball-level-1	whole	3
 dx-ball-level-2	whole	3
 dx-ball-level-3	whole	3

@@ -1,0 +1,17 @@
+; v2-look-trap: far look at a seen pit while hallucinating
+@turns
+@want ^word trapname 
+@retry 30
+yn-default n
+setup
+set hallu 100
+probe
+log on
+key ;
+key l
+key .
+key ;
+key l
+key .
+log off
+probe

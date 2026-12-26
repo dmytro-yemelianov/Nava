@@ -118,6 +118,8 @@ impl CallArgs {
 pub enum DiffKind {
     Return,
     Draw,
+    /// An imagined word of the display's stream.
+    Word,
     Message,
     Poss,
     Mon,
