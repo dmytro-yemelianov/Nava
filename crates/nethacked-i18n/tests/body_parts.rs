@@ -64,3 +64,13 @@ fn an_irregular_plural_is_known() {
         assert_ne!(line, "Ваші руки зайняті!", "{many}");
     }
 }
+
+/// A form without hands is told so in the words of the hands it lacks.
+#[test]
+fn no_hands_are_hands_in_every_form() {
+    use nethacked_i18n::CannotLoot;
+    for part in ["pseudopod", "foreclaw", "hand"] {
+        let line = Messages::cannot_loot(CannotLoot::NoHands, part, UK);
+        assert_eq!(line, "У вас немає рук!", "{part}");
+    }
+}
