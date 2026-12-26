@@ -1,13 +1,24 @@
-//! What comes back to the hero's hand: C `return_throw_to_inv`.
+//! What comes back to the hero's hand: C `AutoReturn` and
+//! `return_throw_to_inv`.
 
 use nethacked_arena::ItemId;
-use nethacked_data::WornMask;
+use nethacked_data::{ItemKindId as K, RoleId, WornMask};
 
 use super::Shot;
 use crate::events::GameEvent;
 use crate::world::SimulationWorld;
 
 impl SimulationWorld {
+    /// C `AutoReturn(o, wmsk)`: the wielded aklys, a Valkyrie's wielded
+    /// Mjollnir (whose strength the caller checks) and any boomerang.
+    // C: dothrow.c AutoReturn
+    pub(super) fn auto_return(&self, obj: ItemId, wmsk: WornMask) -> bool {
+        let otyp = self.otyp(obj);
+        let mjollnir = self.is_art(Some(obj), "ART_MJOLLNIR") && self.role_is(RoleId::Valkyrie);
+        (wmsk.intersects(WornMask::W_WEP) && (otyp == Some(K::AKLYS) || mjollnir))
+            || otyp == Some(K::BOOMERANG)
+    }
+
     /// C `return_throw_to_inv`: the missile back in the pack, in the slot it
     /// left, or back in the stack it was split from. It merges with no other.
     // C: dothrow.c return_throw_to_inv

@@ -120,13 +120,11 @@ impl SimulationWorld {
             view.computed_for = Some(key);
             return view;
         }
-        if self.is_rogue_level() && !blind {
-            self.rogue_vision(&mut view, at);
-            view.computed_for = Some(key);
-            return view;
-        }
+        let rogue = self.is_rogue_level() && !blind;
         let submerged = key.plight.uinwater && !self.is_waterlevel() && !blind;
-        if submerged {
+        if rogue {
+            self.rogue_vision(&mut view, at);
+        } else if submerged {
             // only the squares around her that are under water too
             let wet = next_to(at).filter(|&c| self.is_pool(c));
             view.couldsee = wet.collect();
@@ -139,7 +137,7 @@ impl SimulationWorld {
             // also for a blind hero, so that monsters can see her
             view_from(grid, at, 0, &mut |c| view.couldsee.insert(c));
         }
-        if !blind {
+        if !blind && !rogue {
             let (xray, night) = (key.plight.xray_range, key.plight.nv_range);
             within(at, xray).for_each(|c| view.cansee.insert(c));
             // the water overrides night vision, not x-ray vision
@@ -147,6 +145,8 @@ impl SimulationWorld {
                 let near = within(at, night).filter(|c| night == 0 || view.couldsee.contains(*c));
                 near.for_each(|c| view.cansee.insert(c));
             }
+        }
+        if !blind {
             do_light_sources(&mut view, at, grid, &key.lamps);
             self.see_what_is_lit(&mut view, at, grid);
         }
@@ -155,7 +155,8 @@ impl SimulationWorld {
     }
 
     /// C `rogue_vision(next, rmin, rmax)`: on the Rogue level she sees the whole of the lit room
-    /// she is in, walls and all, and what is next to her; no lamp and no night vision help.
+    /// she is in, walls and all, and what is next to her. Of a dark room she has
+    /// COULD_SEE alone: the light sources come after it, night vision and x-ray vision do not.
     // not modelled: the walls of a lit room are seen from all sides, `seenv` (M8)
     // C: vision.c rogue_vision
     fn rogue_vision(&self, view: &mut Vision, at: Coord) {

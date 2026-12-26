@@ -9,7 +9,7 @@ Referenced is not the same as ported exactly.
 
 |  | Functions | Mechanics | Referenced | Tested |
 |---|---:|---:|---:|---:|
-| all | 5081 | 1664 | 1471 | 829 |
+| all | 5081 | 1664 | 1471 | 830 |
 
 ## By area
 
@@ -21,7 +21,7 @@ Referenced is not the same as ported exactly.
 | items | 1303 | 541 | 517 | 260 |
 | levelgen | 572 | 125 | 115 | 37 |
 | monsters | 462 | 184 | 183 | 141 |
-| world | 648 | 322 | 311 | 204 |
+| world | 648 | 322 | 311 | 205 |
 
 ## By file
 
@@ -137,7 +137,7 @@ Referenced is not the same as ported exactly.
 | symbols.c | interface | 27 | 1 | 0 | 0 |
 | sys.c | interface | 3 | 0 | 0 | 0 |
 | teleport.c | world | 37 | 23 | 22 | 20 |
-| timeout.c | world | 54 | 19 | 19 | 10 |
+| timeout.c | world | 54 | 19 | 19 | 11 |
 | topten.c | interface | 24 | 2 | 2 | 0 |
 | track.c | world | 6 | 0 | 0 | 0 |
 | trap.c | world | 124 | 73 | 73 | 52 |

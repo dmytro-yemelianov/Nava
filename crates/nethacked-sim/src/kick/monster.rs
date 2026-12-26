@@ -3,6 +3,7 @@
 
 use nethacked_arena::{ActorId, MApType};
 use nethacked_core::ac::ArmorSlot;
+use nethacked_data::items::ITEM_BIG;
 use nethacked_data::mondata::{
     bigmonst, can_teleport, haseyes, is_floater, is_flyer, is_undead, nohands, nolimbs, slithy,
     thick_skinned, verysmall,
@@ -229,11 +230,9 @@ impl SimulationWorld {
         if self.fumbling() {
             return Some(true);
         }
-        let suit = self
-            .worn_in(ArmorSlot::Suit)
-            .and_then(|s| self.weapon_obj(s));
-        // C oc_bulky shares its field with oc_bimanual
-        let bulky = suit.is_some_and(|s| s.bimanual);
+        // C oc_bulky is oc_big of an armor
+        let suit = self.otyp(self.worn_in(ArmorSlot::Suit));
+        let bulky = suit.is_some_and(|k| ITEM_BIG[k.index()]);
         if bulky && self.acurr(Attr::Dex) < self.rnd(25) as i32 {
             return Some(true);
         }

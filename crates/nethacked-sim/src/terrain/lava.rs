@@ -10,6 +10,7 @@ use nethacked_types::{DamageType, ItemClass};
 use crate::end::{EndHow, Killer};
 use crate::events::GameEvent;
 use crate::monmove::lined::M_SEEN_FIRE;
+use crate::props::effects::Teleds;
 use crate::sight::UTrapType;
 use crate::world::{say, SimulationWorld};
 
@@ -193,7 +194,7 @@ impl SimulationWorld {
             }
             // `spoteffects` waits until she is back on solid ground
             self.move_ctx.in_lava_effects = true;
-            let saved = self.safe_teleds(true, events);
+            let saved = self.safe_teleds(Teleds::DRAG_TELEPORT, events);
             self.move_ctx.in_lava_effects = false;
             if saved {
                 self.rescued_from_terrain(EndHow::Burning, events);
@@ -275,7 +276,7 @@ impl SimulationWorld {
             self.reset_utrap(true, events);
             // levitation or flight have become unblocked, otherwise Tport
             if !self.levitation() && !self.flying() {
-                self.safe_teleds(true, events);
+                self.safe_teleds(Teleds::DRAG_TELEPORT, events);
             }
         } else if !umoved {
             let slimed = self.uprop(Prop::Slimed).intrinsic;

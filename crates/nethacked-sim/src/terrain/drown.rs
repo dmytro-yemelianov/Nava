@@ -9,6 +9,7 @@ use nethacked_types::{Buc, Coord};
 
 use crate::end::{EndHow, Killer};
 use crate::events::GameEvent;
+use crate::props::effects::Teleds;
 use crate::question::{PendingQuestion, PositionPurpose};
 use crate::steed::Dismount;
 use crate::world::{maybe_half_phys, say, SimulationWorld};
@@ -233,7 +234,7 @@ impl SimulationWorld {
                 return true;
             }
             // oops, we're still alive. better get out of the water.
-            if self.safe_teleds(true, events) {
+            if self.safe_teleds(Teleds::DRAG_TELEPORT, events) {
                 break; // successful life-save
             }
             // nowhere safe to land; repeat drowning loop...

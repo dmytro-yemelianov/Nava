@@ -303,6 +303,7 @@ impl SimulationWorld {
         if !self.does_block(at) {
             self.unblock_point(at); // vision: can see through
         }
+        self.feel_newsym(at, events);
         if let Some(line) = digtxt.filter(|_| !self.carry.digging.quiet) {
             say(events, &line);
         }

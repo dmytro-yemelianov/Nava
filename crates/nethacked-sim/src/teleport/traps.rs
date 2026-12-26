@@ -7,7 +7,7 @@ use nethacked_types::Coord;
 use crate::carry_over::utotype;
 use crate::events::GameEvent;
 use crate::mtrap::mintrapflags;
-use crate::question::TeleportAfter;
+use crate::question::{PositionPurpose, TeleportAfter};
 use crate::sight::UTrapType;
 use crate::world::{say, SimulationWorld};
 
@@ -30,7 +30,7 @@ impl SimulationWorld {
             say(events, Messages::you_shudder(self.locale));
         } else if once {
             self.deltrap(trap, events);
-            self.vault_tele(events);
+            self.vault_tele(PositionPurpose::Teleport, events);
         } else if let Some(dest) = teledest {
             self.settrack();
             if self.tele_trap_makes_room(dest, events) {

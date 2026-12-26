@@ -14,6 +14,7 @@ use crate::end::{EndHow, Killer};
 use crate::events::GameEvent;
 use crate::mdeath::{KilledHow, XKILL_NOCONDUCT, XKILL_NOCORPSE, XKILL_NOMSG};
 use crate::mtravel::levels::helpless;
+use crate::props::effects::Teleds;
 use crate::seduce::sex_of;
 use crate::world::{say, SimulationWorld};
 
@@ -272,7 +273,7 @@ impl SimulationWorld {
                 if let Some(to) = to {
                     let normal = self.hallucination();
                     say(events, Messages::force_teleports_you(normal, self.locale));
-                    self.teleds_drag(to, events); // C TELEDS_NO_FLAGS
+                    self.teleds_by(to, Teleds::NO_FLAGS, events);
                 }
             }
         }

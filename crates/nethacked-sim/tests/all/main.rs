@@ -160,6 +160,7 @@ mod m7b_y3_tests;
 mod m7c_y3_rest_tests;
 mod m7c_y3_tests;
 mod m7c_y4_tests;
+mod m8_audit_tests;
 mod makemon_tests;
 mod map_object_tests;
 mod mattackm_tests;
