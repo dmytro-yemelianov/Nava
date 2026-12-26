@@ -146,6 +146,10 @@ NO_CALL = {("gulpum", "snuff_lit"), ("gulpum", "Finish_digestion"), ("domonabili
            ("gold_detect", "strange_feeling"), ("food_detect", "strange_feeling"),
            ("object_detect", "strange_feeling"), ("monster_detect", "strange_feeling"),
            ("trap_detect", "strange_feeling"), ("erode_obj_text", "wipeout_text"),
+           # M8a E1, E2: `role_abil` picks a role's table, which is the role's `abilities` here (attrib.c:1011); the
+           # chain of fruits is sorted for C's debug option "fruit" only (insight.c:1963); C's `observable_depth` is
+           # the plain depth, which `GameEnd` brings to the new entry (topten.c:683)
+           ("adjabil", "role_abil"), ("attributes_enlightenment", "reorder_fruit"), ("topten", "observable_depth"),
            # M7b A1, A2: the engine's mksobj makes the arrows without fail (artifact.c:1938), and taming reads no
            # scroll but does what the scroll does (artifact.c:1775). An artifact's name in a question is made with the
            # question: `dip_name` (potion.c:2286,2397), the prompts of a quivered or counted stack (wield.c:428,594); the

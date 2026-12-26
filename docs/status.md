@@ -19,8 +19,8 @@ The board of M7c is in the git history (`897b6836`); its reports are in `~/.cach
 | R2 | lore | Opus | running | | |
 | A1 | deeds | Opus | running | | |
 | A2 | deeds | Opus | running | | |
-| E1 | insight | Opus | running | | |
-| E2 | insight | Opus | running | | |
+| E1 | insight | Opus | done | 119 of 121 scenes whole; `80d270432` | the end waits for `disclose` (A2) |
+| E2 | insight | Opus | done | 171 of 175 scenes whole | F227 fixed; F229 |
 | U1 | surface | Sonnet | done | 701 words in six tables; `bb328b218` | role gods and real monsters have no cases (F1) |
 | F1 | surface | Sonnet | waits | | |
 | Z1 | sim | Sonnet | waits | | |
