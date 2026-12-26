@@ -325,7 +325,7 @@ impl SimulationWorld {
         }
     }
 
-    fn species_def(&self, id: M) -> Option<nethacked_data::MonsterDef> {
+    pub(crate) fn species_def(&self, id: M) -> Option<nethacked_data::MonsterDef> {
         self.ruleset.monster_by_id(id).cloned()
     }
 

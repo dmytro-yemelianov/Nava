@@ -3,18 +3,21 @@
 //! Provides first-class English (canonical NetHack) and Ukrainian (uk-UA)
 //! localized ontologies, UI strings, message formatters, and status descriptions.
 
+pub mod body_parts;
 mod commands;
 mod counts;
+mod deeds;
 mod discoveries;
 mod ending;
 mod endpages;
+mod enlightenment; // the page of ^X and of the end (M8a E1)
 mod equipment;
 mod gait;
 pub mod grammar;
 pub mod handbook;
 mod hero;
 mod identifying;
-mod imagined;
+pub mod imagined;
 mod invent;
 mod monmove;
 pub mod monnam;
@@ -38,10 +41,16 @@ mod wish;
 mod worn_menus;
 
 pub use counts::{currency, hallucinated_currency, CURRENCIES};
+pub use deeds::{Achieved, Deed};
 pub use discoveries::{
     Amnesia, ArmorGlow, BallOops, BallPlace, BallSight, BrowseGoal, Coating, CrystalBallLine,
     DiscoClass, FoodSense, GlowColor, GoldLack, HandGlow, LevelDistance, QuaffLine, RechargeGlow,
     Unreadable,
+};
+pub use ending::ordin;
+pub use enlightenment::{
+    counted, elapsed_time, enlightenment_plain, enlightenment_uk, enlightenment_word, n_times,
+    Phrase,
 };
 pub use equipment::FormRefusal; // what a form cannot wear (M7c Y2)
 pub use equipment::QuantumCat;
@@ -111,6 +120,7 @@ pub use monster_lines::{
 pub use monster_lines::{HookEnd, LeaderLine, ReachLine, WhipBlow, WhipWrap, Yank};
 pub use monster_lines::{LessWorn, PotionDipLine}; // dipping (M7a Q1)
 pub use monster_lines::{LevelSound, MonDoes, MonSays, VaultSound};
+pub use monster_lines::{LoreLine, Telling};
 pub use monster_lines::{MonLeavesBy, SurfaceBy, TeleLack};
 pub use monster_lines::{MonSelfTouch, SelfTouch, Warmth};
 pub use monster_lines::{OverviewFeatures, OverviewNote, OverviewWay}; // the overview (V1)

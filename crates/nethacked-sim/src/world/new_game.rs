@@ -120,6 +120,7 @@ impl SimulationWorld {
     /// The world after `newgame`.
     fn begun(mut self, player_id: ActorId, config: &CharacterConfig) -> Self {
         self.progress.history.started_female = config.gender == nethacked_data::Gender::Female;
+        self.first_fruit(&config.fruit);
         self.newgame(player_id, config);
         self
     }
@@ -147,6 +148,7 @@ impl SimulationWorld {
         self.u_init_inventory_attrs();
         self.u_init_skills_discoveries();
         self.newgame_end();
+        self.chronicle_of_a_new_game(); // C welcome, allmain.c:918
         self.moveloop_preamble();
     }
 

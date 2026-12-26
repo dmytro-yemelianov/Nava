@@ -16,12 +16,12 @@ v2-genocide-uncursed	whole	2
 v2-hit-miss	whole	10
 v2-idtrap	whole	4
 v2-kill	whole	10
-v2-look-here	stub doattributes	2
+v2-look-here	whole	4
 v2-look-trap	stub do_look	0
 v2-name-artifact-refused	whole	2
 v2-name-artifact-slip	whole	2
 v2-named-pet	whole	5
-v2-predicament	stub doattributes	1
+v2-predicament	whole	3
 v2-pronoun	whole	12
 v2-search	whole	40
 v2-seen-step	whole	18

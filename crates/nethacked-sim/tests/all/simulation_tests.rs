@@ -1057,7 +1057,8 @@ fn test_magic_spellcasting_and_mana() {
         race: RaceId::Elf,
         gender: Gender::Male,
         alignment: Alignment::Chaotic,
-        pettype: nethacked_data::PetType::None, // the seed's rolls without a pet
+        pettype: nethacked_data::PetType::None,
+        fruit: String::new(), // the seed's rolls without a pet
     };
     let mut sim = SimulationWorld::new_with_character(23, config);
     // C u_init newpw(): Wizard 4 + rnd(3), elf 2. Two casts follow.
@@ -4537,6 +4538,7 @@ fn test_initial_alignment_record_per_role_matches_c() {
                 gender: Gender::Male,
                 alignment: Alignment::Neutral,
                 pettype: Default::default(),
+                fruit: String::new(),
             },
         );
         assert_eq!(
@@ -4560,6 +4562,7 @@ fn test_spawned_monsters_malign_matches_c_set_malign() {
             gender: Gender::Male,
             alignment: Alignment::Lawful,
             pettype: Default::default(),
+            fruit: String::new(),
         },
     );
 
@@ -4606,6 +4609,7 @@ fn test_spawned_monsters_malign_matches_c_set_malign() {
             gender: Gender::Male,
             alignment: Alignment::Chaotic,
             pettype: Default::default(),
+            fruit: String::new(),
         },
     );
 
@@ -4704,6 +4708,7 @@ fn test_kill_quest_leader_penalties_and_guardian_anger() {
             gender: Gender::Male,
             alignment: Alignment::Neutral,
             pettype: Default::default(),
+            fruit: String::new(),
         },
     );
     // Archaeologist starts with alignment record 10, no anger, luck 1 (C
@@ -4770,6 +4775,7 @@ fn test_kill_quest_nemesis_bonus_conditioned_on_leader() {
             gender: Gender::Male,
             alignment: Alignment::Neutral,
             pettype: Default::default(),
+            fruit: String::new(),
         },
     );
     sim1.alignment_record = 5;
@@ -4810,6 +4816,7 @@ fn test_kill_quest_nemesis_bonus_conditioned_on_leader() {
             gender: Gender::Male,
             alignment: Alignment::Neutral,
             pettype: Default::default(),
+            fruit: String::new(),
         },
     );
     sim2.alignment_record = 0;
@@ -4845,6 +4852,7 @@ fn test_kill_quest_guardian_penalties() {
             // the seed's rolls without a pet (makedog's draws, P1): the
             // peaceful's rn2(2) below is 0 (mon.c:3664)
             pettype: nethacked_data::PetType::None,
+            fruit: String::new(),
         },
     );
     sim.alignment_record = 10;
@@ -4880,6 +4888,7 @@ fn test_kill_temple_priest_divine_protection_and_moloch_bonus() {
             gender: Gender::Male,
             alignment: Alignment::Lawful,
             pettype: Default::default(),
+            fruit: String::new(),
         },
     );
     sim.alignment_record = 5;
@@ -4932,6 +4941,7 @@ fn test_kill_tame_pet_and_peaceful_monster() {
             gender: Gender::Male,
             alignment: Alignment::Chaotic,
             pettype: Default::default(),
+            fruit: String::new(),
         },
     );
     sim.alignment_record = 10;

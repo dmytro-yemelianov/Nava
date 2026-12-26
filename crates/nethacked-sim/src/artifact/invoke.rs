@@ -65,8 +65,7 @@ impl SimulationWorld {
                 self.level_tele(TeleportAfter::Nothing, events);
             }
             "create_portal" => self.ask_for_portal(obj, events),
-            // not modelled: the window of enlightenment() (M8)
-            "enlightening" => {}
+            "enlightening" => self.magic_enlightenment(events),
             "create_ammo" => self.invoke_create_ammo(obj, events),
             "banish" => self.invoke_banish(events),
             "fling_poison" | "blinding_ray" => {

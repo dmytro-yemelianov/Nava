@@ -358,6 +358,7 @@ fn character(role: RoleId) -> nethacked_data::CharacterConfig {
         gender: Gender::Female,
         alignment: get_role(role).default_alignment,
         pettype: Default::default(),
+        fruit: String::new(),
     }
 }
 

@@ -1,9 +1,10 @@
 //! The hero's standing with the gods: C `struct you`'s fields and the
 //! globals of a prayer, with C's names.
 
+use nethacked_data::achievements::LL_ALIGNMENT;
 use nethacked_data::{ItemKindId as K, MonsterSpeciesId as M};
-use nethacked_i18n::{Messages, OfferLine};
-use nethacked_types::Alignment;
+use nethacked_i18n::{t_align, Messages, OfferLine};
+use nethacked_types::{Alignment, Locale};
 use serde::{Deserialize, Serialize};
 
 use crate::events::GameEvent;
@@ -98,7 +99,6 @@ impl SimulationWorld {
 
     /// C `uchangealign(newalign, reason)`: her alignment changes, for good at an altar or while
     /// she wears a helm of opposite alignment.
-    // not modelled: the livelog (M8)
     // C: attrib.c uchangealign
     pub(crate) fn uchangealign(
         &mut self,
@@ -108,7 +108,9 @@ impl SimulationWorld {
     ) {
         let old = self.hero_alignment();
         self.divine_protection = 0; // lose divine protection
+        let adj = t_align(newalign, Locale::En).to_lowercase();
         if reason == AlignChange::Convert {
+            self.livelog_printf(LL_ALIGNMENT, format!("permanently converted to {adj}"));
             self.gods.ualignbase[A_CURRENT] = newalign;
         }
         // a worn helm of opposite alignment blocks a conversion's change
@@ -138,6 +140,8 @@ impl SimulationWorld {
                 } else if self.rn2(50) < self.gods.ualign_abuse {
                     self.summon_furies(Some(1), events);
                 }
+                // taking it back off has no line
+                self.livelog_printf(LL_ALIGNMENT, format!("used a helm to turn {adj}"));
             }
             AlignChange::HelmOff => say(events, Messages::helm_mind(false, halluc, loc)),
         }

@@ -2,7 +2,6 @@
 //! scroll of remove curse.
 
 use nethacked_arena::{ItemId, ItemRecord};
-use nethacked_core::conducts::record_read;
 use nethacked_data::{
     mondata, objclass, ItemKindId as K, MonsterDef, MonsterSound, Skill, WornMask,
 };
@@ -81,7 +80,7 @@ impl SimulationWorld {
             return true;
         }
         self.arena.items[id].obj.in_use = true; // now being read
-        record_read(&mut self.conducts);
+        self.became_literate("reading a scroll");
         let silently = !self.can_chant();
         // "a few scroll feedback messages describe something happening to the
         // scroll itself, so avoid "it disappears" for those"

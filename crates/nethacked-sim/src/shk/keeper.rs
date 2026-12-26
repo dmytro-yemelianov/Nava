@@ -245,7 +245,6 @@ impl SimulationWorld {
 
     /// C `make_happy_shk(shkp, silentkops)`: the shopkeeper is paid off: pacified, back
     /// to his shop (or gone to it), and the Kops leave once no keeper is angry.
-    // not modelled: the livelog and the conduct of C (M8)
     // C: shk.c make_happy_shk
     pub fn make_happy_shk(&mut self, shkp: ActorId, silentkops: bool, events: &mut Vec<GameEvent>) {
         let wasmad = !self.arena.actors[shkp].is_peaceful;

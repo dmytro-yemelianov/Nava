@@ -60,6 +60,13 @@ fn describe_level(place: LevelPlace<'_>, locale: Locale) -> String {
 }
 
 impl Messages {
+    /// C `describe_level(buf, 2)`, "level 6, the Gnomish Mines", for the
+    /// chronicle, which is English.
+    // C: botl.c describe_level
+    pub fn level_with_dungeon(place: LevelPlace<'_>) -> String {
+        describe_level(place, Locale::En)
+    }
+
     /// C `describe_level(buf, 1)` as the status line has it; an ordinary level
     /// is "Dlvl:n" there.
     // C: botl.c describe_level

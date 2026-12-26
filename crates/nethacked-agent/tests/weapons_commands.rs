@@ -40,6 +40,7 @@ fn valkyrie(n: u32) -> SimulationWorld {
         gender: Gender::Female,
         alignment: Alignment::Neutral,
         pettype: Default::default(),
+        fruit: String::new(),
     };
     let mut w = SimulationWorld::new_with_character(8, config);
     w.set_locale(Locale::En);
@@ -463,6 +464,7 @@ fn orc_archer(seed: u64) -> (SimulationWorld, ItemId) {
         gender: Gender::Male,
         alignment: Alignment::Chaotic,
         pettype: Default::default(),
+        fruit: String::new(),
     };
     let mut w = SimulationWorld::new_with_character(seed, config);
     w.set_locale(Locale::En);

@@ -135,13 +135,15 @@ fn extended_magic(answers: &[&str], world: &SimulationWorld) -> Option<Command> 
         "ext conduct" => Command::Act(ActionAst::Conduct),
         "ext vanquished" => Command::Act(ActionAst::Vanquished),
         "ext chronicle" => Command::Act(ActionAst::Chronicle),
+        "ext overview" => Command::Act(ActionAst::Overview),
         "ext twoweapon" => Command::Act(ActionAst::TwoWeapon),
         "ext levelchange" => {
             Command::LevelChange(answers.get(1)?.strip_prefix("line ")?.parse().ok()?)
         }
         "ext name" => return named(answers, world),
-        // C: end.c disclose, whose questions the frontends ask
-        "ext quit" => Command::NotPorted("disclose", "M8a A2"),
+        // C: end.c disclose, whose questions the agent asks: its test
+        // `disclose_lists_api` plays these scenes
+        "ext quit" => Command::NotPorted("disclose", "M8c"),
         _ => return None,
     })
 }

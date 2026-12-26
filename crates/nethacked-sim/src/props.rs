@@ -338,9 +338,13 @@ impl SimulationWorld {
     /// C `Flying`; her steed's own flight counts.
     // C: youprop.h Flying
     pub fn flying(&self) -> bool {
+        self.would_fly() && self.uprop(Prop::Flying).blocked == 0
+    }
+
+    /// C `Flying` with `BFlying` cleared: what she would do unblocked.
+    pub(crate) fn would_fly(&self) -> bool {
         let steed = self.usteed().and_then(|s| self.mdat(s));
-        let blocked = self.uprop(Prop::Flying).blocked != 0;
-        self.unblocked(Prop::Flying) || (!blocked && steed.is_some_and(is_flyer))
+        self.h_or_e(Prop::Flying) || steed.is_some_and(is_flyer)
     }
 
     /// C `Very_fast`: speed from anything but an intrinsic source.

@@ -24,6 +24,7 @@ fn world() -> SimulationWorld {
         gender: Gender::Female,
         alignment: Alignment::Neutral,
         pettype: Default::default(),
+        fruit: String::new(),
     };
     let mut w = one_hero::with(1, config);
     w.set_locale(Locale::En);

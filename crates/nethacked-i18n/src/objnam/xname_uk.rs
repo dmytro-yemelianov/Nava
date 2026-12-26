@@ -8,7 +8,9 @@ use nethacked_types::{ItemClass, Locale};
 use super::looks::{look_text_uk, with_class_word};
 use super::texts::gameover_text;
 use super::view::{ObjKind, ObjView, TypeView};
-use super::xname::{class_word, has_class_word, holiness, obj_is_pname, tin_variety, type_names};
+use super::xname::{
+    class_word, fruit_name, has_class_word, holiness, obj_is_pname, tin_variety, type_names,
+};
 use crate::{t_item, t_monster};
 
 const UK: Locale = Locale::Uk;
@@ -74,6 +76,9 @@ fn base_uk(o: &ObjView) -> String {
     ) || t.kind == ObjKind::DragonScales;
     let shield = matches!(t.kind, ObjKind::RacialShield | ObjKind::ShieldOfReflection);
     let seen = o.is_dknown() || (t.class == ItemClass::Armor && !shield);
+    if t.kind == ObjKind::SlimeMold {
+        return t_item(fruit_name(o), UK);
+    }
     if always {
         return t_item(actual, UK);
     }

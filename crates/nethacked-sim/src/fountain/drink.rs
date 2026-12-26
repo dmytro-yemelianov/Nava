@@ -80,8 +80,7 @@ impl SimulationWorld {
         match fate {
             19 => {
                 say(events, Line::SelfKnowledge.text(loc));
-                // not modelled: enlightenment(MAGICENLIGHTENMENT), the
-                // window of what she learns of herself (M8)
+                self.magic_enlightenment(events);
                 self.exercise(Attr::Wis, true, events);
                 say(events, Line::Subsides.text(loc));
             }

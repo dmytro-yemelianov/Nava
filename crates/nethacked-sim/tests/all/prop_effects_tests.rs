@@ -32,6 +32,7 @@ fn config() -> CharacterConfig {
         gender: Gender::Female,
         alignment: Alignment::Neutral,
         pettype: Default::default(),
+        fruit: String::new(),
     }
 }
 

@@ -17,7 +17,7 @@ use nethacked_types::{Alignment, Coord, DoorState, Tile};
 
 use crate::command::Plan;
 use crate::ending::game_over;
-use crate::look::{floor_names, self_lookat};
+use crate::look::floor_names;
 use crate::messages::step_messages;
 use crate::session::AgentSession;
 
@@ -215,7 +215,7 @@ fn look_inside(w: &mut SimulationWorld, mon: ActorId, events: &mut Vec<GameEvent
     lines.extend(minvent.iter().map(|&id| w.doname_observe(id)));
     let ptr = w.ruleset.monster_for_actor(&w.arena.actors[mon]);
     lines.push(Messages::swallowed_creatures(ptr.is_some_and(digests), loc).into());
-    lines.push(an(&self_lookat(w)));
+    lines.push(an(&w.self_lookat()));
     lines
 }
 

@@ -1,94 +1,94 @@
-a1-ach-all	stub doconduct	0
-a1-ach-all-normal	stub doconduct	0
-a1-ach-amulet	stub doconduct	0
-a1-ach-astral	stub doconduct	0
-a1-ach-bell	stub doconduct	0
-a1-ach-bigroom	stub doconduct	0
-a1-ach-blind	stub doconduct	0
-a1-ach-book	stub doconduct	0
-a1-ach-candelabrum	stub doconduct	0
-a1-ach-endgame	stub doconduct	0
-a1-ach-female-ranks	stub doconduct	0
-a1-ach-hell	stub doconduct	0
-a1-ach-invocation	stub doconduct	0
-a1-ach-medusa	stub doconduct	0
-a1-ach-mines	stub doconduct	0
-a1-ach-mines-prize	stub doconduct	0
-a1-ach-novel	stub doconduct	0
-a1-ach-nudist	stub doconduct	0
-a1-ach-oracle	stub doconduct	0
-a1-ach-rank1	stub doconduct	0
-a1-ach-rank2	stub doconduct	0
-a1-ach-rank3	stub doconduct	0
-a1-ach-rank4	stub doconduct	0
-a1-ach-rank5	stub doconduct	0
-a1-ach-rank6	stub doconduct	0
-a1-ach-rank7	stub doconduct	0
-a1-ach-rank8	stub doconduct	0
-a1-ach-shop	stub doconduct	0
-a1-ach-sokoban	stub doconduct	0
-a1-ach-sokoban-prize	stub doconduct	0
-a1-ach-temple	stub doconduct	0
-a1-ach-town	stub doconduct	0
-a1-ach-tune	stub doconduct	0
-a1-ach-win	stub doconduct	0
-a1-bigroom-entry	stub doconduct	0
-a1-chronicle-altar	stub do_gamelog	1
-a1-chronicle-artifact	stub do_gamelog	1
-a1-chronicle-new	stub do_gamelog	0
-a1-chronicle-polyman	stub do_gamelog	1
-a1-conduct-blind-1	stub doconduct	0
-a1-conduct-blind-2	stub doconduct	0
-a1-conduct-deaf-1	stub doconduct	0
-a1-conduct-deaf-2	stub doconduct	0
-a1-conduct-eat	stub doconduct	1
-a1-conduct-food-1	stub doconduct	0
-a1-conduct-food-2	stub doconduct	0
-a1-conduct-genocide	stub doconduct	1
-a1-conduct-genocide-class	stub doconduct	1
-a1-conduct-gnostic-1	stub doconduct	0
-a1-conduct-gnostic-2	stub doconduct	0
-a1-conduct-kill	stub doconduct	7
-a1-conduct-killer-1	stub doconduct	0
-a1-conduct-killer-2	stub doconduct	0
-a1-conduct-literate-1	stub doconduct	0
-a1-conduct-literate-2	stub doconduct	0
-a1-conduct-many	stub doconduct	0
-a1-conduct-normal	stub doconduct	0
-a1-conduct-nudist-1	stub doconduct	0
-a1-conduct-nudist-2	stub doconduct	0
-a1-conduct-numbones-1	stub doconduct	0
-a1-conduct-numbones-2	stub doconduct	0
-a1-conduct-numrerolls-1	stub doconduct	0
-a1-conduct-numrerolls-2	stub doconduct	0
-a1-conduct-pauper-1	stub doconduct	0
-a1-conduct-pauper-2	stub doconduct	0
-a1-conduct-pets-1	stub doconduct	0
-a1-conduct-pets-2	stub doconduct	0
-a1-conduct-polypiles-1	stub doconduct	0
-a1-conduct-polypiles-2	stub doconduct	0
-a1-conduct-polyselfs-1	stub doconduct	0
-a1-conduct-polyselfs-2	stub doconduct	0
-a1-conduct-read	stub doconduct	1
-a1-conduct-reroll-1	stub doconduct	0
-a1-conduct-reroll-2	stub doconduct	0
-a1-conduct-sokocheat-1	stub doconduct	0
-a1-conduct-sokocheat-2	stub doconduct	0
-a1-conduct-start	stub doconduct	0
-a1-conduct-unvegan-1	stub doconduct	0
-a1-conduct-unvegan-2	stub doconduct	0
-a1-conduct-unvegetarian-1	stub doconduct	0
-a1-conduct-unvegetarian-2	stub doconduct	0
-a1-conduct-weaphit-1	stub doconduct	0
-a1-conduct-weaphit-2	stub doconduct	0
-a1-conduct-wish	stub doconduct	1
-a1-conduct-wisharti-1	stub doconduct	0
-a1-conduct-wisharti-2	stub doconduct	0
-a1-conduct-wishes-1	stub doconduct	0
-a1-conduct-wishes-2	stub doconduct	0
-a1-conduct-wishes-arti	stub doconduct	2
-a1-invoke-pickups	stub doconduct	1
-a1-levelchange-ranks	stub doconduct	1
-a1-medusa-death	stub doconduct	1
-a1-mines-entry	stub doconduct	0
-a1-sokoban-entered	stub doconduct	0
+a1-ach-all	whole	4
+a1-ach-all-normal	whole	2
+a1-ach-amulet	whole	2
+a1-ach-astral	whole	2
+a1-ach-bell	whole	2
+a1-ach-bigroom	whole	2
+a1-ach-blind	whole	2
+a1-ach-book	whole	2
+a1-ach-candelabrum	whole	2
+a1-ach-endgame	whole	2
+a1-ach-female-ranks	whole	2
+a1-ach-hell	whole	2
+a1-ach-invocation	whole	2
+a1-ach-medusa	whole	2
+a1-ach-mines	whole	2
+a1-ach-mines-prize	whole	2
+a1-ach-novel	whole	2
+a1-ach-nudist	whole	2
+a1-ach-oracle	whole	2
+a1-ach-rank1	whole	2
+a1-ach-rank2	whole	2
+a1-ach-rank3	whole	2
+a1-ach-rank4	whole	2
+a1-ach-rank5	whole	2
+a1-ach-rank6	whole	2
+a1-ach-rank7	whole	2
+a1-ach-rank8	whole	2
+a1-ach-shop	whole	2
+a1-ach-sokoban	whole	2
+a1-ach-sokoban-prize	whole	2
+a1-ach-temple	whole	2
+a1-ach-town	whole	2
+a1-ach-tune	whole	2
+a1-ach-win	whole	2
+a1-bigroom-entry	whole	2
+a1-chronicle-altar	whole	3
+a1-chronicle-artifact	whole	5
+a1-chronicle-new	whole	2
+a1-chronicle-polyman	whole	3
+a1-conduct-blind-1	whole	2
+a1-conduct-blind-2	whole	2
+a1-conduct-deaf-1	whole	2
+a1-conduct-deaf-2	whole	2
+a1-conduct-eat	whole	9
+a1-conduct-food-1	whole	2
+a1-conduct-food-2	whole	2
+a1-conduct-genocide	whole	5
+a1-conduct-genocide-class	whole	5
+a1-conduct-gnostic-1	whole	2
+a1-conduct-gnostic-2	whole	2
+a1-conduct-kill	whole	11
+a1-conduct-killer-1	whole	2
+a1-conduct-killer-2	whole	2
+a1-conduct-literate-1	whole	2
+a1-conduct-literate-2	whole	2
+a1-conduct-many	whole	2
+a1-conduct-normal	whole	2
+a1-conduct-nudist-1	whole	2
+a1-conduct-nudist-2	whole	2
+a1-conduct-numbones-1	whole	2
+a1-conduct-numbones-2	whole	2
+a1-conduct-numrerolls-1	whole	2
+a1-conduct-numrerolls-2	whole	2
+a1-conduct-pauper-1	whole	2
+a1-conduct-pauper-2	whole	2
+a1-conduct-pets-1	whole	2
+a1-conduct-pets-2	whole	2
+a1-conduct-polypiles-1	whole	2
+a1-conduct-polypiles-2	whole	2
+a1-conduct-polyselfs-1	whole	2
+a1-conduct-polyselfs-2	whole	2
+a1-conduct-read	whole	5
+a1-conduct-reroll-1	whole	2
+a1-conduct-reroll-2	whole	2
+a1-conduct-sokocheat-1	whole	2
+a1-conduct-sokocheat-2	whole	2
+a1-conduct-start	whole	2
+a1-conduct-unvegan-1	whole	2
+a1-conduct-unvegan-2	whole	2
+a1-conduct-unvegetarian-1	whole	2
+a1-conduct-unvegetarian-2	whole	2
+a1-conduct-weaphit-1	whole	2
+a1-conduct-weaphit-2	whole	2
+a1-conduct-wish	whole	3
+a1-conduct-wisharti-1	whole	2
+a1-conduct-wisharti-2	whole	2
+a1-conduct-wishes-1	whole	2
+a1-conduct-wishes-2	whole	2
+a1-conduct-wishes-arti	whole	4
+a1-invoke-pickups	whole	5
+a1-levelchange-ranks	whole	5
+a1-medusa-death	whole	5
+a1-mines-entry	whole	5
+a1-sokoban-entered	whole	4

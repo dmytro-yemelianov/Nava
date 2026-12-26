@@ -57,6 +57,7 @@ fn test_hard_mode_example_pack() {
         gender: Gender::Female,
         alignment: Alignment::Neutral,
         pettype: Default::default(),
+        fruit: String::new(),
     };
 
     let world =

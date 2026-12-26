@@ -255,10 +255,11 @@ impl SimulationWorld {
             }
             Some(K::HELM_OF_OPPOSITE_ALIGNMENT) => {
                 self.set_known(uarmh);
+                let odd = self.arena.items[uarmh].obj.o_id % 2 != 0;
                 let new = match self.hero_alignment() {
                     Alignment::Lawful => Alignment::Chaotic,
                     Alignment::Chaotic => Alignment::Lawful,
-                    // not modelled: uarmh->o_id % 2; a neutral hero turns lawful
+                    _ if odd => Alignment::Chaotic,
                     _ => Alignment::Lawful,
                 };
                 self.uchangealign(new, AlignChange::HelmOn, events);

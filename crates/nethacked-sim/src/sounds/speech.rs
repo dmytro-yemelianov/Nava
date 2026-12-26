@@ -281,17 +281,30 @@ impl SimulationWorld {
         })
     }
 
-    /// `MS_RIDER`: Death may read Sandman; the Riders ask who the hero thinks she is.
-    // not modelled: the tribute, Death's word on a novel she carries, once
-    // (`context.tribute.Deathnotice`, u_have_novel, noveltitle) (M8); Death_quote, a passage
-    // of the tribute file, which would speak on two draws in three (M8)
+    /// `MS_RIDER`: Death has a word on a novel she carries, once, may quote
+    /// himself or read Sandman; the Riders ask who the hero thinks she is.
     // C: sounds.c domonnoise
     pub(super) fn rider_speech(&mut self, mon: ActorId) -> Reply {
         let death = self.mdat(mon).and_then(|d| d.id) == Some(M::DEATH);
-        if death {
-            let _quote = self.rn2(3); // Death_quote's chance
+        if !death {
+            return Says(S::War);
         }
-        if death && self.rn2(10) == 0 {
+        // 3.6 tribute
+        let noticed = self.progress.history.deathnotice;
+        if let Some(book) = self.u_have_novel().filter(|_| !noticed) {
+            let title = self.noveltitle_of(book);
+            self.progress.history.deathnotice = true;
+            // no Death featured in these two, so exclude them
+            // typed: sounds.c:1204 strcmpi(tribtitle, "Snuff")
+            let misquoted = !matches!(title, "Snuff" | "The Wee Free Men");
+            return Says(S::HaveACopy { title, misquoted });
+        }
+        if self.rn2(3) != 0 {
+            if let Some(quote) = self.death_quote() {
+                return Says(S::Quote(quote));
+            }
+        }
+        if self.rn2(10) == 0 {
             Does(D::ReadsSandman)
         } else {
             Says(S::War)

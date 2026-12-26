@@ -219,14 +219,16 @@ fn written_type(name: &str, trace: &str, w: &mut SimulationWorld) {
 }
 
 /// A priest's gods are those of a role that C drew before the log. No line tells which, so it is
-/// the one role of whose gods her messages name any.
+/// the one role of whose gods her messages and pages name any.
 // C: role.c role_init
 fn borrowed_gods(trace: &str, w: &mut SimulationWorld) {
     if !trace.contains("# role: Priest\n") {
         return;
     }
     let named = |god: &str| {
-        let messages = trace.lines().filter(|l| l.starts_with("msg "));
+        let messages = trace
+            .lines()
+            .filter(|l| ["msg ", "win ", "menu "].iter().any(|t| l.starts_with(t)));
         messages.into_iter().any(|l| {
             l.match_indices(god).any(|(at, _)| {
                 let ends = (
@@ -260,15 +262,21 @@ fn choice_row(trace: &Trace) -> Option<String> {
     })
 }
 
-/// The trace without the `impossible` of a hero whom the script made a light:
-/// `polymon` gives her none, C's `polyself` does, and `rehumanize` misses it.
-// C: light.c del_light_source
+/// The trace without the `impossible` of a hero whom the script made a light
+/// (`polymon` gives her none, C's `polyself` does, and `rehumanize` misses it)
+/// or gave a quest artifact that C did not see her pick up.
+// C: light.c del_light_source; invent.c freeinv_core
 fn without_lost_light(trace: &str) -> String {
-    if !trace.contains("msg del_light_source: not found") {
+    let lost = [
+        "msg del_light_source: not found",
+        "msg don't have quest artifact?",
+    ];
+    if !lost.iter().any(|l| trace.contains(l)) {
         return trace.to_string();
     }
     let noise = [
-        "msg del_light_source: not found",
+        lost[0],
+        lost[1],
         "msg Program in disorder!",
         "msg Please report these messages",
     ];

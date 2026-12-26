@@ -1,10 +1,12 @@
 //! C end.c `done`'s life-saving block and `savelife`.
 
+use nethacked_data::achievements::{LL_DUMP, LL_LIFESAVE};
 use nethacked_data::props::intrinsic::TIMEOUT;
 use nethacked_data::{ItemKindId as K, Prop};
 use nethacked_i18n::Messages;
+use nethacked_types::{Locale, BUFSZ};
 
-use super::{say, EndHow};
+use super::{say, EndHow, Killer};
 use crate::afflict::SICK_ALL;
 use crate::helpless::{MultiReason, NoMoveMsg};
 use crate::mdeath::sticks;
@@ -30,6 +32,23 @@ impl SimulationWorld {
         }
         self.adjattrib_into(crate::attributes::Attr::Con, -1, 1, events);
         self.savelife(how, events);
+    }
+
+    /// The chronicle's line of the death that the amulet kept off.
+    // C: part of end.c done
+    pub(super) fn livelog_death_averted(&mut self, killer: &Killer, how: EndHow) {
+        let death = killer.text(how, Locale::En);
+        self.livelog_printf(LL_LIFESAVE, format!("averted death ({death})"));
+    }
+
+    /// The chronicle's last line, for the dumplog: how it ended.
+    // C: part of end.c really_done
+    pub(super) fn livelog_end(&mut self) {
+        let Some(end) = self.ending.game.clone() else {
+            return;
+        };
+        let death = self.formatkiller(&end.killer, end.how, BUFSZ, Locale::En);
+        self.livelog_printf(LL_DUMP, death);
     }
 
     /// C `savelife(how)` (end.c): HP back to `50 + 10 * (Con / 2)` within a

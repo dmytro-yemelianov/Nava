@@ -252,6 +252,7 @@ fn trace_world(t: &Trace) -> SimulationWorld {
         gender: Gender::Female,
         alignment: Alignment::Neutral,
         pettype: Default::default(),
+        fruit: String::new(),
     };
     let mut w = SimulationWorld::new_with_character(1, config);
     w.set_locale(Locale::En);

@@ -97,6 +97,7 @@ fn hand_of(t: &Trace) -> Handedness {
         let words = [
             "(weapon in left hand",
             "dominant left hand",
+            "are normally left-handed",
             "are left-handed",
             "were left-handed",
         ];
@@ -113,6 +114,19 @@ fn hand_of(t: &Trace) -> Handedness {
     } else {
         Handedness::Right
     }
+}
+
+/// `u.mhmax` of the form that the script gave her, which C drew before the
+/// log: only the page of enlightenment tells it.
+// C: insight.c basics_enlightenment
+fn form_maximum(t: &Trace) -> Option<i32> {
+    t.events.iter().find_map(|e| match e {
+        TraceEvent::Menu(line) => {
+            let max = line.trim().split_once(" out of ")?.1;
+            max.strip_suffix(" hit points.")?.parse().ok()
+        }
+        _ => None,
+    })
 }
 
 fn alignment(word: &str) -> Alignment {
@@ -142,7 +156,7 @@ fn dungeon_of(seed: u64, mut game: SimulationWorld) -> Dungeon {
 }
 
 /// The scenario's script; "" when there is none.
-fn script_of(scenario: &str) -> String {
+pub(super) fn script_of(scenario: &str) -> String {
     let dir = concat!(
         env!("CARGO_MANIFEST_DIR"),
         "/../../scripts/oracle/scenarios"
@@ -171,6 +185,7 @@ pub(super) fn bare_world(t: &Trace) -> SimulationWorld {
         },
         alignment: alignment(h("align")),
         pettype: nethacked_data::PetType::None, // the trace's monsters only
+        fruit: String::new(),
     };
     let mut w = SimulationWorld::new_with_character(1, config);
     if let Some(seed) = t.header.get("seed").and_then(|s| s.parse().ok()) {
@@ -203,6 +218,9 @@ pub(super) fn bare_world(t: &Trace) -> SimulationWorld {
         super::hero_from_header(&mut w, t);
     }
     super::deeds::stage(&mut w, &script);
+    if w.hero.mh > 0 {
+        w.hero.mhmax = form_maximum(t).unwrap_or(w.hero.mhmax);
+    }
     w
 }
 
@@ -220,6 +238,8 @@ impl Loader {
                 .skipped
                 .insert(format!("header.role {word}: a Valkyrie stands in"));
         }
+        let base = loader.world.gods.ualignbase;
+        loader.alignbase = (base[0] != base[1]).then_some(base); // the script converted her
         loader
     }
 

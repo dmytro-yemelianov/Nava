@@ -1,5 +1,6 @@
 //! The god is pleased (pray.c `pleased`): troubles mended, and favors.
 
+use nethacked_data::achievements::ACH_TUNE;
 use nethacked_data::mondata::is_human;
 use nethacked_data::props::intrinsic::{FROMOUTSIDE, INTRINSIC};
 use nethacked_data::{ItemKindId as K, Prop};
@@ -298,7 +299,6 @@ impl SimulationWorld {
     }
 
     /// Case 3: takes 2 hints to get the music to enter the stronghold.
-    // not modelled: record_achievement(ACH_TUNE) (M8)
     // C: part of `pleased` (pray.c)
     fn favor_tune(&mut self, g_align: Alignment, events: &mut Vec<GameEvent>) {
         match self.plight.uevent.uheard_tune {
@@ -318,6 +318,9 @@ impl SimulationWorld {
             }
         }
         self.plight.uevent.uheard_tune += 1;
+        if self.plight.uevent.uheard_tune == 2 {
+            self.record_achievement(ACH_TUNE as i8);
+        }
     }
 
     /// Case 2: a lost level comes back, or 5 more hit points; strength and

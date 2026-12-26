@@ -3,9 +3,11 @@
 //! read from the script itself. The dead, the born and the genocided come
 //! with the `vitals` lines.
 
-use nethacked_types::ConductTracker;
+use nethacked_data::achievements::{ACH_BGRM, ACH_MINE, ACH_SOKO};
+use nethacked_types::{BranchId, ConductTracker};
 
-use crate::fruit::Fruit;
+use super::loader::script_of;
+use super::{Trace, TraceEvent};
 use crate::world::SimulationWorld;
 
 /// Applies the script's items before its `log on` to `world`.
@@ -14,11 +16,54 @@ pub(super) fn stage(world: &mut SimulationWorld, script: &str) {
     for line in lines.take_while(|l| *l != "log on") {
         // C: record.py gives it to the game as the option `fruit:`
         if let Some(name) = line.strip_prefix("@fruit ") {
-            start_fruit(world, name);
+            world.first_fruit(&unescaped(name));
+        } else if let Some(wish) = line.strip_prefix("line ") {
+            // `made` is on no state line: the wish for her fruit made one
+            let fruits = &mut world.progress.history.fruits;
+            let fid = fruits.from_name(wish, false).map(|f| f.fid);
+            fruits.made |= fid == Some(fruits.current);
         } else if let Some(item) = line.strip_prefix("set ") {
             item_of(world, item);
         }
     }
+}
+
+/// `dnum` and `dlevel` of a level outside the main dungeon, where the loader
+/// puts the hero.
+fn level_begun(event: &TraceEvent) -> Option<(BranchId, usize)> {
+    let TraceEvent::State { tag, text } = event else {
+        return None;
+    };
+    let begun = text.strip_prefix("begin ").filter(|_| tag == "level")?;
+    let field = |key| begun.split(' ').find_map(|f| f.strip_prefix(key));
+    let (dnum, dlevel) = (field("dnum=")?, field("dlevel=")?);
+    let branch = *BranchId::ALL.get(dnum.parse::<usize>().ok()?)?;
+    let outside = branch != BranchId::DungeonsOfDoom;
+    outside.then_some((branch, dlevel.parse().ok()?))
+}
+
+/// A level teleport before the log brought the hero to her level: the news of
+/// that arrival is in her past.
+// C: part of do.c goto_level
+pub(super) fn arrive(world: &mut SimulationWorld, t: &Trace) {
+    let script = script_of(t.header.get("scenario").map_or("", String::as_str));
+    let mut before = script.lines().map(str::trim).take_while(|l| *l != "log on");
+    if !before.any(|l| l == "key ^V") {
+        return;
+    }
+    if let Some((dnum, dlevel)) = t.events.iter().find_map(level_begun) {
+        (world.current_branch, world.depth) = (dnum, dlevel);
+    }
+    let uz = world.u_uz();
+    if world.In_mines(uz) {
+        world.record_achievement(ACH_MINE as i8);
+    } else if uz.dnum == world.dungeon.topology.sokoban_dnum {
+        world.record_achievement(ACH_SOKO as i8);
+    } else if world.at_level(world.dungeon.topology.bigroom_level) {
+        world.record_achievement(ACH_BGRM as i8);
+    }
+    world.livelog_new_level();
+    world.reach_mine_town();
 }
 
 fn item_of(world: &mut SimulationWorld, item: &str) {
@@ -29,7 +74,7 @@ fn item_of(world: &mut SimulationWorld, item: &str) {
     let number = value.parse::<i64>().unwrap_or(0);
     let history = &mut world.progress.history;
     match key {
-        "achievement" => achievement(world, number as i8),
+        "achievement" => world.record_achievement(number as i8),
         "minor_oracle" => history.minor_oracle = number != 0,
         "major_oracle" => history.major_oracle = number != 0,
         "read_tribute" => history.read_tribute = number != 0,
@@ -42,21 +87,9 @@ fn item_of(world: &mut SimulationWorld, item: &str) {
             let n = words.next().and_then(|n| n.parse().ok()).unwrap_or(0);
             conduct(world, value, n);
         }
-        "fruit" => new_fruit(world, &value.replace('_', " ")),
-        _ => {} // the state lines tell the rest
-    }
-}
-
-/// A rank's sign is the gender it was gained in; a repeat is not recorded.
-// C: insight.c record_achievement
-// not modelled: record_achievement's chronicle line (M8, card A1)
-fn achievement(world: &mut SimulationWorld, achidx: i8) {
-    let had = &mut world.progress.history.uachieved;
-    if !had
-        .iter()
-        .any(|a| a.unsigned_abs() == achidx.unsigned_abs())
-    {
-        had.push(achidx);
+        "fruit" => world.change_fruit(&value.replace('_', " ")),
+        // the state lines tell the rest
+        _ => super::staged::item(world, key, value, words.next().and_then(|n| n.parse().ok())),
     }
 }
 
@@ -98,36 +131,16 @@ fn counted<'a>(c: &'a mut ConductTracker, field: &str) -> Option<&'a mut u32> {
     })
 }
 
-// not modelled: fruitadd's singular and "candied" forms (M8, card R2)
-/// The fruit of the game's start: the only one, of id 1.
-// C: options.c fruitadd
-fn start_fruit(world: &mut SimulationWorld, name: &str) {
-    let fruits = &mut world.progress.history.fruits;
-    fruits.pl_fruit = name.to_string();
-    for fruit in fruits.list.iter_mut().filter(|f| f.fid == 1) {
-        fruit.name = name.to_string();
+/// The text of a script's `@fruit`, whose `\xNN` record.py turns into its byte.
+fn unescaped(text: &str) -> String {
+    let mut parts = text.split("\\x");
+    let mut out = parts.next().unwrap_or_default().to_string();
+    for part in parts {
+        let code = part
+            .get(..2)
+            .and_then(|hex| u8::from_str_radix(hex, 16).ok());
+        out.extend(code.map(char::from));
+        out += part.get(2..).unwrap_or_default();
     }
-}
-
-/// A fruit named during the game: it replaces the current one while none of
-/// that was made, else it takes a new id.
-// C: options.c fruitadd
-fn new_fruit(world: &mut SimulationWorld, name: &str) {
-    let fruits = &mut world.progress.history.fruits;
-    fruits.pl_fruit = name.to_string();
-    if let Some(had) = fruits.from_name(name) {
-        fruits.current = had.fid;
-        return;
-    }
-    if !fruits.made {
-        let current = fruits.current;
-        for fruit in fruits.list.iter_mut().filter(|f| f.fid == current) {
-            fruit.name = name.to_string();
-        }
-        return;
-    }
-    let fid = fruits.list.iter().map(|f| f.fid).max().unwrap_or(0) + 1;
-    let name = name.to_string();
-    fruits.list.push(Fruit { fid, name });
-    fruits.current = fid;
+    out
 }

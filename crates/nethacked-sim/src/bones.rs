@@ -15,6 +15,7 @@ use crate::world::SimulationWorld;
 /// Book of the Dead `:189`). Quest artifacts are NOT in this list: they take the normal
 /// `rn2(5)` curse roll (`bones.c:291`). Bones records do not carry the item kind, so
 /// detection is by name.
+// not modelled: `sanitize_name` of an object's given name (M8c)
 pub fn always_cursed_in_bones(name: &str) -> bool {
     const ALWAYS: [&str; 4] = [
         "Amulet of Yendor",

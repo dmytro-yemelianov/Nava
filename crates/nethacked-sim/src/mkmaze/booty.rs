@@ -14,7 +14,7 @@ use crate::mon_types::MmFlags;
 use crate::world::SimulationWorld;
 
 /// C `orcfruit[]` has two: "paddle cactus" and "dwarven root".
-const ORCFRUITS: u32 = 2;
+const ORCFRUIT: [&str; 2] = ["paddle cactus", "dwarven root"];
 
 impl SimulationWorld {
     // C: mkmaze.c check_ransacked
@@ -92,8 +92,9 @@ impl SimulationWorld {
         self.arena.items[otmp].obj.new_oname(gang);
         if self.arena.items[otmp].class == ItemClass::Food {
             if self.otyp(otmp) == Some(K::SLIME_MOLD) {
-                // not modelled: fruitadd, the orcs' own fruits by their names (M8)
-                let _ = self.rn2(ORCFRUITS);
+                let which = self.rn2(ORCFRUIT.len() as u32);
+                let fid = self.fruitadd(ORCFRUIT[which as usize]);
+                self.set_spe(otmp, fid.into());
             }
             let more = self.rn2(3);
             self.arena.items[otmp].quantity += more;

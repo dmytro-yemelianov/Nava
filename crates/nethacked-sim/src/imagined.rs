@@ -60,9 +60,6 @@ pub(crate) fn halu_gname(display: &dyn DisplaySource) -> String {
 /// C `MD_PAD_BOGONS` (global.h).
 const MD_PAD_BOGONS: usize = 20;
 
-/// C `bogon_codes[]` (do_name.c): the prefixes of dat/bogusmon.txt.
-const BOGON_CODES: &str = "-_+|=";
-
 /// C `bogusmon(buf, code)`: a made-up monster and its prefix code.
 // C: do_name.c bogusmon
 pub(crate) fn bogusmon(display: &dyn DisplaySource) -> (&'static str, Option<char>) {
@@ -70,8 +67,7 @@ pub(crate) fn bogusmon(display: &dyn DisplaySource) -> (&'static str, Option<cha
     let line = get_rnd_line(BOGUSMONS, BOGUSMONS_SIZE, rng, MD_PAD_BOGONS);
     match line.chars().next() {
         None => ("bogon", None),
-        Some(c) if BOGON_CODES.contains(c) => (&line[1..], Some(c)),
-        Some(_) => (line, None),
+        Some(_) => Word::of_bogon(line),
     }
 }
 

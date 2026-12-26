@@ -10,79 +10,57 @@ Missing calls: observable (the callee or what it calls draws, prints or asks, so
 
 | Milestone of the file | Functions | Ported | Unported | Unported C lines | Missing calls: observable | silent |
 |---|---:|---:|---:|---:|---:|---:|
-| done | 3222 | 2719 | 503 | 14,336 | 176 | 767 |
+| done | 3222 | 2737 | 485 | 13,651 | 170 | 760 |
 | M6b | 338 | 320 | 18 | 541 | 1 | 59 |
 | M6c | 72 | 69 | 3 | 79 | 0 | 28 |
-| M8 | 262 | 81 | 181 | 8,405 | 26 | 51 |
-| ui | 1186 | 199 | 987 | 28,382 | 16 | 89 |
-| **all** | 5080 | 3388 | 1692 | 51,743 | 219 | 994 |
+| M8 | 262 | 111 | 151 | 6,002 | 20 | 52 |
+| ui | 1186 | 206 | 980 | 28,036 | 17 | 88 |
+| **all** | 5080 | 3443 | 1637 | 48,309 | 208 | 987 |
 
 ## The plan's tree (M8a)
 
-80 functions on the cards' **Ports** lines, 30 ported; 15 calls their Rust does not make and no marker excuses (4 observable, the rest silent; silent ones in italics); 6 unported functions they reach (94 C lines), 1 of them without an owner.
+80 functions on the cards' **Ports** lines, 77 ported; 12 calls their Rust does not make and no marker excuses (0 observable, the rest silent; silent ones in italics); 5 unported functions they reach (52 C lines), 0 of them without an owner.
 
 | Owner | Reached unported functions | C lines |
 |---|---:|---:|
-| NONE | 1 | 42 |
 | interface | 5 | 52 |
 
 ### A1
 
-14 ports, 2 ported, 0 missing calls, 0 unported functions reached.
+14 ports, 14 ported, 1 missing calls, 0 unported functions reached.
+
+| Port | Missing calls |
+|---|---|
+| insight.c `show_achievements` | *`remove_achievement`* |
 
 ### A2
 
-9 ports, 6 ported, 1 missing calls, 0 unported functions reached.
-
-| Port | Missing calls |
-|---|---|
-| insight.c `list_genocided` | `set_vanq_order` |
+9 ports, 9 ported, 0 missing calls, 0 unported functions reached.
 
 ### E1
 
-16 ports, 5 ported, 10 missing calls, 17 unported functions reached.
+16 ports, 16 ported, 6 missing calls, 2 unported functions reached.
 
 | Port | Missing calls |
 |---|---|
-| insight.c `background_enlightenment` | `enlght_line`, `enlght_out`, *`midnight`*, *`night`*, *`In_quest`*, *`depth`*, *`dunlev`*, *`on_level`*, *`newuexp`* |
-| insight.c `youhiding` | `enlght_line` |
+| insight.c `background_enlightenment` | *`on_level`* |
+| insight.c `one_characteristic` | *`uasmon_maxStr`* |
+| insight.c `status_enlightenment` | *`is_lava`*, *`dmgtype`*, *`dmgtype_fromattack`* |
+| insight.c `walking_on_water` | *`on_level`* |
 
 | Reached | Depth | From | C lines | Owner |
 |---|---:|---|---:|---|
 | allmain.c `timet_delta` | 1 | `fmt_elapsed_time` | 6 | interface |
-| attrib.c `from_what` | 1 | `enlght_halfdmg` | 97 | M8a card E2 |
 | calendar.c `getnow` | 1 | `fmt_elapsed_time` | 7 | interface |
-| insight.c `attributes_enlightenment` | 1 | `enlightenment` | 519 | M8a card E2 |
-| insight.c `cause_known` | 1 | `status_enlightenment` | 17 | M8a card E2 |
-| insight.c `weapon_insight` | 1 | `status_enlightenment` | 196 | M8a card E2 |
-| artifact.c `what_gives` | 2 | `from_what` | 49 | M8a card E2 |
-| attrib.c `is_innate` | 2 | `from_what` | 21 | M8a card E2 |
-| eat.c `temp_resist` | 2 | `attributes_enlightenment` | 17 | M8a card E2 |
-| insight.c `item_resistance_message` | 2 | `attributes_enlightenment` | 16 | M8a card E2 |
-| objnam.c `reorder_fruit` | 2 | `attributes_enlightenment` | 32 | M8a card R2 |
-| artifact.c `abil_to_adtyp` | 3 | `what_gives` | 22 | M8a card E2 |
-| artifact.c `abil_to_spfx` | 3 | `what_gives` | 27 | M8a card E2 |
-| attrib.c `innately` | 3 | `is_innate` | 14 | M8a card E2 |
-| zap.c `item_what` | 3 | `item_resistance_message` | 42 | **none** |
-| attrib.c `check_innate_abil` | 4 | `innately` | 34 | M8a card E2 |
-| attrib.c `role_abil` | 5 | `check_innate_abil` | 27 | M8a card E2 |
 
 ### E2
 
-14 ports, 1 ported, 0 missing calls, 10 unported functions reached.
+14 ports, 14 ported, 2 missing calls, 0 unported functions reached.
 
-| Reached | Depth | From | C lines | Owner |
-|---|---:|---|---:|---|
-| insight.c `enlght_halfdmg` | 1 | `attributes_enlightenment` | 20 | M8a card E1 |
-| insight.c `enlightenment` | 1 | `doattributes` | 81 | M8a card E1 |
-| insight.c `walking_on_water` | 1 | `attributes_enlightenment` | 6 | M8a card E1 |
-| objnam.c `reorder_fruit` | 1 | `attributes_enlightenment` | 32 | M8a card R2 |
-| zap.c `item_what` | 1 | `item_resistance_message` | 42 | **none** |
-| insight.c `basics_enlightenment` | 2 | `enlightenment` | 96 | M8a card E1 |
-| insight.c `characteristics_enlightenment` | 2 | `enlightenment` | 16 | M8a card E1 |
-| insight.c `status_enlightenment` | 2 | `enlightenment` | 327 | M8a card E1 |
-| insight.c `one_characteristic` | 3 | `characteristics_enlightenment` | 91 | M8a card E1 |
-| insight.c `trap_predicament` | 3 | `status_enlightenment` | 29 | M8a card E1 |
+| Port | Missing calls |
+|---|---|
+| attrib.c `from_what` | *`is_art`* |
+| insight.c `attributes_enlightenment` | *`on_level`* |
 
 ### F1
 
@@ -98,22 +76,17 @@ Missing calls: observable (the callee or what it calls draws, prints or asks, so
 
 ### R1
 
-9 ports, 3 ported, 0 missing calls, 4 unported functions reached.
+9 ports, 8 ported, 0 missing calls, 3 unported functions reached.
 
 | Reached | Depth | From | C lines | Owner |
 |---|---:|---|---:|---|
 | do_name.c `bogon_is_pname` | 1 | `init_CapMons` | 6 | M8a card V2 |
-| insight.c `record_achievement` | 1 | `doconsult` | 66 | M8a card A1 |
 | rumors.c `couldnt_open_file` | 1 | `outoracle` | 13 | interface |
 | rumors.c `free_CapMons` | 1 | `init_CapMons` | 15 | interface |
 
 ### R2
 
-6 ports, 3 ported, 1 missing calls, 1 unported functions reached.
-
-| Port | Missing calls |
-|---|---|
-| options.c `fruitadd` | *`name_to_mon`* |
+6 ports, 6 ported, 0 missing calls, 1 unported functions reached.
 
 | Reached | Depth | From | C lines | Owner |
 |---|---:|---|---:|---|
@@ -162,6 +135,7 @@ Silent calls are in italics.
 | allmain.c `moveloop_core` | *`on_level`* |
 | allmain.c `moveloop_preamble` | *`initrack`* |
 | allmain.c `regen_hp` | *`on_level`* |
+| allmain.c `welcome` | *`ugenocided`*, `hellish_smoke_mesg`, `print_level_annotation` |
 | apply.c `catch_lit` | *`shop_keeper`* |
 | apply.c `check_leash` | *`find_mid`* |
 | apply.c `could_pole_mon` | *`is_art`* |
@@ -197,7 +171,6 @@ Silent calls are in italics.
 | artifact.c `artifact_light` | *`is_art`* |
 | artifact.c `count_surround_traps` | *`t_at`* |
 | artifact.c `doinvoke` | *`invoke_ok` (callback)* |
-| artifact.c `find_artifact` | *`inside_shop`* |
 | artifact.c `finesse_ahriman` | *`get_artifact`* |
 | artifact.c `has_magic_key` | *`nxtobj`* |
 | artifact.c `init_artifacts` | *`hack_artifacts`* |
@@ -210,6 +183,7 @@ Silent calls are in italics.
 | artifact.c `set_artifact_intrinsic` | *`recalc_telepat_range`* |
 | attrib.c `acurr` | *`is_art`* |
 | attrib.c `extremeattr` | *`is_art`* |
+| attrib.c `from_what` | *`is_art`* |
 | attrib.c `losestr` | *`minuhpmax`* |
 | attrib.c `poisoned` | *`adjuhploss`*, *`minuhpmax`*, *`name_to_mon`*, *`setuhpmax`* |
 | attrib.c `uchangealign` | *`on_level`* |
@@ -427,11 +401,14 @@ Silent calls are in italics.
 | hack.c `u_simple_floortyp` | *`is_waterwall`* |
 | hack.c `water_turbulence` | *`on_level`* |
 | hack.c `weight_cap` | *`float_vs_flight`*, *`on_level`*, `Boots_on` (callback) |
-| insight.c `background_enlightenment` | *`In_quest`*, *`depth`*, *`dunlev`*, *`midnight`*, *`newuexp`*, *`night`*, *`on_level`*, `enlght_line`, `enlght_out` |
-| insight.c `list_genocided` | `set_vanq_order` |
+| insight.c `attributes_enlightenment` | *`on_level`* |
+| insight.c `background_enlightenment` | *`on_level`* |
 | insight.c `mstatusline` | *`dmgtype_fromattack`*, *`sticks`* |
+| insight.c `one_characteristic` | *`uasmon_maxStr`* |
+| insight.c `show_achievements` | *`remove_achievement`* |
+| insight.c `status_enlightenment` | *`dmgtype_fromattack`*, *`dmgtype`*, *`is_lava`* |
 | insight.c `ustatusline` | *`dmgtype_fromattack`*, *`sticks`* |
-| insight.c `youhiding` | `enlght_line` |
+| insight.c `walking_on_water` | *`on_level`* |
 | invent.c `count_contents` | *`get_obj_location`* |
 | invent.c `delobj_core` | `obj_extract_self` |
 | invent.c `dfeature_at` | *`is_ice`*, *`is_lava`* |
@@ -607,7 +584,6 @@ Silent calls are in italics.
 | objnam.c `doname_base` | *`count_contents`* |
 | objnam.c `readobjnam` | *`consume_oeaten`*, *`genus`*, `obj_extract_self`, `place_object` |
 | objnam.c `readobjnam_postparse1` | `trapname` |
-| options.c `fruitadd` | *`name_to_mon`* |
 | options.c `initoptions_finish` | *`on_level`* |
 | pager.c `ice_descr` | *`db_under_typ`* |
 | pager.c `look_at_monster` | *`Mgender`*, *`dmgtype_fromattack`*, *`sticks`* |
@@ -637,7 +613,6 @@ Silent calls are in italics.
 | polyself.c `dobreathe` | *`attacktype_fordmg`* |
 | polyself.c `dogaze` | *`Resists_Elem`*, *`nomul`* |
 | polyself.c `dohide` | *`dmgtype_fromattack`*, *`on_level`*, *`sticks`* |
-| polyself.c `newman` | *`poly_gender`* |
 | polyself.c `polyman` | *`find_delayed_killer`*, *`set_itimeout`*, *`sticks`* |
 | polyself.c `polymon` | *`Mgender`*, *`set_itimeout`* |
 | polyself.c `polyself` | *`artifact_light`*, *`del_light_source`*, *`were_beastie`* |
@@ -665,7 +640,6 @@ Silent calls are in italics.
 | pray.c `altarmask_at` | *`isok`* |
 | pray.c `doturn` | *`iter_mons`* |
 | pray.c `fix_worst_trouble` | *`freehand`* |
-| pray.c `gcrownu` | *`actualoname`*, *`simpleonames`* |
 | pray.c `god_zaps_you` | *`on_level`* |
 | pray.c `halu_gname` | *`rn2_on_display_rng`* |
 | pray.c `offer_corpse` | *`get_mtraits`* |
@@ -673,15 +647,14 @@ Silent calls are in italics.
 | priest.c `priestini` | *`assign_level`*, *`on_level`* |
 | priest.c `priestname` | *`on_level`* |
 | priest.c `restpriest` | *`assign_level`* |
-| quest.c `chat_with_leader` | *`on_level`*, `noit_mon_nam` |
+| quest.c `chat_with_leader` | *`on_level`* |
 | quest.c `expulsion` | *`remdun_mapseen`*, `deltrap` |
 | quest.c `finish_quest` | *`carrying`* |
 | quest.c `leader_speaks` | *`on_level`* |
 | quest.c `onquest` | *`Is_special`*, *`on_level`* |
 | quest.c `quest_chat` | `mon_nam` |
 | questpgr.c `com_pager_core` | *`convert_line`* |
-| read.c `do_class_genocide` | *`name_to_mon`*, *`num_genocides`* |
-| read.c `do_genocide` | *`num_genocides`* |
+| read.c `do_class_genocide` | *`name_to_mon`* |
 | read.c `litroom` | *`on_level`* |
 | read.c `seffect_charging` | *`charge_ok` (callback)* |
 | read.c `seffect_destroy_armor` | *`any_worn_armor_ok`* |
@@ -699,7 +672,7 @@ Silent calls are in italics.
 | region.c `remove_region` | *`isok`* |
 | region.c `rest_regions` | *`clear_regions`* |
 | region.c `update_monster_region` | *`mon_in_region`* |
-| restore.c `dorecover` | *`init_oclass_probs`*, *`ledger_no`*, *`on_level`*, `check_special_room`, `setworn` |
+| restore.c `dorecover` | *`init_oclass_probs`*, *`ledger_no`*, *`on_level`*, `check_special_room`, `setworn`, `welcome` |
 | restore.c `getlev` | *`Is_branchlev`*, *`assign_level`*, *`ledger_no`*, *`on_level`*, *`place_monster`*, *`place_wsegs`*, *`rest_worm`*, *`set_malign`*, *`stairway_add`*, `peace_minded`, `rest_regions`, `set_ustuck` |
 | restore.c `restgamestate` | *`assign_level`*, `setworn` |
 | restore.c `restmon` | *`new_mgivenname`*, *`newedog`*, *`newegd`*, *`newemin`*, *`newepri`*, *`neweshk`* |
@@ -758,7 +731,7 @@ Silent calls are in italics.
 | spell.c `cursed_book` | `rndcurse` |
 | spell.c `deadbook` | *`iter_mons`* |
 | spell.c `getspell` | *`cmdq_pop`* |
-| spell.c `study_book` | *`acurr`*, *`more_experienced`*, *`objdescr_is`*, *`set_occupation`*, `check_unpaid`, `cursed_book`, `discover_object`, `fall_asleep`, `learn` (callback), `newexplevel`, `noveltitle`, `trycall`, `useup` |
+| spell.c `study_book` | *`set_occupation`*, `learn` (callback) |
 | spell.c `throwspell` | *`on_level`* |
 | stairs.c `On_ladder` | *`stairway_at`* |
 | stairs.c `stairs_description` | *`dunlev`*, *`on_level`* |
@@ -866,7 +839,6 @@ Silent calls are in italics.
 | wield.c `setuwep` | *`is_art`* |
 | wizard.c `intervene` | *`on_level`* |
 | wizard.c `pick_nasty` | *`big_to_little`*, *`on_level`* |
-| wizcmds.c `wiz_wish` | `encumber_msg` |
 | worn.c `extract_from_minvent` | `obj_extract_self` |
 | worn.c `m_dowear_type` | *`is_art`* |
 | worn.c `mon_break_armor` | *`Mgender`* |

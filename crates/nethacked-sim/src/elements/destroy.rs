@@ -30,19 +30,26 @@ struct Ruin {
     chargeit: bool,
 }
 
+/// The resistance to the damage `dmgtyp`.
+// C: zap.c adtyp_to_prop
+pub(crate) fn adtyp_to_prop(dmgtyp: DamageType) -> Option<Prop> {
+    Some(match dmgtyp {
+        DamageType::Cold => Prop::ColdRes,
+        DamageType::Fire => Prop::FireRes,
+        DamageType::Elec => Prop::ShockRes,
+        DamageType::Acid => Prop::AcidRes,
+        DamageType::Disintegrate => Prop::DisintRes,
+        _ => return None,
+    })
+}
+
 impl SimulationWorld {
     /// C `u_adtyp_resistance_obj(dmgtyp)` (zap.c:5676): the percentage a worn
     /// or wielded resistance protects the pack with.
     // C: zap.c u_adtyp_resistance_obj
     pub(crate) fn u_adtyp_resistance_obj(&self, dmgtyp: DamageType) -> i32 {
-        // C: zap.c adtyp_to_prop
-        let prop = match dmgtyp {
-            DamageType::Cold => Prop::ColdRes,
-            DamageType::Fire => Prop::FireRes,
-            DamageType::Elec => Prop::ShockRes,
-            DamageType::Acid => Prop::AcidRes,
-            DamageType::Disintegrate => Prop::DisintRes,
-            _ => return 0,
+        let Some(prop) = adtyp_to_prop(dmgtyp) else {
+            return 0;
         };
         let worn = WornMask::W_ARMOR | WornMask::W_ACCESSORY | WornMask::W_WEP | WornMask::W_ART;
         if self.uprop(prop).extrinsic & worn.bits() != 0 {

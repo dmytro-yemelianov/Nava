@@ -1,12 +1,12 @@
 af-boots-blessed	whole	32
-af-carry-eye-of-the-aethiopica	stub doattributes	0
-af-carry-eyes-of-the-overworld	stub doattributes	0
-af-carry-heart-of-ahriman	stub doattributes	0
-af-carry-magic-mirror-of-merlin	stub doattributes	0
-af-carry-mitre-of-holiness	stub doattributes	0
-af-carry-orb-of-detection	stub doattributes	0
-af-carry-orb-of-fate	stub doattributes	0
-af-carry-sceptre-of-might	stub doattributes	0
+af-carry-eye-of-the-aethiopica	whole	3
+af-carry-eyes-of-the-overworld	whole	3
+af-carry-heart-of-ahriman	whole	3
+af-carry-magic-mirror-of-merlin	whole	3
+af-carry-mitre-of-holiness	whole	3
+af-carry-orb-of-detection	whole	3
+af-carry-orb-of-fate	whole	3
+af-carry-sceptre-of-might	whole	3
 af-claw-silver	whole	10
 af-cleaver-1	whole	11
 af-cleaver-2	whole	11
@@ -88,7 +88,7 @@ af-vorpal-mind	whole	26
 af-vorpal-orc-captain	whole	26
 af-werebane-1	whole	11
 af-werebane-2	whole	11
-af-wield-dragonbane	stub doattributes	1
-af-wield-excalibur	stub doattributes	1
-af-wield-grayswandir	stub doattributes	1
-af-wield-magicbane	stub doattributes	1
+af-wield-dragonbane	whole	2
+af-wield-excalibur	whole	2
+af-wield-grayswandir	whole	2
+af-wield-magicbane	whole	2

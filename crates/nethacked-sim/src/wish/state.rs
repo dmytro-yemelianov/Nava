@@ -4,14 +4,13 @@
 
 use nethacked_data::ObjIdx;
 use nethacked_data::{item_skill_id, ItemKindId as K, MonsterSound, MonsterSpeciesId as M};
-use nethacked_i18n::grammar::cap_the;
-use nethacked_types::generated::grammar::SIR_TERRY_NOVELS;
 use nethacked_types::{Buc, ItemClass, ONAME_WISH};
 
 use super::make::Making;
 use super::TinContents;
 use crate::mkobj::species::{Mndx, TinForce};
 use crate::object_timers::{ObjectTimerKind, ObjectTimerTarget};
+use crate::tribute::lookup_novel;
 use crate::were::counter_were;
 use crate::world::SimulationWorld;
 
@@ -268,10 +267,10 @@ impl SimulationWorld {
         let artifact = self.artifact_name(&name).filter(|a| Some(a.base) == w.typ);
         let name = match w.typ {
             // a title that is none leaves the one the book has
-            Some(K::SPE_NOVEL) => match lookup_novel(&name) {
-                Some(title) => title.to_owned(),
-                None => return,
-            },
+            Some(K::SPE_NOVEL) => {
+                let idx = &mut self.arena.items[w.otmp].obj.novelidx;
+                lookup_novel(&name, idx).map_or(name, str::to_owned)
+            }
             _ => artifact.as_ref().map_or(name, |a| self.artiname(a)),
         };
         self.oname_as(w.otmp, &name, ONAME_WISH, &mut Vec::new());
@@ -300,24 +299,4 @@ fn guarded_role(guardian: M) -> Option<M> {
         M::WARRIOR => M::VALKYRIE,
         _ => return None,
     })
-}
-
-/// The title `lookname` means, without its article or in another spelling
-/// (C `lookup_novel`).
-// C: do_name.c lookup_novel
-fn lookup_novel(lookname: &str) -> Option<&'static str> {
-    let is = |name: &str, title: &str| name.eq_ignore_ascii_case(title);
-    let the = cap_the(lookname);
-    // C: do_name.c NVL_COLOUR_OF_MAGIC
-    let lookname = match () {
-        () if is(&the, "The Color of Magic") => SIR_TERRY_NOVELS[0],
-        () if is(lookname, "Sorcery") => SIR_TERRY_NOVELS[4],
-        () if is(lookname, "Masquerade") => SIR_TERRY_NOVELS[17],
-        () if is(&the, "The Amazing Maurice") => SIR_TERRY_NOVELS[27],
-        () if is(lookname, "Thud") => SIR_TERRY_NOVELS[33],
-        () => lookname,
-    };
-    let the = cap_the(lookname);
-    let mut titles = SIR_TERRY_NOVELS.iter().copied();
-    titles.find(|title| is(lookname, title) || is(&the, title))
 }

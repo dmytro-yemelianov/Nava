@@ -1,6 +1,7 @@
 //! A dip into a fountain (fountain.c `dipfountain`, `wash_hands`).
 
 use nethacked_arena::ItemId;
+use nethacked_data::achievements::LL_ARTIFACT;
 use nethacked_data::ItemKindId as K;
 use nethacked_i18n::{makeplural, DipLine as Line, Messages, MonHand};
 use nethacked_types::{Alignment, Buc, Tile};
@@ -66,7 +67,6 @@ impl SimulationWorld {
     }
 
     /// The Lady of the Lake blesses the sword of a lawful hero, or curses it.
-    // not modelled: the livelog of the gift and of its denial (M8)
     // C: part of `dipfountain` (fountain.c)
     fn lady_of_the_lake(&mut self, obj: ItemId, events: &mut Vec<GameEvent>) {
         let lawful = self.hero_alignment() == Alignment::Lawful;
@@ -96,6 +96,14 @@ impl SimulationWorld {
             self.arena.items[obj].proofed = false;
         }
         self.exercise(Attr::Wis, lawful, events);
+        let line = match lawful {
+            true => "was given Excalibur by the Lady of the Lake".into(),
+            false => {
+                let hero = self.uhim();
+                format!("was denied Excalibur!  The Lady of the Lake has deemed {hero} unworthy")
+            }
+        };
+        self.livelog_printf(LL_ARTIFACT, line);
         let here = self.hero_coord();
         self.set_levltyp(here, Tile::Room);
         if self.in_town(here) {

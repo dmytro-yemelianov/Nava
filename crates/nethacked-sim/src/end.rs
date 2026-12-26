@@ -243,6 +243,7 @@ impl SimulationWorld {
         if how <= EndHow::Genocided && self.lifesaved() {
             self.use_up_lifesaver(how, &mut events);
             if how != EndHow::Genocided {
+                self.livelog_death_averted(&killer, how);
                 return events;
             }
             say(&mut events, Messages::still_genocided(self.locale));
@@ -256,6 +257,7 @@ impl SimulationWorld {
             );
         }
         self.really_done(how, killer, &mut events);
+        self.livelog_end();
         events
     }
 
@@ -393,6 +395,8 @@ impl SimulationWorld {
 
     /// C `really_done` (end.c): the quit and escape killer formats, the
     /// score and the end record.
+    // not modelled: the achievements of an end, `record_achievement` of a
+    // blind game, of one without armor and of an ascension (M8c)
     // not modelled: bones (M8): the pets kept by `keepdogs` (end.c:1298),
     // the hero's grave (`make_grave`) and corpse of `mk_named_object` (end.c:1313) and
     // `savebones` (end.c:1365), and the call of `finish_paybill` for what

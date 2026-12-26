@@ -103,7 +103,6 @@ impl SimulationWorld {
 
     /// `domonnoise`'s switch: what `mon` does for `msound`; `None` for a chat that takes no
     /// time (C `ECMD_OK`).
-    // not modelled: doconsult, the Oracle's consultation, which takes no time here (M8)
     // C: sounds.c domonnoise
     fn noise_reply(&mut self, mon: ActorId, msound: Ms, ev: &mut Vec<GameEvent>) -> Option<Reply> {
         use MonDoes as D;
@@ -112,7 +111,10 @@ impl SimulationWorld {
         let m = &self.arena.actors[mon];
         let (peaceful, at) = (m.is_peaceful, m.coord);
         Some(match msound {
-            Ms::Oracle => return None,
+            Ms::Oracle => {
+                self.doconsult(mon, ev); // its answers spend the move
+                return None;
+            }
             Ms::Priest => {
                 self.priest_talk(mon, ev);
                 Reply::Nothing

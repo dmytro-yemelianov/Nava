@@ -1,14 +1,15 @@
 //! The lines of enlightenment, which conduct and the achievements write
 //! through too.
 
-// not modelled: Ukrainian composition of these lines, which C builds from
-// English pieces (M8)
+use nethacked_i18n::{enlightenment_plain, enlightenment_uk, Locale, Phrase};
 
 /// C's `ge.en_win` and `final`: the lines written so far, and whether the game
-/// is over, which puts them in the past tense.
+/// is over, which puts them in the past tense. In Ukrainian a line is the one
+/// of the tables for C's pieces; a line of none stays C's.
 #[derive(Debug, Default, Clone, PartialEq, Eq)]
 pub struct Enlightenment {
     pub past: bool,
+    pub locale: Locale,
     pub lines: Vec<String>,
 }
 
@@ -26,7 +27,16 @@ impl Enlightenment {
     pub fn new(past: bool) -> Self {
         Self {
             past,
-            lines: Vec::new(),
+            ..Self::default()
+        }
+    }
+
+    /// The lines in the hero's language.
+    pub fn in_locale(past: bool, locale: Locale) -> Self {
+        Self {
+            past,
+            locale,
+            ..Self::default()
         }
     }
 
@@ -34,6 +44,12 @@ impl Enlightenment {
     // C: insight.c enlght_out
     pub fn out(&mut self, buf: &str) {
         self.lines.push(buf.to_string());
+    }
+
+    /// A line C writes whole.
+    // C: insight.c enlght_out
+    pub fn plain(&mut self, line: impl Into<Phrase>) {
+        self.out(&enlightenment_plain(&line.into(), self.locale));
     }
 
     /// C `strstri` finds " not " in any case; `strsubst` replaces the first
@@ -49,25 +65,43 @@ impl Enlightenment {
         self.out(&buf);
     }
 
-    /// C `enl_msg`.
+    /// C `enl_msg`; `ps` is in the hero's language already.
     // C: insight.c enl_msg
-    pub fn msg(&mut self, prefix: &str, present: &str, past: &str, suffix: &str, ps: &str) {
+    pub fn msg(
+        &mut self,
+        prefix: impl Into<Phrase>,
+        present: &str,
+        past: &str,
+        suffix: impl Into<Phrase>,
+        ps: &str,
+    ) {
+        let (prefix, suffix) = (prefix.into(), suffix.into());
+        if self.locale == Locale::Uk {
+            let line = enlightenment_uk(&prefix, present, &suffix, self.past);
+            debug_assert!(
+                line.is_some(),
+                "no words for {prefix:?} {present} {suffix:?}"
+            );
+            if let Some(line) = line {
+                return self.out(&format!(" {line}{ps}."));
+            }
+        }
         let verb = if self.past { past } else { present };
-        self.line(prefix, verb, suffix, ps);
+        self.line(&prefix.english(), verb, &suffix.english(), ps);
     }
 
     // C: insight.c you_are
-    pub fn you_are(&mut self, attr: &str, ps: &str) {
+    pub fn you_are(&mut self, attr: impl Into<Phrase>, ps: &str) {
         self.msg("You ", "are ", "were ", attr, ps);
     }
 
     // C: insight.c you_have
-    pub fn you_have(&mut self, attr: &str, ps: &str) {
+    pub fn you_have(&mut self, attr: impl Into<Phrase>, ps: &str) {
         self.msg("You ", "have ", "had ", attr, ps);
     }
 
     // C: insight.c you_can
-    pub fn you_can(&mut self, attr: &str, ps: &str) {
+    pub fn you_can(&mut self, attr: impl Into<Phrase>, ps: &str) {
         self.msg("You ", "can ", "could ", attr, ps);
     }
 
@@ -82,7 +116,7 @@ impl Enlightenment {
     }
 
     // C: insight.c you_have_X
-    pub fn you_have_x(&mut self, something: &str) {
+    pub fn you_have_x(&mut self, something: impl Into<Phrase>) {
         self.msg("You ", "have ", "", something, "");
     }
 }

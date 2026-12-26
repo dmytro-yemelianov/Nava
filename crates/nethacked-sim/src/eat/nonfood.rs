@@ -75,18 +75,21 @@ impl SimulationWorld {
             ..self.moveloop.victual
         };
         self.moveloop.victual.usedtime = 0;
-        // not modelled: livelog_printf of the first of each (M8)
-        self.conducts.food += 1;
+        let mut told = false; // C ll_conduct
+        self.first_food(&mut told, |w| {
+            format!("ate for the first time ({})", w.food_xname(otmp, false))
+        });
         let material = self.material(otmp);
         let flesh = matches!(
             material,
             Material::Leather | Material::Bone | Material::DragonHide
         );
         if flesh || material == Material::Wax {
-            self.conducts.unvegan += 1;
+            self.first_unvegan(&mut told, |w| w.by_eating("consumed animal products", otmp));
         }
         if flesh {
-            self.violated_vegetarian(events);
+            let what = "tasted meat by-products";
+            self.first_unvegetarian(&mut told, |w| w.by_eating(what, otmp), events);
         }
         let mut nodelicious = otyp == Some(K::SCR_MAIL) || material == Material::Paper;
         if self.arena.items[otmp].buc == Buc::Cursed {

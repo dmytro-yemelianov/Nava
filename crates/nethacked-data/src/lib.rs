@@ -197,6 +197,7 @@ mod tests {
                 gender: Gender::Female,
                 alignment: role.default_alignment,
                 pettype: Default::default(),
+                fruit: String::new(),
             };
             let actor_id = spawn_player_character(&config, Coord::new_unchecked(5, 5), &mut arena);
             let actor = arena.actors.get(actor_id).unwrap();

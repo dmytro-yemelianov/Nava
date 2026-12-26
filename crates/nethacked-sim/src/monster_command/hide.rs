@@ -11,6 +11,7 @@ use nethacked_i18n::{CantHide, Hiding, Messages, PowerLine};
 use nethacked_types::{Coord, Locale, Tile, TrapType};
 
 use crate::events::GameEvent;
+use crate::insight::Enlightenment;
 use crate::mdeath::sticks;
 use crate::sight::UTrapType;
 use crate::world::{say, SimulationWorld};
@@ -173,7 +174,6 @@ impl SimulationWorld {
     }
 
     /// C `youhiding(FALSE, already)`: "You are now hiding on the ceiling."
-    // not modelled: `via_enlghtmt`, the line of the enlightenment (M8)
     // C: insight.c youhiding
     fn youhiding(&self, already: bool, events: &mut Vec<GameEvent>) {
         let how = self.how_hidden();
@@ -181,6 +181,12 @@ impl SimulationWorld {
             events,
             &Messages::you_are_hiding(&how, already, self.locale),
         );
+    }
+
+    /// C `youhiding(TRUE, final)`: "You are hiding on the ceiling."
+    // C: insight.c youhiding
+    pub(crate) fn youhiding_enlightenment(&self, en: &mut Enlightenment) {
+        en.you_are(self.how_hidden().phrase(self.locale), "");
     }
 
     // C: part of insight.c youhiding

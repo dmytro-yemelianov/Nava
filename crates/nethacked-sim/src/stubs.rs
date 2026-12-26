@@ -46,6 +46,7 @@ pub(crate) fn tape_gave(taken: usize) {
 impl SimulationWorld {
     /// The first line of every stub's body. `name` is the C function.
     #[cfg(feature = "oracle")]
+    #[allow(dead_code)] // no stub is left between two milestones
     #[inline]
     pub(crate) fn entered_stub(&self, name: &'static str) {
         let at = self.replay.tape.taken();
@@ -54,6 +55,7 @@ impl SimulationWorld {
 
     /// The first line of every stub's body. `name` is the C function.
     #[cfg(not(feature = "oracle"))]
+    #[allow(dead_code)]
     #[inline(always)]
     pub(crate) fn entered_stub(&self, _name: &'static str) {}
 

@@ -3,7 +3,7 @@
 
 use nethacked_arena::ItemId;
 use nethacked_core::energy::NORMAL_SPEED;
-use nethacked_data::MonsterSpeciesId as M;
+use nethacked_data::{ItemKindId as K, MonsterSpeciesId as M};
 use nethacked_i18n::{Messages, QuaffLine};
 use nethacked_types::ItemClass;
 
@@ -49,8 +49,16 @@ impl SimulationWorld {
         } else {
             // C uses it up at the end, also when she dies of it (`in_use`)
             let drunk = self.arena.items[otmp].clone();
-            self.useup(otmp);
+            // the page of enlightenment tells her load with the potion in it
+            let shown = [K::POT_ENLIGHTENMENT, K::POT_HALLUCINATION].map(Some);
+            let first = !shown.contains(&self.otyp(otmp));
+            if first {
+                self.useup(otmp);
+            }
             self.dopotion(&drunk, false, events);
+            if !first {
+                self.useup(otmp);
+            }
         }
         self.scheduler.hero_act(NORMAL_SPEED);
     }

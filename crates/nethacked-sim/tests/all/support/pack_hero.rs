@@ -18,7 +18,8 @@ pub fn hero() -> SimulationWorld {
         race: RaceId::Human,
         gender: Gender::Female,
         alignment: Alignment::Neutral,
-        pettype: nethacked_data::PetType::None, // she is alone
+        pettype: nethacked_data::PetType::None,
+        fruit: String::new(), // she is alone
     };
     let mut w = super::one_hero::with(23, config);
     w.set_locale(Locale::En);
