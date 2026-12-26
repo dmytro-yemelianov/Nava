@@ -3,16 +3,12 @@
 
 use nethacked_arena::ActorId;
 use nethacked_core::Reply;
+use nethacked_i18n::LoreLine;
 use serde::{Deserialize, Serialize};
 
 use super::{PendingQuestion, QuestionKind, QuestionRow, QuestionView};
 use crate::events::GameEvent;
 use crate::world::SimulationWorld;
-
-/// C `doconsult`'s `minor_cost`, and the base and step of its `major_cost`.
-const MINOR_COST: i64 = 50;
-const MAJOR_BASE: i64 = 500;
-const MAJOR_PER_LEVEL: i64 = 50;
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub enum PagesAsk {
@@ -49,34 +45,26 @@ impl SimulationWorld {
     /// The offer of `oracle`'s minor or `major` consultation, at C's price.
     // C: part of `doconsult` (rumors.c)
     pub fn ask_consultation(&mut self, oracle: ActorId, major: bool) {
-        let level = self.arena.actors.get(self.player_id).map_or(1, |p| p.level);
-        let cost = if major {
-            MAJOR_BASE + MAJOR_PER_LEVEL * i64::from(level)
-        } else {
-            MINOR_COST
-        };
-        let coin = self.currency(cost);
-        let asked = if major {
-            "\"Then dost thou desire a major one?\""
-        } else {
-            "\"Wilt thou settle for a minor consultation?\""
-        };
+        let cost = self.consultation_cost(major);
+        let coin = &self.currency(cost);
         self.pending = Some(PendingQuestion::Pages(PagesQuestion {
             ask: PagesAsk::Consult { oracle, major },
-            prompt: format!("{asked} ({cost} {coin})"),
+            prompt: LoreLine::Offer { major, cost, coin }.text(self.locale),
             rows: Vec::new(),
         }));
     }
 
-    /// The sort order is kept; the rest of a consultation is not ported.
-    // not modelled: doconsult after its offers (M8)
+    /// The Oracle goes on, or the sort order is kept.
     // C: insight.c set_vanq_order
     pub(crate) fn answer_pages(&mut self, reply: Reply) -> Vec<GameEvent> {
         let Some(PendingQuestion::Pages(q)) = self.pending.take() else {
             return Vec::new();
         };
+        let mut events = Vec::new();
         match (q.ask, reply) {
-            (PagesAsk::Consult { .. }, _) => self.entered_stub("doconsult"),
+            (PagesAsk::Consult { oracle, major }, reply) => {
+                self.answer_consultation(oracle, major, &reply, &mut events);
+            }
             (PagesAsk::SortOrder { modes }, Reply::Picks(picks)) => {
                 let current = self.options.vanq_sortmode;
                 let mut picked = picks.iter().filter_map(|(row, _)| modes.get(*row));
@@ -92,6 +80,6 @@ impl SimulationWorld {
             }
             (PagesAsk::SortOrder { .. }, _) => {}
         }
-        Vec::new()
+        events
     }
 }

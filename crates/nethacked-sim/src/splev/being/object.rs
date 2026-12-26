@@ -11,6 +11,7 @@ use crate::events::GameEvent;
 use crate::mkobj::species::Mndx;
 use crate::splev::lua::location::square;
 use crate::splev::MAX_CONTAINMENT;
+use crate::tribute::lookup_novel;
 use crate::world::SimulationWorld;
 
 /// C's `spe` for an enchantment by chance.
@@ -180,7 +181,10 @@ impl SimulationWorld {
                 nethacked_types::ONAME_LEVEL_DEF,
                 &mut Vec::new(),
             );
-            // not modelled: novelidx, which of the novels a novel is (M8)
+            if self.otyp(otmp) == Some(K::SPE_NOVEL) {
+                // needs to be an existing title
+                lookup_novel(name, &mut self.arena.items[otmp].obj.novelidx);
+            }
         }
     }
 

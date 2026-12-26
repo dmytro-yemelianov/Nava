@@ -47,10 +47,29 @@ pub struct Word {
     pub code: Option<char>,
 }
 
+/// C `bogon_codes[]` (do_name.c): the prefixes of dat/bogusmon.txt.
+const BOGON_CODES: &str = "-_+|=";
+
+/// Whether the code marks a personal name, which takes no article.
+pub(crate) fn is_personal_code(code: Option<char>) -> bool {
+    matches!(code, Some('-' | '+' | '='))
+}
+
 impl Word {
     /// Whether the code marks a personal name, which takes no article.
     pub fn is_personal_name(&self) -> bool {
-        matches!(self.code, Some('-' | '+' | '='))
+        is_personal_code(self.code)
+    }
+
+    /// The name on a `line` of dat/bogusmon.txt, without makedefs' padding,
+    /// and its prefix code.
+    // C: rumors.c unpadline; do_name.c bogusmon
+    pub fn of_bogon(line: &'static str) -> (&'static str, Option<char>) {
+        let line = line.trim_end_matches('_');
+        match line.chars().next() {
+            Some(c) if BOGON_CODES.contains(c) => (&line[1..], Some(c)),
+            _ => (line, None),
+        }
     }
 }
 

@@ -1,9 +1,13 @@
 //! "a", "an" and "the" (C `objnam.c` `just_an` to `The`, `rumors.c CapitalMon`).
 
+use std::sync::OnceLock;
+
+use nethacked_data::display_words::BOGUSMONS;
 use nethacked_types::generated::grammar::CAPITAL_MONS;
 
 use super::{is_vowel, starts_ci};
 use crate::capitalize_first;
+use crate::monnam::display::{is_personal_code, Word};
 
 /// C: objnam.c just_an: the article of `s`, "", "a " or "an ".
 pub fn just_an(s: &str) -> &'static str {
@@ -116,11 +120,24 @@ fn proper_takes_the(s: &str) -> bool {
 
 /// C: rumors.c CapitalMon: whether `word` starts with the capitalized name of a
 /// monster that takes "the", as a full word ("Angel", "Angel corpse", not "Angela").
-/// Not modelled: the hallucinatory names of the list (bogusmon, M8).
+/// So does a made-up monster's, unless it is one's own name.
 fn capital_mon(word: &str) -> bool {
     word.starts_with(|c: char| c.is_ascii_uppercase())
-        && CAPITAL_MONS.iter().any(|nam| {
+        && CAPITAL_MONS.iter().chain(capital_bogons()).any(|nam| {
             word.strip_prefix(nam)
                 .is_some_and(|rest| matches!(rest.as_bytes().first(), None | Some(b' ' | b'\'')))
         })
+}
+
+/// C: rumors.c init_CapMons, its second half: the capitalized names of
+/// dat/bogusmon.txt that are a kind's or a title.
+fn capital_bogons() -> &'static [&'static str] {
+    static NAMES: OnceLock<Vec<&'static str>> = OnceLock::new();
+    NAMES.get_or_init(|| {
+        let named = BOGUSMONS.iter().map(|line| Word::of_bogon(line));
+        let kinds = named.filter(|(name, code)| {
+            name.starts_with(|c: char| c.is_ascii_uppercase()) && !is_personal_code(*code)
+        });
+        kinds.map(|(name, _)| name).collect()
+    })
 }

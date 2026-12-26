@@ -4,6 +4,7 @@
 use nethacked_arena::ItemId;
 use nethacked_core::conducts::record_read;
 use nethacked_core::energy::NORMAL_SPEED;
+use nethacked_data::achievements::ACH_NOVL;
 use nethacked_data::mondata::eyecount;
 use nethacked_data::{objclass, ItemKindId as K};
 use nethacked_i18n::{makeplural, Messages};
@@ -11,6 +12,7 @@ use nethacked_types::Buc;
 
 use super::{Spell, SpellKnowledge, KEEN};
 use crate::attributes::Attr;
+use crate::end::more_experienced;
 use crate::events::GameEvent;
 use crate::helpless::MultiReason;
 use crate::occupation::Occupation;
@@ -55,10 +57,7 @@ impl SimulationWorld {
             return true;
         }
         if otyp == K::SPE_NOVEL {
-            self.noveltitle(None); // not modelled: novelidx, which novel it is (M8)
-                                   // not ported: read_tribute, the novel's text, and what the first
-                                   // one she reads teaches (files.c, M8)
-            self.entered_stub("read_tribute");
+            self.study_novel(book, events);
             return true;
         }
         self.spells.spbook.delay = -self.study_time(otyp);
@@ -72,6 +71,28 @@ impl SimulationWorld {
             return false; // the answer goes on
         }
         self.study_new_book(book, events)
+    }
+
+    /// `study_book` of a novel: a passage of it, and what the first one read
+    /// gives.
+    // C: part of spell.c study_book
+    // not modelled: livelog_printf of the first text read (M8a A1)
+    fn study_novel(&mut self, book: ItemId, events: &mut Vec<GameEvent>) {
+        let title = self.noveltitle_of(book);
+        let oid = self.arena.items[book].obj.o_id;
+        if !self.read_tribute(title, oid, events) {
+            return;
+        }
+        record_read(&mut self.conducts);
+        self.check_unpaid(book, events);
+        self.makeknown(K::SPE_NOVEL);
+        if !self.progress.history.read_tribute {
+            self.record_achievement(ACH_NOVL as i8);
+            // give bonus of 20 xp and 4*20+0 pts
+            more_experienced(&mut self.progress, 20, 0);
+            self.newexplevel(events);
+            self.progress.history.read_tribute = true; // only once
+        }
     }
 
     /// The turns the book `otyp` takes to read.

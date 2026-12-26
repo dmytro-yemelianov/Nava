@@ -83,6 +83,10 @@ fn the_takes_each_branch() {
         ("Archon's corpse", "the Archon's corpse"),
         ("Angela", "Angela"),
         ("elvenkings", "the elvenkings"),
+        // a made-up kind or title, not one's own name
+        ("Luggage", "the Luggage"),
+        ("Semigorgon", "the Semigorgon"),
+        ("Godzilla", "Godzilla"),
         // a capitalized adjective, unless there is an apostrophe
         ("Hawaiian shirt", "the Hawaiian shirt"),
         ("Foo-bar", "the Foo-bar"),

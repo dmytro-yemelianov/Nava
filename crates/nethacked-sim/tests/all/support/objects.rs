@@ -132,6 +132,8 @@ pub fn check(w: &SimulationWorld, id: ItemId, line: &str) {
         K::SPE_NOVEL => {
             let title = SIR_TERRY_NOVELS[num(line, "corpsenm") as usize];
             assert_eq!(item.obj.oname.as_deref(), Some(title), "{line}");
+            let idx = item.obj.novelidx.map(i64::from);
+            assert_eq!(idx, Some(num(line, "corpsenm")), "{line}");
         }
         // what shares corpsenm with a species in C (fromsink, leashmon, ...)
         _ if item.corpse_species.is_none() && item.obj.corpsenm.is_none() => {
