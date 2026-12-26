@@ -1,0 +1,22 @@
+; r2-fruit-cursed-apple-throw: the fruit 'cursed apple' thrown, wished by the name slime mold and by its own
+@turns
+@want ^cmd key t
+@retry 10
+@fruit cursed apple
+yn-default n
+setup
+probe
+log on
+key ^W
+line candied cursed apple
+key ^W
+line candied cursed apple
+key t
+yn a
+yn l
+key ^W
+line cursed candied cursed apple
+key i
+key \e
+log off
+probe

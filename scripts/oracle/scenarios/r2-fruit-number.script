@@ -1,0 +1,35 @@
+; r2-fruit-number: the fruit '12 mangoes': wished, seen, eaten, dropped and named
+@turns
+@want ^cmd key \^W
+@retry 10
+@fruit 12 mangoes
+yn-default n
+setup
+identify
+probe
+log on
+key ^W
+line candied 12 mangoe
+key ^W
+line candied 12 mangoe
+key ^W
+line candied 12 mangoe
+key i
+key \e
+key ;
+key l
+key l
+key .
+key a
+yn a
+yn .
+key e
+yn b
+key d
+yn b
+key :
+key ,
+key i
+key \e
+log off
+probe

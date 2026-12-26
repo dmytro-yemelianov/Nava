@@ -1,0 +1,16 @@
+; r2-fruit-cursed-apple-juice: the juice of the fruit 'cursed apple'
+@turns
+@want ^cmd key q
+@retry 10
+@fruit cursed apple
+yn-default n
+setup
+identify
+probe
+log on
+key q
+yn a
+key i
+key \e
+log off
+probe

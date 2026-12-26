@@ -1,0 +1,22 @@
+; r2-fruit-forty-throw: the fruit 'abcdefghijklmnopqrstuvwxyzabcdefghijklmn' thrown, wished by the name slime mold and by its own
+@turns
+@want ^cmd key t
+@retry 10
+@fruit abcdefghijklmnopqrstuvwxyzabcdefghijklmn
+yn-default n
+setup
+probe
+log on
+key ^W
+line abcdefghijklmnopqrstuvwxyzabcde
+key ^W
+line abcdefghijklmnopqrstuvwxyzabcde
+key t
+yn a
+yn l
+key ^W
+line cursed abcdefghijklmnopqrstuvwxyzabcde
+key i
+key \e
+log off
+probe

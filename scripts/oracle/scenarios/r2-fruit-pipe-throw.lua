@@ -1,0 +1,2 @@
+-- r2-fruit-pipe-throw: the fruit 'kiwi|lime' thrown, wished by the name slime mold and by its own
+--@include mgroom

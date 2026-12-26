@@ -1,0 +1,22 @@
+; r2-fruit-candy-throw: the fruit 'candy bars' thrown, wished by the name slime mold and by its own
+@turns
+@want ^cmd key t
+@retry 10
+@fruit candy bars
+yn-default n
+setup
+probe
+log on
+key ^W
+line candy bar
+key ^W
+line candy bar
+key t
+yn a
+yn l
+key ^W
+line cursed candy bar
+key i
+key \e
+log off
+probe

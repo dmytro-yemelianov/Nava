@@ -1,0 +1,34 @@
+; r2-fruit-default: the fruit None: wished, seen, eaten, dropped and named
+@turns
+@want ^cmd key \^W
+@retry 10
+yn-default n
+setup
+identify
+probe
+log on
+key ^W
+line slime mold
+key ^W
+line slime mold
+key ^W
+line slime mold
+key i
+key \e
+key ;
+key l
+key l
+key .
+key a
+yn a
+yn l
+key e
+yn b
+key d
+yn b
+key :
+key ,
+key i
+key \e
+log off
+probe

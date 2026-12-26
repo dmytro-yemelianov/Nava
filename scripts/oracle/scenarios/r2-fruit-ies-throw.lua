@@ -1,0 +1,2 @@
+-- r2-fruit-ies-throw: the fruit 'strawberries' thrown, wished by the name slime mold and by its own
+--@include mgroom

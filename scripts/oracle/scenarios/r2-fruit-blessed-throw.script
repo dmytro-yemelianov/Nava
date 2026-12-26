@@ -1,0 +1,22 @@
+; r2-fruit-blessed-throw: the fruit 'blessed tin of spinach' thrown, wished by the name slime mold and by its own
+@turns
+@want ^cmd key t
+@retry 10
+@fruit blessed tin of spinach
+yn-default n
+setup
+probe
+log on
+key ^W
+line spinach
+key ^W
+line spinach
+key t
+yn a
+yn l
+key ^W
+line cursed spinach
+key i
+key \e
+log off
+probe

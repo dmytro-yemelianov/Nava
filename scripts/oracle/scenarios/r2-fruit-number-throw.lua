@@ -1,0 +1,2 @@
+-- r2-fruit-number-throw: the fruit '12 mangoes' thrown, wished by the name slime mold and by its own
+--@include mgroom

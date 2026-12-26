@@ -1,0 +1,2 @@
+-- r2-fruit-default-throw: the fruit None thrown, wished by the name slime mold and by its own
+--@include mgroom
