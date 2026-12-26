@@ -172,9 +172,8 @@ impl SimulationWorld {
             return;
         }
         let view = self.monster_view(mtmp);
-        let (who, l_monnam) = (monnam::monnam_cap(&view, loc), monnam::l_monnam(&view, loc));
         if !self.arena.actors[mtmp].is_tame {
-            let who = &who;
+            let who = &monnam::monnam_cap(&view, loc);
             say(
                 events,
                 &Messages::no_leash(NoLeash::Wild { who, tied }, loc),
@@ -183,12 +182,13 @@ impl SimulationWorld {
         }
         let refused = match tied {
             true => self.leash_stays(obj, mtmp),
-            false => self.leash_wont_do(mtmp, cc, &who, (&l_monnam, spotted)),
+            false => self.leash_wont_do(mtmp, cc, &view, spotted),
         };
         if let Some(why) = refused {
-            say(events, &Messages::no_leash(why, loc));
+            say(events, &why);
             return;
         }
+        let l_monnam = monnam::l_monnam(&view, loc);
         let m = &mut self.arena.actors[mtmp].mon;
         m.mleashed = !tied;
         self.arena.items[obj].obj.leashmon = if tied { 0 } else { m.m_id };
@@ -203,28 +203,29 @@ impl SimulationWorld {
 
     /// Why a leash that is not in use cannot be tied to the tame `mtmp`.
     // C: part of use_leash_core (apply.c)
-    fn leash_wont_do<'a>(
+    fn leash_wont_do(
         &self,
         mtmp: ActorId,
         cc: Coord,
-        monnam: &'a str,
-        (l_monnam, spotted): (&'a str, bool),
-    ) -> Option<NoLeash<'a>> {
+        view: &monnam::MonsterView,
+        spotted: bool,
+    ) -> Option<String> {
+        let loc = self.locale;
         let m = &self.arena.actors[mtmp];
         let is = |f: fn(&nethacked_data::MonsterDef) -> bool| self.mdat(mtmp).is_some_and(f);
         if m.mon.mleashed {
-            Some(NoLeash::Already(spotted.then_some(l_monnam)))
+            let who = spotted.then(|| monnam::l_monnam(view, loc));
+            Some(Messages::no_leash(NoLeash::Already(who.as_deref()), loc))
         } else if is(unsolid) {
-            Some(NoLeash::FallsOff)
+            Some(Messages::no_leash(NoLeash::FallsOff, loc))
         } else if is(nolimbs) && !is(has_head) {
-            Some(NoLeash::NoExtremities(monnam))
+            let who = monnam::monnam_cap(view, loc);
+            Some(Messages::no_leash(NoLeash::NoExtremities(&who), loc))
         } else if !self.leashable(mtmp) {
             let tail = m.coord != cc;
-            Some(NoLeash::WontFit {
-                who: l_monnam,
-                tail,
-                spotted,
-            })
+            let who = &monnam::l_monnam(view, loc);
+            let why = NoLeash::WontFit { who, tail, spotted };
+            Some(Messages::no_leash(why, loc))
         } else {
             None
         }
@@ -232,13 +233,13 @@ impl SimulationWorld {
 
     /// Why the leash in use does not come off `mtmp`.
     // C: part of use_leash_core (apply.c)
-    fn leash_stays(&mut self, obj: ItemId, mtmp: ActorId) -> Option<NoLeash<'static>> {
+    fn leash_stays(&mut self, obj: ItemId, mtmp: ActorId) -> Option<String> {
         if self.arena.items[obj].obj.leashmon != self.arena.actors[mtmp].mon.m_id {
-            return Some(NoLeash::OtherCreature);
+            return Some(Messages::no_leash(NoLeash::OtherCreature, self.locale));
         }
         if self.is_cursed(obj) {
             self.set_bknown(obj, true);
-            return Some(NoLeash::Cursed);
+            return Some(Messages::no_leash(NoLeash::Cursed, self.locale));
         }
         None
     }

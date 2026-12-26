@@ -64,7 +64,14 @@ impl SimulationWorld {
     ) {
         let who = self.yobjnam2_observe(obj, None);
         let plural = self.is_plural(obj);
-        let line = Messages::recharge_glows(&who, plural, glow, self.blind(), self.locale);
+        let blind = self.blind();
+        let hue = match glow {
+            RechargeGlow::For(color) | RechargeGlow::Feebly(color) if !blind => {
+                Some(self.hcolor(color.name()))
+            }
+            _ => None,
+        };
+        let line = Messages::recharge_glows(&who, plural, glow, hue, blind, self.locale);
         say(events, &line);
     }
 

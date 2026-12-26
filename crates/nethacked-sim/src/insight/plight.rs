@@ -97,9 +97,12 @@ impl SimulationWorld {
         match self.plight.utraptype {
             UTrapType::BuriedBall => phrase!("tethered to something buried%s", extra),
             UTrapType::Lava => {
-                // not modelled: hliquid, a hallucinated liquid while the game goes on (M8a V1)
-                let _ = fin;
-                phrase!("sinking into %s%s", self.enl_word("lava"), extra)
+                let lava = self.enl_word("lava");
+                let liquid = match fin {
+                    true => lava,
+                    false => self.hliquid("lava").pick(lava, self.locale),
+                };
+                phrase!("sinking into %s%s", liquid, extra)
             }
             UTrapType::InFloor => {
                 let surface = self.surface(here);

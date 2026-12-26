@@ -31,11 +31,11 @@ impl SimulationWorld {
         let Some(e) = self.eshk(shkp) else {
             return;
         };
-        let (shk, speaks) = (self.shknam_cap(shkp), !self.deaf() && !self.muteshk(shkp));
         let (robbed, credit, debit, billct) = (e.robbed, e.credit, e.debit, e.billct());
         let (following, customer) = (e.following, e.customer.clone());
+        let speaks = !self.deaf() && !self.muteshk(shkp);
         let line = if !self.arena.actors[shkp].is_peaceful {
-            let he = self.noit_pronoun(shkp, Pronoun::He);
+            let (shk, he) = (self.shknam_cap(shkp), self.noit_pronoun(shkp, Pronoun::He));
             Messages::shk_dislikes_customers(&shk, speaks, he, robbed != 0, loc)
         } else if following {
             let plname = self.plname();
@@ -56,22 +56,24 @@ impl SimulationWorld {
             if speaks {
                 Messages::shk_forgot_to_pay(self.shk_hello(Some(shkp)), &plname, false, loc)
             } else {
+                let shk = self.shknam_cap(shkp);
                 Messages::shk_taps_you(&shk, self.body_part(self.player_id, Part::Arm), loc)
             }
         } else if billct != 0 {
             let total = self.addupbill(shkp) + debit;
-            let cur = self.currency(total);
+            let (shk, cur) = (self.shknam_cap(shkp), self.currency(total));
             Messages::shk_bill_comes_to(&shk, speaks, total, &cur, loc)
         } else if debit != 0 {
+            let shk = self.shknam_cap(shkp);
             let (him, cur) = (self.noit_pronoun(shkp, Pronoun::Him), self.currency(debit));
             Messages::shk_you_owe(&shk, speaks, him, debit, &cur, loc)
         } else if credit != 0 {
-            let cur = self.currency(credit);
+            let (shk, cur) = (self.shknam_cap(shkp), self.currency(credit));
             Messages::shk_use_credit(&shk, credit, &cur, loc)
         } else if robbed != 0 {
-            Messages::shk_recent_robbery(&shk, speaks, loc)
+            Messages::shk_recent_robbery(&self.shknam_cap(shkp), speaks, loc)
         } else {
-            match self.shk_chat_business(shkp, &shk, speaks) {
+            match self.shk_chat_business(shkp, speaks) {
                 Some(line) => line,
                 None => return,
             }
@@ -81,11 +83,11 @@ impl SimulationWorld {
 
     /// C `shk_chat`'s end: a surcharge, his purse, Izchak's sayings, shoplifters.
     // C: shk.c shk_chat
-    fn shk_chat_business(&mut self, shkp: ActorId, shk: &str, speaks: bool) -> Option<String> {
+    fn shk_chat_business(&mut self, shkp: ActorId, speaks: bool) -> Option<String> {
         let loc = self.locale;
         if self.eshk(shkp).is_some_and(|e| e.surcharge) {
-            let he = self.noit_pronoun(shkp, Pronoun::He);
-            return Some(Messages::shk_watching_you(shk, speaks, he, loc));
+            let (shk, he) = (self.shknam_cap(shkp), self.noit_pronoun(shkp, Pronoun::He));
+            return Some(Messages::shk_watching_you(&shk, speaks, he, loc));
         }
         // C money_cnt(shkp->minvent)
         let shkmoney: i64 = self
@@ -95,16 +97,26 @@ impl SimulationWorld {
             .map(|o| i64::from(self.arena.items[o].quantity))
             .sum();
         if shkmoney < 50 {
-            Some(Messages::shk_business(shk, speaks, false, loc))
+            Some(Messages::shk_business(
+                &self.shknam_cap(shkp),
+                speaks,
+                false,
+                loc,
+            ))
         } else if shkmoney > 4000 {
-            Some(Messages::shk_business(shk, speaks, true, loc))
+            Some(Messages::shk_business(
+                &self.shknam_cap(shkp),
+                speaks,
+                true,
+                loc,
+            ))
         } else if self.is_izchak(shkp, false) {
             speaks.then(|| {
                 let roll = self.rn2(Messages::IZCHAK_SPEAKS);
                 Messages::izchak_speaks(roll, &self.shkname(shkp), loc)
             })
         } else {
-            speaks.then(|| Messages::shk_shoplifters(shk, loc))
+            speaks.then(|| Messages::shk_shoplifters(&self.shknam_cap(shkp), loc))
         }
     }
 
@@ -279,8 +291,9 @@ impl SimulationWorld {
                     &Messages::shk_how_dare(someone, dmgstr, dugwall, loc),
                 );
             } else {
+                let shk = self.shknam_cap(shkp);
                 let angry = Messages::shk_angrytext(self.rn2(Messages::SHK_ANGRYTEXTS), loc);
-                let (shk, his) = (self.shknam_cap(shkp), self.noit_pronoun(shkp, Pronoun::His));
+                let his = self.noit_pronoun(shkp, Pronoun::His);
                 let line =
                     Messages::shk_angry_that(&shk, angry, someone, dmgstr, his, dugwall, loc);
                 say(events, &line);
@@ -291,8 +304,6 @@ impl SimulationWorld {
 
     /// C `cad(altusage)`: what a keeper calls the hero by her form's gender; `altusage`
     /// gives the cry `"Cad!  `.
-    // not modelled: mon_nam(&youmonst), called only to snag a string buffer, whose
-    // name C overwrites (M8)
     // C: shk.c cad
     pub fn cad(&self, altusage: bool) -> &'static str {
         let gender = if self.youmonst_data().is_some_and(is_demon) {

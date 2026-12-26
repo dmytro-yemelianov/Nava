@@ -1,7 +1,7 @@
 //! C `doname` (N2) for a hero who looks at the object.
 
 use nethacked_arena::ItemId;
-use nethacked_i18n::objnam::{self, ObjView};
+use nethacked_i18n::objnam::{self, ObjView, Shine};
 
 use crate::world::SimulationWorld;
 
@@ -22,7 +22,10 @@ impl SimulationWorld {
     /// its price (objnam.c:1658), a hallucinating hero's draw.
     // C: objnam.c doname
     pub(crate) fn doname_drawn(&mut self, id: ItemId) -> String {
-        let view = self.obj_view(id);
+        let mut view = self.obj_view(id);
+        if let Some(Shine::Warns(_, color)) = &mut view.shine {
+            *color = self.glow_color(id);
+        }
         let locale = self.locale;
         self.priced(view, |v| objnam::doname(v, locale))
     }

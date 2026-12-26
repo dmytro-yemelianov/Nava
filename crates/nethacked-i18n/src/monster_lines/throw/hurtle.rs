@@ -6,8 +6,8 @@ use nethacked_types::Locale;
 
 use super::{him, pick};
 use crate::grammar::{an, cap_the, otense, vtense};
-use crate::monnam::{monnam_cap, some_mon_nam, some_monnam_cap, MonsterView};
-use crate::{capitalize_first, Messages, MonGender};
+use crate::monnam::{monnam_cap, some_mon_nam, some_monnam_cap, MonsterView, Sex};
+use crate::{capitalize_first, Messages};
 
 impl Messages {
     /// C `boomhit` (zap.c:4222): a boomerang falls on a sink.
@@ -91,7 +91,7 @@ impl Messages {
     /// C `hurtle_step` (dothrow.c:863, 865): "You bump into a newt.", or
     /// "You find a newt by bumping into it." `mnam` is `x_monnam`'s; `found`
     /// the gender of `noit_mhim`.
-    pub fn bump_into_mon(mnam: &str, found: Option<MonGender>, locale: Locale) -> String {
+    pub fn bump_into_mon(mnam: &str, found: Option<Sex>, locale: Locale) -> String {
         match (locale, found) {
             (Locale::En, Some(g)) => {
                 let him = him(g, locale);

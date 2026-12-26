@@ -232,7 +232,7 @@ impl SimulationWorld {
         }
         if self.levitation() {
             let pool = self.waterbody_name(here).en();
-            return self.floating_above(pool, events);
+            return self.floating_above(&pool, events);
         }
         let swims = |&s: &ActorId| self.mdat(s).is_some_and(is_swimmer);
         let steed = self.unskilled_rider().filter(|s| !swims(s));

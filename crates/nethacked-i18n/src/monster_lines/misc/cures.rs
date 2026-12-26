@@ -5,7 +5,7 @@ use nethacked_types::Locale;
 
 use crate::grammar::{s_suffix, vtense};
 use crate::monnam::{mon_nam, monnam_cap, monverbself, MonsterView, Sex};
-use crate::{capitalize_first, Messages};
+use crate::{capitalize_first, Imagined, Messages};
 
 impl Messages {
     /// C mon_consume_unstone (muse.c:2928): "The gnome eats a lizard
@@ -88,15 +88,13 @@ impl Messages {
     }
 
     /// C muse_unslime (muse.c:3115): "The gnome starts turning green.";
-    /// `ooze` when `green_mon`.
-    // not modelled: hcolor's hallucinated colour (display RNG, M8)
-    pub fn starts_turning(mon: &MonsterView, ooze: bool, locale: Locale) -> String {
-        let who = monnam_cap(mon, locale);
-        match (locale, ooze) {
-            (Locale::En, true) => format!("{who} starts turning into ooze."),
-            (Locale::En, false) => format!("{who} starts turning green."),
-            (Locale::Uk, true) => format!("{who} починає перетворюватися на слиз."),
-            (Locale::Uk, false) => format!("{who} починає зеленіти."),
+    /// into ooze (`None`) when `green_mon`.
+    pub fn starts_turning(who: &str, green: Option<Imagined>, locale: Locale) -> String {
+        match (locale, green) {
+            (Locale::En, None) => format!("{who} starts turning into ooze."),
+            (Locale::En, Some(green)) => format!("{who} starts turning {}.", green.en()),
+            (Locale::Uk, None) => format!("{who} починає перетворюватися на слиз."),
+            (Locale::Uk, Some(_)) => format!("{who} починає зеленіти."),
         }
     }
 

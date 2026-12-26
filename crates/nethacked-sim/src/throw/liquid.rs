@@ -107,7 +107,7 @@ impl SimulationWorld {
         }
         let what = match self.plight.utraptype {
             UTrapType::Web => "web",
-            UTrapType::Lava => "lava",
+            UTrapType::Lava => self.hliquid("lava").word(self.locale),
             UTrapType::InFloor => self.surface(self.hero_coord()),
             UTrapType::BuriedBall => "buried ball",
             _ => "trap",

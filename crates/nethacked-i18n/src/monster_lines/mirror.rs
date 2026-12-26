@@ -4,7 +4,7 @@ use nethacked_types::Locale;
 
 use crate::grammar::{an, s_suffix};
 use crate::monnam::{monverbself, Sex};
-use crate::{capitalize_first, Messages};
+use crate::{capitalize_first, Imagined, Messages};
 
 fn pick(locale: Locale, en: &'static str, uk: &'static str) -> &'static str {
     match locale {
@@ -24,6 +24,8 @@ pub enum MirrorSelf {
     Peaked,
     /// She is weak from hunger.
     Undernourished,
+    /// C `hcolor(NULL)`: she hallucinates.
+    Colored(Imagined<'static>),
     /// C `beautiful()`.
     As(&'static str),
 }
@@ -74,6 +76,12 @@ impl Messages {
             MirrorSelf::Peaked => ("You look peaked.", "Ви маєте хворобливий вигляд."),
             MirrorSelf::Undernourished => {
                 ("You look undernourished.", "Ви маєте виснажений вигляд.")
+            }
+            MirrorSelf::Colored(hue) => {
+                return match locale {
+                    Locale::En => format!("You look {}.", hue.en()),
+                    Locale::Uk => format!("Ви маєте {} вигляд.", hue.uk("ультрафіолетовий")),
+                }
             }
             MirrorSelf::As(visage) => {
                 return match locale {

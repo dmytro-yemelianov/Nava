@@ -34,15 +34,16 @@ impl SimulationWorld {
         }
         let (here, loc, blind) = (self.hero_coord(), self.locale, self.blind());
         let skip_objects = obj_cnt >= PILE_LIMIT;
-        let trap = self.trap_lookat(here);
+        let trap = (!skip_objects).then(|| self.trap_lookat(here));
+        let trap = trap.unwrap_or_default();
         let cloud = self.visible_region_at(here).filter(|_| !skip_objects);
         if let Some(reg) = cloud {
             let poison = self.reg_damg(reg) != 0;
             say(events, &Messages::cloud_is_here(poison, &trap, loc));
-        } else if !skip_objects && !trap.is_empty() {
+        } else if !trap.is_empty() {
             say(events, &Messages::there_is_here(&trap, loc));
         }
-        let mut feature = self.dfeature_at(here);
+        let mut feature = self.feature_here(here);
         let had_feature = feature.is_some();
         if blind && !self.feel_floor(here, &mut feature, events) {
             return Vec::new();
@@ -65,13 +66,11 @@ impl SimulationWorld {
             events.extend(fbuf.map(|text| GameEvent::LogMessage { text }));
             self.read_engr_at(here, events); // Eric Backus
             let name = self.priced_name(pile[0]);
-            say(
-                events,
-                &match blind {
-                    true => Messages::you_feel_here(&name, loc),
-                    false => Messages::you_see_here(&name, loc),
-                },
-            );
+            let line = match blind {
+                true => Messages::you_feel_here(&name, loc),
+                false => Messages::you_see_here(&name, loc),
+            };
+            say(events, &line);
             self.feel_cockatrice(pile[0], false, events);
         } else {
             let (window, felt) = self.pile_window(here, fbuf);
@@ -128,7 +127,7 @@ impl SimulationWorld {
     /// `look_here`'s name of an object: C `doname_with_price`, whose `xname` observes it.
     fn priced_name(&mut self, obj: ItemId) -> String {
         self.observe_for_name(obj);
-        self.doname_with_price(obj)
+        self.doname(obj) + &self.asked_price(obj)
     }
 
     /// `look_here` of a pile too big to name: how many, and the cockatrice
@@ -224,13 +223,15 @@ impl SimulationWorld {
             Tile::Altar { .. } => say(events, Messages::try_to_feel_here(loc)),
             // C `force_decor` names the ice first
             Tile::Ice { .. } => {
-                if let Some(f) = feature.take() {
+                feature.take();
+                if let Some(f) = self.feature_here(here) {
                     say(events, &Messages::there_is_here(&f, loc));
                 }
                 say(events, Messages::try_to_feel_on_it(loc));
             }
             tile => {
-                let on = (self.can_reach_floor(true)).then(|| self.surface(here));
+                let surf = self.surface(here);
+                let on = self.can_reach_floor(true).then_some(surf);
                 say(events, &Messages::try_to_feel(on, loc));
                 // C: a dfeature equal to `surface`, the doorway, is not repeated
                 let doorway = DoorState::NoDoor;
@@ -244,6 +245,21 @@ impl SimulationWorld {
             say(events, Messages::cant_reach_it(loc));
         }
         reach
+    }
+
+    /// `dfeature_at` as she sees it: the ice under a hallucinating hero is a
+    /// frozen liquid, which every call draws.
+    // C: invent.c dfeature_at; pager.c ice_descr
+    fn feature_here(&self, c: Coord) -> Option<String> {
+        match self.level.get_tile(c).is_ice() {
+            true => match self.frozen_liquid(c) {
+                Some(frozen) if self.locale == Locale::En => {
+                    Some(Messages::seen_ice(self.ice_descr(c), Some(frozen)))
+                }
+                _ => self.dfeature_at(c),
+            },
+            false => self.dfeature_at(c),
+        }
     }
 
     /// C `dfeature_at(x, y, buf)`: the dungeon feature worth naming at `c`.

@@ -6,6 +6,10 @@
 //! Each is found by the English word the engine drew. The tables stand in C's
 //! order, row for row with `nethacked_data::display_words`.
 
+mod word;
+
+pub use word::Imagined;
+
 /// The case of a Ukrainian noun or adjective.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 #[allow(missing_docs)]

@@ -6,7 +6,7 @@ The port work left, derived from the C call graph: each cluster is a group of un
 
 ## How it is derived
 
-- **Graph.** 1664 mechanics functions. 1475 are ported (`rust_src` is not empty) and 10 more are c_logic's own draw, message and prompt primitives (`You`, `yn_function`, ...): both are fixed points that cut the graph. 179 unported functions remain, with 93 calls among them.
+- **Graph.** 1664 mechanics functions. 1478 are ported (`rust_src` is not empty) and 10 more are c_logic's own draw, message and prompt primitives (`You`, `yn_function`, ...): both are fixed points that cut the graph. 176 unported functions remain, with 92 calls among them.
 - **Clusters.** Strongly connected parts first: 0 with more than one function ( functions); a part above the slice size is cut by file, then into callee-first runs. Then a group called from one group only joins it; then groups that call each other in the same file join; then what is left of a file packs in source order, one milestone hint at a time. No merge goes above the slice size; a single function above it is a cluster of its own.
 - **Slice size.** The median engine slice of the M2, M3, M4, M5A, M5B, M5C, M6A, M6B, M6B, M6C, M7A, M7B, M7C and M8A plans (below): at most 15 functions and 855.5 C lines (`end - line`). Draws and messages are shown, not capped.
 - **Milestone.** Through the parity rows that cite a cluster's functions in their C column (the earliest open milestone among them; a row's milestone comes from the roadmap's exit criteria and scope, rules in the script). Else the roadmap's scope by file (the `.c` files the scope names, and those a ruled parity section names), else by area (`monsters` M5, `levelgen` M6c, `hero` M7). Else unassigned, with the first milestone that calls it.
@@ -200,8 +200,8 @@ Unassigned clusters are split by the first milestone that calls them, directly o
 | M7 Content breadth | 3 | 3 | 24 | 2 | 1 | 0 | 2 | 1 |
 | M8 Text, flavor and meta | 8 | 44 | 2867 | 4 | 36 | 2 | 6 | 0 |
 | unassigned, first called from M8 | 2 | 4 | 214 | 0 | 5 | 0 | 0 | 0 |
-| unassigned, first called from no milestone | 33 | 127 | 7345 | 36 | 211 | 0 | 0 | 0 |
-| all | 47 | 179 | 10526 | 42 | 255 | | | |
+| unassigned, first called from no milestone | 32 | 124 | 7141 | 31 | 180 | 0 | 0 | 0 |
+| all | 46 | 176 | 10322 | 37 | 224 | | | |
 
 ## Calls against the milestone order
 
@@ -253,7 +253,7 @@ Calls from a cluster into a cluster of a later milestone, or into an unassigned 
 
 ## Unassigned
 
-35 clusters, 131 functions, 7559 C lines, 36 draws, 216 messages.
+34 clusters, 128 functions, 7355 C lines, 31 draws, 185 messages.
 
 No parity row, scope file or area places these. *First called from* is the earliest milestone that calls one, directly or through other unassigned clusters; *Callers* are the clusters that call it from there.
 
@@ -263,7 +263,7 @@ No parity row, scope file or area places these. *First called from* is the earli
 | U-02 | coloratt.c: query_attr, query_color | 119 | 0 | 0 | M8 | M8-05 | - |
 | U-03 | do_wear.c: already_wearing2, better_not_take_that_off | 23 | 0 | 1 | - | - | - |
 | U-04 | getpos.c: auto_describe, getpos_menu | 82 | 0 | 2 | - | - | - |
-| U-05 | do.c: teleport_sink, dosinkring, better_not_try_to_drop_that, currentlevel_rewrite, familiar_level_msg, wipeoff, dowipe | 302 | 5 | 36 | - | - | flow-ui: #wipe (M-w) |
+| U-05 | do.c: better_not_try_to_drop_that, currentlevel_rewrite, familiar_level_msg, wipeoff, dowipe | 105 | 1 | 5 | - | - | flow-ui: #wipe (M-w) |
 | U-06 | cmd.c: can_do_extcmd, doextcmd, doextlist, extcmd_via_menu, enter_explore_mode, makemap_prepost, lookaround_known_room, dolookaround, dotoggleoption, do_reqmenu, do_repeat, handler_rebind_keys_add, handler_rebind_keys, handler_change_autocompletions; wizcmds.c: wiz_makemap | 830 | 0 | 24 | - | - | flow-ui: # extended command; flow-ui: M-? list extended commands; flow-ui: #exploremode (M-X) |
 | U-07 | bones.c: give_to_nearby_mon, can_make_bones, fix_ghostly_obj | 77 | 2 | 1 | - | - | - |
 | U-08 | version.c: doversion, check_version | 58 | 0 | 3 | - | - | - |
@@ -288,9 +288,8 @@ No parity row, scope file or area places these. *First called from* is the earli
 | U-27 | nhlua.c: nhl_getlin, nhl_menu, nhl_text, nhl_test, nhl_gamestate | 241 | 0 | 3 | - | - | - |
 | U-28 | dungeon.c: print_level_annotation | 6 | 0 | 1 | - | - | - |
 | U-29 | botl.c: query_arrayvalue, query_conditions, status_hilite_menu_choose_field, status_hilite_menu_choose_behavior, status_hilite_menu_add, status_hilite_menu_fld, status_hilite_menu | 784 | 0 | 11 | - | - | - |
-| U-30 | do_name.c: rndcolor | 7 | 1 | 0 | - | - | - |
-| U-31 | save.c: tricked_fileremoved, savestateinlock, save_msghistory | 110 | 0 | 4 | - | - | - |
-| U-32 | display.c: show_glyph | 195 | 0 | 1 | - | - | - |
-| U-33 | mkmaze.c: water_friction | 31 | 5 | 1 | - | - | - |
-| U-34 | dig.c: wiz_debug_cmd_bury | 32 | 0 | 3 | - | - | - |
-| U-35 | wizcmds.c: wiz_identify, wiz_map, wiz_where, wiz_detect, wiz_kill, wiz_load_lua, wiz_load_splua, wiz_level_tele, wiz_flip_level, wiz_telekinesis, wiz_panic, wiz_fuzzer, wiz_smell, wiz_intrinsic, wiz_show_nhuuid | 497 | 1 | 25 | - | - | - |
+| U-30 | save.c: tricked_fileremoved, savestateinlock, save_msghistory | 110 | 0 | 4 | - | - | - |
+| U-31 | display.c: show_glyph | 195 | 0 | 1 | - | - | - |
+| U-32 | mkmaze.c: water_friction | 31 | 5 | 1 | - | - | - |
+| U-33 | dig.c: wiz_debug_cmd_bury | 32 | 0 | 3 | - | - | - |
+| U-34 | wizcmds.c: wiz_identify, wiz_map, wiz_where, wiz_detect, wiz_kill, wiz_load_lua, wiz_load_splua, wiz_level_tele, wiz_flip_level, wiz_telekinesis, wiz_panic, wiz_fuzzer, wiz_smell, wiz_intrinsic, wiz_show_nhuuid | 497 | 1 | 25 | - | - | - |

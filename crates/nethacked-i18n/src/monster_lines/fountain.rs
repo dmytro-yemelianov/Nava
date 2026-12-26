@@ -1,17 +1,14 @@
 //! The lines of fountains (fountain.c), card F1; those of sinks are in
 //! `sink.rs`.
-// not modelled: hliquid, a hallucinating hero's liquid, for "water" (M8)
 
 use super::dig::surface_nom_uk;
 use super::MonHand;
 use crate::monnam::{a_monnam, a_monnam_cap, MonsterView, Sex};
-use crate::{makeplural, Locale, Messages};
+use crate::{makeplural, Imagined, Locale, Messages};
 
 /// What a fountain does, in lines without a name in them.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum FountainLine {
-    /// `dowatersnakes`.
-    Snakes,
     /// `dowatersnakes`, `dowaterdemon`: the species is gone.
     Bubbles,
     /// `dowaterdemon` of a blind hero.
@@ -59,10 +56,6 @@ impl FountainLine {
     /// The effects that a dip and a drink share.
     fn effect(self) -> Option<(&'static str, &'static str)> {
         Some(match self {
-            Self::Snakes => (
-                "An endless stream of snakes pours forth!",
-                "Нескінченний потік змій ринув назовні!",
-            ),
             Self::Bubbles => (
                 "The fountain bubbles furiously for a moment, then calms.",
                 "Фонтан якусь мить шалено вирує, а тоді стихає.",
@@ -238,6 +231,18 @@ pub(crate) fn fingers_uk(what: &str) -> &'static str {
 }
 
 impl Messages {
+    /// `dowatersnakes`: `what` is "snakes", or what she imagines.
+    pub fn endless_stream(what: &str, locale: Locale) -> String {
+        match locale {
+            Locale::En => format!("An endless stream of {what} pours forth!"),
+            Locale::Uk if what == "snakes" => "Нескінченний потік змій ринув назовні!".into(),
+            Locale::Uk => {
+                let what = crate::t_monster(&crate::grammar::makesingular(what), locale);
+                format!("Назовні ринув нескінченний потік істот: {what}!")
+            }
+        }
+    }
+
     /// `dowatersnakes` of a blind hero, after `You_hear`'s opening.
     pub fn something_hissing(you_hear: &str, locale: Locale) -> String {
         match locale {
@@ -341,14 +346,16 @@ impl Messages {
         }
     }
 
-    /// `wash_hands`: `hand` is `body_part(HAND)`, which C makes plural.
-    pub fn you_wash_hands(gloved: bool, hand: MonHand, locale: Locale) -> String {
+    /// `wash_hands`: `hand` is `body_part(HAND)`, which C makes plural, and
+    /// `water` is `hliquid`'s.
+    pub fn you_wash_hands(gloved: bool, hand: MonHand, water: Imagined, locale: Locale) -> String {
         match locale {
             Locale::En => {
                 let gloved = if gloved { "gloved " } else { "" };
                 format!(
-                    "You wash your {gloved}{} in the water.",
-                    makeplural(hand.en())
+                    "You wash your {gloved}{} in the {}.",
+                    makeplural(hand.en()),
+                    water.en()
                 )
             }
             Locale::Uk => {

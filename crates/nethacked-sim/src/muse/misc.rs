@@ -273,7 +273,7 @@ impl SimulationWorld {
             self.mquaffmsg(mon, obj, events);
         }
         // the name before the change of visibility
-        let before = self.monster_view(mon);
+        let before = nethacked_i18n::monnam::mon_nam(&self.monster_view(mon), self.locale);
         self.mon_set_minvis(mon, cursed);
         let m = &self.arena.actors[mon];
         let (minvis, at) = (m.mon.minvis, m.coord);

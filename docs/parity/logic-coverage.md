@@ -9,7 +9,7 @@ Referenced is not the same as ported exactly.
 
 |  | Functions | Mechanics | Referenced | Tested |
 |---|---:|---:|---:|---:|
-| all | 5086 | 1664 | 1481 | 834 |
+| all | 5086 | 1664 | 1483 | 833 |
 
 ## By area
 
@@ -17,11 +17,11 @@ Referenced is not the same as ported exactly.
 |---|---:|---:|---:|---:|
 | combat | 251 | 169 | 169 | 107 |
 | hero | 229 | 90 | 89 | 36 |
-| interface | 1619 | 233 | 96 | 50 |
+| interface | 1619 | 233 | 97 | 50 |
 | items | 1305 | 541 | 517 | 262 |
 | levelgen | 572 | 125 | 115 | 37 |
 | monsters | 462 | 184 | 184 | 139 |
-| world | 648 | 322 | 311 | 203 |
+| world | 648 | 322 | 312 | 202 |
 
 ## By file
 
@@ -46,8 +46,8 @@ Referenced is not the same as ported exactly.
 | dig.c | world | 34 | 19 | 18 | 13 |
 | display.c | interface | 71 | 1 | 0 | 0 |
 | dlb.c | interface | 0 | 0 | 0 | 0 |
-| do.c | world | 44 | 33 | 25 | 19 |
-| do_name.c | interface | 57 | 12 | 11 | 7 |
+| do.c | world | 44 | 33 | 26 | 18 |
+| do_name.c | interface | 57 | 12 | 12 | 7 |
 | do_wear.c | items | 79 | 42 | 40 | 22 |
 | dog.c | monsters | 21 | 9 | 9 | 6 |
 | dogmove.c | monsters | 20 | 9 | 9 | 8 |

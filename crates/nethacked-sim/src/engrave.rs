@@ -112,20 +112,19 @@ impl SimulationWorld {
     fn u_can_engrave(&self, events: &mut Vec<GameEvent>) -> bool {
         let (at, loc) = (self.hero_coord(), self.locale);
         let levtyp = self.surface_at(at);
-        let surface = self.surface(at);
         if let Some(d) = self.engulfer().map(|m| self.mdat(m)) {
             if d.is_some_and(is_animal) {
                 say(events, EngraveLine::Jonah.text(loc));
                 return false;
             } else if d.is_some_and(is_whirly) {
-                say(events, &Messages::cant_reach(surface, loc));
+                say(events, &Messages::cant_reach(self.surface(at), loc));
                 return false;
             }
         } else if self.level.get_tile(at).is_lava()
             || self.is_pool(at)
             || matches!(levtyp, Tile::Fountain { .. })
         {
-            say(events, &Messages::cant_write_on(surface, loc));
+            say(events, &Messages::cant_write_on(self.surface(at), loc));
             return false;
         } else if matches!(levtyp, Tile::Cloud | Tile::Air) {
             let line = match levtyp {

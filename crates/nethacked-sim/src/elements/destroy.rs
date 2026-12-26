@@ -281,9 +281,9 @@ impl SimulationWorld {
         let r = self.ruin_of(carrier, obj, dmgtyp);
         let book = dmgtyp == DamageType::Fire && self.otyp(obj) == Some(K::SPE_BOOK_OF_THE_DEAD);
         if book && if u_carry { !self.blind() } else { vis } {
-            // not modelled: hcolor of a hallucinating hero (M8); distant_name's far look
-            let name = self.xname_observe(obj);
-            say(events, &Messages::glows_dark_red(&name, self.locale));
+            // not modelled: distant_name's far look (M8)
+            let (name, hue) = (self.xname_observe(obj), self.hcolor("dark red"));
+            say(events, &Messages::glows_dark_red(&name, hue, self.locale));
         }
         if r.chargeit {
             if u_carry {

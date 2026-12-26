@@ -5,7 +5,7 @@ use nethacked_arena::{ItemId, ItemRecord};
 use nethacked_data::{
     mondata, objclass, ItemKindId as K, MonsterDef, MonsterSound, Skill, WornMask,
 };
-use nethacked_i18n::{Messages, SaddleGlow, Unreadable};
+use nethacked_i18n::{Messages, Unreadable};
 use nethacked_types::{Buc, ItemClass};
 
 use crate::attributes::Attr;
@@ -185,7 +185,7 @@ impl SimulationWorld {
             self.arena.items[saddle].obj.bknown = false; // skip set_bknown()
         } else if self.is_cursed(saddle) {
             self.uncurse(saddle);
-            self.saddle_glows(saddle, SaddleGlow::Amber, events);
+            self.saddle_glows(saddle, "amber", events);
         }
     }
 

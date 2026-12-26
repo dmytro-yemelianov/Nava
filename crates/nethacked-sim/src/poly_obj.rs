@@ -407,8 +407,8 @@ impl SimulationWorld {
         if !priced || !self.inhishop(shkp) {
             return;
         }
-        let shk = self.shknam_cap(shkp);
         if !self.arena.actors[shkp].is_peaceful {
+            let shk = self.shknam_cap(shkp);
             let line = Messages::shk_gets_angry(&shk, true, self.locale);
             return self.norep(events, &line);
         }
@@ -418,6 +418,7 @@ impl SimulationWorld {
         if in_shop && room(self, hero) == room(self, his) && !self.costly_spot(hero) {
             self.make_angry_shk(shkp, at, events);
         } else {
+            let shk = self.shknam_cap(shkp);
             say(events, &Messages::shk_gets_angry(&shk, false, self.locale));
             self.hot_pursuit(shkp, events);
         }

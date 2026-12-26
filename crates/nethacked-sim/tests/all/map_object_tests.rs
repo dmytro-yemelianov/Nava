@@ -155,6 +155,7 @@ fn a_hallucinating_hero_is_not_told_what_lies_there() {
         if c.rn2(3) != 0 {
             c.rn2(2);
         }
+        w.update_memory();
         let what = who_calls_her(&mut w);
         rings += usize::from(what.ends_with(" ring"));
         plain += usize::from(state(&w) == state(&c));
@@ -183,14 +184,13 @@ fn a_type_she_sees_that_lies_there_is_the_real_one() {
         let on_floor = ItemLocation::Floor(FAR);
         new_object(&mut w, kind, on_floor, Buc::Uncursed, 0);
     }
-    w.update_memory();
     w.hero.afflictions.transient.hallucinating = 1000;
     let mut real = 0;
     for _ in 0..100 {
+        w.update_memory();
         let before = state(&w);
         w.look_at_object(FAR).unwrap();
         real += usize::from(state(&w) == before);
-        w.rn2(2); // the next look is another one
     }
     // but for the 23 looks without a type
     assert!((85..100).contains(&real), "{real}");

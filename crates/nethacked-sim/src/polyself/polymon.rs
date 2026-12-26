@@ -333,10 +333,9 @@ impl SimulationWorld {
             return false;
         };
         // who holds her may be seen only now
-        let holder = if self.canspotmon(&self.arena.actors[ustuck]) {
-            monnam_cap(&self.monster_view(ustuck), self.locale)
-        } else {
-            was.holder
+        let holder = |w: &Self| match w.canspotmon(&w.arena.actors[ustuck]) {
+            true => monnam_cap(&w.monster_view(ustuck), w.locale),
+            false => was.holder.clone(),
         };
         if self.plight.uswallow {
             let too_big = self.mdat(ustuck).is_some_and(|d| {
@@ -347,12 +346,14 @@ impl SimulationWorld {
                 return false;
             }
             if unsolid(mdat) {
+                let holder = holder(self);
                 self.form_line(Line::CannotContain(&holder), events);
             }
             self.expels(ustuck, None, !unsolid(mdat), events);
             return true;
         }
         if !was.sticking && (sticks(mdat) || unsolid(mdat)) {
+            let holder = holder(self);
             self.set_ustuck(None);
             self.form_line(Line::LosesGrip(&holder), events);
         } else if was.sticking && !sticks(mdat) {
@@ -375,8 +376,8 @@ impl SimulationWorld {
             }
             self.reset_utrap(true, events);
         } else if likes_lava(mdat) && trapped(self, UTrapType::Lava) {
-            // not modelled: hliquid("lava") of a hallucinating hero (M8)
-            self.form_line(Line::LavaSoothes("lava"), events);
+            let lava = self.hliquid("lava").en();
+            self.form_line(Line::LavaSoothes(lava), events);
             self.reset_utrap(true, events);
         }
         if shapeless(mdat) {

@@ -21,7 +21,7 @@ impl SimulationWorld {
     // C: artifact.c Mb_hit
     pub(super) fn mb_hit(
         &mut self,
-        hit: ArtiHit,
+        hit: ArtiHit<'_>,
         applies: bool,
         dmg: &mut i32,
         events: &mut Vec<GameEvent>,
@@ -49,7 +49,7 @@ impl SimulationWorld {
         }
         // give the hit message prior to inflicting the effects
         let told = hit.youattack || hit.youdefend || hit.vis;
-        let mut hittee = self.hittee(hit);
+        let mut hittee = hit.hittee.map(str::to_owned);
         let hallu = self.hallucination();
         if told {
             let line = Messages::mb_strikes(verb, hallu, hittee.as_deref(), self.locale);
@@ -79,7 +79,7 @@ impl SimulationWorld {
     }
 
     // C: part of artifact.c Mb_hit
-    fn mb_probes(&mut self, hit: ArtiHit, spe: i32, events: &mut Vec<GameEvent>) {
+    fn mb_probes(&mut self, hit: ArtiHit<'_>, spe: i32, events: &mut Vec<GameEvent>) {
         let odds = 3 * spe.unsigned_abs();
         if hit.youattack && (spe == 0 || self.rn2(odds) == 0) {
             let hallu = self.hallucination();
@@ -93,7 +93,7 @@ impl SimulationWorld {
     // C: artifact.c Mb_hit
     fn mb_dazes(
         &mut self,
-        hit: ArtiHit,
+        hit: ArtiHit<'_>,
         do_stun: bool,
         verb: MbVerb,
         events: &mut Vec<GameEvent>,
@@ -144,7 +144,7 @@ impl SimulationWorld {
     // C: artifact.c Mb_hit
     fn mb_cancels(
         &mut self,
-        hit: ArtiHit,
+        hit: ArtiHit<'_>,
         hittee: &mut Option<String>,
         dmg: &mut i32,
         events: &mut Vec<GameEvent>,
@@ -168,7 +168,7 @@ impl SimulationWorld {
         }
         // canceled shapeshifter/vamp may have changed forms
         if now != old_mdat {
-            *hittee = self.hittee(hit);
+            *hittee = self.hittee(hit.mdef);
         }
         if now == Some(Pm::CLAY_GOLEM) {
             self.arena.actors[hit.mdef].hp = 1; // cancelled clay golems will die
@@ -187,7 +187,7 @@ impl SimulationWorld {
 
     /// `MB_INDEX_SCARE`: whether `mdef` was scared.
     // C: artifact.c Mb_hit
-    fn mb_scares(&mut self, hit: ArtiHit, dmg: i32, events: &mut Vec<GameEvent>) -> bool {
+    fn mb_scares(&mut self, hit: ArtiHit<'_>, dmg: i32, events: &mut Vec<GameEvent>) -> bool {
         if !hit.youdefend {
             let weapon = c_oclass(ItemClass::Weapon);
             if self.rn2(2) != 0 && self.resist(hit.mdef, weapon, 0, 0, events) {

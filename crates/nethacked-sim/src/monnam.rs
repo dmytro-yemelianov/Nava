@@ -10,6 +10,7 @@ use nethacked_i18n::monnam::{Keeper, MonsterView, Sex};
 use crate::world::SimulationWorld;
 
 mod naming;
+mod pronoun;
 
 /// C `Mgender(mtmp)`: which of a species' names a monster takes.
 // C: do_name.c Mgender
@@ -95,8 +96,6 @@ pub(crate) fn view_of(
             (false, true) => Sex::Female,
             (false, false) => Sex::Male,
         },
-        gendered: !is(mondata::is_neuter)
-            && (is(mondata::humanoid) || unique || is(mondata::type_is_pname)),
         concealed: false,
         display: Default::default(),
     }

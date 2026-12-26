@@ -56,3 +56,26 @@ fn a_replay_answers_the_imagined_name() {
     assert!(difference.contains("namefloorobj") && difference.contains("hcolor"));
     assert_eq!(left, 1);
 }
+
+/// Each redraw of the map shows a hallucinating hero other things, the game's
+/// stream aside; when it passes she sees the truth.
+// C: display.c see_objects
+#[test]
+fn the_map_is_imagined_anew_at_each_redraw() {
+    let (mut w, _) = afar(K::RIN_ADORNMENT, 1);
+    w.update_memory();
+    assert_eq!(w.imagined_at(FAR), None);
+    w.hero.afflictions.transient.hallucinating = 1000;
+    let game = w.rng.clone();
+    let mut looks = Vec::new();
+    for _ in 0..20 {
+        w.update_memory();
+        assert_eq!(w.imagined_at(FAR), w.imagined_at(FAR));
+        looks.push(w.imagined_at(FAR).expect("something else"));
+    }
+    looks.dedup();
+    assert!(looks.len() > 10, "{looks:?}");
+    assert_eq!(w.rng, game);
+    w.hero.afflictions.transient.hallucinating = 0;
+    assert_eq!(w.imagined_at(FAR), None);
+}

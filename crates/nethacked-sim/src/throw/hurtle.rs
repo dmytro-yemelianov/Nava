@@ -280,7 +280,7 @@ impl SimulationWorld {
         let suppress = if named { SUPPRESS_SADDLE } else { 0 } | AUGMENT_IT;
         let mnam = x_monnam(&view, Article::A, None, suppress, false, self.locale);
         let found =
-            (!matches!(glyph, Shown::Monster(_) | Shown::Invisible)).then(|| self.noit_gender(mon));
+            (!matches!(glyph, Shown::Monster(_) | Shown::Invisible)).then(|| self.noit_sex(mon));
         say(events, &Messages::bump_into_mon(&mnam, found, self.locale));
         self.wakeup(mon, false, events);
         if !self.canspotmon(&self.arena.actors[mon]) {

@@ -98,14 +98,14 @@ impl SimulationWorld {
             26 => {
                 let detected = self.monster_detect(None, None, events);
                 if !matches!(detected, Detected::Something { .. }) {
-                    say(events, Line::LikeNothing.text(loc));
+                    self.say_hliquid(Line::LikeNothing.text(loc), "water", events);
                 }
                 self.exercise(Attr::Wis, true, events);
             }
             27 if !self.fountain_is_looted() => self.dofindgem(events),
             27 | 28 => self.dowaternymph(events),
             29 => {
-                say(events, Line::BadBreath.text(loc));
+                self.say_hliquid(Line::BadBreath.text(loc), "water", events);
                 for mon in self.fmon() {
                     if !self.deadmonster(mon) {
                         self.monflee(mon, 0, false, false, events);
@@ -113,7 +113,7 @@ impl SimulationWorld {
                 }
             }
             30 => self.dogushforth(1, events),
-            _ => say(events, Line::Tepid.text(loc)),
+            _ => self.say_hliquid(Line::Tepid.text(loc), "water", events),
         }
         self.ending.game.is_some()
     }

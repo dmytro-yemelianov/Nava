@@ -124,8 +124,9 @@ impl SimulationWorld {
             return; // probably putting previous item on
         }
         // the name and the sight from before its visibility changes; nothing
-        // is said of a new monster
-        let before = (!creation).then(|| self.seen_before_wearing(mon));
+        // is said of a new monster, but C names it
+        let seen = self.seen_before_wearing(mon);
+        let before = (!creation).then_some(seen);
         let old = self.which_armor(mon, flag);
         // no amulet better than life-saving or reflection
         let keeps = |old: ItemId| {
@@ -146,7 +147,7 @@ impl SimulationWorld {
         let oldmask = old.map(|o| std::mem::take(&mut self.arena.items[o].obj.owornmask));
         if let Some(before) = &before {
             if before.sawmon {
-                self.mon_puts_on(&before.mon, old, best, autocurse, events);
+                self.mon_puts_on(mon, old, best, autocurse, events);
             }
             self.busy_wearing(mon, flag, old, best);
         }

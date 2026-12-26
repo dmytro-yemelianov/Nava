@@ -121,9 +121,12 @@ impl SimulationWorld {
     // C: part of eat.c consume_tin
     fn finds_spinach(&mut self, tin: ItemId, events: &mut Vec<GameEvent>) {
         if self.arena.items[tin].buc == Buc::Cursed {
-            // not modelled: hcolor's hallucinated colour (display RNG, M8)
             let seen = !self.blind();
-            return say(events, Messages::decaying_substance(seen, self.locale));
+            let line = Messages::decaying_substance(seen, self.locale);
+            return match seen {
+                true => self.say_hcolor(line, "green", events),
+                false => say(events, line),
+            };
         }
         say(events, TinLine::Spinach.text(self.locale));
         self.tin_becomes_known(tin);
@@ -132,15 +135,17 @@ impl SimulationWorld {
     /// Who eats the metal does not smell first.
     // C: part of eat.c consume_tin
     fn smells_tin(&mut self, mnum: Mndx, events: &mut Vec<GameEvent>) {
-        if self.eats_tin() {
-            return;
-        }
         let def = &self.ruleset.monsters[mnum];
         let chicken = matches!(def.id, Some(M::COCKATRICE | M::CHICKATRICE))
             && (self.stone_resistance() || self.hallucination());
-        // not modelled: rndmonnam under Hallucination (display RNG, M8)
+        let imagined = (!chicken && self.hallucination()).then(|| self.rndmonnam());
+        if self.eats_tin() {
+            return;
+        }
         let what = if chicken {
             TinMeat::Chicken
+        } else if let Some(name) = &imagined {
+            TinMeat::Many(name)
         } else if the_unique_pm(def) {
             TinMeat::Unique(&def.name)
         } else if type_is_pname(def) {

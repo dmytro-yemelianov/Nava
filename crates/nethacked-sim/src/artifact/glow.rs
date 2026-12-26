@@ -5,7 +5,7 @@
 use nethacked_arena::ItemId;
 use nethacked_data::{Prop, WornMask};
 use nethacked_i18n::objnam::Shine;
-use nethacked_i18n::{Glowing, Messages};
+use nethacked_i18n::{Glowing, Imagined, Messages};
 use nethacked_types::{Coord, Tile};
 
 use crate::events::GameEvent;
@@ -79,7 +79,7 @@ impl SimulationWorld {
             // "you materialize on a different level" comes before it
             self.maybe_lvltport_feedback(events);
             match self.blind() {
-                false => Glowing::Starts(newstr, newstr > oldstr),
+                false => Glowing::Starts(newstr, newstr > oldstr, self.glow_color(uwep)),
                 true if oldstr == 0 => Glowing::Quivers,
                 true => return,
             }
@@ -89,24 +89,29 @@ impl SimulationWorld {
             return;
         };
         let name = self.bare_artifactname_observe(uwep);
-        let color = self.glow_color(uwep);
-        say(
-            events,
-            &Messages::artifact_glows(&name, glow, &color, self.locale),
-        );
+        say(events, &Messages::artifact_glows(&name, glow, self.locale));
     }
 
     /// C `glow_color(arti_indx)`'s colour of the object's artifact.
-    // not modelled: hcolor's random color of a hallucination (display RNG, M8)
     // C: artifact.c glow_color
-    pub(crate) fn glow_color(&self, obj: ItemId) -> String {
+    pub(crate) fn glow_color(&self, obj: ItemId) -> Imagined<'static> {
+        self.hcolor(self.arti_colorname(obj))
+    }
+
+    /// C `clr2colorname(artilist[arti_indx].acolor)` of the object's artifact.
+    fn arti_colorname(&self, obj: ItemId) -> &'static str {
         let art = self.get_artifact(obj);
-        art.and_then(|a| self.ruleset.artifacts[a].powers.color.clone())
-            .unwrap_or_default()
+        let color = art.and_then(|a| self.ruleset.artifacts[a].powers.color.as_deref());
+        match color {
+            Some("bright_blue") => "light blue",
+            Some("red") => "red",
+            _ => "",
+        }
     }
 
     /// How `obj` shines as `doname` tells it: her wielded blade that warns
-    /// of what is near, or an artifact light. A blind hero sees neither.
+    /// of what is near, or an artifact light. A blind hero sees neither. The
+    /// blade's colour is the true one; `doname_drawn` draws what she imagines.
     // C: part of `doname_base` (objnam.c)
     pub(crate) fn shine_of(&self, obj: ItemId) -> Option<Shine> {
         if self.blind() {
@@ -115,7 +120,8 @@ impl SimulationWorld {
         let count = self.moveloop.glow.warn_obj_cnt;
         let warned = self.uprop(Prop::WarnOfMon).extrinsic & WornMask::W_WEP.bits() != 0;
         if count != 0 && self.uwep() == Some(obj) && warned {
-            return Some(Shine::Warns(glow_strength(count), self.glow_color(obj)));
+            let truth = Imagined::color(self.arti_colorname(obj), None);
+            return Some(Shine::Warns(glow_strength(count), truth));
         }
         let lit = self.arena.items[obj].obj.lamplit && self.artifact_light(obj);
         lit.then(|| Shine::Lit(self.arti_light_description(obj)))

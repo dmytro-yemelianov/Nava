@@ -96,6 +96,7 @@ impl AgentSession {
             }),
             Command::Close => toward(w, "close", "", answers, |c, _| ActionAst::CloseDoor(c)),
             Command::Untrap => toward(w, "untrap", "", answers, |c, _| ActionAst::Untrap(c)),
+            Command::ShowTrap => toward(w, "showtrap", "", answers, |_, d| ActionAst::ShowTrap(d)),
             Command::Pray | Command::Cast | Command::Jump => magic_arm(w, cmd, answers),
             Command::Turn | Command::KnownSpells => magic_arm(w, cmd, answers),
             Command::Ride => ride(w, answers),

@@ -10,7 +10,7 @@ use crate::grammar::{an, makeplural, s_suffix, vtense};
 use crate::monnam::{
     mon_nam, monnam_cap, x_monnam, Article, MonsterView, SUPPRESS_IT, SUPPRESS_SADDLE,
 };
-use crate::{capitalize_first, Messages};
+use crate::{capitalize_first, Imagined, Messages};
 
 /// Where a potion breaks on a monster.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -318,13 +318,14 @@ impl Messages {
 
     /// C `H2Opotion_dip` (potion.c:1561-1564): `objphrase` is "Your dagger
     /// glows"; an aura of `color`, or the color itself.
-    pub fn object_glows(objphrase: &str, color: DipGlow, locale: Locale) -> String {
-        let (en, uk, aura) = match color {
-            DipGlow::Amber => ("amber", "бурштиновим", false),
-            DipGlow::LightBlue => ("light blue", "блакитною", true),
-            DipGlow::Brown => ("brown", "коричневим", false),
-            DipGlow::Black => ("black", "чорною", true),
+    pub fn object_glows(objphrase: &str, glow: DipGlow, hue: Imagined, locale: Locale) -> String {
+        let (uk, aura) = match glow {
+            DipGlow::Amber => ("бурштиновим", false),
+            DipGlow::LightBlue => ("блакитною", true),
+            DipGlow::Brown => ("коричневим", false),
+            DipGlow::Black => ("чорною", true),
         };
+        let (en, uk) = (hue.en(), hue.uk(uk));
         match (locale, aura) {
             (Locale::En, true) => format!("{objphrase} with {} aura.", an(en)),
             (Locale::En, false) => format!("{objphrase} {en}."),
@@ -368,4 +369,16 @@ pub enum DipGlow {
     Brown,
     /// C `NH_BLACK`: cursed.
     Black,
+}
+
+impl DipGlow {
+    /// C's word for it.
+    pub fn name(self) -> &'static str {
+        match self {
+            DipGlow::Amber => "amber",
+            DipGlow::LightBlue => "light blue",
+            DipGlow::Brown => "brown",
+            DipGlow::Black => "black",
+        }
+    }
 }

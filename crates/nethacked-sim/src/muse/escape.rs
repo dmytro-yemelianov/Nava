@@ -13,7 +13,6 @@ use crate::events::GameEvent;
 use crate::monmove::flags::nodiag;
 use crate::monmove::isok;
 use crate::mtravel::migr;
-use crate::seduce::sex_of;
 use crate::trap::pits::is_hole;
 use crate::world::{say, SimulationWorld};
 
@@ -160,7 +159,7 @@ impl SimulationWorld {
                     && self.dunlev() + 3 < self.dunlevs_in_dungeon(b)
                 {
                     if u.vismon {
-                        let him = sex_of(self.mon_gender(mon)); // mhim
+                        let him = self.pronoun_sex(mon); // mhim
                         let line = Messages::mysterious_force_on_stairs(&view, him, self.locale);
                         say(events, &line);
                     }

@@ -52,14 +52,11 @@ impl Messages {
 
     /// C `animate_statue` (trap.c:836): a hallucinating hero does not know
     /// that it is a statue; `what` she takes it for, without an article.
-    pub fn suddenly_seems_more_animated(what: Option<&str>, locale: Locale) -> String {
+    pub fn suddenly_seems_more_animated(what: &str, locale: Locale) -> String {
         match locale {
-            Locale::En => format!(
-                "The {} suddenly seems more animated.",
-                what.unwrap_or("statue")
-            ),
+            Locale::En => format!("The {what} suddenly seems more animated."),
             Locale::Uk => {
-                let what = capitalize_first(what.unwrap_or("статуя"));
+                let what = capitalize_first(&crate::t_monster(what, locale));
                 format!("{what} раптом здається жвавішою.")
             }
         }

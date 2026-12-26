@@ -24,10 +24,10 @@ impl SimulationWorld {
     }
 
     /// C "%s %s." of `Yobjnam2(obj, "softly glow")` and amber.
-    // not modelled: hcolor's random color of a hallucination (display RNG, M8)
     pub(super) fn softly_glows(&mut self, obj: ItemId, repair: bool, events: &mut Vec<GameEvent>) {
         let who = self.yobjnam2_observe(obj, None);
-        let line = Messages::softly_glows_amber(&who, self.is_plural(obj), repair, self.locale);
+        let (plural, amber) = (self.is_plural(obj), self.hcolor("amber"));
+        let line = Messages::softly_glows(&who, plural, amber, repair, self.locale);
         self.say_flagged(events, &line, PlnMsg::ObjGlows);
     }
 
@@ -57,7 +57,8 @@ impl SimulationWorld {
             match ring {
                 Some(ring) => {
                     let line = Messages::ring_softly_glows(ring, self.locale);
-                    self.say_flagged(events, line, PlnMsg::ObjGlows);
+                    let line = self.hcolor("amber").in_line(line, self.locale);
+                    self.say_flagged(events, &line, PlnMsg::ObjGlows);
                 }
                 None => self.softly_glows(otmp, false, events),
             }

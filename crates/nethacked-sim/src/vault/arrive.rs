@@ -297,7 +297,7 @@ impl SimulationWorld {
                 say(events, &Messages::who_left_that(&what, self.locale));
             }
             // You're mimicking some object or you're hidden.
-            let he = self.gd_mhe(guard);
+            let he = self.mhe(guard);
             say(events, &Messages::puzzled_leaves(he, self.locale));
         } else {
             let silent = self.youmonst_data().is_some_and(is_silent);
@@ -313,19 +313,6 @@ impl SimulationWorld {
         }
         self.mongone(guard, events);
         false
-    }
-
-    /// C `mhe(grd)`.
-    fn gd_mhe(&mut self, grd: ActorId) -> &'static str {
-        use nethacked_i18n::monnam::Sex;
-        use nethacked_i18n::MonGender as G;
-        let sex = match self.mon_gender(grd) {
-            G::Male => Sex::Male,
-            G::Female => Sex::Female,
-            G::Neuter => Sex::Neuter,
-            G::Group => Sex::Group,
-        };
-        sex.he(self.locale)
     }
 
     /// The rest of `invault` once the hero answers the guard's question

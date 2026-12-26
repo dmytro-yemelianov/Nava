@@ -37,8 +37,8 @@ impl SimulationWorld {
         }
         let (loc, here) = (self.locale, self.hero_coord());
         match self.rn2(20) {
-            0 => say(events, Messages::sip_of(Tap::VeryCold, loc)),
-            1 => say(events, Messages::sip_of(Tap::VeryWarm, loc)),
+            0 => self.say_hliquid(Messages::sip_of(Tap::VeryCold, loc), "water", events),
+            1 => self.say_hliquid(Messages::sip_of(Tap::VeryWarm, loc), "water", events),
             2 => self.scalding_sip(events),
             3 => self.rat_in_the_sink(events),
             4 => self.potion_from_faucet(events),
@@ -47,17 +47,17 @@ impl SimulationWorld {
                 self.ring_from_sink(here);
                 self.exercise(Attr::Wis, true, events);
             }
-            5 => say(events, Line::BacksUp.text(loc)),
+            5 => self.say_hliquid(Line::BacksUp.text(loc), "water", events),
             6 => self.breaksink(here, events),
             7 => {
-                say(events, Line::OwnWill.text(loc));
+                self.say_hliquid(Line::OwnWill.text(loc), "water", events);
                 let gone = self.species_gone(M::WATER_ELEMENTAL);
                 if gone || self.makes_from_water(M::WATER_ELEMENTAL, events).is_none() {
                     say(events, Line::QuietsDown.text(loc));
                 }
             }
             8 => {
-                say(events, Line::Awful.text(loc));
+                self.say_hliquid(Line::Awful.text(loc), "water", events);
                 more_experienced(&mut self.progress, 1, 0);
                 self.newexplevel(events);
             }
@@ -68,7 +68,7 @@ impl SimulationWorld {
                 self.vomit(events);
             }
             10 => {
-                say(events, Line::ToxicWastes.text(loc));
+                self.say_hliquid(Line::ToxicWastes.text(loc), "water", events);
                 if !self.unchanging() {
                     say(events, Line::Metamorphosis.text(loc));
                     self.polyself(POLY_NOFLAGS, events);
@@ -86,7 +86,7 @@ impl SimulationWorld {
             19 if self.hallucination() => say(events, Line::HandOops.text(loc)),
             _ => {
                 let tap = self.any_tap();
-                say(events, Messages::sip_of(tap, loc));
+                self.say_hliquid(Messages::sip_of(tap, loc), "water", events);
             }
         }
     }
@@ -104,7 +104,11 @@ impl SimulationWorld {
     /// Boiling water burns: it counts as fire damage.
     // C: part of `drinksink` (fountain.c)
     fn scalding_sip(&mut self, events: &mut Vec<GameEvent>) {
-        say(events, Messages::sip_of(Tap::Scalding, self.locale));
+        self.say_hliquid(
+            Messages::sip_of(Tap::Scalding, self.locale),
+            "water",
+            events,
+        );
         if self.fire_resistance() {
             say(events, Line::Quite.text(self.locale));
             self.monstseesu(M_SEEN_FIRE);
@@ -148,7 +152,8 @@ impl SimulationWorld {
         self.uncurse(otmp);
         let blind = self.blind();
         let look = self.otyp(otmp).and_then(|otyp| self.oc_descr(otyp));
-        let line = Messages::liquid_from_faucet(look.filter(|_| !blind), self.locale);
+        let look = look.filter(|_| !blind).map(|look| self.hcolor(look));
+        let line = Messages::liquid_from_faucet(look, self.locale);
         say(events, &line);
         if !blind && !self.hallucination() {
             self.observe_object(otmp);

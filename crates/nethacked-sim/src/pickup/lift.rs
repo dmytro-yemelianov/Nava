@@ -7,8 +7,8 @@ use nethacked_core::inventory::EncumbranceTier;
 use nethacked_data::mondata::throws_rocks;
 use nethacked_data::ItemKindId as K;
 use nethacked_i18n::objnam::Cxn;
-use nethacked_i18n::{grammar, objnam, LiftFrom, Messages};
-use nethacked_types::{ItemClass, Locale};
+use nethacked_i18n::{grammar, objnam, Fixture, LiftFrom, Messages};
+use nethacked_types::{DoorState, ItemClass, Locale, Tile};
 
 use crate::events::GameEvent;
 use crate::invent::hold::PICKUP_BURDEN;
@@ -46,6 +46,29 @@ fn gold_capacity(w: i64, n: i64) -> i64 {
 }
 
 impl SimulationWorld {
+    /// What `,` says where no object lies. C has no line of its own for a
+    /// ladder.
+    // C: part of `pickup_checks` (hack.c)
+    pub(super) fn say_nothing_to_lift(&self, events: &mut Vec<GameEvent>) {
+        let fixture = match *self.level.get_tile(self.hero_coord()) {
+            Tile::Throne { looted } => Fixture::Throne { looted },
+            Tile::Sink { .. } => Fixture::Sink,
+            Tile::Grave { .. } => Fixture::Grave,
+            Tile::Fountain { .. } => {
+                let line = Messages::stays_where_it_is(Fixture::Fountain, self.locale);
+                return self.say_hliquid(line, "water", events);
+            }
+            Tile::Door {
+                state: DoorState::Open,
+                ..
+            } => Fixture::OpenDoor,
+            Tile::Altar { .. } => Fixture::Altar,
+            Tile::Stairs { .. } | Tile::BranchStairs { .. } => Fixture::Stairs,
+            _ => return say(events, Messages::nothing_to_pickup(self.locale)),
+        };
+        say(events, Messages::stays_where_it_is(fixture, self.locale));
+    }
+
     /// Whether the hero touched a cockatrice corpse with bare hands, which
     /// ends the pick up, if not the game. `remotely`: it is a whip that does.
     // C: pickup.c fatal_corpse_mistake

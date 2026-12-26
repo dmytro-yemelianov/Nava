@@ -6,7 +6,7 @@ use nethacked_data::achievements::{LL_ARTIFACT, LL_DIVINEGIFT, LL_SPOILER};
 use nethacked_data::props::intrinsic::FROMOUTSIDE;
 use nethacked_data::{ItemKindId as K, Prop, RoleId};
 use nethacked_i18n::grammar::s_suffix;
-use nethacked_i18n::{makeplural, Messages, PrayerLine, ThroneLine};
+use nethacked_i18n::{makeplural, Imagined, Messages, PrayerLine, ThroneLine};
 use nethacked_types::{Alignment, ItemClass, Skill};
 use nethacked_types::{ONAME_GIFT, ONAME_KNOW_ARTI};
 
@@ -93,11 +93,13 @@ impl SimulationWorld {
             }
         }
         let gifted = class_gift.is_some(); // already got bonus above
+                                           // Stormbringer's colour, drawn whether a line names it or not
+        let black = (align == Alignment::Chaotic).then(|| self.hcolor("black"));
         match align {
             Alignment::Lawful => self.crown_lawful(obj, gifted, events),
             _ if gifted => {}
-            _ if obj.is_some() && in_hand => self.title_sword_sounds(obj, align, events),
-            _ if !already_exists => obj = Some(self.gift_of_sword(align, events)),
+            _ if obj.is_some() && in_hand => self.title_sword_sounds(obj, black, events),
+            _ if !already_exists => obj = Some(self.gift_of_sword(black, events)),
             _ => {}
         }
         self.crowned_skill(obj, align, events);
@@ -209,37 +211,46 @@ impl SimulationWorld {
     }
 
     /// Vorpal Blade or Stormbringer, in her hand already.
-    // not modelled: hcolor's random color of a hallucination (display RNG, M8)
     // C: part of `gcrownu` (pray.c)
     fn title_sword_sounds(
         &mut self,
         obj: Option<ItemId>,
-        align: Alignment,
+        black: Option<Imagined<'static>>,
         events: &mut Vec<GameEvent>,
     ) {
         let Some(obj) = obj else {
             return;
         };
-        if align == Alignment::Neutral {
-            let what = self.xname(obj);
-            say(events, &Messages::goes_snicker_snack(&what, self.locale));
-        } else {
-            say(events, Messages::black_sword_hums(self.locale));
+        match black {
+            None => {
+                let what = self.xname(obj);
+                say(events, &Messages::goes_snicker_snack(&what, self.locale));
+            }
+            Some(black) => {
+                let line = Messages::black_sword_hums(self.locale);
+                say(events, &black.in_line(line, self.locale));
+            }
         }
         self.observe_object(obj);
     }
 
     /// Vorpal Blade or Stormbringer, new, at her feet.
     // C: part of `gcrownu` (pray.c)
-    fn gift_of_sword(&mut self, align: Alignment, events: &mut Vec<GameEvent>) -> ItemId {
-        let (base, art, line) = match align {
-            Alignment::Neutral => (K::LONG_SWORD, "ART_VORPAL_BLADE", PrayerLine::VorpalSword),
-            _ => (K::RUNESWORD, "ART_STORMBRINGER", PrayerLine::BlackSword),
+    fn gift_of_sword(
+        &mut self,
+        black: Option<Imagined<'static>>,
+        events: &mut Vec<GameEvent>,
+    ) -> ItemId {
+        let (base, art, line) = match black {
+            None => (K::LONG_SWORD, "ART_VORPAL_BLADE", PrayerLine::VorpalSword),
+            Some(_) => (K::RUNESWORD, "ART_STORMBRINGER", PrayerLine::BlackSword),
         };
+        let line = line.text(self.locale);
+        let line = black.map_or(line.into(), |black| black.an_in_line(line, self.locale));
         let obj = self.mksobj(base, false, false);
         self.oname_artifact(obj, art, ONAME_GIFT | ONAME_KNOW_ARTI, events);
         self.arena.items[obj].enchantment = 1;
-        self.at_your_feet(line.text(self.locale), events);
+        self.at_your_feet(&line, events);
         self.dropy(obj, events);
         self.gods.ugifts += 1;
         let name = self.in_english(|w| w.bare_artifactname_observe(obj));

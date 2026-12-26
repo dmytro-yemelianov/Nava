@@ -6,6 +6,7 @@ use nethacked_i18n::{LetGoBy, Messages};
 use nethacked_types::{Coord, TrapType};
 
 use crate::events::GameEvent;
+use crate::memory::true_trapname;
 use crate::mon_types::MTrap;
 use crate::mtrap::mintrapflags::{FORCETRAP, NOWEBMSG};
 use crate::mtravel::is_pit;
@@ -90,13 +91,13 @@ impl SimulationWorld {
             UTrapType::Web => Some(TrapType::Web),
             _ => None,
         };
-        let held = held.map(|kind| self.trapname(kind)).unwrap_or_default();
+        let held = held.map(true_trapname).unwrap_or_default();
         let from = match self.plight.utraptype {
             UTrapType::Lava => LetGoBy::Named("molten lava", yours),
             // solidified lava, so not "floor" even if within a room
             UTrapType::InFloor => LetGoBy::Named("ground", yours),
             UTrapType::BuriedBall => LetGoBy::Anchor,
-            UTrapType::BearTrap | UTrapType::Pit | UTrapType::Web => LetGoBy::Named(&held, yours),
+            UTrapType::BearTrap | UTrapType::Pit | UTrapType::Web => LetGoBy::Named(held, yours),
             UTrapType::None => LetGoBy::Named("trap", yours),
         };
         let loc = self.locale;

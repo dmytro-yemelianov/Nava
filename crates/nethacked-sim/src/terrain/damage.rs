@@ -313,7 +313,10 @@ impl SimulationWorld {
         if otyp.is_some_and(is_container) && (!proof || (cursed && self.rn2(3) == 0)) {
             if in_invent {
                 ctx.mentioned_water = true;
-                say(events, &Messages::water_gets_into(&ostr, true, self.locale));
+                say(
+                    events,
+                    &Messages::water_gets_into(self.hliquid("water"), &ostr, true, self.locale),
+                );
             }
             let contents = self.arena.items_in_container(obj);
             // C resets acid_ctx for the inner chain, but only if there is one
@@ -330,7 +333,7 @@ impl SimulationWorld {
                 ctx.mentioned_water = true;
                 say(
                     events,
-                    &Messages::water_gets_into(&ostr, false, self.locale),
+                    &Messages::water_gets_into(self.hliquid("water"), &ostr, false, self.locale),
                 );
                 // if an oilskin sack, discover it
                 self.makeknown_obj(obj);

@@ -32,7 +32,9 @@ impl SimulationWorld {
             self.find_ac();
             if !self.blind() {
                 let left = self.progress.uspellprot > 0;
-                self.norep(events, Messages::haze_dissipates(left, self.locale));
+                let line = Messages::haze_dissipates(left, self.locale);
+                let line = self.hcolor("golden").in_line(line, self.locale);
+                self.norep(events, &line);
             }
         }
     }
@@ -54,13 +56,14 @@ impl SimulationWorld {
             return;
         }
         if !self.blind() {
-            // not modelled: hcolor, the color a hallucinating hero sees (M8)
-            if uspellprot != 0 {
-                say(events, Messages::haze_thickens(self.locale));
-            } else {
-                let line = Messages::haze_shimmers(self.atmosphere(), self.locale);
-                say(events, &line);
-            }
+            let golden = self.hcolor("golden");
+            let line = match uspellprot {
+                0 => Messages::haze_shimmers(self.atmosphere(), golden, self.locale),
+                _ => golden
+                    .in_line(Messages::haze_thickens(self.locale), self.locale)
+                    .into(),
+            };
+            say(events, &line);
         }
         self.progress.uspellprot += gain as u32;
         let expert = self.spell_skill(K::SPE_PROTECTION) == SkillLevel::Expert;
@@ -72,7 +75,6 @@ impl SimulationWorld {
     }
 
     /// What is about her: the inside of an engulfer, water, trees or air.
-    // not modelled: hliquid, a hallucinating hero's water (M8)
     // C: part of spell.c cast_protection
     fn atmosphere(&self) -> &'static str {
         let engulfer = self.plight.ustuck.filter(|_| self.plight.uswallow);
@@ -90,7 +92,7 @@ impl SimulationWorld {
             };
         }
         match self.level.get_tile(self.hero_coord()) {
-            _ if self.plight.uinwater => "water",
+            _ if self.plight.uinwater => self.hliquid("water").en(),
             Tile::Cloud => "cloud",
             Tile::Tree { .. } => "vegetation",
             tile if tile.is_stwall() => "stone",

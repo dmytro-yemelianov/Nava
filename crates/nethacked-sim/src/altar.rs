@@ -39,7 +39,8 @@ impl SimulationWorld {
             }
         } else {
             let blessed = buc == Buc::Blessed;
-            let line = Messages::altar_flash(blessed, &what, plural, self.locale);
+            let hue = self.hcolor(if blessed { "amber" } else { "black" });
+            let line = Messages::altar_flash(hue, &what, plural, self.locale);
             say(events, &line);
             if !self.hallucination() {
                 self.arena.items[id].obj.bknown = true; // ok to bypass set_bknown()

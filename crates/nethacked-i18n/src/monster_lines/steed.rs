@@ -2,7 +2,7 @@
 //! off it; and what happens to a rider elsewhere.
 
 use crate::monnam::{monverbself, Sex};
-use crate::{capitalize_first, Locale, Messages};
+use crate::{capitalize_first, Imagined, Locale, Messages};
 
 /// `use_saddle`, `maybewakesteed` and `loot_mon`; `mon_nam`, or `Monnam`
 /// where the name opens the line.
@@ -44,7 +44,8 @@ pub enum MountLine<'a> {
     NotSaddled(&'a str),
     /// `mon_nam`, `mhe` and `an(trapname)`.
     Trapped(&'a str, &'a str, &'a str),
-    UnderWater,
+    /// `hliquid("water")`.
+    UnderWater(Imagined<'a>),
     NoSuchCreature,
     CannotReach(&'a str),
     StiffArmor {
@@ -88,7 +89,8 @@ pub enum DismountLine<'a> {
     LessNoisy,
     /// `surface()`.
     FallsInto(&'a str, &'a str),
-    PulledIntoLava(&'a str),
+    /// The steed, and `hliquid("lava")`.
+    PulledIntoLava(&'a str, Imagined<'a>),
     /// `x_monnam`; whether its shape is another now.
     Adjust {
         who: &'a str,
@@ -209,8 +211,9 @@ fn mount_en(line: MountLine) -> String {
         Trapped(who, he, trap) => {
             format!("You can't mount {who} while {he}'s trapped in {trap}.")
         }
-        // not modelled: hliquid, a hallucinating hero's liquid (M8)
-        UnderWater => "You can't ride that creature while under water.".into(),
+        UnderWater(water) => {
+            format!("You can't ride that creature while under {}.", water.en())
+        }
         NoSuchCreature => "You can't ride such a creature.".into(),
         CannotReach(who) => format!("You cannot reach {who}."),
         StiffArmor { rusty, who } => {
@@ -238,7 +241,7 @@ fn mount_uk(line: MountLine) -> String {
         StuckHere => "Поки що ви тут застрягли.".into(),
         NotSaddled(who) => format!("{who} без сідла."),
         Trapped(who, _, trap) => format!("Не сісти верхи: {who} у пастці ({trap})."),
-        UnderWater => "Під водою на такій істоті не поїдеш.".into(),
+        UnderWater(_) => "Під водою на такій істоті не поїдеш.".into(),
         NoSuchCreature => "На такій істоті не поїдеш.".into(),
         CannotReach(who) => format!("Вам не дотягтися: {who}."),
         StiffArmor { rusty, .. } => {
@@ -278,8 +281,7 @@ fn dismount_en(line: DismountLine) -> String {
         Dismounted(who) => format!("You dismount {who}."),
         LessNoisy => "You seem less noisy now.".into(),
         FallsInto(who, surface) => format!("{who} falls into the {surface}!"),
-        // not modelled: hliquid, a hallucinating hero's liquid (M8)
-        PulledIntoLava(who) => format!("{who} is pulled into the lava!"),
+        PulledIntoLava(who, lava) => format!("{who} is pulled into the {}!", lava.en()),
         Adjust { who, new } => {
             let who = match new {
                 true => who.replacen("your ", "your new ", 1),
@@ -307,7 +309,7 @@ fn dismount_uk(line: DismountLine) -> String {
         Dismounted(who) => format!("Ви злазите зі скакуна: {who}."),
         LessNoisy => "Тепер від вас наче менше шуму.".into(),
         FallsInto(who, _) => format!("{who} падає у воду!"),
-        PulledIntoLava(who) => format!("{who} тоне в лаві!"),
+        PulledIntoLava(who, _) => format!("{who} тоне в лаві!"),
         Adjust { who, .. } => format!("Ви вмощуєтеся в сідлі: {who}."),
     }
 }

@@ -1,5 +1,6 @@
 ; v1-underwater-protection: hliquid: protection cast under water
 @turns
+@magic
 @want ^word hliquid .* @ cast_protection\(
 @retry 40
 @nowizard

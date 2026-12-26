@@ -120,7 +120,11 @@ impl SimulationWorld {
         let pool = self.is_pool(at);
         if (pool || tile == Tile::LavaWall) != self.plight.uinwater {
             // objects normally can't be removed from water by kicking
-            return say(events, Messages::kick_splashes(!pool, self.locale));
+            return self.say_hliquid(
+                Messages::kick_splashes(!pool, self.locale),
+                if pool { "water" } else { "lava" },
+                events,
+            );
         }
         let floats = self.levitation() && !self.is_airlevel() && !self.is_waterlevel();
         let pile = !self.arena.items_at_floor(at).is_empty();

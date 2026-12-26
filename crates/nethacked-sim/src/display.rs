@@ -10,19 +10,13 @@
 
 use std::sync::{Arc, Mutex, MutexGuard};
 
-use nethacked_data::display_words::{BOGUSMONS, BOGUSMONS_SIZE};
 use nethacked_i18n::monnam::display::{DisplayHandle, DisplaySource, Helper, Word};
 use rand::{Rng, SeedableRng};
 use rand_chacha::ChaCha8Rng;
 use serde::{Deserialize, Deserializer, Serialize, Serializer};
 
-use crate::grave::get_rnd_line;
-
 /// The ChaCha stream number of the display's draws; the game's is 0.
 const DISPLAY_STREAM: u64 = 1;
-
-/// C `MD_PAD_BOGONS` (global.h).
-const MD_PAD_BOGONS: usize = 20;
 
 #[derive(Debug, Clone)]
 struct State {
@@ -52,6 +46,14 @@ impl DisplaySource for Shared {
     #[cfg(feature = "oracle")]
     fn recorded(&self, helper: Helper) -> Option<Word> {
         self.state().words.as_mut().map(|words| words.next(helper))
+    }
+
+    fn halu_gname(&self) -> String {
+        crate::imagined::halu_gname(self)
+    }
+
+    fn rndmonnam(&self) -> Word {
+        crate::imagined::rndmonnam(self)
     }
 }
 
@@ -97,15 +99,9 @@ impl DisplayStream {
         self.0.recorded(helper)
     }
 
-    /// C `bogusmon(buf, code)`: a made-up monster and its prefix code.
-    // C: do_name.c bogusmon
-    pub(crate) fn bogusmon(&self) -> (&'static str, Option<char>) {
-        let rng = |n| self.rn2(n);
-        let line = get_rnd_line(BOGUSMONS, BOGUSMONS_SIZE, rng, MD_PAD_BOGONS);
-        match line.chars().next() {
-            None => ("bogon", None),
-            Some(_) => Word::of_bogon(line),
-        }
+    /// The stream as the word helpers read it.
+    pub(crate) fn source(&self) -> &dyn DisplaySource {
+        &*self.0
     }
 }
 

@@ -698,7 +698,7 @@ def render_grammar(g):
                     "Option<&str>", [f"Some({rs(r['value'])})" if "value" in r else "None" for r in g["names"]])
     out += slice_of("CAPITAL_MONS", "The `mons[]` half of C's `CapMons` (`init_CapMons`, rumors.c:836, pass 1): "
                     "a capitalized `pmnames` entry, skipping a unique that `the_unique_pm` rejects. "
-                    "The bogusmon half is not modelled (rumors, M8).",
+                    "The bogusmon half is `capital_mon`'s (R1).",
                     "&str", [rs(r["value"]) for r in g["capital_mons"]])
     return out.rstrip("\n") + "\n"
 

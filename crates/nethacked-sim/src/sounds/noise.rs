@@ -5,6 +5,7 @@ use nethacked_arena::ActorId;
 use nethacked_data::mondata::is_silent;
 use nethacked_data::role_tables::race_stats;
 use nethacked_data::{MonsterDef, MonsterSound as Ms, MonsterSpeciesId as M};
+use nethacked_dungeon::Shown as Imagined;
 use nethacked_i18n::{AnimalNoise, Messages, MonDoes, MonSays};
 
 use crate::events::GameEvent;
@@ -81,7 +82,6 @@ impl SimulationWorld {
     }
 
     /// C `mon_is_gecko(mon)`: a gecko, or a monster the map shows as one.
-    // not modelled: the random monster a hallucinating hero sees there (display, M8)
     // C: sounds.c mon_is_gecko
     fn mon_is_gecko(&self, mon: ActorId) -> bool {
         let species = self.mdat(mon).and_then(|d| d.id);
@@ -93,7 +93,12 @@ impl SimulationWorld {
             return false;
         }
         let at = self.arena.actors[mon].coord;
-        matches!(self.glyph_at(at), Shown::Monster(Some(pm)) if pm == u32::from(M::GECKO.0))
+        match self.imagined_at(at) {
+            Some(Imagined::Monster { species, .. }) => species == i32::from(M::GECKO.0),
+            _ => {
+                matches!(self.glyph_at(at), Shown::Monster(Some(pm)) if pm == u32::from(M::GECKO.0))
+            }
+        }
     }
 
     /// `domonnoise`'s switch: what `mon` does for `msound`; `None` for a chat that takes no

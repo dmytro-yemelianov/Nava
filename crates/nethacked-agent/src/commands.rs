@@ -196,6 +196,7 @@ pub fn parse_action(name: &str, args: &ActionArgs) -> Result<ActionAst, String> 
         "open_door" => Ok(ActionAst::OpenDoor(target_coord(args)?)),
         "close_door" => Ok(ActionAst::CloseDoor(target_coord(args)?)),
         "untrap" => Ok(ActionAst::Untrap(target_coord(args)?)),
+        "showtrap" => required_dir(args).map(ActionAst::ShowTrap),
         "cast" => Ok(ActionAst::Cast {
             spell_index: idx,
             dir: compass_or(args, Direction::East)?,
@@ -214,10 +215,7 @@ pub fn parse_action(name: &str, args: &ActionArgs) -> Result<ActionAst, String> 
         "cancel_zap_selection" => cancel_zap_selection(args),
         "fire" => Ok(ActionAst::Fire(required_dir(args)?)),
         "wish" => {
-            let text = args
-                .text
-                .as_ref()
-                .ok_or_else(|| "wish requires text".to_string())?;
+            let text = args.text.as_ref().ok_or("wish requires text")?;
             if text.chars().count() > MAX_WISH_LEN {
                 return Err(format!("wish text exceeds {MAX_WISH_LEN} characters"));
             }

@@ -4,6 +4,7 @@
 @seed 3787065205
 @retry 60
 @turns
+@magic
 @role Wizard
 yn-default n
 setup

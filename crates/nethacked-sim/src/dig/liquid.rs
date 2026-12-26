@@ -1,5 +1,6 @@
 //! Liquid that flows into a hole (dig.c `liquid_flow`), card D1.
 
+use nethacked_i18n::Imagined;
 use nethacked_types::{Coord, Tile};
 
 use crate::events::GameEvent;
@@ -15,14 +16,14 @@ pub(crate) fn liquid_tile(typ: i32) -> Option<Tile> {
 impl SimulationWorld {
     /// C `liquid_flow(x, y, typ, ttmp, fillmsg)`: the pool, moat or lava that
     /// `at` has become takes the trap (at `trap`), frees what was buried and
-    /// harms who is there. `fillmsg` is the whole line, liquid and all.
+    /// harms who is there. `fillmsg` makes the line of the liquid.
     // C: dig.c liquid_flow
     pub(crate) fn liquid_flow(
         &mut self,
         at: Coord,
         typ: i32,
         trap: Option<Coord>,
-        fillmsg: Option<&str>,
+        fillmsg: Option<&dyn Fn(Imagined<'static>) -> String>,
         events: &mut Vec<GameEvent>,
     ) {
         // caller should have changed levl[x][y].typ to POOL, MOAT, or LAVA
@@ -39,7 +40,9 @@ impl SimulationWorld {
         self.obj_ice_effects(at, true);
         self.unearth_objs(at, events);
         if let Some(line) = fillmsg {
-            say(events, line);
+            let lava = liquid_tile(typ).is_some_and(|t| t.is_lava());
+            let liquid = self.hliquid(if lava { "lava" } else { "water" });
+            say(events, &line(liquid));
         }
         // handle object damage before hero damage; affects potential bones
         let pile = self.arena.items_at_floor(at);

@@ -1,7 +1,7 @@
 //! The world of [`super::replay_turns`] before the first command and after a command of
 //! the driver.
 
-use nethacked_data::MonsterSpeciesId;
+use nethacked_data::{props::Prop, MonsterSpeciesId};
 
 use nethacked_core::NORMAL_SPEED;
 
@@ -52,7 +52,27 @@ pub(super) fn set_up(exp: &SimulationWorld, group: &[String], draws: Vec<Draw>) 
     for line in group.iter().filter_map(|g| g.strip_prefix("set hatch ")) {
         set_hatch(&mut w, line);
     }
+    for line in group.iter().filter_map(|g| g.strip_prefix("set ")) {
+        set_state(&mut w, line);
+    }
     w
+}
+
+/// `set confused N`, `set deaf N`, `set hallu N` between two commands: C's hero line tells of it
+/// only after the next one.
+// C: scripts/oracle/oraclestate.h, by potion.c make_confused, make_deaf, make_hallucinated
+fn set_state(w: &mut SimulationWorld, line: &str) {
+    let Some((state, turns)) = line.split_once(' ') else {
+        return;
+    };
+    let turns = turns.parse().unwrap_or(0);
+    let timers = &mut w.hero.afflictions.transient;
+    match state {
+        "confused" => timers.confused = turns,
+        "hallu" => timers.hallucinating = turns,
+        "deaf" => w.set_itimeout(Prop::Deaf, i64::from(turns)),
+        _ => {}
+    }
 }
 
 /// `set hatch L N`: the egg in slot L hatches in N turns.

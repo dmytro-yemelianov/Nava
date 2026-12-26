@@ -7,7 +7,7 @@
 use nethacked_types::Locale;
 
 use crate::grammar::{an, otense};
-use crate::{capitalize_first, Messages};
+use crate::{capitalize_first, Imagined, Messages};
 
 /// What a unicorn thinks of the gem it caught (dothrow.c:2313-2317).
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -90,20 +90,19 @@ impl Messages {
 
     /// `doaltarobj` (do.c:380): "There is an amber flash as a dagger hits the
     /// altar." `what` is the `doname`.
-    // not modelled: hcolor, another color for a hallucinating hero (M8)
-    pub fn altar_flash(blessed: bool, what: &str, plural: bool, locale: Locale) -> String {
+    /// `hue` is amber or black.
+    pub fn altar_flash(hue: Imagined, what: &str, plural: bool, locale: Locale) -> String {
         match locale {
             Locale::En => {
-                let color = an(if blessed { "amber" } else { "black" });
+                let color = an(hue.en());
                 let hits = otense(plural, "hit");
                 format!("There is {color} flash as {what} {hits} the altar.")
             }
             Locale::Uk => {
-                let color = if blessed {
-                    "бурштиновий"
-                } else {
-                    "чорний"
-                };
+                let color = hue.uk(match hue.truth() {
+                    "amber" => "бурштиновий",
+                    _ => "чорний",
+                });
                 format!("{what}: спалахує {color} відблиск від дотику до вівтаря.")
             }
         }

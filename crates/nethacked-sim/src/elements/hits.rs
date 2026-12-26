@@ -191,20 +191,20 @@ impl SimulationWorld {
         }
         let sees = self.attack.vis && self.canseemon(&self.arena.actors[mdef]);
         let view = self.monster_view(mdef);
-        // not modelled: hliquid, a hallucinating hero's liquid (M8)
+        let named = nethacked_i18n::monnam::monnam_cap;
         if self.resists_elem(mdef, Prop::AcidRes) || self.defended(mdef, D::Acid) {
             if sees {
-                say(
-                    events,
-                    &Messages::mon_covered_in_acid(&view, true, self.locale),
-                );
+                let who = named(&view, self.locale);
+                let acid = self.hliquid("acid");
+                let line = Messages::mon_covered_in_acid(&who, acid, true, self.locale);
+                say(events, &line);
             }
             mhm.damage = 0;
         } else if sees {
-            say(
-                events,
-                &Messages::mon_covered_in_acid(&view, false, self.locale),
-            );
+            let who = named(&view, self.locale);
+            let acid = self.hliquid("acid");
+            let line = Messages::mon_covered_in_acid(&who, acid, false, self.locale);
+            say(events, &line);
             say(events, &Messages::it_burns_mon(&view, self.locale));
         }
         if self.rn2(30) == 0 {

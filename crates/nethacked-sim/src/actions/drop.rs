@@ -82,7 +82,10 @@ impl SimulationWorld {
                 self.say_drop_into(mon, obj, events);
             }
         } else {
-            // not modelled: dosinkring, a ring down a sink (M8: 160 lines of C)
+            if self.goes_down_sink(obj) {
+                self.dosinkring(obj, events);
+                return true;
+            }
             if !self.can_reach_floor(true) {
                 self.drop_from_above(obj, events);
                 return true;

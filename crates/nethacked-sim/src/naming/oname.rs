@@ -73,9 +73,17 @@ impl SimulationWorld {
         let aname = self.artiname(&a);
         let (the, rest) = aname.split_at(if aname.starts_with("The ") { 4 } else { 0 });
         let mut worn = rest.to_owned();
+        let recorded = self.display.recorded(Helper::DoOname);
         while worn == rest {
-            let count = self.scuff_count();
-            worn = self.wipeout_text(&worn, count, 0);
+            worn = match &recorded {
+                Some(word) => {
+                    self.scuffed_as(rest, word.text.strip_prefix(the).unwrap_or_default())
+                }
+                None => {
+                    let count = self.display.rnd(2);
+                    self.wipeout_text(&worn, count, 0)
+                }
+            };
         }
         let hand = self.body_part(self.player_id, Part::Hand);
         say(events, &Messages::hand_slips_engraving(hand, self.locale));
@@ -87,15 +95,15 @@ impl SimulationWorld {
         name
     }
 
-    /// How many letters a slipping hand scuffs: C's `rnd_on_display_rng(2)`,
-    /// which a trace records.
+    /// `text` as C scuffed it to `told`: a trace records the name and not
+    /// how many letters `rnd_on_display_rng(2)` chose.
     // C: part of `do_oname` (do_name.c)
-    fn scuff_count(&mut self) -> u32 {
-        match self.display.recorded(Helper::DoOname) {
-            // a record that is not there ends the loop by the report
-            Some(word) => word.text.parse().unwrap_or(1),
-            None => self.display.rnd(2),
+    fn scuffed_as(&mut self, text: &str, told: &str) -> String {
+        let one = self.wipeout_text(text, 1, 0);
+        if one == told {
+            return one;
         }
+        self.wipeout_text(&one, 1, 0)
     }
 
     /// Copies `src`'s extra fields to `dst`: the name through `oname`, the

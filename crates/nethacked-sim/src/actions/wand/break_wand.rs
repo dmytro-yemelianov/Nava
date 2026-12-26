@@ -7,7 +7,7 @@ use nethacked_data::mondata::nohands;
 use nethacked_data::ItemKindId as K;
 use nethacked_dungeon::room::rtype::SHOPBASE;
 use nethacked_i18n::objnam::{self, ObjView};
-use nethacked_i18n::Messages;
+use nethacked_i18n::{Imagined, Messages};
 use nethacked_types::{Coord, ItemClass, Tile, TrapType};
 
 use crate::attributes::Attr;
@@ -328,8 +328,16 @@ impl SimulationWorld {
                 self.level.set_tile(at, liquid);
                 let trap = self.trap_at(at).map(|_| at);
                 let line = Messages::holes_quickly_filled(lava, self.locale);
+                let loc = self.locale;
+                let line = move |seen: Imagined| seen.in_line(line, loc).into_owned();
                 let first = !std::mem::replace(fillmsg, true);
-                self.liquid_flow(at, typ, trap, first.then_some(line), events);
+                self.liquid_flow(
+                    at,
+                    typ,
+                    trap,
+                    first.then_some(&line as &dyn Fn(_) -> _),
+                    events,
+                );
             } else {
                 let spe = u32::try_from(self.arena.items[obj].enchantment).unwrap_or(1);
                 let undug = !self.can_dig_down() && !self.level.sq(at).candig;

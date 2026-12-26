@@ -283,18 +283,15 @@ impl SimulationWorld {
     fn choke_dialogue(&mut self, events: &mut Vec<GameEvent>) {
         let i = self.uprop(Prop::Strangled).intrinsic & TIMEOUT;
         if i > 0 && i <= 5 {
-            // not modelled: hcolor's hallucinated colour on the display RNG (M8)
             let neck = self.body_part(self.player_id, Part::Neck);
             if self.breathless() || self.rn2(50) == 0 {
-                say(
-                    events,
-                    &Messages::choke_text(i, true, neck, "blue", self.locale),
-                );
+                say(events, &Messages::choke_text2(i, neck, self.locale));
             } else {
-                say(
-                    events,
-                    &Messages::choke_text(i, false, neck, "blue", self.locale),
-                );
+                let line = Messages::choke_text(i, self.locale);
+                match i == 2 {
+                    true => self.say_hcolor(line, "blue", events),
+                    false => say(events, line),
+                }
                 self.stop_occupation(events);
             }
         }

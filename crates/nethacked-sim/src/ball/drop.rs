@@ -123,7 +123,6 @@ impl SimulationWorld {
     }
 
     /// `drop_ball`'s hero in a trap, which the ball pulls her out of.
-    // hliquid's liquids of a hallucinating hero (M8)
     // C: ball.c drop_ball
     fn ball_pulls_out(&mut self, events: &mut Vec<GameEvent>) {
         let out_of = match self.plight.utraptype {
@@ -135,7 +134,13 @@ impl SimulationWorld {
         };
         // C draws the side of the bear trap's leg before its line
         let left = out_of == PulledOutOf::BearTrap && self.rn2(3) != 0;
-        self.say_ball(BallLine::PulledOut(out_of), events);
+        match out_of {
+            PulledOutOf::Lava => {
+                let line = Messages::ball_line(BallLine::PulledOut(out_of), self.locale);
+                self.say_hliquid(line, "lava", events);
+            }
+            _ => self.say_ball(BallLine::PulledOut(out_of), events),
+        }
         match out_of {
             PulledOutOf::Web => {
                 self.say_ball(BallLine::WebDestroyed, events);

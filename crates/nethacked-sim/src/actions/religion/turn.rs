@@ -40,10 +40,9 @@ impl SimulationWorld {
     }
 
     /// The rest of `doturn`, for whom the gods hear: whether it took the move.
-    // not modelled: halu_gname, another god's name for a hallucinating hero (display RNG, M8)
     // C: part of `doturn` (pray.c)
     fn turn_undead(&mut self, was_agnostic: bool, events: &mut Vec<GameEvent>) -> bool {
-        let god = self.align_gname(Some(self.hero_alignment()));
+        let god = self.halu_gname(Some(self.hero_alignment()));
         let line = |how, loc| Messages::turning(&god, how, loc);
         if !self.can_chant() {
             let strangled = self.strangled();

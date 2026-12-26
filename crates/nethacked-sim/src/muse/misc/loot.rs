@@ -9,7 +9,6 @@ use nethacked_types::Buc;
 
 use crate::events::GameEvent;
 use crate::props::effects::dist2;
-use crate::seduce::sex_of;
 use crate::world::{say, SimulationWorld};
 
 impl SimulationWorld {
@@ -32,7 +31,7 @@ impl SimulationWorld {
         let howfar = dist2(self.arena.actors[mon].coord, self.hero_coord());
         let view = self.monster_view(mon);
         // mhe once, so that a hallucinating hero's pronoun stays the same
-        let he = vismon.then(|| sex_of(self.mon_gender(mon)).he(self.locale));
+        let he = vismon.then(|| self.mhe(mon));
         let pronoun = he.unwrap_or_default();
         let (mut contnr_nam, mut res) = (None::<String>, 0);
         for takeout_indx in 0..takeout_count {

@@ -7,7 +7,7 @@ use nethacked_types::{ItemClass, Locale};
 use super::fountain::fingers_uk;
 use crate::grammar::otense;
 use crate::objnam::look_text_uk;
-use crate::Messages;
+use crate::{Imagined, Messages};
 
 /// A line of `potion_dip` that names nothing.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -104,17 +104,11 @@ impl Messages {
     }
 
     /// Diluted acid turns a lichen corpse orange; `who` is `The(cxname)`.
-    pub fn lichen_turns(
-        who: &str,
-        plural: bool,
-        blind: bool,
-        diluted: bool,
-        locale: Locale,
-    ) -> String {
-        let (en, uk) = match (blind, diluted) {
-            (true, _) => ("wrinkled", "зморшки"),
-            (false, true) => ("orange", "помаранчевий колір"),
-            (false, false) => ("red", "червоний колір"),
+    pub fn lichen_turns(who: &str, plural: bool, hue: Option<Imagined>, locale: Locale) -> String {
+        let (en, uk) = match hue {
+            None => ("wrinkled", "зморшки"),
+            Some(hue) if hue.truth() == "orange" => (hue.en(), hue.uk("помаранчевий колір")),
+            Some(hue) => (hue.en(), hue.uk("червоний колір")),
         };
         tr(
             locale,
@@ -206,17 +200,20 @@ impl Messages {
     /// A horn or an amethyst changes a potion: its look `old`, if she knew
     /// it, one `of_many`, and its new look, `None` when it clears.
     pub fn dipped_potion_turns(
-        old: Option<&str>,
+        old: Option<Imagined>,
         of_many: bool,
-        new: Option<&str>,
+        new: Option<Imagined>,
         locale: Locale,
     ) -> String {
-        let look = |descr| look_text_uk(ItemClass::Potion, descr);
+        let look = |hue: Imagined| {
+            let truth = look_text_uk(ItemClass::Potion, hue.truth());
+            hue.uk(&truth).to_string()
+        };
         match locale {
             Locale::En => {
-                let old = old.map_or(String::new(), |old| format!("{old} "));
+                let old = old.map_or(String::new(), |old| format!("{} ", old.en()));
                 let of_many = if of_many { " that you dipped into" } else { "" };
-                let new = new.map_or("clears".into(), |new| format!("turns {new}"));
+                let new = new.map_or("clears".into(), |new| format!("turns {}", new.en()));
                 format!("The {old}potion{of_many} {new}.")
             }
             Locale::Uk => {

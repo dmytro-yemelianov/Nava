@@ -974,6 +974,15 @@ pub(super) const PREDICATES: &[(&str, &str, &str)] = &[
 /// Words, and lines that C writes whole.
 pub(super) const WORDS: &[(&str, &str)] = &[
     ("%s the %s's attributes:", "Характеристики %s, %s:"),
+    // pager.c self_lookat: what holds her, after her name
+    (
+        "tethered to something buried%s",
+        "на прив'язі до чогось закопаного%s",
+    ),
+    ("sinking into %s%s", "тоне: %s%s"),
+    ("stuck in %s%s", "не може вирватися: %s%s"),
+    ("trapped in %s%s", "у пастці: %s%s"),
+    ("trapped%s", "у пастці%s"),
     ("Background:", "Походження:"),
     ("Basics:", "Основне:"),
     ("Characteristics:", "Характеристики:"),

@@ -94,7 +94,8 @@ impl SimulationWorld {
                 }
                 self.uncurse(opener);
                 if seen {
-                    Messages::glows_with_amber_aura(&who, plural, self.locale)
+                    let amber = self.hcolor("amber");
+                    Messages::glows_with_aura(&who, plural, amber, self.locale)
                 } else {
                     Messages::your_right_hand_tingles(hand, self.locale)
                 }
@@ -111,6 +112,8 @@ impl SimulationWorld {
     /// knows the scroll; one that lowers it must be known to be cursed.
     // C: wield.c chwepon
     fn chwepon(&mut self, otmp: ItemId, amount: i32, events: &mut Vec<GameEvent>) -> Reading {
+        // drawn before anything else, seen or not
+        let hue = self.hcolor(if amount < 0 { "black" } else { "blue" });
         let Some(uwep) = self.uwep().filter(|id| self.is_weapon(*id)) else {
             return self.chwepon_no_weapon(otmp, amount < 0, events);
         };
@@ -131,20 +134,20 @@ impl SimulationWorld {
         let plural = self.is_plural(uwep);
         if amount < 0 && self.artifact_keeps_its_name(uwep) {
             if !blind {
-                say(events, &Messages::faintly_glows_black(&who, plural, loc));
+                say(events, &Messages::faintly_glows(&who, plural, hue, loc));
             }
             return false.into();
         }
         // there is a (soft) upper and lower limit to uwep->spe
         let spe = self.spe(uwep);
         if ((spe > 5 && amount >= 0) || (spe < -5 && amount < 0)) && self.rn2(3) != 0 {
-            let line = Messages::weapon_evaporates(&who, plural, amount >= 0, blind, loc);
+            let line = Messages::weapon_evaporates(&who, plural, hue, blind, loc);
             say(events, &line);
             self.useupall(uwep); // let all of them disappear
             return false.into();
         }
         if !blind {
-            let line = Messages::weapon_glows(&who, plural, amount >= 0, amount, loc);
+            let line = Messages::weapon_glows(&who, plural, hue, amount, loc);
             say(events, &line);
             let known = self.arena.items[uwep].obj.known;
             if known && (amount > 0 || (amount < 0 && bknown)) {

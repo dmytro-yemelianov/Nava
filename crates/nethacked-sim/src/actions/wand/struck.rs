@@ -203,7 +203,6 @@ impl SimulationWorld {
     }
 
     /// `bhito` of probing a container or a statue.
-    // not modelled: rndmonnam for a hallucinated cat (M8)
     // C: part of zap.c bhito
     fn probe_container(&mut self, obj: ItemId, events: &mut Vec<GameEvent>) {
         let loc = self.locale;
@@ -220,7 +219,10 @@ impl SimulationWorld {
         let contents = self.arena.items_in_container(obj);
         if self.is_schroedingers_box(obj) {
             let name = self.the_xname(obj);
-            say(events, &Messages::cat_or_corpse(&name, "cat", loc));
+            say(
+                events,
+                &Messages::cat_or_corpse(&name, &self.rndmonnam_or("cat"), loc),
+            );
             self.arena.items[obj].obj.cknown = false;
         } else if contents.is_empty() {
             let it = self.tobjnam_en(obj, "are");
@@ -234,7 +236,6 @@ impl SimulationWorld {
     }
 
     /// `bhito` of striking.
-    // not modelled: rndmonnam for a hallucinated statue (M8)
     // C: part of zap.c bhito
     fn bhito_striking(&mut self, obj: ItemId, events: &mut Vec<GameEvent>) -> Hit {
         let Some(at) = self.get_obj_location(obj) else {
@@ -258,7 +259,8 @@ impl SimulationWorld {
             } else if boulder {
                 say(events, Messages::boulder_falls_apart(self.locale));
             } else {
-                say(events, &Messages::statue_shatters("statue", self.locale));
+                let what = self.rndmonnam_or("statue");
+                say(events, &Messages::statue_shatters(&what, self.locale));
             }
         }
         if boulder {

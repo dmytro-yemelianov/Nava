@@ -132,7 +132,10 @@ impl SimulationWorld {
         match (blind, weapon) {
             (true, true) => say(events, Messages::your_weapon_feels_warm(loc)),
             (true, false) => say(events, &Messages::feels_warm(&who, plural, loc)),
-            (false, _) => say(events, &Messages::covered_by(&who, plural, coat, loc)),
+            (false, _) => {
+                let hue = self.hcolor(coat.color());
+                say(events, &Messages::covered_by(&who, plural, coat, hue, loc));
+            }
         }
         let item = &mut self.arena.items[obj];
         if proof && (item.erosion != 0 || item.obj.oeroded2 != 0) {
@@ -283,8 +286,8 @@ impl SimulationWorld {
                     K::SILVER_DRAGON_SCALE_MAIL | K::SILVER_DRAGON_SCALES | K::SHIELD_OF_REFLECTION,
                 ),
             ) => ArmorGlow::SameColor,
-            (true, _) => ArmorGlow::Black,
-            (false, _) => ArmorGlow::Silver,
+            (true, _) => ArmorGlow::Colored(self.hcolor("black")),
+            (false, _) => ArmorGlow::Colored(self.hcolor("silver")),
         }
     }
 

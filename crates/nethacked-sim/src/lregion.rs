@@ -56,10 +56,20 @@ impl SimulationWorld {
     }
 
     /// C `surface(x, y)`: what the hero at `c` stands on, the inside of an
-    /// animal that engulfed her. There are no hallucinated
-    /// liquids (`hliquid`).
+    /// animal that engulfed her. A liquid is C's `hliquid`, drawn by every
+    /// call; a Ukrainian line is made from the true one.
     // C: dungeon.c surface
-    pub fn surface(&self, c: Coord) -> &'static str {
+    pub(crate) fn surface(&self, c: Coord) -> &'static str {
+        match self.true_surface(c) {
+            liquid @ ("water" | "lava") => self.hliquid(liquid).word(self.locale),
+            other => other,
+        }
+    }
+
+    /// `surface` of a hero who does not hallucinate: what a client reads. It
+    /// draws nothing.
+    // C: dungeon.c surface
+    pub fn true_surface(&self, c: Coord) -> &'static str {
         let inside = self.engulfer().filter(|_| c == self.hero_coord());
         if let Some(ptr) = inside.and_then(|m| self.mdat(m)).filter(|d| is_animal(d)) {
             // 'husk' is iffy but maw is wrong for 't' class
@@ -76,7 +86,10 @@ impl SimulationWorld {
             Tile::Cloud | Tile::Air if self.u_uz() == t.water_level => "air bubble",
             Tile::Cloud => "cloud",
             Tile::Air => "air",
-            tile if tile.is_pool() => "water",
+            tile if tile.is_pool() => match self.plight.uinwater && self.u_uz() != t.water_level {
+                true => "bottom",
+                false => "water",
+            },
             tile if tile.is_ice() => "ice",
             tile if tile.is_lava() => "lava",
             Tile::Drawbridge { open: true, .. } => "bridge",

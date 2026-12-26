@@ -122,11 +122,12 @@ pub const M7_STEP_ACTIONS: &[&str] = &[
 
 /// The tools, scrolls, wands and doors, also in the schema enum: without
 /// `apply` and `read` a client that keeps to the schema cannot do the
-/// invocation. The item is `index`; the doors and `untrap` take a `direction`.
+/// invocation. The item is `index`; the doors, `untrap` and `showtrap` take a
+/// `direction`.
 #[rustfmt::skip]
 pub const TOOL_STEP_ACTIONS: &[&str] = &[
     "apply", "read", "zap_selected", "rub", "drop", "engrave", "search",
-    "open_door", "close_door", "untrap",
+    "open_door", "close_door", "untrap", "showtrap",
 ];
 
 /// The protocol versions `initialize` agrees to, the latest first; the last

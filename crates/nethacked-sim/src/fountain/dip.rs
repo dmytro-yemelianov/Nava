@@ -85,7 +85,7 @@ impl SimulationWorld {
             o.proofed = true;
         } else {
             // Ha!  Trying to cheat her.
-            say(events, Line::FreezingMist.text(self.locale));
+            self.say_hliquid(Line::FreezingMist.text(self.locale), "water", events);
             say(events, Line::FountainDisappears.text(self.locale));
             // in two-weapon combat her second sword falls into the fountain,
             // where it lasts
@@ -125,7 +125,7 @@ impl SimulationWorld {
             17..=20 => match obj.filter(|_| buc == Some(Buc::Cursed)) {
                 Some(obj) => {
                     if !self.blind() {
-                        say(events, Line::Glows.text(loc));
+                        self.say_hliquid(Line::Glows.text(loc), "water", events);
                     }
                     self.buc_of_lit(obj, Self::uncurse, events);
                 }
@@ -176,7 +176,7 @@ impl SimulationWorld {
         let here = self.hero_coord();
         self.mkgold(amount, here);
         if !self.blind() {
-            say(events, Line::Coins.text(self.locale));
+            self.say_hliquid(Line::Coins.text(self.locale), "water", events);
         }
         self.exercise(Attr::Wis, true, events);
     }
@@ -196,7 +196,8 @@ impl SimulationWorld {
     pub(crate) fn wash_hands(&mut self, events: &mut Vec<GameEvent>) -> i32 {
         let hand = self.youmonst_data().map_or(MonHand::Hand, mon_hand);
         let (uarmg, was_glib) = (self.worn.uarmg, self.glib());
-        let line = Messages::you_wash_hands(uarmg.is_some(), hand, self.locale);
+        let line =
+            Messages::you_wash_hands(uarmg.is_some(), hand, self.hliquid("water"), self.locale);
         say(events, &line);
         if was_glib {
             self.make_glib(0, events);

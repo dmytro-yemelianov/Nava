@@ -43,6 +43,16 @@ pub enum SmokeColor {
     Orange,
 }
 
+impl SmokeColor {
+    /// C's word for it.
+    pub fn name(self) -> &'static str {
+        match self {
+            SmokeColor::Black => "black",
+            SmokeColor::Orange => "orange",
+        }
+    }
+}
+
 // C: minion.c lose_guardian_angel, gain_guardian_angel
 impl Messages {
     pub fn angel_rebukes(who: &str, locale: Locale) -> String {

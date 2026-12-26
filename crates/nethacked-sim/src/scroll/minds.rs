@@ -35,13 +35,14 @@ impl SimulationWorld {
         } else if self.confusion() {
             if blessed {
                 let head = self.body_part(self.player_id, Part::Head);
-                say(events, &Messages::surrounds_your_head(head, unseen, loc));
+                let red = (!unseen).then(|| self.hcolor("red"));
+                say(events, &Messages::surrounds_your_head(head, red, loc));
                 self.make_confused(0, true, events);
                 return;
             }
             let line = match unseen {
                 true => Messages::hands_tingle(&hands, None, loc),
-                false => Messages::hands_glow(&hands, HandGlow::BeginPurple, loc),
+                false => self.hands_glow(&hands, HandGlow::BeginPurple),
             };
             say(events, &line);
             self.confused_longer(events);
@@ -55,9 +56,9 @@ impl SimulationWorld {
                     Messages::hands_tingle(&hands, Some(" even more sharply"), loc)
                 }
                 (true, true) => Messages::hands_tingle(&hands, Some(" very sharply"), loc),
-                (false, true) => Messages::hands_glow(&hands, HandGlow::Brilliant(more), loc),
-                (false, false) if more => Messages::hands_glow(&hands, HandGlow::Intensifies, loc),
-                (false, false) => Messages::hands_glow(&hands, HandGlow::BeginRed, loc),
+                (false, true) => self.hands_glow(&hands, HandGlow::Brilliant(more)),
+                (false, false) if more => self.hands_glow(&hands, HandGlow::Intensifies),
+                (false, false) => self.hands_glow(&hands, HandGlow::BeginRed),
             };
             say(events, &line);
             // scroll vs spell
@@ -69,6 +70,11 @@ impl SimulationWorld {
             // after a while, repeated uses become less effective
             self.hero.umconf += if self.hero.umconf >= 40 { 1 } else { incr };
         }
+    }
+
+    /// The line of her hands that she sees glow.
+    fn hands_glow(&self, hands: &str, glow: HandGlow) -> String {
+        Messages::hands_glow(hands, glow, self.hcolor(glow.color()), self.locale)
     }
 
     /// `make_confused(HConfusion + rnd(100), FALSE)`.

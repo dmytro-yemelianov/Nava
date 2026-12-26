@@ -2,11 +2,11 @@
 
 use nethacked_arena::{ActorId, ActorRecord, ActorSex, ItemId, MApType};
 use nethacked_data::{monster_color, pmname, MonGender, MonsterDef, MonsterSpeciesId, NO_COLOR};
-use nethacked_dungeon::{SeenObject, SeenShape};
+use nethacked_dungeon::{SeenObject, SeenShape, Shown};
 use nethacked_scene::{Creature, Look, Sense};
 use nethacked_sim::sight::{MONSEEN_INFRAVIS, MONSEEN_NORMAL, MONSEEN_SEEINVIS, MONSEEN_XRAYVIS};
 use nethacked_sim::{SimulationWorld, CLR_GRAY};
-use nethacked_types::ItemClass;
+use nethacked_types::{Coord, ItemClass};
 
 use crate::scene::pos;
 use crate::scene_state::state_of;
@@ -18,9 +18,12 @@ pub(crate) fn creature_from_actor(
     id: ActorId,
     m: &ActorRecord,
 ) -> Option<Creature> {
+    let imagined = world.imagined_at(m.coord);
     let look = match world.disguise_shown(id) {
+        Some((MApType::Furniture, _)) => return None,
+        _ if matches!(imagined, Some(Shown::Monster { .. })) => imagined_look(world, m.coord)?,
         // the square shows it (`sight_of`)
-        Some((MApType::Furniture | MApType::Object, _)) => return None,
+        Some((MApType::Object, _)) => return None,
         Some((MApType::Monster, species)) => monster_look_by_species(world, species),
         Some((MApType::Nothing, _)) | None => monster_look(world, m),
     };
@@ -52,6 +55,16 @@ pub(crate) fn monster_look(world: &SimulationWorld, m: &ActorRecord) -> Look {
         look = look.female();
     }
     look
+}
+
+/// The look of the monster that a hallucinating hero imagines at `at`.
+// C: display.c display_monster; display.h statue_to_glyph
+pub(crate) fn imagined_look(world: &SimulationWorld, at: Coord) -> Option<Look> {
+    let Some(Shown::Monster { species, female }) = world.imagined_at(at) else {
+        return None;
+    };
+    let look = monster_look_by_species(world, u32::try_from(species).ok()?);
+    Some(if female { look.female() } else { look })
 }
 
 fn monster_look_by_species(world: &SimulationWorld, raw_species: u32) -> Look {

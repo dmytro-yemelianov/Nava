@@ -2,7 +2,7 @@
 
 use crate::grammar::{makeplural, s_suffix, vtense};
 use crate::monnam::{monnam_cap, MonsterView};
-use crate::Messages;
+use crate::{Imagined, Messages};
 use nethacked_types::Locale;
 
 /// Whom silver or light sears.
@@ -141,21 +141,30 @@ impl Messages {
     }
 
     /// C `nohandglow`: her `hand`s that confuse; `last` for the last of the
-    /// hits, `felt` when she sees no glow.
+    /// hits, `red` for the glow she sees.
     // C: uhitm.c nohandglow
-    pub fn hands_stop_glowing(hand: &str, last: bool, felt: bool, locale: Locale) -> String {
+    pub fn hands_stop_glowing(
+        hand: &str,
+        last: bool,
+        red: Option<Imagined>,
+        locale: Locale,
+    ) -> String {
         let hands = makeplural(hand);
-        match (locale, last, felt) {
-            (Locale::En, true, true) => format!("Your {hands} stop tingling."),
-            (Locale::En, true, false) => format!("Your {hands} stop glowing red."),
-            (Locale::En, false, true) => format!("The tingling in your {hands} lessens."),
-            (Locale::En, false, false) => {
-                format!("Your {hands} no longer glow so brightly red.")
+        match (locale, last, red) {
+            (Locale::En, true, None) => format!("Your {hands} stop tingling."),
+            (Locale::En, true, Some(red)) => format!("Your {hands} stop glowing {}.", red.en()),
+            (Locale::En, false, None) => format!("The tingling in your {hands} lessens."),
+            (Locale::En, false, Some(red)) => {
+                format!("Your {hands} no longer glow so brightly {}.", red.en())
             }
-            (Locale::Uk, true, true) => "Ваші руки більше не поколює.".into(),
-            (Locale::Uk, true, false) => "Ваші руки більше не світяться червоним.".into(),
-            (Locale::Uk, false, true) => "Поколювання у ваших руках слабшає.".into(),
-            (Locale::Uk, false, false) => "Ваші руки вже не так яскраво світяться червоним.".into(),
+            (Locale::Uk, true, None) => "Ваші руки більше не поколює.".into(),
+            (Locale::Uk, true, Some(red)) => {
+                format!("Ваші руки більше не світяться {}.", red.glow_uk())
+            }
+            (Locale::Uk, false, None) => "Поколювання у ваших руках слабшає.".into(),
+            (Locale::Uk, false, Some(red)) => {
+                format!("Ваші руки вже не так яскраво світяться {}.", red.glow_uk())
+            }
         }
     }
 }

@@ -92,7 +92,6 @@ impl SimulationWorld {
 
     /// `trapmove` out of molten lava, which the hero leaves only for a
     /// square without any. The low byte of `utrap` counts the way out.
-    // not modelled: hliquid's hallucinated liquids (M8)
     // C: hack.c trapmove
     fn held_in_lava(&mut self, at: Coord, steed: Option<&str>, events: &mut Vec<GameEvent>) {
         self.still_held(HeldIn::Lava, steed, events);
@@ -103,7 +102,11 @@ impl SimulationWorld {
         self.plight.utrap -= 1;
         if self.plight.utrap & 0xff == 0 {
             self.plight.utrap = 0;
-            say(events, &Messages::edge_of_the_lava(steed, self.locale));
+            let lava = self.hliquid("lava");
+            say(
+                events,
+                &Messages::edge_of_the_lava(lava, steed, self.locale),
+            );
         }
     }
 

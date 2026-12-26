@@ -65,7 +65,7 @@ pub struct MonsterLook {
     pub still: Option<Still>,
     pub leashed: bool,
     /// C `trapname(tt, FALSE)`.
-    pub trapped_in: Option<&'static str>,
+    pub trapped_in: Option<String>,
     pub hidden: Option<Hidden>,
     /// The cloud it is in, C `mhidden_description` with `MHID_REGION`:
     /// whether it is poison gas.
@@ -125,7 +125,7 @@ impl Messages {
         if look.leashed {
             line.push_str(pick(locale, ", leashed to you", ", на вашому повідку"));
         }
-        if let Some(trap) = look.trapped_in {
+        if let Some(trap) = &look.trapped_in {
             line.push_str(&match locale {
                 Locale::En => format!(", trapped in {}", an(trap)),
                 Locale::Uk => format!(", у пастці: {}", t_explain(trap, locale)),
@@ -191,7 +191,7 @@ impl Messages {
     }
 }
 
-fn pick(locale: Locale, en: &'static str, uk: &'static str) -> &'static str {
+pub(super) fn pick(locale: Locale, en: &'static str, uk: &'static str) -> &'static str {
     match locale {
         Locale::En => en,
         Locale::Uk => uk,

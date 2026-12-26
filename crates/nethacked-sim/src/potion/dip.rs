@@ -192,7 +192,6 @@ impl SimulationWorld {
     }
 
     /// A lichen corpse, as a litmus paper.
-    // not modelled: hcolor's random color of a hallucinating hero (M8)
     // C: potion.c potion_dip
     fn acid_on_lichen(&mut self, obj: ItemId, potion: ItemId, events: &mut Vec<GameEvent>) -> bool {
         let species = self.species_of(obj).and_then(|d| d.id);
@@ -207,13 +206,9 @@ impl SimulationWorld {
             Locale::Uk => name,
         };
         let diluted = self.arena.items[potion].obj.odiluted;
-        let line = Messages::lichen_turns(
-            &who,
-            self.is_plural(obj),
-            self.blind(),
-            diluted,
-            self.locale,
-        );
+        let hue = if diluted { "orange" } else { "red" };
+        let hue = (!self.blind()).then(|| self.hcolor(hue));
+        let line = Messages::lichen_turns(&who, self.is_plural(obj), hue, self.locale);
         say(events, &line);
         if self.arena.items[potion].obj.dknown {
             self.trycall(potion);

@@ -44,11 +44,9 @@ impl SimulationWorld {
         }
         self.arena.items[bx].enchantment = 0; // now an ordinary box
         if givemsg {
-            // not modelled: rndmonnam of a hallucinating hero (M8)
-            say(
-                events,
-                &Messages::quantum_cat(QuantumCat::Dead, self.locale),
-            );
+            let cat = self.rndmonnam_or("housecat");
+            let line = Messages::quantum_cat(QuantumCat::Dead { cat: &cat }, self.locale);
+            say(events, &line);
         }
         let Some(deadcat) = deadcat else {
             return;

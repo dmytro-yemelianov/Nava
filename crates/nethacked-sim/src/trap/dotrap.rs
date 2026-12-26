@@ -244,9 +244,12 @@ impl SimulationWorld {
             } else if matches!(tt, TrapType::BearTrap | TrapType::Web)
                 && self.canseemon(&self.arena.actors[mon])
             {
+                let who = nethacked_i18n::monnam::monnam_cap(&self.monster_view(mon), self.locale);
                 let name = self.trapname(tt);
-                let line = |v: &_, l| Messages::mon_pulls_free_of(v, &name, l);
-                self.mon_says(mon, line, events);
+                say(
+                    events,
+                    &Messages::mon_pulls_free_of(&who, &name, self.locale),
+                );
             }
             self.arena.actors[mon].mon.mtrapped = false;
         } else if self.mdat(mon).is_some_and(metallivorous) {

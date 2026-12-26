@@ -48,10 +48,10 @@ impl Messages {
 
     /// C `really_done` (end.c): a death on the first move,
     /// `pline("Do not pass Go.  Do not collect 200 %s.", currency(200L))`.
-    pub fn do_not_pass_go(locale: Locale) -> &'static str {
+    pub fn do_not_pass_go(currency: &str, locale: Locale) -> String {
         match locale {
-            Locale::En => "Do not pass Go.  Do not collect 200 zorkmids.",
-            Locale::Uk => "Не проходьте «Старт».  Не отримуйте 200 зоркмідів.",
+            Locale::En => format!("Do not pass Go.  Do not collect 200 {currency}."),
+            Locale::Uk => format!("Не проходьте «Старт».  Не отримуйте 200 {currency}."),
         }
     }
 

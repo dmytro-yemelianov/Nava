@@ -124,7 +124,8 @@ impl SimulationWorld {
         }
         let part = view.quan < total;
         let shown = (self.options.verbose && part).then_some(total);
-        let mut line = Messages::prinv(prefix, letter, &view, shown, self.locale);
+        let locale = self.locale;
+        let mut line = self.priced(view, |v| Messages::prinv(prefix, letter, v, shown, locale));
         if part && !self.options.verbose {
             line.pop(); // the period goes with the total
         }

@@ -173,15 +173,16 @@ impl SimulationWorld {
 
     /// `dochat` to no monster: a statue does not notice her, a wall (or a secret door, which
     /// stays hidden) is like a wall. True when that was all.
-    // not modelled: rndmonnam, what a hallucinating hero takes the statue for (M8);
-    // `svl.lastseentyp`: a blind hero talks only to a wall she has mapped, here to the wall
+    // not modelled: `svl.lastseentyp`: a blind hero talks only to a wall she has mapped, here to the wall
     // there (M8)
     // C: sounds.c dochat
     fn talk_to_thing(&mut self, at: Coord, events: &mut Vec<GameEvent>) -> bool {
         let top = self.arena.items_at_floor(at).first().copied();
         if top.is_some() && self.otyp(top) == Some(K::STATUE) {
             if !self.blind() {
-                say(events, Messages::statue_seems_not_to_notice(self.locale));
+                let what = self.rndmonnam_or("statue");
+                let line = Messages::statue_seems_not_to_notice(&what, self.locale);
+                say(events, &line);
             }
             return true;
         }

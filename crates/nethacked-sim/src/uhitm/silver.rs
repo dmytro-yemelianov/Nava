@@ -217,10 +217,9 @@ impl SimulationWorld {
         let felt = self.blind() || self.invisible();
         let hand = self.body_part(self.player_id, Part::Hand);
         let last = self.hero.umconf == 1;
-        say(
-            events,
-            &Messages::hands_stop_glowing(hand, last, felt, self.locale),
-        );
+        let red = (!felt).then(|| self.hcolor("red"));
+        let line = Messages::hands_stop_glowing(hand, last, red, self.locale);
+        say(events, &line);
         self.hero.umconf -= 1;
     }
 }

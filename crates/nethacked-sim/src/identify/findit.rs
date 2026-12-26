@@ -213,21 +213,18 @@ impl SimulationWorld {
             }
             return;
         }
-        let gold = u32::from(K::GOLD_PIECE.obj_index().c_otyp());
+        let gold = K::GOLD_PIECE.obj_index();
         let otyp = match self.hallucination() {
-            true => {
-                const FIRST_OBJECT: u32 = 1; // C random_object
-                self.rn2(ObjIdx::COUNT as u32 - FIRST_OBJECT) + FIRST_OBJECT
-            }
+            true => ObjIdx(self.rn2(ObjIdx::COUNT as u32) as u16), // random_object
             false => gold,
         };
         if otyp == gold {
             self.rnd(10);
-        } else if objclass(ObjIdx(otyp as u16)).merge {
+        } else if objclass(otyp).merge {
             self.rnd(2);
         }
         let corpsenm = self.rn2(MonsterSpeciesId::all().count() as u32); // random_monster
-        self.remember_fake_object(at, otyp, Some(corpsenm as i32));
+        self.remember_fake_object(at, otyp.c_otyp().into(), Some(corpsenm as i32));
     }
 
     /// The map keeps the mark of a trapped door or box, a symbol that is

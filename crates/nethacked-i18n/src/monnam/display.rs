@@ -50,17 +50,14 @@ pub struct Word {
 /// C `bogon_codes[]` (do_name.c): the prefixes of dat/bogusmon.txt.
 const BOGON_CODES: &str = "-_+|=";
 
-/// Whether the code marks a personal name, which takes no article.
-pub(crate) fn is_personal_code(code: Option<char>) -> bool {
+/// C `bogon_is_pname(code)`: the code of a made-up monster marks a personal
+/// name, which takes no article.
+// C: do_name.c bogon_is_pname
+pub fn bogon_is_pname(code: Option<char>) -> bool {
     matches!(code, Some('-' | '+' | '='))
 }
 
 impl Word {
-    /// Whether the code marks a personal name, which takes no article.
-    pub fn is_personal_name(&self) -> bool {
-        is_personal_code(self.code)
-    }
-
     /// The name on a `line` of dat/bogusmon.txt, without makedefs' padding,
     /// and its prefix code.
     // C: rumors.c unpadline; do_name.c bogusmon
@@ -83,6 +80,12 @@ pub trait DisplaySource: Send + Sync {
     fn recorded(&self, _helper: Helper) -> Option<Word> {
         None
     }
+
+    /// C `halu_gname` of a hallucinating hero.
+    fn halu_gname(&self) -> String;
+
+    /// C `rndmonnam(code)`.
+    fn rndmonnam(&self) -> Word;
 }
 
 /// A shared reference to the display's stream.
@@ -102,6 +105,16 @@ impl DisplaySource for DisplayHandle {
 
     fn recorded(&self, helper: Helper) -> Option<Word> {
         self.0.as_ref().and_then(|source| source.recorded(helper))
+    }
+
+    fn halu_gname(&self) -> String {
+        let source = self.0.as_ref();
+        source.map_or_else(|| "Moloch".into(), |source| source.halu_gname())
+    }
+
+    fn rndmonnam(&self) -> Word {
+        let source = self.0.as_ref();
+        source.map_or_else(Word::default, |source| source.rndmonnam())
     }
 }
 

@@ -5,9 +5,10 @@
 use nethacked_core::ActionAst;
 use nethacked_sim::insight::Final;
 use nethacked_sim::oracle::{self, Loader};
+use nethacked_sim::sight::UTrapType;
 use nethacked_sim::world::SimulationWorld;
 use nethacked_sim::GameEvent;
-use nethacked_types::Locale;
+use nethacked_types::{Locale, TrapRecord, TrapType};
 
 #[allow(dead_code)]
 #[path = "support/one_hero.rs"]
@@ -87,4 +88,31 @@ fn the_end_tells_what_she_died_of() {
     let has = |line: &str| page.iter().any(|l| l == line);
     assert!(has(" You died from terminal illness."), "{page:#?}");
     assert!(has(" You were turning to stone."), "{page:#?}");
+}
+
+/// What holds her stands after her name when she looks at herself, and is
+/// imagined anew at each look.
+// C: pager.c self_lookat, insight.c trap_predicament
+#[test]
+fn she_sees_what_she_is_trapped_in() {
+    let mut w = hero();
+    let at = w.arena.actors[w.player_id].coord;
+    assert_eq!(w.self_lookat(), "valkyrie called wizard");
+    w.level.traps.insert(at, TrapRecord::new(TrapType::Pit, at));
+    w.plight.utrap = 3;
+    w.plight.utraptype = UTrapType::Pit;
+    assert_eq!(w.self_lookat(), "valkyrie called wizard, trapped in a pit");
+    w.set_locale(Locale::Uk);
+    assert_eq!(w.self_lookat(), "валькірія на ім'я wizard, у пастці: яма");
+    w.set_locale(Locale::En);
+    w.plight.utraptype = UTrapType::Lava;
+    let lava = "valkyrie called wizard, sinking into lava";
+    assert_eq!(w.self_lookat(), lava);
+    w.make_hallucinated(100, false, &mut Vec::new());
+    let looks: Vec<String> = (0..20).map(|_| w.self_lookat()).collect();
+    assert!(looks.iter().all(|l| l.contains(", sinking into ")));
+    assert!(looks.iter().any(|l| l != lava) && looks.iter().any(|l| *l != looks[0]));
+    // the page of the end tells the truth
+    let end = page(&mut w, Final::OverDead);
+    assert!(end.iter().any(|l| l.contains("sinking into lava")));
 }

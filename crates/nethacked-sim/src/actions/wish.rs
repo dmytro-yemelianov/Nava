@@ -318,8 +318,7 @@ impl SimulationWorld {
 
     /// C `djinni_from_bottle(obj)`: a djinni comes out of the lamp `obj` and
     /// grants a wish, is peaceful, leaves or attacks, by a draw and by the
-    /// lamp's curse. A wish leaves its question pending, for `giver`. Not
-    /// modelled: a hallucinating hero's name for him (`a_monnam`, M8).
+    /// lamp's curse. A wish leaves its question pending, for `giver`.
     // C: potion.c djinni_from_bottle
     pub(crate) fn djinni_from_bottle(
         &mut self,
@@ -337,10 +336,13 @@ impl SimulationWorld {
             say(events, Messages::bottle_is_empty(locale));
             return;
         };
-        // he may have found no place in her sight
-        let seen = self.compute_perception().1.contains(&djinni);
-        for line in Messages::djinni_emerges(self.blind(), seen, locale) {
-            say(events, line);
+        if self.blind() {
+            say(events, Messages::smell_acrid_fumes(locale));
+            say(events, &Messages::mon_speaks(None, locale));
+        } else {
+            let view = self.monster_view(djinni);
+            say(events, &Messages::djinni_emerges_in_smoke(&view, locale));
+            say(events, &Messages::mon_speaks(Some(&view), locale));
         }
         let chance = match (self.rn2(5), self.arena.items[obj].buc) {
             (4, Buc::Blessed) => self.rnd(4),
@@ -360,8 +362,9 @@ impl SimulationWorld {
             }
             2 => self.set_djinni_peace(djinni, true),
             3 => {
-                if seen {
-                    say(events, Messages::djinni_vanishes(locale));
+                if self.canspotmon(&self.arena.actors[djinni]) {
+                    let view = self.monster_view(djinni);
+                    say(events, &Messages::muse_mon_vanishes(&view, locale));
                 }
                 self.mongone(djinni, events);
             }

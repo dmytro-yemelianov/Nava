@@ -124,13 +124,15 @@ impl SimulationWorld {
                 events,
                 &Messages::mon_goes_through(&who, dives, self.locale),
             );
-        } else if let Some(you) = self.you_hear() {
+        } else {
             // not modelled: Soundeffect(se_crash_through_floor) (M8)
             let surface = self.surface(at);
-            say(
-                events,
-                &Messages::hear_crash_through(you, surface, self.locale),
-            );
+            if let Some(you) = self.you_hear() {
+                say(
+                    events,
+                    &Messages::hear_crash_through(you, surface, self.locale),
+                );
+            }
         }
         self.fill_pit(at, events);
         // we made sure that there is a level for mtmp to go to

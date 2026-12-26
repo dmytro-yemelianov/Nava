@@ -67,10 +67,18 @@ impl Messages {
         }
     }
 
-    pub fn camera_demon_released(locale: Locale) -> &'static str {
-        match locale {
-            Locale::En => "The picture-painting demon is released!",
-            Locale::Uk => "Демон, що малював знімки, вирвався на волю!",
+    /// `imagined` is what a hallucinating hero takes the demon for.
+    pub fn camera_demon_released(imagined: Option<&str>, locale: Locale) -> String {
+        match (locale, imagined) {
+            (Locale::En, Some(what)) => {
+                format!("{} is released!", crate::capitalize_first(&crate::an(what)))
+            }
+            (Locale::En, None) => "The picture-painting demon is released!".into(),
+            (Locale::Uk, Some(what)) => {
+                let what = crate::capitalize_first(&crate::t_monster(what, locale));
+                format!("{what} виривається на волю!")
+            }
+            (Locale::Uk, None) => "Демон, що малював знімки, вирвався на волю!".into(),
         }
     }
 

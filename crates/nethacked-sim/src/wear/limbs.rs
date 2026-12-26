@@ -282,7 +282,9 @@ impl SimulationWorld {
         if !self.is_cursed(uarmh) {
             // Tobjnam (do_wear.c:478, 480) names it, blind or not
             self.observe_for_name(uarmh);
-            let text = Messages::dunce_cap_curses(&self.the_xname(uarmh), self.blind(), loc);
+            let cap = self.the_xname(uarmh);
+            let black = (!self.blind()).then(|| self.hcolor("black"));
+            let text = Messages::dunce_cap_curses(&cap, black, loc);
             say(events, &text);
             // C curse(uarmh): a helm is no coin, light, bag, figurine or book
             if let Some(item) = self.arena.items.get_mut(uarmh) {

@@ -3,11 +3,10 @@
 
 use nethacked_types::Locale;
 
-use super::mhitu::his_en;
 use super::SwingVerb;
 use crate::grammar::s_suffix;
-use crate::monnam::{monnam_cap, MonsterView};
-use crate::{Messages, MonGender};
+use crate::monnam::{monnam_cap, MonsterView, Sex};
+use crate::Messages;
 
 /// C `hitmm`'s verb of a blow seen between two monsters (mhitm.c:676-703).
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -138,13 +137,12 @@ impl Messages {
     /// defender's `mcansee`, `engagingly` C's `compat == 2`, `whom` its
     /// `mon_nam`.
     pub fn seducer_hits_mon(
-        magr: &MonsterView,
+        who: &str,
         sees: bool,
         whom: &str,
         engagingly: bool,
         locale: Locale,
     ) -> String {
-        let who = monnam_cap(magr, locale);
         match locale {
             Locale::En => {
                 let verb = if sees { "smiles at" } else { "talks to" };
@@ -173,11 +171,10 @@ impl Messages {
 
     /// C `hitmm` (mhitm.c:704): "The jackal bites the newt."; `whom` is
     /// C's `mon_nam_too`.
-    pub fn mon_blow_at_mon(magr: &MonsterView, verb: MmVerb, whom: &str, locale: Locale) -> String {
-        let who = monnam_cap(magr, locale);
+    pub fn mon_blow_at_mon(who: &str, verb: MmVerb, whom: &str, locale: Locale) -> String {
         match locale {
             Locale::En if verb == MmVerb::Tentacles => {
-                format!("{} {} {whom}.", s_suffix(&who), verb.en())
+                format!("{} {} {whom}.", s_suffix(who), verb.en())
             }
             Locale::En => format!("{who} {} {whom}.", verb.en()),
             Locale::Uk => format!("{who} {}: {whom}.", verb.uk()),
@@ -189,13 +186,12 @@ impl Messages {
     /// `mon_nam_too`; `flesh` unless the defender is noncorporeal or
     /// amorphous, `itself` when it struck itself.
     pub fn silver_sears_mon(
-        magr: &MonsterView,
+        who: &str,
         weapon: &str,
         whom: &str,
         (flesh, itself): (bool, bool),
         locale: Locale,
     ) -> String {
-        let who = monnam_cap(magr, locale);
         match locale {
             Locale::En => {
                 let whose = match (flesh, itself) {
@@ -209,7 +205,7 @@ impl Messages {
                         format!("{own} flesh")
                     }
                 };
-                format!("{} {weapon} sears {whose}!", s_suffix(&who))
+                format!("{} {weapon} sears {whose}!", s_suffix(who))
             }
             Locale::Uk if flesh => format!("{weapon} ({who}) пече плоть: {whom}!"),
             Locale::Uk => format!("{weapon} ({who}) пече: {whom}!"),
@@ -222,7 +218,7 @@ impl Messages {
         magr: &MonsterView,
         verb: SwingVerb,
         one_of: bool,
-        his: MonGender,
+        his: Sex,
         obj: &str,
         whom: &str,
         locale: Locale,
@@ -232,7 +228,10 @@ impl Messages {
         match locale {
             Locale::En => {
                 let one_of = if one_of { "one of " } else { "" };
-                format!("{who} {verb} {one_of}{} {obj} at {whom}.", his_en(his))
+                format!(
+                    "{who} {verb} {one_of}{} {obj} at {whom}.",
+                    his.his(Locale::En)
+                )
             }
             Locale::Uk => {
                 let one_of = if one_of { "одним із: " } else { "" };

@@ -2,7 +2,7 @@
 
 use nethacked_types::Alignment;
 
-use crate::monnam::{a_monnam, unseen_monster, MonsterView};
+use crate::monnam::unseen_monster;
 use crate::{Locale, Messages};
 
 /// A line of a sacrifice that takes no words from the world.
@@ -253,8 +253,7 @@ impl Messages {
     }
 
     /// C `sacrifice_your_race`: the demon it brings, a nameless dread when she cannot tell it.
-    pub fn have_summoned(demon: &MonsterView, locale: Locale) -> String {
-        let name = a_monnam(demon, locale);
+    pub fn have_summoned(name: &str, locale: Locale) -> String {
         let unseen = name == unseen_monster(locale);
         match (locale, unseen) {
             (Locale::En, true) => "You have summoned something dreadful!".into(),

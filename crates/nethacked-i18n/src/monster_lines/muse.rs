@@ -67,9 +67,8 @@ impl Messages {
 
     /// C `precheck` (muse.c:85): a ghost from a milky potion; `halluc` is
     /// the random name a hallucinating hero sees instead.
-    pub fn bottle_ghost_emerges(mon: &MonsterView, halluc: Option<&str>, locale: Locale) -> String {
-        let who = mon_nam(mon, locale);
-        let ghost = halluc.unwrap_or(pick(locale, "ghost", "привид"));
+    pub fn bottle_ghost_emerges(who: &str, halluc: Option<&str>, locale: Locale) -> String {
+        let ghost = crate::t_monster(halluc.unwrap_or("ghost"), locale);
         match locale {
             Locale::En => format!("As {who} opens the bottle, an enormous {ghost} emerges!"),
             Locale::Uk => {

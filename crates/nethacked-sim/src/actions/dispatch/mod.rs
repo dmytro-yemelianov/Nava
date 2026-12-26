@@ -49,7 +49,7 @@ impl SimulationWorld {
             | A::BreakWand(_) => self.dispatch_magic(action, u.menu_requested, events),
             A::Attributes | A::Conduct | A::Vanquished
             | A::Chronicle => self.dispatch_pages(action, u.menu_requested, events),
-            A::Invoke(_) | A::EatHere | A::TinHere | A::Terrain
+            A::Invoke(_) | A::EatHere | A::TinHere | A::Terrain | A::ShowTrap(_)
             | A::ListGenocided => self.dispatch_items(action, u.menu_requested, events),
         }
     }

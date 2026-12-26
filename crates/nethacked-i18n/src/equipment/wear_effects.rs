@@ -4,7 +4,7 @@
 use super::wear::wear_word_uk;
 use crate::commands::ring_prefix;
 use crate::monster_lines::parts_uk;
-use crate::{Locale, Messages};
+use crate::{Imagined, Locale, Messages};
 
 impl Messages {
     /// C `Boots_on` (speed boots) and `dragon_armor_handling` (blue):
@@ -99,13 +99,13 @@ impl Messages {
     /// C `Helmet_on` (dunce cap): "%s for a moment." (blind, `Tobjnam(uarmh,
     /// "vibrate")`) or "%s %s for a moment." (`Tobjnam(uarmh, "glow")`,
     /// `hcolor(NH_BLACK)`).
-    pub fn dunce_cap_curses(the_cap: &str, blind: bool, locale: Locale) -> String {
+    pub fn dunce_cap_curses(the_cap: &str, black: Option<Imagined>, locale: Locale) -> String {
         let cap = crate::capitalize_first(the_cap);
-        match (locale, blind) {
-            (Locale::En, true) => format!("{cap} vibrates for a moment."),
-            (Locale::En, false) => format!("{cap} glows black for a moment."),
-            (Locale::Uk, true) => format!("{cap} на мить вібрує."),
-            (Locale::Uk, false) => format!("{cap} на мить світиться чорним."),
+        match (locale, black) {
+            (Locale::En, None) => format!("{cap} vibrates for a moment."),
+            (Locale::En, Some(black)) => format!("{cap} glows {} for a moment.", black.en()),
+            (Locale::Uk, None) => format!("{cap} на мить вібрує."),
+            (Locale::Uk, Some(black)) => format!("{cap} на мить світиться {}.", black.glow_uk()),
         }
     }
 

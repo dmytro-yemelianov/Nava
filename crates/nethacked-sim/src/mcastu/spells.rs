@@ -4,8 +4,7 @@
 use nethacked_arena::ActorId;
 use nethacked_data::attack_tables::*;
 use nethacked_data::mondata::{is_demon, nonliving};
-use nethacked_i18n::monnam::Sex;
-use nethacked_i18n::{CastLine, Messages, MonGender, SpellAim};
+use nethacked_i18n::{CastLine, Messages, SpellAim};
 use nethacked_types::DamageType;
 
 use super::is_undirected_spell;
@@ -93,14 +92,7 @@ impl SimulationWorld {
     /// C `mcast_death_touch(mtmp)` (mcastu.c:387).
     // C: mcastu.c mcast_death_touch
     fn mcast_death_touch(&mut self, mtmp: ActorId, events: &mut Vec<GameEvent>) -> i32 {
-        // mhe(): pronoun_gender(mtmp, PRONOUN_HALLU), rn2(4) when hallucinating
-        let he = match self.mon_gender(mtmp) {
-            MonGender::Male => Sex::Male,
-            MonGender::Female => Sex::Female,
-            MonGender::Neuter => Sex::Neuter,
-            MonGender::Group => Sex::Group,
-        }
-        .he(self.locale);
+        let he = self.mhe(mtmp);
         say(events, &Messages::touch_of_death_used(he, self.locale));
         let locale = self.locale;
         let line = |l| Messages::cast_line(l, locale);

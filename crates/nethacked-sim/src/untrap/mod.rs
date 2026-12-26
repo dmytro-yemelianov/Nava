@@ -114,6 +114,7 @@ impl SimulationWorld {
             return 1;
         }
         let trap = self.seen_trap(at);
+        let trapdescr = trap.map(|t| self.trapname(t)).unwrap_or_default();
         let first = self.box_under_her(at, None);
         let second = first.and_then(|b| self.box_under_her(at, Some(b)));
         let boxcnt = [first, second].iter().flatten().count();
@@ -121,24 +122,26 @@ impl SimulationWorld {
         if !self.can_reach_floor(false) {
             if trap.is_some() || boxcnt > 0 {
                 let place = (at == self.hero_coord(), self.usteed().is_some());
-                let name = trap.map(|t| self.trapname(t));
-                let line = Messages::there_but_out_of_reach(name.as_deref(), boxcnt, place, loc);
+                let name = trap.map(|_| trapdescr.as_str());
+                let line = Messages::there_but_out_of_reach(name, boxcnt, place, loc);
                 say(events, &line);
             }
             return self.untrap_door(at, force, events);
         }
         match trap {
             None => {}
-            Some(ttyp) if boxcnt == 0 => return self.untrap_floor(at, ttyp, force, events),
+            Some(ttyp) if boxcnt == 0 => {
+                return self.untrap_floor(at, (ttyp, &trapdescr), force, events)
+            }
             Some(ttyp) if is_pit(ttyp) => {
                 let stuck = self.plight.utrap != 0;
-                let line = Messages::cant_do_much_about(&self.trapname(ttyp), stuck, loc);
+                let line = Messages::cant_do_much_about(&trapdescr, stuck, loc);
                 say(events, &line);
             }
             Some(ttyp) => {
                 let web = ttyp == TrapType::Web;
-                let (many, name) = (boxcnt > 1, self.trapname(ttyp));
-                let prompt = Messages::trap_and_boxes_question(many, &name, web, loc);
+                let many = boxcnt > 1;
+                let prompt = Messages::trap_and_boxes_question(many, &trapdescr, web, loc);
                 self.ask_untrap(prompt, UntrapStage::Floor { at }, force);
                 return 1;
             }
@@ -159,18 +162,18 @@ impl SimulationWorld {
         Some(b)
     }
 
-    /// `untrap`'s floor trap at `at`, of the type `ttyp`.
+    /// `untrap`'s floor trap at `at`, of the type `ttyp`, called `trapdescr`.
     // C: trap.c untrap
     pub(crate) fn untrap_floor(
         &mut self,
         at: Coord,
-        ttyp: TrapType,
+        (ttyp, trapdescr): (TrapType, &str),
         force: bool,
         events: &mut Vec<GameEvent>,
     ) -> i32 {
         let (loc, here) = (self.locale, at == self.hero_coord());
         if self.plight.utrap != 0 {
-            let line = Messages::cannot_deal_while_trapped(&self.trapname(ttyp), here, loc);
+            let line = Messages::cannot_deal_while_trapped(trapdescr, here, loc);
             say(events, &line);
             return 1;
         }

@@ -8,7 +8,7 @@ use nethacked_types::generated::grammar::CAPITAL_MONS;
 
 use super::{is_vowel, makesingular, starts_ci};
 use crate::capitalize_first;
-use crate::monnam::display::{is_personal_code, Word};
+use crate::monnam::display::{bogon_is_pname, Word};
 
 /// C: objnam.c just_an: the article of `s`, "", "a " or "an ".
 pub fn just_an(s: &str) -> &'static str {
@@ -162,7 +162,7 @@ fn capital_bogons() -> &'static [&'static str] {
     NAMES.get_or_init(|| {
         let named = BOGUSMONS.iter().map(|line| Word::of_bogon(line));
         let kinds = named.filter(|(name, code)| {
-            name.starts_with(|c: char| c.is_ascii_uppercase()) && !is_personal_code(*code)
+            name.starts_with(|c: char| c.is_ascii_uppercase()) && !bogon_is_pname(*code)
         });
         kinds.map(|(name, _)| name).collect()
     })

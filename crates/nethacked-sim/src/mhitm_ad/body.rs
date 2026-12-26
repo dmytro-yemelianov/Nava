@@ -8,7 +8,7 @@ use nethacked_data::mondata::{is_undead, touch_petrifies};
 use nethacked_data::Prop;
 use nethacked_i18n::grammar::s_suffix;
 use nethacked_i18n::monnam::monnam_cap;
-use nethacked_i18n::{Locale, Messages};
+use nethacked_i18n::Messages;
 use nethacked_types::{Attack, DamageType as D};
 
 use crate::attributes::Attr;
@@ -60,11 +60,11 @@ impl SimulationWorld {
             self.hitmsg(magr, mattk, None, events);
             if !negated && self.rn2(8) == 0 {
                 let view = self.monster_view(magr);
-                let monnam = monnam_cap(&view, Locale::En);
+                let monnam = monnam_cap(&view, self.locale);
                 let subj = self.mon_poisons_subj(magr, mattk);
                 let buf = format!("{} {subj}", s_suffix(&monnam));
                 // attrib.c:334's line of `buf`, in the hero's language
-                let told = Messages::mon_attack_poisoned(&view, subj, self.locale);
+                let told = Messages::mon_attack_poisoned(&monnam, subj, self.locale);
                 let why = (buf.as_str(), told.as_str());
                 self.poisoned(why, (ptmp, &view.name), (30, false), events); // uhitm.c:3157
             }
@@ -221,7 +221,8 @@ impl SimulationWorld {
         {
             if self.attack.vis && self.canspotmon(&self.arena.actors[mdef]) {
                 let (d, a) = (self.monster_view(mdef), self.monster_view(magr));
-                say(events, &Messages::mon_frozen_by(&d, &a, self.locale));
+                let who = nethacked_i18n::monnam::monnam_cap(&d, self.locale);
+                say(events, &Messages::mon_frozen_by(&who, &a, self.locale));
             }
             let amt = self.rnd(10) as i32;
             self.paralyze_monst(mdef, amt);
