@@ -3,7 +3,8 @@
 //! table, and what agrees with it.
 
 use super::{adjective, Case, UkGender};
-use crate::body_parts::{body_part_uk, BodyPart};
+use crate::body_parts::{body_part_names, body_part_uk, BodyPart};
+use crate::grammar::makeplural;
 use crate::Locale;
 
 const CASES: [Case; 6] = [
@@ -31,12 +32,9 @@ fn named(en: &str) -> Option<(BodyPart, bool)> {
     if let Some(part) = body_part_uk(en) {
         return Some((part, false));
     }
-    let one = match en {
-        "feet" => "foot",
-        _ => en.strip_suffix('s')?,
-    };
-    let part = body_part_uk(one).or_else(|| body_part_uk(one.strip_suffix('e')?))?;
-    Some((part, true))
+    // the callers pluralize as C does: "rear hooves", "setae", "hyphae"
+    let one = body_part_names().find(|one| makeplural(one) == en)?;
+    Some((body_part_uk(one)?, true))
 }
 
 /// The word for `en` in `case`, several of them when `en` is plural.

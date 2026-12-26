@@ -46,3 +46,21 @@ fn a_line_of_both_takes_the_plural() {
     let strain = Messages::strain_legs("rear leg", false, UK);
     assert_eq!(strain, "Ви напружуєте задні ноги, та підлога не пускає.");
 }
+
+/// C's `makeplural` of the part's name, as the callers give it.
+#[test]
+fn an_irregular_plural_is_known() {
+    use nethacked_i18n::grammar::makeplural;
+    for part in [
+        "rear hoof",
+        "forehoof",
+        "claw",
+        "rear paw",
+        "tarsus",
+        "hypha",
+    ] {
+        let many = makeplural(part);
+        let line = Messages::hands_are_occupied(&many, UK);
+        assert_ne!(line, "Ваші руки зайняті!", "{many}");
+    }
+}
