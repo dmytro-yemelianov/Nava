@@ -11,7 +11,7 @@ The board of M7c is in the git history (`897b6836`); its reports are in `~/.cach
 | X1 | sim | Sonnet | running | | |
 | X2 | sim | Sonnet | waits | | |
 | X3 | sim | Sonnet | waits | | |
-| O1 | oracle | Sonnet | running | | |
+| O1 | oracle | Sonnet | done | 635 scenes, `ddb786079` | F226 |
 | O2 | oracle | Sonnet | waits | | |
 | V1 | vision | Opus | waits | | |
 | V2 | vision | Opus | waits | | |
