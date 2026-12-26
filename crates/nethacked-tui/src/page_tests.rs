@@ -67,3 +67,19 @@ fn a_novel_opens_its_passage_in_a_window() {
         assert!(window(&played).contains("Terry Pratchett"), "{played:#?}");
     }
 }
+
+/// C `questpgr.c com_pager`: a quest text of several lines is a window with no
+/// title; the leader's first one, on `#chat`.
+#[test]
+fn a_quest_leaders_first_words_open_a_window() {
+    for loc in LOCALES {
+        let mut s = session(
+            loc,
+            r#"{"monsters":[{"name":"Norn","dx":1,"peaceful":true}]}"#,
+        );
+        let played = play(&mut s, "#", &["chat", "l"]);
+        let text = window(&played);
+        assert!(text.contains("Shrine of Destiny\nat last."), "{text}");
+        assert!(text.contains("\"Let me read your fate..."), "{text}");
+    }
+}

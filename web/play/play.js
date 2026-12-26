@@ -5,7 +5,7 @@
 import { wasm, term, pixel, params, LANG } from './env.js';
 import { state } from './state.js';
 import { COLS, STR, ROLES, PETS } from './strings.js';
-import { beginEnd, commandOf, itemList, showPages, openPages, nextPage, arrowKey, keyLabel, runCommand, askPending, promptKey, runNamed, extKey, startExt, prevMessage, helpPages } from './prompt.js';
+import { moreKey, overKey, commandOf, itemList, showPages, openPages, nextPage, arrowKey, keyLabel, runCommand, askPending, promptKey, runNamed, extKey, startExt, prevMessage, helpPages } from './prompt.js';
 import { draw } from './draw.js';
 import { saves, readSave, forgetSave } from './saves.js';
 import { setEndContext, downloadDumplog } from './records.js';
@@ -160,12 +160,11 @@ function playKey(key) {
 function modalKey(key) {
   if (state.messages.length) {
     // --More--: any key advances.
-    state.messages.shift();
-    if (!state.messages.length && state.mode === 'over') beginEnd();
+    moreKey();
   } else if (state.mode === 'saved') {
     endGame();
     state.pickMessage = state.bye;
-  } else if (state.mode === 'over') beginEnd();
+  } else if (state.mode === 'over') overKey(key);
   else if (state.mode === 'ended') {
     if (key === 'd') downloadDumplog(state.over.dumplog, state.over.name);
     else endGame();

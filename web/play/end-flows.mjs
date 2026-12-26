@@ -98,8 +98,6 @@ export function runEndFlows(t, lang) {
       for (let i = 0; i < 100 && state.mode !== 'ended'; i++) {
         if (state.messages.length) {
           keys(' ');
-          // play.js: the key after the last line starts the end
-          if (!state.messages.length && state.mode === 'over') t.beginEnd();
         }
         else if (state.mode === 'prompt' && state.pending.kind === 'YesNo') keys('n');
         else keys('<Escape>');

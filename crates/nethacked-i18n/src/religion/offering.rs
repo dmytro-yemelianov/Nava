@@ -1,5 +1,6 @@
 //! What an offering brings (pray.c `offer_corpse` and its helpers, attrib.c `uchangealign`).
 
+use crate::imagined::{god_in, Case};
 use nethacked_types::Alignment;
 
 use crate::monnam::unseen_monster;
@@ -192,6 +193,11 @@ impl Messages {
 
     /// C `offer_different_alignment_altar`'s lines of one god.
     pub fn rite(god: &str, what: Rite, locale: Locale) -> String {
+        let case = match what {
+            Rite::Accepts | Rite::Rejects => Case::Nominative,
+            _ => Case::Genitive,
+        };
+        let god = &god_in(god, case, locale);
         match (locale, what) {
             (Locale::En, Rite::Angry) => {
                 format!("You have a strong feeling that {god} is angry...")
@@ -216,6 +222,7 @@ impl Messages {
 
     /// C `offer_different_alignment_altar`: the hero's god and the altar's.
     pub fn sense_a_conflict(ours: &str, theirs: &str, locale: Locale) -> String {
+        let [ours, theirs] = &[ours, theirs].map(|god| god_in(god, Case::Nominative, locale));
         match locale {
             Locale::En => format!("You sense a conflict between {ours} and {theirs}."),
             Locale::Uk => format!("Ви відчуваєте суперечку між божествами {ours} та {theirs}."),
@@ -291,6 +298,7 @@ impl Messages {
 
     /// C `offer_corpse`: an angry god is appeased, `wholly` or a little.
     pub fn god_is_mollified(god: &str, wholly: bool, hallu: bool, locale: Locale) -> String {
+        let god = &god_in(god, Case::Nominative, locale);
         match (locale, wholly, hallu) {
             (Locale::En, true, true) => format!("{god} seems cosmic (not a new fact)."),
             (Locale::En, true, false) => format!("{god} seems mollified."),
@@ -397,10 +405,7 @@ impl Messages {
 
     /// C `doturn`: calling upon `god`.
     pub fn turning(god: &str, how: Turning, locale: Locale) -> String {
-        let god = &match locale {
-            Locale::Uk => crate::imagined::drawn_god_uk(god, crate::imagined::Case::Nominative),
-            Locale::En => god.to_string(),
-        };
+        let god = &god_in(god, Case::Nominative, locale);
         match (locale, how) {
             (Locale::En, Turning::Speechless { strangled }) => {
                 let able = match strangled {

@@ -1,6 +1,7 @@
 //! What an angry god says and sends (pray.c `god_zaps_you`, `angrygods`, `desecrate_altar`,
 //! `altar_wrath`).
 
+use crate::imagined::{god_in, Case};
 use crate::monnam::{mon_nam, monnam_cap, MonsterView};
 use crate::{Locale, Messages};
 
@@ -146,6 +147,7 @@ impl Messages {
 
     /// C `god_zaps_you`, after the lightning.
     pub fn god_is_not_deterred(god: &str, locale: Locale) -> String {
+        let god = &god_in(god, Case::Nominative, locale);
         match locale {
             Locale::En => format!("{god} is not deterred..."),
             Locale::Uk => format!("{god} на цьому не спиняється..."),
@@ -164,6 +166,7 @@ impl Messages {
 
     /// C `angrygods` cases 0 and 1.
     pub fn god_is_displeased(god: &str, hallucinating: bool, locale: Locale) -> String {
+        let god = &god_in(god, Case::Nominative, locale);
         match (locale, hallucinating) {
             (Locale::En, false) => format!("You feel that {god} is displeased."),
             (Locale::En, true) => format!("You feel that {god} is bummed."),
@@ -204,6 +207,7 @@ impl Messages {
 
     /// C `desecrate_altar`.
     pub fn god_has_noticed_you(god: &str, locale: Locale) -> String {
+        let god = &god_in(god, Case::Nominative, locale);
         match locale {
             Locale::En => format!("Suddenly, you realize that {god} has noticed you..."),
             Locale::Uk => format!("Раптом ви усвідомлюєте, що {god} вас помічає..."),
@@ -222,6 +226,7 @@ impl Messages {
 
     /// C `altar_wrath` of another god than hers: who speaks before the threat.
     pub fn altar_voice(god: &str, deaf: bool, locale: Locale) -> String {
+        let god = &god_in(god, Case::Nominative, locale);
         match (locale, deaf) {
             (Locale::En, false) => format!("A voice (could it be {god}?) whispers:"),
             (Locale::En, true) => {

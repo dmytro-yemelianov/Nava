@@ -69,8 +69,9 @@ export function run(command, answers = []) {
     // an answer the engine refuses is not asked again at once
     if (command === 'answer') return;
   } else {
-    showPages(pages, reply.Done.observation.is_game_over);
-    openWindows(reply.Done.observation.pages ?? []);
+    const { is_game_over: over, pages: windows = [] } = reply.Done.observation;
+    showPages(pages, over, windows);
+    if (!over) openWindows(windows);
   }
   askPending();
 }
@@ -90,17 +91,32 @@ export function askPending() {
   run('answer');
 }
 
-export function showPages(pages, over) {
+// The windows of the turn that ends the game are read before its questions, as
+// the terminal shows them; `play.js` turns them after the lines.
+export function showPages(pages, over, windows = []) {
   if (over) {
     state.messages = [...pages];
     if (state.messages.length) state.messages[state.messages.length - 1] += ` ${state.session.moreLabel()}`;
     state.mode = 'over';
-    if (!state.messages.length) beginEnd();
+    if (windows.length) openPages(windows.flatMap((lines) => pagesOf(lines)));
+    else if (!state.messages.length) beginEnd();
   } else {
     // C: the last page stays on the top line and the next key is a command.
     state.messages = pages.slice(0, -1);
     state.message = pages.at(-1) ?? '';
   }
+}
+
+// Any key passes a --More--; after the last line of a finished game, and after
+// its windows, the questions begin.
+export function moreKey() {
+  state.messages.shift();
+  if (!state.messages.length && state.mode === 'over' && !state.overlay) beginEnd();
+}
+
+// A key when the lines of a finished game are read: the next window, or the end.
+export function overKey(key) {
+  if (!state.overlay || !nextPage(key)) beginEnd();
 }
 
 const heroName = () => JSON.parse(state.session.statusJson(true, false)).name;

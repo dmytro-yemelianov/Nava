@@ -86,7 +86,7 @@ fn the_leader_keeps_what_the_invocation_used_up_and_all_when_angry() {
     let (bell, said) = throws(&mut w, K::BELL_OF_OPENING);
     assert!(carried(&w, norn, bell));
     assert_eq!(said.len(), 3, "{said:?}");
-    assert!(said[2].contains("Odin"), "{said:?}");
+    assert!(said[2].contains("Одін"), "{said:?}");
     let (mut w, norn) = leader(1);
     w.arena.actors[norn].is_peaceful = false;
     let (bell, said) = throws(&mut w, K::BELL_OF_OPENING);

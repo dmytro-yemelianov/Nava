@@ -105,18 +105,6 @@ impl SimulationWorld {
         Some(ObjGlyph::Type(otyp, body))
     }
 
-    /// The symbol the map has for the object it shows at `at`. A hero who
-    /// hallucinates sees that of the type she imagines.
-    // C: part of `do_screen_description` (pager.c)
-    pub fn object_symbol_at(&self, at: Coord) -> Option<char> {
-        let class = match self.object_glyph_at(at)? {
-            ObjGlyph::Of(id) => self.arena.items[id].class,
-            ObjGlyph::Generic(class) => class,
-            ObjGlyph::Type(otyp, _) => self.objects.row(otyp).class,
-        };
-        Some(self.class_symbol(class))
-    }
-
     /// The type a hallucinating hero imagines at `at`; `None` where the map
     /// keeps the truth, as out of sight.
     // C: display.h random_obj_to_glyph, as glyph_at has it

@@ -3,6 +3,7 @@
 use nethacked_data::mflags::{M2_DEMON, M2_ELF, M2_ORC};
 use nethacked_data::props::intrinsic::{FROMOUTSIDE, TIMEOUT};
 use nethacked_data::{ItemKindId as K, Prop};
+use nethacked_i18n::imagined::Case;
 use nethacked_i18n::{ordin, phrase};
 use nethacked_types::DamageType;
 
@@ -388,7 +389,7 @@ impl SimulationWorld {
                 4.. => " very angry with you%s",
                 _ => " angry with you%s",
             };
-            let god = self.align_gname(Some(self.hero_alignment()));
+            let god = self.enl_god(self.hero_alignment(), Case::Nominative);
             let text = phrase!(text, paren(self.wizard(), ugangr));
             en.msg(phrase!("%s", god), " is", " was", text, "");
         } else if !mode.fin.over() {

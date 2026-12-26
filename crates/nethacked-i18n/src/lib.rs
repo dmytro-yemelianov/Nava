@@ -932,17 +932,6 @@ impl Messages {
         }
     }
 
-    /// C `dfeature_at` of an altar: "%saltar to %s (%s)" with `align_str`.
-    pub fn altar_to(god: &str, align: Alignment, high: bool, locale: Locale) -> String {
-        let align = t_align(align, locale).to_lowercase();
-        match (locale, high) {
-            (Locale::En, false) => format!("altar to {god} ({align})"),
-            (Locale::En, true) => format!("high altar to {god} ({align})"),
-            (Locale::Uk, false) => format!("вівтар {god} ({align})"),
-            (Locale::Uk, true) => format!("високий вівтар {god} ({align})"),
-        }
-    }
-
     /// C `read_engr_at`: how an engraving of C type `kind` ("dust",
     /// "engrave", "burn", "mark" or "blood") shows on `surface` (C `surface`); `ice`
     /// is C `is_ice`.

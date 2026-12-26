@@ -2,6 +2,7 @@
 
 use nethacked_data::role_tables::{role_stats, RoleStats};
 use nethacked_i18n::grammar::{an, makeplural};
+use nethacked_i18n::imagined::{drawn_god_uk, Case};
 use nethacked_i18n::{
     capitalize_first, counted, elapsed_time, enlightenment_word, phrase, role_choice::role_title,
 };
@@ -164,6 +165,16 @@ impl SimulationWorld {
     /// A word of the page in her language.
     pub(crate) fn enl_word<'a>(&self, en: &'a str) -> &'a str {
         enlightenment_word(en, self.locale)
+    }
+
+    /// C `align_gname` in a line of this page: Ukrainian has its own name,
+    /// in the case of the line.
+    pub(super) fn enl_god(&self, align: Alignment, case: Case) -> String {
+        let god = self.align_gname(Some(align));
+        match self.locale {
+            Locale::En => god,
+            Locale::Uk => drawn_god_uk(&god, case),
+        }
     }
 
     /// C `an(name)`; Ukrainian has no article.

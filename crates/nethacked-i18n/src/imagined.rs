@@ -13,6 +13,7 @@ mod word;
 
 pub(crate) use body::{body_line, body_word, refusal_uk, ring_question_uk};
 pub use gods::drawn_god_uk;
+pub(crate) use gods::god_in;
 pub use word::Imagined;
 
 /// The case of a Ukrainian noun or adjective.

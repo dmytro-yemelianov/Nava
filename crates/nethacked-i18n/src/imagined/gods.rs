@@ -2,6 +2,7 @@
 //! beside `hallu_gods[]`: the nominative and the genitive.
 
 use super::{hallu_god_uk, Case};
+use nethacked_types::Locale;
 
 /// (C's name, nominative, genitive).
 #[rustfmt::skip]
@@ -62,6 +63,15 @@ pub fn drawn_god_uk(en: &str, case: Case) -> String {
             None => genitive.to_string(),
         },
         _ => nominative.to_string(),
+    }
+}
+
+/// The god a line of either language names: C's name in English, the
+/// Ukrainian noun in `case` in Ukrainian.
+pub(crate) fn god_in(god: &str, case: Case, locale: Locale) -> String {
+    match locale {
+        Locale::En => god.to_string(),
+        Locale::Uk => drawn_god_uk(god, case),
     }
 }
 

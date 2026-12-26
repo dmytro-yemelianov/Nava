@@ -79,7 +79,7 @@ fn a_priest_is_named_with_his_god() {
     assert_eq!(mon_nam(&view, En), "the priest of Tyr");
     view.sex = Sex::Female;
     assert_eq!(mon_nam(&view, En), "the priestess of Tyr");
-    assert_eq!(monnam::l_monnam(&view, Uk), "жриця Tyr");
+    assert_eq!(monnam::l_monnam(&view, Uk), "жриця Тюра");
     view.invisible = true;
     assert_eq!(monnam::l_monnam(&view, En), "invisible priestess of Tyr");
 }
@@ -240,5 +240,40 @@ fn the_killed_and_the_swapped() {
             let text = text.replace("Tom", "");
             assert!(!text.contains(|c: char| c.is_ascii_alphabetic()), "{text}");
         }
+    }
+}
+
+/// The lines of prayer, sacrifice and the temple name a god as the line of
+/// his priest does; the English lines keep C's name.
+#[test]
+fn a_god_has_one_ukrainian_name_in_every_line() {
+    use nethacked_i18n::{Contentment, Messages, Rite};
+    let lines = |locale| {
+        [
+            Messages::godvoice("Tyr", 0, None, locale),
+            Messages::god_over_weapon(true, "Tyr", "x", locale),
+            Messages::feel_the_power_of("Tyr", locale),
+            Messages::rite("Tyr", Rite::Accepts, locale),
+            Messages::god_is_mollified("Tyr", true, false, locale),
+            Messages::sense_a_conflict("Tyr", "Loki", locale),
+            Messages::begin_praying("Tyr", locale),
+            Messages::no_help_in_gehennom("Tyr", locale),
+            Messages::god_is_pleased("Tyr", Contentment::Pleased, false, locale),
+            Messages::god_is_not_deterred("Tyr", locale),
+            Messages::god_is_displeased("Tyr", false, locale),
+            Messages::god_has_noticed_you("Tyr", locale),
+            Messages::altar_voice("Tyr", false, locale),
+            Messages::voice_booms("Tyr", false, locale),
+            Messages::offer_amulet_to("Tyr", locale),
+            Messages::moloch_shrugs("Tyr", locale)[0].clone(),
+            Messages::altar_to("Tyr", nethacked_types::Alignment::Lawful, false, locale),
+            Messages::killer_name("priest of Tyr", locale),
+        ]
+    };
+    for line in lines(Uk) {
+        assert!(line.contains("Тюр") && !line.contains("Tyr"), "{line}");
+    }
+    for line in lines(En).iter().filter(|l| !l.starts_with("priest")) {
+        assert!(line.contains("Tyr"), "{line}");
     }
 }

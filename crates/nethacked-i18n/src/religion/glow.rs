@@ -2,6 +2,7 @@
 //! `fix_worst_trouble`, `pleased`, `water_prayer`).
 
 use crate::grammar::{an, makeplural, otense, vtense};
+use crate::imagined::{god_in, Case};
 use crate::{Imagined, Locale, Messages};
 
 /// The ring a god frees, named by its hand.
@@ -89,6 +90,7 @@ impl Messages {
 
     /// C `pleased` case 1 of a blind hero: the god's power over a cursed weapon, or its blessing.
     pub fn god_over_weapon(power: bool, god: &str, weapon: &str, locale: Locale) -> String {
+        let god = &god_in(god, Case::Genitive, locale);
         match (locale, power) {
             (Locale::En, true) => format!("You feel the power of {god} over {weapon}."),
             (Locale::En, false) => format!("You feel the blessing of {god} over {weapon}."),
@@ -123,6 +125,7 @@ impl Messages {
 
     /// C `pleased` case 4 of a blind hero.
     pub fn feel_the_power_of(god: &str, locale: Locale) -> String {
+        let god = &god_in(god, Case::Genitive, locale);
         match locale {
             Locale::En => format!("You feel the power of {god}."),
             Locale::Uk => format!("Ви відчуваєте силу божества {god}."),

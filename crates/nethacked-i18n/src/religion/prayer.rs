@@ -1,5 +1,6 @@
 //! The lines of a prayer that take no words from the world (pray.c).
 
+use crate::imagined::{god_in, Case};
 use crate::{Locale, Messages};
 
 /// A line of `dopray`, `prayer_done`, `fix_worst_trouble`, `pleased` or `gcrownu`.
@@ -188,6 +189,7 @@ impl Messages {
 
     /// C `can_pray`: "You begin praying to Mitra."
     pub fn begin_praying(god: &str, locale: Locale) -> String {
+        let god = &god_in(god, Case::Nominative, locale);
         match locale {
             Locale::En => format!("You begin praying to {god}."),
             Locale::Uk => format!("Ви починаєте молитися: {god}."),
@@ -215,6 +217,7 @@ impl Messages {
 
     /// C `prayer_done` in Gehennom.
     pub fn no_help_in_gehennom(god: &str, locale: Locale) -> String {
+        let god = &god_in(god, Case::Nominative, locale);
         match locale {
             Locale::En => format!("Since you are in Gehennom, {god} can't help you."),
             Locale::Uk => format!("Ви в Геєні, тож {god} не може вам допомогти."),
@@ -223,6 +226,7 @@ impl Messages {
 
     /// C `pleased`'s first line.
     pub fn god_is_pleased(god: &str, how: Contentment, halluc: bool, locale: Locale) -> String {
+        let god = &god_in(god, Case::Nominative, locale);
         let (en, uk) = match (how, halluc) {
             (Contentment::WellPleased, true) => ("pleased as punch", "на сьомому небі"),
             (Contentment::WellPleased, false) => ("well-pleased", "дуже вдоволене"),

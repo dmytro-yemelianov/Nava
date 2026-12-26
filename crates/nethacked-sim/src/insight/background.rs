@@ -4,6 +4,7 @@ use nethacked_data::mondata::{is_female, is_male, is_neuter, is_vampire};
 use nethacked_data::role_tables::{race_stats, rank_of};
 use nethacked_data::MonsterDef;
 use nethacked_i18n::grammar::just_an;
+use nethacked_i18n::imagined::Case;
 use nethacked_i18n::{counted, phrase, t_monster, Messages};
 use nethacked_types::{Alignment, Locale};
 
@@ -138,7 +139,7 @@ impl SimulationWorld {
             true => "belatedly ",
         };
         let word = |a| self.enl_word(align_str(a));
-        let (adverb, god) = (self.enl_word(adverb), self.align_gname(Some(own)));
+        let (adverb, god) = (self.enl_word(adverb), self.enl_god(own, Case::Genitive));
         let mission = match en.past {
             false => " You are %s, %son a mission for %s",
             true => " You were %s, %son a mission for %s",
@@ -153,7 +154,7 @@ impl SimulationWorld {
             false => " who is opposed by %s (%s) and %s (%s).",
             true => " who was opposed by %s (%s) and %s (%s).",
         };
-        let (god_a, god_b) = (self.align_gname(Some(a)), self.align_gname(Some(b)));
+        let [god_a, god_b] = [a, b].map(|a| self.enl_god(a, Case::Nominative));
         en.plain(phrase!(opposed, god_a, word(a), god_b, word(b)));
     }
 
