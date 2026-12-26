@@ -1,0 +1,25 @@
+; v2-untrap-pit: trapname: #untrap on a pit
+@turns
+@want ^word trapname .* @ (try_disarm|untrap|openholdingtrap)\(
+@retry 40
+@nowizard
+yn-default n
+setup
+set hallu 100
+yn-default y
+probe
+log on
+key #
+ext untrap
+yn l
+key #
+ext untrap
+yn l
+key #
+ext untrap
+yn l
+key #
+ext untrap
+yn l
+log off
+probe

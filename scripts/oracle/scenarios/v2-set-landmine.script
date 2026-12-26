@@ -1,0 +1,26 @@
+; v2-set-landmine: trapname: setting a land mine
+@turns
+@want ^word trapname .* @ (use_trap|set_trap)\(
+@retry 40
+@nowizard
+yn-default n
+setup
+set hallu 100
+probe
+log on
+key a
+yn a
+key s
+key s
+key s
+key s
+key s
+key s
+key s
+key s
+key s
+key s
+key s
+key s
+log off
+probe

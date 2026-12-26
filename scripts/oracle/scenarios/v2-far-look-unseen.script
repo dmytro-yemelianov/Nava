@@ -1,0 +1,20 @@
+; v2-far-look-unseen: rndmonnam: far look at remembered monsters
+@turns
+@want ^word rndmonnam 
+@retry 5
+yn-default n
+setup
+set hallu 100
+probe
+log on
+key ;
+key l
+key l
+key l
+key .
+key ;
+key l
+key l
+key .
+log off
+probe

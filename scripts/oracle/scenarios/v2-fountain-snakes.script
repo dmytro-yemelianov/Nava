@@ -1,0 +1,18 @@
+; v2-fountain-snakes: rndmonnam: snakes from a fountain
+@lua ftn-snakes
+@want ^word rndmonnam .* @ dowatersnakes\(
+@seed 40
+@retry 80
+@turns
+@timeout 6
+@nowizard
+yn-default y
+setup
+set hallu 100
+probe
+log on
+key q
+yn y
+key s
+log off
+probe

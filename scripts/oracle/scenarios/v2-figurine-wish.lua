@@ -1,0 +1,2 @@
+-- v2-figurine-wish: a wished figurine, hallucinating
+--@include mgroom

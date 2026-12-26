@@ -1,0 +1,167 @@
+# scenario: v2-trap-statue
+# role: Valkyrie
+# race: human
+# gender: female
+# align: neutral
+# St: 18/02
+# Dx: 14
+# Co: 15
+# In: 9
+# Wi: 8
+# Ch: 9
+# hp: 900
+# hpmax: 900
+# pw: 500
+# pwmax: 500
+# xl: 1
+# exp: 0
+# dlvl: 1
+# nutrition: 900
+# moves: 1
+# luck: 0
+# encumbrance: Unencumbered
+# setup: v2-trap-statue.lua
+# debug_flags: mongen=on hunger=off
+# seed: 709111523
+# now: 1797163200
+# script-hash: ed4c19f5dbe440ee
+level begin dnum=0 dlevel=1 depth=1 ledger=1 cols=80 rows=21 nroom=0 flags={"noteleport":0,"hardfloor":0,"nommap":0,"shortsighted":0,"has_temple":0,"has_shop":0,"has_vault":0,"has_zoo":0,"has_court":0,"has_morgue":0,"has_beehive":0,"has_barracks":0,"has_swamp":0,"has_town":0,"sokoban_rules":0,"is_maze_lev":0,"is_cavernous_lev":0,"arboreal":0,"rndmongen":0,"deathdrops":1,"graveyard":0,"noautosearch":0,"fumaroles":0,"stormy":0,"temperature":0,"nfountains":0,"nsinks":0,"debug_mongen":0} special={"rogue":0,"water":0,"air":0,"fire":0,"earth":0,"astral":0,"stronghold":0,"knox":0,"medusa":0,"oracle":0,"valley":0,"sanctum":0,"wiz1":0,"bigroom":0,"juiblex":0,"mineend":0,"sokoban":0,"endgame":0,"hell":0,"quest":0,"mines":0,"wtower":0,"vtower":0,"invocation":0}
+level looks 98:99 99:98 147:148 148:147 166:169 167:170 168:171 169:172 170:166 171:168 172:167 173:180 174:183 175:190 176:197 177:174 178:173 179:178 180:185 181:182 182:181 183:176 184:200 185:192 186:187 187:198 188:175 189:179 190:196 191:186 192:177 193:184 194:195 195:194 196:199 197:188 198:193 199:191 200:189 201:209 202:205 203:210 204:208 205:203 207:204 208:211 209:201 210:207 211:202 297:305 298:312 299:313 300:308 302:311 303:304 304:297 305:307 306:318 307:299 308:309 309:302 310:300 311:306 312:320 313:316 314:317 315:310 316:321 317:314 318:298 319:303 320:319 321:315 323:362 324:363 325:353 326:358 327:345 328:360 329:328 330:323 331:359 332:324 333:348 334:336 335:332 336:330 337:354 338:335 339:327 340:349 341:342 342:339 344:361 345:326 346:333 347:329 348:338 349:357 350:351 351:331 352:355 353:325 354:341 355:346 356:334 357:352 358:356 359:337 360:350 361:340 362:344 363:347 366:379 367:385 368:371 369:394 370:386 371:398 373:395 374:376 375:391 376:397 377:382 378:390 379:374 380:393 381:387 382:383 383:401 384:369 385:392 386:380 387:373 388:370 389:367 390:406 391:400 392:375 393:399 394:404 395:384 396:377 397:403 398:366 399:388 400:378 401:402 402:368 403:405 404:389 405:396 406:381 410:411 411:431 413:426 414:415 415:430 416:435 417:419 418:437 419:416 420:418 421:428 422:421 423:414 424:433 425:436 426:420 427:423 428:413 429:424 430:425 431:410 432:427 433:434 434:429 435:422 436:417 437:432 446:443 448:443 479:480 480:479
+level row 0 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 1 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 2 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 3 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 4 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 5 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000008{8}3/20{68}00 roomno=00{80}
+level row 6 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 7 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 8 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 9 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 10 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 11 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 12 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 13 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 14 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 15 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 16 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 17 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 18 typ=20202P{77}20 flags=0O0800{68}0100{8}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 19 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 20 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level doors n=0
+level dest updest=[10,5,10,5,-1,-1,-1,-1] dndest=[10,5,10,5,-1,-1,-1,-1]
+level stair 70,18 up=1 ladder=0 to=7,5 traversed=0
+level floor 41
+level regions n=0 list=[]
+level timers n=0 list=[]
+sq 11 5 typ=25 flags=0 lit=1 trap={"ttyp":19,"seen":0,"once":0,"madeby_u":0,"dnum":-1,"dlevel":-1,"launch":[-1,-1]} pile=[{"o_id":41,"otyp":476,"quan":1,"spe":0,"corpsenm":9,"owt":100,"known":1,"dknown":1,"age":1}]
+mon 43 mnum=9 species=9 cham=-1 x=51 y=1 mux=0 muy=0 mhp=0 mhpmax=16 m_lev=3 movement=0 mtame=0 mpeaceful=0 malign=0 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] female=1 meverseen=1 mstate=2
+hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=20 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=45 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=0 ux0=61 uy0=5 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=500 uenmax=500 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 multi=0 mon_moving=0 int=9 wis=8 dex=14 con=15 cha=9 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[2,0,0,352321536],[23,0,0,100]] track={"cnt":0,"pnt":0,"sq":[]} pack=[]
+cmd key l
+msg You see here a statue of a chickatrice.
+rng rn2(8)=3 @collect_coords teleport.c:700
+rng rn2(7)=6 @collect_coords teleport.c:700
+rng rn2(6)=0 @collect_coords teleport.c:700
+rng rn2(5)=0 @collect_coords teleport.c:700
+rng rn2(4)=3 @collect_coords teleport.c:700
+rng rn2(3)=2 @collect_coords teleport.c:700
+rng rn2(2)=1 @collect_coords teleport.c:700
+rng rn2(16)=13 @collect_coords teleport.c:700
+rng rn2(15)=3 @collect_coords teleport.c:700
+rng rn2(14)=12 @collect_coords teleport.c:700
+rng rn2(13)=5 @collect_coords teleport.c:700
+rng rn2(12)=8 @collect_coords teleport.c:700
+rng rn2(11)=6 @collect_coords teleport.c:700
+rng rn2(10)=4 @collect_coords teleport.c:700
+rng rn2(9)=8 @collect_coords teleport.c:700
+rng rn2(8)=6 @collect_coords teleport.c:700
+rng rn2(7)=1 @collect_coords teleport.c:700
+rng rn2(6)=3 @collect_coords teleport.c:700
+rng rn2(5)=2 @collect_coords teleport.c:700
+rng rn2(4)=0 @collect_coords teleport.c:700
+rng rn2(3)=1 @collect_coords teleport.c:700
+rng rn2(2)=1 @collect_coords teleport.c:700
+rng rn2(24)=10 @collect_coords teleport.c:700
+rng rn2(23)=11 @collect_coords teleport.c:700
+rng rn2(22)=20 @collect_coords teleport.c:700
+rng rn2(21)=14 @collect_coords teleport.c:700
+rng rn2(20)=11 @collect_coords teleport.c:700
+rng rn2(19)=14 @collect_coords teleport.c:700
+rng rn2(18)=17 @collect_coords teleport.c:700
+rng rn2(17)=8 @collect_coords teleport.c:700
+rng rn2(16)=2 @collect_coords teleport.c:700
+rng rn2(15)=14 @collect_coords teleport.c:700
+rng rn2(14)=1 @collect_coords teleport.c:700
+rng rn2(13)=1 @collect_coords teleport.c:700
+rng rn2(12)=0 @collect_coords teleport.c:700
+rng rn2(11)=0 @collect_coords teleport.c:700
+rng rn2(10)=2 @collect_coords teleport.c:700
+rng rn2(9)=3 @collect_coords teleport.c:700
+rng rn2(8)=7 @collect_coords teleport.c:700
+rng rn2(7)=3 @collect_coords teleport.c:700
+rng rn2(6)=5 @collect_coords teleport.c:700
+rng rn2(5)=4 @collect_coords teleport.c:700
+rng rn2(4)=2 @collect_coords teleport.c:700
+rng rn2(3)=2 @collect_coords teleport.c:700
+rng rn2(2)=0 @collect_coords teleport.c:700
+rng rnd(2)=1 @next_ident mkobj.c:521
+rng d(3,8)=11 @newmonhp makemon.c:1042
+rng rn2(2)=0 @makemon makemon.c:1279
+msg The statue comes to life!
+rng rn2(100)=43 @obj_resists zap.c:1470
+rng rn2(12)=11 @mcalcmove mon.c:1164
+rng rn2(70)=28 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(82)=53 @moveloop_core allmain.c:360
+sq 11 5 trap={} pile=[]
+mon 45 mnum=9 species=9 cham=-1 x=10 y=5 mux=11 muy=5 mhp=11 mhpmax=11 m_lev=3 movement=0 mtame=0 mpeaceful=0 malign=0 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] meverseen=1
+mongone 43
+hero x=11 moves=2 ident=46 ux0=10 props=[[2,0,0,352321536],[23,0,0,99]] track={"cnt":1,"pnt":1,"sq":[[11,5]]}
+vitals 9 born=1 died=0 flags=0
+cmd key s
+msg You already found a monster.  Use 'm' prefix to force another search.
+cmd key h
+rng rn2(19)=18 @exercise attrib.c:509
+rng rnd(20)=10 @hitum uhitm.c:780
+rng rn2(19)=15 @exercise attrib.c:509
+rng rnd(2)=1 @hmon_hitmon_barehands uhitm.c:847
+rng rnd(100)=38 @hmon_hitmon_stagger uhitm.c:1576
+word rndmonnam "water nymph" code=- @ x_monnam(do_name.c:952)
+msg You hit the water nymph.
+rng rn2(25)=7 @known_hitum uhitm.c:625
+msg You turn to stone...
+rng rn2(1)=0 @can_make_bones bones.c:377
+ask Do you want to see your attributes?
+cmd yn n
+ask Do you want to see your conduct?
+cmd yn n
+ask Do you want to see the dungeon overview?
+cmd yn n
+win
+win                        ----------
+win                       /          \
+win                      /    REST    \
+win                     /      IN      \
+win                    /     PEACE      \
+win                   /                  \
+win                   |      wizard      |
+win                   |       0 Au       |
+win                   |  petrified by a  |
+win                   | hallucinogen-dis |
+win                   |      torted      |
+win                   |   chickatrice    |
+win                   |       2026       |
+win                  *|     *  *  *      | *
+win         _________)/\\_//(\/(/\)/\//\/|_)_______
+win
+win
+win Farvel wizard the Valkyrie...
+win
+win You turned to stone in The Dungeons of Doom on dungeon level 1 with 0 points,
+win and 0 pieces of gold, after 2 moves.
+win You were level 1 with a maximum of 900 hit points when you turned to stone.
+win
+win
+win  No  Points     Name                                                   Hp [max]
+win              0  wizard-Val-Hum-Fem-Neu turned to stone in The
+win                 Dungeons of Doom on level 1.  Petrified by a
+win                 hallucinogen-distorted chickatrice.                     - [900]

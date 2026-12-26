@@ -1,0 +1,17 @@
+; v2-name-artifact-slip: do_oname: naming a weapon Excalibur, the hand slips
+@turns
+@want ^word do_oname 
+@retry 5
+yn-default n
+setup
+set hallu 100
+probe
+log on
+key #
+ext name
+pick i
+yn a
+line Excalibur
+key s
+log off
+probe

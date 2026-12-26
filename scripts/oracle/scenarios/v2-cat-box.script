@@ -1,0 +1,14 @@
+; v2-cat-box: rndmonnam: Schroedinger's cat in the box
+@turns
+@want (box is dead|inside the box is dead|Something is wrong)
+@retry 60
+yn-default n
+setup
+set hallu 100
+probe
+log on
+key #
+ext loot
+key s
+log off
+probe

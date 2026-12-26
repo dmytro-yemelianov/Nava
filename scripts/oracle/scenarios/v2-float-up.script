@@ -1,0 +1,18 @@
+; v2-float-up: trapname: levitating out of a pit
+@turns
+@want ^word trapname .* @ float_up\(
+@retry 40
+@nowizard
+yn-default n
+setup
+set hallu 100
+probe
+log on
+key m
+key l
+key P
+yn a
+yn l
+key s
+log off
+probe

@@ -1,0 +1,31 @@
+; v2-kill: rndmonnam: she kills a seen monster
+@turns
+@want ^msg You (kill|destroy) the 
+@retry 30
+yn-default n
+setup
+set hallu 100
+probe
+log on
+key F
+key l
+key F
+key l
+key F
+key l
+key F
+key l
+key F
+key l
+key F
+key l
+key F
+key l
+key F
+key l
+key F
+key l
+key F
+key l
+log off
+probe

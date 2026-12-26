@@ -1,0 +1,2 @@
+-- v2-statue-wish: a wished statue of a newt, hallucinating
+--@include mgroom

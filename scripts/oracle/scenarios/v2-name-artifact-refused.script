@@ -1,0 +1,18 @@
+; v2-name-artifact-refused: #name refused by an artifact
+@turns
+@want ^msg [^\n]*resists the attempt
+@retry 5
+yn-default n
+setup
+set hallu 100
+set artifact a Excalibur
+probe
+log on
+key #
+ext name
+pick i
+yn a
+line Sting
+key s
+log off
+probe

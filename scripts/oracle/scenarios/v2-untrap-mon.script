@@ -1,0 +1,32 @@
+; v2-untrap-mon: trapname: helping a monster out of a bear trap
+@turns
+@want ^word trapname .* @ (openholdingtrap|untrap)\(
+@retry 40
+@nowizard
+yn-default n
+setup
+set hallu 100
+monset little_dog mtrapped 1
+yn-default y
+probe
+log on
+key #
+ext untrap
+yn l
+key #
+ext untrap
+yn l
+key #
+ext untrap
+yn l
+key #
+ext untrap
+yn l
+key #
+ext untrap
+yn l
+key #
+ext untrap
+yn l
+log off
+probe

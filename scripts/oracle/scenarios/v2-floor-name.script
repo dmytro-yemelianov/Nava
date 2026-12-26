@@ -1,0 +1,16 @@
+; v2-floor-name: namefloorobj: #name on an object on the floor
+@turns
+@want ^word namefloorobj 
+@retry 3
+yn-default n
+setup
+set hallu 100
+probe
+log on
+key #
+ext name
+pick f
+key .
+key s
+log off
+probe

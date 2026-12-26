@@ -1,0 +1,30 @@
+; v2-trap-rolling-seen: trapname: ^ on a seen a rolling boulder trap, and far look
+@turns
+@want ^word trapname 
+@retry 30
+yn-default n
+setup
+set hallu 100
+probe
+log on
+key ^
+yn l
+key ^
+yn l
+key ^
+yn l
+key ^
+yn l
+key ^
+yn l
+key ^
+yn l
+key ^
+yn l
+key ^
+yn l
+key ;
+key l
+key .
+log off
+probe
