@@ -13,9 +13,9 @@ The board of M7c is in the git history (`897b6836`); its reports are in `~/.cach
 | X3 | sim | Sonnet | done | the state of the pages | |
 | O1 | oracle | Sonnet | done | 635 scenes, `ddb786079` | F226 |
 | O2 | oracle | Sonnet | done | 653 scenes played, 54 whole at the start; `339684f9c` | F226 fixed; F227, F228 |
-| V1 | vision | Opus | done | 77 of 85 scenes whole; `cf93a6cd4` | F228 fixed; draws at a death (bones, M8c) |
+| V1 | vision | Opus | done | 80 of 85 scenes whole; `cf93a6cd4` | F228 fixed; draws at a death (bones, M8c) |
 | V2 | vision | Opus | done | 54 of 67 scenes whole; `cf93a6cd4` | F215 fixed; 11 scenes stop at `do_look`, the client's cursor (M8c) |
-| R1 | lore | Opus | done | 41 of 43 scenes whole; `9a30aca3f` | `r1-delphi`: the recorder cuts a long trace inside a command; `r1-minor-again`: the player of scenes has no `key` command |
+| R1 | lore | Opus | done | 43 of 43 scenes whole; `9a30aca3f` |  |
 | R2 | lore | Opus | done | 28 of 40 scenes whole; `9a30aca3f` | the other 12 stop at `do_look`, the client's cursor (M8c) |
 | A1 | deeds | Opus | done | 94 of 94 scenes whole; `71f61a6f2` | the pages are drawn by F1; blind, nude and ascended at the end M8c |
 | A2 | deeds | Opus | done | 23 of 28 scenes whole, the other five played by the agent's test; `71f61a6f2` | the order in use has no mark in the menu (M8c) |
@@ -24,7 +24,7 @@ The board of M7c is in the git history (`897b6836`); its reports are in `~/.cach
 | U1 | surface | Sonnet | done | 701 words in six tables; `bb328b218` | role gods and real monsters have no cases (F1) |
 | Gate 1 review | orchestrator | Opus | done | 9 findings, 7 confirmed and 2 in part | GR34-1 to GR34-9 |
 | Y1 | vision | Opus | running | | |
-| Y2 | oracle | Sonnet | running | | |
+| Y2 | oracle | Sonnet | done | five more scenes whole, `r1-delphi` cut at a whole command | `water-freeze` keeps its old cut |
 | F1 | surface | Sonnet | running | | |
 | Z1 | sim | Sonnet | waits | | |
 
