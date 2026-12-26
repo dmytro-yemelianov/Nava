@@ -308,13 +308,13 @@ fn a_blessed_fountain_restores_and_raises() {
         "A wisp of vapor escapes the fountain..."
     );
     assert_eq!((raised(&w), tile(&w)), (1, FOUNTAIN));
-    base.player_luck = 4;
+    (base.player_luck, base.gods.moreluck) = (4, -8);
     assert_eq!(raised(&drink(&base, "Wow!").0), 6);
     assert_eq!(
         tile(&drink(&base, "The cool draught refreshes you.").0),
         BLESSED
     );
-    base.player_luck = -1;
+    (base.player_luck, base.gods.moreluck) = (-1, 8);
     drink(&base, "This tepid water is tasteless.");
 }
 
