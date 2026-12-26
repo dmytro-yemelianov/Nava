@@ -1,6 +1,6 @@
 # M8: text, flavor and meta
 
-Status: approved by the owner, 2026-12-26, from v0.16.0 (`35154e8d2`). Its plan is not written yet.
+Status: approved by the owner, 2026-12-26, from v0.16.0 (`35154e8d2`). Plan of part A: [M8a](../plans/2026-12-26-m8a-visions.md).
 Roadmap: [M8 — Text, flavor and meta](../../roadmap.md#m8--text-flavor-and-meta--m).
 
 ## Intent
@@ -26,9 +26,9 @@ end of the game and the levels of dead heroes.
 
 | Part | Release | What it holds |
 |---|---|---|
-| A: visions and texts | v0.17.0 | hallucinated names, colours, liquids, traps and gods; the Oracle, rumors, tributes in novels; achievements and conducts; enlightenment and `^X`; the named fruit |
+| A: visions and texts | v0.17.0 | hallucinated names, colours, liquids, traps and gods; the Oracle, rumors, tributes in novels; achievements, conducts and the chronicle; enlightenment and `^X`; the named fruit |
 | B: options and commands | v0.18.0 | the store of options and the `O` menu; autopickup, autodig, autounlock, the order of the inventory, `mention_walls`; `D`, `#wipe`, `#terrain`, help, item menus, the rings a sink eats |
-| C: the end and the bones | v0.19.0 | C's bones; the end's pages, score and disclosure; the chronicle; the explore mode; what is left of the monsters' turn and of the map's memory |
+| C: the end and the bones | v0.19.0 | C's bones; the end's pages, score and disclosure; the explore mode; what is left of the monsters' turn and of the map's memory |
 
 ## Calls made in this design
 
@@ -76,3 +76,7 @@ Exit of wave 0: no golden moves, since no rule of the game reads any of it yet.
 - The cut into three releases.
 - The list of what is not ported.
 - The reviews of a gate run on Opus, the final review on Fable.
+
+## Changed since
+
+- 2026-12-26: the chronicle moved from part C to part A. An achievement writes its own line into it, and the 38 calls belong to functions that are ported already.

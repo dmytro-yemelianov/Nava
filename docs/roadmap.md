@@ -240,6 +240,8 @@ It is a frontend card and holds up neither M6c nor M7. Released with v0.13.0. Le
 - options;
 - bones on every frontend.
 
+**Releases** (owner, 2026-12-26; [design](superpowers/specs/2026-12-26-m8-flavor-design.md)): v0.17.0 visions and texts, achievements, enlightenment, the named fruit; v0.18.0 options and the remaining commands; v0.19.0 the end of the game, bones, the explore mode.
+
 **Exit criteria.** [flow-ui.md](parity/flow-ui.md) sections D and F are ✅.
 
 ## Order and dependencies

@@ -200,7 +200,7 @@ pub(crate) fn vanquished_page(w: &SimulationWorld) -> Vec<String> {
     out
 }
 
-// C: insight.c show_conduct (final; only the conducts the sim tracks)
+// C: part of `show_conduct` (insight.c; final; only the conducts the sim tracks)
 pub(crate) fn conduct_page(w: &SimulationWorld) -> Vec<String> {
     let loc = w.locale;
     let c = &w.conducts;

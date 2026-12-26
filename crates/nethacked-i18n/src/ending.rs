@@ -287,7 +287,7 @@ impl Messages {
         }
     }
 
-    /// C `insight.c show_conduct` (final, past tense): the title, then the
+    /// Part of C `show_conduct` (insight.c; final, past tense): the title, then the
     /// lines by key.
     pub fn conduct_line(key: &str, locale: Locale) -> &'static str {
         match (key, locale) {
@@ -314,7 +314,7 @@ impl Messages {
         }
     }
 
-    /// C `show_conduct`: "You genocided %d type%s of monster%s.".
+    /// Part of C `show_conduct`: "You genocided %d type%s of monster%s.".
     pub fn genocided_types(n: i64, locale: Locale) -> String {
         match locale {
             Locale::En => format!(" You genocided {n} type{0} of monster{0}.", plur(n)),

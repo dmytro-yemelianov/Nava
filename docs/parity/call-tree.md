@@ -10,81 +10,86 @@ Missing calls: observable (the callee or what it calls draws, prints or asks, so
 
 | Milestone of the file | Functions | Ported | Unported | Unported C lines | Missing calls: observable | silent |
 |---|---:|---:|---:|---:|---:|---:|
-| done | 2228 | 1827 | 401 | 11,657 | 71 | 503 |
+| done | 3218 | 2711 | 507 | 14,370 | 175 | 754 |
 | M6b | 338 | 320 | 18 | 541 | 1 | 59 |
 | M6c | 72 | 69 | 3 | 79 | 0 | 28 |
-| M7 | 990 | 884 | 106 | 2,713 | 101 | 251 |
-| M8 | 262 | 73 | 189 | 8,410 | 22 | 51 |
+| M8 | 262 | 72 | 190 | 8,558 | 22 | 51 |
 | ui | 1185 | 197 | 988 | 28,500 | 16 | 87 |
-| **all** | 5075 | 3370 | 1705 | 51,900 | 211 | 979 |
+| **all** | 5075 | 3369 | 1706 | 52,048 | 214 | 979 |
 
-## The plan's tree (M7c)
+## The plan's tree (M8a)
 
-114 functions on the cards' **Ports** lines, 110 ported; 63 calls their Rust does not make and no marker excuses (0 observable, the rest silent; silent ones in italics); 11 unported functions they reach (209 C lines), 1 of them without an owner.
+82 functions on the cards' **Ports** lines, 19 ported; 7 calls their Rust does not make and no marker excuses (0 observable, the rest silent; silent ones in italics); 7 unported functions they reach (98 C lines), 1 of them without an owner.
 
 | Owner | Reached unported functions | C lines |
 |---|---:|---:|
-| NONE | 1 | 6 |
-| M8 | 4 | 81 |
-| interface | 6 | 122 |
+| NONE | 1 | 42 |
+| M8a card X1 | 1 | 4 |
+| interface | 5 | 52 |
+
+### A1
+
+11 ports, 0 ported, 0 missing calls, 2 unported functions reached.
+
+| Reached | Depth | From | C lines | Owner |
+|---|---:|---|---:|---|
+| insight.c `enlght_line` | 1 | `show_achievements` | 30 | M8a card E1 |
+| insight.c `enlght_out` | 1 | `show_achievements` | 7 | M8a card E1 |
+
+### A2
+
+10 ports, 4 ported, 0 missing calls, 0 unported functions reached.
+
+### E1
+
+18 ports, 5 ported, 7 missing calls, 17 unported functions reached.
+
+| Port | Missing calls |
+|---|---|
+| insight.c `background_enlightenment` | *`midnight`*, *`night`*, *`In_quest`*, *`depth`*, *`dunlev`*, *`on_level`*, *`newuexp`* |
+
+| Reached | Depth | From | C lines | Owner |
+|---|---:|---|---:|---|
+| allmain.c `timet_delta` | 1 | `fmt_elapsed_time` | 6 | interface |
+| attrib.c `from_what` | 1 | `enlght_halfdmg` | 97 | M8a card E2 |
+| calendar.c `getnow` | 1 | `fmt_elapsed_time` | 7 | interface |
+| insight.c `attributes_enlightenment` | 1 | `enlightenment` | 519 | M8a card E2 |
+| insight.c `cause_known` | 1 | `status_enlightenment` | 17 | M8a card E2 |
+| insight.c `weapon_insight` | 1 | `status_enlightenment` | 196 | M8a card E2 |
+| artifact.c `what_gives` | 2 | `from_what` | 49 | M8a card E2 |
+| attrib.c `is_innate` | 2 | `from_what` | 21 | M8a card E2 |
+| eat.c `temp_resist` | 2 | `attributes_enlightenment` | 17 | M8a card E2 |
+| insight.c `item_resistance_message` | 2 | `attributes_enlightenment` | 16 | M8a card E2 |
+| objnam.c `reorder_fruit` | 2 | `attributes_enlightenment` | 32 | M8a card R2 |
+| artifact.c `abil_to_adtyp` | 3 | `what_gives` | 22 | M8a card E2 |
+| artifact.c `abil_to_spfx` | 3 | `what_gives` | 27 | M8a card E2 |
+| attrib.c `innately` | 3 | `is_innate` | 14 | M8a card E2 |
+| zap.c `item_what` | 3 | `item_resistance_message` | 42 | **none** |
+| attrib.c `check_innate_abil` | 4 | `innately` | 34 | M8a card E2 |
+| attrib.c `role_abil` | 5 | `check_innate_abil` | 27 | M8a card E2 |
+
+### E2
+
+14 ports, 0 ported, 0 missing calls, 12 unported functions reached.
+
+| Reached | Depth | From | C lines | Owner |
+|---|---:|---|---:|---|
+| insight.c `enlght_halfdmg` | 1 | `attributes_enlightenment` | 20 | M8a card E1 |
+| insight.c `enlght_line` | 1 | `attributes_enlightenment` | 30 | M8a card E1 |
+| insight.c `enlght_out` | 1 | `attributes_enlightenment` | 7 | M8a card E1 |
+| insight.c `enlightenment` | 1 | `doattributes` | 81 | M8a card E1 |
+| insight.c `walking_on_water` | 1 | `attributes_enlightenment` | 6 | M8a card E1 |
+| objnam.c `reorder_fruit` | 1 | `attributes_enlightenment` | 32 | M8a card R2 |
+| zap.c `item_what` | 1 | `item_resistance_message` | 42 | **none** |
+| insight.c `basics_enlightenment` | 2 | `enlightenment` | 96 | M8a card E1 |
+| insight.c `characteristics_enlightenment` | 2 | `enlightenment` | 16 | M8a card E1 |
+| insight.c `status_enlightenment` | 2 | `enlightenment` | 327 | M8a card E1 |
+| insight.c `one_characteristic` | 3 | `characteristics_enlightenment` | 91 | M8a card E1 |
+| insight.c `trap_predicament` | 3 | `status_enlightenment` | 29 | M8a card E1 |
 
 ### F1
 
 0 ports, 0 ported, 0 missing calls, 0 unported functions reached.
-
-### F2
-
-0 ports, 0 ported, 0 missing calls, 0 unported functions reached.
-
-### H1
-
-19 ports, 19 ported, 5 missing calls, 2 unported functions reached.
-
-| Port | Missing calls |
-|---|---|
-| uhitm.c `gulpum` | *`Mgender`*, *`dmgtype_fromattack`* |
-| uhitm.c `hmonas` | *`sticks`* |
-| uhitm.c `known_hitum` | *`sticks`* |
-| uhitm.c `start_engulf` | *`dmgtype_fromattack`* |
-
-| Reached | Depth | From | C lines | Owner |
-|---|---:|---|---:|---|
-| rnd.c `rn2_on_display_rng` | 1 | `start_engulf` | 4 | M8 |
-| uhitm.c `first_weapon_hit` | 1 | `hmon_hitmon_jousting` | 27 | M8 |
-
-### H2
-
-11 ports, 11 ported, 6 missing calls, 1 unported functions reached.
-
-| Port | Missing calls |
-|---|---|
-| polyself.c `dobreathe` | *`attacktype_fordmg`* |
-| polyself.c `dogaze` | *`nomul`*, *`Resists_Elem`* |
-| polyself.c `dohide` | *`on_level`*, *`dmgtype_fromattack`*, *`sticks`* |
-
-| Reached | Depth | From | C lines | Owner |
-|---|---:|---|---:|---|
-| insight.c `enlght_line` | 1 | `youhiding` | 30 | M8 |
-
-### L1
-
-25 ports, 24 ported, 12 missing calls, 2 unported functions reached.
-
-| Port | Missing calls |
-|---|---|
-| apply.c `check_leash` | *`find_mid`* |
-| apply.c `its_dead` | *`nxtobj`*, *`sobj_at`*, *`get_mtraits`* |
-| apply.c `next_to_u` | *`get_iter_mons`* |
-| apply.c `use_magic_whistle` | *`can_blow`* |
-| apply.c `use_stethoscope` | *`on_level`* |
-| apply.c `use_whistle` | *`can_blow`* |
-| insight.c `mstatusline` | *`dmgtype_fromattack`*, *`sticks`* |
-| insight.c `ustatusline` | *`dmgtype_fromattack`*, *`sticks`* |
-
-| Reached | Depth | From | C lines | Owner |
-|---|---:|---|---:|---|
-| cmd.c `dirtocoord` | 1 | `dog_move` | 7 | interface |
-| invent.c `update_inventory` | 1 | `m_unleash` | 29 | interface |
 
 ### O1
 
@@ -94,100 +99,59 @@ Missing calls: observable (the callee or what it calls draws, prints or asks, so
 
 0 ports, 0 ported, 0 missing calls, 0 unported functions reached.
 
-### S1
+### R1
 
-17 ports, 17 ported, 11 missing calls, 1 unported functions reached.
-
-| Port | Missing calls |
-|---|---|
-| pickup.c `doloot_core` | *`nxtobj`*, *`sobj_at`* |
-| pickup.c `reverse_loot` | *`inv_cnt`*, *`g_at`* |
-| steed.c `dismount_steed` | *`is_art`*, *`Mgender`* |
-| steed.c `landing_spot` | *`t_at`* |
-| steed.c `mount_steed` | *`is_art`*, *`Mgender`*, *`t_at`* |
-| steed.c `use_saddle` | *`Mgender`* |
+10 ports, 2 ported, 0 missing calls, 4 unported functions reached.
 
 | Reached | Depth | From | C lines | Owner |
 |---|---:|---|---:|---|
-| cmd.c `dirtocoord` | 1 | `landing_spot` | 7 | interface |
+| do_name.c `bogon_is_pname` | 1 | `init_CapMons` | 6 | M8a card V2 |
+| insight.c `record_achievement` | 1 | `doconsult` | 66 | M8a card A1 |
+| rumors.c `couldnt_open_file` | 1 | `outoracle` | 13 | interface |
+| rumors.c `free_CapMons` | 1 | `init_CapMons` | 15 | interface |
 
-### T1
+### R2
 
-12 ports, 12 ported, 13 missing calls, 4 unported functions reached.
-
-| Port | Missing calls |
-|---|---|
-| apply.c `figurine_location_checks` | *`isok`* |
-| apply.c `use_figurine` | *`on_level`* |
-| apply.c `use_stone` | *`touchstone_ok` (callback)* |
-| apply.c `use_towel` | *`incr_itimeout`*, *`set_itimeout`* |
-| apply.c `use_trap` | *`set_occupation`*, *`on_level`*, *`dmgtype_fromattack`*, *`On_stairs`* |
-| attrib.c `poisoned` | *`adjuhploss`*, *`minuhpmax`*, *`setuhpmax`*, *`name_to_mon`* |
+9 ports, 2 ported, 0 missing calls, 1 unported functions reached.
 
 | Reached | Depth | From | C lines | Owner |
 |---|---:|---|---:|---|
-| hack.c `obj_to_any` | 1 | `fig_transform` | 6 | interface |
-| invent.c `any_obj_ok` | 1 | `use_stone` (callback) | 6 | **none** |
-| invent.c `update_inventory` | 1 | `use_grease` | 29 | interface |
-| timeout.c `start_timer` | 1 | `fig_transform` | 46 | interface |
+| objnam.c `releaseobuf` | 1 | `fruit_from_name` | 11 | interface |
 
-### T2
+### U1
 
-22 ports, 19 ported, 13 missing calls, 4 unported functions reached.
+0 ports, 0 ported, 0 missing calls, 0 unported functions reached.
 
-| Port | Missing calls |
-|---|---|
-| apply.c `could_pole_mon` | *`is_art`* |
-| apply.c `get_valid_polearm_position` | *`isok`* |
-| apply.c `use_pole` | *`get_valid_polearm_position` (callback)* |
-| apply.c `use_whip` | *`is_lava`*, *`on_level`*, *`big_to_little`*, *`little_to_big`* |
-| hack.c `still_chewing` | *`assign_level`*, *`in_town`*, *`block_point`* |
-| pickup.c `carry_count` | *`money_cnt`* |
-| pickup.c `lift_object` | *`carrying`* |
-| quest.c `finish_quest` | *`carrying`* |
+### V1
+
+4 ports, 4 ported, 0 missing calls, 1 unported functions reached.
 
 | Reached | Depth | From | C lines | Owner |
 |---|---:|---|---:|---|
-| bones.c `fix_ghostly_obj` | 1 | `pickup_object` | 20 | M8 |
-| cmd.c `cmdq_add_ec` | 1 | `use_grapple` | 17 | interface |
-| cmd.c `cmdq_add_key` | 1 | `use_grapple` | 17 | interface |
-| invent.c `update_inventory` | 1 | `finish_quest` | 29 | interface |
+| rnd.c `rn2_on_display_rng` | 1 | `hcolor` | 4 | M8a card X1 |
 
-### T3
+### V2
 
-8 ports, 8 ported, 3 missing calls, 1 unported functions reached.
-
-| Port | Missing calls |
-|---|---|
-| apply.c `use_bell` | *`On_stairs`* |
-| apply.c `use_royal_jelly` | *`jelly_ok` (callback)* |
-| mkobj.c `hornoplenty` | *`on_level`* |
+4 ports, 1 ported, 0 missing calls, 1 unported functions reached.
 
 | Reached | Depth | From | C lines | Owner |
 |---|---:|---|---:|---|
-| invent.c `update_inventory` | 1 | `use_royal_jelly` | 29 | interface |
+| rnd.c `rn2_on_display_rng` | 1 | `bogusmon` (callback) | 4 | M8a card X1 |
 
 ### X1
 
-0 ports, 0 ported, 0 missing calls, 0 unported functions reached.
+2 ports, 1 ported, 0 missing calls, 2 unported functions reached.
+
+| Reached | Depth | From | C lines | Owner |
+|---|---:|---|---:|---|
+| rnd.c `rn2_on_display_rng` | 1 | `rnd_on_display_rng` | 4 | M8a card X1 |
+| rumors.c `couldnt_open_file` | 1 | `get_rnd_text` | 13 | interface |
 
 ### X2
 
 0 ports, 0 ported, 0 missing calls, 0 unported functions reached.
 
-### Y1
-
-0 ports, 0 ported, 0 missing calls, 0 unported functions reached.
-
-### Y2
-
-0 ports, 0 ported, 0 missing calls, 0 unported functions reached.
-
-### Y3
-
-0 ports, 0 ported, 0 missing calls, 0 unported functions reached.
-
-### Y4
+### X3
 
 0 ports, 0 ported, 0 missing calls, 0 unported functions reached.
 
@@ -419,7 +383,7 @@ Silent calls are in italics.
 | eat.c `use_tin_opener` | *`thesimpleoname` (callback)*, *`tinopen_ok` (callback)* |
 | end.c `container_contents` | `discover_object` |
 | end.c `delayed_killer` | *`find_delayed_killer`* |
-| end.c `disclose` | `container_contents`, `show_conduct` |
+| end.c `disclose` | `container_contents` |
 | end.c `done_in_by` | *`Mgender`*, *`the_unique_pm`*, *`zombie_maker`* |
 | end.c `really_done` | *`adj_lev`*, *`carrying`*, *`dunlev`*, *`free_oname`*, *`midnight`*, *`money_cnt`*, *`night`*, *`on_level`* |
 | end.c `savelife` | *`sticks`* |
@@ -439,6 +403,7 @@ Silent calls are in italics.
 | fountain.c `dryup` | *`get_iter_mons`* |
 | hack.c `air_turbulence` | *`on_level`* |
 | hack.c `avoid_moving_on_liquid` | *`is_pool_or_lava`* |
+| hack.c `avoid_moving_on_trap` | `trapname` |
 | hack.c `avoid_trap_andor_region` | *`t_at`* |
 | hack.c `carrying_too_much` | *`on_level`* |
 | hack.c `domove_core` | `domove_bump_mon` |
@@ -635,6 +600,7 @@ Silent calls are in italics.
 | objnam.c `armor_simple_name` | *`simpleonames`* |
 | objnam.c `doname_base` | *`count_contents`* |
 | objnam.c `readobjnam` | *`consume_oeaten`*, *`genus`*, `obj_extract_self`, `place_object` |
+| objnam.c `readobjnam_postparse1` | `trapname` |
 | options.c `initoptions_finish` | *`on_level`* |
 | pager.c `ice_descr` | *`db_under_typ`* |
 | pager.c `look_at_monster` | *`Mgender`*, *`dmgtype_fromattack`*, *`sticks`* |
@@ -762,7 +728,7 @@ Silent calls are in italics.
 | sit.c `dosit` | *`money_cnt`*, *`on_level`*, *`sticks`* |
 | sit.c `lay_an_egg` | *`on_level`* |
 | sit.c `take_gold` | `delobj`, `remove_worn_item` |
-| sounds.c `domonnoise` | *`genus`*, *`t_at`* |
+| sounds.c `domonnoise` | *`genus`*, *`t_at`*, `noveltitle` |
 | sounds.c `dosounds` | *`on_level`* |
 | sounds.c `growl` | *`nomul`* |
 | sounds.c `whimper` | *`nomul`* |
@@ -831,7 +797,7 @@ Silent calls are in italics.
 | trap.c `blow_up_landmine` | *`on_level`* |
 | trap.c `burnarmor` | *`carrying`*, *`m_carrying`* |
 | trap.c `clear_conjoined_pits` | *`t_at`* |
-| trap.c `climb_pit` | *`m_easy_escape_pit`* |
+| trap.c `climb_pit` | *`m_easy_escape_pit`*, `trapname` |
 | trap.c `conjoined_pits` | *`isok`* |
 | trap.c `could_untrap` | *`sticks`* |
 | trap.c `disarm_squeaky_board` | *`unsqueak_ok` (callback)* |

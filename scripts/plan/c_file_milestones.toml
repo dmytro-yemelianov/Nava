@@ -81,29 +81,29 @@
 "sp_lev.c" = "M6b"
 
 # M7: object effects, roles, spells, skills, prayer, polymorph, afflictions, riding, artifacts
-"apply.c" = "M7"
-"artifact.c" = "M7"
-"ball.c" = "M7"
-"detect.c" = "M7"
-"do_wear.c" = "M7"
-"eat.c" = "M7"
-"engrave.c" = "M7"
-"light.c" = "M7"
-"mplayer.c" = "M7"
-"music.c" = "M7"
-"polyself.c" = "M7"
-"potion.c" = "M7"
-"pray.c" = "M7"
-"read.c" = "M7"
-"role.c" = "M7"
-"sounds.c" = "M7"
-"spell.c" = "M7"
-"steed.c" = "M7"
-"timeout.c" = "M7"
-"u_init.c" = "M7"
-"weapon.c" = "M7"
-"write.c" = "M7"
-"zap.c" = "M7"
+"apply.c" = "done"
+"artifact.c" = "done"
+"ball.c" = "done"
+"detect.c" = "done"
+"do_wear.c" = "done"
+"eat.c" = "done"
+"engrave.c" = "done"
+"light.c" = "done"
+"mplayer.c" = "done"
+"music.c" = "done"
+"polyself.c" = "done"
+"potion.c" = "done"
+"pray.c" = "done"
+"read.c" = "done"
+"role.c" = "done"
+"sounds.c" = "done"
+"spell.c" = "done"
+"steed.c" = "done"
+"timeout.c" = "done"
+"u_init.c" = "done"
+"weapon.c" = "done"
+"write.c" = "done"
+"zap.c" = "done"
 
 # M8: text, flavor, meta
 "bones.c" = "M8"
@@ -157,24 +157,27 @@
 
 # Per function, over its file: owners decided one by one.
 [functions]
-"rnd.c rn2_on_display_rng" = "M8"  # a second random stream for what she only sees
+# The parts of M8: what the interface or the build does here
+"calendar.c getnow" = "ui"  # the clock on the wall, which the engine does not read
+"rumors.c couldnt_open_file" = "ui"  # the texts are in the program
+"rumors.c free_CapMons" = "ui"
 # M7's parts: what a card of M7a calls and a later part ports
-"artifact.c retouch_equipment" = "M7b"
-"eat.c eating_glob" = "M7b"
-"weapon.c dry_a_towel" = "M7b"
-"apply.c snuff_lit" = "M7b"
-"read.c do_genocide" = "M7b"
-"read.c do_class_genocide" = "M7b"
-"steed.c dismount_steed" = "M7c"
-"steed.c can_ride" = "M7c"
-"steed.c rider_cant_reach" = "M7c"
-"polyself.c steed_vs_stealth" = "M7c"
-"zap.c zap_steed" = "M7c"
+"artifact.c retouch_equipment" = "done"
+"eat.c eating_glob" = "done"
+"weapon.c dry_a_towel" = "done"
+"apply.c snuff_lit" = "done"
+"read.c do_genocide" = "done"
+"read.c do_class_genocide" = "done"
+"steed.c dismount_steed" = "done"
+"steed.c can_ride" = "done"
+"steed.c rider_cant_reach" = "done"
+"polyself.c steed_vs_stealth" = "done"
+"zap.c zap_steed" = "done"
 # reached from dodip and moverock (M6a), used by spells and by being sick (M7)
-"dog.c make_familiar" = "M7"
-"dog.c pick_familiar_pm" = "M7"
-"minion.c free_emin" = "M7"
-"mondata.c cantvomit" = "M7"
+"dog.c make_familiar" = "done"
+"dog.c pick_familiar_pm" = "done"
+"minion.c free_emin" = "done"
+"mondata.c cantvomit" = "done"
 # C's plumbing: the engine keeps objects, timers' arguments and directions in its own types
 "hack.c obj_to_any" = "ui"
 "hack.c long_to_any" = "ui"
@@ -211,9 +214,9 @@
 "cmd.c dirtocoord" = "ui"
 "cmd.c xytodir" = "ui"
 # reached from M5b's ports (2026-12-20): Q3 ported or tagged the rest; these are its markers' owners
-"end.c delayed_killer" = "M7"  # the engine keeps no list of delayed killers (a field of state)
-"end.c find_delayed_killer" = "M7"  # the same list
-"mkobj.c maybe_adjust_light" = "M7"  # a lit artifact's radius, light.c
+"end.c delayed_killer" = "done"  # the engine keeps no list of delayed killers (a field of state)
+"end.c find_delayed_killer" = "done"  # the same list
+"mkobj.c maybe_adjust_light" = "done"  # a lit artifact's radius, light.c
 # reached from moveloop_core (exit_rows, 2026-12-20). C's memory and its object list bits: the engine's arena
 # frees what it drops and walks its lists without marks, as obj_extract_self and bypass_objlist above
 "mkobj.c dealloc_obj_real" = "ui"
@@ -296,30 +299,30 @@
 "hack.c water_turbulence" = "M6c"
 "do.c final_level" = "M6c"
 # polymorph, riding, artifacts, the objects' effects and the god's anger
-"hack.c still_chewing" = "M7"
-"hack.c dosinkfall" = "M7"  # levitation's end over a sink
-"uhitm.c hmonas" = "M7"
-"uhitm.c explum" = "M7"
-"uhitm.c joust" = "M7"
-"uhitm.c hmon_hitmon_jousting" = "M7"
-"uhitm.c hmon_hitmon_msg_lightobj" = "M7"
-"uhitm.c nohandglow" = "M7"
-"dothrow.c release_camera_demon" = "M7"
-"explode.c explode_oil" = "M7"
-"pickup.c is_boh_item_gone" = "M7"
-"pickup.c mbag_item_gone" = "M7"
-"makemon.c summon_furies" = "M7"
-"mon.c kill_genocided_monsters" = "M7"
-"objnam.c the_unique_obj" = "M7"  # artifact_score's names of the quest artifacts
-"do.c maybe_lvltport_feedback" = "M7"
+"hack.c still_chewing" = "done"
+"hack.c dosinkfall" = "done"  # levitation's end over a sink
+"uhitm.c hmonas" = "done"
+"uhitm.c explum" = "done"
+"uhitm.c joust" = "done"
+"uhitm.c hmon_hitmon_jousting" = "done"
+"uhitm.c hmon_hitmon_msg_lightobj" = "done"
+"uhitm.c nohandglow" = "done"
+"dothrow.c release_camera_demon" = "done"
+"explode.c explode_oil" = "done"
+"pickup.c is_boh_item_gone" = "done"
+"pickup.c mbag_item_gone" = "done"
+"makemon.c summon_furies" = "done"
+"mon.c kill_genocided_monsters" = "done"
+"objnam.c the_unique_obj" = "done"  # artifact_score's names of the quest artifacts
+"do.c maybe_lvltport_feedback" = "done"
 # the kick: the engine's handle_kick (actions/doors.rs) breaks a door its own way; kicking monsters and objects
 # (cluster U-27) comes with the remaining hero systems
-"dokick.c dokick" = "M7"
+"dokick.c dokick" = "done"
 "pickup.c force_decor" = "M8"
 "pickup.c count_categories" = "ui"
 "invent.c count_buc" = "ui"
-"makemon.c bagotricks" = "M7"
-"mkobj.c hornoplenty" = "M7"
+"makemon.c bagotricks" = "done"
+"mkobj.c hornoplenty" = "done"
 # the guardian angel comes with the Astral Plane's levels (M5c's spec, call 5)
 "minion.c gain_guardian_angel" = "M6c"
 "minion.c lose_guardian_angel" = "M6c"
