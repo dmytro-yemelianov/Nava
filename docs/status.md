@@ -7,7 +7,7 @@ The board of M7c is in the git history (`897b6836`); its reports are in `~/.cach
 | Task | Lane | Model | State | Commit | Note |
 |---|---|---|---|---|---|
 | P | orchestrator | Opus | done | | 8 port cards; `--owners`, `--seams-check` and `--calls` 0 |
-| P review | orchestrator | Fable | running | | |
+| P review | orchestrator | Opus | running | | |
 | X1 | sim | Sonnet | waits | | |
 | X2 | sim | Sonnet | waits | | |
 | X3 | sim | Sonnet | waits | | |
