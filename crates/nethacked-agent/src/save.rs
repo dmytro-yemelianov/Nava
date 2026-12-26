@@ -166,14 +166,21 @@ fn locale_of(value: &Value) -> Locale {
 
 // C: allmain.c welcome(FALSE): Hello(), the name, then the race adjective and
 // the role name. C adds the alignment only after a conversion and the sex only
-// after a change; the core has neither.
+// after a change; the core has neither. A hallucinating hero first hears of the
+// audience (allmain.c:869-870).
 fn welcome_back(w: &SimulationWorld) -> Vec<String> {
     let g = Greeting::of(w);
     let (race, role) = (&g.race, &g.role);
     let welcome = Messages::welcome_back(g.hello, g.name, race, role, w.locale);
     let mut events = Vec::new();
     w.hellish_smoke_mesg(&mut events);
-    let mut lines = vec![welcome];
+    let audience = Messages::filmed_undead_audience(w.locale);
+    let mut lines: Vec<String> = w
+        .hallucination()
+        .then(|| audience.into())
+        .into_iter()
+        .collect();
+    lines.push(welcome);
     lines.extend(lines_of_events(events));
     lines.extend(w.level_annotation());
     lines

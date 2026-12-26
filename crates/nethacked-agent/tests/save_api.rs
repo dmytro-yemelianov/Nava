@@ -203,6 +203,30 @@ fn restore_greets_welcome_back() {
     assert_ne!(uk, greet("Merlin", RoleId::Wizard, Locale::En));
 }
 
+// C: allmain.c welcome: the line of a hallucinating hero comes before the greeting
+#[test]
+fn a_restored_hero_who_hallucinates_hears_of_the_audience() {
+    for (locale, line) in [
+        (
+            Locale::En,
+            "NetHack is filmed in front of an undead studio audience.",
+        ),
+        (
+            Locale::Uk,
+            "NetHack знімають у студії перед глядачами-нежиттю.",
+        ),
+    ] {
+        let mut s = session(42);
+        s.set_locale(locale).unwrap();
+        let sober = AgentSession::restore(&s.save_bytes()).unwrap().1;
+        let mut env: serde_json::Value = serde_json::from_slice(&s.save_bytes()).unwrap();
+        env["world"]["hero"]["afflictions"]["transient"]["hallucinating"] = 50.into();
+        let greeting = AgentSession::restore(env.to_string().as_bytes()).unwrap().1;
+        assert_eq!(greeting[0], line);
+        assert_eq!(greeting[1..], sober);
+    }
+}
+
 // C: allmain.c welcome, dungeon.c print_level_annotation: what she remembers and the name she gave
 // the level outlive a save.
 #[test]
