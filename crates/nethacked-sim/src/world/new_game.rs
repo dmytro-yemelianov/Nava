@@ -119,6 +119,7 @@ impl SimulationWorld {
 
     /// The world after `newgame`.
     fn begun(mut self, player_id: ActorId, config: &CharacterConfig) -> Self {
+        self.progress.history.started_female = config.gender == nethacked_data::Gender::Female;
         self.newgame(player_id, config);
         self
     }

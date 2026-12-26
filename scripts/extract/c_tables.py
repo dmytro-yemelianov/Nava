@@ -1634,6 +1634,75 @@ OPTIONS = ["acoustics", "autodig", "autoopen", "autopickup", "autoquiver", "fixi
            "sortpack", "verbose"]
 
 
+def achievements():
+    """The numbers of C's `enum achivements` (include/you.h)."""
+    path = C / "include" / "you.h"
+    text = path.read_text()
+    m = re.search(r"enum achivements \{(.*?)\};", text, re.S) or die("you.h: no enum achivements")
+    body = re.sub(r"/\*.*?\*/", "", m[1], flags=re.S)
+    out, value = [], 0
+    for item in filter(None, (i.strip() for i in body.split(","))):
+        name, _, given = (x.strip() for x in item.partition("="))
+        if not re.fullmatch(r"ACH_\w+|N_ACH", name) or (given and not given.isdigit()):
+            die(f"you.h: {item!r} of enum achivements is not known")
+        value = int(given) if given else value + 1
+        out.append({"name": name, "value": value, "src": "include/you.h"})
+    flags = re.findall(r"^#define (LL_\w+)\s+(0x[0-9a-fA-F]+)L", (C / "include" / "global.h").read_text(), re.M)
+    if not flags:
+        die("global.h: no LL_ flags")
+    return {"achievements": out,
+            "livelog": [{"name": n, "value": int(v, 16), "src": "include/global.h"} for n, v in flags]}
+
+
+def oracle_texts():
+    """The oracles as makedefs' do_oracles lays them out: the special one of makedefs.c first, then
+    every block of dat/oracles.txt that a line of dashes ends. One record for each line."""
+    make = (C / "util" / "makedefs.c").read_text()
+    m = re.search(r"special_oracle\[\] = \{(.*?)\n\};", make, re.S) or die("makedefs.c: no special_oracle")
+    body = re.sub(r"\(\s*(\"[^\n]*\")\s*(\"[^\n]*\")\s*\)", r"\1 \2", m[1])
+    special = []
+    for part in re.split(r",\s*\n", body.strip()):
+        pieces = re.findall(r'"((?:[^"\\]|\\.)*)"', part)
+        special.append("".join(pieces).replace('\\"', '"'))
+    blocks, block = [special], []
+    for line in (C / "dat" / "oracles.txt").read_text().split("\n")[:-1]:
+        if line.startswith("#"):
+            continue
+        if line.startswith("-----"):
+            if block:
+                blocks.append(block)
+            block = []
+        else:
+            block.append(line)
+    if block:
+        blocks.append(block)
+    return {"oracle_lines": [{"oracle": i, "text": t, "src": "dat/oracles.txt"}
+                             for i, b in enumerate(blocks) for t in b]}
+
+
+def tribute_texts():
+    """dat/tribute as read_tribute (files.c) reads it: the passages of each title of each section."""
+    titles, lines = [], []
+    section = title = passage = None
+    for i, line in enumerate((C / "dat" / "tribute").read_text().split("\n")):
+        src = f"dat/tribute:{i + 1}"
+        if line.startswith("%section "):
+            section = line[9:].strip()
+        elif line.startswith("%title "):
+            name, _, count = line[7:].partition("(")
+            if ")" not in count:
+                die(f"{src}: a title without its count")
+            title = " ".join(name.split())
+            titles.append({"section": section, "title": title, "count": int(count.split(")")[0]), "src": src})
+        elif line.startswith("%passage "):
+            passage = int(re.match(r"\d+", line[9:].strip())[0])
+        elif line.startswith("%e "):
+            passage = None
+        elif passage is not None and not line.startswith(("#", "%")):
+            lines.append({"title": len(titles) - 1, "passage": passage, "text": line, "src": src})
+    return {"titles": titles, "passage_lines": lines}
+
+
 def option_defaults():
     """The default and the flag of each option of OPTIONS, from its NHOPTB of include/optlist.h."""
     path = C / "include" / "optlist.h"
@@ -1793,6 +1862,10 @@ def main():
         "display_words.toml": to_toml_tables(
             "words of hallucination (do_name.c, pray.c, trap.c) and dat/bogusmon.txt in makedefs' layout",
             *display_words().items()),
+        "achievements.toml": to_toml_tables("C's numbers of the achievements (you.h) and the livelog flags (global.h)",
+                                            *achievements().items()),
+        "lore.toml": to_toml_tables("the oracles (dat/oracles.txt, makedefs.c special_oracle) and dat/tribute",
+                                    *oracle_texts().items(), *tribute_texts().items()),
         "options.toml": to_toml_tables("C's defaults of the options the engine keeps (optlist.h)",
                                        *option_defaults().items()),
         "shop_tables.toml": to_toml_tables("shopkeeper names and sound texts (shknam.c, sounds.c, priest.c)",

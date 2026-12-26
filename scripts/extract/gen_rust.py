@@ -1059,6 +1059,47 @@ def render_display_words(t):
     return out.rstrip("\n") + "\n"
 
 
+def render_achievements(t):
+    """C's numbers of the achievements (you.h `enum achivements`)."""
+    out = HEADER + "\n"
+    for a in t["achievements"]:
+        out += f"pub const {a['name']}: u8 = {a['value']};\n"
+    out += "\n// C: global.h LL_, what a line of the chronicle is about\n"
+    for f in t["livelog"]:
+        out += f"pub const {f['name']}: u32 = 0x{f['value']:04x};\n"
+    return out
+
+
+def render_lore(t):
+    """The oracles and the tribute, grouped as C reads them."""
+    out = HEADER + "\n"
+    oracles = [[] for _ in range(t["oracle_lines"][-1]["oracle"] + 1)]
+    for r in t["oracle_lines"]:
+        oracles[r["oracle"]].append(rs(r["text"]))
+    out += slice_of("ORACLES", "The oracles, the special one first, then those of dat/oracles.txt; lines of each.",
+                    "&[&str]", ["&[" + ", ".join(o) + "]" for o in oracles])
+    passages = {}
+    for r in t["passage_lines"]:
+        passages.setdefault((r["title"], r["passage"]), []).append(rs(r["text"]))
+    items = []
+    for i, title in enumerate(t["titles"]):
+        ps = ", ".join("(%d, &[%s])" % (n, ", ".join(lines)) for (at, n), lines in passages.items() if at == i)
+        items.append("TributeTitle { section: %s, title: %s, count: %d, passages: &[%s] }"
+                     % (rs(title["section"]), rs(title["title"]), title["count"], ps))
+    out += """/// A `%title` of dat/tribute: its `%passage`s by number.
+pub struct TributeTitle {
+    pub section: &'static str,
+    pub title: &'static str,
+    /// The count in the title's line.
+    pub count: u32,
+    pub passages: &'static [(u32, &'static [&'static str])],
+}
+
+"""
+    out += slice_of("TRIBUTE", "The titles of dat/tribute, in the file's order.", "TributeTitle", items)
+    return out.rstrip("\n") + "\n"
+
+
 def render_options(t):
     """C's default of each boolean option the engine keeps (optlist.h)."""
     out = HEADER + "\n"
@@ -1130,6 +1171,8 @@ def main():
         "epitaphs.rs": render_epitaphs({"epitaphs": load("epitaphs.toml", "epitaphs")}),
         "display_words.rs": render_display_words({k: load("display_words.toml", k) for k in (
             "hcolors", "hliquids", "hallu_gods", "halu_trapnames", "bogusmons")}),
+        "achievements.rs": render_achievements({k: load("achievements.toml", k) for k in ("achievements", "livelog")}),
+        "lore.rs": render_lore({k: load("lore.toml", k) for k in ("oracle_lines", "titles", "passage_lines")}),
         "option_defaults.rs": render_options({"options": load("options.toml", "options")}),
         "rumors.rs": render_rumors({k: load("rumors.toml", k) for k in ("true_rumors", "false_rumors", "engravings")}),
         TYPES_OUT / "circles.rs": render_circles({k: load("circles.toml", k) for k in ("circle_data", "circle_start")}),

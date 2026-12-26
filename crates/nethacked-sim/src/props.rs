@@ -98,6 +98,12 @@ impl SimulationWorld {
         self.hero_props.get(p)
     }
 
+    /// C `Deaf`: from any source, or deaf by choice of conduct.
+    // C: youprop.h Deaf
+    pub fn deaf(&self) -> bool {
+        self.h_or_e(Prop::Deaf) || self.progress.history.roleplay.deaf
+    }
+
     /// C `Sick_resistance`: the intrinsic or worn resistance, or a suit of
     /// dragon scales or a dragon's form that defends against disease.
     // C: youprop.h Sick_resistance
@@ -163,8 +169,6 @@ impl SimulationWorld {
         Stone_resistance stone_resistance => StoneRes;
         // C: youprop.h Halluc_resistance
         Halluc_resistance halluc_resistance => HallucRes;
-        // C: youprop.h Deaf (u.uroleplay.deaf is not modelled)
-        Deaf deaf => Deaf;
         // C: youprop.h Fumbling
         Fumbling fumbling => Fumbling;
         // C: youprop.h Wounded_legs

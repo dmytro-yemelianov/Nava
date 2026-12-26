@@ -58,6 +58,7 @@ mod monster_command;
 mod rumors;
 mod steed;
 pub use memory::CLR_GRAY;
+pub mod history;
 pub mod mgear;
 mod mhitm;
 pub mod mhitm_ad;

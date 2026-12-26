@@ -45,6 +45,9 @@ pub struct Options {
     pub pickup_types: String,
     /// `flags.discosort`: the order of the `\` list, `o`, `s`, `c` or `a`.
     pub discosort: char,
+    /// `flags.vanq_sortmode`: the order of the vanquished (`VANQ_*`, 0 is by
+    /// monster level).
+    pub vanq_sortmode: u8,
 }
 
 impl Default for Options {
@@ -66,6 +69,7 @@ impl Default for Options {
             verbose: d::VERBOSE,
             pickup_types: String::new(),
             discosort: 'o',
+            vanq_sortmode: 0,
         }
     }
 }
