@@ -4,6 +4,9 @@
 
 use nethacked_arena::ActorId;
 use nethacked_data::{mondata, MonsterSpeciesId as Pm};
+use nethacked_i18n::monnam::{
+    SUPPRESS_HALLUCINATION, SUPPRESS_INVISIBLE, SUPPRESS_IT, SUPPRESS_SADDLE,
+};
 use nethacked_i18n::{DoorSmash, Lapidify, Messages};
 use nethacked_types::MResist;
 use nethacked_types::{Coord, DoorState, Tile};
@@ -145,8 +148,9 @@ impl SimulationWorld {
         };
         let amorphous = how == Lapidify::Coalesces;
         // construct a format string before transformation
-        let line =
-            Messages::lapidifying(&self.monster_view(mon), how, self.surface(at), self.locale);
+        let suppress = SUPPRESS_SADDLE | SUPPRESS_HALLUCINATION | SUPPRESS_INVISIBLE | SUPPRESS_IT;
+        let view = self.exact_view(mon, suppress);
+        let line = Messages::lapidifying(&view, how, self.surface(at), self.locale);
         let m = &mut self.arena.actors[mon];
         (m.mon.mcanmove, m.mon.mfrozen) = (true, 0);
         super::save::set_mon_min_mhpmax(m, 10);

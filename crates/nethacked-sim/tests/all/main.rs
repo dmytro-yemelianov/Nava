@@ -169,6 +169,7 @@ mod m8a_lore_tests;
 mod m8a_pages_tests;
 mod m8a_vanquished_tests;
 mod m8a_y1_tests;
+mod m8a_y3_tests;
 mod makemon_tests;
 mod map_object_tests;
 mod mattackm_tests;

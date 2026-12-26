@@ -85,10 +85,14 @@ impl SimulationWorld {
     fn boom_hero_dies(&mut self, b: &Boom, caught: Option<usize>, events: &mut Vec<GameEvent>) {
         let (uhim, uhis) = (self.uhim(), self.uhis());
         let killer = if b.olet == MON_EXPLODE {
+            // A blast within this one emptied svk.killer.name, and an imagined
+            // `str` does not restore it: done() makes "died" of it.
+            let emptied = b.do_hallu && b.blasts_ended != self.attack.mon_blasts_ended;
             // typed: C compares the text, !strcmp(str, "explosion"): an unseen
             // blast that no hallucination has named since (explode.c explode)
             match b.str == "explosion" {
                 true => Killer::an(&b.str),
+                false if emptied => Killer::an(""),
                 false => Killer::an(b.killer.as_deref().unwrap_or(&b.str)),
             }
         } else if b.olet == TRAP_EXPLODE {

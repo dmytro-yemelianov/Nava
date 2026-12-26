@@ -165,7 +165,7 @@ impl SimulationWorld {
             "killed"
         };
         // what was actually killed, even when unseen or imagined another
-        let view = self.monster_view(mon);
+        let view = self.exact_view(mon, EXACT_NAME);
         let name = x_monnam(&view, Article::The, None, EXACT_NAME, false, Locale::En);
         let line = match herodidit {
             true => format!("{killed} {name}{detail}{time}"),

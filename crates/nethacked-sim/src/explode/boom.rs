@@ -50,6 +50,8 @@ pub(super) struct Boom {
     pub(super) unmorphed: Option<String>,
     /// C `killr_buf`: what killed her, when a monster explodes.
     pub(super) killer: Option<String>,
+    /// `mon_blasts_ended` as the blast began.
+    pub(super) blasts_ended: u32,
     /// C `do_hallu`: the name of the monster is another one each time.
     pub(super) do_hallu: bool,
     pub(super) mask: [[u8; 3]; 3],
@@ -178,6 +180,7 @@ impl SimulationWorld {
             str: str.unwrap_or_default(),
             unmorphed,
             killer: monster.then(|| killer.to_string()),
+            blasts_ended: self.attack.mon_blasts_ended,
             do_hallu: monster && names_a_monster(killer) && self.hallucination(),
             mask,
             expltype,
