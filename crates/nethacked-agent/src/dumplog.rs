@@ -7,7 +7,7 @@ use nethacked_types::{Alignment, Locale};
 
 use crate::arms::skill_lines;
 use crate::endpages::{
-    attributes_page, conduct_page, lines_of_events, overview_page, vanquished_page,
+    attributes_page, conduct_page, genocided_page, lines_of_events, overview_page, vanquished_page,
 };
 use crate::rip::{death_text, hero_name, summary, tombstone};
 use crate::save::Greeting;
@@ -47,14 +47,14 @@ impl AgentSession {
         out.extend(overview);
         out.push(String::new());
         out.extend(or_none(
-            vanquished_page(w),
+            vanquished_page(w, true),
             w.vanquished().is_empty(),
             "no_vanquished",
             loc,
         ));
         out.push(String::new());
         out.extend(or_none(
-            w.genocided_page(true),
+            genocided_page(w, true),
             w.num_genocides() + w.num_extinct() == 0,
             "no_genocided",
             loc,

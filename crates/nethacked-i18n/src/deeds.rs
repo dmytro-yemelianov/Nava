@@ -228,3 +228,70 @@ impl Messages {
         }
     }
 }
+
+/// The lists of the vanquished and the genocided (C insight.c).
+impl Messages {
+    pub fn none_vanquished(locale: Locale) -> &'static str {
+        match locale {
+            Locale::En => "No creatures have been vanquished.",
+            Locale::Uk => "Жодної істоти не переможено.",
+        }
+    }
+
+    pub fn rider_heading(locale: Locale) -> &'static str {
+        match locale {
+            Locale::En => "Rider",
+            Locale::Uk => "Вершник",
+        }
+    }
+
+    /// C `set_vanq_order`: the question over its menu.
+    pub fn vanq_order_prompt(for_vanq: bool, locale: Locale) -> &'static str {
+        match (locale, for_vanq) {
+            (Locale::En, true) => "Sort order for vanquished monster counts (also genocided types)",
+            (Locale::En, false) => {
+                "Sort order for genocided monster types (also vanquished counts)"
+            }
+            (Locale::Uk, true) => "Порядок списку переможених істот (і винищених видів)",
+            (Locale::Uk, false) => "Порядок списку винищених видів (і переможених істот)",
+        }
+    }
+
+    /// C `vanqorders[][2]` in the hero's language.
+    pub fn vanq_order(en: &'static str, locale: Locale) -> &'static str {
+        if locale == Locale::En {
+            return en;
+        }
+        let uk = VANQ_ORDERS_UK.iter().find(|(order, _)| *order == en);
+        uk.map_or(en, |(_, uk)| uk)
+    }
+}
+
+/// The orders the menu offers.
+const VANQ_ORDERS_UK: [(&str, &str); 7] = [
+    (
+        "traditional: by monster level, by internal monster index",
+        "звичайний: за рівнем істоти, далі за внутрішнім номером",
+    ),
+    (
+        "by monster difficulty rating, by internal monster index",
+        "за складністю істоти, далі за внутрішнім номером",
+    ),
+    (
+        "alphabetically, first unique monsters, then others",
+        "за абеткою: спершу унікальні істоти, далі решта",
+    ),
+    ("alphabetically", "за абеткою"),
+    (
+        "by monster class, low to high level within class",
+        "за класом істоти, у класі від нижчого рівня до вищого",
+    ),
+    (
+        "by count, high to low, by internal index within tied count",
+        "за кількістю, від більшої до меншої, за рівної за внутрішнім номером",
+    ),
+    (
+        "by count, low to high, by internal index within tied count",
+        "за кількістю, від меншої до більшої, за рівної за внутрішнім номером",
+    ),
+];
