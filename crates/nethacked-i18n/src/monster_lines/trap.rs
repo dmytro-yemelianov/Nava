@@ -7,7 +7,7 @@ use nethacked_types::Locale;
 use crate::equipment::surface_uk;
 use crate::grammar::{an, cap_the, makeplural, the};
 use crate::monnam::{mon_nam, monnam_cap, MonsterView};
-use crate::{t_item, Gait, Messages};
+use crate::{t_item, Gait, Imagined, Messages};
 
 /// Why the hero touches the corpse she wields: C's `arg` of `selftouch`.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -46,6 +46,29 @@ pub enum Squeeze {
     Load,
     /// 3: Sokoban does not let her.
     Sokoban,
+}
+
+/// The place of `back_on_ground`: `ice` has the ice's words, `on` tells a
+/// surface from a cloud or the air.
+fn back_on_uk(surf: &str, ice: Option<(&str, &str, &str)>, on: bool, over: bool) -> String {
+    match surf {
+        _ if ice.is_some() => {
+            let (_, upon, above) = ice.unwrap_or_default();
+            match over {
+                true => format!("над {above} льодом"),
+                false => format!("на {upon} льоду"),
+            }
+        }
+        _ if on && over => format!("над {}", surface_over_uk(surf)),
+        "floor" | "ground" => "на твердій землі".into(),
+        "headstone" => "на надгробку".into(),
+        "bottom" => "на дні".into(),
+        "cloud" => "у хмарі".into(),
+        "air" => "в повітрі".into(),
+        "fountain" => "у фонтані".into(),
+        _ if on || surf == "doorway" => format!("на {}", surface_uk(surf)),
+        _ => format!("у {}", surface_uk(surf)),
+    }
 }
 
 impl Messages {
@@ -270,12 +293,14 @@ impl Messages {
     /// for a rescued hero "You find yourself ...". `surf` is C `surface`,
     /// `over` whether she levitates or flies. Ice has C `ice_descr`'s words
     /// ("thin ice"); "on" is of a surface, not of the cloud, the air, the
-    /// wall or the doorway.
+    /// wall or the doorway. `frozen` is C's `hliquid("water")` for the ice of
+    /// a hallucinating hero ("on thin frozen yoghurt").
     pub fn back_on_ground(
         rescued: bool,
         over: bool,
         verbose: bool,
         surf: &str,
+        frozen: Option<Imagined>,
         locale: Locale,
     ) -> String {
         let you_are_back = match (locale, rescued) {
@@ -297,6 +322,7 @@ impl Messages {
         let place = match locale {
             Locale::En => {
                 let surf = match surf {
+                    _ if frozen.is_some() => Self::seen_ice(surf, frozen),
                     _ if ice.is_some() || surf == "ice" => surf.to_string(),
                     _ if ground => "solid ground".to_string(),
                     "stairs" | "lava" | "bottom" | "air" => the(surf),
@@ -309,27 +335,18 @@ impl Messages {
                 };
                 format!("{preposit} {surf}")
             }
-            Locale::Uk if ice.is_some() => {
-                let (_, upon, above) = ice.copied().unwrap_or_default();
-                if over {
-                    format!("над {above} льодом")
-                } else {
-                    format!("на {upon} льоду")
-                }
-            }
-            Locale::Uk if on && over => format!("над {}", surface_over_uk(surf)),
-            Locale::Uk => match surf {
-                _ if ground => "на твердій землі".into(),
-                "headstone" => "на надгробку".into(),
-                "bottom" => "на дні".into(),
-                "cloud" => "у хмарі".into(),
-                "air" => "в повітрі".into(),
-                "fountain" => "у фонтані".into(),
-                _ if on || surf == "doorway" => format!("на {}", surface_uk(surf)),
-                _ => format!("у {}", surface_uk(surf)),
-            },
+            Locale::Uk => back_on_uk(surf, ice.copied(), on, over),
         };
         format!("{you_are_back} {place}.")
+    }
+
+    /// C `ice_descr` (pager.c:634, :646): `ice` is "ice", "thin ice" ..; to a
+    /// hallucinating hero it is another liquid that is `frozen`.
+    pub fn seen_ice(ice: &str, frozen: Option<Imagined>) -> String {
+        match frozen {
+            Some(liquid) => ice.replace("ice", &format!("frozen {}", liquid.en())),
+            None => ice.into(),
+        }
     }
 
     /// C `rescued_from_terrain` (trap.c:5026): saved from drowning, and still

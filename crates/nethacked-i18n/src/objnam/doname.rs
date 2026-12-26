@@ -371,7 +371,7 @@ fn shine_words(o: &ObjView, locale: Locale) -> Option<String> {
     let in_hand = matches!(o.worn, WornPhrase::InHand { .. });
     match o.shine.as_ref()? {
         Shine::Warns(strength, color) if in_hand => {
-            Some(Messages::glowing_note(*strength, color, locale))
+            Some(Messages::glowing_note(*strength, *color, locale))
         }
         Shine::Lit(light) if in_hand || o.typ.class == ItemClass::Armor => {
             Some(Messages::lit_note(*light, locale))

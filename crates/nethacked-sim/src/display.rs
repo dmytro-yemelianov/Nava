@@ -56,6 +56,10 @@ impl DisplaySource for Shared {
     fn recorded(&self, helper: Helper) -> Option<Word> {
         self.state().words.as_mut().map(|words| words.next(helper))
     }
+
+    fn halu_gname(&self) -> String {
+        crate::imagined::halu_gname(self)
+    }
 }
 
 /// The world's display stream.
@@ -98,6 +102,11 @@ impl DisplayStream {
     /// The word a replayed trace has for this call of `helper`.
     pub(crate) fn recorded(&self, helper: Helper) -> Option<Word> {
         self.0.recorded(helper)
+    }
+
+    /// The stream as the word helpers read it.
+    pub(crate) fn source(&self) -> &dyn DisplaySource {
+        &*self.0
     }
 
     /// C `bogusmon(buf, code)`: a made-up monster and its prefix code.

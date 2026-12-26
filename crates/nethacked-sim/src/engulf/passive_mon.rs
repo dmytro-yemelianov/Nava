@@ -91,7 +91,7 @@ impl SimulationWorld {
             let yours = self.hero.upolyd();
             say(
                 events,
-                &Messages::splashed_by_your_acid(&view, yours, self.locale),
+                &Messages::splashed_by_your_acid(&view, yours, self.hliquid("acid"), self.locale),
             );
             if self.resists_elem(mon, Prop::AcidRes) {
                 let who = nethacked_i18n::monnam::monnam_cap(&view, self.locale);
@@ -260,7 +260,6 @@ impl SimulationWorld {
     /// C `passivemm(magr, mdef, mhitb, mdead, mwep)`: `mdef`'s passive
     /// attack answers `magr`'s blow; `mdead` is `M_ATTK_DEF_DIED` when the
     /// blow killed it.
-    // not modelled: hliquid, a hallucinating hero's liquid (M8)
     // C: mhitm.c passivemm
     pub fn passivemm(
         &mut self,
@@ -324,7 +323,11 @@ impl SimulationWorld {
         if mhitb && self.rn2(2) == 0 {
             let (a, d) = (self.monster_view(magr), self.monster_view(mdef));
             if seen(self) {
-                say(events, &Messages::splashed_by_mon_acid(&a, &d, self.locale));
+                let acid = self.hliquid("acid");
+                say(
+                    events,
+                    &Messages::splashed_by_mon_acid(&a, &d, acid, self.locale),
+                );
             }
             if self.resists_elem(magr, Prop::AcidRes) {
                 if seen(self) {

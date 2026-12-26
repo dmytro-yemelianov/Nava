@@ -24,6 +24,8 @@ pub enum GasLook {
     Color(u32),
     /// An index of `blindgas`.
     Felt(u32),
+    /// C `hcolor(NULL)`.
+    Imagined(crate::Imagined<'static>),
 }
 
 impl GasLook {
@@ -52,6 +54,7 @@ impl GasLook {
             Felt(3) => ("chilling", "холодного"),
             Felt(4) => ("acrid", "їдкого"),
             Felt(_) => ("biting", "пекучого"),
+            GasLook::Imagined(hue) => (hue.en(), hue.uk("ультрафіолетового")),
         }
     }
 }

@@ -3,7 +3,7 @@
 use nethacked_types::Locale;
 
 use super::pick;
-use crate::Messages;
+use crate::{Imagined, Messages};
 
 /// Why a spell is not cast, or what its caster is told before it is.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -213,10 +213,16 @@ impl Messages {
 
     /// `cast_protection`: "The %s around you begins to shimmer with a golden
     /// haze.", with C's word for what is `around` her.
-    pub fn haze_shimmers(around: &str, locale: Locale) -> String {
+    pub fn haze_shimmers(around: &str, golden: Imagined, locale: Locale) -> String {
         match locale {
-            Locale::En => format!("The {around} around you begins to shimmer with a golden haze."),
-            Locale::Uk => "Усе довкола вас починає мерехтіти золотистим серпанком.".into(),
+            Locale::En => {
+                let haze = crate::grammar::an(golden.en());
+                format!("The {around} around you begins to shimmer with {haze} haze.")
+            }
+            Locale::Uk => format!(
+                "Усе довкола вас починає мерехтіти {} серпанком.",
+                golden.uk("золотистим")
+            ),
         }
     }
 

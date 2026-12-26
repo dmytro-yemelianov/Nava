@@ -51,6 +51,7 @@ mod ritual; // the invocation (M6c R1)
 mod seduce; // a foocubus's seduction
 mod shk; // the shopkeeper (S1)
 mod sink; // sinks, and what she may drink from or dip into (M6a F1)
+mod sink_ring;
 mod sit; // sitting, thrones and eggs (M6a F2)
 mod speech; // a gremlin in the light, a freed prisoner (M7c Y3)
 pub use speech::Wail;
@@ -117,9 +118,10 @@ pub use ray::ZhituLine;
 pub(crate) use reach::whip_killer_uk;
 pub use reach::{HookEnd, LeaderLine, ReachLine, WhipBlow, WhipWrap, Yank};
 pub(crate) use rider::riding_killer_uk;
-pub use rider::{Plucks, RiderLine, SaddleGlow};
+pub use rider::{Plucks, RiderLine};
 pub use seduce::{Endearment, NightLine, TakeOffWhy};
 pub use sink::{BackUp, DipInto, DrinkFrom, SinkLine, Tap};
+pub use sink_ring::RingLine;
 pub use sit::{SitLine, ThroneLine};
 pub use status::{BodySize, StatusFigures, StatusNote};
 pub use steed::{DismountLine, KickSteed, MountLine, SaddleLine};
@@ -132,7 +134,7 @@ pub use turn::{DoorChange, Draft, Hearing, InLava, Locks, Sense, Stop};
 pub(crate) use untrap::parts_uk;
 pub use untrap::{CantUntrap, Disarmed, UntrapLine, WebCut};
 pub use untrap_help::LetGoBy;
-pub use water::{BoulderPlugs, FloorLine, LiquidLine, WaterPlace, ZapLine};
+pub use water::{BoulderPlugs, FloorLine, LiquidLine, SeenWater, WaterPlace, ZapLine};
 pub use wizard::Warmth;
 pub use zap::{CasterLine, JumpLine, LegWork, ThrowLine};
 pub use zap::{DoorMagic, Fleshier, LitField, Revealed, Shatters};

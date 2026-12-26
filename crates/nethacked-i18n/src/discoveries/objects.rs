@@ -6,7 +6,7 @@
 use nethacked_types::Locale;
 
 use crate::grammar::{cap_the, otense, s_suffix, the};
-use crate::{capitalize_first, Messages};
+use crate::{capitalize_first, Imagined, Messages};
 
 /// C's "candles" or "candle".
 pub(crate) fn candles(n: u32, locale: Locale) -> &'static str {
@@ -65,12 +65,15 @@ impl Messages {
     }
 
     /// C `potion_dip`: "The mixture looks %s.", the look of the new type.
-    pub fn mixture_looks(descr: &str, locale: Locale) -> String {
+    pub fn mixture_looks(descr: Imagined, locale: Locale) -> String {
         match locale {
-            Locale::En => format!("The mixture looks {descr}."),
+            Locale::En => format!("The mixture looks {}.", descr.en()),
             Locale::Uk => format!(
                 "Вигляд суміші: {}.",
-                crate::objnam::look_text_uk(nethacked_types::ItemClass::Potion, descr)
+                descr.uk(&crate::objnam::look_text_uk(
+                    nethacked_types::ItemClass::Potion,
+                    descr.truth()
+                ))
             ),
         }
     }

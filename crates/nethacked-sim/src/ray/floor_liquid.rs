@@ -148,7 +148,8 @@ impl SimulationWorld {
             // For now, don't let WATER freeze.
             if see_it {
                 let line = Messages::freezes_for_a_moment(lavawall, self.locale);
-                say(events, line);
+                let truth = if lavawall { "lava" } else { "water" };
+                self.say_hliquid(line, truth, events);
             } else if let Some(you) = self.you_hear() {
                 say(events, &Messages::hears_crackling(you, true, self.locale));
             }
@@ -169,11 +170,13 @@ impl SimulationWorld {
         self.bury_objs(at, events);
         if see_it {
             if lava {
-                self.norep(events, ZapLine::LavaSolidifies.text(self.locale));
+                let line = ZapLine::LavaSolidifies.text(self.locale);
+                self.norep(events, &self.hliquid("lava").in_line(line, self.locale));
             } else if moat {
                 self.norep(events, &Messages::bridged_with_ice(what, self.locale));
             } else {
-                self.norep(events, ZapLine::WaterFreezes.text(self.locale));
+                let line = ZapLine::WaterFreezes.text(self.locale);
+                self.norep(events, &self.hliquid("water").in_line(line, self.locale));
             }
         } else if let Some(you) = self.you_hear().filter(|_| !lava) {
             say(events, &Messages::hears_crackling(you, false, self.locale));

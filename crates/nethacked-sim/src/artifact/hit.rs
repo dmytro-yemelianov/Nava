@@ -6,7 +6,7 @@ use nethacked_data::artifacts::{SPFX_BEHEAD, SPFX_DRLI};
 use nethacked_data::mondata::{amorphous, bigmonst, has_head, noncorporeal, nonliving};
 use nethacked_data::MonsterSpeciesId as Pm;
 use nethacked_i18n::grammar::the;
-use nethacked_i18n::{ArtiBlow, Brand, Messages};
+use nethacked_i18n::{ArtiBlow, Brand, Imagined, Messages};
 use nethacked_types::DamageType;
 
 use crate::events::GameEvent;
@@ -241,12 +241,16 @@ impl SimulationWorld {
         true
     }
 
-    /// "The black blade" of Stormbringer (`None`), or the artifact's name.
-    fn drainer(&mut self, otmp: ItemId) -> Option<String> {
+    /// The colour of Stormbringer's blade, or else the artifact's name.
+    // C: part of `artifact_hit` (artifact.c)
+    fn drainer(&mut self, otmp: ItemId) -> Result<String, Imagined<'static>> {
         // distant_name for possible side-effects even if the result won't
         // be printed
         let name = self.distant_name(otmp, nethacked_i18n::objnam::xname);
-        (!self.is_art(Some(otmp), "ART_STORMBRINGER")).then(|| the(&name))
+        match self.is_art(Some(otmp), "ART_STORMBRINGER") {
+            true => Err(self.hcolor("black")),
+            false => Ok(the(&name)),
+        }
     }
 
     /// Stormbringer and the Staff of Aesculapius take a level of a monster;
@@ -269,7 +273,7 @@ impl SimulationWorld {
         }
         if hit.vis {
             let by = self.drainer(hit.otmp);
-            let by = by.as_deref();
+            let by = by.as_deref().map_err(|black| *black);
             self.say_arti(hit, ArtiBlow::Draws { by, force }, events);
         }
         if m_lev == 0 {
@@ -305,7 +309,7 @@ impl SimulationWorld {
             self.say_arti(hit, ArtiBlow::DrainFelt { unholy, force }, events);
         } else {
             let by = self.drainer(hit.otmp);
-            let by = by.as_deref();
+            let by = by.as_deref().map_err(|black| *black);
             self.say_arti(hit, ArtiBlow::Draws { by, force }, events);
         }
         self.losexp(Some("life drainage"), events);

@@ -74,7 +74,10 @@ impl SimulationWorld {
             }
             _ if sym == S_cloud => self.cloud_words(),
             _ if [S_pool, S_water, S_lava, S_lavawall, S_ice].contains(&sym) => {
-                self.waterbody_name(c).en()
+                match self.true_waterbody(c).en() {
+                    std::borrow::Cow::Borrowed(name) => name,
+                    std::borrow::Cow::Owned(_) => "water", // only an imagined one
+                }
             }
             _ => MAP_SYMS[sym].explain,
         };

@@ -2,7 +2,7 @@
 
 use nethacked_arena::{ActorId, ItemId};
 use nethacked_data::{ItemKindId as K, WornMask};
-use nethacked_i18n::Messages;
+use nethacked_i18n::{Imagined, Messages};
 use nethacked_types::{Coord, DoorState, Tile, TrapType};
 
 use super::effects::{TRAP_EFFECT_FINISHED, TRAP_KILLED_MON};
@@ -276,7 +276,9 @@ impl SimulationWorld {
         };
         self.level.set_tile(trap, liquid);
         let seen = self.cansee(trap);
-        let fillmsg = seen.then(|| Messages::hole_fills_with(self.locale));
+        let loc = self.locale;
+        let line = move |seen: Imagined| Messages::hole_fills_with(seen, loc);
+        let fillmsg = seen.then_some(&line as &dyn Fn(_) -> _);
         self.liquid_flow(trap, typ, Some(trap), fillmsg, events);
     }
 

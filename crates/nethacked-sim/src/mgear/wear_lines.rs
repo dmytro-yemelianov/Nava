@@ -47,10 +47,9 @@ impl SimulationWorld {
         if autocurse {
             let item = self.simpleonames(best);
             let plural = self.is_plural(best);
-            say(
-                events,
-                &Messages::mon_armor_glows_black(mon, &item, plural, self.locale),
-            );
+            let black = self.hcolor("black");
+            let line = Messages::mon_armor_glows_black(mon, &item, plural, black, self.locale);
+            say(events, &line);
         }
     }
 

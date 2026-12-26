@@ -6,7 +6,7 @@ use nethacked_types::Locale;
 
 use crate::grammar::{an, cap_the, s_suffix, the, vtense};
 use crate::monnam::{mon_nam, monnam_cap, MonsterView};
-use crate::{capitalize_first, Hearing, Messages, MonGender, MonHand};
+use crate::{capitalize_first, Hearing, Imagined, Messages, MonGender, MonHand};
 
 mod hurtle;
 
@@ -235,10 +235,10 @@ impl Messages {
     }
 
     /// C `ohitmon` (mthrowu.c:439): "The acid burns the newt!"
-    pub fn ohitmon_acid_burns(mon: &MonsterView, locale: Locale) -> String {
+    pub fn ohitmon_acid_burns(mon: &MonsterView, acid: Imagined, locale: Locale) -> String {
         let who = mon_nam(mon, locale);
         match locale {
-            Locale::En => format!("The acid burns {who}!"),
+            Locale::En => format!("The {} burns {who}!", acid.en()),
             Locale::Uk => format!("Кислота обпікає {who}!"),
         }
     }

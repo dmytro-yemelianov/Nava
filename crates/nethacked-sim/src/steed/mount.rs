@@ -161,7 +161,7 @@ impl SimulationWorld {
         }
         let swims = self.mdat(mtmp).is_some_and(is_swimmer);
         if self.plight.uinwater && !swims {
-            self.mount_says(MountLine::UnderWater, events);
+            self.mount_says(MountLine::UnderWater(self.hliquid("water")), events);
             return false;
         }
         if !self.can_saddle(mtmp) || !self.can_ride(mtmp) {

@@ -6,7 +6,7 @@ use nethacked_data::attack_tables::EXPL_MAGICAL;
 use nethacked_data::mondata::{is_clinger, is_floater, is_flyer};
 use nethacked_data::{ItemKindId as K, MonsterSize};
 use nethacked_dungeon::room::rtype::SHOPBASE;
-use nethacked_i18n::{DigFail, HeldByPet, Messages};
+use nethacked_i18n::{DigFail, HeldByPet, Imagined, Messages};
 use nethacked_types::{Coord, DbUnder, Locale, Tile, TrapType};
 
 use super::check::{DigBy, DigCheck};
@@ -338,16 +338,15 @@ impl SimulationWorld {
         let loc = self.locale;
         let mut dug = false;
         if trap.is_some_and(|t| undestroyable_trap(t) || nohole) || hard_rock {
-            say(
-                events,
-                &Messages::hole_too_hard(self.surface(at), there, loc),
-            );
+            let surf = self.surface(at);
+            say(events, &Messages::hole_too_hard(surf, there, loc));
         } else if trap.is_some_and(is_magical_trap) {
             let dam = 20 + self.d(3, 6) as i32;
             self.explode(at, 0, dam, TRAP_EXPLODE, EXPL_MAGICAL, events);
             self.deltrap(at, events);
         } else if under.is_pool() || under.is_lava() {
-            say(events, &Messages::liquid_sloshes(under.is_lava(), loc));
+            let liquid = self.hliquid(if under.is_lava() { "lava" } else { "water" });
+            say(events, &Messages::liquid_sloshes(liquid, loc));
             self.wake_nearby(false, events); // splashing
         } else if bridge {
             dug = self.dig_at_bridge(at, pit_only, events);
@@ -394,7 +393,8 @@ impl SimulationWorld {
         };
         let lava = liquid.is_lava();
         self.set_db_under(at, if lava { DbUnder::Lava } else { DbUnder::Moat });
-        let fill = Messages::hole_fills(lava, self.locale);
+        let loc = self.locale;
+        let fill = move |seen: Imagined| Messages::hole_fills(seen, loc);
         self.liquid_flow(at, typ, trap.map(|_| at), Some(&fill), events);
         true
     }
@@ -449,7 +449,8 @@ impl SimulationWorld {
         // C clears lev->flags here; what the square becomes has none
         if let Some(liquid) = super::liquid::liquid_tile(typ) {
             if !self.furniture_handled(at, true, events) {
-                let fill = Messages::hole_fills(liquid.is_lava(), self.locale);
+                let loc = self.locale;
+                let fill = move |seen: Imagined| Messages::hole_fills(seen, loc);
                 self.level.set_tile(at, liquid);
                 self.liquid_flow(at, typ, trap.map(|_| at), Some(&fill), events);
             }

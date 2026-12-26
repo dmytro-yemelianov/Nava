@@ -102,7 +102,6 @@ impl SimulationWorld {
 
     /// C `intervene()`: trouble for the poor shmuck who actually managed to
     /// do in the Wizard; on the Astral Plane neither nerves nor his return.
-    // not modelled: hcolor of a hallucinating hero, from the display RNG (M8)
     // C: wizard.c intervene
     pub fn intervene(&mut self, events: &mut Vec<GameEvent>) {
         let astral = self.at_level(self.dungeon.topology.astral_level);
@@ -112,7 +111,10 @@ impl SimulationWorld {
             0 | 1 => say(events, Messages::vaguely_nervous(self.locale)),
             2 => {
                 if !self.blind() {
-                    say(events, &Messages::black_glow("black", self.locale));
+                    say(
+                        events,
+                        &Messages::black_glow(self.hcolor("black"), self.locale),
+                    );
                 }
                 self.rndcurse(events);
             }

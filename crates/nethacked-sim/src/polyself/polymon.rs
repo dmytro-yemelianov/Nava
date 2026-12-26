@@ -373,8 +373,8 @@ impl SimulationWorld {
             }
             self.reset_utrap(true, events);
         } else if likes_lava(mdat) && trapped(self, UTrapType::Lava) {
-            // not modelled: hliquid("lava") of a hallucinating hero (M8)
-            self.form_line(Line::LavaSoothes("lava"), events);
+            let lava = self.hliquid("lava").en();
+            self.form_line(Line::LavaSoothes(lava), events);
             self.reset_utrap(true, events);
         }
         if shapeless(mdat) {

@@ -37,6 +37,7 @@ pub mod helpless;
 pub mod hero_marks;
 mod hunger;
 mod identify;
+mod imagined;
 mod invent;
 mod jump;
 #[cfg(all(test, feature = "oracle"))]

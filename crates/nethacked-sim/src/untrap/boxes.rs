@@ -271,11 +271,13 @@ impl SimulationWorld {
     }
 
     /// C `rndcolor()`: a colour's name; `NO_COLOR` is "colorless".
-    // not modelled: hcolor of a hallucinating hero, by the display's own
-    // generator (M8)
-    // C: trap.c rndcolor
+    // C: do_name.c rndcolor
     fn rndcolor(&mut self) -> GasLook {
-        GasLook::Color(self.rn2(CLR_MAX))
+        let k = self.rn2(CLR_MAX);
+        match self.hallucination() {
+            true => GasLook::Imagined(self.any_hcolor()),
+            false => GasLook::Color(k),
+        }
     }
 
     /// The shop of the box at `at`, if its keeper is there.

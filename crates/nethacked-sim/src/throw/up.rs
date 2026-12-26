@@ -328,12 +328,13 @@ impl SimulationWorld {
     /// `hitfloor`'s surface: a seen trap might keep the object where it is.
     // C: dothrow.c hitfloor
     fn floor_or_edge(&self, at: Coord) -> &'static str {
+        let surf = self.surface(at);
         let trap = self.level.traps.get(&at).filter(|t| t.tseen);
         match trap.map(|t| t.trap_type) {
             Some(TrapType::TrapDoor) => "trap door",
             Some(TrapType::Hole) => "edge of the hole",
             Some(TrapType::Pit | TrapType::SpikedPit) => "edge of the pit",
-            _ => self.surface(at),
+            _ => surf,
         }
     }
 }

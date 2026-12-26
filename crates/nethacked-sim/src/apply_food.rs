@@ -31,7 +31,6 @@ const HORN_CURES: [Prop; 7] = [
 impl SimulationWorld {
     /// C `flip_through_book(obj)`: what the pages of a book she applies are
     /// like; whether it took the move.
-    // not modelled: hcolor, the colour a hallucinating hero sees (M8)
     // C: apply.c flip_through_book
     pub(crate) fn flip_through_book(&mut self, obj: ItemId, events: &mut Vec<GameEvent>) -> bool {
         use FoodToolLine as L;
@@ -49,7 +48,10 @@ impl SimulationWorld {
                 return true;
             }
             match blind {
-                false => Messages::pages_glow_red(loc),
+                false => {
+                    self.say_hcolor(Messages::pages_glow_red(loc), "red", events);
+                    return true;
+                }
                 true => L::PagesTremble.text(loc),
             }
         } else if blind {

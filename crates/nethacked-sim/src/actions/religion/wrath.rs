@@ -246,12 +246,13 @@ impl SimulationWorld {
         self.losexp(None, events);
     }
 
-    // not modelled: hcolor's random color of a hallucination (display RNG, M8)
     // C: part of `angrygods` (pray.c)
     fn god_curses(&mut self, resp_god: Alignment, events: &mut Vec<GameEvent>) {
         self.gods_angry(resp_god, events);
         if !self.blind() && !self.h_or_e(Prop::Antimagic) {
-            self.wrath_line(WrathLine::BlackGlow, events);
+            let line = WrathLine::BlackGlow.text(self.locale);
+            let black = self.hcolor("black");
+            say(events, &black.an_in_line(line, self.locale));
         }
         if self.rn2(2) != 0 || self.attrcurse_prop(events).is_none() {
             self.rndcurse(events);

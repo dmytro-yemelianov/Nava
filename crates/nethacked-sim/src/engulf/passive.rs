@@ -206,7 +206,6 @@ impl SimulationWorld {
     }
 
     /// C `passive`'s `AD_ACID` that splashes the hero.
-    // not modelled: hliquid, a hallucinating hero's liquid (M8)
     // C: part of uhitm.c passive
     fn passive_acid(&mut self, mon: ActorId, tmp: i32, events: &mut Vec<GameEvent>) {
         if self.blind() || !self.options.verbose {
@@ -216,7 +215,11 @@ impl SimulationWorld {
             );
         } else {
             let view = self.monster_view(mon);
-            say(events, &Messages::splashed_by_acid(&view, self.locale));
+            let acid = self.hliquid("acid");
+            say(
+                events,
+                &Messages::splashed_by_acid(&view, acid, self.locale),
+            );
         }
         if !self.acid_resistance() {
             self.mdamageu(mon, tmp, events);

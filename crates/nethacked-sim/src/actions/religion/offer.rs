@@ -190,10 +190,10 @@ impl SimulationWorld {
     }
 
     /// She leaves the dungeon in a cloud of smoke.
-    // not modelled: hcolor, another color for a hallucinating hero (M8)
     // C: pray.c offer_real_amulet
     fn smoke_takes_her(&mut self, color: SmokeColor, events: &mut Vec<GameEvent>) {
-        say(events, Messages::cloud_of_smoke(color, self.locale));
+        let line = Messages::cloud_of_smoke(color, self.locale);
+        self.say_hcolor(line, color.name(), events);
         events.extend(self.end_game(EndHow::Escaped, Killer::default()));
     }
 

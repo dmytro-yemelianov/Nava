@@ -5,7 +5,7 @@
 use nethacked_data::mondata::{ceiling_hider, is_clinger, is_floater, is_flyer};
 use nethacked_data::props::intrinsic::FROMOUTSIDE;
 use nethacked_data::{ItemKindId, Prop};
-use nethacked_i18n::{ing_suffix, LiquidLine, Messages, WaterPlace};
+use nethacked_i18n::{ing_suffix, LiquidLine, Messages, SeenWater, WaterPlace};
 use nethacked_types::{Coord, Tile};
 
 use crate::attack_state::PlnMsg;
@@ -29,9 +29,28 @@ impl SimulationWorld {
 
     /// C `waterbody_name(x, y)`: what the liquid or the ice at `at` is
     /// called.
-    // not modelled: hliquid's hallucinated liquids, "frozen" and "deep" (M8)
     // C: pager.c waterbody_name
     pub(crate) fn waterbody_name(&self, at: Coord) -> WaterPlace {
+        let place = self.true_waterbody(at);
+        let hallucinate = self.hallucination() && self.game_end().is_none();
+        let (seen, truth) = match place {
+            _ if !hallucinate => return place,
+            WaterPlace::MoltenLava => (SeenWater::Molten, "lava"),
+            WaterPlace::Ice => (SeenWater::Frozen, "water"),
+            WaterPlace::Pool => (SeenWater::PoolOf, "water"),
+            WaterPlace::Moat | WaterPlace::ShallowSea | WaterPlace::Swamp | WaterPlace::Pond => {
+                (SeenWater::Deep, "water")
+            }
+            WaterPlace::WallOfWater => (SeenWater::WallOf, "water"),
+            WaterPlace::WallOfLava => (SeenWater::WallOf, "lava"),
+            WaterPlace::LimitlessWater | WaterPlace::Water | WaterPlace::Seen(..) => return place,
+        };
+        WaterPlace::Seen(seen, self.hliquid(truth))
+    }
+
+    /// `waterbody_name` of a hero who does not hallucinate; it draws nothing.
+    // C: pager.c waterbody_name
+    pub(crate) fn true_waterbody(&self, at: Coord) -> WaterPlace {
         let top = &self.dungeon.topology;
         match self.surface_at(at) {
             Tile::Lava => WaterPlace::MoltenLava,
@@ -155,15 +174,15 @@ impl SimulationWorld {
             self.say_flagged(events, line, PlnMsg::BackOnGround);
         } else if !self.is_pool(here) {
             match self.level.get_tile(here).is_lava() {
-                true => self.liquid_line(LiquidLine::LeaveWater, events), // oops!
+                true => self.hliquid_line(LiquidLine::LeaveWater, "water", events), // oops!
                 false => self.back_on_ground(false, events),
             }
         } else if self.is_waterlevel() {
             return; // still in the water
         } else if self.levitation() {
-            self.liquid_line(LiquidLine::PopOut, events);
+            self.hliquid_line(LiquidLine::PopOut, "water", events);
         } else if self.flying() {
-            self.liquid_line(LiquidLine::FlyOut, events);
+            self.hliquid_line(LiquidLine::FlyOut, "water", events);
         } else if self.wwalking() {
             self.liquid_line(LiquidLine::RiseAbove, events);
         } else {

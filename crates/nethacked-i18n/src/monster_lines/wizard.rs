@@ -9,7 +9,7 @@ use nethacked_types::Locale;
 
 use crate::grammar::s_suffix;
 use crate::monnam::{mon_nam, monnam_cap, y_monnam_cap, MonsterView};
-use crate::{capitalize_first, Hearing, Messages};
+use crate::{capitalize_first, Hearing, Imagined, Messages};
 
 /// How near a magic portal is by the Amulet of Yendor (wizard.c:74-86).
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -70,17 +70,10 @@ impl Messages {
     }
 
     /// C `intervene` (wizard.c:797); `color` is C's `hcolor(NH_BLACK)`.
-    pub fn black_glow(color: &str, locale: Locale) -> String {
+    pub fn black_glow(black: Imagined, locale: Locale) -> String {
         match locale {
-            Locale::En => format!("You notice a {color} glow surrounding you."),
-            Locale::Uk => {
-                let color = if color == "black" {
-                    "чорне"
-                } else {
-                    color
-                };
-                format!("Ви помічаєте {color} сяйво навколо себе.")
-            }
+            Locale::En => format!("You notice a {} glow surrounding you.", black.en()),
+            Locale::Uk => format!("Ви помічаєте {} сяйво навколо себе.", black.uk("чорне")),
         }
     }
 

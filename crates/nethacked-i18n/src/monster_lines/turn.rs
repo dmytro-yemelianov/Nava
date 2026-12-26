@@ -6,7 +6,7 @@ use nethacked_types::Locale;
 
 use crate::grammar::s_suffix;
 use crate::monnam::{adjmonnam_cap, mon_nam, monnam_cap, y_monnam, y_monnam_cap, MonsterView, Sex};
-use crate::{capitalize_first, Messages};
+use crate::{capitalize_first, Imagined, Messages};
 
 /// How the hero learns of a thing: C `You_see`, `You_hear`, `You_feel`
 /// (pline.c).
@@ -374,10 +374,13 @@ impl Messages {
     }
 
     /// C `minliquid_core` (mon.c:1091): the engulfer of the hero drowns.
-    pub fn engulfer_sinks(mon: &MonsterView, locale: Locale) -> String {
+    pub fn engulfer_sinks(mon: &MonsterView, water: Imagined, locale: Locale) -> String {
         let who = monnam_cap(mon, locale);
         match locale {
-            Locale::En => format!("{who} sinks as water rushes in and flushes you out."),
+            Locale::En => format!(
+                "{who} sinks as {} rushes in and flushes you out.",
+                water.en()
+            ),
             Locale::Uk => format!("{who} тоне, вода вривається й вимиває вас назовні."),
         }
     }

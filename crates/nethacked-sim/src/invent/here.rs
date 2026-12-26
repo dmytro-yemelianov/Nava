@@ -42,7 +42,7 @@ impl SimulationWorld {
         } else if !skip_objects && !trap.is_empty() {
             say(events, &Messages::there_is_here(&trap, loc));
         }
-        let mut feature = self.dfeature_at(here);
+        let mut feature = self.feature_here(here);
         let had_feature = feature.is_some();
         if blind && !self.feel_floor(here, &mut feature, events) {
             return Vec::new();
@@ -224,13 +224,15 @@ impl SimulationWorld {
             Tile::Altar { .. } => say(events, Messages::try_to_feel_here(loc)),
             // C `force_decor` names the ice first
             Tile::Ice { .. } => {
-                if let Some(f) = feature.take() {
+                feature.take();
+                if let Some(f) = self.feature_here(here) {
                     say(events, &Messages::there_is_here(&f, loc));
                 }
                 say(events, Messages::try_to_feel_on_it(loc));
             }
             tile => {
-                let on = (self.can_reach_floor(true)).then(|| self.surface(here));
+                let surf = self.surface(here);
+                let on = self.can_reach_floor(true).then_some(surf);
                 say(events, &Messages::try_to_feel(on, loc));
                 // C: a dfeature equal to `surface`, the doorway, is not repeated
                 let doorway = DoorState::NoDoor;
@@ -244,6 +246,21 @@ impl SimulationWorld {
             say(events, Messages::cant_reach_it(loc));
         }
         reach
+    }
+
+    /// `dfeature_at` as she sees it: the ice under a hallucinating hero is a
+    /// frozen liquid, which every call draws.
+    // C: invent.c dfeature_at; pager.c ice_descr
+    fn feature_here(&self, c: Coord) -> Option<String> {
+        match self.level.get_tile(c).is_ice() {
+            true => match self.frozen_liquid(c) {
+                Some(frozen) if self.locale == Locale::En => {
+                    Some(Messages::seen_ice(self.ice_descr(c), Some(frozen)))
+                }
+                _ => self.dfeature_at(c),
+            },
+            false => self.dfeature_at(c),
+        }
     }
 
     /// C `dfeature_at(x, y, buf)`: the dungeon feature worth naming at `c`.

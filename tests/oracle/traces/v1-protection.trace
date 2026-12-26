@@ -24,7 +24,7 @@
 # debug_flags: mongen=on hunger=off
 # seed: 1165989427
 # now: 1797163200
-# script-hash: 312e0e49d0cb33e0
+# script-hash: 781bee05c5cea613
 # end-St: 10
 # end-Dx: 17
 # end-Co: 11
@@ -71,7 +71,7 @@ level stair 70,18 up=1 ladder=0 to=7,5 traversed=0
 level floor
 level regions n=0 list=[]
 level timers n=0 list=[]
-hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=30 str=10 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=71 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=343 umonster=343 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=343 race=260 gold=0 ux0=55 uy0=3 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=500 uenmax=500 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=12 ublessed=0 multi=0 mon_moving=0 int=25 wis=7 dex=17 con=11 cha=12 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[23,0,0,100]] track={"cnt":0,"pnt":0,"sq":[]} pack=[]
+hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=30 str=10 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=71 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=343 umonster=343 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=343 race=260 gold=0 ux0=55 uy0=3 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=500 uenmax=500 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=12 ublessed=0 multi=0 mon_moving=0 int=25 wis=7 dex=17 con=11 cha=12 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[23,0,0,100]] track={"cnt":0,"pnt":0,"sq":[]} spells=[[403,1,20000]] skills=[[1,1,4,0],[2,1,3,0],[3,1,3,0],[5,1,2,0],[10,1,3,0],[11,1,2,0],[15,2,4,20],[16,1,3,0],[17,1,2,0],[18,1,2,0],[21,1,3,0],[23,1,4,0],[24,1,2,0],[28,2,4,20],[29,1,3,0],[30,1,4,0],[31,2,3,20],[32,1,3,0],[33,1,4,0],[34,1,4,0],[35,1,2,0],[37,1,2,0]] weaponslots=0 skillsadvanced=0 mh=0 mhmax=0 mtimedone=0 ulevelmax=1 macurr=[0,0,0,0,0,0] mamax=[0,0,0,0,0,0] amax=[10,25,7,17,11,12] uhpinc=[12,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0] ueninc=[6,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0] uspellprot=0 usptime=0 uspmtime=0 ugifts=0 lastinvnr=51 umconf=0 pack=[]
 cmd key Z
 menu     Name                 Level Category     Fail Retention  turns
 menu protection             1   clerical       0%      100%  20000
@@ -84,12 +84,12 @@ word hcolor "salty" @ cast_protection(spell.c:1145)
 msg The air around you begins to shimmer with a salty haze.
 rng rn2(70)=43 @maybe_generate_rnd_mon allmain.c:166
 rng rn2(91)=3 @moveloop_core allmain.c:360
-hero moves=2 ident=73 ac=5 uen=495 props=[[23,0,0,99]] track={"cnt":1,"pnt":1,"sq":[[10,5]]}
+hero moves=2 ident=73 ac=5 uen=495 props=[[23,0,0,99]] track={"cnt":1,"pnt":1,"sq":[[10,5]]} spells=[[403,1,19999]] skills=[[1,1,4,0],[2,1,3,0],[3,1,3,0],[5,1,2,0],[10,1,3,0],[11,1,2,0],[15,2,4,20],[16,1,3,0],[17,1,2,0],[18,1,2,0],[21,1,3,0],[23,1,4,0],[24,1,2,0],[28,2,4,20],[29,1,3,0],[30,1,4,0],[31,2,3,20],[32,1,3,1],[33,1,4,0],[34,1,4,0],[35,1,2,0],[37,1,2,0]] uspellprot=5 usptime=9 uspmtime=10
 cmd key s
 rng rn2(70)=33 @maybe_generate_rnd_mon allmain.c:166
 rng rn2(91)=81 @moveloop_core allmain.c:360
 rng rn2(31)=5 @moveloop_core allmain.c:415
-hero moves=3 props=[[23,0,0,98]] track={"cnt":2,"pnt":2,"sq":[[10,5],[10,5]]}
+hero moves=3 props=[[23,0,0,98]] track={"cnt":2,"pnt":2,"sq":[[10,5],[10,5]]} spells=[[403,1,19998]] usptime=8
 cmd key Z
 menu     Name                 Level Category     Fail Retention  turns
 menu protection             1   clerical       0%  76%-100%  19998
@@ -103,12 +103,12 @@ msg The opaque haze around you becomes more dense.
 rng rn2(70)=12 @maybe_generate_rnd_mon allmain.c:166
 rng rn2(3)=1 @regen_pw allmain.c:615
 rng rn2(91)=5 @moveloop_core allmain.c:360
-hero moves=4 ident=75 ac=1 uen=492 props=[[23,0,0,97]] track={"cnt":3,"pnt":3,"sq":[[10,5],[10,5],[10,5]]}
+hero moves=4 ident=75 ac=1 uen=492 props=[[23,0,0,97]] track={"cnt":3,"pnt":3,"sq":[[10,5],[10,5],[10,5]]} spells=[[403,1,19997]] skills=[[1,1,4,0],[2,1,3,0],[3,1,3,0],[5,1,2,0],[10,1,3,0],[11,1,2,0],[15,2,4,20],[16,1,3,0],[17,1,2,0],[18,1,2,0],[21,1,3,0],[23,1,4,0],[24,1,2,0],[28,2,4,20],[29,1,3,0],[30,1,4,0],[31,2,3,20],[32,1,3,2],[33,1,4,0],[34,1,4,0],[35,1,2,0],[37,1,2,0]] uspellprot=9 usptime=7
 cmd key s
 rng rn2(70)=2 @maybe_generate_rnd_mon allmain.c:166
 rng rn2(2)=1 @exercise attrib.c:509
 rng rn2(91)=54 @moveloop_core allmain.c:360
-hero moves=5 props=[[23,0,0,96]] track={"cnt":4,"pnt":4,"sq":[[10,5],[10,5],[10,5],[10,5]]}
+hero moves=5 props=[[23,0,0,96]] track={"cnt":4,"pnt":4,"sq":[[10,5],[10,5],[10,5],[10,5]]} spells=[[403,1,19996]] usptime=6
 cmd key Z
 menu     Name                 Level Category     Fail Retention  turns
 menu protection             1   clerical       0%  76%-100%  19996
@@ -121,23 +121,23 @@ word hcolor "sour" @ cast_protection(spell.c:1145)
 msg The sour haze around you becomes more dense.
 rng rn2(70)=16 @maybe_generate_rnd_mon allmain.c:166
 rng rn2(91)=2 @moveloop_core allmain.c:360
-hero moves=6 ident=76 ac=-2 uen=487 props=[[23,0,0,95]] track={"cnt":5,"pnt":5,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5]]}
+hero moves=6 ident=76 ac=-2 uen=487 props=[[23,0,0,95]] track={"cnt":5,"pnt":5,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5]]} spells=[[403,1,19995]] skills=[[1,1,4,0],[2,1,3,0],[3,1,3,0],[5,1,2,0],[10,1,3,0],[11,1,2,0],[15,2,4,20],[16,1,3,0],[17,1,2,0],[18,1,2,0],[21,1,3,0],[23,1,4,0],[24,1,2,0],[28,2,4,20],[29,1,3,0],[30,1,4,0],[31,2,3,20],[32,1,3,3],[33,1,4,0],[34,1,4,0],[35,1,2,0],[37,1,2,0]] uspellprot=12 usptime=5
 cmd key s
 rng rn2(70)=51 @maybe_generate_rnd_mon allmain.c:166
 rng rn2(91)=48 @moveloop_core allmain.c:360
-hero moves=7 props=[[23,0,0,94]] track={"cnt":6,"pnt":6,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+hero moves=7 props=[[23,0,0,94]] track={"cnt":6,"pnt":6,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]} spells=[[403,1,19994]] usptime=4
 cmd key s
 rng rn2(70)=45 @maybe_generate_rnd_mon allmain.c:166
 rng rn2(3)=1 @regen_pw allmain.c:615
 rng rn2(91)=27 @moveloop_core allmain.c:360
-hero moves=8 uen=489 props=[[23,0,0,93]] track={"cnt":7,"pnt":7,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+hero moves=8 uen=489 props=[[23,0,0,93]] track={"cnt":7,"pnt":7,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]} spells=[[403,1,19993]] usptime=3
 cmd key s
 rng rn2(70)=0 @maybe_generate_rnd_mon allmain.c:166
 rng rn2(91)=54 @moveloop_core allmain.c:360
-hero moves=9 props=[[23,0,0,92]] track={"cnt":8,"pnt":8,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+hero moves=9 props=[[23,0,0,92]] track={"cnt":8,"pnt":8,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]} spells=[[403,1,19992]] usptime=2
 cmd key s
 rng rn2(70)=65 @maybe_generate_rnd_mon allmain.c:166
 rng rn2(19)=1 @exercise attrib.c:509
 rng rn2(2)=1 @exercise attrib.c:509
 rng rn2(91)=86 @moveloop_core allmain.c:360
-hero moves=10 props=[[23,0,0,91]] track={"cnt":9,"pnt":9,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+hero moves=10 props=[[23,0,0,91]] track={"cnt":9,"pnt":9,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]} spells=[[403,1,19991]] usptime=1

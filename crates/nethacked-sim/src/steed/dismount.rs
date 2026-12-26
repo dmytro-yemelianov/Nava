@@ -344,7 +344,10 @@ impl SimulationWorld {
             }
             cant_drown(&mdat)
         } else if self.level.get_tile(here).is_lava() {
-            self.dismount_says(DismountLine::PulledIntoLava(&who), events);
+            self.dismount_says(
+                DismountLine::PulledIntoLava(&who, self.hliquid("lava")),
+                events,
+            );
             likes_lava(&mdat)
         } else {
             true

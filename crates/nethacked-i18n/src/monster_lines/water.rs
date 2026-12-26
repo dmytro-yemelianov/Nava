@@ -9,10 +9,12 @@ mod lines;
 pub use floor::BoulderPlugs;
 pub use lines::{FloorLine, LiquidLine, ZapLine};
 
+use std::borrow::Cow;
+
 use nethacked_types::Locale;
 
 use crate::grammar::{otense, vtense};
-use crate::Messages;
+use crate::{Imagined, Messages};
 
 /// C `waterbody_name` (pager.c:561): the English name and its Ukrainian forms.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -38,12 +40,25 @@ pub enum WaterPlace {
     WallOfLava,
     /// Any other square.
     Water,
+    /// What a hallucinating hero takes one of the first of these for.
+    Seen(SeenWater, Imagined<'static>),
+}
+
+/// The words that C's `waterbody_name` puts before `hliquid`'s.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum SeenWater {
+    Molten,
+    Frozen,
+    PoolOf,
+    Deep,
+    WallOf,
 }
 
 impl WaterPlace {
     /// The name and the Ukrainian accusative.
-    const fn forms(self) -> [&'static str; 2] {
+    fn forms(self) -> [&'static str; 2] {
         match self {
+            Self::Seen(what, liquid) => what.truth(liquid.truth()).forms(),
             Self::MoltenLava => ["molten lava", "розплавлену лаву"],
             Self::Ice => ["ice", "лід"],
             Self::Pool => ["pool of water", "водойму"],
@@ -59,13 +74,40 @@ impl WaterPlace {
     }
 
     /// C's name.
-    pub const fn en(self) -> &'static str {
-        self.forms()[0]
+    pub fn en(self) -> Cow<'static, str> {
+        match self {
+            Self::Seen(what, liquid) => format!("{} {}", what.en(), liquid.en()).into(),
+            _ => self.forms()[0].into(),
+        }
     }
 
     /// The Ukrainian accusative.
-    pub(super) const fn acc(self) -> &'static str {
+    pub(super) fn acc(self) -> &'static str {
         self.forms()[1]
+    }
+}
+
+impl SeenWater {
+    fn en(self) -> &'static str {
+        match self {
+            Self::Molten => "molten",
+            Self::Frozen => "frozen",
+            Self::PoolOf => "pool of",
+            Self::Deep => "deep",
+            Self::WallOf => "wall of",
+        }
+    }
+
+    /// What it is of the true `liquid`.
+    fn truth(self, liquid: &str) -> WaterPlace {
+        match self {
+            Self::Molten => WaterPlace::MoltenLava,
+            Self::Frozen => WaterPlace::Ice,
+            Self::PoolOf => WaterPlace::Pool,
+            Self::Deep => WaterPlace::Moat,
+            Self::WallOf if liquid == "lava" => WaterPlace::WallOfLava,
+            Self::WallOf => WaterPlace::WallOfWater,
+        }
     }
 }
 
@@ -161,11 +203,11 @@ impl Messages {
     }
 
     /// C `water_damage` (trap.c:4754, :4761): water gets into a container of
-    /// the pack, or cannot.
-    pub fn water_gets_into(box_: &str, gets: bool, locale: Locale) -> String {
+    /// the pack, or cannot; `water` is `hliquid`'s.
+    pub fn water_gets_into(water: Imagined, box_: &str, gets: bool, locale: Locale) -> String {
         match (locale, gets) {
-            (Locale::En, true) => format!("Some water gets into your {box_}!"),
-            (Locale::En, false) => format!("The water cannot get into your {box_}."),
+            (Locale::En, true) => format!("Some {} gets into your {box_}!", water.en()),
+            (Locale::En, false) => format!("The {} cannot get into your {box_}.", water.en()),
             (Locale::Uk, true) => format!("Всередину ({box_}) затікає вода!"),
             (Locale::Uk, false) => format!("Вода не може потрапити всередину ({box_})."),
         }

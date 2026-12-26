@@ -243,8 +243,8 @@ pub struct ObjView {
 /// What `doname` adds to "(weapon in right hand)" of an artifact that shines.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum Shine {
-    /// It warns of monsters: C `glow_strength` and its colour's name.
-    Warns(usize, String),
+    /// It warns of monsters: C `glow_strength` and its colour.
+    Warns(usize, crate::Imagined<'static>),
     /// C `artifact_light` that is lit.
     Lit(crate::ArtiLight),
 }

@@ -121,9 +121,12 @@ impl SimulationWorld {
     // C: part of eat.c consume_tin
     fn finds_spinach(&mut self, tin: ItemId, events: &mut Vec<GameEvent>) {
         if self.arena.items[tin].buc == Buc::Cursed {
-            // not modelled: hcolor's hallucinated colour (display RNG, M8)
             let seen = !self.blind();
-            return say(events, Messages::decaying_substance(seen, self.locale));
+            let line = Messages::decaying_substance(seen, self.locale);
+            return match seen {
+                true => self.say_hcolor(line, "green", events),
+                false => say(events, line),
+            };
         }
         say(events, TinLine::Spinach.text(self.locale));
         self.tin_becomes_known(tin);

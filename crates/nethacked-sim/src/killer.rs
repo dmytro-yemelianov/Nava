@@ -105,11 +105,10 @@ impl SimulationWorld {
         })
     }
 
-    /// C `halu_gname(mon_aligntyp(mon))` of `priestname`: the god of the
-    /// priest's shrine or the minion's.
+    /// The god of the priest's shrine or the minion's; `priestname` draws
+    /// the `halu_gname` of a hallucinating hero itself.
     // C: priest.c priestname
     fn priest_gname(&self, mon: &ActorRecord) -> String {
-        // not modelled: halu_gname's random god of a hallucination (display RNG, M8)
         let god = match self.mon_aligntyp(mon) {
             A_NONE => None,
             a if a > 0 => Some(Alignment::Lawful),

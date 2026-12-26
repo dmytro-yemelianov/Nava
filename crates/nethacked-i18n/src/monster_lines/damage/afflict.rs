@@ -7,7 +7,7 @@ use nethacked_types::Locale;
 
 use crate::grammar::s_suffix;
 use crate::monnam::{mon_nam, monnam_cap, MonsterView};
-use crate::Messages;
+use crate::{Imagined, Messages};
 
 /// How a poison attack was delivered (C mhitu.c `mpoisons_subj`), in Ukrainian.
 fn subj_uk(subj: &str) -> &str {
@@ -22,6 +22,32 @@ fn subj_uk(subj: &str) -> &str {
 }
 
 impl Messages {
+    /// C mhitm_ad_acid (uhitm.c:2755, :2760): the hero covered in acid.
+    pub fn you_covered_in_acid(harmless: bool, locale: Locale) -> &'static str {
+        match (locale, harmless) {
+            (Locale::En, true) => "You're covered in acid, but it seems harmless.",
+            (Locale::En, false) => "You're covered in acid!  It burns!",
+            (Locale::Uk, true) => "Вас вкриває кислота, але вона здається нешкідливою.",
+            (Locale::Uk, false) => "Вас вкриває кислота!  Пече!",
+        }
+    }
+
+    /// C mhitm_ad_acid (uhitm.c:2774, :2778).
+    pub fn mon_covered_in_acid(
+        mon: &MonsterView,
+        acid: Imagined,
+        harmless: bool,
+        locale: Locale,
+    ) -> String {
+        let (who, acid) = (monnam_cap(mon, locale), acid.word(locale));
+        match (locale, harmless) {
+            (Locale::En, true) => format!("{who} is covered in {acid}, but it seems harmless."),
+            (Locale::En, false) => format!("{who} is covered in {acid}!"),
+            (Locale::Uk, true) => format!("{who} вкритий кислотою, але це нешкідливо."),
+            (Locale::Uk, false) => format!("{who} вкритий кислотою!"),
+        }
+    }
+
     /// C mhitm_really_poison (uhitm.c:3108): "The kobold's weapon was poisoned!"
     pub fn mon_attack_poisoned(magr: &MonsterView, subj: &str, locale: Locale) -> String {
         match locale {
@@ -319,9 +345,9 @@ impl Messages {
     }
 
     /// The colour of slime_dialogue's first line (C `hcolor(NH_GREEN)`).
-    pub fn slime_green(locale: Locale) -> &'static str {
+    pub fn slime_green(green: Imagined<'static>, locale: Locale) -> &'static str {
         match locale {
-            Locale::En => "green",
+            Locale::En => green.en(),
             Locale::Uk => "зеленієте",
         }
     }

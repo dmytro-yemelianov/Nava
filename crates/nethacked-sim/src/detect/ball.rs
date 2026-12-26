@@ -115,7 +115,8 @@ impl SimulationWorld {
         self.gaze(turns, MultiReason::GazingIntoAMagicEightBall);
         let loc = self.locale;
         if spe <= 0 {
-            say(events, CrystalBallLine::FunkyHaze.text(loc));
+            let line = CrystalBallLine::FunkyHaze.text(loc);
+            say(events, &self.any_hcolor().in_line(line, loc));
             if spe < 0 {
                 self.ball_implodes(obj, events);
             }
@@ -126,7 +127,10 @@ impl SimulationWorld {
             1 => say(events, CrystalBallLine::GroovyGlobs.text(loc)),
             2 if self.poly_gender() == 1 => say(events, CrystalBallLine::WhoaBabe.text(loc)),
             2 => say(events, CrystalBallLine::WhoaDude.text(loc)),
-            3 => say(events, CrystalBallLine::SinisterLight.text(loc)),
+            3 => {
+                let line = CrystalBallLine::SinisterLight.text(loc);
+                say(events, &self.any_hcolor().in_line(line, loc));
+            }
             4 => say(events, &Messages::ball_shows(see, BallSight::Goldfish, loc)),
             5 => say(
                 events,

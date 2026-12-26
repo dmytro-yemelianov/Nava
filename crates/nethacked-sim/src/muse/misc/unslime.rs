@@ -119,8 +119,8 @@ impl SimulationWorld {
         let (mut res, mut dmg) = (true, 0);
         if vis {
             let view = self.monster_view(mon);
-            let ooze = self.green_mon(mon);
-            say(events, &Messages::starts_turning(&view, ooze, self.locale));
+            let green = (!self.green_mon(mon)).then(|| self.hcolor("green"));
+            say(events, &Messages::starts_turning(&view, green, self.locale));
         }
         // -4: sliming, a quiet loss of speed
         self.mon_adjust_speed(mon, -4, None, events);

@@ -236,7 +236,7 @@ fn feel_floor(
             lines.push(Messages::try_to_feel_on_it(loc).into());
         }
         tile => {
-            let on = reach.then(|| w.surface(here));
+            let on = reach.then(|| w.true_surface(here));
             lines.push(Messages::try_to_feel(on, loc));
             // C: a dfeature equal to `surface`, the doorway, is not repeated.
             if matches!(
@@ -328,7 +328,7 @@ fn read_engr_at(w: &SimulationWorld, c: Coord) -> Vec<String> {
         false => Messages::you_read(&e.text, loc),
     };
     vec![
-        Messages::engraving_here(kind, w.surface(c), ice, loc),
+        Messages::engraving_here(kind, w.true_surface(c), ice, loc),
         words,
     ]
 }

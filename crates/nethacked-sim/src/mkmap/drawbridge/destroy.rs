@@ -65,15 +65,19 @@ impl SimulationWorld {
         events: &mut Vec<GameEvent>,
     ) {
         let into = match under {
-            DbUnder::Moat => Some("moat".to_string()),
-            DbUnder::Lava => Some("lava".to_string()), // not modelled: hliquid (M8),
+            DbUnder::Moat => Some("moat"),
+            DbUnder::Lava => Some("lava"),
             DbUnder::Ice | DbUnder::Floor => None,
         };
         // the portcullis of a raised bridge is what falls into the moat
         let portcullis = !open && into.is_some();
         let seen = if portcullis { wall } else { at };
         if self.cansee(seen) || self.hero_coord() == seen {
-            let line = Messages::drawbridge_falls(portcullis, into.as_deref(), self.locale);
+            let into = into.map(|what| match what {
+                "lava" => self.hliquid("lava").word(self.locale),
+                moat => moat,
+            });
+            let line = Messages::drawbridge_falls(portcullis, into, self.locale);
             say(events, &line);
         } else if let Some(you) = self.you_hear() {
             say(

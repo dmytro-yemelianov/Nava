@@ -3,6 +3,7 @@
 
 use nethacked_types::Locale;
 
+use super::display::DisplaySource;
 use super::{with_state_uk, Article, MonsterView, Sex};
 use crate::grammar::just_an;
 use crate::tn;
@@ -52,7 +53,11 @@ pub fn priestname(
     let guardian =
         !(holy.ispriest || holy.aligned_priest) && view.tame && what.eq_ignore_ascii_case("Angel");
     let told = do_hallu || reveal_high_priest || !holy.concealed;
-    let god = told.then_some(holy.god.as_str());
+    let god = told.then(|| match do_hallu {
+        true => view.display.halu_gname(),
+        false => holy.god.clone(),
+    });
+    let god = god.as_deref();
     if locale == Locale::Uk {
         let name = priest_uk(what, high, god);
         let states = [

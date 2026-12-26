@@ -48,8 +48,7 @@ pub enum CrystalBallLine {
 }
 
 impl CrystalBallLine {
-    // not modelled: hcolor's random color of a hallucination, for "ultraviolet"
-    // (display RNG, M8)
+    /// "ultraviolet" stands for C's `hcolor(NULL)`.
     pub fn text(self, locale: Locale) -> &'static str {
         let (en, uk) = match self {
             Self::FunkyHaze => (

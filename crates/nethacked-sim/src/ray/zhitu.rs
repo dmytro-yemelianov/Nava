@@ -204,14 +204,21 @@ impl SimulationWorld {
     }
 
     /// `zhitu`'s acid (zap.c:4528).
-    // not modelled: hliquid, a hallucinating hero's other liquid (M8)
     fn zhitu_acid(&mut self, nd: u32, events: &mut Vec<GameEvent>) -> i32 {
         let mut dam = 0;
         if self.acid_resistance() {
-            self.zhitu_says(ZhituLine::AcidNoHurt, events);
+            self.say_hliquid(
+                Messages::zhitu_line(ZhituLine::AcidNoHurt, self.locale),
+                "acid",
+                events,
+            );
             self.monstseesu(M_SEEN_ACID);
         } else {
-            self.zhitu_says(ZhituLine::AcidBurns, events);
+            self.say_hliquid(
+                Messages::zhitu_line(ZhituLine::AcidBurns, self.locale),
+                "acid",
+                events,
+            );
             dam = self.d(nd, 6) as i32;
             self.exercise(Attr::Str, false, events);
             self.monstunseesu(M_SEEN_ACID);

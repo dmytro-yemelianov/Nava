@@ -119,13 +119,13 @@ impl SimulationWorld {
         })
     }
 
-    // not modelled: hliquid, a hallucinated liquid (M8)
     // C: part of polyself.c dohide
     fn eel_on_land(&mut self, here: Coord, events: &mut Vec<GameEvent>) {
         if matches!(self.level.get_tile(here), Tile::Fountain { .. }) {
             self.power_line(PowerLine::FountainNotDeep, events);
         } else {
-            say(events, &Messages::no_water_to_hide_in("water", self.locale));
+            let water = self.hliquid("water").en();
+            say(events, &Messages::no_water_to_hide_in(water, self.locale));
         }
         self.plight.uundetected = false;
     }

@@ -33,6 +33,11 @@ impl SimulationWorld {
         say(events, line.text(self.locale));
     }
 
+    /// Says a line that names the liquid `truth` by C's `hliquid`.
+    pub(super) fn hliquid_line(&self, line: LiquidLine, truth: &str, events: &mut Vec<GameEvent>) {
+        self.say_hliquid(line.text(self.locale), truth, events);
+    }
+
     /// Whether `drown` waits for the square of the drowning hero's teleport
     /// ([`PositionPurpose::TeleportDrowning`]): C is inside `getpos`.
     pub(crate) fn drown_waits(&self) -> bool {
@@ -207,7 +212,7 @@ impl SimulationWorld {
         let mut stripped = Vec::new();
         let succ = self.is_waterlevel() || self.emergency_disrobe(&mut lost, &mut stripped);
         events.append(&mut stripped);
-        self.liquid_line(LiquidLine::TryCrawl, events);
+        self.hliquid_line(LiquidLine::TryCrawl, "water", events);
         if lost {
             self.liquid_line(LiquidLine::DumpGear, events);
         }

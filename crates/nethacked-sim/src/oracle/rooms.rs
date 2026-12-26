@@ -3,10 +3,12 @@
 //! temple).
 
 use nethacked_dungeon::room::{Rect, Room, RoomType};
+use nethacked_dungeon::{DungeonLevel, LevelFlags};
 use nethacked_types::{Alignment, Coord, Tile};
 
 use super::loader::{int, mon_by_id, Loader};
 use super::state::{Fields, StateLine};
+use crate::terrain::level_features;
 use crate::world::SimulationWorld;
 
 /// C `SHOPBASE` and `TEMPLE` (include/mkroom.h:62-66): the engine's coarse [`RoomType`] is
@@ -118,4 +120,21 @@ pub(super) fn room_lines(w: &SimulationWorld) -> Vec<String> {
         ));
     }
     out
+}
+
+/// The flags of `w`'s level as the lines can tell them.
+pub(super) fn level_flags(
+    w: &SimulationWorld,
+    got: &SimulationWorld,
+    exp: &DungeonLevel,
+) -> LevelFlags {
+    let mut f = w.level.flags;
+    // the lines tell of no stasis, so that one which is over is as good as none
+    f.stasis_until *= i64::from(f.stasis_until >= got.scheduler.turn as i64);
+    // nor of a fountain or a sink that came or went, whose `sq` line does: C then counts
+    // the squares anew, and the engine's counts are held to its own
+    if (f.nfountains, f.nsinks) == level_features(&got.level) {
+        (f.nfountains, f.nsinks) = (exp.flags.nfountains, exp.flags.nsinks);
+    }
+    f
 }

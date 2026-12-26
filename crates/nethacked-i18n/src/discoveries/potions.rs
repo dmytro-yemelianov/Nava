@@ -7,7 +7,6 @@ use crate::Messages;
 
 impl Messages {
     /// C `peffect_water` (potion.c) of plain water.
-    // not modelled: hliquid, a hallucinated liquid (M8)
     pub fn tastes_like_water(locale: Locale) -> &'static str {
         match locale {
             Locale::En => "This tastes like water.",

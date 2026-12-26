@@ -89,7 +89,6 @@ impl SimulationWorld {
         }
     }
 
-    // not modelled: hcolor's random color of a hallucination (display RNG, M8)
     // C: part of `offer_different_alignment_altar` (pray.c)
     fn convert_altar(
         &mut self,
@@ -104,7 +103,13 @@ impl SimulationWorld {
             (*align, *sanctum) = (ours, false); // a shrine stays one
         }
         if !self.blind() {
-            say(events, Messages::altar_glows(ours, self.locale));
+            let truth = match ours {
+                Alignment::Lawful => "white",
+                Alignment::Neutral => "gray",
+                _ => "black",
+            };
+            let line = Messages::altar_glows(ours, self.locale);
+            self.say_hcolor(line, truth, events);
         }
         self.other_god_strikes(altaralign, (3, 4), events);
         // anger priest; test handles bones files
@@ -192,13 +197,14 @@ impl SimulationWorld {
     }
 
     /// A sacrifice of her own race on a chaotic or unaligned altar is demon summoning.
-    // not modelled: hcolor's random color of a hallucination (display RNG, M8)
     // C: part of `sacrifice_your_race` (pray.c)
     fn blood_brings_demon(&mut self, altaralign: Alignment, events: &mut Vec<GameEvent>) {
         let here = self.hero_coord();
         let demonless =
             if altaralign == Alignment::Chaotic && self.hero_alignment() != Alignment::Chaotic {
-                self.offer_line(OfferLine::BloodFloodsAltar, events);
+                let line = OfferLine::BloodFloodsAltar.text(self.locale);
+                let black = self.hcolor("black");
+                say(events, &black.an_in_line(line, self.locale));
                 self.level.set_tile(here, Tile::Room);
                 self.angry_priest(events);
                 OfferLine::CloudDissipates

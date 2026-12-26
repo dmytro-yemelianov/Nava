@@ -64,6 +64,9 @@ pub trait DisplaySource: Send + Sync {
     fn recorded(&self, _helper: Helper) -> Option<Word> {
         None
     }
+
+    /// C `halu_gname` of a hallucinating hero.
+    fn halu_gname(&self) -> String;
 }
 
 /// A shared reference to the display's stream.
@@ -83,6 +86,11 @@ impl DisplaySource for DisplayHandle {
 
     fn recorded(&self, helper: Helper) -> Option<Word> {
         self.0.as_ref().and_then(|source| source.recorded(helper))
+    }
+
+    fn halu_gname(&self) -> String {
+        let source = self.0.as_ref();
+        source.map_or_else(|| "Moloch".into(), |source| source.halu_gname())
     }
 }
 

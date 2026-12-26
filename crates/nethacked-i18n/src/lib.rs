@@ -14,6 +14,7 @@ pub mod grammar;
 pub mod handbook;
 mod hero;
 mod identifying;
+mod imagined;
 mod invent;
 mod monmove;
 pub mod monnam;
@@ -58,6 +59,7 @@ pub use hero::{
 };
 pub use hero::{CantHide, GazeLine, HeroFound, Hiding, PowerLine}; // #monster
 pub use identifying::{GemGift, Reappears};
+pub use imagined::Imagined;
 pub use invent::Adjusted;
 pub use monster_lines::MirrorSelf; // the mirror (M7a W1)
 pub use monster_lines::Wail; // what a hero near her death is told (M7c Y3)
@@ -75,11 +77,11 @@ pub use monster_lines::{AskName, BranchWay, DungeonSpan, EntranceAt, HereMark, L
 pub use monster_lines::{
     Awakes, Crash, DontFall, EdgeWay, FootUnder, HeldIn, MonFoot, PitFall, Rumbling, WebWay,
 };
-pub use monster_lines::{BackUp, DipInto, DrinkFrom, SinkLine, Tap}; // sinks (F1)
+pub use monster_lines::{BackUp, DipInto, DrinkFrom, RingLine, SinkLine, Tap}; // sinks (F1)
 pub use monster_lines::{BearMisses, Gush, Homesick, Lethargy}; // the traps (T1)
 pub use monster_lines::{Blast, BreakTrail, EngulfLine, Engulfer, Felt, Inside, Kept};
 pub use monster_lines::{BodySize, StatusFigures, StatusNote}; // the status lines
-pub use monster_lines::{BoulderPlugs, FloorLine, LiquidLine, WaterPlace, ZapLine};
+pub use monster_lines::{BoulderPlugs, FloorLine, LiquidLine, SeenWater, WaterPlace, ZapLine};
 pub use monster_lines::{
     BoxVerb, CantUntrap, ChestLine, Disarmed, DoorHands, Forcing, GasLook, LetGoBy, LockAct,
     LockWork, LuckyTrap, NoForce, NoLock, NoLonger, UntrapLine, WebCut,
@@ -113,7 +115,7 @@ pub use monster_lines::{MonLeavesBy, SurfaceBy, TeleLack};
 pub use monster_lines::{MonSelfTouch, SelfTouch, Warmth};
 pub use monster_lines::{OverviewFeatures, OverviewNote, OverviewWay}; // the overview (V1)
 pub use monster_lines::{PlayMode, Riff, ShakenPlace, Topples}; // music (U1)
-pub use monster_lines::{Plucks, RiderLine, SaddleGlow}; // a rider
+pub use monster_lines::{Plucks, RiderLine}; // a rider
 pub use monster_lines::{SitLine, ThroneLine}; // sitting (F2)
 pub use nethacked_types::Locale;
 use nethacked_types::{Alignment, BranchId};

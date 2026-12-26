@@ -263,52 +263,47 @@ impl Messages {
         }
     }
 
-    /// C timeout.c `choke_texts[]` (`blue` is `hcolor(NH_BLUE)`) and
-    /// `choke_texts2[]` (Breathless or one in 50; `neck` is
-    /// `body_part(NECK)`), for `Strangled` at `i` (5 down to 1).
-    pub fn choke_text(i: u32, second: bool, neck: &str, blue: &str, locale: Locale) -> String {
-        let k = 5usize.saturating_sub(i as usize).min(4);
-        match (locale, second) {
-            (Locale::En, false) => {
-                let texts = [
-                    "You find it hard to breathe.",
-                    "You're gasping for air.",
-                    "You can no longer breathe.",
-                    "You're turning %s.",
-                    "You suffocate.",
-                ];
-                texts[k].replace("%s", blue)
-            }
-            (Locale::En, true) => {
-                let texts = [
-                    "Your %s is becoming constricted.",
-                    "Your blood is having trouble reaching your brain.",
-                    "The pressure on your %s increases.",
-                    "Your consciousness is fading.",
-                    "You suffocate.",
-                ];
-                texts[k].replace("%s", neck)
-            }
-            (Locale::Uk, false) => {
-                let texts = [
-                    "Вам важко дихати.",
-                    "Ви хапаєте ротом повітря.",
-                    "Ви більше не можете дихати.",
-                    "Ви синієте.",
-                    "Ви задихаєтеся.",
-                ];
-                texts[k].into()
-            }
-            (Locale::Uk, true) => {
-                let texts = [
-                    "Вашу шию стискає дедалі сильніше.",
-                    "Кров ледве доходить до мозку.",
-                    "Тиск на шию зростає.",
-                    "Свідомість згасає.",
-                    "Ви задихаєтеся.",
-                ];
-                texts[k].into()
-            }
-        }
+    /// C timeout.c `choke_texts[]`, for `Strangled` at `i` (5 down to 1); at 2
+    /// the line names `hcolor(NH_BLUE)`.
+    pub fn choke_text(i: u32, locale: Locale) -> &'static str {
+        let texts = match locale {
+            Locale::En => [
+                "You find it hard to breathe.",
+                "You're gasping for air.",
+                "You can no longer breathe.",
+                "You're turning blue.",
+                "You suffocate.",
+            ],
+            Locale::Uk => [
+                "Вам важко дихати.",
+                "Ви хапаєте ротом повітря.",
+                "Ви більше не можете дихати.",
+                "Ви синієте.",
+                "Ви задихаєтеся.",
+            ],
+        };
+        texts[5usize.saturating_sub(i as usize).min(4)]
+    }
+
+    /// C timeout.c `choke_texts2[]` (Breathless or one in 50); `neck` is
+    /// `body_part(NECK)`.
+    pub fn choke_text2(i: u32, neck: &str, locale: Locale) -> String {
+        let texts = match locale {
+            Locale::En => [
+                "Your %s is becoming constricted.",
+                "Your blood is having trouble reaching your brain.",
+                "The pressure on your %s increases.",
+                "Your consciousness is fading.",
+                "You suffocate.",
+            ],
+            Locale::Uk => [
+                "Вашу шию стискає дедалі сильніше.",
+                "Кров ледве доходить до мозку.",
+                "Тиск на шию зростає.",
+                "Свідомість згасає.",
+                "Ви задихаєтеся.",
+            ],
+        };
+        texts[5usize.saturating_sub(i as usize).min(4)].replace("%s", neck)
     }
 }

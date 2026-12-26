@@ -83,8 +83,6 @@ impl SimulationWorld {
     }
 
     /// `use_mirror` at herself.
-    // not modelled: hcolor, the colour a hallucinating hero looks, by the
-    // display's own random numbers (M8)
     // C: part of apply.c use_mirror
     fn mirror_at_herself(&mut self, mirror: &str, useeit: bool, events: &mut Vec<GameEvent>) {
         let loc = self.locale;
@@ -111,7 +109,7 @@ impl SimulationWorld {
             self.make_confused(confused + more, false, events);
             return;
         } else if self.hallucination() {
-            return;
+            MirrorSelf::Colored(self.any_hcolor())
         } else if self.uprop(Prop::Sick).intrinsic != 0 {
             MirrorSelf::Peaked
         } else if self.u_uhs() >= 3 {

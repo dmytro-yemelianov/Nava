@@ -316,8 +316,10 @@ impl SimulationWorld {
                 self.jump_says(JumpLine::TearWeb, events);
                 self.deltrap(self.hero_coord(), events);
             }
-            // not modelled: hliquid, a hallucinated liquid's name (M8)
-            UTrapType::Lava => say(events, &Messages::pull_above_lava("lava", self.locale)),
+            UTrapType::Lava => {
+                let lava = self.hliquid("lava").en();
+                say(events, &Messages::pull_above_lava(lava, self.locale));
+            }
             held @ (UTrapType::BuriedBall | UTrapType::InFloor) => {
                 let leg = self.body_part(self.player_id, Part::Leg);
                 let ball = held == UTrapType::BuriedBall;

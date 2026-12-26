@@ -4,7 +4,7 @@
 use nethacked_types::Locale;
 
 use crate::equipment::surface_uk;
-use crate::{capitalize_first, Messages};
+use crate::{capitalize_first, Imagined, Messages};
 
 /// What holds the hero (hack.c `trapmove`: its predicament and culprit).
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -117,11 +117,12 @@ impl Messages {
         }
     }
 
-    /// C `trapmove` (hack.c:1621).
-    pub fn edge_of_the_lava(steed: Option<&str>, locale: Locale) -> String {
+    /// C `trapmove` (hack.c:1621); `lava` is `hliquid`'s.
+    pub fn edge_of_the_lava(lava: Imagined, steed: Option<&str>, locale: Locale) -> String {
+        let seen = lava.en();
         match (locale, steed) {
-            (Locale::En, None) => "You pull yourself to the edge of the lava.".into(),
-            (Locale::En, Some(steed)) => format!("You lead {steed} to the edge of the lava."),
+            (Locale::En, None) => format!("You pull yourself to the edge of the {seen}."),
+            (Locale::En, Some(steed)) => format!("You lead {steed} to the edge of the {seen}."),
             (Locale::Uk, None) => "Ви дотягуєтеся до краю лави.".into(),
             (Locale::Uk, Some(steed)) => {
                 format!("Ви з вашим скакуном ({steed}) дістаєтеся краю лави.")

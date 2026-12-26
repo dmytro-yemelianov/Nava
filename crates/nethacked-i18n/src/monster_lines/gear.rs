@@ -5,7 +5,7 @@ use nethacked_types::Locale;
 
 use crate::grammar::{cap_the, makeplural, otense, s_suffix, the};
 use crate::monnam::{mon_nam, monnam_cap, MonsterView};
-use crate::{capitalize_first, Messages};
+use crate::{capitalize_first, Imagined, Messages};
 
 /// C `arti_light_description` (light.c): how strongly an artifact light shines.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -223,19 +223,19 @@ impl Messages {
     }
 
     /// C `m_dowear_type` (worn.c:952): "The orc's dunce cap glows black for a
-    /// moment.", by `simpleonames` and `NH_BLACK`.
+    /// moment.", by `simpleonames` and `hcolor(NH_BLACK)`.
     pub fn mon_armor_glows_black(
         mon: &MonsterView,
         item: &str,
         plural: bool,
+        black: Imagined,
         locale: Locale,
     ) -> String {
-        // not modelled: hcolor, another color for a hallucinating hero (M8)
         match locale {
             Locale::En => {
                 let whose = s_suffix(&monnam_cap(mon, locale));
                 let glow = otense(plural, "glow");
-                format!("{whose} {item} {glow} black for a moment.")
+                format!("{whose} {item} {glow} {} for a moment.", black.en())
             }
             Locale::Uk => {
                 let who = monnam_cap(mon, locale);

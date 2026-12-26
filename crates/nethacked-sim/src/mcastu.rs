@@ -13,7 +13,7 @@ use nethacked_data::attack_tables::MCAST_PSI_BOLT;
 use nethacked_data::mondata::type_is_pname;
 use nethacked_data::WornMask;
 use nethacked_i18n::monnam::monnam_cap;
-use nethacked_i18n::{an, CastLine, Messages, SaddleGlow, SpellAim};
+use nethacked_i18n::{an, CastLine, Messages, SpellAim};
 use nethacked_types::{Attack, Buc, DamageType, ItemClass};
 
 use crate::events::GameEvent;
@@ -332,27 +332,29 @@ impl SimulationWorld {
             self.curse(saddle);
         }
         let color = match self.is_cursed(saddle) {
-            true => SaddleGlow::Black,
-            false => SaddleGlow::Brown,
+            true => "black",
+            false => "brown",
         };
         self.saddle_glows(saddle, color, events);
     }
 
-    /// A saddle glows as its curse changes; what the hero knows of it then.
+    /// A saddle glows `color` as its curse changes; what the hero knows of it
+    /// then.
     // C: sit.c rndcurse; read.c seffect_remove_curse
     pub(crate) fn saddle_glows(
         &mut self,
         saddle: ItemId,
-        color: SaddleGlow,
+        color: &str,
         events: &mut Vec<GameEvent>,
     ) {
         let seen = !self.blind();
         if seen {
             let who = self.yobjnam2_observe(saddle, None);
             let glows = Messages::yobjnam2_glows(&who, self.is_plural(saddle), self.locale);
+            let hue = self.hcolor(color);
             say(
                 events,
-                &Messages::saddle_glows_color(&glows, color, self.locale),
+                &Messages::saddle_glows_color(&glows, hue, self.locale),
             );
         }
         self.arena.items[saddle].obj.bknown = seen && !self.hallucination(); // bypass set_bknown()

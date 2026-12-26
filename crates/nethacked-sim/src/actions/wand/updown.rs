@@ -91,7 +91,12 @@ impl SimulationWorld {
         let tile = self.level.get_tile(at);
         let deep = (tile.is_pool() || tile.is_lava()) && !self.plight.uinwater;
         let sunk = if deep {
-            self.arena.items_at_floor(at).len()
+            let sunk = self.arena.items_at_floor(at).len();
+            if sunk > 0 {
+                // C names the liquid in the window it shows
+                self.hliquid(if tile.is_pool() { "water" } else { "lava" });
+            }
+            sunk
         } else {
             0
         };

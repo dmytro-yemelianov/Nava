@@ -1,11 +1,10 @@
 //! The lines of fountains (fountain.c), card F1; those of sinks are in
 //! `sink.rs`.
-// not modelled: hliquid, a hallucinating hero's liquid, for "water" (M8)
 
 use super::dig::surface_nom_uk;
 use super::MonHand;
 use crate::monnam::{a_monnam, a_monnam_cap, MonsterView, Sex};
-use crate::{makeplural, Locale, Messages};
+use crate::{makeplural, Imagined, Locale, Messages};
 
 /// What a fountain does, in lines without a name in them.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -341,14 +340,16 @@ impl Messages {
         }
     }
 
-    /// `wash_hands`: `hand` is `body_part(HAND)`, which C makes plural.
-    pub fn you_wash_hands(gloved: bool, hand: MonHand, locale: Locale) -> String {
+    /// `wash_hands`: `hand` is `body_part(HAND)`, which C makes plural, and
+    /// `water` is `hliquid`'s.
+    pub fn you_wash_hands(gloved: bool, hand: MonHand, water: Imagined, locale: Locale) -> String {
         match locale {
             Locale::En => {
                 let gloved = if gloved { "gloved " } else { "" };
                 format!(
-                    "You wash your {gloved}{} in the water.",
-                    makeplural(hand.en())
+                    "You wash your {gloved}{} in the {}.",
+                    makeplural(hand.en()),
+                    water.en()
                 )
             }
             Locale::Uk => {

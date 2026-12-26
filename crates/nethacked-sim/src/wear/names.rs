@@ -246,7 +246,8 @@ impl SimulationWorld {
     /// C `doname(obj)`: the whole name, with what the hero knows of its
     /// blessing, enchantment and state, and the phrase of its slot.
     // not modelled: the `currency()` draw of an unpaid price, which a name
-    // made behind `&self` cannot make: the clients' lists (M8)
+    // made behind `&self` cannot make, and `glow_color`'s of a blade that
+    // warns: the clients' lists (M8)
     pub fn doname(&self, id: ItemId) -> String {
         objnam::doname(&self.obj_view(id), self.locale)
     }

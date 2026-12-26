@@ -47,7 +47,7 @@ impl SimulationWorld {
         self.lava_burns_boots(protected, &mut burnt, events);
         if !resists {
             if self.wwalking() {
-                self.liquid_line(LiquidLine::LavaBurnsYou, events);
+                self.hliquid_line(LiquidLine::LavaBurnsYou, "lava", events);
                 if survives {
                     if self.losehp(dmg, Killer::by(LAVA_KILLER), events) {
                         return true;
@@ -153,7 +153,8 @@ impl SimulationWorld {
             } else if self.otyp(obj) == Some(K::SPE_BOOK_OF_THE_DEAD) {
                 if told && !self.blind() {
                     let name = self.xname_observe(obj);
-                    say(events, &Messages::glows_dark_red(&name, self.locale));
+                    let hue = self.hcolor("dark red");
+                    say(events, &Messages::glows_dark_red(&name, hue, self.locale));
                 }
             } else if self.arena.items[obj].obj.in_use {
                 if self.worn.owornmask(obj).bits() != 0 {

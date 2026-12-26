@@ -61,7 +61,6 @@ impl SimulationWorld {
             return false;
         }
         if praying {
-            // not modelled: align_gname's god of a hallucination (display RNG, M8)
             let god = self.align_gname(Some(god));
             say(events, &Messages::begin_praying(&god, self.locale));
         }
@@ -257,7 +256,6 @@ impl SimulationWorld {
 
     /// C `water_prayer(bless_water)`: the water on the altar turns holy or
     /// unholy; says whether there was any.
-    // not modelled: hcolor's random color of a hallucination (display RNG, M8)
     // C: pray.c water_prayer
     pub(super) fn water_prayer(&mut self, bless: bool, events: &mut Vec<GameEvent>) -> bool {
         let bc_known = !(self.blind() || self.hallucination());
@@ -275,12 +273,12 @@ impl SimulationWorld {
             }
         }
         if !self.blind() && changed > 0 {
-            let water = AltarWater {
-                changed,
-                other,
-                bless,
-            };
-            say(events, &Messages::altar_water_glows(water, self.locale));
+            let water = AltarWater { changed, other };
+            let hue = self.hcolor(if bless { "light blue" } else { "black" });
+            say(
+                events,
+                &Messages::altar_water_glows(water, hue, self.locale),
+            );
         }
         changed > 0
     }

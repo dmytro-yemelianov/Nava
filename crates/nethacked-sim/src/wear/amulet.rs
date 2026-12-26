@@ -270,7 +270,7 @@ impl SimulationWorld {
     fn breath_ends(&mut self, mkn: &mut bool, events: &mut Vec<GameEvent>) {
         let cant = self.youmonst_data().is_some_and(cant_drown);
         if self.plight.uinwater && !cant && !self.swimming() {
-            say(events, LiquidLine::InhaleWater.text(self.locale));
+            self.say_hliquid(LiquidLine::InhaleWater.text(self.locale), "water", events);
             *mkn = true; // in case of life-saving
             self.drown(events);
         }

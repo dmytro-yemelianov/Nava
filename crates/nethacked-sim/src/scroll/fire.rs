@@ -32,7 +32,11 @@ impl SimulationWorld {
         if self.confusion() {
             self.scroll_catches_fire(events);
         } else if self.plight.uinwater {
-            say(events, Messages::water_vaporizes(true, self.locale));
+            self.say_hliquid(
+                Messages::water_vaporizes(true, self.locale),
+                "water",
+                events,
+            );
             self.scroll_explodes(self.hero_coord(), dam, events);
         } else if blessed {
             if !already_known {
@@ -58,7 +62,7 @@ impl SimulationWorld {
         let loc = self.locale;
         let hands = makeplural(self.body_part(self.player_id, Part::Hand));
         if self.plight.uinwater {
-            say(events, Messages::water_vaporizes(false, loc));
+            self.say_hliquid(Messages::water_vaporizes(false, loc), "water", events);
         } else if self.fire_resistance() {
             // not modelled: shieldeff, a display effect (M8)
             self.monstseesu(M_SEEN_FIRE);
