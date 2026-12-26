@@ -329,9 +329,9 @@ fn pronouns_follow_the_species() {
         w.arena.actors[mon].sex = Some(sex);
         w.arena.actors[mon].mon.minvis = hidden;
         let view = w.monster_view(mon);
+        let sex = w.pronoun_gender(mon, false);
+        let seen = w.pronoun_gender(mon, true);
         w.arena.actors.remove(mon);
-        let sex = monnam::pronoun_gender(&view, false);
-        let seen = monnam::pronoun_gender(&view, true);
         (sex.he(EN), seen.his(EN), monnam::gender(&view).him(EN))
     };
     let (male, female) = (ActorSex::Male, ActorSex::Female);

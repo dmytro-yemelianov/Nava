@@ -241,14 +241,14 @@ impl SimulationWorld {
 
     /// C `display_warning` over the level: each monster of
     /// `Self::mon_warning` which the hero neither sees nor senses shows as
-    /// the digit of its warning level (`Self::warning_of`).
+    /// the digit of its warning level (`Self::warning_of`). The level a
+    /// hallucinating hero imagines is [`Self::imagined_at`]'s.
     // C: display.c display_warning
     pub fn warnings(&self) -> Vec<(Coord, u32)> {
         if !self.warning() {
             return Vec::new();
         }
         let (_, sensed) = self.compute_perception();
-        // not modelled: a hallucinating hero's rn2_on_display_rng level (M8)
         let warned = self.arena.actors.iter().filter(|(id, m)| {
             *id != self.player_id
                 && !m.is_dead

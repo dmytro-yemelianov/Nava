@@ -5,6 +5,7 @@ use nethacked_arena::{ActorId, ItemId, MApType};
 use nethacked_data::mondata::haseyes;
 use nethacked_data::ItemKindId as K;
 use nethacked_dungeon::room::rtype::SHOPBASE;
+use nethacked_i18n::grammar::s_suffix;
 use nethacked_i18n::monnam::y_monnam;
 use nethacked_i18n::Messages;
 use nethacked_types::Coord;
@@ -105,7 +106,7 @@ impl SimulationWorld {
             // not modelled: SetVoice (M8)
             say(events, Messages::shk_invisible_not_welcome(self.locale));
         } else {
-            let he = self.noit_pronoun(shkp, Pronoun::He);
+            let (shk, he) = (self.shknam_cap(shkp), self.noit_pronoun(shkp, Pronoun::He));
             say(events, &Messages::shk_stands_firm(&shk, he, self.locale));
         }
     }
@@ -115,10 +116,7 @@ impl SimulationWorld {
     // C: shk.c u_entered_shop
     fn shk_greets(&mut self, shkp: ActorId, rt: i32, events: &mut Vec<GameEvent>) {
         let (loc, plname, shtype) = (self.locale, self.plname(), Self::shtype_name(rt));
-        let (shk, shks) = (
-            self.shknam_cap(shkp),
-            nethacked_i18n::grammar::s_suffix(&self.shkname(shkp)),
-        );
+        let shks = |w: &mut Self| s_suffix(&w.shkname(shkp));
         let speaks = !self.deaf() && !self.muteshk(shkp);
         let Some(e) = self.eshk(shkp) else {
             return;
@@ -126,8 +124,9 @@ impl SimulationWorld {
         let (surcharge, robbed) = (e.surcharge, e.robbed);
         let line = if !self.arena.actors[shkp].is_peaceful {
             if speaks {
-                Messages::shk_dare_return(&plname, &shks, shtype, loc)
+                Messages::shk_dare_return(&plname, &shks(self), shtype, loc)
             } else {
+                let shk = self.shknam_cap(shkp);
                 let angry = Messages::shk_angrytext(self.rn2(Messages::SHK_ANGRYTEXTS), loc);
                 let his = self.noit_pronoun(shkp, Pronoun::His);
                 Messages::shk_seems_angry_return(&shk, angry, his, shtype, loc)
@@ -136,13 +135,13 @@ impl SimulationWorld {
             if speaks {
                 Messages::shk_back_again(&plname, self.body_part(shkp, Part::Eye), loc)
             } else {
-                Messages::shk_atmosphere_unwelcoming(&shks, shtype, loc)
+                Messages::shk_atmosphere_unwelcoming(&shks(self), shtype, loc)
             }
         } else if robbed != 0 {
             if !self.deaf() {
-                Messages::shk_mutters_imprecations(&shk, loc)
+                Messages::shk_mutters_imprecations(&self.shknam_cap(shkp), loc)
             } else {
-                let his = self.noit_pronoun(shkp, Pronoun::His);
+                let (shk, his) = (self.shknam_cap(shkp), self.noit_pronoun(shkp, Pronoun::His));
                 Messages::shk_combing_inventory(&shk, his, loc)
             }
         } else {
@@ -152,9 +151,9 @@ impl SimulationWorld {
             }
             if speaks {
                 let hello = self.shk_hello(Some(shkp));
-                Messages::shk_welcome(hello, &plname, again, &shks, shtype, loc)
+                Messages::shk_welcome(hello, &plname, again, &shks(self), shtype, loc)
             } else {
-                Messages::shk_you_enter(&shks, shtype, again, loc)
+                Messages::shk_you_enter(&shks(self), shtype, again, loc)
             }
         };
         say(events, &line);
@@ -172,7 +171,7 @@ impl SimulationWorld {
             self.carrying(K::DWARVISH_MATTOCK),
         );
         let steed = self.hero.mount.as_ref().map(|m| m.steed_id);
-        let (shk, loc) = (self.shknam_cap(shkp), self.locale);
+        let loc = self.locale;
         let should_block = if pick.is_some() || mattock.is_some() {
             let cnt = match (pick, mattock) {
                 (Some(_), Some(_)) => 2,
@@ -186,16 +185,16 @@ impl SimulationWorld {
             let line = if speaks {
                 Messages::shk_leave_tool_outside(tool, cnt, not_upset, loc)
             } else {
-                Messages::shk_hesitant_tool(&shk, not_upset, tool, cnt, loc)
+                Messages::shk_hesitant_tool(&self.shknam_cap(shkp), not_upset, tool, cnt, loc)
             };
             say(events, &line);
             true
         } else if let Some(steed) = steed {
-            let steed = y_monnam(&self.monster_view(steed), loc);
+            let steed = |w: &Self| y_monnam(&w.monster_view(steed), loc);
             let line = if speaks {
-                Messages::shk_leave_steed_outside(&steed, not_upset, loc)
+                Messages::shk_leave_steed_outside(&steed(self), not_upset, loc)
             } else {
-                Messages::shk_refuses_steed(&shk, not_upset, &steed, loc)
+                Messages::shk_refuses_steed(&self.shknam_cap(shkp), not_upset, &steed(self), loc)
             };
             say(events, &line);
             true
@@ -344,7 +343,8 @@ impl SimulationWorld {
         if total == 0 {
             return false;
         }
-        // by this point, we know an actual robbery has taken place
+        // by this point, we know an actual robbery has taken place; C's
+        // livelog names the shopkeeper after the line
         if let Some(eshkp) = self.arena.actors[shkp].mon.eshk.as_deref_mut() {
             eshkp.robbed += total;
         }
@@ -353,6 +353,7 @@ impl SimulationWorld {
             events,
             &Messages::shk_stole_merchandise(total, &cur, self.locale),
         );
+        let _ = self.shkname(shkp);
         self.shk_adjalign(false);
         self.hot_pursuit(shkp, events);
         true

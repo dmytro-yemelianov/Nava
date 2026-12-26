@@ -10,7 +10,6 @@ use nethacked_types::{Buc, Coord, Tile};
 use crate::end::Killer;
 use crate::events::GameEvent;
 use crate::monmove::isok;
-use crate::seduce::sex_of;
 use crate::throw::closed_door;
 use crate::trap::parts::{mbodypart, Part};
 use crate::world::{maybe_half_phys, say, SimulationWorld};
@@ -259,7 +258,7 @@ impl SimulationWorld {
             Messages::fortunately_its_hard_helmet(&mon_nam(&view, loc), loc)
         } else {
             let hat = self.xname_observe(helmet);
-            let him = sex_of(self.mon_gender(mtmp)).him(loc);
+            let him = self.pronoun_sex(mtmp).him(loc);
             Messages::its_hat_does_not_protect(&monnam_cap(&view, loc), &hat, him, loc)
         };
         say(events, &line);

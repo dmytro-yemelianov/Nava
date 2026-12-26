@@ -9,7 +9,7 @@ use nethacked_data::symbols::cmap::{
 use nethacked_data::symbols::MAP_SYMS;
 use nethacked_dungeon::Posed;
 use nethacked_i18n::{t_explain, Messages};
-use nethacked_types::{Alignment, Coord, DoorState, Tile};
+use nethacked_types::{Alignment, Coord, DoorState, Tile, TrapType};
 
 use crate::detect::ttyp_of;
 use crate::world::SimulationWorld;
@@ -17,7 +17,6 @@ use crate::world::SimulationWorld;
 impl SimulationWorld {
     /// The trap the hero has seen at `c`, or the trapped door or chest that
     /// the map shows there; "" if none.
-    // not modelled: trapname of a hallucinating hero (display, M8)
     // C: pager.c trap_description
     pub fn trap_lookat(&mut self, c: Coord) -> String {
         let marked = self
@@ -32,7 +31,11 @@ impl SimulationWorld {
         } else if self.trapped_door_at(tnum, c) {
             S_trapped_door
         } else {
-            sym
+            let name = match TrapType::from_ttyp(tnum as i32) {
+                Some(kind) => self.trapname(kind),
+                None => MAP_SYMS[sym].explain.into(),
+            };
+            return t_explain(&name, self.locale);
         };
         t_explain(MAP_SYMS[sym].explain, self.locale)
     }

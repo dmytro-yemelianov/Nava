@@ -29,6 +29,7 @@ impl SimulationWorld {
                     self.command_time(took);
                 }
             }
+            ActionAst::ShowTrap(dir) => self.doidtrap(dir, events),
             ActionAst::EatHere => {
                 if !self.too_strangled_to_eat(events) {
                     self.floorfood(FloorFor::Eat, menu, events);

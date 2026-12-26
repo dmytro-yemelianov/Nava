@@ -88,8 +88,11 @@ impl SimulationWorld {
                 say(events, &Messages::smell_rotten(&fruits, loc));
             }
             Some(K::RIN_AGGRAVATE_MONSTER) => {
-                // not modelled: rndmonnam of a hallucinating hero (V2)
-                say(events, &Messages::buzz_angrily("flies", loc));
+                let flies = match self.hallucination() {
+                    true => makeplural(&self.rndmonnam()),
+                    false => "flies".into(),
+                };
+                say(events, &Messages::buzz_angrily(&flies, loc));
             }
             Some(K::RIN_SHOCK_RESISTANCE) => say(events, Line::StaticElectricity.text(loc)),
             Some(K::RIN_CONFLICT) => {

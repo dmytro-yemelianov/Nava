@@ -3,7 +3,7 @@
 
 use nethacked_types::Locale;
 
-use super::display::DisplaySource;
+use super::display::{bogon_is_pname, DisplaySource};
 use super::{with_state_uk, Article, MonsterView, Sex};
 use crate::grammar::just_an;
 use crate::tn;
@@ -31,8 +31,6 @@ pub struct Holy {
 /// Tyr", "a high priestess of Moloch", "an invisible renegade Angel of Crom".
 /// `do_hallu` is C's `Hallucination` and `invisible` its `minvis`, which
 /// `x_monnam` may block.
-// not modelled: rndmonnam, the random name of a hallucinating hero's minion,
-// with its code for bogon_is_pname (M8)
 // C: priest.c priestname
 pub fn priestname(
     view: &MonsterView,
@@ -43,11 +41,20 @@ pub fn priestname(
     locale: Locale,
 ) -> String {
     let cleric = holy.ispriest || holy.aligned_priest || holy.high_priest;
-    let what = match (cleric, do_hallu, view.sex) {
-        (true, true, _) => "poohbah",
-        (true, false, Sex::Female) => "priestess",
-        (true, false, _) => "priest",
-        (false, ..) => &view.name,
+    let imagined = do_hallu.then(|| view.display.rndmonnam());
+    let what = match (cleric, &imagined, view.sex) {
+        (true, Some(_), _) => "poohbah",
+        (true, None, Sex::Female) => "priestess",
+        (true, None, _) => "priest",
+        (false, Some(word), _) => &word.text,
+        (false, None, _) => &view.name,
+    };
+    let article = match imagined
+        .as_ref()
+        .is_some_and(|word| bogon_is_pname(word.code))
+    {
+        true => Article::None,
+        false => article,
     };
     let high = (holy.ispriest || holy.aligned_priest) && holy.high_priest;
     let guardian =

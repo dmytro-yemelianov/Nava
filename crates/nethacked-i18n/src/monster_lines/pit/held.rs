@@ -58,6 +58,14 @@ fn trap_uk(trap: &str) -> &str {
     }
 }
 
+/// "з ями", or what a hallucinating hero climbs out of.
+fn out_of_pit_uk(pit: &str) -> String {
+    match pit {
+        "pit" => "з ями".into(),
+        _ => format!("нагору ({})", crate::t_explain(pit, Locale::Uk)),
+    }
+}
+
 impl Messages {
     /// C `trapmove` (hack.c:1567-1667): she, or her `steed`, is still held.
     pub fn held_in(held: HeldIn<'_>, steed: Option<&str>, locale: Locale) -> String {
@@ -165,10 +173,11 @@ impl Messages {
     }
 
     /// C `climb_pit` (trap.c:4196): the hero passes through walls.
-    pub fn ascend_from_the_pit(locale: Locale) -> &'static str {
+    /// `pit` is C's `pitname`, which a hallucinating hero imagines.
+    pub fn ascend_from_the_pit(pit: &str, locale: Locale) -> String {
         match locale {
-            Locale::En => "You ascend from the pit.",
-            Locale::Uk => "Ви підіймаєтеся з ями.",
+            Locale::En => format!("You ascend from the {pit}."),
+            Locale::Uk => format!("Ви підіймаєтеся {}.", out_of_pit_uk(pit)),
         }
     }
 
@@ -184,26 +193,27 @@ impl Messages {
     }
 
     /// C `climb_pit` (trap.c:4208): `verb` is C's `u_locomotion("climb")`.
-    pub fn climb_from_the_pit(verb: &str, locale: Locale) -> String {
+    pub fn climb_from_the_pit(verb: &str, pit: &str, locale: Locale) -> String {
         match locale {
-            Locale::En => format!("You {verb} from the pit."),
-            Locale::Uk => "Ви вибираєтеся з ями.".into(),
+            Locale::En => format!("You {verb} from the {pit}."),
+            Locale::Uk => format!("Ви вибираєтеся {}.", out_of_pit_uk(pit)),
         }
     }
 
     /// C `climb_pit` (trap.c:4214).
-    pub fn to_the_edge_of_the_pit(how: EdgeWay, locale: Locale) -> &'static str {
-        match (locale, how) {
-            (Locale::En, EdgeWay::Floats) => {
-                "You struggle against the air currents and float to the edge of the pit."
-            }
-            (Locale::En, EdgeWay::Rides) => "You ride to the edge of the pit.",
-            (Locale::En, EdgeWay::Crawls) => "You crawl to the edge of the pit.",
-            (Locale::Uk, EdgeWay::Floats) => {
-                "Ви боретеся з потоками повітря й допливаєте до краю ями."
-            }
-            (Locale::Uk, EdgeWay::Rides) => "Ви виїжджаєте на край ями.",
-            (Locale::Uk, EdgeWay::Crawls) => "Ви виповзаєте на край ями.",
+    pub fn to_the_edge_of_the_pit(how: EdgeWay, pit: &str, locale: Locale) -> String {
+        let way = match (locale, how) {
+            (Locale::En, EdgeWay::Floats) => "struggle against the air currents and float to",
+            (Locale::En, EdgeWay::Rides) => "ride to",
+            (Locale::En, EdgeWay::Crawls) => "crawl to",
+            (Locale::Uk, EdgeWay::Floats) => "боретеся з потоками повітря й допливаєте до краю",
+            (Locale::Uk, EdgeWay::Rides) => "виїжджаєте на край",
+            (Locale::Uk, EdgeWay::Crawls) => "виповзаєте на край",
+        };
+        match locale {
+            Locale::En => format!("You {way} the edge of the {pit}."),
+            Locale::Uk if pit == "pit" => format!("Ви {way} ями."),
+            Locale::Uk => format!("Ви {way}: {}.", crate::t_explain(pit, locale)),
         }
     }
 

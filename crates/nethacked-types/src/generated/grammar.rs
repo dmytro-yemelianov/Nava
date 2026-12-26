@@ -439,7 +439,7 @@ pub static NAMES: &[Option<&str>] = &[
     Some("Venoms"),
 ];
 
-/// The `mons[]` half of C's `CapMons` (`init_CapMons`, rumors.c:836, pass 1): a capitalized `pmnames` entry, skipping a unique that `the_unique_pm` rejects. The bogusmon half is not modelled (rumors, M8).
+/// The `mons[]` half of C's `CapMons` (`init_CapMons`, rumors.c:836, pass 1): a capitalized `pmnames` entry, skipping a unique that `the_unique_pm` rejects. The bogusmon half is `capital_mon`'s (R1).
 pub static CAPITAL_MONS: &[&str] = &[
     "Mordor orc",
     "Uruk-hai",

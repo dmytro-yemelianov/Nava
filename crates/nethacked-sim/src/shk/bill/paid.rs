@@ -161,12 +161,9 @@ impl SimulationWorld {
         } else if !mute {
             say(events, Messages::wont_stock_that(l));
         } else {
-            let his = self.noit_pronoun(shkp, Pronoun::His);
+            let (shk, his) = (self.shknam_cap(shkp), self.noit_pronoun(shkp, Pronoun::His));
             let head = self.body_part(shkp, Part::Head);
-            say(
-                events,
-                &Messages::shakes_in_refusal(&self.shknam_cap(shkp), his, head, l),
-            );
+            say(events, &Messages::shakes_in_refusal(&shk, his, head, l));
         }
         true
     }

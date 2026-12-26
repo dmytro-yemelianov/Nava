@@ -8,6 +8,7 @@
 //! What the hero sees up close, on the map or as she walks past it, she has
 //! observed (`map_object`, `see_nearby_objects`).
 
+mod imagined;
 mod last_seen;
 mod seen_state;
 mod symset;
@@ -68,7 +69,7 @@ impl SimulationWorld {
         let (seen, spotted) = self.compute_perception();
         let mut disguises = HashMap::new();
         // a monster shown in sight wipes the 'I' there (C newsym)
-        for id in spotted {
+        for &id in &spotted {
             if id != self.player_id {
                 self.shows_up(id); // display_monster: one drawn as itself is seen
             }
@@ -81,7 +82,7 @@ impl SimulationWorld {
         self.specify_near_generics(&seen);
         let piles = self.floor_piles();
         let recalculated = self.sees_from_vision();
-        for c in seen {
+        for &c in &seen {
             if self.shown_region(c).is_some() {
                 continue; // a cloud is drawn, not what is under it
             }
@@ -106,13 +107,12 @@ impl SimulationWorld {
         if !self.cansee(here) && !self.plight.uswallow && !self.plight.uinwater {
             self.feel_location(here, &mut Vec::new());
         }
+        self.imagine_the_map(&seen, &spotted);
     }
 
     /// What a mimic in sight leaves in the hero's memory: its disguise, also
     /// while she senses what it is; nothing where she only detects it (C
     /// `DETECTED`).
-    // not modelled: while she hallucinates, a random object (M8, as for the
-    // objects she remembers)
     // C: display.c display_monster (`PHYSICALLY_SEEN`)
     fn disguise_in_sight(&self, mon: ActorId) -> Option<((char, u8), Option<Posed>)> {
         let m = &self.arena.actors[mon];
@@ -151,7 +151,7 @@ impl SimulationWorld {
     /// The symbol and colour of an object of the type `otyp`, the strange
     /// object's for a number that is none.
     // C: display.h obj_to_glyph
-    pub(crate) fn otyp_glyph(&self, otyp: u32) -> (char, u8) {
+    pub fn otyp_glyph(&self, otyp: u32) -> (char, u8) {
         let idx = u16::try_from(otyp).ok().and_then(ObjIdx::from_c_otyp);
         match idx.filter(|idx| idx.kind().is_some()) {
             Some(idx) => {
@@ -218,8 +218,8 @@ impl SimulationWorld {
 
     /// The class symbol and colour of an object that the hero has seen if
     /// `dknown`: the generic object's while its look would give away what she
-    /// does not know. Not modelled: a statue's monster letter and a
-    /// hallucinated glyph.
+    /// does not know. What a hallucinating hero sees instead is
+    /// [`Self::imagined_at`]. Not modelled: a statue's monster letter (M8c).
     // C: display.h obj_to_glyph
     pub(crate) fn obj_to_glyph(&self, item: &ItemRecord, dknown: bool) -> (char, u8) {
         if !dknown && self.obj_is_generic(item) {

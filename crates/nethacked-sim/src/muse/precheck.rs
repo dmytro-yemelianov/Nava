@@ -17,7 +17,6 @@ use crate::mdeath::KilledHow;
 use crate::mon_types::MmFlags;
 use crate::pets::same_race;
 use crate::props::effects::dist2;
-use crate::seduce::sex_of;
 use crate::world::{say, SimulationWorld};
 
 impl SimulationWorld {
@@ -82,11 +81,10 @@ impl SimulationWorld {
         if who == Pm::GHOST {
             if vis {
                 let view = self.monster_view(mon);
-                // not modelled: rndmonnam for a hallucinating hero (M8)
-                say(
-                    events,
-                    &Messages::bottle_ghost_emerges(&view, None, self.locale),
-                );
+                let who = mon_nam(&view, self.locale);
+                let ghost = self.hallucination().then(|| self.rndmonnam());
+                let line = Messages::bottle_ghost_emerges(&who, ghost.as_deref(), self.locale);
+                say(events, &line);
                 say(events, &Messages::frightened_to_death(&view, self.locale));
             }
             self.paralyze_monst(mon, 3);
@@ -290,7 +288,7 @@ impl SimulationWorld {
         if self.arena.actors[mon].mon.mconf {
             let who = match vismon {
                 true => mon_nam(&view, self.locale),
-                false => sex_of(self.mon_gender(mon)).he(self.locale).to_string(), // mhe
+                false => self.mhe(mon).to_string(), // mhe
             };
             say(events, &Messages::mispronounces(&who, self.locale));
         }

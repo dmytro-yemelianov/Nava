@@ -1,7 +1,5 @@
 //! What a potion tells as its effect works: C `potion.c` `peffect_*` and
 //! `ghost_from_bottle`.
-//!
-//! Not modelled: `rndmonnam` for the ghost when hallucinating (M8).
 
 use nethacked_types::Locale;
 
@@ -42,6 +40,19 @@ pub enum QuaffLine {
     TrippyFeeling,
     /// `peffect_gain_energy`.
     MagicalEnergies,
+}
+
+impl Messages {
+    /// C `ghost_from_bottle`: the ghost as a hallucinating hero sees it.
+    pub fn imagined_ghost(what: &str, locale: Locale) -> String {
+        let what = crate::t_monster(what, locale);
+        match locale {
+            Locale::En => format!("As you open the bottle, an enormous {what} emerges!"),
+            Locale::Uk => {
+                format!("Щойно ви відкорковуєте пляшку, із неї виходить щось величезне: {what}!")
+            }
+        }
+    }
 }
 
 impl QuaffLine {

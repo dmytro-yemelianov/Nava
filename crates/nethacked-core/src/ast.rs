@@ -207,6 +207,8 @@ pub enum ActionAst {
     Monster,
     Search,
     Untrap(Coord),
+    /// `^`: which trap is it that she knows there.
+    ShowTrap(Direction),
     /// `P`: put on the carried ring, amulet or eyewear at `item`; `hand`
     /// answers C's ring-finger question (C `doputon`).
     PutOn {

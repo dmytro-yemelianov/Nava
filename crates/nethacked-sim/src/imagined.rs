@@ -1,15 +1,17 @@
 //! What a hallucinating hero has for a colour, a liquid or a god (C
-//! do_name.c `hcolor`, `hliquid`; pray.c `halu_gname`), drawn from the
+//! do_name.c `hcolor`, `hliquid`, `rndmonnam`; pray.c `halu_gname`), drawn from the
 //! display's stream at each call of C's.
 
-use nethacked_data::display_words::{HALLU_GODS, HCOLORS, HLIQUIDS};
-use nethacked_data::{get_pantheon_for_role, RoleId};
-use nethacked_i18n::monnam::display::{DisplaySource, Helper};
+use nethacked_data::display_words::{BOGUSMONS, BOGUSMONS_SIZE, HALLU_GODS, HCOLORS, HLIQUIDS};
+use nethacked_data::monsters::{get_monster_species, pmname, MonGender};
+use nethacked_data::{get_pantheon_for_role, MonsterSpeciesId, RoleId};
+use nethacked_i18n::monnam::display::{DisplaySource, Helper, Word};
 use nethacked_i18n::Imagined;
 use nethacked_types::Alignment;
 
 use crate::display::DisplayStream;
 use crate::events::GameEvent;
+use crate::grave::get_rnd_line;
 use crate::world::{say, SimulationWorld};
 
 /// The true word of a line whose C has none: `hcolor((char *) 0)`.
@@ -55,7 +57,75 @@ pub(crate) fn halu_gname(display: &dyn DisplaySource) -> String {
     }
 }
 
+/// C `MD_PAD_BOGONS` (global.h).
+const MD_PAD_BOGONS: usize = 20;
+
+/// C `bogon_codes[]` (do_name.c): the prefixes of dat/bogusmon.txt.
+const BOGON_CODES: &str = "-_+|=";
+
+/// C `bogusmon(buf, code)`: a made-up monster and its prefix code.
+// C: do_name.c bogusmon
+pub(crate) fn bogusmon(display: &dyn DisplaySource) -> (&'static str, Option<char>) {
+    let rng = |n| display.rn2(n);
+    let line = get_rnd_line(BOGUSMONS, BOGUSMONS_SIZE, rng, MD_PAD_BOGONS);
+    match line.chars().next() {
+        None => ("bogon", None),
+        Some(c) if BOGON_CODES.contains(c) => (&line[1..], Some(c)),
+        Some(_) => (line, None),
+    }
+}
+
+/// C `rndmonnam(code)`: any monster that is not one of a kind, or a made-up
+/// one with its code.
+// C: do_name.c rndmonnam
+pub(crate) fn rndmonnam(display: &dyn DisplaySource) -> Word {
+    const BOGUSMONSIZE: u32 = 100; // arbitrary
+    let special_pm = u32::from(MonsterSpeciesId::LONG_WORM_TAIL.0); // SPECIAL_PM
+    if let Some(word) = display.recorded(Helper::RndMonNam) {
+        return word;
+    }
+    let own_name = |name: u32| {
+        let ptr = get_monster_species(MonsterSpeciesId(name as u16));
+        ptr.flags.contains(&"pname") || ptr.gen_flags.contains(&"nogen")
+    };
+    let name = loop {
+        let name = display.rn2(special_pm + BOGUSMONSIZE);
+        if name >= special_pm || !own_name(name) {
+            break name;
+        }
+    };
+    let (text, code) = match name >= special_pm {
+        true => bogusmon(display),
+        false => {
+            let gender = match display.rn2(2) {
+                0 => MonGender::Male,
+                _ => MonGender::Female,
+            };
+            (pmname(MonsterSpeciesId(name as u16), gender), None)
+        }
+    };
+    Word {
+        text: text.into(),
+        code,
+    }
+}
+
 impl SimulationWorld {
+    /// C `rndmonnam((char *) 0)`, for a hallucinating hero.
+    // C: do_name.c rndmonnam
+    pub(crate) fn rndmonnam(&self) -> String {
+        self.display.source().rndmonnam().text
+    }
+
+    /// C `Hallucination ? rndmonnam((char *) 0) : truth`.
+    // C: do_name.c rndmonnam
+    pub(crate) fn rndmonnam_or(&self, truth: &str) -> String {
+        match self.hallucination() {
+            true => self.rndmonnam(),
+            false => truth.into(),
+        }
+    }
+
     /// C `hcolor(colorpref)`.
     // C: do_name.c hcolor
     pub(crate) fn hcolor<'a>(&self, colorpref: &'a str) -> Imagined<'a> {

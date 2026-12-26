@@ -191,7 +191,7 @@ impl SimulationWorld {
         let view = self.monster_view(mon);
         let newtype = ptr.id.and_then(|id| self.species_index(id));
         let line = if newtype.is_some_and(|m| self.is_genod(m)) {
-            let he = super::burst::sex(self.mon_gender(mon)); // C mhe(mtmp)
+            let he = self.pronoun_sex(mon); // C mhe(mtmp)
             let expires = mondata::nonliving(ptr);
             Messages::grows_up_and_dies(&view, &name(female), he, expires, self.locale)
         } else {

@@ -100,7 +100,7 @@ impl SimulationWorld {
         let role_name = role.map_or("Player", named);
         let level = self.display.rnd(30);
         let rank = role.map_or("Player", |r| rank_of(r, level, female));
-        let (bogon, _) = self.display.bogusmon();
+        let (bogon, _) = crate::imagined::bogusmon(self.display.source());
         let unames = [role_name, rank, bogon, bogon, rogue, "Wibbly Wobbly"];
         unames[self.display.rn2(unames.len() as u32) as usize].to_string()
     }

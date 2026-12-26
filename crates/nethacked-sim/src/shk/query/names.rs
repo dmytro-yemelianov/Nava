@@ -13,6 +13,7 @@ use nethacked_i18n::monnam::{noit_mon_nam, y_monnam};
 use nethacked_i18n::objnam::{self, ObjKind, ObjView};
 use nethacked_types::ItemClass;
 
+use crate::shknam::names::shknms;
 use crate::wizard::highc;
 use crate::world::SimulationWorld;
 
@@ -94,26 +95,33 @@ impl SimulationWorld {
 
     /// C `shkname(mtmp)`: the shopkeeper's name without its mark, seen or not.
     // C: shknam.c shkname
-    pub fn shkname(&self, mtmp: ActorId) -> String {
+    pub fn shkname(&mut self, mtmp: ActorId) -> String {
         let m = &self.arena.actors[mtmp];
         let eshk = m.mon.eshk.as_deref().filter(|_| m.mon.isshk);
-        let Some(eshk) = eshk else {
+        let shknam = eshk.map(|eshk| eshk.shknam.clone());
+        let imagines = self.hallucination() && self.game_end().is_none();
+        // C fills the buffer with a name that is not told
+        let fallback = (imagines || shknam.is_none())
+            .then(|| noit_mon_nam(&self.monster_view(mtmp), self.locale));
+        let shknm = match shknam {
             // impossible("shkname: \"%s\" is not a shopkeeper."), or panic:
-            // a shopkeeper without ESHK; the name is noit_mon_nam's
-            return noit_mon_nam(&self.monster_view(mtmp), self.locale);
+            // a shopkeeper without ESHK
+            None => return fallback.unwrap_or_default(),
+            Some(_) if imagines => {
+                // any shop type that is not one of a kind, any of its names
+                let common = SHTYPES.iter().take_while(|shop| shop.share != 0);
+                let names = shknms(self.rn2(common.count() as u32) as usize);
+                names[self.rn2(names.len() as u32) as usize].to_string()
+            }
+            Some(shknam) => shknam,
         };
-        if self.hallucination() && self.game_end().is_none() {
-            // not modelled: another shopkeeper's name, rn2 of the shop
-            // types and rn2 of their names (`shknam::names::shknms`): the
-            // callers hold the world shared, and a draw changes it (M8)
-        }
         // strip prefix if present
-        without_prefix(&eshk.shknam).to_string()
+        without_prefix(&shknm).to_string()
     }
 
     /// C `Shknam(mtmp)`: [`Self::shkname`] for the beginning of a sentence.
     // C: shknam.c Shknam
-    pub fn shknam_cap(&self, mtmp: ActorId) -> String {
+    pub fn shknam_cap(&mut self, mtmp: ActorId) -> String {
         highc(&self.shkname(mtmp))
     }
 

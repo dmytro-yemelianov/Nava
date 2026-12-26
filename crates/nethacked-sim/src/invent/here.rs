@@ -34,12 +34,13 @@ impl SimulationWorld {
         }
         let (here, loc, blind) = (self.hero_coord(), self.locale, self.blind());
         let skip_objects = obj_cnt >= PILE_LIMIT;
-        let trap = self.trap_lookat(here);
+        let trap = (!skip_objects).then(|| self.trap_lookat(here));
+        let trap = trap.unwrap_or_default();
         let cloud = self.visible_region_at(here).filter(|_| !skip_objects);
         if let Some(reg) = cloud {
             let poison = self.reg_damg(reg) != 0;
             say(events, &Messages::cloud_is_here(poison, &trap, loc));
-        } else if !skip_objects && !trap.is_empty() {
+        } else if !trap.is_empty() {
             say(events, &Messages::there_is_here(&trap, loc));
         }
         let mut feature = self.feature_here(here);
@@ -65,13 +66,11 @@ impl SimulationWorld {
             events.extend(fbuf.map(|text| GameEvent::LogMessage { text }));
             self.read_engr_at(here, events); // Eric Backus
             let name = self.priced_name(pile[0]);
-            say(
-                events,
-                &match blind {
-                    true => Messages::you_feel_here(&name, loc),
-                    false => Messages::you_see_here(&name, loc),
-                },
-            );
+            let line = match blind {
+                true => Messages::you_feel_here(&name, loc),
+                false => Messages::you_see_here(&name, loc),
+            };
+            say(events, &line);
             self.feel_cockatrice(pile[0], false, events);
         } else {
             let (window, felt) = self.pile_window(here, fbuf);
@@ -128,7 +127,7 @@ impl SimulationWorld {
     /// `look_here`'s name of an object: C `doname_with_price`, whose `xname` observes it.
     fn priced_name(&mut self, obj: ItemId) -> String {
         self.observe_for_name(obj);
-        self.doname_with_price(obj)
+        self.doname(obj) + &self.asked_price(obj)
     }
 
     /// `look_here` of a pile too big to name: how many, and the cockatrice

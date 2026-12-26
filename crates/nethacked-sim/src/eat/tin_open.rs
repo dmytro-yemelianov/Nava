@@ -135,15 +135,17 @@ impl SimulationWorld {
     /// Who eats the metal does not smell first.
     // C: part of eat.c consume_tin
     fn smells_tin(&mut self, mnum: Mndx, events: &mut Vec<GameEvent>) {
-        if self.eats_tin() {
-            return;
-        }
         let def = &self.ruleset.monsters[mnum];
         let chicken = matches!(def.id, Some(M::COCKATRICE | M::CHICKATRICE))
             && (self.stone_resistance() || self.hallucination());
-        // not modelled: rndmonnam under Hallucination (display RNG, M8)
+        let imagined = (!chicken && self.hallucination()).then(|| self.rndmonnam());
+        if self.eats_tin() {
+            return;
+        }
         let what = if chicken {
             TinMeat::Chicken
+        } else if let Some(name) = &imagined {
+            TinMeat::Many(name)
         } else if the_unique_pm(def) {
             TinMeat::Unique(&def.name)
         } else if type_is_pname(def) {

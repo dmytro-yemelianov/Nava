@@ -170,7 +170,7 @@ impl SimulationWorld {
             let what = what.map_or("an".to_string(), |n| nethacked_i18n::grammar::an(&n));
             Messages::ohitmon_splat(&view, &what, self.locale)
         } else if vis {
-            let g = harmless.then(|| self.mon_gender(mtmp));
+            let g = harmless.then(|| self.pronoun_sex(mtmp));
             let how = Messages::ohitmon_how(g, damage, self.locale);
             let target = self.hit_target(mtmp); // hit()
             let shot = self.mshot_ordinal(otmp);

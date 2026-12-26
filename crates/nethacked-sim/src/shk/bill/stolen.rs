@@ -169,10 +169,9 @@ impl SimulationWorld {
             }
             still = true;
         }
-        let unit = self.currency(value);
+        let (shk, unit) = (self.shkname(shkp), self.currency(value));
         let coin = self.arena.items[obj].class == ItemClass::Coin;
         let them = self.arena.items[obj].quantity > 1;
-        let shk = self.shkname(shkp);
         let text = Messages::you_owe_for((still, &shk, value, &unit), contents, coin, them, l);
         say(events, &text);
         value
@@ -238,14 +237,13 @@ impl SimulationWorld {
             if credit != 0 {
                 say(events, Messages::credit_erased(l));
             }
-            let unit = self.currency(delta);
-            match debit != 0 {
-                true => say(events, &Messages::debt_increases(delta, &unit, l)),
-                false => say(
-                    events,
-                    &Messages::you_owe(&self.shkname(shkp), delta, &unit, l),
-                ),
-            }
+            let line = if debit != 0 {
+                Messages::debt_increases(delta, &self.currency(delta), l)
+            } else {
+                let (shk, unit) = (self.shkname(shkp), self.currency(delta));
+                Messages::you_owe(&shk, delta, &unit, l)
+            };
+            say(events, &line);
         }
         let eshk = self.eshk_mut(shkp).expect("a shopkeeper");
         eshk.debit += delta;

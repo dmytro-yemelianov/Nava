@@ -201,7 +201,11 @@ fn a_potion_mimic_next_to_the_hero_is_seen_up_close() {
 fn a_hallucinating_hero_names_a_random_object_for_a_mimic() {
     let (mut s, at) = mimic(json!({"disguise": "dagger"}));
     s.world_mut().hero.afflictions.transient.hallucinating = 100;
-    let said: HashSet<String> = (0..3).map(|_| glance(&mut s, at)).collect();
+    let mut redrawn = || {
+        s.world_mut().update_memory();
+        glance(&mut s, at)
+    };
+    let said: HashSet<String> = (0..3).map(|_| redrawn()).collect();
     let dagger = said.iter().any(|t| t.ends_with("(a dagger)"));
     assert!(said.len() > 1 && !dagger, "{said:?}");
 }

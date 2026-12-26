@@ -281,8 +281,8 @@ pub enum QuantumCat<'a> {
     Brushed { foot: &'a str },
     /// It lives; `who` is `Monnam`.
     Alive { who: &'a str },
-    /// It is dead.
-    Dead,
+    /// It is dead; `cat` is "housecat", or what she imagines.
+    Dead { cat: &'a str },
 }
 
 impl Messages {
@@ -295,12 +295,16 @@ impl Messages {
             (Locale::En, QuantumCat::Alive { who }) => {
                 format!("{who} inside the box is still alive!")
             }
-            (Locale::En, QuantumCat::Dead) => "The housecat inside the box is dead!".into(),
+            (Locale::En, QuantumCat::Dead { cat }) => format!("The {cat} inside the box is dead!"),
             (Locale::Uk, QuantumCat::Brushed { .. }) => {
                 "Здається, щось торкнулося вашої ноги.".into()
             }
             (Locale::Uk, QuantumCat::Alive { who }) => format!("{who} у скрині досі живе!"),
-            (Locale::Uk, QuantumCat::Dead) => "Кішка у скрині мертва!".into(),
+            (Locale::Uk, QuantumCat::Dead { cat: "housecat" }) => "Кішка у скрині мертва!".into(),
+            (Locale::Uk, QuantumCat::Dead { cat }) => {
+                let cat = capitalize_first(&crate::t_monster(cat, locale));
+                format!("{cat} у скрині не подає ознак життя!")
+            }
         }
     }
 

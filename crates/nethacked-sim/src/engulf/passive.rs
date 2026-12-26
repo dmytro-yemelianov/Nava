@@ -214,11 +214,11 @@ impl SimulationWorld {
                 Messages::engulf_line(EngulfLine::Splashed, self.locale),
             );
         } else {
-            let view = self.monster_view(mon);
+            let whose = self.mon_nam(&self.arena.actors[mon]);
             let acid = self.hliquid("acid");
             say(
                 events,
-                &Messages::splashed_by_acid(&view, acid, self.locale),
+                &Messages::splashed_by_acid(&whose, acid, self.locale),
             );
         }
         if !self.acid_resistance() {

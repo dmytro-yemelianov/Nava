@@ -15,7 +15,6 @@ use crate::events::GameEvent;
 use crate::mdeath::{KilledHow, XKILL_NOCONDUCT, XKILL_NOCORPSE, XKILL_NOMSG};
 use crate::mtravel::levels::helpless;
 use crate::props::effects::Teleds;
-use crate::seduce::sex_of;
 use crate::world::{say, SimulationWorld};
 
 /// C `struct entity`: `emon` and `ex, ey`; `edata` is `None` for no one, and
@@ -292,7 +291,7 @@ impl SimulationWorld {
         let view = self.monster_view(mon);
         self.crushed(mon, Some(""), flags | XKILL_NOMSG | XKILL_NOCONDUCT, events);
         if self.deadmonster(mon) && seen {
-            let he = sex_of(self.mon_gender(mon)).he(self.locale);
+            let he = self.mhe(mon);
             say(events, &Messages::still_crushed(&view, he, self.locale));
         }
     }

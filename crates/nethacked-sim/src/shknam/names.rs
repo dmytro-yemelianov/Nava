@@ -14,7 +14,7 @@ const NAME_MAX: usize = 31;
 
 /// C `shtypes[shop].shknms`.
 // C: shknam.c shtypes
-pub(super) fn shknms(shop: usize) -> Names {
+pub(crate) fn shknms(shop: usize) -> Names {
     match SHOPBASE + shop as i8 {
         ARMORSHOP => t::SHKARMORS,
         SCROLLSHOP | BOOKSHOP => t::SHKBOOKS,

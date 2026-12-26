@@ -67,7 +67,6 @@ impl SimulationWorld {
     }
 
     /// A ghost comes out of the bottle, and the hero cannot move for fright.
-    // not modelled: rndmonnam of a hallucinating hero (display RNG, M8)
     // C: potion.c ghost_from_bottle
     pub(crate) fn ghost_from_bottle(&mut self, events: &mut Vec<GameEvent>) {
         let (here, species) = (self.hero_coord(), self.species_index(M::GHOST));
@@ -77,7 +76,12 @@ impl SimulationWorld {
             (_, true) => QuaffLine::SomethingEmerges,
             (_, false) => QuaffLine::GhostEmerges,
         };
-        say(events, line.text(self.locale));
+        let imagined =
+            (line == QuaffLine::GhostEmerges && self.hallucination()).then(|| self.rndmonnam());
+        match imagined {
+            Some(what) => say(events, &Messages::imagined_ghost(&what, self.locale)),
+            None => say(events, line.text(self.locale)),
+        }
         if line == QuaffLine::GhostEmerges {
             if self.options.verbose {
                 say(events, Messages::frightened_unable_to_move(self.locale));

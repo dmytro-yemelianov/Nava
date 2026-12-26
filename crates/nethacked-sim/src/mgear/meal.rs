@@ -281,9 +281,11 @@ impl SimulationWorld {
     fn eats_stalker(&mut self, mon: ActorId, events: &mut Vec<GameEvent>) {
         let m = &self.arena.actors[mon];
         if !m.mon.perminvis || m.mon.invis_blkd {
-            let before = self.canseemon(m).then(|| self.monster_view(mon));
+            let vis = self.canseemon(m);
+            // C names it whether she sees it or not
+            let who = nethacked_i18n::monnam::monnam_cap(&self.monster_view(mon), self.locale);
             self.mon_set_minvis(mon, false);
-            if let Some(view) = before {
+            if vis {
                 let m = &self.arena.actors[mon];
                 let how = if !self.canspotmon(m) {
                     Fading::Vanishes
@@ -292,7 +294,7 @@ impl SimulationWorld {
                 } else {
                     Fading::Invisible
                 };
-                say(events, &Messages::mon_fades(&view, how, self.locale));
+                say(events, &Messages::mon_fades(&who, how, self.locale));
             }
         }
         // no timeout but will eventually wear off

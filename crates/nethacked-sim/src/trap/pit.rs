@@ -357,8 +357,6 @@ impl SimulationWorld {
     }
 
     /// C `climb_pit()`: the hero tries to leave the pit.
-    // not modelled: `trapname` of a hallucinating hero, whose pit has another name (M8);
-    // the display's flush (the interface)
     // C: trap.c climb_pit
     pub(crate) fn climb_pit(&mut self, by_command: bool, events: &mut Vec<GameEvent>) {
         if !self.plight.in_pit() {
@@ -366,9 +364,10 @@ impl SimulationWorld {
         }
         let (here, locale) = (self.hero_coord(), self.locale);
         let sokoban = self.sokoban_rules();
+        let pit = self.trapname(TrapType::Pit);
         if self.passes_walls() {
             // marked as trapped so they can pick things up
-            say(events, Messages::ascend_from_the_pit(locale));
+            say(events, &Messages::ascend_from_the_pit(&pit, locale));
             self.leaves_the_pit(here, events);
         } else if self.rn2(2) == 0 && self.floor_boulder_at(here).is_some() {
             let leg = self.body_part(self.player_id, Part::Leg);
@@ -378,7 +377,7 @@ impl SimulationWorld {
             // eg fell in pit, then poly'd to a flying monster; or used '>'
             // to deliberately enter it
             let verb = self.u_locomotion("climb");
-            say(events, &Messages::climb_from_the_pit(&verb, locale));
+            say(events, &Messages::climb_from_the_pit(&verb, &pit, locale));
             self.leaves_the_pit(here, events);
         } else if self.climbed_to_the_edge() {
             self.reset_utrap(false, events);
@@ -389,7 +388,7 @@ impl SimulationWorld {
             } else {
                 EdgeWay::Crawls
             };
-            say(events, Messages::to_the_edge_of_the_pit(how, locale));
+            say(events, &Messages::to_the_edge_of_the_pit(how, &pit, locale));
             self.fill_pit(here, events);
             self.vision.full_recalc = true; // vision limits change
         } else if !(by_command || self.options.verbose) {

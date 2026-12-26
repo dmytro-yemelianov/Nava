@@ -42,6 +42,7 @@ const DIRECTION_ACTIONS: &[&str] = &[
     "open_door",
     "close_door",
     "untrap",
+    "showtrap",
 ];
 /// Actions whose argument is free text. M3's take their item and the rest in
 /// one string (`wieldcount` "2 5", `throw` "2 east"; see `parse_action`);

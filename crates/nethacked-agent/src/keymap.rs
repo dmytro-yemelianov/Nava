@@ -138,6 +138,7 @@ fn magic_name(name: &str) -> Option<Command> {
         "showspells" => Command::KnownSpells,
         "invoke" => Command::Invoke,
         "terrain" => Command::Terrain,
+        "showtrap" => Command::ShowTrap,
         "genocided" => Command::Genocided,
         "attributes" => Command::Attributes,
         "conduct" => Command::Conduct,

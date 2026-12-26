@@ -246,11 +246,11 @@ impl SimulationWorld {
             return;
         }
         let (is_seen, spotted) = (self.canseemon(m), self.canspotmon(m));
-        let shk = self.shknam_cap(shkp);
         if was_outside && spotted {
-            let his = self.noit_pronoun(shkp, Pronoun::His);
+            let (shk, his) = (self.shknam_cap(shkp), self.noit_pronoun(shkp, Pronoun::His));
             say(events, &Messages::shk_returns_to_shop(&shk, his, loc));
         } else if is_seen || was_seen {
+            let shk = self.shknam_cap(shkp);
             say(events, &Messages::shk_shifts(&shk, was_seen, is_seen, loc));
         }
     }
@@ -264,8 +264,8 @@ impl SimulationWorld {
         } else if !self.deaf() && !self.muteshk(shkp) {
             say(events, Messages::shk_youll_pay(self.locale));
         } else {
-            let his = self.noit_pronoun(shkp, Pronoun::His);
-            let (shk, hand) = (self.shknam_cap(shkp), self.mon_hand(shkp));
+            let (shk, his) = (self.shknam_cap(shkp), self.noit_pronoun(shkp, Pronoun::His));
+            let hand = self.mon_hand(shkp);
             let neck = self.body_part(self.player_id, Part::Neck);
             say(
                 events,

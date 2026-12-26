@@ -6,8 +6,8 @@ use nethacked_types::Locale;
 
 use super::SwingVerb;
 use crate::grammar::s_suffix;
-use crate::monnam::{a_monnam_cap, mon_nam, monnam_cap, some_mon_nam, MonsterView};
-use crate::{tn, Messages, MonGender};
+use crate::monnam::{a_monnam_cap, mon_nam, monnam_cap, some_mon_nam, MonsterView, Sex};
+use crate::{tn, Messages};
 
 /// C `wildmiss`'s verb for a blow at the wrong square (mhitu.c:212).
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -76,15 +76,6 @@ pub enum GrabTarget<'a> {
     Tail(&'a MonsterView),
 }
 
-pub(super) fn his_en(his: MonGender) -> &'static str {
-    match his {
-        MonGender::Male => "his",
-        MonGender::Female => "her",
-        MonGender::Neuter => "its",
-        MonGender::Group => "their",
-    }
-}
-
 impl Messages {
     /// C `mattacku` (mhitu.c:746): the hero's holder while a god hears her.
     pub fn loosens_its_grip(mon: &MonsterView, locale: Locale) -> String {
@@ -133,7 +124,7 @@ impl Messages {
         mon: &MonsterView,
         verb: SwingVerb,
         one_of: bool,
-        his: MonGender,
+        his: Sex,
         obj: &str,
         locale: Locale,
     ) -> String {
@@ -142,7 +133,7 @@ impl Messages {
         match locale {
             Locale::En => {
                 let one_of = if one_of { "one of " } else { "" };
-                format!("{who} {verb} {one_of}{} {obj}.", his_en(his))
+                format!("{who} {verb} {one_of}{} {obj}.", his.his(Locale::En))
             }
             Locale::Uk => {
                 let one_of = if one_of { "одним із: " } else { "" };

@@ -209,7 +209,7 @@ impl SimulationWorld {
                     ecount += 1;
                     // distant_name for its side effects even if it is not shown
                     let name = self.distant_name(otmp, objnam::doname);
-                    if ecount <= 2 && self.cansee(at) {
+                    if ecount <= 2 {
                         let name = (ecount == 1).then_some(name);
                         let view = self.monster_view(mon);
                         buf = Messages::mon_engulfs(&view, name.as_deref(), self.locale);

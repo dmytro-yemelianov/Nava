@@ -34,12 +34,12 @@ impl Messages {
 
     /// C mhitm_ad_acid (uhitm.c:2774, :2778).
     pub fn mon_covered_in_acid(
-        mon: &MonsterView,
+        who: &str,
         acid: Imagined,
         harmless: bool,
         locale: Locale,
     ) -> String {
-        let (who, acid) = (monnam_cap(mon, locale), acid.word(locale));
+        let acid = acid.word(locale);
         match (locale, harmless) {
             (Locale::En, true) => format!("{who} is covered in {acid}, but it seems harmless."),
             (Locale::En, false) => format!("{who} is covered in {acid}!"),
@@ -49,13 +49,10 @@ impl Messages {
     }
 
     /// C mhitm_really_poison (uhitm.c:3108): "The kobold's weapon was poisoned!"
-    pub fn mon_attack_poisoned(magr: &MonsterView, subj: &str, locale: Locale) -> String {
+    pub fn mon_attack_poisoned(who: &str, subj: &str, locale: Locale) -> String {
         match locale {
-            Locale::En => format!(
-                "{} {subj} was poisoned!",
-                s_suffix(&monnam_cap(magr, locale))
-            ),
-            Locale::Uk => format!("{}: {} отруйна!", monnam_cap(magr, locale), subj_uk(subj)),
+            Locale::En => format!("{} {subj} was poisoned!", s_suffix(who)),
+            Locale::Uk => format!("{who}: {} отруйна!", subj_uk(subj)),
         }
     }
 
@@ -116,15 +113,12 @@ impl Messages {
         locale: Locale,
     ) -> String {
         let who = monnam_cap(mon, locale);
-        let by = radiance_of.map(|m| s_suffix(&mon_nam(m, locale)));
+        let by = radiance_of.map(|m| mon_nam(m, locale));
         match (locale, by) {
             (Locale::En, None) => format!("{who} is blinded."),
-            (Locale::En, Some(by)) => format!("{who} is blinded by {by} radiance."),
+            (Locale::En, Some(by)) => format!("{who} is blinded by {} radiance.", s_suffix(&by)),
             (Locale::Uk, None) => format!("{who} осліплює."),
-            (Locale::Uk, Some(_)) => format!(
-                "{who} осліплює сяйво {}.",
-                mon_nam(radiance_of.expect("some"), locale)
-            ),
+            (Locale::Uk, Some(by)) => format!("{who} осліплює сяйво {by}."),
         }
     }
 
@@ -146,8 +140,8 @@ impl Messages {
     }
 
     /// C mhitm_ad_plys (uhitm.c:3471): "The gnome is frozen by the jackal."
-    pub fn mon_frozen_by(mdef: &MonsterView, magr: &MonsterView, locale: Locale) -> String {
-        let (who, by) = (monnam_cap(mdef, locale), mon_nam(magr, locale));
+    pub fn mon_frozen_by(who: &str, magr: &MonsterView, locale: Locale) -> String {
+        let by = mon_nam(magr, locale);
         match locale {
             Locale::En => format!("{who} is frozen by {by}."),
             Locale::Uk => format!("{who} заморожено ({by})."),

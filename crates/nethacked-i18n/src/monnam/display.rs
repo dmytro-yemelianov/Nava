@@ -47,11 +47,11 @@ pub struct Word {
     pub code: Option<char>,
 }
 
-impl Word {
-    /// Whether the code marks a personal name, which takes no article.
-    pub fn is_personal_name(&self) -> bool {
-        matches!(self.code, Some('-' | '+' | '='))
-    }
+/// C `bogon_is_pname(code)`: the code of a made-up monster marks a personal
+/// name, which takes no article.
+// C: do_name.c bogon_is_pname
+pub fn bogon_is_pname(code: Option<char>) -> bool {
+    matches!(code, Some('-' | '+' | '='))
 }
 
 /// The display's stream.
@@ -67,6 +67,9 @@ pub trait DisplaySource: Send + Sync {
 
     /// C `halu_gname` of a hallucinating hero.
     fn halu_gname(&self) -> String;
+
+    /// C `rndmonnam(code)`.
+    fn rndmonnam(&self) -> Word;
 }
 
 /// A shared reference to the display's stream.
@@ -91,6 +94,11 @@ impl DisplaySource for DisplayHandle {
     fn halu_gname(&self) -> String {
         let source = self.0.as_ref();
         source.map_or_else(|| "Moloch".into(), |source| source.halu_gname())
+    }
+
+    fn rndmonnam(&self) -> Word {
+        let source = self.0.as_ref();
+        source.map_or_else(Word::default, |source| source.rndmonnam())
     }
 }
 

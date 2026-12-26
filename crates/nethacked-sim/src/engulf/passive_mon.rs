@@ -89,9 +89,10 @@ impl SimulationWorld {
         if self.rn2(2) == 0 {
             let view = self.monster_view(mon);
             let yours = self.hero.upolyd();
+            let who = nethacked_i18n::monnam::monnam_cap(&view, self.locale);
             say(
                 events,
-                &Messages::splashed_by_your_acid(&view, yours, self.hliquid("acid"), self.locale),
+                &Messages::splashed_by_your_acid(&who, yours, self.hliquid("acid"), self.locale),
             );
             if self.resists_elem(mon, Prop::AcidRes) {
                 let who = nethacked_i18n::monnam::monnam_cap(&view, self.locale);
@@ -322,11 +323,13 @@ impl SimulationWorld {
         let seen = |w: &Self| w.canseemon(&w.arena.actors[magr]);
         if mhitb && self.rn2(2) == 0 {
             let (a, d) = (self.monster_view(magr), self.monster_view(mdef));
+            let who = nethacked_i18n::monnam::monnam_cap(&a, self.locale);
             if seen(self) {
+                let whose = nethacked_i18n::monnam::mon_nam(&d, self.locale);
                 let acid = self.hliquid("acid");
                 say(
                     events,
-                    &Messages::splashed_by_mon_acid(&a, &d, acid, self.locale),
+                    &Messages::splashed_by_mon_acid(&who, &whose, acid, self.locale),
                 );
             }
             if self.resists_elem(magr, Prop::AcidRes) {
@@ -444,9 +447,11 @@ impl SimulationWorld {
         tmp = tmp.min(127);
         let seen = |w: &Self| w.canseemon(&w.arena.actors[magr]);
         let (a, d) = (self.monster_view(magr), self.monster_view(mdef));
+        let named = nethacked_i18n::monnam::monnam_cap;
         if mddat.id != Some(Pm::FLOATING_EYE) {
+            let who = named(&a, self.locale);
             if seen(self) {
-                say(events, &Messages::mon_frozen_by(&a, &d, self.locale));
+                say(events, &Messages::mon_frozen_by(&who, &d, self.locale));
             }
             self.paralyze_monst(magr, tmp);
             return true;
@@ -461,17 +466,19 @@ impl SimulationWorld {
             && rd.mon.mcansee
             && (madat.is_some_and(perceives) || !rd.mon.minvis)
         {
+            let eye = named(&d, self.locale);
             let reflects = match seen(self) {
                 true => {
                     let line =
-                        |o: &_, what: &str, loc| Messages::mon_gaze_reflected(&d, o, what, loc);
+                        |o: &_, what: &str, loc| Messages::mon_gaze_reflected(&eye, o, what, loc);
                     self.mon_reflects_say(magr, line, events)
                 }
                 false => self.mon_reflects(magr).is_some(),
             };
             if !reflects {
+                let who = named(&a, self.locale);
                 if seen(self) {
-                    say(events, &Messages::mon_frozen_by_gaze(&a, &d, self.locale));
+                    say(events, &Messages::mon_frozen_by_gaze(&who, &d, self.locale));
                 }
                 self.paralyze_monst(magr, tmp);
             }

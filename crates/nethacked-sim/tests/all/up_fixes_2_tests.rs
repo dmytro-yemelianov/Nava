@@ -249,7 +249,8 @@ fn a_chameleon_explodes_in_the_shape_it_had() {
     assert_eq!(*killer, Killer::an(want));
 }
 
-// C: explode.c explode: an unseen blast is "an explosion"
+// C: explode.c explode: an unseen blast is "the explosion" in what she reads;
+// what killed her is known all the same (`generic`)
 #[test]
 fn a_blind_hero_dies_of_an_explosion() {
     let mut w = lit_room();
@@ -260,7 +261,7 @@ fn a_blind_hero_dies_of_an_explosion() {
     let spore = spawn(&mut w, M::GAS_SPORE, at(HERO.0 + 1, HERO.1));
     w.xkilled(spore, XKILL_GIVEMSG, &mut Vec::new());
     let killer = &w.ending.game.as_ref().expect("she died").killer;
-    assert_eq!(*killer, Killer::an("explosion"));
+    assert_eq!(*killer, Killer::an("gas spore's explosion"));
 }
 
 /// What the hero hears as she wields the shop's sword.

@@ -119,6 +119,9 @@ struct Turns {
     replay_words: bool,
     msgs: Vec<String>,
     touched: Touched,
+    /// The `set` commands since the last command of hers: C's hero line tells of
+    /// them only after the next one.
+    sets: Vec<String>,
     /// Where in the group the cursor's keys begin, after C asked where to teleport.
     cursor: Option<usize>,
     /// The game turn (`moves`) the group began in.
@@ -156,6 +159,12 @@ impl Turns {
         // C: end.c done, whose "Die?" only debug mode asks
         if self.touched.outlived || m == "OK, so you don't die." {
             self.touched.outlived = true;
+            return;
+        }
+        // C: do_name.c namefloorobj, whose getpos names its goal only once
+        let names_floor = self.group.last().is_some_and(|g| g == "pick f");
+        if names_floor && self.cursor.is_none() && m.starts_with("(For instructions") {
+            self.cursor = Some(self.group.len());
             return;
         }
         let travel = travel_picking(&self.group) && !self.msgs.is_empty();
@@ -228,17 +237,17 @@ impl Turns {
         self.report.commands += 1;
         let (group, mut replies) = self.take_group();
         let actual = self.actual.get_or_insert_with(|| looked(&self.exp.world));
-        let (draws, msgs) = (
-            std::mem::take(&mut self.draws),
-            std::mem::take(&mut self.msgs),
-        );
+        let draws = std::mem::take(&mut self.draws);
+        let msgs = std::mem::take(&mut self.msgs);
         if group.iter().any(|g| is_setup(g)) {
             // C's own lines make the world; its draws and messages are not a command's
             self.exp.end_group();
+            let group = with_all_sets(&mut self.sets, group);
             (*actual, self.touched) = (set_up(&self.exp.world, &group, draws), Touched::default());
             self.words.clear();
             return true;
         }
+        self.sets.clear();
         let words = std::mem::take(&mut self.words);
         if self.replay_words {
             actual.display.replay_words(words);
@@ -338,6 +347,7 @@ pub fn replay_turns_from(t: &Trace, prepare: impl Fn(&mut SimulationWorld)) -> T
         replay_words: has_words(t),
         msgs: Vec::new(),
         touched: Touched::default(),
+        sets: Vec::new(),
         cursor: None,
         start_turn: 0,
         report: TurnReport::default(),
@@ -378,4 +388,13 @@ pub fn replay_turns_from(t: &Trace, prepare: impl Fn(&mut SimulationWorld)) -> T
     }
     s.report.skipped = s.exp.skipped.clone();
     s.report
+}
+
+/// The lines of the driver, with every `set` since the last command, which
+/// `sets` keeps: the world is made anew for each group.
+fn with_all_sets(sets: &mut Vec<String>, group: Vec<String>) -> Vec<String> {
+    let (new, mut group): (Vec<_>, Vec<_>) = group.into_iter().partition(|g| g.starts_with("set "));
+    sets.extend(new);
+    group.extend(sets.iter().cloned());
+    group
 }

@@ -4,7 +4,7 @@
 use nethacked_types::Locale;
 
 use crate::grammar::{cap_the, makeplural, otense, s_suffix, the};
-use crate::monnam::{mon_nam, monnam_cap, MonsterView};
+use crate::monnam::{mon_nam, monnam_cap, MonsterView, Sex};
 use crate::{capitalize_first, Imagined, Messages};
 
 /// C `arti_light_description` (light.c): how strongly an artifact light shines.
@@ -116,24 +116,13 @@ impl MonHand {
     }
 }
 
-/// C `pronoun_gender` (mondata.c): which of `genders[]` a monster is.
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-#[allow(missing_docs)]
-pub enum MonGender {
-    Male,
-    Female,
-    Neuter,
-    /// For a hallucinating hero.
-    Group,
-}
-
 /// A weapon that is welded to a monster's hand.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct Welded {
     /// C `is_plural` of the weapon.
     pub plural: bool,
     /// For C `mhis(mon)`.
-    pub his: MonGender,
+    pub his: Sex,
     /// What holds it.
     pub hand: MonHand,
     /// C `bimanual`: it takes both hands.
@@ -152,12 +141,7 @@ impl Welded {
 
     /// C `welded_buf`: "is welded to his hand".
     fn phrase_en(self) -> String {
-        let his = match self.his {
-            MonGender::Male => "his",
-            MonGender::Female => "her",
-            MonGender::Neuter => "its",
-            MonGender::Group => "their",
-        };
+        let his = self.his.his(Locale::En);
         let are = otense(self.plural, "are");
         format!("{are} welded to {his} {}", self.hand_en())
     }
@@ -225,7 +209,7 @@ impl Messages {
     /// C `m_dowear_type` (worn.c:952): "The orc's dunce cap glows black for a
     /// moment.", by `simpleonames` and `hcolor(NH_BLACK)`.
     pub fn mon_armor_glows_black(
-        mon: &MonsterView,
+        who: &str,
         item: &str,
         plural: bool,
         black: Imagined,
@@ -233,12 +217,11 @@ impl Messages {
     ) -> String {
         match locale {
             Locale::En => {
-                let whose = s_suffix(&monnam_cap(mon, locale));
+                let whose = s_suffix(who);
                 let glow = otense(plural, "glow");
                 format!("{whose} {item} {glow} {} for a moment.", black.en())
             }
             Locale::Uk => {
-                let who = monnam_cap(mon, locale);
                 format!("{who} вдягає {item}, що на мить світиться чорним.")
             }
         }
@@ -282,8 +265,7 @@ impl Messages {
 
     /// C `m_dowear_type` (worn.c:996): it put on a cloak of invisibility. The
     /// name is the one from before.
-    pub fn suddenly_cannot_see(mon: &MonsterView, locale: Locale) -> String {
-        let who = mon_nam(mon, locale);
+    pub fn suddenly_cannot_see(who: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("Suddenly you cannot see {who}."),
             Locale::Uk => format!("Раптом ви не бачите істоти: {who}."),
@@ -307,7 +289,11 @@ impl Messages {
         much: bool,
         locale: Locale,
     ) -> String {
-        let who = monnam_cap(mon, locale);
+        let slower_uk = locale == Locale::Uk && !faster;
+        let who = match slower_uk {
+            true => mon_nam(mon, locale),
+            false => monnam_cap(mon, locale),
+        };
         let much = match (much, locale) {
             (false, _) => "",
             (true, Locale::En) => "much ",
@@ -317,10 +303,7 @@ impl Messages {
             (Locale::En, true) => format!("{who} is suddenly moving {much}faster."),
             (Locale::En, false) => format!("{who} seems to be moving {much}slower."),
             (Locale::Uk, true) => format!("{who} раптом рухається {much}швидше."),
-            (Locale::Uk, false) => {
-                let who = mon_nam(mon, locale);
-                format!("Здається, {who} рухається {much}повільніше.")
-            }
+            (Locale::Uk, false) => format!("Здається, {who} рухається {much}повільніше."),
         }
     }
 

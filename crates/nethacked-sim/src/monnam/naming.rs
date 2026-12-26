@@ -4,7 +4,7 @@
 
 use nethacked_arena::{ActorId, MApType};
 use nethacked_data::{mondata, MonsterDef, MonsterSpeciesId};
-use nethacked_i18n::monnam::{distant_monnam, pronoun_gender, Article, Sex};
+use nethacked_i18n::monnam::{distant_monnam, Article, Sex};
 use nethacked_i18n::Messages;
 use nethacked_types::{Coord, Locale};
 
@@ -79,7 +79,7 @@ impl SimulationWorld {
     /// Unique monsters have names or titles of their own; priests, minions,
     /// shopkeepers and ghosts take no other.
     // C: part of `do_mgivenname` (do_name.c)
-    fn refuses_name(&self, id: ActorId, name: &str) -> Option<String> {
+    fn refuses_name(&mut self, id: ActorId, name: &str) -> Option<String> {
         let mon = &self.arena.actors[id];
         let def = self.ruleset.monster_for_actor(mon);
         let unique = def.is_some_and(|def| def.is_unique) && !mon.mon.ispriest;
@@ -89,14 +89,16 @@ impl SimulationWorld {
             return None;
         }
         let who = distant_monnam(&self.monster_view(id), Article::The, self.locale);
-        let refusal = || match unique {
+        if let Some(line) = self.alreadynamed(id, &who, name) {
+            return Some(line);
+        }
+        Some(match unique {
             true => Messages::dislikes_being_called_names(&who, self.locale),
             false if self.keeper_can_answer(id) => {
                 Messages::shk_im_not(&self.shkname(id), name, self.locale)
             }
             false => Messages::will_not_accept_the_name(&who, name, self.locale),
-        };
-        Some(self.alreadynamed(id, &who, name).unwrap_or_else(refusal))
+        })
     }
 
     /// Whether `id` is a shopkeeper who can tell the hero his name.
@@ -112,13 +114,14 @@ impl SimulationWorld {
     /// much like it, or like a name it does not take. `who` is how the
     /// question called it; C compares with its English name.
     // C: do_name.c alreadynamed
-    fn alreadynamed(&self, id: ActorId, who: &str, name: &str) -> Option<String> {
+    fn alreadynamed(&mut self, id: ActorId, who: &str, name: &str) -> Option<String> {
         let loc = self.locale;
+        // a hallucinating hero names nobody: do_mgivenname ends before this
+        let sex = self.pronoun_sex(id);
         let mon = &self.arena.actors[id];
         let view = self.monster_view(id);
         let def = self.ruleset.monster_for_actor(mon);
         let rider = def.is_some_and(mondata::is_rider);
-        let sex = pronoun_gender(&view, false);
         if name.is_empty() {
             let has_name = view.given_name.is_some() || view.proper_name || mon.mon.isshk;
             let its = if rider { Sex::Neuter } else { sex };

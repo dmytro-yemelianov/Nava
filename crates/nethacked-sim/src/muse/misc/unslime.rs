@@ -21,7 +21,6 @@ use crate::monmove::wants::can_blow;
 use crate::mtrap::mintrapflags::FORCETRAP;
 use crate::props::accessible_at;
 use crate::ray::{c_oclass, exclam};
-use crate::seduce::sex_of;
 use crate::world::{say, SimulationWorld};
 
 /// C `CLR_GREEN`, `CLR_BRIGHT_GREEN` (color.h:16, :24).
@@ -118,9 +117,9 @@ impl SimulationWorld {
         let mut vis = self.canseemon(&self.arena.actors[mon]);
         let (mut res, mut dmg) = (true, 0);
         if vis {
-            let view = self.monster_view(mon);
+            let who = nethacked_i18n::monnam::monnam_cap(&self.monster_view(mon), self.locale);
             let green = (!self.green_mon(mon)).then(|| self.hcolor("green"));
-            say(events, &Messages::starts_turning(&view, green, self.locale));
+            say(events, &Messages::starts_turning(&who, green, self.locale));
         }
         // -4: sliming, a quiet loss of speed
         self.mon_adjust_speed(mon, -4, None, events);
@@ -269,7 +268,7 @@ impl SimulationWorld {
                 self.observe_object(obj); // the hero watches it drink
             }
             let who = match saw_lit {
-                true => sex_of(self.mon_gender(mon)).he(self.locale).to_string(), // mhe
+                true => self.mhe(mon).to_string(), // mhe
                 false => nethacked_i18n::monnam::monnam_cap(&view, self.locale),
             };
             let name = self.simpleonames(obj);

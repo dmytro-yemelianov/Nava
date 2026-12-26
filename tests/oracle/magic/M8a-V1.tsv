@@ -1,4 +1,4 @@
-v1-acid-breath	differs Word	8
+v1-acid-breath	unplayed command 20: no key
 v1-altar-drop	unplayed command 7: no item '?'
 v1-altar-glows	whole	3
 v1-altar-water	whole	3
@@ -8,7 +8,7 @@ v1-armor-violent	whole	5
 v1-artifact-glow	whole	3
 v1-ball-empty	whole	4
 v1-ball-light	whole	4
-v1-blood-altar	differs Word	0
+v1-blood-altar	whole	3
 v1-book-dead	whole	1
 v1-book-fire	whole	1
 v1-boulder-lava	whole	2
@@ -31,9 +31,9 @@ v1-freeze-water	whole	4
 v1-glow-evaporate	whole	4
 v1-glow-weld	whole	4
 v1-glow-wield	whole	4
-v1-hands-stop	differs Word	1
+v1-hands-stop	whole	7
 v1-helm-opposite	differs Hero	0
-v1-hit-by-acid	differs Word	3
+v1-hit-by-acid	unplayed command 25: no key
 v1-jump-lava	whole	4
 v1-kick-water	whole	2
 v1-lava-book	whole	3
@@ -44,32 +44,32 @@ v1-look-liquids	stub do_look	0
 v1-loot-water	whole	4
 v1-mirror	whole	3
 v1-mix-healing	whole	3
-v1-passive-acid	differs Word	0
+v1-passive-acid	whole	8
 v1-pick-lock-water	whole	3
 v1-pickup-water	whole	6
 v1-protection	whole	9
 v1-protection-expert	whole	43
-v1-remove-curse	differs Word	5
-v1-sink-drink	differs Word	8
+v1-remove-curse	whole	7
+v1-sink-drink	whole	12
 v1-sink-faucet	whole	3
 v1-sink-faucet-2	whole	4
 v1-sink-ooze	whole	8
 v1-sink-ring-protection	whole	1
 v1-sink-ring-warning	whole	1
-v1-sink-rings-1	differs Word	12
+v1-sink-rings-1	whole	14
 v1-sink-rings-2	whole	14
 v1-sit-lava	whole	6
 v1-sit-water	whole	4
-v1-slime-turning	differs Word	0
+v1-slime-turning	differs Mon	0
 v1-slimed	whole	13
 v1-smoke-offer	whole	1
 v1-smoke-offer-moloch	whole	1
 v1-spinach	whole	11
-v1-stormbringer	differs Word	1
+v1-stormbringer	whole	11
 v1-stormbringer-hero	dies	2
 v1-temple-sounds	whole	300
-v1-turn-lawful	differs Word	0
-v1-turn-neutral	differs Word	0
+v1-turn-lawful	whole	2
+v1-turn-neutral	whole	2
 v1-underwater-amulet-off	whole	4
 v1-underwater-fire	whole	5
 v1-underwater-fire-blessed	whole	7

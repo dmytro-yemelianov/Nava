@@ -4,6 +4,7 @@
 
 use nethacked_types::Locale;
 
+use crate::grammar::vtense;
 use crate::{capitalize_first, Messages};
 
 /// Where a caster takes the hero to be (mcastu.c:71-78, :219-228,
@@ -57,12 +58,18 @@ pub enum InsectsSeen {
     Summons(SpellAim),
 }
 
-fn insects_words(snakes: bool, locale: Locale) -> (&'static str, &'static str) {
-    match (locale, snakes) {
-        (Locale::En, true) => ("snakes", "a snake"),
-        (Locale::En, false) => ("insects", "an insect"),
-        (Locale::Uk, true) => ("змій", "змія"),
-        (Locale::Uk, false) => ("комах", "комаха"),
+/// `what`, "snakes", "insects" or what a hallucinating hero imagines, and
+/// one of them.
+fn insects_words(what: &str, locale: Locale) -> (String, String) {
+    let one = crate::grammar::makesingular(what);
+    match (locale, what) {
+        (Locale::En, _) => (what.into(), crate::an(&one)),
+        (Locale::Uk, "snakes") => ("змій".into(), "змія".into()),
+        (Locale::Uk, "insects") => ("комах".into(), "комаха".into()),
+        (Locale::Uk, _) => {
+            let one = crate::t_monster(&one, locale);
+            (one.clone(), one)
+        }
     }
 }
 
@@ -259,42 +266,39 @@ impl Messages {
     /// C `mcast_insects` (mcastu.c:681-694): what the hero hears of an
     /// unseen caster, `you` C `You_hear`'s opening: nothing she sees came
     /// (`came` none), or one or more came.
-    pub fn insects_heard(you: &str, snakes: bool, came: Option<bool>, locale: Locale) -> String {
-        let (what, one) = insects_words(snakes, locale);
+    pub fn insects_heard(you: &str, what: &str, came: Option<bool>, locale: Locale) -> String {
+        let (what, one) = insects_words(what, locale);
+        let arg = if came == Some(true) { &one } else { &what };
         match (locale, came) {
             (Locale::En, None) => format!("{you} someone summoning {what}."),
-            (Locale::En, Some(single)) => format!(
-                "{you} someone summoning something, and {} {}.",
-                if single { one } else { what },
-                if single { "appears" } else { "appear" }
+            (Locale::En, Some(_)) => format!(
+                "{you} someone summoning something, and {arg} {}.",
+                vtense(Some(arg), "appear")
             ),
             (Locale::Uk, None) => format!("{you}, як хтось скликає {what}."),
-            (Locale::Uk, Some(single)) => format!(
-                "{you}, як хтось щось скликає, і з'являється {}.",
-                if single { one } else { what }
-            ),
+            (Locale::Uk, Some(_)) => {
+                format!("{you}, як хтось щось скликає, і з'являється {arg}.")
+            }
         }
     }
 
     /// C `mcast_insects` (mcastu.c:696): "%s %s." when deaf, one or more
     /// came.
-    pub fn insects_appear(snakes: bool, single: bool, locale: Locale) -> String {
-        let (what, one) = insects_words(snakes, locale);
+    pub fn insects_appear(what: &str, single: bool, locale: Locale) -> String {
+        let (what, one) = insects_words(what, locale);
+        let arg = if single { one } else { what };
         match locale {
-            Locale::En if single => format!("{} appears.", capitalize_first(one)),
-            Locale::En => format!("{} appear.", capitalize_first(what)),
-            Locale::Uk => format!("З'являється {}.", if single { one } else { what }),
+            Locale::En => {
+                let appear = vtense(Some(&arg), "appear");
+                format!("{} {appear}.", capitalize_first(&arg))
+            }
+            Locale::Uk => format!("З'являється {arg}."),
         }
     }
 
     /// C `mcast_insects` (mcastu.c:705-723): what a seen caster does.
-    pub fn insects_seen(seen: InsectsSeen, who: &str, snakes: bool, locale: Locale) -> String {
-        let what = match (locale, snakes) {
-            (Locale::En, true) => "snakes",
-            (Locale::En, false) => "insects",
-            (Locale::Uk, true) => "змій",
-            (Locale::Uk, false) => "комах",
-        };
+    pub fn insects_seen(seen: InsectsSeen, who: &str, what: &str, locale: Locale) -> String {
+        let (what, _) = insects_words(what, locale);
         let fmt = match (locale, seen) {
             (Locale::En, InsectsSeen::Nothing) => {
                 "%s casts at a clump of sticks, but nothing happens.%s"
@@ -322,7 +326,7 @@ impl Messages {
         let what = if seen == InsectsSeen::Nothing {
             ""
         } else {
-            what
+            &what
         };
         sub(fmt, &[&capitalize_first(who), what])
     }

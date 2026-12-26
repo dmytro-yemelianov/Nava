@@ -203,7 +203,6 @@ impl SimulationWorld {
             wakes: self.mon_helpless(shkp),
             comes: !self.m_next2u(shkp),
         };
-        let shk = self.shknam_cap(shkp);
         if loss > umoney || loss == 0 || uinshop {
             if let Some(eshkp) = self.eshk_mut(shkp) {
                 eshkp.robbed = (eshkp.robbed - umoney).max(0);
@@ -212,13 +211,14 @@ impl SimulationWorld {
                 self.money2mon(shkp, umoney, events);
             }
             if !silently {
+                let shk = self.shknam_cap(shkp);
                 say(events, &Messages::shk_takes_all(&shk, takes, self.locale));
             }
             return true;
         }
         self.money2mon(shkp, loss, events);
         if !silently {
-            let unit = self.currency(loss);
+            let (shk, unit) = (self.shknam_cap(shkp), self.currency(loss));
             let you = self.eshk(shkp).is_some_and(|e| e.customer == self.plname());
             let him = self.noit_pronoun(shkp, Pronoun::Him);
             let line =

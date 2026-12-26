@@ -108,9 +108,12 @@ fn look_here(
     let loc = w.locale;
     let blind = hero_blind(w);
     let skip_objects = obj_cnt >= PILE_LIMIT;
-    let trap = w.trap_lookat(here);
+    let trap = match skip_objects {
+        true => String::new(),
+        false => w.trap_lookat(here),
+    };
     let mut lines = Vec::new();
-    if !skip_objects && !trap.is_empty() {
+    if !trap.is_empty() {
         lines.push(Messages::there_is_here(&trap, loc));
     }
     let mut feature = dfeature_at(w, here);

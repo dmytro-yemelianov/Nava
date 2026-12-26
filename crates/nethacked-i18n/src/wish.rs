@@ -153,19 +153,11 @@ impl Messages {
         }
     }
 
-    /// C `djinni_from_bottle`: the djinni comes out and speaks, as the hero
-    /// sees or smells it; out of her sight he is "it".
-    pub fn djinni_emerges(blind: bool, seen: bool, locale: Locale) -> [&'static str; 2] {
-        match (locale, blind, seen) {
-            (Locale::En, true, _) => ["You smell acrid fumes.", "Something speaks."],
-            (Locale::En, false, true) => [
-                "In a cloud of smoke, a djinni emerges!",
-                "The djinni speaks.",
-            ],
-            (Locale::En, false, false) => ["In a cloud of smoke, it emerges!", "It speaks."],
-            (Locale::Uk, true, _) => ["Ви відчуваєте їдкий дим.", "Щось промовляє."],
-            (Locale::Uk, false, true) => ["У хмарі диму з'являється джин!", "Джин промовляє."],
-            (Locale::Uk, false, false) => ["У хмарі диму щось з'являється!", "Щось промовляє."],
+    /// C `djinni_from_bottle`: a blind hero.
+    pub fn smell_acrid_fumes(locale: Locale) -> &'static str {
+        match locale {
+            Locale::En => "You smell acrid fumes.",
+            Locale::Uk => "Ви відчуваєте їдкий дим.",
         }
     }
 
@@ -184,14 +176,6 @@ impl Messages {
             (Locale::Uk, 2) => "\"Ви звільнили мене!\"",
             (Locale::Uk, 3) => "\"Давно пора!\"",
             (Locale::Uk, _) => "\"Ти потривожив мене, дурню!\"",
-        }
-    }
-
-    /// C `djinni_from_bottle`: pline("%s vanishes.", Monnam(mtmp)).
-    pub fn djinni_vanishes(locale: Locale) -> &'static str {
-        match locale {
-            Locale::En => "The djinni vanishes.",
-            Locale::Uk => "Джин зникає.",
         }
     }
 

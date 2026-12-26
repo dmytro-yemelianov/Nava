@@ -1,67 +1,67 @@
-v2-being-hit	differs Word	1
-v2-camera	differs Word	0
-v2-cat-box	differs Word	0
-v2-climb-pit	differs Word	1
-v2-explode	differs Word	0
+v2-being-hit	whole	12
+v2-camera	whole	2
+v2-cat-box	whole	2
+v2-climb-pit	whole	9
+v2-explode	whole	3
 v2-far-look-unseen	stub do_look	0
 v2-figurine-wish	whole	3
-v2-float-up	differs Word	1
+v2-float-up	whole	3
 v2-floor-name	whole	2
-v2-floor-name-cat	differs Draw	1
-v2-fountain-demon	differs Word	0
-v2-fountain-snakes	differs Word	0
-v2-gas-spore	differs Word	0
+v2-floor-name-cat	whole	8
+v2-fountain-demon	whole	2
+v2-fountain-snakes	whole	2
+v2-gas-spore	whole	2
 v2-genocide-class	whole	2
 v2-genocide-uncursed	whole	2
-v2-hit-miss	differs Word	0
-v2-idtrap	stub doidtrap	0
-v2-kill	differs Word	0
-v2-look-here	differs Word	1
+v2-hit-miss	whole	10
+v2-idtrap	whole	4
+v2-kill	whole	10
+v2-look-here	stub doattributes	2
 v2-look-trap	stub do_look	0
 v2-name-artifact-refused	whole	2
-v2-name-artifact-slip	differs Draw	0
+v2-name-artifact-slip	whole	2
 v2-named-pet	whole	5
 v2-predicament	stub doattributes	1
-v2-pronoun	differs Word	1
+v2-pronoun	whole	12
 v2-search	whole	40
 v2-seen-step	whole	18
 v2-seen-step-lev	whole	3
 v2-set-beartrap	whole	9
 v2-set-beartrap-confused	whole	9
 v2-set-landmine	whole	13
-v2-shop-angry	differs Draw	2
-v2-shop-greet	differs Draw	2
-v2-statue-talk	differs Word	0
+v2-shop-angry	differs Draw	6
+v2-shop-greet	whole	11
+v2-statue-talk	whole	2
 v2-statue-wish	whole	3
-v2-tame	differs Word	0
+v2-tame	whole	4
 v2-trap-arrow	whole	4
-v2-trap-arrow-seen	stub doidtrap	0
+v2-trap-arrow-seen	stub do_look	8
 v2-trap-bear	whole	4
-v2-trap-bear-seen	stub doidtrap	0
+v2-trap-bear-seen	stub do_look	8
 v2-trap-fire	whole	4
-v2-trap-fire-seen	stub doidtrap	0
+v2-trap-fire-seen	stub do_look	8
 v2-trap-magic	whole	4
-v2-trap-magic-seen	stub doidtrap	0
-v2-trap-mon-hole	differs Word	1
-v2-trap-pit	differs Word	2
-v2-trap-pit-seen	stub doidtrap	0
-v2-trap-role	stub doidtrap	0
+v2-trap-magic-seen	stub do_look	8
+v2-trap-mon-hole	whole	36
+v2-trap-pit	whole	4
+v2-trap-pit-seen	stub do_look	8
+v2-trap-role	whole	300
 v2-trap-rolling	whole	4
-v2-trap-rolling-seen	stub doidtrap	0
+v2-trap-rolling-seen	stub do_look	8
 v2-trap-squeaky	whole	4
-v2-trap-squeaky-seen	stub doidtrap	0
-v2-trap-statue	differs Word	2
-v2-trap-statue-seen	stub doidtrap	0
+v2-trap-squeaky-seen	stub do_look	8
+v2-trap-statue	differs Draw	2
+v2-trap-statue-seen	stub do_look	8
 v2-trap-web	whole	4
-v2-trap-web-seen	stub doidtrap	0
-v2-trapped-mon	differs Word	1
+v2-trap-web-seen	stub do_look	8
+v2-trapped-mon	whole	30
 v2-unseen	whole	10
-v2-untrap-arrow	differs Word	0
-v2-untrap-bear	differs Word	0
-v2-untrap-dart	differs Word	0
-v2-untrap-land-mine	differs Word	0
-v2-untrap-mon	differs Word	0
-v2-untrap-pit	differs Word	0
-v2-untrap-rolling-boulder	differs Word	0
-v2-untrap-web	differs Word	0
+v2-untrap-arrow	whole	4
+v2-untrap-bear	whole	4
+v2-untrap-dart	whole	4
+v2-untrap-land-mine	whole	4
+v2-untrap-mon	whole	6
+v2-untrap-pit	whole	4
+v2-untrap-rolling-boulder	whole	4
+v2-untrap-web	whole	4
 v2-zap-trap	whole	1

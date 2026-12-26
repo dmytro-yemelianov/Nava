@@ -70,7 +70,7 @@ pub use monster_lines::{
 pub use monster_lines::{AngelVoice, SmokeColor, TooSoon}; // the end of the game (M6c E1)
 pub use monster_lines::{
     AnimalNoise, ArtiLight, Burst, BurstSound, DoorSmash, Fading, GolemEnd, Growth, MealGift,
-    MealSound, MonGender, MonHand, Near, Reflector, Shines, Welded, HALLU_SOUNDS,
+    MealSound, MonHand, Near, Reflector, Shines, Welded, HALLU_SOUNDS,
 };
 pub use monster_lines::{ArmorDust, Bumped, Lapidify, RiderRise, SafeCmd, Squeeze};
 pub use monster_lines::{AskName, BranchWay, DungeonSpan, EntranceAt, HereMark, LevelPlace};

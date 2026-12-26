@@ -49,9 +49,14 @@ pub(super) fn magic_command(
         "Q" => Command::Act(ActionAst::Quiver(
             world.invent()[index_of(answers.first(), world)?],
         )),
-        // C: pager.c doidtrap, do_look
-        "^" => Command::NotPorted("doidtrap", "M8a V2"),
-        ";" => Command::NotPorted("do_look", "M8a V2"),
+        "^" => {
+            let asked = answers.iter().find_map(|a| a.strip_prefix("yn "));
+            let toward = asked.and_then(direction).map(|(dir, _)| dir);
+            Command::Act(ActionAst::ShowTrap(toward.unwrap_or(Direction::None)))
+        }
+        // C: pager.c do_look. `;` is the client's: its cursor asks the engine
+        // for the square's name, which no trace can follow
+        ";" => Command::NotPorted("do_look", "M8c"),
         "#" => return extended_magic(answers, world),
         "i" => return dipped_into(answers, world),
         _ => return None,

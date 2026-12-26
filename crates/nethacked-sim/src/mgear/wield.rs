@@ -2,9 +2,9 @@
 //! chooses is in `select.rs`.
 
 use nethacked_arena::{ActorId, ItemId, ItemLocation};
-use nethacked_data::mondata::{humanoid, is_neuter, type_is_pname};
 use nethacked_data::{ItemKindId as K, WornMask};
-use nethacked_i18n::{objnam, Messages, MonGender, MonHand, Welded};
+use nethacked_i18n::monnam::Sex;
+use nethacked_i18n::{objnam, Messages, MonHand, Welded};
 use nethacked_types::AttackType;
 
 use super::species;
@@ -74,50 +74,6 @@ impl SimulationWorld {
         obj.is_some_and(|id| {
             self.arena.items[id].obj.owornmask & WornMask::W_WEP.bits() != 0 && self.will_weld(id)
         })
-    }
-
-    /// C `pronoun_gender(mtmp, PRONOUN_NO_IT | PRONOUN_HALLU)`, which picks
-    /// `noit_mhim`: seen or not.
-    // C: mondata.c pronoun_gender
-    pub(crate) fn noit_gender(&mut self, mon: ActorId) -> MonGender {
-        if self.hallucination() {
-            return self.mon_gender(mon);
-        }
-        let m = &self.arena.actors[mon];
-        let person = self
-            .ruleset
-            .monster_for_actor(m)
-            .is_some_and(|d| !is_neuter(d) && (humanoid(d) || d.is_unique || type_is_pname(d)));
-        match (person, m.sex) {
-            (false, _) => MonGender::Neuter,
-            (true, Some(nethacked_arena::ActorSex::Female)) => MonGender::Female,
-            (true, _) => MonGender::Male,
-        }
-    }
-
-    /// C `pronoun_gender(mtmp, PRONOUN_HALLU)`, which picks `mhis`.
-    // C: mondata.c pronoun_gender
-    pub(crate) fn mon_gender(&mut self, mon: ActorId) -> MonGender {
-        if self.hallucination() {
-            return match self.rn2(4) {
-                0 => MonGender::Male,
-                1 => MonGender::Female,
-                2 => MonGender::Neuter,
-                _ => MonGender::Group,
-            };
-        }
-        let m = &self.arena.actors[mon];
-        let data = self.ruleset.monster_for_actor(m);
-        let person = data.is_some_and(|d| {
-            !is_neuter(d) && (humanoid(d) || d.is_unique || type_is_pname(d)) // G_UNIQ
-        });
-        if !self.canspotmon(m) || !person {
-            MonGender::Neuter
-        } else if m.sex == Some(nethacked_arena::ActorSex::Female) {
-            MonGender::Female
-        } else {
-            MonGender::Male
-        }
     }
 
     /// C `possibly_unwield(mon, polyspot)`: after the monster was polymorphed
@@ -259,7 +215,7 @@ impl SimulationWorld {
         let locale = self.locale;
         let welded = Welded {
             plural: self.is_plural(mw),
-            his: self.mon_gender(mon),
+            his: self.pronoun_sex(mon),
             hand: self.mon_hand(mon),
             both: self.bimanual(Some(mw)),
         };
@@ -298,7 +254,7 @@ impl SimulationWorld {
             let name = self.tobjnam_observe(obj, None);
             let welded = Welded {
                 plural: self.is_plural(obj),
-                his: MonGender::Neuter, // C names the monster here
+                his: Sex::Neuter, // C names the monster here
                 hand: self.mon_hand(mon),
                 both: self.bimanual(Some(obj)),
             };

@@ -139,11 +139,11 @@ impl SimulationWorld {
         compat: i32,
         events: &mut Vec<GameEvent>,
     ) {
-        let view = self.monster_view(magr);
+        let who = nethacked_i18n::monnam::monnam_cap(&self.monster_view(magr), self.locale);
         if compat != 0 {
             let sees = self.arena.actors[mdef].mon.mcansee;
             let whom = mon_nam(&self.monster_view(mdef), self.locale);
-            let line = Messages::seducer_hits_mon(&view, sees, &whom, compat == 2, self.locale);
+            let line = Messages::seducer_hits_mon(&who, sees, &whom, compat == 2, self.locale);
             say(events, &line);
             return;
         }
@@ -162,19 +162,21 @@ impl SimulationWorld {
             _ => (!weaponhit || !artifact).then_some(MmVerb::Hits),
         };
         let same = (mdef == magr).then(|| self.pronoun_sex(mdef));
-        let whom = mon_nam_too(&self.monster_view(mdef), same, self.locale);
+        // C names whom it strikes anew in each line
+        let whom = |w: &Self| mon_nam_too(&w.monster_view(mdef), same, w.locale);
         if let Some(verb) = verb {
             say(
                 events,
-                &Messages::mon_blow_at_mon(&view, verb, &whom, self.locale),
+                &Messages::mon_blow_at_mon(&who, verb, &whom(self), self.locale),
             );
         }
         if let (true, true, Some(w)) = (self.mon_hates_silver(mdef), silverhit, mwep) {
             let pd = self.mdat(mdef);
             let flesh = !pd.is_some_and(|d| noncorporeal(d) || amorphous(d));
+            let whom = whom(self);
             let weapon = self.simpleonames(w);
             let line = Messages::silver_sears_mon(
-                &view,
+                &who,
                 &weapon,
                 &whom,
                 (flesh, mdef == magr),
@@ -204,7 +206,7 @@ impl SimulationWorld {
         let bash = is_pole(&obj) && obj.artifact.as_deref() != Some("ART_SNICKERSNEE") && near;
         let verb = self.mswings_verb(otemp, bash);
         let one_of = self.arena.items[otemp].quantity > 1;
-        let his = self.mon_gender(magr);
+        let his = self.pronoun_sex(magr);
         let name = self.xname_observe(otemp);
         let whom = mon_nam(&self.monster_view(mdef), self.locale);
         let view = self.monster_view(magr);

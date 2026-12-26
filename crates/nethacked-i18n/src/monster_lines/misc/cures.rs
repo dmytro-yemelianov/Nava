@@ -89,8 +89,7 @@ impl Messages {
 
     /// C muse_unslime (muse.c:3115): "The gnome starts turning green.";
     /// into ooze (`None`) when `green_mon`.
-    pub fn starts_turning(mon: &MonsterView, green: Option<Imagined>, locale: Locale) -> String {
-        let who = monnam_cap(mon, locale);
+    pub fn starts_turning(who: &str, green: Option<Imagined>, locale: Locale) -> String {
         match (locale, green) {
             (Locale::En, None) => format!("{who} starts turning into ooze."),
             (Locale::En, Some(green)) => format!("{who} starts turning {}.", green.en()),

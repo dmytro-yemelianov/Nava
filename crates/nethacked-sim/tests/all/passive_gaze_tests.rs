@@ -413,7 +413,7 @@ fn a_mimic_answers_a_blow_with_the_passive_draw() {
 }
 
 /// C mhitu.c:1698, 1760-1763, 1887-1895: a hallucinating hero is
-/// spared three gazes in four; the gazer only looks a reaction.
+/// spared three gazes in four; the gazer, by any name, only looks a reaction.
 #[test]
 fn a_hallucinating_hero_is_spared_most_gazes() {
     let mut w = lit_room();
@@ -425,10 +425,10 @@ fn a_hallucinating_hero_is_spared_most_gazes() {
         let mut events = Vec::new();
         w.arena.actors[hulk].mspec_used = 0;
         w.gazemu(hulk, &gaze, &mut events);
-        let looks = lines(&events)
+        let looks = lines(&events).iter().any(|l| l.contains(" looks "));
+        let confuses = lines(&events)
             .iter()
-            .any(|l| l.starts_with("The umber hulk looks "));
-        let confuses = said(&events, "The umber hulk's gaze confuses you!");
+            .any(|l| l.ends_with(" gaze confuses you!"));
         spared += usize::from(looks);
         gazes += usize::from(confuses);
     }

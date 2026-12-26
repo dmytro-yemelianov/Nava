@@ -3,6 +3,7 @@
 
 mod boom;
 mod hero;
+mod names;
 
 use nethacked_arena::{ActorId, HowLost, ItemId};
 use nethacked_data::attack_tables::{EXPL_FIERY, EXPL_FROSTY, EXPL_MAGICAL, EXPL_NOXIOUS};

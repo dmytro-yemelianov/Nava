@@ -84,13 +84,13 @@ impl SimulationWorld {
     fn shk_grabs_backpack(&mut self, shkp: ActorId, lang: Lang, events: &mut Vec<GameEvent>) {
         let loc = self.locale;
         let knocks = self.mdat(shkp).is_some_and(nolimbs);
-        let shk = self.shknam_cap(shkp);
         let mut leaps = None;
         if !self.m_next2u(shkp) {
             self.mnexto(shkp, RLOC_MSG, events);
             // for some reason the shopkeeper can't come next to you
             if !self.m_next2u(shkp) {
                 if lang == Lang::Speaks {
+                    let shk = self.shknam_cap(shkp);
                     say(events, &Messages::shk_curses_you(&shk, loc));
                 } else if lang == Lang::AnimalNoises {
                     self.growl(shkp, events);
@@ -100,6 +100,7 @@ impl SimulationWorld {
             }
             leaps = Some(self.mdat(shkp).map_or(Gait::Walks, gait));
         }
+        let shk = self.shknam_cap(shkp);
         let line = Messages::shk_grabs_backpack(&shk, leaps, knocks, loc);
         say(events, &line);
         // C's gold is the head of `invent`; the engine's purse is a count

@@ -14,7 +14,6 @@ use crate::helpless::MultiReason;
 use crate::monmove::isok;
 use crate::mtravel::RLOC_MSG;
 use crate::question::MagicAsk;
-use crate::seduce::sex_of;
 use crate::sight::{MONSEEN_INFRAVIS, MONSEEN_NORMAL, MONSEEN_SEEINVIS};
 use crate::throw::{closed_door, zap_pos};
 use crate::trap::parts::{mbodypart, Part};
@@ -201,7 +200,7 @@ impl SimulationWorld {
             Messages::fails_to_notice(&who, mirror, loc)
         } else if how_seen & SEENMON == MONSEEN_INFRAVIS {
             // infravision doesn't produce an image in the mirror
-            let sex = sex_of(self.mon_gender(mon));
+            let sex = self.pronoun_sex(mon);
             Messages::too_far_in_the_dark(&who, sex, loc)
         } else if matches!(ptr.glyph, 'V' | ' ') || self.is_vampshifter(mon) {
             Messages::has_no_reflection(&who, loc) // S_VAMPIRE, S_GHOST
@@ -282,9 +281,9 @@ impl SimulationWorld {
         if vis {
             // "<mon> admires self in your mirror"
             let who = monnam_cap(&self.monster_view(mon), loc);
-            let sex = sex_of(self.mon_gender(mon));
+            let sex = self.pronoun_sex(mon);
             say(events, &Messages::admires_itself(&who, sex, mirror, loc));
-            let sex = sex_of(self.mon_gender(mon)); // C mhe(mtmp)
+            let sex = self.pronoun_sex(mon); // C mhe(mtmp)
             say(events, &Messages::takes_the_mirror(sex, loc));
         } else {
             say(events, &Messages::steals_your_mirror(mirror, loc));

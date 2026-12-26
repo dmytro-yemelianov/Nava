@@ -120,10 +120,12 @@ impl Messages {
     }
 
     /// C `float_up` (trap.c:3943): `You("float up, out of the %s!", ..)`.
-    pub fn float_out_of_the_pit(locale: Locale) -> &'static str {
+    /// `pit` is C's `trapname`.
+    pub fn float_out_of_the_pit(pit: &str, locale: Locale) -> String {
         match locale {
-            Locale::En => "You float up, out of the pit!",
-            Locale::Uk => "Ви злітаєте вгору, геть із ями!",
+            Locale::En => format!("You float up, out of the {pit}!"),
+            Locale::Uk if pit == "pit" => "Ви злітаєте вгору, геть із ями!".into(),
+            Locale::Uk => format!("Ви злітаєте вгору ({})!", crate::t_explain(pit, locale)),
         }
     }
 

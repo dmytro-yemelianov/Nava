@@ -374,8 +374,7 @@ impl Messages {
     }
 
     /// C `minliquid_core` (mon.c:1091): the engulfer of the hero drowns.
-    pub fn engulfer_sinks(mon: &MonsterView, water: Imagined, locale: Locale) -> String {
-        let who = monnam_cap(mon, locale);
+    pub fn engulfer_sinks(who: &str, water: Imagined, locale: Locale) -> String {
         match locale {
             Locale::En => format!(
                 "{who} sinks as {} rushes in and flushes you out.",

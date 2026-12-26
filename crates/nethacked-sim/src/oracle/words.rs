@@ -2,6 +2,7 @@
 //! imagined word (`scripts/oracle/orcword.h`), and their replay: the display
 //! stream of a world answers the helpers from them.
 
+use nethacked_data::display_words::BOGUSMONS;
 use nethacked_i18n::monnam::display::{Helper, Word};
 
 use super::{Trace, TraceEvent};
@@ -32,8 +33,18 @@ pub(super) fn parse_word(s: &str) -> Option<(Helper, Word)> {
         }
     }
     let code = chars.as_str().strip_prefix(" code=");
-    let code = code.and_then(|c| c.chars().next()).filter(|c| *c != '-');
+    // the trace writes `-` for no code, which is the code of some men too
+    let code = code
+        .and_then(|c| c.chars().next())
+        .filter(|c| *c != '-' || own_name(&text));
     Some((helper, Word { text, code }))
+}
+
+/// Whether the made-up monster `text` has the code `-`; the lines of the file
+/// are padded.
+fn own_name(text: &str) -> bool {
+    let mut lines = BOGUSMONS.iter().map(|line| line.trim_end_matches('_'));
+    lines.any(|line| line.strip_prefix('-') == Some(text))
 }
 
 /// Whether the trace was recorded with words: one without them does not

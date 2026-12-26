@@ -140,7 +140,10 @@ impl SimulationWorld {
                     let green = self.hcolor("green");
                     Messages::slime_green(green, self.locale).to_string()
                 }
-                // not modelled: rndmonnam under Hallucination (display RNG, M8)
+                0 | 1 if self.hallucination() => {
+                    let what = nethacked_i18n::t_monster(&self.rndmonnam(), self.locale);
+                    nethacked_i18n::grammar::an(&what)
+                }
                 0 | 1 => nethacked_i18n::grammar::an(Messages::green_slime(self.locale)),
                 _ => String::new(),
             };

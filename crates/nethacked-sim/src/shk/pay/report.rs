@@ -43,10 +43,9 @@ impl SimulationWorld {
     /// The two lines of one shop; `here` says that there is no credit or no debt.
     // C: shk.c shopper_financial_report
     fn report_shop(&mut self, shkp: ActorId, here: bool, events: &mut Vec<GameEvent>) {
-        let shk = self.shkname(shkp);
         let (amt, shoptype) = self.eshk(shkp).map_or((0, 0), |e| (e.credit, e.shoptype));
         if amt != 0 {
-            let unit = self.currency(amt);
+            let (shk, unit) = (self.shkname(shkp), self.currency(amt));
             let at = Some((
                 amt,
                 unit.as_str(),
@@ -59,7 +58,7 @@ impl SimulationWorld {
         }
         let amt = self.shop_debt(shkp);
         if amt != 0 {
-            let unit = self.currency(amt);
+            let (shk, unit) = (self.shkname(shkp), self.currency(amt));
             say(
                 events,
                 &Messages::shop_debt(Some((&shk, amt, &unit)), self.locale),

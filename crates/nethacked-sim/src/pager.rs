@@ -12,17 +12,17 @@
 
 use nethacked_arena::{ActorId, ItemId, MApType};
 use nethacked_data::{ItemKindId as K, MonsterSpeciesId, ObjIdx};
-use nethacked_dungeon::Posed;
+use nethacked_dungeon::{Posed, Shown as Imagined};
 use nethacked_i18n::objnam::{self, ObjKind, ObjView, TypeView};
 use nethacked_i18n::StuckIn;
 use nethacked_types::{Coord, ItemClass, Locale, Tile};
-use rand::Rng;
 
 use crate::mkobj::species::Mndx;
 use crate::throw::closed_door;
 use crate::uhitm::Shown;
 use crate::world::SimulationWorld;
 
+mod idtrap;
 pub(crate) mod monster;
 mod terrain;
 
@@ -69,7 +69,7 @@ impl SimulationWorld {
     pub(crate) fn remembered_object(&self, at: Coord) -> Option<ObjGlyph> {
         let shown = self.remembered_glyph(at)?;
         if let Some(posed) = self.remembered_pose(at) {
-            return self.posed_object(posed);
+            return self.posed_object(posed); // out of sight: what she took it for (M8c)
         }
         // not modelled: an object the map still shows and that is gone: the
         // memory has its symbol, not its type (M8); buried objects (M8)
@@ -80,7 +80,12 @@ impl SimulationWorld {
             // object
             let cansee = || self.compute_perception().0.contains(&at);
             let statue = self.otyp(id) == Some(K::STATUE) && cansee();
-            return (!statue).then(|| self.random_obj_to_glyph());
+            if statue {
+                return None;
+            }
+            if let Some(imagined) = self.imagined_object_at(at) {
+                return Some(imagined);
+            }
         }
         Some(match self.map_glyph_of(id).1 {
             true => ObjGlyph::Generic(self.arena.items[id].class),
@@ -94,17 +99,13 @@ impl SimulationWorld {
         let Posed::Object { otyp, corpsenm } = posed else {
             return None;
         };
-        if self.hallucination() {
-            return Some(self.random_obj_to_glyph());
-        }
         let otyp = ObjIdx::from_c_otyp(u16::try_from(otyp).ok()?)?;
         let body = corpsenm.and_then(|m| self.species_index(MonsterSpeciesId(m as u16)));
         Some(ObjGlyph::Type(otyp, body))
     }
 
     /// The symbol the map has for the object it shows at `at`. A hero who
-    /// hallucinates sees that of a random type, the one that
-    /// [`Self::look_at_object`] names until the next draw.
+    /// hallucinates sees that of the type she imagines.
     // C: part of `do_screen_description` (pager.c)
     pub fn object_symbol_at(&self, at: Coord) -> Option<char> {
         let class = match self.object_glyph_at(at)? {
@@ -115,17 +116,16 @@ impl SimulationWorld {
         Some(self.class_symbol(class))
     }
 
-    /// What an object looks like to a hero who hallucinates.
-    // C: display.h random_obj_to_glyph
-    fn random_obj_to_glyph(&self) -> ObjGlyph {
-        // not modelled: the map keeps what it showed her. The engine's memory
-        // has the true glyphs (M8), so each look at a square takes a new type,
-        // also of an object out of sight or seen before she hallucinated
-        let mut display = self.rng.clone(); // C newsym_rn2, as in `namefloorobj`
-        let otyp = ObjIdx(display.random_range(0..ObjIdx::COUNT as u16));
-        let corpse = otyp == K::CORPSE.obj_index();
-        let species = self.ruleset.monsters.len();
-        ObjGlyph::Type(otyp, corpse.then(|| display.random_range(0..species)))
+    /// The type a hallucinating hero imagines at `at`; `None` where the map
+    /// keeps the truth, as out of sight.
+    // C: display.h random_obj_to_glyph, as glyph_at has it
+    fn imagined_object_at(&self, at: Coord) -> Option<ObjGlyph> {
+        let Some(Imagined::Object { otyp, corpsenm }) = self.imagined_at(at) else {
+            return None;
+        };
+        let otyp = ObjIdx::from_c_otyp(u16::try_from(otyp).ok()?)?;
+        let body = corpsenm.and_then(|m| self.species_index(MonsterSpeciesId(m as u16)));
+        Some(ObjGlyph::Type(otyp, body))
     }
 
     /// The object at `at` that the map shows as `glyph`, or one like it, which
@@ -213,7 +213,7 @@ impl SimulationWorld {
 
     /// The object a mimic poses as at `at`: a made-up one of its type, seen
     /// up close next to a hero who sees, or "strange object" for
-    /// `STRANGE_OBJECT`. To a hallucinating hero, a random object.
+    /// `STRANGE_OBJECT`. To a hallucinating hero, the object she imagines.
     // C: pager.c look_at_object, object_from_map (`mimic_obj`); display.h
     // obj_to_glyph
     fn look_at_mimic_object(&mut self, at: Coord) -> Option<String> {
@@ -223,8 +223,10 @@ impl SimulationWorld {
         };
         // a statue's glyph comes first (statue_to_glyph): the mimic's statue
         let statue = otyp == u32::from(K::STATUE.obj_index().c_otyp());
-        if self.hallucination() && !statue {
-            return Some(self.describe_object(self.random_obj_to_glyph(), at));
+        if !statue {
+            if let Some(imagined) = self.imagined_object_at(at) {
+                return Some(self.describe_object(imagined, at));
+            }
         }
         let Some(otyp) = u16::try_from(otyp).ok().and_then(ObjIdx::from_c_otyp) else {
             return Some(self.strange_object());

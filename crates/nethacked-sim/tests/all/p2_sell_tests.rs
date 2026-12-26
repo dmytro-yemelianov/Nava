@@ -103,6 +103,9 @@ fn hallucinating(gold: u32) -> (SimulationWorld, ActorId) {
 const CHIT: (&str, i64, i64) = ("rn2", 21, 5);
 const QUATLOO: (&str, i64, i64) = ("rn2", 21, 13);
 
+/// `shkname` of a hallucinating hero: the first shop, and its first name.
+const NAMED: [(&str, i64, i64); 2] = [("rn2", 11, 0), ("rn2", 30, 0)];
+
 // C: invent.c currency; shk.c donate_gold
 #[test]
 fn a_hallucinating_hero_is_credited_in_a_currency_of_each_draw() {
@@ -129,7 +132,7 @@ fn a_hallucinating_hero_is_credited_in_a_currency_of_each_draw() {
 #[test]
 fn a_hallucinating_hero_is_offered_credit_in_a_currency_of_one_draw() {
     // SELL_DELIBERATE is asked about; SELL_NORMAL is not, and has no draw
-    for (how, draws) in [(1, &[QUATLOO][..]), (0, &[])] {
+    for (how, draws) in [(1, &[NAMED[0], NAMED[1], QUATLOO][..]), (0, &[])] {
         let (mut w, shk) = hallucinating(0);
         shk_gold(&mut w, shk, 0);
         let here = w.hero_coord();
@@ -412,8 +415,10 @@ fn a_hallucinating_hero_owed_in_a_currency_of_one_draw() {
         .items
         .retain(|_, i| i.location != ItemLocation::CarriedBy(w.player_id));
     eshk(&mut w, shk).robbed = 20;
-    // the id of the gold he takes, the currency's draw, then noit_mhim's rn2(4)
-    tape(&mut w, &[("rnd", 2, 1), CHIT, ("rn2", 4, 0)]);
+    // the id of the gold he takes, his name, the currency's draw, then
+    // noit_mhim's rn2(4)
+    let [shop, name] = NAMED;
+    tape(&mut w, &[("rnd", 2, 1), shop, name, CHIT, ("rn2", 4, 0)]);
     let (taken, lines) = paybill(&mut w, Coord::new_unchecked(21, 8), 1);
     assert_eq!((taken, w.player_gold, w.tape_left()), (false, 10, 0));
     assert!(

@@ -3,22 +3,12 @@
 use nethacked_arena::{ActorId, ItemId};
 use nethacked_data::{mondata, ItemKindId as K, MonsterSize, WornMask};
 use nethacked_i18n::monnam::{mon_nam, Sex};
-use nethacked_i18n::{Burst, BurstSound, DismountLine, Messages, MonGender, SaddleLine};
+use nethacked_i18n::{Burst, BurstSound, DismountLine, Messages, SaddleLine};
 
 use crate::events::GameEvent;
 use crate::mgear::species::{breakarm, has_horns, sliparm, wrapping_allowed};
 use crate::steed::Dismount;
 use crate::world::{say, SimulationWorld};
-
-/// C's pronoun of a monster in the words of `nethacked_i18n::monnam`.
-pub(super) fn sex(g: MonGender) -> Sex {
-    match g {
-        MonGender::Male => Sex::Male,
-        MonGender::Female => Sex::Female,
-        MonGender::Neuter => Sex::Neuter,
-        MonGender::Group => Sex::Group,
-    }
-}
 
 impl SimulationWorld {
     /// C `mon_break_armor(mon, polyspot)`: in its new shape `mon` bursts out
@@ -35,7 +25,7 @@ impl SimulationWorld {
         let vis = self.cansee(self.arena.actors[mon].coord);
         let tiny = mondata::nohands(mdat) || mondata::verysmall(mdat);
         // C mhim(mon), mhis(mon): each may draw for a hallucinating hero
-        let pronouns = (sex(self.mon_gender(mon)), sex(self.mon_gender(mon)));
+        let pronouns = (self.pronoun_sex(mon), self.pronoun_sex(mon));
         let ctx = (vis, (pronouns.1, pronouns.0), polyspot);
         if breakarm(mdat) {
             self.burst_out(mon, mdat, ctx, events);

@@ -94,7 +94,7 @@ pub use fix::{ArmorDust, Bumped, Lapidify, RiderRise, SafeCmd};
 pub(crate) use fountain::below_uk;
 pub(crate) use fountain::fingers_uk;
 pub use fountain::{DipLine, FountainLine};
-pub use gear::{ArtiLight, MonGender, MonHand, Shines, Welded};
+pub use gear::{ArtiLight, MonHand, Shines, Welded};
 pub use hit::{GrabTarget, HiddenUnder, HitVerb, Lunge, MmVerb, Smile, SwingVerb, WildMiss};
 pub use leash::{HeldByPet, LeashLine, LeashedTo, MagicSound, NoLeash, WhistleLine, Whistled};
 pub use listen::{DeadJim, FoundOut, StatueHealth, SteSound, SteWords, TipLine};

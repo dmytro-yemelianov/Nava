@@ -123,7 +123,8 @@ impl SimulationWorld {
             view.worn = phrase;
         }
         let total = (self.options.verbose && view.quan < total).then_some(total);
-        Messages::prinv(prefix, letter, &view, total, self.locale)
+        let locale = self.locale;
+        self.priced(view, |v| Messages::prinv(prefix, letter, v, total, locale))
     }
 
     /// [`Self::prinv`] of `quan` coins of the purse, C's `$` stack.

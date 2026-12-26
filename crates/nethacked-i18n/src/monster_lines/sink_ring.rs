@@ -172,7 +172,13 @@ impl Messages {
     pub fn buzz_angrily(flies: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("Several {flies} buzz angrily around the sink."),
-            Locale::Uk => "Кілька мух сердито дзижчать навколо раковини.".into(),
+            Locale::Uk if flies == "flies" => {
+                "Кілька мух сердито дзижчать навколо раковини.".into()
+            }
+            Locale::Uk => {
+                let who = crate::t_monster(&crate::grammar::makesingular(flies), locale);
+                format!("Навколо раковини сердито дзижчить {who}, і не один.")
+            }
         }
     }
 

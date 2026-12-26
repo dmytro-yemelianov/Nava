@@ -7,7 +7,7 @@
 use nethacked_arena::{ActorId, ItemId, MApType};
 use nethacked_data::mondata::hides_under;
 use nethacked_dungeon::Posed;
-use nethacked_i18n::{monnam, Locale, Messages};
+use nethacked_i18n::{monnam, Messages};
 use nethacked_types::{Coord, DamageType};
 
 use crate::events::GameEvent;
@@ -204,8 +204,9 @@ impl SimulationWorld {
     fn hider_line(&mut self, mtmp: ActorId, events: &mut Vec<GameEvent>) {
         let view = self.monster_view(mtmp);
         // unseen if invisible and she cannot see invisible (C strcmp, not strcmpi)
-        let notseen = monnam::l_monnam(&view, Locale::En) == "it";
-        let name = (!notseen).then(|| monnam::l_monnam(&view, self.locale));
+        let name = monnam::l_monnam(&view, self.locale);
+        let notseen = name == monnam::unseen_monster(self.locale);
+        let name = (!notseen).then_some(name);
         let m = &self.arena.actors[mtmp];
         let at = m.coord;
         let line = if !self.blind() && self.hallucination() {

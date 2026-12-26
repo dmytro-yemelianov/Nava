@@ -201,11 +201,8 @@ impl SimulationWorld {
             );
         }
         if self.engulfing_u(mon) {
-            let line = Messages::engulfer_sinks(
-                &self.monster_view(mon),
-                self.hliquid("water"),
-                self.locale,
-            );
+            let who = nethacked_i18n::monnam::monnam_cap(&self.monster_view(mon), self.locale);
+            let line = Messages::engulfer_sinks(&who, self.hliquid("water"), self.locale);
             say(events, &line);
         }
         if dying.mon_moving {

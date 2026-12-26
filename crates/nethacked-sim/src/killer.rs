@@ -24,7 +24,7 @@ impl SimulationWorld {
     /// priest, else the species name and "called <name>" (`KILLED_BY_AN`);
     /// "invisible " and "hallucinogen-distorted " before the name.
     // C: end.c done_in_by
-    pub(crate) fn done_in_by_killer(&self, mon: &ActorRecord) -> Killer {
+    pub(crate) fn done_in_by_killer(&mut self, mon: &ActorRecord) -> Killer {
         let def = self.ruleset.monster_for_actor(mon);
         let ghost = def.is_some_and(|d| d.id == Some(M::GHOST));
         // the bones file's ghost keeps its hero's name in its own

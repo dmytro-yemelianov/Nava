@@ -67,6 +67,8 @@ pub enum Command {
     Open,
     Close,
     Untrap,
+    /// C `doidtrap` (`^`, "showtrap").
+    ShowTrap,
     Engrave,
     Pray,
     Pay,

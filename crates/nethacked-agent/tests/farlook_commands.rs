@@ -151,28 +151,34 @@ fn the_trace_farlook_is_replayed() {
 }
 
 /// The hero sees a ring, and nothing that is said of it is the truth: the
-/// symbol and the name are those of one random type.
-// C: display.h random_obj_to_glyph
+/// symbol and the name are those of one random type, until the map is drawn
+/// again.
+// C: display.h random_obj_to_glyph; display.c see_objects
 #[test]
 fn a_hallucinating_hero_is_told_what_she_sees() {
     let mut w = floor();
     let far = at(13, 5);
     lay(&mut w, 1, K::RIN_ADORNMENT, far);
-    w.update_memory();
     w.hero.afflictions.transient.hallucinating = 1000;
-    let mut s = session(w);
     let (mut symbols, mut names) = (std::collections::BTreeSet::new(), Vec::new());
+    let mut made = 0;
     for _ in 0..60 {
+        w.update_memory();
+        let mut s = session(w);
         let before = json(s.world());
         let cursor = s.farlook(far);
         assert_eq!(cursor, s.farlook(far), "the cursor rests");
         assert!(json(s.world()) == before, "the cursor changes nothing");
         assert_eq!(glance(&mut s, far), [cursor.clone()]);
-        assert!(json(s.world())["rng"] != before["rng"], "C makes an object");
+        assert_eq!(glance(&mut s, far), [cursor.clone()], "it stays the same");
+        made += usize::from(json(s.world())["rng"] != before["rng"]);
         symbols.insert(cursor.chars().next().unwrap());
         names.push(cursor);
+        w = s.world().clone();
     }
     assert!(symbols.len() > 6, "{symbols:?}");
+    // C makes an object, but for the type that does lie there
+    assert!(made > 55, "{made}");
     for line in &names {
         let is_ring = line.starts_with(ItemClass::Ring.symbol());
         // C objects.h:1062: the "meat ring" is a food

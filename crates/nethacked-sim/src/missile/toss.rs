@@ -147,13 +147,13 @@ impl SimulationWorld {
         let line = match (seen, hits) {
             (true, false) => {
                 let returns = self.tobjnam_observe(otmp, Some("return"));
-                let g = self.mon_gender(magr);
+                let g = self.pronoun_sex(magr);
                 let feet = makeplural(self.body_part(magr, Part::Foot));
                 Messages::returns_landing(&returns, &view, (g, &feet), self.locale)
             }
             (true, true) => {
                 let flies = self.tobjnam_observe(otmp, Some("fly"));
-                let g = self.mon_gender(magr);
+                let g = self.pronoun_sex(magr);
                 // C names the arm of the hero here
                 let arm = self.body_part(self.player_id, Part::Arm);
                 Messages::flies_back_hitting(&flies, &view, (g, arm), self.locale)

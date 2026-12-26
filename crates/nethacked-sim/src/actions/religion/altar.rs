@@ -221,11 +221,11 @@ impl SimulationWorld {
             self.offer_line(demonless, events);
             return;
         };
-        let view = self.monster_view(demon);
-        if a_monnam(&view, self.locale) != unseen_monster(self.locale) {
+        let name = a_monnam(&self.monster_view(demon), self.locale);
+        if name != unseen_monster(self.locale) {
             self.arena.actors[demon].mon.mstrategy &= !STRAT_APPEARMSG;
         }
-        say(events, &Messages::have_summoned(&view, self.locale));
+        say(events, &Messages::have_summoned(&name, self.locale));
         let theirs = self.mdat(demon).map_or(0, |d| sgn(d.maligntyp));
         if amask2align(self.hero_alignment()).signum() == i32::from(theirs) {
             self.arena.actors[demon].is_peaceful = true;

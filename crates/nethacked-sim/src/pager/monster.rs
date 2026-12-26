@@ -4,7 +4,7 @@
 
 use nethacked_arena::{ActorId, MApType};
 use nethacked_data::mondata::{ceiling_hider, digests, hides_under, is_hider};
-use nethacked_dungeon::Posed;
+use nethacked_dungeon::{Posed, Shown as Imagined};
 use nethacked_i18n::monnam::look::{Attitude, Held, Hidden, MonsterLook, SeenBy, Still};
 use nethacked_i18n::monnam::{distant_monnam, mon_nam, Article};
 use nethacked_i18n::{an, objnam, Messages};
@@ -12,7 +12,6 @@ use nethacked_types::{Alignment, Coord, Locale, TrapType};
 
 use crate::makemon::STRAT_WAITMASK;
 use crate::mdeath::sticks;
-use crate::memory::true_trapname;
 use crate::mturn::swap::tame;
 use crate::sight::{
     MONSEEN_DETECT, MONSEEN_INFRAVIS, MONSEEN_NORMAL, MONSEEN_SEEINVIS, MONSEEN_TELEPAT,
@@ -70,8 +69,6 @@ impl SimulationWorld {
     /// C `lookat(x, y, buf, monbuf)` of a square that shows a creature other
     /// than the hero: what `;` says of it, and how she perceives it ("" by
     /// sight alone). `None` for any other square, which the caller names.
-    // not modelled: `rndmonnam`, a statue that a hallucinating hero takes
-    // for a monster (M8)
     // C: part of `lookat` (pager.c)
     pub fn lookat_creature(&mut self, at: Coord) -> Option<(String, String)> {
         if at == self.hero_coord() && self.canspotself() {
@@ -83,14 +80,27 @@ impl SimulationWorld {
             let who = mon_nam(&self.monster_view(engulfer), loc);
             return Some((Messages::interior_of(&who, loc), String::new()));
         }
+        let imagined = self.imagined_at(at);
         let text = match self.glyph_at(at) {
+            // she takes a statue for a monster, or a mimic that plays one
+            Shown::Object(_) | Shown::Posed(_)
+                if matches!(imagined, Some(Imagined::Monster { .. })) =>
+            {
+                match self.m_at(at) {
+                    Some(mon) => return Some(self.look_at_monster(mon, at)),
+                    None => self.display.source().rndmonnam().text,
+                }
+            }
             Shown::Monster(_) => match self.m_at(at) {
                 Some(mon) => return Some(self.look_at_monster(mon, at)),
                 None => String::new(),
             },
             Shown::Warning => {
                 let mon = self.m_at(at);
-                let level = mon.map_or(0, |mon| self.warning_of(&self.arena.actors[mon]));
+                let level = match imagined {
+                    Some(Imagined::Warning(level)) => level.into(),
+                    _ => mon.map_or(0, |mon| self.warning_of(&self.arena.actors[mon])),
+                };
                 Messages::warning_explain(level, loc).into()
             }
             Shown::Invisible => Messages::unseen_creature_mark(loc).into(),
@@ -155,7 +165,7 @@ impl SimulationWorld {
     /// The trap that holds `mon` where the hero sees it, which she now knows
     /// (C `t->tseen = 1`).
     // C: part of `look_at_monster` (pager.c)
-    fn trapped_in(&mut self, mon: ActorId) -> Option<&'static str> {
+    fn trapped_in(&mut self, mon: ActorId) -> Option<String> {
         let m = &self.arena.actors[mon];
         let at = m.coord;
         if !m.mon.mtrapped || !self.cansee(at) {
@@ -176,15 +186,14 @@ impl SimulationWorld {
         if let Some(trap) = trap.filter(|t| !t.tseen) {
             trap.tseen = true;
         }
-        // not modelled: trapname of a hallucinating hero, a look draws nothing (M8)
-        Some(true_trapname(tt))
+        Some(self.trapname(tt))
     }
 
     /// C `mhidden_description(mon, MHID_PREFIX | MHID_ARTICLE | MHID_REGION)`
     /// of a monster the hero sees as itself: what it plays or where it hides.
     /// Its cloud is `MonsterLook::in_cloud`.
     // not modelled: "something" for an object mimic on a square not remembered as an
-    // object: the memory keeps no mimic's object (display, M8)
+    // object: the memory keeps no mimic's object (M8c)
     // C: pager.c mhidden_description
     pub(crate) fn mhidden_description(&mut self, mon: ActorId) -> Option<Hidden> {
         let m = &self.arena.actors[mon];

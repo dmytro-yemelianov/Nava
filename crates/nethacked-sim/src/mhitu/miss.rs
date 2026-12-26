@@ -55,7 +55,7 @@ impl SimulationWorld {
         let view = self.monster_view(mon);
         let verb = self.mswings_verb(otemp, bash);
         let one_of = self.arena.items[otemp].quantity > 1;
-        let his = self.mon_gender(mon);
+        let his = self.pronoun_sex(mon);
         let name = self.xname_observe(otemp);
         say(
             events,

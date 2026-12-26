@@ -14,7 +14,6 @@ use crate::events::GameEvent;
 use crate::identify::is_box;
 use crate::mdeath::sticks;
 use crate::mtrap::mintrapflags::VIASITTING;
-use crate::seduce::sex_of;
 use crate::sight::UTrapType;
 use crate::trap::parts::Part;
 use crate::world::{say, SimulationWorld};
@@ -98,7 +97,7 @@ impl SimulationWorld {
         // holding monster is next to hero rather than beneath, but
         // hero is in no condition to actually sit at has/her own spot
         let his = self.mdat(ustuck).is_some_and(humanoid);
-        let his = his.then(|| sex_of(self.mon_gender(ustuck)));
+        let his = his.then(|| self.pronoun_sex(ustuck));
         let holder = self.monster_view(ustuck);
         say(events, &Messages::no_lap(&holder, his, loc));
         true

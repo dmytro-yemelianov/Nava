@@ -1,4 +1,4 @@
-//! What stands for a monster's name (C mondata.c `gender`, `pronoun_gender`;
+//! What stands for a monster's name (C mondata.c `gender`;
 //! do_name.c `mon_nam_too`, `monverbself`; role.c `genders[]`).
 
 use nethacked_types::Locale;
@@ -75,19 +75,6 @@ impl Sex {
 // C: mondata.c gender
 pub fn gender(view: &MonsterView) -> Sex {
     view.sex
-}
-
-/// C `pronoun_gender(mon, flags)`: [`gender`], but a monster that is not
-/// spotted and a lower animal are "it". `no_it` is C's `PRONOUN_NO_IT`: not
-/// because it is unseen.
-// C: mondata.c pronoun_gender
-pub fn pronoun_gender(view: &MonsterView, no_it: bool) -> Sex {
-    // without PRONOUN_HALLU: its rn2(4) is the caller's draw, before the line
-    if (no_it || view.spotted) && view.gendered {
-        gender(view)
-    } else {
-        Sex::Neuter
-    }
 }
 
 /// C `mon_nam_too(mon, other_mon)`: the monster's name, or "himself" when one

@@ -20,11 +20,13 @@ const MB_MAX_DIEROLL: i32 = 8;
 
 /// The parties of one blow, C's `magr`, `mdef`, `otmp`, `dieroll` and `vis`.
 #[derive(Debug, Clone, Copy)]
-pub(super) struct ArtiHit {
+pub(super) struct ArtiHit<'a> {
     pub(super) magr: Option<ActorId>,
     pub(super) mdef: ActorId,
     pub(super) otmp: ItemId,
     pub(super) dieroll: i32,
+    /// C `hittee`, named before the blow: `None` for herself.
+    pub(super) hittee: Option<&'a str>,
     pub(super) vis: bool,
     pub(super) youattack: bool,
     pub(super) youdefend: bool,
@@ -58,7 +60,9 @@ impl SimulationWorld {
         let vis = magr.is_some_and(|m| !youattack && seen(self, m))
             || (!youdefend && seen(self, mdef))
             || (youattack && self.engulfing_u(mdef) && !self.blind());
+        let hittee = self.hittee(mdef);
         let hit = ArtiHit {
+            hittee: hittee.as_deref(),
             magr,
             mdef,
             otmp,
@@ -94,23 +98,26 @@ impl SimulationWorld {
                 return self.vorpal_beheads(hit, dmg, events);
             }
         }
-        if self.spec_ability(otmp, SPFX_DRLI) {
-            return match youdefend {
-                true => self.arti_drains_hero(hit, events),
-                false => self.arti_drains_mon(hit, dmg, events),
-            };
+        match self.spec_ability(otmp, SPFX_DRLI) {
+            true if youdefend => self.arti_drains_hero(hit, events),
+            true => self.arti_drains_mon(hit, dmg, events),
+            false => false,
         }
-        false
     }
 
     /// Whom `blow` strikes as the hero reads it: `None` for herself.
-    pub(super) fn hittee(&self, hit: ArtiHit) -> Option<String> {
-        (!hit.youdefend).then(|| self.mon_nam(&self.arena.actors[hit.mdef]))
+    pub(super) fn hittee(&self, mdef: ActorId) -> Option<String> {
+        (mdef != self.player_id).then(|| self.mon_nam(&self.arena.actors[mdef]))
     }
 
-    /// A line about whom the artifact strikes.
-    fn say_arti(&self, hit: ArtiHit, blow: ArtiBlow<'_>, events: &mut Vec<GameEvent>) {
-        let whom = self.hittee(hit);
+    /// A line about whom the artifact strikes: only the basic attacks say the
+    /// name from before the blow, each other line names anew.
+    // C: artifact.c artifact_hit
+    fn say_arti(&self, hit: ArtiHit<'_>, blow: ArtiBlow<'_>, events: &mut Vec<GameEvent>) {
+        let whom = match blow {
+            ArtiBlow::Brand(..) => hit.hittee.map(str::to_owned),
+            _ => self.hittee(hit.mdef),
+        };
         say(
             events,
             &Messages::artifact_blow(blow, whom.as_deref(), self.locale),
@@ -121,7 +128,7 @@ impl SimulationWorld {
     // C: artifact.c artifact_hit
     fn brand_hit(
         &mut self,
-        hit: ArtiHit,
+        hit: ArtiHit<'_>,
         ad: DamageType,
         applies: bool,
         dmg: &mut i32,
@@ -175,7 +182,12 @@ impl SimulationWorld {
     /// The Tsurugi of Muramasa on a roll of 1: "The razor-sharp blade cuts
     /// the jackal in half!"
     // C: artifact.c artifact_hit
-    fn tsurugi_cuts(&mut self, hit: ArtiHit, dmg: &mut i32, events: &mut Vec<GameEvent>) -> bool {
+    fn tsurugi_cuts(
+        &mut self,
+        hit: ArtiHit<'_>,
+        dmg: &mut i32,
+        events: &mut Vec<GameEvent>,
+    ) -> bool {
         if hit.youattack && self.engulfing_u(hit.mdef) {
             self.say_arti(hit, ArtiBlow::SlicesOpen, events);
             *dmg = self.fatal_damage(hit.mdef);
@@ -186,12 +198,12 @@ impl SimulationWorld {
             return false;
         }
         if self.mdat(hit.mdef).is_some_and(bigmonst) {
-            let who = hit.magr.filter(|_| !hit.youattack);
-            let who =
-                who.map(|m| nethacked_i18n::monnam::monnam_cap(&self.monster_view(m), self.locale));
             if hit.youattack {
                 self.say_arti(hit, ArtiBlow::YouSliceDeeply, events);
             } else if hit.youdefend || hit.vis {
+                let named =
+                    |m| nethacked_i18n::monnam::monnam_cap(&self.monster_view(m), self.locale);
+                let who = hit.magr.map(named);
                 self.say_arti(hit, ArtiBlow::CutsDeeply(who.as_deref()), events);
             }
             *dmg *= 2;
@@ -205,7 +217,12 @@ impl SimulationWorld {
 
     /// Vorpal Blade on a roll of 1, or against the jabberwock.
     // C: artifact.c artifact_hit
-    fn vorpal_beheads(&mut self, hit: ArtiHit, dmg: &mut i32, events: &mut Vec<GameEvent>) -> bool {
+    fn vorpal_beheads(
+        &mut self,
+        hit: ArtiHit<'_>,
+        dmg: &mut i32,
+        events: &mut Vec<GameEvent>,
+    ) -> bool {
         if hit.youattack && self.engulfing_u(hit.mdef) {
             return false;
         }
@@ -258,7 +275,7 @@ impl SimulationWorld {
     // C: artifact.c artifact_hit
     fn arti_drains_mon(
         &mut self,
-        hit: ArtiHit,
+        hit: ArtiHit<'_>,
         dmg: &mut i32,
         events: &mut Vec<GameEvent>,
     ) -> bool {
@@ -300,7 +317,7 @@ impl SimulationWorld {
 
     /// Stormbringer and the Staff of Aesculapius take a level of the hero.
     // C: artifact.c artifact_hit
-    fn arti_drains_hero(&mut self, hit: ArtiHit, events: &mut Vec<GameEvent>) -> bool {
+    fn arti_drains_hero(&mut self, hit: ArtiHit<'_>, events: &mut Vec<GameEvent>) -> bool {
         let you = self.player_id;
         let oldhpmax = self.uhp().1;
         let force = self.mdat(you).is_some_and(nonliving);
