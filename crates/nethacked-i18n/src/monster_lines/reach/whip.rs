@@ -101,10 +101,13 @@ impl Messages {
 
     /// C `use_whip`: slippery or fumbling hands.
     pub fn whip_slips_out(hand: &str, locale: Locale) -> String {
-        match locale {
-            Locale::En => format!("The bullwhip slips out of your {hand}."),
-            Locale::Uk => "Батіг вислизає з ваших рук.".into(),
-        }
+        let line = {
+            match locale {
+                Locale::En => format!("The bullwhip slips out of your {hand}."),
+                Locale::Uk => "Батіг вислизає з ваших рук.".into(),
+            }
+        };
+        crate::imagined::body_line(line, locale, "hand", hand)
     }
 
     /// C `use_whip`: "You wrap your bullwhip around %s."

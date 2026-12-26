@@ -1,6 +1,7 @@
 //! The name of a priest or a minion (C priest.c `priestname`): "the priest
 //! of Tyr", "the guardian Angel of Crom".
 
+use crate::imagined::{drawn_god_uk, Case};
 use nethacked_types::Locale;
 
 use super::display::{bogon_is_pname, DisplaySource};
@@ -25,6 +26,14 @@ pub struct Holy {
     /// A high priest on the Astral Plane, not beside the hero, while the
     /// game lasts: his god is not told.
     pub concealed: bool,
+}
+
+/// The god of her line: one a hallucinating hero drew, in Ukrainian.
+fn uk_god(god: Option<&str>, drawn: bool) -> Option<String> {
+    god.map(|god| match drawn {
+        true => drawn_god_uk(god, Case::Genitive),
+        false => god.to_string(),
+    })
 }
 
 /// C `priestname(mon, article, reveal_high_priest, pname)`: "the priest of
@@ -66,7 +75,7 @@ pub fn priestname(
     });
     let god = god.as_deref();
     if locale == Locale::Uk {
-        let name = priest_uk(what, high, god);
+        let name = priest_uk(what, high, uk_god(god, do_hallu).as_deref());
         let states = [
             (invisible, "invisible"),
             (holy.renegade, "renegade"),

@@ -63,7 +63,8 @@ fn nose_uk(nose: &str) -> &'static str {
         "nose" => "ніс",
         "trunk" => "хобот",
         "bill" => "дзьоб",
-        _ => "орган нюху",
+        _ => crate::imagined::body_word(nose, crate::imagined::Case::Nominative)
+            .unwrap_or("орган нюху"),
     }
 }
 
@@ -74,7 +75,8 @@ fn toes_uk(toes: &str) -> &'static str {
         "claws" | "rear claw tips" => "кігті",
         "rear hoof tips" => "копита",
         "tentacles" => "щупальця",
-        _ => "кінцівки",
+        _ => crate::imagined::body_word(toes, crate::imagined::Case::Nominative)
+            .unwrap_or("кінцівки"),
     }
 }
 
@@ -85,7 +87,8 @@ fn feet_uk(feet: &str) -> &'static str {
         "claws" | "rear claws" | "rear paws" => "лапами",
         "rear hooves" => "копитами",
         "tentacles" => "щупальцями",
-        _ => "кінцівками",
+        _ => crate::imagined::body_word(feet, crate::imagined::Case::Instrumental)
+            .unwrap_or("кінцівками"),
     }
 }
 

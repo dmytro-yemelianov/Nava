@@ -369,9 +369,12 @@ impl Messages {
 
     /// C `peffect_oil`: `face` is `body_part(FACE)`.
     pub fn you_burn_your_face(face: &str, locale: Locale) -> String {
-        match locale {
-            Locale::En => format!("You burn your {face}."),
-            Locale::Uk => "Ви обпікаєте собі обличчя.".into(),
-        }
+        let line = {
+            match locale {
+                Locale::En => format!("You burn your {face}."),
+                Locale::Uk => "Ви обпікаєте собі обличчя.".into(),
+            }
+        };
+        crate::imagined::body_line(line, locale, "face", face)
     }
 }

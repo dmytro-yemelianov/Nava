@@ -380,7 +380,9 @@ impl Messages {
                 "{who} sinks as {} rushes in and flushes you out.",
                 water.en()
             ),
-            Locale::Uk => format!("{who} тоне, вода вривається й вимиває вас назовні."),
+            Locale::Uk => water.line_uk(format!(
+                "{who} тоне, вода вривається й вимиває вас назовні."
+            )),
         }
     }
 

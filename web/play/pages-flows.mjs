@@ -57,6 +57,12 @@ export function runPageFlows(t, lang) {
     close();
   });
 
+  // the quest's texts are untitled pages with blank lines, as the passage is
+  test(tag('an untitled page keeps its blank lines'), async () => {
+    const { pagesOf } = await import('./prompt.js');
+    assert.deepEqual(pagesOf(['a', '', 'b'])[0].slice(0, 3), ['a', '', 'b']);
+  });
+
   test(tag("the fruit's name is asked on the choice's screen, C's default until then"), async () => {
     const choice = await import('./choice.js');
     choice.choiceDrop();

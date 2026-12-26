@@ -6,6 +6,7 @@
 use nethacked_types::Locale;
 
 use crate::grammar::s_suffix;
+use crate::imagined::{Case, UkGender};
 use crate::monnam::{mon_nam, monnam_cap, MonsterView};
 use crate::{Imagined, Messages};
 
@@ -39,12 +40,14 @@ impl Messages {
         harmless: bool,
         locale: Locale,
     ) -> String {
-        let acid = acid.word(locale);
+        let seen = acid.en();
         match (locale, harmless) {
-            (Locale::En, true) => format!("{who} is covered in {acid}, but it seems harmless."),
-            (Locale::En, false) => format!("{who} is covered in {acid}!"),
-            (Locale::Uk, true) => format!("{who} вкритий кислотою, але це нешкідливо."),
-            (Locale::Uk, false) => format!("{who} вкритий кислотою!"),
+            (Locale::En, true) => format!("{who} is covered in {seen}, but it seems harmless."),
+            (Locale::En, false) => format!("{who} is covered in {seen}!"),
+            (Locale::Uk, true) => {
+                acid.line_uk(format!("{who} вкритий кислотою, але це нешкідливо."))
+            }
+            (Locale::Uk, false) => acid.line_uk(format!("{who} вкритий кислотою!")),
         }
     }
 
@@ -339,10 +342,14 @@ impl Messages {
     }
 
     /// The colour of slime_dialogue's first line (C `hcolor(NH_GREEN)`).
-    pub fn slime_green(green: Imagined<'static>, locale: Locale) -> &'static str {
+    pub fn slime_green(green: Imagined<'static>, locale: Locale) -> String {
         match locale {
-            Locale::En => green.en(),
-            Locale::Uk => "зеленієте",
+            Locale::En => green.en().into(),
+            Locale::Uk => green
+                .color_form(UkGender::Masculine, Case::Genitive)
+                .map_or("зеленієте".into(), |hue| {
+                    format!("набуваєте {hue} кольору")
+                }),
         }
     }
 

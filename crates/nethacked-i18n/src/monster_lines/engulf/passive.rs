@@ -39,7 +39,7 @@ impl Messages {
             Locale::En => {
                 format!("You are splashed by {} {}!", s_suffix(whose), acid.en())
             }
-            Locale::Uk => format!("Вас забризкує кислота: {whose}!"),
+            Locale::Uk => acid.line_uk(format!("Вас забризкує кислота: {whose}!")),
         }
     }
 
@@ -49,8 +49,8 @@ impl Messages {
         match (locale, yours) {
             (Locale::En, true) => format!("{who} is splashed by your {}!", acid.en()),
             (Locale::En, false) => format!("{who} is splashed by {}!", acid.en()),
-            (Locale::Uk, true) => format!("{who}: забризкано вашою кислотою!"),
-            (Locale::Uk, false) => format!("{who}: забризкано кислотою!"),
+            (Locale::Uk, true) => acid.line_uk(format!("{who}: забризкано вашою кислотою!")),
+            (Locale::Uk, false) => acid.line_uk(format!("{who}: забризкано кислотою!")),
         }
     }
 
@@ -61,7 +61,7 @@ impl Messages {
             Locale::En => {
                 format!("{who} is splashed by {} {}!", s_suffix(whose), acid.en())
             }
-            Locale::Uk => format!("{who}: забризкано кислотою ({whose})!"),
+            Locale::Uk => acid.line_uk(format!("{who}: забризкано кислотою ({whose})!")),
         }
     }
 
@@ -144,7 +144,11 @@ impl Messages {
                 s_suffix(eye),
                 s_suffix(&whose)
             ),
-            Locale::Uk => format!("Погляд ({eye}) відбиває: {what} ({whose})."),
+            Locale::Uk => {
+                let eye = crate::imagined::body_word(eye, crate::imagined::Case::Nominative)
+                    .unwrap_or(eye);
+                format!("Погляд ({eye}) відбиває: {what} ({whose}).")
+            }
         }
     }
 

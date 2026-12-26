@@ -70,7 +70,7 @@ impl Messages {
     /// C `mimic_hit_msg`: `what` a healed mimic plays, of `c_obj_colors[color]`.
     pub fn mimic_more_vivid(what: &str, color: u32, locale: Locale) -> String {
         let (en, uk) = match color {
-            8 => ("transparent", "прозорого"), // not rndcolor's "colorless"
+            8 => ("transparent", "прозорого".into()), // not rndcolor's "colorless"
             _ => GasLook::Color(color).text(),
         };
         match locale {

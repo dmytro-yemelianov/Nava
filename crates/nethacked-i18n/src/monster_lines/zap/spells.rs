@@ -188,10 +188,13 @@ impl Messages {
 
     /// `spelleffects`: a cornuthaum on the caster's `head` blocks clairvoyance.
     pub fn sense_pointy_hat(head: &str, locale: Locale) -> String {
-        match locale {
-            Locale::En => format!("You sense a pointy hat on top of your {head}."),
-            Locale::Uk => "Ви відчуваєте гостроверхий капелюх у себе на голові.".into(),
-        }
+        let line = {
+            match locale {
+                Locale::En => format!("You sense a pointy hat on top of your {head}."),
+                Locale::Uk => "Ви відчуваєте гостроверхий капелюх у себе на голові.".into(),
+            }
+        };
+        crate::imagined::body_line(line, locale, "head", head)
     }
 
     /// `seffect_identify` of the spell, for a hero who carries nothing.

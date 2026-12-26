@@ -18,10 +18,13 @@ impl Messages {
 
     /// `study_book`: a dull book; `eyes` is her `body_part`, one or several.
     pub fn book_is_so_dull(eyes: &str, locale: Locale) -> String {
-        match locale {
-            Locale::En => format!("This book is so dull that you can't keep your {eyes} open."),
-            Locale::Uk => "Ця книга така нудна, що у вас злипаються очі.".into(),
-        }
+        let line = {
+            match locale {
+                Locale::En => format!("This book is so dull that you can't keep your {eyes} open."),
+                Locale::Uk => "Ця книга така нудна, що у вас злипаються очі.".into(),
+            }
+        };
+        crate::imagined::body_line(line, locale, "eyes", eyes)
     }
 
     /// `confused_book`, before the book is torn.

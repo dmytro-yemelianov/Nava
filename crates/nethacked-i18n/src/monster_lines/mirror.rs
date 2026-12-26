@@ -40,10 +40,13 @@ impl Messages {
     }
 
     pub fn cant_see_your_face(uvisage: &str, face: &str, locale: Locale) -> String {
-        match locale {
-            Locale::En => format!("You can't see your {uvisage} {face}."),
-            Locale::Uk => "Ви не бачите свого обличчя.".into(),
-        }
+        let line = {
+            match locale {
+                Locale::En => format!("You can't see your {uvisage} {face}."),
+                Locale::Uk => "Ви не бачите свого обличчя.".into(),
+            }
+        };
+        crate::imagined::body_line(line, locale, "face", face)
     }
 
     pub fn stiffen_under_your_gaze(locale: Locale) -> &'static str {

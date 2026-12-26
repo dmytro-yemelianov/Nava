@@ -8,11 +8,14 @@ use crate::Messages;
 impl Messages {
     /// C `earth_sense` (dungeon.c:1562); `feet` is `makeplural(body_part(FOOT))`.
     pub fn sense_something_below(feet: &str, locale: Locale) -> String {
-        match locale {
-            Locale::En => format!("You sense something below your {feet}."),
-            // only a dwarf in her own shape has the sense
-            Locale::Uk => "Ви відчуваєте щось під ногами.".into(),
-        }
+        let line = {
+            match locale {
+                Locale::En => format!("You sense something below your {feet}."),
+                // only a dwarf in her own shape has the sense
+                Locale::Uk => "Ви відчуваєте щось під ногами.".into(),
+            }
+        };
+        crate::imagined::body_line(line, locale, "feet", feet)
     }
 
     /// C `deadbook` (spell.c:299); its `something`.

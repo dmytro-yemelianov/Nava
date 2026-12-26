@@ -246,10 +246,13 @@ impl Messages {
 
     /// C `dig` in a bear trap that holds the hero: her foot is hit.
     pub fn hit_your_foot(foot: &str, locale: Locale) -> String {
-        match locale {
-            Locale::En => format!("You hit yourself in the {foot}."),
-            Locale::Uk => "Ви влучаєте собі в ногу.".into(),
-        }
+        let line = {
+            match locale {
+                Locale::En => format!("You hit yourself in the {foot}."),
+                Locale::Uk => "Ви влучаєте собі в ногу.".into(),
+            }
+        };
+        crate::imagined::body_line(line, locale, "foot", foot)
     }
 
     /// C `dig` in a bear trap that holds the hero; `tool` is `yobjnam`.

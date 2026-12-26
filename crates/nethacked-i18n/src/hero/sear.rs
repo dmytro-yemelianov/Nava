@@ -149,22 +149,25 @@ impl Messages {
         red: Option<Imagined>,
         locale: Locale,
     ) -> String {
-        let hands = makeplural(hand);
-        match (locale, last, red) {
-            (Locale::En, true, None) => format!("Your {hands} stop tingling."),
-            (Locale::En, true, Some(red)) => format!("Your {hands} stop glowing {}.", red.en()),
-            (Locale::En, false, None) => format!("The tingling in your {hands} lessens."),
-            (Locale::En, false, Some(red)) => {
-                format!("Your {hands} no longer glow so brightly {}.", red.en())
+        let line = {
+            let hands = makeplural(hand);
+            match (locale, last, red) {
+                (Locale::En, true, None) => format!("Your {hands} stop tingling."),
+                (Locale::En, true, Some(red)) => format!("Your {hands} stop glowing {}.", red.en()),
+                (Locale::En, false, None) => format!("The tingling in your {hands} lessens."),
+                (Locale::En, false, Some(red)) => {
+                    format!("Your {hands} no longer glow so brightly {}.", red.en())
+                }
+                (Locale::Uk, true, None) => "Ваші руки більше не поколює.".into(),
+                (Locale::Uk, true, Some(red)) => {
+                    format!("Ваші руки більше не світяться {}.", red.glow_uk())
+                }
+                (Locale::Uk, false, None) => "Поколювання у ваших руках слабшає.".into(),
+                (Locale::Uk, false, Some(red)) => {
+                    format!("Ваші руки вже не так яскраво світяться {}.", red.glow_uk())
+                }
             }
-            (Locale::Uk, true, None) => "Ваші руки більше не поколює.".into(),
-            (Locale::Uk, true, Some(red)) => {
-                format!("Ваші руки більше не світяться {}.", red.glow_uk())
-            }
-            (Locale::Uk, false, None) => "Поколювання у ваших руках слабшає.".into(),
-            (Locale::Uk, false, Some(red)) => {
-                format!("Ваші руки вже не так яскраво світяться {}.", red.glow_uk())
-            }
-        }
+        };
+        crate::imagined::body_line(line, locale, "hand", hand)
     }
 }

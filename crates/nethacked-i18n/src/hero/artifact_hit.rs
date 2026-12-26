@@ -195,7 +195,7 @@ fn blow_uk(blow: ArtiBlow<'_>, whom: Option<&str>) -> String {
         ArtiBlow::Draws { by, force } => {
             let by = match by {
                 Ok(name) => capitalize_first(name),
-                Err(black) => format!("{} клинок", capitalize_first(black.uk("чорний"))),
+                Err(black) => format!("{} клинок", capitalize_first(&black.uk("чорний"))),
             };
             match whom {
                 Some(w) => format!("{by} витягує {}: {w}!", life(force)),

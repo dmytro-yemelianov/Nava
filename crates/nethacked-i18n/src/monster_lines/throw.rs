@@ -233,7 +233,7 @@ impl Messages {
         let who = mon_nam(mon, locale);
         match locale {
             Locale::En => format!("The {} burns {who}!", acid.en()),
-            Locale::Uk => format!("Кислота обпікає {who}!"),
+            Locale::Uk => acid.line_uk(format!("Кислота обпікає {who}!")),
         }
     }
 
@@ -353,10 +353,13 @@ impl Messages {
 
     /// C `m_throw` (mthrowu.c:765): the blind hero's face.
     pub fn sticky_face(face: &str, locale: Locale) -> String {
-        match locale {
-            Locale::En => format!("There's something sticky all over your {face}."),
-            Locale::Uk => "Усе ваше обличчя в чомусь липкому.".into(),
-        }
+        let line = {
+            match locale {
+                Locale::En => format!("There's something sticky all over your {face}."),
+                Locale::Uk => "Усе ваше обличчя в чомусь липкому.".into(),
+            }
+        };
+        crate::imagined::body_line(line, locale, "face", face)
     }
 
     /// C `m_throw` (mthrowu.c:774).
@@ -366,11 +369,14 @@ impl Messages {
 
     /// C `m_throw` (mthrowu.c:776): "Your eyes sting."
     pub fn eyes_sting(eyes: &str, one_eye: bool, locale: Locale) -> String {
-        match (locale, one_eye) {
-            (Locale::En, _) => format!("Your {eyes} {}.", vtense(Some(eyes), "sting")),
-            (Locale::Uk, true) => "Ваше око пече.".into(),
-            (Locale::Uk, false) => "Ваші очі печуть.".into(),
-        }
+        let line = {
+            match (locale, one_eye) {
+                (Locale::En, _) => format!("Your {eyes} {}.", vtense(Some(eyes), "sting")),
+                (Locale::Uk, true) => "Ваше око пече.".into(),
+                (Locale::Uk, false) => "Ваші очі печуть.".into(),
+            }
+        };
+        crate::imagined::body_line(line, locale, "eyes", eyes)
     }
 
     /// C `m_throw` (mthrowu.c:813): "The 2nd dart misses." `missile` is

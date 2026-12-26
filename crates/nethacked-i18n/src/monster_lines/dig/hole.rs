@@ -109,7 +109,7 @@ impl Messages {
                 format!("The {what} sloshes furiously for a moment, then subsides.")
             }
             Locale::Uk => {
-                let what = crate::capitalize_first(what);
+                let what = crate::capitalize_first(&what);
                 format!("{what} мить люто хлюпоче, а тоді заспокоюється.")
             }
         }

@@ -99,7 +99,7 @@ impl SimulationWorld {
             UTrapType::Lava => {
                 let lava = self.enl_word("lava");
                 let liquid = match fin {
-                    true => lava,
+                    true => lava.into(),
                     false => self.hliquid("lava").pick(lava, self.locale),
                 };
                 phrase!("sinking into %s%s", liquid, extra)

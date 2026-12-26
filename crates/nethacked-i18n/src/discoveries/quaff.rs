@@ -124,18 +124,21 @@ impl Messages {
 
     /// C `peffect_paralysis` (potion.c): "Your feet are frozen to the floor!"
     pub fn feet_are_frozen(foot: &str, surface: &str, locale: Locale) -> String {
-        let feet = makeplural(foot);
-        match locale {
-            Locale::En => format!("Your {feet} are frozen to the {surface}!"),
-            Locale::Uk => {
-                let feet = if feet == "feet" {
-                    "ноги"
-                } else {
-                    "кінцівки"
-                };
-                format!("Ваші {feet} наче вмерзають у {}!", surface_onto_uk(surface))
+        let line = {
+            let feet = makeplural(foot);
+            match locale {
+                Locale::En => format!("Your {feet} are frozen to the {surface}!"),
+                Locale::Uk => {
+                    let feet = if feet == "feet" {
+                        "ноги"
+                    } else {
+                        "кінцівки"
+                    };
+                    format!("Ваші {feet} наче вмерзають у {}!", surface_onto_uk(surface))
+                }
             }
-        }
+        };
+        crate::imagined::body_line(line, locale, "foot", foot)
     }
 
     /// C `peffect_sickness` (potion.c): what the potion was, when it did not

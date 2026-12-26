@@ -7,6 +7,7 @@ use std::borrow::Cow;
 use nethacked_data::display_words::{HCOLORS, HLIQUIDS};
 use nethacked_types::Locale;
 
+use super::{hcolor_uk, hliquid_uk, line, Case, Noun, UkGender};
 use crate::{capitalize_first, grammar::an};
 
 /// Which of C's lists the word is from.
@@ -54,15 +55,35 @@ impl<'a> Imagined<'a> {
     }
 
     /// The Ukrainian word; `truth` is the true one in the form that the line
-    /// needs.
-    // not modelled: the imagined word, by its index from U1's tables, which
-    // are not merged yet; the line keeps the true one until F1 reads them
-    pub fn uk<'b>(&self, truth: &'b str) -> &'b str {
-        truth
+    /// needs, and its ending tells the imagined one's.
+    pub fn uk<'b>(&self, truth: &'b str) -> Cow<'b, str> {
+        let imagined = self.index.map(|_| self.en());
+        let word = imagined.and_then(|seen| match self.list {
+            List::Colors => line::color_word(truth, seen),
+            List::Liquids => line::liquid_word(truth, seen),
+        });
+        word.map_or(truth.into(), Cow::Owned)
+    }
+
+    /// A Ukrainian line written with the true word, with this one for it.
+    pub(crate) fn line_uk(&self, line: impl Into<String>) -> String {
+        let line = line.into();
+        self.in_line(&line, Locale::Uk).into_owned()
+    }
+
+    /// The imagined color in a form; `None` where she sees the true one.
+    pub(crate) fn color_form(&self, gender: UkGender, case: Case) -> Option<String> {
+        self.index?;
+        hcolor_uk(self.en(), gender, case)
+    }
+
+    /// The imagined liquid; `None` where she sees the true one.
+    pub(crate) fn liquid_noun(&self) -> Option<Noun> {
+        self.index.and_then(|_| hliquid_uk(self.en()))
     }
 
     /// The Ukrainian colour of what glows: "(світиться) чорним".
-    pub(crate) fn glow_uk(&self) -> &'a str {
+    pub(crate) fn glow_uk(&self) -> Cow<'a, str> {
         self.uk(match self.truth {
             "amber" => "бурштиновим",
             "black" => "чорним",
@@ -87,12 +108,12 @@ impl<'a> Imagined<'a> {
     }
 
     /// C's word, or the Ukrainian one for `truth`, as [`Self::uk`].
-    pub fn pick<'b>(&self, truth: &'b str, locale: Locale) -> &'b str
+    pub fn pick<'b>(&self, truth: &'b str, locale: Locale) -> Cow<'b, str>
     where
         'a: 'b,
     {
         match locale {
-            Locale::En => self.en(),
+            Locale::En => self.en().into(),
             Locale::Uk => self.uk(truth),
         }
     }
@@ -109,8 +130,14 @@ impl<'a> Imagined<'a> {
     }
 
     fn replace<'l>(&self, line: &'l str, locale: Locale, truth: &str, seen: &str) -> Cow<'l, str> {
-        if locale == Locale::Uk || self.index.is_none() {
+        if self.index.is_none() {
             return line.into();
+        }
+        if locale == Locale::Uk {
+            return match self.list {
+                List::Colors => line::color_in_line(line, self.truth, self.en()),
+                List::Liquids => line::liquid_in_line(line, self.truth, self.en()),
+            };
         }
         if let Some(rest) = line.strip_prefix(&capitalize_first(truth)) {
             return format!("{}{rest}", capitalize_first(seen)).into();

@@ -86,10 +86,11 @@ impl Streak {
         match self {
             // C decl.c c_obj_colors: here no colour is "transparent"
             Self::Color(8) => ("transparent", "прозорого кольору"),
-            Self::Color(n) => {
-                let (en, uk) = GasLook::Color(n.into()).text();
-                (en, uk)
-            }
+            // a named colour is never imagined, so its words are fixed
+            Self::Color(n) => match GasLook::Color(n.into()).text() {
+                (en, std::borrow::Cow::Borrowed(uk)) => (en, uk),
+                (en, std::borrow::Cow::Owned(_)) => (en, "прозорого кольору"),
+            },
             Self::Waxy => ("waxy", "воску"),
             Self::Wooden => ("wooden", "дерева"),
             Self::Golden => ("golden", "золота"),
@@ -115,10 +116,13 @@ fn hands_uk(hands: &str) -> &str {
 impl Messages {
     /// C `use_towel`: `hand` is `body_part(HAND)`.
     pub fn no_free_hand_for_it(hand: &str, locale: Locale) -> String {
-        match locale {
-            Locale::En => format!("You have no free {hand}!"),
-            Locale::Uk => "У вас немає вільної руки!".into(),
-        }
+        let line = {
+            match locale {
+                Locale::En => format!("You have no free {hand}!"),
+                Locale::Uk => "У вас немає вільної руки!".into(),
+            }
+        };
+        crate::imagined::body_line(line, locale, "hand", hand)
     }
 
     /// C `use_towel`, cursed: the hands are greased, again if `old`.
@@ -133,12 +137,15 @@ impl Messages {
 
     /// C `use_towel`, cursed: gunk on her face, `more` than was there.
     pub fn face_has_gunk(face: &str, more: bool, locale: Locale) -> String {
-        match (locale, more) {
-            (Locale::En, true) => format!("Yecch!  Your {face} has more gunk on it!"),
-            (Locale::En, false) => format!("Yecch!  Your {face} now has gunk on it!"),
-            (Locale::Uk, true) => "Тьху!  На вашому обличчі ще більше бруду!".into(),
-            (Locale::Uk, false) => "Тьху!  Тепер ваше обличчя в бруді!".into(),
-        }
+        let line = {
+            match (locale, more) {
+                (Locale::En, true) => format!("Yecch!  Your {face} has more gunk on it!"),
+                (Locale::En, false) => format!("Yecch!  Your {face} now has gunk on it!"),
+                (Locale::Uk, true) => "Тьху!  На вашому обличчі ще більше бруду!".into(),
+                (Locale::Uk, false) => "Тьху!  Тепер ваше обличчя в бруді!".into(),
+            }
+        };
+        crate::imagined::body_line(line, locale, "face", face)
     }
 
     /// C `use_towel`, cursed: what covers her eyes is pushed.
@@ -168,18 +175,29 @@ impl Messages {
 
     /// C `use_towel`: the cream is off, though something else blinds her.
     pub fn face_feels_clean(face: &str, locale: Locale) -> String {
-        match locale {
-            Locale::En => format!("Your {face} feels clean now."),
-            Locale::Uk => "Тепер ваше обличчя чисте на дотик.".into(),
-        }
+        let line = {
+            match locale {
+                Locale::En => format!("Your {face} feels clean now."),
+                Locale::Uk => "Тепер ваше обличчя чисте на дотик.".into(),
+            }
+        };
+        crate::imagined::body_line(line, locale, "face", face)
     }
 
     /// C `use_towel`: nothing to wipe off.
     pub fn already_clean(face: &str, hands: &str, locale: Locale) -> String {
-        match locale {
-            Locale::En => format!("Your {face} and {hands} are already clean."),
-            Locale::Uk => format!("Ваші обличчя й {} уже чисті.", hands_uk(hands)),
-        }
+        let line = {
+            match locale {
+                Locale::En => format!("Your {face} and {hands} are already clean."),
+                Locale::Uk => format!("Ваші обличчя й {} уже чисті.", hands_uk(hands)),
+            }
+        };
+        crate::imagined::body_line(
+            crate::imagined::body_line(line, locale, "face", face),
+            locale,
+            "hands",
+            hands,
+        )
     }
 
     /// C `use_grease`: `what` is `yname`.

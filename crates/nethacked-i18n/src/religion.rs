@@ -37,26 +37,29 @@ impl Messages {
         feet: &str,
         locale: Locale,
     ) -> String {
-        match (locale, what) {
-            (Locale::En, what) => {
-                let verb = if what.is_some() { "appear" } else { "land" };
-                let place = if levitating { "beneath" } else { "at" };
-                let what = capitalize_first(what.unwrap_or("something"));
-                let verb = vtense(Some(&what), verb);
-                format!("{what} {verb} {place} your {feet}!")
-            }
-            (Locale::Uk, what) => {
-                let place = if levitating {
-                    "Під вашими ногами"
-                } else {
-                    "Біля ваших ніг"
-                };
-                match what {
-                    Some(what) => format!("{place} з'являється {what}!"),
-                    None => format!("{place} щось падає!"),
+        let line = {
+            match (locale, what) {
+                (Locale::En, what) => {
+                    let verb = if what.is_some() { "appear" } else { "land" };
+                    let place = if levitating { "beneath" } else { "at" };
+                    let what = capitalize_first(what.unwrap_or("something"));
+                    let verb = vtense(Some(&what), verb);
+                    format!("{what} {verb} {place} your {feet}!")
+                }
+                (Locale::Uk, what) => {
+                    let place = if levitating {
+                        "Під вашими ногами"
+                    } else {
+                        "Біля ваших ніг"
+                    };
+                    match what {
+                        Some(what) => format!("{place} з'являється {what}!"),
+                        None => format!("{place} щось падає!"),
+                    }
                 }
             }
-        }
+        };
+        crate::imagined::body_line(line, locale, "feet", feet)
     }
 
     /// C `godvoice(align, words)` with the `voice`th of its four verbs; the caller says the rest

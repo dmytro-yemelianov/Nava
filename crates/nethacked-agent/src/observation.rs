@@ -62,3 +62,24 @@ pub struct TileInspection {
     pub is_transparent: bool,
     pub occupant: Option<ActorObservation>,
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn an_untitled_page_keeps_its_blank_lines_whatever_follows_it() {
+        let lines = vec!["one".to_string(), String::new(), "two".to_string()];
+        let title = String::new();
+        let events = [
+            GameEvent::Page {
+                title,
+                lines: lines.clone(),
+            },
+            GameEvent::LogMessage {
+                text: "after".into(),
+            },
+        ];
+        assert_eq!(pages_of(&events), vec![lines]);
+    }
+}

@@ -81,7 +81,8 @@ pub(crate) fn parts_uk(parts: &str) -> &str {
         "tentacles" => "щупальця",
         "wings" => "крила",
         "rays" => "промені",
-        _ => "кінцівки",
+        _ => crate::imagined::body_word(parts, crate::imagined::Case::Accusative)
+            .unwrap_or("кінцівки"),
     }
 }
 

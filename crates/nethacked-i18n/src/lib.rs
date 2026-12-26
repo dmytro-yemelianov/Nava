@@ -1117,7 +1117,10 @@ static SYMBOLS_UK_TSV: &str = include_str!("../data/symbols.uk.tsv");
 pub fn t_explain(en: &str, locale: Locale) -> String {
     match locale {
         Locale::En => en.into(),
-        Locale::Uk => uk_from_table(SYMBOLS_UK_TSV, en).unwrap_or(en).into(),
+        Locale::Uk => match uk_from_table(SYMBOLS_UK_TSV, en) {
+            Some(uk) => uk.into(),
+            None => imagined::imagined_trap(en, imagined::Case::Nominative),
+        },
     }
 }
 
@@ -1293,6 +1296,8 @@ pub fn t_monster(name: &str, locale: Locale) -> String {
                 format!("привид героя {rest}")
             } else if let Some(uk) = monster_uk_from_table(name) {
                 uk.to_string()
+            } else if let Some(bogon) = imagined::bogon_uk(name) {
+                bogon.form(imagined::BogonForm::Nominative).to_string()
             } else {
                 name.to_string()
             }

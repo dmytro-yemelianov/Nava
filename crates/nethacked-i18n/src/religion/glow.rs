@@ -131,10 +131,13 @@ impl Messages {
 
     /// C `fix_worst_trouble` of hunger; `stomach` is her `body_part`.
     pub fn stomach_feels_content(stomach: &str, locale: Locale) -> String {
-        match locale {
-            Locale::En => format!("Your {stomach} feels content."),
-            Locale::Uk => "Ваш шлунок вдоволений.".into(),
-        }
+        let line = {
+            match locale {
+                Locale::En => format!("Your {stomach} feels content."),
+                Locale::Uk => "Ваш шлунок вдоволений.".into(),
+            }
+        };
+        crate::imagined::body_line(line, locale, "stomach", stomach)
     }
 
     /// C `fix_worst_trouble` of a collapsing hero; `much` when she lost over 6 points.

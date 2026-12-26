@@ -52,7 +52,9 @@ pub(crate) fn part_uk(part: &str) -> &str {
         "tentacle" => "щупальце",
         "body" => "тіло",
         "ray" | "beam" => "промінь",
-        other => other,
+        other => {
+            crate::imagined::body_word(part, crate::imagined::Case::Accusative).unwrap_or(other)
+        }
     }
 }
 

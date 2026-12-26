@@ -301,17 +301,25 @@ impl Messages {
     /// Case 10 of `throne_sit_effect` for a blind hero: `eye` and `head` are
     /// `body_part(EYE)` and `body_part(HEAD)`, `eyes` how many she has.
     pub fn eyes_tingle(eyes: i32, eye: &str, head: &str, locale: Locale) -> String {
-        match (locale, eyes) {
-            (Locale::En, 0) => format!("You have a very strange feeling in your {head}."),
-            (Locale::Uk, 0) => "Ви маєте дуже дивне відчуття в голові.".into(),
-            (Locale::En, 1) => format!("Your {eye} {}...", vtense(Some(eye), "tingle")),
-            (Locale::Uk, 1) => "Ваше око поколює...".into(),
-            (Locale::En, _) => {
-                let eyes = makeplural(eye);
-                format!("Your {eyes} {}...", vtense(Some(&eyes), "tingle"))
+        let line = {
+            match (locale, eyes) {
+                (Locale::En, 0) => format!("You have a very strange feeling in your {head}."),
+                (Locale::Uk, 0) => "Ви маєте дуже дивне відчуття в голові.".into(),
+                (Locale::En, 1) => format!("Your {eye} {}...", vtense(Some(eye), "tingle")),
+                (Locale::Uk, 1) => "Ваше око поколює...".into(),
+                (Locale::En, _) => {
+                    let eyes = makeplural(eye);
+                    format!("Your {eyes} {}...", vtense(Some(&eyes), "tingle"))
+                }
+                (Locale::Uk, _) => "Ваші очі поколює...".into(),
             }
-            (Locale::Uk, _) => "Ваші очі поколює...".into(),
-        }
+        };
+        crate::imagined::body_line(
+            crate::imagined::body_line(line, locale, "eye", eye),
+            locale,
+            "head",
+            head,
+        )
     }
 
     /// The end of `throne_sit_effect`; `seen` is `cansee(tx, ty)`.
@@ -356,52 +364,72 @@ impl Messages {
 
     /// `dosit` in a bear trap; `foot` is `body_part(FOOT)`.
     pub fn cant_sit_in_bear_trap(foot: &str, locale: Locale) -> String {
-        match locale {
-            Locale::En => format!("You can't sit down with your {foot} in the bear trap."),
-            Locale::Uk => "Ви не можете сісти, поки ваша нога в капкані.".into(),
-        }
+        let line = {
+            match locale {
+                Locale::En => format!("You can't sit down with your {foot} in the bear trap."),
+                Locale::Uk => "Ви не можете сісти, поки ваша нога в капкані.".into(),
+            }
+        };
+        crate::imagined::body_line(line, locale, "foot", foot)
     }
 
     /// C `select_off` (do_wear.c:2748).
     pub fn bear_trap_keeps_boots(foot: &str, locale: Locale) -> String {
-        match locale {
-            Locale::En => {
-                format!("The bear trap prevents you from pulling your {foot} out.")
+        let line = {
+            match locale {
+                Locale::En => {
+                    format!("The bear trap prevents you from pulling your {foot} out.")
+                }
+                Locale::Uk => "Капкан не дає вам витягти ногу.".into(),
             }
-            Locale::Uk => "Капкан не дає вам витягти ногу.".into(),
-        }
+        };
+        crate::imagined::body_line(line, locale, "foot", foot)
     }
 
     /// C `select_off` (do_wear.c:2752): `what` is `surface()`.
     pub fn stuck_cannot_pull_out(what: &str, feet: &str, locale: Locale) -> String {
-        match locale {
-            Locale::En => format!("You are stuck in the {what}, and cannot pull your {feet} out."),
-            Locale::Uk => "Ви загрузли й не можете витягти ноги.".into(),
-        }
+        let line = {
+            match locale {
+                Locale::En => {
+                    format!("You are stuck in the {what}, and cannot pull your {feet} out.")
+                }
+                Locale::Uk => "Ви загрузли й не можете витягти ноги.".into(),
+            }
+        };
+        crate::imagined::body_line(line, locale, "feet", feet)
     }
 
     /// C `canwearobj` (do_wear.c:2125).
     pub fn foot_is_trapped(foot: &str, locale: Locale) -> String {
-        match locale {
-            Locale::En => format!("Your {foot} is trapped!"),
-            Locale::Uk => "Ваша нога в капкані!".into(),
-        }
+        let line = {
+            match locale {
+                Locale::En => format!("Your {foot} is trapped!"),
+                Locale::Uk => "Ваша нога в капкані!".into(),
+            }
+        };
+        crate::imagined::body_line(line, locale, "foot", foot)
     }
 
     /// C `canwearobj` (do_wear.c:2128): `what` is `surface()`.
     pub fn feet_are_stuck(feet: &str, what: &str, locale: Locale) -> String {
-        match locale {
-            Locale::En => format!("Your {feet} are stuck in the {what}!"),
-            Locale::Uk => "Ваші ноги загрузли!".into(),
-        }
+        let line = {
+            match locale {
+                Locale::En => format!("Your {feet} are stuck in the {what}!"),
+                Locale::Uk => "Ваші ноги загрузли!".into(),
+            }
+        };
+        crate::imagined::body_line(line, locale, "feet", feet)
     }
 
     /// C `canwearobj` (do_wear.c:2132).
     pub fn leg_on_buried_ball(leg: &str, locale: Locale) -> String {
-        match locale {
-            Locale::En => format!("Your {leg} is attached to the buried ball!"),
-            Locale::Uk => "Ваша нога прикута до закопаної кулі!".into(),
-        }
+        let line = {
+            match locale {
+                Locale::En => format!("Your {leg} is attached to the buried ball!"),
+                Locale::Uk => "Ваша нога прикута до закопаної кулі!".into(),
+            }
+        };
+        crate::imagined::body_line(line, locale, "leg", leg)
     }
 
     /// C `sit_message`: `what` is the terrain's name.

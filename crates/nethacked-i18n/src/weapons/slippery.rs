@@ -11,7 +11,9 @@ fn from_uk(part: &str) -> &'static str {
         "fingers" => "пальців",
         "hand" => "руки",
         "hands" => "рук",
-        _ => "кінцівок",
+        _ => {
+            crate::imagined::body_word(part, crate::imagined::Case::Genitive).unwrap_or("кінцівок")
+        }
     }
 }
 

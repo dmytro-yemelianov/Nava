@@ -84,15 +84,20 @@ impl Messages {
 
     /// `doengrave`'s name of her fingers: "your fingertip".
     pub fn your_fingertip(finger: &str, locale: Locale) -> String {
-        tr(locale, format!("your {finger}"), "ваш кінчик пальця".into())
+        let line =
+            { tr(locale, format!("your {finger}"), "ваш кінчик пальця".into()) };
+        crate::imagined::body_line(line, locale, "finger", finger)
     }
 
     pub fn no_free_hand_to_write(hand: &str, locale: Locale) -> String {
-        tr(
-            locale,
-            format!("You have no free {hand} to write with!"),
-            "Вам нічим писати: немає вільної руки!".into(),
-        )
+        let line = {
+            tr(
+                locale,
+                format!("You have no free {hand} to write with!"),
+                "Вам нічим писати: немає вільної руки!".into(),
+            )
+        };
+        crate::imagined::body_line(line, locale, "hand", hand)
     }
 
     /// The jello: `whom` is `mon_nam`, `writer` the implement.

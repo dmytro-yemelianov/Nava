@@ -148,10 +148,13 @@ impl Messages {
 
     /// C `pay_for_damage` (shk.c:5337): "%s lunges %s %s toward your %s!"
     pub fn shk_lunges(shk: &str, his: &str, hand: MonHand, neck: &str, locale: Locale) -> String {
-        match locale {
-            Locale::En => format!("{shk} lunges {his} {} toward your {neck}!", hand.en()),
-            Locale::Uk => format!("{shk} тягнеться {} до вашої шиї!", hand.with_uk()),
-        }
+        let line = {
+            match locale {
+                Locale::En => format!("{shk} lunges {his} {} toward your {neck}!", hand.en()),
+                Locale::Uk => format!("{shk} тягнеться {} до вашої шиї!", hand.with_uk()),
+            }
+        };
+        crate::imagined::body_line(line, locale, "neck", neck)
     }
 
     /// C `impact_drop` (dokick.c:1598-1608): how many of the objects of a pile fall down the

@@ -71,9 +71,9 @@ pub(crate) fn reach_uk(what: &str) -> &'static str {
 }
 
 /// "water" or "lava" (C `hliquid`), as the subject of a line.
-pub(super) fn liquid<'a>(seen: Imagined<'a>, locale: Locale) -> &'a str {
+pub(super) fn liquid<'a>(seen: Imagined<'a>, locale: Locale) -> std::borrow::Cow<'a, str> {
     match locale {
-        Locale::En => seen.en(),
+        Locale::En => seen.en().into(),
         Locale::Uk => seen.uk(match seen.truth() {
             "lava" => "лава",
             _ => "вода",
