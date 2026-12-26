@@ -1,0 +1,22 @@
+; v1-glow-weld: hcolor: a welded weapon glows
+@lua po-weapon-weld-uncursed
+@want ^word hcolor .* @ chwepon\(
+@seed 2108079083
+@retry 60
+@turns
+yn-default n
+setup
+set hallu 100
+identify
+probe
+log on
+key w
+yn b
+key r
+yn a
+key m
+key .
+key m
+key .
+log off
+probe

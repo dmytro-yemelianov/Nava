@@ -1,0 +1,28 @@
+; v1-slimed: hcolor: turning green
+@lua ea-green-slime
+@want ^word hcolor .* @ slime_dialogue\(
+@seed 2890101930
+@retry 60
+@turns
+yn-default n
+setup
+set hallu 100
+identify
+probe
+log on
+key e
+yn a
+key .
+key .
+key .
+key .
+key .
+key .
+key .
+key .
+key .
+key .
+key .
+key .
+log off
+probe

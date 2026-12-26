@@ -1,0 +1,23 @@
+; v1-jump-lava: hliquid: pulling herself out of lava by a jump
+@turns
+@want ^word hliquid .* @ jump\(
+@retry 80
+@nowizard
+yn-default n
+setup
+set hallu 100
+probe
+log on
+key P
+yn a
+yn l
+key W
+yn b
+key m
+key l
+key #
+ext jump
+key l
+key .
+log off
+probe

@@ -1,0 +1,18 @@
+; v1-underwater-amulet-off: hliquid: taking the amulet of breathing off under water
+@turns
+@want ^word hliquid .* @ Amulet_off\(
+@retry 20
+@nowizard
+yn-default n
+setup
+set hallu 100
+probe
+log on
+key P
+yn a
+key m
+key l
+key R
+key s
+log off
+probe

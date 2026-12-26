@@ -1,0 +1,37 @@
+; v1-spinach: hcolor: decaying spinach
+@lua tn-spinach-cursed
+@want ^word hcolor .* @ consume_tin\(
+@seed 1589333893
+@retry 60
+@turns
+yn-default n
+setup
+set hallu 100
+identify
+probe
+log on
+key e
+yn a
+yn y
+key m
+key .
+key m
+key .
+key m
+key .
+key m
+key .
+key m
+key .
+key m
+key .
+key m
+key .
+key m
+key .
+key m
+key .
+key m
+key .
+log off
+probe

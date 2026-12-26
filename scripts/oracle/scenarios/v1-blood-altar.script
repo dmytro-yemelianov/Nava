@@ -1,0 +1,22 @@
+; v1-blood-altar: hcolor: blood floods the altar
+@lua offer-human-demon
+@want ^word hcolor .* @ sacrifice_your_race\(
+@seed 2368497285
+@retry 60
+@turns
+@nowizard
+@endgame
+yn-default n
+setup
+set hallu 100
+key #
+ext polyself
+line horned devil
+probe
+log on
+key #
+ext offer
+yn y
+repeat 2 key s
+log off
+probe

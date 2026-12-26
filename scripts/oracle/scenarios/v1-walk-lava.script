@@ -1,0 +1,19 @@
+; v1-walk-lava: hliquid: she avoids the lava, then steps in
+@turns
+@want ^word hliquid .* @ waterbody_name\(
+@retry 10
+@nowizard
+yn-default n
+setup
+set hallu 100
+probe
+log on
+key P
+yn a
+yn l
+key l
+key m
+key l
+key s
+log off
+probe

@@ -1,0 +1,21 @@
+; v1-sink-faucet: hcolor: liquid from the faucet
+@lua po-sickness-sink
+@want ^word hcolor .* @ drinksink\(
+@seed 61098001
+@retry 200
+@turns
+@reseed
+yn-default n
+setup
+set hallu 100
+identify
+probe
+log on
+key q
+yn y
+key m
+key .
+key m
+key .
+log off
+probe

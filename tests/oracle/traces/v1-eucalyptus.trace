@@ -1,0 +1,672 @@
+# scenario: v1-eucalyptus
+# role: Valkyrie
+# race: human
+# gender: female
+# align: neutral
+# St: 17
+# Dx: 16
+# Co: 15
+# In: 9
+# Wi: 11
+# Ch: 7
+# hp: 900
+# hpmax: 900
+# pw: 500
+# pwmax: 500
+# xl: 1
+# exp: 0
+# dlvl: 1
+# nutrition: 900
+# moves: 1
+# luck: 0
+# encumbrance: Unencumbered
+# setup: v1-eucalyptus.lua
+# debug_flags: mongen=on hunger=off
+# seed: 4120189684
+# now: 1797163200
+# script-hash: 2ebdc1a342b4f499
+# end-St: 17
+# end-Dx: 16
+# end-Co: 15
+# end-In: 9
+# end-Wi: 11
+# end-Ch: 7
+# end-hp: 900
+# end-hpmax: 900
+# end-pw: 500
+# end-pwmax: 500
+# end-xl: 1
+# end-exp: 0
+# end-dlvl: 1
+# end-nutrition: 900
+# end-moves: 81
+# end-luck: 0
+# end-encumbrance: Unencumbered
+level begin dnum=0 dlevel=1 depth=1 ledger=1 cols=80 rows=21 nroom=0 flags={"noteleport":0,"hardfloor":0,"nommap":0,"shortsighted":0,"has_temple":0,"has_shop":0,"has_vault":0,"has_zoo":0,"has_court":0,"has_morgue":0,"has_beehive":0,"has_barracks":0,"has_swamp":0,"has_town":0,"sokoban_rules":0,"is_maze_lev":0,"is_cavernous_lev":0,"arboreal":0,"rndmongen":0,"deathdrops":1,"graveyard":0,"noautosearch":0,"fumaroles":0,"stormy":0,"temperature":0,"nfountains":0,"nsinks":0,"debug_mongen":0} special={"rogue":0,"water":0,"air":0,"fire":0,"earth":0,"astral":0,"stronghold":0,"knox":0,"medusa":0,"oracle":0,"valley":0,"sanctum":0,"wiz1":0,"bigroom":0,"juiblex":0,"mineend":0,"sokoban":0,"endgame":0,"hell":0,"quest":0,"mines":0,"wtower":0,"vtower":0,"invocation":0}
+level looks 98:99 99:100 100:98 146:147 147:149 148:146 149:148 159:162 160:159 162:160 166:172 167:168 168:166 169:167 170:171 171:169 172:170 173:190 174:199 175:192 176:173 178:183 179:191 180:193 181:186 182:200 183:196 184:194 185:180 186:187 187:189 188:181 189:182 190:198 191:184 192:188 193:197 194:179 195:175 196:174 197:195 198:178 199:185 200:176 201:203 202:209 203:207 204:206 205:201 206:202 207:208 208:205 209:211 210:204 211:210 297:320 298:308 299:304 301:307 302:305 303:311 304:321 305:319 306:317 307:318 308:302 309:306 310:315 311:299 312:310 313:312 314:303 315:316 316:313 317:314 318:309 319:298 320:301 321:297 323:345 324:343 325:331 326:329 327:355 328:342 329:333 330:335 331:358 332:352 333:326 334:344 335:356 336:327 337:330 338:339 339:334 340:323 341:363 342:341 343:332 344:362 345:348 346:349 347:328 348:359 349:346 350:351 351:361 352:350 353:357 354:360 355:324 356:336 357:337 358:353 359:340 360:338 361:354 362:325 363:347 366:395 367:376 368:369 369:402 370:398 371:380 372:382 374:368 375:390 376:379 377:403 378:397 379:372 380:370 381:366 382:393 383:387 384:388 385:401 386:396 387:389 388:394 389:377 390:391 391:385 393:399 394:371 395:400 396:381 397:384 398:374 399:378 400:383 401:406 402:367 403:404 404:375 405:386 406:405 410:434 411:413 412:421 413:410 414:428 415:425 416:424 417:433 418:432 420:415 421:436 422:420 424:414 425:422 426:416 427:412 428:437 429:427 430:417 432:426 433:429 434:435 435:418 436:411 437:430 446:443 448:443 457:443
+level row 0 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 1 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 2 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 3 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 4 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 5 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000008{8}3/20{68}00 roomno=00{80}
+level row 6 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 7 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 8 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 9 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 10 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 11 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 12 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 13 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 14 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 15 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 16 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 17 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 18 typ=20202P{77}20 flags=0O0800{68}0100{8}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 19 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 20 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level doors n=0
+level dest updest=[10,5,10,5,-1,-1,-1,-1] dndest=[10,5,10,5,-1,-1,-1,-1]
+level stair 70,18 up=1 ladder=0 to=7,5 traversed=0
+level floor
+level regions n=0 list=[]
+level timers n=0 list=[]
+hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=17 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=57 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=0 ux0=7 uy0=5 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=500 uenmax=500 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 multi=0 mon_moving=0 int=9 wis=11 dex=16 con=15 cha=7 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[2,0,0,352321536],[23,0,0,100]] track={"cnt":0,"pnt":0,"sq":[]} pack=[{"o_id":55,"otyp":276,"quan":1,"spe":0,"corpsenm":-1,"owt":1,"blessed":1,"known":1,"age":1,"invlet":97}]
+cmd key a
+ask What do you want to use or apply? [a or ?*]
+cmd yn a
+msg You produce a normal whistling sound.
+rng rn2(49)=36 @doapply apply.c:4316
+rng rn2(70)=35 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(88)=64 @moveloop_core allmain.c:360
+rng rn2(31)=0 @moveloop_core allmain.c:415
+hero moves=2 props=[[2,0,0,352321536],[23,0,0,99]] track={"cnt":1,"pnt":1,"sq":[[10,5]]}
+cmd key a
+ask What do you want to use or apply? [a or ?*]
+cmd yn a
+msg You produce a normal whistling sound.
+rng rn2(49)=25 @doapply apply.c:4316
+rng rn2(70)=36 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(88)=35 @moveloop_core allmain.c:360
+hero moves=3 props=[[2,0,0,352321536],[23,0,0,98]] track={"cnt":2,"pnt":2,"sq":[[10,5],[10,5]]}
+cmd key a
+ask What do you want to use or apply? [a or ?*]
+cmd yn a
+msg You produce a normal whistling sound.
+rng rn2(49)=29 @doapply apply.c:4316
+rng rn2(70)=23 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(88)=82 @moveloop_core allmain.c:360
+hero moves=4 props=[[2,0,0,352321536],[23,0,0,97]] track={"cnt":3,"pnt":3,"sq":[[10,5],[10,5],[10,5]]}
+cmd key a
+ask What do you want to use or apply? [a or ?*]
+cmd yn a
+msg You produce a normal whistling sound.
+rng rn2(49)=31 @doapply apply.c:4316
+rng rn2(70)=63 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(2)=1 @exercise attrib.c:509
+rng rn2(88)=7 @moveloop_core allmain.c:360
+hero moves=5 props=[[2,0,0,352321536],[23,0,0,96]] track={"cnt":4,"pnt":4,"sq":[[10,5],[10,5],[10,5],[10,5]]}
+cmd key a
+ask What do you want to use or apply? [a or ?*]
+cmd yn a
+msg You produce a normal whistling sound.
+rng rn2(49)=35 @doapply apply.c:4316
+rng rn2(70)=33 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(88)=31 @moveloop_core allmain.c:360
+hero moves=6 props=[[2,0,0,352321536],[23,0,0,95]] track={"cnt":5,"pnt":5,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key a
+ask What do you want to use or apply? [a or ?*]
+cmd yn a
+msg You produce a normal whistling sound.
+rng rn2(49)=0 @doapply apply.c:4316
+word hcolor "sweet" @ doapply(apply.c:4318)
+msg Your eucalyptus leaf glows sweet.
+rng rn2(70)=58 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(88)=52 @moveloop_core allmain.c:360
+hero moves=7 props=[[2,0,0,352321536],[23,0,0,94]] track={"cnt":6,"pnt":6,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]} pack=[{"o_id":55,"otyp":276,"quan":1,"spe":0,"corpsenm":-1,"owt":1,"known":1,"bknown":1,"age":1,"invlet":97}]
+cmd key a
+ask What do you want to use or apply? [a or ?*]
+cmd yn a
+msg You produce a high whistling sound.
+rng rn2(70)=26 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(88)=13 @moveloop_core allmain.c:360
+hero moves=8 props=[[2,0,0,352321536],[23,0,0,93]] track={"cnt":7,"pnt":7,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key a
+ask What do you want to use or apply? [a or ?*]
+cmd yn a
+msg You produce a high whistling sound.
+rng rn2(70)=38 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(88)=11 @moveloop_core allmain.c:360
+hero moves=9 props=[[2,0,0,352321536],[23,0,0,92]] track={"cnt":8,"pnt":8,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key a
+ask What do you want to use or apply? [a or ?*]
+cmd yn a
+msg You produce a high whistling sound.
+rng rn2(70)=44 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(19)=6 @exercise attrib.c:509
+rng rn2(2)=1 @exercise attrib.c:509
+rng rn2(88)=12 @moveloop_core allmain.c:360
+hero moves=10 props=[[2,0,0,352321536],[23,0,0,91]] track={"cnt":9,"pnt":9,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key a
+ask What do you want to use or apply? [a or ?*]
+cmd yn a
+msg You produce a high whistling sound.
+rng rn2(70)=27 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(88)=66 @moveloop_core allmain.c:360
+hero moves=11 props=[[2,0,0,352321536],[23,0,0,90]] track={"cnt":10,"pnt":10,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key a
+ask What do you want to use or apply? [a or ?*]
+cmd yn a
+msg You produce a high whistling sound.
+rng rn2(70)=50 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(88)=79 @moveloop_core allmain.c:360
+hero moves=12 props=[[2,0,0,352321536],[23,0,0,89]] track={"cnt":11,"pnt":11,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key a
+ask What do you want to use or apply? [a or ?*]
+cmd yn a
+msg You produce a high whistling sound.
+rng rn2(70)=33 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(88)=47 @moveloop_core allmain.c:360
+hero moves=13 props=[[2,0,0,352321536],[23,0,0,88]] track={"cnt":12,"pnt":12,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key a
+ask What do you want to use or apply? [a or ?*]
+cmd yn a
+msg You produce a high whistling sound.
+rng rn2(70)=26 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(88)=38 @moveloop_core allmain.c:360
+hero moves=14 props=[[2,0,0,352321536],[23,0,0,87]] track={"cnt":13,"pnt":13,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key a
+ask What do you want to use or apply? [a or ?*]
+cmd yn a
+msg You produce a high whistling sound.
+rng rn2(70)=63 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(2)=1 @exercise attrib.c:509
+rng rn2(88)=19 @moveloop_core allmain.c:360
+hero moves=15 props=[[2,0,0,352321536],[23,0,0,86]] track={"cnt":14,"pnt":14,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key a
+ask What do you want to use or apply? [a or ?*]
+cmd yn a
+msg You produce a high whistling sound.
+rng rn2(70)=43 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(88)=43 @moveloop_core allmain.c:360
+hero moves=16 props=[[2,0,0,352321536],[23,0,0,85]] track={"cnt":15,"pnt":15,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key a
+ask What do you want to use or apply? [a or ?*]
+cmd yn a
+msg You produce a high whistling sound.
+rng rn2(70)=40 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(88)=6 @moveloop_core allmain.c:360
+rng rn2(31)=19 @moveloop_core allmain.c:415
+hero moves=17 props=[[2,0,0,352321536],[23,0,0,84]] track={"cnt":16,"pnt":16,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key a
+ask What do you want to use or apply? [a or ?*]
+cmd yn a
+msg You produce a high whistling sound.
+rng rn2(70)=52 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(88)=7 @moveloop_core allmain.c:360
+hero moves=18 props=[[2,0,0,352321536],[23,0,0,83]] track={"cnt":17,"pnt":17,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key a
+ask What do you want to use or apply? [a or ?*]
+cmd yn a
+msg You produce a high whistling sound.
+rng rn2(70)=64 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(88)=81 @moveloop_core allmain.c:360
+hero moves=19 props=[[2,0,0,352321536],[23,0,0,82]] track={"cnt":18,"pnt":18,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key a
+ask What do you want to use or apply? [a or ?*]
+cmd yn a
+msg You produce a high whistling sound.
+rng rn2(70)=22 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(19)=4 @exercise attrib.c:509
+rng rn2(2)=1 @exercise attrib.c:509
+rng rn2(88)=46 @moveloop_core allmain.c:360
+hero moves=20 props=[[2,0,0,352321536],[23,0,0,81]] track={"cnt":19,"pnt":19,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key a
+ask What do you want to use or apply? [a or ?*]
+cmd yn a
+msg You produce a high whistling sound.
+rng rn2(70)=66 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(88)=3 @moveloop_core allmain.c:360
+hero moves=21 props=[[2,0,0,352321536],[23,0,0,80]] track={"cnt":20,"pnt":20,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key a
+ask What do you want to use or apply? [a or ?*]
+cmd yn a
+msg You produce a high whistling sound.
+rng rn2(70)=48 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(88)=46 @moveloop_core allmain.c:360
+hero moves=22 props=[[2,0,0,352321536],[23,0,0,79]] track={"cnt":21,"pnt":21,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key a
+ask What do you want to use or apply? [a or ?*]
+cmd yn a
+msg You produce a high whistling sound.
+rng rn2(70)=28 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(88)=5 @moveloop_core allmain.c:360
+hero moves=23 props=[[2,0,0,352321536],[23,0,0,78]] track={"cnt":22,"pnt":22,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key a
+ask What do you want to use or apply? [a or ?*]
+cmd yn a
+msg You produce a high whistling sound.
+rng rn2(70)=47 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(88)=77 @moveloop_core allmain.c:360
+hero moves=24 props=[[2,0,0,352321536],[23,0,0,77]] track={"cnt":23,"pnt":23,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key a
+ask What do you want to use or apply? [a or ?*]
+cmd yn a
+msg You produce a high whistling sound.
+rng rn2(70)=18 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(2)=1 @exercise attrib.c:509
+rng rn2(88)=66 @moveloop_core allmain.c:360
+hero moves=25 props=[[2,0,0,352321536],[23,0,0,76]] track={"cnt":24,"pnt":24,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key a
+ask What do you want to use or apply? [a or ?*]
+cmd yn a
+msg You produce a high whistling sound.
+rng rn2(70)=66 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(88)=67 @moveloop_core allmain.c:360
+hero moves=26 props=[[2,0,0,352321536],[23,0,0,75]] track={"cnt":25,"pnt":25,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key a
+ask What do you want to use or apply? [a or ?*]
+cmd yn a
+msg You produce a high whistling sound.
+rng rn2(70)=45 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(88)=9 @moveloop_core allmain.c:360
+hero moves=27 props=[[2,0,0,352321536],[23,0,0,74]] track={"cnt":26,"pnt":26,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key a
+ask What do you want to use or apply? [a or ?*]
+cmd yn a
+msg You produce a high whistling sound.
+rng rn2(70)=8 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(88)=45 @moveloop_core allmain.c:360
+hero moves=28 props=[[2,0,0,352321536],[23,0,0,73]] track={"cnt":27,"pnt":27,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key a
+ask What do you want to use or apply? [a or ?*]
+cmd yn a
+msg You produce a high whistling sound.
+rng rn2(70)=49 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(88)=60 @moveloop_core allmain.c:360
+hero moves=29 props=[[2,0,0,352321536],[23,0,0,72]] track={"cnt":28,"pnt":28,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key a
+ask What do you want to use or apply? [a or ?*]
+cmd yn a
+msg You produce a high whistling sound.
+rng rn2(70)=0 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(19)=14 @exercise attrib.c:509
+rng rn2(2)=0 @exercise attrib.c:509
+rng rn2(88)=54 @moveloop_core allmain.c:360
+hero moves=30 props=[[2,0,0,352321536],[23,0,0,71]] track={"cnt":29,"pnt":29,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key a
+ask What do you want to use or apply? [a or ?*]
+cmd yn a
+msg You produce a high whistling sound.
+rng rn2(70)=18 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(88)=28 @moveloop_core allmain.c:360
+hero moves=31 props=[[2,0,0,352321536],[23,0,0,70]] track={"cnt":30,"pnt":30,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key a
+ask What do you want to use or apply? [a or ?*]
+cmd yn a
+msg You produce a high whistling sound.
+rng rn2(70)=9 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(88)=55 @moveloop_core allmain.c:360
+hero moves=32 props=[[2,0,0,352321536],[23,0,0,69]] track={"cnt":31,"pnt":31,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key a
+ask What do you want to use or apply? [a or ?*]
+cmd yn a
+msg You produce a high whistling sound.
+rng rn2(70)=0 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(88)=47 @moveloop_core allmain.c:360
+hero moves=33 props=[[2,0,0,352321536],[23,0,0,68]] track={"cnt":32,"pnt":32,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key a
+ask What do you want to use or apply? [a or ?*]
+cmd yn a
+msg You produce a high whistling sound.
+rng rn2(70)=67 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(88)=64 @moveloop_core allmain.c:360
+hero moves=34 props=[[2,0,0,352321536],[23,0,0,67]] track={"cnt":33,"pnt":33,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key a
+ask What do you want to use or apply? [a or ?*]
+cmd yn a
+msg You produce a high whistling sound.
+rng rn2(70)=26 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(2)=0 @exercise attrib.c:509
+rng rn2(88)=63 @moveloop_core allmain.c:360
+hero moves=35 props=[[2,0,0,352321536],[23,0,0,66]] track={"cnt":34,"pnt":34,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key a
+ask What do you want to use or apply? [a or ?*]
+cmd yn a
+msg You produce a high whistling sound.
+rng rn2(70)=30 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(88)=22 @moveloop_core allmain.c:360
+hero moves=36 props=[[2,0,0,352321536],[23,0,0,65]] track={"cnt":35,"pnt":35,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key a
+ask What do you want to use or apply? [a or ?*]
+cmd yn a
+msg You produce a high whistling sound.
+rng rn2(70)=28 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(88)=5 @moveloop_core allmain.c:360
+hero moves=37 props=[[2,0,0,352321536],[23,0,0,64]] track={"cnt":36,"pnt":36,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key a
+ask What do you want to use or apply? [a or ?*]
+cmd yn a
+msg You produce a high whistling sound.
+rng rn2(70)=35 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(88)=84 @moveloop_core allmain.c:360
+hero moves=38 props=[[2,0,0,352321536],[23,0,0,63]] track={"cnt":37,"pnt":37,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key a
+ask What do you want to use or apply? [a or ?*]
+cmd yn a
+msg You produce a high whistling sound.
+rng rn2(70)=8 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(88)=70 @moveloop_core allmain.c:360
+hero moves=39 props=[[2,0,0,352321536],[23,0,0,62]] track={"cnt":38,"pnt":38,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key a
+ask What do you want to use or apply? [a or ?*]
+cmd yn a
+msg You produce a high whistling sound.
+rng rn2(70)=57 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(19)=1 @exercise attrib.c:509
+rng rn2(2)=0 @exercise attrib.c:509
+rng rn2(88)=60 @moveloop_core allmain.c:360
+hero moves=40 props=[[2,0,0,352321536],[23,0,0,61]] track={"cnt":39,"pnt":39,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key a
+ask What do you want to use or apply? [a or ?*]
+cmd yn a
+msg You produce a high whistling sound.
+rng rn2(70)=6 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(88)=80 @moveloop_core allmain.c:360
+hero moves=41 props=[[2,0,0,352321536],[23,0,0,60]] track={"cnt":40,"pnt":40,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key a
+ask What do you want to use or apply? [a or ?*]
+cmd yn a
+msg You produce a high whistling sound.
+rng rn2(70)=63 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(88)=75 @moveloop_core allmain.c:360
+hero moves=42 props=[[2,0,0,352321536],[23,0,0,59]] track={"cnt":41,"pnt":41,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key a
+ask What do you want to use or apply? [a or ?*]
+cmd yn a
+msg You produce a high whistling sound.
+rng rn2(70)=16 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(88)=84 @moveloop_core allmain.c:360
+hero moves=43 props=[[2,0,0,352321536],[23,0,0,58]] track={"cnt":42,"pnt":42,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key a
+ask What do you want to use or apply? [a or ?*]
+cmd yn a
+msg You produce a high whistling sound.
+rng rn2(70)=15 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(88)=58 @moveloop_core allmain.c:360
+hero moves=44 props=[[2,0,0,352321536],[23,0,0,57]] track={"cnt":43,"pnt":43,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key a
+ask What do you want to use or apply? [a or ?*]
+cmd yn a
+msg You produce a high whistling sound.
+rng rn2(70)=52 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(2)=1 @exercise attrib.c:509
+rng rn2(88)=26 @moveloop_core allmain.c:360
+hero moves=45 props=[[2,0,0,352321536],[23,0,0,56]] track={"cnt":44,"pnt":44,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key a
+ask What do you want to use or apply? [a or ?*]
+cmd yn a
+msg You produce a high whistling sound.
+rng rn2(70)=32 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(88)=58 @moveloop_core allmain.c:360
+hero moves=46 props=[[2,0,0,352321536],[23,0,0,55]] track={"cnt":45,"pnt":45,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key a
+ask What do you want to use or apply? [a or ?*]
+cmd yn a
+msg You produce a high whistling sound.
+rng rn2(70)=33 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(88)=1 @moveloop_core allmain.c:360
+hero moves=47 props=[[2,0,0,352321536],[23,0,0,54]] track={"cnt":46,"pnt":46,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key a
+ask What do you want to use or apply? [a or ?*]
+cmd yn a
+msg You produce a high whistling sound.
+rng rn2(70)=13 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(88)=27 @moveloop_core allmain.c:360
+hero moves=48 props=[[2,0,0,352321536],[23,0,0,53]] track={"cnt":47,"pnt":47,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key a
+ask What do you want to use or apply? [a or ?*]
+cmd yn a
+msg You produce a high whistling sound.
+rng rn2(70)=35 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(88)=60 @moveloop_core allmain.c:360
+hero moves=49 props=[[2,0,0,352321536],[23,0,0,52]] track={"cnt":48,"pnt":48,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key a
+ask What do you want to use or apply? [a or ?*]
+cmd yn a
+msg You produce a high whistling sound.
+rng rn2(70)=37 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(19)=1 @exercise attrib.c:509
+rng rn2(2)=0 @exercise attrib.c:509
+rng rn2(88)=34 @moveloop_core allmain.c:360
+hero moves=50 props=[[2,0,0,352321536],[23,0,0,51]] track={"cnt":49,"pnt":49,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key a
+ask What do you want to use or apply? [a or ?*]
+cmd yn a
+msg You produce a high whistling sound.
+rng rn2(70)=35 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(88)=43 @moveloop_core allmain.c:360
+rng rn2(31)=3 @moveloop_core allmain.c:415
+hero moves=51 props=[[2,0,0,352321536],[23,0,0,50]] track={"cnt":50,"pnt":50,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key a
+ask What do you want to use or apply? [a or ?*]
+cmd yn a
+msg You produce a high whistling sound.
+rng rn2(70)=1 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(88)=43 @moveloop_core allmain.c:360
+hero moves=52 props=[[2,0,0,352321536],[23,0,0,49]] track={"cnt":51,"pnt":51,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key a
+ask What do you want to use or apply? [a or ?*]
+cmd yn a
+msg You produce a high whistling sound.
+rng rn2(70)=39 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(88)=39 @moveloop_core allmain.c:360
+hero moves=53 props=[[2,0,0,352321536],[23,0,0,48]] track={"cnt":52,"pnt":52,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key a
+ask What do you want to use or apply? [a or ?*]
+cmd yn a
+msg You produce a high whistling sound.
+rng rn2(70)=20 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(88)=56 @moveloop_core allmain.c:360
+hero moves=54 props=[[2,0,0,352321536],[23,0,0,47]] track={"cnt":53,"pnt":53,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key a
+ask What do you want to use or apply? [a or ?*]
+cmd yn a
+msg You produce a high whistling sound.
+rng rn2(70)=12 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(2)=0 @exercise attrib.c:509
+rng rn2(88)=86 @moveloop_core allmain.c:360
+hero moves=55 props=[[2,0,0,352321536],[23,0,0,46]] track={"cnt":54,"pnt":54,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key a
+ask What do you want to use or apply? [a or ?*]
+cmd yn a
+msg You produce a high whistling sound.
+rng rn2(70)=44 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(88)=21 @moveloop_core allmain.c:360
+hero moves=56 props=[[2,0,0,352321536],[23,0,0,45]] track={"cnt":55,"pnt":55,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key a
+ask What do you want to use or apply? [a or ?*]
+cmd yn a
+msg You produce a high whistling sound.
+rng rn2(70)=67 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(88)=65 @moveloop_core allmain.c:360
+hero moves=57 props=[[2,0,0,352321536],[23,0,0,44]] track={"cnt":56,"pnt":56,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key a
+ask What do you want to use or apply? [a or ?*]
+cmd yn a
+msg You produce a high whistling sound.
+rng rn2(70)=57 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(88)=6 @moveloop_core allmain.c:360
+hero moves=58 props=[[2,0,0,352321536],[23,0,0,43]] track={"cnt":57,"pnt":57,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key a
+ask What do you want to use or apply? [a or ?*]
+cmd yn a
+msg You produce a high whistling sound.
+rng rn2(70)=59 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(88)=22 @moveloop_core allmain.c:360
+hero moves=59 props=[[2,0,0,352321536],[23,0,0,42]] track={"cnt":58,"pnt":58,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key a
+ask What do you want to use or apply? [a or ?*]
+cmd yn a
+msg You produce a high whistling sound.
+rng rn2(70)=44 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(19)=1 @exercise attrib.c:509
+rng rn2(2)=1 @exercise attrib.c:509
+rng rn2(88)=25 @moveloop_core allmain.c:360
+hero moves=60 props=[[2,0,0,352321536],[23,0,0,41]] track={"cnt":59,"pnt":59,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key a
+ask What do you want to use or apply? [a or ?*]
+cmd yn a
+msg You produce a high whistling sound.
+rng rn2(70)=66 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(88)=70 @moveloop_core allmain.c:360
+hero moves=61 props=[[2,0,0,352321536],[23,0,0,40]] track={"cnt":60,"pnt":60,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key a
+ask What do you want to use or apply? [a or ?*]
+cmd yn a
+msg You produce a high whistling sound.
+rng rn2(70)=54 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(88)=21 @moveloop_core allmain.c:360
+hero moves=62 props=[[2,0,0,352321536],[23,0,0,39]] track={"cnt":61,"pnt":61,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key a
+ask What do you want to use or apply? [a or ?*]
+cmd yn a
+msg You produce a high whistling sound.
+rng rn2(70)=45 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(88)=24 @moveloop_core allmain.c:360
+hero moves=63 props=[[2,0,0,352321536],[23,0,0,38]] track={"cnt":62,"pnt":62,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key a
+ask What do you want to use or apply? [a or ?*]
+cmd yn a
+msg You produce a high whistling sound.
+rng rn2(70)=35 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(88)=0 @moveloop_core allmain.c:360
+rng rnd(3)=1 @moveloop_core allmain.c:361
+hero moves=64 props=[[2,0,0,352321536],[23,0,0,37]] track={"cnt":63,"pnt":63,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key a
+ask What do you want to use or apply? [a or ?*]
+cmd yn a
+msg You produce a high whistling sound.
+rng rn2(70)=8 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(2)=1 @exercise attrib.c:509
+rng rn2(88)=82 @moveloop_core allmain.c:360
+hero moves=65 props=[[2,0,0,352321536],[23,0,0,36]] track={"cnt":64,"pnt":64,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key a
+ask What do you want to use or apply? [a or ?*]
+cmd yn a
+msg You produce a high whistling sound.
+rng rn2(70)=49 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(88)=61 @moveloop_core allmain.c:360
+hero moves=66 props=[[2,0,0,352321536],[23,0,0,35]] track={"cnt":65,"pnt":65,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key a
+ask What do you want to use or apply? [a or ?*]
+cmd yn a
+msg You produce a high whistling sound.
+rng rn2(70)=29 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(88)=9 @moveloop_core allmain.c:360
+hero moves=67 props=[[2,0,0,352321536],[23,0,0,34]] track={"cnt":66,"pnt":66,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key a
+ask What do you want to use or apply? [a or ?*]
+cmd yn a
+msg You produce a high whistling sound.
+rng rn2(70)=28 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(88)=39 @moveloop_core allmain.c:360
+hero moves=68 props=[[2,0,0,352321536],[23,0,0,33]] track={"cnt":67,"pnt":67,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key a
+ask What do you want to use or apply? [a or ?*]
+cmd yn a
+msg You produce a high whistling sound.
+rng rn2(70)=57 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(88)=31 @moveloop_core allmain.c:360
+rng rn2(31)=3 @moveloop_core allmain.c:415
+hero moves=69 props=[[2,0,0,352321536],[23,0,0,32]] track={"cnt":68,"pnt":68,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key a
+ask What do you want to use or apply? [a or ?*]
+cmd yn a
+msg You produce a high whistling sound.
+rng rn2(70)=41 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(19)=6 @exercise attrib.c:509
+rng rn2(2)=1 @exercise attrib.c:509
+rng rn2(88)=17 @moveloop_core allmain.c:360
+hero moves=70 props=[[2,0,0,352321536],[23,0,0,31]] track={"cnt":69,"pnt":69,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key a
+ask What do you want to use or apply? [a or ?*]
+cmd yn a
+msg You produce a high whistling sound.
+rng rn2(70)=44 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(88)=74 @moveloop_core allmain.c:360
+hero moves=71 props=[[2,0,0,352321536],[23,0,0,30]] track={"cnt":70,"pnt":70,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key a
+ask What do you want to use or apply? [a or ?*]
+cmd yn a
+msg You produce a high whistling sound.
+rng rn2(70)=14 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(88)=66 @moveloop_core allmain.c:360
+hero moves=72 props=[[2,0,0,352321536],[23,0,0,29]] track={"cnt":71,"pnt":71,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key a
+ask What do you want to use or apply? [a or ?*]
+cmd yn a
+msg You produce a high whistling sound.
+rng rn2(70)=1 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(88)=21 @moveloop_core allmain.c:360
+hero moves=73 props=[[2,0,0,352321536],[23,0,0,28]] track={"cnt":72,"pnt":72,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key a
+ask What do you want to use or apply? [a or ?*]
+cmd yn a
+msg You produce a high whistling sound.
+rng rn2(70)=22 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(88)=64 @moveloop_core allmain.c:360
+hero moves=74 props=[[2,0,0,352321536],[23,0,0,27]] track={"cnt":73,"pnt":73,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key a
+ask What do you want to use or apply? [a or ?*]
+cmd yn a
+msg You produce a high whistling sound.
+rng rn2(70)=69 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(2)=1 @exercise attrib.c:509
+rng rn2(88)=66 @moveloop_core allmain.c:360
+hero moves=75 props=[[2,0,0,352321536],[23,0,0,26]] track={"cnt":74,"pnt":74,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key a
+ask What do you want to use or apply? [a or ?*]
+cmd yn a
+msg You produce a high whistling sound.
+rng rn2(70)=51 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(88)=32 @moveloop_core allmain.c:360
+hero moves=76 props=[[2,0,0,352321536],[23,0,0,25]] track={"cnt":75,"pnt":75,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key a
+ask What do you want to use or apply? [a or ?*]
+cmd yn a
+msg You produce a high whistling sound.
+rng rn2(70)=62 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(88)=63 @moveloop_core allmain.c:360
+hero moves=77 props=[[2,0,0,352321536],[23,0,0,24]] track={"cnt":76,"pnt":76,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key a
+ask What do you want to use or apply? [a or ?*]
+cmd yn a
+msg You produce a high whistling sound.
+rng rn2(70)=63 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(88)=0 @moveloop_core allmain.c:360
+rng rnd(3)=3 @moveloop_core allmain.c:361
+hero moves=78 props=[[2,0,0,352321536],[23,0,0,23]] track={"cnt":77,"pnt":77,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key a
+ask What do you want to use or apply? [a or ?*]
+cmd yn a
+msg You produce a high whistling sound.
+rng rn2(70)=11 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(88)=53 @moveloop_core allmain.c:360
+hero moves=79 props=[[2,0,0,352321536],[23,0,0,22]] track={"cnt":78,"pnt":78,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key a
+ask What do you want to use or apply? [a or ?*]
+cmd yn a
+msg You produce a high whistling sound.
+rng rn2(70)=20 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(19)=9 @exercise attrib.c:509
+rng rn2(2)=0 @exercise attrib.c:509
+rng rn2(88)=77 @moveloop_core allmain.c:360
+hero moves=80 props=[[2,0,0,352321536],[23,0,0,21]] track={"cnt":79,"pnt":79,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key a
+ask What do you want to use or apply? [a or ?*]
+cmd yn a
+msg You produce a high whistling sound.
+rng rn2(70)=51 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(88)=23 @moveloop_core allmain.c:360
+hero moves=81 props=[[2,0,0,352321536],[23,0,0,20]] track={"cnt":80,"pnt":80,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}

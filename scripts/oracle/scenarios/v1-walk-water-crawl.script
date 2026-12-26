@@ -1,0 +1,16 @@
+; v1-walk-water-crawl: hliquid: walking into water and crawling out
+@turns
+@want ^word hliquid .* @ drown\(
+@retry 20
+@nowizard
+yn-default n
+setup
+set hallu 100
+probe
+log on
+key m
+key l
+key s
+key s
+log off
+probe

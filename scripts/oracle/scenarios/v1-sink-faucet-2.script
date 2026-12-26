@@ -1,0 +1,21 @@
+; v1-sink-faucet-2: hcolor: liquid from the faucet, more drinks
+@lua sink-drink-1
+@want ^word hcolor .* @ drinksink\(
+@seed 348843556
+@retry 200
+@turns
+@nowizard
+yn-default y
+setup
+set hallu 100
+probe
+log on
+key q
+yn y
+key q
+yn y
+key q
+yn y
+key s
+log off
+probe

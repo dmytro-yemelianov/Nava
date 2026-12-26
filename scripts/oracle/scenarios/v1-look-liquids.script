@@ -1,0 +1,36 @@
+; v1-look-liquids: hliquid: far looking at moat, pool, lava, water and lava walls
+@turns
+@want ^word hliquid .* @ waterbody_name\(
+@retry 3
+yn-default n
+setup
+set hallu 100
+probe
+log on
+key ;
+key l
+key .
+key ;
+key l
+key l
+key .
+key ;
+key l
+key l
+key l
+key .
+key ;
+key l
+key l
+key l
+key l
+key .
+key ;
+key l
+key l
+key l
+key l
+key l
+key .
+log off
+probe

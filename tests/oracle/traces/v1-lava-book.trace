@@ -1,0 +1,108 @@
+# scenario: v1-lava-book
+# role: Valkyrie
+# race: human
+# gender: female
+# align: neutral
+# St: 18/01
+# Dx: 11
+# Co: 18
+# In: 11
+# Wi: 9
+# Ch: 7
+# hp: 900
+# hpmax: 900
+# pw: 500
+# pwmax: 500
+# xl: 1
+# exp: 0
+# dlvl: 1
+# nutrition: 900
+# moves: 1
+# luck: 0
+# encumbrance: Unencumbered
+# setup: v1-lava-book.lua
+# debug_flags: mongen=on hunger=off
+# seed: 693856286
+# now: 1797163200
+# script-hash: d13f2ac4265ed9cc
+# end-St: 18/01
+# end-Dx: 11
+# end-Co: 18
+# end-In: 11
+# end-Wi: 9
+# end-Ch: 7
+# end-hp: 850
+# end-hpmax: 900
+# end-pw: 500
+# end-pwmax: 500
+# end-xl: 1
+# end-exp: 0
+# end-dlvl: 1
+# end-nutrition: 900
+# end-moves: 5
+# end-luck: 0
+# end-encumbrance: Unencumbered
+level begin dnum=0 dlevel=1 depth=1 ledger=1 cols=80 rows=21 nroom=0 flags={"noteleport":0,"hardfloor":0,"nommap":0,"shortsighted":0,"has_temple":0,"has_shop":0,"has_vault":0,"has_zoo":0,"has_court":0,"has_morgue":0,"has_beehive":0,"has_barracks":0,"has_swamp":0,"has_town":0,"sokoban_rules":0,"is_maze_lev":0,"is_cavernous_lev":0,"arboreal":0,"rndmongen":0,"deathdrops":1,"graveyard":0,"noautosearch":0,"fumaroles":0,"stormy":0,"temperature":0,"nfountains":0,"nsinks":0,"debug_mongen":0} special={"rogue":0,"water":0,"air":0,"fire":0,"earth":0,"astral":0,"stronghold":0,"knox":0,"medusa":0,"oracle":0,"valley":0,"sanctum":0,"wiz1":0,"bigroom":0,"juiblex":0,"mineend":0,"sokoban":0,"endgame":0,"hell":0,"quest":0,"mines":0,"wtower":0,"vtower":0,"invocation":0}
+level looks 97:98 98:97 147:149 148:147 149:148 159:161 161:159 167:171 168:170 170:167 171:168 173:189 174:194 176:196 177:173 178:186 179:180 180:192 181:188 182:191 183:187 184:185 185:177 186:184 187:178 188:174 189:198 190:182 191:195 192:193 193:200 194:176 195:179 196:190 197:199 198:181 199:183 200:197 201:202 202:209 203:205 204:207 205:210 206:211 207:203 208:201 209:204 210:208 211:206 297:304 298:316 299:310 300:321 301:314 302:300 303:308 304:319 305:311 306:297 307:312 308:309 309:299 310:305 311:301 312:317 313:315 314:307 315:306 316:320 317:303 319:298 320:302 321:313 323:340 324:330 325:343 326:333 327:352 328:347 329:336 330:329 331:359 332:354 333:341 334:331 335:325 336:357 337:355 338:345 339:328 340:334 341:332 342:353 343:363 344:358 345:339 346:337 347:350 348:346 349:356 350:323 351:335 352:360 353:342 354:326 355:349 356:362 357:344 358:348 359:361 360:327 361:338 362:351 363:324 366:383 367:376 368:394 369:388 370:404 371:406 372:403 373:381 374:391 375:397 376:393 377:405 378:398 379:380 380:389 381:392 382:373 383:375 384:386 385:387 386:400 387:367 388:378 389:396 390:402 391:385 392:374 393:371 394:368 395:382 396:370 397:379 398:395 399:384 400:377 401:366 402:401 403:390 404:372 405:399 406:369 410:428 411:410 412:418 413:436 414:429 415:414 416:413 417:419 418:432 419:420 420:412 421:435 422:415 423:425 425:417 426:411 427:422 428:430 429:426 430:416 431:433 432:421 433:437 434:423 435:434 436:427 437:431 446:443 448:443
+level row 0 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 1 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 2 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 3 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 4 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 5 typ=20202P{9}2K2P{67}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000008{8}3/20{68}00 roomno=00{80}
+level row 6 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 7 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 8 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 9 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 10 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 11 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 12 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 13 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 14 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 15 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 16 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 17 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 18 typ=20202P{77}20 flags=0O0800{68}0100{8}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 19 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 20 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level doors n=0
+level dest updest=[10,5,10,5,-1,-1,-1,-1] dndest=[10,5,10,5,-1,-1,-1,-1]
+level stair 70,18 up=1 ladder=0 to=7,5 traversed=0
+level floor
+level regions n=0 list=[]
+level timers n=0 list=[]
+hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=19 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=4 moves=1 ident=51 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=0 ux0=14 uy0=13 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=500 uenmax=500 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 multi=0 mon_moving=0 int=11 wis=9 dex=11 con=18 cha=7 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[2,0,0,352321536],[23,0,0,100]] track={"cnt":0,"pnt":0,"sq":[]} pack=[{"o_id":49,"otyp":409,"quan":1,"spe":0,"corpsenm":-1,"owt":50,"age":1,"invlet":97},{"o_id":50,"otyp":167,"quan":1,"spe":0,"corpsenm":-1,"owt":15,"oerodeproof":1,"dknown":1,"age":1,"invlet":98}]
+cmd key W
+ask What do you want to wear? [b or ?*]
+cmd yn b
+rng rn2(70)=68 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(73)=13 @moveloop_core allmain.c:360
+rng rn2(70)=2 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(73)=43 @moveloop_core allmain.c:360
+msg You finish your dressing maneuver.
+hero moves=3 ac=9 props=[[2,0,0,352321536],[23,0,0,98],[50,32,0,0]] track={"cnt":2,"pnt":2,"sq":[[10,5],[10,5]]} pack=[{"o_id":49,"otyp":409,"quan":1,"spe":0,"corpsenm":-1,"owt":50,"age":1,"invlet":97},{"o_id":50,"otyp":167,"quan":1,"spe":0,"corpsenm":-1,"owt":15,"oerodeproof":1,"known":1,"dknown":1,"age":1,"owornmask":32,"invlet":98}]
+cmd key m
+cmd key l
+rng d(6,6)=22 @lava_effects trap.c:6815
+word hliquid "bone oil" @ lava_effects(trap.c:6888)
+msg The bone oil here burns you!
+rng rn2(5)=1 @destroy_items zap.c:5999
+word hcolor "cabernet" @ maybe_destroy_item(zap.c:5835)
+msg The spellbook glows a strange cabernet, but remains intact.
+word hliquid "liquid rainbow" @ surface(dungeon.c:1769)
+rng rn2(70)=26 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(100)=83 @regen_hp allmain.c:662
+rng rn2(73)=30 @moveloop_core allmain.c:360
+hero x=11 hp=878 moves=4 ux0=10 uy0=5 props=[[2,0,0,352321536],[23,0,0,97],[50,32,0,0]] track={"cnt":3,"pnt":3,"sq":[[10,5],[10,5],[11,5]]}
+cmd key s
+rng rn2(70)=24 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(100)=66 @regen_hp allmain.c:662
+rng rn2(2)=1 @exercise attrib.c:509
+rng rn2(73)=39 @moveloop_core allmain.c:360
+rng d(6,6)=28 @lava_effects trap.c:6815
+word hliquid "ketchup" @ lava_effects(trap.c:6888)
+msg The ketchup here burns you!
+rng rn2(5)=3 @destroy_items zap.c:5999
+word hcolor "fuchsia" @ maybe_destroy_item(zap.c:5835)
+msg The spellbook glows a strange fuchsia, but remains intact.
+hero hp=850 moves=5 props=[[2,0,0,352321536],[23,0,0,96],[50,32,0,0]] track={"cnt":4,"pnt":4,"sq":[[10,5],[10,5],[11,5],[11,5]]}

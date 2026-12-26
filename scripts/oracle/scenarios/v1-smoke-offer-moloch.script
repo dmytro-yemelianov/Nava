@@ -1,0 +1,21 @@
+; v1-smoke-offer-moloch: hcolor: the Amulet offered to Moloch
+@lua end-offer-chaos
+@want ^word hcolor .* @ offer_real_amulet\(
+@seed 2871667705
+@retry 60
+@turns
+@endgame
+@nowizard
+yn-default n
+setup
+set hallu 100
+line nothing
+set sanctum 1
+key l
+probe
+log on
+key #
+ext offer
+yn a
+log off
+probe

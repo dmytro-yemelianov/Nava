@@ -1,0 +1,18 @@
+; v1-lava-predicament: hliquid: ^X sinking into lava
+@turns
+@want ^word hliquid .* @ trap_predicament\(
+@retry 60
+@nowizard
+yn-default n
+setup
+set hallu 100
+probe
+log on
+key P
+yn a
+yn l
+key m
+key l
+key ^X
+log off
+probe

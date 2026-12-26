@@ -1,0 +1,20 @@
+; v1-underwater-fire: hliquid: a scroll of fire under water
+@turns
+@want ^word hliquid .* @ seffect_fire\(
+@retry 40
+@nowizard
+yn-default n
+setup
+set hallu 100
+probe
+log on
+key P
+yn a
+key m
+key l
+key r
+yn b
+key .
+key s
+log off
+probe

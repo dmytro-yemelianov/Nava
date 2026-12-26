@@ -1,0 +1,118 @@
+# scenario: v1-pickup-water
+# role: Valkyrie
+# race: human
+# gender: female
+# align: neutral
+# St: 18/01
+# Dx: 10
+# Co: 18
+# In: 7
+# Wi: 10
+# Ch: 11
+# hp: 900
+# hpmax: 900
+# pw: 500
+# pwmax: 500
+# xl: 1
+# exp: 0
+# dlvl: 1
+# nutrition: 900
+# moves: 1
+# luck: 0
+# encumbrance: Unencumbered
+# setup: v1-pickup-water.lua
+# debug_flags: mongen=on hunger=off
+# seed: 3311389036
+# now: 1797163200
+# script-hash: de940c52caf1692a
+# end-St: 18/01
+# end-Dx: 10
+# end-Co: 18
+# end-In: 7
+# end-Wi: 10
+# end-Ch: 11
+# end-hp: 899
+# end-hpmax: 900
+# end-pw: 500
+# end-pwmax: 500
+# end-xl: 1
+# end-exp: 0
+# end-dlvl: 1
+# end-nutrition: 900
+# end-moves: 6
+# end-luck: 0
+# end-encumbrance: Unencumbered
+level begin dnum=0 dlevel=1 depth=1 ledger=1 cols=80 rows=21 nroom=0 flags={"noteleport":0,"hardfloor":0,"nommap":0,"shortsighted":0,"has_temple":0,"has_shop":0,"has_vault":0,"has_zoo":0,"has_court":0,"has_morgue":0,"has_beehive":0,"has_barracks":0,"has_swamp":0,"has_town":0,"sokoban_rules":0,"is_maze_lev":0,"is_cavernous_lev":0,"arboreal":0,"rndmongen":0,"deathdrops":1,"graveyard":0,"noautosearch":0,"fumaroles":0,"stormy":0,"temperature":0,"nfountains":0,"nsinks":0,"debug_mongen":0} special={"rogue":0,"water":0,"air":0,"fire":0,"earth":0,"astral":0,"stronghold":0,"knox":0,"medusa":0,"oracle":0,"valley":0,"sanctum":0,"wiz1":0,"bigroom":0,"juiblex":0,"mineend":0,"sokoban":0,"endgame":0,"hell":0,"quest":0,"mines":0,"wtower":0,"vtower":0,"invocation":0}
+level looks 97:99 98:97 99:100 100:98 146:148 147:149 148:146 149:147 161:162 162:161 166:170 167:168 168:167 170:172 171:166 172:171 173:199 174:197 175:184 176:194 177:176 178:189 179:173 180:183 181:179 182:178 183:192 184:186 185:196 186:193 187:190 188:185 189:191 190:174 191:187 192:182 193:195 194:175 195:198 196:180 197:200 198:177 199:181 200:188 201:204 202:201 203:206 204:205 205:207 206:211 207:209 208:210 209:202 210:203 211:208 297:312 298:308 299:314 300:311 301:309 302:316 303:313 304:305 305:319 306:310 307:318 308:303 309:304 310:297 311:301 312:299 313:307 314:315 315:321 316:300 317:306 318:317 319:302 321:298 323:328 324:362 325:329 326:341 327:337 328:342 329:336 330:323 331:333 332:330 333:345 334:346 335:352 336:340 337:353 338:350 339:354 340:359 341:348 342:361 343:325 344:338 345:331 346:324 347:358 348:356 349:351 350:334 351:332 352:344 353:349 354:360 355:363 356:343 357:327 358:326 359:335 360:357 361:347 362:339 363:355 366:406 367:366 368:403 369:400 370:392 371:375 372:368 373:398 374:393 375:388 376:394 377:387 378:396 379:372 380:405 381:370 382:374 383:379 384:390 385:391 386:371 387:383 388:395 389:385 390:373 391:369 392:382 393:381 394:389 395:402 396:399 397:378 398:397 399:404 400:376 401:380 402:367 403:401 404:377 405:386 406:384 410:420 411:425 412:434 413:410 414:429 415:427 416:422 417:426 418:424 419:437 420:421 421:414 422:436 423:430 424:435 425:418 426:428 427:423 428:411 429:433 430:412 431:413 432:416 433:417 434:431 435:432 436:415 437:419 448:443
+level row 0 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 1 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 2 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 3 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 4 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 5 typ=20202P{9}2H2K2P{66}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000008{8}3/20{68}00 roomno=00{80}
+level row 6 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 7 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 8 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 9 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 10 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 11 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 12 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 13 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 14 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 15 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 16 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 17 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 18 typ=20202P{77}20 flags=0O0800{68}0100{8}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 19 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 20 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level doors n=0
+level dest updest=[10,5,10,5,-1,-1,-1,-1] dndest=[10,5,10,5,-1,-1,-1,-1]
+level stair 70,18 up=1 ladder=0 to=7,5 traversed=0
+level floor
+level regions n=0 list=[]
+level timers n=0 list=[]
+hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=19 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=78 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=0 ux0=50 uy0=18 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=500 uenmax=500 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 multi=0 mon_moving=0 int=7 wis=10 dex=10 con=18 cha=11 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[2,0,0,352321536],[23,0,0,100]] track={"cnt":0,"pnt":0,"sq":[]} pack=[{"o_id":75,"otyp":167,"quan":1,"spe":0,"corpsenm":-1,"owt":15,"dknown":1,"age":1,"invlet":97},{"o_id":77,"otyp":189,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"age":1,"invlet":98}]
+cmd key W
+ask What do you want to wear? [a or ?*]
+cmd yn a
+rng rn2(70)=56 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=50 @moveloop_core allmain.c:360
+rng rn2(70)=15 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=43 @moveloop_core allmain.c:360
+msg You finish your dressing maneuver.
+hero moves=3 ac=9 props=[[2,0,0,352321536],[23,0,0,98],[50,32,0,0]] track={"cnt":2,"pnt":2,"sq":[[10,5],[10,5]]} pack=[{"o_id":75,"otyp":167,"quan":1,"spe":0,"corpsenm":-1,"owt":15,"known":1,"dknown":1,"age":1,"owornmask":32,"invlet":97},{"o_id":77,"otyp":189,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"age":1,"invlet":98}]
+cmd key P
+ask What do you want to put on? [b or ?*]
+cmd yn b
+ask Which ring-finger, Right or Left?
+cmd yn l
+msg b - a ring (on left hand).
+rng rn2(70)=55 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=68 @moveloop_core allmain.c:360
+hero moves=4 props=[[1,131072,0,0],[2,0,0,352321536],[23,0,0,97],[50,32,0,0]] track={"cnt":3,"pnt":3,"sq":[[10,5],[10,5],[10,5]]} pack=[{"o_id":75,"otyp":167,"quan":1,"spe":0,"corpsenm":-1,"owt":15,"known":1,"dknown":1,"age":1,"owornmask":32,"invlet":97},{"o_id":77,"otyp":189,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"age":1,"owornmask":131072,"invlet":98}]
+cmd key m
+cmd key l
+word hliquid "ketchup" @ surface(dungeon.c:1765)
+rng rn2(70)=19 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(2)=0 @exercise attrib.c:509
+rng rn2(70)=67 @moveloop_core allmain.c:360
+hero x=11 moves=5 ux0=10 uy0=5 props=[[1,131072,0,0],[2,0,0,352321536],[23,0,0,96],[50,32,0,0]] track={"cnt":4,"pnt":4,"sq":[[10,5],[10,5],[10,5],[11,5]]}
+cmd key ,
+word hliquid "instant coffee" @ pickup_checks(hack.c:3811)
+msg You cannot dive into the instant coffee to pick things up.
+cmd key m
+cmd key l
+rng d(6,6)=20 @lava_effects trap.c:6815
+msg Your pair of hiking boots bursts into flame!
+rng rn2(4)=0 @lava_effects trap.c:6983
+rng rn2(4)=0 @lava_effects trap.c:6984
+word hliquid "cough syrup" @ waterbody_name(pager.c:572)
+msg You sink into the molten cough syrup, but it only burns slightly!
+rng rn2(5)=2 @destroy_items zap.c:5999
+word hliquid "vinegar" @ surface(dungeon.c:1769)
+rng rn2(70)=33 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(100)=21 @regen_hp allmain.c:662
+rng rn2(70)=25 @moveloop_core allmain.c:360
+hero x=12 hp=899 moves=6 utrap=2820 utraptype=4 ac=10 ux0=11 props=[[1,131072,0,0],[2,0,0,352321536],[23,0,0,95]] track={"cnt":5,"pnt":5,"sq":[[10,5],[10,5],[10,5],[11,5],[12,5]]} pack=[{"o_id":77,"otyp":189,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"age":1,"owornmask":131072,"invlet":98}]
+cmd key ,
+msg You would burn to a crisp trying to pick things up.

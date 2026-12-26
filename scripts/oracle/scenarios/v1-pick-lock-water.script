@@ -1,0 +1,19 @@
+; v1-pick-lock-water: hliquid: a lock pick on water
+@turns
+@want ^word hliquid .* @ pick_lock\(
+@retry 10
+@nowizard
+yn-default n
+setup
+set hallu 100
+probe
+log on
+key W
+yn b
+key m
+key l
+key a
+yn a
+yn .
+log off
+probe

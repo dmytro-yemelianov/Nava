@@ -1,0 +1,24 @@
+; v1-curse-shirt: hcolor: a prayer uncurses a shirt
+@lua pray-curse-shirt
+@want ^word hcolor .* @ fix_curse_trouble\(
+@seed 3110614356
+@retry 60
+@turns
+@nowizard
+@endgame
+yn-default n
+setup
+set hallu 100
+set blesscnt 0
+key W
+yn a
+set record 10
+set luck 10
+probe
+log on
+key #
+ext pray
+yn y
+repeat 2 key s
+log off
+probe

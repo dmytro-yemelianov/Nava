@@ -1,0 +1,25 @@
+; v1-sink-drink: hliquid: drinking from a sink
+@turns
+@want ^word hliquid .* @ drinksink\(
+@retry 80
+@nowizard
+yn-default n
+setup
+set hallu 100
+yn-default y
+probe
+log on
+key q
+key q
+key q
+key q
+key q
+key q
+key q
+key q
+key q
+key q
+key q
+key q
+log off
+probe

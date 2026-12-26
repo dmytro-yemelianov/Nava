@@ -1,0 +1,15 @@
+; v1-unholy-lawful: hliquid: unholy water burns a lawful hero
+@turns
+@want ^word hliquid .* @ peffect_water\(
+@retry 10
+@align lawful
+yn-default n
+setup
+set hallu 100
+probe
+log on
+key q
+yn a
+key s
+log off
+probe

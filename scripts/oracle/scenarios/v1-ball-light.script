@@ -1,0 +1,23 @@
+; v1-ball-light: hcolor: the crystal ball pulses
+@lua dx-ball-hallu-3
+@want ^word hcolor .* @ use_crystal_ball\([^)]*:1279\)
+@seed 3837649870
+@retry 60
+@turns
+yn-default n
+setup
+set int 25
+set hallu 100
+identify
+probe
+log on
+key a
+yn a
+key m
+key .
+key m
+key .
+key m
+key .
+log off
+probe
