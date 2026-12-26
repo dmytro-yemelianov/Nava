@@ -1,5 +1,6 @@
 //! The end of the game (C end.c done, done_in_by, really_done; topten.c
 //! formatkiller): its lines and the killer names. Owned by the sim lane (M2).
+use crate::imagined::{drawn_god_uk, Case};
 use crate::Messages;
 use nethacked_types::Locale;
 
@@ -110,7 +111,7 @@ impl Messages {
         ];
         for (en, uk) in gods {
             if let Some(god) = name.strip_prefix(en) {
-                return format!("{uk}{god}");
+                return format!("{uk}{}", drawn_god_uk(god, Case::Genitive));
             }
         }
         let known = DEATHS.iter().chain(KILLERS).find(|(en, _)| *en == name);

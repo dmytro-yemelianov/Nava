@@ -28,14 +28,6 @@ pub struct Holy {
     pub concealed: bool,
 }
 
-/// The god of her line: one a hallucinating hero drew, in Ukrainian.
-fn uk_god(god: Option<&str>, drawn: bool) -> Option<String> {
-    god.map(|god| match drawn {
-        true => drawn_god_uk(god, Case::Genitive),
-        false => god.to_string(),
-    })
-}
-
 /// C `priestname(mon, article, reveal_high_priest, pname)`: "the priest of
 /// Tyr", "a high priestess of Moloch", "an invisible renegade Angel of Crom".
 /// `do_hallu` is C's `Hallucination` and `invisible` its `minvis`, which
@@ -75,7 +67,7 @@ pub fn priestname(
     });
     let god = god.as_deref();
     if locale == Locale::Uk {
-        let name = priest_uk(what, high, uk_god(god, do_hallu).as_deref());
+        let name = priest_uk(what, high, god);
         let states = [
             (invisible, "invisible"),
             (holy.renegade, "renegade"),
@@ -126,7 +118,7 @@ fn priest_article(article: Article, holy: &Holy, what: &str, invisible: bool) ->
     }
 }
 
-/// "верховна жриця Moloch"; the god's name as the game's other lines have it.
+/// "верховна жриця Молоха"; the god's name as the game's other lines have it.
 fn priest_uk(what: &str, high: bool, god: Option<&str>) -> String {
     let what = match (what, high) {
         ("poohbah", true) => "найбільше цабе".into(),
@@ -138,7 +130,7 @@ fn priest_uk(what: &str, high: bool, god: Option<&str>) -> String {
         (other, _) => tn(other, Locale::Uk),
     };
     match god {
-        Some(god) => format!("{what} {god}"),
+        Some(god) => format!("{what} {}", drawn_god_uk(god, Case::Genitive)),
         None => what,
     }
 }

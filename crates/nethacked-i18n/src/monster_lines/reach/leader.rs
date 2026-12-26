@@ -1,6 +1,7 @@
 //! The quest leader catches what she throws him (C dothrow.c `thitmonst`, quest.c
 //! `finish_quest`).
 
+use crate::imagined::{drawn_god_uk, Case};
 use nethacked_types::Locale;
 
 use crate::grammar::{cap_the, s_suffix, the};
@@ -66,7 +67,8 @@ fn leader_line_uk(line: LeaderLine<'_>) -> String {
         LeaderLine::Catches { who, what } => format!("{who} ловить: {what}."),
         LeaderLine::Finished { what } => said(&format!("Ця річ ({what}) уже зробила свою справу.")),
         LeaderLine::WeGuardIt { god } => said(&format!(
-            "Ми берегтимемо її на випадок, якщо вона знову знадобиться, хай {god} боронить."
+            "Ми берегтимемо її на випадок, якщо вона знову знадобиться, хай {} боронить.",
+            drawn_god_uk(god, Case::Nominative)
         )),
         LeaderLine::GivesBack { who, next2u, what } => {
             let how = if next2u { "віддає" } else { "кидає" };

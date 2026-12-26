@@ -1,6 +1,7 @@
 //! The end of the game (M6c card E1): the guardian angel of the Astral Plane (minion.c) and the
 //! offering of the Amulet (pray.c).
 
+use crate::imagined::{god_in, Case};
 use nethacked_types::Locale;
 
 use crate::{capitalize_first, Messages};
@@ -170,6 +171,7 @@ impl Messages {
 // C: pray.c offer_real_amulet, fry_by_god
 impl Messages {
     pub fn offer_amulet_to(god: &str, locale: Locale) -> String {
+        let god = &god_in(god, Case::Nominative, locale);
         tr(
             locale,
             format!("You offer the Amulet of Yendor to {god}..."),
@@ -187,6 +189,7 @@ impl Messages {
 
     /// Moloch keeps the hero's god down and kills her: two lines.
     pub fn moloch_shrugs(god: &str, locale: Locale) -> [String; 2] {
+        let god = &god_in(god, Case::Nominative, locale);
         match locale {
             Locale::En => [
                 format!("Moloch shrugs and retains dominion over {god},"),
