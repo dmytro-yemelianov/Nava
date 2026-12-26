@@ -8,11 +8,11 @@ The board of M7c is in the git history (`897b6836`); its reports are in `~/.cach
 |---|---|---|---|---|---|
 | P | orchestrator | Opus | done | | 8 port cards; `--owners`, `--seams-check` and `--calls` 0 |
 | P review | orchestrator | Opus | done | 41 findings, 40 confirmed and put into the plan | |
-| X1 | sim | Sonnet | running | | |
-| X2 | sim | Sonnet | waits | | |
-| X3 | sim | Sonnet | waits | | |
+| X1 | sim | Sonnet | done | the display's stream, `fa8344010` | |
+| X2 | sim | Sonnet | done | the options and the mode of play | |
+| X3 | sim | Sonnet | done | the state of the pages | |
 | O1 | oracle | Sonnet | done | 635 scenes, `ddb786079` | F226 |
-| O2 | oracle | Sonnet | waits | | |
+| O2 | oracle | Sonnet | running | | |
 | V1 | vision | Opus | waits | | |
 | V2 | vision | Opus | waits | | |
 | R1 | lore | Opus | waits | | |
