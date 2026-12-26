@@ -78,7 +78,7 @@ function games(wasm) {
   return { newGame, seedFor };
 }
 
-function harness({ wasm, state, commandOf, runCommand, promptKey, extKey, startExt, nextPage, menuLines, askPending }, lang) {
+function harness({ wasm, state, commandOf, runCommand, promptKey, extKey, startExt, nextPage, menuLines, askPending, moreKey, overKey }, lang) {
   const { newGame, seedFor } = games(wasm);
   // A new hero; `stage` JSON puts items and questions in place. She has no pet,
   // which would stand or walk on the staged squares, unless a test asks for one.
@@ -95,7 +95,8 @@ function harness({ wasm, state, commandOf, runCommand, promptKey, extKey, startE
   }
   // One key as the page's key handler routes it (play.js modalKey/playKey).
   function press(key) {
-    if (state.messages.length) state.messages.shift();
+    if (state.messages.length) moreKey();
+    else if (state.mode === 'over') overKey(key);
     else if (state.mode === 'overlay') {
       if (!nextPage(key)) {
         state.mode = 'play';
