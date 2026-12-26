@@ -159,6 +159,23 @@ export function runPageFlows(t, lang) {
     assert.ok(state.message.includes(subsides), seen());
   });
 
+  test(tag('a zone that changes during a game does not move the time'), async () => {
+    const { startClock } = await import('./start.js');
+    const { hostNow } = await import('./clock.js');
+    const real = Date.prototype.getTimezoneOffset;
+    const zone = () => Math.round((hostNow() - Date.now() / 1000) / 60) * 60;
+    try {
+      Date.prototype.getTimezoneOffset = () => -180;
+      startClock(hero());
+      Date.prototype.getTimezoneOffset = () => -120; // the clocks go back
+      assert.equal(zone(), 3 * 3600);
+      startClock(hero()); // a new or restored game reads it again
+      assert.equal(zone(), 2 * 3600);
+    } finally {
+      Date.prototype.getTimezoneOffset = real;
+    }
+  });
+
   test(tag("the fruit's name is asked on the choice's screen, C's default until then"), async () => {
     const choice = await import('./choice.js');
     choice.choiceDrop();

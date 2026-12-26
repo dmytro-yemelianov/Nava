@@ -7,7 +7,7 @@ import { cursorStart, cursorKey } from './cursor.js';
 import { dirOf } from './dirs.js';
 import { moved, pickRows, windowed } from './pick-list.js';
 import { writeSave } from './saves.js';
-import { hostNow } from './start.js';
+import { hostNow } from './clock.js';
 import { addRecord, setEndContext } from './records.js';
 import { openPages, pagesOf, queueWindows, nextPage } from './windows.js';
 

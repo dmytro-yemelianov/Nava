@@ -4,7 +4,7 @@ import { loadWasm, enableDev } from './wasm.js';
 import { pickRow, actionIndex } from './inv-select.js';
 import { roleButtons, showRoles } from './role-grid.js';
 import { createQuestionDialog } from './question-dialog.js';
-import { listPacks, openPack, ACTIVE_KEY } from './pack-store.js'; import { withEffects } from '../play/effects.js';
+import { listPacks, openPack, ACTIVE_KEY } from './pack-store.js'; import { withEffects } from '../play/effects.js'; import { hostNow, readZone } from '../play/clock.js';
 
 const wasmModule = await loadWasm();
 const { WasmGameSession, TournamentRun, run_tactical_trajectory } = wasmModule;
@@ -594,7 +594,7 @@ function doAction(action, arg) {
   const sfx = { move: 'step', zap: 'zap', quaff: 'potion', eat: 'potion', pray: 'pray', sacrifice: 'pray', engrave: 'ward', dip: 'dip' }[action];
   if (sfx) playSfx(sfx);
 
-  session.setTime(Math.floor(Date.now() / 1000) - new Date().getTimezoneOffset() * 60);
+  session.setTime(hostNow());
   const resStr = session.step(action, arg ? arg : null);
   try {
     const res = JSON.parse(resStr);
@@ -943,7 +943,7 @@ async function createSession(seed, role, race, name) {
   hudItem.hidden = key === 'vanilla';
   document.getElementById('statRuleset').textContent =
     key === 'vanilla' ? '' : `${s.rulesetId()} · ${s.rulesetHash().slice(7, 19)}`;
-  s.startClockJson(Math.floor(Date.now() / 1000) - new Date().getTimezoneOffset() * 60); return enableDev(s);
+  readZone(); s.startClockJson(hostNow()); return enableDev(s);
 }
 
 function showCreator(isUk) {
