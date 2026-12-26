@@ -3,6 +3,7 @@
 //! Provides first-class English (canonical NetHack) and Ukrainian (uk-UA)
 //! localized ontologies, UI strings, message formatters, and status descriptions.
 
+pub mod body_parts;
 mod commands;
 mod counts;
 mod discoveries;
@@ -14,6 +15,7 @@ pub mod grammar;
 pub mod handbook;
 mod hero;
 mod identifying;
+pub mod imagined;
 mod invent;
 mod monmove;
 pub mod monnam;
