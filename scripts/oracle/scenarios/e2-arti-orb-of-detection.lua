@@ -1,0 +1,2 @@
+-- e2-arti-orb-of-detection: ^X: arti-orb-of-detection
+--@include mgroom

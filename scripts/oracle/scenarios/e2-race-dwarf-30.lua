@@ -1,0 +1,2 @@
+-- e2-race-dwarf-30: ^X: race-dwarf-30
+--@include mgroom

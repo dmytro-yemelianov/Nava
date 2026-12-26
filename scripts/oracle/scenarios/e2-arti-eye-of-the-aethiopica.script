@@ -1,0 +1,17 @@
+; e2-arti-eye-of-the-aethiopica: ^X: arti-eye-of-the-aethiopica
+@turns
+@want ^(menu|win) 
+@retry 10
+@role Wizard
+@align neutral
+@cap 400
+yn-default n
+setup
+probe
+log on
+key ^W
+line blessed The Eye of the Aethiopica
+key ^X
+key \e
+log off
+probe

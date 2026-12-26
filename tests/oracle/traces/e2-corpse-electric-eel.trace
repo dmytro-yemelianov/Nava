@@ -1,0 +1,233 @@
+# scenario: e2-corpse-electric-eel
+# role: Valkyrie
+# race: human
+# gender: female
+# align: neutral
+# St: 18/04
+# Dx: 10
+# Co: 18
+# In: 10
+# Wi: 8
+# Ch: 7
+# hp: 900
+# hpmax: 900
+# pw: 500
+# pwmax: 500
+# xl: 1
+# exp: 0
+# dlvl: 1
+# nutrition: 900
+# moves: 1
+# luck: 0
+# encumbrance: Unencumbered
+# setup: e2-corpse-electric-eel.lua
+# debug_flags: mongen=on hunger=off
+# seed: 3121948672
+# now: 1797163200
+# script-hash: 5020bc6facbcb650
+# end-St: 18/04
+# end-Dx: 10
+# end-Co: 18
+# end-In: 10
+# end-Wi: 8
+# end-Ch: 7
+# end-hp: 900
+# end-hpmax: 900
+# end-pw: 500
+# end-pwmax: 500
+# end-xl: 1
+# end-exp: 0
+# end-dlvl: 1
+# end-nutrition: 1146
+# end-moves: 28
+# end-luck: 0
+# end-encumbrance: Unencumbered
+level begin dnum=0 dlevel=1 depth=1 ledger=1 cols=80 rows=21 nroom=0 flags={"noteleport":0,"hardfloor":0,"nommap":0,"shortsighted":0,"has_temple":0,"has_shop":0,"has_vault":0,"has_zoo":0,"has_court":0,"has_morgue":0,"has_beehive":0,"has_barracks":0,"has_swamp":0,"has_town":0,"sokoban_rules":0,"is_maze_lev":0,"is_cavernous_lev":0,"arboreal":0,"rndmongen":0,"deathdrops":1,"graveyard":0,"noautosearch":0,"fumaroles":0,"stormy":0,"temperature":0,"nfountains":0,"nsinks":0,"debug_mongen":0} special={"rogue":0,"water":0,"air":0,"fire":0,"earth":0,"astral":0,"stronghold":0,"knox":0,"medusa":0,"oracle":0,"valley":0,"sanctum":0,"wiz1":0,"bigroom":0,"juiblex":0,"mineend":0,"sokoban":0,"endgame":0,"hell":0,"quest":0,"mines":0,"wtower":0,"vtower":0,"invocation":0}
+level looks 97:100 99:97 100:99 146:148 147:149 148:146 149:147 159:162 160:161 161:159 162:160 166:171 168:169 169:166 170:172 171:170 172:168 173:191 174:176 175:184 176:188 177:179 178:199 179:200 180:190 181:197 182:192 183:195 184:178 185:181 186:185 187:186 188:194 189:177 190:175 191:193 192:173 193:174 194:189 195:196 196:187 197:183 199:180 200:182 201:210 202:207 203:208 204:201 205:209 206:205 207:206 208:204 209:211 210:202 211:203 297:314 298:319 299:301 300:307 301:306 302:318 303:305 304:311 305:304 306:320 307:321 308:300 309:313 311:298 312:299 313:309 314:312 315:316 316:317 317:297 318:315 319:302 320:308 321:303 323:334 324:327 325:330 326:332 327:358 328:324 329:323 330:328 331:337 332:348 333:341 334:335 335:351 336:326 337:340 338:325 339:363 340:338 341:357 342:343 343:361 344:333 345:356 346:354 347:346 348:353 349:350 350:352 351:359 352:344 353:345 354:355 355:331 356:329 357:349 358:342 359:362 360:339 361:336 362:347 363:360 366:385 367:406 368:367 369:391 370:383 371:381 372:397 373:403 374:378 375:382 376:369 377:370 378:373 379:402 380:400 381:405 382:375 383:368 384:396 385:390 386:374 387:372 388:389 389:386 390:366 391:393 392:394 393:377 394:395 395:388 396:376 397:404 398:384 399:401 400:392 401:387 402:371 403:380 404:379 405:398 406:399 410:433 411:425 412:411 413:418 414:420 415:422 416:432 417:419 418:416 419:413 420:428 421:427 422:417 423:412 424:423 425:431 426:415 427:414 428:421 429:424 430:437 431:435 432:434 433:430 434:436 435:426 436:410 437:429 446:443 448:443 457:445
+level row 0 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 1 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 2 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 3 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 4 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 5 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000008{8}3/20{68}00 roomno=00{80}
+level row 6 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 7 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 8 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 9 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 10 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 11 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 12 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 13 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 14 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 15 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 16 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 17 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 18 typ=20202P{77}20 flags=0O0800{68}0100{8}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 19 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 20 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level doors n=0
+level dest updest=[10,5,10,5,-1,-1,-1,-1] dndest=[10,5,10,5,-1,-1,-1,-1]
+level stair 70,18 up=1 ladder=0 to=7,5 traversed=0
+level floor
+level regions n=0 list=[]
+level timers n=1 list=[{"kind":3,"func":1,"when":251,"o_id":44}]
+hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=22 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=46 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=0 ux0=68 uy0=9 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=500 uenmax=500 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 multi=0 mon_moving=0 int=10 wis=8 dex=10 con=18 cha=7 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[2,0,0,352321536]] track={"cnt":0,"pnt":0,"sq":[]} pack=[{"o_id":44,"otyp":265,"quan":1,"spe":2,"corpsenm":320,"owt":200,"known":1,"age":1,"invlet":97,"timed":1,"timers":[[1,251]]}]
+cmd key e
+ask What do you want to eat? [a or ?*]
+cmd yn a
+rng rn2(20)=15 @eatcorpse eat.c:1888
+rng rn2(7)=6 @eatcorpse eat.c:1952
+rng rn2(10)=0 @eatcorpse eat.c:1991
+rng rn2(5)=2 @eatcorpse eat.c:1999
+msg This electric eel corpse tastes terrible!
+rng rn2(70)=44 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=56 @moveloop_core allmain.c:360
+rng rn2(70)=63 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=12 @moveloop_core allmain.c:360
+rng rn2(70)=28 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=39 @moveloop_core allmain.c:360
+rng rn2(70)=61 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=6 @moveloop_core allmain.c:360
+rng rn2(70)=47 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=67 @moveloop_core allmain.c:360
+rng rn2(70)=41 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=14 @moveloop_core allmain.c:360
+msg You finish eating the electric eel corpse.
+rng rn2(1)=0 @corpse_intrinsic eat.c:1363
+rng rn2(15)=4 @should_givit eat.c:988
+msg Your health currently feels amplified!
+rng rn2(70)=51 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=49 @moveloop_core allmain.c:360
+level timers n=0 list=[]
+hero moves=8 uhunger=1146 uhs=0 props=[[2,0,0,352321536],[5,0,0,67108864]] track={"cnt":7,"pnt":7,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]} pack=[]
+cmd key s
+rng rn2(70)=3 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=31 @moveloop_core allmain.c:360
+hero moves=9 track={"cnt":8,"pnt":8,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key s
+rng rn2(70)=33 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(2)=0 @exercise attrib.c:509
+rng rn2(70)=29 @moveloop_core allmain.c:360
+hero moves=10 track={"cnt":9,"pnt":9,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key s
+rng rn2(70)=5 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=56 @moveloop_core allmain.c:360
+hero moves=11 track={"cnt":10,"pnt":10,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key s
+rng rn2(70)=18 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=43 @moveloop_core allmain.c:360
+hero moves=12 track={"cnt":11,"pnt":11,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key s
+rng rn2(70)=55 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=66 @moveloop_core allmain.c:360
+hero moves=13 track={"cnt":12,"pnt":12,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key s
+rng rn2(70)=33 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=53 @moveloop_core allmain.c:360
+hero moves=14 track={"cnt":13,"pnt":13,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key s
+rng rn2(70)=7 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=51 @moveloop_core allmain.c:360
+hero moves=15 track={"cnt":14,"pnt":14,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key s
+rng rn2(70)=18 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=0 @moveloop_core allmain.c:360
+rng rnd(3)=3 @moveloop_core allmain.c:361
+hero moves=16 track={"cnt":15,"pnt":15,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key s
+rng rn2(70)=45 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=29 @moveloop_core allmain.c:360
+hero moves=17 track={"cnt":16,"pnt":16,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key s
+rng rn2(70)=13 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=37 @moveloop_core allmain.c:360
+hero moves=18 track={"cnt":17,"pnt":17,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key s
+rng rn2(70)=58 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=36 @moveloop_core allmain.c:360
+hero moves=19 track={"cnt":18,"pnt":18,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key s
+rng rn2(70)=35 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(2)=0 @exercise attrib.c:509
+rng rn2(70)=68 @moveloop_core allmain.c:360
+hero moves=20 track={"cnt":19,"pnt":19,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key s
+rng rn2(70)=58 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=69 @moveloop_core allmain.c:360
+hero moves=21 track={"cnt":20,"pnt":20,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key s
+rng rn2(70)=42 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=47 @moveloop_core allmain.c:360
+rng rn2(31)=4 @moveloop_core allmain.c:415
+hero moves=22 track={"cnt":21,"pnt":21,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key s
+rng rn2(70)=42 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=22 @moveloop_core allmain.c:360
+hero moves=23 track={"cnt":22,"pnt":22,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key s
+rng rn2(70)=26 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=35 @moveloop_core allmain.c:360
+hero moves=24 track={"cnt":23,"pnt":23,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key s
+rng rn2(70)=9 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=8 @moveloop_core allmain.c:360
+hero moves=25 track={"cnt":24,"pnt":24,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key s
+rng rn2(70)=7 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=1 @moveloop_core allmain.c:360
+hero moves=26 track={"cnt":25,"pnt":25,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key s
+rng rn2(70)=15 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=46 @moveloop_core allmain.c:360
+hero moves=27 track={"cnt":26,"pnt":26,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key s
+rng rn2(70)=67 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=62 @moveloop_core allmain.c:360
+hero moves=28 track={"cnt":27,"pnt":27,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key ^X
+menu Wizard the Valkyrie's attributes:
+menu
+menu Background:
+menu  You are a Stripling, a level 1 human Valkyrie.
+menu  You are neutral, on a mission for Odin
+menu  who is opposed by Tyr (lawful) and Loki (chaotic).
+menu  You are right-handed.
+menu  You are in the Dungeons of Doom, on level 1.
+menu  You entered the dungeon 28 turns ago.
+menu  You have 0 experience points, 20 needed to attain level 2.
+menu
+menu Basics:
+menu  You have all 900 hit points.
+menu  You have all 500 energy points (spell power).
+menu  Your armor class is 10.
+menu  Your wallet is empty.
+menu  Autopickup is off.
+menu
+menu Characteristics:
+menu  Your strength is 18/04.
+menu  Your dexterity is 10.
+menu  Your constitution is 18.
+menu  Your intelligence is 10.
+menu  Your wisdom is 8.
+menu  Your charisma is 7.
+menu
+menu Status:
+menu  You are satiated <1146>.
+menu  You are unencumbered <-975>.
+menu  You are bare handed.
+menu  You are unskilled in bare handed combat.
+menu  You aren't wearing any armor.
+menu
+menu Attributes:
+menu  You are nominally aligned.
+menu  Your alignment is 0.
+menu  You are cold resistant innately.
+menu  You are shock resistant intrinsically.
+menu  Your luck is zero.
+menu  You can't safely pray (273).
+menu
+menu Miscellaneous:
+menu  You are running in debug mode.
+menu  You haven't encountered any bones levels.
+menu  Total elapsed playing time is none.
+cmd key \e

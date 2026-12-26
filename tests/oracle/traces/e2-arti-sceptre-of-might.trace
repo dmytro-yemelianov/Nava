@@ -1,0 +1,145 @@
+# scenario: e2-arti-sceptre-of-might
+# role: Caveman
+# race: human
+# gender: female
+# align: lawful
+# St: 14
+# Dx: 14
+# Co: 18
+# In: 9
+# Wi: 10
+# Ch: 10
+# hp: 900
+# hpmax: 900
+# pw: 500
+# pwmax: 500
+# xl: 1
+# exp: 0
+# dlvl: 1
+# nutrition: 900
+# moves: 1
+# luck: 0
+# encumbrance: Unencumbered
+# setup: e2-arti-sceptre-of-might.lua
+# debug_flags: mongen=on hunger=off
+# seed: 4001229234
+# now: 1797163200
+# script-hash: 21afdd8f6b145813
+# end-St: 14
+# end-Dx: 14
+# end-Co: 18
+# end-In: 9
+# end-Wi: 10
+# end-Ch: 10
+# end-hp: 900
+# end-hpmax: 900
+# end-pw: 500
+# end-pwmax: 500
+# end-xl: 1
+# end-exp: 0
+# end-dlvl: 1
+# end-nutrition: 900
+# end-moves: 2
+# end-luck: 0
+# end-encumbrance: Unencumbered
+level begin dnum=0 dlevel=1 depth=1 ledger=1 cols=80 rows=21 nroom=0 flags={"noteleport":0,"hardfloor":0,"nommap":0,"shortsighted":0,"has_temple":0,"has_shop":0,"has_vault":0,"has_zoo":0,"has_court":0,"has_morgue":0,"has_beehive":0,"has_barracks":0,"has_swamp":0,"has_town":0,"sokoban_rules":0,"is_maze_lev":0,"is_cavernous_lev":0,"arboreal":0,"rndmongen":0,"deathdrops":1,"graveyard":0,"noautosearch":0,"fumaroles":0,"stormy":0,"temperature":0,"nfountains":0,"nsinks":0,"debug_mongen":0} special={"rogue":0,"water":0,"air":0,"fire":0,"earth":0,"astral":0,"stronghold":0,"knox":0,"medusa":0,"oracle":0,"valley":0,"sanctum":0,"wiz1":0,"bigroom":0,"juiblex":0,"mineend":0,"sokoban":0,"endgame":0,"hell":0,"quest":0,"mines":0,"wtower":0,"vtower":0,"invocation":0}
+level looks 98:99 99:100 100:98 147:148 148:147 159:162 160:159 162:160 166:171 167:172 168:170 170:168 171:167 172:166 173:195 174:194 175:182 177:193 178:196 179:198 180:199 181:187 182:174 183:189 184:188 185:173 186:180 187:178 188:177 189:175 190:183 191:181 192:185 193:190 194:186 195:179 196:197 197:191 198:200 199:192 200:184 201:205 203:204 204:203 205:211 206:207 207:201 208:209 209:208 210:206 211:210 297:312 298:321 299:317 300:299 301:316 302:315 303:318 304:302 305:306 306:309 307:311 308:300 309:320 310:305 311:298 312:313 313:310 314:303 315:307 316:319 317:304 318:308 319:297 320:314 321:301 323:346 324:349 325:356 326:344 327:324 328:342 329:330 330:361 331:323 332:341 333:350 334:353 335:358 336:338 337:331 338:357 339:325 340:332 341:363 342:354 343:359 344:337 345:328 346:351 347:355 348:336 349:329 350:340 351:343 352:345 353:333 354:339 355:347 356:327 357:335 358:362 359:360 360:348 361:352 362:326 363:334 366:387 367:393 368:399 369:402 370:400 371:367 372:404 373:381 374:397 375:403 377:388 378:398 379:383 380:366 381:394 382:401 383:373 384:377 385:390 386:379 387:395 388:386 389:378 390:405 391:389 392:382 393:396 394:375 395:391 396:406 397:374 398:370 399:392 400:368 401:385 402:384 403:380 404:371 405:372 406:369 410:430 411:416 412:437 413:418 414:433 415:432 416:415 417:412 418:410 419:413 420:422 421:411 422:429 423:419 425:423 426:414 427:425 428:436 429:434 430:435 431:420 432:421 433:427 434:426 435:431 436:428 437:417 446:443 457:440 479:480 480:479
+level row 0 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 1 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 2 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 3 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 4 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 5 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000008{8}3/20{68}00 roomno=00{80}
+level row 6 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 7 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 8 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 9 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 10 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 11 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 12 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 13 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 14 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 15 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 16 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 17 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 18 typ=20202P{77}20 flags=0O0800{68}0100{8}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 19 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 20 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level doors n=0
+level dest updest=[10,5,10,5,-1,-1,-1,-1] dndest=[10,5,10,5,-1,-1,-1,-1]
+level stair 70,18 up=1 ladder=0 to=7,5 traversed=0
+level floor
+level regions n=0 list=[]
+level timers n=0 list=[]
+hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=14 luck=0 uluck=0 moreluck=0 align=1 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=76 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=333 umonster=333 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=333 race=260 gold=0 ux0=7 uy0=7 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=500 uenmax=500 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 multi=0 mon_moving=0 int=9 wis=10 dex=14 con=18 cha=10 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[] track={"cnt":0,"pnt":0,"sq":[]} pack=[]
+cmd key ^W
+ask For what do you wish?
+cmd line blessed The Sceptre of Might
+rng rnd(2)=2 @next_ident mkobj.c:521
+rng rn2(11)=2 @mksobj_init mkobj.c:878
+rng rn2(10)=1 @mksobj_init mkobj.c:881
+rng rn2(10)=7 @blessorcurse mkobj.c:1846
+rng rn2(3)=1 @nhl_rn2 nhlua.c:930
+rng rn2(2)=1 @nhl_rn2 nhlua.c:930
+win As you pick up the Sceptre of Might it seems heavy at first, but as you
+win hold it strength flows into your arms.
+win
+win You suddenly feel full of power, as if nothing could possibly stand
+win in your path.
+rng rn2(19)=4 @exercise attrib.c:509
+msg a - a mace named the Sceptre of Might.
+rng rn2(100)=84 @makewish zap.c:6422
+hero uhave=16 ident=78 pack=[{"o_id":76,"otyp":73,"quan":1,"spe":0,"corpsenm":-1,"owt":30,"oartifact":23,"blessed":1,"dknown":1,"invlet":97,"oname":"The Sceptre of Might"}]
+cmd key w
+ask What do you want to wield? [- a or ?*]
+cmd yn a
+msg a - a mace named the Sceptre of Might (weapon in left hand).
+rng rn2(70)=6 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(82)=33 @moveloop_core allmain.c:360
+hero moves=2 props=[[12,256,0,0]] track={"cnt":1,"pnt":1,"sq":[[10,5]]} pack=[{"o_id":76,"otyp":73,"quan":1,"spe":0,"corpsenm":-1,"owt":30,"oartifact":23,"blessed":1,"dknown":1,"owornmask":256,"invlet":97,"oname":"The Sceptre of Might"}]
+cmd key ^X
+menu Wizard the Cavewoman's attributes:
+menu
+menu Background:
+menu  You are a Troglodyte, a level 1 human Cavewoman.
+menu  You are lawful, on a mission for Anu
+menu  who is opposed by Ishtar (neutral) and Anshar (chaotic).
+menu  You are left-handed.
+menu  You are in the Dungeons of Doom, on level 1.
+menu  You entered the dungeon 2 turns ago.
+menu  You have 0 experience points, 20 needed to attain level 2.
+menu
+menu Basics:
+menu  You have all 900 hit points.
+menu  You have all 500 energy points (spell power).
+menu  Your armor class is 10.
+menu  Your wallet is empty.
+menu  Autopickup is off.
+menu
+menu Characteristics:
+menu  Your strength is 14.
+menu  Your dexterity is 14.
+menu  Your constitution is 18.
+menu  Your intelligence is 9.
+menu  Your wisdom is 10.
+menu  Your charisma is 10.
+menu
+menu Status:
+menu  You aren't hungry <900>.
+menu  You are unencumbered <-820>.
+menu  You are wielding a mace.
+menu  You are unskilled in mace.
+menu  You aren't wearing any armor.
+menu
+menu Attributes:
+menu  You are nominally aligned.
+menu  Your alignment is 0.
+menu  You are magic-protected because of the Sceptre of Might.
+menu  Your luck is zero.
+menu  You can't safely pray (433).
+menu
+menu Miscellaneous:
+menu  You are running in debug mode.
+menu  You haven't encountered any bones levels.
+menu  Total elapsed playing time is none.
+cmd key \e

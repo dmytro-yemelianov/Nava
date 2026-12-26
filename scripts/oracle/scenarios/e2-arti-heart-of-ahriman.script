@@ -1,0 +1,17 @@
+; e2-arti-heart-of-ahriman: ^X: arti-heart-of-ahriman
+@turns
+@want ^(menu|win) 
+@retry 10
+@role Barbarian
+@align neutral
+@cap 400
+yn-default n
+setup
+probe
+log on
+key ^W
+line blessed The Heart of Ahriman
+key ^X
+key \e
+log off
+probe

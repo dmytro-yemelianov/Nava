@@ -1,0 +1,18 @@
+; e2-innate-caveman-30: ^X: innate-caveman-30
+@turns
+@want ^(menu|win) .*because of
+@retry 10
+@role Caveman
+@align neutral
+@cap 400
+yn-default n
+setup
+probe
+log on
+key #
+ext levelchange
+line 30
+key ^X
+key \e
+log off
+probe

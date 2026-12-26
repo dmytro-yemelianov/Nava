@@ -1,0 +1,2 @@
+-- e2-arti-vorpal-blade: ^X: arti-vorpal-blade
+--@include mgroom

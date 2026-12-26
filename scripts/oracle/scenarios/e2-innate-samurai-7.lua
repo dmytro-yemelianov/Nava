@@ -1,0 +1,2 @@
+-- e2-innate-samurai-7: ^X: innate-samurai-7
+--@include mgroom

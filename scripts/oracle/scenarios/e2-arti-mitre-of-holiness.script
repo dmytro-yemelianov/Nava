@@ -1,0 +1,19 @@
+; e2-arti-mitre-of-holiness: ^X: arti-mitre-of-holiness
+@turns
+@want ^(menu|win) 
+@retry 10
+@role Priest
+@align lawful
+@cap 400
+yn-default n
+setup
+probe
+log on
+key ^W
+line blessed The Mitre of Holiness
+key W
+yn a
+key ^X
+key \e
+log off
+probe

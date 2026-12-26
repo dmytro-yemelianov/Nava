@@ -1,0 +1,2 @@
+-- e2-arti-orb-of-fate: ^X: arti-orb-of-fate
+--@include mgroom

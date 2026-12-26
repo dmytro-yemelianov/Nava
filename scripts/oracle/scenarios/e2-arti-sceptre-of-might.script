@@ -1,0 +1,19 @@
+; e2-arti-sceptre-of-might: ^X: arti-sceptre-of-might
+@turns
+@want ^(menu|win) 
+@retry 10
+@role Caveman
+@align lawful
+@cap 400
+yn-default n
+setup
+probe
+log on
+key ^W
+line blessed The Sceptre of Might
+key w
+yn a
+key ^X
+key \e
+log off
+probe

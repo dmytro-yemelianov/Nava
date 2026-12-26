@@ -1,0 +1,2 @@
+-- e2-innate-barbarian-7: ^X: innate-barbarian-7
+--@include mgroom

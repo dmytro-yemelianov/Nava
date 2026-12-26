@@ -1,0 +1,147 @@
+# scenario: e2-arti-staff-of-aesculapius
+# role: Healer
+# race: human
+# gender: female
+# align: neutral
+# St: 8
+# Dx: 10
+# Co: 15
+# In: 10
+# Wi: 16
+# Ch: 16
+# hp: 900
+# hpmax: 900
+# pw: 500
+# pwmax: 500
+# xl: 1
+# exp: 0
+# dlvl: 1
+# nutrition: 900
+# moves: 1
+# luck: 0
+# encumbrance: Unencumbered
+# setup: e2-arti-staff-of-aesculapius.lua
+# debug_flags: mongen=on hunger=off
+# seed: 2125006251
+# now: 1797163200
+# script-hash: 5172d119b8633391
+# end-St: 8
+# end-Dx: 10
+# end-Co: 15
+# end-In: 10
+# end-Wi: 16
+# end-Ch: 16
+# end-hp: 900
+# end-hpmax: 900
+# end-pw: 500
+# end-pwmax: 500
+# end-xl: 1
+# end-exp: 0
+# end-dlvl: 1
+# end-nutrition: 900
+# end-moves: 2
+# end-luck: 0
+# end-encumbrance: Unencumbered
+level begin dnum=0 dlevel=1 depth=1 ledger=1 cols=80 rows=21 nroom=0 flags={"noteleport":0,"hardfloor":0,"nommap":0,"shortsighted":0,"has_temple":0,"has_shop":0,"has_vault":0,"has_zoo":0,"has_court":0,"has_morgue":0,"has_beehive":0,"has_barracks":0,"has_swamp":0,"has_town":0,"sokoban_rules":0,"is_maze_lev":0,"is_cavernous_lev":0,"arboreal":0,"rndmongen":0,"deathdrops":1,"graveyard":0,"noautosearch":0,"fumaroles":0,"stormy":0,"temperature":0,"nfountains":0,"nsinks":0,"debug_mongen":0} special={"rogue":0,"water":0,"air":0,"fire":0,"earth":0,"astral":0,"stronghold":0,"knox":0,"medusa":0,"oracle":0,"valley":0,"sanctum":0,"wiz1":0,"bigroom":0,"juiblex":0,"mineend":0,"sokoban":0,"endgame":0,"hell":0,"quest":0,"mines":0,"wtower":0,"vtower":0,"invocation":0}
+level looks 97:98 98:97 99:100 100:99 147:149 148:147 149:148 166:170 167:172 168:166 169:168 170:171 171:169 172:167 173:182 175:178 176:196 177:195 178:176 179:184 180:186 181:193 182:199 184:185 185:179 186:180 187:191 188:200 189:190 190:175 191:187 192:189 193:194 194:173 195:198 196:192 197:181 198:177 199:197 200:188 201:209 202:205 203:210 204:208 205:203 206:204 207:211 208:202 209:207 210:206 211:201 297:299 298:310 299:300 300:308 301:321 302:319 303:314 304:309 305:316 306:298 307:318 308:297 309:306 310:320 311:317 312:307 313:311 314:312 315:302 316:304 317:313 318:303 319:305 320:301 321:315 323:352 324:344 325:329 326:362 327:357 328:334 329:351 330:358 331:360 332:361 333:356 334:327 335:353 336:340 337:341 338:347 339:326 340:330 341:346 342:355 343:324 344:337 345:331 346:332 347:350 348:343 350:333 351:335 352:338 353:348 354:342 355:336 356:325 357:339 358:345 359:363 360:359 361:328 362:354 363:323 366:405 367:403 368:366 369:377 370:375 371:374 372:392 373:390 374:378 375:376 376:388 377:398 378:369 379:367 380:386 381:382 382:371 383:368 384:379 385:401 386:380 387:400 388:406 389:383 390:387 391:397 392:395 393:402 394:396 395:372 396:385 397:389 398:399 399:381 400:384 401:373 402:370 403:391 405:394 406:393 410:427 411:431 412:421 414:416 415:425 416:422 417:411 418:414 419:420 420:424 421:429 422:418 423:434 424:410 425:423 426:436 427:419 428:415 429:437 430:433 431:412 432:428 433:426 434:435 435:430 436:417 437:432 446:443 448:443 457:440 479:480 480:479
+level row 0 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 1 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 2 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 3 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 4 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 5 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000008{8}3/20{68}00 roomno=00{80}
+level row 6 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 7 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 8 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 9 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 10 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 11 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 12 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 13 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 14 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 15 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 16 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 17 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 18 typ=20202P{77}20 flags=0O0800{68}0100{8}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 19 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 20 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level doors n=0
+level dest updest=[10,5,10,5,-1,-1,-1,-1] dndest=[10,5,10,5,-1,-1,-1,-1]
+level stair 70,18 up=1 ladder=0 to=7,5 traversed=0
+level floor
+level regions n=0 list=[]
+level timers n=0 list=[]
+hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=8 luck=0 uluck=0 moreluck=0 align=0 alignrecord=10 alignabuse=0 uhave=0 moves=1 ident=93 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=334 umonster=334 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=334 race=260 gold=0 ux0=42 uy0=15 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=500 uenmax=500 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=13 ublessed=0 multi=0 mon_moving=0 int=10 wis=16 dex=10 con=15 cha=16 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[6,0,0,352321536]] track={"cnt":0,"pnt":0,"sq":[]} pack=[]
+cmd key ^W
+ask For what do you wish?
+cmd line blessed The Staff of Aesculapius
+rng rnd(2)=1 @next_ident mkobj.c:521
+rng rn2(11)=3 @mksobj_init mkobj.c:878
+rng rn2(10)=0 @mksobj_init mkobj.c:881
+rng rne(3)=1 @mksobj_init mkobj.c:883
+rng rn2(3)=1 @nhl_rn2 nhlua.c:930
+rng rn2(2)=1 @nhl_rn2 nhlua.c:930
+win As you pick up the Staff of Aesculapius, you feel its healing begin to
+win warm your soul.  You curse Zeus for taking it from its rightful owner,
+win but at least you hope that Hippocrates can put it to good use once
+win again.
+rng rn2(19)=0 @exercise attrib.c:509
+msg a - a staff named the Staff of Aesculapius.
+rng rn2(100)=76 @makewish zap.c:6422
+hero uhave=16 ident=94 pack=[{"o_id":93,"otyp":79,"quan":1,"spe":-1,"corpsenm":-1,"owt":40,"oartifact":24,"blessed":1,"dknown":1,"invlet":97,"oname":"The Staff of Aesculapius"}]
+cmd key w
+ask What do you want to wield? [- a or ?*]
+cmd yn a
+msg a - a staff named the Staff of Aesculapius (weapon in hands).
+rng rn2(70)=53 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=36 @moveloop_core allmain.c:360
+rng rn2(31)=19 @moveloop_core allmain.c:415
+hero moves=2 props=[[6,0,0,352321536],[9,256,0,0],[57,256,0,0]] track={"cnt":1,"pnt":1,"sq":[[10,5]]} pack=[{"o_id":93,"otyp":79,"quan":1,"spe":-1,"corpsenm":-1,"owt":40,"oartifact":24,"blessed":1,"dknown":1,"owornmask":256,"invlet":97,"oname":"The Staff of Aesculapius"}]
+cmd key ^X
+menu Wizard the Healer's attributes:
+menu
+menu Background:
+menu  You are a Rhizotomist, a level 1 female human Healer.
+menu  You are neutral, on a mission for Hermes
+menu  who is opposed by Athena (lawful) and Poseidon (chaotic).
+menu  You are right-handed.
+menu  You are in the Dungeons of Doom, on level 1.
+menu  You entered the dungeon 2 turns ago.
+menu  You have 0 experience points, 20 needed to attain level 2.
+menu
+menu Basics:
+menu  You have all 900 hit points.
+menu  You have all 500 energy points (spell power).
+menu  Your armor class is 10.
+menu  Your wallet is empty.
+menu  Autopickup is off.
+menu
+menu Characteristics:
+menu  Your strength is 8.
+menu  Your dexterity is 10.
+menu  Your constitution is 15.
+menu  Your intelligence is 10.
+menu  Your wisdom is 16.
+menu  Your charisma is 16.
+menu
+menu Status:
+menu  You aren't hungry <900>.
+menu  You are unencumbered <-585>.
+menu  You are wielding a quarterstaff.
+menu  You are unskilled in quarterstaff.
+menu  You aren't wearing any armor.
+menu
+menu Attributes:
+menu  You are fervently aligned.
+menu  Your alignment is 10.
+menu  You are poison resistant innately.
+menu  You are level-drain resistant because of the Staff of Aesculapius.
+menu  You regenerate because of the Staff of Aesculapius.
+menu  Your luck is zero.
+menu  You can't safely pray (425).
+menu
+menu Miscellaneous:
+menu  You are running in debug mode.
+menu  You haven't encountered any bones levels.
+menu  Total elapsed playing time is none.
+cmd key \e

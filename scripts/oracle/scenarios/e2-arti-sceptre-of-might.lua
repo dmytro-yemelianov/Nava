@@ -1,0 +1,2 @@
+-- e2-arti-sceptre-of-might: ^X: arti-sceptre-of-might
+--@include mgroom

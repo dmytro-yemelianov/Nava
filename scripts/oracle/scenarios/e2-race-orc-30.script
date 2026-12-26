@@ -1,0 +1,19 @@
+; e2-race-orc-30: ^X: race-orc-30
+@turns
+@want ^(menu|win) 
+@retry 10
+@race orc
+@role Barbarian
+@align chaotic
+@cap 400
+yn-default n
+setup
+probe
+log on
+key #
+ext levelchange
+line 30
+key ^X
+key \e
+log off
+probe

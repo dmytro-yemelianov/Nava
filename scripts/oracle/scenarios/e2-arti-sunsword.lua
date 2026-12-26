@@ -1,0 +1,2 @@
+-- e2-arti-sunsword: ^X: arti-sunsword
+--@include mgroom

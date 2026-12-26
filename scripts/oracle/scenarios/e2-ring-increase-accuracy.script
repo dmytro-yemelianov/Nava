@@ -1,0 +1,16 @@
+; e2-ring-increase-accuracy: ^X: ring-increase-accuracy
+@turns
+@want ^(menu|win) 
+@retry 10
+@cap 400
+yn-default n
+setup
+probe
+log on
+key P
+yn a
+yn l
+key ^X
+key \e
+log off
+probe

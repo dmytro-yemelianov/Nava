@@ -1,0 +1,17 @@
+; e2-arti-sunsword: ^X: arti-sunsword
+@turns
+@want ^(menu|win) 
+@retry 10
+@cap 400
+yn-default n
+setup
+probe
+log on
+key ^W
+line blessed Sunsword
+key w
+yn a
+key ^X
+key \e
+log off
+probe

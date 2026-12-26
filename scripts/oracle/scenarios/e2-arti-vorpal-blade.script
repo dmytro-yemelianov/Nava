@@ -1,0 +1,17 @@
+; e2-arti-vorpal-blade: ^X: arti-vorpal-blade
+@turns
+@want ^(menu|win) 
+@retry 10
+@cap 400
+yn-default n
+setup
+probe
+log on
+key ^W
+line blessed Vorpal Blade
+key w
+yn a
+key ^X
+key \e
+log off
+probe

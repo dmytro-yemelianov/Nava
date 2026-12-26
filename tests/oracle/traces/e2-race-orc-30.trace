@@ -1,0 +1,235 @@
+# scenario: e2-race-orc-30
+# role: Barbarian
+# race: orc
+# gender: female
+# align: chaotic
+# St: 18/02
+# Dx: 16
+# Co: 18
+# In: 7
+# Wi: 8
+# Ch: 6
+# hp: 900
+# hpmax: 900
+# pw: 500
+# pwmax: 500
+# xl: 1
+# exp: 0
+# dlvl: 1
+# nutrition: 900
+# moves: 1
+# luck: 0
+# encumbrance: Unencumbered
+# setup: e2-race-orc-30.lua
+# debug_flags: mongen=on hunger=off
+# seed: 612047311
+# now: 1797163200
+# script-hash: 47afe58557378afe
+# end-St: 18/02
+# end-Dx: 16
+# end-Co: 18
+# end-In: 7
+# end-Wi: 8
+# end-Ch: 6
+# end-hp: 1080
+# end-hpmax: 1080
+# end-pw: 560
+# end-pwmax: 560
+# end-xl: 30
+# end-exp: 100000000
+# end-dlvl: 1
+# end-nutrition: 900
+# end-moves: 1
+# end-luck: 0
+# end-encumbrance: Unencumbered
+level begin dnum=0 dlevel=1 depth=1 ledger=1 cols=80 rows=21 nroom=0 flags={"noteleport":0,"hardfloor":0,"nommap":0,"shortsighted":0,"has_temple":0,"has_shop":0,"has_vault":0,"has_zoo":0,"has_court":0,"has_morgue":0,"has_beehive":0,"has_barracks":0,"has_swamp":0,"has_town":0,"sokoban_rules":0,"is_maze_lev":0,"is_cavernous_lev":0,"arboreal":0,"rndmongen":0,"deathdrops":1,"graveyard":0,"noautosearch":0,"fumaroles":0,"stormy":0,"temperature":0,"nfountains":0,"nsinks":0,"debug_mongen":0} special={"rogue":0,"water":0,"air":0,"fire":0,"earth":0,"astral":0,"stronghold":0,"knox":0,"medusa":0,"oracle":0,"valley":0,"sanctum":0,"wiz1":0,"bigroom":0,"juiblex":0,"mineend":0,"sokoban":0,"endgame":0,"hell":0,"quest":0,"mines":0,"wtower":0,"vtower":0,"invocation":0}
+level looks 98:99 99:98 146:147 147:149 149:146 159:161 160:162 161:160 162:159 166:167 167:168 168:171 169:170 170:172 171:169 172:166 173:185 174:175 175:174 176:190 177:198 178:182 179:189 180:191 181:196 182:179 183:192 185:173 186:197 188:200 189:188 190:186 191:180 192:176 193:178 194:177 195:181 196:193 197:199 198:194 199:195 200:183 201:208 202:205 205:206 206:210 207:201 208:202 209:211 210:209 211:207 297:313 298:301 299:317 301:306 302:303 303:314 304:302 305:318 306:309 308:297 309:315 310:298 312:316 313:321 314:310 315:320 316:319 317:305 318:304 319:308 320:312 321:299 323:331 324:342 325:362 326:343 327:354 328:333 329:327 330:340 331:345 332:358 333:335 334:350 335:347 336:356 337:338 338:360 339:334 340:341 341:326 342:339 343:348 344:330 345:329 347:323 348:349 349:355 350:336 351:332 352:359 353:337 354:324 355:328 356:363 357:344 358:353 359:357 360:325 362:351 363:352 366:371 367:379 368:402 369:367 370:378 371:405 372:406 373:377 374:394 375:401 376:366 377:399 378:393 379:380 380:384 381:388 382:392 383:389 384:385 385:369 386:391 387:375 388:398 389:381 390:376 391:370 392:382 393:386 394:395 395:372 396:387 397:400 398:373 399:396 400:390 401:403 402:404 403:368 404:397 405:374 406:383 410:436 411:429 412:427 413:422 414:410 415:435 416:430 417:419 418:417 419:421 420:428 421:423 422:425 423:411 424:434 425:431 426:414 427:424 428:433 429:416 430:420 431:412 432:437 433:415 434:418 435:432 436:413 437:426 448:443
+level row 0 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 1 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 2 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 3 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 4 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 5 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000008{8}3/20{68}00 roomno=00{80}
+level row 6 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 7 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 8 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 9 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 10 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 11 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 12 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 13 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 14 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 15 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 16 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 17 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 18 typ=20202P{77}20 flags=0O0800{68}0100{8}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 19 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 20 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level doors n=0
+level dest updest=[10,5,10,5,-1,-1,-1,-1] dndest=[10,5,10,5,-1,-1,-1,-1]
+level stair 70,18 up=1 ladder=0 to=7,5 traversed=0
+level floor
+level regions n=0 list=[]
+level timers n=0 list=[]
+hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=20 luck=0 uluck=0 moreluck=0 align=-1 alignrecord=10 alignabuse=0 uhave=0 moves=1 ident=48 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=332 umonster=332 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=332 race=72 gold=0 ux0=52 uy0=15 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=500 uenmax=500 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=15 ublessed=0 multi=0 mon_moving=0 int=7 wis=8 dex=16 con=18 cha=6 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[6,0,0,385875968],[36,0,0,369098752]] track={"cnt":0,"pnt":0,"sq":[]} pack=[]
+cmd key #
+cmd ext levelchange
+ask To what experience level do you want to be set?
+cmd line 30
+msg You feel more experienced.
+rng rnd(10)=4 @newhp attrib.c:1101
+rng rnd(1)=1 @newhp attrib.c:1103
+rng rn2(5)=4 @newpw exper.c:64
+msg Welcome to experience level 2.
+msg You feel more experienced.
+rng rnd(10)=5 @newhp attrib.c:1101
+rng rnd(1)=1 @newhp attrib.c:1103
+rng rn2(5)=1 @newpw exper.c:64
+msg Welcome to experience level 3.
+msg You feel more experienced.
+rng rnd(10)=1 @newhp attrib.c:1101
+rng rnd(1)=1 @newhp attrib.c:1103
+rng rn2(5)=2 @newpw exper.c:64
+msg Welcome to experience level 4.
+msg You feel more experienced.
+rng rnd(10)=7 @newhp attrib.c:1101
+rng rnd(1)=1 @newhp attrib.c:1103
+rng rn2(5)=4 @newpw exper.c:64
+msg Welcome to experience level 5.
+msg You feel more experienced.
+rng rnd(10)=5 @newhp attrib.c:1101
+rng rnd(1)=1 @newhp attrib.c:1103
+rng rn2(5)=2 @newpw exper.c:64
+msg Welcome to experience level 6.
+msg You feel more experienced.
+rng rnd(10)=3 @newhp attrib.c:1101
+rng rnd(1)=1 @newhp attrib.c:1103
+rng rn2(5)=0 @newpw exper.c:64
+msg Welcome to experience level 7.
+msg You feel quick!
+msg You feel more experienced.
+rng rnd(10)=1 @newhp attrib.c:1101
+rng rnd(1)=1 @newhp attrib.c:1103
+rng rn2(5)=1 @newpw exper.c:64
+msg Welcome to experience level 8.
+msg You feel more experienced.
+rng rnd(10)=10 @newhp attrib.c:1101
+rng rnd(1)=1 @newhp attrib.c:1103
+rng rn2(5)=4 @newpw exper.c:64
+msg Welcome to experience level 9.
+msg You feel more experienced.
+rng rnd(10)=8 @newhp attrib.c:1101
+rng rnd(1)=1 @newhp attrib.c:1103
+rng rn2(5)=3 @newpw exper.c:64
+msg Welcome to experience level 10.
+msg You feel more experienced.
+rng rn2(5)=3 @newpw exper.c:64
+msg Welcome to experience level 11.
+msg You feel more experienced.
+rng rn2(5)=2 @newpw exper.c:64
+msg Welcome to experience level 12.
+msg You feel more experienced.
+rng rn2(5)=2 @newpw exper.c:64
+msg Welcome to experience level 13.
+msg You feel more experienced.
+rng rn2(5)=2 @newpw exper.c:64
+msg Welcome to experience level 14.
+msg You feel more experienced.
+rng rn2(5)=1 @newpw exper.c:64
+msg Welcome to experience level 15.
+msg You feel stealthy!
+msg You feel more experienced.
+rng rn2(5)=4 @newpw exper.c:64
+msg Welcome to experience level 16.
+msg You feel more experienced.
+rng rn2(5)=3 @newpw exper.c:64
+msg Welcome to experience level 17.
+msg You feel more experienced.
+rng rn2(5)=1 @newpw exper.c:64
+msg Welcome to experience level 18.
+msg You feel more experienced.
+rng rn2(5)=0 @newpw exper.c:64
+msg Welcome to experience level 19.
+msg You feel more experienced.
+rng rn2(5)=3 @newpw exper.c:64
+msg Welcome to experience level 20.
+msg You feel more experienced.
+rng rn2(5)=2 @newpw exper.c:64
+msg Welcome to experience level 21.
+msg You feel more experienced.
+rng rn2(5)=3 @newpw exper.c:64
+msg Welcome to experience level 22.
+msg You feel more experienced.
+rng rn2(5)=0 @newpw exper.c:64
+msg Welcome to experience level 23.
+msg You feel more experienced.
+rng rn2(5)=3 @newpw exper.c:64
+msg Welcome to experience level 24.
+msg You feel more experienced.
+rng rn2(5)=3 @newpw exper.c:64
+msg Welcome to experience level 25.
+msg You feel more experienced.
+rng rn2(5)=1 @newpw exper.c:64
+msg Welcome to experience level 26.
+msg You feel more experienced.
+rng rn2(5)=1 @newpw exper.c:64
+msg Welcome to experience level 27.
+msg You feel more experienced.
+rng rn2(5)=1 @newpw exper.c:64
+msg Welcome to experience level 28.
+msg You feel more experienced.
+rng rn2(5)=4 @newpw exper.c:64
+msg Welcome to experience level 29.
+msg You feel more experienced.
+rng rn2(5)=2 @newpw exper.c:64
+msg Welcome to experience level 30.
+hero hp=1080 hpmax=1080 ulevel=30 uexp=100000000 uen=560 uenmax=560 uhppeak=1080 props=[[6,0,0,385875968],[36,0,0,369098752],[42,0,0,16777216],[64,0,0,16777216]]
+cmd key ^X
+menu Wizard the Barbarian's attributes:
+menu
+menu Background:
+menu  You are a Conqueress, a level 30 female orcish Barbarian.
+menu  You are chaotic, on a mission for Set
+menu  who is opposed by Mitra (lawful) and Crom (neutral).
+menu  You are right-handed.
+menu  You are in the Dungeons of Doom, on level 1.
+menu  You have just started your adventure.
+menu  You have 100000000 experience points.
+menu
+menu Basics:
+menu  You have all 1080 hit points.
+menu  You have all 560 energy points (spell power).
+menu  Your armor class is 10.
+menu  Your wallet is empty.
+menu  Autopickup is off.
+menu
+menu Characteristics:
+menu  Your strength is 18/02 (current; limit:18/50).
+menu  Your dexterity is 16.
+menu  Your constitution is 18.
+menu  Your intelligence is 7 (current; limit:16).
+menu  Your wisdom is 8 (current; limit:16).
+menu  Your charisma is 6 (current; limit:16).
+menu
+menu Status:
+menu  You aren't hungry <900>.
+menu  You are unencumbered <-975>.
+menu  You are bare handed.
+menu  You have basic skill with bare handed combat.
+menu  You aren't wearing any armor.
+menu
+menu Attributes:
+menu  You are fervently aligned.
+menu  Your alignment is 10.
+menu  You are poison resistant innately.
+menu  You have infravision innately.
+menu  You are stealthy because of your experience.
+menu  You are fast because of your experience.
+menu  Your luck is zero.
+menu  You can't safely pray (300).
+menu
+menu Miscellaneous:
+menu  You are running in debug mode.
+menu  You haven't encountered any bones levels.
+menu  Total elapsed playing time is none.
+cmd key \e

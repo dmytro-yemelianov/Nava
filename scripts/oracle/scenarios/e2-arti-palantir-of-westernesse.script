@@ -1,0 +1,17 @@
+; e2-arti-palantir-of-westernesse: ^X: arti-palantir-of-westernesse
+@turns
+@want ^(menu|win) 
+@retry 10
+@role Ranger
+@align chaotic
+@cap 400
+yn-default n
+setup
+probe
+log on
+key ^W
+line blessed The Palantir of Westernesse
+key ^X
+key \e
+log off
+probe

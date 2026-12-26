@@ -1,0 +1,17 @@
+; e2-arti-master-key-of-thievery: ^X: arti-master-key-of-thievery
+@turns
+@want ^(menu|win) 
+@retry 10
+@role Rogue
+@align chaotic
+@cap 400
+yn-default n
+setup
+probe
+log on
+key ^W
+line blessed The Master Key of Thievery
+key ^X
+key \e
+log off
+probe
