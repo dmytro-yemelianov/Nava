@@ -1,0 +1,2 @@
+-- a1-ach-all-normal: every achievement, outside debug mode
+--@include mgroom

@@ -1,0 +1,2 @@
+-- a1-conduct-wishes-arti: two wishes, one an artifact, counted
+--@include mgroom

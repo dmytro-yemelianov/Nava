@@ -1,0 +1,15 @@
+; a1-ach-candelabrum: achievement candelabrum recorded once, given twice
+@turns
+@want ^cmd ext conduct
+@retry 3
+yn-default n
+setup
+set achievement 3
+set achievement 3
+probe
+log on
+key #
+ext conduct
+key \e
+log off
+probe

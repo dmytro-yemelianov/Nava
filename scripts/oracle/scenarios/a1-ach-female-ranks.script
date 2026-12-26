@@ -1,0 +1,21 @@
+; a1-ach-female-ranks: a heroine's ranks
+@turns
+@want ^cmd ext conduct
+@retry 3
+yn-default n
+setup
+set achievement -23
+set achievement -24
+set achievement -25
+set achievement -26
+set achievement -27
+set achievement -28
+set achievement -29
+set achievement -30
+probe
+log on
+key #
+ext conduct
+key \e
+log off
+probe

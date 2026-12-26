@@ -1,0 +1,92 @@
+# scenario: a1-ach-mines-prize
+# role: Valkyrie
+# race: human
+# gender: female
+# align: neutral
+# St: 18/05
+# Dx: 13
+# Co: 15
+# In: 8
+# Wi: 8
+# Ch: 8
+# hp: 900
+# hpmax: 900
+# pw: 500
+# pwmax: 500
+# xl: 1
+# exp: 0
+# dlvl: 1
+# nutrition: 900
+# moves: 1
+# luck: 0
+# encumbrance: Unencumbered
+# setup: a1-ach-mines-prize.lua
+# debug_flags: mongen=on hunger=off
+# seed: 3866267228
+# now: 1797163200
+# script-hash: 5c20738612fc6ca0
+# end-St: 18/05
+# end-Dx: 13
+# end-Co: 15
+# end-In: 8
+# end-Wi: 8
+# end-Ch: 8
+# end-hp: 900
+# end-hpmax: 900
+# end-pw: 500
+# end-pwmax: 500
+# end-xl: 1
+# end-exp: 0
+# end-dlvl: 1
+# end-nutrition: 900
+# end-moves: 1
+# end-luck: 0
+# end-encumbrance: Unencumbered
+level begin dnum=0 dlevel=1 depth=1 ledger=1 cols=80 rows=21 nroom=0 flags={"noteleport":0,"hardfloor":0,"nommap":0,"shortsighted":0,"has_temple":0,"has_shop":0,"has_vault":0,"has_zoo":0,"has_court":0,"has_morgue":0,"has_beehive":0,"has_barracks":0,"has_swamp":0,"has_town":0,"sokoban_rules":0,"is_maze_lev":0,"is_cavernous_lev":0,"arboreal":0,"rndmongen":0,"deathdrops":1,"graveyard":0,"noautosearch":0,"fumaroles":0,"stormy":0,"temperature":0,"nfountains":0,"nsinks":0,"debug_mongen":0} special={"rogue":0,"water":0,"air":0,"fire":0,"earth":0,"astral":0,"stronghold":0,"knox":0,"medusa":0,"oracle":0,"valley":0,"sanctum":0,"wiz1":0,"bigroom":0,"juiblex":0,"mineend":0,"sokoban":0,"endgame":0,"hell":0,"quest":0,"mines":0,"wtower":0,"vtower":0,"invocation":0}
+level looks 97:99 99:100 100:97 147:149 149:147 159:161 160:162 161:160 162:159 166:169 167:172 168:170 169:167 170:168 171:166 172:171 173:195 174:176 175:189 176:185 177:192 178:180 179:190 180:200 181:191 182:184 183:198 184:178 185:174 186:194 187:182 188:181 189:173 190:186 191:179 192:187 193:188 194:199 195:193 196:183 198:175 199:177 200:196 201:202 202:207 204:205 205:209 206:208 207:201 208:204 209:210 210:211 211:206 297:309 298:304 299:321 300:306 301:316 302:301 303:308 304:312 305:318 306:315 307:303 308:314 309:299 310:307 311:320 312:300 313:298 314:313 315:302 316:319 318:310 319:305 320:311 321:297 323:326 324:361 325:360 326:354 327:357 328:351 329:337 330:333 331:340 332:330 333:336 334:335 335:363 336:356 337:355 338:352 340:328 341:343 342:334 343:332 344:347 345:338 346:342 347:349 348:350 349:358 350:346 351:345 352:348 353:327 354:359 355:341 356:344 357:324 358:362 359:323 360:331 361:329 362:325 363:353 366:392 367:370 368:390 369:391 370:373 371:386 372:371 373:383 374:375 375:377 376:381 377:372 378:374 379:384 380:397 381:382 382:366 383:378 384:380 385:403 386:387 387:398 388:379 389:401 390:394 391:376 392:404 393:400 394:406 395:368 396:393 397:389 398:395 399:369 400:405 401:367 402:396 403:399 404:388 405:385 406:402 410:429 411:430 412:436 413:421 414:420 415:423 416:431 417:428 418:424 419:432 420:415 421:412 422:410 423:413 424:425 425:422 426:416 427:418 428:434 429:435 430:427 431:437 432:419 434:414 435:411 436:426 437:417 446:443 457:443
+level row 0 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 1 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 2 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 3 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 4 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 5 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000008{8}3/20{68}00 roomno=00{80}
+level row 6 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 7 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 8 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 9 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 10 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 11 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 12 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 13 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 14 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 15 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 16 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 17 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 18 typ=20202P{77}20 flags=0O0800{68}0100{8}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 19 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 20 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level doors n=0
+level dest updest=[10,5,10,5,-1,-1,-1,-1] dndest=[10,5,10,5,-1,-1,-1,-1]
+level stair 70,18 up=1 ladder=0 to=7,5 traversed=0
+level floor
+level regions n=0 list=[]
+level timers n=0 list=[]
+hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=23 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=34 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=0 ux0=37 uy0=8 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=500 uenmax=500 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 multi=0 mon_moving=0 int=8 wis=8 dex=13 con=15 cha=8 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[2,0,0,352321536]] track={"cnt":0,"pnt":0,"sq":[]} pack=[]
+cmd key #
+cmd ext conduct
+win Voluntary challenges:
+win  Character rerolling was not enabled.
+win  You have gone without food.
+win  You have been an atheist.
+win  You have never hit with a wielded weapon.
+win  You have been a pacifist.
+win  You have been illiterate.
+win  You have never had a pet.
+win  You have never genocided any monsters.
+win  You have never polymorphed an object.
+win  You have never changed form.
+win  You have used no wishes.
+win
+win Achievement:
+win  You have completed the Gnomish Mines.
+cmd key \e

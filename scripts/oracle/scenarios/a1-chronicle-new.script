@@ -1,0 +1,13 @@
+; a1-chronicle-new: the chronicle of a new game
+@turns
+@want ^cmd ext chronicle
+@retry 3
+yn-default n
+setup
+probe
+log on
+key #
+ext chronicle
+key \e
+log off
+probe

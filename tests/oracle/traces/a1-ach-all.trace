@@ -1,0 +1,162 @@
+# scenario: a1-ach-all
+# role: Valkyrie
+# race: human
+# gender: female
+# align: neutral
+# St: 18/01
+# Dx: 11
+# Co: 18
+# In: 9
+# Wi: 10
+# Ch: 8
+# hp: 900
+# hpmax: 900
+# pw: 500
+# pwmax: 500
+# xl: 1
+# exp: 0
+# dlvl: 1
+# nutrition: 900
+# moves: 1
+# luck: 0
+# encumbrance: Unencumbered
+# setup: a1-ach-all.lua
+# debug_flags: mongen=on hunger=off
+# seed: 2628300324
+# now: 1797163200
+# script-hash: 430942469fcbae11
+# end-St: 18/01
+# end-Dx: 11
+# end-Co: 18
+# end-In: 9
+# end-Wi: 10
+# end-Ch: 8
+# end-hp: 900
+# end-hpmax: 900
+# end-pw: 500
+# end-pwmax: 500
+# end-xl: 1
+# end-exp: 0
+# end-dlvl: 1
+# end-nutrition: 900
+# end-moves: 1
+# end-luck: 0
+# end-encumbrance: Unencumbered
+level begin dnum=0 dlevel=1 depth=1 ledger=1 cols=80 rows=21 nroom=0 flags={"noteleport":0,"hardfloor":0,"nommap":0,"shortsighted":0,"has_temple":0,"has_shop":0,"has_vault":0,"has_zoo":0,"has_court":0,"has_morgue":0,"has_beehive":0,"has_barracks":0,"has_swamp":0,"has_town":0,"sokoban_rules":0,"is_maze_lev":0,"is_cavernous_lev":0,"arboreal":0,"rndmongen":0,"deathdrops":1,"graveyard":0,"noautosearch":0,"fumaroles":0,"stormy":0,"temperature":0,"nfountains":0,"nsinks":0,"debug_mongen":0} special={"rogue":0,"water":0,"air":0,"fire":0,"earth":0,"astral":0,"stronghold":0,"knox":0,"medusa":0,"oracle":0,"valley":0,"sanctum":0,"wiz1":0,"bigroom":0,"juiblex":0,"mineend":0,"sokoban":0,"endgame":0,"hell":0,"quest":0,"mines":0,"wtower":0,"vtower":0,"invocation":0}
+level looks 97:100 100:97 147:148 148:147 159:161 160:159 161:160 167:170 168:167 169:172 170:169 171:168 172:171 173:195 174:189 175:177 176:193 177:190 178:180 179:198 180:194 182:184 183:191 184:196 185:179 186:183 187:200 188:176 189:185 190:197 191:192 192:178 193:173 194:187 195:175 196:188 197:199 198:174 199:182 200:186 202:204 203:202 204:209 205:203 207:205 208:210 209:208 210:207 297:299 298:308 299:319 300:305 302:315 303:311 304:306 305:309 306:310 307:320 308:313 309:317 310:300 311:297 312:303 313:318 314:302 315:298 316:321 317:312 318:316 319:314 320:304 321:307 323:337 324:347 325:338 326:363 327:330 328:335 329:357 330:350 331:345 332:358 333:340 334:343 335:334 336:332 337:329 338:331 339:355 340:348 341:327 342:328 343:354 344:349 345:323 346:333 347:353 348:344 349:339 350:356 351:359 352:326 353:325 354:352 355:324 356:346 357:360 358:361 359:341 360:336 361:362 362:342 363:351 366:370 367:397 368:375 369:373 370:372 371:401 372:367 373:387 374:378 375:406 376:379 377:366 378:382 379:391 380:395 381:394 382:388 383:376 384:385 385:384 386:396 387:400 388:402 389:403 390:371 391:368 392:377 393:381 394:404 395:392 396:386 397:393 399:405 400:374 401:369 402:389 403:390 404:399 405:380 406:383 410:426 411:428 412:411 413:430 414:415 415:427 416:436 417:432 418:433 419:416 420:412 421:429 422:414 423:437 424:420 425:413 426:431 427:417 428:421 429:423 430:434 431:424 432:418 433:410 434:425 435:419 436:422 437:435 448:443 457:440
+level row 0 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 1 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 2 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 3 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 4 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 5 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000008{8}3/20{68}00 roomno=00{80}
+level row 6 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 7 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 8 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 9 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 10 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 11 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 12 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 13 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 14 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 15 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 16 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 17 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 18 typ=20202P{77}20 flags=0O0800{68}0100{8}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 19 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 20 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level doors n=0
+level dest updest=[10,5,10,5,-1,-1,-1,-1] dndest=[10,5,10,5,-1,-1,-1,-1]
+level stair 70,18 up=1 ladder=0 to=7,5 traversed=0
+level floor
+level regions n=0 list=[]
+level timers n=0 list=[]
+hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=19 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=65 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=0 ux0=43 uy0=5 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=500 uenmax=500 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 multi=0 mon_moving=0 int=9 wis=10 dex=11 con=18 cha=8 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[2,0,0,352321536]] track={"cnt":0,"pnt":0,"sq":[]} pack=[]
+cmd key #
+cmd ext conduct
+win Voluntary challenges:
+win  Character rerolling was not enabled.
+win  You have gone without food.
+win  You have been an atheist.
+win  You have never hit with a wielded weapon.
+win  You have been a pacifist.
+win  You have been illiterate.
+win  You have never had a pet.
+win  You have never genocided any monsters.
+win  You have never polymorphed an object.
+win  You have never changed form.
+win  You have used no wishes.
+win  You haven't violated any of the special Sokoban rules.
+win
+win Achievements:
+win  You have handled the Bell of Opening.
+win  You have entered Gehennom.
+win  You have handled the Candelabrum of Invocation.
+win  You have handled the Book of the Dead.
+win  You have gained access to Moloch's Sanctum.
+win  You have reached the Elemental Planes.
+win  You have reached the Astral Plane.
+win  You have completed the Gnomish Mines.
+win  You have completed Sokoban.
+win  You have defeated Medusa.
+win  You are exploring without being able to see.
+win  You have gone without any armor.
+win  You have entered the Gnomish Mines.
+win  You have entered Minetown.
+win  You have entered a shop.
+win  You have entered a temple.
+win  You have consulted the Oracle of Delphi.
+win  You have read from a Discworld novel.
+win  You have entered Sokoban.
+win  You have entered the Big Room.
+win  You have attained the rank of Skirmisher.
+win  You have attained the rank of Fighter.
+win  You have attained the rank of Man-at-arms.
+win  You have attained the rank of Warrior.
+win  You have attained the rank of Swashbuckler.
+win  You have attained the rank of Hero.
+win  You have attained the rank of Champion.
+win  You have attained the rank of Lord.
+win  You have learned the tune to open and close the Castle's drawbridge.
+win  You have obtained the Amulet of Yendor.
+win  You ascended!
+cmd key \e
+cmd key #
+cmd ext chronicle
+win Logged events:
+win  Turn
+win     1: wizard the neutral human Valkyrie entered the dungeon
+win     1: acquired the Bell of Opening
+win     1: entered Gehennom
+win     1: acquired the Candelabrum of Invocation
+win     1: acquired the Book of the Dead
+win     1: performed the invocation
+win     1: acquired The Amulet of Yendor
+win     1: entered the Elemental Planes
+win     1: entered the Astral Plane
+win     1: ascended
+win     1: acquired the Mines' End strange object
+win     1: acquired the Sokoban strange object
+win     1: killed Medusa
+win     1: hero was always blond, no, blind
+win     1: hero never wore armor
+win     1: entered the Gnomish Mines
+win     1: reached Mine Town
+win     1: entered a shop
+win     1: entered a temple
+win     1: consulted the Oracle
+win     1: read a Discworld novel
+win     1: entered Sokoban
+win     1: entered the Bigroom
+win     1: attained the rank of Skirmisher (level 1)
+win     1: attained the rank of Fighter (level 1)
+win     1: attained the rank of Man-at-arms (level 1)
+win     1: attained the rank of Warrior (level 1)
+win     1: attained the rank of Swashbuckler (level 1)
+win     1: attained the rank of Hero (level 1)
+win     1: attained the rank of Champion (level 1)
+win     1: attained the rank of Lord (level 1)
+win     1: learned castle drawbridge's tune
+win     1: acquired The Amulet of Yendor
+win     1: ascended
+cmd key \e

@@ -1,0 +1,2 @@
+-- a1-ach-sokoban-prize: achievement sokoban-prize recorded once, given twice
+--@include mgroom

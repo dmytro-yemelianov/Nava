@@ -1,0 +1,20 @@
+; a1-levelchange-ranks: ranks gained by levels
+@turns
+@want ^cmd ext conduct
+@retry 5
+@cap 400
+yn-default n
+setup
+probe
+log on
+key #
+ext levelchange
+line 30
+key #
+ext conduct
+key \e
+key #
+ext chronicle
+key \e
+log off
+probe

@@ -1,0 +1,15 @@
+; a1-ach-blind: achievement blind recorded once, given twice
+@turns
+@want ^cmd ext conduct
+@retry 3
+yn-default n
+setup
+set achievement 13
+set achievement 13
+probe
+log on
+key #
+ext conduct
+key \e
+log off
+probe

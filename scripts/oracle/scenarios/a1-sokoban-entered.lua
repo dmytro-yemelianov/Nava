@@ -1,0 +1,2 @@
+-- a1-sokoban-entered: the Sokoban line after entering
+--@include mgroom

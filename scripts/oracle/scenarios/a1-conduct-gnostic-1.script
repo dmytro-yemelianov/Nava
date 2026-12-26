@@ -1,0 +1,14 @@
+; a1-conduct-gnostic-1: #conduct after conduct gnostic broken 1 time(s)
+@turns
+@want ^cmd ext conduct
+@retry 3
+yn-default n
+setup
+set conduct gnostic 1
+probe
+log on
+key #
+ext conduct
+key \e
+log off
+probe

@@ -1,0 +1,14 @@
+; a1-conduct-reroll-2: #conduct after conduct reroll broken 2 time(s)
+@turns
+@want ^cmd ext conduct
+@retry 3
+yn-default n
+setup
+set conduct reroll 2
+probe
+log on
+key #
+ext conduct
+key \e
+log off
+probe

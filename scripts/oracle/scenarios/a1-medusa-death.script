@@ -1,0 +1,20 @@
+; a1-medusa-death: Medusa's death
+@turns
+@want ^cmd ext conduct
+@retry 30
+yn-default n
+setup
+set blind 100
+probe
+log on
+key z
+yn a
+yn l
+key #
+ext conduct
+key \e
+key #
+ext chronicle
+key \e
+log off
+probe

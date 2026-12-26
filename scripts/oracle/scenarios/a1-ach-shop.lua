@@ -1,0 +1,2 @@
+-- a1-ach-shop: achievement shop recorded once, given twice
+--@include mgroom

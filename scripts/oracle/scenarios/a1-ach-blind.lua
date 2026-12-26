@@ -1,0 +1,2 @@
+-- a1-ach-blind: achievement blind recorded once, given twice
+--@include mgroom

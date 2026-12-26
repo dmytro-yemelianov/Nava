@@ -1,0 +1,14 @@
+; a1-conduct-pauper-1: #conduct after conduct pauper broken 1 time(s)
+@turns
+@want ^cmd ext conduct
+@retry 3
+yn-default n
+setup
+set conduct pauper 1
+probe
+log on
+key #
+ext conduct
+key \e
+log off
+probe

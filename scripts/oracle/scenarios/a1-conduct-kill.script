@@ -1,0 +1,30 @@
+; a1-conduct-kill: a weapon hit and a kill
+@turns
+@want ^cmd ext conduct
+@retry 10
+yn-default n
+setup
+probe
+log on
+key w
+yn a
+key F
+key l
+key F
+key l
+key F
+key l
+key F
+key l
+key F
+key l
+key F
+key l
+key #
+ext conduct
+key \e
+key #
+ext chronicle
+key \e
+log off
+probe

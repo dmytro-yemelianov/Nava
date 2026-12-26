@@ -1,0 +1,2 @@
+-- a1-ach-temple: achievement temple recorded once, given twice
+--@include mgroom
