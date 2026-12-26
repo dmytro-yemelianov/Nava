@@ -29,4 +29,3 @@ name-test crates/nethacked-sim/src/mvitals.rs actor_is_genocided  # gap: the cal
 name-test crates/nethacked-sim/src/world/role_init.rs role_init  # M7: the quest table (core/src/quest.rs) keeps the quest people of a role by their names, not by C's species index (C role.c role_init, urole.ldrnum, guardnum, neminum)
 name-test crates/nethacked-sim/src/mdeath/xkilled.rs is_priest  # M5c: priests (C mon.c:3696 mtmp->ispriest; the engine has no temple priest yet)
 name-test crates/nethacked-sim/src/mdeath/xkilled.rs kill_alignment  # M6: the quest (C quest.c and mon.c ask the hero's quest_status and its leader_m_id; the engine finds the quest people by their names until M6 builds quest state) and M5c for the priest (C mon.c xkilled, leader_m_id, mtmp->ispriest)
-name-test crates/nethacked-sim/src/explode/names.rs imagined_explosion  # explode.c do_hallu compares *hallu_buf with lowc(*hallu_buf) in the imagined text itself: a capital there is a personal name

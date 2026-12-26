@@ -47,6 +47,7 @@ impl SimulationWorld {
             if let Some(left) = &mut tries {
                 *left -= 1;
             }
+            // typed: C compares the letter itself, *hallu_buf != lowc(*hallu_buf) (explode.c explode)
             if !name.starts_with(|c: char| c.is_ascii_uppercase()) || tries == Some(0) {
                 return name;
             }

@@ -10,16 +10,16 @@ Missing calls: observable (the callee or what it calls draws, prints or asks, so
 
 | Milestone of the file | Functions | Ported | Unported | Unported C lines | Missing calls: observable | silent |
 |---|---:|---:|---:|---:|---:|---:|
-| done | 3222 | 2737 | 485 | 13,651 | 170 | 760 |
+| done | 3222 | 2740 | 482 | 13,429 | 168 | 756 |
 | M6b | 338 | 320 | 18 | 541 | 1 | 59 |
 | M6c | 72 | 69 | 3 | 79 | 0 | 28 |
-| M8 | 262 | 111 | 151 | 6,002 | 20 | 52 |
-| ui | 1186 | 206 | 980 | 28,036 | 17 | 88 |
-| **all** | 5080 | 3443 | 1637 | 48,309 | 208 | 987 |
+| M8 | 262 | 112 | 150 | 5,948 | 19 | 52 |
+| ui | 1186 | 209 | 977 | 27,957 | 17 | 91 |
+| **all** | 5080 | 3450 | 1630 | 47,954 | 205 | 986 |
 
 ## The plan's tree (M8a)
 
-80 functions on the cards' **Ports** lines, 77 ported; 12 calls their Rust does not make and no marker excuses (0 observable, the rest silent; silent ones in italics); 5 unported functions they reach (52 C lines), 0 of them without an owner.
+80 functions on the cards' **Ports** lines, 78 ported; 9 calls their Rust does not make and no marker excuses (0 observable, the rest silent; silent ones in italics); 5 unported functions they reach (52 C lines), 0 of them without an owner.
 
 | Owner | Reached unported functions | C lines |
 |---|---:|---:|
@@ -98,17 +98,11 @@ Missing calls: observable (the callee or what it calls draws, prints or asks, so
 
 ### V1
 
-5 ports, 5 ported, 3 missing calls, 0 unported functions reached.
-
-| Port | Missing calls |
-|---|---|
-| do_name.c `hcolor` | *`rn2_on_display_rng`* |
-| do_name.c `hliquid` | *`rn2_on_display_rng`* |
-| pray.c `halu_gname` | *`rn2_on_display_rng`* |
+5 ports, 5 ported, 0 missing calls, 0 unported functions reached.
 
 ### V2
 
-4 ports, 2 ported, 0 missing calls, 0 unported functions reached.
+4 ports, 3 ported, 0 missing calls, 0 unported functions reached.
 
 ### X1
 
@@ -251,10 +245,11 @@ Silent calls are in italics.
 | display.c `map_location` | *`t_at`*, *`visible_region_at`* |
 | display.c `map_trap` | *`In_hell`*, *`In_mines`*, *`on_level`* |
 | display.c `mon_overrides_region` | *`is_pool`* |
-| display.c `newsym` | *`In_hell`*, *`In_mines`*, *`engr_at`*, *`is_ice`*, *`is_pool_or_lava`*, *`on_level`*, *`rn2_on_display_rng`*, *`t_at`*, `show_region` |
+| display.c `newsym` | *`In_hell`*, *`In_mines`*, *`engr_at`*, *`is_ice`*, *`is_pool_or_lava`*, *`on_level`*, *`t_at`*, `show_region` |
 | display.c `reset_glyphmap` | *`on_level`* |
 | display.c `see_monsters` | `see_wsegs` |
 | display.c `see_nearby_objects` | *`isok`* |
+| display.c `swallowed` | *`In_hell`*, *`In_mines`*, *`isok`*, *`on_level`* |
 | display.c `unmap_invisible` | *`isok`* |
 | display.c `unmap_object` | *`In_hell`*, *`In_mines`*, *`on_level`*, *`t_at`* |
 | do.c `boulder_hits_pool` | *`is_pool_or_lava`*, *`on_level`*, *`t_at`* |
@@ -273,8 +268,6 @@ Silent calls are in italics.
 | do_name.c `distant_monnam` | *`on_level`* |
 | do_name.c `do_mgivenname` | *`isok`* |
 | do_name.c `docall` | *`carrying`*, *`simpleonames` (callback)* |
-| do_name.c `hcolor` | *`rn2_on_display_rng`* |
-| do_name.c `hliquid` | *`rn2_on_display_rng`* |
 | do_name.c `mon_nam_too` | `pronoun_gender` |
 | do_name.c `monverbself` | `mon_nam_too` |
 | do_name.c `namefloorobj` | *`dealloc_obj`* |
@@ -411,7 +404,7 @@ Silent calls are in italics.
 | insight.c `walking_on_water` | *`on_level`* |
 | invent.c `count_contents` | *`get_obj_location`* |
 | invent.c `delobj_core` | `obj_extract_self` |
-| invent.c `dfeature_at` | *`is_ice`*, *`is_lava`* |
+| invent.c `dfeature_at` | *`is_lava`* |
 | invent.c `display_inventory` | *`cmdq_pop`* |
 | invent.c `display_pickinv` | *`count_unidentified`*, *`inv_cnt`*, *`not_fully_identified`* |
 | invent.c `doorganize` | *`check_invent_gold`* |
@@ -591,7 +584,6 @@ Silent calls are in italics.
 | pager.c `mhidden_description` | *`Mgender`*, *`dealloc_obj`*, *`visible_region_at`* |
 | pager.c `object_from_map` | *`costly_spot`*, *`obj_stop_timers`*, *`sobj_at`* |
 | pager.c `self_lookat` | `y_monnam` |
-| pager.c `trap_description` | `trapname` |
 | pager.c `waterbody_name` | *`isok`*, *`on_level`* |
 | pickup.c `able_to_loot` | *`t_at`* |
 | pickup.c `boh_loss` | `obj_extract_self` |
@@ -618,7 +610,6 @@ Silent calls are in italics.
 | polyself.c `polyself` | *`artifact_light`*, *`del_light_source`*, *`were_beastie`* |
 | polyself.c `rehumanize` | *`del_light_source`* |
 | polyself.c `set_uasmon` | *`dmgtype_fromattack`*, *`set_mon_data`* |
-| potion.c `djinni_from_bottle` | `Monnam` |
 | potion.c `dodrink` | `remove_worn_item`, `splitobj` |
 | potion.c `dopotion` | `trycall`, `useup` |
 | potion.c `impact_arti_light` | *`dealloc_obj`* |
@@ -641,7 +632,6 @@ Silent calls are in italics.
 | pray.c `doturn` | *`iter_mons`* |
 | pray.c `fix_worst_trouble` | *`freehand`* |
 | pray.c `god_zaps_you` | *`on_level`* |
-| pray.c `halu_gname` | *`rn2_on_display_rng`* |
 | pray.c `offer_corpse` | *`get_mtraits`* |
 | priest.c `intemple` | *`on_level`* |
 | priest.c `priestini` | *`assign_level`*, *`on_level`* |
@@ -689,6 +679,7 @@ Silent calls are in italics.
 | selvar.c `selection_not` | *`selection_getbounds`* |
 | selvar.c `selection_rndcoord` | *`selection_getbounds`* |
 | shk.c `alter_cost` | *`next_shkp`* |
+| shk.c `cad` | `mon_nam` |
 | shk.c `call_kops` | *`isok`* |
 | shk.c `costly_adjacent` | *`isok`* |
 | shk.c `delete_contents` | `obj_extract_self` |
@@ -777,7 +768,7 @@ Silent calls are in italics.
 | trap.c `blow_up_landmine` | *`on_level`* |
 | trap.c `burnarmor` | *`carrying`*, *`m_carrying`* |
 | trap.c `clear_conjoined_pits` | *`t_at`* |
-| trap.c `climb_pit` | *`m_easy_escape_pit`*, `trapname` |
+| trap.c `climb_pit` | *`m_easy_escape_pit`* |
 | trap.c `conjoined_pits` | *`isok`* |
 | trap.c `could_untrap` | *`sticks`* |
 | trap.c `disarm_squeaky_board` | *`unsqueak_ok` (callback)* |
@@ -787,7 +778,7 @@ Silent calls are in italics.
 | trap.c `erode_obj` | *`simpleonames`* |
 | trap.c `fall_through` | *`assign_level`*, *`depth`*, *`on_level`* |
 | trap.c `float_down` | *`assign_level`*, *`dmgtype_fromattack`*, *`on_level`*, *`sticks`*, *`t_at`* |
-| trap.c `float_up` | *`on_level`*, `trapname` |
+| trap.c `float_up` | *`on_level`* |
 | trap.c `lava_effects` | *`on_level`*, *`simpleonames`* |
 | trap.c `m_harmless_trap` | *`check_in_air`* |
 | trap.c `maketrap` | *`is_pool_or_lava`* |
