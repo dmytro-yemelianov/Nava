@@ -9,6 +9,7 @@ use nethacked_dungeon::room::{Rect, Room, RoomType, ROOMOFFSET};
 use nethacked_sim::oracle::TapeMiss;
 use nethacked_sim::progress::A_DEX;
 use nethacked_sim::question::PendingQuestion;
+use nethacked_sim::sight::UTrapType;
 use nethacked_sim::{ActionAst, SimulationWorld};
 use nethacked_types::{Coord, TrapType, COLNO, ROWNO};
 
@@ -215,4 +216,25 @@ fn a_weak_hero_drops_what_is_too_heavy_to_throw() {
     assert!(!drops(None, 7, true));
     assert!(!drops(Some(M::HILL_ORC), 7, false));
     assert!(drops(Some(M::HILL_ORC), 4, false));
+}
+
+// C: dokick.c dokick: `default: break;`, no line for the floor, lava and a
+// buried ball
+#[test]
+fn a_hero_held_by_the_floor_kicks_without_a_word() {
+    let kicks = |held: UTrapType| {
+        let mut w = room();
+        (w.plight.utrap, w.plight.utraptype) = (5, held);
+        let before = (w.scheduler.turn, w.scheduler.hero_energy);
+        let said = act(&mut w, ActionAst::Kick(EAST));
+        assert_eq!((w.scheduler.turn, w.scheduler.hero_energy), before);
+        assert_eq!(w.plight.utrap, 5);
+        said
+    };
+    for held in [UTrapType::InFloor, UTrapType::Lava, UTrapType::BuriedBall] {
+        assert!(kicks(held).is_empty(), "{held:?}");
+    }
+    for held in [UTrapType::Web, UTrapType::BearTrap] {
+        assert_eq!(kicks(held), ["You can't move your leg!"], "{held:?}");
+    }
 }
