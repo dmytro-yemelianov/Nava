@@ -5,7 +5,6 @@ use nethacked_data::items::item_skill_id;
 use nethacked_data::object_tables::{JAPANESE_ITEMS, O_RANGES, SPELLINGS};
 use nethacked_data::{ItemKindId as K, ObjIdx, Skill};
 use nethacked_i18n::grammar::{makeplural, makesingular};
-use nethacked_i18n::objnam::fruitname;
 use nethacked_types::ItemClass;
 
 use super::names::wishymatch;
@@ -114,7 +113,7 @@ impl SimulationWorld {
             d.contents = TinContents::Spinach;
             return d.found(K::TIN);
         }
-        if d.fruit(&fruitname(false)) {
+        if d.fruit(&self.progress.history.fruits.name(false)) {
             return d.found(K::SLIME_MOLD);
         }
         if let (None, Some(actualn)) = (d.oclass, d.actualn) {

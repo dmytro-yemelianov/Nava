@@ -61,6 +61,7 @@ fn the_new_fields_survive_a_save_and_a_clone() {
     w.level.set_engraving(here, elbereth.clone());
     w.lev_message = Some("You feel a strange vibration.".into());
     w.achieveo = Achieveo {
+        minetn_reached: false,
         mines_prize_oid: 7,
         mines_prize_otyp: Some(ItemKindId::DAGGER),
         soko_prize_oid: 8,

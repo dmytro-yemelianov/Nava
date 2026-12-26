@@ -112,6 +112,7 @@ pub struct History {
     pub novel: NovelTracking,
     /// C `context.tribute.Deathnotice`: Death has seen her novel.
     pub deathnotice: bool,
+    pub fruits: crate::fruit::Fruits,
     pub roleplay: Roleplay,
     pub urealtime: Realtime,
     /// C `flags.initgend` being female: her gender at the start.

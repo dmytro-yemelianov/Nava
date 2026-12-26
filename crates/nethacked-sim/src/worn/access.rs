@@ -121,7 +121,7 @@ impl SimulationWorld {
         if self.worn.uarm.is_none() {
             self.progress.history.tux_penalty = false;
         }
-        // not modelled: disp.botl, update_inventory (M3)
+        // disp.botl and update_inventory: the frontends draw every step
         self.apply_cancel_don();
     }
 

@@ -145,6 +145,9 @@ impl Damageable {
 pub struct ObjView {
     /// C `noit_mon_nam` of the pet a leash is tied to (`leashmon`).
     pub leashed_to: Option<String>,
+    /// The name of the fruit of id `spe` (C `fruit_from_indx`), of a slime
+    /// mold.
+    pub fruit: Option<String>,
     pub typ: TypeView,
     /// C `quan`.
     pub quan: u32,
@@ -271,6 +274,7 @@ impl Default for ObjView {
     fn default() -> Self {
         Self {
             leashed_to: None,
+            fruit: None,
             typ: TypeView::default(),
             quan: 1,
             spe: 0,

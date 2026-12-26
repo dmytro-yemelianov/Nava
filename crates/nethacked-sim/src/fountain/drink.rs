@@ -2,7 +2,6 @@
 
 use nethacked_data::props::intrinsic::FROMOUTSIDE;
 use nethacked_data::Prop;
-use nethacked_i18n::objnam::fruitname;
 use nethacked_i18n::{FountainLine as Line, Messages};
 use nethacked_types::{Buc, ItemClass, Tile};
 
@@ -125,7 +124,8 @@ impl SimulationWorld {
     fn contaminated(&mut self, events: &mut Vec<GameEvent>) -> bool {
         say(events, Line::Contaminated.text(self.locale));
         if self.poison_resistance() {
-            let line = Messages::runoff_from_farm(&fruitname(false), self.locale);
+            let line =
+                Messages::runoff_from_farm(&self.progress.history.fruits.name(false), self.locale);
             say(events, &line);
             let dmg = self.rnd(4) as i32;
             return self.losehp(dmg, Killer::an("unrefrigerated sip of juice"), events);

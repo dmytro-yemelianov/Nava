@@ -58,13 +58,22 @@ pub fn the(s: &str) -> String {
     if starts_ci(s, "the ") {
         return format!("t{}", &s[1..]);
     }
-    // not modelled: the fruit option (M8): a fruit's name (fruit_from_name) takes
-    // "the" even when capitalized, unless it is an artifact's (artifact_name)
     let insert_the = !s.as_bytes()[0].is_ascii_uppercase() || capital_mon(s) || proper_takes_the(s);
     if insert_the {
         format!("the {s}")
     } else {
         s.into()
+    }
+}
+
+/// C `the` where the fruits are known: a fruit's name takes "the" even when
+/// capitalized, unless `artifact` says that it is an artifact's too.
+// C: objnam.c the
+pub fn the_with_fruits(s: &str, fruits: &[&str], artifact: impl Fn(&str) -> bool) -> String {
+    if fruits.contains(&s) && !artifact(s) {
+        format!("the {s}")
+    } else {
+        the(s)
     }
 }
 

@@ -123,9 +123,10 @@ impl SimulationWorld {
             Some(K::CORPSE) => self.init_corpse(id, place),
             Some(K::EGG) => self.init_egg(id, place),
             Some(K::TIN) => self.init_tin(id, place),
-            // C's current_fruit: the first fruit is the only one until the
-            // hero can name them. Not modelled: named fruits (M8).
-            Some(K::SLIME_MOLD) => self.set_spe(id, 1),
+            Some(K::SLIME_MOLD) => {
+                let fid = self.current_fruit_made();
+                self.set_spe(id, fid.into());
+            }
             Some(K::KELP_FROND) => self.arena.items[id].quantity = self.rnd(2),
             Some(K::CANDY_BAR) => self.assign_candy_wrapper(id),
             _ => {}

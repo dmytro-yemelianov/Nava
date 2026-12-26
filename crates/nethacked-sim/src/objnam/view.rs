@@ -115,6 +115,9 @@ impl SimulationWorld {
         ObjView {
             monster: self.mon_view(item, typ.kind),
             quan: item.quantity,
+            fruit: (typ.kind == ObjKind::SlimeMold)
+                .then(|| self.fruit_of_spe(item.enchantment))
+                .flatten(),
             spe: i32::from(item.enchantment),
             wizard: self.wizard(),
             buc: item.buc,

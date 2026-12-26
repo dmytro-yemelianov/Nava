@@ -186,7 +186,7 @@ pub fn minimal_xname(o: &ObjView, locale: Locale) -> String {
         dknown: o.is_dknown(),
         // off, but for the Amulet of Yendor and its imitation
         known: if amulet { o.known } else { !t.uses_known },
-        // a chosen fruit
+        fruit: o.fruit.clone(),
         spe: if t.kind == ObjKind::SlimeMold {
             o.spe
         } else {
