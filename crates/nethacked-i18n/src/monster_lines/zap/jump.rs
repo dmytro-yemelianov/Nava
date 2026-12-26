@@ -181,7 +181,7 @@ impl Messages {
                 (Locale::Uk, false) => "Ви напружуєте ноги, та підлога не пускає.".into(),
             }
         };
-        crate::imagined::body_line(line, locale, "leg", leg)
+        crate::imagined::body_line(line, locale, "legs", leg)
     }
 
     /// C `jump`: a steed's trap, and its jump in place; `steed` is `Monnam`,

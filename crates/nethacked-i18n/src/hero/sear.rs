@@ -168,6 +168,6 @@ impl Messages {
                 }
             }
         };
-        crate::imagined::body_line(line, locale, "hand", hand)
+        crate::imagined::body_line(line, locale, "hands", hand)
     }
 }
