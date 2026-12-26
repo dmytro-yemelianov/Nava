@@ -31,14 +31,18 @@ impl SimulationWorld {
     /// C `vault_tele()`: into the vault, or anywhere if there is none.
     /// Whether a question for the place is open.
     // C: teleport.c vault_tele
-    pub(super) fn vault_tele(&mut self, events: &mut Vec<GameEvent>) -> bool {
+    pub(super) fn vault_tele(
+        &mut self,
+        purpose: PositionPurpose,
+        events: &mut Vec<GameEvent>,
+    ) -> bool {
         if let Some(c) = self.vault_spot() {
             if self.teleok(c, false, events) {
                 self.teleds(c, events);
                 return false;
             }
         }
-        self.tele(events)
+        self.scrolltele(None, purpose, events) // C: tele()
     }
 
     /// C `croom = search_special(VAULT)` and `somexyspace(croom, &c)`.
@@ -152,15 +156,19 @@ impl SimulationWorld {
             say(events, Messages::you_shudder(self.locale));
             return 0;
         }
-        if trap_once {
-            self.vault_tele(events);
+        let purpose = PositionPurpose::TeleportByTrap;
+        let asked = if trap_once {
+            self.vault_tele(purpose, events)
         } else if let Some(c) = teledest {
             self.teleds(c, events);
+            false
         } else {
             self.move_ctx.travelcc = (0, 0);
-            self.tele(events);
+            self.scrolltele(None, purpose, events) // C: tele()
+        };
+        if !asked {
+            let _ = self.next_to_u(events); // else after the answer
         }
-        let _ = self.next_to_u(events);
         1
     }
 

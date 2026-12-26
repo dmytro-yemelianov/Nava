@@ -2,13 +2,15 @@
 //! lines, where no trace goes. The flags of `teleds` (F222) are in
 //! `props/effects/tele_tests.rs`.
 
-use nethacked_arena::ItemId;
+use nethacked_arena::{ActorId, ItemId};
+use nethacked_core::Reply;
 use nethacked_data::{ItemKindId as K, MonsterSpeciesId as M, Prop, WornMask};
 use nethacked_dungeon::room::{Rect, Room, RoomType, ROOMOFFSET};
 use nethacked_sim::oracle::TapeMiss;
 use nethacked_sim::progress::A_DEX;
+use nethacked_sim::question::PendingQuestion;
 use nethacked_sim::{ActionAst, SimulationWorld};
-use nethacked_types::{Coord, COLNO, ROWNO};
+use nethacked_types::{Coord, TrapType, COLNO, ROWNO};
 
 use crate::elements_tests::draw;
 #[path = "support/made.rs"]
@@ -23,7 +25,7 @@ mod pack_hero;
 mod walk;
 
 use pack_hero::act;
-use walk::{at, give, grant, room, spawn, HERO};
+use walk::{at, give, grant, room, set_trap, spawn, HERO};
 
 const EAST: Coord = Coord::new_unchecked(HERO.0 + 1, HERO.1);
 
@@ -121,4 +123,64 @@ fn a_blind_hero_sees_no_lamp_on_the_rogue_level() {
     let near = at(HERO.0 + 3, HERO.1);
     assert!(!w.cansee(EAST) && !w.cansee(near));
     assert!(w.couldsee(near), "the monsters see her");
+}
+
+/// A hero of level 14 who teleports where she likes, with a little dog on her
+/// leash that stays at its meal.
+fn teleporter() -> (SimulationWorld, ActorId) {
+    let mut w = room();
+    let me = w.player_id;
+    w.arena.actors[me].level = 14;
+    (w.player_pw, w.player_max_pw) = (100, 100);
+    grant(&mut w, Prop::Teleport);
+    grant(&mut w, Prop::TeleportControl);
+    let dog = spawn(&mut w, M::LITTLE_DOG, EAST);
+    w.tamedog(dog, None, false, &mut Vec::new());
+    let leash = give(&mut w, me, K::LEASH);
+    let m = &mut w.arena.actors[dog].mon;
+    (m.m_id, m.mleashed, m.meating) = (77, true, 50);
+    w.arena.items[leash].obj.leashmon = 77;
+    (w, dog)
+}
+
+/// She answers `reply` to the question where to; how far off the dog is then,
+/// and what the answer cost her in food.
+fn goes(w: &mut SimulationWorld, dog: ActorId, reply: Reply) -> (usize, i32) {
+    let asked = matches!(w.pending, Some(PendingQuestion::Position(_)));
+    assert!(asked, "{:?}", w.pending);
+    let fed = w.player_nutrition;
+    act(w, ActionAst::Answer(reply));
+    assert!(w.arena.actors[dog].mon.mleashed);
+    let off = w.arena.actors[dog].coord.chebyshev_distance(w.hero_coord());
+    (off, fed - w.player_nutrition)
+}
+
+// C: teleport.c dotele: next_to_u after tele, then the hunger
+#[test]
+fn a_leashed_pet_comes_along_to_the_place_she_chose() {
+    let (mut w, dog) = teleporter();
+    act(&mut w, ActionAst::Teleport);
+    let (off, hunger) = goes(&mut w, dog, Reply::Position(at(7, 7)));
+    assert_eq!((w.hero_coord(), off), (at(7, 7), 1));
+    assert!(hunger >= 100, "{hunger}");
+}
+
+// C: teleport.c dotele: by a trap, also into the vault that is not there,
+// without the hunger
+#[test]
+fn a_leashed_pet_comes_along_by_a_trap() {
+    for once in [false, true] {
+        let (mut w, dog) = teleporter();
+        let here = w.hero_coord();
+        set_trap(&mut w, here, TrapType::Teleport);
+        let trap = w.level.traps.get_mut(&here).unwrap();
+        (trap.tseen, trap.once) = (true, once);
+        act(&mut w, ActionAst::Teleport);
+        if once {
+            act(&mut w, ActionAst::Answer(Reply::Yes)); // Jump in?
+        }
+        let (off, hunger) = goes(&mut w, dog, Reply::Position(at(7, 7)));
+        assert_eq!((w.hero_coord(), off), (at(7, 7), 1), "{once}");
+        assert!(hunger < 100, "{once} {hunger}");
+    }
 }

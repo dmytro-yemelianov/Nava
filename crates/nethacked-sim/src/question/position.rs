@@ -23,6 +23,8 @@ pub enum PositionPurpose {
     /// `tele` of the throne at this place (sit.c `throne_sit_effect`): it may
     /// vanish after the teleport.
     TeleportFromThrone(Coord),
+    /// `dotele` by a teleportation trap: at will, but without the hunger.
+    TeleportByTrap,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -68,6 +70,10 @@ impl SimulationWorld {
         }
         let drowning = q.purpose == PositionPurpose::TeleportDrowning;
         let at_will = drowning || q.purpose == PositionPurpose::TeleportAtWill;
+        let by_trap = q.purpose == PositionPurpose::TeleportByTrap;
+        if (at_will || by_trap) && self.ending.game.is_none() {
+            let _ = self.next_to_u(&mut events); // her leashed pets come too
+        }
         if at_will && self.ending.game.is_none() {
             self.more_hungry(100, &mut events);
         }
