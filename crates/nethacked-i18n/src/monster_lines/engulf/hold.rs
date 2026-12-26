@@ -57,19 +57,22 @@ impl Messages {
         leg: &str,
         locale: Locale,
     ) -> String {
-        let whom = mon_nam(mon, locale);
-        match (locale, part) {
-            (Locale::En, None) => format!("You brush against {whom}."),
-            (Locale::En, Some(tail)) => {
-                let part = if tail { "tail" } else { leg };
-                format!("You brush against {} {part}.", s_suffix(&whom))
+        let line = {
+            let whom = mon_nam(mon, locale);
+            match (locale, part) {
+                (Locale::En, None) => format!("You brush against {whom}."),
+                (Locale::En, Some(tail)) => {
+                    let part = if tail { "tail" } else { leg };
+                    format!("You brush against {} {part}.", s_suffix(&whom))
+                }
+                (Locale::Uk, None) => format!("Ви зачіпаєте {whom}."),
+                (Locale::Uk, Some(tail)) => {
+                    let part = if tail { "хвіст" } else { "ногу" };
+                    format!("Ви зачіпаєте {part} ({whom}).")
+                }
             }
-            (Locale::Uk, None) => format!("Ви зачіпаєте {whom}."),
-            (Locale::Uk, Some(tail)) => {
-                let part = if tail { "хвіст" } else { "ногу" };
-                format!("Ви зачіпаєте {part} ({whom}).")
-            }
-        }
+        };
+        crate::imagined::body_line(line, locale, "leg", leg)
     }
 
     /// C `mhitm_ad_wrap` (uhitm.c:3384-3386): "The python coils itself

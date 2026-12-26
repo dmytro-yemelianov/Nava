@@ -14,6 +14,7 @@ use std::borrow::Cow;
 use nethacked_types::Locale;
 
 use crate::grammar::{otense, vtense};
+use crate::imagined::{adjective, Case, Noun};
 use crate::{Imagined, Messages};
 
 /// C `waterbody_name` (pager.c:561): the English name and its Ukrainian forms.
@@ -82,12 +83,30 @@ impl WaterPlace {
     }
 
     /// The Ukrainian accusative.
-    pub(super) fn acc(self) -> &'static str {
-        self.forms()[1]
+    pub(super) fn acc(self) -> Cow<'static, str> {
+        let seen = match self {
+            Self::Seen(what, liquid) => liquid.liquid_noun().map(|noun| what.uk(noun)),
+            _ => None,
+        };
+        seen.map_or(self.forms()[1].into(), Cow::Owned)
     }
 }
 
 impl SeenWater {
+    /// The accusative with the imagined liquid: "стіну йогурту".
+    fn uk(self, liquid: Noun) -> String {
+        let acc = liquid.form(Case::Accusative);
+        let of = liquid.form(Case::Genitive);
+        let agreed = |word| adjective(word, liquid.gender, Case::Accusative);
+        match self {
+            Self::Molten => format!("{} {acc}", agreed("розплавлений")),
+            Self::Frozen => format!("{} {acc}", agreed("замерзлий")),
+            Self::PoolOf => format!("водойму {of}"),
+            Self::Deep => format!("{} {acc}", agreed("глибокий")),
+            Self::WallOf => format!("стіну {of}"),
+        }
+    }
+
     fn en(self) -> &'static str {
         match self {
             Self::Molten => "molten",
@@ -208,8 +227,10 @@ impl Messages {
         match (locale, gets) {
             (Locale::En, true) => format!("Some {} gets into your {box_}!", water.en()),
             (Locale::En, false) => format!("The {} cannot get into your {box_}.", water.en()),
-            (Locale::Uk, true) => format!("Всередину ({box_}) затікає вода!"),
-            (Locale::Uk, false) => format!("Вода не може потрапити всередину ({box_})."),
+            (Locale::Uk, true) => water.line_uk(format!("Всередину ({box_}) затікає вода!")),
+            (Locale::Uk, false) => {
+                water.line_uk(format!("Вода не може потрапити всередину ({box_})."))
+            }
         }
     }
 

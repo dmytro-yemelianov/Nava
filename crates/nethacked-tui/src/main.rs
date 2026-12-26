@@ -34,6 +34,8 @@ mod keys;
 #[cfg(test)]
 mod level_tests;
 mod modals;
+#[cfg(test)]
+mod page_tests;
 mod pager;
 mod prompts;
 #[cfg(test)]

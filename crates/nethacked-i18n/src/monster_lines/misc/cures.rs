@@ -4,6 +4,7 @@
 use nethacked_types::Locale;
 
 use crate::grammar::{s_suffix, vtense};
+use crate::imagined::{Case, UkGender};
 use crate::monnam::{mon_nam, monnam_cap, monverbself, MonsterView, Sex};
 use crate::{capitalize_first, Imagined, Messages};
 
@@ -94,7 +95,12 @@ impl Messages {
             (Locale::En, None) => format!("{who} starts turning into ooze."),
             (Locale::En, Some(green)) => format!("{who} starts turning {}.", green.en()),
             (Locale::Uk, None) => format!("{who} починає перетворюватися на слиз."),
-            (Locale::Uk, Some(_)) => format!("{who} починає зеленіти."),
+            (Locale::Uk, Some(green)) => {
+                match green.color_form(UkGender::Masculine, Case::Genitive) {
+                    Some(hue) => format!("{who} починає набувати {hue} кольору."),
+                    None => format!("{who} починає зеленіти."),
+                }
+            }
         }
     }
 

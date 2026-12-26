@@ -208,6 +208,7 @@ impl AgentSession {
         if let Command::Count(digit) = cmd {
             return self.count_digit(digit);
         }
+        self.follow_clock();
         // C is blocked inside the question: only its answer is read.
         if cmd != Command::Answer {
             if let Some(q) = self.pending_question() {

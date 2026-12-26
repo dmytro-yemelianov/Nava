@@ -258,7 +258,7 @@ fn tools_list() -> Value {
                         "role": { "type": "string", "enum": nethacked_data::ROLES.iter().map(|r| r.name.to_lowercase()).collect::<Vec<_>>() }, // static-ok: no world yet
                         "race": { "type": "string", "enum": ["human", "elf", "dwarf", "gnome", "orc"] },
                         "gender": { "type": "string", "enum": ["male", "female"] },
-                        "alignment": { "type": "string", "enum": ["lawful", "neutral", "chaotic"] }, "pettype": { "type": "string", "enum": ["dog", "cat", "horse", "none", "random"] }
+                        "alignment": { "type": "string", "enum": ["lawful", "neutral", "chaotic"] }, "pettype": { "type": "string", "enum": ["dog", "cat", "horse", "none", "random"] }, "fruit": { "type": "string", "description": "the name of your favorite fruit; slime mold if left out" }
                     }
                 }
             }

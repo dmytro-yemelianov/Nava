@@ -300,7 +300,7 @@ fn imagined_glyph(world: &SimulationWorld, c: Coord) -> Option<(Glyph, CellKind)
 }
 
 /// The glyph of C's species number.
-fn species_glyph(world: &SimulationWorld, species: i32) -> Glyph {
+pub(crate) fn species_glyph(world: &SimulationWorld, species: i32) -> Glyph {
     let id = u16::try_from(species).ok().map(MonsterSpeciesId);
     def_glyph(id.and_then(|id| world.ruleset.monster_by_id(id)))
 }

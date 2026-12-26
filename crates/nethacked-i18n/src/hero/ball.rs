@@ -102,10 +102,13 @@ impl Messages {
 
     /// `ballfall`; `head` is C `body_part(HEAD)`.
     pub fn ball_falls_on(head: &str, locale: Locale) -> String {
-        match locale {
-            Locale::En => format!("The iron ball falls on your {head}."),
-            Locale::Uk => "Залізна куля падає вам на голову.".into(),
-        }
+        let line = {
+            match locale {
+                Locale::En => format!("The iron ball falls on your {head}."),
+                Locale::Uk => "Залізна куля падає вам на голову.".into(),
+            }
+        };
+        crate::imagined::body_line(line, locale, "head", head)
     }
 
     /// `drag_ball` and `hurtle`; `feel` is the opening of `You_feel`.
@@ -157,11 +160,14 @@ impl Messages {
 
     /// `drop_ball`, out of a bear trap: `leg` is C `body_part(LEG)`.
     pub fn leg_severely_damaged(left: bool, leg: &str, locale: Locale) -> String {
-        match (locale, left) {
-            (Locale::En, true) => format!("Your left {leg} is severely damaged."),
-            (Locale::En, false) => format!("Your right {leg} is severely damaged."),
-            (Locale::Uk, true) => "Вашу ліву ногу сильно ушкоджено.".into(),
-            (Locale::Uk, false) => "Вашу праву ногу сильно ушкоджено.".into(),
-        }
+        let line = {
+            match (locale, left) {
+                (Locale::En, true) => format!("Your left {leg} is severely damaged."),
+                (Locale::En, false) => format!("Your right {leg} is severely damaged."),
+                (Locale::Uk, true) => "Вашу ліву ногу сильно ушкоджено.".into(),
+                (Locale::Uk, false) => "Вашу праву ногу сильно ушкоджено.".into(),
+            }
+        };
+        crate::imagined::body_line(line, locale, "leg", leg)
     }
 }

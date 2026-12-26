@@ -15,10 +15,11 @@ pub(crate) fn act(
     args: &ActionArgs,
 ) -> Result<Said, String> {
     let observation = session.step_named(name, args)?;
-    let lines = observation.last_events.iter().filter_map(|e| match e {
+    let said = observation.last_events.iter().filter_map(|e| match e {
         GameEvent::LogMessage { text } => Some(text.clone()),
         _ => None,
     });
+    let lines = said.chain(observation.pages.iter().flatten().cloned());
     let question = observation.question.as_deref();
     let question = question.map(serde_json::to_string).transpose();
     Ok((lines.collect(), question.map_err(|e| e.to_string())?))

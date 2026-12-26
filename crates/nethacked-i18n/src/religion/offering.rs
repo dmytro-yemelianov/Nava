@@ -397,6 +397,10 @@ impl Messages {
 
     /// C `doturn`: calling upon `god`.
     pub fn turning(god: &str, how: Turning, locale: Locale) -> String {
+        let god = &match locale {
+            Locale::Uk => crate::imagined::drawn_god_uk(god, crate::imagined::Case::Nominative),
+            Locale::En => god.to_string(),
+        };
         match (locale, how) {
             (Locale::En, Turning::Speechless { strangled }) => {
                 let able = match strangled {

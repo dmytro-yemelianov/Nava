@@ -6,7 +6,7 @@ The port work left, derived from the C call graph: each cluster is a group of un
 
 ## How it is derived
 
-- **Graph.** 1664 mechanics functions. 1478 are ported (`rust_src` is not empty) and 10 more are c_logic's own draw, message and prompt primitives (`You`, `yn_function`, ...): both are fixed points that cut the graph. 176 unported functions remain, with 92 calls among them.
+- **Graph.** 1664 mechanics functions. 1479 are ported (`rust_src` is not empty) and 10 more are c_logic's own draw, message and prompt primitives (`You`, `yn_function`, ...): both are fixed points that cut the graph. 175 unported functions remain, with 91 calls among them.
 - **Clusters.** Strongly connected parts first: 0 with more than one function ( functions); a part above the slice size is cut by file, then into callee-first runs. Then a group called from one group only joins it; then groups that call each other in the same file join; then what is left of a file packs in source order, one milestone hint at a time. No merge goes above the slice size; a single function above it is a cluster of its own.
 - **Slice size.** The median engine slice of the M2, M3, M4, M5A, M5B, M5C, M6A, M6B, M6B, M6C, M7A, M7B, M7C and M8A plans (below): at most 15 functions and 855.5 C lines (`end - line`). Draws and messages are shown, not capped.
 - **Milestone.** Through the parity rows that cite a cluster's functions in their C column (the earliest open milestone among them; a row's milestone comes from the roadmap's exit criteria and scope, rules in the script). Else the roadmap's scope by file (the `.c` files the scope names, and those a ruled parity section names), else by area (`monsters` M5, `levelgen` M6c, `hero` M7). Else unassigned, with the first milestone that calls it.
@@ -198,10 +198,10 @@ Unassigned clusters are split by the first milestone that calls them, directly o
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | M5 Living monsters | 1 | 1 | 76 | 0 | 2 | 0 | 0 | 1 |
 | M7 Content breadth | 3 | 3 | 24 | 2 | 1 | 0 | 2 | 1 |
-| M8 Text, flavor and meta | 8 | 44 | 2867 | 4 | 36 | 2 | 6 | 0 |
+| M8 Text, flavor and meta | 8 | 43 | 2701 | 4 | 36 | 2 | 6 | 0 |
 | unassigned, first called from M8 | 2 | 4 | 214 | 0 | 5 | 0 | 0 | 0 |
 | unassigned, first called from no milestone | 32 | 124 | 7141 | 31 | 180 | 0 | 0 | 0 |
-| all | 46 | 176 | 10322 | 37 | 224 | | | |
+| all | 46 | 175 | 10156 | 37 | 224 | | | |
 
 ## Calls against the milestone order
 
@@ -231,12 +231,12 @@ Calls from a cluster into a cluster of a later milestone, or into an unassigned 
 
 ## M8 — Text, flavor and meta
 
-8 clusters, 44 functions, 2867 C lines, 4 draws, 36 messages.
+8 clusters, 43 functions, 2701 C lines, 4 draws, 36 messages.
 
 | # | Functions | Lines | Draws | Msgs | Why | Parity rows | Later |
 |---|---|---:|---:|---:|---|---|---|
 | M8-01 | options.c: optfn_pickup_types; windows.c: choose_classes_menu, add_menu | 237 | 0 | 1 | file | - | - |
-| M8-02 | options.c: add_menu_cmd_alias, doset_simple_menu, doset, dotogglepickup | 412 | 0 | 2 | rows | flow-ui: O options; flow-ui: In-game options menu; flow-ui: @ autopickup toggle | - |
+| M8-02 | options.c: add_menu_cmd_alias, doset, dotogglepickup | 246 | 0 | 2 | rows | flow-ui: O options; flow-ui: In-game options menu; flow-ui: @ autopickup toggle | - |
 | M8-03 | cmd.c: cmdname_from_func; options.c: ask_do_tutorial, optfn_sortvanquished, optfn_versinfo, optfn_boolean, handler_menustyle, handler_align_misc, handler_autounlock, handler_disclose, handler_menu_objsyms, handler_paranoid_confirmation, handler_pickup_burden, handler_versinfo | 851 | 0 | 7 | file | - | - |
 | M8-04 | questpgr.c: deliver_by_pline, com_pager_core | 166 | 1 | 1 | file | - | U-01 |
 | M8-05 | options.c: handler_msg_window, handler_number_pad, handler_perminv_mode, handler_runmode, handler_sortloot, handler_whatis_coord, handler_whatis_filter, handler_autopickup_exception, handler_menu_colors, handler_msgtype, handler_windowborders, rejectoption, feature_alert_opts, query_msgtype, handle_add_list_remove | 729 | 0 | 8 | file | - | U-02 |

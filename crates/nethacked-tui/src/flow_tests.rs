@@ -24,6 +24,8 @@ pub(crate) struct Played {
     pub screens: Vec<String>,
     pub messages: Vec<String>,
     pub refused: Option<String>,
+    /// The windows the client opens after a command (`observation.pages`).
+    pub pages: Vec<String>,
     /// Script entries no prompt took.
     pub unused: Vec<String>,
 }
@@ -165,7 +167,15 @@ fn run(s: &mut AgentSession, cmd: Command, script: &mut VecDeque<&str>, played: 
     loop {
         match s.command(cmd.clone(), &answers) {
             Reply::Ask(prompt) => answers.push(answer(&prompt, script, played)),
-            Reply::Done { messages, .. } => return played.messages.extend(messages),
+            Reply::Done {
+                messages,
+                observation,
+                ..
+            } => {
+                let windows = observation.pages.iter().map(|page| page.join("\n"));
+                played.pages.extend(windows);
+                return played.messages.extend(messages);
+            }
             Reply::Refused { message } => {
                 return played.refused = Some(message).filter(|m| !m.is_empty());
             }

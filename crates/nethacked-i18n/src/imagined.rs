@@ -6,8 +6,13 @@
 //! Each is found by the English word the engine drew. The tables stand in C's
 //! order, row for row with `nethacked_data::display_words`.
 
+mod body;
+mod gods;
+mod line;
 mod word;
 
+pub(crate) use body::{body_line, body_word, refusal_uk, ring_question_uk};
+pub use gods::drawn_god_uk;
 pub use word::Imagined;
 
 /// The case of a Ukrainian noun or adjective.
@@ -148,6 +153,11 @@ pub fn hallu_god_uk(en: &str) -> Option<Noun> {
 /// A trap of `halu_trapnames[]`.
 pub fn halu_trapname_uk(en: &str) -> Option<Noun> {
     noun(TRAPS, en)
+}
+
+/// A trap a hallucinating hero named, or the name as it is.
+pub(crate) fn imagined_trap(en: &str, case: Case) -> String {
+    halu_trapname_uk(en).map_or_else(|| en.into(), |noun| noun.form(case).into())
 }
 
 /// A bogus monster, by its line without the prefix code and the padding.

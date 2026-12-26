@@ -204,10 +204,13 @@ impl Messages {
 
     /// C `lift_object`, for a boulder in Sokoban, with `body_part(HAND)`.
     pub fn cannot_get_hands_around(hand: &str, what: &str, locale: Locale) -> String {
-        match locale {
-            Locale::En => format!("You cannot get your {hand} around this {what}."),
-            Locale::Uk => format!("Ви не можете обхопити це рукою: {what}."),
-        }
+        let line = {
+            match locale {
+                Locale::En => format!("You cannot get your {hand} around this {what}."),
+                Locale::Uk => format!("Ви не можете обхопити це рукою: {what}."),
+            }
+        };
+        crate::imagined::body_line(line, locale, "hand", hand)
     }
 
     /// C `pickup_object` (pickup.c:1854): the scroll of scare monster picked up

@@ -139,10 +139,14 @@ pub enum TrapWork {
 }
 
 /// `trapname` of what can be set, as an object of the verb.
-fn trap_uk(trap: &str) -> &'static str {
+fn trap_uk(trap: &str) -> String {
     match trap {
-        "land mine" => "міну",
-        _ => "капкан",
+        "land mine" => "міну".into(),
+        "bear trap" => "капкан".into(),
+        other => match crate::imagined::halu_trapname_uk(other) {
+            Some(noun) => noun.form(crate::imagined::Case::Accusative).into(),
+            None => crate::t_explain(other, Locale::Uk),
+        },
     }
 }
 

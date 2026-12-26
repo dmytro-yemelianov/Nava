@@ -1,7 +1,6 @@
 //! Pure key helpers for the TUI: the local keys, the help text, the Ukrainian
 //! layout map. No terminal or world access, so it is unit-testable.
 
-use crossterm::event::{KeyCode, KeyEvent, KeyModifiers};
 use nethacked_agent::{command_help, default_keymap};
 use nethacked_i18n::{t, Locale};
 
@@ -60,12 +59,6 @@ pub fn help_lines(locale: Locale) -> Vec<String> {
         .iter()
         .map(|(label, key)| format!("{label:<9}{}", t(key, locale)));
     bound.chain(local).collect()
-}
-
-/// True for keys that dismiss any modal or prompt: Esc, or Ctrl plus any key
-/// (so Ctrl-C never selects an item named `c`).
-pub fn is_cancel(key: &KeyEvent) -> bool {
-    key.code == KeyCode::Esc || key.modifiers.contains(KeyModifiers::CONTROL)
 }
 
 /// Maps Ukrainian keyboard layout keys to their QWERTY hardware equivalents.
@@ -145,24 +138,6 @@ pub fn map_ukrainian_key(c: char) -> char {
 #[cfg(test)]
 mod tests {
     use super::*;
-
-    fn k(c: char) -> KeyEvent {
-        KeyEvent::new(KeyCode::Char(c), KeyModifiers::NONE)
-    }
-
-    #[test]
-    fn cancel_is_esc_or_ctrl() {
-        assert!(is_cancel(&KeyEvent::new(KeyCode::Esc, KeyModifiers::NONE)));
-        assert!(is_cancel(&KeyEvent::new(
-            KeyCode::Char('c'),
-            KeyModifiers::CONTROL
-        )));
-        assert!(!is_cancel(&k('c')));
-        assert!(!is_cancel(&KeyEvent::new(
-            KeyCode::Char('c'),
-            KeyModifiers::SHIFT
-        )));
-    }
 
     #[test]
     fn local_help_uses_registered_i18n_keys() {

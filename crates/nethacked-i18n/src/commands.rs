@@ -185,7 +185,7 @@ impl Messages {
     pub fn which_ring_finger(ring: bool, finger: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("Which {}{finger}, Right or Left?", ring_prefix(ring)),
-            Locale::Uk if ring => "На який палець надіти каблучку, правий (r) чи лівий (l)?".into(),
+            Locale::Uk if ring => crate::imagined::ring_question_uk(finger),
             Locale::Uk => "З якого боку надіти каблучку, праворуч (r) чи ліворуч (l)?".into(),
         }
     }

@@ -17,10 +17,13 @@ impl Messages {
 
     /// `hand` is C's `body_part(HAND)`.
     pub fn hands_are_occupied(hand: &str, locale: Locale) -> String {
-        match locale {
-            Locale::En => format!("Your {} are occupied!", makeplural(hand)),
-            Locale::Uk => "Ваші руки зайняті!".into(),
-        }
+        let line = {
+            match locale {
+                Locale::En => format!("Your {} are occupied!", makeplural(hand)),
+                Locale::Uk => "Ваші руки зайняті!".into(),
+            }
+        };
+        crate::imagined::body_line(line, locale, "hand", hand)
     }
 
     pub fn no_strength_to_break(yname: &str, locale: Locale) -> String {

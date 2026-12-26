@@ -241,7 +241,7 @@ fn mount_uk(line: MountLine) -> String {
         StuckHere => "Поки що ви тут застрягли.".into(),
         NotSaddled(who) => format!("{who} без сідла."),
         Trapped(who, _, trap) => format!("Не сісти верхи: {who} у пастці ({trap})."),
-        UnderWater(_) => "Під водою на такій істоті не поїдеш.".into(),
+        UnderWater(water) => water.line_uk("Під водою на такій істоті не поїдеш."),
         NoSuchCreature => "На такій істоті не поїдеш.".into(),
         CannotReach(who) => format!("Вам не дотягтися: {who}."),
         StiffArmor { rusty, .. } => {
@@ -309,7 +309,7 @@ fn dismount_uk(line: DismountLine) -> String {
         Dismounted(who) => format!("Ви злазите зі скакуна: {who}."),
         LessNoisy => "Тепер від вас наче менше шуму.".into(),
         FallsInto(who, _) => format!("{who} падає у воду!"),
-        PulledIntoLava(who, _) => format!("{who} тоне в лаві!"),
+        PulledIntoLava(who, lava) => lava.line_uk(format!("{who} тоне в лаві!")),
         Adjust { who, .. } => format!("Ви вмощуєтеся в сідлі: {who}."),
     }
 }

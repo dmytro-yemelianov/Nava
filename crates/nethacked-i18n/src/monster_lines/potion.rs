@@ -282,28 +282,31 @@ impl Messages {
     /// "Your eyes sting!", "Your eyes water."; `eye` is the hero's
     /// `body_part(EYE)`.
     pub fn eyes_smart(eye: &str, one_eye: bool, sting: bool, locale: Locale) -> String {
-        match locale {
-            Locale::En => {
-                let eyes = if one_eye {
-                    eye.to_string()
-                } else {
-                    makeplural(eye)
-                };
-                let (verb, end) = if sting {
-                    ("sting", '!')
-                } else {
-                    ("water", '.')
-                };
-                format!("Your {eyes} {}{end}", vtense(Some(&eyes), verb))
+        let line = {
+            match locale {
+                Locale::En => {
+                    let eyes = if one_eye {
+                        eye.to_string()
+                    } else {
+                        makeplural(eye)
+                    };
+                    let (verb, end) = if sting {
+                        ("sting", '!')
+                    } else {
+                        ("water", '.')
+                    };
+                    format!("Your {eyes} {}{end}", vtense(Some(&eyes), verb))
+                }
+                Locale::Uk => match (one_eye, sting) {
+                    (true, true) => "Ваше око пече!",
+                    (true, false) => "Ваше око сльозиться.",
+                    (false, true) => "Ваші очі печуть!",
+                    (false, false) => "Ваші очі сльозяться.",
+                }
+                .into(),
             }
-            Locale::Uk => match (one_eye, sting) {
-                (true, true) => "Ваше око пече!",
-                (true, false) => "Ваше око сльозиться.",
-                (false, true) => "Ваші очі печуть!",
-                (false, false) => "Ваші очі сльозяться.",
-            }
-            .into(),
-        }
+        };
+        crate::imagined::body_line(line, locale, "eye", eye)
     }
 
     /// C `split_mon` (potion.c:2897) of the hero; `heat` as in

@@ -75,13 +75,21 @@ impl Messages {
         head: &str,
         locale: Locale,
     ) -> String {
-        match locale {
-            Locale::En => {
-                let whose = crate::grammar::s_suffix(who);
-                format!("{hear} something hit {whose} {stomach} over your {head}!")
+        let line = {
+            match locale {
+                Locale::En => {
+                    let whose = crate::grammar::s_suffix(who);
+                    format!("{hear} something hit {whose} {stomach} over your {head}!")
+                }
+                Locale::Uk => "Ви чуєте, як щось б'є в стінку над вашою головою!".into(),
             }
-            Locale::Uk => "Ви чуєте, як щось б'є в стінку над вашою головою!".into(),
-        }
+        };
+        crate::imagined::body_line(
+            crate::imagined::body_line(line, locale, "stomach", stomach),
+            locale,
+            "head",
+            head,
+        )
     }
 
     pub fn fortunately_its_hard_helmet(who: &str, locale: Locale) -> String {
@@ -176,20 +184,26 @@ impl Messages {
 
     /// `head` is C's `body_part(HEAD)`.
     pub fn modern_art(halluc: bool, head: &str, locale: Locale) -> String {
-        match (locale, halluc) {
-            (Locale::En, true) => "Wow!  Modern art.".into(),
-            (Locale::En, false) => format!("Your {head} spins in bewilderment."),
-            (Locale::Uk, true) => "Ого!  Сучасне мистецтво.".into(),
-            (Locale::Uk, false) => "Вам паморочиться в голові.".into(),
-        }
+        let line = {
+            match (locale, halluc) {
+                (Locale::En, true) => "Wow!  Modern art.".into(),
+                (Locale::En, false) => format!("Your {head} spins in bewilderment."),
+                (Locale::Uk, true) => "Ого!  Сучасне мистецтво.".into(),
+                (Locale::Uk, false) => "Вам паморочиться в голові.".into(),
+            }
+        };
+        crate::imagined::body_line(line, locale, "head", head)
     }
 
     /// `head` is C's `body_part(HEAD)`.
     pub fn map_spell_blocked(head: &str, locale: Locale) -> String {
-        match locale {
-            Locale::En => format!("Your {head} spins as something blocks the spell!"),
-            Locale::Uk => "Вам паморочиться в голові: щось блокує закляття!".into(),
-        }
+        let line = {
+            match locale {
+                Locale::En => format!("Your {head} spins as something blocks the spell!"),
+                Locale::Uk => "Вам паморочиться в голові: щось блокує закляття!".into(),
+            }
+        };
+        crate::imagined::body_line(line, locale, "head", head)
     }
 
     pub fn map_coalesces(locale: Locale) -> &'static str {

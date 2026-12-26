@@ -74,12 +74,15 @@ impl Messages {
     }
 
     pub fn your_hands(hands: &str, locale: Locale) -> String {
-        let uk = match hands {
-            "hands" => "ваші руки",
-            _ => "ваші кінцівки",
+        let line = {
+            let uk = match hands {
+                "hands" => "ваші руки",
+                _ => "ваші кінцівки",
+            };
+            let uk = uk.to_string();
+            tr(locale, format!("your {hands}"), uk)
         };
-        let uk = uk.to_string();
-        tr(locale, format!("your {hands}"), uk)
+        crate::imagined::body_line(line, locale, "hands", hands)
     }
 
     /// `getobj`'s word after `obuf` is chosen: "dip %s into".
@@ -92,21 +95,24 @@ impl Messages {
     }
 
     pub fn cant_fit_hand(hand: &str, locale: Locale) -> String {
-        let uk = match hand {
-            "hand" => "рука",
-            _ => "кінцівка",
+        let line = {
+            let uk = match hand {
+                "hand" => "рука",
+                _ => "кінцівка",
+            };
+            tr(
+                locale,
+                format!("You can't fit your {hand} into the mouth of the bottle!"),
+                format!("У горлечко пляшки не пролазить ваша {uk}!"),
+            )
         };
-        tr(
-            locale,
-            format!("You can't fit your {hand} into the mouth of the bottle!"),
-            format!("У горлечко пляшки не пролазить ваша {uk}!"),
-        )
+        crate::imagined::body_line(line, locale, "hand", hand)
     }
 
     /// Diluted acid turns a lichen corpse orange; `who` is `The(cxname)`.
     pub fn lichen_turns(who: &str, plural: bool, hue: Option<Imagined>, locale: Locale) -> String {
         let (en, uk) = match hue {
-            None => ("wrinkled", "зморшки"),
+            None => ("wrinkled", "зморшки".into()),
             Some(hue) if hue.truth() == "orange" => (hue.en(), hue.uk("помаранчевий колір")),
             Some(hue) => (hue.en(), hue.uk("червоний колір")),
         };

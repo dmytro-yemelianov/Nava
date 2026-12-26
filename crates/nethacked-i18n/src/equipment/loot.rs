@@ -52,43 +52,48 @@ pub enum LootRow {
 impl Messages {
     /// C `doloot_core`, `able_to_loot`, `u_handsy`; `hand` is `body_part(HAND)`.
     pub fn cannot_loot(why: CannotLoot, hand: &str, locale: Locale) -> String {
-        use CannotLoot::*;
-        let en = locale == Locale::En;
-        match why {
-            NoFreeHand if en => return format!("Without a free {hand}, you cannot loot anything."),
-            HandsFull if en => return format!("You have no free {hand}."),
-            _ => {}
-        }
-        let (english, ukrainian) = match why {
-            Deep { lava: false } => (
-                "You cannot loot things that are deep in the water.",
-                "Ви не дістанете того, що глибоко у воді.",
-            ),
-            Deep { lava: true } => (
-                "You cannot loot things that are deep in the lava.",
-                "Ви не дістанете того, що глибоко в лаві.",
-            ),
-            NoLimbs => (
-                "Without limbs, you cannot loot anything.",
-                "Без кінцівок ви нічого не дістанете.",
-            ),
-            NoFreeHand => ("", "Без вільної руки ви нічого не дістанете."),
-            HandsFull => ("", "У вас немає вільної руки."),
-            NoHands => ("You have no hands!", "У вас немає рук!"),
-            Confused => (
-                "Being confused, you find nothing to loot.",
-                "У сум'ятті ви не знаходите, що тут взяти.",
-            ),
-            Grave => (
-                "You need to dig up the grave to effectively loot it...",
-                "Щоб пограбувати могилу, її треба розкопати...",
-            ),
-            NothingHere => (
-                "You don't find anything here to loot.",
-                "Тут немає нічого, що можна відкрити.",
-            ),
+        let line = {
+            use CannotLoot::*;
+            let en = locale == Locale::En;
+            match why {
+                NoFreeHand if en => {
+                    return format!("Without a free {hand}, you cannot loot anything.")
+                }
+                HandsFull if en => return format!("You have no free {hand}."),
+                _ => {}
+            }
+            let (english, ukrainian) = match why {
+                Deep { lava: false } => (
+                    "You cannot loot things that are deep in the water.",
+                    "Ви не дістанете того, що глибоко у воді.",
+                ),
+                Deep { lava: true } => (
+                    "You cannot loot things that are deep in the lava.",
+                    "Ви не дістанете того, що глибоко в лаві.",
+                ),
+                NoLimbs => (
+                    "Without limbs, you cannot loot anything.",
+                    "Без кінцівок ви нічого не дістанете.",
+                ),
+                NoFreeHand => ("", "Без вільної руки ви нічого не дістанете."),
+                HandsFull => ("", "У вас немає вільної руки."),
+                NoHands => ("You have no hands!", "У вас немає рук!"),
+                Confused => (
+                    "Being confused, you find nothing to loot.",
+                    "У сум'ятті ви не знаходите, що тут взяти.",
+                ),
+                Grave => (
+                    "You need to dig up the grave to effectively loot it...",
+                    "Щоб пограбувати могилу, її треба розкопати...",
+                ),
+                NothingHere => (
+                    "You don't find anything here to loot.",
+                    "Тут немає нічого, що можна відкрити.",
+                ),
+            };
+            if en { english } else { ukrainian }.into()
         };
-        if en { english } else { ukrainian }.into()
+        crate::imagined::body_line(line, locale, "hand", hand)
     }
 
     /// C `doloot_core`: the title of the menu of containers.

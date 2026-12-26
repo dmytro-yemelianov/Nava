@@ -1,86 +1,16 @@
-use crate::keys::{help_lines, is_cancel, map_ukrainian_key};
+use crate::keys::help_lines;
 use crate::pager::Pager;
 use crate::render::{screen_offsets, VIEW_ROWS};
 use crossterm::{
     cursor::MoveTo,
     event::{Event, KeyCode, KeyEventKind},
-    execute, queue,
+    queue,
     style::{Attribute, Color, Print, ResetColor, SetAttribute, SetForegroundColor},
     terminal::{Clear, ClearType},
 };
 use nethacked_agent::{ItemChoice, MenuItem, MenuWindow};
 use nethacked_i18n::{t, Locale, Messages};
-use nethacked_sim::SimulationWorld;
 use std::io::{self, Stdout, Write};
-
-pub(crate) fn show_conducts_modal(stdout: &mut Stdout, world: &SimulationWorld) -> io::Result<()> {
-    let (ox, oy) = screen_offsets();
-    execute!(stdout, Clear(ClearType::All))?;
-    let loc = world.locale;
-    let title = t("tui.conducts_title", loc);
-
-    execute!(
-        stdout,
-        MoveTo(ox + 2, oy + 1),
-        SetForegroundColor(Color::Yellow),
-        Print(title),
-        ResetColor
-    )?;
-
-    let c = &world.conducts;
-    let conducts = [
-        (t("conduct.pacifist", loc), c.pacifist()),
-        (t("conduct.vegan", loc), c.vegan()),
-        (t("conduct.vegetarian", loc), c.vegetarian()),
-        (t("conduct.atheist", loc), c.atheist()),
-        (t("conduct.illiterate", loc), c.illiterate()),
-        (t("conduct.genocideless", loc), world.genocideless()),
-        (t("conduct.polypileless", loc), c.polypileless()),
-        (t("conduct.wishless", loc), c.wishless()),
-    ];
-
-    for (idx, (name, active)) in conducts.iter().enumerate() {
-        let (status_str, status_color) = if *active {
-            (t("tui.conduct_active", loc), Color::Green)
-        } else {
-            (t("tui.conduct_broken", loc), Color::Red)
-        };
-
-        execute!(
-            stdout,
-            MoveTo(ox + 4, oy + 3 + (idx * 2) as u16),
-            SetForegroundColor(Color::White),
-            Print(format!("{name:<60} ")),
-            SetForegroundColor(status_color),
-            Print(status_str),
-            ResetColor
-        )?;
-    }
-
-    execute!(
-        stdout,
-        MoveTo(ox + 4, oy + 20),
-        SetForegroundColor(Color::DarkGrey),
-        Print(t("tui.return_prompt", loc)),
-        ResetColor
-    )?;
-
-    loop {
-        if let Event::Key(key) = crate::input::read_event()? {
-            let code = match key.code {
-                KeyCode::Char(c) => KeyCode::Char(map_ukrainian_key(c)),
-                other => other,
-            };
-            if key.kind == KeyEventKind::Press
-                && (is_cancel(&key)
-                    || matches!(code, KeyCode::Esc | KeyCode::Char('q') | KeyCode::Char(' ')))
-            {
-                break;
-            }
-        }
-    }
-    Ok(())
-}
 
 /// Draw `title` and the `rows` of one page, with a page footer when needed.
 fn draw_page(

@@ -1,6 +1,8 @@
 //! The lines of a trapped box: found, taken apart or gone off (trap.c; M6a
 //! T4).
 
+use std::borrow::Cow;
+
 use nethacked_types::Locale;
 
 use crate::Messages;
@@ -29,9 +31,9 @@ pub enum GasLook {
 }
 
 impl GasLook {
-    pub(crate) fn text(self) -> (&'static str, &'static str) {
+    pub(crate) fn text(self) -> (&'static str, Cow<'static, str>) {
         use GasLook::{Color, Felt};
-        match self {
+        let (en, uk) = match self {
             Color(0) => ("black", "чорного"),
             Color(1) => ("red", "червоного"),
             Color(2) => ("green", "зеленого"),
@@ -54,8 +56,9 @@ impl GasLook {
             Felt(3) => ("chilling", "холодного"),
             Felt(4) => ("acrid", "їдкого"),
             Felt(_) => ("biting", "пекучого"),
-            GasLook::Imagined(hue) => (hue.en(), hue.uk("ультрафіолетового")),
-        }
+            GasLook::Imagined(hue) => return (hue.en(), hue.uk("ультрафіолетового")),
+        };
+        (en, uk.into())
     }
 }
 

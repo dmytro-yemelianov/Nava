@@ -4,6 +4,7 @@
 //! localized ontologies, UI strings, message formatters, and status descriptions.
 
 pub mod body_parts;
+mod chooser_lines;
 mod commands;
 mod counts;
 mod deeds;
@@ -188,18 +189,6 @@ pub const ALL_KEYS: &[&str] = &[
     "tui.inventory_title",
     "tui.pack_empty",
     "tui.in_hand",
-    "tui.conducts_title",
-    "tui.conduct_active",
-    "tui.conduct_broken",
-    "conduct.pacifist",
-    "conduct.vegan",
-    "conduct.vegetarian",
-    "conduct.atheist",
-    "conduct.illiterate",
-    "conduct.genocideless",
-    "conduct.polypileless",
-    "conduct.wishless",
-    "tui.return_prompt",
     "tui.help_title",
     "tui.help_quit",
     "tui.seed",
@@ -307,18 +296,6 @@ pub fn t(key: &'static str, locale: Locale) -> &'static str {
             "tui.inventory_title" => "=== CHARACTER INVENTORY (any key to close) ===",
             "tui.pack_empty" => "Your pack is empty.",
             "tui.in_hand" => " (weapon in hand)",
-            "tui.conducts_title" => "=== VOLUNTARY CONDUCTS TRACKER (NetHack Formal Conducts) ===",
-            "tui.conduct_active" => "[ACTIVE]",
-            "tui.conduct_broken" => "[BROKEN]",
-            "conduct.pacifist" => "Pacifist (Never kill any creature directly)",
-            "conduct.vegan" => "Vegan (Never consume animal products)",
-            "conduct.vegetarian" => "Vegetarian (Never consume meat)",
-            "conduct.atheist" => "Atheist (Never pray or sacrifice at altars)",
-            "conduct.illiterate" => "Illiterate (Never read scrolls or books)",
-            "conduct.genocideless" => "Genocideless (Never cast or read genocide)",
-            "conduct.polypileless" => "Polypileless (Never polypile items)",
-            "conduct.wishless" => "Wishless (Never wish for items)",
-            "tui.return_prompt" => "Press Esc or Space to return to the dungeon...",
             "tui.help_title" => "=== NETHACKED COMMAND & KEYBINDING REFERENCE ===",
             "tui.help_quit" => "Esc / Ctrl-C : quit (asks y/n)",
             "tui.seed" => "Seed",
@@ -419,18 +396,6 @@ pub fn t(key: &'static str, locale: Locale) -> &'static str {
             "tui.inventory_title" => "=== ІНВЕНТАР ПЕРСОНАЖА (будь-яка клавіша закриває) ===",
             "tui.pack_empty" => "Ваш інвентар порожній.",
             "tui.in_hand" => " (в руці)",
-            "tui.conducts_title" => "=== ДОБРОВІЛЬНІ ОБІТНИЦІ (NetHack Voluntary Conducts) ===",
-            "tui.conduct_active" => "[НЕПОРУШЕНО]",
-            "tui.conduct_broken" => "[ПОРУШЕНО]",
-            "conduct.pacifist" => "Пацифіст (ніколи не вбивати істот безпосередньо)",
-            "conduct.vegan" => "Веган (ніколи не вживати продуктів тваринного походження)",
-            "conduct.vegetarian" => "Вегетаріанець (ніколи не їсти м'яса)",
-            "conduct.atheist" => "Атеїст (ніколи не молитися і не приносити жертв на вівтарях)",
-            "conduct.illiterate" => "Неписьменний (ніколи не читати сувоїв чи книг)",
-            "conduct.genocideless" => "Без геноциду (ніколи не застосовувати геноцид)",
-            "conduct.polypileless" => "Без поліпайлу (ніколи не перетворювати купи предметів)",
-            "conduct.wishless" => "Без бажань (ніколи не загадувати бажань)",
-            "tui.return_prompt" => "Натисніть Esc або Пробіл для повернення до гри...",
             "tui.help_title" => "=== NETHACKED ДОВІДНИК КЛАВІШ ТА КОМАНД ===",
             "tui.help_quit" => "Esc / Ctrl-C : вихід (запитує y/n)",
             "tui.seed" => "Зерно",
@@ -1144,7 +1109,10 @@ static SYMBOLS_UK_TSV: &str = include_str!("../data/symbols.uk.tsv");
 pub fn t_explain(en: &str, locale: Locale) -> String {
     match locale {
         Locale::En => en.into(),
-        Locale::Uk => uk_from_table(SYMBOLS_UK_TSV, en).unwrap_or(en).into(),
+        Locale::Uk => match uk_from_table(SYMBOLS_UK_TSV, en) {
+            Some(uk) => uk.into(),
+            None => imagined::imagined_trap(en, imagined::Case::Nominative),
+        },
     }
 }
 
@@ -1320,6 +1288,8 @@ pub fn t_monster(name: &str, locale: Locale) -> String {
                 format!("привид героя {rest}")
             } else if let Some(uk) = monster_uk_from_table(name) {
                 uk.to_string()
+            } else if let Some(bogon) = imagined::bogon_uk(name) {
+                bogon.form(imagined::BogonForm::Nominative).to_string()
             } else {
                 name.to_string()
             }

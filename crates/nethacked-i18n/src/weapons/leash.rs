@@ -7,10 +7,13 @@ use crate::{Imagined, Messages};
 impl Messages {
     /// C `canletgo` (do.c:702): a leash tied to a pet.
     pub fn leash_tied(hand: &str, locale: Locale) -> String {
-        match locale {
-            Locale::En => format!("The leash is tied around your {hand}."),
-            Locale::Uk => "Повідець обвʼязано навколо вашої руки.".into(),
-        }
+        let line = {
+            match locale {
+                Locale::En => format!("The leash is tied around your {hand}."),
+                Locale::Uk => "Повідець обвʼязано навколо вашої руки.".into(),
+            }
+        };
+        crate::imagined::body_line(line, locale, "hand", hand)
     }
 
     /// C `in_container` (pickup.c:2592): `tobj` is `Tobjnam(obj, "are")`.

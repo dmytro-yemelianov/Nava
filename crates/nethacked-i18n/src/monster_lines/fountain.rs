@@ -226,7 +226,8 @@ pub(crate) fn fingers_uk(what: &str) -> &'static str {
         "fingers" => "пальці",
         "gloves" => "рукавиці",
         "gauntlets" => "латні рукавиці",
-        _ => "кінцівки",
+        _ => crate::imagined::body_word(what, crate::imagined::Case::Accusative)
+            .unwrap_or("кінцівки"),
     }
 }
 
@@ -339,11 +340,16 @@ impl Messages {
 
     /// `dipfountain`: `arm` is `body_part(ARM)`.
     pub fn tingling_runs_up(arm: &str, locale: Locale) -> String {
-        match locale {
-            Locale::En => format!("A strange tingling runs up your {arm}."),
-            Locale::Uk if arm == "arm" => "Дивне поколювання пробігає вашою рукою вгору.".into(),
-            Locale::Uk => "Дивне поколювання пробігає вашою кінцівкою вгору.".into(),
-        }
+        let line = {
+            match locale {
+                Locale::En => format!("A strange tingling runs up your {arm}."),
+                Locale::Uk if arm == "arm" => {
+                    "Дивне поколювання пробігає вашою рукою вгору.".into()
+                }
+                Locale::Uk => "Дивне поколювання пробігає вашою кінцівкою вгору.".into(),
+            }
+        };
+        crate::imagined::body_line(line, locale, "arm", arm)
     }
 
     /// `wash_hands`: `hand` is `body_part(HAND)`, which C makes plural, and
@@ -360,7 +366,7 @@ impl Messages {
             }
             Locale::Uk => {
                 let gloved = if gloved { " в рукавицях" } else { "" };
-                format!("Ви миєте у воді {}{gloved}.", hands_uk(hand))
+                water.line_uk(format!("Ви миєте у воді {}{gloved}.", hands_uk(hand)))
             }
         }
     }

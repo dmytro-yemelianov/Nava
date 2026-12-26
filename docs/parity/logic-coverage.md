@@ -9,7 +9,7 @@ Referenced is not the same as ported exactly.
 
 |  | Functions | Mechanics | Referenced | Tested |
 |---|---:|---:|---:|---:|
-| all | 5086 | 1664 | 1483 | 834 |
+| all | 5086 | 1664 | 1484 | 834 |
 
 ## By area
 
@@ -17,7 +17,7 @@ Referenced is not the same as ported exactly.
 |---|---:|---:|---:|---:|
 | combat | 251 | 169 | 169 | 108 |
 | hero | 229 | 90 | 89 | 36 |
-| interface | 1619 | 233 | 97 | 50 |
+| interface | 1619 | 233 | 98 | 50 |
 | items | 1305 | 541 | 517 | 262 |
 | levelgen | 572 | 125 | 115 | 37 |
 | monsters | 462 | 184 | 184 | 139 |
@@ -101,7 +101,7 @@ Referenced is not the same as ported exactly.
 | o_init.c | items | 27 | 7 | 7 | 4 |
 | objects.c | items | 1 | 0 | 0 | 0 |
 | objnam.c | items | 87 | 9 | 7 | 2 |
-| options.c | interface | 224 | 34 | 2 | 1 |
+| options.c | interface | 224 | 34 | 3 | 1 |
 | pager.c | interface | 46 | 10 | 2 | 1 |
 | pickup.c | items | 66 | 32 | 27 | 19 |
 | pline.c | interface | 31 | 11 | 3 | 1 |

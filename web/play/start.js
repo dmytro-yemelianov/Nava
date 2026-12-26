@@ -28,6 +28,8 @@ export function packBytes() {
 // The session starts at the host's local time (C `getlt`): the engine's lines
 // of the moon and of Friday the 13th.
 export function startClock(session) {
-  const now = Math.floor(Date.now() / 1000) - new Date().getTimezoneOffset() * 60;
-  return JSON.parse(session.startClockJson(now));
+  return JSON.parse(session.startClockJson(hostNow()));
 }
+
+// The host's local time now, in seconds since 1970 of its zone.
+export const hostNow = () => Math.floor(Date.now() / 1000) - new Date().getTimezoneOffset() * 60;

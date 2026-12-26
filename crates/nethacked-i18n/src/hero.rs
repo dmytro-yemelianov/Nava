@@ -340,10 +340,13 @@ impl Messages {
     /// C `potion.c peffect_levitation`, cursed: `You("hit your %s on the
     /// %s.", body_part(HEAD), ceiling(u.ux, u.uy))`.
     pub fn hit_head_on_ceiling(head: &str, what: &str, locale: Locale) -> String {
-        match locale {
-            Locale::En => format!("You hit your {head} on the {what}."),
-            Locale::Uk => format!("Ви вдаряєтеся головою об {}.", ceiling_uk(what)),
-        }
+        let line = {
+            match locale {
+                Locale::En => format!("You hit your {head} on the {what}."),
+                Locale::Uk => format!("Ви вдаряєтеся головою об {}.", ceiling_uk(what)),
+            }
+        };
+        crate::imagined::body_line(line, locale, "head", head)
     }
 
     /// C `potion.c peffect_gain_level`, cursed, when the hero cannot rise.

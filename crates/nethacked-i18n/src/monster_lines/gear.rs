@@ -222,7 +222,8 @@ impl Messages {
                 format!("{whose} {item} {glow} {} for a moment.", black.en())
             }
             Locale::Uk => {
-                format!("{who} вдягає {item}, що на мить світиться чорним.")
+                let glow = black.glow_uk();
+                format!("{who} вдягає {item}, що на мить світиться {glow}.")
             }
         }
     }

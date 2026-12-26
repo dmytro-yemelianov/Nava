@@ -188,11 +188,14 @@ impl Messages {
     /// C `accessory_or_armor_on`: "There are no more %s%s to fill."
     /// ("ring-" and "fingers" for a humanoid).
     pub fn no_more_ring_fingers(ring: bool, fingers: &str, locale: Locale) -> String {
-        match locale {
-            Locale::En => format!("There are no more {}{fingers} to fill.", ring_prefix(ring)),
-            Locale::Uk if ring => "Вільних пальців для каблучки більше немає.".into(),
-            Locale::Uk => "Місця для ще однієї каблучки більше немає.".into(),
-        }
+        let line = {
+            match locale {
+                Locale::En => format!("There are no more {}{fingers} to fill.", ring_prefix(ring)),
+                Locale::Uk if ring => "Вільних пальців для каблучки більше немає.".into(),
+                Locale::Uk => "Місця для ще однієї каблучки більше немає.".into(),
+            }
+        };
+        crate::imagined::body_line(line, locale, "fingers", fingers)
     }
 
     /// C `accessory_or_armor_on`: "Your %s are too slippery to remove, so
@@ -221,26 +224,32 @@ impl Messages {
     /// C `accessory_or_armor_on`: "You cannot free your weapon %s to put on
     /// the ring." (`body_part(HAND)`, many for a two-hander).
     pub fn cannot_free_weapon_hand(hand: &str, locale: Locale) -> String {
-        match locale {
-            Locale::En => format!("You cannot free your weapon {hand} to put on the ring."),
-            Locale::Uk => {
-                let hand = match hand {
-                    "hand" => "руку",
-                    many => parts_uk(many),
-                };
-                format!("Ви не можете звільнити {hand} зі зброєю, щоб вдягнути каблучку.")
+        let line = {
+            match locale {
+                Locale::En => format!("You cannot free your weapon {hand} to put on the ring."),
+                Locale::Uk => {
+                    let hand = match hand {
+                        "hand" => "руку",
+                        many => parts_uk(many),
+                    };
+                    format!("Ви не можете звільнити {hand} зі зброєю, щоб вдягнути каблучку.")
+                }
             }
-        }
+        };
+        crate::imagined::body_line(line, locale, "hand", hand)
     }
 
     /// C `accessory_or_armor_on`: "Your %s is already covered by a towel."
     /// (`body_part(FACE)`).
     pub fn face_covered_by_towel(face: &str, locale: Locale) -> String {
-        match locale {
-            Locale::En => format!("Your {face} is already covered by a towel."),
-            Locale::Uk if face == "face" => "Ваше обличчя вже вкрите рушником.".into(),
-            Locale::Uk => "Вас спереду вже вкрито рушником.".into(),
-        }
+        let line = {
+            match locale {
+                Locale::En => format!("Your {face} is already covered by a towel."),
+                Locale::Uk if face == "face" => "Ваше обличчя вже вкрите рушником.".into(),
+                Locale::Uk => "Вас спереду вже вкрито рушником.".into(),
+            }
+        };
+        crate::imagined::body_line(line, locale, "face", face)
     }
 
     /// C `select_off`: "You cannot %s to remove the ring." (`why`: "free a

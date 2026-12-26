@@ -69,7 +69,8 @@ impl AgentSession {
             .to_save_json()
             .and_then(|json| serde_json::from_str(&json))
             .expect("the world serializes");
-        let time = world.progress.history.urealtime.settled(world.clock.now);
+        let now = self.host_now().or(world.clock.now);
+        let time = world.progress.history.urealtime.settled(now);
         value["progress"]["history"]["urealtime"] = serde_json::json!(time);
         value
     }

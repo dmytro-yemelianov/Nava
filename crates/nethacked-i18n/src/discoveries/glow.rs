@@ -102,21 +102,27 @@ impl Messages {
 
     /// C `chwepon` (wield.c) without a weapon in hand.
     pub fn your_hands_twitch(hands: &str, itch: bool, locale: Locale) -> String {
-        match (locale, itch) {
-            (Locale::En, true) => format!("Your {hands} itch."),
-            (Locale::En, false) => format!("Your {hands} twitch."),
-            (Locale::Uk, true) => "Ваші руки сверблять.".into(),
-            (Locale::Uk, false) => "Ваші руки посмикуються.".into(),
-        }
+        let line = {
+            match (locale, itch) {
+                (Locale::En, true) => format!("Your {hands} itch."),
+                (Locale::En, false) => format!("Your {hands} twitch."),
+                (Locale::Uk, true) => "Ваші руки сверблять.".into(),
+                (Locale::Uk, false) => "Ваші руки посмикуються.".into(),
+            }
+        };
+        crate::imagined::body_line(line, locale, "hands", hands)
     }
 
     /// C `chwepon` (wield.c): a blind hero frees a cursed tin opener.
     /// C says "right" of a left-handed hero too (wield.c:934).
     pub fn your_right_hand_tingles(hand: &str, locale: Locale) -> String {
-        match locale {
-            Locale::En => format!("Your right {hand} tingles."),
-            Locale::Uk => "Ваша права рука поколює.".into(),
-        }
+        let line = {
+            match locale {
+                Locale::En => format!("Your right {hand} tingles."),
+                Locale::Uk => "Ваша права рука поколює.".into(),
+            }
+        };
+        crate::imagined::body_line(line, locale, "hand", hand)
     }
 
     /// C `seffect_enchant_armor` (read.c) with no armor to enchant.

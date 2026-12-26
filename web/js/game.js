@@ -569,15 +569,10 @@ function updateUi(lastObs) {
   const obsJson = session.get_observation_json();
   obsJsonEl.value = obsJson;
 
-  if (lastObs && lastObs.last_events && lastObs.last_events.length > 0) {
-    const lastMsg = lastObs.last_events
-      .filter(e => e.LogMessage)
-      .map(e => e.LogMessage.text)
-      .pop();
-    if (lastMsg) {
-      messageBarEl.textContent = lastMsg;
-    }
-  }
+  // the last line, or the engine's text window (`#conduct`, a novel's passage)
+  const lastMsg = lastObs?.pages?.flat().join(' ')
+    || lastObs?.last_events?.filter(e => e.LogMessage).map(e => e.LogMessage.text).pop();
+  if (lastMsg) messageBarEl.textContent = lastMsg;
 }
 
 function updateProgress(done, total) {
@@ -599,6 +594,7 @@ function doAction(action, arg) {
   const sfx = { move: 'step', zap: 'zap', quaff: 'potion', eat: 'potion', pray: 'pray', sacrifice: 'pray', engrave: 'ward', dip: 'dip' }[action];
   if (sfx) playSfx(sfx);
 
+  session.setTime(Math.floor(Date.now() / 1000) - new Date().getTimezoneOffset() * 60);
   const resStr = session.step(action, arg ? arg : null);
   try {
     const res = JSON.parse(resStr);

@@ -7,6 +7,7 @@ import { cursorStart, cursorKey } from './cursor.js';
 import { dirOf } from './dirs.js';
 import { moved, pickRows, windowed } from './pick-list.js';
 import { writeSave } from './saves.js';
+import { hostNow } from './start.js';
 import { addRecord, setEndContext } from './records.js';
 
 // A key's command from the engine's table (C `parse`: count digits too).
@@ -49,6 +50,7 @@ const kindName = (kind) => (typeof kind === 'string' ? kind : Object.keys(kind)[
 
 // Run a command with the answers so far, then show the reply.
 export function run(command, answers = []) {
+  state.session.setTime(hostNow()); // C reads the clock as it plays
   const out = JSON.parse(state.session.command_json(JSON.stringify(command), JSON.stringify(answers), COLS));
   if (out.error) {
     state.message = out.error;
@@ -66,7 +68,10 @@ export function run(command, answers = []) {
     state.message = command !== 'answer' && JSON.parse(state.session.pendingQuestionJson()) ? '' : pages[0] || '';
     // an answer the engine refuses is not asked again at once
     if (command === 'answer') return;
-  } else showPages(pages, reply.Done.observation.is_game_over);
+  } else {
+    showPages(pages, reply.Done.observation.is_game_over);
+    openWindows(reply.Done.observation.pages ?? []);
+  }
   askPending();
 }
 
@@ -181,6 +186,13 @@ export function pagesOf(lines, head = []) {
     pages.push([...head, ...lines.slice(i, i + room), '', STR.anyKey]);
   }
   return pages;
+}
+
+// The pages the engine told (C's text windows: `^X`, `#conduct`, a passage).
+function openWindows(windows) {
+  if (!windows.length || state.mode !== 'play') return;
+  openPages(windows.flatMap((lines) => pagesOf(lines)));
+  state.mode = 'overlay'; // a question that waits is asked when the window closes
 }
 
 export function openPages(pages) {

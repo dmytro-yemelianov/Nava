@@ -203,8 +203,8 @@ impl Messages {
             }
             Locale::Uk => {
                 let what = match what {
-                    DipInto::Fountain => "фонтан",
-                    DipInto::Sink => "раковину",
+                    DipInto::Fountain => "фонтан".into(),
+                    DipInto::Sink => "раковину".into(),
                     DipInto::Pool(place) => place.acc(),
                 };
                 format!("Занурити у {what}: {obuf}?")

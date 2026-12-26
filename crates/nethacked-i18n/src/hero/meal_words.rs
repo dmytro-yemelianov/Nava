@@ -235,12 +235,15 @@ impl Messages {
 
     /// C `doeat` once detected food was judged: `nose` is `body_part(NOSE)`.
     pub fn nose_stops_tingling(nose: &str, locale: Locale) -> String {
-        match locale {
-            Locale::En => {
-                format!("Your {nose} stops tingling and your sense of smell returns to normal.")
+        let line = {
+            match locale {
+                Locale::En => {
+                    format!("Your {nose} stops tingling and your sense of smell returns to normal.")
+                }
+                Locale::Uk => "Вам більше не лоскоче в носі, і нюх повертається до норми.".into(),
             }
-            Locale::Uk => "Вам більше не лоскоче в носі, і нюх повертається до норми.".into(),
-        }
+        };
+        crate::imagined::body_line(line, locale, "nose", nose)
     }
 
     /// C `doeat` of a rust monster's rustproof meal.

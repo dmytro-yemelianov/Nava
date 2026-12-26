@@ -89,6 +89,44 @@ fn read_char() -> io::Result<char> {
     }
 }
 
+/// What the fruit's line holds after `key`; `Some` once it is finished, with the name to set.
+// C: win/tty/getline.c hooked_tty_getlin: Escape empties a line with text, else it cancels
+fn fruit_line(typed: &mut String, key: KeyEvent) -> Option<Option<String>> {
+    match (char_of(key), key.code) {
+        (Some('\n'), _) => return Some(Some(std::mem::take(typed))),
+        (Some('\x1b'), _) if typed.is_empty() => return Some(None),
+        (Some('\x1b'), _) => typed.clear(),
+        (_, KeyCode::Backspace) => {
+            typed.pop();
+        }
+        // as typed: the name may be Ukrainian
+        (_, KeyCode::Char(c)) if !c.is_control() => typed.push(c),
+        _ => {}
+    }
+    None
+}
+
+/// Asks the fruit's name; an empty line leaves it as it was.
+fn ask_fruit(stdout: &mut Stdout, chooser: &mut Chooser, locale: Locale) -> io::Result<()> {
+    let mut typed = String::new();
+    loop {
+        let prompt = Messages::chooser_fruit_prompt(locale);
+        draw(stdout, &[format!("{prompt} {typed}")])?;
+        let Event::Key(key) = crate::input::read_event()? else {
+            continue;
+        };
+        if key.kind != KeyEventKind::Press {
+            continue;
+        }
+        if let Some(name) = fruit_line(&mut typed, key) {
+            if let Some(name) = name.filter(|n| !n.is_empty()) {
+                chooser.set_fruit(&name);
+            }
+            return Ok(());
+        }
+    }
+}
+
 /// Puts the questions of `chooser` until it is done (true) or left (false).
 pub(crate) fn choose(
     stdout: &mut Stdout,
@@ -107,9 +145,15 @@ pub(crate) fn choose(
         let Some(view) = chooser.view() else {
             return Ok(chooser.step() == ChooserStep::Done);
         };
-        let (lines, pages) = window(&view, page, locale);
+        let (mut lines, pages) = window(&view, page, locale);
+        lines.push(String::new());
+        lines.push(Messages::chooser_fruit(chooser.fruit(), locale));
         draw(stdout, &lines)?;
         let key = read_char()?;
+        if key == '%' {
+            ask_fruit(stdout, chooser, locale)?;
+            continue;
+        }
         if let Some(to) = turn(page, pages, key) {
             page = to;
             continue;
@@ -155,6 +199,23 @@ mod tests {
         assert_eq!(turn(0, pages, ' '), Some(1));
         assert_eq!(turn(pages - 1, pages, ' '), None);
         assert_eq!(turn(0, pages, '<'), Some(0));
+    }
+
+    #[test]
+    fn the_fruit_is_typed_in_any_language_and_defaults_to_c_s() {
+        let mut c = chooser(Locale::Uk);
+        assert_eq!(c.fruit(), "slime mold");
+        let mut typed = String::new();
+        let press = |code| KeyEvent::new(code, KeyModifiers::NONE);
+        for ch in "хурмаx".chars() {
+            assert_eq!(fruit_line(&mut typed, press(KeyCode::Char(ch))), None);
+        }
+        fruit_line(&mut typed, press(KeyCode::Backspace));
+        let done = fruit_line(&mut typed, press(KeyCode::Enter));
+        assert_eq!(done, Some(Some("хурма".to_string())));
+        c.set_fruit("хурма");
+        assert_eq!(c.fruit(), "хурма");
+        assert_eq!(fruit_line(&mut typed, press(KeyCode::Esc)), Some(None));
     }
 
     #[test]

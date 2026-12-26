@@ -167,18 +167,21 @@ impl Messages {
 
     /// C `canwearobj`: "Your %s are too slippery to pull on %s." (Glib).
     pub fn too_slippery_to_pull_on(fingers: &str, gloves: &str, locale: Locale) -> String {
-        match locale {
-            Locale::En => format!("Your {fingers} are too slippery to pull on {gloves}."),
-            Locale::Uk => format!(
-                "Ваші {} надто слизькі, щоб натягнути {}.",
-                if fingers == "fingers" {
-                    "пальці"
-                } else {
-                    parts_uk(fingers)
-                },
-                wear_word_uk(gloves)
-            ),
-        }
+        let line = {
+            match locale {
+                Locale::En => format!("Your {fingers} are too slippery to pull on {gloves}."),
+                Locale::Uk => format!(
+                    "Ваші {} надто слизькі, щоб натягнути {}.",
+                    if fingers == "fingers" {
+                        "пальці"
+                    } else {
+                        parts_uk(fingers)
+                    },
+                    wear_word_uk(gloves)
+                ),
+            }
+        };
+        crate::imagined::body_line(line, locale, "fingers", fingers)
     }
 
     /// C `canwearobj`: "You can't wear that over your %s." (a shirt over a

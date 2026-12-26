@@ -368,7 +368,7 @@ impl Messages {
     pub fn shakes_in_refusal(shk: &str, his: &str, head: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("{shk} shakes {his} {head} in refusal."),
-            Locale::Uk => format!("{shk} хитає головою на знак відмови."),
+            Locale::Uk => crate::imagined::refusal_uk(shk, head),
         }
     }
 

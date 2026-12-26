@@ -238,7 +238,13 @@ impl Messages {
         ];
         match locale {
             Locale::En => sub(en[i], &[head]),
-            Locale::Uk => sub(uk[i], &[head]),
+            Locale::Uk => sub(
+                uk[i],
+                &[
+                    crate::imagined::body_word(head, crate::imagined::Case::Nominative)
+                        .unwrap_or(head),
+                ],
+            ),
         }
     }
 
@@ -335,7 +341,11 @@ impl Messages {
     pub fn scales_cover(eyes: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("Scales cover your {eyes}!"),
-            Locale::Uk => format!("Луска вкриває ваші {eyes}!"),
+            Locale::Uk => {
+                let eyes = crate::imagined::body_word(eyes, crate::imagined::Case::Accusative)
+                    .unwrap_or(eyes);
+                format!("Луска вкриває ваші {eyes}!")
+            }
         }
     }
 

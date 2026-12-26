@@ -31,6 +31,9 @@ pub struct AgentSession {
     pub(crate) prefix: u32,
     /// Dev mode: the `stage` action is allowed. Off unless a frontend turns it on.
     dev: bool,
+    /// The clock follows the host's ([`Self::start_host_clock`]); otherwise
+    /// only [`Self::set_time`] moves it.
+    pub(crate) host_clock: bool,
     /// The last step's effects were drawn (C `tmp_at(DISP_END, 0)` lets
     /// them go): [`Self::effects`] gives them once.
     effects_drawn: AtomicBool,
@@ -84,6 +87,7 @@ impl AgentSession {
             count: 0,
             prefix: 0,
             dev: false,
+            host_clock: false,
             effects_drawn: AtomicBool::new(false),
             steps: 0,
         })
@@ -131,7 +135,7 @@ impl AgentSession {
         if self.effects_drawn.swap(true, Ordering::Relaxed) {
             return Vec::new();
         }
-        let mut effects = crate::effects::effects_of(&self.last_events);
+        let mut effects = crate::effects::effects_of(&self.last_events, &self.world);
         if crate::screen::on_rogue_level(&self.world) {
             effects.iter_mut().for_each(|e| e.uncolour());
         }
@@ -162,6 +166,7 @@ impl AgentSession {
     /// [`Self::step`] after C's `m` prefix: a search or a rest next to a
     /// monster is forced (do.c `cmd_safety_prevention`).
     pub fn step_menu_requested(&mut self, action: ActionAst) -> Result<GameObservation, String> {
+        self.follow_clock();
         let events = self.world.step_menu_requested(action);
         self.set_last_events(events);
         let lines = step_messages(&self.last_events, self.world.player_id, self.world.locale);
@@ -178,6 +183,7 @@ impl AgentSession {
 
     /// Step the world once; return the step's lines.
     pub(crate) fn step_lines(&mut self, action: ActionAst) -> Vec<String> {
+        self.follow_clock();
         let events = self.world.step_player_action(action);
         self.set_last_events(events);
         step_messages(&self.last_events, self.world.player_id, self.world.locale)
@@ -312,6 +318,7 @@ pub(crate) fn observe_world(world: &SimulationWorld, last_events: &[GameEvent]) 
         ascii_map: screen_with(world, perception).to_text(),
         last_events: last_events.to_vec(),
         is_game_over,
+        pages: crate::observation::pages_of(last_events),
         question: world.pending_question().map(Box::new),
     }
 }

@@ -153,10 +153,13 @@ impl Messages {
     /// `do_oname` of an artifact's name that she may not give.
     // C: do_name.c do_oname
     pub fn hand_slips_engraving(hand: &str, locale: Locale) -> String {
-        match locale {
-            Locale::En => format!("While engraving, your {hand} slips."),
-            Locale::Uk => "Під час гравіювання ваша рука зісковзує.".into(),
-        }
+        let line = {
+            match locale {
+                Locale::En => format!("While engraving, your {hand} slips."),
+                Locale::Uk => "Під час гравіювання ваша рука зісковзує.".into(),
+            }
+        };
+        crate::imagined::body_line(line, locale, "hand", hand)
     }
 
     /// `do_oname`: what came of it.
@@ -171,12 +174,15 @@ impl Messages {
     /// `readobjnam`: an artifact that is denied her; `hands`, "hands".
     // C: objnam.c readobjnam
     pub fn wish_disappears(hands: &str, locale: Locale) -> String {
-        match locale {
-            Locale::En => {
-                format!("For a moment, you feel something in your {hands}, but it disappears!")
+        let line = {
+            match locale {
+                Locale::En => {
+                    format!("For a moment, you feel something in your {hands}, but it disappears!")
+                }
+                Locale::Uk => "На мить ви щось відчуваєте в руках, але воно зникає!".into(),
             }
-            Locale::Uk => "На мить ви щось відчуваєте в руках, але воно зникає!".into(),
-        }
+        };
+        crate::imagined::body_line(line, locale, "hands", hands)
     }
 
     /// `do_oname` of an artifact (do_name.c:322).
