@@ -106,7 +106,7 @@ fn fruit_line(typed: &mut String, key: KeyEvent) -> Option<Option<String>> {
     None
 }
 
-/// Asks the fruit's name; an empty line leaves it as it was.
+/// Asks the fruit's name; an empty or blank line leaves it as it was.
 fn ask_fruit(stdout: &mut Stdout, chooser: &mut Chooser, locale: Locale) -> io::Result<()> {
     let mut typed = String::new();
     loop {
@@ -119,7 +119,7 @@ fn ask_fruit(stdout: &mut Stdout, chooser: &mut Chooser, locale: Locale) -> io::
             continue;
         }
         if let Some(name) = fruit_line(&mut typed, key) {
-            if let Some(name) = name.filter(|n| !n.is_empty()) {
+            if let Some(name) = name.filter(|n| !n.trim().is_empty()) {
                 chooser.set_fruit(&name);
             }
             return Ok(());
@@ -147,7 +147,7 @@ pub(crate) fn choose(
         };
         let (mut lines, pages) = window(&view, page, locale);
         lines.push(String::new());
-        lines.push(Messages::chooser_fruit(chooser.fruit(), locale));
+        lines.push(Messages::chooser_fruit(&chooser.fruit(), locale));
         draw(stdout, &lines)?;
         let key = read_char()?;
         if key == '%' {

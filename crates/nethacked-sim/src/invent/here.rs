@@ -253,10 +253,11 @@ impl SimulationWorld {
     fn feature_here(&self, c: Coord) -> Option<String> {
         match self.level.get_tile(c).is_ice() {
             true => match self.frozen_liquid(c) {
-                Some(frozen) if self.locale == Locale::En => {
-                    Some(Messages::seen_ice(self.ice_descr(c), Some(frozen)))
+                Some(frozen) => {
+                    let ice = self.ice_descr(c);
+                    Some(Messages::seen_ice(ice, Some(frozen), self.locale))
                 }
-                _ => self.dfeature_at(c),
+                None => self.dfeature_at(c),
             },
             false => self.dfeature_at(c),
         }

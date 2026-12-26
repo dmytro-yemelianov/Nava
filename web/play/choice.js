@@ -74,12 +74,12 @@ export function askFruit() {
 }
 
 // C hooked_tty_getlin: Escape empties a line with text, else it cancels; an empty line leaves
-// the name as it was.
+// the name as it was, and so does a line of blanks.
 function fruitKey(key) {
   if (key === 'Backspace') line.text = [...line.text].slice(0, -1).join('');
   else if (key === 'Escape' && line.text) line.text = '';
   else if (key === 'Enter' || key === 'Escape') {
-    if (key === 'Enter' && line.text) {
+    if (key === 'Enter' && line.text.trim()) {
       fruit = line.text;
       now().setFruit(fruit);
     }

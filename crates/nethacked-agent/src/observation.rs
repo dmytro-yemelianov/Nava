@@ -36,6 +36,9 @@ pub struct GameObservation {
     /// a novel's passage): each its title, if it has one, and its lines.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub pages: Vec<Vec<String>>,
+    /// For each page, how many of the step's lines are said before its window.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub page_after: Vec<usize>,
     /// The question the engine waits on; answer it with the `answer` action.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub question: Option<Box<nethacked_sim::question::QuestionView>>,

@@ -77,7 +77,9 @@ impl Messages {
                 ),
                 NoFreeHand => ("", "Без вільної руки ви нічого не дістанете."),
                 HandsFull => ("", "У вас немає вільної руки."),
-                NoHands => ("You have no hands!", "У вас немає рук!"),
+                // a form without hands has no word for one to give the line
+                NoHands if en => return "You have no hands!".into(),
+                NoHands => return "У вас немає рук!".into(),
                 Confused => (
                     "Being confused, you find nothing to loot.",
                     "У сум'ятті ви не знаходите, що тут взяти.",

@@ -76,7 +76,8 @@ impl SimulationWorld {
                 Some(seen("water", Messages::find_yourself_water(inside, l)))
             }
             EndHow::Burning | EndHow::Dissolved if tile.is_lava() => {
-                Some(seen("molten lava", Messages::find_yourself_on_lava(l)))
+                let lava = self.hliquid("molten lava");
+                Some(Messages::find_yourself_on_lava(lava, l).into())
             }
             _ => None,
         };

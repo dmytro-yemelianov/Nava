@@ -194,7 +194,12 @@ impl AgentSession {
     /// The ring and the events keep it.
     // C: teleport.c scrolltele
     pub(crate) fn drop_asked_line(&self, reply: &mut CommandReply) {
-        let CommandReply::Done { messages, .. } = reply else {
+        let CommandReply::Done {
+            messages,
+            observation,
+            ..
+        } = reply
+        else {
             return;
         };
         let Some(q) = self.pending_question() else {
@@ -202,6 +207,8 @@ impl AgentSession {
         };
         if let Some(at) = messages.iter().rposition(|line| *line == q.text) {
             messages.remove(at);
+            let after = observation.page_after.iter_mut().filter(|n| **n > at);
+            after.for_each(|n| *n -= 1);
         }
     }
 

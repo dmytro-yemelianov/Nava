@@ -62,6 +62,7 @@ const COLOR_STEMS: &[(&str, &str)] = &[
     ("dark red", "темно-червон"),
     ("golden", "золотист"),
     ("golden", "золот"),
+    ("golden", "золотав"),
     ("gray", "сір"),
     ("green", "зелен"),
     ("light blue", "блакитн"),
@@ -70,6 +71,7 @@ const COLOR_STEMS: &[(&str, &str)] = &[
     ("red", "червон"),
     ("silver", "сріблясто"),
     ("silver", "срібляст"),
+    ("ultraviolet", "ультрафіолетов"),
     ("white", "біл"),
 ];
 

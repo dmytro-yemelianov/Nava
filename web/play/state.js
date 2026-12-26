@@ -9,6 +9,7 @@ export const state = {
   message: '',
   overlay: null, // lines drawn over the map
   overlayRest: [], // further pages of the overlay
+  overlayNext: [], // windows of the turn that wait, with their lines (windows.js)
   actions: [], // the names of the commands that fit now
   screen: [], // [ch, kind, color] cells, 21 rows of 80
   cursor: null, // getpos cursor {x, y}

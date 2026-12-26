@@ -266,3 +266,15 @@ fn the_look_tells_a_trapped_door_and_box_that_detection_found() {
         s.farlook(floor)
     );
 }
+
+// C: pager.c lookat appends "[seen: ...]" to the hero's own description, which
+// do_screen_description then puts in parentheses
+#[test]
+fn the_note_of_how_she_perceives_herself_is_inside_the_parentheses() {
+    let mut w = floor();
+    w.hero_props.get_mut(Prop::Invis).intrinsic |= FROMOUTSIDE;
+    w.hero_props.get_mut(Prop::Telepat).extrinsic |= 1;
+    let hero = w.hero_coord();
+    let line = session(w).farlook(hero);
+    assert!(line.ends_with(" [seen: telepathy])"), "{line}");
+}

@@ -110,3 +110,22 @@ fn every_row_of_the_filter_is_filtered_out() {
     );
     assert_eq!(counts, (13, 5, 2, 3));
 }
+
+/// The screen shows the name the game gives the fruit (C's echo of `optfn_fruit`).
+#[test]
+fn the_fruit_shown_is_the_fruit_of_the_game() {
+    let long = "a".repeat(40);
+    for typed in ["   ", "12", "apples, pears", long.as_str(), "хурма"] {
+        let mut c = chooser("Ann");
+        keys(&mut c, "nwef\n");
+        c.set_fruit(typed);
+        let shown = c.fruit();
+        let session = c.into_session(Ruleset::vanilla(), RulesetRef::vanilla());
+        let session = session.unwrap().unwrap();
+        assert_eq!(
+            shown,
+            session.world().progress.history.fruits.pl_fruit,
+            "{typed:?}"
+        );
+    }
+}

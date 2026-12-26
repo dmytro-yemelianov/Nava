@@ -139,6 +139,7 @@ function pickKey(key) {
 }
 
 function openHelp(pages) {
+  state.overlayNext = [];
   openPages(pages);
   state.mode = 'overlay';
 }

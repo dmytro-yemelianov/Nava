@@ -2,6 +2,7 @@
 //! and of hurtling (card M1): C mthrowu.c, dothrow.c `hurtle`, `mhurtle`,
 //! uhitm.c `mhitm_knockback`, potion.c `make_stunned`.
 
+use crate::imagined::your_part_uk;
 use nethacked_types::Locale;
 
 use crate::grammar::{an, cap_the, s_suffix, the, vtense};
@@ -353,13 +354,14 @@ impl Messages {
 
     /// C `m_throw` (mthrowu.c:765): the blind hero's face.
     pub fn sticky_face(face: &str, locale: Locale) -> String {
-        let line = {
-            match locale {
-                Locale::En => format!("There's something sticky all over your {face}."),
-                Locale::Uk => "Усе ваше обличчя в чомусь липкому.".into(),
+        match locale {
+            Locale::En => format!("There's something sticky all over your {face}."),
+            Locale::Uk if face == "face" => "Усе ваше обличчя в чомусь липкому.".into(),
+            Locale::Uk => {
+                let your = your_part_uk(face).unwrap_or_else(|| "ваше обличчя".into());
+                format!("{} в чомусь липкому.", capitalize_first(&your))
             }
-        };
-        crate::imagined::body_line(line, locale, "face", face)
+        }
     }
 
     /// C `m_throw` (mthrowu.c:774).

@@ -181,7 +181,7 @@ impl Messages {
                 (Locale::Uk, false) => "Ви напружуєте ноги, та підлога не пускає.".into(),
             }
         };
-        crate::imagined::body_line(line, locale, "leg", leg)
+        crate::imagined::body_line(line, locale, "legs", leg)
     }
 
     /// C `jump`: a steed's trap, and its jump in place; `steed` is `Monnam`,
@@ -197,16 +197,18 @@ impl Messages {
 
     /// C `legs_in_no_shape`; `leg` is her `body_part(LEG)`.
     pub fn legs_in_no_shape(which: WoundedLeg, leg: &str, what: LegWork, locale: Locale) -> String {
+        // a verb, not a participle: a part of another form may be masculine
+        if locale == Locale::Uk {
+            let (legs, word) = match which {
+                WoundedLeg::Left => ("Ваша ліва нога болить", "leg"),
+                WoundedLeg::Right => ("Ваша права нога болить", "leg"),
+                WoundedLeg::Both => ("Ваші ноги болять", "legs"),
+                WoundedLeg::Unsided => ("Ваша нога болить", "leg"),
+            };
+            let line = format!("{legs}, {} не вийде.", what.uk());
+            return crate::imagined::body_line(line, locale, word, leg);
+        }
         let line = {
-            if locale == Locale::Uk {
-                let legs = match which {
-                    WoundedLeg::Left => "Ваша ліва нога поранена",
-                    WoundedLeg::Right => "Ваша права нога поранена",
-                    WoundedLeg::Both => "Ваші ноги поранені",
-                    WoundedLeg::Unsided => "Ваша нога поранена",
-                };
-                return format!("{legs}, {} не вийде.", what.uk());
-            }
             let (side, leg, are) = match which {
                 WoundedLeg::Left => ("left ", leg.to_string(), "is"),
                 WoundedLeg::Right => ("right ", leg.to_string(), "is"),

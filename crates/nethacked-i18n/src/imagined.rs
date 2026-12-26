@@ -11,7 +11,8 @@ mod gods;
 mod line;
 mod word;
 
-pub(crate) use body::{body_line, body_word, refusal_uk, ring_question_uk};
+pub(crate) use body::agreeing_uk;
+pub(crate) use body::{body_line, body_word, refusal_uk, ring_question_uk, your_part_uk};
 pub use gods::drawn_god_uk;
 pub(crate) use gods::god_in;
 pub use word::Imagined;

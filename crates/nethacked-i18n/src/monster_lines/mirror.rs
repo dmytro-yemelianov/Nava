@@ -1,5 +1,6 @@
 //! The lines of a mirror: apply.c `use_mirror`.
 
+use crate::imagined::{body_word, Case};
 use nethacked_types::Locale;
 
 use crate::grammar::{an, s_suffix};
@@ -40,13 +41,15 @@ impl Messages {
     }
 
     pub fn cant_see_your_face(uvisage: &str, face: &str, locale: Locale) -> String {
-        let line = {
-            match locale {
-                Locale::En => format!("You can't see your {uvisage} {face}."),
-                Locale::Uk => "Ви не бачите свого обличчя.".into(),
+        match locale {
+            Locale::En => format!("You can't see your {uvisage} {face}."),
+            Locale::Uk if face == "face" => "Ви не бачите свого обличчя.".into(),
+            Locale::Uk => {
+                let face = body_word(face, Case::Accusative);
+                let face = face.unwrap_or("своє обличчя");
+                format!("Ви не можете побачити {face}.")
             }
-        };
-        crate::imagined::body_line(line, locale, "face", face)
+        }
     }
 
     pub fn stiffen_under_your_gaze(locale: Locale) -> &'static str {

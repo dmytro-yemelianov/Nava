@@ -76,7 +76,7 @@ export function runPageFlows(t, lang) {
   test(tag('a page of the turn that ends the game is read before the questions'), () => {
     const session = hero();
     const replies = [
-      { reply: { Done: { observation: { is_game_over: true, pages: [['last words']] } } }, pages: ['one', 'two'] },
+      { reply: { Done: { observation: { is_game_over: true, pages: [['last words']] } } }, before: [['one', 'two']], pages: [] },
       { reply: { Ask: { id: 'q', text: 'Identify?', kind: { YesNo: { choices: 'ynq' } } } }, pages: [] },
     ];
     session.command_json = () => JSON.stringify(replies.shift());
@@ -90,6 +90,90 @@ export function runPageFlows(t, lang) {
     assert.equal(state.overlay, null);
     assert.equal(state.mode, 'prompt');
     assert.ok(seen().includes('Identify?'), seen());
+  });
+
+  // one reply of the engine with two windows (the quest leader's greeting and assignment)
+  const twoWindows = (over, before = [[], []], pages = []) => {
+    const session = hero();
+    const observation = { is_game_over: over, pages: [['first window'], ['second window']] };
+    const replies = [
+      { reply: { Done: { observation } }, before, pages },
+      { reply: { Ask: { id: 'q', text: 'Identify?', kind: { YesNo: { choices: 'ynq' } } } }, pages: [] },
+    ];
+    session.command_json = () => JSON.stringify(replies.shift());
+    keys('.');
+    return replies;
+  };
+  // the key of the touch bar's Escape while a window is open
+  const barEscape = async () => {
+    const { barFor } = await import('./bar.js');
+    const { STR } = await import('./strings.js');
+    const found = barFor(state, STR.bar).keys.find((k) => k.key === 'Escape');
+    assert.ok(found, 'the bar offers Escape');
+    return `<${found.key}>`;
+  };
+
+  for (const by of ['key', 'touch']) {
+    test(tag(`Escape by ${by} closes one window of a turn, not the next`), async () => {
+      twoWindows(false);
+      const escape = async () => keys(by === 'key' ? '<Escape>' : await barEscape());
+      assert.ok(window().includes('first window'), seen());
+      await escape();
+      assert.ok(window().includes('second window'), seen());
+      assert.equal(state.mode, 'overlay');
+      await escape();
+      assert.equal(state.overlay, null);
+      assert.equal(state.mode, 'play');
+    });
+  }
+
+  test(tag('Escape closes one window of the turn that ends the game'), () => {
+    const replies = twoWindows(true, [['one'], ['two']], ['three']);
+    assert.ok(seen().startsWith('\none'), seen());
+    keys(' ', '<Escape>');
+    assert.ok(state.messages[0].startsWith('two'), seen());
+    keys(' ');
+    assert.ok(window().includes('second window'), seen());
+    keys('<Escape>');
+    assert.ok(state.messages[0].startsWith('three'), seen());
+    assert.equal(replies.length, 1, 'the questions wait for the last line');
+    keys(' ');
+    assert.equal(state.mode, 'prompt');
+    assert.ok(seen().includes('Identify?'), seen());
+  });
+
+  // C zap.c, potion.c: a line, the window, a line
+  test(tag('a window opens after the line said before it, and before the next'), () => {
+    hero({ items: [{ name: 'potion of enlightenment' }] });
+    keys('q');
+    keys(state.pending.prompt.kind.Item.candidates[0].letter);
+    const [known, subsides] = lang === 'uk' ? ['себе', 'минає'] : ['self-knowledgeable', 'feeling subsides'];
+    assert.equal(state.messages.length, 1, seen());
+    assert.ok(state.messages[0].includes(known), seen());
+    assert.ok(!seen().includes(subsides), 'the later line waits');
+    keys(' ');
+    assert.ok(state.overlay && !state.messages.length, seen());
+    assert.equal(state.message, '');
+    keys('<Escape>');
+    assert.equal(state.overlay, null);
+    assert.ok(state.message.includes(subsides), seen());
+  });
+
+  test(tag('a zone that changes during a game does not move the time'), async () => {
+    const { startClock } = await import('./start.js');
+    const { hostNow } = await import('./clock.js');
+    const real = Date.prototype.getTimezoneOffset;
+    const zone = () => Math.round((hostNow() - Date.now() / 1000) / 60) * 60;
+    try {
+      Date.prototype.getTimezoneOffset = () => -180;
+      startClock(hero());
+      Date.prototype.getTimezoneOffset = () => -120; // the clocks go back
+      assert.equal(zone(), 3 * 3600);
+      startClock(hero()); // a new or restored game reads it again
+      assert.equal(zone(), 2 * 3600);
+    } finally {
+      Date.prototype.getTimezoneOffset = real;
+    }
   });
 
   test(tag("the fruit's name is asked on the choice's screen, C's default until then"), async () => {
@@ -106,6 +190,10 @@ export function runPageFlows(t, lang) {
     assert.equal(choice.fruitName(), 'хурма');
     choice.choiceDrop();
     assert.equal(choice.fruitName(), 'хурма', 'the next new game keeps it');
+    for (const k of ['%', ...'   ', 'Enter']) choice.choiceKey(k);
+    assert.equal(choice.fruitName(), 'хурма', 'blanks leave the name');
+    for (const k of ['%', ...'apples, pears', 'Enter']) choice.choiceKey(k);
+    assert.equal(choice.fruitName(), 'apple', "the game's name of it");
     choice.choiceKey('%');
     for (const k of [...'slime mold', 'Enter']) choice.choiceKey(k);
     choice.choiceDrop();

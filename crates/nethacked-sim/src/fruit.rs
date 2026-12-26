@@ -80,6 +80,24 @@ fn typed_fruit(typed: &str) -> String {
     }
 }
 
+/// The singular of `pl_fruit`, "candied" where it could be taken for another
+/// food; `foods` are the names of the foods that are known.
+// C: part of `fruitadd` (options.c)
+fn added_name(pl_fruit: &str, foods: &[String]) -> String {
+    let name = nmcpy(&makesingular(pl_fruit));
+    let of_size = &name[globpfx(&name)..];
+    match foods.iter().any(|food| *food == name || food == of_size) || reads_as_food(&name) {
+        true => nmcpy(&format!("candied {name}")),
+        false => name,
+    }
+}
+
+/// The name a new game makes of the typed text: what the choice screen shows.
+// C: options.c optfn_fruit, initoptions_finish; no food's name is known yet
+pub fn new_game_fruit(typed: &str) -> String {
+    added_name(&typed_fruit(typed), &[])
+}
+
 impl Fruits {
     /// C `fruit_from_indx`.
     // C: objnam.c fruit_from_indx
@@ -240,11 +258,7 @@ impl SimulationWorld {
     // C: options.c fruitadd
     fn name_own_fruit(&mut self, replace: Option<i8>, foods: &[String]) {
         let fruits = &mut self.progress.history.fruits;
-        let mut name = nmcpy(&makesingular(&fruits.pl_fruit));
-        let of_size = &name[globpfx(&name)..];
-        if foods.iter().any(|food| *food == name || food == of_size) || reads_as_food(&name) {
-            name = nmcpy(&format!("candied {name}"));
-        }
+        let name = added_name(&fruits.pl_fruit, foods);
         fruits.pl_fruit.clone_from(&name);
         fruits.made = false;
         let replaced = fruits.list.iter_mut().find(|f| Some(f.fid) == replace);

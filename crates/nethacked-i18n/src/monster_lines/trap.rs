@@ -6,6 +6,7 @@ use nethacked_types::Locale;
 
 use crate::equipment::surface_uk;
 use crate::grammar::{an, cap_the, makeplural, the};
+use crate::imagined::{adjective, Case, UkGender};
 use crate::monnam::{mon_nam, monnam_cap, MonsterView};
 use crate::{t_item, Gait, Imagined, Messages};
 
@@ -48,9 +49,39 @@ pub enum Squeeze {
     Sokoban,
 }
 
+/// "твердому замерзлому йогурті": how thick the ice is, by [`ICETYP`]'s
+/// locative `how`, that it is frozen, and the liquid she sees it as.
+fn frozen_uk(how: Option<&str>, liquid: &Imagined, case: Case) -> String {
+    // C's `hliquid` may draw the true word, water
+    let (gender, noun) = match liquid.liquid_noun() {
+        Some(noun) => (noun.gender, noun.form(case)),
+        None if case == Case::Locative => (UkGender::Feminine, "воді"),
+        None if case == Case::Instrumental => (UkGender::Feminine, "водою"),
+        None => (UkGender::Feminine, "вода"),
+    };
+    let how = how.and_then(|upon| upon.strip_suffix("ому"));
+    let how = how.map(|stem| adjective(&format!("{stem}ий"), gender, case) + " ");
+    let frozen = adjective("замерзлий", gender, case);
+    format!("{}{frozen} {noun}", how.unwrap_or_default())
+}
+
 /// The place of `back_on_ground`: `ice` has the ice's words, `on` tells a
 /// surface from a cloud or the air.
-fn back_on_uk(surf: &str, ice: Option<(&str, &str, &str)>, on: bool, over: bool) -> String {
+fn back_on_uk(
+    surf: &str,
+    ice: Option<(&str, &str, &str)>,
+    frozen: Option<Imagined>,
+    on: bool,
+    over: bool,
+) -> String {
+    if let Some(liquid) = frozen.filter(|_| ice.is_some() || surf == "ice") {
+        let (preposit, case) = match over {
+            true => ("над", Case::Instrumental),
+            false => ("на", Case::Locative),
+        };
+        let how = ice.map(|(_, upon, _)| upon);
+        return format!("{preposit} {}", frozen_uk(how, &liquid, case));
+    }
     match surf {
         _ if ice.is_some() => {
             let (_, upon, above) = ice.unwrap_or_default();
@@ -324,7 +355,7 @@ impl Messages {
         let place = match locale {
             Locale::En => {
                 let surf = match surf {
-                    _ if frozen.is_some() => Self::seen_ice(surf, frozen),
+                    _ if frozen.is_some() => Self::seen_ice(surf, frozen, locale),
                     _ if ice.is_some() || surf == "ice" => surf.to_string(),
                     _ if ground => "solid ground".to_string(),
                     "stairs" | "lava" | "bottom" | "air" => the(surf),
@@ -337,17 +368,21 @@ impl Messages {
                 };
                 format!("{preposit} {surf}")
             }
-            Locale::Uk => back_on_uk(surf, ice.copied(), on, over),
+            Locale::Uk => back_on_uk(surf, ice.copied(), frozen, on, over),
         };
         format!("{you_are_back} {place}.")
     }
 
     /// C `ice_descr` (pager.c:634, :646): `ice` is "ice", "thin ice" ..; to a
     /// hallucinating hero it is another liquid that is `frozen`.
-    pub fn seen_ice(ice: &str, frozen: Option<Imagined>) -> String {
-        match frozen {
-            Some(liquid) => ice.replace("ice", &format!("frozen {}", liquid.en())),
-            None => ice.into(),
+    pub fn seen_ice(ice: &str, frozen: Option<Imagined>, locale: Locale) -> String {
+        match (locale, frozen) {
+            (Locale::En, Some(liquid)) => ice.replace("ice", &format!("frozen {}", liquid.en())),
+            (Locale::Uk, Some(liquid)) => {
+                let how = ICETYP.iter().find(|i| i.0 == ice).map(|i| i.1);
+                frozen_uk(how, &liquid, Case::Nominative)
+            }
+            (_, None) => ice.into(),
         }
     }
 
@@ -385,10 +420,14 @@ impl Messages {
     }
 
     /// C `rescued_from_terrain` (trap.c:5044).
-    pub fn find_yourself_on_lava(locale: Locale) -> &'static str {
-        match locale {
-            Locale::En => "You find yourself on top of molten lava.",
-            Locale::Uk => "Ви опиняєтеся на поверхні розплавленої лави.",
+    pub fn find_yourself_on_lava(lava: Imagined, locale: Locale) -> String {
+        match (locale, lava.liquid_noun()) {
+            (Locale::En, _) => format!("You find yourself on top of {}.", lava.en()),
+            (Locale::Uk, Some(liquid)) => {
+                let liquid = liquid.form(Case::Genitive);
+                format!("Ви опиняєтеся на поверхні {liquid}.")
+            }
+            (Locale::Uk, None) => "Ви опиняєтеся на поверхні розплавленої лави.".into(),
         }
     }
 }

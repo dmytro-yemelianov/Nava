@@ -27,6 +27,12 @@ impl BodyPart {
     }
 }
 
+/// C's names of the parts in the table.
+pub(crate) fn body_part_names() -> impl Iterator<Item = &'static str> {
+    let rows = BODY_PARTS.lines().filter(|row| !row.starts_with('#'));
+    rows.filter_map(|row| Some(row.split_once('\t')?.0))
+}
+
 /// The forms of the part C calls `en`; `None` for a predicate.
 pub fn body_part_uk(en: &str) -> Option<BodyPart> {
     let (code, forms) = row(BODY_PARTS, en)?.split_once('\t')?;

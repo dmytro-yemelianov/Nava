@@ -11,7 +11,7 @@ use crate::arms::fired;
 use crate::command::Reply;
 use crate::ending::game_over;
 use crate::getobj::carried_ids;
-use crate::messages::step_messages;
+use crate::messages::{step_messages, step_paged_messages};
 use crate::session::AgentSession;
 
 impl AgentSession {
@@ -24,19 +24,23 @@ impl AgentSession {
     pub(crate) fn act_queue(&mut self, steps: Vec<ActionAst>, shotlimit: Option<u32>) -> Reply {
         let locale = self.world().locale;
         let (mut events, mut messages) = (Vec::new(), Vec::new());
+        let mut page_after = Vec::new();
         for action in steps {
             let action = match action {
                 ActionAst::Fire(dir) => limited_fire(self.world(), dir, shotlimit),
                 action => action,
             };
             let (mut step, go_on) = queued_step(self.world_mut(), action);
-            messages.extend(step_messages(&step, self.world().player_id, locale));
+            let (lines, before) = step_paged_messages(&step, self.world().player_id, locale);
+            page_after.extend(before.iter().map(|n| messages.len() + n));
+            messages.extend(lines);
             events.append(&mut step);
             if !go_on {
                 break;
             }
         }
         self.set_last_events(events);
+        self.set_page_after(page_after);
         self.remember_lines(&messages);
         Reply::Done {
             events: self.last_events.clone(),

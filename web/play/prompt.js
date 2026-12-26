@@ -7,8 +7,11 @@ import { cursorStart, cursorKey } from './cursor.js';
 import { dirOf } from './dirs.js';
 import { moved, pickRows, windowed } from './pick-list.js';
 import { writeSave } from './saves.js';
-import { hostNow } from './start.js';
+import { hostNow } from './clock.js';
 import { addRecord, setEndContext } from './records.js';
+import { openPages, pagesOf, queueWindows, nextPage } from './windows.js';
+
+export { openPages, pagesOf, nextPage };
 
 // A key's command from the engine's table (C `parse`: count digits too).
 export const commandOf = (key) => JSON.parse(wasm.commandForKey(key));
@@ -56,7 +59,7 @@ export function run(command, answers = []) {
     state.message = out.error;
     return;
   }
-  const { reply, pages } = out;
+  const { reply, pages, before = [] } = out;
   state.mode = 'play';
   state.pending = null;
   state.cursor = null;
@@ -70,8 +73,7 @@ export function run(command, answers = []) {
     if (command === 'answer') return;
   } else {
     const { is_game_over: over, pages: windows = [] } = reply.Done.observation;
-    showPages(pages, over, windows);
-    if (!over) openWindows(windows);
+    showPages(pages, over, windows, before);
   }
   askPending();
 }
@@ -91,15 +93,16 @@ export function askPending() {
   run('answer');
 }
 
-// The windows of the turn that ends the game are read before its questions, as
-// the terminal shows them; `play.js` turns them after the lines.
-export function showPages(pages, over, windows = []) {
-  if (over) {
+// The lines and the text windows of a turn, in C's order; those of the turn
+// that ends the game are read before its questions, as the terminal shows them.
+export function showPages(pages, over, windows = [], before = []) {
+  state.overlayNext = [];
+  if (over) state.mode = 'over';
+  if (windows.length) queueWindows(windows, before, pages);
+  else if (over) {
     state.messages = [...pages];
     if (state.messages.length) state.messages[state.messages.length - 1] += ` ${state.session.moreLabel()}`;
-    state.mode = 'over';
-    if (windows.length) openPages(windows.flatMap((lines) => pagesOf(lines)));
-    else if (!state.messages.length) beginEnd();
+    else beginEnd();
   } else {
     // C: the last page stays on the top line and the next key is a command.
     state.messages = pages.slice(0, -1);
@@ -193,35 +196,6 @@ function fitPrompt() {
 }
 
 const answer = (a) => run(state.pending.command, [...state.pending.answers, a]);
-
-// A text window is 22 rows: longer text is paged, each page ends with the hint.
-export function pagesOf(lines, head = []) {
-  const room = ROWS - 2 - head.length - 2;
-  const pages = [];
-  for (let i = 0; i < Math.max(lines.length, 1); i += room) {
-    pages.push([...head, ...lines.slice(i, i + room), '', STR.anyKey]);
-  }
-  return pages;
-}
-
-// The pages the engine told (C's text windows: `^X`, `#conduct`, a passage).
-function openWindows(windows) {
-  if (!windows.length || state.mode !== 'play') return;
-  openPages(windows.flatMap((lines) => pagesOf(lines)));
-  state.mode = 'overlay'; // a question that waits is asked when the window closes
-}
-
-export function openPages(pages) {
-  [state.overlay, ...state.overlayRest] = pages;
-}
-
-// The next page of the open text window; false when it was the last. Escape
-// closes the window at once (wintty.c process_text_window, WIN_CANCELLED).
-export function nextPage(key) {
-  if (key === 'Escape') state.overlayRest = [];
-  state.overlay = state.overlayRest.shift() ?? null;
-  return state.overlay !== null;
-}
 
 // The rows of an item question and the one the player is on; null for any other state.
 export function itemList() {

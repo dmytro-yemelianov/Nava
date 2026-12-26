@@ -17,7 +17,6 @@ use crate::command::{
 use crate::endpages::{conduct_page, genocided_page, overview_page, vanquished_page};
 use crate::getobj::Answers;
 use crate::menus::MenuAsk;
-use crate::messages::step_messages;
 use crate::rip::{death_text, dnum, end_window, hero_name, is_female};
 use crate::session::AgentSession;
 use crate::topten::{rank, record_line, score_page, TopTenEntry};
@@ -108,8 +107,8 @@ impl AgentSession {
     /// C `done(QUIT)`: the game ends where it stands; no time passes.
     pub(crate) fn quit(&mut self) -> Reply {
         let events = self.world_mut().end_game(EndHow::Quit, Killer::default());
-        let messages = step_messages(&events, self.world().player_id, self.world().locale);
         self.set_last_events(events);
+        let messages = self.said();
         self.remember_lines(&messages);
         Reply::Done {
             events: self.last_events.clone(),

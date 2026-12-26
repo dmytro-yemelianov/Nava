@@ -23,7 +23,7 @@ impl Messages {
                 Locale::Uk => "Ваші руки зайняті!".into(),
             }
         };
-        crate::imagined::body_line(line, locale, "hand", hand)
+        crate::imagined::body_line(line, locale, "hands", hand)
     }
 
     pub fn no_strength_to_break(yname: &str, locale: Locale) -> String {
