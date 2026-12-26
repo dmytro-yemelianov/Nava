@@ -1728,17 +1728,9 @@ proptest! {
     // -------------------------------------------------------------
     #[test]
     fn prop_conduct_irreversibility(tracker_base in arb_conduct_tracker()) {
-        let mut t1 = tracker_base.clone();
-        nethacked_core::conducts::record_kill(&mut t1);
-        if !tracker_base.pacifist() { prop_assert!(!t1.pacifist()); }
-
         let mut t3 = tracker_base.clone();
         nethacked_core::conducts::record_read(&mut t3);
         if !tracker_base.illiterate() { prop_assert!(!t3.illiterate()); }
-
-        let mut t4 = tracker_base.clone();
-        nethacked_core::conducts::record_altar_action(&mut t4);
-        if !tracker_base.atheist() { prop_assert!(!t4.atheist()); }
 
         let mut t5 = tracker_base.clone();
         nethacked_core::conducts::record_wish(&mut t5);

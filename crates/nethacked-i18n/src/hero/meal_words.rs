@@ -1,5 +1,8 @@
 //! What a meal says of a thing, a taste or a gift (C eat.c), beside the fixed
 //! lines of `meal.rs`. Names come from the engine, in the nominative.
+use crate::body_parts::body_state_uk;
+use crate::imagined::Case;
+use crate::imagined::UkGender;
 use crate::{capitalize_first, Messages};
 use nethacked_types::Locale;
 
@@ -95,7 +98,10 @@ impl Messages {
     pub fn rather_light_headed(head: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("You feel rather {head}."),
-            Locale::Uk => "Вам трохи паморочиться.".into(),
+            Locale::Uk => {
+                let state = body_state_uk(head, UkGender::Masculine, Case::Instrumental);
+                format!("Ви почуваєтеся трохи {}.", state.as_deref().unwrap_or(head))
+            }
         }
     }
 

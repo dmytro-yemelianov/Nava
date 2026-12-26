@@ -6,7 +6,8 @@ use nethacked_i18n::imagined::{
     bogon_uk, hallu_god_uk, halu_trapname_uk, hcolor_uk, hliquid_uk, BogonForm, Case, Noun,
     UkGender,
 };
-use nethacked_i18n::MonHand;
+use nethacked_i18n::{Messages, MonHand};
+use nethacked_types::Locale;
 
 /// The first column of a table's rows.
 fn keys(table: &'static str) -> Vec<&'static str> {
@@ -148,4 +149,12 @@ fn a_color_agrees_and_declines() {
     assert_eq!(of(Neuter, Nominative), "закручене");
     assert_eq!(of(Plural, Instrumental), "закрученими");
     assert_eq!(hcolor_uk("ecru", Feminine, Genitive).unwrap(), "екрю");
+}
+
+/// C `rottenfood` names the state of the hero's form; Ukrainian does too.
+#[test]
+fn a_rotten_meal_names_the_state_of_her_form() {
+    let said = |head| Messages::rather_light_headed(head, Locale::Uk);
+    assert_eq!(said("light headed"), "Ви почуваєтеся трохи запамороченим.");
+    assert_eq!(said("viscous"), "Ви почуваєтеся трохи в'язким.");
 }

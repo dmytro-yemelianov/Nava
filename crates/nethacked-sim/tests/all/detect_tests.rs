@@ -48,7 +48,7 @@ fn gold_found_far_away_stays_on_the_map() {
     let greedy = "You feel very greedy, and sense gold!";
     assert!(said.iter().any(|l| l == greedy), "{said:?}");
     leave_the_map(&mut w);
-    assert_eq!(w.object_symbol_at(FAR), Some('$'));
+    assert!(w.look_at_object(FAR).unwrap().contains("gold"));
     assert!(w.oc_name_known(K::SCR_GOLD_DETECTION));
 }
 
@@ -60,12 +60,12 @@ fn food_that_is_gone_leaves_the_map() {
     let smells = "Your nose tingles and you smell food.";
     assert!(said.iter().any(|l| l == smells), "{said:?}");
     leave_the_map(&mut w);
-    assert_eq!(w.object_symbol_at(FAR), Some('%'));
+    assert!(w.look_at_object(FAR).unwrap().contains("food"));
     w.arena.items[ration].location = ItemLocation::Limbo;
     let said = read(&mut w, K::SCR_FOOD_DETECTION, Buc::Uncursed);
     let lack = "You sense a lack of food nearby.";
     assert!(said.iter().any(|l| l == lack), "{said:?}");
-    assert_eq!(w.object_symbol_at(FAR), None);
+    assert_eq!(w.look_at_object(FAR), None);
 }
 
 // C: detect.c trap_detect (a confused reader), sense_trap
