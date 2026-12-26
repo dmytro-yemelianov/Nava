@@ -6,7 +6,7 @@ use crate::counts::{currency, uk_n};
 use crate::{makeplural, t_item, Locale, Messages};
 
 /// C `plur(n)`.
-fn plur(n: i64) -> &'static str {
+pub(crate) fn plur(n: i64) -> &'static str {
     if n == 1 {
         ""
     } else {
@@ -15,7 +15,7 @@ fn plur(n: i64) -> &'static str {
 }
 
 /// C `hacklib.c ordin`: "st", "nd", "rd" or "th".
-pub(crate) fn ordin(n: i64) -> &'static str {
+pub fn ordin(n: i64) -> &'static str {
     let d = n % 10;
     if d == 0 || d > 3 || n % 100 / 10 == 1 {
         "th"

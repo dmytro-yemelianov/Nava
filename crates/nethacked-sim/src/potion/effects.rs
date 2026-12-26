@@ -37,7 +37,7 @@ impl SimulationWorld {
         let (blessed, cursed) = (otmp.buc == Buc::Blessed, otmp.buc == Buc::Cursed);
         if (blessed && self.rn2(3) == 0) || (!cursed && self.rn2(6) == 0) {
             say(events, QuaffLine::PerceiveYourself.text(self.locale));
-            // not modelled: the window of enlightenment() (M8)
+            self.magic_enlightenment(events);
             say(events, QuaffLine::AwarenessNormal.text(self.locale));
             self.exercise(Attr::Wis, true, events);
         }

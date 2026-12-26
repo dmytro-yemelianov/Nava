@@ -9,7 +9,7 @@
 
 use nethacked_arena::MApType;
 use nethacked_data::mondata::{nolimbs, type_is_pname};
-use nethacked_data::props::intrinsic::TIMEOUT;
+use nethacked_data::props::intrinsic::{I_SPECIAL, TIMEOUT};
 use nethacked_data::MonsterSpeciesId as M;
 use nethacked_data::Prop;
 use nethacked_i18n::grammar::{the, vtense};
@@ -185,14 +185,30 @@ impl SimulationWorld {
         self.exercise(Attr::Con, false, events);
     }
 
+    /// The game ends by the timeout of `which`, which the page of the end
+    /// tells from an affliction that goes on.
+    // C: timeout.c done_timeout
+    pub(crate) fn done_timeout(
+        &mut self,
+        how: EndHow,
+        which: Prop,
+        killer: Killer,
+        events: &mut Vec<GameEvent>,
+    ) {
+        self.set_intrinsic(which, I_SPECIAL);
+        events.extend(self.end_game(how, killer));
+        if self.ending.game.is_none() {
+            self.clear_intrinsic(which, I_SPECIAL); // life-saved
+        }
+    }
+
     /// nh_timeout's STONED case: the hero is a statue.
     // C: timeout.c nh_timeout (STONED)
     pub(crate) fn stoned_timed_out(&mut self, events: &mut Vec<GameEvent>) {
         let kptr = self.dealloc_killer(Prop::Stoned);
         let killer = kptr.filter(|k| !k.name.is_empty());
         let killer = killer.unwrap_or_else(|| Killer::bare("killed by petrification"));
-        // not modelled: done_timeout's I_SPECIAL, read by the final disclosure (M8)
-        events.extend(self.end_game(EndHow::Stoning, killer));
+        self.done_timeout(EndHow::Stoning, Prop::Stoned, killer, events);
     }
 
     /// C `slimed_to_death(kptr)`: the hero is a green slime.
@@ -215,7 +231,7 @@ impl SimulationWorld {
         self.clear_mvflags(green, kept);
         self.polymon(slime as i32, events);
         self.add_mvflags(green, kept);
-        events.extend(self.end_game(EndHow::TurnedSlime, killer));
+        self.done_timeout(EndHow::TurnedSlime, Prop::Slimed, killer, events);
         if genocided && self.ending.game.is_none() {
             // life-saved; even so, hero still has turned into green slime
             say(events, Messages::slime_genocided(self.locale));
@@ -241,8 +257,10 @@ impl SimulationWorld {
         // done() takes deaths[POISONING] for an empty name
         let kptr = kptr.filter(|k| !k.name.is_empty()).unwrap_or_default();
         let killer = self.illness_killer(kptr);
-        events.extend(self.end_game(EndHow::Poisoning, killer));
-        self.plight.usick_type = 0;
+        self.done_timeout(EndHow::Poisoning, Prop::Sick, killer, events);
+        if self.ending.game.is_none() {
+            self.plight.usick_type = 0;
+        }
     }
 
     /// The name of the illness's killer: a unique monster is `KILLED_BY`,

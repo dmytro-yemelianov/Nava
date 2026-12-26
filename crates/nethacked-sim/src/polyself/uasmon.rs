@@ -168,7 +168,7 @@ impl SimulationWorld {
 
     /// C `context.warntype.speciesidx`.
     // C: part of polyself.c polysense
-    fn warned_species(&self) -> Option<M> {
+    pub(crate) fn warned_species(&self) -> Option<M> {
         [M::PURPLE_WORM, M::BABY_PURPLE_WORM]
             .contains(&self.form_id()?)
             .then_some(M::SHRIEKER)
@@ -176,7 +176,7 @@ impl SimulationWorld {
 
     /// Whether C `context.warntype.polyd` is `M2_HUMAN | M2_ELF`.
     // C: part of polyself.c polysense
-    fn warned_polyd(&self) -> bool {
+    pub(crate) fn warned_polyd(&self) -> bool {
         matches!(self.form_id(), Some(M::VAMPIRE | M::VAMPIRE_LEADER))
     }
 

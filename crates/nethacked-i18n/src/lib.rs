@@ -9,6 +9,7 @@ mod counts;
 mod discoveries;
 mod ending;
 mod endpages;
+mod enlightenment; // the page of ^X and of the end (M8a E1)
 mod equipment;
 mod gait;
 pub mod grammar;
@@ -43,6 +44,11 @@ pub use discoveries::{
     Amnesia, ArmorGlow, BallOops, BallPlace, BallSight, BrowseGoal, Coating, CrystalBallLine,
     DiscoClass, FoodSense, GlowColor, GoldLack, HandGlow, LevelDistance, QuaffLine, RechargeGlow,
     Unreadable,
+};
+pub use ending::ordin;
+pub use enlightenment::{
+    counted, elapsed_time, enlightenment_plain, enlightenment_uk, enlightenment_word, n_times,
+    Phrase,
 };
 pub use equipment::FormRefusal; // what a form cannot wear (M7c Y2)
 pub use equipment::QuantumCat;

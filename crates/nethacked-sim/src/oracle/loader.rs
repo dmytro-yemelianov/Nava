@@ -97,6 +97,7 @@ fn hand_of(t: &Trace) -> Handedness {
         let words = [
             "(weapon in left hand",
             "dominant left hand",
+            "are normally left-handed",
             "are left-handed",
             "were left-handed",
         ];
@@ -113,6 +114,19 @@ fn hand_of(t: &Trace) -> Handedness {
     } else {
         Handedness::Right
     }
+}
+
+/// `u.mhmax` of the form that the script gave her, which C drew before the
+/// log: only the page of enlightenment tells it.
+// C: insight.c basics_enlightenment
+fn form_maximum(t: &Trace) -> Option<i32> {
+    t.events.iter().find_map(|e| match e {
+        TraceEvent::Menu(line) => {
+            let max = line.trim().split_once(" out of ")?.1;
+            max.strip_suffix(" hit points.")?.parse().ok()
+        }
+        _ => None,
+    })
 }
 
 fn alignment(word: &str) -> Alignment {
@@ -203,6 +217,9 @@ pub(super) fn bare_world(t: &Trace) -> SimulationWorld {
         super::hero_from_header(&mut w, t);
     }
     super::deeds::stage(&mut w, &script);
+    if w.hero.mh > 0 {
+        w.hero.mhmax = form_maximum(t).unwrap_or(w.hero.mhmax);
+    }
     w
 }
 
@@ -220,6 +237,8 @@ impl Loader {
                 .skipped
                 .insert(format!("header.role {word}: a Valkyrie stands in"));
         }
+        let base = loader.world.gods.ualignbase;
+        loader.alignbase = (base[0] != base[1]).then_some(base); // the script converted her
         loader
     }
 

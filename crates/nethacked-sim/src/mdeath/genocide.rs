@@ -75,8 +75,8 @@ impl SimulationWorld {
 
     /// The page of C `list_genocided`, nothing when no species is gone.
     /// `both`: the extinct ones too, as at the end of a game.
-    // not modelled: iflags.vanq_sortmode and its menu (set_vanq_order): the
-    // default, by level (M8)
+    // not modelled: flags.vanq_sortmode and its menu (set_vanq_order): the
+    // default, by level (M8a A2)
     // C: insight.c list_genocided
     pub fn genocided_page(&self, both: bool) -> Vec<String> {
         let loc = self.locale;

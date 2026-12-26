@@ -342,15 +342,18 @@ impl SimulationWorld {
         }
     }
 
-    /// `You_feel("%s inside.", udeadinside())`.
     // C: polyself.c udeadinside
-    pub(super) fn feel_dead_inside(&self, events: &mut Vec<GameEvent>) {
-        let how = match self.youmonst_data() {
+    pub(crate) fn udeadinside(&self) -> DeadInside {
+        match self.youmonst_data() {
             Some(d) if weirdnonliving(d) => DeadInside::Empty,
             Some(d) if nonliving(d) => DeadInside::Condemned,
             _ => DeadInside::Dead,
-        };
-        let feel = self.you_feel();
+        }
+    }
+
+    /// `You_feel("%s inside.", udeadinside())`.
+    pub(super) fn feel_dead_inside(&self, events: &mut Vec<GameEvent>) {
+        let (feel, how) = (self.you_feel(), self.udeadinside());
         say(events, &Messages::dead_inside(feel, how, self.locale));
     }
 

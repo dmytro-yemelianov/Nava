@@ -305,8 +305,12 @@ impl SimulationWorld {
     /// saved by life saving loses the amulet.
     // C: timeout.c nh_timeout (STRANGLED)
     fn strangled_timed_out(&mut self, events: &mut Vec<GameEvent>) {
-        // not modelled: done_timeout's I_SPECIAL, read by the final disclosure (M8)
-        events.extend(self.end_game(EndHow::Died, Killer::by("strangulation")));
+        self.done_timeout(
+            EndHow::Died,
+            Prop::Strangled,
+            Killer::by("strangulation"),
+            events,
+        );
         if self.ending.game.is_some() {
             return;
         }

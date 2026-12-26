@@ -9,6 +9,7 @@ crates/nethacked-core/src/generated/
 crates/nethacked-data/src/mondata.rs
 # String tables
 crates/nethacked-i18n/src/lib.rs
+crates/nethacked-i18n/src/enlightenment/uk.rs
 # Parked
 # Test code
 */tests/*

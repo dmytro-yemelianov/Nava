@@ -12,7 +12,7 @@ use nethacked_sim::{is_fake_amulet, is_real_amulet, EndHow, GameEnd, Killer, Sim
 use nethacked_types::{Alignment, Locale};
 
 use crate::command::{refuse, Answer, EndSummary, Plan, Prompt, PromptKind, Reply};
-use crate::endpages::{attributes_page, conduct_page, overview_page, vanquished_page};
+use crate::endpages::{conduct_page, overview_page, vanquished_page};
 use crate::getobj::Answers;
 use crate::messages::step_messages;
 use crate::rip::{death_text, dnum, end_window, hero_name, is_female};
@@ -175,6 +175,7 @@ impl AgentSession {
     /// C `disclose`'s questions, in C's order; the vanquished and genocided
     /// ones only when there is something to list.
     fn questions(&mut self, end: &GameEnd) -> Vec<Question> {
+        let attributes = self.attributes_page(end);
         let w = self.world();
         let q = |key, choices, page| Question { key, choices, page };
         let mut out = Vec::new();
@@ -182,7 +183,7 @@ impl AgentSession {
         if !inventory.is_empty() {
             out.push(q('i', "ynq", inventory));
         }
-        out.push(q('a', "ynq", attributes_page(w, end)));
+        out.push(q('a', "ynq", attributes));
         let vanquished = w.vanquished();
         if !vanquished.is_empty() {
             let choices = if vanquished.len() > 1 { "ynaq" } else { "ynq" };

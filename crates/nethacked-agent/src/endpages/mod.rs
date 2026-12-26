@@ -6,7 +6,6 @@ mod attributes;
 mod conduct;
 mod vanquished;
 
-pub(crate) use attributes::attributes_page;
 pub(crate) use conduct::conduct_page;
 pub(crate) use vanquished::vanquished_page;
 
