@@ -1,6 +1,7 @@
 //! What a scroll tells as it works: C `read.c` `seffect_*` and `wield.c`
 //! `chwepon` of a crysknife, of Magicbane and of too great an enchantment.
 
+use crate::capitalize_first;
 use nethacked_types::Locale;
 
 use crate::grammar::otense;
@@ -236,12 +237,15 @@ impl Messages {
                 (Locale::Uk, HandGlow::BeginPurple | HandGlow::BeginRed) => {
                     format!("Ваші руки починають світитися {}.", hue.glow_uk())
                 }
-                (Locale::Uk, HandGlow::Intensifies) => "Червоне сяйво ваших рук яскравішає.".into(),
+                (Locale::Uk, HandGlow::Intensifies) => {
+                    let glow = capitalize_first(&hue.uk("червоне"));
+                    format!("{glow} сяйво ваших рук яскравішає.")
+                }
                 (Locale::Uk, HandGlow::Brilliant(false)) => {
-                    "Ваші руки світяться яскраво-червоним.".into()
+                    format!("Ваші руки світяться яскраво-{}.", hue.glow_uk())
                 }
                 (Locale::Uk, HandGlow::Brilliant(true)) => {
-                    "Ваші руки світяться ще яскравішим червоним.".into()
+                    format!("Ваші руки світяться ще яскравішим {}.", hue.glow_uk())
                 }
             }
         };
