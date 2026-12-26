@@ -885,6 +885,10 @@ rndmonnam = { rust = "self.rndmonnam()", seen = "crates/nethacked-sim/src/imagin
 trapname = { rust = "self.trapname({0})", seen = "crates/nethacked-sim/src/trap/name.rs trapname" }
 doidtrap = { rust = "self.doidtrap({0}, events)", seen = "crates/nethacked-sim/src/pager/idtrap.rs doidtrap" }
 pronoun_gender = { rust = "self.pronoun_gender({0}, {1})", seen = "crates/nethacked-sim/src/monnam/pronoun.rs pronoun_gender" }
+# From the `map:` lines of report Y1
+self_lookat = { rust = "self.self_lookat()", seen = "crates/nethacked-sim/src/pager/myself.rs self_lookat" }
+senseself = { rust = "self.senseself()", seen = "crates/nethacked-sim/src/pager/myself.rs senseself" }
+deliver_by_window = { rust = "self.deliver_by_window({0}, events)", seen = "crates/nethacked-sim/src/questpgr.rs deliver_by_window" }
 
 [field."struct monst *"]
 # ActorRecord (crates/nethacked-arena/src/lib.rs) through the arena handle

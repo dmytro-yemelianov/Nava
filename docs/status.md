@@ -20,10 +20,10 @@ The board of M7c is in the git history (`897b6836`); its reports are in `~/.cach
 | A1 | deeds | Opus | done | 94 of 94 scenes whole; `71f61a6f2` | the pages are drawn by F1; blind, nude and ascended at the end M8c |
 | A2 | deeds | Opus | done | 23 of 28 scenes whole, the other five played by the agent's test; `71f61a6f2` | the order in use has no mark in the menu (M8c) |
 | E1 | insight | Opus | done | 119 of 121 scenes whole; `80d270432` | the end waits for `disclose` (A2) |
-| E2 | insight | Opus | done | 171 of 175 scenes whole | F227 fixed; F229 |
+| E2 | insight | Opus | done | 175 of 175 scenes whole | F227 and F229 fixed |
 | U1 | surface | Sonnet | done | 701 words in six tables; `bb328b218` | role gods and real monsters have no cases (F1) |
 | Gate 1 review | orchestrator | Opus | done | 9 findings, 7 confirmed and 2 in part | GR34-1 to GR34-9 |
-| Y1 | vision | Opus | running | | |
+| Y1 | vision | Opus | done | GR34-1 to GR34-9 without GR34-7 (F1), F229; `143f94be5` | C's draws for bones after a death (M8c) |
 | Y2 | oracle | Sonnet | done | five more scenes whole, `r1-delphi` cut at a whole command | `water-freeze` keeps its old cut |
 | F1 | surface | Sonnet | running | | |
 | Z1 | sim | Sonnet | waits | | |
