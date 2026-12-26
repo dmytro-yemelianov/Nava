@@ -876,6 +876,15 @@ fruitadd = { rust = "self.fruitadd({0})", seen = "crates/nethacked-sim/src/fruit
 sanitize_name = { rust = "sanitize_name({0})", seen = "crates/nethacked-sim/src/fruit.rs sanitize_name" }
 fruit_from_name = { rust = "fruits.from_name({0}, {1})", seen = "crates/nethacked-sim/src/fruit.rs from_name" }
 fruit_from_indx = { rust = "fruits.from_indx({0})", seen = "crates/nethacked-sim/src/fruit.rs from_indx" }
+# From the `map:` lines of report V-map2
+dosinkring = { rust = "self.dosinkring({0}, events)", seen = "crates/nethacked-sim/src/fountain/sink_ring.rs dosinkring" }
+hcolor = { rust = "self.hcolor({0})", seen = "crates/nethacked-sim/src/imagined.rs hcolor" }
+hliquid = { rust = "self.hliquid({0})", seen = "crates/nethacked-sim/src/imagined.rs hliquid" }
+halu_gname = { rust = "self.halu_gname({0})", seen = "crates/nethacked-sim/src/imagined.rs halu_gname" }
+rndmonnam = { rust = "self.rndmonnam()", seen = "crates/nethacked-sim/src/imagined.rs rndmonnam" }
+trapname = { rust = "self.trapname({0})", seen = "crates/nethacked-sim/src/trap/name.rs trapname" }
+doidtrap = { rust = "self.doidtrap({0}, events)", seen = "crates/nethacked-sim/src/pager/idtrap.rs doidtrap" }
+pronoun_gender = { rust = "self.pronoun_gender({0}, {1})", seen = "crates/nethacked-sim/src/monnam/pronoun.rs pronoun_gender" }
 
 [field."struct monst *"]
 # ActorRecord (crates/nethacked-arena/src/lib.rs) through the arena handle

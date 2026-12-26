@@ -3,7 +3,7 @@
 //! display's stream at each call of C's.
 
 use nethacked_data::display_words::{BOGUSMONS, BOGUSMONS_SIZE, HALLU_GODS, HCOLORS, HLIQUIDS};
-use nethacked_data::monsters::{get_monster_species, pmname, MonGender};
+use nethacked_data::monsters::{get_monster_species, pmname, MonGender}; // static-ok: the text crate asks for a name through `DisplaySource`, which has no world
 use nethacked_data::{get_pantheon_for_role, MonsterSpeciesId, RoleId};
 use nethacked_i18n::monnam::display::{DisplaySource, Helper, Word};
 use nethacked_i18n::Imagined;
@@ -81,7 +81,7 @@ pub(crate) fn rndmonnam(display: &dyn DisplaySource) -> Word {
         return word;
     }
     let own_name = |name: u32| {
-        let ptr = get_monster_species(MonsterSpeciesId(name as u16));
+        let ptr = get_monster_species(MonsterSpeciesId(name as u16)); // static-ok: as above
         ptr.flags.contains(&"pname") || ptr.gen_flags.contains(&"nogen")
     };
     let name = loop {
