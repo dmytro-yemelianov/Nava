@@ -1,0 +1,14 @@
+; e1-vomiting: ^X: vomiting
+@turns
+@want ^(menu|win) 
+@retry 10
+@cap 400
+yn-default n
+setup
+set vomiting 10
+probe
+log on
+key ^X
+key \e
+log off
+probe

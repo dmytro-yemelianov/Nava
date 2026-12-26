@@ -1,0 +1,15 @@
+; e1-start-archeologist-neutral: ^X: start-archeologist-neutral
+@turns
+@want ^(menu|win) .*neutral
+@retry 10
+@role Archeologist
+@align neutral
+@cap 400
+yn-default n
+setup
+probe
+log on
+key ^X
+key \e
+log off
+probe

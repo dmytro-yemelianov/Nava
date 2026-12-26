@@ -1,0 +1,15 @@
+; e1-start-samurai-lawful: ^X: start-samurai-lawful
+@turns
+@want ^(menu|win) .*lawful
+@retry 10
+@role Samurai
+@align lawful
+@cap 400
+yn-default n
+setup
+probe
+log on
+key ^X
+key \e
+log off
+probe

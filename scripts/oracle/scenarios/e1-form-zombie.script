@@ -1,0 +1,16 @@
+; e1-form-zombie: ^X: form-zombie
+@turns
+@want ^(menu|win) 
+@retry 5
+@cap 400
+yn-default n
+setup
+set form human_zombie
+set mh 40
+set mtimedone 500
+probe
+log on
+key ^X
+key \e
+log off
+probe

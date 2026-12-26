@@ -1,0 +1,15 @@
+; e1-start-priest-lawful: ^X: start-priest-lawful
+@turns
+@want ^(menu|win) .*lawful
+@retry 10
+@role Priest
+@align lawful
+@cap 400
+yn-default n
+setup
+probe
+log on
+key ^X
+key \e
+log off
+probe

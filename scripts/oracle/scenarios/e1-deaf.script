@@ -1,0 +1,14 @@
+; e1-deaf: ^X: deaf
+@turns
+@want ^(menu|win) 
+@retry 10
+@cap 400
+yn-default n
+setup
+set deaf 100
+probe
+log on
+key ^X
+key \e
+log off
+probe

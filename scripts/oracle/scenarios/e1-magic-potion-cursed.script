@@ -1,0 +1,15 @@
+; e1-magic-potion-cursed: magic enlightenment by potion-cursed
+@turns
+@want ^(menu|win|msg) 
+@retry 10
+@nowizard
+@cap 400
+yn-default n
+setup
+probe
+log on
+key q
+yn a
+key \e
+log off
+probe

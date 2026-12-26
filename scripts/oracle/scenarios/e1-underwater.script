@@ -1,0 +1,18 @@
+; e1-underwater: ^X: underwater
+@turns
+@want ^(menu|win) .*water
+@retry 10
+@nowizard
+@cap 400
+yn-default n
+setup
+probe
+log on
+key P
+yn a
+key m
+key l
+key ^X
+key \e
+log off
+probe

@@ -1,0 +1,14 @@
+; e1-lycn-werejackal: ^X: lycn-werejackal
+@turns
+@want ^(menu|win) .*werejackal
+@retry 10
+@cap 400
+yn-default n
+setup
+set lycn werejackal
+probe
+log on
+key ^X
+key \e
+log off
+probe

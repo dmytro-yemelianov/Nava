@@ -1,0 +1,2 @@
+-- e1-undead-neutral-can-pray: ^X: undead-neutral-can-pray
+--@include mgroom

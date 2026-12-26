@@ -1,0 +1,17 @@
+; e1-undead-neutral-can-pray: ^X: undead-neutral-can-pray
+@turns
+@want ^(menu|win) 
+@retry 20
+@cap 400
+yn-default n
+setup
+set form human_zombie
+set mh 40
+set mtimedone 500
+set blesscnt 0
+probe
+log on
+key ^X
+key \e
+log off
+probe

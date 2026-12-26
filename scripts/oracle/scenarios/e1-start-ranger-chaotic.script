@@ -1,0 +1,15 @@
+; e1-start-ranger-chaotic: ^X: start-ranger-chaotic
+@turns
+@want ^(menu|win) .*chaotic
+@retry 10
+@role Ranger
+@align chaotic
+@cap 400
+yn-default n
+setup
+probe
+log on
+key ^X
+key \e
+log off
+probe

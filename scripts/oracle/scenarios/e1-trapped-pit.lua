@@ -1,0 +1,2 @@
+-- e1-trapped-pit: ^X: trapped-pit
+--@include mgroom

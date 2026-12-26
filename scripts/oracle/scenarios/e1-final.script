@@ -1,0 +1,21 @@
+; e1-final: ^X: final
+@turns
+@want ^(menu|win) .*were
+@retry 10
+@endgame
+@cap 400
+yn-default n
+setup
+probe
+log on
+key #
+ext quit
+yn y
+yn n
+yn y
+yn n
+yn n
+yn n
+yn n
+log off
+probe

@@ -1,0 +1,16 @@
+; e1-form-days: ^X: form-days
+@turns
+@want ^(menu|win) 
+@retry 10
+@cap 400
+yn-default n
+setup
+set form jackal
+set mh 20
+set mtimedone 9000
+probe
+log on
+key ^X
+key \e
+log off
+probe

@@ -1,0 +1,21 @@
+; e1-two-weapons: ^X: two-weapons
+@turns
+@want ^(menu|win) 
+@retry 10
+@cap 400
+yn-default n
+setup
+set skill two_weapon_combat 2
+probe
+log on
+key w
+yn a
+key x
+key w
+yn b
+key #
+ext twoweapon
+key ^X
+key \e
+log off
+probe

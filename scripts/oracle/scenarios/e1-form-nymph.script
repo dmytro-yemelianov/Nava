@@ -1,0 +1,16 @@
+; e1-form-nymph: ^X: form-nymph
+@turns
+@want ^(menu|win) 
+@retry 5
+@cap 400
+yn-default n
+setup
+set form water_nymph
+set mh 40
+set mtimedone 500
+probe
+log on
+key ^X
+key \e
+log off
+probe
