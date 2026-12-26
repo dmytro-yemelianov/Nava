@@ -332,6 +332,7 @@ impl MutationRoot {
         gender: Option<String>,
         alignment: Option<String>,
         pettype: Option<String>,
+        fruit: Option<String>,
     ) -> async_graphql::Result<StepResultGql> {
         require_mutation_auth(ctx)?;
         let state = ctx.data_unchecked::<AppState>();
@@ -340,7 +341,9 @@ impl MutationRoot {
             "race" => race.as_deref(),
             "gender" => gender.as_deref(),
             "alignment" => alignment.as_deref(),
-            _ => pettype.as_deref(),
+            "pettype" => pettype.as_deref(),
+            "fruit" => fruit.as_deref(),
+            _ => None,
         };
         let name = Some(name.as_deref().unwrap_or("Hero"));
         let choice =

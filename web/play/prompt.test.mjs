@@ -33,6 +33,7 @@ const blank = () => Array.from({ length: 21 }, () => Array.from({ length: 80 }, 
 function session(over = {}) {
   return {
     sent: [],
+    setTime() {},
     command_json(cmd, answers) {
       this.sent.push(JSON.parse(answers));
       return JSON.stringify({ error: 'bad answers: ' + answers });

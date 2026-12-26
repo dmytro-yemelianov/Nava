@@ -1,13 +1,14 @@
 //! What a step drew for a moment and the map does not keep: the path of a
-//! ray and the squares of a blast (C `tmp_at(DISP_BEAM, ...)` to
+//! ray, the squares of a blast and a brief glyph (C `tmp_at(DISP_BEAM, ...)` to
 //! `tmp_at(DISP_END, 0)`). A frontend draws each effect over the map, in
 //! order, then lets it go.
 //!
-//! The engine gives the ray as [`GameEvent::RayDrawn`] and the blast as
-//! [`GameEvent::ExplosionDrawn`].
+//! The engine gives the ray as [`GameEvent::RayDrawn`], the blast as
+//! [`GameEvent::ExplosionDrawn`] and the rest as [`GameEvent::BriefDrawn`].
 
 use nethacked_data::symbols::{cmap, MAP_SYMS};
-use nethacked_sim::{Coord, GameEvent};
+use nethacked_sim::events::BriefGlyph;
+use nethacked_sim::{Coord, GameEvent, SimulationWorld};
 use serde::{Deserialize, Serialize};
 
 use crate::screen::{Cell, CellKind};
@@ -23,6 +24,9 @@ pub enum ScreenEffect {
     /// explosion symbols (`S_expl_tl` to `S_expl_br`) and the colour of its
     /// kind (`explode_color`).
     Explosion { squares: Vec<(Coord, Cell)> },
+    /// A glyph shown on some squares for a moment: a shield's sparkle, or a
+    /// symbol, monster or object.
+    Brief { squares: Vec<(Coord, Cell)> },
 }
 
 impl ScreenEffect {
@@ -30,14 +34,16 @@ impl ScreenEffect {
     /// cell: a frontend draws an effect by this, not by its variant.
     pub fn squares(&self) -> &[(Coord, Cell)] {
         match self {
-            ScreenEffect::Ray { squares } | ScreenEffect::Explosion { squares } => squares,
+            ScreenEffect::Ray { squares }
+            | ScreenEffect::Explosion { squares }
+            | ScreenEffect::Brief { squares } => squares,
         }
     }
 
     /// The same effect with no colour, as the Rogue level shows it.
     // C: display.c reset_glyphmap
     pub(crate) fn uncolour(&mut self) {
-        let (Self::Ray { squares } | Self::Explosion { squares }) = self;
+        let (Self::Ray { squares } | Self::Explosion { squares } | Self::Brief { squares }) = self;
         squares.iter_mut().for_each(|(_, c)| c.color = NO_COLOR);
     }
 }
@@ -108,8 +114,40 @@ fn explosion_cell(expltype: u8, part: u8) -> Cell {
     }
 }
 
+/// The one cell of a brief effect. A shield's sparkle is the first of its four
+/// symbols: the effect is not animated here.
+// C: display.c shieldeff, tmp_at, flash_glyph_at
+fn brief_cell(world: &SimulationWorld, glyph: BriefGlyph) -> Cell {
+    let (ch, color, kind) = match glyph {
+        BriefGlyph::Shield => map_glyph(cmap::S_ss1),
+        BriefGlyph::Cmap(n) => map_glyph(usize::from(n)),
+        BriefGlyph::Monster(n) => {
+            let (ch, color) = crate::screen::species_glyph(world, i32::from(n));
+            (ch, color, CellKind::Monster)
+        }
+        BriefGlyph::Object(n) => {
+            let (ch, color) = world.otyp_glyph(u32::from(n));
+            (ch, color, CellKind::Object)
+        }
+    };
+    Cell {
+        ch,
+        kind,
+        color,
+        pet: false,
+    }
+}
+
+/// A map symbol by its C `enum screen_symbols` number; a blank past the table.
+fn map_glyph(n: usize) -> (char, u8, CellKind) {
+    let (ch, color) = MAP_SYMS
+        .get(n)
+        .map_or((' ', NO_COLOR), |s| (s.symbol, s.color));
+    (ch, color, CellKind::Zap)
+}
+
 /// The effects of the events of a step, in order.
-pub fn effects_of(events: &[GameEvent]) -> Vec<ScreenEffect> {
+pub fn effects_of(events: &[GameEvent], world: &SimulationWorld) -> Vec<ScreenEffect> {
     events
         .iter()
         .filter_map(|e| match e {
@@ -122,7 +160,39 @@ pub fn effects_of(events: &[GameEvent]) -> Vec<ScreenEffect> {
                     .map(|&(c, part)| (c, explosion_cell(*expltype, part)))
                     .collect(),
             }),
+            GameEvent::BriefDrawn { glyph, squares } => {
+                let cell = brief_cell(world, *glyph);
+                Some(ScreenEffect::Brief {
+                    squares: squares.iter().map(|&c| (c, cell)).collect(),
+                })
+            }
             _ => None,
         })
         .collect()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_brief_effect_shows_its_glyph_on_every_square() {
+        let session = crate::AgentSession::new(1).unwrap();
+        let squares = vec![Coord::new_unchecked(3, 4), Coord::new_unchecked(5, 4)];
+        let of = |glyph| {
+            let squares = squares.clone();
+            let event = GameEvent::BriefDrawn { glyph, squares };
+            effects_of(&[event], session.world()).remove(0)
+        };
+        let shield = of(BriefGlyph::Shield);
+        assert_eq!(shield.squares().len(), 2);
+        assert_eq!(
+            (shield.squares()[0].1.ch, shield.squares()[1].1.color),
+            ('0', 12)
+        );
+        let newt = of(BriefGlyph::Monster(
+            nethacked_data::MonsterSpeciesId::NEWT.0,
+        ));
+        assert_eq!(newt.squares()[0].1.ch, ':');
+    }
 }

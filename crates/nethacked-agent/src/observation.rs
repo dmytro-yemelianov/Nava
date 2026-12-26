@@ -32,9 +32,25 @@ pub struct GameObservation {
     pub ascii_map: String,
     pub last_events: Vec<GameEvent>,
     pub is_game_over: bool,
+    /// The pages of the last step, which C shows in a window (`^X`, `#conduct`,
+    /// a novel's passage): each its title, if it has one, and its lines.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub pages: Vec<Vec<String>>,
     /// The question the engine waits on; answer it with the `answer` action.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub question: Option<Box<nethacked_sim::question::QuestionView>>,
+}
+
+/// The pages of a step's events.
+pub fn pages_of(events: &[GameEvent]) -> Vec<Vec<String>> {
+    let page = |e: &GameEvent| match e {
+        GameEvent::Page { title, lines } => {
+            let head = (!title.is_empty()).then(|| title.clone());
+            Some(head.into_iter().chain(lines.iter().cloned()).collect())
+        }
+        _ => None,
+    };
+    events.iter().filter_map(page).collect()
 }
 
 /// Detailed inspection of a specific tile.

@@ -4,10 +4,7 @@
 use crate::cursor::{position_step, PosStep};
 use crate::endgame::run_end_flow;
 use crate::keys::{local_key, LocalKey};
-use crate::modals::{
-    draw_menu_items, menu_page_lines, show_conducts_modal, show_help_modal, show_item_list,
-    show_page,
-};
+use crate::modals::{draw_menu_items, menu_page_lines, show_help_modal, show_item_list, show_page};
 use crate::prompts::{answer_for_input, key_char, PromptInput, PromptStep};
 use crate::render::{render, toggle, top_width, SHOW_EXP, SHOW_TIME};
 use crate::saves::write_save;
@@ -145,7 +142,6 @@ fn run_extended(stdout: &mut Stdout, app: &mut App) -> io::Result<()> {
     let name = line.trim();
     match name {
         "" => {}
-        "conduct" => show_conducts_modal(stdout, app.session.world())?,
         _ => match command_for_name(name) {
             Some(cmd) => run_command(stdout, app, cmd)?,
             None => app.message = unknown_command_text(name, app.locale()),
@@ -169,6 +165,9 @@ fn run_command(stdout: &mut Stdout, app: &mut App, cmd: Command) -> io::Result<(
                 ..
             } => {
                 show_messages(stdout, app, &messages)?;
+                for page in &observation.pages {
+                    show_page(stdout, page, &app.session.more_label())?;
+                }
                 if observation.is_game_over {
                     run_end_flow(stdout, app)?;
                 }

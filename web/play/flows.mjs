@@ -10,6 +10,7 @@ import { runTerrainFlows } from './terrain-flows.mjs';
 import { runLevelFlows } from './level-flows.mjs';
 import { runEndFlows } from './end-flows.mjs';
 import { runMagicFlows } from './magic-flows.mjs';
+import { runPageFlows } from './pages-flows.mjs';
 
 export async function setup(lang) {
   const web = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -96,7 +97,10 @@ function harness({ wasm, state, commandOf, runCommand, promptKey, extKey, startE
   function press(key) {
     if (state.messages.length) state.messages.shift();
     else if (state.mode === 'overlay') {
-      if (!nextPage(key)) state.mode = 'play';
+      if (!nextPage(key)) {
+        state.mode = 'play';
+        askPending();
+      }
     } else if (state.mode === 'prompt' && state.overlay && state.pending.kind !== 'Page') nextPage(key);
     else if (state.mode === 'prompt') (state.pending.ext ? extKey : promptKey)(key);
     else if (key === '#') startExt();
@@ -144,6 +148,7 @@ export async function runFlows(lang) {
   runLevelFlows(t, lang);
   runEndFlows(t, lang);
   runMagicFlows(t, lang);
+  runPageFlows(t, lang);
   const { wasm, state, hero, keys, id, seen, menuLines, menuHeadings, through } = t;
   const carried = () => JSON.parse(state.session.get_inventory_json());
   const names = () => carried().map((r) => r.name || r.display_name || '').join('\n');

@@ -81,6 +81,20 @@ impl Chooser {
         self.choice.pettype = pettype;
     }
 
+    /// The name of her fruit, as she types it; empty leaves C's default.
+    // C: options.c optfn_fruit
+    pub fn set_fruit(&mut self, fruit: &str) {
+        self.choice.fruit = fruit.to_string();
+    }
+
+    /// The name of her fruit, C's default while she has typed none.
+    pub fn fruit(&self) -> &str {
+        match self.choice.fruit.as_str() {
+            "" => nethacked_sim::fruit::DEFAULT_FRUIT,
+            typed => typed,
+        }
+    }
+
     /// Her name, without the suffixes.
     pub fn name(&self) -> &str {
         &self.choice.name

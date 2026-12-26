@@ -69,6 +69,18 @@ impl WasmChoice {
         step_name(self.chooser.step())
     }
 
+    /// Her fruit's name as typed; empty leaves C's default.
+    #[wasm_bindgen(js_name = setFruit)]
+    pub fn set_fruit(&mut self, fruit: &str) {
+        self.chooser.set_fruit(fruit);
+    }
+
+    /// The name of her fruit, C's default while she has typed none.
+    #[wasm_bindgen(js_name = fruit)]
+    pub fn fruit(&self) -> String {
+        self.chooser.fruit().to_string()
+    }
+
     #[wasm_bindgen(js_name = setPet)]
     pub fn set_pet(&mut self, pet: &str) -> Result<(), JsValue> {
         self.chooser.set_pet(pettype(pet)?);
