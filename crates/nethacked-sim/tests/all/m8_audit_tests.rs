@@ -24,7 +24,7 @@ mod pack_hero;
 #[path = "support/walk.rs"]
 mod walk;
 
-use pack_hero::act;
+use pack_hero::{act, index};
 use walk::{at, give, grant, room, set_trap, spawn, HERO};
 
 const EAST: Coord = Coord::new_unchecked(HERO.0 + 1, HERO.1);
@@ -183,4 +183,36 @@ fn a_leashed_pet_comes_along_by_a_trap() {
         assert_eq!((w.hero_coord(), off), (at(7, 7), 1), "{once}");
         assert!(hunger < 100, "{once} {hunger}");
     }
+}
+
+// C: dothrow.c throwit: the limit of the weak is 5 of u.mh in another form,
+// 10 of u.uhp in her own, and none on the Plane of Air
+#[test]
+fn a_weak_hero_drops_what_is_too_heavy_to_throw() {
+    let drops = |form: Option<M>, hp: u32, plane: bool| {
+        let mut w = room();
+        if plane {
+            made::stand_at(&mut w, "air");
+        }
+        let me = w.player_id;
+        if let Some(form) = form {
+            w.hero.set_form(usize::from(form.0), 30, 500);
+        }
+        (w.arena.actors[me].hp, w.arena.actors[me].max_hp) = (hp, 30);
+        let chain = give(&mut w, me, K::IRON_CHAIN);
+        w.arena.items[chain].weight = 1500;
+        let throw = ActionAst::Throw {
+            item: index(&w, chain),
+            count: Some(1),
+            shotlimit: None,
+            dir: Some(nethacked_sim::Direction::East),
+        };
+        let said = act(&mut w, throw);
+        assert!(!w.invent().contains(&chain), "{said:?}");
+        said.iter().any(|l| l.contains("so little stamina"))
+    };
+    assert!(drops(None, 7, false));
+    assert!(!drops(None, 7, true));
+    assert!(!drops(Some(M::HILL_ORC), 7, false));
+    assert!(drops(Some(M::HILL_ORC), 4, false));
 }

@@ -216,13 +216,17 @@ impl SimulationWorld {
         true
     }
 
-    /// A weak hero burdened by the missile drops it (dothrow.c:1550-1560).
+    /// A weak hero burdened by the missile drops it, but not on the Plane of
+    /// Air.
+    // C: dothrow.c throwit
     fn little_stamina(&mut self, wobj: &WeaponObj, shot: &mut Shot, events: &mut Vec<GameEvent>) {
         let Some(p) = self.arena.actors.get(self.player_id) else {
             return;
         };
-        let weak = p.hp < 10 && p.hp != p.max_hp && wobj.owt > p.hp * 2;
-        if !(weak && (shot.dx != 0 || shot.dy != 0 || shot.dz < 1)) {
+        // the player actor's hp is C's u.mh in another form
+        let few = if self.hero.upolyd() { 5 } else { 10 };
+        let weak = p.hp < few && p.hp != p.max_hp && wobj.owt > p.hp * 2;
+        if self.is_airlevel() || !(weak && (shot.dx != 0 || shot.dy != 0 || shot.dz < 1)) {
             return;
         }
         let tier = self.calc_capacity(i64::from(wobj.owt));
@@ -232,17 +236,6 @@ impl SimulationWorld {
             self.exercise(Attr::Con, false, events);
             (shot.dx, shot.dy, shot.dz) = (0, 0, 1);
         }
-    }
-
-    /// C `AutoReturn(o, wmsk)`: the wielded aklys, a Valkyrie's wielded
-    /// Mjollnir (whose strength the caller checks) and any boomerang.
-    // C: dothrow.c AutoReturn
-    pub(super) fn auto_return(&self, obj: ItemId, wmsk: WornMask) -> bool {
-        let otyp = self.otyp(obj);
-        let mjollnir = self.is_art(Some(obj), "ART_MJOLLNIR")
-            && self.role_is(nethacked_data::RoleId::Valkyrie);
-        (wmsk.intersects(WornMask::W_WEP) && (otyp == Some(K::AKLYS) || mjollnir))
-            || otyp == Some(K::BOOMERANG)
     }
 
     /// Up or down (dothrow.c throwit): a returning missile comes back
