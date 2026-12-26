@@ -18,6 +18,7 @@ use crate::events::GameEvent;
 use crate::helpless::{MultiReason, NoMoveMsg};
 use crate::mtrap::mintrapflags::{FORCETRAP, TOOKPLUNGE};
 use crate::mtravel::levels::helpless;
+use crate::props::effects::Teleds;
 use crate::question::MagicAsk;
 use crate::sight::UTrapType;
 use crate::spell::cast::Casting;
@@ -284,7 +285,7 @@ impl SimulationWorld {
             return true; // C: done() does not come back
         }
         // hurtle_step moved her there, but the effects of landing are left
-        self.teleds_by(isok(x, y).unwrap_or(u), false, events);
+        self.teleds_by(isok(x, y).unwrap_or(u), Teleds::NO_FLAGS, events);
         self.nomul_wake(1, false);
         self.moveloop.multi_reason = Some(MultiReason::JumpingAround);
         self.moveloop.nomovemsg = Some(NoMoveMsg::Silent);

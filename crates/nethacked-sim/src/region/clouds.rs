@@ -18,7 +18,7 @@ use crate::mdeath::KilledHow;
 use crate::monmove::flags::PoisonGas;
 use crate::monmove::lined::M_SEEN_POISON;
 use crate::props::accessible_at;
-use crate::props::effects::dist2;
+use crate::props::effects::{dist2, Teleds};
 use crate::splev::selection::Selection;
 use crate::throw::isok;
 use crate::trap::parts::Part;
@@ -355,7 +355,7 @@ impl SimulationWorld {
             None if n == 0 => say(events, Messages::cloud_has_dissipated(self.locale)),
             _ => {
                 // several clouds or one without an end
-                self.safe_teleds(false, events);
+                self.safe_teleds(Teleds::NO_FLAGS, events);
                 // perhaps there was no safe place for her
                 if self.region_danger() {
                     let turns = self.d(4, 4) + 4;

@@ -11,6 +11,7 @@ use crate::end::{EndHow, Killer};
 use crate::events::GameEvent;
 use crate::mklev::coord_of;
 use crate::peace::alignment_type;
+use crate::props::effects::Teleds;
 use crate::splev::themes::LuaThemeGroup;
 use crate::steed::Dismount;
 use crate::world::{maybe_half_phys, say, SimulationWorld};
@@ -222,7 +223,7 @@ impl SimulationWorld {
         say(events, Messages::mysterious_force_surrounds(self.locale));
         self.mysterious_force_count += self.rn2(diff as u32 + 2);
         if newlevel == uz {
-            self.safe_teleds(false, events);
+            self.safe_teleds(Teleds::NO_FLAGS, events);
             let _ = self.next_to_u(events);
         }
         Some(newlevel.dlevel as usize)

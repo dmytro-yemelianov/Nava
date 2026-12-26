@@ -22,6 +22,38 @@ use crate::throw::closed_door;
 use crate::trap::pits::is_hole;
 use crate::world::{say, SimulationWorld};
 
+/// C's flags of `teleds` and `safe_teleds` (hack.h).
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub(crate) struct Teleds {
+    /// C `TELEDS_ALLOW_DRAG`: she may drag the ball to the next square.
+    allow_drag: bool,
+    /// C `TELEDS_TELEPORT`: she is told that she materializes.
+    is_teleport: bool,
+}
+
+impl Teleds {
+    /// C `TELEDS_NO_FLAGS`.
+    pub(crate) const NO_FLAGS: Self = Self {
+        allow_drag: false,
+        is_teleport: false,
+    };
+    /// C `TELEDS_ALLOW_DRAG`.
+    pub(crate) const ALLOW_DRAG: Self = Self {
+        allow_drag: true,
+        is_teleport: false,
+    };
+    /// C `TELEDS_TELEPORT`.
+    pub(crate) const TELEPORT: Self = Self {
+        allow_drag: false,
+        is_teleport: true,
+    };
+    /// C `TELEDS_ALLOW_DRAG | TELEDS_TELEPORT`.
+    pub(crate) const DRAG_TELEPORT: Self = Self {
+        allow_drag: true,
+        is_teleport: true,
+    };
+}
+
 /// C `isok(x, y)`: column 0 is never on the map.
 fn isok(x: i64, y: i64) -> Option<Coord> {
     (x >= 1 && y >= 0).then(|| Coord::new(x as usize, y as usize))?
@@ -70,7 +102,7 @@ impl SimulationWorld {
         if let Some(scroll) = scroll {
             self.learnscroll(scroll);
         }
-        self.safe_teleds(true, events);
+        self.safe_teleds(Teleds::TELEPORT, events);
         false
     }
 
@@ -119,19 +151,19 @@ impl SimulationWorld {
             return;
         }
         say(events, Messages::tele_sorry(self.locale));
-        self.safe_teleds(true, events);
+        self.safe_teleds(Teleds::TELEPORT, events);
     }
 
-    /// C `safe_teleds(teleds_flags)`, `is_teleport` for TELEDS_TELEPORT: 40 random tries for a spot
+    /// C `safe_teleds(teleds_flags)`: 40 random tries for a spot
     /// `teleok` takes, then the spots around the hero in shuffled rings,
     /// then the first one with a trap. Returns whether she moved.
     // C: teleport.c safe_teleds
-    pub(crate) fn safe_teleds(&mut self, is_teleport: bool, events: &mut Vec<GameEvent>) -> bool {
+    pub(crate) fn safe_teleds(&mut self, flags: Teleds, events: &mut Vec<GameEvent>) -> bool {
         for _ in 0..40 {
             let nux = self.rnd(COLNO as u32 - 1) as i64;
             let nuy = self.rn2(ROWNO as u32) as i64;
             if let Some(c) = isok(nux, nuy).filter(|c| self.teleok(*c, false, events)) {
-                self.teleds_by(c, is_teleport, events);
+                self.teleds_by(c, flags, events);
                 return true;
             }
         }
@@ -145,7 +177,7 @@ impl SimulationWorld {
         let mut backupspot = None;
         for c in candy {
             if self.teleok(c, false, events) {
-                self.teleds_by(c, is_teleport, events);
+                self.teleds_by(c, flags, events);
                 return true;
             }
             if backupspot.is_none()
@@ -156,7 +188,7 @@ impl SimulationWorld {
             }
         }
         if let Some(c) = backupspot {
-            self.teleds_by(c, is_teleport, events);
+            self.teleds_by(c, flags, events);
             return true;
         }
         false
@@ -223,26 +255,26 @@ impl SimulationWorld {
     /// C `teleds(nux, nuy, TELEDS_TELEPORT)`.
     // C: teleport.c teleds
     pub fn teleds(&mut self, c: Coord, events: &mut Vec<GameEvent>) {
-        self.teleds_by(c, true, events);
+        self.teleds_by(c, Teleds::TELEPORT, events);
     }
 
     /// C `teleds(nux, nuy, TELEDS_ALLOW_DRAG)`: the hero crawls to `c`.
     // C: teleport.c teleds
     pub(crate) fn teleds_drag(&mut self, c: Coord, events: &mut Vec<GameEvent>) {
-        self.teleds_by(c, false, events);
+        self.teleds_by(c, Teleds::ALLOW_DRAG, events);
     }
 
     /// C `teleds(nux, nuy, teleds_flags)`: the hero lands at `c`, with "You
     /// materialize in a different location!" for a teleport (C's
     /// `flags.verbose` being on).
     // C: teleport.c teleds
-    pub(crate) fn teleds_by(&mut self, c: Coord, is_teleport: bool, events: &mut Vec<GameEvent>) {
+    pub(crate) fn teleds_by(&mut self, c: Coord, flags: Teleds, events: &mut Vec<GameEvent>) {
         let in_vault = self.vault_occupied(cstr(&self.hero_rooms.urooms)) != 0;
         let vault_guard = if in_vault { self.findgd() } else { None };
         if self.plight.utraptype == UTrapType::BuriedBall {
             self.buried_ball_to_punishment(events); // unearth it
         }
-        let bc_moves = self.teleds_ball(c, is_teleport, events);
+        let bc_moves = self.teleds_ball(c, flags, events);
         self.reset_utrap(false, events);
         let was_swallowed = self.plight.uswallow;
         self.set_ustuck(None); // clears uswallow
@@ -263,7 +295,7 @@ impl SimulationWorld {
         self.see_monsters(events);
         self.nomul();
         self.vision_recalc(); // vision before effects
-        if is_teleport {
+        if flags.is_teleport {
             say(events, Messages::materialize(c == old, self.locale));
         }
         // if terrain type changes, levitation or flying might become blocked
@@ -289,7 +321,7 @@ impl SimulationWorld {
     fn teleds_ball(
         &mut self,
         c: Coord,
-        is_teleport: bool,
+        flags: Teleds,
         events: &mut Vec<GameEvent>,
     ) -> Option<bool> {
         if !self.punished() || self.ball_is_free() {
@@ -297,7 +329,7 @@ impl SimulationWorld {
         }
         let far = self.hero_coord().chebyshev_distance(c) > 1;
         let loaded = self.hero_encumbrance() > EncumbranceTier::Burdened;
-        let allow_drag = !is_teleport && !loaded && !far;
+        let allow_drag = flags.allow_drag && !loaded && !far;
         let ball = self.ball_on_floor();
         if allow_drag || ball.is_some_and(|b| b.chebyshev_distance(c) <= 2) {
             return Some(allow_drag);

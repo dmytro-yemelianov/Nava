@@ -18,6 +18,10 @@ use crate::turn_rest::TurnStage;
 use crate::world::{say, SimulationWorld};
 
 mod tele;
+#[cfg(test)]
+mod tele_tests;
+
+pub(crate) use tele::Teleds;
 
 /// C `WARNCOUNT - 1` (display.h): the highest warning level, `5`.
 const MAX_WARNING: u32 = 5;

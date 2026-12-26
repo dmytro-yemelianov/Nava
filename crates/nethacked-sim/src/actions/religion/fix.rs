@@ -12,6 +12,7 @@ use crate::attack_state::PlnMsg;
 use crate::attributes::Attr;
 use crate::end::EndHow;
 use crate::events::GameEvent;
+use crate::props::effects::Teleds;
 use crate::sight::UTrapType;
 use crate::trap::parts::Part;
 use crate::world::{say, SimulationWorld};
@@ -93,7 +94,7 @@ impl SimulationWorld {
             STRANGLED => self.fix_strangled(events),
             LAVA => {
                 // teleport should always succeed, but if not, just untrap them
-                if !self.safe_teleds(false, events) {
+                if !self.safe_teleds(Teleds::NO_FLAGS, events) {
                     self.reset_utrap(true, events);
                 }
                 // Dissolved: the pending cause of death had it not been cured
@@ -213,7 +214,7 @@ impl SimulationWorld {
     // C: part of `fix_worst_trouble` (pray.c)
     fn fix_stuck_in_wall(&mut self, events: &mut Vec<GameEvent>) {
         // no control, but works on no-teleport levels
-        if self.safe_teleds(false, events) {
+        if self.safe_teleds(Teleds::NO_FLAGS, events) {
             self.pray_say(PrayerLine::SurroundingsChange, events);
             return;
         }
