@@ -41,8 +41,17 @@ pub(super) fn magic_command(
         "+" => Command::Act(ActionAst::KnownSpells),
         "^E" => Command::WizDetect,
         "^W" => Command::WizWish,
+        "^X" => Command::Act(ActionAst::Attributes),
         "a" => return applied(answers, world),
         "E" => return engraving(answers, world),
+        // Escape as a command does nothing: it closed the window before it
+        "\\e" => Command::Inventory,
+        "Q" => Command::Act(ActionAst::Quiver(
+            world.invent()[index_of(answers.first(), world)?],
+        )),
+        // C: pager.c doidtrap, do_look
+        "^" => Command::NotPorted("doidtrap", "M8a V2"),
+        ";" => Command::NotPorted("do_look", "M8a V2"),
         "#" => return extended_magic(answers, world),
         "i" => return dipped_into(answers, world),
         _ => return None,
@@ -118,8 +127,48 @@ fn extended_magic(answers: &[&str], world: &SimulationWorld) -> Option<Command> 
         "ext invoke" => Command::Act(ActionAst::Invoke(index_of(answers.get(1), world)?)),
         "ext terrain" => Command::Act(ActionAst::Terrain),
         "ext genocided" => Command::Act(ActionAst::ListGenocided),
+        "ext conduct" => Command::Act(ActionAst::Conduct),
+        "ext vanquished" => Command::Act(ActionAst::Vanquished),
+        "ext chronicle" => Command::Act(ActionAst::Chronicle),
+        "ext twoweapon" => Command::Act(ActionAst::TwoWeapon),
+        "ext levelchange" => {
+            Command::LevelChange(answers.get(1)?.strip_prefix("line ")?.parse().ok()?)
+        }
+        "ext name" => return named(answers, world),
+        // C: end.c disclose, whose questions the frontends ask
+        "ext quit" => Command::NotPorted("disclose", "M8a A2"),
         _ => return None,
     })
+}
+
+/// `#name` of an object she carries, or of one on the floor under her.
+// C: do_name.c docallcmd
+fn named(answers: &[&str], world: &SimulationWorld) -> Option<Command> {
+    Some(Command::Act(match *answers.get(1)? {
+        "pick i" => ActionAst::NameItem {
+            item: index_of(answers.get(2), world)?,
+            name: answers.get(3)?.strip_prefix("line ")?.to_string(),
+        },
+        "pick f" => ActionAst::CallFloor {
+            name: String::new(),
+            at: None,
+        },
+        "pick m" => return Some(Command::NameMonster),
+        _ => return None,
+    }))
+}
+
+/// The square and the name of `#name` on a monster: what the cursor picked
+/// (`at x y`) and the line.
+// C: do_name.c do_mgivenname
+pub(super) fn square_and_name(replies: &[String]) -> Option<(Coord, &str)> {
+    let mut square = replies
+        .iter()
+        .find_map(|r| r.strip_prefix("at "))?
+        .split(' ');
+    let at = Coord::new(square.next()?.parse().ok()?, square.next()?.parse().ok()?)?;
+    let name = replies.iter().find_map(|r| r.strip_prefix("line "))?;
+    Some((at, name))
 }
 
 /// `#ride`: towards the direction C read, or off the steed when it asked
@@ -211,9 +260,14 @@ pub(super) fn browses(m: &str) -> bool {
     ];
     let goals = goals.map(|goal| goal.text(Locale::En));
     let any = Messages::anything_of_interest(Locale::En);
+    // C: do_name.c namefloorobj, its getpos
+    let object = "object on map";
+    // C: do_name.c do_mgivenname, its getpos
+    let monster = "the monster you want to name";
     m.strip_prefix("Move cursor to ").is_some_and(|goal| {
         let mut goals = goals.iter().chain([&any]);
         goals.any(|known| goal.starts_with(known))
+            || [object, monster].iter().any(|own| goal.starts_with(own))
     })
 }
 

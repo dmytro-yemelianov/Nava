@@ -1,0 +1,21 @@
+; r2-fruit-shop: the price a shop offers for the named fruit
+@turns
+@want ^(msg|ask) [^\n]*offers[^\n]*papaya
+@retry 30
+yn-default n
+setup
+set fruit papaya
+probe
+log on
+key ^W
+line papaya
+keys kkk
+keys ss
+key k
+key h
+key d
+yn a
+yn y
+key i
+log off
+probe

@@ -1,0 +1,15 @@
+; v2-genocide-class: genocide of a class while hallucinating
+@turns
+@want ^msg [^\n]*(Wiped out|genocid)
+@retry 30
+yn-default n
+setup
+set hallu 100
+probe
+log on
+key r
+yn a
+line j
+key s
+log off
+probe

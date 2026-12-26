@@ -11,15 +11,18 @@
 use std::collections::BTreeSet;
 
 use nethacked_core::ActionAst;
+use nethacked_i18n::monnam::display::{Helper, Word};
 use nethacked_i18n::{Locale, Messages};
 
 use super::calls::{DiffKind, Touched};
 use super::loader::Loader;
+use super::words::has_words;
 use super::{Draw, Trace, TraceEvent};
 use crate::world::SimulationWorld;
 
 mod keys;
 mod magic_keys;
+mod pages;
 mod play;
 mod replies;
 mod setup;
@@ -27,6 +30,7 @@ use keys::{
     answers_after, asked_replies, cursor_moved, cursor_reply, group_action, is_answer, is_prefix,
     is_setup, picked, travel_action, travel_picking, Command,
 };
+use pages::{compared, shows_a_page};
 use play::play;
 use setup::{ends_at_die, looked, set_up, told_of_her_load};
 
@@ -110,6 +114,9 @@ struct Turns {
     actual: Option<SimulationWorld>,
     group: Vec<String>,
     draws: Vec<Draw>,
+    /// The command's imagined words; `replay_words` when the trace has any.
+    words: Vec<(Helper, Word)>,
+    replay_words: bool,
     msgs: Vec<String>,
     touched: Touched,
     /// Where in the group the cursor's keys begin, after C asked where to teleport.
@@ -167,6 +174,14 @@ impl Turns {
         }
     }
 
+    /// Notes a line of a window that is a page's.
+    fn note_window(&mut self, line: &str, menu: bool) {
+        let line = line.trim_end();
+        if !self.touched.outlived && shows_a_page(&self.group, menu) && compared(line) {
+            self.msgs.push(line.to_string());
+        }
+    }
+
     /// [`Self::close`] with a command of the trace still to come: a replay
     /// that stops with nothing against it stopped at a death she outlived.
     fn close_before_more(&mut self) -> bool {
@@ -178,13 +193,9 @@ impl Turns {
         goes_on
     }
 
-    /// The group is over: play it and compare.
-    fn close(&mut self) -> bool {
-        if self.group.is_empty() {
-            return true;
-        }
-        let (command, turn) = (self.report.commands, self.start_turn);
-        self.report.commands += 1;
+    /// The keys of the group and the answers C's questions were given, the
+    /// square of a cursor among them.
+    fn take_group(&mut self) -> (Vec<String>, Vec<String>) {
         let mut group = std::mem::take(&mut self.group);
         let mut replies = asked_replies(&group);
         if let Some(from) = self.cursor.take() {
@@ -192,6 +203,30 @@ impl Turns {
             replies.extend(self.cursor_answer(&keys));
             replies.extend(answers_after(keys));
         }
+        (group, replies)
+    }
+
+    /// Notes what C said or drew at `e`, an event that changes no state.
+    fn note_event(&mut self, e: &TraceEvent) {
+        let playing = !self.group.is_empty() && !self.touched.outlived;
+        match e {
+            TraceEvent::Rng(d) if playing => self.draws.push(d.clone()),
+            TraceEvent::Win(m) => self.note_window(m, false),
+            TraceEvent::Menu(m) => self.note_window(m, true),
+            TraceEvent::Msg(m) => self.note_line(m),
+            TraceEvent::Word(helper, word) if playing => self.words.push((*helper, word.clone())),
+            _ => {}
+        }
+    }
+
+    /// The group is over: play it and compare.
+    fn close(&mut self) -> bool {
+        if self.group.is_empty() {
+            return true;
+        }
+        let (command, turn) = (self.report.commands, self.start_turn);
+        self.report.commands += 1;
+        let (group, mut replies) = self.take_group();
         let actual = self.actual.get_or_insert_with(|| looked(&self.exp.world));
         let (draws, msgs) = (
             std::mem::take(&mut self.draws),
@@ -201,7 +236,12 @@ impl Turns {
             // C's own lines make the world; its draws and messages are not a command's
             self.exp.end_group();
             (*actual, self.touched) = (set_up(&self.exp.world, &group, draws), Touched::default());
+            self.words.clear();
             return true;
+        }
+        let words = std::mem::take(&mut self.words);
+        if self.replay_words {
+            actual.display.replay_words(words);
         }
         let travel = travel_action(&group, &self.exp.world).map(|a| (Command::Act(a), 0));
         let travels = travel.is_some();
@@ -294,6 +334,8 @@ pub fn replay_turns_from(t: &Trace, prepare: impl Fn(&mut SimulationWorld)) -> T
         actual: None,
         group: Vec::new(),
         draws: Vec::new(),
+        words: Vec::new(),
+        replay_words: has_words(t),
         msgs: Vec::new(),
         touched: Touched::default(),
         cursor: None,
@@ -327,17 +369,7 @@ pub fn replay_turns_from(t: &Trace, prepare: impl Fn(&mut SimulationWorld)) -> T
         }
         match s.exp.apply_event(e) {
             Some(line) => s.touched.note(&line),
-            None => match e {
-                TraceEvent::Rng(d) if !s.group.is_empty() && !s.touched.outlived => {
-                    s.draws.push(d.clone())
-                }
-                // the window of `#genocided`, which the engine says line by line
-                TraceEvent::Win(m) if s.group.iter().any(|g| g == "ext genocided") => {
-                    s.msgs.push(m.trim_end().to_string());
-                }
-                TraceEvent::Msg(m) => s.note_line(m),
-                _ => {}
-            },
+            None => s.note_event(e),
         }
     }
     if s.report.difference.is_none() && s.report.stopped.is_none() {

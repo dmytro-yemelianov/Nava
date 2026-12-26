@@ -1,4 +1,4 @@
-//! M7a's and M7b's traces (those with the `@magic` fields), each replayed by
+//! M7a's and M7b's traces (those with the `@magic` fields) and M8a's, each replayed by
 //! `replay_turns_from`: how far it goes and what stops it, against
 //! `tests/oracle/magic/<card>.tsv` (the choice of a hero by `replay_choice`), a file a card so that the lanes of wave 1
 //! change their own. A row is the trace, then `whole`, `dies` (agrees up to
@@ -27,7 +27,7 @@ const ROOT: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/../../tests/oracle");
 /// The card of a trace, by the first word of its name.
 fn card_of(name: &str) -> &'static str {
     let first = name.split('-').next().unwrap_or(name);
-    let cards: [(&str, &[&str]); 24] = [
+    let cards: [(&str, &[&str]); 32] = [
         ("B1", &["ball", "field", "moon"]),
         ("S1", &["spell", "jump"]),
         ("P1", &["pray", "angry"]),
@@ -54,6 +54,15 @@ fn card_of(name: &str) -> &'static str {
         ("T1", &["t1"]),
         ("T2", &["t2"]),
         ("T3", &["t3"]),
+        // M8a's, by the card of wave 1; `walk` is `walk-hallu`'s, the pronouns' and V2's
+        ("M8a-V1", &["v1"]),
+        ("M8a-V2", &["v2", "walk"]),
+        ("M8a-R1", &["r1"]),
+        ("M8a-R2", &["r2"]),
+        ("M8a-A1", &["a1"]),
+        ("M8a-A2", &["a2"]),
+        ("M8a-E1", &["e1"]),
+        ("M8a-E2", &["e2"]),
     ];
     let found = cards.iter().find(|c| c.1.contains(&first));
     found
@@ -76,12 +85,21 @@ fn outcome(r: &TurnReport) -> String {
     }
 }
 
-/// The traces whose hero's line has the `@magic` fields.
+/// M8a's scenes, which have no `@magic` fields, by the first word of their names.
+const M8A: [&str; 8] = ["v1", "v2", "r1", "r2", "a1", "a2", "e1", "e2"];
+
+/// The traces whose hero's line has the `@magic` fields, and M8a's.
 fn magic_traces() -> Vec<String> {
     let files = std::fs::read_dir(format!("{ROOT}/traces")).expect("the traces");
+    let m8a = |p: &std::path::Path| {
+        let name = p.file_name().and_then(|n| n.to_str()).unwrap_or_default();
+        name.split_once('-')
+            .is_some_and(|(first, _)| M8A.contains(&first))
+    };
     let mut names: Vec<String> = files
         .map(|e| e.expect("a file").path())
-        .filter(|p| std::fs::read_to_string(p).is_ok_and(|t| t.contains(" spells=[")))
+        .filter(|p| p.extension().is_some_and(|x| x == "trace"))
+        .filter(|p| m8a(p) || std::fs::read_to_string(p).is_ok_and(|t| t.contains(" spells=[")))
         .filter_map(|p| p.file_stem().map(|s| s.to_string_lossy().into_owned()))
         .collect();
     names.sort();

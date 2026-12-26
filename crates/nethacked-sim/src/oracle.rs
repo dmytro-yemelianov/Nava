@@ -4,6 +4,8 @@
 
 use std::collections::{BTreeMap, VecDeque};
 
+use nethacked_i18n::monnam::display::{Helper, Word};
+
 use crate::progress::{A_CHA, A_CON, A_DEX, A_INT, A_STR, A_WIS};
 use crate::world::SimulationWorld;
 
@@ -13,6 +15,7 @@ mod block;
 mod calls;
 mod choice;
 mod compare;
+mod deeds;
 mod endgame;
 mod hero;
 mod hero_forms;
@@ -35,6 +38,7 @@ mod state;
 mod tables;
 mod terrain;
 mod turns;
+mod words;
 
 pub use adapters::stub_call;
 pub use attack_fields::floor_order;
@@ -98,6 +102,8 @@ pub enum TraceEvent {
         tag: String,
         text: String,
     },
+    /// `word <helper> "<result>"`: an imagined word C's helper returned.
+    Word(Helper, Word),
 }
 
 /// The tags of [`TraceEvent::State`].
@@ -175,7 +181,10 @@ fn parse_line(t: &mut Trace, line: &str) -> Result<(), String> {
         "step" => parse_step(&text).ok_or("bad step line")?,
         "draws" => TraceEvent::Draws(text.parse().map_err(|_| "bad draws line")?),
         "probe" => TraceEvent::Probe(text),
-        "word" => return Ok(()), // imagined words (M8a): O2 replays them
+        "word" => {
+            let (helper, word) = words::parse_word(&text).ok_or("bad word line")?;
+            TraceEvent::Word(helper, word)
+        }
         t if STATE_TAGS.contains(&t) => TraceEvent::State {
             tag: t.to_string(),
             text,

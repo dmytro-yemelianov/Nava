@@ -141,15 +141,19 @@ fn dungeon_of(seed: u64, mut game: SimulationWorld) -> Dungeon {
     dungeon
 }
 
-/// The kit plays in the debug mode, except where the scenario says `@nowizard`. No line of a
-/// trace tells that, so it is read from the scenario itself.
-fn plays_without_debug_mode(scenario: &str) -> bool {
+/// The scenario's script; "" when there is none.
+fn script_of(scenario: &str) -> String {
     let dir = concat!(
         env!("CARGO_MANIFEST_DIR"),
         "/../../scripts/oracle/scenarios"
     );
-    std::fs::read_to_string(format!("{dir}/{scenario}.script"))
-        .is_ok_and(|script| script.lines().any(|line| line.trim() == "@nowizard"))
+    std::fs::read_to_string(format!("{dir}/{scenario}.script")).unwrap_or_default()
+}
+
+/// The kit plays in the debug mode, except where the scenario says `@nowizard`. No line of a
+/// trace tells that, so it is read from the scenario itself.
+fn plays_without_debug_mode(script: &str) -> bool {
+    script.lines().any(|line| line.trim() == "@nowizard")
 }
 
 /// The hero of the trace's header on an empty level: no pet, no pack, no
@@ -172,7 +176,8 @@ pub(super) fn bare_world(t: &Trace) -> SimulationWorld {
     if let Some(seed) = t.header.get("seed").and_then(|s| s.parse().ok()) {
         w.dungeon = dungeon_of(seed, w.clone());
     }
-    w.play_mode = if plays_without_debug_mode(h("scenario")) {
+    let script = script_of(h("scenario"));
+    w.play_mode = if plays_without_debug_mode(&script) {
         PlayMode::Normal
     } else {
         PlayMode::Debug
@@ -197,6 +202,7 @@ pub(super) fn bare_world(t: &Trace) -> SimulationWorld {
     if t.header.contains_key("hp") {
         super::hero_from_header(&mut w, t);
     }
+    super::deeds::stage(&mut w, &script);
     w
 }
 

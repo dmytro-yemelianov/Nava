@@ -1,0 +1,50 @@
+//! The lines of the pages (C's windows), compared line by line as the
+//! messages are: a `Page` event is its title, if it has one, and its lines.
+
+use nethacked_i18n::{Locale, Messages};
+use nethacked_types::DoorState;
+
+use crate::events::GameEvent;
+
+/// C's line of the time played, which the kit's clock does not tell alike.
+// C: insight.c basics_enlightenment
+const ELAPSED: &str = "Total elapsed playing time ";
+
+/// Whether the lines of a `win` (or, with `menu`, a `menu`) window of this
+/// command are a page's: the other windows are the frontend's.
+pub(super) fn shows_a_page(group: &[String], menu: bool) -> bool {
+    let commands: &[&str] = match menu {
+        true => &["key ^X"],
+        false => &[
+            "ext chat", // the Oracle's major consultation
+            "ext chronicle",
+            "ext conduct",
+            "ext genocided",
+            "ext vanquished",
+            "key ^W", // the lines of a quest artifact she wishes for
+        ],
+    };
+    group.iter().any(|g| commands.contains(&g.as_str()))
+}
+
+/// Whether the line is compared.
+pub(super) fn compared(line: &str) -> bool {
+    !line.trim_start().starts_with(ELAPSED)
+}
+
+/// The lines of the screen an event is: the frontends word a door's own event.
+pub(super) fn lines_of(event: &GameEvent, locale: Locale) -> Vec<&str> {
+    match event {
+        GameEvent::LogMessage { text } => vec![text],
+        GameEvent::Page { title, lines } => {
+            let title = Some(title).filter(|t| !t.is_empty());
+            title.into_iter().chain(lines).map(String::as_str).collect()
+        }
+        GameEvent::DoorToggled { new_state, .. } => match new_state {
+            DoorState::Open => vec![Messages::door_opens(locale)],
+            DoorState::Closed => vec![Messages::door_closes(locale)],
+            _ => Vec::new(),
+        },
+        _ => Vec::new(),
+    }
+}

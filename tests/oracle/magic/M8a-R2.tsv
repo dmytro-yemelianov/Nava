@@ -1,0 +1,40 @@
+r2-fruit-apple	differs Message	1
+r2-fruit-apple-juice	whole	3
+r2-fruit-apple-throw	differs Message	1
+r2-fruit-blessed	differs Message	1
+r2-fruit-blessed-juice	whole	3
+r2-fruit-blessed-throw	whole	6
+r2-fruit-candy	differs Message	1
+r2-fruit-candy-juice	whole	3
+r2-fruit-candy-throw	whole	6
+r2-fruit-corpse	differs Draw	0
+r2-fruit-corpse-juice	differs Message	0
+r2-fruit-corpse-throw	differs Draw	0
+r2-fruit-ctrl	differs Draw	0
+r2-fruit-ctrl-juice	differs Message	0
+r2-fruit-ctrl-throw	differs Draw	0
+r2-fruit-cursed-apple	differs Draw	0
+r2-fruit-cursed-apple-juice	differs Message	0
+r2-fruit-cursed-apple-throw	differs Draw	0
+r2-fruit-default	differs Message	1
+r2-fruit-default-juice	whole	3
+r2-fruit-default-throw	differs Message	1
+r2-fruit-empty	differs Draw	0
+r2-fruit-empty-juice	differs Message	0
+r2-fruit-empty-throw	differs Draw	0
+r2-fruit-forty	differs Draw	0
+r2-fruit-forty-juice	differs Message	0
+r2-fruit-forty-throw	differs Draw	0
+r2-fruit-hallu	whole	3
+r2-fruit-ies	differs Message	0
+r2-fruit-ies-juice	whole	3
+r2-fruit-ies-throw	differs Message	0
+r2-fruit-number	differs Draw	0
+r2-fruit-number-juice	differs Message	0
+r2-fruit-number-throw	differs Draw	0
+r2-fruit-pipe	differs Message	1
+r2-fruit-pipe-juice	whole	3
+r2-fruit-pipe-throw	differs Message	1
+r2-fruit-renamed	differs Message	0
+r2-fruit-shop	whole	10
+r2-two-fruits	differs Draw	0

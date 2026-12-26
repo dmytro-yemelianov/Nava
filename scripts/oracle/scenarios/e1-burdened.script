@@ -1,0 +1,12 @@
+; e1-burdened: ^X: burdened by iron chains
+@turns
+@want ^(menu|win) [^\n]*(burdened|stressed|strained)
+@retry 30
+yn-default n
+setup
+probe
+log on
+key ^X
+key \e
+log off
+probe

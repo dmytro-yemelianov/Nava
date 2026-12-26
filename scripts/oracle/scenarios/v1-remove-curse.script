@@ -1,0 +1,26 @@
+; v1-remove-curse: remove curse on a cursed saddle while hallucinating
+@turns
+@want ^word hcolor [^\n]*@ seffect_remove_curse
+@retry 40
+@nowizard
+yn-default n
+setup
+identify
+set saddle pony
+monset pony frozen 30
+set level 14
+probe
+log on
+key #
+ext ride
+yn l
+set confused 30
+key r
+yn a
+set confused 0
+set hallu 100
+key r
+yn a
+key s
+log off
+probe

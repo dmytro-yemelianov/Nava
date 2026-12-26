@@ -1,0 +1,15 @@
+; v1-drawbridge: a wand of opening at a drawbridge over a moat
+@turns
+@want ^word hliquid [^\n]*@ destroy_drawbridge
+@retry 30
+yn-default n
+setup
+set hallu 100
+probe
+log on
+key z
+yn a
+yn l
+key s
+log off
+probe

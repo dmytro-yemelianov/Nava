@@ -5,21 +5,65 @@ use std::panic::{catch_unwind, AssertUnwindSafe};
 
 use nethacked_core::energy::NORMAL_SPEED;
 use nethacked_core::ActionAst;
-use nethacked_i18n::{Locale, Messages};
-use nethacked_types::DoorState;
 
 use super::super::calls::{DiffKind, Touched};
 use super::super::compare::compare_state;
 use super::super::loader::Loader;
+use super::super::words::words_left;
 use super::super::Draw;
 use super::keys::Command;
+use super::pages::{compared, lines_of};
 use super::replies::{self, without_debug};
 use super::{magic_keys, setup};
 use crate::events::GameEvent;
 use crate::polyself::POLY_CONTROLLED;
 use crate::world::SimulationWorld;
+use nethacked_i18n::Messages;
+use nethacked_types::MAXULEV;
 
 pub(super) type Found = Option<(Option<u32>, DiffKind, String, Option<&'static str>)>;
+
+/// The events of a command that is over at once: no action of the engine and
+/// no question follows it.
+fn answered_here(
+    actual: &mut SimulationWorld,
+    command: &Command,
+    replies: &[String],
+) -> Option<Vec<GameEvent>> {
+    let mut events = Vec::new();
+    match command {
+        Command::Look => {
+            actual.look_here(0, false, &mut events); // C: invent.c dolook
+        }
+        Command::Inventory => {}
+        // its window is the frontend's, but for the line of an empty pack
+        // C: invent.c ddoinv
+        Command::Pack => {
+            if actual.invent().is_empty() && actual.ending.gold_oid.is_none() {
+                let text = Messages::not_carrying_anything(actual.locale);
+                events.push(GameEvent::LogMessage { text: text.into() });
+            }
+        }
+        Command::NameMonster => {
+            if let Some((at, name)) = magic_keys::square_and_name(replies) {
+                actual.do_mgivenname(at, name, &mut events);
+            }
+        }
+        Command::WizDetect => {
+            actual.findit(&mut events);
+        }
+        Command::ToAstral => return Some(magic_keys::to_astral(actual)),
+        // C: wizcmds.c wiz_level_change
+        Command::LevelChange(level) => {
+            while actual.hero_level() < (*level).min(MAXULEV) {
+                actual.pluslvl(false, &mut events);
+            }
+            actual.progress.level_max = actual.hero_level();
+        }
+        _ => return None,
+    }
+    Some(events)
+}
 
 /// The hero's command, after C's `m` prefix when `forced`. C reads no
 /// command while the hero is helpless (allmain.c:379-387, 532-536): the turns
@@ -33,6 +77,9 @@ fn step(
 ) -> Vec<GameEvent> {
     let mut events = Vec::new();
     setup::energy_without_speed(actual);
+    if let Some(events) = answered_here(actual, &command, replies) {
+        return events;
+    }
     let debug_polyself = matches!(command, Command::Polyself);
     let action = match command {
         Command::Act(action) => Some(action),
@@ -43,20 +90,10 @@ fn step(
             actual.prorate_movement(&mut speed);
             None
         }
-        Command::Look => {
-            actual.look_here(0, false, &mut events); // C: invent.c dolook
-            return events;
-        }
-        Command::Inventory => return events, // its window is the frontend's
-        Command::WizDetect => {
-            actual.findit(&mut events);
-            return events;
-        }
         Command::WizWish => {
             actual.wiz_wish(forced);
             None
         }
-        Command::ToAstral => return magic_keys::to_astral(actual),
         Command::WizCast(otyp) => {
             let start = actual.begin_hero_action();
             if actual.dowizcast(otyp, &mut events) {
@@ -65,7 +102,7 @@ fn step(
             actual.end_hero_action(start, false, &mut events);
             None
         }
-        Command::NotPorted(..) => unreachable!("the replay stops before it"),
+        _ => unreachable!("answered above, or the replay stops before it"),
     };
     events.extend(match action {
         Some(action) if forced => actual.step_menu_requested(action),
@@ -112,18 +149,14 @@ pub(super) fn play(
         }
     };
     let stub = stub(actual);
-    if actual.tape_left() > 0 {
-        return Some((
-            None,
-            DiffKind::Draw,
-            format!("C made {} draws Rust did not", actual.tape_left()),
-            stub,
-        ));
+    if let Some((kind, text)) = left_over(actual) {
+        return Some((None, kind, text, stub));
     }
     let loc = actual.locale;
     // the trace's lines have no space at their end
-    let lines = events.iter().filter_map(|e| line_of(e, loc));
-    let mut rust: Vec<&str> = lines.map(str::trim_end).collect();
+    let lines = events.iter().flat_map(|e| lines_of(e, loc));
+    let lines = lines.map(str::trim_end).filter(|l| compared(l));
+    let mut rust: Vec<&str> = lines.collect();
     let dead = actual.game_end().is_some();
     if dead && touched.outlived {
         rust.truncate(msgs.len()); // C's `really_done` did not run
@@ -147,20 +180,17 @@ pub(super) fn play(
     first.map(|d| (monster_of(&d.text), d.kind, d.text, stub))
 }
 
+/// What C's side of the command still holds: an imagined word or a draw
+/// that Rust did not ask for.
+fn left_over(actual: &mut SimulationWorld) -> Option<(DiffKind, String)> {
+    if let Some(text) = words_left(actual) {
+        return Some((DiffKind::Word, text));
+    }
+    let draws = actual.tape_left();
+    (draws > 0).then(|| (DiffKind::Draw, format!("C made {draws} draws Rust did not")))
+}
+
 /// The id of the monster a difference is about.
 fn monster_of(text: &str) -> Option<u32> {
     text.strip_prefix("mon ")?.split(' ').next()?.parse().ok()
-}
-
-/// The line of the screen an event is: the frontends word a door's own event.
-fn line_of(event: &GameEvent, locale: Locale) -> Option<&str> {
-    match event {
-        GameEvent::LogMessage { text } => Some(text),
-        GameEvent::DoorToggled { new_state, .. } => match new_state {
-            DoorState::Open => Some(Messages::door_opens(locale)),
-            DoorState::Closed => Some(Messages::door_closes(locale)),
-            _ => None,
-        },
-        _ => None,
-    }
 }
