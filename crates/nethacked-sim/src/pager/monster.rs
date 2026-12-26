@@ -4,12 +4,14 @@
 
 use nethacked_arena::{ActorId, MApType};
 use nethacked_data::mondata::{ceiling_hider, digests, hides_under, is_hider};
+use nethacked_data::MonsterDef;
 use nethacked_dungeon::{Posed, Shown as Imagined};
 use nethacked_i18n::monnam::look::{Attitude, Held, Hidden, MonsterLook, SeenBy, Still};
 use nethacked_i18n::monnam::{distant_monnam, mon_nam, Article};
 use nethacked_i18n::{an, objnam, Messages};
 use nethacked_types::{Alignment, Coord, Locale, TrapType};
 
+use super::ObjGlyph;
 use crate::makemon::STRAT_WAITMASK;
 use crate::mdeath::sticks;
 use crate::mturn::swap::tame;
@@ -192,13 +194,16 @@ impl SimulationWorld {
     /// C `mhidden_description(mon, MHID_PREFIX | MHID_ARTICLE | MHID_REGION)`
     /// of a monster the hero sees as itself: what it plays or where it hides.
     /// Its cloud is `MonsterLook::in_cloud`.
-    // not modelled: "something" for an object mimic on a square not remembered as an
-    // object: the memory keeps no mimic's object (M8c)
     // C: pager.c mhidden_description
     pub(crate) fn mhidden_description(&mut self, mon: ActorId) -> Option<Hidden> {
         let m = &self.arena.actors[mon];
         let at = m.coord;
         match m.mon.m_ap_type {
+            MApType::Object if self.hallucination() => {
+                return Some(Hidden::Mimicking(self.imagined_disguise(at)))
+            }
+            // not modelled: "something" for an object mimic on a square not
+            // remembered as an object, to a hero who sees the truth (M8c)
             MApType::Furniture | MApType::Object => {
                 return Some(Hidden::Mimicking(self.disguise(mon)))
             }
@@ -210,10 +215,36 @@ impl SimulationWorld {
         let def = self.ruleset.monster_for_actor(m);
         Some(match def {
             Some(d) if hides_under(d) => Hidden::Under(self.remembered_object_name(at)),
-            Some(d) if is_hider(d) => Hidden::On((!ceiling_hider(d)).then(|| self.surface(at))),
-            Some(d) if d.glyph == ';' && self.is_pool(at) => Hidden::MurkyWater, // S_EEL
-            _ => Hidden::Hiding,
+            Some(d) => self.hidden_openly(d, at),
+            None => Hidden::Hiding,
         })
+    }
+
+    /// Where a hidden creature that hides under no object is.
+    // C: part of `mhidden_description` (pager.c)
+    pub(super) fn hidden_openly(&self, def: &MonsterDef, at: Coord) -> Hidden {
+        if is_hider(def) {
+            Hidden::On((!ceiling_hider(def)).then(|| self.surface(at)))
+        } else if def.glyph == ';' && self.is_pool(at) {
+            Hidden::MurkyWater // S_EEL
+        } else {
+            Hidden::Hiding
+        }
+    }
+
+    /// What a mimic at `at` plays to a hallucinating hero: the object that
+    /// she remembers there, a random one if she has seen the mimic so, else
+    /// what she took it for before; "something" if none.
+    // C: part of `mhidden_description` (pager.c)
+    fn imagined_disguise(&mut self, at: Coord) -> String {
+        let glyph = match self.level.imagined_objects.get(&at).copied() {
+            Some(shown) => self.glyph_object(shown),
+            None => self.remembered_pose(at).and_then(|p| self.posed_object(p)),
+        };
+        match glyph {
+            Some(glyph) => self.name_from_map(glyph, at),
+            None => Messages::something(self.locale).into(),
+        }
     }
 
     /// The simple name of the object the hero remembers at `at`, made for
@@ -221,12 +252,18 @@ impl SimulationWorld {
     // C: part of `mhidden_description` (pager.c), objfrommap
     fn remembered_object_name(&mut self, at: Coord) -> Option<String> {
         let glyph = self.remembered_object(at)?;
+        Some(self.name_from_map(glyph, at))
+    }
+
+    /// The simple name of the object that `glyph` stands for, with "a" for one.
+    // C: part of `mhidden_description` (pager.c), objfrommap
+    pub(super) fn name_from_map(&mut self, glyph: ObjGlyph, at: Coord) -> String {
         let obj = self.object_from_map(glyph, at);
         let name = objnam::simpleonames(&obj.view, self.locale);
-        Some(match (self.locale, obj.view.quan) {
+        match (self.locale, obj.view.quan) {
             (Locale::En, 1) => an(&name),
             _ => name,
-        })
+        }
     }
 
     /// C `look_at_monster`'s `monbuf`: the ways the hero perceives `mon`,

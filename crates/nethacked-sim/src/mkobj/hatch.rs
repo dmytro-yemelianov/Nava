@@ -2,7 +2,7 @@
 
 use nethacked_arena::{ActorId, ItemId, ItemLocation};
 use nethacked_data::MonsterSound as Ms;
-use nethacked_i18n::monnam::{a_monnam, m_monnam};
+use nethacked_i18n::monnam::{a_monnam, m_monnam, EXACT_NAME};
 use nethacked_i18n::{an, ing_suffix, makeplural, HatchedFrom, Messages};
 use nethacked_types::Coord;
 
@@ -122,7 +122,7 @@ impl SimulationWorld {
         siblings: bool,
         events: &mut Vec<GameEvent>,
     ) -> bool {
-        let name = m_monnam(&self.monster_view(mon), self.locale);
+        let name = m_monnam(&self.exact_view(mon, EXACT_NAME), self.locale);
         let who = match siblings {
             true => format!("some {}", makeplural(&name)),
             false => an(&name),

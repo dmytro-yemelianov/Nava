@@ -1081,14 +1081,6 @@ impl Messages {
         }
     }
 
-    /// C `self_lookat`: "%s called %s".
-    pub fn called(what: &str, name: &str, locale: Locale) -> String {
-        match locale {
-            Locale::En => format!("{what} called {name}"),
-            Locale::Uk => format!("{} на ім'я {name}", tn(what, locale)),
-        }
-    }
-
     /// C `test_move` (hack.c:1147): "You can't move diagonally into an intact
     /// doorway." Shown under water; elsewhere C needs `mention_walls`, off.
     pub fn no_diagonal_into_doorway(locale: Locale) -> &'static str {

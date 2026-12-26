@@ -469,7 +469,7 @@ impl SimulationWorld {
             let article = if tame { Article::Your } else { Article::A };
             let suppress = EXACT_NAME | SUPPRESS_NAME;
             let who = x_monnam(
-                &view,
+                &self.exact_view(mon, suppress),
                 article,
                 Some("hurtling"),
                 suppress,

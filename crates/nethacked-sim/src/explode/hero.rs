@@ -26,7 +26,7 @@ impl SimulationWorld {
         // a scroll of fire
         if self.options.verbose && (b.kind < 0 || b.olet != scroll) {
             if b.do_hallu {
-                (b.str, b.unmorphed) = (self.imagined_explosion(None), None);
+                b.str = self.imagined_explosion(None);
             }
             let line = Messages::you_caught_in_explosion(b.told(), self.locale);
             say(events, &line);
@@ -85,8 +85,12 @@ impl SimulationWorld {
     fn boom_hero_dies(&mut self, b: &Boom, caught: Option<usize>, events: &mut Vec<GameEvent>) {
         let (uhim, uhis) = (self.uhim(), self.uhis());
         let killer = if b.olet == MON_EXPLODE {
-            // whatever the blast was called when she saw it, or did not
-            Killer::an(b.killer.as_deref().unwrap_or(&b.str))
+            // typed: C compares the text, !strcmp(str, "explosion"): an unseen
+            // blast that no hallucination has named since (explode.c explode)
+            match b.str == "explosion" {
+                true => Killer::an(&b.str),
+                false => Killer::an(b.killer.as_deref().unwrap_or(&b.str)),
+            }
         } else if b.olet == TRAP_EXPLODE {
             Killer::bare(format!("caught {uhim}self in a {}", b.str))
         } else if b.kind >= 0 && b.olet != c_oclass(ItemClass::Scroll) {

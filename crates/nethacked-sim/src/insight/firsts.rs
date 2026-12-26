@@ -49,10 +49,10 @@ impl SimulationWorld {
     }
 
     /// She has turned to a god: `u.uconduct.gnostic++` and its line.
-    pub(crate) fn rejected_atheism(&mut self, how: &str) {
+    pub(crate) fn rejected_atheism(&mut self, how: impl FnOnce(&mut Self) -> String) {
         let count = self.conducts.gnostic;
         self.conducts.gnostic += 1;
-        self.livelog_first(count, |_| format!("rejected atheism {how}"));
+        self.livelog_first(count, |w| format!("rejected atheism {}", how(w)));
     }
 
     /// She has another form: `u.uconduct.polyselfs++` and its line.

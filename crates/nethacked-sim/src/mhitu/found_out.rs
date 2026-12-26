@@ -4,6 +4,7 @@
 use nethacked_arena::{ActorId, MApType};
 use nethacked_data::mondata::{is_hider, likes_gold};
 use nethacked_data::{ItemKindId as K, MonsterSpeciesId as M, WornMask};
+use nethacked_i18n::monnam::EXACT_NAME;
 use nethacked_i18n::{HeroFound, Messages};
 
 use super::getmattk::UVars;
@@ -55,10 +56,10 @@ impl SimulationWorld {
     }
 
     /// "Wait, newt!  ...", with the hero's form and name.
-    fn wait_there_is(&self, mon: ActorId, what: HeroFound, events: &mut Vec<GameEvent>) {
+    fn wait_there_is(&mut self, mon: ActorId, what: HeroFound, events: &mut Vec<GameEvent>) {
+        let view = self.exact_view(mon, EXACT_NAME);
         let form = self.youmonst_data().map_or("", |d| self.form_name(d));
         let plname = &self.arena.actors[self.player_id].name;
-        let view = self.monster_view(mon);
         let line = Messages::wait_there_is(&view, what, (form, plname), self.locale);
         say(events, &line);
     }

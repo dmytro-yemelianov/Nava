@@ -24,6 +24,7 @@ use crate::world::SimulationWorld;
 
 mod idtrap;
 pub(crate) mod monster;
+mod myself;
 mod terrain;
 
 /// What the map shows at a square that an object lies on.
@@ -120,7 +121,13 @@ impl SimulationWorld {
     /// keeps the truth, as out of sight.
     // C: display.h random_obj_to_glyph, as glyph_at has it
     fn imagined_object_at(&self, at: Coord) -> Option<ObjGlyph> {
-        let Some(Imagined::Object { otyp, corpsenm }) = self.imagined_at(at) else {
+        self.glyph_object(self.imagined_at(at)?)
+    }
+
+    /// The object that the map shows as `shown`; `None` for a monster.
+    // C: display.h glyph_to_obj, glyph_to_body_corpsenm
+    fn glyph_object(&self, shown: Imagined) -> Option<ObjGlyph> {
+        let Imagined::Object { otyp, corpsenm } = shown else {
             return None;
         };
         let otyp = ObjIdx::from_c_otyp(u16::try_from(otyp).ok()?)?;

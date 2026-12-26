@@ -3,7 +3,7 @@
 
 use nethacked_types::Locale;
 
-use crate::{an, makeplural, surface_uk, t_explain, tn, Messages};
+use crate::{an, makeplural, surface_uk, t_explain, t_monster, tn, Messages};
 
 /// "tame " or "peaceful " before the name (pager.c:440).
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -72,6 +72,26 @@ pub struct MonsterLook {
     pub in_cloud: Option<bool>,
 }
 
+/// The parts of C `self_lookat`'s line, in C's order (pager.c:107-137).
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct SelfLook {
+    pub invisible: bool,
+    /// C `gu.urace.adj` and `gu.urace.noun`, unless she is polymorphed.
+    pub race: Option<(&'static str, &'static str)>,
+    /// C `pmname` of her form.
+    pub form: String,
+    pub plname: String,
+    /// C `y_monnam(u.usteed)`.
+    pub steed: Option<String>,
+    pub hidden: Option<Hidden>,
+    /// Whether the cloud about her is poison gas.
+    pub in_cloud: Option<bool>,
+    /// C `ansimpleoname(uball)`.
+    pub ball: Option<String>,
+    /// C `trap_predicament`.
+    pub held: Option<String>,
+}
+
 /// One way the hero perceives a monster (pager.c:489-551).
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum SeenBy {
@@ -136,6 +156,47 @@ impl Messages {
         }
         if let Some(poison) = look.in_cloud {
             line.push_str(Messages::in_a_cloud(poison, locale));
+        }
+        line
+    }
+
+    /// C `self_lookat`: "human valkyrie called Ann, mounted on your pony".
+    pub fn self_lookat(look: &SelfLook, locale: Locale) -> String {
+        let SelfLook { form, plname, .. } = look;
+        let mut line = match locale {
+            Locale::En => {
+                let invisible = if look.invisible { "invisible " } else { "" };
+                let race = look
+                    .race
+                    .map_or(String::new(), |(adj, _)| format!("{adj} "));
+                format!("{invisible}{race}{form} called {plname}")
+            }
+            Locale::Uk => {
+                let race = look.race.map(|(_, noun)| t_monster(noun, locale));
+                let invisible = look.invisible.then(|| "невидима істота".into());
+                let states: Vec<String> = race.into_iter().chain(invisible).collect();
+                let states = match states.is_empty() {
+                    true => String::new(),
+                    false => format!(" ({})", states.join(", ")),
+                };
+                format!("{}{states} на ім'я {plname}", tn(form, locale))
+            }
+        };
+        let after = |en: &str, uk: &str, what: &Option<String>| match what {
+            Some(what) => format!(", {} {what}", if locale == Locale::En { en } else { uk }),
+            None => String::new(),
+        };
+        line += &after("mounted on", "верхи:", &look.steed);
+        if let Some(hidden) = &look.hidden {
+            line += &hidden_text(hidden, locale);
+        }
+        if let Some(poison) = look.in_cloud {
+            line += Messages::in_a_cloud(poison, locale);
+        }
+        line += &after("chained to", "на ланцюзі:", &look.ball);
+        if let Some(held) = &look.held {
+            line += ", ";
+            line += held;
         }
         line
     }

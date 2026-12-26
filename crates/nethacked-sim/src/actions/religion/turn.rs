@@ -33,7 +33,7 @@ impl SimulationWorld {
             return;
         }
         let was_agnostic = self.conducts.gnostic == 0;
-        self.rejected_atheism("by turning undead");
+        self.rejected_atheism(|_| "by turning undead".into());
         if self.turn_undead(was_agnostic, events) {
             self.scheduler.hero_act(NORMAL_SPEED);
         }

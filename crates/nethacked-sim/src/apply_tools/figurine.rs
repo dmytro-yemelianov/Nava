@@ -5,7 +5,7 @@ use nethacked_arena::{ActorId, ItemId, ItemLocation, MApType};
 use nethacked_data::mondata::{hides_under, passes_walls, throws_rocks};
 use nethacked_data::ItemKindId as K;
 use nethacked_i18n::grammar::{an, s_suffix};
-use nethacked_i18n::monnam::{a_monnam, m_monnam};
+use nethacked_i18n::monnam::{a_monnam, m_monnam, EXACT_NAME};
 use nethacked_i18n::{DropsFrom, FigurineLine, FigurineSet, Hides, Messages};
 use nethacked_types::{Coord, Locale};
 
@@ -148,7 +148,7 @@ impl SimulationWorld {
     ) {
         let loc = self.locale;
         // m_monnam yields accurate mon type, overriding hallucination
-        let mut mon = m_monnam(&self.monster_view(mtmp), loc);
+        let mut mon = m_monnam(&self.exact_view(mtmp, EXACT_NAME), loc);
         if loc == Locale::En {
             mon = an(&mon);
         }

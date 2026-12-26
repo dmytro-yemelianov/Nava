@@ -131,8 +131,11 @@ impl SimulationWorld {
     fn enl_holder(&mut self, ustuck: ActorId, en: &mut Enlightenment) {
         let view = self.monster_view(ustuck);
         let mut heldmon = a_monnam(&view, self.locale);
-        // typed: C knows a monster not seen by its name
-        if view.given_name.as_deref() != Some("it") && a_monnam(&view, Locale::En) == "it" {
+        // x_monnam says "it" of what she does not make out; asked again, it
+        // would imagine another name
+        let known = view.spotted || view.steed || view.engulfer || view.game_over;
+        // typed: C tells a monster that is named "it" from one not seen (insight.c)
+        if !known && view.given_name.as_deref() != Some("it") {
             heldmon = self.enl_word("an unseen creature").to_string();
         }
         if !self.plight.uswallow {

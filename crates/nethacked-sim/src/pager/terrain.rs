@@ -1,6 +1,5 @@
 //! What the far look names at a square that is no object and no monster: a
-//! trap, the terrain, the hero (C pager.c `lookat`, `trap_description`,
-//! `self_lookat`). `look_here` and the agent's look ask here.
+//! trap, the terrain (C pager.c `lookat`, `trap_description`). `look_here` and the agent's look ask here.
 
 use nethacked_data::symbols::cmap::{
     S_altar, S_cloud, S_ice, S_lava, S_lavawall, S_ndoor, S_poisoncloud, S_pool, S_trapped_chest,
@@ -8,7 +7,7 @@ use nethacked_data::symbols::cmap::{
 };
 use nethacked_data::symbols::MAP_SYMS;
 use nethacked_dungeon::Posed;
-use nethacked_i18n::{enlightenment_plain, t_explain, Messages};
+use nethacked_i18n::{t_explain, Messages};
 use nethacked_types::{Alignment, Coord, DoorState, Tile, TrapType};
 
 use crate::detect::ttyp_of;
@@ -119,23 +118,6 @@ impl SimulationWorld {
     fn next2u(&self, c: Coord) -> bool {
         let hero = self.hero_coord();
         c == hero || c.is_adjacent(hero)
-    }
-
-    /// C `self_lookat`, without the race (not kept by the world).
-    // C: pager.c self_lookat
-    pub fn self_lookat(&mut self) -> String {
-        let hero = self.arena.actors.get(self.player_id);
-        let name = hero.map_or("", |h| h.name.as_str());
-        let form = self.youmonst_data().map_or(name, |d| d.name.as_str());
-        let cloud = hero.and_then(|h| self.cloud_at(h.coord));
-        let cloud = cloud.map_or("", |poison| Messages::in_a_cloud(poison, self.locale));
-        let mut text = Messages::called(form, name, self.locale) + cloud;
-        if self.plight.utrap != 0 {
-            let predicament = self.trap_predicament(false, false);
-            text += ", ";
-            text += &enlightenment_plain(&predicament, self.locale);
-        }
-        text
     }
 }
 

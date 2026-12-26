@@ -159,8 +159,10 @@ impl SimulationWorld {
             article: true,
             ..Cxn::default()
         };
-        let what = self.in_english(|w| w.corpse_xname(otmp, "", article));
-        self.rejected_atheism(&format!("by offering {what} on an altar of {god}"));
+        self.rejected_atheism(|w| {
+            let what = w.corpse_xname(otmp, "", article);
+            format!("by offering {what} on an altar of {god}")
+        });
         // you're handling this corpse, even if it was killed upon the altar
         self.feel_cockatrice(otmp, true, events);
         if self.ending.game.is_some() || self.rider_corpse_revival(otmp, false, events) {

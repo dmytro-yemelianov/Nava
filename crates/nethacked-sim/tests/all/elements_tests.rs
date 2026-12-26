@@ -108,12 +108,14 @@ pub(crate) fn draw(func: &str, args: &[i64], result: i64) -> Draw {
     }
 }
 
+/// The lines of `events`, those of a page too.
 pub(crate) fn lines(events: &[GameEvent]) -> Vec<String> {
-    let line = |e: &GameEvent| match e {
-        GameEvent::LogMessage { text } => Some(text.clone()),
-        _ => None,
+    let told = |e: &GameEvent| match e {
+        GameEvent::LogMessage { text } => vec![text.clone()],
+        GameEvent::Page { lines, .. } => lines.clone(),
+        _ => Vec::new(),
     };
-    events.iter().filter_map(line).collect()
+    events.iter().flat_map(told).collect()
 }
 
 fn hp(w: &SimulationWorld) -> u32 {

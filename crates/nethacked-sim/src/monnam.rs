@@ -5,7 +5,7 @@
 use nethacked_arena::{ActorId, ActorRecord, ActorSex, MApType};
 use nethacked_data::role_tables::{rank_of, role_stats};
 use nethacked_data::{mondata, pmname, MonGender, MonsterDef, MonsterSpeciesId, Ruleset, WornMask};
-use nethacked_i18n::monnam::{Keeper, MonsterView, Sex};
+use nethacked_i18n::monnam::{Keeper, MonsterView, Sex, SUPPRESS_IT, SUPPRESS_MAPPEARANCE};
 
 use crate::world::SimulationWorld;
 
@@ -117,6 +117,22 @@ impl SimulationWorld {
         let known = view.spotted || view.steed || view.engulfer || view.game_over;
         if !known && self.hallucination() {
             view.someone = self.rn2(2) == 0;
+        }
+        view
+    }
+
+    /// [`Self::monster_view`] for a name with C's `SUPPRESS_HALLUCINATION`
+    /// among `suppress`: x_monnam names a shopkeeper by `shkname`, which
+    /// imagines another one all the same, from the game's stream.
+    // C: part of `x_monnam` (do_name.c)
+    pub(crate) fn exact_view(&mut self, id: ActorId, suppress: u32) -> MonsterView {
+        let mut view = self.monster_view(id);
+        let known = view.spotted || view.steed || view.engulfer || view.game_over;
+        let told = known || suppress & SUPPRESS_IT != 0;
+        let plain = view.disguise.is_none() || suppress & SUPPRESS_MAPPEARANCE != 0;
+        if self.hallucination() && told && plain && view.keeper.is_some() {
+            let name = self.shkname(id);
+            view.keeper = view.keeper.map(|keeper| Keeper { name, ..keeper });
         }
         view
     }
