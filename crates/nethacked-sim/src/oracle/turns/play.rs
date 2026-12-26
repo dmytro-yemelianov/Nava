@@ -1,0 +1,166 @@
+//! One command of [`super::replay_turns`]: the engine's steps for it, and
+//! what of the world and its lines differs from C's after them.
+
+use std::panic::{catch_unwind, AssertUnwindSafe};
+
+use nethacked_core::energy::NORMAL_SPEED;
+use nethacked_core::ActionAst;
+use nethacked_i18n::{Locale, Messages};
+use nethacked_types::DoorState;
+
+use super::super::calls::{DiffKind, Touched};
+use super::super::compare::compare_state;
+use super::super::loader::Loader;
+use super::super::Draw;
+use super::keys::Command;
+use super::replies::{self, without_debug};
+use super::{magic_keys, setup};
+use crate::events::GameEvent;
+use crate::polyself::POLY_CONTROLLED;
+use crate::world::SimulationWorld;
+
+pub(super) type Found = Option<(Option<u32>, DiffKind, String, Option<&'static str>)>;
+
+/// The hero's command, after C's `m` prefix when `forced`. C reads no
+/// command while the hero is helpless (allmain.c:379-387, 532-536): the turns
+/// she cannot act are the command's she lost them in.
+/// The questions of a shop, a priest and a guard take `replies`, as C was answered.
+fn step(
+    actual: &mut SimulationWorld,
+    command: Command,
+    replies: &[String],
+    forced: bool,
+) -> Vec<GameEvent> {
+    let mut events = Vec::new();
+    setup::energy_without_speed(actual);
+    let debug_polyself = matches!(command, Command::Polyself);
+    let action = match command {
+        Command::Act(action) => Some(action),
+        // C: wizcmds.c wiz_polyself
+        Command::Polyself => {
+            let mut speed = actual.scheduler.hero_speed;
+            actual.polyself(POLY_CONTROLLED, &mut events);
+            actual.prorate_movement(&mut speed);
+            None
+        }
+        Command::Look => {
+            actual.look_here(0, false, &mut events); // C: invent.c dolook
+            return events;
+        }
+        Command::Inventory => return events, // its window is the frontend's
+        Command::WizDetect => {
+            actual.findit(&mut events);
+            return events;
+        }
+        Command::WizWish => {
+            actual.wiz_wish(forced);
+            None
+        }
+        Command::ToAstral => return magic_keys::to_astral(actual),
+        Command::WizCast(otyp) => {
+            let start = actual.begin_hero_action();
+            if actual.dowizcast(otyp, &mut events) {
+                actual.scheduler.hero_act(NORMAL_SPEED);
+            }
+            actual.end_hero_action(start, false, &mut events);
+            None
+        }
+        Command::NotPorted(..) => unreachable!("the replay stops before it"),
+    };
+    events.extend(match action {
+        Some(action) if forced => actual.step_menu_requested(action),
+        Some(action) => actual.step_player_action(action),
+        None => Vec::new(),
+    });
+    let mut replies = replies.iter();
+    while let Some(reply) = replies::shop_reply(actual, &mut replies) {
+        events.extend(actual.step_player_action(ActionAst::Answer(reply)));
+    }
+    if debug_polyself {
+        // it took no time, and the loop comes round to the next key
+        actual.m_everyturn_effect(actual.player_id, &mut events); // C: allmain.c:481
+    }
+    while actual.hero_helpless() && actual.hero_in_play() {
+        events.extend(actual.step_player_action(ActionAst::Wait));
+    }
+    events
+}
+
+/// Plays one action on `actual` (after C's `m` prefix when `forced`) and
+/// compares it with the expected world.
+pub(super) fn play(
+    actual: &mut SimulationWorld,
+    (action, replies): (Command, &[String]),
+    (count, forced): (u32, bool),
+    draws: Vec<Draw>,
+    msgs: &[String],
+    exp: &Loader,
+    touched: &Touched,
+) -> Found {
+    actual.attach_soft_tape(draws);
+    actual.take_entered_stubs();
+    actual.moveloop.multi = count;
+    let run = catch_unwind(AssertUnwindSafe(|| step(actual, action, replies, forced)));
+    let stub = |w: &mut SimulationWorld| w.take_entered_stubs().first().copied();
+    let events = match run {
+        Ok(e) => e,
+        Err(p) => {
+            let d = super::super::compare::unwound(p);
+            // C's draws after its `Die?` were dropped, the engine's stay
+            let over = d.text.ends_with("C: no draw left") && actual.game_end().is_some();
+            return (!over || !touched.outlived).then(|| (None, d.kind, d.text, stub(actual)));
+        }
+    };
+    let stub = stub(actual);
+    if actual.tape_left() > 0 {
+        return Some((
+            None,
+            DiffKind::Draw,
+            format!("C made {} draws Rust did not", actual.tape_left()),
+            stub,
+        ));
+    }
+    let loc = actual.locale;
+    // the trace's lines have no space at their end
+    let lines = events.iter().filter_map(|e| line_of(e, loc));
+    let mut rust: Vec<&str> = lines.map(str::trim_end).collect();
+    let dead = actual.game_end().is_some();
+    if dead && touched.outlived {
+        rust.truncate(msgs.len()); // C's `really_done` did not run
+    }
+    if rust != msgs.iter().map(|m| without_debug(m)).collect::<Vec<_>>() {
+        return Some((
+            None,
+            DiffKind::Message,
+            format!("C {msgs:?}, Rust {rust:?}"),
+            stub,
+        ));
+    }
+    if touched.outlived && !dead {
+        let text = "C's hero dies in this command (Die?), Rust's lives on";
+        return Some((None, DiffKind::Hero, text.into(), stub));
+    }
+    if dead && (touched.outlived || !touched.hero) {
+        return None; // C's `done` writes no state of a game that is over
+    }
+    let first = compare_state(actual, exp, touched).into_iter().next();
+    first.map(|d| (monster_of(&d.text), d.kind, d.text, stub))
+}
+
+/// The id of the monster a difference is about.
+fn monster_of(text: &str) -> Option<u32> {
+    text.strip_prefix("mon ")?.split(' ').next()?.parse().ok()
+}
+
+/// The line of the screen an event is: the frontends word a door's own event.
+fn line_of(event: &GameEvent, locale: Locale) -> Option<&str> {
+    match event {
+        GameEvent::LogMessage { text } => Some(text),
+        GameEvent::DoorToggled { new_state, .. } => match new_state {
+            DoorState::Open => Some(Messages::door_opens(locale)),
+            DoorState::Closed => Some(Messages::door_closes(locale)),
+            _ => None,
+        },
+        _ => None,
+    }
+}
