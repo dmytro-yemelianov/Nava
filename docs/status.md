@@ -28,7 +28,7 @@ The board of M7c is in the git history (`897b6836`); its reports are in `~/.cach
 | F1 | surface | Sonnet | done | GR34-7 fixed; `b1cd1133e` | brief effects have no sender in the engine (M8c); two gaps in Z1 |
 | Z1 | sim | Sonnet | done | version 0.17.0, wasm 13.6 MB; `lane/sim` c366e75d9 | quest texts are English in Ukrainian |
 | Y3 | sim | Opus | done | GR35-1 to GR35-3, and `vamp_stone`'s name; `lane/sim` 980247dcc | the greeting's changed alignment and sex (F230) |
-| F2 | surface | Sonnet | running | | GR35-4 to GR35-16 of the final review |
+| F2 | surface | Sonnet | done | GR35-4 to GR35-16; `lane/surface` 3f10c0e3a | the time played on the page counts from the zone read at the start |
 
 ## Open, for later milestones
 
