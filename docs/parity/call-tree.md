@@ -10,13 +10,13 @@ Missing calls: observable (the callee or what it calls draws, prints or asks, so
 
 | Milestone of the file | Functions | Ported | Unported | Unported C lines | Missing calls: observable | silent |
 |---|---:|---:|---:|---:|---:|---:|
-| done | 2228 | 1827 | 401 | 11,657 | 72 | 503 |
+| done | 2228 | 1827 | 401 | 11,657 | 71 | 503 |
 | M6b | 338 | 320 | 18 | 541 | 1 | 59 |
 | M6c | 72 | 69 | 3 | 79 | 0 | 28 |
 | M7 | 990 | 884 | 106 | 2,713 | 101 | 251 |
 | M8 | 262 | 73 | 189 | 8,410 | 22 | 51 |
 | ui | 1185 | 197 | 988 | 28,500 | 16 | 87 |
-| **all** | 5075 | 3370 | 1705 | 51,900 | 212 | 979 |
+| **all** | 5075 | 3370 | 1705 | 51,900 | 211 | 979 |
 
 ## The plan's tree (M7c)
 
@@ -419,7 +419,7 @@ Silent calls are in italics.
 | eat.c `use_tin_opener` | *`thesimpleoname` (callback)*, *`tinopen_ok` (callback)* |
 | end.c `container_contents` | `discover_object` |
 | end.c `delayed_killer` | *`find_delayed_killer`* |
-| end.c `disclose` | `container_contents`, `display_inventory`, `show_conduct` |
+| end.c `disclose` | `container_contents`, `show_conduct` |
 | end.c `done_in_by` | *`Mgender`*, *`the_unique_pm`*, *`zombie_maker`* |
 | end.c `really_done` | *`adj_lev`*, *`carrying`*, *`dunlev`*, *`free_oname`*, *`midnight`*, *`money_cnt`*, *`night`*, *`on_level`* |
 | end.c `savelife` | *`sticks`* |

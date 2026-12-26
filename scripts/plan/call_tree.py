@@ -91,6 +91,8 @@ GLYPH_MINES = {(f, "In_mines") for f in (
 # `gulpum` puts the lights out by `gulp_snuffs_lights` and names `Finish_digestion` as an `AfterNmv`; the breath and
 # the spit go on from the direction's answer (`dobreathe_aimed`, `dospit_aimed`); `dogaze` asks between two monsters,
 # and its blow is five calls deep (`fiery_gaze`, `gazed_back`); the words of `tiphat` take the gender from the view
+# the `disclose` of `identify.rs` is the part of `really_done` that makes objects known; the pack at the end is a page of the
+# agent crate (`ending.rs`)
 NO_CALL = {("gulpum", "snuff_lit"), ("gulpum", "Finish_digestion"), ("domonability", "dospit"),
            ("dobreathe", "ubreatheu"), ("dobreathe", "ubuzz"), ("dogaze", "destroy_items"),
            ("dogaze", "ignite_items"), ("dogaze", "killed"), ("dogaze", "done"), ("tiphat", "pronoun_gender"),
@@ -98,7 +100,7 @@ NO_CALL = {("gulpum", "snuff_lit"), ("gulpum", "Finish_digestion"), ("domonabili
            ("use_royal_jelly", "unsplitobj"), ("hornoplenty", "weight"), ("use_whip", "doapply"),
            ("its_dead", "pronoun_gender"), ("use_stethoscope", "simpleonames"), ("loot_mon", "pickup"),
            ("dopickup", "loot_mon"), ("reverse_loot", "remove_worn_item"), ("mount_steed", "trapname"),
-           ("mon_catchup_elapsed_time", "m_unleash"), ("keepdogs", "dismount_steed"), ("dopray", "prayer_done"), ("book_cursed", "learn"), ("getspell", "dospellmenu"),
+           ("mon_catchup_elapsed_time", "m_unleash"), ("keepdogs", "dismount_steed"), ("dopray", "prayer_done"), ("disclose", "display_inventory"), ("book_cursed", "learn"), ("getspell", "dospellmenu"),
            ("dodip", "dip_hands_ok"), ("hold_potion", "near_capacity"), ("dig", "altar_wrath"),
            ("hitval", "mon_hates_blessings"), ("dmgval", "mon_hates_blessings"),
            ("map_location", "engr_at"), ("doengrave", "make_blinded"),
