@@ -92,6 +92,14 @@ pub enum Command {
     Terrain,
     /// C `dogenocided` (`#genocided`).
     Genocided,
+    /// C `doattributes` (`^X`).
+    Attributes,
+    /// C `doconduct` (`#conduct`).
+    Conduct,
+    /// C `dovanquished` (`#vanquished`).
+    Vanquished,
+    /// C `do_gamelog` (`#chronicle`).
+    Chronicle,
     Up,
     Down,
     Cast,

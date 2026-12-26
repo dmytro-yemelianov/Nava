@@ -54,7 +54,7 @@ Unaware = { rust = "self.unaware()", type = "bool", seen = "crates/nethacked-sim
 "svc.context.ident" = { rust = "self.ident", place = true, seen = "crates/nethacked-sim/src/world.rs ident" }
 "gl.lastinvnr" = { rust = "self.lastinvnr", place = true, seen = "crates/nethacked-sim/src/world.rs lastinvnr" }
 "gp.pickup_encumbrance" = { rust = "self.pickup_encumbrance", place = true, seen = "crates/nethacked-sim/src/world.rs pickup_encumbrance" }
-"flags.discosort" = { rust = "self.discosort", place = true, seen = "crates/nethacked-sim/src/world.rs discosort" }
+"flags.discosort" = { rust = "self.options.discosort", place = true, seen = "crates/nethacked-sim/src/options.rs discosort" }
 # What V3's attack_checks, mfind0 and that_is_a_mimic use (K6)
 "u.ustuck" = { rust = "self.plight.ustuck", type = "option", place = true, seen = "crates/nethacked-sim/src/sight/plight.rs ustuck" }
 STRAT_WAITMASK = { rust = "STRAT_WAITMASK", seen = "crates/nethacked-sim/src/makemon.rs STRAT_WAITMASK" }

@@ -43,6 +43,7 @@ mod loot;
 mod magic;
 mod monster;
 mod music;
+mod pages;
 mod pay;
 mod pay_damage;
 mod position;
@@ -77,6 +78,7 @@ pub use loot::{LootQuestion, LootRun, LootStage, LootStep, StashRest};
 pub use magic::{BrowseView, MagicAsk, MagicQuestion};
 pub use monster::{MonsterQuestion, MonsterStage, Resume, Seduction, Undress};
 pub use music::{MusicQuestion, MusicStage};
+pub use pages::{PagesAsk, PagesQuestion};
 pub use pay::PayQuestion;
 pub(crate) use pay::{BillStatus, SortBillItem};
 pub use pay_damage::{PayDamageQuestion, ZapRest};
@@ -158,6 +160,8 @@ pub enum PendingQuestion {
     Magic(MagicQuestion),
     /// The questions of M7b's commands and items.
     Items(ItemsQuestion),
+    /// rumors.c `doconsult`, insight.c `set_vanq_order`.
+    Pages(PagesQuestion),
 }
 
 /// How a question is answered.
@@ -221,6 +225,7 @@ impl SimulationWorld {
             PendingQuestion::Tip(q) => q.view(),
             PendingQuestion::Magic(q) => q.view(),
             PendingQuestion::Items(q) => q.view(),
+            PendingQuestion::Pages(q) => q.view(),
         })
     }
 
@@ -309,6 +314,7 @@ impl SimulationWorld {
             Some(PendingQuestion::Tip(_)) => self.answer_tip(reply),
             Some(PendingQuestion::Magic(_)) => self.answer_magic(reply),
             Some(PendingQuestion::Items(_)) => self.answer_items(reply),
+            Some(PendingQuestion::Pages(_)) => self.answer_pages(reply),
         }
     }
 }

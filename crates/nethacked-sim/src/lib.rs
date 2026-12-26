@@ -60,6 +60,7 @@ mod steed;
 pub use memory::CLR_GRAY;
 pub mod fruit;
 pub mod history;
+pub mod insight;
 pub mod mgear;
 mod mhitm;
 pub mod mhitm_ad;

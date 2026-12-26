@@ -52,3 +52,16 @@ pub const LL_MINORAC: u32 = 0x1000;
 pub const LL_SPOILER: u32 = 0x2000;
 pub const LL_DUMP: u32 = 0x4000;
 pub const LL_DEBUG: u32 = 0x8000;
+
+/// C insight.c vanqorders: letter, name, description in the menu.
+pub static VANQ_ORDERS: &[(char, &str, &str)] = &[
+    ('t', "traditional: by monster level", "traditional: by monster level, by internal monster index"),
+    ('d', "by monster difficulty rating", "by monster difficulty rating, by internal monster index"),
+    ('a', "alphabetically, unique monsters separate", "alphabetically, first unique monsters, then others"),
+    ('A', "alphabetically, unique monsters intermixed", "alphabetically, unique monsters and others intermixed"),
+    ('C', "by monster class, high to low level in class", "by monster class, high to low level within class"),
+    ('c', "by monster class, low to high level in class", "by monster class, low to high level within class"),
+    ('n', "by count, high to low", "by count, high to low, by internal index within tied count"),
+    ('z', "by count, low to high", "by count, low to high, by internal index within tied count"),
+];
+

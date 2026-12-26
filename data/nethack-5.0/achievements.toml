@@ -162,6 +162,54 @@ name = "N_ACH"
 value = 32
 src = "include/you.h"
 
+[[vanq_orders]]
+letter = "t"
+name = "traditional: by monster level"
+long = "traditional: by monster level, by internal monster index"
+src = "src/insight.c"
+
+[[vanq_orders]]
+letter = "d"
+name = "by monster difficulty rating"
+long = "by monster difficulty rating, by internal monster index"
+src = "src/insight.c"
+
+[[vanq_orders]]
+letter = "a"
+name = "alphabetically, unique monsters separate"
+long = "alphabetically, first unique monsters, then others"
+src = "src/insight.c"
+
+[[vanq_orders]]
+letter = "A"
+name = "alphabetically, unique monsters intermixed"
+long = "alphabetically, unique monsters and others intermixed"
+src = "src/insight.c"
+
+[[vanq_orders]]
+letter = "C"
+name = "by monster class, high to low level in class"
+long = "by monster class, high to low level within class"
+src = "src/insight.c"
+
+[[vanq_orders]]
+letter = "c"
+name = "by monster class, low to high level in class"
+long = "by monster class, low to high level within class"
+src = "src/insight.c"
+
+[[vanq_orders]]
+letter = "n"
+name = "by count, high to low"
+long = "by count, high to low, by internal index within tied count"
+src = "src/insight.c"
+
+[[vanq_orders]]
+letter = "z"
+name = "by count, low to high"
+long = "by count, low to high, by internal index within tied count"
+src = "src/insight.c"
+
 [[livelog]]
 name = "LL_NONE"
 value = 0

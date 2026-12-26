@@ -1067,6 +1067,9 @@ def render_achievements(t):
     out += "\n// C: global.h LL_, what a line of the chronicle is about\n"
     for f in t["livelog"]:
         out += f"pub const {f['name']}: u32 = 0x{f['value']:04x};\n"
+    out += "\n" + slice_of("VANQ_ORDERS", "C insight.c vanqorders: letter, name, description in the menu.",
+                           "(char, &str, &str)",
+                           ["('%s', %s, %s)" % (o["letter"], rs(o["name"]), rs(o["long"])) for o in t["vanq_orders"]])
     return out
 
 
@@ -1171,7 +1174,7 @@ def main():
         "epitaphs.rs": render_epitaphs({"epitaphs": load("epitaphs.toml", "epitaphs")}),
         "display_words.rs": render_display_words({k: load("display_words.toml", k) for k in (
             "hcolors", "hliquids", "hallu_gods", "halu_trapnames", "bogusmons")}),
-        "achievements.rs": render_achievements({k: load("achievements.toml", k) for k in ("achievements", "livelog")}),
+        "achievements.rs": render_achievements({k: load("achievements.toml", k) for k in ("achievements", "livelog", "vanq_orders")}),
         "lore.rs": render_lore({k: load("lore.toml", k) for k in ("oracle_lines", "titles", "passage_lines")}),
         "option_defaults.rs": render_options({"options": load("options.toml", "options")}),
         "rumors.rs": render_rumors({k: load("rumors.toml", k) for k in ("true_rumors", "false_rumors", "engravings")}),

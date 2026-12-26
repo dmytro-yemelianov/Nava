@@ -1650,7 +1650,14 @@ def achievements():
     flags = re.findall(r"^#define (LL_\w+)\s+(0x[0-9a-fA-F]+)L", (C / "include" / "global.h").read_text(), re.M)
     if not flags:
         die("global.h: no LL_ flags")
+    insight = (C / "src" / "insight.c").read_text()
+    m = re.search(r"vanqorders\[NUM_VANQ_ORDER_MODES\]\[3\] = \{(.*?)\n\};", insight, re.S) or die("insight.c: no vanqorders")
+    orders = []
+    for row in re.findall(r"\{(.*?)\}", m[1], re.S):
+        letter, name, long = re.findall(r'"([^"]*)"', row)
+        orders.append({"letter": letter, "name": name, "long": long, "src": "src/insight.c"})
     return {"achievements": out,
+            "vanq_orders": orders,
             "livelog": [{"name": n, "value": int(v, 16), "src": "include/global.h"} for n, v in flags]}
 
 
