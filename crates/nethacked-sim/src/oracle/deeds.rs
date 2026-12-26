@@ -43,7 +43,8 @@ fn item_of(world: &mut SimulationWorld, item: &str) {
             conduct(world, value, n);
         }
         "fruit" => new_fruit(world, &value.replace('_', " ")),
-        _ => {} // the state lines tell the rest
+        // the state lines tell the rest
+        _ => super::staged::item(world, key, value, words.next().and_then(|n| n.parse().ok())),
     }
 }
 

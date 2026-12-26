@@ -1,9 +1,19 @@
 //! The lists and pages the hero asks for (C insight.c): the writer of
 //! enlightenment lines, the sort order's menu and the commands.
 
+mod attributes;
+mod background;
+mod basics;
 mod enlightenment;
+mod from_what;
+mod page;
+mod plight;
+mod powers;
+mod status;
+mod weapon;
 
 pub use enlightenment::Enlightenment;
+pub use page::{align_str, Final};
 
 use nethacked_core::ActionAst;
 use nethacked_data::achievements::VANQ_ORDERS;
@@ -28,7 +38,7 @@ impl SimulationWorld {
         &mut self,
         action: ActionAst,
         menu: bool,
-        events: &mut [GameEvent],
+        events: &mut Vec<GameEvent>,
     ) {
         match action {
             ActionAst::Attributes => self.doattributes(events),
@@ -37,11 +47,6 @@ impl SimulationWorld {
             ActionAst::Chronicle => self.do_gamelog(events),
             other => debug_assert!(false, "{other:?} is not a page"),
         }
-    }
-
-    // not modelled: doattributes, the page of enlightenment (M8)
-    fn doattributes(&mut self, _events: &mut [GameEvent]) {
-        self.entered_stub("doattributes");
     }
 
     // not modelled: doconduct, the page of conducts (M8)
