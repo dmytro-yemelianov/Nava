@@ -22,7 +22,10 @@ The board of M7c is in the git history (`897b6836`); its reports are in `~/.cach
 | E1 | insight | Opus | done | 119 of 121 scenes whole; `80d270432` | the end waits for `disclose` (A2) |
 | E2 | insight | Opus | done | 171 of 175 scenes whole | F227 fixed; F229 |
 | U1 | surface | Sonnet | done | 701 words in six tables; `bb328b218` | role gods and real monsters have no cases (F1) |
-| F1 | surface | Sonnet | waits | | |
+| Gate 1 review | orchestrator | Opus | done | 9 findings, 7 confirmed and 2 in part | GR34-1 to GR34-9 |
+| Y1 | vision | Opus | running | | |
+| Y2 | oracle | Sonnet | running | | |
+| F1 | surface | Sonnet | running | | |
 | Z1 | sim | Sonnet | waits | | |
 
 ## Open, for later milestones
