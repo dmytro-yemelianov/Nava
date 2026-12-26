@@ -47,8 +47,8 @@ v1-mix-healing	differs Word	0
 v1-passive-acid	differs Word	0
 v1-pick-lock-water	differs Word	1
 v1-pickup-water	differs Word	2
-v1-protection	differs Draw	0
-v1-protection-expert	differs Draw	0
+v1-protection	differs Word	0
+v1-protection-expert	differs Word	39
 v1-remove-curse	differs Draw	2
 v1-sink-drink	differs Word	0
 v1-sink-faucet	differs Word	0

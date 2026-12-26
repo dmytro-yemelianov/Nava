@@ -99,7 +99,7 @@ pub(super) fn apply_hit_points(w: &mut SimulationWorld, f: &Fields) {
         w.scheduler.hero_speed = speed;
     }
     let h = &w.hero;
-    let (hp, max) = match h.upolyd() && f.contains_key("mh") {
+    let (hp, max) = match h.upolyd() && (f.contains_key("mh") || h.mh > 0) {
         true => (h.mh, h.mhmax),
         false => (h.base_hp, h.base_max_hp),
     };
@@ -175,6 +175,12 @@ pub(super) fn apply(w: &mut SimulationWorld, f: &Fields) -> Vec<String> {
     }
     if let Some(v) = f.get("amax") {
         six(&mut w.progress.attr_max, v);
+    } else {
+        // a line without it had the peak read from what she has now
+        let p = &mut w.progress;
+        for (max, base) in p.attr_max.iter_mut().zip(p.attr_base) {
+            *max = base.max(*max);
+        }
     }
     let lists = [
         ("uhpinc", &mut w.progress.hp_increments),
@@ -200,7 +206,7 @@ fn apply_spells(w: &mut SimulationWorld, list: &Value) {
         .collect();
 }
 
-fn level_of(v: i64) -> SkillLevel {
+pub(super) fn level_of(v: i64) -> SkillLevel {
     use SkillLevel as L;
     let all = [
         L::Restricted,

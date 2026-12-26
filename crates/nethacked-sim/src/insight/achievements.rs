@@ -248,7 +248,7 @@ fn achievement_en(a: Achieved<'_>, page: &mut Enlightenment) {
             page.you_have_x(&format!("attained the rank of {}", a.rank));
         }
         n => match DONE.iter().find(|(number, _)| *number == n) {
-            Some((_, done)) => page.you_have_x(done),
+            Some((_, done)) => page.you_have_x(*done),
             None => page.out(&format!(" [Unexpected achievement #{n}.]")),
         },
     }

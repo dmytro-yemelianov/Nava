@@ -4,8 +4,6 @@
 
 mod attributes;
 
-pub(crate) use attributes::attributes_page;
-
 use nethacked_sim::{EndHow, GameEnd, GameEvent, SimulationWorld};
 
 /// The overview as the engine tells it at the end of a game.

@@ -10,20 +10,19 @@ Missing calls: observable (the callee or what it calls draws, prints or asks, so
 
 | Milestone of the file | Functions | Ported | Unported | Unported C lines | Missing calls: observable | silent |
 |---|---:|---:|---:|---:|---:|---:|
-| done | 3222 | 2719 | 503 | 14,336 | 176 | 767 |
+| done | 3222 | 2730 | 492 | 13,975 | 177 | 769 |
 | M6b | 338 | 320 | 18 | 541 | 1 | 59 |
 | M6c | 72 | 69 | 3 | 79 | 0 | 28 |
-| M8 | 262 | 81 | 181 | 8,405 | 26 | 51 |
-| ui | 1186 | 199 | 987 | 28,382 | 16 | 89 |
-| **all** | 5080 | 3388 | 1692 | 51,743 | 219 | 994 |
+| M8 | 262 | 97 | 165 | 6,867 | 23 | 52 |
+| ui | 1186 | 200 | 986 | 28,349 | 16 | 89 |
+| **all** | 5080 | 3416 | 1664 | 49,811 | 217 | 997 |
 
 ## The plan's tree (M8a)
 
-80 functions on the cards' **Ports** lines, 30 ported; 15 calls their Rust does not make and no marker excuses (4 observable, the rest silent; silent ones in italics); 6 unported functions they reach (94 C lines), 1 of them without an owner.
+80 functions on the cards' **Ports** lines, 54 ported; 13 calls their Rust does not make and no marker excuses (1 observable, the rest silent; silent ones in italics); 5 unported functions they reach (52 C lines), 0 of them without an owner.
 
 | Owner | Reached unported functions | C lines |
 |---|---:|---:|
-| NONE | 1 | 42 |
 | interface | 5 | 52 |
 
 ### A1
@@ -40,49 +39,32 @@ Missing calls: observable (the callee or what it calls draws, prints or asks, so
 
 ### E1
 
-16 ports, 5 ported, 10 missing calls, 17 unported functions reached.
+16 ports, 16 ported, 6 missing calls, 2 unported functions reached.
 
 | Port | Missing calls |
 |---|---|
-| insight.c `background_enlightenment` | `enlght_line`, `enlght_out`, *`midnight`*, *`night`*, *`In_quest`*, *`depth`*, *`dunlev`*, *`on_level`*, *`newuexp`* |
-| insight.c `youhiding` | `enlght_line` |
+| insight.c `background_enlightenment` | *`on_level`* |
+| insight.c `one_characteristic` | *`uasmon_maxStr`* |
+| insight.c `status_enlightenment` | *`is_lava`*, *`dmgtype`*, *`dmgtype_fromattack`* |
+| insight.c `walking_on_water` | *`on_level`* |
 
 | Reached | Depth | From | C lines | Owner |
 |---|---:|---|---:|---|
 | allmain.c `timet_delta` | 1 | `fmt_elapsed_time` | 6 | interface |
-| attrib.c `from_what` | 1 | `enlght_halfdmg` | 97 | M8a card E2 |
 | calendar.c `getnow` | 1 | `fmt_elapsed_time` | 7 | interface |
-| insight.c `attributes_enlightenment` | 1 | `enlightenment` | 519 | M8a card E2 |
-| insight.c `cause_known` | 1 | `status_enlightenment` | 17 | M8a card E2 |
-| insight.c `weapon_insight` | 1 | `status_enlightenment` | 196 | M8a card E2 |
-| artifact.c `what_gives` | 2 | `from_what` | 49 | M8a card E2 |
-| attrib.c `is_innate` | 2 | `from_what` | 21 | M8a card E2 |
-| eat.c `temp_resist` | 2 | `attributes_enlightenment` | 17 | M8a card E2 |
-| insight.c `item_resistance_message` | 2 | `attributes_enlightenment` | 16 | M8a card E2 |
-| objnam.c `reorder_fruit` | 2 | `attributes_enlightenment` | 32 | M8a card R2 |
-| artifact.c `abil_to_adtyp` | 3 | `what_gives` | 22 | M8a card E2 |
-| artifact.c `abil_to_spfx` | 3 | `what_gives` | 27 | M8a card E2 |
-| attrib.c `innately` | 3 | `is_innate` | 14 | M8a card E2 |
-| zap.c `item_what` | 3 | `item_resistance_message` | 42 | **none** |
-| attrib.c `check_innate_abil` | 4 | `innately` | 34 | M8a card E2 |
-| attrib.c `role_abil` | 5 | `check_innate_abil` | 27 | M8a card E2 |
 
 ### E2
 
-14 ports, 1 ported, 0 missing calls, 10 unported functions reached.
+14 ports, 14 ported, 2 missing calls, 1 unported functions reached.
+
+| Port | Missing calls |
+|---|---|
+| attrib.c `from_what` | *`is_art`* |
+| insight.c `attributes_enlightenment` | *`on_level`* |
 
 | Reached | Depth | From | C lines | Owner |
 |---|---:|---|---:|---|
-| insight.c `enlght_halfdmg` | 1 | `attributes_enlightenment` | 20 | M8a card E1 |
-| insight.c `enlightenment` | 1 | `doattributes` | 81 | M8a card E1 |
-| insight.c `walking_on_water` | 1 | `attributes_enlightenment` | 6 | M8a card E1 |
 | objnam.c `reorder_fruit` | 1 | `attributes_enlightenment` | 32 | M8a card R2 |
-| zap.c `item_what` | 1 | `item_resistance_message` | 42 | **none** |
-| insight.c `basics_enlightenment` | 2 | `enlightenment` | 96 | M8a card E1 |
-| insight.c `characteristics_enlightenment` | 2 | `enlightenment` | 16 | M8a card E1 |
-| insight.c `status_enlightenment` | 2 | `enlightenment` | 327 | M8a card E1 |
-| insight.c `one_characteristic` | 3 | `characteristics_enlightenment` | 91 | M8a card E1 |
-| insight.c `trap_predicament` | 3 | `status_enlightenment` | 29 | M8a card E1 |
 
 ### F1
 
@@ -209,7 +191,9 @@ Silent calls are in italics.
 | artifact.c `retouch_object` | *`On_stairs`* |
 | artifact.c `set_artifact_intrinsic` | *`recalc_telepat_range`* |
 | attrib.c `acurr` | *`is_art`* |
+| attrib.c `adjabil` | *`role_abil`* |
 | attrib.c `extremeattr` | *`is_art`* |
+| attrib.c `from_what` | *`is_art`* |
 | attrib.c `losestr` | *`minuhpmax`* |
 | attrib.c `poisoned` | *`adjuhploss`*, *`minuhpmax`*, *`name_to_mon`*, *`setuhpmax`* |
 | attrib.c `uchangealign` | *`on_level`* |
@@ -384,7 +368,7 @@ Silent calls are in italics.
 | eat.c `use_tin_opener` | *`thesimpleoname` (callback)*, *`tinopen_ok` (callback)* |
 | end.c `container_contents` | `discover_object` |
 | end.c `delayed_killer` | *`find_delayed_killer`* |
-| end.c `disclose` | `container_contents` |
+| end.c `disclose` | `container_contents`, `enlightenment` |
 | end.c `done_in_by` | *`Mgender`*, *`the_unique_pm`*, *`zombie_maker`* |
 | end.c `really_done` | *`adj_lev`*, *`carrying`*, *`dunlev`*, *`free_oname`*, *`midnight`*, *`money_cnt`*, *`night`*, *`on_level`* |
 | end.c `savelife` | *`sticks`* |
@@ -427,11 +411,14 @@ Silent calls are in italics.
 | hack.c `u_simple_floortyp` | *`is_waterwall`* |
 | hack.c `water_turbulence` | *`on_level`* |
 | hack.c `weight_cap` | *`float_vs_flight`*, *`on_level`*, `Boots_on` (callback) |
-| insight.c `background_enlightenment` | *`In_quest`*, *`depth`*, *`dunlev`*, *`midnight`*, *`newuexp`*, *`night`*, *`on_level`*, `enlght_line`, `enlght_out` |
+| insight.c `attributes_enlightenment` | *`on_level`* |
+| insight.c `background_enlightenment` | *`on_level`* |
 | insight.c `list_genocided` | `set_vanq_order` |
 | insight.c `mstatusline` | *`dmgtype_fromattack`*, *`sticks`* |
+| insight.c `one_characteristic` | *`uasmon_maxStr`* |
+| insight.c `status_enlightenment` | *`dmgtype_fromattack`*, *`dmgtype`*, *`is_lava`* |
 | insight.c `ustatusline` | *`dmgtype_fromattack`*, *`sticks`* |
-| insight.c `youhiding` | `enlght_line` |
+| insight.c `walking_on_water` | *`on_level`* |
 | invent.c `count_contents` | *`get_obj_location`* |
 | invent.c `delobj_core` | `obj_extract_self` |
 | invent.c `dfeature_at` | *`is_ice`*, *`is_lava`* |
@@ -797,7 +784,7 @@ Silent calls are in italics.
 | timeout.c `nh_timeout` | *`carrying`*, *`find_delayed_killer`*, `useup` |
 | timeout.c `slimed_to_death` | *`del_light_source`* |
 | timeout.c `spot_stop_timers` | `cleanup_burn` (table) |
-| topten.c `topten` | *`deepest_lev_reached`* |
+| topten.c `topten` | *`deepest_lev_reached`*, *`observable_depth`* |
 | topten.c `tt_doppel` | *`christen_monst`* |
 | trap.c `activate_statue_trap` | *`nxtobj`*, *`sobj_at`* |
 | trap.c `adj_nonconjoined_pit` | *`t_at`* |

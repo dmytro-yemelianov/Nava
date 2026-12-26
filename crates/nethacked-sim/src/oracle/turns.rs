@@ -30,7 +30,7 @@ use keys::{
     answers_after, asked_replies, cursor_moved, cursor_reply, group_action, is_answer, is_prefix,
     is_setup, picked, travel_action, travel_picking, Command,
 };
-use pages::{compared, shows_a_page};
+use pages::{compared, shows_a_page, ATTRIBUTES};
 use play::play;
 use setup::{ends_at_die, looked, set_up, told_of_her_load};
 
@@ -119,6 +119,8 @@ struct Turns {
     replay_words: bool,
     msgs: Vec<String>,
     touched: Touched,
+    /// The page of enlightenment is open: `^X`, a potion, a wand or a fountain.
+    enlightened: bool,
     /// Where in the group the cursor's keys begin, after C asked where to teleport.
     cursor: Option<usize>,
     /// The game turn (`moves`) the group began in.
@@ -177,7 +179,9 @@ impl Turns {
     /// Notes a line of a window that is a page's.
     fn note_window(&mut self, line: &str, menu: bool) {
         let line = line.trim_end();
-        if !self.touched.outlived && shows_a_page(&self.group, menu) && compared(line) {
+        self.enlightened |= menu && line.ends_with(ATTRIBUTES);
+        let shown = self.enlightened || shows_a_page(&self.group, menu);
+        if !self.touched.outlived && shown && compared(line) {
             self.msgs.push(line.to_string());
         }
     }
@@ -197,6 +201,7 @@ impl Turns {
     /// square of a cursor among them.
     fn take_group(&mut self) -> (Vec<String>, Vec<String>) {
         let mut group = std::mem::take(&mut self.group);
+        self.enlightened = false;
         let mut replies = asked_replies(&group);
         if let Some(from) = self.cursor.take() {
             let keys = group.split_off(from);
@@ -338,6 +343,7 @@ pub fn replay_turns_from(t: &Trace, prepare: impl Fn(&mut SimulationWorld)) -> T
         replay_words: has_words(t),
         msgs: Vec::new(),
         touched: Touched::default(),
+        enlightened: false,
         cursor: None,
         start_turn: 0,
         report: TurnReport::default(),

@@ -10,21 +10,22 @@ use crate::events::GameEvent;
 // C: insight.c basics_enlightenment
 const ELAPSED: &str = "Total elapsed playing time ";
 
-/// Whether the lines of a `win` (or, with `menu`, a `menu`) window of this
-/// command are a page's: the other windows are the frontend's.
+/// How the title of the page of enlightenment ends: no other menu's does.
+// C: insight.c enlightenment
+pub(super) const ATTRIBUTES: &str = "'s attributes:";
+
+/// Whether the lines of a `win` (not a `menu`) window of this command are a
+/// page's: the other windows are the frontend's.
 pub(super) fn shows_a_page(group: &[String], menu: bool) -> bool {
-    let commands: &[&str] = match menu {
-        true => &["key ^X"],
-        false => &[
-            "ext chat", // the Oracle's major consultation
-            "ext chronicle",
-            "ext conduct",
-            "ext genocided",
-            "ext vanquished",
-            "key ^W", // the lines of a quest artifact she wishes for
-        ],
-    };
-    group.iter().any(|g| commands.contains(&g.as_str()))
+    let commands = [
+        "ext chat", // the Oracle's major consultation
+        "ext chronicle",
+        "ext conduct",
+        "ext genocided",
+        "ext vanquished",
+        "key ^W", // the lines of a quest artifact she wishes for
+    ];
+    !menu && group.iter().any(|g| commands.contains(&g.as_str()))
 }
 
 /// Whether the line is compared.

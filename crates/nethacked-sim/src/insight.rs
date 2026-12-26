@@ -2,13 +2,23 @@
 //! enlightenment lines, and the commands.
 
 mod achievements;
+mod attributes;
+mod background;
+mod basics;
 mod chronicle;
 mod deeds;
 mod enlightenment;
 mod firsts;
+mod from_what;
+mod page;
+mod plight;
+mod powers;
+mod status;
 mod vanquished;
+mod weapon;
 
 pub use enlightenment::Enlightenment;
+pub use page::{align_str, Final};
 
 use nethacked_core::ActionAst;
 
@@ -32,10 +42,5 @@ impl SimulationWorld {
             ActionAst::Chronicle => self.do_gamelog(events),
             other => debug_assert!(false, "{other:?} is not a page"),
         }
-    }
-
-    // not modelled: doattributes, the page of enlightenment (M8)
-    fn doattributes(&mut self, _events: &mut [GameEvent]) {
-        self.entered_stub("doattributes");
     }
 }

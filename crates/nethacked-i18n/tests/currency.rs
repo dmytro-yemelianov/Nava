@@ -5,14 +5,12 @@ use nethacked_i18n::{currency, Locale, Messages};
 
 /// Every line with a sum of `n` zorkmids.
 fn lines(n: u32, locale: Locale) -> Vec<String> {
-    let wallet = Messages::enl_ac_gold(10, n, 0, locale).remove(1);
     let mut lines = vec![
         Messages::unpaid_cost(n, currency(n, locale), locale),
         Messages::cost_line('a', "a fedora", n, currency(n, locale)),
         Messages::total_cost(n, currency(n, locale), locale),
         Messages::credit_change(true, n.into(), currency(n, locale), locale),
         Messages::shop_debt(Some(("Asidonhopo", n.into(), currency(n, locale))), locale),
-        wallet,
     ];
     if locale == Locale::Uk {
         // C gives a valuable's worth in currency(2L) (end.c:1511)

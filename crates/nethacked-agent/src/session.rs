@@ -22,6 +22,8 @@ pub struct AgentSession {
     pub(crate) ring: MessageRing,
     /// Year, date and record for the end of the game ([`Self::set_end_context`]).
     pub(crate) end_context: EndContext,
+    /// The page of her attributes at the end of the game, and its language.
+    pub(crate) end_attributes: Option<(nethacked_types::Locale, Vec<String>)>,
     /// C `gc.command_count`: the digits typed before the next command.
     pub(crate) count: u32,
     /// The count of the command being planned (C `gc.command_count` as
@@ -78,6 +80,7 @@ impl AgentSession {
             last_events: Vec::new(),
             ring: MessageRing::default(),
             end_context: EndContext::default(),
+            end_attributes: None,
             count: 0,
             prefix: 0,
             dev: false,

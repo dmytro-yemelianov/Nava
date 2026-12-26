@@ -21,7 +21,7 @@ v2-look-trap	stub do_look	0
 v2-name-artifact-refused	whole	2
 v2-name-artifact-slip	differs Draw	0
 v2-named-pet	whole	5
-v2-predicament	stub doattributes	1
+v2-predicament	whole	3
 v2-pronoun	differs Word	1
 v2-search	whole	40
 v2-seen-step	whole	18

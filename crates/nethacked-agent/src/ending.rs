@@ -14,9 +14,7 @@ use nethacked_types::{Alignment, Locale};
 use crate::command::{
     refuse, Answer, EndSummary, MenuItem, MenuMode, Plan, Prompt, PromptKind, Reply,
 };
-use crate::endpages::{
-    attributes_page, conduct_page, genocided_page, overview_page, vanquished_page,
-};
+use crate::endpages::{conduct_page, genocided_page, overview_page, vanquished_page};
 use crate::getobj::Answers;
 use crate::menus::MenuAsk;
 use crate::messages::step_messages;
@@ -193,7 +191,7 @@ impl AgentSession {
         }
         let lines = match q.key {
             'i' => self.inventory_page(false),
-            'a' => attributes_page(self.world(), end),
+            'a' => self.attributes_page(end),
             'v' => vanquished_page(self.world(), false),
             'g' => genocided_page(self.world(), false),
             'c' => conduct_page(self.world()),

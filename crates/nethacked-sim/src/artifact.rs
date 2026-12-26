@@ -13,7 +13,7 @@ use crate::world::SimulationWorld;
 
 mod glow;
 mod hit;
-mod intrinsic;
+pub(crate) mod intrinsic;
 mod invoke;
 mod magicbane;
 mod power;

@@ -74,8 +74,8 @@ impl SimulationWorld {
     /// C `see_monster_closeup(mtmp, photo)` (mon.c:5971): the hero has seen
     /// `mon`'s kind next to her, or photographed it.
     /// A tourist learns from the first photograph of each kind.
-    // not modelled: `mvitals[].seen_close` and the counts of the hero's
-    // lifelist (M8)
+    /// `mvitals[].seen_close` and the counts of the hero's lifelist are not
+    /// kept: C writes and saves them, and nothing it shows reads them.
     // C: mon.c see_monster_closeup
     pub fn see_monster_closeup(&mut self, mon: ActorId, photo: bool, events: &mut Vec<GameEvent>) {
         if self.hallucination() || (self.blind() && !self.blind_telepat()) {

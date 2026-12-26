@@ -163,6 +163,7 @@ mod m7c_y3_tests;
 mod m7c_y4_tests;
 mod m8_audit_tests;
 mod m8a_deeds_tests;
+mod m8a_insight_tests;
 mod m8a_pages_tests;
 mod m8a_vanquished_tests;
 mod makemon_tests;
