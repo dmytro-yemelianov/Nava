@@ -10,16 +10,16 @@ Missing calls: observable (the callee or what it calls draws, prints or asks, so
 
 | Milestone of the file | Functions | Ported | Unported | Unported C lines | Missing calls: observable | silent |
 |---|---:|---:|---:|---:|---:|---:|
-| done | 3222 | 2735 | 487 | 13,760 | 183 | 765 |
+| done | 3222 | 2735 | 487 | 13,760 | 179 | 763 |
 | M6b | 338 | 320 | 18 | 541 | 1 | 59 |
 | M6c | 72 | 69 | 3 | 79 | 0 | 28 |
-| M8 | 262 | 108 | 154 | 6,151 | 23 | 52 |
+| M8 | 262 | 108 | 154 | 6,151 | 21 | 52 |
 | ui | 1186 | 201 | 985 | 28,334 | 17 | 89 |
-| **all** | 5080 | 3433 | 1647 | 48,865 | 224 | 993 |
+| **all** | 5080 | 3433 | 1647 | 48,865 | 218 | 991 |
 
 ## The plan's tree (M8a)
 
-80 functions on the cards' **Ports** lines, 69 ported; 15 calls their Rust does not make and no marker excuses (2 observable, the rest silent; silent ones in italics); 5 unported functions they reach (52 C lines), 0 of them without an owner.
+80 functions on the cards' **Ports** lines, 69 ported; 13 calls their Rust does not make and no marker excuses (0 observable, the rest silent; silent ones in italics); 5 unported functions they reach (52 C lines), 0 of them without an owner.
 
 | Owner | Reached unported functions | C lines |
 |---|---:|---:|
@@ -27,19 +27,15 @@ Missing calls: observable (the callee or what it calls draws, prints or asks, so
 
 ### A1
 
-14 ports, 14 ported, 2 missing calls, 0 unported functions reached.
+14 ports, 14 ported, 1 missing calls, 0 unported functions reached.
 
 | Port | Missing calls |
 |---|---|
-| insight.c `show_achievements` | `record_achievement`, *`remove_achievement`* |
+| insight.c `show_achievements` | *`remove_achievement`* |
 
 ### A2
 
-9 ports, 9 ported, 1 missing calls, 0 unported functions reached.
-
-| Port | Missing calls |
-|---|---|
-| insight.c `list_vanquished` | `set_vanq_order` |
+9 ports, 9 ported, 0 missing calls, 0 unported functions reached.
 
 ### E1
 
@@ -370,9 +366,9 @@ Silent calls are in italics.
 | eat.c `use_tin_opener` | *`thesimpleoname` (callback)*, *`tinopen_ok` (callback)* |
 | end.c `container_contents` | `discover_object` |
 | end.c `delayed_killer` | *`find_delayed_killer`* |
-| end.c `disclose` | *`count_achievements`*, `container_contents`, `enlightenment`, `list_vanquished`, `show_conduct` |
+| end.c `disclose` | `container_contents` |
 | end.c `done_in_by` | *`Mgender`*, *`the_unique_pm`*, *`zombie_maker`* |
-| end.c `really_done` | *`adj_lev`*, *`carrying`*, *`dunlev`*, *`free_oname`*, *`midnight`*, *`money_cnt`*, *`night`*, *`on_level`*, `record_achievement` |
+| end.c `really_done` | *`adj_lev`*, *`carrying`*, *`dunlev`*, *`free_oname`*, *`midnight`*, *`money_cnt`*, *`night`*, *`on_level`* |
 | end.c `savelife` | *`sticks`* |
 | engrave.c `can_reach_floor` | *`on_level`*, *`sticks`* |
 | engrave.c `doengrave` | *`set_occupation`*, *`stylus_ok` (callback)* |
@@ -384,7 +380,6 @@ Silent calls are in italics.
 | engrave.c `wipe_engr_at` | *`is_ice`* |
 | exper.c `experience` | *`find_mac`* |
 | exper.c `losexp` | *`minuhpmax`* |
-| exper.c `pluslvl` | *`count_achievements`* |
 | explode.c `explode` | *`In_hell`*, *`In_mines`*, *`on_level`* |
 | explode.c `mon_explodes` | *`Mgender`* |
 | fountain.c `dipfountain` | *`exist_artifact`*, *`money_cnt`* |
@@ -416,10 +411,9 @@ Silent calls are in italics.
 | hack.c `weight_cap` | *`float_vs_flight`*, *`on_level`*, `Boots_on` (callback) |
 | insight.c `attributes_enlightenment` | *`on_level`* |
 | insight.c `background_enlightenment` | *`on_level`* |
-| insight.c `list_vanquished` | `set_vanq_order` |
 | insight.c `mstatusline` | *`dmgtype_fromattack`*, *`sticks`* |
 | insight.c `one_characteristic` | *`uasmon_maxStr`* |
-| insight.c `show_achievements` | *`remove_achievement`*, `record_achievement` |
+| insight.c `show_achievements` | *`remove_achievement`* |
 | insight.c `status_enlightenment` | *`dmgtype_fromattack`*, *`dmgtype`*, *`is_lava`* |
 | insight.c `ustatusline` | *`dmgtype_fromattack`*, *`sticks`* |
 | insight.c `walking_on_water` | *`on_level`* |

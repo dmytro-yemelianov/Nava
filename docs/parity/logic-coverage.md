@@ -9,7 +9,7 @@ Referenced is not the same as ported exactly.
 
 |  | Functions | Mechanics | Referenced | Tested |
 |---|---:|---:|---:|---:|
-| all | 5086 | 1664 | 1477 | 830 |
+| all | 5086 | 1664 | 1477 | 831 |
 
 ## By area
 
@@ -17,7 +17,7 @@ Referenced is not the same as ported exactly.
 |---|---:|---:|---:|---:|
 | combat | 251 | 169 | 169 | 107 |
 | hero | 229 | 90 | 89 | 36 |
-| interface | 1619 | 233 | 92 | 46 |
+| interface | 1619 | 233 | 92 | 47 |
 | items | 1305 | 541 | 517 | 262 |
 | levelgen | 572 | 125 | 115 | 37 |
 | monsters | 462 | 184 | 184 | 139 |
@@ -57,7 +57,7 @@ Referenced is not the same as ported exactly.
 | dungeon.c | levelgen | 110 | 15 | 15 | 8 |
 | earlyarg.c | interface | 12 | 0 | 0 | 0 |
 | eat.c | items | 77 | 41 | 40 | 13 |
-| end.c | interface | 29 | 9 | 8 | 6 |
+| end.c | interface | 29 | 9 | 8 | 7 |
 | engrave.c | world | 34 | 14 | 14 | 8 |
 | exper.c | hero | 9 | 4 | 4 | 2 |
 | explode.c | combat | 8 | 5 | 5 | 3 |

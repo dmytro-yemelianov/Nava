@@ -34,6 +34,7 @@ impl SimulationWorld {
 
     /// A line of the first time only, as each `if (!u.uconduct.x++)` of C has
     /// it: `count` is the conduct's before this deed.
+    // C: pline.c livelog_printf
     pub(crate) fn livelog_first(&mut self, count: u32, text: impl FnOnce(&mut Self) -> String) {
         if count == 0 {
             self.livelog_en(LL_CONDUCT, text);

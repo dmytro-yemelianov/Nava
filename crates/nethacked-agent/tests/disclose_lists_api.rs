@@ -102,3 +102,31 @@ fn an_escaped_order_leaves_the_list_out() {
     let end = s.command(Command::Disclose, &answers);
     assert!(matches!(end, Reply::Ended(_)), "{end:?}");
 }
+
+/// The question before the conducts names the achievements once there is one.
+// C: end.c disclose
+#[test]
+fn the_conducts_question_names_the_achievements() {
+    let asked = |achieved: bool| {
+        let mut w = oracle::world_from_trace(&oracle::load("a2-end-disclose-n"));
+        w.progress.history.uachieved.clear();
+        if achieved {
+            w.record_achievement(nethacked_data::achievements::ACH_MINE as i8);
+        }
+        w.end_game(EndHow::Quit, Killer::default());
+        let mut s = AgentSession::new_with_world(w).unwrap();
+        let mut answers = Vec::new();
+        loop {
+            let Reply::Ask(p) = s.command(Command::Disclose, &answers) else {
+                panic!("no question of the conducts");
+            };
+            if p.text.contains("conduct") {
+                return p.text;
+            }
+            answers.push(Answer::YesNo('n'));
+        }
+    };
+    assert_eq!(asked(false), "Do you want to see your conduct?");
+    let both = "Do you want to see your conduct and achievements?";
+    assert_eq!(asked(true), both);
+}

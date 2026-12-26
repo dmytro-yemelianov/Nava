@@ -150,6 +150,15 @@ NO_CALL = {("gulpum", "snuff_lit"), ("gulpum", "Finish_digestion"), ("domonabili
            # chain of fruits is sorted for C's debug option "fruit" only (insight.c:1963); C's `observable_depth` is
            # the plain depth, which `GameEnd` brings to the new entry (topten.c:683)
            ("adjabil", "role_abil"), ("attributes_enlightenment", "reorder_fruit"), ("topten", "observable_depth"),
+           # M8a A1, A2: the page puts the ascension last without recording it again: `ascension_goes_last` does that
+           # before it (insight.c:2281); the order is asked for before the list, whose page goes on in
+           # `order_chosen` (insight.c:2805,2854); lines for C's own debugging of its Lua (nhlua.c:2376)
+           ("show_achievements", "record_achievement"), ("list_vanquished", "set_vanq_order"),
+           ("nhl_done", "livelog_printf"),
+           # the agent asks the end's questions and shows their pages (nethacked-agent ending.rs `disclose`, tested by
+           # `disclose_lists_api`), and no fn of the agent is read as a port (end.c:651,660,670,685)
+           ("disclose", "enlightenment"), ("disclose", "list_vanquished"), ("disclose", "count_achievements"),
+           ("disclose", "show_conduct"),
            # M7b A1, A2: the engine's mksobj makes the arrows without fail (artifact.c:1938), and taming reads no
            # scroll but does what the scroll does (artifact.c:1775). An artifact's name in a question is made with the
            # question: `dip_name` (potion.c:2286,2397), the prompts of a quivered or counted stack (wield.c:428,594); the

@@ -137,6 +137,7 @@ impl AgentSession {
                     let gone = (w.num_genocides() > 0, w.num_extinct() > 0);
                     let text = match q.key {
                         'g' => Messages::genocided_question(gone.0, gone.1, loc),
+                        'c' => Messages::conduct_question(w.count_achievements() > 0, loc),
                         key => Messages::disclose_question(key, loc),
                     };
                     return Err(yes_no("yn_function:disclose", text, q.choices));

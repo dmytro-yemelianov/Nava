@@ -17,8 +17,8 @@ The board of M7c is in the git history (`897b6836`); its reports are in `~/.cach
 | V2 | vision | Opus | running | | |
 | R1 | lore | Opus | running | | |
 | R2 | lore | Opus | running | | |
-| A1 | deeds | Opus | running | | |
-| A2 | deeds | Opus | running | | |
+| A1 | deeds | Opus | done | 94 of 94 scenes whole; `71f61a6f2` | the pages are drawn by F1; blind, nude and ascended at the end M8c |
+| A2 | deeds | Opus | done | 23 of 28 scenes whole, the other five played by the agent's test; `71f61a6f2` | the order in use has no mark in the menu (M8c) |
 | E1 | insight | Opus | done | 119 of 121 scenes whole; `80d270432` | the end waits for `disclose` (A2) |
 | E2 | insight | Opus | done | 171 of 175 scenes whole | F227 fixed; F229 |
 | U1 | surface | Sonnet | done | 701 words in six tables; `bb328b218` | role gods and real monsters have no cases (F1) |

@@ -231,12 +231,12 @@ impl SimulationWorld {
     /// new level; `peak` is C's `u.ulevelpeak`, the highest before this one.
     // C: part of exper.c pluslvl
     fn livelog_level_gained(&mut self, level: u32, peak: u32) {
-        let old_ach_cnt = self.progress.history.uachieved.len();
+        let old_ach_cnt = self.count_achievements();
         let newrank = xlev_to_rank(level);
         if newrank > xlev_to_rank(level - 1) {
             self.record_achievement(self.achieve_rank(newrank));
         }
-        if self.progress.history.uachieved.len() == old_ach_cnt {
+        if self.count_achievements() == old_ach_cnt {
             let re = if level <= peak { "re" } else { "" };
             let line = format!("{re}gained experience level {level}");
             self.livelog_printf(LL_MINORAC, line);

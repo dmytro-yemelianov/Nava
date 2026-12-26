@@ -72,7 +72,7 @@ fn ends(how: usize, locale: Locale) -> &'static str {
 
 impl Messages {
     /// C `end.c disclose` and `insight.c list_vanquished`: the questions by
-    /// `disclose` option letter (`i a v c o`).
+    /// `disclose` option letter (`i a v o`).
     pub fn disclose_question(key: char, locale: Locale) -> &'static str {
         match (key, locale) {
             ('i', Locale::En) => "Do you want your possessions identified?",
@@ -81,10 +81,20 @@ impl Messages {
             ('a', Locale::Uk) => "Бажаєте переглянути свої характеристики?",
             ('v', Locale::En) => "Do you want an account of creatures vanquished?",
             ('v', Locale::Uk) => "Бажаєте переглянути перелік переможених істот?",
-            ('c', Locale::En) => "Do you want to see your conduct?",
-            ('c', Locale::Uk) => "Бажаєте переглянути свої обітниці?",
             (_, Locale::En) => "Do you want to see the dungeon overview?",
             (_, Locale::Uk) => "Бажаєте переглянути огляд підземелля?",
+        }
+    }
+
+    /// The question before her conducts, which names the achievements when she
+    /// has one.
+    // C: part of end.c disclose
+    pub fn conduct_question(achieved: bool, locale: Locale) -> &'static str {
+        match (achieved, locale) {
+            (false, Locale::En) => "Do you want to see your conduct?",
+            (false, Locale::Uk) => "Бажаєте переглянути свої обітниці?",
+            (true, Locale::En) => "Do you want to see your conduct and achievements?",
+            (true, Locale::Uk) => "Бажаєте переглянути свої обітниці й досягнення?",
         }
     }
 

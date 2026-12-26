@@ -126,7 +126,7 @@ impl SimulationWorld {
     }
 
     // C: insight.c count_achievements
-    fn count_achievements(&self) -> usize {
+    pub fn count_achievements(&self) -> usize {
         self.progress.history.uachieved.len()
     }
 

@@ -394,6 +394,9 @@ fn f_b1_pre_04_fatal_backfire_stops_before_retirement_exercise_and_time() {
     assert_eq!(w.worn(), pre.worn());
     assert_eq!(w.object_timers, pre.object_timers);
     // No rn2(2), no AEXE change, no time.
+    // the chronicle's last line is all that the end tells her progress
+    let end = w.progress.history.chronicle.pop().unwrap();
+    assert_eq!(end.text, "killed by an exploding wand");
     assert_eq!(w.progress, pre.progress);
     assert_eq!(
         serde_json::to_value(w.scheduler).unwrap(),
@@ -818,6 +821,9 @@ fn f09_zero_cursed_fatal_backfire_stops_before_retirement_exercise_and_time() {
     wrested.enchantment = -1;
     wrested.obj.in_use = true;
     assert_eq!(w.arena.items.get(id), Some(&wrested));
+    // the chronicle's last line is all that the end tells her progress
+    let end = w.progress.history.chronicle.pop().unwrap();
+    assert_eq!(end.text, "killed by an exploding wand");
     assert_eq!(w.progress, pre.progress);
     assert_eq!(
         serde_json::to_value(w.scheduler).unwrap(),
