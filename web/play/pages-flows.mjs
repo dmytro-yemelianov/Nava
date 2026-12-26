@@ -63,6 +63,35 @@ export function runPageFlows(t, lang) {
     assert.deepEqual(pagesOf(['a', '', 'b'])[0].slice(0, 3), ['a', '', 'b']);
   });
 
+  // no death of the engine tells a page on demand, so its reply is put in
+  test(tag("the quest leader's first words open a window"), () => {
+    hero({ monsters: [{ name: 'Norn', dx: 1, peaceful: true }] });
+    keys('#', 'chat', '<Enter>', 'l');
+    through();
+    assert.ok(window().includes('Shrine of Destiny\nat last.'), seen());
+    assert.ok(window().includes('"Let me read your fate...'), seen());
+    close();
+  });
+
+  test(tag('a page of the turn that ends the game is read before the questions'), () => {
+    const session = hero();
+    const replies = [
+      { reply: { Done: { observation: { is_game_over: true, pages: [['last words']] } } }, pages: ['one', 'two'] },
+      { reply: { Ask: { id: 'q', text: 'Identify?', kind: { YesNo: { choices: 'ynq' } } } }, pages: [] },
+    ];
+    session.command_json = () => JSON.stringify(replies.shift());
+    keys('.');
+    assert.equal(state.mode, 'over');
+    assert.ok(window().includes('last words'), window());
+    keys(' ', ' '); // the two lines
+    assert.equal(replies.length, 1, 'the questions wait for the window');
+    assert.ok(window().includes('last words'), window());
+    keys(' '); // closes it
+    assert.equal(state.overlay, null);
+    assert.equal(state.mode, 'prompt');
+    assert.ok(seen().includes('Identify?'), seen());
+  });
+
   test(tag("the fruit's name is asked on the choice's screen, C's default until then"), async () => {
     const choice = await import('./choice.js');
     choice.choiceDrop();

@@ -173,6 +173,15 @@ impl SimulationWorld {
                 .is_some_and(|hers| self.ruleset.monsters[hers].id == def.id)
     }
 
+    /// A staged monster that is her quest leader gets a number and is known by
+    /// it, as `makemon` gives him; no stream is drawn from.
+    pub fn stage_quest_leader(&mut self, mon: ActorId) {
+        if self.mdat(mon).is_some_and(|d| self.is_her_quest_leader(d)) {
+            self.arena.actors[mon].mon.m_id = u32::MAX;
+            self.quest_state.leader_m_id = u32::MAX;
+        }
+    }
+
     /// Whether `mon` is her quest leader, by his number.
     pub(crate) fn is_quest_leader(&self, m_id: u32) -> bool {
         m_id != 0 && m_id == self.quest_state.leader_m_id
