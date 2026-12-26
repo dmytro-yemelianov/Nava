@@ -5,7 +5,7 @@ use nethacked_i18n::Messages;
 use nethacked_sim::{ActionAst, Coord, GameEvent, SimulationWorld};
 
 use crate::ending::{game_over, EndContext};
-use crate::messages::{step_messages, MessageRing};
+use crate::messages::{step_messages, step_paged_messages, MessageRing};
 use crate::observation::{ActorObservation, GameObservation, TileInspection};
 use crate::save::Greeting;
 use crate::screen::{screen_of, screen_with, Screen};
@@ -18,6 +18,8 @@ use std::sync::atomic::{AtomicBool, Ordering};
 pub struct AgentSession {
     world: SimulationWorld,
     pub last_events: Vec<GameEvent>,
+    /// For each window of the last step, the lines of the step said before it.
+    page_after: Vec<usize>,
     /// The `^P` ring: every step's lines.
     pub(crate) ring: MessageRing,
     /// Year, date and record for the end of the game ([`Self::set_end_context`]).
@@ -81,6 +83,7 @@ impl AgentSession {
         Ok(Self {
             world,
             last_events: Vec::new(),
+            page_after: Vec::new(),
             ring: MessageRing::default(),
             end_context: EndContext::default(),
             end_attributes: None,
@@ -145,6 +148,7 @@ impl AgentSession {
     /// The events of the step just taken, whose effects are not drawn yet.
     pub(crate) fn set_last_events(&mut self, events: Vec<GameEvent>) {
         self.last_events = events;
+        self.page_after.clear();
         self.effects_drawn.store(false, Ordering::Relaxed);
         self.steps += 1;
     }
@@ -155,7 +159,9 @@ impl AgentSession {
     }
 
     pub fn get_observation(&self) -> GameObservation {
-        observe_world(&self.world, &self.last_events)
+        let mut observation = observe_world(&self.world, &self.last_events);
+        observation.page_after.clone_from(&self.page_after);
+        observation
     }
 
     pub fn step(&mut self, action: ActionAst) -> Result<GameObservation, String> {
@@ -169,7 +175,7 @@ impl AgentSession {
         self.follow_clock();
         let events = self.world.step_menu_requested(action);
         self.set_last_events(events);
-        let lines = step_messages(&self.last_events, self.world.player_id, self.world.locale);
+        let lines = self.said();
         self.remember_lines(&lines);
         Ok(self.get_observation())
     }
@@ -186,7 +192,24 @@ impl AgentSession {
         self.follow_clock();
         let events = self.world.step_player_action(action);
         self.set_last_events(events);
-        step_messages(&self.last_events, self.world.player_id, self.world.locale)
+        self.said()
+    }
+
+    /// The lines of the step's events; where its windows come among them is
+    /// kept for the observation.
+    pub(crate) fn said(&mut self) -> Vec<String> {
+        let hero = self.world.player_id;
+        let (lines, before) = step_paged_messages(&self.last_events, hero, self.world.locale);
+        self.page_after = before;
+        lines
+    }
+
+    pub(crate) fn set_page_after(&mut self, page_after: Vec<usize>) {
+        self.page_after = page_after;
+    }
+
+    pub(crate) fn page_after(&self) -> &[usize] {
+        &self.page_after
     }
 
     /// Keep one command's lines in the ring as C's top lines.
@@ -319,6 +342,7 @@ pub(crate) fn observe_world(world: &SimulationWorld, last_events: &[GameEvent]) 
         last_events: last_events.to_vec(),
         is_game_over,
         pages: crate::observation::pages_of(last_events),
+        page_after: Vec::new(),
         question: world.pending_question().map(Box::new),
     }
 }

@@ -165,7 +165,7 @@ pub fn ask_item(
                 Some(i) => match counted_pick(world, q, &all[i], fits[i], count) {
                     Picked::Pick(pick) => return Ok(pick),
                     Picked::Again(line) => answers.say(line),
-                    Picked::End(reply) => return Err(reply),
+                    Picked::End(reply) => return Err(*reply),
                 },
             },
         }
@@ -178,7 +178,7 @@ enum Picked {
     /// Said, then asked again.
     Again(String),
     /// The command ends.
-    End(Reply),
+    End(Box<Reply>),
 }
 
 /// What the C callback of `q` says of `choice`.
@@ -205,7 +205,7 @@ fn counted_pick(
     let coins = item.is_none_or(|item| item.class == ItemClass::Coin);
     let quan = item.map_or(w.player_gold, |item| item.quantity);
     if coins && fit == Fit::Exclude {
-        return Picked::End(refuse(Messages::cannot_verb_gold(q.verb, loc)));
+        return Picked::End(Box::new(refuse(Messages::cannot_verb_gold(q.verb, loc))));
     }
     if q.verb == "throw" && count > 1 && (!coins || count > quan) {
         return Picked::Again(match count > quan {
@@ -219,7 +219,7 @@ fn counted_pick(
     let part = (count > 0 && count < quan).then_some(count);
     Picked::Pick(match (choice.index, part) {
         (Some(i), _) if fit == Fit::Exclude => {
-            return Picked::End(refuse(w.silly_thing(q.verb, carried_ids(w)[i])))
+            return Picked::End(Box::new(refuse(w.silly_thing(q.verb, carried_ids(w)[i]))))
         }
         (Some(i), Some(count)) => ItemPick::Count(i, count),
         (Some(i), None) => ItemPick::Index(i),

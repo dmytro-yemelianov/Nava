@@ -39,12 +39,15 @@ impl AgentSession {
         let looks = matches!(action, ActionAst::PickUp) && only_looks(self.world());
         self.world_mut().moveloop.multi = count;
         let (mut events, mut messages) = (Vec::new(), Vec::new());
+        let mut page_after = Vec::new();
         loop {
             let before = clock(self.world());
             let from = matches!(action, ActionAst::Move(_))
                 .then(|| self.player_coord())
                 .flatten();
+            let base = messages.len();
             messages.extend(self.step_lines(action.clone()));
+            page_after.extend(self.page_after().iter().map(|n| base + n));
             messages.extend(match looks {
                 true => self.look_window(),
                 false => self.check_here(from),
@@ -56,6 +59,7 @@ impl AgentSession {
         }
         self.world_mut().moveloop.multi = 0;
         self.set_last_events(events);
+        self.set_page_after(page_after);
         self.remember_lines(&messages);
         Reply::Done {
             events: self.last_events.clone(),
