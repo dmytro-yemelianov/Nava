@@ -190,6 +190,10 @@ export function runPageFlows(t, lang) {
     assert.equal(choice.fruitName(), 'хурма');
     choice.choiceDrop();
     assert.equal(choice.fruitName(), 'хурма', 'the next new game keeps it');
+    for (const k of ['%', ...'   ', 'Enter']) choice.choiceKey(k);
+    assert.equal(choice.fruitName(), 'хурма', 'blanks leave the name');
+    for (const k of ['%', ...'apples, pears', 'Enter']) choice.choiceKey(k);
+    assert.equal(choice.fruitName(), 'apple', "the game's name of it");
     choice.choiceKey('%');
     for (const k of [...'slime mold', 'Enter']) choice.choiceKey(k);
     choice.choiceDrop();

@@ -87,12 +87,10 @@ impl Chooser {
         self.choice.fruit = fruit.to_string();
     }
 
-    /// The name of her fruit, C's default while she has typed none.
-    pub fn fruit(&self) -> &str {
-        match self.choice.fruit.as_str() {
-            "" => nethacked_sim::fruit::DEFAULT_FRUIT,
-            typed => typed,
-        }
+    /// The name the game will give her fruit (C shows the final name), C's
+    /// default while she has typed none.
+    pub fn fruit(&self) -> String {
+        nethacked_sim::fruit::new_game_fruit(&self.choice.fruit)
     }
 
     /// Her name, without the suffixes.
