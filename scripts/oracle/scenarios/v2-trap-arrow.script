@@ -1,6 +1,6 @@
 ; v2-trap-arrow: trapname: she walks into an arrow trap
 @turns
-@want (^word trapname|^msg [^\n]*(trap|pit|web|board|arrow|[Ff]lame|[Ff]lash|fire|[Ss]tatue|magic|feel|hear))
+@want ^msg [^\n]*An arrow shoots out at you
 @retry 30
 @nowizard
 yn-default n

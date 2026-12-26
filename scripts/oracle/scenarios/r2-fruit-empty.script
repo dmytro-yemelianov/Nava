@@ -1,8 +1,8 @@
-; r2-fruit-empty: the fruit '': wished, seen, eaten, dropped and named
+; r2-fruit-empty: the fruit '\\x20': wished, seen, eaten, dropped and named
 @turns
 @want ^cmd key \^W
 @retry 10
-@fruit 
+@fruit \x20
 yn-default n
 setup
 identify

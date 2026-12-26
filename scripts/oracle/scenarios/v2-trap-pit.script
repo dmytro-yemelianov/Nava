@@ -1,6 +1,6 @@
 ; v2-trap-pit: trapname: she walks into a pit
 @turns
-@want (^word trapname|^msg [^\n]*(trap|pit|web|board|arrow|[Ff]lame|[Ff]lash|fire|[Ss]tatue|magic|feel|hear))
+@want ^msg [^\n]*You fall into a pit
 @retry 30
 @nowizard
 yn-default n

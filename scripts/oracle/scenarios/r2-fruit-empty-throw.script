@@ -1,8 +1,8 @@
-; r2-fruit-empty-throw: the fruit '' thrown, wished by the name slime mold and by its own
+; r2-fruit-empty-throw: the fruit '\\x20' thrown, wished by the name slime mold and by its own
 @turns
 @want ^cmd key t
 @retry 10
-@fruit 
+@fruit \x20
 yn-default n
 setup
 probe

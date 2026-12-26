@@ -1,6 +1,6 @@
 ; e1-magic-potion-cursed: magic enlightenment by potion-cursed
 @turns
-@want ^(menu|win|msg) 
+@want ^msg You have an uneasy feeling
 @retry 10
 @nowizard
 @cap 400

@@ -1,6 +1,6 @@
 ; v2-trap-bear: trapname: she walks into a bear trap
 @turns
-@want (^word trapname|^msg [^\n]*(trap|pit|web|board|arrow|[Ff]lame|[Ff]lash|fire|[Ss]tatue|magic|feel|hear))
+@want ^msg [^\n]*A bear trap closes on your
 @retry 30
 @nowizard
 yn-default n
