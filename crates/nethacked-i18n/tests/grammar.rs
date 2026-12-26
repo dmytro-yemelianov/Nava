@@ -2,7 +2,7 @@
 //! (`tests/oracle/grammar/cases.jsonl`) and the branches the table does not reach.
 
 use nethacked_i18n::grammar::{
-    an, cap_an, cap_the, just_an, makeplural, makesingular, otense, the, vtense,
+    an, cap_an, cap_the, just_an, makeplural, makesingular, otense, the, vtense, KnownFruits,
 };
 
 /// Runs `port` over every row of the table for C function `name`. There are 1,648
@@ -299,4 +299,17 @@ fn grammar_takes_other_scripts() {
         assert!(f("ґman").contains('ґ'));
     }
     assert_eq!(vtense(Some("стрілиs"), "glow"), "glow");
+}
+
+// C: objnam.c the, fruit_from_name
+#[test]
+fn a_named_fruit_takes_the_while_it_is_known() {
+    assert_eq!(the("Kiwis"), "Kiwis");
+    {
+        let _known = KnownFruits::new(vec!["Kiwi".into()]);
+        assert_eq!(the("Kiwis"), "the Kiwis");
+        assert_eq!(cap_the("Kiwi"), "The Kiwi");
+        assert_eq!(the("Bob"), "Bob");
+    }
+    assert_eq!(the("Kiwi"), "Kiwi");
 }

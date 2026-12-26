@@ -206,9 +206,14 @@ fn armor(o: &ObjView, actual: &str, dn: &str) -> String {
     }
 }
 
+/// What the hero calls the fruit `o`.
+pub(super) fn fruit_name(o: &ObjView) -> &str {
+    o.fruit.as_ref().map_or("fruit", |f| &f.name)
+}
+
 fn food(o: &ObjView, actual: &str) -> String {
     match o.typ.kind {
-        ObjKind::SlimeMold => o.fruit.clone().unwrap_or_else(|| "fruit".into()),
+        ObjKind::SlimeMold => fruit_name(o).to_string(),
         ObjKind::Glob => {
             let size = match o.owt {
                 0..=100 => "small",

@@ -171,6 +171,7 @@ pub(super) fn bare_world(t: &Trace) -> SimulationWorld {
         },
         alignment: alignment(h("align")),
         pettype: nethacked_data::PetType::None, // the trace's monsters only
+        fruit: String::new(),
     };
     let mut w = SimulationWorld::new_with_character(1, config);
     if let Some(seed) = t.header.get("seed").and_then(|s| s.parse().ok()) {

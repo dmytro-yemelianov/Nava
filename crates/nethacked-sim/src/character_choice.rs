@@ -133,6 +133,7 @@ impl CharacterChoice {
             gender,
             alignment,
             pettype: self.pettype,
+            fruit: String::new(),
         })
     }
 

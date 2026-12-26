@@ -254,6 +254,7 @@ fn new_game(role: RoleId, pettype: PetType) -> SimulationWorld {
         gender: Gender::Male,
         alignment: Alignment::Neutral,
         pettype,
+        fruit: String::new(),
     };
     SimulationWorld::new_with_character(7, config)
 }

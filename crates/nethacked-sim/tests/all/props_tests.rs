@@ -19,6 +19,7 @@ fn hero(role: RoleId, race: RaceId, alignment: Alignment) -> SimulationWorld {
         gender: Gender::Female,
         alignment,
         pettype: Default::default(),
+        fruit: String::new(),
     };
     let mut w = one_hero::with(3, config);
     let pid = w.player_id;

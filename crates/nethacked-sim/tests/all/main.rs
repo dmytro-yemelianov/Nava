@@ -162,6 +162,7 @@ mod m7c_y3_rest_tests;
 mod m7c_y3_tests;
 mod m7c_y4_tests;
 mod m8_audit_tests;
+mod m8a_fruit_tests;
 mod m8a_lore_tests;
 mod m8a_pages_tests;
 mod makemon_tests;
