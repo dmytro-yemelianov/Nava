@@ -12,7 +12,7 @@ The board of M7c is in the git history (`897b6836`); its reports are in `~/.cach
 | X2 | sim | Sonnet | done | the options and the mode of play | |
 | X3 | sim | Sonnet | done | the state of the pages | |
 | O1 | oracle | Sonnet | done | 635 scenes, `ddb786079` | F226 |
-| O2 | oracle | Sonnet | running | | |
+| O2 | oracle | Sonnet | done | 653 scenes played, 54 whole at the start; `339684f9c` | F226 fixed; F227, F228 |
 | V1 | vision | Opus | waits | | |
 | V2 | vision | Opus | waits | | |
 | R1 | lore | Opus | waits | | |
