@@ -1,6 +1,7 @@
 //! The lines of zap.c `zap_map` and `zap_updown`: what a zap does to the
 //! place it comes to.
 
+use crate::imagined::{body_word, Case};
 use nethacked_types::Locale;
 
 use super::pick;
@@ -102,13 +103,13 @@ impl Messages {
 
     /// C `zap_updown` of stone to flesh, upwards.
     pub fn blood_drips(face: &str, locale: Locale) -> String {
-        let line = {
-            match locale {
-                Locale::En => format!("Blood drips on your {face}."),
-                Locale::Uk => "Кров капає вам на обличчя.".into(),
+        match locale {
+            Locale::En => format!("Blood drips on your {face}."),
+            Locale::Uk => {
+                let face = body_word(face, Case::Accusative).unwrap_or("обличчя");
+                format!("Кров капає вам на {face}.")
             }
-        };
-        crate::imagined::body_line(line, locale, "face", face)
+        }
     }
 
     /// C `zap_updown` of stone to flesh, downwards; `feet` is

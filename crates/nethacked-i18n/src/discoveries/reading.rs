@@ -1,6 +1,7 @@
 //! The texts of reading: C `read.c` `doread` and the scrolls that show
 //! themselves, `spell.c` `study_book` and `learn`.
 
+use crate::imagined::{body_word, Case};
 use nethacked_types::Locale;
 
 use crate::Messages;
@@ -179,22 +180,22 @@ impl Messages {
     /// C `cursed_book` (spell.c): the book `explodes`; `unharmed` by
     /// Antimagic.
     pub fn book_radiates(unharmed: bool, face: &str, locale: Locale) -> String {
-        let line = {
-            let line = match (locale, unharmed) {
-                (Locale::En, true) => "The book radiates explosive energy, but you are unharmed!",
-                (Locale::En, false) => {
-                    return format!(
-                        "As you read the book, it radiates explosive energy in your {face}!"
-                    );
-                }
-                (Locale::Uk, true) => "Книга випромінює вибухову енергію, але вам це не шкодить!",
-                (Locale::Uk, false) => {
-                    "Поки ви читаєте книгу, вона випромінює вибухову енергію вам в обличчя!"
-                }
-            };
-            line.into()
+        let line = match (locale, unharmed) {
+            (Locale::En, true) => "The book radiates explosive energy, but you are unharmed!",
+            (Locale::En, false) => {
+                return format!(
+                    "As you read the book, it radiates explosive energy in your {face}!"
+                );
+            }
+            (Locale::Uk, true) => "Книга випромінює вибухову енергію, але вам це не шкодить!",
+            (Locale::Uk, false) => {
+                let face = body_word(face, Case::Accusative).unwrap_or("обличчя");
+                return format!(
+                    "Поки ви читаєте книгу, вона випромінює вибухову енергію вам в {face}!"
+                );
+            }
         };
-        crate::imagined::body_line(line, locale, "face", face)
+        line.into()
     }
 
     /// C `study_book` (spell.c) of a spell still fresh in memory.

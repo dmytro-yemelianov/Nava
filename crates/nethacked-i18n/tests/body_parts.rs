@@ -74,3 +74,25 @@ fn no_hands_are_hands_in_every_form() {
         assert_eq!(line, "У вас немає рук!", "{part}");
     }
 }
+
+/// The face in the accusative, as the four lines of it need it.
+#[test]
+fn a_face_of_another_form_is_the_object_of_the_verb() {
+    for (face, seen) in [
+        ("face", "обличчя"),
+        ("front", "передню частину"),
+        ("dark spot", "темну пляму"),
+        ("light sensitive cell", "світлочутливу клітину"),
+    ] {
+        let lines = [
+            Messages::you_burn_your_face(face, UK),
+            Messages::book_radiates(false, face, UK),
+            Messages::blood_drips(face, UK),
+            Messages::cant_see_your_face("beautiful", face, UK),
+        ];
+        for line in lines {
+            assert!(line.contains(seen), "{face}: {line}");
+            println!("{line}");
+        }
+    }
+}
