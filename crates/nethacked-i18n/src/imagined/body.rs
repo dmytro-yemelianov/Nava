@@ -57,10 +57,41 @@ pub(crate) fn your_part_uk(en: &str) -> Option<String> {
     Some(format!("{your} {word}"))
 }
 
-/// The question of the ring's finger.
+/// The question of the ring's finger: "which", "right" and "left" agree with
+/// what her form wears it on.
 pub(crate) fn ring_question_uk(finger: &str) -> String {
-    let line = "На який палець надіти каблучку, правий (r) чи лівий (l)?";
-    body_line(line.into(), Locale::Uk, "finger", finger)
+    let (part, many) = match named(finger).or_else(|| named("finger")) {
+        Some(found) => found,
+        None => return "На який палець надіти каблучку?".into(),
+    };
+    let gender = match many {
+        true => UkGender::Plural,
+        false => part.gender,
+    };
+    let word = match many {
+        true => part.plural(Case::Accusative),
+        false => part.singular(Case::Accusative),
+    };
+    let word = match gender {
+        UkGender::Plural => part.plural(Case::Nominative),
+        _ => word,
+    };
+    let (which, right, left) = match gender {
+        UkGender::Masculine => ("який", "правий", "лівий"),
+        UkGender::Feminine => ("яку", "права", "ліва"),
+        UkGender::Neuter => ("яке", "праве", "ліве"),
+        UkGender::Plural => ("які", "праві", "ліві"),
+    };
+    format!("На {which} {word} надіти каблучку, {right} (r) чи {left} (l)?")
+}
+
+/// The adjective `word` as it agrees with the part C calls `en`.
+pub(crate) fn agreeing_uk(word: &str, en: &str) -> String {
+    match named(en) {
+        Some((_, true)) => adjective(word, UkGender::Plural, Case::Nominative),
+        Some((part, false)) => adjective(word, part.gender, Case::Nominative),
+        None => word.into(),
+    }
 }
 
 /// A shopkeeper refuses with a shake of the head.
@@ -87,6 +118,7 @@ pub(crate) fn body_line(line: String, locale: Locale, human: &str, actual: &str)
         let Some((case, plural)) = said else {
             continue;
         };
+        let case = placed(&words[..i], case, plural);
         let new = match plural {
             true => to.plural(case),
             false => to.singular(case),
@@ -112,6 +144,19 @@ fn found(part: BodyPart, many: bool, word: &str) -> Option<(Case, bool)> {
         let case = CASES.into_iter().find(|&case| form(case) == word)?;
         Some((case, plural))
     })
+}
+
+/// `case`, or the locative where the dative of the human word stands after a
+/// preposition of place: "в голові", "в передньому сегменті".
+fn placed(before: &[String], case: Case, plural: bool) -> Case {
+    let near = before.iter().rev().take(2);
+    let place = near
+        .map(|w| w.to_lowercase())
+        .any(|w| matches!(w.as_str(), "в" | "у" | "на"));
+    match case {
+        Case::Dative if place && !plural => Case::Locative,
+        _ => case,
+    }
 }
 
 /// A word, its punctuation apart.

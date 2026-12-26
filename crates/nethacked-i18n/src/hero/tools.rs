@@ -1,6 +1,8 @@
 //! The lines of the towel, the can of grease and the stones that things are
 //! rubbed on: C apply.c `use_towel`, `use_grease`, `use_stone`.
 
+use crate::capitalize_first;
+use crate::imagined::{agreeing_uk, body_word, your_part_uk, Case};
 use nethacked_types::Locale;
 
 use crate::monster_lines::GasLook;
@@ -113,6 +115,12 @@ fn hands_uk(hands: &str) -> &str {
     }
 }
 
+/// The word of a face that is no "face".
+fn other_face(face: &str) -> Option<&'static str> {
+    let word = body_word(face, Case::Nominative);
+    word.filter(|_| face != "face")
+}
+
 impl Messages {
     /// C `use_towel`: `hand` is `body_part(HAND)`.
     pub fn no_free_hand_for_it(hand: &str, locale: Locale) -> String {
@@ -175,29 +183,31 @@ impl Messages {
 
     /// C `use_towel`: the cream is off, though something else blinds her.
     pub fn face_feels_clean(face: &str, locale: Locale) -> String {
-        let line = {
-            match locale {
-                Locale::En => format!("Your {face} feels clean now."),
-                Locale::Uk => "Тепер ваше обличчя чисте на дотик.".into(),
+        match locale {
+            Locale::En => format!("Your {face} feels clean now."),
+            Locale::Uk => {
+                let your = your_part_uk(face).unwrap_or_else(|| "ваше обличчя".into());
+                let clean = agreeing_uk("чистий", face);
+                format!("Тепер {your} {clean} на дотик.")
             }
-        };
-        crate::imagined::body_line(line, locale, "face", face)
+        }
     }
 
     /// C `use_towel`: nothing to wipe off.
     pub fn already_clean(face: &str, hands: &str, locale: Locale) -> String {
+        // a part of another gender takes "ваш" away from the pair
+        if let (Locale::Uk, Some(face)) = (locale, other_face(face)) {
+            let many = body_word(hands, Case::Nominative).unwrap_or("руки");
+            let face = capitalize_first(face);
+            return format!("{face} і {many} у вас уже чисті.");
+        }
         let line = {
             match locale {
                 Locale::En => format!("Your {face} and {hands} are already clean."),
                 Locale::Uk => format!("Ваші обличчя й {} уже чисті.", hands_uk(hands)),
             }
         };
-        crate::imagined::body_line(
-            crate::imagined::body_line(line, locale, "face", face),
-            locale,
-            "hands",
-            hands,
-        )
+        crate::imagined::body_line(line, locale, "hands", hands)
     }
 
     /// C `use_grease`: `what` is `yname`.

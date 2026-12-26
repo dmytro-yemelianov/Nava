@@ -320,8 +320,12 @@ impl Messages {
                 format!("{} {are} pulled from your {hand}!", capitalize_first(yname))
             }
             Locale::Uk => {
-                let word = if hands { "рук" } else { "руки" };
-                let line = format!("{} вириває з ваших {word}!", capitalize_first(yname));
+                let from = if hands {
+                    "ваших рук"
+                } else {
+                    "вашої руки"
+                };
+                let line = format!("{} вириває з {from}!", capitalize_first(yname));
                 crate::imagined::body_line(line, locale, "hand", hand)
             }
         }
