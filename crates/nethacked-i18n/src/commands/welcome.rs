@@ -1,6 +1,6 @@
 //! What a restored game greets the hero with (C allmain.c `welcome`).
 
-use crate::{Locale, Messages};
+use crate::{DeadInside, Locale, Messages};
 
 impl Messages {
     /// C `allmain.c welcome(FALSE)`: "%s %s, the%s, welcome back to NetHack!"
@@ -10,6 +10,16 @@ impl Messages {
             Locale::En => format!("{hello} {name}, the {race} {role}, welcome back to NetHack!"),
             Locale::Uk => format!("{hello}, {name} — {role} ({race})! З поверненням до NetHack!"),
         }
+    }
+
+    /// C `welcome` (allmain.c:865), to a hero who dies with her present form:
+    /// "You're back, but you still feel dead inside."
+    pub fn back_but_dead_inside(how: DeadInside, locale: Locale) -> String {
+        let feel = match locale {
+            Locale::En => "You're back, but you still feel",
+            Locale::Uk => "Ви повернулися, але досі відчуваєте",
+        };
+        Messages::dead_inside(feel, how, locale)
     }
 
     /// C `welcome` (allmain.c:870), to a hallucinating hero before the greeting.
