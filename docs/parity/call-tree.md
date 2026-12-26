@@ -10,16 +10,16 @@ Missing calls: observable (the callee or what it calls draws, prints or asks, so
 
 | Milestone of the file | Functions | Ported | Unported | Unported C lines | Missing calls: observable | silent |
 |---|---:|---:|---:|---:|---:|---:|
-| done | 3218 | 2711 | 507 | 14,370 | 175 | 754 |
+| done | 3222 | 2715 | 507 | 14,370 | 176 | 757 |
 | M6b | 338 | 320 | 18 | 541 | 1 | 59 |
 | M6c | 72 | 69 | 3 | 79 | 0 | 28 |
-| M8 | 262 | 72 | 190 | 8,558 | 22 | 51 |
-| ui | 1185 | 197 | 988 | 28,500 | 16 | 87 |
-| **all** | 5075 | 3369 | 1706 | 52,048 | 214 | 979 |
+| M8 | 262 | 73 | 189 | 8,544 | 22 | 51 |
+| ui | 1186 | 198 | 988 | 28,500 | 16 | 87 |
+| **all** | 5080 | 3375 | 1705 | 52,034 | 215 | 982 |
 
 ## The plan's tree (M8a)
 
-82 functions on the cards' **Ports** lines, 19 ported; 7 calls their Rust does not make and no marker excuses (0 observable, the rest silent; silent ones in italics); 7 unported functions they reach (98 C lines), 1 of them without an owner.
+80 functions on the cards' **Ports** lines, 18 ported; 7 calls their Rust does not make and no marker excuses (0 observable, the rest silent; silent ones in italics); 7 unported functions they reach (98 C lines), 1 of them without an owner.
 
 | Owner | Reached unported functions | C lines |
 |---|---:|---:|
@@ -29,20 +29,20 @@ Missing calls: observable (the callee or what it calls draws, prints or asks, so
 
 ### A1
 
-11 ports, 0 ported, 0 missing calls, 2 unported functions reached.
+14 ports, 0 ported, 0 missing calls, 2 unported functions reached.
 
 | Reached | Depth | From | C lines | Owner |
 |---|---:|---|---:|---|
-| insight.c `enlght_line` | 1 | `show_achievements` | 30 | M8a card E1 |
-| insight.c `enlght_out` | 1 | `show_achievements` | 7 | M8a card E1 |
+| insight.c `enlght_line` | 1 | `show_achievements` | 30 | M8a card X3 |
+| insight.c `enlght_out` | 1 | `show_achievements` | 7 | M8a card X3 |
 
 ### A2
 
-10 ports, 4 ported, 0 missing calls, 0 unported functions reached.
+9 ports, 4 ported, 0 missing calls, 0 unported functions reached.
 
 ### E1
 
-18 ports, 5 ported, 7 missing calls, 17 unported functions reached.
+16 ports, 5 ported, 7 missing calls, 19 unported functions reached.
 
 | Port | Missing calls |
 |---|---|
@@ -55,6 +55,8 @@ Missing calls: observable (the callee or what it calls draws, prints or asks, so
 | calendar.c `getnow` | 1 | `fmt_elapsed_time` | 7 | interface |
 | insight.c `attributes_enlightenment` | 1 | `enlightenment` | 519 | M8a card E2 |
 | insight.c `cause_known` | 1 | `status_enlightenment` | 17 | M8a card E2 |
+| insight.c `enlght_line` | 1 | `background_enlightenment` | 30 | M8a card X3 |
+| insight.c `enlght_out` | 1 | `background_enlightenment` | 7 | M8a card X3 |
 | insight.c `weapon_insight` | 1 | `status_enlightenment` | 196 | M8a card E2 |
 | artifact.c `what_gives` | 2 | `from_what` | 49 | M8a card E2 |
 | attrib.c `is_innate` | 2 | `from_what` | 21 | M8a card E2 |
@@ -75,8 +77,8 @@ Missing calls: observable (the callee or what it calls draws, prints or asks, so
 | Reached | Depth | From | C lines | Owner |
 |---|---:|---|---:|---|
 | insight.c `enlght_halfdmg` | 1 | `attributes_enlightenment` | 20 | M8a card E1 |
-| insight.c `enlght_line` | 1 | `attributes_enlightenment` | 30 | M8a card E1 |
-| insight.c `enlght_out` | 1 | `attributes_enlightenment` | 7 | M8a card E1 |
+| insight.c `enlght_line` | 1 | `attributes_enlightenment` | 30 | M8a card X3 |
+| insight.c `enlght_out` | 1 | `attributes_enlightenment` | 7 | M8a card X3 |
 | insight.c `enlightenment` | 1 | `doattributes` | 81 | M8a card E1 |
 | insight.c `walking_on_water` | 1 | `attributes_enlightenment` | 6 | M8a card E1 |
 | objnam.c `reorder_fruit` | 1 | `attributes_enlightenment` | 32 | M8a card R2 |
@@ -101,7 +103,7 @@ Missing calls: observable (the callee or what it calls draws, prints or asks, so
 
 ### R1
 
-10 ports, 2 ported, 0 missing calls, 4 unported functions reached.
+9 ports, 2 ported, 0 missing calls, 4 unported functions reached.
 
 | Reached | Depth | From | C lines | Owner |
 |---|---:|---|---:|---|
@@ -112,7 +114,7 @@ Missing calls: observable (the callee or what it calls draws, prints or asks, so
 
 ### R2
 
-9 ports, 2 ported, 0 missing calls, 1 unported functions reached.
+6 ports, 1 ported, 0 missing calls, 1 unported functions reached.
 
 | Reached | Depth | From | C lines | Owner |
 |---|---:|---|---:|---|
@@ -124,7 +126,7 @@ Missing calls: observable (the callee or what it calls draws, prints or asks, so
 
 ### V1
 
-4 ports, 4 ported, 0 missing calls, 1 unported functions reached.
+5 ports, 5 ported, 0 missing calls, 1 unported functions reached.
 
 | Reached | Depth | From | C lines | Owner |
 |---|---:|---|---:|---|
@@ -140,12 +142,11 @@ Missing calls: observable (the callee or what it calls draws, prints or asks, so
 
 ### X1
 
-2 ports, 1 ported, 0 missing calls, 2 unported functions reached.
+1 ports, 0 ported, 0 missing calls, 1 unported functions reached.
 
 | Reached | Depth | From | C lines | Owner |
 |---|---:|---|---:|---|
 | rnd.c `rn2_on_display_rng` | 1 | `rnd_on_display_rng` | 4 | M8a card X1 |
-| rumors.c `couldnt_open_file` | 1 | `get_rnd_text` | 13 | interface |
 
 ### X2
 
@@ -153,7 +154,7 @@ Missing calls: observable (the callee or what it calls draws, prints or asks, so
 
 ### X3
 
-0 ports, 0 ported, 0 missing calls, 0 unported functions reached.
+2 ports, 0 ported, 0 missing calls, 0 unported functions reached.
 
 ### Z1
 
@@ -318,6 +319,7 @@ Silent calls are in italics.
 | do_wear.c `doffing` | `Armor_off` (callback), `Boots_off` (callback), `Cloak_off` (callback), `Gloves_off` (callback), `Helmet_off` (callback), `Shield_off` (callback), `Shirt_off` (callback) |
 | do_wear.c `donning` | *`Shield_on` (callback)*, *`Shirt_on` (callback)*, `Armor_on` (callback), `Boots_on` (callback), `Cloak_on` (callback), `Gloves_on` (callback), `Helmet_on` (callback) |
 | dog.c `discard_migrations` | `discard_minvent` |
+| dog.c `dogfood` | *`obj_has_timer`* |
 | dog.c `keepdogs` | *`ledger_no`* |
 | dog.c `mon_arrive` | *`builds_up`*, *`on_level`*, *`stairway_find_dir`* |
 | dog.c `mon_leave` | *`place_monster`* |
@@ -368,6 +370,7 @@ Silent calls are in italics.
 | dungeon.c `update_lastseentyp` | *`db_under_typ`* |
 | eat.c `doeat` | `still_chewing` |
 | eat.c `eat_brains` | *`Mgender`* |
+| eat.c `eatcorpse` | *`obj_has_timer`* |
 | eat.c `eating_dangerous_corpse` | *`obj_here`* |
 | eat.c `eatspecial` | *`set_occupation`* |
 | eat.c `floorfood` | *`eat_ok` (callback)*, *`t_at`*, *`tin_ok` (callback)* |
@@ -416,6 +419,7 @@ Silent calls are in italics.
 | hack.c `lookaround` | *`is_pool_or_lava`* |
 | hack.c `monster_nearby` | *`isok`* |
 | hack.c `moverock_core` | *`on_level`* |
+| hack.c `near_capacity` | `calc_capacity` |
 | hack.c `pickup_checks` | *`dmgtype_fromattack`*, *`on_level`* |
 | hack.c `pooleffects` | *`is_pool_or_lava`*, *`on_level`* |
 | hack.c `spoteffects` | *`t_at`* |
@@ -438,6 +442,7 @@ Silent calls are in italics.
 | invent.c `freeinv_core` | *`is_quest_artifact`* |
 | invent.c `look_here` | *`can_reach_floor`*, *`db_under_typ`*, *`on_level`*, *`t_at`*, `trapname` |
 | invent.c `loot_classify` | *`is_art`* |
+| invent.c `mergable` | *`splitting_obj_exception`* |
 | invent.c `merged` | `obj_extract_self` |
 | light.c `do_light_sources` | *`get_obj_location`* |
 | light.c `obj_merge_light_sources` | *`candle_light_range`* |
@@ -573,6 +578,7 @@ Silent calls are in italics.
 | mthrowu.c `spitmm` | `obj_extract_self` |
 | mthrowu.c `thrwmm` | *`is_art`* |
 | mthrowu.c `thrwmu` | *`is_art`* |
+| mthrowu.c `u_catch_thrown_obj` | `calc_capacity` |
 | muse.c `find_defensive` | *`on_level`* |
 | muse.c `find_offensive` | *`mon_knows_traps`*, *`noteleport_level`*, *`on_level`* |
 | muse.c `hero_behind_chokepoint` | *`xytodir`* |
@@ -728,7 +734,7 @@ Silent calls are in italics.
 | sit.c `dosit` | *`money_cnt`*, *`on_level`*, *`sticks`* |
 | sit.c `lay_an_egg` | *`on_level`* |
 | sit.c `take_gold` | `delobj`, `remove_worn_item` |
-| sounds.c `domonnoise` | *`genus`*, *`t_at`*, `noveltitle` |
+| sounds.c `domonnoise` | *`genus`*, *`t_at`* |
 | sounds.c `dosounds` | *`on_level`* |
 | sounds.c `growl` | *`nomul`* |
 | sounds.c `whimper` | *`nomul`* |
