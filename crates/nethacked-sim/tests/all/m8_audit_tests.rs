@@ -11,7 +11,7 @@ use nethacked_sim::progress::A_DEX;
 use nethacked_sim::question::PendingQuestion;
 use nethacked_sim::sight::UTrapType;
 use nethacked_sim::{ActionAst, SimulationWorld};
-use nethacked_types::{Coord, TrapType, COLNO, ROWNO};
+use nethacked_types::{Coord, DoorState, Tile, TrapType, COLNO, ROWNO};
 
 use crate::elements_tests::draw;
 #[path = "support/made.rs"]
@@ -236,5 +236,33 @@ fn a_hero_held_by_the_floor_kicks_without_a_word() {
     }
     for held in [UTrapType::Web, UTrapType::BearTrap] {
         assert_eq!(kicks(held), ["You can't move your leg!"], "{held:?}");
+    }
+}
+
+// C: dig.c dig: feel_newsym before the line of what gave way
+#[test]
+fn a_blind_hero_feels_the_opening_she_dug() {
+    let closed = Tile::Door {
+        state: DoorState::Closed,
+        trapped: false,
+    };
+    for tile in [Tile::VWALL, closed] {
+        let mut w = room();
+        let me = w.player_id;
+        let pick = give(&mut w, me, K::PICK_AXE);
+        w.set_uwep(Some(pick));
+        w.level.set_tile(EAST, tile.clone());
+        w.hero.afflictions.transient.blinded = 500;
+        w.feel_location(EAST, &mut Vec::new());
+        let map = |w: &SimulationWorld| w.level.last_seen.get(&EAST).cloned();
+        let before = map(&w);
+        let item = index(&w, pick);
+        act(&mut w, ActionAst::Apply(item));
+        act(&mut w, ActionAst::Answer(Reply::Text("l".into())));
+        assert_ne!(*w.level.get_tile(EAST), tile, "dug through");
+        let after = map(&w);
+        assert_ne!(after, before, "{tile:?}");
+        w.feel_location(EAST, &mut Vec::new());
+        assert_eq!(map(&w), after, "{tile:?}");
     }
 }
