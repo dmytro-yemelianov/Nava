@@ -4,9 +4,9 @@ use nethacked_arena::ItemId;
 use nethacked_core::conducts::record_read;
 use nethacked_data::artifacts::{artifact_marks, ArtifactDef, SPFX_RESTR};
 use nethacked_data::{ItemKindId as K, ObjIdx};
+use nethacked_i18n::monnam::display::Helper;
 use nethacked_i18n::Messages;
 use nethacked_types::{ItemClass, ONAME_KNOW_ARTI, ONAME_VIA_NAMING};
-use rand::Rng;
 
 use super::{name_from_player, PL_PSIZ};
 use crate::events::GameEvent;
@@ -72,12 +72,10 @@ impl SimulationWorld {
         // trodden upon, of "Foo of Bar" only in "the Foo of Bar"
         let aname = self.artiname(&a);
         let (the, rest) = aname.split_at(if aname.starts_with("The ") { 4 } else { 0 });
-        // C rnd_on_display_rng: the engine has no second stream, so a copy of
-        // the first gives the numbers and the game's draws stay C's
-        let mut display = self.rng.clone();
         let mut worn = rest.to_owned();
         while worn == rest {
-            worn = self.wipeout_text(&worn, display.random_range(0..2) + 1, 0);
+            let count = self.scuff_count();
+            worn = self.wipeout_text(&worn, count, 0);
         }
         let hand = self.body_part(self.player_id, Part::Hand);
         say(events, &Messages::hand_slips_engraving(hand, self.locale));
@@ -87,6 +85,17 @@ impl SimulationWorld {
         // artifact name
         record_read(&mut self.conducts);
         name
+    }
+
+    /// How many letters a slipping hand scuffs: C's `rnd_on_display_rng(2)`,
+    /// which a trace records.
+    // C: part of `do_oname` (do_name.c)
+    fn scuff_count(&mut self) -> u32 {
+        match self.display.recorded(Helper::DoOname) {
+            // a record that is not there ends the loop by the report
+            Some(word) => word.text.parse().unwrap_or(1),
+            None => self.display.rnd(2),
+        }
     }
 
     /// Copies `src`'s extra fields to `dst`: the name through `oname`, the

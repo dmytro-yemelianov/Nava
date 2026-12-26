@@ -82,7 +82,7 @@ pub fn gender(view: &MonsterView) -> Sex {
 /// because it is unseen.
 // C: mondata.c pronoun_gender
 pub fn pronoun_gender(view: &MonsterView, no_it: bool) -> Sex {
-    // not modelled: PRONOUN_HALLU, rn2(4) of a hallucinating hero (M8)
+    // without PRONOUN_HALLU: its rn2(4) is the caller's draw, before the line
     if (no_it || view.spotted) && view.gendered {
         gender(view)
     } else {
@@ -90,13 +90,14 @@ pub fn pronoun_gender(view: &MonsterView, no_it: bool) -> Sex {
     }
 }
 
-/// C `mon_nam_too(mon, other_mon)`: the monster's name, or "himself" when the
-/// `same` monster is both.
+/// C `mon_nam_too(mon, other_mon)`: the monster's name, or "himself" when one
+/// monster is both: `same` is then its `pronoun_gender(mon, PRONOUN_HALLU)`,
+/// which the caller drew.
 // C: do_name.c mon_nam_too
-pub fn mon_nam_too(view: &MonsterView, same: bool, locale: Locale) -> String {
+pub fn mon_nam_too(view: &MonsterView, same: Option<Sex>, locale: Locale) -> String {
     match same {
-        true => pronoun_gender(view, false).himself(locale).into(),
-        false => mon_nam(view, locale),
+        Some(sex) => sex.himself(locale).into(),
+        None => mon_nam(view, locale),
     }
 }
 

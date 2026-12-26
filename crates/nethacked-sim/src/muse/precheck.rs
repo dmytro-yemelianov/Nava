@@ -202,9 +202,10 @@ impl SimulationWorld {
         } else if self_zap {
             let view = self.monster_view(mon);
             let wand = self.doname_observe(obj);
+            let sex = self.pronoun_sex(mon);
             say(
                 events,
-                &Messages::zaps_himself_with(&view, &wand, self.locale),
+                &Messages::zaps_himself_with(&view, &wand, sex, self.locale),
             );
         } else {
             let view = self.monster_view(mon);
@@ -242,9 +243,14 @@ impl SimulationWorld {
                 horn = self.simpleonames(obj);
             }
             let view = self.monster_view(mon);
+            // C's monverbself only, of a horn turned on itself
+            let sex = match self_play {
+                true => self.pronoun_sex(mon),
+                false => Default::default(),
+            };
             say(
                 events,
-                &Messages::plays_horn_at(&view, &horn, self_play, self.locale),
+                &Messages::plays_horn_at(&view, &horn, self_play, sex, self.locale),
             );
             if let Some(kind) = self.otyp(obj) {
                 self.makeknown(kind);

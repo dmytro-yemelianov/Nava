@@ -16,7 +16,6 @@ use nethacked_types::{Coord, MountState};
 use super::RIDER_ROLL;
 use crate::end::Killer;
 use crate::events::GameEvent;
-use crate::memory::trapname;
 use crate::trap::parts::Part;
 use crate::travel::TEST_MOVE;
 use crate::weapon::is_pole;
@@ -146,7 +145,10 @@ impl SimulationWorld {
         }
         if m.mon.mtrapped {
             let trap = self.level.traps.get(&at).map(|t| t.trap_type);
-            let (he, trap) = (self.mhe(mtmp), an(trap.map_or("", trapname)));
+            let (he, trap) = (
+                self.mhe(mtmp),
+                an(&trap.map_or_else(String::new, |t| self.trapname(t))),
+            );
             self.mount_says(MountLine::Trapped(&who, he, &trap), events);
             return false;
         }

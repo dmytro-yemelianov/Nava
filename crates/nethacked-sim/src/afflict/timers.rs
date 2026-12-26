@@ -12,9 +12,9 @@ use nethacked_data::mondata::{nolimbs, type_is_pname};
 use nethacked_data::props::intrinsic::TIMEOUT;
 use nethacked_data::MonsterSpeciesId as M;
 use nethacked_data::Prop;
-use nethacked_i18n::grammar::the;
-use nethacked_i18n::Messages;
-use nethacked_types::{PetrificationState, SlimingState};
+use nethacked_i18n::grammar::{the, vtense};
+use nethacked_i18n::{capitalize_first, Messages};
+use nethacked_types::{Locale, PetrificationState, SlimingState};
 
 use crate::attributes::Attr;
 use crate::end::{EndHow, Killer};
@@ -168,9 +168,18 @@ impl SimulationWorld {
         let i = j / 2;
         if (1..=3).contains(&i) && j % 2 != 0 {
             let food = i32::from(self.plight.usick_type) & SICK_NONVOMITABLE == 0;
-            // not modelled: "  She is inviting you in." under Hallucination:
-            // mhe's hallucinated pronoun is drawn on the display RNG (M8)
-            let text = Messages::sickness_text(i, food, None, self.locale);
+            // mhe(&youmonst): pronoun_gender's rn2(4), on the game's stream,
+            // whatever the monster
+            let inviting = (i == 1 && self.hallucination()).then(|| {
+                let sex = self.pronoun_sex(self.player_id);
+                let he = sex.he(self.locale);
+                let are = vtense(Some(he), "are");
+                match self.locale {
+                    Locale::En => format!("{} {are}", capitalize_first(he)),
+                    Locale::Uk => capitalize_first(he),
+                }
+            });
+            let text = Messages::sickness_text(i, food, inviting.as_deref(), self.locale);
             say(events, &text);
         }
         self.exercise(Attr::Con, false, events);

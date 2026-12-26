@@ -19,6 +19,7 @@ mod corpse_revival;
 mod detect;
 mod difficulty;
 mod discoveries;
+pub mod display;
 pub mod dungeon;
 pub mod eat;
 pub mod elements;

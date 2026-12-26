@@ -4,7 +4,7 @@
 use nethacked_types::Locale;
 
 use crate::grammar::{s_suffix, vtense};
-use crate::monnam::{mon_nam, monnam_cap, monverbself, pronoun_gender, MonsterView};
+use crate::monnam::{mon_nam, monnam_cap, monverbself, MonsterView, Sex};
 use crate::{capitalize_first, Messages};
 
 impl Messages {
@@ -148,8 +148,8 @@ impl Messages {
 
     /// C muse_unslime (muse.c:3144): C's `monverbself(mon, Monnam(mon),
     /// "breath", "fire on")`, "The red dragon breaths fire on itself."
-    pub fn breathes_fire_on_itself(mon: &MonsterView, locale: Locale) -> String {
-        let (who, sex) = (monnam_cap(mon, locale), pronoun_gender(mon, false));
+    pub fn breathes_fire_on_itself(mon: &MonsterView, sex: Sex, locale: Locale) -> String {
+        let who = monnam_cap(mon, locale);
         match locale {
             Locale::En => format!("{}.", monverbself(&who, "breath", Some("fire on"), sex)),
             Locale::Uk => format!("{who} дихає вогнем на {}.", sex.himself(locale)),

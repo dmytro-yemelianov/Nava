@@ -3,14 +3,15 @@
 
 use nethacked_types::Locale;
 
-use crate::monnam::{mon_nam, monnam_cap, pronoun_gender, MonsterView};
+use crate::monnam::{mon_nam, monnam_cap, MonsterView, Sex};
 use crate::Messages;
 
 /// C `mhis(magr)` of "out of %s way", or "the" for a Rider (mhitm.c:233).
-fn whose_way(magr: &MonsterView, rider: bool) -> &'static str {
+/// `sex` is the one the caller drew; a Rider's is not read.
+fn whose_way(sex: Sex, rider: bool) -> &'static str {
     match rider {
         true => "the",
-        false => pronoun_gender(magr, false).his(Locale::En),
+        false => sex.his(Locale::En),
     }
 }
 
@@ -31,11 +32,12 @@ impl Messages {
         magr: &MonsterView,
         mdef: &MonsterView,
         rider: bool,
+        sex: Sex,
         locale: Locale,
     ) -> String {
         let (who, whom) = (monnam_cap(magr, locale), mon_nam(mdef, locale));
         match (locale, rider) {
-            (Locale::En, _) => format!("{who} moves {whom} out of {} way!", whose_way(magr, rider)),
+            (Locale::En, _) => format!("{who} moves {whom} out of {} way!", whose_way(sex, rider)),
             (Locale::Uk, false) => format!("{who} відсуває {whom} зі свого шляху!"),
             (Locale::Uk, true) => format!("{who} відсуває {whom} з дороги!"),
         }
@@ -47,6 +49,7 @@ impl Messages {
         magr: &MonsterView,
         mdef: &MonsterView,
         rider: bool,
+        sex: Sex,
         locale: Locale,
     ) -> String {
         let (who, whom) = (monnam_cap(magr, locale), mon_nam(mdef, locale));
@@ -54,7 +57,7 @@ impl Messages {
             (Locale::En, _) => {
                 format!(
                     "{who} tries to move {whom} out of {} way.",
-                    whose_way(magr, rider)
+                    whose_way(sex, rider)
                 )
             }
             (Locale::Uk, false) => format!("{who} намагається відсунути {whom} зі свого шляху."),

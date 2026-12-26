@@ -255,8 +255,8 @@ impl SimulationWorld {
         let line = if !self.deaf() && !mute {
             Messages::be_careful_with_my(&who, name.obj(), self.locale)
         } else {
-            let view = self.monster_view(shkp);
-            Messages::apprehensive_about_wielding(&who, &view, name.obj(), self.locale)
+            let his = self.pronoun_sex(shkp);
+            Messages::apprehensive_about_wielding(&who, his, name.obj(), self.locale)
         };
         say(events, &line);
     }

@@ -341,7 +341,7 @@ impl SimulationWorld {
         self.exercise(Attr::Wis, true, events);
         self.feel_newsym(c, events);
         // not modelled: the map redrawn without what lies on the trap (M8)
-        let name = crate::memory::trapname(kind);
-        say(events, &Messages::find_trap(name, self.locale));
+        let name = self.trapname(kind);
+        say(events, &Messages::find_trap(&name, self.locale));
     }
 }

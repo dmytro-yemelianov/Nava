@@ -37,6 +37,7 @@ mod dig_tests;
 mod dig_zap_tests;
 mod discover_tests;
 mod discoveries_tests;
+mod display_stream_tests;
 mod dochug_tests;
 mod dogmove_tests;
 mod door_diagonal_tests;

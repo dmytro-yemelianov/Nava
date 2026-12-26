@@ -1580,17 +1580,17 @@ def engrave_tables():
     return {"rubouts": rows}
 
 
-def padlines(lines):
-    """makedefs' padline: each (text, src) padded with `_` to MD_PAD_RUMORS bytes, its newline the last
+def padlines(lines, pad_macro="MD_PAD_RUMORS"):
+    """makedefs' padline: each (text, src) padded with `_` to `pad_macro` bytes, its newline the last
     of them. C draws rn2 of the sum of those lengths (get_rnd_line), so the layout is part of the data."""
-    pad = re.search(r"#define MD_PAD_RUMORS (\d+)u", (C / "include" / "global.h").read_text())
+    pad = re.search(rf"#define {pad_macro} (\d+)u", (C / "include" / "global.h").read_text())
     if not pad:
-        die("global.h: no MD_PAD_RUMORS")
+        die(f"global.h: no {pad_macro}")
     width = int(pad[1]) - 1
     return [{"value": t + "_" * max(0, width - len(t.encode())), "src": s} for t, s in lines]
 
 
-def rnd_access_file(name, file):
+def rnd_access_file(name, file, pad_macro="MD_PAD_RUMORS"):
     """dat/<file> as makedefs writes it (do_rnd_access_file): the default line first, then every line
     that is not a comment or empty. Its grep leaves out what `^?NAME` to `^.` keeps for an option:
     MAIL, the one named, is off in the game of the traces (sys/unix/hints/macOS.500: NOMAIL)."""
@@ -1598,7 +1598,7 @@ def rnd_access_file(name, file):
     at = next((i for i, l in enumerate(src) if f"do_rnd_access_file({name}" in l), None)
     if at is None:
         die(f"makedefs.c: no do_rnd_access_file({name}")
-    default = next((m for l in src[at:at + 6] if (m := re.fullmatch(r'\s*"([^"]*)",', l))), None)
+    default = next((m for l in src[at:at + 6] if (m := re.fullmatch(r'\s*"([^"]*)",( MD_PAD_BOGONS\);)?', l))), None)
     if not default:
         die(f"makedefs.c: no default line of {name}")
     lines = [(default[1], "util/makedefs.c:%d" % (src.index(default[0]) + 1))]
@@ -1610,7 +1610,22 @@ def rnd_access_file(name, file):
             writing = line == "^."
         elif writing and line and not line.startswith("#"):
             lines.append((line, f"dat/{file}:{i + 1}"))
-    return padlines(lines)
+    return padlines(lines, pad_macro)
+
+
+# (table, file, declaration line): the words C's display stream picks from (do_name.c, pray.c, trap.c).
+WORD_ARRAYS = [("hcolors", "do_name.c", 1459), ("hliquids", "do_name.c", 1497),
+               ("hallu_gods", "pray.c", 2557), ("halu_trapnames", "trap.c", 7119)]
+
+
+def display_words():
+    """The imagined words: the arrays of WORD_ARRAYS and dat/bogusmon.txt in makedefs' layout."""
+    out = {}
+    for name, file, line in WORD_ARRAYS:
+        out[name] = table_rows(C / "src" / file, f"const char *const {name}[", ["value"], ["str"], line=line)
+        if not out[name]:
+            die(f"{file}:{line}: {name} is empty")
+    return {**out, "bogusmons": rnd_access_file("BOGUSMONFILE", "bogusmon.txt", "MD_PAD_BOGONS")}
 
 
 def epitaphs():
@@ -1755,6 +1770,9 @@ def main():
         "epitaphs.toml": to_toml_tables("epitaphs of dat/epitaph.txt in makedefs' layout", *epitaphs().items()),
         "rumors.toml": to_toml_tables("rumors and random engravings (dat/rumors.tru, rumors.fal, engrave.txt) in "
                                       "makedefs' layout", *rumors().items()),
+        "display_words.toml": to_toml_tables(
+            "words of hallucination (do_name.c, pray.c, trap.c) and dat/bogusmon.txt in makedefs' layout",
+            *display_words().items()),
         "shop_tables.toml": to_toml_tables("shopkeeper names and sound texts (shknam.c, sounds.c, priest.c)",
                                            *shop_tables().items()),
         **u_init_files(objs, mons, arts),

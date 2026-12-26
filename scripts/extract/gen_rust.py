@@ -1046,6 +1046,19 @@ def render_epitaphs(t):
     return out.rstrip("\n") + "\n"
 
 
+def render_display_words(t):
+    """The words C's display stream picks from, and the file `get_rnd_text(BOGUSMONFILE)` seeks in."""
+    out = HEADER + "\n"
+    for k, src in (("hcolors", "do_name.c"), ("hliquids", "do_name.c"), ("hallu_gods", "pray.c"),
+                   ("halu_trapnames", "trap.c")):
+        out += slice_of(k.upper(), f"C `{k}[]` ({src}), in C order.", "&str", [rs(r["value"]) for r in t[k]])
+    size = sum(len(r["value"].encode()) + 1 for r in t["bogusmons"])
+    out += f"/// The bytes of [`BOGUSMONS`]: every line with its newline.\npub const BOGUSMONS_SIZE: u32 = {size};\n\n"
+    out += slice_of("BOGUSMONS", "The lines of dat/bogusmon.txt, padded as makedefs pads them; the first is makedefs' default.",
+                    "&str", [rs(r["value"]) for r in t["bogusmons"]])
+    return out.rstrip("\n") + "\n"
+
+
 def render_rumors(t):
     """The files C's `getrumor` and `get_rnd_text(ENGRAVEFILE)` seek in."""
     out = HEADER + "\n"
@@ -1106,6 +1119,8 @@ def main():
         "wizard_tables.rs": render_wizard_tables({"wizapp": load("wizard_tables.toml", "wizapp")}),
         "shop_tables.rs": render_shop_tables(tomllib.loads((DATA / "shop_tables.toml").read_text())),
         "epitaphs.rs": render_epitaphs({"epitaphs": load("epitaphs.toml", "epitaphs")}),
+        "display_words.rs": render_display_words({k: load("display_words.toml", k) for k in (
+            "hcolors", "hliquids", "hallu_gods", "halu_trapnames", "bogusmons")}),
         "rumors.rs": render_rumors({k: load("rumors.toml", k) for k in ("true_rumors", "false_rumors", "engravings")}),
         TYPES_OUT / "circles.rs": render_circles({k: load("circles.toml", k) for k in ("circle_data", "circle_start")}),
         "object_tables.rs": render_object_tables(tables, objs),

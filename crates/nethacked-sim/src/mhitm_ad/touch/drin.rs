@@ -34,6 +34,11 @@ impl SimulationWorld {
         }
     }
 
+    /// C `noit_mhe(mon)` and its kin: [`Self::noit_gender`]'s entry.
+    pub(crate) fn noit_sex(&mut self, mon: ActorId) -> Sex {
+        crate::seduce::sex_of(self.noit_gender(mon))
+    }
+
     /// Whether `mdef` wears an amulet of life saving.
     fn wears_lifesaver(&self, mdef: ActorId) -> bool {
         let amu = self.which_armor(mdef, WornMask::W_AMUL);

@@ -14,6 +14,7 @@ pub(crate) mod landmine;
 pub(crate) mod launch;
 mod magic;
 mod make;
+mod name;
 pub(crate) mod parts;
 mod pit;
 pub(crate) mod pits;

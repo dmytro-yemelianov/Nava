@@ -12,7 +12,7 @@ use nethacked_types::{Alignment, Coord, Locale, TrapType};
 
 use crate::makemon::STRAT_WAITMASK;
 use crate::mdeath::sticks;
-use crate::memory::trapname;
+use crate::memory::true_trapname;
 use crate::mturn::swap::tame;
 use crate::sight::{
     MONSEEN_DETECT, MONSEEN_INFRAVIS, MONSEEN_NORMAL, MONSEEN_SEEINVIS, MONSEEN_TELEPAT,
@@ -176,8 +176,8 @@ impl SimulationWorld {
         if let Some(trap) = trap.filter(|t| !t.tseen) {
             trap.tseen = true;
         }
-        // not modelled: a hallucinated trap name (`halu_trapnames`, M8)
-        Some(trapname(tt))
+        // not modelled: trapname of a hallucinating hero, a look draws nothing (M8)
+        Some(true_trapname(tt))
     }
 
     /// C `mhidden_description(mon, MHID_PREFIX | MHID_ARTICLE | MHID_REGION)`

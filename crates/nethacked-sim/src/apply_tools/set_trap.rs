@@ -9,7 +9,6 @@ use nethacked_types::{Buc, Skill, SkillLevel, Tile, TrapType};
 
 use crate::attributes::Attr;
 use crate::events::GameEvent;
-use crate::memory::trapname;
 use crate::mtrap::mintrapflags::FORCEBUNGLE;
 use crate::occupation::Occupation;
 use crate::question::ItemsAsk;
@@ -121,7 +120,7 @@ impl SimulationWorld {
             let chance = i32::from(self.rnl(10) > least);
             let view = self.monster_view(steed);
             say(events, &Messages::poor_reach_from(&view, loc));
-            let prompt = Messages::continue_attempt(trapname(ttyp), loc);
+            let prompt = Messages::continue_attempt(&self.trapname(ttyp), loc);
             let ask = ItemsAsk::TrapContinue { trap: otmp, chance };
             return self.ask_items(ask, prompt, Vec::new());
         }
@@ -149,7 +148,7 @@ impl SimulationWorld {
         } else if chance != 0 && ttyp == TrapType::BearTrap {
             // drop it without arming it
             self.reset_trapset();
-            let line = Messages::you_drop_the_trap(trapname(ttyp), self.locale);
+            let line = Messages::you_drop_the_trap(&self.trapname(ttyp), self.locale);
             say(events, &line);
             self.dropx(otmp, events);
         } else {
@@ -172,10 +171,10 @@ impl SimulationWorld {
     // C: part of `use_trap` (apply.c)
     fn work_on_trap(&mut self, work: TrapWork, otmp: ItemId, events: &mut Vec<GameEvent>) {
         let whose = self.shk_your(otmp);
-        let trap = trapname(self.trap_of(otmp));
+        let trap = self.trapname(self.trap_of(otmp));
         say(
             events,
-            &Messages::sets_trap(work, &whose, trap, self.locale),
+            &Messages::sets_trap(work, &whose, &trap, self.locale),
         );
         self.moveloop.occupation = Some(Occupation::SettingTrap);
     }
@@ -207,7 +206,7 @@ impl SimulationWorld {
             self.feeltrap(u);
             self.add_shop_damage(u, 0); // schedule removal
             if !info.force_bungle {
-                let line = Messages::you_finish_arming(trapname(ttyp), self.locale);
+                let line = Messages::you_finish_arming(&self.trapname(ttyp), self.locale);
                 say(events, &line);
             }
             let slips = self.sets_clumsily(otmp) && self.rnl(10) > 5;

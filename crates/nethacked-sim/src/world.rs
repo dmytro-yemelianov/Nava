@@ -158,6 +158,9 @@ pub struct SimulationWorld {
     pub pantheon: Option<RoleId>,
     #[serde(default = "default_rng")]
     pub rng: ChaCha8Rng,
+    /// C's second stream, the display's ([`crate::display`]).
+    #[serde(default)]
+    pub display: crate::display::DisplayStream,
     pub seed: u64,
     /// The newest events, `max_event_log_len` at most: the oldest leaves at
     /// the front.

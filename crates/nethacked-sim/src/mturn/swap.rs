@@ -10,7 +10,6 @@ use nethacked_i18n::{Messages, Stop};
 use nethacked_types::{Coord, TrapType};
 
 use crate::events::GameEvent;
-use crate::memory::trapname;
 use crate::mon_types::{MTrap, MmFlags};
 use crate::monmove::flags::nodiag;
 use crate::mtrap::mintrapflags::NO_TRAP_FLAGS;
@@ -194,12 +193,12 @@ impl SimulationWorld {
     /// sees now.
     // C: hack.c domove_swap_with_pet
     fn which_trap(&mut self, at: Coord, trap: TrapType) -> String {
-        let what = trapname(trap);
+        let what = self.trapname(trap);
         if self.level.traps.get(&at).is_none_or(|rec| rec.tseen) {
             return format!("that {what}");
         }
         self.feeltrap(at); // show on map once mtmp is out of the way
-        nethacked_i18n::an(what)
+        nethacked_i18n::an(&what)
     }
 
     /// C `mundisplaceable(mon)`: a temple priest, a shopkeeper, a vault guard,
