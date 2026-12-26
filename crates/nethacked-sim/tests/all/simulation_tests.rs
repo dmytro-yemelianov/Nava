@@ -27,6 +27,15 @@ fn corpse_of(sim: &mut SimulationWorld, pm: &str) -> nethacked_arena::ItemId {
     sim.arena.spawn_item(item)
 }
 
+/// Whether `e` is the line `line`, or a page that has it.
+fn tells(e: &GameEvent, line: &str) -> bool {
+    match e {
+        GameEvent::LogMessage { text } => text == line,
+        GameEvent::Page { lines, .. } => lines.iter().any(|l| l == line),
+        _ => false,
+    }
+}
+
 #[test]
 fn test_simulation_world_init() {
     let world = SimulationWorld::new_with_seed(100);
@@ -3093,7 +3102,10 @@ fn test_quest_branch_transition_and_leader_qualification() {
     // Beside the Norn -> accepted, quest assigned
     stand_by_the_norn(&mut sim);
     let events_acc = sim.step_player_action(ActionAst::Wait);
-    assert!(events_acc.iter().any(|e| matches!(e, GameEvent::LogMessage { text } if text == "But it is now likely that you can defeat Lord Surtur, and recover")));
+    assert!(events_acc.iter().any(|e| tells(
+        e,
+        "But it is now likely that you can defeat Lord Surtur, and recover"
+    )));
     assert_eq!(
         sim.quest_state.progress,
         nethacked_core::QuestProgress::Assigned
@@ -3154,7 +3166,10 @@ fn test_quest_nemesis_boss_fight_and_completion() {
     let own = sim.find_mac(surtur_id);
     sim.progress.uhitinc += -own;
     let combat_events = sim.step_player_action(ActionAst::Move(nethacked_types::Direction::East));
-    assert!(combat_events.iter().any(|e| matches!(e, GameEvent::LogMessage { text } if text == "Suddenly, Lord Surtur grasps his head and screams in agony, then dies.")));
+    assert!(combat_events.iter().any(|e| tells(
+        e,
+        "Suddenly, Lord Surtur grasps his head and screams in agony, then dies."
+    )));
     assert_eq!(
         sim.quest_state.progress,
         nethacked_core::QuestProgress::NemesisDefeated
@@ -3169,9 +3184,13 @@ fn test_quest_nemesis_boss_fight_and_completion() {
         p.coord = surtur_coord;
     }
     let pickup_events = sim.step_player_action(ActionAst::PickUp);
-    assert!(pickup_events
-        .iter()
-        .any(|e| matches!(e, GameEvent::LogMessage { text } if text.starts_with("As you pick up the Orb of Fate, "))), "{pickup_events:?}");
+    assert!(
+        pickup_events.iter().any(|e| tells(
+            e,
+            "As you pick up the Orb of Fate, your mind is suddenly filled with images,"
+        )),
+        "{pickup_events:?}"
+    );
     assert_eq!(
         sim.quest_state.artifact_location,
         nethacked_core::ArtifactLocation::CarriedByHero
@@ -3186,7 +3205,10 @@ fn test_quest_nemesis_boss_fight_and_completion() {
 
     let mut events = sim.step_player_action(ActionAst::Wait);
     events.extend(sim.step_player_action(ActionAst::Wait));
-    assert!(events.iter().any(|e| matches!(e, GameEvent::LogMessage { text } if text == "As you approach, the Norn rises and touches the Orb of Fate.")));
+    assert!(events.iter().any(|e| tells(
+        e,
+        "As you approach, the Norn rises and touches the Orb of Fate."
+    )));
     assert_eq!(
         sim.quest_state.progress,
         nethacked_core::QuestProgress::Completed
@@ -4326,10 +4348,7 @@ fn quest_nemesis_kill_completes_for(role: &str, nemesis: &str, line: &str) {
     }
     let events = sim.step_player_action(ActionAst::Move(nethacked_types::Direction::East));
     assert!(
-        events
-            .iter()
-            .any(|e| matches!(e, GameEvent::LogMessage { text }
-            if text == line)),
+        events.iter().any(|e| tells(e, line)),
         "{role}: nemesis defeat message missing"
     );
     assert_eq!(
