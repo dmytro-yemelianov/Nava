@@ -92,7 +92,7 @@ impl SimulationWorld {
             // blast that no hallucination has named since (explode.c explode)
             match b.str == "explosion" {
                 true => Killer::an(&b.str),
-                false if emptied => Killer::an(""),
+                false if emptied => Killer::an(String::new()),
                 false => Killer::an(b.killer.as_deref().unwrap_or(&b.str)),
             }
         } else if b.olet == TRAP_EXPLODE {
