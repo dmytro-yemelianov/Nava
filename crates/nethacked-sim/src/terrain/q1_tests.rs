@@ -4,7 +4,7 @@
 use nethacked_dungeon::room::Rect;
 use nethacked_dungeon::{Room, RoomType};
 use nethacked_i18n::WaterPlace;
-use nethacked_types::{Coord, DbDir, DbUnder, Direction, Tile, TrapType, WallType, ROWNO};
+use nethacked_types::{Coord, DbDir, DbUnder, Direction, Tile, TrapType, WallType, COLNO, ROWNO};
 
 use crate::events::GameEvent;
 use crate::object_timers::{ObjectTimerKind, ObjectTimerTarget};
@@ -186,6 +186,8 @@ fn on_the_rogue_level_she_sees_her_lit_room_or_what_is_next_to_her() {
         w.level.set_rooms(vec![Room::new(rect, RoomType::Normal)]);
         for (lit, seen) in [(1, whole), (0, 9)] {
             w.level.room_mut(0).unwrap().rlit = lit;
+            // the main loop goes by the squares' own `lit`, as litstate_rnd leaves both
+            w.level.lit = Some(vec![vec![lit != 0; ROWNO]; COLNO]);
             let view = w.view_from_here();
             assert_eq!(view.cansee.iter().count(), seen);
             assert_eq!(view.couldsee.iter().count(), whole);

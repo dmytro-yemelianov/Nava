@@ -2,11 +2,13 @@
 //! lines, where no trace goes. The flags of `teleds` (F222) are in
 //! `props/effects/tele_tests.rs`.
 
+use nethacked_arena::ItemId;
 use nethacked_data::{ItemKindId as K, MonsterSpeciesId as M, Prop, WornMask};
+use nethacked_dungeon::room::{Rect, Room, RoomType, ROOMOFFSET};
 use nethacked_sim::oracle::TapeMiss;
 use nethacked_sim::progress::A_DEX;
 use nethacked_sim::{ActionAst, SimulationWorld};
-use nethacked_types::Coord;
+use nethacked_types::{Coord, COLNO, ROWNO};
 
 use crate::elements_tests::draw;
 #[path = "support/made.rs"]
@@ -72,4 +74,51 @@ fn a_bulky_suit_makes_a_kick_clumsy() {
     let fumbling = kicks(K::PLATE_MAIL, true);
     assert!(!has(&fumbling, "rnd(25)"), "{fumbling:?}");
     assert!(!has(&fumbling, "rn2(4)"), "{fumbling:?}");
+}
+
+/// The hero in a dark room, all of the floor, on the Rogue level, with a lamp
+/// that does not burn.
+fn dark_rogue_room() -> (SimulationWorld, ItemId) {
+    let mut w = room();
+    made::stand_at(&mut w, "rogue");
+    w.level.lit = Some(vec![vec![false; ROWNO]; COLNO]);
+    let mut dark = Room::new(Rect::new(4, 4, 27, 12), RoomType::Normal);
+    (dark.is_dark, dark.rlit) = (true, 0);
+    w.level.rooms = vec![dark];
+    for (x, y) in (5..=30).flat_map(|x| (5..=15).map(move |y| (x, y))) {
+        w.level.sq.entry(at(x, y)).or_default().roomno = ROOMOFFSET;
+    }
+    let me = w.player_id;
+    let lamp = give(&mut w, me, K::OIL_LAMP);
+    (w, lamp)
+}
+
+// C: vision.c vision_recalc: after rogue_vision come do_light_sources and the
+// main loop
+#[test]
+fn a_lamp_lights_a_dark_room_of_the_rogue_level() {
+    let (mut w, lamp) = dark_rogue_room();
+    let (next, near, far) = (EAST, at(HERO.0 + 3, HERO.1), at(HERO.0 + 4, HERO.1));
+    let sees = |w: &SimulationWorld| [next, near, far].map(|c| w.cansee(c));
+    assert_eq!(sees(&w), [true, false, false]);
+    w.arena.items[lamp].obj.lamplit = true;
+    assert_eq!(sees(&w), [true, true, false]);
+    // a lamp on the floor far off lights its own circle
+    w.arena.items[lamp].location = nethacked_arena::ItemLocation::Floor(at(9, 7));
+    assert_eq!(sees(&w), [true, false, false]);
+    assert!(w.cansee(at(11, 7)) && !w.cansee(at(13, 7)));
+    // no night vision there, though the rest of the dungeon has it
+    w.plight.nv_range = 5;
+    assert_eq!(sees(&w), [true, false, false]);
+}
+
+// C: vision.c vision_recalc: `Blind` comes before the Rogue level
+#[test]
+fn a_blind_hero_sees_no_lamp_on_the_rogue_level() {
+    let (mut w, lamp) = dark_rogue_room();
+    w.arena.items[lamp].obj.lamplit = true;
+    w.hero.afflictions.transient.blinded = 100;
+    let near = at(HERO.0 + 3, HERO.1);
+    assert!(!w.cansee(EAST) && !w.cansee(near));
+    assert!(w.couldsee(near), "the monsters see her");
 }
