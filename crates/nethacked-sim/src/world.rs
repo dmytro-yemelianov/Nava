@@ -56,11 +56,6 @@ fn default_lastinvnr() -> u8 {
     51
 }
 
-/// C's default `flags.discosort` (options.c): by order of discovery.
-fn default_discosort() -> char {
-    'o'
-}
-
 fn default_ruleset_ref() -> RulesetRef {
     RulesetRef::vanilla()
 }
@@ -202,10 +197,12 @@ pub struct SimulationWorld {
     /// [`crate::question`]); `None` while the game takes commands.
     #[serde(default)]
     pub pending: Option<crate::question::PendingQuestion>,
-    /// C `flags.discosort` (flag.h:104): the order of the `\` list, one of
-    /// `o`, `s`, `c`, `a`.
-    #[serde(default = "default_discosort")]
-    pub discosort: char,
+    /// The player's options.
+    #[serde(default)]
+    pub options: crate::options::Options,
+    /// Normal, explore or debug mode.
+    #[serde(default)]
+    pub play_mode: crate::options::PlayMode,
     /// C `mvitals[].born` (the species with a C id): how many were made.
     #[serde(default, skip_serializing_if = "std::collections::BTreeMap::is_empty")]
     pub births: std::collections::BTreeMap<MonsterSpeciesId, u8>,

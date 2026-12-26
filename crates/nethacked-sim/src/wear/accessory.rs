@@ -54,8 +54,9 @@ impl SimulationWorld {
         let mut changed = false;
         if self.blind() && !already_blind {
             changed = true;
-            // C flags.verbose holds
-            say(events, Messages::blindf_on_sight(0, loc));
+            if self.options.verbose {
+                say(events, Messages::blindf_on_sight(0, loc));
+            }
             // set ball&chain variables before the hero goes blind
             self.set_bc(false);
         } else if already_blind && !self.blind() {

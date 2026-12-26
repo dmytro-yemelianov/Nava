@@ -95,6 +95,11 @@ impl SimulationWorld {
             if hurt {
                 self.xkilled(mdef, XKILL_NOMSG, events);
             }
+        } else if !self.options.verbose {
+            say(events, Messages::you_destroy_it(self.locale));
+            if hurt {
+                self.xkilled(mdef, XKILL_NOMSG, events);
+            }
         } else if hurt {
             self.killed(mdef, events); // regular "you kill <mdef>" message
         }

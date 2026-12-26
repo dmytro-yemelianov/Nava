@@ -37,7 +37,9 @@ impl SimulationWorld {
     pub(crate) fn read_marked(&mut self, id: ItemId, events: &mut Vec<GameEvent>) -> bool {
         let literate = match self.otyp(id) {
             Some(K::FORTUNE_COOKIE) => {
-                say(events, MarkedLine::CookieBroken.text(self.locale));
+                if self.options.verbose {
+                    say(events, MarkedLine::CookieBroken.text(self.locale));
+                }
                 let sign = self.bcsign(id);
                 self.outrumor(sign, events);
                 if !self.blind() {
@@ -60,13 +62,7 @@ impl SimulationWorld {
                 say(events, Messages::no_braille_writing(self.locale));
                 false
             }
-            Some(K::MAGIC_MARKER) => {
-                let o_id = self.arena.items[id].obj.o_id as usize;
-                let red = pmname(RED_MONS[o_id % RED_MONS.len()], MonGender::Neutral);
-                say(events, Messages::it_reads(self.locale));
-                say(events, &Messages::marker_label(red));
-                true
-            }
+            Some(K::MAGIC_MARKER) => self.read_marker(id, events),
             Some(K::CANDY_BAR) => match Messages::wrapper_reads(self.spe(id), self.locale) {
                 Some(line) => {
                     say(events, &line);
@@ -92,6 +88,18 @@ impl SimulationWorld {
             record_read(&mut self.conducts);
             self.scheduler.hero_act(NORMAL_SPEED);
         }
+        true
+    }
+
+    /// The sighted reading of a magic marker: its red monster.
+    // C: part of `doread` (read.c)
+    fn read_marker(&mut self, id: ItemId, events: &mut Vec<GameEvent>) -> bool {
+        let o_id = self.arena.items[id].obj.o_id as usize;
+        let red = pmname(RED_MONS[o_id % RED_MONS.len()], MonGender::Neutral);
+        if self.options.verbose {
+            say(events, Messages::it_reads(self.locale));
+        }
+        say(events, &Messages::marker_label(red));
         true
     }
 
@@ -121,10 +129,13 @@ impl SimulationWorld {
         if self.blind() {
             say(events, MarkedLine::EmbossedNumbers.text(self.locale));
         } else {
-            say(events, Messages::it_reads(self.locale));
+            if self.options.verbose {
+                say(events, Messages::it_reads(self.locale));
+            }
             say(events, &Messages::card_issuer(o_id, artifact));
         }
-        say(events, &Messages::card_number(o_id));
+        let dot = self.options.verbose || self.blind();
+        say(events, &Messages::card_number(o_id, dot));
         true
     }
 }

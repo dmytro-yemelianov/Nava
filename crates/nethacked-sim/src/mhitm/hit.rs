@@ -194,8 +194,7 @@ impl SimulationWorld {
         otemp: ItemId,
         events: &mut Vec<GameEvent>,
     ) {
-        // flags.verbose is on
-        if self.blind() || !self.mon_visible_id(magr) {
+        if !self.options.verbose || self.blind() || !self.mon_visible_id(magr) {
             return;
         }
         let Some(obj) = self.weapon_obj(otemp) else {

@@ -84,6 +84,7 @@ pub mod obj_classes;
 pub mod object_timers;
 mod objnam;
 pub mod occupation;
+pub mod options;
 #[cfg(feature = "oracle")]
 pub mod oracle;
 mod overview;

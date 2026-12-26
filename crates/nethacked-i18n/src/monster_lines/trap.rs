@@ -268,18 +268,26 @@ impl Messages {
 
     /// C `back_on_ground` (trap.c:5007): "You are back on solid ground.", or
     /// for a rescued hero "You find yourself ...". `surf` is C `surface`,
-    /// `over` whether she levitates or flies.
-    pub fn back_on_ground(rescued: bool, over: bool, surf: &str, locale: Locale) -> String {
+    /// `over` whether she levitates or flies. Ice has C `ice_descr`'s words
+    /// ("thin ice"); "on" is of a surface, not of the cloud, the air, the
+    /// wall or the doorway.
+    pub fn back_on_ground(
+        rescued: bool,
+        over: bool,
+        verbose: bool,
+        surf: &str,
+        locale: Locale,
+    ) -> String {
         let you_are_back = match (locale, rescued) {
             (Locale::En, true) => "You find yourself",
-            (Locale::En, false) => "You are back",
+            (Locale::En, false) if verbose => "You are back",
+            (Locale::En, false) => "Back",
             (Locale::Uk, true) => "Ви опиняєтеся",
-            (Locale::Uk, false) => "Ви знову",
+            (Locale::Uk, false) if verbose => "Ви знову",
+            (Locale::Uk, false) => "Знову",
         };
         let ground = matches!(surf, "floor" | "ground");
-        // C ice_descr: "thin ice"
         let ice = ICETYP.iter().find(|i| i.0 == surf);
-        // on the surface, not in the cloud, the air, the wall, the doorway
         let on = ground
             || ice.is_some()
             || matches!(

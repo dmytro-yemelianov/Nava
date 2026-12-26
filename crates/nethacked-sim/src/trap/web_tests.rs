@@ -275,7 +275,7 @@ fn she_leaves_the_pit_as_her_form_does() {
         w.set_utrap(5, UTrapType::Pit);
         tape(&mut w, &draws);
         let mut events = Vec::new();
-        w.climb_pit(&mut events);
+        w.climb_pit(false, &mut events);
         assert_eq!(said(&events), [line]);
         assert_eq!(w.tape_left(), 0);
         assert_eq!(w.plight.utrap, if form.is_some() { 0 } else { 4 });

@@ -169,7 +169,7 @@ impl SimulationWorld {
         self.shift_base(i, incr);
         let (gain, abon) = (incr > 0, self.progress.abon[i]);
         if self.acurr(a) == old.0 {
-            if msgflg == 0 {
+            if msgflg == 0 && self.options.verbose {
                 let p = &self.progress;
                 let text = if (p.attr_base[i], p.attr_max[i]) == (old.1, old.2) {
                     let currently = if gain { abon < 0 } else { abon > 0 };

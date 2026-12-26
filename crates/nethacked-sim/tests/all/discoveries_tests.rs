@@ -353,14 +353,14 @@ fn a_samurai_sees_both_names() {
 fn an_unknown_order_falls_back_to_discovery() {
     let mut w = valkyrie();
     w.set_discosort('x');
-    assert_eq!(w.discosort, 'o');
-    w.discosort = 'x'; // a save from elsewhere
+    assert_eq!(w.options.discosort, 'o');
+    w.options.discosort = 'x'; // a save from elsewhere
     let title = w.dodiscovered()[0].text().to_string();
     assert_eq!(
         title,
         "Discoveries, by order of discovery within each class"
     );
-    assert_eq!(w.discosort, 'o');
+    assert_eq!(w.options.discosort, 'o');
 }
 
 #[test]

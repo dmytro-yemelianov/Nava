@@ -127,7 +127,7 @@ impl SimulationWorld {
                 if self.hard_helmet(uarmh) {
                     say(events, Messages::fortunately_hard_helmet(self.locale));
                     dmg = dmg.min(2);
-                } else {
+                } else if self.options.verbose {
                     let hat = self.yname2_observe(uarmh);
                     say(events, &Messages::does_not_protect_you(&hat, self.locale));
                 }

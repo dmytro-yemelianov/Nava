@@ -160,7 +160,7 @@ impl SimulationWorld {
         // C remembers slice_or_chop: hmon may destroy the weapon
         let weapon = weapon.and_then(|id| self.weapon_obj(id));
         let chop = weapon.as_ref().is_some_and(slice_or_chop);
-        if swing.bloodthirsty {
+        if swing.bloodthirsty && self.options.verbose {
             say(events, Messages::bloodthirsty_blade_attacks(self.locale));
         }
         if !*mhit {

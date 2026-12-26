@@ -1628,6 +1628,26 @@ def display_words():
     return {**out, "bogusmons": rnd_access_file("BOGUSMONFILE", "bogusmon.txt", "MD_PAD_BOGONS")}
 
 
+# The boolean options the engine keeps (nethacked-sim/src/options.rs), by C's name.
+OPTIONS = ["acoustics", "autodig", "autoopen", "autopickup", "autoquiver", "fixinv", "lootabc",
+           "mention_decor", "mention_walls", "mon_movement", "pickup_thrown", "pushweapon",
+           "sortpack", "verbose"]
+
+
+def option_defaults():
+    """The default and the flag of each option of OPTIONS, from its NHOPTB of include/optlist.h."""
+    path = C / "include" / "optlist.h"
+    text = path.read_text()
+    out = []
+    for name in OPTIONS:
+        m = re.search(rf"NHOPTB\({name},[^)]*?,\s*(On|Off),[^)]*?&(\w+\.\w+),", text)
+        if not m:
+            die(f"optlist.h: no NHOPTB of {name}")
+        out.append({"name": name, "flag": m[2], "on": m[1] == "On",
+                    "src": f"include/optlist.h:{text.count(chr(10), 0, m.start()) + 1}"})
+    return {"options": out}
+
+
 def epitaphs():
     return {"epitaphs": rnd_access_file("EPITAPHFILE", "epitaph.txt")}
 
@@ -1773,6 +1793,8 @@ def main():
         "display_words.toml": to_toml_tables(
             "words of hallucination (do_name.c, pray.c, trap.c) and dat/bogusmon.txt in makedefs' layout",
             *display_words().items()),
+        "options.toml": to_toml_tables("C's defaults of the options the engine keeps (optlist.h)",
+                                       *option_defaults().items()),
         "shop_tables.toml": to_toml_tables("shopkeeper names and sound texts (shknam.c, sounds.c, priest.c)",
                                            *shop_tables().items()),
         **u_init_files(objs, mons, arts),

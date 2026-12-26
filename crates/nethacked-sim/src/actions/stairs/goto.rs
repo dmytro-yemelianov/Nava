@@ -323,7 +323,6 @@ impl SimulationWorld {
     // C: do.c goto_level
     fn stair_passage(&mut self, up: bool, ladder: bool, events: &mut Vec<GameEvent>) {
         let loc = self.locale;
-        // flags.verbose holds
         let how = if up {
             let verb = match (self.levitation(), self.flying()) {
                 (true, _) => "float",
@@ -342,7 +341,14 @@ impl SimulationWorld {
         } else {
             StairPassage::Down
         };
-        say(events, &Messages::stair_passage(how, ladder, loc));
+        let told = match how {
+            StairPassage::FallDown => true,
+            StairPassage::Up { great, .. } => great || self.options.verbose,
+            _ => self.options.verbose,
+        };
+        if told {
+            say(events, &Messages::stair_passage(how, ladder, loc));
+        }
         if how == StairPassage::FallDown {
             if self.punished() {
                 self.drag_down(events);

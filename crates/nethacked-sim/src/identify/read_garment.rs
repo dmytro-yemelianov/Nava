@@ -76,7 +76,8 @@ impl SimulationWorld {
         self.scheduler.hero_act(NORMAL_SPEED);
         let item = self.arena.items[id].clone();
         if otyp == Some(K::HAWAIIAN_SHIRT) {
-            let line = Messages::shirt_design(item.obj.o_id, self.ubirthday(), self.locale);
+            let (o_id, verbose) = (item.obj.o_id, self.options.verbose);
+            let line = Messages::shirt_design(o_id, self.ubirthday(), verbose, self.locale);
             say(events, &line);
             return true;
         }
@@ -86,11 +87,13 @@ impl SimulationWorld {
         };
         let mesg = self.wipeout_text(text, cnt, seed);
         // we will be displaying a sentence; need ending punctuation
-        let endpunct = match mesg.chars().last() {
-            Some(c) if !".!?".contains(c) => ".",
-            _ => "",
-        };
-        say(events, Messages::it_reads(self.locale));
+        let mut endpunct = "";
+        if self.options.verbose {
+            if mesg.chars().last().is_some_and(|c| !".!?".contains(c)) {
+                endpunct = ".";
+            }
+            say(events, Messages::it_reads(self.locale));
+        }
         say(events, &format!("\"{mesg}\"{endpunct}"));
         true
     }

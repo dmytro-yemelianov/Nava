@@ -41,8 +41,7 @@ impl SimulationWorld {
                 self.minvent(mon).first().copied()
             };
             let Some(otmp) = otmp else { break };
-            // flags.verbose: the engine is always verbose
-            self.mdrop_obj(mon, otmp, is_pet, events);
+            self.mdrop_obj(mon, otmp, is_pet && self.options.verbose, events);
         }
         // not modelled: newsym, the map is drawn from the world
     }

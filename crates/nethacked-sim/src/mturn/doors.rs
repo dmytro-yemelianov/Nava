@@ -47,7 +47,7 @@ impl SimulationWorld {
         let shut = matches!(state, DoorState::Closed | DoorState::Locked);
         let ptr = self.mdat(mon).cloned();
         if shut && ptr.as_ref().is_some_and(amorphous) {
-            if self.canseemon(&self.arena.actors[mon]) {
+            if self.options.verbose && self.canseemon(&self.arena.actors[mon]) {
                 let glyph = ptr.as_ref().map_or(' ', |d| d.glyph);
                 let flows = ptr.and_then(|d| d.id) == Some(M::FOG_CLOUD) || glyph == 'y'; // S_LIGHT
                 let line =
@@ -71,7 +71,7 @@ impl SimulationWorld {
             if self.mb_trapped(mon, canseeit, events) {
                 return true;
             }
-        } else {
+        } else if self.options.verbose {
             self.door_line(mon, change, canseeit, events);
         }
         // if it's a shop door, schedule repair

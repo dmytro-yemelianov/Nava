@@ -183,8 +183,7 @@ impl SimulationWorld {
         if !(slick && (dx != 0 || dy != 0) && self.rn2(7) == 0) {
             return Some((dx, dy));
         }
-        if self.canseemon(&self.arena.actors[mon]) {
-            // flags.verbose is on
+        if self.canseemon(&self.arena.actors[mon]) && self.options.verbose {
             let view = self.monster_view(mon);
             let ammo = self
                 .weapon_obj(single)

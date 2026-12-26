@@ -23,7 +23,7 @@ impl SimulationWorld {
         let material = self.otyp(gold).map(|k| self.oc_material(k));
         self.arena.set_location(gold, ItemLocation::Limbo);
         self.add_to_minv(mon, gold, events);
-        if self.cansee(at) && !self.arena.actors[mon].mon.isgd {
+        if self.options.verbose && self.cansee(at) && !self.arena.actors[mon].mon.isgd {
             let (view, is_gold) = (self.monster_view(mon), material == Some(Material::Gold));
             let line = Messages::mon_picks_up_gold(&view, is_gold, self.locale);
             say(events, &line);
@@ -64,8 +64,10 @@ impl SimulationWorld {
                 // distant_name may have side effects: before the extract from
                 // the floor
                 let name = self.distant_name(taken, objnam::doname);
-                let view = self.monster_view(mon);
-                say(events, &Messages::mon_picks_up(&view, &name, self.locale));
+                if self.options.verbose {
+                    let view = self.monster_view(mon);
+                    say(events, &Messages::mon_picks_up(&view, &name, self.locale));
+                }
             }
             self.arena.set_location(taken, ItemLocation::Limbo); // remove from floor
             self.mpickobj(mon, taken, events); // may merge and free it

@@ -140,7 +140,6 @@ impl SimulationWorld {
     /// flees when `rn2(10)` beats its level (`rn2(50)` turns), else is
     /// angry; an animal of `mon`'s family growls (`rn2(4)`) and flees
     /// (`rn2(6)`, `rn2(25)` turns), one time in three.
-    // not modelled: the option `verbose`, on (the interface, M8)
     // C: mon.c peacefuls_respond
     pub fn peacefuls_respond(&mut self, mon: ActorId, events: &mut Vec<GameEvent>) {
         let Some(species) = self.mdat(mon).and_then(|d| d.id.map(|id| (id, d.glyph))) else {
@@ -205,7 +204,7 @@ impl SimulationWorld {
             let fleetime = self.rn2(50) as i32 + 25;
             self.monflee(mon, fleetime, true, !exclaimed, events);
             if exclaimed {
-                if !alreadyfleeing {
+                if self.options.verbose && !alreadyfleeing {
                     buf = Messages::and_turns_to_flee(&buf, self.locale);
                     needpunct = false;
                 }

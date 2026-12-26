@@ -283,6 +283,9 @@ impl SimulationWorld {
     /// `doorlock`'s booby-trapped door with nobody in it (lock.c:1211-1224).
     // C: lock.c doorlock
     fn door_goes_off(&self, at: Coord, seen: bool, events: &mut Vec<GameEvent>) {
+        if !self.options.verbose {
+            return;
+        }
         if seen && !self.unaware() {
             say(events, Messages::door_explodes(self.locale));
         } else if !self.deaf() {
@@ -298,7 +301,9 @@ impl SimulationWorld {
     // C: lock.c doorlock
     fn door_crashes_open(&mut self, seen: bool, events: &mut Vec<GameEvent>) {
         let loss = DoorLoss::CrashesOpen;
-        if seen && !self.unaware() {
+        if !self.options.verbose {
+            // nothing is told of the door
+        } else if seen && !self.unaware() {
             say(events, Messages::door_seen_to_break(loss, self.locale));
         } else if !self.deaf() {
             if let Some(you) = self.you_hear() {

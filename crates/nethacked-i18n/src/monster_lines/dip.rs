@@ -63,6 +63,16 @@ fn tr(locale: Locale, en: String, uk: String) -> String {
 
 impl Messages {
     /// `dodip`'s name of her hands in the questions.
+    /// C `dodip`'s `shortestname`.
+    pub fn shortest_name(them: bool, locale: Locale) -> &'static str {
+        match (locale, them) {
+            (Locale::En, true) => "them",
+            (Locale::En, false) => "it",
+            (Locale::Uk, true) => "їх",
+            (Locale::Uk, false) => "його",
+        }
+    }
+
     pub fn your_hands(hands: &str, locale: Locale) -> String {
         let uk = match hands {
             "hands" => "ваші руки",

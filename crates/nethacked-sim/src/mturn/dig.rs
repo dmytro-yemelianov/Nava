@@ -90,8 +90,8 @@ impl SimulationWorld {
             let seeit = self.canseemon(&self.arena.actors[mon]);
             return self.mb_trapped(mon, sawit || seeit, events);
         }
-        // flags.verbose; not too often
-        if !self.unaware() && self.rn2(3) == 0 {
+        // not too often
+        if self.options.verbose && !self.unaware() && self.rn2(3) == 0 {
             self.draft_message(true, events);
         }
         false
@@ -101,7 +101,7 @@ impl SimulationWorld {
     // C: dig.c mdig_tunnel
     fn digs_a_wall(&mut self, at: Coord, events: &mut Vec<GameEvent>) {
         // KMH -- Okay on arboreal levels (room walls are still stone)
-        if self.rn2(5) == 0 {
+        if self.options.verbose && self.rn2(5) == 0 {
             if let Some(you) = self.you_hear() {
                 say(events, &Messages::crashing_rock(you, self.locale));
             }

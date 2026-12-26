@@ -143,7 +143,7 @@ impl SimulationWorld {
         } else if !self.erosion_matters(item.class, self.otyp(otmp)) {
             return ErodeResult::Nothing;
         } else if !k.vulnerable || (item.proofed && item.obj.rknown) {
-            if print && (seen.uvictim || seen.vismon) {
+            if self.options.verbose && print && (seen.uvictim || seen.vismon) {
                 let line = |h: Holder| Messages::not_affected_by(h, &name, words, self.locale);
                 self.say_holder(seen, line, events);
             }
@@ -151,7 +151,7 @@ impl SimulationWorld {
         }
         let proofed = item.proofed;
         if proofed || (item.buc == Buc::Blessed && self.rnl(4) == 0) {
-            if (print || proofed) && seen.any() {
+            if self.options.verbose && (print || proofed) && seen.any() {
                 let line = |h: Holder| Messages::somehow_not_affected(h, &name, words, self.locale);
                 self.say_holder(seen, line, events);
             }
@@ -206,7 +206,7 @@ impl SimulationWorld {
             self.erode_away(otmp, name, words, pay, seen, events);
             return ErodeResult::Destroyed;
         }
-        if ef_flags & EF_VERBOSE != 0 && seen.any() {
+        if self.options.verbose && ef_flags & EF_VERBOSE != 0 && seen.any() {
             let blind = seen.uvictim && self.blind();
             let line = |h: Holder| Messages::looks_completely(h, name, words, blind, locale);
             self.say_holder(seen, line, events);

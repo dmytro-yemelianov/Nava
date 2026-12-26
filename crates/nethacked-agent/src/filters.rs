@@ -158,13 +158,6 @@ impl Obj<'_> {
     }
 }
 
-/// C `pair_of(obj)`: lenses, gloves and boots.
-pub(crate) fn pair_of(w: &SimulationWorld, id: ItemId) -> bool {
-    let def = w.arena.items.get(id).and_then(|i| w.ruleset.item(&i.name));
-    let slot = def.and_then(|d| d.armor.as_ref()).map(|a| a.slot);
-    otyp(w, id) == Some(K::LENSES) || matches!(slot, Some(ArmorSlot::Gloves | ArmorSlot::Boots))
-}
-
 /// Worn as armor or an accessory (C `W_ARMOR | W_ACCESSORY`).
 pub(crate) fn is_worn(w: &SimulationWorld, id: ItemId) -> bool {
     let mask = WornMask(WornMask::W_ARMOR.0 | WornMask::W_ACCESSORY.0);

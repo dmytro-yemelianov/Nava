@@ -265,8 +265,8 @@ impl SimulationWorld {
     }
 
     /// C `teleds(nux, nuy, teleds_flags)`: the hero lands at `c`, with "You
-    /// materialize in a different location!" for a teleport (C's
-    /// `flags.verbose` being on).
+    /// materialize in a different location!" for a teleport with
+    /// `flags.verbose`.
     // C: teleport.c teleds
     pub(crate) fn teleds_by(&mut self, c: Coord, flags: Teleds, events: &mut Vec<GameEvent>) {
         let in_vault = self.vault_occupied(cstr(&self.hero_rooms.urooms)) != 0;
@@ -295,7 +295,7 @@ impl SimulationWorld {
         self.see_monsters(events);
         self.nomul();
         self.vision_recalc(); // vision before effects
-        if flags.is_teleport {
+        if flags.is_teleport && self.options.verbose {
             say(events, Messages::materialize(c == old, self.locale));
         }
         // if terrain type changes, levitation or flying might become blocked

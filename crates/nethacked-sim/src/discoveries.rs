@@ -176,17 +176,17 @@ impl SimulationWorld {
     // C: o_init.c choose_disco_sort
     pub fn set_discosort(&mut self, order: char) {
         if is_disco_order(order) {
-            self.discosort = order;
+            self.options.discosort = order;
         }
     }
 
     /// `flags.discosort`, set back to C's default when it is no order
     /// (o_init.c:776).
     fn disco_order(&mut self) -> char {
-        if !is_disco_order(self.discosort) {
-            self.discosort = 'o';
+        if !is_disco_order(self.options.discosort) {
+            self.options.discosort = 'o';
         }
-        self.discosort
+        self.options.discosort
     }
 
     /// The types of `class` that the lists show, in the order of discovery.

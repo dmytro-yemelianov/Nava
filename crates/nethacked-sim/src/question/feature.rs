@@ -145,9 +145,18 @@ impl SimulationWorld {
     pub(crate) fn dip_name(&mut self, item: Option<ItemId>) -> String {
         let Some(item) = item else {
             let hands = makeplural(self.body_part(self.player_id, Part::Hand));
-            return Messages::your_hands(&hands, self.locale);
+            return match self.options.verbose {
+                true => Messages::your_hands(&hands, self.locale),
+                false => Messages::shortest_name(true, self.locale).to_owned(),
+            };
         };
-        self.short_oname_observe(item, &doname, Some(&thesimpleoname), OBJECT_LIMIT)
+        let full = self.short_oname_observe(item, &doname, Some(&thesimpleoname), OBJECT_LIMIT);
+        if self.options.verbose {
+            return full;
+        }
+        // without `flags.verbose`, C's shortestname
+        let them = self.is_plural(item) || self.pair_of(item);
+        Messages::shortest_name(them, self.locale).to_owned()
     }
 
     /// `dodip`'s word for its second `getobj`: "dip a dagger into".

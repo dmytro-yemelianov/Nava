@@ -58,7 +58,7 @@ impl SimulationWorld {
             .iter()
             .all(|&pm| self.species_index(pm).is_some_and(|m| self.is_gone(m)));
         if !self.angry_guards(self.deaf(), events) && nokops {
-            if !self.deaf() {
+            if self.options.verbose && !self.deaf() {
                 say(events, Messages::shk_no_one_responds(loc));
             }
             return;
@@ -69,11 +69,15 @@ impl SimulationWorld {
         let stairs = self.choose_stairs(true);
         if nearshop {
             // Create swarm around you, if you merely "stepped out"
-            say(events, Messages::shk_kops_come(true, loc));
+            if self.options.verbose {
+                say(events, Messages::shk_kops_come(true, loc));
+            }
             self.makekops(self.hero_coord(), events);
             return;
         }
-        say(events, Messages::shk_kops_come(false, loc));
+        if self.options.verbose {
+            say(events, Messages::shk_kops_come(false, loc));
+        }
         // Create swarm near down staircase (hinders return to level)
         if let Some(stairs) = stairs {
             self.makekops(stairs, events);

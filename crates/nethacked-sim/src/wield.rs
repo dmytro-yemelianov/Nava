@@ -171,7 +171,7 @@ impl SimulationWorld {
             actor: self.player_id,
             item: wep,
         });
-        if was_twoweap && !self.worn().twoweap() {
+        if self.options.verbose && was_twoweap && !self.worn().twoweap() {
             if let Some(uwep) = self.uwep().and_then(|id| self.weapon_obj(id)) {
                 let can = !twoweapok(&uwep) || uwep.bimanual;
                 say(events, Messages::no_longer_twoweap(can, self.locale));

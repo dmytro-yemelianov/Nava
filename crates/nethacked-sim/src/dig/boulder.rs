@@ -196,7 +196,7 @@ impl SimulationWorld {
     }
 
     /// `moverock_core`'s lines of the monster beyond the boulder.
-    // not modelled: Soundeffect; the option `verbose`, on (M8)
+    // not modelled: Soundeffect (M8)
     // C: hack.c moverock_core
     fn monster_behind(&mut self, p: &Push, mon: ActorId, events: &mut Vec<GameEvent>) {
         let locale = self.locale;
@@ -215,9 +215,11 @@ impl SimulationWorld {
             deliver_part1 |= !self.deaf();
             self.map_invisible(p.to);
         }
-        let (steed, what) = (self.steed_who_pushes(), self.pushed_name(p));
-        let line = Messages::that_is_why(deliver_part1, steed.as_deref(), &what, locale);
-        say(events, &line);
+        if self.options.verbose {
+            let (steed, what) = (self.steed_who_pushes(), self.pushed_name(p));
+            let line = Messages::that_is_why(deliver_part1, steed.as_deref(), &what, locale);
+            say(events, &line);
+        }
     }
 
     // C: hack.c cannot_push_msg

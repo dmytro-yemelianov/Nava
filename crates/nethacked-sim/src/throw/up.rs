@@ -279,7 +279,7 @@ impl SimulationWorld {
                 let line = Messages::toss_up_head(TossUpHead::HardHelmet, self.locale);
                 say(events, &line);
             }
-        } else if not_petrifier {
+        } else if not_petrifier && self.options.verbose {
             let helm = if hard { "helm" } else { "hat" };
             say(
                 events,

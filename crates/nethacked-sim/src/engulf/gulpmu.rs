@@ -378,8 +378,7 @@ impl SimulationWorld {
             self.expels(mon, None, false, events);
         } else if self.plight.uswldtim == 0 || huge {
             say(events, Messages::you_get_out(how, self.locale));
-            // flags.verbose is on
-            if digester && self.slow_digestion() {
+            if self.options.verbose && digester && self.slow_digestion() {
                 let view = self.monster_view(mon);
                 say(
                     events,

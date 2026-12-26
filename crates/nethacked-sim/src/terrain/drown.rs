@@ -140,7 +140,9 @@ impl SimulationWorld {
     // C: trap.c drown
     fn goes_under(&mut self, events: &mut Vec<GameEvent>) {
         if self.hero_amphibious() || self.breathless() {
-            self.liquid_line(LiquidLine::NotDrowning, events);
+            if self.options.verbose {
+                self.liquid_line(LiquidLine::NotDrowning, events);
+            }
             let line = match self.hallucination() {
                 true => LiquidLine::KeelHitsBottom,
                 false => LiquidLine::TouchBottom,

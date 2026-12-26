@@ -27,6 +27,19 @@ impl std::fmt::Debug for Flown {
     }
 }
 
+/// What [`GameEvent::BriefDrawn`] shows on its squares.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
+pub enum BriefGlyph {
+    /// C `shieldeff`'s sparkle, `S_ss1` to `S_ss4`.
+    Shield,
+    /// C `cmap_to_glyph`: the map symbol of this `enum screen_symbols` number.
+    Cmap(u16),
+    /// C `mon_to_glyph` of the species with this C number.
+    Monster(u16),
+    /// C `obj_to_glyph` of the object type with this C number.
+    Object(u16),
+}
+
 /// Structured observable game events emitted to the UI/presentation layer.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub enum GameEvent {
@@ -63,6 +76,14 @@ pub enum GameEvent {
     ExplosionDrawn {
         expltype: u8,
         squares: Vec<(Coord, u8)>,
+    },
+    /// A brief effect on squares the hero sees: C `shieldeff`, or another
+    /// `tmp_at` or `flash_glyph_at` that is neither a ray, a blast nor a
+    /// flight. A frontend may leave it out.
+    // not modelled: the call sites of shieldeff, tmp_at and flash_glyph_at emit none yet (M8)
+    BriefDrawn {
+        glyph: BriefGlyph,
+        squares: Vec<Coord>,
     },
     /// C `tmp_at(DISP_FLASH, obj_to_glyph(obj))` (or `DISP_TETHER`) to
     /// `tmp_at(DISP_END, 0)`: an object in flight and the squares it was

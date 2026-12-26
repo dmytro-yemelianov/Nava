@@ -68,7 +68,7 @@ impl SimulationWorld {
         if self.worn().twoweap() && !self.can_twoweapon(events) {
             self.untwoweapon(events);
         }
-        if !std::mem::take(&mut self.marks.unweapon) {
+        if !std::mem::take(&mut self.marks.unweapon) || !self.options.verbose {
             return;
         }
         let line = if let Some(uwep) = self.uwep() {

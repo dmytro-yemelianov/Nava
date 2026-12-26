@@ -3,6 +3,7 @@
 //! Every field of a line is applied, compared (see the writers) or named in
 //! [`Loader::skipped`]; a field the loader does not know stops it.
 
+use crate::options::PlayMode;
 use std::collections::{BTreeSet, HashMap};
 
 use nethacked_arena::ActorId;
@@ -129,7 +130,7 @@ fn dungeon_of(seed: u64, mut game: SimulationWorld) -> Dungeon {
     let core = splitmix(seed).next().unwrap_or(0);
     let mut g = Isaac64::new(core);
     game.attach_raw((0..2_000).map(|_| g.next_u64()).collect());
-    game.replay.wizard = true;
+    game.play_mode = PlayMode::Debug;
     game.init_objects();
     game.role_init_draws();
     game.init_dungeons();
@@ -171,7 +172,11 @@ pub(super) fn bare_world(t: &Trace) -> SimulationWorld {
     if let Some(seed) = t.header.get("seed").and_then(|s| s.parse().ok()) {
         w.dungeon = dungeon_of(seed, w.clone());
     }
-    w.replay.wizard = !plays_without_debug_mode(h("scenario"));
+    w.play_mode = if plays_without_debug_mode(h("scenario")) {
+        PlayMode::Normal
+    } else {
+        PlayMode::Debug
+    };
     w.set_locale(Locale::En);
     w.hero.uhandedness = hand_of(t);
     let pid = w.player_id;

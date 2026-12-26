@@ -31,10 +31,11 @@ impl SimulationWorld {
                 say(events, &Messages::touch_fails(None, 0, self.locale));
                 return;
             }
-            // flags.verbose, which is on
-            let tc = self.teleport_control();
-            let very = !(tc && !self.stunned() && !self.unconscious());
-            say(events, &Messages::position_uncertain(very, self.locale));
+            if self.options.verbose {
+                let tc = self.teleport_control();
+                let very = !(tc && !self.stunned() && !self.unconscious());
+                say(events, &Messages::position_uncertain(very, self.locale));
+            }
             self.tele(events);
             self.tlpt_not_fatal(mhm);
         } else {

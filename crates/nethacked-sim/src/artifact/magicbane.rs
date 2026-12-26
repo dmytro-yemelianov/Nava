@@ -131,7 +131,7 @@ impl SimulationWorld {
             // not modelled: shieldeff, a display effect (M8)
             say(events, &Messages::mb_resists(hittee, self.locale));
         }
-        if stun || confuse {
+        if (stun || confuse) && self.options.verbose {
             say(
                 events,
                 &Messages::mb_dazed(hittee, stun, confuse, self.locale),

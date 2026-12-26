@@ -39,10 +39,12 @@ pub enum HornGift {
 impl Messages {
     /// C `dotip`: too loaded to tip a container of the floor; `many`: there
     /// are several.
-    pub fn cannot_tip_loaded(many: bool, locale: Locale) -> &'static str {
+    /// `many` containers or one; `None` without C's `flags.verbose`.
+    pub fn cannot_tip_loaded(many: Option<bool>, locale: Locale) -> &'static str {
         match (locale, many) {
-            (Locale::En, true) => "You can't tip one while carrying so much.",
-            (Locale::En, false) => "You can't tip it while carrying so much.",
+            (Locale::En, None) => "You can't tip a container while carrying so much.",
+            (Locale::En, Some(true)) => "You can't tip one while carrying so much.",
+            (Locale::En, Some(false)) => "You can't tip it while carrying so much.",
             (Locale::Uk, _) => "Із такою ношею ви нічого не перевернете.",
         }
     }

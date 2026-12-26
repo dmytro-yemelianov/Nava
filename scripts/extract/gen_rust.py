@@ -1059,6 +1059,15 @@ def render_display_words(t):
     return out.rstrip("\n") + "\n"
 
 
+def render_options(t):
+    """C's default of each boolean option the engine keeps (optlist.h)."""
+    out = HEADER + "\n"
+    for o in t["options"]:
+        v = "true" if o["on"] else "false"
+        out += f"/// The default of the option `{o['name']}` (C `{o['flag']}`).\npub const {o['name'].upper()}: bool = {v};\n"
+    return out
+
+
 def render_rumors(t):
     """The files C's `getrumor` and `get_rnd_text(ENGRAVEFILE)` seek in."""
     out = HEADER + "\n"
@@ -1121,6 +1130,7 @@ def main():
         "epitaphs.rs": render_epitaphs({"epitaphs": load("epitaphs.toml", "epitaphs")}),
         "display_words.rs": render_display_words({k: load("display_words.toml", k) for k in (
             "hcolors", "hliquids", "hallu_gods", "halu_trapnames", "bogusmons")}),
+        "option_defaults.rs": render_options({"options": load("options.toml", "options")}),
         "rumors.rs": render_rumors({k: load("rumors.toml", k) for k in ("true_rumors", "false_rumors", "engravings")}),
         TYPES_OUT / "circles.rs": render_circles({k: load("circles.toml", k) for k in ("circle_data", "circle_start")}),
         "object_tables.rs": render_object_tables(tables, objs),

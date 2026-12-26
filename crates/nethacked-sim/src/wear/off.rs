@@ -296,7 +296,9 @@ impl SimulationWorld {
     /// C `off_msg(otmp)`: "You were wearing <doname>."
     // C: do_wear.c off_msg
     pub(crate) fn off_msg(&mut self, otmp: ItemId, events: &mut Vec<GameEvent>) {
-        // C flags.verbose holds
+        if !self.options.verbose {
+            return;
+        }
         self.observe_for_name(otmp);
         say(
             events,

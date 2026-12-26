@@ -31,7 +31,9 @@ impl SimulationWorld {
     /// once the wish is made, and does what `giver` still does then.
     // C: zap.c makewish
     pub fn makewish(&mut self, giver: WishGiver, events: &mut Vec<GameEvent>) {
-        say(events, Messages::may_wish(self.locale));
+        if self.options.verbose {
+            say(events, Messages::may_wish(self.locale));
+        }
         self.ask_wish(0, giver);
     }
 

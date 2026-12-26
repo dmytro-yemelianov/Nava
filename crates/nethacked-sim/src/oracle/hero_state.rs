@@ -217,7 +217,7 @@ pub(super) fn held_fields(w: &SimulationWorld) -> Fields {
         i64::from(w.moveloop.debug_mongen).into(),
     );
     f.insert("in_mklev".into(), i64::from(w.in_mklev).into());
-    f.insert("verbose".into(), 1.into());
+    f.insert("verbose".into(), i64::from(w.options.verbose).into());
     // C keeps gm.multi_reason until nomul(0) or unmul clears it, past the
     // end of the helplessness when nomul(0) set none (steal.c:550)
     let why = w
@@ -385,9 +385,8 @@ pub(super) fn apply_held(w: &mut SimulationWorld, f: &Fields) -> Vec<String> {
             w.set_mcham(&mdat);
         }
     }
-    // `flags.verbose` off has no place yet
-    if int("verbose").is_some_and(|v| v != 1) {
-        left.push("verbose=0 (the engine is always verbose)".to_string());
+    if let Some(v) = int("verbose") {
+        w.options.verbose = v != 0;
     }
     left
 }
@@ -406,7 +405,7 @@ pub(super) fn compare_held(got: &Fields, want: &Fields) -> Vec<String> {
     if want.contains_key("digging") && got.get("digging") != want.get("digging") {
         out.push("digging".to_string());
     }
-    let plain = |k: &&&str| !["props", "verbose", "multi_reason", "digging"].contains(*k);
+    let plain = |k: &&&str| !["props", "multi_reason", "digging"].contains(*k);
     for key in HELD.iter().filter(plain) {
         let Some(w) = want.get(*key).and_then(Value::as_i64) else {
             continue;
