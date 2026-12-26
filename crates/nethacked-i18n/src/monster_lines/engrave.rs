@@ -84,9 +84,9 @@ impl Messages {
 
     /// `doengrave`'s name of her fingers: "your fingertip".
     pub fn your_fingertip(finger: &str, locale: Locale) -> String {
-        let line =
-            { tr(locale, format!("your {finger}"), "ваш кінчик пальця".into()) };
-        crate::imagined::body_line(line, locale, "finger", finger)
+        let uk = crate::imagined::your_part_uk(finger);
+        let uk = uk.unwrap_or_else(|| "ваш кінчик пальця".into());
+        tr(locale, format!("your {finger}"), uk)
     }
 
     pub fn no_free_hand_to_write(hand: &str, locale: Locale) -> String {
