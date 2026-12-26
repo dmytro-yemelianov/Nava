@@ -10,16 +10,16 @@ Missing calls: observable (the callee or what it calls draws, prints or asks, so
 
 | Milestone of the file | Functions | Ported | Unported | Unported C lines | Missing calls: observable | silent |
 |---|---:|---:|---:|---:|---:|---:|
-| done | 3222 | 2720 | 502 | 14,259 | 177 | 768 |
+| done | 3222 | 2719 | 503 | 14,336 | 176 | 767 |
 | M6b | 338 | 320 | 18 | 541 | 1 | 59 |
 | M6c | 72 | 69 | 3 | 79 | 0 | 28 |
-| M8 | 262 | 82 | 180 | 8,333 | 30 | 53 |
-| ui | 1186 | 199 | 987 | 28,382 | 16 | 90 |
-| **all** | 5080 | 3390 | 1690 | 51,594 | 224 | 998 |
+| M8 | 262 | 81 | 181 | 8,405 | 26 | 51 |
+| ui | 1186 | 199 | 987 | 28,382 | 16 | 89 |
+| **all** | 5080 | 3388 | 1692 | 51,743 | 219 | 994 |
 
 ## The plan's tree (M8a)
 
-80 functions on the cards' **Ports** lines, 32 ported; 22 calls their Rust does not make and no marker excuses (8 observable, the rest silent; silent ones in italics); 6 unported functions they reach (94 C lines), 1 of them without an owner.
+80 functions on the cards' **Ports** lines, 30 ported; 15 calls their Rust does not make and no marker excuses (4 observable, the rest silent; silent ones in italics); 6 unported functions they reach (94 C lines), 1 of them without an owner.
 
 | Owner | Reached unported functions | C lines |
 |---|---:|---:|
@@ -98,11 +98,7 @@ Missing calls: observable (the callee or what it calls draws, prints or asks, so
 
 ### R1
 
-9 ports, 4 ported, 6 missing calls, 4 unported functions reached.
-
-| Port | Missing calls |
-|---|---|
-| rumors.c `doconsult` | `exercise`, `newexplevel`, `outrumor`, `money2mon`, *`more_experienced`*, *`money_cnt`* |
+9 ports, 3 ported, 0 missing calls, 4 unported functions reached.
 
 | Reached | Depth | From | C lines | Owner |
 |---|---:|---|---:|---|
@@ -113,11 +109,11 @@ Missing calls: observable (the callee or what it calls draws, prints or asks, so
 
 ### R2
 
-6 ports, 4 ported, 2 missing calls, 1 unported functions reached.
+6 ports, 3 ported, 1 missing calls, 1 unported functions reached.
 
 | Port | Missing calls |
 |---|---|
-| options.c `fruitadd` | *`name_to_mon`*, *`fruit_from_name`* |
+| options.c `fruitadd` | *`name_to_mon`* |
 
 | Reached | Depth | From | C lines | Owner |
 |---|---:|---|---:|---|
@@ -611,8 +607,7 @@ Silent calls are in italics.
 | objnam.c `doname_base` | *`count_contents`* |
 | objnam.c `readobjnam` | *`consume_oeaten`*, *`genus`*, `obj_extract_self`, `place_object` |
 | objnam.c `readobjnam_postparse1` | `trapname` |
-| objnam.c `the` | *`fruit_from_name`* |
-| options.c `fruitadd` | *`fruit_from_name`*, *`name_to_mon`* |
+| options.c `fruitadd` | *`name_to_mon`* |
 | options.c `initoptions_finish` | *`on_level`* |
 | pager.c `ice_descr` | *`db_under_typ`* |
 | pager.c `look_at_monster` | *`Mgender`*, *`dmgtype_fromattack`*, *`sticks`* |
@@ -712,7 +707,6 @@ Silent calls are in italics.
 | role.c `genl_player_setup` | *`plnamesuffix`* |
 | role.c `role_init` | *`plnamesuffix`*, *`str2role`* |
 | role.c `role_menu_extra` | *`gotrolefilter`* |
-| rumors.c `doconsult` | *`money_cnt`*, *`more_experienced`*, `exercise`, `money2mon`, `newexplevel`, `outrumor` |
 | save.c `dosave0` | *`ledger_no`*, *`maxledgerno`*, `done`, `set_ustuck`, `vision_recalc` |
 | selvar.c `selection_do_grow` | *`selection_free`*, *`selection_new`* |
 | selvar.c `selection_filter_mapchar` | *`selection_getbounds`* |
@@ -741,7 +735,7 @@ Silent calls are in italics.
 | sit.c `dosit` | *`money_cnt`*, *`on_level`*, *`sticks`* |
 | sit.c `lay_an_egg` | *`on_level`* |
 | sit.c `take_gold` | `delobj`, `remove_worn_item` |
-| sounds.c `domonnoise` | *`genus`*, *`t_at`*, `doconsult` |
+| sounds.c `domonnoise` | *`genus`*, *`t_at`* |
 | sounds.c `dosounds` | *`on_level`* |
 | sounds.c `growl` | *`nomul`* |
 | sounds.c `whimper` | *`nomul`* |

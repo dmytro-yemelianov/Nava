@@ -54,8 +54,8 @@ impl Fruits {
         self.list.iter().find(|f| f.fid == indx)
     }
 
-    /// C `fruit_from_name` with `exact`, which compares the case.
-    // C: objnam.c fruit_from_name
+    /// The exact match, which compares the case.
+    // C: part of `fruit_from_name` (objnam.c)
     pub fn from_name(&self, name: &str) -> Option<&Fruit> {
         self.list.iter().find(|f| f.name == name)
     }
@@ -73,6 +73,12 @@ impl SimulationWorld {
     pub(crate) fn current_fruit_made(&mut self) -> i8 {
         self.progress.history.fruits.made = true;
         self.progress.history.fruits.current
+    }
+
+    /// The list by fruit id, rising with `forward`, else falling.
+    // not modelled: reorder_fruit, the sort (M8)
+    pub fn reorder_fruit(&mut self, _forward: bool) {
+        self.entered_stub("reorder_fruit");
     }
 
     /// The name of the fruit of id `spe`.

@@ -47,7 +47,7 @@ impl PagesQuestion {
 
 impl SimulationWorld {
     /// The offer of `oracle`'s minor or `major` consultation, at C's price.
-    // C: rumors.c doconsult
+    // C: part of `doconsult` (rumors.c)
     pub fn ask_consultation(&mut self, oracle: ActorId, major: bool) {
         let level = self.arena.actors.get(self.player_id).map_or(1, |p| p.level);
         let cost = if major {
@@ -70,7 +70,7 @@ impl SimulationWorld {
 
     /// The sort order is kept; the rest of a consultation is not ported.
     // not modelled: doconsult after its offers (M8)
-    // C: insight.c set_vanq_order, rumors.c doconsult
+    // C: insight.c set_vanq_order
     pub(crate) fn answer_pages(&mut self, reply: Reply) -> Vec<GameEvent> {
         let Some(PendingQuestion::Pages(q)) = self.pending.take() else {
             return Vec::new();

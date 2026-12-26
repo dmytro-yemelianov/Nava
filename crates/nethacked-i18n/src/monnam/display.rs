@@ -47,6 +47,13 @@ pub struct Word {
     pub code: Option<char>,
 }
 
+impl Word {
+    /// Whether the code marks a personal name, which takes no article.
+    pub fn is_personal_name(&self) -> bool {
+        matches!(self.code, Some('-' | '+' | '='))
+    }
+}
+
 /// The display's stream.
 pub trait DisplaySource: Send + Sync {
     /// `0..x`; 0 for `x == 0`.

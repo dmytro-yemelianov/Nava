@@ -54,6 +54,12 @@ impl SimulationWorld {
         self.entered_stub("dovanquished");
     }
 
+    /// Her achievement `achidx`, negative for a rank title of a female hero.
+    // not modelled: record_achievement, the list and its line in the chronicle (M8)
+    pub fn record_achievement(&mut self, _achidx: i8) {
+        self.entered_stub("record_achievement");
+    }
+
     // not modelled: do_gamelog, the chronicle's page (M8)
     fn do_gamelog(&mut self, _events: &mut [GameEvent]) {
         self.entered_stub("do_gamelog");
