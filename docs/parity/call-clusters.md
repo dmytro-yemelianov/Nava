@@ -245,6 +245,13 @@ Calls from a cluster into a cluster of a later milestone, or into an unassigned 
 | M8-08 | options.c: handler_disclose, handler_number_pad, handler_perminv_mode, handler_pickup_burden, handler_runmode, handler_sortloot, handler_whatis_coord, handler_whatis_filter, handler_autopickup_exception, handler_menu_colors, handler_msgtype, handler_windowborders, rejectoption, query_msgtype, handle_add_list_remove | 771 | 0 | 4 | file | - | U-02 |
 | M8-09 | rumors.c: rumor_check, outoracle | 159 | 1 | 1 | file | - | - |
 
+## M9 — Shape of the engine and its data
+
+0 clusters, 0 functions, 0 C lines, 0 draws, 0 messages.
+
+| # | Functions | Lines | Draws | Msgs | Why | Parity rows | Later |
+|---|---|---:|---:|---:|---|---|---|
+
 ## Unassigned
 
 35 clusters, 133 functions, 7769 C lines, 38 draws, 221 messages.
