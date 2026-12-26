@@ -9,7 +9,6 @@ mod wand;
 mod work;
 
 use nethacked_arena::ItemId;
-use nethacked_core::conducts::record_read;
 use nethacked_core::engraving::{Engraving, EngravingMedium};
 use nethacked_data::mondata::{cantwield, is_animal, is_demon, is_vampire, is_whirly};
 use nethacked_data::ItemKindId as K;
@@ -392,7 +391,6 @@ impl SimulationWorld {
 
     /// She says what she writes with, and begins the occupation of writing
     /// `text`, mixed up if the surface or her mind is unsound.
-    // not modelled: livelog of the first text she writes (M8)
     // C: engrave.c doengrave
     fn engrave_text(
         &mut self,
@@ -429,7 +427,7 @@ impl SimulationWorld {
         }
         // A single `x' is the traditional signature of an illiterate person
         if !matches!(ebuf.as_str(), "x" | "X") {
-            record_read(&mut self.conducts);
+            self.became_literate(&format!("engraving \"{ebuf}\""));
         }
         let text = self.mix_up_engraving(&ebuf, de.kind);
         if eow {

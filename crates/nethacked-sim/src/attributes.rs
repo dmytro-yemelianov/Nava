@@ -7,7 +7,8 @@
 use nethacked_core::ac::ArmorSlot;
 use nethacked_core::nutrition::HungerState;
 use nethacked_data::roles::race_stats;
-use nethacked_data::ItemKindId;
+use nethacked_data::MonsterSpeciesId as M;
+use nethacked_data::{ItemKindId, MonsterDef};
 use nethacked_i18n::Messages;
 use nethacked_types::Buc;
 use serde::{Deserialize, Serialize};
@@ -88,11 +89,18 @@ impl SimulationWorld {
             } else {
                 tmp.max(3)
             }),
+            Attr::Cha if tmp < 18 && self.has_a_nymphs_charm() => Some(18),
             Attr::Con if self.wields_artifact("ART_OGRESMASHER") => Some(25),
             Attr::Int | Attr::Wis if self.wears_dunce_cap() => Some(6),
             _ => None,
         };
         special.unwrap_or(tmp.clamp(3, 25))
+    }
+
+    // C: part of attrib.c acurr
+    fn has_a_nymphs_charm(&self) -> bool {
+        let charms = |d: &MonsterDef| d.glyph == 'n' || d.id == Some(M::AMOROUS_DEMON); // S_NYMPH
+        self.youmonst_data().is_some_and(charms)
     }
 
     /// C `acurrstr`: Str folded to 3..25 for formulas.

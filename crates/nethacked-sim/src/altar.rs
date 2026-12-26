@@ -1,7 +1,6 @@
 //! The altar (do.c `doaltarobj`; cards K1, D3).
 
 use nethacked_arena::ItemId;
-use nethacked_core::conducts::record_altar_action;
 use nethacked_i18n::Messages;
 use nethacked_types::{Buc, ItemClass};
 
@@ -23,7 +22,10 @@ impl SimulationWorld {
             self.arena.items[id].buc = Buc::Uncursed;
         } else if !self.attack.mon_moving {
             // KMH, conduct: not by an object that lands in a monster's move
-            record_altar_action(&mut self.conducts);
+            let what = self.in_english(|w| w.doname_observe(id));
+            let how = format!("eschewed atheism, by dropping {what} on an altar");
+            self.livelog_first(self.conducts.gnostic, |_| how);
+            self.conducts.gnostic += 1;
         }
         let buc = self.arena.items[id].buc;
         let (what, plural) = (self.doname_observe(id), self.is_plural(id));

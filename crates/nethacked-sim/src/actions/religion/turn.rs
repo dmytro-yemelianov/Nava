@@ -33,7 +33,7 @@ impl SimulationWorld {
             return;
         }
         let was_agnostic = self.conducts.gnostic == 0;
-        nethacked_core::conducts::record_altar_action(&mut self.conducts);
+        self.rejected_atheism("by turning undead");
         if self.turn_undead(was_agnostic, events) {
             self.scheduler.hero_act(NORMAL_SPEED);
         }

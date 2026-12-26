@@ -11,9 +11,12 @@ use nethacked_i18n::Messages;
 use nethacked_sim::{is_fake_amulet, is_real_amulet, EndHow, GameEnd, Killer, SimulationWorld};
 use nethacked_types::{Alignment, Locale};
 
-use crate::command::{refuse, Answer, EndSummary, Plan, Prompt, PromptKind, Reply};
-use crate::endpages::{attributes_page, conduct_page, overview_page, vanquished_page};
+use crate::command::{
+    refuse, Answer, EndSummary, MenuItem, MenuMode, Plan, Prompt, PromptKind, Reply,
+};
+use crate::endpages::{conduct_page, genocided_page, overview_page, vanquished_page};
 use crate::getobj::Answers;
+use crate::menus::MenuAsk;
 use crate::messages::step_messages;
 use crate::rip::{death_text, dnum, end_window, hero_name, is_female};
 use crate::session::AgentSession;
@@ -31,12 +34,11 @@ pub(crate) struct EndContext {
     pub time: Option<u32>,
 }
 
-/// One DYWYPI question: its `disclose` letter, C's choices and the page a
-/// `y` shows.
+/// One DYWYPI question: its `disclose` letter and C's choices. Its page is
+/// built when it is shown: the answer to one can change the next.
 struct Question {
     key: char,
     choices: &'static str,
-    page: Vec<String>,
 }
 
 fn yes_no(id: &str, text: &str, choices: &str) -> Reply {
@@ -128,7 +130,7 @@ impl AgentSession {
         end.score = final_points(self.world(), &end);
         let loc = self.world().locale;
         let mut stopped = false;
-        for q in self.questions(&end) {
+        for q in self.questions() {
             let c = match answers.take() {
                 None => {
                     let w = self.world();
@@ -152,7 +154,7 @@ impl AgentSession {
                 break;
             }
             if matches!(c, 'y' | 'a') {
-                page(answers, q.page)?;
+                self.disclosed(&q, c, &end, answers)?;
             }
         }
         let t0 = self.entry(&end);
@@ -172,30 +174,81 @@ impl AgentSession {
         }))
     }
 
+    /// The page of `q`, answered `c`. An `a` picks the order of the list
+    /// first, where it has two types or more; its escape leaves the list out.
+    // C: insight.c list_vanquished, list_genocided
+    #[allow(clippy::result_large_err)]
+    fn disclosed(
+        &mut self,
+        q: &Question,
+        c: char,
+        end: &GameEnd,
+        answers: &mut Answers,
+    ) -> Result<(), Reply> {
+        let sorted = c == 'a' && q.choices.contains('a');
+        if sorted && !self.order_picked(q.key == 'v', answers)? {
+            return Ok(());
+        }
+        let lines = match q.key {
+            'i' => self.inventory_page(false),
+            'a' => self.attributes_page(end),
+            'v' => vanquished_page(self.world(), false),
+            'g' => genocided_page(self.world(), false),
+            'c' => conduct_page(self.world()),
+            _ => overview_page(self.world_mut(), end),
+        };
+        page(answers, lines)
+    }
+
+    /// The menu of the orders of the vanquished and the genocided, which share
+    /// the one she picks; false when she escaped it.
+    // C: insight.c set_vanq_order
+    #[allow(clippy::result_large_err)]
+    fn order_picked(&mut self, for_vanq: bool, answers: &mut Answers) -> Result<bool, Reply> {
+        let (title, orders) = self.world().vanq_order_menu(for_vanq);
+        let row = |(mode, letter, text): (u8, char, &str)| {
+            let item = MenuItem {
+                text: text.into(),
+                keys: letter.into(),
+                ..Default::default()
+            };
+            (Some(mode), item)
+        };
+        let menu = MenuAsk {
+            id: "disclose",
+            title: title.into(),
+            how: MenuMode::One,
+        };
+        let picked = menu.select(orders.into_iter().map(row).collect(), answers)?;
+        // a menu closed without a pick keeps the order
+        if let Some((mode, _)) = picked.as_ref().and_then(|rows| rows.first()) {
+            self.world_mut().options.vanq_sortmode = *mode;
+        }
+        Ok(picked.is_some())
+    }
+
     /// C `disclose`'s questions, in C's order; the vanquished and genocided
     /// ones only when there is something to list.
-    fn questions(&mut self, end: &GameEnd) -> Vec<Question> {
+    fn questions(&self) -> Vec<Question> {
         let w = self.world();
-        let q = |key, choices, page| Question { key, choices, page };
+        let q = |key, choices| Question { key, choices };
         let mut out = Vec::new();
-        let inventory = self.inventory_page(false);
-        if !inventory.is_empty() {
-            out.push(q('i', "ynq", inventory));
+        if !self.inventory_page(false).is_empty() {
+            out.push(q('i', "ynq"));
         }
-        out.push(q('a', "ynq", attributes_page(w, end)));
+        out.push(q('a', "ynq"));
         let vanquished = w.vanquished();
         if !vanquished.is_empty() {
             let choices = if vanquished.len() > 1 { "ynaq" } else { "ynq" };
-            out.push(q('v', choices, vanquished_page(w)));
+            out.push(q('v', choices));
         }
         let gone = w.num_genocides() + w.num_extinct();
         if gone > 0 {
             let choices = if gone > 1 { "ynaq" } else { "ynq" };
-            out.push(q('g', choices, w.genocided_page(true)));
+            out.push(q('g', choices));
         }
-        out.push(q('c', "ynq", conduct_page(w)));
-        let overview = overview_page(self.world_mut(), end);
-        out.push(q('o', "ynq", overview));
+        out.push(q('c', "ynq"));
+        out.push(q('o', "ynq"));
         out
     }
 

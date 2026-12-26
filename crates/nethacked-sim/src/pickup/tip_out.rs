@@ -3,6 +3,7 @@
 //! a horn of plenty (mkobj.c `hornoplenty`).
 
 use nethacked_arena::{ItemId, ItemLocation, MApType};
+use nethacked_data::achievements::LL_ACHIEVE;
 use nethacked_data::ItemKindId as K;
 use nethacked_i18n::{capitalize_first, HornGift, Messages};
 use nethacked_types::ItemClass;
@@ -160,13 +161,14 @@ impl SimulationWorld {
     }
 
     /// One thing goes into the container `target`; true if that blew up.
-    // not modelled: livelog_printf (M8)
     // C: pickup.c tipcontainer
     fn tip_into(&mut self, otmp: ItemId, target: ItemId, events: &mut Vec<GameEvent>) -> bool {
         if !self.arena.items[target].is_bag_of_holding || !self.bag_explodes(otmp) {
             self.put_in_container(target, otmp, events);
             return false;
         }
+        let line = format!("just blew up {} bag of holding via tipping", self.uhis());
+        self.livelog_printf(LL_ACHIEVE, line);
         // explicitly mention what item is triggering the explosion
         let (name, plural) = (self.doname_observe(otmp), self.is_plural(otmp));
         let line = Messages::tumbles_and_blasts(&name, plural, self.locale);

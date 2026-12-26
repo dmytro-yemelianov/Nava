@@ -2,9 +2,11 @@
 //! `deserted_shop`, `u_left_shop`, `remote_burglary`, `rob_shop` and `pick_pick`.
 
 use nethacked_arena::{ActorId, ItemId, MApType};
+use nethacked_data::achievements::{ACH_SHOP, LL_ACHIEVE};
 use nethacked_data::mondata::haseyes;
 use nethacked_data::ItemKindId as K;
 use nethacked_dungeon::room::rtype::SHOPBASE;
+use nethacked_i18n::grammar::s_suffix;
 use nethacked_i18n::monnam::y_monnam;
 use nethacked_i18n::Messages;
 use nethacked_types::Coord;
@@ -51,7 +53,7 @@ impl SimulationWorld {
         if let Some(e) = self.arena.actors[shkp].mon.eshk.as_deref_mut() {
             e.bill_left = false;
         }
-        // not modelled: record_achievement(ACH_SHOP) (M8)
+        self.record_achievement(ACH_SHOP as i8);
         self.new_customer(shkp);
         if self.muteshk(shkp) || self.eshk(shkp).is_some_and(|e| e.following) {
             return; // no dialog
@@ -320,7 +322,6 @@ impl SimulationWorld {
 
     /// C `rob_shop(shkp)`: the hero leaves with the bill unpaid: her credit covers it,
     /// or she stole it and the keeper pursues. True for a robbery.
-    // not modelled: the livelog line of the theft, with the keeper's shkname (M8)
     // C: shk.c rob_shop
     fn rob_shop(&mut self, shkp: ActorId, events: &mut Vec<GameEvent>) -> bool {
         self.rouse_shk(shkp, true, events);
@@ -353,6 +354,11 @@ impl SimulationWorld {
             events,
             &Messages::shk_stole_merchandise(total, &cur, self.locale),
         );
+        self.livelog_en(LL_ACHIEVE, |w| {
+            let (cur, shk) = (w.currency(total), s_suffix(&w.shkname(shkp)));
+            let shop = w.shop_type_name(shkp).unwrap_or_default();
+            format!("stole {total} {cur} worth of merchandise from {shk} {shop}")
+        });
         self.shk_adjalign(false);
         self.hot_pursuit(shkp, events);
         true

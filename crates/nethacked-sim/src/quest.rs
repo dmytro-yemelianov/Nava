@@ -7,8 +7,11 @@
 
 use nethacked_arena::ActorId;
 use nethacked_core::{QuestProgress, QUEST_MIN_ALIGNMENT, QUEST_MIN_LEVEL};
+use nethacked_data::achievements::LL_ACHIEVE;
 use nethacked_data::{MonsterSound as Ms, MonsterSpeciesId as M};
+use nethacked_i18n::monnam::noit_mon_nam;
 use nethacked_i18n::Messages;
+use nethacked_types::Locale;
 
 use crate::attributes::Attr;
 use crate::carry_over::utotype;
@@ -124,15 +127,14 @@ impl SimulationWorld {
             self.qt_pager(if met { "leader_next" } else { "leader_first" }, events);
             // the rest makes no sense in the regular dungeon
             if self.is_qstart() {
-                self.leader_judges(events);
+                self.leader_judges(mon, events);
             }
         }
     }
 
     /// Whether she may have the Quest: the refused go back by the portal.
-    // not modelled: the two livelogs (M8)
     // C: part of chat_with_leader (quest.c)
-    fn leader_judges(&mut self, events: &mut Vec<GameEvent>) {
+    fn leader_judges(&mut self, mon: ActorId, events: &mut Vec<GameEvent>) {
         let purity = self.is_pure();
         if self.hero_level() < QUEST_MIN_LEVEL {
             self.qt_pager("badlevel", events);
@@ -142,6 +144,10 @@ impl SimulationWorld {
             self.com_pager("banished", events);
             self.quest_state.pissed_off = true;
             self.expulsion();
+            // hardly an achievement, but nothing else fits
+            let who = noit_mon_nam(&self.monster_view(mon), Locale::En);
+            let line = format!("{who} has expelled you from the quest");
+            self.livelog_printf(LL_ACHIEVE, line);
         } else if purity == 0 {
             self.qt_pager("badalign", events);
             self.exercise(Attr::Wis, true, events);
@@ -150,6 +156,9 @@ impl SimulationWorld {
             self.qt_pager("assignquest", events); // You are worthy!
             self.exercise(Attr::Wis, true, events);
             self.quest_state.progress = QuestProgress::Assigned;
+            let who = noit_mon_nam(&self.monster_view(mon), Locale::En);
+            let line = format!("{who} has granted access to proceed deeper into the quest");
+            self.livelog_printf(LL_ACHIEVE, line);
         }
     }
 

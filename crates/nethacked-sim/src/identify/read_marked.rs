@@ -2,7 +2,6 @@
 //! (C `read.c` `doread`).
 
 use nethacked_arena::ItemId;
-use nethacked_core::conducts::record_read;
 use nethacked_core::energy::NORMAL_SPEED;
 use nethacked_data::{pmname, ItemKindId as K, MonGender, MonsterSpeciesId as M, RoleId};
 use nethacked_i18n::{objnam, MarkedLine, Messages};
@@ -43,7 +42,7 @@ impl SimulationWorld {
                 let sign = self.bcsign(id);
                 self.outrumor(sign, events);
                 if !self.blind() {
-                    record_read(&mut self.conducts);
+                    self.became_literate("reading a fortune cookie");
                 }
                 self.useup(id);
                 self.scheduler.hero_act(NORMAL_SPEED);
@@ -85,10 +84,24 @@ impl SimulationWorld {
             _ => return false,
         };
         if literate {
-            record_read(&mut self.conducts);
+            let what = self.marked_thing(id);
+            self.became_literate(&format!("reading {what}"));
             self.scheduler.hero_act(NORMAL_SPEED);
         }
         true
+    }
+
+    /// The marked thing as the chronicle's first reading has it.
+    // C: part of `doread` (read.c)
+    fn marked_thing(&self, id: ItemId) -> &'static str {
+        match self.otyp(id) {
+            Some(K::DUNCE_CAP) => "a dunce cap",
+            Some(K::CORNUTHAUM) => "a cornuthaum",
+            Some(K::CREDIT_CARD) => "a credit card",
+            Some(K::MAGIC_MARKER) => "a magic marker",
+            Some(K::CANDY_BAR) => "a candy bar wrapper",
+            _ => "the divine signature of Odin",
+        }
     }
 
     /// The sighted reading of a magic marker: its red monster.

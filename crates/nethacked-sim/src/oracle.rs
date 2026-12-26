@@ -34,6 +34,7 @@ mod risings;
 mod rooms;
 mod shop_state;
 mod sq_things;
+mod staged;
 mod state;
 mod tables;
 mod terrain;

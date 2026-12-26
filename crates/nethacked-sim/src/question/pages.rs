@@ -54,7 +54,7 @@ impl SimulationWorld {
         }));
     }
 
-    /// The Oracle goes on, or the sort order is kept.
+    /// The Oracle goes on, or the list in the order chosen.
     // C: insight.c set_vanq_order
     pub(crate) fn answer_pages(&mut self, reply: Reply) -> Vec<GameEvent> {
         let Some(PendingQuestion::Pages(q)) = self.pending.take() else {
@@ -66,19 +66,9 @@ impl SimulationWorld {
                 self.answer_consultation(oracle, major, &reply, &mut events);
             }
             (PagesAsk::SortOrder { modes }, Reply::Picks(picks)) => {
-                let current = self.options.vanq_sortmode;
-                let mut picked = picks.iter().filter_map(|(row, _)| modes.get(*row));
-                let first = picked.next().copied();
-                // the preselected entry is skipped for a second pick
-                let choice = match first {
-                    Some(mode) if mode == current => picked.next().copied().or(first),
-                    _ => first,
-                };
-                if let Some(mode) = choice {
-                    self.options.vanq_sortmode = mode;
-                }
+                return self.order_chosen(&modes, Some(picks));
             }
-            (PagesAsk::SortOrder { .. }, _) => {}
+            (PagesAsk::SortOrder { modes }, _) => return self.order_chosen(&modes, None),
         }
         events
     }

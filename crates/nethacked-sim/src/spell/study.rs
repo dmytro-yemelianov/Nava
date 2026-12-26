@@ -2,7 +2,6 @@
 //! turns, teaches a spell or refreshes one, and wears the book out.
 
 use nethacked_arena::ItemId;
-use nethacked_core::conducts::record_read;
 use nethacked_core::energy::NORMAL_SPEED;
 use nethacked_data::achievements::ACH_NOVL;
 use nethacked_data::mondata::eyecount;
@@ -76,14 +75,13 @@ impl SimulationWorld {
     /// `study_book` of a novel: a passage of it, and what the first one read
     /// gives.
     // C: part of spell.c study_book
-    // not modelled: livelog_printf of the first text read (M8a A1)
     fn study_novel(&mut self, book: ItemId, events: &mut Vec<GameEvent>) {
         let title = self.noveltitle_of(book);
         let oid = self.arena.items[book].obj.o_id;
         if !self.read_tribute(title, oid, events) {
             return;
         }
-        record_read(&mut self.conducts);
+        self.became_literate(&format!("reading {title}"));
         self.check_unpaid(book, events);
         self.makeknown(K::SPE_NOVEL);
         if !self.progress.history.read_tribute {
@@ -375,7 +373,7 @@ impl SimulationWorld {
         // novel conduct is handled in read_tribute
         let aside = [K::SPE_BOOK_OF_THE_DEAD, K::SPE_NOVEL, K::SPE_BLANK_PAPER];
         if self.otyp(book).is_none_or(|otyp| !aside.contains(&otyp)) {
-            record_read(&mut self.conducts);
+            self.became_literate("reading a book");
         }
         if self.study_book(book, events) {
             self.scheduler.hero_act(NORMAL_SPEED);

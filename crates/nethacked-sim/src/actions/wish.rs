@@ -7,6 +7,7 @@ use crate::weapon::is_pole;
 use nethacked_arena::{ActorId, ItemId};
 use nethacked_core::energy::NORMAL_SPEED;
 use nethacked_core::{ActionAst, Reply};
+use nethacked_data::achievements::{LL_ARTIFACT, LL_CONDUCT, LL_WISH};
 use nethacked_data::mondata::nohands;
 use nethacked_data::{ItemKindId as K, MonsterSpeciesId as M};
 use nethacked_i18n::{grammar::makeplural, Messages};
@@ -39,8 +40,7 @@ impl SimulationWorld {
 
     /// One turn of `makewish`'s loop, with the line the player typed.
     /// `wizard` is C's debug mode, where a wish has no limits: the replay of
-    /// a trace has it and the game never does. Not modelled: the livelog
-    /// (`livelog_printf`, M8).
+    /// a trace has it and the game never does.
     // C: zap.c makewish
     pub fn wish_for(&mut self, line: &str, wizard: bool) -> Vec<GameEvent> {
         // C: wizcmds.c wiz_wish
@@ -71,6 +71,7 @@ impl SimulationWorld {
         let Some(PendingQuestion::Wish(WishQuestion { giver, .. })) = self.pending.take() else {
             return events;
         };
+        let oldwisharti = self.conducts.wisharti;
         let mut wished = self.readobjnam(Some(line), wizard);
         if wished == Wished::NoMatch {
             say(&mut events, Messages::nothing_fits(locale));
@@ -89,19 +90,49 @@ impl SimulationWorld {
         if wizard && wished != Wished::Nothing {
             self.wish_history_add(line);
         }
-        if let Wished::Object(otmp) = wished {
-            self.grant_wish(otmp, &mut events);
+        match wished {
+            Wished::Object(otmp) => {
+                let asked = String::from_utf8_lossy(&mungspaces(line.bytes())).into_owned();
+                self.artifact_origin(otmp, ONAME_WISH | ONAME_KNOW_ARTI, &mut events);
+                self.livelog_wish(otmp, &asked, oldwisharti);
+                self.grant_wish(otmp, &mut events);
+            }
+            // presumably to retain wishless conduct
+            Wished::Nothing => self.livelog_printf(LL_WISH, "declined to make a wish"),
+            _ => {}
         }
         self.wish_is_over(giver, &mut events);
         events
     }
 
-    /// The end of `makewish`: the wish counts, the hero holds the object if
+    /// The wish counts, and the chronicle has what she asked for and got.
+    // C: part of zap.c makewish
+    fn livelog_wish(&mut self, otmp: ItemId, asked: &str, oldwisharti: u32) {
+        let wisharti = self.conducts.wisharti;
+        let arti = if oldwisharti < wisharti {
+            LL_ARTIFACT
+        } else {
+            0
+        };
+        let first = self.conducts.wishes == 0;
+        nethacked_core::conducts::record_wish(&mut self.conducts);
+        let got = self.in_english(|w| w.doname_observe(otmp));
+        let (wish, his) = (format!("\"{asked}\", got \"{got}\""), self.uhis());
+        let (flags, line) = if first {
+            (LL_CONDUCT | arti, format!("made {his} first wish - {wish}"))
+        } else if oldwisharti == 0 && wisharti != 0 {
+            let line = format!("made {his} first artifact wish - {wish}");
+            (LL_CONDUCT | LL_ARTIFACT, line)
+        } else {
+            (arti, format!("wished for {wish}"))
+        };
+        self.livelog_printf(LL_WISH | flags, line);
+    }
+
+    /// The end of `makewish`: the hero holds the object if
     /// she can, and the gods take notice.
     // C: zap.c makewish
     fn grant_wish(&mut self, otmp: ItemId, events: &mut Vec<GameEvent>) {
-        nethacked_core::conducts::record_wish(&mut self.conducts);
-        self.artifact_origin(otmp, ONAME_WISH | ONAME_KNOW_ARTI, events);
         let deadly = !self.u_safe_from_fatal_corpse(otmp);
         if deadly {
             self.arena.items[otmp].obj.wishedfor = true;

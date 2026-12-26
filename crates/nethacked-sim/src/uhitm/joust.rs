@@ -51,7 +51,6 @@ impl SimulationWorld {
 
     /// C `hmon_hitmon_jousting`: the lance `obj` throws `mon` back, and may
     /// break.
-    // not modelled: `first_weapon_hit`, a livelog line (M8)
     // C: uhitm.c hmon_hitmon_jousting
     pub(super) fn hmon_hitmon_jousting(
         &mut self,
@@ -69,6 +68,9 @@ impl SimulationWorld {
         };
         let line = Messages::you_joust(&self.mon_nam(m), end, self.locale);
         say(events, &line);
+        if self.conducts.weaphit <= 1 {
+            self.first_weapon_hit(obj.id);
+        }
         if hmd.jousting < 0 {
             // (must be either primary or secondary weapon to get here)
             self.set_twoweap(false);

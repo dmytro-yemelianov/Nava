@@ -5,6 +5,7 @@
 #![allow(clippy::ptr_arg)] // the seams keep C's `events` vector for their callers
 
 use nethacked_arena::{ActorId, Epri};
+use nethacked_data::achievements::ACH_TMPL;
 use nethacked_data::MonsterSpeciesId as M;
 use nethacked_i18n::Messages;
 
@@ -37,7 +38,7 @@ impl SimulationWorld {
     /// she feels the peace or the menace of the place.
     // C: priest.c intemple
     fn intemple_tended(&mut self, priest: ActorId, events: &mut Vec<GameEvent>) {
-        // not modelled: record_achievement(ACH_TMPL) (M8)
+        self.record_achievement(ACH_TMPL as i8);
         let shrined = self.has_shrine(Some(priest));
         let is_high = self.mdat(priest).and_then(|d| d.id) == Some(M::HIGH_CLERIC);
         let sanctum = is_high && (self.is_sanctum() || self.in_endgame());

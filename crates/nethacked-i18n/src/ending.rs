@@ -6,7 +6,7 @@ use crate::counts::{currency, uk_n};
 use crate::{makeplural, t_item, Locale, Messages};
 
 /// C `plur(n)`.
-fn plur(n: i64) -> &'static str {
+pub(crate) fn plur(n: i64) -> &'static str {
     if n == 1 {
         ""
     } else {
@@ -15,7 +15,7 @@ fn plur(n: i64) -> &'static str {
 }
 
 /// C `hacklib.c ordin`: "st", "nd", "rd" or "th".
-pub(crate) fn ordin(n: i64) -> &'static str {
+pub fn ordin(n: i64) -> &'static str {
     let d = n % 10;
     if d == 0 || d > 3 || n % 100 / 10 == 1 {
         "th"
@@ -284,41 +284,6 @@ impl Messages {
             (3, Locale::En) => "thrice".into(),
             (_, Locale::En) => format!("{n} times"),
             (_, Locale::Uk) => uk_n(n, "раз", "рази", "разів"),
-        }
-    }
-
-    /// Part of C `show_conduct` (insight.c; final, past tense): the title, then the
-    /// lines by key.
-    pub fn conduct_line(key: &str, locale: Locale) -> &'static str {
-        match (key, locale) {
-            ("title", Locale::En) => "Voluntary challenges:",
-            ("title", Locale::Uk) => "Добровільні обітниці:",
-            ("reroll", Locale::En) => " Character rerolling was not enabled.",
-            ("reroll", Locale::Uk) => " Повторне створення персонажа було вимкнене.",
-            ("food", Locale::En) => " You went without food.",
-            ("food", Locale::Uk) => " Ви обходилися без їжі.",
-            ("atheist", Locale::En) => " You were an atheist.",
-            ("atheist", Locale::Uk) => " Ви були атеїстом.",
-            ("pacifist", Locale::En) => " You were a pacifist.",
-            ("pacifist", Locale::Uk) => " Ви були пацифістом.",
-            ("illiterate", Locale::En) => " You were illiterate.",
-            ("illiterate", Locale::Uk) => " Ви були неписьменним.",
-            ("genocideless", Locale::En) => " You never genocided any monsters.",
-            ("genocideless", Locale::Uk) => " Ви ніколи не винищували чудовиськ.",
-            ("polypileless", Locale::En) => " You never polymorphed an object.",
-            ("polypileless", Locale::Uk) => " Ви ніколи не перетворювали предметів.",
-            ("wishless", Locale::En) => " You used no wishes.",
-            ("wishless", Locale::Uk) => " Ви не використали жодного бажання.",
-            (_, Locale::En) => " You used at least one wish.",
-            (_, Locale::Uk) => " Ви використали щонайменше одне бажання.",
-        }
-    }
-
-    /// Part of C `show_conduct`: "You genocided %d type%s of monster%s.".
-    pub fn genocided_types(n: i64, locale: Locale) -> String {
-        match locale {
-            Locale::En => format!(" You genocided {n} type{0} of monster{0}.", plur(n)),
-            Locale::Uk => format!(" Ви винищили {}.", uk_n(n, "вид", "види", "видів")),
         }
     }
 

@@ -59,12 +59,12 @@ impl SimulationWorld {
     }
 
     /// C `do_enlightenment_effect()`.
-    // not modelled: the window of enlightenment() (M8)
     // C: zap.c do_enlightenment_effect
     pub(crate) fn do_enlightenment_effect(&mut self, events: &mut Vec<GameEvent>) {
         let loc = self.locale;
         let line = Messages::self_knowledgeable(self.you_feel(), loc);
         say(events, &line);
+        self.magic_enlightenment(events);
         say(events, Messages::feeling_subsides(loc));
         self.exercise(Attr::Wis, true, events);
     }

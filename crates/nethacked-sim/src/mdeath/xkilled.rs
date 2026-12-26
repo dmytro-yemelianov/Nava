@@ -3,7 +3,9 @@
 use nethacked_arena::{ActorId, ActorRecord, ItemId, ItemLocation};
 use nethacked_core::mines::clamp_luck;
 use nethacked_core::peace::{alignlim, A_NONE};
+use nethacked_data::achievements::LL_KILLEDPET;
 use nethacked_data::items::ITEM_BIG;
+use nethacked_data::mondata::unique_corpstat;
 use nethacked_data::monsters::MonsterSound;
 use nethacked_data::props::intrinsic::INTRINSIC;
 use nethacked_data::Prop;
@@ -16,6 +18,7 @@ use nethacked_types::{Alignment, Coord, ItemClass};
 use crate::events::GameEvent;
 use crate::mkobj::species::Mndx;
 use crate::monmove::aggress::zombie_form;
+use crate::monnam::mon_pmname;
 use crate::mtravel::is_pit;
 use crate::world::{say, SimulationWorld};
 
@@ -60,7 +63,7 @@ impl SimulationWorld {
         let wasinside = self.plight.uswallow && self.is_stuck_to(&self.arena.actors[mon]);
         self.arena.actors[mon].hp = 0; // caller will usually have already done this
         if flags & XKILL_NOCONDUCT == 0 {
-            nethacked_core::conducts::record_kill(&mut self.conducts);
+            self.has_killed();
         }
         if flags & XKILL_NOMSG == 0 {
             let rec = self.arena.actors[mon].clone();
@@ -334,12 +337,23 @@ impl SimulationWorld {
             if self.you_hear().is_some() {
                 say(events, &line);
             }
-            // not modelled: the livelog of a murdered pet
+            self.livelog_murder(mon, mdat);
         } else if mon.is_peaceful {
             self.adjalign_with(-5, lim);
         }
         // malign was already adjusted for u.ualign.type and randomization
         self.adjalign_with(mon.malign, lim);
+    }
+
+    // C: part of xkilled (mon.c)
+    fn livelog_murder(&mut self, mon: &ActorRecord, def: Option<&MonsterDef>) {
+        if def.is_some_and(unique_corpstat) {
+            return;
+        }
+        let name = mon.mon.mgivenname.as_ref().map(|n| format!("{n}, "));
+        let (name, his) = (name.unwrap_or_default(), self.uhis());
+        let line = format!("murdered {name}{his} faithful {}", mon_pmname(def, mon));
+        self.livelog_printf(LL_KILLEDPET, line);
     }
 
     /// C `xkilled` for the hero's own quest leader.

@@ -3,6 +3,7 @@
 
 use nethacked_arena::ItemId;
 use nethacked_core::{energy::NORMAL_SPEED, Reply};
+use nethacked_data::achievements::ACH_TUNE;
 use nethacked_data::ItemKindId as K;
 use nethacked_i18n::Messages;
 use nethacked_types::{Coord, Tile};
@@ -194,13 +195,13 @@ impl SimulationWorld {
     }
 
     /// The right tune by the drawbridge opens or closes it.
-    // not modelled: record_achievement(ACH_TUNE) (M8)
     // C: music.c do_play_instrument
     fn tune_moves_the_bridge(&mut self, events: &mut Vec<GameEvent>) {
         let Some(at) = self.around_hero().find_map(|c| self.find_drawbridge(c)) else {
             return;
         };
         self.plight.uevent.uheard_tune = 2; // tune now fully known
+        self.record_achievement(ACH_TUNE as i8);
         if matches!(self.level.get_tile(at), Tile::Drawbridge { open: true, .. }) {
             self.close_drawbridge(at, events);
         } else {
@@ -209,7 +210,6 @@ impl SimulationWorld {
     }
 
     /// The tumblers and gears that a wrong tune moves.
-    // not modelled: record_achievement(ACH_TUNE) (M8)
     // C: music.c do_play_instrument
     fn bridge_hints(&mut self, notes: &Notes, events: &mut Vec<GameEvent>) {
         let (tumblers, gears) = notes.tumblers_and_gears(self.dungeon.tune.as_bytes());
@@ -223,6 +223,7 @@ impl SimulationWorld {
         // five correct notes followed by excess
         if gears == TUNE_LEN {
             self.plight.uevent.uheard_tune = 2;
+            self.record_achievement(ACH_TUNE as i8);
         }
     }
 }

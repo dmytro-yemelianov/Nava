@@ -118,7 +118,7 @@ impl SimulationWorld {
             // a form of one sex: only her own sex changed
             say(events, Messages::not_like_yourself(loc));
         }
-        // not modelled: livelog_newform (M8)
+        self.livelog_newform(false, orig_sex, new_sex);
         say(events, Messages::amulet_disintegrates(loc));
         if new_sex == orig_sex {
             self.trycall(amul);
