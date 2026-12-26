@@ -1,0 +1,2 @@
+-- a2-vanquished-many: many species
+--@include mgroom

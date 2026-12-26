@@ -1,0 +1,2 @@
+-- a2-vanquished-none: no vanquished
+--@include mgroom

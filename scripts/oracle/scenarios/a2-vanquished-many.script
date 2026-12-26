@@ -1,0 +1,34 @@
+; a2-vanquished-many: many species
+@turns
+@want ^cmd ext vanquished
+@retry 3
+@cap 400
+yn-default n
+setup
+set died newt 3
+set died jackal 1
+set died giant_ant 2
+set died water_demon 1
+set died Medusa 1
+set died Juiblex 1
+set died Croesus 1
+set died Oracle 1
+set died gnome 7
+set died dwarf 2
+set died lich 1
+set died arch-lich 1
+set died fox 3
+set died homunculus 1
+set died mumak 120
+set died shopkeeper 2
+set died Death 3
+set died soldier_ant 1
+set died wolf 1
+set died master_mind_flayer 1
+probe
+log on
+key #
+ext vanquished
+key \e
+log off
+probe

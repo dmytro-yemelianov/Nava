@@ -1,0 +1,18 @@
+; a2-genocided-order: genocided in a chosen order
+@turns
+@want ^cmd ext genocided
+@retry 3
+yn-default n
+setup
+set genocided jackal
+set genocided newt
+set genocided gnome
+probe
+log on
+key m
+key #
+ext genocided
+pick a
+key \e
+log off
+probe

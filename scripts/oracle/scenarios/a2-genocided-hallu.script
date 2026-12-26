@@ -1,0 +1,15 @@
+; a2-genocided-hallu: genocided seen by a hallucinator
+@turns
+@want ^cmd ext genocided
+@retry 3
+yn-default n
+setup
+set hallu 100
+set genocided jackal
+probe
+log on
+key #
+ext genocided
+key \e
+log off
+probe

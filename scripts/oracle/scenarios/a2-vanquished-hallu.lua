@@ -1,0 +1,2 @@
+-- a2-vanquished-hallu: vanquished seen by a hallucinator
+--@include mgroom

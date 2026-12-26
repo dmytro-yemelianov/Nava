@@ -1,0 +1,2 @@
+-- a2-vanquished-one: one species vanquished once
+--@include mgroom

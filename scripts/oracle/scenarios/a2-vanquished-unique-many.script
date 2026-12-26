@@ -1,0 +1,14 @@
+; a2-vanquished-unique-many: a unique dead thrice
+@turns
+@want ^cmd ext vanquished
+@retry 3
+yn-default n
+setup
+set died Death 3
+probe
+log on
+key #
+ext vanquished
+key \e
+log off
+probe
