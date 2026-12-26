@@ -1,6 +1,6 @@
 # M8: text, flavor and meta
 
-Status: draft of the design, 2026-12-26, from v0.16.0 (`35154e8d2`). Its plan is not written yet.
+Status: approved by the owner, 2026-12-26, from v0.16.0 (`35154e8d2`). Its plan is not written yet.
 Roadmap: [M8 — Text, flavor and meta](../../roadmap.md#m8--text-flavor-and-meta--m).
 
 ## Intent
@@ -22,7 +22,7 @@ end of the game and the levels of dead heroes.
   done by the code of today, 110 are partial, 24 missing, and 4 make no sense
   here. 84 of the 154 rest on names and searches; the function was not read.
 
-## Parts and releases (proposed)
+## Parts and releases
 
 | Part | Release | What it holds |
 |---|---|---|
@@ -71,7 +71,8 @@ Every part rests on it, whatever the cut into releases. Each item is one card.
 
 Exit of wave 0: no golden moves, since no rule of the game reads any of it yet.
 
-## Open to the owner
+## Decided by the owner (2026-12-26)
 
 - The cut into three releases.
 - The list of what is not ported.
+- The reviews of a gate run on Opus, the final review on Fable.
