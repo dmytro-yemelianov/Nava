@@ -15,8 +15,8 @@ The board of M7c is in the git history (`897b6836`); its reports are in `~/.cach
 | O2 | oracle | Sonnet | done | 653 scenes played, 54 whole at the start; `339684f9c` | F226 fixed; F227, F228 |
 | V1 | vision | Opus | running | | |
 | V2 | vision | Opus | running | | |
-| R1 | lore | Opus | running | | |
-| R2 | lore | Opus | running | | |
+| R1 | lore | Opus | done | 41 of 43 scenes whole; `9a30aca3f` | `r1-delphi`: the recorder cuts a long trace inside a command; `r1-minor-again`: the player of scenes has no `key` command |
+| R2 | lore | Opus | done | 28 of 40 scenes whole; `9a30aca3f` | the other 12 wait for V2's `;` |
 | A1 | deeds | Opus | done | 94 of 94 scenes whole; `71f61a6f2` | the pages are drawn by F1; blind, nude and ascended at the end M8c |
 | A2 | deeds | Opus | done | 23 of 28 scenes whole, the other five played by the agent's test; `71f61a6f2` | the order in use has no mark in the menu (M8c) |
 | E1 | insight | Opus | done | 119 of 121 scenes whole; `80d270432` | the end waits for `disclose` (A2) |

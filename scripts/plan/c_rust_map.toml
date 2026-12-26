@@ -865,6 +865,17 @@ ULEFTY = { rust = "self.lefty()", seen = "crates/nethacked-sim/src/worn/access.r
 # From the `map:` lines of report T1T3
 make_familiar = { rust = "self.make_familiar(..)", seen = "crates/nethacked-sim/src/pets/familiar.rs make_familiar" }
 pick_familiar_pm = { rust = "self.pick_familiar_pm(..)", seen = "crates/nethacked-sim/src/pets/familiar.rs pick_familiar_pm" }
+# From the `map:` lines of report R1R2
+doconsult = { rust = "self.answer_consultation({0})", seen = "crates/nethacked-sim/src/consult.rs answer_consultation" }
+outoracle = { rust = "self.outoracle({0}, {1})", seen = "crates/nethacked-sim/src/consult.rs outoracle" }
+read_tribute = { rust = "self.read_tribute({0})", seen = "crates/nethacked-sim/src/tribute.rs read_tribute" }
+Death_quote = { rust = "self.death_quote()", seen = "crates/nethacked-sim/src/tribute.rs death_quote" }
+noveltitle = { rust = "self.noveltitle_of({0})", seen = "crates/nethacked-sim/src/tribute.rs noveltitle_of" }
+lookup_novel = { rust = "lookup_novel({0})", seen = "crates/nethacked-sim/src/tribute.rs lookup_novel" }
+fruitadd = { rust = "self.fruitadd({0})", seen = "crates/nethacked-sim/src/fruit.rs fruitadd" }
+sanitize_name = { rust = "sanitize_name({0})", seen = "crates/nethacked-sim/src/fruit.rs sanitize_name" }
+fruit_from_name = { rust = "fruits.from_name({0}, {1})", seen = "crates/nethacked-sim/src/fruit.rs from_name" }
+fruit_from_indx = { rust = "fruits.from_indx({0})", seen = "crates/nethacked-sim/src/fruit.rs from_indx" }
 
 [field."struct monst *"]
 # ActorRecord (crates/nethacked-arena/src/lib.rs) through the arena handle

@@ -159,6 +159,9 @@ NO_CALL = {("gulpum", "snuff_lit"), ("gulpum", "Finish_digestion"), ("domonabili
            # `disclose_lists_api`), and no fn of the agent is read as a port (end.c:651,660,670,685)
            ("disclose", "enlightenment"), ("disclose", "list_vanquished"), ("disclose", "count_achievements"),
            ("disclose", "show_conduct"),
+           # M8a R2: the message crate's `the` knows the fruits by the list that the engine lends it, `KnownFruits`
+           # (objnam.c:2191)
+           ("the", "fruit_from_name"),
            # M7b A1, A2: the engine's mksobj makes the arrows without fail (artifact.c:1938), and taming reads no
            # scroll but does what the scroll does (artifact.c:1775). An artifact's name in a question is made with the
            # question: `dip_name` (potion.c:2286,2397), the prompts of a quivered or counted stack (wield.c:428,594); the
