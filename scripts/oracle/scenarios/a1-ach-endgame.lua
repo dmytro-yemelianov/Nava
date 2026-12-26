@@ -1,0 +1,2 @@
+-- a1-ach-endgame: achievement endgame recorded once, given twice
+--@include mgroom

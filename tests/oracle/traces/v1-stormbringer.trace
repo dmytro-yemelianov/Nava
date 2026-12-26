@@ -1,0 +1,253 @@
+# scenario: v1-stormbringer
+# role: Rogue
+# race: human
+# gender: male
+# align: chaotic
+# St: 11
+# Dx: 18
+# Co: 13
+# In: 12
+# Wi: 9
+# Ch: 12
+# hp: 900
+# hpmax: 900
+# pw: 500
+# pwmax: 500
+# xl: 1
+# exp: 0
+# dlvl: 1
+# nutrition: 900
+# moves: 1
+# luck: 0
+# encumbrance: Unencumbered
+# setup: af-stormbringer-1.lua
+# debug_flags: mongen=on hunger=off
+# seed: 2697489775
+# now: 1797163200
+# script-hash: 03620024a5a7f7e2
+# end-St: 11
+# end-Dx: 18
+# end-Co: 13
+# end-In: 12
+# end-Wi: 9
+# end-Ch: 12
+# end-hp: 896
+# end-hpmax: 907
+# end-pw: 506
+# end-pwmax: 506
+# end-xl: 2
+# end-exp: 36
+# end-dlvl: 1
+# end-nutrition: 900
+# end-moves: 12
+# end-luck: 0
+# end-encumbrance: Unencumbered
+level begin dnum=0 dlevel=1 depth=1 ledger=1 cols=80 rows=21 nroom=0 flags={"noteleport":0,"hardfloor":0,"nommap":0,"shortsighted":0,"has_temple":0,"has_shop":0,"has_vault":0,"has_zoo":0,"has_court":0,"has_morgue":0,"has_beehive":0,"has_barracks":0,"has_swamp":0,"has_town":0,"sokoban_rules":0,"is_maze_lev":0,"is_cavernous_lev":0,"arboreal":0,"rndmongen":0,"deathdrops":1,"graveyard":0,"noautosearch":0,"fumaroles":0,"stormy":0,"temperature":0,"nfountains":0,"nsinks":0,"debug_mongen":0} special={"rogue":0,"water":0,"air":0,"fire":0,"earth":0,"astral":0,"stronghold":0,"knox":0,"medusa":0,"oracle":0,"valley":0,"sanctum":0,"wiz1":0,"bigroom":0,"juiblex":0,"mineend":0,"sokoban":0,"endgame":0,"hell":0,"quest":0,"mines":0,"wtower":0,"vtower":0,"invocation":0}
+level looks 97:99 99:100 100:97 146:147 147:149 149:146 159:160 160:161 161:162 162:159 166:168 167:171 168:166 169:172 170:167 171:169 172:170 173:180 174:192 176:189 177:195 178:182 179:176 180:183 181:188 182:186 183:185 184:181 185:187 186:194 187:200 188:178 189:193 190:173 191:177 192:197 193:199 194:196 195:184 196:198 197:174 198:190 199:191 200:179 201:211 202:209 203:204 204:203 205:206 206:201 207:205 208:210 209:207 210:208 211:202 297:318 298:300 299:298 300:302 301:317 302:316 303:314 304:308 305:312 306:315 307:310 308:321 309:319 310:320 312:297 314:307 315:306 316:304 317:303 318:299 319:305 320:301 321:309 323:353 324:360 325:331 326:359 327:354 328:330 329:334 330:349 331:343 332:355 333:357 334:325 335:323 336:340 337:356 338:363 339:341 340:329 341:337 342:346 343:332 344:338 345:358 346:351 347:345 348:333 349:348 350:324 351:344 352:326 353:339 354:361 355:347 356:327 357:362 358:336 359:342 360:352 361:328 362:350 363:335 366:406 367:375 368:394 369:378 370:385 371:402 372:388 373:381 374:401 375:374 376:370 377:395 378:393 380:387 381:390 382:397 383:400 384:373 385:391 386:389 387:372 388:369 389:382 390:404 391:405 392:367 393:403 394:380 395:398 397:366 398:399 399:386 400:384 401:377 402:368 403:376 404:383 405:392 406:371 410:432 411:434 412:429 413:416 414:436 415:433 416:413 417:419 418:417 419:411 420:431 421:426 422:425 423:427 424:420 425:435 426:430 427:424 428:422 429:437 430:415 431:423 432:412 433:410 434:421 435:418 436:428 437:414 446:443 448:443
+level row 0 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 1 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 2 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 3 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 4 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 5 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000008{8}3/20{68}00 roomno=00{80}
+level row 6 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 7 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 8 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 9 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 10 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 11 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 12 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 13 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 14 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 15 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 16 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 17 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 18 typ=20202P{77}20 flags=0O0800{68}0100{8}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 19 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 20 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level doors n=0
+level dest updest=[10,5,10,5,-1,-1,-1,-1] dndest=[10,5,10,5,-1,-1,-1,-1]
+level stair 70,18 up=1 ladder=0 to=7,5 traversed=0
+level floor
+level regions n=0 list=[]
+level timers n=0 list=[]
+mon 63 mnum=171 species=171 cham=-1 x=11 y=5 mux=0 muy=0 mhp=42 mhpmax=42 m_lev=7 movement=0 mtame=0 mpeaceful=0 malign=3 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] female=1 meverseen=1
+hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=11 luck=0 uluck=0 moreluck=0 align=-1 alignrecord=10 alignabuse=0 uhave=0 moves=1 ident=70 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=339 umonster=339 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=339 race=260 gold=0 ux0=46 uy0=6 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=500 uenmax=500 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=12 ublessed=0 multi=0 mon_moving=0 int=12 wis=9 dex=18 con=13 cha=12 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[23,0,0,100],[42,0,0,83886080]] track={"cnt":0,"pnt":0,"sq":[]} pack=[{"o_id":62,"otyp":58,"quan":1,"spe":0,"corpsenm":-1,"owt":40,"oartifact":2,"known":1,"bknown":1,"rknown":1,"invlet":97,"oname":"Stormbringer"}]
+vitals 171 born=1 died=0 flags=0
+cmd key w
+ask What do you want to wield? [- a or ?*]
+cmd yn a
+msg a - a +0 runed broadsword (weapon in right hand).
+rng rn2(12)=7 @mcalcmove mon.c:1164
+rng rn2(70)=28 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(94)=74 @moveloop_core allmain.c:360
+mon 63 movement=12
+hero moves=2 props=[[9,256,0,0],[23,0,0,99],[42,0,0,83886080]] track={"cnt":1,"pnt":1,"sq":[[10,5]]} pack=[{"o_id":62,"otyp":58,"quan":1,"spe":0,"corpsenm":-1,"owt":40,"oartifact":2,"known":1,"bknown":1,"rknown":1,"owornmask":256,"invlet":97,"oname":"Stormbringer"}]
+cmd key l
+rng rn2(19)=7 @exercise attrib.c:509
+rng rnd(5)=1 @spec_abon artifact.c:1085
+rng rnd(20)=10 @hitum uhitm.c:780
+word rndmonnam "Elvenking" code=- @ x_monnam(do_name.c:952)
+msg You miss the Elvenking.
+rng rn2(3)=1 @passive uhitm.c:6019
+rng rn2(5)=4 @distfleeck monmove.c:538
+rng rnd(20)=9 @mattacku mhitu.c:916
+rng d(2,8)=8 @hitmu mhitu.c:1191
+word rndmonnam "quasit" code=- @ x_monnam(do_name.c:952)
+msg The quasit hits!
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
+rng rn2(6)=2 @mhitm_knockback uhitm.c:5269
+rng rn2(12)=1 @mcalcmove mon.c:1164
+rng rn2(70)=8 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(100)=30 @regen_hp allmain.c:662
+rng rn2(94)=88 @moveloop_core allmain.c:360
+mon 63 mux=10 muy=5 weapon_check=1
+hero hp=892 moves=3 ux0=10 uy0=5 props=[[9,256,0,0],[23,0,0,98],[42,0,0,83886080]] track={"cnt":2,"pnt":2,"sq":[[10,5],[10,5]]}
+cmd key l
+rng rn2(19)=11 @exercise attrib.c:509
+rng rnd(5)=3 @spec_abon artifact.c:1085
+rng rnd(20)=4 @hitum uhitm.c:780
+rng rn2(19)=13 @exercise attrib.c:509
+rng rnd(6)=5 @dmgval weapon.c:227
+word rndmonnam "giant rat" code=- @ x_monnam(do_name.c:952)
+rng rnd(2)=2 @spec_dbon artifact.c:1107
+rng rnd(8)=6 @monhp_per_lvl makemon.c:989
+word hcolor "fluorescent" @ artifact_hit(artifact.c:1668)
+word rndmonnam "dingbat" code=- @ x_monnam(do_name.c:952)
+msg The fluorescent blade draws the life from the dingbat!
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
+rng rn2(6)=0 @mhitm_knockback uhitm.c:5269
+rng rn2(25)=18 @known_hitum uhitm.c:625
+rng rn2(3)=1 @passive uhitm.c:6019
+rng rn2(5)=1 @distfleeck monmove.c:538
+rng rnd(20)=13 @mattacku mhitu.c:916
+rng d(2,8)=9 @hitmu mhitu.c:1191
+word rndmonnam "nalfeshnee" code=- @ x_monnam(do_name.c:952)
+msg The nalfeshnee hits!
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
+rng rn2(6)=4 @mhitm_knockback uhitm.c:5269
+rng rn2(12)=8 @mcalcmove mon.c:1164
+rng rn2(70)=7 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(100)=48 @regen_hp allmain.c:662
+rng rn2(94)=81 @moveloop_core allmain.c:360
+mon 63 mhp=30 mhpmax=36 m_lev=6
+hero hp=886 moves=4 props=[[9,256,0,0],[23,0,0,97],[42,0,0,83886080]] track={"cnt":3,"pnt":3,"sq":[[10,5],[10,5],[10,5]]}
+cmd key l
+rng rn2(19)=4 @exercise attrib.c:509
+rng rnd(5)=1 @spec_abon artifact.c:1085
+rng rnd(20)=5 @hitum uhitm.c:780
+rng rn2(19)=14 @exercise attrib.c:509
+rng rnd(6)=4 @dmgval weapon.c:227
+word rndmonnam "zruty" code=- @ x_monnam(do_name.c:952)
+rng rnd(2)=2 @spec_dbon artifact.c:1107
+rng rnd(8)=6 @monhp_per_lvl makemon.c:989
+word hcolor "romantic" @ artifact_hit(artifact.c:1668)
+word rndmonnam "grid bug" code=- @ x_monnam(do_name.c:952)
+msg The romantic blade draws the life from the grid bug!
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
+rng rn2(6)=5 @mhitm_knockback uhitm.c:5269
+rng rn2(25)=1 @known_hitum uhitm.c:625
+rng rn2(3)=0 @passive uhitm.c:6019
+rng rn2(5)=4 @distfleeck monmove.c:538
+rng rnd(20)=5 @mattacku mhitu.c:916
+rng d(2,8)=10 @hitmu mhitu.c:1191
+word rndmonnam "gnome lady" code=- @ x_monnam(do_name.c:952)
+msg The gnome lady hits!
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
+rng rn2(6)=4 @mhitm_knockback uhitm.c:5269
+rng rn2(12)=10 @mcalcmove mon.c:1164
+rng rn2(70)=55 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(100)=13 @regen_hp allmain.c:662
+rng rn2(2)=0 @exercise attrib.c:509
+rng rn2(94)=19 @moveloop_core allmain.c:360
+mon 63 mhp=19 mhpmax=30 m_lev=5 movement=0
+hero hp=880 moves=5 props=[[9,256,0,0],[23,0,0,96],[42,0,0,83886080]] track={"cnt":4,"pnt":4,"sq":[[10,5],[10,5],[10,5],[10,5]]}
+cmd key l
+rng rn2(19)=8 @exercise attrib.c:509
+rng rnd(5)=5 @spec_abon artifact.c:1085
+rng rnd(20)=10 @hitum uhitm.c:780
+rng rn2(19)=15 @exercise attrib.c:509
+rng rnd(6)=4 @dmgval weapon.c:227
+word rndmonnam "kestrel" code=- @ x_monnam(do_name.c:952)
+rng rnd(2)=1 @spec_dbon artifact.c:1107
+rng rnd(8)=8 @monhp_per_lvl makemon.c:989
+word hcolor "octarine" @ artifact_hit(artifact.c:1668)
+word rndmonnam "mortar orc" code=- @ x_monnam(do_name.c:952)
+msg The octarine blade draws the life from the mortar orc!
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
+rng rn2(6)=3 @mhitm_knockback uhitm.c:5269
+rng rn2(25)=1 @known_hitum uhitm.c:625
+rng rn2(3)=1 @passive uhitm.c:6019
+rng rn2(12)=11 @mcalcmove mon.c:1164
+rng rn2(70)=34 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(100)=58 @regen_hp allmain.c:662
+rng rn2(94)=11 @moveloop_core allmain.c:360
+mon 63 mhp=7 mhpmax=22 m_lev=4
+hero hp=884 moves=6 props=[[9,256,0,0],[23,0,0,95],[42,0,0,83886080]] track={"cnt":5,"pnt":5,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key l
+rng rn2(19)=6 @exercise attrib.c:509
+rng rnd(5)=5 @spec_abon artifact.c:1085
+rng rnd(20)=8 @hitum uhitm.c:780
+rng rn2(19)=7 @exercise attrib.c:509
+rng rnd(6)=4 @dmgval weapon.c:227
+word rndmonnam "elf zombie" code=- @ x_monnam(do_name.c:952)
+rng rnd(2)=1 @spec_dbon artifact.c:1107
+rng rnd(8)=7 @monhp_per_lvl makemon.c:989
+word hcolor "guernsey-spotted" @ artifact_hit(artifact.c:1668)
+word rndmonnam "sandestin" code=- @ x_monnam(do_name.c:952)
+msg The guernsey-spotted blade draws the life from the sandestin!
+word rndmonnam "acid blob" code=- @ x_monnam(do_name.c:952)
+msg You kill the acid blob!
+rng rn2(6)=5 @xkilled mon.c:3600
+rng rnd(2)=1 @next_ident mkobj.c:521
+rng rn2(3)=1 @rndmonst_adj makemon.c:1716
+rng rn2(4)=3 @rndmonst_adj makemon.c:1716
+rng rn2(5)=4 @rndmonst_adj makemon.c:1716
+rng rn2(7)=1 @rndmonst_adj makemon.c:1716
+rng rn2(8)=1 @rndmonst_adj makemon.c:1716
+rng rn2(11)=4 @rndmonst_adj makemon.c:1716
+rng rn2(15)=8 @rndmonst_adj makemon.c:1716
+rng rn2(16)=10 @rndmonst_adj makemon.c:1716
+rng rn2(21)=8 @rndmonst_adj makemon.c:1716
+rng rn2(2)=1 @mksobj mkobj.c:1222
+rng rnz(10)=11 @start_corpse_timeout mkobj.c:1413
+rng rnd(8)=6 @newhp attrib.c:1101
+rng rnd(2)=1 @newhp attrib.c:1103
+rng rn2(5)=4 @newpw exper.c:64
+msg Welcome to experience level 2.
+rng rn2(70)=23 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(100)=8 @regen_hp allmain.c:662
+rng rn2(94)=35 @moveloop_core allmain.c:360
+sq 11 5 pile=[{"o_id":70,"otyp":265,"quan":1,"spe":1,"corpsenm":171,"owt":2200,"known":1,"age":6,"timed":1,"timers":[[1,257]]}]
+level timers n=1 list=[{"kind":3,"func":1,"when":257,"o_id":70}]
+mongone 63
+hero hp=896 hpmax=907 ulevel=2 moves=7 ident=71 uexp=36 uen=506 uenmax=506 uhppeak=907 props=[[9,256,0,0],[23,0,0,94],[42,0,0,83886080]] track={"cnt":6,"pnt":6,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+vitals 171 born=1 died=1 flags=0
+cmd key l
+msg You see here a hill giant corpse.
+rng rn2(70)=43 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(100)=42 @regen_hp allmain.c:662
+rng rn2(94)=63 @moveloop_core allmain.c:360
+hero x=11 moves=8 props=[[9,256,0,0],[23,0,0,93],[42,0,0,83886080]] track={"cnt":7,"pnt":7,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[11,5]]}
+cmd key l
+rng rn2(70)=28 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(100)=34 @regen_hp allmain.c:662
+rng rn2(94)=46 @moveloop_core allmain.c:360
+hero x=12 moves=9 ux0=11 props=[[9,256,0,0],[23,0,0,92],[42,0,0,83886080]] track={"cnt":8,"pnt":8,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[11,5],[12,5]]}
+cmd key l
+rng rn2(70)=7 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(100)=73 @regen_hp allmain.c:662
+rng rn2(19)=5 @exercise attrib.c:509
+rng rn2(2)=1 @exercise attrib.c:509
+rng rn2(94)=16 @moveloop_core allmain.c:360
+hero x=13 moves=10 ux0=12 props=[[9,256,0,0],[23,0,0,91],[42,0,0,83886080]] track={"cnt":9,"pnt":9,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[11,5],[12,5],[13,5]]}
+cmd key l
+rng rn2(70)=23 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(100)=98 @regen_hp allmain.c:662
+rng rn2(94)=7 @moveloop_core allmain.c:360
+hero x=14 moves=11 ux0=13 props=[[9,256,0,0],[23,0,0,90],[42,0,0,83886080]] track={"cnt":10,"pnt":10,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[11,5],[12,5],[13,5],[14,5]]}
+cmd key l
+rng rn2(70)=32 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(100)=56 @regen_hp allmain.c:662
+rng rn2(94)=89 @moveloop_core allmain.c:360
+hero x=15 moves=12 ux0=14 props=[[9,256,0,0],[23,0,0,89],[42,0,0,83886080]] track={"cnt":11,"pnt":11,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[11,5],[12,5],[13,5],[14,5],[15,5]]}

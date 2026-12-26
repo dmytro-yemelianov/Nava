@@ -1,0 +1,44 @@
+; a2-vanquished-plurals: plurals of many names
+@turns
+@want ^cmd ext vanquished
+@retry 3
+@cap 400
+yn-default n
+setup
+set died fox 2
+set died wolf 2
+set died wumpus 2
+set died incubus 2
+set died homunculus 2
+set died mumak 2
+set died shrieker 2
+set died lich 2
+set died gecko 2
+set died pony 2
+set died manes 2
+set died kobold_mummy 2
+set died guard 2
+set died watchman 2
+set died Aleax 2
+set died ki-rin 2
+set died couatl 2
+set died nurse 2
+set died gas_spore 2
+set died werewolf 2
+set died chickatrice 2
+set died brown_mold 2
+set died Uruk-hai 2
+set died mind_flayer 2
+set died tengu 2
+set died ninja 2
+set died sandestin 2
+set died djinni 2
+set died mastodon 2
+set died cyclops 2
+probe
+log on
+key #
+ext vanquished
+key \e
+log off
+probe

@@ -1,0 +1,15 @@
+; r1-minor-after-minor: a minor consultation by one who had a minor one
+@turns
+@want ^msg .*True to her word
+@retry 30
+yn-default n
+setup
+set minor_oracle 1
+probe
+log on
+key #
+ext chat
+yn l
+yn y
+log off
+probe

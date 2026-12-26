@@ -1,0 +1,25 @@
+; a1-conduct-many: #conduct with large counts
+@turns
+@want ^cmd ext conduct
+@retry 3
+yn-default n
+setup
+set conduct food 37
+set conduct unvegan 37
+set conduct unvegetarian 37
+set conduct gnostic 37
+set conduct weaphit 37
+set conduct killer 37
+set conduct literate 37
+set conduct polypiles 37
+set conduct polyselfs 37
+set conduct wishes 37
+set conduct wisharti 37
+set conduct pets 37
+probe
+log on
+key #
+ext conduct
+key \e
+log off
+probe

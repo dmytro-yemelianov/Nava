@@ -1,0 +1,2 @@
+-- r2-fruit-cursed-apple-throw: the fruit 'cursed apple' thrown, wished by the name slime mold and by its own
+--@include mgroom

@@ -1,0 +1,18 @@
+; e1-water-walking: ^X: water-walking
+@turns
+@want ^(menu|win) 
+@retry 10
+@nowizard
+@cap 400
+yn-default n
+setup
+probe
+log on
+key W
+yn a
+key m
+key l
+key ^X
+key \e
+log off
+probe

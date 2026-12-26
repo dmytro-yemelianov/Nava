@@ -1,0 +1,16 @@
+; r2-fruit-empty-juice: the juice of the fruit '\\x20'
+@turns
+@want ^cmd key q
+@retry 10
+@fruit \x20
+yn-default n
+setup
+identify
+probe
+log on
+key q
+yn a
+key i
+key \e
+log off
+probe

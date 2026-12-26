@@ -1,0 +1,121 @@
+# scenario: e1-alignbase
+# role: Valkyrie
+# race: human
+# gender: female
+# align: neutral
+# St: 18/01
+# Dx: 12
+# Co: 18
+# In: 9
+# Wi: 8
+# Ch: 9
+# hp: 900
+# hpmax: 900
+# pw: 500
+# pwmax: 500
+# xl: 1
+# exp: 0
+# dlvl: 1
+# nutrition: 900
+# moves: 1
+# luck: 0
+# encumbrance: Unencumbered
+# setup: e1-alignbase.lua
+# debug_flags: mongen=on hunger=off
+# seed: 2472020905
+# now: 1797163200
+# script-hash: c2b739c08d759a09
+# end-St: 18/01
+# end-Dx: 12
+# end-Co: 18
+# end-In: 9
+# end-Wi: 8
+# end-Ch: 9
+# end-hp: 900
+# end-hpmax: 900
+# end-pw: 500
+# end-pwmax: 500
+# end-xl: 1
+# end-exp: 0
+# end-dlvl: 1
+# end-nutrition: 900
+# end-moves: 1
+# end-luck: 0
+# end-encumbrance: Unencumbered
+level begin dnum=0 dlevel=1 depth=1 ledger=1 cols=80 rows=21 nroom=0 flags={"noteleport":0,"hardfloor":0,"nommap":0,"shortsighted":0,"has_temple":0,"has_shop":0,"has_vault":0,"has_zoo":0,"has_court":0,"has_morgue":0,"has_beehive":0,"has_barracks":0,"has_swamp":0,"has_town":0,"sokoban_rules":0,"is_maze_lev":0,"is_cavernous_lev":0,"arboreal":0,"rndmongen":0,"deathdrops":1,"graveyard":0,"noautosearch":0,"fumaroles":0,"stormy":0,"temperature":0,"nfountains":0,"nsinks":0,"debug_mongen":0} special={"rogue":0,"water":0,"air":0,"fire":0,"earth":0,"astral":0,"stronghold":0,"knox":0,"medusa":0,"oracle":0,"valley":0,"sanctum":0,"wiz1":0,"bigroom":0,"juiblex":0,"mineend":0,"sokoban":0,"endgame":0,"hell":0,"quest":0,"mines":0,"wtower":0,"vtower":0,"invocation":0}
+level looks 97:100 98:99 99:98 100:97 146:149 147:146 148:147 149:148 159:162 160:159 161:160 162:161 166:167 167:168 168:171 169:172 171:166 172:169 173:183 174:191 175:187 176:200 177:190 178:199 179:185 180:197 181:194 182:195 183:196 184:182 185:188 186:189 187:184 188:198 189:181 190:179 191:180 192:177 193:175 194:173 195:174 196:176 197:186 198:192 199:178 200:193 201:211 202:204 203:202 204:205 205:208 206:209 208:203 209:201 210:206 211:210 297:313 298:301 299:307 300:316 301:315 302:297 303:319 304:308 305:312 306:305 307:303 308:299 309:318 310:311 311:321 312:309 313:298 314:304 315:314 316:310 317:300 318:302 319:306 321:317 323:348 324:328 325:360 326:362 327:359 328:339 329:343 330:337 332:323 333:363 335:333 336:355 337:350 338:352 339:358 340:329 341:346 342:326 343:345 344:325 345:324 346:347 347:356 348:342 349:353 350:349 351:338 352:354 353:330 354:357 355:336 356:344 357:340 358:341 359:351 360:332 362:335 363:327 366:402 367:373 368:397 369:385 370:393 371:382 372:390 373:395 374:376 375:383 376:366 377:401 378:372 379:396 380:386 381:378 382:374 383:389 384:406 385:368 386:394 387:392 388:375 389:405 390:369 391:379 392:377 393:388 394:403 395:399 396:384 397:387 398:404 399:370 400:381 401:367 402:380 403:391 404:400 405:371 406:398 410:435 411:432 412:434 413:411 414:436 415:416 416:428 417:415 418:422 419:431 420:418 421:423 422:424 423:410 424:430 425:417 426:413 427:414 428:433 429:437 430:412 431:421 432:419 433:427 434:429 435:426 436:425 437:420 446:443 457:443 479:480 480:479
+level row 0 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 1 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 2 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 3 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 4 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 5 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000008{8}3/20{68}00 roomno=00{80}
+level row 6 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 7 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 8 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 9 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 10 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 11 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 12 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 13 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 14 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 15 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 16 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 17 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 18 typ=20202P{77}20 flags=0O0800{68}0100{8}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 19 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 20 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level doors n=0
+level dest updest=[10,5,10,5,-1,-1,-1,-1] dndest=[10,5,10,5,-1,-1,-1,-1]
+level stair 70,18 up=1 ladder=0 to=7,5 traversed=0
+level floor
+level regions n=0 list=[]
+level timers n=0 list=[]
+hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=19 luck=0 uluck=0 moreluck=0 align=1 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=73 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=0 ux0=45 uy0=4 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=500 uenmax=500 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 multi=0 mon_moving=0 int=9 wis=8 dex=12 con=18 cha=9 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[2,0,0,352321536]] track={"cnt":0,"pnt":0,"sq":[]} pack=[]
+cmd key ^X
+menu Wizard the Valkyrie's attributes:
+menu
+menu Background:
+menu  You are a Stripling, a level 1 human Valkyrie.
+menu  You are lawful, now on a mission for Tyr
+menu  who is opposed by Odin (neutral) and Loki (chaotic).
+menu  You started out neutral.
+menu  You are right-handed.
+menu  You are in the Dungeons of Doom, on level 1.
+menu  You have just started your adventure.
+menu  You have 0 experience points, 20 needed to attain level 2.
+menu
+menu Basics:
+menu  You have all 900 hit points.
+menu  You have all 500 energy points (spell power).
+menu  Your armor class is 10.
+menu  Your wallet is empty.
+menu  Autopickup is off.
+menu
+menu Characteristics:
+menu  Your strength is 18/01.
+menu  Your dexterity is 12.
+menu  Your constitution is 18.
+menu  Your intelligence is 9.
+menu  Your wisdom is 8.
+menu  Your charisma is 9.
+menu
+menu Status:
+menu  You aren't hungry <900>.
+menu  You are unencumbered <-975>.
+menu  You are bare handed.
+menu  You are unskilled in bare handed combat.
+menu  You aren't wearing any armor.
+menu
+menu Attributes:
+menu  You are nominally aligned.
+menu  Your alignment is 0.
+menu  You are cold resistant innately.
+menu  Your luck is zero.
+menu  You can't safely pray (300).
+menu
+menu Miscellaneous:
+menu  You are running in debug mode.
+menu  You haven't encountered any bones levels.
+menu  Total elapsed playing time is none.
+cmd key \e

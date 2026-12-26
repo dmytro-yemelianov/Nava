@@ -1,0 +1,2 @@
+-- a2-genocided-hallu: genocided seen by a hallucinator
+--@include mgroom

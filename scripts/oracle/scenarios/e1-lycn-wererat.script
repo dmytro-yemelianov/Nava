@@ -1,0 +1,14 @@
+; e1-lycn-wererat: ^X: lycn-wererat
+@turns
+@want ^(menu|win) .*wererat
+@retry 10
+@cap 400
+yn-default n
+setup
+set lycn wererat
+probe
+log on
+key ^X
+key \e
+log off
+probe

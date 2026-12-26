@@ -1,0 +1,19 @@
+; e2-race-dwarf-30: ^X: race-dwarf-30
+@turns
+@want ^(menu|win) 
+@retry 10
+@race dwarf
+@role Archeologist
+@align lawful
+@cap 400
+yn-default n
+setup
+probe
+log on
+key #
+ext levelchange
+line 30
+key ^X
+key \e
+log off
+probe

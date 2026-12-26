@@ -1,0 +1,21 @@
+; v1-water-breathing: hliquid: under water and out of it
+@turns
+@want ^word hliquid .* @ pooleffects\(
+@retry 10
+@nowizard
+yn-default n
+setup
+set hallu 100
+probe
+log on
+key P
+yn a
+key m
+key l
+key P
+yn b
+yn r
+key s
+key s
+log off
+probe

@@ -1,0 +1,2 @@
+-- a2-vanquished-order-one: the order menu with one species
+--@include mgroom

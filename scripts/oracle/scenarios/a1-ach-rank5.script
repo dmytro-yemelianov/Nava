@@ -1,0 +1,15 @@
+; a1-ach-rank5: achievement rank5 recorded once, given twice
+@turns
+@want ^cmd ext conduct
+@retry 3
+yn-default n
+setup
+set achievement 27
+set achievement 27
+probe
+log on
+key #
+ext conduct
+key \e
+log off
+probe

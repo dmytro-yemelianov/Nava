@@ -90,6 +90,10 @@ In the order C produced them:
   `u_init_inventory_attrs` and `u_init_skills_discoveries` are kept as `rng`
   lines; every other step keeps this one line (`mklev` alone is thousands).
   Messages in such a step are kept after it.
+- `word <helper> "<result>"[ code=<c>] @ <caller>(<file.c>:<line>)` (M8a): an
+  imagined word that a helper of C drew, in C's order among the other lines; see
+  *Imagined words* in the kit's README. A trace recorded before has none, and its
+  imagined words are not compared.
 - `probe <text>` (M4): a line the kit's Lua printed with `nh.pline`, as
   `<tag> key=value ...`; a value in double quotes may hold spaces. Startup
   traces have `type <otyp> name=... descr=... color material name_known

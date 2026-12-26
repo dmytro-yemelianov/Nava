@@ -1,0 +1,2 @@
+-- r2-fruit-renamed: a fruit renamed during the game
+--@include mgroom

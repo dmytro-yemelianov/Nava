@@ -1,0 +1,13 @@
+; v1-helm-opposite: hcolor: an uncursed helm of opposite alignment
+@turns
+@want ^word hcolor .* @ Helmet_on\(
+@retry 3
+yn-default n
+setup
+set hallu 100
+probe
+log on
+key W
+yn a
+log off
+probe

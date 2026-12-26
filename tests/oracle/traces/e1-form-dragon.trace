@@ -1,0 +1,129 @@
+# scenario: e1-form-dragon
+# role: Valkyrie
+# race: human
+# gender: female
+# align: neutral
+# St: 18/100
+# Dx: 13
+# Co: 18
+# In: 8
+# Wi: 9
+# Ch: 8
+# hp: 900
+# hpmax: 900
+# pw: 500
+# pwmax: 500
+# xl: 1
+# exp: 0
+# dlvl: 1
+# nutrition: 900
+# moves: 1
+# luck: 0
+# encumbrance: Unencumbered
+# setup: e1-form-dragon.lua
+# debug_flags: mongen=on hunger=off
+# seed: 554301032
+# now: 1797163200
+# script-hash: 9e4e1695863ed152
+# end-St: 18/100
+# end-Dx: 13
+# end-Co: 18
+# end-In: 8
+# end-Wi: 9
+# end-Ch: 8
+# end-hp: 900
+# end-hpmax: 900
+# end-pw: 500
+# end-pwmax: 500
+# end-xl: 1
+# end-exp: 0
+# end-dlvl: 1
+# end-nutrition: 900
+# end-moves: 1
+# end-luck: 0
+# end-encumbrance: Unencumbered
+level begin dnum=0 dlevel=1 depth=1 ledger=1 cols=80 rows=21 nroom=0 flags={"noteleport":0,"hardfloor":0,"nommap":0,"shortsighted":0,"has_temple":0,"has_shop":0,"has_vault":0,"has_zoo":0,"has_court":0,"has_morgue":0,"has_beehive":0,"has_barracks":0,"has_swamp":0,"has_town":0,"sokoban_rules":0,"is_maze_lev":0,"is_cavernous_lev":0,"arboreal":0,"rndmongen":0,"deathdrops":1,"graveyard":0,"noautosearch":0,"fumaroles":0,"stormy":0,"temperature":0,"nfountains":0,"nsinks":0,"debug_mongen":0} special={"rogue":0,"water":0,"air":0,"fire":0,"earth":0,"astral":0,"stronghold":0,"knox":0,"medusa":0,"oracle":0,"valley":0,"sanctum":0,"wiz1":0,"bigroom":0,"juiblex":0,"mineend":0,"sokoban":0,"endgame":0,"hell":0,"quest":0,"mines":0,"wtower":0,"vtower":0,"invocation":0}
+level looks 97:98 98:97 99:100 100:99 147:149 149:147 160:162 162:160 166:167 167:168 168:172 169:171 170:166 171:170 172:169 173:186 174:198 175:192 176:177 177:174 178:194 179:183 180:178 181:190 182:191 183:188 184:189 185:173 186:184 187:175 188:199 189:196 190:187 191:200 192:182 193:179 194:195 195:193 196:180 197:185 198:181 199:197 200:176 201:205 202:211 203:210 204:207 205:206 206:203 207:204 208:202 210:201 211:208 297:312 298:308 299:306 300:304 301:305 302:314 303:320 304:301 305:316 306:310 307:297 308:319 309:307 310:309 311:300 312:315 313:302 314:299 315:298 316:303 319:311 320:313 323:352 324:328 325:345 326:354 328:330 329:351 330:353 331:344 332:339 333:360 334:350 335:362 336:333 337:324 338:355 339:336 340:358 341:329 343:326 344:363 345:348 346:357 347:356 348:359 349:337 350:343 351:331 352:341 353:361 354:346 355:323 356:332 357:338 358:325 359:347 360:334 361:335 362:349 363:340 366:383 367:384 368:402 369:406 370:404 371:382 372:390 373:388 374:380 375:398 376:367 377:385 378:381 379:368 380:392 381:397 382:372 383:396 384:391 385:366 386:373 387:376 388:400 389:401 390:394 391:395 392:403 393:379 394:399 395:378 396:387 397:374 398:386 399:389 400:393 401:369 402:405 403:375 404:370 405:371 406:377 410:435 411:413 412:420 413:427 414:432 415:423 416:425 417:419 418:437 419:426 420:410 421:431 422:418 423:436 425:416 426:434 427:421 428:422 429:411 430:428 431:415 432:417 433:429 434:430 435:433 436:412 437:414 446:443 457:445 479:480 480:479
+level row 0 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 1 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 2 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 3 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 4 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 5 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000008{8}3/20{68}00 roomno=00{80}
+level row 6 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 7 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 8 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 9 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 10 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 11 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 12 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 13 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 14 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 15 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 16 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 17 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 18 typ=20202P{77}20 flags=0O0800{68}0100{8}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 19 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 20 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level doors n=0
+level dest updest=[10,5,10,5,-1,-1,-1,-1] dndest=[10,5,10,5,-1,-1,-1,-1]
+level stair 70,18 up=1 ladder=0 to=7,5 traversed=0
+level floor
+level regions n=0 list=[]
+level timers n=0 list=[]
+hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=118 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=40 umovement=9 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=146 umonster=342 ac=-1 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=0 ux0=11 uy0=13 uz0=0,1 uinwater=0 ulycn=-1 mfemale=1 uexp=0 uen=500 uenmax=500 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 multi=0 mon_moving=0 int=8 wis=9 dex=13 con=18 cha=8 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[1,0,0,268435456],[2,0,0,83886080],[29,0,0,268435456],[36,0,0,268435456],[49,0,0,268435456]] track={"cnt":0,"pnt":0,"sq":[]} pack=[]
+vitals 146 born=0 died=0 flags=8
+cmd key ^X
+menu Wizard the Valkyrie's attributes:
+menu
+menu Background:
+menu  You are currently in female red dragon form.
+menu  You are actually a Stripling, a level 1 human Valkyrie.
+menu  You are neutral, on a mission for Odin
+menu  who is opposed by Tyr (lawful) and Loki (chaotic).
+menu  You are normally right-handed.
+menu  You are in the Dungeons of Doom, on level 1.
+menu  You have just started your adventure.
+menu
+menu Basics:
+menu  You have 40 out of 97 hit points.
+menu  You have all 500 energy points (spell power).
+menu  You have 15 hit dice.
+menu  Your armor class is -1.
+menu  Your wallet is empty.
+menu  Autopickup is off.
+menu
+menu Characteristics:
+menu  Your strength is 18/100.
+menu  Your dexterity is 13.
+menu  Your constitution is 18.
+menu  Your intelligence is 8.
+menu  Your wisdom is 9.
+menu  Your charisma is 8.
+menu
+menu Status:
+menu  You are transformed.
+menu  You are flying from your creature form.
+menu  You aren't hungry <900>.
+menu  You are unencumbered <-1000>.
+menu  You aren't wielding anything.
+menu  You are unskilled in bare handed combat.
+menu  You aren't wearing any armor.
+menu
+menu Attributes:
+menu  You are nominally aligned.
+menu  Your alignment is 0.
+menu  You are fire resistant from your creature form.
+menu  You are cold resistant innately.
+menu  You see invisible from your creature form.
+menu  You have infravision from your creature form.
+menu  You are polymorphed into a red dragon (500).
+menu  You can lay eggs.
+menu  Your luck is zero.
+menu  You can't safely pray (300).
+menu
+menu Miscellaneous:
+menu  You are running in debug mode.
+menu  You haven't encountered any bones levels.
+menu  Total elapsed playing time is none.
+cmd key \e

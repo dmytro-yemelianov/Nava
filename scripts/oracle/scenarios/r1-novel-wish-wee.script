@@ -1,0 +1,16 @@
+; r1-novel-wish-wee: a novel wished by the title The Wee Free Men and read
+@turns
+@want ^msg [^\n]*(novel|The\ Wee\ Free\ Men)
+@retry 30
+yn-default n
+setup
+probe
+log on
+key ^W
+line novel named The Wee Free Men
+key i
+key r
+yn a
+key s
+log off
+probe

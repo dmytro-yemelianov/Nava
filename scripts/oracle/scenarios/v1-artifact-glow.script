@@ -1,0 +1,16 @@
+; v1-artifact-glow: hcolor: Sting glows near an orc
+@turns
+@want ^word hcolor .* @ glow_color\(
+@retry 5
+yn-default n
+setup
+set hallu 100
+set artifact a Sting
+probe
+log on
+key w
+yn a
+key s
+key s
+log off
+probe

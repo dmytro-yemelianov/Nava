@@ -1,0 +1,18 @@
+; r2-fruit-hallu: a fruit and its juice, hallucinating
+@turns
+@want ^cmd key e
+@retry 10
+yn-default n
+setup
+set hallu 100
+identify
+probe
+log on
+key ^W
+line slime mold
+key e
+yn b
+key q
+yn a
+log off
+probe

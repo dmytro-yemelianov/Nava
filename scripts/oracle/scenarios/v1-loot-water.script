@@ -1,0 +1,19 @@
+; v1-loot-water: hliquid: looting on water
+@turns
+@want ^word hliquid .* @ able_to_loot\(
+@retry 3
+@nowizard
+yn-default n
+setup
+set hallu 100
+probe
+log on
+key W
+yn a
+key m
+key l
+key #
+ext loot
+key s
+log off
+probe

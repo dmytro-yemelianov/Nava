@@ -1,0 +1,16 @@
+; a2-vanquished-order-one: the order menu with one species
+@turns
+@want ^cmd ext vanquished
+@retry 3
+yn-default n
+setup
+set died newt 1
+probe
+log on
+key m
+key #
+ext vanquished
+pick n
+key \e
+log off
+probe

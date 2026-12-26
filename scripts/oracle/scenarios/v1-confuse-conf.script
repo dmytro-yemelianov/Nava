@@ -1,0 +1,21 @@
+; v1-confuse-conf: hcolor: purple hands, confused
+@lua po-confuse-uncursed-conf
+@want ^word hcolor .* @ seffect_confuse_monster\(
+@seed 2144309872
+@retry 60
+@turns
+yn-default n
+setup
+set hallu 100
+set confused 100
+identify
+probe
+log on
+key r
+yn a
+key m
+key .
+key m
+key .
+log off
+probe

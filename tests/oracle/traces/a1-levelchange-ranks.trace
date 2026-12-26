@@ -1,0 +1,246 @@
+# scenario: a1-levelchange-ranks
+# role: Valkyrie
+# race: human
+# gender: female
+# align: neutral
+# St: 18/01
+# Dx: 12
+# Co: 18
+# In: 9
+# Wi: 7
+# Ch: 8
+# hp: 900
+# hpmax: 900
+# pw: 500
+# pwmax: 500
+# xl: 1
+# exp: 0
+# dlvl: 1
+# nutrition: 900
+# moves: 1
+# luck: 0
+# encumbrance: Unencumbered
+# setup: a1-levelchange-ranks.lua
+# debug_flags: mongen=on hunger=off
+# seed: 3782586198
+# now: 1797163200
+# script-hash: 3741a095c40db37f
+# end-St: 18/01
+# end-Dx: 12
+# end-Co: 18
+# end-In: 9
+# end-Wi: 7
+# end-Ch: 8
+# end-hp: 1104
+# end-hpmax: 1104
+# end-pw: 571
+# end-pwmax: 571
+# end-xl: 30
+# end-exp: 100000000
+# end-dlvl: 1
+# end-nutrition: 900
+# end-moves: 1
+# end-luck: 0
+# end-encumbrance: Unencumbered
+level begin dnum=0 dlevel=1 depth=1 ledger=1 cols=80 rows=21 nroom=0 flags={"noteleport":0,"hardfloor":0,"nommap":0,"shortsighted":0,"has_temple":0,"has_shop":0,"has_vault":0,"has_zoo":0,"has_court":0,"has_morgue":0,"has_beehive":0,"has_barracks":0,"has_swamp":0,"has_town":0,"sokoban_rules":0,"is_maze_lev":0,"is_cavernous_lev":0,"arboreal":0,"rndmongen":0,"deathdrops":1,"graveyard":0,"noautosearch":0,"fumaroles":0,"stormy":0,"temperature":0,"nfountains":0,"nsinks":0,"debug_mongen":0} special={"rogue":0,"water":0,"air":0,"fire":0,"earth":0,"astral":0,"stronghold":0,"knox":0,"medusa":0,"oracle":0,"valley":0,"sanctum":0,"wiz1":0,"bigroom":0,"juiblex":0,"mineend":0,"sokoban":0,"endgame":0,"hell":0,"quest":0,"mines":0,"wtower":0,"vtower":0,"invocation":0}
+level looks 97:98 98:99 99:100 100:97 146:147 147:148 148:149 149:146 160:162 162:160 166:172 167:171 169:167 170:169 171:170 172:166 173:185 174:179 175:177 176:183 177:198 178:191 179:176 180:192 181:187 182:190 183:186 184:197 185:196 186:175 187:195 188:200 189:193 190:173 191:188 192:180 193:178 194:182 195:184 196:189 197:181 198:199 199:194 200:174 201:209 202:206 203:207 204:208 205:203 206:201 207:204 208:205 209:210 210:202 297:313 298:303 299:318 300:316 301:298 302:309 303:311 304:299 305:315 306:307 307:301 308:304 309:300 310:312 311:297 312:308 313:302 314:321 315:305 316:310 317:319 318:314 319:320 320:317 321:306 323:340 324:360 325:358 326:335 327:356 328:342 329:349 331:334 332:353 333:352 334:347 335:351 336:361 337:328 338:327 339:324 340:344 341:336 342:329 343:325 344:363 345:355 346:357 347:331 348:332 349:337 350:343 351:326 352:359 353:354 354:333 355:323 356:341 357:348 358:339 359:346 360:362 361:350 362:338 363:345 366:394 367:369 368:377 369:387 371:395 372:390 373:372 374:380 375:393 376:378 377:375 378:385 379:402 380:382 381:386 382:406 383:368 384:392 385:404 386:388 387:401 388:398 389:371 390:397 391:367 392:366 393:405 394:381 395:373 396:389 397:379 398:376 400:374 401:396 402:403 403:391 404:400 405:383 406:384 410:432 411:417 412:410 413:434 414:433 415:424 416:413 417:425 418:414 419:411 420:418 421:419 422:435 423:427 424:431 425:416 426:429 427:437 428:422 429:426 430:420 431:436 432:421 433:415 434:428 435:430 436:423 437:412 448:443 479:480 480:479
+level row 0 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 1 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 2 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 3 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 4 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 5 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000008{8}3/20{68}00 roomno=00{80}
+level row 6 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 7 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 8 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 9 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 10 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 11 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 12 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 13 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 14 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 15 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 16 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 17 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 18 typ=20202P{77}20 flags=0O0800{68}0100{8}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 19 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 20 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level doors n=0
+level dest updest=[10,5,10,5,-1,-1,-1,-1] dndest=[10,5,10,5,-1,-1,-1,-1]
+level stair 70,18 up=1 ladder=0 to=7,5 traversed=0
+level floor
+level regions n=0 list=[]
+level timers n=0 list=[]
+hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=19 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=42 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=0 ux0=74 uy0=13 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=500 uenmax=500 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 multi=0 mon_moving=0 int=9 wis=7 dex=12 con=18 cha=8 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[2,0,0,352321536]] track={"cnt":0,"pnt":0,"sq":[]} pack=[]
+cmd key #
+cmd ext levelchange
+ask To what experience level do you want to be set?
+cmd line 30
+msg You feel more experienced.
+rng rnd(8)=2 @newhp attrib.c:1101
+rng rnd(2)=2 @newhp attrib.c:1103
+rng rn2(4)=3 @newpw exper.c:64
+msg Welcome to experience level 2.
+msg You feel more experienced.
+rng rnd(8)=8 @newhp attrib.c:1101
+rng rnd(2)=2 @newhp attrib.c:1103
+rng rn2(4)=2 @newpw exper.c:64
+msg Welcome to experience level 3.
+msg You feel stealthy!
+msg You feel more experienced.
+rng rnd(8)=1 @newhp attrib.c:1101
+rng rnd(2)=1 @newhp attrib.c:1103
+rng rn2(4)=0 @newpw exper.c:64
+msg Welcome to experience level 4.
+msg You feel more experienced.
+rng rnd(8)=5 @newhp attrib.c:1101
+rng rnd(2)=1 @newhp attrib.c:1103
+rng rn2(4)=0 @newpw exper.c:64
+msg Welcome to experience level 5.
+msg You feel more experienced.
+rng rnd(8)=4 @newhp attrib.c:1101
+rng rnd(2)=2 @newhp attrib.c:1103
+rng rn2(4)=2 @newpw exper.c:64
+msg Welcome to experience level 6.
+msg You feel more experienced.
+rng rnd(8)=6 @newhp attrib.c:1101
+rng rnd(2)=2 @newhp attrib.c:1103
+rng rn2(4)=3 @newpw exper.c:64
+msg Welcome to experience level 7.
+msg You feel quick!
+msg You feel more experienced.
+rng rnd(8)=8 @newhp attrib.c:1101
+rng rnd(2)=2 @newhp attrib.c:1103
+rng rn2(4)=3 @newpw exper.c:64
+msg Welcome to experience level 8.
+msg You feel more experienced.
+rng rnd(8)=4 @newhp attrib.c:1101
+rng rnd(2)=1 @newhp attrib.c:1103
+rng rn2(4)=2 @newpw exper.c:64
+msg Welcome to experience level 9.
+msg You feel more experienced.
+rng rnd(8)=5 @newhp attrib.c:1101
+rng rnd(2)=1 @newhp attrib.c:1103
+rng rn2(4)=3 @newpw exper.c:64
+msg Welcome to experience level 10.
+msg You feel more experienced.
+rng rn2(4)=2 @newpw exper.c:64
+msg Welcome to experience level 11.
+msg You feel more experienced.
+rng rn2(4)=2 @newpw exper.c:64
+msg Welcome to experience level 12.
+msg You feel more experienced.
+rng rn2(4)=3 @newpw exper.c:64
+msg Welcome to experience level 13.
+msg You feel more experienced.
+rng rn2(4)=1 @newpw exper.c:64
+msg Welcome to experience level 14.
+msg You feel more experienced.
+rng rn2(4)=0 @newpw exper.c:64
+msg Welcome to experience level 15.
+msg You feel more experienced.
+rng rn2(4)=1 @newpw exper.c:64
+msg Welcome to experience level 16.
+msg You feel more experienced.
+rng rn2(4)=3 @newpw exper.c:64
+msg Welcome to experience level 17.
+msg You feel more experienced.
+rng rn2(4)=1 @newpw exper.c:64
+msg Welcome to experience level 18.
+msg You feel more experienced.
+rng rn2(4)=3 @newpw exper.c:64
+msg Welcome to experience level 19.
+msg You feel more experienced.
+rng rn2(4)=2 @newpw exper.c:64
+msg Welcome to experience level 20.
+msg You feel more experienced.
+rng rn2(4)=2 @newpw exper.c:64
+msg Welcome to experience level 21.
+msg You feel more experienced.
+rng rn2(4)=2 @newpw exper.c:64
+msg Welcome to experience level 22.
+msg You feel more experienced.
+rng rn2(4)=1 @newpw exper.c:64
+msg Welcome to experience level 23.
+msg You feel more experienced.
+rng rn2(4)=1 @newpw exper.c:64
+msg Welcome to experience level 24.
+msg You feel more experienced.
+rng rn2(4)=1 @newpw exper.c:64
+msg Welcome to experience level 25.
+msg You feel more experienced.
+rng rn2(4)=2 @newpw exper.c:64
+msg Welcome to experience level 26.
+msg You feel more experienced.
+rng rn2(4)=2 @newpw exper.c:64
+msg Welcome to experience level 27.
+msg You feel more experienced.
+rng rn2(4)=0 @newpw exper.c:64
+msg Welcome to experience level 28.
+msg You feel more experienced.
+rng rn2(4)=1 @newpw exper.c:64
+msg Welcome to experience level 29.
+msg You feel more experienced.
+rng rn2(4)=1 @newpw exper.c:64
+msg Welcome to experience level 30.
+hero hp=1104 hpmax=1104 ulevel=30 uexp=100000000 uen=571 uenmax=571 uhppeak=1104 props=[[2,0,0,352321536],[42,0,0,16777216],[64,0,0,16777216]]
+cmd key #
+cmd ext conduct
+win Voluntary challenges:
+win  Character rerolling was not enabled.
+win  You have gone without food.
+win  You have been an atheist.
+win  You have never hit with a wielded weapon.
+win  You have been a pacifist.
+win  You have been illiterate.
+win  You have never had a pet.
+win  You have never genocided any monsters.
+win  You have never polymorphed an object.
+win  You have never changed form.
+win  You have used no wishes.
+win
+win Achievements:
+win  You have attained the rank of Skirmisher.
+win  You have attained the rank of Fighter.
+win  You have attained the rank of Woman-at-arms.
+win  You have attained the rank of Warrior.
+win  You have attained the rank of Swashbuckler.
+win  You have attained the rank of Heroine.
+win  You have attained the rank of Champion.
+win  You have attained the rank of Lady.
+cmd key \e
+cmd key #
+cmd ext chronicle
+win Logged events:
+win  Turn
+win     1: wizard the neutral human Valkyrie entered the dungeon
+win     1: gained experience level 2
+win     1: attained the rank of Skirmisher (level 3)
+win     1: gained experience level 4
+win     1: gained experience level 5
+win     1: attained the rank of Fighter (level 6)
+win     1: gained experience level 7
+win     1: gained experience level 8
+win     1: gained experience level 9
+win     1: attained the rank of Woman-at-arms (level 10)
+win     1: gained experience level 11
+win     1: gained experience level 12
+win     1: gained experience level 13
+win     1: attained the rank of Warrior (level 14)
+win     1: gained experience level 15
+win     1: gained experience level 16
+win     1: gained experience level 17
+win     1: attained the rank of Swashbuckler (level 18)
+win     1: gained experience level 19
+win     1: gained experience level 20
+win     1: gained experience level 21
+win     1: attained the rank of Heroine (level 22)
+win     1: gained experience level 23
+win     1: gained experience level 24
+win     1: gained experience level 25
+win     1: attained the rank of Champion (level 26)
+win     1: gained experience level 27
+win     1: gained experience level 28
+win     1: gained experience level 29
+win     1: attained the rank of Lady (level 30)
+cmd key \e

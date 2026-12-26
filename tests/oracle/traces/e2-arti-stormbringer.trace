@@ -1,0 +1,147 @@
+# scenario: e2-arti-stormbringer
+# role: Valkyrie
+# race: human
+# gender: female
+# align: chaotic
+# St: 18
+# Dx: 13
+# Co: 18
+# In: 9
+# Wi: 8
+# Ch: 9
+# hp: 900
+# hpmax: 900
+# pw: 500
+# pwmax: 500
+# xl: 1
+# exp: 0
+# dlvl: 1
+# nutrition: 900
+# moves: 1
+# luck: 0
+# encumbrance: Unencumbered
+# setup: e2-arti-stormbringer.lua
+# debug_flags: mongen=on hunger=off
+# seed: 2985580830
+# now: 1797163200
+# script-hash: e1763c2a1a574015
+# end-St: 18
+# end-Dx: 13
+# end-Co: 18
+# end-In: 9
+# end-Wi: 8
+# end-Ch: 9
+# end-hp: 854
+# end-hpmax: 900
+# end-pw: 500
+# end-pwmax: 500
+# end-xl: 1
+# end-exp: 0
+# end-dlvl: 1
+# end-nutrition: 900
+# end-moves: 2
+# end-luck: 0
+# end-encumbrance: Unencumbered
+level begin dnum=0 dlevel=1 depth=1 ledger=1 cols=80 rows=21 nroom=0 flags={"noteleport":0,"hardfloor":0,"nommap":0,"shortsighted":0,"has_temple":0,"has_shop":0,"has_vault":0,"has_zoo":0,"has_court":0,"has_morgue":0,"has_beehive":0,"has_barracks":0,"has_swamp":0,"has_town":0,"sokoban_rules":0,"is_maze_lev":0,"is_cavernous_lev":0,"arboreal":0,"rndmongen":0,"deathdrops":1,"graveyard":0,"noautosearch":0,"fumaroles":0,"stormy":0,"temperature":0,"nfountains":0,"nsinks":0,"debug_mongen":0} special={"rogue":0,"water":0,"air":0,"fire":0,"earth":0,"astral":0,"stronghold":0,"knox":0,"medusa":0,"oracle":0,"valley":0,"sanctum":0,"wiz1":0,"bigroom":0,"juiblex":0,"mineend":0,"sokoban":0,"endgame":0,"hell":0,"quest":0,"mines":0,"wtower":0,"vtower":0,"invocation":0}
+level looks 97:100 99:97 100:99 146:148 148:149 149:146 160:162 161:160 162:161 166:172 167:166 168:169 169:168 170:167 172:170 173:175 174:189 175:184 176:185 177:179 178:192 179:178 180:186 181:198 182:196 183:199 184:174 185:187 186:183 187:181 188:182 189:191 190:193 191:180 192:197 193:194 194:173 195:176 196:200 197:195 198:190 199:177 200:188 201:208 203:209 206:203 208:211 209:210 210:201 211:206 297:321 298:312 300:301 301:318 302:304 303:298 304:303 305:307 306:308 307:302 308:319 309:311 310:300 311:315 312:306 313:305 314:320 315:313 316:297 317:314 318:310 319:316 320:317 321:309 323:329 324:333 325:341 326:354 327:324 328:342 329:328 330:352 331:357 332:336 333:332 334:344 335:323 336:338 337:345 338:335 339:353 340:360 341:331 342:327 343:355 344:348 345:363 346:339 347:343 348:362 349:334 350:325 351:340 352:349 353:330 354:346 355:356 356:326 357:361 358:359 359:347 360:358 361:351 362:337 363:350 366:383 367:405 368:384 369:395 370:368 371:400 372:367 373:375 374:379 375:403 376:399 377:388 379:396 380:397 381:393 382:366 383:406 384:381 385:377 386:385 387:374 388:392 389:380 390:387 391:386 392:382 393:389 395:376 396:373 397:404 398:370 399:369 400:402 401:390 402:401 403:398 404:391 405:371 406:372 410:425 411:424 412:431 413:420 414:423 415:429 416:432 417:435 418:421 419:417 420:415 421:427 422:430 423:434 424:436 425:419 427:412 428:437 429:411 430:428 431:416 432:433 433:413 434:418 435:414 436:422 437:410 446:443 457:440
+level row 0 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 1 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 2 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 3 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 4 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 5 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000008{8}3/20{68}00 roomno=00{80}
+level row 6 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 7 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 8 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 9 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 10 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 11 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 12 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 13 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 14 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 15 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 16 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 17 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 18 typ=20202P{77}20 flags=0O0800{68}0100{8}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 19 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 20 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level doors n=0
+level dest updest=[10,5,10,5,-1,-1,-1,-1] dndest=[10,5,10,5,-1,-1,-1,-1]
+level stair 70,18 up=1 ladder=0 to=7,5 traversed=0
+level floor
+level regions n=0 list=[]
+level timers n=0 list=[]
+hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=18 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=53 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=0 ux0=27 uy0=8 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=500 uenmax=500 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 multi=0 mon_moving=0 int=9 wis=8 dex=13 con=18 cha=9 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[2,0,0,352321536]] track={"cnt":0,"pnt":0,"sq":[]} pack=[]
+cmd key ^W
+ask For what do you wish?
+cmd line blessed Stormbringer
+rng rnd(2)=1 @next_ident mkobj.c:521
+rng rn2(11)=10 @mksobj_init mkobj.c:878
+rng rn2(10)=4 @mksobj_init mkobj.c:881
+rng rn2(10)=4 @blessorcurse mkobj.c:1846
+rng rn2(1)=0 @readobjnam objnam.c:5374
+msg You are blasted by the runesword named Stormbringer's power!
+rng d(4,10)=19 @touch_artifact artifact.c:953
+rng rn2(2)=1 @exercise attrib.c:509
+msg a - a runesword named Stormbringer.
+rng rn2(100)=86 @makewish zap.c:6422
+hero hp=881 ident=54 pack=[{"o_id":53,"otyp":58,"quan":1,"spe":0,"corpsenm":-1,"owt":40,"oartifact":2,"blessed":1,"dknown":1,"invlet":97,"oname":"Stormbringer"}]
+cmd key w
+ask What do you want to wield? [- a or ?*]
+cmd yn a
+msg You are blasted by the runesword named Stormbringer's power!
+rng d(4,10)=27 @touch_artifact artifact.c:953
+rng rn2(2)=0 @exercise attrib.c:509
+msg a - a runesword named Stormbringer (weapon in right hand).
+rng rn2(70)=40 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(100)=30 @regen_hp allmain.c:662
+rng rn2(79)=0 @moveloop_core allmain.c:360
+rng rnd(3)=2 @moveloop_core allmain.c:361
+hero hp=854 moves=2 props=[[2,0,0,352321536],[9,256,0,0]] track={"cnt":1,"pnt":1,"sq":[[10,5]]} pack=[{"o_id":53,"otyp":58,"quan":1,"spe":0,"corpsenm":-1,"owt":40,"oartifact":2,"blessed":1,"dknown":1,"owornmask":256,"invlet":97,"oname":"Stormbringer"}]
+cmd key ^X
+menu Wizard the Valkyrie's attributes:
+menu
+menu Background:
+menu  You are a Stripling, a level 1 human Valkyrie.
+menu  You are neutral, on a mission for Odin
+menu  who is opposed by Tyr (lawful) and Loki (chaotic).
+menu  You are right-handed.
+menu  You are in the Dungeons of Doom, on level 1.
+menu  You entered the dungeon 2 turns ago.
+menu  You have 0 experience points, 20 needed to attain level 2.
+menu
+menu Basics:
+menu  You have 854 out of 900 hit points.
+menu  You have all 500 energy points (spell power).
+menu  Your armor class is 10.
+menu  Your wallet is empty.
+menu  Autopickup is off.
+menu
+menu Characteristics:
+menu  Your strength is 18.
+menu  Your dexterity is 13.
+menu  Your constitution is 18.
+menu  Your intelligence is 9.
+menu  Your wisdom is 8.
+menu  Your charisma is 9.
+menu
+menu Status:
+menu  You aren't hungry <900>.
+menu  You are unencumbered <-910>.
+menu  You are wielding a broadsword.
+menu  You are unskilled in broadsword.
+menu  You aren't wearing any armor.
+menu
+menu Attributes:
+menu  You are nominally aligned.
+menu  Your alignment is 0.
+menu  You are cold resistant innately.
+menu  You are level-drain resistant because of Stormbringer.
+menu  Your luck is zero.
+menu  You can't safely pray (435).
+menu
+menu Miscellaneous:
+menu  You are running in debug mode.
+menu  You haven't encountered any bones levels.
+menu  Total elapsed playing time is none.
+cmd key \e

@@ -1,0 +1,15 @@
+; e1-wield-cursed: ^X: wield-cursed
+@turns
+@want ^msg [^\n]*weld
+@retry 10
+@cap 400
+yn-default n
+setup
+probe
+log on
+key w
+yn a
+key ^X
+key \e
+log off
+probe

@@ -1,0 +1,16 @@
+; r2-fruit-candy-juice: the juice of the fruit 'candy bars'
+@turns
+@want ^cmd key q
+@retry 10
+@fruit candy bars
+yn-default n
+setup
+identify
+probe
+log on
+key q
+yn a
+key i
+key \e
+log off
+probe

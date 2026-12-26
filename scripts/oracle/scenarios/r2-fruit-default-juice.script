@@ -1,0 +1,15 @@
+; r2-fruit-default-juice: the juice of the fruit None
+@turns
+@want ^cmd key q
+@retry 10
+yn-default n
+setup
+identify
+probe
+log on
+key q
+yn a
+key i
+key \e
+log off
+probe

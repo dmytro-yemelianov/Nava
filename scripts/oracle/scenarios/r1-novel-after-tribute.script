@@ -1,0 +1,13 @@
+; r1-novel-after-tribute: a novel read by one who has read a novel
+@turns
+@want ^cmd key r
+@retry 30
+yn-default n
+setup
+set read_tribute 1
+probe
+log on
+key r
+yn a
+log off
+probe

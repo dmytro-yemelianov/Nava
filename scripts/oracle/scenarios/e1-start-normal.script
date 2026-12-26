@@ -1,0 +1,14 @@
+; e1-start-normal: ^X: start-normal
+@turns
+@want ^(menu|win) .*neutral
+@retry 10
+@nowizard
+@cap 400
+yn-default n
+setup
+probe
+log on
+key ^X
+key \e
+log off
+probe

@@ -1,0 +1,16 @@
+; e2-corpse-giant-mimic: ^X: corpse-giant-mimic
+@turns
+@want ^(menu|win) .*(resist|telepath|invisible|teleport|warned|fast|because)
+@retry 30
+@cap 400
+yn-default n
+setup
+probe
+log on
+key e
+yn a
+repeat 20 key s
+key ^X
+key \e
+log off
+probe

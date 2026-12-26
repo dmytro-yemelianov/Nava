@@ -1,0 +1,2 @@
+-- e1-stunned: ^X: stunned
+--@include mgroom

@@ -1,0 +1,21 @@
+; v1-smoke-offer: hcolor: the Amulet offered to another god
+@lua end-offer-other
+@want ^word hcolor .* @ offer_real_amulet\(
+@seed 2938602313
+@retry 60
+@turns
+@endgame
+@nowizard
+yn-default n
+setup
+set hallu 100
+line nothing
+set sanctum 1
+key l
+probe
+log on
+key #
+ext offer
+yn a
+log off
+probe

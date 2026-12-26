@@ -1,0 +1,14 @@
+; v1-book-fire: hcolor: the Book of the Dead survives fire
+@turns
+@want ^word hcolor .* @ maybe_destroy_item\(
+@retry 60
+yn-default n
+setup
+set hallu 100
+probe
+log on
+key z
+yn b
+yn .
+log off
+probe

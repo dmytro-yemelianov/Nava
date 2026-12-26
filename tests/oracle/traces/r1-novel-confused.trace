@@ -1,0 +1,123 @@
+# scenario: r1-novel-confused
+# role: Valkyrie
+# race: human
+# gender: female
+# align: neutral
+# St: 18/02
+# Dx: 12
+# Co: 18
+# In: 8
+# Wi: 9
+# Ch: 8
+# hp: 900
+# hpmax: 900
+# pw: 500
+# pwmax: 500
+# xl: 1
+# exp: 0
+# dlvl: 1
+# nutrition: 900
+# moves: 1
+# luck: 0
+# encumbrance: Unencumbered
+# setup: r1-novel-confused.lua
+# debug_flags: mongen=on hunger=off
+# seed: 593509585
+# now: 1797163200
+# script-hash: ee68c234a7198148
+# end-St: 18/02
+# end-Dx: 12
+# end-Co: 18
+# end-In: 8
+# end-Wi: 9
+# end-Ch: 8
+# end-hp: 912
+# end-hpmax: 912
+# end-pw: 504
+# end-pwmax: 504
+# end-xl: 2
+# end-exp: 20
+# end-dlvl: 1
+# end-nutrition: 900
+# end-moves: 3
+# end-luck: 0
+# end-encumbrance: Unencumbered
+level begin dnum=0 dlevel=1 depth=1 ledger=1 cols=80 rows=21 nroom=0 flags={"noteleport":0,"hardfloor":0,"nommap":0,"shortsighted":0,"has_temple":0,"has_shop":0,"has_vault":0,"has_zoo":0,"has_court":0,"has_morgue":0,"has_beehive":0,"has_barracks":0,"has_swamp":0,"has_town":0,"sokoban_rules":0,"is_maze_lev":0,"is_cavernous_lev":0,"arboreal":0,"rndmongen":0,"deathdrops":1,"graveyard":0,"noautosearch":0,"fumaroles":0,"stormy":0,"temperature":0,"nfountains":0,"nsinks":0,"debug_mongen":0} special={"rogue":0,"water":0,"air":0,"fire":0,"earth":0,"astral":0,"stronghold":0,"knox":0,"medusa":0,"oracle":0,"valley":0,"sanctum":0,"wiz1":0,"bigroom":0,"juiblex":0,"mineend":0,"sokoban":0,"endgame":0,"hell":0,"quest":0,"mines":0,"wtower":0,"vtower":0,"invocation":0}
+level looks 98:99 99:100 100:98 147:149 148:147 149:148 160:162 161:160 162:161 167:168 168:172 169:171 171:167 172:169 173:198 174:181 175:182 176:179 177:195 178:186 179:190 180:184 181:174 182:199 183:200 184:180 185:191 186:177 187:183 188:196 189:193 190:187 191:176 192:189 193:178 194:192 195:173 196:188 198:185 199:175 200:194 201:211 202:205 203:208 204:203 205:202 206:210 207:204 208:207 209:201 210:206 211:209 297:308 298:320 299:311 300:304 301:319 302:316 303:298 304:310 305:309 307:312 308:315 309:300 310:307 311:317 312:313 313:301 314:299 315:305 316:302 317:297 318:321 319:314 320:303 321:318 323:358 324:354 325:328 326:356 327:333 328:355 329:351 330:332 331:326 332:327 333:325 335:342 336:347 337:330 338:359 340:323 341:340 342:337 343:348 344:324 345:361 346:350 347:353 348:360 349:343 350:336 351:363 352:335 353:345 354:329 355:338 356:341 357:362 358:331 359:357 360:346 361:349 362:344 363:352 366:402 367:396 368:374 369:367 370:398 371:380 372:394 373:369 374:376 375:371 376:368 377:393 378:383 379:389 380:385 381:379 382:384 383:373 384:401 385:386 386:397 387:405 388:390 389:400 390:399 391:387 392:395 393:388 394:392 395:406 396:375 397:404 398:377 399:378 400:403 401:372 402:381 403:370 404:366 405:382 406:391 410:416 411:420 412:435 413:436 414:430 415:428 416:419 417:437 418:432 419:421 420:418 421:422 422:413 423:415 424:429 425:424 426:427 427:434 428:431 429:426 430:433 431:414 432:425 433:410 434:412 435:417 436:423 437:411 448:443 457:443 479:480 480:479
+level row 0 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 1 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 2 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 3 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 4 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 5 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000008{8}3/20{68}00 roomno=00{80}
+level row 6 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 7 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 8 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 9 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 10 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 11 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 12 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 13 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 14 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 15 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 16 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 17 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 18 typ=20202P{77}20 flags=0O0800{68}0100{8}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 19 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 20 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level doors n=0
+level dest updest=[10,5,10,5,-1,-1,-1,-1] dndest=[10,5,10,5,-1,-1,-1,-1]
+level stair 70,18 up=1 ladder=0 to=7,5 traversed=0
+level floor
+level regions n=0 list=[]
+level timers n=0 list=[]
+hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=20 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=64 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=0 ux0=17 uy0=10 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=500 uenmax=500 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 multi=0 mon_moving=0 int=8 wis=9 dex=12 con=18 cha=8 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[2,0,0,352321536],[14,0,0,100]] track={"cnt":0,"pnt":0,"sq":[]} pack=[{"o_id":62,"otyp":408,"quan":1,"spe":0,"corpsenm":11,"owt":10,"age":1,"invlet":97,"oname":"Witches Abroad"}]
+cmd key r
+ask What do you want to read? [a or ?*]
+cmd yn a
+rng rn2(41)=23 @noveltitle do_name.c:1633
+rng rn2(14)=13 @choose_passage files.c:3463
+win Greebo leapt.
+win
+win Cats are like witches.  They don't fight to kill, but to win.  There is a
+win difference.  There's no point in killing an opponent.  That way, they won't
+win know they've lost, and to be a real winner you have to have an opponent who
+win is beaten and knows it.  There's no triumph over a corpse, but a beaten
+win opponent, who will remain beaten every day for the remainder of their sad
+win and wretched life, is something to treasure.
+win
+win Cats do not, of course, rationalise this far.  They just like to send
+win someone limping off minus a tail and a few square inches of fur.
+win
+win Greebo's technique was unscientific and wouldn't have stood a chance against
+win any decent swordsmanship, but on his side was the fact that it is almost
+win impossible to develop decent swordsmanship when you seem to have run into a
+win food mixer that is biting your ear off.
+win
+win The witches watched with interest.
+win
+win "I think we can leave him now," said Nanny.  "I think he's having fun."
+win
+win   [Witches Abroad, by Terry Pratchett]
+rng rn2(19)=0 @exercise attrib.c:509
+rng rnd(8)=7 @newhp attrib.c:1101
+rng rnd(2)=2 @newhp attrib.c:1103
+rng rn2(5)=4 @newpw exper.c:64
+msg Welcome to experience level 2.
+rng rn2(70)=4 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(76)=12 @moveloop_core allmain.c:360
+hero hp=912 hpmax=912 ulevel=2 moves=2 uexp=20 uen=504 uenmax=504 uhppeak=912 props=[[2,0,0,352321536],[14,0,0,99]] track={"cnt":1,"pnt":1,"sq":[[10,5]]}
+cmd key r
+ask What do you want to read? [a or ?*]
+cmd yn a
+rng rn2(41)=4 @noveltitle do_name.c:1633
+rng rn2(13)=11 @choose_passage files.c:3463
+win Greebo wasn't a happy cat.  [...]
+win
+win Then he'd smelled the kitchen.  Cats gravitate to kitchens like rocks
+win gravitate to gravity.
+win
+win   [Witches Abroad, by Terry Pratchett]
+rng rn2(70)=37 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(76)=23 @moveloop_core allmain.c:360
+hero moves=3 props=[[2,0,0,352321536],[14,0,0,98]] track={"cnt":2,"pnt":2,"sq":[[10,5],[10,5]]}

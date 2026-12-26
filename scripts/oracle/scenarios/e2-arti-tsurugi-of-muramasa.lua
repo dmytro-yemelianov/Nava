@@ -1,0 +1,2 @@
+-- e2-arti-tsurugi-of-muramasa: ^X: arti-tsurugi-of-muramasa
+--@include mgroom

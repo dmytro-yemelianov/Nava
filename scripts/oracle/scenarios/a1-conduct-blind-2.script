@@ -1,0 +1,14 @@
+; a1-conduct-blind-2: #conduct after conduct blind broken 2 time(s)
+@turns
+@want ^cmd ext conduct
+@retry 3
+yn-default n
+setup
+set conduct blind 2
+probe
+log on
+key #
+ext conduct
+key \e
+log off
+probe

@@ -1,0 +1,18 @@
+; r1-novel-two: two novels
+@turns
+@want ^cmd key r
+@retry 30
+yn-default n
+setup
+probe
+log on
+key r
+yn a
+key r
+yn b
+key r
+yn a
+key r
+yn b
+log off
+probe

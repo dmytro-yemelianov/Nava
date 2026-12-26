@@ -1,0 +1,15 @@
+; e2-armor-orange-dragon-scale-mail: ^X: armor-orange-dragon-scale-mail
+@turns
+@want ^(menu|win) 
+@retry 10
+@cap 400
+yn-default n
+setup
+probe
+log on
+key W
+yn a
+key ^X
+key \e
+log off
+probe

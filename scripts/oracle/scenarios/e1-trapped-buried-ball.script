@@ -1,0 +1,14 @@
+; e1-trapped-buried-ball: ^X: trapped-buried-ball
+@turns
+@want ^(menu|win) 
+@retry 10
+@cap 400
+yn-default n
+setup
+set trapped 6 20
+probe
+log on
+key ^X
+key \e
+log off
+probe

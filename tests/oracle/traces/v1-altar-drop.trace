@@ -1,0 +1,119 @@
+# scenario: v1-altar-drop
+# role: Valkyrie
+# race: human
+# gender: female
+# align: neutral
+# St: 15
+# Dx: 15
+# Co: 18
+# In: 8
+# Wi: 10
+# Ch: 9
+# hp: 16
+# hpmax: 16
+# pw: 2
+# pwmax: 2
+# xl: 1
+# exp: 0
+# dlvl: 1
+# nutrition: 900
+# moves: 1
+# luck: 0
+# encumbrance: Unencumbered
+# setup: altar-drop.lua
+# debug_flags: mongen=off hunger=off
+# seed: 3814378181
+# now: 1797163200
+# script-hash: 0f98a9c592961810
+# end-St: 15
+# end-Dx: 15
+# end-Co: 18
+# end-In: 8
+# end-Wi: 10
+# end-Ch: 9
+# end-hp: 16
+# end-hpmax: 16
+# end-pw: 2
+# end-pwmax: 2
+# end-xl: 1
+# end-exp: 0
+# end-dlvl: 1
+# end-nutrition: 900
+# end-moves: 10
+# end-luck: 0
+# end-encumbrance: Unencumbered
+cmd key d
+ask What do you want to drop? [$a-f or ?*]
+cmd yn a
+word hcolor "psychedelic" @ doaltarobj(do.c:381)
+msg There is a psychedelic flash as a dagger hits the altar.
+rng rn2(70)=39 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(85)=60 @moveloop_core allmain.c:360
+cmd key d
+ask What do you want to drop? [$b-f or ?*]
+cmd yn b
+word hcolor "ultraviolet" @ doaltarobj(do.c:381)
+msg There is an ultraviolet flash as 3 arrows hit the altar.
+rng rn2(70)=1 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(85)=21 @moveloop_core allmain.c:360
+cmd key d
+ask What do you want to drop? [$cdef or ?*]
+cmd yn c
+msg A spear lands on the altar.
+rng rn2(70)=52 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(85)=63 @moveloop_core allmain.c:360
+cmd key d
+ask What do you want to drop? [$def or ?*]
+cmd yn d
+word hcolor "colorless green" @ doaltarobj(do.c:381)
+msg There is a colorless green flash as 2 crossbow bolts hit the altar.
+rng rn2(70)=10 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(2)=1 @exercise attrib.c:509
+rng rn2(85)=11 @moveloop_core allmain.c:360
+cmd key P
+ask What do you want to put on? [f or ?*]
+cmd yn f
+msg You are now wearing a blindfold.
+msg You can't see any more.
+rng rn2(70)=53 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(85)=72 @moveloop_core allmain.c:360
+cmd key d
+ask What do you want to drop? [$ef or ?*]
+cmd yn e
+rng rn2(70)=23 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(85)=54 @moveloop_core allmain.c:360
+cmd key R
+msg You were wearing a blindfold.
+msg You can see again.
+rng rn2(70)=33 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(85)=42 @moveloop_core allmain.c:360
+cmd key d
+ask What do you want to drop? [$f or ?*]
+cmd yn ?
+menu Coins
+menu 7 gold pieces
+menu Tools
+menu a blindfold
+cmd pick $
+msg 7 gold pieces land on the altar.
+rng rn2(70)=46 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(85)=14 @moveloop_core allmain.c:360
+cmd key d
+ask What do you want to drop? [f or ?*]
+cmd yn f
+msg A blindfold lands on the altar.
+rng rn2(70)=40 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(19)=0 @exercise attrib.c:509
+rng rn2(2)=0 @exercise attrib.c:509
+rng rn2(85)=6 @moveloop_core allmain.c:360
+cmd key :
+win There is an altar to Odin (neutral) here.
+win
+win Things that are here:
+win an uncursed blindfold
+win 7 gold pieces
+win a dented pot
+win 2 crossbow bolts
+win an uncursed spear
+win 3 arrows
+win a dagger

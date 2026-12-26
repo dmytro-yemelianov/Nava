@@ -1,0 +1,2 @@
+-- a2-vanquished-order-difficulty: vanquished in order difficulty
+--@include mgroom

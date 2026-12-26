@@ -1,0 +1,21 @@
+; v1-altar-glows: hcolor: an altar glows
+@lua pray-toosoon-other
+@want ^word hcolor .* @ offer_different_alignment_altar|water_prayer|angrygods|doaltarobj\(
+@seed 2873086475
+@retry 60
+@turns
+@nowizard
+@endgame
+yn-default n
+setup
+set hallu 100
+set blesscnt 0
+set blesscnt 300
+probe
+log on
+key #
+ext pray
+yn y
+repeat 2 key s
+log off
+probe

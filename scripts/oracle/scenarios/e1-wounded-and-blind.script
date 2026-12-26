@@ -1,0 +1,14 @@
+; e1-wounded-and-blind: ^X: wounded-and-blind
+@turns
+@want ^(menu|win) 
+@retry 10
+@cap 400
+yn-default n
+setup
+set ucreamed 20
+probe
+log on
+key ^X
+key \e
+log off
+probe

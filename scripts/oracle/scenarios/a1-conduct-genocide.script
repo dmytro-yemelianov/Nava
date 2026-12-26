@@ -1,0 +1,19 @@
+; a1-conduct-genocide: a genocide counted
+@turns
+@want ^cmd ext conduct
+@retry 5
+yn-default n
+setup
+probe
+log on
+key r
+yn a
+line jackal
+key #
+ext conduct
+key \e
+key #
+ext chronicle
+key \e
+log off
+probe

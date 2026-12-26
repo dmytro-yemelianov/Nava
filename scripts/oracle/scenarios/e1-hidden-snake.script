@@ -1,0 +1,18 @@
+; e1-hidden-snake: ^X: hidden-snake
+@turns
+@want ^(menu|win) .*hid
+@retry 10
+@cap 400
+yn-default n
+setup
+set form garter_snake
+set mh 40
+set mtimedone 500
+probe
+log on
+key #
+ext monster
+key ^X
+key \e
+log off
+probe

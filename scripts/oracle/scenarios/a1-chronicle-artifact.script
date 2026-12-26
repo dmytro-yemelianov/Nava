@@ -1,0 +1,18 @@
+; a1-chronicle-artifact: naming an artifact writes the chronicle
+@turns
+@want ^cmd ext chronicle
+@retry 10
+yn-default n
+setup
+probe
+log on
+key ^W
+line Sting
+key #
+ext chronicle
+key \e
+key #
+ext conduct
+key \e
+log off
+probe

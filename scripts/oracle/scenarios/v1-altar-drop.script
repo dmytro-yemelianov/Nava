@@ -1,0 +1,32 @@
+; v1-altar-drop: hcolor: the altar flashes for dropped objects
+@lua altar-drop
+@want ^word hcolor .* @ doaltarobj\(
+@seed 3814378181
+@retry 60
+@timeout 60
+setup
+set hallu 100
+key i
+probe
+log on
+key d
+yn a
+key d
+yn b
+key d
+yn c
+key d
+yn d
+key P
+yn f
+key d
+yn e
+key R
+key d
+yn ?
+pick $
+key d
+yn f
+key :
+log off
+probe

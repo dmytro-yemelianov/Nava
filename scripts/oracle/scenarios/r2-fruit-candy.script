@@ -1,0 +1,35 @@
+; r2-fruit-candy: the fruit 'candy bars': wished, seen, eaten, dropped and named
+@turns
+@want ^cmd key \^W
+@retry 10
+@fruit candy bars
+yn-default n
+setup
+identify
+probe
+log on
+key ^W
+line candy bar
+key ^W
+line candy bar
+key ^W
+line candy bar
+key i
+key \e
+key ;
+key l
+key l
+key .
+key a
+yn a
+yn .
+key e
+yn b
+key d
+yn b
+key :
+key ,
+key i
+key \e
+log off
+probe

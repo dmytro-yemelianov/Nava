@@ -1,0 +1,15 @@
+; a1-ach-mines: achievement mines recorded once, given twice
+@turns
+@want ^cmd ext conduct
+@retry 3
+yn-default n
+setup
+set achievement 15
+set achievement 15
+probe
+log on
+key #
+ext conduct
+key \e
+log off
+probe

@@ -1,0 +1,16 @@
+; r2-fruit-apple-juice: the juice of the fruit 'apple'
+@turns
+@want ^cmd key q
+@retry 10
+@fruit apple
+yn-default n
+setup
+identify
+probe
+log on
+key q
+yn a
+key i
+key \e
+log off
+probe

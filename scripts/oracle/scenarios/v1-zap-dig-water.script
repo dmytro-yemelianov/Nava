@@ -1,0 +1,20 @@
+; v1-zap-dig-water: hliquid: a wand of digging down into water
+@turns
+@want ^word hliquid .* @ dighole\(
+@retry 10
+@nowizard
+yn-default n
+setup
+set hallu 100
+probe
+log on
+key W
+yn b
+key m
+key l
+key z
+yn a
+yn >
+key s
+log off
+probe

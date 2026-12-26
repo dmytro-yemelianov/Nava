@@ -1,0 +1,15 @@
+; r1-novel-confused: a novel read confused
+@turns
+@want ^cmd key r
+@retry 30
+yn-default n
+setup
+set confused 100
+probe
+log on
+key r
+yn a
+key r
+yn a
+log off
+probe

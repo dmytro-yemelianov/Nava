@@ -1,0 +1,25 @@
+; v1-fountain-wash: hliquid: washing her hands in a fountain
+@turns
+@want ^word hliquid .* @ wash_hands\(
+@retry 40
+@nowizard
+yn-default n
+setup
+set hallu 100
+yn-default y
+probe
+log on
+key #
+ext dip
+yn -
+key #
+ext dip
+yn -
+key #
+ext dip
+yn -
+key #
+ext dip
+yn -
+log off
+probe

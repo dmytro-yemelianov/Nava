@@ -1,0 +1,15 @@
+; a2-genocided-extinct: extinct species
+@turns
+@want ^cmd ext genocided
+@retry 3
+yn-default n
+setup
+set born erinys 3
+set born nazgul 9
+probe
+log on
+key #
+ext genocided
+key \e
+log off
+probe

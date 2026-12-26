@@ -1,0 +1,2 @@
+-- r2-fruit-ctrl-throw: the fruit 'kiwi\\x01lime' thrown, wished by the name slime mold and by its own
+--@include mgroom

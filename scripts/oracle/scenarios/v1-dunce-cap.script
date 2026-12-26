@@ -1,0 +1,13 @@
+; v1-dunce-cap: hcolor: an uncursed dunce cap
+@turns
+@want ^word hcolor .* @ Helmet_on\(
+@retry 3
+yn-default n
+setup
+set hallu 100
+probe
+log on
+key W
+yn a
+log off
+probe

@@ -1,0 +1,19 @@
+; v2-idtrap: trapname: ^ on a seen trap many times
+@turns
+@want ^word trapname .* @ doidtrap\(
+@retry 40
+yn-default n
+setup
+set hallu 100
+probe
+log on
+key ^
+yn l
+key ^
+yn l
+key ^
+yn l
+key ^
+yn l
+log off
+probe

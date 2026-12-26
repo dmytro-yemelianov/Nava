@@ -1,0 +1,28 @@
+; v1-protection: hcolor: the golden haze of protection
+@lua spell-protection
+@want ^word hcolor .* @ cast_protection\(
+@seed 1165989427
+@retry 60
+@turns
+@role Wizard
+yn-default n
+setup
+set hallu 100
+set forget 1
+set spell protection 20000
+set level 30
+set int 25
+probe
+log on
+key Z
+pick a
+key s
+key Z
+pick a
+key s
+key Z
+pick a
+key s
+repeat 3 key s
+log off
+probe

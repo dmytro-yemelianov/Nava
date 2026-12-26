@@ -1,0 +1,15 @@
+; a1-ach-book: achievement book recorded once, given twice
+@turns
+@want ^cmd ext conduct
+@retry 3
+yn-default n
+setup
+set achievement 4
+set achievement 4
+probe
+log on
+key #
+ext conduct
+key \e
+log off
+probe

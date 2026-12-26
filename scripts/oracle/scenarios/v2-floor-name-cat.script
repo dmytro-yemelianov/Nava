@@ -1,0 +1,43 @@
+; v2-floor-name-cat: namefloorobj: #name on the floor, more draws
+@turns
+@want ^word namefloorobj
+@retry 3
+yn-default n
+setup
+set hallu 100
+probe
+log on
+key #
+ext name
+pick f
+key .
+key #
+ext name
+pick f
+key .
+key #
+ext name
+pick f
+key .
+key #
+ext name
+pick f
+key .
+key #
+ext name
+pick f
+key .
+key #
+ext name
+pick f
+key .
+key #
+ext name
+pick f
+key .
+key #
+ext name
+pick f
+key .
+log off
+probe

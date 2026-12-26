@@ -1,0 +1,15 @@
+; v2-figurine-wish: a wished figurine, hallucinating
+@turns
+@want ^msg [^\n]*figurine
+@retry 3
+yn-default n
+setup
+set hallu 100
+probe
+log on
+key ^W
+line figurine of a jackal
+key i
+key :
+log off
+probe

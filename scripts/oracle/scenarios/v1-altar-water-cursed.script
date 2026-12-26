@@ -1,0 +1,21 @@
+; v1-altar-water-cursed: hcolor: prayer over water at a chaotic altar
+@lua pray-water-cursed
+@want ^word hcolor .* @ water_prayer\(
+@seed 623133645
+@retry 60
+@turns
+@nowizard
+@endgame
+yn-default n
+setup
+set hallu 100
+set blesscnt 0
+set record 10
+probe
+log on
+key #
+ext pray
+yn y
+repeat 2 key s
+log off
+probe

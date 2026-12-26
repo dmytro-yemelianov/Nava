@@ -1,0 +1,21 @@
+; r2-fruit-default-throw: the fruit None thrown, wished by the name slime mold and by its own
+@turns
+@want ^cmd key t
+@retry 10
+yn-default n
+setup
+probe
+log on
+key ^W
+line slime mold
+key ^W
+line slime mold
+key t
+yn a
+yn l
+key ^W
+line cursed slime mold
+key i
+key \e
+log off
+probe

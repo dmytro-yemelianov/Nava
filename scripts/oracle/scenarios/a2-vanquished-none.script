@@ -1,0 +1,13 @@
+; a2-vanquished-none: no vanquished
+@turns
+@want ^cmd ext vanquished
+@retry 3
+yn-default n
+setup
+probe
+log on
+key #
+ext vanquished
+key \e
+log off
+probe

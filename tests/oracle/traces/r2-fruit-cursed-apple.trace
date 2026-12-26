@@ -1,0 +1,158 @@
+# scenario: r2-fruit-cursed-apple
+# role: Valkyrie
+# race: human
+# gender: female
+# align: neutral
+# St: 18
+# Dx: 10
+# Co: 18
+# In: 8
+# Wi: 10
+# Ch: 11
+# hp: 900
+# hpmax: 900
+# pw: 500
+# pwmax: 500
+# xl: 1
+# exp: 0
+# dlvl: 1
+# nutrition: 900
+# moves: 1
+# luck: 0
+# encumbrance: Unencumbered
+# setup: r2-fruit-cursed-apple.lua
+# debug_flags: mongen=on hunger=off
+# seed: 2687774026
+# now: 1797163200
+# script-hash: 5abc061c6fd52a8b
+# end-St: 18
+# end-Dx: 10
+# end-Co: 18
+# end-In: 8
+# end-Wi: 10
+# end-Ch: 11
+# end-hp: 900
+# end-hpmax: 900
+# end-pw: 500
+# end-pwmax: 500
+# end-xl: 1
+# end-exp: 0
+# end-dlvl: 1
+# end-nutrition: 1150
+# end-moves: 4
+# end-luck: 0
+# end-encumbrance: Unencumbered
+level begin dnum=0 dlevel=1 depth=1 ledger=1 cols=80 rows=21 nroom=0 flags={"noteleport":0,"hardfloor":0,"nommap":0,"shortsighted":0,"has_temple":0,"has_shop":0,"has_vault":0,"has_zoo":0,"has_court":0,"has_morgue":0,"has_beehive":0,"has_barracks":0,"has_swamp":0,"has_town":0,"sokoban_rules":0,"is_maze_lev":0,"is_cavernous_lev":0,"arboreal":0,"rndmongen":0,"deathdrops":1,"graveyard":0,"noautosearch":0,"fumaroles":0,"stormy":0,"temperature":0,"nfountains":0,"nsinks":0,"debug_mongen":0} special={"rogue":0,"water":0,"air":0,"fire":0,"earth":0,"astral":0,"stronghold":0,"knox":0,"medusa":0,"oracle":0,"valley":0,"sanctum":0,"wiz1":0,"bigroom":0,"juiblex":0,"mineend":0,"sokoban":0,"endgame":0,"hell":0,"quest":0,"mines":0,"wtower":0,"vtower":0,"invocation":0}
+level looks 97:100 98:97 100:98 147:148 148:149 149:147 159:162 160:161 161:160 162:159 166:172 168:166 170:171 171:168 172:170 173:178 174:194 175:183 176:177 177:189 178:174 179:199 180:182 181:180 182:176 183:195 184:198 185:184 186:185 189:181 190:186 192:179 193:173 194:190 195:196 196:193 197:200 198:197 199:175 200:192 201:210 202:201 203:204 204:211 205:209 207:203 208:202 209:205 210:208 211:207 298:314 299:317 300:307 301:309 302:312 303:306 304:308 305:303 306:301 307:316 308:305 309:304 310:313 311:298 312:318 313:315 314:320 315:321 316:310 317:319 318:300 319:311 320:299 321:302 324:342 325:334 326:354 327:360 328:327 329:361 330:332 332:359 333:355 334:324 335:341 336:335 337:357 338:339 339:326 340:333 341:338 342:328 343:345 344:352 345:358 346:348 347:330 348:349 349:347 350:344 351:340 352:343 353:336 354:353 355:351 356:325 357:356 358:362 359:337 360:363 361:346 362:350 363:329 366:380 367:388 368:369 369:368 370:392 371:402 372:371 373:391 374:397 375:377 376:405 377:385 378:382 379:386 380:387 381:400 382:404 383:372 384:389 385:374 386:367 387:366 388:384 389:375 390:406 391:401 392:396 393:390 395:393 396:373 397:379 398:378 400:376 401:403 402:381 403:395 404:398 405:370 406:383 410:429 411:420 413:410 414:422 415:436 416:434 417:423 418:425 419:431 420:415 421:417 422:424 423:430 424:426 425:411 426:413 427:416 429:418 430:433 431:414 432:437 433:427 434:435 435:432 436:419 437:421 448:443 457:440
+level row 0 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 1 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 2 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 3 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 4 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 5 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000008{8}3/20{68}00 roomno=00{80}
+level row 6 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 7 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 8 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 9 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 10 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 11 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 12 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 13 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 14 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 15 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 16 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 17 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 18 typ=20202P{77}20 flags=0O0800{68}0100{8}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 19 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 20 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level doors n=0
+level dest updest=[10,5,10,5,-1,-1,-1,-1] dndest=[10,5,10,5,-1,-1,-1,-1]
+level stair 70,18 up=1 ladder=0 to=7,5 traversed=0
+level floor
+level regions n=0 list=[]
+level timers n=0 list=[]
+hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=18 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=73 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=0 ux0=49 uy0=6 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=500 uenmax=500 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 multi=0 mon_moving=0 int=8 wis=10 dex=10 con=18 cha=11 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[2,0,0,352321536]] track={"cnt":0,"pnt":0,"sq":[]} pack=[{"o_id":72,"otyp":237,"quan":1,"spe":0,"corpsenm":-1,"owt":4,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":97}]
+vitals 227 born=1 died=0 flags=16
+cmd key ^W
+ask For what do you wish?
+cmd line candied cursed apple
+rng rnd(2)=1 @next_ident mkobj.c:521
+rng rn2(6)=5 @mksobj_init mkobj.c:971
+msg b - a candied cursed apple.
+rng rn2(100)=46 @makewish zap.c:6422
+hero ident=74 pack=[{"o_id":72,"otyp":237,"quan":1,"spe":0,"corpsenm":-1,"owt":4,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":97},{"o_id":73,"otyp":285,"quan":1,"spe":1,"corpsenm":-1,"owt":5,"known":1,"dknown":1,"age":1,"invlet":98}]
+cmd key ^W
+ask For what do you wish?
+cmd line candied cursed apple
+rng rnd(2)=2 @next_ident mkobj.c:521
+rng rn2(6)=0 @mksobj_init mkobj.c:971
+msg b - 2 candied cursed apples
+rng rn2(100)=24 @makewish zap.c:6422
+hero ident=76 pack=[{"o_id":72,"otyp":237,"quan":1,"spe":0,"corpsenm":-1,"owt":4,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":97},{"o_id":73,"otyp":285,"quan":3,"spe":1,"corpsenm":-1,"owt":15,"known":1,"dknown":1,"age":1,"invlet":98}]
+cmd key ^W
+ask For what do you wish?
+cmd line candied cursed apple
+rng rnd(2)=1 @next_ident mkobj.c:521
+rng rn2(6)=2 @mksobj_init mkobj.c:971
+msg b - a candied cursed apple
+rng rn2(100)=15 @makewish zap.c:6422
+hero ident=77 pack=[{"o_id":72,"otyp":237,"quan":1,"spe":0,"corpsenm":-1,"owt":4,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":97},{"o_id":73,"otyp":285,"quan":4,"spe":1,"corpsenm":-1,"owt":20,"known":1,"dknown":1,"age":1,"invlet":98}]
+cmd key i
+menu Comestibles
+menu 4 candied cursed apples
+menu Tools
+menu an uncursed stethoscope
+cmd key \e
+cmd key ;
+msg Pick a monster, object or location.
+menu Tip: Farlooking or selecting a map location
+menu
+menu You are now in a "farlook" mode - the movement keys move the cursor,
+menu not your character.  Game time does not advance.  This mode is used
+menu to look around the map, or to select a location on it.
+menu
+menu When in this mode, you can press ESC to return to normal game mode,
+menu and pressing ? will show the key help.
+msg Move cursor to a monster, object or location:
+cmd key l
+msg floor of a room
+cmd key l
+msg floor of a room
+cmd key .
+msg .        a doorway or the floor of a room or the dark part of a room or ice (floor of a room)
+cmd key a
+ask What do you want to use or apply? [a or ?*]
+cmd yn a
+ask In what direction?
+cmd yn .
+msg Status of wizard (nominally neutral):  Level 1  HP 900(900)  AC 10.
+cmd key e
+ask What do you want to eat? [b or ?*]
+cmd yn b
+rng rnd(2)=1 @next_ident mkobj.c:521
+msg My, this is a yummy candied cursed apple!
+rng rn2(70)=52 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=65 @moveloop_core allmain.c:360
+hero moves=2 ident=78 uhunger=1150 uhs=0 track={"cnt":1,"pnt":1,"sq":[[10,5]]} pack=[{"o_id":72,"otyp":237,"quan":1,"spe":0,"corpsenm":-1,"owt":4,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":97},{"o_id":73,"otyp":285,"quan":3,"spe":1,"corpsenm":-1,"owt":15,"known":1,"dknown":1,"age":1,"invlet":98}]
+cmd key d
+ask What do you want to drop? [ab or ?*]
+cmd yn b
+msg You drop 3 candied cursed apples.
+rng rn2(70)=67 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=23 @moveloop_core allmain.c:360
+sq 10 5 pile=[{"o_id":73,"otyp":285,"quan":3,"spe":1,"corpsenm":-1,"owt":15,"known":1,"dknown":1,"age":1,"invlet":98}]
+hero moves=3 track={"cnt":2,"pnt":2,"sq":[[10,5],[10,5]]} pack=[{"o_id":72,"otyp":237,"quan":1,"spe":0,"corpsenm":-1,"owt":4,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":97}]
+cmd key :
+msg You see here 3 candied cursed apples.
+cmd key ,
+msg b - 3 candied cursed apples.
+rng rn2(70)=16 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=15 @moveloop_core allmain.c:360
+sq 10 5 pile=[]
+hero moves=4 track={"cnt":3,"pnt":3,"sq":[[10,5],[10,5],[10,5]]} pack=[{"o_id":72,"otyp":237,"quan":1,"spe":0,"corpsenm":-1,"owt":4,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":97},{"o_id":73,"otyp":285,"quan":3,"spe":1,"corpsenm":-1,"owt":15,"known":1,"dknown":1,"age":1,"invlet":98}]
+cmd key i
+menu Comestibles
+menu 3 candied cursed apples
+menu Tools
+menu an uncursed stethoscope
+cmd key \e

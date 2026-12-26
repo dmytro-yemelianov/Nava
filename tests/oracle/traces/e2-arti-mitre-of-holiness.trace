@@ -1,0 +1,150 @@
+# scenario: e2-arti-mitre-of-holiness
+# role: Priest
+# race: human
+# gender: female
+# align: lawful
+# St: 14
+# Dx: 15
+# Co: 10
+# In: 7
+# Wi: 18
+# Ch: 10
+# hp: 900
+# hpmax: 900
+# pw: 500
+# pwmax: 500
+# xl: 1
+# exp: 0
+# dlvl: 1
+# nutrition: 900
+# moves: 1
+# luck: 0
+# encumbrance: Unencumbered
+# setup: e2-arti-mitre-of-holiness.lua
+# debug_flags: mongen=on hunger=off
+# seed: 1184577569
+# now: 1797163200
+# script-hash: f3bfe8c749488134
+# end-St: 14
+# end-Dx: 15
+# end-Co: 10
+# end-In: 7
+# end-Wi: 18
+# end-Ch: 10
+# end-hp: 900
+# end-hpmax: 900
+# end-pw: 500
+# end-pwmax: 500
+# end-xl: 1
+# end-exp: 0
+# end-dlvl: 1
+# end-nutrition: 900
+# end-moves: 2
+# end-luck: 0
+# end-encumbrance: Unencumbered
+level begin dnum=0 dlevel=1 depth=1 ledger=1 cols=80 rows=21 nroom=0 flags={"noteleport":0,"hardfloor":0,"nommap":0,"shortsighted":0,"has_temple":0,"has_shop":0,"has_vault":0,"has_zoo":0,"has_court":0,"has_morgue":0,"has_beehive":0,"has_barracks":0,"has_swamp":0,"has_town":0,"sokoban_rules":0,"is_maze_lev":0,"is_cavernous_lev":0,"arboreal":0,"rndmongen":0,"deathdrops":1,"graveyard":0,"noautosearch":0,"fumaroles":0,"stormy":0,"temperature":0,"nfountains":0,"nsinks":0,"debug_mongen":0} special={"rogue":0,"water":0,"air":0,"fire":0,"earth":0,"astral":0,"stronghold":0,"knox":0,"medusa":0,"oracle":0,"valley":0,"sanctum":0,"wiz1":0,"bigroom":0,"juiblex":0,"mineend":0,"sokoban":0,"endgame":0,"hell":0,"quest":0,"mines":0,"wtower":0,"vtower":0,"invocation":0}
+level looks 98:100 100:98 146:147 147:146 148:149 149:148 160:162 162:160 166:169 167:171 169:166 170:167 171:172 172:170 173:182 175:186 176:194 177:195 178:189 179:193 180:196 181:188 182:190 183:197 184:187 185:184 186:200 187:180 188:179 189:192 190:191 191:178 192:175 193:176 194:198 195:183 196:181 197:199 198:177 199:185 200:173 202:208 203:210 204:211 205:204 206:205 207:203 208:209 209:207 210:206 211:202 297:304 298:303 299:317 300:311 301:307 302:306 303:301 304:319 305:300 306:320 307:297 308:299 309:313 310:308 311:321 313:305 314:298 316:318 317:316 318:309 319:302 320:310 321:314 323:355 324:357 327:350 328:334 329:345 330:332 331:327 332:338 333:349 334:340 335:352 336:363 337:348 338:346 339:343 340:359 341:324 342:331 343:354 344:333 345:361 346:341 347:335 348:344 349:351 350:339 351:362 352:330 353:336 354:356 355:358 356:360 357:353 358:328 359:337 360:329 361:342 362:323 363:347 366:374 367:376 368:369 369:397 370:378 371:370 372:371 373:402 374:368 375:373 376:386 378:372 379:400 380:396 381:405 382:380 383:366 384:375 385:392 386:388 387:394 388:381 389:395 390:385 391:384 392:367 393:398 394:404 395:387 396:379 397:399 398:382 399:383 400:391 401:390 402:401 404:406 405:393 406:389 410:422 411:428 412:410 413:434 414:416 415:425 416:435 417:429 418:419 419:431 420:411 421:418 422:424 423:426 424:423 425:413 426:421 427:430 428:415 429:412 430:427 431:432 432:433 433:417 434:414 435:420 436:437 437:436 457:443
+level row 0 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 1 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 2 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 3 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 4 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 5 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000008{8}3/20{68}00 roomno=00{80}
+level row 6 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 7 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 8 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 9 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 10 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 11 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 12 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 13 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 14 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 15 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 16 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 17 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 18 typ=20202P{77}20 flags=0O0800{68}0100{8}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 19 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 20 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level doors n=0
+level dest updest=[10,5,10,5,-1,-1,-1,-1] dndest=[10,5,10,5,-1,-1,-1,-1]
+level stair 70,18 up=1 ladder=0 to=7,5 traversed=0
+level floor
+level regions n=0 list=[]
+level timers n=0 list=[]
+hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=14 luck=0 uluck=0 moreluck=0 align=1 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=67 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=337 umonster=337 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=337 race=260 gold=0 ux0=54 uy0=3 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=500 uenmax=500 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=14 ublessed=0 multi=0 mon_moving=0 int=7 wis=18 dex=15 con=10 cha=10 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[] track={"cnt":0,"pnt":0,"sq":[]} pack=[]
+cmd key ^W
+ask For what do you wish?
+cmd line blessed The Mitre of Holiness
+rng rnd(2)=1 @next_ident mkobj.c:521
+rng rn2(10)=5 @mksobj_init mkobj.c:1086
+rng rn2(11)=3 @mksobj_init mkobj.c:1090
+rng rn2(10)=8 @mksobj_init mkobj.c:1093
+rng rn2(10)=5 @blessorcurse mkobj.c:1846
+rng rn2(3)=2 @nhl_rn2 nhlua.c:930
+rng rn2(2)=0 @nhl_rn2 nhlua.c:930
+win As you pick up the Mitre of Holiness, you feel the essence of
+win Shan Lai Ching fill your soul.  You know now why Nalzok stole it from
+win the Great Temple, for with it, a Priestess of Shan Lai Ching could
+win easily defeat his plans.
+win
+win You sense a message from Shan Lai Ching.  Though not verbal, you
+win get the impression that you must return to the Arch Priest as soon
+win as possible.
+rng rn2(19)=6 @exercise attrib.c:509
+msg a - a blessed crystal helmet named the Mitre of Holiness.
+rng rn2(100)=2 @makewish zap.c:6422
+hero uhave=16 ident=68 props=[[1,4096,0,0]] pack=[{"o_id":67,"otyp":96,"quan":1,"spe":0,"corpsenm":-1,"owt":40,"oartifact":27,"blessed":1,"dknown":1,"bknown":1,"invlet":97,"oname":"The Mitre of Holiness"}]
+cmd key W
+ask What do you want to wear? [a or ?*]
+cmd yn a
+rng rn2(70)=32 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(85)=84 @moveloop_core allmain.c:360
+msg You finish your dressing maneuver.
+hero moves=2 ac=9 props=[[1,4096,0,0],[59,4,0,0]] track={"cnt":1,"pnt":1,"sq":[[10,5]]} pack=[{"o_id":67,"otyp":96,"quan":1,"spe":0,"corpsenm":-1,"owt":40,"oartifact":27,"blessed":1,"known":1,"dknown":1,"bknown":1,"owornmask":4,"invlet":97,"oname":"The Mitre of Holiness"}]
+cmd key ^X
+menu Wizard the Priestess's attributes:
+menu
+menu Background:
+menu  You are an Aspirant, a level 1 human Priestess.
+menu  You are lawful, on a mission for Shan Lai Ching
+menu  who is opposed by Chih Sung-tzu (neutral) and Huan Ti (chaotic).
+menu  You are right-handed.
+menu  You are in the Dungeons of Doom, on level 1.
+menu  You entered the dungeon 2 turns ago.
+menu  You have 0 experience points, 20 needed to attain level 2.
+menu
+menu Basics:
+menu  You have all 900 hit points.
+menu  You have all 500 energy points (spell power).
+menu  Your armor class is 9.
+menu  Your wallet is empty.
+menu  Autopickup is off.
+menu
+menu Characteristics:
+menu  Your strength is 14.
+menu  Your dexterity is 15.
+menu  Your constitution is 10.
+menu  Your intelligence is 7.
+menu  Your wisdom is 18.
+menu  Your charisma is 10.
+menu
+menu Status:
+menu  You aren't hungry <900>.
+menu  You are unencumbered <-610>.
+menu  You are bare handed.
+menu  You are unskilled in bare handed combat.
+menu
+menu Attributes:
+menu  You are nominally aligned.
+menu  Your alignment is 0.
+menu  You are fire resistant because of the Mitre of Holiness.
+menu  Your items are protected from fire.
+menu  You are warded.
+menu  Your luck is zero.
+menu  You can't safely pray (351).
+menu
+menu Miscellaneous:
+menu  You are running in debug mode.
+menu  You haven't encountered any bones levels.
+menu  Total elapsed playing time is none.
+cmd key \e

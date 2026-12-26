@@ -1,0 +1,51 @@
+; v1-acid-breath: hliquid: acid breath
+@turns
+@want ^word hliquid .* @ zhitu_real\(
+@retry 60
+yn-default n
+setup
+set hallu 100
+probe
+log on
+key s
+key m
+key s
+key m
+key s
+key m
+key s
+key m
+key s
+key m
+key s
+key m
+key s
+key m
+key s
+key m
+key s
+key m
+key s
+key m
+key s
+key m
+key s
+key m
+key s
+key m
+key s
+key m
+key s
+key m
+key s
+key m
+key s
+key m
+key s
+key m
+key s
+key m
+key s
+key m
+log off
+probe

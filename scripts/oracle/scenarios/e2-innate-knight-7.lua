@@ -1,0 +1,2 @@
+-- e2-innate-knight-7: ^X: innate-knight-7
+--@include mgroom

@@ -1,0 +1,16 @@
+; v1-turn-lawful: halu_gname: a priest turns undead, lawful
+@turns
+@want ^word halu_gname .* @ doturn\(
+@retry 10
+@role Priest
+@align lawful
+yn-default n
+setup
+set hallu 100
+probe
+log on
+key #
+ext turn
+key s
+log off
+probe

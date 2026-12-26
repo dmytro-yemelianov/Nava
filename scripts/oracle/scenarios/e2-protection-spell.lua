@@ -1,0 +1,2 @@
+-- e2-protection-spell: ^X: protection-spell
+--@include mgroom

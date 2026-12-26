@@ -1,0 +1,16 @@
+; r1-major-after-minor: a major consultation after a minor one
+@turns
+@want ^ask "Then dost thou desire a major
+@retry 30
+yn-default n
+setup
+set minor_oracle 1
+probe
+log on
+key #
+ext chat
+yn l
+yn n
+yn y
+log off
+probe

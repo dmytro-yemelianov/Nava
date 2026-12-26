@@ -1,0 +1,15 @@
+; a1-ach-bigroom: achievement bigroom recorded once, given twice
+@turns
+@want ^cmd ext conduct
+@retry 3
+yn-default n
+setup
+set achievement 22
+set achievement 22
+probe
+log on
+key #
+ext conduct
+key \e
+log off
+probe

@@ -1,0 +1,19 @@
+; v1-dip-holy: hcolor: dipping into holy and unholy water
+@turns
+@want ^word hcolor .* @ H2Opotion_dip\(
+@retry 10
+yn-default n
+setup
+set hallu 100
+probe
+log on
+key #
+ext dip
+yn a
+yn b
+key #
+ext dip
+yn a
+yn c
+log off
+probe

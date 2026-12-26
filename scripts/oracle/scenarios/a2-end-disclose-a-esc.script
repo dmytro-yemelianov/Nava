@@ -1,0 +1,23 @@
+; a2-end-disclose-a-esc: the end's pages answered a
+@turns
+@want ^ask Do you want an account of creatures vanquished
+@retry 3
+@endgame
+yn-default n
+setup
+set died newt 3
+set died jackal 1
+set died Medusa 1
+set genocided gnome
+probe
+log on
+key #
+ext quit
+yn y
+yn n
+yn n
+yn a
+yn a
+yn y
+log off
+probe

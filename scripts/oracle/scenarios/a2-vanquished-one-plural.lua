@@ -1,0 +1,2 @@
+-- a2-vanquished-one-plural: one species vanquished twice
+--@include mgroom

@@ -1,0 +1,2 @@
+-- r2-fruit-candy-throw: the fruit 'candy bars' thrown, wished by the name slime mold and by its own
+--@include mgroom

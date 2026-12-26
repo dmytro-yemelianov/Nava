@@ -1,0 +1,136 @@
+# scenario: e2-arti-heart-of-ahriman
+# role: Barbarian
+# race: human
+# gender: female
+# align: neutral
+# St: 18/01
+# Dx: 18
+# Co: 17
+# In: 7
+# Wi: 8
+# Ch: 6
+# hp: 900
+# hpmax: 900
+# pw: 500
+# pwmax: 500
+# xl: 1
+# exp: 0
+# dlvl: 1
+# nutrition: 900
+# moves: 1
+# luck: 0
+# encumbrance: Unencumbered
+# setup: e2-arti-heart-of-ahriman.lua
+# debug_flags: mongen=on hunger=off
+# seed: 3118671031
+# now: 1797163200
+# script-hash: 0f7bd345ad1acd87
+# end-St: 18/01
+# end-Dx: 18
+# end-Co: 17
+# end-In: 7
+# end-Wi: 8
+# end-Ch: 6
+# end-hp: 900
+# end-hpmax: 900
+# end-pw: 500
+# end-pwmax: 500
+# end-xl: 1
+# end-exp: 0
+# end-dlvl: 1
+# end-nutrition: 900
+# end-moves: 1
+# end-luck: 3
+# end-encumbrance: Unencumbered
+level begin dnum=0 dlevel=1 depth=1 ledger=1 cols=80 rows=21 nroom=0 flags={"noteleport":0,"hardfloor":0,"nommap":0,"shortsighted":0,"has_temple":0,"has_shop":0,"has_vault":0,"has_zoo":0,"has_court":0,"has_morgue":0,"has_beehive":0,"has_barracks":0,"has_swamp":0,"has_town":0,"sokoban_rules":0,"is_maze_lev":0,"is_cavernous_lev":0,"arboreal":0,"rndmongen":0,"deathdrops":1,"graveyard":0,"noautosearch":0,"fumaroles":0,"stormy":0,"temperature":0,"nfountains":0,"nsinks":0,"debug_mongen":0} special={"rogue":0,"water":0,"air":0,"fire":0,"earth":0,"astral":0,"stronghold":0,"knox":0,"medusa":0,"oracle":0,"valley":0,"sanctum":0,"wiz1":0,"bigroom":0,"juiblex":0,"mineend":0,"sokoban":0,"endgame":0,"hell":0,"quest":0,"mines":0,"wtower":0,"vtower":0,"invocation":0}
+level looks 97:100 98:97 100:98 146:147 147:149 149:146 159:160 160:159 161:162 162:161 166:168 167:170 168:172 169:171 170:166 171:169 172:167 173:176 174:192 175:188 176:193 177:183 178:173 179:175 180:181 181:179 182:185 183:178 184:196 185:182 186:180 187:191 188:186 189:194 190:195 191:200 192:189 193:184 194:199 195:187 196:174 197:177 198:197 199:198 200:190 201:205 202:206 203:204 204:208 205:210 206:209 207:211 208:207 209:202 210:201 211:203 297:300 298:308 299:306 300:318 301:312 302:319 303:313 304:315 305:320 306:304 307:310 308:303 309:311 310:321 311:299 312:317 313:314 314:316 315:302 316:297 317:305 318:301 319:307 320:309 321:298 323:345 324:350 325:334 326:343 327:340 328:332 329:344 330:348 331:357 332:336 333:363 334:355 335:327 336:330 337:356 338:339 339:353 340:362 341:347 343:338 344:333 345:328 346:323 347:337 348:358 349:324 350:354 351:326 352:335 353:352 354:329 355:341 356:351 357:360 358:349 359:331 360:325 361:346 362:359 363:361 366:369 367:386 368:377 369:383 370:404 371:400 372:403 373:370 374:378 375:384 376:372 377:375 378:389 379:381 380:373 381:379 382:402 383:406 384:394 385:392 386:391 387:397 388:376 389:393 390:367 391:398 392:380 393:385 394:399 395:387 396:368 397:390 398:366 399:396 400:401 401:388 402:395 403:374 404:382 405:371 406:405 410:432 411:431 412:424 413:419 414:428 415:433 416:417 417:425 418:414 419:418 422:412 423:422 424:430 425:423 426:411 427:413 428:436 429:426 430:416 431:435 432:434 433:427 434:429 435:410 436:415 446:443 448:443 457:440 479:480 480:479
+level row 0 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 1 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 2 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 3 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 4 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 5 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000008{8}3/20{68}00 roomno=00{80}
+level row 6 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 7 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 8 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 9 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 10 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 11 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 12 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 13 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 14 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 15 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 16 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 17 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 18 typ=20202P{77}20 flags=0O0800{68}0100{8}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 19 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 20 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level doors n=0
+level dest updest=[10,5,10,5,-1,-1,-1,-1] dndest=[10,5,10,5,-1,-1,-1,-1]
+level stair 70,18 up=1 ladder=0 to=7,5 traversed=0
+level floor
+level regions n=0 list=[]
+level timers n=0 list=[]
+hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=19 luck=0 uluck=0 moreluck=0 align=0 alignrecord=10 alignabuse=0 uhave=0 moves=1 ident=63 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=332 umonster=332 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=332 race=260 gold=0 ux0=77 uy0=13 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=500 uenmax=500 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 multi=0 mon_moving=0 int=7 wis=8 dex=18 con=17 cha=6 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[6,0,0,352321536]] track={"cnt":0,"pnt":0,"sq":[]} pack=[]
+cmd key ^W
+ask For what do you wish?
+cmd line blessed The Heart of Ahriman
+rng rnd(2)=1 @next_ident mkobj.c:521
+rng rn2(3)=2 @nhl_rn2 nhlua.c:930
+rng rn2(2)=1 @nhl_rn2 nhlua.c:930
+win As you pick up the Heart of Ahriman, you feel the power of it
+win flowing through your hands.  It seems to be in two or more places
+win at once, even though you are holding it.
+rng rn2(19)=4 @exercise attrib.c:509
+msg a - a gray stone named the Heart of Ahriman.
+rng rn2(100)=26 @makewish zap.c:6422
+hero luck=3 moreluck=3 uhave=16 ident=64 props=[[6,0,0,352321536],[42,4096,0,0]] pack=[{"o_id":63,"otyp":470,"quan":1,"spe":0,"corpsenm":0,"owt":10,"oartifact":22,"blessed":1,"known":1,"dknown":1,"invlet":97,"oname":"The Heart of Ahriman"}]
+cmd key ^X
+menu Wizard the Barbarian's attributes:
+menu
+menu Background:
+menu  You are a Plunderess, a level 1 female human Barbarian.
+menu  You are neutral, on a mission for Crom
+menu  who is opposed by Mitra (lawful) and Set (chaotic).
+menu  You are right-handed.
+menu  You are in the Dungeons of Doom, on level 1.
+menu  You have just started your adventure.
+menu  You have 0 experience points, 20 needed to attain level 2.
+menu
+menu Basics:
+menu  You have all 900 hit points.
+menu  You have all 500 energy points (spell power).
+menu  Your armor class is 10.
+menu  Your wallet is empty.
+menu  Autopickup is off.
+menu
+menu Characteristics:
+menu  Your strength is 18/01.
+menu  Your dexterity is 18.
+menu  Your constitution is 17.
+menu  Your intelligence is 7.
+menu  Your wisdom is 8.
+menu  Your charisma is 6.
+menu
+menu Status:
+menu  You aren't hungry <900>.
+menu  You are unencumbered <-940>.
+menu  You are bare handed.
+menu  You have basic skill with bare handed combat.
+menu  You aren't wearing any armor.
+menu
+menu Attributes:
+menu  You are fervently aligned.
+menu  Your alignment is 10.
+menu  You are poison resistant innately.
+menu  You are stealthy because of the Heart of Ahriman.
+menu  You are lucky (3).
+menu  You have extra luck.
+menu  Good luck does not time out for you.
+menu  You can't safely pray (376).
+menu
+menu Miscellaneous:
+menu  You are running in debug mode.
+menu  You haven't encountered any bones levels.
+menu  Total elapsed playing time is none.
+cmd key \e

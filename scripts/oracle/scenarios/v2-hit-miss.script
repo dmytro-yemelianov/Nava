@@ -1,0 +1,31 @@
+; v2-hit-miss: rndmonnam: she hits and misses a seen monster
+@turns
+@want ^msg You (hit|miss) the 
+@retry 30
+yn-default n
+setup
+set hallu 100
+probe
+log on
+key F
+key l
+key F
+key l
+key F
+key l
+key F
+key l
+key F
+key l
+key F
+key l
+key F
+key l
+key F
+key l
+key F
+key l
+key F
+key l
+log off
+probe

@@ -1,0 +1,19 @@
+; r2-fruit-renamed: a fruit renamed during the game
+@turns
+@want ^cmd key \^W
+@retry 5
+yn-default n
+setup
+key ^W
+line slime mold
+set fruit kumquat
+probe
+log on
+key ^W
+line kumquat
+key ^W
+line slime mold
+key i
+key \e
+log off
+probe

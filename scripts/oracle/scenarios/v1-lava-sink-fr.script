@@ -1,0 +1,23 @@
+; v1-lava-sink-fr: hliquid: stuck in lava, fire resistant
+@turns
+@want ^word hliquid .* @ (lava_effects|trapmove)\(
+@retry 60
+@nowizard
+yn-default n
+setup
+set hallu 100
+probe
+log on
+key P
+yn a
+yn l
+key m
+key l
+key l
+key l
+key h
+key h
+key ^X
+key \e
+log off
+probe

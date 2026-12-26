@@ -1,0 +1,15 @@
+; r1-little-n: fifty pieces and no: no major offer
+@turns
+@want ^ask "Wilt thou settle for a minor
+@retry 30
+yn-default n
+setup
+probe
+log on
+key #
+ext chat
+yn l
+yn n
+key s
+log off
+probe

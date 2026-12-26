@@ -1,0 +1,2 @@
+-- a1-ach-nudist: achievement nudist recorded once, given twice
+--@include mgroom

@@ -1,0 +1,14 @@
+; v2-gas-spore: rndmonnam: she bursts a gas spore beside a jackal, the blast is imagined
+@turns
+@want ^word rndmonnam [^\n]*explode\.c
+@retry 60
+yn-default n
+setup
+set hallu 100
+probe
+log on
+key F
+key l
+key s
+log off
+probe

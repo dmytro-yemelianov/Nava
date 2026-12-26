@@ -1,0 +1,13 @@
+; v1-sink-ring-protection: hcolor: a ring of protection down a sink
+@turns
+@want ^word hcolor .* @ dosinkring\([^)]*:627\)
+@retry 30
+yn-default n
+setup
+set hallu 100
+probe
+log on
+key d
+yn a
+log off
+probe

@@ -1,0 +1,54 @@
+; v1-stormbringer-hero: hcolor: Stormbringer drains the hero
+@lua af-stormbringer-hero
+@want ^word hcolor .* @ artifact_hit\(
+@seed 516148590
+@retry 60
+@turns
+yn-default n
+setup
+set hallu 100
+identify
+probe
+log on
+key m
+key .
+key m
+key .
+key m
+key .
+key m
+key .
+key m
+key .
+key m
+key .
+key m
+key .
+key m
+key .
+key m
+key .
+key m
+key .
+key m
+key .
+key m
+key .
+key m
+key .
+key m
+key .
+key m
+key .
+key m
+key .
+key m
+key .
+key m
+key .
+key m
+key .
+key m
+key .
+log off
+probe

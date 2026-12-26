@@ -873,6 +873,7 @@ orc_set_hero(const char *key, const char *val, const char *val2)
 }
 
 #include "orcforms.h"
+#include "orcdeeds.h"
 
 int
 oracle_stage(const char *item)
@@ -886,6 +887,8 @@ oracle_stage(const char *item)
         if ((x = orc_set_forms(key, val, got == 3 ? val2 : (char *) 0)) >= 0)
             return x;
         if ((x = orc_set_hero(key, val, got == 3 ? val2 : (char *) 0)) >= 0)
+            return x;
+        if ((x = orc_set_deeds(key, val, got == 3 ? val2 : (char *) 0)) >= 0)
             return x;
         if (orc_set_magic(key, val, got == 3 ? val2 : (char *) 0))
             return 1;
@@ -2446,3 +2449,4 @@ oracle_table(const char *what)
 
 /* ---- the dungeon and the levels (O1, M6b) */
 #include "orclevel.h"
+#include "orcword.h"

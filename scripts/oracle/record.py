@@ -47,7 +47,7 @@ META = {"role": "Valkyrie", "race": "human", "gender": "female",
         "until": "", "lua": "", "cap": "200", "retry": "12", "want": "", "table": "",
         "from": "", "min": "1", "state": "", "turns": "", "calls": "",
         "pet": "none", "seed": "", "now": "", "plainlevel": "", "nowizard": "", "keep": "", "reseed": "",
-        "levels": "", "nodebug": "", "splevtype": "", "themerm": "", "themermfill": "", "endgame": "", "magic": "", "forms": ""}
+        "levels": "", "nodebug": "", "splevtype": "", "themerm": "", "themermfill": "", "endgame": "", "magic": "", "forms": "", "fruit": None}
 # the clock of every recording (`@now` chooses another): 2026-12-13 12:00 UTC.
 # Phase of the moon 1 (calendar.c phase_of_the_moon: 0 new, 4 full), not a
 # Friday 13th, day (night() is hour < 6 or > 21): the clock is fixed, so none of
@@ -92,6 +92,8 @@ BODY_RE = re.compile(
     r"^(rng \S+\(-?\d+(,-?\d+)?\)=-?\d+ @\S+ \S+:\d+"
     r"|(msg|ask|menu|win)( .*)?|cmd (key|ext|line|yn|pickrow|pick|mklv|mkmon|makedog|hungry|monset|trapset|maketrap|set|jump|beside|crowd|alone|identify)( .*)?"
     r"|probe .*|step \S+ ident=\d+|draws \d+"
+    # O1 (M8a): an imagined word (orcword.h)
+    r'|word [a-z_]+ "(\\.|[^"\\])*"( code=.)? @ \w+\(\S+:\d+\)'
     r"|(level|sq|mon|mongone|hero|vitals|call|poss|ret)( .*)?)$")
 
 
@@ -305,6 +307,8 @@ def run_driver(name, trace, meta, items, seed=None):
     # O1 (M7b): `ask` leaves a part of the character to C's own menus
     opts = ",".join([f"pettype:{meta['pet']}", OPTIONS]
                     + [f"{k}:{meta[k]}" for k in CHARACTER if meta[k] != "ask"])
+    if meta["fruit"] is not None:  # O1 (M8a): `@fruit NAME`, `\x01` escapes
+        opts += ",fruit:" + meta["fruit"].encode().decode("unicode_escape")
     check_calls(meta, name)
     # a clean environment, a fixed clock in UTC and one seed for both generators
     env = {k: os.environ[k] for k in KEEP_ENV if k in os.environ}

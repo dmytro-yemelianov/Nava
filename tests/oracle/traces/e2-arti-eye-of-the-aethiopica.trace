@@ -1,0 +1,137 @@
+# scenario: e2-arti-eye-of-the-aethiopica
+# role: Wizard
+# race: human
+# gender: female
+# align: neutral
+# St: 11
+# Dx: 13
+# Co: 11
+# In: 18
+# Wi: 11
+# Ch: 11
+# hp: 900
+# hpmax: 900
+# pw: 500
+# pwmax: 500
+# xl: 1
+# exp: 0
+# dlvl: 1
+# nutrition: 900
+# moves: 1
+# luck: 0
+# encumbrance: Unencumbered
+# setup: e2-arti-eye-of-the-aethiopica.lua
+# debug_flags: mongen=on hunger=off
+# seed: 4109221322
+# now: 1797163200
+# script-hash: 54852c3dbf0f5b8d
+# end-St: 11
+# end-Dx: 13
+# end-Co: 11
+# end-In: 18
+# end-Wi: 11
+# end-Ch: 11
+# end-hp: 900
+# end-hpmax: 900
+# end-pw: 500
+# end-pwmax: 500
+# end-xl: 1
+# end-exp: 0
+# end-dlvl: 1
+# end-nutrition: 900
+# end-moves: 1
+# end-luck: 0
+# end-encumbrance: Unencumbered
+level begin dnum=0 dlevel=1 depth=1 ledger=1 cols=80 rows=21 nroom=0 flags={"noteleport":0,"hardfloor":0,"nommap":0,"shortsighted":0,"has_temple":0,"has_shop":0,"has_vault":0,"has_zoo":0,"has_court":0,"has_morgue":0,"has_beehive":0,"has_barracks":0,"has_swamp":0,"has_town":0,"sokoban_rules":0,"is_maze_lev":0,"is_cavernous_lev":0,"arboreal":0,"rndmongen":0,"deathdrops":1,"graveyard":0,"noautosearch":0,"fumaroles":0,"stormy":0,"temperature":0,"nfountains":0,"nsinks":0,"debug_mongen":0} special={"rogue":0,"water":0,"air":0,"fire":0,"earth":0,"astral":0,"stronghold":0,"knox":0,"medusa":0,"oracle":0,"valley":0,"sanctum":0,"wiz1":0,"bigroom":0,"juiblex":0,"mineend":0,"sokoban":0,"endgame":0,"hell":0,"quest":0,"mines":0,"wtower":0,"vtower":0,"invocation":0}
+level looks 97:99 98:97 99:98 146:148 148:146 159:162 160:159 162:160 167:169 169:167 170:172 172:170 173:189 174:197 175:198 176:182 177:200 178:194 179:181 180:196 181:188 182:185 183:174 184:192 185:175 186:190 187:177 188:195 189:184 190:183 191:176 192:186 193:180 194:178 195:199 196:193 197:187 198:191 199:173 200:179 201:205 202:204 203:202 204:210 205:203 206:208 207:209 208:211 209:207 210:206 211:201 297:311 298:308 299:321 301:316 302:312 303:309 304:306 305:297 306:304 307:313 308:298 309:301 310:314 311:317 312:299 313:320 314:307 315:319 316:318 317:305 318:310 319:303 320:315 321:302 323:326 324:332 325:347 326:324 327:361 328:346 329:336 330:355 331:337 332:348 333:328 334:333 335:356 336:330 337:352 338:345 339:363 340:331 341:349 342:338 343:339 344:350 345:344 346:354 347:353 348:329 349:340 350:334 351:325 352:341 353:327 354:323 355:358 356:342 357:362 358:357 359:351 360:335 361:359 362:343 363:360 366:385 367:369 368:389 369:368 370:398 371:376 372:373 373:391 374:393 375:397 376:374 377:406 378:382 379:396 380:384 381:395 382:383 383:392 384:387 385:367 386:405 387:402 388:380 389:403 390:366 391:379 392:378 393:386 394:388 395:404 396:399 397:390 398:371 399:377 400:370 401:400 402:372 403:375 404:394 405:401 406:381 410:411 411:412 412:429 413:424 414:425 415:427 416:428 417:418 418:426 419:436 420:430 421:433 422:420 423:431 424:417 425:415 426:416 427:435 428:437 429:414 430:419 431:422 432:434 433:432 434:413 435:421 436:423 437:410
+level row 0 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 1 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 2 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 3 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 4 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 5 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000008{8}3/20{68}00 roomno=00{80}
+level row 6 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 7 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 8 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 9 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 10 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 11 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 12 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 13 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 14 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 15 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 16 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 17 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 18 typ=20202P{77}20 flags=0O0800{68}0100{8}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 19 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 20 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level doors n=0
+level dest updest=[10,5,10,5,-1,-1,-1,-1] dndest=[10,5,10,5,-1,-1,-1,-1]
+level stair 70,18 up=1 ladder=0 to=7,5 traversed=0
+level floor
+level regions n=0 list=[]
+level timers n=0 list=[]
+hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=11 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=62 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=343 umonster=343 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=343 race=260 gold=0 ux0=76 uy0=16 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=500 uenmax=500 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=12 ublessed=0 multi=0 mon_moving=0 int=18 wis=11 dex=13 con=11 cha=11 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[] track={"cnt":0,"pnt":0,"sq":[]} pack=[]
+cmd key ^W
+ask For what do you wish?
+cmd line blessed The Eye of the Aethiopica
+rng rnd(2)=2 @next_ident mkobj.c:521
+rng rn2(10)=5 @mksobj_init mkobj.c:1063
+rng rn2(10)=1 @blessorcurse mkobj.c:1846
+rng rn2(3)=2 @nhl_rn2 nhlua.c:930
+rng rn2(2)=0 @nhl_rn2 nhlua.c:930
+win As you touch the Eye of the Aethiopica, its comforting power infuses you
+win with new energy.  You feel as if you can detect others' thoughts flowing
+win through it.  Although you yearn to wear the Eye of the Aethiopica and
+win attack the Wizard of Yendor, you know you must return it to its rightful
+win owner, Neferet the Green.
+rng rn2(19)=12 @exercise attrib.c:509
+msg a - a pyramidal amulet named the Eye of the Aethiopica.
+rng rn2(100)=88 @makewish zap.c:6422
+hero uhave=16 ident=64 props=[[55,4096,0,0],[58,4096,0,0]] pack=[{"o_id":62,"otyp":201,"quan":1,"spe":0,"corpsenm":-1,"owt":20,"oartifact":33,"blessed":1,"known":1,"dknown":1,"invlet":97,"oname":"The Eye of the Aethiopica"}]
+cmd key ^X
+menu Wizard the Wizard's attributes:
+menu
+menu Background:
+menu  You are an Evoker, a level 1 female human Wizard.
+menu  You are neutral, on a mission for Thoth
+menu  who is opposed by Ptah (lawful) and Anhur (chaotic).
+menu  You are right-handed.
+menu  You are in the Dungeons of Doom, on level 1.
+menu  You have just started your adventure.
+menu  You have 0 experience points, 20 needed to attain level 2.
+menu
+menu Basics:
+menu  You have all 900 hit points.
+menu  You have all 500 energy points (spell power).
+menu  Your armor class is 10.
+menu  Your wallet is empty.
+menu  Autopickup is off.
+menu
+menu Characteristics:
+menu  Your strength is 11.
+menu  Your dexterity is 13.
+menu  Your constitution is 11.
+menu  Your intelligence is 18.
+menu  Your wisdom is 11.
+menu  Your charisma is 11.
+menu
+menu Status:
+menu  You aren't hungry <900>.
+menu  You are unencumbered <-580>.
+menu  You are bare handed.
+menu  You are unskilled in bare handed combat.
+menu  You aren't wearing any armor.
+menu
+menu Attributes:
+menu  You are nominally aligned.
+menu  Your alignment is 0.
+menu  You take half spell damage because of the Eye of the Aethiopica.
+menu  Your luck is zero.
+menu  You can't safely pray (438).
+menu
+menu Miscellaneous:
+menu  You are running in debug mode.
+menu  You haven't encountered any bones levels.
+menu  Total elapsed playing time is none.
+cmd key \e

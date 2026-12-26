@@ -1,0 +1,2 @@
+-- e1-start-priest-lawful: ^X: start-priest-lawful
+--@include mgroom

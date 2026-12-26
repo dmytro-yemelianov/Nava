@@ -1,0 +1,22 @@
+; v2-climb-pit: trapname: climbing out of a pit
+@turns
+@want ^word trapname .* @ climb_pit\(
+@retry 40
+@nowizard
+yn-default n
+setup
+set hallu 100
+probe
+log on
+key m
+key l
+key h
+key h
+key h
+key h
+key h
+key h
+key h
+key h
+log off
+probe

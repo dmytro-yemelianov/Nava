@@ -1,0 +1,13 @@
+; v1-sink-ring-warning: hcolor: a ring of warning down a sink
+@turns
+@want ^word hcolor .* @ dosinkring\(
+@retry 3
+yn-default n
+setup
+set hallu 100
+probe
+log on
+key d
+yn a
+log off
+probe

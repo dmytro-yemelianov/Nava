@@ -1,0 +1,15 @@
+; a1-ach-amulet: achievement amulet recorded once, given twice
+@turns
+@want ^cmd ext conduct
+@retry 3
+yn-default n
+setup
+set achievement 6
+set achievement 6
+probe
+log on
+key #
+ext conduct
+key \e
+log off
+probe

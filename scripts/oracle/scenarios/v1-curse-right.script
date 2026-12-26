@@ -1,0 +1,25 @@
+; v1-curse-right: hcolor: a prayer uncurses a ring
+@lua pray-curse-right
+@want ^word hcolor .* @ fix_curse_trouble\(
+@seed 4074244540
+@retry 60
+@turns
+@nowizard
+@endgame
+yn-default n
+setup
+set hallu 100
+set blesscnt 0
+key P
+yn a
+yn r
+set record 10
+set luck 10
+probe
+log on
+key #
+ext pray
+yn y
+repeat 2 key s
+log off
+probe

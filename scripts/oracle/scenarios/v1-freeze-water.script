@@ -1,0 +1,21 @@
+; v1-freeze-water: hliquid: a wand of cold on water and lava
+@turns
+@want ^word hliquid .* @ zap_over_floor\(
+@retry 20
+yn-default n
+setup
+set hallu 100
+probe
+log on
+key z
+yn a
+yn l
+key z
+yn a
+yn h
+key z
+yn b
+yn h
+key s
+log off
+probe

@@ -1,0 +1,16 @@
+; v2-shop-angry: the shopkeeper of a hallucinator and her pick
+@lua shop-pickaxe
+@want [Ww]elcome to 
+@seed 3313674306
+@retry 10
+@turns
+@timeout 60
+setup
+set hallu 100
+probe
+log on
+keys kkk
+keys ss
+repeat 3 key k
+log off
+probe

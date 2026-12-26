@@ -1,0 +1,16 @@
+; r1-hallu-major: a major consultation hallucinating
+@turns
+@want ^ask "Then dost thou desire a major
+@retry 30
+yn-default n
+setup
+set hallu 100
+probe
+log on
+key #
+ext chat
+yn l
+yn n
+yn y
+log off
+probe

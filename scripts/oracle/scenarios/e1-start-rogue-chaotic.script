@@ -1,0 +1,15 @@
+; e1-start-rogue-chaotic: ^X: start-rogue-chaotic
+@turns
+@want ^(menu|win) .*chaotic
+@retry 10
+@role Rogue
+@align chaotic
+@cap 400
+yn-default n
+setup
+probe
+log on
+key ^X
+key \e
+log off
+probe

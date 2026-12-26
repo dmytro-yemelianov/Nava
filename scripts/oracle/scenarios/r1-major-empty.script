@@ -1,0 +1,31 @@
+; r1-major-empty: major consultations until the list is empty
+@turns
+@want ^ask "Then dost thou desire a major
+@retry 30
+yn-default n
+setup
+set oracle_cnt 4
+probe
+log on
+key #
+ext chat
+yn l
+yn n
+yn y
+key #
+ext chat
+yn l
+yn n
+yn y
+key #
+ext chat
+yn l
+yn n
+yn y
+key #
+ext chat
+yn l
+yn n
+key s
+log off
+probe

@@ -1,0 +1,24 @@
+; v1-ball-empty: hcolor: an uncharged crystal ball
+@lua dx-ball-hallu-empty
+@want ^word hcolor .* @ use_crystal_ball\(
+@seed 1563577669
+@retry 60
+@turns
+yn-default n
+setup
+set hallu 100
+set int 25
+set hallu 100
+identify
+probe
+log on
+key a
+yn a
+key m
+key .
+key m
+key .
+key m
+key .
+log off
+probe

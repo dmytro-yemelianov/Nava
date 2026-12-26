@@ -1,0 +1,132 @@
+# scenario: v2-trap-magic-seen
+# role: Valkyrie
+# race: human
+# gender: female
+# align: neutral
+# St: 18
+# Dx: 14
+# Co: 18
+# In: 8
+# Wi: 10
+# Ch: 9
+# hp: 900
+# hpmax: 900
+# pw: 500
+# pwmax: 500
+# xl: 1
+# exp: 0
+# dlvl: 1
+# nutrition: 900
+# moves: 1
+# luck: 0
+# encumbrance: Unencumbered
+# setup: v2-trap-magic-seen.lua
+# debug_flags: mongen=on hunger=off
+# seed: 4131543018
+# now: 1797163200
+# script-hash: 34ad5406ad3ef25a
+# end-St: 18
+# end-Dx: 14
+# end-Co: 18
+# end-In: 8
+# end-Wi: 10
+# end-Ch: 9
+# end-hp: 900
+# end-hpmax: 900
+# end-pw: 500
+# end-pwmax: 500
+# end-xl: 1
+# end-exp: 0
+# end-dlvl: 1
+# end-nutrition: 900
+# end-moves: 1
+# end-luck: 0
+# end-encumbrance: Unencumbered
+level begin dnum=0 dlevel=1 depth=1 ledger=1 cols=80 rows=21 nroom=0 flags={"noteleport":0,"hardfloor":0,"nommap":0,"shortsighted":0,"has_temple":0,"has_shop":0,"has_vault":0,"has_zoo":0,"has_court":0,"has_morgue":0,"has_beehive":0,"has_barracks":0,"has_swamp":0,"has_town":0,"sokoban_rules":0,"is_maze_lev":0,"is_cavernous_lev":0,"arboreal":0,"rndmongen":0,"deathdrops":1,"graveyard":0,"noautosearch":0,"fumaroles":0,"stormy":0,"temperature":0,"nfountains":0,"nsinks":0,"debug_mongen":0} special={"rogue":0,"water":0,"air":0,"fire":0,"earth":0,"astral":0,"stronghold":0,"knox":0,"medusa":0,"oracle":0,"valley":0,"sanctum":0,"wiz1":0,"bigroom":0,"juiblex":0,"mineend":0,"sokoban":0,"endgame":0,"hell":0,"quest":0,"mines":0,"wtower":0,"vtower":0,"invocation":0}
+level looks 97:99 99:97 146:147 147:148 148:149 149:146 160:162 162:160 169:170 170:171 171:172 172:169 173:190 174:200 175:189 176:191 177:199 178:181 179:177 180:196 181:182 182:186 183:194 184:183 185:187 186:178 187:174 188:184 189:173 190:198 191:195 194:197 195:185 196:176 197:180 198:188 199:179 200:175 202:211 203:207 204:202 205:208 207:210 208:204 209:203 210:209 211:205 297:315 298:297 300:319 301:305 302:317 303:321 304:320 305:311 306:318 307:316 308:313 309:314 310:304 311:301 312:302 313:307 314:303 315:300 316:309 317:310 318:308 319:306 320:298 321:312 323:339 324:350 325:341 326:328 327:340 328:327 329:344 330:333 331:332 332:338 333:356 334:331 335:361 336:326 337:360 338:354 339:359 340:336 341:323 342:349 343:334 344:346 345:348 346:329 347:325 348:347 349:324 350:358 351:357 352:353 353:343 354:351 355:330 356:362 357:363 358:345 359:335 360:355 361:352 362:342 363:337 366:390 367:384 368:376 369:381 370:386 371:406 372:370 373:395 374:375 375:389 376:377 377:388 378:398 379:400 380:404 381:382 382:405 383:392 384:372 385:378 386:383 387:371 388:373 389:403 390:366 391:385 392:402 393:367 394:368 395:387 396:401 398:391 399:369 400:394 401:374 402:379 403:380 404:393 405:396 406:399 410:426 411:413 412:417 413:434 414:433 415:435 416:424 417:431 418:437 420:421 421:432 422:430 424:436 425:412 426:428 427:414 428:420 429:425 430:411 431:415 432:418 433:427 434:416 435:429 436:410 437:422 446:443 448:443 457:445
+level row 0 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 1 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 2 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 3 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 4 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 5 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000008{8}3/20{68}00 roomno=00{80}
+level row 6 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 7 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 8 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 9 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 10 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 11 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 12 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 13 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 14 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 15 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 16 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 17 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 18 typ=20202P{77}20 flags=0O0800{68}0100{8}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 19 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 20 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level doors n=0
+level dest updest=[10,5,10,5,-1,-1,-1,-1] dndest=[10,5,10,5,-1,-1,-1,-1]
+level stair 70,18 up=1 ladder=0 to=7,5 traversed=0
+level floor
+level regions n=0 list=[]
+level timers n=0 list=[]
+sq 11 5 typ=25 flags=0 lit=1 trap={"ttyp":20,"seen":1,"once":0,"madeby_u":0,"dnum":-1,"dlevel":-1,"launch":[-1,-1]}
+hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=18 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=52 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=0 ux0=61 uy0=15 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=500 uenmax=500 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 multi=0 mon_moving=0 int=8 wis=10 dex=14 con=18 cha=9 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[2,0,0,352321536],[23,0,0,100]] track={"cnt":0,"pnt":0,"sq":[]} pack=[]
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "booby trap" @ doidtrap(pager.c:2373)
+msg That is a booby trap.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "magic trap" @ doidtrap(pager.c:2373)
+msg That is a magic trap.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "garden rake" @ doidtrap(pager.c:2373)
+msg That is a garden rake.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "rolling boulder trap" @ doidtrap(pager.c:2373)
+msg That is a rolling boulder trap.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "magic trap" @ doidtrap(pager.c:2373)
+msg That is a magic trap.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "tourist trap" @ doidtrap(pager.c:2373)
+msg That is a tourist trap.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "thermal detonator" @ doidtrap(pager.c:2373)
+msg That is a thermal detonator.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "magic trap" @ doidtrap(pager.c:2373)
+msg That is a magic trap.
+cmd key ;
+msg Pick a monster, object or location.
+menu Tip: Farlooking or selecting a map location
+menu
+menu You are now in a "farlook" mode - the movement keys move the cursor,
+menu not your character.  Game time does not advance.  This mode is used
+menu to look around the map, or to select a location on it.
+menu
+menu When in this mode, you can press ESC to return to normal game mode,
+menu and pressing ? will show the key help.
+msg Move cursor to a monster, object or location:
+cmd key l
+word trapname "magic portal" @ trap_description(pager.c:179)
+msg magic portal
+cmd key .
+word trapname "sweet-smelling gas vent" @ trap_description(pager.c:179)
+msg ^        a trap (sweet-smelling gas vent)

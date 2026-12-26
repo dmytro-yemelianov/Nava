@@ -1,0 +1,15 @@
+; e2-armor-shield-of-reflection: ^X: armor-shield-of-reflection
+@turns
+@want ^(menu|win) 
+@retry 10
+@cap 400
+yn-default n
+setup
+probe
+log on
+key W
+yn a
+key ^X
+key \e
+log off
+probe

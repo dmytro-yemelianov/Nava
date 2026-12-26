@@ -1,0 +1,62 @@
+; v1-hit-by-acid: hliquid: an acid attack hits her
+@turns
+@want ^word hliquid .* @ mhitm_ad_acid\(
+@retry 60
+yn-default n
+setup
+set hallu 100
+set level 20
+probe
+log on
+key s
+key m
+key s
+key m
+key s
+key m
+key s
+key m
+key s
+key m
+key s
+key m
+key s
+key m
+key s
+key m
+key s
+key m
+key s
+key m
+key s
+key m
+key s
+key m
+key s
+key m
+key s
+key m
+key s
+key m
+key s
+key m
+key s
+key m
+key s
+key m
+key s
+key m
+key s
+key m
+key s
+key m
+key s
+key m
+key s
+key m
+key s
+key m
+key s
+key m
+log off
+probe

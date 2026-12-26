@@ -1,0 +1,22 @@
+; v2-shop-greet: shkname: a hallucinated shopkeeper greets and bills her
+@lua shop-food
+@want [Ww]elcome to 
+@seed 2974040157
+@retry 10
+@turns
+@timeout 60
+setup
+set hallu 100
+probe
+log on
+keys kkk
+keys ss
+key k
+key u
+key :
+key ,
+key p
+pick a
+key i
+log off
+probe

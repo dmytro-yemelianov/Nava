@@ -1,0 +1,17 @@
+; a1-conduct-wishes-arti: two wishes, one an artifact, counted
+@turns
+@want ^cmd ext conduct
+@retry 5
+yn-default n
+setup
+probe
+log on
+key ^W
+line Excalibur
+key ^W
+line food ration
+key #
+ext conduct
+key \e
+log off
+probe

@@ -1,0 +1,2 @@
+-- r1-novel-wish-mort: a novel wished by the title Mort and read
+--@include mgroom
