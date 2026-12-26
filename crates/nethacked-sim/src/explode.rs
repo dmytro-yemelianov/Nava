@@ -108,6 +108,8 @@ impl SimulationWorld {
         let at = self.arena.actors[mon].coord;
         let expltype = adtyp_to_expltype(mattk.ad);
         self.explode_as(at, kind, dmg, MON_EXPLODE, expltype, &killer, events);
+        // reset killer
+        self.attack.mon_blasts_ended = self.attack.mon_blasts_ended.wrapping_add(1);
     }
 }
 

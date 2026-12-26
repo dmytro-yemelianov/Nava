@@ -6,7 +6,7 @@ use nethacked_data::props::intrinsic::TIMEOUT;
 use nethacked_data::roles::race_stats;
 use nethacked_data::{ItemKindId as K, Prop, WornMask};
 use nethacked_i18n::monnam::mon_nam;
-use nethacked_i18n::{grammar::otense, Messages, RiderLine, SelfTouch};
+use nethacked_i18n::{grammar::otense, DeadInside, Messages, RiderLine, SelfTouch};
 
 use crate::end::{EndHow, Killer};
 use crate::events::GameEvent;
@@ -170,6 +170,13 @@ impl SimulationWorld {
     pub(crate) fn ugenocided(&self) -> bool {
         let own = self.own_kinds().into_iter().flatten();
         own.into_iter().any(|m| self.is_genod(m))
+    }
+
+    /// How she feels inside while only another form keeps her alive, her own
+    /// role or race genocided (C `Upolyd && ugenocided()`, `udeadinside()`).
+    // C: part of allmain.c welcome
+    pub fn doomed_inside(&self) -> Option<DeadInside> {
+        (self.hero.upolyd() && self.ugenocided()).then(|| self.udeadinside())
     }
 
     /// C `gu.urole.mnum` and `gu.urace.mnum`: the hero's role and her race as

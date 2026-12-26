@@ -176,6 +176,11 @@ pub struct AttackGlobals {
     /// Not saved: a restore starts a new process, where C's static is 0.
     #[serde(skip)]
     pub do_not_annoy: i64,
+    /// How many times `mon_explodes` has emptied C's `svk.killer.name`
+    /// (explode.c:1103): a blast compares it with the count at its start.
+    /// Not saved: no blast outlasts a command.
+    #[serde(skip)]
+    pub mon_blasts_ended: u32,
     /// C's monster left in the chain but off the map, which `m_at` skips: the defender `gulpmm` took in, whose square its engulfer holds (mhitm.c:898-905); a dying one put back on its square becomes the engulfer (mhitm.c:1075-1079).
     pub off_map: Option<ActorId>,
 }

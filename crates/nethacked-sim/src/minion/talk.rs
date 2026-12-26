@@ -179,7 +179,7 @@ impl SimulationWorld {
             return 0;
         }
         // even an imagined one is told as what it is, and paid in zorkmids
-        let view = self.monster_view(mtmp);
+        let view = self.exact_view(mtmp, EXACT_NAME);
         let demon = x_monnam(&view, Article::A, None, EXACT_NAME, false, Locale::En);
         let zm = if offer == 1 { "zorkmid" } else { "zorkmids" };
         let line = format!("bribed {demon} with {offer} {zm} for safe passage");
