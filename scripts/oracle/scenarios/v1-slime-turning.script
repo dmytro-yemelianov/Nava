@@ -1,9 +1,9 @@
 ; v1-slime-turning: hcolor: a monster starts turning into slime
+@turns
 @lua muse-slime
 @want ^word hcolor .* @ muse_unslime\(
 @seed 3386602710
 @retry 60
-@state
 @timeout 60
 setup
 set hallu 100

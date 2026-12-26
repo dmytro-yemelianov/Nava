@@ -24,7 +24,7 @@
 # debug_flags: mongen=on hunger=off
 # seed: 3386602712
 # now: 1797163200
-# script-hash: 488000196057aded
+# script-hash: 0d4a3665bf19fe9d
 # end-St: 18/01
 # end-Dx: 11
 # end-Co: 18
@@ -119,12 +119,18 @@ rng rn2(12)=11 @mcalcmove mon.c:1164
 rng rn2(12)=3 @mcalcmove mon.c:1164
 rng rn2(70)=60 @maybe_generate_rnd_mon allmain.c:166
 rng rn2(73)=14 @moveloop_core allmain.c:360
+mon 75 mhp=15 movement=0 mlstmv=2
+mon 72 mhp=1 mlstmv=2 minvent=[]
+hero moves=3 props=[[2,0,0,352321536],[23,0,0,98],[44,262144,0,0]] track={"cnt":2,"pnt":2,"sq":[[8,5],[8,5]]}
 cmd key m
 cmd key s
 rng rn2(12)=4 @mcalcmove mon.c:1164
 rng rn2(12)=5 @mcalcmove mon.c:1164
 rng rn2(70)=7 @maybe_generate_rnd_mon allmain.c:166
 rng rn2(73)=38 @moveloop_core allmain.c:360
+mon 75 movement=12
+mon 72 movement=12
+hero moves=4 props=[[2,0,0,352321536],[23,0,0,97],[44,262144,0,0]] track={"cnt":3,"pnt":3,"sq":[[8,5],[8,5],[8,5]]}
 cmd key m
 cmd key s
 rng rnd(20)=5 @resist_conflict mondata.c:1612
@@ -139,28 +145,36 @@ rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
 rng rn2(6)=1 @mhitm_knockback uhitm.c:5269
 word rndmonnam "jackal" code=- @ x_monnam(do_name.c:952)
 msg The jackal is killed!
-rng rn2(3)=1 @corpse_chance mon.c:3261
+rng rn2(3)=1 @corpse_chance mon.c:3248
 rng rnd(2)=1 @grow_up makemon.c:2095
 rng rn2(12)=7 @mcalcmove mon.c:1164
 rng rn2(70)=36 @maybe_generate_rnd_mon allmain.c:166
 rng rn2(2)=0 @exercise attrib.c:509
 rng rn2(73)=25 @moveloop_core allmain.c:360
+mon 75 mhpmax=22 movement=0 mlstmv=4
+mongone 72
+hero moves=5 props=[[2,0,0,352321536],[23,0,0,96],[44,262144,0,0]] track={"cnt":4,"pnt":4,"sq":[[8,5],[8,5],[8,5],[8,5]]}
+vitals 165 born=1 died=1 flags=0
 cmd key m
 cmd key s
 rng rn2(12)=6 @mcalcmove mon.c:1164
 rng rn2(70)=33 @maybe_generate_rnd_mon allmain.c:166
 rng rn2(73)=6 @moveloop_core allmain.c:360
+hero moves=6 props=[[2,0,0,352321536],[23,0,0,95],[44,262144,0,0]] track={"cnt":5,"pnt":5,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5]]}
 cmd key m
 cmd key s
 rng rn2(12)=6 @mcalcmove mon.c:1164
 rng rn2(70)=17 @maybe_generate_rnd_mon allmain.c:166
 rng rn2(73)=8 @moveloop_core allmain.c:360
 rng rn2(31)=17 @moveloop_core allmain.c:415
+hero moves=7 props=[[2,0,0,352321536],[23,0,0,94],[44,262144,0,0]] track={"cnt":6,"pnt":6,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
 cmd key m
 cmd key s
 rng rn2(12)=3 @mcalcmove mon.c:1164
 rng rn2(70)=47 @maybe_generate_rnd_mon allmain.c:166
 rng rn2(73)=38 @moveloop_core allmain.c:360
+mon 75 movement=12
+hero moves=8 props=[[2,0,0,352321536],[23,0,0,93],[44,262144,0,0]] track={"cnt":7,"pnt":7,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
 cmd key m
 cmd key s
 rng rnd(20)=10 @resist_conflict mondata.c:1612
@@ -170,6 +184,8 @@ rng rn2(5)=4 @distfleeck monmove.c:538
 rng rn2(12)=9 @mcalcmove mon.c:1164
 rng rn2(70)=24 @maybe_generate_rnd_mon allmain.c:166
 rng rn2(73)=23 @moveloop_core allmain.c:360
+mon 75 x=12 mux=8 muy=5 movement=0 mtrack=[[13,5],[0,0],[0,0],[0,0]]
+hero moves=9 props=[[2,0,0,352321536],[23,0,0,92],[44,262144,0,0]] track={"cnt":8,"pnt":8,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
 cmd key m
 cmd key s
 rng rn2(12)=11 @mcalcmove mon.c:1164
@@ -177,11 +193,14 @@ rng rn2(70)=20 @maybe_generate_rnd_mon allmain.c:166
 rng rn2(19)=4 @exercise attrib.c:509
 rng rn2(2)=1 @exercise attrib.c:509
 rng rn2(73)=65 @moveloop_core allmain.c:360
+hero moves=10 props=[[2,0,0,352321536],[23,0,0,91],[44,262144,0,0]] track={"cnt":9,"pnt":9,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
 cmd key m
 cmd key s
 rng rn2(12)=5 @mcalcmove mon.c:1164
 rng rn2(70)=3 @maybe_generate_rnd_mon allmain.c:166
 rng rn2(73)=55 @moveloop_core allmain.c:360
+mon 75 movement=12
+hero moves=11 props=[[2,0,0,352321536],[23,0,0,90],[44,262144,0,0]] track={"cnt":10,"pnt":10,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
 cmd key m
 cmd key s
 rng rnd(20)=7 @resist_conflict mondata.c:1612
@@ -192,32 +211,40 @@ rng rn2(5)=0 @distfleeck monmove.c:538
 rng rn2(12)=7 @mcalcmove mon.c:1164
 rng rn2(70)=20 @maybe_generate_rnd_mon allmain.c:166
 rng rn2(73)=50 @moveloop_core allmain.c:360
+mon 75 x=11 movement=0 mtrack=[[12,5],[13,5],[0,0],[0,0]]
+hero moves=12 props=[[2,0,0,352321536],[23,0,0,89],[44,262144,0,0]] track={"cnt":11,"pnt":11,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
 cmd key m
 cmd key s
 rng rn2(12)=9 @mcalcmove mon.c:1164
 rng rn2(70)=27 @maybe_generate_rnd_mon allmain.c:166
 rng rn2(73)=56 @moveloop_core allmain.c:360
+hero moves=13 props=[[2,0,0,352321536],[23,0,0,88],[44,262144,0,0]] track={"cnt":12,"pnt":12,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
 cmd key m
 cmd key s
 rng rn2(12)=11 @mcalcmove mon.c:1164
 rng rn2(70)=54 @maybe_generate_rnd_mon allmain.c:166
 rng rn2(73)=41 @moveloop_core allmain.c:360
+hero moves=14 props=[[2,0,0,352321536],[23,0,0,87],[44,262144,0,0]] track={"cnt":13,"pnt":13,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
 cmd key m
 cmd key s
 rng rn2(12)=8 @mcalcmove mon.c:1164
 rng rn2(70)=15 @maybe_generate_rnd_mon allmain.c:166
 rng rn2(2)=1 @exercise attrib.c:509
 rng rn2(73)=51 @moveloop_core allmain.c:360
+hero moves=15 props=[[2,0,0,352321536],[23,0,0,86],[44,262144,0,0]] track={"cnt":14,"pnt":14,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
 cmd key m
 cmd key s
 rng rn2(12)=8 @mcalcmove mon.c:1164
 rng rn2(70)=13 @maybe_generate_rnd_mon allmain.c:166
 rng rn2(73)=48 @moveloop_core allmain.c:360
+hero moves=16 props=[[2,0,0,352321536],[23,0,0,85],[44,262144,0,0]] track={"cnt":15,"pnt":15,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
 cmd key m
 cmd key s
 rng rn2(12)=0 @mcalcmove mon.c:1164
 rng rn2(70)=8 @maybe_generate_rnd_mon allmain.c:166
 rng rn2(73)=12 @moveloop_core allmain.c:360
+mon 75 movement=12
+hero moves=17 props=[[2,0,0,352321536],[23,0,0,84],[44,262144,0,0]] track={"cnt":16,"pnt":16,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
 cmd key m
 cmd key s
 rng rnd(20)=15 @resist_conflict mondata.c:1612
@@ -228,6 +255,8 @@ rng rn2(5)=3 @distfleeck monmove.c:538
 rng rn2(12)=2 @mcalcmove mon.c:1164
 rng rn2(70)=61 @maybe_generate_rnd_mon allmain.c:166
 rng rn2(73)=68 @moveloop_core allmain.c:360
+mon 75 x=10 mtrack=[[11,5],[12,5],[13,5],[0,0]]
+hero moves=18 props=[[2,0,0,352321536],[23,0,0,83],[44,262144,0,0]] track={"cnt":17,"pnt":17,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
 cmd key m
 cmd key s
 rng rnd(20)=20 @resist_conflict mondata.c:1612
@@ -238,6 +267,8 @@ rng rn2(5)=2 @distfleeck monmove.c:538
 rng rn2(12)=0 @mcalcmove mon.c:1164
 rng rn2(70)=26 @maybe_generate_rnd_mon allmain.c:166
 rng rn2(73)=24 @moveloop_core allmain.c:360
+mon 75 x=9 mtrack=[[10,5],[11,5],[12,5],[13,5]]
+hero moves=19 props=[[2,0,0,352321536],[23,0,0,82],[44,262144,0,0]] track={"cnt":18,"pnt":18,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
 cmd key m
 cmd key s
 rng rnd(20)=5 @resist_conflict mondata.c:1612
@@ -260,6 +291,7 @@ rng rn2(100)=83 @regen_hp allmain.c:662
 rng rn2(19)=16 @exercise attrib.c:509
 rng rn2(2)=0 @exercise attrib.c:509
 rng rn2(73)=33 @moveloop_core allmain.c:360
+hero hp=1996 moves=20 dkillers=[[22,0,"green slime"]] props=[[2,0,0,352321536],[22,0,0,9],[23,0,0,81],[44,262144,0,0]] track={"cnt":19,"pnt":19,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
 cmd key m
 cmd key s
 rng rnd(20)=18 @resist_conflict mondata.c:1612
@@ -283,6 +315,8 @@ rng rn2(2)=1 @exercise attrib.c:509
 rng rn2(100)=20 @regen_hp allmain.c:662
 rng rn2(73)=0 @moveloop_core allmain.c:360
 rng rnd(3)=1 @moveloop_core allmain.c:361
+mon 75 mhp=16
+hero hp=1993 moves=21 props=[[2,0,0,352321536],[22,0,0,8],[23,0,0,80],[44,262144,0,0]] track={"cnt":20,"pnt":20,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
 cmd key m
 cmd key s
 rng rnd(20)=2 @resist_conflict mondata.c:1612
@@ -303,6 +337,8 @@ rng rn2(70)=62 @maybe_generate_rnd_mon allmain.c:166
 rng rn2(2)=0 @exercise attrib.c:509
 rng rn2(100)=71 @regen_hp allmain.c:662
 rng rn2(73)=61 @moveloop_core allmain.c:360
+mon 75 movement=0
+hero hp=1990 moves=22 props=[[2,0,0,352321536],[22,0,0,7],[23,0,0,79],[44,262144,0,0]] track={"cnt":21,"pnt":21,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
 cmd key m
 cmd key s
 rng rn2(12)=5 @mcalcmove mon.c:1164
@@ -311,6 +347,8 @@ msg Your limbs are getting oozy.
 rng rn2(2)=1 @exercise attrib.c:509
 rng rn2(100)=70 @regen_hp allmain.c:662
 rng rn2(73)=21 @moveloop_core allmain.c:360
+mon 75 movement=12
+hero moves=23 props=[[2,0,0,352321536],[22,0,0,6],[23,0,0,78],[44,262144,0,0]] track={"cnt":22,"pnt":22,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
 cmd key m
 cmd key s
 rng rnd(20)=9 @resist_conflict mondata.c:1612
@@ -331,6 +369,7 @@ rng rn2(70)=42 @maybe_generate_rnd_mon allmain.c:166
 rng rn2(2)=0 @exercise attrib.c:509
 rng rn2(100)=9 @regen_hp allmain.c:662
 rng rn2(73)=63 @moveloop_core allmain.c:360
+hero hp=1989 moves=24 props=[[2,0,0,352321536],[22,0,0,5],[23,0,0,77],[44,262144,0,0]] track={"cnt":23,"pnt":23,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
 cmd key m
 cmd key s
 rng rnd(20)=10 @resist_conflict mondata.c:1612
@@ -353,6 +392,8 @@ rng rn2(2)=0 @exercise attrib.c:509
 rng rn2(100)=4 @regen_hp allmain.c:662
 rng rn2(2)=0 @exercise attrib.c:509
 rng rn2(73)=13 @moveloop_core allmain.c:360
+mon 75 movement=0
+hero hp=1986 moves=25 props=[[2,0,0,352321536],[22,0,0,4],[23,0,0,76],[44,262144,0,0]] track={"cnt":24,"pnt":24,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
 cmd key m
 cmd key s
 rng rn2(12)=1 @mcalcmove mon.c:1164
@@ -360,6 +401,8 @@ rng rn2(70)=31 @maybe_generate_rnd_mon allmain.c:166
 rng rn2(2)=1 @exercise attrib.c:509
 rng rn2(100)=25 @regen_hp allmain.c:662
 rng rn2(73)=50 @moveloop_core allmain.c:360
+mon 75 movement=12
+hero moves=26 props=[[2,0,0,352321536],[22,0,0,3],[23,0,0,75],[44,262144,0,0]] track={"cnt":25,"pnt":25,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
 cmd key m
 cmd key s
 rng rnd(20)=16 @resist_conflict mondata.c:1612
@@ -382,3 +425,5 @@ msg You are turning into a human zombie.
 rng rn2(2)=0 @exercise attrib.c:509
 rng rn2(100)=94 @regen_hp allmain.c:662
 rng rn2(73)=16 @moveloop_core allmain.c:360
+mon 75 movement=0
+hero hp=1984 moves=27 props=[[2,0,0,352321536],[22,0,0,2],[23,0,0,74],[44,262144,0,0]] track={"cnt":26,"pnt":26,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
