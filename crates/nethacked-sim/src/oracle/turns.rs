@@ -363,6 +363,7 @@ pub fn replay_turns_from(t: &Trace, prepare: impl Fn(&mut SimulationWorld)) -> T
                 if s.actual.is_none() {
                     // the trace does not name `u.urooms`: they are those of her square
                     s.exp.world.hero_stands_in_rooms();
+                    super::deeds::arrive(&mut s.exp.world, t);
                     told_of_her_load(&mut s.exp.world);
                     prepare(s.actual.insert(s.exp.world.clone()));
                     s.actual = s.actual.as_ref().map(looked);

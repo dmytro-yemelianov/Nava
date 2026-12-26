@@ -68,7 +68,8 @@ impl SimulationWorld {
         }));
     }
 
-    /// The sort order is kept; the rest of a consultation is not ported.
+    /// The list goes on in the order chosen; the rest of a consultation is not
+    /// ported.
     // not modelled: doconsult after its offers (M8)
     // C: insight.c set_vanq_order
     pub(crate) fn answer_pages(&mut self, reply: Reply) -> Vec<GameEvent> {
@@ -78,19 +79,9 @@ impl SimulationWorld {
         match (q.ask, reply) {
             (PagesAsk::Consult { .. }, _) => self.entered_stub("doconsult"),
             (PagesAsk::SortOrder { modes }, Reply::Picks(picks)) => {
-                let current = self.options.vanq_sortmode;
-                let mut picked = picks.iter().filter_map(|(row, _)| modes.get(*row));
-                let first = picked.next().copied();
-                // the preselected entry is skipped for a second pick
-                let choice = match first {
-                    Some(mode) if mode == current => picked.next().copied().or(first),
-                    _ => first,
-                };
-                if let Some(mode) = choice {
-                    self.options.vanq_sortmode = mode;
-                }
+                return self.order_chosen(&modes, Some(picks));
             }
-            (PagesAsk::SortOrder { .. }, _) => {}
+            (PagesAsk::SortOrder { modes }, _) => return self.order_chosen(&modes, None),
         }
         Vec::new()
     }

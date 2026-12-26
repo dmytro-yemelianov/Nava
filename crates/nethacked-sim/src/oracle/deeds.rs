@@ -3,8 +3,11 @@
 //! read from the script itself. The dead, the born and the genocided come
 //! with the `vitals` lines.
 
-use nethacked_types::ConductTracker;
+use nethacked_data::achievements::{ACH_BGRM, ACH_MINE, ACH_SOKO};
+use nethacked_types::{BranchId, ConductTracker};
 
+use super::loader::script_of;
+use super::{Trace, TraceEvent};
 use crate::fruit::Fruit;
 use crate::world::SimulationWorld;
 
@@ -21,6 +24,44 @@ pub(super) fn stage(world: &mut SimulationWorld, script: &str) {
     }
 }
 
+/// `dnum` and `dlevel` of a level outside the main dungeon, where the loader
+/// puts the hero.
+fn level_begun(event: &TraceEvent) -> Option<(BranchId, usize)> {
+    let TraceEvent::State { tag, text } = event else {
+        return None;
+    };
+    let begun = text.strip_prefix("begin ").filter(|_| tag == "level")?;
+    let field = |key| begun.split(' ').find_map(|f| f.strip_prefix(key));
+    let (dnum, dlevel) = (field("dnum=")?, field("dlevel=")?);
+    let branch = *BranchId::ALL.get(dnum.parse::<usize>().ok()?)?;
+    let outside = branch != BranchId::DungeonsOfDoom;
+    outside.then_some((branch, dlevel.parse().ok()?))
+}
+
+/// A level teleport before the log brought the hero to her level: the news of
+/// that arrival is in her past.
+// C: part of do.c goto_level
+pub(super) fn arrive(world: &mut SimulationWorld, t: &Trace) {
+    let script = script_of(t.header.get("scenario").map_or("", String::as_str));
+    let mut before = script.lines().map(str::trim).take_while(|l| *l != "log on");
+    if !before.any(|l| l == "key ^V") {
+        return;
+    }
+    if let Some((dnum, dlevel)) = t.events.iter().find_map(level_begun) {
+        (world.current_branch, world.depth) = (dnum, dlevel);
+    }
+    let uz = world.u_uz();
+    if world.In_mines(uz) {
+        world.record_achievement(ACH_MINE as i8);
+    } else if uz.dnum == world.dungeon.topology.sokoban_dnum {
+        world.record_achievement(ACH_SOKO as i8);
+    } else if world.at_level(world.dungeon.topology.bigroom_level) {
+        world.record_achievement(ACH_BGRM as i8);
+    }
+    world.livelog_new_level();
+    world.reach_mine_town();
+}
+
 fn item_of(world: &mut SimulationWorld, item: &str) {
     let mut words = item.split_whitespace();
     let (Some(key), Some(value)) = (words.next(), words.next()) else {
@@ -29,7 +70,7 @@ fn item_of(world: &mut SimulationWorld, item: &str) {
     let number = value.parse::<i64>().unwrap_or(0);
     let history = &mut world.progress.history;
     match key {
-        "achievement" => achievement(world, number as i8),
+        "achievement" => world.record_achievement(number as i8),
         "minor_oracle" => history.minor_oracle = number != 0,
         "major_oracle" => history.major_oracle = number != 0,
         "read_tribute" => history.read_tribute = number != 0,
@@ -45,19 +86,6 @@ fn item_of(world: &mut SimulationWorld, item: &str) {
         "fruit" => new_fruit(world, &value.replace('_', " ")),
         // the state lines tell the rest
         _ => super::staged::item(world, key, value, words.next().and_then(|n| n.parse().ok())),
-    }
-}
-
-/// A rank's sign is the gender it was gained in; a repeat is not recorded.
-// C: insight.c record_achievement
-// not modelled: record_achievement's chronicle line (M8, card A1)
-fn achievement(world: &mut SimulationWorld, achidx: i8) {
-    let had = &mut world.progress.history.uachieved;
-    if !had
-        .iter()
-        .any(|a| a.unsigned_abs() == achidx.unsigned_abs())
-    {
-        had.push(achidx);
     }
 }
 

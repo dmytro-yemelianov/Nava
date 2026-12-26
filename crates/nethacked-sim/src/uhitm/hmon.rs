@@ -56,7 +56,6 @@ impl SimulationWorld {
     }
 
     /// C `hmon_hitmon`: the guts of `hmon`.
-    // not modelled: `first_weapon_hit`, a livelog line (M8)
     // C: uhitm.c hmon_hitmon
     fn hmon_hitmon(
         &mut self,
@@ -91,6 +90,9 @@ impl SimulationWorld {
             }
         }
         let pushes = self.hmon_throws_back(&mut hmd, mon, obj, unarmed, events);
+        if let Some(obj) = obj.filter(|obj| self.is_first_weapon_hit(&hmd, obj, blow.thrown)) {
+            self.first_weapon_hit(obj.id);
+        }
         self.hmon_hurts(&mut hmd, mon, blow, events);
         if hmd.offmap {
             self.with_migrant(m_id, |w, mon| {
@@ -104,6 +106,18 @@ impl SimulationWorld {
             hmd.destroyed = pushes && self.hero_knockback(mon, hmd.dmg as u32, events);
         }
         !hmd.destroyed
+    }
+
+    /// Whether the chronicle tells of this blow: of a joust it has told
+    /// already, and the caller has counted the hit.
+    // C: part of uhitm.c hmon_hitmon
+    fn is_first_weapon_hit(&self, hmd: &HitData, obj: &WeaponObj, thrown: Hmon) -> bool {
+        let id = Some(obj.id);
+        let wielded = self.uwep() == id || (self.uswapwep() == id && self.worn.twoweap());
+        let weapon = obj.class == ItemClass::Weapon || is_weptool(obj.class, obj.skill);
+        let by_hand = matches!(thrown, Hmon::Melee | Hmon::Applied);
+        let hurts = !hmd.already_killed && hmd.jousting == 0 && hmd.dmg > 0;
+        hurts && wielded && weapon && by_hand && self.conducts.weaphit <= 1
     }
 
     /// `hmon_hitmon` from the pet she hurt to the confusion out of her hands,

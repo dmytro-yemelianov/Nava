@@ -5,13 +5,14 @@ mod class;
 
 use nethacked_arena::ItemId;
 use nethacked_core::energy::NORMAL_SPEED;
+use nethacked_data::achievements::{LL_CONDUCT, LL_GENOCIDE};
 use nethacked_data::mondata::{
     is_demon, is_human, is_vampire, nonliving, type_is_pname, weirdnonliving,
 };
 use nethacked_data::monsters::{pmname, MonGender};
 use nethacked_data::role_tables::role_stats;
 use nethacked_data::{ItemKindId as K, MonsterDef, MonsterSpeciesId as M, Prop};
-use nethacked_i18n::{DeadInside, Messages};
+use nethacked_i18n::{makeplural, DeadInside, Messages};
 use nethacked_types::Buc;
 
 use super::Reading;
@@ -178,9 +179,10 @@ impl SimulationWorld {
             }
             Typed::None => {
                 // choosing "none" preserves genocideless conduct
-                // not modelled: livelog of the genocide declined (M8)
                 if let Some(m) = self.no_free_pass(how) {
                     self.genocide_kind(how, m, false, events);
+                } else {
+                    self.livelog_printf(LL_GENOCIDE, "declined to perform genocide");
                 }
                 return;
             }
@@ -302,7 +304,8 @@ impl SimulationWorld {
             true => "the ",
             false => "all ",
         };
-        // not modelled: livelog of the genocide (M8)
+        let kind = makeplural(self.neutral_name(m)); // whatever she imagines
+        self.livelog_genocide(&format!("({kind})"), &kind);
         self.genocide_slot(m);
         say(events, &Messages::wiped_out(which, &buf, self.locale));
         if killplayer {
@@ -317,6 +320,18 @@ impl SimulationWorld {
             }
         }
         self.kill_genocided_monsters(events);
+    }
+
+    /// The chronicle's line of a genocide, before the species goes: `first`
+    /// is how her first one names what `gone` names in the others.
+    // C: part of read.c do_genocide, do_class_genocide
+    fn livelog_genocide(&mut self, first: &str, gone: &str) {
+        if self.genocideless() {
+            let line = format!("performed {} first genocide {first}", self.uhis());
+            self.livelog_printf(LL_CONDUCT | LL_GENOCIDE, line);
+        } else {
+            self.livelog_printf(LL_GENOCIDE, format!("genocided {gone}"));
+        }
     }
 
     /// She named her own kind.

@@ -8,6 +8,7 @@ use nethacked_core::{adjalign, alignlim};
 use nethacked_data::props::intrinsic::{FROMOUTSIDE, INTRINSIC};
 use nethacked_data::{ItemKindId as K, Prop};
 use nethacked_dungeon::room::rtype::TEMPLE;
+use nethacked_i18n::monnam::mon_nam;
 use nethacked_i18n::{Messages, PriestThanks as T};
 use serde::{Deserialize, Serialize};
 
@@ -35,9 +36,8 @@ impl SimulationWorld {
         let rec = &self.arena.actors[priest];
         let coaligned = self.p_coaligned(rec);
         let strayed = self.alignment_record < 0;
-        // KMH, conduct: !u.uconduct.gnostic++
-        self.conducts.gnostic += 1;
-        // not modelled: the livelog of the first consultation (M8)
+        let who = self.in_english(|w| mon_nam(&w.monster_view(priest), w.locale));
+        self.rejected_atheism(&format!("by consulting with {who}")); // KMH, conduct
         let rec = &self.arena.actors[priest];
         if rec.is_fleeing || (!rec.mon.ispriest && coaligned && strayed) {
             let who = self.priest_monnam(rec, true);

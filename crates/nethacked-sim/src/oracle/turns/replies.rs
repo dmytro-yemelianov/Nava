@@ -80,7 +80,10 @@ pub(super) fn shop_reply<'a>(
 fn pages_reply<'a>(q: &PagesQuestion, answers: &mut impl Iterator<Item = &'a String>) -> Reply {
     match q.ask {
         PagesAsk::Consult { .. } => yes_no_quit(answers).unwrap_or(Reply::Quit),
-        PagesAsk::SortOrder { .. } => picked_rows(&q.rows, answers),
+        PagesAsk::SortOrder { .. } => match answers.next() {
+            Some(a) if a.starts_with("pick") => picked_rows(&q.rows, &mut std::iter::once(a)),
+            _ => Reply::Quit, // the menu was escaped
+        },
     }
 }
 

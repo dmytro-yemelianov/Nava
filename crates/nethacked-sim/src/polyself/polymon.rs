@@ -60,7 +60,6 @@ impl SimulationWorld {
     }
 
     /// `polymon` with C's `gs.sex_change_ok`, which only `polyself` sets.
-    // not modelled: the livelog of the first form (M8)
     // C: polyself.c polymon
     pub(crate) fn polymon_sexed(
         &mut self,
@@ -82,7 +81,10 @@ impl SimulationWorld {
             self.exercise(Attr::Wis, true, events);
             return 0;
         }
-        self.conducts.polyselfs += 1; // KMH, conduct
+        self.changed_form(|w| {
+            let name = w.form_name(&rules.monsters[mndx]);
+            format!(", becoming {}", nethacked_i18n::an(name))
+        });
         self.exercise(Attr::Con, false, events);
         self.exercise(Attr::Wis, true, events);
         let before = self.leave_form(&rules.monsters[mndx], events);

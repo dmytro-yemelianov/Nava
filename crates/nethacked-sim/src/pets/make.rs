@@ -6,9 +6,11 @@ use nethacked_data::mondata::is_domestic;
 use nethacked_data::roles::role_stats;
 use nethacked_data::ruleset::role_monster;
 use nethacked_data::{MonsterSpeciesId as M, PetType, RoleId};
+use nethacked_i18n::an;
 
 use crate::events::GameEvent;
 use crate::mon_types::MmFlags;
+use crate::monnam::mon_pmname;
 use crate::progress::A_CHA;
 use crate::world::SimulationWorld;
 
@@ -55,7 +57,6 @@ impl SimulationWorld {
     /// C `initedog(mtmp, everything)`: a pet, tame 10 if domestic and 5 if
     /// not, never less than it was; `everything` starts its training at the
     /// hero's charisma. It gets hungry in 1000 turns at the earliest.
-    // not modelled: the livelog of the first pet (M8)
     // C: dog.c initedog
     pub fn initedog(&mut self, mon: ActorId, everything: bool) {
         let minhungry = self.scheduler.turn as i64 + 1000;
@@ -88,6 +89,13 @@ impl SimulationWorld {
         // hungrytime might already be higher when taming magic affects an
         // already tame monster
         edog.hungrytime = edog.hungrytime.max(minhungry);
+        // the pet she starts with comes before the chronicle's first line
+        if !self.progress.history.chronicle.is_empty() {
+            let def = self.ruleset.monster_for_actor(&self.arena.actors[mon]);
+            let pet = an(&mon_pmname(def, &self.arena.actors[mon]));
+            let line = format!("obtained {} first pet ({pet})", self.uhis());
+            self.livelog_first(self.conducts.pets, |_| line);
+        }
         self.conducts.pets += 1;
     }
 

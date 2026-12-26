@@ -1,10 +1,12 @@
 //! What a hero should not eat: the conducts food breaks, her own kind, pets,
 //! and the flesh that kills at the first bite.
 
+use nethacked_arena::ItemId;
+use nethacked_data::achievements::LL_CONDUCT;
 use nethacked_data::mondata::{acidic, flesh_petrifies, slimeproof, vegan, vegetarian};
 use nethacked_data::props::intrinsic::FROMOUTSIDE;
 use nethacked_data::{ItemKindId as K, MonsterSpeciesId as M, Prop, RaceId, RoleId};
-use nethacked_i18n::{MealLine, Messages};
+use nethacked_i18n::{an, MealLine, Messages};
 
 use crate::afflict::KILLED_BY_AN;
 use crate::attributes::Attr;
@@ -31,19 +33,79 @@ impl SimulationWorld {
     /// C `eating_conducts(pd)`: a meal of `pd` that is no food object.
     // C: eat.c eating_conducts
     pub(crate) fn eating_conducts(&mut self, pd: Mndx, events: &mut Vec<GameEvent>) {
-        // not modelled: livelog_printf of the first of each (M8)
-        self.conducts.food += 1;
-        self.flesh_conducts(pd, events);
+        let name = self.neutral_name(pd).to_string();
+        let mut told = false; // C ll_conduct
+        self.first_food(&mut told, |_| format!("ate for the first time - {name}"));
+        let text = |_: &mut Self, what: &str| format!("{what} ({name}) for the first time");
+        self.flesh_conducts(pd, &mut told, text, events);
     }
 
-    /// The conducts the flesh of `pd` breaks.
-    pub(super) fn flesh_conducts(&mut self, pd: Mndx, events: &mut Vec<GameEvent>) {
+    /// The conducts the flesh of `pd` breaks; `text` makes the chronicle's
+    /// line of "consumed animal products" and of "tasted meat".
+    // C: part of eat.c eating_conducts, eatcorpse
+    pub(super) fn flesh_conducts(
+        &mut self,
+        pd: Mndx,
+        told: &mut bool,
+        text: impl Fn(&mut Self, &str) -> String,
+        events: &mut Vec<GameEvent>,
+    ) {
         let def = &self.ruleset.monsters[pd];
         let (no_vegan, no_vegetarian) = (!vegan(def), !vegetarian(def));
-        self.conducts.unvegan += u32::from(no_vegan);
-        if no_vegetarian {
-            self.violated_vegetarian(events);
+        if no_vegan {
+            self.first_unvegan(told, |w| text(w, "consumed animal products"));
         }
+        if no_vegetarian {
+            self.first_unvegetarian(told, |w| text(w, "tasted meat"), events);
+        }
+    }
+
+    /// `u.uconduct.food++` of a meal, and the chronicle's line of the first;
+    /// `told` is C's `ll_conduct`: this meal has a line already.
+    pub(crate) fn first_food(&mut self, told: &mut bool, text: impl FnOnce(&mut Self) -> String) {
+        let first = self.conducts.food == 0;
+        self.conducts.food += 1;
+        self.first_of_meal(first, told, text);
+    }
+
+    /// The same for `u.uconduct.unvegan++`.
+    pub(super) fn first_unvegan(
+        &mut self,
+        told: &mut bool,
+        text: impl FnOnce(&mut Self) -> String,
+    ) {
+        let first = self.conducts.unvegan == 0;
+        self.conducts.unvegan += 1;
+        self.first_of_meal(first, told, text);
+    }
+
+    /// The same for `violated_vegetarian`, which counts and comes after.
+    pub(super) fn first_unvegetarian(
+        &mut self,
+        told: &mut bool,
+        text: impl FnOnce(&mut Self) -> String,
+        events: &mut Vec<GameEvent>,
+    ) {
+        self.first_of_meal(self.conducts.unvegetarian == 0, told, text);
+        self.violated_vegetarian(events);
+    }
+
+    fn first_of_meal(
+        &mut self,
+        first: bool,
+        told: &mut bool,
+        text: impl FnOnce(&mut Self) -> String,
+    ) {
+        if first && !*told {
+            self.livelog_en(LL_CONDUCT, text);
+            *told = true;
+        }
+    }
+
+    /// "tasted meat for the first time, by eating a tripe ration".
+    pub(super) fn by_eating(&mut self, what: &str, otmp: ItemId) -> String {
+        let food = an(&self.food_xname(otmp, false));
+        format!("{what} for the first time, by eating {food}")
     }
 
     /// C `CANNIBAL_ALLOWED()`.

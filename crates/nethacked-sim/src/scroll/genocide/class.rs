@@ -3,6 +3,7 @@
 
 use nethacked_arena::ItemId;
 use nethacked_core::get_role_quest_config_or_default;
+use nethacked_data::achievements::LL_GENOCIDE;
 use nethacked_data::mondata::type_is_pname;
 use nethacked_data::{MonsterDef, MonsterSound, MonsterSpeciesId as M, RoleId};
 use nethacked_i18n::{Messages, NoSuchClass};
@@ -51,8 +52,10 @@ impl SimulationWorld {
                 say(events, Messages::genocide_nothing_typed(true, last, loc));
                 return self.ask_genocide_class(tries + 1, scroll, events);
             }
-            // not modelled: livelog of the class genocide declined (M8)
-            Typed::None => return,
+            Typed::None => {
+                let line = "declined to perform class genocide";
+                return self.livelog_printf(LL_GENOCIDE, line);
+            }
             Typed::List => {
                 self.list_genocided('g', events);
                 return self.ask_genocide_class(tries, scroll, events);
@@ -106,13 +109,17 @@ impl SimulationWorld {
         let kinds = self.ruleset.monsters.iter().enumerate();
         let kinds: Vec<Mndx> = kinds.filter(|(_, d)| of_class(d)).map(|(i, _)| i).collect();
         let (mut feel_dead, mut gameover) = (false, false);
+        let mut told = false; // C ll_done
         for i in kinds {
             let d = &self.ruleset.monsters[i];
             let name = self.neutral_name(i).to_string();
             // This check must be first since player monsters might have
             // G_GENOD or !G_GENO.
             if self.own_role_or_race(i) || (flagged(d, "geno") && !self.is_genod(i)) {
-                // not modelled: livelog of the class genocided (M8)
+                if !std::mem::replace(&mut told, true) {
+                    let gone = format!("class {}", class.unwrap_or(' '));
+                    self.livelog_genocide(&format!("({gone})"), &gone);
+                }
                 self.genocide_slot(i);
                 self.kill_genocided_monsters(events);
                 say(events, &Messages::wiped_out("all ", &name, self.locale));

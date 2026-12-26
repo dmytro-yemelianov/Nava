@@ -171,7 +171,10 @@ impl SimulationWorld {
             say(events, Messages::nothing_happens(self.locale));
             return;
         }
-        // not modelled: livelog of the first one (M8)
+        let his = self.uhis();
+        self.livelog_first(self.conducts.polypiles, |_| {
+            format!("polymorphed {his} first item")
+        });
         record_polypile(&mut self.conducts);
         let obj = self.poly_obj(obj, None, events);
         // a worn amulet that became one of change is used up as she wears it

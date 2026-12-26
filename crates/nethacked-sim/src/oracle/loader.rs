@@ -156,7 +156,7 @@ fn dungeon_of(seed: u64, mut game: SimulationWorld) -> Dungeon {
 }
 
 /// The scenario's script; "" when there is none.
-fn script_of(scenario: &str) -> String {
+pub(super) fn script_of(scenario: &str) -> String {
     let dir = concat!(
         env!("CARGO_MANIFEST_DIR"),
         "/../../scripts/oracle/scenarios"
