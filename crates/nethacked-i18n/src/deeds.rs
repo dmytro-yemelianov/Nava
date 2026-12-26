@@ -1,0 +1,230 @@
+//! Conducts and achievements (C insight.c `show_conduct`,
+//! `show_achievements`): what there is to tell, and its Ukrainian lines.
+//! English composes C's pieces through `enlght_line` in the engine.
+
+use crate::counts::uk_n;
+use crate::{Locale, Messages};
+
+/// Something the hero did or held to; `u32` is how many times.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Deed {
+    /// Rerolling was off, or the times the character was rerolled.
+    Rerolled(Option<u32>),
+    BornBlind,
+    BornDeaf,
+    /// She started with nothing, and whether she carries something now.
+    Pauper {
+        carrying: bool,
+    },
+    Nudist,
+    Foodless,
+    Vegan,
+    Vegetarian,
+    Atheist,
+    WieldedHits(u32),
+    Pacifist,
+    Literate(u32),
+    Petless,
+    Genocides(u32),
+    Polypiles(u32),
+    Polyselfs(u32),
+    Wishes {
+        all: u32,
+        artifacts: u32,
+    },
+    NoArtifactWished,
+    SokobanCheats(u32),
+}
+
+/// What an achievement needs besides its number.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct Achieved<'a> {
+    /// C `ACH_`, without the sign of a woman's rank.
+    pub number: u8,
+    /// She has the thing it is about.
+    pub has: bool,
+    pub ascended: bool,
+    /// The title of a rank.
+    pub rank: &'a str,
+}
+
+/// "Ви ще не ..." while the game goes on, "Ви так і не ..." once it is over.
+fn never(past: bool, what: &str) -> String {
+    let how = if past { "так і" } else { "ще" };
+    format!("Ви {how} не {what}")
+}
+
+/// The present for a game that goes on, the past for one that is over.
+fn now(past: bool, present: &str, over: &str) -> String {
+    format!("Ви {}", if past { over } else { present })
+}
+
+fn times(n: u32) -> String {
+    Messages::n_times(n.into(), Locale::Uk)
+}
+
+/// C's "used %ld wish%s" with how many were for artifacts.
+fn wishes(all: u32, artifacts: u32) -> String {
+    let used = uk_n(all.into(), "бажання", "бажання", "бажань");
+    let forms = ("артефакт", "артефакти", "артефактів");
+    let of = match artifacts {
+        0 => return format!("Ви використали {used}"),
+        1 if all == 1 => " (на артефакт)".to_string(),
+        2 if all == 2 => " (обидва на артефакти)".to_string(),
+        n if n == all => " (усі на артефакти)".to_string(),
+        n => format!(" ({})", uk_n(n.into(), forms.0, forms.1, forms.2)),
+    };
+    format!("Ви використали {used}{of}")
+}
+
+impl Messages {
+    /// `logdeadmon`'s " (2nd time)", nothing for the first.
+    // C: part of mon.c logdeadmon
+    pub fn nth_time(n: i64) -> String {
+        match n {
+            1 => String::new(),
+            _ => format!(" ({n}{} time)", crate::ending::ordin(n)),
+        }
+    }
+
+    /// `maybe_finish_sokoban`'s "completed 2nd Sokoban level".
+    // C: part of trap.c maybe_finish_sokoban
+    pub fn completed_sokoban_level(n: i64) -> String {
+        format!("completed {n}{} Sokoban level", crate::ending::ordin(n))
+    }
+
+    pub fn conduct_title(locale: Locale) -> &'static str {
+        match locale {
+            Locale::En => "Voluntary challenges:",
+            Locale::Uk => "Добровільні обітниці:",
+        }
+    }
+
+    // C: insight.c show_conduct
+    pub fn conduct_uk(deed: Deed, past: bool) -> String {
+        let line = match deed {
+            Deed::Rerolled(None) => "Повторне створення персонажа було вимкнене".into(),
+            Deed::Rerolled(Some(0)) => "Персонажа не створювали повторно".into(),
+            Deed::Rerolled(Some(n)) => format!("Персонажа створювали повторно {}", times(n)),
+            Deed::BornBlind => now(past, "сліпі від народження", "були сліпі від народження"),
+            Deed::BornDeaf => now(past, "глухі від народження", "були глухі від народження"),
+            Deed::Pauper { carrying: false } if !past => "Ви не маєте жодного майна".into(),
+            Deed::Pauper { .. } => "Ви почали без жодного майна".into(),
+            Deed::Nudist => now(past, "віддано ходите голяка", "віддано ходили голяка"),
+            Deed::Foodless => now(past, "обходитеся без їжі", "обходилися без їжі"),
+            Deed::Vegan => {
+                let diet = "суворої веганської дієти";
+                now(past, "дотримуєтеся ", "дотримувалися ") + diet
+            }
+            Deed::Vegetarian => now(past, "вегетаріанець", "були вегетаріанцем"),
+            Deed::Atheist => now(past, "атеїст", "були атеїстом"),
+            Deed::WieldedHits(0) => never(past, "вдарили зброєю в руках"),
+            Deed::WieldedHits(n) => format!("Ви вдарили зброєю в руках {}", times(n)),
+            Deed::Pacifist => now(past, "пацифіст", "були пацифістом"),
+            Deed::Literate(0) => now(past, "неписьменні", "були неписьменним"),
+            Deed::Literate(n) => format!("Ви читали чи гравіювали {}", times(n)),
+            Deed::Petless => never(past, "мали улюбленця"),
+            Deed::Genocides(0) => "Ви ніколи не винищували чудовиськ".into(),
+            Deed::Genocides(n) => {
+                format!("Ви винищили {}", uk_n(n.into(), "вид", "види", "видів"))
+            }
+            Deed::Polypiles(0) => "Ви ніколи не перетворювали предметів".into(),
+            Deed::Polypiles(n) => {
+                let items = uk_n(n.into(), "предмет", "предмети", "предметів");
+                format!("Ви перетворили {items}")
+            }
+            Deed::Polyselfs(0) => "Ви ніколи не змінювали подоби".into(),
+            Deed::Polyselfs(n) => format!("Ви змінили подобу {}", times(n)),
+            Deed::Wishes { all: 0, .. } => "Ви не використали жодного бажання".into(),
+            Deed::Wishes { all, artifacts } => wishes(all, artifacts),
+            Deed::NoArtifactWished => "Ви не бажали жодного артефакту".into(),
+            Deed::SokobanCheats(0) => "Ви не порушили жодного особливого правила Сокобану".into(),
+            Deed::SokobanCheats(n) => {
+                format!("Ви порушили особливі правила Сокобану {}", times(n))
+            }
+        };
+        format!(" {line}.")
+    }
+
+    pub fn achievements_title(n: usize, locale: Locale) -> &'static str {
+        match (locale, n) {
+            (Locale::En, 1) => "Achievement:",
+            (Locale::En, _) => "Achievements:",
+            (Locale::Uk, _) => "Досягнення:",
+        }
+    }
+
+    // C: insight.c show_achievements
+    pub fn achievement_uk(a: Achieved<'_>, past: bool) -> String {
+        use nethacked_data::achievements::*;
+        let relic = |what: &str| match (a.has, past) {
+            (true, false) => format!("Ви маєте {what}"),
+            (true, true) => format!("Ви мали {what}"),
+            (false, _) => format!("Ви тримали в руках {what}"),
+        };
+        let line = match a.number {
+            ACH_BLND => now(past, "досліджуєте наосліп", "досліджували наосліп"),
+            ACH_NUDE => now(
+                past,
+                "обходитеся без обладунків",
+                "обходилися без обладунків",
+            ),
+            ACH_MINE => "Ви ввійшли до Гном'ячих Копалень".into(),
+            ACH_TOWN => "Ви ввійшли до Шахтарського містечка".into(),
+            ACH_SHOP => "Ви ввійшли до крамниці".into(),
+            ACH_TMPL => "Ви ввійшли до храму".into(),
+            ACH_ORCL => "Ви порадилися з Дельфійським Оракулом".into(),
+            ACH_NOVL => "Ви читали роман про Дискосвіт".into(),
+            ACH_SOKO => "Ви ввійшли до Сокобану".into(),
+            ACH_SOKO_PRIZE => "Ви пройшли Сокобан".into(),
+            ACH_MINE_PRIZE => "Ви пройшли Гном'ячі Копальні".into(),
+            ACH_BGRM => "Ви ввійшли до Великої зали".into(),
+            ACH_MEDU => "Ви перемогли Медузу".into(),
+            ACH_TUNE => "Ви вивчили мелодію, що відчиняє й зачиняє звідний міст Замку".into(),
+            ACH_BELL => relic("Дзвін Відкриття"),
+            ACH_HELL => "Ви ввійшли до Геєни".into(),
+            ACH_CNDL => relic("Канделябр Виклику"),
+            ACH_BOOK => relic("Книгу Мертвих"),
+            ACH_INVK => "Ви здобули доступ до Святилища Молоха".into(),
+            ACH_AMUL if past && a.ascended => "Ви доправили Амулет Єндора".into(),
+            ACH_AMUL if a.has => relic("Амулет Єндора"),
+            ACH_AMUL => "Ви здобули Амулет Єндора".into(),
+            ACH_ENDG => "Ви досягли Стихійних Планів".into(),
+            ACH_ASTR => "Ви досягли Астрального Плану".into(),
+            ACH_UWIN => return " Ви вознеслися!".into(),
+            ACH_RNK1..=ACH_RNK8 => {
+                let title = Messages::rank_title(a.rank, Locale::Uk);
+                format!("Ви здобули звання «{title}»")
+            }
+            n => return format!(" [Неочікуване досягнення №{n}.]"),
+        };
+        format!(" {line}.")
+    }
+
+    pub fn chronicle_empty(locale: Locale) -> &'static str {
+        match locale {
+            Locale::En => "No chronicled events.",
+            Locale::Uk => "У літописі нічого немає.",
+        }
+    }
+
+    /// C `show_gamelog`: `last` at the end of the game.
+    pub fn chronicle_title(last: bool, locale: Locale) -> &'static str {
+        match (locale, last) {
+            (Locale::En, true) => "Major events:",
+            (Locale::En, false) => "Logged events:",
+            (Locale::Uk, true) => "Головні події:",
+            (Locale::Uk, false) => "Записані події:",
+        }
+    }
+
+    /// The heading above the turns, or what an empty page says.
+    pub fn chronicle_heading(any: bool, locale: Locale) -> &'static str {
+        match (locale, any) {
+            (Locale::En, true) => " Turn",
+            (Locale::En, false) => " none",
+            (Locale::Uk, true) => " Хід",
+            (Locale::Uk, false) => " немає",
+        }
+    }
+}

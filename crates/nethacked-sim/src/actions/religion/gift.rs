@@ -2,6 +2,7 @@
 //! spell (`give_spell`).
 
 use nethacked_arena::ItemId;
+use nethacked_data::achievements::{LL_ARTIFACT, LL_DIVINEGIFT};
 use nethacked_data::ItemKindId as K;
 use nethacked_i18n::Messages;
 use nethacked_types::Buc;
@@ -19,7 +20,7 @@ const GIFT_KNOWN: u32 = ONAME_GIFT | ONAME_KNOW_ARTI;
 
 impl SimulationWorld {
     /// C `bestow_artifact(max_giftvalue)`: whether an artifact lies at her feet now.
-    // not modelled: wizard mode's "Gift an artifact?" and the livelog (M8)
+    // not modelled: wizard mode's "Gift an artifact?" (M8b)
     // C: pray.c bestow_artifact
     pub(super) fn bestow_artifact(
         &mut self,
@@ -47,6 +48,11 @@ impl SimulationWorld {
         self.gods.ugifts += 1;
         self.gods.ublesscnt = self.rnz(300 + 50 * nartifacts);
         self.exercise(Attr::Wis, true, events);
+        let god = self.align_gname(Some(self.hero_alignment()));
+        let art = self.get_artifact(otmp).map(|a| &self.ruleset.artifacts[a]);
+        let name = art.map_or(String::new(), |a| self.artiname(a));
+        let line = format!("was bestowed with {name} by {god}");
+        self.livelog_printf(LL_DIVINEGIFT | LL_ARTIFACT, line);
         // make sure we can use this weapon
         let skill = weapon_type(self.weapon_obj(otmp).as_ref());
         self.unrestrict_weapon_skill(skill.map_or(0, |s| s as i32), events);

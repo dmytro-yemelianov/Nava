@@ -2,8 +2,10 @@
 //! feet (`at_your_feet`).
 
 use nethacked_arena::ItemId;
+use nethacked_data::achievements::{LL_ARTIFACT, LL_DIVINEGIFT, LL_SPOILER};
 use nethacked_data::props::intrinsic::FROMOUTSIDE;
 use nethacked_data::{ItemKindId as K, Prop, RoleId};
+use nethacked_i18n::grammar::s_suffix;
 use nethacked_i18n::{makeplural, Messages, PrayerLine, ThroneLine};
 use nethacked_types::{Alignment, ItemClass, Skill};
 use nethacked_types::{ONAME_GIFT, ONAME_KNOW_ARTI};
@@ -47,7 +49,6 @@ impl SimulationWorld {
     }
 
     /// C `gcrownu()`: the god crowns the hero, and arms her.
-    // not modelled: the livelog of the title and of the gift (M8)
     // C: pray.c gcrownu
     pub(super) fn gcrownu(&mut self, events: &mut Vec<GameEvent>) {
         self.crowning_intrinsics();
@@ -63,21 +64,26 @@ impl SimulationWorld {
         };
         let in_hand = self.u_wield_art(art);
         let already_exists = self.exist_artifact(art);
-        let title = match align {
-            Alignment::Lawful => 1,
-            Alignment::Neutral => 2,
-            _ => 3,
-        };
-        self.plight.uevent.uhand_of_elbereth = title;
-        match align {
-            Alignment::Lawful => self.god_says(PrayerLine::HandOfElbereth, events),
-            Alignment::Neutral => self.god_says(PrayerLine::EnvoyOfBalance, events),
+        let god = self.align_gname(Some(align)); // u_gname()
+        let (title, titled) = match align {
+            Alignment::Lawful => {
+                self.god_says(PrayerLine::HandOfElbereth, events);
+                (1, format!("was crowned \"The Hand of Elbereth\" by {god}"))
+            }
+            Alignment::Neutral => {
+                self.god_says(PrayerLine::EnvoyOfBalance, events);
+                (2, format!("became {} Envoy of Balance", s_suffix(&god)))
+            }
             _ => {
                 let souls = (!already_exists || in_hand) && class_gift.is_none();
                 let words = Messages::chosen_for_my_glory(souls, self.locale);
                 say(events, &Messages::verbalize(words, self.locale));
+                let what = if souls { "steal souls" } else { "take lives" };
+                (3, format!("was chosen to {what} for the Glory of {god}"))
             }
-        }
+        };
+        self.plight.uevent.uhand_of_elbereth = title;
+        self.livelog_printf(LL_DIVINEGIFT, titled);
         if let Some(book) = class_gift {
             obj = Some(self.crowned_with_book(book, events));
             // when getting a new book for known spell, enhance currently
@@ -165,6 +171,7 @@ impl SimulationWorld {
     // C: part of `gcrownu` (pray.c)
     fn crowned_with_book(&mut self, book: K, events: &mut Vec<GameEvent>) -> ItemId {
         let obj = self.mksobj(book, true, false);
+        let name = self.in_english(|w| w.actualoname(obj));
         self.bless(obj);
         self.arena.items[obj].obj.bknown = true; // ok to skip set_bknown()
         self.observe_object(obj);
@@ -172,6 +179,10 @@ impl SimulationWorld {
         self.at_your_feet(&what, events);
         self.dropy(obj, events);
         self.gods.ugifts += 1;
+        // no artifact, but told of like one; a spoiler, for she may not have
+        // identified the book yet
+        let flags = LL_DIVINEGIFT | LL_ARTIFACT | LL_SPOILER;
+        self.livelog_printf(flags, format!("was bestowed with {name}"));
         obj
     }
 
@@ -184,12 +195,16 @@ impl SimulationWorld {
         }) else {
             return;
         };
+        let sword = self.in_english(|w| w.simpleonames(obj)); // before transformation
         if !self.blind() {
             self.pray_say(PrayerLine::SwordShines, events);
         }
         self.oname_artifact(obj, "ART_EXCALIBUR", ONAME_GIFT | ONAME_KNOW_ARTI, events);
         if self.is_art(Some(obj), "ART_EXCALIBUR") {
             self.gods.ugifts += 1;
+            let his = self.uhis();
+            let line = format!("had {his} wielded {sword} transformed into Excalibur");
+            self.livelog_printf(LL_DIVINEGIFT | LL_ARTIFACT, line);
         }
     }
 
@@ -227,6 +242,11 @@ impl SimulationWorld {
         self.at_your_feet(line.text(self.locale), events);
         self.dropy(obj, events);
         self.gods.ugifts += 1;
+        let name = self.in_english(|w| w.bare_artifactname_observe(obj));
+        self.livelog_printf(
+            LL_DIVINEGIFT | LL_ARTIFACT,
+            format!("was bestowed with {name}"),
+        );
         obj
     }
 

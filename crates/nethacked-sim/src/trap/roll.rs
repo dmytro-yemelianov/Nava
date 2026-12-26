@@ -1,7 +1,9 @@
 //! Where a rolling boulder trap keeps its boulder, and Sokoban's rules
 //! (trap.c), card T3.
 
+use nethacked_data::achievements::{LL_DUMP, LL_MINORAC};
 use nethacked_data::ItemKindId as K;
+use nethacked_i18n::Messages;
 use nethacked_types::{Coord, TrapRecord, TrapType, TrapVl};
 
 use super::pits::{is_hole, DIRS};
@@ -132,7 +134,6 @@ impl SimulationWorld {
 
     /// C `maybe_finish_sokoban()`: with its last pit or hole gone the level
     /// is solved, and its rules hold no longer. The hero's own do not count.
-    // not modelled: livelog_printf of the solved level (M8)
     // C: trap.c maybe_finish_sokoban
     #[allow(clippy::ptr_arg)] // C has a line to come here
     pub(crate) fn maybe_finish_sokoban(&mut self, _events: &mut Vec<GameEvent>) {
@@ -140,6 +141,12 @@ impl SimulationWorld {
             |t: &TrapRecord| !t.madeby_u && matches!(t.trap_type, TrapType::Pit | TrapType::Hole);
         if self.sokoban_rules() && !self.in_mklev && !self.level.traps.values().any(left) {
             self.level.flags.sokoban_rules = false;
+            // as players count them: 1 the level of entry, 4 the top
+            let uz = self.u_uz();
+            let entry = self.dungeon.dungeons[uz.dnum as usize].entry_lev;
+            let sokonum = i64::from(entry) - i64::from(uz.dlevel) + 1;
+            let line = Messages::completed_sokoban_level(sokonum);
+            self.livelog_printf(LL_MINORAC | LL_DUMP, line);
         }
     }
 }

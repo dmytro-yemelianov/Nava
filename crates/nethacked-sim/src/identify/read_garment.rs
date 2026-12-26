@@ -1,7 +1,6 @@
 //! Reading what is written on a shirt or an apron (C `read.c`).
 
 use nethacked_arena::{ItemId, ItemRecord};
-use nethacked_core::conducts::record_read;
 use nethacked_core::energy::NORMAL_SPEED;
 use nethacked_core::ArmorSlot;
 use nethacked_data::ItemKindId as K;
@@ -81,7 +80,10 @@ impl SimulationWorld {
             say(events, &line);
             return true;
         }
-        record_read(&mut self.conducts);
+        self.became_literate(match otyp {
+            Some(K::T_SHIRT) => "reading a T-shirt",
+            _ => "reading an apron",
+        });
         let Some((text, cnt, seed)) = self.garment_text(&item) else {
             return true;
         };

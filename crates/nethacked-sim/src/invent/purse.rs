@@ -3,7 +3,6 @@
 //! the pack. The commands whose object it is come here as `ActionAst::Gold`.
 
 use nethacked_arena::{ItemId, ItemLocation, ItemRecord, ObjState};
-use nethacked_core::conducts::record_read;
 use nethacked_core::energy::NORMAL_SPEED;
 use nethacked_core::GoldUse;
 use nethacked_data::{ItemKindId as K, Prop};
@@ -174,7 +173,7 @@ impl SimulationWorld {
         for line in Messages::zorkmid_reads(self.blind(), self.locale) {
             say(events, line);
         }
-        record_read(&mut self.conducts);
+        self.became_literate("reading a coin's engravings");
         true
     }
 

@@ -107,10 +107,10 @@ impl SimulationWorld {
     }
 
     /// C `dopray()` once she is sure.
-    // not modelled: the livelog, and "Force the gods to be pleased?" of wizard mode (M8)
+    // not modelled: "Force the gods to be pleased?" of wizard mode (M8b)
     // C: pray.c dopray
     pub(crate) fn dopray(&mut self, events: &mut Vec<GameEvent>) {
-        nethacked_core::conducts::record_altar_action(&mut self.conducts);
+        self.rejected_atheism("with a prayer");
         // set up p_type and p_alignment
         if !self.can_pray(true, events) {
             return;

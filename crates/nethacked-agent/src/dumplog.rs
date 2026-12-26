@@ -6,7 +6,9 @@ use nethacked_sim::{EndHow, GameEnd, SimulationWorld};
 use nethacked_types::{Alignment, Locale};
 
 use crate::arms::skill_lines;
-use crate::endpages::{attributes_page, conduct_page, overview_page, vanquished_page};
+use crate::endpages::{
+    attributes_page, conduct_page, lines_of_events, overview_page, vanquished_page,
+};
 use crate::rip::{death_text, hero_name, summary, tombstone};
 use crate::save::Greeting;
 use crate::session::AgentSession;
@@ -35,6 +37,8 @@ impl AgentSession {
         ]);
         out.extend(self.inventory_page(true));
         out.extend(attributes_page(w, end));
+        out.push(String::new());
+        out.extend(lines_of_events(vec![w.show_gamelog(true)]));
         out.push(String::new());
         out.extend(spells(w));
         out.extend(skills(w));

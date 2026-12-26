@@ -2,6 +2,7 @@
 //! `check_special_room`): the shops she leaves and enters, and the messages of the
 //! other special rooms.
 
+use nethacked_data::achievements::ACH_TOWN;
 use nethacked_data::MonsterSpeciesId as M;
 use nethacked_dungeon::room::rtype::{
     ANTHOLE, BARRACKS, BEEHIVE, COCKNEST, COURT, DELPHI, LEPREHALL, MORGUE, OROOM, SHOPBASE, SWAMP,
@@ -18,7 +19,6 @@ impl SimulationWorld {
     /// C `check_special_room(newlev)`: the hero's rooms after a move: the shop she
     /// left, the shop and the special rooms she entered. C reads where she was from `u`;
     /// so does this, and `from` and `to` of the engine's callers go unread.
-    // not modelled: the achievement of Mine Town, record_achievement(ACH_TOWN), by `In_mines` and `in_town` (M8)
     // C: hack.c check_special_room
     pub fn check_special_room(&mut self, newlev: bool, _from: Coord, _to: Coord) -> Vec<GameEvent> {
         let mut events = Vec::new();
@@ -26,6 +26,8 @@ impl SimulationWorld {
         if self.hero_rooms.ushops0[0] != 0 {
             self.u_left_shop(self.hero_rooms.ushops_left, newlev, &mut events);
         }
+        // looked for before the return, as two of the towns are no rooms
+        self.reach_mine_town();
         let (uentered, ushops_entered) = (self.hero_rooms.uentered, self.hero_rooms.ushops_entered);
         if uentered[0] == 0 && ushops_entered[0] == 0 {
             return events; // no entrance messages necessary
@@ -38,6 +40,18 @@ impl SimulationWorld {
             self.entered_special_room(i32::from(ptr) - i32::from(ROOMOFFSET), &mut events);
         }
         events
+    }
+
+    // C: part of hack.c check_special_room
+    pub(crate) fn reach_mine_town(&mut self) {
+        if self.level.flags.has_town
+            && !self.achieveo.minetn_reached
+            && self.In_mines(self.u_uz())
+            && self.in_town(self.hero_coord())
+        {
+            self.record_achievement(ACH_TOWN as i8);
+            self.achieveo.minetn_reached = true;
+        }
     }
 
     /// C `check_special_room`'s loop: the room `roomno` the hero entered gives its

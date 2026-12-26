@@ -185,9 +185,11 @@ impl SimulationWorld {
         if self.unchanging() || self.youmonst_data().is_some_and(|d| d.glyph == 'm') {
             return;
         }
-        // not modelled: livelog_printf of the first change of form (M8)
-        self.conducts.polyselfs += 1; // you're changing form
         let orange = self.hallucination();
+        self.changed_form(|_| match orange {
+            true => " by mimicking an orange".into(),
+            false => " by mimicking a pile of gold".into(),
+        });
         say(events, MealLine::TemptedToMimic(orange).text(self.locale));
         if self.usteed().is_some() {
             self.dismount_steed(Dismount::Fell, events); // a pile of gold can't ride

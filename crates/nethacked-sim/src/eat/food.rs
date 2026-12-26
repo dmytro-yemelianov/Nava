@@ -173,8 +173,7 @@ impl SimulationWorld {
                 let truth = self.bcsign(otmp);
                 self.outrumor(truth, events);
                 if !self.blind() {
-                    // not modelled: livelog_printf of the first text read (M8)
-                    self.conducts.literate += 1;
+                    self.became_literate("reading the fortune inside a cookie");
                 }
             }
             Some(K::LUMP_OF_ROYAL_JELLY) => self.eaten_royal_jelly(cursed, events),

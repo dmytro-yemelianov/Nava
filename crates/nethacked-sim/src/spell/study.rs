@@ -2,7 +2,6 @@
 //! turns, teaches a spell or refreshes one, and wears the book out.
 
 use nethacked_arena::ItemId;
-use nethacked_core::conducts::record_read;
 use nethacked_core::energy::NORMAL_SPEED;
 use nethacked_data::mondata::eyecount;
 use nethacked_data::{objclass, ItemKindId as K};
@@ -354,7 +353,7 @@ impl SimulationWorld {
         // novel conduct is handled in read_tribute
         let aside = [K::SPE_BOOK_OF_THE_DEAD, K::SPE_NOVEL, K::SPE_BLANK_PAPER];
         if self.otyp(book).is_none_or(|otyp| !aside.contains(&otyp)) {
-            record_read(&mut self.conducts);
+            self.became_literate("reading a book");
         }
         if self.study_book(book, events) {
             self.scheduler.hero_act(NORMAL_SPEED);

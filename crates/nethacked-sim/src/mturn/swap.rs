@@ -212,7 +212,6 @@ impl SimulationWorld {
     /// What the square does to the monster that was put there: water and
     /// lava, then the trap. A death is the hero's kill, with `rn2(4)` for the
     /// guilt (hack.c:2213).
-    // not modelled: livelog (M8)
     // C: hack.c domove_swap_with_pet
     fn swapped_into_danger(&mut self, mon: ActorId, events: &mut Vec<GameEvent>) {
         let victim = self.arena.actors[mon].clone();
@@ -230,7 +229,7 @@ impl SimulationWorld {
                 self.adjalign_with(-3, lim);
             }
             MTrap::Killed => {
-                nethacked_core::conducts::record_kill(&mut self.conducts);
+                self.has_killed();
                 // C: hack.c:2202 `experience(mtmp, mvitals[mndx].died)`
                 let nk = self
                     .monsndx(mon)

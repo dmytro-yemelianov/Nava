@@ -245,8 +245,7 @@ impl SimulationWorld {
     /// handling, and nutrition.
     // C: part of eat.c consume_tin
     fn eat_spinach(&mut self, tin: ItemId, events: &mut Vec<GameEvent>) {
-        // not modelled: livelog_printf of the first of each (M8)
-        self.conducts.food += 1;
+        self.first_food(&mut false, |_| "ate for the first time (spinach)".into());
         let cursed = self.arena.items[tin].buc == Buc::Cursed;
         if !cursed {
             let who = if self.hallucination() {

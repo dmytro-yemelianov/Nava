@@ -1,7 +1,11 @@
 //! The lists and pages the hero asks for (C insight.c): the writer of
 //! enlightenment lines, the sort order's menu and the commands.
 
+mod achievements;
+mod chronicle;
+mod deeds;
 mod enlightenment;
+mod firsts;
 
 pub use enlightenment::Enlightenment;
 
@@ -28,7 +32,7 @@ impl SimulationWorld {
         &mut self,
         action: ActionAst,
         menu: bool,
-        events: &mut [GameEvent],
+        events: &mut Vec<GameEvent>,
     ) {
         match action {
             ActionAst::Attributes => self.doattributes(events),
@@ -44,25 +48,9 @@ impl SimulationWorld {
         self.entered_stub("doattributes");
     }
 
-    // not modelled: doconduct, the page of conducts (M8)
-    fn doconduct(&mut self, _events: &mut [GameEvent]) {
-        self.entered_stub("doconduct");
-    }
-
     // not modelled: dovanquished, list_vanquished (M8)
     fn dovanquished(&mut self, _menu: bool, _events: &mut [GameEvent]) {
         self.entered_stub("dovanquished");
-    }
-
-    /// Her achievement `achidx`, negative for a rank title of a female hero.
-    // not modelled: record_achievement, the list and its line in the chronicle (M8)
-    pub fn record_achievement(&mut self, _achidx: i8) {
-        self.entered_stub("record_achievement");
-    }
-
-    // not modelled: do_gamelog, the chronicle's page (M8)
-    fn do_gamelog(&mut self, _events: &mut [GameEvent]) {
-        self.entered_stub("do_gamelog");
     }
 
     /// The menu of the orders of vanquished and genocided types; the answer

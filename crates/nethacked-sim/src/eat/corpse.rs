@@ -102,8 +102,8 @@ impl SimulationWorld {
         let glob = self.otyp(otmp) != Some(K::CORPSE);
         let slime = self.ruleset.monsters[mnum].id == Some(M::GREEN_SLIME) && self.meal_slimes();
         let stones = self.meal_petrifies(mnum);
-        // not modelled: livelog_printf of the first of each (M8)
-        self.flesh_conducts(mnum, events);
+        // C's own ll_conduct, apart from doeat's
+        self.flesh_conducts(mnum, &mut false, |w, what| w.by_eating(what, otmp), events);
         let mut rotted = 0;
         if !self.nonrotting_corpse(mnum) {
             let luck = self.rn2(20);

@@ -150,12 +150,15 @@ impl SimulationWorld {
     }
 
     /// `bhito` of polymorph.
-    // not modelled: livelog_printf of the first one (M8)
     // C: part of zap.c bhito
     fn bhito_polymorph(&mut self, obj: ItemId, otmp: ItemId, events: &mut Vec<GameEvent>) -> Hit {
         if self.obj_unpolyable(obj) {
             return (0, false);
         }
+        let his = self.uhis();
+        self.livelog_first(self.conducts.polypiles, |_| {
+            format!("polymorphed {his} first object")
+        });
         self.conducts.polypiles += 1; // KMH, conduct
         if self.otyp(obj).is_some_and(is_box) {
             self.boxlock(obj, otmp, events);

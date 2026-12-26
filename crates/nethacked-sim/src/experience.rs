@@ -3,8 +3,9 @@
 //! and Pw part of `u_init.c`, `wizcmds.c wiz_level_change`, and the gain-level
 //! effects of a potion (`potion.c`); the wraith corpse's is in `eat.rs`.
 
+use nethacked_data::achievements::LL_MINORAC;
 use nethacked_data::props::intrinsic::{FROMEXPER, FROMOUTSIDE, FROMRACE, INTRINSIC};
-use nethacked_data::roles::{rank_of, role_stats, Advance, LevelAbility};
+use nethacked_data::roles::{rank_of, role_stats, xlev_to_rank, Advance, LevelAbility};
 use nethacked_data::Prop;
 use nethacked_data::{RaceId, RoleId};
 use nethacked_i18n::Messages;
@@ -207,6 +208,7 @@ impl SimulationWorld {
         if level >= MAXULEV {
             return;
         }
+        let peak = self.progress.level_peak;
         let p = &mut self.progress;
         p.exp = if incr {
             p.exp.min(newuexp(level + 1) - 1)
@@ -222,6 +224,23 @@ impl SimulationWorld {
             &Messages::welcome_level(back, level + 1, self.locale),
         );
         self.adjabil_into(level, level + 1, events);
+        self.livelog_level_gained(level + 1, peak);
+    }
+
+    /// The achievement of a new rank, which has its own line, or the line of a
+    /// new level; `peak` is C's `u.ulevelpeak`, the highest before this one.
+    // C: part of exper.c pluslvl
+    fn livelog_level_gained(&mut self, level: u32, peak: u32) {
+        let old_ach_cnt = self.progress.history.uachieved.len();
+        let newrank = xlev_to_rank(level);
+        if newrank > xlev_to_rank(level - 1) {
+            self.record_achievement(self.achieve_rank(newrank));
+        }
+        if self.progress.history.uachieved.len() == old_ach_cnt {
+            let re = if level <= peak { "re" } else { "" };
+            let line = format!("{re}gained experience level {level}");
+            self.livelog_printf(LL_MINORAC, line);
+        }
     }
 
     /// C `losexp(drainer)`; `None` is C's null drainer (divine anger),
@@ -244,11 +263,13 @@ impl SimulationWorld {
         if level > 1 {
             self.set_hero_level(level - 1);
             self.adjabil_into(level, level - 1, events);
+            self.livelog_printf(LL_MINORAC, format!("lost experience level {level}"));
         } else {
             if drainer.is_some_and(|d| self.drained_to_death(d, events)) {
                 return true;
             }
             self.progress.exp = 0;
+            self.livelog_printf(LL_MINORAC, "lost all experience");
         }
         let level = self.hero_level();
         let num = increment(&self.progress.hp_increments, level);

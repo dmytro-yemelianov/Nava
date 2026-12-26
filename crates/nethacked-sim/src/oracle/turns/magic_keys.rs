@@ -130,6 +130,7 @@ fn extended_magic(answers: &[&str], world: &SimulationWorld) -> Option<Command> 
         "ext conduct" => Command::Act(ActionAst::Conduct),
         "ext vanquished" => Command::Act(ActionAst::Vanquished),
         "ext chronicle" => Command::Act(ActionAst::Chronicle),
+        "ext overview" => Command::Act(ActionAst::Overview),
         "ext twoweapon" => Command::Act(ActionAst::TwoWeapon),
         "ext levelchange" => {
             Command::LevelChange(answers.get(1)?.strip_prefix("line ")?.parse().ok()?)

@@ -3,6 +3,9 @@
 
 use nethacked_arena::{HowLost, ItemId, ItemLocation};
 use nethacked_core::inventory::EncumbranceTier;
+use nethacked_data::achievements::{
+    ACH_AMUL, ACH_BELL, ACH_BOOK, ACH_CNDL, ACH_MINE_PRIZE, ACH_SOKO_PRIZE,
+};
 use nethacked_data::{ItemKindId as K, MonsterSpeciesId as Species, Prop, WornMask};
 use nethacked_i18n::Messages;
 use nethacked_types::ItemClass;
@@ -101,20 +104,30 @@ impl SimulationWorld {
 
     /// The side effects of `obj` before it joins the pack. `u.uhave` is read
     /// from the pack itself.
-    // not modelled: record_achievement, the achievements (M8)
     // C: invent.c addinv_core1
     pub(crate) fn addinv_core1(&mut self, obj: ItemId, events: &mut Vec<GameEvent>) {
+        let unique = match self.otyp(obj) {
+            Some(K::AMULET_OF_YENDOR) => Some(ACH_AMUL),
+            Some(K::CANDELABRUM_OF_INVOCATION) => Some(ACH_CNDL),
+            Some(K::BELL_OF_OPENING) => Some(ACH_BELL),
+            Some(K::SPE_BOOK_OF_THE_DEAD) => Some(ACH_BOOK),
+            _ => None,
+        };
+        if let Some(achieved) = unique {
+            self.record_achievement(achieved as i8);
+        }
         if self.is_quest_artifact(obj) {
             self.artitouch(obj, events);
         }
         self.set_artifact_intrinsic(obj, true, WornMask::W_ART, events);
         if self.is_achievement_prize(obj) {
-            let oid = self.arena.items[obj].obj.o_id;
-            let prize = &mut self.achieveo;
-            for slot in [&mut prize.mines_prize_oid, &mut prize.soko_prize_oid] {
-                if *slot == oid {
-                    *slot = 0; // done with its o_id
-                }
+            // done with its o_id
+            if self.arena.items[obj].obj.o_id == self.achieveo.mines_prize_oid {
+                self.record_achievement(ACH_MINE_PRIZE as i8);
+                self.achieveo.mines_prize_oid = 0;
+            } else {
+                self.record_achievement(ACH_SOKO_PRIZE as i8);
+                self.achieveo.soko_prize_oid = 0;
             }
             self.arena.items[obj].obj.nomerge = false;
         }
@@ -150,7 +163,7 @@ impl SimulationWorld {
             }
             // conduct: this is avoidable via not picking up / wishing for
             // scrolls
-            nethacked_core::conducts::record_read(&mut self.conducts);
+            self.became_literate("deciphering a scroll label");
         }
     }
 

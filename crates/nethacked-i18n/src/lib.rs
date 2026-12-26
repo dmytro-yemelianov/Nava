@@ -5,6 +5,7 @@
 
 mod commands;
 mod counts;
+mod deeds;
 mod discoveries;
 mod ending;
 mod endpages;
@@ -37,6 +38,7 @@ mod wish;
 mod worn_menus;
 
 pub use counts::{currency, hallucinated_currency, CURRENCIES};
+pub use deeds::{Achieved, Deed};
 pub use discoveries::{
     Amnesia, ArmorGlow, BallOops, BallPlace, BallSight, BrowseGoal, Coating, CrystalBallLine,
     DiscoClass, FoodSense, GlowColor, GoldLack, HandGlow, LevelDistance, QuaffLine, RechargeGlow,

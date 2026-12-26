@@ -287,41 +287,6 @@ impl Messages {
         }
     }
 
-    /// Part of C `show_conduct` (insight.c; final, past tense): the title, then the
-    /// lines by key.
-    pub fn conduct_line(key: &str, locale: Locale) -> &'static str {
-        match (key, locale) {
-            ("title", Locale::En) => "Voluntary challenges:",
-            ("title", Locale::Uk) => "Добровільні обітниці:",
-            ("reroll", Locale::En) => " Character rerolling was not enabled.",
-            ("reroll", Locale::Uk) => " Повторне створення персонажа було вимкнене.",
-            ("food", Locale::En) => " You went without food.",
-            ("food", Locale::Uk) => " Ви обходилися без їжі.",
-            ("atheist", Locale::En) => " You were an atheist.",
-            ("atheist", Locale::Uk) => " Ви були атеїстом.",
-            ("pacifist", Locale::En) => " You were a pacifist.",
-            ("pacifist", Locale::Uk) => " Ви були пацифістом.",
-            ("illiterate", Locale::En) => " You were illiterate.",
-            ("illiterate", Locale::Uk) => " Ви були неписьменним.",
-            ("genocideless", Locale::En) => " You never genocided any monsters.",
-            ("genocideless", Locale::Uk) => " Ви ніколи не винищували чудовиськ.",
-            ("polypileless", Locale::En) => " You never polymorphed an object.",
-            ("polypileless", Locale::Uk) => " Ви ніколи не перетворювали предметів.",
-            ("wishless", Locale::En) => " You used no wishes.",
-            ("wishless", Locale::Uk) => " Ви не використали жодного бажання.",
-            (_, Locale::En) => " You used at least one wish.",
-            (_, Locale::Uk) => " Ви використали щонайменше одне бажання.",
-        }
-    }
-
-    /// Part of C `show_conduct`: "You genocided %d type%s of monster%s.".
-    pub fn genocided_types(n: i64, locale: Locale) -> String {
-        match locale {
-            Locale::En => format!(" You genocided {n} type{0} of monster{0}.", plur(n)),
-            Locale::Uk => format!(" Ви винищили {}.", uk_n(n, "вид", "види", "видів")),
-        }
-    }
-
     /// C `really_done`: "%8ld %s (worth %ld %s)," for a valuable carried out
     /// of the dungeon: C `xname` of `count` of it, fully known, its value
     /// and `currency(2L)`. `name` is C's `actualn`; `stone` is C `GemStone`
