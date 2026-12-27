@@ -180,6 +180,15 @@ impl SimulationWorld {
         false
     }
 
+    /// A price of his bill as `rile_shk` leaves it.
+    pub(super) fn riled_price(&self, shkp: ActorId, price: i64) -> i64 {
+        let riled = self.eshk(shkp).is_none_or(|e| e.surcharge);
+        match self.shk_angry(shkp) && !riled {
+            true => price + (price + 2) / 3,
+            false => price,
+        }
+    }
+
     /// C `rile_shk(shkp)`: he is angry, and once a third more is on every
     /// price of his bill (his surcharge).
     // C: shk.c rile_shk

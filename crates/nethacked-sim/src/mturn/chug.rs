@@ -41,9 +41,8 @@ impl SimulationWorld {
         let busy = self.moveloop.occupation.is_some();
         let already_saw_mon = chug && busy && self.canspotmon(m);
         let died = chug && self.dochug(mon, events);
-        if let Some(r) = self.monster_resume() {
-            r.chugw = Some((from, already_saw_mon)); // its question waits
-            return;
+        if self.chugw_asks(mon, (from, already_saw_mon)) {
+            return; // its question waits
         }
         self.dochugw_after(mon, from, already_saw_mon, died, events);
     }
@@ -434,11 +433,8 @@ impl SimulationWorld {
             {
                 return true; // monster died (e.g. exploded)
             }
-            if let Some(r) = self.monster_resume() {
-                r.reach = Some((reach.inrange, reach.nearby, reach.scared)); // she asks
-                return false;
-            }
-            return self.after_attacks(mon, reach, events);
+            // its question waits, or its turn ends here
+            return !self.chug_asks(mon, reach) && self.after_attacks(mon, reach, events);
         }
         self.cuss_at_her(mon, reach, events);
         false
@@ -447,7 +443,12 @@ impl SimulationWorld {
     /// The end of phase four after `mattacku`, also run when the hero has
     /// answered a monster's question: a long worm's tail, and a vile
     /// monster's curse.
-    fn after_attacks(&mut self, mon: ActorId, reach: Reach, events: &mut Vec<GameEvent>) -> bool {
+    pub(crate) fn after_attacks(
+        &mut self,
+        mon: ActorId,
+        reach: Reach,
+        events: &mut Vec<GameEvent>,
+    ) -> bool {
         if self.arena.actors[mon].mon.wormno != 0 && self.wormhitu(mon, events) {
             return true; // monmove.c:975
         }

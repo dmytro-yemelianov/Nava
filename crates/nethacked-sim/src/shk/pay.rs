@@ -9,6 +9,7 @@ mod report;
 
 use nethacked_arena::ActorId;
 use nethacked_core::energy::NORMAL_SPEED;
+use nethacked_core::Reply;
 use nethacked_i18n::monnam::{monnam_cap, x_monnam, Article};
 use nethacked_i18n::{Messages, NoGold, PayLine};
 use nethacked_types::Coord;
@@ -16,6 +17,7 @@ use nethacked_types::Coord;
 use super::keeper::Pronoun;
 use super::query::after;
 use crate::events::GameEvent;
+use crate::question::{PendingQuestion, PositionPurpose, PositionQuestion};
 use crate::world::{say, SimulationWorld};
 
 /// The shopkeepers of the level as `dopay` counts them.
@@ -110,10 +112,14 @@ impl SimulationWorld {
             return k.resident;
         }
         if k.seensk > 1 {
-            self.pay_say(PayLine::PayWhom, events);
-            // not modelled: getpos, the cursor that answers with a square for `pay_whom`; the
-            // command ends as after Escape (the interface, M8)
-            return None;
+            self.pending = Some(PendingQuestion::Position(PositionQuestion {
+                prompt: Messages::pay_line(PayLine::PayWhom, self.locale),
+                purpose: PositionPurpose::Pay,
+                from: self.hero_coord(),
+                spent: 0,
+                floats_down: false,
+            }));
+            return None; // the answer goes on in `paid_at_picked`
         }
         let fmon = self.fmon();
         let spotted = |w: &Self, m: ActorId| w.canspotmon(&w.arena.actors[m]);
@@ -127,6 +133,22 @@ impl SimulationWorld {
             return None;
         }
         Some(shkp)
+    }
+
+    /// The rest of `dopay` once she has picked the square of the keeper: the energy it takes.
+    // C: shk.c dopay
+    pub(crate) fn paid_at_picked(&mut self, reply: Reply, events: &mut Vec<GameEvent>) -> u32 {
+        let Reply::Position(at) = reply else {
+            return 0;
+        };
+        let resident = self.count_keepers().resident;
+        let Some(shkp) = self.pay_whom(Some(at), events) else {
+            return 0;
+        };
+        match self.proceed_to_pay(shkp, resident, events) {
+            true => NORMAL_SPEED,
+            false => 0,
+        }
     }
 
     /// The square `at` picked for "Pay whom?": the shopkeeper there, or the line why she cannot

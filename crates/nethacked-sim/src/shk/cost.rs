@@ -72,7 +72,7 @@ impl SimulationWorld {
             tmp *= 4;
         }
         // anger surcharge should match rile_shk's
-        if self.eshk(shkp).is_some_and(|e| e.surcharge) {
+        if self.eshk(shkp).is_some_and(|e| e.surcharge) || self.shk_angry(shkp) {
             tmp += (tmp + 2) / 3;
         }
         tmp
@@ -116,9 +116,8 @@ impl SimulationWorld {
     }
 
     /// C `shop_keeper(rmno)` behind `&self`: the room's resident shopkeeper.
-    // not modelled: shop_keeper's rile_shk of an angry keeper without his
-    // surcharge, which a price asked behind `&self` cannot do; `shop_keeper`
-    // of the next step does it (M8)
+    /// C riles an angry one without his surcharge here; [`Self::riled_price`] and
+    /// `get_cost` count it in, and `shop_keeper` of the next step keeps it.
     // C: shk.c shop_keeper
     pub(crate) fn resident_shk(&self, rmno: u8) -> Option<ActorId> {
         let room = self.svr_room(usize::from(rmno.checked_sub(ROOMOFFSET)?))?;

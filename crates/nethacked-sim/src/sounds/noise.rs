@@ -11,6 +11,7 @@ use nethacked_i18n::{AnimalNoise, Messages, MonDoes, MonSays};
 use crate::events::GameEvent;
 use crate::pets::same_race;
 use crate::uhitm::Shown;
+use crate::wish::guarded_role;
 use crate::world::{say, SimulationWorld};
 
 /// What `domonnoise` has the monster do last: C's `pline_msg` (after `Monnam`), its
@@ -51,11 +52,10 @@ impl SimulationWorld {
         true
     }
 
-    /// `domonnoise`'s sound for the chat: a shopkeeper sells, an orc of the hero's race (or
+    /// `domonnoise`'s sound for the chat: her quest leader, in another form too, gives his
+    /// speech, a guardian of another role the sound of that role; a shopkeeper sells, an orc of the hero's race (or
     /// any, to a hallucinating hero) speaks, a tame cow's sound is no bellow, and a gecko the
     /// hallucinating hero sees sells.
-    // not modelled: the quest leader, who gives leader speech, and a guardian of another
-    // role, who takes the sound of its role (genus) (M8)
     // C: sounds.c domonnoise
     fn chat_sound(&self, mon: ActorId) -> Ms {
         let m = &self.arena.actors[mon];
@@ -66,7 +66,16 @@ impl SimulationWorld {
         // C `&mons[Race_switch]`, the hero's race unpolymorphed
         let race = self.ruleset.monster(race_stats(self.hero_race).noun);
         let kin = |d: Option<&MonsterDef>| d.is_some_and(|d| same_race(ptr, d));
-        if m.mon.isshk {
+        let quest = nethacked_core::get_role_quest_config_or_default(self.role_name());
+        // C `&mons[gu.urole.guardnum]`
+        let guardian = self.ruleset.monster(quest.guardian_name).and_then(|d| d.id);
+        if self.is_quest_leader(m.mon.m_id) && !msound.is_animal_noise() {
+            Ms::Leader
+        } else if msound == Ms::Guardian && ptr.id != guardian {
+            let role = ptr.id.and_then(guarded_role);
+            let role = role.and_then(|role| self.ruleset.monster_by_id(role));
+            role.map_or(msound, |role| role.msound)
+        } else if m.mon.isshk {
             Ms::Sell
         } else if msound == Ms::Orc
             && (kin(self.youmonst_data()) || kin(race) || self.hallucination())

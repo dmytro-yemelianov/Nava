@@ -6,7 +6,7 @@ use std::sync::Arc;
 use nethacked_arena::{ActorId, ItemId, ItemLocation};
 use nethacked_data::{ItemClass, MonsterDef, MonsterSpeciesId as Pm, WornMask};
 use nethacked_i18n::{EngulfLine, Felt, Messages};
-use nethacked_types::{Attack, AttackType as At, DamageType};
+use nethacked_types::{Attack, AttackType as At, Coord, DamageType};
 
 use crate::attributes::Attr;
 use crate::polyself::{AD_COLD, AD_ELEC, AD_FIRE};
@@ -54,8 +54,20 @@ impl SimulationWorld {
         let mhit = if mhitb { MAttk::HIT } else { MAttk::MISS };
         let answer = (if malive { MAttk::HIT } else { MAttk::MISS } | mhit).0 as i32;
         let rules = Arc::clone(&self.ruleset);
-        // not modelled: the answer of one the blow knocked off the level: its
-        // record is with the travellers by now (M8)
+        if malive && !self.arena.actors.contains_key(mon) {
+            // the blow knocked it off the level: it leads those on their way, its mx is 0
+            let Some(m_id) = self.migrating.first().map(|m| m.actor.mon.m_id) else {
+                return answer;
+            };
+            let mut res = answer;
+            self.with_migrant(m_id, |w, mon| {
+                let nowhere = Coord::new_unchecked(0, 0);
+                let at = std::mem::replace(&mut w.arena.actors[mon].coord, nowhere);
+                res = w.passive(mon, weapon, mhitb, malive, aatyp, wep_was_destroyed, events);
+                w.arena.actors[mon].coord = at;
+            });
+            return res;
+        }
         let rec = self.arena.actors.get(mon);
         let Some(ptr) = rec.and_then(|m| rules.monster_for_actor(m)) else {
             return answer;

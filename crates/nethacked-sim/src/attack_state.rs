@@ -84,6 +84,9 @@ pub struct MultiShot {
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct AttackGlobals {
+    /// The turn of a monster whose attack asked the hero, while the question waits.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub asker: Option<crate::mhitu::rest::AskerRest>,
     /// C `gm.mhitu_dieroll` (decl.h:613): the to-hit roll of the attack in progress.
     pub mhitu_dieroll: i32,
     /// C `gm.m_using` (decl.h:633): a monster uses an item, so `mondied` is used instead of `killed`.

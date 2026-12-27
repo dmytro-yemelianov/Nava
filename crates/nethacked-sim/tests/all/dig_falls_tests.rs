@@ -42,11 +42,18 @@ fn there(dx: isize, dy: isize) -> Coord {
 
 /// The hero, who carries too much to squeeze anywhere, and a boulder in the
 /// east.
+/// A boulder with an identity of its own, as each of C's has: `dopush` tells them apart by it.
+fn boulder_at(w: &mut SimulationWorld, c: Coord) -> ItemId {
+    let boulder = drop_at(w, c, K::BOULDER);
+    w.arena.items[boulder].obj.o_id = w.arena.items.len() as u32;
+    boulder
+}
+
 fn pusher() -> (SimulationWorld, ItemId) {
     let mut w = room();
     let hero = w.player_id;
     give(&mut w, hero, K::HEAVY_IRON_BALL);
-    let boulder = drop_at(&mut w, there(1, 0), K::BOULDER);
+    let boulder = boulder_at(&mut w, there(1, 0));
     (w, boulder)
 }
 
@@ -177,7 +184,7 @@ fn sokobans_boulders_do_not_roll_diagonally() {
 #[test]
 fn the_second_boulder_of_a_pile_is_the_next_one() {
     let (mut w, first) = pusher();
-    let top = drop_at(&mut w, there(1, 0), K::BOULDER);
+    let top = boulder_at(&mut w, there(1, 0));
     let said = east(&mut w);
     let next = "You try to move the next boulder, but in vain.";
     assert_eq!(said[..2], [WITH_EFFORT, next]);
@@ -185,6 +192,18 @@ fn the_second_boulder_of_a_pile_is_the_next_one() {
     let mut lie = [floor_of(&w, first), floor_of(&w, top)];
     lie.sort();
     assert_eq!(lie, [Some(there(1, 0)), Some(there(2, 0))]);
+}
+
+// C: hack.c dopush, `bldrpushtime`: other lines in between do not bring it back
+#[test]
+fn a_boulder_pushed_turn_after_turn_is_told_of_once() {
+    let (mut w, _) = pusher();
+    assert_eq!(east(&mut w)[0], WITH_EFFORT);
+    assert!(!east(&mut w).iter().any(|l| l == WITH_EFFORT));
+    for _ in 0..4 {
+        w.step_player_action(ActionAst::Wait);
+    }
+    assert_eq!(east(&mut w)[0], WITH_EFFORT);
 }
 
 // C: hack.c moverock_core, You_hear and map_invisible

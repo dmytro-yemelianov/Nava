@@ -1,8 +1,7 @@
 //! Whom a pet shoots at (P3; C dogmove.c `find_targ`, `find_friends`,
 //! `score_targ`, `best_target`, `pet_ranged_attk`).
 //!
-//! `mattackm` aims by C's `gb.bhitpos` and `gn.notonhead`. Not modelled: the
-//! Astral Plane's priests (M8).
+//! `mattackm` aims by C's `gb.bhitpos` and `gn.notonhead`.
 
 use nethacked_arena::ActorId;
 use nethacked_data::mondata::{haseyes, is_vampire, perceives};
@@ -148,7 +147,6 @@ impl SimulationWorld {
     /// at (a quest friend, a peaceful one of the pet's own faith, a
     /// neighbour, the hero or a pet, one with a friend behind it); else
     /// `Ok` with what it is worth.
-    // not modelled: the Astral Plane's priests (M8)
     // C: dogmove.c score_targ
     fn weigh_target(&mut self, mon: ActorId, mtarg: ActorId) -> Result<i64, i64> {
         let (m, t) = (&self.arena.actors[mon], &self.arena.actors[mtarg]);

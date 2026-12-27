@@ -28,6 +28,22 @@ fn on_the_plane_of_water() -> SimulationWorld {
             bm: vec![3, 2, 0x7, 0x7],
         },
     ];
+    // `mk_bubble` draws what it makes
+    let drawn = [
+        (10, 4),
+        (11, 4),
+        (30, 9),
+        (31, 9),
+        (32, 9),
+        (30, 10),
+        (31, 10),
+        (32, 10),
+    ];
+    for (x, y) in drawn {
+        let at = Coord::new_unchecked(x, y);
+        w.level.set_tile(at, Tile::Air);
+        w.level.set_lit(at, true);
+    }
     w.water.up = true;
     w.water.wportal = Some(Coord::new_unchecked(12, 7));
     w.water.hero_bubble = Some(1);
@@ -59,6 +75,18 @@ fn a_game_saved_in_the_middle_of_the_plane_of_water_loads_to_the_same_world() {
     // the order of a map's keys is not the world's
     let value = |s: &str| serde_json::from_str::<serde_json::Value>(s).unwrap();
     assert_eq!(value(&back.to_save_json().unwrap()), value(&save));
+}
+
+// C: mkmaze.c restore_waterlevel, `mv_bubble(b, 0, 0, TRUE)`
+#[test]
+fn a_bubble_at_the_border_turns_when_the_game_is_loaded() {
+    let mut w = on_the_plane_of_water();
+    (w.level.bubbles[0].x, w.level.bubbles[1].dy) = (1, 1);
+    let save = w.to_save_json().unwrap();
+    let back =
+        SimulationWorld::from_save_json(&save, Ruleset::vanilla(), &RulesetRef::vanilla()).unwrap();
+    let ways = back.level.bubbles.iter().map(|b| (b.dx, b.dy));
+    assert_eq!(ways.collect::<Vec<_>>(), [(-1, -1), (0, 1)]);
 }
 
 // C: dog.c initedog

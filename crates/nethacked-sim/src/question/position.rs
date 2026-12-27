@@ -29,6 +29,8 @@ pub enum PositionPurpose {
     Look { quick: bool },
     /// cmd.c `getdir` with `_`: a click on a far square for `#therecmdmenu`.
     Click,
+    /// shk.c `dopay`: "Pay whom?".
+    Pay,
     /// cmd.c `dotravel` of a repeated `_`.
     Travel,
 }
@@ -74,6 +76,11 @@ impl SimulationWorld {
         }
         if q.purpose == PositionPurpose::Click && reply != Reply::Quit {
             self.there_clicked(reply, &mut events);
+            return events;
+        }
+        if q.purpose == PositionPurpose::Pay && matches!(reply, Reply::Position(_)) {
+            let took = self.paid_at_picked(reply, &mut events);
+            self.scheduler.hero_act(q.spent + took);
             return events;
         }
         match reply {

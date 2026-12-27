@@ -17,7 +17,7 @@ use nethacked_types::BOLT_LIM;
 
 /// What C `distfleeck` writes: the hero is in reach of a bolt, next to it,
 /// and it is scared.
-#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
 pub struct Reach {
     pub inrange: bool,
     pub nearby: bool,

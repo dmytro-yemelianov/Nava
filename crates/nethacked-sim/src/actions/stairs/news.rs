@@ -129,7 +129,7 @@ impl SimulationWorld {
             } else if new && self.at_level(self.dungeon.topology.bigroom_level) {
                 self.record_achievement(ACH_BGRM as i8);
             }
-            self.quest_call(new, left, events);
+            self.quest_call(left, events);
         }
     }
 
@@ -177,19 +177,19 @@ impl SimulationWorld {
         }
     }
 
-    /// The main dungeon's message from her quest leader. She has had it (C `u.uevent.qcalled`)
-    /// when the level was made before.
+    /// The main dungeon's message from her quest leader, or his reminder.
     // C: do.c goto_level
-    fn quest_call(&mut self, new: bool, left: &Left, events: &mut Vec<GameEvent>) {
+    fn quest_call(&mut self, left: &Left, events: &mut Vec<GameEvent>) {
         let quest = &self.quest_state;
         let over = quest.qcompleted || quest.leader_is_dead;
         if over || self.In_quest(left.uz0) || !self.at_dgn_entrance("The Quest") {
             return;
         }
-        let msgid = match new {
-            true => "quest_portal", // main "leader needs help" message
-            false if self.role_is(RoleId::Rogue) => "quest_portal_demand",
-            false => "quest_portal_again",
+        let called = std::mem::replace(&mut self.plight.uevent.qcalled, true);
+        let msgid = match called {
+            false => "quest_portal", // main "leader needs help" message
+            true if self.role_is(RoleId::Rogue) => "quest_portal_demand",
+            true => "quest_portal_again",
         };
         self.com_pager(msgid, events);
     }

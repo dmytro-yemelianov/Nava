@@ -1146,6 +1146,7 @@ fn test_boulder_push_floor() {
         ItemLocation::Floor(b_coord),
         Buc::Uncursed,
     ));
+    sim.arena.items[boulder_id].obj.o_id = 900; // every object of C's has one
 
     let events = sim.step_player_action(ActionAst::Move(Direction::East));
     assert!(events.iter().any(

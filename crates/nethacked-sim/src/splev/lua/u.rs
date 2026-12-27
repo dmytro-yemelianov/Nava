@@ -46,7 +46,6 @@ fn nhl_meta_u_index(lua: &mut State, world: &mut SimulationWorld, args: Vec<Valu
 }
 
 /// The fields that are numbers.
-// not modelled: dx, dy, dz (interface, M8); no level file reads them
 // C: nhlua.c nhl_meta_u_index
 fn hero_number(world: &SimulationWorld, key: &[u8]) -> Option<i64> {
     let at = world.hero_coord();
@@ -54,6 +53,9 @@ fn hero_number(world: &SimulationWorld, key: &[u8]) -> Option<i64> {
     Some(match key {
         b"ux" => at.x as i64,
         b"uy" => at.y as i64,
+        b"dx" => world.plight.udx.into(),
+        b"dy" => world.plight.udy.into(),
+        b"dz" => world.plight.udz.into(),
         b"tx" => world.hero_rooms.tx.into(),
         b"ty" => world.hero_rooms.ty.into(),
         b"ulevel" => world.hero_level().into(),

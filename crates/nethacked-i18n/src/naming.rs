@@ -122,13 +122,23 @@ impl Messages {
     }
 
     /// `docall`'s question (do_name.c:651): "Call a brilliant blue potion:".
-    // not modelled: "Call a stream of %s fluid:", the water of a sink (M8)
     pub fn call_type(o: &ObjView, locale: Locale) -> String {
         let (frame, last_r) = match locale {
             Locale::En => (("Call ", ":"), "thing"),
             Locale::Uk => (("Як назвати: ", "?"), "річ"),
         };
         question(frame, o, &docall_xname, last_r, locale)
+    }
+
+    /// `docall`'s question about what a sink pours (do_name.c:647); `descr` is C's `OBJ_DESCR`.
+    pub fn call_stream(descr: &str, locale: Locale) -> String {
+        match locale {
+            Locale::En => format!("Call a stream of {descr} fluid:"),
+            Locale::Uk => {
+                let look = objnam::look_text_uk(ItemClass::Potion, descr);
+                format!("Як назвати рідину з крана ({look})?")
+            }
+        }
     }
 
     /// `do_oname`'s question (do_name.c:302): "What do you want to name this

@@ -180,6 +180,9 @@ impl SimulationWorld {
         let (blind, rogue) = (self.blind(), self.is_rogue_level());
         let qstart = self.at_level(self.dungeon.topology.qstart_level);
         let got_quest = self.quest_state.progress != QuestProgress::Unassigned;
+        let quest_summons = self.at_dgn_entrance("The Quest")
+            && self.plight.uevent.qcalled
+            && !(self.quest_state.qcompleted || self.quest_state.leader_is_dead);
         let mut revive = false;
         if let Some(mptr) = self.find_mapseen_mut(uz) {
             let f = &mut mptr.flags;
@@ -197,9 +200,7 @@ impl SimulationWorld {
             f.oracle = false; // from the rooms below
             f.castletune = false;
             f.forgot = false;
-            // not modelled: quest_summons, the leader's call at the quest's
-            // entrance (u.uevent.qcalled) (M8)
-            f.quest_summons = false;
+            f.quest_summons = quest_summons; // disabled once the quest is finished
             f.questing = qstart && got_quest;
         }
         if revive {

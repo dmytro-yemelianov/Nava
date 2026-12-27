@@ -175,6 +175,19 @@ impl SimulationWorld {
         }
     }
 
+    /// C `restore_waterlevel(nhfp)`: each bubble of a loaded game moves by nothing: one at an
+    /// edge turns, and on the Plane of Air each draws.
+    // decided: C reports impossible("No %s to restore?"): a check of C's own code, for its
+    // developers
+    // C: mkmaze.c restore_waterlevel
+    pub(crate) fn restore_waterlevel(&mut self) {
+        let mut bubbles = std::mem::take(&mut self.level.bubbles);
+        for b in &mut bubbles {
+            self.mv_bubble(b, (0, 0), true);
+        }
+        self.level.bubbles = bubbles;
+    }
+
     // C: mkmaze.c mv_bubble
     fn draw_bubble(&mut self, b: &Bubble) {
         let water = self.is_waterlevel();

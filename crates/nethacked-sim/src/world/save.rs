@@ -123,6 +123,8 @@ impl SimulationWorld {
 
     /// Shared catchup, without broadening the public legacy load contract.
     fn catch_up_native_import(mut self) -> Self {
+        // C: restore.c getlev, before the timers
+        self.restore_waterlevel();
         // New absent-owner samples are already installed in source insertion order; saved-owner
         // restoration must not reverse their ties again. C restore.c:930 catches up after object
         // references are restored. No clock advance; off-level timers remain deferred.
@@ -131,8 +133,6 @@ impl SimulationWorld {
             self.record_events(&expired);
         }
         self.rest_doorindex();
-        // not modelled: `restore_waterlevel`, which moves each bubble by nothing: one at an edge
-        // may turn and the Plane of Air draws; here the bubbles go on as they were saved (M8)
         self.vision_recalc_due();
         self
     }

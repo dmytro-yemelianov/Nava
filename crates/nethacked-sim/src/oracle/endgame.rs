@@ -2,6 +2,7 @@
 //! and the events of the end, and the bubbles of the Planes
 //! (scripts/oracle/oraclestate.h `orc_endgame`).
 
+use nethacked_data::ItemKindId as K;
 use nethacked_dungeon::Bubble;
 use nethacked_types::{Alignment, BranchId};
 use serde_json::Value;
@@ -89,3 +90,24 @@ fn bubble(b: &Value) -> Bubble {
         bm: b[4..].iter().map(|v| *v as u8).collect(),
     }
 }
+
+/// C `u.uhave` as the trace's bits.
+pub(super) fn uhave(w: &SimulationWorld) -> i64 {
+    let has = |kind| w.m_carrying(w.player_id, kind).is_some();
+    i64::from(w.hero_has_amulet())
+        | i64::from(has(K::BELL_OF_OPENING)) << 1
+        | i64::from(has(K::SPE_BOOK_OF_THE_DEAD)) << 2
+        | i64::from(has(K::CANDELABRUM_OF_INVOCATION)) << 3
+        | (i64::from(w.has_questart()) * QUESTART)
+}
+
+/// Whether `uhave` differs only in that the engine finds the artifact of her Quest in the pack
+/// and C has no `questart`. The kit's `set artifact` names an object she carries already
+/// (oraclestate.h orc_set_hero, `oname`), so that addinv_core1 (invent.c:985) never saw it;
+/// no game comes to that, and the engine asks the pack itself.
+pub(super) fn named_in_pack(field: &str, ours: i64, cs: i64) -> bool {
+    field == "uhave" && cs & QUESTART == 0 && ours == cs | QUESTART
+}
+
+/// `u.uhave.questart` in the trace's bits.
+const QUESTART: i64 = 1 << 4;

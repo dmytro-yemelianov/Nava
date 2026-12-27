@@ -10,6 +10,7 @@ use nethacked_data::mondata::{touch_petrifies, unsolid};
 use nethacked_data::monsters::MonsterSpeciesId as Pm;
 use nethacked_i18n::Messages;
 use nethacked_types::{Attack, AttackType as At, DamageType as Ad};
+use serde::{Deserialize, Serialize};
 
 use super::getmattk::{UVars, NATTK};
 use crate::attack_state::AttackSlot;
@@ -22,16 +23,21 @@ use crate::weapon::is_pole;
 use crate::world::{say, SimulationWorld};
 
 /// The locals of C `mattacku` that its attacks share.
-struct Round {
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub(crate) struct Round {
     mon: ActorId,
     /// The slot under way.
-    i: usize,
+    pub(super) i: usize,
+    /// Worked out anew for each slot after the first.
+    #[serde(skip)]
     v: UVars,
+    /// C `firstfoundyou`.
+    firstfoundyou: bool,
     /// The to-hit, `AC_VALUE(u.uac) + 10 + m_lev` and the rest.
     tmp: i32,
     /// The last to-hit roll, kept from one attack to the next as in C.
     j: i32,
-    sum: [MAttk; NATTK],
+    pub(super) sum: [MAttk; NATTK],
     skipnonmagc: bool,
     /// `mdat == &mons[PM_MEDUSA]`, read after a were's change of form.
     medusa: bool,
@@ -43,6 +49,15 @@ impl SimulationWorld {
     /// not life-saved (C's `done` does not return).
     // C: mhitu.c mattacku
     pub fn mattacku(&mut self, mon: ActorId, events: &mut Vec<GameEvent>) -> bool {
+        let asked = self.turn_asks();
+        let gone = self.mattacku_once(mon, events);
+        if self.attack_asks(asked) {
+            let _ = self.asker_rest(mon); // its turn waits, `rest.rs`
+        }
+        gone
+    }
+
+    fn mattacku_once(&mut self, mon: ActorId, events: &mut Vec<GameEvent>) -> bool {
         let mut v = self.calc_mattacku_vars(mon);
         if !v.ranged {
             self.nomul();
@@ -87,18 +102,18 @@ impl SimulationWorld {
             }
         }
         self.attack.skipdrin = false; // [see mattackm(mhitm.c)]
-        let medusa = self.mdat(mon).is_some_and(|d| d.id == Some(Pm::MEDUSA));
         let mut r = Round {
             mon,
             i: 0,
             v,
+            firstfoundyou: v.foundyou,
             tmp,
             j: 0,
             sum: [MAttk::MISS; NATTK],
             skipnonmagc: false,
-            medusa,
+            medusa: self.mdat(mon).is_some_and(|d| d.id == Some(Pm::MEDUSA)),
         };
-        let gone = self.mattacku_slots(&mut r, events);
+        let gone = self.mattacku_slots(&mut r, 0, events);
         self.attack.hitmsg_cur = None;
         gone
     }
@@ -195,9 +210,13 @@ impl SimulationWorld {
 
     /// C mattacku's loop over the slots of the form. True when the
     /// attacker is gone, or the hero died and the game is over.
-    fn mattacku_slots(&mut self, r: &mut Round, events: &mut Vec<GameEvent>) -> bool {
-        let firstfoundyou = r.v.foundyou;
-        for i in 0..NATTK {
+    pub(super) fn mattacku_slots(
+        &mut self,
+        r: &mut Round,
+        from: usize,
+        events: &mut Vec<GameEvent>,
+    ) -> bool {
+        for i in from..NATTK {
             r.i = i;
             r.sum[i] = MAttk::MISS;
             // counterattack against attack [i-1] might have been fatal
@@ -208,7 +227,7 @@ impl SimulationWorld {
                 // recalc in case prior attack moved hero
                 r.v = self.calc_mattacku_vars(r.mon);
                 // if hero was found but isn't anymore, avoid wildmiss now
-                if (firstfoundyou && !r.v.foundyou)
+                if (r.firstfoundyou && !r.v.foundyou)
                     || self.attack.bhitpos != Some(self.hero_coord())
                 {
                     continue;
@@ -226,23 +245,36 @@ impl SimulationWorld {
                 true => None,
                 false => self.monsndx(r.mon).map(|form| AttackSlot { form, slot: i }),
             };
+            let asked = self.turn_asks();
             r.sum[i] = self.mattacku_one(r, &mattk, events);
+            if self.attack_asks(asked) {
+                self.asker_rest(r.mon).round = Some(r.clone());
+                return false;
+            }
             if self.ending.game.is_some() {
                 return true; // C mdamageu: done_in_by does not return (end.c done)
             }
-            // not modelled: bot(), the status line is drawn every step (display)
-            // give player a chance of waking up before dying -kaa
-            if r.sum[i] == MAttk::HIT {
-                self.mattacku_wakes();
-            }
-            if r.sum[i].contains(MAttk::AGR_DIED) {
-                return true; // attacker dead
-            }
-            if r.sum[i].contains(MAttk::AGR_DONE) {
-                break; // attacker teleported, no more attacks
+            if let Some(gone) = self.slot_struck(r) {
+                return gone;
             }
         }
         false
+    }
+
+    /// The end of the loop's step: whether the attacker is gone, when that was its last attack.
+    // C: part of `mattacku` (mhitu.c)
+    pub(super) fn slot_struck(&mut self, r: &Round) -> Option<bool> {
+        // decided: C calls `bot` here: the status line is drawn after each step
+        let sum = r.sum[r.i];
+        // give player a chance of waking up before dying -kaa
+        if sum == MAttk::HIT {
+            self.mattacku_wakes();
+        }
+        if sum.contains(MAttk::AGR_DIED) {
+            return Some(true); // attacker dead
+        }
+        // attacker teleported, no more attacks
+        sum.contains(MAttk::AGR_DONE).then_some(false)
     }
 
     /// C mattacku: a hit may wake a hero put to sleep before this turn.
