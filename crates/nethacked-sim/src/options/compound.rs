@@ -24,13 +24,13 @@ pub(super) fn atoi(text: &str) -> i64 {
 // C: options.c string_for_opt
 fn required<'a>(change: Change<'a>, out: &mut SetOutcome) -> Option<&'a str> {
     if change.value.is_none() {
-        out.complain(format!("Missing parameter for '{}'", change.opts));
+        out.complain("Missing parameter for '%s'", &[change.opts]);
     }
     change.value
 }
 
 fn unknown(name: &str, value: &str, out: &mut SetOutcome) -> bool {
-    out.complain(format!("Unknown {name} parameter '{value}'"));
+    out.complain("Unknown %s parameter '%s'", &[name, value]);
     false
 }
 
@@ -88,16 +88,17 @@ fn autounlock(o: &mut Options, change: Change, out: &mut SetOutcome) -> bool {
             Some(i) => bits |= 1 << i,
             None => {
                 let name = change.info.name;
-                out.complain(format!("Invalid value for \"{name}\": \"{word}\""));
+                out.complain("Invalid value for \"%s\": \"%s\"", &[name, word]);
                 return false;
             }
         }
     }
     if negated && bits != 0 {
         let name = change.info.name;
-        out.complain(format!(
-            "Invalid value combination for \"{name}\": 'none' with some"
-        ));
+        out.complain(
+            "Invalid value combination for \"%s\": 'none' with some",
+            &[name],
+        );
         return false;
     }
     o.autounlock = bits;
@@ -121,12 +122,13 @@ fn boulder(o: &mut Options, change: Change, out: &mut SetOutcome) -> bool {
         .any(|m| m.symbol == c);
     let warning = ('1'..char::from(b'0' + d::WARNCOUNT)).contains(&c);
     if c < ' ' {
-        out.complain("boulder symbol cannot be a control character");
+        out.complain("boulder symbol cannot be a control character", &[]);
     } else if monster || warning {
-        let kind = if monster { "monster" } else { "warning" };
-        out.complain(format!(
-            "Badoption - boulder symbol '{c}' would conflict with a {kind} symbol"
-        ));
+        let template = match monster {
+            true => "Badoption - boulder symbol '%s' would conflict with a monster symbol",
+            false => "Badoption - boulder symbol '%s' would conflict with a warning symbol",
+        };
+        out.complain(template, &[&c.to_string()]);
     } else {
         o.boulder = Some(c);
     }
@@ -174,16 +176,16 @@ fn packorder(o: &mut Options, value: &str, out: &mut SetOutcome) -> bool {
     }
     for (at, c) in value.char_indices() {
         let complaint = if !is_class(c) {
-            format!("Not an object class '{c}'")
+            "Not an object class '%s'"
         } else if !o.packorder.contains(c) {
-            format!("Object class '{c}' not allowed")
+            "Object class '%s' not allowed"
         } else if value[at + c.len_utf8()..].contains(c) {
-            format!("Duplicate object class '{c}'")
+            "Duplicate object class '%s'"
         } else {
             order.push(c);
             continue;
         };
-        out.complain(complaint);
+        out.complain(complaint, &[&c.to_string()]);
         ok = false;
     }
     let rest: String = o
@@ -212,7 +214,7 @@ fn pickup_burden(o: &mut Options, change: Change, out: &mut SetOutcome) -> bool 
     true
 }
 
-// not modelled: without a value in a game C opens the menu of classes, which is a frontend's (F1)
+// The menu of classes that C opens for no value in a game is the menu of `O` (question/options.rs).
 // C: options.c optfn_pickup_types
 fn pickup_types(store: &mut Store, change: Change, out: &mut SetOutcome) -> bool {
     store.options.pickup_types.clear(); // all
@@ -251,7 +253,7 @@ fn pickup_types(store: &mut Store, change: Change, out: &mut SetOutcome) -> bool
 // C: options.c optfn_pile_limit
 fn pile_limit(o: &mut Options, change: Change, out: &mut SetOutcome) -> bool {
     if !change.negated && change.value.is_none() {
-        out.complain(format!("Missing parameter for '{}'", change.opts));
+        out.complain("Missing parameter for '%s'", &[change.opts]);
     }
     let limit = match (change.negated, change.value) {
         (true, None) => 0,

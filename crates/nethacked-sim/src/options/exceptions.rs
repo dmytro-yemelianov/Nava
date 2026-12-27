@@ -4,6 +4,7 @@
 use super::set::{push_exception, SetOutcome};
 use super::{NewGameOptions, Options};
 use crate::world::SimulationWorld;
+use nethacked_types::Locale;
 use regex_lite::Regex;
 use serde::{Deserialize, Serialize};
 
@@ -54,15 +55,18 @@ fn parse(mapping: &str) -> Option<(&str, bool)> {
 }
 
 // C: options.c add_autopickup_exception
-fn add(options: &mut Options, mapping: &str) -> SetOutcome {
-    let mut out = SetOutcome::default();
+fn add(options: &mut Options, mapping: &str, locale: Locale) -> SetOutcome {
+    let mut out = SetOutcome::new(false, locale);
     let Some((text, grab)) = parse(mapping) else {
-        out.complain("syntax error in AUTOPICKUP_EXCEPTION");
+        out.complain("syntax error in AUTOPICKUP_EXCEPTION", &[]);
         return out;
     };
     // not modelled: C's own words for a bad expression, its library's (M8c)
     if let Err(error) = Regex::new(text) {
-        out.complain(format!("regex error in AUTOPICKUP_EXCEPTION: {error}"));
+        out.complain(
+            "regex error in AUTOPICKUP_EXCEPTION: %s",
+            &[&error.to_string()],
+        );
         return out;
     }
     let one = AutopickupException {
@@ -77,14 +81,19 @@ fn add(options: &mut Options, mapping: &str) -> SetOutcome {
 impl NewGameOptions {
     /// Adds an exception, written as C's config has it: `"<pattern"`, the quotes too.
     pub fn add_exception(&mut self, mapping: &str) -> SetOutcome {
-        add(&mut self.options, mapping)
+        self.add_exception_in(mapping, Locale::En)
+    }
+
+    /// [`Self::add_exception`] with the complaint in `locale`.
+    pub fn add_exception_in(&mut self, mapping: &str, locale: Locale) -> SetOutcome {
+        add(&mut self.options, mapping, locale)
     }
 }
 
 impl SimulationWorld {
     /// Adds an exception in front of the others: `"<pattern"`, the quotes too.
     pub fn add_exception(&mut self, mapping: &str) -> SetOutcome {
-        add(&mut self.options, mapping)
+        add(&mut self.options, mapping, self.locale)
     }
 
     /// Removes the exception at `index` of `options.autopickup_exceptions`.

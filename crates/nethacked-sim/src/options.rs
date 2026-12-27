@@ -9,13 +9,15 @@
 
 mod compound;
 mod exceptions;
+mod keep;
 mod paranoia;
 mod set;
 mod toggle;
 mod value;
 
 pub use exceptions::AutopickupException;
-pub use set::{NewGameOptions, SetOutcome};
+pub(crate) use keep::BURDEN_LETTERS;
+pub use set::{option_of, NewGameOptions, SetOutcome};
 
 use crate::world::SimulationWorld;
 use nethacked_data::option_defaults as d;

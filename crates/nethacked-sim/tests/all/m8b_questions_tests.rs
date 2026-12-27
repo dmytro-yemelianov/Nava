@@ -71,16 +71,70 @@ fn the_menu_of_options_changes_a_boolean_and_asks_for_a_compound() {
     let mut w = one_hero::new(1);
     let before = w.option_value("autopickup").unwrap();
     w.step_player_action(ActionAst::Options);
-    let row = row_of(&w, "autopickup [");
+    let row = row_of(&w, "autopickup ");
     answer(&mut w, Reply::Picks(vec![(row, 0)]));
     assert_ne!(w.option_value("autopickup").unwrap(), before);
 
-    w.step_player_action(ActionAst::Options);
-    let row = row_of(&w, "fruit [");
+    // the menu is back; its compound asks and comes back too
+    let row = row_of(&w, "fruit ");
     answer(&mut w, Reply::Picks(vec![(row, 0)]));
     assert_eq!(w.pending_question().unwrap().text, "Set fruit to what?");
     answer(&mut w, Reply::Text("mango".into()));
     assert_eq!(w.option_value("fruit").as_deref(), Some("mango"));
+    answer(&mut w, Reply::Quit);
+    assert!(w.pending.is_none());
+}
+
+// C: options.c doset_simple_menu, handler_pickup_burden, handler_paranoid_confirmation
+#[test]
+fn the_advanced_options_open_their_menus_of_values_and_go_back() {
+    let mut w = one_hero::new(1);
+    w.ask_options(&[("time".into(), false)], false);
+    let row = row_of(&w, "time ");
+    answer(&mut w, Reply::Picks(vec![(row, 0)]));
+    assert_eq!(w.drawn_options(), Some(vec![("time".into(), true)]));
+
+    let row = row_of(&w, "Advanced...");
+    answer(&mut w, Reply::Picks(vec![(row, 0)]));
+    let row = row_of(&w, "pickup_burden ");
+    answer(&mut w, Reply::Picks(vec![(row, 0)]));
+    let row = row_of(&w, "[ ] strained");
+    answer(&mut w, Reply::Picks(vec![(row, 0)]));
+    assert_eq!(w.option_value("pickup_burden").as_deref(), Some("strained"));
+
+    let row = row_of(&w, "paranoid_confirmation ");
+    answer(&mut w, Reply::Picks(vec![(row, 0)]));
+    let row = row_of(&w, "[ ] quit");
+    answer(&mut w, Reply::Picks(vec![(row, 0)]));
+    row_of(&w, "[X] quit"); // ticked, and the menu stays
+    answer(&mut w, Reply::Quit);
+    answer(&mut w, Reply::Quit);
+    row_of(&w, "Advanced...");
+    answer(&mut w, Reply::Quit);
+    assert!(w.pending.is_none());
+}
+
+// C: options.c optfn_boolean, config_erradd
+#[test]
+fn the_setter_speaks_the_games_language_and_keeps_what_differs() {
+    let mut w = one_hero::new(1);
+    w.locale = nethacked_types::Locale::Uk;
+    let said = w.set_option("zzz").messages;
+    assert_eq!(said, ["Невідома опція 'zzz'."]);
+    assert!(w.set_option("pickup_burden:n").accepted);
+    assert!(w.set_option("!safe_pet").accepted);
+    let kept: Vec<String> = w
+        .option_statements()
+        .into_iter()
+        .filter_map(|s| s.1)
+        .collect();
+    assert_eq!(kept, ["pickup_burden:n", "!safe_pet"]);
+    let mut start = nethacked_sim::options::NewGameOptions::default();
+    for line in &kept {
+        assert!(start.set(line).accepted, "{line}");
+    }
+    assert_eq!(start.options.pickup_burden, 3);
+    assert!(!start.options.safe_pet);
 }
 
 // C: cmd.c cmdq_add_ec, cmdq_pop, yn_function

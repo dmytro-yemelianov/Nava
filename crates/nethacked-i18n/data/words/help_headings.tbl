@@ -27,3 +27,5 @@ Select encumbrance level:|Виберіть рівень навантаження
 Select loot sorting type:|Виберіть спосіб сортування здобичі:
 Actions requiring extra confirmation:|Дії, що потребують додаткового підтвердження:
 Ordering of discoveries|Порядок відкриттів
+Autopickup what?|Що підбирати самому?
+Select '%s' actions:|Виберіть дії для '%s':
