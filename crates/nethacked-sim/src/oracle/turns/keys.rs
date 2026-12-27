@@ -275,6 +275,8 @@ fn extended(answers: &[&str]) -> Result<ActionAst, String> {
         ["ext tip", ..] => Ok(ActionAst::Tip),
         ["ext wipe", ..] => Ok(ActionAst::Wipe),
         ["ext lookaround", ..] => Ok(ActionAst::LookAround),
+        ["ext history", ..] => Ok(ActionAst::History),
+        ["ext versionshort", ..] => Ok(ActionAst::VersionShort),
         ["ext herecmdmenu", ..] => Ok(ActionAst::HereMenu),
         ["ext therecmdmenu", ..] => Ok(ActionAst::ThereMenu),
         other => Err(format!("key \"#\" {other:?} has no action in replay_turns")),

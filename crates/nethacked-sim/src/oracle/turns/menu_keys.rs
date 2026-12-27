@@ -84,8 +84,8 @@ fn menu_command(
         "$" => ActionAst::ShowGold,
         "?" => ActionAst::Help,
         "&" => ActionAst::WhatDoes,
-        "v" => ActionAst::VersionShort,
-        "V" => ActionAst::History,
+        "v" => ActionAst::Chronicle,
+        "V" => ActionAst::VersionShort,
         "^A" => ActionAst::Repeat,
         "/" => return Some(Ok(Command::NotPorted("dowhatis", "L1"))),
         // the letter of an object of the inventory's window opens its menu

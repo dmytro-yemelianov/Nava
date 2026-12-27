@@ -54,7 +54,7 @@ i2-m-tip	whole	1
 i2-m-travel	unplayed command 0: key "_" has no action in replay_turns
 i2-m-twice	differs Message	0
 i2-m-vanq	unplayed command 0: key "#" ["ext wizkill"] has no action in replay_turns
-i2-m-version	stub dohistory	0
+i2-m-version	stub doversion	0
 i2-potions	stub itemactions	0
 i2-sink	whole	1
 i2-swap	whole	7
