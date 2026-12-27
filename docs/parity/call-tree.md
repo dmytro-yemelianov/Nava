@@ -10,57 +10,20 @@ Missing calls: observable (the callee or what it calls draws, prints or asks, so
 
 | Milestone of the file | Functions | Ported | Unported | Unported C lines | Missing calls: observable | silent |
 |---|---:|---:|---:|---:|---:|---:|
-| done | 3222 | 2740 | 482 | 13,429 | 168 | 756 |
+| done | 3222 | 2739 | 483 | 13,447 | 165 | 755 |
 | M6b | 338 | 320 | 18 | 541 | 1 | 59 |
 | M6c | 72 | 69 | 3 | 79 | 0 | 28 |
-| M8 | 262 | 113 | 149 | 5,930 | 18 | 52 |
-| ui | 1186 | 209 | 977 | 27,957 | 17 | 91 |
-| **all** | 5080 | 3451 | 1629 | 47,936 | 204 | 986 |
+| M8 | 214 | 111 | 103 | 4,171 | 18 | 52 |
+| ui | 1234 | 211 | 1023 | 29,716 | 17 | 91 |
+| **all** | 5080 | 3450 | 1630 | 47,954 | 201 | 985 |
 
-## The plan's tree (M8a)
+## The plan's tree (M8b)
 
-80 functions on the cards' **Ports** lines, 78 ported; 9 calls their Rust does not make and no marker excuses (0 observable, the rest silent; silent ones in italics); 5 unported functions they reach (52 C lines), 0 of them without an owner.
+60 functions on the cards' **Ports** lines, 0 ported; 0 calls their Rust does not make and no marker excuses (0 observable, the rest silent; silent ones in italics); 62 unported functions they reach (1,275 C lines), 0 of them without an owner.
 
 | Owner | Reached unported functions | C lines |
 |---|---:|---:|
-| interface | 5 | 52 |
-
-### A1
-
-14 ports, 14 ported, 1 missing calls, 0 unported functions reached.
-
-| Port | Missing calls |
-|---|---|
-| insight.c `show_achievements` | *`remove_achievement`* |
-
-### A2
-
-9 ports, 9 ported, 0 missing calls, 0 unported functions reached.
-
-### E1
-
-16 ports, 16 ported, 6 missing calls, 2 unported functions reached.
-
-| Port | Missing calls |
-|---|---|
-| insight.c `background_enlightenment` | *`on_level`* |
-| insight.c `one_characteristic` | *`uasmon_maxStr`* |
-| insight.c `status_enlightenment` | *`is_lava`*, *`dmgtype`*, *`dmgtype_fromattack`* |
-| insight.c `walking_on_water` | *`on_level`* |
-
-| Reached | Depth | From | C lines | Owner |
-|---|---:|---|---:|---|
-| allmain.c `timet_delta` | 1 | `fmt_elapsed_time` | 6 | interface |
-| calendar.c `getnow` | 1 | `fmt_elapsed_time` | 7 | interface |
-
-### E2
-
-14 ports, 14 ported, 2 missing calls, 0 unported functions reached.
-
-| Port | Missing calls |
-|---|---|
-| attrib.c `from_what` | *`is_art`* |
-| insight.c `attributes_enlightenment` | *`on_level`* |
+| interface | 62 | 1,275 |
 
 ### F1
 
@@ -70,6 +33,121 @@ Missing calls: observable (the callee or what it calls draws, prints or asks, so
 
 0 ports, 0 ported, 0 missing calls, 0 unported functions reached.
 
+### I1
+
+0 ports, 0 ported, 0 missing calls, 0 unported functions reached.
+
+### I2
+
+13 ports, 0 ported, 0 missing calls, 20 unported functions reached.
+
+| Reached | Depth | From | C lines | Owner |
+|---|---:|---|---:|---|
+| cmd.c `cmd_from_func` | 1 | `do_reqmenu` | 31 | interface |
+| cmd.c `cmdq_add_ec` | 1 | `itemactions_pushkeys` | 17 | interface |
+| cmd.c `cmdq_add_key` | 1 | `itemactions_pushkeys` | 17 | interface |
+| do_name.c `docallcmd` | 1 | `itemactions_pushkeys` (callback) | 103 | interface |
+| pager.c `dowhatis` | 1 | `itemactions_pushkeys` (callback) | 4 | M8b card L1 |
+| pager.c `ia_checkfile` | 1 | `itemactions` | 9 | M8b card L1 |
+| pickup.c `allow_all` | 1 | `display_minventory` (callback) | 4 | interface |
+| pager.c `checkfile` | 2 | `ia_checkfile` | 300 | M8b card L1 |
+| pager.c `do_look` | 2 | `dowhatis` | 291 | M8b card L1 |
+| cmd.c `cmdq_clear` | 3 | `do_look` | 12 | interface |
+| pager.c `do_screen_description` | 3 | `do_look` | 381 | M8b card L1 |
+| pager.c `do_supplemental_info` | 3 | `do_look` | 64 | M8b card L1 |
+| pager.c `look_all` | 3 | `do_look` | 96 | M8b card L2 |
+| pager.c `look_engrs` | 3 | `do_look` | 85 | M8b card L2 |
+| pager.c `look_traps` | 3 | `do_look` | 62 | M8b card L2 |
+| pager.c `add_cmap_descr` | 4 | `do_screen_description` | 112 | M8b card L1 |
+| pager.c `add_quoted_engraving` | 4 | `do_screen_description` | 37 | M8b card L2 |
+| pager.c `append_str` | 4 | `do_screen_description` | 23 | M8b card L1 |
+| pager.c `is_swallow_sym` | 4 | `do_screen_description` | 9 | M8b card L1 |
+| pager.c `look_region_nearby` | 4 | `look_all` | 9 | M8b card L2 |
+
+### L1
+
+10 ports, 0 ported, 0 missing calls, 6 unported functions reached.
+
+| Reached | Depth | From | C lines | Owner |
+|---|---:|---|---:|---|
+| cmd.c `cmdq_clear` | 1 | `do_look` | 12 | interface |
+| pager.c `add_quoted_engraving` | 1 | `do_screen_description` | 37 | M8b card L2 |
+| pager.c `look_all` | 1 | `do_look` | 96 | M8b card L2 |
+| pager.c `look_engrs` | 1 | `do_look` | 85 | M8b card L2 |
+| pager.c `look_traps` | 1 | `do_look` | 62 | M8b card L2 |
+| pager.c `look_region_nearby` | 2 | `look_all` | 9 | M8b card L2 |
+
+### L2
+
+11 ports, 0 ported, 0 missing calls, 4 unported functions reached.
+
+| Reached | Depth | From | C lines | Owner |
+|---|---:|---|---:|---|
+| pager.c `do_screen_description` | 1 | `dolookaround` | 381 | M8b card L1 |
+| pager.c `add_cmap_descr` | 2 | `do_screen_description` | 112 | M8b card L1 |
+| pager.c `append_str` | 2 | `do_screen_description` | 23 | M8b card L1 |
+| pager.c `is_swallow_sym` | 2 | `do_screen_description` | 9 | M8b card L1 |
+
+### L3
+
+15 ports, 0 ported, 0 missing calls, 53 unported functions reached.
+
+| Reached | Depth | From | C lines | Owner |
+|---|---:|---|---:|---|
+| cmd.c `cmdq_add_dir` | 1 | `act_on_act` | 19 | interface |
+| cmd.c `cmdq_add_ec` | 1 | `act_on_act` | 17 | interface |
+| cmd.c `cmdq_add_key` | 1 | `act_on_act` | 17 | interface |
+| cmd.c `cmdq_add_userinput` | 1 | `act_on_act` | 16 | interface |
+| cmd.c `cmdq_clear` | 1 | `do_repeat` | 12 | interface |
+| cmd.c `cmdq_copy` | 1 | `do_repeat` | 18 | interface |
+| cmd.c `cmdq_peek` | 1 | `do_repeat` | 4 | interface |
+| cmd.c `do_move_east` | 1 | `act_on_act` (table) | 5 | interface |
+| cmd.c `do_move_north` | 1 | `act_on_act` (table) | 5 | interface |
+| cmd.c `do_move_northeast` | 1 | `act_on_act` (table) | 5 | interface |
+| cmd.c `do_move_northwest` | 1 | `act_on_act` (table) | 5 | interface |
+| cmd.c `do_move_south` | 1 | `act_on_act` (table) | 5 | interface |
+| cmd.c `do_move_southeast` | 1 | `act_on_act` (table) | 5 | interface |
+| cmd.c `do_move_southwest` | 1 | `act_on_act` (table) | 5 | interface |
+| cmd.c `do_move_west` | 1 | `act_on_act` (table) | 5 | interface |
+| cmd.c `do_reqmenu` | 1 | `act_on_act` (callback) | 12 | interface |
+| cmd.c `do_run_east` | 1 | `act_on_act` (table) | 5 | interface |
+| cmd.c `do_run_north` | 1 | `act_on_act` (table) | 5 | interface |
+| cmd.c `do_run_northeast` | 1 | `act_on_act` (table) | 5 | interface |
+| cmd.c `do_run_northwest` | 1 | `act_on_act` (table) | 5 | interface |
+| cmd.c `do_run_south` | 1 | `act_on_act` (table) | 5 | interface |
+| cmd.c `do_run_southeast` | 1 | `act_on_act` (table) | 5 | interface |
+| cmd.c `do_run_southwest` | 1 | `act_on_act` (table) | 5 | interface |
+| cmd.c `do_run_west` | 1 | `act_on_act` (table) | 5 | interface |
+| cmd.c `do_rush_east` | 1 | `act_on_act` (table) | 5 | interface |
+| cmd.c `do_rush_north` | 1 | `act_on_act` (table) | 5 | interface |
+| cmd.c `do_rush_northeast` | 1 | `act_on_act` (table) | 5 | interface |
+| cmd.c `do_rush_northwest` | 1 | `act_on_act` (table) | 5 | interface |
+| cmd.c `do_rush_south` | 1 | `act_on_act` (table) | 5 | interface |
+| cmd.c `do_rush_southeast` | 1 | `act_on_act` (table) | 5 | interface |
+| cmd.c `do_rush_southwest` | 1 | `act_on_act` (table) | 5 | interface |
+| cmd.c `do_rush_west` | 1 | `act_on_act` (table) | 5 | interface |
+| cmd.c `doclicklook` | 1 | `act_on_act` (callback) | 10 | interface |
+| cmd.c `dokeylist` | 1 | `dohelp` (table) | 147 | interface |
+| cmd.c `mcmd_addmenu` | 1 | `there_cmd_menu_common` | 11 | interface |
+| do_name.c `docallcmd` | 1 | `act_on_act` (callback) | 103 | interface |
+| invent.c `ddoinv` | 1 | `act_on_act` (callback) | 4 | interface |
+| invent.c `dolook` | 1 | `act_on_act` (callback) | 13 | interface |
+| pager.c `dispfile_debughelp` | 1 | `dohelp` (callback) | 4 | interface |
+| pager.c `dispfile_help` | 1 | `dohelp` (table) | 4 | interface |
+| pager.c `dispfile_license` | 1 | `dohelp` (table) | 4 | interface |
+| pager.c `dispfile_optionfile` | 1 | `dohelp` (table) | 4 | interface |
+| pager.c `dispfile_optmenu` | 1 | `dohelp` (callback) | 4 | interface |
+| pager.c `dispfile_shelp` | 1 | `dohelp` (table) | 4 | interface |
+| pager.c `dispfile_usagehelp` | 1 | `dohelp` (callback) | 4 | interface |
+| pager.c `docontact` | 1 | `dohelp` (table) | 28 | interface |
+| pager.c `domenucontrols` | 1 | `dohelp` (table) | 8 | interface |
+| pager.c `hmenu_doextlist` | 1 | `dohelp` (table) | 4 | interface |
+| pager.c `hmenu_doextversion` | 1 | `dohelp` (table) | 4 | interface |
+| pager.c `hmenu_dohistory` | 1 | `dohelp` (table) | 4 | interface |
+| pager.c `hmenu_dowhatdoes` | 1 | `dohelp` (table) | 4 | interface |
+| pager.c `hmenu_dowhatis` | 1 | `dohelp` (table) | 4 | interface |
+| pager.c `setopt_cmd` | 1 | `dohelp` | 50 | interface |
+
 ### O1
 
 0 ports, 0 ported, 0 missing calls, 0 unported functions reached.
@@ -78,57 +156,43 @@ Missing calls: observable (the callee or what it calls draws, prints or asks, so
 
 0 ports, 0 ported, 0 missing calls, 0 unported functions reached.
 
-### R1
+### P1
 
-9 ports, 8 ported, 0 missing calls, 3 unported functions reached.
+5 ports, 0 ported, 0 missing calls, 0 unported functions reached.
 
-| Reached | Depth | From | C lines | Owner |
-|---|---:|---|---:|---|
-| do_name.c `bogon_is_pname` | 1 | `init_CapMons` | 6 | M8a card V2 |
-| rumors.c `couldnt_open_file` | 1 | `outoracle` | 13 | interface |
-| rumors.c `free_CapMons` | 1 | `init_CapMons` | 15 | interface |
+### P2
 
-### R2
-
-6 ports, 6 ported, 0 missing calls, 1 unported functions reached.
+4 ports, 0 ported, 0 missing calls, 9 unported functions reached.
 
 | Reached | Depth | From | C lines | Owner |
 |---|---:|---|---:|---|
-| objnam.c `releaseobuf` | 1 | `fruit_from_name` | 11 | interface |
+| invent.c `ggetobj` | 1 | `doddrop` | 168 | interface |
+| pickup.c `add_valid_menu_class` | 1 | `doddrop` | 31 | interface |
+| pickup.c `allow_all` | 1 | `menu_drop` (callback) | 4 | interface |
+| pickup.c `allow_category` | 1 | `menu_drop` | 70 | interface |
+| pickup.c `count_justpicked` | 1 | `menu_drop` | 11 | interface |
+| pickup.c `find_justpicked` | 1 | `menu_drop` | 10 | interface |
+| pickup.c `query_category` | 1 | `menu_drop` | 283 | interface |
+| worn.c `bypass_objlist` | 1 | `menu_drop` | 11 | interface |
+| worn.c `nxt_unbypassed_obj` | 1 | `menu_drop` | 11 | interface |
 
 ### U1
 
 0 ports, 0 ported, 0 missing calls, 0 unported functions reached.
 
-### V1
+### W1
 
-5 ports, 5 ported, 0 missing calls, 0 unported functions reached.
+0 ports, 0 ported, 0 missing calls, 0 unported functions reached.
 
-### V2
+### W2
 
-4 ports, 3 ported, 0 missing calls, 0 unported functions reached.
+2 ports, 0 ported, 0 missing calls, 0 unported functions reached.
 
 ### X1
 
-1 ports, 1 ported, 0 missing calls, 0 unported functions reached.
+0 ports, 0 ported, 0 missing calls, 0 unported functions reached.
 
 ### X2
-
-0 ports, 0 ported, 0 missing calls, 0 unported functions reached.
-
-### X3
-
-2 ports, 2 ported, 0 missing calls, 0 unported functions reached.
-
-### Y1
-
-0 ports, 0 ported, 0 missing calls, 0 unported functions reached.
-
-### Y2
-
-0 ports, 0 ported, 0 missing calls, 0 unported functions reached.
-
-### Y3
 
 0 ports, 0 ported, 0 missing calls, 0 unported functions reached.
 
@@ -387,7 +451,6 @@ Silent calls are in italics.
 | fountain.c `dryup` | *`get_iter_mons`* |
 | hack.c `air_turbulence` | *`on_level`* |
 | hack.c `avoid_moving_on_liquid` | *`is_pool_or_lava`* |
-| hack.c `avoid_moving_on_trap` | `trapname` |
 | hack.c `avoid_trap_andor_region` | *`t_at`* |
 | hack.c `carrying_too_much` | *`on_level`* |
 | hack.c `domove_core` | `domove_bump_mon` |
@@ -426,7 +489,7 @@ Silent calls are in italics.
 | invent.c `doorganize` | *`check_invent_gold`* |
 | invent.c `freeinv` | *`extract_nobj`* |
 | invent.c `freeinv_core` | *`is_quest_artifact`* |
-| invent.c `look_here` | *`can_reach_floor`*, *`db_under_typ`*, *`on_level`*, *`t_at`*, `trapname` |
+| invent.c `look_here` | *`db_under_typ`*, *`on_level`*, *`t_at`*, `trapname` |
 | invent.c `loot_classify` | *`is_art`* |
 | invent.c `mergable` | *`splitting_obj_exception`* |
 | invent.c `merged` | `obj_extract_self` |
@@ -592,7 +655,6 @@ Silent calls are in italics.
 | objnam.c `armor_simple_name` | *`simpleonames`* |
 | objnam.c `doname_base` | *`count_contents`* |
 | objnam.c `readobjnam` | *`consume_oeaten`*, *`genus`*, `obj_extract_self`, `place_object` |
-| objnam.c `readobjnam_postparse1` | `trapname` |
 | options.c `initoptions_finish` | *`on_level`* |
 | pager.c `ice_descr` | *`db_under_typ`* |
 | pager.c `look_at_monster` | *`Mgender`*, *`dmgtype_fromattack`*, *`sticks`* |
@@ -863,7 +925,7 @@ Silent calls are in italics.
 | zap.c `melt_ice` | *`t_at`* |
 | zap.c `montraits` | *`dmgtype`*, *`get_mtraits`*, *`neweshk`* |
 | zap.c `release_hold` | *`dmgtype_fromattack`*, *`sticks`* |
-| zap.c `zap_map` | *`on_level`*, `force_decor` |
+| zap.c `zap_map` | *`on_level`* |
 | zap.c `zap_over_floor` | *`on_level`*, *`t_at`* |
 | zap.c `zap_updown` | `ok_to_quest` |
 | zap.c `zombie_can_dig` | *`isok`*, *`t_at`* |

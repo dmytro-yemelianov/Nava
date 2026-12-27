@@ -221,7 +221,7 @@ impl SimulationWorld {
         match self.level.get_tile(here) {
             // C: dfeature starts "altar "; a high altar's does not
             Tile::Altar { .. } => say(events, Messages::try_to_feel_here(loc)),
-            // C `force_decor` names the ice first
+            // the ice is named first, as in C's force_decor
             Tile::Ice { .. } => {
                 feature.take();
                 if let Some(f) = self.feature_here(here) {

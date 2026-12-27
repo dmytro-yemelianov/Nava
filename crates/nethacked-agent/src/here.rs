@@ -233,7 +233,7 @@ fn feel_floor(
     match w.level.get_tile(here) {
         // C: dfeature starts "altar "; a high altar's does not.
         Tile::Altar { .. } => lines.push(Messages::try_to_feel_here(loc).into()),
-        // C `force_decor` names the ice first.
+        // the ice is named first, as in C's force_decor.
         Tile::Ice { .. } => {
             lines.extend(feature.take().map(|f| Messages::there_is_here(&f, loc)));
             lines.push(Messages::try_to_feel_on_it(loc).into());
