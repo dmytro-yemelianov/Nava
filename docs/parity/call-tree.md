@@ -10,12 +10,12 @@ Missing calls: observable (the callee or what it calls draws, prints or asks, so
 
 | Milestone of the file | Functions | Ported | Unported | Unported C lines | Missing calls: observable | silent |
 |---|---:|---:|---:|---:|---:|---:|
-| done | 3222 | 2811 | 411 | 10,444 | 262 | 780 |
+| done | 3222 | 2812 | 410 | 10,438 | 261 | 781 |
 | M6b | 338 | 320 | 18 | 541 | 3 | 59 |
 | M6c | 72 | 69 | 3 | 79 | 0 | 28 |
 | M8 | 214 | 130 | 84 | 2,543 | 16 | 59 |
 | ui | 1234 | 254 | 980 | 26,481 | 26 | 99 |
-| **all** | 5080 | 3584 | 1496 | 40,088 | 307 | 1025 |
+| **all** | 5080 | 3585 | 1495 | 40,082 | 306 | 1026 |
 
 ## The plan's tree (M8b)
 
@@ -378,6 +378,7 @@ Silent calls are in italics.
 | do.c `boulder_hits_pool` | *`is_pool_or_lava`*, *`on_level`*, *`t_at`* |
 | do.c `deferred_goto` | *`assign_level`*, *`on_level`*, *`t_at`* |
 | do.c `dodown` | *`assign_level`*, *`is_pool_or_lava`*, *`on_level`*, `goto_level`, `losehp` |
+| do.c `dodrop` | *`any_obj_ok` (callback)* |
 | do.c `dowipe` | *`set_occupation`* |
 | do.c `drop` | *`dmgtype_fromattack`* |
 | do.c `engulfer_digests_food` | *`dmgtype_fromattack`* |
@@ -540,7 +541,6 @@ Silent calls are in italics.
 | insight.c `ustatusline` | *`dmgtype_fromattack`*, *`sticks`* |
 | insight.c `walking_on_water` | *`on_level`* |
 | invent.c `addinv_before` | `addinv_core0` |
-| invent.c `adjust_split` | `splitobj` |
 | invent.c `count_contents` | *`get_obj_location`* |
 | invent.c `delobj_core` | `obj_extract_self` |
 | invent.c `dfeature_at` | *`is_lava`* |
