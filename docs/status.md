@@ -20,7 +20,7 @@ The board of M8b is in the git history (`d5ba8e75c`); its reports are in `~/.cac
 | T1 | mode | Opus | done | `ccc19b496` | the way back at a quit is wired by E1 |
 | M1 | mode | Opus | done | `ccc19b496` | with T1, 13 more scenes whole |
 | R1 | rest | Opus | running | | |
-| R2 | beasts | Opus | running | | |
+| R2 | beasts | Opus | done | `7258b2ebf` | its 3 scenes whole; a monster's question ends its move after the answer |
 | P1 | rest | Sonnet | waits | | |
 | A1 | rest | Sonnet | waits | | |
 | F1 | surface | Sonnet | waits | | |
