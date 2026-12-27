@@ -1,0 +1,10 @@
+; l2b-start-mention-map: a new game with mention_map looks around
+@want ^msg You are in a 
+@options mention_map
+@log start
+@lua -
+@timeout 60
+probe
+key .
+log off
+probe

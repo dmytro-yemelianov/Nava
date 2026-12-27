@@ -1,0 +1,14 @@
+; l2b-engr-near-none: the list of nearby engravings when there is none
+@turns
+@want ^cmd pickrow nearby engravings\nmsg 
+@cap 600
+yn-default n
+setup
+identify
+probe
+log on
+key /
+pickrow nearby engravings
+key \e
+log off
+probe

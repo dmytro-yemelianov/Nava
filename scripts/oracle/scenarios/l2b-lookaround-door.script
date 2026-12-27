@@ -1,0 +1,20 @@
+; l2b-lookaround-door: #lookaround with a door and a room behind
+@turns
+@want cmd ext lookaround\n(win|msg) 
+@cap 600
+yn-default n
+setup
+identify
+probe
+log on
+key #
+ext lookaround
+key \e
+key l
+key l
+key l
+key #
+ext lookaround
+key \e
+log off
+probe
