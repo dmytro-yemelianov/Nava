@@ -321,7 +321,6 @@ pub(super) fn flag<'a>(
         "verbose" => &mut o.verbose,
         "legacy" => &mut o.legacy,
         "bones" => &mut o.bones,
-        "sparkle" => &mut o.sparkle,
         "tombstone" => &mut o.end.tombstone,
         "toptenwin" => &mut o.end.toptenwin,
         "tutorial" => &mut o.tutorial,

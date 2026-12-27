@@ -78,7 +78,6 @@ disclose            what is shown at the end, and if asked           [ni na nv n
 scores              the top scores, those about yours, or your own   [3 top/2 around]
 tombstone           draw a tombstone when you die                    [on]
 toptenwin           show the scores in a window                      [off]
-sparkle             show the shimmer of resisted magic               [on]
 
 Only when a new game starts:
 bones               leave and find the remains of dead heroes        [on]

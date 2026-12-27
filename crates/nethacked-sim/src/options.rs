@@ -137,8 +137,6 @@ pub struct Options {
     pub bones: bool,
     /// What the end of a game shows.
     pub end: EndOptions,
-    /// `flags.sparkle`: the shimmer of a resisted magic is drawn.
-    pub sparkle: bool,
     /// `flags.tutorial`. Start only.
     pub tutorial: bool,
     /// C `opt_set_in_config[opt_tutorial]`: it was set, and she is not asked.
@@ -202,7 +200,6 @@ impl Default for Options {
             horsename: d::HORSENAME.into(),
             bones: d::BONES,
             end: EndOptions::default(),
-            sparkle: d::SPARKLE,
             tutorial: d::TUTORIAL,
             tutorial_set: false,
             playmode: PlayMode::Normal,

@@ -155,8 +155,6 @@ pub const DISCLOSE: &str = "ni na nv ng nc no";
 pub const PLAYMODE: &str = "normal";
 /// The default of the option `scores`.
 pub const SCORES: &str = "3 top/2 around";
-/// The default of the option `sparkle` (C `flags.sparkle`).
-pub const SPARKLE: bool = true;
 /// The default of the option `tombstone` (C `flags.tombstone`).
 pub const TOMBSTONE: bool = true;
 /// The default of the option `toptenwin` (C `iflags.toptenwin`).
@@ -224,7 +222,6 @@ pub static OPTION_INFO: &[OptionInfo] = &[
     OptionInfo { name: "disclose", compound: true, section: "Advanced", description: "the kinds of information to disclose at end of game", negate_ok: true, start_only: false, min_match: 3, alias: "" },
     OptionInfo { name: "playmode", compound: true, section: "Advanced", description: "normal play, non-scoring explore mode, or debug mode", negate_ok: false, start_only: true, min_match: 5, alias: "" },
     OptionInfo { name: "scores", compound: true, section: "Advanced", description: "the parts of the score list you wish to see", negate_ok: false, start_only: false, min_match: 3, alias: "" },
-    OptionInfo { name: "sparkle", compound: false, section: "Map", description: "display sparkly effect when resisting magic", negate_ok: true, start_only: false, min_match: 3, alias: "" },
     OptionInfo { name: "tombstone", compound: false, section: "Advanced", description: "show tombstone when your character dies", negate_ok: true, start_only: false, min_match: 3, alias: "" },
     OptionInfo { name: "toptenwin", compound: false, section: "Advanced", description: "show top scores in window", negate_ok: true, start_only: false, min_match: 3, alias: "" },
     OptionInfo { name: "tutorial", compound: false, section: "Advanced", description: "ask if you want the tutorial", negate_ok: true, start_only: true, min_match: 3, alias: "" },

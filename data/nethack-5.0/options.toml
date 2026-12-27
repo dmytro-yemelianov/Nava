@@ -757,19 +757,6 @@ alias = ""
 src = "include/optlist.h:642"
 
 [[options]]
-name = "sparkle"
-kind = "bool"
-section = "Map"
-default = "true"
-flag = "flags.sparkle"
-description = "display sparkly effect when resisting magic"
-negate_ok = true
-start_only = false
-min_match = 3
-alias = ""
-src = "include/optlist.h:705"
-
-[[options]]
 name = "tombstone"
 kind = "bool"
 section = "Advanced"
