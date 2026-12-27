@@ -77,6 +77,20 @@ pub enum GameEvent {
         expltype: u8,
         squares: Vec<(Coord, u8)>,
     },
+    /// The second half of `really_done` ran. `xlog` is C's extended line of the end
+    /// (the file `xlogfile`), which a host may drop.
+    GameEnded {
+        xlog: String,
+    },
+    /// The host's bones of `bonesid` were taken (C `delete_bonesfile`): it deletes them.
+    BonesTaken {
+        bonesid: String,
+    },
+    /// Bones were made (C `savebones`): the host keeps `file` under `bonesid`.
+    BonesMade {
+        bonesid: String,
+        file: String,
+    },
     /// A brief effect on squares the hero sees: C `shieldeff`, or another
     /// `tmp_at` or `flash_glyph_at` that is neither a ray, a blast nor a
     /// flight. A frontend may leave it out.

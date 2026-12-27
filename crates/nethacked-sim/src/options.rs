@@ -101,8 +101,7 @@ pub struct Options {
     pub travel: bool,
     /// `flags.verbose`: the fuller messages.
     pub verbose: bool,
-    /// `flags.legacy`: the introduction of a new game. Start only. C has it on; here a
-    /// game tells it when it is set, since its text draws from the game's stream.
+    /// `flags.legacy`: the introduction of a new game. Start only.
     pub legacy: bool,
     /// `flags.autounlock`: the `AUTOUNLOCK_*` bits.
     pub autounlock: u8,
@@ -172,7 +171,7 @@ impl Default for Options {
             tips: d::TIPS,
             travel: d::TRAVEL,
             verbose: d::VERBOSE,
-            legacy: false,
+            legacy: d::LEGACY,
             autounlock: d::AUTOUNLOCK,
             boulder: None,
             packorder: d::PACKORDER.into(),

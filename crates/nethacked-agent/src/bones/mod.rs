@@ -6,7 +6,7 @@ pub mod headstone;
 #[cfg(not(target_arch = "wasm32"))]
 pub mod server;
 
-pub use client::BonesClient;
+pub use client::{BonesClient, BonesUpload};
 pub use headstone::render_headstone;
 
 #[cfg(not(target_arch = "wasm32"))]
@@ -18,39 +18,48 @@ pub use server::{
 use nethacked_sim::{GameEvent, SimulationWorld};
 use nethacked_types::GraveRecord;
 
-/// Synchronizes bones on hero demise: extracts dead hero data, corrupts equipment,
-/// uploads payload to the networked bones server, and returns the generated headstone memorial.
-// not modelled: the end of a game does not come here, so the debug mode is not asked "Save
-// bones?" (end.c really_done, `paranoid_confirmation:bones`) (M8c)
-pub fn sync_bones_on_death(
-    world: &mut SimulationWorld,
+/// Keeps the server in step with a game's events: uploads the bones it made and deletes
+/// those it took. Returns the headstones of the uploads.
+pub fn sync_bones(
+    world: &SimulationWorld,
     client: &BonesClient,
-    killer: &str,
-) -> Result<Option<GraveRecord>, String> {
-    if let Some(mut bones) = world.save_bones(killer) {
-        // the server files by the depth, not by the number in the branch
-        bones.depth = world.depth(world.u_uz()) as u32;
-        let grave = client.upload_bones(&bones)?;
-        Ok(Some(grave))
-    } else {
-        Ok(None)
+    events: &[GameEvent],
+) -> Result<Vec<GraveRecord>, String> {
+    let mut graves = Vec::new();
+    for event in events {
+        match event {
+            GameEvent::BonesTaken { bonesid } => client.delete_bones(bonesid)?,
+            GameEvent::BonesMade { bonesid, file } => {
+                graves.push(client.upload_bones(&upload(world, bonesid, file))?);
+            }
+            _ => {}
+        }
+    }
+    Ok(graves)
+}
+
+/// The upload of a game's own bones.
+fn upload(world: &SimulationWorld, bonesid: &str, file: &str) -> BonesUpload {
+    let hero = world.arena.actors.get(world.player_id);
+    BonesUpload {
+        bonesid: bonesid.into(),
+        file: file.into(),
+        hero_name: hero.map(|h| h.name.clone()).unwrap_or_default(),
+        hero_level: hero.map_or(1, |h| h.level),
+        depth: world.depth(world.u_uz()).max(1) as u32,
+        killer: world.killer_text().unwrap_or_default(),
     }
 }
 
-/// Queries the remote bones server for bones files matching the current dungeon depth.
-/// If found, loads them into local world storage and spawns the ghost and cursed relics.
-pub fn load_remote_bones_for_current_depth(
-    world: &mut SimulationWorld,
-    client: &BonesClient,
-) -> Result<Option<Vec<GameEvent>>, String> {
-    let depth = world.depth(world.u_uz()) as u32;
-    if let Some(mut bones) = client.fetch_bones(depth)? {
-        // the engine's own key of this level
-        bones.depth = world.depth as u32;
-        world.bones_storage.push(bones);
-        let events = world.check_and_load_bones();
-        Ok(Some(events))
-    } else {
-        Ok(None)
+/// Gives a new or loaded game the bones the server keeps.
+pub fn load_bones(world: &mut SimulationWorld, client: &BonesClient) -> Result<usize, String> {
+    let ids = client.list_bones()?;
+    let mut given = 0;
+    for id in ids {
+        if let Some(file) = client.fetch_bones(&id)? {
+            world.give_bones(id, file);
+            given += 1;
+        }
     }
+    Ok(given)
 }

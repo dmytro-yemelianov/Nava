@@ -28,7 +28,6 @@ import NetMechanics.Endgame
 import NetMechanics.Religion
 import NetMechanics.ArtifactsWands
 import NetMechanics.MonsterAbilities
-import NetMechanics.Bones
 import NetMechanics.InventoryInteraction
 import NetMechanics.PetCoop
 import NetMechanics.Mines

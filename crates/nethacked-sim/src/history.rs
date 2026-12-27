@@ -99,6 +99,9 @@ impl Realtime {
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct History {
+    /// C `ubirthday`: the host's time when the game began, for the record; the seed stays
+    /// what the shop's and the garments' texts come from.
+    pub birthday: Option<i64>,
     /// C `u.uachieved`: the achievements in the order gained; a rank gained
     /// as a woman is negative.
     pub uachieved: Vec<i8>,

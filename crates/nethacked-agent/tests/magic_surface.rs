@@ -6,12 +6,15 @@ use nethacked_agent::{
     PromptKind, Reply,
 };
 use nethacked_i18n::{Locale, Messages};
+use nethacked_sim::options::NewGameOptions;
 
 const LOCALES: [Locale; 2] = [Locale::En, Locale::Uk];
 
 fn of_role(role: &'static str, locale: Locale) -> AgentSession {
     let config = parse_new_game(1, None, |k| (k == "role").then_some(role)).unwrap();
-    let mut s = AgentSession::new_with_character(19, config).unwrap();
+    let mut start = NewGameOptions::default();
+    start.set("!legacy");
+    let mut s = AgentSession::new_with_options(19, config, start).unwrap();
     s.set_dev(true);
     s.world_mut().locale = locale;
     s

@@ -66,7 +66,7 @@ impl SimulationWorld {
             hero: starting::starting_hero(&arena.actors[player_id]),
             locale: nethacked_types::Locale::En,
             arena,
-            bones_storage: Vec::new(),
+            host: Default::default(),
             water: Default::default(),
             vibrating_square: None,
             quest_state: nethacked_core::QuestState::default(),

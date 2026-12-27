@@ -166,45 +166,6 @@ fn artifact_history_survives_destruction_cache_legacy_and_renamed_saves() {
 }
 
 #[test]
-fn bones_preserves_stable_artifact_identity_with_renamed_import_and_destroyed_history() {
-    use nethacked_arena::ItemLocation;
-    use nethacked_data::ItemKindId as K;
-    let mut world = SimulationWorld::new_with_seed(50);
-    world.depth = 4;
-    let mut item = world
-        .ruleset
-        .create_item_record_by_id(
-            K::ART_GRIMTOOTH,
-            ItemLocation::CarriedBy(world.player_id),
-            Buc::Blessed,
-        )
-        .unwrap();
-    item.name = "external renamed artifact".into();
-    let id = world.arena.spawn_item(item);
-    let bones = world.save_bones("test").unwrap();
-    assert!(bones
-        .items
-        .iter()
-        .any(|i| i.artifact_id.as_deref() == Some("ART_GRIMTOOTH")));
-    world.arena.destroy_item(id).unwrap();
-    let mut recipient = SimulationWorld::new_with_seed(60);
-    recipient.depth = 4;
-    recipient.level = nethacked_dungeon::DungeonLevel::new_solid(nethacked_types::Tile::Room);
-    recipient.bones_storage.push(bones);
-    recipient.check_and_load_bones();
-    let id = recipient
-        .arena
-        .items
-        .iter()
-        .find(|(_, i)| i.artifact_id.as_deref() == Some("ART_GRIMTOOTH"))
-        .map(|(id, _)| id)
-        .unwrap();
-    assert!(recipient.arena.artiexist.contains("ART_GRIMTOOTH"));
-    recipient.arena.destroy_item(id).unwrap();
-    assert!(recipient.arena.artiexist.contains("ART_GRIMTOOTH"));
-}
-
-#[test]
 fn explicitly_mutated_and_imported_artifacts_register_without_rng() {
     use nethacked_arena::ItemLocation;
     use nethacked_data::ItemKindId as K;

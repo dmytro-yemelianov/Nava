@@ -181,6 +181,8 @@ fn plays_without_debug_mode(script: &str) -> bool {
 /// M8b: the new game has the options of `@options` before the hero's kit.
 fn stream_of(t: &Trace) -> Stream {
     let mut stream = Stream::from(1);
+    // the C harness records with `!legacy` (scripts/oracle/record.py OPTIONS)
+    stream.start.set("!legacy");
     if let Some(options) = t.header.get("options") {
         stream.start.set(options);
     }

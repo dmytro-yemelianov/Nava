@@ -182,5 +182,7 @@ fn the_legend_is_told_when_it_is_set() {
     );
     let poor = page("legacy,pauper").expect("a pauper's legend");
     assert_ne!(poor, told);
-    assert_eq!(page("noblind"), None);
+    // on by default, as in C
+    assert_eq!(page("noblind"), Some(told));
+    assert_eq!(page("!legacy"), None);
 }

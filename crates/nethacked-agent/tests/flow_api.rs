@@ -62,17 +62,17 @@ fn done(reply: Reply) -> Vec<String> {
 fn welcome_is_c_text() {
     let valk = AgentSession::new_with_character(3, CharacterConfig::default()).unwrap();
     assert_eq!(
-        valk.welcome(),
+        valk.opening().1,
         ["Velkommen Hero, welcome to NetHack!  You are a neutral human Valkyrie."]
     );
     let mut wiz = AgentSession::new_with_character(3, wizard()).unwrap();
-    let en = wiz.welcome();
+    let en = wiz.opening().1;
     assert_eq!(
         en,
         ["Hello Merlin, welcome to NetHack!  You are a neutral male human Wizard."]
     );
     wiz.set_locale(Locale::Uk).unwrap();
-    let uk = wiz.welcome();
+    let uk = wiz.opening().1;
     assert_eq!(uk.len(), 1);
     assert_ne!(uk, en);
     assert!(uk[0].contains("Merlin"), "{uk:?}");
@@ -86,7 +86,7 @@ fn welcome_is_c_text() {
     };
     let elf = AgentSession::new_with_character(3, elf).unwrap();
     assert_eq!(
-        elf.welcome(),
+        elf.opening().1,
         ["Hello Galadriel, welcome to NetHack!  You are a chaotic female elven Wizard."]
     );
 }

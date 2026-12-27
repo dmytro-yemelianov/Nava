@@ -1096,9 +1096,8 @@ fn with_unknown_potion(w: &mut SimulationWorld) {
 fn the_disclosure_and_the_dumplog_list_the_identified_pack_by_class() {
     let mut s = died_with(with_unknown_potion);
     let before: Vec<String> = s.inventory().into_iter().map(|i| i.name).collect();
-    assert!(before
-        .iter()
-        .any(|n| n.contains("potion") && !n.contains("healing")));
+    // identified at the death, before any question
+    assert!(before.iter().any(|n| n.contains("potion of healing")));
     let (_, pages, summary) = disclose_all(&mut s);
     let page = &pages[0];
     assert_eq!(page[0], "Weapons", "{page:?}");

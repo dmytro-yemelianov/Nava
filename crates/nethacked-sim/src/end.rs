@@ -20,6 +20,9 @@ mod die;
 mod helpless;
 mod really_done;
 mod savelife;
+mod valuables;
+
+pub use valuables::EndValuable;
 
 /// C `pickup.c` killer of a bag of holding's explosion.
 pub const MAGICAL_EXPLOSION: &str = "magical explosion";
@@ -133,6 +136,22 @@ pub struct GameEnd {
     pub score: i64,
     /// C `gd.done_money`: her gold, with what her containers hold.
     pub done_money: i64,
+    /// The host's time of the end (C `urealtime.finish_time`), if it gave one.
+    #[serde(default)]
+    pub endtime: Option<i64>,
+    /// The valuables that counted, in the order C lists them; empty unless she escaped
+    /// or ascended, and until the second half ran.
+    #[serde(default)]
+    pub valuables: Vec<EndValuable>,
+}
+
+/// What the first half of `really_done` keeps for the second, saved with the game.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+pub struct PendingEnd {
+    /// C `bones_ok`: card E1 sets it from `can_make_bones`.
+    pub bones_ok: bool,
+    /// C `taken`: a shopkeeper took her things.
+    pub taken: bool,
 }
 
 /// End-of-game bookkeeping. Old saves load as a game in progress with no
@@ -159,6 +178,9 @@ pub struct EndState {
     /// Set when the game has ended.
     #[serde(default)]
     pub game: Option<GameEnd>,
+    /// The second half still to run.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub pending: Option<PendingEnd>,
 }
 
 impl EndState {

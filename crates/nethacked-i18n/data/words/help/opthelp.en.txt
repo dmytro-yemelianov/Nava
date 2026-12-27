@@ -78,7 +78,7 @@ blind, deaf         your character is permanently blind or deaf     [off]
 nudist              start without armor                             [off]
 pauper              start without anything                          [off]
 reroll              allow rerolling the starting kit and attributes [off]
-legacy              show the introductory message                   [off]
+legacy              show the introductory message                   [on]
 catname, dogname, horsename
                     the name of your starting pet
 

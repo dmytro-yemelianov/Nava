@@ -38,6 +38,8 @@ impl SimulationWorld {
             maxlvl: 0,
             score: 0,
             done_money: 0,
+            endtime: None,
+            valuables: Vec::new(),
         });
         let then = Then::Die {
             how,

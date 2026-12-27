@@ -680,10 +680,11 @@ impl Messages {
         }
     }
 
-    pub fn ghost_encounter(hero_name: &str, locale: Locale) -> String {
+    /// C bones.c getbones: a file that cannot be read.
+    pub fn unusable_bones(locale: Locale) -> &'static str {
         match locale {
-            Locale::En => format!("You feel an icy chill down your spine... The vengeful ghost of {hero_name} haunts this graveyard!"),
-            Locale::Uk => format!("Крижаний холод сковує ваш подих... Мстивий привид героя {hero_name} блукає цим могильником!"),
+            Locale::En => "Discarding unusable bones; no need to panic...",
+            Locale::Uk => "Непридатні кістки відкинуто; панікувати не треба...",
         }
     }
 
