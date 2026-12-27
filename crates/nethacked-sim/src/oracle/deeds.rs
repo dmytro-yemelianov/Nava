@@ -87,7 +87,7 @@ fn item_of(world: &mut SimulationWorld, item: &str) {
             let n = words.next().and_then(|n| n.parse().ok()).unwrap_or(0);
             conduct(world, value, n);
         }
-        "fruit" => world.change_fruit(&value.replace('_', " ")),
+        "fruit" => drop(world.set_option(&format!("fruit:{}", value.replace('_', " ")))),
         // the state lines tell the rest
         _ => super::staged::item(world, key, value, words.next().and_then(|n| n.parse().ok())),
     }

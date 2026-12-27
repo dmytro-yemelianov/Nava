@@ -1,6 +1,7 @@
 //! A new world: the hero, her things and the first level.
 
 use super::*;
+use crate::options::NewGameOptions;
 
 /// The alignment record the role starts with.
 fn initial_record(ruleset: &Ruleset, config: &CharacterConfig) -> i32 {
@@ -10,17 +11,19 @@ fn initial_record(ruleset: &Ruleset, config: &CharacterConfig) -> i32 {
         .unwrap_or(INITIAL_ALIGNMENT_RECORD)
 }
 
-/// A game's seed and its random stream where the world takes it over: from the
-/// start, or where the character's choice left it.
+/// A game's seed and its random stream where the world takes it over, from the start or
+/// where the character's choice left it, and the options it starts with.
 pub struct Stream {
     pub seed: u64,
     pub rng: ChaCha8Rng,
+    pub start: NewGameOptions,
 }
 
 impl From<u64> for Stream {
     fn from(seed: u64) -> Self {
         let rng = ChaCha8Rng::seed_from_u64(seed);
-        Stream { seed, rng }
+        let start = NewGameOptions::default();
+        Stream { seed, rng, start }
     }
 }
 
@@ -85,7 +88,7 @@ impl SimulationWorld {
             lastinvnr: default_lastinvnr(),
             pickup_encumbrance: 0,
             pending: None,
-            options: Default::default(),
+            options: stream.start.options.clone(),
             play_mode: Default::default(),
             births: Default::default(),
             mvflags: Default::default(),
@@ -114,13 +117,19 @@ impl SimulationWorld {
             #[cfg(feature = "oracle")]
             replay: Default::default(),
         };
-        sim.begun(player_id, &config)
+        sim.begun(player_id, &config, stream.start)
     }
 
     /// The world after `newgame`.
-    fn begun(mut self, player_id: ActorId, config: &CharacterConfig) -> Self {
+    fn begun(
+        mut self,
+        player_id: ActorId,
+        config: &CharacterConfig,
+        start: NewGameOptions,
+    ) -> Self {
+        self.progress.history.roleplay = start.roleplay;
         self.progress.history.started_female = config.gender == nethacked_data::Gender::Female;
-        self.first_fruit(&config.fruit);
+        self.first_fruit(start.fruit.as_deref().unwrap_or(&config.fruit));
         self.newgame(player_id, config);
         self
     }

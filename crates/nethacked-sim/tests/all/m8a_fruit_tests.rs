@@ -63,11 +63,11 @@ fn each_object_keeps_the_fruit_it_was_made_of() {
         list.map(|f| (f.fid, f.name.clone())).collect::<Vec<_>>()
     };
     w.progress.history.fruits.made = false;
-    w.change_fruit("kiwi");
+    w.set_option("fruit:kiwi");
     assert_eq!(list(&w), [(1, "kiwi".into())], "none was made yet");
     let kiwi = carry_spe(&mut w, K::SLIME_MOLD, Buc::Uncursed, 1);
     w.progress.history.fruits.made = true;
-    w.change_fruit("apples");
+    w.set_option("fruit:apples");
     let apple = (2, "candied apple".to_string());
     assert_eq!(list(&w), [apple, (1, "kiwi".into())]);
     let candied = carry_spe(&mut w, K::SLIME_MOLD, Buc::Uncursed, 2);
@@ -84,7 +84,7 @@ fn each_object_keeps_the_fruit_it_was_made_of() {
     assert_eq!(asked("3 kiwis"), (mold, 1, 3));
     assert_eq!(asked("candied apple"), (mold, 2, 0));
     // back to the first: it takes no new id
-    w.change_fruit("kiwis");
+    w.set_option("fruit:kiwis");
     assert_eq!(w.progress.history.fruits.current, 1);
     assert_eq!(list(&w).len(), 2);
     w.progress.history.fruits.reorder_fruit(true);
@@ -99,7 +99,7 @@ fn a_name_finds_the_longest_fruit_it_starts_with() {
     let mut w = started("kiwi");
     for name in ["kiwi pie", "Berry"] {
         w.progress.history.fruits.made = true;
-        w.change_fruit(name);
+        w.set_option(&format!("fruit:{name}"));
     }
     let fruits = &w.progress.history.fruits;
     assert_eq!(fruits.list.len(), 2, "a kiwi pie is a kiwi");
@@ -126,7 +126,7 @@ fn a_capitalized_fruit_is_no_proper_name() {
     }
     let mut w = hero();
     w.progress.history.fruits.made = false;
-    w.change_fruit("Kiwi");
+    w.set_option("fruit:Kiwi");
     let giant = spawn(&mut w, M::GIANT, at(12, 5));
     w.arena.actors[giant].hp = 5000;
     let mut said = Vec::new();

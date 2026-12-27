@@ -1,18 +1,39 @@
-//! The options the engine keeps (C `struct flag` and `a11y`), with C's
-//! defaults of optlist.h, and the mode of play (C `flags.debug` and
-//! `flags.explore`). Both are saved with the game. A field is here when the
-//! engine reads it or has a marker that will; how the player sets one is the
-//! interface's (M8c).
+//! The options the engine keeps (C `struct flag`, `iflags` and `a11y`), with C's defaults of
+//! optlist.h, and the mode of play (C `flags.debug` and `flags.explore`). Both are saved with the
+//! game. An option is read at the field, at each read, and is changed only by the setter
+//! ([`SimulationWorld::set_option`], [`NewGameOptions::set`]), by C's name and text.
+//!
+//! The options of the start that C keeps elsewhere have no field here: blind, deaf, nudist,
+//! pauper and reroll are [`Roleplay`](crate::history::Roleplay) of the game's history, and the
+//! fruit is the history's `fruits.pl_fruit`.
+
+mod compound;
+mod exceptions;
+mod paranoia;
+mod set;
+mod value;
+
+pub use exceptions::AutopickupException;
+pub use set::{NewGameOptions, SetOutcome};
 
 use crate::world::SimulationWorld;
 use nethacked_data::option_defaults as d;
 use serde::{Deserialize, Serialize};
+
+pub use d::{
+    AUTOUNLOCK_APPLY_KEY, AUTOUNLOCK_FORCE, AUTOUNLOCK_KICK, AUTOUNLOCK_UNTRAP, PARANOID_AUTOALL,
+    PARANOID_BONES, PARANOID_BREAKWAND, PARANOID_CONFIRM, PARANOID_DIE, PARANOID_EATING,
+    PARANOID_HIT, PARANOID_PRAY, PARANOID_QUIT, PARANOID_REMOVE, PARANOID_SWIM, PARANOID_TRAP,
+    PARANOID_WERECHANGE,
+};
 
 /// The options, each named as C's `NHOPTB` or `NHOPTC` names it.
 // C: options.c initoptions
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct Options {
+    /// `a11y.accessiblemsg`: add the place to messages.
+    pub accessiblemsg: bool,
     /// `flags.acoustics`: off counts as deaf.
     pub acoustics: bool,
     /// `flags.autodig`: moving while wielding a pick digs.
@@ -23,53 +44,146 @@ pub struct Options {
     pub autopickup: bool,
     /// `flags.autoquiver`: fill an empty quiver when firing.
     pub autoquiver: bool,
+    /// `iflags.cmdassist`: help for a bad direction.
+    pub cmdassist: bool,
+    /// `flags.confirm`: ask before hitting the tame or peaceful.
+    pub confirm: bool,
+    /// `flags.nopick_dropped`: leave what she dropped.
+    pub dropped_nopick: bool,
+    /// `iflags.fireassist`: firing tries to help.
+    pub fireassist: bool,
     /// `flags.invlet_constant`: objects keep their letters.
     pub fixinv: bool,
+    /// `flags.goldX` (C `goldX`): gold is unknown or uncursed.
+    pub gold_x: bool,
+    /// `flags.help`: all there is in the look.
+    pub help: bool,
+    /// `flags.implicit_uncursed`: "uncursed" is left out.
+    pub implicit_uncursed: bool,
     /// `flags.lootabc`: a, b, c rather than o, i, c when looting.
     pub lootabc: bool,
     /// `flags.mention_decor`: tell of features walked over.
     pub mention_decor: bool,
+    /// `a11y.glyph_updates`: tell of changes on the map.
+    pub mention_map: bool,
     /// `flags.mention_walls`: tell of walls walked into.
     pub mention_walls: bool,
     /// `a11y.mon_movement`: tell of monsters seen moving.
     pub mon_movement: bool,
+    /// `flags.pickup_stolen`: autopickup takes what was stolen.
+    pub pickup_stolen: bool,
     /// `flags.pickup_thrown`: autopickup takes what was thrown.
     pub pickup_thrown: bool,
+    /// `iflags.pricequotes`: show prices once seen.
+    pub price_quotes: bool,
     /// `flags.pushweapon`: the previous weapon becomes the alternate one.
     pub pushweapon: bool,
+    /// `flags.quick_farsight`: no browsing of the map.
+    pub quick_farsight: bool,
+    /// `flags.rest_on_space`: space rests.
+    pub rest_on_space: bool,
+    /// `flags.safe_dog`: no hitting of pets.
+    pub safe_pet: bool,
+    /// `flags.safe_wait`: no waiting next to a hostile.
+    pub safe_wait: bool,
+    /// `flags.showrace`: show the race rather than the role.
+    pub showrace: bool,
     /// `flags.sortpack`: group the inventory by type.
     pub sortpack: bool,
+    /// `a11y.mon_notices`: tell of monsters spotted.
+    pub spot_monsters: bool,
+    /// `flags.tips`: show tips.
+    pub tips: bool,
+    /// `flags.travelcmd`: travel by a click.
+    pub travel: bool,
     /// `flags.verbose`: the fuller messages.
     pub verbose: bool,
+    /// `flags.legacy`: the introduction of a new game. Start only.
+    pub legacy: bool,
+    /// `flags.autounlock`: the `AUTOUNLOCK_*` bits.
+    pub autounlock: u8,
+    /// The symbol `boulder` sets, C `ov_primary_syms[SYM_BOULDER]`.
+    pub boulder: Option<char>,
+    /// `flags.inv_order`: the class symbols in the order of the pack.
+    pub packorder: String,
+    /// `flags.paranoia_bits`: the `PARANOID_*` bits.
+    pub paranoid_confirmation: u32,
+    /// `flags.pickup_burden`: the encumbrance (0 none to 5 overloaded) past which she is asked.
+    pub pickup_burden: u8,
     /// `flags.pickup_types`: the class symbols autopickup takes, all when empty.
     pub pickup_types: String,
-    /// `flags.discosort`: the order of the `\` list, `o`, `s`, `c` or `a`.
+    /// `flags.pile_limit`: from how many objects a pile is not listed; 0 lists all.
+    pub pile_limit: u32,
+    /// `sortdiscoveries`, C `flags.discosort`: `o`, `s`, `c` or `a`.
     pub discosort: char,
-    /// `flags.vanq_sortmode`: the order of the vanquished (`VANQ_*`, 0 is by
-    /// monster level).
+    /// `flags.sortloot`: `n` none, `l` loot, `f` full.
+    pub sortloot: char,
+    /// `sortvanquished`, C `flags.vanq_sortmode` (`VANQ_*`, 0 is by monster level).
     pub vanq_sortmode: u8,
+    /// `iflags.getpos_coords`: `n` none, `c` compass, `f` full compass, `m` map, `s` screen.
+    pub whatis_coord: char,
+    /// `gc.catname`. Start only.
+    pub catname: String,
+    /// `gd.dogname`. Start only.
+    pub dogname: String,
+    /// `gh.horsename`. Start only.
+    pub horsename: String,
+    /// C `ga.apelist`, the newest first.
+    pub autopickup_exceptions: Vec<AutopickupException>,
 }
 
 impl Default for Options {
     fn default() -> Self {
         Self {
+            accessiblemsg: d::ACCESSIBLEMSG,
             acoustics: d::ACOUSTICS,
             autodig: d::AUTODIG,
             autoopen: d::AUTOOPEN,
             autopickup: d::AUTOPICKUP,
             autoquiver: d::AUTOQUIVER,
+            cmdassist: d::CMDASSIST,
+            confirm: d::CONFIRM,
+            dropped_nopick: d::DROPPED_NOPICK,
+            fireassist: d::FIREASSIST,
             fixinv: d::FIXINV,
+            gold_x: d::GOLDX,
+            help: d::HELP,
+            implicit_uncursed: d::IMPLICIT_UNCURSED,
             lootabc: d::LOOTABC,
             mention_decor: d::MENTION_DECOR,
+            mention_map: d::MENTION_MAP,
             mention_walls: d::MENTION_WALLS,
             mon_movement: d::MON_MOVEMENT,
+            pickup_stolen: d::PICKUP_STOLEN,
             pickup_thrown: d::PICKUP_THROWN,
+            price_quotes: d::PRICE_QUOTES,
             pushweapon: d::PUSHWEAPON,
+            quick_farsight: d::QUICK_FARSIGHT,
+            rest_on_space: d::REST_ON_SPACE,
+            safe_pet: d::SAFE_PET,
+            safe_wait: d::SAFE_WAIT,
+            showrace: d::SHOWRACE,
             sortpack: d::SORTPACK,
+            spot_monsters: d::SPOT_MONSTERS,
+            tips: d::TIPS,
+            travel: d::TRAVEL,
             verbose: d::VERBOSE,
-            pickup_types: String::new(),
-            discosort: 'o',
-            vanq_sortmode: 0,
+            legacy: d::LEGACY,
+            autounlock: d::AUTOUNLOCK,
+            boulder: None,
+            packorder: d::PACKORDER.into(),
+            paranoid_confirmation: d::PARANOID_CONFIRMATION,
+            pickup_burden: d::PICKUP_BURDEN,
+            pickup_types: d::PICKUP_TYPES.into(),
+            pile_limit: d::PILE_LIMIT,
+            discosort: d::SORTDISCOVERIES,
+            sortloot: d::SORTLOOT,
+            vanq_sortmode: d::SORTVANQUISHED,
+            whatis_coord: d::WHATIS_COORD,
+            catname: d::CATNAME.into(),
+            dogname: d::DOGNAME.into(),
+            horsename: d::HORSENAME.into(),
+            autopickup_exceptions: Vec::new(),
         }
     }
 }
@@ -113,7 +227,7 @@ mod tests {
         assert_eq!(w.options.discosort, 'o');
         assert_eq!(w.play_mode, PlayMode::Normal);
         assert!(!w.wizard() && !w.discover());
-        w.options.verbose = false;
+        assert!(w.set_option("!verbose").accepted);
         w.play_mode = PlayMode::Explore;
         let saved = serde_json::to_string(&w).unwrap();
         let loaded: SimulationWorld = serde_json::from_str(&saved).unwrap();

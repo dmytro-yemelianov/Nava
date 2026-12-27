@@ -386,7 +386,7 @@ pub(super) fn apply_held(w: &mut SimulationWorld, f: &Fields) -> Vec<String> {
         }
     }
     if let Some(v) = int("verbose") {
-        w.options.verbose = v != 0;
+        w.set_option(if v != 0 { "verbose" } else { "!verbose" });
     }
     left
 }
