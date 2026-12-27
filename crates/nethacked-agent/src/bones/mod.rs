@@ -18,6 +18,9 @@ pub use server::{
 use nethacked_sim::{GameEvent, SimulationWorld};
 use nethacked_types::GraveRecord;
 
+/// C `DTHSZ`: the longest cause of death that is kept; a longer one is cut.
+pub const MAX_KILLER_CHARS: usize = 100;
+
 /// Keeps the server in step with a game's events: uploads the bones it made and deletes
 /// those it took. Returns the headstones of the uploads.
 pub fn sync_bones(
@@ -41,13 +44,14 @@ pub fn sync_bones(
 /// The upload of a game's own bones.
 fn upload(world: &SimulationWorld, bonesid: &str, file: &str) -> BonesUpload {
     let hero = world.arena.actors.get(world.player_id);
+    let killer = world.killer_text().unwrap_or_default();
     BonesUpload {
         bonesid: bonesid.into(),
         file: file.into(),
         hero_name: hero.map(|h| h.name.clone()).unwrap_or_default(),
         hero_level: hero.map_or(1, |h| h.level),
         depth: world.depth(world.u_uz()).max(1) as u32,
-        killer: world.killer_text().unwrap_or_default(),
+        killer: killer.chars().take(MAX_KILLER_CHARS).collect(),
     }
 }
 
