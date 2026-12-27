@@ -1,0 +1,12 @@
+; w1-confirm-off: !safe_pet,!confirm: a peaceful monster is attacked at once
+@turns
+@want You (hit|miss|kill|smite) the gnome
+@options !safe_pet,!confirm
+yn-default n
+setup
+identify
+probe
+log on
+key l
+log off
+probe

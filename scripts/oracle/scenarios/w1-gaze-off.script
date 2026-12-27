@@ -1,0 +1,15 @@
+; w1-gaze-off: !confirm: the gaze does not ask
+@turns
+@want \A(?![\s\S]*Really confuse)[\s\S]*Your gaze confuses the gnome
+@options !confirm
+@retry 10
+yn-default n
+setup
+set form umber_hulk
+identify
+probe
+log on
+key #
+ext monster
+log off
+probe

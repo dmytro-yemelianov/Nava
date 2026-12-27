@@ -1,0 +1,15 @@
+; w1-tips-getpos-off: !tips: no tip of the cursor
+@turns
+@want \A(?![\s\S]*Tip: )[\s\S]*Pick a monster, object or location
+@options !tips
+yn-default n
+setup
+identify
+probe
+log on
+key ;
+key .
+key ;
+key .
+log off
+probe

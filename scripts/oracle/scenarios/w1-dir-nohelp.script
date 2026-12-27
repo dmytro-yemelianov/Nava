@@ -1,0 +1,13 @@
+; w1-dir-nohelp: !cmdassist: what a strange direction
+@turns
+@want What a strange direction!
+@options !cmdassist
+yn-default n
+setup
+identify
+probe
+log on
+key c
+yn z
+log off
+probe

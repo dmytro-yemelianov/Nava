@@ -1,0 +1,12 @@
+; w1-space-off: without rest_on_space the space is no command
+@turns
+@want Unknown command ' '
+yn-default n
+setup
+identify
+probe
+log on
+key \s
+key :
+log off
+probe

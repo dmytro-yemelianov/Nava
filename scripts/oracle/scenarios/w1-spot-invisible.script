@@ -1,0 +1,20 @@
+; w1-spot-invisible: spot_monsters, blind with telepathy: noticed, not seen
+@turns
+@want You notice 
+@options spot_monsters
+@retry 10
+yn-default n
+setup
+key #
+ext wizintrinsic
+pickrow telepat
+set blind 100
+identify
+probe
+log on
+mkmon 165 16 5 0
+key s
+key s
+key s
+log off
+probe

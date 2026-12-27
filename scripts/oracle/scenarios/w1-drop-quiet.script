@@ -1,0 +1,14 @@
+; w1-drop-quiet: !verbose: a drop is not told
+@turns
+@want \A(?![\s\S]*You drop)[\s\S]*You see here an uncursed banana
+@options !verbose
+yn-default n
+setup
+identify
+probe
+log on
+key d
+yn a
+key :
+log off
+probe

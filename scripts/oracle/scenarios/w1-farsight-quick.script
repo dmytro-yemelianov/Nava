@@ -1,0 +1,55 @@
+; w1-farsight-quick: quick_farsight: the same object, no map to look at
+@turns
+@want \A(?![\s\S]*You sense your)[\s\S]*cmd key s[\s\S]*@moveloop_core allmain.c:415
+@options quick_farsight
+@retry 5
+yn-default n
+setup
+key #
+ext wizintrinsic
+pickrow clairvoyan
+identify
+probe
+log on
+key s
+key s
+key s
+key s
+key s
+key s
+key s
+key s
+key s
+key s
+key s
+key s
+key s
+key s
+key s
+key s
+key s
+key s
+key s
+key s
+key s
+key s
+key s
+key s
+key s
+key s
+key s
+key s
+key s
+key s
+key s
+key s
+key s
+key s
+key s
+key s
+key s
+key s
+key s
+key s
+log off
+probe

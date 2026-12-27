@@ -1,0 +1,13 @@
+; w1-drop: a drop is told
+@turns
+@want You drop an uncursed banana
+yn-default n
+setup
+identify
+probe
+log on
+key d
+yn a
+key :
+log off
+probe

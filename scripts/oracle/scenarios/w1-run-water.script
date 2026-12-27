@@ -1,0 +1,12 @@
+; w1-run-water: a run stops at the edge of the water
+@turns
+@want You stop at the edge of the water
+@options mention_walls
+yn-default n
+setup
+identify
+probe
+log on
+key L
+log off
+probe

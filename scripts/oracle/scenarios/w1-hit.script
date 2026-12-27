@@ -1,0 +1,18 @@
+; w1-hit: hitting a monster with a weapon
+@turns
+@want You (hit|miss|kill) the newt
+@retry 5
+yn-default n
+setup
+identify
+probe
+log on
+key w
+yn a
+key l
+key l
+key l
+key l
+key l
+log off
+probe

@@ -1,0 +1,12 @@
+; w1-dir-ctrl: a letter at the ^ prompt: did she mean the control key
+@turns
+@want Are you trying to use \^X
+yn-default n
+setup
+identify
+probe
+log on
+key ^
+yn x
+log off
+probe

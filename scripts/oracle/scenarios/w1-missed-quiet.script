@@ -1,0 +1,20 @@
+; w1-missed-quiet: !verbose: misses, never just misses
+@turns
+@want \A(?![\s\S]*just misses)[\s\S]*The jackal misses!
+@options !verbose,!safe_wait
+@retry 30
+yn-default n
+setup
+identify
+probe
+log on
+key s
+key s
+key s
+key s
+key s
+key s
+key s
+key s
+log off
+probe

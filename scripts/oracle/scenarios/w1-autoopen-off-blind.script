@@ -1,0 +1,13 @@
+; w1-autoopen-off-blind: !autoopen, blind: Ouch
+@turns
+@want Ouch!  You bump into a door
+@options !autoopen
+yn-default n
+setup
+set blind 100
+identify
+probe
+log on
+key l
+log off
+probe

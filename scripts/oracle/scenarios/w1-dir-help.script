@@ -1,0 +1,12 @@
+; w1-dir-help: cmdassist: a bad direction shows the help
+@turns
+@want Invalid direction key!
+yn-default n
+setup
+identify
+probe
+log on
+key c
+yn z
+log off
+probe

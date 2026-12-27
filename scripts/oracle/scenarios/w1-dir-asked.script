@@ -1,0 +1,14 @@
+; w1-dir-asked: ? at a direction prompt gives the help even with !cmdassist
+@turns
+@want ^win .*direction
+@options !cmdassist
+yn-default n
+setup
+identify
+probe
+log on
+key c
+yn ?
+yn \e
+log off
+probe

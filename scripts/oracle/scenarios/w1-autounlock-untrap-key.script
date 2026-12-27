@@ -1,0 +1,15 @@
+; w1-autounlock-untrap-key: autounlock:untrap+apply-key at a door: no, then the key
+@turns
+@want Check this door for a trap\?.*[Uu]nlock it
+@options autounlock:untrap+apply-key
+@retry 10
+yn-default n
+setup
+identify
+probe
+log on
+key l
+yn n
+yn q
+log off
+probe
