@@ -23,7 +23,7 @@ pub(super) fn not_asked(
 
 /// The questions of C that a frontend asks before it gives the engine the action, by their whole
 /// text: the agent's `confirmed` and `agreed`, its menus, and the client's two levels.
-const FRONTENDS: [&str; 17] = [
+const FRONTENDS: [&str; 18] = [
     "Are you sure you want to pray?",              // C: pray.c dopray
     "Really quit without saving?",                 // C: end.c done2
     "Kick your steed?",                            // C: dokick.c dokick
@@ -33,6 +33,7 @@ const FRONTENDS: [&str; 17] = [
     "View discoveries for which sort of objects?", // C: o_init.c doclassdisco
     "Ordering of discoveries",                     // C: o_init.c choose_disco_sort
     "Pick up what?",                               // C: pickup.c pickup
+    "What would you like to drop?",                // C: do.c menu_drop, the replay's D of coins
     "Put in what type of objects?",                // C: pickup.c menu_loot
     "Advance skills without practice?",            // C: weapon.c enhance_weapon_skill
     "Pick a skill to advance:",                    // C: weapon.c enhance_weapon_skill
