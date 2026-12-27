@@ -111,6 +111,7 @@ impl SimulationWorld {
             self.play_mode = PlayMode::Explore;
         }
         say(events, line.text(self.locale));
+        events.append(&mut self.move_ctx.told.start); // where a restored game asked first
     }
 
     /// C's effect of the throne: the number she typed, or the one drawn.

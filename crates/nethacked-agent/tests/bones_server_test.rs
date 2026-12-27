@@ -3,7 +3,7 @@
 use nethacked_agent::bones::GraveyardState;
 use nethacked_agent::bones::{create_bones_router, load_bones, sync_bones, BonesClient};
 use nethacked_sim::bones::BonesBody;
-use nethacked_sim::{SimulationWorld, StoredLevel};
+use nethacked_sim::{EndHow, Killer, SimulationWorld, StoredLevel};
 use std::sync::{Arc, Mutex};
 
 async fn serve(state: Arc<Mutex<GraveyardState>>) -> BonesClient {
@@ -60,4 +60,23 @@ async fn a_file_one_game_keeps_reaches_the_next_and_is_taken_once() {
 
     client.reset().unwrap();
     assert_eq!(client.fetch_stats().unwrap().total_graves, 0);
+}
+
+// GR38-7. C: topten.c formatkiller, which cuts a cause of over DTHSZ characters
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn the_bones_of_a_long_cause_are_kept() {
+    let client = serve(Arc::new(Mutex::new(GraveyardState::default()))).await;
+    let mut world = SimulationWorld::new_with_seed(1);
+    let id = world.bonesid(world.u_uz());
+    world.end_game(
+        EndHow::Died,
+        Killer::an(format!("jackal called {}", "Ж".repeat(120))),
+    );
+    let mut events = Vec::new();
+    assert!(world.keep_bones(&id, &body_of(&world), &mut events));
+    let graves = sync_bones(&world, &client, &events).unwrap();
+    assert_eq!(graves[0].killer.chars().count(), 100);
+    assert!(graves[0].killer.starts_with("killed by a jackal called Ж"));
+    assert_eq!(graves[0].ascii_headstone.matches("killed by").count(), 1);
+    assert_eq!(client.fetch_stats().unwrap().active_bones_count, 1);
 }

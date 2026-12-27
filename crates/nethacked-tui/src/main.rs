@@ -18,6 +18,7 @@ use crossterm::{
 };
 use nethacked_agent::{AgentSession, Chooser};
 use nethacked_data::ruleset::{Ruleset, RulesetRef};
+use nethacked_sim::options::PlayMode;
 use std::io::{self, stdout, Stdout};
 use std::sync::Arc;
 
@@ -114,6 +115,7 @@ fn restore_session(
     ruleset: Arc<Ruleset>,
     ruleset_ref: &RulesetRef,
     save_file: &std::path::Path,
+    mode: PlayMode,
 ) -> io::Result<Option<Result<Greeted, String>>> {
     let Ok(bytes) = std::fs::read(save_file) else {
         return Ok(None);
@@ -122,7 +124,25 @@ fn restore_session(
     if restored.is_ok() {
         std::fs::remove_file(save_file)?;
     }
-    Ok(Some(restored.map(at_host_time)))
+    Ok(Some(restored.map(|(mut session, greeting)| {
+        session.restored_under(mode);
+        at_host_time((session, greeting))
+    })))
+}
+
+// GR38-8. C: allmain.c moveloop_preamble (`iflags.deferred_X`)
+#[test]
+fn a_restored_game_is_asked_about_the_explore_mode() {
+    let file = std::env::temp_dir().join(format!("nh-tui-mode-{}", std::process::id()));
+    for (mode, asked) in [(PlayMode::Normal, false), (PlayMode::Explore, true)] {
+        let new = AgentSession::new(7).unwrap();
+        let bytes = at_host_time((new, Vec::new())).0.save_bytes();
+        std::fs::write(&file, bytes).unwrap();
+        let (rules, of) = (Ruleset::vanilla(), RulesetRef::vanilla());
+        let restored = restore_session(rules, &of, &file, mode).unwrap();
+        let (session, _) = restored.expect("a save").expect("whole");
+        assert_eq!(session.pending_question().is_some(), asked);
+    }
 }
 
 /// A new game of the character chosen: it, the legend and the greeting.
@@ -159,7 +179,8 @@ fn open_session(
     save_file: &std::path::Path,
     keeper: &Keeper,
 ) -> io::Result<Start> {
-    if let Some(restored) = restore_session(ruleset.clone(), &ruleset_ref, save_file)? {
+    let mode = keeper.new_game(args.locale).0.options.playmode;
+    if let Some(restored) = restore_session(ruleset.clone(), &ruleset_ref, save_file, mode)? {
         return Ok(match restored {
             Ok((session, greeting)) => Start::Play(Box::new(session), Vec::new(), greeting),
             Err(message) => Start::Refused(message),

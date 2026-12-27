@@ -7,6 +7,7 @@ use nethacked_i18n::Messages;
 use serde::{Deserialize, Serialize};
 
 use crate::events::GameEvent;
+use crate::options::PlayMode;
 use crate::world::{say, SimulationWorld};
 
 /// C `NEW_MOON` and `FULL_MOON` (hack.h).
@@ -141,31 +142,62 @@ impl SimulationWorld {
         let mut events = Vec::new();
         let new_game = self.moveloop.new_game;
         self.first_look(&mut events);
-        if self.clock.full_moon() {
-            self.change_luck(-1);
-        }
-        if self.clock.friday13 {
-            self.change_luck(1);
-        }
-        self.clock = Clock::starting(now);
+        let asks = !new_game && self.explore_deferred(&mut events);
+        let before = events.len();
+        self.turn_clock(Clock::starting(now));
         self.progress.history.urealtime.start_timing = Some(now);
         self.progress.history.birthday.get_or_insert(now);
         if self.clock.full_moon() {
             say(&mut events, Messages::full_moon_tonight(self.locale));
-            self.change_luck(1);
         } else if self.clock.new_moon() {
             say(&mut events, Messages::new_moon_tonight(self.locale));
         }
         if self.clock.friday13 {
             say(&mut events, Messages::friday_the_13th(self.locale));
-            self.change_luck(-1);
         }
         events.append(&mut self.move_ctx.told.start); // the pickup of a new game
         match new_game {
             true => self.maybe_do_tutorial(&mut events),
             false => self.resume_play(&mut events),
         }
+        if asks {
+            self.move_ctx.told.start = events.split_off(before); // C says them after the answer
+        }
         events
+    }
+
+    /// The time of the host is `clock`. The luck of another day goes, that of its day comes.
+    // C: parts of save.c dosave0 and allmain.c moveloop_preamble
+    pub(crate) fn turn_clock(&mut self, clock: Clock) {
+        let day = |c: &Clock| (c.full_moon(), c.friday13);
+        let (old, new) = (day(&self.clock), day(&clock));
+        self.clock = clock;
+        if old == new {
+            return;
+        }
+        let luck = [(old.0, -1), (old.1, 1), (new.0, 1), (new.1, -1)];
+        for (_, change) in luck.into_iter().filter(|(holds, _)| *holds) {
+            self.change_luck(change);
+        }
+    }
+
+    /// A game about to go on under a host whose options ask for `mode`: a restored game of
+    /// another mode is asked about the explore mode as the session starts. One that waits at
+    /// another question is not: C has no save of that.
+    // C: restore.c restgamestate (`iflags.deferred_X`)
+    pub fn restored_under(&mut self, mode: PlayMode) {
+        let explore = mode == PlayMode::Explore && !self.discover();
+        self.host.deferred_explore = explore && self.pending.is_none();
+    }
+
+    /// Whether the restored game now asks about the explore mode.
+    // C: allmain.c moveloop_preamble
+    fn explore_deferred(&mut self, events: &mut Vec<GameEvent>) -> bool {
+        let asks = std::mem::take(&mut self.host.deferred_explore);
+        if asks {
+            self.enter_explore_mode(events);
+        }
+        asks
     }
 
     /// A restored game goes on: the engraving under her, the damage of the shops, her burden,

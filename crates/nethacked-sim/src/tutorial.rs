@@ -116,8 +116,8 @@ pub struct TutorialState {
     #[serde(skip)]
     pub nofollowers: bool,
     /// The host answers questions, so a new game may ask "Do you want a tutorial?"
-    /// ([`crate::options::NewGameOptions::asks_tutorial`]).
-    #[serde(skip)]
+    /// ([`crate::options::NewGameOptions::asks_tutorial`]). It is taken as the game begins, so
+    /// a save has it only at the question of the reroll.
     pub asks: bool,
 }
 

@@ -32,7 +32,7 @@ impl AgentSession {
             format!("NetHackED {}", env!("CARGO_PKG_VERSION")),
             String::new(),
         ];
-        out.extend([self.dates(), String::new()]);
+        out.extend([self.dates(end), String::new()]);
         out.extend([self.who(), String::new()]);
         out.extend(self.screen().to_text().lines().map(str::to_string));
         out.extend(lines_of(w, COLNO, false, false));
@@ -57,7 +57,7 @@ impl AgentSession {
         out.extend(vanquished_and_genocided(w));
         if end.how <= EndHow::Genocided {
             out.push(Messages::dump_heading("game_over", loc).into());
-            let year = self.end_context.year;
+            let year = self.end_context.at(end).year;
             out.extend(tombstone(
                 &hero_name(w),
                 end.done_money,
@@ -76,11 +76,12 @@ impl AgentSession {
     /// "Game began ..., ended ...". A host that gave no time of the start has the end's date
     /// for it, alone; the end has C's "hh:mm:ss" once a frontend gave the time.
     // C: part of end.c dump_everything
-    fn dates(&self) -> String {
-        let date = date_text(self.end_context.date);
+    fn dates(&self, end: &GameEnd) -> String {
+        let context = self.end_context.at(end);
+        let date = date_text(context.date);
         let born = self.world().progress.history.birthday;
         let began = born.map_or_else(|| date.clone(), clock_text);
-        let ended = match self.end_context.time {
+        let ended = match context.time {
             Some(t) => format!(
                 "{date} {:02}:{:02}:{:02}",
                 t / 10_000,
