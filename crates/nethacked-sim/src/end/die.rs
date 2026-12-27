@@ -75,11 +75,7 @@ impl SimulationWorld {
             self.host.before_die = Some(kept); // asked again: C wants the whole word
             return events;
         }
-        let known = events
-            .iter()
-            .zip(&kept.told)
-            .take_while(|(e, t)| same_event(e, t));
-        let known = known.count();
+        let known = already_told(&events, &kept.told);
         if self.asks_die() {
             kept.told.clone_from(&events);
             self.host.before_die = Some(kept);
@@ -145,6 +141,17 @@ impl SimulationWorld {
         say(events, line.text(self.locale));
         self.savelife(how, events);
     }
+}
+
+/// How many of `events` the first play of the step told. The mark of a wound does not count: a
+/// blow that her death stopped kept it, and one that goes on puts its own record in its place.
+fn already_told(events: &[GameEvent], told: &[GameEvent]) -> usize {
+    let counts = |e: &&GameEvent| !matches!(e, GameEvent::HeroHurt);
+    let new = events.iter().enumerate().filter(|(_, e)| counts(e));
+    new.zip(told.iter().filter(counts))
+        .take_while(|((_, e), t)| same_event(e, t))
+        .last()
+        .map_or(0, |((i, _), _)| i + 1)
 }
 
 /// Whether the two plays of a step say the same: a beam that her death stopped goes on when she
