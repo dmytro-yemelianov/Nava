@@ -204,6 +204,23 @@ fn every_action(item: ItemId) -> Vec<A> {
         A::Vanquished,
         A::Chronicle,
         A::ShowTrap(nethacked_types::Direction::East),
+        // M8b
+        A::Request(Box::new(A::Wait)),
+        A::Options,
+        A::TogglePickup,
+        A::DropTypes,
+        A::DropSome { picks: Vec::new() },
+        A::ShowGold,
+        A::Wipe,
+        A::LookAround,
+        A::Help,
+        A::WhatDoes,
+        A::VersionShort,
+        A::History,
+        A::Repeat,
+        A::ItemMenu(0),
+        A::HereMenu,
+        A::ThereMenu,
     ]
 }
 
@@ -298,6 +315,22 @@ fn variant(action: &A) -> usize {
         A::Vanquished => 84,
         A::Chronicle => 85,
         A::ShowTrap(_) => 86,
+        A::Request(_) => 87,
+        A::Options => 88,
+        A::TogglePickup => 89,
+        A::DropTypes => 90,
+        A::DropSome { .. } => 91,
+        A::ShowGold => 92,
+        A::Wipe => 93,
+        A::LookAround => 94,
+        A::Help => 95,
+        A::WhatDoes => 96,
+        A::VersionShort => 97,
+        A::History => 98,
+        A::Repeat => 99,
+        A::ItemMenu(_) => 100,
+        A::HereMenu => 101,
+        A::ThereMenu => 102,
     }
 }
 
@@ -332,6 +365,7 @@ fn question(q: &PendingQuestion) -> usize {
         PendingQuestion::Magic(_) => 24,
         PendingQuestion::Items(_) => 25,
         PendingQuestion::Pages(_) => 26,
+        PendingQuestion::Ask(_) => 27,
     }
 }
 
@@ -353,8 +387,8 @@ fn the_json_of_every_action_is_what_it_was() {
     let item = serde_json::from_str(r#"{"idx":10,"version":1}"#).unwrap();
     let actions = every_action(item);
     let seen: std::collections::BTreeSet<_> = actions.iter().map(variant).collect();
-    assert_eq!(seen.len(), 87, "an action is missing from the list");
-    assert_eq!(seen.last(), Some(&86));
+    assert_eq!(seen.len(), 103, "an action is missing from the list");
+    assert_eq!(seen.last(), Some(&102));
     let want: Vec<&str> = ACTIONS.lines().collect();
     assert_eq!(actions.len(), want.len());
     for (action, line) in actions.iter().zip(&want) {
@@ -370,11 +404,11 @@ fn the_json_of_every_pending_question_is_what_it_was_alone_and_in_a_save() {
     let lines: Vec<&str> = QUESTIONS.lines().collect();
     assert_eq!(
         lines.len(),
-        32,
+        33,
         "lift, identify (two), wish (two), call (two), climb, attack, monster (three), \
          pay for damage, pay, sell, priest, position, \
          trap, fountain, lock, untrap, direction, teleport, music (two), candle, loot, \
-         charge, tip, magic, items, pages"
+         charge, tip, magic, items, pages, ask"
     );
     let mut seen = std::collections::BTreeSet::new();
     for line in lines {
@@ -390,7 +424,7 @@ fn the_json_of_every_pending_question_is_what_it_was_alone_and_in_a_save() {
         let back: SimulationWorld = serde_json::from_str(&save).unwrap();
         assert_eq!(back.pending, world.pending);
     }
-    assert_eq!(seen.len(), 26, "a question is missing from the fixture");
+    assert_eq!(seen.len(), 27, "a question is missing from the fixture");
     world.pending = None;
     assert!(serde_json::to_string(&world)
         .unwrap()

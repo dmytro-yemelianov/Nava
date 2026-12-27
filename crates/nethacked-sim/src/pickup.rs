@@ -11,6 +11,9 @@ mod stash;
 mod tip;
 mod tip_out;
 
+mod auto;
+pub use auto::{AfterPickup, AutoRun};
+
 use nethacked_arena::{ItemId, ItemLocation};
 use nethacked_core::energy::NORMAL_SPEED;
 use nethacked_data::mondata::{is_clinger, is_floater, likes_lava};
@@ -313,6 +316,7 @@ impl SimulationWorld {
                     rest: Vec::new(),
                     loot: None,
                     grapple: None,
+                    auto: None,
                 }));
                 Pickup::Asked
             }

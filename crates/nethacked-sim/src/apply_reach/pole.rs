@@ -161,7 +161,7 @@ impl SimulationWorld {
             if !self.wield_tool(obj, Some("swing"), events) {
                 return false;
             }
-            self.moveloop.canned_rub = Some(obj); // C cmdq: apply it again
+            self.queue_again(crate::cmdq::Canned::Apply, obj);
             return true;
         }
         let from = self.pole_starts_at();

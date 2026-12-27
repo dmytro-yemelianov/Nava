@@ -191,6 +191,7 @@ fn pending_question_round_trips_through_save() {
             rest: vec![(pack[1], 0)],
             loot: None,
             grapple: None,
+            auto: None,
         }),
         PendingQuestion::Identify(IdentifyQuestion {
             remaining: 2,
@@ -253,6 +254,7 @@ fn pending_question_round_trips_through_save() {
         rest: Vec::new(),
         loot: None,
         grapple: None,
+        auto: None,
     }));
     assert_eq!(
         sim.pending_question().unwrap().kind,

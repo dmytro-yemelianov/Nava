@@ -112,6 +112,7 @@ impl SimulationWorld {
             prompt,
             spent: 0,
             stash: None,
+            drops: None,
         }));
     }
 

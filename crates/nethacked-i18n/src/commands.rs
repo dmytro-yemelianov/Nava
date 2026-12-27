@@ -2,8 +2,10 @@
 //! words, the prompts and refusals of the command arms, the greetings and
 //! the blind look.
 
+mod menus;
 mod underfoot;
 mod welcome;
+use menus::command_help_uk_menus;
 use underfoot::command_help_uk_underfoot;
 
 use crate::{t_align, Locale, Messages};
@@ -104,8 +106,14 @@ fn command_help_uk(name: &str) -> Option<&'static str> {
         "movesoutheast" => "рух на південний схід (праворуч униз)",
         "movesouth" => "рух на південь (униз)",
         "movesouthwest" => "рух на південний захід (ліворуч униз)",
-        _ => return command_help_uk_underfoot(name).or_else(|| command_help_uk_m4(name)),
+        _ => return command_help_uk_more(name),
     })
+}
+
+fn command_help_uk_more(name: &str) -> Option<&'static str> {
+    command_help_uk_underfoot(name)
+        .or_else(|| command_help_uk_m4(name))
+        .or_else(|| command_help_uk_menus(name))
 }
 
 /// [`command_help_uk`] for the M4 identification commands and M7a's magic.

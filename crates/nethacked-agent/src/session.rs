@@ -31,6 +31,8 @@ pub struct AgentSession {
     pub(crate) end_attributes: Option<(nethacked_types::Locale, Vec<String>)>,
     /// C `gc.command_count`: the digits typed before the next command.
     pub(crate) count: u32,
+    /// The `m` prefix was typed before the next command.
+    pub(crate) menu_prefix: bool,
     /// The count of the command being planned (C `gc.command_count` as
     /// `ok_to_throw` reads it): `t`'s and `f`'s `shotlimit`.
     pub(crate) prefix: u32,
@@ -104,6 +106,7 @@ impl AgentSession {
             end_context: EndContext::default(),
             end_attributes: None,
             count: 0,
+            menu_prefix: false,
             prefix: 0,
             dev: false,
             host_clock: false,

@@ -27,6 +27,7 @@ use crate::events::GameEvent;
 use crate::world::SimulationWorld;
 
 mod annotate;
+mod ask;
 mod attack;
 mod call;
 mod candle;
@@ -43,6 +44,7 @@ mod loot;
 mod magic;
 mod monster;
 mod music;
+mod options;
 mod pages;
 mod pay;
 mod pay_damage;
@@ -58,6 +60,10 @@ mod wish_history;
 
 pub use crate::untrap::GetobjOk;
 pub use annotate::AnnotateQuestion;
+
+/// C `QBUFSZ` (global.h).
+pub(crate) const QBUFSZ: usize = 128;
+pub use ask::{AskForm, AskQuestion, Said, Then};
 pub use attack::{Asker, AttackQuestion};
 pub use call::CallQuestion;
 pub use candle::CandleQuestion;
@@ -117,6 +123,8 @@ pub enum PendingQuestion {
     Call(CallQuestion),
     /// do.c `doup` on the first level.
     Climb(ClimbQuestion),
+    /// A yes/no question, a line or a menu, with its continuation.
+    Ask(AskQuestion),
     /// uhitm.c `attack_checks` before a peaceful monster.
     Attack(AttackQuestion),
     /// A question in the monsters' part of a turn: minion.c `bribe`, mhitu.c
@@ -171,6 +179,8 @@ pub enum QuestionKind {
     YesNo,
     /// Yes, no or quit (`yn_function` with "ynq").
     YesNoQuit,
+    /// Yes, no, all or quit (`nyaq`).
+    YesNoAllQuit,
     /// A line of text (`getlin`).
     Text,
     /// A menu of objects (`select_menu`).
@@ -205,6 +215,7 @@ impl SimulationWorld {
             PendingQuestion::Call(q) => q.view(),
             PendingQuestion::Climb(q) => q.view(),
             PendingQuestion::Attack(q) => q.view(),
+            PendingQuestion::Ask(q) => q.view(),
             PendingQuestion::Monster(q) => q.view(),
             PendingQuestion::PayDamage(q) => q.view(),
             PendingQuestion::Pay(q) => q.view(),
@@ -262,6 +273,7 @@ impl SimulationWorld {
         | Some(PendingQuestion::Identify(IdentifyQuestion { spent, .. }))
         | Some(PendingQuestion::Climb(ClimbQuestion { spent, .. }))
         | Some(PendingQuestion::Attack(AttackQuestion { spent, .. }))
+        | Some(PendingQuestion::Ask(AskQuestion { spent, .. }))
         | Some(PendingQuestion::PayDamage(PayDamageQuestion { spent, .. }))
         | Some(PendingQuestion::Pay(PayQuestion { spent, .. }))
         | Some(PendingQuestion::Priest(PriestQuestion { spent, .. }))
@@ -282,6 +294,18 @@ impl SimulationWorld {
 
     /// The answer to the pending question, taken by the card's own file.
     pub(crate) fn take_answer(&mut self, reply: Reply) -> Vec<GameEvent> {
+        // the key that picked a square is kept aside for who wants it
+        let reply = match reply {
+            Reply::Pick(at, key) => {
+                self.move_ctx.picked = key;
+                Reply::Position(at)
+            }
+            Reply::Position(at) => {
+                self.move_ctx.picked = Default::default();
+                Reply::Position(at)
+            }
+            reply => reply,
+        };
         match self.pending {
             None => Vec::new(),
             Some(PendingQuestion::Wish(_)) => self.answer_wish(reply),
@@ -294,6 +318,7 @@ impl SimulationWorld {
             Some(PendingQuestion::Identify(_)) => self.answer_identify(reply),
             Some(PendingQuestion::Climb(_)) => self.answer_climb(reply),
             Some(PendingQuestion::Attack(_)) => self.answer_attack(reply),
+            Some(PendingQuestion::Ask(_)) => self.answer_ask(reply),
             Some(PendingQuestion::Monster(_)) => self.answer_monster(reply),
             Some(PendingQuestion::PayDamage(_)) => self.answer_pay_damage(reply),
             Some(PendingQuestion::Pay(_)) => self.answer_pay(reply),

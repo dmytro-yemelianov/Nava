@@ -64,7 +64,7 @@ impl SimulationWorld {
 
     /// Drops `obj` out of the pack; whether time passes.
     // C: do.c drop
-    fn drop(&mut self, obj: ItemId, events: &mut Vec<GameEvent>) -> bool {
+    pub(super) fn drop(&mut self, obj: ItemId, events: &mut Vec<GameEvent>) -> bool {
         // something worn or a welded weapon stays, with no time (ECMD_FAIL)
         if !self.canletgo(obj, "drop", events) {
             return false;

@@ -217,17 +217,41 @@ impl SimulationWorld {
         if pick && !pit {
             let _ = self.autopickup(events);
         }
-        // a fire trap that melts the ice leads here again: the same trap does
-        // not spring twice, one it turned into does
+        self.spring_spot_trap(to, trap, trapflag, events);
+        if pick && pit {
+            let _ = self.autopickup(events);
+        }
+    }
+
+    /// `spoteffects`' trap. A fire trap that melts the ice leads here again: the
+    /// same trap does not spring twice, one it turned into does.
+    // C: hack.c spoteffects
+    fn spring_spot_trap(
+        &mut self,
+        to: Coord,
+        trap: Option<TrapType>,
+        trapflag: u32,
+        events: &mut Vec<GameEvent>,
+    ) {
         let springing = self.move_ctx.spot.and_then(|spot| spot.trap);
         if trap.is_some() && springing != trap {
             self.set_spottrap(trap);
             self.dotrap(to, trapflag, events);
             self.set_spottrap(None);
         }
-        if pick && pit {
-            let _ = self.autopickup(events);
+    }
+
+    /// What `spoteffects` does after a pickup that stopped to ask: the trap under
+    /// her, if `trapflag` says it has not sprung, the thin ice and the monster.
+    // C: hack.c spoteffects
+    pub(crate) fn spot_rest(&mut self, trapflag: Option<u32>, events: &mut Vec<GameEvent>) {
+        if let Some(trapflag) = trapflag {
+            let to = self.hero_coord();
+            let trap = self.level.traps.get(&to).map(|t| t.trap_type);
+            self.spring_spot_trap(to, trap, trapflag, events);
         }
+        self.warns_of_thin_ice(events);
+        self.monster_at_hero_spot(events);
     }
 
     /// `spoteffects`: Warning alerts the hero to ice danger.

@@ -84,7 +84,7 @@ impl SimulationWorld {
         loop {
             if let Some(ring) = slips.drop.take() {
                 self.dropx(ring, events);
-                self.moveloop.canned_rub = None; // cmdq_clear
+                self.cmdq_clear(crate::cmdq::Cq::Canned); // cmdq_clear
             } else if !slips.rings.is_empty() {
                 let ring = slips.rings.remove(0);
                 self.ring_off(ring, events);
@@ -210,7 +210,7 @@ impl SimulationWorld {
 
     /// `glibr` of a weapon out of its slot: it drops if it can.
     fn lets_slip(&mut self, otmp: ItemId, events: &mut Vec<GameEvent>) {
-        self.moveloop.canned_rub = None; // cmdq_clear
+        self.cmdq_clear(crate::cmdq::Cq::Canned); // cmdq_clear
         if self.canletgo(otmp, "", events) {
             self.dropx(otmp, events);
         }

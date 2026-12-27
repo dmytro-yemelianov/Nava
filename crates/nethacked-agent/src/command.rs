@@ -160,6 +160,36 @@ pub enum Command {
     Answer,
     /// A count digit, 0 to 9 (C `cmd.c parse`, number_pad off).
     Count(u8),
+    /// The `m` prefix before the next command; twice cancels it (C `do_reqmenu`).
+    Reqmenu,
+    /// C `doset_simple`.
+    Options,
+    /// C `dotogglepickup`.
+    Autopickup,
+    /// C `doddrop`.
+    Droptype,
+    /// C `doprgold`.
+    Showgold,
+    /// C `dowipe`.
+    Wipe,
+    /// C `dolookaround`.
+    Lookaround,
+    /// C `dohelp`.
+    Help,
+    /// C `dowhatdoes`.
+    Whatdoes,
+    /// C `doversion`.
+    Versionshort,
+    /// C `dohistory`.
+    History,
+    /// C `do_repeat`.
+    Repeat,
+    /// C `itemactions` of the carried object.
+    Itemmenu(usize),
+    /// C `doherecmdmenu`.
+    Herecmdmenu,
+    /// C `dotherecmdmenu`.
+    Therecmdmenu,
 }
 
 /// The inventory letter of a carried index: `a`-`z`, `A`-`Z`, then `#`
@@ -208,6 +238,10 @@ impl AgentSession {
         if let Command::Count(digit) = cmd {
             return self.count_digit(digit);
         }
+        if cmd == Command::Reqmenu && self.pending_question().is_none() {
+            self.menu_prefix = !self.menu_prefix;
+            return self.show(Vec::new());
+        }
         self.follow_clock();
         // C is blocked inside the question: only its answer is read.
         if cmd != Command::Answer {
@@ -234,7 +268,15 @@ impl AgentSession {
         if !cursor.is_spent() {
             return refuse("");
         }
+        // the prefix holds for the command it was typed before, not while it asks
+        let requested = match plan {
+            Err(Reply::Ask(_)) => false,
+            _ => std::mem::take(&mut self.menu_prefix),
+        };
         match plan {
+            Ok(Plan::Act(action)) if requested => {
+                self.act_counted(ActionAst::Request(Box::new(action)), count)
+            }
             Ok(Plan::Act(action)) => self.act_counted(action, count),
             Ok(Plan::Queue { steps, shotlimit }) => self.act_queue(steps, shotlimit),
             Ok(Plan::Tell(messages)) => {

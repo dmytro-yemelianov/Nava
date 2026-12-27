@@ -109,10 +109,9 @@ pub struct MoveLoop {
     /// she can act (C never saves it).
     #[serde(skip)]
     pub mvl_change: Option<FormChange>,
-    /// C's `CQ_CANNED` queue, as far as `dorub` fills it: the object to rub once it is
-    /// wielded (C queues its letter). C clears the queue when it saves the game (save.c:1132).
+    /// C's command queues. C clears them when it saves the game (save.c:1132).
     #[serde(skip)]
-    pub canned_rub: Option<nethacked_arena::ItemId>,
+    pub queue: crate::cmdq::CommandQueue,
     /// C `gl.loot_reset_justpicked`: the first thing `#loot` takes clears the marks of what
     /// was just picked up (C never saves it).
     #[serde(skip)]

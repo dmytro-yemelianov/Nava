@@ -1,0 +1,162 @@
+//! The questions, the command queue and the loops that stop for an answer (M8b X2).
+
+use nethacked_arena::{ItemId, ItemLocation};
+use nethacked_core::Reply;
+use nethacked_data::ItemKindId as K;
+use nethacked_sim::cmdq::{Canned, Cq, Queued};
+use nethacked_sim::question::{PendingQuestion, QuestionKind};
+use nethacked_sim::{ActionAst, AfterPickup, SimulationWorld};
+
+#[allow(dead_code)]
+#[path = "support/one_hero.rs"]
+mod one_hero;
+#[path = "support/pack.rs"]
+mod pack;
+
+use crate::p1_pay_tests::store;
+use pack::{carry, floor};
+
+fn answer(w: &mut SimulationWorld, reply: Reply) {
+    w.step_player_action(ActionAst::Answer(reply));
+}
+
+fn index(w: &SimulationWorld, item: ItemId) -> usize {
+    w.invent().iter().position(|&i| i == item).unwrap()
+}
+
+fn on_floor(w: &SimulationWorld, item: ItemId) -> bool {
+    matches!(w.arena.items[item].location, ItemLocation::Floor(_))
+}
+
+fn row_of(w: &SimulationWorld, prefix: &str) -> usize {
+    let rows = w.pending_question().expect("a menu").rows;
+    rows.iter()
+        .position(|r| r.text.starts_with(prefix))
+        .unwrap()
+}
+
+// C: cmd.c paranoid_ynq; apply.c do_break_wand
+#[test]
+fn a_paranoid_question_wants_the_whole_word() {
+    for (bits, words, broken) in [
+        ("+wand-break", &["y"][..], false),
+        ("+wand-break", &["yes"][..], true),
+        // under Confirm it asks again until it hears yes or no
+        ("+wand-break confirm", &["y", "yes"][..], true),
+        ("+wand-break confirm", &["y", "no"][..], false),
+    ] {
+        let mut w = one_hero::new(1);
+        let set = w.set_option(&format!("paranoid_confirmation:{bits}"));
+        assert!(set.accepted, "{bits}: {:?}", set.messages);
+        let wand = carry(&mut w, K::WAN_LIGHT, 1);
+        let i = index(&w, wand);
+        w.step_player_action(ActionAst::BreakWand(i));
+        let asked = w.pending_question().unwrap();
+        assert_eq!(asked.kind, QuestionKind::Text);
+        for (nth, word) in words.iter().enumerate() {
+            if nth > 0 {
+                let again = w.pending_question().expect("asked again").text;
+                assert!(again.starts_with("\"Yes\" or \"No\": "), "{again}");
+            }
+            answer(&mut w, Reply::Text(word.to_string()));
+        }
+        assert!(w.pending.is_none());
+        assert_eq!(!w.invent().contains(&wand), broken, "{bits} {words:?}");
+    }
+}
+
+// C: options.c doset_simple
+#[test]
+fn the_menu_of_options_changes_a_boolean_and_asks_for_a_compound() {
+    let mut w = one_hero::new(1);
+    let before = w.option_value("autopickup").unwrap();
+    w.step_player_action(ActionAst::Options);
+    let row = row_of(&w, "autopickup [");
+    answer(&mut w, Reply::Picks(vec![(row, 0)]));
+    assert_ne!(w.option_value("autopickup").unwrap(), before);
+
+    w.step_player_action(ActionAst::Options);
+    let row = row_of(&w, "fruit [");
+    answer(&mut w, Reply::Picks(vec![(row, 0)]));
+    assert_eq!(w.pending_question().unwrap().text, "Set fruit to what?");
+    answer(&mut w, Reply::Text("mango".into()));
+    assert_eq!(w.option_value("fruit").as_deref(), Some("mango"));
+}
+
+// C: cmd.c cmdq_add_ec, cmdq_pop, yn_function
+#[test]
+fn a_queued_command_takes_its_object_and_answer_from_the_queue_or_the_player() {
+    let mut w = one_hero::new(1);
+    let dagger = carry(&mut w, K::DAGGER, 1);
+    let letter = w.inv_letter(dagger);
+    w.cmdq_add(Cq::Canned, Queued::Command(Canned::Drop));
+    w.cmdq_add(Cq::Canned, Queued::Key(letter));
+    w.step_player_action(ActionAst::Wait);
+    assert!(on_floor(&w, dagger));
+
+    let apple = carry(&mut w, K::APPLE, 1);
+    w.cmdq_add(Cq::Canned, Queued::Command(Canned::Drop));
+    w.cmdq_add(Cq::Canned, Queued::UserInput);
+    w.step_player_action(ActionAst::Wait);
+    let row = index(&w, apple);
+    answer(&mut w, Reply::Picks(vec![(row, 0)]));
+    assert!(on_floor(&w, apple));
+
+    let wand = carry(&mut w, K::WAN_LIGHT, 1);
+    let i = index(&w, wand);
+    w.cmdq_add(Cq::Canned, Queued::Action(ActionAst::BreakWand(i)));
+    w.cmdq_add(Cq::Canned, Queued::Key('y'));
+    w.step_player_action(ActionAst::Wait);
+    assert!(w.pending.is_none() && !w.invent().contains(&wand));
+}
+
+// C: do.c menu_drop; shk.c sellobj
+#[test]
+fn an_offer_in_the_middle_of_a_drop_goes_on_and_all_holds_for_the_rest() {
+    let (mut w, _) = store(0);
+    let axes = [K::PICK_AXE, K::DWARVISH_MATTOCK].map(|k| carry(&mut w, k, 1));
+    let picks = axes.map(|a| (index(&w, a), 0)).to_vec();
+    let (gold, turn) = (w.player_gold, w.scheduler.turn);
+    w.step_player_action(ActionAst::DropSome { picks });
+    assert!(matches!(w.pending, Some(PendingQuestion::Sell(_))));
+    assert_eq!(
+        w.pending_question().unwrap().kind,
+        QuestionKind::YesNoAllQuit
+    );
+    assert_eq!(w.scheduler.turn, turn);
+    answer(&mut w, Reply::All);
+    assert!(w.pending.is_none(), "the second sale is not asked about");
+    assert!(axes.iter().all(|&a| on_floor(&w, a)));
+    assert!(w.player_gold > gold);
+    assert_eq!(w.scheduler.turn, turn + 1, "one move for the whole D");
+}
+
+// C: pickup.c pickup, lift_object
+#[test]
+fn an_automatic_pickup_that_asks_goes_on_without_a_move() {
+    let mut w = one_hero::new(1);
+    let here = w.hero_coord();
+    let heavy = floor(&mut w, K::ROCK, 200, here);
+    let dagger = floor(&mut w, K::WAN_LIGHT, 1, here);
+    let turn = w.scheduler.turn;
+    let (picks, mut events) = (vec![(heavy, 0), (dagger, 0)], Vec::new());
+    w.auto_pickup(picks, AfterPickup::Nothing, &mut events);
+    assert!(
+        matches!(w.pending, Some(PendingQuestion::Lift(_))),
+        "{events:?}"
+    );
+    answer(&mut w, Reply::No);
+    assert!(w.pending.is_none());
+    assert!(w.invent().contains(&dagger) && on_floor(&w, heavy));
+    assert_eq!(w.scheduler.turn, turn);
+}
+
+// C: cmd.c getdir
+#[test]
+fn a_far_square_for_a_direction_says_which_click_it_was() {
+    let mut w = one_hero::new(1);
+    let u = w.hero_coord();
+    let far = nethacked_types::Coord::new(u.x + 3, u.y).unwrap();
+    let got = w.getdir_click(Reply::Position(far), &mut Vec::new());
+    assert_eq!(got, Some((3, 0, 0, Some(2))));
+}

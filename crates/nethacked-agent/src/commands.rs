@@ -175,6 +175,44 @@ fn cancel_zap_selection(args: &ActionArgs) -> Result<ActionAst, String> {
 }
 
 /// Parse an action name plus arguments into an [`ActionAst`].
+/// A name that `parse_action` has no arm for.
+fn other_action(n: &str, name: &str, args: &ActionArgs) -> Result<ActionAst, String> {
+    if let Some(action) = menu_action(n, args) {
+        return action;
+    }
+    plain(n).map_or_else(|| m4::parse_m4_action(n, name, args), Ok)
+}
+
+/// The commands of options and help, by C's command names, and `m_<name>` for
+/// the command after the `m` prefix.
+fn menu_action(name: &str, args: &ActionArgs) -> Option<Result<ActionAst, String>> {
+    if let Some(rest) = name.strip_prefix("m_") {
+        let action = parse_action(rest, args);
+        return Some(action.map(|a| ActionAst::Request(Box::new(a))));
+    }
+    // typed: a command name a client gives
+    Some(Ok(match name {
+        "itemmenu" => match args.index {
+            Some(index) => ActionAst::ItemMenu(index),
+            None => return Some(Err("itemmenu requires index".into())),
+        },
+        "options" => ActionAst::Options,
+        "autopickup" => ActionAst::TogglePickup,
+        "droptype" => ActionAst::DropTypes,
+        "showgold" => ActionAst::ShowGold,
+        "wipe" => ActionAst::Wipe,
+        "lookaround" => ActionAst::LookAround,
+        "help" => ActionAst::Help,
+        "whatdoes" => ActionAst::WhatDoes,
+        "versionshort" => ActionAst::VersionShort,
+        "history" => ActionAst::History,
+        "repeat" => ActionAst::Repeat,
+        "herecmdmenu" => ActionAst::HereMenu,
+        "therecmdmenu" => ActionAst::ThereMenu,
+        _ => return None,
+    }))
+}
+
 pub fn parse_action(name: &str, args: &ActionArgs) -> Result<ActionAst, String> {
     let n = name.trim().to_lowercase();
     let idx = args.index.unwrap_or(0);
@@ -237,7 +275,7 @@ pub fn parse_action(name: &str, args: &ActionArgs) -> Result<ActionAst, String> 
         "descend" => Ok(ActionAst::Descend),
         "wait" => Ok(ActionAst::Wait),
         n if crate::mcp::M5C_STEP_ACTIONS.contains(&n) => m5c::parse(n, args),
-        _ => plain(&n).map_or_else(|| m4::parse_m4_action(&n, name, args), Ok),
+        _ => other_action(&n, name, args),
     }
 }
 

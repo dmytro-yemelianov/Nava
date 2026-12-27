@@ -170,7 +170,7 @@ impl SimulationWorld {
             if !self.next_to_u(events) {
                 self.check_leash(from, events);
             }
-            self.moveloop.canned_rub = None; // cmdq_clear
+            self.cmdq_clear(crate::cmdq::Cq::Canned); // cmdq_clear
         }
     }
 

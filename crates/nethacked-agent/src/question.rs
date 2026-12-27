@@ -37,6 +37,9 @@ fn prompt_of(q: &QuestionView, direction: bool, keys: Option<&str>) -> Option<Pr
         QuestionKind::YesNoQuit => PromptKind::YesNo {
             choices: "ynq".into(),
         },
+        QuestionKind::YesNoAllQuit => PromptKind::YesNo {
+            choices: "ynaq".into(),
+        },
         QuestionKind::Text => PromptKind::Text,
         QuestionKind::Position => PromptKind::Position,
         QuestionKind::Menu => return None,
@@ -99,17 +102,47 @@ fn typed_answer(a: &Answer, direction: bool, keys: bool, counted: bool) -> Optio
     }
 }
 
+/// The engine reply of `key` to a question of `kind`.
+fn yes_no_reply(kind: QuestionKind, key: char) -> Option<nethacked_core::Reply> {
+    use nethacked_core::Reply;
+    use QuestionKind as K;
+    Some(match (kind, key) {
+        (K::YesNo | K::YesNoQuit | K::YesNoAllQuit, 'y') => Reply::Yes,
+        (K::YesNo | K::YesNoQuit | K::YesNoAllQuit, 'n') => Reply::No,
+        (K::YesNoQuit | K::YesNoAllQuit, 'q') => Reply::Quit,
+        (K::YesNoAllQuit, 'a') => Reply::All,
+        _ => return None,
+    })
+}
+
+/// `x,y`, with the key that picks it after a space if not `.`.
+fn position_reply(text: &str) -> Option<nethacked_core::Reply> {
+    use nethacked_core::ast::PickKey;
+    let (square, key) = match text.trim().rsplit_once(' ') {
+        Some((square, ".")) => (square, Some(PickKey::Traditional)),
+        Some((square, ",")) => (square, Some(PickKey::Quick)),
+        Some((square, ";")) => (square, Some(PickKey::Once)),
+        Some((square, ":")) => (square, Some(PickKey::Verbose)),
+        _ => (text, None),
+    };
+    let (x, y) = square.split_once(',')?;
+    let at = Coord::new(x.trim().parse().ok()?, y.trim().parse().ok()?)?;
+    Some(match key {
+        Some(key) => nethacked_core::Reply::Pick(at, key),
+        None => nethacked_core::Reply::Position(at),
+    })
+}
+
 /// The reply an answer to a prompt of `kind` stands for; `None` when the
 /// answer does not fit the question, as no line answers a menu. Escape (`Cancel`) is `Quit`.
 pub fn reply_of(kind: QuestionKind, answer: &Answer) -> Option<nethacked_core::Reply> {
     use nethacked_core::Reply;
     match (kind, answer) {
         (_, Answer::Cancel) => Some(Reply::Quit),
-        (QuestionKind::YesNo | QuestionKind::YesNoQuit, Answer::YesNo('y')) => Some(Reply::Yes),
-        (QuestionKind::YesNo | QuestionKind::YesNoQuit, Answer::YesNo('n')) => Some(Reply::No),
-        (QuestionKind::YesNoQuit, Answer::YesNo('q')) => Some(Reply::Quit),
+        (kind, &Answer::YesNo(key)) => yes_no_reply(kind, key),
         (QuestionKind::Text, Answer::Text(s)) => Some(Reply::Text(s.clone())),
         (QuestionKind::Position, Answer::Position(c)) => Some(Reply::Position(*c)),
+        (QuestionKind::Position, Answer::Pick(c, key)) => Some(Reply::Pick(*c, *key)),
         _ => None,
     }
 }
@@ -120,8 +153,8 @@ pub fn reply_of(kind: QuestionKind, answer: &Answer) -> Option<nethacked_core::R
 fn reply_from_text(kind: QuestionKind, text: &str) -> Result<nethacked_core::Reply, String> {
     use nethacked_core::Reply;
     match kind {
-        QuestionKind::YesNo | QuestionKind::YesNoQuit => {
-            let quits = kind == QuestionKind::YesNoQuit;
+        QuestionKind::YesNo | QuestionKind::YesNoQuit | QuestionKind::YesNoAllQuit => {
+            let quits = kind != QuestionKind::YesNo;
             match text.trim().to_ascii_lowercase().as_str() {
                 "y" | "yes" => Ok(Reply::Yes),
                 "n" | "no" => Ok(Reply::No),
@@ -131,11 +164,9 @@ fn reply_from_text(kind: QuestionKind, text: &str) -> Result<nethacked_core::Rep
             }
         }
         QuestionKind::Text => Ok(Reply::Text(text.to_string())),
-        QuestionKind::Position => text
-            .split_once(',')
-            .and_then(|(x, y)| Coord::new(x.trim().parse().ok()?, y.trim().parse().ok()?))
-            .map(Reply::Position)
-            .ok_or_else(|| format!("answer x,y, not '{text}'")),
+        QuestionKind::Position => {
+            position_reply(text).ok_or_else(|| format!("answer x,y, not '{text}'"))
+        }
         QuestionKind::Menu => {
             let mut picks = Vec::new();
             for word in text.split_whitespace() {
