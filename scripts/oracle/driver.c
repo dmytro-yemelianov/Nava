@@ -29,6 +29,8 @@
    hungry N       every pet's hungrytime = moves + N (N may be negative)
    table NAME ..  write a table to $NH_ORACLE_TABLE (sight, names, mondata)
      mark NAME    write "=== mark NAME" into the log
+     line-default T
+                  answer T to every later getlin() the script does not
      yn-default X answer X to every later yn prompt the script does not
                   answer itself (endings: "Die?" and the DYWYPI questions)
      pick XY      the rows to select in the menu C asks next, by letter;
@@ -112,6 +114,7 @@ struct menu_item { any_t item; long count; unsigned itemflags; };
 static char *items[MAXITEMS];
 static int nitems, pos, wintype[64], nwin;
 static char yn_default;
+static char line_default[64];
 static int script_done;
 /* the selectable rows of each window's menu: letter and identifier */
 static struct { char letter; any_t id; const char *text; } rows[64][MAXROWS];
@@ -155,6 +158,8 @@ static const char *next_item(void) {
 #endif
         }
         else if (!strncmp(it, "yn-default ", 11)) yn_default = it[11];
+        else if (!strncmp(it, "line-default ", 13))
+            snprintf(line_default, sizeof line_default, "%s", it + 13);
         else if (!strncmp(it, "table ", 6)) oracle_table(it + 6);
         else if (!strncmp(it, "monset ", 7)) {
             note("cmd", it);
@@ -404,7 +409,14 @@ static void cb(const char *name, void *ret, const char *fmt, ...) {
         const char *q = va_arg(ap, const char *);
         char *buf = va_arg(ap, char *);
         note("ask", q);
-        strcpy(buf, take("line "));
+        if (line_default[0] && strncmp(next_item(), "line ", 5)) {
+            char cmd[80];
+
+            snprintf(cmd, sizeof cmd, "line %s", line_default);
+            note("cmd", cmd);
+            strcpy(buf, line_default);
+        } else
+            strcpy(buf, take("line "));
         if (!strcmp(buf, "\\s")) /* a blank answer: record.py strips lines */
             strcpy(buf, " ");
     } else if (!strcmp(name, "shim_yn_function")) {
