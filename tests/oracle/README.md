@@ -394,6 +394,16 @@ no_of_wizards debug_mongen` (`oraclestate.h`, the `hero` writer). O7 adds
 and every intrinsic a curse takes (`attrcurse`) were in `props` already (the
 `intrinsic` word of `Stoned`, `Slimed`, `Sick`, `FIRE_RES`, ...) and are not written twice.
 
+**`achieved list=[n...]`** and **`seen dnum= dlevel= ureached= br= flags= feat=
+rooms= [custom=] [dead=]`**: her past, once, after the first block of a log
+(`orcdeeds.h` `orc_past`). `achieved` is `u.uachieved` in order, only when she
+had one. The `seen` lines are the whole `svm.mapseenchn` (dungeon.c) in order,
+only when it has a level she is not on: `br` is the branch's id (-1 none),
+`ureached` the dungeon's `dunlev_ureached`, `flags` the bits of `struct
+mapseen_flags`, `feat` the 13 fields of `struct mapseen_feat`, `rooms`
+`[i,seen,untended]` of the rooms with a bit set, `dead` `[who,how,bonesknown]`
+of `final_resting_place`. A trace without them is valid.
+
 **`vitals <species> born= died= flags=`**: `svm.mvitals[species]` for each
 species whose three values differ from the start (0, 0, and `geno &
 G_NOCORPSE`) or from what was written last.

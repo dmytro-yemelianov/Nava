@@ -1740,8 +1740,10 @@ oracle_log_on(void)
         orc_stash = NULL;
         orc_stash_len = 0;
     }
-    if (orc_state_on && program_state.in_moveloop)
+    if (orc_state_on && program_state.in_moveloop) {
         oracle_full();
+        orc_past();
+    }
 }
 
 /* `trapset X Y once N`: a field of struct trap that no des.* call sets

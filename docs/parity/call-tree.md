@@ -10,12 +10,12 @@ Missing calls: observable (the callee or what it calls draws, prints or asks, so
 
 | Milestone of the file | Functions | Ported | Unported | Unported C lines | Missing calls: observable | silent |
 |---|---:|---:|---:|---:|---:|---:|
-| done | 3222 | 2832 | 390 | 9,960 | 368 | 786 |
-| M6b | 338 | 320 | 18 | 541 | 8 | 59 |
-| M6c | 72 | 69 | 3 | 79 | 1 | 28 |
+| done | 3222 | 2832 | 390 | 9,960 | 368 | 787 |
+| M6b | 338 | 320 | 18 | 541 | 6 | 57 |
+| M6c | 72 | 70 | 2 | 30 | 1 | 29 |
 | M8 | 214 | 158 | 56 | 1,357 | 2 | 57 |
 | ui | 1234 | 288 | 946 | 25,061 | 25 | 107 |
-| **all** | 5080 | 3667 | 1413 | 36,998 | 404 | 1037 |
+| **all** | 5080 | 3668 | 1412 | 36,949 | 402 | 1037 |
 
 ## The plan's tree (M8c)
 
@@ -378,16 +378,14 @@ Silent calls are in italics.
 | dungeon.c `interest_mapseen` | *`on_level`* |
 | dungeon.c `lev_by_name` | *`ledger_to_dlev`*, *`ledger_to_dnum`* |
 | dungeon.c `mapseen_temple` | *`find_mapseen`*, *`on_level`* |
-| dungeon.c `print_branch` | `tport_menu` |
-| dungeon.c `print_dungeon` | *`on_level`*, `tport_menu` |
+| dungeon.c `print_dungeon` | *`on_level`* |
 | dungeon.c `print_mapseen` | *`ledger_no`*, *`on_level`* |
 | dungeon.c `query_annotation` | *`on_level`* |
-| dungeon.c `recalc_mapseen` | *`at_dgn_entrance`*, *`on_level`* |
+| dungeon.c `recalc_mapseen` | *`on_level`* |
 | dungeon.c `recbranch_mapseen` | *`find_mapseen`*, *`on_level`* |
 | dungeon.c `room_discovered` | *`find_mapseen`* |
 | dungeon.c `show_overview` | *`ledger_to_dlev`*, *`ledger_to_dnum`*, `query_annotation` |
 | dungeon.c `surface` | *`On_stairs`*, *`on_level`* |
-| dungeon.c `tport_menu` | *`depth`* |
 | dungeon.c `u_on_newpos` | *`on_level`*, `earth_sense` |
 | dungeon.c `unreachable_level` | *`on_level`* |
 | dungeon.c `update_lastseentyp` | *`db_under_typ`* |
@@ -512,7 +510,7 @@ Silent calls are in italics.
 | mhitu.c `getmattk` | *`is_art`* |
 | mhitu.c `gulpmu` | *`incr_itimeout`* |
 | mhitu.c `hitmu` | *`minuhpmax`* |
-| mhitu.c `mattacku` | *`dmgtype_fromattack`*, *`is_art`*, *`on_level`*, *`sticks`*, `killed` |
+| mhitu.c `mattacku` | *`dmgtype_fromattack`*, *`find_mac`*, *`hard_helmet`*, *`is_art`*, *`on_level`*, *`sticks`*, *`which_armor`*, `killed` |
 | mklev.c `clear_level_structures` | *`stairway_free_all`* |
 | mklev.c `dosdoor` | *`on_level`* |
 | mklev.c `fill_ordinary_room` | *`on_level`* |
@@ -531,6 +529,7 @@ Silent calls are in italics.
 | mkmaze.c `migrate_orc` | *`ledger_no`* |
 | mkmaze.c `movebubbles` | *`on_level`*, *`t_at`* |
 | mkmaze.c `mv_bubble` | *`on_level`* |
+| mkmaze.c `restore_waterlevel` | *`on_level`* |
 | mkmaze.c `set_levltyp` | *`isok`* |
 | mkmaze.c `set_levltyp_lit` | *`isok`* |
 | mkmaze.c `setup_waterlevel` | *`In_hell`*, *`In_mines`*, *`on_level`* |
@@ -546,7 +545,6 @@ Silent calls are in italics.
 | mkobj.c `obj_extract_self` | *`container_weight`*, *`extract_nobj`*, `freeinv` |
 | mkobj.c `obj_nexto_xy` | *`nxtobj`*, *`sobj_at`* |
 | mkobj.c `peek_at_iced_corpse_age` | `doname` |
-| mkobj.c `place_object` | *`block_point`* |
 | mkobj.c `remove_object` | *`extract_nobj`* |
 | mkobj.c `replace_object` | *`extract_nobj`* |
 | mkobj.c `shrink_glob` | *`get_obj_location`* |
@@ -889,7 +887,7 @@ Silent calls are in italics.
 | uhitm.c `hmon_hitmon_weapon_ranged` | *`mon_hates_silver`* |
 | uhitm.c `hmonas` | *`sticks`* |
 | uhitm.c `known_hitum` | *`sticks`* |
-| uhitm.c `m_is_steadfast` | *`carrying`*, *`is_pool`*, *`on_level`* |
+| uhitm.c `m_is_steadfast` | *`carrying`*, *`on_level`* |
 | uhitm.c `mhitm_ad_drst` | *`Mgender`* |
 | uhitm.c `mhitm_ad_phys` | *`Mgender`*, *`sticks`* |
 | uhitm.c `mhitm_ad_sgld` | `obj_extract_self` |

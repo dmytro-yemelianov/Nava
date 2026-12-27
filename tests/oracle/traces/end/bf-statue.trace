@@ -59,6 +59,7 @@ hero x=10 y=5 dnum=0 dlevel=8 hp=16 hpmax=16 ulevel=1 str=24 luck=0 uluck=0 more
 vitals 12 born=1 died=0 flags=0
 vitals 59 born=1 died=0 flags=0
 vitals 322 born=1 died=0 flags=0
+seen dnum=0 dlevel=1 ureached=8 br=-1 flags=0 feat=[0,0,0,0,0,0,0,0,0,0,0,0,0] rooms=[]
 cmd key .
 rng rn2(70)=19 @maybe_generate_rnd_mon allmain.c:166
 rng rn2(73)=40 @moveloop_core allmain.c:360

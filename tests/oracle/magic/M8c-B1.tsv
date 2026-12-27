@@ -1,22 +1,22 @@
 bn-ghost	differs Message	1
 bn-gold	whole	2
 bn-grave	whole	2
-bn-lava	differs Message	1
+bn-lava	whole	2
 bn-leash	whole	2
-bn-none-explore	differs Message	2
+bn-none-explore	whole	3
 bn-none-option	whole	2
 bn-none-portal	whole	2
 bn-none-shallow	whole	2
 bn-none-swallowed	whole	7
 bn-oracle	whole	2
-bn-punished	differs Message	1
-bn-rise-ghoul	differs Message	2
+bn-punished	whole	2
+bn-rise-ghoul	whole	3
 bn-rise-mummy	whole	3
 bn-rise-vampire	whole	3
 bn-rise-wraith	whole	4
 bn-rise-zombie	whole	6
 bn-shop	whole	10
-bn-slime	differs Message	7
+bn-slime	whole	8
 bn-statue	whole	2
 bn-steed	whole	2
-bn-water	differs Message	1
+bn-water	whole	2
