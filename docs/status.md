@@ -13,11 +13,11 @@ The board of M8b is in the git history (`d5ba8e75c`); its reports are in `~/.cac
 | S1 | sim | Sonnet | done | `91f809093` | 204 of 420 markers closed; two combat goldens moved by the new events |
 | O1 | oracle | Sonnet | done | `328d36d1f` | 162 scenes |
 | O2 | oracle | Sonnet | done | `e8d5f916c` | 31 of 167 scenes whole at the start |
-| B1 | bones | Opus | waits | | |
+| B1 | bones | Opus | running | | |
 | B2 | bones | Opus | waits | | |
-| E1 | end | Opus | waits | | |
+| E1 | end | Opus | running | | |
 | E2 | end | Opus | waits | | |
-| T1 | mode | Opus | waits | | |
+| T1 | mode | Opus | running | | |
 | M1 | mode | Opus | waits | | |
 | R1 | rest | Opus | waits | | |
 | R2 | beasts | Opus | waits | | |
