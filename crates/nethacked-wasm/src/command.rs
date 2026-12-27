@@ -130,6 +130,14 @@ fn pages_of(reply: &Reply, width: usize, locale: Locale) -> (Vec<Vec<String>>, V
     }
 }
 
+impl WasmGameSession {
+    fn reply_json(&self, reply: &Reply, width: u32) -> String {
+        let locale = self.session.world().get_locale();
+        let (before, pages) = pages_of(reply, width as usize, locale);
+        serde_json::json!({ "reply": reply, "before": before, "pages": pages }).to_string()
+    }
+}
+
 #[wasm_bindgen]
 impl WasmGameSession {
     /// Run a command with its answers:
@@ -145,9 +153,15 @@ impl WasmGameSession {
             Err(e) => return error_json(format!("bad answers: {e}")),
         };
         let reply = self.session.command(cmd, &answers);
-        let locale = self.session.world().get_locale();
-        let (before, pages) = pages_of(&reply, width as usize, locale);
-        serde_json::json!({ "reply": reply, "before": before, "pages": pages }).to_string()
+        self.reply_json(&reply, width)
+    }
+
+    /// Space, in the form of [`Self::command_json`]: a wait with `rest_on_space` on, else
+    /// no command (C `rest_on_space`).
+    #[wasm_bindgen(js_name = spaceKey)]
+    pub fn space_key(&mut self, width: u32) -> String {
+        let reply = self.session.space_key();
+        self.reply_json(&reply, width)
     }
 
     /// The question the engine waits on, as JSON (`QuestionView`), or `null`.

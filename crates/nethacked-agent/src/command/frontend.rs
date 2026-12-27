@@ -127,6 +127,9 @@ impl AgentSession {
         if self.world().options.rest_on_space {
             return self.command(Command::Wait, &[]);
         }
+        // C: cmd.c rhack ends a bad command with no count and no prefix
+        self.count = 0;
+        self.menu_prefix = false;
         let line = Messages::unknown_command(" ", self.world().locale);
         self.remember_lines(std::slice::from_ref(&line));
         self.set_last_events(Vec::new());
