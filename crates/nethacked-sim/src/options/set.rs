@@ -21,6 +21,11 @@ pub struct SetOutcome {
 }
 
 impl SetOutcome {
+    /// An accepted change with nothing to say.
+    pub fn done() -> Self {
+        Self::new(true, Locale::En)
+    }
+
     pub(super) fn new(accepted: bool, locale: Locale) -> Self {
         Self {
             accepted,

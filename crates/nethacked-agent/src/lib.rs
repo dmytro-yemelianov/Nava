@@ -23,6 +23,7 @@ pub mod getobj;
 mod here;
 pub mod host_time;
 pub mod jsonrpc;
+pub mod kept;
 pub mod keymap;
 mod look;
 pub mod mcp;
@@ -82,6 +83,7 @@ pub use command::{
 pub use commands::{parse_action, parse_character, role_of, ActionArgs, ZAP_ENERGY};
 pub use getobj::{ask_item, Answers, Fit, ItemPick, ItemQuery};
 pub use jsonrpc::{handle_jsonrpc_request, run_jsonrpc_server};
+pub use kept::KeptOptions;
 pub use keymap::{
     command_for_key, command_for_name, command_help, default_keymap, direction_for_key,
     unknown_command_text,

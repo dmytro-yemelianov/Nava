@@ -18,18 +18,64 @@ fn the_new_commands_have_their_c_names_and_m_prefixes_the_next_one() {
     let mut s = AgentSession::new(42).unwrap();
     // the prefix passes no time and holds for one command
     assert!(matches!(
-        s.command(Command::Reqmenu, &[]),
-        Reply::Done { .. }
-    ));
-    assert!(matches!(
         s.command(Command::Options, &[]),
         Reply::Done { .. }
     ));
-    let menu = s.pending_question().expect("the options menu");
-    assert!(menu.rows.iter().any(|r| r.text.starts_with("autopickup [")));
+    let has = |s: &AgentSession, start: &str| {
+        let menu = s.pending_question().expect("the options menu");
+        menu.rows.iter().any(|r| r.text.starts_with(start))
+    };
+    assert!(has(&s, "autopickup "));
     let done = s.command(Command::Answer, &[Answer::Cancel]);
     assert!(matches!(done, Reply::Done { .. }), "{done:?}");
     assert!(s.pending_question().is_none());
+    // `m O` is C's `#optionsfull`; leaving it shows the menu of `O`
+    s.command(Command::Reqmenu, &[]);
+    s.command(Command::Options, &[]);
+    assert!(has(&s, "safe_pet ") && !has(&s, "autopickup "));
+    s.command(Command::Answer, &[Answer::Cancel]);
+    assert!(has(&s, "autopickup "));
+}
+
+// C: options.c doset_simple; cmd.c getdir
+#[test]
+fn a_drawn_option_is_in_the_menu_and_the_keys_that_mean_nothing_say_so() {
+    let mut s = session("!autopickup");
+    s.set_drawn(vec![("time".into(), false)]);
+    s.command(Command::Options, &[]);
+    let menu = s.pending_question().unwrap();
+    let time = menu.rows.iter().position(|r| r.text.starts_with("time "));
+    // a menu's answer counts the headings too
+    let time = time.unwrap();
+    let time = time + menu.heads.iter().filter(|(at, _)| *at <= time).count();
+    s.command(Command::Answer, &[Answer::Menu(vec![time])]);
+    assert_eq!(s.drawn(), [("time".to_string(), true)]);
+    s.command(Command::Answer, &[Answer::Cancel]);
+
+    let lines = s.status_lines(80, true, false);
+    assert!(!lines[1].contains('@'), "{lines:?}");
+    assert!(s.set_option("autopickup").accepted);
+    let lines = s.status_lines(80, true, false);
+    assert!(lines[1].ends_with(" @"), "{lines:?}");
+    assert!(s.set_option("!time").accepted);
+    assert_eq!(s.drawn(), [("time".to_string(), false)]);
+    assert!(!s.set_option("nudist").accepted);
+
+    let said = |reply: Reply| match reply {
+        Reply::Done { messages, .. } => messages.join("|"),
+        other => panic!("{other:?}"),
+    };
+    assert_eq!(said(s.space_key()), "Unknown command ' '.");
+    let turn = s.world().scheduler.turn;
+    assert!(s.set_option("rest_on_space").accepted);
+    s.space_key();
+    assert_eq!(s.world().scheduler.turn, turn + 1);
+    assert!(s.set_option("!cmdassist").accepted);
+    let stray = s.command(Command::Chat, &[Answer::Text("x".into())]);
+    assert!(said(stray).contains("strange direction"));
+    for key in ['?', 'O'] {
+        assert!(nethacked_agent::command_for_key(key).is_some(), "{key}");
+    }
 }
 
 fn session(options: &str) -> AgentSession {

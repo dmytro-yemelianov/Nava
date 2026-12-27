@@ -52,7 +52,12 @@ fn file_lines(name: &str, locale: Locale) -> Vec<String> {
         Some(ours) => ours.lines().map(str::to_string).collect(),
         None => {
             let theirs = texts::help_text(name).unwrap_or_default();
-            theirs.iter().map(|line| line.to_string()).collect()
+            let mut lines: Vec<String> = theirs.iter().map(|line| line.to_string()).collect();
+            if locale == Locale::Uk {
+                let note = words::Words::HelpHeading.say("This text is only in English.", locale);
+                lines.insert(0, note.to_string());
+            }
+            lines
         }
     }
 }

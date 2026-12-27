@@ -221,6 +221,7 @@ impl AgentSession {
                         | Then::SquareMenu { .. }
                         | Then::SpellToCast
                         | Then::CannedObject(_)
+                        | Then::Options { .. }
                 ) =>
             {
                 MenuMode::One
