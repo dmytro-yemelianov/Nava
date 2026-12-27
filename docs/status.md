@@ -7,10 +7,10 @@ The board of M8a is in the git history (`6bd87cc7c`); its reports are in `~/.cac
 | Task | Lane | Model | State | Commit | Note |
 |---|---|---|---|---|---|
 | P | orchestrator | Opus | done | | |
-| P review | orchestrator | Opus | waits | | |
-| X1 | sim | Sonnet | waits | | |
+| P review | orchestrator | Opus | done | | 48 findings, 46 confirmed and put into the plan |
+| X1 | sim | Sonnet | running | | |
 | X2 | sim | Sonnet | waits | | |
-| O1 | oracle | Sonnet | waits | | |
+| O1 | oracle | Sonnet | running | | |
 | O2 | oracle | Sonnet | waits | | |
 | P1 | pick | Opus | waits | | |
 | P2 | pick | Opus | waits | | |

@@ -8,7 +8,7 @@ The port work left, derived from the C call graph: each cluster is a group of un
 
 - **Graph.** 1664 mechanics functions. 1479 are ported (`rust_src` is not empty) and 10 more are c_logic's own draw, message and prompt primitives (`You`, `yn_function`, ...): both are fixed points that cut the graph. 175 unported functions remain, with 91 calls among them.
 - **Clusters.** Strongly connected parts first: 0 with more than one function ( functions); a part above the slice size is cut by file, then into callee-first runs. Then a group called from one group only joins it; then groups that call each other in the same file join; then what is left of a file packs in source order, one milestone hint at a time. No merge goes above the slice size; a single function above it is a cluster of its own.
-- **Slice size.** The median engine slice of the M2, M3, M4, M5A, M5B, M5C, M6A, M6B, M6B, M6C, M7A, M7B, M7C, M8A and M8B plans (below): at most 14 functions and 845 C lines (`end - line`). Draws and messages are shown, not capped.
+- **Slice size.** The median engine slice of the M2, M3, M4, M5A, M5B, M5C, M6A, M6B, M6B, M6C, M7A, M7B, M7C, M8A and M8B plans (below): at most 14 functions and 847.5 C lines (`end - line`). Draws and messages are shown, not capped.
 - **Milestone.** Through the parity rows that cite a cluster's functions in their C column (the earliest open milestone among them; a row's milestone comes from the roadmap's exit criteria and scope, rules in the script). Else the roadmap's scope by file (the `.c` files the scope names, and those a ruled parity section names), else by area (`monsters` M5, `levelgen` M6c, `hero` M7). Else unassigned, with the first milestone that calls it.
 - **Order.** Inside a milestone a cluster's callees come first; in a cycle, the cluster with the fewest open callees goes first. *Later* lists the callees that sit in a later milestone or are unassigned: the order of the milestones runs against the calls there.
 
@@ -190,12 +190,13 @@ Each engine slice (lanes `arti`, `bill`, `bridge`, `calls`, `cast`, `create`, `d
 | 2026-12-26-m8 | E2 | 14 | 1067 | 0 | 0 |
 | 2026-12-27-m8 | P1 | 5 | 152 | 0 | 3 |
 | 2026-12-27-m8 | P2 | 4 | 178 | 0 | 1 |
-| 2026-12-27-m8 | W2 | 2 | 67 | 0 | 0 |
+| 2026-12-27-m8 | W1 | 1 | 126 | 0 | 1 |
+| 2026-12-27-m8 | W2 | 3 | 95 | 0 | 0 |
 | 2026-12-27-m8 | I2 | 13 | 845 | 0 | 7 |
 | 2026-12-27-m8 | L1 | 10 | 1197 | 0 | 6 |
-| 2026-12-27-m8 | L2 | 11 | 449 | 0 | 7 |
-| 2026-12-27-m8 | L3 | 15 | 652 | 0 | 8 |
-| **median** | | **14** | **845** | **11** | **12** |
+| 2026-12-27-m8 | L2 | 14 | 572 | 0 | 7 |
+| 2026-12-27-m8 | L3 | 20 | 1162 | 0 | 9 |
+| **median** | | **14** | **847.5** | **11** | **12** |
 
 ## Totals
 

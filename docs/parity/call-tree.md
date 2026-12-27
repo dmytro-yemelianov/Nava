@@ -19,11 +19,13 @@ Missing calls: observable (the callee or what it calls draws, prints or asks, so
 
 ## The plan's tree (M8b)
 
-60 functions on the cards' **Ports** lines, 0 ported; 0 calls their Rust does not make and no marker excuses (0 observable, the rest silent; silent ones in italics); 62 unported functions they reach (1,275 C lines), 0 of them without an owner.
+72 functions on the cards' **Ports** lines, 0 ported; 0 calls their Rust does not make and no marker excuses (0 observable, the rest silent; silent ones in italics); 84 unported functions they reach (1,991 C lines), 0 of them without an owner.
 
 | Owner | Reached unported functions | C lines |
 |---|---:|---:|
-| interface | 62 | 1,275 |
+| M8 | 1 | 33 |
+| M8c | 1 | 59 |
+| interface | 82 | 1,899 |
 
 ### F1
 
@@ -79,7 +81,7 @@ Missing calls: observable (the callee or what it calls draws, prints or asks, so
 
 ### L2
 
-11 ports, 0 ported, 0 missing calls, 4 unported functions reached.
+14 ports, 0 ported, 0 missing calls, 4 unported functions reached.
 
 | Reached | Depth | From | C lines | Owner |
 |---|---:|---|---:|---|
@@ -90,10 +92,11 @@ Missing calls: observable (the callee or what it calls draws, prints or asks, so
 
 ### L3
 
-15 ports, 0 ported, 0 missing calls, 53 unported functions reached.
+20 ports, 0 ported, 0 missing calls, 107 unported functions reached.
 
 | Reached | Depth | From | C lines | Owner |
 |---|---:|---|---:|---|
+| cmd.c `cmdbind_get` | 1 | `key2extcmddesc` | 14 | interface |
 | cmd.c `cmdq_add_dir` | 1 | `act_on_act` | 19 | interface |
 | cmd.c `cmdq_add_ec` | 1 | `act_on_act` | 17 | interface |
 | cmd.c `cmdq_add_key` | 1 | `act_on_act` | 17 | interface |
@@ -101,6 +104,7 @@ Missing calls: observable (the callee or what it calls draws, prints or asks, so
 | cmd.c `cmdq_clear` | 1 | `do_repeat` | 12 | interface |
 | cmd.c `cmdq_copy` | 1 | `do_repeat` | 18 | interface |
 | cmd.c `cmdq_peek` | 1 | `do_repeat` | 4 | interface |
+| cmd.c `do_fight` | 1 | `doextlist` (table) | 13 | interface |
 | cmd.c `do_move_east` | 1 | `act_on_act` (table) | 5 | interface |
 | cmd.c `do_move_north` | 1 | `act_on_act` (table) | 5 | interface |
 | cmd.c `do_move_northeast` | 1 | `act_on_act` (table) | 5 | interface |
@@ -127,11 +131,35 @@ Missing calls: observable (the callee or what it calls draws, prints or asks, so
 | cmd.c `do_rush_southwest` | 1 | `act_on_act` (table) | 5 | interface |
 | cmd.c `do_rush_west` | 1 | `act_on_act` (table) | 5 | interface |
 | cmd.c `doclicklook` | 1 | `act_on_act` (callback) | 10 | interface |
+| cmd.c `doextcmd` | 1 | `doextlist` (table) | 28 | interface |
 | cmd.c `dokeylist` | 1 | `dohelp` (table) | 147 | interface |
+| cmd.c `dolookaround` | 1 | `doextlist` (table) | 60 | interface |
+| cmd.c `domouseaction` | 1 | `doextlist` (table) | 91 | interface |
+| cmd.c `doprev_message` | 1 | `doextlist` (table) | 5 | interface |
+| cmd.c `dosh_core` | 1 | `doextlist` (table) | 15 | interface |
+| cmd.c `dosuspend_core` | 1 | `doextlist` (table) | 17 | interface |
+| cmd.c `dotoggleoption` | 1 | `doextlist` (table) | 9 | interface |
+| cmd.c `enter_explore_mode` | 1 | `doextlist` (table) | 32 | interface |
 | cmd.c `mcmd_addmenu` | 1 | `there_cmd_menu_common` | 11 | interface |
+| dig.c `wiz_debug_cmd_bury` | 1 | `doextlist` (table) | 33 | M8 |
+| do.c `doddrop` | 1 | `doextlist` (table) | 21 | M8b card P2 |
+| do.c `dowipe` | 1 | `doextlist` (table) | 15 | M8b card I2 |
 | do_name.c `docallcmd` | 1 | `act_on_act` (callback) | 103 | interface |
+| do_wear.c `ia_dotakeoff` | 1 | `doextlist` (table) | 9 | M8b card I2 |
+| do_wear.c `remarm_swapwep` | 1 | `doextlist` (table) | 26 | M8b card I2 |
+| end.c `done2` | 1 | `doextlist` (table) | 59 | M8c |
+| insight.c `doborn` | 1 | `doextlist` (table) | 32 | interface |
 | invent.c `ddoinv` | 1 | `act_on_act` (callback) | 4 | interface |
 | invent.c `dolook` | 1 | `act_on_act` (callback) | 13 | interface |
+| invent.c `doperminv` | 1 | `doextlist` (table) | 44 | interface |
+| invent.c `dopramulet` | 1 | `doextlist` (table) | 16 | interface |
+| invent.c `doprarm` | 1 | `doextlist` (table) | 38 | interface |
+| invent.c `doprgold` | 1 | `doextlist` (table) | 44 | M8b card I2 |
+| invent.c `doprinuse` | 1 | `doextlist` (table) | 18 | interface |
+| invent.c `doprring` | 1 | `doextlist` (table) | 34 | interface |
+| invent.c `doprtool` | 1 | `doextlist` (table) | 21 | interface |
+| invent.c `doprwep` | 1 | `doextlist` (table) | 25 | interface |
+| light.c `wiz_light_sources` | 1 | `doextlist` (table) | 41 | interface |
 | pager.c `dispfile_debughelp` | 1 | `dohelp` (callback) | 4 | interface |
 | pager.c `dispfile_help` | 1 | `dohelp` (table) | 4 | interface |
 | pager.c `dispfile_license` | 1 | `dohelp` (table) | 4 | interface |
@@ -141,12 +169,40 @@ Missing calls: observable (the callee or what it calls draws, prints or asks, so
 | pager.c `dispfile_usagehelp` | 1 | `dohelp` (callback) | 4 | interface |
 | pager.c `docontact` | 1 | `dohelp` (table) | 28 | interface |
 | pager.c `domenucontrols` | 1 | `dohelp` (table) | 8 | interface |
+| pager.c `doquickwhatis` | 1 | `doextlist` (table) | 4 | M8b card L1 |
+| pager.c `dowhatis` | 1 | `doextlist` (table) | 4 | M8b card L1 |
 | pager.c `hmenu_doextlist` | 1 | `dohelp` (table) | 4 | interface |
 | pager.c `hmenu_doextversion` | 1 | `dohelp` (table) | 4 | interface |
 | pager.c `hmenu_dohistory` | 1 | `dohelp` (table) | 4 | interface |
 | pager.c `hmenu_dowhatdoes` | 1 | `dohelp` (table) | 4 | interface |
 | pager.c `hmenu_dowhatis` | 1 | `dohelp` (table) | 4 | interface |
 | pager.c `setopt_cmd` | 1 | `dohelp` | 50 | interface |
+| timeout.c `wiz_timeout_queue` | 1 | `doextlist` (table) | 87 | interface |
+| do.c `menu_drop` | 2 | `doddrop` | 127 | M8b card P2 |
+| do.c `wipeoff` | 2 | `dowipe` (callback) | 26 | M8b card I2 |
+| invent.c `dispinv_with_action` | 2 | `doprgold` | 39 | M8b card I2 |
+| invent.c `ggetobj` | 2 | `doddrop` | 168 | interface |
+| pager.c `do_look` | 2 | `doquickwhatis` | 291 | M8b card L1 |
+| pickup.c `add_valid_menu_class` | 2 | `doddrop` | 31 | interface |
+| do.c `menudrop_split` | 3 | `menu_drop` | 14 | M8b card P2 |
+| pager.c `checkfile` | 3 | `do_look` | 300 | M8b card L1 |
+| pager.c `do_screen_description` | 3 | `do_look` | 381 | M8b card L1 |
+| pager.c `do_supplemental_info` | 3 | `do_look` | 64 | M8b card L1 |
+| pager.c `look_all` | 3 | `do_look` | 96 | M8b card L2 |
+| pager.c `look_engrs` | 3 | `do_look` | 85 | M8b card L2 |
+| pager.c `look_traps` | 3 | `do_look` | 62 | M8b card L2 |
+| pickup.c `allow_all` | 3 | `menu_drop` (callback) | 4 | interface |
+| pickup.c `allow_category` | 3 | `menu_drop` | 70 | interface |
+| pickup.c `count_justpicked` | 3 | `menu_drop` | 11 | interface |
+| pickup.c `find_justpicked` | 3 | `menu_drop` | 10 | interface |
+| pickup.c `query_category` | 3 | `menu_drop` | 283 | interface |
+| worn.c `bypass_objlist` | 3 | `menu_drop` | 11 | interface |
+| worn.c `nxt_unbypassed_obj` | 3 | `menu_drop` | 11 | interface |
+| pager.c `add_cmap_descr` | 4 | `do_screen_description` | 112 | M8b card L1 |
+| pager.c `add_quoted_engraving` | 4 | `do_screen_description` | 37 | M8b card L2 |
+| pager.c `append_str` | 4 | `do_screen_description` | 23 | M8b card L1 |
+| pager.c `is_swallow_sym` | 4 | `do_screen_description` | 9 | M8b card L1 |
+| pager.c `look_region_nearby` | 4 | `look_all` | 9 | M8b card L2 |
 
 ### O1
 
@@ -182,11 +238,15 @@ Missing calls: observable (the callee or what it calls draws, prints or asks, so
 
 ### W1
 
-0 ports, 0 ported, 0 missing calls, 0 unported functions reached.
+1 ports, 0 ported, 0 missing calls, 1 unported functions reached.
+
+| Reached | Depth | From | C lines | Owner |
+|---|---:|---|---:|---|
+| cmd.c `show_direction_keys` | 1 | `help_dir` | 44 | interface |
 
 ### W2
 
-2 ports, 0 ported, 0 missing calls, 0 unported functions reached.
+3 ports, 0 ported, 0 missing calls, 0 unported functions reached.
 
 ### X1
 
@@ -194,7 +254,7 @@ Missing calls: observable (the callee or what it calls draws, prints or asks, so
 
 ### X2
 
-0 ports, 0 ported, 0 missing calls, 0 unported functions reached.
+2 ports, 0 ported, 0 missing calls, 0 unported functions reached.
 
 ### Z1
 
