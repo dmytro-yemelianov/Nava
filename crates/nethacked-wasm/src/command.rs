@@ -174,6 +174,7 @@ impl WasmGameSession {
     /// `display.c`); `pet` is C's `MG_PET`, which the page draws with
     /// `hilite_pet`.
     pub fn screen_json(&self) -> String {
+        let hilite = self.session.draws("hilite_pet");
         let rows: Vec<Vec<(String, CellKind, u8, bool)>> = self
             .session
             .screen()
@@ -181,7 +182,7 @@ impl WasmGameSession {
             .iter()
             .map(|row| {
                 row.iter()
-                    .map(|c| (c.ch.to_string(), c.kind, c.color, c.pet))
+                    .map(|c| (c.ch.to_string(), c.kind, c.color, c.pet && hilite))
                     .collect()
             })
             .collect();

@@ -3,13 +3,14 @@
 
 use serde_json::{json, Value};
 
-use crate::choose_new_game;
 use crate::commands::action_args_from_json;
+use crate::mcp_options::{
+    options_schema, reset_game, reset_with_character, set_option, set_option_tool,
+};
 use crate::rpc::{
     self, error_response, result_response, RpcRequest, INVALID_PARAMS, METHOD_NOT_FOUND,
 };
 use crate::session::AgentSession;
-use nethacked_data::ruleset::{Ruleset, RulesetRef};
 
 #[cfg(not(target_arch = "wasm32"))]
 pub mod http;
@@ -244,7 +245,7 @@ fn tools_list() -> Value {
                 "inputSchema": {
                     "type": "object",
                     "properties": {
-                        "seed": { "type": "integer" }
+                        "seed": { "type": "integer" }, "options": options_schema()
                     }
                 }
             },
@@ -267,7 +268,7 @@ fn tools_list() -> Value {
                         "role": { "type": "string", "enum": nethacked_data::ROLES.iter().map(|r| r.name.to_lowercase()).collect::<Vec<_>>() }, // static-ok: no world yet
                         "race": { "type": "string", "enum": ["human", "elf", "dwarf", "gnome", "orc"] },
                         "gender": { "type": "string", "enum": ["male", "female"] },
-                        "alignment": { "type": "string", "enum": ["lawful", "neutral", "chaotic"] }, "pettype": { "type": "string", "enum": ["dog", "cat", "horse", "none", "random"] }, "fruit": { "type": "string", "description": "the name of your favorite fruit; slime mold if left out" }
+                        "alignment": { "type": "string", "enum": ["lawful", "neutral", "chaotic"] }, "pettype": { "type": "string", "enum": ["dog", "cat", "horse", "none", "random"] }, "fruit": { "type": "string", "description": "the name of your favorite fruit; slime mold if left out" }, "options": options_schema()
                     }
                 }
             }
@@ -300,12 +301,6 @@ fn step_tool() -> Value {
     })
 }
 
-/// A fresh default game; dev mode stays as it was.
-fn reset_keeping_dev(session: &mut AgentSession, seed: u64) -> Result<(), String> {
-    *session = AgentSession::new(seed)?.replacing(session);
-    Ok(())
-}
-
 fn call_tool(session: &mut AgentSession, name: &str, args: &Value) -> Result<String, String> {
     match name {
         "nethacked_get_observation" => {
@@ -334,12 +329,8 @@ fn call_tool(session: &mut AgentSession, name: &str, args: &Value) -> Result<Str
             Ok(serde_json::to_string_pretty(&insp).unwrap_or_default())
         }
         "nethacked_render_map" => Ok(crate::ascii::render_ascii_map(session.world())),
-        "nethacked_reset_game" => {
-            let seed = args.get("seed").and_then(|v| v.as_u64()).unwrap_or(42);
-            reset_keeping_dev(session, seed)?;
-            let obs = session.get_observation();
-            Ok(serde_json::to_string_pretty(&obs).unwrap_or_default())
-        }
+        "nethacked_reset_game" => reset_game(session, args),
+        "nethacked_set_option" => set_option(session, args),
         "nethacked_get_roles" => {
             let rs = std::sync::Arc::clone(&session.world().ruleset);
             let data = json!({
@@ -358,20 +349,7 @@ fn call_tool(session: &mut AgentSession, name: &str, args: &Value) -> Result<Str
             });
             Ok(serde_json::to_string_pretty(&data).unwrap_or_default())
         }
-        "nethacked_reset_with_character" => {
-            let seed = args.get("seed").and_then(|v| v.as_u64()).unwrap_or(42);
-            let name = args
-                .get("name")
-                .and_then(|v| v.as_str())
-                .unwrap_or("Hero")
-                .to_string();
-            let field = |k: &str| args.get(k).and_then(|v| v.as_str());
-            let choice = choose_new_game(seed, Some(name.as_str()), field)?;
-            let (rs, rref) = (Ruleset::vanilla(), RulesetRef::vanilla());
-            *session = AgentSession::new_with_choice(choice, rs, rref)?.replacing(session);
-            let obs = session.get_observation();
-            Ok(serde_json::to_string_pretty(&obs).unwrap_or_default())
-        }
+        "nethacked_reset_with_character" => reset_with_character(session, args),
         _ => Err(format!("Tool '{name}' not found")),
     }
 }
@@ -391,6 +369,7 @@ pub fn run_mcp_server(seed: u64) -> std::io::Result<()> {
 /// The tools that list what the hero sees: the pack and the discoveries.
 fn with_list_tools(mut list: Value) -> Value {
     let tools = json!([
+            set_option_tool(),
             {
                 "name": "nethacked_get_inventory",
                 "description": "The pack by class, each object named as the hero sees it (C display_inventory), with the glyph and colour of its look.",

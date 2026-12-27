@@ -32,6 +32,10 @@ pub struct AgentSession {
     pub(crate) count: u32,
     /// The `m` prefix was typed before the next command.
     pub(crate) menu_prefix: bool,
+    /// The values of the options the frontend draws (`set_drawn`).
+    pub(crate) drawn: Vec<(String, bool)>,
+    /// The options set by name, which a reset keeps.
+    pub(crate) named: crate::kept::KeptOptions,
     /// The count of the command being planned (C `gc.command_count` as
     /// `ok_to_throw` reads it): `t`'s and `f`'s `shotlimit`.
     pub(crate) prefix: u32,
@@ -106,6 +110,8 @@ impl AgentSession {
             end_attributes: None,
             count: 0,
             menu_prefix: false,
+            drawn: Vec::new(),
+            named: Default::default(),
             prefix: 0,
             dev: false,
             host_clock: false,
@@ -256,15 +262,26 @@ impl AgentSession {
     }
 
     pub(crate) fn greeted(&self, new_game: bool) -> Vec<String> {
+        let (mut lines, greeting) = self.opening_of(new_game);
+        lines.extend(greeting);
+        lines
+    }
+
+    /// [`Self::welcome`] in its two windows: the legend, empty without `legacy`, and the
+    /// greeting.
+    pub fn opening(&self) -> (Vec<String>, Vec<String>) {
+        self.opening_of(true)
+    }
+
+    fn opening_of(&self, new_game: bool) -> (Vec<String>, Vec<String>) {
         let w = &self.world;
         let events = w.welcome(new_game);
         let legend = events.iter().find_map(|e| match e {
             GameEvent::Page { lines, .. } => Some(lines.clone()),
             _ => None,
         });
-        let mut lines = legend.unwrap_or_default();
-        lines.extend(step_messages(&events, w.player_id, w.locale));
-        lines
+        let greeting = step_messages(&events, w.player_id, w.locale);
+        (legend.unwrap_or_default(), greeting)
     }
 
     /// The session starts at the host's time `now`, local seconds since

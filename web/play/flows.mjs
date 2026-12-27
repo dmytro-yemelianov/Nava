@@ -11,6 +11,7 @@ import { runLevelFlows } from './level-flows.mjs';
 import { runEndFlows } from './end-flows.mjs';
 import { runMagicFlows } from './magic-flows.mjs';
 import { runPageFlows } from './pages-flows.mjs';
+import { runOptionFlows } from './option-flows.mjs';
 
 export async function setup(lang) {
   const web = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -32,7 +33,8 @@ export async function setup(lang) {
     body: { classList: { add() {}, toggle() {}, contains: () => false }, append() {} },
   };
   globalThis.window = { addEventListener() {}, innerWidth: 800, innerHeight: 600 };
-  globalThis.localStorage = { getItem: () => null, setItem() {} };
+  const stored = new Map();
+  globalThis.localStorage = { getItem: (k) => stored.get(k) ?? null, setItem: (k, v) => stored.set(k, String(v)) };
   globalThis.location = { search: lang === 'uk' ? '?splash=0&lang=uk' : '?splash=0' }; // no title picture over the map
   // the module is read from disk, not fetched
   globalThis.fetch = async (url) =>
@@ -41,7 +43,9 @@ export async function setup(lang) {
   const { wasm } = await import('./env.js');
   const { state } = await import('./state.js');
   const prompt = await import('./prompt.js');
-  const page = { wasm, state, ...prompt };
+  // the keys and what C says of each, as the help's window lists them
+  const helpPages = () => [JSON.parse(wasm.help_json(lang)).map(([k, t]) => `${prompt.keyLabel(k).padEnd(4)}${t}`)];
+  const page = { wasm, state, ...prompt, helpPages };
   return { ...page, ...harness(page, lang) };
 }
 
@@ -150,6 +154,7 @@ export async function runFlows(lang) {
   runEndFlows(t, lang);
   runMagicFlows(t, lang);
   runPageFlows(t, lang);
+  runOptionFlows(t, lang);
   const { wasm, state, hero, keys, id, seen, menuLines, menuHeadings, through } = t;
   const carried = () => JSON.parse(state.session.get_inventory_json());
   const names = () => carried().map((r) => r.name || r.display_name || '').join('\n');

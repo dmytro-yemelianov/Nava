@@ -22,10 +22,10 @@ The board of M8a is in the git history (`6bd87cc7c`); its reports are in `~/.cac
 | L2 | look | Opus | done | `f8d69bfc5` | |
 | L3 | look | Opus | done | `e15d12153` | |
 | U1 | surface | Sonnet | done | `1905a5ddf` | |
-| Y1 | pack | Opus | running | | 13 repairs of gate 1 |
-| Y2 | look | Opus | running | | 14 repairs of gate 1 |
-| Y3 | oracle | Sonnet | running | | 2 repairs of gate 1 |
-| F1 | surface | Sonnet | running | | |
+| Y1 | pack | Opus | done | | 13 repairs of gate 1 |
+| Y2 | look | Opus | done | | 14 repairs of gate 1 |
+| Y3 | oracle | Sonnet | done | | 2 repairs of gate 1 |
+| F1 | surface | Sonnet | done | | |
 | F2 | surface | Sonnet | waits | | |
 | Z1 | sim | Sonnet | waits | | |
 

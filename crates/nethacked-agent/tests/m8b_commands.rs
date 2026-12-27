@@ -18,18 +18,64 @@ fn the_new_commands_have_their_c_names_and_m_prefixes_the_next_one() {
     let mut s = AgentSession::new(42).unwrap();
     // the prefix passes no time and holds for one command
     assert!(matches!(
-        s.command(Command::Reqmenu, &[]),
-        Reply::Done { .. }
-    ));
-    assert!(matches!(
         s.command(Command::Options, &[]),
         Reply::Done { .. }
     ));
-    let menu = s.pending_question().expect("the options menu");
-    assert!(menu.rows.iter().any(|r| r.text.starts_with("autopickup [")));
+    let has = |s: &AgentSession, start: &str| {
+        let menu = s.pending_question().expect("the options menu");
+        menu.rows.iter().any(|r| r.text.starts_with(start))
+    };
+    assert!(has(&s, "autopickup "));
     let done = s.command(Command::Answer, &[Answer::Cancel]);
     assert!(matches!(done, Reply::Done { .. }), "{done:?}");
     assert!(s.pending_question().is_none());
+    // `m O` is C's `#optionsfull`; leaving it shows the menu of `O`
+    s.command(Command::Reqmenu, &[]);
+    s.command(Command::Options, &[]);
+    assert!(has(&s, "safe_pet ") && !has(&s, "autopickup "));
+    s.command(Command::Answer, &[Answer::Cancel]);
+    assert!(has(&s, "autopickup "));
+}
+
+// C: options.c doset_simple; cmd.c getdir
+#[test]
+fn a_drawn_option_is_in_the_menu_and_the_keys_that_mean_nothing_say_so() {
+    let mut s = session("!autopickup");
+    s.set_drawn(vec![("time".into(), false)]);
+    s.command(Command::Options, &[]);
+    let menu = s.pending_question().unwrap();
+    let time = menu.rows.iter().position(|r| r.text.starts_with("time "));
+    // a menu's answer counts the headings too
+    let time = time.unwrap();
+    let time = time + menu.heads.iter().filter(|(at, _)| *at <= time).count();
+    s.command(Command::Answer, &[Answer::Menu(vec![time])]);
+    assert_eq!(s.drawn(), [("time".to_string(), true)]);
+    s.command(Command::Answer, &[Answer::Cancel]);
+
+    let lines = s.status_lines(80, true, false);
+    assert!(!lines[1].contains('@'), "{lines:?}");
+    assert!(s.set_option("autopickup").accepted);
+    let lines = s.status_lines(80, true, false);
+    assert!(lines[1].ends_with(" @"), "{lines:?}");
+    assert!(s.set_option("!time").accepted);
+    assert_eq!(s.drawn(), [("time".to_string(), false)]);
+    assert!(!s.set_option("nudist").accepted);
+
+    let said = |reply: Reply| match reply {
+        Reply::Done { messages, .. } => messages.join("|"),
+        other => panic!("{other:?}"),
+    };
+    assert_eq!(said(s.space_key()), "Unknown command ' '.");
+    let turn = s.world().scheduler.turn;
+    assert!(s.set_option("rest_on_space").accepted);
+    s.space_key();
+    assert_eq!(s.world().scheduler.turn, turn + 1);
+    assert!(s.set_option("!cmdassist").accepted);
+    let stray = s.command(Command::Chat, &[Answer::Text("x".into())]);
+    assert!(said(stray).contains("strange direction"));
+    for key in ['?', 'O'] {
+        assert!(nethacked_agent::command_for_key(key).is_some(), "{key}");
+    }
 }
 
 fn session(options: &str) -> AgentSession {
@@ -164,4 +210,33 @@ fn a_pile_is_one_list_without_sortpack() {
     let heads = |options: &str| menu(options).iter().filter(|row| row.heading).count();
     assert_eq!((heads("sortpack"), heads("!sortpack")), (2, 0));
     assert_eq!(menu("!sortpack").len(), 4);
+}
+
+// C: options.c parseoptions
+#[test]
+fn mcp_sets_an_option_by_name_and_a_reset_keeps_it() {
+    let mut s = AgentSession::new(42).unwrap();
+    let call = |s: &mut AgentSession, name: &str, args: serde_json::Value| {
+        let request = serde_json::json!({"jsonrpc": "2.0", "id": 1, "method": "tools/call",
+            "params": {"name": name, "arguments": args}});
+        let reply = nethacked_agent::mcp::handle_mcp_request(s, &request.to_string());
+        reply.unwrap().to_string()
+    };
+    let set = "nethacked_set_option";
+    let told = call(&mut s, set, serde_json::json!({"option": "autopickup"}));
+    assert!(!told.contains("\"error\""), "{told}");
+    let told = call(&mut s, set, serde_json::json!({"option": "nudist"}));
+    assert!(told.contains("\"error\""), "{told}");
+    let options = serde_json::json!({"seed": 7, "options": ["nudist", "!time"]});
+    call(&mut s, "nethacked_reset_game", options);
+    assert!(s.world().options.autopickup && !s.draws("time"));
+    assert!(s.world().option_value("nudist").as_deref() == Some("true"));
+    call(
+        &mut s,
+        "nethacked_reset_game",
+        serde_json::json!({"seed": 8}),
+    );
+    assert!(
+        s.world().options.autopickup && s.world().option_value("nudist").as_deref() == Some("true")
+    );
 }

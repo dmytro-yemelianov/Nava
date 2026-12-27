@@ -21,9 +21,6 @@ pub fn command_for_key(key: char) -> Option<Command> {
     if let Some(digit) = key.to_digit(10) {
         return Some(Command::Count(digit as u8));
     }
-    if FRONTEND_KEYS.contains(&key) {
-        return None;
-    }
     let row = EXT_COMMANDS
         .iter()
         .find(|c| c.key.map(char::from) == Some(key))?;
@@ -172,10 +169,6 @@ fn magic_name(name: &str) -> Option<Command> {
     })
 }
 
-/// The keys the terminal and the page answer themselves, until the engine's help
-/// and option menu are drawn there (F1, L3). `#help` and `#options` reach them.
-const FRONTEND_KEYS: [char; 2] = ['?', 'O'];
-
 /// Every `(key, command)` C binds by default; the count digits are a
 /// prefix in C, not a binding, and are left out.
 pub fn default_keymap() -> Vec<(char, Command)> {
@@ -188,9 +181,6 @@ pub fn default_keymap() -> Vec<(char, Command)> {
     });
     let table = EXT_COMMANDS.iter().filter_map(|c| {
         let key = char::from(c.key?);
-        if FRONTEND_KEYS.contains(&key) {
-            return None;
-        }
         let cmd = command_for_name(c.name).filter(|_| walk_dir(key).is_none())?;
         Some((key, cmd))
     });

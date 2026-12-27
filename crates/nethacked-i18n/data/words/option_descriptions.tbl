@@ -51,3 +51,6 @@ show introductory message|показувати вступне повідомле
 name of your starting pet if it is a kitten|ім'я початкового вихованця, якщо це кошеня
 name of your starting pet if it is a little dog|ім'я початкового вихованця, якщо це цуценя
 name of your starting pet if it is a pony|ім'я початкового вихованця, якщо це поні
+use highlight for pets|виділяти улюбленців
+show experience points in status line|показувати очки досвіду в рядку стану
+display game turns in status line|показувати в рядку стану, скільки минуло ходів

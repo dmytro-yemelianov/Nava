@@ -103,7 +103,7 @@ impl SimulationWorld {
     }
 
     /// Whether what the map shows at `at` is no ground like any other (C `GLOC_INTERESTING`).
-    // not modelled: the other kinds of squares, to which only the keys of a cursor go (F1)
+    // not modelled: the other kinds of squares, to which only the keys of a cursor go (M8c)
     // C: getpos.c gather_locs_interesting
     pub(crate) fn gather_locs_interesting(&self, at: Coord) -> bool {
         let shown = match self.glyph_at(at) {

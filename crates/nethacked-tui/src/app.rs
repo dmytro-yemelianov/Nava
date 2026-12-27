@@ -3,10 +3,11 @@
 
 use crate::cursor::{position_step, PosStep};
 use crate::endgame::run_end_flow;
+use crate::keep::Keeper;
 use crate::keys::{local_key, LocalKey};
 use crate::modals::{draw_menu_items, menu_page_lines, show_help_modal, show_item_list, show_page};
 use crate::prompts::{answer_for_input, key_char, PromptInput, PromptStep};
-use crate::render::{render, toggle, top_width, SHOW_EXP, SHOW_TIME};
+use crate::render::{render, top_width};
 use crate::saves::write_save;
 use crossterm::{
     event::{Event, KeyCode, KeyEvent, KeyEventKind, KeyModifiers},
@@ -33,11 +34,20 @@ pub(crate) struct App {
     pub done: bool,
     /// The last line, printed after the screen closes (C `Be seeing you...`).
     pub farewell: Option<String>,
+    /// The options kept for the next game.
+    pub keeper: Keeper,
 }
 
 impl App {
     fn locale(&self) -> Locale {
         self.session.world().locale
+    }
+
+    /// Keeps the options changed since the last call.
+    fn keep(&mut self) {
+        if let Some(error) = self.keeper.note(&self.session) {
+            self.message = error;
+        }
     }
 
     fn is_dead(&self) -> bool {
@@ -65,6 +75,7 @@ pub(crate) fn draw(stdout: &mut Stdout, app: &App, top: &str) -> io::Result<()> 
 /// The game loop: draw, read a key, handle it, until the session is done.
 pub(crate) fn run(stdout: &mut Stdout, app: &mut App) -> io::Result<()> {
     while !app.done {
+        app.keep();
         if app.is_dead() {
             run_end_flow(stdout, app)?;
             continue;
@@ -82,6 +93,7 @@ pub(crate) fn run(stdout: &mut Stdout, app: &mut App) -> io::Result<()> {
         let key = read_key(stdout)?;
         handle_key(stdout, app, key)?;
     }
+    app.keep();
     Ok(())
 }
 
@@ -94,6 +106,10 @@ fn more_before_question(app: &mut App) -> Option<String> {
 
 /// Key to local key or command. `Esc` at the top level does nothing.
 fn handle_key(stdout: &mut Stdout, app: &mut App, key: KeyEvent) -> io::Result<()> {
+    if key.code == KeyCode::F(1) {
+        // the terminal's own keys, which C's help does not list
+        return show_help_modal(stdout, app.locale(), app.seed);
+    }
     let Some(c) = key_char(key) else {
         return Ok(());
     };
@@ -104,6 +120,18 @@ fn handle_key(stdout: &mut Stdout, app: &mut App, key: KeyEvent) -> io::Result<(
     if let Some(local) = local_key(c) {
         return run_local(stdout, app, local);
     }
+    if c == ' ' {
+        let reply = app.session.space_key();
+        if let Reply::Done {
+            messages,
+            observation,
+            ..
+        } = reply
+        {
+            show_step(stdout, app, &messages, &observation)?;
+        }
+        return Ok(());
+    }
     match command_for_key(c) {
         Some(cmd) => run_command(stdout, app, cmd),
         None => Ok(()),
@@ -112,14 +140,15 @@ fn handle_key(stdout: &mut Stdout, app: &mut App, key: KeyEvent) -> io::Result<(
 
 fn run_local(stdout: &mut Stdout, app: &mut App, local: LocalKey) -> io::Result<()> {
     match local {
-        LocalKey::Help => show_help_modal(stdout, app.locale(), app.seed)?,
         LocalKey::Language => toggle_language(app),
         LocalKey::Extended => run_extended(stdout, app)?,
-        LocalKey::ToggleTime => {
-            toggle(&SHOW_TIME);
-        }
         LocalKey::ToggleExp => {
-            toggle(&SHOW_EXP);
+            let not = if app.session.draws("showexp") {
+                "!"
+            } else {
+                ""
+            };
+            app.session.set_option(&format!("{not}showexp"));
         }
     }
     Ok(())

@@ -1,6 +1,7 @@
 // The choice of a character before a new game: one engine object (C `genl_player_setup`) asks in
 // the page's language, takes the keys and at last becomes the game. The page holds no rule of who
 // fits whom.
+import { storedOptions } from './options.js';
 import { wasm, LANG, pixel } from './env.js';
 import { state } from './state.js';
 import { STR, PETS } from './strings.js';
@@ -151,6 +152,7 @@ export function choiceSession(bytes) {
   const chosen = made;
   made = null;
   choiceDrop();
+  chosen.setOptions(storedOptions());
   return pack ? chosen.intoPackSession(pack) : chosen.intoSession();
 }
 

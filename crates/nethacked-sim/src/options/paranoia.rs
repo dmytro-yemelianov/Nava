@@ -14,9 +14,10 @@ fn value_of(o: &mut Options, change: Change, out: &mut SetOutcome) -> Result<(St
     if change.alias {
         if !value.is_empty() {
             let not = if negated { "!" } else { "" };
-            out.complain(format!(
-                "deprecated {not}prayconfirm option takes no parameters (found '{value}')"
-            ));
+            out.complain(
+                "deprecated %sprayconfirm option takes no parameters (found '%s')",
+                &[not, value],
+            );
             return Err(false);
         }
         let sign = if negated { '-' } else { '+' };
@@ -28,11 +29,11 @@ fn value_of(o: &mut Options, change: Change, out: &mut SetOutcome) -> Result<(St
             Err(true)
         }
         (true, false) => {
-            out.complain(format!("!{name} does not accept a value"));
+            out.complain("!%s does not accept a value", &[name]);
             Err(false)
         }
         (false, true) => {
-            out.complain(format!("{name} requires a value; use 'none' to cancel all"));
+            out.complain("%s requires a value; use 'none' to cancel all", &[name]);
             Err(false)
         }
         (false, false) => Ok((value.to_string(), false)),
@@ -90,7 +91,7 @@ pub(super) fn set(o: &mut Options, change: Change, out: &mut SetOutcome) -> bool
         let Some(found) = found else {
             // what was set before this word stays set
             let name = change.info.name;
-            out.complain(format!("Unknown {name} parameter '{word}'"));
+            out.complain("Unknown %s parameter '%s'", &[name, word]);
             return false;
         };
         if found.mask == 0 {

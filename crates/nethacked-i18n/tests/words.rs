@@ -5,13 +5,14 @@ use nethacked_data::option_defaults as d;
 use nethacked_i18n::words::{help_text, Words};
 use nethacked_types::Locale;
 
-const TABLES: [Words; 6] = [
+const TABLES: [Words; 7] = [
     Words::OptionName,
     Words::OptionDescription,
     Words::OptionValue,
     Words::ObjectMenu,
     Words::SquareMenu,
     Words::HelpHeading,
+    Words::Setter,
 ];
 
 #[test]

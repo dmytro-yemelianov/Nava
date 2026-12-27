@@ -16,6 +16,7 @@ mod inventory;
 mod levels_tests;
 mod menu;
 mod newgame;
+mod options;
 mod packs;
 pub mod pixel;
 mod prayer_calc;
@@ -44,14 +45,23 @@ pub struct WasmGameSession {
     session: AgentSession,
     /// What the first-person view has been told so far.
     scenes: SceneTracker,
+    /// The options the page stores for the next game.
+    kept: nethacked_agent::KeptOptions,
+    /// What the setter said of the stored options it refused.
+    refused: Vec<String>,
 }
 
 impl From<AgentSession> for WasmGameSession {
     fn from(session: AgentSession) -> Self {
-        Self {
+        let mut game = Self {
             session,
             scenes: SceneTracker::new(),
-        }
+            kept: Default::default(),
+            refused: Vec::new(),
+        };
+        // the page draws these, so the menu of `O` lists them
+        game.keep(Default::default());
+        game
     }
 }
 

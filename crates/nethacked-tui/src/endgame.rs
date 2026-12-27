@@ -188,6 +188,7 @@ mod tests {
             save_file: dir.join("save/hero.ned"),
             done: false,
             farewell: None,
+            keeper: Default::default(),
         }
     }
 

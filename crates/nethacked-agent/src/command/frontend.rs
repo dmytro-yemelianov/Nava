@@ -1,0 +1,129 @@
+//! What the terminal, the page and the other APIs ask of a session besides a command: the
+//! option menu with their own options, an option set by name, and the keys that mean no
+//! command.
+
+use nethacked_i18n::Messages;
+use nethacked_sim::options::{option_of, NewGameOptions, SetOutcome};
+
+use crate::command::{Command, Reply};
+use crate::kept::{KeptOptions, DRAWN};
+use crate::session::AgentSession;
+
+impl AgentSession {
+    /// The values of the options this frontend draws; the menu of `O` shows these.
+    pub fn set_drawn(&mut self, drawn: Vec<(String, bool)>) {
+        self.drawn = drawn;
+    }
+
+    /// The values of the drawn options.
+    pub fn drawn(&self) -> &[(String, bool)] {
+        &self.drawn
+    }
+
+    /// Whether the drawn option `name` is on.
+    pub fn draws(&self, name: &str) -> bool {
+        let kept = self.drawn.iter().find(|(n, _)| n == name).map(|d| d.1);
+        let default = DRAWN.iter().find(|(n, _)| *n == name).map(|d| d.1);
+        kept.or(default).unwrap_or(false)
+    }
+
+    /// Takes the drawn values back from the menu of options while it is up.
+    pub(crate) fn sync_drawn(&mut self) {
+        if let Some(drawn) = self.world().drawn_options() {
+            if !drawn.is_empty() {
+                self.drawn = drawn;
+            }
+        }
+    }
+
+    /// `O`, and after `m` C's `#optionsfull`.
+    // C: options.c doset_simple
+    pub(crate) fn open_options(&mut self) -> Reply {
+        let advanced = std::mem::take(&mut self.menu_prefix);
+        self.count = 0;
+        let drawn = self.drawn.clone();
+        self.world_mut().ask_options(&drawn, advanced);
+        self.set_last_events(Vec::new());
+        Reply::Done {
+            events: Vec::new(),
+            messages: Vec::new(),
+            observation: self.get_observation(),
+        }
+    }
+
+    /// Sets an option by name, `name`, `!name` or `name:value`, a drawn one too.
+    pub fn set_option(&mut self, statement: &str) -> SetOutcome {
+        let not = statement.trim().strip_prefix('!');
+        let name = not.unwrap_or(statement.trim());
+        if option_of(statement).is_none() && DRAWN.iter().any(|(n, _)| *n == name) {
+            if self.drawn.is_empty() {
+                self.drawn = DRAWN.iter().map(|&(n, on)| (n.to_string(), on)).collect();
+            }
+            for (_, on) in self.drawn.iter_mut().filter(|(n, _)| n == name) {
+                *on = not.is_none();
+            }
+            return SetOutcome::done();
+        }
+        let outcome = self.world_mut().set_option(statement);
+        self.remember_lines(&outcome.messages);
+        outcome
+    }
+
+    /// [`Self::set_option`] by name, which the games this session is reset into keep.
+    pub fn set_named_option(&mut self, statement: &str) -> SetOutcome {
+        let outcome = self.set_option(statement);
+        if outcome.accepted {
+            self.named.push(statement);
+        }
+        outcome
+    }
+
+    /// The options of the game this session is reset into: those set by name, then `more`,
+    /// which may set what C takes only at the start. `Err` is the setter's complaint.
+    pub fn next_options(&self, more: &[String]) -> Result<(NewGameOptions, KeptOptions), String> {
+        let mut named = self.named.clone();
+        more.iter().for_each(|statement| named.push(statement));
+        let (start, refused) = named.new_game(self.world().locale);
+        match refused.is_empty() {
+            true => Ok((start, named)),
+            false => Err(refused.join(" ")),
+        }
+    }
+
+    /// Takes the options a reset session was made with.
+    pub fn take_named(&mut self, named: KeptOptions) {
+        self.drawn = named.drawn();
+        self.named = named;
+    }
+
+    /// Space, which C binds to nothing unless `rest_on_space` makes it wait.
+    // C: cmd.c commands_init, reset_commands
+    pub fn space_key(&mut self) -> Reply {
+        if self.world().options.rest_on_space {
+            return self.command(Command::Wait, &[]);
+        }
+        let line = Messages::unknown_command(" ", self.world().locale);
+        self.remember_lines(std::slice::from_ref(&line));
+        self.set_last_events(Vec::new());
+        Reply::Done {
+            events: Vec::new(),
+            messages: vec![line],
+            observation: self.get_observation(),
+        }
+    }
+
+    /// The key a direction was asked for and that names none.
+    // C: cmd.c getdir
+    pub(crate) fn stray_direction(&mut self, key: &str) -> Reply {
+        let mut events = Vec::new();
+        self.world_mut().no_direction(key, false, &mut events);
+        self.set_last_events(events);
+        let messages = self.said();
+        self.remember_lines(&messages);
+        Reply::Done {
+            events: self.last_events.clone(),
+            messages,
+            observation: self.get_observation(),
+        }
+    }
+}

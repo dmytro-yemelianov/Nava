@@ -37,12 +37,16 @@ pub struct NetHackEDEnv {
 /// 00:00 (C `getlt`), or at the host's time: night and moon are C's. A given
 /// time reproduces an episode.
 fn new_session(seed: u64, host_time: Option<i64>) -> PyResult<AgentSession> {
-    let mut session = AgentSession::new(seed).map_err(pyo3::exceptions::PyRuntimeError::new_err)?;
+    let session = AgentSession::new(seed).map_err(pyo3::exceptions::PyRuntimeError::new_err)?;
+    Ok(at_time(session, host_time))
+}
+
+fn at_time(mut session: AgentSession, host_time: Option<i64>) -> AgentSession {
     match host_time {
         Some(at) => session.start_clock(at),
         None => session.start_host_clock(),
     };
-    Ok(session)
+    session
 }
 
 #[pymethods]
@@ -73,17 +77,19 @@ impl NetHackEDEnv {
     }
 
     /// Reset environment to initial or given seed.
-    /// Returns (observation, info)
-    #[pyo3(signature = (seed=None))]
+    /// Returns (observation, info). `options` are lines of NetHack's config file, such as
+    /// `"nudist"` or `"!autopickup"`; they hold for this and every later game.
+    #[pyo3(signature = (seed=None, options=None))]
     pub fn reset<'py>(
         &mut self,
         py: Python<'py>,
         seed: Option<u64>,
+        options: Option<Vec<String>>,
     ) -> PyResult<(Bound<'py, PyDict>, Bound<'py, PyDict>)> {
         if let Some(s) = seed {
             self.seed = s;
         }
-        self.session = new_session(self.seed, self.host_time)?;
+        self.session = self.next_session(options.unwrap_or_default())?;
         self.step_count = 0;
         self.explored.clear();
         self.record_exploration();
@@ -95,6 +101,13 @@ impl NetHackEDEnv {
         info.set_item("depth", self.session.world().shown_level())?;
 
         Ok((obs, info))
+    }
+
+    /// Sets an option by name, as a line of NetHack's config file; returns whether it was
+    /// accepted and what the setter says. It holds for every later game.
+    pub fn set_option(&mut self, option: &str) -> (bool, Vec<String>) {
+        let outcome = self.session.set_named_option(option);
+        (outcome.accepted, outcome.messages)
     }
 
     /// Number of tiles explored on the current dungeon level.
@@ -270,6 +283,17 @@ impl NetHackEDEnv {
 }
 
 impl NetHackEDEnv {
+    /// The game of `seed` with the options set by name and `more`.
+    fn next_session(&self, more: Vec<String>) -> PyResult<AgentSession> {
+        let refused = pyo3::exceptions::PyValueError::new_err;
+        let (start, named) = self.session.next_options(&more).map_err(refused)?;
+        let config = Default::default();
+        let mut next = AgentSession::new_with_options(self.seed, config, start)
+            .map_err(pyo3::exceptions::PyRuntimeError::new_err)?;
+        next.take_named(named);
+        Ok(at_time(next, self.host_time))
+    }
+
     fn record_exploration(&mut self) -> usize {
         self.explored.record(self.session.world())
     }

@@ -4,14 +4,12 @@
 use nethacked_agent::{command_help, default_keymap};
 use nethacked_i18n::{t, Locale};
 
-/// Keys the terminal itself answers. None of them is bound by `default_keymap()`.
+/// Keys the terminal itself answers, beside F1 for its help. None of them is bound by
+/// `default_keymap()`.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum LocalKey {
-    Help,
     Language,
     Extended,
-    /// Show or hide the turn counter (`T:`) on the status line.
-    ToggleTime,
     /// Show or hide the experience points (`Xp:`) on the status line.
     ToggleExp,
 }
@@ -19,10 +17,8 @@ pub enum LocalKey {
 /// The local key for a C key char (see `prompts::key_char`).
 pub fn local_key(c: char) -> Option<LocalKey> {
     match c {
-        '?' => Some(LocalKey::Help),
         '{' => Some(LocalKey::Language),
         '#' => Some(LocalKey::Extended),
-        'O' => Some(LocalKey::ToggleTime),
         '~' => Some(LocalKey::ToggleExp),
         _ => None,
     }
@@ -30,12 +26,11 @@ pub fn local_key(c: char) -> Option<LocalKey> {
 
 /// Help rows for the local keys: the label and an `nethacked-i18n` key.
 pub const LOCAL_HELP: &[(&str, &str)] = &[
-    ("?", "help.help"),
+    ("F1", "help.help"),
     ("#", "help.ext"),
     ("#enhance", "help.enhance"),
     ("#conduct", "help.conducts"),
     ("{", "help.lang"),
-    ("O", "help.time"),
     ("~", "help.exp"),
 ];
 
@@ -165,7 +160,7 @@ mod tests {
     #[test]
     fn local_keys_never_take_a_bound_key() {
         let bound: Vec<char> = default_keymap().into_iter().map(|(c, _)| c).collect();
-        for c in ['?', '{', '#', '~', 'O'] {
+        for c in ['{', '#', '~'] {
             assert!(local_key(c).is_some(), "'{c}' is not a local key");
             assert!(
                 !bound.contains(&c),

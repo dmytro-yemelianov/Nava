@@ -17,6 +17,7 @@ use crate::count::repeats;
 use crate::getobj::{ask_item, carried, carried_ids, Answers, Fit, ItemPick, ItemQuery};
 use crate::session::{observe_world, AgentSession};
 
+mod frontend;
 mod prefix;
 mod prompt;
 pub use prompt::{Answer, EndSummary, ItemChoice, MenuItem, MenuMode, Prompt, PromptKind, Reply};
@@ -254,11 +255,15 @@ impl AgentSession {
                 return refuse(q.text);
             }
         }
+        if cmd == Command::Options {
+            return self.open_options();
+        }
         let count = std::mem::take(&mut self.count);
         let repeat = if repeats(&cmd, answers) { count } else { 0 };
         self.prefix = count;
         let mut reply = self.run(cmd, answers, repeat);
         self.drop_asked_line(&mut reply);
+        self.sync_drawn();
         self.prefix = 0;
         if matches!(reply, Reply::Ask(_)) {
             self.count = count;
@@ -302,7 +307,10 @@ impl AgentSession {
                 bytes: self.save_bytes(),
             },
             Ok(Plan::Quit) => self.quit(),
-            Err(reply) => self.remember(reply, cursor.said()),
+            Err(reply) => match cursor.stray.take() {
+                Some(key) => self.stray_direction(&key),
+                None => self.remember(reply, cursor.said()),
+            },
         }
     }
 
@@ -481,6 +489,10 @@ pub(crate) fn ask_direction_of(
         })),
         Some(Answer::Direction(dir)) => Ok(Some(*dir)),
         Some(Answer::Cancel) => Ok(None),
+        Some(Answer::Text(key)) => {
+            answers.stray = Some(key.clone());
+            Err(refuse(""))
+        }
         Some(_) => Err(refuse("")),
     }
 }

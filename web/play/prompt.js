@@ -2,6 +2,7 @@
 // every prompt kind. The page holds no key table and no game text.
 import { wasm, LANG } from './env.js';
 import { state } from './state.js';
+import { keepOptions } from './options.js';
 import { COLS, ROWS, STR } from './strings.js';
 import { cursorStart, cursorKey } from './cursor.js';
 import { dirOf } from './dirs.js';
@@ -63,6 +64,7 @@ export function run(command, answers = []) {
   state.mode = 'play';
   state.pending = null;
   state.cursor = null;
+  keepOptions();
   if (reply.Ask) return ask(command, answers, reply.Ask);
   if (reply.Saved) return saved(reply.Saved.bytes);
   if (reply.Ended) return ended(reply.Ended);
@@ -376,7 +378,9 @@ function itemKey(key, item) {
 function dirKey(key) {
   if (key === '?') return;
   const d = key.length === 1 ? dirOf(key) : null;
-  answer(d ? { Direction: d[0] } : 'Cancel');
+  // C getdir: its quitchars leave; any other key is told it is no direction
+  const stray = key.length === 1 && key !== ' ' ? { Text: key } : 'Cancel';
+  answer(d ? { Direction: d[0] } : stray);
 }
 
 // Line editing for a Text prompt and the # line.
@@ -462,11 +466,4 @@ export function prevMessage() {
   state.prev = lines.length ? at : null;
   state.message = lines[at] || '';
   state.mode = 'prev';
-}
-
-export function helpPages() {
-  const rows = JSON.parse(wasm.help_json(LANG)).map(([k, t]) => `${keyLabel(k).padEnd(4)}${t}`.slice(0, 74));
-  const pages = [];
-  for (let i = 0; i < rows.length; i += 19) pages.push([STR.helpTitle, '', ...rows.slice(i, i + 19), '', STR.helpTail]);
-  return pages;
 }

@@ -20,6 +20,8 @@ pub enum Words {
     SquareMenu,
     /// The headings and prompts of the help and of the menus of options.
     HelpHeading,
+    /// What the setter of an option says.
+    Setter,
 }
 
 impl Words {
@@ -31,6 +33,7 @@ impl Words {
             Self::ObjectMenu => include_str!("../data/words/object_menu.tbl"),
             Self::SquareMenu => include_str!("../data/words/square_menu.tbl"),
             Self::HelpHeading => include_str!("../data/words/help_headings.tbl"),
+            Self::Setter => include_str!("../data/words/setter.tbl"),
         }
     }
 
