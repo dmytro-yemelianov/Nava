@@ -29,7 +29,7 @@ The board of M8a is in the git history (`6bd87cc7c`); its reports are in `~/.cac
 | F2 | surface | Sonnet | done | | |
 | Z1 | sim | Sonnet | done | | |
 | Final review | orchestrator | Fable | done | | 16 findings, 16 confirmed |
-| Y4 | pack | Opus | running | | 11 repairs of the final review |
+| Y4 | pack | Opus | done | | 11 repairs of the final review |
 | F3 | surface | Sonnet | done | | 5 repairs of the final review |
 
 ## Open, for later milestones
