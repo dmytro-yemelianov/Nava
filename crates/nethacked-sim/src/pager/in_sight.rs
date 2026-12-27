@@ -16,7 +16,7 @@ use crate::uhitm::Shown;
 use crate::world::{say, SimulationWorld};
 
 /// C `BOLT_LIM`: as far as "nearby" goes.
-const BOLT_LIM: usize = 8;
+const NEARBY: usize = nethacked_types::BOLT_LIM as usize;
 
 /// One row: where, the symbol there and what it is.
 struct Row(Coord, char, String);
@@ -27,7 +27,7 @@ impl SimulationWorld {
     fn look_region_nearby(&self, nearby: bool) -> Vec<Coord> {
         let hero = self.hero_coord();
         let within = |at: usize, first: usize, end: usize| match nearby {
-            true => at.saturating_sub(BOLT_LIM).max(first)..=(at + BOLT_LIM).min(end - 1),
+            true => at.saturating_sub(NEARBY).max(first)..=(at + NEARBY).min(end - 1),
             false => first..=end - 1,
         };
         let columns = within(hero.x, 1, COLNO);

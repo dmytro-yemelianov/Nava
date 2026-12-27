@@ -27,6 +27,8 @@ pub enum PositionPurpose {
     TeleportByTrap,
     /// `;` (`quick`) or `/` (pager.c `do_look`).
     Look { quick: bool },
+    /// cmd.c `getdir` with `_`: a click on a far square for `#therecmdmenu`.
+    Click,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -63,6 +65,10 @@ impl SimulationWorld {
         };
         if let (PositionPurpose::Look { quick }, Reply::Position(at)) = (q.purpose, &reply) {
             self.look_at_picked(*at, quick, &mut events);
+            return events;
+        }
+        if q.purpose == PositionPurpose::Click && reply != Reply::Quit {
+            self.there_clicked(reply, &mut events);
             return events;
         }
         match reply {

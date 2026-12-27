@@ -220,7 +220,20 @@ impl AgentSession {
         let hero = self.world.player_id;
         let (lines, before) = step_paged_messages(&self.last_events, hero, self.world.locale);
         self.page_after = before;
+        let events = std::mem::take(&mut self.last_events);
+        self.remember_history(&events);
+        self.last_events = events;
         lines
+    }
+
+    /// Keep the lines that only `^P` tells.
+    // C: putmsghistory (win/tty/topl.c tty_putmsghistory)
+    pub(crate) fn remember_history(&mut self, events: &[GameEvent]) {
+        for event in events {
+            if let GameEvent::MsgHistory { text } = event {
+                self.ring.push(text.clone());
+            }
+        }
     }
 
     pub(crate) fn set_page_after(&mut self, page_after: Vec<usize>) {
@@ -360,7 +373,7 @@ pub(crate) fn observe_world(world: &SimulationWorld, last_events: &[GameEvent]) 
         ascii_map: screen_with(world, perception).to_text(),
         last_events: last_events.to_vec(),
         is_game_over,
-        pages: crate::observation::pages_of(last_events),
+        pages: crate::observation::pages_of(last_events, world.locale),
         page_after: Vec::new(),
         question: world.pending_question().map(Box::new),
     }

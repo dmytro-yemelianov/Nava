@@ -226,6 +226,9 @@ pub(super) struct Touched {
     /// She died and C's debug mode let her live on, which the engine has not: the scene is
     /// over there.
     pub(super) outlived: bool,
+    /// The log ends at a question C had no answer for: what the command did after it, and the
+    /// state it left, are not in the log.
+    pub(super) unfinished: bool,
 }
 
 impl Touched {

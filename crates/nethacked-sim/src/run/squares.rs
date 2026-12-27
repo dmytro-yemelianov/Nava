@@ -50,7 +50,7 @@ impl SimulationWorld {
     /// C `Known_wwalking`: the hero wears water walking boots and knows them.
     // C: hack.c Known_wwalking
     pub(crate) fn known_wwalking(&self) -> bool {
-        let boots = self.worn.uarmf;
+        let boots = self.worn.uarmf.filter(|_| self.usteed().is_none());
         boots.is_some_and(|b| {
             self.otyp(b) == Some(K::WATER_WALKING_BOOTS)
                 && self.obj_idx(b).is_some_and(|i| self.oc_name_known_at(i))

@@ -55,7 +55,7 @@ impl SimulationWorld {
             A::Request(_) | A::Options | A::TogglePickup | A::DropTypes | A::DropSome { .. }
             | A::ShowGold | A::Wipe | A::LookAround | A::WhatIs | A::Glance(_) | A::Help | A::WhatDoes | A::VersionShort
             | A::History | A::Repeat | A::ItemMenu(_) | A::HereMenu | A::ThereMenu
-            => self.dispatch_menus(action, events),
+            => self.dispatch_menus(action, u.menu_requested, events),
         }
     }
 }

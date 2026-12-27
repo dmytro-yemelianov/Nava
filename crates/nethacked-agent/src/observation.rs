@@ -1,5 +1,7 @@
 //! Structured observation payloads for LLMs and AI agents.
 
+use nethacked_data::texts;
+use nethacked_i18n::{words, Locale};
 use nethacked_sim::{Coord, GameEvent, Tile};
 use serde::{Deserialize, Serialize};
 
@@ -44,13 +46,25 @@ pub struct GameObservation {
     pub question: Option<Box<nethacked_sim::question::QuestionView>>,
 }
 
-/// The pages of a step's events.
-pub fn pages_of(events: &[GameEvent]) -> Vec<Vec<String>> {
+/// The lines of a file of texts (C `display_file`): this game's own words, or C's file.
+fn file_lines(name: &str, locale: Locale) -> Vec<String> {
+    match words::help_text(name, locale) {
+        Some(ours) => ours.lines().map(str::to_string).collect(),
+        None => {
+            let theirs = texts::help_text(name).unwrap_or_default();
+            theirs.iter().map(|line| line.to_string()).collect()
+        }
+    }
+}
+
+/// The pages of a step's events, the files it shows among them.
+pub fn pages_of(events: &[GameEvent], locale: Locale) -> Vec<Vec<String>> {
     let page = |e: &GameEvent| match e {
         GameEvent::Page { title, lines } => {
             let head = (!title.is_empty()).then(|| title.clone());
             Some(head.into_iter().chain(lines.iter().cloned()).collect())
         }
+        GameEvent::ShowFile { name } => Some(file_lines(name, locale)),
         _ => None,
     };
     events.iter().filter_map(page).collect()
@@ -83,6 +97,6 @@ mod tests {
                 text: "after".into(),
             },
         ];
-        assert_eq!(pages_of(&events), vec![lines]);
+        assert_eq!(pages_of(&events, Locale::En), vec![lines]);
     }
 }

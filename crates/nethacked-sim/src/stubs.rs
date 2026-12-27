@@ -4,7 +4,6 @@
 
 use crate::world::SimulationWorld;
 
-mod menus;
 mod pack;
 mod pick;
 mod walk;

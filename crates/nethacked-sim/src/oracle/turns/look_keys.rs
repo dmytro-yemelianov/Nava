@@ -36,17 +36,25 @@ pub(super) fn describe_passed(w: &mut SimulationWorld, from: Coord, keys: &[Stri
     }
 }
 
-/// Whether the group is `/`, `;` or `#lookaround`, which read the map.
-// C: pager.c do_look
+/// Whether the group is `/`, `;`, `#lookaround` or one that leads there, which read the map.
+// C: pager.c do_look; cmd.c dotherecmdmenu
 pub(super) fn looks(group: &[String]) -> bool {
-    group
-        .iter()
-        .any(|g| ["key /", "key ;", "ext lookaround"].contains(&g.as_str()))
+    group.iter().any(|g| {
+        let looks = [
+            "key /",
+            "key ;",
+            "key ?",
+            "ext lookaround",
+            "ext therecmdmenu",
+        ];
+        looks.contains(&g.as_str())
+    })
 }
 
-/// Whether the line is the question of `/` and `;`.
+/// Whether the line is the question of `/` and `;`, or of `#therecmdmenu`.
 pub(super) fn asks_where_to_look(line: &str) -> bool {
-    [true, false]
-        .map(|long| Messages::pick_location(long, Locale::En))
-        .contains(&line)
+    line == Messages::click_where(Locale::En)
+        || [true, false]
+            .map(|long| Messages::pick_location(long, Locale::En))
+            .contains(&line)
 }

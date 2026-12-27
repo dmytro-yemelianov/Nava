@@ -196,7 +196,7 @@ fn reply_from_text(kind: QuestionKind, text: &str) -> Result<nethacked_core::Rep
 }
 
 impl AgentSession {
-    /// C `PICK_ONE` for the menus of places, maps and looks: a letter answers at once.
+    /// C `PICK_ONE` for the menus of places, maps, looks, help and commands: a letter answers at once.
     // C: cmd.c doterrain, artifact.c invoke_create_portal, apply.c use_grapple, pager.c do_look
     fn menu_mode(&self) -> MenuMode {
         use ItemsAsk as A;
@@ -210,7 +210,15 @@ impl AgentSession {
                 MenuMode::One
             }
             Some(PendingQuestion::Ask(q))
-                if matches!(q.then, Then::LookMenu { .. } | Then::LookItem) =>
+                if matches!(
+                    q.then,
+                    Then::LookMenu { .. }
+                        | Then::LookItem
+                        | Then::HelpMenu
+                        | Then::SquareMenu { .. }
+                        | Then::SpellToCast
+                        | Then::CannedObject(_)
+                ) =>
             {
                 MenuMode::One
             }

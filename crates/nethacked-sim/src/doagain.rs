@@ -1,0 +1,163 @@
+//! `^A`: the last command again, with its answers (cmd.c `do_repeat`). The command is
+//! kept as it was given; its thing is found again by its letter and its square by the way
+//! to it, for C keeps keys and directions.
+
+use std::collections::VecDeque;
+
+use nethacked_core::{ActionAst, Reply};
+use nethacked_i18n::Messages;
+use nethacked_types::Coord;
+
+use crate::cmdq::{Cq, Queued};
+use crate::events::GameEvent;
+use crate::world::SimulationWorld;
+
+/// What `^A` put aside while it runs.
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+pub struct Doagain {
+    /// C's `repeat_copy`.
+    pub kept: VecDeque<Queued>,
+    /// Its one command is taken off the queue.
+    pub started: bool,
+}
+
+/// How C names what a command was given: the letters of its things and the way to its
+/// square.
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+pub struct Named {
+    letters: Vec<char>,
+    way: Option<(isize, isize)>,
+}
+
+/// The places of `action` that number a thing of the pack.
+fn things(action: &mut ActionAst) -> Vec<&mut usize> {
+    use ActionAst as A;
+    match action {
+        A::Request(inner) => things(inner),
+        A::Drop(i)
+        | A::Wield(i)
+        | A::Wear(i)
+        | A::Remove(i)
+        | A::Read(i)
+        | A::Invoke(i)
+        | A::BreakWand(i)
+        | A::Sacrifice(i)
+        | A::Eat(i)
+        | A::Rub(i)
+        | A::Apply(i)
+        | A::TakeOff(i)
+        | A::ItemMenu(i)
+        | A::Quaff(Some(i)) => vec![i],
+        A::EngraveWith { item_index: i, .. }
+        | A::PutOn { item: i, .. }
+        | A::WieldCount { item: i, .. }
+        | A::Throw { item: i, .. }
+        | A::DropCount { item: i, .. }
+        | A::CallType { item: i, .. }
+        | A::NameItem { item: i, .. } => vec![i],
+        A::Dip { item_index, potion } => item_index.iter_mut().chain(potion).collect(),
+        A::PutInContainer {
+            item_index,
+            container_index,
+        } => vec![item_index, container_index],
+        A::TakeFromContainer {
+            container_index, ..
+        } => vec![container_index],
+        A::TakeOffAll(items) => items.iter_mut().collect(),
+        _ => Vec::new(),
+    }
+}
+
+/// The square of `action` that C reaches by a direction.
+fn square(action: &mut ActionAst) -> Option<&mut Coord> {
+    use ActionAst as A;
+    match action {
+        A::Request(inner) => square(inner),
+        A::MeleeAttack(at)
+        | A::OpenDoor(at)
+        | A::CloseDoor(at)
+        | A::Kick(at)
+        | A::Untrap(at)
+        | A::CastAt { at, .. } => Some(at),
+        _ => None,
+    }
+}
+
+/// `action` as the queue keeps it: what C asks of a menu is asked again, and a count is
+/// not kept.
+fn kept(action: &ActionAst) -> ActionAst {
+    let mut action = action.clone();
+    match &mut action {
+        ActionAst::Throw { shotlimit, .. } => *shotlimit = None,
+        ActionAst::DropSome { .. } => return ActionAst::DropTypes,
+        ActionAst::PickUpSome { .. } => return ActionAst::PickUp,
+        _ => {}
+    }
+    action
+}
+
+impl SimulationWorld {
+    /// The command and its answers, for `^A`. What it repeats itself is not recorded.
+    /// A given up command cannot be repeated.
+    // not modelled: a command that C ends with ECMD_FAIL or ECMD_CANCEL without a question
+    // also forgets it (M8)
+    // C: cmd.c rhack, reset_cmd_vars, yn_function
+    pub(crate) fn record_repeat(&mut self, action: &ActionAst, menu_requested: bool) {
+        if self.moveloop.queue.in_doagain() || *action == ActionAst::Repeat {
+            return;
+        }
+        let entry = match action {
+            ActionAst::Answer(Reply::Quit) => return self.cmdq_clear(Cq::Repeat),
+            // the rows of a menu are picked anew
+            ActionAst::Answer(Reply::Picks(_)) => Queued::UserInput,
+            ActionAst::Answer(reply) => Queued::Reply(reply.clone()),
+            _ => {
+                self.cmdq_clear(Cq::Repeat);
+                let mut action = kept(action);
+                let named = self.named(&mut action);
+                if menu_requested {
+                    action = ActionAst::Request(Box::new(action));
+                }
+                Queued::Again(action, named)
+            }
+        };
+        self.cmdq_add(Cq::Repeat, entry);
+    }
+
+    fn named(&self, action: &mut ActionAst) -> Named {
+        let pack = self.invent();
+        let letters = (things(action).into_iter())
+            .filter_map(|i| pack.get(*i).map(|&o| self.inv_letter(o)))
+            .collect();
+        let u = self.hero_coord();
+        let off = |to: usize, from: usize| to as isize - from as isize;
+        let way = square(action).map(|at| (off(at.x, u.x), off(at.y, u.y)));
+        Named { letters, way }
+    }
+
+    /// The recorded command now; `None` when she no longer has its thing.
+    // C: invent.c getobj; cmd.c getdir
+    pub(crate) fn again(&self, mut action: ActionAst, named: &Named) -> Option<ActionAst> {
+        let pack = self.invent();
+        for (thing, letter) in things(&mut action).into_iter().zip(&named.letters) {
+            *thing = pack.iter().position(|&o| self.inv_letter(o) == *letter)?;
+        }
+        if let (Some(at), Some((dx, dy))) = (square(&mut action), named.way) {
+            let u = self.hero_coord();
+            *at = Coord::new(u.x.checked_add_signed(dx)?, u.y.checked_add_signed(dy)?)?;
+        }
+        Some(action)
+    }
+
+    /// `#repeat`: the command itself runs from the queue, behind this one.
+    // C: cmd.c do_repeat
+    pub(crate) fn do_repeat(&mut self, events: &mut Vec<GameEvent>) {
+        if self.moveloop.queue.in_doagain() {
+            return;
+        }
+        if self.moveloop.queue.peek(Cq::Repeat).is_none() {
+            return self.norep(events, Messages::nothing_to_repeat(self.locale));
+        }
+        self.moveloop.queue.begin_doagain();
+    }
+}

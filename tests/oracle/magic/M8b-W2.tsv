@@ -9,7 +9,7 @@ w2-eat-off	whole	1
 w2-enhance	unplayed command 0: key "#" ["ext enhance", "yn y", "pick a"] has no action in replay_turns
 w2-explore	unplayed command 0: key "#" ["ext exploremode", "line y"] has no action in replay_turns
 w2-fountain	differs Draw	2
-w2-gift	differs Draw	0
+w2-gift	whole	1
 w2-gloves	differs Draw	1
 w2-pray	whole	1
 w2-pray-force	differs Draw	0
@@ -32,7 +32,7 @@ w2-start-pauper-wizard	differs Message	6
 w2-start-reroll	unplayed command 0: no key
 w2-swim-off	whole	1
 w2-teleport	whole	2
-w2-throne	differs Draw	0
+w2-throne	whole	1
 w2-trap	whole	1
 w2-trap-cloud	whole	2
 w2-trap-confirm	whole	1

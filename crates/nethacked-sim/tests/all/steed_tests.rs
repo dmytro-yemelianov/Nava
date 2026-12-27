@@ -117,3 +117,25 @@ fn a_rider_steps_down_beside_her_steed_and_mounts_it_no_more_without_a_saddle() 
     );
     assert_eq!(w.hero.mount, None);
 }
+
+// C: hack.c Known_wwalking, swim_move_danger
+#[test]
+fn her_water_walking_boots_do_not_carry_the_pony() {
+    let avoids = |mounted: bool| {
+        let (mut w, _, _) = rider();
+        let me = w.player_id;
+        let boots = give(&mut w, me, K::WATER_WALKING_BOOTS);
+        w.setworn(Some(boots), WornMask::W_ARMF);
+        w.makeknown(K::WATER_WALKING_BOOTS);
+        let east = at(HERO.0 + 1, HERO.1);
+        w.level.set_tile(east, Tile::Pool);
+        w.level.memory.insert(east, Default::default());
+        if !mounted {
+            w.hero.mount = None;
+        }
+        let said = act(&mut w, ActionAst::Move(Direction::East));
+        said.iter().any(|line| line.starts_with("You avoid "))
+    };
+    assert!(avoids(true));
+    assert!(!avoids(false));
+}

@@ -8,7 +8,12 @@ use crate::world::SimulationWorld;
 
 impl SimulationWorld {
     /// The commands of options, menus and help.
-    pub(super) fn dispatch_menus(&mut self, action: ActionAst, events: &mut Vec<GameEvent>) {
+    pub(super) fn dispatch_menus(
+        &mut self,
+        action: ActionAst,
+        menu_requested: bool,
+        events: &mut Vec<GameEvent>,
+    ) {
         match action {
             ActionAst::Options => self.ask_option(),
             ActionAst::DropSome { picks } => self.drop_picks(&picks, events),
@@ -34,13 +39,13 @@ impl SimulationWorld {
             }
             ActionAst::WhatIs => self.dowhatis(events),
             ActionAst::Glance(at) => self.doquickwhatis(at, events),
-            ActionAst::Help => self.dohelp(events),
+            ActionAst::Help => self.dohelp(),
             ActionAst::WhatDoes => self.dowhatdoes(events),
-            ActionAst::VersionShort => self.doversion(events),
+            ActionAst::VersionShort => self.doversion(menu_requested, events),
             ActionAst::History => self.dohistory(events),
             ActionAst::Repeat => self.do_repeat(events),
             ActionAst::HereMenu => self.doherecmdmenu(events),
-            ActionAst::ThereMenu => self.dotherecmdmenu(events),
+            ActionAst::ThereMenu => self.dotherecmdmenu(),
             // taken apart before the dispatch
             other => debug_assert!(false, "{other:?} is not a command of a menu"),
         }

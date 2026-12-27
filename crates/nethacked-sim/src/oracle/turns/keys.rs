@@ -63,6 +63,8 @@ pub(super) enum Command {
     Look,
     /// Nothing for the engine to do: a key that only asked, or closed a window.
     Inventory,
+    /// Escape: she gave the command up, and `^A` has none to repeat.
+    Escape,
     /// `i` (C `ddoinv`): a window and no time.
     Pack,
     /// `#name` a monster: its square and the name.
@@ -73,6 +75,8 @@ pub(super) enum Command {
     WizWish,
     /// `^V` to the Astral Plane, picked in the debug mode's menu of levels.
     ToAstral,
+    /// `^V` to the first level of the quest, picked in the same menu.
+    ToQuest,
     /// `#polyself` of the debug mode, which takes no time.
     Polyself,
     /// `#levelchange` of the debug mode to a higher level, which takes no time.
@@ -196,7 +200,8 @@ fn action_of(
     let action = match key {
         ":" => return Ok((Command::Look, count)),
         "i" => return Ok((Command::Pack, count)),
-        "^V" if answers == ["line ?", "pickrow  astral:"] => return Ok((Command::ToAstral, count)),
+        // the frontend's list of the old lines
+        "^P" => return Ok((Command::Inventory, count)),
         "s" => ActionAst::Search,
         "." => ActionAst::Wait,
         ">" => ActionAst::Descend,

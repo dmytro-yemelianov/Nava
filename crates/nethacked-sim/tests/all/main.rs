@@ -80,6 +80,7 @@ mod growth_tests;
 mod hard_book_tests;
 mod he02_zap_exercise_tests;
 mod hear_tests;
+mod help_tests;
 mod helpless_reason_tests;
 mod hero_armor_ac_tests;
 mod hero_attribute_damage_tests;

@@ -73,8 +73,11 @@ pub struct MoveLoop {
     /// The rest of a prayer while a question asked in it waits.
     pub prayer_rest: Option<crate::turn_rest::PrayerRest>,
     /// The game is new, and its player not yet welcomed.
-    #[serde(skip)]
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     pub new_game: bool,
+    /// What this run of the program has told once.
+    #[serde(skip)]
+    pub told_once: crate::help::ToldOnce,
     /// The map as `mention_map` last told of it.
     #[serde(skip)]
     pub map_told: Option<crate::a11y::MapTold>,

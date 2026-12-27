@@ -46,7 +46,7 @@ pub(super) fn magic_command(
         "a" => return applied(answers, world),
         "E" => return engraving(answers, world),
         // Escape as a command does nothing: it closed the window before it
-        "\\e" => Command::Inventory,
+        "\\e" => Command::Escape,
         "Q" => Command::Act(ActionAst::Quiver(
             world.invent()[index_of(answers.first(), world)?],
         )),
@@ -250,6 +250,19 @@ pub(super) fn to_astral(actual: &mut SimulationWorld) -> Vec<GameEvent> {
     let events = actual.step_player_action(ActionAst::Answer(Reply::Quit));
     actual.dungeon.topology.earth_level = earth;
     events
+}
+
+/// `^V` to the first level of the quest.
+// C: teleport.c level_tele
+pub(super) fn to_quest(actual: &mut SimulationWorld) -> Vec<GameEvent> {
+    let start = actual.dungeon.topology.qstart_level;
+    // the scene's own `noflip` stays in C's `gc.coder`, which the next level file takes over
+    actual.coder_mut().allow_flips = 0;
+    let post = Messages::materialize_on_level(actual.locale);
+    let post = actual.options.verbose.then_some(post);
+    actual.schedule_goto((start.dnum, start.dlevel), 0, None, post);
+    actual.ask_teleport(TeleportStage::Level { trycnt: 1 }, TeleportAfter::Nothing);
+    actual.step_player_action(ActionAst::Answer(Reply::Quit))
 }
 
 /// Whether `m` is the prompt of a look about the map, which the engine asks

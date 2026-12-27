@@ -50,6 +50,7 @@ impl AgentSession {
                 break;
             }
         }
+        self.remember_history(&events);
         self.set_last_events(events);
         self.set_page_after(page_after);
         self.remember_lines(&messages);

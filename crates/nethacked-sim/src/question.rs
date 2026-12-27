@@ -35,6 +35,7 @@ pub(crate) mod charge;
 mod climb;
 mod direction;
 mod feature;
+mod fits;
 mod getobj;
 mod identify;
 mod items;

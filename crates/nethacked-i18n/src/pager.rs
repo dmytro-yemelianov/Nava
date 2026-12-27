@@ -1,5 +1,6 @@
 //! Texts of the far look at an object (C `pager.c` `look_at_object`).
 
+mod help;
 mod in_sight;
 mod look;
 

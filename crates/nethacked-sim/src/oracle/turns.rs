@@ -187,7 +187,8 @@ impl Turns {
         if browses || asks_where_to(m) || ASKS_A_PLACE.iter().any(|asks| m == asks(Locale::En)) {
             self.cursor = Some(self.group.len());
         }
-        if !browses {
+        // the frontend shows the count that is typed
+        if !browses && !m.starts_with("Count: ") {
             self.msgs.push(m.to_string());
         }
     }
@@ -277,7 +278,8 @@ impl Turns {
         self.report.commands += 1;
         let (group, mut replies) = self.take_group();
         let actual = self.actual.get_or_insert_with(|| looked(&self.exp.world));
-        let draws = std::mem::take(&mut self.draws);
+        let mut draws = std::mem::take(&mut self.draws);
+        chosen_throne(&group, &mut draws);
         let msgs = std::mem::take(&mut self.msgs);
         if group.iter().any(|g| is_setup(g)) {
             // C's own lines make the world; its draws and messages are not a command's
@@ -335,6 +337,17 @@ fn draw_for_look(group: &[String], w: &mut SimulationWorld, exp: &Loader) {
     if looks(group) {
         drawn(w);
         remember_seen(w, &exp.squares_seen());
+    }
+}
+
+/// Debug mode asks which effect the throne has, in the place of the one drawn.
+// C: sit.c throne_sit_effect
+fn chosen_throne(group: &[String], draws: &mut [Draw]) {
+    let effect = |d: &&mut Draw| d.site.contains("throne_sit_effect") && d.args == [13];
+    let line = group.iter().find_map(|g| g.strip_prefix("line "));
+    let chosen = line.and_then(|n| n.parse().ok()).filter(|n| *n != 0);
+    if let (Some(n), Some(draw)) = (chosen, draws.iter_mut().find(effect)) {
+        draw.result = n;
     }
 }
 
@@ -435,6 +448,7 @@ pub fn replay_turns_from(t: &Trace, prepare: impl Fn(&mut SimulationWorld)) -> T
     }
     if s.report.difference.is_none() && s.report.stopped.is_none() {
         s.touched.outlived |= ends_at_die(t);
+        s.touched.unfinished = matches!(t.events.last(), Some(TraceEvent::Ask(_)));
         s.close();
     }
     s.report.skipped = s.exp.skipped.clone();

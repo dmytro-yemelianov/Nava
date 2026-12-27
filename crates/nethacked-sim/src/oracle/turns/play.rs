@@ -15,10 +15,11 @@ use super::keys::Command;
 use super::pages::{compared, lines_of};
 use super::replies::{self, without_debug};
 use super::{magic_keys, setup};
+use crate::cmdq::Cq;
 use crate::events::GameEvent;
 use crate::polyself::POLY_CONTROLLED;
 use crate::world::SimulationWorld;
-use nethacked_i18n::Messages;
+use nethacked_i18n::{Locale, Messages};
 use nethacked_types::MAXULEV;
 
 pub(super) type Found = Option<(Option<u32>, DiffKind, String, Option<&'static str>)>;
@@ -36,6 +37,7 @@ fn answered_here(
             actual.look_here(0, false, &mut events); // C: invent.c dolook
         }
         Command::Inventory => {}
+        Command::Escape => actual.cmdq_clear(Cq::Repeat), // C: cmd.c rhack
         // its window is the frontend's, but for the line of an empty pack
         // C: invent.c ddoinv
         Command::Pack => {
@@ -52,6 +54,7 @@ fn answered_here(
         Command::WizDetect => {
             actual.findit(&mut events);
         }
+        Command::ToQuest => return Some(magic_keys::to_quest(actual)),
         Command::ToAstral => return Some(magic_keys::to_astral(actual)),
         // C: wizcmds.c wiz_level_change
         Command::LevelChange(level) => {
@@ -137,6 +140,10 @@ pub(super) fn play(
     actual.attach_soft_tape(draws);
     actual.take_entered_stubs();
     actual.moveloop.multi = count;
+    let help = matches!(
+        &action,
+        Command::Act(ActionAst::Help | ActionAst::VersionShort | ActionAst::HereMenu)
+    );
     let run = catch_unwind(AssertUnwindSafe(|| step(actual, action, replies, forced)));
     let stub = |w: &mut SimulationWorld| w.take_entered_stubs().first().copied();
     let events = match run {
@@ -145,6 +152,9 @@ pub(super) fn play(
             let d = super::super::compare::unwound(p);
             // C's draws after its `Die?` were dropped, the engine's stay
             let over = d.text.ends_with("C: no draw left") && actual.game_end().is_some();
+            if d.text.ends_with("C: no draw left") && touched.unfinished {
+                return None;
+            }
             return (!over || !touched.outlived).then(|| (None, d.kind, d.text, stub(actual)));
         }
     };
@@ -152,15 +162,12 @@ pub(super) fn play(
     if let Some((kind, text)) = left_over(actual) {
         return Some((None, kind, text, stub));
     }
-    let loc = actual.locale;
-    // the trace's lines have no space at their end
-    let lines = events.iter().flat_map(|e| lines_of(e, loc));
-    let lines: Vec<_> = lines.collect();
-    let lines = lines.iter().map(|l| l.trim_end()).filter(|l| compared(l));
-    let mut rust: Vec<&str> = lines.collect();
+    let lines = told_lines(&events, help, msgs, actual.locale);
+    let mut rust: Vec<&str> = lines.iter().map(|l| l.trim_end()).collect();
+    rust.retain(|l| compared(l));
     let dead = actual.game_end().is_some();
-    if dead && touched.outlived {
-        rust.truncate(msgs.len()); // C's `really_done` did not run
+    if dead && touched.outlived || touched.unfinished {
+        rust.truncate(msgs.len()); // C's `really_done`, or the rest, did not run
     }
     if rust != msgs.iter().map(|m| without_debug(m)).collect::<Vec<_>>() {
         return Some((
@@ -174,11 +181,25 @@ pub(super) fn play(
         let text = "C's hero dies in this command (Die?), Rust's lives on";
         return Some((None, DiffKind::Hero, text.into(), stub));
     }
-    if dead && (touched.outlived || !touched.hero) {
+    if touched.unfinished || dead && (touched.outlived || !touched.hero) {
         return None; // C's `done` writes no state of a game that is over
     }
     let first = compare_state(actual, exp, touched).into_iter().next();
     first.map(|d| (monster_of(&d.text), d.kind, d.text, stub))
+}
+
+/// The lines of `events` that the trace has too.
+fn told_lines(events: &[GameEvent], help: bool, msgs: &[String], loc: Locale) -> Vec<String> {
+    // the pages of the help tell of this game, and C's inventory is its window's
+    let pages = |e: &&GameEvent| !(help && matches!(e, GameEvent::Page { .. }));
+    // a log older than the driver's `history` lines has none
+    let recorded = msgs.iter().any(|m| m.starts_with("history ["));
+    let told = |e: &&GameEvent| recorded || !matches!(e, GameEvent::MsgHistory { .. });
+    let shown = events.iter().filter(pages).filter(told);
+    shown
+        .flat_map(|e| lines_of(e, loc))
+        .map(|l| l.into_owned())
+        .collect()
 }
 
 /// What C's side of the command still holds: an imagined word or a draw

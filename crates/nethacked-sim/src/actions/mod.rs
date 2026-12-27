@@ -75,7 +75,7 @@ impl SimulationWorld {
         if let Some(events) = self.refuse_while_pending(&action) {
             return events;
         }
-        self.record_repeat(&action);
+        self.record_repeat(&action, menu_requested);
         self.note_the_map();
         let mut events = self.finish_armor_delay(&action);
         let asked = self.asked_way();

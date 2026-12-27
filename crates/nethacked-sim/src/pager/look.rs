@@ -52,14 +52,9 @@ impl SimulationWorld {
     // C: pager.c dowhatis, do_look
     pub(crate) fn dowhatis(&mut self, events: &mut Vec<GameEvent>) {
         let queue = &mut self.moveloop.queue;
-        let q = if queue.in_doagain {
-            Cq::Repeat
-        } else {
-            Cq::Canned
-        };
-        match queue.peek(q).cloned() {
+        match queue.peek(queue.current()).cloned() {
             // the answers of a command that `^A` repeats go to its questions
-            None | Some(Queued::Reply(_)) => self.ask_look(),
+            None | Some(Queued::Reply(_) | Queued::UserInput) => self.ask_look(),
             Some(Queued::Key(choice)) => {
                 queue.pop();
                 self.look_choice(choice, events);

@@ -72,8 +72,8 @@ fn a_new_game_with_mention_map_begins_with_a_look_around() {
     let mut plain = w.clone();
     assert!(!looks(&mut plain));
     w.options.mention_map = true;
-    let text = serde_json::to_string(&w).unwrap();
     assert!(looks(&mut w));
+    let text = serde_json::to_string(&w).unwrap();
     assert!(!looks(&mut w), "only once");
     let mut restored: SimulationWorld = serde_json::from_str(&text).unwrap();
     assert!(!looks(&mut restored), "not in a restored game");

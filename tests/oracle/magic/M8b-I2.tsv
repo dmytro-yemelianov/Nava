@@ -16,7 +16,7 @@ i2-do-quiver	stub itemactions	0
 i2-do-read	stub itemactions	0
 i2-do-remove	stub itemactions	1
 i2-do-rub	stub itemactions	0
-i2-do-split	stub itemactions	0
+i2-do-split	unplayed command 1: key "\\n" has no action in replay_turns
 i2-do-swap	stub itemactions	3
 i2-do-takeoff	stub itemactions	1
 i2-do-throw	stub itemactions	0
@@ -54,7 +54,7 @@ i2-m-tip	whole	1
 i2-m-travel	unplayed command 0: key "_" has no action in replay_turns
 i2-m-twice	differs Message	0
 i2-m-vanq	unplayed command 0: key "#" ["ext wizkill"] has no action in replay_turns
-i2-m-version	stub doversion	0
+i2-m-version	whole	2
 i2-potions	stub itemactions	0
 i2-sink	whole	1
 i2-swap	whole	7
