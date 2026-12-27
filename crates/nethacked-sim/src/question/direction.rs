@@ -46,6 +46,8 @@ pub enum Aim {
     Spit,
     /// pickup.c `doloot`, of a monster's saddle.
     Loot,
+    /// The command that waits in the canned queue.
+    Queued,
 }
 
 /// In what direction does the hero dig, pick a lock or blow a horn?
@@ -82,6 +84,19 @@ fn direction_of(key: &str) -> Option<(i32, i32, i32)> {
             let nth = DIR_KEYS.iter().position(|k| key == k.to_string())?;
             (DIRS[nth].0, DIRS[nth].1, 0)
         }
+    })
+}
+
+/// The way that a key of `getdir` names.
+pub(crate) fn way_of(key: &str) -> Option<Direction> {
+    let (dx, dy, dz) = direction_of(key)?;
+    Some(match dz {
+        0 => Direction::all_compass()
+            .into_iter()
+            .find(|d| d.delta() == (dx as isize, dy as isize))
+            .unwrap_or(Direction::None),
+        1 => Direction::Down,
+        _ => Direction::Up,
     })
 }
 
@@ -129,17 +144,14 @@ impl SimulationWorld {
             self.plight.udz = 0;
             return None;
         };
-        let Some((dx, dy, dz)) = direction_of(&key) else {
+        let Some(dir) = way_of(&key) else {
             self.plight.udz = 0;
             return None;
         };
-        let dir = match dz {
-            0 => Direction::all_compass()
-                .into_iter()
-                .find(|d| d.delta() == (dx as isize, dy as isize))
-                .unwrap_or(Direction::None),
-            1 => Direction::Down,
-            _ => Direction::Up,
+        let dz = match dir {
+            Direction::Down => 1,
+            Direction::Up => -1,
+            _ => 0,
         };
         let (x, y) = self.getdir(dir, events)?.delta();
         Some((x as i32, y as i32, dz))
@@ -204,6 +216,10 @@ impl SimulationWorld {
         let Some(PendingQuestion::Direction(q)) = self.pending.take() else {
             return events;
         };
+        if q.aim == Aim::Queued {
+            self.queued_aim(reply);
+            return events;
+        }
         // C draws it before its getdir
         let drowned = q.aim == Aim::Stethoscope && self.stethoscope_interferes();
         let dir = self.getdir_reply(reply, &mut events);
@@ -241,7 +257,7 @@ impl SimulationWorld {
             (Aim::Spit, _) => self.dospit_aimed(obj, dir, events),
             (Aim::Loot, _) => self.loot_aimed(dir, events),
             (Aim::Dig | Aim::PickLock | Aim::Horn | Aim::Camera | Aim::Leash, None) => false,
-            (Aim::Stethoscope, _) => false, // `answer_direction`
+            (Aim::Stethoscope | Aim::Queued, _) => false, // `answer_direction`
             (Aim::Leash, Some(obj)) => self.use_leash_aimed(obj, dir, events),
             (Aim::Dig, Some(obj)) => dir.is_some_and(|dir| {
                 self.uwep() == Some(obj) && self.use_pick_axe2(obj, dir, events)

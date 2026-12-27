@@ -96,7 +96,7 @@ impl SimulationWorld {
         let shut = crate::throw::flight::closed_door(self.level.get_tile(here));
         if at == here && !shut {
             // open at yourself: switch to loot
-            self.doloot(&mut events);
+            self.doloot(false, &mut events);
             return events;
         }
         if self.doopen_indir(at, &mut events) {

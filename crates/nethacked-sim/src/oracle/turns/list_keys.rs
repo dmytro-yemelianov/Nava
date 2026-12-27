@@ -4,7 +4,7 @@
 use nethacked_arena::ItemId;
 use nethacked_core::ActionAst;
 use nethacked_i18n::monnam::Article;
-use nethacked_i18n::Messages;
+use nethacked_i18n::{Locale, Messages};
 use nethacked_types::Coord;
 
 use super::keys::{direction, Command};
@@ -102,14 +102,39 @@ pub(super) fn listed_order(world: &SimulationWorld, ids: &[ItemId]) -> Vec<ItemI
     listed
 }
 
+/// `` ` ``: the class picked last, in the order picked before it, if C asked for one.
+// C: o_init.c doclassdisco, choose_disco_sort
+pub(super) fn class_discoveries(
+    world: &mut SimulationWorld,
+    replies: &[String],
+) -> Option<GameEvent> {
+    let mut picks = replies.iter().filter_map(|r| r.strip_prefix("pickrow "));
+    let mut class = picks.next()?;
+    if let Some(next) = picks.next() {
+        let orders = Messages::disco_orders(world.locale);
+        let order = orders.iter().find(|(_, descr)| descr.contains(class))?.0;
+        world.set_discosort(order);
+        class = next;
+    }
+    let classes = world.discovered_classes();
+    let named = |c: &&crate::DiscoClass| Messages::disco_class(**c, world.locale).contains(class);
+    let class = *classes.iter().find(named)?;
+    let lines = world.doclassdisco(class);
+    Some(page_of(&lines, world.locale))
+}
+
 /// `\`: the list as C's window has it.
 // C: o_init.c dodiscovered
 pub(super) fn discoveries(world: &mut SimulationWorld) -> GameEvent {
     let lines = world.dodiscovered();
+    page_of(&lines, world.locale)
+}
+
+fn page_of(lines: &[crate::DiscoLine], locale: Locale) -> GameEvent {
     let text = |line: &crate::DiscoLine| line.text().trim_end().to_string();
     match lines.is_empty() {
         true => GameEvent::LogMessage {
-            text: Messages::havent_discovered_anything(world.locale).into(),
+            text: Messages::havent_discovered_anything(locale).into(),
         },
         false => GameEvent::Page {
             title: String::new(),

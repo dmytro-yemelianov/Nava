@@ -2,13 +2,15 @@
 //! answers C was given, as the engine's action.
 
 use nethacked_arena::ItemId;
-use nethacked_core::{ActionAst, GoldUse, RunMode};
+use nethacked_core::{ActionAst, GoldUse};
 use nethacked_data::{ItemKindId, WornMask};
 use nethacked_types::{Coord, Direction, ItemClass, RingHand, Tile, COLNO, ROWNO};
 
 use super::list_keys::{list_command, listed_order, slain};
 use super::magic_keys::zap_direction;
+use super::menu_keys::after_m;
 use super::menu_keys::early_command;
+use super::way_keys::walk;
 use crate::world::SimulationWorld;
 
 /// The step of the hero's key in C's direction letters.
@@ -52,6 +54,7 @@ pub(super) fn is_answer(cmd: &str) -> bool {
     // an empty line is one without a space after it; Return ends a `--More--`
     cmd == "line"
         || cmd == "key \\\\n"
+        || cmd == "key \\n"
         || ["yn ", "pick ", "pickrow ", "line ", "ext "]
             .iter()
             .any(|p| cmd.starts_with(p))
@@ -86,6 +89,12 @@ pub(super) enum Command {
     WizKill(Vec<Coord>),
     /// `f` that asked what to fire and was not told.
     FireNothing,
+    /// `` ` `` (C `doclassdisco`): a page and no time.
+    ClassDiscoveries,
+    /// `m` before a command that does not take it, by its name.
+    Refused(&'static str),
+    /// `m` twice, then a command without it.
+    AfterTwoPrefixes(Box<Command>),
     /// A command the engine does not have: C's function and the card that
     /// calls it ([`super::magic_keys`]).
     NotPorted(&'static str, &'static str),
@@ -120,6 +129,10 @@ pub(super) fn asked_replies(group: &[String]) -> Vec<String> {
     let by_row = group.iter().any(|g| {
         let menus = [
             "key +",
+            "key i",
+            "key a",
+            "key $",
+            "key `",
             "ext wizcast",
             "key ?",
             "ext herecmdmenu",
@@ -132,24 +145,6 @@ pub(super) fn asked_replies(group: &[String]) -> Vec<String> {
         answers || *g == "line" || by_row && g.starts_with("pickrow ")
     });
     answers.skip(object + invoke).cloned().collect()
-}
-
-/// "Kick your steed?": a rider who says no takes no time.
-// C: dokick.c dokick
-pub(super) fn kick_from_the_saddle(
-    key: &str,
-    answers: &[&str],
-    world: &SimulationWorld,
-) -> Option<Command> {
-    let kick = Command::Act(ActionAst::Kick(world.hero_coord()));
-    let asked = key == "^D" && world.hero.mount.is_some();
-    asked.then(|| {
-        if answers == ["yn y"] {
-            kick
-        } else {
-            Command::Inventory
-        }
-    })
 }
 
 /// A group with no key: a prefix that nothing followed does nothing.
@@ -179,19 +174,11 @@ fn action_of(
     let Some(&key) = rest.last() else {
         return no_key(prefix, count);
     };
-    if let Some((dir, (dx, dy))) = direction(key) {
-        let at = Coord::new_unchecked((hero.x as i64 + dx) as usize, (hero.y as i64 + dy) as usize);
-        let action = match prefix {
-            "F" => ActionAst::MeleeAttack(at),
-            "G" => ActionAst::Run(dir, RunMode::Run),
-            "g" => ActionAst::Run(dir, RunMode::Rush),
-            _ => ActionAst::Move(dir),
-        };
-        return Ok((Command::Act(action), count));
+    if let Some(command) = after_m(prefix, key) {
+        return Ok((command, count));
     }
-    // C `do_run_<dir>`: the shifted way
-    if let Some((dir, _)) = direction(&key.to_lowercase()).filter(|_| key != key.to_lowercase()) {
-        return Ok((Command::Act(ActionAst::Run(dir, RunMode::Shift)), count));
+    if let Some(action) = walk(prefix, key, hero) {
+        return Ok((Command::Act(action), count));
     }
     let listed = list_command(key, answers, world).map(Ok);
     if let Some(command) = listed.or_else(|| early_command(key, answers, world)) {

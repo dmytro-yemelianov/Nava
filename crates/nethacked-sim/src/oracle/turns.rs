@@ -10,7 +10,7 @@
 
 use std::collections::BTreeSet;
 
-use nethacked_core::ActionAst;
+use nethacked_core::{ActionAst, GoldUse};
 use nethacked_i18n::monnam::display::{Helper, Word};
 use nethacked_i18n::{Locale, Messages};
 
@@ -28,6 +28,7 @@ mod pages;
 mod play;
 mod replies;
 mod setup;
+mod way_keys;
 use keys::{
     answers_after, asked_replies, cursor_moved, cursor_reply, group_action, is_answer, is_prefix,
     is_setup, picked, travel_action, travel_picking, Command,
@@ -276,8 +277,7 @@ impl Turns {
         self.report.played += 1;
         self.exp.end_group(); // the monsters of a new level
 
-        // C's `m` prefix forces a search or a rest (iflags.menu_requested)
-        let forced = !travels && group.iter().any(|g| g == "key m");
+        let (action, forced) = after_prefixes(&group, action, travels);
         let found = play(
             actual,
             (action, &replies),
@@ -304,9 +304,23 @@ impl Turns {
     }
 }
 
+/// C's `m` prefix forces a search or a rest (`iflags.menu_requested`); twice, it is none.
+fn after_prefixes(group: &[String], action: Command, travels: bool) -> (Command, bool) {
+    let prefixes = group.iter().filter(|g| *g == "key m").count();
+    let action = match prefixes {
+        2.. => Command::AfterTwoPrefixes(Box::new(action)),
+        _ => action,
+    };
+    (action, !travels && prefixes > 0)
+}
+
 /// The first answer of `e` named the object, unless she was asked about the floor.
 fn drop_object_answer(action: &Command, replies: &mut Vec<String>) {
-    if matches!(action, Command::Act(ActionAst::Eat(_))) && !replies.is_empty() {
+    let named = matches!(
+        action,
+        Command::Act(ActionAst::Eat(_) | ActionAst::ItemMenu(_) | ActionAst::Gold(GoldUse::Menu))
+    );
+    if named && !replies.is_empty() {
         replies.remove(0);
     }
 }

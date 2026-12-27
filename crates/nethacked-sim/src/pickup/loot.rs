@@ -30,9 +30,10 @@ pub(super) enum Looted {
 }
 
 impl SimulationWorld {
-    /// C `doloot()`.
+    /// C `doloot()`; with `m` before it (`menu_requested`) what lies underfoot is skipped
+    /// and she is asked for a direction.
     // C: pickup.c doloot, doloot_core
-    pub(crate) fn doloot(&mut self, events: &mut Vec<GameEvent>) {
+    pub(crate) fn doloot(&mut self, menu_requested: bool, events: &mut Vec<GameEvent>) {
         if self.check_capacity(events) {
             return; // "Can't do that while carrying so much stuff."
         }
@@ -48,7 +49,10 @@ impl SimulationWorld {
                 return self.scheduler.hero_act(NORMAL_SPEED);
             }
         }
-        self.loot_containers(events);
+        match menu_requested {
+            true => self.ask_loot_way(),
+            false => self.loot_containers(events),
+        }
     }
 
     /// `doloot_core` underfoot, from `lootcont`.

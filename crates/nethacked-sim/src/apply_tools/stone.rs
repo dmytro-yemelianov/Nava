@@ -37,7 +37,7 @@ impl SimulationWorld {
 
     /// C `getobj("rub on the stone", .., GETOBJ_PROMPT)`.
     // C: part of `use_stone` (apply.c)
-    fn stone_getobj(&self, stone: ItemId) -> Getobj {
+    fn stone_getobj(&self, stone: ItemId) -> Getobj<'static> {
         Getobj {
             word: match self.arena.items[stone].quantity {
                 1 => "rub on the stone",

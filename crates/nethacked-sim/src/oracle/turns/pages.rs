@@ -12,9 +12,17 @@ use crate::events::GameEvent;
 // C: insight.c basics_enlightenment
 const ELAPSED: &str = "Total elapsed playing time ";
 
+/// The echo of a count while it is typed, which the frontend shows.
+// C: cmd.c get_count
+const TYPED_COUNT: &str = "Count: ";
+
 /// How the title of the page of enlightenment ends: no other menu's does.
 // C: insight.c enlightenment
 pub(super) const ATTRIBUTES: &str = "'s attributes:";
+
+/// How the title of the menu of a monster's belongings ends.
+// C: invent.c display_minventory
+const POSSESSIONS: &str = " possessions:";
 
 /// Whether the lines of a `win` (not a `menu`) window of this command are a
 /// page's: the other windows are the frontend's.
@@ -26,6 +34,7 @@ pub(super) fn shows_a_page(group: &[String], menu: bool) -> bool {
         "ext genocided",
         "ext vanquished",
         "key \\",
+        "key `",
         "key ^W", // the lines of a quest artifact she wishes for
     ];
     !menu && group.iter().any(|g| commands.contains(&g.as_str()))
@@ -39,7 +48,7 @@ pub(super) fn shows_a_passage(site: &str) -> bool {
 
 /// Whether the line is compared.
 pub(super) fn compared(line: &str) -> bool {
-    !line.trim_start().starts_with(ELAPSED)
+    !line.trim_start().starts_with(ELAPSED) && !line.starts_with(TYPED_COUNT)
 }
 
 /// The lines of the screen an event is: the frontends word a door's own event.
@@ -58,6 +67,8 @@ pub(super) fn lines_of(event: &GameEvent, locale: Locale) -> Vec<Cow<'_, str>> {
 fn borrowed_lines(event: &GameEvent, locale: Locale) -> Vec<&str> {
     match event {
         GameEvent::LogMessage { text } => vec![text],
+        // a menu of C, which is not compared
+        GameEvent::Page { title, .. } if title.ends_with(POSSESSIONS) => Vec::new(),
         GameEvent::Page { title, lines } => {
             let title = Some(title).filter(|t| !t.is_empty());
             title.into_iter().chain(lines).map(String::as_str).collect()

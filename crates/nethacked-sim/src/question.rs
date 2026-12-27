@@ -70,6 +70,7 @@ pub use candle::CandleQuestion;
 pub use charge::ChargeQuestion;
 pub(crate) use charge::CHARGE;
 pub use climb::ClimbQuestion;
+pub(crate) use direction::way_of;
 pub use direction::{Aim, DirectionQuestion};
 pub use feature::{FeatureAsked, FeatureQuestion};
 pub(crate) use getobj::{Chosen, Getobj};

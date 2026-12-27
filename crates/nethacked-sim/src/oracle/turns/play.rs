@@ -51,6 +51,11 @@ fn answered_here(
             }
         }
         Command::Discoveries => events.push(list_keys::discoveries(actual)),
+        Command::ClassDiscoveries => events.extend(list_keys::class_discoveries(actual, replies)),
+        Command::Refused(name) => {
+            let line = actual.refuses_m(name).unwrap_or_default();
+            say(&mut events, &line);
+        }
         Command::WizKill(squares) => list_keys::slay(actual, squares, &mut events),
         Command::FireNothing => {
             events = actual.step_player_action(ActionAst::Fire(Direction::None));
@@ -87,6 +92,11 @@ fn step(
     if let Some(events) = answered_here(actual, &command, replies) {
         return events;
     }
+    if let Command::AfterTwoPrefixes(command) = command {
+        actual.do_reqmenu(&mut events);
+        events.extend(step(actual, *command, replies, false));
+        return events;
+    }
     let debug_polyself = matches!(command, Command::Polyself);
     let action = match command {
         Command::Act(action) => Some(action),
@@ -113,13 +123,15 @@ fn step(
     };
     events.extend(match action {
         Some(action) if forced => actual.step_menu_requested(action),
-        Some(action) => actual.step_player_action(action),
+        Some(action) => {
+            if matches!(action, ActionAst::ItemMenu(_)) {
+                actual.display_pickinv_observe(None, None); // its window came first
+            }
+            actual.step_player_action(action)
+        }
         None => Vec::new(),
     });
-    let mut replies = replies.iter();
-    while let Some(reply) = replies::shop_reply(actual, &mut replies) {
-        events.extend(actual.step_player_action(ActionAst::Answer(reply)));
-    }
+    answer_all(actual, replies, &mut events);
     if debug_polyself {
         // it took no time, and the loop comes round to the next key
         actual.m_everyturn_effect(actual.player_id, &mut events); // C: allmain.c:481
@@ -128,6 +140,14 @@ fn step(
         events.extend(actual.step_player_action(ActionAst::Wait));
     }
     events
+}
+
+/// Answers what the engine asks, as C was answered.
+fn answer_all(actual: &mut SimulationWorld, replies: &[String], events: &mut Vec<GameEvent>) {
+    let mut replies = replies.iter();
+    while let Some(reply) = replies::shop_reply(actual, &mut replies) {
+        events.extend(actual.step_player_action(ActionAst::Answer(reply)));
+    }
 }
 
 /// Plays one action on `actual` (after C's `m` prefix when `forced`) and
@@ -169,13 +189,13 @@ pub(super) fn play(
     if dead && touched.outlived {
         rust.truncate(msgs.len()); // C's `really_done` did not run
     }
-    if rust != msgs.iter().map(|m| without_debug(m)).collect::<Vec<_>>() {
-        return Some((
-            None,
-            DiffKind::Message,
-            format!("C {msgs:?}, Rust {rust:?}"),
-            stub,
-        ));
+    let c = msgs
+        .iter()
+        .map(|m| without_debug(m))
+        .filter(|m| compared(m));
+    if rust != c.collect::<Vec<_>>() {
+        let text = format!("C {msgs:?}, Rust {rust:?}");
+        return Some((None, DiffKind::Message, text, stub));
     }
     if touched.outlived && !dead {
         let text = "C's hero dies in this command (Die?), Rust's lives on";

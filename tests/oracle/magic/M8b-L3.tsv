@@ -52,7 +52,7 @@ l3b-repeat-gone	whole	2
 l3b-repeat-kick	stub do_repeat	1
 l3b-repeat-move	stub do_repeat	1
 l3b-repeat-none	stub do_repeat	0
-l3b-repeat-search	differs Message	0
+l3b-repeat-search	stub do_repeat	1
 l3b-repeat-throw	stub do_repeat	1
 l3b-repeat-twice	stub do_repeat	1
 l3b-there-boulder	stub dotherecmdmenu	0

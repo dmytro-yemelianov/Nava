@@ -140,8 +140,9 @@ impl SimulationWorld {
 
     /// C `dotravel`: "Where do you want to travel to?", and the goal the cursor gave
     /// (`at`) is C's `iflags.travelcc` and `u.tx`, `u.ty`.
-    // not modelled: the cursor, `getpos` or `getpos_menu` after the `m` prefix, and its
-    // escape: the goal comes with the command, chosen by the frontend's cursor (M8)
+    /// The goal comes with the command, chosen by the frontend's cursor.
+    // not modelled: `getpos_menu` after the `m` prefix, a menu of what
+    // `gather_locs_interesting` finds in view (M8, L2)
     // C: cmd.c dotravel
     fn dotravel(&mut self, at: Coord, u: &mut UDir, events: &mut Vec<GameEvent>) {
         if !u.menu_requested {

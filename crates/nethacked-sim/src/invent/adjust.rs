@@ -146,9 +146,6 @@ impl SimulationWorld {
     /// The amount to split off a stack, for the item menu's "split": a stack
     /// of two needs no question, and `amount` is what was typed at it. The
     /// split itself is `ActionAst::Adjust` with the count.
-    // not modelled here: the item menu's queued split, `splitobj` and
-    // `doorganize_core`: the interface sends `ActionAst::Adjust` with the
-    // count, whose `doorganize` splits (M8)
     // C: invent.c adjust_split
     pub fn adjust_split(&self, obj: ItemId, amount: Option<u32>) -> SplitAmount {
         let quan = self.arena.items.get(obj).map_or(0, |item| item.quantity);

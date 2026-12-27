@@ -231,10 +231,10 @@ fn letter_of_kind(s: &AgentSession, kind: ItemKindId) -> String {
 }
 
 #[test]
-fn i_draws_the_headings_and_any_key_closes_it() {
+fn i_draws_the_headings_and_enter_closes_it() {
     for (locale, heading) in [(Locale::En, "Weapons"), (Locale::Uk, "Зброя")] {
         let mut s = staged(locale);
-        let p = play(&mut s, "i", &["x"]);
+        let p = play(&mut s, "i", &["\n"]);
         p.finished();
         assert_eq!(p.ids(), ["display_inventory:inventory"]);
         let screen = p.screen("display_inventory:inventory");
@@ -244,6 +244,14 @@ fn i_draws_the_headings_and_any_key_closes_it() {
         assert!(screen.contains("(1 of 3)"), "six rows to a page: {screen}");
         assert!(p.messages.is_empty() && p.refused.is_none());
     }
+}
+
+#[test]
+fn a_pick_in_i_opens_the_menu_of_the_object() {
+    let mut s = staged(Locale::En);
+    play(&mut s, "i", &["a\n"]);
+    let menu = s.pending_question().expect("the menu of the object");
+    assert!(menu.text.starts_with("Do what with "), "{}", menu.text);
 }
 
 #[test]
@@ -283,14 +291,14 @@ fn big_i_asks_the_class_then_the_objects() {
 }
 
 #[test]
-fn backslash_lists_what_is_known_and_a_count_asks_the_order_first() {
+fn backslash_lists_what_is_known_and_m_asks_the_order_first() {
     for locale in LOCALES {
         let mut s = staged(locale);
         let p = play(&mut s, "\\", &["x"]);
         p.finished();
         assert_eq!(p.ids(), ["display_nhwindow:known"]);
         let mut s = staged(locale);
-        let p = play(&mut s, "2\\", &["c", "x"]);
+        let p = play(&mut s, "m\\", &["c", "x"]);
         p.finished();
         assert_eq!(
             p.ids(),

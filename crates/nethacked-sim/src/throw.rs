@@ -255,7 +255,7 @@ impl SimulationWorld {
     /// Whether her form and her load let her throw or shoot at all; the
     /// count prefix's `multi` is the agent's.
     // C: dothrow.c ok_to_throw
-    fn ok_to_throw(&mut self, events: &mut Vec<GameEvent>) -> bool {
+    pub(crate) fn ok_to_throw(&mut self, events: &mut Vec<GameEvent>) -> bool {
         let form = self.youmonst_data();
         if let Some(form) = form.filter(|d| notake(d) || nohands(d)) {
             let line = Messages::cannot_throw_form(!notake(form), self.locale);

@@ -6,11 +6,15 @@
 mod adjust;
 pub(crate) mod here;
 pub(crate) mod hold;
+pub(crate) mod itemactions;
 pub(crate) mod letters;
 mod merge;
+mod minvent; // what a monster has
+mod money; // `$`
 mod purse;
 mod show;
 mod sortloot;
+mod wipe; // `#wipe`
 
 pub use adjust::{compactify, AdjustSlot, SplitAmount};
 pub use letters::INVLET_BASIC;

@@ -5,7 +5,7 @@
 use nethacked_arena::ItemId;
 use nethacked_data::item_skill_id;
 use nethacked_i18n::Messages;
-use nethacked_sim::{DiscoClass, DiscoLine, InvRow, InvView, SimulationWorld};
+use nethacked_sim::{ActionAst, DiscoClass, DiscoLine, GoldUse, InvRow, InvView, SimulationWorld};
 use nethacked_types::{ItemClass, Skill};
 use serde::Serialize;
 
@@ -122,12 +122,21 @@ impl AgentSession {
         }
     }
 
-    // C: invent.c display_inventory (the menu is PICK_NONE: no answer picks
-    // a row, any answer ends it); what the hero saw is stored when it shows
+    /// `i`: a row picked opens the menu of what can be done with it.
+    // C: invent.c ddoinv, dispinv_with_action; what the hero saw is stored when it shows
     #[allow(clippy::result_large_err)]
     pub(crate) fn inventory_menu(&mut self, answers: &mut Answers) -> Result<Plan, Reply> {
-        if answers.take().is_some() {
-            return Ok(Plan::Show(Vec::new()));
+        if let Some(answer) = answers.take() {
+            let picks = answer.picks().unwrap_or_default();
+            let rows = self.inventory_rows();
+            let row = picks.first().and_then(|(row, _)| rows.get(*row));
+            return Ok(match row {
+                Some(InventoryRow { index: Some(i), .. }) => Plan::Act(ActionAst::ItemMenu(*i)),
+                Some(InventoryRow { heading: false, .. }) => {
+                    Plan::Act(ActionAst::Gold(GoldUse::Menu))
+                }
+                _ => Plan::Show(Vec::new()),
+            });
         }
         match self.world_mut().display_inventory(None) {
             InvView::Empty(line) | InvView::Line(line) => Ok(Plan::Tell(vec![line])),
@@ -140,7 +149,7 @@ impl AgentSession {
                     text: String::new(),
                     kind: PromptKind::Menu {
                         items: items.collect(),
-                        mode: MenuMode::None,
+                        mode: MenuMode::One,
                     },
                 }))
             }

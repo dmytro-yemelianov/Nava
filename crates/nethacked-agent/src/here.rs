@@ -209,10 +209,8 @@ fn look_inside(w: &mut SimulationWorld, mon: ActorId, events: &mut Vec<GameEvent
             return lines;
         }
     }
-    // not modelled: the class headings of display_minventory's menu (M8:
-    // the look gives lines, not a menu)
     lines.push(Messages::engulfer_contents(&into, blind, loc));
-    lines.extend(minvent.iter().map(|&id| w.doname_observe(id)));
+    lines.extend(w.minventory_lines(mon));
     let ptr = w.ruleset.monster_for_actor(&w.arena.actors[mon]);
     lines.push(Messages::swallowed_creatures(ptr.is_some_and(digests), loc).into());
     lines.push(an(&w.self_lookat()));

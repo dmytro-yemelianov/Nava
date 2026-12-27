@@ -217,6 +217,13 @@ fn line_reply<'a>(answers: &mut impl Iterator<Item = &'a String>) -> Reply {
     typed.map_or(Reply::Quit, typed_line)
 }
 
+/// C's getlin, or its yn_function with a letter or a count.
+fn key_or_line<'a>(answers: &mut impl Iterator<Item = &'a String>) -> Reply {
+    let typed = answers.next();
+    let typed = typed.and_then(|a| a.strip_prefix("yn ").or(a.strip_prefix("line ")));
+    typed.map_or(Reply::Quit, typed_line)
+}
+
 /// The general question or a shop's offer.
 fn ask_or_sell_reply<'a>(
     q: &PendingQuestion,
@@ -244,7 +251,8 @@ fn sell_reply<'a>(answers: &mut impl Iterator<Item = &'a String>) -> Option<Repl
 fn ask_reply<'a>(form: &AskForm, answers: &mut impl Iterator<Item = &'a String>) -> Option<Reply> {
     match form {
         AskForm::YesNo | AskForm::YesNoQuit | AskForm::YesNoAllQuit => yes_no_quit(answers),
-        AskForm::Paranoid { .. } | AskForm::Line => Some(line_reply(answers)),
+        AskForm::Paranoid { .. } => Some(line_reply(answers)),
+        AskForm::Line => Some(key_or_line(answers)),
         AskForm::Menu { rows, .. } => Some(picked_rows(rows, answers)),
     }
 }
@@ -268,7 +276,13 @@ fn loot_reply<'a>(
     world: &SimulationWorld,
     answers: &mut impl Iterator<Item = &'a String>,
 ) -> Reply {
-    let mut picked = || answers.next().and_then(|a| a.strip_prefix("pick "));
+    let answer = answers.next().map_or("", String::as_str);
+    let words = answer.strip_prefix("pickrow ");
+    if let (Some(words), false) = (words, matches!(q.stage, LootStage::Step(_))) {
+        let row = q.rows.iter().position(|r| r.text.contains(words));
+        return row.map_or(Reply::Quit, |row| Reply::Picks(vec![(row, 0)]));
+    }
+    let mut keys = answer.strip_prefix("pick ");
     let mut rows: Vec<usize> = (0..q.rows.len()).collect();
     let mut letters: Vec<char> = q.rows.iter().map(|r| r.letter).collect();
     if let LootStage::Step(run) = &q.stage {
@@ -277,8 +291,12 @@ fn loot_reply<'a>(
             .iter()
             .map(|r| world.arena.items.get(r.item).map(|i| i.class))
             .collect();
-        if classes.iter().any(|c| *c != classes[0]) && picked() != Some("a") {
-            return Reply::Quit;
+        if classes.iter().any(|c| *c != classes[0]) {
+            // the class by its words; the letters behind it name the things
+            if keys != Some("a") && words.is_none() {
+                return Reply::Quit;
+            }
+            keys = answers.next().and_then(|a| a.strip_prefix("pick "));
         }
         if run.steps.first() == Some(&LootStep::Out) {
             let items: Vec<ItemId> = q.rows.iter().map(|r| r.item).collect();
@@ -288,7 +306,7 @@ fn loot_reply<'a>(
             letters = ('a'..='z').take(rows.len()).collect();
         }
     }
-    let Some(keys) = picked() else {
+    let Some(keys) = keys else {
         return Reply::Quit;
     };
     let chosen = rows

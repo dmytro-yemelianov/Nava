@@ -1,42 +1,42 @@
 i2-altar	whole	6
 i2-candelabrum	whole	4
-i2-do-adjust	stub itemactions	0
-i2-do-apply	stub itemactions	0
-i2-do-call	stub itemactions	0
-i2-do-dip	stub itemactions	0
-i2-do-drop	stub itemactions	0
-i2-do-eat	stub itemactions	0
-i2-do-engrave	stub itemactions	0
-i2-do-fire	stub itemactions	0
-i2-do-invoke	stub itemactions	0
-i2-do-name	stub itemactions	0
-i2-do-puton	stub itemactions	0
-i2-do-quaff	stub itemactions	0
-i2-do-quiver	stub itemactions	0
-i2-do-read	stub itemactions	0
-i2-do-remove	stub itemactions	1
-i2-do-rub	stub itemactions	0
-i2-do-split	stub itemactions	0
-i2-do-swap	stub itemactions	3
-i2-do-takeoff	stub itemactions	1
-i2-do-throw	stub itemactions	0
-i2-do-tip	stub itemactions	0
-i2-do-unwield	stub itemactions	0
-i2-do-wear	stub itemactions	0
+i2-do-adjust	whole	3
+i2-do-apply	whole	1
+i2-do-call	whole	3
+i2-do-dip	whole	1
+i2-do-drop	whole	1
+i2-do-eat	whole	1
+i2-do-engrave	whole	4
+i2-do-fire	whole	1
+i2-do-invoke	whole	1
+i2-do-name	whole	3
+i2-do-puton	whole	1
+i2-do-quaff	whole	1
+i2-do-quiver	whole	1
+i2-do-read	whole	1
+i2-do-remove	whole	4
+i2-do-rub	whole	1
+i2-do-split	whole	3
+i2-do-swap	whole	4
+i2-do-takeoff	whole	4
+i2-do-throw	whole	1
+i2-do-tip	whole	1
+i2-do-unwield	whole	4
+i2-do-wear	whole	3
 i2-do-whatis	whole	2
-i2-do-wield	stub itemactions	0
-i2-do-zap	stub itemactions	0
-i2-gold	stub doprgold	0
-i2-gold-bag	differs Draw	0
-i2-gold-menu	stub doprgold	0
+i2-do-wield	whole	1
+i2-do-zap	whole	1
+i2-gold	whole	1
+i2-gold-bag	whole	2
+i2-gold-menu	whole	2
 i2-gold-misc	whole	16
-i2-gold-none	stub doprgold	0
-i2-gold-quiet	stub doprgold	0
-i2-gold-quiet-none	stub doprgold	0
+i2-gold-none	whole	1
+i2-gold-quiet	whole	1
+i2-gold-quiet-none	whole	1
 i2-leash	whole	3
-i2-m-apply-inv	differs Message	0
-i2-m-bad	unplayed command 0: the item has no letter
-i2-m-class	unplayed command 0: key "`" has no action in replay_turns
+i2-m-apply-inv	whole	2
+i2-m-bad	whole	2
+i2-m-class	whole	2
 i2-m-dip	whole	1
 i2-m-discov	whole	2
 i2-m-eat	whole	1
@@ -49,13 +49,13 @@ i2-m-pickup	whole	1
 i2-m-quaff	whole	1
 i2-m-rest	whole	2
 i2-m-run	whole	1
-i2-m-seegold	unplayed command 1: key ")" has no action in replay_turns
+i2-m-seegold	whole	3
 i2-m-tip	whole	1
-i2-m-travel	unplayed command 0: key "_" has no action in replay_turns
-i2-m-twice	differs Message	0
+i2-m-travel	whole	2
+i2-m-twice	whole	1
 i2-m-vanq	whole	3
 i2-m-version	stub dohistory	0
-i2-potions	stub itemactions	0
+i2-potions	stub ia_checkfile	10
 i2-sink	whole	1
 i2-swap	whole	7
 i2-tools-a	whole	20
@@ -63,7 +63,7 @@ i2-tools-b	whole	20
 i2-tools-c	whole	20
 i2-weapons	whole	20
 i2-welded	whole	5
-i2-wipe	stub dowipe	2
-i2-wipe-clean	stub dowipe	0
+i2-wipe	whole	7
+i2-wipe-clean	whole	1
 i2-worn	whole	17
 i2-worn-things	whole	18

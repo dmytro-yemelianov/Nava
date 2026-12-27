@@ -3,9 +3,9 @@
 
 use nethacked_arena::{ItemId, ItemLocation};
 use nethacked_i18n::{objnam, Messages};
-use nethacked_sim::SimulationWorld;
+use nethacked_sim::{ActionAst, GoldUse, SimulationWorld};
 
-use super::{nothing, Arm};
+use super::{item_menu, nothing, Arm};
 use crate::command::{MenuMode, Plan};
 use crate::getobj::{carried_ids, Answers};
 use crate::menus::{self, CategoryFlags, MenuAsk, Obj, Objlist, ObjlistFlags, Pick};
@@ -59,9 +59,12 @@ impl AgentSession {
         };
         let this_type = |w: &SimulationWorld, obj| kind.this_type_only(w, obj);
         match menus::query_objlist(w, &pack, flags, ask, &this_type, answers)? {
-            // not modelled: the menu of what to do with the one picked
-            // (itemactions, M8)
-            Objlist::Picked(_) | Objlist::Nothing | Objlist::Cockatrice => nothing(),
+            Objlist::Picked(picks) => match picks.first() {
+                Some((Obj::Item(id), _)) => item_menu(w, *id),
+                Some((Obj::Purse, _)) => Ok(Plan::Act(ActionAst::Gold(GoldUse::Menu))),
+                None => nothing(),
+            },
+            Objlist::Nothing | Objlist::Cockatrice => nothing(),
         }
     }
 }

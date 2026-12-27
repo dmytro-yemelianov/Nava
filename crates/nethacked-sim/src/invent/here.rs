@@ -200,9 +200,8 @@ impl SimulationWorld {
                 return Vec::new();
             }
         }
-        // not modelled: the class headings of display_minventory's menu (M8)
         let mut window = vec![Messages::engulfer_contents(&into, blind, loc)];
-        window.extend(minvent.iter().map(|&id| self.doname_observe(id)));
+        window.extend(self.minventory_lines(mon));
         let ptr = self.ruleset.monster_for_actor(&self.arena.actors[mon]);
         window.push(Messages::swallowed_creatures(ptr.is_some_and(digests), loc).into());
         window.push(an(&self.self_lookat()));

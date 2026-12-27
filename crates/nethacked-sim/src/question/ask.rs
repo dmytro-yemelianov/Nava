@@ -292,8 +292,8 @@ impl SimulationWorld {
             Then::OptionValue { name } => self.option_typed(&name, said, events),
             Then::DropThings { items } => self.drop_picked(&items, said, events),
             // each card gives its continuation here
-            Then::DropClasses | Then::ItemActions { .. } | Then::MoreInfo { .. } | Then::Reroll => {
-            }
+            Then::ItemActions { obj } => self.item_deed_answered(obj, said, events),
+            Then::DropClasses | Then::MoreInfo { .. } | Then::Reroll => {}
         }
     }
 

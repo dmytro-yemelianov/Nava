@@ -42,9 +42,10 @@ impl SimulationWorld {
         if minvent.is_empty() {
             let who = noit_monnam_cap(&self.monster_view(mtmp), self.locale);
             let line = Messages::is_not_carrying(&who, self.engulfing_u(mtmp), self.locale);
-            say(events, &line);
+            return say(events, &line);
         }
         self.probe_objchain(&minvent);
+        self.display_minventory(mtmp, events);
     }
 
     /// C `display_cinventory(obj)`: what is in the container, its window as

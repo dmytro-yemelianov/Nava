@@ -10,8 +10,8 @@ use crate::untrap::GetobjOk;
 use crate::world::{say, SimulationWorld};
 
 /// One caller's `getobj(word, obj_ok, ctrlflags)`, with `GETOBJ_PROMPT`.
-pub(crate) struct Getobj {
-    pub word: &'static str,
+pub(crate) struct Getobj<'a> {
+    pub word: &'a str,
     /// The callback.
     pub ok: fn(&SimulationWorld, ItemId) -> GetobjOk,
     /// What the callback says of coins, which are in no slot here.
