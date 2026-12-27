@@ -1,0 +1,15 @@
+; l1b-word-07: / ? an uncursed +1 long sword
+@turns
+@want ^cmd line an\ uncursed\ \+1\ long\ sword\n(win|msg) 
+@cap 600
+yn-default n
+setup
+identify
+probe
+log on
+key /
+pick ?
+line an uncursed +1 long sword
+key \e
+log off
+probe

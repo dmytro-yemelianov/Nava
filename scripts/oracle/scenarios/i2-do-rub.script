@@ -1,0 +1,14 @@
+; i2-do-rub: rub on a stone
+@turns
+@want What do you want to rub
+yn-default n
+setup
+identify
+probe
+log on
+key i
+pick a
+pickrow Rub
+yn b
+log off
+probe

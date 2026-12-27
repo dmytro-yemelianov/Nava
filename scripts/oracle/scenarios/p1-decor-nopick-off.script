@@ -1,0 +1,14 @@
+; p1-decor-nopick-off: m before a step still describes
+@turns
+@want There is a fountain here\.
+@options mention_decor,autopickup
+yn-default n
+setup
+identify
+probe
+log on
+key m
+key l
+key h
+log off
+probe

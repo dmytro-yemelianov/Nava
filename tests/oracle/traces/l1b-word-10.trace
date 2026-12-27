@@ -1,0 +1,116 @@
+# scenario: l1b-word-10
+# role: Valkyrie
+# race: human
+# gender: female
+# align: neutral
+# St: 17
+# Dx: 10
+# Co: 18
+# In: 9
+# Wi: 11
+# Ch: 10
+# hp: 900
+# hpmax: 900
+# pw: 500
+# pwmax: 500
+# xl: 1
+# exp: 0
+# dlvl: 1
+# nutrition: 900
+# moves: 1
+# luck: 0
+# encumbrance: Unencumbered
+# setup: l1b-word-10.lua
+# debug_flags: mongen=on hunger=off
+# seed: 974765493
+# now: 1797163200
+# script-hash: 31c6358c2596d55f
+# end-St: 17
+# end-Dx: 10
+# end-Co: 18
+# end-In: 9
+# end-Wi: 11
+# end-Ch: 10
+# end-hp: 900
+# end-hpmax: 900
+# end-pw: 500
+# end-pwmax: 500
+# end-xl: 1
+# end-exp: 0
+# end-dlvl: 1
+# end-nutrition: 900
+# end-moves: 1
+# end-luck: 0
+# end-encumbrance: Unencumbered
+level begin dnum=0 dlevel=1 depth=1 ledger=1 cols=80 rows=21 nroom=0 flags={"noteleport":0,"hardfloor":0,"nommap":0,"shortsighted":0,"has_temple":0,"has_shop":0,"has_vault":0,"has_zoo":0,"has_court":0,"has_morgue":0,"has_beehive":0,"has_barracks":0,"has_swamp":0,"has_town":0,"sokoban_rules":0,"is_maze_lev":0,"is_cavernous_lev":0,"arboreal":0,"rndmongen":0,"deathdrops":1,"graveyard":0,"noautosearch":0,"fumaroles":0,"stormy":0,"temperature":0,"nfountains":0,"nsinks":0,"debug_mongen":0} special={"rogue":0,"water":0,"air":0,"fire":0,"earth":0,"astral":0,"stronghold":0,"knox":0,"medusa":0,"oracle":0,"valley":0,"sanctum":0,"wiz1":0,"bigroom":0,"juiblex":0,"mineend":0,"sokoban":0,"endgame":0,"hell":0,"quest":0,"mines":0,"wtower":0,"vtower":0,"invocation":0}
+level looks 97:100 98:99 99:97 100:98 146:149 147:148 148:147 149:146 159:160 160:162 162:159 166:171 167:166 168:167 169:172 170:168 171:170 172:169 173:200 174:194 175:192 176:184 177:186 178:185 179:195 180:193 181:178 182:174 183:179 184:198 185:199 186:183 187:188 188:176 190:181 191:180 192:173 193:197 194:190 195:191 196:187 197:196 198:175 199:182 200:177 201:202 202:208 203:205 204:210 205:201 206:204 207:203 208:207 209:206 210:209 297:310 298:321 299:305 300:299 301:309 302:314 303:308 304:298 305:318 306:319 307:312 308:304 309:297 310:315 311:317 312:301 313:320 314:303 315:311 316:300 317:302 318:307 319:306 320:313 321:316 323:339 324:356 325:355 326:334 327:353 328:343 329:330 330:340 331:345 332:358 334:335 335:360 336:329 337:346 338:359 339:337 340:336 342:351 343:328 344:325 345:332 346:349 347:323 348:347 349:327 350:344 351:362 352:338 353:342 354:350 355:361 356:326 357:354 358:352 359:357 360:331 361:324 362:348 366:405 367:376 368:375 369:399 370:386 371:374 372:393 373:384 374:403 375:366 376:401 377:395 379:385 380:371 381:392 382:372 383:394 384:398 385:397 386:404 387:390 388:400 389:367 390:387 391:381 392:373 393:380 394:382 395:391 396:369 397:389 398:383 399:377 400:402 401:396 402:368 403:388 404:406 405:379 406:370 410:411 411:413 412:431 413:436 414:433 415:416 416:418 417:432 418:427 419:410 420:414 421:417 422:419 423:422 424:435 425:424 426:430 427:437 428:423 429:428 430:434 431:429 432:426 433:412 434:421 435:415 436:420 437:425 446:443 457:445 479:480 480:479
+level row 0 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 1 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 2 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 3 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 4 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 5 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000008{8}3/20{68}00 roomno=00{80}
+level row 6 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 7 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 8 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 9 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 10 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 11 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 12 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 13 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 14 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 15 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 16 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 17 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 18 typ=20202P{77}20 flags=0O0800{68}0100{8}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 19 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 20 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level doors n=0
+level dest updest=[10,5,10,5,-1,-1,-1,-1] dndest=[10,5,10,5,-1,-1,-1,-1]
+level stair 70,18 up=1 ladder=0 to=7,5 traversed=0
+level floor
+level regions n=0 list=[]
+level timers n=0 list=[]
+hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=17 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=51 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=0 ux0=61 uy0=15 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=500 uenmax=500 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 multi=0 mon_moving=0 int=9 wis=11 dex=10 con=18 cha=10 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[2,0,0,352321536]] track={"cnt":0,"pnt":0,"sq":[]} pack=[]
+cmd key /
+menu something on the map
+menu something you're carrying
+menu something else (by symbol or name)
+menu
+menu nearby monsters
+menu all monsters shown on map
+menu nearby objects
+menu all objects shown on map
+menu nearby traps
+menu all seen or remembered traps
+menu nearby engravings
+menu all seen or remembered engravings
+ask What do you want to look at:
+cmd pick ?
+ask Specify what? (type the word)
+cmd line shopkeeper
+win There have been three general theories put forward to explain
+win the phenomenon of the wandering shops or, as they are
+win generically known, _tabernae vagantes._
+win The first postulates that many thousands of years ago there
+win evolved somewhere in the multiverse a race whose single talent
+win was to buy cheap and sell dear.  Soon they controlled a vast
+win galactic empire or, as they put it, Emporium, and the more
+win advanced members of the species found a way to equip their very
+win shops with unique propulsion units that could break the dark
+win walls of space itself and open up vast new markets.  And long
+win after the worlds of the Emporium perished in the heat death of
+win their particular universe, after one last defiant fire sale,
+win the wandering starshops still ply their trade, eating their way
+win through the pages of spacetime like a worm through a three-
+win volume novel.
+win The second is that they are the creation of a sympathetic Fate,
+win charged with the role of supplying exactly the right thing
+win at the right time.
+win The third is that they are simply a very clever way of getting
+win around the various Sunday Closing acts.
+win All these theories, diverse as they are, have two things in
+win common.  They explain the observed facts, and they are
+win completely and utterly wrong.
+win         [ The Light Fantastic, by Terry Pratchett ]
+cmd key \e

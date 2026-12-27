@@ -1,0 +1,26 @@
+Option too long, max length is 128 characters|Опція задовга: щонайбільше 128 символів
+Empty statement|Порожній рядок
+Unknown option '%s'|Невідома опція '%s'
+The %s option may not both have a value and be negated.|Опція %s не може водночас мати значення й заперечення.
+Negated boolean '%s' should not have a parameter|Заперечений перемикач '%s' не може мати значення
+'%s' is not valid for a boolean|'%s' не годиться для перемикача
+'%s' option toggled %s.|Опцію '%s' %s.
+on|увімкнено
+off|вимкнено
+Missing parameter for '%s'|Для '%s' бракує значення
+Unknown %s parameter '%s'|Невідоме значення опції %s: '%s'
+Invalid value for "%s": "%s"|Неправильне значення "%s": "%s"
+Invalid value combination for "%s": 'none' with some|Неправильне поєднання значень "%s": 'none' разом з іншими
+boulder symbol cannot be a control character|символ валуна не може бути керівним
+Badoption - boulder symbol '%s' would conflict with a monster symbol|Хибна опція: символ валуна '%s' збігається із символом монстра
+Badoption - boulder symbol '%s' would conflict with a warning symbol|Хибна опція: символ валуна '%s' збігається із символом попередження
+Not an object class '%s'|'%s' не є класом предметів
+Object class '%s' not allowed|Клас предметів '%s' тут не можна
+Duplicate object class '%s'|Клас предметів '%s' вказано двічі
+deprecated %sprayconfirm option takes no parameters (found '%s')|застаріла опція %sprayconfirm не приймає значень (отримано '%s')
+!%s does not accept a value|!%s не приймає значення
+%s requires a value; use 'none' to cancel all|%s потребує значення; 'none' скасовує все
+syntax error in AUTOPICKUP_EXCEPTION|синтаксична помилка в AUTOPICKUP_EXCEPTION
+regex error in AUTOPICKUP_EXCEPTION: %s|помилка регулярного виразу в AUTOPICKUP_EXCEPTION: %s
+Doing that so many times isn't very fruitful.|Стільки разів міняти фрукт нічого не дасть.
+Fruit is now "%s".|Тепер ваш фрукт — "%s".

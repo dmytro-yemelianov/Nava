@@ -3,8 +3,9 @@
 //! read from the script itself. The dead, the born and the genocided come
 //! with the `vitals` lines.
 
+use nethacked_arena::HowLost;
 use nethacked_data::achievements::{ACH_BGRM, ACH_MINE, ACH_SOKO};
-use nethacked_types::{BranchId, ConductTracker};
+use nethacked_types::{BranchId, ConductTracker, Coord};
 
 use super::loader::script_of;
 use super::{Trace, TraceEvent};
@@ -23,7 +24,54 @@ pub(super) fn stage(world: &mut SimulationWorld, script: &str) {
             let fid = fruits.from_name(wish, false).map(|f| f.fid);
             fruits.made |= fid == Some(fruits.current);
         } else if let Some(item) = line.strip_prefix("set ") {
-            item_of(world, item);
+            if !option_item(world, item) {
+                item_of(world, item);
+            }
+        }
+    }
+}
+
+/// `set option TEXT` and `set exception TEXT`: true if `item` is one of them.
+// C: options.c parseoptions, add_autopickup_exception
+pub(super) fn option_item(world: &mut SimulationWorld, item: &str) -> bool {
+    if let Some(text) = item.strip_prefix("option ") {
+        world.set_option(text);
+    } else if let Some(text) = item.strip_prefix("exception ") {
+        world.add_exception(text);
+    } else {
+        return false;
+    }
+    true
+}
+
+/// `set lost X Y KIND`: how the objects on that square left her pack.
+// C: scripts/oracle/oraclestate.h, of obj.h how_lost
+pub(super) fn lose(world: &mut SimulationWorld, item: &str) {
+    let mut words = item.strip_prefix("lost ").unwrap_or_default().split(' ');
+    let x = words.next().and_then(|n| n.parse().ok());
+    let y = words.next().and_then(|n| n.parse().ok());
+    let Some(at) = x.zip(y).and_then(|(x, y)| Coord::new(x, y)) else {
+        return;
+    };
+    let how = match words.next() {
+        Some("thrown") => HowLost::Thrown,
+        Some("dropped") => HowLost::Dropped,
+        Some("stolen") => HowLost::Stolen,
+        Some("exploding") => HowLost::Exploding,
+        _ => return,
+    };
+    for id in world.arena.items_at_floor(at) {
+        world.arena.items[id].obj.how_lost = how;
+    }
+}
+
+/// The `set lost` items before the log, once the floor's objects are in the world.
+pub(super) fn lost(world: &mut SimulationWorld, t: &Trace) {
+    let script = script_of(t.header.get("scenario").map_or("", String::as_str));
+    let lines = script.lines().map(str::trim).take_while(|l| *l != "log on");
+    for item in lines.filter_map(|l| l.strip_prefix("set ")) {
+        if item.starts_with("lost ") {
+            lose(world, item);
         }
     }
 }
@@ -87,7 +135,7 @@ fn item_of(world: &mut SimulationWorld, item: &str) {
             let n = words.next().and_then(|n| n.parse().ok()).unwrap_or(0);
             conduct(world, value, n);
         }
-        "fruit" => world.change_fruit(&value.replace('_', " ")),
+        "fruit" => drop(world.set_option(&format!("fruit:{}", value.replace('_', " ")))),
         // the state lines tell the rest
         _ => super::staged::item(world, key, value, words.next().and_then(|n| n.parse().ok())),
     }

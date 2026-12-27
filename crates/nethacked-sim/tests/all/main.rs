@@ -3,6 +3,7 @@
 
 #![allow(clippy::duplicate_mod)] // each module takes the shared files of support/ by its own `#[path]`
 
+mod a11y_tests;
 mod accessory_tests;
 mod actor_identity_tests;
 mod actor_sex_tests;
@@ -79,6 +80,7 @@ mod growth_tests;
 mod hard_book_tests;
 mod he02_zap_exercise_tests;
 mod hear_tests;
+mod help_tests;
 mod helpless_reason_tests;
 mod hero_armor_ac_tests;
 mod hero_attribute_damage_tests;
@@ -117,6 +119,7 @@ mod light_tests;
 mod limbo_tests;
 mod lock_tests;
 mod look_lines_tests;
+mod look_tests;
 mod loot_shop_tests;
 mod loot_tests;
 mod m4_gate1;
@@ -170,6 +173,21 @@ mod m8a_pages_tests;
 mod m8a_vanquished_tests;
 mod m8a_y1_tests;
 mod m8a_y3_tests;
+mod m8b_again_tests;
+mod m8b_asks_tests;
+mod m8b_drop_tests;
+mod m8b_final_tests;
+mod m8b_gate1_pack_tests;
+mod m8b_item_menu_tests;
+mod m8b_look_repairs_tests;
+mod m8b_options_tests;
+mod m8b_pack_order_tests;
+mod m8b_pickup_tests;
+mod m8b_questions_tests;
+mod m8b_starts_tests;
+mod m8b_travel_menu_tests;
+mod m8b_walk_tests;
+mod m8b_wish_history_tests;
 mod makemon_tests;
 mod map_object_tests;
 mod mattackm_tests;

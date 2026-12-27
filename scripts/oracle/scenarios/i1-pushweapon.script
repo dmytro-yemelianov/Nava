@@ -1,0 +1,17 @@
+; i1-pushweapon: pushweapon: the old weapon goes to the second hand
+@turns
+@want alternate weapon
+@options pushweapon
+yn-default n
+setup
+identify
+probe
+log on
+key w
+yn a
+key w
+yn b
+key i
+key \e
+log off
+probe

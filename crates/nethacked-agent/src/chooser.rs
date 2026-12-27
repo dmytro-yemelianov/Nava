@@ -3,6 +3,7 @@
 //! keeps the ticks of the menu where more than one row can be picked. What fits together is
 //! the engine's.
 
+use nethacked_sim::options::NewGameOptions;
 use std::sync::Arc;
 
 use nethacked_core::Reply;
@@ -151,12 +152,25 @@ impl Chooser {
         ruleset: Arc<Ruleset>,
         ruleset_ref: RulesetRef,
     ) -> Option<Result<AgentSession, String>> {
+        self.into_session_with(ruleset, ruleset_ref, Default::default())
+    }
+
+    /// [`Self::into_session`] with options set for the start.
+    pub fn into_session_with(
+        self,
+        ruleset: Arc<Ruleset>,
+        ruleset_ref: RulesetRef,
+        start: NewGameOptions,
+    ) -> Option<Result<AgentSession, String>> {
         self.choice.config()?;
-        Some(AgentSession::new_with_choice(
-            self.choice,
-            ruleset,
-            ruleset_ref,
-        ))
+        let world = self
+            .choice
+            .newgame_with_options(ruleset, ruleset_ref, start);
+        Some(
+            world
+                .ok_or_else(|| "the character could not be chosen".to_string())
+                .and_then(AgentSession::new_with_world),
+        )
     }
 
     fn asks(&self, ask: ChoiceAsk) -> bool {

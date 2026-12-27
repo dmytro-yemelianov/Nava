@@ -49,7 +49,7 @@ impl SimulationWorld {
     // C: mkmaze.c movebubbles
     pub(crate) fn movebubbles(&mut self, events: &mut Vec<GameEvent>) {
         self.set_wportal();
-        self.vision_blank();
+        self.vision_blank(events);
         self.water.hero_bubble = None;
         let n = self.level.bubbles.len();
         let order = |up: bool| (0..n).map(move |i| if up { i } else { n - 1 - i });
@@ -169,7 +169,7 @@ impl SimulationWorld {
     fn put_back_held(&mut self, cons: Container, step: (i32, i32), events: &mut Vec<GameEvent>) {
         let to = isok(cons.at.x as i32 + step.0, cons.at.y as i32 + step.1);
         let to = to.unwrap_or(cons.at); // a bubble stays inside the borders
-        self.vision_blank();
+        self.vision_blank(events);
         match cons.what {
             Cons::Obj(pile) => {
                 for obj in pile {

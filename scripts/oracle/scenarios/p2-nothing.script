@@ -1,0 +1,11 @@
+; p2-nothing: D with an empty pack
+@turns
+@want You have nothing to drop
+yn-default n
+setup
+identify
+probe
+log on
+key D
+log off
+probe

@@ -1,0 +1,18 @@
+; p1-exception-grab: an exception takes a thing of another type; the toggle says one exception
+@turns
+@want Autopickup: ON, for \$ objects, with one exception\.
+@options autopickup,pickup_types:$
+yn-default n
+setup
+set exception "<.*dagger"
+identify
+probe
+log on
+key @
+key @
+key l
+key l
+key l
+key l
+log off
+probe

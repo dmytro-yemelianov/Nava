@@ -1,0 +1,14 @@
+; l3b-help-keys: the help menu: Full list of keyboard
+@turns
+@want ^(?:cmd pickrow Full list of keyboard)[^\n]*\n(?:(?!cmd )[^\n]*\n)*?(?:hero|mon|sq|obj|msg|ask|menu|win) 
+@cap 900
+yn-default n
+setup
+identify
+probe
+log on
+key ?
+pickrow Full list of keyboard
+key \e
+log off
+probe

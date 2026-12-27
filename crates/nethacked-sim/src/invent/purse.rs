@@ -8,6 +8,7 @@ use nethacked_core::GoldUse;
 use nethacked_data::{ItemKindId as K, Prop};
 use nethacked_i18n::{objnam, Messages};
 
+use super::itemactions::PURSE;
 use crate::events::GameEvent;
 use crate::world::{say, SimulationWorld};
 use crate::Attr;
@@ -54,6 +55,7 @@ impl SimulationWorld {
             GoldUse::Ready { count } => self.ready_gold(count, events),
             GoldUse::Read => self.read_coin(events),
             GoldUse::Flip => self.flip_coin(events),
+            GoldUse::Menu => return self.itemactions(PURSE()),
             GoldUse::Eat => return self.eat_gold(events),
         };
         if time {

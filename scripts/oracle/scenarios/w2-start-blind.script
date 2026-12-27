@@ -1,0 +1,16 @@
+; w2-start-blind: a game blind from birth
+@want You have been blind from birth
+@options blind
+@turns
+@log start
+@lua -
+@timeout 60
+yn-default n
+probe
+key #
+ext conduct
+key \e
+key i
+key \e
+log off
+probe

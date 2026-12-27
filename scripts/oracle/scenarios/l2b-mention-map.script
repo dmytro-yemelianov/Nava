@@ -1,0 +1,19 @@
+; l2b-mention-map: mention_map: a square that changes is told
+@turns
+@want ^msg [^\n]*(newt|staircase|doorway|wall)
+@options mention_map
+@cap 600
+yn-default n
+setup
+identify
+probe
+log on
+key .
+key s
+key s
+key s
+key s
+key l
+key l
+log off
+probe

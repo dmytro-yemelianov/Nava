@@ -1,0 +1,13 @@
+; w1-confirm: !safe_pet: a peaceful monster is asked about
+@turns
+@want Really attack the gnome\?
+@options !safe_pet
+yn-default n
+setup
+identify
+probe
+log on
+key l
+yn n
+log off
+probe

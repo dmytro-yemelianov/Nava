@@ -1,0 +1,20 @@
+; p1-shop: nothing of a shop's is picked up, a thing she dropped there is
+@turns
+@want ^msg You see here an apple \(no charge\)
+@options autopickup
+@retry 3
+yn-default n
+setup
+probe
+log on
+key k
+key k
+key k
+key k
+key k
+key d
+yn a
+key j
+key k
+log off
+probe

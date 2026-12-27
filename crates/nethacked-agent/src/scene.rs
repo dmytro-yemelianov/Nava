@@ -301,7 +301,8 @@ fn build_cells(
         for x in 0..COLNO {
             let c = Coord::new_unchecked(x, y);
             cells.push(if seen.contains(&c) {
-                let mut now = world.sight_of(c, piles.get(&c).copied(), poses.get(&c).copied());
+                let pile = piles.get(&c).copied().filter(|_| !world.covers_objects(c));
+                let mut now = world.sight_of(c, pile, poses.get(&c).copied());
                 imagine_object(world, c, &mut now);
                 let gas = world.shown_region(c).is_some();
                 let mut cell = build_cell(world, &now, true);

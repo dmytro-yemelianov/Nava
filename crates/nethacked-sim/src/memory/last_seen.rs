@@ -67,6 +67,14 @@ impl SimulationWorld {
         tops.map(|(c, (_, id, more))| (c, (id, more))).collect()
     }
 
+    /// What is at `c` covers what lies there: water over a hero who is not in
+    /// it, or lava.
+    // C: display.h covers_objects
+    pub fn covers_objects(&self, c: Coord) -> bool {
+        let tile = self.level.get_tile(c);
+        (tile.is_pool() && !self.plight.uinwater) || tile.is_lava()
+    }
+
     /// The kind of a trap at `c` that the hero knows of (C `tseen`).
     pub fn known_trap(&self, c: Coord) -> Option<TrapType> {
         let trap = self.level.traps.get(&c)?;

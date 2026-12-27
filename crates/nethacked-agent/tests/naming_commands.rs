@@ -692,17 +692,22 @@ fn the_discoveries_are_a_page() {
     assert_eq!(clock(s.world()), before, "no time and no draw");
 }
 
-/// C asks after the prefix `m`; here a count asks.
+/// `cmd` after the prefix `m`.
+fn prefixed(s: &mut AgentSession, cmd: Command, answers: &[Answer]) -> Reply {
+    s.command(Command::Reqmenu, &[]);
+    s.command(cmd, answers)
+}
+
 #[test]
-fn a_count_asks_for_the_order_first() {
+fn m_asks_for_the_order_first() {
     let t = oracle::load("discover-orders");
     let menus = |of: &str| {
         let key = |e: &TraceEvent| matches!(e, TraceEvent::Cmd(c) if c == of);
-        let prefixed = t
+        let at = t
             .events
             .windows(2)
             .position(|e| matches!(&e[0], TraceEvent::Cmd(c) if c == "key m") && key(&e[1]));
-        let rest = &t.events[prefixed.unwrap() + 2..];
+        let rest = &t.events[at.unwrap() + 2..];
         let menu = rest.iter().map_while(|e| match e {
             TraceEvent::Menu(l) => Some(l.clone()),
             _ => None,
@@ -713,7 +718,7 @@ fn a_count_asks_for_the_order_first() {
     w.makeknown(K::POT_BOOZE);
     w.makeknown(K::ELVEN_LEATHER_HELM);
     let mut s = session(w);
-    let p = ask(counted(&mut s, 1, Command::Discoveries, &[]));
+    let p = ask(prefixed(&mut s, Command::Discoveries, &[]));
     assert_eq!(p.text, "Ordering of discoveries");
     assert_eq!(texts(&p), menus("key \\"));
     assert_eq!(keys(&p), ["o", "s", "c", "a"]);
@@ -727,15 +732,15 @@ fn a_count_asks_for_the_order_first() {
     // the order stays, an escape ends the command, and no pick keeps it
     s.command(Command::Discoveries, &[across, Answer::Cancel]);
     assert_eq!(page(s.command(Command::Discoveries, &[])), list);
-    assert!(said(counted(&mut s, 1, Command::Discoveries, &[Answer::Cancel])).is_empty());
-    let kept = counted(&mut s, 1, Command::Discoveries, &[Answer::Menu(vec![])]);
+    assert!(said(prefixed(&mut s, Command::Discoveries, &[Answer::Cancel])).is_empty());
+    let kept = prefixed(&mut s, Command::Discoveries, &[Answer::Menu(vec![])]);
     assert_eq!(page(kept), list);
     s.command(
         Command::Discoveries,
         &[Answer::Menu(vec![]), Answer::Cancel],
     );
 
-    let p = ask(counted(&mut s, 1, Command::ClassDiscoveries, &[]));
+    let p = ask(prefixed(&mut s, Command::ClassDiscoveries, &[]));
     assert_eq!(texts(&p), menus("key `"));
     let by_class = [pick(&p, "c")];
     let p = ask(s.command(Command::ClassDiscoveries, &by_class));

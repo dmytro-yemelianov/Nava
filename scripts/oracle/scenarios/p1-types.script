@@ -1,0 +1,15 @@
+; p1-types: autopickup takes the types of pickup_types only
+@turns
+@want ^msg \$ - \d+ gold
+@options autopickup,pickup_types:$?
+yn-default n
+setup
+identify
+probe
+log on
+key l
+key l
+key l
+key l
+log off
+probe

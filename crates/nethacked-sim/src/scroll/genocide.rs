@@ -147,7 +147,8 @@ impl SimulationWorld {
             }
             return;
         }
-        let prompt = Messages::genocide_which_type(tries > 0, self.locale);
+        let again = (tries > 0).then_some(self.options.cmdassist);
+        let prompt = Messages::genocide_which_type(again, self.locale);
         let rows = scroll.map(|id| self.scroll_row(id));
         let ask = ItemsAsk::GenocideSpecies { how, tries };
         self.ask_items(ask, prompt, rows.into_iter().collect());

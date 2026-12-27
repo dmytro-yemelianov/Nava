@@ -1,0 +1,14 @@
+; i2-m-overview: m overview
+@turns
+@want ext overview
+yn-default n
+setup
+identify
+probe
+log on
+key m
+key #
+ext overview
+key \e
+log off
+probe

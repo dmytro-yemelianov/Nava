@@ -28,7 +28,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[2]
 
 ENUMS = {
-    "Command": "crates/nethacked-agent/src/command.rs",
+    "Command": "crates/nethacked-agent/src/command/kinds.rs",
     "PromptKind": "crates/nethacked-agent/src/command/prompt.rs",
     "Answer": "crates/nethacked-agent/src/command/prompt.rs",
     "ActionAst": "crates/nethacked-core/src/ast.rs",

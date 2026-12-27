@@ -6,6 +6,8 @@ mod dispatch;
 mod displaced;
 pub mod doors;
 mod drop;
+mod drop_several;
+mod drop_types;
 pub mod engrave;
 pub mod equipment;
 mod hero_step;
@@ -20,6 +22,7 @@ mod spot_monster;
 pub mod stairs;
 pub mod wand;
 mod wipeout;
+pub use drop_several::DropRest;
 pub(crate) use wipeout::wear_text;
 mod wish;
 
@@ -52,10 +55,30 @@ impl SimulationWorld {
 
     /// One command of the hero, with or without C's `m` prefix.
     fn step_command(&mut self, action: ActionAst, menu_requested: bool) -> Vec<GameEvent> {
+        let mut events = self.step_held(action, menu_requested);
+        self.run_canned(&mut events);
+        events
+    }
+
+    /// A command that a frontend took off the queue: what is queued behind it stays
+    /// there for the frontend to take.
+    pub fn step_queued(&mut self, action: ActionAst) -> Vec<GameEvent> {
+        self.step_held(action, false)
+    }
+
+    /// One command and the turns it takes, the canned queue left alone.
+    fn step_held(&mut self, action: ActionAst, menu_requested: bool) -> Vec<GameEvent> {
+        let (action, menu_requested) = match action {
+            ActionAst::Request(inner) => (*inner, true),
+            action => (action, menu_requested),
+        };
         let _fruits = self.known_fruits();
         if let Some(events) = self.refuse_while_pending(&action) {
             return events;
         }
+        self.record_repeat(&action, menu_requested);
+        self.reassign_for(&action);
+        self.note_the_map();
         let mut events = self.finish_armor_delay(&action);
         let asked = self.asked_way();
         if asked.is_none() {
@@ -74,8 +97,8 @@ impl SimulationWorld {
         events.extend(self.act_toward(action, &mut u));
         self.domove_turns(&mut u, &mut events);
         self.run_occupation(&mut events);
-        self.run_canned(&mut events);
         self.migrants_leave();
+        self.tell_map_changes(&mut events);
         events
     }
 
@@ -92,12 +115,13 @@ impl SimulationWorld {
             return events;
         };
 
-        if player.is_dead || self.ending.game.is_some() {
+        if (player.is_dead || self.ending.game.is_some()) && !self.asks_die() {
             return events;
         }
 
-        let mut start = self.begin_hero_action();
+        let mut start = self.begin_hero_action(&mut events);
         let action = self.redirect_action(action);
+        let action = self.travel_goal_picked(action);
         let movement_action = matches!(
             action,
             ActionAst::Move(_) | ActionAst::Run(..) | ActionAst::Travel(_) | ActionAst::Retravel
@@ -136,10 +160,10 @@ impl SimulationWorld {
 
     /// The hero's state before an action: equipment reconciled, then her
     /// energy, the turn and her speed, for [`Self::end_hero_action`].
-    pub(crate) fn begin_hero_action(&mut self) -> (u32, u64, u32) {
+    pub(crate) fn begin_hero_action(&mut self, events: &mut Vec<GameEvent>) -> (u32, u64, u32) {
         self.reconcile_worn();
         if self.vision.full_recalc {
-            self.vision_recalc(); // C allmain.c:470
+            self.look_round(events); // C allmain.c:470
         }
         let now = &self.scheduler;
         (now.hero_energy, now.turn, now.hero_speed)
@@ -175,7 +199,7 @@ impl SimulationWorld {
                     if *actor == self.player_id && from != to)
             });
         if moved {
-            self.vision_recalc(); // C hack.c:2972
+            self.look_round(events); // C hack.c:2972
             self.newsym_monsters_in_view();
         }
         // C cmd.c:3824 after a command that takes time and is not a kick; `domove`

@@ -1,0 +1,13 @@
+; w1-autounlock-key: autounlock:apply-key at a locked door
+@turns
+@want Unlock it with your lock pick\?
+@retry 10
+yn-default n
+setup
+identify
+probe
+log on
+key l
+yn y
+log off
+probe

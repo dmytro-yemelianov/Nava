@@ -1,7 +1,7 @@
 //! The hero breaks a wand in two (apply.c `do_break_wand`).
 
 use nethacked_arena::ItemId;
-use nethacked_core::{energy::NORMAL_SPEED, Reply};
+use nethacked_core::energy::NORMAL_SPEED;
 use nethacked_data::attack_tables::{EXPL_FIERY, EXPL_FROSTY, EXPL_MAGICAL};
 use nethacked_data::mondata::nohands;
 use nethacked_data::ItemKindId as K;
@@ -17,7 +17,8 @@ use crate::end::Killer;
 use crate::events::GameEvent;
 use crate::mon_types::MmFlags;
 use crate::monmove::isok;
-use crate::question::MagicAsk;
+use crate::options::PARANOID_BREAKWAND;
+use crate::question::Then;
 use crate::ray::c_oclass;
 use crate::shk::COST_DSTROY;
 use crate::trap::parts::Part;
@@ -63,7 +64,8 @@ impl SimulationWorld {
             let simple = |v: &ObjView, l| objnam::ysimple_name(v, whose, l);
             let (prefix, last_r) = Messages::sure_to_break(loc);
             let prompt = self.safe_qbuf_observe(prefix, "?", obj, &yname, Some(&simple), last_r);
-            self.ask_magic(MagicAsk::BreakWand { wand: obj }, prompt, Vec::new());
+            let paranoid = self.paranoid(PARANOID_BREAKWAND);
+            self.paranoid_query(paranoid, &prompt, Then::BreakWand { wand: obj });
         }
         0
     }
@@ -74,10 +76,10 @@ impl SimulationWorld {
     pub(crate) fn answer_break_wand(
         &mut self,
         wand: ItemId,
-        reply: &Reply,
+        yes: bool,
         events: &mut Vec<GameEvent>,
     ) {
-        if *reply == Reply::Yes && self.arena.items.contains_key(wand) {
+        if yes && self.arena.items.contains_key(wand) {
             self.break_the_wand(wand, events);
             self.scheduler.hero_act(NORMAL_SPEED);
         }

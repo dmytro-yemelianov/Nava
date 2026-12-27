@@ -1,4 +1,5 @@
 ; v2-trap-magic-seen: trapname: ^ on a seen a magic trap, and far look
+@options !autodescribe
 @turns
 @want ^word trapname 
 @retry 30

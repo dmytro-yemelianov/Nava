@@ -1,0 +1,15 @@
+; l3b-there-trap-attempt: a trap: Attempt to disarm
+@turns
+@want ^(?:cmd pickrow Attempt to disarm)[^\n]*\n(?:(?!cmd )[^\n]*\n)*?(?:hero|mon|sq|obj|msg|ask|menu|win) 
+@cap 900
+yn-default n
+setup
+identify
+probe
+log on
+key #
+ext therecmdmenu
+yn l
+pickrow Attempt to disarm
+log off
+probe

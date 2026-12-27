@@ -1,0 +1,14 @@
+; w2-quit: quit: the whole word, default n
+@turns
+@want Really quit without saving\? \[yes\|n\] \(n\)
+@options paranoid_confirmation:quit
+yn-default n
+setup
+identify
+probe
+log on
+key #
+ext quit
+line y
+log off
+probe

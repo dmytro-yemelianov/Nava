@@ -139,7 +139,7 @@ fn every_new_trace_replays_without_a_panic() {
 
 /// The traces that agree with C to their end, and how many commands that is.
 #[rustfmt::skip]
-const WHOLE: [(&str, usize); 36] = [
+const WHOLE: [(&str, usize); 38] = [
     ("run-bigG", 8),
     ("run-shift", 8),
     ("shop-dwarf", 40),
@@ -162,7 +162,9 @@ const WHOLE: [(&str, usize); 36] = [
     ("shop-ring", 11),
     ("shop-scroll", 11),
     ("shop-striking", 16),
+    ("shop-pay-leave", 13),
     ("shop-sell", 13),
+    ("shop-teleport", 21),
     ("shop-tool", 11),
     ("shop-useup-break", 10),
     ("shop-useup-quaff", 10),
@@ -181,15 +183,13 @@ const WHOLE: [(&str, usize); 36] = [
 /// Of each other trace: the commands that agree with C, what is at the first that does not (the
 /// stub it entered, or a part of the difference's text), and who owns it.
 #[rustfmt::skip]
-const STOPS: [(&str, usize, &str, &str); 10] = [
+const STOPS: [(&str, usize, &str, &str); 8] = [
     ("level-door-01", 0, "\"^V\"", "M8: the debug mode, whose key ^V asks for a level"),
     ("level-door-02", 0, "\"^V\"", "M8: the debug mode, whose key ^V asks for a level"),
     ("level-door-03", 0, "\"^V\"", "M8: the debug mode, whose key ^V asks for a level"),
     ("level-plain-01", 0, "\"^V\"", "M8: the debug mode, whose key ^V asks for a level"),
     ("level-plain-02", 0, "\"^V\"", "M8: the debug mode, whose key ^V asks for a level"),
     ("level-plain-03", 0, "\"^V\"", "M8: the debug mode, whose key ^V asks for a level"),
-    ("shop-pay-leave", 8, "effects/tele.rs", "M8: the debug mode, in which every scroll of teleportation asks where"),
-    ("shop-teleport", 8, "effects/tele.rs", "M8: the debug mode, in which every scroll of teleportation asks where"),
     ("temple-cross", 8, "13 draws", "M8: the bones of the hero"),
     ("vault-fred", 39, "newsym", "M8: the impossible() of C for a square off the map"),
 ];

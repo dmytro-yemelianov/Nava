@@ -1,0 +1,24 @@
+; p1-thrown: pickup_thrown takes a thrown thing of a type she does not pick up
+@turns
+@want ^msg [a-z] - .*dagger
+@options autopickup,pickup_types:$
+yn-default n
+setup
+identify
+probe
+log on
+key t
+yn a
+yn l
+key l
+key l
+key l
+key l
+key l
+key l
+key l
+key l
+key l
+key l
+log off
+probe

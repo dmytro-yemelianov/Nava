@@ -10,7 +10,7 @@ use nethacked_types::{ItemClass, Tile, TrapType};
 
 use crate::events::GameEvent;
 use crate::question::{
-    Chosen, FloorStep, Getobj, ItemsAsk, MagicAsk, FLOOR_EAT, FLOOR_TIN, OPEN_TIN,
+    Chosen, FloorStep, Getobj, ItemsAsk, MagicAsk, FLOOR_EAT, FLOOR_OFFER, FLOOR_TIN, OPEN_TIN,
 };
 use crate::sight::UTrapType;
 use crate::untrap::GetobjOk;
@@ -97,7 +97,7 @@ impl SimulationWorld {
     }
 
     /// `getobj("open", tinopen_ok)`, `getobj("eat", eat_ok)` or `getobj("tin", tin_ok)`.
-    pub(crate) fn floor_getobj(&self, kit: Option<ItemId>) -> Getobj {
+    pub(crate) fn floor_getobj(&self, kit: Option<ItemId>) -> Getobj<'static> {
         match kit {
             Some(_) if self.is_tin_opener(kit) => OPEN_TIN,
             Some(_) => FLOOR_TIN,
@@ -317,34 +317,34 @@ impl SimulationWorld {
         }
     }
 
-    /// `getobj` of `floorfood`, which does not prompt where nothing edible is
-    /// carried; `other` is C's `getobj_else`. An offering of the pack is
-    /// named by the client (`ActionAst::Sacrifice`).
+    /// `getobj` of `floorfood`, which does not prompt where nothing that fits is
+    /// carried; `other` is C's `getobj_else`.
     // C: part of eat.c floorfood
     fn food_of_pack(&mut self, what: FloorFor, other: bool, events: &mut Vec<GameEvent>) {
-        let q = self.floor_getobj(what.kit());
+        let offers = what == FloorFor::Offer;
+        let q = match offers {
+            true => FLOOR_OFFER,
+            false => self.floor_getobj(what.kit()),
+        };
         let gold = q.gold == GetobjOk::Suggest && self.player_gold > 0;
-        let fits = |o: &ItemId| match what {
-            FloorFor::Offer => matches!(
-                self.otyp(*o),
-                Some(K::CORPSE | K::AMULET_OF_YENDOR | K::FAKE_AMULET_OF_YENDOR)
-            ),
-            _ => (q.ok)(self, *o) == GetobjOk::Suggest,
+        let fits = |o: &ItemId| match (q.ok)(self, *o) {
+            GetobjOk::Suggest => true,
+            GetobjOk::Downplay => offers,
+            _ => false,
         };
         if !gold && !self.invent().iter().any(fits) {
-            let verb = match what {
-                FloorFor::Offer => "sacrifice",
-                _ => q.word,
-            };
             let line = match other {
-                true => Messages::nothing_else_to(verb, self.locale),
-                false => Messages::nothing_to(verb, self.locale),
+                true => Messages::nothing_else_to(q.word, self.locale),
+                false => Messages::nothing_to(q.word, self.locale),
             };
             say(events, &line);
-        } else if what != FloorFor::Offer {
+        } else {
             let prompt = self.getobj_question(&q);
-            let kit = what.kit();
-            self.ask_items(ItemsAsk::FloorPick { kit }, prompt, Vec::new());
+            let ask = match offers {
+                true => ItemsAsk::OfferPick,
+                false => ItemsAsk::FloorPick { kit: what.kit() },
+            };
+            self.ask_items(ask, prompt, Vec::new());
         }
     }
 

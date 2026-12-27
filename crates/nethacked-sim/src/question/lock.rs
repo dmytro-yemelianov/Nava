@@ -2,12 +2,13 @@
 //! their state, their prompts and their answers.
 
 use nethacked_arena::ItemId;
-use nethacked_core::{energy::NORMAL_SPEED, Reply};
+use nethacked_core::{energy::NORMAL_SPEED, ActionAst, Reply};
 use nethacked_i18n::Messages;
 use nethacked_types::{Coord, Locale};
 use serde::{Deserialize, Serialize};
 
 use super::{PendingQuestion, QuestionKind, QuestionView};
+use crate::cmdq::{Cq, Queued};
 use crate::events::GameEvent;
 use crate::world::{say, SimulationWorld};
 
@@ -28,7 +29,17 @@ pub struct LockQuestion {
 pub enum LockStage {
     /// `pick_lock` over the box `b`, with the tool `pick`; `auto` for
     /// autounlock, which asks of one box only.
-    Box { pick: ItemId, b: ItemId, auto: bool },
+    Box {
+        pick: Option<ItemId>,
+        b: ItemId,
+        auto: bool,
+    },
+    /// Autounlock's untrap of the box `b`, before its lock.
+    CheckBox { pick: Option<ItemId>, b: ItemId },
+    /// Its untrap of the door `at`, which `doapply` asks about too.
+    CheckDoor { pick: ItemId, at: Coord, auto: bool },
+    /// `doopen_indir`: autounlock's kick at the door `at`.
+    Kick { at: Coord },
     /// `pick_lock` at the door `at`.
     Door { pick: ItemId, at: Coord },
     /// `picklock`: disarm the trap that the magic key found?
@@ -42,12 +53,13 @@ impl LockQuestion {
     /// door are others.
     fn applied(&self, locale: Locale) -> Option<ItemId> {
         match self.stage {
-            LockStage::Box { pick, auto, .. } => (!auto).then_some(pick),
+            LockStage::Box { pick, auto, .. } => pick.filter(|_| !auto),
+            LockStage::CheckDoor { pick, auto, .. } => (!auto).then_some(pick),
             LockStage::Door { pick, .. } => [true, false]
                 .iter()
                 .any(|locked| self.prompt == Messages::lock_or_unlock_it(*locked, locale))
                 .then_some(pick),
-            LockStage::Disarm | LockStage::Force { .. } => None,
+            _ => None,
         }
     }
 
@@ -102,6 +114,17 @@ impl SimulationWorld {
                 self.scheduler.hero_act(q.spent);
                 return events;
             }
+            LockStage::CheckBox { .. } | LockStage::CheckDoor { .. } if !quit => {
+                return self.answer_check(q, yes, events);
+            }
+            LockStage::Kick { at } => {
+                self.kick_next(yes.then_some(at));
+                !yes && self.dizzy()
+            }
+            // decided against the box: with a tool of autounlock no time passes
+            LockStage::Box {
+                pick: None, auto, ..
+            } if !yes && !quit => auto,
             LockStage::Box { pick, b, auto } if yes => {
                 self.pick_this_box(pick, b, auto, &mut events) != 0
             }
@@ -124,6 +147,45 @@ impl SimulationWorld {
         };
         if (took || spoke) && !q.moving {
             self.scheduler.hero_act(NORMAL_SPEED);
+        }
+        events
+    }
+
+    /// The kick she agreed to is the next command and takes its own time.
+    // C: part of lock.c doopen_indir
+    fn kick_next(&mut self, at: Option<Coord>) {
+        if let Some(at) = at {
+            self.cmdq_add(Cq::Canned, Queued::Action(ActionAst::Kick(at)));
+        }
+    }
+
+    /// The answer to "Check .. for a trap?": yes looks for it, no goes on to
+    /// the lock.
+    // C: lock.c pick_lock
+    fn answer_check(
+        &mut self,
+        q: LockQuestion,
+        yes: bool,
+        mut events: Vec<GameEvent>,
+    ) -> Vec<GameEvent> {
+        let (here, moving) = (self.hero_coord(), q.moving);
+        let took = match q.stage {
+            LockStage::CheckBox { b, .. } if yes => self.untrap(false, here, Some(b), &mut events),
+            LockStage::CheckBox { pick, b } => self.ask_box_lock(pick, b, true),
+            LockStage::CheckDoor { at, .. } if yes => {
+                self.untrap_locked_door(at, &mut events);
+                1 // even if no trap found
+            }
+            LockStage::CheckDoor { pick, at, auto } => {
+                self.ask_door_lock(pick, at, auto, &mut events)
+            }
+            _ => 0,
+        };
+        match &mut self.pending {
+            Some(PendingQuestion::Lock(q)) => q.moving = moving,
+            Some(PendingQuestion::Untrap(q)) => q.moving = moving,
+            _ if took != 0 && !moving => self.scheduler.hero_act(NORMAL_SPEED),
+            _ => {}
         }
         events
     }

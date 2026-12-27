@@ -432,3 +432,18 @@ fn terrain_genocided_and_a_meal_off_the_floor_are_played_by_keys() {
     pending(&mut s, "y");
     assert!(s.pending_question().is_none());
 }
+
+// C: cmd.c getdir; zap.c dozap
+#[test]
+fn a_stray_key_at_a_zap_costs_the_charge() {
+    let mut s = session(
+        Locale::En,
+        r#"{"items":[{"name":"wand of striking","spe":5}]}"#,
+    );
+    let wand = letter(&s, "wand");
+    let turn = s.world().scheduler.turn;
+    let played = typed(&mut s, 'z', &format!("{wand}x"));
+    let said = played.messages.join("|");
+    assert!(said.contains("glows and fades."), "{said}");
+    assert_eq!(s.world().scheduler.turn, turn + 1);
+}

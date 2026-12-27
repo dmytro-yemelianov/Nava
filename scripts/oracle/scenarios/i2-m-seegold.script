@@ -1,0 +1,15 @@
+; i2-m-seegold: m * for the gear
+@turns
+@want menu 
+yn-default n
+setup
+identify
+probe
+log on
+key w
+yn a
+key m
+key )
+key \e
+log off
+probe

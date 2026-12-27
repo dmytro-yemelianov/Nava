@@ -357,6 +357,20 @@ maybe_wail = { rust = "SimulationWorld::maybe_wail", seen = "crates/nethacked-si
 see_monster_closeup = { rust = "SimulationWorld::see_monster_closeup", seen = "crates/nethacked-sim/src/mtravel/notice.rs see_monster_closeup" }
 tunesuffix = { rust = "tunesuffix", seen = "crates/nethacked-sim/src/overview/print.rs tunesuffix" }
 artifact_score = { rust = "SimulationWorld::artifact_points", seen = "crates/nethacked-sim/src/identify.rs artifact_points" }
+# From the `map:` lines of report W1W2
+help_dir = { rust = "SimulationWorld::no_direction", seen = "crates/nethacked-sim/src/question/help_dir.rs help_dir" }
+handle_tip = { rust = "SimulationWorld::handle_tip", seen = "crates/nethacked-sim/src/tips.rs handle_tip" }
+better_not_take_that_off = { rust = "SimulationWorld::better_not_take_that_off", seen = "crates/nethacked-sim/src/wear/gloves.rs better_not_take_that_off" }
+carrying_stoning_corpse = { rust = "SimulationWorld::carrying_stoning_corpse", seen = "crates/nethacked-sim/src/wear/gloves.rs carrying_stoning_corpse" }
+reroll_menu = { rust = "SimulationWorld::reroll_menu", seen = "crates/nethacked-sim/src/u_init/roleplay.rs reroll_menu" }
+pauper_reinit = { rust = "SimulationWorld::pauper_reinit", seen = "crates/nethacked-sim/src/u_init/roleplay.rs pauper_reinit" }
+welcome = { rust = "SimulationWorld::welcome", seen = "crates/nethacked-sim/src/greeting.rs welcome" }
+enter_explore_mode = { rust = "SimulationWorld::enter_explore_mode", seen = "crates/nethacked-sim/src/question/debug.rs enter_explore_mode" }
+paranoid_ynq = { rust = "SimulationWorld::paranoid_ynq", seen = "crates/nethacked-sim/src/question/word.rs paranoid_ynq" }
+# From the `map:` lines of report Y2
+gather_locs = { rust = "SimulationWorld::gather_locs_in_view", seen = "crates/nethacked-sim/src/getpos.rs gather_locs_in_view" }
+# From the `map:` lines of report F1
+doset = { rust = "SimulationWorld::ask_options", seen = "crates/nethacked-sim/src/question/options.rs ask_options" }
 
 [call]
 # M4 object state (X1)
@@ -751,7 +765,7 @@ rndorcname = { rust = "self.rndorcname()", seen = "crates/nethacked-sim/src/dig/
 scatter = { rust = "self.scatter(Coord::new_unchecked({0} as usize, {1} as usize), {2}, {3}, {4}, events)", seen = "crates/nethacked-sim/src/dig/scatter.rs scatter" }
 movobj = { rust = "self.movobj({0}, Coord::new_unchecked({1} as usize, {2} as usize), events)", seen = "crates/nethacked-sim/src/dig/push.rs movobj" }
 revive_nasty = { rust = "self.revive_nasty(Coord::new_unchecked({0} as usize, {1} as usize), {2}, events)", seen = "crates/nethacked-sim/src/dig/boulder.rs revive_nasty" }
-autopick_testobj = { rust = "self.autopick_testobj({0}, {1})", seen = "crates/nethacked-sim/src/dig/boulder.rs autopick_testobj" }
+autopick_testobj = { rust = "self.autopick_testobj({0}, {1})", seen = "crates/nethacked-sim/src/pickup/autopick.rs autopick_testobj" }
 # From the `map:` lines of report L1T4
 doopen = { rust = "self.handle_open_door({0})", seen = "crates/nethacked-sim/src/lock/door.rs handle_open_door" }
 mbodypart = { rust = "self.her_parts({1})", seen = "crates/nethacked-sim/src/untrap/help.rs her_parts" }

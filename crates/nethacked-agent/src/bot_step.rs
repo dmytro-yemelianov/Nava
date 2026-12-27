@@ -153,7 +153,7 @@ fn step(tape: &mut Tape, world: &mut SimulationWorld, action: ActionAst) -> Vec<
         let reply = match question.kind {
             _ if music => Reply::Quit,
             _ if adds => Reply::No,
-            QuestionKind::YesNoQuit => Reply::Yes,
+            QuestionKind::YesNoQuit | QuestionKind::YesNoAllQuit => Reply::Yes,
             QuestionKind::YesNo if climbs => Reply::Yes,
             QuestionKind::YesNo => Reply::No,
             QuestionKind::Text | QuestionKind::Menu | QuestionKind::Position => Reply::Quit,

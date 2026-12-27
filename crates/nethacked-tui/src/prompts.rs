@@ -182,14 +182,13 @@ fn item_step(c: Option<char>) -> PromptStep {
     }
 }
 
-// C: cmd.c getdir
+// C: cmd.c getdir (QUITCHARS leave; another key is told it is no direction)
 fn direction_step(c: Option<char>) -> PromptStep {
     match c {
-        Some('?') => PromptStep::Ignore,
-        Some(c) => {
-            PromptStep::Answer(direction_for_key(c).map_or(Answer::Cancel, Answer::Direction))
-        }
-        None => PromptStep::Answer(Answer::Cancel),
+        Some(' ') | None => PromptStep::Answer(Answer::Cancel),
+        Some(c) => PromptStep::Answer(
+            direction_for_key(c).map_or_else(|| Answer::Text(c.into()), Answer::Direction),
+        ),
     }
 }
 
@@ -261,8 +260,9 @@ mod tests {
         assert_eq!(answer_for_key(&d, k('s')), dir(Direction::None));
         assert_eq!(answer_for_key(&d, k('<')), dir(Direction::Up));
         assert_eq!(answer_for_key(&d, k('>')), dir(Direction::Down));
-        assert_eq!(answer_for_key(&d, k('?')), PromptStep::Ignore);
-        assert_eq!(answer_for_key(&d, k('x')), answer(Answer::Cancel));
+        // the app shows C's help for it and asks again
+        assert_eq!(answer_for_key(&d, k('?')), answer(Answer::Text("?".into())));
+        assert_eq!(answer_for_key(&d, k('x')), answer(Answer::Text("x".into())));
         assert_eq!(answer_for_key(&d, k(' ')), answer(Answer::Cancel));
         assert_eq!(
             answer_for_key(&d, code(KeyCode::Enter)),

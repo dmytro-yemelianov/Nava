@@ -24,17 +24,22 @@ use nethacked_core::{ActionAst, Reply};
 use serde::{Deserialize, Serialize};
 
 use crate::events::GameEvent;
+use crate::pickup::AutoRun;
 use crate::world::SimulationWorld;
 
 mod annotate;
+mod ask;
 mod attack;
 mod call;
 mod candle;
 pub(crate) mod charge;
 mod climb;
+mod debug;
 mod direction;
 mod feature;
+mod fits;
 mod getobj;
+mod help_dir;
 mod identify;
 mod items;
 mod lift;
@@ -43,11 +48,13 @@ mod loot;
 mod magic;
 mod monster;
 mod music;
+mod options;
 mod pages;
 mod pay;
 mod pay_damage;
 mod position;
 mod priest;
+pub(crate) mod repeat;
 mod sell;
 mod teleport;
 mod tip;
@@ -55,15 +62,22 @@ mod trap;
 pub(crate) mod untrap;
 mod wish;
 mod wish_history;
+mod word;
 
 pub use crate::untrap::GetobjOk;
 pub use annotate::AnnotateQuestion;
+
+/// C `QBUFSZ` (global.h).
+pub(crate) const QBUFSZ: usize = 128;
+pub use ask::{AskForm, AskQuestion, Said, Then};
 pub use attack::{Asker, AttackQuestion};
 pub use call::CallQuestion;
 pub use candle::CandleQuestion;
 pub use charge::ChargeQuestion;
 pub(crate) use charge::CHARGE;
 pub use climb::ClimbQuestion;
+pub use debug::DebugAsk;
+pub(crate) use direction::{dir_key, way_of};
 pub use direction::{Aim, DirectionQuestion};
 pub use feature::{FeatureAsked, FeatureQuestion};
 pub(crate) use getobj::{Chosen, Getobj};
@@ -71,13 +85,14 @@ pub use identify::IdentifyQuestion;
 pub(crate) use identify::Identifying;
 pub(crate) use items::DESTROY_ARMOR;
 pub use items::{FloorStep, ItemsAsk, ItemsQuestion};
-pub(crate) use items::{FLOOR_EAT, FLOOR_TIN, OPEN_TIN};
+pub(crate) use items::{FLOOR_EAT, FLOOR_OFFER, FLOOR_TIN, OPEN_TIN};
 pub use lift::LiftQuestion;
 pub use lock::{LockQuestion, LockStage};
 pub use loot::{LootQuestion, LootRun, LootStage, LootStep, StashRest};
 pub use magic::{BrowseView, MagicAsk, MagicQuestion};
 pub use monster::{MonsterQuestion, MonsterStage, Resume, Seduction, Undress};
 pub use music::{MusicQuestion, MusicStage};
+pub(crate) use options::row_letter;
 pub use pages::{PagesAsk, PagesQuestion};
 pub use pay::PayQuestion;
 pub(crate) use pay::{BillStatus, SortBillItem};
@@ -91,6 +106,7 @@ pub use tip::{TipQuestion, TipStage};
 pub use trap::{TrapQuestion, TrapStage};
 pub use untrap::{UntrapQuestion, UntrapStage};
 pub use wish::{WishGiver, WishQuestion};
+pub use word::WholeWord;
 
 /// One offered object of a menu question.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -117,6 +133,8 @@ pub enum PendingQuestion {
     Call(CallQuestion),
     /// do.c `doup` on the first level.
     Climb(ClimbQuestion),
+    /// A yes/no question, a line or a menu, with its continuation.
+    Ask(AskQuestion),
     /// uhitm.c `attack_checks` before a peaceful monster.
     Attack(AttackQuestion),
     /// A question in the monsters' part of a turn: minion.c `bribe`, mhitu.c
@@ -171,6 +189,8 @@ pub enum QuestionKind {
     YesNo,
     /// Yes, no or quit (`yn_function` with "ynq").
     YesNoQuit,
+    /// Yes, no, all or quit (`nyaq`).
+    YesNoAllQuit,
     /// A line of text (`getlin`).
     Text,
     /// A menu of objects (`select_menu`).
@@ -198,13 +218,14 @@ pub struct QuestionView {
 impl SimulationWorld {
     /// The question the hero must answer, if any.
     pub fn pending_question(&self) -> Option<QuestionView> {
-        Some(match self.pending.as_ref()? {
+        let view = match self.pending.as_ref()? {
             PendingQuestion::Lift(q) => q.view(),
             PendingQuestion::Identify(q) => q.view(),
             PendingQuestion::Wish(q) => q.view(),
             PendingQuestion::Call(q) => q.view(),
             PendingQuestion::Climb(q) => q.view(),
             PendingQuestion::Attack(q) => q.view(),
+            PendingQuestion::Ask(q) => q.view(),
             PendingQuestion::Monster(q) => q.view(),
             PendingQuestion::PayDamage(q) => q.view(),
             PendingQuestion::Pay(q) => q.view(),
@@ -226,7 +247,8 @@ impl SimulationWorld {
             PendingQuestion::Magic(q) => q.view(),
             PendingQuestion::Items(q) => q.view(),
             PendingQuestion::Pages(q) => q.view(),
-        })
+        };
+        Some(self.view_in_words(view))
     }
 
     /// The ordering rule of a pending question, ahead of any state change
@@ -262,9 +284,14 @@ impl SimulationWorld {
         | Some(PendingQuestion::Identify(IdentifyQuestion { spent, .. }))
         | Some(PendingQuestion::Climb(ClimbQuestion { spent, .. }))
         | Some(PendingQuestion::Attack(AttackQuestion { spent, .. }))
+        | Some(PendingQuestion::Ask(AskQuestion { spent, .. }))
         | Some(PendingQuestion::PayDamage(PayDamageQuestion { spent, .. }))
         | Some(PendingQuestion::Pay(PayQuestion { spent, .. }))
         | Some(PendingQuestion::Priest(PriestQuestion { spent, .. }))
+        | Some(PendingQuestion::Lift(LiftQuestion {
+            auto: Some(AutoRun { spent, .. }),
+            ..
+        }))
         | Some(PendingQuestion::Position(PositionQuestion { spent, .. }))
         | Some(PendingQuestion::Teleport(TeleportQuestion { spent, .. }))
         | Some(PendingQuestion::Lock(LockQuestion { spent, .. }))
@@ -282,6 +309,26 @@ impl SimulationWorld {
 
     /// The answer to the pending question, taken by the card's own file.
     pub(crate) fn take_answer(&mut self, reply: Reply) -> Vec<GameEvent> {
+        let reply = match self.word_as_reply(reply) {
+            Ok(reply) => reply,
+            Err(asked_again) => return asked_again,
+        };
+        // the key that picked a square is kept aside for who wants it
+        let reply = match reply {
+            Reply::Pick(at, key) => {
+                self.move_ctx.picked = key;
+                Reply::Position(at)
+            }
+            Reply::Position(at) => {
+                self.move_ctx.picked = Default::default();
+                Reply::Position(at)
+            }
+            Reply::Text(key) => match self.helped_to_a_direction(&key) {
+                Some(events) => return events,
+                None => Reply::Text(key),
+            },
+            reply => reply,
+        };
         match self.pending {
             None => Vec::new(),
             Some(PendingQuestion::Wish(_)) => self.answer_wish(reply),
@@ -294,6 +341,7 @@ impl SimulationWorld {
             Some(PendingQuestion::Identify(_)) => self.answer_identify(reply),
             Some(PendingQuestion::Climb(_)) => self.answer_climb(reply),
             Some(PendingQuestion::Attack(_)) => self.answer_attack(reply),
+            Some(PendingQuestion::Ask(_)) => self.answer_ask(reply),
             Some(PendingQuestion::Monster(_)) => self.answer_monster(reply),
             Some(PendingQuestion::PayDamage(_)) => self.answer_pay_damage(reply),
             Some(PendingQuestion::Pay(_)) => self.answer_pay(reply),

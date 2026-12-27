@@ -10,157 +10,18 @@ use nethacked_data::WandDir;
 use nethacked_i18n::Messages;
 use nethacked_sim::{invletter_value, ActionAst, GameEvent, SimulationWorld};
 use nethacked_types::{Direction, ItemClass, Locale};
-use serde::{Deserialize, Serialize};
 
 use crate::commands::ZAP_ENERGY;
 use crate::count::repeats;
 use crate::getobj::{ask_item, carried, carried_ids, Answers, Fit, ItemPick, ItemQuery};
 use crate::session::{observe_world, AgentSession};
 
+mod frontend;
+mod kinds;
+mod prefix;
 mod prompt;
+pub use kinds::Command;
 pub use prompt::{Answer, EndSummary, ItemChoice, MenuItem, MenuMode, Prompt, PromptKind, Reply};
-
-/// A player command, as the keys of the C command table name them.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(rename_all = "lowercase")]
-pub enum Command {
-    Move(Direction),
-    Wait,
-    Search,
-    Pickup,
-    Drop,
-    Wield,
-    /// C `doswapweapon`.
-    Swap,
-    /// C `dotwoweapon`.
-    TwoWeapon,
-    Wear,
-    PutOn,
-    TakeOff,
-    /// C `doddoremarm`.
-    TakeOffAll,
-    Remove,
-    Quaff,
-    /// C `dodip`.
-    Dip,
-    /// C `dosit` (`#sit`, M-s).
-    Sit,
-    /// C `doforce` (`#force`, M-f).
-    Force,
-    /// C `doloot` (`#loot`, M-l).
-    Loot,
-    /// C `dotip` (`#tip`, M-T).
-    Tip,
-    /// C `dotelecmd` (`#teleport`, ^T).
-    Teleport,
-    Read,
-    Eat,
-    Apply,
-    Rub,
-    Zap,
-    Fire,
-    /// C `dothrow`.
-    Throw,
-    Kick,
-    /// C `do_fight` (`F`): the way is asked, C takes it as the next key.
-    Fight,
-    Open,
-    Close,
-    Untrap,
-    /// C `doidtrap` (`^`, "showtrap").
-    ShowTrap,
-    Engrave,
-    Pray,
-    Pay,
-    /// C `dotalk` (M-c), `do_run` (`G`), `do_rush` (`g`), `do_run_<dir>` (a shifted walk key),
-    /// `dotravel` (`_`), `doretravel` (`^_`) and `dotypeinv` with `u` (the shop's bill).
-    Chat,
-    Run,
-    Rush,
-    ShiftMove(Direction),
-    Travel,
-    Retravel,
-    InventoryBill,
-    Offer,
-    /// C `doinvoke` (`#invoke`, M-i).
-    Invoke,
-    /// Eat what lies here (C `floorfood`).
-    #[serde(rename = "eat_here")]
-    EatHere,
-    /// Tin what lies here.
-    #[serde(rename = "tin_here")]
-    TinHere,
-    /// C `doterrain` (`#terrain`).
-    Terrain,
-    /// C `dogenocided` (`#genocided`).
-    Genocided,
-    /// C `doattributes` (`^X`).
-    Attributes,
-    /// C `doconduct` (`#conduct`).
-    Conduct,
-    /// C `dovanquished` (`#vanquished`).
-    Vanquished,
-    /// C `do_gamelog` (`#chronicle`).
-    Chronicle,
-    Up,
-    Down,
-    Cast,
-    /// C `dojump` (`#jump`, M-j): the engine asks where.
-    Jump,
-    /// C `doturn` (`#turn`, M-t).
-    Turn,
-    /// C `dovspell` (`+`, "showspells"): the known spells.
-    KnownSpells,
-    Quiver,
-    /// C `enhance_weapon_skill`.
-    Enhance,
-    Ride,
-    /// C `domonability` (`#monster`, M-m).
-    Monster,
-    Inventory,
-    /// C `dodiscovered` (`\`, "known").
-    Discoveries,
-    /// C `doclassdisco` (`` ` ``, "knownclass").
-    ClassDiscoveries,
-    /// C `docallcmd` (`C`, "call").
-    Call,
-    /// C `docallcmd` (`#name`, M-n).
-    Name,
-    /// C `dooverview` (`^O`).
-    Overview,
-    /// C `donamelevel` (`#annotate`, M-A).
-    Annotate,
-    /// C `doorganize` (`#adjust`, M-a).
-    Adjust,
-    /// C `dotypeinv` (`I`, "inventtype").
-    InventType,
-    Look,
-    Glance,
-    WhatIs,
-    PrevMsg,
-    /// C `doprinuse`: everything worn or wielded.
-    SeeAll,
-    /// C `doprwep`.
-    SeeWeapon,
-    /// C `doprarm`.
-    SeeArmor,
-    /// C `doprring`.
-    SeeRings,
-    /// C `dopramulet`.
-    SeeAmulet,
-    /// C `doprtool`.
-    SeeTools,
-    /// C `dosave`.
-    Save,
-    /// C `#quit` (`end.c done2`).
-    Quit,
-    /// Continue the end flow (C `done` disclosure).
-    Disclose,
-    /// Answer the question the engine waits on (`pending_question`).
-    Answer,
-    /// A count digit, 0 to 9 (C `cmd.c parse`, number_pad off).
-    Count(u8),
-}
 
 /// The inventory letter of a carried index: `a`-`z`, `A`-`Z`, then `#`
 /// (C `NOINVSYM`).
@@ -208,18 +69,34 @@ impl AgentSession {
         if let Command::Count(digit) = cmd {
             return self.count_digit(digit);
         }
+        if cmd == Command::Reqmenu && self.pending_question().is_none() {
+            return self.menu_prefix_typed();
+        }
         self.follow_clock();
+        if let Some(refused) = self.refuse_prefixed(&cmd) {
+            return refused;
+        }
         // C is blocked inside the question: only its answer is read.
         if cmd != Command::Answer {
             if let Some(q) = self.pending_question() {
                 return refuse(q.text);
             }
         }
+        match cmd {
+            Command::Options => return self.open_options(),
+            Command::OptionsFull => {
+                self.menu_prefix = true;
+                return self.open_options();
+            }
+            Command::ExtendedList => return self.extended_list(),
+            _ => {}
+        }
         let count = std::mem::take(&mut self.count);
         let repeat = if repeats(&cmd, answers) { count } else { 0 };
         self.prefix = count;
         let mut reply = self.run(cmd, answers, repeat);
         self.drop_asked_line(&mut reply);
+        self.sync_drawn();
         self.prefix = 0;
         if matches!(reply, Reply::Ask(_)) {
             self.count = count;
@@ -234,7 +111,21 @@ impl AgentSession {
         if !cursor.is_spent() {
             return refuse("");
         }
-        match plan {
+        let stray = cursor.stray.take().map(|key| self.stray_direction(&key));
+        // the prefix holds for the command it was typed before, not while it asks
+        let requested = match plan {
+            Err(Reply::Ask(_)) => false,
+            _ => std::mem::take(&mut self.menu_prefix),
+        };
+        // a queued step's lines were printed before the direction was asked
+        let queued = matches!(plan, Ok(Plan::Queue { .. }));
+        if let Some(said) = stray.as_ref().filter(|_| !queued) {
+            self.remember_events(said);
+        }
+        let reply = match plan {
+            Ok(Plan::Act(action)) if requested => {
+                self.act_counted(ActionAst::Request(Box::new(action)), count)
+            }
             Ok(Plan::Act(action)) => self.act_counted(action, count),
             Ok(Plan::Queue { steps, shotlimit }) => self.act_queue(steps, shotlimit),
             Ok(Plan::Tell(messages)) => {
@@ -256,6 +147,10 @@ impl AgentSession {
             },
             Ok(Plan::Quit) => self.quit(),
             Err(reply) => self.remember(reply, cursor.said()),
+        };
+        match stray {
+            Some(events) => self.with_stray(events, reply, queued),
+            None => reply,
         }
     }
 
@@ -332,6 +227,7 @@ impl AgentSession {
             | Command::Run
             | Command::Rush
             | Command::ShiftMove(_)
+            | Command::RushMove(_)
             | Command::Travel
             | Command::Retravel
             | Command::InventoryBill => self.talk_or_travel(cmd, answers),
@@ -340,13 +236,14 @@ impl AgentSession {
             Command::Discoveries => self.discoveries(answers),
             Command::ClassDiscoveries => self.class_discoveries(answers),
             Command::Call | Command::Name => self.call_or_name(answers),
-            Command::Overview => self.overview(answers),
-            Command::Annotate => act(ActionAst::Annotate),
+            Command::Annotate if !self.menu_prefix => act(ActionAst::Annotate),
+            Command::Overview | Command::Annotate => self.overview(answers),
+            Command::Showgold => self.show_gold(answers),
             Command::InventType => self.type_inventory(answers),
             Command::PrevMsg => Ok(Plan::Show(self.messages())),
             Command::Look => Ok(self.look()),
             Command::Glance => self.glance(answers),
-            Command::WhatIs => self.what_is(answers),
+            Command::WhatIs => act(ActionAst::WhatIs),
             Command::Save => self.ask_save(answers),
             Command::Quit => self.ask_quit(answers),
             Command::Disclose => self.disclose(answers),
@@ -377,7 +274,9 @@ impl AgentSession {
         }
         Ok(match ask_direction("zap", self.world().locale, answers)? {
             Some(dir) => zap(dir),
-            None => Plan::Act(ActionAst::CancelZapSelection),
+            None => Plan::Act(ActionAst::ZapNowhere {
+                item_index: index as u32,
+            }),
         })
     }
 }
@@ -423,7 +322,12 @@ pub(crate) fn ask_direction_of(
     text: &str,
     answers: &mut Answers,
 ) -> Result<Option<Direction>, Reply> {
-    match answers.take() {
+    let mut answer = answers.take();
+    // C: cmd.c getdir shows its help for `?` and asks again
+    while matches!(answer, Some(Answer::Text(key)) if key == "?") {
+        answer = answers.take();
+    }
+    match answer {
         None => Err(Reply::Ask(Prompt {
             id: format!("getdir:{cmd}"),
             text: text.into(),
@@ -431,6 +335,11 @@ pub(crate) fn ask_direction_of(
         })),
         Some(Answer::Direction(dir)) => Ok(Some(*dir)),
         Some(Answer::Cancel) => Ok(None),
+        Some(Answer::Text(key)) => {
+            // C getdir returns 0 for it as for Escape
+            answers.stray = Some(key.clone());
+            Ok(None)
+        }
         Some(_) => Err(refuse("")),
     }
 }

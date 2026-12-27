@@ -41,7 +41,8 @@ impl SimulationWorld {
     // C: pline.c You_hear
     fn you_hear_a_meal(&self, sound: MealSound, events: &mut Vec<GameEvent>) {
         let unaware = self.unaware();
-        if !self.options.verbose || (self.h_or_e(Prop::Deaf) && !unaware) {
+        let deaf = (self.h_or_e(Prop::Deaf) && !unaware) || !self.options.acoustics;
+        if !self.options.verbose || deaf {
             return;
         }
         say(

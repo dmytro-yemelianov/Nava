@@ -1,0 +1,18 @@
+; l1b-pile: a pile and a boulder over a thing
+@turns
+@want boulder
+@cap 600
+yn-default n
+setup
+identify
+probe
+log on
+key /
+pick /
+key l
+key l
+key .
+yn n
+key \e
+log off
+probe

@@ -1,0 +1,15 @@
+; l1b-mon-quick: ; says only what it is
+@turns
+@want (?i)a lizard .*newt|newt
+@cap 600
+yn-default n
+setup
+identify
+probe
+log on
+key ;
+key l
+key l
+key .
+log off
+probe

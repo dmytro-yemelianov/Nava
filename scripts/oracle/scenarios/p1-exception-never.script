@@ -1,0 +1,20 @@
+; p1-exception-never: an exception leaves a thing; several exceptions
+@turns
+@want with some exceptions\.
+@options autopickup
+yn-default n
+setup
+set exception ">.*corpse"
+set exception ">.*elven dagger"
+set exception "<.*food ration"
+identify
+probe
+log on
+key @
+key @
+key l
+key l
+key l
+key l
+log off
+probe

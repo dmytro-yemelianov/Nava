@@ -1,0 +1,19 @@
+; i1-fireassist: fireassist wields the bow for the arrows
+@turns
+@want bow[^\n]*weapon in [^\n]*|You swap|wield
+@options autoopen
+yn-default n
+setup
+identify
+probe
+log on
+key w
+yn c
+key Q
+yn b
+key f
+yn l
+key .
+key .
+log off
+probe

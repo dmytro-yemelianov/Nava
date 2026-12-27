@@ -133,6 +133,10 @@ impl SimulationWorld {
         } else {
             (m.mon.mstrategy & STRAT_WAITMASK != 0).then_some(Still::Meditating)
         };
+        // C asks `mhidden_description` only of one that hides or is looked at in a cloud
+        let hides = m.mon.mundetected
+            || m.mon.m_ap_type != MApType::Nothing
+            || self.visible_region_at(at).is_some();
         let look = MonsterLook {
             tail: (m.coord != at).then_some(m.mon.isshk && accurate),
             attitude,
@@ -140,7 +144,7 @@ impl SimulationWorld {
             held: self.held(mon),
             still,
             leashed: m.mon.mleashed,
-            in_cloud: self.cloud_at(m.coord),
+            in_cloud: self.cloud_at(m.coord).filter(|_| hides),
             trapped_in: self.trapped_in(mon),
             hidden: self.mhidden_description(mon),
         };

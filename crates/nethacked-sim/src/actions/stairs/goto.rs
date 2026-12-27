@@ -104,6 +104,7 @@ impl SimulationWorld {
         }
         let from_depth = self.depth;
         let mydogs = self.level_is_stored((branch, depth), &left, how, events);
+        self.notice_mon_off(); // not noticing monsters yet!
         let new = self.enter_level((branch, depth), &left, how, mydogs, events);
         events.push(GameEvent::LevelChanged {
             from_depth,
@@ -111,6 +112,8 @@ impl SimulationWorld {
         });
         if self.ending.game.is_none() {
             self.arrived(new, &left, how.falling, events);
+        } else {
+            self.notice_mon_on();
         }
     }
 
@@ -178,7 +181,7 @@ impl SimulationWorld {
         self.collide_on_arrival(events);
         self.planes_move(events); // do.c:1832
         if self.vision.full_recalc {
-            self.vision_recalc(); // docrt
+            self.look_round(events); // docrt
         }
         new
     }

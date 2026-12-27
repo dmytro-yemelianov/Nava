@@ -1,0 +1,15 @@
+; p1-float-down-off: the levitation ends over things with autopickup off
+@turns
+@want You float gently.*^msg You see here
+yn-default n
+setup
+identify
+probe
+log on
+key P
+yn a
+yn r
+key l
+key R
+log off
+probe

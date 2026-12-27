@@ -437,10 +437,10 @@ fn the_clear_area_is_the_circle_cut_by_walls() {
     let mut w = open_floor(70, 21, true, at(30, 10));
     // the circle of radius 5: 5, 5, 5, 4, 3, 2 (vision.c:32)
     let size = 11 + 2 * (11 + 11 + 9 + 7 + 5);
-    let hero = w.do_clear_area(at(30, 10), 5);
+    let hero = w.do_clear_area(at(30, 10), 5, &mut Vec::new());
     assert_eq!(hero.len(), size);
     assert_eq!((hero[0], hero[size - 1]), (at(28, 5), at(32, 15)));
-    let mut other = w.do_clear_area(at(50, 10), 5);
+    let mut other = w.do_clear_area(at(50, 10), 5, &mut Vec::new());
     // her own row comes first, then the rows below
     assert_eq!((other[0], other[11]), (at(45, 10), at(50, 11)));
     assert_eq!(other.len(), size + 10);
@@ -450,7 +450,7 @@ fn the_clear_area_is_the_circle_cut_by_walls() {
     assert!(other.iter().all(|c| hero.contains(&at(c.x - 20, c.y))));
     // at the edges of the map, also with C's largest circle
     for (x, y) in [(1, 0), (1, 20), (70, 0), (70, 20)] {
-        let mut seen = w.do_clear_area(at(x, y), 15);
+        let mut seen = w.do_clear_area(at(x, y), 15, &mut Vec::new());
         seen.sort();
         seen.dedup();
         let in_hall = seen.iter().filter(|c| (1..=70).contains(&c.x)).count();
@@ -466,7 +466,7 @@ fn the_clear_area_is_the_circle_cut_by_walls() {
     for y in 0..21 {
         w.level.set_tile(at(48, y), Tile::VWALL);
     }
-    let seen = w.do_clear_area(at(50, 10), 5);
+    let seen = w.do_clear_area(at(50, 10), 5, &mut Vec::new());
     assert!(seen.contains(&at(48, 10)) && seen.iter().all(|c| c.x >= 48));
     assert!(seen.iter().any(|c| c.x == 55));
 }
@@ -475,7 +475,7 @@ fn the_clear_area_is_the_circle_cut_by_walls() {
 #[should_panic(expected = "range 16")]
 fn a_circle_larger_than_c_has_is_refused() {
     let mut w = open_floor(20, 9, true, at(3, 4));
-    w.do_clear_area(at(5, 5), 16);
+    w.do_clear_area(at(5, 5), 16, &mut Vec::new());
 }
 
 /// In a pit she sees the squares next to her, lit or not, at the edge of the

@@ -192,7 +192,6 @@ impl SimulationWorld {
     }
 
     /// The detection of what the symbol stands for, or a far place.
-    // not modelled: the player's own symbol of boulders (options, M8)
     // C: part of detect.c use_crystal_ball
     fn ball_detects(&mut self, ch: char, events: &mut Vec<GameEvent>) -> Detected {
         let ch = if ch == ']' { 'm' } else { ch }; // DEF_MIMIC_DEF, DEF_MIMIC
@@ -204,6 +203,8 @@ impl SimulationWorld {
             return self.object_detect(None, Some(class), events);
         } else if monster {
             return self.monster_detect(None, Some(ch), events);
+        } else if self.options.boulder == Some(ch) {
+            return self.object_detect(None, Some(nethacked_types::ItemClass::Rock), events);
         } else if ch == '^' {
             let detected = self.trap_detect(false, events);
             if let Detected::Nothing(line) = &detected {

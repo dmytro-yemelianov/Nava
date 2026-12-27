@@ -1,0 +1,13 @@
+; p2-class: one class, then only its things
+@turns
+@want ^msg You drop .*dagger\..*^msg You drop .*darts\.
+yn-default n
+setup
+identify
+probe
+log on
+key D
+pickrow Weapons
+pick bd
+log off
+probe

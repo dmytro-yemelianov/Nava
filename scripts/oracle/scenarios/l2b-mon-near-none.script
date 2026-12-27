@@ -1,0 +1,14 @@
+; l2b-mon-near-none: the list of nearby monsters when there is none
+@turns
+@want ^cmd pickrow nearby monsters\n(win|msg) 
+@cap 600
+yn-default n
+setup
+identify
+probe
+log on
+key /
+pickrow nearby monsters
+key \e
+log off
+probe

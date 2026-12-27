@@ -1,0 +1,13 @@
+; l1b-menu: the menu of /
+@turns
+@want cmd key /
+@cap 600
+yn-default n
+setup
+identify
+probe
+log on
+key /
+key \e
+log off
+probe

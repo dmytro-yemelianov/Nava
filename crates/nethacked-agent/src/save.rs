@@ -5,17 +5,14 @@
 
 use std::sync::Arc;
 
-use nethacked_data::roles::{race_stats, role_stats};
 use nethacked_data::ruleset::{Ruleset, RulesetRef};
-use nethacked_i18n::role_choice::role_title;
-use nethacked_i18n::{t_monster, Messages};
+use nethacked_i18n::Messages;
 use nethacked_sim::{GameEvent, LoadError, SimulationWorld};
 use nethacked_types::{Locale, Tile, COLNO, ROWNO};
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 
 use crate::command::{refuse, Answer, Plan, Prompt, PromptKind, Reply};
-use crate::endpages::lines_of_events;
 use crate::getobj::Answers;
 use crate::session::AgentSession;
 
@@ -105,7 +102,7 @@ impl AgentSession {
         for line in envelope.session.ring {
             session.ring.push(line);
         }
-        let mut greeting = welcome_back(session.world());
+        let mut greeting = session.greeted(false);
         // C restore.c:948-949: welcome(FALSE), then check_special_room(FALSE)
         let here = session.world().hero_coord();
         let events = session.world_mut().check_special_room(false, here, here);
@@ -162,67 +159,4 @@ fn open_envelope(value: Value) -> Option<Envelope> {
 /// The locale the save was made in, for its refusals; English if unknown.
 fn locale_of(value: &Value) -> Locale {
     serde_json::from_value(value["world"]["locale"].clone()).unwrap_or_default()
-}
-
-// C: allmain.c welcome(FALSE): Hello(), the name, then the race adjective and
-// the role name. C adds the alignment only after a conversion and the sex only
-// after a change; the core has neither. A hallucinating hero first hears of the
-// audience (allmain.c:869-870). A doomed one has a line of her own, and nothing
-// else (allmain.c:862-867).
-fn welcome_back(w: &SimulationWorld) -> Vec<String> {
-    if let Some(how) = w.doomed_inside() {
-        return vec![Messages::back_but_dead_inside(how, w.locale)];
-    }
-    let g = Greeting::of(w);
-    let (race, role) = (&g.race, &g.role);
-    let welcome = Messages::welcome_back(g.hello, g.name, race, role, w.locale);
-    let mut events = Vec::new();
-    w.hellish_smoke_mesg(&mut events);
-    let audience = Messages::filmed_undead_audience(w.locale);
-    let mut lines: Vec<String> = w
-        .hallucination()
-        .then(|| audience.into())
-        .into_iter()
-        .collect();
-    lines.push(welcome);
-    lines.extend(lines_of_events(events));
-    lines.extend(w.level_annotation());
-    lines
-}
-
-/// The words C's greetings (`allmain.c welcome`) name the hero by.
-pub(crate) struct Greeting<'a> {
-    /// C `Hello()`.
-    pub hello: &'static str,
-    pub name: &'a str,
-    /// C `urace.adj` (Ukrainian names the race by its noun).
-    pub race: String,
-    /// C `urole.name.f` for a female hero when the role has one, else `name.m`.
-    pub role: String,
-    /// C `genders[flags.female].adj` where `welcome(TRUE)` names it: a role
-    /// with no female name that allows both genders; else `None`.
-    pub female: Option<bool>,
-}
-
-impl<'a> Greeting<'a> {
-    pub fn of(w: &'a SimulationWorld) -> Self {
-        let loc = w.locale;
-        let player = w.arena.actors.get(w.player_id);
-        let race = race_stats(w.hero_race);
-        let female = w.hero_female();
-        let role = role_stats(w.role_name());
-        let female_name = role.and_then(|r| r.name_female);
-        let role_name = female_name.filter(|_| female).unwrap_or(w.role_name());
-        let named = role.is_some_and(|r| r.name_female.is_none() && r.both_genders);
-        Self {
-            hello: Messages::hello(w.role_name(), loc),
-            name: player.map_or("", |p| p.name.as_str()),
-            race: match loc {
-                Locale::En => race.adjective.into(),
-                Locale::Uk => t_monster(race.noun, loc),
-            },
-            role: role_title(role_name, loc),
-            female: named.then_some(female),
-        }
-    }
 }

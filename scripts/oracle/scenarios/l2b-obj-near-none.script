@@ -1,0 +1,14 @@
+; l2b-obj-near-none: the list of nearby objects when there is none
+@turns
+@want ^cmd pickrow nearby objects\nmsg 
+@cap 600
+yn-default n
+setup
+identify
+probe
+log on
+key /
+pickrow nearby objects
+key \e
+log off
+probe

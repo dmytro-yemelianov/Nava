@@ -18,15 +18,6 @@ use crate::sight::UTrapType;
 use crate::world::{say, SimulationWorld};
 use nethacked_types::{Coord, DamageType, Tile, COLNO, MAXULEV, ROWNO};
 
-/// C `struct tin_info` (context.h:39-43); C's `o_id` finds the tin again
-/// after a save, the id here survives one.
-#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
-pub struct TinInfo {
-    pub tin: Option<nethacked_arena::ItemId>,
-    pub usedtime: i32,
-    pub reqtime: i32,
-}
-
 /// C `struct engrave_info` (context.h:77-85).
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
 pub struct EngraveInfo {
@@ -71,7 +62,7 @@ pub struct MoveLoop {
     /// C `svc.context.victual`: the meal under way or left off.
     pub victual: crate::eat::Victual,
     /// C `svc.context.tin`: the tin being opened.
-    pub tin: TinInfo,
+    pub tin: crate::eat::TinInfo,
     /// C `svc.context.engraving`: the writing under way.
     pub engraving: EngraveInfo,
     /// C `ga.afternmv` when it is none of the armor's, `unfaint` and the
@@ -81,6 +72,15 @@ pub struct MoveLoop {
     pub turn_rest: Option<crate::turn_rest::TurnRest>,
     /// The rest of a prayer while a question asked in it waits.
     pub prayer_rest: Option<crate::turn_rest::PrayerRest>,
+    /// The game is new, and its player not yet welcomed.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub new_game: bool,
+    /// What this run of the program has told once.
+    #[serde(skip)]
+    pub told_once: crate::help::ToldOnce,
+    /// The map as `mention_map` last told of it.
+    #[serde(skip)]
+    pub map_told: Option<crate::a11y::MapTold>,
     /// A question of the hero's own command waited when the turn began: it
     /// does not stop the turn.
     #[serde(skip)]
@@ -109,10 +109,9 @@ pub struct MoveLoop {
     /// she can act (C never saves it).
     #[serde(skip)]
     pub mvl_change: Option<FormChange>,
-    /// C's `CQ_CANNED` queue, as far as `dorub` fills it: the object to rub once it is
-    /// wielded (C queues its letter). C clears the queue when it saves the game (save.c:1132).
+    /// C's command queues. C clears them when it saves the game (save.c:1132).
     #[serde(skip)]
-    pub canned_rub: Option<nethacked_arena::ItemId>,
+    pub queue: crate::cmdq::CommandQueue,
     /// C `gl.loot_reset_justpicked`: the first thing `#loot` takes clears the marks of what
     /// was just picked up (C never saves it).
     #[serde(skip)]
@@ -153,6 +152,7 @@ impl SimulationWorld {
         let _ = self.rnd(9000);
         self.set_wear(None, &mut Vec::new()); // for the side effects of the kit
         self.reset_justpicked();
+        self.first_pickup();
         self.moveloop.seer_turn = u64::from(self.rnd(30));
     }
 
@@ -275,7 +275,7 @@ impl SimulationWorld {
             self.see_monsters(events); // allmain.c:457, 467
         }
         if self.vision.full_recalc {
-            self.vision_recalc(); // allmain.c:470
+            self.look_round(events); // allmain.c:470
         }
         self.m_everyturn_effect(self.player_id, events); // allmain.c:481
     }

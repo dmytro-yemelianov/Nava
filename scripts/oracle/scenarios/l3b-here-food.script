@@ -1,0 +1,14 @@
+; l3b-here-food: food on the floor
+@turns
+@want ^menu Eat
+@cap 900
+yn-default n
+setup
+identify
+probe
+log on
+key #
+ext herecmdmenu
+key \e
+log off
+probe

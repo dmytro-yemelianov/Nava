@@ -20,11 +20,13 @@ mod hero;
 mod identifying;
 pub mod imagined;
 mod invent;
+mod item_deeds; // the menu of what to do with an object (M8b I2)
 mod monmove;
 pub mod monnam;
 mod monster_lines;
 mod moon;
 pub mod naming;
+mod pack_lines; // `$`, `#wipe`, belongings, the prefix `m` (M8b I2)
 pub use naming::NameWhat;
 pub use religion::glow::{AltarWater, GlowingRing, HeroGlow};
 pub use religion::offering::{OfferLine, Rite, Turning};
@@ -39,6 +41,7 @@ mod status;
 mod weapon_prompts;
 mod weapons;
 mod wish;
+pub mod words;
 mod worn_menus;
 
 pub use counts::{currency, hallucinated_currency, CURRENCIES};
@@ -61,16 +64,17 @@ pub use equipment::{CannotLoot, Fixture, HornGift, LiftFrom, LootRow, SpillEnd, 
 pub use equipment::{LootAt, LootBack}; // #loot towards a direction
 pub use gait::Gait;
 pub use hero::{
-    ArtiBlow, BallLine, Brand, Candles, CantSetTrap, ChangeLine, Conveyed, DeadInside, DropsFrom,
-    EggBlow, Eyewear, FigurineLine, FigurineSet, FoodToolLine, FormLine, GlobLine, Glowing,
-    HatchedFrom, Hides, HolyDrink, InvokeLine, LightAt, MarkedLine, MbVerb, MealLine, MealRisk,
-    Nausea, NoSuchClass, PulledOutOf, Pushed, Sailor, Seared, Splash, StairPassage, StickyEscape,
-    Streak, Taste, TinLine, TinMeat, ToolLine, TrapWork, VomitLine, WontBeHeld,
+    ArtiBlow, BallLine, Brand, Candles, CantSetTrap, ChangeLine, Conveyed, DeadInside, DebugLine,
+    DropsFrom, EggBlow, Eyewear, FigurineLine, FigurineSet, FoodToolLine, FormLine, GlobLine,
+    Glowing, HatchedFrom, Hides, HolyDrink, InvokeLine, LightAt, MarkedLine, MbVerb, MealLine,
+    MealRisk, Nausea, NoSuchClass, PulledOutOf, Pushed, Sailor, Seared, Splash, StairPassage,
+    StickyEscape, Streak, Taste, TinLine, TinMeat, ToolLine, TrapWork, VomitLine, WontBeHeld,
 };
 pub use hero::{CantHide, GazeLine, HeroFound, Hiding, PowerLine}; // #monster
 pub use identifying::{GemGift, Reappears};
 pub use imagined::Imagined;
 pub use invent::Adjusted;
+pub use item_deeds::{ApplyTo, ItemDeed, ReadWhat, Which, WornKind};
 pub use monster_lines::MirrorSelf; // the mirror (M7a W1)
 pub use monster_lines::Wail; // what a hero near her death is told (M7c Y3)
 pub use monster_lines::{next_boulder, BarSound, BoulderPlug, GateStr, Muffled, PastBoulder};
@@ -114,6 +118,7 @@ pub use monster_lines::{ForYou, Honorific, PriceFor, UsageFee};
 pub use monster_lines::{
     Futile, GrabTarget, HiddenUnder, HitVerb, Lunge, MimicLook, MmVerb, Smile, SwingVerb, WildMiss,
 };
+pub use monster_lines::{GetposGoal, MovedWhere, Tip, WallLine}; // `mention_walls`, the tips (M8b W1)
 pub use monster_lines::{GodRoar, GuardSays, PriestThanks, VaultLine};
 pub use monster_lines::{
     HeldByPet, LeashLine, LeashedTo, MagicSound, NoLeash, WhistleLine, Whistled,
@@ -131,7 +136,7 @@ pub use monster_lines::{SitLine, ThroneLine}; // sitting (F2)
 pub use nethacked_types::Locale;
 use nethacked_types::{Alignment, BranchId};
 pub use objnam::WornPhrase;
-pub use pager::StuckIn;
+pub use pager::{InSight, RoomKnown, StuckIn};
 pub use weapon_prompts::Stack;
 pub use weapons::{
     BlowVerb, BodyBlow, BreakLine, EmptyHands, GoldThanks, Grip, GulpLine, SilverRings, Slipping,
@@ -887,35 +892,11 @@ impl Messages {
         }
     }
 
-    /// C `look_here` window title for several objects.
-    pub fn things_that_are_here(locale: Locale) -> &'static str {
-        match locale {
-            Locale::En => "Things that are here:",
-            Locale::Uk => "Тут лежать такі речі:",
-        }
-    }
-
     /// C `look_here` with no objects.
     pub fn no_objects_here(locale: Locale) -> &'static str {
         match locale {
             Locale::En => "You see no objects here.",
             Locale::Uk => "Ви не бачите тут жодних речей.",
-        }
-    }
-
-    /// C `look_here` once the pile reaches `pile_limit`: "There are %s%s objects here."
-    pub fn objects_here(count: usize, locale: Locale) -> &'static str {
-        match (locale, count) {
-            (Locale::En, 0 | 1) => "There is an object here.",
-            (Locale::En, 2) => "There are two objects here.",
-            (Locale::En, 3 | 4) => "There are a few objects here.",
-            (Locale::En, 5..=9) => "There are several objects here.",
-            (Locale::En, _) => "There are many objects here.",
-            (Locale::Uk, 0 | 1) => "Тут лежить один предмет.",
-            (Locale::Uk, 2) => "Тут лежать два предмети.",
-            (Locale::Uk, 3 | 4) => "Тут лежить кілька предметів.",
-            (Locale::Uk, 5..=9) => "Тут лежить чимало предметів.",
-            (Locale::Uk, _) => "Тут лежить безліч предметів.",
         }
     }
 
@@ -987,22 +968,6 @@ impl Messages {
         }
     }
 
-    /// C `do_look` menu entry `/`.
-    pub fn look_on_map(locale: Locale) -> &'static str {
-        match locale {
-            Locale::En => "something on the map",
-            Locale::Uk => "щось на мапі",
-        }
-    }
-
-    /// C `do_look` menu entry `?`.
-    pub fn look_by_symbol(locale: Locale) -> &'static str {
-        match locale {
-            Locale::En => "something else (by symbol or name)",
-            Locale::Uk => "щось інше (за символом або назвою)",
-        }
-    }
-
     /// C `do_look` `getlin` prompt.
     pub fn specify_what(locale: Locale) -> &'static str {
         match locale {
@@ -1036,7 +1001,7 @@ impl Messages {
     }
 
     /// C `test_move` (hack.c:1147): "You can't move diagonally into an intact
-    /// doorway." Shown under water; elsewhere C needs `mention_walls`, off.
+    /// doorway." Shown under water; elsewhere with `mention_walls`.
     pub fn no_diagonal_into_doorway(locale: Locale) -> &'static str {
         match locale {
             Locale::En => "You can't move diagonally into an intact doorway.",
@@ -1045,7 +1010,7 @@ impl Messages {
     }
 
     /// C `test_move` (hack.c:1212): "You can't move diagonally out of an intact
-    /// doorway." Not shown yet: C needs `mention_walls`, which the engine lacks.
+    /// doorway." A line of `mention_walls`.
     pub fn no_diagonal_out_of_doorway(locale: Locale) -> &'static str {
         match locale {
             Locale::En => "You can't move diagonally out of an intact doorway.",

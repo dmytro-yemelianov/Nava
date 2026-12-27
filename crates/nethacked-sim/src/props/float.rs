@@ -18,6 +18,8 @@ use crate::mdeath::sticks;
 use crate::mtrap::mintrapflags::NO_TRAP_FLAGS;
 use crate::mtravel::is_pit;
 use crate::pets::is_room;
+use crate::pickup::AfterPickup;
+use crate::question::PendingQuestion;
 use crate::sight::UTrapType;
 use crate::steed::Dismount;
 use crate::trap::parts::Part;
@@ -219,10 +221,11 @@ impl SimulationWorld {
     /// `float_down`'s end: the trap below takes her, and what lies there is
     /// picked up unless she left the level.
     // C: trap.c float_down
-    fn float_down_meets(&mut self, events: &mut Vec<GameEvent>) {
-        if self.drown_waits() {
-            // not modelled: the second `pickup(1)` of trap.c:4177 after her answer (M8)
-            return; // she looks around where the teleport puts her
+    pub(crate) fn float_down_meets(&mut self, events: &mut Vec<GameEvent>) {
+        if let (true, Some(PendingQuestion::Position(q))) = (self.drown_waits(), &mut self.pending)
+        {
+            q.floats_down = true; // the answer comes back here
+            return;
         }
         let level = (self.current_branch, self.depth);
         let here = self.hero_coord();
@@ -236,7 +239,7 @@ impl SimulationWorld {
         }
         let floor = !self.is_airlevel() && !self.is_waterlevel();
         if floor && !self.plight.uswallow && level == (self.current_branch, self.depth) {
-            self.autopickup(events);
+            self.autopickup(AfterPickup::Nothing, events);
         }
     }
 

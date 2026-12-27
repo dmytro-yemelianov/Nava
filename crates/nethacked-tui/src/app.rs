@@ -3,10 +3,11 @@
 
 use crate::cursor::{position_step, PosStep};
 use crate::endgame::run_end_flow;
+use crate::keep::Keeper;
 use crate::keys::{local_key, LocalKey};
 use crate::modals::{draw_menu_items, menu_page_lines, show_help_modal, show_item_list, show_page};
 use crate::prompts::{answer_for_input, key_char, PromptInput, PromptStep};
-use crate::render::{render, toggle, top_width, SHOW_EXP, SHOW_TIME};
+use crate::render::{render, top_width};
 use crate::saves::write_save;
 use crossterm::{
     event::{Event, KeyCode, KeyEvent, KeyEventKind, KeyModifiers},
@@ -33,11 +34,20 @@ pub(crate) struct App {
     pub done: bool,
     /// The last line, printed after the screen closes (C `Be seeing you...`).
     pub farewell: Option<String>,
+    /// The options kept for the next game.
+    pub keeper: Keeper,
 }
 
 impl App {
     fn locale(&self) -> Locale {
         self.session.world().locale
+    }
+
+    /// Keeps the options changed since the last call.
+    fn keep(&mut self) {
+        if let Some(error) = self.keeper.note(&self.session) {
+            self.message = error;
+        }
     }
 
     fn is_dead(&self) -> bool {
@@ -65,6 +75,7 @@ pub(crate) fn draw(stdout: &mut Stdout, app: &App, top: &str) -> io::Result<()> 
 /// The game loop: draw, read a key, handle it, until the session is done.
 pub(crate) fn run(stdout: &mut Stdout, app: &mut App) -> io::Result<()> {
     while !app.done {
+        app.keep();
         if app.is_dead() {
             run_end_flow(stdout, app)?;
             continue;
@@ -82,6 +93,7 @@ pub(crate) fn run(stdout: &mut Stdout, app: &mut App) -> io::Result<()> {
         let key = read_key(stdout)?;
         handle_key(stdout, app, key)?;
     }
+    app.keep();
     Ok(())
 }
 
@@ -94,6 +106,10 @@ fn more_before_question(app: &mut App) -> Option<String> {
 
 /// Key to local key or command. `Esc` at the top level does nothing.
 fn handle_key(stdout: &mut Stdout, app: &mut App, key: KeyEvent) -> io::Result<()> {
+    if key.code == KeyCode::F(1) {
+        // the terminal's own keys, which C's help does not list
+        return show_help_modal(stdout, app.locale(), app.seed);
+    }
     let Some(c) = key_char(key) else {
         return Ok(());
     };
@@ -104,6 +120,18 @@ fn handle_key(stdout: &mut Stdout, app: &mut App, key: KeyEvent) -> io::Result<(
     if let Some(local) = local_key(c) {
         return run_local(stdout, app, local);
     }
+    if c == ' ' {
+        let reply = app.session.space_key();
+        if let Reply::Done {
+            messages,
+            observation,
+            ..
+        } = reply
+        {
+            show_step(stdout, app, &messages, &observation)?;
+        }
+        return Ok(());
+    }
     match command_for_key(c) {
         Some(cmd) => run_command(stdout, app, cmd),
         None => Ok(()),
@@ -112,14 +140,15 @@ fn handle_key(stdout: &mut Stdout, app: &mut App, key: KeyEvent) -> io::Result<(
 
 fn run_local(stdout: &mut Stdout, app: &mut App, local: LocalKey) -> io::Result<()> {
     match local {
-        LocalKey::Help => show_help_modal(stdout, app.locale(), app.seed)?,
         LocalKey::Language => toggle_language(app),
         LocalKey::Extended => run_extended(stdout, app)?,
-        LocalKey::ToggleTime => {
-            toggle(&SHOW_TIME);
-        }
         LocalKey::ToggleExp => {
-            toggle(&SHOW_EXP);
+            let not = if app.session.draws("showexp") {
+                "!"
+            } else {
+                ""
+            };
+            app.session.set_option(&format!("{not}showexp"));
         }
     }
     Ok(())
@@ -143,11 +172,21 @@ fn run_extended(stdout: &mut Stdout, app: &mut App) -> io::Result<()> {
     match name {
         "" => {}
         _ => match command_for_name(name) {
-            Some(cmd) => run_command(stdout, app, cmd)?,
+            Some(cmd) => run_named(stdout, app, cmd)?,
             None => app.message = unknown_command_text(name, app.locale()),
         },
     }
     Ok(())
+}
+
+/// A command named after `#`: C first says that a pending `m` has no effect on it.
+// C: cmd.c doextcmd
+fn run_named(stdout: &mut Stdout, app: &mut App, cmd: Command) -> io::Result<()> {
+    if let Some(line) = app.session.typed_by_name(&cmd) {
+        draw(stdout, app, &format!("{line} {}", app.session.more_label()))?;
+        read_key(stdout)?;
+    }
+    run_command(stdout, app, cmd)
 }
 
 /// Run `cmd`, answering its prompts in order, then show what it said.
@@ -280,7 +319,11 @@ fn show_prev_messages(stdout: &mut Stdout, app: &mut App) -> io::Result<()> {
 }
 
 /// Ask one prompt on the top line until a key (or a line) answers it.
-pub(crate) fn ask_answer(stdout: &mut Stdout, app: &App, prompt: &Prompt) -> io::Result<Answer> {
+pub(crate) fn ask_answer(
+    stdout: &mut Stdout,
+    app: &mut App,
+    prompt: &Prompt,
+) -> io::Result<Answer> {
     match &prompt.kind {
         PromptKind::Text => {
             let line = read_line(stdout, app, &prompt.text)?;
@@ -297,6 +340,7 @@ pub(crate) fn ask_answer(stdout: &mut Stdout, app: &App, prompt: &Prompt) -> io:
             show_page(stdout, &all, &app.session.more_label())?;
             Ok(Answer::Cancel)
         }
+        PromptKind::Direction => crate::modals::ask_direction(stdout, app, prompt),
         _ => ask_key(stdout, app, prompt),
     }
 }
@@ -324,7 +368,7 @@ fn top_text(prompt: &Prompt) -> String {
     }
 }
 
-fn ask_key(stdout: &mut Stdout, app: &App, prompt: &Prompt) -> io::Result<Answer> {
+pub(crate) fn ask_key(stdout: &mut Stdout, app: &App, prompt: &Prompt) -> io::Result<Answer> {
     let mut input = PromptInput::default();
     let full = top_text(prompt);
     let mut question = full.clone();
@@ -363,9 +407,14 @@ fn ask_key(stdout: &mut Stdout, app: &App, prompt: &Prompt) -> io::Result<Answer
 }
 
 /// C `getpos` of a command's prompt.
-fn ask_position(stdout: &mut Stdout, app: &App, prompt: &Prompt) -> io::Result<Answer> {
+fn ask_position(stdout: &mut Stdout, app: &mut App, prompt: &Prompt) -> io::Result<Answer> {
     let start = app.session.cursor_start(&prompt.id);
-    let picked = pick_position(stdout, app, &prompt.text, start)?;
+    let mut text = prompt.text.clone();
+    if let Some(tip) = app.session.cursor_tip(&prompt.id, &text) {
+        show_page(stdout, &tip.window, &app.session.more_label())?;
+        text = tip.line;
+    }
+    let picked = pick_position(stdout, app, &text, start)?;
     Ok(picked.map_or(Answer::Cancel, Answer::Position))
 }
 
@@ -376,10 +425,16 @@ fn pick_position(
     text: &str,
     mut cursor: Coord,
 ) -> io::Result<Option<Coord>> {
+    // C getpos: `autodescribe` puts the square's line where the question stood
+    let mut top = text.to_string();
     loop {
-        render(stdout, &app.session, text, app.seed, Some(cursor))?;
+        render(stdout, &app.session, &top, app.seed, Some(cursor))?;
         match position_step(cursor, read_key(stdout)?) {
-            PosStep::Moved(to) => cursor = to,
+            PosStep::Moved(to) if to != cursor => {
+                cursor = to;
+                top = app.session.farlook(to);
+            }
+            PosStep::Moved(_) => {}
             PosStep::Picked(at) => return Ok(Some(at)),
             PosStep::Cancelled => return Ok(None),
         }

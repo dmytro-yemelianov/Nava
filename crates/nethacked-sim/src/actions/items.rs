@@ -26,14 +26,14 @@ pub fn normalize_wish_name(query: &str) -> String {
 
 impl SimulationWorld {
     pub(crate) fn handle_zap_wand(&mut self, dir: Direction) -> Vec<GameEvent> {
-        self.handle_zap(super::wand::Selection::First, dir)
+        self.handle_zap(super::wand::Selection::First, Some(dir))
     }
 
     pub(crate) fn handle_zap_selected_wand(
         &mut self,
         item_index: u32,
         expected_item: Option<ItemId>,
-        dir: Direction,
+        dir: Option<Direction>,
     ) -> Vec<GameEvent> {
         let index = item_index;
         let expected = expected_item;

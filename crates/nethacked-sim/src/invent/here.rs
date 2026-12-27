@@ -15,8 +15,17 @@ use nethacked_arena::DLevel;
 use nethacked_dungeon::Stairway;
 use nethacked_i18n::stairs::StairsTo;
 
-/// C `flags.pile_limit` default: from this many objects on, a step names none.
-pub const PILE_LIMIT: usize = 5;
+/// C's `LOOKHERE_*` flags of `look_here`.
+#[derive(Debug, Clone, Copy, Default)]
+pub struct LookHere {
+    /// `LOOKHERE_PICKED_SOME`: what is here is what she left of the pile.
+    pub picked_some: bool,
+    /// `LOOKHERE_SKIP_DFEATURE`: `describe_decor` told of the ground.
+    pub skip_dfeature: bool,
+}
+
+/// C `ICE` (rm.h).
+const ICE: u8 = 33;
 
 impl SimulationWorld {
     /// C `look_here(obj_cnt, flags)`: `obj_cnt` is 0 for `:`, else the
@@ -26,14 +35,14 @@ impl SimulationWorld {
     pub fn look_here(
         &mut self,
         obj_cnt: usize,
-        picked_some: bool,
+        flags: LookHere,
         events: &mut Vec<GameEvent>,
     ) -> Vec<String> {
         if let Some(mon) = self.engulfer() {
             return self.look_inside(mon, events);
         }
         let (here, loc, blind) = (self.hero_coord(), self.locale, self.blind());
-        let skip_objects = obj_cnt >= PILE_LIMIT;
+        let skip_objects = self.skips_pile(obj_cnt);
         let trap = (!skip_objects).then(|| self.trap_lookat(here));
         let trap = trap.unwrap_or_default();
         let cloud = self.visible_region_at(here).filter(|_| !skip_objects);
@@ -45,6 +54,7 @@ impl SimulationWorld {
         }
         let mut feature = self.feature_here(here);
         let had_feature = feature.is_some();
+        feature = feature.filter(|_| !flags.skip_dfeature);
         if blind && !self.feel_floor(here, &mut feature, events) {
             return Vec::new();
         }
@@ -61,7 +71,7 @@ impl SimulationWorld {
         } else if skip_objects {
             events.extend(fbuf.map(|text| GameEvent::LogMessage { text }));
             self.read_engr_at(here, events); // Eric Backus
-            self.skipped_pile(here, obj_cnt, picked_some, events);
+            self.skipped_pile(here, obj_cnt, flags.picked_some, events);
         } else if pile.len() == 1 {
             events.extend(fbuf.map(|text| GameEvent::LogMessage { text }));
             self.read_engr_at(here, events); // Eric Backus
@@ -73,7 +83,7 @@ impl SimulationWorld {
             say(events, &line);
             self.feel_cockatrice(pile[0], false, events);
         } else {
-            let (window, felt) = self.pile_window(here, fbuf);
+            let (window, felt) = self.pile_window(here, fbuf, flags.picked_some);
             if let Some(felt) = felt {
                 self.feel_cockatrice(felt, false, events);
             }
@@ -83,43 +93,32 @@ impl SimulationWorld {
         Vec::new()
     }
 
-    /// The window of the pile `look_here(obj_cnt, ...)` shows at the
-    /// hero's feet, or nothing when it shows none: the step's look, whose
-    /// lines are the step's messages, leaves its window to the interface.
-    pub fn here_window(&mut self, obj_cnt: usize) -> Vec<String> {
-        let here = self.hero_coord();
-        let n = self.arena.items_at_floor(here).len();
-        let tile = self.level.get_tile(here);
-        let sunk = tile.is_lava() || tile.is_pool();
-        let reach = !self.blind() || self.can_reach_floor_here();
-        if self.engulfer().is_some() || obj_cnt >= PILE_LIMIT || n < 2 || sunk || !reach {
-            return Vec::new();
-        }
-        let mut feature = self.dfeature_at(here);
-        let blind = self.blind();
-        let ice = matches!(self.level.get_tile(here), Tile::Ice { .. });
-        let doorway = matches!(
-            self.level.get_tile(here),
-            Tile::Door {
-                state: DoorState::NoDoor,
-                ..
-            }
-        );
-        if blind && (ice || doorway) {
-            feature = None; // feel_floor named it
-        }
-        let fbuf = feature.map(|f| Messages::there_is_here(&f, self.locale));
-        self.pile_window(here, fbuf).0
+    /// Whether a pile of `obj_cnt` is too big to name: the option `pile_limit`, 0 for none.
+    // C: part of invent.c look_here
+    pub fn skips_pile(&self, obj_cnt: usize) -> bool {
+        let limit = self.options.pile_limit as usize;
+        limit > 0 && obj_cnt >= limit
+    }
+
+    /// The window of the pile that the last command's `check_here` showed at the hero's feet,
+    /// once: the look's lines are the command's messages, its window is the interface's.
+    pub fn here_window(&mut self) -> Vec<String> {
+        std::mem::take(&mut self.move_ctx.told.window)
     }
 
     /// `look_here`'s window of a pile: the feature, the title, the names up
     /// to the cockatrice corpse the hero feels; that corpse.
-    fn pile_window(&mut self, here: Coord, fbuf: Option<String>) -> (Vec<String>, Option<ItemId>) {
+    fn pile_window(
+        &mut self,
+        here: Coord,
+        fbuf: Option<String>,
+        picked_some: bool,
+    ) -> (Vec<String>, Option<ItemId>) {
         let mut window = Vec::new();
         if let Some(f) = fbuf {
             window.extend([f, String::new()]);
         }
-        window.push(things_here(self.blind(), self.locale).into());
+        window.push(Messages::things_here(self.blind(), picked_some, self.locale).into());
         let felt = self.list_pile(here, &mut window);
         (window, felt)
     }
@@ -127,7 +126,8 @@ impl SimulationWorld {
     /// `look_here`'s name of an object: C `doname_with_price`, whose `xname` observes it.
     fn priced_name(&mut self, obj: ItemId) -> String {
         self.observe_for_name(obj);
-        self.doname(obj) + &self.asked_price(obj)
+        let asked = self.asked_price(obj);
+        self.with_price(obj, self.doname(obj), &asked)
     }
 
     /// `look_here` of a pile too big to name: how many, and the cockatrice
@@ -139,10 +139,10 @@ impl SimulationWorld {
         picked_some: bool,
         events: &mut Vec<GameEvent>,
     ) {
-        // not modelled: "another" and "more" of a pile the hero picked from:
-        // check_here(TRUE) comes from autopickup, an option off (M8)
-        let _ = picked_some;
-        say(events, Messages::objects_here(obj_cnt, self.locale));
+        let pile = self.arena.items_at_floor(here);
+        let one = obj_cnt == 1 && self.arena.items[pile[0]].quantity == 1;
+        let line = Messages::objects_here(obj_cnt, one, picked_some, self.locale);
+        say(events, line);
         if let Some((_, id)) = self.felt_corpse(here) {
             let article = nethacked_i18n::objnam::Cxn {
                 article: true,
@@ -199,20 +199,25 @@ impl SimulationWorld {
                 return Vec::new();
             }
         }
-        // not modelled: the class headings of display_minventory's menu (M8)
         let mut window = vec![Messages::engulfer_contents(&into, blind, loc)];
-        window.extend(minvent.iter().map(|&id| self.doname_observe(id)));
-        let ptr = self.ruleset.monster_for_actor(&self.arena.actors[mon]);
-        window.push(Messages::swallowed_creatures(ptr.is_some_and(digests), loc).into());
-        window.push(an(&self.self_lookat()));
+        window.extend(self.minventory_lines(mon));
+        window.extend(self.herself_inside(mon));
         window
+    }
+
+    /// The heading and the row of the hero in the window of what `mon`, her engulfer, has.
+    // C: pickup.c query_objlist (INCLUDE_HERO)
+    pub(super) fn herself_inside(&mut self, mon: ActorId) -> [String; 2] {
+        let ptr = self.ruleset.monster_for_actor(&self.arena.actors[mon]);
+        let heading = Messages::swallowed_creatures(ptr.is_some_and(digests), self.locale);
+        [heading.into(), an(&self.self_lookat())]
     }
 
     /// `look_here`, blind: the hero feels for the floor. `feature` is
     /// cleared when the line already names it; false when the floor is out
     /// of reach. The engine has no air or water level (C "floating here").
     fn feel_floor(
-        &self,
+        &mut self,
         here: Coord,
         feature: &mut Option<String>,
         events: &mut Vec<GameEvent>,
@@ -221,11 +226,11 @@ impl SimulationWorld {
         match self.level.get_tile(here) {
             // C: dfeature starts "altar "; a high altar's does not
             Tile::Altar { .. } => say(events, Messages::try_to_feel_here(loc)),
-            // C `force_decor` names the ice first
             Tile::Ice { .. } => {
                 feature.take();
-                if let Some(f) = self.feature_here(here) {
-                    say(events, &Messages::there_is_here(&f, loc));
+                let told = self.options.mention_decor && self.move_ctx.told.prev_decor != ICE;
+                if !told {
+                    self.force_decor(false, events);
                 }
                 say(events, Messages::try_to_feel_on_it(loc));
             }
@@ -247,20 +252,15 @@ impl SimulationWorld {
         reach
     }
 
-    /// `dfeature_at` as she sees it: the ice under a hallucinating hero is a
-    /// frozen liquid, which every call draws.
+    /// `dfeature_at` as she sees it: ice has its thickness, and is a frozen liquid under a
+    /// hallucinating hero, which every call draws.
     // C: invent.c dfeature_at; pager.c ice_descr
-    fn feature_here(&self, c: Coord) -> Option<String> {
-        match self.level.get_tile(c).is_ice() {
-            true => match self.frozen_liquid(c) {
-                Some(frozen) => {
-                    let ice = self.ice_descr(c);
-                    Some(Messages::seen_ice(ice, Some(frozen), self.locale))
-                }
-                None => self.dfeature_at(c),
-            },
-            false => self.dfeature_at(c),
+    pub fn feature_here(&self, c: Coord) -> Option<String> {
+        if !self.level.get_tile(c).is_ice() {
+            return self.dfeature_at(c);
         }
+        let frozen = self.frozen_liquid(c);
+        Some(Messages::seen_ice(self.ice_descr(c), frozen, self.locale))
     }
 
     /// C `dfeature_at(x, y, buf)`: the dungeon feature worth naming at `c`.
@@ -359,13 +359,5 @@ fn no_objects_here(blind: bool, loc: Locale) -> &'static str {
     match blind {
         true => Messages::feel_no_objects_here(loc),
         false => Messages::no_objects_here(loc),
-    }
-}
-
-/// C `look_here` window title: "Things that %s here:" with "are" or "you feel".
-fn things_here(blind: bool, loc: Locale) -> &'static str {
-    match blind {
-        true => Messages::things_you_feel_here(loc),
-        false => Messages::things_that_are_here(loc),
     }
 }

@@ -160,7 +160,7 @@ pub(super) fn apply(w: &mut SimulationWorld, f: &Fields) -> Vec<String> {
         apply_skills(w, v);
     }
     if let Some(v) = f.get("weaponslots").and_then(Value::as_i64) {
-        w.hero.skills.available_slots = v as u8;
+        w.hero.skills.available_slots = v as i32;
     }
     if let Some(n) = f.get(ADVANCED).and_then(Value::as_i64) {
         w.hero.skills.record.truncate(n as usize);

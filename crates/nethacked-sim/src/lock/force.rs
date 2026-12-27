@@ -15,7 +15,7 @@ impl SimulationWorld {
     /// C `u_have_forceable_weapon()`: a weapon from the daggers to the lances,
     /// but no flail, or a rock.
     // C: lock.c u_have_forceable_weapon
-    fn u_have_forceable_weapon(&self) -> bool {
+    pub(crate) fn u_have_forceable_weapon(&self) -> bool {
         let Some(wep) = self.uwep().and_then(|w| self.weapon_obj(w)) else {
             return false;
         };

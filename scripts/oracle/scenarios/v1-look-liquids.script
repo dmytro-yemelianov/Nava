@@ -1,4 +1,5 @@
 ; v1-look-liquids: hliquid: far looking at moat, pool, lava, water and lava walls
+@options !autodescribe
 @turns
 @want ^word hliquid .* @ waterbody_name\(
 @retry 3

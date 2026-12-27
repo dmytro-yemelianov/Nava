@@ -1,0 +1,14 @@
+; w2-enhance: #enhance: advance without practice is asked
+@turns
+@want Advance skills without practice\?
+yn-default n
+setup
+identify
+probe
+log on
+key #
+ext enhance
+yn y
+pick a
+log off
+probe

@@ -13,11 +13,23 @@ use crate::props::effects::dist2;
 use crate::world::{say, SimulationWorld};
 
 impl SimulationWorld {
-    /// C `a11y.mon_notices`: an option, off by default, that tells of each
-    /// monster that comes into view.
-    // not modelled: the option itself (M8)
+    /// The option `spot_monsters` (C `a11y.mon_notices`), which tells of each
+    /// monster that comes into view, unless something blocks it for now.
+    // C: part of hack.c notice_mon, notice_all_mons
     fn mon_notices(&self) -> bool {
-        false
+        self.options.spot_monsters && self.move_ctx.mon_notices_blocked == 0
+    }
+
+    /// C `notice_mon_off()`.
+    // C: flag.h notice_mon_off
+    pub(crate) fn notice_mon_off(&mut self) {
+        self.move_ctx.mon_notices_blocked += 1;
+    }
+
+    /// C `notice_mon_on()`.
+    // C: flag.h notice_mon_on
+    pub(crate) fn notice_mon_on(&mut self) {
+        self.move_ctx.mon_notices_blocked = self.move_ctx.mon_notices_blocked.saturating_sub(1);
     }
 
     /// C `notice_mon(mtmp)` (hack.c:1708): with the option, "You see a

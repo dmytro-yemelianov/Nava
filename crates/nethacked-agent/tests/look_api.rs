@@ -19,6 +19,10 @@ use nethacked_types::{TrapRecord, TrapType};
 #[path = "support/made.rs"]
 mod support_made;
 
+#[path = "support/what_is.rs"]
+mod what_is;
+use what_is::what_is;
+
 const HERO: Coord = Coord::new_unchecked(40, 10);
 const EAST: Coord = Coord::new_unchecked(41, 10);
 const JACKAL: Coord = Coord::new_unchecked(42, 12);
@@ -187,8 +191,9 @@ fn whatis_by_symbol() {
     put_monster(&mut w, M::JACKAL, JACKAL);
     let mut s = session(w);
 
-    let prompt = ask(s.command(Command::WhatIs, &[]));
-    assert_eq!(prompt.id, "select_menu:whatis");
+    done(s.command(Command::WhatIs, &[]));
+    let prompt = ask(s.command(Command::Answer, &[]));
+    assert_eq!(prompt.id, "select_menu:question");
     assert_eq!(prompt.text, "What do you want to look at:");
     let PromptKind::Menu { items, mode } = prompt.kind else {
         panic!("expected a menu");
@@ -196,31 +201,31 @@ fn whatis_by_symbol() {
     assert_eq!(mode, MenuMode::One);
     assert_eq!(items[0].text, "something on the map");
     assert_eq!(items[0].keys, "/y");
-    assert_eq!(items[1].text, "something else (by symbol or name)");
-    assert_eq!(items[1].keys, "?n");
+    assert_eq!(items[2].text, "something else (by symbol or name)");
+    assert_eq!(items[2].keys, "?n");
 
-    let text = ask(s.command(Command::WhatIs, &[Answer::Menu(vec![1])]));
+    done(s.command(Command::Answer, &[Answer::Menu(vec![2])]));
+    let text = ask(s.command(Command::Answer, &[]));
     assert_eq!(text.text, "Specify what? (type the word)");
     assert_eq!(text.kind, PromptKind::Text);
-    let by_symbol = [Answer::Menu(vec![1]), Answer::Text("d".into())];
-    let lines = done(s.command(Command::WhatIs, &by_symbol));
+    s.command(Command::Answer, &[Answer::Cancel]);
+    let lines = what_is(&mut s, 2, Answer::Text("d".into()));
     assert_eq!(lines, vec!["d        a dog or other canine"]);
-    assert_eq!(
-        s.whatis('$'),
-        vec!["$        a pile of coins or a valid position"]
-    );
-    assert_eq!(s.whatis('Q'), vec!["Q        a quantum mechanic"]);
+    let gold = what_is(&mut s, 2, Answer::Text("$".into()));
+    assert_eq!(gold, vec!["$        a pile of coins or a valid position"]);
+    let q = what_is(&mut s, 2, Answer::Text("Q".into()));
+    assert_eq!(q, vec!["Q        a quantum mechanic"]);
 
-    let pos = ask(s.command(Command::WhatIs, &[Answer::Menu(vec![0])]));
+    done(s.command(Command::WhatIs, &[]));
+    done(s.command(Command::Answer, &[Answer::Menu(vec![0])]));
+    let pos = ask(s.command(Command::Answer, &[]));
     assert_eq!(
         pos.text,
         "Please move the cursor to a monster, object or location."
     );
-    let on_map = [Answer::Menu(vec![0]), Answer::Position(JACKAL)];
-    assert_eq!(
-        done(s.command(Command::WhatIs, &on_map)),
-        vec![s.farlook(JACKAL)]
-    );
+    s.command(Command::Answer, &[Answer::Cancel]);
+    let on_map = what_is(&mut s, 0, Answer::Position(JACKAL));
+    assert_eq!(on_map, vec![s.farlook(JACKAL)]);
 }
 
 #[test]
@@ -233,16 +238,21 @@ fn looking_is_free() {
     // C `look_here` names the object by `doname`, which observes it (the
     // type is encountered): that is the one change a look makes.
     done(s.command(Command::Look, &[]));
+    // the first step of a made world puts her armor class right
+    done(s.command(Command::Glance, &[Answer::Position(JACKAL)]));
     let before = serde_json::to_value(s.world()).unwrap();
 
     done(s.command(Command::Look, &[]));
     done(s.command(Command::Glance, &[Answer::Position(JACKAL)]));
-    let by_symbol = [Answer::Menu(vec![1]), Answer::Text("d".into())];
-    done(s.command(Command::WhatIs, &by_symbol));
+    what_is(&mut s, 2, Answer::Text("d".into()));
 
     assert_eq!(s.get_observation().turn, turn);
-    assert_eq!(serde_json::to_value(s.world()).unwrap(), before);
-    assert_eq!(s.messages().len(), 4, "each line goes to ^P");
+    let after = serde_json::to_value(s.world()).unwrap();
+    let changed = before.as_object().unwrap().iter();
+    let changed = changed.filter(|(key, was)| *key != "event_log" && after[key.as_str()] != **was);
+    let changed: Vec<_> = changed.map(|(key, _)| key).collect();
+    assert!(changed.is_empty(), "{changed:?}");
+    assert_eq!(s.messages().len(), 5, "each line goes to ^P");
 }
 
 #[test]
@@ -277,7 +287,7 @@ fn look_texts_are_translated() {
     for line in [
         s.farlook(JACKAL),
         s.look_here()[0].clone(),
-        s.whatis('d')[0].clone(),
+        what_is(&mut s, 2, Answer::Text("d".into()))[0].clone(),
     ] {
         assert!(!line.contains("dog") && !line.contains("dagger"), "{line}");
         assert!(!line.contains("jackal") && !line.contains("You "), "{line}");

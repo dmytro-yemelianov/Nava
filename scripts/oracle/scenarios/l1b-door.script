@@ -1,0 +1,15 @@
+; l1b-door: the look at door
+@turns
+@want ^msg \S +[^\n]*closed door
+@cap 600
+yn-default n
+setup
+identify
+probe
+log on
+key ;
+key l
+key l
+key .
+log off
+probe

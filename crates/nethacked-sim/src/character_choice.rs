@@ -219,10 +219,21 @@ impl CharacterChoice {
         ruleset: Arc<Ruleset>,
         ruleset_ref: RulesetRef,
     ) -> Option<SimulationWorld> {
+        self.newgame_with_options(ruleset, ruleset_ref, Default::default())
+    }
+
+    /// [`newgame_with_ruleset`](Self::newgame_with_ruleset) with options set for the start.
+    pub fn newgame_with_options(
+        self,
+        ruleset: Arc<Ruleset>,
+        ruleset_ref: RulesetRef,
+        start: crate::options::NewGameOptions,
+    ) -> Option<SimulationWorld> {
         let config = self.config()?;
         let stream = Stream {
             seed: self.seed,
             rng: self.rng,
+            start,
         };
         Some(SimulationWorld::new_with_character_and_ruleset(
             stream,

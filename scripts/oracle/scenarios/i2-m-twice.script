@@ -1,0 +1,13 @@
+; i2-m-twice: m m cancels
+@turns
+@want Double m prefix, canceled
+yn-default n
+setup
+identify
+probe
+log on
+key m
+key m
+key s
+log off
+probe

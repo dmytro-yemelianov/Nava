@@ -36,6 +36,7 @@ impl SimulationWorld {
                 dir,
             } => events.extend(self.fire_refill(item, count, shotlimit, dir)),
             ActionAst::Enhance(skill) => events.extend(self.enhance(skill)),
+            ActionAst::EnhanceFreely(skills) => self.enhance_freely(&skills, events),
             other => debug_assert!(false, "{other:?} is not a worn-things command"),
         }
     }

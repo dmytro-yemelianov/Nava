@@ -1,0 +1,12 @@
+; i2-gold-quiet: !verbose: $
+@turns
+@want You are carrying a total of 37
+@options !verbose
+yn-default n
+setup
+identify
+probe
+log on
+key $
+log off
+probe

@@ -10,7 +10,7 @@ const keys = (bar) => bar.keys.map((b) => b.key ?? b.cmd);
 
 test('in play the buttons are commands by name, and #: what fits now comes first', () => {
   const b = barFor(state({ actions: ['up', 'pickup', 'eat'] }), words);
-  assert.deepEqual(keys(b), ['travel', 'retravel', 'run', 'inventory', '#']);
+  assert.deepEqual(keys(b), ['travel', 'retravel', 'run', 'inventory', 'options', '#']);
   assert.deepEqual(b.pad.map((x) => x.cmd ?? x.key), ['up', 'pickup', 'eat', 'search', 'drop', 'look', 'glance']);
   // a command the page has no word for is left out
   assert.deepEqual(barFor(state({ actions: ['up', 'dance'] }), { up: 'Up' }).pad.map((x) => x.cmd), ['up', 'search', 'drop']);
@@ -18,7 +18,7 @@ test('in play the buttons are commands by name, and #: what fits now comes first
 
 test('in the first-person view the keys walk and turn, and a direction goes by the facing', () => {
   const b = barFor(state({}), words, { fp: true });
-  assert.deepEqual(keys(b), ['ArrowLeft', 'ArrowUp', 'ArrowDown', 'ArrowRight', 'inventory', '#']);
+  assert.deepEqual(keys(b), ['ArrowLeft', 'ArrowUp', 'ArrowDown', 'ArrowRight', 'inventory', 'options', '#']);
   const codes = (fp) => barFor(prompt('Direction'), words, { fp }).pad.map((x) => x.code);
   assert.deepEqual(codes(true).slice(0, 5), ['Numpad7', 'Numpad8', 'Numpad9', 'Numpad4', undefined]);
   assert.ok(codes(false).every((c) => c === undefined));

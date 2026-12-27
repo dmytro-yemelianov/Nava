@@ -1,0 +1,12 @@
+; i2-m-pickup: m , with one thing picks it up
+@turns
+@want cmd key m\ncmd key ,\nmsg a - an apple
+yn-default n
+setup
+identify
+probe
+log on
+key m
+key ,
+log off
+probe

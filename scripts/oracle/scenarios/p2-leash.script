@@ -1,0 +1,14 @@
+; p2-leash: a leash in use is not dropped
+@turns
+@want leash is tied around your
+yn-default n
+setup
+set leash a pony
+identify
+probe
+log on
+key D
+pickrow All types
+pick ab
+log off
+probe

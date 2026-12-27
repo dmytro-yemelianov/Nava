@@ -1,0 +1,14 @@
+; i2-do-fire: fire the quivered
+@turns
+@want cmd pickrow Throw\nask In what direction
+yn-default n
+setup
+identify
+probe
+log on
+key i
+pick a
+pickrow Throw
+yn l
+log off
+probe

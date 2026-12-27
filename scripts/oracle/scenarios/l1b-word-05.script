@@ -1,0 +1,15 @@
+; l1b-word-05: / ? a potion named foo
+@turns
+@want ^cmd line a\ potion\ named\ foo\n(win|msg) 
+@cap 600
+yn-default n
+setup
+identify
+probe
+log on
+key /
+pick ?
+line a potion named foo
+key \e
+log off
+probe

@@ -1,0 +1,15 @@
+; l1b-ice: the look at ice
+@turns
+@want ^msg \S +[^\n]*ice
+@cap 600
+yn-default n
+setup
+identify
+probe
+log on
+key ;
+key l
+key l
+key .
+log off
+probe

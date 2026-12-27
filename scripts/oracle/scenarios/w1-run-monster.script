@@ -1,0 +1,12 @@
+; w1-run-monster: a run: a monster blocks the path
+@turns
+@want blocks your path
+@options mention_walls
+yn-default n
+setup
+identify
+probe
+log on
+key L
+log off
+probe

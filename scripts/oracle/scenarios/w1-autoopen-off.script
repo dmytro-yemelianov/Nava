@@ -1,0 +1,12 @@
+; w1-autoopen-off: !autoopen: a closed door is bumped into or named
+@turns
+@want That door is closed\.
+@options !autoopen
+yn-default n
+setup
+identify
+probe
+log on
+key l
+log off
+probe

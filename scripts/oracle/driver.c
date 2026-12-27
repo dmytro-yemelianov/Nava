@@ -8,7 +8,7 @@
    the log then begins with "=== log on".
 
    Script lines (one per input; ';' starts a comment):
-     key X        a key: one character, ^X for control, \n, \e
+     key X        a key: one character, ^X for control, \n, \e, \s (space)
      ext NAME     an extended command, picked from extcmdlist[] by name
      line TEXT    the answer to a getlin() prompt
      yn X         the answer to a yn_function() prompt (also getobj, getdir)
@@ -29,9 +29,13 @@
    hungry N       every pet's hungrytime = moves + N (N may be negative)
    table NAME ..  write a table to $NH_ORACLE_TABLE (sight, names, mondata)
      mark NAME    write "=== mark NAME" into the log
+     history on     write "history TEXT" for each later putmsghistory()
+     line-default T
+                  answer T to every later getlin() the script does not
      yn-default X answer X to every later yn prompt the script does not
                   answer itself (endings: "Die?" and the DYWYPI questions)
-     pick XY      the rows to select in the menu C asks next, by letter
+     pick XY      the rows to select in the menu C asks next, by letter;
+                  digits before a letter are its count (M8b): pick 2a
      pick? XY     the same, but a letter with no row is skipped, and a
                   "pick?" no menu asks for is dropped (a scroll of identify
                   asks for as many rows as a roll allows, or none)
@@ -111,6 +115,8 @@ struct menu_item { any_t item; long count; unsigned itemflags; };
 static char *items[MAXITEMS];
 static int nitems, pos, wintype[64], nwin;
 static char yn_default;
+static int history_on;
+static char line_default[64];
 static int script_done;
 /* the selectable rows of each window's menu: letter and identifier */
 static struct { char letter; any_t id; const char *text; } rows[64][MAXROWS];
@@ -118,7 +124,12 @@ static int nrows[64], nauto[64];
 
 static void note(const char *tag, const char *s) {
     char buf[1024];
+    size_t n;
+
     snprintf(buf, sizeof buf, "%s %s", tag, s ? s : "");
+    /* a line of a help file keeps its newline: it would end the trace's line */
+    for (n = strlen(buf); n && buf[n - 1] == '\n'; )
+        buf[--n] = '\0';
     rnglog_note(buf);
 }
 
@@ -154,6 +165,9 @@ static const char *next_item(void) {
 #endif
         }
         else if (!strncmp(it, "yn-default ", 11)) yn_default = it[11];
+        else if (!strcmp(it, "history on")) history_on = 1;
+        else if (!strncmp(it, "line-default ", 13))
+            snprintf(line_default, sizeof line_default, "%s", it + 13);
         else if (!strncmp(it, "table ", 6)) oracle_table(it + 6);
         else if (!strncmp(it, "monset ", 7)) {
             note("cmd", it);
@@ -236,7 +250,9 @@ static const char *take(const char *prefix) {
 static int key_of(const char *k) {
     if (!strcmp(k, "\\n")) return '\n';
     if (!strcmp(k, "\\e")) return 27;
+    if (!strcmp(k, "\\s")) return ' ';
     if (k[0] == '^' && k[1]) return k[1] & 0x1f;
+    if (k[0] == 'M' && k[1] == '-' && k[2]) return (k[2] | 0x80) & 0xff;
     return (unsigned char) k[0];
 }
 
@@ -260,6 +276,7 @@ static char last_offered(const char *q) {
     return c;
 }
 
+static int key_of(const char *k);
 static char yn_answer(const char *q, int def) {
     const char *it;
     char buf[8];
@@ -272,7 +289,13 @@ static char yn_answer(const char *q, int def) {
         note("cmd", buf);
         return buf[3];
     }
-    if (!strncmp(it, "yn ", 3)) return take("yn ")[0];
+    if (!strncmp(it, "yn ", 3)) {
+        const char *a = take("yn ");
+
+        /* a backslash escape, ^X or M-x; a lone "^" is itself */
+        return (a[0] == '\\' || (a[0] == '^' && a[1])
+                || (a[0] == 'M' && a[1] == '-')) ? (char) key_of(a) : a[0];
+    }
     snprintf(buf, sizeof buf, "yn %c", yn_default ? yn_default : (def ? def : '?'));
     note("cmd", buf);
     return yn_default ? yn_default : (char) def;
@@ -331,16 +354,24 @@ static int pick_rows(int w, int how, struct menu_item **out) {
     } else
         letters = take("pick ");
 chosen:
-    n = (int) strlen(letters);
+    for (n = 0, k = 0; letters[k]; k++)
+        if (letters[k] < '0' || letters[k] > '9') n++;
     if (!n) return 0;
     if (how == PICK_NONE || (how == PICK_ONE && n != 1) || w < 1 || w > 63)
         menu_fail("!! this menu cannot take pick", letters);
     sel = calloc((size_t) n, sizeof *sel);
-    for (k = 0; k < n; k++) {
-        for (r = 0; r < nrows[w] && rows[w][r].letter != letters[k]; r++) ;
-        if (r == nrows[w]) menu_fail("!! no menu row for pick", letters);
-        sel[k].item = rows[w][r].id;
-        sel[k].count = -1;
+    {
+        const char *p = letters;
+
+        for (k = 0; k < n; k++, p++) {
+            long count = 0;
+
+            while (*p >= '0' && *p <= '9') count = 10 * count + (*p++ - '0');
+            for (r = 0; r < nrows[w] && rows[w][r].letter != *p; r++) ;
+            if (r == nrows[w]) menu_fail("!! no menu row for pick", letters);
+            sel[k].item = rows[w][r].id;
+            sel[k].count = count ? count : -1;
+        }
     }
     *out = sel;
     return n;
@@ -384,6 +415,11 @@ static void cb(const char *name, void *ret, const char *fmt, ...) {
     } else if (!strcmp(name, "shim_select_menu")) {
         int w = va_arg(ap, int), how = va_arg(ap, int);
         *(int *) ret = pick_rows(w, how, va_arg(ap, struct menu_item **));
+    } else if (!strcmp(name, "shim_display_file")) {
+        note("file", va_arg(ap, const char *)); /* a text of the playground */
+    } else if (!strcmp(name, "shim_putmsghistory")) {
+        const char *s = va_arg(ap, const char *);
+        if (history_on && s) note("history", s);
     } else if (!strcmp(name, "shim_raw_print") || !strcmp(name, "shim_raw_print_bold")) {
         note("msg", va_arg(ap, const char *));
     } else if (!strcmp(name, "shim_nhgetch") || !strcmp(name, "shim_nh_poskey")) {
@@ -394,7 +430,14 @@ static void cb(const char *name, void *ret, const char *fmt, ...) {
         const char *q = va_arg(ap, const char *);
         char *buf = va_arg(ap, char *);
         note("ask", q);
-        strcpy(buf, take("line "));
+        if (line_default[0] && strncmp(next_item(), "line ", 5)) {
+            char cmd[80];
+
+            snprintf(cmd, sizeof cmd, "line %s", line_default);
+            note("cmd", cmd);
+            strcpy(buf, line_default);
+        } else
+            strcpy(buf, take("line "));
         if (!strcmp(buf, "\\s")) /* a blank answer: record.py strips lines */
             strcpy(buf, " ");
     } else if (!strcmp(name, "shim_yn_function")) {

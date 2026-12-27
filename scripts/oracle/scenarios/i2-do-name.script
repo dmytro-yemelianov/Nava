@@ -1,0 +1,16 @@
+; i2-do-name: name the thing
+@turns
+@want named Bob
+yn-default n
+setup
+identify
+probe
+log on
+key i
+pick a
+pickrow Name
+line Bob
+key i
+key \e
+log off
+probe

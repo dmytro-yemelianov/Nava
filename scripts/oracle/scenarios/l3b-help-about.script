@@ -1,0 +1,14 @@
+; l3b-help-about: the help menu: About NetHack
+@turns
+@want ^(?:cmd pickrow About NetHack)[^\n]*\n(?:(?!cmd )[^\n]*\n)*?(?:hero|mon|sq|obj|msg|ask|menu|win) 
+@cap 900
+yn-default n
+setup
+identify
+probe
+log on
+key ?
+pickrow About NetHack
+key \e
+log off
+probe

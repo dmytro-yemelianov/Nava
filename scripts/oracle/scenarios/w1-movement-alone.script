@@ -1,0 +1,18 @@
+; w1-movement-alone: mon_movement without spot_monsters tells nothing
+@turns
+@want \A(?![\s\S]*moves? (closer|next))[\s\S]*^msg You see here a banana\.
+@options mon_movement
+yn-default n
+setup
+identify
+probe
+log on
+key s
+key s
+key s
+key s
+key s
+key s
+key :
+log off
+probe

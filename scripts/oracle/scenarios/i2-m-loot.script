@@ -1,0 +1,15 @@
+; i2-m-loot: m loot: a direction asked
+@turns
+@want ext loot
+yn-default n
+setup
+identify
+probe
+log on
+key m
+key #
+ext loot
+yn .
+key \e
+log off
+probe

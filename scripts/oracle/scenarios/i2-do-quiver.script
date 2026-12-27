@@ -1,0 +1,13 @@
+; i2-do-quiver: quiver
+@turns
+@want in quiver|at the ready
+yn-default n
+setup
+identify
+probe
+log on
+key i
+pick a
+pickrow Quiver
+log off
+probe

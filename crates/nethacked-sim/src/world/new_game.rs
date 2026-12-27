@@ -1,6 +1,7 @@
 //! A new world: the hero, her things and the first level.
 
 use super::*;
+use crate::options::NewGameOptions;
 
 /// The alignment record the role starts with.
 fn initial_record(ruleset: &Ruleset, config: &CharacterConfig) -> i32 {
@@ -10,17 +11,19 @@ fn initial_record(ruleset: &Ruleset, config: &CharacterConfig) -> i32 {
         .unwrap_or(INITIAL_ALIGNMENT_RECORD)
 }
 
-/// A game's seed and its random stream where the world takes it over: from the
-/// start, or where the character's choice left it.
+/// A game's seed and its random stream where the world takes it over, from the start or
+/// where the character's choice left it, and the options it starts with.
 pub struct Stream {
     pub seed: u64,
     pub rng: ChaCha8Rng,
+    pub start: NewGameOptions,
 }
 
 impl From<u64> for Stream {
     fn from(seed: u64) -> Self {
         let rng = ChaCha8Rng::seed_from_u64(seed);
-        Stream { seed, rng }
+        let start = NewGameOptions::default();
+        Stream { seed, rng, start }
     }
 }
 
@@ -85,7 +88,7 @@ impl SimulationWorld {
             lastinvnr: default_lastinvnr(),
             pickup_encumbrance: 0,
             pending: None,
-            options: Default::default(),
+            options: stream.start.options.clone(),
             play_mode: Default::default(),
             births: Default::default(),
             mvflags: Default::default(),
@@ -114,13 +117,19 @@ impl SimulationWorld {
             #[cfg(feature = "oracle")]
             replay: Default::default(),
         };
-        sim.begun(player_id, &config)
+        sim.begun(player_id, &config, stream.start)
     }
 
     /// The world after `newgame`.
-    fn begun(mut self, player_id: ActorId, config: &CharacterConfig) -> Self {
+    fn begun(
+        mut self,
+        player_id: ActorId,
+        config: &CharacterConfig,
+        start: NewGameOptions,
+    ) -> Self {
+        self.progress.history.roleplay = start.roleplay;
         self.progress.history.started_female = config.gender == nethacked_data::Gender::Female;
-        self.first_fruit(&config.fruit);
+        self.first_fruit(start.fruit.as_deref().unwrap_or(&config.fruit));
         self.newgame(player_id, config);
         self
     }
@@ -139,6 +148,7 @@ impl SimulationWorld {
     /// What follows the empty world: the first level, the pet and the hero's things.
     // C: allmain.c newgame
     fn newgame(&mut self, player_id: ActorId, config: &CharacterConfig) {
+        self.notice_mon_off();
         self.role_init();
         self.init_umonster();
         self.newgame_level(player_id);
@@ -146,7 +156,19 @@ impl SimulationWorld {
         self.makedog(config.pettype, &mut Vec::new()); // C allmain.c:814
         self.scheduler.turn = 1;
         self.u_init_inventory_attrs();
+        if self.progress.history.roleplay.reroll {
+            return self.reroll_menu(); // its answer goes on
+        }
+        self.newgame_goes_on();
+    }
+
+    /// `newgame` once the hero is as she stays.
+    // C: allmain.c newgame
+    pub(crate) fn newgame_goes_on(&mut self) {
         self.u_init_skills_discoveries();
+        if self.options.legacy {
+            self.tell_legend();
+        }
         self.newgame_end();
         self.chronicle_of_a_new_game(); // C welcome, allmain.c:918
         self.moveloop_preamble();

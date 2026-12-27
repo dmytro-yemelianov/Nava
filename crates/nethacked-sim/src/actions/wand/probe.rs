@@ -8,11 +8,8 @@ use nethacked_i18n::Messages;
 use nethacked_types::Locale;
 
 use crate::events::GameEvent;
-use crate::invent::SortLoot;
+use crate::question::QBUFSZ;
 use crate::world::{say, SimulationWorld};
-
-/// C `QBUFSZ` (global.h).
-const QBUFSZ: usize = 128;
 
 /// C `cinv_doname(obj)`: `doname` with "trapped" before the state of the lock
 /// (`trapped` is C `obj->otrapped`).
@@ -33,7 +30,6 @@ fn cinv_doname(obj: &ObjView, trapped: bool, locale: Locale) -> String {
 
 impl SimulationWorld {
     /// C `probe_monster(mtmp)`: how it is and what it carries.
-    // not modelled: display_minventory's window (M8)
     // C: zap.c probe_monster
     pub(crate) fn probe_monster(&mut self, mtmp: ActorId, events: &mut Vec<GameEvent>) {
         let at = self.attack.bhitpos.unwrap_or(self.arena.actors[mtmp].coord);
@@ -45,9 +41,10 @@ impl SimulationWorld {
         if minvent.is_empty() {
             let who = noit_monnam_cap(&self.monster_view(mtmp), self.locale);
             let line = Messages::is_not_carrying(&who, self.engulfing_u(mtmp), self.locale);
-            say(events, &line);
+            return say(events, &line);
         }
         self.probe_objchain(&minvent);
+        self.display_minventory(mtmp, events);
     }
 
     /// C `display_cinventory(obj)`: what is in the container, its window as
@@ -65,7 +62,9 @@ impl SimulationWorld {
         if inside.is_empty() {
             say(events, Messages::contents_empty(loc));
         }
-        for item in self.sortloot(&inside, SortLoot::Loot) {
+        let mut inside = self.sortloot(&inside, self.menu_sort(false));
+        self.group_by_class(&mut inside);
+        for item in inside {
             let name = self.doname_observe(item);
             say(events, &name);
         }

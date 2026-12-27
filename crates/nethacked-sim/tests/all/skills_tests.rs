@@ -312,7 +312,7 @@ fn menu_row(t: &oracle::Trace, n: usize, skill: &str) -> (String, u16) {
 fn enhance_trace_replays() {
     let t = oracle::load("enhance");
     let mut w = hero(RoleId::Knight);
-    let xl: u8 = t.header["xl"].parse().unwrap();
+    let xl: i32 = t.header["xl"].parse().unwrap();
     // C's script raised her from XL 1: one slot a level.
     w.hero.skills.available_slots = xl - 1;
     assert_eq!(w.hero.skills.level(Skill::Spear), SkillLevel::Unskilled);

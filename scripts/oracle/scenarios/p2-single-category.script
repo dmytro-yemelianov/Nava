@@ -1,0 +1,12 @@
+; p2-single-category: one category: no menu of categories
+@turns
+@want ^ask What would you like to drop\?.*You drop
+yn-default n
+setup
+identify
+probe
+log on
+key D
+pick a
+log off
+probe

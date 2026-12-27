@@ -9,7 +9,7 @@ use nethacked_agent::{
 use nethacked_data::roles::{CharacterConfig, RoleId};
 use nethacked_data::ruleset::{Ruleset, RulesetRef};
 use nethacked_data::MonsterSpeciesId as M;
-use nethacked_types::{Direction, Locale};
+use nethacked_types::{Alignment, Direction, Locale};
 use serde_json::Value;
 
 const DIRS: [Direction; 8] = [
@@ -202,6 +202,33 @@ fn restore_greets_welcome_back() {
         "Вітаю, Merlin — Маг (людина)! З поверненням до NetHack!"
     );
     assert_ne!(uk, greet("Merlin", RoleId::Wizard, Locale::En));
+}
+
+// C: allmain.c welcome (F230)
+#[test]
+fn a_restored_hero_who_has_changed_is_greeted_as_she_is() {
+    let greet = |change: fn(&mut nethacked_sim::SimulationWorld)| {
+        let mut s = session(42);
+        change(s.world_mut());
+        AgentSession::restore(&s.save_bytes()).unwrap().1.remove(0)
+    };
+    let is =
+        |who: &str| format!("Velkommen Hero, the {who}human Valkyrie, welcome back to NetHack!");
+    assert_eq!(greet(|_| {}), is(""));
+    let converted = greet(|w| {
+        let id = w.player_id;
+        w.gods.ualignbase[0] = Alignment::Chaotic; // C A_CURRENT
+        w.arena.actors[id].alignment = Alignment::Chaotic;
+    });
+    assert_eq!(converted, is("chaotic "));
+    let adrift = greet(|w| {
+        let id = w.player_id;
+        w.arena.actors[id].alignment = Alignment::Lawful;
+    });
+    assert_eq!(adrift, is("adrift lawful "));
+    // a role with a name for each sex tells hers by it; a Valkyrie has one name
+    let now_male = greet(|w| w.progress.history.started_female ^= true);
+    assert_eq!(now_male, is("female "));
 }
 
 // C: allmain.c welcome: the line of a hallucinating hero comes before the greeting

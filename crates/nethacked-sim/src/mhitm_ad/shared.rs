@@ -86,10 +86,8 @@ impl SimulationWorld {
                 (true, false) => Smile::TalksTo,
                 (true, true) => Smile::Touches,
             };
-            say(
-                events,
-                &Messages::seducer_hits(&view, how, compat == 2, self.locale),
-            );
+            let line = Messages::seducer_hits(&view, how, compat == 2, self.locale);
+            self.say_of(events, mtmp, &line);
         } else {
             let verb = hit_verb(mattk.at);
             let thick =
@@ -102,10 +100,8 @@ impl SimulationWorld {
                         ..prev
                     }) && mattk.at == prev_at
                 });
-            say(
-                events,
-                &Messages::monster_hits(&view, verb, again, thick, self.locale),
-            );
+            let line = Messages::monster_hits(&view, verb, again, thick, self.locale);
+            self.say_of(events, mtmp, &line);
         }
         self.attack.hitmsg_mid = m_id;
         self.attack.hitmsg_prev = here.map(|h| (h, mattk.at));

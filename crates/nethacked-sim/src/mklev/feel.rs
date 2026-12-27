@@ -133,9 +133,7 @@ impl SimulationWorld {
     // C: display.c _map_location
     // C: region.c show_region
     pub(crate) fn map_location(&mut self, at: Coord) {
-        let tile = self.level.get_tile(at);
-        // C covers_objects
-        let covered = (tile.is_pool() && !self.plight.uinwater) || tile.is_lava();
+        let covered = self.covers_objects(at);
         let top = self.arena.items_at_floor(at).first().copied();
         if let Some(obj) = top.filter(|_| !covered) {
             self.level.remembered_unseen.remove(&at);

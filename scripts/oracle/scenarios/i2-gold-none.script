@@ -1,0 +1,11 @@
+; i2-gold-none: $ with none
+@turns
+@want Your wallet is empty\.
+yn-default n
+setup
+identify
+probe
+log on
+key $
+log off
+probe

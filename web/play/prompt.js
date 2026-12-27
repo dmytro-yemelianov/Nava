@@ -2,8 +2,9 @@
 // every prompt kind. The page holds no key table and no game text.
 import { wasm, LANG } from './env.js';
 import { state } from './state.js';
+import { keepOptions } from './options.js';
 import { COLS, ROWS, STR } from './strings.js';
-import { cursorStart, cursorKey } from './cursor.js';
+import { cursorOpened, cursorKey } from './cursor.js';
 import { dirOf } from './dirs.js';
 import { moved, pickRows, windowed } from './pick-list.js';
 import { writeSave } from './saves.js';
@@ -54,7 +55,18 @@ const kindName = (kind) => (typeof kind === 'string' ? kind : Object.keys(kind)[
 // Run a command with the answers so far, then show the reply.
 export function run(command, answers = []) {
   state.session.setTime(hostNow()); // C reads the clock as it plays
-  const out = JSON.parse(state.session.command_json(JSON.stringify(command), JSON.stringify(answers), COLS));
+  const out = state.session.command_json(JSON.stringify(command), JSON.stringify(answers), COLS);
+  replied(out, command, answers);
+}
+
+// Space: the engine says whether it waits or is no command (C rest_on_space).
+export function spaceKey(wait) {
+  state.session.setTime(hostNow());
+  replied(state.session.spaceKey(COLS), wait, []);
+}
+
+function replied(json, command, answers) {
+  const out = JSON.parse(json);
   if (out.error) {
     state.message = out.error;
     return;
@@ -63,6 +75,7 @@ export function run(command, answers = []) {
   state.mode = 'play';
   state.pending = null;
   state.cursor = null;
+  keepOptions();
   if (reply.Ask) return ask(command, answers, reply.Ask);
   if (reply.Saved) return saved(reply.Saved.bytes);
   if (reply.Ended) return ended(reply.Ended);
@@ -157,9 +170,9 @@ function saved(bytes) {
   state.mode = 'saved';
 }
 
-function ask(command, answers, prompt) {
-  const kind = kindName(prompt.kind);
-  if (kind === 'Position') cursorStart(prompt.id);
+function ask(command, answers, asked) {
+  const kind = kindName(asked.kind);
+  const prompt = kind === 'Position' ? cursorOpened(asked) : asked;
   if (kind === 'Page') openPages(pagesOf(prompt.kind.Page.lines, prompt.text ? [prompt.text, ''] : []));
   state.mode = 'prompt';
   state.pending = { command, answers, prompt, kind, text: '', count: '' };
@@ -247,8 +260,13 @@ function yesNoKey(key, choices) {
 }
 
 function positionKey(key) {
+  const before = `${state.cursor.x},${state.cursor.y}`;
   const at = cursorKey(key);
-  if (at) answer({ Position: at });
+  if (at) return answer({ Position: at });
+  // C getpos: `autodescribe` puts the square's line where the question stood
+  const { x, y } = state.cursor;
+  if (`${x},${y}` !== before) state.message = state.session.farlook(x, y);
+  return undefined;
 }
 
 // A menu window (C wintty.c process_menu_window). The keys, the pages, the
@@ -374,9 +392,12 @@ function itemKey(key, item) {
 }
 
 function dirKey(key) {
-  if (key === '?') return;
+  // C getdir: `?` shows its help, and the question stays
+  if (key === '?') return openPages(pagesOf(JSON.parse(state.session.directionHelpJson())));
   const d = key.length === 1 ? dirOf(key) : null;
-  answer(d ? { Direction: d[0] } : 'Cancel');
+  // C getdir: its quitchars leave; any other key is told it is no direction
+  const stray = key.length === 1 && key !== ' ' ? { Text: key } : 'Cancel';
+  answer(d ? { Direction: d[0] } : stray);
 }
 
 // Line editing for a Text prompt and the # line.
@@ -400,6 +421,13 @@ function showLine() {
 function clearLine() {
   state.pending.text = '';
   showLine();
+}
+
+// A command named after `#`: C first says that a pending `m` has no effect on it, behind --More--.
+function runTyped(cmd) {
+  const said = state.session.typedByName(JSON.stringify(cmd));
+  runCommand(cmd);
+  if (said) state.messages.unshift(`${said} ${state.session.moreLabel()}`);
 }
 
 // A command by its C name, from a button.
@@ -450,7 +478,7 @@ export function extKey(key) {
     state.pending = null;
     const cmd = JSON.parse(wasm.command_for_name_json(name, LANG));
     if (cmd.Unknown) state.message = cmd.Unknown;
-    else if (name) runCommand(cmd);
+    else if (name) runTyped(cmd);
     else state.message = '';
   });
 }
@@ -462,11 +490,4 @@ export function prevMessage() {
   state.prev = lines.length ? at : null;
   state.message = lines[at] || '';
   state.mode = 'prev';
-}
-
-export function helpPages() {
-  const rows = JSON.parse(wasm.help_json(LANG)).map(([k, t]) => `${keyLabel(k).padEnd(4)}${t}`.slice(0, 74));
-  const pages = [];
-  for (let i = 0; i < rows.length; i += 19) pages.push([STR.helpTitle, '', ...rows.slice(i, i + 19), '', STR.helpTail]);
-  return pages;
 }

@@ -155,11 +155,11 @@ fn cancel_at_the_item_prompt_changes_nothing() {
 }
 
 #[test]
-fn cancel_at_the_direction_is_cancel_zap_selection() {
+fn cancel_at_the_direction_wastes_the_zap() {
     assert_done_like(
         &POTION_SCROLL_WAND,
         &[Answer::Item('c'), Answer::Cancel],
-        ActionAst::CancelZapSelection,
+        ActionAst::ZapNowhere { item_index: 2 }, // C: zap.c dozap
     );
 }
 
@@ -220,13 +220,13 @@ fn commands_without_prompts_and_read_only_commands() {
         panic!("Search is done at once");
     };
     assert_eq!(events, expected);
-    // C display_inventory: a menu that picks nothing; any answer ends it
+    // C ddoinv: a pick opens the menu of that object; any other answer ends it
     let menu = ask(s.command(Command::Inventory, &[]));
     assert_eq!(menu.id, "display_inventory:inventory");
     let PromptKind::Menu { items, mode } = menu.kind else {
         panic!("a menu");
     };
-    assert_eq!(mode, MenuMode::None);
+    assert_eq!(mode, MenuMode::One);
     let rows: Vec<_> = items.iter().map(|i| (i.heading, i.keys.as_str())).collect();
     assert_eq!(
         rows,
@@ -576,5 +576,5 @@ fn cancel_at_the_direction_speaks_the_locale() {
     else {
         panic!("the cancel steps the world");
     };
-    assert_eq!(messages, [Messages::never_mind(Locale::Uk)]);
+    assert!(messages[0].ends_with("спалахує і згасає."), "{messages:?}");
 }

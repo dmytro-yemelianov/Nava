@@ -106,6 +106,34 @@ NO_CALL = {("gulpum", "snuff_lit"), ("gulpum", "Finish_digestion"), ("domonabili
            ("map_location", "engr_at"), ("doengrave", "make_blinded"),
            ("picking_lock", "picklock"), ("picking_at", "picklock"), ("dipfountain", "delobj"),
            ("l_obj_gc", "obj_extract_self"),
+           # splits through `getobj_split`, which is a tagged part of `getobj`
+           ("menudrop_split", "splitobj"),
+           # M8b I2: a row of the item's menu queues its command as an `ActionAst`, which the dispatch runs, `m` before it
+           # as `ActionAst::Request` (iactions.c:152-262); `R` and `T` of what she wears are `ActionAst::TakeOff`, and
+           # the wiping is an occupation (`Occupation`, do.c:2396); both callers of the monster's list know that it has
+           # something (invent.c:5395, zap.c:633), and inside an engulfer her window is `minventory_lines`
+           *(("itemactions_pushkeys", f) for f in ("do_reqmenu", "doapply", "dodrink", "dodrop", "doeat", "doinvoke",
+                                                   "donull", "doorganize", "dopay", "doread", "dorub", "dosacrifice",
+                                                   "doswapweapon", "dotip", "dotwoweapon", "dowear", "dowhatis")),
+           ("ia_dotakeoff", "dotakeoff"), ("dowipe", "wipeoff"), ("display_minventory", "invdisp_nothing"),
+           ("look_here", "display_minventory"),
+           # M8b L1, L2: `/i` hands the pack's rows to the question and looks up `name_to_look_up`, which is the singular
+           # (pager.c:1828); `quest_blocked` is on_level and ok_to_quest in one (pager.c:1605); `look_up` is the part of
+           # `checkfile` that only asks whether there is an entry (pager.c:813); `lookat_creature` calls
+           # `look_at_monster` for `look_all` (pager.c:2002); the cursor's keys are the frontends' (getpos.c:1093, F1)
+           ("do_look", "display_inventory"), ("do_look", "singular"), ("do_screen_description", "ok_to_quest"),
+           ("ia_checkfile", "checkfile"), ("look_all", "look_at_monster"), ("getpos", "known_vibrating_square_at"),
+           # M8b L3: a row of the square's menu queues its command as an `ActionAst` too (cmd.c:4687-4833); `^A` puts the
+           # last command back in the queue, which the turn runs (cmd.c:1651); her own square's menu is `there_cmd_menu`
+           # with her square (cmd.c:4354)
+           *(("act_on_act", f) for f in ("do_reqmenu", "doapply", "docallcmd", "docast", "doclose", "dodip", "dodown",
+                                         "dodrink", "dodrop", "doeat", "doidtrap", "dokick", "doloot", "domonability",
+                                         "donull", "doopen", "dopickup", "doride", "dosacrifice", "dosearch", "dosit",
+                                         "dotalk", "dothrow", "dotip", "dotravel_target", "dountrap", "doup")),
+           ("do_repeat", "rhack"), ("dotherecmdmenu", "here_cmd_menu"), ("there_cmd_menu", "dotravel_target"),
+           # C only compares the function's address there
+           ("rhack", "do_reqmenu"), ("cmd_safety_prevention", "do_reqmenu"), ("handle_tip", "do_reqmenu"),
+           ("parse", "do_repeat"), ("rhack", "do_repeat"),
            ("makelevel", "init_dungeons"), ("makelevel", "find_level"),
            ("migrate_to_level", "ledger_to_dnum"), ("migrate_to_level", "ledger_to_dlev"),
            ("really_done", "single_level_branch"), ("really_done", "In_quest"),
@@ -176,6 +204,8 @@ NO_CALL = {("gulpum", "snuff_lit"), ("gulpum", "Finish_digestion"), ("domonabili
            ("restricted_spell_discipline", "skills_for_role"),
            # the menu's answer comes to `reveal_terrain` (cmd.c:1170)
            ("doterrain", "reveal_terrain")}
+# They read the table of the commands for its names and keys, and call nothing of it (cmd.c `extcmdlist`)
+COMMAND_LISTS = {"doextlist", "there_cmd_menu"}
 # A table of functions for Lua (`const DES: HostFns = &[("level_init", lspo_level_init), ...];`), and an entry
 HOST_FNS = re.compile(r":\s*HostFns\s*=\s*&\[(.*?)\n?\];", re.S)
 HOST_FN = re.compile(r'\(\s*"[^"]*",\s*(?:\w+::)*(\w+),?\s*\)')
@@ -773,6 +803,8 @@ class Tree:
                 for h in self.text_below(g):
                     targets |= self.r.ports.get(h, set()) | self.r.parts.get(h, set())
             if starts & targets or self.r.reaches(starts, targets):
+                continue
+            if how == "table" and k[1] in COMMAND_LISTS:
                 continue
             if how == "table" and any(self.r.fns[i]["name"] in self.r.host_fns for i in targets):
                 continue  # registered: Lua calls it by its name

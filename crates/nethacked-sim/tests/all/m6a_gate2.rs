@@ -29,10 +29,10 @@ const TWO_EAST: Coord = Coord::new_unchecked(HERO.0 + 2, HERO.1);
 
 /// The traces of wave 2 that agree to their end.
 const WHOLE: [&str; 16] = [
+    "box-loot",
     "dig-statue",
     "box-kick",
     "fall-kick",
-    "box-loot",
     "box-tip",
     "fall-box",
     "fall-drop",

@@ -2,7 +2,7 @@
 
 use nethacked_core::energy::NORMAL_SPEED;
 use nethacked_core::grid::{diagonal_door_block, DiagonalDoorBlock};
-use nethacked_i18n::Messages;
+use nethacked_i18n::{Messages, WallLine};
 use nethacked_types::{Coord, Direction, DoorState, Tile};
 
 use crate::ball::Dragged;
@@ -60,13 +60,15 @@ impl SimulationWorld {
         let nx = player.coord.x as isize + dx;
         let ny = player.coord.y as isize + dy;
         let Some(target_coord) = crate::monmove::isok(nx as i32, ny as i32) else {
-            return self.move_out_of_bounds();
+            return self.move_out_of_bounds((nx as i32, ny as i32));
         };
         // C nomul(0) and no time when it says so
-        if !self.plight.uswallow && self.avoid_running_into_trap_or_liquid(target_coord) {
-            return Vec::new();
-        }
         let mut events = Vec::new();
+        if !self.plight.uswallow
+            && self.avoid_running_into_trap_or_liquid(target_coord, &mut events)
+        {
+            return events;
+        }
         if self.escape_from_sticky_mon(target_coord, &mut events) {
             self.scheduler.hero_act(move_cost);
             return events;
@@ -271,7 +273,7 @@ impl SimulationWorld {
             if self.blind() {
                 self.feel_location(to, events);
             }
-            if self.plight.uinwater {
+            if self.plight.uinwater || self.options.mention_walls {
                 say(events, Messages::no_diagonal_into_doorway(self.locale));
             }
             return true;
@@ -290,7 +292,11 @@ impl SimulationWorld {
             return true;
         }
         let out = matches!(self.level.get_tile(from), Tile::Door { .. }) && !self.passes_walls();
-        out && (!self.doorless_door(from) || self.block_entry(to, events))
+        let blocked = out && (!self.doorless_door(from) || self.block_entry(to, events));
+        if blocked {
+            self.mention_wall(WallLine::OutOfDoorway, events);
+        }
+        blocked
     }
 
     /// C `test_move`'s diagonal step between two squares of rock, at `<ux, y>`
@@ -371,7 +377,7 @@ impl SimulationWorld {
                 }]
             }
             // hack.c:1141 (into) / :1209 (out of): refused, no time
-            // (:2843), silently without `mention_walls` (:1146).
+            // (:2843).
             _ if test_move_passes(&tile) && self.hero_door_blocked(from, to, &mut events) => {
                 self.nomul();
                 events

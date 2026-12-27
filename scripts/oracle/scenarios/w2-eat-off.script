@@ -1,0 +1,15 @@
+; w2-eat-off: !eating: y or n
+@turns
+@want Continue eating\?
+@retry 10
+yn-default n
+setup
+set hunger 1500
+identify
+probe
+log on
+key e
+yn a
+yn n
+log off
+probe

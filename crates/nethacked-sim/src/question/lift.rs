@@ -7,6 +7,7 @@ use serde::{Deserialize, Serialize};
 
 use super::{LootRun, PendingQuestion, QuestionKind, QuestionView};
 use crate::events::GameEvent;
+use crate::pickup::AutoRun;
 use crate::pickup::{Lift, Pickup};
 use crate::world::{say, SimulationWorld};
 
@@ -27,6 +28,9 @@ pub struct LiftQuestion {
     /// ends the apply and takes the move.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub grapple: Option<ItemId>,
+    /// Automatic pickup asked: it takes no move, and the step goes on.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub auto: Option<AutoRun>,
 }
 
 impl LiftQuestion {
@@ -54,6 +58,7 @@ impl SimulationWorld {
             rest,
             loot,
             grapple,
+            auto,
         })) = self.pending.take()
         else {
             return;
@@ -70,7 +75,7 @@ impl SimulationWorld {
                 Pickup::Nothing
             }
             Reply::Quit => self.lift(item, Lift::Stop, events),
-            Reply::Text(_) | Reply::Picks(_) | Reply::Position(_) => {
+            _ => {
                 // C yn_function waits for one of its answers
                 say(events, &prompt);
                 self.pending = Some(PendingQuestion::Lift(LiftQuestion {
@@ -80,6 +85,7 @@ impl SimulationWorld {
                     rest,
                     loot,
                     grapple,
+                    auto,
                 }));
                 return;
             }
@@ -89,6 +95,10 @@ impl SimulationWorld {
         } else {
             rest
         };
+        if let Some(mut run) = auto {
+            run.picked |= res == Pickup::Taken;
+            return self.autopick_out(rest, run, events);
+        }
         if let Some(hook) = grapple {
             self.applied(hook, true, events);
             return;

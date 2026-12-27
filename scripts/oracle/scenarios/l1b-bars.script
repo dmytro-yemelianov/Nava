@@ -1,0 +1,15 @@
+; l1b-bars: the look at bars
+@turns
+@want ^msg \S +[^\n]*iron bars
+@cap 600
+yn-default n
+setup
+identify
+probe
+log on
+key ;
+key l
+key l
+key .
+log off
+probe

@@ -1,0 +1,14 @@
+; w1-tips-off: !tips: no tip for the water
+@turns
+@want \A(?![\s\S]*\(Tip:)[\s\S]*You avoid stepping into the moat
+@options !tips
+yn-default n
+setup
+identify
+probe
+log on
+key l
+key j
+key l
+log off
+probe

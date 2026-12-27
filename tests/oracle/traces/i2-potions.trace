@@ -1,0 +1,350 @@
+# scenario: i2-potions
+# role: Valkyrie
+# race: human
+# gender: female
+# align: neutral
+# St: 18/01
+# Dx: 12
+# Co: 18
+# In: 8
+# Wi: 9
+# Ch: 9
+# hp: 900
+# hpmax: 900
+# pw: 500
+# pwmax: 500
+# xl: 1
+# exp: 0
+# dlvl: 1
+# nutrition: 900
+# moves: 1
+# luck: 0
+# encumbrance: Unencumbered
+# setup: i2-potions.lua
+# debug_flags: mongen=on hunger=off
+# seed: 312856898
+# now: 1797163200
+# script-hash: 3ad4baf04120ffeb
+# end-St: 18/01
+# end-Dx: 12
+# end-Co: 18
+# end-In: 8
+# end-Wi: 9
+# end-Ch: 9
+# end-hp: 900
+# end-hpmax: 900
+# end-pw: 500
+# end-pwmax: 500
+# end-xl: 1
+# end-exp: 0
+# end-dlvl: 1
+# end-nutrition: 900
+# end-moves: 1
+# end-luck: 0
+# end-encumbrance: Unencumbered
+level begin dnum=0 dlevel=1 depth=1 ledger=1 cols=80 rows=21 nroom=0 flags={"noteleport":0,"hardfloor":0,"nommap":0,"shortsighted":0,"has_temple":0,"has_shop":0,"has_vault":0,"has_zoo":0,"has_court":0,"has_morgue":0,"has_beehive":0,"has_barracks":0,"has_swamp":0,"has_town":0,"sokoban_rules":0,"is_maze_lev":0,"is_cavernous_lev":0,"arboreal":0,"rndmongen":0,"deathdrops":1,"graveyard":0,"noautosearch":0,"fumaroles":0,"stormy":0,"temperature":0,"nfountains":0,"nsinks":0,"debug_mongen":0} special={"rogue":0,"water":0,"air":0,"fire":0,"earth":0,"astral":0,"stronghold":0,"knox":0,"medusa":0,"oracle":0,"valley":0,"sanctum":0,"wiz1":0,"bigroom":0,"juiblex":0,"mineend":0,"sokoban":0,"endgame":0,"hell":0,"quest":0,"mines":0,"wtower":0,"vtower":0,"invocation":0}
+level looks 146:147 147:149 149:146 161:162 162:161 166:171 168:169 169:170 170:172 171:168 172:166 173:181 174:177 175:179 176:173 177:189 178:186 179:194 180:198 181:183 182:190 183:185 184:193 185:199 186:178 187:175 188:180 189:191 190:192 191:188 192:182 193:197 194:200 195:174 196:187 197:195 198:184 199:176 200:196 201:207 202:205 203:211 204:202 205:209 206:204 207:210 209:203 210:206 211:201 297:315 298:297 300:303 301:318 302:313 303:301 304:319 305:300 306:309 307:317 308:304 309:314 310:312 311:307 312:311 313:305 314:310 315:306 316:308 317:320 318:321 319:302 320:298 321:316 323:360 324:358 325:323 326:352 327:344 328:340 329:324 330:342 331:337 332:362 333:331 334:348 335:327 336:356 337:347 338:333 339:359 340:332 341:354 342:335 343:355 344:334 345:328 346:326 347:350 348:329 349:339 350:349 351:357 352:341 353:343 354:351 355:338 356:325 357:336 358:361 359:353 360:330 361:346 362:345 366:377 367:383 368:397 369:395 370:391 371:374 372:399 374:396 375:398 376:404 377:400 378:366 379:405 380:375 381:379 382:386 383:385 384:369 385:380 386:382 387:402 388:393 389:368 390:387 391:376 393:394 394:367 395:388 396:384 397:381 398:406 399:370 400:372 402:371 403:390 404:378 405:403 406:389 410:413 411:424 412:425 413:415 414:420 415:416 416:437 417:434 418:428 419:429 420:431 421:410 422:418 423:430 424:432 425:426 426:421 427:412 428:423 429:435 430:414 431:411 432:419 433:427 434:433 435:417 437:422 446:443 448:443
+level row 0 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 1 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 2 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 3 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 4 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 5 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000008{8}3/20{68}00 roomno=00{80}
+level row 6 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 7 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 8 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 9 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 10 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 11 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 12 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 13 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 14 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 15 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 16 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 17 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 18 typ=20202P{77}20 flags=0O0800{68}0100{8}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 19 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 20 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level doors n=0
+level dest updest=[10,5,10,5,-1,-1,-1,-1] dndest=[10,5,10,5,-1,-1,-1,-1]
+level stair 70,18 up=1 ladder=0 to=7,5 traversed=0
+level floor
+level regions n=0 list=[]
+level timers n=0 list=[]
+hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=19 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=87 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=0 ux0=9 uy0=3 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=500 uenmax=500 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 multi=0 mon_moving=0 int=8 wis=9 dex=12 con=18 cha=9 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[2,0,0,352321536]] track={"cnt":0,"pnt":0,"sq":[]} pack=[{"o_id":73,"otyp":321,"quan":1,"spe":0,"corpsenm":0,"owt":20,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":400,"invlet":97},{"o_id":75,"otyp":307,"quan":1,"spe":0,"corpsenm":0,"owt":20,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":98},{"o_id":77,"otyp":336,"quan":1,"spe":0,"corpsenm":-1,"owt":5,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":99},{"o_id":78,"otyp":372,"quan":1,"spe":0,"corpsenm":-1,"owt":50,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":100},{"o_id":79,"otyp":289,"quan":1,"spe":0,"corpsenm":-1,"owt":1,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":101},{"o_id":80,"otyp":296,"quan":1,"spe":0,"corpsenm":322,"owt":10,"known":1,"dknown":1,"bknown":1,"rknown":1,"cknown":1,"age":1,"invlet":102},{"o_id":81,"otyp":293,"quan":1,"spe":0,"corpsenm":-1,"owt":20,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":103},{"o_id":83,"otyp":137,"quan":1,"spe":0,"corpsenm":-1,"owt":5,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":104},{"o_id":84,"otyp":144,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":105},{"o_id":85,"otyp":136,"quan":1,"spe":0,"corpsenm":-1,"owt":5,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":106}]
+cmd key i
+menu Armor
+menu an uncursed +0 T-shirt
+menu an uncursed +0 alchemy smock
+menu an uncursed +0 Hawaiian shirt
+menu Comestibles
+menu an uncursed fortune cookie
+rng rn2(15)=12 @tin_variety eat.c:1503
+menu an uncursed tin of newt meat
+menu an uncursed food ration
+menu Scrolls
+menu an uncursed scroll of identify
+menu Spellbooks
+menu an uncursed spellbook of light
+menu Potions
+menu an uncursed potion of oil
+menu an uncursed potion of healing
+cmd pick a
+menu Light this oil
+menu Name this specific potion of oil
+menu Drop this item
+menu Adjust inventory by assigning new letter
+menu Quaff (drink) this potion
+menu Throw this item
+menu Wield this item in your hands
+menu Look up information about this
+ask Do what with the potion of oil?
+cmd key \e
+cmd key i
+menu Armor
+menu an uncursed +0 T-shirt
+menu an uncursed +0 alchemy smock
+menu an uncursed +0 Hawaiian shirt
+menu Comestibles
+menu an uncursed fortune cookie
+rng rn2(15)=8 @tin_variety eat.c:1503
+menu an uncursed tin of newt meat
+menu an uncursed food ration
+menu Scrolls
+menu an uncursed scroll of identify
+menu Spellbooks
+menu an uncursed spellbook of light
+menu Potions
+menu an uncursed potion of oil
+menu an uncursed potion of healing
+cmd pick b
+menu Dip something into this potion
+menu Name this specific potion of healing
+menu Drop this item
+menu Adjust inventory by assigning new letter
+menu Quaff (drink) this potion
+menu Throw this item
+menu Wield this item in your hands
+menu Look up information about this
+ask Do what with the potion of healing?
+cmd key \e
+cmd key i
+menu Armor
+menu an uncursed +0 T-shirt
+menu an uncursed +0 alchemy smock
+menu an uncursed +0 Hawaiian shirt
+menu Comestibles
+menu an uncursed fortune cookie
+rng rn2(15)=5 @tin_variety eat.c:1503
+menu an uncursed tin of newt meat
+menu an uncursed food ration
+menu Scrolls
+menu an uncursed scroll of identify
+menu Spellbooks
+menu an uncursed spellbook of light
+menu Potions
+menu an uncursed potion of oil
+menu an uncursed potion of healing
+cmd pick c
+menu Name this specific scroll of identify
+menu Drop this item
+menu Adjust inventory by assigning new letter
+menu Read this scroll to activate its magic
+menu Throw this item
+menu Wield this item in your hands
+menu Look up information about this
+ask Do what with the scroll of identify?
+cmd key \e
+cmd key i
+menu Armor
+menu an uncursed +0 T-shirt
+menu an uncursed +0 alchemy smock
+menu an uncursed +0 Hawaiian shirt
+menu Comestibles
+menu an uncursed fortune cookie
+rng rn2(15)=5 @tin_variety eat.c:1503
+menu an uncursed tin of newt meat
+menu an uncursed food ration
+menu Scrolls
+menu an uncursed scroll of identify
+menu Spellbooks
+menu an uncursed spellbook of light
+menu Potions
+menu an uncursed potion of oil
+menu an uncursed potion of healing
+cmd pick d
+menu Name this specific spellbook of light
+menu Drop this item
+menu Adjust inventory by assigning new letter
+menu Study this spellbook
+menu Throw this item
+menu Wield this item in your hands
+menu Look up information about this
+ask Do what with the spellbook of light?
+cmd key \e
+cmd key i
+menu Armor
+menu an uncursed +0 T-shirt
+menu an uncursed +0 alchemy smock
+menu an uncursed +0 Hawaiian shirt
+menu Comestibles
+menu an uncursed fortune cookie
+rng rn2(15)=10 @tin_variety eat.c:1503
+menu an uncursed tin of newt meat
+menu an uncursed food ration
+menu Scrolls
+menu an uncursed scroll of identify
+menu Spellbooks
+menu an uncursed spellbook of light
+menu Potions
+menu an uncursed potion of oil
+menu an uncursed potion of healing
+cmd pick e
+menu Name this specific fortune cookie
+menu Drop this item
+menu Eat this
+menu Adjust inventory by assigning new letter
+menu Read the message inside this cookie
+menu Throw this item
+menu Wield this item in your hands
+menu Look up information about this
+ask Do what with the fortune cookie?
+cmd key \e
+cmd key i
+menu Armor
+menu an uncursed +0 T-shirt
+menu an uncursed +0 alchemy smock
+menu an uncursed +0 Hawaiian shirt
+menu Comestibles
+menu an uncursed fortune cookie
+rng rn2(15)=13 @tin_variety eat.c:1503
+menu an uncursed tin of newt meat
+menu an uncursed food ration
+menu Scrolls
+menu an uncursed scroll of identify
+menu Spellbooks
+menu an uncursed spellbook of light
+menu Potions
+menu an uncursed potion of oil
+menu an uncursed potion of healing
+cmd pick f
+menu Name this specific tin
+menu Drop this item
+menu Open this tin and eat the contents
+menu Adjust inventory by assigning new letter
+menu Throw this item
+menu Wield this item in your hands
+rng rn2(15)=8 @tin_variety eat.c:1503
+menu Look up information about this
+rng rn2(15)=2 @tin_variety eat.c:1503
+ask Do what with the tin of newt meat?
+cmd key \e
+cmd key i
+menu Armor
+menu an uncursed +0 T-shirt
+menu an uncursed +0 alchemy smock
+menu an uncursed +0 Hawaiian shirt
+menu Comestibles
+menu an uncursed fortune cookie
+rng rn2(15)=7 @tin_variety eat.c:1503
+menu an uncursed tin of newt meat
+menu an uncursed food ration
+menu Scrolls
+menu an uncursed scroll of identify
+menu Spellbooks
+menu an uncursed spellbook of light
+menu Potions
+menu an uncursed potion of oil
+menu an uncursed potion of healing
+cmd pick g
+menu Name this specific food ration
+menu Drop this item
+menu Eat this
+menu Adjust inventory by assigning new letter
+menu Throw this item
+menu Wield this item in your hands
+menu Look up information about this
+ask Do what with the food ration?
+cmd key \e
+cmd key i
+menu Armor
+menu an uncursed +0 T-shirt
+menu an uncursed +0 alchemy smock
+menu an uncursed +0 Hawaiian shirt
+menu Comestibles
+menu an uncursed fortune cookie
+rng rn2(15)=1 @tin_variety eat.c:1503
+menu an uncursed tin of newt meat
+menu an uncursed food ration
+menu Scrolls
+menu an uncursed scroll of identify
+menu Spellbooks
+menu an uncursed spellbook of light
+menu Potions
+menu an uncursed potion of oil
+menu an uncursed potion of healing
+cmd pick h
+menu Name this specific T-shirt
+menu Drop this item
+menu Adjust inventory by assigning new letter
+menu Read the slogan on the shirt
+menu Throw this item
+menu Wield this item in your hands
+menu Wear this armor
+ask Do what with the T-shirt?
+cmd key \e
+cmd key i
+menu Armor
+menu an uncursed +0 T-shirt
+menu an uncursed +0 alchemy smock
+menu an uncursed +0 Hawaiian shirt
+menu Comestibles
+menu an uncursed fortune cookie
+rng rn2(15)=6 @tin_variety eat.c:1503
+menu an uncursed tin of newt meat
+menu an uncursed food ration
+menu Scrolls
+menu an uncursed scroll of identify
+menu Spellbooks
+menu an uncursed spellbook of light
+menu Potions
+menu an uncursed potion of oil
+menu an uncursed potion of healing
+cmd pick i
+menu Name this specific alchemy smock
+menu Drop this item
+menu Adjust inventory by assigning new letter
+menu Read the slogan on the apron
+menu Throw this item
+menu Wield this item in your hands
+menu Wear this armor
+ask Do what with the alchemy smock?
+cmd key \e
+cmd key i
+menu Armor
+menu an uncursed +0 T-shirt
+menu an uncursed +0 alchemy smock
+menu an uncursed +0 Hawaiian shirt
+menu Comestibles
+menu an uncursed fortune cookie
+rng rn2(15)=6 @tin_variety eat.c:1503
+menu an uncursed tin of newt meat
+menu an uncursed food ration
+menu Scrolls
+menu an uncursed scroll of identify
+menu Spellbooks
+menu an uncursed spellbook of light
+menu Potions
+menu an uncursed potion of oil
+menu an uncursed potion of healing
+cmd pick j
+menu Name this specific Hawaiian shirt
+menu Drop this item
+menu Adjust inventory by assigning new letter
+menu Look at the pattern on the shirt
+menu Throw this item
+menu Wield this item in your hands
+menu Wear this armor
+menu Look up information about this
+ask Do what with the Hawaiian shirt?
+cmd key \e

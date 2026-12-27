@@ -251,13 +251,25 @@ impl Messages {
     }
 
     /// C `object_detect`, objects only where she stands. `stuff` is `None`
-    /// when she cannot tell what it is.
-    pub fn sense_objects_nearby(stuff: Option<Option<ItemClass>>, locale: Locale) -> String {
+    /// when she cannot tell what it is; `rocks`: the class has the player's own symbol of
+    /// boulders.
+    pub fn sense_objects_nearby(
+        stuff: Option<Option<ItemClass>>,
+        rocks: bool,
+        locale: Locale,
+    ) -> String {
+        let rocks = and_or_rocks(rocks, locale);
         match locale {
-            Locale::En => format!("You sense {} nearby.", stuff_en(stuff)),
+            Locale::En => format!("You sense {}{rocks} nearby.", stuff_en(stuff)),
             Locale::Uk => match stuff {
-                Some(class) => format!("Ви відчуваєте присутність {} поблизу.", stuff_uk(class)),
-                None => "Ви відчуваєте щось поблизу.".into(),
+                Some(class) => {
+                    format!(
+                        "Ви відчуваєте присутність {}{rocks} поблизу.",
+                        stuff_uk(class)
+                    )
+                }
+                None if rocks.is_empty() => "Ви відчуваєте щось поблизу.".into(),
+                None => format!("Ви відчуваєте присутність чогось{rocks} поблизу."),
             },
         }
     }
@@ -266,16 +278,18 @@ impl Messages {
     pub fn detect_objects(
         presence: bool,
         stuff: Option<Option<ItemClass>>,
+        rocks: bool,
         locale: Locale,
     ) -> String {
+        let rocks = and_or_rocks(rocks, locale);
         match locale {
             Locale::En => format!(
-                "You detect the {} of {}.",
+                "You detect the {} of {}{rocks}.",
                 if presence { "presence" } else { "absence" },
                 stuff_en(stuff)
             ),
             Locale::Uk => format!(
-                "Ви виявляєте {} {}.",
+                "Ви виявляєте {} {}{rocks}.",
                 if presence {
                     "присутність"
                 } else {
@@ -351,6 +365,15 @@ impl Messages {
 /// C `something`.
 fn something(locale: Locale) -> &'static str {
     pick(locale, "something", "щось")
+}
+
+/// What C adds to it for the symbol of boulders.
+// C: detect.c object_detect
+fn and_or_rocks(rocks: bool, locale: Locale) -> &'static str {
+    match rocks {
+        true => pick(locale, " and/or large stones", " чи великих каменів"),
+        false => "",
+    }
 }
 
 /// `stuff` of C `object_detect`.

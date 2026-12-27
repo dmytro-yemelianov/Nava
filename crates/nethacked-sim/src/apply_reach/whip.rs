@@ -27,7 +27,7 @@ impl SimulationWorld {
             if !self.wield_tool(obj, Some("lash"), events) {
                 return false;
             }
-            self.moveloop.canned_rub = Some(obj); // C cmdq: apply it again
+            self.queue_again(crate::cmdq::Canned::Apply, obj);
             return true;
         }
         let prompt = Messages::in_what_direction(self.locale).to_string();

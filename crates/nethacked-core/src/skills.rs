@@ -53,13 +53,19 @@ fn practised(tree: &SkillTree, skill: Skill) -> bool {
     tree.practice(skill) >= practice_needed_to_advance(tree.level(skill))
 }
 
-/// Whether `skill` can be advanced now (C `can_advance(skill, FALSE)`; the
-/// `speedy` advance is wizard mode's, which the engine does not have).
+/// Whether the debug mode's hero can advance `skill` without practice or slots (C
+/// `can_advance(skill, TRUE)`).
+// C: weapon.c can_advance
+pub fn can_advance_freely(tree: &SkillTree, skill: Skill) -> bool {
+    below_limits(tree, skill)
+}
+
+/// Whether `skill` can be advanced now (C `can_advance(skill, FALSE)`).
 // C: weapon.c can_advance
 pub fn can_advance(tree: &SkillTree, skill: Skill) -> bool {
     below_limits(tree, skill)
         && practised(tree, skill)
-        && tree.available_slots >= slots_required(tree, skill)
+        && tree.available_slots >= i32::from(slots_required(tree, skill))
 }
 
 /// Whether `skill` could be advanced with more slots.

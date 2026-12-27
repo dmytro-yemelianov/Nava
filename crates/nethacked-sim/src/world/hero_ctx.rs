@@ -85,6 +85,8 @@ pub struct MoveContext {
     /// `gv.vault_x`, `gv.vault_y` (decl.h:1003): where `mklev` put the vault.
     pub vault_x: i16,
     pub vault_y: i16,
+    /// The key that picked the last square (C `getpos`'s result).
+    pub picked: nethacked_core::ast::PickKey,
     /// `gs.sell_response` and `gs.sell_how` (decl.h): what the hero answered to an offer.
     pub sell_response: i8,
     pub sell_how: i8,
@@ -102,6 +104,47 @@ pub struct MoveContext {
     /// to (a trap that asks where to go), until the answer pays that energy.
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub umoved: bool,
+    /// C `svc.context.tips`: a bit for each [`crate::tips::Tip`] told.
+    #[serde(skip_serializing_if = "super::is_zero_u32")]
+    pub tips: u32,
+    /// C `a11y.mon_notices_blocked`: she notices no monster while it is not 0.
+    #[serde(skip)]
+    pub mon_notices_blocked: u32,
+    /// The legend a new game opens with (C `com_pager("legacy")`), once it has begun.
+    #[serde(skip)]
+    pub legend: Vec<String>,
+    /// C `ga.already_found_flag` and `gd.did_nothing_flag`: `cmd_safety_prevention` told of
+    /// the prefix, for a search and for a rest (never saved).
+    #[serde(skip)]
+    pub prefix_told: [bool; 2],
+    /// The pending question wants a whole word (cmd.c `paranoid_ynq`).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub word: Option<crate::question::WholeWord>,
+    /// What the hero was told last of the ground, and of what lies on it.
+    #[serde(skip)]
+    pub told: GroundTold,
+}
+
+/// What C keeps between the looks at the hero's square. None of it is saved, as in C.
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+pub struct GroundTold {
+    /// `iflags.prev_decor`: the terrain (rm.h `levl_typ_types`) that `describe_decor` saw last.
+    pub prev_decor: u8,
+    /// `iflags.defer_decor`: the description waits until she has tripped.
+    pub defer_decor: bool,
+    /// `gd.decor_fumble_override` and `gd.decor_levitate_override`, during `force_decor`.
+    pub fumble_override: bool,
+    pub levitate_override: bool,
+    /// `autopick_testobj`'s static `costly`.
+    pub costly: bool,
+    /// `ga.A_first_hint` and `ga.A_second_hint`: the lines under `A` of the menu of kinds.
+    pub hinted: [bool; 2],
+    /// The window of a pile that `check_here` showed, until the interface takes it.
+    pub window: Vec<String>,
+    /// The lines of the pickup at the start of a game, which C shows after those of the moon:
+    /// [`crate::SimulationWorld::start_session`] tells them, or, for a hero who may be made
+    /// again, the answer that keeps her.
+    pub start: Vec<crate::events::GameEvent>,
 }
 
 /// C's statics of `spoteffects`, which keep it from the hero's square a second
@@ -118,7 +161,11 @@ pub struct SpotGuard {
 
 impl MoveContext {
     pub fn is_default(&self) -> bool {
-        *self == Self::default()
+        let told = GroundTold::default(); // not saved
+        Self {
+            told,
+            ..self.clone()
+        } == Self::default()
     }
 }
 

@@ -1,0 +1,15 @@
+; p2-paranoid-class-no: A and a class, no: the class's menu
+@turns
+@want Really autoselect All\?
+@options paranoid_confirmation:Autoall
+yn-default n
+setup
+identify
+probe
+log on
+key D
+pick Ab
+yn n
+key s
+log off
+probe

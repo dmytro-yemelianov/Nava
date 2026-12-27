@@ -1,0 +1,16 @@
+; l1b-invisible: a remembered unseen monster
+@turns
+@want (?i)invisible|unseen|remembered
+@cap 600
+yn-default n
+setup
+identify
+probe
+log on
+key F
+key l
+key ;
+key l
+key .
+log off
+probe

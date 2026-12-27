@@ -1,0 +1,15 @@
+; p1-pile-1: pile_limit 1 always skips, also a single thing
+@turns
+@want ^msg There is an object here\.
+@options pile_limit:1
+yn-default n
+setup
+identify
+probe
+log on
+key l
+key l
+key l
+key :
+log off
+probe

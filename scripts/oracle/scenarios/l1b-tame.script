@@ -1,0 +1,25 @@
+; l1b-tame: a tame and a peaceful monster
+@turns
+@want ^msg [^\n]*\(tame[^\n]*[\s\S]*^msg [^\n]*\(peaceful
+@cap 600
+yn-default n
+setup
+monset little_dog tame 1
+identify
+probe
+log on
+key /
+pick /
+key l
+key l
+key .
+yn y
+key h
+key h
+key j
+key j
+key .
+yn y
+key \e
+log off
+probe

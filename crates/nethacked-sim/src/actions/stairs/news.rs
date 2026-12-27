@@ -12,6 +12,7 @@ use nethacked_types::Locale;
 use super::goto::Left;
 use crate::end::Killer;
 use crate::events::GameEvent;
+use crate::pickup::AfterPickup;
 use crate::world::{maybe_half_phys, say, SimulationWorld};
 
 impl SimulationWorld {
@@ -45,6 +46,7 @@ impl SimulationWorld {
             crate::end::more_experienced(&mut self.progress, difficulty, 0);
             self.newexplevel(events);
         }
+        self.notice_mon_on();
         self.notice_all_mons(true, events);
         self.print_level_annotation(events);
         let here = self.hero_coord();
@@ -61,7 +63,7 @@ impl SimulationWorld {
             self.losehp(dmg, Killer::by("falling down a mine shaft"), events);
         }
         if self.ending.game.is_none() {
-            let _ = self.autopickup(events);
+            self.autopickup(AfterPickup::Nothing, events);
         }
     }
 

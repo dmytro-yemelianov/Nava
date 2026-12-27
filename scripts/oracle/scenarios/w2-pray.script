@@ -1,0 +1,13 @@
+; w2-pray: pray: y or n
+@turns
+@want Are you sure you want to pray\?
+yn-default n
+setup
+identify
+probe
+log on
+key #
+ext pray
+yn n
+log off
+probe

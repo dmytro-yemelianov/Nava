@@ -24,7 +24,8 @@
 # debug_flags: mongen=on hunger=off
 # seed: 3024790225
 # now: 1797163200
-# script-hash: 7827923491274080
+# options: !autodescribe
+# script-hash: 7fb85d59030c8e72
 # end-St: 16
 # end-Dx: 13
 # end-Co: 16
@@ -84,68 +85,39 @@ menu When in this mode, you can press ESC to return to normal game mode,
 menu and pressing ? will show the key help.
 msg Move cursor to a monster, object or location:
 cmd key l
+cmd key .
 word hliquid "nectar" @ waterbody_name(pager.c:585)
-msg deep nectar
-cmd key .
-word hliquid "vinaigrette" @ waterbody_name(pager.c:585)
-msg }        pool or moat or wall of water or lava or wall of lava (deep vinaigrette)
+msg }        pool or moat or wall of water or lava or wall of lava (deep nectar)
 cmd key ;
 msg Pick a monster, object or location.
 cmd key l
-word hliquid "custard" @ waterbody_name(pager.c:585)
-msg deep custard
 cmd key l
-word hliquid "ink" @ waterbody_name(pager.c:580)
-msg pool of ink
 cmd key .
-word hliquid "mineral water" @ waterbody_name(pager.c:580)
-msg }        pool or moat or wall of water or lava or wall of lava (pool of mineral water)
+word hliquid "vinaigrette" @ waterbody_name(pager.c:580)
+msg }        pool or moat or wall of water or lava or wall of lava (pool of vinaigrette)
 cmd key ;
 msg Pick a monster, object or location.
 cmd key l
-word hliquid "clotted blood" @ waterbody_name(pager.c:585)
-msg deep clotted blood
 cmd key l
-word hliquid "bone oil" @ waterbody_name(pager.c:580)
-msg pool of bone oil
 cmd key l
-word hliquid "bone oil" @ waterbody_name(pager.c:572)
-msg molten bone oil
 cmd key .
-word hliquid "quicksilver" @ waterbody_name(pager.c:572)
-msg }        pool or moat or wall of water or lava or wall of lava (molten quicksilver)
+word hliquid "custard" @ waterbody_name(pager.c:572)
+msg }        pool or moat or wall of water or lava or wall of lava (molten custard)
 cmd key ;
 msg Pick a monster, object or location.
 cmd key l
-word hliquid "bone oil" @ waterbody_name(pager.c:585)
-msg deep bone oil
 cmd key l
-word hliquid "oobleck" @ waterbody_name(pager.c:580)
-msg pool of oobleck
 cmd key l
-word hliquid "grey goo" @ waterbody_name(pager.c:572)
-msg molten grey goo
 cmd key l
-word hliquid "custard" @ waterbody_name(pager.c:603)
-msg wall of custard
 cmd key .
-word hliquid "creamy foam" @ waterbody_name(pager.c:603)
-msg }        pool or moat or wall of water or lava or wall of lava (wall of creamy foam)
+word hliquid "ink" @ waterbody_name(pager.c:603)
+msg }        pool or moat or wall of water or lava or wall of lava (wall of ink)
 cmd key ;
 msg Pick a monster, object or location.
 cmd key l
-word hliquid "oil" @ waterbody_name(pager.c:585)
-msg deep oil
 cmd key l
-word hliquid "clotted blood" @ waterbody_name(pager.c:580)
-msg pool of clotted blood
 cmd key l
-word hliquid "fruit juice" @ waterbody_name(pager.c:572)
-msg molten fruit juice
 cmd key l
-word hliquid "gastric acid" @ waterbody_name(pager.c:603)
-msg wall of gastric acid
 cmd key l
-msg floor of a room
 cmd key .
 msg .        a doorway or the floor of a room or the dark part of a room or ice (floor of a room)

@@ -1,0 +1,14 @@
+; l3b-help-longdesc: the help menu: Long description
+@turns
+@want ^file help$
+@cap 900
+yn-default n
+setup
+identify
+probe
+log on
+key ?
+pickrow Long description
+key \e
+log off
+probe

@@ -1,0 +1,15 @@
+; l1b-word-11: / ? a lit lamp
+@turns
+@want ^cmd line a\ lit\ lamp\n(win|msg) 
+@cap 600
+yn-default n
+setup
+identify
+probe
+log on
+key /
+pick ?
+line a lit lamp
+key \e
+log off
+probe

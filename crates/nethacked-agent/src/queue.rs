@@ -1,9 +1,10 @@
 //! C's canned command queue (`cmdq_add_ec(CQ_CANNED, ...)`) for the steps
 //! one command sends in turn: `f`'s quiver refill, then its fire-assist's
-//! swap and wield, then the throw. The engine has no queue; `fireassist`
-//! says what C would queue and this runs it.
+//! swap and wield, then the throw. `fireassist` says what C would queue, the
+//! engine's queue holds it and this takes it off step by step.
 
 use nethacked_arena::ItemId;
+use nethacked_sim::cmdq::{Cq, Queued};
 use nethacked_sim::{ActionAst, GameEvent, SimulationWorld};
 use nethacked_types::Direction;
 
@@ -25,7 +26,16 @@ impl AgentSession {
         let locale = self.world().locale;
         let (mut events, mut messages) = (Vec::new(), Vec::new());
         let mut page_after = Vec::new();
+        let w = self.world_mut();
+        w.cmdq_clear(Cq::Canned);
+        for action in steps.iter().filter(|a| is_command(a)) {
+            w.cmdq_add(Cq::Canned, Queued::Action(action.clone()));
+        }
         for action in steps {
+            // C `stop_occupation` empties the queue: the rest is not run
+            if is_command(&action) && self.world_mut().cmdq_pop_action().is_none() {
+                break;
+            }
             let action = match action {
                 ActionAst::Fire(dir) => limited_fire(self.world(), dir, shotlimit),
                 action => action,
@@ -36,9 +46,11 @@ impl AgentSession {
             messages.extend(lines);
             events.append(&mut step);
             if !go_on {
+                self.world_mut().cmdq_clear(Cq::Canned);
                 break;
             }
         }
+        self.remember_history(&events);
         self.set_last_events(events);
         self.set_page_after(page_after);
         self.remember_lines(&messages);
@@ -48,6 +60,11 @@ impl AgentSession {
             observation: self.get_observation(),
         }
     }
+}
+
+/// Whether the step is a command of C's queue, not the answer to a question.
+fn is_command(action: &ActionAst) -> bool {
+    !matches!(action, ActionAst::Answer(_))
 }
 
 /// What `f` sends before its throw, run on a copy of the world: C's quiver
@@ -100,7 +117,7 @@ pub(crate) fn ahead(w: &SimulationWorld, mut steps: Vec<ActionAst>, assist: bool
 fn queued_step(w: &mut SimulationWorld, action: ActionAst) -> (Vec<GameEvent>, bool) {
     let before = Slots::of(w);
     let goal = goal(w, &action);
-    let events = w.step_player_action(action);
+    let events = w.step_queued(action);
     let go_on = !game_over(w) && before.reached(w, goal);
     (events, go_on)
 }

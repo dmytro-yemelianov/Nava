@@ -1,0 +1,15 @@
+; i2-do-call: call the type
+@turns
+@want called zz
+yn-default n
+setup
+probe
+log on
+key i
+pick a
+pickrow Call
+line zz
+key i
+key \e
+log off
+probe

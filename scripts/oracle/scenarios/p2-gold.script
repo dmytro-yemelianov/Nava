@@ -1,0 +1,13 @@
+; p2-gold: D of gold
+@turns
+@want You drop 500 gold pieces
+yn-default n
+setup
+identify
+probe
+log on
+key D
+pickrow All types
+pickrow gold
+log off
+probe

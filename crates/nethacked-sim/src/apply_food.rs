@@ -128,7 +128,7 @@ impl SimulationWorld {
 
     /// C `getobj("rub the royal jelly on", jelly_ok, GETOBJ_PROMPT)`.
     // C: part of `use_royal_jelly` (apply.c)
-    fn jelly_getobj() -> Getobj {
+    fn jelly_getobj() -> Getobj<'static> {
         Getobj {
             word: "rub the royal jelly on",
             ok: Self::jelly_ok,

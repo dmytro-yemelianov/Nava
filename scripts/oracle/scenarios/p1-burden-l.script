@@ -1,0 +1,16 @@
+; p1-burden-l: pickup_burden overloaded never asks
+@turns
+@want lifting b - a plate mail.*lifting e - a plate mail
+@options autopickup,pickup_burden:l
+@retry 20
+yn-default n
+setup
+set str 18
+set con 18
+identify
+probe
+log on
+key l
+key l
+log off
+probe

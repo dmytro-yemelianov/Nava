@@ -5,7 +5,7 @@ use nethacked_core::energy::NORMAL_SPEED;
 use nethacked_core::Reply;
 use nethacked_i18n::Messages;
 
-use super::{FloorStep, ItemsAsk, ItemsQuestion, DESTROY_ARMOR};
+use super::{FloorStep, ItemsAsk, ItemsQuestion, DESTROY_ARMOR, FLOOR_OFFER};
 use crate::detect::{TER_MAP, TER_OBJ, TER_TRP};
 use crate::eat::FloorFor;
 use crate::events::GameEvent;
@@ -48,9 +48,8 @@ impl SimulationWorld {
             A::MealWarning { food } => self.eat_warned(*food, *reply == Reply::Yes, events),
             A::TinEat { tin, way } => self.tin_eaten(*tin, *way, *reply == Reply::Yes, events),
             A::Floor { kit, step } => self.answer_floor(*kit, *step, reply, events),
-            A::FloorPick { kit } => {
-                return self.answer_floor_pick(*kit, q.spent > 0, reply, events)
-            }
+            A::FloorPick { kit } => return self.answer_floor_pick(*kit, q, reply, events),
+            A::OfferPick => return self.answer_offer_pick(reply, events),
             A::DestroyArmor { scroll } => {
                 let Some(picked) = self.picked(&DESTROY_ARMOR, reply, events) else {
                     return false;
@@ -82,17 +81,32 @@ impl SimulationWorld {
     fn answer_floor_pick(
         &mut self,
         kit: Option<ItemId>,
-        paid: bool,
+        asked: &ItemsQuestion,
         reply: &Reply,
         events: &mut Vec<GameEvent>,
     ) -> bool {
         let q = self.floor_getobj(kit);
         match self.getobj_answer(&q, reply, events) {
             Chosen::Again => return false,
-            chosen if self.is_tin_opener(kit) => self.tin_to_open_picked(chosen, paid, events),
+            chosen if self.is_tin_opener(kit) => {
+                self.tin_to_open_picked(chosen, asked.spent > 0, events)
+            }
             chosen => self.floorfood_picked(FloorFor::of_kit(kit), chosen, events),
         }
         self.kit_was_used(kit, events);
+        true
+    }
+
+    /// What `floorfood` gets of the pack for the altar.
+    // C: pray.c dosacrifice
+    fn answer_offer_pick(&mut self, reply: &Reply, events: &mut Vec<GameEvent>) -> bool {
+        let Some(picked) = self.picked(&FLOOR_OFFER, reply, events) else {
+            return false;
+        };
+        let at = picked.and_then(|obj| self.invent().iter().position(|&o| o == obj));
+        if let Some(at) = at {
+            events.extend(self.handle_sacrifice(at));
+        }
         true
     }
 

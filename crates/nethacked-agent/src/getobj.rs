@@ -71,6 +71,8 @@ pub struct Answers<'a> {
     next: usize,
     /// What C printed since the last answer was taken: the reply shows it.
     said: Vec<String>,
+    /// A key that answered a question of a direction and names none.
+    pub(crate) stray: Option<String>,
 }
 
 impl<'a> Answers<'a> {
@@ -78,6 +80,7 @@ impl<'a> Answers<'a> {
         Self {
             list,
             next: 0,
+            stray: None,
             said: Vec::new(),
         }
     }

@@ -1,0 +1,15 @@
+; l1b-lava: the look at lava
+@turns
+@want ^msg \S +[^\n]*lava
+@cap 600
+yn-default n
+setup
+identify
+probe
+log on
+key ;
+key l
+key l
+key .
+log off
+probe

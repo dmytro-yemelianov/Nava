@@ -1,0 +1,14 @@
+; w1-box-none: !autounlock at a locked box
+@turns
+@want turns out to be locked|chest is locked
+@options !autounlock
+yn-default n
+setup
+identify
+probe
+log on
+key l
+key #
+ext loot
+log off
+probe

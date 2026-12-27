@@ -1,0 +1,21 @@
+; l2b-lookaround-corridor: #lookaround in a corridor
+@turns
+@want cmd ext lookaround\n(win|msg) 
+@cap 600
+yn-default n
+setup
+identify
+probe
+log on
+key #
+ext lookaround
+key \e
+key l
+key l
+key l
+key l
+key #
+ext lookaround
+key \e
+log off
+probe

@@ -1,0 +1,13 @@
+; w2-swim-off: !swim: no stop at the water, she falls in
+@turns
+@want \A(?![\s\S]*You avoid stepping)[\s\S]*(You fall into|You drown|sink like)
+@options paranoid_confirmation:pray trap
+@retry 5
+yn-default n
+setup
+identify
+probe
+log on
+key l
+log off
+probe

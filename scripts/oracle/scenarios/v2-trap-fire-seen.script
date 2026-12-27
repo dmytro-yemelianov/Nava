@@ -1,4 +1,5 @@
 ; v2-trap-fire-seen: trapname: ^ on a seen a fire trap, and far look
+@options !autodescribe
 @turns
 @want ^word trapname 
 @retry 30

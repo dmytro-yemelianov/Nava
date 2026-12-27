@@ -11,6 +11,9 @@ import { runLevelFlows } from './level-flows.mjs';
 import { runEndFlows } from './end-flows.mjs';
 import { runMagicFlows } from './magic-flows.mjs';
 import { runPageFlows } from './pages-flows.mjs';
+import { runOptionFlows } from './option-flows.mjs';
+import { runRepairFlows } from './repair-flows.mjs';
+import { runNameFlows } from './name-flows.mjs';
 
 export async function setup(lang) {
   const web = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -32,7 +35,8 @@ export async function setup(lang) {
     body: { classList: { add() {}, toggle() {}, contains: () => false }, append() {} },
   };
   globalThis.window = { addEventListener() {}, innerWidth: 800, innerHeight: 600 };
-  globalThis.localStorage = { getItem: () => null, setItem() {} };
+  const stored = new Map();
+  globalThis.localStorage = { getItem: (k) => stored.get(k) ?? null, setItem: (k, v) => stored.set(k, String(v)) };
   globalThis.location = { search: lang === 'uk' ? '?splash=0&lang=uk' : '?splash=0' }; // no title picture over the map
   // the module is read from disk, not fetched
   globalThis.fetch = async (url) =>
@@ -41,7 +45,9 @@ export async function setup(lang) {
   const { wasm } = await import('./env.js');
   const { state } = await import('./state.js');
   const prompt = await import('./prompt.js');
-  const page = { wasm, state, ...prompt };
+  // the keys and what C says of each, as the help's window lists them
+  const helpPages = () => [JSON.parse(wasm.help_json(lang)).map(([k, t]) => `${prompt.keyLabel(k).padEnd(4)}${t}`)];
+  const page = { wasm, state, ...prompt, helpPages };
   return { ...page, ...harness(page, lang) };
 }
 
@@ -78,15 +84,17 @@ function games(wasm) {
   return { newGame, seedFor };
 }
 
-function harness({ wasm, state, commandOf, runCommand, promptKey, extKey, startExt, nextPage, menuLines, askPending, moreKey, overKey }, lang) {
+function harness({ wasm, state, commandOf, runCommand, promptKey, extKey, startExt, nextPage, menuLines, askPending, moreKey, overKey, spaceKey }, lang) {
   const { newGame, seedFor } = games(wasm);
   // A new hero; `stage` JSON puts items and questions in place. She has no pet,
   // which would stand or walk on the staged squares, unless a test asks for one.
   // `skip` takes a later game, for a test whose own roll may go against it.
-  function hero(stage = {}, role = 'valkyrie', { pet = 'none', skip = 0n } = {}) {
+  function hero(stage = {}, role = 'valkyrie', { pet = 'none', skip = 0n, tips = false } = {}) {
     const s = newGame(seedFor(role, pet) + skip, role, pet);
     if (lang === 'uk') s.set_locale('uk');
     s.setDev(true);
+    // the window of the first cursor's tip has its own test (repair-flows.mjs)
+    if (!tips) s.setOption('!tips');
     const out = JSON.parse(s.step('stage', JSON.stringify(stage)));
     assert.ok(!out.error, JSON.stringify(out));
     Object.assign(state, { session: s, mode: 'play', pending: null, overlay: null, overlayRest: [], messages: [], message: '' });
@@ -108,7 +116,8 @@ function harness({ wasm, state, commandOf, runCommand, promptKey, extKey, startE
     else {
       state.message = '';
       const cmd = commandOf(key);
-      if (cmd) runCommand(cmd);
+      if (key === ' ') spaceKey(commandOf('.')); // as play.js
+      else if (cmd) runCommand(cmd);
     }
   }
   // Keys are characters; 'Enter', 'Escape' are named with a leading `<` `>`.
@@ -150,19 +159,32 @@ export async function runFlows(lang) {
   runEndFlows(t, lang);
   runMagicFlows(t, lang);
   runPageFlows(t, lang);
+  runOptionFlows(t, lang);
+  runRepairFlows(t, lang);
+  runNameFlows(t, lang);
   const { wasm, state, hero, keys, id, seen, menuLines, menuHeadings, through } = t;
   const carried = () => JSON.parse(state.session.get_inventory_json());
   const names = () => carried().map((r) => r.name || r.display_name || '').join('\n');
   const done = () => assert.equal(state.mode, 'play', `still asking ${id()}`);
   const tag = (s) => `${lang}: ${s}`;
 
-  test(tag('i draws the inventory with headings and any key closes it'), () => {
+  test(tag('i draws the inventory with headings and Enter closes it'), () => {
     hero();
     keys('i');
     assert.equal(id(), 'display_inventory:inventory');
     assert.ok(menuHeadings().length >= 2, 'class headings are drawn as headings');
     assert.ok(menuLines().some((l) => l.startsWith('a - ')));
-    keys('Z');
+    keys('<Enter>');
+    done();
+  });
+
+  test(tag('a pick in the inventory opens the menu of what can be done with it'), () => {
+    hero();
+    keys('i', 'a');
+    assert.equal(state.mode, 'prompt');
+    assert.notEqual(id(), 'display_inventory:inventory');
+    assert.ok(menuLines().length > 3, menuLines().join());
+    keys('<Escape>');
     done();
   });
 
@@ -441,7 +463,7 @@ export async function runFlows(lang) {
     assert.equal(state.pending.view.label[0], 1);
     keys('|');
     assert.equal(state.pending.view.label[0], of);
-    keys('Z');
+    keys('<Enter>');
     done();
     // the scroll of identify asks a paged menu of everything unknown
     hero({ items: [{ name: 'scroll of identify', type_known: true, buc: 'cursed' }, ...many.map((name) => ({ name, ...UNKNOWN }))] });

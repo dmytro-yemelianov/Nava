@@ -1,7 +1,9 @@
 //! Picking up (C `pickup.c`): `,`, what comes out of a container, and the
 //! answer to the question that a heavy load asks.
 
+mod autopick;
 mod cat;
+mod decor;
 mod here;
 mod lift;
 mod loot;
@@ -10,6 +12,9 @@ mod loot_moves;
 mod stash;
 mod tip;
 mod tip_out;
+
+mod auto;
+pub use auto::{AfterPickup, AutoRun};
 
 use nethacked_arena::{ItemId, ItemLocation};
 use nethacked_core::energy::NORMAL_SPEED;
@@ -20,7 +25,7 @@ use nethacked_i18n::{FloorLine, Messages, WornPhrase};
 use nethacked_types::{Buc, ItemClass};
 
 use crate::events::GameEvent;
-use crate::invent::SortLoot;
+use crate::invent::here::LookHere;
 use crate::question::{CallQuestion, LiftQuestion, PendingQuestion};
 use crate::shk::cstr;
 use crate::world::{say, SimulationWorld};
@@ -70,13 +75,13 @@ impl SimulationWorld {
     /// look ends the pick up. Whether it did.
     // C: pickup.c query_objlist
     fn felt_in_menu(&mut self, pile: &[ItemId], events: &mut Vec<GameEvent>) -> bool {
-        let sorted = self.sortloot(pile, SortLoot::Loot);
+        let sorted = self.sortloot(pile, self.menu_sort(false));
         let corpse = |w: &Self, o: ItemId| w.otyp(o) == Some(K::CORPSE);
         let felt = sorted
             .into_iter()
             .find(|&o| corpse(self, o) && self.will_feel_cockatrice(o, false));
         if felt.is_some() {
-            let _ = self.look_here(0, false, events);
+            let _ = self.look_here(0, LookHere::default(), events);
         }
         felt.is_some()
     }
@@ -91,8 +96,11 @@ impl SimulationWorld {
         if pile.len() > 1 && self.felt_in_menu(&pile, events) {
             return;
         }
-        for &obj in &pile {
-            let _ = self.doname_with_price(obj); // pickup.c:1137
+        if pile.len() > 1 {
+            for &obj in &pile {
+                self.observe_for_name(obj); // pickup.c:1137, doname_with_price
+                self.record_shown_price(obj, true);
+            }
         }
         let mut list: Vec<(ItemId, u32)> = Vec::new();
         for (index, count) in picks {
@@ -114,7 +122,7 @@ impl SimulationWorld {
 
     /// Picks up the objects of `picks`, in this order. Not modelled: the menu
     /// itself (A2), the class questions of the old style interface (the engine
-    /// has no `menustyle`), autopickup and `n_or_more`'s menu.
+    /// has no `menustyle`) and `n_or_more`'s menu.
     // C: hack.c dopickup; pickup.c pickup
     fn pickup(&mut self, picks: Vec<(ItemId, u32)>, events: &mut Vec<GameEvent>) {
         if let Some(mon) = self.engulfer() {
@@ -313,6 +321,7 @@ impl SimulationWorld {
                     rest: Vec::new(),
                     loot: None,
                     grapple: None,
+                    auto: None,
                 }));
                 Pickup::Asked
             }

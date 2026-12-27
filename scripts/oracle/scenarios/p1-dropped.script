@@ -1,0 +1,17 @@
+; p1-dropped: a dropped thing is left with dropped_nopick (C's default)
+@turns
+@want ^msg You see here an? .*apple
+@options autopickup
+yn-default n
+setup
+identify
+probe
+log on
+key d
+yn a
+key l
+key h
+key l
+key h
+log off
+probe

@@ -1,0 +1,19 @@
+; i2-wipe: #wipe off the cream
+@turns
+@want (?i)You've got the glop off|wipe
+yn-default n
+setup
+identify
+probe
+log on
+key a
+yn a
+key .
+key #
+ext wipe
+key .
+key .
+key .
+key .
+log off
+probe

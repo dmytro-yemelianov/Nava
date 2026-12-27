@@ -1,0 +1,22 @@
+; l1b-warning: a monster sensed through a wall by warning
+@turns
+@want \(it, asleep\)
+@cap 600
+yn-default n
+setup
+key #
+ext wizintrinsic
+pickrow warning
+identify
+probe
+log on
+key ;
+key l
+key l
+key l
+key l
+key l
+key l
+key .
+log off
+probe

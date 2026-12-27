@@ -1,0 +1,16 @@
+; l3b-there-peaceful-name: a peaceful gnome: Name
+@turns
+@want ^(?:cmd pickrow Name)[^\n]*\n(?:msg|ask|win|menu) 
+@cap 900
+yn-default n
+line-default Bob
+setup
+identify
+probe
+log on
+key #
+ext therecmdmenu
+yn l
+pickrow Name
+log off
+probe

@@ -161,7 +161,7 @@ impl SimulationWorld {
         }
         if self.artifact_light(best) && !self.arena.items[best].obj.lamplit {
             self.begin_burn(best, false, events);
-            self.vision_recalc();
+            self.look_round(events);
             if let Some(before) = &before {
                 self.mon_armor_shines(mon, best, before, events);
             }

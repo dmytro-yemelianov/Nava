@@ -11,6 +11,7 @@ use crate::end::{EndHow, Killer};
 use crate::events::GameEvent;
 use crate::helpless::NoMoveMsg;
 use crate::occupation::Occupation;
+use crate::options::PARANOID_EATING;
 use crate::question::ItemsAsk;
 use crate::world::{say, SimulationWorld};
 
@@ -111,6 +112,7 @@ impl SimulationWorld {
         if asks {
             let prompt = Messages::continue_eating(self.locale).to_string();
             self.ask_items(ItemsAsk::ContinueEating, prompt, Vec::new());
+            self.in_whole_words(self.paranoid(PARANOID_EATING), false);
         }
     }
 

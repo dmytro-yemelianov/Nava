@@ -1,0 +1,15 @@
+; l2b-engr-all: the list of all seen or remembered engravings
+@turns
+@want ^cmd pickrow all seen or remembered engravings\n(win|msg) 
+@cap 600
+yn-default n
+setup
+monset little_dog tame 1
+identify
+probe
+log on
+key /
+pickrow all seen or remembered engravings
+key \e
+log off
+probe

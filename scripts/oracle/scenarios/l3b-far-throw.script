@@ -1,0 +1,20 @@
+; l3b-far-throw: a throw in line
+@turns
+@want ^(?:cmd pickrow Throw)[^\n]*\n(?:msg|ask|win|menu) 
+@cap 900
+yn-default n
+setup
+identify
+probe
+log on
+key #
+ext therecmdmenu
+yn _
+key l
+key l
+key l
+key ,
+pickrow Throw
+yn $
+log off
+probe

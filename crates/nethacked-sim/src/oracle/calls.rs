@@ -226,6 +226,11 @@ pub(super) struct Touched {
     /// She died and C's debug mode let her live on, which the engine has not: the scene is
     /// over there.
     pub(super) outlived: bool,
+    /// The question the log ends at, which C had no answer for: what the command did after it,
+    /// and the state it left, are not in the log.
+    pub(super) unfinished: Option<String>,
+    /// The questions C asked in the command.
+    pub(super) asks: Vec<String>,
 }
 
 impl Touched {

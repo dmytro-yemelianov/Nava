@@ -872,6 +872,38 @@ orc_set_hero(const char *key, const char *val, const char *val2)
     return 1;
 }
 
+/* O1 (M8b): `set option TEXT` as C's own parseoptions reads it in a game, and
+   `set exception TEXT` as an AUTOPICKUP_EXCEPTION of the config file. TEXT is
+   the rest of the line: a value may hold spaces. -1: another item. */
+static int
+orc_set_option(const char *item)
+{
+    char text[BUFSZ];
+
+    if (!strncmp(item, "set option ", 11)) {
+        Snprintf(text, sizeof text, "%s", item + 11);
+        return parseoptions(text, FALSE, FALSE) ? 1 : 0;
+    }
+    if (!strncmp(item, "set exception ", 14))
+        return add_autopickup_exception(item + 14);
+    if (!strncmp(item, "set lost ", 9)) {
+        /* how the floor objects at X,Y left her pack: a theft is not staged
+           otherwise */
+        struct obj *o;
+        int x, y, n = 0;
+
+        if (sscanf(item + 9, "%d %d %15s", &x, &y, text) != 3)
+            return 0;
+        for (o = svl.level.objects[x][y]; o; o = o->nexthere, n++)
+            o->how_lost = !strcmp(text, "thrown") ? LOST_THROWN
+                          : !strcmp(text, "dropped") ? LOST_DROPPED
+                          : !strcmp(text, "stolen") ? LOST_STOLEN
+                          : LOST_EXPLODING;
+        return n > 0;
+    }
+    return -1;
+}
+
 #include "orcforms.h"
 #include "orcdeeds.h"
 
@@ -882,6 +914,8 @@ oracle_stage(const char *item)
     struct trap *t;
     int x, y, n, mndx, got;
 
+    if ((x = orc_set_option(item)) >= 0)
+        return x;
     if ((got = sscanf(item, "set %31s %63s %63s", key, val, val2)) >= 2) {
         n = atoi(val);
         if ((x = orc_set_forms(key, val, got == 3 ? val2 : (char *) 0)) >= 0)

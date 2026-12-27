@@ -1,0 +1,13 @@
+; w1-run-door: a rush stops in front of a door
+@turns
+@want You stop in front of the door
+@options mention_walls
+yn-default n
+setup
+identify
+probe
+log on
+key g
+key l
+log off
+probe

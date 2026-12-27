@@ -1,0 +1,14 @@
+; w1-tips-getpos: the tip of the cursor, once
+@turns
+@want Tip: Farlooking
+yn-default n
+setup
+identify
+probe
+log on
+key ;
+key .
+key ;
+key .
+log off
+probe

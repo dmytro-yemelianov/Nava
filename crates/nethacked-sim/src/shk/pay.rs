@@ -46,6 +46,7 @@ impl SimulationWorld {
 
     /// C `dopay()`: whether it takes time. It may end in the menu of the bill, which
     /// [`Self::answer_pay`] goes on from.
+    // not modelled: `m` before `p`, which asks for each thing without the menu (M8)
     // C: shk.c dopay
     pub(crate) fn dopay_core(&mut self, events: &mut Vec<GameEvent>) -> bool {
         self.moveloop.multi = 0;

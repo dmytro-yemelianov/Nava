@@ -1,6 +1,7 @@
 // The getpos cursor: a map position the player moves with keys (C getpos).
 import { state } from './state.js';
 import { dirOf } from './dirs.js';
+import { openPages, pagesOf } from './windows.js';
 
 const COLNO = 80;
 const ROWNO = 21;
@@ -9,6 +10,16 @@ const ROWNO = 21;
 // this prompt (C dotravel: the cached goal, else the hero).
 export function cursorStart(promptId) {
   state.cursor = JSON.parse(state.session.cursorStartJson(promptId));
+}
+
+// The cursor of `prompt` opens. The first of a game shows C's tip in a window,
+// and the line over the map is then the one it names (C getpos).
+export function cursorOpened(prompt) {
+  cursorStart(prompt.id);
+  const tip = JSON.parse(state.session.cursorTipJson(prompt.id, prompt.text));
+  if (!tip) return prompt;
+  openPages(pagesOf(tip.window));
+  return { ...prompt, text: tip.line };
 }
 
 // One key: move (8 for a capital) and return null, or return the picked

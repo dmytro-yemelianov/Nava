@@ -60,8 +60,6 @@ pub enum MagicAsk {
     RemainBeast,
     /// write.c `dowrite`: the marker's text.
     WriteWhat { pen: ItemId, paper: ItemId },
-    /// apply.c `do_break_wand`.
-    BreakWand { wand: ItemId },
     /// engrave.c `doengrave`: whether to add to what is there; the text comes
     /// with the command.
     AddToEngraving {
@@ -136,8 +134,16 @@ impl MagicAsk {
             A::RefreshSpell { .. } | A::DifficultBook { .. } | A::Become { .. } => {
                 QuestionKind::YesNo
             }
-            A::WereChange { .. } | A::RemainBeast | A::BreakWand { .. } => QuestionKind::YesNo,
+            A::WereChange { .. } | A::RemainBeast => QuestionKind::YesNo,
         }
+    }
+
+    /// Whether the line it waits for is the one key of C `getdir`.
+    pub fn asks_direction(&self) -> bool {
+        matches!(
+            self,
+            MagicAsk::MirrorDirection { .. } | MagicAsk::CastDirection { .. }
+        )
     }
 
     /// Whether `reply` answers a question of this kind.
@@ -221,7 +227,6 @@ impl SimulationWorld {
         }
         self.answer_form(&q.ask, &reply, &mut events);
         match &q.ask {
-            MagicAsk::BreakWand { wand } => self.answer_break_wand(*wand, &reply, &mut events),
             MagicAsk::MirrorDirection { mirror } => {
                 self.answer_mirror(*mirror, reply, &mut events);
             }

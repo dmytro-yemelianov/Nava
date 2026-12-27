@@ -82,6 +82,21 @@ impl AgentSession {
         })
     }
 
+    /// `f` with an empty quiver: what `autoquiver` fills it with, else C's line and what to
+    /// ready.
+    fn ready_to_fire(&self, answers: &mut Answers) -> Result<Result<Ready, Plan>, Reply> {
+        let w = self.world();
+        // C fills the quiver and goes on as after her own pick
+        if let Some(item) = w.autoquiver_pick().filter(|_| w.options.autoquiver) {
+            return Ok(Ok(Ready::Item(item, 0)));
+        }
+        answers.say(match w.options.autoquiver {
+            true => Messages::nothing_for_your_quiver(w.locale),
+            false => Messages::have_no_ammunition(w.locale),
+        });
+        self.ready("fire", answers)
+    }
+
     /// C `doquiver_core(verb)`'s questions: `Ok` is what to ready, `Err`
     /// ends the command.
     // C: wield.c doquiver_core
@@ -191,18 +206,23 @@ impl AgentSession {
         }
         if w.uquiver().is_none() && !returns {
             if w.fireassist(Direction::None).is_some() {
-                // C queues `x`, then `f`, which applies the polearm
-                return Ok(Plan::Act(ActionAst::Swap));
+                // C queues `x` and `f` (which applies the polearm), as the engine does
+                return Ok(Plan::Act(ActionAst::Fire(Direction::None)));
             }
-            answers.say(Messages::have_no_ammunition(loc));
-            match self.ready("fire", answers)? {
+            match self.ready_to_fire(answers)? {
                 Ok(Ready::Hands) => return Ok(Plan::Act(ActionAst::QuiverEmpty)),
-                Ok(Ready::Item(item, count)) => steps.push(ActionAst::FireRefill {
-                    item,
-                    count,
-                    shotlimit,
-                    dir: None,
-                }),
+                Ok(Ready::Item(item, count)) => {
+                    let refill = ActionAst::FireRefill {
+                        item,
+                        count,
+                        shotlimit,
+                        dir: None,
+                    };
+                    if applies_once_readied(w, item, count) {
+                        return Ok(Plan::Act(refill));
+                    }
+                    steps.push(refill);
+                }
                 Err(plan) => return Ok(plan),
             }
         }
@@ -240,6 +260,15 @@ fn with_throw(mut steps: Vec<ActionAst>, dir: Direction) -> Vec<ActionAst> {
         _ => steps.push(ActionAst::Fire(dir)),
     }
     steps
+}
+
+/// Whether `f` applies the polearm in her hands once `count` of `item` is quivered: then it
+/// asks no direction.
+// C: dothrow.c dofire
+fn applies_once_readied(w: &SimulationWorld, item: ItemId, count: u32) -> bool {
+    let mut readied = w.clone();
+    readied.ready_to_fire(item, count);
+    readied.uquiver().is_some() && readied.fire_applies().is_some()
 }
 
 /// `p` after the lines C printed before it. They are not kept in the ring

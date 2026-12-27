@@ -1,0 +1,14 @@
+; i2-do-whatis: look the thing up
+@turns
+@want (?i)Devil's Dictionary
+yn-default n
+setup
+identify
+probe
+log on
+key i
+pick a
+pickrow Look up
+key \e
+log off
+probe

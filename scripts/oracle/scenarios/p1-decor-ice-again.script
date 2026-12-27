@@ -1,0 +1,16 @@
+; p1-decor-ice-again: ice to ice is not told again; off ice onto floor
+@turns
+@want ice.*You are back on
+@options mention_decor
+yn-default n
+setup
+identify
+probe
+log on
+key l
+key l
+key l
+key l
+key h
+log off
+probe

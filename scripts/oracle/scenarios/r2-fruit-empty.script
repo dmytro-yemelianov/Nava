@@ -1,4 +1,5 @@
 ; r2-fruit-empty: the fruit '\\x20': wished, seen, eaten, dropped and named
+@options !autodescribe
 @turns
 @want ^cmd key \^W
 @retry 10

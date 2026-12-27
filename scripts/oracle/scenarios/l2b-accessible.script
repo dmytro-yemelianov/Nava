@@ -1,0 +1,19 @@
+; l2b-accessible: accessiblemsg: the place before a line
+@turns
+@want ^msg \(?[^\n]*(west|east|north|south|\d)[^\n]*newt
+@options accessiblemsg,!safe_wait
+@retry 20
+@cap 600
+yn-default n
+setup
+identify
+probe
+log on
+key .
+key .
+key .
+key .
+key .
+key .
+log off
+probe

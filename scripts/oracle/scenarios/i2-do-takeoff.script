@@ -1,0 +1,17 @@
+; i2-do-takeoff: take off armor from the menu
+@turns
+@want You were wearing|take off|You finish
+yn-default n
+setup
+identify
+probe
+log on
+key W
+yn a
+key i
+pick a
+pickrow Take off
+key i
+key \e
+log off
+probe

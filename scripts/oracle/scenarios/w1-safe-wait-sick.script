@@ -1,0 +1,13 @@
+; w1-safe-wait-sick: sick: waiting does not feel like a good idea
+@turns
+@want Waiting doesn't feel like a good idea
+yn-default n
+setup
+set sick 50
+identify
+probe
+log on
+key .
+key s
+log off
+probe

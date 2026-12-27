@@ -1,0 +1,13 @@
+; i1-uncursed: !implicit_uncursed: uncursed is said
+@turns
+@want menu an uncursed wand of striking
+@options !implicit_uncursed
+yn-default n
+setup
+identify
+probe
+log on
+key i
+key \e
+log off
+probe

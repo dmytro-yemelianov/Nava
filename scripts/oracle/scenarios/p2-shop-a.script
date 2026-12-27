@@ -1,0 +1,21 @@
+; p2-shop-a: a in the first offer holds to the last
+@turns
+@want Sell it\?
+@retry 10
+@reseed
+yn-default n
+setup
+identify
+probe
+log on
+key k
+key k
+key k
+key k
+key k
+key D
+pickrow All types
+pick abcd
+yn a
+log off
+probe

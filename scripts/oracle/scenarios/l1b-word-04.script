@@ -1,0 +1,15 @@
+; l1b-word-04: / ? peaceful gnome
+@turns
+@want ^cmd line peaceful\ gnome\n(win|msg) 
+@cap 600
+yn-default n
+setup
+identify
+probe
+log on
+key /
+pick ?
+line peaceful gnome
+key \e
+log off
+probe

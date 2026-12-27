@@ -1,4 +1,5 @@
 ; r2-fruit-candy: the fruit 'candy bars': wished, seen, eaten, dropped and named
+@options !autodescribe
 @turns
 @want ^cmd key \^W
 @retry 10

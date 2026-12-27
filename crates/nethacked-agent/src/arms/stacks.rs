@@ -50,6 +50,7 @@ impl AgentSession {
         let flags = ObjlistFlags {
             autoselect_single: true,
             feel_cockatrice: count == 0,
+            flat: !w.options.sortpack,
             ..ObjlistFlags::default()
         };
         let enough = |w: &SimulationWorld, obj: Obj| obj.quan(w) >= count;
@@ -88,14 +89,14 @@ impl AgentSession {
     /// `#adjust`: which stack, or how many of it, then which letter. A wrong
     /// letter asks again, five times in all. The action goes to the engine
     /// when the hero gives up, too: it says the line, and by then C has split
-    /// the stack, which takes an object's number. Not modelled: `reassign`
-    /// (the option `fixinv` turned off, M8).
+    /// the stack, which takes an object's number.
     // C: invent.c doorganize, doorganize_core
     pub(crate) fn adjust(&mut self, answers: &mut Answers) -> Arm {
-        let w = self.world();
-        if let Some(line) = w.nothing_to_adjust() {
+        if let Some(line) = self.world().nothing_to_adjust() {
             return Ok(Plan::Tell(vec![line.into()]));
         }
+        self.world_mut().reassign_loose();
+        let w = self.world();
         let query = match w.check_invent_gold() {
             true => &filters::ADJUST_GOLD,
             false => &filters::ADJUST,

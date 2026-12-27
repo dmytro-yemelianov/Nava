@@ -1,0 +1,16 @@
+; w2-gloves: gloves over a petrifying corpse: the whole word
+@turns
+@want Take off your gloves despite carrying a dead cockatrice\? \[yes\|n\]
+yn-default n
+setup
+identify
+probe
+log on
+key W
+yn a
+key T
+line y
+key T
+line yes
+log off
+probe

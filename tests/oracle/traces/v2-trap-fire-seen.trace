@@ -24,7 +24,8 @@
 # debug_flags: mongen=on hunger=off
 # seed: 4128461935
 # now: 1797163200
-# script-hash: 81a763c41485256c
+# options: !autodescribe
+# script-hash: 9845b6d6d1848e00
 # end-St: 18
 # end-Dx: 13
 # end-Co: 18
@@ -125,8 +126,6 @@ menu When in this mode, you can press ESC to return to normal game mode,
 menu and pressing ? will show the key help.
 msg Move cursor to a monster, object or location:
 cmd key l
-word trapname "weeping gas trap" @ trap_description(pager.c:179)
-msg weeping gas trap
 cmd key .
-word trapname "axeblade trap" @ trap_description(pager.c:179)
-msg ^        a trap (axeblade trap)
+word trapname "weeping gas trap" @ trap_description(pager.c:179)
+msg ^        a trap (weeping gas trap)

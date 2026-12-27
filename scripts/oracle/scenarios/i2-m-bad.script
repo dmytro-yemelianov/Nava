@@ -1,0 +1,13 @@
+; i2-m-bad: m before a command that takes no prefix
+@turns
+@want does not accept 'm' prefix
+yn-default n
+setup
+identify
+probe
+log on
+key m
+key r
+key \e
+log off
+probe

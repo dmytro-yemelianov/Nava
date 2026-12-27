@@ -1,0 +1,32 @@
+Select one item:|Виберіть один пункт:
+About NetHack (version information).|Про NetHack (відомості про версію).
+Long description of the game and commands.|Докладний опис гри та команд.
+List of game commands.|Перелік команд гри.
+Concise history of NetHack.|Коротка історія NetHack.
+Info on a character in the game display.|Що означає символ на екрані гри.
+Info on what a given key does.|Що робить певна клавіша.
+List of game options.|Перелік опцій гри.
+Longer explanation of game options.|Докладне пояснення опцій гри.
+Using the %s command to set options.|Як налаштовувати опції командою %s.
+List of extended commands.|Перелік розширених команд.
+The NetHack license.|Ліцензія NetHack.
+Options|Опції
+Set %s to what?|Яке значення дати опції %s?
+show help|показати пояснення
+hide help|сховати пояснення
+(for autopickup)|(для автопідбирання)
+NetHack Options Help:|Довідка про опції NetHack:
+Boolean options (which can be negated by prefixing them with '!' or "no"):|Перемикачі (вимикаються префіксом '!' або "no"):
+Compound options:|Складні опції:
+Other settings:|Інші налаштування:
+Some of the options can only be set before the game is started;|Деякі опції можна задати лише до початку гри;
+those items will not be selectable in the 'O' command's menu.|у меню команди 'O' їх вибрати не можна.
+Extended Commands List|Перелік розширених команд
+Extended commands|Розширені команди
+Select encumbrance level:|Виберіть рівень навантаження:
+Select loot sorting type:|Виберіть спосіб сортування здобичі:
+Actions requiring extra confirmation:|Дії, що потребують додаткового підтвердження:
+Ordering of discoveries|Порядок відкриттів
+Autopickup what?|Що підбирати самому?
+Select '%s' actions:|Виберіть дії для '%s':
+This text is only in English.|Цей текст є лише англійською.

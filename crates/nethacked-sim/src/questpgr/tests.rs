@@ -62,8 +62,12 @@ fn a_text_of_several_lines_comes_on_a_page_with_its_blank_lines() {
         lines: lines.iter().map(|l| l.to_string()).collect(),
     };
     let line = |text: &str| GameEvent::LogMessage { text: text.into() };
+    // the list of old lines has one that C makes of the text
+    let recalled = GameEvent::MsgHistory {
+        text: "[One.  Two. ]".into(),
+    };
     for (msgid, told) in [
-        ("default", vec![page(&["One.", "", "Two."])]),
+        ("default", vec![page(&["One.", "", "Two."]), recalled]),
         ("pline", vec![line("One."), line("Two.")]),
         ("text", vec![page(&["One."])]),
         ("short", vec![line("One.")]),
@@ -120,7 +124,9 @@ fn the_games_file_has_every_text_that_quest_c_asks_for() {
             let mut events = Vec::new();
             w.qt_pager(msgid, &mut events);
             let told = |e: &GameEvent| match e {
-                GameEvent::LogMessage { text } => !text.contains('%'),
+                GameEvent::LogMessage { text } | GameEvent::MsgHistory { text } => {
+                    !text.contains('%')
+                }
                 GameEvent::Page { lines, .. } => !lines.concat().contains('%'),
                 _ => false,
             };

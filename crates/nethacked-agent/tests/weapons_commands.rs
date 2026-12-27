@@ -481,8 +481,10 @@ fn a_count_prefix_limits_the_volley_after_fire_assist() {
     // ok_to_throw reads the same command_count (dothrow.c:299), which caps
     // the volley and says so (dothrow.c:236-247).
     for seed in 1..=11 {
-        let (w, arrows) = orc_archer(seed);
+        let (mut w, arrows) = orc_archer(seed);
         assert!(w.fireassist(EAST).is_some(), "seed {seed}: bow wielded");
+        // alone: a blow during the swap would empty C's queue (stop_occupation)
+        w.arena.actors.retain(|id, _| id == w.player_id);
         let mut s = session(w);
         s.command(Command::Count(1), &[]);
         let Reply::Done { messages, .. } = s.command(Command::Fire, &[Answer::Direction(EAST)])
@@ -605,7 +607,7 @@ fn pickup_asks_before_a_straining_lift() {
 }
 
 /// A Valkyrie whose dagger practice is `practice` with `slots` skill slots.
-fn practised(practice: u16, slots: u8) -> SimulationWorld {
+fn practised(practice: u16, slots: i32) -> SimulationWorld {
     let mut w = valkyrie(0);
     w.hero.skills.advance.insert(Skill::Dagger, practice);
     w.hero.skills.available_slots = slots;
@@ -819,4 +821,33 @@ fn quivercount_takes_its_token_in_text() {
         ..ActionArgs::default()
     };
     assert!(parse_action("quivercount", &args).is_err());
+}
+
+// C: dothrow.c dofire: the polearm is tested once more when the quiver is filled
+#[test]
+fn f_asks_no_way_when_the_filled_quiver_lets_the_polearm_strike() {
+    let mut w = valkyrie(0);
+    let here = w.hero_coord();
+    let halberd = stack(&mut w, I::HALBERD, 1);
+    let arrows = stack(&mut w, I::ARROW, 6);
+    let newt = Coord::new_unchecked(here.x + 2, here.y);
+    for x in 1..=2 {
+        let floor = Coord::new_unchecked(here.x + x, here.y);
+        w.level.set_tile(floor, Tile::Room);
+    }
+    w.spawn_monster_by_name("newt", newt);
+    w.set_option("autoquiver");
+    w.setworn(Some(halberd), nethacked_data::WornMask::W_WEP);
+    let mut s = session(w);
+    let messages = match s.command(Command::Fire, &[]) {
+        Reply::Done { messages, .. } => messages,
+        other => panic!("it asks: {other:?}"),
+    };
+    assert!(messages[0].starts_with("You ready: "), "{messages:?}");
+    assert!(
+        messages[1..].iter().any(|l| l.contains("newt")),
+        "{messages:?}"
+    );
+    assert_eq!(s.world().arena.items[arrows].quantity, 6);
+    assert_eq!(s.world().uwep(), Some(halberd));
 }

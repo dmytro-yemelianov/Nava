@@ -1,8 +1,6 @@
 //! The hero's starting knowledge (C `u_init.c` `knows_object`, `knows_class`,
 //! their calls in `u_init_role` and `u_init_race`, `spell.c`
 //! `skill_based_spellbook_id`) and the kit's discoveries.
-//!
-//! Not modelled: the pauper option (`u.uroleplay.pauper`, M8).
 
 use nethacked_arena::ItemId;
 use nethacked_data::{
@@ -70,9 +68,13 @@ fn ranger_knows(idx: ObjIdx) -> bool {
 }
 
 impl SimulationWorld {
-    /// Marks a type as known, but not yet encountered.
+    /// Marks a type as known, but not yet encountered; a pauper knows it only by
+    /// `override_pauper`.
     // C: u_init.c knows_object
-    fn knows_object(&mut self, kind: K) {
+    pub(super) fn knows_object(&mut self, kind: K, override_pauper: bool) {
+        if self.progress.history.roleplay.pauper && !override_pauper {
+            return;
+        }
         self.discover_object(kind, true, false, false);
     }
 
@@ -80,6 +82,9 @@ impl SimulationWorld {
     /// bypassed by [`Self::knows_object`].
     // C: u_init.c knows_class
     fn knows_class(&mut self, class: ItemClass) {
+        if self.progress.history.roleplay.pauper {
+            return;
+        }
         let Some((first, last)) = class_range(class) else {
             return;
         };
@@ -122,24 +127,24 @@ impl SimulationWorld {
     pub fn knows_role(&mut self, role: RoleId) {
         match role {
             RoleId::Archaeologist => {
-                self.knows_object(K::SACK);
-                self.knows_object(K::TOUCHSTONE);
+                self.knows_object(K::SACK, false);
+                self.knows_object(K::TOUCHSTONE, false);
             }
             RoleId::Barbarian | RoleId::Knight | RoleId::Valkyrie => {
                 self.knows_class(ItemClass::Weapon); // polearms: the Knight only
                 self.knows_class(ItemClass::Armor);
             }
-            RoleId::Healer => self.knows_object(K::POT_FULL_HEALING),
+            RoleId::Healer => self.knows_object(K::POT_FULL_HEALING, false),
             RoleId::Monk => {
                 self.knows_class(ItemClass::Armor);
                 // sufficiently martial-arts oriented item to ignore language issue
-                self.knows_object(K::SHURIKEN);
+                self.knows_object(K::SHURIKEN, false);
             }
             RoleId::Rogue => {
-                self.knows_object(K::SACK);
+                self.knows_object(K::SACK, false);
                 self.knows_class(ItemClass::Weapon); // daggers only
             }
-            RoleId::Priest => self.knows_object(K::POT_WATER),
+            RoleId::Priest => self.knows_object(K::POT_WATER, false),
             RoleId::Ranger => self.knows_class(ItemClass::Weapon), // bows, arrows, spears only
             RoleId::Samurai => {
                 self.knows_class(ItemClass::Weapon); // all weapons
@@ -173,7 +178,7 @@ impl SimulationWorld {
             RaceId::Orc => &ORCISH,
         };
         for kind in known {
-            self.knows_object(*kind);
+            self.knows_object(*kind, false);
         }
     }
 
@@ -214,6 +219,8 @@ impl SimulationWorld {
                 SkillLevel::Basic => 3,
                 SkillLevel::Skilled => 5,
                 SkillLevel::Expert | SkillLevel::Master | SkillLevel::GrandMaster => 7,
+                // paupers need more skill than this, but most wizards know the basics
+                _ if self.progress.history.roleplay.pauper => 0,
                 SkillLevel::Unskilled | SkillLevel::Restricted => 1,
             };
             if objclass(booktype).level <= known_up_to_level {

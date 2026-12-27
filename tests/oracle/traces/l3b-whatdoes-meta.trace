@@ -1,0 +1,223 @@
+# scenario: l3b-whatdoes-meta
+# role: Valkyrie
+# race: human
+# gender: female
+# align: neutral
+# St: 18
+# Dx: 15
+# Co: 18
+# In: 7
+# Wi: 10
+# Ch: 8
+# hp: 900
+# hpmax: 900
+# pw: 500
+# pwmax: 500
+# xl: 1
+# exp: 0
+# dlvl: 1
+# nutrition: 900
+# moves: 1
+# luck: 0
+# encumbrance: Unencumbered
+# setup: l3b-whatdoes-meta.lua
+# debug_flags: mongen=on hunger=off
+# seed: 380079539
+# now: 1797163200
+# script-hash: e00b37d26cf9cd12
+# end-St: 18
+# end-Dx: 15
+# end-Co: 18
+# end-In: 7
+# end-Wi: 10
+# end-Ch: 8
+# end-hp: 900
+# end-hpmax: 900
+# end-pw: 500
+# end-pwmax: 500
+# end-xl: 1
+# end-exp: 0
+# end-dlvl: 1
+# end-nutrition: 900
+# end-moves: 1
+# end-luck: 0
+# end-encumbrance: Unencumbered
+level begin dnum=0 dlevel=1 depth=1 ledger=1 cols=80 rows=21 nroom=0 flags={"noteleport":0,"hardfloor":0,"nommap":0,"shortsighted":0,"has_temple":0,"has_shop":0,"has_vault":0,"has_zoo":0,"has_court":0,"has_morgue":0,"has_beehive":0,"has_barracks":0,"has_swamp":0,"has_town":0,"sokoban_rules":0,"is_maze_lev":0,"is_cavernous_lev":0,"arboreal":0,"rndmongen":0,"deathdrops":1,"graveyard":0,"noautosearch":0,"fumaroles":0,"stormy":0,"temperature":0,"nfountains":0,"nsinks":0,"debug_mongen":0} special={"rogue":0,"water":0,"air":0,"fire":0,"earth":0,"astral":0,"stronghold":0,"knox":0,"medusa":0,"oracle":0,"valley":0,"sanctum":0,"wiz1":0,"bigroom":0,"juiblex":0,"mineend":0,"sokoban":0,"endgame":0,"hell":0,"quest":0,"mines":0,"wtower":0,"vtower":0,"invocation":0}
+level looks 97:99 98:97 99:98 146:147 147:149 149:146 159:162 160:159 161:160 162:161 167:170 169:167 170:172 171:169 172:171 173:175 174:186 175:190 176:174 177:188 178:182 179:189 180:196 181:179 182:194 183:193 184:192 185:173 186:200 187:198 188:176 189:195 190:181 191:180 192:185 193:191 194:184 195:187 196:178 197:177 198:197 199:183 200:199 201:208 202:207 203:201 204:211 205:209 206:204 207:205 208:202 209:210 210:206 211:203 297:314 298:300 299:303 300:309 301:311 302:320 303:321 304:312 305:313 306:307 307:304 308:315 309:306 310:319 311:298 312:302 313:297 314:316 315:308 316:317 317:301 318:310 319:318 320:305 321:299 323:358 324:342 325:357 326:338 327:345 328:336 329:326 330:324 331:350 332:333 333:362 334:344 335:343 336:323 337:355 338:330 339:353 340:360 341:334 342:331 343:349 344:337 345:339 346:329 347:359 348:332 349:361 350:346 351:328 352:341 353:347 354:351 355:327 356:354 357:348 358:335 359:340 360:356 361:352 362:325 366:389 367:387 368:399 369:378 370:395 371:406 372:377 373:383 374:384 375:402 377:397 378:401 379:398 380:371 381:367 382:374 383:400 384:388 385:381 386:366 387:392 388:390 389:372 390:393 391:404 392:403 393:380 394:370 395:394 396:368 397:385 398:369 399:382 400:379 401:405 402:391 403:386 404:396 405:373 406:375 410:433 411:415 412:414 413:420 414:436 415:418 416:425 417:416 418:413 419:437 420:432 422:428 423:417 424:431 425:426 426:411 427:429 428:412 429:430 430:410 431:435 432:419 433:434 434:424 435:423 436:422 437:427 446:443 457:440 479:480 480:479
+level row 0 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 1 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 2 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 3 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 4 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 5 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000008{8}3/20{68}00 roomno=00{80}
+level row 6 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 7 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 8 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 9 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 10 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 11 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 12 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 13 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 14 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 15 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 16 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 17 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 18 typ=20202P{77}20 flags=0O0800{68}0100{8}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 19 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 20 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level doors n=0
+level dest updest=[10,5,10,5,-1,-1,-1,-1] dndest=[10,5,10,5,-1,-1,-1,-1]
+level stair 70,18 up=1 ladder=0 to=7,5 traversed=0
+level floor
+level regions n=0 list=[]
+level timers n=0 list=[]
+hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=18 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=40 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=0 ux0=30 uy0=15 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=500 uenmax=500 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 multi=0 mon_moving=0 int=7 wis=10 dex=15 con=18 cha=8 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[2,0,0,352321536]] track={"cnt":0,"pnt":0,"sq":[]} pack=[]
+cmd key &
+msg Ask about '&' or '?' to get more info.
+ask What command?
+cmd yn M-a
+msg M-a     adjust inventory letters (#adjust).
+cmd key &
+ask What command?
+cmd yn M-b
+msg No such command 'M-b', char code 226 (0342 or 0xe2).
+cmd key &
+ask What command?
+cmd yn M-c
+msg M-c     talk to someone (#chat).
+cmd key &
+ask What command?
+cmd yn M-d
+msg M-d     dip an object into something (#dip).
+cmd key &
+ask What command?
+cmd yn M-e
+msg M-e     advance or check weapon and spell skills (#enhance).
+cmd key &
+ask What command?
+cmd yn M-f
+msg M-f     force a lock (#force).
+cmd key &
+ask What command?
+cmd yn M-g
+msg M-g     list monsters that have been genocided or become extinct (#genocided).
+cmd key &
+ask What command?
+cmd yn M-h
+msg No such command 'M-h', char code 232 (0350 or 0xe8).
+cmd key &
+ask What command?
+cmd yn M-i
+msg M-i     invoke an object's special powers (#invoke).
+cmd key &
+ask What command?
+cmd yn M-j
+msg M-j     jump to another location (#jump).
+cmd key &
+ask What command?
+cmd yn M-k
+msg No such command 'M-k', char code 235 (0353 or 0xeb).
+cmd key &
+ask What command?
+cmd yn M-l
+msg M-l     loot a box on the floor (#loot).
+cmd key &
+ask What command?
+cmd yn M-m
+msg M-m     use monster's special ability (#monster).
+cmd key &
+ask What command?
+cmd yn M-n
+msg M-n     same as call; name a monster or object or object type (#name).
+cmd key &
+ask What command?
+cmd yn M-o
+msg M-o     offer a sacrifice to the gods (#offer).
+cmd key &
+ask What command?
+cmd yn M-p
+msg M-p     pray to the gods for help (#pray).
+cmd key &
+ask What command?
+cmd yn M-q
+msg No such command 'M-q', char code 241 (0361 or 0xf1).
+cmd key &
+ask What command?
+cmd yn M-r
+msg M-r     rub a lamp or a stone (#rub).
+cmd key &
+ask What command?
+cmd yn M-s
+msg M-s     sit down (#sit).
+cmd key &
+ask What command?
+cmd yn M-t
+msg M-t     turn undead away (#turn).
+cmd key &
+ask What command?
+cmd yn M-u
+msg M-u     untrap something (#untrap).
+cmd key &
+ask What command?
+cmd yn M-v
+msg M-v     list compile time options for this version of NetHack (#version).
+cmd key &
+ask What command?
+cmd yn M-w
+msg M-w     wipe off your face (#wipe).
+cmd key &
+ask What command?
+cmd yn M-x
+msg No such command 'M-x', char code 248 (0370 or 0xf8).
+cmd key &
+ask What command?
+cmd yn M-y
+msg No such command 'M-y', char code 249 (0371 or 0xf9).
+cmd key &
+ask What command?
+cmd yn M-z
+msg No such command 'M-z', char code 250 (0372 or 0xfa).
+cmd key &
+ask What command?
+cmd yn M-A
+msg M-A     name current level (#annotate).
+cmd key &
+ask What command?
+cmd yn M-C
+msg M-C     list voluntary challenges you have maintained (#conduct).
+cmd key &
+ask What command?
+cmd yn M-D
+msg No such command 'M-D', char code 196 (0304 or 0xc4).
+cmd key &
+ask What command?
+cmd yn M-E
+msg No such command 'M-E', char code 197 (0305 or 0xc5).
+cmd key &
+ask What command?
+cmd yn M-F
+msg No such command 'M-F', char code 198 (0306 or 0xc6).
+cmd key &
+ask What command?
+cmd yn M-M
+msg No such command 'M-M', char code 205 (0315 or 0xcd).
+cmd key &
+ask What command?
+cmd yn M-O
+msg M-O     show a summary of the explored dungeon (#overview).
+cmd key &
+ask What command?
+cmd yn M-T
+msg M-T     empty a container (#tip).
+cmd key &
+ask What command?
+cmd yn M-V
+msg M-V     list vanquished monsters (#vanquished).
+cmd key &
+ask What command?
+cmd yn M-?
+msg M-?     list all extended commands (#?).
+cmd key &
+ask What command?
+cmd yn M-2
+msg M-2     toggle two-weapon combat (#twoweapon).

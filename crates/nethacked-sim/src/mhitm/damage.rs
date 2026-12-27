@@ -117,7 +117,7 @@ impl SimulationWorld {
         }
         if self.attack.vis && self.canspotmon(&self.arena.actors[magr]) {
             let line = Messages::mon_turns_to_stone(&self.monster_view(magr), self.locale);
-            say(events, &line);
+            self.say_of(events, magr, &line);
         }
         self.monstone(magr, events);
         if !self.deadmonster(magr) {
@@ -225,10 +225,8 @@ impl SimulationWorld {
             return MAttk::MISS;
         }
         if self.cansee(self.arena.actors[magr].coord) {
-            say(
-                events,
-                &Messages::mon_explodes(&self.monster_view(magr), self.locale),
-            );
+            let line = Messages::mon_explodes(&self.monster_view(magr), self.locale);
+            self.say_of(events, magr, &line);
         } else {
             self.noises(magr, mattk, events);
         }

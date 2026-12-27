@@ -1,0 +1,17 @@
+; l1b-terrain-view: a look in the view of #terrain
+@turns
+@want Showing known terrain only[\s\S]*^msg floor of a room
+@cap 600
+yn-default n
+setup
+identify
+probe
+log on
+key #
+ext terrain
+pickrow known map without
+key l
+key .
+key \e
+log off
+probe

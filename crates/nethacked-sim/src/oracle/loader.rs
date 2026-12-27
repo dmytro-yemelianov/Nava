@@ -4,6 +4,8 @@
 //! [`Loader::skipped`]; a field the loader does not know stops it.
 
 use crate::options::PlayMode;
+use crate::world::Stream;
+use crate::{Ruleset, RulesetRef};
 use std::collections::{BTreeSet, HashMap};
 
 use nethacked_arena::ActorId;
@@ -155,13 +157,19 @@ fn dungeon_of(seed: u64, mut game: SimulationWorld) -> Dungeon {
     dungeon
 }
 
-/// The scenario's script; "" when there is none.
+/// The scenario's script; "" when there is none. A trace of `@runs` has the number of its run
+/// after the scenario's name.
 pub(super) fn script_of(scenario: &str) -> String {
     let dir = concat!(
         env!("CARGO_MANIFEST_DIR"),
         "/../../scripts/oracle/scenarios"
     );
-    std::fs::read_to_string(format!("{dir}/{scenario}.script")).unwrap_or_default()
+    let read = |name: &str| std::fs::read_to_string(format!("{dir}/{name}.script")).ok();
+    let of_runs = || {
+        let (name, run) = scenario.rsplit_once('-')?;
+        run.parse::<u32>().ok().and_then(|_| read(name))
+    };
+    read(scenario).or_else(of_runs).unwrap_or_default()
 }
 
 /// The kit plays in the debug mode, except where the scenario says `@nowizard`. No line of a
@@ -170,11 +178,30 @@ fn plays_without_debug_mode(script: &str) -> bool {
     script.lines().any(|line| line.trim() == "@nowizard")
 }
 
-/// The hero of the trace's header on an empty level: no pet, no pack, no
-/// monsters, stone everywhere.
-pub(super) fn bare_world(t: &Trace) -> SimulationWorld {
+/// M8b: the new game has the options of `@options` before the hero's kit.
+fn stream_of(t: &Trace) -> Stream {
+    let mut stream = Stream::from(1);
+    if let Some(options) = t.header.get("options") {
+        stream.start.set(options);
+    }
+    stream
+}
+
+/// Whether `makedog` of the recorded new game made a monster: it took an id.
+fn starts_with_pet(t: &Trace) -> bool {
+    let ident_at = |step: &str| {
+        t.events.iter().find_map(|e| match e {
+            TraceEvent::Step { name, ident } if name == step => Some(*ident),
+            _ => None,
+        })
+    };
+    ident_at("makedog") < ident_at("u_init_inventory_attrs")
+}
+
+/// The character of the trace's header, without a pet.
+fn character_of(t: &Trace) -> CharacterConfig {
     let h = |k: &str| t.header.get(k).map_or("", String::as_str);
-    let config = CharacterConfig {
+    CharacterConfig {
         name: "wizard".into(),
         role: role(h("role")).unwrap_or(RoleId::Valkyrie),
         race: race(h("race")),
@@ -186,10 +213,25 @@ pub(super) fn bare_world(t: &Trace) -> SimulationWorld {
         alignment: alignment(h("align")),
         pettype: nethacked_data::PetType::None, // the trace's monsters only
         fruit: String::new(),
-    };
-    let mut w = SimulationWorld::new_with_character(1, config);
+    }
+}
+
+/// The hero of the trace's header on an empty level: no pet, no pack, no
+/// monsters, stone everywhere.
+pub(super) fn bare_world(t: &Trace) -> SimulationWorld {
+    let h = |k: &str| t.header.get(k).map_or("", String::as_str);
+    let mut w = SimulationWorld::new_with_character_and_ruleset(
+        stream_of(t),
+        character_of(t),
+        Ruleset::vanilla(),
+        RulesetRef::vanilla(),
+    );
     if let Some(seed) = t.header.get("seed").and_then(|s| s.parse().ok()) {
         w.dungeon = dungeon_of(seed, w.clone());
+    }
+    if w.rerolling() {
+        w.pending = None; // C asked it before the first command
+        w.newgame_goes_on();
     }
     let script = script_of(h("scenario"));
     w.play_mode = if plays_without_debug_mode(&script) {
@@ -203,6 +245,8 @@ pub(super) fn bare_world(t: &Trace) -> SimulationWorld {
     w.arena.actors.retain(|id, _| id == pid);
     w.arena.items.retain(|_, _| false);
     w.worn = Default::default();
+    // the kit's armor ended the nudist's conduct, which C's nudist has none of
+    w.progress.history.roleplay = stream_of(t).start.roleplay;
     // what the new game's first level was made with
     (w.births, w.ending.died) = Default::default();
     (w.mvflags, w.pack_mvflags) = Default::default();
@@ -217,6 +261,7 @@ pub(super) fn bare_world(t: &Trace) -> SimulationWorld {
     if t.header.contains_key("hp") {
         super::hero_from_header(&mut w, t);
     }
+    w.conducts.pets = u32::from(starts_with_pet(t));
     super::deeds::stage(&mut w, &script);
     if w.hero.mh > 0 {
         w.hero.mhmax = form_maximum(t).unwrap_or(w.hero.mhmax);

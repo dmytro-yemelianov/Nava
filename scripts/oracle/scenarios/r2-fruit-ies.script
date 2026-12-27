@@ -1,4 +1,5 @@
 ; r2-fruit-ies: the fruit 'strawberries': wished, seen, eaten, dropped and named
+@options !autodescribe
 @turns
 @want ^cmd key \^W
 @retry 10

@@ -90,7 +90,7 @@ impl Messages {
         tr(
             locale,
             format!("dip {obuf} into"),
-            format!("занурити ({obuf})"),
+            format!("взяти, щоб занурити туди ({obuf})"),
         )
     }
 

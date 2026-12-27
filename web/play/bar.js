@@ -34,7 +34,7 @@ function promptBar(p, w, fp) {
   if (p.kind === 'Menu') return p.view ? menuBar(p, w) : null;
   if (p.kind === 'Text') return bar('text', [key('Enter', w.ok), esc]);
   if (p.kind === 'Direction') {
-    return bar('direction', [esc], DIRS.map(([k, l], i) => ({ ...key(k, l), ...(fp && AHEAD[i] ? { code: `Numpad${AHEAD[i]}` } : {}) })));
+    return bar('direction', [key('?'), esc], DIRS.map(([k, l], i) => ({ ...key(k, l), ...(fp && AHEAD[i] ? { code: `Numpad${AHEAD[i]}` } : {}) })));
   }
   if (p.kind === 'Position') return bar('position', [key('.', w.here), esc]);
   if (p.kind === 'Page') return bar('page', [key(' ', w.more), esc]);
@@ -87,7 +87,7 @@ export function barFor(state, words, { hall = null, fp = false, help = false, ch
   const looks = ['look', 'glance'].filter((n) => w[n] && (here || n === 'glance'));
   return bar(
     'play',
-    [...(fp ? WALK : ['travel', 'retravel', 'run'].map((n) => cmd(n, w[n]))), cmd('inventory', w.inventory), key('#')],
+    [...(fp ? WALK : ['travel', 'retravel', 'run'].map((n) => cmd(n, w[n]))), cmd('inventory', w.inventory), cmd('options', w.options), key('#')],
     [...now, 'search', 'drop', ...looks].map((n) => cmd(n, w[n])),
   );
 }

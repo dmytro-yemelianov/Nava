@@ -1,0 +1,14 @@
+; l3b-here-chest-tip: tip it
+@turns
+@want ^(?:cmd pickrow Tip)[^\n]*\n(?:(?!cmd )[^\n]*\n)*?(?:hero|mon|sq|obj|msg|ask|menu|win) 
+@cap 900
+yn-default n
+setup
+identify
+probe
+log on
+key #
+ext herecmdmenu
+pickrow Tip
+log off
+probe

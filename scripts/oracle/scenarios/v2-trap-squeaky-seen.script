@@ -1,4 +1,5 @@
 ; v2-trap-squeaky-seen: trapname: ^ on a seen a squeaky board, and far look
+@options !autodescribe
 @turns
 @want ^word trapname 
 @retry 30

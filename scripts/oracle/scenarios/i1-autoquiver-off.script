@@ -1,0 +1,13 @@
+; i1-autoquiver-off: without autoquiver f asks
+@turns
+@want What do you want to fire
+yn-default n
+setup
+identify
+probe
+log on
+key f
+yn a
+yn l
+log off
+probe

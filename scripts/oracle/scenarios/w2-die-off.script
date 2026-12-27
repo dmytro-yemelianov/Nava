@@ -1,0 +1,16 @@
+; w2-die-off: !die: Die? is y or n; the suicide is always whole words
+@turns
+@want Commit suicide\? \[yes\|n\][\s\S]*ask[^\n]*Die\?
+@retry 1
+yn-default n
+setup
+identify
+probe
+log on
+key #
+ext wizkill
+key .
+line yes
+yn n
+log off
+probe

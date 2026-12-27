@@ -56,7 +56,7 @@ pub(crate) fn config_of(t: &Trace) -> CharacterConfig {
 }
 
 /// The draws of C's step `step`.
-fn step_draws(t: &Trace, step: &str) -> Vec<Draw> {
+pub(crate) fn step_draws(t: &Trace, step: &str) -> Vec<Draw> {
     let is_step = |e: &TraceEvent| matches!(e, TraceEvent::Step { name, .. } if name == step);
     let after = t.events.iter().skip_while(|e| !is_step(e)).skip(1);
     after
@@ -160,7 +160,7 @@ fn u_init_misc_draws_the_hand_that_her_pack_names() {
 
 /// The fields of C's `hero` lines when it came to the step `step`, the last value of each: C
 /// writes them after the step's own line.
-fn hero_at(t: &Trace, step: &str) -> HashMap<String, String> {
+pub(crate) fn hero_at(t: &Trace, step: &str) -> HashMap<String, String> {
     let mut fields = HashMap::new();
     let mut there = false;
     for event in &t.events {
@@ -177,7 +177,7 @@ fn hero_at(t: &Trace, step: &str) -> HashMap<String, String> {
     fields
 }
 
-fn numbers<T: serde::de::DeserializeOwned>(c: &HashMap<String, String>, key: &str) -> T {
+pub(crate) fn numbers<T: serde::de::DeserializeOwned>(c: &HashMap<String, String>, key: &str) -> T {
     serde_json::from_str(&c[key]).unwrap_or_else(|e| panic!("{key}={}: {e}", c[key]))
 }
 

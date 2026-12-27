@@ -3,10 +3,16 @@
 
 use nethacked_data::{props::Prop, MonsterSpeciesId};
 
-use nethacked_core::NORMAL_SPEED;
+use std::panic::{catch_unwind, AssertUnwindSafe};
 
+use nethacked_core::NORMAL_SPEED;
+use nethacked_types::Coord;
+
+use super::super::deeds;
 use super::super::{Trace, TraceEvent};
 use super::Draw;
+use crate::mkobj::species::Mndx;
+use crate::mon_types::MmFlags;
 use crate::object_timers::{ObjectTimerKind, ObjectTimerTarget};
 use crate::world::SimulationWorld;
 
@@ -16,6 +22,30 @@ pub(super) fn looked(world: &SimulationWorld) -> SimulationWorld {
     let mut w = world.clone();
     w.vision = w.view_from_here();
     w
+}
+
+/// No line of a trace names the squares' `seenv` or what the map shows of them: the map as she
+/// sees it from her square, for a command that reads it.
+// C: vision.c vision_recalc
+pub(super) fn drawn(w: &mut SimulationWorld) {
+    w.vision_recalc();
+    w.update_memory();
+}
+
+/// The ground of the squares she has seen (`seenv`) and does not see now, as it is.
+// C: rm.h struct rm seenv
+pub(super) fn remember_seen(w: &mut SimulationWorld, seen: &[(Coord, u8)]) {
+    for &(at, seenv) in seen {
+        if w.remembered_glyph(at).is_none() {
+            w.level.set_seenv(at, seenv);
+            let mut saw = w.sight_of(at, None, None);
+            // a script made the engraving there after she saw the square
+            saw.ground.iter_mut().for_each(|g| g.engraving = false);
+            w.level.last_seen.insert(at, saw);
+            let glyph = w.terrain_glyph(at);
+            w.level.remember(at, glyph, None);
+        }
+    }
 }
 
 /// No line of a trace names `go.oldcap`: `polymon` has told a
@@ -39,8 +69,9 @@ pub(super) fn ends_at_die(t: &Trace) -> bool {
 /// same for the egg's time that `set hatch` gives.
 pub(super) fn set_up(exp: &SimulationWorld, group: &[String], draws: Vec<Draw>) -> SimulationWorld {
     let mut w = looked(exp);
+    let mut draws = Some(draws);
     if group.iter().any(|g| g == "alone") {
-        w.attach_soft_tape(draws);
+        w.attach_soft_tape(draws.take().unwrap_or_default());
         let angel = w.species_index(MonsterSpeciesId::ANGEL);
         for mon in w.fmon() {
             if w.monsndx(mon) != angel {
@@ -48,6 +79,9 @@ pub(super) fn set_up(exp: &SimulationWorld, group: &[String], draws: Vec<Draw>) 
             }
         }
         w.dmonsfree();
+    }
+    for line in group.iter().filter_map(|g| g.strip_prefix("mkmon ")) {
+        mkmon(&mut w, line, &mut draws);
     }
     for line in group.iter().filter_map(|g| g.strip_prefix("set hatch ")) {
         set_hatch(&mut w, line);
@@ -58,10 +92,63 @@ pub(super) fn set_up(exp: &SimulationWorld, group: &[String], draws: Vec<Draw>) 
     w
 }
 
+/// The new hero made again for each "yes", of C's draws: no line of the trace tells her
+/// pack before the first command. `exp` has the number of the next object after her.
+// C: allmain.c newgame
+pub(super) fn rerolled(exp: &SimulationWorld, group: &[String], draws: &[Draw]) -> SimulationWorld {
+    let made = |ident: u32| {
+        let mut w = looked(exp);
+        w.ident = ident;
+        w.attach_soft_tape(draws.to_vec());
+        for _ in group.iter().filter(|g| *g == "yn y") {
+            w.progress.history.roleplay.numrerolls += 1;
+            w.u_init_inventory_attrs();
+        }
+        w.u_init_skills_discoveries();
+        w
+    };
+    let used = made(0).ident;
+    made(exp.ident.saturating_sub(used))
+}
+
+/// `mkmon KIND X Y FLAGS`: C's lines tell of the monster only after the next
+/// command, so the world makes it here with its draws, unless it is there.
+// C: scripts/oracle/oraclestate.h oracle_mkmon
+fn mkmon(w: &mut SimulationWorld, line: &str, draws: &mut Option<Vec<Draw>>) {
+    let words: Vec<i64> = (line.split(' '))
+        .filter_map(|word| word.parse().ok())
+        .collect();
+    let [kind, x, y, flags] = words[..] else {
+        return; // `-` is a random one
+    };
+    let at = Coord::new_unchecked(x as usize, y as usize);
+    if w.m_at(at).is_some() {
+        return;
+    }
+    if let Some(draws) = draws.take() {
+        w.attach_soft_tape(draws);
+    }
+    let mut made = w.clone();
+    let make = AssertUnwindSafe(|| {
+        let flags = MmFlags(flags as u32);
+        made.makemon(Some(kind as Mndx), Some(at), flags, &mut Vec::new());
+    });
+    // a draw that is not C's: the state lines will bring the monster
+    if catch_unwind(make).is_ok() {
+        *w = made;
+    }
+}
+
 /// `set confused N`, `set deaf N`, `set hallu N` between two commands: C's hero line tells of it
 /// only after the next one.
 // C: scripts/oracle/oraclestate.h, by potion.c make_confused, make_deaf, make_hallucinated
 fn set_state(w: &mut SimulationWorld, line: &str) {
+    if deeds::option_item(w, line) {
+        return;
+    }
+    if line.starts_with("lost ") {
+        return deeds::lose(w, line);
+    }
     let Some((state, turns)) = line.split_once(' ') else {
         return;
     };

@@ -1,0 +1,40 @@
+; i2-worn: the menus of what she wears and wields
+@turns
+@want Take off
+@cap 400
+yn-default n
+setup
+identify
+probe
+log on
+key w
+yn a
+key W
+yn c
+key P
+yn d
+yn l
+key P
+yn e
+key Q
+yn f
+key i
+pick a
+key \e
+key i
+pick b
+key \e
+key i
+pick c
+key \e
+key i
+pick d
+key \e
+key i
+pick e
+key \e
+key i
+pick f
+key \e
+log off
+probe

@@ -1,0 +1,26 @@
+; l1b-swallowed: inside an engulfer
+@turns
+@want ^msg [^\n]*(interior of|swallowed)
+@options !safe_wait
+@retry 40
+@cap 600
+yn-default n
+setup
+identify
+probe
+log on
+key .
+key .
+key .
+key .
+key .
+key .
+key .
+key .
+key .
+key .
+key ;
+key l
+key .
+log off
+probe

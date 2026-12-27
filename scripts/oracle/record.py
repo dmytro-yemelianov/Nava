@@ -46,7 +46,7 @@ META = {"role": "Valkyrie", "race": "human", "gender": "female",
         "align": "neutral", "runs": "1", "timeout": "30", "log": "",
         "until": "", "lua": "", "cap": "200", "retry": "12", "want": "", "table": "",
         "from": "", "min": "1", "state": "", "turns": "", "calls": "",
-        "pet": "none", "seed": "", "now": "", "plainlevel": "", "nowizard": "", "keep": "", "reseed": "",
+        "pet": "none", "options": "", "seed": "", "now": "", "plainlevel": "", "nowizard": "", "keep": "", "reseed": "",
         "levels": "", "nodebug": "", "splevtype": "", "themerm": "", "themermfill": "", "endgame": "", "magic": "", "forms": "", "fruit": None}
 # the clock of every recording (`@now` chooses another): 2026-12-13 12:00 UTC.
 # Phase of the moon 1 (calendar.c phase_of_the_moon: 0 new, 4 full), not a
@@ -294,6 +294,21 @@ def reset_playground(name):
     shutil.copy(KIT / "probe.lua", PLAY / "probe.lua")
 
 
+def option_name(option):
+    """The name in one option of NETHACKOPTIONS: without `!`, `no` and its value."""
+    name = option.strip().split(":")[0].split("=")[0]
+    return re.sub(r"^(!|no-?)+(?!$)", "", name)
+
+
+def merged_options(fixed, extra):
+    """The fixed options without those that `@options` (O1, M8b) names, then
+    `@options`: C reads the list right to left and reports a compound option
+    given twice, so the kit's own value must not be there."""
+    named = {option_name(o) for o in extra.split(",") if o.strip()}
+    kept = [o for o in fixed.split(",") if option_name(o) not in named]
+    return ",".join(kept + ([extra] if extra.strip() else []))
+
+
 def run_driver(name, trace, meta, items, seed=None):
     """Run one scenario in C; return the raw log lines."""
     if not DRIVER.exists():
@@ -309,6 +324,7 @@ def run_driver(name, trace, meta, items, seed=None):
                     + [f"{k}:{meta[k]}" for k in CHARACTER if meta[k] != "ask"])
     if meta["fruit"] is not None:  # O1 (M8a): `@fruit NAME`, `\x01` escapes
         opts += ",fruit:" + meta["fruit"].encode().decode("unicode_escape")
+    opts = merged_options(opts, meta["options"])
     check_calls(meta, name)
     # a clean environment, a fixed clock in UTC and one seed for both generators
     env = {k: os.environ[k] for k in KEEP_ENV if k in os.environ}
@@ -498,6 +514,8 @@ def build_trace(trace, name, meta, lines, seed=0):
     header = [f"# {k}: {head[k]}" for k in HEADER]
     # O6: the seed and the clock of the recording, so that it can be made again
     header += [f"# seed: {seed}", f"# now: {epoch_of(meta['now'])}"]
+    if meta["options"]:  # O1 (M8b): the replay gives these to the new game
+        header.append(f"# options: {meta['options']}")
     header.append(f"# script-hash: {script_hash(name)}")
     ends = [p for p, after in probes if after]
     if ends:

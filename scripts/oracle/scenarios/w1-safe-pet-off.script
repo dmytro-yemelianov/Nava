@@ -1,0 +1,16 @@
+; w1-safe-pet-off: !safe_pet: walking into the pet attacks, after confirm
+@turns
+@want Really attack the little dog\?
+@options !safe_pet
+yn-default n
+setup
+monset little_dog tame 1
+identify
+probe
+log on
+key l
+yn n
+key l
+yn y
+log off
+probe

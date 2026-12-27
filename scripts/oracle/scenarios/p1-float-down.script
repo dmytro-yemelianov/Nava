@@ -1,0 +1,16 @@
+; p1-float-down: the levitation ends over things: the second pickup
+@turns
+@want You float gently.*^msg [a-z] - an? .*apple
+@options autopickup
+yn-default n
+setup
+identify
+probe
+log on
+key P
+yn a
+yn r
+key l
+key R
+log off
+probe

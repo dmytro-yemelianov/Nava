@@ -1,0 +1,15 @@
+; i1-lootabc-name: lootabc in the menu of #name
+@turns
+@want cmd ext name\n[\s\S]*cmd pick a
+@options lootabc
+yn-default n
+setup
+identify
+probe
+log on
+key #
+ext name
+pick a
+key \e
+log off
+probe

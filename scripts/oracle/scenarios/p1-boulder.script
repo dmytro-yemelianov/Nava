@@ -1,0 +1,15 @@
+; p1-boulder: a giant picks up the boulder she walks into
+@turns
+@want easily pick it up
+@options autopickup
+yn-default n
+setup
+set form stone_giant
+identify
+probe
+log on
+key l
+key l
+key l
+log off
+probe

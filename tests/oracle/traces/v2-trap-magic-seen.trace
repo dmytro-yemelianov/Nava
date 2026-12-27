@@ -24,7 +24,8 @@
 # debug_flags: mongen=on hunger=off
 # seed: 4131543018
 # now: 1797163200
-# script-hash: 34ad5406ad3ef25a
+# options: !autodescribe
+# script-hash: 88cf50d28f9e945b
 # end-St: 18
 # end-Dx: 14
 # end-Co: 18
@@ -125,8 +126,6 @@ menu When in this mode, you can press ESC to return to normal game mode,
 menu and pressing ? will show the key help.
 msg Move cursor to a monster, object or location:
 cmd key l
-word trapname "magic portal" @ trap_description(pager.c:179)
-msg magic portal
 cmd key .
-word trapname "sweet-smelling gas vent" @ trap_description(pager.c:179)
-msg ^        a trap (sweet-smelling gas vent)
+word trapname "magic portal" @ trap_description(pager.c:179)
+msg ^        a trap (magic portal)

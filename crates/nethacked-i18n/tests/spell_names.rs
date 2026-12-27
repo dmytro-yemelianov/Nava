@@ -28,3 +28,11 @@ fn fruit_juice_is_said_in_ukrainian() {
     let said = Messages::tastes_like_juice("slime mold juice", false, false, false, Locale::Uk);
     assert_eq!(said, "На смак як сік слизовика.");
 }
+
+#[test]
+fn the_juice_of_a_named_fruit_keeps_her_word_in_a_ukrainian_line() {
+    let said = Messages::in_fact_it_was("mango juice", true, Locale::Uk);
+    assert_eq!(said, "(Та насправді це був трохи несвіжий сік (mango).)");
+    let said = Messages::in_fact_it_was("slime mold juice", true, Locale::Uk);
+    assert_eq!(said, "(Та насправді це був трохи несвіжий сік слизовика.)");
+}

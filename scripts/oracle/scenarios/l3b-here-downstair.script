@@ -1,0 +1,14 @@
+; l3b-here-downstair: the menu on a downstair
+@turns
+@want ^menu Go down
+@cap 900
+yn-default n
+setup
+identify
+probe
+log on
+key #
+ext herecmdmenu
+key \e
+log off
+probe

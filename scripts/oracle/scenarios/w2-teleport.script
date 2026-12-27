@@ -1,0 +1,15 @@
+; w2-teleport: teleport with the Amulet: override is asked
+@turns
+@want Override\?
+@retry 60
+yn-default n
+line-default nothing
+setup
+identify
+probe
+log on
+key r
+yn a
+key .
+log off
+probe

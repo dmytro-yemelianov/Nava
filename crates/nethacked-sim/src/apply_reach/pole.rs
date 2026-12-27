@@ -85,10 +85,9 @@ impl SimulationWorld {
                 continue;
             }
             let glyph = self.glyph_at(at);
-            // flags.confirm is on
             let spared = |m: ActorId| {
                 let m = &self.arena.actors[m];
-                tame(m) || m.is_peaceful
+                tame(m) || (m.is_peaceful && self.options.confirm)
             };
             if !impaired && matches!(glyph, Shown::Monster(_)) && self.m_at(at).is_some_and(spared)
             {
@@ -161,7 +160,7 @@ impl SimulationWorld {
             if !self.wield_tool(obj, Some("swing"), events) {
                 return false;
             }
-            self.moveloop.canned_rub = Some(obj); // C cmdq: apply it again
+            self.queue_again(crate::cmdq::Canned::Apply, obj);
             return true;
         }
         let from = self.pole_starts_at();

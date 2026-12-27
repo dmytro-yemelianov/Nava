@@ -180,8 +180,10 @@ impl SimulationWorld {
     /// C do.c:1816-1823: after the monsters' arrival, the view and the
     /// object timers that went off while the hero was away.
     pub(crate) fn level_settled(&mut self) -> Vec<GameEvent> {
-        self.vision_recalc();
-        self.run_object_timers()
+        let mut events = Vec::new();
+        self.look_round(&mut events);
+        events.extend(self.run_object_timers());
+        events
     }
 
     /// The level `branch`, `depth`, restored or made; the hero is not there yet.

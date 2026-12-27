@@ -1,0 +1,13 @@
+; i2-m-travel: m _ : the travel menu
+@turns
+@want cmd key _
+yn-default n
+setup
+identify
+probe
+log on
+key m
+key _
+key \e
+log off
+probe

@@ -10,7 +10,8 @@ use nethacked_i18n::{Inside, Messages};
 use nethacked_types::Tile;
 
 use crate::events::GameEvent;
-use crate::question::PendingQuestion;
+use crate::question::{PendingQuestion, Then};
+use crate::trap::parts::Part;
 use crate::world::{say, SimulationWorld};
 
 impl SimulationWorld {
@@ -23,12 +24,7 @@ impl SimulationWorld {
             say(&mut events, "You don't have that item in your pack.");
             return events;
         };
-        let dropped = self.dropping_to_sell(|w| {
-            let Some((obj, _)) = w.getobj_split(obj, count) else {
-                return false;
-            };
-            w.drop(obj, &mut events)
-        });
+        let dropped = self.dropping_to_sell(|w| w.menudrop_split(obj, count, &mut events));
         if dropped {
             self.scheduler.hero_act(NORMAL_SPEED);
         }
@@ -38,9 +34,8 @@ impl SimulationWorld {
     /// `dodrop`'s frame round getobj and drop: in a shop the hero offers
     /// what she drops for sale. C's result is never `ECMD_OK`, so what she had
     /// begun is over even when nothing is dropped (`ECMD_FAIL`).
-    // not modelled: doddrop's menu of several objects, whose OK keeps it (M8)
     // C: do.c dodrop
-    fn dropping_to_sell(&mut self, drop: impl FnOnce(&mut Self) -> bool) -> bool {
+    pub(super) fn dropping_to_sell(&mut self, drop: impl FnOnce(&mut Self) -> bool) -> bool {
         if self.hero_rooms.ushops[0] != 0 {
             self.sellobj_state(crate::shk::SELL_DELIBERATE);
         }
@@ -62,15 +57,51 @@ impl SimulationWorld {
         })
     }
 
+    /// Drops `count` of `obj`, or all of it. A stack that does not split stays whole, and a
+    /// cursed loadstone's refusal speaks of the count.
+    // C: do.c menudrop_split, invent.c getobj (split_otmp)
+    pub(super) fn menudrop_split(
+        &mut self,
+        obj: ItemId,
+        count: Option<u32>,
+        events: &mut Vec<GameEvent>,
+    ) -> bool {
+        let part = count.is_some_and(|n| n < self.arena.items[obj].quantity);
+        let Some((obj, _)) = self.getobj_split(obj, count) else {
+            return false;
+        };
+        self.canletgo_part(obj, "drop", part, events) && self.drop_checked(obj, events)
+    }
+
     /// Drops `obj` out of the pack; whether time passes.
     // C: do.c drop
-    fn drop(&mut self, obj: ItemId, events: &mut Vec<GameEvent>) -> bool {
+    pub(super) fn drop(&mut self, obj: ItemId, events: &mut Vec<GameEvent>) -> bool {
         // something worn or a welded weapon stays, with no time (ECMD_FAIL)
-        if !self.canletgo(obj, "drop", events) {
+        self.canletgo(obj, "drop", events) && self.drop_checked(obj, events)
+    }
+
+    /// `drop` of what she can let go: a corpse that would petrify her is asked about first.
+    // C: do.c drop
+    fn drop_checked(&mut self, obj: ItemId, events: &mut Vec<GameEvent>) -> bool {
+        !self.better_not_try_to_drop_that(obj) && self.drop_on(obj, events)
+    }
+
+    /// Whether the drop of `obj` waits for the word "yes": a corpse that would petrify the
+    /// bare hands that hold it.
+    // C: do.c better_not_try_to_drop_that
+    fn better_not_try_to_drop_that(&mut self, obj: ItemId) -> bool {
+        if self.u_safe_from_fatal_corpse(obj) {
             return false;
         }
-        // not modelled: better_not_try_to_drop_that's question about a
-        // cockatrice corpse (M8: a question of its own)
+        let hand = self.body_part(self.player_id, Part::Hand);
+        let query = Messages::drop_unprotected(&self.obj_pmname_of(obj), hand, self.locale);
+        self.paranoid_ynq(true, &query, false, Then::DropCorpse { obj, drops: None });
+        true
+    }
+
+    /// The rest of `drop`, once nothing holds it back.
+    // C: do.c drop
+    pub(super) fn drop_on(&mut self, obj: ItemId, events: &mut Vec<GameEvent>) -> bool {
         if Some(obj) == self.uwep() && self.welded_learn(Some(obj)) {
             self.weldmsg(Some(obj), events);
             return false;

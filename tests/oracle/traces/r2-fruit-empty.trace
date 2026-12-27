@@ -24,7 +24,8 @@
 # debug_flags: mongen=on hunger=off
 # seed: 3070900954
 # now: 1797163200
-# script-hash: 4852c61861d2789f
+# options: !autodescribe
+# script-hash: a13a6d052f14d2fd
 # end-St: 18/01
 # end-Dx: 11
 # end-Co: 14
@@ -116,14 +117,11 @@ menu When in this mode, you can press ESC to return to normal game mode,
 menu and pressing ? will show the key help.
 msg Move cursor to a monster, object or location:
 cmd key l
-msg floor of a room
 cmd key l
-rng rnd(2)=2 @next_ident mkobj.c:521
-msg a boulder
 cmd key .
-rng rnd(2)=1 @next_ident mkobj.c:521
+rng rnd(2)=2 @next_ident mkobj.c:521
 msg `        a boulder or an engraving (a boulder)
-hero ident=59
+hero ident=58
 cmd key a
 ask What do you want to use or apply? [a or ?*]
 cmd yn a
@@ -133,28 +131,28 @@ msg You hear nothing special.
 cmd key e
 ask What do you want to eat? [b or ?*]
 cmd yn b
-rng rnd(2)=2 @next_ident mkobj.c:521
+rng rnd(2)=1 @next_ident mkobj.c:521
 msg My, this is a yummy slime mold!
-rng rn2(12)=6 @mcalcmove mon.c:1164
-rng rn2(70)=41 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(73)=66 @moveloop_core allmain.c:360
-hero moves=2 ident=61 uhunger=1150 uhs=0 track={"cnt":1,"pnt":1,"sq":[[10,5]]} pack=[{"o_id":46,"otyp":237,"quan":1,"spe":0,"corpsenm":-1,"owt":4,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":97},{"o_id":50,"otyp":285,"quan":2,"spe":1,"corpsenm":-1,"owt":10,"known":1,"dknown":1,"age":1,"invlet":98}]
+rng rn2(12)=5 @mcalcmove mon.c:1164
+rng rn2(70)=42 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(73)=6 @moveloop_core allmain.c:360
+hero moves=2 ident=59 uhunger=1150 uhs=0 track={"cnt":1,"pnt":1,"sq":[[10,5]]} pack=[{"o_id":46,"otyp":237,"quan":1,"spe":0,"corpsenm":-1,"owt":4,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":97},{"o_id":50,"otyp":285,"quan":2,"spe":1,"corpsenm":-1,"owt":10,"known":1,"dknown":1,"age":1,"invlet":98}]
 cmd key d
 ask What do you want to drop? [ab or ?*]
 cmd yn b
 msg You drop 2 slime molds.
-rng rn2(12)=8 @mcalcmove mon.c:1164
-rng rn2(70)=0 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(73)=67 @moveloop_core allmain.c:360
+rng rn2(12)=7 @mcalcmove mon.c:1164
+rng rn2(70)=64 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(73)=49 @moveloop_core allmain.c:360
 sq 10 5 pile=[{"o_id":50,"otyp":285,"quan":2,"spe":1,"corpsenm":-1,"owt":10,"known":1,"dknown":1,"age":1,"invlet":98}]
 hero moves=3 track={"cnt":2,"pnt":2,"sq":[[10,5],[10,5]]} pack=[{"o_id":46,"otyp":237,"quan":1,"spe":0,"corpsenm":-1,"owt":4,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":97}]
 cmd key :
 msg You see here 2 slime molds.
 cmd key ,
 msg b - 2 slime molds.
-rng rn2(12)=6 @mcalcmove mon.c:1164
+rng rn2(12)=8 @mcalcmove mon.c:1164
 rng rn2(70)=16 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(73)=10 @moveloop_core allmain.c:360
+rng rn2(73)=58 @moveloop_core allmain.c:360
 sq 10 5 pile=[]
 hero moves=4 track={"cnt":3,"pnt":3,"sq":[[10,5],[10,5],[10,5]]} pack=[{"o_id":46,"otyp":237,"quan":1,"spe":0,"corpsenm":-1,"owt":4,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":97},{"o_id":50,"otyp":285,"quan":2,"spe":1,"corpsenm":-1,"owt":10,"known":1,"dknown":1,"age":1,"invlet":98}]
 cmd key i

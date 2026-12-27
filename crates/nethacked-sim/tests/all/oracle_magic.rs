@@ -27,7 +27,7 @@ const ROOT: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/../../tests/oracle");
 /// The card of a trace, by the first word of its name.
 fn card_of(name: &str) -> &'static str {
     let first = name.split('-').next().unwrap_or(name);
-    let cards: [(&str, &[&str]); 32] = [
+    let cards: [(&str, &[&str]); 41] = [
         ("B1", &["ball", "field", "moon"]),
         ("S1", &["spell", "jump"]),
         ("P1", &["pray", "angry"]),
@@ -63,6 +63,16 @@ fn card_of(name: &str) -> &'static str {
         ("M8a-A2", &["a2"]),
         ("M8a-E1", &["e1"]),
         ("M8a-E2", &["e2"]),
+        // M8b's, by the card of wave 1
+        ("M8b-P1", &["p1"]),
+        ("M8b-P2", &["p2"]),
+        ("M8b-W1", &["w1"]),
+        ("M8b-W2", &["w2"]),
+        ("M8b-I1", &["i1"]),
+        ("M8b-I2", &["i2"]),
+        ("M8b-L1", &["l1b"]),
+        ("M8b-L2", &["l2b"]),
+        ("M8b-L3", &["l3b"]),
     ];
     let found = cards.iter().find(|c| c.1.contains(&first));
     found
@@ -85,21 +95,27 @@ fn outcome(r: &TurnReport) -> String {
     }
 }
 
-/// M8a's scenes, which have no `@magic` fields, by the first word of their names.
-const M8A: [&str; 8] = ["v1", "v2", "r1", "r2", "a1", "a2", "e1", "e2"];
+/// The scenes of M8a and M8b, which have no `@magic` fields, by the first word of their
+/// names.
+const UNMARKED: [&str; 17] = [
+    "v1", "v2", "r1", "r2", "a1", "a2", "e1", "e2", "p1", "p2", "w1", "w2", "i1", "i2", "l1b",
+    "l2b", "l3b",
+];
 
-/// The traces whose hero's line has the `@magic` fields, and M8a's.
+/// The traces whose hero's line has the `@magic` fields, and M8a's and M8b's.
 fn magic_traces() -> Vec<String> {
     let files = std::fs::read_dir(format!("{ROOT}/traces")).expect("the traces");
-    let m8a = |p: &std::path::Path| {
+    let unmarked = |p: &std::path::Path| {
         let name = p.file_name().and_then(|n| n.to_str()).unwrap_or_default();
         name.split_once('-')
-            .is_some_and(|(first, _)| M8A.contains(&first))
+            .is_some_and(|(first, _)| UNMARKED.contains(&first))
     };
     let mut names: Vec<String> = files
         .map(|e| e.expect("a file").path())
         .filter(|p| p.extension().is_some_and(|x| x == "trace"))
-        .filter(|p| m8a(p) || std::fs::read_to_string(p).is_ok_and(|t| t.contains(" spells=[")))
+        .filter(|p| {
+            unmarked(p) || std::fs::read_to_string(p).is_ok_and(|t| t.contains(" spells=["))
+        })
         .filter_map(|p| p.file_stem().map(|s| s.to_string_lossy().into_owned()))
         .collect();
     names.sort();

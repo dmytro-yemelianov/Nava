@@ -1,0 +1,14 @@
+; p1-attributes: ^X tells autopickup: types, thrown and exceptions
+@turns
+@want Autopickup is on for '\$\?' plus thrown, with exceptions
+@options autopickup,pickup_types:$?
+yn-default n
+setup
+set exception "<.*dagger"
+identify
+probe
+log on
+key ^X
+key \e
+log off
+probe

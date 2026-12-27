@@ -25,6 +25,12 @@ pub enum PositionPurpose {
     TeleportFromThrone(Coord),
     /// `dotele` by a teleportation trap: at will, but without the hunger.
     TeleportByTrap,
+    /// `;` (`quick`) or `/` (pager.c `do_look`).
+    Look { quick: bool },
+    /// cmd.c `getdir` with `_`: a click on a far square for `#therecmdmenu`.
+    Click,
+    /// cmd.c `dotravel` of a repeated `_`.
+    Travel,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -37,6 +43,9 @@ pub struct PositionQuestion {
     /// Energy the command spent before it asked.
     #[serde(default)]
     pub spent: u32,
+    /// The drowning hero was floating down (trap.c `float_down`), which goes on.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub floats_down: bool,
 }
 
 impl PositionQuestion {
@@ -53,13 +62,24 @@ impl PositionQuestion {
 
 impl SimulationWorld {
     /// A square, or Escape, ends the question.
-    // C: teleport.c scrolltele, dotele
+    // C: teleport.c scrolltele, dotele; pager.c do_look
     pub(super) fn answer_position(&mut self, reply: Reply) -> Vec<GameEvent> {
         let mut events = Vec::new();
         let Some(PendingQuestion::Position(q)) = self.pending.take() else {
             return events;
         };
+        if let (PositionPurpose::Look { quick }, Reply::Position(at)) = (q.purpose, &reply) {
+            self.look_at_picked(*at, quick, &mut events);
+            return events;
+        }
+        if q.purpose == PositionPurpose::Click && reply != Reply::Quit {
+            self.there_clicked(reply, &mut events);
+            return events;
+        }
         match reply {
+            Reply::Position(c) if q.purpose == PositionPurpose::Travel => {
+                self.travel_goal_told(c);
+            }
             Reply::Position(c) => self.scrolltele_to(c, &mut events),
             Reply::Quit => {} // abort
             _ => {
@@ -68,24 +88,37 @@ impl SimulationWorld {
                 return events;
             }
         }
-        let drowning = q.purpose == PositionPurpose::TeleportDrowning;
-        let at_will = drowning || q.purpose == PositionPurpose::TeleportAtWill;
-        let by_trap = q.purpose == PositionPurpose::TeleportByTrap;
+        self.after_the_place(q.purpose, &mut events);
+        if q.floats_down && self.ending.game.is_none() && self.pending.is_none() {
+            self.encumber_msg(&mut events);
+            self.float_down_meets(&mut events);
+        }
+        self.scheduler.hero_act(q.spent);
+        events
+    }
+
+    /// What follows the teleport she was asked about, wherever it took her.
+    // C: teleport.c dotele; sit.c throne_sit_effect; trap.c drown
+    pub(super) fn after_the_place(
+        &mut self,
+        purpose: PositionPurpose,
+        events: &mut Vec<GameEvent>,
+    ) {
+        let drowning = purpose == PositionPurpose::TeleportDrowning;
+        let at_will = drowning || purpose == PositionPurpose::TeleportAtWill;
+        let by_trap = purpose == PositionPurpose::TeleportByTrap;
         if (at_will || by_trap) && self.ending.game.is_none() {
-            let _ = self.next_to_u(&mut events); // her leashed pets come too
+            let _ = self.next_to_u(events); // her leashed pets come too
         }
         if at_will && self.ending.game.is_none() {
-            self.more_hungry(100, &mut events);
+            self.more_hungry(100, events);
         }
-        let mut spent = q.spent;
-        if let PositionPurpose::TeleportFromThrone(at) = q.purpose {
-            self.throne_may_vanish(at, &mut events);
-            spent = NORMAL_SPEED; // dosit's ECMD_TIME, which it left to the answer
+        if let PositionPurpose::TeleportFromThrone(at) = purpose {
+            self.throne_may_vanish(at, events);
+            self.scheduler.hero_act(NORMAL_SPEED); // dosit's ECMD_TIME, which it left to the answer
         }
         if drowning && self.ending.game.is_none() && self.is_pool(self.hero_coord()) {
-            self.drown_after_teleport(&mut events);
+            self.drown_after_teleport(events);
         }
-        self.scheduler.hero_act(spent);
-        events
     }
 }

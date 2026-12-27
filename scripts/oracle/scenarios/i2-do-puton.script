@@ -1,0 +1,14 @@
+; i2-do-puton: put on
+@turns
+@want on left hand|on right hand
+yn-default n
+setup
+identify
+probe
+log on
+key i
+pick a
+pickrow Put this
+yn l
+log off
+probe

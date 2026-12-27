@@ -13,6 +13,8 @@ use crate::WasmGameSession;
 pub struct WasmChoice {
     chooser: Chooser,
     locale: Locale,
+    /// The stored options the game starts with.
+    options: String,
 }
 
 fn step_name(step: ChooserStep) -> String {
@@ -45,7 +47,11 @@ impl WasmChoice {
             };
         }
         let chooser = Chooser::new(seed, name, pettype(pet)?, picks, locale);
-        Ok(WasmChoice { chooser, locale })
+        Ok(WasmChoice {
+            chooser,
+            locale,
+            options: String::new(),
+        })
     }
 
     /// The question to draw, `{ prompt, lines: [{ key, text, on }], pick_any }`; `null` once the
@@ -67,6 +73,12 @@ impl WasmChoice {
     /// `asking`, `done` or `quit`.
     pub fn step(&self) -> String {
         step_name(self.chooser.step())
+    }
+
+    /// The stored options; the game takes them.
+    #[wasm_bindgen(js_name = setOptions)]
+    pub fn set_options(&mut self, text: &str) {
+        self.options = text.into();
     }
 
     /// Her fruit's name as typed; empty leaves C's default.
@@ -114,11 +126,16 @@ impl WasmChoice {
         ruleset_ref: RulesetRef,
     ) -> Result<WasmGameSession, JsValue> {
         let locale = self.locale;
-        let session = self.chooser.into_session(ruleset, ruleset_ref);
+        let kept = nethacked_agent::KeptOptions::parse(&self.options);
+        let (start, refused) = kept.new_game(locale);
+        let session = self.chooser.into_session_with(ruleset, ruleset_ref, start);
         let session = session.ok_or_else(|| JsValue::from_str("no character chosen"))?;
         let mut session = session.map_err(|e| JsValue::from_str(&e))?;
         let _ = session.set_locale(locale);
-        Ok(session.into())
+        let mut session = WasmGameSession::from(session);
+        session.keep(kept);
+        session.refused = refused;
+        Ok(session)
     }
 }
 

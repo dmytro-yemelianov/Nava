@@ -1,0 +1,23 @@
+; p1-burden-u: pickup_burden unencumbered: each prompt, y, n and q
+@turns
+@want You have a little trouble lifting.*You have trouble lifting|You have a little trouble lifting
+@options autopickup,pickup_burden:u
+@retry 20
+yn-default n
+setup
+set str 18
+set con 18
+identify
+probe
+log on
+key l
+yn y
+yn n
+key l
+yn q
+key h
+key l
+yn n
+yn n
+log off
+probe

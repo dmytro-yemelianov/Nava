@@ -1,0 +1,594 @@
+# scenario: w2-fountain
+# role: Valkyrie
+# race: human
+# gender: female
+# align: neutral
+# St: 17
+# Dx: 13
+# Co: 18
+# In: 11
+# Wi: 8
+# Ch: 8
+# hp: 900
+# hpmax: 900
+# pw: 500
+# pwmax: 500
+# xl: 1
+# exp: 0
+# dlvl: 1
+# nutrition: 900
+# moves: 1
+# luck: 0
+# encumbrance: Unencumbered
+# setup: w2-fountain.lua
+# debug_flags: mongen=on hunger=off
+# seed: 2345206016
+# now: 1797163200
+# script-hash: c0ea0e4a557d624a
+# end-St: 6
+# end-Dx: 13
+# end-Co: 18
+# end-In: 11
+# end-Wi: 8
+# end-Ch: 8
+# end-hp: 896
+# end-hpmax: 900
+# end-pw: 500
+# end-pwmax: 500
+# end-xl: 1
+# end-exp: 0
+# end-dlvl: 1
+# end-nutrition: 860
+# end-moves: 44
+# end-luck: 0
+# end-encumbrance: Unencumbered
+level begin dnum=0 dlevel=1 depth=1 ledger=1 cols=80 rows=21 nroom=0 flags={"noteleport":0,"hardfloor":0,"nommap":0,"shortsighted":0,"has_temple":0,"has_shop":0,"has_vault":0,"has_zoo":0,"has_court":0,"has_morgue":0,"has_beehive":0,"has_barracks":0,"has_swamp":0,"has_town":0,"sokoban_rules":0,"is_maze_lev":0,"is_cavernous_lev":0,"arboreal":0,"rndmongen":0,"deathdrops":1,"graveyard":0,"noautosearch":0,"fumaroles":0,"stormy":0,"temperature":0,"nfountains":1,"nsinks":0,"debug_mongen":0} special={"rogue":0,"water":0,"air":0,"fire":0,"earth":0,"astral":0,"stronghold":0,"knox":0,"medusa":0,"oracle":0,"valley":0,"sanctum":0,"wiz1":0,"bigroom":0,"juiblex":0,"mineend":0,"sokoban":0,"endgame":0,"hell":0,"quest":0,"mines":0,"wtower":0,"vtower":0,"invocation":0}
+level looks 97:99 99:97 148:149 149:148 159:160 160:159 166:167 167:172 168:169 169:171 170:168 171:166 172:170 173:179 174:184 175:174 176:190 177:175 178:173 179:186 180:178 181:185 182:187 183:180 184:177 185:195 186:183 187:176 188:199 189:188 190:192 191:200 192:191 193:197 194:198 195:194 196:189 197:196 198:182 199:193 200:181 201:204 203:201 204:205 205:203 206:211 207:206 210:207 211:210 297:316 298:302 299:320 300:299 302:317 303:312 304:311 305:315 306:318 307:313 308:304 309:306 311:307 312:308 313:321 314:309 315:298 316:300 317:305 318:314 319:297 320:319 321:303 323:341 324:327 325:361 326:357 327:340 328:339 329:362 330:336 331:345 332:354 334:348 335:360 336:330 337:351 338:350 339:335 340:359 341:349 342:363 343:331 344:332 345:358 346:342 347:338 348:326 349:337 350:334 351:323 352:329 353:328 354:355 355:344 356:353 357:325 358:324 359:347 360:343 361:352 362:356 363:346 366:401 367:392 368:379 369:368 370:395 371:378 372:383 373:405 374:382 375:367 376:398 377:399 378:389 379:369 380:385 381:391 382:380 383:406 384:374 385:372 386:376 387:404 388:371 389:396 390:387 391:370 392:388 393:373 394:381 395:366 396:402 397:375 398:390 399:403 400:384 401:386 402:397 403:377 404:393 405:400 406:394 410:426 411:433 412:432 414:424 415:429 416:418 417:431 418:435 419:421 420:412 421:419 422:420 423:425 424:427 425:411 426:428 427:410 428:437 429:416 430:422 431:423 432:430 433:434 434:417 435:414 436:415 437:436 446:443 457:440 479:480 480:479
+level row 0 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 1 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 2 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 3 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 4 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 5 typ=20202P{8}2S2P{68}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000008{8}3/20{68}00 roomno=00{80}
+level row 6 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 7 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 8 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 9 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 10 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 11 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 12 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 13 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 14 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 15 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 16 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 17 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 18 typ=20202P{77}20 flags=0O0800{68}0100{8}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 19 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 20 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level doors n=0
+level dest updest=[10,5,10,5,-1,-1,-1,-1] dndest=[10,5,10,5,-1,-1,-1,-1]
+level stair 70,18 up=1 ladder=0 to=7,5 traversed=0
+level floor
+level regions n=0 list=[]
+level timers n=0 list=[]
+hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=17 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=55 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=0 ux0=13 uy0=13 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=500 uenmax=500 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 multi=0 mon_moving=0 int=11 wis=8 dex=13 con=18 cha=8 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[2,0,0,352321536]] track={"cnt":0,"pnt":0,"sq":[]} pack=[]
+cmd key q
+ask Drink from the fountain?
+cmd yn y
+rng rnd(30)=9 @drinkfountain fountain.c:247
+msg The cool draught refreshes you.
+rng rnd(10)=3 @drinkfountain fountain.c:281
+rng rn2(3)=1 @dryup fountain.c:204
+rng rn2(70)=29 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(400)=182 @dosounds sounds.c:213
+rng rn2(79)=32 @moveloop_core allmain.c:360
+hero moves=2 uhunger=903 track={"cnt":1,"pnt":1,"sq":[[10,5]]}
+cmd key q
+ask Drink from the fountain?
+cmd yn y
+rng rnd(30)=1 @drinkfountain fountain.c:247
+msg The cool draught refreshes you.
+rng rnd(10)=1 @drinkfountain fountain.c:281
+rng rn2(3)=2 @dryup fountain.c:204
+rng rn2(70)=33 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(400)=184 @dosounds sounds.c:213
+rng rn2(79)=53 @moveloop_core allmain.c:360
+hero moves=3 uhunger=904 track={"cnt":2,"pnt":2,"sq":[[10,5],[10,5]]}
+cmd key q
+ask Drink from the fountain?
+cmd yn y
+rng rnd(30)=9 @drinkfountain fountain.c:247
+msg The cool draught refreshes you.
+rng rnd(10)=7 @drinkfountain fountain.c:281
+rng rn2(3)=0 @dryup fountain.c:204
+ask Dry up fountain?
+cmd yn n
+rng rn2(70)=30 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(400)=19 @dosounds sounds.c:213
+rng rn2(79)=14 @moveloop_core allmain.c:360
+hero moves=4 uhunger=911 track={"cnt":3,"pnt":3,"sq":[[10,5],[10,5],[10,5]]}
+cmd key q
+ask Drink from the fountain?
+cmd yn y
+rng rnd(30)=24 @drinkfountain fountain.c:247
+msg This water's no good!
+rng rn2(20)=9 @drinkfountain fountain.c:322
+rng rn2(2)=0 @exercise attrib.c:509
+rng rn2(3)=1 @dryup fountain.c:204
+rng rn2(70)=0 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(400)=296 @dosounds sounds.c:213
+rng rn2(79)=17 @moveloop_core allmain.c:360
+hero moves=5 uhunger=891 track={"cnt":4,"pnt":4,"sq":[[10,5],[10,5],[10,5],[10,5]]}
+cmd key q
+ask Drink from the fountain?
+cmd yn y
+rng rnd(30)=7 @drinkfountain fountain.c:247
+msg The cool draught refreshes you.
+rng rnd(10)=5 @drinkfountain fountain.c:281
+rng rn2(3)=2 @dryup fountain.c:204
+rng rn2(70)=4 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(400)=268 @dosounds sounds.c:213
+rng rn2(79)=72 @moveloop_core allmain.c:360
+hero moves=6 uhunger=896 track={"cnt":5,"pnt":5,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key q
+ask Drink from the fountain?
+cmd yn y
+rng rnd(30)=21 @drinkfountain fountain.c:247
+msg The water is contaminated!
+rng rn2(4)=3 @drinkfountain fountain.c:307
+rng rnd(10)=6 @drinkfountain fountain.c:307
+rng rn2(2)=0 @exercise attrib.c:509
+rng rn2(3)=2 @dryup fountain.c:204
+rng rn2(70)=26 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(100)=68 @regen_hp allmain.c:662
+rng rn2(400)=353 @dosounds sounds.c:213
+rng rn2(79)=1 @moveloop_core allmain.c:360
+hero hp=894 str=11 moves=7 track={"cnt":6,"pnt":6,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key q
+ask Drink from the fountain?
+cmd yn y
+rng rnd(30)=17 @drinkfountain fountain.c:247
+msg This tepid water is tasteless.
+rng rn2(3)=1 @dryup fountain.c:204
+rng rn2(70)=8 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(100)=29 @regen_hp allmain.c:662
+rng rn2(400)=189 @dosounds sounds.c:213
+rng rn2(79)=1 @moveloop_core allmain.c:360
+hero moves=8 track={"cnt":7,"pnt":7,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key q
+ask Drink from the fountain?
+cmd yn y
+rng rnd(30)=16 @drinkfountain fountain.c:247
+msg This tepid water is tasteless.
+rng rn2(3)=2 @dryup fountain.c:204
+rng rn2(70)=9 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(100)=46 @regen_hp allmain.c:662
+rng rn2(400)=283 @dosounds sounds.c:213
+rng rn2(79)=48 @moveloop_core allmain.c:360
+hero moves=9 track={"cnt":8,"pnt":8,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key q
+ask Drink from the fountain?
+cmd yn y
+rng rnd(30)=8 @drinkfountain fountain.c:247
+msg The cool draught refreshes you.
+rng rnd(10)=6 @drinkfountain fountain.c:281
+rng rn2(3)=1 @dryup fountain.c:204
+rng rn2(70)=42 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(100)=26 @regen_hp allmain.c:662
+rng rn2(400)=171 @dosounds sounds.c:213
+rng rn2(19)=13 @exercise attrib.c:509
+rng rn2(79)=73 @moveloop_core allmain.c:360
+hero moves=10 uhunger=902 track={"cnt":9,"pnt":9,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key q
+ask Drink from the fountain?
+cmd yn y
+rng rnd(30)=20 @drinkfountain fountain.c:247
+msg The water is foul!  You gag and vomit.
+rng rn2(20)=14 @drinkfountain fountain.c:296
+rng rn2(3)=0 @dryup fountain.c:204
+ask Dry up fountain?
+cmd yn n
+rng rn2(70)=20 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(100)=37 @regen_hp allmain.c:662
+rng rn2(400)=63 @dosounds sounds.c:213
+rng rn2(79)=18 @moveloop_core allmain.c:360
+rng rn2(70)=23 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(100)=45 @regen_hp allmain.c:662
+rng rn2(400)=194 @dosounds sounds.c:213
+rng rn2(79)=74 @moveloop_core allmain.c:360
+msg You can move again.
+hero moves=12 uhunger=877 track={"cnt":11,"pnt":11,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key q
+ask Drink from the fountain?
+cmd yn y
+rng rnd(30)=20 @drinkfountain fountain.c:247
+msg The water is foul!  You gag and vomit.
+rng rn2(20)=9 @drinkfountain fountain.c:296
+rng rn2(3)=2 @dryup fountain.c:204
+rng rn2(70)=36 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(100)=68 @regen_hp allmain.c:662
+rng rn2(400)=21 @dosounds sounds.c:213
+rng rn2(79)=31 @moveloop_core allmain.c:360
+rng rn2(70)=26 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(100)=23 @regen_hp allmain.c:662
+rng rn2(400)=379 @dosounds sounds.c:213
+rng rn2(79)=18 @moveloop_core allmain.c:360
+msg You can move again.
+hero moves=14 uhunger=857 track={"cnt":13,"pnt":13,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key q
+ask Drink from the fountain?
+cmd yn y
+rng rnd(30)=15 @drinkfountain fountain.c:247
+msg This tepid water is tasteless.
+rng rn2(3)=0 @dryup fountain.c:204
+ask Dry up fountain?
+cmd yn n
+rng rn2(70)=18 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(100)=8 @regen_hp allmain.c:662
+rng rn2(400)=144 @dosounds sounds.c:213
+rng rn2(79)=43 @moveloop_core allmain.c:360
+hero hp=895 moves=15 track={"cnt":14,"pnt":14,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key q
+ask Drink from the fountain?
+cmd yn y
+rng rnd(30)=8 @drinkfountain fountain.c:247
+msg The cool draught refreshes you.
+rng rnd(10)=9 @drinkfountain fountain.c:281
+rng rn2(3)=1 @dryup fountain.c:204
+rng rn2(70)=6 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(100)=65 @regen_hp allmain.c:662
+rng rn2(400)=289 @dosounds sounds.c:213
+rng rn2(79)=60 @moveloop_core allmain.c:360
+hero moves=16 uhunger=866 track={"cnt":15,"pnt":15,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key q
+ask Drink from the fountain?
+cmd yn y
+rng rnd(30)=19 @drinkfountain fountain.c:247
+msg You feel self-knowledgeable...
+menu Wizard the Valkyrie's attributes:
+menu
+menu Status:
+menu  You aren't hungry <866>.
+menu  You are unencumbered <-775>.
+menu  You are bare handed.
+menu  You are unskilled in bare handed combat.
+menu  You aren't wearing any armor.
+menu
+menu Attributes:
+menu  You are nominally aligned.
+menu  Your alignment is 0.
+menu  You are cold resistant innately.
+menu  Your luck is zero.
+menu  You can't safely pray (285).
+menu
+menu Miscellaneous:
+menu  Total elapsed playing time is none.
+rng rn2(19)=12 @exercise attrib.c:509
+msg The feeling subsides.
+rng rn2(3)=0 @dryup fountain.c:204
+ask Dry up fountain?
+cmd yn n
+rng rn2(70)=20 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(100)=43 @regen_hp allmain.c:662
+rng rn2(400)=87 @dosounds sounds.c:213
+rng rn2(79)=57 @moveloop_core allmain.c:360
+hero moves=17 track={"cnt":16,"pnt":16,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key q
+ask Drink from the fountain?
+cmd yn y
+rng rnd(30)=17 @drinkfountain fountain.c:247
+msg This tepid water is tasteless.
+rng rn2(3)=0 @dryup fountain.c:204
+ask Dry up fountain?
+cmd yn n
+rng rn2(70)=37 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(100)=85 @regen_hp allmain.c:662
+rng rn2(400)=290 @dosounds sounds.c:213
+rng rn2(79)=12 @moveloop_core allmain.c:360
+hero moves=18 track={"cnt":17,"pnt":17,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key q
+ask Drink from the fountain?
+cmd yn y
+rng rnd(30)=26 @drinkfountain fountain.c:247
+msg The water tastes like nothing.
+rng rn2(19)=16 @exercise attrib.c:509
+rng rn2(3)=1 @dryup fountain.c:204
+rng rn2(70)=65 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(100)=96 @regen_hp allmain.c:662
+rng rn2(400)=396 @dosounds sounds.c:213
+rng rn2(79)=34 @moveloop_core allmain.c:360
+hero moves=19 track={"cnt":18,"pnt":18,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key q
+ask Drink from the fountain?
+cmd yn y
+rng rnd(30)=17 @drinkfountain fountain.c:247
+msg This tepid water is tasteless.
+rng rn2(3)=2 @dryup fountain.c:204
+rng rn2(70)=25 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(100)=64 @regen_hp allmain.c:662
+rng rn2(400)=312 @dosounds sounds.c:213
+rng rn2(19)=4 @exercise attrib.c:509
+rng rn2(79)=44 @moveloop_core allmain.c:360
+hero moves=20 track={"cnt":19,"pnt":19,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key q
+ask Drink from the fountain?
+cmd yn y
+rng rnd(30)=13 @drinkfountain fountain.c:247
+msg This tepid water is tasteless.
+rng rn2(3)=1 @dryup fountain.c:204
+rng rn2(70)=5 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(100)=59 @regen_hp allmain.c:662
+rng rn2(400)=261 @dosounds sounds.c:213
+rng rn2(79)=6 @moveloop_core allmain.c:360
+hero moves=21 track={"cnt":20,"pnt":20,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key q
+ask Drink from the fountain?
+cmd yn y
+rng rnd(30)=10 @drinkfountain fountain.c:247
+msg This tepid water is tasteless.
+rng rn2(3)=1 @dryup fountain.c:204
+rng rn2(70)=41 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(100)=16 @regen_hp allmain.c:662
+rng rn2(400)=186 @dosounds sounds.c:213
+rng rn2(79)=31 @moveloop_core allmain.c:360
+hero hp=896 moves=22 track={"cnt":21,"pnt":21,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key q
+ask Drink from the fountain?
+cmd yn y
+rng rnd(30)=24 @drinkfountain fountain.c:247
+msg This water's no good!
+rng rn2(20)=0 @drinkfountain fountain.c:322
+rng rn2(2)=0 @exercise attrib.c:509
+rng rn2(3)=1 @dryup fountain.c:204
+rng rn2(70)=48 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(100)=94 @regen_hp allmain.c:662
+rng rn2(400)=314 @dosounds sounds.c:213
+rng rn2(79)=72 @moveloop_core allmain.c:360
+hero moves=23 uhunger=855 track={"cnt":22,"pnt":22,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key q
+ask Drink from the fountain?
+cmd yn y
+rng rnd(30)=9 @drinkfountain fountain.c:247
+msg The cool draught refreshes you.
+rng rnd(10)=1 @drinkfountain fountain.c:281
+rng rn2(3)=0 @dryup fountain.c:204
+ask Dry up fountain?
+cmd yn n
+rng rn2(70)=21 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(100)=33 @regen_hp allmain.c:662
+rng rn2(400)=213 @dosounds sounds.c:213
+rng rn2(79)=61 @moveloop_core allmain.c:360
+hero moves=24 uhunger=856 track={"cnt":23,"pnt":23,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key q
+ask Drink from the fountain?
+cmd yn y
+rng rnd(30)=3 @drinkfountain fountain.c:247
+msg The cool draught refreshes you.
+rng rnd(10)=9 @drinkfountain fountain.c:281
+rng rn2(3)=1 @dryup fountain.c:204
+rng rn2(70)=18 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(100)=6 @regen_hp allmain.c:662
+rng rn2(400)=62 @dosounds sounds.c:213
+rng rn2(79)=35 @moveloop_core allmain.c:360
+hero hp=897 moves=25 uhunger=865 track={"cnt":24,"pnt":24,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key q
+ask Drink from the fountain?
+cmd yn y
+rng rnd(30)=2 @drinkfountain fountain.c:247
+msg The cool draught refreshes you.
+rng rnd(10)=2 @drinkfountain fountain.c:281
+rng rn2(3)=1 @dryup fountain.c:204
+rng rn2(70)=32 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(100)=67 @regen_hp allmain.c:662
+rng rn2(400)=121 @dosounds sounds.c:213
+rng rn2(79)=36 @moveloop_core allmain.c:360
+rng rn2(31)=30 @moveloop_core allmain.c:415
+hero moves=26 uhunger=867 track={"cnt":25,"pnt":25,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key q
+ask Drink from the fountain?
+cmd yn y
+rng rnd(30)=24 @drinkfountain fountain.c:247
+msg This water's no good!
+rng rn2(20)=12 @drinkfountain fountain.c:322
+rng rn2(2)=1 @exercise attrib.c:509
+rng rn2(3)=2 @dryup fountain.c:204
+rng rn2(70)=30 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(100)=7 @regen_hp allmain.c:662
+rng rn2(400)=57 @dosounds sounds.c:213
+rng rn2(79)=74 @moveloop_core allmain.c:360
+hero hp=898 moves=27 uhunger=844 track={"cnt":26,"pnt":26,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key q
+ask Drink from the fountain?
+cmd yn y
+rng rnd(30)=1 @drinkfountain fountain.c:247
+msg The cool draught refreshes you.
+rng rnd(10)=1 @drinkfountain fountain.c:281
+rng rn2(3)=2 @dryup fountain.c:204
+rng rn2(70)=62 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(100)=81 @regen_hp allmain.c:662
+rng rn2(400)=236 @dosounds sounds.c:213
+rng rn2(79)=5 @moveloop_core allmain.c:360
+hero moves=28 uhunger=845 track={"cnt":27,"pnt":27,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key q
+ask Drink from the fountain?
+cmd yn y
+rng rnd(30)=2 @drinkfountain fountain.c:247
+msg The cool draught refreshes you.
+rng rnd(10)=2 @drinkfountain fountain.c:281
+rng rn2(3)=1 @dryup fountain.c:204
+rng rn2(70)=23 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(100)=52 @regen_hp allmain.c:662
+rng rn2(400)=223 @dosounds sounds.c:213
+rng rn2(79)=33 @moveloop_core allmain.c:360
+hero moves=29 uhunger=847 track={"cnt":28,"pnt":28,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key q
+ask Drink from the fountain?
+cmd yn y
+rng rnd(30)=13 @drinkfountain fountain.c:247
+msg This tepid water is tasteless.
+rng rn2(3)=2 @dryup fountain.c:204
+rng rn2(70)=58 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(100)=98 @regen_hp allmain.c:662
+rng rn2(400)=143 @dosounds sounds.c:213
+rng rn2(19)=0 @exercise attrib.c:509
+rng rn2(79)=75 @moveloop_core allmain.c:360
+hero moves=30 track={"cnt":29,"pnt":29,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key q
+ask Drink from the fountain?
+cmd yn y
+rng rnd(30)=5 @drinkfountain fountain.c:247
+msg The cool draught refreshes you.
+rng rnd(10)=1 @drinkfountain fountain.c:281
+rng rn2(3)=2 @dryup fountain.c:204
+rng rn2(70)=16 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(100)=80 @regen_hp allmain.c:662
+rng rn2(400)=294 @dosounds sounds.c:213
+rng rn2(79)=47 @moveloop_core allmain.c:360
+hero moves=31 uhunger=848 track={"cnt":30,"pnt":30,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key q
+ask Drink from the fountain?
+cmd yn y
+rng rnd(30)=9 @drinkfountain fountain.c:247
+msg The cool draught refreshes you.
+rng rnd(10)=4 @drinkfountain fountain.c:281
+rng rn2(3)=2 @dryup fountain.c:204
+rng rn2(70)=8 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(100)=7 @regen_hp allmain.c:662
+rng rn2(400)=106 @dosounds sounds.c:213
+rng rn2(79)=22 @moveloop_core allmain.c:360
+hero hp=899 moves=32 uhunger=852 track={"cnt":31,"pnt":31,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key q
+ask Drink from the fountain?
+cmd yn y
+rng rnd(30)=8 @drinkfountain fountain.c:247
+msg The cool draught refreshes you.
+rng rnd(10)=7 @drinkfountain fountain.c:281
+rng rn2(3)=2 @dryup fountain.c:204
+rng rn2(70)=20 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(100)=28 @regen_hp allmain.c:662
+rng rn2(400)=315 @dosounds sounds.c:213
+rng rn2(79)=12 @moveloop_core allmain.c:360
+hero moves=33 uhunger=859 track={"cnt":32,"pnt":32,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key q
+ask Drink from the fountain?
+cmd yn y
+rng rnd(30)=21 @drinkfountain fountain.c:247
+msg The water is contaminated!
+rng rn2(4)=2 @drinkfountain fountain.c:307
+rng rnd(10)=5 @drinkfountain fountain.c:307
+rng rn2(2)=1 @exercise attrib.c:509
+rng rn2(3)=1 @dryup fountain.c:204
+rng rn2(70)=44 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(100)=42 @regen_hp allmain.c:662
+rng rn2(400)=220 @dosounds sounds.c:213
+rng rn2(79)=18 @moveloop_core allmain.c:360
+hero hp=894 str=6 moves=34 track={"cnt":33,"pnt":33,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key q
+ask Drink from the fountain?
+cmd yn y
+rng rnd(30)=11 @drinkfountain fountain.c:247
+msg This tepid water is tasteless.
+rng rn2(3)=2 @dryup fountain.c:204
+rng rn2(70)=64 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(100)=42 @regen_hp allmain.c:662
+rng rn2(400)=393 @dosounds sounds.c:213
+rng rn2(79)=76 @moveloop_core allmain.c:360
+hero moves=35 track={"cnt":34,"pnt":34,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key q
+ask Drink from the fountain?
+cmd yn y
+rng rnd(30)=2 @drinkfountain fountain.c:247
+msg The cool draught refreshes you.
+rng rnd(10)=1 @drinkfountain fountain.c:281
+rng rn2(3)=1 @dryup fountain.c:204
+rng rn2(70)=29 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(100)=54 @regen_hp allmain.c:662
+rng rn2(400)=294 @dosounds sounds.c:213
+rng rn2(79)=31 @moveloop_core allmain.c:360
+hero moves=36 uhunger=860 track={"cnt":35,"pnt":35,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key q
+ask Drink from the fountain?
+cmd yn y
+rng rnd(30)=15 @drinkfountain fountain.c:247
+msg This tepid water is tasteless.
+rng rn2(3)=1 @dryup fountain.c:204
+rng rn2(70)=5 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(100)=26 @regen_hp allmain.c:662
+rng rn2(400)=334 @dosounds sounds.c:213
+rng rn2(79)=3 @moveloop_core allmain.c:360
+hero moves=37 track={"cnt":36,"pnt":36,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key q
+ask Drink from the fountain?
+cmd yn y
+rng rnd(30)=20 @drinkfountain fountain.c:247
+msg The water is foul!  You gag and vomit.
+rng rn2(20)=13 @drinkfountain fountain.c:296
+rng rn2(3)=2 @dryup fountain.c:204
+rng rn2(70)=48 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(100)=5 @regen_hp allmain.c:662
+rng rn2(400)=171 @dosounds sounds.c:213
+rng rn2(79)=27 @moveloop_core allmain.c:360
+rng rn2(70)=40 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(100)=74 @regen_hp allmain.c:662
+rng rn2(400)=61 @dosounds sounds.c:213
+rng rn2(79)=60 @moveloop_core allmain.c:360
+msg You can move again.
+hero hp=895 moves=39 uhunger=836 track={"cnt":38,"pnt":38,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key q
+ask Drink from the fountain?
+cmd yn y
+rng rnd(30)=7 @drinkfountain fountain.c:247
+msg The cool draught refreshes you.
+rng rnd(10)=8 @drinkfountain fountain.c:281
+rng rn2(3)=2 @dryup fountain.c:204
+rng rn2(70)=25 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(100)=59 @regen_hp allmain.c:662
+rng rn2(400)=357 @dosounds sounds.c:213
+rng rn2(19)=0 @exercise attrib.c:509
+rng rn2(79)=74 @moveloop_core allmain.c:360
+hero moves=40 uhunger=844 track={"cnt":39,"pnt":39,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key q
+ask Drink from the fountain?
+cmd yn y
+rng rnd(30)=6 @drinkfountain fountain.c:247
+msg The cool draught refreshes you.
+rng rnd(10)=3 @drinkfountain fountain.c:281
+rng rn2(3)=1 @dryup fountain.c:204
+rng rn2(70)=56 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(100)=31 @regen_hp allmain.c:662
+rng rn2(400)=172 @dosounds sounds.c:213
+rng rn2(79)=38 @moveloop_core allmain.c:360
+hero moves=41 uhunger=847 track={"cnt":40,"pnt":40,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key q
+ask Drink from the fountain?
+cmd yn y
+rng rnd(30)=1 @drinkfountain fountain.c:247
+msg The cool draught refreshes you.
+rng rnd(10)=5 @drinkfountain fountain.c:281
+rng rn2(3)=1 @dryup fountain.c:204
+rng rn2(70)=43 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(100)=59 @regen_hp allmain.c:662
+rng rn2(400)=95 @dosounds sounds.c:213
+rng rn2(79)=61 @moveloop_core allmain.c:360
+hero moves=42 uhunger=852 track={"cnt":41,"pnt":41,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key q
+ask Drink from the fountain?
+cmd yn y
+rng rnd(30)=29 @drinkfountain fountain.c:247
+msg This water gives you bad breath!
+rng rn2(3)=0 @dryup fountain.c:204
+ask Dry up fountain?
+cmd yn n
+rng rn2(70)=3 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(100)=14 @regen_hp allmain.c:662
+rng rn2(400)=189 @dosounds sounds.c:213
+rng rn2(79)=57 @moveloop_core allmain.c:360
+hero hp=896 moves=43 track={"cnt":42,"pnt":42,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key q
+ask Drink from the fountain?
+cmd yn y
+rng rnd(30)=4 @drinkfountain fountain.c:247
+msg The cool draught refreshes you.
+rng rnd(10)=8 @drinkfountain fountain.c:281
+rng rn2(3)=0 @dryup fountain.c:204
+ask Dry up fountain?

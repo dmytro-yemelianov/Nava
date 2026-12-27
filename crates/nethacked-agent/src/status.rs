@@ -153,7 +153,10 @@ fn line2(w: &SimulationWorld, s: &Status, width: usize, time: bool, exp: bool) -
     } else {
         String::new()
     };
-    let cond = condition_text(w, s);
+    let mut cond = condition_text(w, s);
+    if w.options.autopickup {
+        cond.push_str(" @"); // ours: that the hero picks up by herself
+    }
     let len = |p: &str| p.chars().count();
     let (dln, hln, xln, tln, cln) = (len(&dloc), len(&hlth), len(&expr), len(&tmmv), len(&cond));
     if dln + 1 + hln + 1 + xln + 1 + tln + 1 + cln <= width {

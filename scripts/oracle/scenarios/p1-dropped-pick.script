@@ -1,0 +1,17 @@
+; p1-dropped-pick: !dropped_nopick picks a dropped thing up again
+@turns
+@want ^msg a - an? .*apple
+@options autopickup,!dropped_nopick
+yn-default n
+setup
+identify
+probe
+log on
+key d
+yn a
+key l
+key h
+key l
+key h
+log off
+probe

@@ -18,6 +18,12 @@ use crate::world::{say, SimulationWorld};
 const TREEFRUITS: [K; 5] = [K::APPLE, K::ORANGE, K::PEAR, K::BANANA, K::EUCALYPTUS_LEAF];
 
 impl SimulationWorld {
+    /// C `is_treefruit(otmp)`.
+    // C: mkobj.c is_treefruit
+    pub(crate) fn is_treefruit(&self, id: ItemId) -> bool {
+        self.otyp(id).is_some_and(|kind| TREEFRUITS.contains(&kind))
+    }
+
     /// C `rnd_treefruit_at(x, y)`: a fruit of a tree falls at `at`.
     // C: mkobj.c rnd_treefruit_at
     pub(crate) fn rnd_treefruit_at(&mut self, at: Coord) -> ItemId {

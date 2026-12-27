@@ -1,6 +1,7 @@
 //! Throwing and firing (C `dothrow.c`): `t` and `f`, the volley, the
 //! missile's flight and landing, hitting a monster, breaking.
 
+mod assist;
 mod boomerang;
 mod breaks;
 mod caught;
@@ -24,15 +25,13 @@ pub(crate) use volley::multishot_class_bonus;
 
 use nethacked_arena::ItemId;
 use nethacked_core::energy::NORMAL_SPEED;
-use nethacked_core::ActionAst;
 use nethacked_data::mondata::{nohands, notake};
 use nethacked_data::{ItemKindId as K, WornMask};
 use nethacked_i18n::Messages;
 use nethacked_types::{Buc, Coord, Direction, SlotId};
 
-use crate::attributes::{Attr, STR19_25};
 use crate::events::GameEvent;
-use crate::weapon::{ammo_and_launcher, is_ammo, is_pole};
+use crate::weapon::is_ammo;
 use crate::world::{say, SimulationWorld};
 
 /// C's state of one throw: `gm.m_shot`, the direction `u.dx/dy/dz`,
@@ -135,9 +134,8 @@ impl SimulationWorld {
     /// getobj's split of a counted pick (invent.c:2075-2084): the object
     /// handed on and the split (the part, its stack). `None`: a count of 0,
     /// getobj's cancel. A count of the whole stack splits nothing, nor
-    /// does an unsplittable stack. The count of a cursed loadstone (C's
-    /// `corpsenm` kludge for `canletgo`) is that of a throw alone, which
-    /// the line reads from its verb.
+    /// does an unsplittable stack; [`Self::canletgo_part`] is told of the
+    /// count of a cursed loadstone (C's `corpsenm` kludge).
     // not modelled here: getobj's prompt, which the interface asks: its
     // lists (`sortloot`) and its refusal of an object the command would not
     // take (`silly_thing`, which the command says, as `drink` does) (M8)
@@ -172,62 +170,68 @@ impl SimulationWorld {
         !((loadstone && cursed) || welded)
     }
 
-    /// `f`: fire the quivered item toward `dir`, or the wielded aklys. C's
-    /// fire-assist (on by default) queues commands; see [`Self::fireassist`]:
-    /// when it has a plan, `f` takes no time and does nothing else.
-    /// Not modelled: `flags.autoquiver` (off by default). C's
-    /// `doquiver_core("fire")` when the quiver is empty is
-    /// [`Self::fire_refill`] (A2 asks its question).
-    // not modelled: the option `autoquiver` (off by default), with
-    // `autoquiver` and its `prinv` line (M8)
+    /// `f`: fire the quivered item toward `dir`, or the wielded aklys. With the
+    /// option `autoquiver` an empty quiver is filled first. When fire-assist has a
+    /// plan (see [`Self::fireassist`]) `f` queues it and takes no time itself. C's
+    /// `doquiver_core("fire")` when the quiver stays empty is [`Self::fire_refill`]
+    /// (A2 asks its question).
     // C: dothrow.c dofire
     pub(crate) fn fire(&mut self, dir: Direction) -> Vec<GameEvent> {
         let mut events = Vec::new();
         if !self.ok_to_throw(&mut events) {
             return events;
         }
-        if let Some(uwep) = self.fire_applies() {
-            let took = match self.otyp(uwep) {
-                Some(K::BULLWHIP) => self.use_whip(uwep, &mut events),
-                _ => self.use_pole(uwep, true, &mut events),
-            };
-            if took {
-                self.scheduler.hero_act(NORMAL_SPEED);
-            }
+        if self.fire_applied(&mut events) {
             return events;
         }
-        let uwep_throw_and_return = self.uwep().is_some_and(|w| self.throw_and_return(w));
-        let mut obj = self.uquiver();
-        let mut skip_fireassist = false;
-        let quiver_ammo = obj
-            .and_then(|o| self.weapon_obj(o))
-            .is_some_and(|o| is_ammo(o.class, o.skill));
-        if uwep_throw_and_return && (obj.is_none() || quiver_ammo) {
-            obj = self.uwep();
-            skip_fireassist = true;
-        } else if obj.is_none() {
-            if self.fireassist(dir).is_none() {
+        let returns = self.uwep().is_some_and(|w| self.throw_and_return(w));
+        let quiver = self.uquiver().and_then(|q| self.weapon_obj(q));
+        let thrown_as_is = returns && quiver.is_none_or(|o| is_ammo(o.class, o.skill));
+        if !thrown_as_is && self.uquiver().is_none() {
+            if self.options.autoquiver {
+                self.autoquiver(&mut events);
+                // with ammunition quivered the polearm may be the thing to use
+                if self.fire_applied(&mut events) {
+                    return events;
+                }
+            } else if self.fireassist(dir).is_none() {
                 say(&mut events, Messages::have_no_ammunition(self.locale));
             }
+        }
+        if !thrown_as_is && self.queue_fireassist(dir) {
             return events;
         }
-        if !skip_fireassist && self.fireassist(dir).is_some() {
-            // C queues the swap or wield, then `dofire` (CQ_CANNED);
-            // ECMD_OK here.
-            return events;
-        }
-        let Some(obj) = obj else {
-            return events;
+        let obj = match thrown_as_is {
+            true => self.uwep(),
+            false => self.uquiver(),
         };
-        if self.throw_obj(obj, 0, Some(dir), None, &mut events) {
+        if obj.is_some_and(|obj| self.throw_obj(obj, 0, Some(dir), None, &mut events)) {
             self.scheduler.hero_act(NORMAL_SPEED);
         }
         events
     }
 
+    /// `f` applies the polearm or the whip in her hands ([`Self::fire_applies`]), and does no
+    /// more.
+    // C: part of dothrow.c dofire
+    fn fire_applied(&mut self, events: &mut Vec<GameEvent>) -> bool {
+        let Some(uwep) = self.fire_applies() else {
+            return false;
+        };
+        let took = match self.otyp(uwep) {
+            Some(K::BULLWHIP) => self.use_whip(uwep, events),
+            _ => self.use_pole(uwep, true, events),
+        };
+        if took {
+            self.scheduler.hero_act(NORMAL_SPEED);
+        }
+        true
+    }
+
     /// `f` with nothing quivered, from C `dofire`'s refill on:
     /// `doquiver_core("fire")` readies `count` of the carried `item` (0:
-    /// the whole stack) with C's "You ready:" line; then fire-assist, when
+    /// the whole stack) with C's "You ready:" line; then the polearm in her hands
+    /// strikes who it reaches, and that is all; else fire-assist, when
     /// it has a plan, ends this `f` (A2 sends its steps), else `throw_obj`
     /// throws the quiver toward `dir` (`None`: the direction was
     /// cancelled). One command, so it takes one move when either part
@@ -248,6 +252,10 @@ impl SimulationWorld {
         }
         let pick = self.fire_pick(item, count);
         let res = self.doquiver_core("fire", pick, &mut events);
+        // C returns what use_pole does: the time of the refill is not counted
+        if self.uquiver().is_some() && self.fire_applied(&mut events) {
+            return events;
+        }
         // C obj = uquiver: nothing readied ends `f`, and so does a plan of
         // fire-assist's (it queues its steps and returns res)
         let altres = match self.uquiver() {
@@ -262,96 +270,10 @@ impl SimulationWorld {
         events
     }
 
-    /// The wielded polearm or bullwhip that `f` applies: with nothing
-    /// quivered, or a polearm which reaches a monster while ammunition is.
-    // C: dothrow.c dofire
-    pub fn fire_applies(&self) -> Option<ItemId> {
-        let id = self.uwep().filter(|&w| !self.throw_and_return(w))?;
-        let uwep = self.weapon_obj(id)?;
-        let quiver = self.uquiver().and_then(|q| self.weapon_obj(q));
-        let applied = match quiver {
-            None => is_pole(&uwep) || uwep.otyp == Some(K::BULLWHIP),
-            Some(q) => is_ammo(q.class, q.skill) && is_pole(&uwep) && self.could_pole_mon(),
-        };
-        applied.then_some(id)
-    }
-
-    /// C `dofire`'s fire-assist (`iflags.fireassist`, on by default): the
-    /// commands C queues for `f` when the quivered ammunition's launcher is
-    /// not wielded: `x` to the alternate weapon when it is the launcher,
-    /// else `x` (when something is wielded) and `w` of a carried
-    /// launcher, then `f` again. `None`: `f` fires now. The engine has no
-    /// command queue; A2 sends these in turn.
-    // not modelled here: the queue's `cmdq_add_ec` of `doswapweapon`,
-    // `dowield` and `dofire`: the client sends the plan (M8)
-    // C: dothrow.c dofire
-    pub fn fireassist(&self, dir: Direction) -> Option<Vec<ActionAst>> {
-        let uwep = self.uwep().and_then(|w| self.weapon_obj(w));
-        let swap = self.uswapwep().and_then(|w| self.weapon_obj(w));
-        let Some(quiver) = self.uquiver().and_then(|q| self.weapon_obj(q)) else {
-            // C: the empty quiver's swap to a polearm not known to be cursed
-            let applies = uwep
-                .as_ref()
-                .is_some_and(|u| is_pole(u) || u.otyp == Some(K::BULLWHIP));
-            let known_cursed = |w| self.is_cursed(w) && self.bknown(w);
-            let pole =
-                swap.as_ref().is_some_and(is_pole) && !self.uswapwep().is_some_and(known_cursed);
-            return (!applies && pole).then(|| vec![ActionAst::Swap, ActionAst::Fire(dir)]);
-        };
-        if !is_ammo(quiver.class, quiver.skill) {
-            return None;
-        }
-        if ammo_and_launcher(&quiver, uwep.as_ref()) {
-            return None;
-        }
-        if ammo_and_launcher(&quiver, swap.as_ref()) {
-            return Some(vec![ActionAst::Swap, ActionAst::Fire(dir)]);
-        }
-        let launcher = self.find_launcher(&quiver)?;
-        let carried = self.invent();
-        let idx = carried.iter().position(|c| *c == launcher)?;
-        let mut queue = Vec::new();
-        // not modelled: flags.pushweapon (off by default)
-        if uwep.is_some() {
-            queue.push(ActionAst::Swap);
-        }
-        queue.extend([ActionAst::Wield(idx), ActionAst::Fire(dir)]);
-        Some(queue)
-    }
-
-    /// A carried launcher for `ammo`, never one known to be cursed; one
-    /// known not to be goes before one of unknown state.
-    // C: dothrow.c find_launcher
-    fn find_launcher(&self, ammo: &crate::weapon::WeaponObj) -> Option<ItemId> {
-        let carried = self.invent();
-        let mut unknown = None; // C's oX
-        for c in carried {
-            let bknown = self.bknown(c);
-            if self.is_cursed(c) && bknown {
-                continue;
-            }
-            if ammo_and_launcher(ammo, self.weapon_obj(c).as_ref()) {
-                if bknown {
-                    return Some(c);
-                }
-                unknown = unknown.or(Some(c));
-            }
-        }
-        unknown
-    }
-
-    /// C `uwep_Throw_and_Return` of `dofire`: the wielded `id` returns when
-    /// thrown, and she is strong enough to throw it.
-    // C: dothrow.c dofire
-    pub fn throw_and_return(&self, id: ItemId) -> bool {
-        self.auto_return(id, WornMask::W_WEP)
-            && (!self.is_art(Some(id), "ART_MJOLLNIR") || self.acurr(Attr::Str) >= STR19_25)
-    }
-
     /// Whether her form and her load let her throw or shoot at all; the
     /// count prefix's `multi` is the agent's.
     // C: dothrow.c ok_to_throw
-    fn ok_to_throw(&mut self, events: &mut Vec<GameEvent>) -> bool {
+    pub(crate) fn ok_to_throw(&mut self, events: &mut Vec<GameEvent>) -> bool {
         let form = self.youmonst_data();
         if let Some(form) = form.filter(|d| notake(d) || nohands(d)) {
             let line = Messages::cannot_throw_form(!notake(form), self.locale);
@@ -367,8 +289,7 @@ impl SimulationWorld {
     }
 
     /// Whether `obj` may leave the hero's hands to `verb` it. The saddle she
-    /// sits on, which C refuses too, is never in her pack. Not modelled: the
-    /// count of a dropped cursed loadstone (`corpsenm`) (M8).
+    /// sits on, which C refuses too, is never in her pack.
     // C: do.c canletgo
     pub(crate) fn canletgo(
         &mut self,
@@ -376,24 +297,38 @@ impl SimulationWorld {
         verb: &str,
         events: &mut Vec<GameEvent>,
     ) -> bool {
+        let one = verb == "throw" && self.arena.items[obj].quantity > 1;
+        self.canletgo_part(obj, verb, one, events)
+    }
+
+    /// [`Self::canletgo`] with the count that C's getobj leaves in a cursed loadstone's
+    /// `corpsenm`: `part` when she named one, for the line says so.
+    // C: do.c canletgo
+    pub(crate) fn canletgo_part(
+        &mut self,
+        obj: ItemId,
+        verb: &str,
+        part: bool,
+        events: &mut Vec<GameEvent>,
+    ) -> bool {
         let worn = WornMask(WornMask::W_ARMOR.0 | WornMask::W_ACCESSORY.0);
         if self.owornmask(obj).intersects(worn) {
             if !verb.is_empty() {
-                say(events, &Messages::canletgo(verb, None, self.locale));
+                self.norep(events, &Messages::canletgo(verb, None, self.locale));
             }
             return false;
         }
         if Some(obj) == self.uwep() && self.welded_learn(self.uwep()) {
             if !verb.is_empty() {
                 let hands = self.bimanual(self.uwep());
-                say(events, &Messages::canletgo(verb, Some(hands), self.locale));
+                self.norep(events, &Messages::canletgo(verb, Some(hands), self.locale));
             }
             return false;
         }
         if self.otyp(obj) == Some(K::LOADSTONE) && self.arena.items[obj].buc == Buc::Cursed {
             if !verb.is_empty() {
                 let many = self.arena.items[obj].quantity > 1;
-                let line = Messages::cannot_leave_stone(verb, many, self.locale);
+                let line = Messages::cannot_leave_stone(verb, part, many, self.locale);
                 say(events, &line);
             }
             self.set_bknown(obj, true);

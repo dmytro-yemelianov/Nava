@@ -1,0 +1,14 @@
+; w2-start-dogname: the dog has her name
+@want tame little dog called Sirius
+@options dogname:Sirius
+@turns
+@log start
+@lua -
+@timeout 60
+@pet dog
+yn-default n
+probe
+key /
+pick m
+log off
+probe

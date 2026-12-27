@@ -1,0 +1,165 @@
+# scenario: p1-decor-furniture
+# role: Valkyrie
+# race: human
+# gender: female
+# align: neutral
+# St: 17
+# Dx: 15
+# Co: 18
+# In: 9
+# Wi: 8
+# Ch: 8
+# hp: 900
+# hpmax: 900
+# pw: 500
+# pwmax: 500
+# xl: 1
+# exp: 0
+# dlvl: 1
+# nutrition: 900
+# moves: 1
+# luck: 0
+# encumbrance: Unencumbered
+# setup: p1-decor-furniture.lua
+# debug_flags: mongen=on hunger=off
+# seed: 638942987
+# now: 1797163200
+# options: mention_decor
+# script-hash: 65573740ee8a6d9a
+# end-St: 17
+# end-Dx: 15
+# end-Co: 18
+# end-In: 9
+# end-Wi: 8
+# end-Ch: 8
+# end-hp: 900
+# end-hpmax: 900
+# end-pw: 500
+# end-pwmax: 500
+# end-xl: 1
+# end-exp: 0
+# end-dlvl: 1
+# end-nutrition: 900
+# end-moves: 14
+# end-luck: 0
+# end-encumbrance: Unencumbered
+level begin dnum=0 dlevel=1 depth=1 ledger=1 cols=80 rows=21 nroom=0 flags={"noteleport":0,"hardfloor":0,"nommap":0,"shortsighted":0,"has_temple":0,"has_shop":0,"has_vault":0,"has_zoo":0,"has_court":0,"has_morgue":0,"has_beehive":0,"has_barracks":0,"has_swamp":0,"has_town":0,"sokoban_rules":0,"is_maze_lev":0,"is_cavernous_lev":0,"arboreal":0,"rndmongen":0,"deathdrops":1,"graveyard":0,"noautosearch":0,"fumaroles":0,"stormy":0,"temperature":0,"nfountains":1,"nsinks":1,"debug_mongen":0} special={"rogue":0,"water":0,"air":0,"fire":0,"earth":0,"astral":0,"stronghold":0,"knox":0,"medusa":0,"oracle":0,"valley":0,"sanctum":0,"wiz1":0,"bigroom":0,"juiblex":0,"mineend":0,"sokoban":0,"endgame":0,"hell":0,"quest":0,"mines":0,"wtower":0,"vtower":0,"invocation":0}
+level looks 97:98 98:100 100:97 146:149 149:146 160:162 162:160 166:169 167:166 168:171 169:168 171:167 173:178 174:196 175:188 176:190 177:181 178:180 179:175 180:200 181:183 183:187 184:191 185:195 187:199 188:193 189:194 190:189 191:197 192:173 193:185 194:176 195:179 196:198 197:192 198:177 199:184 200:174 201:211 202:204 203:201 204:210 205:209 206:202 207:206 209:205 210:203 211:207 297:313 298:318 299:312 300:319 301:297 302:304 303:307 304:299 305:306 306:303 307:300 308:317 309:301 310:321 311:315 312:311 313:308 314:298 315:309 316:314 317:305 318:320 319:302 320:310 321:316 323:325 324:353 325:324 326:341 327:352 328:343 329:342 330:323 331:334 332:356 333:326 334:336 335:347 336:332 337:329 338:344 339:338 340:345 341:359 342:348 343:357 344:358 345:331 346:328 347:355 348:339 349:335 350:360 351:340 352:361 353:354 354:333 355:346 356:349 357:337 358:363 359:351 360:362 361:327 362:350 363:330 366:380 367:395 368:405 369:392 370:389 371:367 372:384 373:376 374:397 375:398 376:381 377:393 378:400 379:394 380:402 381:399 382:401 383:369 384:378 385:371 386:370 387:385 388:387 389:373 390:382 391:383 392:375 393:403 394:396 395:374 396:379 397:372 398:406 399:377 400:390 401:391 402:386 403:388 404:368 405:404 406:366 410:412 411:422 412:428 413:421 414:430 415:426 416:433 417:427 418:411 419:416 420:414 421:420 422:423 423:417 424:434 425:419 426:435 427:431 428:432 429:436 430:424 431:410 432:425 433:429 434:437 435:415 436:418 437:413 446:443 448:443 457:440
+level row 0 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 1 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 2 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 3 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 4 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 5 typ=20202P{9}2S2U2T2W2V2P2N2P2N2P2N2P2Q2P{55}20 flags=0O0800{12}0200000200{3}01000200{55}08 bits=000006{77}00 seenv=000008{8}3/20{68}00 roomno=00{80}
+level row 6 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 7 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 8 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 9 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 10 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 11 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 12 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 13 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 14 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 15 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 16 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 17 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 18 typ=20202P{77}20 flags=0O0800{68}0100{8}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 19 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 20 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level doors n=0
+level dest updest=[10,5,10,5,-1,-1,-1,-1] dndest=[10,5,10,5,-1,-1,-1,-1]
+level stair 23,5 up=0 ladder=0 to=0,2 traversed=0
+level stair 70,18 up=1 ladder=0 to=7,5 traversed=0
+level floor
+level regions n=0 list=[]
+level timers n=0 list=[]
+sq 15 5 typ=31 flags=0 lit=1 engr={"text":"x","type":6,"guardobjects":0,"nowipeout":0,"time":0}
+hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=17 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=51 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=0 ux0=63 uy0=3 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=500 uenmax=500 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 multi=0 mon_moving=0 int=9 wis=8 dex=15 con=18 cha=8 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[2,0,0,352321536]] track={"cnt":0,"pnt":0,"sq":[]} pack=[]
+cmd key l
+msg There is a fountain here.
+rng rn2(70)=11 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(400)=330 @dosounds sounds.c:213
+rng rn2(300)=118 @dosounds sounds.c:220
+rng rn2(85)=70 @moveloop_core allmain.c:360
+hero x=11 moves=2 ux0=10 uy0=5 track={"cnt":1,"pnt":1,"sq":[[11,5]]}
+cmd key l
+msg There is a sink here.
+rng rn2(70)=47 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(400)=206 @dosounds sounds.c:213
+rng rn2(300)=154 @dosounds sounds.c:220
+rng rn2(85)=63 @moveloop_core allmain.c:360
+hero x=12 moves=3 ux0=11 track={"cnt":2,"pnt":2,"sq":[[11,5],[12,5]]}
+cmd key l
+msg There is an opulent throne here.
+rng rn2(70)=8 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(400)=329 @dosounds sounds.c:213
+rng rn2(300)=26 @dosounds sounds.c:220
+rng rn2(85)=32 @moveloop_core allmain.c:360
+hero x=13 moves=4 ux0=12 track={"cnt":3,"pnt":3,"sq":[[11,5],[12,5],[13,5]]}
+cmd key l
+msg There is an altar to Odin (neutral) here.
+rng rn2(70)=36 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(400)=57 @dosounds sounds.c:213
+rng rn2(300)=10 @dosounds sounds.c:220
+rng rn2(85)=82 @moveloop_core allmain.c:360
+hero x=14 moves=5 ux0=13 track={"cnt":4,"pnt":4,"sq":[[11,5],[12,5],[13,5],[14,5]]}
+cmd key l
+msg There is a grave here.
+msg Something is engraved here on the headstone.
+msg You read: "x".
+rng rn2(70)=68 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(400)=255 @dosounds sounds.c:213
+rng rn2(300)=31 @dosounds sounds.c:220
+rng rn2(85)=10 @moveloop_core allmain.c:360
+hero x=15 moves=6 ux0=14 track={"cnt":5,"pnt":5,"sq":[[11,5],[12,5],[13,5],[14,5],[15,5]]}
+cmd key l
+rng rn2(70)=45 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(400)=76 @dosounds sounds.c:213
+rng rn2(300)=63 @dosounds sounds.c:220
+rng rn2(85)=20 @moveloop_core allmain.c:360
+hero x=16 moves=7 ux0=15 track={"cnt":6,"pnt":6,"sq":[[11,5],[12,5],[13,5],[14,5],[15,5],[16,5]]}
+cmd key l
+rng rn2(70)=10 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(400)=398 @dosounds sounds.c:213
+rng rn2(300)=88 @dosounds sounds.c:220
+rng rn2(85)=61 @moveloop_core allmain.c:360
+hero x=17 moves=8 ux0=16 track={"cnt":7,"pnt":7,"sq":[[11,5],[12,5],[13,5],[14,5],[15,5],[16,5],[17,5]]}
+cmd key l
+rng rn2(70)=7 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(400)=241 @dosounds sounds.c:213
+rng rn2(300)=189 @dosounds sounds.c:220
+rng rn2(85)=17 @moveloop_core allmain.c:360
+hero x=18 moves=9 ux0=17 track={"cnt":8,"pnt":8,"sq":[[11,5],[12,5],[13,5],[14,5],[15,5],[16,5],[17,5],[18,5]]}
+cmd key l
+rng rn2(70)=0 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(400)=203 @dosounds sounds.c:213
+rng rn2(300)=83 @dosounds sounds.c:220
+rng rn2(19)=18 @exercise attrib.c:509
+rng rn2(85)=10 @moveloop_core allmain.c:360
+hero x=19 moves=10 ux0=18 track={"cnt":9,"pnt":9,"sq":[[11,5],[12,5],[13,5],[14,5],[15,5],[16,5],[17,5],[18,5],[19,5]]}
+cmd key l
+rng rn2(70)=10 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(400)=269 @dosounds sounds.c:213
+rng rn2(300)=146 @dosounds sounds.c:220
+rng rn2(85)=79 @moveloop_core allmain.c:360
+hero x=20 moves=11 ux0=19 track={"cnt":10,"pnt":10,"sq":[[11,5],[12,5],[13,5],[14,5],[15,5],[16,5],[17,5],[18,5],[19,5],[20,5]]}
+cmd key l
+msg There is a broken door here.
+rng rn2(70)=24 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(400)=232 @dosounds sounds.c:213
+rng rn2(300)=135 @dosounds sounds.c:220
+rng rn2(85)=50 @moveloop_core allmain.c:360
+hero x=21 moves=12 ux0=20 track={"cnt":11,"pnt":11,"sq":[[11,5],[12,5],[13,5],[14,5],[15,5],[16,5],[17,5],[18,5],[19,5],[20,5],[21,5]]}
+cmd key l
+rng rn2(70)=29 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(400)=364 @dosounds sounds.c:213
+rng rn2(300)=50 @dosounds sounds.c:220
+rng rn2(85)=55 @moveloop_core allmain.c:360
+hero x=22 moves=13 ux0=21 track={"cnt":12,"pnt":12,"sq":[[11,5],[12,5],[13,5],[14,5],[15,5],[16,5],[17,5],[18,5],[19,5],[20,5],[21,5],[22,5]]}
+cmd key l
+msg There is a staircase down here.
+rng rn2(70)=13 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(400)=391 @dosounds sounds.c:213
+rng rn2(300)=38 @dosounds sounds.c:220
+rng rn2(85)=16 @moveloop_core allmain.c:360
+hero x=23 moves=14 ux0=22 track={"cnt":13,"pnt":13,"sq":[[11,5],[12,5],[13,5],[14,5],[15,5],[16,5],[17,5],[18,5],[19,5],[20,5],[21,5],[22,5],[23,5]]}

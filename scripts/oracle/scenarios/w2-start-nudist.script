@@ -1,0 +1,16 @@
+; w2-start-nudist: a nudist: no armor in the kit
+@want \A(?![\s\S]*without possessions)[\s\S]*You have been faithfully nudist
+@options nudist
+@turns
+@log start
+@lua -
+@timeout 60
+yn-default n
+probe
+key #
+ext conduct
+key \e
+key i
+key \e
+log off
+probe

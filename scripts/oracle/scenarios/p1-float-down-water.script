@@ -1,0 +1,17 @@
+; p1-float-down-water: the levitation ends over water: she crawls out and picks up there
+@turns
+@want try to crawl out of the water.*^msg [a-z] - .*apple
+@options autopickup
+@retry 20
+yn-default n
+setup
+identify
+probe
+log on
+key P
+yn a
+yn r
+key l
+key R
+log off
+probe

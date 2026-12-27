@@ -1,0 +1,14 @@
+; p1-boulder-off: autopickup off: a giant maneuvers over the boulder
+@turns
+@want could pick it up
+yn-default n
+setup
+set form stone_giant
+identify
+probe
+log on
+key l
+key l
+key l
+log off
+probe

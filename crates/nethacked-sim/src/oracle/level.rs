@@ -238,8 +238,6 @@ impl Loader {
                 plane(text, 2).unwrap_or_else(|e| panic!("level row {y} {k}: {e}")),
             );
         }
-        // seenv: vision_recalc vision.c:514,530,651 (S1 must add it)
-        self.skip("level", "row.seenv");
         let get =
             |k: &str, x: usize| planes.get(k).and_then(|p| p.get(x)).copied().unwrap_or(0) as i64;
         for x in 1..COLNO {
@@ -254,6 +252,17 @@ impl Loader {
         for x in 1..COLNO {
             self.set_sq_room(x, y);
         }
+    }
+
+    /// The squares whose `level row` tells that she has seen them, with C's `seenv`.
+    pub(super) fn squares_seen(&self) -> Vec<(Coord, u8)> {
+        let rows = self.rows.iter();
+        let plane = rows.filter_map(|(&y, planes)| Some((y, planes.get("seenv")?)));
+        plane
+            .flat_map(|(y, row)| (1..COLNO.min(row.len())).map(move |x| (x, y, row[x] as u8)))
+            .filter(|&(_, _, seenv)| seenv != 0)
+            .map(|(x, y, seenv)| (coord(x as i64, y as i64), seenv))
+            .collect()
     }
 
     /// The square's `roomno`, `edge` and `horizontal` from its model.
@@ -301,6 +310,7 @@ impl Loader {
             f.insert("horizontal".into(), (get("bits") & 1).into());
             f.insert("edge".into(), (get("bits") >> 3 & 1).into());
             f.insert("roomno".into(), get("roomno").into());
+            f.insert("seenv".into(), get("seenv").into());
             f.insert("candig".into(), (get("bits") >> 4 & 1).into());
         }
         if let Some(own) = self.sq.get(&(x, y)) {

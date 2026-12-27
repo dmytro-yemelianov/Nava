@@ -1,0 +1,14 @@
+; p2-none: the menus left with nothing: no move
+@turns
+@want ask What would you like to drop\?
+yn-default n
+setup
+identify
+probe
+log on
+key D
+key D
+pickrow All types
+key s
+log off
+probe

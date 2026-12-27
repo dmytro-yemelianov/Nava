@@ -1,0 +1,14 @@
+; l3b-here-act-search-around: the entry Search around
+@turns
+@want ^(?:cmd pickrow Search around)[^\n]*\n(?:(?!cmd )[^\n]*\n)*?(?:hero|mon|sq|obj|msg|ask|menu|win) 
+@cap 900
+yn-default n
+setup
+identify
+probe
+log on
+key #
+ext herecmdmenu
+pickrow Search around
+log off
+probe

@@ -1,0 +1,14 @@
+; i2-do-invoke: invoke an artifact
+@turns
+@want You are blasted by the Orb of Detection's power
+yn-default n
+line-default nothing
+setup
+identify
+probe
+log on
+key i
+pick a
+pickrow Try to invoke
+log off
+probe

@@ -9,7 +9,7 @@ use nethacked_types::{Direction, Locale};
 use crate::command::Command;
 
 /// The command bound to `key` (C `reset_commands`, number_pad off): a walk
-/// key of `sdir`, its capital (C `highc`, `do_run_<dir>`), a count digit (C `parse`), else the `extcmdlist[]` key.
+/// key of `sdir`, its capital (C `highc`, `do_run_<dir>`), its control key (C `do_rush_<dir>`), a count digit (C `parse`), else the `extcmdlist[]` key.
 /// C `C('x')` is `x & 0x1f`, `M('x')` is `x | 0x80`.
 pub fn command_for_key(key: char) -> Option<Command> {
     if let Some(dir) = walk_dir(key) {
@@ -17,6 +17,9 @@ pub fn command_for_key(key: char) -> Option<Command> {
     }
     if let Some(dir) = shift_dir(key) {
         return Some(Command::ShiftMove(dir));
+    }
+    if let Some(dir) = rush_dir(key) {
+        return Some(Command::RushMove(dir));
     }
     if let Some(digit) = key.to_digit(10) {
         return Some(Command::Count(digit as u8));
@@ -27,8 +30,14 @@ pub fn command_for_key(key: char) -> Option<Command> {
     command_for_name(row.name)
 }
 
+/// C's name of `cmd`, `ef_txt`; `None` for a walk key and what C has no name for.
+pub(crate) fn name_of(cmd: &Command) -> Option<&'static str> {
+    let named = |name: &str| command_for_name(name).as_ref() == Some(cmd);
+    EXT_COMMANDS.iter().map(|c| c.name).find(|name| named(name))
+}
+
 /// The `Command` of a C extended-command name; `None` for the names the
-/// command API does not run (`version`, ...).
+/// command API does not run (the debug mode's).
 pub fn command_for_name(name: &str) -> Option<Command> {
     use Command::*;
     Some(match name {
@@ -123,6 +132,7 @@ fn talk_or_travel_name(name: &str) -> Option<Command> {
         "retravel" => Command::Retravel,
         "inventorybill" => Command::InventoryBill,
         "overview" => Command::Overview,
+        "exploremode" => Command::ExploreMode,
         "annotate" => Command::Annotate,
         _ => return None,
     })
@@ -144,6 +154,23 @@ fn magic_name(name: &str) -> Option<Command> {
         "conduct" => Command::Conduct,
         "vanquished" => Command::Vanquished,
         "chronicle" => Command::Chronicle,
+        "reqmenu" => Command::Reqmenu,
+        "options" => Command::Options,
+        "autopickup" => Command::Autopickup,
+        "droptype" => Command::Droptype,
+        "showgold" => Command::Showgold,
+        "wipe" => Command::Wipe,
+        "lookaround" => Command::Lookaround,
+        "help" => Command::Help,
+        "whatdoes" => Command::Whatdoes,
+        "versionshort" => Command::Versionshort,
+        "version" => Command::Version,
+        "optionsfull" => Command::OptionsFull,
+        "?" => Command::ExtendedList,
+        "history" => Command::History,
+        "repeat" => Command::Repeat,
+        "herecmdmenu" => Command::Herecmdmenu,
+        "therecmdmenu" => Command::Therecmdmenu,
         _ => return None,
     })
 }
@@ -158,12 +185,16 @@ pub fn default_keymap() -> Vec<(char, Command)> {
         let key = key.to_ascii_uppercase();
         Some((key, Command::ShiftMove(shift_dir(key)?)))
     });
+    let rushes = DIRECTION_KEYS.iter().filter_map(|&(key, _)| {
+        let key = char::from(key as u8 & 0x1f);
+        Some((key, Command::RushMove(rush_dir(key)?)))
+    });
     let table = EXT_COMMANDS.iter().filter_map(|c| {
         let key = char::from(c.key?);
         let cmd = command_for_name(c.name).filter(|_| walk_dir(key).is_none())?;
         Some((key, cmd))
     });
-    walk.chain(shifted).chain(table).collect()
+    walk.chain(shifted).chain(rushes).chain(table).collect()
 }
 
 /// C's description of `cmd` (`extcmdlist[]`), localized.
@@ -212,13 +243,21 @@ fn dir_suffix(suffix: &str) -> Option<Direction> {
     })
 }
 
-/// C `move<dir>` and `run<dir>`, the movement rows of `extcmdlist[]`.
+/// C `move<dir>`, `run<dir>` and `rush<dir>`, the movement rows of `extcmdlist[]`.
 fn dir_command(name: &str) -> Option<Command> {
     let moved = name.strip_prefix("move").and_then(dir_suffix);
     let run = || name.strip_prefix("run").and_then(dir_suffix);
+    let rush = || name.strip_prefix("rush").and_then(dir_suffix);
     moved
         .map(Command::Move)
         .or_else(|| run().map(Command::ShiftMove))
+        .or_else(|| rush().map(Command::RushMove))
+}
+
+/// The direction of a control key of `sdir` (C `reset_commands` binds `do_rush_<dir>`).
+fn rush_dir(key: char) -> Option<Direction> {
+    let letter = u8::try_from(key).ok().filter(|k| (1..0x20).contains(k))?;
+    walk_dir(char::from(letter | 0x60))
 }
 
 /// The direction of a capital of `sdir`.

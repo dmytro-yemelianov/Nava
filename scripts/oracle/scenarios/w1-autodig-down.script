@@ -1,0 +1,15 @@
+; w1-autodig-down: > with a wielded pick and autodig digs down
+@turns
+@want You (start digging|chew|hit the)
+@options autodig
+@retry 5
+yn-default n
+setup
+identify
+probe
+log on
+key w
+yn a
+key >
+log off
+probe

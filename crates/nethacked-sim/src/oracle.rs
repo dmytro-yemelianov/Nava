@@ -81,6 +81,8 @@ pub enum TraceEvent {
     Msg(String),
     Ask(String),
     Menu(String),
+    File(String),    // `file NAME`: a text of the playground that C shows
+    History(String), // `history TEXT`: C putmsghistory
     Win(String),
     /// `key o`, `yn l`, `ext quit`, `line ...`.
     Cmd(String),
@@ -190,6 +192,8 @@ fn parse_line(t: &mut Trace, line: &str) -> Result<(), String> {
             tag: t.to_string(),
             text,
         },
+        "file" => TraceEvent::File(text),
+        "history" => TraceEvent::History(text),
         _ => return Err("unknown line".into()),
     };
     t.events.push(event);

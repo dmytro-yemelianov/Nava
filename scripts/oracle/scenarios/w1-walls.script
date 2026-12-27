@@ -1,0 +1,17 @@
+; w1-walls: mention_walls: bars, stone, wall, tree, a diagonal into a doorway
+@turns
+@want You cannot pass through the bars\..*It's solid stone\..*It's a wall\.
+@options mention_walls
+yn-default n
+setup
+identify
+probe
+log on
+key l
+key k
+key j
+key h
+key y
+key n
+log off
+probe

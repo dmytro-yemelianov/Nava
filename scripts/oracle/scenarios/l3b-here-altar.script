@@ -1,0 +1,14 @@
+; l3b-here-altar: the menu on a altar
+@turns
+@want ^menu Sacrifice
+@cap 900
+yn-default n
+setup
+identify
+probe
+log on
+key #
+ext herecmdmenu
+key \e
+log off
+probe

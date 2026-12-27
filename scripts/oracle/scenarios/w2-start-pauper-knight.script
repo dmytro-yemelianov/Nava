@@ -1,0 +1,19 @@
+; w2-start-pauper-knight: a pauper knight: the pony without its saddle
+@want tame pony called Rocinante
+@options pauper,horsename:Rocinante
+@turns
+@log start
+@lua -
+@timeout 60
+@role Knight
+@align lawful
+@pet dog
+yn-default n
+probe
+key #
+ext conduct
+key \e
+key /
+pick m
+log off
+probe

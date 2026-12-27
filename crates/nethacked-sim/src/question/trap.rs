@@ -31,7 +31,7 @@ pub struct TrapQuestion {
 }
 
 impl TrapQuestion {
-    /// Yes or no (`paranoid_query` without `paranoid_confirm:Confirm`).
+    /// Yes or no (`paranoid_query`).
     pub(super) fn view(&self) -> QuestionView {
         QuestionView {
             text: self.prompt.clone(),

@@ -4,10 +4,13 @@
 //! writes one.
 
 use nethacked_i18n::Messages;
-use nethacked_sim::question::{GetobjOk, ItemsAsk, PendingQuestion, QuestionKind, QuestionView};
+use nethacked_sim::question::{
+    GetobjOk, ItemsAsk, PendingQuestion, QuestionKind, QuestionView, Then,
+};
 use nethacked_sim::{ActionAst, SimulationWorld};
 use nethacked_types::{Coord, Direction};
 
+use crate::command::MenuItem;
 use crate::command::{Answer, MenuMode, Plan, Prompt, PromptKind, Reply as CommandReply};
 use crate::getobj::{item_prompt, Answers, Fit, ItemQuery};
 use crate::menus::{heading, line, MenuAsk, Row};
@@ -36,6 +39,9 @@ fn prompt_of(q: &QuestionView, direction: bool, keys: Option<&str>) -> Option<Pr
         },
         QuestionKind::YesNoQuit => PromptKind::YesNo {
             choices: "ynq".into(),
+        },
+        QuestionKind::YesNoAllQuit => PromptKind::YesNo {
+            choices: "ynaq".into(),
         },
         QuestionKind::Text => PromptKind::Text,
         QuestionKind::Position => PromptKind::Position,
@@ -75,14 +81,38 @@ pub(crate) fn menu_rows(w: &SimulationWorld, q: &QuestionView) -> Vec<Row<usize>
     for (i, row) in q.rows.iter().enumerate() {
         let class = w.arena.items.get(row.item).map(|item| item.class);
         let own = q.heads.iter().filter(|(at, _)| *at == i);
-        rows.extend(own.map(|(_, text)| (None, heading(text.clone()))));
+        rows.extend(own.map(|(_, text)| (None, head(text))));
         if q.heads.is_empty() && class != shown {
             rows.push((None, heading(Messages::let_to_name(class, false, w.locale))));
             shown = class;
         }
-        rows.push((Some(i), line(row.text.clone(), row.letter)));
+        let keys = [Some(row.letter), group_key(w, i)].into_iter().flatten();
+        rows.push((Some(i), line(row.text.clone(), String::from_iter(keys))));
     }
+    let below = q.heads.iter().filter(|(at, _)| *at >= q.rows.len());
+    rows.extend(below.map(|(_, text)| (None, head(text))));
     rows
+}
+
+/// A line of a menu that picks nothing: a heading, or, set in by four spaces, the text of
+/// the row above (C `add_menu_str`).
+fn head(text: &str) -> MenuItem {
+    match text.starts_with("    ") {
+        true => line(text, ""),
+        false => heading(text),
+    }
+}
+
+/// The second key of row `i` of `/`'s menu (C `gch` of `add_menu`).
+// C: pager.c do_look
+fn group_key(w: &SimulationWorld, i: usize) -> Option<char> {
+    match &w.pending {
+        Some(PendingQuestion::Ask(q)) => match &q.then {
+            Then::LookMenu { picks } => picks.get(i)?.1,
+            _ => None,
+        },
+        _ => None,
+    }
 }
 
 /// The line the engine reads for an answer to a prompt that is not one: a
@@ -99,17 +129,47 @@ fn typed_answer(a: &Answer, direction: bool, keys: bool, counted: bool) -> Optio
     }
 }
 
+/// The engine reply of `key` to a question of `kind`.
+fn yes_no_reply(kind: QuestionKind, key: char) -> Option<nethacked_core::Reply> {
+    use nethacked_core::Reply;
+    use QuestionKind as K;
+    Some(match (kind, key) {
+        (K::YesNo | K::YesNoQuit | K::YesNoAllQuit, 'y') => Reply::Yes,
+        (K::YesNo | K::YesNoQuit | K::YesNoAllQuit, 'n') => Reply::No,
+        (K::YesNoQuit | K::YesNoAllQuit, 'q') => Reply::Quit,
+        (K::YesNoAllQuit, 'a') => Reply::All,
+        _ => return None,
+    })
+}
+
+/// `x,y`, with the key that picks it after a space if not `.`.
+fn position_reply(text: &str) -> Option<nethacked_core::Reply> {
+    use nethacked_core::ast::PickKey;
+    let (square, key) = match text.trim().rsplit_once(' ') {
+        Some((square, ".")) => (square, Some(PickKey::Traditional)),
+        Some((square, ",")) => (square, Some(PickKey::Quick)),
+        Some((square, ";")) => (square, Some(PickKey::Once)),
+        Some((square, ":")) => (square, Some(PickKey::Verbose)),
+        _ => (text, None),
+    };
+    let (x, y) = square.split_once(',')?;
+    let at = Coord::new(x.trim().parse().ok()?, y.trim().parse().ok()?)?;
+    Some(match key {
+        Some(key) => nethacked_core::Reply::Pick(at, key),
+        None => nethacked_core::Reply::Position(at),
+    })
+}
+
 /// The reply an answer to a prompt of `kind` stands for; `None` when the
 /// answer does not fit the question, as no line answers a menu. Escape (`Cancel`) is `Quit`.
 pub fn reply_of(kind: QuestionKind, answer: &Answer) -> Option<nethacked_core::Reply> {
     use nethacked_core::Reply;
     match (kind, answer) {
         (_, Answer::Cancel) => Some(Reply::Quit),
-        (QuestionKind::YesNo | QuestionKind::YesNoQuit, Answer::YesNo('y')) => Some(Reply::Yes),
-        (QuestionKind::YesNo | QuestionKind::YesNoQuit, Answer::YesNo('n')) => Some(Reply::No),
-        (QuestionKind::YesNoQuit, Answer::YesNo('q')) => Some(Reply::Quit),
+        (kind, &Answer::YesNo(key)) => yes_no_reply(kind, key),
         (QuestionKind::Text, Answer::Text(s)) => Some(Reply::Text(s.clone())),
         (QuestionKind::Position, Answer::Position(c)) => Some(Reply::Position(*c)),
+        (QuestionKind::Position, Answer::Pick(c, key)) => Some(Reply::Pick(*c, *key)),
         _ => None,
     }
 }
@@ -120,8 +180,8 @@ pub fn reply_of(kind: QuestionKind, answer: &Answer) -> Option<nethacked_core::R
 fn reply_from_text(kind: QuestionKind, text: &str) -> Result<nethacked_core::Reply, String> {
     use nethacked_core::Reply;
     match kind {
-        QuestionKind::YesNo | QuestionKind::YesNoQuit => {
-            let quits = kind == QuestionKind::YesNoQuit;
+        QuestionKind::YesNo | QuestionKind::YesNoQuit | QuestionKind::YesNoAllQuit => {
+            let quits = kind != QuestionKind::YesNo;
             match text.trim().to_ascii_lowercase().as_str() {
                 "y" | "yes" => Ok(Reply::Yes),
                 "n" | "no" => Ok(Reply::No),
@@ -131,11 +191,9 @@ fn reply_from_text(kind: QuestionKind, text: &str) -> Result<nethacked_core::Rep
             }
         }
         QuestionKind::Text => Ok(Reply::Text(text.to_string())),
-        QuestionKind::Position => text
-            .split_once(',')
-            .and_then(|(x, y)| Coord::new(x.trim().parse().ok()?, y.trim().parse().ok()?))
-            .map(Reply::Position)
-            .ok_or_else(|| format!("answer x,y, not '{text}'")),
+        QuestionKind::Position => {
+            position_reply(text).ok_or_else(|| format!("answer x,y, not '{text}'"))
+        }
         QuestionKind::Menu => {
             let mut picks = Vec::new();
             for word in text.split_whitespace() {
@@ -144,14 +202,15 @@ fn reply_from_text(kind: QuestionKind, text: &str) -> Result<nethacked_core::Rep
                 let count = count.parse().map_err(|_| format!("bad count '{word}'"))?;
                 picks.push((row, count));
             }
+            picks.sort_by_key(|(row, _)| *row); // the order of C's menu
             Ok(Reply::Picks(picks))
         }
     }
 }
 
 impl AgentSession {
-    /// C `PICK_ONE` for the menus of places and maps: a letter answers at once.
-    // C: cmd.c doterrain, artifact.c invoke_create_portal, apply.c use_grapple
+    /// C `PICK_ONE` for the menus of places, maps, looks, help and commands: a letter answers at once.
+    // C: cmd.c doterrain, artifact.c invoke_create_portal, apply.c use_grapple, pager.c do_look
     fn menu_mode(&self) -> MenuMode {
         use ItemsAsk as A;
         match &self.world().pending {
@@ -159,6 +218,24 @@ impl AgentSession {
                 if matches!(
                     q.ask,
                     A::Terrain | A::InvokePortal { .. } | A::GrappleMenu { .. }
+                ) =>
+            {
+                MenuMode::One
+            }
+            Some(PendingQuestion::Ask(q))
+                if matches!(
+                    q.then,
+                    Then::LookMenu { .. }
+                        | Then::LookItem
+                        | Then::HelpMenu
+                        | Then::SquareMenu { .. }
+                        | Then::SpellToCast
+                        | Then::CannedObject { .. }
+                        | Then::TravelGoal { .. }
+                        | Then::Options { .. }
+                        // C: iactions.c itemactions, invent.c reroll_menu
+                        | Then::ItemActions { .. }
+                        | Then::Reroll
                 ) =>
             {
                 MenuMode::One
@@ -254,6 +331,8 @@ impl AgentSession {
         let direction = match &self.world().pending {
             Some(PendingQuestion::Direction(_)) => true,
             Some(PendingQuestion::Items(q)) => q.ask.asks_direction(),
+            // C: cmd.c dotherecmdmenu, getdir
+            Some(PendingQuestion::Ask(q)) => q.then == Then::ThereWay,
             _ => false,
         };
         let keys = matches!(

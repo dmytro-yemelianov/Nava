@@ -98,12 +98,12 @@ impl SimulationWorld {
     }
 
     /// `record_price_quote` of what is offered for one of them.
-    fn quote_sale(&self, sale: &Sale) {
-        let Some(otyp) = self.otyp(sale.obj) else {
+    fn quote_sale(&mut self, sale: &Sale) {
+        let Some(otyp) = self.obj_idx(sale.obj) else {
             return;
         };
         let each = sale.offer / i64::from(self.arena.items[sale.obj].quantity.max(1));
-        self.record_price_quote(i32::from(otyp.0), each as u64, false);
+        self.record_price_quote(otyp, each as u64, false);
     }
 
     fn ask_sale(&mut self, sale: Sale, prompt: String) {
@@ -112,6 +112,7 @@ impl SimulationWorld {
             prompt,
             spent: 0,
             stash: None,
+            drops: None,
         }));
     }
 

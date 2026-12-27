@@ -1,0 +1,25 @@
+; l3b-whatdoes-help: & for keys: help
+@turns
+@want No such command|Ask about
+@cap 900
+yn-default n
+setup
+identify
+probe
+log on
+key &
+yn &
+key &
+yn ?
+key &
+yn \e
+key &
+yn \s
+key &
+yn \n
+key &
+yn \\
+key &
+yn ^
+log off
+probe

@@ -1,0 +1,12 @@
+; w1-autounlock-untrap: autounlock:untrap alone asks nothing at a door (it goes through the key)
+@turns
+@want \A(?![\s\S]*Check this door)[\s\S]*This door is locked\.
+@options autounlock:untrap
+yn-default n
+setup
+identify
+probe
+log on
+key l
+log off
+probe

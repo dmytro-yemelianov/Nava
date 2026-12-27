@@ -21,6 +21,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
 import nhversion as nhv  # noqa: E402  (the one place that names the C version)
+sys.path.insert(0, str(ROOT / "scripts" / "extract"))
+import c_options  # noqa: E402
 # the C tree: $NETHACK_SRC (as the oracle kit reads it), else the link in the repo root (scripts/nhversion.py)
 C = nhv.tree(ROOT)
 INC = C / "include"
@@ -1628,12 +1630,6 @@ def display_words():
     return {**out, "bogusmons": rnd_access_file("BOGUSMONFILE", "bogusmon.txt", "MD_PAD_BOGONS")}
 
 
-# The boolean options the engine keeps (nethacked-sim/src/options.rs), by C's name.
-OPTIONS = ["acoustics", "autodig", "autoopen", "autopickup", "autoquiver", "fixinv", "lootabc",
-           "mention_decor", "mention_walls", "mon_movement", "pickup_thrown", "pushweapon",
-           "sortpack", "verbose"]
-
-
 def achievements():
     """The numbers of C's `enum achivements` (include/you.h)."""
     path = C / "include" / "you.h"
@@ -1708,20 +1704,6 @@ def tribute_texts():
         elif passage is not None and not line.startswith(("#", "%")):
             lines.append({"title": len(titles) - 1, "passage": passage, "text": line, "src": src})
     return {"titles": titles, "passage_lines": lines}
-
-
-def option_defaults():
-    """The default and the flag of each option of OPTIONS, from its NHOPTB of include/optlist.h."""
-    path = C / "include" / "optlist.h"
-    text = path.read_text()
-    out = []
-    for name in OPTIONS:
-        m = re.search(rf"NHOPTB\({name},[^)]*?,\s*(On|Off),[^)]*?&(\w+\.\w+),", text)
-        if not m:
-            die(f"optlist.h: no NHOPTB of {name}")
-        out.append({"name": name, "flag": m[2], "on": m[1] == "On",
-                    "src": f"include/optlist.h:{text.count(chr(10), 0, m.start()) + 1}"})
-    return {"options": out}
 
 
 def epitaphs():
@@ -1873,8 +1855,10 @@ def main():
                                             *achievements().items()),
         "lore.toml": to_toml_tables("the oracles (dat/oracles.txt, makedefs.c special_oracle) and dat/tribute",
                                     *oracle_texts().items(), *tribute_texts().items()),
-        "options.toml": to_toml_tables("C's defaults of the options the engine keeps (optlist.h)",
-                                       *option_defaults().items()),
+        "options.toml": to_toml_tables("the options the engine keeps (optlist.h, options.c)",
+                                       *c_options.option_tables(C, {o["id"]: o["symbol"] for o in object_classes()}).items()),
+        "encyclopedia.toml": to_toml_tables("the encyclopedia (dat/data.base)", *c_options.encyclopedia(C).items()),
+        "help_texts.toml": to_toml_tables("the help files of dat/", *c_options.help_texts(C).items()),
         "shop_tables.toml": to_toml_tables("shopkeeper names and sound texts (shknam.c, sounds.c, priest.c)",
                                            *shop_tables().items()),
         **u_init_files(objs, mons, arts),

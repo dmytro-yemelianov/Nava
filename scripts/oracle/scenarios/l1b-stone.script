@@ -1,0 +1,22 @@
+; l1b-stone: the look at stone
+@turns
+@want ^msg \S +[^\n]*(dark part of a room|stone|unexplored)
+@cap 600
+yn-default n
+setup
+identify
+probe
+log on
+key ;
+key l
+key l
+key l
+key l
+key l
+key l
+key l
+key l
+key l
+key .
+log off
+probe

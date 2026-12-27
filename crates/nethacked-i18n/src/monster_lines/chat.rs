@@ -91,6 +91,24 @@ impl Messages {
         }
     }
 
+    /// The title of the menu of goals after `m _`.
+    // C: getpos.c getpos_menu
+    pub fn pick_travel_goal(locale: Locale) -> &'static str {
+        match locale {
+            Locale::En => "Pick an interesting thing in view for travel destination",
+            Locale::Uk => "Оберіть, до чого цікавого на видноті піти",
+        }
+    }
+
+    /// `m _` with nothing in view.
+    // C: getpos.c getpos_menu
+    pub fn sees_nothing_interesting(locale: Locale) -> &'static str {
+        match locale {
+            Locale::En => "You cannot see anything interesting.",
+            Locale::Uk => "Ви не бачите нічого цікавого.",
+        }
+    }
+
     /// cmd.c:3782: a grid bug's diagonal step.
     // C: cmd.c rhack
     pub fn cant_get_there(locale: Locale) -> &'static str {

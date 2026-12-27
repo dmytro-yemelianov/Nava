@@ -6,6 +6,7 @@ use nethacked_core::Reply;
 use serde::{Deserialize, Serialize};
 
 use super::{PendingQuestion, QuestionKind, QuestionView, StashRest};
+use crate::actions::DropRest;
 use crate::events::GameEvent;
 use crate::world::{say, SimulationWorld};
 
@@ -36,13 +37,17 @@ pub struct SellQuestion {
     /// The sale is of what goes into a shop's container.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub stash: Option<StashRest>,
+    /// The sale is inside `D`, which goes on with these.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub drops: Option<DropRest>,
 }
 
 impl SellQuestion {
     pub(super) fn view(&self) -> QuestionView {
         QuestionView {
             text: self.prompt.clone(),
-            kind: QuestionKind::YesNoQuit,
+            // C `nyaq` for gold, `ynaq` for credit
+            kind: QuestionKind::YesNoAllQuit,
             rows: Vec::new(),
             heads: Vec::new(),
             browse: None,
@@ -52,17 +57,27 @@ impl SellQuestion {
 
 impl SimulationWorld {
     /// The answer to the offer: the sale, then the end of `dropz` and the time of the drop.
-    // not modelled: `a` and what `q` keeps, the answers for the rest of a `D` or a container
-    // that is emptied, which the engine drops one by one (M8)
     // C: shk.c sellobj, do.c dropz
     pub(crate) fn answer_sell(&mut self, reply: Reply) -> Vec<GameEvent> {
         let mut events = Vec::new();
         let Some(PendingQuestion::Sell(q)) = self.pending.take() else {
             return events;
         };
+        // `a` and `q` hold for the rest of what is dropped
         let yes = match reply {
             Reply::Yes => true,
-            Reply::No | Reply::Quit => false,
+            Reply::No => false,
+            Reply::Quit => {
+                self.move_ctx.sell_response = b'n' as i8;
+                false
+            }
+            Reply::All => {
+                match q.sale.credit {
+                    true => self.hero_rooms.auto_credit = true,
+                    false => self.move_ctx.sell_response = b'y' as i8,
+                }
+                true
+            }
             _ => {
                 say(&mut events, &q.prompt);
                 self.pending = Some(PendingQuestion::Sell(q));
@@ -77,6 +92,9 @@ impl SimulationWorld {
         self.stackobj(q.sale.obj, &mut events);
         self.encumber_msg(&mut events);
         self.scheduler.hero_act(q.spent);
+        if let Some(run) = q.drops {
+            self.drop_several(run, &mut events);
+        }
         events
     }
 }

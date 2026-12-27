@@ -1,0 +1,24 @@
+; p1-quiver-off: !pickup_thrown: the quiver is not filled
+@turns
+@want ^msg [a-z] - an? .*dart\.
+@options autopickup,!pickup_thrown
+yn-default n
+setup
+identify
+probe
+log on
+key t
+yn a
+yn l
+key l
+key l
+key l
+key l
+key l
+key l
+key l
+key l
+key l
+key l
+log off
+probe

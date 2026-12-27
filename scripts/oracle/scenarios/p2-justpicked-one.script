@@ -1,0 +1,14 @@
+; p2-justpicked-one: what was picked up last, one stack: dropped at once
+@turns
+@want ^menu Just picked up: an? .*apple.*You drop an
+yn-default n
+setup
+identify
+probe
+log on
+key l
+key ,
+key D
+pickrow Just picked up
+log off
+probe

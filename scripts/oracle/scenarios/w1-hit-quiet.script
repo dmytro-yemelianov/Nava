@@ -1,0 +1,19 @@
+; w1-hit-quiet: !verbose: you hit it
+@turns
+@want You hit it\.
+@options !verbose
+@retry 20
+yn-default n
+setup
+identify
+probe
+log on
+key w
+yn a
+key l
+key l
+key l
+key l
+key l
+log off
+probe

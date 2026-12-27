@@ -2,6 +2,7 @@
 //! for dig.c `use_pick_axe`, lock.c `pick_lock` and apply.c `use_camera`): its state, its prompt and its answer, a movement key as text.
 
 use nethacked_arena::ItemId;
+use nethacked_core::ast::PickKey;
 use nethacked_core::energy::NORMAL_SPEED;
 use nethacked_core::{ActionAst, Reply};
 use nethacked_i18n::Messages;
@@ -45,6 +46,8 @@ pub enum Aim {
     Spit,
     /// pickup.c `doloot`, of a monster's saddle.
     Loot,
+    /// The command that waits in the question.
+    Queued,
 }
 
 /// In what direction does the hero dig, pick a lock or blow a horn?
@@ -56,6 +59,9 @@ pub struct DirectionQuestion {
     pub obj: Option<ItemId>,
     #[serde(default)]
     pub aim: Aim,
+    /// The command that goes on with the way ([`Aim::Queued`]).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub waiting: Option<ActionAst>,
 }
 
 impl DirectionQuestion {
@@ -81,6 +87,19 @@ fn direction_of(key: &str) -> Option<(i32, i32, i32)> {
             let nth = DIR_KEYS.iter().position(|k| key == k.to_string())?;
             (DIRS[nth].0, DIRS[nth].1, 0)
         }
+    })
+}
+
+/// The way that a key of `getdir` names.
+pub(crate) fn way_of(key: &str) -> Option<Direction> {
+    let (dx, dy, dz) = direction_of(key)?;
+    Some(match dz {
+        0 => Direction::all_compass()
+            .into_iter()
+            .find(|d| d.delta() == (dx as isize, dy as isize))
+            .unwrap_or(Direction::None),
+        1 => Direction::Down,
+        _ => Direction::Up,
     })
 }
 
@@ -112,12 +131,25 @@ impl SimulationWorld {
 
     /// The same of a command that may apply nothing.
     pub(crate) fn ask_aim(&mut self, prompt: String, obj: Option<ItemId>, aim: Aim) {
-        let q = DirectionQuestion { prompt, obj, aim };
-        self.pending = Some(PendingQuestion::Direction(q));
+        self.pending = Some(PendingQuestion::Direction(DirectionQuestion {
+            prompt,
+            obj,
+            aim,
+            waiting: None,
+        }));
+    }
+
+    /// The same for `action`, which runs with the answer.
+    pub(crate) fn ask_queued_aim(&mut self, prompt: String, action: ActionAst) {
+        self.pending = Some(PendingQuestion::Direction(DirectionQuestion {
+            prompt,
+            obj: None,
+            aim: Aim::Queued,
+            waiting: Some(action),
+        }));
     }
 
     /// C `getdir(prompt)` once a key is read: `u.dx`, `u.dy` and `u.dz`.
-    // not modelled: its help window for a wrong key, and its mouse (M8)
     // C: cmd.c getdir
     pub(super) fn getdir_reply(
         &mut self,
@@ -128,20 +160,44 @@ impl SimulationWorld {
             self.plight.udz = 0;
             return None;
         };
-        let Some((dx, dy, dz)) = direction_of(&key) else {
+        let Some(dir) = way_of(&key) else {
             self.plight.udz = 0;
+            self.no_direction(&key, false, events);
             return None;
         };
-        let dir = match dz {
-            0 => Direction::all_compass()
-                .into_iter()
-                .find(|d| d.delta() == (dx as isize, dy as isize))
-                .unwrap_or(Direction::None),
-            1 => Direction::Down,
-            _ => Direction::Up,
+        let dz = match dir {
+            Direction::Down => 1,
+            Direction::Up => -1,
+            _ => 0,
         };
         let (x, y) = self.getdir(dir, events)?.delta();
         Some((x as i32, y as i32, dz))
+    }
+
+    /// C `getdir` of `#therecmdmenu`, which also takes a far square picked with one
+    /// of `getpos`'s keys: `u.dx`, `u.dy`, `u.dz` and the click, 1 for `,` and `;`,
+    /// 2 for `.` and `:`.
+    // C: cmd.c getdir, dotherecmdmenu
+    pub fn getdir_click(
+        &mut self,
+        reply: Reply,
+        events: &mut Vec<GameEvent>,
+    ) -> Option<(i32, i32, i32, Option<u8>)> {
+        let at = match reply {
+            Reply::Position(at) => at,
+            reply => {
+                let (dx, dy, dz) = self.getdir_reply(reply, events)?;
+                return Some((dx, dy, dz, None));
+            }
+        };
+        let u = self.hero_coord();
+        let (dx, dy) = (at.x as i32 - u.x as i32, at.y as i32 - u.y as i32);
+        self.plight.set_udir(dx.signum(), dy.signum(), 0);
+        let click = match self.move_ctx.picked {
+            PickKey::Quick | PickKey::Once => 1,
+            PickKey::Traditional | PickKey::Verbose => 2,
+        };
+        Some((dx, dy, 0, Some(click)))
     }
 
     /// C `getdir`'s end, with the direction already named by the command:
@@ -177,6 +233,10 @@ impl SimulationWorld {
         let Some(PendingQuestion::Direction(q)) = self.pending.take() else {
             return events;
         };
+        if let Some(action) = q.waiting {
+            self.queued_aim(action, reply, &mut events);
+            return events;
+        }
         // C draws it before its getdir
         let drowned = q.aim == Aim::Stethoscope && self.stethoscope_interferes();
         let dir = self.getdir_reply(reply, &mut events);
@@ -214,7 +274,7 @@ impl SimulationWorld {
             (Aim::Spit, _) => self.dospit_aimed(obj, dir, events),
             (Aim::Loot, _) => self.loot_aimed(dir, events),
             (Aim::Dig | Aim::PickLock | Aim::Horn | Aim::Camera | Aim::Leash, None) => false,
-            (Aim::Stethoscope, _) => false, // `answer_direction`
+            (Aim::Stethoscope | Aim::Queued, _) => false, // `answer_direction`
             (Aim::Leash, Some(obj)) => self.use_leash_aimed(obj, dir, events),
             (Aim::Dig, Some(obj)) => dir.is_some_and(|dir| {
                 self.uwep() == Some(obj) && self.use_pick_axe2(obj, dir, events)
@@ -223,7 +283,7 @@ impl SimulationWorld {
                 let (to, here) = (dir.map(|d| (d.0, d.1)), self.hero_coord());
                 let dz = dir.map_or(0, |d| d.2);
                 self.get_adjacent_loc(to, None, here, events)
-                    .is_some_and(|at| self.pick_lock_at(obj, (at, dz), None, events) != 0)
+                    .is_some_and(|at| self.pick_lock_at(Some(obj), (at, dz), None, events) != 0)
             }
             (Aim::Horn, Some(obj)) => {
                 self.horn_aimed(obj, dir, events);
@@ -236,5 +296,16 @@ impl SimulationWorld {
                 dir.is_some()
             }
         }
+    }
+}
+
+/// C `gc.Cmd.dirchars` for a queued direction.
+pub(crate) fn dir_key(dx: i8, dy: i8, dz: i8) -> String {
+    let flat = (i32::from(dx), i32::from(dy));
+    match (dz, DIRS.iter().position(|d| (d.0, d.1) == flat)) {
+        (1.., _) => ">".into(),
+        (..=-1, _) => "<".into(),
+        (0, Some(nth)) if nth < DIR_KEYS.len() => DIR_KEYS[nth].to_string(),
+        _ => ".".into(),
     }
 }

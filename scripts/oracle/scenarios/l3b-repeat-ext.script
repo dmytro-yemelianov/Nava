@@ -1,0 +1,14 @@
+; l3b-repeat-ext: ^A repeats an extended command
+@turns
+@want cmd key \^A\n(?:(?!cmd )[^\n]*\n)*?msg 
+@cap 900
+yn-default n
+setup
+identify
+probe
+log on
+key #
+ext sit
+key ^A
+log off
+probe

@@ -1,0 +1,14 @@
+; l3b-here-act-pick-up: the entry Pick up
+@turns
+@want ^(?:cmd pickrow Pick up)[^\n]*\n(?:(?!cmd )[^\n]*\n)*?(?:hero|mon|sq|obj|msg|ask|menu|win) 
+@cap 900
+yn-default n
+setup
+identify
+probe
+log on
+key #
+ext herecmdmenu
+pickrow Pick up
+log off
+probe

@@ -1,0 +1,14 @@
+; l3b-here-plain: the menu of the hero's square
+@turns
+@want ^(?:cmd ext herecmdmenu)[^\n]*\n(?:msg|ask|win|menu) 
+@cap 900
+yn-default n
+setup
+identify
+probe
+log on
+key #
+ext herecmdmenu
+key \e
+log off
+probe

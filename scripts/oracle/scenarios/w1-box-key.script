@@ -1,0 +1,15 @@
+; w1-box-key: autounlock:apply-key at a locked box
+@turns
+@want turns out to be locked\.[\s\S]*Unlock it with your lock pick\?
+yn-default n
+setup
+identify
+probe
+log on
+key l
+key #
+ext loot
+yn y
+key s
+log off
+probe

@@ -1,0 +1,27 @@
+; p1-decor-water: water, lava, ice and back on the floor, in water walking boots
+@turns
+@want moat here\..*lava here\..*ice here\.
+@options mention_decor
+yn-default n
+setup
+set option !autopickup
+identify
+probe
+log on
+key W
+yn a
+key P
+yn b
+yn r
+key l
+key l
+key l
+key m
+key l
+key l
+key l
+key l
+key l
+key l
+log off
+probe

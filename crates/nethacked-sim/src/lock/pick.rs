@@ -11,6 +11,7 @@ use super::{DID_NOTHING, DID_SOMETHING, LEARNED_SOMETHING};
 use crate::attributes::Attr;
 use crate::events::GameEvent;
 use crate::occupation::Occupation;
+use crate::options::{AUTOUNLOCK_APPLY_KEY, AUTOUNLOCK_UNTRAP};
 use crate::question::{Aim, LockStage};
 use crate::sight::UTrapType;
 use crate::world::{say, SimulationWorld};
@@ -40,17 +41,16 @@ impl SimulationWorld {
     /// autounlock's; without them (`Coord` 0, 0) she is asked for a direction.
     /// 0: no time passes. It returns 0 also where it asks: the answer goes on,
     /// and spends the time.
-    // not modelled: the option autounlock, which is apply-key alone: its
-    // untrap, kick and force (`could_untrap` and `untrap` of the box, which
-    // `ysimple_name` names, and of the door), and the call without a tool that untrap needs (M8)
+    /// Without a tool (C's `dummypick`, of no type) it is for autounlock's untrap.
     // C: lock.c pick_lock
     pub(crate) fn pick_lock(
         &mut self,
-        pick: ItemId,
+        pick: impl Into<Option<ItemId>>,
         at: Coord,
         container: Option<ItemId>,
         events: &mut Vec<GameEvent>,
     ) -> i32 {
+        let pick = pick.into();
         let typ = picktyp(self.otyp(pick));
         // check whether we're resuming an interrupted previous attempt
         if self.carry.xlock.usedtime != 0 && typ == self.carry.xlock.picktyp {
@@ -58,7 +58,7 @@ impl SimulationWorld {
         }
         let (loc, card) = (self.locale, self.otyp(pick) == Some(K::CREDIT_CARD));
         if self.hero_nohands() {
-            let tool = self.doname_observe(pick);
+            let tool = pick.map_or(String::new(), |p| self.doname_observe(p));
             say(events, &Messages::no_hands_to_hold(&tool, loc));
             return DID_NOTHING;
         }
@@ -67,7 +67,7 @@ impl SimulationWorld {
             say(events, &Messages::cannot_unlock_engulfer(card, &who, loc));
             return DID_NOTHING;
         }
-        if at.x == 0 && container.is_none() {
+        if let Some(pick) = pick.filter(|_| at.x == 0 && container.is_none()) {
             let prompt = Messages::in_what_direction(loc).into();
             self.ask_direction(prompt, pick, Aim::PickLock);
             return DID_NOTHING;
@@ -77,7 +77,7 @@ impl SimulationWorld {
 
     /// `pick_lock` of an attempt that was interrupted.
     // C: lock.c pick_lock
-    fn resume_picking(&mut self, pick: ItemId, events: &mut Vec<GameEvent>) -> i32 {
+    fn resume_picking(&mut self, pick: Option<ItemId>, events: &mut Vec<GameEvent>) -> i32 {
         let loc = self.locale;
         let gone = if self.hero_nohands() {
             Some(match self.otyp(pick) {
@@ -97,7 +97,7 @@ impl SimulationWorld {
         }
         let act = self.lock_action();
         say(events, &Messages::lock_work(LockWork::Resume, act, loc));
-        self.carry.xlock.magic_key = self.is_magic_key(pick);
+        self.carry.xlock.magic_key = pick.is_some_and(|p| self.is_magic_key(p));
         self.moveloop.occupation = Some(Occupation::PickingLock(act));
         DID_SOMETHING
     }
@@ -107,13 +107,13 @@ impl SimulationWorld {
     // C: lock.c pick_lock
     pub(crate) fn pick_lock_at(
         &mut self,
-        pick: ItemId,
+        pick: Option<ItemId>,
         (at, dz): (Coord, i32),
         auto: Option<Option<ItemId>>,
         events: &mut Vec<GameEvent>,
     ) -> i32 {
         let loc = self.locale;
-        if at != self.hero_coord() {
+        if let Some(pick) = pick.filter(|_| at != self.hero_coord()) {
             return self.pick_door_lock(pick, at, auto.is_some(), events);
         }
         // pick lock on a container
@@ -123,7 +123,7 @@ impl SimulationWorld {
             say(events, Messages::no_lock(NoLock::Above { levitating }, loc));
             return LEARNED_SOMETHING;
         } else if tile.is_lava() {
-            let tool = self.yname_observe(pick);
+            let tool = pick.map_or(String::new(), |p| self.yname_observe(p));
             say(events, &Messages::would_melt(&tool, loc));
             return LEARNED_SOMETHING;
         } else if tile.is_pool() && !self.plight.uinwater {
@@ -138,7 +138,7 @@ impl SimulationWorld {
     // C: lock.c pick_lock
     pub(crate) fn pick_box_lock(
         &mut self,
-        pick: ItemId,
+        pick: Option<ItemId>,
         after: Option<ItemId>,
         auto: Option<Option<ItemId>>,
         events: &mut Vec<GameEvent>,
@@ -155,7 +155,38 @@ impl SimulationWorld {
             say(events, &Messages::cannot_reach_from_up_here(&name, loc));
             return LEARNED_SOMETHING;
         }
-        let prompt = if auto.is_some() {
+        if auto.is_some() && self.unlock_checks_trap(true, events) {
+            let item = &self.arena.items[b];
+            if !item.trap_known {
+                let name = self.yname_observe(b);
+                let prompt = Messages::check_box_for_trap(&name, loc);
+                self.ask_lock(prompt, LockStage::CheckBox { pick, b });
+                return DID_NOTHING;
+            }
+            if item.trapped {
+                self.untrap(false, self.hero_coord(), Some(b), events);
+                return DID_SOMETHING; // even if no trap found
+            }
+        }
+        self.ask_box_lock(pick, b, auto.is_some())
+    }
+
+    /// Whether autounlock's untrap comes before the lock.
+    // C: lock.c pick_lock
+    fn unlock_checks_trap(&mut self, check_floor: bool, events: &mut Vec<GameEvent>) -> bool {
+        self.options.autounlock & AUTOUNLOCK_UNTRAP != 0
+            && self.could_untrap(false, check_floor, events) != 0
+    }
+
+    /// `pick_lock`'s question about the lock of the box `b`. Autounlock with
+    /// apply-key asks only if there is a tool; without it, it asks as `doapply`.
+    // C: lock.c pick_lock
+    pub(crate) fn ask_box_lock(&mut self, pick: Option<ItemId>, b: ItemId, auto: bool) -> i32 {
+        let loc = self.locale;
+        let prompt = if auto && self.options.autounlock & AUTOUNLOCK_APPLY_KEY != 0 {
+            let Some(pick) = pick else {
+                return DID_NOTHING;
+            };
             let tool = self.yname_observe(pick);
             Messages::unlock_it_with(&tool, loc)
         } else {
@@ -168,7 +199,6 @@ impl SimulationWorld {
             };
             self.box_question(b, Messages::box_here_question(verb, loc))
         };
-        let auto = auto.is_some();
         self.ask_lock(prompt, LockStage::Box { pick, b, auto });
         DID_NOTHING
     }
@@ -208,14 +238,14 @@ impl SimulationWorld {
     // C: lock.c pick_lock
     pub(crate) fn pick_this_box(
         &mut self,
-        pick: ItemId,
+        pick: Option<ItemId>,
         b: ItemId,
         auto: bool,
         events: &mut Vec<GameEvent>,
     ) -> i32 {
         let (loc, otyp) = (self.locale, self.otyp(pick));
         if self.arena.items[b].obj.obroken {
-            let tool = self.ansimpleoname(pick);
+            let tool = pick.map_or(String::new(), |p| self.ansimpleoname(p));
             say(events, &Messages::cannot_fix_lock(&tool, loc));
             return LEARNED_SOMETHING;
         }
@@ -227,7 +257,7 @@ impl SimulationWorld {
             return LEARNED_SOMETHING;
         }
         // for !autounlock, apply already did touch check
-        if auto && !self.touch_artifact(pick, events) {
+        if pick.is_some_and(|p| auto && !self.touch_artifact(p, events)) {
             return DID_SOMETHING;
         }
         let mut chance = self.lock_odds(otyp, &BOX_ODDS);
@@ -252,8 +282,9 @@ impl SimulationWorld {
 
     /// The end of `pick_lock`: the occupation begins.
     // C: lock.c pick_lock
-    fn start_picking(&mut self, pick: ItemId, chance: i32) -> i32 {
-        let (typ, magic_key) = (picktyp(self.otyp(pick)), self.is_magic_key(pick));
+    fn start_picking(&mut self, pick: Option<ItemId>, chance: i32) -> i32 {
+        let magic_key = pick.is_some_and(|p| self.is_magic_key(p));
+        let typ = picktyp(self.otyp(pick));
         let x = &mut self.carry.xlock;
         (x.chance, x.picktyp, x.magic_key, x.usedtime) = (chance, typ, magic_key, 0);
         self.moveloop.occupation = Some(Occupation::PickingLock(self.lock_action()));
@@ -295,26 +326,53 @@ impl SimulationWorld {
                 DID_NOTHING
             };
         };
-        let card = self.otyp(pick) == Some(K::CREDIT_CARD);
-        let locked = state == DoorState::Locked;
         let line = match state {
             // C compares the whole doormask: a trap makes it another
             DoorState::NoDoor | DoorState::Broken if !trapped => Messages::this_door(state, loc),
             DoorState::Open if !trapped => Messages::no_lock(NoLock::OpenDoor, loc),
-            _ if card && !locked => Messages::cannot_lock_with_card(loc),
             _ => {
-                let prompt = if auto {
-                    let tool = self.yname_observe(pick);
-                    Messages::unlock_it_with(&tool, loc)
-                } else {
-                    Messages::lock_or_unlock_it(locked, loc).into()
-                };
-                self.ask_lock(prompt, LockStage::Door { pick, at });
-                return DID_NOTHING;
+                if self.unlock_checks_trap(false, events) {
+                    let prompt = Messages::check_door_for_trap(loc).into();
+                    self.ask_lock(prompt, LockStage::CheckDoor { pick, at, auto });
+                    return DID_NOTHING;
+                }
+                return self.ask_door_lock(pick, at, auto, events);
             }
         };
         say(events, line);
         LEARNED_SOMETHING
+    }
+
+    /// `pick_lock`'s question about the lock of the door at `at`.
+    // C: lock.c pick_lock
+    pub(crate) fn ask_door_lock(
+        &mut self,
+        pick: ItemId,
+        at: Coord,
+        auto: bool,
+        events: &mut Vec<GameEvent>,
+    ) -> i32 {
+        let loc = self.locale;
+        let locked = matches!(
+            self.level.get_tile(at),
+            Tile::Door {
+                state: DoorState::Locked,
+                ..
+            }
+        );
+        // credit cards are only good for unlocking
+        if self.otyp(pick) == Some(K::CREDIT_CARD) && !locked {
+            say(events, Messages::cannot_lock_with_card(loc));
+            return LEARNED_SOMETHING;
+        }
+        let prompt = if auto {
+            let tool = self.yname_observe(pick);
+            Messages::unlock_it_with(&tool, loc)
+        } else {
+            Messages::lock_or_unlock_it(locked, loc).into()
+        };
+        self.ask_lock(prompt, LockStage::Door { pick, at });
+        DID_NOTHING
     }
 
     /// `pick_lock`'s monster in the doorway: whether it ends the attempt.
@@ -364,6 +422,6 @@ impl SimulationWorld {
         }
         let chance = self.lock_odds(self.otyp(pick), &DOOR_ODDS);
         (self.carry.xlock.door, self.carry.xlock.container) = (Some(at), None);
-        self.start_picking(pick, chance)
+        self.start_picking(Some(pick), chance)
     }
 }

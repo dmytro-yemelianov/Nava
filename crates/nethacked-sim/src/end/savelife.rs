@@ -61,7 +61,7 @@ impl SimulationWorld {
     // and u.ugrave_arise = NON_PM (bones, M8); disp.botl and curs_on_u
     // (display); endmultishot(FALSE) is the volley's (throw/volley.rs volley)
     // C: end.c savelife
-    fn savelife(&mut self, how: EndHow, events: &mut Vec<GameEvent>) {
+    pub(super) fn savelife(&mut self, how: EndHow, events: &mut Vec<GameEvent>) {
         let givehp = 50 + 10 * (self.hero_attr(A_CON) / 2);
         if let Some(p) = self.arena.actors.get_mut(self.player_id) {
             // life-drain/level-loss to experience level 0 kills without

@@ -1,0 +1,11 @@
+; i2-sink: a sink under her: the naming of its kind
+@turns
+@want There is a sink here
+yn-default n
+setup
+identify
+probe
+log on
+key :
+log off
+probe

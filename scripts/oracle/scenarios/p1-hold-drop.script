@@ -1,0 +1,16 @@
+; p1-hold-drop: a wished thing heavier than pickup_burden drops
+@turns
+@want drops? to the floor|Oops
+@options pickup_burden:u
+@retry 20
+yn-default n
+setup
+set str 18
+set con 18
+identify
+probe
+log on
+key ^W
+line uncursed plate mail
+log off
+probe

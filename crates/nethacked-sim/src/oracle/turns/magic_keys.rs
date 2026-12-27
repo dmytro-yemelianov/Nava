@@ -3,13 +3,15 @@
 //! function on its path, which no port calls yet, and the card that does.
 
 use nethacked_arena::DLevel;
+use nethacked_core::skills::{can_advance, can_advance_freely, next_level};
 use nethacked_core::{ActionAst, Reply};
 use nethacked_i18n::{Locale, Messages};
-use nethacked_types::{Coord, Direction, ItemClass};
+use nethacked_types::{Coord, Direction, ItemClass, RingHand, Skill};
 
 use super::keys::{direction, Command};
 use crate::events::GameEvent;
-use crate::question::{TeleportAfter, TeleportStage};
+use crate::options::{PARANOID_CONFIRM, PARANOID_PRAY, PARANOID_QUIT};
+use crate::question::{TeleportAfter, TeleportStage, WholeWord};
 use crate::weapon::is_pole;
 use crate::world::SimulationWorld;
 
@@ -24,7 +26,7 @@ pub(super) fn zap_direction(key: &str) -> Option<Direction> {
 }
 
 /// The index in the pack of the object of the answer `yn <letter>`.
-fn index_of(answer: Option<&&str>, world: &SimulationWorld) -> Option<usize> {
+pub(super) fn index_of(answer: Option<&&str>, world: &SimulationWorld) -> Option<usize> {
     let letter = answer?.strip_prefix("yn ")?;
     (world.invent().iter()).position(|id| world.inv_letter(*id).to_string() == letter)
 }
@@ -46,7 +48,7 @@ pub(super) fn magic_command(
         "a" => return applied(answers, world),
         "E" => return engraving(answers, world),
         // Escape as a command does nothing: it closed the window before it
-        "\\e" => Command::Inventory,
+        "\\e" => Command::Escape,
         "Q" => Command::Act(ActionAst::Quiver(
             world.invent()[index_of(answers.first(), world)?],
         )),
@@ -55,9 +57,8 @@ pub(super) fn magic_command(
             let toward = asked.and_then(direction).map(|(dir, _)| dir);
             Command::Act(ActionAst::ShowTrap(toward.unwrap_or(Direction::None)))
         }
-        // C: pager.c do_look. `;` is the client's: its cursor asks the engine
-        // for the square's name, which no trace can follow
-        ";" => Command::NotPorted("do_look", "M8c"),
+        // C: pager.c do_look; its cursor's square is the answer
+        ";" => Command::Act(ActionAst::Glance(None)),
         "#" => return extended_magic(answers, world),
         "i" => return dipped_into(answers, world),
         _ => return None,
@@ -115,12 +116,22 @@ fn engraving(answers: &[&str], world: &SimulationWorld) -> Option<Command> {
 
 /// The commands of `#`.
 fn extended_magic(answers: &[&str], world: &SimulationWorld) -> Option<Command> {
+    let really = Messages::really_quit(Locale::En);
+    let whole_quit = world.paranoid(PARANOID_QUIT);
     Some(match *answers.first()? {
-        "ext pray" => match answers.get(1) {
-            // the confirmation alone: nothing is asked of the engine
-            Some(&"yn y") => Command::Act(ActionAst::Pray),
-            _ => Command::Inventory,
-        },
+        // the confirmation alone: nothing is asked of the engine
+        "ext pray" if world.paranoid(PARANOID_PRAY) => {
+            let whole = world.paranoid(PARANOID_CONFIRM);
+            match agreed(whole, Messages::pray_confirm(Locale::En), answers, world) {
+                true => Command::Act(ActionAst::Pray),
+                false => Command::Inventory,
+            }
+        }
+        "ext pray" => Command::Act(ActionAst::Pray),
+        "ext exploremode" => Command::Act(ActionAst::ExploreMode),
+        "ext enhance" => enhanced(answers, world),
+        // C: wizcmds.c wiz_kill, of herself
+        "ext wizkill" if answers.get(1) == Some(&"line yes") => Command::WizKillSelf,
         "ext turn" => Command::Act(ActionAst::TurnUndead),
         "ext jump" => Command::Act(ActionAst::Jump),
         "ext polyself" => Command::Polyself,
@@ -144,9 +155,51 @@ fn extended_magic(answers: &[&str], world: &SimulationWorld) -> Option<Command> 
         "ext name" => return named(answers, world),
         // C: end.c disclose, whose questions the agent asks: its test
         // `disclose_lists_api` plays these scenes
+        "ext quit" if !agreed(whole_quit, really, answers, world) => Command::Inventory,
         "ext quit" => Command::NotPorted("disclose", "M8c"),
         _ => return None,
     })
+}
+
+/// The client's `paranoid_query` before a command: the answers after its name say yes.
+// C: cmd.c paranoid_ynq
+fn agreed(whole: bool, query: &str, answers: &[&str], world: &SimulationWorld) -> bool {
+    let given = &answers[1..];
+    if !whole {
+        return given.first() == Some(&"yn y");
+    }
+    let mut word = WholeWord::new(world, query, false);
+    let mut lines = given.iter().map_while(|a| a.strip_prefix("line "));
+    lines.find_map(|line| word.typed(line)) == Some(Reply::Yes)
+}
+
+/// `#enhance` of the debug mode: whether without practice, then the rows picked.
+// C: weapon.c enhance_weapon_skill
+fn enhanced(answers: &[&str], world: &SimulationWorld) -> Command {
+    let freely = answers.get(1) == Some(&"yn y");
+    let mut tree = world.hero.skills.clone();
+    let mut picked = Vec::new();
+    for letter in answers.iter().filter_map(|a| a.strip_prefix("pick ")) {
+        let (weapons, bare): (Vec<Skill>, _) = Skill::ALL
+            .into_iter()
+            .partition(|s| *s < Skill::FIRST_H_TO_H);
+        let can = |s: &Skill| match freely {
+            true => can_advance_freely(&tree, *s),
+            false => can_advance(&tree, *s),
+        };
+        let row = letter.bytes().next().map_or(0, |l| usize::from(l - b'a'));
+        let mut rows = bare.into_iter().chain(weapons).filter(can);
+        let Some(skill) = rows.nth(row) else { break };
+        drop(rows);
+        tree.skills.insert(skill, next_level(tree.level(skill)));
+        tree.record.push(skill);
+        picked.push(skill);
+    }
+    match (freely, picked.first()) {
+        (true, _) => Command::Act(ActionAst::EnhanceFreely(picked)),
+        (false, Some(skill)) => Command::Act(ActionAst::Enhance(*skill)),
+        (false, None) => Command::Inventory,
+    }
 }
 
 /// `#name` of an object she carries, or of one on the floor under her.
@@ -253,6 +306,19 @@ pub(super) fn to_astral(actual: &mut SimulationWorld) -> Vec<GameEvent> {
     events
 }
 
+/// `^V` to the first level of the quest.
+// C: teleport.c level_tele
+pub(super) fn to_quest(actual: &mut SimulationWorld) -> Vec<GameEvent> {
+    let start = actual.dungeon.topology.qstart_level;
+    // the scene's own `noflip` stays in C's `gc.coder`, which the next level file takes over
+    actual.coder_mut().allow_flips = 0;
+    let post = Messages::materialize_on_level(actual.locale);
+    let post = actual.options.verbose.then_some(post);
+    actual.schedule_goto((start.dnum, start.dlevel), 0, None, post);
+    actual.ask_teleport(TeleportStage::Level { trycnt: 1 }, TeleportAfter::Nothing);
+    actual.step_player_action(ActionAst::Answer(Reply::Quit))
+}
+
 /// Whether `m` is the prompt of a look about the map, which the engine asks
 /// and which C's trace shows as a message.
 // C: detect.c browse_map
@@ -287,5 +353,15 @@ pub(super) fn cursor_start(w: &SimulationWorld, said: &[String]) -> Coord {
     match hits && uwep.as_ref().is_some_and(is_pole) {
         true => w.pole_starts_at(),
         false => w.hero_coord(),
+    }
+}
+
+/// The answer to "Which ring-finger, Right or Left?".
+// C: do_wear.c accessory_or_armor_on
+pub(super) fn ring_finger(answer: Option<char>) -> Option<RingHand> {
+    match answer {
+        Some('l') => Some(RingHand::Left),
+        Some('r') => Some(RingHand::Right),
+        _ => None,
     }
 }

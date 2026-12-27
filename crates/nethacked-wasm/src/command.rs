@@ -130,6 +130,14 @@ fn pages_of(reply: &Reply, width: usize, locale: Locale) -> (Vec<Vec<String>>, V
     }
 }
 
+impl WasmGameSession {
+    fn reply_json(&self, reply: &Reply, width: u32) -> String {
+        let locale = self.session.world().get_locale();
+        let (before, pages) = pages_of(reply, width as usize, locale);
+        serde_json::json!({ "reply": reply, "before": before, "pages": pages }).to_string()
+    }
+}
+
 #[wasm_bindgen]
 impl WasmGameSession {
     /// Run a command with its answers:
@@ -145,9 +153,15 @@ impl WasmGameSession {
             Err(e) => return error_json(format!("bad answers: {e}")),
         };
         let reply = self.session.command(cmd, &answers);
-        let locale = self.session.world().get_locale();
-        let (before, pages) = pages_of(&reply, width as usize, locale);
-        serde_json::json!({ "reply": reply, "before": before, "pages": pages }).to_string()
+        self.reply_json(&reply, width)
+    }
+
+    /// Space, in the form of [`Self::command_json`]: a wait with `rest_on_space` on, else
+    /// no command (C `rest_on_space`).
+    #[wasm_bindgen(js_name = spaceKey)]
+    pub fn space_key(&mut self, width: u32) -> String {
+        let reply = self.session.space_key();
+        self.reply_json(&reply, width)
     }
 
     /// The question the engine waits on, as JSON (`QuestionView`), or `null`.
@@ -174,6 +188,7 @@ impl WasmGameSession {
     /// `display.c`); `pet` is C's `MG_PET`, which the page draws with
     /// `hilite_pet`.
     pub fn screen_json(&self) -> String {
+        let hilite = self.session.draws("hilite_pet");
         let rows: Vec<Vec<(String, CellKind, u8, bool)>> = self
             .session
             .screen()
@@ -181,7 +196,7 @@ impl WasmGameSession {
             .iter()
             .map(|row| {
                 row.iter()
-                    .map(|c| (c.ch.to_string(), c.kind, c.color, c.pet))
+                    .map(|c| (c.ch.to_string(), c.kind, c.color, c.pet && hilite))
                     .collect()
             })
             .collect();
@@ -193,6 +208,27 @@ impl WasmGameSession {
     /// `[x, y]` with a cell as in `screen_json`.
     pub fn effects_json(&self) -> String {
         serde_json::to_string(&self.session.effects()).unwrap_or_default()
+    }
+
+    /// What C says of a command named after `#` while `m` is pending, or nothing.
+    #[wasm_bindgen(js_name = typedByName)]
+    pub fn typed_by_name(&mut self, command: &str) -> Option<String> {
+        let cmd = serde_json::from_str(command).ok()?;
+        self.session.typed_by_name(&cmd)
+    }
+
+    /// The lines of the window of `?` at a direction (C `help_dir`).
+    #[wasm_bindgen(js_name = directionHelpJson)]
+    pub fn direction_help_json(&self) -> String {
+        serde_json::to_string(&self.session.direction_help()).unwrap_or_default()
+    }
+
+    /// The line for the square under the cursor of a position question; it draws nothing.
+    pub fn farlook(&self, x: u32, y: u32) -> String {
+        match nethacked_types::Coord::new(x as usize, y as usize) {
+            Some(at) => self.session.farlook(at),
+            None => String::new(),
+        }
     }
 
     /// The carried items, lettered.

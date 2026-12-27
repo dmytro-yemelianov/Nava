@@ -1,0 +1,17 @@
+; w1-boulder-sym: the boulder symbol of a class: detecting it shows large stones too
+@turns
+@want large stones
+@options boulder:*
+@retry 20
+yn-default n
+setup
+set int 25
+identify
+probe
+log on
+key a
+yn a
+yn *
+key .
+log off
+probe

@@ -1,0 +1,12 @@
+; i1-uncursed-on: implicit_uncursed leaves it out of what is charged
+@turns
+@want menu a wand of striking
+yn-default n
+setup
+identify
+probe
+log on
+key i
+key \e
+log off
+probe

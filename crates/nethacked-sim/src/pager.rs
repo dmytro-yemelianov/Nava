@@ -4,25 +4,30 @@
 //! The map may show a type that no object there has: of a potion the hero has
 //! not seen, only its class; to a hero who hallucinates, any type. C then
 //! makes an object up for the look, with the draws of `mksobj`, and frees it.
-//! `#name` and the far look of `;` and `/` (the agent's look.rs) ask here.
+//! `#name` and the far look of `;` and `/` (`look`) ask here.
 //! What it says of a monster, the mark `I` and a warning is in `monster`.
-// not modelled: the list of nearby objects (`look_all`, no card).
 // `that_is_a_mimic` names the object a mimic plays with `mimic_object`
 // (makemon/appears.rs)
 
-use nethacked_arena::{ActorId, ItemId, MApType};
+use nethacked_arena::{ActorId, ItemId, ItemLocation, MApType};
 use nethacked_data::{ItemKindId as K, MonsterSpeciesId, ObjIdx};
 use nethacked_dungeon::{Posed, Shown as Imagined};
 use nethacked_i18n::objnam::{self, ObjKind, ObjView, TypeView};
 use nethacked_i18n::StuckIn;
-use nethacked_types::{Coord, ItemClass, Locale, Tile};
+use nethacked_types::{Coord, ItemClass, Tile};
 
 use crate::mkobj::species::Mndx;
 use crate::throw::closed_door;
 use crate::uhitm::Shown;
 use crate::world::SimulationWorld;
 
+mod checkfile;
+pub use checkfile::InfoStep;
+mod describe;
 mod idtrap;
+mod in_sight;
+mod look;
+mod lookat;
 pub(crate) mod monster;
 mod myself;
 mod terrain;
@@ -53,6 +58,9 @@ impl SimulationWorld {
     /// does not see herself.
     // C: glyph_at (display.h), where glyph_is_object
     pub(crate) fn object_glyph_at(&self, at: Coord) -> Option<ObjGlyph> {
+        if self.cloud_glyph_at(at).is_some() {
+            return None; // the map shows the cloud
+        }
         let monster = self.actor_at(at);
         let (_, monsters) = self.compute_perception();
         let is_shown = |id: ActorId| match id == self.player_id {
@@ -125,41 +133,70 @@ impl SimulationWorld {
 
     /// The object at `at` that the map shows as `glyph`, or one like it, which
     /// C makes: no object has a generic type, and one of a random type need
-    /// not lie there. A real one next to the hero is seen up close.
+    /// not lie there. One next to the hero is seen up close.
     // C: part of `object_from_map` (pager.c)
     pub(crate) fn object_from_map(&mut self, glyph: ObjGlyph, at: Coord) -> MapObject {
-        match glyph {
-            ObjGlyph::Of(id) => {
-                if at.is_adjacent(self.hero_coord()) && self.observes() {
-                    self.observe_object(id);
+        let (id, made_up) = match self.item_from_map(glyph, at) {
+            Ok(found) => found,
+            Err(view) => {
+                return MapObject {
+                    real: None,
+                    view: *view,
                 }
-                self.real_object(id)
             }
+        };
+        let mut obj = self.real_object(id);
+        if made_up {
+            self.free_made_up(id);
+            obj.real = None;
+        }
+        obj
+    }
+
+    /// The object that `glyph` stands for and whether it was made up, which
+    /// [`Self::free_made_up`] then takes away; of a generic type only its look.
+    // C: object_from_map (pager.c)
+    fn item_from_map(
+        &mut self,
+        glyph: ObjGlyph,
+        at: Coord,
+    ) -> Result<(ItemId, bool), Box<ObjView>> {
+        let (id, made_up) = match glyph {
+            ObjGlyph::Of(id) => (id, false),
             ObjGlyph::Generic(class) => {
                 self.next_ident(); // all that `mksobj` draws for it
-                made_up(generic_object(class))
+                return Err(Box::new(generic_object(class)));
             }
             ObjGlyph::Type(otyp, body) => {
                 let pile = self.arena.items_at_floor(at);
-                let there = pile.into_iter().find(|id| self.obj_idx(*id) == Some(otyp));
-                match there {
-                    Some(id) => self.real_object(id),
-                    None => made_up(self.view_of_type(otyp, body, None, false)),
+                match pile.into_iter().find(|id| self.obj_idx(*id) == Some(otyp)) {
+                    Some(id) => (id, false),
+                    None => (self.make_up(otyp, body, None, at), true),
                 }
             }
+        };
+        self.observe_beside(id, at);
+        Ok((id, made_up))
+    }
+
+    /// "if located at adjacent spot, mark it as having been seen up close"
+    // C: part of `object_from_map` (pager.c)
+    fn observe_beside(&mut self, id: ItemId, at: Coord) {
+        if at.is_adjacent(self.hero_coord()) && self.observes() {
+            self.observe_object(id);
         }
     }
 
-    /// One object of the type, made for its name alone; `near`, seen up
-    /// close (next to a hero who sees).
+    /// One object of the type, made for its name alone. It lies at `at` while
+    /// it is named: its distance and the shop there count.
     // C: part of `object_from_map` (pager.c)
-    fn view_of_type(
+    fn make_up(
         &mut self,
         otyp: ObjIdx,
         body: Option<Mndx>,
         fruit: Option<i8>,
-        near: bool,
-    ) -> ObjView {
+        at: Coord,
+    ) -> ItemId {
         let id = match otyp.kind() {
             Some(kind) => self.mksobj(kind, false, false),
             // a look that the shuffle gave to no type: any object of its class
@@ -175,12 +212,15 @@ impl SimulationWorld {
         if self.oclass(id) == Some(ItemClass::Coin) {
             self.arena.items[id].quantity = 2; // to force pluralization
         }
-        if near {
-            self.observe_object(id);
-        }
-        let view = self.obj_view_unobserved(id);
-        self.dealloc_obj(id); // with the timers that C stops
-        view
+        self.arena.set_location(id, ItemLocation::Floor(at));
+        id
+    }
+
+    /// Takes a made-up object away, with the timers that C stops.
+    // C: part of `look_at_object` (pager.c)
+    fn free_made_up(&mut self, id: ItemId) {
+        self.arena.set_location(id, ItemLocation::Limbo);
+        self.dealloc_obj(id);
     }
 
     /// `id` as the hero knows it now.
@@ -236,8 +276,6 @@ impl SimulationWorld {
         let Some(otyp) = u16::try_from(otyp).ok().and_then(ObjIdx::from_c_otyp) else {
             return Some(self.strange_object());
         };
-        // C: "if located at adjacent spot, mark it as having been seen up close"
-        let near = at.is_adjacent(self.hero_coord()) && self.observes();
         // a mimic as a corpse or a statue (has_mcorpsenm), or the fruit that was
         // the hero's when it took the shape
         let number = self.arena.actors[mon].mon.mcorpsenm;
@@ -245,44 +283,61 @@ impl SimulationWorld {
         let fruit = number.filter(|_| is_fruit).map(|n| n as i8);
         let body = number.filter(|_| !is_fruit);
         let body = body.and_then(|m| self.species_index(MonsterSpeciesId(m as u16)));
-        let known = near || self.arena.actors[mon].mon.m_ap_dknown;
-        let obj = made_up(self.view_of_type(otyp, body, fruit, known));
-        self.arena.actors[mon].mon.m_ap_dknown |= obj.view.dknown; // M_AP_F_DKNOWN
-        Some(self.name_on_map(obj, at))
+        let id = self.make_up(otyp, body, fruit, at);
+        self.observe_beside(id, at);
+        let mimic = &mut self.arena.actors[mon].mon;
+        if self.arena.items[id].obj.dknown || mimic.m_ap_dknown {
+            mimic.m_ap_dknown = true; // M_AP_F_DKNOWN
+            self.observe_object(id);
+        }
+        Some(self.name_on_map(id, true, at))
     }
 
     /// [`Self::look_at_object`] of a glyph already taken from the map.
     // C: part of `look_at_object` (pager.c)
     pub(crate) fn describe_object(&mut self, glyph: ObjGlyph, at: Coord) -> String {
-        let obj = self.object_from_map(glyph, at);
-        self.name_on_map(obj, at)
-    }
-
-    /// The name of `obj`, which the map shows at `at`.
-    // C: part of `look_at_object` (pager.c)
-    fn name_on_map(&mut self, obj: MapObject, at: Coord) -> String {
-        let func: fn(&ObjView, Locale) -> String = match obj.view.dknown {
-            true => objnam::doname,
-            false => objnam::doname_vague_quan,
-        };
-        let name = match obj.real {
-            Some(id) if obj.view.dknown => {
-                // doname_with_price
-                let name = self.distant_name(id, func);
-                name + &self.asked_price(id)
+        match self.item_from_map(glyph, at) {
+            Ok((id, made_up)) => self.name_on_map(id, made_up, at),
+            Err(generic) => {
+                let name = objnam::doname_vague_quan(&generic, self.locale);
+                name + self.stuck_words(at, None)
             }
-            Some(id) => self.distant_name(id, func),
-            None => func(&obj.view, self.locale),
-        };
-        let stuck = self.stuck_in(at).map(|what| what.after_name(self.locale));
-        name + stuck.unwrap_or_default()
+        }
     }
 
-    /// What an object at `at` is stuck in.
+    /// The name of `id`, which the map shows at `at`; a made-up one goes.
     // C: part of `look_at_object` (pager.c)
-    fn stuck_in(&self, at: Coord) -> Option<StuckIn> {
-        // not modelled: " (buried)" (M8); a tree, which no tile is (M8)
+    fn name_on_map(&mut self, id: ItemId, made_up: bool, at: Coord) -> String {
+        let name = match self.obj_view_unobserved(id).dknown {
+            true => {
+                // doname_with_price
+                let name = self.distant_name(id, objnam::doname);
+                let asked = self.asked_price(id);
+                self.with_price(id, name, &asked)
+            }
+            false => self.distant_name(id, objnam::doname_vague_quan),
+        };
+        if made_up {
+            self.free_made_up(id);
+        }
+        name + self.stuck_words(at, (!made_up).then_some(id))
+    }
+
+    fn stuck_words(&self, at: Coord, real: Option<ItemId>) -> &'static str {
+        let stuck = self.stuck_in(at, real);
+        stuck.map_or("", |what| what.after_name(self.locale))
+    }
+
+    /// What an object at `at` is stuck in; `real`, one that is not made up.
+    // C: part of `look_at_object` (pager.c)
+    fn stuck_in(&self, at: Coord, real: Option<ItemId>) -> Option<StuckIn> {
+        let arboreal = self.level.flags.arboreal;
+        // not modelled: " (buried)" (M8)
         match self.level.get_tile(at) {
+            tree if matches!(tree, Tile::Tree { .. }) || (arboreal && *tree == Tile::Stone) => {
+                let dangling = real.is_some_and(|id| self.is_treefruit(id));
+                Some(StuckIn::Tree { dangling })
+            }
             Tile::Stone | Tile::SecretCorr => Some(StuckIn::Stone),
             Tile::Wall { .. } | Tile::DrawbridgeWall | Tile::SecretDoor { .. } => {
                 Some(StuckIn::Wall)
@@ -293,11 +348,6 @@ impl SimulationWorld {
             _ => None,
         }
     }
-}
-
-/// C `fakeobj`.
-fn made_up(view: ObjView) -> MapObject {
-    MapObject { real: None, view }
 }
 
 /// One object of the generic type of `class` (objects.h `GENERIC`), as

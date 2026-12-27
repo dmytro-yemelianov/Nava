@@ -2,12 +2,14 @@
 
 use nethacked_data::roles::CharacterConfig;
 use nethacked_i18n::Messages;
+use nethacked_sim::options::NewGameOptions;
+use nethacked_sim::world::Stream;
 use nethacked_sim::{ActionAst, Coord, GameEvent, SimulationWorld};
+use nethacked_sim::{Ruleset, RulesetRef};
 
 use crate::ending::{game_over, EndContext};
 use crate::messages::{step_messages, step_paged_messages, MessageRing};
 use crate::observation::{ActorObservation, GameObservation, TileInspection};
-use crate::save::Greeting;
 use crate::screen::{screen_of, screen_with, Screen};
 use std::sync::atomic::{AtomicBool, Ordering};
 
@@ -28,6 +30,12 @@ pub struct AgentSession {
     pub(crate) end_attributes: Option<(nethacked_types::Locale, Vec<String>)>,
     /// C `gc.command_count`: the digits typed before the next command.
     pub(crate) count: u32,
+    /// The `m` prefix was typed before the next command.
+    pub(crate) menu_prefix: bool,
+    /// The values of the options the frontend draws (`set_drawn`).
+    pub(crate) drawn: Vec<(String, bool)>,
+    /// The options set by name, which a reset keeps.
+    pub(crate) named: crate::kept::KeptOptions,
     /// The count of the command being planned (C `gc.command_count` as
     /// `ok_to_throw` reads it): `t`'s and `f`'s `shotlimit`.
     pub(crate) prefix: u32,
@@ -50,6 +58,19 @@ impl AgentSession {
 
     pub fn new_with_character(seed: u64, config: CharacterConfig) -> Result<Self, String> {
         Self::from_world(SimulationWorld::new_with_character(seed, config))
+    }
+
+    /// [`new_with_character`](Self::new_with_character) with options set for the start.
+    pub fn new_with_options(
+        seed: u64,
+        config: CharacterConfig,
+        start: NewGameOptions,
+    ) -> Result<Self, String> {
+        let mut stream = Stream::from(seed);
+        stream.start = start;
+        let (ruleset, of) = (Ruleset::vanilla(), RulesetRef::vanilla());
+        let world = SimulationWorld::new_with_character_and_ruleset(stream, config, ruleset, of);
+        Self::from_world(world)
     }
 
     pub fn new_with_ruleset(
@@ -88,6 +109,9 @@ impl AgentSession {
             end_context: EndContext::default(),
             end_attributes: None,
             count: 0,
+            menu_prefix: false,
+            drawn: Vec::new(),
+            named: Default::default(),
             prefix: 0,
             dev: false,
             host_clock: false,
@@ -139,10 +163,26 @@ impl AgentSession {
             return Vec::new();
         }
         let mut effects = crate::effects::effects_of(&self.last_events, &self.world);
+        // C: display.c shieldeff draws nothing without `sparkle`
+        if !self.draws("sparkle") {
+            effects = self.without_shields();
+        }
         if crate::screen::on_rogue_level(&self.world) {
             effects.iter_mut().for_each(|e| e.uncolour());
         }
         effects
+    }
+
+    fn without_shields(&self) -> Vec<crate::effects::ScreenEffect> {
+        use nethacked_sim::events::BriefGlyph::Shield;
+        let shield = |e: &&GameEvent| matches!(e, GameEvent::BriefDrawn { glyph: Shield, .. });
+        let kept: Vec<_> = self
+            .last_events
+            .iter()
+            .filter(|e| !shield(e))
+            .cloned()
+            .collect();
+        crate::effects::effects_of(&kept, &self.world)
     }
 
     /// The events of the step just taken, whose effects are not drawn yet.
@@ -201,7 +241,20 @@ impl AgentSession {
         let hero = self.world.player_id;
         let (lines, before) = step_paged_messages(&self.last_events, hero, self.world.locale);
         self.page_after = before;
+        let events = std::mem::take(&mut self.last_events);
+        self.remember_history(&events);
+        self.last_events = events;
         lines
+    }
+
+    /// Keep the lines that only `^P` tells.
+    // C: putmsghistory (win/tty/topl.c tty_putmsghistory)
+    pub(crate) fn remember_history(&mut self, events: &[GameEvent]) {
+        for event in events {
+            if let GameEvent::MsgHistory { text } = event {
+                self.ring.push(text.clone());
+            }
+        }
     }
 
     pub(crate) fn set_page_after(&mut self, page_after: Vec<usize>) {
@@ -217,17 +270,34 @@ impl AgentSession {
         self.ring.push_step(lines, self.world.locale);
     }
 
-    /// C `allmain.c welcome(TRUE)`: the new game's greeting. C's line for a
-    /// hallucinating hero is left out: a new hero never is.
+    /// C `allmain.c welcome(TRUE)`: the new game's greeting. While she may be made again
+    /// there is none; it comes with the answer that keeps her. The lines of the legend, when
+    /// `legacy` is set, stand before it.
     pub fn welcome(&self) -> Vec<String> {
+        self.greeted(true)
+    }
+
+    pub(crate) fn greeted(&self, new_game: bool) -> Vec<String> {
+        let (mut lines, greeting) = self.opening_of(new_game);
+        lines.extend(greeting);
+        lines
+    }
+
+    /// [`Self::welcome`] in its two windows: the legend, empty without `legacy`, and the
+    /// greeting.
+    pub fn opening(&self) -> (Vec<String>, Vec<String>) {
+        self.opening_of(true)
+    }
+
+    fn opening_of(&self, new_game: bool) -> (Vec<String>, Vec<String>) {
         let w = &self.world;
-        let g = Greeting::of(w);
-        let player = w.arena.actors.get(w.player_id);
-        let align = player.map_or(nethacked_types::Alignment::Neutral, |p| p.alignment);
-        let (race, role) = (&g.race, &g.role);
-        let line =
-            Messages::welcome_new_game(g.hello, g.name, align, g.female, race, role, w.locale);
-        vec![line]
+        let events = w.welcome(new_game);
+        let legend = events.iter().find_map(|e| match e {
+            GameEvent::Page { lines, .. } => Some(lines.clone()),
+            _ => None,
+        });
+        let greeting = step_messages(&events, w.player_id, w.locale);
+        (legend.unwrap_or_default(), greeting)
     }
 
     /// The session starts at the host's time `now`, local seconds since
@@ -237,7 +307,9 @@ impl AgentSession {
     // C: allmain.c moveloop_preamble
     pub fn start_clock(&mut self, now: i64) -> Vec<String> {
         let events = self.world.start_session(now);
-        step_messages(&events, self.world.player_id, self.world.locale)
+        let mut lines = step_messages(&events, self.world.player_id, self.world.locale);
+        lines.extend(self.world.here_window()); // of the first pickup
+        lines
     }
 
     /// tty `defmorestr`, localized.
@@ -341,7 +413,7 @@ pub(crate) fn observe_world(world: &SimulationWorld, last_events: &[GameEvent]) 
         ascii_map: screen_with(world, perception).to_text(),
         last_events: last_events.to_vec(),
         is_game_over,
-        pages: crate::observation::pages_of(last_events),
+        pages: crate::observation::pages_of(last_events, world.locale),
         page_after: Vec::new(),
         question: world.pending_question().map(Box::new),
     }

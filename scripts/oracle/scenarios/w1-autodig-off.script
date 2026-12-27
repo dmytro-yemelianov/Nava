@@ -1,0 +1,15 @@
+; w1-autodig-off: without autodig she only stands before the rock
+@turns
+@want \A(?![\s\S]*You (start digging|hit the rock))[\s\S]*cmd key l\n[\s\S]*cmd key :
+yn-default n
+setup
+identify
+probe
+log on
+key w
+yn a
+key l
+key l
+key :
+log off
+probe
