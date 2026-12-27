@@ -134,3 +134,13 @@ fn a_restored_game_is_asked_about_the_explore_mode_of_the_options() {
         assert_eq!(told[0], friday);
     }
 }
+
+// GR38-9. C: allmain.c maybe_do_tutorial, after the hero is made
+#[test]
+fn a_game_loaded_at_the_reroll_still_offers_the_tutorial() {
+    let (mut w, _) = started("!legacy,reroll", true);
+    assert!(w.rerolling());
+    answer(&mut w, Reply::Picks(vec![(0, 0)]));
+    let asked = w.pending_question().map(|q| q.text);
+    assert_eq!(asked.as_deref(), Some("Do you want a tutorial?"));
+}
