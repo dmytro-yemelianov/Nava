@@ -336,9 +336,8 @@ impl SimulationWorld {
         } else if dz != 0 {
             // up or down => light this map spot
             let here = self.hero_coord();
-            let was_lit = self.level.lit_at(here);
             self.litroom(true, Some(obj), events);
-            let now = !self.blind() && self.level.lit_at(here) && !was_lit;
+            let now = !self.blind() && self.level.lit_at(here) && !self.level.waslit(here);
             let line = match now {
                 true => Messages::it_is_lit_here_now(self.locale),
                 false => Messages::nothing_seems_to_happen(self.locale),

@@ -108,13 +108,13 @@ fn nhl_getmap(lua: &mut State, world: &mut SimulationWorld, args: Vec<Value>) ->
     let (sq, lit) = (world.level.sq(at), world.level.lit_at(at));
     let table = lua.new_table();
     let t = &table;
-    // not modelled: glyph, waslit and typ_name (levltyp_to_name), which no level file reads
-    // (interface, M8)
+    // not modelled: glyph and typ_name (levltyp_to_name), which no level file reads (interface, M8)
     nhl_add_table_entry_int(lua, t, "typ", tile.typ().into());
     nhl_add_table_entry_char(lua, t, "mapchr", splev_typ2chr(tile.typ() as i8));
     nhl_add_table_entry_int(lua, t, "seenv", sq.seenv.into());
     nhl_add_table_entry_bool(lua, t, "horizontal", sq.horizontal);
     nhl_add_table_entry_bool(lua, t, "lit", lit);
+    nhl_add_table_entry_bool(lua, t, "waslit", sq.waslit);
     nhl_add_table_entry_int(lua, t, "roomno", sq.roomno.into());
     nhl_add_table_entry_bool(lua, t, "edge", sq.edge);
     nhl_add_table_entry_bool(lua, t, "candig", sq.candig);

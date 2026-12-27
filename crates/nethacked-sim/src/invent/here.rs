@@ -52,7 +52,9 @@ impl SimulationWorld {
         } else if !trap.is_empty() {
             say(events, &Messages::there_is_here(&trap, loc));
         }
-        let mut feature = self.feature_here(here);
+        let under = self.plight.uinwater; // C `Underwater`
+        let pool = self.level.get_tile(here).is_pool() && under;
+        let mut feature = self.feature_here(here).filter(|_| !pool);
         let had_feature = feature.is_some();
         feature = feature.filter(|_| !flags.skip_dfeature);
         if blind && !self.feel_floor(here, &mut feature, events) {
@@ -60,7 +62,7 @@ impl SimulationWorld {
         }
         let fbuf = feature.map(|f| Messages::there_is_here(&f, loc));
         let tile = self.level.get_tile(here);
-        let sunk = tile.is_lava() || tile.is_pool();
+        let sunk = tile.is_lava() || (tile.is_pool() && !under);
         let pile = self.arena.items_at_floor(here);
         if pile.is_empty() || sunk {
             events.extend(fbuf.map(|text| GameEvent::LogMessage { text }));
@@ -75,13 +77,7 @@ impl SimulationWorld {
         } else if pile.len() == 1 {
             events.extend(fbuf.map(|text| GameEvent::LogMessage { text }));
             self.read_engr_at(here, events); // Eric Backus
-            let name = self.priced_name(pile[0]);
-            let line = match blind {
-                true => Messages::you_feel_here(&name, loc),
-                false => Messages::you_see_here(&name, loc),
-            };
-            say(events, &line);
-            self.feel_cockatrice(pile[0], false, events);
+            self.only_object_here(pile[0], events);
         } else {
             let (window, felt) = self.pile_window(here, fbuf, flags.picked_some);
             if let Some(felt) = felt {
@@ -91,6 +87,18 @@ impl SimulationWorld {
             return window;
         }
         Vec::new()
+    }
+
+    /// Names the one object `iid` that lies here.
+    // C: part of invent.c look_here
+    fn only_object_here(&mut self, iid: ItemId, events: &mut Vec<GameEvent>) {
+        let (name, loc) = (self.priced_name(iid), self.locale);
+        let line = match self.blind() {
+            true => Messages::you_feel_here(&name, loc),
+            false => Messages::you_see_here(&name, loc),
+        };
+        say(events, &line);
+        self.feel_cockatrice(iid, false, events);
     }
 
     /// Whether a pile of `obj_cnt` is too big to name: the option `pile_limit`, 0 for none.

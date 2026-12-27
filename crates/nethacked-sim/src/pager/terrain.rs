@@ -52,7 +52,7 @@ impl SimulationWorld {
             };
             return t_explain(en, self.locale);
         }
-        let sym = self.terrain_sym(c);
+        let sym = self.darkened(c, self.terrain_sym(c));
         if sym == S_ndoor && self.is_drawbridge_wall(c).is_some() {
             return Messages::portcullis(self.locale).into();
         }

@@ -123,6 +123,7 @@ fn plain_look(world: &SimulationWorld, seen: &SeenObject) -> Look {
         }
         SeenShape::Statue { .. } if species.is_none() => Look::new("obj:rock:statue", ch, CLR_GRAY),
         SeenShape::Statue { female } => {
+            let ch = species.map_or(ch, |d| d.glyph); // C reset_glyphmap
             let look = Look::new(format!("statue:{name}"), ch, CLR_GRAY);
             if female {
                 look.female()

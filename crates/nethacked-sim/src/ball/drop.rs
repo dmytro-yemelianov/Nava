@@ -7,6 +7,7 @@ use nethacked_i18n::objnam::xname;
 use nethacked_i18n::{BallLine, Messages, PulledOutOf};
 use nethacked_types::Coord;
 
+use super::BCPOS_DIFFER;
 use crate::end::Killer;
 use crate::events::GameEvent;
 use crate::mtravel::is_pit;
@@ -20,7 +21,6 @@ use crate::world::{maybe_half_phys, say, SimulationWorld};
 impl SimulationWorld {
     /// C `drop_ball(x, y)`: the ball, already at `at`, takes her along,
     /// `dir` being `u.dx, u.dy`. Not to be called while she is swallowed.
-    // not modelled: the glyphs she remembers under the ball and the chain (M8)
     // C: ball.c drop_ball
     pub(crate) fn drop_ball(
         &mut self,
@@ -30,6 +30,10 @@ impl SimulationWorld {
     ) {
         if self.blind() {
             self.ball_chain.bc_order = self.bc_order(); // get the order
+            self.ball_chain.bglyph = match self.ball_chain.bc_order {
+                BCPOS_DIFFER => self.glyph_under(at),
+                _ => self.ball_chain.cglyph.clone(),
+            };
         }
         let old = self.hero_coord();
         if at == old {
@@ -61,7 +65,12 @@ impl SimulationWorld {
         self.u_on_newpos(to);
         self.vision.full_recalc = true; // hero has moved, recalc vision later
         if self.blind() {
+            self.drop_chain_glyph();
             self.ball_chain.bc_felt = 0; // feel nothing
+            self.ball_chain.cglyph = match self.ball_chain.bc_order {
+                BCPOS_DIFFER => self.glyph_under(to),
+                _ => self.ball_chain.bglyph.clone(),
+            };
         }
         if let Some(chain) = self.worn.uchain {
             self.movobj(chain, to, events);

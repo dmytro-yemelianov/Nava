@@ -14,7 +14,7 @@ use nethacked_data::{ItemKindId as K, MonsterSpeciesId, ObjIdx};
 use nethacked_dungeon::{Posed, Shown as Imagined};
 use nethacked_i18n::objnam::{self, ObjKind, ObjView, TypeView};
 use nethacked_i18n::StuckIn;
-use nethacked_types::{Coord, ItemClass, Tile};
+use nethacked_types::{Coord, ItemClass, ItemDefinition, Tile};
 
 use crate::mkobj::species::Mndx;
 use crate::throw::closed_door;
@@ -78,20 +78,21 @@ impl SimulationWorld {
     pub(crate) fn remembered_object(&self, at: Coord) -> Option<ObjGlyph> {
         let shown = self.remembered_glyph(at)?;
         if let Some(posed) = self.remembered_pose(at) {
-            return self.posed_object(posed); // out of sight: what she took it for (M8c)
+            return self.posed_object(posed); // out of sight: what she took it for
         }
-        // not modelled: an object the map still shows and that is gone: the
-        // memory has its symbol, not its type (M8); buried objects (M8)
-        let is_shown = |id: &ItemId| self.map_glyph_of(*id).0 == shown;
-        let id = self.arena.items_at_floor(at).into_iter().find(is_shown)?;
-        if self.hallucination() {
-            // a statue in sight looks like a monster, and is remembered as an
-            // object
-            let cansee = || self.compute_perception().0.contains(&at);
-            let statue = self.otyp(id) == Some(K::STATUE) && cansee();
-            if statue {
-                return None;
+        if self.statue_looks_alive(at) {
+            return None;
+        }
+        if self.level.posed.contains_key(&at) {
+            if let Some(imagined) = self.imagined_object_at(at) {
+                return Some(imagined);
             }
+        }
+        let is_shown = |id: &ItemId| self.map_glyph_of(*id).0 == shown;
+        let Some(id) = self.arena.items_at_floor(at).into_iter().find(is_shown) else {
+            return self.object_that_left(at);
+        };
+        if self.hallucination() {
             if let Some(imagined) = self.imagined_object_at(at) {
                 return Some(imagined);
             }
@@ -99,6 +100,39 @@ impl SimulationWorld {
         Some(match self.map_glyph_of(id).1 {
             true => ObjGlyph::Generic(self.arena.items[id].class),
             false => ObjGlyph::Of(id),
+        })
+    }
+
+    /// A hallucinating hero sees a monster in the statue on top of the pile at `at`, and
+    /// remembers an object there.
+    // C: display.c map_object, random_monster
+    fn statue_looks_alive(&self, at: Coord) -> bool {
+        let top = self.arena.items_at_floor(at).first().copied();
+        self.hallucination()
+            && top.is_some_and(|id| self.otyp(id) == Some(K::STATUE))
+            && self.compute_perception().0.contains(&at)
+    }
+
+    /// An object that the map still shows at `at` and that no longer lies there: one of its
+    /// type under the floor, or its type alone.
+    // C: part of `object_from_map` (pager.c)
+    fn object_that_left(&self, at: Coord) -> Option<ObjGlyph> {
+        if self.cansee(at) {
+            return None; // in sight C shows what is there
+        }
+        let saw = self.level.last_seen.get(&at)?.object.as_ref()?;
+        if saw.generic {
+            return Some(ObjGlyph::Generic(saw.class));
+        }
+        let Some(ItemDefinition::Vanilla(name)) = &saw.definition else {
+            return None;
+        };
+        let otyp = K::from_c_name(name)?.obj_index();
+        let mut buried = self.buriedobjlist().into_iter();
+        let under = buried.find(|&(id, c)| c == at && self.obj_idx(id) == Some(otyp));
+        Some(match under {
+            Some((id, _)) => ObjGlyph::Of(id),
+            None => ObjGlyph::Type(otyp, saw.corpsenm),
         })
     }
 
@@ -332,7 +366,9 @@ impl SimulationWorld {
     // C: part of `look_at_object` (pager.c)
     fn stuck_in(&self, at: Coord, real: Option<ItemId>) -> Option<StuckIn> {
         let arboreal = self.level.flags.arboreal;
-        // not modelled: " (buried)" (M8)
+        if real.is_some_and(|id| self.arena.items[id].location == ItemLocation::Buried(at)) {
+            return Some(StuckIn::Buried);
+        }
         match self.level.get_tile(at) {
             tree if matches!(tree, Tile::Tree { .. }) || (arboreal && *tree == Tile::Stone) => {
                 let dangling = real.is_some_and(|id| self.is_treefruit(id));

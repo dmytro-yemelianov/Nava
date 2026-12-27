@@ -4,8 +4,10 @@
 mod drag;
 mod drop;
 mod fall;
+mod felt;
 
 pub(crate) use drag::Dragged;
+pub use felt::MapGlyph;
 
 use nethacked_arena::{ActorId, ItemId, ItemLocation};
 use nethacked_data::mondata::{amorphous, is_whirly, unsolid};
@@ -26,9 +28,11 @@ pub struct BallChain {
     /// C `u.bc_felt`: `BC_BALL` and `BC_CHAIN`, which she feels.
     pub bc_felt: i32,
     /// C `u.bglyph`: the glyph under the ball.
-    pub bglyph: i32,
+    #[serde(default)]
+    pub bglyph: MapGlyph,
     /// C `u.cglyph`: the glyph under the chain.
-    pub cglyph: i32,
+    #[serde(default)]
+    pub cglyph: MapGlyph,
     /// C `uball->ox, uball->oy`: where the ball was last put down, which it
     /// keeps while it is off the map (mkobj.c place_object).
     pub ball_xy: Option<Coord>,
@@ -103,7 +107,6 @@ impl SimulationWorld {
         pin
     }
 
-    // not modelled: u.bglyph and u.cglyph, the glyph she remembers under them (M8)
     // C: ball.c placebc_core
     fn placebc_core(&mut self, events: &mut Vec<GameEvent>) {
         let Some((ball, chain, carried)) = self.ball_and_chain() else {
@@ -120,6 +123,9 @@ impl SimulationWorld {
             self.ball_chain.bc_order = BCPOS_CHAIN;
         }
         self.place_object_with(chain, u, events);
+        let under = self.glyph_under(u); // pick up glyph
+        (self.ball_chain.bglyph, self.ball_chain.cglyph) = (under.clone(), under);
+        self.bc_newsym(u);
         self.marks.bc_restriction = 0;
     }
 
@@ -214,7 +220,6 @@ impl SimulationWorld {
 
     /// C `unplacebc()`: the ball, unless she carries it, and the chain leave
     /// the map. Not while she is swallowed, but on the Plane of Water.
-    // not modelled: the glyphs dropped where she felt them (M8)
     // C: ball.c unplacebc, unplacebc_core
     pub(crate) fn unplacebc(&mut self, events: &mut Vec<GameEvent>) {
         if self.marks.bc_restriction != 0 {
@@ -233,8 +238,15 @@ impl SimulationWorld {
             }
             return;
         }
+        let blind = self.blind();
         if !carried {
+            if blind {
+                self.drop_ball_glyph();
+            }
             self.lift_from_floor(ball, events);
+        }
+        if blind {
+            self.drop_chain_glyph();
         }
         self.lift_from_floor(chain, events);
         self.ball_chain.bc_felt = 0; // feel nothing
@@ -242,8 +254,6 @@ impl SimulationWorld {
 
     /// C `set_bc(already_blind)`: the hero goes blind, or is blind and just
     /// punished; from now on she feels the ball and the chain.
-    // not modelled: u.bglyph and u.cglyph, for which C lifts the two and puts
-    // them back as they lay (M8)
     // C: ball.c set_bc
     pub(crate) fn set_bc(&mut self, already_blind: bool) {
         let Some((ball, chain, carried)) = self.ball_and_chain() else {
@@ -256,17 +266,32 @@ impl SimulationWorld {
             false => BC_BALL | BC_CHAIN,
         };
         if already_blind || self.plight.uswallow {
+            let under = self.glyph_under(self.hero_coord());
+            (self.ball_chain.bglyph, self.ball_chain.cglyph) = (under.clone(), under);
             return;
         }
-        // the two end on top of their piles
-        let first_last = match order {
-            BCPOS_CHAIN => [ball, chain],
-            _ => [chain, ball],
-        };
-        for obj in first_last {
-            if let Some(at) = self.floor_of(obj) {
+        // lifted, they show what is beneath them; the two end on top of their piles
+        let (ball_at, chain_at) = (self.floor_of(ball), self.floor_of(chain));
+        for (obj, at) in [(chain, chain_at), (ball, ball_at)] {
+            if let Some(at) = at {
                 self.take_off_floor(obj, at);
+            }
+        }
+        for at in [chain_at, ball_at].into_iter().flatten() {
+            self.bc_newsym(at);
+        }
+        let under =
+            |at: Option<Coord>| at.map_or_else(MapGlyph::default, |at| self.glyph_under(at));
+        let (cglyph, bglyph) = (under(chain_at), under(ball_at.or(chain_at)));
+        (self.ball_chain.cglyph, self.ball_chain.bglyph) = (cglyph, bglyph);
+        let first_last = match order {
+            BCPOS_CHAIN => [(ball, ball_at), (chain, chain_at)],
+            _ => [(chain, chain_at), (ball, ball_at)],
+        };
+        for (obj, at) in first_last {
+            if let Some(at) = at {
                 self.place_object(obj, at);
+                self.bc_newsym(at);
             }
         }
     }
@@ -324,7 +349,6 @@ impl SimulationWorld {
 
     /// `move_bc` of a blind hero, after her move: what moved she no longer
     /// feels where it was.
-    // not modelled: the glyphs dropped and picked up (M8)
     // C: part of ball.c move_bc
     fn move_felt_bc(
         &mut self,
@@ -333,12 +357,34 @@ impl SimulationWorld {
         (chain, chain_at): (ItemId, Coord),
         events: &mut Vec<GameEvent>,
     ) {
-        self.ball_chain.bc_felt &= !(control & (BC_BALL | BC_CHAIN));
-        if control & BC_BALL != 0 {
-            self.movobj(ball, ball_at, events);
-        }
-        if control & BC_CHAIN != 0 {
-            self.movobj(chain, chain_at, events);
+        let together = ball_at == chain_at;
+        match (control & BC_BALL != 0, control & BC_CHAIN != 0) {
+            (true, true) => {
+                self.drop_ball_glyph();
+                self.drop_chain_glyph();
+                // pick up glyph at new location
+                self.ball_chain.bglyph = self.glyph_under(ball_at);
+                self.ball_chain.cglyph = self.glyph_under(chain_at);
+                self.movobj(ball, ball_at, events);
+                self.movobj(chain, chain_at, events);
+            }
+            (true, false) => {
+                self.ball_leaves(chain);
+                self.ball_chain.bglyph = match together {
+                    true => self.ball_chain.cglyph.clone(),
+                    false => self.glyph_under(ball_at),
+                };
+                self.movobj(ball, ball_at, events);
+            }
+            (false, true) => {
+                self.chain_leaves(ball);
+                self.ball_chain.cglyph = match together {
+                    true => self.ball_chain.bglyph.clone(),
+                    false => self.glyph_under(chain_at),
+                };
+                self.movobj(chain, chain_at, events);
+            }
+            (false, false) => {}
         }
         self.ball_chain.bc_order = self.bc_order();
     }
