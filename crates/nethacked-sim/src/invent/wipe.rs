@@ -28,7 +28,7 @@ impl SimulationWorld {
         self.plight.ucreamed -= self.plight.ucreamed.min(AT_ONCE);
         let blinded = self.hero.afflictions.transient.blinded;
         self.hero.afflictions.transient.blinded = blinded.saturating_sub(AT_ONCE);
-        if !self.blinded() {
+        if !self.hblinded() {
             say(events, ToolLine::GlopOff.text(self.locale));
             self.plight.ucreamed = 0;
             if !self.gulp_blnd_check(events) {

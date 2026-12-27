@@ -1,7 +1,6 @@
 //! The menus of the options that have a few values (C `handler_*` of options.c). One pick
 //! sets the value; a list of bits or classes is ticked one at a time until the menu is left.
 
-use nethacked_data::achievements::VANQ_ORDERS;
 use nethacked_data::option_defaults as d;
 use nethacked_data::symbols::OBJECT_CLASS_SYMS;
 use nethacked_i18n::words::Words;
@@ -75,10 +74,11 @@ impl SimulationWorld {
         }
     }
 
-    /// A row that sets `name` to `value` and goes back.
+    /// A row that sets `name` to `value` and goes back, under the first letter of `value`.
     fn pick_row(&self, menu: &mut Menu, name: &str, value: &str, on: bool, text: &str) {
         let action = format!("s:{name}:{name}:{value}");
-        menu.row(None, format!("{} {text}", mark(on)), action);
+        let text = format!("{} {text}", mark(on));
+        menu.row(value.chars().next(), text, action);
     }
 
     // C: options.c handler_autounlock
@@ -96,7 +96,7 @@ impl SimulationWorld {
             let shown = Words::OptionValue.say(word, self.locale);
             let text = format!("{} {shown}", mark(bits & (1 << i) != 0));
             let action = format!("t:autounlock:autounlock:{value}");
-            menu.row(None, text, action);
+            menu.row(word.chars().next(), text, action);
         }
     }
 
@@ -113,7 +113,8 @@ impl SimulationWorld {
                 "t:paranoid_confirmation:paranoid_confirmation:{sign}{}",
                 p.name
             );
-            menu.row(None, format!("{} {name}: {help}", mark(on)), action);
+            let text = format!("{} {name}: {help}", mark(on));
+            menu.row(p.name.chars().next(), text, action);
         }
     }
 
@@ -125,10 +126,10 @@ impl SimulationWorld {
                 continue;
             };
             let on = picked.contains(symbol);
-            let mut types: String = picked.chars().filter(|c| *c != symbol).collect();
-            if !on {
-                types.push(symbol);
-            }
+            // C's menu gives the picked ones back in the order of its rows
+            let order = self.options.packorder.chars();
+            let ticked = order.filter(|c| picked.contains(*c) != (*c == symbol));
+            let mut types: String = ticked.collect();
             if types.is_empty() {
                 types.push('a'); // all
             }
@@ -167,19 +168,24 @@ impl SimulationWorld {
 
     // C: insight.c set_vanq_order
     fn vanquished_rows(&self, menu: &mut Menu) {
-        for (i, (letter, text, _)) in VANQ_ORDERS.iter().enumerate() {
-            let on = usize::from(self.options.vanq_sortmode) == i;
-            let text = Words::OptionValue.say(text, self.locale);
+        for (mode, letter, text) in self.vanq_order_menu(true).1 {
+            let on = self.options.vanq_sortmode == mode;
             self.pick_row(menu, "sortvanquished", &letter.to_string(), on, text);
         }
     }
 
     // C: options.c handler_whatis_coord
     fn coord_rows(&self, menu: &mut Menu) {
-        for word in ["compass", "full compass", "map", "screen", "none"] {
-            let letter = &word[..1];
+        let rows = [
+            ("c", "compass ('east' or '3s' or '2n,4w')"),
+            ("f", "full compass ('east' or '3south' or '2north,4west')"),
+            ("m", "map <x,y>"),
+            ("s", "screen [row,column]"),
+            ("n", "none (no coordinates displayed)"),
+        ];
+        for (letter, text) in rows {
             let on = self.options.whatis_coord.to_string() == letter;
-            let text = Words::OptionValue.say(word, self.locale);
+            let text = Words::OptionValue.say(text, self.locale);
             self.pick_row(menu, "whatis_coord", letter, on, text);
         }
     }

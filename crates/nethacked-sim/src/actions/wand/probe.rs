@@ -30,7 +30,6 @@ fn cinv_doname(obj: &ObjView, trapped: bool, locale: Locale) -> String {
 
 impl SimulationWorld {
     /// C `probe_monster(mtmp)`: how it is and what it carries.
-    // not modelled: display_minventory's window (M8)
     // C: zap.c probe_monster
     pub(crate) fn probe_monster(&mut self, mtmp: ActorId, events: &mut Vec<GameEvent>) {
         let at = self.attack.bhitpos.unwrap_or(self.arena.actors[mtmp].coord);

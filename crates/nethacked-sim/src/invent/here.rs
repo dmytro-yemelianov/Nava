@@ -201,10 +201,16 @@ impl SimulationWorld {
         }
         let mut window = vec![Messages::engulfer_contents(&into, blind, loc)];
         window.extend(self.minventory_lines(mon));
-        let ptr = self.ruleset.monster_for_actor(&self.arena.actors[mon]);
-        window.push(Messages::swallowed_creatures(ptr.is_some_and(digests), loc).into());
-        window.push(an(&self.self_lookat()));
+        window.extend(self.herself_inside(mon));
         window
+    }
+
+    /// The heading and the row of the hero in the window of what `mon`, her engulfer, has.
+    // C: pickup.c query_objlist (INCLUDE_HERO)
+    pub(super) fn herself_inside(&mut self, mon: ActorId) -> [String; 2] {
+        let ptr = self.ruleset.monster_for_actor(&self.arena.actors[mon]);
+        let heading = Messages::swallowed_creatures(ptr.is_some_and(digests), self.locale);
+        [heading.into(), an(&self.self_lookat())]
     }
 
     /// `look_here`, blind: the hero feels for the floor. `feature` is

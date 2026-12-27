@@ -2,7 +2,7 @@
 //! `tipcontainer_checks`), of a bag of tricks (makemon.c `bagotricks`) and of
 //! a horn of plenty (mkobj.c `hornoplenty`).
 
-use nethacked_arena::{ItemId, ItemLocation, MApType};
+use nethacked_arena::{HowLost, ItemId, ItemLocation, MApType};
 use nethacked_data::achievements::LL_ACHIEVE;
 use nethacked_data::ItemKindId as K;
 use nethacked_i18n::{capitalize_first, HornGift, Messages};
@@ -135,6 +135,7 @@ impl SimulationWorld {
         events: &mut Vec<GameEvent>,
     ) {
         if spill.highdrop {
+            self.arena.items[otmp].obj.how_lost = HowLost::Dropped;
             // might break or fall down stairs; handles altars itself
             return self.hitfloor(otmp, true, events);
         }
@@ -147,6 +148,7 @@ impl SimulationWorld {
             say(events, &format!("{}{end}", self.doname_observe(otmp)));
         }
         let before = told(events);
+        self.arena.items[otmp].obj.how_lost = HowLost::Dropped;
         self.dropy(otmp, events);
         if told(events) != before {
             spill.terse = false; // the list has been interrupted
