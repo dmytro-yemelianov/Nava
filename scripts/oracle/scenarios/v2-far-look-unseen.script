@@ -1,4 +1,5 @@
 ; v2-far-look-unseen: rndmonnam: far look at remembered monsters
+@options !autodescribe
 @turns
 @want ^word rndmonnam 
 @retry 5

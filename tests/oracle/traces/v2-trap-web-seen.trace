@@ -24,7 +24,8 @@
 # debug_flags: mongen=on hunger=off
 # seed: 4220420703
 # now: 1797163200
-# script-hash: cfa31257f3d23955
+# options: !autodescribe
+# script-hash: 82289946d680a478
 # end-St: 18/01
 # end-Dx: 12
 # end-Co: 18
@@ -125,8 +126,6 @@ menu When in this mode, you can press ESC to return to normal game mode,
 menu and pressing ? will show the key help.
 msg Move cursor to a monster, object or location:
 cmd key l
-word trapname "vibrating square" @ trap_description(pager.c:179)
-msg vibrating square
 cmd key .
-word trapname "field of caltrops" @ trap_description(pager.c:179)
-msg "        an amulet or a web (field of caltrops)
+word trapname "vibrating square" @ trap_description(pager.c:179)
+msg "        an amulet or a web (vibrating square)

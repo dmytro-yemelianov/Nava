@@ -24,7 +24,8 @@
 # debug_flags: mongen=on hunger=off
 # seed: 1101030624
 # now: 1797163200
-# script-hash: 39d4384228e0c3aa
+# options: !autodescribe
+# script-hash: 32cd53cdc9923621
 # end-St: 18/01
 # end-Dx: 15
 # end-Co: 18
@@ -126,8 +127,6 @@ menu When in this mode, you can press ESC to return to normal game mode,
 menu and pressing ? will show the key help.
 msg Move cursor to a monster, object or location:
 cmd key l
-word trapname "black hole" @ trap_description(pager.c:179)
-msg black hole
 cmd key .
-word trapname "buzzsaw trap" @ trap_description(pager.c:179)
-msg ^        a trap (buzzsaw trap)
+word trapname "black hole" @ trap_description(pager.c:179)
+msg ^        a trap (black hole)
