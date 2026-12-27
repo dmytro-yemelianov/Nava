@@ -10,12 +10,12 @@ Missing calls: observable (the callee or what it calls draws, prints or asks, so
 
 | Milestone of the file | Functions | Ported | Unported | Unported C lines | Missing calls: observable | silent |
 |---|---:|---:|---:|---:|---:|---:|
-| done | 3222 | 2811 | 411 | 10,444 | 262 | 780 |
+| done | 3222 | 2812 | 410 | 10,435 | 262 | 780 |
 | M6b | 338 | 320 | 18 | 541 | 3 | 59 |
 | M6c | 72 | 69 | 3 | 79 | 0 | 28 |
 | M8 | 214 | 130 | 84 | 2,543 | 16 | 59 |
-| ui | 1234 | 254 | 980 | 26,481 | 26 | 99 |
-| **all** | 5080 | 3584 | 1496 | 40,088 | 307 | 1025 |
+| ui | 1234 | 257 | 977 | 26,360 | 26 | 99 |
+| **all** | 5080 | 3588 | 1492 | 39,958 | 307 | 1025 |
 
 ## The plan's tree (M8b)
 
