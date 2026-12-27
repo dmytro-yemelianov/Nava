@@ -11,6 +11,29 @@ impl Messages {
         }
     }
 
+    /// The start's line of the explore mode (C's `-X`), and its key.
+    pub fn chooser_explore(on: bool, locale: Locale) -> String {
+        match locale {
+            Locale::En => format!("! - Explore mode: {}", if on { "on" } else { "off" }),
+            Locale::Uk => format!(
+                "! - Режим дослідження: {}",
+                if on {
+                    "увімкнено"
+                } else {
+                    "вимкнено"
+                }
+            ),
+        }
+    }
+
+    /// The start's line that opens the list of scores.
+    pub fn chooser_scores(locale: Locale) -> &'static str {
+        match locale {
+            Locale::En => "# - High scores",
+            Locale::Uk => "# - Таблиця рекордів",
+        }
+    }
+
     /// C `doset`'s getlin for the `fruit` option.
     // C: options.c doset_simple_menu
     pub fn chooser_fruit_prompt(locale: Locale) -> &'static str {

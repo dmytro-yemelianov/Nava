@@ -3,6 +3,7 @@
 use nethacked_agent::{Chooser, ChooserStep};
 use nethacked_data::choice::{CharacterPicks, Pick};
 use nethacked_data::ruleset::{Ruleset, RulesetRef};
+use nethacked_sim::options::PlayMode;
 use nethacked_types::Locale;
 use wasm_bindgen::prelude::*;
 
@@ -15,6 +16,8 @@ pub struct WasmChoice {
     locale: Locale,
     /// The stored options the game starts with.
     options: String,
+    /// The explore mode, which the page's start screen turns.
+    explore: bool,
 }
 
 fn step_name(step: ChooserStep) -> String {
@@ -51,6 +54,7 @@ impl WasmChoice {
             chooser,
             locale,
             options: String::new(),
+            explore: false,
         })
     }
 
@@ -79,6 +83,12 @@ impl WasmChoice {
     #[wasm_bindgen(js_name = setOptions)]
     pub fn set_options(&mut self, text: &str) {
         self.options = text.into();
+    }
+
+    /// The game starts in the explore mode (C's `-X`).
+    #[wasm_bindgen(js_name = setExplore)]
+    pub fn set_explore(&mut self, explore: bool) {
+        self.explore = explore;
     }
 
     /// Her fruit's name as typed; empty leaves C's default.
@@ -127,7 +137,12 @@ impl WasmChoice {
     ) -> Result<WasmGameSession, JsValue> {
         let locale = self.locale;
         let kept = nethacked_agent::KeptOptions::parse(&self.options);
-        let (start, refused) = kept.new_game(locale);
+        let (mut start, refused) = kept.new_game(locale);
+        // the page answers C's "Do you want a tutorial?"; a bot's session is never asked
+        start.asks_tutorial = true;
+        if self.explore {
+            start.options.playmode = PlayMode::Explore;
+        }
         let session = self.chooser.into_session_with(ruleset, ruleset_ref, start);
         let session = session.ok_or_else(|| JsValue::from_str("no character chosen"))?;
         let mut session = session.map_err(|e| JsValue::from_str(&e))?;
@@ -151,6 +166,22 @@ mod tests {
 
     fn view(c: &WasmChoice) -> Value {
         serde_json::from_str(&c.view_json()).unwrap()
+    }
+
+    /// A player is asked about the tutorial, and may start in the explore mode.
+    #[test]
+    fn a_players_game_offers_the_tutorial_and_the_explore_mode() {
+        let start = |explore| {
+            let mut c = WasmChoice::new(7, "Ann", "none", "en", "wizard").unwrap();
+            c.key("a");
+            c.set_explore(explore);
+            let mut s = c.into_session().unwrap();
+            s.start_clock_json(0.0);
+            (s.pending_question_json(), s.session.world().discover())
+        };
+        let (question, discovers) = start(false);
+        assert!(question.contains("tutorial") && !discovers, "{question}");
+        assert!(start(true).1);
     }
 
     /// The page asks in its language and starts the game it chose.

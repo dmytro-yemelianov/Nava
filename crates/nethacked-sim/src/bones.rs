@@ -114,6 +114,13 @@ impl SimulationWorld {
         self.host.bones.0.get(bonesid).map(String::as_str)
     }
 
+    /// Every bones file the game holds, by `bonesid`: what the host gave and was told to
+    /// keep, without those it was told to delete.
+    pub fn bones_files(&self) -> impl Iterator<Item = (&str, &str)> {
+        let files = self.host.bones.0.iter();
+        files.map(|(id, file)| (id.as_str(), file.as_str()))
+    }
+
     /// Makes the file of `body` and tells the host to keep it. As in C none is made
     /// where one lies: then false.
     pub fn keep_bones(

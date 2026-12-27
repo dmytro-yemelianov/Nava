@@ -8,6 +8,7 @@ import { cursorOpened, cursorKey } from './cursor.js';
 import { dirOf } from './dirs.js';
 import { moved, pickRows, windowed } from './pick-list.js';
 import { writeSave } from './saves.js';
+import { keepBones } from './bones.js';
 import { hostNow } from './clock.js';
 import { addRecord, setEndContext } from './records.js';
 import { openPages, pagesOf, queueWindows, nextPage } from './windows.js';
@@ -76,6 +77,7 @@ function replied(json, command, answers) {
   state.pending = null;
   state.cursor = null;
   keepOptions();
+  keepBones(state.session);
   if (reply.Ask) return ask(command, answers, reply.Ask);
   if (reply.Saved) return saved(reply.Saved.bytes);
   if (reply.Ended) return ended(reply.Ended);

@@ -55,6 +55,7 @@ impl AgentSession {
     #[cfg(not(target_arch = "wasm32"))]
     pub fn start_host_clock(&mut self) -> Vec<String> {
         self.host_clock = true;
+        self.world_mut().set_utc_offset(zone_offset());
         self.start_clock(local_now())
     }
 
@@ -87,6 +88,8 @@ impl AgentSession {
     pub(crate) fn replacing(mut self, old: &Self) -> Self {
         self.set_dev(old.dev());
         self.host_clock = old.host_clock;
+        let offset = old.world().utc_offset();
+        self.world_mut().set_utc_offset(offset);
         if let Some(at) = old.world().clock.now {
             self.start_clock(self.host_now().unwrap_or(at));
         }

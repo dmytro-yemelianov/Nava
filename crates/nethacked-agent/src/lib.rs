@@ -21,7 +21,8 @@ mod endpages;
 mod filters;
 pub mod getobj;
 mod here;
-pub mod host_time;
+pub mod host_store;
+mod host_time;
 pub mod jsonrpc;
 pub mod kept;
 pub mod keymap;
@@ -83,6 +84,7 @@ pub use command::{
 };
 pub use commands::{parse_action, parse_character, role_of, ActionArgs, ZAP_ENERGY};
 pub use getobj::{ask_item, Answers, Fit, ItemPick, ItemQuery};
+pub use host_store::{score_list, BonesChange, HostFiles};
 pub use jsonrpc::{handle_jsonrpc_request, run_jsonrpc_server};
 pub use kept::KeptOptions;
 pub use keymap::{

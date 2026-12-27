@@ -1,6 +1,8 @@
-//! The options kept in the terminal's folder for the next game.
+//! What the terminal keeps in its folder for the next game: the options and the bones.
 
 use std::path::{Path, PathBuf};
+
+use crate::bones_files;
 
 use nethacked_agent::{AgentSession, KeptOptions};
 use nethacked_i18n::Locale;
@@ -29,14 +31,27 @@ impl Keeper {
         self.kept.new_game(locale)
     }
 
-    /// Gives `session` the drawn options, and keeps only what changes from now on.
+    /// The folder the options are in, beside which the bones are.
+    fn dir(&self) -> Option<&Path> {
+        self.path.as_ref()?.parent()
+    }
+
+    /// Gives `session` the drawn options and the bones, and keeps only what changes from
+    /// now on.
     pub(crate) fn attach(&mut self, session: &mut AgentSession) {
+        if let Some(dir) = self.dir() {
+            bones_files::give(session, dir);
+        }
         session.set_drawn(self.kept.drawn());
         self.kept.watch(session.world());
     }
 
-    /// Writes the file if the options of `session` changed; the error's line if it cannot.
-    pub(crate) fn note(&mut self, session: &AgentSession) -> Option<String> {
+    /// Keeps the bones `session` made and deletes those it took, and writes the file if
+    /// its options changed; the error's line if it cannot.
+    pub(crate) fn note(&mut self, session: &mut AgentSession) -> Option<String> {
+        if let Some(dir) = self.dir() {
+            bones_files::keep(session, dir);
+        }
         if !self.kept.note(session.world(), session.drawn()) {
             return None;
         }
@@ -57,12 +72,12 @@ mod tests {
         let mut keeper = Keeper::load(&dir);
         let mut session = AgentSession::new(7).unwrap();
         keeper.attach(&mut session);
-        assert_eq!(keeper.note(&session), None);
+        assert_eq!(keeper.note(&mut session), None);
         assert!(!dir.join("options").exists(), "nothing set, nothing kept");
 
         assert!(session.set_option("autopickup").accepted);
         assert!(session.set_option("showexp").accepted);
-        assert_eq!(keeper.note(&session), None);
+        assert_eq!(keeper.note(&mut session), None);
 
         let mut next = Keeper::load(&dir);
         let (start, said) = next.new_game(Locale::En);

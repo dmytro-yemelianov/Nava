@@ -24,6 +24,8 @@ pub struct AgentSession {
     page_after: Vec<usize>,
     /// The `^P` ring: every step's lines.
     pub(crate) ring: MessageRing,
+    /// The bones the host has, by `bonesid`: each file's header ([`Self::bones_changes`]).
+    pub(crate) bones_held: std::collections::BTreeMap<String, String>,
     /// Year, date and record for the end of the game ([`Self::set_end_context`]).
     pub(crate) end_context: EndContext,
     /// The page of her attributes at the end of the game, and its language.
@@ -108,6 +110,7 @@ impl AgentSession {
             last_events: Vec::new(),
             page_after: Vec::new(),
             ring: MessageRing::default(),
+            bones_held: Default::default(),
             end_context: EndContext::default(),
             end_attributes: None,
             count: 0,

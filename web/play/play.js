@@ -10,10 +10,11 @@ import { draw } from './draw.js';
 import { keepOptions, storedOptions, toggleDrawn } from './options.js';
 import { pagesOf, queueWindows } from './windows.js';
 import { saves, readSave, forgetSave } from './saves.js';
-import { setEndContext, downloadDumplog } from './records.js';
+import { setEndContext, downloadDumplog, scoreLines } from './records.js';
+import { giveBones } from './bones.js';
 import { latinKey } from './layout.js';
 import { forgetSeed, startClock, packBytes } from './start.js';
-import { askFruit, choiceBegun, choiceDrop, choiceKey, choicePet, choiceRole, choiceSession, fruitTyping } from './choice.js';
+import { askFruit, toggleExplore, choiceBegun, choiceDrop, choiceKey, choicePet, choiceRole, choiceSession, fruitTyping } from './choice.js';
 import { fpCommand, fpDying, fpHallKey, fpHallShown, fpHurry, fpKey, fpSmall, fpStart, fpToggle } from './fp.js';
 import { soundKey } from './sound.js';
 import { splashKey, splashStart } from './splash.js';
@@ -44,6 +45,7 @@ async function startGame() {
     starting = false;
   }
   forgetSeed();
+  giveBones(state.session);
   // Dev mode (`?dev=1`) allows the `stage` action: session.step('stage', json).
   if (params.get('dev') === '1') state.session.setDev(true);
   setEndContext(state.session);
@@ -115,6 +117,7 @@ function continueGame(name) {
     choiceDrop();
     state.session = r.take();
     state.session.keepOptions(storedOptions());
+    giveBones(state.session);
     keepOptions();
     if (params.get('dev') === '1') state.session.setDev(true);
     setEndContext(state.session);
@@ -130,12 +133,21 @@ function continueGame(name) {
   }
 }
 
+// The list of scores over the start screen; a key turns its pages, then goes back.
+function openScores() {
+  state.overlayNext = [];
+  openPages(pagesOf(scoreLines()));
+  state.mode = 'scores';
+}
+
 // A key of the start screen: a saved game, the pet, else the choice of a character. `p` changes
 // the pet before the questions, as the hall's line says. A question the hall hides takes no key.
 function pickKey(key) {
   if (starting) return;
   if (fruitTyping()) return void choiceKey(key);
   if (key === '%') return askFruit();
+  if (key === '!') return toggleExplore();
+  if (key === '#') return openScores();
   if (key === '=' || (key === 'p' && !choiceBegun())) {
     state.pet = (state.pet + 1) % PETS.length;
     choicePet();
@@ -234,6 +246,9 @@ function onKey(e) {
   if (key === null || (key.length > 1 && !named.includes(key))) return;
   e.preventDefault();
   if (state.mode === 'pick') pickKey(key);
+  else if (state.mode === 'scores') {
+    if (!nextPage(key)) state.mode = 'pick';
+  }
   else if (state.mode === 'prev' && key === '\x10') prevMessage();
   else if (modalKey(key)) {
     /* handled */

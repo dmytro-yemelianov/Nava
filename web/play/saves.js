@@ -1,5 +1,7 @@
 // Saved games: one per hero name in localStorage, as base64 of the engine's
 // save bytes. The engine owns the format and every message about it.
+import { writeWithRoom } from './bones.js';
+
 const PREFIX = 'nethacked.save.';
 
 export function saves() {
@@ -14,12 +16,7 @@ export function saves() {
 export function writeSave(name, bytes) {
   let bin = '';
   for (const b of bytes) bin += String.fromCharCode(b);
-  try {
-    localStorage.setItem(PREFIX + name, btoa(bin));
-    return null;
-  } catch (e) {
-    return String(e.message || e);
-  }
+  return writeWithRoom(() => localStorage.setItem(PREFIX + name, btoa(bin)));
 }
 
 export function readSave(name) {

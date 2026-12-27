@@ -1,7 +1,7 @@
 // What a new game starts with: the seed, the ruleset and the clock. The choice (choice.js) and the
 // hall (hall.js) read the same seed, so one serves them all.
 import { BASE, params } from './env.js';
-import { hostNow, readZone } from './clock.js';
+import { hostNow, readZone, zoneOffset } from './clock.js';
 
 const packId = params.get('pack');
 let seed = null, pack = null;
@@ -30,5 +30,6 @@ export function packBytes() {
 // of the moon and of Friday the 13th.
 export function startClock(session) {
   readZone();
+  session.setUtcOffset(zoneOffset());
   return JSON.parse(session.startClockJson(hostNow()));
 }

@@ -21,6 +21,26 @@ pub(crate) fn updated_record(old: &str, line: &str) -> String {
 
 #[wasm_bindgen]
 impl WasmGameSession {
+    /// Gives a new or restored game a bones file the page keeps.
+    #[wasm_bindgen(js_name = giveBones)]
+    pub fn give_bones(&mut self, bonesid: &str, file: &str) {
+        self.session.give_bones(bonesid, file);
+    }
+
+    /// The bones to store and to delete since the last call, as a JSON array of
+    /// `{ bonesid, file }`; no `file` is a deletion.
+    #[wasm_bindgen(js_name = bonesChangesJson)]
+    pub fn bones_changes_json(&mut self) -> String {
+        let changes = self.session.bones_changes();
+        serde_json::to_string(&changes).unwrap_or_else(|_| "[]".into())
+    }
+
+    /// The host's zone ahead of UTC, in seconds, beside the local time it gives.
+    #[wasm_bindgen(js_name = setUtcOffset)]
+    pub fn set_utc_offset(&mut self, seconds: i32) {
+        self.session.world_mut().set_utc_offset(seconds.into());
+    }
+
     /// The tombstone year, the date (yyyymmdd) and the record file's text
     /// this game's end is ranked against (`AgentSession::set_end_context`).
     #[wasm_bindgen(js_name = setEndContext)]
@@ -35,6 +55,14 @@ impl WasmGameSession {
     pub fn set_end_time(&mut self, hhmmss: u32) {
         self.session.set_end_time(hhmmss);
     }
+}
+
+/// The lines of the list of every score of `record`, as a JSON array: what the start screen
+/// opens.
+#[wasm_bindgen(js_name = scoreList)]
+pub fn score_list(record: &str, lang: &str) -> String {
+    let lines = nethacked_agent::score_list(record, nethacked_types::Locale::parse(lang));
+    serde_json::to_string(&lines).unwrap_or_else(|_| "[]".into())
 }
 
 /// The record text with this game's line added (C `topten`'s rewrite).

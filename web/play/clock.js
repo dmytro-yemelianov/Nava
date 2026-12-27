@@ -8,4 +8,7 @@ export function readZone() {
   offset = -new Date().getTimezoneOffset() * 60;
 }
 
+// The zone's offset the clock started with, in seconds: the extended log's times are UTC.
+export const zoneOffset = () => offset;
+
 export const hostNow = () => Math.floor(Date.now() / 1000) + offset;

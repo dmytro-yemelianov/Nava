@@ -6,7 +6,7 @@
 
 use crate::app::{end_after_hangup, run, show_messages, App};
 use crate::args::{parse_args, TuiArgs};
-use crate::chargen::choose;
+use crate::chargen::{choose, StartScreen};
 use crate::keep::Keeper;
 use crossterm::{
     cursor::{Hide, Show},
@@ -18,12 +18,13 @@ use crossterm::{
 };
 use nethacked_agent::{AgentSession, Chooser};
 use nethacked_data::ruleset::{Ruleset, RulesetRef};
-use nethacked_sim::options::PlayMode;
+use nethacked_sim::options::{NewGameOptions, PlayMode};
 use std::io::{self, stdout, Stdout};
 use std::sync::Arc;
 
 mod app;
 mod args;
+mod bones_files;
 mod chargen;
 mod cursor;
 mod endgame;
@@ -179,7 +180,10 @@ fn open_session(
     save_file: &std::path::Path,
     keeper: &Keeper,
 ) -> io::Result<Start> {
-    let mode = keeper.new_game(args.locale).0.options.playmode;
+    let mode = match args.explore {
+        true => PlayMode::Explore, // C: `-X` counts for a restored game too
+        false => keeper.new_game(args.locale).0.options.playmode,
+    };
     if let Some(restored) = restore_session(ruleset.clone(), &ruleset_ref, save_file, mode)? {
         return Ok(match restored {
             Ok((session, greeting)) => Start::Play(Box::new(session), Vec::new(), greeting),
@@ -189,16 +193,33 @@ fn open_session(
     let pet = args.pet.unwrap_or_default();
     let picks = Default::default();
     let mut chooser = Chooser::new(args.seed, &args.name, pet, picks, args.locale);
-    if !choose(stdout, &mut chooser, args.locale)? {
+    let mut screen = StartScreen {
+        explore: args.explore,
+        scores: endgame::score_lines(&saves::data_dir(), args.locale),
+    };
+    if !choose(stdout, &mut chooser, &mut screen, args.locale)? {
         return Ok(Start::Left);
     }
-    let (start, refused) = keeper.new_game(args.locale);
+    let (start, refused) = players_game(keeper, args, screen.explore);
     let session = chooser.into_session_with(ruleset, ruleset_ref, start);
     let session = session.ok_or_else(|| io::Error::other("no character"))?;
     let session = session.map_err(io::Error::other)?;
     let (session, legend, mut greeting) = new_session(args, session)?;
     greeting.splice(0..0, refused);
     Ok(Start::Play(Box::new(session), legend, greeting))
+}
+
+/// The options of a game a player starts: the kept ones, and C's "Do you want a
+/// tutorial?" where it is not set; in the explore mode when she chose it. A staged game is
+/// a test's and is not asked.
+// C: allmain.c maybe_do_tutorial; unixmain.c process_options (`-X`)
+fn players_game(keeper: &Keeper, args: &TuiArgs, explore: bool) -> (NewGameOptions, Vec<String>) {
+    let (mut start, refused) = keeper.new_game(args.locale);
+    start.asks_tutorial = !(args.dev && args.stage.is_some());
+    if explore {
+        start.options.playmode = PlayMode::Explore;
+    }
+    (start, refused)
 }
 
 /// The session starts at the host's time: C says its lines of the moon and of

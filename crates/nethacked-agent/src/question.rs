@@ -233,7 +233,8 @@ impl AgentSession {
                         | Then::CannedObject { .. }
                         | Then::TravelGoal { .. }
                         | Then::Options { .. }
-                        // C: iactions.c itemactions, invent.c reroll_menu
+                        // C: iactions.c itemactions, invent.c reroll_menu, options.c ask_do_tutorial
+                        | Then::Tutorial
                         | Then::ItemActions { .. }
                         | Then::Reroll
                 ) =>

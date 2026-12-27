@@ -6,6 +6,7 @@ use nethacked_data::ruleset::{Ruleset, RulesetRef};
 use nethacked_sim::CharacterChoice;
 use tokio::sync::oneshot;
 
+use crate::host_store::HostFiles;
 use crate::naming::{DiscoveryRow, InventoryRow};
 use crate::observation::{GameObservation, TileInspection};
 use crate::{render_ascii_map, ActionArgs, AgentSession};
@@ -28,6 +29,9 @@ pub(crate) enum SessionRequest {
         respond: oneshot::Sender<Result<TileInspection, String>>,
     },
     Ruleset(oneshot::Sender<Arc<Ruleset>>),
+    /// The bones and the record the game holds.
+    Files(oneshot::Sender<HostFiles>),
+    GiveFiles(HostFiles, oneshot::Sender<()>),
     /// A text action by name, parsed by the session (`parse_named`: the
     /// hero's spot, an item by carried index), then stepped.
     Step {
@@ -122,6 +126,8 @@ fn run_session(mut session: AgentSession, rx: std::sync::mpsc::Receiver<SessionR
             SessionRequest::InspectTile { x, y, respond } => {
                 let _ = respond.send(session.inspect_tile(x, y));
             }
+            SessionRequest::Files(respond) => drop(respond.send(session.files())),
+            SessionRequest::GiveFiles(f, respond) => give_files(&mut session, &f, respond),
             SessionRequest::Ruleset(respond) => {
                 let _ = respond.send(Arc::clone(&session.world().ruleset));
             }
@@ -159,4 +165,9 @@ fn run_session(mut session: AgentSession, rx: std::sync::mpsc::Receiver<SessionR
             }
         }
     }
+}
+
+fn give_files(session: &mut AgentSession, files: &HostFiles, respond: oneshot::Sender<()>) {
+    session.give_files(files);
+    let _ = respond.send(());
 }
