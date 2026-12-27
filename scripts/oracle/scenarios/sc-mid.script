@@ -1,0 +1,18 @@
+; sc-mid: between two entries
+@end
+@state
+@cap 800
+@want You made the top ten list
+@nowizard
+@magic
+@record mid.record
+setup
+probe
+log on
+key .
+yn-default y
+key .
+key z
+yn $
+yn .
+repeat 40 key \s

@@ -1,0 +1,22 @@
+; sc-explore: explore mode takes no entry
+@end
+@state
+@cap 800
+@want Since you were in discover mode
+@nowizard
+@magic
+@record others.record
+setup
+probe
+log on
+key .
+yn-default y
+key .
+key #
+ext exploremode
+yn y
+key z
+yn $
+yn .
+yn y
+repeat 40 key \s

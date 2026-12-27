@@ -1,0 +1,217 @@
+# scenario: sc-plname-long
+# role: Valkyrie
+# race: human
+# gender: female
+# align: neutral
+# St: 18/03
+# Dx: 11
+# Co: 17
+# In: 10
+# Wi: 7
+# Ch: 9
+# hp: 16
+# hpmax: 16
+# pw: 2
+# pwmax: 2
+# xl: 1
+# exp: 0
+# dlvl: 1
+# nutrition: 900
+# moves: 1
+# luck: 0
+# encumbrance: Unencumbered
+# setup: sc-plname-long.lua
+# debug_flags: mongen=on hunger=off
+# seed: 3663097062
+# now: 1797163200
+# record-1: 5.0.0 9000 0 3 3 0 16 1 20260101 20250101 1000 Wiz Hum Mal Neu Hero0,killed by a newt
+# record-2: 5.0.0 8900 0 3 3 0 16 1 20260101 20250101 1001 Sam Hum Fem Neu Hero1,killed by a newt
+# record-3: 5.0.0 8800 0 3 3 0 16 1 20260101 20250101 1002 Pri Hum Mal Neu Hero2,killed by a newt
+# record-4: 5.0.0 8700 0 3 3 0 16 1 20260101 20250101 1003 Kni Hum Fem Neu Hero3,killed by a newt
+# record-5: 5.0.0 8600 0 3 3 0 16 1 20260101 20250101 1004 Tou Hum Mal Neu Hero4,killed by a newt
+# record-6: 5.0.0 8500 0 3 3 0 16 1 20260101 20250101 1005 Rog Hum Fem Neu Hero5,killed by a newt
+# record-7: 5.0.0 8400 0 3 3 0 16 1 20260101 20250101 1006 Mon Hum Mal Neu Hero6,killed by a newt
+# record-8: 5.0.0 8300 0 3 3 0 16 1 20260101 20250101 1007 Ran Hum Fem Neu Hero7,killed by a newt
+# record-9: 5.0.0 8200 0 3 3 0 16 1 20260101 20250101 1008 Bar Hum Mal Neu Hero8,killed by a newt
+# record-10: 5.0.0 8100 0 3 3 0 16 1 20260101 20250101 1009 Hea Hum Fem Neu Hero9,killed by a newt
+# record-11: 5.0.0 8000 0 3 3 0 16 1 20260101 20250101 1010 Arc Hum Mal Neu Hero10,killed by a newt
+# record-from: names.record
+# script-hash: 01690d4729dd8d35
+level begin dnum=0 dlevel=1 depth=1 ledger=1 cols=80 rows=21 nroom=0 flags={"noteleport":0,"hardfloor":0,"nommap":0,"shortsighted":0,"has_temple":0,"has_shop":0,"has_vault":0,"has_zoo":0,"has_court":0,"has_morgue":0,"has_beehive":0,"has_barracks":0,"has_swamp":0,"has_town":0,"sokoban_rules":0,"is_maze_lev":0,"is_cavernous_lev":0,"arboreal":0,"rndmongen":0,"deathdrops":1,"graveyard":0,"noautosearch":0,"fumaroles":0,"stormy":0,"temperature":0,"nfountains":0,"nsinks":0,"debug_mongen":0} special={"rogue":0,"water":0,"air":0,"fire":0,"earth":0,"astral":0,"stronghold":0,"knox":0,"medusa":0,"oracle":0,"valley":0,"sanctum":0,"wiz1":0,"bigroom":0,"juiblex":0,"mineend":0,"sokoban":0,"endgame":0,"hell":0,"quest":0,"mines":0,"wtower":0,"vtower":0,"invocation":0}
+level looks 97:99 98:100 99:98 100:97 146:149 149:146 159:160 160:162 161:159 162:161 166:169 167:168 168:167 169:170 170:171 171:166 173:191 174:179 175:192 176:193 177:183 178:182 179:184 180:173 181:180 182:187 183:181 184:186 185:174 186:178 187:185 188:175 189:197 190:195 191:200 192:188 193:194 194:199 195:177 196:176 197:190 198:196 199:189 200:198 201:210 202:204 203:209 204:208 205:203 206:205 207:201 208:211 209:206 210:202 211:207 297:304 298:311 299:310 300:309 301:313 302:314 303:297 304:303 305:319 306:312 307:308 308:300 309:317 310:307 311:315 312:298 313:301 314:299 315:306 317:305 319:320 320:302 323:324 324:360 325:336 326:347 327:332 328:339 329:337 330:345 331:335 332:323 333:334 334:331 335:361 336:353 337:341 338:357 339:327 340:352 341:350 343:340 344:329 345:355 346:328 347:354 348:359 349:326 350:338 352:343 353:362 354:325 355:363 356:330 357:333 359:356 360:349 361:346 362:348 363:344 366:389 367:387 368:394 369:374 370:401 371:381 372:398 373:399 374:382 375:406 376:368 377:391 379:371 380:383 381:390 382:386 383:375 384:392 386:376 387:388 388:367 389:397 390:373 391:395 392:372 393:400 394:384 395:379 396:377 397:396 398:404 399:403 400:405 401:393 402:369 403:366 404:402 405:370 406:380 410:419 411:420 412:436 413:411 414:413 415:418 416:429 417:434 418:427 419:415 420:431 421:433 422:414 423:416 424:421 425:435 426:430 427:426 429:417 430:424 431:437 432:425 433:422 434:410 435:412 436:423 437:432 446:443 448:443 457:443 479:480 480:479
+level row 0 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 1 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 2 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 3 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 4 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 5 typ=20202P{8}2V2P{68}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000008{8}3/20{68}00 roomno=00{80}
+level row 6 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 7 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 8 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 9 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 10 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 11 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 12 typ=20202P{77}20 flags=0O0800{30}0100{46}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 13 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 14 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 15 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 16 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 17 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 18 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 19 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 20 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level doors n=0
+level dest updest=[10,5,10,5,-1,-1,-1,-1] dndest=[10,5,10,5,-1,-1,-1,-1]
+level stair 32,12 up=1 ladder=0 to=7,5 traversed=0
+level floor
+level regions n=0 list=[]
+level timers n=0 list=[]
+sq 10 5 typ=31 flags=0 lit=1 engr={"text":"Old","type":6,"guardobjects":0,"nowipeout":0,"time":0}
+hero x=10 y=5 dnum=0 dlevel=1 hp=16 hpmax=16 ulevel=1 str=21 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=54 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=0 ux0=53 uy0=3 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=2 uenmax=2 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 multi=0 mon_moving=0 int=10 wis=7 dex=11 con=17 cha=9 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[2,0,0,352321536]] track={"cnt":0,"pnt":0,"sq":[]} spells=[] skills=[[1,2,4,20],[3,1,4,0],[4,1,3,0],[5,1,3,0],[6,1,3,0],[7,1,4,0],[8,1,4,0],[9,1,2,0],[14,1,4,0],[15,1,2,0],[16,1,3,0],[17,2,4,20],[18,1,2,0],[19,1,3,0],[21,1,2,0],[28,1,2,0],[33,1,2,0],[35,1,4,0],[36,1,3,0],[37,1,3,0]] weaponslots=0 skillsadvanced=0 mh=0 mhmax=0 mtimedone=0 ulevelmax=1 macurr=[0,0,0,0,0,0] mamax=[0,0,0,0,0,0] amax=[21,10,7,11,17,9] uhpinc=[16] ueninc=[2] uspellprot=0 usptime=0 uspmtime=0 ugifts=0 lastinvnr=0 umconf=0 pack=[{"o_id":53,"otyp":259,"quan":1,"spe":0,"corpsenm":-1,"owt":100,"age":1,"invlet":97}]
+cmd key .
+rng rn2(70)=10 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(73)=30 @moveloop_core allmain.c:360
+cmd key .
+rng rn2(70)=46 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(73)=4 @moveloop_core allmain.c:360
+cmd key a
+ask What do you want to use or apply? [a or ?*]
+cmd yn a
+msg You now wield a pick-axe.
+rng rn2(70)=20 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(73)=55 @moveloop_core allmain.c:360
+ask In what direction do you want to dig? [>]
+cmd yn >
+msg You start digging downward.
+rng rn2(70)=15 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(73)=3 @moveloop_core allmain.c:360
+rng rn2(5)=4 @dig dig.c:366
+rng rn2(70)=24 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(73)=50 @moveloop_core allmain.c:360
+rng rn2(5)=3 @dig dig.c:366
+rng rn2(70)=45 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(73)=54 @moveloop_core allmain.c:360
+rng rn2(5)=3 @dig dig.c:366
+rng rn2(70)=8 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(73)=0 @moveloop_core allmain.c:360
+rng rnd(3)=3 @moveloop_core allmain.c:361
+rng rn2(5)=4 @dig dig.c:366
+msg You dig a pit in the floor.
+msg The headstone falls into the pit!
+rng rn2(4)=3 @digactualhole dig.c:739
+rng rn2(2)=1 @exercise attrib.c:509
+rng rn2(5)=0 @dig_up_grave dig.c:1058
+msg You unearth a corpse.
+rng rnd(2)=1 @next_ident mkobj.c:521
+rng rn2(3)=2 @rndmonst_adj makemon.c:1716
+rng rn2(4)=2 @rndmonst_adj makemon.c:1716
+rng rn2(5)=1 @rndmonst_adj makemon.c:1716
+rng rn2(7)=5 @rndmonst_adj makemon.c:1716
+rng rn2(8)=0 @rndmonst_adj makemon.c:1716
+rng rn2(11)=7 @rndmonst_adj makemon.c:1716
+rng rn2(15)=13 @rndmonst_adj makemon.c:1716
+rng rn2(16)=13 @rndmonst_adj makemon.c:1716
+rng rn2(21)=5 @rndmonst_adj makemon.c:1716
+rng rn2(2)=1 @mksobj mkobj.c:1222
+rng rnz(10)=11 @start_corpse_timeout mkobj.c:1413
+rng rnd(10)=6 @get_rnd_toptenentry topten.c:1395
+rng rnz(10)=6 @start_corpse_timeout mkobj.c:1413
+rng rn2(70)=37 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(73)=54 @moveloop_core allmain.c:360
+cmd key .
+rng rn2(70)=56 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(19)=11 @exercise attrib.c:509
+rng rn2(73)=1 @moveloop_core allmain.c:360
+cmd key .
+rng rn2(70)=15 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(73)=5 @moveloop_core allmain.c:360
+cmd key .
+rng rn2(70)=50 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(73)=38 @moveloop_core allmain.c:360
+cmd key .
+rng rn2(70)=9 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(73)=42 @moveloop_core allmain.c:360
+rng rn2(31)=7 @moveloop_core allmain.c:415
+cmd key :
+msg There is a pit here.
+msg You see here a rogue corpse named Hero5.
+cmd key \s
+msg Unknown command ' '.
+cmd key \s
+msg Unknown command ' '.
+cmd key \s
+msg Unknown command ' '.
+cmd key \s
+msg Unknown command ' '.
+cmd key \s
+msg Unknown command ' '.
+cmd key \s
+msg Unknown command ' '.
+cmd key \s
+msg Unknown command ' '.
+cmd key \s
+msg Unknown command ' '.
+cmd key \s
+msg Unknown command ' '.
+cmd key \s
+msg Unknown command ' '.
+cmd key \s
+msg Unknown command ' '.
+cmd key \s
+msg Unknown command ' '.
+cmd key \s
+msg Unknown command ' '.
+cmd key \s
+msg Unknown command ' '.
+cmd key \s
+msg Unknown command ' '.
+cmd key \s
+msg Unknown command ' '.
+cmd key \s
+msg Unknown command ' '.
+cmd key \s
+msg Unknown command ' '.
+cmd key \s
+msg Unknown command ' '.
+cmd key \s
+msg Unknown command ' '.
+cmd key \s
+msg Unknown command ' '.
+cmd key \s
+msg Unknown command ' '.
+cmd key \s
+msg Unknown command ' '.
+cmd key \s
+msg Unknown command ' '.
+cmd key \s
+msg Unknown command ' '.
+cmd key \s
+msg Unknown command ' '.
+cmd key \s
+msg Unknown command ' '.
+cmd key \s
+msg Unknown command ' '.
+cmd key \s
+msg Unknown command ' '.
+cmd key \s
+msg Unknown command ' '.
+cmd key \s
+msg Unknown command ' '.
+cmd key \s
+msg Unknown command ' '.
+cmd key \s
+msg Unknown command ' '.
+cmd key \s
+msg Unknown command ' '.
+cmd key \s
+msg Unknown command ' '.
+cmd key \s
+msg Unknown command ' '.
+cmd key \s
+msg Unknown command ' '.
+cmd key \s
+msg Unknown command ' '.
+cmd key \s
+msg Unknown command ' '.
+cmd key \s
+msg Unknown command ' '.

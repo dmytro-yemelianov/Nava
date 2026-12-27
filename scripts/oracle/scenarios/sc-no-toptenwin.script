@@ -1,0 +1,19 @@
+; sc-no-toptenwin: the list is printed, not shown in a window
+@end
+@state
+@cap 800
+@want ^msg .*Points
+@nowizard
+@magic
+@record others.record
+@options !toptenwin
+setup
+probe
+log on
+key .
+yn-default y
+key .
+key z
+yn $
+yn .
+repeat 40 key \s

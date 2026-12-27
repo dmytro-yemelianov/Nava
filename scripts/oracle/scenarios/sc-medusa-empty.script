@@ -1,0 +1,16 @@
+; sc-medusa-empty: Medusa's statues with an empty list
+@end
+@state
+@cap 800
+@want cmd mklv medusa
+@nowizard
+@magic
+@retry 3
+setup
+probe
+log on
+key .
+yn-default y
+key .
+mklv medusa
+repeat 40 key \s
