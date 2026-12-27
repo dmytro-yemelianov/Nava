@@ -173,6 +173,7 @@ mod m8a_pages_tests;
 mod m8a_vanquished_tests;
 mod m8a_y1_tests;
 mod m8a_y3_tests;
+mod m8b_again_tests;
 mod m8b_asks_tests;
 mod m8b_drop_tests;
 mod m8b_final_tests;

@@ -18,16 +18,16 @@ use pack_hero::{act, carry_spe, hero, index, lines, new_object};
 
 const HERE: Coord = Coord::new_unchecked(10, 5);
 
-fn answer(w: &mut SimulationWorld, reply: Reply) -> Vec<String> {
+pub(crate) fn answer(w: &mut SimulationWorld, reply: Reply) -> Vec<String> {
     act(w, ActionAst::Answer(reply))
 }
 
-fn text(w: &mut SimulationWorld, line: &str) -> Vec<String> {
+pub(crate) fn text(w: &mut SimulationWorld, line: &str) -> Vec<String> {
     answer(w, Reply::Text(line.into()))
 }
 
 /// The prompt of the question that waits; empty if there is none.
-fn asked(w: &SimulationWorld) -> String {
+pub(crate) fn asked(w: &SimulationWorld) -> String {
     w.pending_question().map_or_else(String::new, |q| q.text)
 }
 
@@ -44,14 +44,14 @@ fn deed(w: &mut SimulationWorld, id: ItemId, word: &str) -> Vec<String> {
     pick(w, word, 0)
 }
 
-fn known(w: &mut SimulationWorld, kind: K, buc: Buc, spe: i8) -> ItemId {
+pub(crate) fn known(w: &mut SimulationWorld, kind: K, buc: Buc, spe: i8) -> ItemId {
     let id = carry_spe(w, kind, buc, spe);
     w.set_oc_name_known(kind, true);
     w.arena.items[id].obj.bknown = true;
     id
 }
 
-fn loaded(w: &SimulationWorld) -> SimulationWorld {
+pub(crate) fn loaded(w: &SimulationWorld) -> SimulationWorld {
     serde_json::from_str(&serde_json::to_string(w).unwrap()).unwrap()
 }
 

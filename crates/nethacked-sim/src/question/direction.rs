@@ -298,3 +298,14 @@ impl SimulationWorld {
         }
     }
 }
+
+/// C `gc.Cmd.dirchars` for a queued direction.
+pub(crate) fn dir_key(dx: i8, dy: i8, dz: i8) -> String {
+    let flat = (i32::from(dx), i32::from(dy));
+    match (dz, DIRS.iter().position(|d| (d.0, d.1) == flat)) {
+        (1.., _) => ">".into(),
+        (..=-1, _) => "<".into(),
+        (0, Some(nth)) if nth < DIR_KEYS.len() => DIR_KEYS[nth].to_string(),
+        _ => ".".into(),
+    }
+}
