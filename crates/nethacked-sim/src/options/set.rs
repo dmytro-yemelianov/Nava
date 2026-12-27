@@ -96,6 +96,19 @@ impl NewGameOptions {
 
     /// [`Self::set`] with the complaints in `locale`.
     pub fn set_in(&mut self, text: &str, locale: Locale) -> SetOutcome {
+        self.read(text.rsplit(','), locale)
+    }
+
+    /// Sets one statement, whose value may hold a comma.
+    pub fn set_statement_in(&mut self, text: &str, locale: Locale) -> SetOutcome {
+        self.read([text], locale)
+    }
+
+    fn read<'a>(
+        &mut self,
+        statements: impl IntoIterator<Item = &'a str>,
+        locale: Locale,
+    ) -> SetOutcome {
         let mut out = SetOutcome::new(true, locale);
         let mut store = Store {
             options: &mut self.options,
@@ -104,7 +117,7 @@ impl NewGameOptions {
             initial: true,
             told: true,
         };
-        for statement in text.rsplit(',') {
+        for statement in statements {
             parse(&mut store, statement, &mut out);
         }
         out

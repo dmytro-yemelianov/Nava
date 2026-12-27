@@ -4,7 +4,7 @@ import { wasm, LANG } from './env.js';
 import { state } from './state.js';
 import { keepOptions } from './options.js';
 import { COLS, ROWS, STR } from './strings.js';
-import { cursorStart, cursorKey } from './cursor.js';
+import { cursorOpened, cursorKey } from './cursor.js';
 import { dirOf } from './dirs.js';
 import { moved, pickRows, windowed } from './pick-list.js';
 import { writeSave } from './saves.js';
@@ -55,7 +55,18 @@ const kindName = (kind) => (typeof kind === 'string' ? kind : Object.keys(kind)[
 // Run a command with the answers so far, then show the reply.
 export function run(command, answers = []) {
   state.session.setTime(hostNow()); // C reads the clock as it plays
-  const out = JSON.parse(state.session.command_json(JSON.stringify(command), JSON.stringify(answers), COLS));
+  const out = state.session.command_json(JSON.stringify(command), JSON.stringify(answers), COLS);
+  replied(out, command, answers);
+}
+
+// Space: the engine says whether it waits or is no command (C rest_on_space).
+export function spaceKey(wait) {
+  state.session.setTime(hostNow());
+  replied(state.session.spaceKey(COLS), wait, []);
+}
+
+function replied(json, command, answers) {
+  const out = JSON.parse(json);
   if (out.error) {
     state.message = out.error;
     return;
@@ -159,9 +170,9 @@ function saved(bytes) {
   state.mode = 'saved';
 }
 
-function ask(command, answers, prompt) {
-  const kind = kindName(prompt.kind);
-  if (kind === 'Position') cursorStart(prompt.id);
+function ask(command, answers, asked) {
+  const kind = kindName(asked.kind);
+  const prompt = kind === 'Position' ? cursorOpened(asked) : asked;
   if (kind === 'Page') openPages(pagesOf(prompt.kind.Page.lines, prompt.text ? [prompt.text, ''] : []));
   state.mode = 'prompt';
   state.pending = { command, answers, prompt, kind, text: '', count: '' };

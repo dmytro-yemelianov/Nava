@@ -206,8 +206,8 @@ impl AgentSession {
         }
         if w.uquiver().is_none() && !returns {
             if w.fireassist(Direction::None).is_some() {
-                // C queues `x`, then `f`, which applies the polearm
-                return Ok(Plan::Act(ActionAst::Swap));
+                // C queues `x` and `f` (which applies the polearm), as the engine does
+                return Ok(Plan::Act(ActionAst::Fire(Direction::None)));
             }
             match self.ready_to_fire(answers)? {
                 Ok(Ready::Hands) => return Ok(Plan::Act(ActionAst::QuiverEmpty)),

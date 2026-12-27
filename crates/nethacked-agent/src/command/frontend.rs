@@ -8,6 +8,7 @@ use nethacked_sim::GameEvent;
 
 use crate::command::{Command, Reply};
 use crate::kept::{KeptOptions, DRAWN};
+use crate::messages::step_paged_messages;
 use crate::session::AgentSession;
 
 impl AgentSession {
@@ -94,11 +95,20 @@ impl AgentSession {
     }
 
     /// The options of the game this session is reset into: those set by name, then `more`,
-    /// which may set what C takes only at the start. `Err` is the setter's complaint.
+    /// which may set what C takes only at the start. `Err` is the setter's complaint of a
+    /// statement of `more` it refuses; those kept were accepted and refuse no reset.
     pub fn next_options(&self, more: &[String]) -> Result<(NewGameOptions, KeptOptions), String> {
+        let locale = self.world().locale;
         let mut named = self.named.clone();
-        more.iter().for_each(|statement| named.push(statement));
-        let (start, refused) = named.new_game(self.world().locale);
+        let (mut start, _) = named.new_game(locale);
+        let mut refused = Vec::new();
+        for statement in more {
+            let outcome = KeptOptions::read_line(&mut start, statement.trim(), locale);
+            if !outcome.accepted {
+                refused.extend(outcome.messages);
+            }
+            named.push(statement);
+        }
         match refused.is_empty() {
             true => Ok((start, named)),
             false => Err(refused.join(" ")),
@@ -117,6 +127,9 @@ impl AgentSession {
         if self.world().options.rest_on_space {
             return self.command(Command::Wait, &[]);
         }
+        // C: cmd.c rhack ends a bad command with no count and no prefix
+        self.count = 0;
+        self.menu_prefix = false;
         let line = Messages::unknown_command(" ", self.world().locale);
         self.remember_lines(std::slice::from_ref(&line));
         self.set_last_events(Vec::new());
@@ -139,14 +152,59 @@ impl AgentSession {
         pages.flatten().collect()
     }
 
-    /// The key a direction was asked for and that names none.
+    /// What C says of the key a direction was asked for and that names none.
     // C: cmd.c getdir
-    pub(crate) fn stray_direction(&mut self, key: &str) -> Reply {
+    pub(crate) fn stray_direction(&mut self, key: &str) -> Vec<GameEvent> {
         let mut events = Vec::new();
         self.world_mut().no_direction(key, false, &mut events);
+        events
+    }
+
+    /// The lines of `events` into the `^P` ring.
+    pub(crate) fn remember_events(&mut self, events: &[GameEvent]) {
+        let world = self.world();
+        let lines = step_paged_messages(events, world.player_id, world.locale).0;
+        self.remember_lines(&lines);
+    }
+
+    /// `reply`, what the command then did as for a cancel, with the line or the window of
+    /// [`Self::stray_direction`] before it, or `after` it.
+    pub(crate) fn with_stray(
+        &mut self,
+        mut said: Vec<GameEvent>,
+        reply: Reply,
+        after: bool,
+    ) -> Reply {
+        let world = self.world();
+        let (mut lines, mut pages) = step_paged_messages(&said, world.player_id, world.locale);
+        let (mut events, mut messages, mut page_after) = match reply {
+            Reply::Done {
+                events, messages, ..
+            } => (events, messages, self.page_after().to_vec()),
+            // the refusal is a line after it
+            Reply::Refused { message } => {
+                let message: Vec<String> = (!message.is_empty())
+                    .then_some(message)
+                    .into_iter()
+                    .collect();
+                self.remember_lines(&message);
+                (Vec::new(), message, Vec::new())
+            }
+            other => return other,
+        };
+        if after {
+            self.remember_events(&said);
+            page_after.extend(pages.iter().map(|n| messages.len() + n));
+            messages.append(&mut lines);
+            events.append(&mut said);
+        } else {
+            pages.extend(page_after.iter().map(|n| lines.len() + n));
+            lines.append(&mut messages);
+            said.append(&mut events);
+            (events, messages, page_after) = (said, lines, pages);
+        }
         self.set_last_events(events);
-        let messages = self.said();
-        self.remember_lines(&messages);
+        self.set_page_after(page_after);
         Reply::Done {
             events: self.last_events.clone(),
             messages,

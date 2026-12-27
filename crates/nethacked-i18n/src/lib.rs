@@ -118,6 +118,7 @@ pub use monster_lines::{ForYou, Honorific, PriceFor, UsageFee};
 pub use monster_lines::{
     Futile, GrabTarget, HiddenUnder, HitVerb, Lunge, MimicLook, MmVerb, Smile, SwingVerb, WildMiss,
 };
+pub use monster_lines::{GetposGoal, MovedWhere, Tip, WallLine}; // `mention_walls`, the tips (M8b W1)
 pub use monster_lines::{GodRoar, GuardSays, PriestThanks, VaultLine};
 pub use monster_lines::{
     HeldByPet, LeashLine, LeashedTo, MagicSound, NoLeash, WhistleLine, Whistled,
@@ -128,7 +129,6 @@ pub use monster_lines::{LevelSound, MonDoes, MonSays, VaultSound};
 pub use monster_lines::{LoreLine, Telling};
 pub use monster_lines::{MonLeavesBy, SurfaceBy, TeleLack};
 pub use monster_lines::{MonSelfTouch, SelfTouch, Warmth};
-pub use monster_lines::{MovedWhere, Tip, WallLine}; // `mention_walls`, the tips (M8b W1)
 pub use monster_lines::{OverviewFeatures, OverviewNote, OverviewWay}; // the overview (V1)
 pub use monster_lines::{PlayMode, Riff, ShakenPlace, Topples}; // music (U1)
 pub use monster_lines::{Plucks, RiderLine}; // a rider

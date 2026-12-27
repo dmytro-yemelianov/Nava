@@ -319,7 +319,11 @@ fn show_prev_messages(stdout: &mut Stdout, app: &mut App) -> io::Result<()> {
 }
 
 /// Ask one prompt on the top line until a key (or a line) answers it.
-pub(crate) fn ask_answer(stdout: &mut Stdout, app: &App, prompt: &Prompt) -> io::Result<Answer> {
+pub(crate) fn ask_answer(
+    stdout: &mut Stdout,
+    app: &mut App,
+    prompt: &Prompt,
+) -> io::Result<Answer> {
     match &prompt.kind {
         PromptKind::Text => {
             let line = read_line(stdout, app, &prompt.text)?;
@@ -403,9 +407,14 @@ pub(crate) fn ask_key(stdout: &mut Stdout, app: &App, prompt: &Prompt) -> io::Re
 }
 
 /// C `getpos` of a command's prompt.
-fn ask_position(stdout: &mut Stdout, app: &App, prompt: &Prompt) -> io::Result<Answer> {
+fn ask_position(stdout: &mut Stdout, app: &mut App, prompt: &Prompt) -> io::Result<Answer> {
     let start = app.session.cursor_start(&prompt.id);
-    let picked = pick_position(stdout, app, &prompt.text, start)?;
+    let mut text = prompt.text.clone();
+    if let Some(tip) = app.session.cursor_tip(&prompt.id, &text) {
+        show_page(stdout, &tip.window, &app.session.more_label())?;
+        text = tip.line;
+    }
+    let picked = pick_position(stdout, app, &text, start)?;
     Ok(picked.map_or(Answer::Cancel, Answer::Position))
 }
 

@@ -49,12 +49,6 @@ impl WasmGameSession {
         self.session.draws(name)
     }
 
-    /// Whether Space waits (C `rest_on_space`); else it is no command.
-    #[wasm_bindgen(js_name = restsOnSpace)]
-    pub fn rests_on_space(&self) -> bool {
-        self.session.world().options.rest_on_space
-    }
-
     /// `{"legend": [..], "greeting": [..]}` of a new game; both are empty while she may
     /// still be made again.
     // C: allmain.c newgame

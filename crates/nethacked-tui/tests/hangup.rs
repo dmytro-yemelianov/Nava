@@ -442,3 +442,18 @@ fn a_failed_save_exits_1_when_stderr_is_the_closed_terminal_too() {
     assert_eq!(code, Some(1));
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+// C: getpos.c getpos; hack.c handle_tip
+#[test]
+fn the_first_cursor_opens_behind_the_tip_of_it() {
+    let dir = test_dir("tip", Hup::Default);
+    let Some(mut client) = Client::start(&dir, Hup::Default, &BASE) else {
+        return;
+    };
+    client.wait_for("T:1");
+    client.send(";");
+    client.wait_for("Tip: Farlooking or selecting a map location");
+    client.wait_for("and pressing ? will show the key help.");
+    client.send(" ");
+    client.wait_for("Move cursor to a monster, object or location:");
+}

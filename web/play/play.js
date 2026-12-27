@@ -5,7 +5,7 @@
 import { wasm, term, pixel, params, LANG } from './env.js';
 import { state } from './state.js';
 import { COLS, STR, ROLES, PETS } from './strings.js';
-import { moreKey, overKey, commandOf, itemList, showPages, openPages, nextPage, arrowKey, keyLabel, runCommand, askPending, promptKey, runNamed, extKey, startExt, prevMessage } from './prompt.js';
+import { moreKey, overKey, commandOf, itemList, showPages, openPages, nextPage, arrowKey, keyLabel, runCommand, askPending, promptKey, runNamed, spaceKey, extKey, startExt, prevMessage } from './prompt.js';
 import { draw } from './draw.js';
 import { keepOptions, storedOptions, toggleDrawn } from './options.js';
 import { pagesOf, queueWindows } from './windows.js';
@@ -158,7 +158,7 @@ function playKey(key) {
   state.message = '';
   const cmd = commandOf(key);
   // C binds Space to nothing unless rest_on_space makes it wait
-  if (key === ' ' && state.session.restsOnSpace()) runCommand(commandOf('.'));
+  if (key === ' ') spaceKey(commandOf('.'));
   else if (!cmd && key === '#') startExt();
   else if (cmd) fpCommand(cmd, () => runCommand(cmd), draw);
   else if (key !== 'Escape') state.message = STR.unknown(keyLabel(key));

@@ -1,7 +1,7 @@
 //! The options a frontend keeps for the next game: statements of C's config file, one a
 //! line. The engine's setter reads them; the few that only draw the screen are read here.
 
-use nethacked_sim::options::{option_of, NewGameOptions};
+use nethacked_sim::options::{option_of, NewGameOptions, SetOutcome};
 use nethacked_sim::SimulationWorld;
 use nethacked_types::Locale;
 
@@ -49,9 +49,27 @@ impl KeptOptions {
         }
     }
 
-    /// Keeps `statement` as it stands.
+    /// Keeps `statement` as it stands, in place of the earlier ones of its option when
+    /// they add nothing to it.
     pub fn push(&mut self, statement: &str) {
-        self.lines.push(statement.trim().to_string());
+        let statement = statement.trim().to_string();
+        let same = |line: &String| match (option_of(&statement), drawn_statement(&statement)) {
+            (Some(name), _) => option_of(line) == Some(name),
+            (None, Some((name, _))) => drawn_statement(line).is_some_and(|(n, _)| n == name),
+            (None, None) => false,
+        };
+        let others = self.lines.iter().filter(|l| !same(l)).cloned();
+        let mut alone = Self {
+            lines: others.collect(),
+            ..Self::default()
+        };
+        alone.lines.push(statement.clone());
+        self.lines.push(statement);
+        // some values add to what was set: then the earlier lines stay
+        let options = |k: &Self| (k.new_game(Locale::En).0, k.drawn());
+        if options(&alone) == options(self) {
+            self.lines = alone.lines;
+        }
     }
 
     pub fn text(&self) -> String {
@@ -63,18 +81,25 @@ impl KeptOptions {
     pub fn new_game(&self, locale: Locale) -> (NewGameOptions, Vec<String>) {
         let mut start = NewGameOptions::default();
         let mut said = Vec::new();
-        for line in self.lines.iter().filter(|l| drawn_statement(l).is_none()) {
-            // typed: the statement of a config file, cfgfiles.c cnf_line_AUTOPICKUP_EXCEPTION
-            let exception = line
-                .strip_prefix("autopickup_exception")
-                .and_then(|rest| rest.trim_start().strip_prefix([':', '=']));
-            let outcome = match exception {
-                Some(mapping) => start.add_exception_in(mapping.trim(), locale),
-                None => start.set_in(line, locale),
-            };
-            said.extend(outcome.messages);
+        for line in &self.lines {
+            said.extend(Self::read_line(&mut start, line, locale).messages);
         }
         (start, said)
+    }
+
+    /// Sets one kept line in `start`; a drawn option's is read by [`Self::drawn`].
+    pub(crate) fn read_line(start: &mut NewGameOptions, line: &str, locale: Locale) -> SetOutcome {
+        if drawn_statement(line).is_some() {
+            return SetOutcome::done();
+        }
+        // typed: the statement of a config file, cfgfiles.c cnf_line_AUTOPICKUP_EXCEPTION
+        let exception = line
+            .strip_prefix("autopickup_exception")
+            .and_then(|rest| rest.trim_start().strip_prefix([':', '=']));
+        match exception {
+            Some(mapping) => start.add_exception_in(mapping.trim(), locale),
+            None => start.set_statement_in(line, locale),
+        }
     }
 
     /// The values of the drawn options.

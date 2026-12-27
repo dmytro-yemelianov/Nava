@@ -89,6 +89,7 @@ pub use keymap::{
     command_for_key, command_for_name, command_help, default_keymap, direction_for_key,
     unknown_command_text,
 };
+pub use look::CursorTip;
 pub use mcp::{handle_mcp_request, run_mcp_server};
 pub use menus::window::{MenuStep, MenuWindow};
 pub use messages::{messages_for, pack_messages, step_messages, MessageRing};

@@ -27,6 +27,33 @@ pub enum Tip {
     Enhance,
     Swim,
     UntrapMon,
+    Getpos,
+}
+
+/// The goal of a cursor's `getpos` where the question asked is another line.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum GetposGoal {
+    /// pager.c `what_is_a_location`.
+    Location,
+    Destination,
+    Position,
+    Spot,
+}
+
+impl GetposGoal {
+    // C: cmd.c dotravel; pager.c do_look; teleport.c scrolltele; apply.c use_pole
+    pub fn text(self, locale: Locale) -> &'static str {
+        let (en, uk) = match self {
+            Self::Location => ("a monster, object or location", "монстра, предмет чи місце"),
+            Self::Destination => ("the desired destination", "бажане місце призначення"),
+            Self::Position => ("the desired position", "бажану позицію"),
+            Self::Spot => ("the spot to hit", "місце для удару"),
+        };
+        match locale {
+            Locale::En => en,
+            Locale::Uk => uk,
+        }
+    }
 }
 
 /// Where a step has brought a monster, as `mon_movement` tells it.
@@ -119,6 +146,25 @@ impl Messages {
             Tip::UntrapMon => (
                 "(Tip: perhaps #untrap would help?)",
                 "(Порада: можливо, допоможе #untrap?)",
+            ),
+            // C: dat/nhcore.lua show_getpos_tip, a window
+            Tip::Getpos => (
+                "Tip: Farlooking or selecting a map location
+
+You are now in a \"farlook\" mode - the movement keys move the cursor,
+not your character.  Game time does not advance.  This mode is used
+to look around the map, or to select a location on it.
+
+When in this mode, you can press ESC to return to normal game mode,
+and pressing ? will show the key help.",
+                "Порада: огляд здалеку або вибір місця на карті
+
+Зараз ви в режимі «огляду»: клавіші руху переміщують курсор,
+а не вашого персонажа.  Ігровий час не йде.  Цей режим служить, щоб
+роздивитися карту або вибрати на ній місце.
+
+У цьому режимі можна натиснути ESC, щоб повернутися до звичайної гри,
+а натиснувши ?, побачити довідку щодо клавіш.",
             ),
         };
         match locale {
