@@ -17,10 +17,10 @@ The board of M8b is in the git history (`d5ba8e75c`); its reports are in `~/.cac
 | B2 | bones | Opus | waits | | |
 | E1 | end | Opus | running | | |
 | E2 | end | Opus | waits | | |
-| T1 | mode | Opus | running | | |
-| M1 | mode | Opus | waits | | |
-| R1 | rest | Opus | waits | | |
-| R2 | beasts | Opus | waits | | |
+| T1 | mode | Opus | done | `ccc19b496` | the way back at a quit is wired by E1 |
+| M1 | mode | Opus | done | `ccc19b496` | with T1, 13 more scenes whole |
+| R1 | rest | Opus | running | | |
+| R2 | beasts | Opus | running | | |
 | P1 | rest | Sonnet | waits | | |
 | A1 | rest | Sonnet | waits | | |
 | F1 | surface | Sonnet | waits | | |

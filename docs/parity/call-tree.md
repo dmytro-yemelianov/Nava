@@ -14,12 +14,12 @@ Missing calls: observable (the callee or what it calls draws, prints or asks, so
 | M6b | 338 | 320 | 18 | 541 | 8 | 59 |
 | M6c | 72 | 69 | 3 | 79 | 1 | 28 |
 | M8 | 214 | 129 | 85 | 2,853 | 2 | 46 |
-| ui | 1234 | 278 | 956 | 25,313 | 31 | 104 |
-| **all** | 5080 | 3616 | 1464 | 39,067 | 418 | 1027 |
+| ui | 1234 | 278 | 956 | 25,313 | 30 | 104 |
+| **all** | 5080 | 3616 | 1464 | 39,067 | 417 | 1027 |
 
 ## The plan's tree (M8c)
 
-46 functions on the cards' **Ports** lines, 8 ported; 4 calls their Rust does not make and no marker excuses (1 observable, the rest silent; silent ones in italics); 10 unported functions they reach (283 C lines), 0 of them without an owner.
+46 functions on the cards' **Ports** lines, 8 ported; 3 calls their Rust does not make and no marker excuses (0 observable, the rest silent; silent ones in italics); 10 unported functions they reach (283 C lines), 0 of them without an owner.
 
 | Owner | Reached unported functions | C lines |
 |---|---:|---:|
@@ -109,12 +109,12 @@ Missing calls: observable (the callee or what it calls draws, prints or asks, so
 
 ### T1
 
-6 ports, 6 ported, 4 missing calls, 1 unported functions reached.
+6 ports, 6 ported, 3 missing calls, 1 unported functions reached.
 
 | Port | Missing calls |
 |---|---|
 | allmain.c `maybe_do_tutorial` | *`assign_level`* |
-| nhlua.c `free_tutorial` | `obfree`, *`extract_nobj`* |
+| nhlua.c `free_tutorial` | *`extract_nobj`* |
 | nhlua.c `nhl_gamestate` | *`extract_nobj`* |
 
 | Reached | Depth | From | C lines | Owner |
@@ -625,7 +625,7 @@ Silent calls are in italics.
 | nhlsel.c `l_selection_numpoints` | *`selection_getbounds`* |
 | nhlsel.c `l_selection_push_new` | *`selection_free`* |
 | nhlsel.c `l_selection_room` | *`selection_free`* |
-| nhlua.c `free_tutorial` | *`extract_nobj`*, `obfree` |
+| nhlua.c `free_tutorial` | *`extract_nobj`* |
 | nhlua.c `nhl_deltrap` | *`t_at`* |
 | nhlua.c `nhl_gamestate` | *`extract_nobj`* |
 | nhlua.c `nhl_get_timertype` | `cleanup_burn` (table) |

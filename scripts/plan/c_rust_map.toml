@@ -371,6 +371,13 @@ paranoid_ynq = { rust = "SimulationWorld::paranoid_ynq", seen = "crates/nethacke
 gather_locs = { rust = "SimulationWorld::gather_locs_in_view", seen = "crates/nethacked-sim/src/getpos.rs gather_locs_in_view" }
 # From the `map:` lines of report F1
 doset = { rust = "SimulationWorld::ask_options", seen = "crates/nethacked-sim/src/question/options.rs ask_options" }
+# From the `map:` lines of report T1M1
+ask_do_tutorial = { rust = "ask_tutorial", seen = "crates/nethacked-sim/src/tutorial.rs ask_tutorial" }
+maybe_do_tutorial = { rust = "maybe_do_tutorial", seen = "crates/nethacked-sim/src/tutorial.rs maybe_do_tutorial" }
+tutorial = { rust = "tutorial", seen = "crates/nethacked-sim/src/tutorial.rs tutorial" }
+nhl_callback = { rust = "nhl_callback", seen = "crates/nethacked-sim/src/tutorial.rs nhl_callback" }
+nhl_gamestate = { rust = "nhl_gamestate", seen = "crates/nethacked-sim/src/tutorial/aside.rs nhl_gamestate" }
+free_tutorial = { rust = "game_comes_back", seen = "crates/nethacked-sim/src/tutorial/aside.rs game_comes_back" }
 
 [call]
 # M4 object state (X1)
