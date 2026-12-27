@@ -5,6 +5,7 @@ use nethacked_data::commands::{ExtCommand, DIRECTION_KEYS, EXT_COMMANDS};
 use nethacked_i18n::Messages;
 
 use crate::events::GameEvent;
+use crate::help::is_missing;
 use crate::question::{AskForm, Said, Then};
 use crate::world::{say, SimulationWorld};
 
@@ -39,16 +40,19 @@ fn movement(key: u8) -> Option<String> {
             (letter.to_ascii_uppercase(), "run"),
             (letter & 0x1f, "rush"),
         ];
-        let gait = keys.iter().find(|k| k.0 == key)?.1;
-        Some(match letter {
-            b'>' => "down".to_string(),
-            b'<' => "up".to_string(),
-            _ => format!("{gait}{}", format!("{way:?}").to_lowercase()),
-        })
+        match letter {
+            // C binds the capital and the control key of the eight ways alone
+            b'>' => (key == letter).then(|| "down".to_string()),
+            b'<' => (key == letter).then(|| "up".to_string()),
+            _ => {
+                let gait = keys.iter().find(|k| k.0 == key)?.1;
+                Some(format!("{gait}{}", format!("{way:?}").to_lowercase()))
+            }
+        }
     })
 }
 
-/// The command `key` is bound to.
+/// The command `key` is bound to; `None` also of one that this game does not have.
 // C: cmd.c cmdbind_get
 fn bound(key: u8) -> Option<&'static ExtCommand> {
     let named = |name: &str| EXT_COMMANDS.iter().find(|c| c.name == name);
@@ -56,10 +60,11 @@ fn bound(key: u8) -> Option<&'static ExtCommand> {
         return named(&name);
     }
     let more = MORE_KEYS.iter().find(|k| k.0 == key);
-    match more {
+    let command = match more {
         Some((_, name)) => named(name),
         None => EXT_COMMANDS.iter().rev().find(|c| c.key == Some(key)),
-    }
+    };
+    command.filter(|c| !is_missing(c.name))
 }
 
 /// `key` as C writes it.
