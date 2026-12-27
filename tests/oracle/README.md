@@ -335,6 +335,8 @@ madeby_u,dnum,dlevel,launch:[x,y]}`, `engr={text,type,guardobjects,nowipeout,
 time}`, `region={gas,glyph,ttl}` (the visible region on the square, a gas cloud
 or not, `visible_region_at`), `pile=[objects]` (the floor pile, top first, as
 `svl.level.objects`).
+`engr.off`, only when above 0: the blanks worn off the front (`engr_txt[actual_text]`
+moved past the start of its buffer, engrave.c `wipe_engr_at`).
 A block writes only the squares that have a trap, an engraving or a pile; the
 rows hold the rest. A `sq` line is the whole state of that square apart from
 `seenv`, `roomno` and the bits of `bits`. Example:

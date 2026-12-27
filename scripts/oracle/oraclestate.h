@@ -245,6 +245,10 @@ orc_sq_text(OSB *b, int x, int y)
         if (e->engr_x == x && e->engr_y == y) {
             osb_put(b, " engr={\"text\":");
             osb_str(b, e->engr_txt[actual_text]);
+            /* the blanks worn off the front (engrave.c wipe_engr_at) */
+            if (e->engr_txt[actual_text] > engr_text_space(e))
+                osb_f(b, ",\"off\":%d",
+                      (int) (e->engr_txt[actual_text] - engr_text_space(e)));
             osb_f(b, ",\"type\":%d,\"guardobjects\":%d,\"nowipeout\":%d,"
                      "\"time\":%ld}",
                   (int) e->engr_type, (int) e->guardobjects,
