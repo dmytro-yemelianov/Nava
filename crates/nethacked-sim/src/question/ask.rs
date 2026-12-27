@@ -97,6 +97,8 @@ pub enum Then {
     Die { how: EndHow, killer: Killer },
     /// What only the debug mode asks.
     Debug(DebugAsk),
+    /// getpos.c `getpos_menu` of `m _`: the squares that its rows stand for.
+    TravelGoal { goals: Vec<Coord> },
 }
 
 /// The queue is never saved; a question that holds one of its commands is.
@@ -266,6 +268,8 @@ impl SimulationWorld {
             Then::Die { how, killer } => self.die_answered(how, killer, said == Said::Yes, events),
             Then::Debug(ask) => self.debug_answered(ask, said, events),
             Then::ItemActions { obj } => self.item_deed_answered(obj, said, events),
+            // none picked: a pick is `travel_goal_picked`'s
+            Then::TravelGoal { .. } => {}
         }
     }
 

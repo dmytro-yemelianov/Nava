@@ -182,6 +182,7 @@ mod m8b_pack_order_tests;
 mod m8b_pickup_tests;
 mod m8b_questions_tests;
 mod m8b_starts_tests;
+mod m8b_travel_menu_tests;
 mod m8b_walk_tests;
 mod makemon_tests;
 mod map_object_tests;

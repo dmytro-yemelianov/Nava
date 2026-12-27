@@ -95,3 +95,17 @@ fn m_makes_menus_of_her_gold_and_of_the_levels() {
     m_pick(&mut s, Command::Overview, "Level 1");
     assert!(s.pending_question().is_some(), "the level's name");
 }
+
+// C: cmd.c dotravel (`iflags.menu_requested`), getpos.c getpos_menu
+#[test]
+fn travel_after_m_asks_with_a_menu_and_not_with_the_cursor() {
+    let mut s = session();
+    s.command(Command::Reqmenu, &[]);
+    s.command(Command::Travel, &[]);
+    let text = asked(&mut s);
+    assert!(text.starts_with("Pick an interesting thing"), "{text}");
+    let Reply::Ask(cursor) = s.command(Command::Travel, &[]) else {
+        panic!("the prefix is gone");
+    };
+    assert_eq!(cursor.kind, PromptKind::Position);
+}
