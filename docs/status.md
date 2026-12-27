@@ -25,7 +25,7 @@ The board of M8a is in the git history (`6bd87cc7c`); its reports are in `~/.cac
 | Y1 | pack | Opus | running | | 13 repairs of gate 1 |
 | Y2 | look | Opus | running | | 14 repairs of gate 1 |
 | Y3 | oracle | Sonnet | running | | 2 repairs of gate 1 |
-| F1 | surface | Sonnet | waits | | |
+| F1 | surface | Sonnet | running | | |
 | F2 | surface | Sonnet | waits | | |
 | Z1 | sim | Sonnet | waits | | |
 
