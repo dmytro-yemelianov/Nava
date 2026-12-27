@@ -77,241 +77,125 @@ msg Ask about '&' or '?' to get more info.
 ask What command?
 cmd yn &
 win Depending upon hardware or operating system or NetHack's interface,
-
 win some keystrokes may be off-limits.
-
 win
-
 win For example, ^S and ^Q are often used for XON/XOFF flow-control,
-
 win meaning that ^S suspends output and subsequent ^Q resumes suspended
-
 win output.  When that is the case, neither of those characters will
-
 win reach NetHack when it is waiting for a command keystroke.  So they
-
 win aren't used as commands, but 'whatdoes' might not be able to tell
-
 win you that if they don't get passed through to NetHack.
-
 win
-
 win ^M or <return> or <enter> is likely to be transformed into ^J or
-
 win <linefeed> or 'newline' before being passed to NetHack for handling.
-
 win So it isn't used as a command, and 'whatdoes' might seem as if it
-
 win is reporting the wrong character but will be operating correctly if
-
 win it describes ^J when you type ^M.
-
 win
-
 win A NUL character, which is typed as ^<space> on some keyboards,
-
 win ^@ on others, and maybe not typeable at all on yet others, is not
-
 win used as a command, and will be converted into ESC before reaching
-
 win 'whatdoes'.  Unlike ^M, this transformation is performed within
-
 win NetHack.  But like ^M, if you type NUL and get feedback about ESC,
-
 win the situation is expected.
-
 win
-
 win ESC itself is a synonym for ^[, and is another source of oddity.
-
 win Various function keys, including cursor arrow keys, may transmit
-
 win an "escape sequence" of ESC + [ + other stuff, confusing NetHack
-
 win as to what command was intended since the ESC will be processed
-
 win and then whatever follows will seem to NetHack like--and be used
-
 win as--something typed by the user.  (If you press a function key and
-
 win a menu of the armor your hero is wearing appears, what happened
-
 win was that an escape sequence was sent to NetHack, its ESC aborted
-
 win any pending key operation, its '[' was then treated as a command
-
 win to show worn armor, and the "other stuff" probably got silently
-
 win discarded as invalid choices while you dismissed the menu.)
-
 win
-
 win If you have NetHack's 'altmeta' option enabled, meaning that the
-
 win <alt> or <option> key, when used as shift while typing some other
-
 win character, transmits ESC and then the other character so NetHack
-
 win should treat that other character as a meta-character, then ESC
-
 win takes on added potential for confusion.  Implicit in the handling
-
 win of a two character sequence ESC + something is the fact that when
-
 win NetHack sees ESC, it needs to wait for another character before
-
 win it can decide what to do.  So if you type ESC manually, you'll
-
 win need to type it a second time or NetHack will sit there waiting.
-
 win (It will then be treated as if you typed ESC rather than M-ESC.)
-
 win
-
 win On some systems, typing ^\ will send a QUIT signal to the current
-
 win process, probably killing it and possibly causing it to save a
-
 win core dump.  It is not used for any NetHack command, so don't type
-
 win that character.
-
 win
-
 win One last note:  characters shown as ^x mean that you should hold
-
 win down the <control> or <ctrl> key as a shift and then type 'x'.
-
 win Control characters are all implicitly uppercase, but you don't
-
 win need to press the shift key while typing them.  The opposite is
-
 win true for meta-characters:  they can be either case, so you need
-
 win to use shift as well as <meta> or <alt> to generate an uppercase
-
 win letter meta-character.
-
 msg &       tell what a command does (#whatdoes).
 cmd key &
 ask What command?
 cmd yn ?
 win Depending upon hardware or operating system or NetHack's interface,
-
 win some keystrokes may be off-limits.
-
 win
-
 win For example, ^S and ^Q are often used for XON/XOFF flow-control,
-
 win meaning that ^S suspends output and subsequent ^Q resumes suspended
-
 win output.  When that is the case, neither of those characters will
-
 win reach NetHack when it is waiting for a command keystroke.  So they
-
 win aren't used as commands, but 'whatdoes' might not be able to tell
-
 win you that if they don't get passed through to NetHack.
-
 win
-
 win ^M or <return> or <enter> is likely to be transformed into ^J or
-
 win <linefeed> or 'newline' before being passed to NetHack for handling.
-
 win So it isn't used as a command, and 'whatdoes' might seem as if it
-
 win is reporting the wrong character but will be operating correctly if
-
 win it describes ^J when you type ^M.
-
 win
-
 win A NUL character, which is typed as ^<space> on some keyboards,
-
 win ^@ on others, and maybe not typeable at all on yet others, is not
-
 win used as a command, and will be converted into ESC before reaching
-
 win 'whatdoes'.  Unlike ^M, this transformation is performed within
-
 win NetHack.  But like ^M, if you type NUL and get feedback about ESC,
-
 win the situation is expected.
-
 win
-
 win ESC itself is a synonym for ^[, and is another source of oddity.
-
 win Various function keys, including cursor arrow keys, may transmit
-
 win an "escape sequence" of ESC + [ + other stuff, confusing NetHack
-
 win as to what command was intended since the ESC will be processed
-
 win and then whatever follows will seem to NetHack like--and be used
-
 win as--something typed by the user.  (If you press a function key and
-
 win a menu of the armor your hero is wearing appears, what happened
-
 win was that an escape sequence was sent to NetHack, its ESC aborted
-
 win any pending key operation, its '[' was then treated as a command
-
 win to show worn armor, and the "other stuff" probably got silently
-
 win discarded as invalid choices while you dismissed the menu.)
-
 win
-
 win If you have NetHack's 'altmeta' option enabled, meaning that the
-
 win <alt> or <option> key, when used as shift while typing some other
-
 win character, transmits ESC and then the other character so NetHack
-
 win should treat that other character as a meta-character, then ESC
-
 win takes on added potential for confusion.  Implicit in the handling
-
 win of a two character sequence ESC + something is the fact that when
-
 win NetHack sees ESC, it needs to wait for another character before
-
 win it can decide what to do.  So if you type ESC manually, you'll
-
 win need to type it a second time or NetHack will sit there waiting.
-
 win (It will then be treated as if you typed ESC rather than M-ESC.)
-
 win
-
 win On some systems, typing ^\ will send a QUIT signal to the current
-
 win process, probably killing it and possibly causing it to save a
-
 win core dump.  It is not used for any NetHack command, so don't type
-
 win that character.
-
 win
-
 win One last note:  characters shown as ^x mean that you should hold
-
 win down the <control> or <ctrl> key as a shift and then type 'x'.
-
 win Control characters are all implicitly uppercase, but you don't
-
 win need to press the shift key while typing them.  The opposite is
-
 win true for meta-characters:  they can be either case, so you need
-
 win to use shift as well as <meta> or <alt> to generate an uppercase
-
 win letter meta-character.
-
 msg ?       give a help message (#help).
 cmd key &
 ask What command?

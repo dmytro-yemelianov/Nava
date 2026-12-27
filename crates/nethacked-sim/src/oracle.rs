@@ -190,6 +190,9 @@ fn parse_line(t: &mut Trace, line: &str) -> Result<(), String> {
             tag: t.to_string(),
             text,
         },
+        // M8b: a text file C shows and a line it puts into the message
+        // history. No replay compares them yet (card O2).
+        "file" | "history" => return Ok(()),
         _ => return Err("unknown line".into()),
     };
     t.events.push(event);

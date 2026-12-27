@@ -124,7 +124,12 @@ static int nrows[64], nauto[64];
 
 static void note(const char *tag, const char *s) {
     char buf[1024];
+    size_t n;
+
     snprintf(buf, sizeof buf, "%s %s", tag, s ? s : "");
+    /* a line of a help file keeps its newline: it would end the trace's line */
+    for (n = strlen(buf); n && buf[n - 1] == '\n'; )
+        buf[--n] = '\0';
     rnglog_note(buf);
 }
 
