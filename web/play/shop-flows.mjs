@@ -48,7 +48,7 @@ export function runShopFlows(t, lang) {
     assert.ok(state.messages.length && state.messages.every((l) => l.endsWith(more)), unread);
     assert.ok(log.some((l) => unread.includes(l)) && !state.message.includes(unread), unread);
     through();
-    assert.deepEqual(bar().keys.map((b) => b.key), ['y', 'n', 'q', 'Escape']);
+    assert.deepEqual(bar().keys.map((b) => b.key), ['y', 'n', 'a', 'q', 'Escape']); // C shk.c sellobj: nyaq
     keys('y');
     through();
     assert.ok(gold() > 2000, 'the spear is sold');
