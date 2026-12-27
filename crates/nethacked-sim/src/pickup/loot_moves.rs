@@ -353,7 +353,7 @@ impl SimulationWorld {
             }
             match (stashed, item.filter(|_| part)) {
                 (Stashed::Stop, _) => {
-                    run.used = true;
+                    run.used |= !run.auto; // `A` counts what went in
                     break;
                 }
                 (Stashed::Kept, Some(parent)) => {
@@ -375,7 +375,7 @@ impl SimulationWorld {
             rest,
         } = rest;
         let stashed = self.stow(obj, run.container, was_unpaid, events);
-        run.used = true;
+        run.used |= !run.auto || stashed != Stashed::Stop;
         match stashed {
             Stashed::Stop => self.loot_on(run, events),
             _ => self.loot_in(run, rest, events),
@@ -387,7 +387,7 @@ impl SimulationWorld {
     fn container_done(&mut self, run: LootRun) -> Looted {
         self.sellobj_state(SELL_NORMAL);
         let Some(item) = self.arena.items.get_mut(run.container) else {
-            return Looted::Abort(true); // it blew up
+            return Looted::Abort(run.used); // it blew up
         };
         item.obj.cknown |= run.used;
         Looted::Next(run.used)

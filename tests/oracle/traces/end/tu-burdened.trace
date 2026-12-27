@@ -285,7 +285,7 @@ sq 6 6 typ=0 flags=0 lit=0 pile=[{"o_id":41,"otyp":438,"quan":25,"spe":0,"corpse
 sq 13 6 typ=24 flags=0 lit=0 pile=[{"o_id":4,"otyp":475,"quan":1,"spe":0,"corpsenm":0,"owt":6000,"known":1,"dknown":1,"age":1}]
 sq 44 6 typ=25 flags=0 lit=1 pile=[{"o_id":32,"otyp":319,"quan":1,"spe":0,"corpsenm":0,"owt":20,"known":1,"age":1}]
 sq 76 7 typ=25 flags=0 lit=1 pile=[{"o_id":39,"otyp":476,"quan":1,"spe":0,"corpsenm":116,"owt":100,"known":1,"dknown":1,"age":1}]
-sq 76 8 typ=25 flags=0 lit=1 engr={"text":"d ?erari?m","type":1,"guardobjects":0,"nowipeout":0,"time":0}
+sq 76 8 typ=25 flags=0 lit=1 engr={"text":"d ?erari?m","off":1,"type":1,"guardobjects":0,"nowipeout":0,"time":0}
 sq 54 9 typ=0 flags=0 lit=0 pile=[{"o_id":46,"otyp":438,"quan":41,"spe":0,"corpsenm":-1,"owt":1,"known":1,"age":1}]
 sq 76 10 typ=15 flags=0 lit=0 trap={"ttyp":15,"seen":0,"once":1,"madeby_u":0,"dnum":-1,"dlevel":-1,"launch":[-1,-1]}
 sq 72 11 typ=0 flags=0 lit=0 pile=[{"o_id":48,"otyp":438,"quan":17,"spe":0,"corpsenm":-1,"owt":1,"known":1,"age":1}]
@@ -803,6 +803,8 @@ hero x=12 y=6 dnum=8 dlevel=1 hp=13 hpmax=13 ulevel=1 str=16 luck=1 uluck=1 more
 vitals 70 born=1 died=0 flags=0
 vitals 116 born=1 died=0 flags=16
 vitals 322 born=1 died=0 flags=0
+seen dnum=0 dlevel=1 ureached=1 br=-1 flags=0 feat=[0,0,0,0,0,0,0,0,0,0,0,0,0] rooms=[]
+seen dnum=8 dlevel=1 ureached=1 br=-1 flags=0 feat=[0,0,0,0,0,0,0,0,0,0,0,0,0] rooms=[]
 cmd beside portal
 cmd key l
 ask Really step into that magic portal?

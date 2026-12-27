@@ -369,13 +369,25 @@ pub(super) fn cursor_reply(exp: &SimulationWorld) -> String {
 /// `None` when she gave it up.
 // C: getpos.c getpos
 pub(super) fn cursor_moved(from: Coord, keys: &[String]) -> Option<String> {
+    cursor_among(from, keys, &[])
+}
+
+/// [`cursor_moved`] where `m` and `M` go through `mons`, the squares of
+/// [`super::magic_keys::cursor_monsters`].
+// C: getpos.c getpos, its mMoOdDxX
+pub(super) fn cursor_among(from: Coord, keys: &[String], mons: &[Coord]) -> Option<String> {
     let (mut x, mut y) = (from.x as i64, from.y as i64);
+    let mut at = 0;
     for key in keys.iter().filter_map(|g| g.strip_prefix("key ")) {
         let far = if key == key.to_lowercase() { 1 } else { 8 };
         if key == "\\e" || key == "\x1b" {
             return None;
         }
-        if let Some((_, (dx, dy))) = direction(&key.to_lowercase()) {
+        if matches!(key, "m" | "M") && !mons.is_empty() {
+            let step = if key == "m" { 1 } else { mons.len() - 1 };
+            at = (at + step) % mons.len();
+            (x, y) = (mons[at].x as i64, mons[at].y as i64);
+        } else if let Some((_, (dx, dy))) = direction(&key.to_lowercase()) {
             x = (x + dx * far).clamp(1, COLNO as i64 - 1);
             y = (y + dy * far).clamp(0, ROWNO as i64 - 1);
         }

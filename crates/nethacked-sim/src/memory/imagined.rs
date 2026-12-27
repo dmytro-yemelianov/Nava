@@ -3,11 +3,12 @@
 
 use std::collections::HashSet;
 
-use nethacked_arena::{ActorId, ActorSex, MApType};
-use nethacked_data::{ItemKindId as K, MonsterSpeciesId, ObjIdx};
+use nethacked_arena::{ActorId, ActorSex, ItemId, MApType};
+use nethacked_data::{ItemKindId as K, MonsterDef, MonsterSpeciesId, ObjIdx};
 use nethacked_dungeon::{Posed, Shown};
 use nethacked_types::Coord;
 
+use crate::events::BriefGlyph;
 use crate::world::SimulationWorld;
 
 /// C `WARNCOUNT` (sym.h): the levels of a warning.
@@ -162,6 +163,35 @@ impl SimulationWorld {
         Shown::Monster {
             species: self.random_species(),
             female: self.arena.actors[mon].sex == Some(ActorSex::Female),
+        }
+    }
+
+    /// The picture of a brief effect for a monster of `form`: any species while she
+    /// hallucinates.
+    // C: display.h mon_to_glyph
+    pub(crate) fn brief_monster(&self, form: Option<&MonsterDef>) -> Option<BriefGlyph> {
+        if self.hallucination() {
+            return Some(BriefGlyph::Monster(self.random_species() as u16));
+        }
+        form?.id.map(|i| BriefGlyph::Monster(i.0))
+    }
+
+    /// The picture of a brief effect for `obj`: any object while she hallucinates, and any
+    /// monster for a statue.
+    // C: display.h obj_to_glyph
+    pub(crate) fn brief_object(&self, obj: ItemId) -> Option<BriefGlyph> {
+        let otyp = self.otyp(obj)?;
+        if !self.hallucination() {
+            return Some(BriefGlyph::Object(otyp.obj_index().c_otyp()));
+        }
+        let looks = match otyp == K::STATUE {
+            true => self.imagined_statue(),
+            false => self.any_object(),
+        };
+        match looks {
+            Shown::Monster { species, .. } => Some(BriefGlyph::Monster(species as u16)),
+            Shown::Object { otyp, .. } => Some(BriefGlyph::Object(otyp as u16)),
+            _ => None,
         }
     }
 

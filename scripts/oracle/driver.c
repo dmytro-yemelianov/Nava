@@ -278,7 +278,7 @@ static char last_offered(const char *q) {
 }
 
 static int key_of(const char *k);
-static char yn_answer(const char *q, int def) {
+static char yn_answer(const char *q, const char *resp, int def) {
     const char *it;
     char buf[8];
     note("ask", q);
@@ -294,8 +294,14 @@ static char yn_answer(const char *q, int def) {
         const char *a = take("yn ");
 
         /* a backslash escape, ^X or M-x; a lone "^" is itself */
-        return (a[0] == '\\' || (a[0] == '^' && a[1])
-                || (a[0] == 'M' && a[1] == '-')) ? (char) key_of(a) : a[0];
+        char c = (a[0] == '\\' || (a[0] == '^' && a[1])
+                  || (a[0] == 'M' && a[1] == '-')) ? (char) key_of(a) : a[0];
+
+        /* Escape at a question with choices, as tty_yn_function takes it
+           (win/tty/topl.c) */
+        if (c == 27 && resp && *resp) /* getdir has no choices */
+            c = strchr(resp, 'q') ? 'q' : strchr(resp, 'n') ? 'n' : (char) def;
+        return c;
     }
     snprintf(buf, sizeof buf, "yn %c", yn_default ? yn_default : (def ? def : '?'));
     note("cmd", buf);
@@ -448,8 +454,8 @@ static void cb(const char *name, void *ret, const char *fmt, ...) {
             strcpy(buf, " ");
     } else if (!strcmp(name, "shim_yn_function")) {
         const char *q = va_arg(ap, const char *);
-        (void) va_arg(ap, const char *);
-        *(char *) ret = yn_answer(q, va_arg(ap, int));
+        const char *resp = va_arg(ap, const char *);
+        *(char *) ret = yn_answer(q, resp, va_arg(ap, int));
     }
     va_end(ap);
 }

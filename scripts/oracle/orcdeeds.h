@@ -77,3 +77,74 @@ orc_set_deeds(const char *key, const char *val, const char *val2)
         return -1;
     return 1;
 }
+
+/* what she had before the log, once: her achievements (u.uachieved) and, when
+   she left a level, the #overview chain (svm.mapseenchn, dungeon.c) */
+static void
+orc_past_level(mapseen *m)
+{
+    OSB *b = &orc_line;
+    struct mapseen_feat *f = &m->feat;
+    struct mapseen_flags *g = &m->flags;
+    struct cemetery *bp;
+    int i, c = 0;
+    unsigned bits = g->notreachable | g->forgot << 1 | g->knownbones << 2
+        | g->oracle << 3 | g->sokosolved << 4 | g->bigroom << 5
+        | g->castle << 6 | g->castletune << 7 | g->valley << 8
+        | g->msanctum << 9 | g->ludios << 10 | g->roguelevel << 11
+        | g->quest_summons << 12 | g->questing << 13
+        | g->vibrating_square << 14;
+
+    osb_clear(b);
+    osb_f(b, "seen dnum=%d dlevel=%d ureached=%d br=%d flags=%u "
+             "feat=[%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d] rooms=[",
+          (int) m->lev.dnum, (int) m->lev.dlevel,
+          (int) svd.dungeons[m->lev.dnum].dunlev_ureached,
+          m->br ? m->br->id : -1, bits, f->nfount, f->nsink, f->naltar,
+          f->nthrone, f->ngrave, f->ntree, f->water, f->lava, f->ice,
+          f->nshop, f->ntemple, f->msalign, f->shoptype);
+    for (i = 0; i < SIZE(m->msrooms); i++)
+        if (m->msrooms[i].seen || m->msrooms[i].untended)
+            osb_f(b, "%s[%d,%d,%d]", c++ ? "," : "", i,
+                  m->msrooms[i].seen, m->msrooms[i].untended);
+    osb_put(b, "]");
+    if (m->custom) {
+        osb_put(b, " custom=");
+        osb_str(b, m->custom);
+    }
+    if (m->final_resting_place) {
+        osb_put(b, " dead=[");
+        for (bp = m->final_resting_place; bp; bp = bp->next) {
+            osb_put(b, bp == m->final_resting_place ? "[" : ",[");
+            osb_str(b, bp->who);
+            osb_put(b, ",");
+            osb_str(b, bp->how);
+            osb_f(b, ",%d]", (int) bp->bonesknown);
+        }
+        osb_put(b, "]");
+    }
+    orc_emit(b->p);
+}
+
+static void
+orc_past(void)
+{
+    OSB *b = &orc_line;
+    mapseen *m;
+    int i;
+
+    if (u.uachieved[0]) {
+        osb_clear(b);
+        osb_put(b, "achieved list=[");
+        for (i = 0; u.uachieved[i]; i++)
+            osb_f(b, "%s%d", i ? "," : "", (int) u.uachieved[i]);
+        osb_put(b, "]");
+        orc_emit(b->p);
+    }
+    for (m = svm.mapseenchn; m; m = m->next)
+        if (!on_level(&m->lev, &u.uz))
+            break;
+    if (m) /* she left a level: the whole chain, in its order */
+        for (m = svm.mapseenchn; m; m = m->next)
+            orc_past_level(m);
+}

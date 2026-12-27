@@ -54,7 +54,9 @@ pub(super) fn shop_reply<'a>(
         Some(q) if asks_ynq(q) => return yes_no_quit(answers),
         Some(q) if asks_a_line(q) => return Some(line_reply(answers)),
         Some(q) if asks_a_key(q) => {
+            // the driver's `\e` is Escape, which gives the question up
             let key = answers.next().and_then(|a| a.strip_prefix("yn "));
+            let key = key.filter(|k| *k != "\\e");
             return Some(key.map_or(Reply::Quit, |k| Reply::Text(k.into())));
         }
         Some(
@@ -199,7 +201,7 @@ fn magic_reply<'a>(q: &MagicQuestion, answers: &mut impl Iterator<Item = &'a Str
     match q.view().kind {
         QuestionKind::Position => position_reply(answers),
         QuestionKind::Text => {
-            let key = answers.next();
+            let key = answers.next().filter(|a| *a != "yn \\e");
             let key = key.and_then(|a| a.strip_prefix("yn ").or(a.strip_prefix("line ")));
             key.map_or(Reply::Quit, typed_line)
         }
