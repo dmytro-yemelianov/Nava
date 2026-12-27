@@ -22,7 +22,6 @@ use crate::world::{say, SimulationWorld};
 impl SimulationWorld {
     /// C `zhitu(type, nd, fltxt, sx, sy)` (zap.c:4401): the ray of `kind`
     /// and `nd` dice strikes the hero; `fltxt` names it for her death.
-    // shieldeff only animates the display
     // C: zap.c zhitu
     pub fn zhitu(
         &mut self,
@@ -40,6 +39,7 @@ impl SimulationWorld {
             ZT_COLD => self.zhitu_cold(nd, events),
             ZT_SLEEP => {
                 if self.sleep_resistance() {
+                    self.shieldeff_hero(events);
                     self.zhitu_says(ZhituLine::NotSleepy, events);
                     self.monstseesu(M_SEEN_SLEEP);
                 } else {
@@ -79,6 +79,7 @@ impl SimulationWorld {
     /// `zhitu`'s magic missile (zap.c:4410).
     fn zhitu_missiles(&mut self, nd: u32, events: &mut Vec<GameEvent>) -> i32 {
         if self.antimagic() {
+            self.shieldeff_hero(events);
             self.zhitu_says(ZhituLine::MissilesBounce, events);
             self.monstseesu(M_SEEN_MAGR);
             return 0;
@@ -94,6 +95,7 @@ impl SimulationWorld {
         let orig_dam = self.d(nd, 6) as i32;
         let mut dam = 0;
         if self.fire_resistance() {
+            self.shieldeff_hero(events);
             self.zhitu_says(ZhituLine::NotHot, events);
             self.monstseesu(M_SEEN_FIRE);
             self.ugolemeffects(AD_FIRE, orig_dam, events);
@@ -120,6 +122,7 @@ impl SimulationWorld {
         let orig_dam = self.d(nd, 6) as i32;
         let mut dam = 0;
         if self.cold_resistance() {
+            self.shieldeff_hero(events);
             self.zhitu_says(ZhituLine::NotCold, events);
             self.monstseesu(M_SEEN_COLD);
             self.ugolemeffects(AD_COLD, orig_dam, events);
@@ -171,9 +174,11 @@ impl SimulationWorld {
             .youmonst_data()
             .is_some_and(|d| mondata::nonliving(d) || mondata::is_demon(d))
         {
+            self.shieldeff_hero(events);
             self.zhitu_says(ZhituLine::SeemUnaffected, events);
             return false;
         } else if self.antimagic() {
+            self.shieldeff_hero(events);
             self.monstseesu(M_SEEN_MAGR);
             self.zhitu_says(ZhituLine::NotAffected, events);
             return false;
@@ -189,6 +194,7 @@ impl SimulationWorld {
         let orig_dam = self.d(nd, 6) as i32;
         let mut dam = 0;
         if self.shock_resistance() {
+            self.shieldeff_hero(events);
             self.zhitu_says(ZhituLine::NotAffected, events);
             self.monstseesu(M_SEEN_ELEC);
             self.ugolemeffects(AD_ELEC, orig_dam, events);

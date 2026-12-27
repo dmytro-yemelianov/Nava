@@ -429,9 +429,11 @@ const COMBAT_ROLES: [RoleId; 3] = [RoleId::Valkyrie, RoleId::Wizard, RoleId::Rog
 // M7c Y3: all three move with what a nemesis says who comes to the hero (quest.c nemesis_speaks: the
 // Dark One, Thoth Amon, Ashikaga Takauji, Scorpius). With `nemesis_speaks` left out of `quest_talk`,
 // the old values pass.
+// Rebaselined on 2026-12-27 for the view's `BriefDrawn` event of `shieldeff` and the like (card S1).
+// With that event left out of the returned events and of `event_log`, all 3 old values pass.
 const EXPECTED_COMBAT: [u64; 3] = [
-    12_506_237_912_199_807_714,
-    11_824_109_884_342_426_981,
+    11_043_275_639_105_811_861,
+    3_798_463_565_682_780_749,
     7_660_791_916_261_564_078,
 ];
 

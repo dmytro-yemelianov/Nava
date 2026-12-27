@@ -15,7 +15,7 @@ use crate::world::{say, SimulationWorld};
 /// C `zapdir_to_glyph(dx, dy, beam_type)` (display.c:2461) less
 /// `GLYPH_ZAP_OFF`.
 // C: display.c zapdir_to_glyph
-pub(super) fn zapdir_to_glyph(dx: i32, dy: i32, beam_type: i32) -> u8 {
+pub(crate) fn zapdir_to_glyph(dx: i32, dy: i32, beam_type: i32) -> u8 {
     let dir = if dx == dy {
         2
     } else if dx != 0 && dy != 0 {

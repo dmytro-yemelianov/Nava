@@ -14,7 +14,6 @@ use crate::world::{say, SimulationWorld};
 impl SimulationWorld {
     /// C `tele_trap(trap)`: the teleportation trap at `trap` sends the hero
     /// into the vault (`once`), to its fixed place, or anywhere.
-    // not modelled: shieldeff (M8)
     // C: teleport.c tele_trap
     pub(crate) fn tele_trap(&mut self, trap: Coord, events: &mut Vec<GameEvent>) {
         let Some((once, teledest)) = self.level.traps.get(&trap).map(|t| (t.once, t.launch)) else {
@@ -25,6 +24,9 @@ impl SimulationWorld {
             return;
         }
         if self.in_endgame() || self.antimagic() || self.noteleport_level(self.player_id) {
+            if self.antimagic() {
+                self.shieldeff_hero(events);
+            }
             say(events, Messages::you_feel_a_wrench(self.locale));
         } else if !self.next_to_u(events) {
             say(events, Messages::you_shudder(self.locale));
@@ -66,7 +68,6 @@ impl SimulationWorld {
 
     /// C `level_tele_trap(trap, trflags)`: the level teleporter at `trap`
     /// goes off under the hero.
-    // not modelled: shieldeff (M8)
     // C: teleport.c level_tele_trap
     pub(crate) fn level_tele_trap(
         &mut self,
@@ -78,6 +79,9 @@ impl SimulationWorld {
         let verb = (!intentional).then(|| self.u_locomotion("step"));
         let line = Messages::a_level_teleport_trap(verb.as_deref(), self.locale);
         say(events, &line);
+        if self.antimagic() && !intentional {
+            self.shieldeff_hero(events);
+        }
         if (self.antimagic() && !intentional) || self.in_endgame() {
             say(events, Messages::you_feel_a_wrench(self.locale));
             return;

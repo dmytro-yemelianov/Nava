@@ -10,12 +10,12 @@ Missing calls: observable (the callee or what it calls draws, prints or asks, so
 
 | Milestone of the file | Functions | Ported | Unported | Unported C lines | Missing calls: observable | silent |
 |---|---:|---:|---:|---:|---:|---:|
-| done | 3222 | 2818 | 404 | 10,249 | 299 | 795 |
+| done | 3222 | 2819 | 403 | 10,236 | 298 | 795 |
 | M6b | 338 | 320 | 18 | 541 | 8 | 59 |
 | M6c | 72 | 69 | 3 | 79 | 1 | 28 |
 | M8 | 214 | 131 | 83 | 2,694 | 4 | 48 |
-| ui | 1234 | 270 | 964 | 25,499 | 35 | 100 |
-| **all** | 5080 | 3608 | 1472 | 39,062 | 347 | 1030 |
+| ui | 1234 | 272 | 962 | 25,467 | 35 | 103 |
+| **all** | 5080 | 3611 | 1469 | 39,017 | 346 | 1033 |
 
 ## The plan's tree (M8c)
 
@@ -285,6 +285,7 @@ Silent calls are in italics.
 | display.c `reset_glyphmap` | *`on_level`* |
 | display.c `see_monsters` | `see_wsegs` |
 | display.c `see_nearby_objects` | *`isok`* |
+| display.c `shieldeff` | *`In_hell`*, *`In_mines`*, *`on_level`* |
 | display.c `swallowed` | *`In_hell`*, *`In_mines`*, *`isok`*, *`on_level`* |
 | display.c `unmap_invisible` | *`isok`* |
 | display.c `unmap_object` | *`In_hell`*, *`In_mines`*, *`on_level`*, *`t_at`* |
@@ -550,6 +551,7 @@ Silent calls are in italics.
 | mon.c `corpse_chance` | *`Mgender`*, *`on_level`* |
 | mon.c `dead_species` | *`big_to_little`* |
 | mon.c `elemental_clog` | *`ledger_no`*, *`on_level`* |
+| mon.c `flash_mon` | *`rn2_on_display_rng`* |
 | mon.c `hideunder` | *`is_pool_or_lava`*, *`on_level`* |
 | mon.c `m_consume_obj` | *`dmgtype`* |
 | mon.c `m_detach` | *`del_light_source`*, `stinky_nemesis` |
@@ -914,13 +916,11 @@ Silent calls are in italics.
 | worn.c `setworn` | *`is_art`*, *`recalc_telepat_range`* |
 | worn.c `update_mon_extrinsics` | *`is_art`* |
 | zap.c `bhit` | *`In_hell`*, *`In_mines`*, *`on_level`* |
-| zap.c `bhitm` | `shieldeff_mon` |
 | zap.c `bhito` | *`set_cknown_lknown`* |
 | zap.c `blank_novel` | *`free_oname`* |
 | zap.c `boomhit` | *`In_hell`*, *`In_mines`*, *`on_level`*, *`xytodir`*, `throwit_mon_hit` |
 | zap.c `break_statue` | `obj_extract_self` |
 | zap.c `dobuzz` | *`on_level`*, *`xytodir`* |
-| zap.c `flashburn` | *`resists_blnd_by_arti`* |
 | zap.c `fracture_rock` | `obj_extract_self` |
 | zap.c `makewish` | *`artifact_origin`*, *`on_level`*, *`wish_history_add`*, `readobjnam` |
 | zap.c `melt_ice` | *`t_at`* |

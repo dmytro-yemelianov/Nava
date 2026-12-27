@@ -49,8 +49,13 @@ impl SimulationWorld {
                 res = true;
             }
             self.flash_blinds(mtmp, otmp, events);
-        } else if useeit && self.options.verbose {
-            // not modelled: shieldeff (M8)
+        } else if useeit {
+            if self.resists_blnd_by_arti(mtmp) {
+                self.shieldeff_on(mtmp, events);
+            }
+            if !self.options.verbose {
+                return i32::from(res);
+            }
             let view = self.monster_view(mtmp);
             let lit = self.level.lit_at(self.arena.actors[mtmp].coord);
             say(events, &Messages::flash_shines(&view, lit, loc));

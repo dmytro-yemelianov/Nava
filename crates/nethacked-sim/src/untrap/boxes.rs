@@ -209,13 +209,15 @@ impl SimulationWorld {
     }
 
     /// `chest_trap`, 6 to 8: electricity.
-    // not modelled: shieldeff (M8)
     // C: trap.c chest_trap
     fn chest_shocks(&mut self, events: &mut Vec<GameEvent>) {
         let loc = self.locale;
         let orig_dmg = self.d(4, 4) as i32;
         say(events, Messages::chest_line(ChestLine::Jolted, loc));
         let resists = self.shock_resistance();
+        if resists {
+            self.shieldeff_hero(events);
+        }
         if resists {
             say(events, Messages::chest_line(ChestLine::NotAffected, loc));
             self.monstseesu(M_SEEN_ELEC);

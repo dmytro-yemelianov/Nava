@@ -4,14 +4,15 @@
 use nethacked_arena::{ItemId, ItemLocation, MApType};
 use nethacked_data::mondata::{hides_under, is_hider};
 use nethacked_data::objclass;
-use nethacked_data::symbols::cmap::{S_trapped_chest, S_trapped_door};
+use nethacked_data::symbols::cmap::{S_corr, S_hcdoor, S_trapped_chest, S_trapped_door, S_vcdoor};
 use nethacked_data::{ItemKindId as K, MonsterSpeciesId, ObjIdx};
 use nethacked_dungeon::Posed;
 use nethacked_i18n::{Messages, Revealed};
 use nethacked_types::{Coord, DoorState, Tile, TrapType, BOLT_LIM};
 
 use super::is_box;
-use crate::events::GameEvent;
+use crate::events::{BriefGlyph, GameEvent};
+use crate::memory::trap_sym;
 use crate::walls::SVALL;
 use crate::world::{say, SimulationWorld};
 
@@ -61,11 +62,15 @@ impl SimulationWorld {
     }
 
     /// C `findone(zx, zy, whatfound)`: finds all that hides on a square.
-    // not modelled: flash_glyph_at, what is found blinks (display, M8)
     // C: detect.c findone
     pub(crate) fn findone(&mut self, at: Coord, found: &mut Found, events: &mut Vec<GameEvent>) {
         match self.level.get_tile(at) {
             Tile::SecretDoor { .. } => {
+                let sym = match self.rm_horizontal(at) {
+                    true => S_hcdoor,
+                    false => S_vcdoor,
+                };
+                self.flash_cmap(at, sym, events);
                 self.cvt_sdoor_to_door(at);
                 self.recalc_block_point(at);
                 self.remember_found(at);
@@ -73,6 +78,7 @@ impl SimulationWorld {
                 found.revealed.sdoors += 1;
             }
             Tile::SecretCorr => {
+                self.flash_cmap(at, S_corr, events);
                 self.level.set_tile(at, Tile::Corr);
                 self.unblock_point(at);
                 self.remember_found(at);
@@ -81,8 +87,13 @@ impl SimulationWorld {
             }
             _ => {}
         }
-        self.find_traps_at(at, found);
+        self.find_traps_at(at, found, events);
         self.find_monster_at(at, found, events);
+    }
+
+    /// `findone`'s blink of the map symbol `sym`.
+    fn flash_cmap(&self, at: Coord, sym: usize, events: &mut Vec<GameEvent>) {
+        self.flash_glyph_at(at, BriefGlyph::Cmap(sym as u16), events);
     }
 
     /// What she found is on her map, be she blind or not.
@@ -94,11 +105,13 @@ impl SimulationWorld {
 
     /// `findone`'s traps: on the ground, of a door, of the boxes there.
     // C: part of detect.c findone
-    fn find_traps_at(&mut self, at: Coord, found: &mut Found) {
+    fn find_traps_at(&mut self, at: Coord, found: &mut Found, events: &mut Vec<GameEvent>) {
         let ttmp = self.level.traps.get_mut(&at);
         let unseen = ttmp.filter(|t| !t.tseen && t.trap_type != TrapType::Statue);
         if let Some(trap) = unseen {
             trap.tseen = true;
+            let sym = trap_sym(trap.trap_type);
+            self.flash_cmap(at, sym, events);
             self.sense_trap(at, None, false);
             self.foundone(at);
             found.revealed.traps += 1;
@@ -106,6 +119,7 @@ impl SimulationWorld {
         let closed = |s| matches!(s, DoorState::Closed | DoorState::Locked);
         if matches!(*self.level.get_tile(at), Tile::Door { state, trapped: true } if closed(state))
         {
+            self.flash_cmap(at, S_trapped_door, events);
             self.sense_trap(at, Some(S_trapped_door), false);
             self.foundone(at);
             found.revealed.traps += 1;
@@ -120,7 +134,11 @@ impl SimulationWorld {
             lists.push(self.invent());
         }
         for list in lists {
-            found.revealed.traps += self.detect_obj_traps(&list, at, true, false, true);
+            let boxes = self.detect_obj_traps(&list, at, true, false, true);
+            for _ in 0..boxes {
+                self.flash_cmap(at, S_trapped_chest, events);
+            }
+            found.revealed.traps += boxes;
         }
     }
 
@@ -134,22 +152,32 @@ impl SimulationWorld {
         let mtmp = self.m_at(at).filter(|m| !self.deadmonster(*m));
         let Some(mon) = mtmp.filter(|m| hides(self, *m)) else {
             if self.unmap_invisible(at) {
+                self.flash_glyph_at(at, BriefGlyph::Invisible, events);
                 found.num_cleared_invis += 1;
             }
             return;
         };
         let hider =
             { self.mdat(mon) }.is_some_and(|d| is_hider(d) || hides_under(d) || d.glyph == ';');
+        let number = self.mdat(mon).and_then(|d| d.id).map(|i| i.0);
+        let shown = number.map(BriefGlyph::Monster);
         if self.arena.actors[mon].mon.m_ap_type != MApType::Nothing {
+            if let Some(glyph) = shown {
+                self.flash_glyph_at(at, glyph, events);
+            }
             self.seemimic(mon, events);
             found.revealed.mons += 1;
         } else if self.arena.actors[mon].mon.mundetected && hider {
+            if let Some(glyph) = shown {
+                self.flash_glyph_at(at, glyph, events);
+            }
             self.arena.actors[mon].mon.mundetected = false;
             found.revealed.mons += 1;
         }
         if self.level.remembered_unseen.contains(&at) {
             found.num_kept_invis += 1;
         } else if !self.canspotmon(&self.arena.actors[mon]) {
+            self.flash_glyph_at(at, BriefGlyph::Invisible, events);
             self.map_invisible(at);
             found.num_invis += 1;
         }

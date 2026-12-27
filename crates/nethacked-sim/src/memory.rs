@@ -421,6 +421,6 @@ pub(crate) fn ttypname(ttyp: i32) -> &'static str {
 }
 
 /// C `trap_to_defsym` (rm.h).
-fn trap_sym(kind: TrapType) -> usize {
+pub(crate) fn trap_sym(kind: TrapType) -> usize {
     S_arrow_trap + kind.ttyp() as usize - 1
 }

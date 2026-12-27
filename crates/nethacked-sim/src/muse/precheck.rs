@@ -262,7 +262,6 @@ impl SimulationWorld {
 
     /// C `mreadmsg(mon, obj)`: the hero sees or hears a monster read a
     /// scroll; an unseen scroll's label is told unless she is deaf.
-    // not modelled: flash_mon of a sensed monster (M8)
     // C: muse.c mreadmsg
     pub fn mreadmsg(&mut self, mon: ActorId, obj: ItemId, events: &mut Vec<GameEvent>) {
         let m = &self.arena.actors[mon];
@@ -284,6 +283,9 @@ impl SimulationWorld {
             let how = self.hearing();
             let line = Messages::you_hear_reading(&who, &onambuf, confused, how, self.locale);
             say(events, &line);
+            if self.sensemon(&self.arena.actors[mon]) {
+                self.flash_mon(mon, events);
+            }
         }
         if self.arena.actors[mon].mon.mconf {
             let who = match vismon {

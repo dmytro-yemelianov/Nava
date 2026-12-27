@@ -70,6 +70,16 @@ impl Boom {
         Coord::new_unchecked(near(self.at.x, i), near(self.at.y, j))
     }
 
+    /// The squares of the blast where the hero or a monster resists it.
+    // C: part of explode.c explode
+    fn shielded(&self) -> Vec<Coord> {
+        let cells = (0..3).flat_map(|i| (0..3).map(move |j| (i, j)));
+        cells
+            .filter(|&(i, j)| self.mask[i][j] & (EXPL_MON | EXPL_HERO) != 0)
+            .map(|(i, j)| self.square(i, j))
+            .collect()
+    }
+
     /// C `unmorphed_str ? s_suffix(unmorphed_str) : str` and its suffix.
     pub(super) fn told(&self) -> &str {
         self.unmorphed.as_deref().unwrap_or(&self.str)
@@ -256,8 +266,7 @@ impl SimulationWorld {
     }
 
     /// C `explode`'s `tmp_at` of the blast (explode.c:388-438): each square
-    /// on the map, with its part of `explosion[3][3]`. Not modelled: the
-    /// shield effect of `flags.sparkle`, which ends on the same blast (M8).
+    /// on the map, with its part of `explosion[3][3]`.
     fn boom_drawn(&self, b: &Boom) -> GameEvent {
         let mut squares = Vec::new();
         for (i, (mask, glyphs)) in b.mask.iter().zip(EXPLOSION).enumerate() {
@@ -282,6 +291,7 @@ impl SimulationWorld {
         if visible {
             // Start the explosion
             events.push(self.boom_drawn(b));
+            self.blast_shields(b.shielded(), events);
         } else {
             if b.olet == MON_EXPLODE || b.olet == TRAP_EXPLODE {
                 b.str = "explosion".into();

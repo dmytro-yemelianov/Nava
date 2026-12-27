@@ -371,7 +371,6 @@ impl SimulationWorld {
     }
 
     /// The monster grants a wish. It goes first, for the wish may be fatal.
-    // not modelled: its image shown while the prompt is up (display, M8)
     // C: potion.c mongrantswish
     pub(crate) fn mongrantswish(
         &mut self,
@@ -379,6 +378,8 @@ impl SimulationWorld {
         giver: WishGiver,
         events: &mut Vec<GameEvent>,
     ) {
+        // its image stays on the map while the prompt is up
+        self.flash_mon(mon, events);
         self.mongone(mon, events);
         self.makewish(giver, events);
     }

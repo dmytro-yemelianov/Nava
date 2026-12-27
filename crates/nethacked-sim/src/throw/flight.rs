@@ -393,7 +393,7 @@ impl SimulationWorld {
         // venom breaks even where the ground is soft
         let venom = self.arena.items[obj].class == ItemClass::Venom;
         if (!soft && self.breaktest(obj)) || venom {
-            // not modelled: tmp_at of the square it breaks on, where its flight ended (M8)
+            self.flash_breaking(obj, at, events);
             self.breakmsg(obj, self.cansee(at), events);
             // where C's erode_obj looks for armor that cracks
             let bhitpos = self.attack.bhitpos.replace(at);

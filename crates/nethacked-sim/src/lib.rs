@@ -24,6 +24,7 @@ mod discoveries;
 pub mod display;
 pub mod dungeon;
 pub mod eat;
+mod effects;
 pub mod elements;
 pub mod end;
 mod engrave;

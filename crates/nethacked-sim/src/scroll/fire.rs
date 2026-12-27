@@ -64,7 +64,7 @@ impl SimulationWorld {
         if self.plight.uinwater {
             self.say_hliquid(Messages::water_vaporizes(false, loc), "water", events);
         } else if self.fire_resistance() {
-            // not modelled: shieldeff, a display effect (M8)
+            self.shieldeff_hero(events);
             self.monstseesu(M_SEEN_FIRE);
             let (blind, feel) = (self.blind(), self.you_feel());
             say(

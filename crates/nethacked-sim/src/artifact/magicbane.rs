@@ -2,6 +2,7 @@
 
 use nethacked_data::MonsterSpeciesId as Pm;
 use nethacked_i18n::{MbVerb, Messages};
+use nethacked_types::ActorId;
 use nethacked_types::{AttackType, ItemClass};
 
 use super::hit::ArtiHit;
@@ -73,7 +74,8 @@ impl SimulationWorld {
         }
         let (stun, confuse) = self.mb_dazes(hit, do_stun, verb, events);
         if told {
-            self.mb_aftermath(hittee.as_deref(), (resisted, stun, confuse), events);
+            let who = (hit.mdef, hittee.as_deref());
+            self.mb_aftermath(who, (resisted, stun, confuse), events);
         }
         told
     }
@@ -123,13 +125,13 @@ impl SimulationWorld {
     // C: artifact.c Mb_hit
     fn mb_aftermath(
         &self,
-        hittee: Option<&str>,
+        (mdef, hittee): (ActorId, Option<&str>),
         (resisted, stun, confuse): (bool, bool, bool),
         events: &mut Vec<GameEvent>,
     ) {
         if resisted {
-            // not modelled: shieldeff, a display effect (M8)
             say(events, &Messages::mb_resists(hittee, self.locale));
+            self.shieldeff_on(mdef, events);
         }
         if (stun || confuse) && self.options.verbose {
             say(

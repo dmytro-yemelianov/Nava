@@ -176,7 +176,7 @@ impl SimulationWorld {
                 }
             }
         } else if self.antimagic() || self.unchanging() {
-            // not modelled: shieldeff(u.ux, u.uy) (M8)
+            self.shieldeff_hero(events);
             say(events, Messages::feel_polymorph_trap(false, self.locale));
             // Trap did nothing; don't remove it --KAA
         } else {
