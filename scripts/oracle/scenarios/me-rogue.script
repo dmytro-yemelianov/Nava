@@ -1,0 +1,21 @@
+; me-rogue: the walls of a lit room on the Rogue level
+@end
+@state
+@cap 800
+@want "rogue":1
+@magic
+@turns
+@lua -
+@retry 20
+key ^V
+line rogue
+probe
+log on
+key .
+keys llllll
+keys jjjj
+keys hhhhhh
+keys kkkk
+keys llllllll
+key s
+probe

@@ -1,0 +1,18 @@
+; me-dark-fight: a fight in the dark
+@end
+@state
+@cap 800
+@want (You (hit|miss)|bites|It )
+@magic
+@turns
+@retry 20
+setup
+probe
+log on
+key .
+yn-default n
+keys lll
+keys llll
+keys hhh
+key s
+probe

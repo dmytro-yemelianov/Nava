@@ -1,0 +1,21 @@
+; me-dark-dig: she digs in the dark
+@end
+@state
+@cap 800
+@want You make an opening in the wall
+@magic
+@turns
+@retry 20
+setup
+probe
+log on
+key .
+yn-default n
+key a
+yn a
+yn l
+repeat 12 key .
+keys ll
+keys hh
+key s
+probe

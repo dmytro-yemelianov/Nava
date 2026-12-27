@@ -1,0 +1,18 @@
+; me-dark-map: magic mapping of a dark floor
+@end
+@state
+@cap 800
+@want A map coalesces
+@magic
+@turns
+@retry 20
+setup
+probe
+log on
+key .
+yn-default n
+key r
+yn a
+keys llll
+key s
+probe

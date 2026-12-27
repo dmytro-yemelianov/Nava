@@ -1,0 +1,23 @@
+; me-statue: a statue is remembered in its monster's letter
+@end
+@state
+@cap 800
+@want statue
+@magic
+@turns
+@retry 20
+setup
+probe
+log on
+key .
+yn-default n
+keys llll
+keys jj
+keys hhhh
+keys kk
+key :
+keys lllllll
+keys jjjj
+keys llll
+key s
+probe

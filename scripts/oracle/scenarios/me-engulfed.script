@@ -1,0 +1,19 @@
+; me-engulfed: the view from inside an engulfer
+@end
+@state
+@cap 800
+@want engulf
+@magic
+@turns
+@retry 20
+@retry 40
+setup
+probe
+log on
+key .
+yn-default n
+repeat 12 key s
+key :
+keys hl
+key s
+probe
