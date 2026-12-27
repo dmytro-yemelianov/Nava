@@ -122,6 +122,14 @@ impl Messages {
         }
     }
 
+    /// The end of a game that lasted a billion turns (allmain.c:255).
+    pub fn dungeon_capitulates(locale: Locale) -> &'static str {
+        match locale {
+            Locale::En => "The dungeon capitulates.",
+            Locale::Uk => "Підземелля капітулює.",
+        }
+    }
+
     /// C `role.c Goodbye`.
     pub fn goodbye(role: &str, locale: Locale) -> &'static str {
         match (role, locale) {

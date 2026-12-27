@@ -115,6 +115,9 @@ pub struct Cemetery {
 /// Complete $80 \times 21$ Dungeon Level.
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct DungeonLevel {
+    /// C `svl.level_info[].flags & VISITED` of the level she is on: she came back to it.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub visited: bool,
     pub tiles: Vec<Vec<Tile>>,
     pub rooms: Vec<Room>,
     pub stairs_up: Coord,
@@ -242,6 +245,7 @@ impl DungeonLevel {
             tiles.push(col);
         }
         Self {
+            visited: false,
             tiles,
             rooms: Vec::new(),
             stairs_up: Coord::new_unchecked(1, 1),

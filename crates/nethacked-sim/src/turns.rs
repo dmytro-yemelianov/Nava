@@ -6,11 +6,16 @@ use nethacked_core::inventory::EncumbranceTier;
 use nethacked_data::mondata::{carnivorous, herbivorous, metallivorous};
 use nethacked_data::props::intrinsic::FROMFORM;
 use nethacked_data::{Prop, WornMask};
+use nethacked_i18n::Messages;
 
+use crate::end::{EndHow, Killer};
 use crate::events::GameEvent;
 use crate::turn_rest::TurnStage;
 use crate::wear::Slips;
-use crate::world::SimulationWorld;
+use crate::world::{say, SimulationWorld};
+
+/// The turn that ends the game, whatever she does (allmain.c:253).
+const LAST_TURN: u64 = 1_000_000_000;
 
 /// The place after a whole pass of `movemon` that returned `can_move`.
 fn all_moved(can_move: bool) -> TurnStage {
@@ -121,6 +126,11 @@ impl SimulationWorld {
         let wtcap = self.hero_encumbrance();
         self.allot_movement(wtcap, moved, owed, events);
         self.scheduler.turn += 1;
+        if self.scheduler.turn >= LAST_TURN {
+            say(events, Messages::dungeon_capitulates(self.locale)); // urgent_pline
+            events.extend(self.end_game(EndHow::Escaped, Killer::default()));
+            return;
+        }
         self.marks.hero_seq = (self.scheduler.turn as i64) << 3; // allmain.c:260
         self.age_corpses();
         events.push(GameEvent::TurnAdvanced {
