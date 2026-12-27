@@ -1,7 +1,7 @@
 //! The bones a dead hero leaves: C bones.c `can_make_bones`, `drop_upon_death`, `savebones`.
 
 use nethacked_arena::ItemLocation;
-use nethacked_data::MonsterSpeciesId as M;
+use nethacked_data::{create_item_record, ItemKindId as K, MonsterSpeciesId as M, WornMask};
 use nethacked_sim::bones::BonesBody;
 use nethacked_sim::{EndHow, GameEvent, Killer, SimulationWorld};
 use nethacked_types::{Buc, Locale};
@@ -111,4 +111,24 @@ fn no_bones_near_the_top_without_the_option_or_in_the_discover_mode() {
     assert!(none(|w| w.options.bones = false));
     assert!(none(|w| w.plight.uswallow = true));
     assert!(!none(|_| {}));
+}
+
+// GR38-6. C: bones.c drop_upon_death, light.c obj_is_burning
+#[test]
+fn worn_gold_dragon_scales_shine_no_more_in_the_bones() {
+    for how in [EndHow::Starving, EndHow::Stoning] {
+        let (_, body) = bones(how, |w| {
+            for worn in w.invent() {
+                w.setnotworn(worn);
+            }
+            let hers = ItemLocation::CarriedBy(w.player_id);
+            let mail = create_item_record(K::GOLD_DRAGON_SCALE_MAIL, hers, Buc::Uncursed);
+            let mail = w.arena.spawn_item(mail);
+            w.arena.items[mail].obj.lamplit = true;
+            w.setworn(Some(mail), WornMask::W_ARM);
+        });
+        let mail = |i: &&nethacked_arena::ItemRecord| i.name == "gold dragon scale mail";
+        let mail = body.level.items.iter().map(|(_, i)| i).find(mail);
+        assert!(!mail.expect("her mail").obj.lamplit, "{how:?}");
+    }
 }
