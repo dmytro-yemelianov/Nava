@@ -386,3 +386,34 @@ fn f_that_fills_the_quiver_applies_the_polearm() {
         assert_eq!(w.scheduler.turn, turn + 1);
     }
 }
+
+// GR36-13. C: allmain.c moveloop_preamble, after newgame's reroll
+#[test]
+fn the_first_pickup_of_a_rerolled_hero_is_told() {
+    let mut stream = Stream::from(7);
+    let set = "reroll,autopickup,pickup_types:!,mention_decor";
+    assert!(stream.start.set(set).accepted);
+    let config = CharacterConfig {
+        pettype: PetType::None,
+        ..Default::default()
+    };
+    let (ruleset, of) = (Ruleset::vanilla(), RulesetRef::vanilla());
+    let mut w = SimulationWorld::new_with_character_and_ruleset(stream, config, ruleset, of);
+    let here = ItemLocation::Floor(w.hero_coord());
+    let potion = new_object(&mut w, K::POT_WATER, here, Buc::Uncursed, 0);
+    w.start_session(0);
+    answer(&mut w, Reply::Quit);
+    let said = answer(&mut w, Reply::No);
+    assert!(w.invent().contains(&potion));
+    let greeted = said.iter().position(|l| l.contains("welcome to NetHack!"));
+    let taken = said
+        .iter()
+        .position(|l| l.contains(" - ") && l.contains("potion"));
+    assert!(greeted.is_some() && greeted < taken, "{said:?}");
+    assert!(
+        lines(&w.start_session(0))
+            .iter()
+            .all(|l| !l.contains("potion")),
+        "once"
+    );
+}

@@ -142,7 +142,8 @@ pub struct GroundTold {
     /// The window of a pile that `check_here` showed, until the interface takes it.
     pub window: Vec<String>,
     /// The lines of the pickup at the start of a game, which C shows after those of the moon:
-    /// [`crate::SimulationWorld::start_session`] tells them.
+    /// [`crate::SimulationWorld::start_session`] tells them, or, for a hero who may be made
+    /// again, the answer that keeps her.
     pub start: Vec<crate::events::GameEvent>,
 }
 
