@@ -1113,3 +1113,19 @@ fn the_disclosure_and_the_dumplog_list_the_identified_pack_by_class() {
     assert!(d.contains("\n Potions\n  "), "{d}");
     assert!(d.contains("potion of healing"), "{d}");
 }
+
+// GR38-4. C: end.c really_done gives one `endtime` to rip.c genl_outrip and the dumplog
+#[test]
+fn a_host_without_an_end_context_has_the_year_of_the_engines_clock() {
+    let t = oracle::load("die-jackal-dywypi");
+    let mut s = AgentSession::new_with_world(hero(&t)).unwrap();
+    s.start_clock(1_794_528_000); // 2026-11-13 00:00
+    s.set_time(1_794_528_000 + 14 * 3600 + 23 * 60 + 5);
+    s.world_mut().end_game(EndHow::Died, Killer::an("jackal"));
+    let (_, pages, summary) = disclose_all(&mut s);
+    let year = |l: &String| l.contains("|") && l.contains(" 2026 ");
+    assert!(pages.iter().flatten().any(year), "{pages:#?}");
+    let dates = "Game began 2026-11-13 00:00:00, ended 2026-11-13 14:23:05.";
+    assert!(summary.dumplog.contains(dates), "{}", summary.dumplog);
+    assert!(summary.dumplog.lines().any(|l| year(&l.to_string())));
+}
