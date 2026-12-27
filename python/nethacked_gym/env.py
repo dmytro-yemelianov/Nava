@@ -225,6 +225,22 @@ class NetHackEDGymEnv(gym.Env):
         """Return the dungeon map as an ASCII string."""
         return self._env.render()
 
+    def give_bones(self, bonesid: str, file: str) -> None:
+        """Give the game a bones file kept from an earlier one, after a reset."""
+        self._env.give_bones(bonesid, file)
+
+    def give_record(self, record: str) -> None:
+        """Give the game the record of scores (NetHack's ``record`` file)."""
+        self._env.give_record(record)
+
+    def bones(self) -> Dict[str, str]:
+        """The bones files the game holds, by the key of their level."""
+        return self._env.bones()
+
+    def record(self) -> str:
+        """The record of scores; after an end, with this game's line."""
+        return self._env.record()
+
     def get_observation_json(self) -> str:
         """Return the structured observation payload as JSON."""
         return self._env.get_observation_json()

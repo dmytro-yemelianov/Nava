@@ -10,6 +10,10 @@ import { seedNow } from './start.js';
 import { choiceKeyOf, choiceScreen, turn } from './choice-text.js';
 
 let made = null, page = 0, begun = false, shown = null;
+// The explore mode, which `!` turns: C's `-X`.
+let explore = false;
+export const toggleExplore = () => { explore = !explore; };
+export const exploreLabel = () => STR.explore(explore);
 // The fruit's name as typed (empty leaves C's default), and the line being typed, `from` what the
 // screen showed before.
 let fruit = '', line = null;
@@ -59,6 +63,8 @@ function frame() {
     '',
     `  = - ${STR.pet}: ${STR.pets[PETS[state.pet]]}`,
     `  % - ${STR.fruit}: ${now().fruit()}`,
+    `  ! - ${exploreLabel()}`,
+    `  # - ${STR.scores}`,
     games && `  ${games}`,
     state.packLabel && `  ${STR.pack}: ${state.packLabel}`,
   ].filter((l, i) => i === 0 || l);
@@ -142,6 +148,8 @@ export function choiceBarData() {
     rows: view.lines.filter((l) => l.key).map((l) => l.key),
     pet: `${STR.pet}: ${STR.pets[PETS[state.pet]]}`,
     fruit: `${STR.fruit}: ${now().fruit()}`,
+    explore: exploreLabel(),
+    scores: STR.scores,
     saved: saves(),
   };
 }
@@ -153,6 +161,7 @@ export function choiceSession(bytes) {
   made = null;
   choiceDrop();
   chosen.setOptions(storedOptions());
+  chosen.setExplore(explore);
   return pack ? chosen.intoPackSession(pack) : chosen.intoSession();
 }
 

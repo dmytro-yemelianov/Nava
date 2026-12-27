@@ -6,9 +6,10 @@
 use crate::app::{ask_answer, draw, App};
 use crate::saves::{data_dir, safe_name};
 use nethacked_agent::{
-    insert_entry, parse_record, record_text, AgentSession, Answer, Command, EndSummary, PromptKind,
-    Reply,
+    insert_entry, parse_record, record_text, score_list, AgentSession, Answer, Command, EndSummary,
+    PromptKind, Reply,
 };
+use nethacked_i18n::Locale;
 use std::io::{self, Stdout};
 use std::path::{Path, PathBuf};
 
@@ -34,6 +35,12 @@ fn record_path(dir: &Path) -> PathBuf {
 fn read_record(dir: &Path) -> Vec<nethacked_agent::TopTenEntry> {
     let text = std::fs::read(record_path(dir)).unwrap_or_default();
     parse_record(&String::from_utf8_lossy(&text))
+}
+
+/// The lines of the score list the start screen opens.
+pub(crate) fn score_lines(dir: &Path, locale: Locale) -> Vec<String> {
+    let text = std::fs::read(record_path(dir)).unwrap_or_default();
+    score_list(&String::from_utf8_lossy(&text), locale)
 }
 
 /// `(year, yyyymmdd, hhmmss)` from the output of `date +%Y%m%d%H%M%S`.
@@ -108,6 +115,8 @@ fn keep_results(app: &mut App, dir: &Path, summary: &EndSummary) {
     let turn = world.scheduler.turn;
     let results = update_record(dir, &summary.record_line)
         .and_then(|()| write_dumplog(dir, &name, turn, &summary.dumplog));
+    // the bones of the end's second half
+    let _ = app.keeper.note(&mut app.session);
     if let Err(e) = results {
         app.message = format!("{}: {e}", dir.display());
     }
@@ -210,7 +219,6 @@ mod tests {
     #[test]
     fn an_ascension_ends_with_her_words_and_her_line() {
         use nethacked_agent::Answer;
-        use nethacked_types::Locale;
         for (locale, words) in [
             (Locale::En, "went to your reward with"),
             (Locale::Uk, "отримали свою нагороду з"),

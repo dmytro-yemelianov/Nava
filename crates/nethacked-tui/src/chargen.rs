@@ -2,6 +2,7 @@
 //! asked and what fits together is the engine's ([`Chooser`]); here are keys and drawing.
 
 use crate::keys::map_ukrainian_key;
+use crate::modals::show_page;
 use crate::render::screen_offsets;
 use crossterm::{
     cursor::MoveTo,
@@ -127,10 +128,34 @@ fn ask_fruit(stdout: &mut Stdout, chooser: &mut Chooser, locale: Locale) -> io::
     }
 }
 
+/// What the start offers beside the character: the explore mode, which `!` turns, and the
+/// list of scores, which `#` opens.
+pub(crate) struct StartScreen {
+    pub explore: bool,
+    pub scores: Vec<String>,
+}
+
+impl StartScreen {
+    fn footer(&self, fruit: &str, locale: Locale) -> [String; 4] {
+        [
+            String::new(),
+            Messages::chooser_fruit(fruit, locale),
+            Messages::chooser_explore(self.explore, locale),
+            Messages::chooser_scores(locale).into(),
+        ]
+    }
+
+    /// `#`: the list, in windows as long as the screen.
+    fn show_scores(&self, stdout: &mut Stdout, locale: Locale) -> io::Result<()> {
+        show_page(stdout, &self.scores, Messages::more_label(locale))
+    }
+}
+
 /// Puts the questions of `chooser` until it is done (true) or left (false).
 pub(crate) fn choose(
     stdout: &mut Stdout,
     chooser: &mut Chooser,
+    screen: &mut StartScreen,
     locale: Locale,
 ) -> io::Result<bool> {
     let mut page = 0;
@@ -146,12 +171,19 @@ pub(crate) fn choose(
             return Ok(chooser.step() == ChooserStep::Done);
         };
         let (mut lines, pages) = window(&view, page, locale);
-        lines.push(String::new());
-        lines.push(Messages::chooser_fruit(&chooser.fruit(), locale));
+        lines.extend(screen.footer(&chooser.fruit(), locale));
         draw(stdout, &lines)?;
         let key = read_char()?;
         if key == '%' {
             ask_fruit(stdout, chooser, locale)?;
+            continue;
+        }
+        if key == '!' {
+            screen.explore = !screen.explore;
+            continue;
+        }
+        if key == '#' {
+            screen.show_scores(stdout, locale)?;
             continue;
         }
         if let Some(to) = turn(page, pages, key) {

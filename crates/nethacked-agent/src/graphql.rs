@@ -1,6 +1,7 @@
 //! GraphQL Schema and Resolvers for NetHackED remote agent swarms.
 
 use crate::graphql_actor::SessionRequest;
+use crate::host_store::HostFiles;
 use crate::naming::{DiscoveryRow, InventoryRow};
 use crate::{choose_new_game, commands::whole_square, ActionArgs};
 use async_graphql::{Context, EmptySubscription, Object, Schema, SimpleObject};
@@ -143,6 +144,19 @@ impl QueryRoot {
     }
 
     /// Renders classic 80x21 ASCII dungeon map.
+    /// The bones files (`bones`, by level key) and the record of scores (`record`) the
+    /// game holds, to keep for later games; after an end, with this game's.
+    async fn host_files(
+        &self,
+        ctx: &Context<'_>,
+    ) -> async_graphql::Result<async_graphql::Json<HostFiles>> {
+        let actor = &ctx.data_unchecked::<AppState>().actor;
+        let files = actor.call(SessionRequest::Files).await;
+        files
+            .map(async_graphql::Json)
+            .map_err(async_graphql::Error::new)
+    }
+
     async fn ascii_map(&self, ctx: &Context<'_>) -> async_graphql::Result<String> {
         let state = ctx.data_unchecked::<AppState>();
         state
@@ -298,6 +312,21 @@ impl MutationRoot {
             .map_err(async_graphql::Error::new)?;
 
         Ok(StepResultGql::of(obs, ascii_map))
+    }
+
+    /// Gives the game the bones files and the record of an earlier one, in the shape of
+    /// `hostFiles`; what is left out stays as it is. A reset game has none until it is
+    /// given them.
+    async fn give_files(
+        &self,
+        ctx: &Context<'_>,
+        files: async_graphql::Json<HostFiles>,
+    ) -> async_graphql::Result<bool> {
+        require_mutation_auth(ctx)?;
+        let actor = &ctx.data_unchecked::<AppState>().actor;
+        let given = actor.call(|respond| SessionRequest::GiveFiles(files.0, respond));
+        given.await.map_err(async_graphql::Error::new)?;
+        Ok(true)
     }
 
     /// Reset game simulation with an optional seed.

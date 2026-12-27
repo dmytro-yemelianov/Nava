@@ -4,6 +4,8 @@
 use std::io;
 use std::path::{Path, PathBuf};
 
+use crate::bones_files;
+
 /// `$XDG_DATA_HOME/nethacked`, else `~/.local/share/nethacked`.
 pub(crate) fn data_dir() -> PathBuf {
     data_dir_from(std::env::var_os("XDG_DATA_HOME"), std::env::var_os("HOME"))
@@ -40,6 +42,18 @@ pub(crate) fn safe_name(name: &str) -> String {
 /// The save file of the hero called `name` under `dir`.
 pub(crate) fn save_path(dir: &Path, name: &str) -> PathBuf {
     dir.join("save").join(format!("{}.ned", safe_name(name)))
+}
+
+/// [`write_save`] of a game, with room made for it: where it cannot be written, bones are
+/// deleted, one at a time, until it can or none is left. No game is lost to them.
+pub(crate) fn write_game(path: &Path, bytes: &[u8]) -> io::Result<()> {
+    let dir = path.parent().and_then(Path::parent);
+    loop {
+        match write_save(path, bytes) {
+            Err(_) if dir.is_some_and(bones_files::make_room) => {}
+            written => return written,
+        }
+    }
 }
 
 /// Write `bytes` to `path`, creating its directory. The bytes go to a file

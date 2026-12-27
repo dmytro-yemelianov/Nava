@@ -33,6 +33,9 @@ pub use losehp::*;
 pub(crate) struct Host {
     /// The bones it has, by C's `bonesid`.
     pub bones: crate::bones::BonesStore,
+    /// What the host's zone is ahead of UTC, in seconds: its clock is local, and the
+    /// extended log's times are UTC.
+    pub utc_offset: i64,
     /// The day (yyyymmdd) of the game's end by the host's clock, for the record.
     pub end_date: Option<i64>,
     /// Its record of past games, C's `record` file.

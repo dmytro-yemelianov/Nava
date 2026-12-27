@@ -44,9 +44,7 @@ async fn test_graphql_mutation_reset_with_barbarian() {
     let schema = create_schema(AppState::new(42).unwrap());
 
     let res = schema
-        .execute(
-            r#"mutation { resetWithCharacter(role: "barbarian", race: "orc") { hp maxHp } }"#,
-        )
+        .execute(r#"mutation { resetWithCharacter(role: "barbarian", race: "orc") { hp maxHp } }"#)
         .await;
     assert!(res.is_ok());
     let data = res.data.into_json().unwrap();
@@ -65,4 +63,16 @@ async fn test_graphql_unknown_action_is_error() {
         .execute(r#"mutation { resetWithCharacter(role: "convict") { hp } }"#)
         .await;
     assert!(!res.errors.is_empty());
+}
+
+#[tokio::test]
+async fn files_are_given_to_a_game_and_got_back() {
+    let schema = create_schema(AppState::new(42).unwrap());
+    let given = r#"mutation { giveFiles(files: {bones: {D0_3: "head"}}) }"#;
+    assert!(schema.execute(given).await.errors.is_empty());
+    let got = schema.execute("{ hostFiles }").await;
+    assert!(got.errors.is_empty(), "{:?}", got.errors);
+    let got = got.data.into_json().unwrap();
+    assert_eq!(got["hostFiles"]["bones"]["D0_3"], "head", "{got}");
+    assert_eq!(got["hostFiles"]["record"], "");
 }

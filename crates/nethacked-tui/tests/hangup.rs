@@ -133,10 +133,20 @@ impl Client {
 
     /// A new game opens with the legend's window (C `com_pager("legacy")`): a space
     /// leaves it.
-    fn past_legend(&mut self) {
+    fn past_book(&mut self) {
         self.wait_for("Book of");
         self.wait_for("--More--");
         self.send(" ");
+    }
+
+    /// The legend, then the greeting and C's question about the tutorial (`ask_do_tutorial`),
+    /// which a staged game is not asked.
+    fn past_legend(&mut self) {
+        self.past_book();
+        self.wait_for("welcome to NetHack!");
+        self.send(" ");
+        self.wait_for("do a tutorial");
+        self.send("n");
     }
 
     fn screen(&self) -> String {
@@ -329,7 +339,7 @@ fn in_the_wish_line(hup: Hup) {
         eprintln!("no pseudo terminal: skipped");
         return;
     };
-    c.past_legend();
+    c.past_book();
     c.wait_for("--More--");
     // the welcome's pages, then `--More--` before the question (C `hooked_tty_getlin`)
     c.send("  ");

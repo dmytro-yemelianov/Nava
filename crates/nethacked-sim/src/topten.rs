@@ -199,6 +199,16 @@ impl SimulationWorld {
         self.host.scores = record;
     }
 
+    /// How far the host's zone is ahead of UTC, in seconds; without a call, not at all.
+    pub fn set_utc_offset(&mut self, seconds: i64) {
+        self.host.utc_offset = seconds;
+    }
+
+    /// The host's offset from UTC.
+    pub fn utc_offset(&self) -> i64 {
+        self.host.utc_offset
+    }
+
     /// The day (yyyymmdd) on which the host says the game ends.
     pub fn set_end_date(&mut self, day: u32) {
         self.host.end_date = Some(i64::from(day));

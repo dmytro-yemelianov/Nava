@@ -8,7 +8,7 @@ use crate::keys::{local_key, LocalKey};
 use crate::modals::{draw_menu_items, menu_page_lines, show_help_modal, show_item_list, show_page};
 use crate::prompts::{answer_for_input, key_char, PromptInput, PromptStep};
 use crate::render::{render, top_width};
-use crate::saves::write_save;
+use crate::saves::write_game;
 use crossterm::{
     event::{Event, KeyCode, KeyEvent, KeyEventKind, KeyModifiers},
     execute,
@@ -45,7 +45,7 @@ impl App {
 
     /// Keeps the options changed since the last call.
     fn keep(&mut self) {
-        if let Some(error) = self.keeper.note(&self.session) {
+        if let Some(error) = self.keeper.note(&mut self.session) {
             self.message = error;
         }
     }
@@ -253,7 +253,7 @@ fn save_and_exit(stdout: &mut Stdout, app: &mut App, bytes: &[u8]) -> io::Result
     let lines = app.session.save_lines();
     // C: save.c dosave0 "Saving..." on the top line, "Be seeing you..." last.
     draw(stdout, app, lines.first().map_or("", String::as_str))?;
-    match write_save(&app.save_file, bytes) {
+    match write_game(&app.save_file, bytes) {
         Ok(()) => {
             app.farewell = lines.get(1).cloned();
             app.done = true;
@@ -276,7 +276,7 @@ pub(crate) fn end_after_hangup(app: &mut App, data_dir: &std::path::Path) -> Res
         crate::endgame::end_without_input(app, data_dir);
         return Ok(());
     }
-    write_save(&app.save_file, &app.session.save_bytes()).map_err(|e| {
+    write_game(&app.save_file, &app.session.save_bytes()).map_err(|e| {
         format!(
             "nethacked: the terminal is gone and the game was not saved ({}): {e}",
             app.save_file.display()

@@ -95,6 +95,8 @@ export function draw() {
   if (state.mode === 'pick') {
     lines.push(...pickScreen());
     if (help) overlay(lines, help.lines, help.heads);
+  } else if (state.mode === 'scores') {
+    lines.push(...(state.overlay ?? []).map(pad));
   } else {
     const msg = state.messages.length ? state.messages[0] : state.message;
     lines.push(pad(msg));
@@ -106,7 +108,7 @@ export function draw() {
     if (win) overlay(lines, win, help?.heads ?? menuHeadings());
   }
   while (lines.length < ROWS) lines.push(pad(''));
-  const mapShown = !help && state.mode !== 'pick' && (state.messages.length > 0 || (!state.overlay && !menuLines()));
+  const mapShown = !help && state.mode !== 'pick' && state.mode !== 'scores' && (state.messages.length > 0 || (!state.overlay && !menuLines()));
   if (pixel) drawPixel(lines.slice(0, ROWS), mapShown);
   term.innerHTML = lines
     .slice(0, ROWS)
