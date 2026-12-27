@@ -4,6 +4,7 @@
 use nethacked_arena::{ItemId, ItemLocation};
 use nethacked_data::ItemKindId as K;
 use nethacked_i18n::Messages;
+use nethacked_types::BUFSZ;
 
 use super::BonesBody;
 use crate::end::{EndHow, Killer};
@@ -122,7 +123,7 @@ impl SimulationWorld {
     }
 
     /// Whether the file's level is one that a game can hold: its map has C's size, its worms
-    /// have their numbers, and no container is in itself.
+    /// have their numbers, its texts stand on a line, and no container is in itself.
     pub(super) fn is_whole(body: &BonesBody) -> bool {
         let level = &body.level;
         let columns = &level.level.tiles;
@@ -131,6 +132,10 @@ impl SimulationWorld {
             || body.worms.segments.len() != crate::worm::Worms::default().segments.len()
             || body.worms.growtime.len() != body.worms.segments.len()
         {
+            return false;
+        }
+        // C counts the blanks of a text again, so its file has no such number to trust
+        if level.level.engravings.values().any(|ep| ep.off >= BUFSZ) {
             return false;
         }
         let worms = body.worms.segments.len();
