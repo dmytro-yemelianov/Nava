@@ -4,7 +4,7 @@
 mod loot_classify;
 mod number;
 
-use nethacked_data::object_tables::{DEF_INV_ORDER, UNIQ_OBJS};
+use nethacked_data::object_tables::UNIQ_OBJS;
 use nethacked_data::{ItemKindId as K, ObjIdx};
 pub use nethacked_i18n::DiscoClass;
 use nethacked_i18n::{objnam, Messages};
@@ -82,7 +82,7 @@ impl SimulationWorld {
         }
         lines.extend(artifacts);
         let mut across = Vec::new();
-        for class in disco_classes() {
+        for class in self.disco_classes() {
             let types = self.disco_types(class);
             if types.is_empty() {
                 continue;
@@ -117,7 +117,9 @@ impl SimulationWorld {
     pub fn discovered_classes(&self) -> Vec<DiscoClass> {
         let relics = !self.disco_relics().is_empty();
         let artifacts = !self.arena.artiexist.discovered().is_empty();
-        let classes = disco_classes().filter(|class| !self.disco_types(*class).is_empty());
+        let classes = self
+            .disco_classes()
+            .filter(|class| !self.disco_types(*class).is_empty());
         let relics = relics.then_some(DiscoClass::Relics);
         let artifacts = artifacts.then_some(DiscoClass::Artifacts);
         relics
@@ -288,13 +290,6 @@ fn is_disco_order(order: char) -> bool {
         .any(|(letter, _)| *letter == order)
 }
 
-/// `flags.inv_order` and the one class it leaves out that is of interest.
-pub(crate) fn disco_classes() -> impl Iterator<Item = ItemClass> {
-    // not modelled: the option `packorder` (M8)
-    let classes = DEF_INV_ORDER.iter().copied();
-    classes.chain([ItemClass::Venom])
-}
-
 /// The lines of `rows`, sorted unless the order is the order of discovery. C
 /// shows a sortloot line from its name on, with its mark moved there.
 // C: o_init.c disco_output_sorted
@@ -310,10 +305,15 @@ fn disco_output(mut rows: Vec<SortedLine>, order: char) -> Vec<DiscoLine> {
 /// short, not the look in parentheses behind it.
 // C: o_init.c disco_append_typename
 impl SimulationWorld {
+    /// `flags.inv_order` and the one class it leaves out that is of interest.
+    pub(crate) fn disco_classes(&self) -> impl Iterator<Item = ItemClass> {
+        self.inv_order().into_iter().chain([ItemClass::Venom])
+    }
+
     /// The line's name of the type `idx`, cut to `room` and with its price quote (o_init.c:720).
     pub(crate) fn disco_priced_typename(&self, idx: ObjIdx, room: usize) -> String {
         let mut name = disco_append_typename(&self.disco_typename(idx), room);
-        self.append_price_quote(&mut name, idx.c_otyp() as i32);
+        self.append_price_quote(&mut name, idx);
         name
     }
 }

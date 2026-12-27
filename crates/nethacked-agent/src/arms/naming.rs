@@ -232,7 +232,7 @@ impl AgentSession {
 }
 
 /// The rows of `docallcmd`'s menu, with C's letters and second keys.
-// not modelled: the option `lootabc` (M8)
+/// With the option `lootabc` the rows go by a, b and c, and keep the second key.
 // C: part of `docallcmd` (do_name.c)
 fn name_rows(w: &SimulationWorld) -> Vec<Row<NameWhat>> {
     let mut rows = vec![
@@ -244,7 +244,14 @@ fn name_rows(w: &SimulationWorld) -> Vec<Row<NameWhat>> {
     if !w.pack_is_empty() {
         rows.splice(1..1, [(NameWhat::Object, "iy"), (NameWhat::Type, "on")]);
     }
-    let row = |(what, keys)| (Some(what), line(Messages::name_what(what, w.locale), keys));
+    let row = |(what, keys): (NameWhat, &str)| {
+        let text = Messages::name_what(what, w.locale);
+        let item = match w.options.lootabc {
+            true => auto_line(text, keys.chars().nth(1)),
+            false => line(text, keys),
+        };
+        (Some(what), item)
+    };
     rows.into_iter().map(row).collect()
 }
 

@@ -25,12 +25,21 @@ use crate::world::SimulationWorld;
 impl SimulationWorld {
     /// C `gi.invent`: the hero's objects in C's order, a stable sort by the
     /// letter's code with bit 040 flipped (`reorder_invent`, invent.c:739). An
-    /// object with no letter keeps its arena order, behind the others. An
+    /// object with no letter keeps its arena order, behind the others. With the
+    /// option `fixinv` off the pack has an order of its own (`invent_chain`), but for
+    /// the gold, which `reassign` puts first before any list is shown. An
     /// action's item index is an index into this list.
     // C: invent.c reorder_invent
     pub fn invent(&self) -> Vec<ItemId> {
         let mut ids = self.arena.items_carried_by(self.player_id);
         sort_invent(&self.arena.items, &mut ids);
+        if !self.carry.invent_chain.is_empty() {
+            let chain = &self.carry.invent_chain;
+            let place = |id: &ItemId| chain.iter().position(|c| c == id);
+            let coin =
+                |id: &ItemId| self.arena.items[*id].class == nethacked_types::ItemClass::Coin;
+            ids.sort_by_key(|id| (!coin(id), place(id).unwrap_or(chain.len())));
+        }
         ids
     }
 

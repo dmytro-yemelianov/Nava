@@ -7,10 +7,10 @@ mod price;
 mod usage;
 
 use nethacked_arena::{ActorId, ItemId, ItemLocation};
-use nethacked_data::Material;
+use nethacked_data::{Material, ObjIdx};
 use nethacked_dungeon::room::{rtype::SHOPBASE, ROOMOFFSET};
 use nethacked_i18n::Messages;
-use nethacked_types::{Coord, ItemClass};
+use nethacked_types::{Coord, ItemClass, BUFSZ};
 
 use crate::attributes::Attr;
 use crate::events::GameEvent;
@@ -220,16 +220,65 @@ impl SimulationWorld {
 
     /// C `record_price_quote(otyp, price, buyprice)`: the lowest and highest
     /// prices the hero saw for a type.
-    // not modelled: objects[].oc_buy_minseen and its kin, the prices the
-    // hero saw, which need a field of state X1 did not give (M8)
     // C: shk.c record_price_quote
-    pub fn record_price_quote(&self, _otyp: i32, _price: u64, _buyprice: bool) {}
+    pub fn record_price_quote(&mut self, otyp: ObjIdx, price: u64, buyprice: bool) {
+        let row = self.objects.row_mut(otyp);
+        let seen = match buyprice {
+            true => &mut row.buy_seen,
+            false => &mut row.sell_seen,
+        };
+        let (min, max) = seen.unwrap_or((price, price));
+        *seen = Some((min.min(price), max.max(price)));
+    }
 
-    /// C `append_price_quote(buf, &eos, otyp)`: " {buy 10-20 sell 5}". No
-    /// price is ever seen (`record_price_quote`), so C's first test returns.
+    /// C `append_price_quote(buf, &eos, otyp)`: " {buy 10-20 sell 5}", if the
+    /// hero saw a price and the line has room for it.
     // C: shk.c append_price_quote
-    #[allow(clippy::ptr_arg)] // C appends to `buf` once pricequotes are kept (M8)
-    pub fn append_price_quote(&self, _buf: &mut String, _otyp: i32) {}
+    pub fn append_price_quote(&self, buf: &mut String, otyp: ObjIdx) {
+        let row = self.objects.row(otyp);
+        let quote = Messages::price_quote_suffix(row.buy_seen, row.sell_seen, self.locale);
+        if buf.chars().count() + quote.chars().count() < BUFSZ - 1 {
+            buf.push_str(&quote);
+        }
+    }
+
+    /// `doname_base`'s quote of `obj` with the option `price_quotes`: what the
+    /// hero saw asked and offered for a type she does not know.
+    // C: part of `doname_base` (objnam.c)
+    pub(crate) fn shown_quote(&self, obj: ItemId) -> String {
+        let mut quote = String::new();
+        if !self.options.price_quotes || self.move_ctx.suppress_price != 0 {
+            return quote;
+        }
+        if let Some(otyp) = self.obj_idx(obj).filter(|i| !self.oc_name_known_at(*i)) {
+            self.append_price_quote(&mut quote, otyp);
+        }
+        quote
+    }
+
+    /// The price that `doname`, or `doname_with_price` (`with_price`), shows of
+    /// `obj` is remembered for its type, with the option off, too. The names
+    /// here read the world, so each `&mut` one calls this after it; a price
+    /// on the bill was already remembered when it was put there.
+    // C: part of `doname_base` (objnam.c)
+    pub fn record_shown_price(&mut self, obj: ItemId, with_price: bool) {
+        if self.move_ctx.suppress_price != 0 {
+            return;
+        }
+        let price = match self.unpaid_quote(obj) {
+            Some((_, price, _)) => price,
+            None if with_price => match self.get_cost_of_shop_item(obj, &mut 0) {
+                price if price > 0 => price,
+                _ => return,
+            },
+            None => return,
+        };
+        let Some(otyp) = self.obj_idx(obj) else {
+            return;
+        };
+        let quan = i64::from(self.arena.items[obj].quantity.max(1));
+        self.record_price_quote(otyp, (price / quan).max(0) as u64, true);
+    }
 
     /// C `doname_with_price(obj)`: `doname`, and the price an object in a
     /// shop shows.
@@ -238,14 +287,27 @@ impl SimulationWorld {
         let suffix = self.shop_price_suffix(obj, |w, price| {
             nethacked_i18n::currency(price, w.locale).to_string()
         });
-        self.doname(obj) + &suffix
+        self.with_price(obj, self.doname(obj), &suffix)
+    }
+
+    /// `name` of `obj` with the price `asked` for it, which takes the place
+    /// of `price_quotes`' quote.
+    // C: part of `doname_base` (objnam.c)
+    pub(crate) fn with_price(&self, obj: ItemId, name: String, asked: &str) -> String {
+        if asked.is_empty() {
+            return name;
+        }
+        let quote = self.shown_quote(obj);
+        name.strip_suffix(quote.as_str())
+            .unwrap_or(&name)
+            .to_owned()
+            + asked
     }
 
     /// `doname_base`'s price of an object not on a bill (objnam.c:1663):
     /// " (for sale, 5 zorkmids)", " (contents, ..)" or " (no charge)".
     /// `unit` is C's `currency(price)`. None while `iflags.suppress_price`
     /// is set (objnam.c:1652).
-    // not modelled: pricequotes' append_price_quote (M8)
     // C: objnam.c doname_base
     pub(crate) fn shop_price_suffix(
         &self,

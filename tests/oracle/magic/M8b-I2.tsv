@@ -38,7 +38,7 @@ i2-m-apply-inv	differs Message	0
 i2-m-bad	unplayed command 0: the item has no letter
 i2-m-class	unplayed command 0: key "`" has no action in replay_turns
 i2-m-dip	whole	1
-i2-m-discov	unplayed command 0: key "\\" has no action in replay_turns
+i2-m-discov	whole	2
 i2-m-eat	whole	1
 i2-m-look-move	whole	2
 i2-m-loot	whole	2
@@ -53,7 +53,7 @@ i2-m-seegold	unplayed command 1: key ")" has no action in replay_turns
 i2-m-tip	whole	1
 i2-m-travel	unplayed command 0: key "_" has no action in replay_turns
 i2-m-twice	differs Message	0
-i2-m-vanq	unplayed command 0: key "#" ["ext wizkill"] has no action in replay_turns
+i2-m-vanq	whole	3
 i2-m-version	stub dohistory	0
 i2-potions	stub itemactions	0
 i2-sink	whole	1

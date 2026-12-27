@@ -171,6 +171,7 @@ mod m8a_vanquished_tests;
 mod m8a_y1_tests;
 mod m8a_y3_tests;
 mod m8b_options_tests;
+mod m8b_pack_order_tests;
 mod m8b_questions_tests;
 mod makemon_tests;
 mod map_object_tests;

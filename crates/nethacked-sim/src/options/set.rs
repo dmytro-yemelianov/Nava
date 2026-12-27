@@ -93,6 +93,7 @@ impl SimulationWorld {
             accepted: true,
             messages: Vec::new(),
         };
+        let before = self.pack_options();
         let mut fruit = None;
         let mut store = Store {
             options: &mut self.options,
@@ -104,7 +105,19 @@ impl SimulationWorld {
         if let Some(name) = fruit {
             out.messages.extend(self.change_fruit(&name));
         }
+        // C: part of `optfn_boolean` (options.c)
+        if self.pack_options() != before {
+            self.reassign_loose();
+        }
         out
+    }
+}
+
+impl SimulationWorld {
+    /// The toggles that change the pack's list, after which C letters it anew.
+    fn pack_options(&self) -> [bool; 4] {
+        let o = &self.options;
+        [o.fixinv, o.price_quotes, o.sortpack, o.implicit_uncursed]
     }
 }
 
@@ -266,8 +279,7 @@ fn truth(value: &str) -> Option<bool> {
     }
 }
 
-// not modelled: what a change does besides: `reassign` with fixinv off (I1),
-// `iflags.prev_decor` of mention_decor (P1), `update_rest_on_space` (W1),
+// not modelled: what a change does besides: `iflags.prev_decor` of mention_decor (P1), `update_rest_on_space` (W1),
 // `a11y.msg_loc` of accessiblemsg (L2)
 // C: options.c optfn_boolean
 fn set_boolean(store: &mut Store, change: Change, out: &mut SetOutcome) -> bool {

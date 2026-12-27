@@ -14,12 +14,12 @@ use super::super::Draw;
 use super::keys::Command;
 use super::pages::{compared, lines_of};
 use super::replies::{self, without_debug};
-use super::{magic_keys, setup};
+use super::{list_keys, magic_keys, setup};
 use crate::events::GameEvent;
 use crate::polyself::POLY_CONTROLLED;
-use crate::world::SimulationWorld;
+use crate::world::{say, SimulationWorld};
 use nethacked_i18n::Messages;
-use nethacked_types::MAXULEV;
+use nethacked_types::{Direction, MAXULEV};
 
 pub(super) type Found = Option<(Option<u32>, DiffKind, String, Option<&'static str>)>;
 
@@ -39,6 +39,7 @@ fn answered_here(
         // its window is the frontend's, but for the line of an empty pack
         // C: invent.c ddoinv
         Command::Pack => {
+            let _ = actual.display_pickinv_observe(None, None);
             if actual.invent().is_empty() && actual.ending.gold_oid.is_none() {
                 let text = Messages::not_carrying_anything(actual.locale);
                 events.push(GameEvent::LogMessage { text: text.into() });
@@ -48,6 +49,12 @@ fn answered_here(
             if let Some((at, name)) = magic_keys::square_and_name(replies) {
                 actual.do_mgivenname(at, name, &mut events);
             }
+        }
+        Command::Discoveries => events.push(list_keys::discoveries(actual)),
+        Command::WizKill(squares) => list_keys::slay(actual, squares, &mut events),
+        Command::FireNothing => {
+            events = actual.step_player_action(ActionAst::Fire(Direction::None));
+            say(&mut events, Messages::never_mind(actual.locale)); // C: invent.c getobj
         }
         Command::WizDetect => {
             actual.findit(&mut events);

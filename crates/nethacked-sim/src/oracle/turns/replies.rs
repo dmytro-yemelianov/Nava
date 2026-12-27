@@ -2,7 +2,6 @@
 
 use nethacked_arena::ItemId;
 use nethacked_core::Reply;
-use nethacked_data::object_tables::DEF_INV_ORDER;
 use nethacked_types::Coord;
 
 use crate::question::AskForm;
@@ -282,8 +281,10 @@ fn loot_reply<'a>(
             return Reply::Quit;
         }
         if run.steps.first() == Some(&LootStep::Out) {
-            let place = |c| DEF_INV_ORDER.iter().position(|d| Some(*d) == c);
-            rows.sort_by_key(|&r| place(classes[r]));
+            let items: Vec<ItemId> = q.rows.iter().map(|r| r.item).collect();
+            let listed = super::list_keys::listed_order(world, &items);
+            let place = |r: &usize| listed.iter().position(|id| *id == items[*r]);
+            rows.sort_by_key(place);
             letters = ('a'..='z').take(rows.len()).collect();
         }
     }

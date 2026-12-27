@@ -42,10 +42,20 @@ impl SimulationWorld {
         result
     }
 
+    /// The hero's own object comes back to its place in the pack (C's `obj`
+    /// before the one that followed it) and merges with nothing.
+    // C: invent.c addinv_before
+    pub(crate) fn addinv_in_place(&mut self, obj: ItemId, events: &mut Vec<GameEvent>) -> ItemId {
+        let chain = self.carry.invent_chain.clone();
+        let held = self.addinv_nomerge(obj, events);
+        if chain.contains(&held) {
+            self.carry.invent_chain = chain;
+        }
+        held
+    }
+
     /// `obj` joins the pack: [`Self::addinv`] without its own name. An object
     /// that exploded has `LOST_EXPLODING`, which none has.
-    // not modelled: `other_obj` and `addinv_before`, for the option fixinv
-    // turned off (M8)
     // C: invent.c addinv_core0
     pub(crate) fn addinv_core0(&mut self, obj: ItemId, events: &mut Vec<GameEvent>) -> ItemId {
         self.arena.items[obj].obj.no_charge = false;
@@ -72,6 +82,7 @@ impl SimulationWorld {
             Some(otmp) => otmp,
             None => {
                 self.assigninvlet(obj);
+                self.chain_new(obj);
                 self.arena
                     .set_location(obj, ItemLocation::CarriedBy(self.player_id));
                 // C flags.pickup_thrown, on by default
@@ -246,8 +257,7 @@ impl SimulationWorld {
             self.drop_held(obj, drop_line, events);
             return None;
         }
-        // not modelled: flags.autoquiver's `setuqwep`, an option off by
-        // default (M8)
+        self.quiver_held(obj);
         if hold_msg.is_some() || drop_line.is_some() {
             let line = self.prinv(hold_msg, obj, None, oquan);
             say(events, &line);

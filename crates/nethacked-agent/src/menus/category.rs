@@ -4,7 +4,6 @@
 // Every error is an Ask or a Refused reply, never the large Done.
 #![allow(clippy::result_large_err)]
 
-use nethacked_data::object_tables::DEF_INV_ORDER;
 use nethacked_i18n::{Category, Messages};
 use nethacked_sim::SimulationWorld;
 use nethacked_types::ItemClass;
@@ -77,7 +76,8 @@ pub(crate) fn query_category(
     let mut listed = objs.to_vec();
     listed.retain(|obj| !flags.worn || obj.is_worn(w));
     let present = |c: &ItemClass| listed.iter().any(|obj| obj.class(w) == *c);
-    let mut classes: Vec<ItemClass> = DEF_INV_ORDER.iter().copied().filter(present).collect();
+    let mut classes = w.inv_order();
+    classes.retain(present);
     let ccount = classes.len();
     if flags.venom && present(&ItemClass::Venom) {
         classes.push(ItemClass::Venom); // not in inv_order, so not counted

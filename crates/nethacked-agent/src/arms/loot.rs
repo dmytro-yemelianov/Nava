@@ -146,7 +146,7 @@ fn menu_loot(
         }
     }
     let flags = ObjlistFlags {
-        use_invlet: put_in,
+        use_invlet: put_in && w.options.fixinv,
         venom: true,
         ..ObjlistFlags::default()
     };

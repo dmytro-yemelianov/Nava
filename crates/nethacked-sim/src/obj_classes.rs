@@ -41,6 +41,13 @@ pub struct ObjRow {
     pub tough: bool,
     /// `oc_prob`.
     pub prob: i16,
+    /// `oc_buy_minseen`, `oc_buy_maxseen`: the prices the hero was asked for
+    /// one of the type; `None` for C's minimum above the maximum, none seen.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub buy_seen: Option<(u64, u64)>,
+    /// `oc_sell_minseen`, `oc_sell_maxseen`: what she was offered for one.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub sell_seen: Option<(u64, u64)>,
 }
 
 /// C's `objects[]` rows and `disco[]` of one game.
@@ -74,6 +81,8 @@ impl ObjClasses {
                     material: c.material,
                     tough: c.tough,
                     prob: 0,
+                    buy_seen: None,
+                    sell_seen: None,
                 }
             })
             .collect();
@@ -96,6 +105,8 @@ impl ObjClasses {
                         material: Material::NoMaterial,
                         tough: false,
                         prob: weight(def),
+                        buy_seen: None,
+                        sell_seen: None,
                     });
                 }
             }

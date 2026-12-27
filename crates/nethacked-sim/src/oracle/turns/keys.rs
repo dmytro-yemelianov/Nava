@@ -1,11 +1,12 @@
 //! The table of keys of [`super::replay_turns`]: a trace's keys and the
 //! answers C was given, as the engine's action.
 
+use nethacked_arena::ItemId;
 use nethacked_core::{ActionAst, GoldUse, RunMode};
-use nethacked_data::object_tables::DEF_INV_ORDER;
 use nethacked_data::{ItemKindId, WornMask};
 use nethacked_types::{Coord, Direction, ItemClass, RingHand, Tile, COLNO, ROWNO};
 
+use super::list_keys::{list_command, listed_order, slain};
 use super::magic_keys::zap_direction;
 use super::menu_keys::early_command;
 use crate::world::SimulationWorld;
@@ -79,6 +80,12 @@ pub(super) enum Command {
     LevelChange(u32),
     /// `#wizcast` (C `dowizcast`) of the spell picked in its menu.
     WizCast(ItemKindId),
+    /// `\` (C `dodiscovered`): a page and no time.
+    Discoveries,
+    /// `#wizkill` of the debug mode: the squares of the monsters it slays.
+    WizKill(Vec<Coord>),
+    /// `f` that asked what to fire and was not told.
+    FireNothing,
     /// A command the engine does not have: C's function and the card that
     /// calls it ([`super::magic_keys`]).
     NotPorted(&'static str, &'static str),
@@ -186,7 +193,8 @@ fn action_of(
     if let Some((dir, _)) = direction(&key.to_lowercase()).filter(|_| key != key.to_lowercase()) {
         return Ok((Command::Act(ActionAst::Run(dir, RunMode::Shift)), count));
     }
-    if let Some(command) = early_command(key, answers, world) {
+    let listed = list_command(key, answers, world).map(Ok);
+    if let Some(command) = listed.or_else(|| early_command(key, answers, world)) {
         return Ok((command?, count));
     }
     let action = match key {
@@ -234,30 +242,44 @@ fn eats_here(answers: &[&str], world: &SimulationWorld) -> bool {
     }
 }
 
-/// `,`, with the letters of its menu if C showed one, which go by the classes' order
-/// (`sortloot`).
+/// `,`, with the letters of its menu if C showed one, or its menu left alone.
 // C: pickup.c query_objlist
 fn pick_up(answers: &[&str], world: &SimulationWorld) -> ActionAst {
-    let Some(letters) = answers.iter().find_map(|a| a.strip_prefix("pick ")) else {
-        return ActionAst::PickUp;
-    };
     let pile = world.arena.items_at_floor(world.hero_coord());
-    let mut rows: Vec<usize> = (0..pile.len()).collect();
-    let place = |&i: &usize| {
-        let class = world.arena.items[pile[i]].class;
-        DEF_INV_ORDER.iter().position(|d| *d == class)
+    let picks = match answers.iter().find_map(|a| a.strip_prefix("pick ")) {
+        Some(letters) => picked_of(world, &pile, letters),
+        // the chain is never listed
+        None if pile
+            .iter()
+            .filter(|id| Some(**id) != world.worn.uchain)
+            .count()
+            > 1 =>
+        {
+            Vec::new()
+        }
+        None => return ActionAst::PickUp,
     };
-    rows.sort_by_key(place);
-    // gold is `$` in the menu and takes no other letter
+    ActionAst::PickUpSome { picks }
+}
+
+/// The places in `ids` of what the `letters` of a menu of them name. Gold is `$` when it
+/// is the first and takes no other letter.
+// C: pickup.c query_objlist
+pub(super) fn picked_of(
+    world: &SimulationWorld,
+    ids: &[ItemId],
+    letters: &str,
+) -> Vec<(usize, u32)> {
     let mut others = 'a'..='z';
-    let picked = rows.into_iter().filter(|&i| {
-        let gold = world.arena.items[pile[i]].class == ItemClass::Coin;
+    let mut picks = Vec::new();
+    for id in listed_order(world, ids) {
+        let gold = world.arena.items[id].class == ItemClass::Coin;
         let letter = if gold { Some('$') } else { others.next() };
-        letter.is_some_and(|l| letters.contains(l))
-    });
-    ActionAst::PickUpSome {
-        picks: picked.map(|i| (i, 0)).collect(),
+        if letter.is_some_and(|l| letters.contains(l)) {
+            picks.extend(ids.iter().position(|i| *i == id).map(|i| (i, 0)));
+        }
     }
+    picks
 }
 
 /// The commands of `#` that ask for a direction.
@@ -381,6 +403,9 @@ pub(super) fn group_action(
         .filter(|g| !is_answer(g))
         .filter_map(|g| g.strip_prefix("key "))
         .collect();
+    if let Some(squares) = slain(group, world) {
+        return Ok((Command::WizKill(squares), 0));
+    }
     let mut answers: Vec<&str> = (group.iter())
         .filter(|g| is_answer(g))
         .map(String::as_str)

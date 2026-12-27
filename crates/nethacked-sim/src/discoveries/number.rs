@@ -6,7 +6,6 @@ use nethacked_data::object_tables::UNIQ_OBJS;
 use nethacked_data::ObjIdx;
 use nethacked_types::ItemClass;
 
-use super::disco_classes;
 use crate::world::SimulationWorld;
 
 impl SimulationWorld {
@@ -45,7 +44,7 @@ impl SimulationWorld {
     /// number no list gave. The one place that turns a number into a type.
     // C: o_init.c rename_disco (`dis = pick->item.a_int`)
     pub fn disco_object(&self, number: usize) -> Option<ObjIdx> {
-        disco_classes().find_map(|class| {
+        self.disco_classes().find_map(|class| {
             let place = number.checked_sub(self.disco_base(class))?;
             let mut known = self.disco(class).to_vec();
             known.extend(self.unfiled_relics(class));

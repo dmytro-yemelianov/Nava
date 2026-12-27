@@ -21,6 +21,7 @@ use super::{Draw, Trace, TraceEvent};
 use crate::world::SimulationWorld;
 
 mod keys;
+mod list_keys;
 mod magic_keys;
 mod menu_keys;
 mod pages;
@@ -168,6 +169,10 @@ impl Turns {
         let names_floor = self.group.last().is_some_and(|g| g == "pick f");
         if names_floor && self.cursor.is_none() && m.starts_with("(For instructions") {
             self.cursor = Some(self.group.len());
+            return;
+        }
+        // the prompts of `#wizkill` and what its cursor describes
+        if list_keys::slaying(&self.group) && !m.starts_with("You ") {
             return;
         }
         let travel = travel_picking(&self.group) && !self.msgs.is_empty();
@@ -366,7 +371,8 @@ pub fn replay_turns_from(t: &Trace, prepare: impl Fn(&mut SimulationWorld)) -> T
         if let TraceEvent::Cmd(c) = e {
             let last_key = s.group.last().and_then(|g| g.strip_prefix("key "));
             let last_is_prefix = last_key.is_some_and(is_prefix);
-            let picking = travel_picking(&s.group) || s.cursor_moves();
+            let picking =
+                travel_picking(&s.group) || s.cursor_moves() || list_keys::slaying(&s.group);
             if !is_answer(c) && !last_is_prefix && !picking && !s.close_before_more() {
                 break;
             }

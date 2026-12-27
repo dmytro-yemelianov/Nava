@@ -2,7 +2,6 @@
 //! what the hero has not paid for.
 
 use nethacked_arena::{ItemId, ItemLocation};
-use nethacked_data::object_tables::DEF_INV_ORDER;
 use nethacked_i18n::{objnam, Messages};
 use nethacked_sim::SimulationWorld;
 
@@ -48,7 +47,7 @@ impl AgentSession {
             return used_up(w, answers);
         }
         let flags = ObjlistFlags {
-            use_invlet: true,
+            use_invlet: w.options.fixinv,
             venom: true,
             this_title: this_title(w, kind),
             ..ObjlistFlags::default()
@@ -98,6 +97,7 @@ fn dounpaid(w: &mut SimulationWorld, pack: &[ItemId], answers: &mut Answers) -> 
     if answers.take().is_some() {
         return nothing(); // the window is closed
     }
+    w.reassign_loose();
     let mut carried = pack.to_vec();
     carried.retain(|id| w.arena.items[*id].obj.unpaid); // C otmp->unpaid
     let mut contained = Vec::new();
@@ -109,18 +109,19 @@ fn dounpaid(w: &mut SimulationWorld, pack: &[ItemId], answers: &mut Answers) -> 
         _ => false,
     };
     let (mut lines, mut total) = (Vec::new(), 0);
-    for c in DEF_INV_ORDER.iter().copied() {
-        let mut of_class = carried.clone();
-        of_class.retain(|id| Obj::Item(*id).class(w) == c);
-        if !of_class.is_empty() {
+    let mut class = None;
+    if w.options.sortpack {
+        w.group_by_class(&mut carried);
+    }
+    for id in carried {
+        let c = Obj::Item(id).class(w);
+        if w.options.sortpack && class.replace(c) != Some(c) {
             lines.push(Messages::let_to_name(Some(c), true, w.locale));
         }
-        for id in of_class {
-            let letter = w.inv_letter(id);
-            lines.push(unpaid_line(w, id, letter, &mut total));
-        }
+        let letter = w.inv_letter(id);
+        lines.push(unpaid_line(w, id, letter, &mut total));
     }
-    if !contained.is_empty() {
+    if !contained.is_empty() && w.options.sortpack {
         lines.push(Messages::let_to_name(None, true, w.locale));
     }
     for holder in pack.iter().copied() {

@@ -8,7 +8,6 @@ use nethacked_i18n::Messages;
 use nethacked_types::Locale;
 
 use crate::events::GameEvent;
-use crate::invent::SortLoot;
 use crate::question::QBUFSZ;
 use crate::world::{say, SimulationWorld};
 
@@ -63,7 +62,9 @@ impl SimulationWorld {
         if inside.is_empty() {
             say(events, Messages::contents_empty(loc));
         }
-        for item in self.sortloot(&inside, SortLoot::Loot) {
+        let mut inside = self.sortloot(&inside, self.menu_sort(false));
+        self.group_by_class(&mut inside);
+        for item in inside {
             let name = self.doname_observe(item);
             say(events, &name);
         }

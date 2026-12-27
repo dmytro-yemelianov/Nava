@@ -22,6 +22,7 @@ impl SimulationWorld {
     /// its price (objnam.c:1658), a hallucinating hero's draw.
     // C: objnam.c doname
     pub(crate) fn doname_drawn(&mut self, id: ItemId) -> String {
+        self.record_shown_price(id, false);
         let mut view = self.obj_view(id);
         if let Some(Shine::Warns(_, color)) = &mut view.shine {
             *color = self.glow_color(id);
@@ -57,6 +58,7 @@ impl SimulationWorld {
     /// hallucinating hero is told it in a random currency.
     // C: objnam.c doname_with_price
     pub(crate) fn asked_price(&mut self, obj: ItemId) -> String {
+        self.record_shown_price(obj, true);
         let mut asked = 0;
         let suffix = self.shop_price_suffix(obj, |_, price| {
             asked = price;

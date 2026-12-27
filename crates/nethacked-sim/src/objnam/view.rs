@@ -41,8 +41,7 @@ impl SimulationWorld {
         nethacked_i18n::objnam::obj_is_pname(&self.obj_view_unobserved(id))
     }
 
-    /// The object with the knowledge it has now (C's `gd.distantname`: the
-    /// hero names it from a distance and observes nothing).
+    /// The object with the knowledge it has now (C's `gd.distantname`).
     pub fn obj_view_unobserved(&self, id: ItemId) -> ObjView {
         let Some(item) = self.arena.items.get(id) else {
             return ObjView::plain("", 1);
@@ -64,6 +63,7 @@ impl SimulationWorld {
             contents: self.arena.items_in_container(id).len() as u32,
             identified: !self.not_fully_identified(id),
             unpaid: self.unpaid_quote(id),
+            price_quote: self.shown_quote(id),
             partly_used: self.partly_used(id),
             leashed_to: self.leashed_to(id),
             ..self.record_view(item)
@@ -156,6 +156,7 @@ impl SimulationWorld {
             override_id: false,
             cleric: self.role_is(nethacked_data::RoleId::Priest),
             samurai: self.role_is(RoleId::Samurai),
+            implicit_uncursed: self.options.implicit_uncursed,
             typ,
             ..ObjView::default()
         }

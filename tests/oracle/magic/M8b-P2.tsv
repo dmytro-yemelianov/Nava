@@ -13,7 +13,7 @@ p2-count	stub doddrop	0
 p2-gold	stub doddrop	0
 p2-justpicked-count	stub doddrop	2
 p2-justpicked-one	stub doddrop	2
-p2-justpicked-two	differs Message	1
+p2-justpicked-two	whole	4
 p2-leash	stub doddrop	0
 p2-levitating	stub doddrop	1
 p2-loadstone	stub doddrop	0

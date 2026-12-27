@@ -4,9 +4,8 @@
 #![allow(clippy::result_large_err)]
 
 use nethacked_arena::{ItemId, ItemLocation};
-use nethacked_data::object_tables::DEF_INV_ORDER;
 use nethacked_i18n::Messages;
-use nethacked_sim::{SimulationWorld, SortLoot};
+use nethacked_sim::SimulationWorld;
 use nethacked_types::ItemClass;
 
 use super::{auto_line, heading, line, MenuAsk, Obj, Row};
@@ -86,10 +85,7 @@ pub(crate) fn query_objlist(
 
 // C: part of `query_objlist` (pickup.c)
 fn objlist_rows(w: &mut SimulationWorld, allowed: &[Obj], flags: ObjlistFlags) -> Vec<Row<Obj>> {
-    let by = match flags.use_invlet {
-        true => SortLoot::Invlet,
-        false => SortLoot::Loot,
-    };
+    let by = w.menu_sort(flags.use_invlet);
     // the gold of the pack has the first letter
     let mut sorted: Vec<Obj> = allowed.to_vec();
     sorted.retain(|obj| *obj == Obj::Purse);
@@ -99,7 +95,7 @@ fn objlist_rows(w: &mut SimulationWorld, allowed: &[Obj], flags: ObjlistFlags) -
     let mut rows: Vec<Row<Obj>> = title.into_iter().collect();
     let venom = flags.venom.then_some(ItemClass::Venom);
     let mut first = true;
-    for c in DEF_INV_ORDER.iter().copied().chain(venom) {
+    for c in w.inv_order().into_iter().chain(venom) {
         let mut of_class = sorted.clone();
         of_class.retain(|obj| obj.class(w) == c);
         if of_class.is_empty() {

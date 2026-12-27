@@ -61,7 +61,10 @@ impl Obj {
     pub(super) fn priced_name(self, w: &mut SimulationWorld) -> String {
         let name = self.doname(w);
         match self.item() {
-            Some(id) if !w.is_unpaid(id) => w.doname_with_price(id),
+            Some(id) if !w.is_unpaid(id) => {
+                w.record_shown_price(id, true);
+                w.doname_with_price(id)
+            }
             _ => name,
         }
     }
@@ -88,10 +91,11 @@ impl Obj {
     }
 
     /// The letter of what the hero knows of its curse: `X` for nothing. Coins
-    /// are uncursed (the option `goldX` is off). A Cleric always knows it.
+    /// are uncursed, or `X` with the option `goldX`. A Cleric always knows it.
     // C: invent.c count_buc; pickup.c allow_category
     pub(super) fn bucx(self, w: &SimulationWorld) -> char {
         match self.item().and_then(|id| w.arena.items.get(id)) {
+            Some(i) if i.class == ItemClass::Coin && w.options.gold_x => 'X',
             Some(i) if i.class == ItemClass::Coin => 'U',
             Some(i) if !i.obj.bknown && !w.role_is(RoleId::Priest) => 'X',
             Some(i) if i.buc == Buc::Blessed => 'B',

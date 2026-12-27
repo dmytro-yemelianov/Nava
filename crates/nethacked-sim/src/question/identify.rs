@@ -3,7 +3,6 @@
 
 use nethacked_arena::ItemId;
 use nethacked_core::Reply;
-use nethacked_data::object_tables::DEF_INV_ORDER;
 use nethacked_i18n::Messages;
 use nethacked_types::Coord;
 use serde::{Deserialize, Serialize};
@@ -84,16 +83,9 @@ impl SimulationWorld {
     /// pack's order, and by letter in each class. Its names observe them.
     // C: part of `query_objlist` (pickup.c)
     fn unidentified_rows(&mut self) -> Vec<QuestionRow> {
-        // not modelled: the sortloot option (ROGUE-like orders, M8)
-        let mut pack = self.unidentified_pack();
-        self.sort_by_invlet(&mut pack);
-        let classes = DEF_INV_ORDER.iter().copied();
-        let sorted: Vec<ItemId> = classes
-            .flat_map(|class| {
-                let of_class = |id: &ItemId| self.arena.items[*id].class == class;
-                pack.iter().copied().filter(of_class).collect::<Vec<_>>()
-            })
-            .collect();
+        let pack = self.unidentified_pack();
+        let mut sorted = self.sortloot(&pack, self.menu_sort(true));
+        self.group_by_class(&mut sorted);
         let row = |id| QuestionRow {
             item: id,
             letter: self.arena.items[id].obj.invlet,

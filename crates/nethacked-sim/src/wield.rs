@@ -9,6 +9,7 @@ use nethacked_data::{ItemKindId as K, MonsterDef, MonsterSize, MonsterSpeciesId,
 use nethacked_i18n::Messages;
 use nethacked_types::{Buc, ItemClass, SlotId};
 
+use crate::cmdq::Cq;
 use crate::events::GameEvent;
 use crate::weapon::{is_weptool, WeaponObj};
 use crate::world::{say, SimulationWorld};
@@ -90,6 +91,8 @@ impl SimulationWorld {
     fn end_wield(&mut self, time: bool) {
         if time {
             self.scheduler.hero_act(NORMAL_SPEED);
+        } else {
+            self.cmdq_clear(Cq::Canned); // C: cmd.c rhack, a command that failed
         }
     }
 
@@ -101,8 +104,7 @@ impl SimulationWorld {
     fn dowield(&mut self, wep: Option<ItemId>, events: &mut Vec<GameEvent>) -> bool {
         // not modelled: gm.multi = 0, the count prefix's repeat (none: no repeat)
         // not modelled: getobj's counted split, its `unsplitobj`, and the
-        // quivered stack's prompts by `simpleonames`, with their `Shk_Your` line (M8); the
-        // option `pushweapon`, off, and its `setuswapwep` (M8)
+        // quivered stack's prompts by `simpleonames`, with their `Shk_Your` line (M8)
         if self.cantwield() {
             say(events, Messages::dont_be_ridiculous(self.locale));
             return false;
@@ -135,9 +137,20 @@ impl SimulationWorld {
 
     /// `dowield`'s `wielding:` label.
     fn wielding(&mut self, wep: Option<ItemId>, events: &mut Vec<GameEvent>) -> bool {
+        let oldwep = self.uwep();
         let result = self.ready_weapon(wep, events);
+        self.push_weapon(oldwep);
         self.untwoweapon(events);
         result
+    }
+
+    /// The option `pushweapon`: the weapon she no longer wields becomes the
+    /// alternate one.
+    // C: wield.c dowield, wield_tool
+    fn push_weapon(&mut self, oldwep: Option<ItemId>) {
+        if self.options.pushweapon && oldwep.is_some() && self.uwep() != oldwep {
+            self.set_uswapwep(oldwep);
+        }
     }
 
     /// Wield `wep` (`None`: empty the hands), with C's checks and lines.

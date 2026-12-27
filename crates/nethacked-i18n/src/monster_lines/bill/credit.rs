@@ -1,12 +1,37 @@
 //! The bill's lines of credit, debt and theft (card B1): C shk.c
 //! `addtobill`'s unnoticed object, `check_credit`, `stolen_value` and
-//! `costly_gold`.
+//! `costly_gold`, and the prices seen of `append_price_quote`.
 
 use nethacked_types::Locale;
 
 use crate::Messages;
 
 impl Messages {
+    /// C `append_price_quote` (shk.c:454): " {buy 10-20 sell 5}", the lowest
+    /// and highest price seen; nothing when none was.
+    pub fn price_quote_suffix(
+        buy: Option<(u64, u64)>,
+        sell: Option<(u64, u64)>,
+        locale: Locale,
+    ) -> String {
+        let (bought, sold) = match locale {
+            Locale::En => ("buy", "sell"),
+            Locale::Uk => ("купівля", "продаж"),
+        };
+        let part = |what: &str, seen: Option<(u64, u64)>| match seen? {
+            (min, max) if min < max => Some(format!("{what} {min}-{max}")),
+            (min, _) => Some(format!("{what} {min}")),
+        };
+        let parts: Vec<String> = [part(bought, buy), part(sold, sell)]
+            .into_iter()
+            .flatten()
+            .collect();
+        match parts.is_empty() {
+            true => String::new(),
+            false => format!(" {{{}}}", parts.join(" ")),
+        }
+    }
+
     /// C `addtobill` (shk.c:3596): "Asidonhopo does not notice."
     pub fn does_not_notice(shk: &str, locale: Locale) -> String {
         match locale {
