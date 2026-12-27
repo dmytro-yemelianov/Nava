@@ -144,7 +144,7 @@ impl SimulationWorld {
     /// unusable bones and is deleted: the level is made anew. `Err` has the `bonesid`
     /// a whole file was made for when it is not this one (C's trickery, the reader's to
     /// deal with).
-    // C: bones.c getbones, `validate`
+    // C: part of `getbones` (bones.c)
     pub fn open_bones(
         &mut self,
         bonesid: &str,

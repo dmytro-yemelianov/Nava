@@ -10,16 +10,16 @@ Missing calls: observable (the callee or what it calls draws, prints or asks, so
 
 | Milestone of the file | Functions | Ported | Unported | Unported C lines | Missing calls: observable | silent |
 |---|---:|---:|---:|---:|---:|---:|
-| done | 3222 | 2819 | 403 | 10,236 | 298 | 795 |
+| done | 3222 | 2817 | 405 | 10,348 | 292 | 792 |
 | M6b | 338 | 320 | 18 | 541 | 8 | 59 |
 | M6c | 72 | 69 | 3 | 79 | 1 | 28 |
-| M8 | 214 | 131 | 83 | 2,694 | 4 | 48 |
-| ui | 1234 | 272 | 962 | 25,467 | 35 | 103 |
-| **all** | 5080 | 3611 | 1469 | 39,017 | 346 | 1033 |
+| M8 | 214 | 129 | 85 | 2,853 | 2 | 46 |
+| ui | 1234 | 270 | 964 | 25,591 | 28 | 102 |
+| **all** | 5080 | 3605 | 1475 | 39,412 | 331 | 1027 |
 
 ## The plan's tree (M8c)
 
-46 functions on the cards' **Ports** lines, 10 ported; 22 calls their Rust does not make and no marker excuses (14 observable, the rest silent; silent ones in italics); 10 unported functions they reach (283 C lines), 0 of them without an owner.
+46 functions on the cards' **Ports** lines, 4 ported; 5 calls their Rust does not make and no marker excuses (2 observable, the rest silent; silent ones in italics); 10 unported functions they reach (283 C lines), 0 of them without an owner.
 
 | Owner | Reached unported functions | C lines |
 |---|---:|---:|
@@ -42,11 +42,7 @@ Missing calls: observable (the callee or what it calls draws, prints or asks, so
 
 ### B2
 
-8 ports, 1 ported, 3 missing calls, 4 unported functions reached.
-
-| Port | Missing calls |
-|---|---|
-| bones.c `getbones` | `mongone`, `fix_shop_damage`, *`sanitize_name`* |
+8 ports, 0 ported, 0 missing calls, 4 unported functions reached.
 
 | Reached | Depth | From | C lines | Owner |
 |---|---:|---|---:|---|
@@ -57,12 +53,7 @@ Missing calls: observable (the callee or what it calls draws, prints or asks, so
 
 ### E1
 
-4 ports, 3 ported, 7 missing calls, 2 unported functions reached.
-
-| Port | Missing calls |
-|---|---|
-| end.c `done2` | `done`, *`nomul`* |
-| end.c `done_object_cleanup` | `lift_covet_and_placebc`, `stackobj`, `place_object`, *`isok`*, *`accessible`* |
+4 ports, 1 ported, 0 missing calls, 2 unported functions reached.
 
 | Reached | Depth | From | C lines | Owner |
 |---|---:|---|---:|---|
@@ -71,7 +62,7 @@ Missing calls: observable (the callee or what it calls draws, prints or asks, so
 
 ### E2
 
-13 ports, 1 ported, 0 missing calls, 4 unported functions reached.
+13 ports, 0 ported, 0 missing calls, 4 unported functions reached.
 
 | Reached | Depth | From | C lines | Owner |
 |---|---:|---|---:|---|
@@ -118,12 +109,11 @@ Missing calls: observable (the callee or what it calls draws, prints or asks, so
 
 ### T1
 
-6 ports, 4 ported, 12 missing calls, 1 unported functions reached.
+6 ports, 2 ported, 5 missing calls, 1 unported functions reached.
 
 | Port | Missing calls |
 |---|---|
 | allmain.c `maybe_do_tutorial` | `deferred_goto`, `vision_recalc`, *`schedule_goto`*, *`assign_level`*, *`find_level`* |
-| nhlua.c `nhl_gamestate` | `init_uhunger`, `addinv_nomerge`, `freeinv`, `useupall`, `setnotworn`, `setworn`, *`extract_nobj`* |
 
 | Reached | Depth | From | C lines | Owner |
 |---|---:|---|---:|---|
@@ -206,7 +196,6 @@ Silent calls are in italics.
 | ball.c `drag_ball` | *`t_at`* |
 | ball.c `drop_ball` | *`t_at`* |
 | ball.c `unplacebc_core` | *`on_level`* |
-| bones.c `getbones` | *`sanitize_name`*, `fix_shop_damage`, `mongone` |
 | botl.c `bot_via_windowport` | *`acurr`*, *`money_cnt`*, *`unconscious`*, `near_capacity` |
 | botl.c `describe_level` | *`In_quest`*, *`dunlev`*, *`on_level`* |
 | botl.c `do_statusline1` | *`acurr`* |
@@ -230,7 +219,7 @@ Silent calls are in italics.
 | cmd.c `u_can_see_whole_selection` | *`isok`* |
 | cmd.c `u_have_seen_bounds_selection` | *`isok`* |
 | cmd.c `u_have_seen_whole_selection` | *`isok`* |
-| cmd.c `update_rest_on_space` | *`dohistory` (table)*, `adjust_split` (table), `dip_into` (table), `do_gamelog` (table), `do_repeat` (table), `do_reqmenu` (table), `do_run` (table), `do_rush` (table), `doapply` (table), `doattributes` (table), `docallcmd` (table), `docast` (table), `doclassdisco` (table), `doclose` (table), `doconduct` (table), `doddoremarm` (table), `doddrop` (table), `dodip` (table), `dodiscovered` (table), `dodown` (table), `dodrink` (table), `dodrop` (table), `doeat` (table), `doengrave` (table), `doextlist` (table), `dofire` (table), `doforce` (table), `dogenocided` (table), `dohelp` (table), `doherecmdmenu` (table), `doidtrap` (table), `doinvoke` (table), `dojump` (table), `dokick` (table), `dolookaround` (table), `doloot` (table), `domonability` (table), `donamelevel` (table), `done2` (table), `donull` (callback), `donull` (table), `doopen` (table), `doorganize` (table), `dooverview` (table), `dopay` (table), `dopickup` (table), `dopray` (table), `doprgold` (table), `doputon` (table), `doquickwhatis` (table), `doread` (table), `doremring` (table), `doride` (table), `dorub` (table), `dosacrifice` (table), `dosearch` (table), `dosit` (table), `doswapweapon` (table), `dotakeoff` (table), `dotalk` (table), `dotelecmd` (table), `doterrain` (table), `dotherecmdmenu` (table), `dothrow` (table), `dotip` (table), `dotravel_target` (table), `dotravel` (table), `doturn` (table), `dotwoweapon` (table), `dotypeinv` (table), `dountrap` (table), `doup` (table), `dovanquished` (table), `dovspell` (table), `dowear` (table), `dowhatdoes` (table), `dowhatis` (table), `dowield` (table), `dowieldquiver` (table), `dowipe` (table), `dowizcast` (table), `dozap` (table), `enhance_weapon_skill` (table), `enter_explore_mode` (table), `ia_dotakeoff` (table), `remarm_swapwep` (table) |
+| cmd.c `update_rest_on_space` | *`dohistory` (table)*, `adjust_split` (table), `dip_into` (table), `do_gamelog` (table), `do_repeat` (table), `do_reqmenu` (table), `do_run` (table), `do_rush` (table), `doapply` (table), `doattributes` (table), `docallcmd` (table), `docast` (table), `doclassdisco` (table), `doclose` (table), `doconduct` (table), `doddoremarm` (table), `doddrop` (table), `dodip` (table), `dodiscovered` (table), `dodown` (table), `dodrink` (table), `dodrop` (table), `doeat` (table), `doengrave` (table), `doextlist` (table), `dofire` (table), `doforce` (table), `dogenocided` (table), `dohelp` (table), `doherecmdmenu` (table), `doidtrap` (table), `doinvoke` (table), `dojump` (table), `dokick` (table), `dolookaround` (table), `doloot` (table), `domonability` (table), `donamelevel` (table), `donull` (callback), `donull` (table), `doopen` (table), `doorganize` (table), `dooverview` (table), `dopay` (table), `dopickup` (table), `dopray` (table), `doprgold` (table), `doputon` (table), `doquickwhatis` (table), `doread` (table), `doremring` (table), `doride` (table), `dorub` (table), `dosacrifice` (table), `dosearch` (table), `dosit` (table), `doswapweapon` (table), `dotakeoff` (table), `dotalk` (table), `dotelecmd` (table), `doterrain` (table), `dotherecmdmenu` (table), `dothrow` (table), `dotip` (table), `dotravel_target` (table), `dotravel` (table), `doturn` (table), `dotwoweapon` (table), `dotypeinv` (table), `dountrap` (table), `doup` (table), `dovanquished` (table), `dovspell` (table), `dowear` (table), `dowhatdoes` (table), `dowhatis` (table), `dowield` (table), `dowieldquiver` (table), `dowipe` (table), `dowizcast` (table), `dozap` (table), `enhance_weapon_skill` (table), `enter_explore_mode` (table), `ia_dotakeoff` (table), `remarm_swapwep` (table) |
 | cmd.c `yn_function` | *`cmdq_add_key`* |
 | dbridge.c `close_drawbridge` | *`t_at`* |
 | dbridge.c `destroy_drawbridge` | *`does_block`*, *`on_level`*, *`t_at`*, *`unblock_point`* |
@@ -402,9 +391,7 @@ Silent calls are in italics.
 | end.c `container_contents` | `discover_object` |
 | end.c `delayed_killer` | *`find_delayed_killer`* |
 | end.c `disclose` | `container_contents` |
-| end.c `done2` | *`nomul`*, `done` |
 | end.c `done_in_by` | *`Mgender`*, *`the_unique_pm`*, *`zombie_maker`* |
-| end.c `done_object_cleanup` | *`accessible`*, *`isok`*, `lift_covet_and_placebc`, `place_object`, `stackobj` |
 | end.c `really_done` | *`adj_lev`*, *`carrying`*, *`dunlev`*, *`free_oname`*, *`get_valuables`*, *`midnight`*, *`money_cnt`*, *`night`*, *`on_level`*, `make_grave`, `mk_named_object`, `mksobj`, `obfree`, `record_achievement` |
 | end.c `savelife` | *`sticks`* |
 | engrave.c `can_reach_floor` | *`on_level`*, *`sticks`* |
@@ -513,7 +500,6 @@ Silent calls are in italics.
 | mklev.c `mineralize` | *`on_level`* |
 | mklev.c `mk_knox_portal` | *`on_level`* |
 | mklev.c `mkinvpos` | *`isok`* |
-| mklev.c `mklev` | `getbones` |
 | mklev.c `mktrap` | *`assign_level`*, *`is_pool_or_lava`*, *`on_level`* |
 | mklev.c `place_branch` | *`on_level`* |
 | mklev.c `water_has_kelp` | *`on_level`* |
@@ -633,7 +619,6 @@ Silent calls are in italics.
 | nhlsel.c `l_selection_push_new` | *`selection_free`* |
 | nhlsel.c `l_selection_room` | *`selection_free`* |
 | nhlua.c `nhl_deltrap` | *`t_at`* |
-| nhlua.c `nhl_gamestate` | *`extract_nobj`*, `addinv_nomerge`, `freeinv`, `init_uhunger`, `setnotworn`, `setworn`, `useupall` |
 | nhlua.c `nhl_get_timertype` | `cleanup_burn` (table) |
 | nhlua.c `nhl_getmap` | *`t_at`* |
 | nhlua.c `nhl_gettrap` | *`t_at`* |
@@ -747,7 +732,7 @@ Silent calls are in italics.
 | role.c `genl_player_setup` | *`plnamesuffix`* |
 | role.c `role_init` | *`plnamesuffix`*, *`str2role`* |
 | role.c `role_menu_extra` | *`gotrolefilter`* |
-| save.c `dosave0` | *`ledger_no`*, *`maxledgerno`*, `done_object_cleanup`, `done`, `set_ustuck`, `vision_recalc` |
+| save.c `dosave0` | *`ledger_no`*, *`maxledgerno`*, `done`, `set_ustuck`, `vision_recalc` |
 | selvar.c `selection_do_grow` | *`selection_free`*, *`selection_new`* |
 | selvar.c `selection_filter_mapchar` | *`selection_getbounds`* |
 | selvar.c `selection_filter_percent` | *`selection_getbounds`* |
@@ -842,7 +827,7 @@ Silent calls are in italics.
 | timeout.c `spot_stop_timers` | `cleanup_burn` (table) |
 | topten.c `get_rnd_toptenentry` | *`readentry`* |
 | topten.c `readentry` | *`str2role`* |
-| topten.c `topten` | *`deepest_lev_reached`*, *`readentry`*, *`writeentry`*, *`yyyymmdd`* |
+| topten.c `topten` | *`deepest_lev_reached`*, *`readentry`*, *`yyyymmdd`* |
 | topten.c `tt_doppel` | *`christen_monst`* |
 | trap.c `activate_statue_trap` | *`nxtobj`*, *`sobj_at`* |
 | trap.c `adj_nonconjoined_pit` | *`t_at`* |

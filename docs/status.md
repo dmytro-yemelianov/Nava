@@ -8,11 +8,11 @@ The board of M8b is in the git history (`d5ba8e75c`); its reports are in `~/.cac
 |---|---|---|---|---|---|
 | P | orchestrator | Opus | done | | |
 | P review | orchestrator | Opus | done | | 44 findings, 41 confirmed and put into the plan |
-| X1 | sim | Sonnet | running | | |
-| X2 | sim | Sonnet | waits | | |
-| S1 | sim | Sonnet | waits | | |
+| X1 | sim | Sonnet | done | `91f809093` | only `legacy` moved the goldens |
+| X2 | sim | Sonnet | done | `91f809093` |  |
+| S1 | sim | Sonnet | done | `91f809093` | 204 of 420 markers closed; two combat goldens moved by the new events |
 | O1 | oracle | Sonnet | done | `328d36d1f` | 162 scenes |
-| O2 | oracle | Sonnet | waits | | |
+| O2 | oracle | Sonnet | running | | |
 | B1 | bones | Opus | waits | | |
 | B2 | bones | Opus | waits | | |
 | E1 | end | Opus | waits | | |

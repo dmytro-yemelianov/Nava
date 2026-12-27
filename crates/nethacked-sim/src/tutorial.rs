@@ -115,7 +115,7 @@ impl SimulationWorld {
     fn enter_tutorial(&mut self, _yes: bool) {}
 
     /// "Switch from the tutorial back to regular play?" at a quit; card E1's `done2` asks it.
-    // C: end.c done2
+    // C: part of `done2` (end.c)
     #[allow(dead_code)] // card E1
     pub(crate) fn ask_leave_tutorial(&mut self) {
         let prompt = Messages::leave_tutorial(self.locale).to_string();
@@ -123,7 +123,7 @@ impl SimulationWorld {
     }
 
     /// Yes sends her back where she came from; no leaves the rest of `done2` (card E1).
-    // C: end.c done2
+    // C: part of `done2` (end.c)
     pub(crate) fn leave_tutorial_answered(&mut self, yes: bool, events: &mut Vec<GameEvent>) {
         if let Some(back) = self.progress.tutorial.came_from.filter(|_| yes) {
             let line = Messages::resuming_play(self.locale);

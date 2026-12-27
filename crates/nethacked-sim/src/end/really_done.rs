@@ -146,7 +146,7 @@ impl SimulationWorld {
         self.end_topten(ev);
     }
 
-    /// C `done_object_cleanup` (end.c:1157), card E1.
+    /// The objects on their way are put in their places first: card E1 calls its stub here.
     fn end_object_cleanup(&mut self) {}
 
     /// The time she played is counted.

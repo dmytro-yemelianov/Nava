@@ -20,8 +20,8 @@ type Ret = Result<Vec<Value>, Error>;
 
 const NH: HostFns = &[
     ("abscoord", nhl_abs_coord),
-    ("callback", nhl_callback),
-    ("gamestate", nhl_gamestate),
+    ("callback", callback),
+    ("gamestate", gamestate),
     ("eckey", nhl_get_cmd_key),
     ("parse_config", nhl_parse_config),
     ("impossible", nhl_impossible),
@@ -101,14 +101,16 @@ fn nhl_pline(lua: &mut State, world: &mut SimulationWorld, args: Vec<Value>) -> 
     Ok(Vec::new())
 }
 
-/// C `nhl_callback`: a stub until card T1.
-fn nhl_callback(_lua: &mut State, world: &mut SimulationWorld, _args: Vec<Value>) -> Ret {
+/// `nh.callback`, a stub until card T1.
+// C: part of `nhl_callback` (nhlua.c)
+fn callback(_lua: &mut State, world: &mut SimulationWorld, _args: Vec<Value>) -> Ret {
     world.nhl_callback();
     Ok(Vec::new())
 }
 
-/// C `nhl_gamestate`: a stub until card T1.
-fn nhl_gamestate(_lua: &mut State, world: &mut SimulationWorld, _args: Vec<Value>) -> Ret {
+/// `nh.gamestate`, a stub until card T1.
+// C: part of `nhl_gamestate` (nhlua.c)
+fn gamestate(_lua: &mut State, world: &mut SimulationWorld, _args: Vec<Value>) -> Ret {
     world.nhl_gamestate();
     Ok(Vec::new())
 }

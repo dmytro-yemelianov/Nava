@@ -93,7 +93,8 @@ pub fn parse_record(text: &str) -> Vec<TopTenEntry> {
     text.lines().filter_map(read_line).collect()
 }
 
-/// C `writeentry`: one record line, newline included.
+/// One record line, newline included.
+// C: part of `writeentry` (topten.c)
 pub fn record_line(e: &TopTenEntry) -> String {
     let [a, b, c] = e.version;
     let name = if e.name.trim().is_empty() {
