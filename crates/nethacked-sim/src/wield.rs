@@ -103,8 +103,8 @@ impl SimulationWorld {
     // C: wield.c dowield
     fn dowield(&mut self, wep: Option<ItemId>, events: &mut Vec<GameEvent>) -> bool {
         // not modelled: gm.multi = 0, the count prefix's repeat (none: no repeat)
-        // not modelled: getobj's counted split, its `unsplitobj`, and the
-        // quivered stack's prompts by `simpleonames`, with their `Shk_Your` line (M8)
+        // The counted split, its `unsplitobj` and the questions for the quivered stack are the
+        // agent's (`arms/weapons.rs`) and the item menu's (`invent/itemactions/run/stack.rs`)
         if self.cantwield() {
             say(events, Messages::dont_be_ridiculous(self.locale));
             return false;

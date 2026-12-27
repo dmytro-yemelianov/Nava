@@ -153,6 +153,7 @@ impl SimulationWorld {
             let mons = extended || self.canspotself();
             let ter_typ = TER_DETECT | TER_MAP | TER_TRP | TER_OBJ;
             shown.ter_typ = ter_typ | if mons { TER_MON } else { 0 };
+            shown.senses_monsters = true;
             self.browse_map(shown, Messages::anything_of_interest(self.locale));
         }
         self.reconstrain_map();

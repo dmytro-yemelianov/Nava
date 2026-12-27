@@ -37,6 +37,9 @@ impl SimulationWorld {
     pub(super) fn choice_menu(&self, menu: &mut Menu, name: &str) -> String {
         let loc = self.locale;
         let heading = |en| Words::HelpHeading.say(en, loc).to_string();
+        if let Some(title) = self.exceptions_menu(menu, name) {
+            return title;
+        }
         // typed: an option's name, options.c:489 parseoptions
         match name {
             "autounlock" => {

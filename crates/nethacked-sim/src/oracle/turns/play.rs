@@ -40,9 +40,8 @@ fn answered_here(
         Command::Look => {
             // C: invent.c dolook
             let start = actual.begin_hero_action(&mut events);
-            actual.look_here(0, Default::default(), &mut events);
+            actual.dolook(&mut events);
             if actual.blind() {
-                actual.scheduler.hero_act(NORMAL_SPEED); // she feels about her
                 actual.end_hero_action(start, false, &mut events);
             }
         }

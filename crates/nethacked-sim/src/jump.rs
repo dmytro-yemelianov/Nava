@@ -101,8 +101,6 @@ impl SimulationWorld {
         if let Some(at) = aim {
             return Some(self.jump_to(at, magic, events));
         }
-        // not modelled: display_jump_positions and get_valid_jump_position,
-        // the squares she may jump to, shown as she looks (M8)
         let prompt = Messages::jump_where(self.locale);
         say(events, prompt);
         let ask = MagicAsk::JumpWhere { magic, casting };
@@ -203,6 +201,13 @@ impl SimulationWorld {
         }
         // let giants jump over boulders
         !self.sobj_at(K::BOULDER, at) || self.youmonst_data().is_some_and(throws_rocks)
+    }
+
+    /// Whether she may jump to `at`.
+    // C: apply.c get_valid_jump_position
+    pub(crate) fn get_valid_jump_position(&mut self, at: Coord, magic: i32) -> bool {
+        (self.level.get_tile(at).accessible() || self.hero_passes_walls())
+            && self.invalid_jump_pos(at, magic).is_none()
     }
 
     /// C `is_valid_jump_pos(x, y, magic, showmsg)`: why a jump to `at` is

@@ -97,6 +97,27 @@ impl Messages {
         Self::cost_line('*', total, cost, currency)
     }
 
+    /// C `dounpaid`: how many unpaid objects lie on the floor and are buried in it.
+    // C: invent.c dounpaid
+    pub fn unpaid_beside((floor, buried): (usize, usize), locale: Locale) -> String {
+        let count = floor + buried;
+        let place = match (floor, buried, locale) {
+            (_, 0, Locale::En) => "on the floor",
+            (0, _, Locale::En) => "under the floor",
+            (_, _, Locale::En) => "on or under the floor",
+            (_, 0, Locale::Uk) => "на підлозі",
+            (0, _, Locale::Uk) => "під підлогою",
+            (_, _, Locale::Uk) => "на підлозі або під нею",
+        };
+        match locale {
+            Locale::En => {
+                let (are, s) = if count == 1 { ("is", "") } else { ("are", "s") };
+                format!("(There {are} {count} more unpaid object{s} {place}.)")
+            }
+            Locale::Uk => format!("(Ще неоплачених речей {place}: {count}.)"),
+        }
+    }
+
     /// The unpaid things in a container the hero has not looked into
     /// (invent.c:3741); `container` is its `xname`.
     pub fn contents_of(container: &str, locale: Locale) -> String {

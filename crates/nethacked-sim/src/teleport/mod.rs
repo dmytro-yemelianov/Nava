@@ -4,6 +4,7 @@
 mod command;
 pub(crate) mod goto;
 mod level;
+mod level_menu;
 mod monster;
 mod object;
 mod traps;

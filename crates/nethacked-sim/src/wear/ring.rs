@@ -204,7 +204,8 @@ impl SimulationWorld {
 
     /// `Ring_on`'s ring of see invisible: an invisible hero sees herself.
     fn ring_see_invisible_on(&mut self, obj: ItemId, oldprop: u32, events: &mut Vec<GameEvent>) {
-        // not modelled: set_mimic_blocking and newsym (the map, M8)
+        // `sight/block.rs` asks of each mimic what set_mimic_blocking sets
+        // decided: C draws newsym: the frontends draw the screen from the world at each step
         self.see_monsters(events);
         let h_see = self.uprop(Prop::SeeInvis).intrinsic;
         if self.invis() && oldprop == 0 && h_see == 0 && !self.blind() {
@@ -233,7 +234,8 @@ impl SimulationWorld {
 
     /// `Ring_off_or_gone`'s ring of see invisible.
     fn ring_see_invisible_off(&mut self, obj: ItemId, events: &mut Vec<GameEvent>) {
-        // not modelled: set_mimic_blocking and newsym (the map, M8)
+        // `sight/block.rs` asks of each mimic what set_mimic_blocking sets
+        // decided: C draws newsym: the frontends draw the screen from the world at each step
         if !self.see_invisible() {
             self.see_monsters(events); // make invisible monsters go away
         }

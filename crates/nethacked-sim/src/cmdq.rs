@@ -61,6 +61,8 @@ pub enum Queued {
     },
     /// The player answers this one.
     UserInput,
+    /// `f` from the item menu, which asks its way when its turn comes.
+    Fire,
     /// The command that `^A` repeats.
     Again(ActionAst, Named),
     /// An answer of it.
@@ -282,6 +284,7 @@ impl SimulationWorld {
                 }
                 Some(Queued::Action(action)) => events.extend(self.step_player_action(action)),
                 Some(Queued::Command(cmd)) => self.run_command(cmd, events),
+                Some(Queued::Fire) => self.fire_deed(events),
                 Some(Queued::Reply(reply)) => {
                     events.extend(self.step_player_action(ActionAst::Answer(reply)));
                 }
@@ -457,7 +460,7 @@ impl SimulationWorld {
         if self.names_canned_object()
             || matches!(
                 queue.peek(queue.current())?,
-                Queued::Command(_) | Queued::Action(_) | Queued::Again(..)
+                Queued::Command(_) | Queued::Action(_) | Queued::Fire | Queued::Again(..)
             )
         {
             return None;

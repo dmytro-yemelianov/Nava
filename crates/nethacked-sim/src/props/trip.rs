@@ -8,6 +8,7 @@ use nethacked_data::{ItemKindId, MonsterSpeciesId, Prop};
 use nethacked_i18n::monnam::{x_monnam, Article, SUPPRESS_SADDLE};
 use nethacked_i18n::{Messages, RiderLine};
 
+use crate::attack_state::PlnMsg;
 use crate::attributes::Attr;
 use crate::events::GameEvent;
 use crate::monmove::flags::nodiag;
@@ -97,9 +98,11 @@ impl SimulationWorld {
         let Some(item) = self.arena.items.get(id).cloned() else {
             return;
         };
-        // not modelled: iflags.last_msg == PLNMSG_ONE_ITEM_HERE ("it",
-        // "they", "them"; M8).
-        let what = if item.obj.dknown || !self.blind() {
+        let what = if self.last_msg(events) == PlnMsg::OneItemHere {
+            // it will have just been named during the move
+            let (one, halluc) = (item.quantity == 1, self.hallucination());
+            Messages::trip_named(one, halluc, self.locale).to_string()
+        } else if item.obj.dknown || !self.blind() {
             self.doname_observe(id)
         } else {
             Messages::trip_unseen(self.rocks_here(), self.locale).to_string()

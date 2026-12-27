@@ -47,6 +47,7 @@ impl SimulationWorld {
         let mut woken = false;
         let mut view = BrowseView {
             ter_typ: TER_DETECT | TER_MON,
+            senses_monsters: true,
             ..BrowseView::default()
         };
         for (mon, at) in monsters {

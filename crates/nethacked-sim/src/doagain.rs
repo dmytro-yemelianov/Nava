@@ -130,7 +130,7 @@ impl SimulationWorld {
     /// The command and its answers, for `^A`. What it repeats itself is not recorded.
     /// A given up command cannot be repeated.
     // not modelled: a command that C ends with ECMD_FAIL or ECMD_CANCEL without a question
-    // also forgets it (M8)
+    // also forgets it: no command tells its ECMD here (owner: R1's gaps)
     // C: cmd.c rhack, reset_cmd_vars, yn_function
     pub(crate) fn record_repeat(&mut self, action: &ActionAst, menu_requested: bool) {
         if self.moveloop.queue.in_doagain() || *action == ActionAst::Repeat {

@@ -13,7 +13,7 @@ use nethacked_sim::options::{PARANOID_CONFIRM, PARANOID_PRAY, PARANOID_REMOVE};
 use nethacked_sim::{ActionAst, GoldUse, SimulationWorld};
 use nethacked_types::{Coord, Direction, ItemClass, Tile};
 
-use crate::actions::{corpse_here, suggests};
+use crate::actions::corpse_here;
 use crate::command::{
     ask_direction, refuse, Answer, Command, MenuMode, Plan, Prompt, PromptKind, Reply,
 };
@@ -285,8 +285,7 @@ impl AgentSession {
         }
     }
 
-    // not modelled: with an offering in the pack too, C asks of the corpse at her feet first
-    // (`floorfood`); here she picks from the pack (M8)
+    /// What lies on the altar is asked about first, and then the pack.
     // C: pray.c dosacrifice
     fn offer(&self, answers: &mut Answers) -> Arm {
         let w = self.world();
@@ -294,7 +293,7 @@ impl AgentSession {
         if !altar {
             return Err(refuse(Messages::not_on_altar(w.locale)));
         }
-        if corpse_here(w) && !suggests(w, &filters::OFFER) {
+        if answers.is_empty() && corpse_here(w) {
             return Ok(Plan::Act(ActionAst::OfferHere));
         }
         let index = self.pick("offer", &filters::OFFER, answers)?;
@@ -308,7 +307,7 @@ impl AgentSession {
         let stylus = match ask_item(self, "engrave", &filters::STYLUS, answers)? {
             ItemPick::Hands => None,
             ItemPick::Index(index) | ItemPick::Count(index, _) => Some(index),
-            // not modelled: coins, which are no object of the pack here (M8)
+            // not modelled: coins write like fingers; the purse is no object (owner: R1's gaps)
             ItemPick::Purse(_) => return Err(refuse("")),
         };
         let text = match answers.take() {

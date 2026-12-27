@@ -31,27 +31,16 @@ fn br_string(typ: BranchType) -> BranchWay {
 }
 
 impl SimulationWorld {
-    /// C `print_dungeon(bymenu, rlev, rdgn)`: the dungeons, their special
-    /// levels and branches. The depth of the level that was picked, which is
-    /// always 0: no one picks inside a call.
-    // the pick of a row with `bymenu` (C `tport_menu`) is the question's that shows
-    // `dungeon_rows(true)`, of the level teleport
+    /// C `print_dungeon(FALSE, 0, 0)`: the dungeons, their special levels and branches. Its
+    /// menu is `ask_level_port`'s.
     // C: dungeon.c print_dungeon
-    pub fn print_dungeon(
-        &mut self,
-        bymenu: bool,
-        _rlev: &mut i32,
-        _rdgn: &mut i16,
-        events: &mut Vec<GameEvent>,
-    ) -> i32 {
-        let mut lines: Vec<String> = self.dungeon_rows(bymenu).into_iter().map(tport).collect();
-        if !bymenu {
-            self.floating_branches(&mut lines);
-            self.special_places(&mut lines);
-        }
+    pub fn print_dungeon(&mut self, events: &mut Vec<GameEvent>) {
+        let rows = self.dungeon_rows(false).into_iter();
+        let mut lines: Vec<String> = rows.map(|row| row.text).collect();
+        self.floating_branches(&mut lines);
+        self.special_places(&mut lines);
         let lines = lines.into_iter();
         events.extend(lines.map(|text| GameEvent::LogMessage { text }));
-        0
     }
 
     /// The rows of `print_dungeon` for each dungeon.
@@ -215,15 +204,5 @@ impl SimulationWorld {
             (at.is_some() || expected).then(|| Messages::portal_at(at, hero, loc))
         };
         lines.extend(line.into_iter().flat_map(|line| [String::new(), line]));
-    }
-}
-
-/// C `tport_menu`: a level that cannot be reached has no letter, and its row
-/// is padded.
-// C: dungeon.c tport_menu
-fn tport(row: DungeonRow) -> String {
-    match row.cannotreach {
-        true => format!("    {}", row.text),
-        false => row.text,
     }
 }

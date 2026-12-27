@@ -16,8 +16,6 @@ use crate::world::{say, SimulationWorld};
 impl SimulationWorld {
     /// C `throwspell()`: she chooses where the ball goes. Where it cannot
     /// go anywhere the spell is cast all the same.
-    // not modelled: display_spell_target_positions and
-    // can_center_spell_location, which light the squares of getpos (M8)
     // C: spell.c throwspell
     pub(super) fn throwspell(
         &mut self,
@@ -81,6 +79,14 @@ impl SimulationWorld {
             return;
         };
         say(events, Messages::throw_line(refusal, self.locale));
+    }
+
+    /// Whether a ball may be thrown at `at`.
+    // C: spell.c can_center_spell_location
+    pub(crate) fn can_center_spell_location(&self, at: Coord) -> bool {
+        self.hero_coord().chebyshev_distance(at) <= 10
+            && self.cansee(at)
+            && !self.level.get_tile(at).is_stwall()
     }
 
     /// C `spell_aim_step(arg, x, y)`: whether the ball flies over (x, y).

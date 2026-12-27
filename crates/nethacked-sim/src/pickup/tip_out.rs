@@ -99,7 +99,7 @@ impl SimulationWorld {
             self.extract_self(otmp); // and removed_from_icebox
             self.arena.items[otmp].obj.lay_at(at);
             if cursed_mbag && self.rn2(13) == 0 {
-                loss += self.mbag_item_gone(held, otmp, events);
+                loss += self.mbag_item_gone(held, otmp, false, events);
                 // the short list is no longer appropriate
                 spill.terse = false;
                 continue;
@@ -109,7 +109,7 @@ impl SimulationWorld {
                 self.move_ctx.suppress_price += 1; // doname formatting
             }
             let blown = match spill.into {
-                Some(target) => self.tip_into(otmp, target, events),
+                Some(target) => self.tip_into(otmp, target, held, events),
                 None => {
                     self.tip_down(otmp, &mut spill, things.peek().is_some(), events);
                     false
@@ -162,9 +162,15 @@ impl SimulationWorld {
         say(events, &line);
     }
 
-    /// One thing goes into the container `target`; true if that blew up.
+    /// One thing out of a container, `held` or not, goes into the container `target`; true if that blew up.
     // C: pickup.c tipcontainer
-    fn tip_into(&mut self, otmp: ItemId, target: ItemId, events: &mut Vec<GameEvent>) -> bool {
+    fn tip_into(
+        &mut self,
+        otmp: ItemId,
+        target: ItemId,
+        held: bool,
+        events: &mut Vec<GameEvent>,
+    ) -> bool {
         if !self.arena.items[target].is_bag_of_holding || !self.bag_explodes(otmp) {
             self.put_in_container(target, otmp, events);
             return false;
@@ -176,11 +182,17 @@ impl SimulationWorld {
         let line = Messages::tumbles_and_blasts(&name, plural, self.locale);
         say(events, &line);
         if self.otyp(otmp) == Some(K::BAG_OF_HOLDING) {
-            self.do_boh_explosion(otmp, events); // one bag of holding into another
+            self.do_boh_explosion(otmp, !held, events); // one bag of holding into another
         }
         self.obfree(otmp);
-        self.do_boh_explosion(target, events);
-        self.useup(target);
+        let dstheld = self.carries(target);
+        self.do_boh_explosion(target, !dstheld, events);
+        if dstheld {
+            self.useup(target);
+        } else {
+            let quan = self.arena.items[target].quantity;
+            self.useupf(target, quan, events);
+        }
         let dmg = self.d(6, 6) as i32;
         self.losehp(dmg, Killer::an(MAGICAL_EXPLOSION), events);
         true

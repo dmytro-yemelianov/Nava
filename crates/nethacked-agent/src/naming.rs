@@ -73,7 +73,7 @@ pub(crate) fn letter(w: &SimulationWorld, id: ItemId) -> char {
 /// C `xprname(obj, NULL, let, dot, 0, 0)`: "x - <doname>", with C's
 /// period when `dot` (`prinv`'s line).
 // not modelled: doname's `currency()` draw of an unpaid price, behind
-// `&SimulationWorld`: the interface's lists (M8)
+// `&SimulationWorld`: the interface's lists (owner: R1's gaps)
 pub(crate) fn xprname(w: &SimulationWorld, id: ItemId, dot: bool) -> String {
     Messages::in_use_line(letter(w, id), &w.obj_view(id), dot, w.locale)
 }

@@ -79,6 +79,9 @@ pub struct BrowseView {
     pub monsters: Vec<(Coord, ActorId)>,
     /// Objects detected, each at its square.
     pub objects: Vec<(Coord, ItemId)>,
+    /// C `EDetect_monsters & I_SPECIAL`: monsters or all things about are detected now.
+    #[serde(default)]
+    pub senses_monsters: bool,
 }
 
 impl BrowseView {

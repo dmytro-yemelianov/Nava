@@ -192,8 +192,6 @@ impl SimulationWorld {
     }
 
     /// `breakobj`'s charge: what the hero broke of a shop's.
-    // not modelled: `gh.hero_seq`, which the engine does not count: every
-    // breakage is the first of her move (M8)
     // C: dothrow.c breakobj
     fn broken_in_shop(
         &mut self,
@@ -219,15 +217,28 @@ impl SimulationWorld {
         let Some(shkp) = self.shop_keeper(o_shop) else {
             return;
         };
-        let peaceful = self.arena.actors[shkp].is_peaceful;
-        if let Some(e) = self.arena.actors[shkp].mon.eshk.as_deref_mut() {
-            e.seq_peaceful = peaceful;
+        // he goes by his peace at the start of her move: several things broken at once are not
+        // much worse than one
+        let hero_seq = self.marks.hero_seq;
+        let shk = &mut self.arena.actors[shkp];
+        let now = shk.is_peaceful;
+        let Some(eshk) = shk.mon.eshk.as_deref_mut() else {
+            return;
+        };
+        let first = eshk.break_seq != hero_seq;
+        if first {
+            eshk.seq_peaceful = now;
         }
+        let peaceful = eshk.seq_peaceful;
         let here = self.hero_coord();
         if self.stolen_value(obj, at, peaceful, false, events) > 0
             && (o_shop != self.hero_rooms.ushops[0] || self.inside_shop(here) == 0)
+            && first
         {
             self.make_angry_shk(shkp, at, events);
+        }
+        if let Some(eshk) = self.arena.actors[shkp].mon.eshk.as_deref_mut() {
+            eshk.break_seq = hero_seq;
         }
     }
 

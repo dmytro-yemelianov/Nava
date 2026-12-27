@@ -30,8 +30,7 @@ const RED_MONS: [M; 14] = [
 impl SimulationWorld {
     /// `doread` of a cookie, a conical hat, a credit card, a can of grease, a
     /// marker, the Orb of Fate or a candy bar; false for any other thing.
-    // not modelled: a coin's words; her gold is in the purse, which `r` is
-    // not offered (M8)
+    // A coin's words are the purse's (`read_coin`).
     // C: part of `doread` (read.c)
     pub(crate) fn read_marked(&mut self, id: ItemId, events: &mut Vec<GameEvent>) -> bool {
         let literate = match self.otyp(id) {

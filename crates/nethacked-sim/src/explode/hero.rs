@@ -37,7 +37,7 @@ impl SimulationWorld {
         if b.adtyp == DamageType::Fire {
             self.burn_away_slime(events);
         }
-        // not modelled: Invulnerable, which only the debug mode sets (M8)
+        // decided: C's Invulnerable takes no damage: a debug command, a tool of C's developers
         let mut damu = b.damu;
         if matches!(b.adtyp, DamageType::Phys | DamageType::Acid) {
             damu = maybe_half_phys(damu, self.half_physical_damage());

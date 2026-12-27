@@ -90,10 +90,9 @@ impl SimulationWorld {
                 return;
             }
         };
-        let rest = if res == Pickup::Stop {
-            Vec::new()
-        } else {
-            rest
+        let rest = match res {
+            Pickup::Stop => Vec::new(),
+            _ => rest,
         };
         if let Some(mut run) = auto {
             run.picked |= res == Pickup::Taken;
@@ -104,7 +103,10 @@ impl SimulationWorld {
             return;
         }
         match loot {
-            Some(run) => self.loot_out(run, rest, events),
+            Some(mut run) => {
+                run.used |= res == Pickup::Taken;
+                self.loot_out(run, rest, events)
+            }
             None => self.menu_pickup(rest, events),
         }
     }

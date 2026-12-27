@@ -42,8 +42,8 @@ impl SimulationWorld {
     /// she has teleport control and is not stunned. Whether it asked: then
     /// [`Self::answer_teleport`] goes on, and does what `after` says.
     ///
-    /// `m` before the command is for the debug mode's menu; without that mode C drops it.
-    // not modelled: that menu (`levTport_menu`), which "?" opens too (M8)
+    // decided: C goes to its menu at once for `m` before `^V`: a debug command, for C's
+    // developers
     // C: teleport.c level_tele
     pub(crate) fn level_tele(&mut self, after: TeleportAfter, events: &mut Vec<GameEvent>) -> bool {
         let sokoban = self.current_branch == BranchId::Sokoban;
@@ -71,12 +71,12 @@ impl SimulationWorld {
     }
 
     /// The answer to "To what level do you want to teleport?", `None` for
-    /// Escape; `trycnt` counts the questions. The next question, if any.
+    /// Escape; `trycnt` counts the questions, `after` is what follows. The next question, if any.
     // C: teleport.c level_tele
     pub(crate) fn level_tele_answer(
         &mut self,
         buf: Option<&str>,
-        trycnt: u32,
+        (trycnt, after): (u32, TeleportAfter),
         events: &mut Vec<GameEvent>,
     ) -> Option<TeleportStage> {
         if buf == Some("*") {
@@ -90,10 +90,7 @@ impl SimulationWorld {
         }
         let buf = buf?; // cancelled
         if self.wizard() && buf == "?" {
-            let (mut destlev, mut destdnum) = (0, 0);
-            // not modelled: the level picked from the menu: `force_dest` and
-            // the Amulet for the endgame (interface, M8)
-            let _ = self.print_dungeon(true, &mut destlev, &mut destdnum, events);
+            self.ask_level_port(after);
             return None;
         }
         let newlev = match self.lev_by_name(buf) {

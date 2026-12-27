@@ -16,6 +16,22 @@ pub(crate) fn engr_can_be_felt(ep: &Engraving) -> bool {
 }
 
 impl SimulationWorld {
+    /// C writes the level out when she has come to it, and when a game starts.
+    // C: do.c save_currentstate; engrave.c save_engravings
+    pub(crate) fn save_currentstate(&mut self) {
+        for ep in self.level.engravings.values_mut() {
+            ep.written_out();
+        }
+    }
+
+    // C: engrave.c rest_engravings
+    pub(crate) fn rest_engravings(&mut self) {
+        let now = self.scheduler.turn as i64;
+        for ep in self.level.engravings.values_mut() {
+            ep.read_in(now);
+        }
+    }
+
     /// C `del_engr(ep)` of the engraving at `at`.
     // C: engrave.c del_engr
     pub(crate) fn del_engr(&mut self, at: Coord, events: &mut Vec<GameEvent>) {

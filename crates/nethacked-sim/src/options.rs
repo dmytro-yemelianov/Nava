@@ -9,6 +9,7 @@
 
 mod compound;
 mod end;
+mod escapes;
 mod exceptions;
 mod keep;
 mod paranoia;

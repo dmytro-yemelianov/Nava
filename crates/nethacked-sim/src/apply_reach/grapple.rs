@@ -21,8 +21,6 @@ mod aim {
 
 impl SimulationWorld {
     /// C `use_grapple(obj)`: she wields it first, then is asked where to hit.
-    // not modelled: display_grapple_positions, the squares she may hit,
-    // shown as she looks (M8)
     // C: apply.c use_grapple
     pub(crate) fn use_grapple(&mut self, obj: ItemId, events: &mut Vec<GameEvent>) -> bool {
         if self.plight.uswallow {
