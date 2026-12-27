@@ -35,6 +35,7 @@ impl SimulationWorld {
             PendingQuestion::Position(q) => match q.purpose {
                 PositionPurpose::Look { .. } => Some(G::Location),
                 PositionPurpose::Click => None,
+                PositionPurpose::PayWhom { .. } => Some(G::Creditor),
                 _ => Some(G::Position),
             },
             PendingQuestion::Magic(q) => matches!(

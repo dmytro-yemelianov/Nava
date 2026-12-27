@@ -93,8 +93,6 @@ fn this_title(w: &SimulationWorld, kind: Pick) -> Option<&'static str> {
 /// What the hero carries and has not paid for, with the prices: a line for
 /// one object, else a window with their sum, at their prices on the bill
 /// (`unpaid_cost`).
-// not modelled: C's line on unpaid things on or under the floor, which no i18n line has
-// (M8)
 // C: invent.c dounpaid
 fn dounpaid(w: &mut SimulationWorld, pack: &[ItemId], answers: &mut Answers) -> Arm {
     if answers.take().is_some() {
@@ -130,13 +128,18 @@ fn dounpaid(w: &mut SimulationWorld, pack: &[ItemId], answers: &mut Answers) -> 
     for holder in pack.iter().copied() {
         lines.extend(unpaid_contents(w, holder, &mut total));
     }
-    if told {
+    let beside = w.unpaid_beside();
+    if told && beside == (0, 0) {
         // C opens no window for one object
         return Ok(Plan::Tell(lines.split_off(lines.len() - 1)));
     }
     lines.push(String::new());
     let unit = w.currency(total.into());
     lines.push(Messages::total_cost(total, &unit, w.locale));
+    if beside != (0, 0) {
+        lines.push(String::new());
+        lines.push(Messages::unpaid_beside(beside, w.locale));
+    }
     Err(menus::window("typeinv", lines))
 }
 

@@ -184,14 +184,14 @@ const WHOLE: [(&str, usize); 38] = [
 /// stub it entered, or a part of the difference's text), and who owns it.
 #[rustfmt::skip]
 const STOPS: [(&str, usize, &str, &str); 8] = [
-    ("level-door-01", 0, "\"^V\"", "M8: the debug mode, whose key ^V asks for a level"),
-    ("level-door-02", 0, "\"^V\"", "M8: the debug mode, whose key ^V asks for a level"),
-    ("level-door-03", 0, "\"^V\"", "M8: the debug mode, whose key ^V asks for a level"),
-    ("level-plain-01", 0, "\"^V\"", "M8: the debug mode, whose key ^V asks for a level"),
-    ("level-plain-02", 0, "\"^V\"", "M8: the debug mode, whose key ^V asks for a level"),
-    ("level-plain-03", 0, "\"^V\"", "M8: the debug mode, whose key ^V asks for a level"),
+    ("level-door-01", 0, "\"^V\"", "not ported, card R1: the debug commands, whose key ^V asks for a level"),
+    ("level-door-02", 0, "\"^V\"", "not ported, card R1: the debug commands, whose key ^V asks for a level"),
+    ("level-door-03", 0, "\"^V\"", "not ported, card R1: the debug commands, whose key ^V asks for a level"),
+    ("level-plain-01", 0, "\"^V\"", "not ported, card R1: the debug commands, whose key ^V asks for a level"),
+    ("level-plain-02", 0, "\"^V\"", "not ported, card R1: the debug commands, whose key ^V asks for a level"),
+    ("level-plain-03", 0, "\"^V\"", "not ported, card R1: the debug commands, whose key ^V asks for a level"),
     ("temple-cross", 8, "12 draws", "decided: bones in the debug mode, with the corpse they need"),
-    ("vault-fred", 39, "newsym", "M8: the impossible() of C for a square off the map"),
+    ("vault-fred", 39, "newsym", "not ported, card R1: C's complaint to its developers about a square off the map"),
 ];
 
 /// Each of the 46 traces stops where the tables say, not before and not beyond: a card that moves

@@ -145,7 +145,7 @@ impl SimulationWorld {
         } else if shrieks {
             self.power_line(PowerLine::YouShriek, events);
             // not modelled: u.uburied, "Unfortunately sound does not carry
-            // well through rock." (M8: nothing buries the hero alive)
+            // well through rock." (nothing buries the hero alive)
             self.aggravate(events);
         } else if vampire {
             return self.dopoly(events);

@@ -174,8 +174,6 @@ impl SimulationWorld {
     }
 
     /// `zap_map` of probing, up, down or lateral.
-    // not modelled: force_decor, the words for ice and furniture under her
-    // (display, M8)
     // C: part of zap.c zap_map
     fn probe_square(
         &mut self,

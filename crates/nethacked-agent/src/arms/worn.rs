@@ -2,7 +2,7 @@
 //! `doprarm`, `doprring`, `dopramulet`, `doprtool`, `doprinuse`). One
 //! object is told as `prinv`'s line; several are `display_inventory`'s
 //! in-use menu, as is one after `m`; a pick there opens the menu of what can
-//! be done with it. Not modelled: lit lamps (M8).
+//! be done with it.
 
 use nethacked_arena::ItemId;
 use nethacked_core::ac::ArmorSlot;
@@ -19,7 +19,7 @@ use crate::naming::{doname, xprname};
 use crate::session::AgentSession;
 
 /// The slots C rates as in use, least to most (C `inuse_classify`), each
-/// with its heading class: 2 armor, 3 weapons, 4 accessories. The rings are a right-handed
+/// with its heading class: 1 is what no slot shows (a tied leash, a lit lamp), 2 armor, 3 weapons, 4 accessories. The rings are a right-handed
 /// hero's: the off hand's first.
 const RATINGS: [(WornMask, u8); 14] = [
     (WornMask::W_ARMU, 2),
@@ -112,7 +112,7 @@ fn doprwep(w: &SimulationWorld) -> Vec<String> {
     lines
 }
 
-/// C `tool_being_used`: the blindfold slot, a wielded tool, or a tied leash.
+/// C `tool_being_used`: the blindfold slot, a wielded or lit tool, or a tied leash.
 fn tool_in_use(w: &SimulationWorld, id: ItemId) -> bool {
     let tool = w
         .arena
@@ -120,7 +120,7 @@ fn tool_in_use(w: &SimulationWorld, id: ItemId) -> bool {
         .get(id)
         .is_some_and(|i| i.class == ItemClass::Tool);
     w.owornmask(id).intersects(WornMask::W_TOOL)
-        || (tool && w.uwep() == Some(id))
+        || (tool && (w.uwep() == Some(id) || w.arena.items[id].obj.lamplit))
         || w.leash_in_use(id)
 }
 
@@ -139,7 +139,10 @@ fn classify(w: &SimulationWorld, id: ItemId) -> (usize, u8) {
         mask => mask,
     };
     let found = RATINGS.iter().position(|(m, _)| mask.intersects(*m));
-    found.map_or((0, 1), |i| (i + 1, RATINGS[i].1))
+    match found {
+        Some(i) => (i + 3, RATINGS[i].1),
+        None => (if w.leash_in_use(id) { 1 } else { 2 }, 1),
+    }
 }
 
 /// C `display_pickinv` in in-use order: "Inventory in use", then each
@@ -194,7 +197,7 @@ fn in_use_rows(
     if hands {
         let gloves = w.worn_in(ArmorSlot::Gloves).is_some();
         let text = Messages::no_weapon_hands(gloves, &w.hands_word(), loc);
-        listed.push((10, 3, (None, line(text, '-'))));
+        listed.push((12, 3, (None, line(text, '-'))));
     }
     listed.sort_by(|a, b| b.0.cmp(&a.0));
     let head = |what| (None, heading(Messages::in_use_heading(what, loc)));

@@ -21,7 +21,7 @@ mod category;
 mod objlist;
 pub mod window;
 
-pub(crate) use category::query_category;
+pub(crate) use category::{query_category, query_counted};
 pub(crate) use nethacked_sim::menus::{
     CategoryFlags, Filter, MenuLine, MenuObj as Obj, ObjlistFlags, Pick,
 };

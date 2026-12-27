@@ -37,6 +37,14 @@ pub struct Engraving {
     pub remembered_text: String,
     /// C `engr_txt[pristine_text]`: the text before it wore.
     pub pristine_text: String,
+    /// C `engr_txt[actual_text] - engr_text_space(ep)`: the leading blanks that wore off `text`.
+    #[serde(default, skip_serializing_if = "nothing_worn")]
+    pub off: usize,
+}
+
+#[allow(clippy::trivially_copy_pass_by_ref)] // serde gives a reference
+fn nothing_worn(off: &usize) -> bool {
+    *off == 0
 }
 
 impl Engraving {
@@ -46,6 +54,7 @@ impl Engraving {
         Self {
             remembered_text: text.clone(),
             pristine_text: text.clone(),
+            off: 0,
             text,
             medium,
             guardobjects: false,
@@ -54,6 +63,39 @@ impl Engraving {
             eread: false,
             erevealed: false,
         }
+    }
+
+    /// The period C puts after the text it reads: none where the text ends in `.`, `!` or `?`,
+    /// and that mark is the original one, not a worn letter.
+    // C: part of engrave.c read_engr_at
+    pub fn endpunct(&self) -> &'static str {
+        let elen = self.text.chars().count();
+        let last = self.text.chars().last();
+        let mark = last.filter(|c| ".!?".contains(*c));
+        let original = |at: usize| self.pristine_text.chars().nth(at);
+        match elen >= 2 && mark.is_some() && original(self.off + elen - 1) == mark {
+            true => "",
+            false => ".",
+        }
+    }
+
+    /// The level is written out and kept: C's pointer goes back to the start of the text, and
+    /// the leading blanks are read again.
+    // C: engrave.c save_engravings
+    pub fn written_out(&mut self) {
+        self.text.insert_str(0, &" ".repeat(self.off));
+        self.off = 0;
+    }
+
+    /// The level is read in at move `now`: the leading blanks are passed over.
+    // C: engrave.c rest_engravings
+    pub fn read_in(&mut self, now: i64) {
+        self.written_out();
+        let whole = self.text.len();
+        self.text = self.text.trim_start_matches(' ').into();
+        self.off = whole - self.text.len(); // blanks
+        self.remembered_text = self.remembered_text.trim_start_matches(' ').into();
+        self.engr_time = now;
     }
 }
 
@@ -185,5 +227,17 @@ mod tests {
 
         // Inactive if none
         assert!(!is_elbereth_ward_active(None, false, false, false, false));
+    }
+
+    // C: engrave.c save_engravings, rest_engravings
+    #[test]
+    fn a_level_written_out_shows_the_worn_blanks_and_one_read_in_does_not() {
+        let mut ep = Engraving::new("d aerarium", EngravingMedium::Dust);
+        ep.off = 1;
+        ep.written_out();
+        assert_eq!((ep.text.as_str(), ep.off), (" d aerarium", 0));
+        ep.read_in(7);
+        assert_eq!((ep.text.as_str(), ep.off), ("d aerarium", 1));
+        assert_eq!(ep.engr_time, 7);
     }
 }

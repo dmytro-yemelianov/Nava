@@ -54,6 +54,8 @@ pub(super) struct Explained {
     looked: Option<(Coord, Cell)>,
     /// C `iflags.terrainmode`.
     terrainmode: u32,
+    /// C `EDetect_monsters & I_SPECIAL`: active clairvoyance.
+    senses: bool,
     parts: Vec<Part>,
     /// The first match without its article (C `firstmatch`).
     pub(super) first: &'static str,
@@ -70,10 +72,12 @@ pub(super) type Detail = (String, String);
 impl Explained {
     pub(super) fn of(w: &SimulationWorld, sym: char, looked: Option<(Coord, Cell)>) -> Self {
         let browse = w.pending_question().and_then(|q| q.browse);
+        let browse = browse.as_ref();
         let mut e = Self {
             sym,
             looked,
             terrainmode: looked.and(browse).map_or(0, |view| view.ter_typ),
+            senses: looked.and(browse).is_some_and(|view| view.senses_monsters),
             parts: Vec::new(),
             first: "",
             found: 0,
@@ -190,10 +194,7 @@ impl Explained {
     /// The mark of an unseen monster, and the squares never seen.
     fn unseen(&mut self, w: &SimulationWorld) {
         if self.sym == 'I' {
-            // C: active clairvoyance (EDetect_monsters & I_SPECIAL)
-            let browse = self.terrainmode;
-            let detects = browse & TER_DETECT != 0 && browse & (TER_MAP | TER_MON) != 0;
-            let mark = match detects || w.blind() {
+            let mark = match self.senses || w.blind() {
                 true => "unseen creature",
                 false => "remembered, unseen, creature",
             };

@@ -48,7 +48,7 @@ fn floor() -> SimulationWorld {
 }
 
 /// The setup of `farlook.lua`, but for the trees, which no tile of the engine
-/// is (M8).
+/// is.
 fn stage() -> SimulationWorld {
     let mut w = floor();
     show(&mut w, K::POT_BOOZE, "milky"); // the shuffle of the recording
@@ -94,7 +94,7 @@ const LOOKED_AT: [Option<(usize, usize)>; 13] = [
 
 /// What C draws and says after each `.` that picks a square. What comes before
 /// it is getpos's: its tip and the line for each square that the cursor
-/// passes (`auto_describe`), with its draws (F75, M8).
+/// passes (`auto_describe`), with its draws (F75).
 fn looks() -> Vec<(Vec<Draw>, Vec<String>)> {
     let t = oracle::load("farlook");
     let key = |e: &TraceEvent, key| matches!(e, TraceEvent::Cmd(c) if c == key);

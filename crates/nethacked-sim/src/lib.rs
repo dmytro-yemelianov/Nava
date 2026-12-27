@@ -184,6 +184,7 @@ pub use character_choice::{CharacterChoice, ChoiceAsk, ChoiceQuestion};
 pub use discoveries::{DiscoClass, DiscoLine};
 pub use end::{EndArtifact, EndHow, EndState, EndValuable, GameEnd, Killer, Quitting};
 pub use events::{Flown, GameEvent};
+pub use getpos::Gloc;
 pub use invent::here::LookHere;
 pub use invent::{
     compactify, invletter_value, AdjustSlot, InvRow, InvView, SortLoot, SplitAmount, INVLET_BASIC,

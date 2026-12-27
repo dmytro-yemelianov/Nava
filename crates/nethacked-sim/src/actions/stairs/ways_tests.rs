@@ -6,7 +6,7 @@ use super::walk_tests::{faults, hardy, stays};
 use super::*;
 use crate::mklev::coord_of;
 use nethacked_arena::DLevel;
-use nethacked_core::ActionAst;
+use nethacked_core::{ActionAst, Reply};
 use nethacked_types::{Coord, TrapType};
 
 /// She is on `level`, brought there by a level teleport.
@@ -92,6 +92,9 @@ fn by_stairs(w: &mut SimulationWorld, up: bool, to: DLevel) -> Vec<GameEvent> {
             ActionAst::Descend
         };
         events = w.step_player_action(action);
+        if w.pending_question().is_some() {
+            events = w.step_player_action(ActionAst::Answer(Reply::Yes)); // to enter Gehennom
+        }
         if w.u_uz() == to {
             break;
         }

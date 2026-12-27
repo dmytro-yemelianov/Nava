@@ -3,19 +3,20 @@
 //! asks something new adds its [`Then`] and the arm of [`SimulationWorld::resume`].
 //! `paranoid_ynq` and `paranoid_query` stand on it (`word.rs`).
 
-use nethacked_arena::ItemId;
+use nethacked_arena::{DLevel, ItemId};
 use nethacked_core::{ActionAst, Reply};
 use nethacked_types::Coord;
 use serde::{Deserialize, Serialize};
 
 use super::debug::DebugAsk;
-use super::{PendingQuestion, QuestionKind, QuestionRow, QuestionView};
+use super::{PendingQuestion, QuestionKind, QuestionRow, QuestionView, TeleportAfter};
 use crate::actions::DropRest;
 use crate::cmd_menu::MenuCmd;
 use crate::cmdq::{Behind, Canned};
 use crate::events::GameEvent;
 use crate::menus::{MenuObj, Pick};
 use crate::pager::InfoStep;
+use crate::shk::PayEach;
 use crate::world::{say, SimulationWorld};
 
 /// How the question is put.
@@ -53,6 +54,15 @@ pub enum Then {
     OptionValue { name: String },
     /// `D`: the menu of kinds, one row for each of `picks`.
     DropClasses { picks: Vec<Pick> },
+    /// `m p`: "Itemized billing?".
+    PayItemized { run: PayEach },
+    /// `m p`: whether she pays for this thing.
+    PayThing { run: PayEach },
+    /// The places a level teleport can go to, by the menu's rows.
+    LevelPort {
+        levels: Vec<DLevel>,
+        after: TeleportAfter,
+    },
     /// `D`: "Really autoselect All?" of the kinds picked, each with its count.
     DropAuto { picks: Vec<(Pick, u32)> },
     /// `D`: the menu of things, one row for each of `items`.
@@ -66,6 +76,20 @@ pub enum Then {
     ItemActions {
         obj: ItemId,
         action: Option<ActionAst>,
+    },
+    /// invent.c `doorganize_core`: the slot for `obj`, or for `count` of it, asked for the
+    /// `tries`th time.
+    AdjustSlot {
+        obj: ItemId,
+        count: Option<u32>,
+        tries: u32,
+    },
+    /// The menu of the letters in use, one to a row, that `?` shows there.
+    UsedLetter {
+        obj: ItemId,
+        count: Option<u32>,
+        tries: u32,
+        letters: Vec<char>,
     },
     /// `/`: its menu, with the letter and the group accelerator of each row.
     LookMenu { picks: Vec<(char, Option<char>)> },
@@ -101,6 +125,8 @@ pub enum Then {
     },
     /// cmd.c `enter_explore_mode`.
     Explore,
+    /// do.c `dodown`: the gate to Gehennom.
+    EnterGehennom,
     /// end.c `done`: "Die?" of the explore and debug modes.
     Die,
     /// What only the debug mode asks.
@@ -278,6 +304,21 @@ impl SimulationWorld {
             Then::Reroll => self.reroll_answered(said, events),
             Then::Tutorial => self.tutorial_answered(said, events),
             Then::Explore => self.explore_mode_answered(said == Said::Yes, events),
+            Then::AdjustSlot { obj, count, tries } => {
+                self.slot_answered(obj, (count, tries), said, events);
+            }
+            Then::UsedLetter {
+                obj,
+                count,
+                tries,
+                letters,
+            } => self.used_letter_picked(obj, (count, tries), &letters, said, events),
+            Then::PayItemized { run } => self.itemized_answered(run, said, events),
+            Then::PayThing { run } => self.thing_paid_answered(run, said == Said::Yes, events),
+            Then::LevelPort { levels, after } => {
+                self.level_port_picked(&levels, after, said, events)
+            }
+            Then::EnterGehennom => self.enter_gehennom_answered(said == Said::Yes, events),
             Then::Die => self.die_answered(said == Said::Yes),
             Then::Debug(ask) => self.debug_answered(ask, said, events),
             Then::ItemActions { obj, action } => {

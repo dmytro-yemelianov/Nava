@@ -33,7 +33,7 @@ impl SimulationWorld {
             A::Chat(_) | A::InventoryBill => self.dispatch_shops(action, events),
             A::PickUp | A::PickUpSome { .. } | A::Drop(_) | A::DropCount { .. }
             | A::Gold(_) | A::PutInContainer { .. } | A::TakeFromContainer { .. } | A::Eat(_) | A::Pay
-            => self.dispatch_pack(action, events),
+            => self.dispatch_pack(action, u.menu_requested, events),
             A::CallType { .. } | A::NameItem { .. } | A::CallFloor { .. }
             | A::RenameDiscovery { .. } | A::Adjust { .. } | A::Engrave { .. }
             | A::Answer(_) | A::Overview | A::Annotate => self.dispatch_names(action, events),
@@ -53,7 +53,7 @@ impl SimulationWorld {
             A::Invoke(_) | A::EatHere | A::TinHere | A::Terrain | A::ShowTrap(_)
             | A::ListGenocided => self.dispatch_items(action, u.menu_requested, events),
             A::Request(_) | A::Options | A::TogglePickup | A::DropTypes | A::DropSome { .. }
-            | A::ShowGold | A::Wipe | A::LookAround | A::WhatIs | A::Glance(_) | A::Help | A::WhatDoes | A::VersionShort
+            | A::ShowGold | A::Wipe | A::LookAround | A::LookHere | A::WhatIs | A::Glance(_) | A::Help | A::WhatDoes | A::VersionShort
             | A::History | A::Repeat | A::ItemMenu(_) | A::HereMenu | A::ThereMenu | A::ExploreMode
             => self.dispatch_menus(action, u.menu_requested, events),
         }

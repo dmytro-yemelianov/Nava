@@ -9,6 +9,7 @@ use nethacked_types::BranchId;
 
 use crate::events::GameEvent;
 use crate::priest::forget_temple_times;
+use crate::question::{AskForm, Then};
 use crate::world::{say, SimulationWorld, StoredLevel};
 
 impl SimulationWorld {
@@ -128,6 +129,7 @@ impl SimulationWorld {
         self.level.visited = true;
         self.level.flags.stasis_until += self.scheduler.turn as i64; // C rest_adjust_levelflags
         self.rest_doorindex();
+        self.rest_engravings();
         self.rest_regions(self.scheduler.turn as i64 - stored.tmstamp as i64, None);
         let (actor_map, item_map) = self.level_is_back(stored.monsters, stored.items);
         self.food_and_book_are_back(&item_map);
@@ -243,8 +245,6 @@ impl SimulationWorld {
     /// The command `>`: down the stairway under the hero.
     // C's jump through a trap door is never reached: `uescaped_shaft` has sent the hero to
     // `dotrap`
-    // not modelled: `dodown`'s question at the gate to Gehennom, a question of
-    // its own, with `gehennom_entered` (M8)
     // C: do.c dodown
     pub(crate) fn handle_descend(&mut self) -> Vec<GameEvent> {
         let mut events = Vec::new();
@@ -255,12 +255,36 @@ impl SimulationWorld {
         let down = self.stairway_at(here).is_some_and(|s| !s.up);
         if !down {
             self.dodown_no_stairs(&mut events);
-        } else if self.pet_holds_back(&mut events) {
+        } else if self.at_level(self.dungeon.topology.valley_level)
+            && !self.plight.uevent.gehennom_entered
+        {
+            say(&mut events, Messages::gate_to_gehennom(self.locale));
+            say(&mut events, Messages::cruelty_down_there(self.locale));
+            let prompt = Messages::sure_to_enter(self.locale).to_string();
+            self.ask(prompt, AskForm::YesNo, Then::EnterGehennom);
         } else {
-            self.next_level(true, &mut events);
-            self.scheduler.hero_act(NORMAL_SPEED);
+            self.dodown_goes(&mut events);
         }
         events
+    }
+
+    /// `dodown` past the gate to Gehennom.
+    // C: do.c dodown
+    pub(crate) fn enter_gehennom_answered(&mut self, yes: bool, events: &mut Vec<GameEvent>) {
+        if yes {
+            say(events, Messages::so_be_it(self.locale));
+            self.plight.uevent.gehennom_entered = true; // don't ask again
+            self.dodown_goes(events);
+        }
+    }
+
+    /// The end of `dodown`.
+    // C: do.c dodown
+    fn dodown_goes(&mut self, events: &mut Vec<GameEvent>) {
+        if !self.pet_holds_back(events) {
+            self.next_level(true, events);
+            self.scheduler.hero_act(NORMAL_SPEED);
+        }
     }
 
     /// `dodown` and `doup`: her leashed pet cannot come along; no time.

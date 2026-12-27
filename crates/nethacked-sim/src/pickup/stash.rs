@@ -192,7 +192,7 @@ impl SimulationWorld {
             self.addtobill(obj, false, false, true, events);
         }
         if self.otyp(obj) == Some(K::BAG_OF_HOLDING) {
-            self.do_boh_explosion(obj, events); // one bag of holding into another
+            self.do_boh_explosion(obj, false, events); // one bag of holding into another
         }
         self.obfree(obj);
         if self.shops_container(bag) {
@@ -202,7 +202,8 @@ impl SimulationWorld {
             self.addtobill(bag, false, false, false, events);
             self.arena.items[bag].obj.no_charge = no_charge;
         }
-        self.do_boh_explosion(bag, events);
+        let on_floor = !self.carries(bag);
+        self.do_boh_explosion(bag, on_floor, events);
         match self.arena.items[bag].location {
             ItemLocation::Floor(_) => {
                 let quan = self.arena.items[bag].quantity;

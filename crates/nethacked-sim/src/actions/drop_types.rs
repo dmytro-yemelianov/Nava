@@ -53,7 +53,7 @@ impl SimulationWorld {
 
     /// `paranoid_confirmation:Autoall`.
     // C: flag.h ParanoidAutoAll
-    pub(crate) fn paranoid_auto_all(&self) -> bool {
+    pub fn paranoid_auto_all(&self) -> bool {
         self.options.paranoid_confirmation & PARANOID_AUTOALL != 0
     }
 

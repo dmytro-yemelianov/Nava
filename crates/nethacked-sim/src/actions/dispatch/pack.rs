@@ -7,7 +7,12 @@ use crate::world::SimulationWorld;
 
 impl SimulationWorld {
     /// The commands of what the hero carries and pays for.
-    pub(super) fn dispatch_pack(&mut self, action: ActionAst, events: &mut Vec<GameEvent>) {
+    pub(super) fn dispatch_pack(
+        &mut self,
+        action: ActionAst,
+        menu_requested: bool,
+        events: &mut Vec<GameEvent>,
+    ) {
         match action {
             ActionAst::PickUp => self.dopickup(events),
             ActionAst::PickUpSome { picks } => self.dopickup_some(&picks, events),
@@ -23,7 +28,7 @@ impl SimulationWorld {
                 item_index,
             } => events.extend(self.handle_take_from_container(container_index, item_index)),
             ActionAst::Eat(idx) => events.extend(self.doeat(idx)),
-            ActionAst::Pay => events.extend(self.dopay()),
+            ActionAst::Pay => events.extend(self.dopay_by(menu_requested)),
             other => debug_assert!(false, "{other:?} is not a pack command"),
         }
     }

@@ -3,7 +3,7 @@ zd-boulder	whole	1
 zd-diagonal	whole	1
 zd-door	whole	1
 zd-door-locked	whole	1
-zd-down	differs Square	0
+zd-down	whole	2
 zd-down-pit	whole	1
 zd-engulfed	whole	3
 zd-engulfed-1	whole	5

@@ -11,6 +11,7 @@ use crate::attributes::Attr;
 use crate::elements::{ErodeType, EF_GREASE, EF_VERBOSE};
 use crate::end::Killer;
 use crate::events::GameEvent;
+use crate::question::{PendingQuestion, PositionPurpose};
 use crate::trap::parts::Part;
 use crate::world::{maybe_half_phys, say, SimulationWorld};
 
@@ -29,7 +30,23 @@ impl SimulationWorld {
     /// passes all the same, and it may crumble.
     // C: part of `study_book` (spell.c)
     pub(crate) fn book_too_hard(&mut self, book: ItemId, events: &mut Vec<GameEvent>) {
+        let asked = self.pending.is_some(); // by someone else
         let gone = self.cursed_book(book, events);
+        if let (false, Some(PendingQuestion::Position(q))) = (asked, &mut self.pending) {
+            q.purpose = PositionPurpose::TeleportByBook(book); // C is inside `getpos`
+            return;
+        }
+        self.book_too_hard_after(book, gone, events);
+    }
+
+    /// What follows what the book did to her; `gone`: it is destroyed.
+    // C: part of `study_book` (spell.c)
+    pub(crate) fn book_too_hard_after(
+        &mut self,
+        book: ItemId,
+        gone: bool,
+        events: &mut Vec<GameEvent>,
+    ) {
         if self.ending.game.is_some() {
             return; // C: done() does not come back
         }

@@ -285,6 +285,23 @@ fn a_drowning_hero_chooses_where_she_teleports_to() {
     }
 }
 
+// F225. C: teleport.c dotele: the trap under the water sends her, not her power
+#[test]
+fn a_teleport_trap_in_the_pool_costs_her_no_hunger() {
+    let mut w = beside(Tile::Pool);
+    w.arena.actors[w.player_id].level = 12;
+    w.player_nutrition = 900;
+    w.set_option("paranoid_confirmation:none");
+    grant(&mut w, Prop::Teleport);
+    grant(&mut w, Prop::TeleportControl);
+    set_trap(&mut w, east(), TrapType::Teleport);
+    w.level.traps.get_mut(&east()).unwrap().tseen = true;
+    walk_east(&mut w);
+    act(&mut w, ActionAst::Answer(Reply::Position(at(10, 7))));
+    assert_eq!(w.hero_coord(), at(10, 7));
+    assert_eq!(w.player_nutrition, 900);
+}
+
 // C: trap.c:5132 drown goes on when she is still in the water
 #[test]
 fn a_drowning_hero_who_escapes_the_question_crawls_or_drowns() {

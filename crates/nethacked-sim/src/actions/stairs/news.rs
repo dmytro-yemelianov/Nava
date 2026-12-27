@@ -50,6 +50,7 @@ impl SimulationWorld {
             crate::end::more_experienced(&mut self.progress, difficulty, 0);
             self.newexplevel(events);
         }
+        self.save_currentstate();
         self.notice_mon_on();
         self.notice_all_mons(true, events);
         self.print_level_annotation(events);
@@ -82,19 +83,25 @@ impl SimulationWorld {
         }
     }
 
-    /// She comes to Gehennom from outside it: the Valley's lines. That she has been past the
-    /// Valley (C `u.uevent.gehennom_entered`) is `dunlev_ureached` of Gehennom.
+    /// She comes to Gehennom from outside it: the Valley's lines. Below the Valley she has
+    /// passed its stairs by, and they no longer ask.
     // C: do.c goto_level
     fn enters_gehennom(&mut self, left: &Left, events: &mut Vec<GameEvent>) {
-        if self.in_hell(left.uz0) || !self.at_level(self.dungeon.topology.valley_level) {
-            return;
+        let valley = self.at_level(self.dungeon.topology.valley_level);
+        let inhell = self.in_hell(self.u_uz());
+        if !self.in_hell(left.uz0) && inhell {
+            if valley {
+                say(events, Messages::arrive_at_valley(self.locale));
+                say(events, Messages::odor_of_burnt_flesh(self.locale));
+                if let Some(hear) = self.you_hear() {
+                    say(events, &Messages::hear_groans_and_moans(hear, self.locale));
+                }
+            }
+            self.record_achievement(ACH_HELL as i8); // reached Gehennom
         }
-        say(events, Messages::arrive_at_valley(self.locale));
-        say(events, Messages::odor_of_burnt_flesh(self.locale));
-        if let Some(hear) = self.you_hear() {
-            say(events, &Messages::hear_groans_and_moans(hear, self.locale));
+        if inhell && !valley {
+            self.plight.uevent.gehennom_entered = true;
         }
-        self.record_achievement(ACH_HELL as i8); // reached Gehennom
     }
 
     /// The messages and events of a special place.

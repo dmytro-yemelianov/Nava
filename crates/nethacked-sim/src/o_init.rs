@@ -284,9 +284,8 @@ impl SimulationWorld {
                 // Wisdom has no line to say
                 self.exercise(Attr::Wis, true, &mut Vec::new());
             }
-            // could affect price of unpaid gems; the starting kit is known
-            // before C's moveloop, the final disclosure after gameover
-            // not modelled: program_state.in_moveloop (M8)
+            // could affect price of unpaid gems; the final disclosure comes after gameover, and
+            // C's test of in_moveloop leaves out the starting kit, when nobody has a bill
             if class == ItemClass::Gem && self.game_end().is_none() {
                 self.gem_learned(i32::from(idx.0), &mut Vec::new());
             }

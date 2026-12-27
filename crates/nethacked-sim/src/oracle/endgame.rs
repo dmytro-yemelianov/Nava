@@ -26,6 +26,7 @@ pub(super) fn endgame_line(w: &mut SimulationWorld, line: &StateLine) -> Option<
     event.uheard_tune = n("uheard") as u8;
     event.uopened_dbridge = n("uopened") != 0;
     event.ascended = n("ascended") != 0;
+    event.gehennom_entered = n("gehennom") != 0;
     w.plight.udg_cnt = n("udg_cnt") as u32;
     w.gods.ublesscnt = n("ublesscnt") as i32;
     w.gods.ugangr = n("ugangr") as i32;

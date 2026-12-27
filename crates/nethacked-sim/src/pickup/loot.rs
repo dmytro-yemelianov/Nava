@@ -179,7 +179,13 @@ impl SimulationWorld {
                 continue;
             }
             match self.do_loot_cont(cobj, conts.as_slice(), (alone, took), events) {
-                Looted::Asked => return,
+                Looted::Asked => {
+                    if !matches!(self.pending, Some(PendingQuestion::Loot(_))) {
+                        // the lock of this one, or its trap
+                        self.moveloop.loot_rest = Some((conts.collect(), took));
+                    }
+                    return;
+                }
                 Looted::Next(time) => took |= time,
                 Looted::Abort(time) => {
                     took |= time;
@@ -188,6 +194,26 @@ impl SimulationWorld {
             }
         }
         self.loot_done(took, events);
+    }
+
+    /// `answer` is of a lock or a trap; if `#loot` asked it, the containers after that one come
+    /// next, and all of it is one move.
+    // C: pickup.c doloot_core
+    pub(crate) fn then_loot_on(
+        &mut self,
+        answer: impl FnOnce(&mut Self) -> Vec<GameEvent>,
+    ) -> Vec<GameEvent> {
+        let energy = self.scheduler.hero_energy;
+        let mut events = answer(self);
+        if self.pending.is_some() {
+            return events;
+        }
+        if let Some((conts, took)) = self.moveloop.loot_rest.take() {
+            let spent = self.scheduler.hero_energy < energy;
+            self.scheduler.hero_energy = energy;
+            self.loot_next(conts, false, took || spent, &mut events);
+        }
+        events
     }
 
     /// The end of the command.
@@ -204,8 +230,6 @@ impl SimulationWorld {
 
     /// C `do_loot_cont(&cobj, cindex, ccount)`; `more` are the ones after it,
     /// `alone` is a `ccount` of 1.
-    // not modelled: the containers after a locked one, which its question
-    // forgets (M8)
     // C: pickup.c do_loot_cont
     fn do_loot_cont(
         &mut self,
@@ -328,6 +352,7 @@ impl SimulationWorld {
             changed: quantum_cat || cursed_mbag,
             used: quantum_cat,
             took,
+            auto: false,
             steps: Vec::new(),
         };
         let loss = match cursed_mbag {
@@ -352,23 +377,26 @@ impl SimulationWorld {
                 continue; // is_boh_item_gone
             }
             self.extract_self(item);
-            loss += self.mbag_item_gone(held, item, events);
+            loss += self.mbag_item_gone(held, item, false, events);
         }
         loss
     }
 
-    /// C `mbag_item_gone(held, item, FALSE)`: `item` is gone; what she owes.
+    /// C `mbag_item_gone(held, item, silent)`: `item` is gone; what she owes.
     // C: pickup.c mbag_item_gone
-    pub(super) fn mbag_item_gone(
+    pub(crate) fn mbag_item_gone(
         &mut self,
         held: bool,
         item: ItemId,
+        silent: bool,
         events: &mut Vec<GameEvent>,
     ) -> i64 {
-        let seen = self.arena.items[item].obj.dknown;
-        let (name, plural) = (self.doname_observe(item), self.is_plural(item));
-        let line = Messages::bag_item_gone(&name, plural, seen, self.blind(), self.locale);
-        say(events, &line);
+        if !silent {
+            let seen = self.arena.items[item].obj.dknown;
+            let (name, plural) = (self.doname_observe(item), self.is_plural(item));
+            let line = Messages::bag_item_gone(&name, plural, seen, self.blind(), self.locale);
+            say(events, &line);
+        }
         let mut loss = 0;
         let here = self.hero_coord();
         let shkp = self.shop_keeper(self.hero_rooms.ushops[0]);

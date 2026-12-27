@@ -104,6 +104,24 @@ impl SimulationWorld {
         }
     }
 
+    /// In the quest's dungeon no helm turns her alignment; the wish costs her the protection.
+    // C: part of do_wear.c accessory_or_armor_on
+    fn quest_refuses_helm(&mut self, obj: ItemId, events: &mut Vec<GameEvent>) -> bool {
+        let quest = self.dungeon.topology.qstart_level.dnum;
+        if self.otyp(obj) != Some(K::HELM_OF_OPPOSITE_ALIGNMENT) || quest != self.u_uz().dnum {
+            return false;
+        }
+        let [current, original] = self.gods.ualignbase;
+        let converted = current != original;
+        say(
+            events,
+            Messages::helm_refused_in_quest(converted, self.locale),
+        );
+        self.divine_protection = 0; // lose your god's protection
+        self.makeknown(K::HELM_OF_OPPOSITE_ALIGNMENT);
+        true
+    }
+
     /// C `accessory_or_armor_on(obj)`: the slot rules, then the armor goes
     /// on with its delay, or the accessory with its `_on`.
     // C: do_wear.c accessory_or_armor_on
@@ -123,7 +141,9 @@ impl SimulationWorld {
             let Some(mask) = self.canwearobj(obj, events) else {
                 return Ecmd::Ok;
             };
-            // not modelled: the helm of opposite alignment refused in the quest dungeon, "You narrowly avoid losing all chance at your goal." (M8)
+            if self.quest_refuses_helm(obj, events) {
+                return Ecmd::Time;
+            }
             mask
         } else {
             match self.accessory_on_checks(obj, kind, hand, events) {

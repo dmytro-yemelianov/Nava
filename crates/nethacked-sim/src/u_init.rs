@@ -79,6 +79,7 @@ impl SimulationWorld {
     // C's developers
     // C: allmain.c newgame
     pub(crate) fn newgame_end(&mut self) {
+        self.save_currentstate();
         self.notice_mon_on(); // now we can notice monsters
         self.moveloop.new_game = true;
     }

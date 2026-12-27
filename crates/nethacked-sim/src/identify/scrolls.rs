@@ -100,8 +100,6 @@ impl SimulationWorld {
 
     /// C `do_stinking_cloud(sobj, mention_stinking)` up to `getpos`. The
     /// question's one row is the scroll, which stays in the pack until then.
-    // not modelled: getpos_sethilite of display_stinking_cloud_positions, the
-    // squares the interface marks (M8)
     // C: read.c do_stinking_cloud
     fn do_stinking_cloud(&mut self, sobj: ItemId, mention_stinking: bool) {
         let prompt = Messages::cloud_where(mention_stinking, self.locale);

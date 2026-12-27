@@ -92,7 +92,13 @@ fn two_keepers_in_sight_are_told_apart_by_the_square_she_picks() {
         panic!("{:?}", w.pending);
     };
     assert_eq!(q.prompt, "Pay whom?");
-    assert_eq!((q.purpose, q.from), (PositionPurpose::Pay, w.hero_coord()));
+    assert_eq!(
+        (q.purpose, q.from),
+        (
+            PositionPurpose::PayWhom { one_by_one: false },
+            w.hero_coord()
+        )
+    );
     let told = said(&w.step_player_action(ActionAst::Answer(Reply::Position(floor))));
     assert_eq!(told, ["There is no one there to receive your payment."]);
 }

@@ -81,6 +81,19 @@ impl Messages {
         }
     }
 
+    /// C `slip_or_trip`: the pronoun of the thing that was just named.
+    pub fn trip_named(one: bool, halluc: bool, locale: Locale) -> &'static str {
+        match (locale, one) {
+            (Locale::En, true) => "it",
+            (Locale::En, false) if halluc => "they",
+            (Locale::En, false) => "them",
+            (Locale::Uk, true) if halluc => "воно",
+            (Locale::Uk, true) => "це",
+            (Locale::Uk, false) if halluc => "вони",
+            (Locale::Uk, false) => "них",
+        }
+    }
+
     /// C `slip_or_trip`: `You("trip over %s.", what)`.
     pub fn trip_over(what: &str, locale: Locale) -> String {
         match locale {

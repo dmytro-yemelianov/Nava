@@ -113,10 +113,10 @@ impl SimulationWorld {
                 });
             }
             MenuCmd::LookHere => {
-                let lines = self.look_here(0, Default::default(), events);
+                let (at, lines) = self.dolook(events);
                 if !lines.is_empty() {
                     let title = String::new();
-                    events.push(GameEvent::Page { title, lines });
+                    events.insert(at, GameEvent::Page { title, lines });
                 }
             }
             _ => self.ask_spell_to_cast(events),

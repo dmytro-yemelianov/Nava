@@ -77,7 +77,7 @@ impl SimulationWorld {
         for chain in &chains {
             self.restobjchn(chain, false, &mut read);
         }
-        self.rest_engravings(now);
+        self.rest_engravings();
         self.monsters_settle(&fmon);
         for dam in &mut self.level.damagelist {
             dam.when += read.elapsed;
@@ -151,17 +151,6 @@ impl SimulationWorld {
         // C: impossible("no old fruit?")
         if let Some(oldf) = oldfruit.list.iter().find(|f| f.fid == spe) {
             self.arena.items[otmp].enchantment = self.fruitadd(&oldf.name);
-        }
-    }
-
-    /// C `rest_engravings`: finished, and without the blanks before the text.
-    // C: engrave.c rest_engravings
-    fn rest_engravings(&mut self, now: i64) {
-        for ep in self.level.engravings.values_mut() {
-            for text in [&mut ep.text, &mut ep.remembered_text] {
-                *text = text.trim_start_matches(' ').to_string();
-            }
-            ep.engr_time = now;
         }
     }
 

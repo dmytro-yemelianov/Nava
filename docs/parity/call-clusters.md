@@ -6,7 +6,7 @@ The port work left, derived from the C call graph: each cluster is a group of un
 
 ## How it is derived
 
-- **Graph.** 1664 mechanics functions. 1533 are ported (`rust_src` is not empty) and 8 more are c_logic's own draw, message and prompt primitives (`You`, `yn_function`, ...): both are fixed points that cut the graph. 123 unported functions remain, with 67 calls among them.
+- **Graph.** 1664 mechanics functions. 1534 are ported (`rust_src` is not empty) and 8 more are c_logic's own draw, message and prompt primitives (`You`, `yn_function`, ...): both are fixed points that cut the graph. 122 unported functions remain, with 65 calls among them.
 - **Clusters.** Strongly connected parts first: 0 with more than one function ( functions); a part above the slice size is cut by file, then into callee-first runs. Then a group called from one group only joins it; then groups that call each other in the same file join; then what is left of a file packs in source order, one milestone hint at a time. No merge goes above the slice size; a single function above it is a cluster of its own.
 - **Slice size.** The median engine slice of the M2, M3, M4, M5A, M5B, M5C, M6A, M6B, M6B, M6C, M7A, M7B, M7C, M8A, M8B and M8C plans (below): at most 14 functions and 822 C lines (`end - line`). Draws and messages are shown, not capped.
 - **Milestone.** Through the parity rows that cite a cluster's functions in their C column (the earliest open milestone among them; a row's milestone comes from the roadmap's exit criteria and scope, rules in the script). Else the roadmap's scope by file (the `.c` files the scope names, and those a ruled parity section names), else by area (`monsters` M5, `levelgen` M6c, `hero` M7). Else unassigned, with the first milestone that calls it.
@@ -211,10 +211,10 @@ Unassigned clusters are split by the first milestone that calls them, directly o
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | M5 Living monsters | 1 | 1 | 76 | 0 | 2 | 0 | 0 | 1 |
 | M7 Content breadth | 3 | 3 | 24 | 2 | 1 | 0 | 2 | 1 |
-| M8 Text, flavor and meta | 5 | 28 | 1672 | 3 | 22 | 1 | 4 | 0 |
+| M8 Text, flavor and meta | 5 | 27 | 1599 | 3 | 22 | 1 | 4 | 0 |
 | unassigned, first called from M8 | 3 | 8 | 390 | 0 | 8 | 0 | 0 | 0 |
 | unassigned, first called from no milestone | 26 | 83 | 4601 | 28 | 128 | 0 | 0 | 0 |
-| all | 38 | 123 | 6763 | 33 | 161 | | | |
+| all | 38 | 122 | 6690 | 33 | 161 | | | |
 
 ## Calls against the milestone order
 
@@ -222,7 +222,7 @@ Calls from a cluster into a cluster of a later milestone, or into an unassigned 
 
 | From | Into | Calls | Calling clusters | Called clusters |
 |---|---|---:|---:|---:|
-| M8 | unassigned | 20 | 3 | 3 |
+| M8 | unassigned | 19 | 3 | 3 |
 
 ## M5 — Living monsters
 
@@ -244,11 +244,11 @@ Calls from a cluster into a cluster of a later milestone, or into an unassigned 
 
 ## M8 — Text, flavor and meta
 
-5 clusters, 28 functions, 1672 C lines, 3 draws, 22 messages.
+5 clusters, 27 functions, 1599 C lines, 3 draws, 22 messages.
 
 | # | Functions | Lines | Draws | Msgs | Why | Parity rows | Later |
 |---|---|---:|---:|---:|---|---|---|
-| M8-01 | options.c: handler_autopickup_exception, handler_menu_colors, handler_msgtype, query_msgtype, add_menu_cmd_alias, doset, handle_add_list_remove | 531 | 0 | 3 | rows | flow-ui: O options; flow-ui: In-game options menu | U-01, U-03 |
+| M8-01 | options.c: handler_menu_colors, handler_msgtype, query_msgtype, add_menu_cmd_alias, doset, handle_add_list_remove | 458 | 0 | 3 | rows | flow-ui: O options; flow-ui: In-game options menu | U-01, U-03 |
 | M8-02 | questpgr.c: deliver_by_pline, com_pager_core | 166 | 1 | 1 | file | - | U-02 |
 | M8-03 | options.c: optfn_versinfo, handler_menustyle, handler_align_misc, handler_disclose, handler_menu_objsyms, handler_msg_window, handler_number_pad, handler_perminv_mode, handler_runmode, handler_whatis_filter, handler_versinfo, handler_windowborders, rejectoption, feature_alert_opts | 636 | 0 | 8 | file | - | U-01 |
 | M8-04 | mail.c: getmailstatus, md_stop, md_rush, newmail | 233 | 2 | 9 | file | - | - |

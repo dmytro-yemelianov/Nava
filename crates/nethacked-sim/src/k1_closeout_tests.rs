@@ -5,7 +5,7 @@
 //! dobuzz), gaze (mhitu.c gazemu), theft (steal.c steal) and spells
 //! (mcastu.c castmu). The draws are C's, from a tape.
 
-use nethacked_arena::{ActorId, ActorSex, Epri, ItemLocation, MApType};
+use nethacked_arena::{ActorId, ActorSex, ActorSpecies, Epri, ItemLocation, MApType};
 use nethacked_core::{peace::A_NONE, HungerState};
 use nethacked_data::{create_monster_record, ItemKindId, MonsterSpeciesId, RoleId};
 use nethacked_types::{Attack, AttackType, Buc, Coord, DamageType, Locale, Tile};
@@ -315,6 +315,39 @@ fn done_in_by_names_ghosts_priests_and_uniques_as_c() {
     ] {
         let mut w = world();
         let mon = spawn(&mut w, id, 1);
+        assert_eq!(killer(&mut w, mon), text);
+    }
+}
+
+// C: end.c done_in_by
+#[test]
+fn done_in_by_names_who_imitates_whom() {
+    let of = |id: MonsterSpeciesId| ActorSpecies::Vanilla(id.c_name().into());
+    for (cham, shape, text) in [
+        (
+            MonsterSpeciesId::DOPPELGANGER,
+            MonsterSpeciesId::GNOME,
+            "killed by a doppelganger imitating a gnome",
+        ),
+        (
+            MonsterSpeciesId::VAMPIRE,
+            MonsterSpeciesId::VAMPIRE_BAT,
+            "killed by a vampire in bat form",
+        ),
+        (
+            MonsterSpeciesId::VAMPIRE,
+            MonsterSpeciesId::FOG_CLOUD,
+            "killed by a vampire in fog cloud form",
+        ),
+        (
+            MonsterSpeciesId::DOPPELGANGER,
+            MonsterSpeciesId::MEDUSA,
+            "killed by a doppelganger imitating Medusa",
+        ),
+    ] {
+        let mut w = world();
+        let mon = spawn(&mut w, shape, 1);
+        w.arena.actors[mon].mon.cham = Some(of(cham));
         assert_eq!(killer(&mut w, mon), text);
     }
 }

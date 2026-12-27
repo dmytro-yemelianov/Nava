@@ -5,7 +5,7 @@ use nethacked_data::mondata::is_human;
 use nethacked_data::props::intrinsic::{FROMOUTSIDE, INTRINSIC};
 use nethacked_data::{ItemKindId as K, Prop};
 use nethacked_i18n::{Contentment, HeroGlow, Messages, PrayerLine, ProgressGift};
-use nethacked_types::{Alignment, BranchId, Buc};
+use nethacked_types::{Alignment, Buc};
 use serde::Serialize;
 
 use crate::attack_state::PlnMsg;
@@ -293,9 +293,8 @@ impl SimulationWorld {
     /// nor been past the Valley of the Dead, nor had both hints.
     // C: part of `pleased` (pray.c)
     fn tune_left(&self) -> bool {
-        let below = &self.dungeon.dungeons[BranchId::Gehennom as usize];
         let event = &self.plight.uevent;
-        !event.uopened_dbridge && below.dunlev_ureached <= 0 && event.uheard_tune < 2
+        !event.uopened_dbridge && !event.gehennom_entered && event.uheard_tune < 2
     }
 
     /// Case 3: takes 2 hints to get the music to enter the stronghold.

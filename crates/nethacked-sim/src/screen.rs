@@ -229,6 +229,7 @@ impl<'a> View<'a> {
             .or_else(|| self.unseen_layer(c))
             .or_else(|| self.sight_layer(c))
             .or_else(|| self.memory_layer(c))
+            .map(|cell| self.world.with_engraving(c, cell))
             .unwrap_or(Cell {
                 ch: ' ',
                 kind: CellKind::Blank,

@@ -32,7 +32,7 @@ fn every_set_apparxy_of_the_traces() {
 /// not have yet.
 fn unlike(t: &Trace, d: &CallDiff) -> Option<&'static str> {
     if hero_field(t, d.event, "umonnum") != hero_field(t, d.event, "umonster") {
-        return Some("a polymorphed hero, whose form the trace's start does not give (M8)");
+        return Some("a polymorphed hero, whose form the trace's start does not give (card R1)");
     }
     None
 }
@@ -43,7 +43,7 @@ fn every_m_move_of_the_traces() {
         // call 7: C names the dwarf "bluebird of happiness"; that line alone
         let bluebird = |x: &Diff| x.text.contains("bluebird of happiness");
         if name == "walk-hallu" && d.call == 7 && d.diffs.iter().all(bluebird) {
-            return Some("rndmonnam, the names a hallucinating hero gives (M8)");
+            return Some("rndmonnam, the names a hallucinating hero gives (card R1)");
         }
         unlike(t, d)
     });

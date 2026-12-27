@@ -119,8 +119,8 @@ impl SimulationWorld {
     }
 
     /// The rows of `dospellmenu`.
-    // decided: C adds a column of turns in the debug mode, and tabs with `menu_tab_sep`: C's
-    // developers, other menu styles
+    // decided: C has a column of turns in the debug mode, and menu_tab_sep: C's developers, and
+    // the terminal, whose frontends lay the columns out
     // C: spell.c dospellmenu
     pub fn spell_rows(&self) -> Vec<QuestionRow> {
         let row = |i| {
@@ -222,7 +222,7 @@ impl SimulationWorld {
 
     /// The spells `dowizcast` offers: all there are.
     // C: part of spell.c dowizcast
-    #[allow(dead_code)] // the replay calls it; a player gets wizard mode in M8
+    #[allow(dead_code)] // the replay calls it; `#wizcast` is C's developers'
     pub(crate) fn wizcast_rows(&self) -> impl Iterator<Item = (K, &str)> {
         let books = K::SPE_DIG.obj_index().c_otyp()..K::SPE_BLANK_PAPER.obj_index().c_otyp();
         let kinds = books.filter_map(|n| ObjIdx::from_c_otyp(n)?.kind());
