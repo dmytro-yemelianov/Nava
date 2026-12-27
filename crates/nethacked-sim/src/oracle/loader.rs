@@ -219,6 +219,8 @@ pub(super) fn bare_world(t: &Trace) -> SimulationWorld {
     w.arena.actors.retain(|id, _| id == pid);
     w.arena.items.retain(|_, _| false);
     w.worn = Default::default();
+    // the kit's armor ended the nudist's conduct, which C's nudist has none of
+    w.progress.history.roleplay = stream_of(t).start.roleplay;
     // what the new game's first level was made with
     (w.births, w.ending.died) = Default::default();
     (w.mvflags, w.pack_mvflags) = Default::default();
