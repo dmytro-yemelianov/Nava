@@ -8,7 +8,6 @@ use nethacked_core::{ActionAst, Reply};
 use nethacked_i18n::{Locale, Messages};
 use nethacked_types::{Coord, Direction, ItemClass, RingHand, Skill};
 
-use super::super::Draw;
 use super::keys::{direction, Command};
 use crate::events::GameEvent;
 use crate::options::{PARANOID_CONFIRM, PARANOID_PRAY, PARANOID_QUIT};
@@ -354,17 +353,6 @@ pub(super) fn cursor_start(w: &SimulationWorld, said: &[String]) -> Coord {
     match hits && uwep.as_ref().is_some_and(is_pole) {
         true => w.pole_starts_at(),
         false => w.hero_coord(),
-    }
-}
-
-/// Debug mode asks which effect the throne has, in the place of the one drawn.
-// C: sit.c throne_sit_effect
-pub(super) fn chosen_throne(group: &[String], draws: &mut [Draw]) {
-    let effect = |d: &&mut Draw| d.site.contains("throne_sit_effect") && d.args == [13];
-    let line = group.iter().find_map(|g| g.strip_prefix("line "));
-    let chosen = line.and_then(|n| n.parse().ok()).filter(|n| *n != 0);
-    if let (Some(n), Some(draw)) = (chosen, draws.iter_mut().find(effect)) {
-        draw.result = n;
     }
 }
 
