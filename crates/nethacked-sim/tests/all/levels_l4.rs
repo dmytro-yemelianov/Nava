@@ -467,7 +467,7 @@ const LEFT: [(&str, &str, &str); 2] = [
         "Sam-strt",
         "mon 78 minvent",
         "C's `rknown` of the lacquered mail outlives `mpickobj`: `canseemon` reads the view of the \
-         level before, which the test has not (M8)",
+         level before, which the test has not",
     ),
 ];
 

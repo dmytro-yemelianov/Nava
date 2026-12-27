@@ -28,9 +28,9 @@ use objects::{num, show_at};
 /// wish's, and neither is the question for its name.
 const DUMP_SCRIPT: &str = "nhlua.c";
 const DUMP_QUESTION: &str = "Load which lua file?";
-/// Until M8 has the option `verbose`: C's `wiz_wish` turns it off for the
+/// C's `wiz_wish`, a debug command, turns the option `verbose` off for the
 /// wish, so C does not say this line and leaves a stack's total out of the
-/// next one (`unless_verbose`). The engine is always verbose.
+/// next one (`unless_verbose`). The engine's hero is verbose.
 const MAY_WISH: &str = "You may wish for an object.";
 
 /// See [`MAY_WISH`].

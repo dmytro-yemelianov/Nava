@@ -285,7 +285,7 @@ fn a_wizard_is_told_of_every_dungeon() {
     let mut w = hero();
     support_made::stand_at(&mut w, "oracle");
     let mut events = Vec::new();
-    w.print_dungeon(false, &mut 0, &mut 0, &mut events);
+    w.print_dungeon(&mut events);
     let lines = pack_hero::lines(&events);
     let doom = &w.dungeon.dungeons[0];
     let first = format!("The Dungeons of Doom: levels 1 to {}", doom.num_dunlevs);

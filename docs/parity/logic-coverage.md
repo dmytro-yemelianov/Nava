@@ -9,7 +9,7 @@ Referenced is not the same as ported exactly.
 
 |  | Functions | Mechanics | Referenced | Tested |
 |---|---:|---:|---:|---:|
-| all | 5086 | 1664 | 1533 | 878 |
+| all | 5086 | 1664 | 1534 | 880 |
 
 ## By area
 
@@ -17,8 +17,8 @@ Referenced is not the same as ported exactly.
 |---|---:|---:|---:|---:|
 | combat | 251 | 169 | 169 | 109 |
 | hero | 229 | 90 | 89 | 36 |
-| interface | 1619 | 233 | 136 | 74 |
-| items | 1305 | 541 | 522 | 271 |
+| interface | 1619 | 233 | 137 | 75 |
+| items | 1305 | 541 | 522 | 272 |
 | levelgen | 572 | 125 | 116 | 38 |
 | monsters | 462 | 184 | 184 | 140 |
 | world | 648 | 322 | 317 | 210 |
@@ -101,7 +101,7 @@ Referenced is not the same as ported exactly.
 | o_init.c | items | 27 | 7 | 7 | 5 |
 | objects.c | items | 1 | 0 | 0 | 0 |
 | objnam.c | items | 87 | 9 | 7 | 2 |
-| options.c | interface | 224 | 34 | 14 | 7 |
+| options.c | interface | 224 | 34 | 15 | 8 |
 | pager.c | interface | 46 | 10 | 10 | 5 |
 | pickup.c | items | 66 | 32 | 28 | 19 |
 | pline.c | interface | 31 | 11 | 3 | 1 |
@@ -124,7 +124,7 @@ Referenced is not the same as ported exactly.
 | selvar.c | interface | 26 | 5 | 5 | 0 |
 | sfbase.c | interface | 111 | 0 | 0 | 0 |
 | sfstruct.c | interface | 17 | 1 | 0 | 0 |
-| shk.c | items | 138 | 47 | 47 | 32 |
+| shk.c | items | 138 | 47 | 47 | 33 |
 | shknam.c | items | 17 | 7 | 7 | 3 |
 | sit.c | items | 7 | 7 | 7 | 6 |
 | sounds.c | interface | 28 | 15 | 15 | 6 |

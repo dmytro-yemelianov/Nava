@@ -143,6 +143,7 @@ fn a_browse_question_shows_the_layers_and_what_was_detected() {
         ter_typ: 0x2f,
         monsters: vec![(at, w.player_id)],
         objects: vec![(at, obj)],
+        senses_monsters: false,
     };
     let ask = MagicAsk::Browse { view: view.clone() };
     w.ask_magic(ask, "Move the cursor.".into(), vec![]);
