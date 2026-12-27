@@ -14,6 +14,7 @@ use serde::{Deserialize, Serialize};
 use super::mattacku::Round;
 use crate::events::GameEvent;
 use crate::mhitm_ad::MhitmData;
+use crate::mon_types::MMove;
 use crate::mturn::flee::Reach;
 use crate::world::SimulationWorld;
 
@@ -22,10 +23,14 @@ use crate::world::SimulationWorld;
 pub struct AskerRest {
     /// The monster whose turn waits.
     pub(crate) mon: ActorId,
+    /// `mhitm_knockback`'s `knockdistance`: she has flown, and has still to land.
+    pub(crate) knocked: Option<i32>,
     /// `hitmu`'s locals.
     pub(crate) hit: Option<HitRest>,
     /// `mattacku`'s locals.
     pub(crate) round: Option<Round>,
+    /// `dochug`'s `status`, when `m_move` attacked and asked: the rest of the turn follows.
+    pub(crate) moving: Option<MMove>,
     /// `dochug`'s `inrange`, `nearby` and `scared`.
     pub(crate) reach: Option<Reach>,
     /// `dochugw`'s square of the monster before its turn, and whether the hero saw it then.
@@ -47,6 +52,8 @@ pub(crate) struct HitRest {
 pub(crate) enum HitStage {
     /// `mhitm_adtyping`.
     Typed,
+    /// `mhitm_knockback`.
+    Knocked,
     /// `mdamageu`.
     Damaged,
 }
@@ -58,16 +65,36 @@ impl SimulationWorld {
         !asked && self.turn_asks() && !self.monster_asks() && self.attack.mon_moving
     }
 
-    /// The place for the locals of the frames of `mon`'s turn.
+    /// The place for the locals of the frames of `mon`'s turn: a new one when the record at
+    /// hand is another monster's.
     pub(crate) fn asker_rest(&mut self, mon: ActorId) -> &mut AskerRest {
-        let rest = self.attack.asker.get_or_insert(AskerRest {
+        let kept = self.attack.asker.take().filter(|a| a.mon == mon);
+        self.attack.asker.insert(kept.unwrap_or(AskerRest {
             mon,
+            knocked: None,
             hit: None,
             round: None,
+            moving: None,
             reach: None,
             chugw: None,
-        });
-        rest
+        }))
+    }
+
+    /// `dochug` stops after `m_move`, which came to `status` and in which `mon` attacked and
+    /// asked: whether it did. `asked`: a question waited before the move.
+    pub(crate) fn move_asks(&mut self, mon: ActorId, asked: bool, status: MMove) -> bool {
+        if asked {
+            return false;
+        }
+        if let Some(r) = self.monster_resume() {
+            r.moving = Some(status);
+            return true;
+        }
+        let asks = self.attack_asks(asked);
+        if asks {
+            self.asker_rest(mon).moving = Some(status);
+        }
+        asks
     }
 
     /// `dochug` stops after `mattacku`, which asked: whether it did.
@@ -101,7 +128,15 @@ impl SimulationWorld {
         if self.arena.actors.get(mon).is_none() {
             return false;
         }
+        if let Some(distance) = rest.knocked {
+            self.knocked_silly(mon, distance, events);
+        }
         let mut died = self.attacks_go_on(rest.hit, rest.round, mon, events);
+        if let Some(status) = rest.moving {
+            if !self.move_asks(mon, false, status) && !died && self.hero_in_play() {
+                died = self.dochug_moved(mon, status, events);
+            }
+        }
         if let Some(reach) = rest.reach {
             if self.turn_asks() {
                 self.chug_asks(mon, reach);

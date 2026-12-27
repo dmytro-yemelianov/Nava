@@ -427,8 +427,9 @@ impl SimulationWorld {
     ) -> MAttk {
         let mon = r.mon;
         if r.v.range2 {
-            // not modelled: Is_rogue_level, where monsters do not throw (no Rogue level)
-            self.thrwmu(mon, events);
+            if !self.is_rogue_level() {
+                self.thrwmu(mon, events);
+            }
             return MAttk::MISS;
         }
         let rec = &self.arena.actors[mon];

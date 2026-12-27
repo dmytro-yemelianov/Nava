@@ -79,7 +79,7 @@ impl std::ops::BitOr for MmFlags {
 }
 
 /// C `MMOVE_*` (hack.h:1322-1326): what `m_move`, `postmov` and `dog_move` return.
-#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
 pub enum MMove {
     /// `MMOVE_NOTHING`.
     #[default]

@@ -1,5 +1,5 @@
 //! The brief effects C draws over the map (display.c): they are events for the frontends,
-//! draw from no stream and leave the world as it is.
+//! draw at most from the display's own stream and leave the world as it is.
 
 use crate::events::{BriefGlyph, GameEvent};
 use crate::world::SimulationWorld;
@@ -51,19 +51,17 @@ impl SimulationWorld {
     /// C `flash_mon(mtmp)`: `mon` blinks into sight, seen or not.
     // C: mon.c flash_mon
     pub(crate) fn flash_mon(&self, mon: ActorId, events: &mut Vec<GameEvent>) {
-        let number = self.mdat(mon).and_then(|d| d.id).map(|i| i.0);
-        if let Some(number) = number {
-            let squares = vec![self.arena.actors[mon].coord];
-            let glyph = BriefGlyph::Monster(number);
-            events.push(GameEvent::BriefDrawn { glyph, squares });
+        if let Some(glyph) = self.brief_monster(self.mdat(mon)) {
+            self.flash_glyph_at(self.arena.actors[mon].coord, glyph, events);
         }
     }
 
     /// `throwit`'s picture of the thing where it breaks.
     // C: part of dothrow.c throwit
     pub(crate) fn flash_breaking(&self, obj: ItemId, at: Coord, events: &mut Vec<GameEvent>) {
-        if let Some(otyp) = self.otyp(obj) {
-            self.brief(at, BriefGlyph::Object(otyp.0), events);
+        // C draws the glyph whether or not she sees the square
+        if let Some(glyph) = self.brief_object(obj) {
+            self.brief(at, glyph, events);
         }
     }
 }
