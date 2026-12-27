@@ -253,7 +253,7 @@ impl SimulationWorld {
             &Messages::ray_hits(fltxt, &target, force, self.locale),
         );
         if self.vision.full_recalc {
-            self.vision_recalc(); // C: pline.c vpline
+            self.look_round(events); // C: pline.c vpline
         }
     }
 

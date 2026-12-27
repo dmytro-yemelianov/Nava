@@ -52,6 +52,15 @@ fn answered_here(
         Command::WizDetect => {
             actual.findit(&mut events);
         }
+        Command::Unknown(text) => events.push(GameEvent::LogMessage { text: text.clone() }),
+        Command::NoDirection { keys, trap, then } => {
+            for key in keys {
+                actual.no_direction(key, *trap, &mut events);
+            }
+            if let Some(action) = then {
+                events.extend(actual.step_player_action(action.clone()));
+            }
+        }
         Command::ToAstral => return Some(magic_keys::to_astral(actual)),
         // C: wizcmds.c wiz_level_change
         Command::LevelChange(level) => {
@@ -95,7 +104,7 @@ fn step(
             None
         }
         Command::WizCast(otyp) => {
-            let start = actual.begin_hero_action();
+            let start = actual.begin_hero_action(&mut events);
             if actual.dowizcast(otyp, &mut events) {
                 actual.scheduler.hero_act(NORMAL_SPEED);
             }

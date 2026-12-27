@@ -274,7 +274,7 @@ impl SimulationWorld {
             self.see_monsters(events); // allmain.c:457, 467
         }
         if self.vision.full_recalc {
-            self.vision_recalc(); // allmain.c:470
+            self.look_round(events); // allmain.c:470
         }
         self.m_everyturn_effect(self.player_id, events); // allmain.c:481
     }

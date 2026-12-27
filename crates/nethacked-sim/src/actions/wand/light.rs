@@ -39,13 +39,13 @@ impl SimulationWorld {
         }
         let gremlins = self.litroom_area(on, obj, blessed_effect, events);
         if moves_bc {
-            self.vision_recalc();
+            self.look_round(events);
             self.move_bc_in_place(false, events);
         }
         self.vision.full_recalc = true; // delayed vision recalculation
         if !gremlins.is_empty() {
             // can't delay vision recalc after all
-            self.vision_recalc();
+            self.look_round(events);
             for gremlin in gremlins.into_iter().rev() {
                 let dmg = self.rnd(5) as i32;
                 self.light_hits_gremlin(gremlin, dmg, events);
@@ -142,7 +142,7 @@ impl SimulationWorld {
         } else if self.is_art(obj, "ART_SUNSWORD") {
             vec![here]
         } else {
-            self.do_clear_area(here, if blessed { 9 } else { 5 })
+            self.do_clear_area(here, if blessed { 9 } else { 5 }, events)
         };
         let mut gremlins = Vec::new();
         for at in area {

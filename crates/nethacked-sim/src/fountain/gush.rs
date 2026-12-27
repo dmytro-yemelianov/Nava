@@ -14,7 +14,7 @@ impl SimulationWorld {
     pub(crate) fn dogushforth(&mut self, drinking: i32, events: &mut Vec<GameEvent>) {
         let mut madepool = 0;
         let here = self.hero_coord();
-        for at in self.do_clear_area(here, 7) {
+        for at in self.do_clear_area(here, 7, events) {
             self.gush(at, &mut madepool, events);
         }
         if madepool == 0 {

@@ -80,7 +80,7 @@ impl SimulationWorld {
         // seen even if this is one among multiple boulders
         let kludge = !self.blind() && !self.cansee(p.to);
         if kludge {
-            self.vision_recalc();
+            self.look_round(events);
             self.vision.cansee.insert(p.to);
         }
         if !self.flooreffects(p.obj, p.to, "fall", events) {

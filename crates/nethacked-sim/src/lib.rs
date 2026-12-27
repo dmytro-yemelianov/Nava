@@ -136,6 +136,7 @@ mod stubs;
 mod teleport;
 mod terrain;
 mod throw;
+mod tips;
 mod touch;
 mod trap;
 mod travel;

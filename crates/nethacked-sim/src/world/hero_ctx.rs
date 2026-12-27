@@ -104,6 +104,19 @@ pub struct MoveContext {
     /// to (a trap that asks where to go), until the answer pays that energy.
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub umoved: bool,
+    /// C `svc.context.tips`: a bit for each [`crate::tips::Tip`] told.
+    #[serde(skip_serializing_if = "super::is_zero_u32")]
+    pub tips: u32,
+    /// C `a11y.mon_notices_blocked`: she notices no monster while it is not 0.
+    #[serde(skip)]
+    pub mon_notices_blocked: u32,
+    /// The new game has not told yet of the monsters she sees first.
+    #[serde(skip)]
+    pub first_look: bool,
+    /// C `ga.already_found_flag` and `gd.did_nothing_flag`: `cmd_safety_prevention` told of
+    /// the prefix, for a search and for a rest (never saved).
+    #[serde(skip)]
+    pub prefix_told: [bool; 2],
 }
 
 /// C's statics of `spoteffects`, which keep it from the hero's square a second

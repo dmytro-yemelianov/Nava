@@ -6,8 +6,8 @@
 C's You_hear (pline.c:436) says nothing to a Deaf hero who is awake, says "You dream that you hear" to
 an unaware one and "You barely hear" under water. An i18n function of crates/nethacked-i18n/src whose
 English line opens `You hear`, `You barely hear` or `You dream that you hear` (or that calls `you_sense(Sense::Hear, ..)` or `you_hear(how, ..)`) is a hear line. A `Messages::` call of
-one from crates/nethacked-sim/src is fine only in a function that calls `you_hear(` or tests both
-`deaf(` and one of `unaware(` and `hearing()`. scripts/hear-lines-allowed.txt (`<file> | <function> | <i18n function>  # <owner>`)
+one from crates/nethacked-sim/src is fine only in a function that calls `you_hear(` or tests
+`deaf(`, one of `unaware(` and `hearing()`, and the option `acoustics`. scripts/hear-lines-allowed.txt (`<file> | <function> | <i18n function>  # <owner>`)
 holds the sites that stay; the comment is required, and an entry that matches nothing fails.
 --check exits 1 on a finding. Standard library only.
 """
@@ -63,8 +63,10 @@ def hear_functions(root):
 
 
 def hears(body):
-    """`hearing()` words the under-water and the dream form, so with a test of `deaf` it is C's `if (!Deaf) You_hear`."""
-    return "you_hear(" in body or ("deaf(" in body and ("unaware(" in body or "hearing()" in body))
+    """`hearing()` words the under-water and the dream form, so with a test of `deaf` and of the option `acoustics` it is
+    C's `if (!Deaf) You_hear`."""
+    tested = ("deaf(" in body or "Prop::Deaf" in body) and ("unaware(" in body or "hearing()" in body)
+    return "you_hear(" in body or (tested and "acoustics" in body)
 
 
 def find(root):
@@ -115,7 +117,7 @@ def main(argv=None):
             hit.add((f, fn, i18n))
             continue
         bad += 1
-        print(f"{f}:{line}: `{fn}` says {i18n} (a You_hear line) without `you_hear` or a test of `deaf` and `unaware`")
+        print(f"{f}:{line}: `{fn}` says {i18n} (a You_hear line) without `you_hear` or a test of `deaf`, `unaware` and `acoustics`")
     for key, has_comment in ok.items():
         if not has_comment:
             bad += 1

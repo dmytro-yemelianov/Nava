@@ -225,7 +225,7 @@ impl SimulationWorld {
             self.place_object(obj, at); // move rocks back on top
             if !self.does_block(at) {
                 self.unblock_point(at);
-                self.vision_recalc();
+                self.look_round(events);
             }
         }
     }

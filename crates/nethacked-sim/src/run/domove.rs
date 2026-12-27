@@ -164,8 +164,8 @@ impl SimulationWorld {
                 self.end_running(true);
                 break;
             }
-            let start = self.begin_hero_action();
             let mut turn = Vec::new();
+            let start = self.begin_hero_action(&mut turn);
             self.lookaround(u, &mut turn);
             if self.moveloop.multi > 0 {
                 if self.moveloop.multi < COLNO as u32 {

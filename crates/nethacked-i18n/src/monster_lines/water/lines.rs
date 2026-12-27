@@ -139,8 +139,6 @@ pub enum LiquidLine {
     IceShifts,
     /// C `spoteffects` (hack.c:3407).
     IceBreaks,
-    /// C `handle_tip` (hack.c:1867).
-    SwimTip,
     /// C `Amulet_off` (do_wear.c:1123).
     InhaleWater,
     /// C `Amulet_off` (do_wear.c:1131).
@@ -163,7 +161,7 @@ pub enum LiquidLine {
 
 /// C's text and the Ukrainian one, in the order of [`LiquidLine`].
 #[rustfmt::skip] // one line per text
-const LIQUIDLINES: [(&str, &str); 41] = [
+const LIQUIDLINES: [(&str, &str); 40] = [
     ("You sink like a rock.", "Ви тонете, як камінь."),
     ("You sink like the Titanic.", "Ви тонете, як «Титанік»."),
     ("You rust!", "Ви іржавієте!"),
@@ -195,7 +193,6 @@ const LIQUIDLINES: [(&str, &str); 41] = [
     ("The ice seems very soft and slushy.", "Лід здається дуже м'яким і талим."),
     ("You feel the ice shift beneath you!", "Ви відчуваєте, як лід рухається під вами!"),
     ("The ice, is gonna BREAK!", "Лід зараз ТРІСНЕ!"),
-    ("(Tip: use 'm' prefix to step in if you really want to.)", "(Порада: префікс 'm' дає ступити туди, якщо ви справді хочете.)"),
     ("You suddenly inhale an unhealthy amount of water!", "Ви раптом вдихаєте нездорову кількість води!"),
     ("You are breathing poison gas!", "Ви дихаєте отруйним газом!"),
     ("You crash into some iron bars.  Ouch!", "Ви врізаєтеся в залізні ґрати.  Ой!"),

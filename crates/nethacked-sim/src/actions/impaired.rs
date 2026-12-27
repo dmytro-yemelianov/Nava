@@ -7,6 +7,8 @@ use nethacked_types::{Coord, Direction};
 
 use crate::events::GameEvent;
 use crate::mdeath::sticks;
+use crate::monmove::isok;
+use crate::trap::pits::xytodir;
 use crate::world::{say, SimulationWorld};
 
 /// C `dirs_ord[]` (decl.c:81): the four orthogonal ways first.
@@ -64,11 +66,25 @@ impl SimulationWorld {
 
     /// C `move_out_of_bounds(x, y)`: the step leaves the map. The `F`
     /// prefix fights the edge instead (`handle_melee_attack`).
-    // not modelled: the option `mention_walls`, off, and its line (M8)
     // C: hack.c move_out_of_bounds
-    pub(super) fn move_out_of_bounds(&mut self) -> Vec<GameEvent> {
+    pub(super) fn move_out_of_bounds(&mut self, (x, y): (i32, i32)) -> Vec<GameEvent> {
+        let mut events = Vec::new();
+        if self.options.mention_walls {
+            let here = self.hero_coord();
+            let (ux, uy) = (here.x as i32, here.y as i32);
+            // as far as possible diagonally only in the very corner, else
+            // the cardinal way that has reached its limit
+            let (dx, dy) = match (x - ux, y - uy) {
+                (_, dy) if dy != 0 && isok(x, uy).is_some() => (0, dy),
+                (dx, _) if dx != 0 && isok(ux, y).is_some() => (dx, 0),
+                way => way,
+            };
+            if let Some(dir) = xytodir(dx, dy) {
+                say(&mut events, &Messages::gone_as_far(dir, self.locale));
+            }
+        }
         self.nomul();
-        Vec::new() // C context.move = 0: no time passes
+        events // C context.move = 0: no time passes
     }
 
     /// C `escape_from_sticky_mon(x, y)`: a hero held by `u.ustuck` steps

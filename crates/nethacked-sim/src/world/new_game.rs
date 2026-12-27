@@ -148,6 +148,7 @@ impl SimulationWorld {
     /// What follows the empty world: the first level, the pet and the hero's things.
     // C: allmain.c newgame
     fn newgame(&mut self, player_id: ActorId, config: &CharacterConfig) {
+        self.notice_mon_off();
         self.role_init();
         self.init_umonster();
         self.newgame_level(player_id);

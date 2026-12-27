@@ -182,6 +182,10 @@ pub enum ActionAst {
         energy: u32,
     },
     CancelZapSelection,
+    /// `z` of a wand that needs a direction and got none (C `dozap` when its `getdir` fails).
+    ZapNowhere {
+        item_index: u32,
+    },
     Wait,
     Pray,
     /// A spell at a square (C `throwspell`'s `getpos`).

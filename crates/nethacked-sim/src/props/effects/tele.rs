@@ -294,7 +294,8 @@ impl SimulationWorld {
         self.update_player_regions();
         self.see_monsters(events);
         self.nomul();
-        self.vision_recalc(); // vision before effects
+        self.notice_mon_off();
+        self.look_round(events); // vision before effects
         if flags.is_teleport && self.options.verbose {
             say(events, Messages::materialize(c == old, self.locale));
         }
@@ -310,7 +311,10 @@ impl SimulationWorld {
         self.spoteffects(old, c, events);
         if self.ending.game.is_none() {
             self.invocation_message(events);
+            self.notice_mon_on();
             self.notice_all_mons(true, events);
+        } else {
+            self.notice_mon_on();
         }
     }
 

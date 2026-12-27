@@ -2,14 +2,14 @@
 //! words, the prompts and refusals of the command arms, the greetings and
 //! the blind look.
 
+mod directions;
 mod menus;
 mod underfoot;
 mod welcome;
-use menus::command_help_uk_menus;
-use underfoot::command_help_uk_underfoot;
-
 use crate::{t_align, Locale, Messages};
+use menus::command_help_uk_menus;
 use nethacked_types::Alignment;
+use underfoot::command_help_uk_underfoot;
 
 /// C `read_engr_at`: a period after the text unless it ends in `.`, `!` or `?`.
 pub(crate) fn engraving_stop(text: &str) -> &'static str {

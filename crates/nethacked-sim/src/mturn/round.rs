@@ -126,7 +126,7 @@ impl SimulationWorld {
             *somebody_can_move = true;
         }
         if self.vision.full_recalc {
-            self.vision_recalc(); // vision!
+            self.look_round(events); // vision!
             self.newsym_monsters_in_view(); // before the Planes' clouds move
         }
         // reset obj bypasses before next monster moves
@@ -266,7 +266,7 @@ impl SimulationWorld {
     fn m_calcdistress(&mut self, mon: ActorId, events: &mut Vec<GameEvent>) {
         if self.mdat(mon).is_some_and(|d| d.speed == 0) {
             if self.vision.full_recalc {
-                self.vision_recalc();
+                self.look_round(events);
             }
             // C clears mon_moving before mcalcdistress: a death here is the
             // hero's (xkilled)

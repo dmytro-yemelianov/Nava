@@ -23,10 +23,6 @@ pub struct SkillTree {
     /// C `u.skill_record[0 .. u.skills_advanced]`: each advance, in order.
     #[serde(default)]
     pub record: Vec<Skill>,
-    /// C `svc.context.tips & (1 << TIP_ENHANCE)`: the `#enhance` tip was
-    /// shown, or the hero used `#enhance`.
-    #[serde(default)]
-    pub enhance_tip: bool,
 }
 
 impl SkillTree {

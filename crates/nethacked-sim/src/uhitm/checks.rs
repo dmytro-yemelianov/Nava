@@ -231,13 +231,17 @@ impl SimulationWorld {
             && !self.engulfing_u(mtmp)
     }
 
-    /// Whether `mtmp` is one she thinks twice about: a peaceful one, and she
-    /// has her wits about her.
+    /// Whether `mtmp` is one she thinks twice about: with `confirm`, a peaceful
+    /// one, and she has her wits about her.
     // C: uhitm.c attack_checks
     fn gives_pause(&self, mtmp: ActorId) -> bool {
         let m = &self.arena.actors[mtmp];
         let peaceful = m.is_peaceful || tame(m); // all tame monsters are also peaceful
-        peaceful && !self.confusion() && !self.hallucination() && !self.stunned()
+        self.options.confirm
+            && peaceful
+            && !self.confusion()
+            && !self.hallucination()
+            && !self.stunned()
     }
 
     /// C asks before the hero hits a peaceful monster she spots, while she is

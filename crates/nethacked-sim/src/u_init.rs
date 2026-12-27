@@ -72,7 +72,8 @@ pub(crate) fn spell_level(def: &ItemDef) -> u32 {
 }
 
 impl SimulationWorld {
-    /// The end of C `newgame` (allmain.c:827-850): the monsters the hero notices.
+    /// The end of C `newgame` (allmain.c:827-850): the monsters the hero notices,
+    /// which [`Self::start_session`] tells after the greeting.
     // not modelled: `com_pager` of the legacy text, an option off in the
     // engine (M8); `welcome` (allmain.c:843), the greeting, which the agent
     // gives (nethacked-agent session.rs `welcome`)
@@ -80,7 +81,8 @@ impl SimulationWorld {
     // mode reads (M8)
     // C: allmain.c newgame
     pub(crate) fn newgame_end(&mut self) {
-        self.notice_all_mons(true, &mut Vec::new());
+        self.notice_mon_on(); // now we can notice monsters
+        self.move_ctx.first_look = true;
     }
 
     /// An empty pack, the kits of the role and the race and the gold, then the attributes.

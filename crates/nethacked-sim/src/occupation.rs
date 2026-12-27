@@ -125,11 +125,11 @@ impl SimulationWorld {
         self.stoned_left() != 0 || self.slimed_left() != 0 || self.strangled() || sick
     }
 
-    /// C `cmd_safety_prevention` with `flags.safe_wait` and
-    /// `iflags.cmdassist` on, their defaults: a command neither forced by
+    /// C `cmd_safety_prevention`: with `safe_wait`, a command neither forced by
     /// the `m` prefix (`menu_requested`) nor counted is refused while a
     /// monster that may hit stands next to the hero or a deadly illness
-    /// runs. The line is a `Norep`; the refused command takes no time.
+    /// runs. The line is a `Norep`, which tells of the prefix once without
+    /// `cmdassist`; the refused command takes no time.
     // C: do.c cmd_safety_prevention
     pub(crate) fn cmd_safety_prevention(
         &mut self,
@@ -137,18 +137,21 @@ impl SimulationWorld {
         menu_requested: bool,
         events: &mut Vec<GameEvent>,
     ) -> bool {
-        if menu_requested || self.moveloop.multi != 0 {
-            return false;
+        let mut line = None;
+        if self.options.safe_wait && !menu_requested && self.moveloop.multi == 0 {
+            let told = &mut self.move_ctx.prefix_told[cmd as usize];
+            let hint = self.options.cmdassist || !std::mem::replace(told, true);
+            if self.monster_nearby() {
+                line = Some(Messages::safety_monster_nearby(cmd, hint, self.locale));
+            } else if self.danger_uprops() {
+                line = Some(Messages::safety_danger(cmd, self.locale));
+            }
         }
-        let line = if self.monster_nearby() {
-            Messages::safety_monster_nearby(cmd, self.locale)
-        } else if self.danger_uprops() {
-            Messages::safety_danger(cmd, self.locale)
-        } else {
-            return false;
-        };
-        self.norep(events, line);
-        true
+        match line {
+            Some(line) => self.norep(events, line),
+            None => self.move_ctx.prefix_told[cmd as usize] = false,
+        }
+        line.is_some()
     }
 
     /// The first lines of C `dosearch` and `donull`: `cmd_safety_prevention`
@@ -221,7 +224,7 @@ impl SimulationWorld {
     // C: allmain.c moveloop_core
     fn occupation_turn(&mut self) -> Vec<GameEvent> {
         let mut events = Vec::new();
-        let start = self.begin_hero_action();
+        let start = self.begin_hero_action(&mut events);
         let going = match self.moveloop.occupation {
             Some(Occupation::Eating(_)) => self.eatfood(&mut events),
             Some(Occupation::Searching) => {

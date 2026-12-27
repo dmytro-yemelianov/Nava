@@ -190,7 +190,7 @@ impl SimulationWorld {
             from,
             to: trap,
         });
-        self.vision_recalc();
+        self.look_round(events);
         self.check_leash(from, events);
         self.put_bc_back(dragged, events);
         // marking the trap unseen forces dotrap() to treat it like a new

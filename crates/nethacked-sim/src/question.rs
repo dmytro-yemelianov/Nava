@@ -36,6 +36,7 @@ mod climb;
 mod direction;
 mod feature;
 mod getobj;
+mod help_dir;
 mod identify;
 mod items;
 mod lift;
@@ -304,6 +305,10 @@ impl SimulationWorld {
                 self.move_ctx.picked = Default::default();
                 Reply::Position(at)
             }
+            Reply::Text(key) => match self.helped_to_a_direction(&key) {
+                Some(events) => return events,
+                None => Reply::Text(key),
+            },
             reply => reply,
         };
         match self.pending {

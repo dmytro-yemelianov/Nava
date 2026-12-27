@@ -37,7 +37,7 @@ impl SimulationWorld {
         if self.ending.game.is_some() {
             return; // C does not come back from the hero's death
         }
-        self.vision_recalc(); // unblock_point of the doorway with it
+        self.look_round(events); // unblock_point of the doorway with it
         let castle = self.Is_stronghold();
         if castle {
             self.plight.uevent.uopened_dbridge = true;

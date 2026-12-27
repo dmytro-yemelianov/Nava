@@ -41,7 +41,7 @@ impl SimulationWorld {
         self.obj_ice_effects(at, false);
         self.unearth_objs(at, events);
         if self.plight.uinwater {
-            self.vision_recalc();
+            self.look_round(events);
         }
         let here = at == self.hero_coord();
         if self.cansee(at) || here {

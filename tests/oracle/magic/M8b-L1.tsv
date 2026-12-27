@@ -26,7 +26,7 @@ l1b-stair	stub do_look	0
 l1b-stone	stub do_look	0
 l1b-supp	stub dowhatis	0
 l1b-supp-fence	stub dowhatis	0
-l1b-swallowed	differs Draw	0
+l1b-swallowed	stub do_look	10
 l1b-tame	stub dowhatis	0
 l1b-terrain-view	differs Message	0
 l1b-throne	stub do_look	0

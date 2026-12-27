@@ -1,7 +1,7 @@
 i1-adjust	unplayed command 0: key "#" ["ext adjust", "yn b", "yn z"] has no action in replay_turns
 i1-autoquiver	differs Draw	0
 i1-autoquiver-nothing	differs Message	0
-i1-autoquiver-off	stub help_dir	0
+i1-autoquiver-off	differs Draw	0
 i1-disc-a	unplayed command 0: key "\\" has no action in replay_turns
 i1-disc-c	unplayed command 0: key "\\" has no action in replay_turns
 i1-disc-o	unplayed command 0: key "\\" has no action in replay_turns

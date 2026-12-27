@@ -31,7 +31,7 @@ use keys::{
     answers_after, asked_replies, cursor_moved, cursor_reply, group_action, is_answer, is_prefix,
     is_setup, picked, travel_action, travel_picking, Command,
 };
-use pages::{compared, shows_a_page, shows_a_passage, ATTRIBUTES};
+use pages::{compared, helps_to_a_direction, shows_a_page, shows_a_passage, ATTRIBUTES};
 use play::play;
 use setup::{ends_at_die, looked, set_up, told_of_her_load};
 
@@ -170,6 +170,15 @@ impl Turns {
             self.cursor = Some(self.group.len());
             return;
         }
+        // C: getpos.c getpos, which a key that is none of its own ends as Escape does
+        if m.starts_with("Unknown direction: ") && m.ends_with(" (aborted).") && self.cursor_moves()
+        {
+            self.group.push("key \\e".to_string());
+            return;
+        }
+        if m == "Done." && self.cursor.is_some() {
+            return; // C: getpos.c getpos, after that key
+        }
         let travel = travel_picking(&self.group) && !self.msgs.is_empty();
         if travel || self.cursor_moves() || m.starts_with("(For instructions type a '") {
             return;
@@ -189,7 +198,7 @@ impl Turns {
     /// Notes a line of a window that is a page's.
     fn note_window(&mut self, line: &str, menu: bool) {
         let line = line.trim_end();
-        self.enlightened |= menu && line.ends_with(ATTRIBUTES);
+        self.enlightened |= menu && line.ends_with(ATTRIBUTES) || helps_to_a_direction(line);
         let novel = self.draws.last().is_some_and(|d| shows_a_passage(&d.site));
         let shown = self.enlightened || novel || shows_a_page(&self.group, menu);
         if !self.touched.outlived && shown && compared(line) {

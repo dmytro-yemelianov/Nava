@@ -10,6 +10,7 @@ use nethacked_i18n::Messages;
 use nethacked_types::{Skill, SkillLevel};
 
 use crate::events::GameEvent;
+use crate::tips::Tip;
 use crate::weapon::{is_ammo, weapon_type, WeaponObj};
 use crate::world::{say, SimulationWorld};
 
@@ -151,16 +152,7 @@ impl SimulationWorld {
     // C: weapon.c give_may_advance_msg
     fn give_may_advance_msg(&mut self, skill: Option<Skill>, events: &mut Vec<GameEvent>) {
         say(events, &Messages::may_advance(skill, self.locale));
-        self.handle_tip_enhance(events);
-    }
-
-    /// The `#enhance` tip, once (C's `tips` option is on).
-    // C: hack.c handle_tip (TIP_ENHANCE)
-    fn handle_tip_enhance(&mut self, events: &mut Vec<GameEvent>) {
-        if !self.hero.skills.enhance_tip {
-            self.hero.skills.enhance_tip = true;
-            say(events, Messages::enhance_tip(self.locale));
-        }
+        self.handle_tip(Tip::Enhance, events);
     }
 
     /// The weapon skill slots gained or lost between experience levels
@@ -219,7 +211,7 @@ impl SimulationWorld {
     pub(crate) fn enhance(&mut self, skill: Skill) -> Vec<GameEvent> {
         let mut events = Vec::new();
         // player knows about #enhance, don't show tip anymore
-        self.hero.skills.enhance_tip = true;
+        self.no_tip_of(Tip::Enhance);
         if !can_advance(&self.hero.skills, skill) {
             return events;
         }

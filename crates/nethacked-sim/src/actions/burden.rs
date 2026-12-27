@@ -98,7 +98,6 @@ impl SimulationWorld {
 
     /// `dodown` where no stairs lead down: into the pit or the hole she
     /// stands beside.
-    // not modelled: flags.autodig, off (M8): use_pick_axe2(uwep) at (0,0,1)
     // C's jump through a hole asks Can_fall_thru and clamp_hole_destination,
     // but no hero gets there: `uescaped_shaft` answers for every hole she
     // sees, and `dotrap` makes both calls (fall_through).
@@ -108,6 +107,9 @@ impl SimulationWorld {
         let here = self.hero_coord();
         if self.uteetering_at_seen_pit(here) || self.uescaped_shaft(here) {
             self.dotrap(here, TOOKPLUNGE, events);
+            self.scheduler.hero_act(NORMAL_SPEED);
+        } else if let Some(pick) = self.autodig_tool() {
+            self.use_pick_axe2(pick, (0, 0, 1), events);
             self.scheduler.hero_act(NORMAL_SPEED);
         } else {
             let square = self.trap_at(here) == Some(TrapType::VibratingSquare);

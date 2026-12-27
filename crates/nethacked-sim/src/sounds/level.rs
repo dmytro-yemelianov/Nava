@@ -15,11 +15,11 @@ use crate::world::{say, SimulationWorld};
 impl SimulationWorld {
     /// C `dosounds()`: once a turn, the sounds of the level's special rooms, each by its own
     /// chance; the first that is heard ends the turn's sounds.
-    // not modelled: the option `acoustics`, on (the options, M8);
-    // Soundeffect, a sound library's (M8)
+    // not modelled: Soundeffect, a sound library's (M8)
     // C: sounds.c dosounds
     pub fn dosounds(&mut self, events: &mut Vec<GameEvent>) {
-        if self.deaf() || self.plight.uswallow || self.plight.uinwater {
+        let deaf = self.deaf() || !self.options.acoustics;
+        if deaf || self.plight.uswallow || self.plight.uinwater {
             return;
         }
         let hallu = usize::from(self.hallucination());

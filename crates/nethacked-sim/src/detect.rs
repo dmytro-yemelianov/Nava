@@ -127,8 +127,8 @@ impl SimulationWorld {
 
     /// C `do_vicinity_map(sobj)`, clairvoyance: the hero senses what is around
     /// her. `sobj` is the book of the spell, `None` when it comes by itself.
-    // not modelled: show_glyph and docrt, the map is drawn every
-    // step; the option quick_farsight (M8)
+    /// The first, unlike the second, may pass with `quick_farsight`.
+    // not modelled: show_glyph and docrt, the map is drawn every step (T1)
     // C: detect.c do_vicinity_map
     pub(crate) fn do_vicinity_map(&mut self, sobj: Option<ItemId>, events: &mut Vec<GameEvent>) {
         let blessed = sobj.is_some_and(|id| self.arena.items[id].buc == Buc::Blessed);
@@ -141,6 +141,9 @@ impl SimulationWorld {
         let mut shown = BrowseView::default();
         for at in cols.flat_map(|x| rows.clone().map(move |y| Coord::new_unchecked(x, y))) {
             detected |= self.sense_spot(at, extended, &mut shown);
+        }
+        if sobj.is_none() && self.options.quick_farsight {
+            detected = false;
         }
         if !self.level.flags.hero_memory || unconstrained || detected {
             say(events, Messages::sense_surroundings(self.locale));
@@ -184,9 +187,7 @@ impl SimulationWorld {
                 self.observe_object(top);
             }
             shown.objects.push((at, top));
-            let tile = self.level.get_tile(at);
-            let covered = tile.is_pool() || tile.is_lava(); // covers_objects
-            detected = covered && old != Shown::Object(top);
+            detected = self.covers_objects(at) && old != Shown::Object(top);
             if self.level.flags.hero_memory {
                 self.level.remembered_unseen.remove(&at);
                 self.map_object(at, top);

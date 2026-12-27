@@ -43,7 +43,7 @@ impl SimulationWorld {
             | A::TwoWeapon | A::Throw { .. } | A::FireRefill { .. }
             | A::Enhance(_) => self.dispatch_worn(action, events),
             A::Quaff(_) | A::Read(_) | A::Cast { .. } | A::ZapWand { .. }
-            | A::ZapSelectedWand { .. } | A::CancelZapSelection | A::Wish(_) | A::Pray
+            | A::ZapSelectedWand { .. } | A::CancelZapSelection | A::ZapNowhere { .. } | A::Wish(_) | A::Pray
             | A::Sacrifice(_) | A::Rub(_) | A::Apply(_)
             | A::Dip { .. } | A::CastAt { .. } | A::CastAsk(_) | A::TurnUndead | A::Jump | A::KnownSpells
             | A::OfferHere | A::EngraveWith { .. }

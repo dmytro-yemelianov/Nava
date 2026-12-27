@@ -104,7 +104,7 @@ impl SimulationWorld {
                 let mut picks = picks.unwrap_or_default();
                 picks.dedup_by_key(|(row, _)| *row);
                 let conts = picks.into_iter().map(|(row, _)| conts[row]).collect();
-                self.loot_next(conts, false, &mut events);
+                self.loot_next(conts, true, false, &mut events);
             }
             LootStage::Do(run) => {
                 let key = match picks.as_deref() {
@@ -148,8 +148,8 @@ impl SimulationWorld {
         let (more, before) = (run.more.clone(), run.took);
         match self.loot_steps(run, events) {
             Looted::Asked => {}
-            Looted::Next(took) => self.loot_next(more, before || took, events),
-            Looted::Abort(took) => self.loot_next(Vec::new(), before || took, events),
+            Looted::Next(took) => self.loot_next(more, false, before || took, events),
+            Looted::Abort(took) => self.loot_next(Vec::new(), false, before || took, events),
         }
     }
 

@@ -79,6 +79,14 @@ pub(super) enum Command {
     LevelChange(u32),
     /// `#wizcast` (C `dowizcast`) of the spell picked in its menu.
     WizCast(ItemKindId),
+    /// A key that is no command: its line.
+    Unknown(String),
+    /// A command whose direction was answered with keys that are none, and what C still does.
+    NoDirection {
+        keys: Vec<String>,
+        trap: bool,
+        then: Option<ActionAst>,
+    },
     /// A command the engine does not have: C's function and the card that
     /// calls it ([`super::magic_keys`]).
     NotPorted(&'static str, &'static str),

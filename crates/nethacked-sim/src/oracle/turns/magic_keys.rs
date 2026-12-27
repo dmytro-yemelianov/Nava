@@ -24,7 +24,7 @@ pub(super) fn zap_direction(key: &str) -> Option<Direction> {
 }
 
 /// The index in the pack of the object of the answer `yn <letter>`.
-fn index_of(answer: Option<&&str>, world: &SimulationWorld) -> Option<usize> {
+pub(super) fn index_of(answer: Option<&&str>, world: &SimulationWorld) -> Option<usize> {
     let letter = answer?.strip_prefix("yn ")?;
     (world.invent().iter()).position(|id| world.inv_letter(*id).to_string() == letter)
 }

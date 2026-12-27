@@ -60,7 +60,7 @@ impl SimulationWorld {
             self.boulder_fills_pool(at, events);
             if pushing {
                 self.pushes_into(otmp, what, events);
-                if !self.blind() {
+                if self.options.verbose && !self.blind() {
                     say(events, FloorLine::NowCross.text(self.locale));
                 }
             }

@@ -419,7 +419,9 @@ impl AgentSession {
         }
         Ok(match ask_direction("zap", self.world().locale, answers)? {
             Some(dir) => zap(dir),
-            None => Plan::Act(ActionAst::CancelZapSelection),
+            None => Plan::Act(ActionAst::ZapNowhere {
+                item_index: index as u32,
+            }),
         })
     }
 }

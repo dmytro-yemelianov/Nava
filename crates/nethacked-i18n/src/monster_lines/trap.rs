@@ -207,8 +207,7 @@ impl Messages {
         }
     }
 
-    /// C `test_move` (hack.c:1034). Not shown yet: C needs `mention_walls`,
-    /// which the engine lacks.
+    /// C `test_move` (hack.c:1034), a line of `mention_walls`.
     pub fn cannot_pass_through_bars(locale: Locale) -> &'static str {
         match locale {
             Locale::En => "You cannot pass through the bars.",

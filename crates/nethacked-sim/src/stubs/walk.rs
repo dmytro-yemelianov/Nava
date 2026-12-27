@@ -9,19 +9,6 @@ use crate::events::GameEvent;
 use crate::world::SimulationWorld;
 
 impl SimulationWorld {
-    // C: cmd.c help_dir
-    pub(crate) fn help_dir(
-        &mut self,
-        sym: char,
-        spkey: u8,
-        msg: &str,
-        events: &mut Vec<GameEvent>,
-    ) -> bool {
-        self.entered_stub("help_dir");
-        let _ = (sym, spkey, msg, events);
-        false
-    }
-
     // C: do_wear.c better_not_take_that_off
     pub(crate) fn better_not_take_that_off(
         &mut self,
