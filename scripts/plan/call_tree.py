@@ -106,6 +106,8 @@ NO_CALL = {("gulpum", "snuff_lit"), ("gulpum", "Finish_digestion"), ("domonabili
            ("map_location", "engr_at"), ("doengrave", "make_blinded"),
            ("picking_lock", "picklock"), ("picking_at", "picklock"), ("dipfountain", "delobj"),
            ("l_obj_gc", "obj_extract_self"),
+           # splits through `getobj_split`, which is a tagged part of `getobj`
+           ("menudrop_split", "splitobj"),
            # C only compares the function's address there
            ("rhack", "do_reqmenu"), ("cmd_safety_prevention", "do_reqmenu"), ("handle_tip", "do_reqmenu"),
            ("parse", "do_repeat"), ("rhack", "do_repeat"),

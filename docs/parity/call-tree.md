@@ -10,16 +10,16 @@ Missing calls: observable (the callee or what it calls draws, prints or asks, so
 
 | Milestone of the file | Functions | Ported | Unported | Unported C lines | Missing calls: observable | silent |
 |---|---:|---:|---:|---:|---:|---:|
-| done | 3222 | 2764 | 458 | 12,377 | 168 | 773 |
+| done | 3222 | 2764 | 458 | 12,377 | 167 | 773 |
 | M6b | 338 | 320 | 18 | 541 | 1 | 59 |
 | M6c | 72 | 69 | 3 | 79 | 0 | 28 |
 | M8 | 214 | 111 | 103 | 4,171 | 18 | 52 |
 | ui | 1234 | 238 | 996 | 27,636 | 23 | 95 |
-| **all** | 5080 | 3502 | 1578 | 44,804 | 210 | 1007 |
+| **all** | 5080 | 3502 | 1578 | 44,804 | 209 | 1007 |
 
 ## The plan's tree (M8b)
 
-72 functions on the cards' **Ports** lines, 12 ported; 5 calls their Rust does not make and no marker excuses (1 observable, the rest silent; silent ones in italics); 75 unported functions they reach (1,536 C lines), 0 of them without an owner.
+72 functions on the cards' **Ports** lines, 12 ported; 4 calls their Rust does not make and no marker excuses (0 observable, the rest silent; silent ones in italics); 75 unported functions they reach (1,536 C lines), 0 of them without an owner.
 
 | Owner | Reached unported functions | C lines |
 |---|---:|---:|
@@ -202,12 +202,12 @@ Missing calls: observable (the callee or what it calls draws, prints or asks, so
 
 ### P2
 
-4 ports, 4 ported, 4 missing calls, 4 unported functions reached.
+4 ports, 4 ported, 3 missing calls, 4 unported functions reached.
 
 | Port | Missing calls |
 |---|---|
 | do.c `menu_drop` | *`count_justpicked`*, *`find_justpicked`* |
-| do.c `menudrop_split` | `splitobj`, *`welded`* |
+| do.c `menudrop_split` | *`welded`* |
 
 | Reached | Depth | From | C lines | Owner |
 |---|---:|---|---:|---|
@@ -389,7 +389,7 @@ Silent calls are in italics.
 | do.c `goto_level` | *`assign_level`*, *`ledger_no`*, `ok_to_quest` |
 | do.c `hellish_smoke_mesg` | *`olfaction`* |
 | do.c `menu_drop` | *`count_justpicked`*, *`find_justpicked`* |
-| do.c `menudrop_split` | *`welded`*, `splitobj` |
+| do.c `menudrop_split` | *`welded`* |
 | do.c `revive_corpse` | *`get_obj_location`*, *`t_at`* |
 | do.c `revive_mon` | *`get_obj_location`* |
 | do.c `schedule_goto` | *`assign_level`* |
