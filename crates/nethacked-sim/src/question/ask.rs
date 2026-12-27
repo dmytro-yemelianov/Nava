@@ -13,7 +13,6 @@ use super::{PendingQuestion, QuestionKind, QuestionRow, QuestionView, TeleportAf
 use crate::actions::DropRest;
 use crate::cmd_menu::MenuCmd;
 use crate::cmdq::{Behind, Canned};
-use crate::end::{EndHow, Killer};
 use crate::events::GameEvent;
 use crate::menus::{MenuObj, Pick};
 use crate::pager::InfoStep;
@@ -119,8 +118,6 @@ pub enum Then {
     Reroll,
     /// "Do you want a tutorial?".
     Tutorial,
-    /// The way back from the tutorial at a quit.
-    LeaveTutorial,
     /// do_wear.c `better_not_take_that_off`; `rest` is what `A` has still to select.
     GlovesOff {
         gloves: ItemId,
@@ -131,7 +128,7 @@ pub enum Then {
     /// do.c `dodown`: the gate to Gehennom.
     EnterGehennom,
     /// end.c `done`: "Die?" of the explore and debug modes.
-    Die { how: EndHow, killer: Killer },
+    Die,
     /// What only the debug mode asks.
     Debug(DebugAsk),
     /// getpos.c `getpos_menu` of `m _`: the squares that its rows stand for.
@@ -306,7 +303,6 @@ impl SimulationWorld {
             }
             Then::Reroll => self.reroll_answered(said, events),
             Then::Tutorial => self.tutorial_answered(said, events),
-            Then::LeaveTutorial => self.leave_tutorial_answered(said == Said::Yes, events),
             Then::Explore => self.explore_mode_answered(said == Said::Yes, events),
             Then::AdjustSlot { obj, count, tries } => {
                 self.slot_answered(obj, (count, tries), said, events);
@@ -323,7 +319,7 @@ impl SimulationWorld {
                 self.level_port_picked(&levels, after, said, events)
             }
             Then::EnterGehennom => self.enter_gehennom_answered(said == Said::Yes, events),
-            Then::Die { how, killer } => self.die_answered(how, killer, said == Said::Yes, events),
+            Then::Die => self.die_answered(said == Said::Yes),
             Then::Debug(ask) => self.debug_answered(ask, said, events),
             Then::ItemActions { obj, action } => {
                 self.item_deed_answered(obj, action, said, events);

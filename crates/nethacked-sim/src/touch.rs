@@ -43,19 +43,28 @@ impl SimulationWorld {
         events: &mut Vec<GameEvent>,
     ) -> i32 {
         let oldform = self.form_of(mdef);
+        let asked = self.turn_asks();
         let dmg = if mdef == self.player_id {
             self.hero_poly(dmg, events)
         } else {
             self.mon_poly_mon(magr, mdef, dmg, events)
         };
+        if !self.attack_asks(asked) {
+            self.tired_of_poly(magr, self.form_of(mdef) != oldform);
+        }
+        dmg
+    }
+
+    /// The end of `mon_poly`; `changed`: the victim has another form.
+    // C: part of mhitm.c mon_poly
+    pub(crate) fn tired_of_poly(&mut self, magr: ActorId, changed: bool) {
         // when a transformation has happened, can't attack again for poly
         // effect during next turn or two; not enforced for poly'd hero
-        if self.form_of(mdef) != oldform && magr != self.player_id {
+        if changed && magr != self.player_id {
             let n = self.rnd(2) as u8;
             let m = &mut self.arena.actors[magr];
             m.mspec_used = m.mspec_used.saturating_add(n);
         }
-        dmg
     }
 
     /// C `mdef->data` as a species: the hero's form or the monster's.

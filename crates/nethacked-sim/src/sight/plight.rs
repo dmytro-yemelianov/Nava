@@ -50,6 +50,9 @@ pub struct UEvent {
     /// C `u.uevent.gehennom_entered`: she went down from the Valley of the Dead, or passed it by.
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     pub gehennom_entered: bool,
+    /// C `u.uevent.qcalled`: her quest leader has called for her.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub qcalled: bool,
 }
 
 /// C `struct you`'s words for the view and for who holds the hero.
@@ -94,8 +97,7 @@ pub struct HeroPlight {
     /// C `u.uevent`.
     pub uevent: UEvent,
     /// C `u.ux0`, `u.uy0`: her square before her last move (hack.c:2780,
-    /// teleport.c:490, monmove.c:1651).
-    // C: savebones sets it too, for the place of her death in the bones
+    /// teleport.c:490, monmove.c:1651, bones.c:561).
     pub ux0: i16,
     pub uy0: i16,
     /// C `u.dx`, `u.dy`, `u.dz`: her last direction.

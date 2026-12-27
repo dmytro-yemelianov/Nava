@@ -91,10 +91,11 @@ impl SimulationWorld {
     }
 
     /// C `(svl.level_info[ledger].flags & VISITED)`: a level is so once it is
-    /// saved, when the hero leaves it.
-    // not modelled: the flag of the level the hero is on, if she came back to
-    // it: the teleport would lead to where she stands (M8)
+    /// saved, when the hero leaves it, and stays so when she comes back.
     fn level_visited(&self, ledger: i32) -> bool {
+        if self.ledger_no(self.u_uz()) == ledger {
+            return self.level.visited;
+        }
         let mut stored = self.stored_levels.iter();
         stored.any(|(key, _)| self.ledger_no(d_level(*key)) == ledger)
     }

@@ -25,6 +25,7 @@ pub(crate) mod getmattk;
 mod hitmu;
 mod mattacku;
 mod miss;
+pub(crate) mod rest;
 
 use getmattk::attack_slot;
 

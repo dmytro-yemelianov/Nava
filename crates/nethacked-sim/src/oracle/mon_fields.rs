@@ -262,8 +262,7 @@ pub const SKIPPED_MON_FIELDS: [&str; 2] = [
     // C `mburied`: nobody reads it in the files of M5a; engine: mon_state.rs
     // leaves it out (`bury_monst`, which C has under `#if 0`)
     "mburied",
-    // C `mtemplit`: it lasts one flight of a thing
-    // (light.c `show_transient_light`), so between two steps it is 0 (card R1)
+    // C `mtemplit`: set and cleared inside one `bhit` (light.c), 0 in every line of a trace
     "mtemplit",
 ];
 

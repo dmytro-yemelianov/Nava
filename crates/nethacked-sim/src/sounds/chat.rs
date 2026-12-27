@@ -5,6 +5,7 @@ use nethacked_arena::{ActorId, ItemId, MApType};
 use nethacked_core::energy::NORMAL_SPEED;
 use nethacked_data::mondata;
 use nethacked_data::monsters::pmname;
+use nethacked_data::symbols::cmap::{S_hcdbridge, S_stone, S_trwall, S_vcdbridge};
 use nethacked_data::{ItemKindId as K, MonGender};
 use nethacked_i18n::Messages;
 use nethacked_types::{Coord, Direction, Tile};
@@ -173,8 +174,6 @@ impl SimulationWorld {
 
     /// `dochat` to no monster: a statue does not notice her, a wall (or a secret door, which
     /// stays hidden) is like a wall. True when that was all.
-    // not modelled: `svl.lastseentyp`: a blind hero talks only to a wall she has mapped, here to the wall
-    // there (M8)
     // C: sounds.c dochat
     fn talk_to_thing(&mut self, at: Coord, events: &mut Vec<GameEvent>) -> bool {
         let top = self.arena.items_at_floor(at).first().copied();
@@ -191,8 +190,14 @@ impl SimulationWorld {
         if self.deaf() || !(wall || matches!(tile, Tile::SecretDoor { .. })) {
             return false;
         }
-        if self.blind() && !wall {
-            // she has not mapped it as a wall
+        // C `IS_WALL(svl.lastseentyp[tx][ty])`: a secret door was seen as such, and a wall
+        // may show as stone from behind
+        let mapped = self.lastseen_sym(at);
+        let mapped = mapped.is_some_and(|sym| {
+            (S_stone..=S_trwall).contains(&sym) || [S_vcdbridge, S_hcdbridge].contains(&sym)
+        });
+        if self.blind() && !(wall && mapped) {
+            // when blind, she can only talk to a wall she has mapped
         } else if !self.hallucination() {
             say(events, Messages::like_talking_to_a_wall(self.locale));
         } else {

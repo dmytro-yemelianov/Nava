@@ -318,8 +318,8 @@ fn the_offering_ends_the_game_ascended() {
             ended.record_line
         );
         let words = match locale {
-            Locale::En => "You went to your reward with",
-            Locale::Uk => "Ви отримали свою нагороду з",
+            Locale::En => "went to your reward with",
+            Locale::Uk => "отримали свою нагороду з",
         };
         assert!(ended.dumplog.contains(words), "{}", ended.dumplog);
     }

@@ -33,10 +33,19 @@ pub use losehp::*;
 pub(crate) struct Host {
     /// The bones it has, by C's `bonesid`.
     pub bones: crate::bones::BonesStore,
+    /// The day (yyyymmdd) of the game's end by the host's clock, for the record.
+    pub end_date: Option<i64>,
     /// Its record of past games, C's `record` file.
     pub scores: Vec<crate::topten::TopTenEntry>,
     /// It asks the disclosure's questions before the second half of the end.
     pub end_waits: bool,
+    /// The answers "Die?" has got in the step that is played again, or in a replay's: whether
+    /// she dies.
+    pub dies: std::collections::VecDeque<bool>,
+    /// The step whose "Die?" waits for its answer.
+    pub before_die: Option<Box<crate::end::KeptStep>>,
+    /// The answer "Die?" got in this step.
+    pub die_said: Option<bool>,
 }
 
 /// Stored state of a dungeon level when player travels to other floors.

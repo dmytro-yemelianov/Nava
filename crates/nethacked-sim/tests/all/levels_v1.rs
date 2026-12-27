@@ -232,6 +232,7 @@ fn a_name_is_told_on_arrival_and_takes_her_there() {
     assert_eq!(w.lev_by_name("oracle"), 0, "she has not been there");
     let lines = go(&mut w, "the market");
     assert_eq!(w.depth, 1);
+    assert_eq!(w.lev_by_name("The Market"), 1, "she came back to it");
     let told = "You remember this level as the market.";
     assert!(lines.iter().any(|l| l == told), "{lines:?}");
 }

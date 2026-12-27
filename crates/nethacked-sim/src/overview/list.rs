@@ -136,6 +136,7 @@ impl SimulationWorld {
 
     /// C `print_branch(win, dnum, lower_bound, upper_bound, bymenu, lchoices)`:
     /// the branches from the levels between the bounds.
+    // a branch as a row to pick, C `tport_menu`: [`DungeonRow::level`]
     // C: dungeon.c print_branch
     fn print_branch(
         &self,

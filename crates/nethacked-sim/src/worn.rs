@@ -157,6 +157,17 @@ impl Worn {
         WornMask(bits)
     }
 
+    /// `obj` leaves its slots as it leaves a dead hero: what it conferred stays with her.
+    // C: part of `drop_upon_death` (bones.c)
+    pub(crate) fn forget(&mut self, obj: ItemId) {
+        for mask in SLOTS {
+            if self.slot(mask) == Some(obj) {
+                *self.slot_mut(mask) = None;
+            }
+        }
+        self.uskin = self.uskin.filter(|&skin| skin != obj);
+    }
+
     /// The armor worn in `slot`.
     pub fn worn_in(&self, slot: ArmorSlot) -> Option<ItemId> {
         self.slot(armor_mask(slot))

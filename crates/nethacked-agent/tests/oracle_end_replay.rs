@@ -15,7 +15,8 @@ use nethacked_arena::{ItemLocation, ObjState};
 use nethacked_data::{create_item_record, ItemKindId};
 use nethacked_i18n::Messages;
 use nethacked_sim::oracle::{self, DiffKind, Trace, TraceEvent, TurnReport};
-use nethacked_sim::{Buc, SimulationWorld};
+use nethacked_sim::topten::record_line;
+use nethacked_sim::{Buc, GameEvent, SimulationWorld};
 use nethacked_types::{Coord, Locale};
 
 const ROOT: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/../../tests/oracle");
@@ -91,13 +92,17 @@ fn answer(kind: &PromptKind, key: &str) -> Option<Answer> {
 struct Shown {
     lines: Vec<String>,
     asks: Vec<String>,
+    /// The extended line of the game.
+    xlog: String,
 }
 
 /// The page `lines` shown for the question `asked`, as C's trace has the windows: a row
 /// of the inventory's menu has no letter, and the overview's menu no title.
 fn as_traced(mut lines: Vec<String>, asked: Option<&String>) -> Vec<String> {
     let is = |key| asked.is_some_and(|q| q == Messages::disclose_question(key, Locale::En));
-    if is('i') {
+    // her pack is first, where its question may not be asked
+    let taken = [false, true].map(|quit| Messages::what_you_had(quit, Locale::En));
+    if asked.is_none_or(|q| taken.contains(&q.as_str())) || is('i') {
         return lines.into_iter().map(without_letter).collect();
     }
     if is('o') && lines.first().is_some_and(String::is_empty) {
@@ -125,15 +130,26 @@ fn disclose(s: &mut AgentSession, mut keys: VecDeque<Option<String>>) -> Result<
         // the second half of the end runs once, after the last answer
         if !said && !s.last_events.is_empty() {
             shown.lines.extend(messages_for(&s.last_events, Locale::En));
+            shown.xlog = xlog_of(&s.last_events);
             said = true;
         }
         let prompt = match reply {
             Reply::Ask(prompt) => prompt,
-            Reply::Ended(_) => return Ok(shown),
+            Reply::Ended(end) => {
+                shown.lines.extend(end.lines);
+                return Ok(shown);
+            }
             other => return Err(format!("the disclosure answers {other:?}")),
         };
         if let PromptKind::Page { lines } = prompt.kind {
-            shown.lines.extend(as_traced(lines, shown.asks.last()));
+            // only the pages of the question itself: the end window and the score list, which
+            // begin with a blank line too, follow the second half
+            let over = s.world().end_is_over();
+            let lines = match over {
+                true => lines,
+                false => as_traced(lines, shown.asks.last()),
+            };
+            shown.lines.extend(lines);
             answers.push(Answer::Cancel);
             continue;
         }
@@ -156,8 +172,32 @@ fn disclose(s: &mut AgentSession, mut keys: VecDeque<Option<String>>) -> Result<
     }
 }
 
+/// The extended line that `events` give the host.
+fn xlog_of(events: &[GameEvent]) -> String {
+    let xlog = events.iter().find_map(|e| match e {
+        GameEvent::GameEnded { xlog } => Some(xlog.trim_end().to_string()),
+        _ => None,
+    });
+    xlog.unwrap_or_default()
+}
+
+/// The difference between the files C left, its record and its extended line, and the
+/// engine's.
+fn files_differ(t: &Trace, w: &SimulationWorld, xlog: &str) -> Option<String> {
+    let fields = |line: &str| line.split('\t').map(String::from).collect::<Vec<_>>();
+    let c = t.header.get("xlog-1")?; // the older traces do not have C's files
+    let record = oracle::record_after(t);
+    let ours: Vec<String> = w
+        .scores()
+        .iter()
+        .map(|e| record_line(e).trim_end().to_string())
+        .collect();
+    first_difference("xlog field", &fields(c), &fields(xlog))
+        .or_else(|| first_difference("record line", &record, &ours))
+}
+
 /// Plays the rest of the command that ended the game of `t` on `w`, whose end waits, and
-/// compares what it asked and said, then the bones kept.
+/// compares what it asked and said, then its record and extended line and the bones kept.
 fn end_of_game(
     t: &Trace,
     w: &mut SimulationWorld,
@@ -177,15 +217,15 @@ fn end_of_game(
     };
     let lines = oracle::compared_lines(&[told, &shown.lines].concat());
     let said = first_difference("question", &c.asks, &shown.asks)
-        .or_else(|| first_difference("line", &c.lines, &lines));
+        .or_else(|| first_difference("line", &c.lines, &lines))
+        .or_else(|| files_differ(t, w, &shown.xlog));
     if let Some(text) = said {
         return Some((DiffKind::Message, text));
     }
     oracle::bones_saved_diff(w, t).map(|text| (DiffKind::Object, text))
 }
 
-/// A scene's row: `whole` and the commands that agreed, `dies` when the replay agrees up
-/// to a death that C's debug hero outlives, else what it stops at and the command.
+/// A scene's row: `whole` and the commands that agreed, else what it stops at and the command.
 fn outcome(report: &TurnReport) -> String {
     if let Some(d) = &report.difference {
         return match d.stub {
@@ -195,9 +235,6 @@ fn outcome(report: &TurnReport) -> String {
     }
     if let Some(why) = &report.stopped {
         return format!("unplayed {why}");
-    }
-    if let Some(command) = report.outlived {
-        return format!("dies\t{command}");
     }
     format!("whole\t{}", report.agreed)
 }

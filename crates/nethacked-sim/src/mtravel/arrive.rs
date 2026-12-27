@@ -126,7 +126,7 @@ impl SimulationWorld {
                 item.location = ItemLocation::CarriedBy(mon);
             }
         }
-        self.restore_wielded_by_monsters(std::iter::once(mon));
+        self.restore_wielded_by_monsters(std::iter::once(mon), false);
     }
 
     /// C `mon_arrive(mtmp, when)` for one that comes with the hero or for

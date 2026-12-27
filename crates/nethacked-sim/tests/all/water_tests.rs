@@ -21,7 +21,10 @@ use rand_chacha::ChaCha8Rng;
 use walk::{at, drop_at, give, grant, put_hero, room, set_trap, spawn, HERO};
 
 /// The traces of the card that agree to their end.
-const AGREE: [&str; 18] = [
+const AGREE: [&str; 21] = [
+    "water-drown",
+    "lava-walk-in",
+    "lava-sink",
     "lava-drop",
     "water-acid",
     "water-crawl-out",
@@ -42,18 +45,12 @@ const AGREE: [&str; 18] = [
     "lava-pack",
 ];
 
-const BONES: &str = "the death's can_make_bones rn2(1) (bones.c, M8)";
 const CUT: &str = "the trace ends inside the loop of start_melt_ice_timeout";
-
-const DRAW_1: &str = "C made 1 draws Rust did not";
 
 /// The other traces: exactly the commands that agree, a word of the difference
 /// that ends the replay, and who owns it.
 #[rustfmt::skip]
-const STOPS: [(&str, usize, &str, &str); 4] = [
-    ("water-drown", 3, DRAW_1, BONES),
-    ("lava-walk-in", 0, DRAW_1, BONES),
-    ("lava-sink", 13, DRAW_1, BONES),
+const STOPS: [(&str, usize, &str, &str); 1] = [
     ("water-freeze", 0, "ice.rs", CUT),
 ];
 

@@ -50,7 +50,9 @@ pub use calls::{
 };
 pub use choice::{replay_choice, replay_role_init};
 pub use compare::level_diff;
-pub use ending::{bones_saved_diff, compared_lines, end_log, is_end_question, ready_end, EndLog};
+pub use ending::{
+    bones_saved_diff, compared_lines, end_log, is_end_question, ready_end, record_after, EndLog,
+};
 pub use header::hero_from_header;
 pub use hero::{hero_diff, hero_fields, SKIPPED_HERO_FIELDS};
 pub use level::{sq_diff, sq_fields};

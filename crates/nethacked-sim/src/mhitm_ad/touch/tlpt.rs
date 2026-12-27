@@ -36,8 +36,11 @@ impl SimulationWorld {
                 let very = !(tc && !self.stunned() && !self.unconscious());
                 say(events, &Messages::position_uncertain(very, self.locale));
             }
+            let asked = self.turn_asks();
             self.tele(events);
-            self.tlpt_not_fatal(mhm);
+            if !self.attack_asks(asked) {
+                self.tlpt_not_fatal(mhm); // else after the answer
+            }
         } else {
             self.tlpt_mhitm(magr, mdef, mhm, events);
         }
@@ -84,7 +87,7 @@ impl SimulationWorld {
     }
 
     /// uhitm.c:2900-2929: the damage after the teleport is never fatal.
-    fn tlpt_not_fatal(&mut self, mhm: &mut MhitmData) {
+    pub(crate) fn tlpt_not_fatal(&mut self, mhm: &mut MhitmData) {
         let half = self.half_physical_damage();
         let dealt = if half {
             (mhm.damage - 1) / 2
@@ -131,9 +134,8 @@ impl SimulationWorld {
             // no negation message
         } else if self.mhitm_mgc_atk_negated(magr, mdef, true, events) {
             if self.attack.vis {
-                // not modelled: pline_mon's highlight of mdef (M8)
                 let who = monnam_cap(&self.monster_view(mdef), loc);
-                say(events, &Messages::touch_fails(Some(&who), 0, loc));
+                self.say_of(events, mdef, &Messages::touch_fails(Some(&who), 0, loc));
             }
         } else {
             let wasseen = self.canspotmon(&self.arena.actors[mdef]);

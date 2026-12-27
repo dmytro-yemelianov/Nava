@@ -1,16 +1,13 @@
 //! A monster's species and the forms a shapeshifter may take (C mondata.c
 //! `set_mon_data`; mon.c `select_newcham_form`, `accept_newcham_form`,
 //! `mgender_from_permonst`, `pm_to_cham`, `pick_animal`, `mon_animal_list`,
-//! `isspecmon`, `validspecmon`; topten.c `tt_doppel`).
+//! `isspecmon`, `validspecmon`).
 
 use nethacked_arena::{ActorId, ActorSex};
 use nethacked_data::{mondata, MonsterSpeciesId as M, WornMask};
 
 use crate::mkobj::species::Mndx;
 use crate::world::SimulationWorld;
-
-/// C `sysopt.tt_oname_maxrank`, as sys.c:70 sets it.
-const TT_ONAME_MAXRANK: u32 = 10;
 
 /// C `SPECIAL_PM - LOW_PM`: the species `rn1(SPECIAL_PM - LOW_PM, LOW_PM)`
 /// draws from, all before the long worm's tail.
@@ -249,24 +246,6 @@ impl SimulationWorld {
             .find(|f| (*f..=*f + colors).contains(&k))
             .map(|f| k - f)?;
         self.species_index(M(M::GRAY_DRAGON.0 + nth as u16))
-    }
-
-    /// C `get_rnd_toptenentry()`: a rank of the record, which has no entry here.
-    // not modelled: the record of games, its names and sexes (M8)
-    // C: topten.c get_rnd_toptenentry
-    pub(crate) fn get_rnd_toptenentry(&mut self) {
-        let _rank = self.rnd(TT_ONAME_MAXRANK);
-    }
-
-    /// C `tt_doppel(mon)`: a role monster, by a random entry of the record
-    /// (`rn2(13)` draws whether to look); with no record, any role.
-    // C: topten.c tt_doppel
-    fn tt_doppel(&mut self, _mon: ActorId) -> Option<Mndx> {
-        if self.rn2(13) != 0 {
-            self.get_rnd_toptenentry();
-        }
-        let n = M::ARCHEOLOGIST.0 + self.rn2(u32::from(M::WIZARD.0 - M::ARCHEOLOGIST.0 + 1)) as u16;
-        self.species_index(M(n))
     }
 
     /// C `mons[pm].difficulty - 1`, the `difcap` a shapeshifter's nasty form

@@ -1,22 +1,22 @@
-bn-ghost	differs Draw	1
-bn-gold	differs Draw	1
-bn-grave	differs Draw	1
-bn-lava	differs Draw	1
-bn-leash	differs Draw	1
+bn-ghost	differs Message	1
+bn-gold	whole	2
+bn-grave	whole	2
+bn-lava	differs Message	1
+bn-leash	whole	2
 bn-none-explore	differs Message	2
-bn-none-option	differs Message	1
-bn-none-portal	differs Message	1
-bn-none-shallow	differs Draw	1
-bn-none-swallowed	differs Message	6
-bn-oracle	differs Draw	1
-bn-punished	differs Draw	1
-bn-rise-ghoul	differs Draw	2
-bn-rise-mummy	differs Draw	2
-bn-rise-vampire	differs Draw	2
-bn-rise-wraith	differs Draw	3
-bn-rise-zombie	differs Draw	5
-bn-shop	differs Draw	9
-bn-slime	differs Hero	0
-bn-statue	differs Draw	1
-bn-steed	differs Draw	1
-bn-water	differs Draw	1
+bn-none-option	whole	2
+bn-none-portal	whole	2
+bn-none-shallow	whole	2
+bn-none-swallowed	whole	7
+bn-oracle	whole	2
+bn-punished	differs Message	1
+bn-rise-ghoul	differs Message	2
+bn-rise-mummy	whole	3
+bn-rise-vampire	whole	3
+bn-rise-wraith	whole	4
+bn-rise-zombie	whole	6
+bn-shop	whole	10
+bn-slime	differs Message	7
+bn-statue	whole	2
+bn-steed	whole	2
+bn-water	differs Message	1

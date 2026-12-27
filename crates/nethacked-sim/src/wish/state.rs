@@ -282,7 +282,7 @@ impl SimulationWorld {
 }
 
 /// The role a quest guardian belongs to (C `genus(mndx, 1)`).
-fn guarded_role(guardian: M) -> Option<M> {
+pub(crate) fn guarded_role(guardian: M) -> Option<M> {
     Some(match guardian {
         M::STUDENT => M::ARCHEOLOGIST,
         M::CHIEFTAIN => M::BARBARIAN,

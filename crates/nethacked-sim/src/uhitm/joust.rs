@@ -27,7 +27,7 @@ impl SimulationWorld {
     /// Does `f` to the monster `m_id`, on its way to another level, as an
     /// actor off the map: C goes on with the struct that `migrating_mons` has.
     // C: part of uhitm.c hmon_hitmon
-    pub(super) fn with_migrant(&mut self, m_id: u32, f: impl FnOnce(&mut Self, ActorId)) {
+    pub(crate) fn with_migrant(&mut self, m_id: u32, f: impl FnOnce(&mut Self, ActorId)) {
         let place = |w: &Self| w.migrating.iter().position(|m| m.actor.mon.m_id == m_id);
         let Some(i) = place(self) else {
             return;

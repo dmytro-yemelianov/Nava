@@ -392,29 +392,4 @@ impl SimulationWorld {
         item.obj.cknown |= run.used;
         Looted::Next(run.used)
     }
-
-    /// C `container_contents(obj, FALSE, FALSE, TRUE)`, its window as lines.
-    // The cat of a SchroedingersBox is out, or dead, before she looks.
-    // C: end.c container_contents
-    fn container_contents(&mut self, obj: ItemId, events: &mut Vec<GameEvent>) {
-        self.arena.items[obj].obj.cknown = true; // we're looking at the contents now
-        let inside = self.arena.items_in_container(obj);
-        if inside.is_empty() {
-            let who = nethacked_i18n::capitalize_first(&self.thesimpleoname(obj));
-            return say(events, &Messages::container_empty(&who, false, self.locale));
-        }
-        let name = self.xname_observe(obj);
-        say(events, &Messages::container_holds(&name, self.locale));
-        for item in self.sortloot(&inside, self.menu_sort(false)) {
-            let name = self.doname_observe(item);
-            let name = match self.is_unpaid(item) {
-                true => name,
-                false => {
-                    self.record_shown_price(item, true);
-                    self.doname_with_price(item)
-                }
-            };
-            say(events, &format!("  {name}"));
-        }
-    }
 }

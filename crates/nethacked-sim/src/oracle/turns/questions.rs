@@ -129,7 +129,7 @@ fn missing(asked: &[String], ours: &[String], one_dungeon: bool) -> Option<Strin
 /// this command, waits at `pending`: another one, or none.
 pub(super) fn stops_elsewhere(q: &str, pending: Option<&str>, asked: bool) -> Option<String> {
     let same = pending.map(str::trim_end) == Some(q.trim_end());
-    let frontends = pending.is_none() && !asked;
+    let frontends = pending.is_none() && !asked && q != "Die?";
     (!same && !frontends).then(|| format!("C stops at {q:?}, Rust at {pending:?}"))
 }
 

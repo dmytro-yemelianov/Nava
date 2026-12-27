@@ -149,6 +149,7 @@ impl SimulationWorld {
             let bp = self.onbill(unp_obj, Some(shkp), true);
             if let Some(bp) = bp {
                 amt = self.eshk(shkp).map_or(0, |e| e.bill[bp].price);
+                amt = self.riled_price(shkp, amt);
                 if cost_type != COST_SINGLEOBJ {
                     // use quan rather than get_pricing_units: glob weight
                     // should already be factored into bp->price

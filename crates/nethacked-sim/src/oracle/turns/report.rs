@@ -36,9 +36,6 @@ pub struct TurnReport {
     /// Why the replay stopped without a difference: a key the table has no
     /// action for.
     pub stopped: Option<String>,
-    /// The command, from 0, in which C's debug hero outlived her death: the
-    /// trace has commands after it, which are not played.
-    pub outlived: Option<usize>,
     /// The C function of the command it stopped at, when the engine does not
     /// have it yet (`magic_keys`).
     pub not_ported: Option<&'static str>,

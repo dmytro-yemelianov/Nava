@@ -8,7 +8,6 @@ use nethacked_types::{Coord, DoorState, ItemClass, Skill, Tile};
 
 use super::drawn::FlightDraw;
 use super::Shot;
-use crate::end::Killer;
 use crate::events::GameEvent;
 use crate::potion::POTHIT_HERO_THROW;
 use crate::weapon::{ammo_and_launcher, WeaponObj};
@@ -70,6 +69,22 @@ impl SimulationWorld {
         shot: &mut Shot,
         events: &mut Vec<GameEvent>,
     ) {
+        self.throwit_flies(obj, wep_mask, twoweap, shot, events);
+        if self.ending.game.is_none() {
+            self.attack.thrownobj = None;
+        }
+    }
+
+    /// The whole flight of `throwit`, with C's `gt.thrownobj` set.
+    // C: part of dothrow.c throwit
+    fn throwit_flies(
+        &mut self,
+        obj: ItemId,
+        wep_mask: WornMask,
+        twoweap: bool,
+        shot: &mut Shot,
+        events: &mut Vec<GameEvent>,
+    ) {
         let Some(wobj) = self.weapon_obj(obj) else {
             return;
         };
@@ -109,6 +124,9 @@ impl SimulationWorld {
             self.throw_recoil(shot, urange, events); // after bhit, for the hero's place
         }
         self.throwit_mon_hit(mon, obj, shot, events);
+        if self.ending.game.is_some() {
+            return; // C: done() does not come back
+        }
         if shot.thrown.is_none() {
             shot.throwit_return(true); // alert shk caught it
             return;
@@ -125,6 +143,7 @@ impl SimulationWorld {
     // C: part of `throwit` (dothrow.c)
     fn mark_thrown(&mut self, obj: ItemId, shot: &mut Shot) {
         shot.thrown = Some(obj);
+        self.attack.thrownobj = Some(obj);
         if let Some(item) = self.arena.items.get_mut(obj) {
             item.obj.how_lost = HowLost::Thrown;
         }
@@ -146,19 +165,18 @@ impl SimulationWorld {
         };
         self.snuff_candle(obj, events);
         let inside = self.plight.uswallow && !shot.returning;
-        self.attack.thrownobj = inside.then_some(obj);
         if self.thitmonst(m, obj, shot, events) {
             shot.thrown = None;
         }
         self.shk_struck_outside(shot.bhitpos, events);
-        if inside && self.attack.thrownobj.take().is_none() {
+        if inside && self.attack.thrownobj.is_none() {
             shot.thrown = None; // xkilled gave it to the engulfer
         }
     }
 
     /// C `swallowit(obj)`: the missile stays inside the engulfer.
     // C: dothrow.c swallowit
-    fn swallowit(&mut self, obj: ItemId, shot: &mut Shot, events: &mut Vec<GameEvent>) {
+    pub(super) fn swallowit(&mut self, obj: ItemId, shot: &mut Shot, events: &mut Vec<GameEvent>) {
         shot.thrown = None;
         let own_ball = self.worn.uball == Some(obj);
         if let Some(mon) = self.plight.ustuck.filter(|_| !own_ball) {
@@ -441,52 +459,5 @@ impl SimulationWorld {
             self.drop_ball(at, dir, events);
         }
         self.vision.full_recalc |= self.obj_sheds_light(obj);
-    }
-
-    /// A wielded missile returns to the hand it left (dothrow.c:1718-1727).
-    fn catch_missile(&mut self, obj: ItemId, twoweap: bool, events: &mut Vec<GameEvent>) {
-        let obj = self.addinv(obj, events);
-        self.encumber_msg(events);
-        // addinv may have quivered it
-        if self.uquiver() == Some(obj) {
-            self.set_uquiver(None);
-        }
-        self.setuwep(Some(obj), events);
-        self.set_twoweap(twoweap);
-    }
-
-    /// A returning missile not caught (dothrow.c:1730-1757).
-    fn missed_catch(&mut self, obj: ItemId, shot: &mut Shot, events: &mut Vec<GameEvent>) {
-        let mut dmg = self.rn2(2) as i32;
-        // Tobjnam names it, except for "Something" when blind and no damage
-        // (dothrow.c:1733-1742)
-        if !(self.blind() && dmg == 0) {
-            self.observe_for_name(obj);
-        }
-        let hits = dmg != 0;
-        if hits {
-            dmg += self.rnd(3) as i32;
-        }
-        let (name, lev) = (self.obj_name(obj), self.levitation());
-        let line = Messages::missed_catch(name.obj(), name.whose(), hits, lev, self.locale);
-        say(events, &line);
-        if hits {
-            if self.oartifact(obj).is_some() {
-                self.artifact_hit(None, self.player_id, obj, &mut dmg, 0, events);
-            }
-            if self.half_physical_damage() {
-                dmg = (dmg + 1) / 2;
-            }
-            // C killer_xname(obj), KILLED_BY (dothrow.c:1747): "an aklys"
-            let killer = self.killer_xname_observe(obj);
-            self.losehp(dmg, Killer::by(killer), events);
-        }
-        if self.plight.uswallow {
-            self.swallowit(obj, shot, events);
-            return;
-        }
-        if !self.ship_object(obj, self.hero_coord(), false, events) {
-            self.dropy(obj, events);
-        }
     }
 }

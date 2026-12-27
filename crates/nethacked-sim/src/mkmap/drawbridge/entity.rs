@@ -194,7 +194,7 @@ impl SimulationWorld {
     }
 
     /// C `e_jumps(etmp)`: whether it jumps from death.
-    // not modelled: the debug line's `E_phrase` (M8)
+    // decided: C names it by `E_phrase` in a debugpline: a tool of C's developers
     // C: dbridge.c e_jumps
     pub(super) fn e_jumps(&mut self, e: &Entity) -> bool {
         let (stuck, confused, stunned) = if self.is_u(e) {
@@ -249,7 +249,7 @@ impl SimulationWorld {
     /// `e_died` for the hero. C does not come back from `done` unless she
     /// was saved; here the caller asks whether the game is over.
     // not modelled: a hero who drowns and chooses where to teleport answers after the
-    // bridge is done with the others, C before (M8)
+    // bridge is done with the others, C before (card R2, a gap of its report)
     // C: part of dbridge.c e_died
     fn hero_died(&mut self, e: &Entity, how: EndHow, killer: Killer, events: &mut Vec<GameEvent>) {
         match how {

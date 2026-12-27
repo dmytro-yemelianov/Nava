@@ -104,7 +104,7 @@ impl SimulationWorld {
             CORPSTAT_MALE => MmFlags::MALE,
             _ => MmFlags::NONE,
         };
-        if let Some(instead) = self.cant_revive(montype, id) {
+        if let Some(instead) = self.cant_revive(montype, true, Some(id)) {
             let flags = MmFlags((REVIVED | sex).0 & !MmFlags::NOCOUNTBIRTH.0);
             let mon = self.makemon(Some(instead), Some(at), flags, events)?;
             // skip ghost handling

@@ -4,6 +4,7 @@
 //! localized ontologies, UI strings, message formatters, and status descriptions.
 
 pub mod body_parts;
+mod bones_lines;
 mod chooser_lines;
 mod commands;
 mod counts;

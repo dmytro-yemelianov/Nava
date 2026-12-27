@@ -141,7 +141,7 @@ impl SimulationWorld {
 
     /// `hideunder` with `seeit`, whether the hero sees `mon`.
     // C: mon.c hideunder
-    pub(super) fn hideunder_seen(
+    pub(crate) fn hideunder_seen(
         &mut self,
         mon: ActorId,
         seeit: bool,

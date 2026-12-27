@@ -87,7 +87,6 @@ impl SimulationWorld {
 
     /// C `pick_room(strict)`: an unused room, preferably with only one door; without stairs
     /// when `strict`, else one time in three one with stairs down.
-    // not modelled: wizard mode, where any room will do (M8)
     // C: mkroom.c pick_room
     pub(super) fn pick_room(&mut self, strict: bool) -> Option<usize> {
         let nroom = self.level.nroom;
@@ -99,7 +98,7 @@ impl SimulationWorld {
             if self.has_dnstairs(idx) && (strict || self.rn2(3) != 0) {
                 continue;
             }
-            if self.level.rooms[idx].doorct == 1 || self.rn2(5) == 0 {
+            if self.level.rooms[idx].doorct == 1 || self.rn2(5) == 0 || self.wizard() {
                 return Some(idx);
             }
         }

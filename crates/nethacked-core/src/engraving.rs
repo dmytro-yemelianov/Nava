@@ -94,6 +94,7 @@ impl Engraving {
         let whole = self.text.len();
         self.text = self.text.trim_start_matches(' ').into();
         self.off = whole - self.text.len(); // blanks
+        self.remembered_text = self.remembered_text.trim_start_matches(' ').into();
         self.engr_time = now;
     }
 }

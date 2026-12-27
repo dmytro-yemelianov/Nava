@@ -120,8 +120,6 @@ impl SimulationWorld {
 
     /// C `inherits(shkp, numsk, croaked, silently)`: whether `shkp`, the `numsk`th to come, takes
     /// the hero's things; his bill is cleared.
-    // not modelled: `u.ugrave_arise >= LOW_PM`, a hero who rises as a monster, whose things a
-    // paid shopkeeper does not inherit so (M8)
     // C: shk.c inherits
     fn inherits(
         &mut self,
@@ -141,6 +139,7 @@ impl SimulationWorld {
         let owed = !e.bill.is_empty() || debit != 0 || robbed != 0;
         let home = uinshop && self.inhishop(shkp);
         let angry = self.shk_angry(shkp);
+        let rises = self.ending.ugrave_arise.species().is_some();
         let mut taken = false;
         if numsk > 1 {
             // first-come already took everything you had
@@ -149,7 +148,7 @@ impl SimulationWorld {
             }
             taken = uinshop;
             self.shk_goes_home(shkp, events);
-        } else if home && !owed && !angry && !following {
+        } else if home && !owed && !angry && !following && !rises {
             // you die in the shop, nothing stolen, nothing owed
             taken = has_things;
             if taken && !silently {
@@ -263,19 +262,21 @@ impl SimulationWorld {
         self.hero_rooms.repo = Some((shkp, at));
     }
 
-    /// C `finish_paybill()`: the shopkeeper who took her things has the gold she has left.
-    // not modelled: drop_upon_death, which puts her things on the shop's floor
-    // at `repo`, and the end's call before bones (M8)
+    /// C `finish_paybill()`: the shopkeeper who took her things has the gold she has left, and
+    /// the rest lies on his shop's floor.
     // C: shk.c finish_paybill
     pub fn finish_paybill(&mut self, events: &mut Vec<GameEvent>) {
         // normally done by savebones(), but that's too late in this case
         self.unleash_all();
-        let Some((shkp, _)) = self.hero_rooms.repo else {
-            return;
-        };
-        let umoney = self.money_cnt();
-        if umoney > 0 {
-            self.money2mon(shkp, umoney, events);
+        let repo = self.hero_rooms.repo;
+        if let Some((shkp, _)) = repo {
+            let umoney = self.money_cnt();
+            if umoney > 0 {
+                self.money2mon(shkp, umoney, events);
+            }
         }
+        // decided: C's impossible() line for a repo that is not set: C's developers
+        let at = repo.map_or_else(|| self.hero_coord(), |(_, at)| at);
+        self.drop_upon_death(None, None, at);
     }
 }

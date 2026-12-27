@@ -26,8 +26,8 @@ impl SimulationWorld {
         mut forceshow: bool,
         events: &mut Vec<GameEvent>,
     ) -> bool {
-        // not modelled: program_state.stopprint, the end's lines the player
-        // escaped (M8): `silently` is FALSE
+        // decided: C is silent after program_state.stopprint, which only a hangup sets before
+        // really_done calls paygd: the system (signals and hangup)
         let silently = false;
         let uz = self.u_uz();
         if !self.egd(grd).is_some_and(|e| on_level(&e.gdlevel, &uz)) {

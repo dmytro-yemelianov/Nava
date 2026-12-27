@@ -93,6 +93,9 @@ impl SimulationWorld {
             return;
         };
         let item = &mut self.arena.items[id];
+        if otyp == K::BELL {
+            item.weight = new.weight; // `weight` reads a bell's own
+        }
         item.definition = new.definition;
         item.name = new.name;
         item.class = new.class;

@@ -3,6 +3,8 @@
 //! once per hero action after the turns it took. The monsters' side stays
 //! in `turns.rs`.
 
+mod planes;
+
 use nethacked_core::energy::NORMAL_SPEED;
 use nethacked_core::inventory::EncumbranceTier as Cap;
 use nethacked_core::religion::tick_prayer_timeout;
@@ -12,12 +14,9 @@ use serde::{Deserialize, Serialize};
 
 use crate::attributes::Attr;
 use crate::events::GameEvent;
-use crate::helpless::MultiReason;
-use crate::mcastu::bz_m_spell;
-use crate::ray::bz_ofs_ad;
 use crate::sight::UTrapType;
 use crate::world::{say, SimulationWorld};
-use nethacked_types::{Coord, DamageType, Tile, COLNO, MAXULEV, ROWNO};
+use nethacked_types::{Coord, MAXULEV};
 
 /// C `struct engrave_info` (context.h:77-85).
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
@@ -76,6 +75,10 @@ pub struct MoveLoop {
     /// The game is new, and its player not yet welcomed.
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     pub new_game: bool,
+    /// C `gb.bldrpush_oid` and `gb.bldrpushtime`: the boulder she pushed last, and when. C
+    /// does not save them.
+    #[serde(skip)]
+    pub bldrpush: (u32, u64),
     /// What this run of the program has told once.
     #[serde(skip)]
     pub told_once: crate::help::ToldOnce,
@@ -247,7 +250,6 @@ impl SimulationWorld {
     /// C `moveloop_core` once per hero action, after the turns it took: the
     /// burden report, the random clairvoyance, the
     /// kinds next to her seen close up and her own every-turn effect.
-    // not modelled: `done` of ESCAPED at a billion turns (allmain.c:253-256, M8)
     // C: allmain.c moveloop_core
     pub(crate) fn after_hero_turns(&mut self, umoved: bool, events: &mut Vec<GameEvent>) {
         self.marks.hero_seq += 1; // moves*8 + n for n == 1..7
@@ -425,76 +427,6 @@ impl SimulationWorld {
         if self.moveloop.multi > 0 {
             self.nomul();
             self.options.verbose.then(|| say(events, msg));
-        }
-    }
-}
-
-impl SimulationWorld {
-    /// The bubbles of the Plane of Water and the clouds of the Plane of Air move, and a level
-    /// with fumaroles puffs: at the end of a turn and as the hero arrives.
-    // C: allmain.c moveloop_core; do.c goto_level
-    pub(crate) fn planes_move(&mut self, events: &mut Vec<GameEvent>) {
-        if self.is_waterlevel() || self.is_airlevel() {
-            self.movebubbles(events);
-        } else if self.level.flags.fumaroles {
-            self.fumaroles(events);
-        }
-    }
-
-    /// C `do_storms()`: lightning strikes from the clouds of a stormy level.
-    // C: timeout.c do_storms
-    fn do_storms(&mut self, events: &mut Vec<GameEvent>) {
-        // no lightning if not stormy level or too often, even then
-        if !self.level.flags.stormy || self.rn2(8) != 0 {
-            return;
-        }
-        // the number of strikes is 8-log2(nstrike)
-        let mut nstrike = self.rnd(64);
-        while nstrike <= 64 {
-            self.lightning_strikes(events);
-            if self.hero_gone() {
-                return;
-            }
-            nstrike *= 2;
-        }
-        if *self.level.get_tile(self.hero_coord()) == Tile::Cloud {
-            // the thunder's vibrations reach a deaf hero too
-            say(events, Messages::kaboom(self.locale));
-            let deafness = self.rn1(20, 30);
-            self.incr_itimeout(Prop::Deaf, deafness);
-            if self.gods.uinvulnerable {
-                return;
-            }
-            self.stop_occupation(events);
-            self.nomul_wake(3, true);
-            self.moveloop.multi_reason = Some(MultiReason::HidingFromThunderstorm);
-        } else if let Some(hears) = self.you_hear() {
-            say(events, &Messages::rumbling_noise(hears, self.locale));
-        }
-    }
-
-    /// One strike of `do_storms`: from a cloud, if one is found, any way.
-    // C: timeout.c do_storms
-    fn lightning_strikes(&mut self, events: &mut Vec<GameEvent>) {
-        let mut count = 0;
-        let at = loop {
-            let (x, y) = (self.rnd(COLNO as u32 - 1), self.rn2(ROWNO as u32));
-            let at = Coord::new_unchecked(x as usize, y as usize);
-            count += 1;
-            if count >= 100 {
-                return;
-            }
-            if *self.level.get_tile(at) == Tile::Cloud {
-                break at;
-            }
-        };
-        let (dx, dy) = (self.rn2(3) as i32 - 1, self.rn2(3) as i32 - 1);
-        if dx == 0 && dy == 0 {
-            return;
-        }
-        if let Some(elec) = bz_ofs_ad(DamageType::Elec) {
-            self.attack.buzzer = None; // unspecified attacker
-            self.buzz(bz_m_spell(elec), 8, at, dx, dy, events);
         }
     }
 }

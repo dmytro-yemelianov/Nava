@@ -182,7 +182,7 @@ pub use actions::items::{is_fake_amulet, is_real_amulet, normalize_wish_name};
 pub use attributes::{attr_text, Attr};
 pub use character_choice::{CharacterChoice, ChoiceAsk, ChoiceQuestion};
 pub use discoveries::{DiscoClass, DiscoLine};
-pub use end::{EndHow, EndState, EndValuable, GameEnd, Killer};
+pub use end::{EndArtifact, EndHow, EndState, EndValuable, GameEnd, Killer, Quitting};
 pub use events::{Flown, GameEvent};
 pub use getpos::Gloc;
 pub use invent::here::LookHere;

@@ -18,7 +18,7 @@ mod touch;
 mod were;
 
 /// C `struct mhitm_data` (monattk.h:94): what a handler works out for a hit.
-#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
 pub struct MhitmData {
     /// `damage`.
     pub damage: i32,

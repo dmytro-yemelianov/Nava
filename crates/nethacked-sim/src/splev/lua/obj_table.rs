@@ -1,7 +1,7 @@
 //! C `nhlobj.c`: an object, and its type, as a table (`o:totable()`, `o:class()`).
 
 use nethacked_arena::{ItemId, ItemLocation, ItemRecord};
-use nethacked_data::items::item_skill_id;
+use nethacked_data::items::{item_skill_id, ITEM_BIG};
 use nethacked_data::monsters::{pmname, MonGender};
 use nethacked_data::{objclass_of, ItemClass, ItemKindId as K, ObjIdx};
 use nethacked_lua::{Error, Value};
@@ -13,6 +13,7 @@ use super::des::HostFns;
 use super::obj::l_obj_check;
 use super::State;
 use crate::identify::is_container;
+use crate::mkobj::kinds::is_pudding;
 use crate::world::SimulationWorld;
 
 type Ret = Result<Vec<Value>, Error>;
@@ -41,7 +42,8 @@ fn set_some(lua: &mut State, table: &Value, name: &str, value: Option<&str>) {
 fn l_obj_objects_to_table(lua: &mut State, world: &mut SimulationWorld, args: Vec<Value>) -> Ret {
     let kind = match args.as_slice() {
         [v @ (Value::Int(_) | Value::Float(_))] => {
-            // not modelled: the strange object and the generic objects, 0 to 17 (M8)
+            // decided: C has a table of the strange and the generic objects, 0 to 17, too, which
+            // only its own Lua tests ask for: a tool of C's developers
             let otyp = u16::try_from(lua.check_int(Some(v), 1)?).ok();
             otyp.and_then(ObjIdx::from_c_otyp).and_then(ObjIdx::kind)
         }
@@ -61,7 +63,6 @@ fn l_obj_objects_to_table(lua: &mut State, world: &mut SimulationWorld, args: Ve
 }
 
 /// The fields of C `struct objclass`.
-// not modelled: big, which no level file reads (M8)
 // C: nhlobj.c l_obj_objects_to_table
 fn class_table(lua: &mut State, world: &SimulationWorld, table: &Value, kind: K) {
     let Some(def) = world.ruleset.item_by_id(kind) else {
@@ -84,6 +85,7 @@ fn class_table(lua: &mut State, world: &SimulationWorld, table: &Value, kind: K)
             ("unique", o.unique.into()),
             ("nowish", o.nowish.into()),
             ("tough", world.oc_tough(kind).into()),
+            ("big", ITEM_BIG[kind.index()].into()),
             ("dir", o.dir.into()),
         ],
     );
@@ -197,7 +199,6 @@ fn where_of(world: &SimulationWorld, item: &ItemRecord) -> i64 {
 }
 
 /// The bits of its state.
-// not modelled: globby and usecount, which the engine's objects do not have (M8)
 // C: nhlobj.c l_obj_to_table
 fn state_fields(lua: &mut State, world: &SimulationWorld, table: &Value, obj: ItemId) {
     let item = &world.arena.items[obj];
@@ -238,12 +239,15 @@ fn state_fields(lua: &mut State, world: &SimulationWorld, table: &Value, obj: It
         ("how_lost", o.how_lost as i64),
         ("cknown", o.cknown.into()),
         ("lknown", o.lknown.into()),
+        ("globby", is_pudding(world.otyp(obj)).into()),
+        ("usecount", o.spestudied.into()),
     ];
     set_ints(lua, table, &fields);
 }
 
 /// The species of a corpse, a statue, a tin, an egg or a figurine.
-// not modelled: C's corpsenm of other types, a leash's monster, a candelabrum's candles (M8)
+// decided: C gives the corpsenm of the other types too, a leash's monster or a sink's potion, which
+// only its own Lua tests read: a tool of C's developers
 // C: nhlobj.c l_obj_to_table
 fn species_fields(lua: &mut State, world: &SimulationWorld, table: &Value, obj: ItemId) {
     let mndx = world.corpsenm(obj);

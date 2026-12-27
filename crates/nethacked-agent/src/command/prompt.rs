@@ -123,4 +123,8 @@ pub struct EndSummary {
     pub record_line: String,
     /// C `dumplog` text.
     pub dumplog: String,
+    /// What C prints after its windows are gone, when an answer ended the disclosure: only
+    /// blank lines.
+    #[serde(default)]
+    pub lines: Vec<String>,
 }

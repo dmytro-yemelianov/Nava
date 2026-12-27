@@ -44,7 +44,7 @@ impl SimulationWorld {
         let angel = self.species_index(M::ANGEL)?;
         let at = self.enexto(self.hero_coord(), &rules.monsters[angel])?;
         let god = alignment_type(self.hero_alignment()) as i8;
-        self.mk_roamer(angel, god, at, peaceful, events)
+        self.mk_roamer(Some(angel), god, at, peaceful, events)
     }
 
     /// She has just entered the Astral Plane: a tame guardian angel if she is worthy.

@@ -374,8 +374,7 @@ impl SimulationWorld {
 
     /// C mattackm: a black or brown pudding hit with iron or metal divides.
     // C: mhitm.c mattackm
-    // not modelled: a pudding this blow knocked off the level: C's `clone_mon` then looks for
-    // a square next to (0,0) (mhitm.c:463) (M8)
+    // a pudding this blow knocked off the level stands at (0,0), where C's `clone_mon` makes none
     fn mattackm_divides(
         &mut self,
         magr: ActorId,

@@ -5,7 +5,7 @@ use nethacked_lua::{Error, Value};
 use nethacked_types::{CORPSTAT_FEMALE, CORPSTAT_HISTORIC, CORPSTAT_MALE};
 
 use super::object::{Object, SPE_RANDOM};
-use super::object_name::{def_char_to_objclass, kind_by_name};
+use super::object_name::def_char_to_objclass;
 use super::readers::{get_table_buc, get_table_int_or_random, species_called};
 use super::{is_monclass, named_at, one_letter, packed, State};
 use crate::makemon::ClassPick;
@@ -36,15 +36,14 @@ pub fn get_table_objclass(lua: &mut State, args: &[Value]) -> Result<Option<Item
 
 /// The type of the field `id`; `None` is C's `STRANGE_OBJECT`.
 // C: sp_lev.c get_table_objtype
-pub fn get_table_objtype(lua: &mut State, args: &[Value]) -> Result<Option<ItemKindId>, Error> {
-    let Some(s) = get_table_name_opt(lua, args, "id", None)?.filter(|s| !s.is_empty()) else {
-        return Ok(None);
-    };
+pub fn get_table_objtype(
+    lua: &mut State,
+    world: &SimulationWorld,
+    args: &[Value],
+) -> Result<Option<ItemKindId>, Error> {
+    let s = get_table_name_opt(lua, args, "id", None)?;
     let oclass = class_letter(lua, args)?;
-    // not modelled: a type by its look of this game, for which the world is needed (M8)
-    let found = kind_by_name(&nethacked_data::Ruleset::vanilla(), &s, oclass);
-    let unknown = || nhl_error(lua, "Unknown object id");
-    found.ok_or_else(unknown).map(Some)
+    objtype(lua, world, s.as_deref(), oclass)
 }
 
 /// `find_objtype` with C's error; `None` is C's `STRANGE_OBJECT`.

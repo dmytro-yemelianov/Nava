@@ -190,7 +190,7 @@ const STOPS: [(&str, usize, &str, &str); 8] = [
     ("level-plain-01", 0, "\"^V\"", "not ported, card R1: the debug commands, whose key ^V asks for a level"),
     ("level-plain-02", 0, "\"^V\"", "not ported, card R1: the debug commands, whose key ^V asks for a level"),
     ("level-plain-03", 0, "\"^V\"", "not ported, card R1: the debug commands, whose key ^V asks for a level"),
-    ("temple-cross", 8, "13 draws", "card B1: the bones of the hero"),
+    ("temple-cross", 8, "12 draws", "decided: bones in the debug mode, with the corpse they need"),
     ("vault-fred", 39, "newsym", "not ported, card R1: C's complaint to its developers about a square off the map"),
 ];
 

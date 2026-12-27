@@ -162,11 +162,20 @@ impl SimulationWorld {
         }
     }
 
-    /// [`Self::trycall`] of an object the engine has used up already.
+    /// [`Self::trycall`] of an object the engine has used up already. Of a potion that ran
+    /// from a sink the question is about the stream.
+    // C: do_name.c docall, `fromsink`
     pub(crate) fn trycall_used(&mut self, obj: &ItemRecord) {
         let def = crate::actions::equipment::resolve_item_def(obj, &self.ruleset);
-        if let Some(idx) = def.and_then(|def| self.obj_index_of(def)) {
-            self.trycall_type(idx, self.record_view(obj));
+        let Some(idx) = def.and_then(|def| self.obj_index_of(def)) else {
+            return;
+        };
+        let stream = self.oc_descr_at(idx).filter(|_| obj.obj.fromsink);
+        let Some(prompt) = stream.map(|descr| Messages::call_stream(descr, self.locale)) else {
+            return self.trycall_type(idx, self.record_view(obj));
+        };
+        if self.asks_to_call(idx, obj.obj.dknown) {
+            self.ask_call(idx, prompt);
         }
     }
 
@@ -174,14 +183,22 @@ impl SimulationWorld {
     /// map if that is what waits. C would ask a second question after any
     /// other too; the engine holds one.
     fn trycall_type(&mut self, idx: ObjIdx, o: ObjView) {
+        if self.asks_to_call(idx, o.dknown) {
+            let prompt = self.call_question(idx, &o);
+            self.ask_call(idx, prompt);
+        }
+    }
+
+    /// `trycall`'s conditions, and `docall`'s of an object seen up close.
+    fn asks_to_call(&self, idx: ObjIdx, dknown: bool) -> bool {
         let named = self.oc_name_known_at(idx) || self.oc_uname_at(idx).is_some();
         let browses = matches!(&self.pending, Some(PendingQuestion::Magic(q))
             if matches!(q.ask, MagicAsk::Browse { .. }));
         let waits = (self.pending.is_some() && !browses) || self.ending.game.is_some();
-        if named || waits || !o.dknown {
-            return;
-        }
-        let prompt = self.call_question(idx, &o);
+        !named && !waits && dknown
+    }
+
+    fn ask_call(&mut self, idx: ObjIdx, prompt: String) {
         let call = CallQuestion {
             otyp: idx,
             prompt,

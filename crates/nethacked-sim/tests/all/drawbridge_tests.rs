@@ -3,7 +3,7 @@
 use nethacked_arena::ItemLocation;
 use nethacked_data::{create_item_record, create_monster_record};
 use nethacked_data::{ItemKindId as K, MonsterSpeciesId as M};
-use nethacked_sim::oracle::{load, replay_turns, DiffKind, Trace, TraceEvent};
+use nethacked_sim::oracle::{load, replay_turns};
 use nethacked_sim::{ActionAst, GameEvent, Tile, WornMask};
 use nethacked_types::{Buc, Coord, Direction};
 use rand::SeedableRng;
@@ -26,23 +26,8 @@ fn traces() -> Vec<String> {
     names
 }
 
-/// The scenes whose hero dies at the bridge: C's debug mode asks `Die?`, the answer is no
-/// (end.c:1112) and its hero lives on; the engine's game ends there and with it the replay.
-const DIES: &[&str] = &[
-    "db-break-closed-hero",
-    "db-break-flyer-hero",
-    "db-break-port-both",
-    "db-close-port-both",
-    "db-port-locking-down",
-    "db-port-locking-up",
-    "db-port-striking-down",
-    "db-port-striking-up",
-    "db-span-locking-down",
-    "db-span-striking-down",
-];
-
-/// Every scene agrees with C draw by draw, line by line and square by square, but for what follows
-/// a `Die?`.
+/// Every scene agrees with C draw by draw, line by line and square by square,
+/// those too that go on after the hero's `Die?`.
 // C: dbridge.c do_entity, open_drawbridge, close_drawbridge, destroy_drawbridge
 #[test]
 fn every_scene_of_the_bridge_replays() {
@@ -51,48 +36,13 @@ fn every_scene_of_the_bridge_replays() {
     let mut wrong = Vec::new();
     for name in &names {
         let r = replay_turns(&load(name));
-        let whole = DIES.contains(&name.as_str()) || r.agreed == r.commands;
+        let whole = r.agreed == r.commands;
         let ok = r.difference.is_none() && r.stopped.is_none() && whole;
         if !ok {
             wrong.push(format!("{name}: {:?} {:?}", r.difference, r.stopped));
         }
     }
     assert!(wrong.is_empty(), "{}", wrong.join("\n"));
-}
-
-/// `t` up to its `Die?`, without the state C wrote after it.
-fn until_death(mut t: Trace) -> Trace {
-    let asks = |e: &TraceEvent| matches!(e, TraceEvent::Ask(a) if a == "Die?");
-    let at = t.events.iter().position(asks).expect("a death");
-    t.events.truncate(at);
-    t
-}
-
-/// Up to the hero's death every draw and every line is C's.
-// C: dbridge.c e_died
-#[test]
-fn a_hero_dies_at_the_bridge_by_cs_draws_and_lines() {
-    for name in DIES {
-        let t = until_death(load(name));
-        let r = replay_turns(&t);
-        // no line tells the state of that moment, so only the state may differ
-        // (C tells of Go after the question)
-        let go = ", \"Do not pass Go.  Do not collect 200 zorkmids.\"";
-        let same_lines = r.difference.as_ref().is_some_and(|d| {
-            let text = d.text.replace(go, "");
-            text.strip_prefix("C ")
-                .and_then(|t| t.split_once(", Rust "))
-                .is_some_and(|(c, rust)| c == rust)
-        });
-        let kind = r.difference.as_ref().map(|d| d.kind);
-        let wrong = [DiffKind::Draw, DiffKind::Message, DiffKind::Panic];
-        let agrees = kind.is_none_or(|k| !wrong.contains(&k));
-        assert!(
-            (agrees || same_lines) && r.stopped.is_none(),
-            "{name}: {:?}",
-            r.difference
-        );
-    }
 }
 
 fn said<'a>(events: &'a [GameEvent]) -> Vec<&'a str> {

@@ -208,6 +208,7 @@ fn public_fatal_afflictions_preserve_early_return_and_do_not_regenerate() {
         assert_eq!(w.hero.afflictions.transient.confused, 1);
         assert_eq!(w.hero.afflictions.transient.helpless, 2);
         if stone {
+            let _ = control.random_range(0..1u32); // can_make_bones
             assert_eq!(w.rng.next_u64(), control.next_u64());
         } else {
             // slimed_to_death's polymon draws the slime's form (timeout.c)

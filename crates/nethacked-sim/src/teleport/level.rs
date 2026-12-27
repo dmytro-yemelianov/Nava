@@ -184,8 +184,6 @@ impl SimulationWorld {
 
     /// `level_tele` above the dungeon: how she comes back to the surface;
     /// `None` if the game is over.
-    // not modelled: u.uz of the death, the surface or heaven, and no bones
-    // there (owner: B1)
     // C: teleport.c level_tele
     fn level_tele_skyward(
         &mut self,
@@ -224,7 +222,12 @@ impl SimulationWorld {
                 "teleported out of the dungeon and fell to {uhis} death"
             ))
         };
+        // the place of her death, which also has no bones
+        self.ending.outside = Some(if newlev <= -10 { -10 } else { 0 });
         events.extend(self.end_game(EndHow::Died, killer));
+        if self.ending.game.is_none() {
+            self.ending.outside = None;
+        }
         // can only get here via life-saving; the hero has left the dungeon
         self.ending.game.is_none().then_some(SurfaceBy::LifeSaved)
     }

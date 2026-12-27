@@ -37,7 +37,7 @@ v1-hit-by-acid	whole	26
 v1-jump-lava	whole	4
 v1-kick-water	whole	2
 v1-lava-book	whole	3
-v1-lava-die	differs Draw	0
+v1-lava-die	whole	1
 v1-lava-predicament	whole	3
 v1-lava-sink-fr	whole	8
 v1-look-liquids	differs Message	4
@@ -66,7 +66,7 @@ v1-smoke-offer	whole	1
 v1-smoke-offer-moloch	whole	1
 v1-spinach	whole	11
 v1-stormbringer	whole	11
-v1-stormbringer-hero	dies	2
+v1-stormbringer-hero	whole	20
 v1-temple-sounds	whole	300
 v1-turn-lawful	whole	2
 v1-turn-neutral	whole	2
