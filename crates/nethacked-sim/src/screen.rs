@@ -6,9 +6,11 @@ use std::collections::HashSet;
 use nethacked_arena::{ActorId, ActorRecord, MApType};
 use nethacked_data::{monster_color, MonsterDef, MonsterSpeciesId, NO_COLOR};
 use nethacked_dungeon::Shown as Imagined;
-use nethacked_sim::question::BrowseView;
-use nethacked_sim::{Coord, SimulationWorld, COLNO, ROWNO};
+use nethacked_types::{Coord, COLNO, ROWNO};
 use serde::{Deserialize, Serialize};
+
+use crate::question::BrowseView;
+use crate::SimulationWorld;
 
 mod browse;
 
@@ -34,7 +36,7 @@ pub enum CellKind {
     /// The inside of the engulfer that holds the hero (C `swallow_to_glyph`).
     Swallow,
     /// One square of a ray in flight (C `zapdir_to_glyph`); only in a
-    /// [`crate::effects::ScreenEffect`], never in the map.
+    /// `ScreenEffect` of the agent, never in the map.
     Zap,
 }
 
@@ -69,12 +71,12 @@ impl Screen {
 }
 
 /// The screen of `world` as the hero perceives it now.
-pub(crate) fn screen_of(world: &SimulationWorld) -> Screen {
+pub fn screen_of(world: &SimulationWorld) -> Screen {
     screen_with(world, world.compute_perception())
 }
 
 /// The screen of `world` given its `compute_perception()`, when the caller has it.
-pub(crate) fn screen_with(world: &SimulationWorld, perception: Perception) -> Screen {
+pub fn screen_with(world: &SimulationWorld, perception: Perception) -> Screen {
     let mut screen = match browsed(world) {
         Some(view) => browse::screen(world, &view, perception),
         None => swallowed(world).unwrap_or_else(|| perceived(world, perception)),
@@ -96,7 +98,7 @@ fn browsed(world: &SimulationWorld) -> Option<BrowseView> {
 /// default symbol set there is `nocolor`. The engine's glyphs and memory keep
 /// their colours; only what is shown loses them.
 // C: symbols.c init_rogue_symbols, display.c reset_glyphmap
-pub(crate) fn on_rogue_level(world: &SimulationWorld) -> bool {
+pub fn on_rogue_level(world: &SimulationWorld) -> bool {
     world.level_by_name("rogue") == Some((world.current_branch, world.depth))
 }
 
@@ -300,7 +302,7 @@ fn imagined_glyph(world: &SimulationWorld, c: Coord) -> Option<(Glyph, CellKind)
 }
 
 /// The glyph of C's species number.
-pub(crate) fn species_glyph(world: &SimulationWorld, species: i32) -> Glyph {
+pub fn species_glyph(world: &SimulationWorld, species: i32) -> Glyph {
     let id = u16::try_from(species).ok().map(MonsterSpeciesId);
     def_glyph(id.and_then(|id| world.ruleset.monster_by_id(id)))
 }
@@ -318,7 +320,7 @@ fn def_glyph(def: Option<&MonsterDef>) -> Glyph {
 /// `newsym` shows a tail only where `cansee` and the worm is visible, not one
 /// that is only sensed), and whether the worm is tame.
 // C: display.c newsym, display_monster
-pub(crate) fn worm_tails(
+pub fn worm_tails(
     world: &SimulationWorld,
     sensed: &HashSet<ActorId>,
     seen: &HashSet<Coord>,
@@ -426,7 +428,7 @@ fn hero_glyph(world: &SimulationWorld) -> Glyph {
 }
 
 /// The hero's monster: its polymorph form, else its role's (C `u.umonnum`).
-pub(crate) fn hero_form(world: &SimulationWorld) -> Option<&MonsterDef> {
+pub fn hero_form(world: &SimulationWorld) -> Option<&MonsterDef> {
     let rules = &world.ruleset;
     if world.hero.upolyd() {
         u16::try_from(world.hero.umonnum)
