@@ -1,0 +1,20 @@
+; i1-fireassist-off: !fireassist: the arrow is thrown by hand
+@turns
+@want cmd yn l\n[\s\S]*arrow
+@options !fireassist
+yn-default n
+setup
+identify
+probe
+log on
+key w
+yn c
+key Q
+yn b
+key f
+yn l
+key .
+key i
+key \e
+log off
+probe

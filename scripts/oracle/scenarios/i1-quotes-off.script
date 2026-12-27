@@ -1,0 +1,26 @@
+; i1-quotes-off: price_quotes off: a price seen, in the look, the pack and the discoveries
+@turns
+@want \A(?![\s\S]*^menu [^\n]*\{buy)[\s\S]*\{buy [0-9]+\}
+@retry 30
+@seed 1446887857
+yn-default n
+setup
+probe
+log on
+key k
+key k
+key k
+key k
+key k
+key :
+key ,
+pick a
+key i
+key \e
+key d
+yn $
+key \
+key \e
+key :
+log off
+probe

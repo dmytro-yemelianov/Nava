@@ -1,0 +1,15 @@
+; i1-lootabc-look: lootabc in the menu of /
+@turns
+@want cmd pick a\nmsg 
+@options lootabc
+yn-default n
+setup
+identify
+probe
+log on
+key /
+pick a
+key .
+key \e
+log off
+probe

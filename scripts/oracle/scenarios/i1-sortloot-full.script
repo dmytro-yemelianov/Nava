@@ -1,0 +1,16 @@
+; i1-sortloot-full: sortloot:full in the inventory and the pile
+@turns
+@want (?m)^menu Weapons
+@options sortloot:full
+yn-default n
+setup
+identify
+probe
+log on
+key i
+key \e
+key :
+key ,
+key \e
+log off
+probe

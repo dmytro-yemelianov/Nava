@@ -1,0 +1,13 @@
+; i1-sortpack-off: !sortpack: no headings of the classes
+@turns
+@want \A(?![\s\S]*menu Weapons)[\s\S]*menu [^\n]*long sword
+@options !sortpack
+yn-default n
+setup
+identify
+probe
+log on
+key i
+key \e
+log off
+probe

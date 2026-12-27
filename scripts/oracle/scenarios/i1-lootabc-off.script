@@ -1,0 +1,15 @@
+; i1-lootabc-off: without it the letters of the actions: i puts in
+@turns
+@want cmd pick i\n[\s\S]*You put
+yn-default n
+setup
+identify
+probe
+log on
+key #
+ext loot
+pick i
+pick a
+key \e
+log off
+probe

@@ -1,0 +1,16 @@
+; i1-adjust: #adjust with fixed letters
+@turns
+@want Moving:|Swapping:|a - 
+yn-default n
+setup
+identify
+probe
+log on
+key #
+ext adjust
+yn b
+yn z
+key i
+key \e
+log off
+probe

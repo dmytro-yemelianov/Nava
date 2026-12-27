@@ -1,0 +1,18 @@
+; i1-fixinv-off: !fixinv: the letters move as things go
+@turns
+@want msg c - an uncursed apple
+@options !fixinv
+yn-default n
+setup
+identify
+probe
+log on
+key d
+yn a
+key i
+key \e
+key ,
+key i
+key \e
+log off
+probe

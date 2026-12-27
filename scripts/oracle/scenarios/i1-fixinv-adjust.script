@@ -1,0 +1,16 @@
+; i1-fixinv-adjust: !fixinv: #adjust
+@turns
+@want ext adjust
+@options !fixinv
+yn-default n
+setup
+identify
+probe
+log on
+key #
+ext adjust
+yn b
+yn a
+key \e
+log off
+probe

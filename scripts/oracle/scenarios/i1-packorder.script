@@ -1,0 +1,13 @@
+; i1-packorder: packorder: the classes in her order
+@turns
+@want menu Potions[\s\S]*menu Weapons
+@options packorder:!?)[%+/="(*`0_
+yn-default n
+setup
+identify
+probe
+log on
+key i
+key \e
+log off
+probe

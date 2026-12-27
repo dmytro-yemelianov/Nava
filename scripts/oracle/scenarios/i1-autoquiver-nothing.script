@@ -1,0 +1,13 @@
+; i1-autoquiver-nothing: autoquiver with nothing to throw
+@turns
+@want You have nothing appropriate for your quiver
+@options autoquiver
+yn-default n
+setup
+identify
+probe
+log on
+key f
+yn \e
+log off
+probe

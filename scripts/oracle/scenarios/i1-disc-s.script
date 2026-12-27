@@ -1,0 +1,13 @@
+; i1-disc-s: sortdiscoveries:s
+@turns
+@want (?i)discover
+@options sortdiscoveries:s
+yn-default n
+setup
+identify
+probe
+log on
+key \
+key \e
+log off
+probe

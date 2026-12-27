@@ -1,0 +1,15 @@
+; i1-goldx-off: without goldX gold is uncursed
+@turns
+@want cmd pick U\nmenu Coins[\s\S]*20 gold pieces
+yn-default n
+setup
+identify
+probe
+log on
+key D
+pick U
+pick $
+key i
+key \e
+log off
+probe

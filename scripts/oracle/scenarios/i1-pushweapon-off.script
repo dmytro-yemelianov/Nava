@@ -1,0 +1,16 @@
+; i1-pushweapon-off: without it the second hand stays empty
+@turns
+@want \A(?![\s\S]*alternate weapon)[\s\S]*weapon in 
+yn-default n
+setup
+identify
+probe
+log on
+key w
+yn a
+key w
+yn b
+key i
+key \e
+log off
+probe

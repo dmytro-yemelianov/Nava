@@ -1,0 +1,21 @@
+; i1-fireassist-swap: fireassist swaps to the bow in the second hand
+@turns
+@want cmd key f\nmsg b - a \+0 bow \(weapon
+yn-default n
+setup
+identify
+probe
+log on
+key w
+yn b
+key x
+key w
+yn a
+key Q
+yn c
+key f
+yn l
+key .
+key .
+log off
+probe
