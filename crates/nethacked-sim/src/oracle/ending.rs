@@ -1,0 +1,195 @@
+//! What a replay of an end needs beyond the trace's own lines: the record and the bones
+//! the host gives, C's end questions, and the level C keeps in its bones file.
+
+use nethacked_arena::{ActorId, ItemId, ItemLocation};
+use nethacked_i18n::{Locale, Messages};
+
+use super::calls::{DiffKind, Touched};
+use super::compare::compare_state;
+use super::loader::{script_of, Loader};
+use super::turns::pages::compared;
+use super::turns::replies::without_debug;
+use super::{Trace, TraceEvent};
+use crate::bones::BonesBody;
+use crate::options::PlayMode;
+use crate::world::{SimulationWorld, StoredLevel};
+
+/// Whether `q` is one of the questions of C's disclosure.
+// C: end.c disclose
+pub fn is_end_question(q: &str) -> bool {
+    let q = q.trim_end();
+    let either = [false, true];
+    let lists = ['i', 'a', 'v', 'o'].map(|key| Messages::disclose_question(key, Locale::En));
+    lists.contains(&q)
+        || either.iter().any(|&a| {
+            q == Messages::conduct_question(a, Locale::En)
+                || either
+                    .iter()
+                    .any(|&b| q == Messages::genocided_question(a, b, Locale::En))
+        })
+}
+
+/// What C wrote in a command that ended the game.
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+pub struct EndLog {
+    /// Every message and every line of a window, those that are compared.
+    pub lines: Vec<String>,
+    /// The disclosure's questions, from the first one on.
+    pub asks: Vec<String>,
+    /// The key that answered each: `yn x`, `pick x`; none for a menu left alone and
+    /// for the question at which the log ends.
+    pub answers: Vec<Option<String>>,
+}
+
+/// Reads C's events of the command that ended the game.
+pub fn end_log(events: &[TraceEvent]) -> EndLog {
+    let mut log = EndLog::default();
+    let mut lines = Vec::new();
+    for e in events {
+        match e {
+            TraceEvent::Msg(m) => lines.push(without_debug(m)),
+            TraceEvent::Win(m) | TraceEvent::Menu(m) => lines.push(m.clone()),
+            // C: end.c done2's "Dump core?", which only its debug mode asks
+            TraceEvent::Ask(q) if q.trim_end() == "Dump core?" => {}
+            TraceEvent::Ask(q) if !log.asks.is_empty() || is_end_question(q) => {
+                log.asks.push(q.trim_end().to_string());
+                log.answers.push(None);
+            }
+            TraceEvent::Cmd(c) => {
+                if let Some(answer @ None) = log.answers.last_mut() {
+                    *answer = Some(c.clone());
+                }
+            }
+            _ => {}
+        }
+    }
+    log.lines = compared_lines(&lines);
+    log
+}
+
+/// The lines of `lines` that a replay compares, without what trails them.
+pub fn compared_lines(lines: &[String]) -> Vec<String> {
+    let lines = lines.iter().map(|l| l.trim_end());
+    lines.filter(|l| compared(l)).map(String::from).collect()
+}
+
+/// Completes the world a replay made: the end waits for the disclosure's answers, the
+/// scene's play mode, the record of its `record-N` header lines and the bones that the
+/// trace `bones` left.
+pub fn ready_end(w: &mut SimulationWorld, t: &Trace, bones: Option<&Trace>) {
+    w.set_end_waits(true);
+    // C's `vitals` lines give every species born a count of its dead, 0 among them; the
+    // engine keeps those that died
+    w.ending.died.retain(|_, dead| *dead > 0);
+    let script = script_of(t.header.get("scenario").map_or("", String::as_str));
+    if script.lines().any(|l| l.trim() == "@playmode explore") {
+        w.play_mode = PlayMode::Explore;
+    }
+    let record: String = (1..)
+        .map_while(|n| t.header.get(&format!("record-{n}")))
+        .map(|line| format!("{line}\n"))
+        .collect();
+    w.set_scores(crate::topten::parse_record(&record));
+    if let Some(source) = bones {
+        give_bones_of(w, source);
+    }
+}
+
+/// The `bonesid` of the file the scene left, of C's name `bon<id>.Z`.
+fn bones_left(t: &Trace) -> Option<&str> {
+    let name = t.header.get("bones-left")?.strip_prefix("bon")?;
+    Some(name.strip_suffix(".Z").unwrap_or(name))
+}
+
+/// The level as C's `savebones` kept it in the trace, and what its lines name.
+// C: bones.c savebones
+fn saved_level(t: &Trace) -> Option<(Loader, Touched)> {
+    let marks = |tag: &str| {
+        t.events.iter().position(
+            |e| matches!(e, TraceEvent::State { tag: of, text } if of == tag && text == "bones saved"),
+        )
+    };
+    let (from, to) = (marks("call")?, marks("ret")?);
+    let mut loader = Loader::new(t);
+    let mut touched = Touched::default();
+    for e in &t.events[from + 1..to] {
+        if let Some(line) = loader.apply_event(e) {
+            touched.note(&line);
+        }
+    }
+    loader.end_group();
+    // C's level has no hero: her line is not the level's
+    (touched.hero, loader.hero) = (false, Default::default());
+    Some((loader, touched))
+}
+
+/// Puts into `w`'s bones store the file that C made in `source`, in the engine's format.
+fn give_bones_of(w: &mut SimulationWorld, source: &Trace) {
+    let (Some(bonesid), Some((loader, _))) = (bones_left(source), saved_level(source)) else {
+        panic!("a bones source with no saved level");
+    };
+    let body = body_of(&loader.world);
+    assert!(w.keep_bones(bonesid, &body, &mut Vec::new()), "{bonesid}");
+}
+
+/// The level of `w` and what stays with it, as a bones file holds them.
+fn body_of(w: &SimulationWorld) -> BonesBody {
+    let hers = |mut id: ItemId| loop {
+        match w.arena.items.get(id).map(|it| it.location.clone()) {
+            Some(ItemLocation::InContainer(outer)) => id = outer,
+            Some(ItemLocation::CarriedBy(a)) => return a == w.player_id,
+            other => {
+                return !matches!(
+                    other,
+                    Some(ItemLocation::Floor(_) | ItemLocation::Buried(_))
+                )
+            }
+        }
+    };
+    let monsters = w.arena.actors.iter().filter(|(id, _)| *id != w.player_id);
+    let items = w.arena.items.iter().filter(|(id, _)| !hers(*id));
+    // a stored level's stasis stands still (C save.c save_adjust_levelflags)
+    let mut level = w.level.clone();
+    level.flags.stasis_until -= w.scheduler.turn as i64;
+    BonesBody {
+        fruits: w.progress.history.fruits.clone(),
+        level: StoredLevel {
+            level,
+            monsters: monsters.map(|(id, a)| (id, a.clone())).collect(),
+            items: items.map(|(id, it)| (id, it.clone())).collect(),
+            tmstamp: w.scheduler.turn,
+        },
+        worms: w.worms.clone(),
+        timers: w.object_timers.entries().to_vec(),
+    }
+}
+
+/// The difference between the level of the bones file that the world holds after an end
+/// and the one C kept, if C kept one.
+pub fn bones_saved_diff(w: &SimulationWorld, t: &Trace) -> Option<String> {
+    let (loader, touched) = saved_level(t)?;
+    let bonesid = bones_left(t)?;
+    let mut got = w.clone();
+    let body = match got.open_bones(bonesid, &mut Vec::new()) {
+        Ok(Some(body)) => body,
+        _ => return Some(format!("C keeps the bones {bonesid}, Rust none")),
+    };
+    got.hero.mount = None; // her steed goes with the level, not with her
+    got.pack_current_level(&[] as &[ActorId]);
+    got.worms = body.worms;
+    let (branch, depth) = (got.current_branch, got.depth);
+    // the file's timers go by its items' old names, which the level's return renames
+    let items: Vec<ItemId> = body.level.items.iter().map(|(id, _)| *id).collect();
+    got.object_timers = Default::default();
+    for timer in body.timers {
+        got.object_timers.insert(timer);
+    }
+    got.cache_object_timers(branch, depth, &items);
+    got.restore_stored_level(branch, depth, body.level);
+    // what C's own lines say of the level and no world of the loader holds
+    let unheld = compare_state(&loader.world, &loader, &touched);
+    let mut diffs = compare_state(&got, &loader, &touched).into_iter();
+    // births and deaths are the game's, not the level's
+    let first = diffs.find(|d| d.kind != DiffKind::Vitals && !unheld.contains(d));
+    first.map(|d| format!("bones {bonesid}: {}", d.text))
+}

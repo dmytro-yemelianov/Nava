@@ -117,7 +117,12 @@ impl SimulationWorld {
     /// Puts a cached level back: its monsters and objects get new handles, and
     /// every reference and object timer follows them. A bill names its
     /// objects by C's `o_id`, which they keep.
-    fn restore_stored_level(&mut self, branch: BranchId, depth: usize, stored: StoredLevel) {
+    pub(crate) fn restore_stored_level(
+        &mut self,
+        branch: BranchId,
+        depth: usize,
+        stored: StoredLevel,
+    ) {
         self.level = stored.level;
         self.level.flags.stasis_until += self.scheduler.turn as i64; // C rest_adjust_levelflags
         self.rest_regions(self.scheduler.turn as i64 - stored.tmstamp as i64);

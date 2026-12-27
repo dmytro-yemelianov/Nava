@@ -16,6 +16,7 @@ mod choice;
 mod compare;
 mod deeds;
 mod endgame;
+mod ending;
 mod header;
 mod hero;
 mod hero_forms;
@@ -49,6 +50,7 @@ pub use calls::{
 };
 pub use choice::{replay_choice, replay_role_init};
 pub use compare::level_diff;
+pub use ending::{bones_saved_diff, compared_lines, end_log, is_end_question, ready_end, EndLog};
 pub use header::hero_from_header;
 pub use hero::{hero_diff, hero_fields, SKIPPED_HERO_FIELDS};
 pub use level::{sq_diff, sq_fields};
@@ -63,7 +65,9 @@ pub use monsters::{mon_diff, mon_fields, MonLine};
 pub use objects::SKIPPED_OBJ_FIELDS;
 pub use state::{plane, Fields, StateLine};
 pub use tables::{load_table, SightRow, Table, TableGroup};
-pub use turns::{replay_turns, replay_turns_from, TurnDiff, TurnReport};
+pub use turns::{
+    replay_turns, replay_turns_ending, replay_turns_from, Ending, TurnDiff, TurnReport,
+};
 
 /// A parsed trace: `# key: value` header (the `end-` keys go to `end`, with
 /// the prefix removed) and the body in C's order.

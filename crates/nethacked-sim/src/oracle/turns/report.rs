@@ -3,6 +3,8 @@
 use std::collections::BTreeSet;
 
 use super::super::calls::DiffKind;
+use super::super::TraceEvent;
+use crate::world::SimulationWorld;
 
 /// The first difference of a replay.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -63,3 +65,9 @@ impl TurnReport {
         s + &format!("  skipped fields: {:?}\n", self.skipped)
     }
 }
+
+/// What plays the rest of a command that ended the game: given the world as the end
+/// waits, the lines the command said so far, and C's events of the command; the
+/// difference it finds.
+pub type Ending<'a> =
+    dyn Fn(&mut SimulationWorld, &[String], &[TraceEvent]) -> Option<(DiffKind, String)> + 'a;
