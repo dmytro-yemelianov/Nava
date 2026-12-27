@@ -58,8 +58,8 @@ pub(crate) enum Plan {
     Felt(Vec<String>, Vec<GameEvent>),
     /// Save the game and end the session.
     Save,
-    /// End the game where it stands (C `done(QUIT)`).
-    Quit,
+    /// `#quit`, answered.
+    Quit(nethacked_sim::Quitting),
 }
 
 impl AgentSession {
@@ -145,7 +145,7 @@ impl AgentSession {
             Ok(Plan::Save) => Reply::Saved {
                 bytes: self.save_bytes(),
             },
-            Ok(Plan::Quit) => self.quit(),
+            Ok(Plan::Quit(said)) => self.quit(said),
             Err(reply) => self.remember(reply, cursor.said()),
         };
         match stray {

@@ -94,7 +94,8 @@ GLYPH_MINES = {(f, "In_mines") for f in (
 # the `disclose` of `identify.rs` is the part of `really_done` that makes objects known; the pack at the end is a page of the
 # agent crate (`ending.rs`)
 # M8c T1: `free_tutorial` frees the pack put aside at the end of the program; at the way out it is empty (nhlua.c:1813)
-NO_CALL = {("free_tutorial", "obfree"), ("gulpum", "snuff_lit"), ("gulpum", "Finish_digestion"), ("domonability", "dospit"),
+# M8c B2: `newebones` is the memory for a part that `restmon` reads; here a record is read with all its parts (restore.c:365)
+NO_CALL = {("free_tutorial", "obfree"), ("restmon", "newebones"), ("gulpum", "snuff_lit"), ("gulpum", "Finish_digestion"), ("domonability", "dospit"),
            ("dobreathe", "ubreatheu"), ("dobreathe", "ubuzz"), ("dogaze", "destroy_items"),
            ("dogaze", "ignite_items"), ("dogaze", "killed"), ("dogaze", "done"), ("tiphat", "pronoun_gender"),
            ("use_stone", "any_obj_ok"), ("use_grease", "grease_ok"), ("use_trap", "set_trap"), ("doapply", "set_trap"),

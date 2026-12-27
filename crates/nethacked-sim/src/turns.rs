@@ -14,8 +14,9 @@ use crate::turn_rest::TurnStage;
 use crate::wear::Slips;
 use crate::world::{say, SimulationWorld};
 
-/// The turn that ends the game, whatever she does (allmain.c:253).
-const LAST_TURN: u64 = 1_000_000_000;
+/// The turn at which the game ends of itself, so that C's `moves` never wraps.
+// C: allmain.c moveloop_core
+const MOST_TURNS: u64 = 1_000_000_000;
 
 /// The place after a whole pass of `movemon` that returned `can_move`.
 fn all_moved(can_move: bool) -> TurnStage {
@@ -126,8 +127,8 @@ impl SimulationWorld {
         let wtcap = self.hero_encumbrance();
         self.allot_movement(wtcap, moved, owed, events);
         self.scheduler.turn += 1;
-        if self.scheduler.turn >= LAST_TURN {
-            say(events, Messages::dungeon_capitulates(self.locale)); // urgent_pline
+        if self.scheduler.turn >= MOST_TURNS {
+            say(events, Messages::dungeon_capitulates(self.locale));
             events.extend(self.end_game(EndHow::Escaped, Killer::default()));
             return;
         }

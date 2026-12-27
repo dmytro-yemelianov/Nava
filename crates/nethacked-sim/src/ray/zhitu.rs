@@ -11,7 +11,7 @@ use nethacked_types::{Coord, DamageType, ItemClass};
 use super::zt_breath;
 use crate::attributes::Attr;
 use crate::elements::ErodeType;
-use crate::end::{EndHow, Killer};
+use crate::end::{EndHow, GraveArise, Killer};
 use crate::events::GameEvent;
 use crate::monmove::lined::{
     M_SEEN_ACID, M_SEEN_COLD, M_SEEN_DISINT, M_SEEN_ELEC, M_SEEN_FIRE, M_SEEN_MAGR, M_SEEN_SLEEP,
@@ -138,7 +138,7 @@ impl SimulationWorld {
 
     /// `zhitu`'s death ray and disintegration (zap.c:4463-4508): whether
     /// it killed the hero (`done(DIED)`, from which life saving returns).
-    // not modelled: u.ugrave_arise, no corpse in the bones (M8)
+    // C: part of zap.c zhitu
     fn zhitu_death(&mut self, abstyp: i32, fltxt: &str, events: &mut Vec<GameEvent>) -> bool {
         use nethacked_core::ac::ArmorSlot;
         if abstyp == zt_breath(ZT_DEATH) {
@@ -184,6 +184,11 @@ impl SimulationWorld {
             return false;
         }
         self.monstunseesu(M_SEEN_MAGR);
+        // killed by disintegration breath, she leaves no corpse
+        self.ending.ugrave_arise = match abstyp == zt_breath(ZT_DEATH) {
+            true => GraveArise::NO_CORPSE,
+            false => GraveArise::NON_PM,
+        };
         let out = self.end_game(EndHow::Died, Killer::an(fltxt));
         events.extend(out);
         true

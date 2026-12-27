@@ -32,18 +32,18 @@ impl SimulationWorld {
     }
 
     /// C `mk_tt_object(objtype, x, y)`: a corpse or a statue of a player.
-    // not modelled: tt_oname, a name off the scoreboard, which is empty (M8)
     // C: mkobj.c mk_tt_object
     pub(crate) fn mk_tt_object(&mut self, objtype: K, at: Coord) -> ItemId {
         // player statues never contain books
         let otmp = self.mksobj_at(objtype, at, objtype != K::STATUE, false);
-        self.get_rnd_toptenentry(); // C tt_oname
-
+        // tt_oname() will return false if the scoreboard is empty; if so,
         // force the random corpsenm value to match a player
-        let players = i32::from(M::WIZARD.0 - M::ARCHEOLOGIST.0) + 1;
-        let pm = self.rn1(players as u32, i32::from(M::ARCHEOLOGIST.0));
-        let pm = self.species_index(M(pm as u16));
-        self.set_corpsenm(otmp, pm, self.birthplace());
+        if !self.tt_oname(otmp) {
+            let players = i32::from(M::WIZARD.0 - M::ARCHEOLOGIST.0) + 1;
+            let pm = self.rn1(players as u32, i32::from(M::ARCHEOLOGIST.0));
+            let pm = self.species_index(M(pm as u16));
+            self.set_corpsenm(otmp, pm, self.birthplace());
+        }
         otmp
     }
 

@@ -166,7 +166,7 @@ Only 9 of the 12 `DamageType` variants are AD types (`types/lib.rs:591-610`: Phy
 | 118 | Guardian anger on attacking or killing the leader | mon.c:3733 | ✅ PRESENT | sim/combat.rs `anger_quest_guardians` | Matches C |
 | **Bosses and other** |||||
 | 119 | Vlad, Croesus, Medusa, master lich placement | special levels | ✅ PRESENT | data/nethack-5.0/dat/tower1.lua, knox.lua, medusa-1.lua via sim/splev; test `levels_i1` | - |
-| 120 | Bones ghost | bones.c | ❌ MISSING | The old bones and their ghost are gone with the new store (sim/bones.rs `keep_bones`); `savebones` is a stub in sim/bones/make.rs | No ghost until C's bones are made (M8, card B1). |
+| 120 | Bones ghost | bones.c | ✅ PRESENT | `sim/bones/make.rs` `savebones`; `sim/bones/getlev.rs` `getlev_ghostly`; `ending_bones_tests`, `ending_bones_found_tests` | The ghost of the dead hero, or what she rose as, is on the level with her name, asleep, and takes no other name |
 | 121 | Summon-skeleton spell (non-C approximation) | mcastu.c | ✅ PRESENT | `sim/mcastu/spells.rs` `mcast_summon_mons`; cast_spell_tests | The approximation is gone: the summon spell is C's mcast_summon_mons, which calls nasty |
 
 ## Status counts (rows 1-121)

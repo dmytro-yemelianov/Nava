@@ -216,9 +216,7 @@ fn spawn_object(
     place: ItemLocation,
     skipped: &mut BTreeSet<String>,
 ) -> ItemId {
-    let o = v
-        .as_object()
-        .expect("an object of a state line is a JSON object");
+    let o = v.as_object().expect("an object's state is a JSON object");
     let kind = kind_of(num(o, "otyp"));
     for key in o.keys() {
         let known = |k: &str| k == *key;
@@ -260,6 +258,7 @@ fn spawn_object(
         _ => Buc::Uncursed,
     };
     rec.enchantment = i8::try_from(num(o, "spe")).expect("spe fits the engine's i8");
+    rec.weight = u32::try_from(num(o, "owt")).unwrap_or(rec.weight);
     rec.obj.invlet = char::from_u32(num(o, "invlet") as u32).unwrap_or('\0');
     rec.obj.oname = o.get("oname").and_then(Value::as_str).map(str::to_string);
     rec.artifact_id = artifact_id(num(o, "oartifact"));

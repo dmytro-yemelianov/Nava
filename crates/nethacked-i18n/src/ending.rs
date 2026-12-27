@@ -2,7 +2,7 @@
 //! disclose`, `insight.c`), the tombstone and summary (`rip.c`, `end.c
 //! really_done`) and the score list (`topten.c`). Owned by the agent lane.
 
-use crate::counts::{currency, uk_n};
+use crate::counts::uk_n;
 use crate::{makeplural, t_item, Locale, Messages};
 
 /// C `plur(n)`.
@@ -86,6 +86,17 @@ impl Messages {
         }
     }
 
+    /// The question for her pack when a shopkeeper took it at the end.
+    // C: part of end.c disclose
+    pub fn what_you_had(quit: bool, locale: Locale) -> &'static str {
+        match (quit, locale) {
+            (true, Locale::En) => "Do you want to see what you had when you quit?",
+            (true, Locale::Uk) => "Бажаєте переглянути, що ви мали, коли вийшли з гри?",
+            (false, Locale::En) => "Do you want to see what you had when you died?",
+            (false, Locale::Uk) => "Бажаєте переглянути, що ви мали перед смертю?",
+        }
+    }
+
     /// The question before her conducts, which names the achievements when she
     /// has one.
     // C: part of end.c disclose
@@ -95,6 +106,15 @@ impl Messages {
             (false, Locale::Uk) => "Бажаєте переглянути свої обітниці?",
             (true, Locale::En) => "Do you want to see your conduct and achievements?",
             (true, Locale::Uk) => "Бажаєте переглянути свої обітниці й досягнення?",
+        }
+    }
+
+    /// The end of a game that has lasted a billion turns.
+    // C: allmain.c moveloop_core
+    pub fn dungeon_capitulates(locale: Locale) -> &'static str {
+        match locale {
+            Locale::En => "The dungeon capitulates.",
+            Locale::Uk => "Підземелля здається.",
         }
     }
 
@@ -119,14 +139,6 @@ impl Messages {
         match locale {
             Locale::En => ["REST", "IN", "PEACE"],
             Locale::Uk => ["СПОЧИВАЙ", "З", "МИРОМ"],
-        }
-    }
-
-    /// The end of a game that lasted a billion turns (allmain.c:255).
-    pub fn dungeon_capitulates(locale: Locale) -> &'static str {
-        match locale {
-            Locale::En => "The dungeon capitulates.",
-            Locale::Uk => "Підземелля капітулює.",
         }
     }
 
@@ -188,27 +200,130 @@ impl Messages {
         }
     }
 
-    /// C `really_done` for an escape or an ascension.
-    pub fn escaped_with(ascended: bool, points: i64, locale: Locale) -> String {
+    /// A death out of the dungeon, `in_heaven` or on the surface.
+    // C: end.c really_done
+    pub fn ended_beyond(how: usize, in_heaven: bool, points: i64, locale: Locale) -> String {
+        match locale {
+            Locale::En => {
+                let verb = if in_heaven {
+                    "passed away"
+                } else {
+                    ends(how, locale)
+                };
+                let s = plur(points);
+                format!("You {verb} beyond the confines of the dungeon with {points} point{s},")
+            }
+            Locale::Uk => {
+                let verb = if in_heaven {
+                    "відійшли у вічність"
+                } else {
+                    ends(how, locale)
+                };
+                let pts = uk_n(points, "очком", "очками", "очками");
+                format!("Ви {verb} за межами підземелля з {pts},")
+            }
+        }
+    }
+
+    /// C `really_done` for an escape or an ascension: who goes with her on a line of its own,
+    /// `pets` and `cat` for Schroedinger's cat, then the points.
+    // C: end.c really_done
+    pub fn escaped_with(
+        ascended: bool,
+        points: i64,
+        (pets, cat): (&[String], bool),
+        locale: Locale,
+    ) -> Vec<String> {
+        let mut you = match locale {
+            Locale::En => "You".to_string(),
+            Locale::Uk => "Ви".to_string(),
+        };
+        let and = match locale {
+            Locale::En => " and ",
+            Locale::Uk => " і ",
+        };
+        let cat = cat.then(|| Self::schroedingers_cat(false, locale));
+        for who in pets.iter().map(String::as_str).chain(cat) {
+            you.push_str(and);
+            you.push_str(who);
+        }
+        let end = Self::went_with(ascended, points, locale);
+        match pets.is_empty() && cat.is_none() {
+            true => vec![format!("{you} {end}")],
+            false => vec![you, end],
+        }
+    }
+
+    /// "Schroedinger's cat", alone in its box `boxed`.
+    // C: end.c really_done, container_contents
+    pub fn schroedingers_cat(boxed: bool, locale: Locale) -> &'static str {
+        match (boxed, locale) {
+            (true, Locale::En) => "Schroedinger's cat!",
+            (false, Locale::En) => "Schroedinger's cat",
+            (true, Locale::Uk) => "Кіт Шредінгера!",
+            (false, Locale::Uk) => "кіт Шредінгера",
+        }
+    }
+
+    /// "Your body rises from the dead as a wraith..."; a green slime's `slime` is a revenant.
+    /// `name` is the kind's in English.
+    // C: end.c really_done
+    pub fn body_rises(name: &str, slime: bool, locale: Locale) -> String {
+        match (slime, locale) {
+            (false, Locale::En) => {
+                format!("Your body rises from the dead as {}...", crate::an(name))
+            }
+            (true, Locale::En) => format!("Your revenant persists as {}...", crate::an(name)),
+            (false, Locale::Uk) => {
+                let name = crate::t_monster(name, locale);
+                format!("Ваше тіло постає з мертвих: тепер це {name}...")
+            }
+            (true, Locale::Uk) => {
+                let name = crate::t_monster(name, locale);
+                format!("Ви не зникаєте: тепер ви {name}...")
+            }
+        }
+    }
+
+    /// One line of the artifacts carried out: "The Bell of Opening (worth 5000 zorkmids and
+    /// 12500 points)".
+    // C: end.c artifact_score
+    pub fn artifact_worth(
+        (the, name): (bool, &str),
+        (value, unit): (i64, &str),
+        points: i64,
+        locale: Locale,
+    ) -> String {
+        match locale {
+            Locale::En => {
+                let the = if the { "The " } else { "" };
+                format!("{the}{name} (worth {value} {unit} and {points} points)")
+            }
+            Locale::Uk => {
+                let points = uk_n(points, "очко", "очки", "очок");
+                format!(
+                    "{} (вартістю {value} {unit} і {points})",
+                    t_item(name, locale)
+                )
+            }
+        }
+    }
+
+    fn went_with(ascended: bool, points: i64, locale: Locale) -> String {
         match (ascended, locale) {
             (true, Locale::En) => {
-                format!(
-                    "You went to your reward with {points} point{},",
-                    plur(points)
-                )
+                format!("went to your reward with {points} point{},", plur(points))
             }
-            (false, Locale::En) => {
-                format!(
-                    "You escaped from the dungeon with {points} point{},",
-                    plur(points)
-                )
-            }
+            (false, Locale::En) => format!(
+                "escaped from the dungeon with {points} point{},",
+                plur(points)
+            ),
             (true, Locale::Uk) => format!(
-                "Ви отримали свою нагороду з {},",
+                "отримали свою нагороду з {},",
                 uk_n(points, "очком", "очками", "очками")
             ),
             (false, Locale::Uk) => format!(
-                "Ви втекли з підземелля з {},",
+                "втекли з підземелля з {},",
                 uk_n(points, "очком", "очками", "очками")
             ),
         }
@@ -307,13 +422,13 @@ impl Messages {
 
     /// C `really_done`: "%8ld %s (worth %ld %s)," for a valuable carried out
     /// of the dungeon: C `xname` of `count` of it, fully known, its value
-    /// and `currency(2L)`. `name` is C's `actualn`; `stone` is C `GemStone`
+    /// and its unit, `currency(2L)`. `name` is C's `actualn`; `stone` is C `GemStone`
     /// (" stone" after the name).
     pub fn valuable_worth(
         count: i64,
         name: &str,
         stone: bool,
-        worth: i64,
+        (worth, unit): (i64, &str),
         locale: Locale,
     ) -> String {
         match locale {
@@ -325,12 +440,11 @@ impl Messages {
                 if count != 1 {
                     name = makeplural(&name);
                 }
-                format!("{count:8} {name} (worth {worth} zorkmids),")
+                format!("{count:8} {name} (worth {worth} {unit}),")
             }
             Locale::Uk => format!(
-                "{count:8} шт. {} (вартістю {worth} {}),",
-                t_item(name, locale),
-                currency(worth, locale)
+                "{count:8} шт. {} (вартістю {worth} {unit}),",
+                t_item(name, locale)
             ),
         }
     }

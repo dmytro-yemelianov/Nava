@@ -1,50 +1,50 @@
-a2-end-disclose-a	differs Message	0
+a2-end-disclose-a	whole	1
 a2-end-disclose-a-esc	whole	1
 a2-end-disclose-n	whole	1
-a2-end-disclose-q	differs Message	0
+a2-end-disclose-q	whole	1
 a2-end-disclose-y	whole	1
-en-ascend	differs Message	1
-en-bag	differs Draw	1
-en-cat	differs Draw	2
-en-die-pet	differs Draw	1
-en-disclose-n	differs Draw	1
-en-esc-first	differs Draw	1
-en-escape	differs Draw	1
-en-escape-fake	differs Draw	1
-en-escape-stop	differs Draw	1
-en-genocide-self	differs Message	1
-en-ghost-jackal	differs Draw	3
-en-gold	differs Draw	1
-en-lava	differs Draw	1
-en-leash	differs Draw	1
-en-lifesave	differs Draw	3
-en-no-tombstone	differs Draw	1
-en-prefix-minus	differs Draw	1
-en-prefix-mixed	differs Draw	1
-en-prefix-no	differs Draw	1
-en-prefix-none	differs Draw	1
-en-prefix-plus	differs Draw	1
-en-prefix-yes	differs Draw	1
-en-punished	differs Draw	1
-en-q-attributes	differs Draw	1
-en-q-conduct	differs Draw	1
-en-q-genocided	differs Draw	1
-en-q-overview	differs Draw	1
-en-q-possessions	differs Draw	1
-en-q-vanquished	differs Draw	1
-en-quit-later	differs Message	4
+en-ascend	whole	2
+en-bag	whole	2
+en-cat	whole	3
+en-die-pet	whole	2
+en-disclose-n	whole	2
+en-esc-first	differs Message	1
+en-escape	whole	2
+en-escape-fake	whole	2
+en-escape-stop	whole	2
+en-genocide-self	whole	2
+en-ghost-jackal	whole	4
+en-gold	whole	2
+en-lava	whole	2
+en-leash	whole	2
+en-lifesave	whole	4
+en-no-tombstone	whole	2
+en-prefix-minus	whole	2
+en-prefix-mixed	whole	2
+en-prefix-no	whole	2
+en-prefix-none	whole	2
+en-prefix-plus	whole	2
+en-prefix-yes	whole	2
+en-punished	whole	2
+en-q-attributes	whole	2
+en-q-conduct	whole	2
+en-q-genocided	whole	2
+en-q-overview	whole	2
+en-q-possessions	whole	2
+en-q-vanquished	whole	2
+en-quit-later	whole	5
 en-quit-no	whole	43
-en-quit-paranoid	differs Message	1
+en-quit-paranoid	whole	2
 en-quit-paranoid-no	whole	43
-en-quit-turn1	differs Message	0
-en-rise-ghoul	differs Draw	3
-en-rise-mummy	differs Draw	2
-en-rise-vampire	differs Draw	35
-en-rise-wraith	differs Draw	2
-en-rise-zombie	differs Draw	3
-en-shop	differs Draw	9
-en-slime	differs Hero	0
-en-starve	differs Draw	1
-en-steed	differs Draw	1
-en-stone	differs Draw	1
-en-water	differs Draw	1
+en-quit-turn1	whole	1
+en-rise-ghoul	whole	4
+en-rise-mummy	whole	3
+en-rise-vampire	whole	36
+en-rise-wraith	whole	3
+en-rise-zombie	whole	4
+en-shop	whole	10
+en-slime	whole	8
+en-starve	whole	2
+en-steed	whole	2
+en-stone	whole	2
+en-water	whole	2

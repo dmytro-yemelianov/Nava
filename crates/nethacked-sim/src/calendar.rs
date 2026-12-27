@@ -52,11 +52,19 @@ fn civil(days: i64) -> (i64, i64, i64) {
     (year, month, doy - (153 * mp + 2) / 5 + 1)
 }
 
-/// The date of the local time `now` as C's `yyyymmddhhmmss` cut to its day: 20261227.
+/// The date of the local time `now` as a number: 20261227.
 // C: calendar.c yyyymmdd
 pub fn yyyymmdd(now: i64) -> i64 {
     let (year, month, mday) = civil(now.div_euclid(DAY));
     year * 10_000 + month * 100 + mday
+}
+
+/// C `yyyymmddhhmmss(date)`: the local time `now` as fourteen digits.
+// C: calendar.c yyyymmddhhmmss
+pub fn yyyymmddhhmmss(now: i64) -> String {
+    let secs = now.rem_euclid(DAY);
+    let (hour, min, sec) = (secs / 3600, secs / 60 % 60, secs % 60);
+    format!("{:08}{hour:02}{min:02}{sec:02}", yyyymmdd(now))
 }
 
 /// The day of the year, 0 for 1 January (C `tm_yday`).

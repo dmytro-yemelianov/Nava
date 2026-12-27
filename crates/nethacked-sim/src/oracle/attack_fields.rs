@@ -76,6 +76,9 @@ pub(super) const FIG_TRANSFORM: i64 = 6;
 /// C timeout.h `BURN_OBJECT`.
 pub(super) const BURN_OBJECT: i64 = 4;
 
+/// C timeout.h `SHRINK_GLOB`.
+pub(super) const SHRINK_GLOB: i64 = 7;
+
 /// C timeout.h `enum timeout_types`, the timers the engine holds.
 pub(super) fn kind_of_function(function: i64) -> Option<ObjectTimerKind> {
     match function {
@@ -86,6 +89,7 @@ pub(super) fn kind_of_function(function: i64) -> Option<ObjectTimerKind> {
         BURN_OBJECT => Some(ObjectTimerKind::BurnObject),
         HATCH_EGG => Some(ObjectTimerKind::HatchEgg),
         FIG_TRANSFORM => Some(ObjectTimerKind::FigTransform),
+        SHRINK_GLOB => Some(ObjectTimerKind::ShrinkGlob),
         8 => Some(ObjectTimerKind::MeltIceAway),
         _ => None,
     }
@@ -100,7 +104,7 @@ pub(super) fn function_of_kind(k: ObjectTimerKind) -> i64 {
         ObjectTimerKind::BurnObject => 4,
         ObjectTimerKind::HatchEgg => HATCH_EGG,
         ObjectTimerKind::FigTransform => FIG_TRANSFORM,
-        ObjectTimerKind::ShrinkGlob => 7,
+        ObjectTimerKind::ShrinkGlob => SHRINK_GLOB,
         ObjectTimerKind::MeltIceAway => 8,
     }
 }

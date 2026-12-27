@@ -11,13 +11,16 @@ use serde::{Deserialize, Serialize};
 use crate::world::SimulationWorld;
 
 /// One kind of valuable she carried out.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct EndValuable {
     /// The kind first seen in its slot (every glass gem shares one).
     pub typ: K,
     pub count: i64,
     /// The count times the kind's cost, the points it gives.
     pub worth: i64,
+    /// C `currency(2L)`, empty for glass, whose worth is not told.
+    #[serde(default)]
+    pub unit: String,
 }
 
 /// C `gv.valuables`: the gems (every glass in one slot after the real
@@ -83,7 +86,12 @@ impl SimulationWorld {
                     .item_by_id(typ)
                     .map_or(0, |d| i64::from(d.cost));
                 let worth = count.saturating_mul(cost);
-                EndValuable { typ, count, worth }
+                EndValuable {
+                    typ,
+                    count,
+                    worth,
+                    unit: String::new(),
+                }
             }));
         }
         out
@@ -107,6 +115,9 @@ mod tests {
             for id in w.invent() {
                 w.arena.items.remove(id);
             }
+            // no pet comes along to count its hit points
+            let hero = w.player_id;
+            w.arena.actors.retain(|id, _| id == hero);
             let place = ItemLocation::CarriedBy(w.player_id);
             let mut bell = nethacked_data::create_item_record(
                 K::BELL_OF_OPENING,

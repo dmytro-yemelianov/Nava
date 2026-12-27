@@ -393,10 +393,10 @@ fn amulet_strangulation_replays_the_trace() {
     let mut w = trace_world(&t);
     let amulet = carry(&mut w, K::AMULET_OF_STRANGULATION, Buc::Uncursed);
     unidentified(&mut w, amulet);
-    // C's end flow (Die?, bones, disclosure) draws past the death.
+    // the last draw of the death is the bones'
     let mut draws = oracle::draws(&t);
     let bones = draws.iter().position(|d| d.site.contains("can_make_bones"));
-    draws.truncate(bones.expect("the trace dies"));
+    draws.truncate(bones.expect("the trace dies") + 1);
     w.attach_tape(draws);
     let mut events = put_on(&mut w, amulet, None);
     assert!(w.oc_name_known(K::AMULET_OF_STRANGULATION));

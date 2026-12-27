@@ -196,7 +196,7 @@ fn clouds_age_while_the_hero_is_away() {
         let i = cloud(&mut w, off(here, dx), 8);
         w.level.regions[i].ttl = ttl;
     }
-    w.rest_regions(4);
+    w.rest_regions(4, None);
     let mut left: Vec<i64> = w.level.regions.iter().map(|r| r.ttl).collect();
     left.sort_unstable();
     assert_eq!(left, [-1, 5], "the first ended, and did not thin");

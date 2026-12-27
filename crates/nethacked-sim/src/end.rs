@@ -15,6 +15,9 @@ use crate::progress::HeroProgress;
 use crate::world::{KillerFormat, SimulationWorld};
 use crate::GameEvent;
 
+mod aftermath;
+mod arise;
+mod contents;
 pub(crate) mod delayed;
 mod die;
 mod helpless;
@@ -23,6 +26,9 @@ mod really_done;
 mod savelife;
 mod valuables;
 
+pub use arise::GraveArise;
+pub(crate) use die::KeptStep;
+pub use quit::Quitting;
 pub use valuables::EndValuable;
 
 /// C `pickup.c` killer of a bag of holding's explosion.
@@ -144,39 +150,77 @@ pub struct GameEnd {
     /// or ascended, and until the second half ran.
     #[serde(default)]
     pub valuables: Vec<EndValuable>,
+    /// The artifacts and unique items she carried out, as C lists them; empty when an answer
+    /// stopped the disclosure.
+    #[serde(default)]
+    pub artifacts: Vec<EndArtifact>,
+    /// The names of the pets that came along, C `gm.mydogs`.
+    #[serde(default)]
+    pub pets: Vec<String>,
+    /// C `Schroedingers_cat`: the cat in her box is alive.
+    #[serde(default)]
+    pub cat: bool,
+    /// C `taken`: a shopkeeper took her things.
+    #[serde(default)]
+    pub taken: bool,
+    /// Her line in the record; empty for a game of the debug or the explore mode.
+    #[serde(default)]
+    pub record_line: String,
+    /// What C's `topten` prints, up to the score list's last line.
+    #[serde(default)]
+    pub score_list: Vec<String>,
+}
+
+/// One line of C `artifact_score`.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct EndArtifact {
+    /// C `the_unique_obj`: it is "The ...".
+    pub the: bool,
+    pub name: String,
+    pub value: i64,
+    /// C `currency(value)`.
+    pub unit: String,
+    pub points: i64,
+}
+
+impl GameEnd {
+    /// The end of the game at this moment, not yet counted.
+    fn now(w: &SimulationWorld, how: EndHow, killer: Killer) -> Self {
+        Self {
+            how,
+            killer,
+            turn: w.scheduler.turn,
+            depth: w.ending.outside.unwrap_or_else(|| w.cur_depth()),
+            deepest: 0,
+            maxlvl: 0,
+            score: 0,
+            done_money: 0,
+            endtime: None,
+            valuables: Vec::new(),
+            artifacts: Vec::new(),
+            pets: Vec::new(),
+            cat: false,
+            taken: false,
+            record_line: String::new(),
+            score_list: Vec::new(),
+        }
+    }
 }
 
 /// What the first half of `really_done` keeps for the second, saved with the game.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 pub struct PendingEnd {
-    /// C `bones_ok`: card E1 sets it from `can_make_bones`.
+    /// C `bones_ok`: `can_make_bones` said so.
     pub bones_ok: bool,
-    /// C `taken`: a shopkeeper took her things.
-    pub taken: bool,
-}
-
-/// C `u.ugrave_arise`: what the dead hero rises as, a monster's number, or how her body is
-/// left (`NON_PM` -1 a corpse, `LEAVESTATUE` -2, -3 nothing, -4 no grave).
-// C: end.c really_done
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(transparent)]
-pub struct GraveArise(pub i16);
-
-impl GraveArise {
-    pub const NON_PM: Self = Self(-1);
-    pub const LEAVESTATUE: Self = Self(-2);
-}
-
-impl Default for GraveArise {
-    fn default() -> Self {
-        Self::NON_PM
-    }
 }
 
 /// End-of-game bookkeeping. Old saves load as a game in progress with no
 /// starting gold, no deaths and nothing vanquished.
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
 pub struct EndState {
+    /// C's `u.uz.dlevel` while she dies out of the dungeon: 0 on the surface, -10 in heaven.
+    #[serde(default)]
+    pub outside: Option<i32>,
     /// C `u.umoney0`: gold carried at the start; the score counts the gain.
     #[serde(default)]
     pub umoney0: u32,
@@ -245,6 +289,8 @@ impl SimulationWorld {
     /// lets a worn amulet of life saving save the hero (`savelife`), and
     /// otherwise ends the game with `really_done`'s score. Does nothing once
     /// the game has ended.
+    // decided: C goes on with "You are a very tricky wizard, it seems." in the debug mode, and
+    // logs a trickery's reason: bones in the debug mode, C's developers
     pub fn end_game(&mut self, how: EndHow, killer: Killer) -> Vec<GameEvent> {
         let mut events = Vec::new();
         if self.ending.game.is_some() {
@@ -263,7 +309,7 @@ impl SimulationWorld {
             }
             say(&mut events, Messages::still_genocided(self.locale));
         }
-        if !self.done_asks(how, &killer) {
+        if !self.done_asks(how, &killer, &mut events) {
             self.done_for_good(how, killer, &mut events);
         }
         events
@@ -271,11 +317,6 @@ impl SimulationWorld {
 
     /// `really_done` with what the chronicle says of it.
     fn done_for_good(&mut self, how: EndHow, killer: Killer, events: &mut Vec<GameEvent>) {
-        // C really_done: a death on the first move.
-        if self.scheduler.turn <= 1 && how < EndHow::Panicked {
-            let currency = self.currency(200);
-            say(events, &Messages::do_not_pass_go(&currency, self.locale));
-        }
         self.really_done(how, killer, events);
         self.livelog_end();
     }
@@ -340,6 +381,7 @@ impl SimulationWorld {
         say(events, line);
         let killer = self.done_in_by_killer(mon);
         self.fix_multi_reason_for(mon.mon.m_id);
+        self.killer_raises(mon);
         events.extend(self.end_game(how, killer));
     }
 

@@ -19,7 +19,7 @@ use super::pages::{compared, lines_of};
 use super::replies::{self, without_debug};
 use super::{list_keys, magic_keys, questions, setup, Ending};
 use crate::cmdq::Cq;
-use crate::end::{EndHow, Killer};
+use crate::end::{EndHow, Killer, Quitting};
 use crate::events::GameEvent;
 use crate::polyself::POLY_CONTROLLED;
 use crate::world::{say, SimulationWorld};
@@ -98,8 +98,6 @@ fn answered_by_rules(actual: &mut SimulationWorld, command: &Command) -> Option<
             let own = Killer::by("his own player");
             events.extend(actual.end_game(EndHow::Died, own));
         }
-        // C: end.c done2, as the frontends end a game today
-        Command::Quit => events.extend(actual.end_game(EndHow::Quit, Killer::default())),
         Command::Unknown(text) => events.push(GameEvent::LogMessage { text: text.clone() }),
         Command::NoDirection { keys, trap, then } => {
             for key in keys {
@@ -122,6 +120,70 @@ fn answered_by_rules(actual: &mut SimulationWorld, command: &Command) -> Option<
     Some(events)
 }
 
+/// `#quit` with the answers to its questions, those that the frontends ask; the one of the
+/// tutorial is returned, as the engine has its text.
+// C: end.c done2
+fn quit(actual: &mut SimulationWorld, replies: &[String]) -> (Vec<GameEvent>, Vec<String>) {
+    let mut replies = replies.iter();
+    let mut asked = Vec::new();
+    if actual.quit_leaves_tutorial() {
+        asked.push(Messages::leave_tutorial(actual.locale).to_string());
+        if replies.next().is_some_and(|key| key == "yn y") {
+            return (actual.done2(Quitting::BackToPlay), asked);
+        }
+    }
+    asked.push(Messages::really_quit(actual.locale).to_string());
+    let said = match replies.next().is_some_and(|key| key == "yn n") {
+        true => Quitting::No,
+        false => Quitting::Yes,
+    };
+    (actual.done2(said), asked)
+}
+
+/// The answers after her own "Commit suicide?", with that question, which is the debug
+/// command's and which this harness plays.
+// C: wizcmds.c wiz_kill
+fn own_death(
+    actual: &mut SimulationWorld,
+    (replies, end): (&[String], Option<&str>),
+    events: &mut Vec<GameEvent>,
+) -> Vec<String> {
+    let mut asked = vec!["Commit suicide? [yes|n] (n)".to_string()];
+    asked.extend(answer_all(actual, (&mut replies[1..].iter(), end), events));
+    // C: cmd.c reset_cmd_vars, for a command that took no time
+    actual.hero.afflictions.transient.helpless = 0;
+    asked
+}
+
+/// The action of `command`; none for one of the debug mode, which is played here.
+fn action_of(
+    actual: &mut SimulationWorld,
+    command: Command,
+    forced: bool,
+    events: &mut Vec<GameEvent>,
+) -> Option<ActionAst> {
+    match command {
+        Command::Act(action) => Some(action),
+        Command::Answers => None,
+        // C: wizcmds.c wiz_polyself
+        Command::Polyself => {
+            let mut speed = actual.scheduler.hero_speed;
+            actual.polyself(POLY_CONTROLLED, events);
+            actual.prorate_movement(&mut speed);
+            None
+        }
+        Command::WizWish => {
+            actual.wiz_wish(forced);
+            None
+        }
+        Command::WizCast(otyp) => {
+            wiz_cast(actual, otyp, events);
+            None
+        }
+        _ => unreachable!("answered above, or the replay stops before it"),
+    }
+}
+
 /// The hero's command, after C's `m` prefix when `forced`. C reads no
 /// command while the hero is helpless (allmain.c:379-387, 532-536): the turns
 /// she cannot act are the command's she lost them in.
@@ -135,8 +197,15 @@ fn step(
 ) -> (Vec<GameEvent>, Vec<String>) {
     let mut events = Vec::new();
     setup::energy_without_speed(actual);
-    if let Some(events) = answered_here(actual, &command, replies) {
-        return (events, Vec::new());
+    if matches!(command, Command::Quit) {
+        return quit(actual, replies);
+    }
+    if let Some(mut events) = answered_here(actual, &command, replies) {
+        let asked = match command {
+            Command::WizKillSelf => own_death(actual, (replies, end), &mut events),
+            _ => Vec::new(),
+        };
+        return (events, asked);
     }
     if let Command::AfterTwoPrefixes(command) = command {
         actual.do_reqmenu(&mut events);
@@ -144,26 +213,7 @@ fn step(
         return ([events, more].concat(), asked);
     }
     let debug_polyself = matches!(command, Command::Polyself);
-    let action = match command {
-        Command::Act(action) => Some(action),
-        Command::Answers => None,
-        // C: wizcmds.c wiz_polyself
-        Command::Polyself => {
-            let mut speed = actual.scheduler.hero_speed;
-            actual.polyself(POLY_CONTROLLED, &mut events);
-            actual.prorate_movement(&mut speed);
-            None
-        }
-        Command::WizWish => {
-            actual.wiz_wish(forced);
-            None
-        }
-        Command::WizCast(otyp) => {
-            wiz_cast(actual, otyp, &mut events);
-            None
-        }
-        _ => unreachable!("answered above, or the replay stops before it"),
-    };
+    let action = action_of(actual, command, forced, &mut events);
     events.extend(match action {
         Some(action) if forced => actual.step_menu_requested(action),
         Some(action) => {
@@ -174,13 +224,17 @@ fn step(
         }
         None => Vec::new(),
     });
-    let asked = answer_all(actual, (replies, end), &mut events);
+    let mut replies = replies.iter();
+    let mut asked = answer_all(actual, (&mut replies, end), &mut events);
     if debug_polyself {
+        // C: cmd.c reset_cmd_vars, for a command that took no time
+        actual.hero.afflictions.transient.helpless = 0;
         // it took no time, and the loop comes round to the next key
         actual.m_everyturn_effect(actual.player_id, &mut events); // C: allmain.c:481
     }
     while actual.hero_helpless() && actual.hero_in_play() && actual.pending.is_none() {
         events.extend(actual.step_player_action(ActionAst::Wait));
+        asked.extend(answer_all(actual, (&mut replies, end), &mut events));
     }
     (events, asked)
 }
@@ -199,17 +253,16 @@ fn wiz_cast(actual: &mut SimulationWorld, otyp: ItemKindId, events: &mut Vec<Gam
 /// question `end`, at which the log ends, waits: C had no answer for it.
 fn answer_all(
     actual: &mut SimulationWorld,
-    (replies, end): (&[String], Option<&str>),
+    (replies, end): (&mut std::slice::Iter<'_, String>, Option<&str>),
     events: &mut Vec<GameEvent>,
 ) -> Vec<String> {
-    let mut replies = replies.iter();
     let mut asked = Vec::new();
     let ends = |w: &SimulationWorld, left: &[String]| {
         let pending = w.pending_question().filter(|_| left.is_empty());
         end.is_some_and(|end| pending.is_some_and(|q| q.text.trim_end() == end.trim_end()))
     };
     while !ends(actual, replies.as_slice()) {
-        let Some(reply) = replies::shop_reply(actual, &mut replies) else {
+        let Some(reply) = replies::shop_reply(actual, replies) else {
             break;
         };
         asked.extend(actual.pending_question().map(|q| q.text));
@@ -223,11 +276,9 @@ fn entered(w: &mut SimulationWorld) -> Option<&'static str> {
 }
 
 /// What a command that unwound shows.
-fn panicked(w: &mut SimulationWorld, p: Box<dyn Any + Send>, outlived: bool) -> Found {
+fn panicked(w: &mut SimulationWorld, p: Box<dyn Any + Send>) -> Found {
     let d = super::super::compare::unwound(p);
-    // C's draws after its `Die?` were dropped, the engine's stay
-    let over = d.text.ends_with("C: no draw left") && w.ending.game.is_some();
-    (!over || !outlived).then(|| (None, d.kind, d.text, entered(w)))
+    Some((None, d.kind, d.text, entered(w)))
 }
 
 /// Plays one action on `actual` (after C's `m` prefix when `forced`) and
@@ -252,10 +303,10 @@ pub(super) fn play(
     let run = catch_unwind(AssertUnwindSafe(|| step(actual, action, answers, forced)));
     let (events, ours) = match run {
         Ok(e) => e,
-        Err(p) => return panicked(actual, p, touched.outlived),
+        Err(p) => return panicked(actual, p),
     };
     let stub = entered(actual);
-    if let Some((end, log)) = end.filter(|_| actual.ending.game.is_some() && !touched.outlived) {
+    if let Some((end, log)) = end.filter(|_| actual.game_end().is_some()) {
         let told = told_lines(&events, help, msgs, actual.locale);
         return ended(actual, (end, &told, log), (&touched.asks, ours), stub);
     }
@@ -263,15 +314,10 @@ pub(super) fn play(
         return Some((None, kind, text, stub));
     }
     let dead = actual.ending.game.is_some();
-    // C's `really_done`, or the rest, did not run
-    let cut = dead && touched.outlived || touched.unfinished.is_some();
+    let cut = touched.unfinished.is_some(); // the rest did not run
     let told = told_lines(&events, help, msgs, actual.locale);
     if let Some(text) = lines_differ(&told, msgs, cut) {
         return Some((None, DiffKind::Message, text, stub));
-    }
-    if touched.outlived && !dead {
-        let text = "C's hero dies in this command (Die?), Rust's lives on";
-        return Some((None, DiffKind::Hero, text.into(), stub));
     }
     let asked = !ours.is_empty();
     if let Some(text) = questions::not_asked(actual, &touched.asks, ours) {
@@ -283,7 +329,7 @@ pub(super) fn play(
         let text = questions::stops_elsewhere(q, pending.as_deref(), asked);
         return text.map(|text| (None, DiffKind::Message, text, stub));
     }
-    if dead && (touched.outlived || !touched.hero) {
+    if dead && !touched.hero {
         return None; // C's `done` writes no state of a game that is over
     }
     let first = compare_state(actual, exp, touched).into_iter().next();

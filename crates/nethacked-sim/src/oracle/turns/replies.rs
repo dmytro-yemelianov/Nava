@@ -14,9 +14,10 @@ use crate::question::{
 use crate::world::SimulationWorld;
 
 /// Whether the scene stops at the question with the `answers` it has left.
-// C: end.c done; a scene is over at "Die?", but where she says yes
-fn scene_is_over(world: &SimulationWorld, answers: &[String]) -> bool {
-    if world.asks_die() && !answers.first().is_some_and(|a| says_yes(a)) {
+pub(super) fn scene_is_over(world: &SimulationWorld, answers: &[String]) -> bool {
+    // a letter was the command's, which had asked for it
+    let decides = |a: &String| a.starts_with("line ") || ["yn y", "yn n", "yn q"].contains(&&**a);
+    if world.asks_die() && !answers.iter().any(decides) {
         return true;
     }
     // the script of the scene stopped at it
@@ -94,10 +95,6 @@ fn bills_reply(rows: &[QuestionRow], answers: &mut std::slice::Iter<'_, String>)
     let picked = |(_, r): &(usize, &QuestionRow)| letters.contains(r.letter);
     let rows = rows.iter().enumerate().filter(picked);
     Reply::Picks(rows.map(|(i, _)| (i, 0)).collect())
-}
-
-fn says_yes(answer: &str) -> bool {
-    matches!(answer, "yn y" | "line yes")
 }
 
 /// The Oracle's two offers, or the menu of the sort order.

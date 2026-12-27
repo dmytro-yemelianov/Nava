@@ -66,8 +66,16 @@ impl SimulationWorld {
         self.step_held(action, false)
     }
 
-    /// One command and the turns it takes, the canned queue left alone.
+    /// One command and the turns it takes, the canned queue left alone; what a hero who died in
+    /// it and lives on does in the rest of it.
     fn step_held(&mut self, action: ActionAst, menu_requested: bool) -> Vec<GameEvent> {
+        let kept = self.keep_step(&action, menu_requested);
+        let events = self.step_once(action, menu_requested);
+        self.step_lived_through(kept, events)
+    }
+
+    /// [`Self::step_held`] up to a "Die?".
+    pub(crate) fn step_once(&mut self, action: ActionAst, menu_requested: bool) -> Vec<GameEvent> {
         let (action, menu_requested) = match action {
             ActionAst::Request(inner) => (*inner, true),
             action => (action, menu_requested),
