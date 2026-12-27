@@ -27,6 +27,7 @@ pub mod kept;
 pub mod keymap;
 mod look;
 pub mod mcp;
+mod mcp_options;
 mod menus;
 pub mod messages;
 mod naming;

@@ -44,6 +44,11 @@ impl KeptOptions {
         }
     }
 
+    /// Keeps `statement` as it stands.
+    pub fn push(&mut self, statement: &str) {
+        self.lines.push(statement.trim().to_string());
+    }
+
     pub fn text(&self) -> String {
         self.lines.iter().map(|l| format!("{l}\n")).collect()
     }

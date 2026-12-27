@@ -3,10 +3,10 @@
 //! command.
 
 use nethacked_i18n::Messages;
-use nethacked_sim::options::{option_of, SetOutcome};
+use nethacked_sim::options::{option_of, NewGameOptions, SetOutcome};
 
 use crate::command::{Command, Reply};
-use crate::kept::DRAWN;
+use crate::kept::{KeptOptions, DRAWN};
 use crate::session::AgentSession;
 
 impl AgentSession {
@@ -67,6 +67,33 @@ impl AgentSession {
         let outcome = self.world_mut().set_option(statement);
         self.remember_lines(&outcome.messages);
         outcome
+    }
+
+    /// [`Self::set_option`] by name, which the games this session is reset into keep.
+    pub fn set_named_option(&mut self, statement: &str) -> SetOutcome {
+        let outcome = self.set_option(statement);
+        if outcome.accepted {
+            self.named.push(statement);
+        }
+        outcome
+    }
+
+    /// The options of the game this session is reset into: those set by name, then `more`,
+    /// which may set what C takes only at the start. `Err` is the setter's complaint.
+    pub fn next_options(&self, more: &[String]) -> Result<(NewGameOptions, KeptOptions), String> {
+        let mut named = self.named.clone();
+        more.iter().for_each(|statement| named.push(statement));
+        let (start, refused) = named.new_game(self.world().locale);
+        match refused.is_empty() {
+            true => Ok((start, named)),
+            false => Err(refused.join(" ")),
+        }
+    }
+
+    /// Takes the options a reset session was made with.
+    pub fn take_named(&mut self, named: KeptOptions) {
+        self.drawn = named.drawn();
+        self.named = named;
     }
 
     /// Space, which C binds to nothing unless `rest_on_space` makes it wait.
