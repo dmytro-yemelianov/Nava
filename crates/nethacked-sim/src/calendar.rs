@@ -141,6 +141,7 @@ impl SimulationWorld {
             say(&mut events, Messages::friday_the_13th(self.locale));
             self.change_luck(-1);
         }
+        events.append(&mut self.move_ctx.told.start); // the pickup of a new game
         events
     }
 

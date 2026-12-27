@@ -8,6 +8,7 @@ use serde::{Deserialize, Serialize};
 
 use super::{PendingQuestion, QuestionKind, QuestionView};
 use crate::events::GameEvent;
+use crate::pickup::AutoRun;
 use crate::world::SimulationWorld;
 
 /// do_name.c `docall`: call the type `otyp`. The object may be used up.
@@ -21,6 +22,9 @@ pub struct CallQuestion {
     /// The picks of a pick up that the answer goes on with.
     #[serde(default)]
     pub rest: Option<Vec<(ItemId, u32)>>,
+    /// Automatic pickup asked: it takes no move, and the step goes on.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub auto: Option<AutoRun>,
 }
 
 impl CallQuestion {
@@ -42,7 +46,11 @@ impl SimulationWorld {
     pub(crate) fn answer_call(&mut self, reply: Reply) -> Vec<GameEvent> {
         let mut events = Vec::new();
         if let Some(PendingQuestion::Call(CallQuestion {
-            otyp, spent, rest, ..
+            otyp,
+            spent,
+            rest,
+            auto,
+            ..
         })) = self.pending.take()
         {
             match reply {
@@ -51,9 +59,13 @@ impl SimulationWorld {
                 }
                 _ => {}
             }
-            match rest {
-                Some(rest) => self.menu_pickup(rest, &mut events),
-                None => self.scheduler.hero_act(spent),
+            match (rest, auto) {
+                (Some(rest), Some(mut run)) => {
+                    run.spent += spent;
+                    self.autopick_out(rest, run, &mut events);
+                }
+                (Some(rest), None) => self.menu_pickup(rest, &mut events),
+                (None, _) => self.scheduler.hero_act(spent),
             }
         }
         events

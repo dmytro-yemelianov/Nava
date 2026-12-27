@@ -108,19 +108,22 @@ impl SimulationWorld {
     // C: part of insight.c basics_enlightenment
     fn enl_autopickup(&mut self, en: &mut Enlightenment) {
         let here = self.hero_coord();
-        // not modelled: ga.apelist, ", with exceptions": the engine keeps no exceptions (M8c)
+        let but = !self.options.autopickup_exceptions.is_empty();
         let types = self.options.pickup_types.clone();
         let text = if !self.options.autopickup {
             phrase!("off")
         } else if self.costly_spot(here) {
             // being in a shop inhibits autopickup, even 'pickup_thrown'
             phrase!("on, but temporarily disabled while inside the shop")
-        } else if types.is_empty() {
-            phrase!("on for all types")
-        } else if self.options.pickup_thrown {
-            phrase!("on for '%s' plus thrown", types)
         } else {
-            phrase!("on for '%s'", types)
+            match (types.is_empty(), self.options.pickup_thrown, but) {
+                (true, _, false) => phrase!("on for all types"),
+                (true, _, true) => phrase!("on for all types, with exceptions"),
+                (_, true, false) => phrase!("on for '%s' plus thrown", types),
+                (_, true, true) => phrase!("on for '%s' plus thrown, with exceptions", types),
+                (_, false, false) => phrase!("on for '%s'", types),
+                (_, false, true) => phrase!("on for '%s', with exceptions", types),
+            }
         };
         en.msg("Autopickup ", "is ", "was ", text, "");
     }

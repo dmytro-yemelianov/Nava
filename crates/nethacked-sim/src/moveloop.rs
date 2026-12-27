@@ -152,6 +152,7 @@ impl SimulationWorld {
         let _ = self.rnd(9000);
         self.set_wear(None, &mut Vec::new()); // for the side effects of the kit
         self.reset_justpicked();
+        self.first_pickup();
         self.moveloop.seer_turn = u64::from(self.rnd(30));
     }
 

@@ -168,7 +168,7 @@ pub use character_choice::{CharacterChoice, ChoiceAsk, ChoiceQuestion};
 pub use discoveries::{DiscoClass, DiscoLine};
 pub use end::{EndHow, EndState, GameEnd, Killer};
 pub use events::{Flown, GameEvent};
-pub use invent::here::PILE_LIMIT;
+pub use invent::here::LookHere;
 pub use invent::{
     compactify, invletter_value, AdjustSlot, InvRow, InvView, SortLoot, SplitAmount, INVLET_BASIC,
 };

@@ -1,7 +1,9 @@
 //! Picking up (C `pickup.c`): `,`, what comes out of a container, and the
 //! answer to the question that a heavy load asks.
 
+mod autopick;
 mod cat;
+mod decor;
 mod here;
 mod lift;
 mod loot;
@@ -23,6 +25,7 @@ use nethacked_i18n::{FloorLine, Messages, WornPhrase};
 use nethacked_types::{Buc, ItemClass};
 
 use crate::events::GameEvent;
+use crate::invent::here::LookHere;
 use crate::invent::SortLoot;
 use crate::question::{CallQuestion, LiftQuestion, PendingQuestion};
 use crate::shk::cstr;
@@ -79,7 +82,7 @@ impl SimulationWorld {
             .into_iter()
             .find(|&o| corpse(self, o) && self.will_feel_cockatrice(o, false));
         if felt.is_some() {
-            let _ = self.look_here(0, false, events);
+            let _ = self.look_here(0, LookHere::default(), events);
         }
         felt.is_some()
     }

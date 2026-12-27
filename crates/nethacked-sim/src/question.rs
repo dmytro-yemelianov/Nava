@@ -24,6 +24,7 @@ use nethacked_core::{ActionAst, Reply};
 use serde::{Deserialize, Serialize};
 
 use crate::events::GameEvent;
+use crate::pickup::AutoRun;
 use crate::world::SimulationWorld;
 
 mod annotate;
@@ -277,6 +278,10 @@ impl SimulationWorld {
         | Some(PendingQuestion::PayDamage(PayDamageQuestion { spent, .. }))
         | Some(PendingQuestion::Pay(PayQuestion { spent, .. }))
         | Some(PendingQuestion::Priest(PriestQuestion { spent, .. }))
+        | Some(PendingQuestion::Lift(LiftQuestion {
+            auto: Some(AutoRun { spent, .. }),
+            ..
+        }))
         | Some(PendingQuestion::Position(PositionQuestion { spent, .. }))
         | Some(PendingQuestion::Teleport(TeleportQuestion { spent, .. }))
         | Some(PendingQuestion::Lock(LockQuestion { spent, .. }))

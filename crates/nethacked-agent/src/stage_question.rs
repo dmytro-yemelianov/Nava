@@ -37,6 +37,7 @@ impl AgentSession {
                 giver: Default::default(),
             }),
             "call" => PendingQuestion::Call(CallQuestion {
+                auto: None,
                 otyp: crate::filters::otyp(w, first_item(&pack)?)
                     .ok_or("the item has no type")?
                     .obj_index(),

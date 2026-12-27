@@ -252,7 +252,7 @@ fn ask_reply<'a>(form: &AskForm, answers: &mut impl Iterator<Item = &'a String>)
 
 fn asks_ynq(q: &PendingQuestion) -> bool {
     match q {
-        PendingQuestion::Lock(_) | PendingQuestion::PayDamage(_) => true,
+        PendingQuestion::Lift(_) | PendingQuestion::Lock(_) | PendingQuestion::PayDamage(_) => true,
         PendingQuestion::Music(q) => q.stage != MusicStage::Tune,
         PendingQuestion::Magic(MagicQuestion { ask, .. }) => matches!(ask, MagicAsk::Offer { .. }),
         PendingQuestion::Untrap(q) => !matches!(q.stage, UntrapStage::Tool { .. }),
