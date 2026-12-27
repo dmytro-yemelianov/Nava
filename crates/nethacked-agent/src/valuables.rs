@@ -22,7 +22,7 @@ fn gem_stone(typ: K) -> bool {
     typ == K::FLINT || ((K::DILITHIUM_CRYSTAL..=K::JADE).contains(&typ) && !BARE.contains(&typ))
 }
 
-// C: end.c really_done (the list of valuables after an escape or an
+// C: end.c really_done (the lists of artifacts and valuables after an escape or an
 // ascension)
 pub(crate) fn valuables_lines(w: &SimulationWorld, end: &GameEnd) -> Vec<String> {
     let loc = w.locale;
@@ -34,9 +34,13 @@ pub(crate) fn valuables_lines(w: &SimulationWorld, end: &GameEnd) -> Vec<String>
         }
         let name = def.map_or("", |d| d.name.as_str());
         let stone = is_gem && gem_stone(v.typ);
-        Messages::valuable_worth(v.count, name, stone, v.worth, loc)
+        Messages::valuable_worth(v.count, name, stone, (v.worth, &v.unit), loc)
     };
-    end.valuables.iter().map(line).collect()
+    let artifact = |a: &nethacked_sim::EndArtifact| {
+        Messages::artifact_worth((a.the, &a.name), (a.value, &a.unit), a.points, loc)
+    };
+    let artifacts = end.artifacts.iter().map(artifact);
+    artifacts.chain(end.valuables.iter().map(line)).collect()
 }
 
 #[cfg(test)]

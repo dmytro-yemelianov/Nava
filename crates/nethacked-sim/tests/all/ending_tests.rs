@@ -63,14 +63,14 @@ fn the_traces_of_the_end_agree_whole() {
 }
 
 /// The others stop where C goes on into what the engine has not: `can_make_bones`' draw
-/// (bones.c, M8).
+/// (bones.c; the stub is card B1's).
 #[test]
 fn the_other_traces_of_the_end_stop_at_a_named_call() {
     let bones = "C made 1 draws Rust did not";
     for name in ["end-offer-moloch", "end-offer-moloch-life"] {
         let r = replay(name);
         let d = r.difference.as_ref().expect(name);
-        assert_eq!((r.agreed, d.stub), (0, None), "{name}");
+        assert_eq!((r.agreed, d.stub), (0, Some("can_make_bones")), "{name}");
         assert!(d.text.ends_with(bones), "{name}: {}", d.text);
     }
     for name in ["end-offer-moloch", "end-offer-moloch-life"] {

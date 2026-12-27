@@ -9,7 +9,7 @@
 use nethacked_data::roles::race_stats;
 use nethacked_i18n::Messages;
 use nethacked_sim::options::PARANOID_QUIT;
-use nethacked_sim::{is_fake_amulet, is_real_amulet, EndHow, GameEnd, Killer, SimulationWorld};
+use nethacked_sim::{is_fake_amulet, is_real_amulet, EndHow, GameEnd, Quitting, SimulationWorld};
 use nethacked_types::{Alignment, Locale};
 
 use crate::arms::agreed;
@@ -84,21 +84,33 @@ impl AgentSession {
         self.end_context.time = valid.then_some(hhmmss);
     }
 
+    /// The questions of `#quit`; a no still ends a count and her sleep.
     // C: end.c done2
     #[allow(clippy::result_large_err)]
-    pub(crate) fn ask_quit(&self, answers: &mut Answers) -> Result<Plan, Reply> {
-        if self.world().game_end().is_some() {
+    pub(crate) fn ask_quit(&mut self, answers: &mut Answers) -> Result<Plan, Reply> {
+        let w = self.world();
+        if w.game_end().is_some() {
             return Err(refuse(""));
         }
-        let w = self.world();
+        if w.quit_leaves_tutorial() {
+            match agreed(w, "quit", Messages::leave_tutorial, false, answers) {
+                Ok(()) => return Ok(Plan::Quit(Quitting::BackToPlay)),
+                Err(Reply::Refused { .. }) => {}
+                Err(ask) => return Err(ask),
+            }
+        }
         let whole = w.paranoid(PARANOID_QUIT);
-        agreed(w, "quit", Messages::really_quit, whole, answers)?;
-        Ok(Plan::Quit)
+        let agreed = agreed(w, "quit", Messages::really_quit, whole, answers);
+        if matches!(agreed, Err(Reply::Refused { .. })) {
+            self.world_mut().done2(Quitting::No);
+        }
+        agreed.map(|()| Plan::Quit(Quitting::Yes))
     }
 
-    /// C `done(QUIT)`: the game ends where it stands; no time passes.
-    pub(crate) fn quit(&mut self) -> Reply {
-        let events = self.world_mut().end_game(EndHow::Quit, Killer::default());
+    /// `#quit` as she `said`: the game ends where it stands, or she leaves the tutorial.
+    // C: end.c done2
+    pub(crate) fn quit(&mut self, said: Quitting) -> Reply {
+        let events = self.world_mut().done2(said);
         self.set_last_events(events);
         let messages = self.said();
         self.remember_lines(&messages);
@@ -115,36 +127,7 @@ impl AgentSession {
         let Some(end) = self.world().game_end().cloned() else {
             return Err(refuse(""));
         };
-        let loc = self.world().locale;
-        let mut stopped = false;
-        for q in self.questions() {
-            let c = match answers.take() {
-                None => {
-                    let w = self.world();
-                    let gone = (w.num_genocides() > 0, w.num_extinct() > 0);
-                    let text = match q.key {
-                        'g' => Messages::genocided_question(gone.0, gone.1, loc),
-                        'c' => Messages::conduct_question(w.count_achievements() > 0, loc),
-                        key => Messages::disclose_question(key, loc),
-                    };
-                    return Err(yes_no("yn_function:disclose", text, q.choices));
-                }
-                Some(Answer::YesNo(c))
-                    if q.choices.contains(*c) || (*c == 'a' && matches!(q.key, 'v' | 'g')) =>
-                {
-                    *c
-                }
-                Some(Answer::Cancel) => 'q',
-                Some(_) => return Err(refuse("")),
-            };
-            if c == 'q' {
-                stopped = true;
-                break;
-            }
-            if matches!(c, 'y' | 'a') {
-                self.disclosed(&q, c, &end, answers)?;
-            }
-        }
+        let stopped = self.disclosed_all(&end, answers)?;
         // the second half runs once, after the last answer
         let events = self.world_mut().finish_end(stopped);
         if !events.is_empty() {
@@ -155,19 +138,76 @@ impl AgentSession {
         let end = self.world().game_end().cloned().unwrap_or(end);
         let t0 = self.entry(&end);
         if !stopped {
-            page(
-                answers,
-                end_window(self.world(), &end, self.end_context.year),
-            )?;
-            let ranking = rank(self.world().scores(), &t0);
-            page(answers, score_page(&ranking, &t0, end.score, loc))?;
+            let year = self.end_context.year;
+            page(answers, end_window(self.world(), &end, year))?;
+        }
+        let mut lines = self.score_lines(&t0, &end, stopped);
+        if lines.iter().any(|l| !l.is_empty()) {
+            page(answers, std::mem::take(&mut lines))?;
+        }
+        if stopped {
+            lines.extend([String::new(), String::new()]);
         }
         Err(Reply::Ended(EndSummary {
             how: death_text(self.world()),
             score: end.score,
             record_line: record_line(&t0),
             dumplog: self.dumplog(&end),
+            lines,
         }))
+    }
+
+    /// The questions and the pages, up to the answer that ends them: whether one did (C
+    /// `done_stopprint`).
+    // C: end.c disclose
+    #[allow(clippy::result_large_err)]
+    fn disclosed_all(&mut self, end: &GameEnd, answers: &mut Answers) -> Result<bool, Reply> {
+        for q in self.questions() {
+            let c = match self.world().should_query_disclose_option(q.key) {
+                (false, answer) => answer,
+                (true, _) => match answers.take() {
+                    None => {
+                        let text = self.disclose_text(q.key, end);
+                        return Err(yes_no("yn_function:disclose", text, q.choices));
+                    }
+                    Some(Answer::YesNo(c))
+                        if q.choices.contains(*c) || (*c == 'a' && matches!(q.key, 'v' | 'g')) =>
+                    {
+                        *c
+                    }
+                    Some(Answer::Cancel) => 'q',
+                    Some(_) => return Err(refuse("")),
+                },
+            };
+            if c == 'q' {
+                return Ok(true);
+            }
+            if c == 'y' || (c == 'a' && matches!(q.key, 'v' | 'g')) {
+                self.disclosed(&q, c, end, answers)?;
+            }
+        }
+        Ok(false)
+    }
+
+    /// The question `key` in words.
+    // C: end.c disclose; insight.c list_vanquished, list_genocided
+    fn disclose_text(&self, key: char, end: &GameEnd) -> &'static str {
+        let w = self.world();
+        let loc = w.locale;
+        match key {
+            'i' if end.taken => Messages::what_you_had(end.how == EndHow::Quit, loc),
+            'g' => Messages::genocided_question(w.num_genocides() > 0, w.num_extinct() > 0, loc),
+            'c' => Messages::conduct_question(w.count_achievements() > 0, loc),
+            key => Messages::disclose_question(key, loc),
+        }
+    }
+
+    /// The score list as `topten` prints it; an answer that `stopped` the disclosure leaves
+    /// out the list itself.
+    // C: topten.c topten
+    fn score_lines(&self, t0: &TopTenEntry, end: &GameEnd, stopped: bool) -> Vec<String> {
+        let ranking = rank(self.world().scores(), t0);
+        score_page(&ranking, t0, (end.score, stopped), self.world().locale)
     }
 
     /// The page of `q`, answered `c`. An `a` picks the order of the list
@@ -186,7 +226,13 @@ impl AgentSession {
             return Ok(());
         }
         let lines = match q.key {
-            'i' => self.inventory_page(false),
+            'i' => {
+                page(answers, self.inventory_page(false))?;
+                for contents in self.world_mut().pack_contents(false) {
+                    page(answers, contents)?;
+                }
+                return Ok(());
+            }
             'a' => self.attributes_page(end),
             'v' => vanquished_page(self.world(), false),
             'g' => genocided_page(self.world(), false),
@@ -272,7 +318,7 @@ impl AgentSession {
     fn entry(&self, end: &GameEnd) -> TopTenEntry {
         let w = self.world();
         let hero = w.arena.actors.get(w.player_id);
-        let (hp, maxhp) = hero.map_or((0, 0), |p| (p.hp as i32, p.max_hp as i32));
+        let (hp, maxhp) = w.uhp();
         let code = |s: &str| {
             let mut c = s.chars();
             let head = c.next().map(|h| h.to_ascii_uppercase());
@@ -290,7 +336,7 @@ impl AgentSession {
         TopTenEntry {
             version: [5, 0, 0],
             points: end.score,
-            deathdnum: dnum(w.current_branch),
+            deathdnum: w.ending.outside.map_or(dnum(w.current_branch), |_| 0),
             deathlev: end.depth,
             maxlvl: end.maxlvl,
             hp,

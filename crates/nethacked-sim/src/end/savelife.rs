@@ -57,9 +57,9 @@ impl SimulationWorld {
     /// of a sickness cured, the hero helpless for the rest of the turn
     /// (`multi = -1`) with its `nomovemsg` and `multi_reason`, and out of
     /// her engulfer or holder.
-    // not modelled: svc.context.move = 0 (no context.move; the moveloop, M8)
-    // and u.ugrave_arise = NON_PM (bones, M8); disp.botl and curs_on_u
-    // (display); endmultishot(FALSE) is the volley's (throw/volley.rs volley)
+    // `endmultishot(FALSE)` is the volley's (throw/volley.rs volley), and `context.move = 0`
+    // the helpless turn's: `multi = -1` ends her move
+    // decided: C sets disp.botl and calls curs_on_u: the status line, the terminal
     // C: end.c savelife
     pub(super) fn savelife(&mut self, how: EndHow, events: &mut Vec<GameEvent>) {
         let givehp = 50 + 10 * (self.hero_attr(A_CON) / 2);
@@ -98,6 +98,7 @@ impl SimulationWorld {
         if self.plight.utrap != 0 && self.plight.utraptype == UTrapType::Lava {
             self.reset_utrap(false, events);
         }
+        self.ending.ugrave_arise = super::GraveArise::NON_PM;
         self.hero_props.get_mut(Prop::Unchanging).intrinsic = 0;
         self.savelife_frees(events);
     }

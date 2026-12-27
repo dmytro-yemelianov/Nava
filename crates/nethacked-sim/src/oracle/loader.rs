@@ -160,11 +160,16 @@ fn dungeon_of(seed: u64, mut game: SimulationWorld) -> Dungeon {
 /// The scenario's script; "" when there is none. A trace of `@runs` has the number of its run
 /// after the scenario's name.
 pub(super) fn script_of(scenario: &str) -> String {
+    scenario_file(scenario, "script")
+}
+
+/// The scenario's file of that extension; "" when there is none.
+pub(super) fn scenario_file(scenario: &str, extension: &str) -> String {
     let dir = concat!(
         env!("CARGO_MANIFEST_DIR"),
         "/../../scripts/oracle/scenarios"
     );
-    let read = |name: &str| std::fs::read_to_string(format!("{dir}/{name}.script")).ok();
+    let read = |name: &str| std::fs::read_to_string(format!("{dir}/{name}.{extension}")).ok();
     let of_runs = || {
         let (name, run) = scenario.rsplit_once('-')?;
         run.parse::<u32>().ok().and_then(|_| read(name))
@@ -181,8 +186,8 @@ fn plays_without_debug_mode(script: &str) -> bool {
 /// M8b: the new game has the options of `@options` before the hero's kit.
 fn stream_of(t: &Trace) -> Stream {
     let mut stream = Stream::from(1);
-    // the C harness records with `!legacy` (scripts/oracle/record.py OPTIONS)
-    stream.start.set("!legacy");
+    // the C harness records with these (scripts/oracle/record.py OPTIONS)
+    stream.start.set("!legacy,toptenwin");
     if let Some(options) = t.header.get("options") {
         stream.start.set(options);
     }

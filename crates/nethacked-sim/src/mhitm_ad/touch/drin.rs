@@ -138,6 +138,9 @@ impl SimulationWorld {
             if mhitu == MAttk::MISS {
                 return; // academic: the hero keeps her mind in any shape
             }
+            if self.ending.game.is_some() {
+                return; // C's `done` has not returned
+            }
         }
         // adjattrib gives dunce cap message when appropriate
         let n = self.rnd(2) as i32;

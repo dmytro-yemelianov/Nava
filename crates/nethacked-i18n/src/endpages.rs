@@ -138,6 +138,8 @@ impl Messages {
             // C: spell.c show_spells
             ("no_spells", Locale::En) => "You didn't know any spells.",
             ("no_spells", Locale::Uk) => "Ви не знали жодного закляття.",
+            ("spells", Locale::En) => "Spells:",
+            ("spells", Locale::Uk) => "Закляття:",
             (_, Locale::En) => "No species were genocided or became extinct.",
             (_, Locale::Uk) => "Жоден вид не винищено і жоден не вимер.",
         }

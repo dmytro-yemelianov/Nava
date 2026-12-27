@@ -143,9 +143,9 @@ fn a_boulder_kills_for_the_hero_who_knew_the_trap() {
     }
 }
 
-// C: trap.c:3414-3424 launch_obj, end.c:1203 really_done
+// C: trap.c:3414-3424 launch_obj
 #[test]
-fn a_boulder_hits_the_hero_and_goes_on_unless_she_dies() {
+fn a_boulder_hits_the_hero_and_goes_on() {
     let way = (K::BOULDER, c(18, 10), c(24, 10), ROLL);
     let draws = [("rnd", 20, 7), ("rnd", 20, 10)];
     let mut w = hall();
@@ -157,32 +157,24 @@ fn a_boulder_hits_the_hero_and_goes_on_unless_she_dies() {
     assert_eq!((ret, lines[0].as_str()), (1, "You are hit by a boulder!"));
     let hp = w.arena.actors[w.player_id].hp;
     assert_eq!((hp, w.moveloop.multi), (83, 0));
-
-    let mut w = hall();
-    w.arena.actors[w.player_id].hp = 1;
-    let boulder = lay(&mut w, K::BOULDER, c(18, 10));
-    let otyp = i32::from(K::BOULDER.0);
-    let mut start = None;
-    while w.ending.game.is_none() {
-        start = w.get_obj_location(boulder); // it rolls to and fro
-        w.launch_obj(otyp, c(18, 10), c(24, 10), ROLL, &mut Vec::new());
-    }
-    // where a bones file wants it
-    assert!(start.is_some() && w.get_obj_location(boulder) == start);
 }
 
-// C: end.c:1201 really_done: only who dies leaves bones
+// C: trap.c force_launch_placement, which really_done calls when bones will be made
 #[test]
-fn who_quits_leaves_the_boulder_in_the_air() {
-    for (how, placed) in [(EndHow::Drowning, true), (EndHow::Quit, false)] {
+fn the_boulder_in_the_air_lands_for_the_bones_and_stays_there_for_who_quits() {
+    for quits in [false, true] {
         let mut w = hall();
         let item = w.mksobj(K::BOULDER, false, false);
         w.arena.items[item].trapped = true;
         let at = c(18, 10);
         w.carry.launchplace = Some(crate::carry_over::LaunchPlace { item, at });
-        w.end_game(how, Killer::bare("a test"));
-        assert_eq!(w.arena.items_at_floor(at) == [item], placed);
-        assert_eq!(w.arena.items[item].trapped, !placed);
+        if quits {
+            w.end_game(EndHow::Quit, Killer::bare("a test"));
+        } else {
+            w.force_launch_placement(&mut Vec::new());
+        }
+        assert_eq!(w.arena.items_at_floor(at) == [item], !quits);
+        assert_eq!(w.arena.items[item].trapped, quits);
     }
 }
 

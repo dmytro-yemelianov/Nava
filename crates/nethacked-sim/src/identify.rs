@@ -26,10 +26,11 @@ pub(crate) use by_quaff::Quaffed;
 
 use nethacked_arena::ItemId;
 use nethacked_data::{item_skill_id, ItemKindId as K};
+use nethacked_i18n::objnam::the_unique_obj;
 use nethacked_i18n::Messages;
 use nethacked_types::ItemClass;
 
-use crate::end::EndHow;
+use crate::end::{EndArtifact, EndHow};
 use crate::events::GameEvent;
 use crate::weapon::is_weptool;
 use crate::world::{say, SimulationWorld};
@@ -203,16 +204,14 @@ impl SimulationWorld {
     }
 
     /// The end of the game identifies the pack, for the disclosure and the
-    /// dump; a hero who escaped or ascended then learns the artifacts and
-    /// unique items listed for points, in containers too.
+    /// dump. Returns C's `Schroedingers_cat`: the cat in a box of hers is alive.
     // C: end.c really_done
-    pub fn identify_at_end(&mut self, how: EndHow) {
-        if how == EndHow::Panicked {
-            return;
-        }
-        let pack = self.invent();
+    pub fn identify_at_end(&mut self, how: EndHow, events: &mut Vec<GameEvent>) -> bool {
         let mut cat_lives = false; // C Schroedingers_cat
-        for &id in &pack {
+        if how == EndHow::Panicked {
+            return cat_lives;
+        }
+        for id in self.invent() {
             self.disclose(id);
             self.set_cknown_lknown(id);
             // C observes Schroedinger's cat now: a cat that lives leaves the
@@ -221,21 +220,18 @@ impl SimulationWorld {
                 if cat_lives {
                     self.arena.items[id].enchantment = 0;
                 } else {
-                    self.observe_quantum_cat(id, false, false, &mut Vec::new());
+                    self.observe_quantum_cat(id, false, false, events);
                     cat_lives = self.is_schroedingers_box(id);
                 }
             }
         }
-        if matches!(how, EndHow::Escaped | EndHow::Ascended) {
-            self.artifact_score(&pack);
-            // not modelled: the valuables list's discoveries, end.c:1507 (M8)
-        }
+        cat_lives
     }
 
     /// `discover_object(otyp, TRUE, TRUE, FALSE)` and the four knowledge bits,
     /// as `really_done` and `artifact_score` set them.
     // C: end.c really_done, artifact_score
-    fn disclose(&mut self, id: ItemId) {
+    pub(crate) fn disclose(&mut self, id: ItemId) {
         if let Some(idx) = self.obj_idx(id) {
             self.discover_object_at(idx, true, true, false);
         }
@@ -266,21 +262,36 @@ impl SimulationWorld {
         list.iter().map(points).sum()
     }
 
-    /// What `artifact_score` learns of the artifacts and unique items of
-    /// `list` and its containers.
-    // not modelled: their lines with the `currency` of each (M8)
-    // C: end.c artifact_score
-    fn artifact_score(&mut self, list: &[ItemId]) {
+    /// The lines of the artifacts and unique items of `list` and its containers, which she
+    /// learns; their points are [`Self::artifact_points`].
+    // C: end.c artifact_score, when not counting
+    pub(crate) fn artifact_score(&mut self, list: &[ItemId], out: &mut Vec<EndArtifact>) {
         for &id in list {
+            let otyp = self.otyp(id);
             let unique = matches!(
-                self.otyp(id),
+                otyp,
                 Some(K::BELL_OF_OPENING | K::SPE_BOOK_OF_THE_DEAD | K::CANDELABRUM_OF_INVOCATION)
             );
-            if unique || self.arena.items[id].artifact_id.is_some() {
+            let artifact = self.arena.items[id].artifact_id.is_some();
+            if unique || artifact {
+                let value = self.arti_cost(id);
                 self.disclose(id);
+                let def = otyp.and_then(|k| self.ruleset.item_by_id(k));
+                let kind = || def.map_or(String::new(), |d| d.name.clone());
+                let aid = self.arena.items[id].artifact_id.as_deref();
+                let mut arts = self.ruleset.artifacts.iter();
+                let art = aid.and_then(|aid| arts.find(|a| a.id == aid));
+                let name = art.map(|a| self.artiname(a)).unwrap_or_else(kind);
+                out.push(EndArtifact {
+                    the: the_unique_obj(&self.obj_view(id)),
+                    name,
+                    value,
+                    unit: self.currency(value),
+                    points: value * 5 / 2,
+                });
             }
             let contents = self.arena.items_in_container(id);
-            self.artifact_score(&contents);
+            self.artifact_score(&contents, out);
         }
     }
 }

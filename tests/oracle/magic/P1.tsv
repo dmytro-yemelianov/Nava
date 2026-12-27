@@ -4,13 +4,13 @@ angry-displeased	whole	3
 angry-lesson	whole	3
 angry-other-altar	whole	3
 angry-punish	whole	3
-angry-zap	differs Draw	0
+angry-zap	stub can_make_bones	0
 angry-zap-armor	differs Draw	0
 angry-zap-disint	whole	3
-angry-zap-engulfed	differs Draw	0
-angry-zap-reflect	differs Draw	0
-angry-zap-shirt	differs Draw	0
-angry-zap-shock	differs Draw	0
+angry-zap-engulfed	stub can_make_bones	0
+angry-zap-reflect	stub can_make_bones	0
+angry-zap-shirt	stub can_make_bones	0
+angry-zap-shock	stub can_make_bones	0
 pray-blind	whole	3
 pray-collapsing	whole	3
 pray-confused	whole	3

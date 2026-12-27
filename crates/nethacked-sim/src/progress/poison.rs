@@ -48,8 +48,7 @@ impl SimulationWorld {
         };
         if i == 0 && typ != A_CHA {
             let loss: u32 = 6 + self.d(4, 6); // attrib.c:365
-            let hp = self.arena.actors.get(self.player_id).map_or(0, |p| p.hp);
-            if hp <= loss {
+            if self.uhp().0 <= loss as i32 {
                 say(events, Messages::poison_was_deadly(false, self.locale));
                 let died = self.poisoned_to_death(pkiller, events);
                 if !died {
@@ -57,7 +56,7 @@ impl SimulationWorld {
                 }
                 return died;
             }
-            self.poison_drains(typ, loss, events);
+            self.poison_drains((typ, pkiller), loss, events);
         } else if i > 5 {
             // HP damage; more likely--but less severe--with missiles
             let loss = if thrown_weapon {
@@ -100,12 +99,17 @@ impl SimulationWorld {
     /// attrib.c:373-382: a poison that is not deadly takes `loss` hit points
     /// and maximum hit points, and Constitution and `typ`.
     // C: part of `poisoned` (attrib.c)
-    fn poison_drains(&mut self, typ: usize, loss: u32, events: &mut Vec<GameEvent>) {
-        let level = self.hero_level();
-        if let Some(p) = self.arena.actors.get_mut(self.player_id) {
-            p.max_hp = p.max_hp.saturating_sub(loss / 2).max(level.max(3));
-            p.hp = p.hp.saturating_sub(loss).min(p.max_hp).max(1);
-        }
+    fn poison_drains(
+        &mut self,
+        (typ, pkiller): (usize, &str),
+        loss: u32,
+        events: &mut Vec<GameEvent>,
+    ) {
+        let (olduhp, uhpmax) = self.uhp();
+        let newuhpmax = uhpmax - loss as i32 / 2;
+        self.setuhpmax(newuhpmax.max(self.minuhpmax(3)), true);
+        let loss = self.adjuhploss(loss as i32, olduhp);
+        self.losehp(loss, self.poison_killer(pkiller), events);
         let loss = if typ != A_CON { -1 } else { -3 };
         if self.adjattrib_into(Attr::Con, loss, 1, events) {
             say(events, &self.poisontell(A_CON, true));

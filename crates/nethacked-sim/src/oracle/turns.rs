@@ -39,7 +39,7 @@ use look_keys::{asks_where_to_look, describe_passed, draw_for_look, looks, pick_
 use pages::{compared, helps_to_a_direction, shows_a_page, shows_a_passage, ATTRIBUTES};
 use play::play;
 pub use report::{Ending, TurnDiff, TurnReport};
-use setup::{as_she_was_told, ends_at_die, looked, rerolled, set_up};
+use setup::{as_she_was_told, looked, rerolled, set_up};
 use way_keys::after_prefixes;
 
 /// The lines after which C reads the cursor's keys.
@@ -55,6 +55,25 @@ fn asks_where_to(m: &str) -> bool {
     let steed = m.strip_prefix("Where do you and ");
     let steed = steed.and_then(|m| m.strip_suffix(" want to be teleported?"));
     m == Messages::where_teleported(steed, Locale::En)
+}
+
+/// The question the log ends at: its last line, or that of a teleport whose cursor waits.
+fn last_question(t: &Trace) -> Option<String> {
+    match t.events.last()? {
+        TraceEvent::Ask(q) => Some(q.clone()),
+        TraceEvent::Msg(m) if m.starts_with("Move cursor to ") => {
+            let said = t
+                .events
+                .iter()
+                .rev()
+                .take_while(|e| !matches!(e, TraceEvent::Cmd(_)));
+            said.into_iter().find_map(|e| match e {
+                TraceEvent::Msg(m) if asks_where_to(m) => Some(m.clone()),
+                _ => None,
+            })
+        }
+        _ => None,
+    }
 }
 
 struct Turns<'a> {
@@ -109,11 +128,6 @@ impl Turns<'_> {
     /// Notes a line of the trace, but for those of a cursor, which are the
     /// frontend's.
     fn note_line(&mut self, m: &str) {
-        // C: end.c done, whose "Die?" only debug mode asks
-        if self.touched.outlived || m == "OK, so you don't die." {
-            self.touched.outlived = true;
-            return;
-        }
         // C: do_name.c namefloorobj, whose getpos names its goal only once
         let names_floor = self.group.last().is_some_and(|g| g == "pick f");
         if names_floor && self.cursor.is_none() && m.starts_with("(For instructions") {
@@ -184,20 +198,9 @@ impl Turns<'_> {
         self.enlightened |= menu && line.ends_with(ATTRIBUTES) || helps_to_a_direction(line);
         let novel = self.draws.last().is_some_and(|d| shows_a_passage(&d.site));
         let shown = self.enlightened || novel || shows_a_page(&self.group, menu);
-        if !self.touched.outlived && shown && compared(line) {
+        if shown && compared(line) {
             self.msgs.push(line.to_string());
         }
-    }
-
-    /// [`Self::close`] with a command of the trace still to come: a replay
-    /// that stops with nothing against it stopped at a death she outlived.
-    fn close_before_more(&mut self) -> bool {
-        let goes_on = self.close();
-        let r = &mut self.report;
-        if !goes_on && r.difference.is_none() && r.stopped.is_none() {
-            r.outlived = Some(r.commands - 1);
-        }
-        goes_on
     }
 
     /// The keys of the group and the answers C's questions were given, the
@@ -219,7 +222,9 @@ impl Turns<'_> {
         let mut replies = asked_replies(&group);
         if let Some(from) = self.cursor.take() {
             let keys = group.split_off(from);
-            replies.extend(self.cursor_answer(&keys));
+            if !keys.is_empty() || self.touched.unfinished.is_none() {
+                replies.extend(self.cursor_answer(&keys));
+            }
             replies.extend(answers_after(keys));
         }
         (group, replies)
@@ -229,7 +234,7 @@ impl Turns<'_> {
     fn note_event(&mut self, e: &TraceEvent) {
         // moving the cursor draws in C, which describes each square (`autodescribe`)
         let moves = looks(&self.group) && self.cursor_moves();
-        let playing = !self.group.is_empty() && !self.touched.outlived && !moves;
+        let playing = !self.group.is_empty() && !moves;
         match e {
             TraceEvent::Rng(d) if playing => self.draws.push(d.clone()),
             TraceEvent::Win(m) => self.note_window(m, false),
@@ -301,10 +306,10 @@ impl Turns<'_> {
             &self.exp,
             &self.touched,
         );
-        let outlived = std::mem::take(&mut self.touched).outlived;
+        self.touched = Touched::default();
         let Some((monster, kind, text, stub)) = found else {
             self.report.agreed += 1;
-            return !outlived;
+            return true;
         };
         self.report.difference = Some(TurnDiff {
             command,
@@ -439,11 +444,7 @@ fn replay<'a>(
         }
     }
     if s.report.difference.is_none() && s.report.stopped.is_none() {
-        s.touched.outlived |= ends_at_die(t);
-        s.touched.unfinished = match t.events.last() {
-            Some(TraceEvent::Ask(q)) => Some(q.clone()),
-            _ => None,
-        };
+        s.touched.unfinished = last_question(t);
         s.close();
     }
     s.report.skipped = s.exp.skipped.clone();
@@ -462,7 +463,7 @@ impl Turns<'_> {
         let last_is_prefix = last_key.is_some_and(is_prefix);
         let picking =
             travel_picking(&self.group) || self.cursor_moves() || list_keys::slaying(&self.group);
-        if !is_answer(c) && !last_is_prefix && !picking && !self.close_before_more() {
+        if !is_answer(c) && !last_is_prefix && !picking && !self.close() {
             return false;
         }
         if self.group.is_empty() {

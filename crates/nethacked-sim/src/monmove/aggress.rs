@@ -28,6 +28,16 @@ pub fn zombie_form(pm: &MonsterDef) -> Option<M> {
     })
 }
 
+/// The kinds of `zombie_maker`.
+// C: part of mon.c zombie_maker
+pub(crate) fn makes_zombies(pm: &MonsterDef) -> bool {
+    match pm.glyph {
+        'Z' => !matches!(pm.id, Some(M::GHOUL | M::SKELETON)),
+        'L' => true,
+        _ => false,
+    }
+}
+
 impl SimulationWorld {
     /// C `zombie_maker(mon)`: it makes zombies of what it kills.
     // C: mon.c zombie_maker
@@ -35,11 +45,7 @@ impl SimulationWorld {
         if self.arena.actors[mon].is_cancelled {
             return false;
         }
-        self.mdat(mon).is_some_and(|pm| match pm.glyph {
-            'Z' => !matches!(pm.id, Some(M::GHOUL | M::SKELETON)),
-            'L' => true,
-            _ => false,
-        })
+        self.mdat(mon).is_some_and(makes_zombies)
     }
 
     /// C `mm_2way_aggression(magr, mdef)`: one that makes zombies attacks one

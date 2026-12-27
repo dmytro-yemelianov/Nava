@@ -347,7 +347,7 @@ fn score_list_as_c_shows_it() {
     assert!(summary
         .record_line
         .starts_with("5.0.0 1000 0 1 1 16 16 0 20261210 20261210 0 Val Hum Fem Neu wizard,quit"));
-    let list = pages.last().unwrap();
+    let list = &pages.last().unwrap()[1..]; // C prints an empty line first
     assert_eq!(list[0], "You reached the 13th place on the top 100 list.");
     assert_eq!(list[1], "");
     assert_eq!(list[2], format!("{:<71}Hp [max]", " No  Points     Name"));
@@ -830,6 +830,7 @@ fn escape_counts_and_lists_valuables_as_c() {
         .unwrap();
     let expected = [
         "You escaped from the dungeon with 25550 points,",
+        "The Eye of the Aethiopica (worth 4000 zorkmids and 10000 points)",
         "       4 worthless pieces of colored glass,",
         "       2 rubies (worth 7000 zorkmids),",
         "       2 emeralds (worth 5000 zorkmids),",

@@ -102,8 +102,16 @@ pub fn insert_entry(list: &mut Vec<TopTenEntry>, e: TopTenEntry) -> Option<usize
 }
 
 // C: topten.c topten (the display part)
-pub(crate) fn score_page(r: &Ranking, t0: &TopTenEntry, urexp: i64, loc: Locale) -> Vec<String> {
-    let mut out = Vec::new();
+pub(crate) fn score_page(
+    r: &Ranking,
+    t0: &TopTenEntry,
+    (urexp, stopped): (i64, bool),
+    loc: Locale,
+) -> Vec<String> {
+    if stopped {
+        return Vec::new(); // the window is not displayed
+    }
+    let mut out = vec![String::new()];
     if let Some(points) = r.not_beaten {
         out.extend([Messages::topten_not_beaten(points, loc), String::new()]);
     }

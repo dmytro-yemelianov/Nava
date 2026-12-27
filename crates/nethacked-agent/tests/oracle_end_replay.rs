@@ -95,7 +95,9 @@ struct Shown {
 /// of the inventory's menu has no letter, and the overview's menu no title.
 fn as_traced(mut lines: Vec<String>, asked: Option<&String>) -> Vec<String> {
     let is = |key| asked.is_some_and(|q| q == Messages::disclose_question(key, Locale::En));
-    if is('i') {
+    // her pack is first, where its question may not be asked
+    let taken = [false, true].map(|quit| Messages::what_you_had(quit, Locale::En));
+    if asked.is_none_or(|q| taken.contains(&q.as_str())) || is('i') {
         return lines.into_iter().map(without_letter).collect();
     }
     if is('o') && lines.first().is_some_and(String::is_empty) {
@@ -127,11 +129,21 @@ fn disclose(s: &mut AgentSession, mut keys: VecDeque<Option<String>>) -> Result<
         }
         let prompt = match reply {
             Reply::Ask(prompt) => prompt,
-            Reply::Ended(_) => return Ok(shown),
+            Reply::Ended(end) => {
+                shown.lines.extend(end.lines);
+                return Ok(shown);
+            }
             other => return Err(format!("the disclosure answers {other:?}")),
         };
         if let PromptKind::Page { lines } = prompt.kind {
-            shown.lines.extend(as_traced(lines, shown.asks.last()));
+            // only the pages of the question itself: the end window and the score list, which
+            // begin with a blank line too, follow the second half
+            let over = s.world().end_is_over();
+            let lines = match over {
+                true => lines,
+                false => as_traced(lines, shown.asks.last()),
+            };
+            shown.lines.extend(lines);
             answers.push(Answer::Cancel);
             continue;
         }
@@ -182,8 +194,7 @@ fn end_of_game(
     oracle::bones_saved_diff(w, t).map(|text| (DiffKind::Object, text))
 }
 
-/// A scene's row: `whole` and the commands that agreed, `dies` when the replay agrees up
-/// to a death that C's debug hero outlives, else what it stops at and the command.
+/// A scene's row: `whole` and the commands that agreed, else what it stops at and the command.
 fn outcome(report: &TurnReport) -> String {
     if let Some(d) = &report.difference {
         return match d.stub {
@@ -193,9 +204,6 @@ fn outcome(report: &TurnReport) -> String {
     }
     if let Some(why) = &report.stopped {
         return format!("unplayed {why}");
-    }
-    if let Some(command) = report.outlived {
-        return format!("dies\t{command}");
     }
     format!("whole\t{}", report.agreed)
 }
