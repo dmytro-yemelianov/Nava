@@ -126,11 +126,6 @@ impl SimulationWorld {
         }
     }
 
-    /// Whether the menu of options is up.
-    pub fn choosing_options(&self) -> bool {
-        self.drawn_options().is_some()
-    }
-
     fn show_options(&mut self, state: State) {
         let loc = self.locale;
         let mut menu = Menu::default();

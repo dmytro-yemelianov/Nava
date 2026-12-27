@@ -187,7 +187,7 @@ fn the_options_of_the_start_are_taken_only_there_and_saved() {
     assert!(back.progress.history.roleplay.pauper);
 }
 
-// C: options.c add_autopickup_exception, remove_autopickup_exception
+// C: options.c add_autopickup_exception
 #[test]
 fn an_exception_is_read_in_c_s_three_spellings() {
     let mut w = world();
@@ -206,9 +206,6 @@ fn an_exception_is_read_in_c_s_three_spellings() {
     let bad = w.add_exception("\"(\"");
     assert!(!bad.accepted);
     assert!(bad.messages[0].starts_with("regex error in AUTOPICKUP_EXCEPTION: "));
-    w.remove_exception(1);
-    assert_eq!(w.options.autopickup_exceptions.len(), 2);
-    assert_eq!(w.options.autopickup_exceptions[1].pattern, "lizard");
 }
 
 // C: makedefs.c do_data; files.c display_file

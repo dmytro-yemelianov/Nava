@@ -22,11 +22,6 @@ impl AgentSession {
         self.world().clone().screen_description(c)
     }
 
-    /// What map symbol `symbol` can be (C `pager.c dowhatis`, by symbol).
-    pub fn whatis(&self, symbol: char) -> Vec<String> {
-        vec![self.world().symbol_description(symbol)]
-    }
-
     /// Where the cursor of the `getpos` prompt `prompt_id` starts: for travel
     /// the goal still cached (C `iflags.travelcc`), for a polearm or a hook
     /// the square the engine chose, else the hero.

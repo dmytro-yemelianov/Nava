@@ -9,10 +9,14 @@ use crate::render::style_for;
 use crossterm::event::{KeyCode, KeyEvent, KeyModifiers};
 use crossterm::style::Color;
 use nethacked_agent::screen::CellKind;
-use nethacked_agent::{command_for_key, AgentSession, Command};
+use nethacked_agent::{command_for_key, AgentSession, Answer, Command};
 use nethacked_arena::ItemLocation;
 use nethacked_sim::{ActionAst, Coord};
 use nethacked_types::{Alignment, Buc, DbDir, DbUnder, DoorState, Locale, Tile, TrapType};
+
+#[path = "../../nethacked-agent/tests/support/what_is.rs"]
+mod support_what_is;
+use support_what_is::what_is;
 
 const LOCALES: [Locale; 2] = [Locale::En, Locale::Uk];
 
@@ -202,7 +206,7 @@ fn the_rogue_level_draws_c_rogue_symbols() {
 #[test]
 fn a_typed_symbol_means_the_default_set_on_the_rogue_level() {
     let mut s = session(Locale::En, r#"{"goto":"rogue"}"#);
-    let typed = s.whatis('%').remove(0);
+    let typed = what_is(&mut s, 2, Answer::Text("%".into())).remove(0);
     assert!(typed.contains("piece of food"), "{typed}");
     assert!(!typed.contains("staircase"), "{typed}");
     let at = beside(&mut s);

@@ -67,13 +67,6 @@ pub fn invletter_value(letter: char) -> u32 {
 }
 
 impl SimulationWorld {
-    /// Sorts objects of the pack by letter, as C's menus with inventory
-    /// letters list them (`SORTLOOT_INVLET`). Several `#` keep their order.
-    // C: part of sortloot_cmp (invent.c)
-    pub fn sort_by_invlet(&self, objs: &mut [ItemId]) {
-        objs.sort_by_key(|otmp| invletter_value(self.inv_letter(*otmp)));
-    }
-
     /// The objects of the pack with the letters `lets`, or all of them
     /// (`None` or no letter), after `xtra_choice`, which is no object ("your
     /// bare hands"). One letter gives the object's line; the whole pack is a
