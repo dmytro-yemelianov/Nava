@@ -212,8 +212,8 @@ mod tests {
         use nethacked_agent::Answer;
         use nethacked_types::Locale;
         for (locale, words) in [
-            (Locale::En, "You went to your reward with"),
-            (Locale::Uk, "Ви отримали свою нагороду з"),
+            (Locale::En, "went to your reward with"),
+            (Locale::Uk, "отримали свою нагороду з"),
         ] {
             let dir = std::env::temp_dir()
                 .join(format!("nh-tui-ascend-{}-{locale:?}", std::process::id()));
