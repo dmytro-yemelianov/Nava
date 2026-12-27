@@ -61,6 +61,7 @@ vitals 12 born=1 died=0 flags=0
 vitals 13 born=1 died=0 flags=0
 vitals 158 born=3 died=0 flags=0
 vitals 322 born=1 died=0 flags=0
+seen dnum=0 dlevel=1 ureached=9 br=-1 flags=0 feat=[1,0,0,0,0,0,0,0,0,0,0,0,0] rooms=[]
 cmd key .
 rng rn2(70)=16 @maybe_generate_rnd_mon allmain.c:166
 rng rn2(82)=62 @moveloop_core allmain.c:360

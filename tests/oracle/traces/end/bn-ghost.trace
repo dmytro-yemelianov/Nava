@@ -72,6 +72,8 @@ vitals 10 born=0 died=0 flags=8
 vitals 16 born=1 died=0 flags=0
 vitals 284 born=1 died=0 flags=1
 vitals 322 born=1 died=0 flags=0
+achieved list=[6,3,1,4]
+seen dnum=0 dlevel=1 ureached=9 br=-1 flags=0 feat=[0,0,0,0,0,0,0,0,0,0,0,0,0] rooms=[]
 cmd key .
 msg Are you waiting to get hit?  Use 'm' prefix to force a no-op (to rest).
 cmd key z

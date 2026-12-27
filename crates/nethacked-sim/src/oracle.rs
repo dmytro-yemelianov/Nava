@@ -31,6 +31,7 @@ mod mhitm_rows;
 mod mon_fields;
 mod monsters;
 mod objects;
+mod past;
 mod risings;
 mod rooms;
 mod shop_state;
@@ -106,7 +107,7 @@ pub enum TraceEvent {
     /// knowledge, a pack object's fields); `key=value` pairs.
     Probe(String),
     /// A state line of the monster oracle (O5): `level sq mon mongone hero
-    /// vitals call poss ret`. `tag` is the first word, `text` the rest,
+    /// vitals call poss ret seen achieved`. `tag` is the first word, `text` the rest,
     /// untouched; the loader (X3) gives each tag its types.
     State {
         tag: String,
@@ -117,8 +118,8 @@ pub enum TraceEvent {
 }
 
 /// The tags of [`TraceEvent::State`].
-pub const STATE_TAGS: [&str; 9] = [
-    "level", "sq", "mon", "mongone", "hero", "vitals", "call", "poss", "ret",
+pub const STATE_TAGS: [&str; 11] = [
+    "level", "sq", "mon", "mongone", "hero", "vitals", "call", "poss", "ret", "seen", "achieved",
 ];
 
 /// `rng <func>(<args>)=<result> @<caller> <file>:<line>`.
