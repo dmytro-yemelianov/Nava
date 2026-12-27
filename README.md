@@ -11,7 +11,7 @@ NetHackED is a Rust reimplementation of selected **NetHack** mechanics (derived 
 ![NetHackED in the browser](docs/images/play-pixel.png)
 
 
-**Status: work in progress.** Of 543 player-visible NetHack 5.0 features audited against the C source, 408 work as in C, 124 are partial and 11 are missing. It has all 383 NetHack monster species as data (generated from the C source), all 440 object types and 33 artifacts. See the [parity tables](docs/parity/README.md) and the [roadmap](docs/roadmap.md).
+**Status: work in progress.** Of 543 player-visible NetHack 5.0 features audited against the C source, 417 work as in C, 117 are partial and 9 are missing. It has all 383 NetHack monster species as data (generated from the C source), all 440 object types and 33 artifacts. See the [parity tables](docs/parity/README.md) and the [roadmap](docs/roadmap.md).
 
 **Latest release: [v0.17.0](https://github.com/dmytro-yemelianov/NetHackED/releases/tag/v0.17.0) (M8a, visions and texts).** A hallucinating hero sees imagined monsters, objects, traps, colors, liquids and gods, drawn from a random stream of the display's own, so that the game goes as it would have gone. The Oracle gives consultations for gold, novels open on a passage and Death quotes them, and the hero's fruit can be named. Achievements and conducts are counted and shown (`#conduct`), with `#chronicle`, `#vanquished` and `#genocided`. Enlightenment answers `^X`, the wand and the potion, the helm of opposite alignment turns her, and the quest's texts are windows. All of it speaks Ukrainian too.
 

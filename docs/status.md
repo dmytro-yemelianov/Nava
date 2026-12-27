@@ -27,7 +27,7 @@ The board of M8a is in the git history (`6bd87cc7c`); its reports are in `~/.cac
 | Y3 | oracle | Sonnet | done | | 2 repairs of gate 1 |
 | F1 | surface | Sonnet | done | | |
 | F2 | surface | Sonnet | done | | |
-| Z1 | sim | Sonnet | running | | |
+| Z1 | sim | Sonnet | done | | |
 
 ## Open, for later milestones
 
