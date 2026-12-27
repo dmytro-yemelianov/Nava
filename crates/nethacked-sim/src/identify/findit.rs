@@ -159,16 +159,14 @@ impl SimulationWorld {
         };
         let hider =
             { self.mdat(mon) }.is_some_and(|d| is_hider(d) || hides_under(d) || d.glyph == ';');
-        let number = self.mdat(mon).and_then(|d| d.id).map(|i| i.0);
-        let shown = number.map(BriefGlyph::Monster);
         if self.arena.actors[mon].mon.m_ap_type != MApType::Nothing {
-            if let Some(glyph) = shown {
+            if let Some(glyph) = self.brief_monster(self.mdat(mon)) {
                 self.flash_glyph_at(at, glyph, events);
             }
             self.seemimic(mon, events);
             found.revealed.mons += 1;
         } else if self.arena.actors[mon].mon.mundetected && hider {
-            if let Some(glyph) = shown {
+            if let Some(glyph) = self.brief_monster(self.mdat(mon)) {
                 self.flash_glyph_at(at, glyph, events);
             }
             self.arena.actors[mon].mon.mundetected = false;

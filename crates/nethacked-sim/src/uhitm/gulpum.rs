@@ -161,11 +161,8 @@ impl SimulationWorld {
     fn start_engulf(&mut self, mdef: ActorId, how: Engulfer, events: &mut Vec<GameEvent>) {
         if !self.invisible() {
             self.map_location(self.hero_coord());
-            let form = self.youmonst_data().and_then(|d| d.id);
-            if let Some(number) = form.map(|i| i.0) {
-                let squares = vec![self.arena.actors[mdef].coord];
-                let glyph = crate::events::BriefGlyph::Monster(number);
-                events.push(GameEvent::BriefDrawn { glyph, squares });
+            if let Some(glyph) = self.brief_monster(self.youmonst_data()) {
+                self.flash_glyph_at(self.arena.actors[mdef].coord, glyph, events);
             }
         }
         let whom = self.mon_nam(&self.arena.actors[mdef]);
