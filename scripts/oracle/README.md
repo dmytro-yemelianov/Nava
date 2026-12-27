@@ -278,7 +278,7 @@ The script, one line each (`;` starts a comment):
 | `history on` | (M8b) each later `putmsghistory` is written as `history TEXT`; a text file C shows is written as `file NAME` |
 | `yn $` | the last letter the prompt offers, i.e. the item added last (starting kits vary, so letters do); the gold where only `$` is offered |
 | `yn-default X` | the answer to every later prompt the script does not answer |
-| `pick LETTERS` | the rows to select in the menu C shows next, by the letters tty gives them (`a`-`z`, `A`-`Z` down the selectable rows C leaves unlettered); it must be the line right after the input that brings up the menu. Without it a menu selects nothing |
+| `pick LETTERS` | the rows to select in the menu C shows next, by the letters tty gives them (`a`-`z`, `A`-`Z` down the selectable rows C leaves unlettered); `pick 0` picks nothing and `pick \e` is Escape at the menu; it must be the line right after the input that brings up the menu. Without it a menu selects nothing |
 | `mkmon M X Y F` | call `makemon(&mons[M], X, Y, F)` (M is `-` for NULL; F is hex flags) from the script, with no game command; used by `makemon-all` and `makemon-random`. The trace shows `cmd mkmon ...`, then the draws and the `call makemon` block |
 | `makedog` | call `makedog()`: the pet of `@pet` (without `@pet dog` there is none), beside the hero |
 | `set KEY V` | (M6c) `tune` (the passtune), `uheard`, `record`, `level` (`u.ulevel` alone), `luck`, `confused`, `deaf` (turns), `sanctum 1` (every altar of the level becomes a high altar: `des.altar` makes one only inside a temple) |

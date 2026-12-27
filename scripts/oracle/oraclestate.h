@@ -959,9 +959,9 @@ oracle_stage(const char *item)
     }
     if (!strcmp(item, "probe")) { /* O1 (M8c): probe.lua without wizard mode */
         pline("@probe hp=%d hpmax=%d pw=%d pwmax=%d xl=%d dlvl=%d depth=%d "
-              "nutrition=%d moves=%ld uluck=%d", u.uhp, u.uhpmax, u.uen,
+              "nutrition=%d moves=%ld uluck=%d enc=%d", u.uhp, u.uhpmax, u.uen,
               u.uenmax, u.ulevel, u.uz.dlevel, depth(&u.uz), u.uhunger,
-              svm.moves, u.uluck);
+              svm.moves, u.uluck, near_capacity());
         return 1;
     }
     if (!strcmp(item, "identify")) {

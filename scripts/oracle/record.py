@@ -299,7 +299,7 @@ def include_libs(text):
 
 
 def reset_playground(name, meta, bones=None):
-    for pattern in ("*wizard.*", "save/*", "bon*"):
+    for pattern in ("*wizard.*", "?lock.*", "save/*", "bon*"):
         for p in PLAY.glob(pattern):
             p.unlink()
     for f in ("record", "logfile", "xlogfile", "livelog", "perm"):
@@ -499,10 +499,15 @@ def body_line(ln):
 
 def read_probe(lines):
     """Hero state from the probe message and the ^X menu."""
-    state = {}
+    state, outside = {}, {}
     for ln in lines:
         text = ln.split(" ", 1)[1] if " " in ln else ""
-        if text.startswith("probe "):
+        if text.startswith(("probe ", "@probe ")):  # O1 (M8c): `cprobe`
+            kvs = dict(kv.split("=") for kv in text.split()[1:])
+            if "enc" in kvs:  # ^X outside the debug mode tells neither
+                outside = {"luck": kvs["uluck"],
+                           "encumbrance": ENCUMBRANCE[int(kvs["enc"])]}
+            text = text.lstrip("@")
             for k, v in (kv.split("=") for kv in text[6:].split()):
                 if k in PROBE_KEYS:
                     state[PROBE_KEYS[k]] = v
@@ -521,6 +526,7 @@ def read_probe(lines):
                 state["encumbrance"] = m.group(1).capitalize()
     if any(re.search(r"hit di(ce|e)\b", ln) for ln in lines):
         state.setdefault("exp", "0")  # a polymorphed hero's ^X tells no experience
+    state = {**outside, **state}
     missing = [k for k in STATE if k not in state]
     if missing:
         raise RecordError(f"probe did not give {', '.join(missing)}")

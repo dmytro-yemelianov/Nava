@@ -35,7 +35,8 @@
      yn-default X answer X to every later yn prompt the script does not
                   answer itself (endings: "Die?" and the DYWYPI questions)
      pick XY      the rows to select in the menu C asks next, by letter;
-                  digits before a letter are its count (M8b): pick 2a
+                  digits before a letter are its count (M8b): pick 2a;
+              `pick 0` picks nothing, `pick \e` is Escape (M8c)
      pick? XY     the same, but a letter with no row is skipped, and a
                   "pick?" no menu asks for is dropped (a scroll of identify
                   asks for as many rows as a roll allows, or none)
@@ -335,6 +336,11 @@ static int pick_rows(int w, int how, struct menu_item **out) {
         rnglog_note(buf);
         letters = by_name;
         goto chosen;
+    }
+    if (pos < nitems && !strcmp(items[pos], "pick \\e")) { /* O1 (M8c) */
+        pos++;
+        rnglog_note("cmd pick \\e");
+        return -1; /* Escape at the menu */
     }
     if (pos >= nitems || (strncmp(items[pos], "pick ", 5) && !optional))
         return 0;
