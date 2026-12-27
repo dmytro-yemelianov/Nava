@@ -4,6 +4,7 @@
 
 use nethacked_i18n::Messages;
 use nethacked_sim::options::{option_of, NewGameOptions, SetOutcome};
+use nethacked_sim::GameEvent;
 
 use crate::command::{Command, Reply};
 use crate::kept::{KeptOptions, DRAWN};
@@ -46,6 +47,20 @@ impl AgentSession {
         self.set_last_events(Vec::new());
         Reply::Done {
             events: Vec::new(),
+            messages: Vec::new(),
+            observation: self.get_observation(),
+        }
+    }
+
+    /// `#?`: the list of the extended commands.
+    // C: cmd.c doextlist
+    pub(crate) fn extended_list(&mut self) -> Reply {
+        let mut events = Vec::new();
+        self.world_mut().doextlist(&mut events);
+        self.count = 0;
+        self.set_last_events(events);
+        Reply::Done {
+            events: self.last_events.clone(),
             messages: Vec::new(),
             observation: self.get_observation(),
         }
@@ -110,6 +125,18 @@ impl AgentSession {
             messages: vec![line],
             observation: self.get_observation(),
         }
+    }
+
+    /// The window of `?` at a direction, which a frontend shows before it asks again.
+    // C: cmd.c getdir, help_dir
+    pub fn direction_help(&self) -> Vec<String> {
+        let mut events = Vec::new();
+        self.world().clone().no_direction("?", false, &mut events);
+        let pages = events.into_iter().filter_map(|e| match e {
+            GameEvent::Page { lines, .. } => Some(lines),
+            _ => None,
+        });
+        pages.flatten().collect()
     }
 
     /// The key a direction was asked for and that names none.

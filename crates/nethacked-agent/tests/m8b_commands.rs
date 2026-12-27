@@ -29,12 +29,12 @@ fn the_new_commands_have_their_c_names_and_m_prefixes_the_next_one() {
     let done = s.command(Command::Answer, &[Answer::Cancel]);
     assert!(matches!(done, Reply::Done { .. }), "{done:?}");
     assert!(s.pending_question().is_none());
-    // `m O` is C's `#optionsfull`; leaving it shows the menu of `O`
+    // `m O` is C's `#optionsfull`, which closes when it is left (C `doset_simple`)
     s.command(Command::Reqmenu, &[]);
     s.command(Command::Options, &[]);
     assert!(has(&s, "safe_pet ") && !has(&s, "autopickup "));
     s.command(Command::Answer, &[Answer::Cancel]);
-    assert!(has(&s, "autopickup "));
+    assert!(s.pending_question().is_none());
 }
 
 // C: options.c doset_simple; cmd.c getdir

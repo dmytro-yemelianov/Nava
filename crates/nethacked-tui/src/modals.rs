@@ -1,3 +1,4 @@
+use crate::app::App;
 use crate::keys::help_lines;
 use crate::pager::Pager;
 use crate::render::{screen_offsets, VIEW_ROWS};
@@ -8,6 +9,7 @@ use crossterm::{
     style::{Attribute, Color, Print, ResetColor, SetAttribute, SetForegroundColor},
     terminal::{Clear, ClearType},
 };
+use nethacked_agent::{Answer, Prompt};
 use nethacked_agent::{ItemChoice, MenuItem, MenuWindow};
 use nethacked_i18n::{t, Locale, Messages};
 use std::io::{self, Stdout, Write};
@@ -98,6 +100,23 @@ pub(crate) fn show_page(stdout: &mut Stdout, lines: &[String], more: &str) -> io
     }
     queue!(stdout, Clear(ClearType::All))?;
     stdout.flush()
+}
+
+/// C `getdir`: after `?` it shows its help and asks again.
+// C: cmd.c getdir
+pub(crate) fn ask_direction(stdout: &mut Stdout, app: &App, prompt: &Prompt) -> io::Result<Answer> {
+    loop {
+        match crate::app::ask_key(stdout, app, prompt)? {
+            Answer::Text(key) if key == "?" => {
+                show_page(
+                    stdout,
+                    &app.session.direction_help(),
+                    &app.session.more_label(),
+                )?;
+            }
+            answer => return Ok(answer),
+        }
+    }
 }
 
 /// `text` cut to `cols` characters, so a long line never wraps onto the next row.

@@ -249,8 +249,13 @@ function yesNoKey(key, choices) {
 }
 
 function positionKey(key) {
+  const before = `${state.cursor.x},${state.cursor.y}`;
   const at = cursorKey(key);
-  if (at) answer({ Position: at });
+  if (at) return answer({ Position: at });
+  // C getpos: `autodescribe` puts the square's line where the question stood
+  const { x, y } = state.cursor;
+  if (`${x},${y}` !== before) state.message = state.session.farlook(x, y);
+  return undefined;
 }
 
 // A menu window (C wintty.c process_menu_window). The keys, the pages, the
@@ -376,7 +381,8 @@ function itemKey(key, item) {
 }
 
 function dirKey(key) {
-  if (key === '?') return;
+  // C getdir: `?` shows its help, and the question stays
+  if (key === '?') return openPages(pagesOf(JSON.parse(state.session.directionHelpJson())));
   const d = key.length === 1 ? dirOf(key) : null;
   // C getdir: its quitchars leave; any other key is told it is no direction
   const stray = key.length === 1 && key !== ' ' ? { Text: key } : 'Cancel';
@@ -404,6 +410,13 @@ function showLine() {
 function clearLine() {
   state.pending.text = '';
   showLine();
+}
+
+// A command named after `#`: C first says that a pending `m` has no effect on it, behind --More--.
+function runTyped(cmd) {
+  const said = state.session.typedByName(JSON.stringify(cmd));
+  runCommand(cmd);
+  if (said) state.messages.unshift(`${said} ${state.session.moreLabel()}`);
 }
 
 // A command by its C name, from a button.
@@ -454,7 +467,7 @@ export function extKey(key) {
     state.pending = null;
     const cmd = JSON.parse(wasm.command_for_name_json(name, LANG));
     if (cmd.Unknown) state.message = cmd.Unknown;
-    else if (name) runCommand(cmd);
+    else if (name) runTyped(cmd);
     else state.message = '';
   });
 }

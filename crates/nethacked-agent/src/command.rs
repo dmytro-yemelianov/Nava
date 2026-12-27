@@ -10,7 +10,6 @@ use nethacked_data::WandDir;
 use nethacked_i18n::Messages;
 use nethacked_sim::{invletter_value, ActionAst, GameEvent, SimulationWorld};
 use nethacked_types::{Direction, ItemClass, Locale};
-use serde::{Deserialize, Serialize};
 
 use crate::commands::ZAP_ENERGY;
 use crate::count::repeats;
@@ -18,183 +17,11 @@ use crate::getobj::{ask_item, carried, carried_ids, Answers, Fit, ItemPick, Item
 use crate::session::{observe_world, AgentSession};
 
 mod frontend;
+mod kinds;
 mod prefix;
 mod prompt;
+pub use kinds::Command;
 pub use prompt::{Answer, EndSummary, ItemChoice, MenuItem, MenuMode, Prompt, PromptKind, Reply};
-
-/// A player command, as the keys of the C command table name them.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(rename_all = "lowercase")]
-pub enum Command {
-    Move(Direction),
-    Wait,
-    Search,
-    Pickup,
-    Drop,
-    Wield,
-    /// C `doswapweapon`.
-    Swap,
-    /// C `dotwoweapon`.
-    TwoWeapon,
-    Wear,
-    PutOn,
-    TakeOff,
-    /// C `doddoremarm`.
-    TakeOffAll,
-    Remove,
-    Quaff,
-    /// C `dodip`.
-    Dip,
-    /// C `dosit` (`#sit`, M-s).
-    Sit,
-    /// C `doforce` (`#force`, M-f).
-    Force,
-    /// C `doloot` (`#loot`, M-l).
-    Loot,
-    /// C `dotip` (`#tip`, M-T).
-    Tip,
-    /// C `dotelecmd` (`#teleport`, ^T).
-    Teleport,
-    Read,
-    Eat,
-    Apply,
-    Rub,
-    Zap,
-    Fire,
-    /// C `dothrow`.
-    Throw,
-    Kick,
-    /// C `do_fight` (`F`): the way is asked, C takes it as the next key.
-    Fight,
-    Open,
-    Close,
-    Untrap,
-    /// C `doidtrap` (`^`, "showtrap").
-    ShowTrap,
-    Engrave,
-    Pray,
-    Pay,
-    /// C `dotalk` (M-c), `do_run` (`G`), `do_rush` (`g`), `do_run_<dir>` (a shifted walk key),
-    /// `dotravel` (`_`), `doretravel` (`^_`) and `dotypeinv` with `u` (the shop's bill).
-    Chat,
-    Run,
-    Rush,
-    ShiftMove(Direction),
-    Travel,
-    Retravel,
-    InventoryBill,
-    Offer,
-    /// C `doinvoke` (`#invoke`, M-i).
-    Invoke,
-    /// Eat what lies here (C `floorfood`).
-    #[serde(rename = "eat_here")]
-    EatHere,
-    /// Tin what lies here.
-    #[serde(rename = "tin_here")]
-    TinHere,
-    /// C `doterrain` (`#terrain`).
-    Terrain,
-    /// C `dogenocided` (`#genocided`).
-    Genocided,
-    /// C `doattributes` (`^X`).
-    Attributes,
-    /// C `doconduct` (`#conduct`).
-    Conduct,
-    /// C `dovanquished` (`#vanquished`).
-    Vanquished,
-    /// C `do_gamelog` (`#chronicle`).
-    Chronicle,
-    Up,
-    Down,
-    Cast,
-    /// C `dojump` (`#jump`, M-j): the engine asks where.
-    Jump,
-    /// C `doturn` (`#turn`, M-t).
-    Turn,
-    /// C `dovspell` (`+`, "showspells"): the known spells.
-    KnownSpells,
-    Quiver,
-    /// C `enhance_weapon_skill`.
-    Enhance,
-    Ride,
-    /// C `domonability` (`#monster`, M-m).
-    Monster,
-    Inventory,
-    /// C `dodiscovered` (`\`, "known").
-    Discoveries,
-    /// C `doclassdisco` (`` ` ``, "knownclass").
-    ClassDiscoveries,
-    /// C `docallcmd` (`C`, "call").
-    Call,
-    /// C `docallcmd` (`#name`, M-n).
-    Name,
-    /// C `dooverview` (`^O`).
-    Overview,
-    /// C `enter_explore_mode` (`#exploremode`, M-X).
-    ExploreMode,
-    /// C `donamelevel` (`#annotate`, M-A).
-    Annotate,
-    /// C `doorganize` (`#adjust`, M-a).
-    Adjust,
-    /// C `dotypeinv` (`I`, "inventtype").
-    InventType,
-    Look,
-    Glance,
-    WhatIs,
-    PrevMsg,
-    /// C `doprinuse`: everything worn or wielded.
-    SeeAll,
-    /// C `doprwep`.
-    SeeWeapon,
-    /// C `doprarm`.
-    SeeArmor,
-    /// C `doprring`.
-    SeeRings,
-    /// C `dopramulet`.
-    SeeAmulet,
-    /// C `doprtool`.
-    SeeTools,
-    /// C `dosave`.
-    Save,
-    /// C `#quit` (`end.c done2`).
-    Quit,
-    /// Continue the end flow (C `done` disclosure).
-    Disclose,
-    /// Answer the question the engine waits on (`pending_question`).
-    Answer,
-    /// A count digit, 0 to 9 (C `cmd.c parse`, number_pad off).
-    Count(u8),
-    /// The `m` prefix before the next command; twice cancels it (C `do_reqmenu`).
-    Reqmenu,
-    /// C `doset_simple`.
-    Options,
-    /// C `dotogglepickup`.
-    Autopickup,
-    /// C `doddrop`.
-    Droptype,
-    /// C `doprgold`.
-    Showgold,
-    /// C `dowipe`.
-    Wipe,
-    /// C `dolookaround`.
-    Lookaround,
-    /// C `dohelp`.
-    Help,
-    /// C `dowhatdoes`.
-    Whatdoes,
-    /// C `doversion`.
-    Versionshort,
-    /// C `dohistory`.
-    History,
-    /// C `do_repeat`.
-    Repeat,
-    /// C `itemactions` of the carried object.
-    Itemmenu(usize),
-    /// C `doherecmdmenu`.
-    Herecmdmenu,
-    /// C `dotherecmdmenu`.
-    Therecmdmenu,
-}
 
 /// The inventory letter of a carried index: `a`-`z`, `A`-`Z`, then `#`
 /// (C `NOINVSYM`).
@@ -255,8 +82,14 @@ impl AgentSession {
                 return refuse(q.text);
             }
         }
-        if cmd == Command::Options {
-            return self.open_options();
+        match cmd {
+            Command::Options => return self.open_options(),
+            Command::OptionsFull => {
+                self.menu_prefix = true;
+                return self.open_options();
+            }
+            Command::ExtendedList => return self.extended_list(),
+            _ => {}
         }
         let count = std::mem::take(&mut self.count);
         let repeat = if repeats(&cmd, answers) { count } else { 0 };
@@ -387,6 +220,7 @@ impl AgentSession {
             | Command::Run
             | Command::Rush
             | Command::ShiftMove(_)
+            | Command::RushMove(_)
             | Command::Travel
             | Command::Retravel
             | Command::InventoryBill => self.talk_or_travel(cmd, answers),
@@ -481,7 +315,12 @@ pub(crate) fn ask_direction_of(
     text: &str,
     answers: &mut Answers,
 ) -> Result<Option<Direction>, Reply> {
-    match answers.take() {
+    let mut answer = answers.take();
+    // C: cmd.c getdir shows its help for `?` and asks again
+    while matches!(answer, Some(Answer::Text(key)) if key == "?") {
+        answer = answers.take();
+    }
+    match answer {
         None => Err(Reply::Ask(Prompt {
             id: format!("getdir:{cmd}"),
             text: text.into(),

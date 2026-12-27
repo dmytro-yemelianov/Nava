@@ -67,6 +67,8 @@ fn menu_command(cmd: &Command) -> Option<ActionAst> {
         Command::Help => ActionAst::Help,
         Command::Whatdoes => ActionAst::WhatDoes,
         Command::Versionshort => ActionAst::VersionShort,
+        // C: version.c doversion after `m`, which is doextversion
+        Command::Version => ActionAst::Request(Box::new(ActionAst::VersionShort)),
         Command::History => ActionAst::History,
         Command::Repeat => ActionAst::Repeat,
         Command::Itemmenu(index) => ActionAst::ItemMenu(index),

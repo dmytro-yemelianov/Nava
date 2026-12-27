@@ -6,7 +6,12 @@ use nethacked_sim::SimulationWorld;
 use nethacked_types::Locale;
 
 /// The options the frontends draw, each with its value when nothing is set.
-pub const DRAWN: [(&str, bool); 3] = [("hilite_pet", true), ("showexp", false), ("time", true)];
+pub const DRAWN: [(&str, bool); 4] = [
+    ("hilite_pet", true),
+    ("showexp", false),
+    ("sparkle", true),
+    ("time", true),
+];
 
 /// The name and value a statement of a drawn option means.
 fn drawn_statement(line: &str) -> Option<(&'static str, bool)> {
@@ -133,7 +138,7 @@ mod tests {
         let (start, said) = kept.new_game(Locale::En);
         assert_eq!(said, ["Unknown option 'such'."]);
         assert!(!start.options.safe_pet);
-        assert_eq!(kept.drawn()[2], ("time".to_string(), false));
+        assert_eq!(kept.drawn()[3], ("time".to_string(), false));
 
         let mut world = SimulationWorld::new_with_seed(1);
         kept.watch(&world);

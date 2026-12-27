@@ -172,11 +172,21 @@ fn run_extended(stdout: &mut Stdout, app: &mut App) -> io::Result<()> {
     match name {
         "" => {}
         _ => match command_for_name(name) {
-            Some(cmd) => run_command(stdout, app, cmd)?,
+            Some(cmd) => run_named(stdout, app, cmd)?,
             None => app.message = unknown_command_text(name, app.locale()),
         },
     }
     Ok(())
+}
+
+/// A command named after `#`: C first says that a pending `m` has no effect on it.
+// C: cmd.c doextcmd
+fn run_named(stdout: &mut Stdout, app: &mut App, cmd: Command) -> io::Result<()> {
+    if let Some(line) = app.session.typed_by_name(&cmd) {
+        draw(stdout, app, &format!("{line} {}", app.session.more_label()))?;
+        read_key(stdout)?;
+    }
+    run_command(stdout, app, cmd)
 }
 
 /// Run `cmd`, answering its prompts in order, then show what it said.
@@ -326,6 +336,7 @@ pub(crate) fn ask_answer(stdout: &mut Stdout, app: &App, prompt: &Prompt) -> io:
             show_page(stdout, &all, &app.session.more_label())?;
             Ok(Answer::Cancel)
         }
+        PromptKind::Direction => crate::modals::ask_direction(stdout, app, prompt),
         _ => ask_key(stdout, app, prompt),
     }
 }
@@ -353,7 +364,7 @@ fn top_text(prompt: &Prompt) -> String {
     }
 }
 
-fn ask_key(stdout: &mut Stdout, app: &App, prompt: &Prompt) -> io::Result<Answer> {
+pub(crate) fn ask_key(stdout: &mut Stdout, app: &App, prompt: &Prompt) -> io::Result<Answer> {
     let mut input = PromptInput::default();
     let full = top_text(prompt);
     let mut question = full.clone();
@@ -405,10 +416,16 @@ fn pick_position(
     text: &str,
     mut cursor: Coord,
 ) -> io::Result<Option<Coord>> {
+    // C getpos: `autodescribe` puts the square's line where the question stood
+    let mut top = text.to_string();
     loop {
-        render(stdout, &app.session, text, app.seed, Some(cursor))?;
+        render(stdout, &app.session, &top, app.seed, Some(cursor))?;
         match position_step(cursor, read_key(stdout)?) {
-            PosStep::Moved(to) => cursor = to,
+            PosStep::Moved(to) if to != cursor => {
+                cursor = to;
+                top = app.session.farlook(to);
+            }
+            PosStep::Moved(_) => {}
             PosStep::Picked(at) => return Ok(Some(at)),
             PosStep::Cancelled => return Ok(None),
         }

@@ -233,6 +233,9 @@ impl AgentSession {
                         | Then::CannedObject { .. }
                         | Then::TravelGoal { .. }
                         | Then::Options { .. }
+                        // C: iactions.c itemactions, invent.c reroll_menu
+                        | Then::ItemActions { .. }
+                        | Then::Reroll
                 ) =>
             {
                 MenuMode::One
@@ -328,6 +331,8 @@ impl AgentSession {
         let direction = match &self.world().pending {
             Some(PendingQuestion::Direction(_)) => true,
             Some(PendingQuestion::Items(q)) => q.ask.asks_direction(),
+            // C: cmd.c dotherecmdmenu, getdir
+            Some(PendingQuestion::Ask(q)) => q.then == Then::ThereWay,
             _ => false,
         };
         let keys = matches!(

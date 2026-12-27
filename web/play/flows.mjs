@@ -12,6 +12,7 @@ import { runEndFlows } from './end-flows.mjs';
 import { runMagicFlows } from './magic-flows.mjs';
 import { runPageFlows } from './pages-flows.mjs';
 import { runOptionFlows } from './option-flows.mjs';
+import { runNameFlows } from './name-flows.mjs';
 
 export async function setup(lang) {
   const web = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -155,6 +156,7 @@ export async function runFlows(lang) {
   runMagicFlows(t, lang);
   runPageFlows(t, lang);
   runOptionFlows(t, lang);
+  runNameFlows(t, lang);
   const { wasm, state, hero, keys, id, seen, menuLines, menuHeadings, through } = t;
   const carried = () => JSON.parse(state.session.get_inventory_json());
   const names = () => carried().map((r) => r.name || r.display_name || '').join('\n');

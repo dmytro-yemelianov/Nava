@@ -33,8 +33,13 @@ const ADVANCED: &str = "Advanced";
 
 /// The options a frontend draws, each with its section and C's description.
 // C: include/optlist.h
-const DRAWN: [(&str, &str, &str); 3] = [
+const DRAWN: [(&str, &str, &str); 4] = [
     ("hilite_pet", "Map", "use highlight for pets"),
+    (
+        "sparkle",
+        "Map",
+        "display sparkly effect when resisting magic",
+    ),
     ("showexp", "Status", "show experience points in status line"),
     ("time", "Status", "display game turns in status line"),
 ];
@@ -254,8 +259,13 @@ impl SimulationWorld {
         };
         let action = row.and_then(|row| names[..names.len() - 1].get(row));
         let Some(action) = action else {
-            // a menu of values goes back to the options, `#optionsfull` to `O`
-            if state.sub.take().is_some() || std::mem::take(&mut state.advanced) {
+            // a menu of values goes back to the options; `#optionsfull` to `O` when `O` showed
+            // it, and closes after `m O` or its name
+            // C: options.c doset_simple
+            let in_values = state.sub.take().is_some();
+            if in_values
+                || (std::mem::take(&mut state.advanced) && std::mem::take(&mut state.from_simple))
+            {
                 self.show_options(state);
             }
             return;
@@ -265,7 +275,7 @@ impl SimulationWorld {
         let statement = parts.next().unwrap_or_default();
         match kind {
             Some("?help") => state.help = !state.help,
-            Some("?more") => state.advanced = true,
+            Some("?more") => (state.advanced, state.from_simple) = (true, true),
             Some("d") => state.flip(name),
             Some("o") => return self.open_option(state, name, events),
             Some("s") => {
