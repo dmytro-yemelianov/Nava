@@ -1,0 +1,18 @@
+; l1b-supp-fence: a named orc, the Fence
+@turns
+@want More info about
+@cap 600
+yn-default n
+setup
+identify
+probe
+log on
+key /
+pick /
+key l
+key l
+key .
+yn y
+key \e
+log off
+probe

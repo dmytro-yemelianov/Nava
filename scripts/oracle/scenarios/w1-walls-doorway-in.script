@@ -1,0 +1,12 @@
+; w1-walls-doorway-in: a diagonal into a doorway
+@turns
+@want You can't move diagonally into an intact doorway
+@options mention_walls
+yn-default n
+setup
+identify
+probe
+log on
+key n
+log off
+probe

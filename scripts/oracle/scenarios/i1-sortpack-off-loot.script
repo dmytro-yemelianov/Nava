@@ -1,0 +1,15 @@
+; i1-sortpack-off-loot: !sortpack with sortloot:full
+@turns
+@want \A(?![\s\S]*menu Weapons)[\s\S]*menu 
+@options !sortpack,sortloot:full
+yn-default n
+setup
+identify
+probe
+log on
+key i
+key \e
+key ,
+key \e
+log off
+probe

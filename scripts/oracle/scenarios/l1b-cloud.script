@@ -1,0 +1,15 @@
+; l1b-cloud: the look at cloud
+@turns
+@want ^msg \S +[^\n]*cloud
+@cap 600
+yn-default n
+setup
+identify
+probe
+log on
+key ;
+key l
+key l
+key .
+log off
+probe

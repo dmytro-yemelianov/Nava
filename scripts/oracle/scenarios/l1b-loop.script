@@ -1,0 +1,24 @@
+; l1b-loop: / goes on: two squares, then ESC
+@turns
+@want (?i)newt[\s\S]*fountain
+@cap 600
+yn-default n
+setup
+identify
+probe
+log on
+key /
+pick /
+key l
+key l
+key .
+yn n
+key h
+key h
+key j
+key j
+key .
+yn n
+key \e
+log off
+probe

@@ -1,0 +1,12 @@
+; i2-m-pay: m p with no shop
+@turns
+@want There appears to be no shopkeeper here
+yn-default n
+setup
+identify
+probe
+log on
+key m
+key p
+log off
+probe

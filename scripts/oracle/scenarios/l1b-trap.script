@@ -1,0 +1,15 @@
+; l1b-trap: the look at trap
+@turns
+@want ^msg \S +[^\n]*arrow trap
+@cap 600
+yn-default n
+setup
+identify
+probe
+log on
+key ;
+key l
+key l
+key .
+log off
+probe

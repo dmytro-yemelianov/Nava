@@ -1,0 +1,20 @@
+; w1-missed: a monster's near miss
+@turns
+@want The jackal just misses!
+@options !safe_wait
+@retry 30
+yn-default n
+setup
+identify
+probe
+log on
+key s
+key s
+key s
+key s
+key s
+key s
+key s
+key s
+log off
+probe

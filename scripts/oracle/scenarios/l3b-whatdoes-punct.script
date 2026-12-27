@@ -1,0 +1,83 @@
+; l3b-whatdoes-punct: & for keys: punct
+@turns
+@want ask What command\?
+@cap 900
+yn-default n
+setup
+identify
+probe
+log on
+key &
+yn 0
+key &
+yn 1
+key &
+yn 2
+key &
+yn 3
+key &
+yn 4
+key &
+yn 5
+key &
+yn 6
+key &
+yn 7
+key &
+yn 8
+key &
+yn 9
+key &
+yn !
+key &
+yn "
+key &
+yn #
+key &
+yn %
+key &
+yn (
+key &
+yn )
+key &
+yn *
+key &
+yn +
+key &
+yn ,
+key &
+yn -
+key &
+yn .
+key &
+yn /
+key &
+yn :
+key &
+yn <
+key &
+yn =
+key &
+yn >
+key &
+yn @
+key &
+yn [
+key &
+yn ]
+key &
+yn _
+key &
+yn {
+key &
+yn |
+key &
+yn }
+key &
+yn ~
+key &
+yn '
+key &
+yn `
+log off
+probe

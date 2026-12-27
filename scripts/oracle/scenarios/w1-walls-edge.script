@@ -1,0 +1,21 @@
+; w1-walls-edge: the edge of the map
+@turns
+@want You have already gone as far (west|north|northwest) as possible|as far (east|south|north|west) as possible
+@options mention_walls
+yn-default n
+setup
+identify
+probe
+log on
+key y
+key y
+key y
+key y
+key h
+key h
+key h
+key k
+key k
+key k
+log off
+probe

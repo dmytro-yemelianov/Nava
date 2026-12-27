@@ -1,0 +1,16 @@
+; p1-trap-pit: a pit first, then the burden question
+@turns
+@want fall into a pit.*trouble lifting
+@options autopickup,pickup_burden:u
+@retry 30
+yn-default n
+setup
+set str 18
+set con 18
+identify
+probe
+log on
+key l
+yn n
+log off
+probe

@@ -1,0 +1,18 @@
+; l1b-object: an object
+@turns
+@want (?i)potion
+@cap 600
+yn-default n
+setup
+identify
+probe
+log on
+key /
+pick /
+key l
+key l
+key .
+yn y
+key \e
+log off
+probe

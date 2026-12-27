@@ -1,0 +1,14 @@
+; i2-do-zap: zap
+@turns
+@want cmd pickrow Zap\nask In what direction
+yn-default n
+setup
+identify
+probe
+log on
+key i
+pick a
+pickrow Zap
+yn l
+log off
+probe

@@ -1,0 +1,12 @@
+; p2-autoall: A with a class drops the class without a second menu
+@turns
+@want ignored unless some other choices are also picked
+yn-default n
+setup
+identify
+probe
+log on
+key D
+pick Ab
+log off
+probe

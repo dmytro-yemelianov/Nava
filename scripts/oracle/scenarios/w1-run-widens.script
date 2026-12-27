@@ -1,0 +1,13 @@
+; w1-run-widens: a run stops where the corridor widens
+@turns
+@want The corridor widens here
+@options mention_walls
+yn-default n
+setup
+identify
+probe
+log on
+key g
+key l
+log off
+probe

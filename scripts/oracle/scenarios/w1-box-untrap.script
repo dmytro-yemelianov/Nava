@@ -1,0 +1,15 @@
+; w1-box-untrap: autounlock:untrap at a locked box
+@turns
+@want Check .*chest for a trap\?
+@options autounlock:untrap
+yn-default n
+setup
+identify
+probe
+log on
+key l
+key #
+ext loot
+yn y
+log off
+probe

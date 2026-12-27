@@ -1,0 +1,15 @@
+; l2b-obj-near: the list of nearby objects
+@turns
+@want ^cmd pickrow nearby objects\n(win|msg) 
+@cap 600
+yn-default n
+setup
+monset little_dog tame 1
+identify
+probe
+log on
+key /
+pickrow nearby objects
+key \e
+log off
+probe

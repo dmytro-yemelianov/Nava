@@ -1,0 +1,14 @@
+; l3b-here-throne: the menu on a throne
+@turns
+@want ^menu Sit on
+@cap 900
+yn-default n
+setup
+identify
+probe
+log on
+key #
+ext herecmdmenu
+key \e
+log off
+probe

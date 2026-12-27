@@ -1,0 +1,16 @@
+; p2-justpicked-two: two stacks picked up last: their menu
+@turns
+@want ^menu Items you just picked up
+yn-default n
+setup
+identify
+probe
+log on
+key l
+key ,
+pick ab
+key D
+pickrow you just picked up
+key s
+log off
+probe

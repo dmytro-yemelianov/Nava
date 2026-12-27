@@ -1,0 +1,15 @@
+; l3b-there-trap-move: a trap: Move on the trap
+@turns
+@want ^(?:cmd pickrow Move on the trap)[^\n]*\n(?:msg|ask|win|menu) 
+@cap 900
+yn-default n
+setup
+identify
+probe
+log on
+key #
+ext therecmdmenu
+yn l
+pickrow Move on the trap
+log off
+probe

@@ -1,0 +1,14 @@
+; l2b-accessible-hit: accessiblemsg on a hit
+@turns
+@want ^msg [^\n]*You (hit|miss|kill)
+@options accessiblemsg,whatis_coord:m
+@cap 600
+yn-default n
+setup
+identify
+probe
+log on
+key l
+key l
+log off
+probe

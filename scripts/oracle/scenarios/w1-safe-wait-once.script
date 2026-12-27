@@ -1,0 +1,16 @@
+; w1-safe-wait-once: !cmdassist: the hint of the prefix only once
+@turns
+@want Use 'm' prefix[\s\S]*Are you waiting
+@options !cmdassist
+@retry 5
+yn-default n
+setup
+identify
+probe
+log on
+key .
+key s
+key .
+key .
+log off
+probe

@@ -1,0 +1,18 @@
+; l2b-coord-long: far things with compass coords
+@turns
+@want ^win [^\n]*(west|east|north|south)
+@options whatis_coord:f
+@cap 600
+yn-default n
+setup
+identify
+probe
+log on
+key /
+pickrow all monsters shown on map
+key \e
+key /
+pickrow all objects shown on map
+key \e
+log off
+probe

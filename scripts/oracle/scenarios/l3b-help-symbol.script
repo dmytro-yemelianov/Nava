@@ -1,0 +1,18 @@
+; l3b-help-symbol: the help menu: what a symbol is
+@turns
+@want ^(?:cmd pickrow Info on a character)[^\n]*\n(?:msg|ask|win|menu) 
+@cap 900
+yn-default n
+setup
+identify
+probe
+log on
+key ?
+pickrow Info on a character
+pick /
+key l
+key l
+key .
+key \e
+log off
+probe

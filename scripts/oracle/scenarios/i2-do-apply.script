@@ -1,0 +1,13 @@
+; i2-do-apply: apply a lamp
+@turns
+@want lamp is now on
+yn-default n
+setup
+identify
+probe
+log on
+key i
+pick a
+pickrow Light
+log off
+probe

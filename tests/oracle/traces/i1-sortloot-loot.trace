@@ -1,0 +1,131 @@
+# scenario: i1-sortloot-loot
+# role: Valkyrie
+# race: human
+# gender: female
+# align: neutral
+# St: 18/01
+# Dx: 15
+# Co: 16
+# In: 8
+# Wi: 10
+# Ch: 7
+# hp: 900
+# hpmax: 900
+# pw: 500
+# pwmax: 500
+# xl: 1
+# exp: 0
+# dlvl: 1
+# nutrition: 900
+# moves: 1
+# luck: 0
+# encumbrance: Unencumbered
+# setup: i1-sortloot-loot.lua
+# debug_flags: mongen=on hunger=off
+# seed: 2228972597
+# now: 1797163200
+# options: sortloot:loot
+# script-hash: ab527b0363918ffb
+# end-St: 18/01
+# end-Dx: 15
+# end-Co: 16
+# end-In: 8
+# end-Wi: 10
+# end-Ch: 7
+# end-hp: 900
+# end-hpmax: 900
+# end-pw: 500
+# end-pwmax: 500
+# end-xl: 1
+# end-exp: 0
+# end-dlvl: 1
+# end-nutrition: 900
+# end-moves: 1
+# end-luck: 0
+# end-encumbrance: Unencumbered
+level begin dnum=0 dlevel=1 depth=1 ledger=1 cols=80 rows=21 nroom=0 flags={"noteleport":0,"hardfloor":0,"nommap":0,"shortsighted":0,"has_temple":0,"has_shop":0,"has_vault":0,"has_zoo":0,"has_court":0,"has_morgue":0,"has_beehive":0,"has_barracks":0,"has_swamp":0,"has_town":0,"sokoban_rules":0,"is_maze_lev":0,"is_cavernous_lev":0,"arboreal":0,"rndmongen":0,"deathdrops":1,"graveyard":0,"noautosearch":0,"fumaroles":0,"stormy":0,"temperature":0,"nfountains":0,"nsinks":0,"debug_mongen":0} special={"rogue":0,"water":0,"air":0,"fire":0,"earth":0,"astral":0,"stronghold":0,"knox":0,"medusa":0,"oracle":0,"valley":0,"sanctum":0,"wiz1":0,"bigroom":0,"juiblex":0,"mineend":0,"sokoban":0,"endgame":0,"hell":0,"quest":0,"mines":0,"wtower":0,"vtower":0,"invocation":0}
+level looks 97:98 98:99 99:97 146:149 149:146 159:160 160:159 161:162 162:161 166:170 167:166 169:172 170:171 171:169 172:167 173:189 174:186 175:177 176:195 177:188 178:173 179:175 180:190 181:196 182:176 183:174 184:193 185:192 186:180 187:184 188:185 189:182 190:197 191:183 192:181 193:200 194:199 195:179 196:187 197:191 198:194 199:178 200:198 201:211 203:205 204:206 205:207 206:203 207:208 208:210 209:204 210:209 211:201 297:307 298:308 299:316 300:301 301:303 302:298 303:321 304:313 305:315 306:314 307:302 308:306 310:304 311:299 312:319 313:318 314:305 315:311 316:300 317:320 318:310 319:317 320:297 321:312 323:359 324:356 325:346 326:352 327:353 328:361 329:328 330:348 331:332 332:342 333:335 334:325 335:345 336:350 337:360 338:327 339:329 340:338 341:324 342:334 343:351 344:333 345:344 346:326 347:357 348:336 349:331 350:358 351:339 352:343 353:323 354:363 355:354 356:349 357:362 358:355 359:340 360:341 361:330 362:347 363:337 366:387 367:385 368:386 369:397 370:394 371:391 372:379 373:367 374:392 375:395 376:373 377:372 378:400 379:384 380:405 381:368 382:375 383:399 384:396 385:371 386:404 387:369 388:398 389:390 390:403 391:377 392:366 393:406 394:380 395:402 396:401 397:382 398:381 399:383 400:393 401:389 402:370 403:378 404:376 405:374 406:388 410:428 411:417 412:434 413:421 414:427 415:426 416:432 417:430 418:413 419:429 420:431 421:412 422:437 423:410 424:423 425:435 426:424 427:416 428:419 429:422 430:425 431:415 432:414 434:411 435:418 437:420 446:443 448:443 457:443 479:480 480:479
+level row 0 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 1 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 2 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 3 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 4 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 5 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000008{8}3/20{68}00 roomno=00{80}
+level row 6 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 7 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 8 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 9 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 10 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 11 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 12 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 13 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 14 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 15 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 16 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 17 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 18 typ=20202P{77}20 flags=0O0800{68}0100{8}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 19 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 20 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level doors n=0
+level dest updest=[10,5,10,5,-1,-1,-1,-1] dndest=[10,5,10,5,-1,-1,-1,-1]
+level stair 70,18 up=1 ladder=0 to=7,5 traversed=0
+level floor 88 87 85 84 83 81
+level regions n=0 list=[]
+level timers n=0 list=[]
+sq 10 5 typ=25 flags=0 lit=1 pile=[{"o_id":88,"otyp":277,"quan":1,"spe":0,"corpsenm":-1,"owt":2,"blessed":1,"known":1,"age":1},{"o_id":87,"otyp":321,"quan":1,"spe":0,"corpsenm":0,"owt":20,"known":1,"dknown":1,"age":400},{"o_id":85,"otyp":159,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"cursed":1,"dknown":1,"age":1},{"o_id":84,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"age":1},{"o_id":83,"otyp":277,"quan":1,"spe":0,"corpsenm":-1,"owt":2,"known":1,"age":1},{"o_id":81,"otyp":264,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"known":1,"age":1}]
+hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=19 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=90 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=37 ux0=22 uy0=5 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=500 uenmax=500 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 multi=0 mon_moving=0 int=8 wis=10 dex=15 con=16 cha=7 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=77 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[2,0,0,352321536]] track={"cnt":0,"pnt":0,"sq":[]} pack=[{"o_id":77,"otyp":438,"quan":37,"spe":0,"corpsenm":-1,"owt":1,"known":1,"age":1,"invlet":36},{"o_id":54,"otyp":293,"quan":1,"spe":0,"corpsenm":-1,"owt":20,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":97},{"o_id":55,"otyp":278,"quan":1,"spe":0,"corpsenm":-1,"owt":2,"blessed":1,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":98},{"o_id":57,"otyp":336,"quan":1,"spe":0,"corpsenm":-1,"owt":5,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":99},{"o_id":58,"otyp":322,"quan":1,"spe":0,"corpsenm":0,"owt":20,"cursed":1,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":100},{"o_id":59,"otyp":307,"quan":1,"spe":0,"corpsenm":0,"owt":20,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":101},{"o_id":60,"otyp":54,"quan":1,"spe":1,"corpsenm":-1,"owt":40,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":102},{"o_id":62,"otyp":34,"quan":1,"spe":-1,"corpsenm":-1,"owt":10,"cursed":1,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":103},{"o_id":64,"otyp":159,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":104},{"o_id":65,"otyp":150,"quan":1,"spe":0,"corpsenm":-1,"owt":30,"cursed":1,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":105},{"o_id":66,"otyp":441,"quan":1,"spe":0,"corpsenm":0,"owt":1,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":106},{"o_id":68,"otyp":228,"quan":1,"spe":1,"corpsenm":-1,"owt":20,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":107},{"o_id":70,"otyp":417,"quan":1,"spe":7,"corpsenm":-1,"owt":7,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":108},{"o_id":71,"otyp":372,"quan":1,"spe":0,"corpsenm":-1,"owt":50,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":109},{"o_id":73,"otyp":173,"quan":1,"spe":-1,"corpsenm":-1,"owt":3,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":110},{"o_id":75,"otyp":201,"quan":1,"spe":0,"corpsenm":-1,"owt":20,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":111},{"o_id":79,"otyp":233,"quan":1,"spe":0,"corpsenm":-1,"owt":2,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":112},{"o_id":80,"otyp":474,"quan":2,"spe":0,"corpsenm":0,"owt":20,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":113}]
+cmd key i
+menu Coins
+menu 37 gold pieces
+menu Amulets
+menu an uncursed amulet of ESP
+menu Weapons
+menu a +1 long sword
+menu a cursed -1 dagger
+menu Armor
+menu an uncursed +0 pair of leather gloves
+menu a cursed +0 small shield
+menu Comestibles
+menu an uncursed food ration
+menu a blessed orange
+menu Scrolls
+menu an uncursed scroll of identify
+menu Spellbooks
+menu an uncursed spellbook of light
+menu Potions
+menu a potion of unholy water
+menu an uncursed potion of healing
+menu Rings
+menu an uncursed -1 ring of adornment
+menu Wands
+menu a wand of striking (0:7)
+menu Tools
+menu an uncursed magic lamp
+menu an uncursed blindfold
+menu Gems/Stones
+menu an uncursed ruby
+menu 2 uncursed rocks
+hero pack=[{"o_id":77,"otyp":438,"quan":37,"spe":0,"corpsenm":-1,"owt":1,"known":1,"dknown":1,"age":1,"invlet":36},{"o_id":54,"otyp":293,"quan":1,"spe":0,"corpsenm":-1,"owt":20,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":97},{"o_id":55,"otyp":278,"quan":1,"spe":0,"corpsenm":-1,"owt":2,"blessed":1,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":98},{"o_id":57,"otyp":336,"quan":1,"spe":0,"corpsenm":-1,"owt":5,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":99},{"o_id":58,"otyp":322,"quan":1,"spe":0,"corpsenm":0,"owt":20,"cursed":1,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":100},{"o_id":59,"otyp":307,"quan":1,"spe":0,"corpsenm":0,"owt":20,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":101},{"o_id":60,"otyp":54,"quan":1,"spe":1,"corpsenm":-1,"owt":40,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":102},{"o_id":62,"otyp":34,"quan":1,"spe":-1,"corpsenm":-1,"owt":10,"cursed":1,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":103},{"o_id":64,"otyp":159,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":104},{"o_id":65,"otyp":150,"quan":1,"spe":0,"corpsenm":-1,"owt":30,"cursed":1,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":105},{"o_id":66,"otyp":441,"quan":1,"spe":0,"corpsenm":0,"owt":1,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":106},{"o_id":68,"otyp":228,"quan":1,"spe":1,"corpsenm":-1,"owt":20,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":107},{"o_id":70,"otyp":417,"quan":1,"spe":7,"corpsenm":-1,"owt":7,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":108},{"o_id":71,"otyp":372,"quan":1,"spe":0,"corpsenm":-1,"owt":50,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":109},{"o_id":73,"otyp":173,"quan":1,"spe":-1,"corpsenm":-1,"owt":3,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":110},{"o_id":75,"otyp":201,"quan":1,"spe":0,"corpsenm":-1,"owt":20,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":111},{"o_id":79,"otyp":233,"quan":1,"spe":0,"corpsenm":-1,"owt":2,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":112},{"o_id":80,"otyp":474,"quan":2,"spe":0,"corpsenm":0,"owt":20,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":113}]
+cmd key \e
+cmd key :
+win Things that are here:
+win an apple
+win a smoky potion
+win a pair of leather gloves
+win a dagger
+win an apple
+win a tripe ration
+sq 10 5 pile=[{"o_id":88,"otyp":277,"quan":1,"spe":0,"corpsenm":-1,"owt":2,"blessed":1,"known":1,"dknown":1,"age":1},{"o_id":87,"otyp":321,"quan":1,"spe":0,"corpsenm":0,"owt":20,"known":1,"dknown":1,"age":400},{"o_id":85,"otyp":159,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"cursed":1,"dknown":1,"age":1},{"o_id":84,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"dknown":1,"age":1},{"o_id":83,"otyp":277,"quan":1,"spe":0,"corpsenm":-1,"owt":2,"known":1,"dknown":1,"age":1},{"o_id":81,"otyp":264,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"known":1,"dknown":1,"age":1}]
+cmd key ,
+menu Weapons
+menu a dagger
+menu Armor
+menu a pair of leather gloves
+menu Comestibles
+menu an apple
+menu an apple
+menu a tripe ration
+menu Potions
+menu a smoky potion
+ask Pick up what?
+cmd key \e

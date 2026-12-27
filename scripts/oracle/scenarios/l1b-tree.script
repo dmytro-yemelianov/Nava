@@ -1,0 +1,15 @@
+; l1b-tree: the look at tree
+@turns
+@want ^msg \S +[^\n]*tree
+@cap 600
+yn-default n
+setup
+identify
+probe
+log on
+key ;
+key l
+key l
+key .
+log off
+probe

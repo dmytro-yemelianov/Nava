@@ -1,0 +1,24 @@
+; p1-decor-furniture: mention_decor at each piece of furniture and doorway
+@turns
+@want ^msg There is a fountain here\..*There is a sink here\.
+@options mention_decor
+yn-default n
+setup
+identify
+probe
+log on
+key l
+key l
+key l
+key l
+key l
+key l
+key l
+key l
+key l
+key l
+key l
+key l
+key l
+log off
+probe

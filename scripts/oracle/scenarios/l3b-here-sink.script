@@ -1,0 +1,14 @@
+; l3b-here-sink: the menu on a sink
+@turns
+@want ^menu Drink from
+@cap 900
+yn-default n
+setup
+identify
+probe
+log on
+key #
+ext herecmdmenu
+key \e
+log off
+probe

@@ -1,0 +1,15 @@
+; l3b-repeat-twice: ^A twice
+@turns
+@want ^(?:cmd key \^A)[^\n]*\n(?:msg|ask|win|menu) 
+@cap 900
+yn-default n
+setup
+identify
+probe
+log on
+key e
+yn a
+key ^A
+key ^A
+log off
+probe

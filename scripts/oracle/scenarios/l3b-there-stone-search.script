@@ -1,0 +1,15 @@
+; l3b-there-stone-search: search the rock
+@turns
+@want ^(?:cmd pickrow Search)[^\n]*\n(?:(?!cmd )[^\n]*\n)*?(?:hero|mon|sq|obj|msg|ask|menu|win) 
+@cap 900
+yn-default n
+setup
+identify
+probe
+log on
+key #
+ext therecmdmenu
+yn l
+pickrow Search
+log off
+probe

@@ -1,0 +1,14 @@
+; l3b-here-chest: a container
+@turns
+@want ^menu Loot
+@cap 900
+yn-default n
+setup
+identify
+probe
+log on
+key #
+ext herecmdmenu
+key \e
+log off
+probe

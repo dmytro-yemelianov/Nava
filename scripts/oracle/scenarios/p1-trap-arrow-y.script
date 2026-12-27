@@ -1,0 +1,17 @@
+; p1-trap-arrow-y: the burden question answered yes on a trap's square
+@turns
+@want trouble lifting.*arrow
+@options autopickup,pickup_burden:u
+@retry 30
+yn-default n
+setup
+set str 18
+set con 18
+identify
+probe
+log on
+key l
+yn y
+key h
+log off
+probe

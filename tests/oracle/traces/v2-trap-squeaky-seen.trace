@@ -24,7 +24,8 @@
 # debug_flags: mongen=on hunger=off
 # seed: 2310226838
 # now: 1797163200
-# script-hash: 9ec64e1814294edc
+# options: !autodescribe
+# script-hash: a76f6be03242c747
 # end-St: 13
 # end-Dx: 12
 # end-Co: 18
@@ -125,8 +126,6 @@ menu When in this mode, you can press ESC to return to normal game mode,
 menu and pressing ? will show the key help.
 msg Move cursor to a monster, object or location:
 cmd key l
-word trapname "trapped chest" @ trap_description(pager.c:179)
-msg trapped chest
 cmd key .
-word trapname "ice trap" @ trap_description(pager.c:179)
-msg ^        a trap (ice trap)
+word trapname "trapped chest" @ trap_description(pager.c:179)
+msg ^        a trap (trapped chest)

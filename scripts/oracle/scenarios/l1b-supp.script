@@ -1,0 +1,18 @@
+; l1b-supp: a named orc of a gang: its own question
+@turns
+@want More info about
+@cap 600
+yn-default n
+setup
+identify
+probe
+log on
+key /
+pick /
+key l
+key l
+key .
+yn y
+key \e
+log off
+probe

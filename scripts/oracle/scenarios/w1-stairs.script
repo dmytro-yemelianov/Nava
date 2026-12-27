@@ -1,0 +1,12 @@
+; w1-stairs: the stairs down are told
+@turns
+@want You descend the stairs
+yn-default n
+setup
+identify
+probe
+log on
+key l
+key >
+log off
+probe

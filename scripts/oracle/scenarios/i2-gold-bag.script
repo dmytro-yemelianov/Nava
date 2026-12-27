@@ -1,0 +1,16 @@
+; i2-gold-bag: $ with gold in a sack
+@turns
+@want stashed away
+yn-default n
+setup
+identify
+probe
+log on
+key a
+yn a
+pickrow put
+pickrow Coins
+pick $
+key $
+log off
+probe

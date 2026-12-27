@@ -1,0 +1,14 @@
+; l3b-here-sink-act: and takes it
+@turns
+@want ^(?:cmd pickrow Drink from)[^\n]*\n(?:(?!cmd )[^\n]*\n)*?(?:hero|mon|sq|obj|msg|ask|menu|win) 
+@cap 900
+yn-default n
+setup
+identify
+probe
+log on
+key #
+ext herecmdmenu
+pickrow Drink from
+log off
+probe

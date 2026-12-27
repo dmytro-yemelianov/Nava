@@ -1,0 +1,15 @@
+; l3b-repeat-throw: ^A throws again
+@turns
+@want ^(?:cmd key \^A)[^\n]*\n(?:(?!cmd )[^\n]*\n)*?(?:hero|mon|sq|obj|msg|ask|menu|win) 
+@cap 900
+yn-default n
+setup
+identify
+probe
+log on
+key t
+yn a
+yn l
+key ^A
+log off
+probe

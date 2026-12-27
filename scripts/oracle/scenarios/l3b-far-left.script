@@ -1,0 +1,19 @@
+; l3b-far-left: right click on a far square
+@turns
+@want ^(?:cmd ext therecmdmenu)[^\n]*\n(?:msg|ask|win|menu) 
+@cap 900
+yn-default n
+setup
+identify
+probe
+log on
+key #
+ext therecmdmenu
+yn _
+key l
+key l
+key l
+key .
+key \e
+log off
+probe

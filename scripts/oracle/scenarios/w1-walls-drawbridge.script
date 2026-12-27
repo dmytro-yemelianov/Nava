@@ -1,0 +1,12 @@
+; w1-walls-drawbridge: a raised drawbridge
+@turns
+@want That drawbridge is up
+@options mention_walls
+yn-default n
+setup
+identify
+probe
+log on
+key l
+log off
+probe

@@ -1,0 +1,17 @@
+; p1-decor-water-hallu: the water's name while hallucinating
+@turns
+@want ^word hliquid
+@options mention_decor
+yn-default n
+setup
+set hallu 100
+identify
+probe
+log on
+key W
+yn a
+key l
+key l
+key l
+log off
+probe

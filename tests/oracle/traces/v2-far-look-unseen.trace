@@ -24,7 +24,8 @@
 # debug_flags: mongen=on hunger=off
 # seed: 1857520324
 # now: 1797163200
-# script-hash: 894dabe8db943d68
+# options: !autodescribe
+# script-hash: 582fff1bb6f553d8
 # end-St: 15
 # end-Dx: 18
 # end-Co: 18
@@ -86,20 +87,14 @@ menu When in this mode, you can press ESC to return to normal game mode,
 menu and pressing ? will show the key help.
 msg Move cursor to a monster, object or location:
 cmd key l
-msg floor of a room
 cmd key l
-msg floor of a room
 cmd key l
-word rndmonnam "nickelpede" code=- @ x_monnam(do_name.c:952)
-msg nickelpede
 cmd key .
-word rndmonnam "umbrella hulk" code=- @ x_monnam(do_name.c:952)
-msg &        a major demon (umbrella hulk)
+word rndmonnam "nickelpede" code=- @ x_monnam(do_name.c:952)
+msg &        a major demon (nickelpede)
 cmd key ;
 msg Pick a monster, object or location.
 cmd key l
-msg floor of a room
 cmd key l
-msg floor of a room
 cmd key .
 msg .        a doorway or the floor of a room or the dark part of a room or ice (floor of a room)

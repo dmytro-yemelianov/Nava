@@ -1,0 +1,127 @@
+# scenario: i1-disc-a
+# role: Valkyrie
+# race: human
+# gender: female
+# align: neutral
+# St: 18/02
+# Dx: 14
+# Co: 14
+# In: 9
+# Wi: 9
+# Ch: 9
+# hp: 900
+# hpmax: 900
+# pw: 500
+# pwmax: 500
+# xl: 1
+# exp: 0
+# dlvl: 1
+# nutrition: 900
+# moves: 1
+# luck: 0
+# encumbrance: Unencumbered
+# setup: i1-disc-a.lua
+# debug_flags: mongen=on hunger=off
+# seed: 943894515
+# now: 1797163200
+# options: sortdiscoveries:a
+# script-hash: 567b8720b5cfb62b
+# end-St: 18/02
+# end-Dx: 14
+# end-Co: 14
+# end-In: 9
+# end-Wi: 9
+# end-Ch: 9
+# end-hp: 900
+# end-hpmax: 900
+# end-pw: 500
+# end-pwmax: 500
+# end-xl: 1
+# end-exp: 0
+# end-dlvl: 1
+# end-nutrition: 900
+# end-moves: 1
+# end-luck: 0
+# end-encumbrance: Unencumbered
+level begin dnum=0 dlevel=1 depth=1 ledger=1 cols=80 rows=21 nroom=0 flags={"noteleport":0,"hardfloor":0,"nommap":0,"shortsighted":0,"has_temple":0,"has_shop":0,"has_vault":0,"has_zoo":0,"has_court":0,"has_morgue":0,"has_beehive":0,"has_barracks":0,"has_swamp":0,"has_town":0,"sokoban_rules":0,"is_maze_lev":0,"is_cavernous_lev":0,"arboreal":0,"rndmongen":0,"deathdrops":1,"graveyard":0,"noautosearch":0,"fumaroles":0,"stormy":0,"temperature":0,"nfountains":0,"nsinks":0,"debug_mongen":0} special={"rogue":0,"water":0,"air":0,"fire":0,"earth":0,"astral":0,"stronghold":0,"knox":0,"medusa":0,"oracle":0,"valley":0,"sanctum":0,"wiz1":0,"bigroom":0,"juiblex":0,"mineend":0,"sokoban":0,"endgame":0,"hell":0,"quest":0,"mines":0,"wtower":0,"vtower":0,"invocation":0}
+level looks 98:99 99:100 100:98 146:149 147:148 148:147 149:146 160:161 161:160 166:167 167:168 168:169 169:170 170:172 172:166 173:187 174:185 175:196 176:174 177:181 178:180 180:177 181:193 183:186 184:188 185:176 186:192 187:191 188:173 189:178 190:183 191:197 192:175 193:200 195:189 196:184 197:199 198:195 199:190 200:198 201:203 202:201 203:211 204:207 205:210 206:204 207:205 210:206 211:202 297:299 298:307 299:321 301:306 302:308 305:320 306:301 307:297 308:298 309:319 310:313 311:305 312:314 313:316 314:302 315:318 316:317 317:315 318:309 319:311 320:310 321:312 323:330 324:361 325:344 327:353 328:363 329:332 330:343 331:339 332:355 333:329 334:337 335:346 336:340 337:342 338:324 339:333 340:352 341:323 342:338 343:334 344:350 346:360 347:354 348:358 349:336 350:348 351:349 352:356 353:341 354:331 355:327 356:325 358:347 359:362 360:359 361:351 362:335 363:328 367:394 368:397 369:403 371:369 372:405 373:378 374:399 375:377 376:379 377:402 378:400 379:406 380:385 381:390 382:386 383:389 384:401 385:396 386:383 387:375 389:384 390:395 391:392 392:391 393:381 394:404 395:387 396:393 397:382 399:380 400:371 401:373 402:374 403:368 404:367 405:372 406:376 410:420 411:418 412:421 413:411 414:412 415:413 416:437 417:426 418:428 419:429 420:436 421:433 422:427 423:422 424:431 425:410 426:434 427:414 428:430 429:416 430:419 431:424 433:423 434:417 436:415 437:425 446:443 448:443 479:480 480:479
+level row 0 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 1 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 2 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 3 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 4 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 5 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000008{8}3/20{68}00 roomno=00{80}
+level row 6 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 7 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 8 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 9 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 10 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 11 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 12 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 13 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 14 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 15 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 16 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 17 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 18 typ=20202P{77}20 flags=0O0800{68}0100{8}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 19 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 20 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level doors n=0
+level dest updest=[10,5,10,5,-1,-1,-1,-1] dndest=[10,5,10,5,-1,-1,-1,-1]
+level stair 70,18 up=1 ladder=0 to=7,5 traversed=0
+level floor
+level regions n=0 list=[]
+level timers n=0 list=[]
+hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=20 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=46 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=0 ux0=53 uy0=5 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=500 uenmax=500 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 multi=0 mon_moving=0 int=9 wis=9 dex=14 con=14 cha=9 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[2,0,0,352321536]] track={"cnt":0,"pnt":0,"sq":[]} pack=[{"o_id":37,"otyp":321,"quan":1,"spe":0,"corpsenm":0,"owt":20,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":400,"invlet":97},{"o_id":39,"otyp":332,"quan":1,"spe":0,"corpsenm":-1,"owt":5,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":98},{"o_id":40,"otyp":428,"quan":1,"spe":6,"corpsenm":-1,"owt":7,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":99},{"o_id":41,"otyp":219,"quan":1,"spe":0,"corpsenm":-1,"owt":18,"known":1,"dknown":1,"bknown":1,"rknown":1,"cknown":1,"lknown":1,"age":1,"invlet":100,"contents":[{"o_id":42,"otyp":326,"quan":1,"spe":0,"corpsenm":-1,"owt":5,"known":1,"age":1}]},{"o_id":44,"otyp":186,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":101}]
+cmd key \
+win Discoveries, alphabetical across all classes
+win
+win * aklys (thonged club)
+win   bag of holding (bag)
+win * battle-axe (double-headed axe)
+win * dwarvish cloak (hooded cloak)
+win * dwarvish iron helm (hard hat)
+win * dwarvish mattock (broad pick)
+win * dwarvish roundshield (large round shield)
+win * dwarvish short sword (broad short sword)
+win * dwarvish spear (stout spear)
+win * elven arrow (runed arrow)
+win * elven bow (runed bow)
+win * elven broadsword (runed broadsword)
+win * elven dagger (runed dagger)
+win * elven leather helm (leather hat)
+win * elven shield (blue and green shield)
+win * elven short sword (runed short sword)
+win * elven spear (runed spear)
+win * helmet (plumed helmet)
+win * javelin (throwing spear)
+win * katana (samurai sword)
+win * oilskin cloak (slippery cloak)
+win * orcish arrow (crude arrow)
+win * orcish bow (crude bow)
+win * orcish chain mail (crude chain mail)
+win * orcish cloak (coarse mantelet)
+win * orcish dagger (crude dagger)
+win * orcish helm (iron skull cap)
+win * orcish ring mail (crude ring mail)
+win * orcish shield (red-eyed shield)
+win * orcish short sword (crude short sword)
+win * orcish spear (crude spear)
+win * pair of high boots (jackboots)
+win * pair of iron shoes (hard shoes)
+win * pair of leather gloves (old gloves)
+win * pair of low boots (walking shoes)
+win   potion of oil (smoky)
+win * quarterstaff (staff)
+win   ring of conflict (twisted)
+win * runesword (runed broadsword)
+win * scimitar (curved sword)
+win   scroll of light (GNIK SISI VLE)
+win * shuriken (throwing star)
+win   small shield (wooden shield)
+win * tsurugi (long samurai sword)
+win * Uruk-hai shield (white-handed shield)
+win   wand of digging (hexagonal)
+win * ya (bamboo arrow)
+win * yumi (long bow)
+cmd key \e

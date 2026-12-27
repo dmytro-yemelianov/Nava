@@ -1,0 +1,16 @@
+; p2-corpse-no: a cockatrice corpse bare-handed: asked, no
+@turns
+@want Drop the cockatrice corpse without hand protection on\?
+yn-default n
+setup
+identify
+probe
+log on
+key d
+yn a
+line n
+key D
+pick ab
+line q
+log off
+probe

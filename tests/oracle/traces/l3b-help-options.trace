@@ -1,0 +1,210 @@
+# scenario: l3b-help-options
+# role: Valkyrie
+# race: human
+# gender: female
+# align: neutral
+# St: 16
+# Dx: 12
+# Co: 18
+# In: 11
+# Wi: 8
+# Ch: 10
+# hp: 900
+# hpmax: 900
+# pw: 500
+# pwmax: 500
+# xl: 1
+# exp: 0
+# dlvl: 1
+# nutrition: 900
+# moves: 1
+# luck: 0
+# encumbrance: Unencumbered
+# setup: l3b-help-options.lua
+# debug_flags: mongen=on hunger=off
+# seed: 4244284240
+# now: 1797163200
+# script-hash: 15cff8dc1a2fc388
+# end-St: 16
+# end-Dx: 12
+# end-Co: 18
+# end-In: 11
+# end-Wi: 8
+# end-Ch: 10
+# end-hp: 900
+# end-hpmax: 900
+# end-pw: 500
+# end-pwmax: 500
+# end-xl: 1
+# end-exp: 0
+# end-dlvl: 1
+# end-nutrition: 900
+# end-moves: 1
+# end-luck: 0
+# end-encumbrance: Unencumbered
+level begin dnum=0 dlevel=1 depth=1 ledger=1 cols=80 rows=21 nroom=0 flags={"noteleport":0,"hardfloor":0,"nommap":0,"shortsighted":0,"has_temple":0,"has_shop":0,"has_vault":0,"has_zoo":0,"has_court":0,"has_morgue":0,"has_beehive":0,"has_barracks":0,"has_swamp":0,"has_town":0,"sokoban_rules":0,"is_maze_lev":0,"is_cavernous_lev":0,"arboreal":0,"rndmongen":0,"deathdrops":1,"graveyard":0,"noautosearch":0,"fumaroles":0,"stormy":0,"temperature":0,"nfountains":0,"nsinks":0,"debug_mongen":0} special={"rogue":0,"water":0,"air":0,"fire":0,"earth":0,"astral":0,"stronghold":0,"knox":0,"medusa":0,"oracle":0,"valley":0,"sanctum":0,"wiz1":0,"bigroom":0,"juiblex":0,"mineend":0,"sokoban":0,"endgame":0,"hell":0,"quest":0,"mines":0,"wtower":0,"vtower":0,"invocation":0}
+level looks 146:147 147:149 149:146 159:161 161:159 166:167 167:170 168:166 170:168 171:172 172:171 173:196 174:183 175:193 176:192 177:197 178:173 179:177 180:175 181:189 182:181 183:179 184:191 185:178 186:180 187:182 188:174 189:198 190:185 191:195 192:188 193:186 194:184 195:187 196:190 197:176 198:200 199:194 200:199 201:204 202:211 203:201 204:210 205:203 206:208 207:209 208:202 209:207 210:206 211:205 297:309 298:308 299:314 300:320 301:316 302:301 303:319 304:318 305:303 306:313 307:298 308:317 309:299 310:307 311:304 312:297 313:305 314:321 315:311 316:302 317:310 318:315 319:306 320:312 321:300 323:347 324:334 325:327 326:323 327:344 328:331 329:340 330:338 331:363 332:358 333:332 334:337 335:341 336:354 337:353 338:359 339:329 340:352 341:324 342:360 343:350 344:345 345:339 346:328 347:351 348:357 349:330 350:335 351:326 352:343 353:361 354:336 355:362 356:355 357:349 358:356 359:325 360:348 361:346 362:342 363:333 366:382 367:406 368:397 369:401 370:405 371:404 372:370 373:376 374:375 375:394 376:386 378:374 379:367 380:388 381:403 382:378 383:390 384:385 385:379 386:371 387:393 388:389 389:373 390:399 391:380 392:395 393:387 394:381 395:402 396:372 397:400 398:368 399:369 400:396 401:383 402:392 403:398 404:391 405:366 406:384 410:415 411:430 412:419 413:433 414:425 415:423 416:427 417:418 418:436 419:434 420:417 421:432 422:429 423:414 424:410 425:421 426:411 427:422 428:416 429:413 430:428 431:435 432:437 433:426 434:424 435:412 436:431 437:420 446:443 457:445 479:480 480:479
+level row 0 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 1 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 2 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 3 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 4 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 5 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000008{8}3/20{68}00 roomno=00{80}
+level row 6 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 7 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 8 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 9 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 10 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 11 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 12 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 13 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 14 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 15 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 16 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 17 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 18 typ=20202P{77}20 flags=0O0800{68}0100{8}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 19 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 20 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level doors n=0
+level dest updest=[10,5,10,5,-1,-1,-1,-1] dndest=[10,5,10,5,-1,-1,-1,-1]
+level stair 70,18 up=1 ladder=0 to=7,5 traversed=0
+level floor
+level regions n=0 list=[]
+level timers n=0 list=[]
+hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=16 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=42 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=0 ux0=68 uy0=4 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=500 uenmax=500 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 multi=0 mon_moving=0 int=11 wis=8 dex=12 con=18 cha=10 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[2,0,0,352321536]] track={"cnt":0,"pnt":0,"sq":[]} pack=[]
+cmd key ?
+menu About NetHack (version information).
+menu Long description of the game and commands.
+menu List of game commands.
+menu Concise history of NetHack.
+menu Info on a character in the game display.
+menu Info on what a given key does.
+menu List of game options.
+menu Longer explanation of game options.
+menu Using the '#optionsfull' or 'm O' command to set options.
+menu Full list of keyboard commands.
+menu List of extended commands.
+menu List menu control keys.
+menu The NetHack license.
+menu Support information.
+menu List of wizard-mode commands.
+ask Select one item:
+cmd pickrow List of game options
+win
+win                  NetHack Options Help:
+win
+win Set options as OPTIONS=<options> in /Users/dmytro/.cache/nethacked-oracle-m8b/home/.nethackrc
+win or use `NETHACKOPTIONS="<options>"' in your environment
+win (<options> is a list of options separated by commas)
+win or press "O" while playing and use the menu.
+win
+win Boolean options (which can be negated by prefixing them with '!' or "no"):
+win accessiblemsg, acoustics, altmeta, ascii_map, autodescribe, autodig,
+win autoopen, autopickup, autoquiver, bgcolors, blind, bones, checkpoint,
+win cmdassist, color, confirm, customcolors, customsymbols, dark_room, deaf,
+win debug_hunger, debug_mongen, debug_overwrite_stairs, dropped_nopick,
+win eight_bit_tty, extmenu, female, fireassist, fixinv, force_invmenu, goldX,
+win help, herecmd_menu, hilite_pet, hilite_pile, hitpointbar, idlecheckpoint,
+win ignintr, implicit_uncursed, legacy, lit_corridor, lootabc, mail,
+win mention_decor, mention_map, mention_walls, menu_tab_sep, menucolors,
+win mon_movement, monpolycontrol, montelecontrol, news, nudist, null, pauper,
+win pickup_stolen, pickup_thrown, price_quotes, pushweapon, query_menu,
+win quick_farsight, reroll, rest_on_space, safe_pet, safe_wait, sanity_check,
+win selectsaved, showdamage, showexp, showrace, showvers, silent, sortpack,
+win sounds, sparkle, spot_monsters, standout, status_updates, time, timed_delay,
+win tips, tombstone, toptenwin, travel, travel_debug, tutorial, use_darkgray,
+win use_inverse, use_truecolor, verbose, voices, whatis_menu, whatis_moveskip,
+win wizmgender, wizweight.
+win
+win Compound options:
+win `windowtype'         - windowing system to use (should be specified first),
+win `playmode'           - normal play, non-scoring explore mode, or debug mode,
+win `name'               - your character's name (e.g., name:Merlin-W),
+win `role'               - your starting role (e.g., Barbarian, Valkyrie),
+win `race'               - your starting race (e.g., Human, Elf),
+win `gender'             - your starting gender (male or female),
+win `alignment'          - your starting alignment (lawful, neutral, or chaotic),
+win `altkeyhandling'     - (not applicable),
+win `autounlock'         - action to take when encountering locked door or chest,
+win `boulder'            - deprecated (use S_boulder in sym file instead),
+win `catname'            - name of your starting pet if it is a kitten,
+win `crash_email'        - email address for reporting,
+win `crash_name'         - your name for reporting,
+win `crash_urlmax'       - length of longest url we can generate,
+win `DECgraphics'        - load DECGraphics display symbols into symset,
+win `disclose'           - the kinds of information to disclose at end of game,
+win `dogname'            - name of your starting pet if it is a little dog,
+win `dungeon'            - list of symbols to use in drawing the dungeon map,
+win `effects'            - list of symbols to use in drawing special effects,
+win `fruit'              - name of a fruit you enjoy eating,
+win `glyph'              - set representation of a glyph to a unicode value and color,
+win `hilite_status'      - a status highlighting rule (can occur multiple times),
+win `horsename'          - name of your starting pet if it is a pony,
+win `IBMgraphics'        - load IBMGraphics display symbols into symset,
+win `menu_deselect_all'  - deselect all items in a menu,
+win `menu_deselect_page' - deselect all items on this page of a menu,
+win `menu_first_page'    - jump to the first page in a menu,
+win `menu_headings'      - display style for menu headings,
+win `menu_invert_all'    - invert all items in a menu,
+win `menu_invert_page'   - invert all items on this page of a menu,
+win `menu_last_page'     - jump to the last page in a menu,
+win `menu_next_page'     - go to the next menu page,
+win `menu_objsyms'       - show object symbols in menus,
+win `menu_previous_page' - go to the previous menu page,
+win `menu_search'        - search for a menu item,
+win `menu_select_all'    - select all items in a menu,
+win `menu_select_page'   - select all items on this page of a menu,
+win `menu_shift_left'    - pan current menu page left,
+win `menu_shift_right'   - pan current menu page right,
+win `menuinvertmode'     - experimental behavior of menu inverts,
+win `menustyle'          - user interface for object selection,
+win `monsters'           - list of symbols to use for monsters,
+win `mouse_support'      - game receives click info from mouse,
+win `msg_window'         - (not applicable),
+win `msghistory'         - number of top line messages to save,
+win `number_pad'         - use the number pad for movement,
+win `objects'            - list of symbols to use for objects,
+win `packorder'          - the inventory order of the items in your pack,
+win `paranoid_confirmation' - extra prompting in certain situations,
+win `pettype'            - your preferred initial pet type,
+win `pickup_burden'      - maximum burden picked up before prompt,
+win `pickup_types'       - types of objects to pick up automatically,
+win `pile_limit'         - threshold for "there are many objects here",
+win `roguesymset'        - load a set of rogue display symbols from symbols file,
+win `runmode'            - display frequency when `running' or `travelling',
+win `scores'             - the parts of the score list you wish to see,
+win `sortdiscoveries'    - preferred order when displaying discovered objects,
+win `sortloot'           - sort object selection lists by description,
+win `sortvanquished'     - preferred order when displaying vanquished monsters,
+win `soundlib'           - soundlib interface to use (if any),
+win `statushilites'      - 0=no status highlighting, N=show highlights for N turns,
+win `statuslines'        - 2 or 3 lines for status display,
+win `suppress_alert'     - suppress alerts about version-specific features,
+win `symset'             - load a set of display symbols from symbols file,
+win `traps'              - list of symbols to use in drawing traps,
+win `versinfo'           - extra information for 'showvers',
+win `warnings'           - display characters for warnings,
+win `whatis_coord'       - show coordinates when auto-describing cursor position,
+win `whatis_filter'      - filter coordinate locations when targeting next or previous,
+win `cond_'              - prefix for cond_ options,
+win `font'               - prefix for font options.
+win
+win Other settings:
+win  autocompletions
+win  autopickup exceptions
+win  bind keys
+win  menu colors
+win  message types
+win  status condition fields
+win  status highlight rules
+win
+win
+win Some of the options can only be set before the game is started;
+win those items will not be selectable in the 'O' command's menu.
+win Some options are stored in a game's save file, and will keep saved
+win values when restoring that game even if you have updated your config-
+win uration file to change them.  Such changes will matter for new games.
+win The "other settings" can be set with 'O', but when set within the
+win configuration file they use their own directives rather than OPTIONS.
+win See NetHack's "Guidebook" for details.
+cmd key \e

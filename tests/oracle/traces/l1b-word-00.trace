@@ -1,0 +1,110 @@
+# scenario: l1b-word-00
+# role: Valkyrie
+# race: human
+# gender: female
+# align: neutral
+# St: 16
+# Dx: 17
+# Co: 17
+# In: 9
+# Wi: 8
+# Ch: 8
+# hp: 900
+# hpmax: 900
+# pw: 500
+# pwmax: 500
+# xl: 1
+# exp: 0
+# dlvl: 1
+# nutrition: 900
+# moves: 1
+# luck: 0
+# encumbrance: Unencumbered
+# setup: l1b-word-00.lua
+# debug_flags: mongen=on hunger=off
+# seed: 692331581
+# now: 1797163200
+# script-hash: 554fd7a084808b16
+# end-St: 16
+# end-Dx: 17
+# end-Co: 17
+# end-In: 9
+# end-Wi: 8
+# end-Ch: 8
+# end-hp: 900
+# end-hpmax: 900
+# end-pw: 500
+# end-pwmax: 500
+# end-xl: 1
+# end-exp: 0
+# end-dlvl: 1
+# end-nutrition: 900
+# end-moves: 1
+# end-luck: 0
+# end-encumbrance: Unencumbered
+level begin dnum=0 dlevel=1 depth=1 ledger=1 cols=80 rows=21 nroom=0 flags={"noteleport":0,"hardfloor":0,"nommap":0,"shortsighted":0,"has_temple":0,"has_shop":0,"has_vault":0,"has_zoo":0,"has_court":0,"has_morgue":0,"has_beehive":0,"has_barracks":0,"has_swamp":0,"has_town":0,"sokoban_rules":0,"is_maze_lev":0,"is_cavernous_lev":0,"arboreal":0,"rndmongen":0,"deathdrops":1,"graveyard":0,"noautosearch":0,"fumaroles":0,"stormy":0,"temperature":0,"nfountains":0,"nsinks":0,"debug_mongen":0} special={"rogue":0,"water":0,"air":0,"fire":0,"earth":0,"astral":0,"stronghold":0,"knox":0,"medusa":0,"oracle":0,"valley":0,"sanctum":0,"wiz1":0,"bigroom":0,"juiblex":0,"mineend":0,"sokoban":0,"endgame":0,"hell":0,"quest":0,"mines":0,"wtower":0,"vtower":0,"invocation":0}
+level looks 97:99 99:97 146:149 147:148 148:147 149:146 159:162 161:159 162:161 166:170 167:166 168:169 169:171 170:168 171:172 172:167 173:183 174:182 175:178 177:188 178:175 179:195 181:174 182:173 183:181 184:193 185:197 186:199 187:186 188:191 189:190 190:187 191:200 192:177 193:192 194:198 195:196 196:184 197:189 198:179 199:194 200:185 203:209 205:203 206:205 207:211 208:206 209:207 211:208 297:301 298:306 299:300 300:314 301:315 302:311 303:304 304:317 305:313 306:309 307:312 309:319 310:320 311:316 312:302 313:310 314:307 315:303 316:318 317:305 318:297 319:321 320:299 321:298 323:337 324:353 325:360 326:363 327:344 328:356 329:326 330:327 331:347 332:330 333:331 334:355 335:342 336:335 337:323 338:324 339:340 340:339 341:348 342:333 343:345 344:325 345:341 346:328 347:338 348:351 349:354 350:361 351:329 352:336 353:334 354:349 355:357 356:359 357:358 358:362 359:346 360:332 361:350 362:343 363:352 366:372 367:403 368:386 369:400 370:385 371:396 372:384 373:392 374:402 375:373 377:369 378:371 379:387 380:397 381:391 383:389 384:394 385:406 386:375 387:399 388:378 389:388 390:405 391:366 392:404 393:395 394:401 395:374 396:377 397:390 398:383 399:367 400:380 401:398 402:368 403:393 404:370 405:381 406:379 410:417 411:432 412:429 413:435 414:410 415:411 416:437 417:423 418:413 419:433 420:436 421:424 422:425 423:431 424:414 425:420 426:418 427:415 428:430 429:412 430:428 431:434 432:422 433:419 434:421 435:416 436:426 437:427 479:480 480:479
+level row 0 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 1 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 2 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 3 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 4 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 5 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000008{8}3/20{68}00 roomno=00{80}
+level row 6 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 7 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 8 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 9 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 10 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 11 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 12 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 13 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 14 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 15 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 16 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 17 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 18 typ=20202P{77}20 flags=0O0800{68}0100{8}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 19 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 20 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level doors n=0
+level dest updest=[10,5,10,5,-1,-1,-1,-1] dndest=[10,5,10,5,-1,-1,-1,-1]
+level stair 70,18 up=1 ladder=0 to=7,5 traversed=0
+level floor
+level regions n=0 list=[]
+level timers n=0 list=[]
+hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=16 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=34 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=0 ux0=20 uy0=4 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=500 uenmax=500 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 multi=0 mon_moving=0 int=9 wis=8 dex=17 con=17 cha=8 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[2,0,0,352321536]] track={"cnt":0,"pnt":0,"sq":[]} pack=[]
+cmd key /
+menu something on the map
+menu something you're carrying
+menu something else (by symbol or name)
+menu
+menu nearby monsters
+menu all monsters shown on map
+menu nearby objects
+menu all objects shown on map
+menu nearby traps
+menu all seen or remembered traps
+menu nearby engravings
+menu all seen or remembered engravings
+ask What do you want to look at:
+cmd pick ?
+ask Specify what? (type the word)
+cmd line dragon
+win In the West the dragon was the natural enemy of man.  Although
+win preferring to live in bleak and desolate regions, whenever it
+win was seen among men it left in its wake a trail of destruction
+win and disease.  Yet any attempt to slay this beast was a perilous
+win undertaking.  For the dragon's assailant had to contend
+win not only with clouds of sulphurous fumes pouring from its fire
+win breathing nostrils, but also with the thrashings of its tail,
+win the most deadly part of its serpent-like body.
+win  [ Mythical Beasts, by Deirdre Headon (The Leprechaun Library) ]
+win
+win "One whom the dragons will speak with," he said, "that is a
+win dragonlord, or at least that is the center of the matter.  It's
+win not a trick of mastering the dragons, as most people think.
+win Dragons have no masters.  The question is always the same, with
+win a dragon:  will he talk to you or will he eat you?  If you can
+win count upon his doing the former, and not doing the latter, why
+win then you're a dragonlord."
+win         [ The Tombs of Atuan, by Ursula K. Le Guin ]
+cmd key \e

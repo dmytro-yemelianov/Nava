@@ -1,0 +1,14 @@
+; l3b-repeat-eat: ^A eats again with its answer
+@turns
+@want ^(?:cmd key \^A\nmsg [^\n]*\n?)[^\n]*\n(?:(?!cmd )[^\n]*\n)*?(?:hero|mon|sq|obj|msg|ask|menu|win) 
+@cap 900
+yn-default n
+setup
+identify
+probe
+log on
+key e
+yn a
+key ^A
+log off
+probe

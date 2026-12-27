@@ -1,0 +1,17 @@
+; w2-wand: wand-break: yes to break
+@turns
+@want Are you really sure you want to break .*\[yes\|n\]
+@options paranoid_confirmation:wand-break
+yn-default n
+setup
+identify
+probe
+log on
+key a
+yn a
+line y
+key a
+yn a
+line yes
+log off
+probe

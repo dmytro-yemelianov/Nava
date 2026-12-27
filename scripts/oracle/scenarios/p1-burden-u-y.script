@@ -1,0 +1,17 @@
+; p1-burden-u-y: pickup_burden unencumbered: yes twice, a heavier load says more
+@turns
+@want You have a little trouble lifting b - .*You have trouble lifting c - 
+@options autopickup,pickup_burden:u
+@retry 20
+yn-default n
+setup
+set str 18
+set con 18
+identify
+probe
+log on
+key l
+yn y
+yn y
+log off
+probe

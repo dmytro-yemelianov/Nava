@@ -1,0 +1,14 @@
+; w2-throne: a throne's effect is asked
+@turns
+@want Throne sit effect
+@retry 80
+yn-default n
+setup
+line-default 0
+identify
+probe
+log on
+key #
+ext sit
+log off
+probe

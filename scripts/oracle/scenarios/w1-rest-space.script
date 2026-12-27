@@ -1,0 +1,14 @@
+; w1-rest-space: rest_on_space: the space waits
+@turns
+@want Are you waiting to get hit\?  Use 'm' prefix to force a no-op
+@options rest_on_space
+@retry 5
+yn-default n
+setup
+identify
+probe
+log on
+key \s
+key \s
+log off
+probe

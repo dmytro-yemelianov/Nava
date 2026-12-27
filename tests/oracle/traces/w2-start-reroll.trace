@@ -1,0 +1,454 @@
+# scenario: w2-start-reroll
+# role: Valkyrie
+# race: human
+# gender: female
+# align: neutral
+# St: 18/01
+# Dx: 13
+# Co: 18
+# In: 8
+# Wi: 8
+# Ch: 9
+# hp: 16
+# hpmax: 16
+# pw: 2
+# pwmax: 2
+# xl: 1
+# exp: 0
+# dlvl: 1
+# nutrition: 900
+# moves: 1
+# luck: 0
+# encumbrance: Unencumbered
+# setup: none
+# debug_flags: mongen=on hunger=on
+# seed: 4109431197
+# now: 1797163200
+# options: reroll
+# script-hash: 40db3a26e4605544
+# end-St: 18/01
+# end-Dx: 13
+# end-Co: 18
+# end-In: 8
+# end-Wi: 8
+# end-Ch: 9
+# end-hp: 16
+# end-hpmax: 16
+# end-pw: 2
+# end-pwmax: 2
+# end-xl: 1
+# end-exp: 0
+# end-dlvl: 1
+# end-nutrition: 900
+# end-moves: 1
+# end-luck: 0
+# end-encumbrance: Unencumbered
+step init_objects ident=2
+rng rn2(2)=1 @randomize_gem_colors o_init.c:89
+rng rn2(2)=1 @randomize_gem_colors o_init.c:92
+rng rn2(4)=2 @randomize_gem_colors o_init.c:95
+rng rn2(11)=7 @shuffle o_init.c:129
+rng rn2(10)=9 @shuffle o_init.c:129
+rng rn2(9)=4 @shuffle o_init.c:129
+rng rn2(8)=7 @shuffle o_init.c:129
+rng rn2(7)=6 @shuffle o_init.c:129
+rng rn2(6)=5 @shuffle o_init.c:129
+rng rn2(5)=3 @shuffle o_init.c:129
+rng rn2(4)=2 @shuffle o_init.c:129
+rng rn2(3)=2 @shuffle o_init.c:129
+rng rn2(2)=1 @shuffle o_init.c:129
+rng rn2(1)=0 @shuffle o_init.c:129
+rng rn2(25)=3 @shuffle o_init.c:129
+rng rn2(24)=11 @shuffle o_init.c:129
+rng rn2(23)=4 @shuffle o_init.c:129
+rng rn2(22)=16 @shuffle o_init.c:129
+rng rn2(21)=13 @shuffle o_init.c:129
+rng rn2(20)=4 @shuffle o_init.c:129
+rng rn2(19)=13 @shuffle o_init.c:129
+rng rn2(18)=15 @shuffle o_init.c:129
+rng rn2(17)=12 @shuffle o_init.c:129
+rng rn2(16)=10 @shuffle o_init.c:129
+rng rn2(15)=1 @shuffle o_init.c:129
+rng rn2(14)=3 @shuffle o_init.c:129
+rng rn2(13)=1 @shuffle o_init.c:129
+rng rn2(12)=11 @shuffle o_init.c:129
+rng rn2(11)=3 @shuffle o_init.c:129
+rng rn2(10)=4 @shuffle o_init.c:129
+rng rn2(9)=3 @shuffle o_init.c:129
+rng rn2(8)=4 @shuffle o_init.c:129
+rng rn2(7)=4 @shuffle o_init.c:129
+rng rn2(6)=0 @shuffle o_init.c:129
+rng rn2(5)=1 @shuffle o_init.c:129
+rng rn2(4)=1 @shuffle o_init.c:129
+rng rn2(3)=1 @shuffle o_init.c:129
+rng rn2(2)=0 @shuffle o_init.c:129
+rng rn2(1)=0 @shuffle o_init.c:129
+rng rn2(28)=12 @shuffle o_init.c:129
+rng rn2(27)=11 @shuffle o_init.c:129
+rng rn2(26)=17 @shuffle o_init.c:129
+rng rn2(25)=14 @shuffle o_init.c:129
+rng rn2(24)=22 @shuffle o_init.c:129
+rng rn2(23)=15 @shuffle o_init.c:129
+rng rn2(22)=3 @shuffle o_init.c:129
+rng rn2(21)=4 @shuffle o_init.c:129
+rng rn2(20)=7 @shuffle o_init.c:129
+rng rn2(19)=15 @shuffle o_init.c:129
+rng rn2(18)=17 @shuffle o_init.c:129
+rng rn2(17)=4 @shuffle o_init.c:129
+rng rn2(16)=5 @shuffle o_init.c:129
+rng rn2(15)=0 @shuffle o_init.c:129
+rng rn2(14)=1 @shuffle o_init.c:129
+rng rn2(13)=3 @shuffle o_init.c:129
+rng rn2(12)=3 @shuffle o_init.c:129
+rng rn2(11)=10 @shuffle o_init.c:129
+rng rn2(10)=4 @shuffle o_init.c:129
+rng rn2(9)=1 @shuffle o_init.c:129
+rng rn2(8)=2 @shuffle o_init.c:129
+rng rn2(7)=1 @shuffle o_init.c:129
+rng rn2(6)=3 @shuffle o_init.c:129
+rng rn2(5)=4 @shuffle o_init.c:129
+rng rn2(4)=2 @shuffle o_init.c:129
+rng rn2(3)=2 @shuffle o_init.c:129
+rng rn2(2)=1 @shuffle o_init.c:129
+rng rn2(1)=0 @shuffle o_init.c:129
+rng rn2(41)=39 @shuffle o_init.c:129
+rng rn2(40)=38 @shuffle o_init.c:129
+rng rn2(39)=30 @shuffle o_init.c:129
+rng rn2(38)=34 @shuffle o_init.c:129
+rng rn2(37)=16 @shuffle o_init.c:129
+rng rn2(36)=33 @shuffle o_init.c:129
+rng rn2(35)=31 @shuffle o_init.c:129
+rng rn2(34)=10 @shuffle o_init.c:129
+rng rn2(33)=21 @shuffle o_init.c:129
+rng rn2(32)=9 @shuffle o_init.c:129
+rng rn2(31)=26 @shuffle o_init.c:129
+rng rn2(30)=6 @shuffle o_init.c:129
+rng rn2(29)=21 @shuffle o_init.c:129
+rng rn2(28)=14 @shuffle o_init.c:129
+rng rn2(27)=1 @shuffle o_init.c:129
+rng rn2(26)=6 @shuffle o_init.c:129
+rng rn2(25)=22 @shuffle o_init.c:129
+rng rn2(24)=13 @shuffle o_init.c:129
+rng rn2(23)=11 @shuffle o_init.c:129
+rng rn2(22)=3 @shuffle o_init.c:129
+rng rn2(21)=14 @shuffle o_init.c:129
+rng rn2(20)=0 @shuffle o_init.c:129
+rng rn2(19)=9 @shuffle o_init.c:129
+rng rn2(18)=15 @shuffle o_init.c:129
+rng rn2(17)=10 @shuffle o_init.c:129
+rng rn2(16)=2 @shuffle o_init.c:129
+rng rn2(15)=3 @shuffle o_init.c:129
+rng rn2(14)=13 @shuffle o_init.c:129
+rng rn2(13)=0 @shuffle o_init.c:129
+rng rn2(12)=1 @shuffle o_init.c:129
+rng rn2(11)=5 @shuffle o_init.c:129
+rng rn2(10)=1 @shuffle o_init.c:129
+rng rn2(9)=0 @shuffle o_init.c:129
+rng rn2(8)=7 @shuffle o_init.c:129
+rng rn2(7)=6 @shuffle o_init.c:129
+rng rn2(6)=2 @shuffle o_init.c:129
+rng rn2(5)=3 @shuffle o_init.c:129
+rng rn2(4)=0 @shuffle o_init.c:129
+rng rn2(3)=2 @shuffle o_init.c:129
+rng rn2(2)=1 @shuffle o_init.c:129
+rng rn2(1)=0 @shuffle o_init.c:129
+rng rn2(41)=6 @shuffle o_init.c:129
+rng rn2(40)=24 @shuffle o_init.c:129
+rng rn2(39)=27 @shuffle o_init.c:129
+rng rn2(38)=20 @shuffle o_init.c:129
+rng rn2(37)=3 @shuffle o_init.c:129
+rng rn2(36)=10 @shuffle o_init.c:129
+rng rn2(35)=27 @shuffle o_init.c:129
+rng rn2(34)=28 @shuffle o_init.c:129
+rng rn2(33)=20 @shuffle o_init.c:129
+rng rn2(32)=8 @shuffle o_init.c:129
+rng rn2(31)=29 @shuffle o_init.c:129
+rng rn2(30)=15 @shuffle o_init.c:129
+rng rn2(29)=25 @shuffle o_init.c:129
+rng rn2(28)=20 @shuffle o_init.c:129
+rng rn2(27)=10 @shuffle o_init.c:129
+rng rn2(26)=10 @shuffle o_init.c:129
+rng rn2(25)=0 @shuffle o_init.c:129
+rng rn2(24)=17 @shuffle o_init.c:129
+rng rn2(23)=9 @shuffle o_init.c:129
+rng rn2(22)=4 @shuffle o_init.c:129
+rng rn2(21)=18 @shuffle o_init.c:129
+rng rn2(20)=7 @shuffle o_init.c:129
+rng rn2(19)=6 @shuffle o_init.c:129
+rng rn2(18)=17 @shuffle o_init.c:129
+rng rn2(17)=4 @shuffle o_init.c:129
+rng rn2(16)=1 @shuffle o_init.c:129
+rng rn2(15)=10 @shuffle o_init.c:129
+rng rn2(14)=0 @shuffle o_init.c:129
+rng rn2(13)=7 @shuffle o_init.c:129
+rng rn2(12)=6 @shuffle o_init.c:129
+rng rn2(11)=10 @shuffle o_init.c:129
+rng rn2(10)=9 @shuffle o_init.c:129
+rng rn2(9)=1 @shuffle o_init.c:129
+rng rn2(8)=7 @shuffle o_init.c:129
+rng rn2(7)=4 @shuffle o_init.c:129
+rng rn2(6)=4 @shuffle o_init.c:129
+rng rn2(5)=3 @shuffle o_init.c:129
+rng rn2(4)=2 @shuffle o_init.c:129
+rng rn2(3)=0 @shuffle o_init.c:129
+rng rn2(2)=0 @shuffle o_init.c:129
+rng rn2(1)=0 @shuffle o_init.c:129
+rng rn2(28)=11 @shuffle o_init.c:129
+rng rn2(27)=23 @shuffle o_init.c:129
+rng rn2(26)=10 @shuffle o_init.c:129
+rng rn2(25)=9 @shuffle o_init.c:129
+rng rn2(24)=10 @shuffle o_init.c:129
+rng rn2(23)=20 @shuffle o_init.c:129
+rng rn2(22)=3 @shuffle o_init.c:129
+rng rn2(21)=15 @shuffle o_init.c:129
+rng rn2(20)=10 @shuffle o_init.c:129
+rng rn2(19)=2 @shuffle o_init.c:129
+rng rn2(18)=13 @shuffle o_init.c:129
+rng rn2(17)=12 @shuffle o_init.c:129
+rng rn2(16)=2 @shuffle o_init.c:129
+rng rn2(15)=2 @shuffle o_init.c:129
+rng rn2(14)=8 @shuffle o_init.c:129
+rng rn2(13)=12 @shuffle o_init.c:129
+rng rn2(12)=6 @shuffle o_init.c:129
+rng rn2(11)=0 @shuffle o_init.c:129
+rng rn2(10)=7 @shuffle o_init.c:129
+rng rn2(9)=1 @shuffle o_init.c:129
+rng rn2(8)=0 @shuffle o_init.c:129
+rng rn2(7)=4 @shuffle o_init.c:129
+rng rn2(6)=5 @shuffle o_init.c:129
+rng rn2(5)=3 @shuffle o_init.c:129
+rng rn2(4)=0 @shuffle o_init.c:129
+rng rn2(3)=1 @shuffle o_init.c:129
+rng rn2(2)=1 @shuffle o_init.c:129
+rng rn2(1)=0 @shuffle o_init.c:129
+rng rn2(2)=0 @shuffle o_init.c:129
+rng rn2(1)=0 @shuffle o_init.c:129
+rng rn2(4)=0 @shuffle o_init.c:129
+rng rn2(3)=2 @shuffle o_init.c:129
+rng rn2(2)=1 @shuffle o_init.c:129
+rng rn2(1)=0 @shuffle o_init.c:129
+rng rn2(4)=2 @shuffle o_init.c:129
+rng rn2(3)=0 @shuffle o_init.c:129
+rng rn2(2)=0 @shuffle o_init.c:129
+rng rn2(1)=0 @shuffle o_init.c:129
+rng rn2(4)=0 @shuffle o_init.c:129
+rng rn2(3)=0 @shuffle o_init.c:129
+rng rn2(2)=1 @shuffle o_init.c:129
+rng rn2(1)=0 @shuffle o_init.c:129
+rng rn2(7)=1 @shuffle o_init.c:129
+rng rn2(6)=1 @shuffle o_init.c:129
+rng rn2(5)=0 @shuffle o_init.c:129
+rng rn2(4)=0 @shuffle o_init.c:129
+rng rn2(3)=0 @shuffle o_init.c:129
+rng rn2(2)=0 @shuffle o_init.c:129
+rng rn2(1)=0 @shuffle o_init.c:129
+rng rn2(2)=1 @init_objects o_init.c:234
+step role_init ident=2
+draws 0
+step init_dungeons ident=2
+draws 55
+step init_artifacts ident=2
+draws 0
+step u_init_misc ident=2
+draws 3
+step mklev ident=2
+draws 2165
+step makedog ident=58
+step u_init_inventory_attrs ident=58
+rng rn2(1)=0 @trquan u_init.c:1117
+rng rnd(2)=2 @next_ident mkobj.c:521
+rng rn2(11)=10 @mksobj_init mkobj.c:878
+rng rn2(10)=8 @mksobj_init mkobj.c:881
+rng rn2(10)=3 @blessorcurse mkobj.c:1846
+rng rn2(1)=0 @trquan u_init.c:1117
+rng rn2(1)=0 @trquan u_init.c:1117
+rng rnd(2)=1 @next_ident mkobj.c:521
+rng rn2(11)=8 @mksobj_init mkobj.c:878
+rng rn2(10)=0 @mksobj_init mkobj.c:881
+rng rne(3)=1 @mksobj_init mkobj.c:883
+rng rn2(1)=0 @trquan u_init.c:1117
+rng rn2(1)=0 @trquan u_init.c:1117
+rng rnd(2)=1 @next_ident mkobj.c:521
+rng rn2(10)=9 @mksobj_init mkobj.c:1086
+rng rn2(11)=2 @mksobj_init mkobj.c:1090
+rng rn2(10)=2 @mksobj_init mkobj.c:1093
+rng rn2(10)=6 @blessorcurse mkobj.c:1846
+rng rn2(1)=0 @trquan u_init.c:1117
+rng rnd(2)=2 @next_ident mkobj.c:521
+rng rn2(6)=1 @mksobj_init mkobj.c:971
+rng rn2(6)=1 @u_init_role u_init.c:769
+rng rn2(100)=45 @rnd_attr attrib.c:684
+rng rn2(100)=99 @rnd_attr attrib.c:684
+rng rn2(100)=35 @rnd_attr attrib.c:684
+rng rn2(100)=39 @rnd_attr attrib.c:684
+rng rn2(100)=74 @rnd_attr attrib.c:684
+rng rn2(100)=3 @rnd_attr attrib.c:684
+rng rn2(100)=54 @rnd_attr attrib.c:684
+rng rn2(100)=56 @rnd_attr attrib.c:684
+rng rn2(100)=7 @rnd_attr attrib.c:684
+rng rn2(100)=66 @rnd_attr attrib.c:684
+rng rn2(100)=10 @rnd_attr attrib.c:684
+rng rn2(100)=48 @rnd_attr attrib.c:684
+rng rn2(100)=5 @rnd_attr attrib.c:684
+rng rn2(100)=15 @rnd_attr attrib.c:684
+rng rn2(100)=61 @rnd_attr attrib.c:684
+rng rn2(100)=72 @rnd_attr attrib.c:684
+rng rn2(100)=48 @rnd_attr attrib.c:684
+rng rn2(100)=40 @rnd_attr attrib.c:684
+rng rn2(100)=55 @rnd_attr attrib.c:684
+rng rn2(100)=46 @rnd_attr attrib.c:684
+rng rn2(100)=60 @rnd_attr attrib.c:684
+rng rn2(100)=38 @rnd_attr attrib.c:684
+rng rn2(100)=43 @rnd_attr attrib.c:684
+rng rn2(100)=8 @rnd_attr attrib.c:684
+rng rn2(100)=19 @rnd_attr attrib.c:684
+rng rn2(100)=65 @rnd_attr attrib.c:684
+rng rn2(100)=9 @rnd_attr attrib.c:684
+rng rn2(20)=2 @vary_init_attr attrib.c:769
+rng rn2(20)=15 @vary_init_attr attrib.c:769
+rng rn2(20)=12 @vary_init_attr attrib.c:769
+rng rn2(20)=2 @vary_init_attr attrib.c:769
+rng rn2(20)=18 @vary_init_attr attrib.c:769
+rng rn2(20)=14 @vary_init_attr attrib.c:769
+menu start the game with this character
+menu reroll another character
+menu
+menu a +1 spear
+menu a +0 dagger
+menu an uncursed +3 small shield
+menu an uncursed food ration
+menu
+menu St:18 Dx:17 Co:14 In:8 Wi:10 Ch:8
+ask Reroll this character?
+ask Reroll this character?
+cmd yn y
+rng rn2(1)=0 @trquan u_init.c:1117
+rng rnd(2)=1 @next_ident mkobj.c:521
+rng rn2(11)=4 @mksobj_init mkobj.c:878
+rng rn2(10)=0 @mksobj_init mkobj.c:881
+rng rne(3)=2 @mksobj_init mkobj.c:883
+rng rn2(1)=0 @trquan u_init.c:1117
+rng rn2(1)=0 @trquan u_init.c:1117
+rng rnd(2)=2 @next_ident mkobj.c:521
+rng rn2(11)=4 @mksobj_init mkobj.c:878
+rng rn2(10)=4 @mksobj_init mkobj.c:881
+rng rn2(10)=7 @blessorcurse mkobj.c:1846
+rng rn2(1)=0 @trquan u_init.c:1117
+rng rn2(1)=0 @trquan u_init.c:1117
+rng rnd(2)=1 @next_ident mkobj.c:521
+rng rn2(10)=2 @mksobj_init mkobj.c:1086
+rng rn2(11)=1 @mksobj_init mkobj.c:1090
+rng rn2(10)=7 @mksobj_init mkobj.c:1093
+rng rn2(10)=8 @blessorcurse mkobj.c:1846
+rng rn2(1)=0 @trquan u_init.c:1117
+rng rnd(2)=1 @next_ident mkobj.c:521
+rng rn2(6)=1 @mksobj_init mkobj.c:971
+rng rn2(6)=4 @u_init_role u_init.c:769
+rng rn2(100)=9 @rnd_attr attrib.c:684
+rng rn2(100)=50 @rnd_attr attrib.c:684
+rng rn2(100)=77 @rnd_attr attrib.c:684
+rng rn2(100)=47 @rnd_attr attrib.c:684
+rng rn2(100)=70 @rnd_attr attrib.c:684
+rng rn2(100)=64 @rnd_attr attrib.c:684
+rng rn2(100)=60 @rnd_attr attrib.c:684
+rng rn2(100)=84 @rnd_attr attrib.c:684
+rng rn2(100)=40 @rnd_attr attrib.c:684
+rng rn2(100)=23 @rnd_attr attrib.c:684
+rng rn2(100)=69 @rnd_attr attrib.c:684
+rng rn2(100)=60 @rnd_attr attrib.c:684
+rng rn2(100)=95 @rnd_attr attrib.c:684
+rng rn2(100)=47 @rnd_attr attrib.c:684
+rng rn2(100)=9 @rnd_attr attrib.c:684
+rng rn2(100)=26 @rnd_attr attrib.c:684
+rng rn2(100)=64 @rnd_attr attrib.c:684
+rng rn2(100)=88 @rnd_attr attrib.c:684
+rng rn2(100)=7 @rnd_attr attrib.c:684
+rng rn2(100)=87 @rnd_attr attrib.c:684
+rng rn2(100)=98 @rnd_attr attrib.c:684
+rng rn2(100)=51 @rnd_attr attrib.c:684
+rng rn2(100)=35 @rnd_attr attrib.c:684
+rng rn2(100)=11 @rnd_attr attrib.c:684
+rng rn2(100)=90 @rnd_attr attrib.c:684
+rng rn2(100)=87 @rnd_attr attrib.c:684
+rng rn2(100)=66 @rnd_attr attrib.c:684
+rng rn2(100)=18 @rnd_attr attrib.c:684
+rng rn2(100)=22 @rnd_attr attrib.c:684
+rng rn2(100)=78 @rnd_attr attrib.c:684
+rng rn2(100)=79 @rnd_attr attrib.c:684
+rng rn2(100)=20 @rnd_attr attrib.c:684
+rng rn2(20)=12 @vary_init_attr attrib.c:769
+rng rn2(20)=11 @vary_init_attr attrib.c:769
+rng rn2(20)=9 @vary_init_attr attrib.c:769
+rng rn2(20)=14 @vary_init_attr attrib.c:769
+rng rn2(20)=18 @vary_init_attr attrib.c:769
+rng rn2(20)=19 @vary_init_attr attrib.c:769
+menu start the game with this character
+menu reroll another character
+menu
+menu a +1 spear
+menu a +0 dagger
+menu an uncursed +3 small shield
+menu an uncursed food ration
+menu
+menu St:18/01 Dx:13 Co:18 In:8 Wi:8 Ch:9
+ask Reroll this character?
+ask Reroll this character?
+cmd yn n
+step u_init_skills_discoveries ident=69
+step newgame_end ident=69
+draws 2
+msg Velkommen wizard, welcome to NetHack!  You are a neutral human Valkyrie.
+cmd key i
+menu Weapons
+menu a +1 spear (weapon in right hand)
+menu a +0 dagger (alternate weapon; not wielded)
+menu Armor
+menu an uncursed +3 small shield (being worn)
+menu Comestibles
+menu an uncursed food ration
+cmd key \e
+cmd key ^X
+menu Wizard the Valkyrie's attributes:
+menu
+menu Background:
+menu  You are a Stripling, a level 1 human Valkyrie.
+menu  You are neutral, on a mission for Odin
+menu  who is opposed by Tyr (lawful) and Loki (chaotic).
+menu  You are right-handed.
+menu  You are in the Dungeons of Doom, on level 1.
+menu  You have just started your adventure.
+menu  You have 0 experience points, 20 needed to attain level 2.
+menu
+menu Basics:
+menu  You have all 16 hit points.
+menu  You have both energy points (spell power).
+menu  Your armor class is 6.
+menu  Your wallet is empty.
+menu  Autopickup is off.
+menu
+menu Characteristics:
+menu  Your strength is 18/01.
+menu  Your dexterity is 13.
+menu  Your constitution is 18.
+menu  Your intelligence is 8.
+menu  Your wisdom is 8.
+menu  Your charisma is 9.
+menu
+menu Status:
+menu  You aren't hungry <900>.
+menu  You are unencumbered <-885>.
+menu  You are wielding a spear.
+menu  You have basic skill with spear.
+menu
+menu Attributes:
+menu  You are nominally aligned.
+menu  Your alignment is 0.
+menu  You are cold resistant innately.
+menu  Your luck is zero.
+menu  You can't safely pray (300).
+menu
+menu Miscellaneous:
+menu  You are running in debug mode.
+menu  You haven't encountered any bones levels.
+menu  Total elapsed playing time is none.
+cmd key \e

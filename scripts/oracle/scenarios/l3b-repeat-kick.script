@@ -1,0 +1,14 @@
+; l3b-repeat-kick: ^A kicks again the same way
+@turns
+@want ^(?:cmd key \^A)[^\n]*\n(?:(?!cmd )[^\n]*\n)*?(?:hero|mon|sq|obj|msg|ask|menu|win) 
+@cap 900
+yn-default n
+setup
+identify
+probe
+log on
+key ^D
+yn l
+key ^A
+log off
+probe

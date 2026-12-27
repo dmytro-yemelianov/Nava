@@ -1,0 +1,161 @@
+# scenario: l1b-tame
+# role: Valkyrie
+# race: human
+# gender: female
+# align: neutral
+# St: 18/03
+# Dx: 11
+# Co: 14
+# In: 10
+# Wi: 10
+# Ch: 9
+# hp: 900
+# hpmax: 900
+# pw: 500
+# pwmax: 500
+# xl: 1
+# exp: 0
+# dlvl: 1
+# nutrition: 900
+# moves: 1
+# luck: 0
+# encumbrance: Unencumbered
+# setup: l1b-tame.lua
+# debug_flags: mongen=on hunger=off
+# seed: 750877323
+# now: 1797163200
+# script-hash: 9a4f8ef71a402930
+# end-St: 18/03
+# end-Dx: 11
+# end-Co: 14
+# end-In: 10
+# end-Wi: 10
+# end-Ch: 9
+# end-hp: 900
+# end-hpmax: 900
+# end-pw: 500
+# end-pwmax: 500
+# end-xl: 1
+# end-exp: 0
+# end-dlvl: 1
+# end-nutrition: 900
+# end-moves: 1
+# end-luck: 0
+# end-encumbrance: Unencumbered
+level begin dnum=0 dlevel=1 depth=1 ledger=1 cols=80 rows=21 nroom=0 flags={"noteleport":0,"hardfloor":0,"nommap":0,"shortsighted":0,"has_temple":0,"has_shop":0,"has_vault":0,"has_zoo":0,"has_court":0,"has_morgue":0,"has_beehive":0,"has_barracks":0,"has_swamp":0,"has_town":0,"sokoban_rules":0,"is_maze_lev":0,"is_cavernous_lev":0,"arboreal":0,"rndmongen":0,"deathdrops":1,"graveyard":0,"noautosearch":0,"fumaroles":0,"stormy":0,"temperature":0,"nfountains":0,"nsinks":0,"debug_mongen":0} special={"rogue":0,"water":0,"air":0,"fire":0,"earth":0,"astral":0,"stronghold":0,"knox":0,"medusa":0,"oracle":0,"valley":0,"sanctum":0,"wiz1":0,"bigroom":0,"juiblex":0,"mineend":0,"sokoban":0,"endgame":0,"hell":0,"quest":0,"mines":0,"wtower":0,"vtower":0,"invocation":0}
+level looks 97:100 98:97 100:98 146:148 147:149 148:147 149:146 160:161 161:160 166:168 167:172 168:170 169:166 170:171 171:169 172:167 173:187 174:184 175:197 176:174 177:183 178:176 179:194 180:198 181:173 182:196 183:180 184:185 185:200 186:189 187:182 188:186 189:191 190:175 191:177 192:179 194:178 195:192 196:195 197:181 198:199 199:188 200:190 201:204 202:207 203:209 204:211 205:210 206:208 207:206 208:205 209:203 210:202 211:201 297:306 298:314 299:316 300:321 301:302 302:300 303:309 304:297 305:320 306:311 307:310 308:315 309:305 310:319 311:304 312:313 313:301 314:299 315:308 316:303 317:298 318:307 319:318 320:317 321:312 324:325 325:347 326:324 327:346 328:351 329:355 330:348 331:328 332:339 333:337 334:362 336:331 337:330 338:359 339:340 340:342 341:361 342:360 343:354 344:353 345:336 346:352 347:332 348:345 349:356 350:334 351:349 352:350 353:338 354:329 355:343 356:327 357:358 358:363 359:341 360:333 361:357 362:326 363:344 366:372 367:406 368:385 369:378 370:397 371:401 372:391 373:366 374:381 375:368 376:402 377:387 378:395 379:383 380:382 381:405 382:386 383:396 384:369 385:367 386:380 387:370 388:373 389:400 390:393 391:404 392:394 393:390 394:392 395:384 396:379 397:374 398:375 399:377 400:389 401:403 402:371 403:398 404:399 405:388 406:376 410:436 411:434 412:421 413:426 414:423 416:412 417:419 418:427 419:414 420:428 421:424 422:437 423:410 424:413 425:429 426:418 427:425 428:422 429:430 430:433 431:420 433:416 434:431 435:411 436:417 437:435 448:443
+level row 0 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 1 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 2 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 3 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 4 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 5 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000008{8}3/20{68}00 roomno=00{80}
+level row 6 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 7 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 8 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 9 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 10 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 11 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 12 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 13 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 14 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 15 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 16 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 17 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 18 typ=20202P{77}20 flags=0O0800{68}0100{8}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 19 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 20 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level doors n=0
+level dest updest=[10,5,10,5,-1,-1,-1,-1] dndest=[10,5,10,5,-1,-1,-1,-1]
+level stair 70,18 up=1 ladder=0 to=7,5 traversed=0
+level floor
+level regions n=0 list=[]
+level timers n=0 list=[]
+mon 49 mnum=165 species=165 cham=-1 x=10 y=7 mux=0 muy=0 mhp=5 mhpmax=5 m_lev=1 movement=0 mtame=0 mpeaceful=1 malign=-9 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] msleeping=1 meverseen=1
+mon 47 mnum=16 species=16 cham=-1 x=12 y=5 mux=0 muy=0 mhp=8 mhpmax=8 m_lev=1 movement=0 mtame=10 mpeaceful=1 malign=-9 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] meverseen=1 mcorpsenm=-1 edog={"droptime":0,"dropdist":10000,"apport":9,"whistletime":0,"hungrytime":1001,"ogoal":[-1,-1],"abuse":0,"revivals":0,"mhpmax_penalty":0,"killed_by_u":0}
+hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=21 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=51 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=0 ux0=69 uy0=15 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=500 uenmax=500 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 multi=0 mon_moving=0 int=10 wis=10 dex=11 con=14 cha=9 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[2,0,0,352321536]] track={"cnt":0,"pnt":0,"sq":[]} pack=[]
+vitals 16 born=1 died=0 flags=0
+vitals 165 born=1 died=0 flags=0
+cmd key /
+menu something on the map
+menu something you're carrying
+menu something else (by symbol or name)
+menu
+menu nearby monsters
+menu all monsters shown on map
+menu nearby objects
+menu all objects shown on map
+menu nearby traps
+menu all seen or remembered traps
+menu nearby engravings
+menu all seen or remembered engravings
+ask What do you want to look at:
+cmd pick /
+msg Please move the cursor to a monster, object or location.
+menu Tip: Farlooking or selecting a map location
+menu
+menu You are now in a "farlook" mode - the movement keys move the cursor,
+menu not your character.  Game time does not advance.  This mode is used
+menu to look around the map, or to select a location on it.
+menu
+menu When in this mode, you can press ESC to return to normal game mode,
+menu and pressing ? will show the key help.
+msg (For instructions type a '?')
+msg Move cursor to a monster, object or location:
+cmd key l
+msg floor of a room
+cmd key l
+msg tame little dog
+cmd key .
+msg d        a dog or other canine (tame little dog)
+ask More info about "little dog"?
+cmd yn y
+win A domestic animal, the _tame dog_ (_Canis familiaris_), of
+win which numerous breeds exist.  The male is called a dog,
+win while the female is called a bitch.  Because of its known
+win loyalty to man and gentleness with children, it is the
+win world's most popular domestic animal.  It can easily be
+win trained to perform various tasks.
+msg Pick a monster, object or location.
+cmd key h
+msg floor of a room
+cmd key h
+msg human valkyrie called wizard
+cmd key j
+msg floor of a room
+cmd key j
+msg peaceful gnome, asleep
+cmd key .
+msg G        a gnome (peaceful gnome, asleep)
+ask More info about "gnome"?
+cmd yn y
+win ...  And then a gnome came by, carrying a bundle, an old
+win fellow three times as large as an imp and wearing clothes of
+win a sort, especially a hat.  And he was clearly just as frightened
+win as the imps though he could not go so fast.  Ramon Alonzo
+win saw that there must be some great trouble that was vexing
+win magical things; and, since gnomes speak the language of men, and
+win will answer if spoken to gently, he raised his hat, and asked
+win of the gnome his name.  The gnome did not stop his hasty
+win shuffle a moment as he answered 'Alaraba' and grabbed the rim
+win of his hat but forgot to doff it.
+win 'What is the trouble, Alaraba?'  said Ramon Alonzo.
+win 'White magic.  Run!'  said the gnome ..
+win         [ The Charwoman's Shadow, by Lord Dunsany ]
+win
+win "Muggles have garden gnomes, too, you know," Harry told Ron as
+win they crossed the lawn.
+win "Yeah, I've seen those things they think are gnomes," said Ron,
+win bent double with his head in a peony bush, "like fat little
+win Santa Clauses with fishing rods..."
+win There was a violent scuffling noise, the peony bush shuddered,
+win and Ron straightened up.  "This is a gnome," he said grimly.
+win "Geroff me! Gerroff me!" squealed the gnome.
+win It was certainly nothing like Santa Claus.  It was small and
+win leathery looking, with a large, knobby, bald head exactly like
+win a potato.  Ron held it at arm's length as it kicked out at him
+win with its horny little feet; he grasped it around the ankles
+win and turned it upside down.
+win   [ Harry Potter and the Chamber of Secrets, by J.K. Rowling ]
+msg Pick a monster, object or location.
+cmd key \e

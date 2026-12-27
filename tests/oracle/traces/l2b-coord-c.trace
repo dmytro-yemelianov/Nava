@@ -1,0 +1,143 @@
+# scenario: l2b-coord-c
+# role: Valkyrie
+# race: human
+# gender: female
+# align: neutral
+# St: 18/03
+# Dx: 11
+# Co: 17
+# In: 9
+# Wi: 9
+# Ch: 8
+# hp: 900
+# hpmax: 900
+# pw: 500
+# pwmax: 500
+# xl: 1
+# exp: 0
+# dlvl: 1
+# nutrition: 900
+# moves: 1
+# luck: 0
+# encumbrance: Unencumbered
+# setup: l2b-coord-c.lua
+# debug_flags: mongen=on hunger=off
+# seed: 3436453863
+# now: 1797163200
+# options: whatis_coord:c
+# script-hash: 4668c80e5be72b9a
+# end-St: 18/03
+# end-Dx: 11
+# end-Co: 17
+# end-In: 9
+# end-Wi: 9
+# end-Ch: 8
+# end-hp: 900
+# end-hpmax: 900
+# end-pw: 500
+# end-pwmax: 500
+# end-xl: 1
+# end-exp: 0
+# end-dlvl: 1
+# end-nutrition: 900
+# end-moves: 1
+# end-luck: 0
+# end-encumbrance: Unencumbered
+level begin dnum=0 dlevel=1 depth=1 ledger=1 cols=80 rows=21 nroom=0 flags={"noteleport":0,"hardfloor":0,"nommap":0,"shortsighted":0,"has_temple":0,"has_shop":0,"has_vault":0,"has_zoo":0,"has_court":0,"has_morgue":0,"has_beehive":0,"has_barracks":0,"has_swamp":0,"has_town":0,"sokoban_rules":0,"is_maze_lev":0,"is_cavernous_lev":0,"arboreal":0,"rndmongen":0,"deathdrops":1,"graveyard":0,"noautosearch":0,"fumaroles":0,"stormy":0,"temperature":0,"nfountains":0,"nsinks":0,"debug_mongen":0} special={"rogue":0,"water":0,"air":0,"fire":0,"earth":0,"astral":0,"stronghold":0,"knox":0,"medusa":0,"oracle":0,"valley":0,"sanctum":0,"wiz1":0,"bigroom":0,"juiblex":0,"mineend":0,"sokoban":0,"endgame":0,"hell":0,"quest":0,"mines":0,"wtower":0,"vtower":0,"invocation":0}
+level looks 98:99 99:98 147:148 148:147 159:160 160:159 161:162 162:161 166:172 167:170 168:166 170:168 171:167 172:171 173:176 174:185 175:199 176:190 177:187 178:184 179:194 180:196 181:178 183:191 184:175 185:198 187:183 188:179 189:177 190:174 191:180 192:193 193:195 194:197 195:192 196:200 197:181 198:188 199:189 200:173 201:211 202:205 203:210 204:202 205:207 206:209 207:201 209:203 210:204 211:206 297:320 298:307 299:321 300:317 301:319 302:297 305:314 306:298 307:301 308:313 309:311 311:306 312:308 313:302 314:300 315:318 316:309 317:316 318:299 319:312 320:305 321:315 323:343 324:334 325:324 326:361 327:349 328:362 329:338 330:332 331:348 332:330 333:345 334:326 335:323 336:358 337:356 338:350 339:352 340:325 341:359 342:336 343:335 344:333 345:327 346:331 347:346 348:344 349:337 350:342 351:354 352:341 353:347 354:340 355:328 356:360 357:329 358:357 359:339 360:363 361:353 362:355 363:351 366:367 367:374 368:375 369:379 370:399 371:401 372:385 373:402 374:381 375:403 376:387 377:406 378:398 379:390 380:396 381:404 382:369 383:366 384:391 385:372 386:384 387:386 388:368 389:395 390:382 391:394 392:370 393:405 394:371 395:383 396:377 397:388 398:380 399:378 400:397 401:400 402:393 403:373 404:376 405:392 406:389 410:433 411:429 412:410 413:411 414:421 415:430 416:425 417:419 418:413 419:418 420:417 421:415 422:414 423:427 424:428 425:432 426:423 427:412 428:434 429:437 430:435 431:416 432:420 433:424 434:431 435:422 437:426 457:445 479:480 480:479
+level row 0 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 1 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 2 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 3 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 4 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 5 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000008{8}3/20{68}00 roomno=00{80}
+level row 6 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 7 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 8 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 9 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 10 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 11 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 12 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 13 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 14 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 15 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 16 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 17 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 18 typ=20202P{77}20 flags=0O0800{68}0100{8}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 19 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 20 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level doors n=0
+level dest updest=[10,5,10,5,-1,-1,-1,-1] dndest=[10,5,10,5,-1,-1,-1,-1]
+level stair 70,18 up=1 ladder=0 to=7,5 traversed=0
+level floor 62 61 59
+level regions n=0 list=[]
+level timers n=0 list=[]
+sq 13 3 typ=25 flags=0 lit=1 trap={"ttyp":1,"seen":1,"once":0,"madeby_u":0,"dnum":-1,"dlevel":-1,"launch":[-1,-1]}
+sq 11 5 typ=25 flags=0 lit=1 pile=[{"o_id":59,"otyp":277,"quan":1,"spe":0,"corpsenm":-1,"owt":2,"known":1,"age":1}]
+sq 16 5 typ=25 flags=0 lit=1 pile=[{"o_id":62,"otyp":475,"quan":1,"spe":0,"corpsenm":0,"owt":6000,"known":1,"dknown":1,"age":1}]
+sq 19 5 typ=25 flags=0 lit=1 engr={"text":"a very long text which goes on","type":3,"guardobjects":0,"nowipeout":0,"time":0}
+sq 17 6 typ=25 flags=0 lit=1 trap={"ttyp":5,"seen":1,"once":0,"madeby_u":0,"dnum":-1,"dlevel":-1,"launch":[-1,-1]}
+sq 12 7 typ=25 flags=0 lit=1 engr={"text":"Elbereth","type":2,"guardobjects":0,"nowipeout":0,"time":0}
+sq 14 7 typ=25 flags=0 lit=1 pile=[{"o_id":61,"otyp":307,"quan":1,"spe":0,"corpsenm":0,"owt":20,"known":1,"age":1}]
+mon 57 mnum=16 species=16 cham=-1 x=11 y=6 mux=0 muy=0 mhp=2 mhpmax=2 m_lev=1 movement=0 mtame=10 mpeaceful=1 malign=-9 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] meverseen=1 mcorpsenm=-1 edog={"droptime":0,"dropdist":10000,"apport":8,"whistletime":0,"hungrytime":1001,"ogoal":[-1,-1],"abuse":0,"revivals":0,"mhpmax_penalty":0,"killed_by_u":0}
+mon 55 mnum=165 species=165 cham=-1 x=15 y=8 mux=0 muy=0 mhp=6 mhpmax=6 m_lev=1 movement=0 mtame=0 mpeaceful=1 malign=-9 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] msleeping=1 meverseen=1
+mon 53 mnum=322 species=322 cham=-1 x=12 y=5 mux=0 muy=0 mhp=4 mhpmax=4 m_lev=0 movement=0 mtame=0 mpeaceful=0 malign=0 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] msleeping=1 meverseen=1
+hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=21 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=64 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=0 ux0=76 uy0=3 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=500 uenmax=500 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 multi=0 mon_moving=0 int=9 wis=9 dex=11 con=17 cha=8 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[2,0,0,352321536]] track={"cnt":0,"pnt":0,"sq":[]} pack=[]
+vitals 16 born=1 died=0 flags=0
+vitals 165 born=1 died=0 flags=0
+vitals 322 born=1 died=0 flags=0
+cmd key /
+menu something on the map
+menu something you're carrying
+menu something else (by symbol or name)
+menu
+menu nearby monsters
+menu all monsters shown on map
+menu nearby objects
+menu all objects shown on map
+menu nearby traps
+menu all seen or remembered traps
+menu nearby engravings
+menu all seen or remembered engravings
+ask What do you want to look at:
+cmd pickrow all monsters shown on map
+win All monsters currently shown on the map:
+win
+win       (here)  @  human valkyrie called wizard
+win         (2e)  :  newt, asleep
+win  (southeast)  d  tame little dog
+win      (3s,5e)  G  peaceful gnome, asleep
+cmd key \e
+cmd key ;
+msg Pick a monster, object or location.
+menu Tip: Farlooking or selecting a map location
+menu
+menu You are now in a "farlook" mode - the movement keys move the cursor,
+menu not your character.  Game time does not advance.  This mode is used
+menu to look around the map, or to select a location on it.
+menu
+menu When in this mode, you can press ESC to return to normal game mode,
+menu and pressing ? will show the key help.
+msg Move cursor to a monster, object or location:
+cmd key l
+msg an apple (east)
+cmd key l
+msg newt, asleep (2e)
+cmd key .
+msg :        a lizard (newt, asleep)
+sq 11 5 pile=[{"o_id":59,"otyp":277,"quan":1,"spe":0,"corpsenm":-1,"owt":2,"known":1,"dknown":1,"age":1}]
+cmd key #
+cmd ext lookaround
+msg You remember this as a rectangular 77 by 21 area.
+msg (2n,3e): arrow trap.
+msg (east): an apple.
+msg (2e): newt, asleep.
+msg (6e): a boulder.
+msg (southeast): tame little dog.
+msg (1s,7e): bear trap.
+msg (2s,2e): engraving.
+rng rnd(2)=1 @next_ident mkobj.c:521
+msg (2s,4e): a potion.
+msg (3s,5e): peaceful gnome, asleep.
+hero ident=65
+cmd key \e

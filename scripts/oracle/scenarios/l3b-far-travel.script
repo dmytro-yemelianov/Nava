@@ -1,0 +1,19 @@
+; l3b-far-travel: travel there
+@turns
+@want ^(?:cmd pickrow Travel)[^\n]*\n(?:(?!cmd )[^\n]*\n)*?(?:hero|mon|sq|obj|msg|ask|menu|win) 
+@cap 900
+yn-default n
+setup
+identify
+probe
+log on
+key #
+ext therecmdmenu
+yn _
+key l
+key l
+key l
+key ,
+pickrow Travel
+log off
+probe

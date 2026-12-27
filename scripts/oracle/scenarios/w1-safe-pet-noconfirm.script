@@ -1,0 +1,13 @@
+; w1-safe-pet-noconfirm: !safe_pet,!confirm: the pet is attacked at once
+@turns
+@want You (hit|miss|kill|smite) (the|your) .*dog
+@options !safe_pet,!confirm
+yn-default n
+setup
+monset little_dog tame 1
+identify
+probe
+log on
+key l
+log off
+probe

@@ -1,0 +1,13 @@
+; i2-gold-menu: m $ shows the gold in the menu
+@turns
+@want cmd key \$\nmsg Your wallet[\s\S]*^menu 37 gold
+yn-default n
+setup
+identify
+probe
+log on
+key m
+key $
+key \e
+log off
+probe

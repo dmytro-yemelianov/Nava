@@ -1,0 +1,16 @@
+; p1-decor-off: without mention_decor nothing is told of the furniture walked over
+@turns
+@want ^msg There is a grave here\.
+yn-default n
+setup
+identify
+probe
+log on
+key l
+key l
+key l
+key l
+key l
+key :
+log off
+probe

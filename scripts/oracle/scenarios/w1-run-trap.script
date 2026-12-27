@@ -1,0 +1,13 @@
+; w1-run-trap: a rush stops before a known trap
+@turns
+@want You stop in front of an arrow trap
+@options mention_walls
+yn-default n
+setup
+identify
+probe
+log on
+key g
+key l
+log off
+probe

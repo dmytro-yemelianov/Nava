@@ -1,0 +1,20 @@
+; p2-shop-gold: gold dropped in a shop
+@turns
+@want credit|gold pieces
+@retry 10
+yn-default n
+setup
+identify
+probe
+log on
+key k
+key k
+key k
+key k
+key k
+key D
+pickrow All types
+pickrow gold
+key $
+log off
+probe

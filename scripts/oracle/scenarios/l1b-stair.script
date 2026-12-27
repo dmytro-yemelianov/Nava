@@ -1,0 +1,15 @@
+; l1b-stair: the look at stair
+@turns
+@want ^msg \S +[^\n]*staircase down
+@cap 600
+yn-default n
+setup
+identify
+probe
+log on
+key ;
+key l
+key l
+key .
+log off
+probe

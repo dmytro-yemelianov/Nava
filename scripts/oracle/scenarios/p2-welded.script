@@ -1,0 +1,18 @@
+; p2-welded: a welded stack is not split and not dropped
+@turns
+@want welded to your
+yn-default n
+setup
+identify
+probe
+log on
+key w
+yn a
+key D
+pickrow All types
+pick 2a
+key D
+pickrow All types
+pick a
+log off
+probe

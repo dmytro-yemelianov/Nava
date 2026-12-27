@@ -1,0 +1,13 @@
+; w1-stairs-quiet: !verbose: the stairs down are not told
+@turns
+@want \A(?![\s\S]*You descend)[\s\S]*cmd key >
+@options !verbose
+yn-default n
+setup
+identify
+probe
+log on
+key l
+key >
+log off
+probe

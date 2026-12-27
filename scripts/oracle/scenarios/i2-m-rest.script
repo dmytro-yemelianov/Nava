@@ -1,0 +1,14 @@
+; i2-m-rest: m . waits beside a monster
+@turns
+@want cmd key \.
+yn-default n
+setup
+identify
+probe
+log on
+key m
+key .
+key m
+key s
+log off
+probe

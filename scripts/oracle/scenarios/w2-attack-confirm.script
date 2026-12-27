@@ -1,0 +1,13 @@
+; w2-attack-confirm: Confirm+attack
+@turns
+@want Really attack the gnome\? \[yes\|no\]
+@options !safe_pet,paranoid_confirmation:Confirm attack
+yn-default n
+setup
+identify
+probe
+log on
+key l
+line no
+log off
+probe

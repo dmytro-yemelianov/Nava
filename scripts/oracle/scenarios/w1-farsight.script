@@ -1,0 +1,55 @@
+; w1-farsight: a random far sight reveals an object under water and shows the map
+@turns
+@want You sense your surroundings\.
+@retry 20
+yn-default n
+setup
+key #
+ext wizintrinsic
+pickrow clairvoyan
+identify
+probe
+log on
+key s
+key s
+key s
+key s
+key s
+key s
+key s
+key s
+key s
+key s
+key s
+key s
+key s
+key s
+key s
+key s
+key s
+key s
+key s
+key s
+key s
+key s
+key s
+key s
+key s
+key s
+key s
+key s
+key s
+key s
+key s
+key s
+key s
+key s
+key s
+key s
+key s
+key s
+key s
+key s
+key .
+log off
+probe

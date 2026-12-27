@@ -1,0 +1,16 @@
+; w2-remove-ring: Remove: R with one ring asks which
+@turns
+@want cmd key R\nask What do you want to remove\?
+@options paranoid_confirmation:Remove
+yn-default n
+setup
+identify
+probe
+log on
+key P
+yn a
+yn l
+key R
+yn a
+log off
+probe

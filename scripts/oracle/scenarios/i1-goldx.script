@@ -1,0 +1,16 @@
+; i1-goldx: goldX: gold is of unknown blessing in the drop by blessing
+@turns
+@want cmd pick X\nmenu Coins[\s\S]*cmd pick \$
+@options goldX
+yn-default n
+setup
+identify
+probe
+log on
+key D
+pick X
+pick $
+key i
+key \e
+log off
+probe

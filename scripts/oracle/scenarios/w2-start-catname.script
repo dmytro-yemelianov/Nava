@@ -1,0 +1,13 @@
+; w2-start-catname: the cat has her name
+@want tame kitten called Bastet
+@options catname:Bastet
+@log start
+@lua -
+@timeout 60
+@pet cat
+yn-default n
+probe
+key /
+pick m
+log off
+probe

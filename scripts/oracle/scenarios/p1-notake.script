@@ -1,0 +1,13 @@
+; p1-notake: a form without hands cannot pick anything up
+@turns
+@want physically incapable of picking anything up
+@options autopickup
+yn-default n
+setup
+set form lichen
+identify
+probe
+log on
+key l
+log off
+probe

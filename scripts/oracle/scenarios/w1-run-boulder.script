@@ -1,0 +1,13 @@
+; w1-run-boulder: a rush stops before a boulder she cannot squeeze past
+@turns
+@want A boulder blocks your path
+@options mention_walls
+yn-default n
+setup
+identify
+probe
+log on
+key g
+key l
+log off
+probe

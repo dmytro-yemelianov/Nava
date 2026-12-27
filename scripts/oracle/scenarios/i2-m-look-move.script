@@ -1,0 +1,13 @@
+; i2-m-look-move: m and a step moves without pickup
+@turns
+@want cmd key m\ncmd key l[\s\S]*^msg You see here an apple
+yn-default n
+setup
+identify
+probe
+log on
+key m
+key l
+key :
+log off
+probe

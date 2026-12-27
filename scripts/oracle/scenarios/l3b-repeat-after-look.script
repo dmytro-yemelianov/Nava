@@ -1,0 +1,15 @@
+; l3b-repeat-after-look: ^A after inventory, which is not remembered
+@turns
+@want ^(?:cmd key \^A)[^\n]*\n(?:msg|ask|win|menu) 
+@cap 900
+yn-default n
+setup
+identify
+probe
+log on
+key .
+key i
+key \e
+key ^A
+log off
+probe

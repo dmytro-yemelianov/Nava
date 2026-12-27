@@ -1,0 +1,16 @@
+; p2-count: a count splits the stack; a count over it takes all
+@turns
+@want You drop 2 .*darts.*You drop 3 .*darts
+yn-default n
+setup
+identify
+probe
+log on
+key D
+pickrow All types
+pick 2d
+key D
+pickrow All types
+pick 9d
+log off
+probe

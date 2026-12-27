@@ -1,0 +1,24 @@
+; w1-autodig: autodig: walking into rock with a pick digs
+@turns
+@want You (start digging|hit the rock|continue)
+@options autodig
+@retry 5
+yn-default n
+setup
+identify
+probe
+log on
+key w
+yn a
+key l
+key l
+key l
+key l
+key l
+key l
+key l
+key l
+key l
+key l
+log off
+probe

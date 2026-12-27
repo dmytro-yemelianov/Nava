@@ -1,0 +1,10 @@
+; p1-start-plain: the look and pickup at the start of a game
+@want \A(?![\s\S]*staircase up out of the dungeon)[\s\S]*welcome to NetHack
+@options autopickup
+@log start
+@lua -
+@timeout 60
+probe
+key .
+log off
+probe

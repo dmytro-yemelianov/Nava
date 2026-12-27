@@ -1,0 +1,15 @@
+; l1b-sink: the look at sink
+@turns
+@want ^msg \S +[^\n]*sink
+@cap 600
+yn-default n
+setup
+identify
+probe
+log on
+key ;
+key l
+key l
+key .
+log off
+probe

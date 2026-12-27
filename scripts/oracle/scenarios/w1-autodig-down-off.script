@@ -1,0 +1,13 @@
+; w1-autodig-down-off: > with a wielded pick without autodig
+@turns
+@want You can't go down here\.
+yn-default n
+setup
+identify
+probe
+log on
+key w
+yn a
+key >
+log off
+probe

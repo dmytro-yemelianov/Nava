@@ -251,11 +251,13 @@ The script, one line each (`;` starts a comment):
 | `setup` | `#wizloadlua <name>.lua` |
 | `probe` | read the hero's state (`probe.lua` and `^X`). One right before `log on` gives the header; one after `log off` gives the `end-` keys |
 | `log on`, `log off` | the recorded part |
-| `key X` | one key: a character, `^X`, `\n`, `\e` |
+| `key X` | one key: a character, `^X`, `\n`, `\e`, `\s` (a space), `M-x` |
 | `keys STR` | one key per character, e.g. `keys 20s` |
 | `ext NAME` | an extended command; send `key #` first |
 | `line TEXT` | the answer to a `getlin` prompt; `line \s` is one space |
-| `yn X` | the answer to a yes/no, `getobj` or direction prompt |
+| `yn X` | the answer to a yes/no, `getobj` or direction prompt; escapes as for `key` |
+| `line-default TEXT` | (M8b) the answer to every later `getlin` the script does not answer |
+| `history on` | (M8b) each later `putmsghistory` is written as `history TEXT`; a text file C shows is written as `file NAME` |
 | `yn $` | the last letter the prompt offers, i.e. the item added last (starting kits vary, so letters do); the gold where only `$` is offered |
 | `yn-default X` | the answer to every later prompt the script does not answer |
 | `pick LETTERS` | the rows to select in the menu C shows next, by the letters tty gives them (`a`-`z`, `A`-`Z` down the selectable rows C leaves unlettered); it must be the line right after the input that brings up the menu. Without it a menu selects nothing |
@@ -300,6 +302,7 @@ A script may start with `@key value` lines. Besides the character keys:
 | `@state` | the state lines of a monster trace (`level`, `sq`, `mon`, `hero`, `vitals`): the whole state at `log on` (with `@log start`: at the mark `makedog`, before the pet is made) and the changes at the next marks. See *Monster state lines* in the traces README |
 | `@turns` | `@state`, and the changed lines each time C is about to take the hero's next command (`moveloop_core`, before `rhack(0)`, allmain.c:536): they follow everything the last command caused. Such a scenario presses single keys, no counts |
 | `@calls f g ...` | `@state`, and a record around each call of the named C functions: changed lines, `call`, the draws and messages of the call, changed lines, `ret`. Functions: `mfndpos set_apparxy m_move postmov dog_move m_dowear mon_wield_item mpickstuff onscary makemon newcham mon_arrive u_collide_m mnexto`, and (O7, `orcattack.h`) `mattacku hitmu mattackm mdamagem mhitm_knockback dobuzz zhitm zhitu explode m_throw thitu ohitmon steal doseduce castmu find_defensive use_defensive find_offensive use_offensive find_misc use_misc tactics cutworm worm_move erode_obj destroy_items resist`, and (O8) `gulpmu gazemu gulpmm gazemm expels passive passivemm passiveum buzzmu msummon demon_talk summonmu were_change new_were were_summon strategy intervene resurrect worm_nomove` (the patch also makes `hitmu`, `mdamagem`, `zhitu`, `gulpmu`, `gulpmm`, `gazemm`, `passivemm`, `passiveum`, `summonmu` and `strategy`, which are `staticfn`, extern as `<name>_real`; `worm.c` gets `oracle_wtail`). Calls before the first state is written (the level's own creation at startup) are not recorded |
+| `@options TEXT` | (M8b) options that C starts with, comma-separated as in NETHACKOPTIONS (`!name`, `name:value`); they win over the kit's fixed ones, which are dropped by name. The trace keeps the line as `# options:` |
 | `@pet dog\|cat\|none` | the starting pet (option `pettype`); default `none` |
 | `@magic` | (M7a) sets `NH_ORACLE_MAGIC`: the hero's line also tells `spells` (`[otyp,level,memory]` by letter), `skills` (`[skill,level,max,advance]`), `weaponslots`, `skillsadvanced`, the form (`mh`, `mhmax`, `mtimedone`, `macurr`, `mamax`, `amax`, `uhpinc`, `ueninc`, `ulevelmax`), `uspellprot`, `usptime`, `uspmtime`, `ugifts` and (from B1 on) `lastinvnr`. A trace without them is read as before. The replay of each such trace is held by `tests/oracle/magic/<card>.tsv` (`tests/all/oracle_magic.rs`, which says how to write them anew) |
 | `@table mhitm` | no trace: write `tests/oracle/mhitm/mhitm.rows` (every `mhitm_ad_*` handler, three branches, with and without a cloak of protection, resisting and not: `orcattack.h`). See *Attacks* in the traces README |
@@ -416,6 +419,20 @@ NAME_WITH_UNDERSCORES`, `set genocided KIND_WITH_UNDERSCORES`,
 
 `@fruit NAME` gives a new game the option (`@log start`); `\x01` escapes are read, and `@fruit` alone is an
 empty name.
+
+## Options in a game (O1, M8b)
+
+The driver of M8b adds two `set` items, the value being the rest of the line:
+
+- `set option TEXT`: one option as C's `parseoptions` reads it in a game (`!autopickup`, `pickup_types:$?`). An option that
+  only the start of a game may set (`blind`, `pauper`, ...) goes in `@options`; C refuses it here and the recording fails.
+- `set exception TEXT`: an `AUTOPICKUP_EXCEPTION` of the config file, quotes included (`set exception "<.*corpse"`).
+
+- `set lost X Y thrown|dropped|stolen|exploding`: `how_lost` of every object on that square (a theft cannot be staged otherwise).
+
+A menu pick takes a count before its letter (`pick 2a` is two of row `a`).
+
+Before `log on` none of the three is in the trace: a replay reads it from the script.
 
 ## Forms, steeds and tools (M7c)
 

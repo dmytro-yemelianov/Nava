@@ -1,0 +1,15 @@
+; p2-all: all types, then the things
+@turns
+@want ^msg You drop an uncursed apple\..*^msg You drop .*potion
+yn-default n
+setup
+identify
+probe
+log on
+key D
+pickrow All types
+pick ac
+key i
+key \e
+log off
+probe

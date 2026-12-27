@@ -1,0 +1,17 @@
+; l1b-comma: , without More info?
+@turns
+@want (?i)newt
+@cap 600
+yn-default n
+setup
+identify
+probe
+log on
+key /
+pick /
+key l
+key l
+key ;
+key \e
+log off
+probe

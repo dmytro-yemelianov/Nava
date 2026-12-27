@@ -1,0 +1,14 @@
+; l3b-help-optfile: the help menu: Longer explanation
+@turns
+@want ^file opthelp$
+@cap 900
+yn-default n
+setup
+identify
+probe
+log on
+key ?
+pickrow Longer explanation
+key \e
+log off
+probe

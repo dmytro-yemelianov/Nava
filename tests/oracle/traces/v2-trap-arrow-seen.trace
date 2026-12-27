@@ -24,7 +24,8 @@
 # debug_flags: mongen=on hunger=off
 # seed: 555262281
 # now: 1797163200
-# script-hash: ea8d27f71796aa81
+# options: !autodescribe
+# script-hash: ec91136692a1b82a
 # end-St: 15
 # end-Dx: 15
 # end-Co: 18
@@ -125,8 +126,6 @@ menu When in this mode, you can press ESC to return to normal game mode,
 menu and pressing ? will show the key help.
 msg Move cursor to a monster, object or location:
 cmd key l
-word trapname "monochrome trap" @ trap_description(pager.c:179)
-msg monochrome trap
 cmd key .
-word trapname "uneven floor" @ trap_description(pager.c:179)
-msg ^        a trap (uneven floor)
+word trapname "monochrome trap" @ trap_description(pager.c:179)
+msg ^        a trap (monochrome trap)

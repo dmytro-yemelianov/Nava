@@ -1,0 +1,117 @@
+# scenario: p1-decor-fumble
+# role: Valkyrie
+# race: human
+# gender: female
+# align: neutral
+# St: 18
+# Dx: 13
+# Co: 17
+# In: 8
+# Wi: 8
+# Ch: 10
+# hp: 900
+# hpmax: 900
+# pw: 500
+# pwmax: 500
+# xl: 1
+# exp: 0
+# dlvl: 1
+# nutrition: 900
+# moves: 1
+# luck: 0
+# encumbrance: Unencumbered
+# setup: p1-decor-fumble.lua
+# debug_flags: mongen=on hunger=off
+# seed: 800764211
+# now: 1797163200
+# options: mention_decor
+# script-hash: e42d909d3767f89b
+# end-St: 18
+# end-Dx: 13
+# end-Co: 17
+# end-In: 8
+# end-Wi: 8
+# end-Ch: 10
+# end-hp: 900
+# end-hpmax: 900
+# end-pw: 500
+# end-pwmax: 500
+# end-xl: 1
+# end-exp: 0
+# end-dlvl: 1
+# end-nutrition: 900
+# end-moves: 10
+# end-luck: 0
+# end-encumbrance: Unencumbered
+level begin dnum=0 dlevel=1 depth=1 ledger=1 cols=80 rows=21 nroom=0 flags={"noteleport":0,"hardfloor":0,"nommap":0,"shortsighted":0,"has_temple":0,"has_shop":0,"has_vault":0,"has_zoo":0,"has_court":0,"has_morgue":0,"has_beehive":0,"has_barracks":0,"has_swamp":0,"has_town":0,"sokoban_rules":0,"is_maze_lev":0,"is_cavernous_lev":0,"arboreal":0,"rndmongen":0,"deathdrops":1,"graveyard":0,"noautosearch":0,"fumaroles":0,"stormy":0,"temperature":0,"nfountains":0,"nsinks":0,"debug_mongen":0} special={"rogue":0,"water":0,"air":0,"fire":0,"earth":0,"astral":0,"stronghold":0,"knox":0,"medusa":0,"oracle":0,"valley":0,"sanctum":0,"wiz1":0,"bigroom":0,"juiblex":0,"mineend":0,"sokoban":0,"endgame":0,"hell":0,"quest":0,"mines":0,"wtower":0,"vtower":0,"invocation":0}
+level looks 98:100 100:98 146:147 147:146 148:149 149:148 159:162 160:161 161:160 162:159 166:170 167:171 168:166 169:172 170:169 171:167 172:168 173:174 174:195 175:194 176:175 177:185 178:181 179:200 181:176 182:187 184:192 185:184 186:196 187:199 188:178 189:182 190:198 191:190 192:189 193:188 194:179 195:191 196:173 198:177 199:193 200:186 201:209 202:201 203:206 204:203 206:202 207:210 209:207 210:211 211:204 297:318 298:311 299:321 300:307 301:298 302:297 303:316 304:300 305:309 306:315 307:310 308:306 309:313 310:299 311:308 312:302 313:320 314:312 315:319 316:317 317:314 318:301 319:305 320:303 321:304 323:346 324:351 325:362 326:342 327:348 328:349 329:331 330:347 331:326 332:356 333:344 334:339 335:352 336:333 337:340 338:327 339:329 340:335 341:360 342:343 343:357 344:361 345:334 346:354 347:341 348:328 349:355 350:332 351:338 352:350 353:325 354:345 355:337 356:336 357:353 358:323 359:358 360:363 361:330 362:359 363:324 366:380 367:391 368:369 369:389 370:394 371:368 372:379 373:367 374:384 375:403 376:404 377:401 378:393 379:398 380:375 381:396 382:374 383:382 384:376 385:386 386:406 388:381 389:390 390:371 391:392 392:377 393:372 394:370 395:373 396:395 397:378 398:399 399:405 400:383 401:366 403:388 404:397 405:385 406:400 410:429 411:419 412:434 413:433 414:418 415:413 416:423 417:425 418:412 419:430 420:437 421:431 422:436 423:424 424:426 425:421 426:410 427:415 428:432 429:417 430:435 431:428 432:420 433:411 434:416 435:422 436:414 437:427 446:443 448:443 457:443
+level row 0 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 1 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 2 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 3 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 4 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 5 typ=20202P{9}2X{3}2P{65}20 flags=0O0800{9}0G{3}00{65}08 bits=000006{77}00 seenv=000008{8}3/20{68}00 roomno=00{80}
+level row 6 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 7 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 8 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 9 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 10 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 11 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 12 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 13 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 14 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 15 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 16 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 17 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 18 typ=20202P{77}20 flags=0O0800{68}0100{8}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 19 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 20 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level doors n=0
+level dest updest=[10,5,10,5,-1,-1,-1,-1] dndest=[10,5,10,5,-1,-1,-1,-1]
+level stair 70,18 up=1 ladder=0 to=7,5 traversed=0
+level floor
+level regions n=0 list=[]
+level timers n=0 list=[]
+hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=18 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=41 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=0 ux0=38 uy0=15 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=500 uenmax=500 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 multi=0 mon_moving=0 int=8 wis=8 dex=13 con=17 cha=10 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[2,0,0,352321536],[25,0,0,67108868]] track={"cnt":0,"pnt":0,"sq":[]} pack=[]
+cmd key l
+msg There is solid ice here.
+rng rn2(70)=11 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(79)=56 @moveloop_core allmain.c:360
+hero x=11 moves=2 ux0=10 uy0=5 props=[[2,0,0,352321536],[25,0,0,3]] track={"cnt":1,"pnt":1,"sq":[[11,5]]}
+cmd key l
+rng rn2(70)=19 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(79)=24 @moveloop_core allmain.c:360
+hero x=12 moves=3 ux0=11 props=[[2,0,0,352321536],[25,0,0,2]] track={"cnt":2,"pnt":2,"sq":[[11,5],[12,5]]}
+cmd key l
+rng rn2(70)=46 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(79)=9 @moveloop_core allmain.c:360
+hero x=13 moves=4 ux0=12 props=[[2,0,0,352321536],[25,0,0,1]] track={"cnt":3,"pnt":3,"sq":[[11,5],[12,5],[13,5]]}
+cmd key l
+rng rn2(70)=26 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(4)=1 @slip_or_trip timeout.c:1302
+msg You trip over your own feet.
+msg You are back on solid ground.
+rng rn2(79)=9 @moveloop_core allmain.c:360
+rng rn2(70)=8 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(79)=49 @moveloop_core allmain.c:360
+hero x=14 moves=6 ux0=13 props=[[2,0,0,352321536]] track={"cnt":5,"pnt":5,"sq":[[11,5],[12,5],[13,5],[14,5],[14,5]]}
+cmd key h
+msg There is solid ice here.
+rng rn2(70)=4 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(79)=55 @moveloop_core allmain.c:360
+hero x=13 moves=7 ux0=14 track={"cnt":6,"pnt":6,"sq":[[11,5],[12,5],[13,5],[14,5],[14,5],[13,5]]}
+cmd key h
+rng rn2(70)=16 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(79)=51 @moveloop_core allmain.c:360
+rng rn2(31)=28 @moveloop_core allmain.c:415
+hero x=12 moves=8 ux0=13 track={"cnt":7,"pnt":7,"sq":[[11,5],[12,5],[13,5],[14,5],[14,5],[13,5],[12,5]]}
+cmd key l
+rng rn2(70)=48 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(79)=40 @moveloop_core allmain.c:360
+hero x=13 moves=9 ux0=12 track={"cnt":8,"pnt":8,"sq":[[11,5],[12,5],[13,5],[14,5],[14,5],[13,5],[12,5],[13,5]]}
+cmd key l
+msg You are back on solid ground.
+rng rn2(70)=69 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(19)=2 @exercise attrib.c:509
+rng rn2(79)=53 @moveloop_core allmain.c:360
+hero x=14 moves=10 ux0=13 track={"cnt":9,"pnt":9,"sq":[[11,5],[12,5],[13,5],[14,5],[14,5],[13,5],[12,5],[13,5],[14,5]]}

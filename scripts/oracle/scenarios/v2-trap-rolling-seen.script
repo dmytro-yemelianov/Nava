@@ -1,4 +1,5 @@
 ; v2-trap-rolling-seen: trapname: ^ on a seen a rolling boulder trap, and far look
+@options !autodescribe
 @turns
 @want ^word trapname 
 @retry 30

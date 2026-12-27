@@ -1,0 +1,13 @@
+; w1-dir-zap: a bad direction for a wand
+@turns
+@want Invalid direction key!
+yn-default n
+setup
+identify
+probe
+log on
+key z
+yn a
+yn z
+log off
+probe

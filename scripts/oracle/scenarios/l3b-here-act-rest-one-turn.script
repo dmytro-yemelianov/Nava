@@ -1,0 +1,14 @@
+; l3b-here-act-rest-one-turn: the entry Rest one turn
+@turns
+@want ^(?:cmd pickrow Rest one turn)[^\n]*\n(?:(?!cmd )[^\n]*\n)*?(?:hero|mon|sq|obj|msg|ask|menu|win) 
+@cap 900
+yn-default n
+setup
+identify
+probe
+log on
+key #
+ext herecmdmenu
+pickrow Rest one turn
+log off
+probe

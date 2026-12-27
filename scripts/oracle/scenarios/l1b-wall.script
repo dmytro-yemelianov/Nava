@@ -1,0 +1,15 @@
+; l1b-wall: the look at wall
+@turns
+@want ^msg \S +[^\n]*wall
+@cap 600
+yn-default n
+setup
+identify
+probe
+log on
+key ;
+key l
+key l
+key .
+log off
+probe

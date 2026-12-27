@@ -1,0 +1,14 @@
+; i2-m-tip: m tip: the pack
+@turns
+@want What do you want to tip
+yn-default n
+setup
+identify
+probe
+log on
+key m
+key #
+ext tip
+yn a
+log off
+probe

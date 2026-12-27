@@ -1,0 +1,13 @@
+; w1-walls-doorway-out: a diagonal out of a doorway
+@turns
+@want You can't move diagonally out of an intact doorway
+@options mention_walls
+yn-default n
+setup
+identify
+probe
+log on
+key l
+key n
+log off
+probe

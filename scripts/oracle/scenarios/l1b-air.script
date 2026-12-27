@@ -1,0 +1,15 @@
+; l1b-air: the look at air
+@turns
+@want ^msg [^\n]*\(air\)
+@cap 600
+yn-default n
+setup
+identify
+probe
+log on
+key ;
+key l
+key l
+key .
+log off
+probe

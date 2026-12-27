@@ -1,0 +1,15 @@
+; p1-stolen: pickup_stolen takes a stolen thing
+@turns
+@want ^msg [a-z] - .*dagger
+@options autopickup,pickup_types:$
+yn-default n
+setup
+set lost 12 5 stolen
+identify
+probe
+log on
+key l
+key l
+key l
+log off
+probe

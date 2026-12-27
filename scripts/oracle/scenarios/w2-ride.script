@@ -1,0 +1,15 @@
+; w2-ride: a mount's success is asked
+@turns
+@want Force the mount to succeed\?
+yn-default n
+setup
+monset pony tame 10
+identify
+probe
+log on
+key #
+ext ride
+yn l
+yn y
+log off
+probe

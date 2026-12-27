@@ -1,0 +1,13 @@
+; w1-dir-grid: the directions of a form that cannot move diagonally
+@turns
+@want in your current form
+yn-default n
+setup
+set form grid_bug
+identify
+probe
+log on
+key ^
+yn z
+log off
+probe

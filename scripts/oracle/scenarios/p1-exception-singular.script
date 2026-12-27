@@ -1,0 +1,15 @@
+; p1-exception-singular: the exception sees the name in the singular
+@turns
+@want ^msg [a-z] - 3 darts
+@options autopickup,pickup_types:$
+yn-default n
+setup
+set exception "<.*[0-9] .*dart$"
+identify
+probe
+log on
+key l
+key l
+key l
+log off
+probe

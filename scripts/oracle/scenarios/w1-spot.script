@@ -1,0 +1,16 @@
+; w1-spot: spot_monsters: each monster she comes to see
+@turns
+@want ^msg You see a jackal\.
+@options spot_monsters
+yn-default n
+setup
+identify
+probe
+log on
+key s
+key j
+key j
+key k
+key k
+log off
+probe

@@ -1,0 +1,15 @@
+; l1b-word-06: / ? a scroll called bar
+@turns
+@want ^cmd line a\ scroll\ called\ bar\n(win|msg) 
+@cap 600
+yn-default n
+setup
+identify
+probe
+log on
+key /
+pick ?
+line a scroll called bar
+key \e
+log off
+probe

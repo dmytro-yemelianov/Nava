@@ -1,0 +1,15 @@
+; l1b-water: the look at water
+@turns
+@want ^msg \S +[^\n]*(water|moat)
+@cap 600
+yn-default n
+setup
+identify
+probe
+log on
+key ;
+key l
+key l
+key .
+log off
+probe

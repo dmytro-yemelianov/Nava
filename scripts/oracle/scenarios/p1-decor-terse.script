@@ -1,0 +1,24 @@
+; p1-decor-terse: mention_decor without verbose
+@turns
+@want ^msg A fountain\.
+@options mention_decor,!verbose
+yn-default n
+setup
+identify
+probe
+log on
+key l
+key l
+key l
+key l
+key l
+key l
+key l
+key l
+key l
+key l
+key l
+key l
+key l
+log off
+probe

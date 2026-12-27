@@ -1,0 +1,14 @@
+; l2b-mon-all-none: the list of all monsters shown on map when there is none
+@turns
+@want ^cmd pickrow all monsters shown on map\n(win|msg) 
+@cap 600
+yn-default n
+setup
+identify
+probe
+log on
+key /
+pickrow all monsters shown on map
+key \e
+log off
+probe

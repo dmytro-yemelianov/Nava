@@ -1,0 +1,14 @@
+; p2-paranoid-yes: paranoid_confirmation:Autoall, A alone, yes
+@turns
+@want if no other choices are picked, 'a' is implied.*ask Really autoselect All\?
+@options paranoid_confirmation:Autoall
+yn-default n
+setup
+identify
+probe
+log on
+key D
+pick A
+yn y
+log off
+probe

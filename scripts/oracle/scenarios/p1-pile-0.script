@@ -1,0 +1,12 @@
+; p1-pile-0: pile_limit 0 never skips
+@turns
+@want ^win Things that are here:|^menu Things that are here:
+@options pile_limit:0
+yn-default n
+setup
+identify
+probe
+log on
+key l
+log off
+probe

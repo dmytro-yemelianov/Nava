@@ -1,0 +1,19 @@
+; i2-m-vanq: m #vanquished asks the order
+@turns
+@want (?i)order|sort
+yn-default n
+setup
+identify
+probe
+log on
+key #
+ext wizkill
+key l
+key .
+key \e
+key m
+key #
+ext vanquished
+key \e
+log off
+probe

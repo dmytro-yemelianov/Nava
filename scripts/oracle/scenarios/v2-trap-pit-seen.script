@@ -1,4 +1,5 @@
 ; v2-trap-pit-seen: trapname: ^ on a seen a pit, and far look
+@options !autodescribe
 @turns
 @want ^word trapname 
 @retry 30

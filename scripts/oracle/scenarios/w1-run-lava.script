@@ -1,0 +1,12 @@
+; w1-run-lava: a run stops at the edge of the lava
+@turns
+@want You stop at the edge of the lava
+@options mention_walls
+yn-default n
+setup
+identify
+probe
+log on
+key L
+log off
+probe

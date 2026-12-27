@@ -1,0 +1,18 @@
+; w2-start-deaf: a game deaf from birth
+@want You have been deaf from birth
+@options deaf
+@log start
+@lua -
+@timeout 60
+yn-default n
+probe
+key #
+ext conduct
+key \e
+key ^X
+key \e
+key s
+key s
+key s
+log off
+probe

@@ -1,0 +1,14 @@
+; w1-autounlock-kick: autounlock:kick at a locked door
+@turns
+@want Kick it\?.*(WHAMMM|Thud|as you kick|crashes open|door)
+@options autounlock:kick
+@retry 10
+yn-default n
+setup
+identify
+probe
+log on
+key l
+yn y
+log off
+probe

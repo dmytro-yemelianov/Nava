@@ -1,0 +1,15 @@
+; p1-exploding: an exploding thing is not picked up
+@turns
+@want ^msg You see here
+@options autopickup
+yn-default n
+setup
+set lost 12 5 exploding
+identify
+probe
+log on
+key l
+key l
+key l
+log off
+probe

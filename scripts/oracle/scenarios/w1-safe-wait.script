@@ -1,0 +1,14 @@
+; w1-safe-wait: safe_wait: . and s next to a monster
+@turns
+@want Use 'm' prefix to force a no-op
+@retry 5
+yn-default n
+setup
+identify
+probe
+log on
+key .
+key s
+key .
+log off
+probe

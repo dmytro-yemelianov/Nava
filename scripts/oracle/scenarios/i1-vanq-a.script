@@ -1,0 +1,25 @@
+; i1-vanq-A: sortvanquished:A
+@turns
+@want (?i)creatures? vanquished|Vanquished creatures
+@options sortvanquished:A
+yn-default n
+setup
+identify
+probe
+log on
+key #
+ext wizkill
+key l
+key .
+key l
+key .
+key l
+key .
+key l
+key .
+key \e
+key #
+ext vanquished
+key \e
+log off
+probe

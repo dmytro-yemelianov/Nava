@@ -1,0 +1,15 @@
+; l1b-word-00: / ? dragon
+@turns
+@want ^cmd line dragon\n(win|msg) 
+@cap 600
+yn-default n
+setup
+identify
+probe
+log on
+key /
+pick ?
+line dragon
+key \e
+log off
+probe

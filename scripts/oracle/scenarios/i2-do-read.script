@@ -1,0 +1,13 @@
+; i2-do-read: read
+@turns
+@want (?i)disappears
+yn-default n
+setup
+identify
+probe
+log on
+key i
+pick a
+pickrow Read
+log off
+probe

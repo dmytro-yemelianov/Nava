@@ -1,0 +1,15 @@
+; i2-do-wear: wear
+@turns
+@want now wearing|You finish|\(being worn\)
+yn-default n
+setup
+identify
+probe
+log on
+key i
+pick a
+pickrow Wear
+key i
+key \e
+log off
+probe

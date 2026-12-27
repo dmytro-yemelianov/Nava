@@ -1,0 +1,15 @@
+; l1b-word-02: / ? the Wizard of Yendor
+@turns
+@want ^cmd line the\ Wizard\ of\ Yendor\n(win|msg) 
+@cap 600
+yn-default n
+setup
+identify
+probe
+log on
+key /
+pick ?
+line the Wizard of Yendor
+key \e
+log off
+probe

@@ -1,0 +1,15 @@
+; w2-confirm-pray: Confirm+pray: yes or no, asked again for anything else
+@turns
+@want "Yes" or "No": Are you sure you want to pray\? \[yes\|no\]
+@options paranoid_confirmation:Confirm pray
+yn-default n
+setup
+identify
+probe
+log on
+key #
+ext pray
+line maybe
+line no
+log off
+probe

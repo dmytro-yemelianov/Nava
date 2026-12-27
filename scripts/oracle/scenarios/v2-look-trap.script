@@ -1,4 +1,5 @@
 ; v2-look-trap: far look at a seen pit while hallucinating
+@options !autodescribe
 @turns
 @want ^word trapname 
 @retry 30

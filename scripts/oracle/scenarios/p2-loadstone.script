@@ -1,0 +1,16 @@
+; p2-loadstone: a cursed loadstone with a count
+@turns
+@want For some reason, you cannot drop any of the stones!.*For some reason, you cannot drop the stones!
+yn-default n
+setup
+identify
+probe
+log on
+key D
+pickrow All types
+pick 2a
+key D
+pickrow All types
+pick a
+log off
+probe

@@ -1,0 +1,14 @@
+; w1-tips-swim: the swim tip once
+@turns
+@want \(Tip: use 'm' prefix to step in
+yn-default n
+setup
+identify
+probe
+log on
+key l
+key l
+key j
+key j
+log off
+probe

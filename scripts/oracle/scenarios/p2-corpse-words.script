@@ -1,0 +1,18 @@
+; p2-corpse-words: with Confirm the whole word
+@turns
+@want hand protection on\? \[yes\|no
+@options paranoid_confirmation:Confirm
+yn-default n
+setup
+identify
+probe
+log on
+key d
+yn a
+line y
+line no
+key d
+yn a
+line yes
+log off
+probe

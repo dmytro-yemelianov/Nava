@@ -1,0 +1,15 @@
+; l1b-item: / i: a thing of her pack
+@turns
+@want cmd pick i[\s\S]*^win 
+@cap 600
+yn-default n
+setup
+identify
+probe
+log on
+key /
+pick i
+pick a
+key \e
+log off
+probe

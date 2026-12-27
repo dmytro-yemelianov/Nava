@@ -1,0 +1,15 @@
+; p1-hold-keep: C's default keeps a wished thing up to stressed
+@turns
+@want ^msg [a-z] - .*plate mail
+@retry 20
+yn-default n
+setup
+set str 18
+set con 18
+identify
+probe
+log on
+key ^W
+line uncursed plate mail
+log off
+probe

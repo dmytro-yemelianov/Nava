@@ -1,0 +1,15 @@
+; w2-attack: attack: yes to attack a peaceful monster
+@turns
+@want Really attack the gnome\? \[yes\|n\]
+@options !safe_pet,paranoid_confirmation:attack
+yn-default n
+setup
+identify
+probe
+log on
+key l
+line y
+key l
+line yes
+log off
+probe

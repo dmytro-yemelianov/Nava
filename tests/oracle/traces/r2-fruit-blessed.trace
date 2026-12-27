@@ -24,7 +24,8 @@
 # debug_flags: mongen=on hunger=off
 # seed: 1173276457
 # now: 1797163200
-# script-hash: c765d7db82420917
+# options: !autodescribe
+# script-hash: 7df61dbb00fe65c9
 # end-St: 18/03
 # end-Dx: 9
 # end-Co: 17
@@ -140,9 +141,7 @@ menu When in this mode, you can press ESC to return to normal game mode,
 menu and pressing ? will show the key help.
 msg Move cursor to a monster, object or location:
 cmd key l
-msg floor of a room
 cmd key l
-msg floor of a room
 cmd key .
 msg .        a doorway or the floor of a room or the dark part of a room or ice (floor of a room)
 cmd key a

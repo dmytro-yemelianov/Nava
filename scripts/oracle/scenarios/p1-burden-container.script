@@ -1,0 +1,20 @@
+; p1-burden-container: taking a heavy thing out of a chest asks about removing it
+@turns
+@want trouble removing
+@options pickup_burden:u
+@retry 20
+yn-default n
+setup
+set str 18
+set con 18
+identify
+probe
+log on
+key l
+key #
+ext loot
+pick o
+pick a
+yn n
+log off
+probe

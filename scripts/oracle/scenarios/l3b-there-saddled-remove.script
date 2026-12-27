@@ -1,0 +1,16 @@
+; l3b-there-saddled-remove: remove its saddle
+@turns
+@want ^(?:cmd pickrow Remove)[^\n]*\n(?:msg|ask|win|menu) 
+@cap 900
+yn-default n
+setup
+set saddle pony
+identify
+probe
+log on
+key #
+ext therecmdmenu
+yn l
+pickrow Remove
+log off
+probe

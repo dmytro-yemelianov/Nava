@@ -1,0 +1,15 @@
+; l2b-trap-near: the list of nearby traps
+@turns
+@want ^cmd pickrow nearby traps\n(win|msg) 
+@cap 600
+yn-default n
+setup
+monset little_dog tame 1
+identify
+probe
+log on
+key /
+pickrow nearby traps
+key \e
+log off
+probe

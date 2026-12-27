@@ -1,0 +1,12 @@
+; w1-confirm-forced: F does not ask
+@turns
+@want \A(?![\s\S]*Really attack)[\s\S]*You (hit|miss|kill|smite) the gnome
+yn-default n
+setup
+identify
+probe
+log on
+key F
+key l
+log off
+probe

@@ -1,0 +1,15 @@
+; l2b-mon-all: the list of all monsters shown on map
+@turns
+@want ^cmd pickrow all monsters shown on map\n(win|msg) 
+@cap 600
+yn-default n
+setup
+monset little_dog tame 1
+identify
+probe
+log on
+key /
+pickrow all monsters shown on map
+key \e
+log off
+probe

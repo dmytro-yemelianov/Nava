@@ -1,0 +1,16 @@
+; i1-lootabc: lootabc: b puts in, in the menu of a container
+@turns
+@want cmd pick b\n[\s\S]*You put
+@options lootabc
+yn-default n
+setup
+identify
+probe
+log on
+key #
+ext loot
+pick b
+pick a
+key \e
+log off
+probe

@@ -1,0 +1,15 @@
+; p2-autoall-hint-once: !cmdassist: the hint under A once
+@turns
+@want ignored unless some.*No relevant items selected.*No relevant items selected
+@options !cmdassist
+yn-default n
+setup
+identify
+probe
+log on
+key D
+pick A
+key D
+pick A
+log off
+probe

@@ -1,0 +1,52 @@
+; l3b-whatdoes-numpad: & with number_pad
+@turns
+@want ask What command\?
+@options number_pad:1
+@cap 900
+yn-default n
+setup
+identify
+probe
+log on
+key &
+yn 1
+key &
+yn 2
+key &
+yn 3
+key &
+yn 4
+key &
+yn 5
+key &
+yn 6
+key &
+yn 7
+key &
+yn 8
+key &
+yn 9
+key &
+yn h
+key &
+yn j
+key &
+yn k
+key &
+yn l
+key &
+yn n
+key &
+yn y
+key &
+yn u
+key &
+yn 0
+key &
+yn -
+key &
+yn 5
+key &
+yn g
+log off
+probe

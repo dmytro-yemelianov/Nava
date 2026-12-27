@@ -1,0 +1,15 @@
+; l3b-there-self: the menu in the direction of herself
+@turns
+@want ^(?:cmd ext therecmdmenu)[^\n]*\n(?:msg|ask|win|menu) 
+@cap 900
+yn-default n
+setup
+identify
+probe
+log on
+key #
+ext therecmdmenu
+yn .
+key \e
+log off
+probe

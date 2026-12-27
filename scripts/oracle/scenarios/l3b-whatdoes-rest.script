@@ -1,0 +1,14 @@
+; l3b-whatdoes-rest: & with rest_on_space
+@turns
+@want rest|wait
+@options rest_on_space
+@cap 900
+yn-default n
+setup
+identify
+probe
+log on
+key &
+yn \s
+log off
+probe

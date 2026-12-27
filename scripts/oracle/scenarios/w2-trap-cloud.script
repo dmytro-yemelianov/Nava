@@ -1,0 +1,14 @@
+; w2-trap-cloud: trap: a gas cloud
+@turns
+@want into that vapor cloud\?
+@retry 1
+yn-default n
+setup
+identify
+probe
+log on
+key l
+key l
+yn n
+log off
+probe

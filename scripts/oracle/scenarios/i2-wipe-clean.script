@@ -1,0 +1,12 @@
+; i2-wipe-clean: #wipe a clean face
+@turns
+@want face is already clean
+yn-default n
+setup
+identify
+probe
+log on
+key #
+ext wipe
+log off
+probe

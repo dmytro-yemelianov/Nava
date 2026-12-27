@@ -1,0 +1,15 @@
+; l1b-word-08: / ? slice of fruit pie
+@turns
+@want ^cmd line slice\ of\ fruit\ pie\n(win|msg) 
+@cap 600
+yn-default n
+setup
+identify
+probe
+log on
+key /
+pick ?
+line slice of fruit pie
+key \e
+log off
+probe

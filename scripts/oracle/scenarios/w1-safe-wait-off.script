@@ -1,0 +1,15 @@
+; w1-safe-wait-off: !safe_wait: she waits beside a monster
+@turns
+@want \A(?![\s\S]*Are you waiting)[\s\S]*The newt (bites|misses)
+@options !safe_wait
+@retry 5
+yn-default n
+setup
+identify
+probe
+log on
+key .
+key s
+key .
+log off
+probe

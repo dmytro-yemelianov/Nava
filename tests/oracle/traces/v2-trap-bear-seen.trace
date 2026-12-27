@@ -24,7 +24,8 @@
 # debug_flags: mongen=on hunger=off
 # seed: 1842320136
 # now: 1797163200
-# script-hash: 5971983b8b15387a
+# options: !autodescribe
+# script-hash: a501dcc80e7fb1da
 # end-St: 18/01
 # end-Dx: 12
 # end-Co: 18
@@ -125,8 +126,6 @@ menu When in this mode, you can press ESC to return to normal game mode,
 menu and pressing ? will show the key help.
 msg Move cursor to a monster, object or location:
 cmd key l
-word trapname "dart trap" @ trap_description(pager.c:179)
-msg dart trap
 cmd key .
-word trapname "pollywog trap" @ trap_description(pager.c:179)
-msg ^        a trap (pollywog trap)
+word trapname "dart trap" @ trap_description(pager.c:179)
+msg ^        a trap (dart trap)

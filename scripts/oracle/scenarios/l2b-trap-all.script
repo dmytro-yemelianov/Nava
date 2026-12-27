@@ -1,0 +1,15 @@
+; l2b-trap-all: the list of all seen or remembered traps
+@turns
+@want ^cmd pickrow all seen or remembered traps\n(win|msg) 
+@cap 600
+yn-default n
+setup
+monset little_dog tame 1
+identify
+probe
+log on
+key /
+pickrow all seen or remembered traps
+key \e
+log off
+probe

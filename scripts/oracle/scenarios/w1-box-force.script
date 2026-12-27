@@ -1,0 +1,17 @@
+; w1-box-force: autounlock:force at a locked box
+@turns
+@want force its lock
+@options autounlock:force
+yn-default n
+setup
+identify
+probe
+log on
+key w
+yn a
+key l
+key #
+ext loot
+yn n
+log off
+probe

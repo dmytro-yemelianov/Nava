@@ -1,0 +1,14 @@
+; l3b-here-act-inventory: the entry Inventory
+@turns
+@want ^(?:cmd pickrow Inventory)[^\n]*\n(?:(?!cmd )[^\n]*\n)*?(?:hero|mon|sq|obj|msg|ask|menu|win) 
+@cap 900
+yn-default n
+setup
+identify
+probe
+log on
+key #
+ext herecmdmenu
+pickrow Inventory
+log off
+probe

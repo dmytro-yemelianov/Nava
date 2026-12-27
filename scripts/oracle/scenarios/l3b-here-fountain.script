@@ -1,0 +1,14 @@
+; l3b-here-fountain: the menu on a fountain
+@turns
+@want ^menu Drink from
+@cap 900
+yn-default n
+setup
+identify
+probe
+log on
+key #
+ext herecmdmenu
+key \e
+log off
+probe

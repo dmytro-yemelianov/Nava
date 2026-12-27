@@ -1,0 +1,23 @@
+; l2b-coord-s: whatis_coord:s in the list and the look
+@turns
+@want ^(win|msg) [^\n]*(newt|apple)
+@options whatis_coord:s
+@cap 600
+yn-default n
+setup
+monset little_dog tame 1
+identify
+probe
+log on
+key /
+pickrow all monsters shown on map
+key \e
+key ;
+key l
+key l
+key .
+key #
+ext lookaround
+key \e
+log off
+probe

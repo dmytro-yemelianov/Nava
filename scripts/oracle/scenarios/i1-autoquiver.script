@@ -1,0 +1,13 @@
+; i1-autoquiver: autoquiver: f fills the quiver
+@turns
+@want You ready: 
+@options autoquiver
+yn-default n
+setup
+identify
+probe
+log on
+key f
+yn l
+log off
+probe

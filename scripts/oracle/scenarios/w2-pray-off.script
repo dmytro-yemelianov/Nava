@@ -1,0 +1,17 @@
+; w2-pray-off: !pray: no question before the prayer
+@turns
+@want \A(?![\s\S]*Are you sure you want to pray)[\s\S]*Force the gods to be pleased\?
+@options paranoid_confirmation:none
+yn-default n
+setup
+identify
+probe
+log on
+key #
+ext pray
+yn n
+key .
+key .
+key .
+log off
+probe

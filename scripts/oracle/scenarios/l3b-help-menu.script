@@ -1,0 +1,13 @@
+; l3b-help-menu: the help menu, ESC
+@turns
+@want ^(?:cmd key \?)[^\n]*\n(?:msg|ask|win|menu) 
+@cap 900
+yn-default n
+setup
+identify
+probe
+log on
+key ?
+key \e
+log off
+probe

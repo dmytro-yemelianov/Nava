@@ -1,0 +1,12 @@
+; w1-autounlock-none: !autounlock at a locked door
+@turns
+@want This door is locked\.
+@options !autounlock
+yn-default n
+setup
+identify
+probe
+log on
+key l
+log off
+probe

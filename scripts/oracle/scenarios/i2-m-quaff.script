@@ -1,0 +1,13 @@
+; i2-m-quaff: m q skips the fountain
+@turns
+@want What do you want to drink
+yn-default n
+setup
+identify
+probe
+log on
+key m
+key q
+yn a
+log off
+probe

@@ -1,0 +1,16 @@
+; w2-start-reroll: reroll: the kit and the attributes are made again
+@want ask Reroll this character\?
+@options reroll
+@log start
+@lua -
+@timeout 60
+yn-default n
+yn y
+yn n
+probe
+key i
+key \e
+key ^X
+key \e
+log off
+probe

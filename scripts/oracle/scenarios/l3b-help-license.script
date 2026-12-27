@@ -1,0 +1,14 @@
+; l3b-help-license: the help menu: NetHack license
+@turns
+@want ^file license$
+@cap 900
+yn-default n
+setup
+identify
+probe
+log on
+key ?
+pickrow NetHack license
+key \e
+log off
+probe

@@ -24,7 +24,8 @@
 # debug_flags: mongen=on hunger=off
 # seed: 2737827238
 # now: 1797163200
-# script-hash: 47b27e67ac71263e
+# options: !autodescribe
+# script-hash: 7e2edf74e611b0b9
 # end-St: 18
 # end-Dx: 12
 # end-Co: 18
@@ -126,8 +127,6 @@ menu When in this mode, you can press ESC to return to normal game mode,
 menu and pressing ? will show the key help.
 msg Move cursor to a monster, object or location:
 cmd key l
-word rndmonnam "straw golem" code=- @ lookat(pager.c:714)
-msg straw golem
 cmd key .
-word rndmonnam "black dragon" code=- @ lookat(pager.c:714)
-msg v        a vortex (black dragon)
+word rndmonnam "straw golem" code=- @ lookat(pager.c:714)
+msg v        a vortex (straw golem)
