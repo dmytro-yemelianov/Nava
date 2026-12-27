@@ -4,6 +4,7 @@
 
 use nethacked_core::Reply as Told;
 use nethacked_i18n::Messages;
+use nethacked_sim::options::PARANOID_CONFIRM;
 use nethacked_sim::question::{LootQuestion, LootStage, LootStep};
 use nethacked_sim::{ActionAst, SimulationWorld};
 
@@ -12,6 +13,8 @@ use crate::getobj::{ask_item, carried_ids, Answers, Fit, ItemPick, ItemQuery};
 use crate::menus::{self, CategoryFlags, Filter, MenuAsk, Obj, Objlist, ObjlistFlags, Pick};
 use crate::question::menu_rows;
 use crate::session::AgentSession;
+
+use super::agree::paranoid_ynq;
 
 /// `getobj("stash", stash_ok, GETOBJ_PROMPT | GETOBJ_ALLOWCNT)`.
 const STASH: ItemQuery = ItemQuery {
@@ -106,7 +109,6 @@ fn objs(w: &SimulationWorld, q: &LootQuestion) -> Vec<Obj> {
 }
 
 /// The kinds, then the objects of those kinds; with `A`, all of them at once.
-// not modelled: the count typed before `P` (M8)
 // C: pickup.c menu_loot
 #[allow(clippy::result_large_err)]
 fn menu_loot(
@@ -128,22 +130,28 @@ fn menu_loot(
         title: Messages::loot_what(put_in, true, w.locale).into(),
         how: MenuMode::Any,
     };
-    let kinds = menus::query_category(w, &all, flags, ask, answers)?;
+    let mut kinds = menus::query_counted(w, &all, flags, ask, answers)?;
+    let with_auto = matches!(kinds[..], [(Pick::Auto, _), ..]);
+    if with_auto && !auto_confirmed(w, &mut kinds, answers)? {
+        return Ok(Told::Auto(Vec::new())); // `A` alone
+    }
+    let count = count_of_p(&kinds);
+    let kinds: Vec<Pick> = kinds.into_iter().map(|(kind, _)| kind).collect();
     if kinds.is_empty() {
         return Ok(Told::Quit);
     }
-    let everything = kinds.contains(&Pick::All);
+    let everything = kinds.contains(&Pick::All) || kinds == [Pick::Auto];
     let filter = Filter::of(&kinds);
     let allow = |w: &SimulationWorld, obj: Obj| everything || filter.allows(w, obj);
     let row = |obj: Obj| all.iter().position(|o| *o == obj);
     if kinds.contains(&Pick::Auto) {
         let rows = all.iter().enumerate().filter(|(_, o)| allow(w, **o));
-        return Ok(Told::Picks(rows.map(|(i, _)| (i, 0)).collect()));
+        return Ok(Told::Auto(rows.map(|(i, _)| i).collect()));
     }
     if put_in && kinds.contains(&Pick::JustPicked) {
         let mut just = all.iter().enumerate().filter(|(_, o)| o.justpicked(w));
         if let (Some((only, _)), None) = (just.next(), just.next()) {
-            return Ok(Told::Picks(vec![(only, 0)]));
+            return Ok(Told::Picks(vec![(only, count)]));
         }
     }
     let flags = ObjlistFlags {
@@ -162,4 +170,34 @@ fn menu_loot(
     };
     let rows = picked.into_iter().filter_map(|(o, n)| Some((row(o)?, n)));
     Ok(Told::Picks(rows.collect()))
+}
+
+/// The count typed before `P`, 0 for none.
+// C: part of pickup.c menu_loot
+fn count_of_p(kinds: &[(Pick, u32)]) -> u32 {
+    let picked = kinds.iter().find(|(kind, _)| *kind == Pick::JustPicked);
+    picked.map_or(0, |(_, count)| *count)
+}
+
+/// `A` is asked about once more with `paranoid_confirmation:Autoall`: no takes it away, and
+/// leaves all kinds to pick from if it was alone. False: it was alone without that option.
+// C: pickup.c query_category (its end)
+#[allow(clippy::result_large_err)]
+fn auto_confirmed(
+    w: &SimulationWorld,
+    kinds: &mut Vec<(Pick, u32)>,
+    answers: &mut Answers,
+) -> Result<bool, Reply> {
+    if !w.paranoid_auto_all() {
+        return Ok(kinds.len() > 1);
+    }
+    let query = Messages::really_auto_select_all(w.locale);
+    let words = (w.paranoid(PARANOID_CONFIRM), true);
+    match paranoid_ynq(w, "query_category", query, words, answers)? {
+        nethacked_core::Reply::Yes => {}
+        nethacked_core::Reply::No if kinds.len() > 1 => drop(kinds.remove(0)),
+        nethacked_core::Reply::No => *kinds = vec![(Pick::All, 0)],
+        _ => kinds.clear(),
+    }
+    Ok(true)
 }
