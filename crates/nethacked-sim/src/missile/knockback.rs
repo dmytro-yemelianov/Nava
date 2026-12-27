@@ -149,8 +149,24 @@ impl SimulationWorld {
     ) {
         // the direction in which she would land
         self.plight.set_udir(way.0, way.1, self.plight.udz.into());
+        let asked = self.turn_asks();
         self.dismount_steed(Dismount::Knocked, events);
-        if self.ending.game.is_none() {
+        self.flight_ends(magr, distance, asked, events);
+    }
+
+    /// She has landed, unless her flight asked her something: then the distance waits for
+    /// the answer with the rest of the blow. `asked`: a question waited before the flight.
+    // C: part of uhitm.c mhitm_knockback
+    fn flight_ends(
+        &mut self,
+        magr: ActorId,
+        distance: i32,
+        asked: bool,
+        events: &mut Vec<GameEvent>,
+    ) {
+        if self.attack_asks(asked) {
+            self.asker_rest(magr).knocked = Some(distance);
+        } else if self.ending.game.is_none() {
             self.knocked_silly(magr, distance, events);
         }
     }
@@ -358,9 +374,10 @@ impl SimulationWorld {
     ) {
         let u_agr = magr == self.player_id;
         if mdef == self.player_id {
+            let asked = self.turn_asks();
             self.hurtle(dx, dy, knockdistance, false, events);
             *hitflags = *hitflags | MAttk::HIT;
-            self.knocked_silly(magr, knockdistance, events);
+            self.flight_ends(magr, knockdistance, asked, events);
         } else {
             self.mhurtle(mdef, dx, dy, knockdistance, events);
             if !u_agr {
@@ -385,7 +402,12 @@ impl SimulationWorld {
 
     /// The hero is elsewhere now, and may be stunned.
     // C: part of uhitm.c mhitm_knockback
-    fn knocked_silly(&mut self, magr: ActorId, distance: i32, events: &mut Vec<GameEvent>) {
+    pub(crate) fn knocked_silly(
+        &mut self,
+        magr: ActorId,
+        distance: i32,
+        events: &mut Vec<GameEvent>,
+    ) {
         self.set_apparxy(magr); // update magr's idea of where you are
         let stunned = self.stunned();
         if !stunned && self.rn2(4) == 0 {

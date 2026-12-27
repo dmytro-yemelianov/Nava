@@ -70,6 +70,7 @@ impl SimulationWorld {
                 }
                 self.hitmu_typed(mon, hit, events.len(), events)
             }
+            HitStage::Knocked => self.hitmu_knocked(mon, hit, events.len(), events),
             HitStage::Damaged => self.hitmu_answered(mon, &hit, events),
         }
     }
@@ -83,13 +84,33 @@ impl SimulationWorld {
         first: usize,
         events: &mut Vec<GameEvent>,
     ) -> MAttk {
-        let (mattk, asked) = (hit.mattk, self.turn_asks());
-        let mhm = &mut hit.mhm;
+        let asked = self.turn_asks();
         let wielding = self.arena.actors[mon].mon.mw.is_some();
         // a drained life may have been her last: C's `done` does not return
         if self.ending.game.is_none() {
-            let (hero, flags) = (self.player_id, &mut mhm.hitflags);
-            self.mhitm_knockback(mon, hero, &mattk, flags, wielding, events);
+            let (hero, flags) = (self.player_id, &mut hit.mhm.hitflags);
+            self.mhitm_knockback(mon, hero, &hit.mattk, flags, wielding, events);
+            if self.attack_asks(asked) {
+                hit.at = HitStage::Knocked;
+                self.asker_rest(mon).hit = Some(hit);
+                return MAttk::HIT;
+            }
+        }
+        self.hitmu_knocked(mon, hit, first, events)
+    }
+
+    /// C `hitmu` after its `mhitm_knockback`, from the test of `mhm.done` on.
+    // C: part of mhitu.c hitmu
+    fn hitmu_knocked(
+        &mut self,
+        mon: ActorId,
+        mut hit: HitRest,
+        first: usize,
+        events: &mut Vec<GameEvent>,
+    ) -> MAttk {
+        let asked = self.turn_asks();
+        let mhm = &mut hit.mhm;
+        if self.ending.game.is_none() {
             if mhm.done {
                 return mhm.hitflags;
             }
