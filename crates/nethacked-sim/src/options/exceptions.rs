@@ -95,13 +95,4 @@ impl SimulationWorld {
     pub fn add_exception(&mut self, mapping: &str) -> SetOutcome {
         add(&mut self.options, mapping, self.locale)
     }
-
-    /// Removes the exception at `index` of `options.autopickup_exceptions`.
-    // C: options.c remove_autopickup_exception
-    pub fn remove_exception(&mut self, index: usize) {
-        let list = &mut self.options.autopickup_exceptions;
-        if index < list.len() {
-            list.remove(index);
-        }
-    }
 }

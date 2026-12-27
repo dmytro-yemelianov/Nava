@@ -75,13 +75,13 @@ impl WasmChoice {
         step_name(self.chooser.step())
     }
 
-    /// Her fruit's name as typed; empty leaves C's default.
     /// The stored options; the game takes them.
     #[wasm_bindgen(js_name = setOptions)]
     pub fn set_options(&mut self, text: &str) {
         self.options = text.into();
     }
 
+    /// Her fruit's name as typed; empty leaves C's default.
     #[wasm_bindgen(js_name = setFruit)]
     pub fn set_fruit(&mut self, fruit: &str) {
         self.chooser.set_fruit(fruit);

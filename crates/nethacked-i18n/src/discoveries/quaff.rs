@@ -150,7 +150,7 @@ impl Messages {
                 format!("(But in fact it was biologically contaminated {juice}.)")
             }
             (Locale::Uk, _) => {
-                let juice = crate::t_item(juice, Locale::Uk);
+                let juice = juice_uk(juice);
                 let how = match stale {
                     true => "трохи несвіжий",
                     false => "біологічно забруднений",
@@ -158,5 +158,14 @@ impl Messages {
                 format!("(Та насправді це був {how} {juice}.)")
             }
         }
+    }
+}
+
+/// A juice in Ukrainian; that of a fruit the player named keeps her word for the fruit.
+fn juice_uk(juice: &str) -> String {
+    let said = crate::t_item(juice, Locale::Uk);
+    match juice.strip_suffix(" juice") {
+        Some(fruit) if said == juice => format!("сік ({fruit})"),
+        _ => said,
     }
 }

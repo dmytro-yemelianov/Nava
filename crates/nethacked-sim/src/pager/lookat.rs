@@ -43,12 +43,6 @@ impl SimulationWorld {
         self.describe_square(c).line
     }
 
-    /// What the symbol `sym` can be.
-    // C: pager.c do_screen_description, a typed symbol
-    pub fn symbol_description(&self, sym: char) -> String {
-        Explained::of(self, sym, None).render(None, self.locale)
-    }
-
     // C: pager.c do_screen_description
     pub(super) fn describe_symbol(&self, sym: char) -> Described {
         let found = Explained::of(self, sym, None);

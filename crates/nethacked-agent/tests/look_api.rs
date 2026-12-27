@@ -211,11 +211,10 @@ fn whatis_by_symbol() {
     s.command(Command::Answer, &[Answer::Cancel]);
     let lines = what_is(&mut s, 2, Answer::Text("d".into()));
     assert_eq!(lines, vec!["d        a dog or other canine"]);
-    assert_eq!(
-        s.whatis('$'),
-        vec!["$        a pile of coins or a valid position"]
-    );
-    assert_eq!(s.whatis('Q'), vec!["Q        a quantum mechanic"]);
+    let gold = what_is(&mut s, 2, Answer::Text("$".into()));
+    assert_eq!(gold, vec!["$        a pile of coins or a valid position"]);
+    let q = what_is(&mut s, 2, Answer::Text("Q".into()));
+    assert_eq!(q, vec!["Q        a quantum mechanic"]);
 
     done(s.command(Command::WhatIs, &[]));
     done(s.command(Command::Answer, &[Answer::Menu(vec![0])]));
@@ -288,7 +287,7 @@ fn look_texts_are_translated() {
     for line in [
         s.farlook(JACKAL),
         s.look_here()[0].clone(),
-        s.whatis('d')[0].clone(),
+        what_is(&mut s, 2, Answer::Text("d".into()))[0].clone(),
     ] {
         assert!(!line.contains("dog") && !line.contains("dagger"), "{line}");
         assert!(!line.contains("jackal") && !line.contains("You "), "{line}");
