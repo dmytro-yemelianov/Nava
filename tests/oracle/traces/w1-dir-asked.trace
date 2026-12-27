@@ -88,4 +88,3 @@ win           >  down
 win           .  direct at yourself
 ask In what direction?
 cmd yn \e
-msg What a strange direction!
