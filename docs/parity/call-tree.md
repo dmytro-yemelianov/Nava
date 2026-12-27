@@ -14,8 +14,8 @@ Missing calls: observable (the callee or what it calls draws, prints or asks, so
 | M6b | 338 | 320 | 18 | 541 | 8 | 59 |
 | M6c | 72 | 69 | 3 | 79 | 1 | 28 |
 | M8 | 214 | 144 | 70 | 2,095 | 6 | 63 |
-| ui | 1234 | 287 | 947 | 25,074 | 25 | 108 |
-| **all** | 5080 | 3649 | 1431 | 37,901 | 413 | 1047 |
+| ui | 1234 | 287 | 947 | 25,074 | 25 | 107 |
+| **all** | 5080 | 3649 | 1431 | 37,901 | 413 | 1046 |
 
 ## The plan's tree (M8c)
 
@@ -748,7 +748,7 @@ Silent calls are in italics.
 | restore.c `getlev` | *`assign_level`*, *`ledger_no`*, *`on_level`*, *`place_monster`*, *`place_wsegs`*, *`rest_worm`*, *`stairway_add`*, `mazexy`, `set_ustuck` |
 | restore.c `rest_stairs` | *`stairway_add`*, *`stairway_at`*, *`stairway_free_all`* |
 | restore.c `restgamestate` | *`assign_level`*, *`relink_timers`*, *`restore_timers`*, `setworn` |
-| restore.c `restmon` | *`new_mgivenname`*, *`newebones`*, *`newedog`*, *`newegd`*, *`newemin`*, *`newepri`*, *`neweshk`* |
+| restore.c `restmon` | *`new_mgivenname`*, *`newedog`*, *`newegd`*, *`newemin`*, *`newepri`*, *`neweshk`* |
 | role.c `genl_player_setup` | *`plnamesuffix`* |
 | role.c `role_init` | *`plnamesuffix`*, *`str2role`* |
 | role.c `role_menu_extra` | *`gotrolefilter`* |
