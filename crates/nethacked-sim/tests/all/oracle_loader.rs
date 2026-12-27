@@ -381,7 +381,6 @@ fn load_table_reads_sight_and_names() {
 fn the_skipped_fields_are_named() {
     let (_, skipped) = oracle::world_with_skipped(&oracle::load("walk-room"));
     assert!(skipped.contains("hero.uluck"));
-    assert!(skipped.contains("level.row.seenv"));
 }
 
 // The hero's properties (C `u.uprops[]`).

@@ -14,6 +14,7 @@ use crate::events::GameEvent;
 use crate::memory::posed_as;
 use crate::mtravel::levels::helpless;
 use crate::question::BrowseView;
+use crate::splev::being::def_char_to_objclass;
 use crate::world::{say, SimulationWorld};
 
 /// S_WORM_TAIL, the class of a long worm's tail.
@@ -88,6 +89,21 @@ impl SimulationWorld {
         class.map_or(Some(obj), |class| self.o_in(obj, class))
     }
 
+    /// [`Self::shows_for`] of what is not buried: also a large stone, where the
+    /// class has the player's own symbol for boulders.
+    // C: part of detect.c object_detect
+    fn shows_or_rock(&self, obj: ItemId, class: Option<ItemClass>) -> Option<ItemId> {
+        let rock = || self.o_in(obj, ItemClass::Rock);
+        let found = self.shows_for(obj, class);
+        found.or_else(|| self.stands_for_boulders(class).then(rock).flatten())
+    }
+
+    // C: part of detect.c object_detect
+    fn stands_for_boulders(&self, class: Option<ItemClass>) -> bool {
+        let own = self.options.boulder.and_then(def_char_to_objclass);
+        class.is_some() && own == class
+    }
+
     /// Whether `mon` plays an object of the class, for a cursed detector.
     // C: part of detect.c object_detect
     fn plays_object(&self, mon: ActorId, class: Option<ItemClass>) -> bool {
@@ -104,8 +120,11 @@ impl SimulationWorld {
     fn count_objects(&self, cursed: bool, class: Option<ItemClass>) -> (u32, u32) {
         let (mut ct, mut ctu) = (0, 0);
         let (here, floor) = (self.hero_coord(), self.floor_objects());
-        for (obj, at) in floor.into_iter().chain(self.buriedobjlist()) {
-            if self.shows_for(obj, class).is_some() {
+        let floor = (floor.into_iter()).map(|(obj, at)| (self.shows_or_rock(obj, class), at));
+        let buried = self.buriedobjlist();
+        let buried = (buried.into_iter()).map(|(obj, at)| (self.shows_for(obj, class), at));
+        for (shown, at) in floor.chain(buried) {
+            if shown.is_some() {
                 match at == here {
                     true => ctu += 1,
                     false => ct += 1,
@@ -114,7 +133,9 @@ impl SimulationWorld {
         }
         for (mon, _) in self.detectable_monsters() {
             let pack = self.minvent(mon).into_iter();
-            ct += pack.filter(|o| self.shows_for(*o, class).is_some()).count() as u32;
+            ct += pack
+                .filter(|o| self.shows_or_rock(*o, class).is_some())
+                .count() as u32;
             if (cursed && self.plays_object(mon, class)) || self.shows_gold(mon, class) {
                 ct += 1;
                 break;
@@ -128,8 +149,6 @@ impl SimulationWorld {
     }
 
     /// Looks for objects, all of them or those of a class.
-    // not modelled: a class whose symbol is the player's own for boulders
-    // (options, M8)
     // C: detect.c object_detect
     pub(crate) fn object_detect(
         &mut self,
@@ -145,6 +164,7 @@ impl SimulationWorld {
         }
         let vague = self.hallucination() || (self.confusion() && class == Some(ItemClass::Scroll));
         let stuff = (!vague).then_some(class);
+        let rocks = class != Some(ItemClass::Rock) && self.stands_for_boulders(class);
         let (ct, ctu) = self.count_objects(cursed, class);
         let stale = self.clear_stale_map(class.map_or(Stale::All, Stale::Class));
         if !stale && ct == 0 {
@@ -152,12 +172,15 @@ impl SimulationWorld {
                 let line = Messages::you_feel_a_lack(self.locale);
                 return Detected::Nothing(line.to_owned());
             }
-            say(events, &Messages::sense_objects_nearby(stuff, self.locale));
+            say(
+                events,
+                &Messages::sense_objects_nearby(stuff, rocks, self.locale),
+            );
             return Detected::Something { known: true };
         }
         let _ = self.unconstrain_map();
         let map = self.map_all_objects(cursed, class);
-        let line = Messages::detect_objects(ct != 0, stuff, self.locale);
+        let line = Messages::detect_objects(ct != 0, stuff, rocks, self.locale);
         say(events, &line);
         match ct {
             0 => self.map_redisplay(),
@@ -181,13 +204,13 @@ impl SimulationWorld {
         squares.dedup();
         for at in squares {
             let mut pile = self.arena.items_at_floor(at).into_iter();
-            if let Some(otmp) = pile.find_map(|obj| self.shows_for(obj, class)) {
+            if let Some(otmp) = pile.find_map(|obj| self.shows_or_rock(obj, class)) {
                 self.map_found(at, otmp, &mut map);
             }
         }
         for (mon, at) in self.detectable_monsters() {
             let mut pack = self.minvent(mon).into_iter();
-            if let Some(otmp) = pack.find_map(|obj| self.shows_for(obj, class)) {
+            if let Some(otmp) = pack.find_map(|obj| self.shows_or_rock(obj, class)) {
                 self.map_found(at, otmp, &mut map);
             }
             // a mimic overrides what it carries

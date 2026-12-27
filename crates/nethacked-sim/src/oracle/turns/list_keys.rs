@@ -8,6 +8,7 @@ use nethacked_i18n::{Locale, Messages};
 use nethacked_types::Coord;
 
 use super::keys::{direction, Command};
+use super::magic_keys::zap_direction;
 use crate::events::GameEvent;
 use crate::mdeath::XKILL_NOMSG;
 use crate::world::{say, SimulationWorld};
@@ -38,6 +39,20 @@ pub(super) fn list_command(
             let filled = world.options.autoquiver && world.autoquiver_pick().is_some();
             (!filled).then_some(Command::FireNothing)
         }
+        // C: dothrow.c dofire, which asks what to fire, then where to
+        ("f", [item, dir]) if world.uquiver().is_none() && !world.options.autoquiver => {
+            let letter = one_letter(item)?;
+            let item = world
+                .invent()
+                .into_iter()
+                .find(|id| world.inv_letter(*id) == letter)?;
+            Some(Command::Act(ActionAst::FireRefill {
+                item,
+                count: 0,
+                shotlimit: None,
+                dir: zap_direction(dir.strip_prefix("yn ")?),
+            }))
+        }
         _ => None,
     }
 }
@@ -50,7 +65,9 @@ fn one_letter(answer: &str) -> Option<char> {
 /// Whether the group is a `#wizkill` that still asks for its next monster.
 pub(super) fn slaying(group: &[String]) -> bool {
     let killing = group.iter().any(|g| g == "ext wizkill");
-    killing && group.last().is_none_or(|g| g != "key \\e")
+    // her own square asks whether she wants to die
+    let herself = group.iter().any(|g| g == "line yes");
+    killing && !herself && group.last().is_none_or(|g| g != "key \\e")
 }
 
 /// The squares where the cursor of `#wizkill` picked its monsters; `None` when it
@@ -58,6 +75,9 @@ pub(super) fn slaying(group: &[String]) -> bool {
 // C: wizcmds.c wiz_kill
 pub(super) fn slain(group: &[String], world: &SimulationWorld) -> Option<Vec<Coord>> {
     let from = group.iter().position(|g| g == "ext wizkill")?;
+    if group.iter().any(|g| g == "line yes") {
+        return None;
+    }
     let u = world.hero_coord();
     let (mut x, mut y) = (u.x as i64, u.y as i64);
     let mut squares = Vec::new();

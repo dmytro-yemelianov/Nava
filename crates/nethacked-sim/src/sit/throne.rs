@@ -3,7 +3,7 @@
 use nethacked_data::mondata::{eyecount, is_prince};
 use nethacked_data::props::intrinsic::{FROMOUTSIDE, INTRINSIC};
 use nethacked_data::{MonsterSpeciesId as M, Prop};
-use nethacked_i18n::{Messages, ThroneLine as Line};
+use nethacked_i18n::{DebugLine, Messages, ThroneLine as Line};
 use nethacked_types::{Coord, Tile};
 
 use crate::afflict::SICK_ALL;
@@ -12,7 +12,7 @@ use crate::events::GameEvent;
 use crate::makemon::ClassPick;
 use crate::mkobj::species::Mndx;
 use crate::mon_types::MmFlags;
-use crate::question::{PendingQuestion, PositionPurpose, WishGiver};
+use crate::question::{DebugAsk, PendingQuestion, PositionPurpose, WishGiver};
 use crate::scroll::genocide::{ONTHRONE, REALLY};
 use crate::trap::parts::Part;
 use crate::world::{say, SimulationWorld};
@@ -22,20 +22,16 @@ impl SimulationWorld {
     /// C `throne_sit_effect()`: maybe the throne does something to the hero,
     /// and maybe it is gone then. False when a question is open whose answer
     /// goes on with it and takes the move; the menu of an insight only holds it.
-    // not modelled: "Throne sit effect", which C asks a wizard (M8)
     // C: sit.c throne_sit_effect
     pub(super) fn throne_sit_effect(&mut self, events: &mut Vec<GameEvent>) -> bool {
         let at = self.hero_coord();
-        let special_throne = self.In_V_tower(self.u_uz());
         if self.rnd(6) > 4 {
             let effect = self.rnd(13);
-            let over = match special_throne {
-                true => return self.special_throne_effect(effect, events),
-                false => self.throne_effect(effect, at, events),
-            };
-            if !over {
+            if self.wizard() {
+                self.debug_asks(DebugLine::ThroneEffect, DebugAsk::ThroneEffect { effect });
                 return false;
             }
+            return self.throne_acts(effect, events);
         } else {
             let crowned = self.plight.uevent.uhand_of_elbereth != 0;
             let line = match crowned || self.youmonst_data().is_some_and(is_prince) {
@@ -44,23 +40,52 @@ impl SimulationWorld {
             };
             say(events, line.text(self.locale));
         }
+        self.throne_is_done(at, events);
+        true
+    }
+
+    /// The effect of the throne she sits on, and what comes after it; false as
+    /// [`Self::throne_sit_effect`].
+    // C: part of sit.c throne_sit_effect
+    pub(crate) fn throne_acts(&mut self, effect: u32, events: &mut Vec<GameEvent>) -> bool {
+        if self.In_V_tower(self.u_uz()) {
+            return self.special_throne_effect(effect, events);
+        }
+        let at = self.hero_coord();
+        if !self.throne_effect(effect, at, events) {
+            return false;
+        }
+        self.throne_is_done(at, events);
+        true
+    }
+
+    /// An ordinary throne may be gone after it was sat on.
+    // C: part of sit.c throne_sit_effect
+    fn throne_is_done(&mut self, at: Coord, events: &mut Vec<GameEvent>) {
+        let special_throne = self.In_V_tower(self.u_uz());
         // the menu of its insight takes the move with the answer
         let asks = matches!(self.pending, Some(PendingQuestion::Identify(_)));
         if !special_throne && !asks {
             self.throne_may_vanish(at, events);
         }
-        true
     }
 
     /// One time in three the throne at `at` vanishes, even when the hero was
     /// teleported away from it. C's `done` of a dead hero does not come back
     /// to it.
-    // not modelled: "Analyze throne?", which C asks a wizard (M8)
     // C: part of `throne_sit_effect` (sit.c)
     pub(crate) fn throne_may_vanish(&mut self, at: Coord, events: &mut Vec<GameEvent>) {
         if self.ending.game.is_some() || self.rn2(3) != 0 {
             return;
         }
+        if self.wizard() {
+            return self.debug_asks(DebugLine::AnalyzeThrone, DebugAsk::ThroneVanish { at });
+        }
+        self.throne_vanishes(at, events);
+    }
+
+    // C: part of sit.c throne_sit_effect
+    pub(crate) fn throne_vanishes(&mut self, at: Coord, events: &mut Vec<GameEvent>) {
         self.set_levltyp(at, Tile::Room);
         let seen = self.cansee(at);
         say(events, Messages::throne_vanishes(seen, self.locale));

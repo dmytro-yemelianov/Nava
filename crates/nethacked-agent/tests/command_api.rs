@@ -155,11 +155,11 @@ fn cancel_at_the_item_prompt_changes_nothing() {
 }
 
 #[test]
-fn cancel_at_the_direction_is_cancel_zap_selection() {
+fn cancel_at_the_direction_wastes_the_zap() {
     assert_done_like(
         &POTION_SCROLL_WAND,
         &[Answer::Item('c'), Answer::Cancel],
-        ActionAst::CancelZapSelection,
+        ActionAst::ZapNowhere { item_index: 2 }, // C: zap.c dozap
     );
 }
 
@@ -576,5 +576,5 @@ fn cancel_at_the_direction_speaks_the_locale() {
     else {
         panic!("the cancel steps the world");
     };
-    assert_eq!(messages, [Messages::never_mind(Locale::Uk)]);
+    assert!(messages[0].ends_with("спалахує і згасає."), "{messages:?}");
 }

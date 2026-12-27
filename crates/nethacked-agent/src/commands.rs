@@ -295,6 +295,7 @@ fn plain(name: &str) -> Option<ActionAst> {
         "tip" => ActionAst::Tip,
         "teleport" => ActionAst::Teleport,
         "overview" => ActionAst::Overview,
+        "exploremode" => ActionAst::ExploreMode,
         "annotate" => ActionAst::Annotate,
         _ => return None,
     })

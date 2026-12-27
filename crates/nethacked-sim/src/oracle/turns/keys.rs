@@ -83,6 +83,16 @@ pub(super) enum Command {
     LevelChange(u32),
     /// `#wizcast` (C `dowizcast`) of the spell picked in its menu.
     WizCast(ItemKindId),
+    /// A key that is no command: its line.
+    Unknown(String),
+    /// A command whose direction was answered with keys that are none, and what C still does.
+    /// C: wizcmds.c wiz_kill of the hero herself
+    WizKillSelf,
+    NoDirection {
+        keys: Vec<String>,
+        trap: bool,
+        then: Option<ActionAst>,
+    },
     /// `\` (C `dodiscovered`): a page and no time.
     Discoveries,
     /// `#wizkill` of the debug mode: the squares of the monsters it slays.
@@ -148,11 +158,12 @@ pub(super) fn asked_replies(group: &[String]) -> Vec<String> {
     answers.skip(object + invoke).cloned().collect()
 }
 
-/// A group with no key: a prefix that nothing followed does nothing.
+/// A group with no key: a prefix that nothing followed does nothing, nor do the answers
+/// that C read before the first command ("Reroll this character?").
 // C: cmd.c rhack reads a prefix and waits for the key it is for
-fn no_key(prefix: &str, count: u32) -> Result<(Command, u32), String> {
+fn no_key(prefix: &str, count: u32, answers: &[&str]) -> Result<(Command, u32), String> {
     match prefix {
-        "" => Err("no key".into()),
+        "" if answers.is_empty() => Err("no key".into()),
         _ => Ok((Command::Inventory, count)),
     }
 }
@@ -173,7 +184,7 @@ fn action_of(
         _ => ("", &rest[..]),
     };
     let Some(&key) = rest.last() else {
-        return no_key(prefix, count);
+        return no_key(prefix, count, answers);
     };
     if let Some(command) = after_m(prefix, key) {
         return Ok((command, count));

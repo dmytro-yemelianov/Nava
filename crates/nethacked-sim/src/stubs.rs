@@ -6,7 +6,6 @@ use crate::world::SimulationWorld;
 
 mod look;
 mod menus;
-mod walk;
 
 /// The names of the stubs entered, in order, each with the draws the tape had
 /// given when it was entered (feature `oracle`).

@@ -8,6 +8,7 @@ use nethacked_types::{Coord, Tile, COLNO, ROWNO};
 
 use super::{HeroPlight, ViewKey, Vision};
 use crate::actions::equipment::resolve_item_def;
+use crate::events::GameEvent;
 use crate::world::SimulationWorld;
 
 impl SimulationWorld {
@@ -37,28 +38,34 @@ impl SimulationWorld {
         }
     }
 
-    /// C `vision_recalc(0)` (vision.c): compute what the hero sees into
-    /// [`SimulationWorld::vision`].
-    // C: vision.c vision_recalc
+    /// [`Self::look_round`] for a world set up by hand, where nobody reads the lines.
     pub fn vision_recalc(&mut self) {
+        self.look_round(&mut Vec::new());
+    }
+
+    /// C `vision_recalc(0)` (vision.c): compute what the hero sees into
+    /// [`SimulationWorld::vision`], and tell of the monsters she notices.
+    // C: vision.c vision_recalc
+    pub(crate) fn look_round(&mut self, events: &mut Vec<GameEvent>) {
         self.vision.full_recalc = false;
         if self.in_mklev {
             return;
         }
         self.vision = self.view_from_here();
         self.see_sides(&self.vision.cansee.clone());
-        self.notice_all_mons(true, &mut Vec::new()); // vision.c:856
+        self.notice_all_mons(true, events);
     }
 
     /// C `vision_recalc(2)`: she sees nothing, and nothing sees her, until the next
     /// recalculation or the next change of what a view depends on.
     // C: vision.c vision_recalc
-    pub(crate) fn vision_blank(&mut self) {
+    pub(crate) fn vision_blank(&mut self, events: &mut Vec<GameEvent>) {
         self.vision = Vision {
             computed_for: Some(self.view_key()),
             glowing: self.moving_lights(),
             ..Vision::default()
         };
+        self.notice_all_mons(true, events);
     }
 
     /// C's `viz_array` as it is now, for [`Self::viz_array_stands`].
@@ -79,7 +86,6 @@ impl SimulationWorld {
     pub(crate) fn vision_recalc_due(&mut self) {
         self.vision = self.view_from_here();
         self.vision.full_recalc = true;
-        self.notice_all_mons(true, &mut Vec::new());
     }
 
     /// C `newsym` of each square the hero's step brings into view
@@ -279,7 +285,12 @@ impl SimulationWorld {
     /// in the order C calls `func` for them; a square straight above or below
     /// may come twice. Around the hero it is what she could see.
     // C: vision.c do_clear_area
-    pub fn do_clear_area(&mut self, center: Coord, range: usize) -> Vec<Coord> {
+    pub fn do_clear_area(
+        &mut self,
+        center: Coord,
+        range: usize,
+        events: &mut Vec<GameEvent>,
+    ) -> Vec<Coord> {
         if center != self.hero_coord() {
             let blocked = self.blocked(&self.blocking_things());
             let mut seen = Vec::new();
@@ -287,7 +298,7 @@ impl SimulationWorld {
             return seen;
         }
         if self.vision.full_recalc {
-            self.vision_recalc();
+            self.look_round(events);
         }
         let couldsee = self.view().couldsee;
         let circle = circle_squares(center, range);
@@ -297,9 +308,13 @@ impl SimulationWorld {
     /// `do_clear_area` round the hero for a `func` that C's `detecting` knows: vision doesn't
     /// pass through the water and the clouds of the planes, detection should.
     // C: vision.c do_clear_area; detect.c detecting
-    pub(crate) fn do_clear_area_detecting(&mut self, range: usize) -> Vec<Coord> {
+    pub(crate) fn do_clear_area_detecting(
+        &mut self,
+        range: usize,
+        events: &mut Vec<GameEvent>,
+    ) -> Vec<Coord> {
         let hero = self.hero_coord();
-        let seen = self.do_clear_area(hero, range);
+        let seen = self.do_clear_area(hero, range, events);
         match self.is_waterlevel() || self.is_airlevel() {
             true => circle_squares(hero, range).collect(),
             false => seen,

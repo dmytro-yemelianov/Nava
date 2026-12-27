@@ -21,7 +21,7 @@ use rand_chacha::ChaCha8Rng;
 use walk::{at, drop_at, give, grant, put_hero, room, set_trap, spawn, HERO};
 
 /// The traces of the card that agree to their end.
-const AGREE: [&str; 17] = [
+const AGREE: [&str; 18] = [
     "lava-drop",
     "water-acid",
     "water-crawl-out",
@@ -34,6 +34,7 @@ const AGREE: [&str; 17] = [
     "ice-walk",
     "lava-flood",
     "lava-resist",
+    "lava-boulder",
     "water-pack-burn",
     "ice-freeze",
     "ice-fire",
@@ -42,7 +43,6 @@ const AGREE: [&str; 17] = [
 ];
 
 const BONES: &str = "the death's can_make_bones rn2(1) (bones.c, M8)";
-const TIP: &str = "the tip that C gives once, svc.context.tips (M8)";
 const CUT: &str = "the trace ends inside the loop of start_melt_ice_timeout";
 
 const DRAW_1: &str = "C made 1 draws Rust did not";
@@ -50,8 +50,7 @@ const DRAW_1: &str = "C made 1 draws Rust did not";
 /// The other traces: exactly the commands that agree, a word of the difference
 /// that ends the replay, and who owns it.
 #[rustfmt::skip]
-const STOPS: [(&str, usize, &str, &str); 5] = [
-    ("lava-boulder", 2, "(Tip: use 'm' prefix", TIP),
+const STOPS: [(&str, usize, &str, &str); 4] = [
     ("water-drown", 3, DRAW_1, BONES),
     ("lava-walk-in", 0, DRAW_1, BONES),
     ("lava-sink", 13, DRAW_1, BONES),
@@ -327,7 +326,8 @@ fn a_push_into_water_and_over_lava() {
 #[test]
 fn a_step_beside_water_she_sees() {
     let mut w = beside(Tile::Pool);
-    w.level.memory.insert(east(), Default::default());
+    w.vision_recalc();
+    w.update_memory();
     let turn = w.scheduler.turn;
     let said = walk_east(&mut w);
     assert_eq!(said[0], "You avoid stepping into the pool of water.");

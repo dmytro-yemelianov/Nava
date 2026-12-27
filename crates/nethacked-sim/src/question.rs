@@ -34,9 +34,11 @@ mod call;
 mod candle;
 pub(crate) mod charge;
 mod climb;
+mod debug;
 mod direction;
 mod feature;
 mod getobj;
+mod help_dir;
 mod identify;
 mod items;
 mod lift;
@@ -58,6 +60,7 @@ mod trap;
 pub(crate) mod untrap;
 mod wish;
 mod wish_history;
+mod word;
 
 pub use crate::untrap::GetobjOk;
 pub use annotate::AnnotateQuestion;
@@ -71,6 +74,7 @@ pub use candle::CandleQuestion;
 pub use charge::ChargeQuestion;
 pub(crate) use charge::CHARGE;
 pub use climb::ClimbQuestion;
+pub use debug::DebugAsk;
 pub(crate) use direction::way_of;
 pub use direction::{Aim, DirectionQuestion};
 pub use feature::{FeatureAsked, FeatureQuestion};
@@ -100,6 +104,7 @@ pub use tip::{TipQuestion, TipStage};
 pub use trap::{TrapQuestion, TrapStage};
 pub use untrap::{UntrapQuestion, UntrapStage};
 pub use wish::{WishGiver, WishQuestion};
+pub use word::WholeWord;
 
 /// One offered object of a menu question.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -211,7 +216,7 @@ pub struct QuestionView {
 impl SimulationWorld {
     /// The question the hero must answer, if any.
     pub fn pending_question(&self) -> Option<QuestionView> {
-        Some(match self.pending.as_ref()? {
+        let view = match self.pending.as_ref()? {
             PendingQuestion::Lift(q) => q.view(),
             PendingQuestion::Identify(q) => q.view(),
             PendingQuestion::Wish(q) => q.view(),
@@ -240,7 +245,8 @@ impl SimulationWorld {
             PendingQuestion::Magic(q) => q.view(),
             PendingQuestion::Items(q) => q.view(),
             PendingQuestion::Pages(q) => q.view(),
-        })
+        };
+        Some(self.view_in_words(view))
     }
 
     /// The ordering rule of a pending question, ahead of any state change
@@ -301,6 +307,10 @@ impl SimulationWorld {
 
     /// The answer to the pending question, taken by the card's own file.
     pub(crate) fn take_answer(&mut self, reply: Reply) -> Vec<GameEvent> {
+        let reply = match self.word_as_reply(reply) {
+            Ok(reply) => reply,
+            Err(asked_again) => return asked_again,
+        };
         // the key that picked a square is kept aside for who wants it
         let reply = match reply {
             Reply::Pick(at, key) => {
@@ -311,6 +321,10 @@ impl SimulationWorld {
                 self.move_ctx.picked = Default::default();
                 Reply::Position(at)
             }
+            Reply::Text(key) => match self.helped_to_a_direction(&key) {
+                Some(events) => return events,
+                None => Reply::Text(key),
+            },
             reply => reply,
         };
         match self.pending {

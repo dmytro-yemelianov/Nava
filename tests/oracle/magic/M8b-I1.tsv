@@ -1,7 +1,7 @@
 i1-adjust	whole	3
 i1-autoquiver	whole	1
 i1-autoquiver-nothing	whole	1
-i1-autoquiver-off	stub help_dir	0
+i1-autoquiver-off	whole	1
 i1-disc-a	whole	2
 i1-disc-c	whole	2
 i1-disc-o	whole	2
@@ -13,7 +13,7 @@ i1-fixinv-adjust	whole	2
 i1-fixinv-off	whole	6
 i1-goldx	whole	3
 i1-goldx-off	whole	3
-i1-lootabc	differs Message	0
+i1-lootabc	whole	2
 i1-lootabc-look	stub dowhatis	0
 i1-lootabc-name	whole	1
 i1-lootabc-off	whole	2

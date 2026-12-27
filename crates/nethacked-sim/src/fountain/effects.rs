@@ -4,13 +4,13 @@ use nethacked_arena::ActorId;
 use nethacked_data::mondata::is_watch;
 use nethacked_data::{ItemKindId as K, MonsterSpeciesId as M};
 use nethacked_i18n::grammar::makeplural;
-use nethacked_i18n::{FountainLine as Line, Messages};
+use nethacked_i18n::{DebugLine, FountainLine as Line, Messages};
 use nethacked_types::{Coord, Tile};
 
 use crate::events::GameEvent;
 use crate::mon_types::MmFlags;
 use crate::mtrap::mintrapflags::NO_TRAP_FLAGS;
-use crate::question::WishGiver;
+use crate::question::{DebugAsk, WishGiver};
 use crate::sight::UTrapType;
 
 use crate::world::{say, SimulationWorld};
@@ -209,7 +209,19 @@ impl SimulationWorld {
             }
             return;
         }
-        // not modelled: "Dry up fountain?", which C asks a wizard (M8)
+        if isyou && self.wizard() {
+            return self.debug_asks(DebugLine::DryUpFountain, DebugAsk::DryUp { at });
+        }
+        self.fountain_dries_up(at, isyou, events);
+    }
+
+    // C: part of fountain.c dryup
+    pub(crate) fn fountain_dries_up(
+        &mut self,
+        at: Coord,
+        isyou: bool,
+        events: &mut Vec<GameEvent>,
+    ) {
         if self.cansee(at) {
             let cloud = self.shown_region(at).is_some() && self.cloud_at(at) == Some(false);
             if !cloud {
@@ -218,7 +230,7 @@ impl SimulationWorld {
         }
         // replace the fountain with ordinary floor
         self.set_levltyp(at, Tile::Room);
-        if hers_in_town {
+        if isyou && self.in_town(at) {
             self.angry_guards(false, events);
         }
     }

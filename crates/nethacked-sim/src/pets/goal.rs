@@ -253,7 +253,8 @@ impl SimulationWorld {
     pub fn wantdoor(&mut self, om: Coord) -> Option<Coord> {
         let hero = self.hero_coord();
         let mut best: Option<(Coord, i64)> = None;
-        for c in self.do_clear_area(om, 9) {
+        // she looks round only for what is round herself
+        for c in self.do_clear_area(om, 9, &mut Vec::new()) {
             let ndist = dist2(c, hero);
             if best.is_none_or(|(_, d)| d > ndist) {
                 best = Some((c, ndist));

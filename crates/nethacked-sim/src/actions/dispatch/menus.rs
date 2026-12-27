@@ -42,6 +42,7 @@ impl SimulationWorld {
             ActionAst::Repeat => self.do_repeat(events),
             ActionAst::HereMenu => self.doherecmdmenu(events),
             ActionAst::ThereMenu => self.dotherecmdmenu(events),
+            ActionAst::ExploreMode => self.enter_explore_mode(events),
             // taken apart before the dispatch
             other => debug_assert!(false, "{other:?} is not a command of a menu"),
         }

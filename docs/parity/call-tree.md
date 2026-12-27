@@ -10,22 +10,22 @@ Missing calls: observable (the callee or what it calls draws, prints or asks, so
 
 | Milestone of the file | Functions | Ported | Unported | Unported C lines | Missing calls: observable | silent |
 |---|---:|---:|---:|---:|---:|---:|
-| done | 3222 | 2777 | 445 | 11,986 | 177 | 764 |
+| done | 3222 | 2788 | 434 | 11,373 | 181 | 765 |
 | M6b | 338 | 320 | 18 | 541 | 3 | 59 |
 | M6c | 72 | 69 | 3 | 79 | 0 | 28 |
-| M8 | 214 | 111 | 103 | 4,171 | 18 | 52 |
-| ui | 1234 | 242 | 992 | 26,988 | 23 | 97 |
-| **all** | 5080 | 3519 | 1561 | 43,765 | 221 | 1000 |
+| M8 | 214 | 112 | 102 | 4,092 | 18 | 52 |
+| ui | 1234 | 242 | 992 | 26,988 | 24 | 97 |
+| **all** | 5080 | 3531 | 1549 | 43,073 | 226 | 1001 |
 
 ## The plan's tree (M8b)
 
-72 functions on the cards' **Ports** lines, 21 ported; 8 calls their Rust does not make and no marker excuses (0 observable, the rest silent; silent ones in italics); 74 unported functions they reach (1,433 C lines), 0 of them without an owner.
+72 functions on the cards' **Ports** lines, 27 ported; 10 calls their Rust does not make and no marker excuses (0 observable, the rest silent; silent ones in italics); 72 unported functions they reach (1,357 C lines), 0 of them without an owner.
 
 | Owner | Reached unported functions | C lines |
 |---|---:|---:|
 | M8 | 1 | 33 |
 | M8c | 1 | 59 |
-| interface | 72 | 1,341 |
+| interface | 70 | 1,265 |
 
 ### F1
 
@@ -93,11 +93,12 @@ Missing calls: observable (the callee or what it calls draws, prints or asks, so
 
 ### L3
 
-20 ports, 1 ported, 1 missing calls, 83 unported functions reached.
+20 ports, 3 ported, 2 missing calls, 82 unported functions reached.
 
 | Port | Missing calls |
 |---|---|
 | cmd.c `dotherecmdmenu` | *`isok`* |
+| cmd.c `key2extcmddesc` | *`movecmd`* |
 
 | Reached | Depth | From | C lines | Owner |
 |---|---:|---|---:|---|
@@ -139,7 +140,6 @@ Missing calls: observable (the callee or what it calls draws, prints or asks, so
 | cmd.c `dosh_core` | 1 | `doextlist` (table) | 15 | interface |
 | cmd.c `dosuspend_core` | 1 | `doextlist` (table) | 17 | interface |
 | cmd.c `dotoggleoption` | 1 | `doextlist` (table) | 9 | interface |
-| cmd.c `enter_explore_mode` | 1 | `doextlist` (table) | 32 | interface |
 | cmd.c `mcmd_addmenu` | 1 | `there_cmd_menu_common` | 11 | interface |
 | dig.c `wiz_debug_cmd_bury` | 1 | `doextlist` (table) | 33 | M8 |
 | end.c `done2` | 1 | `doextlist` (table) | 59 | M8c |
@@ -219,15 +219,15 @@ Missing calls: observable (the callee or what it calls draws, prints or asks, so
 
 ### W1
 
-1 ports, 0 ported, 0 missing calls, 1 unported functions reached.
-
-| Reached | Depth | From | C lines | Owner |
-|---|---:|---|---:|---|
-| cmd.c `show_direction_keys` | 1 | `help_dir` | 44 | interface |
+1 ports, 1 ported, 0 missing calls, 0 unported functions reached.
 
 ### W2
 
-3 ports, 0 ported, 0 missing calls, 0 unported functions reached.
+3 ports, 3 ported, 1 missing calls, 0 unported functions reached.
+
+| Port | Missing calls |
+|---|---|
+| do_wear.c `better_not_take_that_off` | *`u_safe_from_fatal_corpse`* |
 
 ### X1
 
@@ -248,9 +248,8 @@ Silent calls are in italics.
 | Port | Calls, missing in its Rust |
 |---|---|
 | allmain.c `moveloop_core` | *`on_level`* |
-| allmain.c `moveloop_preamble` | *`initrack`* |
+| allmain.c `moveloop_preamble` | *`initrack`*, `enter_explore_mode` |
 | allmain.c `regen_hp` | *`on_level`* |
-| allmain.c `welcome` | *`ugenocided`*, `hellish_smoke_mesg`, `print_level_annotation` |
 | apply.c `catch_lit` | *`shop_keeper`* |
 | apply.c `check_leash` | *`find_mid`* |
 | apply.c `could_pole_mon` | *`is_art`* |
@@ -316,8 +315,10 @@ Silent calls are in italics.
 | cmd.c `confdir` | `u_maybe_impaired` |
 | cmd.c `dotherecmdmenu` | *`isok`* |
 | cmd.c `getdir` | *`cmdq_add_key`*, *`dxdy_moveok`*, *`xytodir`* |
+| cmd.c `key2extcmddesc` | *`movecmd`* |
 | cmd.c `movecmd` | `dodown` (table), `doup` (table) |
 | cmd.c `reset_cmd_vars` | *`cmdq_clear`* |
+| cmd.c `reset_commands` | `dodown` (table), `dotypeinv` (callback), `doup` (table) |
 | cmd.c `rhack` | *`cmdq_peek`*, *`set_occupation`* |
 | cmd.c `set_occupation` | *`timed_occupation` (callback)* |
 | cmd.c `yn_function` | *`cmdq_add_key`* |
@@ -407,6 +408,7 @@ Silent calls are in italics.
 | do_wear.c `Helmet_on` | `curse` |
 | do_wear.c `accessory_or_armor_on` | *`Shield_on` (callback)*, *`Shirt_on` (callback)*, *`is_worn`*, `Armor_on` (callback), `Boots_on` (callback), `Cloak_on` (callback), `Gloves_on` (callback), `Helmet_on` (callback), `discover_object` |
 | do_wear.c `armor_or_accessory_off` | `remove_worn_item` |
+| do_wear.c `better_not_take_that_off` | *`u_safe_from_fatal_corpse`* |
 | do_wear.c `cancel_don` | *`Shield_on` (callback)*, *`Shirt_on` (callback)*, `Armor_on` (callback), `Boots_on` (callback), `Cloak_on` (callback), `Gloves_on` (callback), `Helmet_on` (callback) |
 | do_wear.c `canwearobj` | `silly_thing` |
 | do_wear.c `doffing` | `Armor_off` (callback), `Boots_off` (callback), `Cloak_off` (callback), `Gloves_off` (callback), `Helmet_off` (callback), `Shield_off` (callback), `Shirt_off` (callback) |
@@ -520,7 +522,7 @@ Silent calls are in italics.
 | hack.c `pooleffects` | *`is_pool_or_lava`*, *`on_level`* |
 | hack.c `spoteffects` | *`t_at`* |
 | hack.c `still_chewing` | *`assign_level`*, *`block_point`*, *`in_town`* |
-| hack.c `test_move` | *`cmdq_peek`*, *`is_pool_or_lava`*, *`passes_bars`*, `dokick` (callback) |
+| hack.c `test_move` | *`is_pool_or_lava`*, *`passes_bars`*, *`xytodir`*, `dokick` (callback) |
 | hack.c `u_rooted` | *`on_level`* |
 | hack.c `u_simple_floortyp` | *`is_waterwall`* |
 | hack.c `water_turbulence` | *`on_level`* |
@@ -731,7 +733,7 @@ Silent calls are in italics.
 | pickup.c `boh_loss` | `obj_extract_self` |
 | pickup.c `carry_count` | *`money_cnt`* |
 | pickup.c `do_boh_explosion` | `is_boh_item_gone`, `obj_extract_self` |
-| pickup.c `do_loot_cont` | *`u_have_forceable_weapon`*, `doforce` (callback) |
+| pickup.c `do_loot_cont` | `doforce` (callback) |
 | pickup.c `doloot_core` | *`nxtobj`*, *`sobj_at`* |
 | pickup.c `in_container` | *`sellobj_state`*, *`stop_timer`* |
 | pickup.c `lift_object` | *`carrying`* |
@@ -880,7 +882,7 @@ Silent calls are in italics.
 | steal.c `stealgold` | *`findgold`*, *`g_at`*, *`money_cnt`*, `obj_extract_self` |
 | steed.c `dismount_steed` | *`Mgender`*, *`is_art`* |
 | steed.c `landing_spot` | *`t_at`* |
-| steed.c `mount_steed` | *`Mgender`*, *`is_art`*, *`t_at`* |
+| steed.c `mount_steed` | *`Mgender`*, *`is_art`*, *`t_at`*, `heal_legs` |
 | steed.c `place_monster` | *`isok`* |
 | steed.c `use_saddle` | *`Mgender`* |
 | teleport.c `domagicportal` | *`on_level`* |
@@ -931,7 +933,6 @@ Silent calls are in italics.
 | trap.c `trapeffect_landmine` | *`sobj_at`* |
 | trap.c `trapeffect_pit` | *`In_quest`*, *`on_level`* |
 | trap.c `untrap` | *`t_at`* |
-| u_init.c `ini_inv` | *`dealloc_obj`* |
 | u_init.c `knows_class` | *`is_art`*, `knows_object` |
 | u_init.c `u_init_inventory_attrs` | `useupall` |
 | uhitm.c `do_attack` | *`noattacks`*, *`tended_shop`* |
@@ -973,6 +974,7 @@ Silent calls are in italics.
 | wield.c `setuwep` | *`is_art`* |
 | wizard.c `intervene` | *`on_level`* |
 | wizard.c `pick_nasty` | *`big_to_little`*, *`on_level`* |
+| wizcmds.c `wiz_wish` | `encumber_msg` |
 | worn.c `extract_from_minvent` | `obj_extract_self` |
 | worn.c `m_dowear_type` | *`is_art`* |
 | worn.c `mon_break_armor` | *`Mgender`* |
@@ -987,7 +989,7 @@ Silent calls are in italics.
 | zap.c `break_statue` | `obj_extract_self` |
 | zap.c `dobuzz` | *`on_level`*, *`xytodir`* |
 | zap.c `fracture_rock` | `obj_extract_self` |
-| zap.c `makewish` | *`on_level`* |
+| zap.c `makewish` | *`artifact_origin`*, *`on_level`*, *`wish_history_add`*, `readobjnam` |
 | zap.c `melt_ice` | *`t_at`* |
 | zap.c `montraits` | *`dmgtype`*, *`get_mtraits`*, *`neweshk`* |
 | zap.c `release_hold` | *`dmgtype_fromattack`*, *`sticks`* |

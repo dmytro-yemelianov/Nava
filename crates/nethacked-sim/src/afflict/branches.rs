@@ -7,6 +7,7 @@ use nethacked_data::mondata::{
     flaming, haseyes, is_demon, is_undead, is_were, noncorporeal, nonliving, slimeproof,
 };
 use nethacked_data::monsters::MonsterSpeciesId as Pm;
+use nethacked_data::props::intrinsic::FROMOUTSIDE;
 use nethacked_data::Prop;
 use nethacked_i18n::{Gait, Locale, Messages};
 use nethacked_types::{Attack, DamageType as D};
@@ -446,8 +447,9 @@ impl SimulationWorld {
         events: &mut Vec<GameEvent>,
     ) {
         let (hallu, locale) = (self.hallucination(), self.locale);
-        // not modelled: PermaBlind, the blind option (M8)
-        let eyeless = !self.youmonst_data().is_none_or(haseyes);
+        // C `PermaBlind`
+        let perma = self.uprop(Prop::Blinded).intrinsic & FROMOUTSIDE != 0;
+        let eyeless = perma || !self.youmonst_data().is_none_or(haseyes);
         let feeling = |w: &Self, twitch: bool| {
             if eyeless {
                 Messages::strange_feeling(hallu, locale).into()

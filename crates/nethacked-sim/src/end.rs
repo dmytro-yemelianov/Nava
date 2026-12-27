@@ -18,6 +18,7 @@ use crate::world::{KillerFormat, SimulationWorld};
 use crate::GameEvent;
 
 pub(crate) mod delayed;
+mod die;
 mod helpless;
 mod savelife;
 
@@ -248,22 +249,26 @@ impl SimulationWorld {
             }
             say(&mut events, Messages::still_genocided(self.locale));
         }
-        // C really_done: a death on the first move.
-        if self.scheduler.turn <= 1 && how < EndHow::Panicked {
-            let currency = self.currency(200);
-            say(
-                &mut events,
-                &Messages::do_not_pass_go(&currency, self.locale),
-            );
+        if !self.done_asks(how, &killer) {
+            self.done_for_good(how, killer, &mut events);
         }
-        self.really_done(how, killer, &mut events);
-        self.livelog_end();
         events
     }
 
-    /// How the game ended, once it has.
+    /// `really_done` with what the chronicle says of it.
+    fn done_for_good(&mut self, how: EndHow, killer: Killer, events: &mut Vec<GameEvent>) {
+        // C really_done: a death on the first move.
+        if self.scheduler.turn <= 1 && how < EndHow::Panicked {
+            let currency = self.currency(200);
+            say(events, &Messages::do_not_pass_go(&currency, self.locale));
+        }
+        self.really_done(how, killer, events);
+        self.livelog_end();
+    }
+
+    /// How the game ended, once it has; not while she is still asked "Die?".
     pub fn game_end(&self) -> Option<&GameEnd> {
-        self.ending.game.as_ref()
+        self.ending.game.as_ref().filter(|_| !self.asks_die())
     }
 
     /// The end as C's `formatkiller` tells it: "killed by a jackal".

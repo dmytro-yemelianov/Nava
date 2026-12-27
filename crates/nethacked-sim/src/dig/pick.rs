@@ -134,7 +134,6 @@ impl SimulationWorld {
     }
 
     /// `use_pick_axe2` in the plane of the map.
-    // not modelled: autodig, off, and the messages it leaves out (M8)
     // C: dig.c use_pick_axe2
     fn dig_sideways(
         &mut self,
@@ -192,10 +191,15 @@ impl SimulationWorld {
             self.swing_at_nothing(obj, at, (dx, dy), events);
             return;
         };
-        let level = self.dig_level();
+        let (level, here) = (self.dig_level(), self.hero_coord());
+        let (moves, autodig) = (self.scheduler.turn as i64, self.options.autodig);
         let digging = &mut self.carry.digging;
-        digging.quiet = false;
-        let word = if digging.pos != Some(at) || digging.level != level || digging.down {
+        // no messages of a repeated autodig, once she stands where she dug
+        let elsewhere = digging.pos != Some(at) || digging.level != level || digging.down;
+        let lately = (digging.lastdigtime..=digging.lastdigtime + 2).contains(&moves);
+        let rock = matches!(target, nethacked_i18n::DigTarget::Rock) && !digging.down;
+        digging.quiet = elsewhere && autodig && rock && digging.pos == Some(here) && lately;
+        let word = if elsewhere {
             (digging.down, digging.chew, digging.warned) = (false, false, false);
             (digging.pos, digging.level) = (Some(at), level);
             digging.effort = 0;
@@ -205,17 +209,20 @@ impl SimulationWorld {
         } else {
             "continue"
         };
-        say(events, &Messages::start_digging(word, target, loc));
-        self.set_digging(obj);
+        let quiet = digging.quiet;
+        if !quiet {
+            say(events, &Messages::start_digging(word, target, loc));
+        }
+        self.set_digging(obj, quiet);
     }
 
-    /// C `set_occupation(dig, verbing, 0)`, with `did_dig_msg` cleared: the
+    /// C `set_occupation(dig, verbing, 0)`, with `did_dig_msg`: the
     /// engine names the occupation, C passes the function.
     // C: dig.c dig
-    fn set_digging(&mut self, obj: ItemId) {
+    fn set_digging(&mut self, obj: ItemId, did_dig_msg: bool) {
         self.moveloop.occupation = Some(Occupation::Digging {
             chopping: !self.is_pick(obj),
-            did_dig_msg: false,
+            did_dig_msg,
         });
     }
 
@@ -376,6 +383,6 @@ impl SimulationWorld {
             self.shopdig(false, events);
             self.add_damage(here, SHOP_PIT_COST);
         }
-        self.set_digging(obj);
+        self.set_digging(obj, false);
     }
 }

@@ -138,6 +138,14 @@ impl MagicAsk {
         }
     }
 
+    /// Whether the line it waits for is the one key of C `getdir`.
+    pub fn asks_direction(&self) -> bool {
+        matches!(
+            self,
+            MagicAsk::MirrorDirection { .. } | MagicAsk::CastDirection { .. }
+        )
+    }
+
     /// Whether `reply` answers a question of this kind.
     fn takes(&self, reply: &Reply) -> bool {
         matches!(

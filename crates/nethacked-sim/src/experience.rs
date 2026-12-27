@@ -46,6 +46,10 @@ impl SimulationWorld {
         self.plight.uenpeak = pw as i32;
         // C u_init.c:999; at level 1 it says nothing (FROMOUTSIDE is set).
         self.adjabil_into(0, 1, &mut Vec::new());
+        // permanent blindness, unless the Eyes of the Overworld override it
+        if self.progress.history.roleplay.blind {
+            self.set_intrinsic(Prop::Blinded, FROMOUTSIDE);
+        }
         // roughly based on distribution in human population
         self.hero.uhandedness = match self.rn2(10) {
             0 => Handedness::Left,

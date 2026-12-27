@@ -89,7 +89,8 @@ impl SimulationWorld {
             if !(recalculated && self.vision.cansee.contains(c)) {
                 self.see_side(c);
             }
-            let (pile, disguise) = (piles.get(&c).copied(), disguises.get(&c));
+            let pile = piles.get(&c).copied().filter(|_| !self.covers_objects(c));
+            let disguise = disguises.get(&c);
             let saw = self.sight_of(c, pile, disguise.map(|(mon, _)| *mon));
             self.level.last_seen.insert(c, saw);
             if let Some(&(_, (glyph, posed))) = disguise {

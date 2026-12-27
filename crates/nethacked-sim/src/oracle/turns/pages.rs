@@ -40,6 +40,12 @@ pub(super) fn shows_a_page(group: &[String], menu: bool) -> bool {
     !menu && group.iter().any(|g| commands.contains(&g.as_str()))
 }
 
+/// Whether it is the first line of the window of `help_dir`.
+// C: cmd.c help_dir
+pub(super) fn helps_to_a_direction(line: &str) -> bool {
+    line.starts_with("cmdassist: Invalid direction") || line.starts_with("Valid direction keys")
+}
+
 /// Whether a window after the draw at `site` is a novel's passage.
 // C: files.c read_tribute, choose_passage
 pub(super) fn shows_a_passage(site: &str) -> bool {

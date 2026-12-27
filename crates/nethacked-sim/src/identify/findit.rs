@@ -33,7 +33,7 @@ impl SimulationWorld {
             return 0;
         }
         let mut found = Found::default();
-        for at in self.do_clear_area_detecting(BOLT_LIM as usize) {
+        for at in self.do_clear_area_detecting(BOLT_LIM as usize, events) {
             self.findone(at, &mut found, events);
         }
         let r = found.revealed;

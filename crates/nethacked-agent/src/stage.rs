@@ -417,7 +417,7 @@ fn add_item(w: &mut SimulationWorld, it: &StageItem) -> Result<ItemId, String> {
 /// `skills.slots`, or one skill's level with room and practice to advance.
 fn set_skill(w: &mut SimulationWorld, k: &str, v: &serde_json::Value) -> Result<(), String> {
     if k == "slots" {
-        w.hero.skills.available_slots = v.as_u64().unwrap_or(0) as u8;
+        w.hero.skills.available_slots = v.as_i64().unwrap_or(0) as i32;
         return Ok(());
     }
     let skill: Skill = crate::commands::m3::skill(k)?;

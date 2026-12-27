@@ -16,6 +16,7 @@ use super::{Draw, Trace, TraceEvent};
 use crate::events::GameEvent;
 use crate::mhitm_ad::MhitmData;
 use crate::mon_types::MAttk;
+use crate::options::PlayMode;
 use crate::world::SimulationWorld;
 
 /// One row: the staged world, what C did and what it left in `mhitm_data`.
@@ -193,6 +194,7 @@ pub fn load_mhitm_table() -> Vec<MhitmRow> {
 fn parse_rows(text: &str) -> Result<Vec<MhitmRow>, String> {
     let mut l = Loader::new(&Trace::default());
     l.timers = true; // the kit of O7 wrote every row
+    l.world.play_mode = PlayMode::Normal; // orcattack.h clears flags.debug around each call
     let (mut rows, mut part, mut row): (Vec<MhitmRow>, _, Option<MhitmRow>) =
         (Vec::new(), Part::Staging, None);
     for (n, raw) in text.lines().enumerate() {

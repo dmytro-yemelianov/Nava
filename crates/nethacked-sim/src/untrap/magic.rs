@@ -114,7 +114,7 @@ impl SimulationWorld {
             &Messages::hero_is_released(steed.as_deref(), from, loc),
         );
         self.reset_utrap(true, events); // might float up
-        self.vision_recalc(); // vision limits can change (pit escape)
+        self.look_round(events); // vision limits can change (pit escape)
     }
 
     /// C `closeholdingtrap(mon, noticed)`: a magic locking springs the bear

@@ -6,7 +6,7 @@ The port work left, derived from the C call graph: each cluster is a group of un
 
 ## How it is derived
 
-- **Graph.** 1664 mechanics functions. 1509 are ported (`rust_src` is not empty) and 8 more are c_logic's own draw, message and prompt primitives (`You`, `yn_function`, ...): both are fixed points that cut the graph. 147 unported functions remain, with 81 calls among them.
+- **Graph.** 1664 mechanics functions. 1510 are ported (`rust_src` is not empty) and 8 more are c_logic's own draw, message and prompt primitives (`You`, `yn_function`, ...): both are fixed points that cut the graph. 146 unported functions remain, with 81 calls among them.
 - **Clusters.** Strongly connected parts first: 0 with more than one function ( functions); a part above the slice size is cut by file, then into callee-first runs. Then a group called from one group only joins it; then groups that call each other in the same file join; then what is left of a file packs in source order, one milestone hint at a time. No merge goes above the slice size; a single function above it is a cluster of its own.
 - **Slice size.** The median engine slice of the M2, M3, M4, M5A, M5B, M5C, M6A, M6B, M6B, M6C, M7A, M7B, M7C, M8A and M8B plans (below): at most 14 functions and 847.5 C lines (`end - line`). Draws and messages are shown, not capped.
 - **Milestone.** Through the parity rows that cite a cluster's functions in their C column (the earliest open milestone among them; a row's milestone comes from the roadmap's exit criteria and scope, rules in the script). Else the roadmap's scope by file (the `.c` files the scope names, and those a ruled parity section names), else by area (`monsters` M5, `levelgen` M6c, `hero` M7). Else unassigned, with the first milestone that calls it.
@@ -208,8 +208,8 @@ Unassigned clusters are split by the first milestone that calls them, directly o
 | M7 Content breadth | 3 | 3 | 24 | 2 | 1 | 0 | 2 | 1 |
 | M8 Text, flavor and meta | 6 | 37 | 2137 | 4 | 31 | 2 | 4 | 0 |
 | unassigned, first called from M8 | 3 | 8 | 390 | 0 | 8 | 0 | 0 | 0 |
-| unassigned, first called from no milestone | 30 | 98 | 5558 | 31 | 150 | 0 | 0 | 0 |
-| all | 43 | 147 | 8185 | 37 | 192 | | | |
+| unassigned, first called from no milestone | 30 | 97 | 5527 | 31 | 144 | 0 | 0 | 0 |
+| all | 43 | 146 | 8154 | 37 | 186 | | | |
 
 ## Calls against the milestone order
 
@@ -259,7 +259,7 @@ Calls from a cluster into a cluster of a later milestone, or into an unassigned 
 
 ## Unassigned
 
-33 clusters, 106 functions, 5948 C lines, 31 draws, 158 messages.
+33 clusters, 105 functions, 5917 C lines, 31 draws, 152 messages.
 
 No parity row, scope file or area places these. *First called from* is the earliest milestone that calls one, directly or through other unassigned clusters; *Callers* are the clusters that call it from there.
 
@@ -270,7 +270,7 @@ No parity row, scope file or area places these. *First called from* is the earli
 | U-03 | coloratt.c: query_attr, query_color | 119 | 0 | 0 | M8 | M8-01 | - |
 | U-04 | do_wear.c: already_wearing2 | 3 | 0 | 1 | - | - | - |
 | U-05 | getpos.c: auto_describe, getpos_menu | 82 | 0 | 2 | - | - | - |
-| U-06 | cmd.c: can_do_extcmd, doextcmd, doextlist, extcmd_via_menu, enter_explore_mode, makemap_prepost, lookaround_known_room, dotoggleoption, handler_rebind_keys_add, handler_rebind_keys, handler_change_autocompletions, randomkey, rnd_extcmd_idx; wizcmds.c: wiz_makemap | 802 | 12 | 21 | - | - | flow-ui: # extended command; flow-ui: M-? list extended commands; flow-ui: #exploremode (M-X) |
+| U-06 | cmd.c: can_do_extcmd, doextcmd, doextlist, extcmd_via_menu, makemap_prepost, lookaround_known_room, dotoggleoption, handler_rebind_keys_add, handler_rebind_keys, handler_change_autocompletions, randomkey, rnd_extcmd_idx, yn_function_menu; wizcmds.c: wiz_makemap | 815 | 12 | 16 | - | - | flow-ui: # extended command; flow-ui: M-? list extended commands |
 | U-07 | bones.c: give_to_nearby_mon, can_make_bones, fix_ghostly_obj | 77 | 2 | 1 | - | - | - |
 | U-08 | version.c: check_version | 49 | 0 | 2 | - | - | - |
 | U-09 | pager.c: checkfile, do_supplemental_info, whatdoes_help | 386 | 0 | 4 | - | - | - |
@@ -284,7 +284,7 @@ No parity row, scope file or area places these. *First called from* is the earli
 | U-17 | symbols.c: do_symset | 190 | 0 | 3 | - | - | - |
 | U-18 | report.c: dobugreport | 10 | 0 | 1 | - | - | - |
 | U-19 | invent.c: ggetobj, doperminv, repopulate_perminvent, invdisp_nothing, sync_perminvent | 322 | 0 | 12 | - | - | - |
-| U-20 | cmd.c: yn_function_menu, dosuspend_core | 60 | 0 | 2 | - | - | - |
+| U-20 | cmd.c: dosuspend_core | 16 | 0 | 1 | - | - | - |
 | U-21 | end.c: fuzzer_savelife | 71 | 6 | 0 | - | - | - |
 | U-22 | restore.c: inven_inuse, restore_msghistory, restore_menu | 120 | 0 | 2 | - | - | - |
 | U-23 | pickup.c: simple_look, query_classes, is_boh_item_gone, traditional_loot | 177 | 1 | 3 | - | - | - |

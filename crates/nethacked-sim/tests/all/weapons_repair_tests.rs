@@ -6,6 +6,7 @@
 //! two-weapon and cockatrice texts.
 
 use nethacked_arena::{ActorId, ItemId, ItemLocation};
+use nethacked_core::Reply;
 use nethacked_data::{
     create_item_record, create_monster_record, CharacterConfig, ItemKindId as K, MonsterSpeciesId,
     RoleId, WornMask,
@@ -374,7 +375,8 @@ fn removing_gloves_while_wielding_a_cockatrice_corpse() {
     let corpse = cockatrice(&mut w);
     w.set_uwep(Some(corpse));
     let idx = index(&w, gloves);
-    let (said, _) = act(&mut w, ActionAst::TakeOff(idx));
+    act(&mut w, ActionAst::TakeOff(idx));
+    let (said, _) = act(&mut w, ActionAst::Answer(Reply::Text("yes".into())));
     let line = "You now wield a cockatrice corpse in your bare hands.".to_string();
     assert!(said.contains(&line), "{said:?}");
     let end = w.ending.game.as_ref().expect("stoned");

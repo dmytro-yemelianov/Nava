@@ -37,30 +37,42 @@ impl Messages {
         }
     }
 
-    /// C `do_genocide`'s prompt; `again` after a try that failed.
-    pub fn genocide_which_type(again: bool, locale: Locale) -> String {
+    /// C `do_genocide`'s prompt; `again`: after a try that failed, with `cmdassist` or not.
+    pub fn genocide_which_type(again: Option<bool>, locale: Locale) -> String {
         match (locale, again) {
-            (Locale::En, false) => "What type of monster do you want to genocide?".into(),
-            (Locale::En, true) => "What type of monster do you want to genocide? \
+            (Locale::En, None) => "What type of monster do you want to genocide?".into(),
+            (Locale::En, Some(true)) => "What type of monster do you want to genocide? \
                  [enter the name of a type of monster, or '?']"
                 .into(),
-            (Locale::Uk, false) => "Який вид монстрів ви хочете винищити?".into(),
-            (Locale::Uk, true) => "Який вид монстрів ви хочете винищити? \
+            (Locale::En, Some(false)) => "What type of monster do you want to genocide? \
+                 [enter '?' to see previous genocides]"
+                .into(),
+            (Locale::Uk, None) => "Який вид монстрів ви хочете винищити?".into(),
+            (Locale::Uk, Some(true)) => "Який вид монстрів ви хочете винищити? \
                  [введіть назву виду монстрів або '?']"
+                .into(),
+            (Locale::Uk, Some(false)) => "Який вид монстрів ви хочете винищити? \
+                 [введіть '?', щоб побачити попередні винищення]"
                 .into(),
         }
     }
 
     /// C `do_class_genocide`'s prompt.
-    pub fn genocide_which_class(again: bool, locale: Locale) -> String {
+    pub fn genocide_which_class(again: Option<bool>, locale: Locale) -> String {
         match (locale, again) {
-            (Locale::En, false) => "What class of monsters do you want to genocide?".into(),
-            (Locale::En, true) => "What class of monsters do you want to genocide? \
+            (Locale::En, None) => "What class of monsters do you want to genocide?".into(),
+            (Locale::En, Some(true)) => "What class of monsters do you want to genocide? \
                  [enter the symbol or name representing a class, or '?']"
                 .into(),
-            (Locale::Uk, false) => "Який клас монстрів ви хочете винищити?".into(),
-            (Locale::Uk, true) => "Який клас монстрів ви хочете винищити? \
+            (Locale::En, Some(false)) => "What class of monsters do you want to genocide? \
+                 [enter '?' to see previous genocides]"
+                .into(),
+            (Locale::Uk, None) => "Який клас монстрів ви хочете винищити?".into(),
+            (Locale::Uk, Some(true)) => "Який клас монстрів ви хочете винищити? \
                  [введіть символ чи назву класу або '?']"
+                .into(),
+            (Locale::Uk, Some(false)) => "Який клас монстрів ви хочете винищити? \
+                 [введіть '?', щоб побачити попередні винищення]"
                 .into(),
         }
     }

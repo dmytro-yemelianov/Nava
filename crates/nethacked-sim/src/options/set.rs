@@ -283,7 +283,7 @@ fn truth(value: &str) -> Option<bool> {
     }
 }
 
-// not modelled: what a change does besides: `update_rest_on_space` (W1),
+// not modelled: what a change does besides:
 // `a11y.msg_loc` of accessiblemsg (L2)
 // C: options.c optfn_boolean
 fn set_boolean(store: &mut Store, change: Change, out: &mut SetOutcome) -> bool {

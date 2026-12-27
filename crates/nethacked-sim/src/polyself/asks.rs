@@ -9,6 +9,7 @@ use nethacked_i18n::grammar::an;
 use nethacked_i18n::Messages;
 
 use crate::events::GameEvent;
+use crate::options::PARANOID_WERECHANGE;
 use crate::question::MagicAsk;
 use crate::world::{say, SimulationWorld};
 
@@ -132,6 +133,7 @@ impl SimulationWorld {
                 exercise: None,
             };
             self.ask_magic(ask, prompt, Vec::new());
+            self.in_whole_words(self.paranoid(PARANOID_WERECHANGE), false);
         } else if !self.monster_nearby() {
             self.become_beast(ulycn, events);
         }
@@ -157,6 +159,7 @@ impl SimulationWorld {
         if able && self.controllable_poly() {
             let prompt = Messages::remain_beast(self.locale).into();
             self.ask_magic(MagicAsk::RemainBeast, prompt, Vec::new());
+            self.in_whole_words(self.paranoid(PARANOID_WERECHANGE), false);
         } else {
             self.beast_form_ends(!able, events);
         }

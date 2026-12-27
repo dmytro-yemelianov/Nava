@@ -267,7 +267,6 @@ impl SimulationWorld {
     /// C `test_move(ux, uy, dx, dy, mode)` in the modes that only ask (`TEST_MOVE`,
     /// `TEST_TRAV`, `TEST_TRAP`): whether the hero at `from` may step by `(dx, dy)`.
     /// Travel (C `context.run` 8) avoids known traps and water; `TEST_TRAP` asks only that.
-    // not modelled: the option `autodig`, off, whose dig is `use_pick_axe2` (M8)
     // C: hack.c test_move
     pub(crate) fn test_move(
         &mut self,
@@ -364,8 +363,8 @@ impl SimulationWorld {
     /// Travel's squares to keep off (C `context.run == 8`): a trap she has seen, water or
     /// lava she knows of and would fall in.
     // C: hack.c test_move
-    fn travel_avoids(&self, to: Coord) -> bool {
-        if self.avoid_moving_on_trap(to, false) {
+    fn travel_avoids(&mut self, to: Coord) -> bool {
+        if self.trap_seen_at(to) {
             return true;
         }
         let tile = self.level.get_tile(to);

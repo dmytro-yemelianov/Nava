@@ -65,7 +65,7 @@ impl SimulationWorld {
             let level = prev_level(level); // drop skill one level
             tree.skills.insert(skill, level);
             // refund slots used for skill
-            tree.available_slots += slots_required(tree, skill);
+            tree.available_slots += i32::from(slots_required(tree, skill));
             // drain skill training to a value appropriate for new level
             let curradv = practice_needed_to_advance(level);
             let prevadv = practice_needed_to_advance(prev_level(level));

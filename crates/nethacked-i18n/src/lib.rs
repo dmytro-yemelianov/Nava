@@ -64,11 +64,11 @@ pub use equipment::{CannotLoot, Fixture, HornGift, LiftFrom, LootRow, SpillEnd, 
 pub use equipment::{LootAt, LootBack}; // #loot towards a direction
 pub use gait::Gait;
 pub use hero::{
-    ArtiBlow, BallLine, Brand, Candles, CantSetTrap, ChangeLine, Conveyed, DeadInside, DropsFrom,
-    EggBlow, Eyewear, FigurineLine, FigurineSet, FoodToolLine, FormLine, GlobLine, Glowing,
-    HatchedFrom, Hides, HolyDrink, InvokeLine, LightAt, MarkedLine, MbVerb, MealLine, MealRisk,
-    Nausea, NoSuchClass, PulledOutOf, Pushed, Sailor, Seared, Splash, StairPassage, StickyEscape,
-    Streak, Taste, TinLine, TinMeat, ToolLine, TrapWork, VomitLine, WontBeHeld,
+    ArtiBlow, BallLine, Brand, Candles, CantSetTrap, ChangeLine, Conveyed, DeadInside, DebugLine,
+    DropsFrom, EggBlow, Eyewear, FigurineLine, FigurineSet, FoodToolLine, FormLine, GlobLine,
+    Glowing, HatchedFrom, Hides, HolyDrink, InvokeLine, LightAt, MarkedLine, MbVerb, MealLine,
+    MealRisk, Nausea, NoSuchClass, PulledOutOf, Pushed, Sailor, Seared, Splash, StairPassage,
+    StickyEscape, Streak, Taste, TinLine, TinMeat, ToolLine, TrapWork, VomitLine, WontBeHeld,
 };
 pub use hero::{CantHide, GazeLine, HeroFound, Hiding, PowerLine}; // #monster
 pub use identifying::{GemGift, Reappears};
@@ -128,6 +128,7 @@ pub use monster_lines::{LevelSound, MonDoes, MonSays, VaultSound};
 pub use monster_lines::{LoreLine, Telling};
 pub use monster_lines::{MonLeavesBy, SurfaceBy, TeleLack};
 pub use monster_lines::{MonSelfTouch, SelfTouch, Warmth};
+pub use monster_lines::{MovedWhere, Tip, WallLine}; // `mention_walls`, the tips (M8b W1)
 pub use monster_lines::{OverviewFeatures, OverviewNote, OverviewWay}; // the overview (V1)
 pub use monster_lines::{PlayMode, Riff, ShakenPlace, Topples}; // music (U1)
 pub use monster_lines::{Plucks, RiderLine}; // a rider
@@ -1016,7 +1017,7 @@ impl Messages {
     }
 
     /// C `test_move` (hack.c:1147): "You can't move diagonally into an intact
-    /// doorway." Shown under water; elsewhere C needs `mention_walls`, off.
+    /// doorway." Shown under water; elsewhere with `mention_walls`.
     pub fn no_diagonal_into_doorway(locale: Locale) -> &'static str {
         match locale {
             Locale::En => "You can't move diagonally into an intact doorway.",
@@ -1025,7 +1026,7 @@ impl Messages {
     }
 
     /// C `test_move` (hack.c:1212): "You can't move diagonally out of an intact
-    /// doorway." Not shown yet: C needs `mention_walls`, which the engine lacks.
+    /// doorway." A line of `mention_walls`.
     pub fn no_diagonal_out_of_doorway(locale: Locale) -> &'static str {
         match locale {
             Locale::En => "You can't move diagonally out of an intact doorway.",

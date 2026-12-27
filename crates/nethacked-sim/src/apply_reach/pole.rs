@@ -85,10 +85,9 @@ impl SimulationWorld {
                 continue;
             }
             let glyph = self.glyph_at(at);
-            // flags.confirm is on
             let spared = |m: ActorId| {
                 let m = &self.arena.actors[m];
-                tame(m) || m.is_peaceful
+                tame(m) || (m.is_peaceful && self.options.confirm)
             };
             if !impaired && matches!(glyph, Shown::Monster(_)) && self.m_at(at).is_some_and(spared)
             {

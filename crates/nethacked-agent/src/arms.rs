@@ -9,6 +9,7 @@ use nethacked_arena::ItemId;
 use nethacked_core::engraving::EngravingMedium;
 use nethacked_data::{ItemKindId as K, WornMask};
 use nethacked_i18n::{Locale, Messages};
+use nethacked_sim::options::{PARANOID_CONFIRM, PARANOID_PRAY, PARANOID_REMOVE};
 use nethacked_sim::{ActionAst, GoldUse, SimulationWorld};
 use nethacked_types::{Coord, Direction, ItemClass, Tile};
 
@@ -21,6 +22,7 @@ use crate::getobj::{ask_item, carried, carried_ids, Answers, Fit, ItemPick, Item
 use crate::menus::{heading, line, MenuAsk};
 use crate::session::AgentSession;
 
+mod agree;
 mod enhance;
 mod feature;
 mod loot;
@@ -34,6 +36,7 @@ mod typeinv;
 mod weapons;
 mod worn;
 
+pub(crate) use agree::agreed;
 pub(crate) use enhance::skill_lines;
 pub(crate) use weapons::fired;
 
@@ -69,6 +72,7 @@ fn menu_command(cmd: &Command) -> Option<ActionAst> {
         Command::Itemmenu(index) => ActionAst::ItemMenu(index),
         Command::Herecmdmenu => ActionAst::HereMenu,
         Command::Therecmdmenu => ActionAst::ThereMenu,
+        Command::ExploreMode => ActionAst::ExploreMode,
         _ => return None,
     })
 }
@@ -249,8 +253,8 @@ impl AgentSession {
     }
 
     // C: do_wear.c dotakeoff, doremring -> armor_or_accessory_off. C asks
-    // only when not exactly one armor piece (`T`) or accessory (`R`) is
-    // worn (count_worn_stuff).
+    // when not exactly one armor piece (`T`) or accessory (`R`) is
+    // worn (count_worn_stuff), and always under `paranoid_confirm:Remove`.
     fn take_off(&self, accessory: bool, answers: &mut Answers) -> Arm {
         let w = self.world();
         let (armor, accessories) = w.count_worn_stuff();
@@ -267,7 +271,7 @@ impl AgentSession {
         };
         let ids = carried_ids(w);
         let index = match only.as_slice() {
-            [id] => ids.iter().position(|c| c == id),
+            [id] if !w.paranoid(PARANOID_REMOVE) => ids.iter().position(|c| c == id),
             _ => self.pick_or_gold(cmd, q, answers)?,
         };
         let Some(index) = index.filter(|i| is_worn(w, ids[*i])) else {
@@ -391,9 +395,13 @@ fn magic_arm(w: &SimulationWorld, cmd: Command, answers: &mut Answers) -> Arm {
     }
 }
 
-// C: pray.c dopray (prayconfirm is on by default)
+// C: pray.c dopray
 fn pray(w: &SimulationWorld, answers: &mut Answers) -> Arm {
-    confirmed(w, "pray", Messages::pray_confirm, ActionAst::Pray, answers)
+    if w.paranoid(PARANOID_PRAY) {
+        let whole = w.paranoid(PARANOID_CONFIRM);
+        agreed(w, "pray", Messages::pray_confirm, whole, answers)?;
+    }
+    Ok(Plan::Act(ActionAst::Pray))
 }
 
 /// A kick needs no direction from the saddle: it is the steed's, if she says so.
@@ -414,17 +422,8 @@ fn confirmed(
     action: ActionAst,
     answers: &mut Answers,
 ) -> Arm {
-    match answers.take() {
-        None => Err(Reply::Ask(Prompt {
-            id: format!("yn_function:{id}"),
-            text: query(w.locale).into(),
-            kind: PromptKind::YesNo {
-                choices: "yn".into(),
-            },
-        })),
-        Some(Answer::YesNo('y')) => Ok(Plan::Act(action)),
-        Some(_) => Err(refuse("")),
-    }
+    agreed(w, id, query, false, answers)?;
+    Ok(Plan::Act(action))
 }
 
 // C: spell.c docast -> getspell; the engine asks where the spell goes

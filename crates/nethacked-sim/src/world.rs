@@ -370,6 +370,9 @@ impl SimulationWorld {
     /// Set active locale for game event text and logging.
     pub fn set_locale(&mut self, locale: nethacked_types::Locale) {
         self.locale = locale;
+        if self.rerolling() {
+            self.reroll_menu();
+        }
     }
 
     /// Retrieve active locale.

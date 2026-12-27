@@ -148,6 +148,7 @@ impl SimulationWorld {
     /// What follows the empty world: the first level, the pet and the hero's things.
     // C: allmain.c newgame
     fn newgame(&mut self, player_id: ActorId, config: &CharacterConfig) {
+        self.notice_mon_off();
         self.role_init();
         self.init_umonster();
         self.newgame_level(player_id);
@@ -155,7 +156,19 @@ impl SimulationWorld {
         self.makedog(config.pettype, &mut Vec::new()); // C allmain.c:814
         self.scheduler.turn = 1;
         self.u_init_inventory_attrs();
+        if self.progress.history.roleplay.reroll {
+            return self.reroll_menu(); // its answer goes on
+        }
+        self.newgame_goes_on();
+    }
+
+    /// `newgame` once the hero is as she stays.
+    // C: allmain.c newgame
+    pub(crate) fn newgame_goes_on(&mut self) {
         self.u_init_skills_discoveries();
+        if self.options.legacy {
+            self.tell_legend();
+        }
         self.newgame_end();
         self.chronicle_of_a_new_game(); // C welcome, allmain.c:918
         self.moveloop_preamble();

@@ -104,6 +104,25 @@ pub struct MoveContext {
     /// to (a trap that asks where to go), until the answer pays that energy.
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub umoved: bool,
+    /// C `svc.context.tips`: a bit for each [`crate::tips::Tip`] told.
+    #[serde(skip_serializing_if = "super::is_zero_u32")]
+    pub tips: u32,
+    /// C `a11y.mon_notices_blocked`: she notices no monster while it is not 0.
+    #[serde(skip)]
+    pub mon_notices_blocked: u32,
+    /// The new game has not told yet of the monsters she sees first.
+    #[serde(skip)]
+    pub first_look: bool,
+    /// The legend a new game opens with (C `com_pager("legacy")`), once it has begun.
+    #[serde(skip)]
+    pub legend: Vec<String>,
+    /// C `ga.already_found_flag` and `gd.did_nothing_flag`: `cmd_safety_prevention` told of
+    /// the prefix, for a search and for a rest (never saved).
+    #[serde(skip)]
+    pub prefix_told: [bool; 2],
+    /// The pending question wants a whole word (cmd.c `paranoid_ynq`).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub word: Option<crate::question::WholeWord>,
     /// What the hero was told last of the ground, and of what lies on it.
     #[serde(skip)]
     pub told: GroundTold,

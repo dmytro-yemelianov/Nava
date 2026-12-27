@@ -53,9 +53,19 @@ impl SimulationWorld {
             return;
         }
         // not modelled: the menus (query_category, query_objlist); the agent picks what is worn (A1)
-        for obj in picked {
+        self.select_all_off(picked, events);
+    }
+
+    /// `menu_remarm`'s choice, then the start of the taking off. Gloves she is
+    /// asked about hold the rest until the answer.
+    // C: do_wear.c menu_remarm, doddoremarm
+    pub(super) fn select_all_off(&mut self, picked: &[ItemId], events: &mut Vec<GameEvent>) {
+        for (i, obj) in picked.iter().enumerate() {
             if self.worn.owornmask(*obj).bits() != 0 {
                 self.select_off(*obj, events);
+            }
+            if self.gloves_wait_with(&picked[i + 1..]) {
+                return;
             }
         }
         let mask = self.worn.takeoff.mask;

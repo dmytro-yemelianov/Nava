@@ -29,7 +29,8 @@ impl SimulationWorld {
             say(events, Messages::enough_tries(self.locale));
             return;
         }
-        let prompt = Messages::genocide_which_class(tries > 0, self.locale);
+        let again = (tries > 0).then_some(self.options.cmdassist);
+        let prompt = Messages::genocide_which_class(again, self.locale);
         let rows = scroll.map(|id| self.scroll_row(id));
         let ask = ItemsAsk::GenocideClass { tries };
         self.ask_items(ask, prompt, rows.into_iter().collect());

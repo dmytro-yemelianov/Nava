@@ -278,7 +278,7 @@ impl SimulationWorld {
         let view = self.monster_view(mon);
         if vismon {
             say(events, &Messages::mon_reads(&view, &onambuf, self.locale));
-        } else {
+        } else if self.you_hear().is_some() {
             let who = self.reader_heard(mon);
             let confused = self.arena.actors[mon].mon.mconf;
             let how = self.hearing();
@@ -334,7 +334,7 @@ impl SimulationWorld {
             let view = self.monster_view(mon);
             let potion = self.singular_observe(obj, &objnam::doname);
             say(events, &Messages::mon_drinks(&view, &potion, self.locale));
-        } else if !self.deaf() {
+        } else if !self.deaf() && self.you_hear().is_some() {
             let line = Messages::you_hear_chugging(self.hearing(), self.locale);
             say(events, &line);
         }

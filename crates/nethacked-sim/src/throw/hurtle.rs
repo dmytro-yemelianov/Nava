@@ -162,7 +162,7 @@ impl SimulationWorld {
         };
         self.u_on_newpos(at);
         self.earth_sense(events);
-        self.vision_recalc();
+        self.look_round(events);
         if self.level.get_tile(u) != self.level.get_tile(at) {
             self.switch_terrain(events);
         }
@@ -422,7 +422,7 @@ impl SimulationWorld {
                 // steed is hurtling, move hero which will also move steed
                 self.plight.set_u0(self.hero_coord());
                 self.u_on_newpos(at);
-                self.vision_recalc();
+                self.look_round(events);
             }
             self.set_apparxy(mon);
             if self.level.get_tile(at).is_waterwall() {

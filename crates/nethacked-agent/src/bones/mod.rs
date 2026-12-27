@@ -20,6 +20,8 @@ use nethacked_types::GraveRecord;
 
 /// Synchronizes bones on hero demise: extracts dead hero data, corrupts equipment,
 /// uploads payload to the networked bones server, and returns the generated headstone memorial.
+// not modelled: the end of a game does not come here, so the debug mode is not asked "Save
+// bones?" (end.c really_done, `paranoid_confirmation:bones`) (M8c)
 pub fn sync_bones_on_death(
     world: &mut SimulationWorld,
     client: &BonesClient,

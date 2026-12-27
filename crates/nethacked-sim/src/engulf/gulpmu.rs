@@ -119,7 +119,7 @@ impl SimulationWorld {
             return Some(if dead { MAttk::AGR_DIED } else { MAttk::MISS });
         }
         self.plight.uswallow = true;
-        self.vision_recalc(); // C vision_recalc(2): she sees nothing in here
+        self.look_round(events); // C vision_recalc(2): she sees nothing in here
         self.plight.uswldtim = self.gulp_time(mon, mattk);
         if !lit {
             for otmp in self.invent() {

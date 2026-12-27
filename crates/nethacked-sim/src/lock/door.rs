@@ -14,6 +14,8 @@ use super::DID_NOTHING;
 use crate::attributes::Attr;
 use crate::events::GameEvent;
 use crate::monmove::isok;
+use crate::options::{AUTOUNLOCK_APPLY_KEY, AUTOUNLOCK_KICK};
+use crate::question::LockStage;
 use crate::sight::UTrapType;
 use crate::world::{say, SimulationWorld};
 
@@ -73,7 +75,7 @@ impl SimulationWorld {
     }
 
     /// C `Confusion || Stunned`.
-    fn dizzy(&self) -> bool {
+    pub(crate) fn dizzy(&self) -> bool {
         self.confusion() || self.stunned()
     }
 
@@ -106,8 +108,7 @@ impl SimulationWorld {
     }
 
     /// C `doopen_indir(x, y)`: she opens the door at `at`; whether it took
-    /// time. A locked door asks for her key (autounlock).
-    // not modelled: the kick of autounlock (M8);
+    /// time. A locked door asks for her key, or whether she kicks it (autounlock).
     // `newsym` of the door, which shows nothing new here: the map of a hero who
     // sees is drawn after each of her moves, and a blind one learns nothing
     // C: lock.c doopen_indir
@@ -159,10 +160,17 @@ impl SimulationWorld {
         let locked = trapped || state == DoorState::Locked;
         let named = if locked { DoorState::Locked } else { state };
         say(events, Messages::this_door(named, loc));
-        match self.autokey(true).filter(|_| locked) {
-            Some(tool) => self.pick_lock(tool, at, None, events) != DID_NOTHING,
-            None => res,
+        let how = if locked { self.options.autounlock } else { 0 };
+        let by_key = how & AUTOUNLOCK_APPLY_KEY != 0;
+        if let Some(tool) = by_key.then(|| self.autokey(true)).flatten() {
+            return self.pick_lock(tool, at, None, events) != DID_NOTHING;
         }
+        // kicking is different when mounted
+        if how & AUTOUNLOCK_KICK != 0 && self.usteed().is_none() {
+            self.ask_lock(Messages::kick_it(loc).into(), LockStage::Kick { at });
+            return false; // no time until the canned kick takes place
+        }
+        res
     }
 
     /// C `container_at(x, y, FALSE)`: whether a container lies there.

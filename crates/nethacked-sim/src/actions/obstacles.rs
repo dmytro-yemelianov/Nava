@@ -1,10 +1,11 @@
 //! What stands in the way of the hero's step in C `test_move` (hack.c): a
 //! boulder, rock, a wall, iron bars or a closed door.
 
-use nethacked_arena::{ActorId, MApType};
+use nethacked_arena::{ActorId, ItemId, MApType};
 use nethacked_data::mondata::amorphous;
+use nethacked_data::symbols::cmap::S_stone;
 use nethacked_data::Prop;
-use nethacked_i18n::Messages;
+use nethacked_i18n::{Messages, WallLine};
 use nethacked_types::{BranchId, Coord, DoorState, Tile};
 
 use crate::events::GameEvent;
@@ -49,7 +50,6 @@ impl SimulationWorld {
     /// `test_move`'s boulder (hack.c:1217): a runner who sees it stops unless
     /// she could move onto it, any other pushes it ([`Self::moverock`]).
     /// Whether she goes on.
-    // not modelled: the message of `mention_walls`, off (M8)
     // C: hack.c test_move
     pub(super) fn passes_boulder(&mut self, at: Coord, events: &mut Vec<GameEvent>) -> bool {
         let free = self.passes_walls() && !self.sokoban_rules();
@@ -60,6 +60,7 @@ impl SimulationWorld {
             && !(self.blind() || self.hallucination())
             && !self.could_move_onto_boulder(at)
         {
+            self.mention_wall(WallLine::Boulder, events);
             return false;
         }
         // tunneling monsters will chew before pushing
@@ -73,8 +74,6 @@ impl SimulationWorld {
     }
 
     /// `test_move`'s rock, wall or iron bars at `to`: whether she passes.
-    // not modelled: the options `autodig` and `mention_walls`, both off, with the lines "You
-    // cannot pass through the bars." and "It's %s." of the latter (M8)
     // C: hack.c test_move
     pub(super) fn passes_obstacle(&mut self, to: Coord, events: &mut Vec<GameEvent>) -> bool {
         if self.blind() {
@@ -92,25 +91,58 @@ impl SimulationWorld {
             if self.chews_bars() && self.still_chewing(to, events) {
                 return false;
             }
-            return passes || self.youmonst_data().is_some_and(passes_bars);
+            let through = passes || self.youmonst_data().is_some_and(passes_bars);
+            if !through {
+                self.mention_wall(WallLine::Bars, events);
+            }
+            return through;
         }
         if self.chews_rock() {
             return !self.still_chewing(to, events); // eat the rock
+        }
+        if let Some(pick) = self.autodig_tool() {
+            // the dig is an occupation: the step itself takes no time
+            let here = self.hero_coord();
+            let way = (to.x as i32 - here.x as i32, to.y as i32 - here.y as i32);
+            self.use_pick_axe2(pick, (way.0, way.1, 0), events);
+            return false;
         }
         if self.is_db_wall(to) {
             say(events, Messages::drawbridge_is_up(self.locale));
         } else if passes && self.current_branch == BranchId::Sokoban {
             // the restriction stays even after the puzzle is solved
             say(events, Messages::sokoban_walls_resist(self.locale));
+        } else if self.options.mention_walls {
+            let sym = self.terrain_sym(to);
+            if sym == S_stone {
+                self.mention_wall(WallLine::SolidStone, events);
+            } else {
+                let what = nethacked_data::symbols::MAP_SYMS[sym].explain;
+                say(events, &Messages::it_is_a(what, self.locale));
+            }
         }
         false
+    }
+
+    /// `line`, with the option `mention_walls`.
+    // C: hack.c test_move, lookaround
+    pub(crate) fn mention_wall(&self, line: WallLine, events: &mut Vec<GameEvent>) {
+        if self.options.mention_walls {
+            say(events, line.text(self.locale));
+        }
+    }
+
+    /// The pick she wields, which `autodig` puts to the rock she walks into.
+    // C: hack.c test_move
+    pub(crate) fn autodig_tool(&self) -> Option<ItemId> {
+        let walks = self.options.autodig && self.move_ctx.run == 0 && !self.move_ctx.nopick;
+        self.worn.uwep.filter(|&w| walks && self.is_pick(w))
     }
 
     /// C `test_move`'s closed door for a step: the hero tries to open it
     /// (`doopen_indir`), which takes no time (C `context.move = (ux != u.ux
     /// || uy != u.uy)`); confused, stunned or fumbling, straight at it, she
     /// bumps into it (and spends the move) if impaired, else is told so.
-    // not modelled: the option `autoopen`, on (M8)
     // C: hack.c test_move
     pub(super) fn closed_door_in_the_way(
         &mut self,
@@ -149,16 +181,8 @@ impl SimulationWorld {
         if self.youmonst_data().is_some_and(amorphous) {
             say(&mut events, Messages::ooze_under_door(false, self.locale));
         }
-        if self.move_ctx.run == 0 && !confused && !stunned && !fumbling {
-            _ = self.doopen_indir(to, &mut events);
-            // the answer about her key takes no time either
-            if let Some(PendingQuestion::Lock(q)) = &mut self.pending {
-                q.moving = true;
-            }
-            let still = |s: &DoorState| matches!(s, DoorState::Closed | DoorState::Locked);
-            if matches!(self.level.get_tile(to), Tile::Door { state, .. } if still(state)) {
-                self.nomul();
-            }
+        if self.options.autoopen && self.move_ctx.run == 0 && !confused && !stunned && !fumbling {
+            self.walks_into_a_door(to, &mut events);
             return events;
         }
         if from.x == to.x || from.y == to.y {
@@ -170,5 +194,21 @@ impl SimulationWorld {
         }
         self.nomul();
         events
+    }
+
+    /// The option `autoopen`: she opens the door she walks into.
+    // C: part of hack.c test_move
+    fn walks_into_a_door(&mut self, to: Coord, events: &mut Vec<GameEvent>) {
+        _ = self.doopen_indir(to, events);
+        // the answer about her key takes no time either
+        match &mut self.pending {
+            Some(PendingQuestion::Lock(q)) => q.moving = true,
+            Some(PendingQuestion::Untrap(q)) => q.moving = true,
+            _ => {}
+        }
+        let still = |s: &DoorState| matches!(s, DoorState::Closed | DoorState::Locked);
+        if matches!(self.level.get_tile(to), Tile::Door { state, .. } if still(state)) {
+            self.nomul();
+        }
     }
 }

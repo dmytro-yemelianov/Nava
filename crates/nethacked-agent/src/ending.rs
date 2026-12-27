@@ -8,9 +8,11 @@
 
 use nethacked_data::roles::race_stats;
 use nethacked_i18n::Messages;
+use nethacked_sim::options::PARANOID_QUIT;
 use nethacked_sim::{is_fake_amulet, is_real_amulet, EndHow, GameEnd, Killer, SimulationWorld};
 use nethacked_types::{Alignment, Locale};
 
+use crate::arms::agreed;
 use crate::command::{
     refuse, Answer, EndSummary, MenuItem, MenuMode, Plan, Prompt, PromptKind, Reply,
 };
@@ -93,15 +95,10 @@ impl AgentSession {
         if self.world().game_end().is_some() {
             return Err(refuse(""));
         }
-        match answers.take() {
-            None => Err(yes_no(
-                "yn_function:quit",
-                Messages::really_quit(self.world().locale),
-                "yn",
-            )),
-            Some(Answer::YesNo('y')) => Ok(Plan::Quit),
-            Some(_) => Err(refuse("")),
-        }
+        let w = self.world();
+        let whole = w.paranoid(PARANOID_QUIT);
+        agreed(w, "quit", Messages::really_quit, whole, answers)?;
+        Ok(Plan::Quit)
     }
 
     /// C `done(QUIT)`: the game ends where it stands; no time passes.

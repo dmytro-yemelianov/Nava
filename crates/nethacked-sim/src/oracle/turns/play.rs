@@ -15,6 +15,7 @@ use super::keys::Command;
 use super::pages::{compared, lines_of};
 use super::replies::{self, without_debug};
 use super::{list_keys, magic_keys, setup};
+use crate::end::{EndHow, Killer};
 use crate::events::GameEvent;
 use crate::polyself::POLY_CONTROLLED;
 use crate::world::{say, SimulationWorld};
@@ -34,7 +35,7 @@ fn answered_here(
     match command {
         Command::Look => {
             // C: invent.c dolook
-            let start = actual.begin_hero_action();
+            let start = actual.begin_hero_action(&mut events);
             actual.look_here(0, Default::default(), &mut events);
             if actual.blind() {
                 actual.scheduler.hero_act(NORMAL_SPEED); // she feels about her
@@ -62,13 +63,43 @@ fn answered_here(
             let line = actual.refuses_m(name).unwrap_or_default();
             say(&mut events, &line);
         }
+        _ => return answered_by_rules(actual, command),
+    }
+    Some(events)
+}
+
+/// The events of a command that the engine's rules answer at once: of the debug mode, or refused
+/// before it takes a turn.
+fn answered_by_rules(actual: &mut SimulationWorld, command: &Command) -> Option<Vec<GameEvent>> {
+    let mut events = Vec::new();
+    match command {
         Command::WizKill(squares) => list_keys::slay(actual, squares, &mut events),
         Command::FireNothing => {
             events = actual.step_player_action(ActionAst::Fire(Direction::None));
             say(&mut events, Messages::never_mind(actual.locale)); // C: invent.c getobj
         }
+        // the agent says the line before it asks what to fire
+        // C: dothrow.c dofire
+        Command::Act(refill @ ActionAst::FireRefill { .. }) => {
+            say(&mut events, Messages::have_no_ammunition(actual.locale));
+            events.extend(actual.step_player_action(refill.clone()));
+        }
         Command::WizDetect => {
             actual.findit(&mut events);
+        }
+        // C: wizcmds.c wiz_kill
+        Command::WizKillSelf => {
+            let own = Killer::by("his own player");
+            events.extend(actual.end_game(EndHow::Died, own));
+        }
+        Command::Unknown(text) => events.push(GameEvent::LogMessage { text: text.clone() }),
+        Command::NoDirection { keys, trap, then } => {
+            for key in keys {
+                actual.no_direction(key, *trap, &mut events);
+            }
+            if let Some(action) = then {
+                events.extend(actual.step_player_action(action.clone()));
+            }
         }
         Command::ToAstral => return Some(magic_keys::to_astral(actual)),
         // C: wizcmds.c wiz_level_change
@@ -118,7 +149,7 @@ fn step(
             None
         }
         Command::WizCast(otyp) => {
-            let start = actual.begin_hero_action();
+            let start = actual.begin_hero_action(&mut events);
             if actual.dowizcast(otyp, &mut events) {
                 actual.scheduler.hero_act(NORMAL_SPEED);
             }
@@ -177,7 +208,7 @@ pub(super) fn play(
         Err(p) => {
             let d = super::super::compare::unwound(p);
             // C's draws after its `Die?` were dropped, the engine's stay
-            let over = d.text.ends_with("C: no draw left") && actual.game_end().is_some();
+            let over = d.text.ends_with("C: no draw left") && actual.ending.game.is_some();
             return (!over || !touched.outlived).then(|| (None, d.kind, d.text, stub(actual)));
         }
     };
@@ -191,7 +222,7 @@ pub(super) fn play(
     let lines: Vec<_> = lines.collect();
     let lines = lines.iter().map(|l| l.trim_end()).filter(|l| compared(l));
     let mut rust: Vec<&str> = lines.collect();
-    let dead = actual.game_end().is_some();
+    let dead = actual.ending.game.is_some();
     if dead && touched.outlived {
         rust.truncate(msgs.len()); // C's `really_done` did not run
     }
@@ -202,6 +233,9 @@ pub(super) fn play(
     if rust != c.collect::<Vec<_>>() {
         let text = format!("C {msgs:?}, Rust {rust:?}");
         return Some((None, DiffKind::Message, text, stub));
+    }
+    if touched.asked && actual.pending.is_some() {
+        return None;
     }
     if touched.outlived && !dead {
         let text = "C's hero dies in this command (Die?), Rust's lives on";

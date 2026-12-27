@@ -113,11 +113,11 @@ impl SimulationWorld {
             return events;
         };
 
-        if player.is_dead || self.ending.game.is_some() {
+        if (player.is_dead || self.ending.game.is_some()) && !self.asks_die() {
             return events;
         }
 
-        let mut start = self.begin_hero_action();
+        let mut start = self.begin_hero_action(&mut events);
         let action = self.redirect_action(action);
         let movement_action = matches!(
             action,
@@ -157,10 +157,10 @@ impl SimulationWorld {
 
     /// The hero's state before an action: equipment reconciled, then her
     /// energy, the turn and her speed, for [`Self::end_hero_action`].
-    pub(crate) fn begin_hero_action(&mut self) -> (u32, u64, u32) {
+    pub(crate) fn begin_hero_action(&mut self, events: &mut Vec<GameEvent>) -> (u32, u64, u32) {
         self.reconcile_worn();
         if self.vision.full_recalc {
-            self.vision_recalc(); // C allmain.c:470
+            self.look_round(events); // C allmain.c:470
         }
         let now = &self.scheduler;
         (now.hero_energy, now.turn, now.hero_speed)
@@ -196,7 +196,7 @@ impl SimulationWorld {
                     if *actor == self.player_id && from != to)
             });
         if moved {
-            self.vision_recalc(); // C hack.c:2972
+            self.look_round(events); // C hack.c:2972
             self.newsym_monsters_in_view();
         }
         // C cmd.c:3824 after a command that takes time and is not a kick; `domove`

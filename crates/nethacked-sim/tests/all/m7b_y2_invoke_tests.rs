@@ -45,14 +45,18 @@ fn a_banished_demon_always_goes_to_a_level_there_is() {
 #[test]
 fn an_escape_at_the_direction_of_a_power_takes_no_time() {
     for kind in [K::ART_SUNSWORD, K::ART_GRIMTOOTH] {
-        for reply in [Reply::Quit, Reply::Text("?".into())] {
+        for help in [false, true] {
             let mut w = hero();
             let sword = carry_spe(&mut w, kind, Buc::Uncursed, 0);
             (w.player_pw, w.player_max_pw) = (100, 100);
             let (item, before) = (index(&w, sword), clock(&w));
             act(&mut w, ActionAst::Invoke(item));
             assert!(w.pending.is_some(), "{kind:?}");
-            let said = answer(&mut w, reply);
+            if help {
+                answer(&mut w, Reply::Text("?".into())); // C: cmd.c getdir, asked again
+                assert!(w.asks_direction(), "{kind:?}");
+            }
+            let said = answer(&mut w, Reply::Quit);
             assert!(said.contains(&"Never mind.".into()), "{said:?}");
             assert_eq!(clock(&w), before);
             assert_eq!(w.arena.items[sword].obj.age, before.0 as i64);

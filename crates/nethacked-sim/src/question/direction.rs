@@ -133,7 +133,6 @@ impl SimulationWorld {
     }
 
     /// C `getdir(prompt)` once a key is read: `u.dx`, `u.dy` and `u.dz`.
-    // not modelled: its help window for a wrong key, and its mouse (M8)
     // C: cmd.c getdir
     pub(super) fn getdir_reply(
         &mut self,
@@ -146,6 +145,7 @@ impl SimulationWorld {
         };
         let Some(dir) = way_of(&key) else {
             self.plight.udz = 0;
+            self.no_direction(&key, false, events);
             return None;
         };
         let dz = match dir {
@@ -266,7 +266,7 @@ impl SimulationWorld {
                 let (to, here) = (dir.map(|d| (d.0, d.1)), self.hero_coord());
                 let dz = dir.map_or(0, |d| d.2);
                 self.get_adjacent_loc(to, None, here, events)
-                    .is_some_and(|at| self.pick_lock_at(obj, (at, dz), None, events) != 0)
+                    .is_some_and(|at| self.pick_lock_at(Some(obj), (at, dz), None, events) != 0)
             }
             (Aim::Horn, Some(obj)) => {
                 self.horn_aimed(obj, dir, events);

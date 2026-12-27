@@ -104,14 +104,6 @@ impl Messages {
         }
     }
 
-    /// C `handle_tip(TIP_ENHANCE)` (hack.c:1862).
-    pub fn enhance_tip(locale: Locale) -> &'static str {
-        match locale {
-            Locale::En => "(Tip: use the #enhance command to advance them.)",
-            Locale::Uk => "(Порада: скористайтеся командою #enhance, щоб їх покращити.)",
-        }
-    }
-
     /// C `skill_advance` (weapon.c:1204): `You("are now %s skilled in
     /// %s.")`, "most" once the skill reaches its maximum, else "more".
     pub fn skill_advanced(most: bool, name: &str, locale: Locale) -> String {

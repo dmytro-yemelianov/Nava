@@ -57,7 +57,11 @@ pub(super) enum Selection {
 
 impl SimulationWorld {
     /// `z` with the object and the direction of the command.
-    pub(super) fn handle_zap(&mut self, which: Selection, dir: Direction) -> Vec<GameEvent> {
+    pub(super) fn handle_zap(
+        &mut self,
+        which: Selection,
+        dir: Option<Direction>,
+    ) -> Vec<GameEvent> {
         let mut events = Vec::new();
         if self.dozap(which, dir, &mut events) {
             self.scheduler.hero_act(NORMAL_SPEED); // ECMD_TIME
@@ -67,8 +71,14 @@ impl SimulationWorld {
 
     /// C `dozap`: whether the zap took time. A wish asked for by the wand
     /// takes it with the answer ([`Self::wish_for`]).
+    /// `dir` is `None` for a `getdir` that failed.
     // C: zap.c dozap
-    fn dozap(&mut self, which: Selection, dir: Direction, events: &mut Vec<GameEvent>) -> bool {
+    fn dozap(
+        &mut self,
+        which: Selection,
+        dir: Option<Direction>,
+        events: &mut Vec<GameEvent>,
+    ) -> bool {
         if self.youmonst_data().is_some_and(nohands) {
             say(events, Messages::cannot_zap_in_form(self.locale));
             return false;
@@ -90,13 +100,13 @@ impl SimulationWorld {
             self.exercise(Attr::Str, false, events);
             return true;
         } else if need_dir {
-            match self.getdir(dir, events) {
+            match dir.and_then(|dir| self.getdir(dir, events)) {
                 None => self.glows_and_fades(obj, events),
                 Some(Direction::None) => self.zap_at_self(obj, events),
                 Some(dir) => self.zap_away(obj, dir, events),
             }
         } else {
-            self.zap_away(obj, dir, events);
+            self.zap_away(obj, dir.unwrap_or(Direction::None), events);
         }
         if matches!(self.pending, Some(PendingQuestion::Wish(_))) {
             return false; // wish_is_over goes on

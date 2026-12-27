@@ -64,7 +64,7 @@ impl SimulationWorld {
             let simple = |v: &ObjView, l| objnam::ysimple_name(v, whose, l);
             let (prefix, last_r) = Messages::sure_to_break(loc);
             let prompt = self.safe_qbuf_observe(prefix, "?", obj, &yname, Some(&simple), last_r);
-            let paranoid = self.options.paranoid_confirmation & PARANOID_BREAKWAND != 0;
+            let paranoid = self.paranoid(PARANOID_BREAKWAND);
             self.paranoid_query(paranoid, &prompt, Then::BreakWand { wand: obj });
         }
         0

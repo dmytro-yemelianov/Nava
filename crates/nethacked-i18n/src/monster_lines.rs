@@ -39,6 +39,7 @@ mod mirror; // the mirror (M7a W1)
 mod misc; // a monster's other items and its cures
 mod muse; // the items monsters use
 mod music; // the hero's instruments (M6c U1)
+mod on_the_way; // the lines of options for a hero on her way (M8b W1)
 mod overview; // the dungeon overview and the levels' names (M6b V1)
 mod pets; // pets
 mod pit; // pits, holes, webs, mines and boulders, and what holds the hero (M6a T2)
@@ -108,6 +109,7 @@ pub use minion::Environ;
 pub use mirror::MirrorSelf;
 pub use muse::{Escape, Healed, MuseSound};
 pub use music::{PlayMode, Riff, ShakenPlace, Topples};
+pub use on_the_way::{MovedWhere, Tip, WallLine};
 pub use overview::{AskName, BranchWay, DungeonSpan, EntranceAt, HereMark, LevelPlace};
 pub use overview::{OverviewFeatures, OverviewNote, OverviewWay};
 pub use pets::{AnimalNoise, Reflector, HALLU_SOUNDS};

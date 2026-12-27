@@ -24,6 +24,9 @@ pub struct UntrapQuestion {
     pub invoked: Option<ItemId>,
     /// The energy of the move that asks.
     pub spent: u32,
+    /// She walked into the locked door: what she does to it takes no time.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub moving: bool,
 }
 
 /// What the answer goes on with.
@@ -75,6 +78,7 @@ impl SimulationWorld {
             force,
             invoked: None,
             spent: 0,
+            moving: false,
         }));
     }
 
@@ -98,7 +102,7 @@ impl SimulationWorld {
         let Some(PendingQuestion::Untrap(q)) = self.pending.take() else {
             return events;
         };
-        let invoked = q.invoked;
+        let (invoked, moving) = (q.invoked, q.moving);
         let took = match (q.stage.clone(), reply) {
             (UntrapStage::Tool { at }, reply) => self.answer_board_tool(at, q, reply, &mut events),
             (stage, reply @ (Reply::Yes | Reply::No | Reply::Quit)) => {
@@ -116,7 +120,7 @@ impl SimulationWorld {
             (Some(obj), false) if took == 0 => self.set_invoke_age(obj, 0),
             _ => {}
         }
-        if took != 0 && !self.asks_to_untrap() {
+        if took != 0 && !moving && !self.asks_to_untrap() {
             self.scheduler.hero_act(NORMAL_SPEED);
         }
         events

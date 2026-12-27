@@ -158,7 +158,7 @@ impl SimulationWorld {
                 let arm = self.body_part(self.player_id, Part::Arm);
                 Messages::flies_back_hitting(&flies, &view, (g, arm), self.locale)
             }
-            (false, _) if self.deaf() => return,
+            (false, _) if self.deaf() || self.you_hear().is_none() => return,
             (false, false) => Messages::hear_land_near(self.hearing(), &view, self.locale),
             (false, true) => Messages::hear_thud(self.hearing(), &view, self.locale),
         };
