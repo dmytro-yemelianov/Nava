@@ -59,8 +59,10 @@ impl KeptOptions {
             (None, None) => false,
         };
         let others = self.lines.iter().filter(|l| !same(l)).cloned();
-        let mut alone = Self::default();
-        alone.lines = others.collect();
+        let mut alone = Self {
+            lines: others.collect(),
+            ..Self::default()
+        };
         alone.lines.push(statement.clone());
         self.lines.push(statement);
         // some values add to what was set: then the earlier lines stay
