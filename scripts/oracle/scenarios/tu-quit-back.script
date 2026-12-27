@@ -1,8 +1,9 @@
 ; tu-quit-back: a quit there goes back to the game
 @end
-@state
+@turns
 @cap 1200
 @log start
+@keep newgame_end
 @lua -
 @asktutorial
 @magic

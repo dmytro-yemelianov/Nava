@@ -24,7 +24,7 @@
 # debug_flags: mongen=on hunger=off
 # seed: 1128312795
 # now: 1797163200
-# script-hash: d89d6680721cb373
+# script-hash: e7412edd6afad4bd
 level begin dnum=0 dlevel=1 depth=1 ledger=1 cols=80 rows=21 nroom=0 flags={"noteleport":0,"hardfloor":0,"nommap":0,"shortsighted":0,"has_temple":0,"has_shop":0,"has_vault":0,"has_zoo":0,"has_court":0,"has_morgue":0,"has_beehive":0,"has_barracks":0,"has_swamp":0,"has_town":0,"sokoban_rules":0,"is_maze_lev":0,"is_cavernous_lev":0,"arboreal":0,"rndmongen":0,"deathdrops":1,"graveyard":0,"noautosearch":0,"fumaroles":0,"stormy":0,"temperature":0,"nfountains":0,"nsinks":0,"debug_mongen":0} special={"rogue":0,"water":0,"air":0,"fire":0,"earth":0,"astral":0,"stronghold":0,"knox":0,"medusa":0,"oracle":0,"valley":0,"sanctum":0,"wiz1":0,"bigroom":0,"juiblex":0,"mineend":0,"sokoban":0,"endgame":0,"hell":0,"quest":0,"mines":0,"wtower":0,"vtower":0,"invocation":0}
 level looks 97:100 99:97 100:99 146:149 147:148 148:146 149:147 161:162 162:161 166:172 167:170 168:166 169:171 170:168 171:169 172:167 173:174 174:184 175:173 176:182 177:189 178:185 179:198 180:181 181:190 182:180 183:176 184:178 185:183 186:177 187:186 189:175 190:197 191:187 192:199 193:179 194:196 195:191 196:192 197:200 198:195 199:193 200:194 201:211 202:204 203:205 204:209 205:207 206:201 207:210 208:202 209:203 210:206 211:208 297:298 298:304 299:305 300:302 301:313 302:319 303:318 304:306 305:317 306:315 307:300 308:301 309:311 310:307 311:299 313:310 314:297 315:303 316:314 317:320 318:316 319:308 320:309 323:345 325:343 326:346 327:348 328:358 329:325 330:334 331:353 332:344 333:342 334:328 335:326 336:354 337:327 338:331 339:332 340:330 341:347 342:341 343:350 344:359 345:339 346:335 347:357 348:360 349:361 350:333 351:362 352:363 353:355 354:338 355:356 356:352 357:336 358:351 359:323 360:329 361:337 362:349 363:340 366:396 367:369 368:384 369:399 370:377 371:380 372:382 373:378 374:366 375:404 376:397 377:373 378:379 379:391 380:368 381:395 382:381 383:398 384:401 385:383 386:385 387:388 388:393 389:390 390:387 391:374 392:405 393:394 394:376 395:403 396:386 397:372 398:370 399:402 400:375 401:406 402:367 403:392 404:389 405:371 406:400 410:425 411:415 412:427 413:426 414:412 415:416 416:419 417:435 418:432 419:424 420:410 421:420 422:418 423:411 424:413 425:414 426:422 427:434 428:433 429:431 430:437 431:421 432:423 433:429 434:417 435:430 437:428 448:443 457:443
 level row 0 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
@@ -58,9 +58,11 @@ hero x=10 y=5 dnum=0 dlevel=1 hp=16 hpmax=16 ulevel=1 str=22 luck=0 uluck=0 more
 cmd key .
 rng rn2(70)=58 @maybe_generate_rnd_mon allmain.c:166
 rng rn2(70)=66 @moveloop_core allmain.c:360
+hero moves=2 track={"cnt":1,"pnt":1,"sq":[[10,5]]}
 cmd key .
 rng rn2(70)=47 @maybe_generate_rnd_mon allmain.c:166
 rng rn2(70)=25 @moveloop_core allmain.c:360
+hero moves=3 track={"cnt":2,"pnt":2,"sq":[[10,5],[10,5]]}
 cmd key #
 cmd ext exploremode
 msg Beware!  From explore mode there will be no return to normal game,
@@ -70,6 +72,7 @@ msg You are now in non-scoring explore mode.
 cmd key .
 rng rn2(70)=29 @maybe_generate_rnd_mon allmain.c:166
 rng rn2(70)=22 @moveloop_core allmain.c:360
+hero moves=4 track={"cnt":3,"pnt":3,"sq":[[10,5],[10,5],[10,5]]}
 cmd key \s
 msg Unknown command ' '.
 cmd key \s

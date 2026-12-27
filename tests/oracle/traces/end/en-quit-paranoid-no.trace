@@ -25,7 +25,7 @@
 # seed: 1385130843
 # now: 1797163200
 # options: paranoid_confirmation:quit
-# script-hash: b4d4918b13597636
+# script-hash: 0dc29abe9df97f88
 level begin dnum=0 dlevel=1 depth=1 ledger=1 cols=80 rows=21 nroom=0 flags={"noteleport":0,"hardfloor":0,"nommap":0,"shortsighted":0,"has_temple":0,"has_shop":0,"has_vault":0,"has_zoo":0,"has_court":0,"has_morgue":0,"has_beehive":0,"has_barracks":0,"has_swamp":0,"has_town":0,"sokoban_rules":0,"is_maze_lev":0,"is_cavernous_lev":0,"arboreal":0,"rndmongen":0,"deathdrops":1,"graveyard":0,"noautosearch":0,"fumaroles":0,"stormy":0,"temperature":0,"nfountains":0,"nsinks":0,"debug_mongen":0} special={"rogue":0,"water":0,"air":0,"fire":0,"earth":0,"astral":0,"stronghold":0,"knox":0,"medusa":0,"oracle":0,"valley":0,"sanctum":0,"wiz1":0,"bigroom":0,"juiblex":0,"mineend":0,"sokoban":0,"endgame":0,"hell":0,"quest":0,"mines":0,"wtower":0,"vtower":0,"invocation":0}
 level looks 146:149 148:146 149:148 159:161 160:159 161:160 166:169 167:172 168:166 169:167 171:168 172:171 173:200 174:194 175:177 176:189 177:185 178:174 179:180 180:195 181:198 182:179 183:188 184:175 185:178 186:196 187:182 188:176 189:192 190:191 191:184 192:187 193:186 194:190 195:173 196:193 197:181 198:183 200:197 201:205 202:207 203:208 204:211 205:204 206:209 207:202 208:206 209:203 211:201 297:311 298:309 299:310 300:318 301:302 302:308 304:319 305:320 306:304 307:297 308:305 309:307 310:314 311:301 312:315 313:317 314:313 315:299 316:312 317:306 318:298 319:300 320:321 321:316 323:355 324:353 325:363 326:339 327:337 328:334 329:354 330:341 331:352 332:358 333:326 334:360 335:347 336:325 337:356 338:331 339:340 340:348 341:350 343:323 344:349 345:333 346:344 347:324 348:346 349:345 350:335 351:332 352:351 353:327 354:362 355:359 356:328 357:330 358:343 359:338 360:329 362:357 363:336 366:382 367:402 368:396 369:370 370:381 371:406 372:374 373:395 374:387 375:384 376:373 377:388 378:369 379:398 380:397 381:379 382:390 383:389 384:375 385:371 386:401 387:392 388:366 389:385 390:377 391:368 392:391 393:399 394:400 395:376 396:386 397:404 398:383 399:378 400:394 401:405 402:380 403:372 404:393 405:403 406:367 410:418 411:428 412:437 413:412 414:433 415:427 416:414 417:432 418:422 419:423 420:434 421:419 422:435 423:410 424:411 425:430 427:429 428:420 429:424 430:413 432:415 433:417 434:421 435:416 436:425 437:436 479:480 480:479
 level row 0 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
@@ -59,6 +59,7 @@ hero x=10 y=5 dnum=0 dlevel=1 hp=16 hpmax=16 ulevel=1 str=21 luck=0 uluck=0 more
 cmd key .
 rng rn2(70)=17 @maybe_generate_rnd_mon allmain.c:166
 rng rn2(67)=54 @moveloop_core allmain.c:360
+hero moves=2 track={"cnt":1,"pnt":1,"sq":[[10,5]]}
 cmd key #
 cmd ext quit
 ask Really quit without saving? [yes|n] (n)
@@ -66,6 +67,7 @@ cmd line y
 cmd key .
 rng rn2(70)=61 @maybe_generate_rnd_mon allmain.c:166
 rng rn2(67)=46 @moveloop_core allmain.c:360
+hero moves=3 track={"cnt":2,"pnt":2,"sq":[[10,5],[10,5]]}
 cmd key \s
 msg Unknown command ' '.
 cmd key \s

@@ -1,6 +1,6 @@
 ; en-die-pet: she dies beside her dog: no points for it
 @end
-@state
+@turns
 @cap 800
 @want You die
 @nowizard

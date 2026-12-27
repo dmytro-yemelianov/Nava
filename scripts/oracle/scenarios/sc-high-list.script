@@ -1,6 +1,6 @@
 ; sc-high-list: the list is full of better heroes
 @end
-@state
+@turns
 @cap 800
 @want You reached the \d+\w\w place on the top 100 list
 @nowizard

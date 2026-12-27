@@ -1,0 +1,36 @@
+ex-again	whole	45
+ex-attributes	whole	45
+ex-choke	dies	8
+ex-conduct	whole	45
+ex-die-no	dies	3
+ex-die-twice	dies	3
+ex-die-yes	differs Draw	3
+ex-enter	whole	44
+ex-lava	differs Message	3
+ex-lava-wait	dies	3
+ex-list	whole	45
+ex-quit	differs Message	3
+ex-refuse	whole	44
+ex-start	whole	23
+ex-start-priest	whole	21
+ex-start-wish	differs Draw	2
+ex-terrain	differs Message	3
+ex-terrain-all	whole	44
+ex-water	dies	3
+tu-again	differs Message	0
+tu-burdened	differs Draw	0
+tu-die	differs Draw	0
+tu-enter	differs Draw	0
+tu-esc	differs Hero	0
+tu-hungry	differs Draw	0
+tu-no	differs Hero	0
+tu-pet	differs Draw	0
+tu-portal	differs Draw	0
+tu-portal-items	differs Draw	0
+tu-priest	differs Draw	0
+tu-quit-back	differs Draw	0
+tu-quit-no	differs Draw	0
+tu-quit-yes	differs Draw	0
+tu-rebound	differs Draw	0
+tu-save	differs Draw	0
+tu-terrain	differs Draw	0

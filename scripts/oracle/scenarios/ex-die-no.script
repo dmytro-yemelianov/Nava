@@ -1,6 +1,6 @@
 ; ex-die-no: she refuses to die
 @end
-@state
+@turns
 @cap 800
 @want ask Die\?
 @nowizard

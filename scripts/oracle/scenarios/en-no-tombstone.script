@@ -1,6 +1,6 @@
 ; en-no-tombstone: no tombstone
 @end
-@state
+@turns
 @cap 800
 @want You die
 @nowizard

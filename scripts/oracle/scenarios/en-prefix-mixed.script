@@ -1,6 +1,6 @@
 ; en-prefix-mixed: disclose:+i -a yv ng +c ya
 @end
-@state
+@turns
 @cap 800
 @want You die
 @nowizard

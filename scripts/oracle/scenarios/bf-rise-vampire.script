@@ -1,6 +1,6 @@
 ; bf-rise-vampire: the next game finds the bones of bn-rise-vampire
 @end
-@state
+@turns
 @cap 800
 @want ^call bones got
 @nowizard

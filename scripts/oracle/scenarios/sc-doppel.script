@@ -1,6 +1,6 @@
 ; sc-doppel: a doppelganger takes a name of the list
 @end
-@state
+@turns
 @cap 800
 @want Hero\d
 @nowizard

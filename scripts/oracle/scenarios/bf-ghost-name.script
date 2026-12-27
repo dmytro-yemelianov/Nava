@@ -1,6 +1,6 @@
 ; bf-ghost-name: a ghost takes no other name
 @end
-@state
+@turns
 @cap 800
 @want ^call bones got
 @nowizard

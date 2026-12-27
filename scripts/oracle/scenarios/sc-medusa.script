@@ -1,6 +1,6 @@
 ; sc-medusa: statues of the list's heroes on Medusa's level
 @end
-@state
+@turns
 @cap 800
 @want @get_rnd_toptenentry
 @nowizard

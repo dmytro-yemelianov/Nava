@@ -75,6 +75,8 @@ pub(super) enum Command {
     NameMonster,
     /// `^E` (C `wiz_detect`): `findit`, and no time.
     WizDetect,
+    /// `#quit`, agreed to, in a replay that plays the end.
+    Quit,
     /// `^W` (C `wiz_wish`), which takes no time.
     WizWish,
     /// `^V` to the Astral Plane, picked in the debug mode's menu of levels.

@@ -1,8 +1,9 @@
 ; ex-start-priest: a priest from the start in the explore mode
 @end
-@state
+@turns
 @cap 800
 @log start
+@keep newgame_end
 @lua -
 @playmode explore
 @magic

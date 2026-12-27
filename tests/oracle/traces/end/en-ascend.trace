@@ -25,7 +25,7 @@
 # seed: 238811119
 # now: 1797163200
 # xlog-1: version=5.0.0	points=0	deathdnum=7	deathlev=-5	maxlvl=1	hp=16	maxhp=16	deaths=0	deathdate=20261213	birthdate=20261213	uid=0	role=Val	race=Hum	gender=Fem	align=Neu	name=wizard	death=ascended	conduct=0x2fff	turns=2	achieve=0x1e0	achieveX=entered_elemental_planes,entered_astral_plane,obtained_the_amulet_of_yendor,ascended	conductX=foodless,vegan,vegetarian,atheist,weaponless,pacifist,illiterate,polyless,polyselfless,wishless,artiwishless,genocideless,petless,unrerolled	realtime=0	starttime=1797163200	endtime=1797163200	gender0=Fem	align0=Neu	flags=0x4	gold=0	wish_cnt=0	arti_wish_cnt=0	bones=0	rerolls=0
-# script-hash: cf6b3c31cc28966f
+# script-hash: d47b2dcb61cd268b
 level begin dnum=7 dlevel=1 depth=-5 ledger=75 cols=80 rows=21 nroom=0 flags={"noteleport":0,"hardfloor":0,"nommap":0,"shortsighted":0,"has_temple":0,"has_shop":0,"has_vault":0,"has_zoo":0,"has_court":0,"has_morgue":0,"has_beehive":0,"has_barracks":0,"has_swamp":0,"has_town":0,"sokoban_rules":0,"is_maze_lev":0,"is_cavernous_lev":0,"arboreal":0,"rndmongen":0,"deathdrops":1,"graveyard":0,"noautosearch":0,"fumaroles":0,"stormy":0,"temperature":0,"nfountains":0,"nsinks":0,"debug_mongen":0} special={"rogue":0,"water":0,"air":0,"fire":0,"earth":0,"astral":1,"stronghold":0,"knox":0,"medusa":0,"oracle":0,"valley":0,"sanctum":0,"wiz1":0,"bigroom":0,"juiblex":0,"mineend":0,"sokoban":0,"endgame":1,"hell":0,"quest":0,"mines":0,"wtower":0,"vtower":0,"invocation":0}
 level looks 97:99 98:97 99:98 146:149 148:146 149:148 159:161 160:159 161:160 166:171 167:168 168:169 169:170 170:172 171:166 172:167 173:175 174:178 175:181 176:187 177:194 178:183 179:195 180:185 181:177 182:191 183:188 184:197 185:190 186:189 187:182 188:186 189:196 190:199 191:192 192:176 193:198 194:173 195:174 196:200 197:193 198:180 199:184 200:179 201:202 202:201 203:209 204:208 205:211 207:204 208:210 209:203 210:207 211:205 297:303 298:302 299:304 300:307 301:320 302:316 303:318 304:319 305:312 306:321 307:315 309:314 311:301 312:317 313:305 314:298 315:299 316:306 317:297 318:309 319:313 320:300 321:311 323:329 324:327 325:346 326:342 327:358 328:347 329:345 330:331 331:340 332:343 333:344 334:336 335:328 336:325 337:330 338:362 339:356 340:355 341:339 342:326 343:334 344:324 345:353 346:360 347:363 348:357 349:332 350:348 351:333 352:341 353:335 354:349 355:351 356:354 357:352 358:323 359:350 360:337 361:359 362:361 363:338 366:375 367:377 368:392 369:400 370:389 371:385 372:390 373:406 374:405 375:366 376:388 377:404 378:367 379:391 380:383 381:393 382:368 383:369 384:382 385:398 386:387 387:370 388:384 389:373 390:399 391:378 392:381 393:401 394:395 395:403 396:386 397:371 398:372 399:376 400:397 401:380 402:396 403:374 404:379 405:394 406:402 410:435 411:427 412:413 413:415 414:421 415:428 416:430 417:412 418:419 419:434 421:422 422:410 423:436 424:417 425:424 426:414 427:416 428:429 429:411 430:425 431:423 432:433 433:431 434:426 435:418 436:437 437:432 448:443 457:440
 level row 0 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
@@ -62,6 +62,8 @@ vitals 227 born=2 died=0 flags=16
 cmd key .
 rng rn2(70)=21 @maybe_generate_rnd_mon allmain.c:166
 rng rn2(79)=62 @moveloop_core allmain.c:360
+level endgame tune=ADGAD uheard=0 uopened=0 ascended=0 alignbase=0,0 ugangr=0 ublesscnt=299 udg_cnt=0 invpos=0,0 gehennom=0 pets=0 conflict=0
+hero moves=2 track={"cnt":1,"pnt":1,"sq":[[10,5]]}
 cmd key #
 cmd ext offer
 ask What do you want to sacrifice? [a or ?*]

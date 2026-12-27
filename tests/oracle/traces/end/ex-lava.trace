@@ -24,7 +24,7 @@
 # debug_flags: mongen=on hunger=off
 # seed: 3694371720
 # now: 1797163200
-# script-hash: 6ff9297c694397fa
+# script-hash: 68361eacadba88fa
 level begin dnum=0 dlevel=1 depth=1 ledger=1 cols=80 rows=21 nroom=0 flags={"noteleport":0,"hardfloor":0,"nommap":0,"shortsighted":0,"has_temple":0,"has_shop":0,"has_vault":0,"has_zoo":0,"has_court":0,"has_morgue":0,"has_beehive":0,"has_barracks":0,"has_swamp":0,"has_town":0,"sokoban_rules":0,"is_maze_lev":0,"is_cavernous_lev":0,"arboreal":0,"rndmongen":0,"deathdrops":1,"graveyard":0,"noautosearch":0,"fumaroles":0,"stormy":0,"temperature":0,"nfountains":0,"nsinks":0,"debug_mongen":0} special={"rogue":0,"water":0,"air":0,"fire":0,"earth":0,"astral":0,"stronghold":0,"knox":0,"medusa":0,"oracle":0,"valley":0,"sanctum":0,"wiz1":0,"bigroom":0,"juiblex":0,"mineend":0,"sokoban":0,"endgame":0,"hell":0,"quest":0,"mines":0,"wtower":0,"vtower":0,"invocation":0}
 level looks 97:100 98:99 99:98 100:97 146:149 149:146 159:162 160:161 161:159 162:160 166:169 167:166 168:170 169:172 170:167 172:168 173:184 174:179 175:193 176:191 177:185 178:180 179:200 180:189 181:173 182:199 183:176 184:183 185:197 186:178 187:190 188:175 189:181 190:186 191:194 192:187 193:195 194:192 195:196 196:174 197:188 199:182 200:177 201:205 202:203 203:206 204:207 205:210 206:202 207:204 209:201 210:209 297:307 298:315 299:303 300:297 301:318 302:308 303:298 304:305 305:314 306:302 307:317 308:310 309:321 310:309 311:316 312:304 313:300 314:312 315:306 316:311 317:320 318:313 320:299 321:301 323:356 325:331 326:353 327:344 328:349 329:346 330:337 331:336 332:328 333:341 334:339 335:332 336:361 337:350 338:334 339:345 340:327 341:338 343:360 344:347 345:362 346:354 347:343 348:326 349:358 350:335 351:352 352:363 353:333 354:348 355:340 356:329 357:325 358:330 359:323 360:359 361:355 362:357 363:351 366:392 367:380 368:386 369:402 370:377 371:378 372:406 373:390 374:384 375:369 376:403 377:368 378:366 379:374 380:387 381:382 382:395 383:371 384:370 385:405 386:375 387:399 388:398 389:401 390:381 391:400 392:385 393:388 394:404 395:373 396:383 397:372 398:376 399:379 400:391 401:389 402:397 403:393 404:394 405:396 406:367 410:419 411:430 412:421 413:410 414:431 415:422 416:428 417:435 418:434 419:423 420:429 421:424 422:415 423:427 424:413 425:412 426:433 427:417 428:420 429:411 430:418 431:425 433:426 434:437 435:436 436:414 437:416 446:443 448:443 457:440
 level row 0 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
@@ -59,6 +59,7 @@ cmd key .
 rng rn2(70)=16 @maybe_generate_rnd_mon allmain.c:166
 rng rn2(73)=2 @moveloop_core allmain.c:360
 rng rn2(31)=23 @moveloop_core allmain.c:415
+hero moves=2 track={"cnt":1,"pnt":1,"sq":[[10,5]]}
 cmd key #
 cmd ext exploremode
 msg Beware!  From explore mode there will be no return to normal game,
@@ -68,6 +69,7 @@ msg You are now in non-scoring explore mode.
 cmd key .
 rng rn2(70)=1 @maybe_generate_rnd_mon allmain.c:166
 rng rn2(73)=27 @moveloop_core allmain.c:360
+hero moves=3 track={"cnt":2,"pnt":2,"sq":[[10,5],[10,5]]}
 cmd key m
 cmd key l
 rng d(6,6)=26 @lava_effects trap.c:6815
@@ -85,44 +87,57 @@ msg You find yourself on solid ground.
 rng rn2(70)=46 @maybe_generate_rnd_mon allmain.c:166
 rng rn2(73)=44 @moveloop_core allmain.c:360
 msg You survived that attempt on your life.
+hero x=25 y=8 moves=4 ux0=11 uy0=5 track={"cnt":3,"pnt":3,"sq":[[10,5],[10,5],[25,8]]} pack=[{"o_id":50,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"age":1,"invlet":97}]
 cmd key .
 rng rn2(70)=1 @maybe_generate_rnd_mon allmain.c:166
 rng rn2(73)=41 @moveloop_core allmain.c:360
+hero moves=5 track={"cnt":4,"pnt":4,"sq":[[10,5],[10,5],[25,8],[25,8]]}
 cmd key .
 rng rn2(70)=8 @maybe_generate_rnd_mon allmain.c:166
 rng rn2(73)=12 @moveloop_core allmain.c:360
+hero moves=6 track={"cnt":5,"pnt":5,"sq":[[10,5],[10,5],[25,8],[25,8],[25,8]]}
 cmd key .
 rng rn2(70)=5 @maybe_generate_rnd_mon allmain.c:166
 rng rn2(73)=32 @moveloop_core allmain.c:360
+hero moves=7 track={"cnt":6,"pnt":6,"sq":[[10,5],[10,5],[25,8],[25,8],[25,8],[25,8]]}
 cmd key .
 rng rn2(70)=65 @maybe_generate_rnd_mon allmain.c:166
 rng rn2(73)=71 @moveloop_core allmain.c:360
+hero moves=8 track={"cnt":7,"pnt":7,"sq":[[10,5],[10,5],[25,8],[25,8],[25,8],[25,8],[25,8]]}
 cmd key .
 rng rn2(70)=35 @maybe_generate_rnd_mon allmain.c:166
 rng rn2(73)=2 @moveloop_core allmain.c:360
+hero moves=9 track={"cnt":8,"pnt":8,"sq":[[10,5],[10,5],[25,8],[25,8],[25,8],[25,8],[25,8],[25,8]]}
 cmd key .
 rng rn2(70)=29 @maybe_generate_rnd_mon allmain.c:166
 rng rn2(19)=6 @exercise attrib.c:509
 rng rn2(73)=41 @moveloop_core allmain.c:360
+hero moves=10 track={"cnt":9,"pnt":9,"sq":[[10,5],[10,5],[25,8],[25,8],[25,8],[25,8],[25,8],[25,8],[25,8]]}
 cmd key .
 rng rn2(70)=22 @maybe_generate_rnd_mon allmain.c:166
 rng rn2(73)=7 @moveloop_core allmain.c:360
+hero moves=11 track={"cnt":10,"pnt":10,"sq":[[10,5],[10,5],[25,8],[25,8],[25,8],[25,8],[25,8],[25,8],[25,8],[25,8]]}
 cmd key .
 rng rn2(70)=10 @maybe_generate_rnd_mon allmain.c:166
 rng rn2(73)=0 @moveloop_core allmain.c:360
 rng rnd(3)=2 @moveloop_core allmain.c:361
+hero moves=12 track={"cnt":11,"pnt":11,"sq":[[10,5],[10,5],[25,8],[25,8],[25,8],[25,8],[25,8],[25,8],[25,8],[25,8],[25,8]]}
 cmd key .
 rng rn2(70)=32 @maybe_generate_rnd_mon allmain.c:166
 rng rn2(73)=69 @moveloop_core allmain.c:360
+hero moves=13 track={"cnt":12,"pnt":12,"sq":[[10,5],[10,5],[25,8],[25,8],[25,8],[25,8],[25,8],[25,8],[25,8],[25,8],[25,8],[25,8]]}
 cmd key .
 rng rn2(70)=49 @maybe_generate_rnd_mon allmain.c:166
 rng rn2(73)=29 @moveloop_core allmain.c:360
+hero moves=14 track={"cnt":13,"pnt":13,"sq":[[10,5],[10,5],[25,8],[25,8],[25,8],[25,8],[25,8],[25,8],[25,8],[25,8],[25,8],[25,8],[25,8]]}
 cmd key .
 rng rn2(70)=48 @maybe_generate_rnd_mon allmain.c:166
 rng rn2(73)=60 @moveloop_core allmain.c:360
+hero moves=15 track={"cnt":14,"pnt":14,"sq":[[10,5],[10,5],[25,8],[25,8],[25,8],[25,8],[25,8],[25,8],[25,8],[25,8],[25,8],[25,8],[25,8],[25,8]]}
 cmd key .
 rng rn2(70)=59 @maybe_generate_rnd_mon allmain.c:166
 rng rn2(73)=57 @moveloop_core allmain.c:360
+hero moves=16 track={"cnt":15,"pnt":15,"sq":[[10,5],[10,5],[25,8],[25,8],[25,8],[25,8],[25,8],[25,8],[25,8],[25,8],[25,8],[25,8],[25,8],[25,8],[25,8]]}
 cmd key #
 cmd ext terrain
 menu known map without monsters, objects, and traps

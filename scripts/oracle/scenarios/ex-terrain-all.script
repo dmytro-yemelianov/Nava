@@ -1,6 +1,6 @@
 ; ex-terrain-all: #terrain: the whole map
 @end
-@state
+@turns
 @cap 800
 @want ask View which
 @nowizard

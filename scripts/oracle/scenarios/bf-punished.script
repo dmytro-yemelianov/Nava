@@ -1,6 +1,6 @@
 ; bf-punished: the next game finds the bones of bn-punished
 @end
-@state
+@turns
 @cap 800
 @want ^call bones got
 @nowizard

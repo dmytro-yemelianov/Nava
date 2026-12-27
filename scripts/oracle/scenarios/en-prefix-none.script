@@ -1,6 +1,6 @@
 ; en-prefix-none: disclose:none
 @end
-@state
+@turns
 @cap 800
 @want You die
 @nowizard

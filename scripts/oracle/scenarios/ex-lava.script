@@ -1,6 +1,6 @@
 ; ex-lava: lava and a refused death: the gifts that keep her
 @end
-@state
+@turns
 @cap 800
 @want ask Die\?
 @nowizard

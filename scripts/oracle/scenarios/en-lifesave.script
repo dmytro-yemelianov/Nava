@@ -1,6 +1,6 @@
 ; en-lifesave: life saving, then a second death
 @end
-@state
+@turns
 @cap 800
 @want medallion
 @nowizard

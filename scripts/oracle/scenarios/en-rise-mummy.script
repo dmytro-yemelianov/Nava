@@ -1,6 +1,6 @@
 ; en-rise-mummy: a mummy kills her and she rises
 @end
-@state
+@turns
 @cap 800
 @want rises from the dead
 @nowizard

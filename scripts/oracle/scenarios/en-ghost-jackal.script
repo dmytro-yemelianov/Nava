@@ -1,6 +1,6 @@
 ; en-ghost-jackal: a jackal kills her; every page answered y
 @end
-@state
+@turns
 @cap 800
 @want You die
 @nowizard

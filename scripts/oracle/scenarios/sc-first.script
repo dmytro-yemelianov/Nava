@@ -1,6 +1,6 @@
 ; sc-first: the first entry of an empty list
 @end
-@state
+@turns
 @cap 800
 @want You made the top ten list
 @nowizard

@@ -1,6 +1,6 @@
 ; en-quit-no: she does not quit
 @end
-@state
+@turns
 @cap 800
 @want Really quit
 @nowizard

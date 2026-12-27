@@ -1,6 +1,6 @@
 ; en-bag: a filled bag, a box in a box and a known spell
 @end
-@state
+@turns
 @cap 800
 @want Contents of the
 @nowizard

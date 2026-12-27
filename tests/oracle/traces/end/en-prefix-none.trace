@@ -26,7 +26,7 @@
 # now: 1797163200
 # xlog-1: version=5.0.0	points=0	deathdnum=0	deathlev=1	maxlvl=1	hp=0	maxhp=16	deaths=1	deathdate=20261213	birthdate=20261213	uid=0	role=Val	race=Hum	gender=Fem	align=Neu	name=wizard	death=shot herself with a death ray	conduct=0x27ff	turns=2	achieve=0x0	achieveX=	conductX=foodless,vegan,vegetarian,atheist,weaponless,pacifist,illiterate,polyless,polyselfless,wishless,artiwishless,petless,unrerolled	realtime=0	starttime=1797163200	endtime=1797163200	gender0=Fem	align0=Neu	flags=0x4	gold=0	wish_cnt=0	arti_wish_cnt=0	bones=0	rerolls=0
 # options: disclose:none
-# script-hash: 03dec2a436d15b32
+# script-hash: 2024c5b6b222712b
 level begin dnum=0 dlevel=1 depth=1 ledger=1 cols=80 rows=21 nroom=0 flags={"noteleport":0,"hardfloor":0,"nommap":0,"shortsighted":0,"has_temple":0,"has_shop":0,"has_vault":0,"has_zoo":0,"has_court":0,"has_morgue":0,"has_beehive":0,"has_barracks":0,"has_swamp":0,"has_town":0,"sokoban_rules":0,"is_maze_lev":0,"is_cavernous_lev":0,"arboreal":0,"rndmongen":0,"deathdrops":1,"graveyard":0,"noautosearch":0,"fumaroles":0,"stormy":0,"temperature":0,"nfountains":0,"nsinks":0,"debug_mongen":0} special={"rogue":0,"water":0,"air":0,"fire":0,"earth":0,"astral":0,"stronghold":0,"knox":0,"medusa":0,"oracle":0,"valley":0,"sanctum":0,"wiz1":0,"bigroom":0,"juiblex":0,"mineend":0,"sokoban":0,"endgame":0,"hell":0,"quest":0,"mines":0,"wtower":0,"vtower":0,"invocation":0}
 level looks 97:98 98:99 99:97 147:148 148:147 159:162 160:161 161:160 162:159 167:168 168:167 170:171 171:172 172:170 173:177 174:175 175:174 176:181 177:196 178:200 179:190 180:178 181:186 182:180 183:176 184:183 185:173 186:182 187:195 188:179 190:191 191:198 192:184 193:197 194:185 195:199 196:187 197:188 198:194 199:192 200:193 201:210 202:206 203:205 204:207 205:204 206:209 207:202 208:203 209:208 210:201 297:306 298:318 299:302 300:321 301:315 302:314 303:320 304:299 306:307 307:297 308:316 309:311 310:301 311:310 312:319 313:312 314:300 315:317 316:303 317:313 318:309 319:304 320:308 321:298 323:324 324:334 325:352 326:339 327:349 328:325 329:354 330:358 331:340 332:346 333:343 334:342 335:344 336:360 337:329 338:351 339:326 340:331 341:350 342:328 343:333 344:363 345:359 346:337 347:336 348:327 349:348 350:355 351:332 352:345 353:357 354:356 355:347 356:341 357:353 358:323 359:362 360:335 361:338 362:330 363:361 366:399 367:380 368:374 369:400 370:392 371:378 372:387 373:397 374:391 375:394 376:406 377:382 378:395 379:396 380:402 381:367 382:371 383:385 384:375 385:388 386:390 387:398 388:366 389:369 390:368 391:377 392:379 394:373 395:384 396:381 397:386 398:372 399:404 400:383 401:376 402:370 403:401 404:405 405:389 406:403 410:414 411:424 412:429 413:417 414:431 415:428 416:412 417:415 418:413 419:423 420:430 421:435 422:416 423:434 424:410 425:433 426:421 427:426 428:422 429:437 430:436 431:432 432:418 433:419 434:427 435:420 436:411 437:425
 level row 0 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
@@ -62,6 +62,7 @@ vitals 322 born=0 died=3 flags=0
 cmd key .
 rng rn2(70)=61 @maybe_generate_rnd_mon allmain.c:166
 rng rn2(82)=60 @moveloop_core allmain.c:360
+hero moves=2 track={"cnt":1,"pnt":1,"sq":[[10,5]]}
 cmd key z
 ask What do you want to zap? [a or ?*]
 cmd yn a

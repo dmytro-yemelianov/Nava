@@ -1,6 +1,6 @@
 ; sc-no-toptenwin: the list is printed, not shown in a window
 @end
-@state
+@turns
 @cap 800
 @want ^msg .*Points
 @nowizard

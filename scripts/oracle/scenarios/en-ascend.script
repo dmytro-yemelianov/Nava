@@ -1,6 +1,6 @@
 ; en-ascend: she offers the Amulet on the astral altar
 @end
-@state
+@turns
 @cap 800
 @want (You ascend|Demigoddess|ascend)
 @nowizard

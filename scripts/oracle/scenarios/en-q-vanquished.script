@@ -1,6 +1,6 @@
 ; en-q-vanquished: q at the question of her vanquished
 @end
-@state
+@turns
 @cap 800
 @want You die
 @nowizard

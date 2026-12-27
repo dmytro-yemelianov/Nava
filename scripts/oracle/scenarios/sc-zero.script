@@ -1,6 +1,6 @@
 ; sc-zero: a score of nothing
 @end
-@state
+@turns
 @cap 800
 @want Farvel
 @nowizard

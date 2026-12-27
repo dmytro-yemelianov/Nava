@@ -57,7 +57,7 @@ pub(super) fn shows_a_passage(site: &str) -> bool {
 }
 
 /// Whether the line is compared.
-pub(super) fn compared(line: &str) -> bool {
+pub(in crate::oracle) fn compared(line: &str) -> bool {
     !line.trim_start().starts_with(ELAPSED) && !line.starts_with(TYPED_COUNT)
 }
 

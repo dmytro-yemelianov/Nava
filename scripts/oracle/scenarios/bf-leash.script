@@ -1,6 +1,6 @@
 ; bf-leash: the next game finds the bones of bn-leash
 @end
-@state
+@turns
 @cap 800
 @want ^call bones got
 @nowizard

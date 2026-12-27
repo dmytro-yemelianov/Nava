@@ -1,6 +1,6 @@
 ; bn-leash: a little dog on a leash
 @end
-@state
+@turns
 @cap 800
 @want ^call bones saved
 @nowizard

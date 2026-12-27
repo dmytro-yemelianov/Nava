@@ -1,6 +1,6 @@
 ; bn-lava: lava burns her: no body, a ghost
 @end
-@state
+@turns
 @cap 800
 @want ^call bones saved
 @nowizard

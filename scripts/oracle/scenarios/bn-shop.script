@@ -1,6 +1,6 @@
 ; bn-shop: she dies in a shop: the keeper takes her things
 @end
-@state
+@turns
 @cap 800
 @want ^call bones saved
 @nowizard

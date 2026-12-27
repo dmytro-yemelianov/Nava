@@ -1,6 +1,6 @@
 ; bn-grave: she dies with no one rising: grave and corpse
 @end
-@state
+@turns
 @cap 800
 @want ^call bones saved
 @nowizard

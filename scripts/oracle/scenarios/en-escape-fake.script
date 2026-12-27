@@ -1,6 +1,6 @@
 ; en-escape-fake: she leaves with a fake Amulet
 @end
-@state
+@turns
 @cap 800
 @want escaped
 @nowizard

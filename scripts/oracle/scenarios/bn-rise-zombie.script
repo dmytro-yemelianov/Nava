@@ -1,6 +1,6 @@
 ; bn-rise-zombie: a zombie kills her: the risen monster wears her things
 @end
-@state
+@turns
 @cap 800
 @want ^call bones saved
 @nowizard

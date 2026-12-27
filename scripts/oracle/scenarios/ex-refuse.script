@@ -1,6 +1,6 @@
 ; ex-refuse: she stays in the normal game
 @end
-@state
+@turns
 @cap 800
 @want Continuing with
 @nowizard

@@ -1,8 +1,9 @@
 ; ex-start-wish: the wand of wishing of the explore mode is zapped
 @end
-@state
+@turns
 @cap 800
 @log start
+@keep newgame_end
 @lua -
 @playmode explore
 @magic

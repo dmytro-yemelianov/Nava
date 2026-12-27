@@ -1,6 +1,6 @@
 ; en-gold: she dies with gold outside a shop
 @end
-@state
+@turns
 @cap 800
 @want 500 pieces of gold
 @nowizard

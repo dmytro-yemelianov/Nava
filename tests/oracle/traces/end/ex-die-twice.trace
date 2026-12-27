@@ -25,7 +25,7 @@
 # seed: 940005084
 # now: 1797163200
 # xlog-1: version=5.0.0	points=0	deathdnum=0	deathlev=1	maxlvl=1	hp=0	maxhp=16	deaths=3	deathdate=20261213	birthdate=20261213	uid=0	role=Val	race=Hum	gender=Fem	align=Neu	name=wizard	death=shot herself with a death ray	conduct=0x2fff	turns=5	achieve=0x0	achieveX=	conductX=foodless,vegan,vegetarian,atheist,weaponless,pacifist,illiterate,polyless,polyselfless,wishless,artiwishless,genocideless,petless,unrerolled	realtime=0	starttime=1797163200	endtime=1797163200	gender0=Fem	align0=Neu	flags=0x6	gold=0	wish_cnt=0	arti_wish_cnt=0	bones=0	rerolls=0
-# script-hash: f58c7e81d36a0dae
+# script-hash: 47fadb8a88158b16
 level begin dnum=0 dlevel=1 depth=1 ledger=1 cols=80 rows=21 nroom=0 flags={"noteleport":0,"hardfloor":0,"nommap":0,"shortsighted":0,"has_temple":0,"has_shop":0,"has_vault":0,"has_zoo":0,"has_court":0,"has_morgue":0,"has_beehive":0,"has_barracks":0,"has_swamp":0,"has_town":0,"sokoban_rules":0,"is_maze_lev":0,"is_cavernous_lev":0,"arboreal":0,"rndmongen":0,"deathdrops":1,"graveyard":0,"noautosearch":0,"fumaroles":0,"stormy":0,"temperature":0,"nfountains":0,"nsinks":0,"debug_mongen":0} special={"rogue":0,"water":0,"air":0,"fire":0,"earth":0,"astral":0,"stronghold":0,"knox":0,"medusa":0,"oracle":0,"valley":0,"sanctum":0,"wiz1":0,"bigroom":0,"juiblex":0,"mineend":0,"sokoban":0,"endgame":0,"hell":0,"quest":0,"mines":0,"wtower":0,"vtower":0,"invocation":0}
 level looks 97:100 99:97 100:99 146:147 147:149 148:146 149:148 160:162 161:160 162:161 166:172 167:169 168:167 169:171 170:168 171:170 172:166 173:182 174:197 175:187 176:190 177:199 178:183 179:191 180:200 181:186 182:185 183:189 184:188 185:181 186:195 187:196 188:184 189:176 190:193 191:177 192:179 193:174 194:180 195:175 196:173 197:198 198:178 199:192 200:194 202:206 203:211 204:207 205:209 206:205 207:203 208:210 209:202 210:204 211:208 297:315 298:304 299:320 300:301 301:307 302:297 303:316 304:314 305:303 306:308 307:311 308:310 309:302 310:299 311:306 312:313 313:319 314:318 315:298 316:317 317:305 318:312 319:309 320:321 321:300 323:363 324:336 325:326 326:327 327:332 328:335 329:341 330:359 331:343 332:361 333:348 334:323 335:357 336:330 337:325 338:346 339:358 340:353 341:342 342:344 343:349 344:328 345:360 346:352 347:340 348:333 349:331 350:362 351:329 352:355 353:354 354:345 355:350 356:339 357:324 358:347 359:356 360:334 361:351 362:337 363:338 366:377 367:390 368:397 369:367 370:395 371:385 372:392 373:394 374:369 375:373 376:403 377:404 378:372 379:398 380:374 381:366 382:388 383:405 384:400 385:376 386:379 387:401 388:393 389:399 390:371 392:406 393:384 394:383 395:402 396:368 397:378 398:386 399:389 400:370 401:387 402:375 403:380 404:396 405:382 406:381 410:416 411:437 412:434 413:436 414:415 415:414 416:426 417:433 418:427 419:420 420:421 421:410 423:411 424:428 425:419 426:430 427:418 428:425 429:424 430:432 432:412 433:435 434:423 435:413 436:417 437:429 446:443 448:443 457:445 479:480 480:479
 level row 0 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
@@ -60,6 +60,7 @@ cmd key .
 rng rn2(70)=48 @maybe_generate_rnd_mon allmain.c:166
 rng rn2(79)=6 @moveloop_core allmain.c:360
 rng rn2(31)=20 @moveloop_core allmain.c:415
+hero moves=2 track={"cnt":1,"pnt":1,"sq":[[10,5]]}
 cmd key #
 cmd ext exploremode
 msg Beware!  From explore mode there will be no return to normal game,
@@ -69,6 +70,7 @@ msg You are now in non-scoring explore mode.
 cmd key .
 rng rn2(70)=34 @maybe_generate_rnd_mon allmain.c:166
 rng rn2(79)=62 @moveloop_core allmain.c:360
+hero moves=3 track={"cnt":2,"pnt":2,"sq":[[10,5],[10,5]]}
 cmd key z
 ask What do you want to zap? [a or ?*]
 cmd yn a
@@ -83,6 +85,7 @@ rng rn2(19)=3 @exercise attrib.c:509
 rng rn2(70)=55 @maybe_generate_rnd_mon allmain.c:166
 rng rn2(79)=67 @moveloop_core allmain.c:360
 msg You survived that attempt on your life.
+hero moves=4 track={"cnt":3,"pnt":3,"sq":[[10,5],[10,5],[10,5]]} pack=[{"o_id":35,"otyp":433,"quan":1,"spe":5,"corpsenm":-1,"owt":7,"dknown":1,"age":1,"invlet":97}]
 cmd key z
 ask What do you want to zap? [a or ?*]
 cmd yn a
@@ -96,6 +99,7 @@ msg OK, so you don't die.
 rng rn2(70)=20 @maybe_generate_rnd_mon allmain.c:166
 rng rn2(79)=42 @moveloop_core allmain.c:360
 msg You survived that attempt on your life.
+hero moves=5 track={"cnt":4,"pnt":4,"sq":[[10,5],[10,5],[10,5],[10,5]]} pack=[{"o_id":35,"otyp":433,"quan":1,"spe":4,"corpsenm":-1,"owt":7,"dknown":1,"age":1,"invlet":97}]
 cmd key z
 ask What do you want to zap? [a or ?*]
 cmd yn a

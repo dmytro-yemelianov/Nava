@@ -1,8 +1,9 @@
 ; tu-hungry: a hungry hero there gets one ration, once
 @end
-@state
+@turns
 @cap 1200
 @log start
+@keep newgame_end
 @lua -
 @asktutorial
 @magic

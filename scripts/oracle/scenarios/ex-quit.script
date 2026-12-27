@@ -1,6 +1,6 @@
 ; ex-quit: quitting in explore mode: no score
 @end
-@state
+@turns
 @cap 800
 @want Since you were in discover mode
 @nowizard

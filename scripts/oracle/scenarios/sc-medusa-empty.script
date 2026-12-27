@@ -1,6 +1,6 @@
 ; sc-medusa-empty: Medusa's statues with an empty list
 @end
-@state
+@turns
 @cap 800
 @want cmd mklv medusa
 @nowizard

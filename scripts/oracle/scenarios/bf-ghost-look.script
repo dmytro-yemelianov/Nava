@@ -1,6 +1,6 @@
 ; bf-ghost-look: she walks to the grave and its things
 @end
-@state
+@turns
 @cap 800
 @want ^call bones got
 @nowizard

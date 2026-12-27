@@ -1,6 +1,6 @@
 ; en-prefix-plus: disclose:+i +a +v +g +c +o
 @end
-@state
+@turns
 @cap 800
 @want You die
 @nowizard

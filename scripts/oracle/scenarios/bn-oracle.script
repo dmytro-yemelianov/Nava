@@ -1,6 +1,6 @@
 ; bn-oracle: she dies on the Oracle's level
 @end
-@state
+@turns
 @cap 800
 @want ^call bones saved
 @nowizard

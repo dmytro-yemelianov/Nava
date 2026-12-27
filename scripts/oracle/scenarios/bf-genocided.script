@@ -1,6 +1,6 @@
 ; bf-genocided: the monster she wiped out is gone from the bones
 @end
-@state
+@turns
 @cap 800
 @want ^call bones got
 @nowizard

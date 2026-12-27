@@ -397,7 +397,7 @@ fn yes_no_quit<'a>(answers: &mut impl Iterator<Item = &'a String>) -> Option<Rep
 /// C's line without what its debug mode adds (the kit's C has it, the engine has not):
 /// priest.c:649's " (base %ld)" and insight.c:3284's " (%d; hungry %ld; apport %d)". And
 /// eat.c:2184's line of an apple on macOS where the engine says UNIX's "Core dumped.".
-pub(super) fn without_debug(msg: &str) -> String {
+pub(in crate::oracle) fn without_debug(msg: &str) -> String {
     // version.c getversionstring: C's program is another one
     if msg.contains(" NetHack Version ") {
         return format!("NetHackED {}", env!("CARGO_PKG_VERSION"));

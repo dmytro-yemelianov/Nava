@@ -1,6 +1,6 @@
 ; sc-explore: explore mode takes no entry
 @end
-@state
+@turns
 @cap 800
 @want Since you were in discover mode
 @nowizard

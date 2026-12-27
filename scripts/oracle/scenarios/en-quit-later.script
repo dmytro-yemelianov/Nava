@@ -1,6 +1,6 @@
 ; en-quit-later: she quits later with gold
 @end
-@state
+@turns
 @cap 800
 @want (quit)
 @nowizard

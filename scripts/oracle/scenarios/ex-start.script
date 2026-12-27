@@ -1,8 +1,9 @@
 ; ex-start: the explore mode from the start: the wand of wishing
 @end
-@state
+@turns
 @cap 800
 @log start
+@keep newgame_end
 @lua -
 @playmode explore
 @magic

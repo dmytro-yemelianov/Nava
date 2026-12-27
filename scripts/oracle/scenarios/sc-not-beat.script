@@ -1,6 +1,6 @@
 ; sc-not-beat: three entries of her own that are better
 @end
-@state
+@turns
 @cap 800
 @want You didn't beat your previous score
 @nowizard

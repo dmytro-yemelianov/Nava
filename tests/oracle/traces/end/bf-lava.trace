@@ -25,7 +25,7 @@
 # seed: 4188419811
 # now: 1797163200
 # bones-from: bn-lava
-# script-hash: c44d98758584ea5b
+# script-hash: 8e694ef2ad99b6ff
 level begin dnum=0 dlevel=8 depth=8 ledger=8 cols=80 rows=21 nroom=0 flags={"noteleport":0,"hardfloor":0,"nommap":0,"shortsighted":0,"has_temple":0,"has_shop":0,"has_vault":0,"has_zoo":0,"has_court":0,"has_morgue":0,"has_beehive":0,"has_barracks":0,"has_swamp":0,"has_town":0,"sokoban_rules":0,"is_maze_lev":0,"is_cavernous_lev":0,"arboreal":0,"rndmongen":0,"deathdrops":1,"graveyard":0,"noautosearch":0,"fumaroles":0,"stormy":0,"temperature":0,"nfountains":0,"nsinks":0,"debug_mongen":0} special={"rogue":0,"water":0,"air":0,"fire":0,"earth":0,"astral":0,"stronghold":0,"knox":0,"medusa":0,"oracle":0,"valley":0,"sanctum":0,"wiz1":0,"bigroom":0,"juiblex":0,"mineend":0,"sokoban":0,"endgame":0,"hell":0,"quest":0,"mines":0,"wtower":0,"vtower":0,"invocation":0}
 level looks 97:98 98:97 146:148 148:146 160:161 161:162 162:160 166:168 168:166 169:170 170:169 171:172 172:171 173:198 174:184 176:199 177:195 180:183 181:190 182:188 183:200 184:177 185:180 186:176 187:189 188:192 189:173 190:186 191:187 192:191 193:194 194:174 195:181 196:185 197:193 198:197 199:182 200:196 201:209 202:205 203:208 204:210 205:207 206:202 207:204 208:203 209:201 210:211 211:206 297:314 298:321 299:316 300:319 301:300 302:312 304:306 305:304 306:297 307:318 308:307 310:299 311:301 312:313 313:305 314:298 315:308 316:320 318:310 319:311 320:302 321:315 323:363 324:346 325:348 326:323 327:325 328:343 329:340 330:355 331:333 332:324 333:338 334:341 335:362 336:339 337:361 338:344 339:332 340:331 341:350 342:334 343:349 344:342 345:360 346:356 347:330 348:353 349:345 350:359 351:337 352:357 353:358 354:336 355:352 356:326 357:351 358:354 359:329 360:347 361:335 362:327 363:328 366:387 367:369 368:383 369:384 370:372 371:366 372:373 373:390 374:371 375:377 376:397 377:404 378:381 379:398 380:396 381:392 382:376 383:400 384:406 385:389 386:378 387:402 388:405 389:375 390:380 391:382 392:374 393:394 394:386 395:367 396:395 397:370 398:379 399:391 400:399 401:368 402:388 403:393 404:403 405:401 406:385 410:435 411:417 412:425 413:423 414:428 415:412 416:431 417:433 418:410 419:421 420:418 421:434 422:432 423:416 424:420 425:411 426:419 427:437 428:424 429:427 430:429 431:436 432:414 433:430 434:426 435:415 436:422 437:413 446:443 479:480 480:479
 level row 0 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
@@ -63,6 +63,7 @@ vitals 322 born=1 died=0 flags=0
 cmd key .
 rng rn2(70)=24 @maybe_generate_rnd_mon allmain.c:166
 rng rn2(82)=35 @moveloop_core allmain.c:360
+hero moves=2 track={"cnt":1,"pnt":1,"sq":[[10,5]]}
 cmd key >
 rng rn2(3)=0 @getbones bones.c:645
 rng rnd(2)=1 @next_ident mkobj.c:521
@@ -112,17 +113,22 @@ rng rn2(12)=8 @mcalcmove mon.c:1164
 rng rn2(70)=48 @maybe_generate_rnd_mon allmain.c:166
 rng rn2(400)=218 @dosounds sounds.c:335
 rng rn2(82)=5 @moveloop_core allmain.c:360
+mon 119 meverseen=1
+hero y=9 moves=3 ux0=10 uy0=9 uz0=0,9 track={"cnt":2,"pnt":2,"sq":[[10,5],[10,9]]}
 cmd key .
 rng rn2(12)=2 @mcalcmove mon.c:1164
 rng rn2(70)=35 @maybe_generate_rnd_mon allmain.c:166
 rng rn2(400)=163 @dosounds sounds.c:335
 rng rn2(82)=33 @moveloop_core allmain.c:360
+mon 119 movement=12
+hero moves=4 track={"cnt":3,"pnt":3,"sq":[[10,5],[10,9],[10,9]]}
 cmd key .
 rng rn2(7)=6 @disturb monmove.c:351
 rng rn2(12)=1 @mcalcmove mon.c:1164
 rng rn2(70)=52 @maybe_generate_rnd_mon allmain.c:166
 rng rn2(400)=22 @dosounds sounds.c:335
 rng rn2(82)=14 @moveloop_core allmain.c:360
+hero moves=5 track={"cnt":4,"pnt":4,"sq":[[10,5],[10,9],[10,9],[10,9]]}
 cmd key :
 msg There is a staircase up to level 8 here.
 cmd key #

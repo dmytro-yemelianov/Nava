@@ -1,6 +1,6 @@
 ; en-leash: she dies with a little dog on a leash
 @end
-@state
+@turns
 @cap 800
 @want You die
 @nowizard

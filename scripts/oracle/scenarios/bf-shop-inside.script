@@ -1,6 +1,6 @@
 ; bf-shop-inside: the keeper of the bones' shop
 @end
-@state
+@turns
 @cap 800
 @want ^call bones got
 @nowizard

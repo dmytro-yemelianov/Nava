@@ -26,7 +26,7 @@
 # now: 1797163200
 # record-1: 5.0.0 29125 0 1 1 16 16 0 20261213 20261213 0 Val Hum Fem Neu wizard,escaped
 # xlog-1: version=5.0.0	points=29125	deathdnum=0	deathlev=1	maxlvl=1	hp=16	maxhp=16	deaths=0	deathdate=20261213	birthdate=20261213	uid=0	role=Val	race=Hum	gender=Fem	align=Neu	name=wizard	death=escaped	conduct=0xbff	turns=2	achieve=0x0	achieveX=	conductX=foodless,vegan,vegetarian,atheist,weaponless,pacifist,illiterate,polyless,polyselfless,wishless,genocideless,unrerolled	realtime=0	starttime=1797163200	endtime=1797163200	gender0=Fem	align0=Neu	flags=0x4	gold=120	wish_cnt=0	arti_wish_cnt=1	bones=0	rerolls=0
-# script-hash: 881d5588343b1b8a
+# script-hash: 50dde48f5d763cd6
 level begin dnum=0 dlevel=1 depth=1 ledger=1 cols=80 rows=21 nroom=10 flags={"noteleport":0,"hardfloor":0,"nommap":0,"shortsighted":0,"has_temple":0,"has_shop":0,"has_vault":1,"has_zoo":0,"has_court":0,"has_morgue":0,"has_beehive":0,"has_barracks":0,"has_swamp":0,"has_town":0,"sokoban_rules":0,"is_maze_lev":0,"is_cavernous_lev":0,"arboreal":0,"rndmongen":1,"deathdrops":1,"graveyard":0,"noautosearch":0,"fumaroles":0,"stormy":0,"temperature":0,"nfountains":0,"nsinks":0,"debug_mongen":0} special={"rogue":0,"water":0,"air":0,"fire":0,"earth":0,"astral":0,"stronghold":0,"knox":0,"medusa":0,"oracle":0,"valley":0,"sanctum":0,"wiz1":0,"bigroom":0,"juiblex":0,"mineend":0,"sokoban":0,"endgame":0,"hell":0,"quest":0,"mines":0,"wtower":0,"vtower":0,"invocation":0}
 level looks 97:99 99:100 100:97 146:148 148:146 159:160 160:162 162:159 166:170 169:171 170:169 171:172 172:166 173:184 174:173 175:192 176:187 177:190 178:188 179:183 181:199 182:185 183:191 184:196 185:195 186:179 187:175 188:200 189:178 190:189 191:181 192:193 193:176 194:174 195:194 196:197 197:182 198:186 199:177 200:198 201:208 202:207 203:204 204:210 205:202 206:201 207:203 208:205 210:206 298:321 299:318 300:302 301:312 302:311 303:305 304:320 305:319 306:313 307:303 308:298 309:300 310:301 311:299 312:306 313:307 314:308 315:314 316:304 317:316 318:310 319:317 320:315 321:309 323:333 324:338 325:339 326:357 327:340 328:347 329:343 330:345 331:334 332:359 333:354 334:362 335:363 336:352 337:356 338:324 339:344 340:337 341:353 342:358 343:327 344:335 345:323 346:355 347:332 348:351 349:341 351:326 352:331 353:328 354:330 355:329 356:346 357:360 358:361 359:342 360:349 361:325 362:348 363:336 366:401 367:386 368:395 369:392 370:393 371:384 372:391 373:380 374:385 375:400 376:405 377:373 379:383 380:368 381:369 382:399 383:390 384:382 385:377 386:403 387:402 388:387 389:396 390:388 391:389 392:374 393:370 394:375 395:381 396:379 397:376 398:366 399:394 400:367 401:406 402:371 403:397 405:372 406:398 410:424 412:420 413:434 414:422 415:435 416:428 417:419 418:430 419:425 420:427 421:416 422:437 423:429 424:436 425:412 426:417 427:432 428:431 429:426 430:413 431:410 432:423 434:418 435:415 436:414 437:421 446:443 457:440 479:480 480:479
 level row 0 typ=20{51}2F20{28} flags=0O0800{74}080O{3} bits=00{80} seenv=00{80} roomno=00{80}
@@ -124,6 +124,11 @@ rng rn2(200)=135 @dosounds sounds.c:238
 rng rn2(20)=11 @gethungry eat.c:3194
 rng rn2(82)=21 @moveloop_core allmain.c:360
 rng rn2(31)=22 @moveloop_core allmain.c:415
+mon 85 movement=12
+mon 58 movement=12
+mon 26 movement=12
+mon 11 movement=12
+hero moves=2 uhunger=899 track={"cnt":1,"pnt":1,"sq":[[59,8]]}
 cmd key <
 ask Beware, there will be no return!  Still climb?
 cmd yn y

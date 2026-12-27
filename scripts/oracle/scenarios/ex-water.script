@@ -1,6 +1,6 @@
 ; ex-water: drowning refused
 @end
-@state
+@turns
 @cap 800
 @want ask Die\?
 @nowizard

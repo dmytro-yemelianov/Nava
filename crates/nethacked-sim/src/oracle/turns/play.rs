@@ -1,6 +1,7 @@
 //! One command of [`super::replay_turns`]: the engine's steps for it, and
 //! what of the world and its lines differs from C's after them.
 
+use std::any::Any;
 use std::panic::{catch_unwind, AssertUnwindSafe};
 
 use nethacked_core::energy::NORMAL_SPEED;
@@ -8,13 +9,14 @@ use nethacked_core::ActionAst;
 
 use super::super::calls::{DiffKind, Touched};
 use super::super::compare::compare_state;
+use super::super::ending::is_end_question;
 use super::super::loader::Loader;
 use super::super::words::words_left;
-use super::super::Draw;
+use super::super::{Draw, TraceEvent};
 use super::keys::Command;
 use super::pages::{compared, lines_of};
 use super::replies::{self, without_debug};
-use super::{list_keys, magic_keys, questions, setup};
+use super::{list_keys, magic_keys, questions, setup, Ending};
 use crate::cmdq::Cq;
 use crate::end::{EndHow, Killer};
 use crate::events::GameEvent;
@@ -95,6 +97,8 @@ fn answered_by_rules(actual: &mut SimulationWorld, command: &Command) -> Option<
             let own = Killer::by("his own player");
             events.extend(actual.end_game(EndHow::Died, own));
         }
+        // C: end.c done2, as the frontends end a game today
+        Command::Quit => events.extend(actual.end_game(EndHow::Quit, Killer::default())),
         Command::Unknown(text) => events.push(GameEvent::LogMessage { text: text.clone() }),
         Command::NoDirection { keys, trap, then } => {
             for key in keys {
@@ -206,6 +210,18 @@ fn answer_all(
     asked
 }
 
+fn entered(w: &mut SimulationWorld) -> Option<&'static str> {
+    w.take_entered_stubs().first().copied()
+}
+
+/// What a command that unwound shows.
+fn panicked(w: &mut SimulationWorld, p: Box<dyn Any + Send>, outlived: bool) -> Found {
+    let d = super::super::compare::unwound(p);
+    // C's draws after its `Die?` were dropped, the engine's stay
+    let over = d.text.ends_with("C: no draw left") && w.ending.game.is_some();
+    (!over || !outlived).then(|| (None, d.kind, d.text, entered(w)))
+}
+
 /// Plays one action on `actual` (after C's `m` prefix when `forced`) and
 /// compares it with the expected world.
 pub(super) fn play(
@@ -213,7 +229,7 @@ pub(super) fn play(
     (action, replies): (Command, &[String]),
     (count, forced): (u32, bool),
     draws: Vec<Draw>,
-    msgs: &[String],
+    (msgs, end): (&[String], Option<(&Ending<'_>, &[TraceEvent])>),
     exp: &Loader,
     touched: &Touched,
 ) -> Found {
@@ -226,17 +242,15 @@ pub(super) fn play(
     );
     let answers = (replies, touched.unfinished.as_deref());
     let run = catch_unwind(AssertUnwindSafe(|| step(actual, action, answers, forced)));
-    let stub = |w: &mut SimulationWorld| w.take_entered_stubs().first().copied();
     let (events, ours) = match run {
         Ok(e) => e,
-        Err(p) => {
-            let d = super::super::compare::unwound(p);
-            // C's draws after its `Die?` were dropped, the engine's stay
-            let over = d.text.ends_with("C: no draw left") && actual.ending.game.is_some();
-            return (!over || !touched.outlived).then(|| (None, d.kind, d.text, stub(actual)));
-        }
+        Err(p) => return panicked(actual, p, touched.outlived),
     };
-    let stub = stub(actual);
+    let stub = entered(actual);
+    if let Some((end, log)) = end.filter(|_| actual.ending.game.is_some() && !touched.outlived) {
+        let told = told_lines(&events, help, msgs, actual.locale);
+        return ended(actual, (end, &told, log), (&touched.asks, ours), stub);
+    }
     if let Some((kind, text)) = left_over(actual) {
         return Some((None, kind, text, stub));
     }
@@ -266,6 +280,31 @@ pub(super) fn play(
     }
     let first = compare_state(actual, exp, touched).into_iter().next();
     first.map(|d| (monster_of(&d.text), d.kind, d.text, stub))
+}
+
+/// A command that ended the game: `end` asks the disclosure's questions and compares
+/// all the command said; the questions before them are checked here.
+fn ended(
+    actual: &mut SimulationWorld,
+    (end, told, log): (&Ending<'_>, &[String], &[TraceEvent]),
+    (asks, ours): (&[String], Vec<String>),
+    stub: Option<&'static str>,
+) -> Found {
+    let before = asks.iter().position(|q| is_end_question(q));
+    let before = &asks[..before.unwrap_or(asks.len())];
+    let unasked = questions::not_asked(actual, before, ours);
+    let found = match catch_unwind(AssertUnwindSafe(|| end(actual, told, log))) {
+        Ok(found) => found,
+        Err(p) => {
+            let d = super::super::compare::unwound(p);
+            Some((d.kind, d.text))
+        }
+    };
+    let stub = stub.or_else(|| actual.take_entered_stubs().first().copied());
+    let found = left_over(actual)
+        .or(found)
+        .or_else(|| unasked.map(|text| (DiffKind::Message, text)));
+    found.map(|(kind, text)| (None, kind, text, stub))
 }
 
 /// The difference of Rust's lines from C's `msgs`; where C's command is `cut`, of as many.

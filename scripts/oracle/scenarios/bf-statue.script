@@ -1,6 +1,6 @@
 ; bf-statue: the next game finds the bones of bn-statue
 @end
-@state
+@turns
 @cap 800
 @want ^call bones got
 @nowizard

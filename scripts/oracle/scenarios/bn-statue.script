@@ -1,6 +1,6 @@
 ; bn-statue: petrified: a statue holds her things
 @end
-@state
+@turns
 @cap 800
 @want ^call bones saved
 @nowizard

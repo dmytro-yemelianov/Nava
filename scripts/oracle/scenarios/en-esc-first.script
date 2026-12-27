@@ -1,6 +1,6 @@
 ; en-esc-first: Escape at the first question
 @end
-@state
+@turns
 @cap 800
 @want You die
 @nowizard

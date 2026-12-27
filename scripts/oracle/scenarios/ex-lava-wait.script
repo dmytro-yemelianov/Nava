@@ -1,6 +1,6 @@
 ; ex-lava-wait: the timeouts of the gifts run out in the lava
 @end
-@state
+@turns
 @cap 800
 @want (?=.*ask Die\?).*(You sink|burn|lava)
 @nowizard

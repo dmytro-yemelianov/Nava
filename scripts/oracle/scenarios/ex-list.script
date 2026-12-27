@@ -1,6 +1,6 @@
 ; ex-list: the vanquished list in the explore mode
 @end
-@state
+@turns
 @cap 800
 @want ^win +3 newts
 @nowizard
