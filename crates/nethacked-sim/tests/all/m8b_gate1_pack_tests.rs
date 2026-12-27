@@ -132,6 +132,39 @@ fn the_menu_splits_a_welded_stack_and_cursed_loadstones() {
     }
 }
 
+// GR36-5. C: invent.c display_minventory
+#[test]
+fn belongings_stand_under_headings_without_sortpack_too() {
+    let mut w = hero();
+    let at = Coord::new_unchecked(11, 5);
+    w.spawn_monster_by_name("soldier", at);
+    let mon = w
+        .arena
+        .actors
+        .iter()
+        .find(|(_, a)| a.coord == at)
+        .unwrap()
+        .0;
+    for id in w.minvent(mon) {
+        w.arena.items[id].location = ItemLocation::Limbo;
+    }
+    for kind in [K::APPLE, K::DAGGER, K::ORANGE, K::SHORT_SWORD] {
+        new_object(&mut w, kind, ItemLocation::CarriedBy(mon), Buc::Uncursed, 0);
+    }
+    let with = w.clone().minventory_lines(mon);
+    assert!(
+        with.iter().any(|l| l == "Weapons") && with.len() == 6,
+        "{with:?}"
+    );
+    w.set_option("!sortpack");
+    let without = w.minventory_lines(mon);
+    let heads = |lines: &[String]| -> Vec<usize> {
+        let head = |l: &&str| lines.iter().position(|line| line == l);
+        ["Weapons", "Comestibles"].iter().filter_map(head).collect()
+    };
+    assert_eq!(heads(&without), [0, 3], "{without:?}");
+}
+
 // GR36-6. C: cmd.c act_on_act; pray.c dosacrifice; eat.c floorfood
 #[test]
 fn the_menu_of_the_square_offers_the_corpse_on_the_altar() {
