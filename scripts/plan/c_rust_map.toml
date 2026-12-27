@@ -357,6 +357,16 @@ maybe_wail = { rust = "SimulationWorld::maybe_wail", seen = "crates/nethacked-si
 see_monster_closeup = { rust = "SimulationWorld::see_monster_closeup", seen = "crates/nethacked-sim/src/mtravel/notice.rs see_monster_closeup" }
 tunesuffix = { rust = "tunesuffix", seen = "crates/nethacked-sim/src/overview/print.rs tunesuffix" }
 artifact_score = { rust = "SimulationWorld::artifact_points", seen = "crates/nethacked-sim/src/identify.rs artifact_points" }
+# From the `map:` lines of report W1W2
+help_dir = { rust = "SimulationWorld::no_direction", seen = "crates/nethacked-sim/src/question/help_dir.rs help_dir" }
+handle_tip = { rust = "SimulationWorld::handle_tip", seen = "crates/nethacked-sim/src/tips.rs handle_tip" }
+better_not_take_that_off = { rust = "SimulationWorld::better_not_take_that_off", seen = "crates/nethacked-sim/src/wear/gloves.rs better_not_take_that_off" }
+carrying_stoning_corpse = { rust = "SimulationWorld::carrying_stoning_corpse", seen = "crates/nethacked-sim/src/wear/gloves.rs carrying_stoning_corpse" }
+reroll_menu = { rust = "SimulationWorld::reroll_menu", seen = "crates/nethacked-sim/src/u_init/roleplay.rs reroll_menu" }
+pauper_reinit = { rust = "SimulationWorld::pauper_reinit", seen = "crates/nethacked-sim/src/u_init/roleplay.rs pauper_reinit" }
+welcome = { rust = "SimulationWorld::welcome", seen = "crates/nethacked-sim/src/greeting.rs welcome" }
+enter_explore_mode = { rust = "SimulationWorld::enter_explore_mode", seen = "crates/nethacked-sim/src/question/debug.rs enter_explore_mode" }
+paranoid_ynq = { rust = "SimulationWorld::paranoid_ynq", seen = "crates/nethacked-sim/src/question/word.rs paranoid_ynq" }
 
 [call]
 # M4 object state (X1)
