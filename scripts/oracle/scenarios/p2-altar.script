@@ -1,0 +1,13 @@
+; p2-altar: D on an altar
+@turns
+@want flash
+yn-default n
+setup
+identify
+probe
+log on
+key D
+pickrow All types
+pick abc
+log off
+probe

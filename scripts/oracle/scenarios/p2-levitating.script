@@ -1,0 +1,16 @@
+; p2-levitating: D while levitating: they hit the floor
+@turns
+@want hits the floor|You drop.*shatter
+yn-default n
+setup
+identify
+probe
+log on
+key P
+yn a
+yn r
+key D
+pickrow All types
+pick bc
+log off
+probe

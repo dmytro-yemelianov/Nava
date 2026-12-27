@@ -1,0 +1,14 @@
+; p2-justpicked-count: a count on what was picked up
+@turns
+@want You drop 2 .*darts
+yn-default n
+setup
+identify
+probe
+log on
+key l
+key ,
+key D
+pick 2P
+log off
+probe

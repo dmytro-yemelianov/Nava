@@ -1,0 +1,15 @@
+; p2-terse: !verbose: D says nothing of each drop
+@turns
+@want ^menu All types.*cmd pick ac
+@options !verbose
+yn-default n
+setup
+identify
+probe
+log on
+key D
+pickrow All types
+pick ac
+key :
+log off
+probe

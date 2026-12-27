@@ -1,0 +1,25 @@
+; p2-shop-sell: a D in a shop: each offer, y and n
+@turns
+@want Sell it\?.*Sell it\?
+@retry 10
+yn-default n
+setup
+identify
+probe
+log on
+key k
+key k
+key k
+key k
+key k
+key D
+pickrow All types
+pick abcd
+yn y
+yn n
+yn y
+yn n
+key i
+key \e
+log off
+probe

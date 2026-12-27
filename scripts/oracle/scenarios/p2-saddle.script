@@ -1,0 +1,14 @@
+; p2-saddle: nothing of the saddle: she sits on it
+@turns
+@want You drop
+yn-default n
+setup
+set ride pony
+identify
+probe
+log on
+key D
+pickrow All types
+pick ab
+log off
+probe

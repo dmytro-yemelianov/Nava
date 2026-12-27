@@ -1,0 +1,15 @@
+; p2-worn: what she wears is not dropped
+@turns
+@want You cannot drop something you are wearing.*You drop
+yn-default n
+setup
+identify
+probe
+log on
+key W
+yn a
+key D
+pickrow All types
+pick ab
+log off
+probe

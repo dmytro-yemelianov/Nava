@@ -1,0 +1,12 @@
+; p2-unknown: things of unknown status
+@turns
+@want ^menu Items of unknown Bless/Curse status.*You drop
+yn-default n
+setup
+probe
+log on
+key D
+pickrow unknown Bless
+pick a
+log off
+probe

@@ -1,0 +1,13 @@
+; p2-sink: D of a ring on a sink
+@turns
+@want ^msg You drop an? .*ring .*down the drain
+yn-default n
+setup
+identify
+probe
+log on
+key D
+pickrow All types
+pick ab
+log off
+probe

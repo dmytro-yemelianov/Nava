@@ -1,0 +1,21 @@
+; p2-shop-unpaid: the unpaid category
+@turns
+@want Unpaid items
+@retry 10
+yn-default n
+setup
+identify
+probe
+log on
+key k
+key k
+key k
+key k
+key k
+key ,
+pick a
+key D
+pickrow Unpaid
+pick e
+log off
+probe

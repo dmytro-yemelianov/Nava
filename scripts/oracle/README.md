@@ -428,6 +428,8 @@ The driver of M8b adds two `set` items, the value being the rest of the line:
 
 - `set lost X Y thrown|dropped|stolen|exploding`: `how_lost` of every object on that square (a theft cannot be staged otherwise).
 
+A menu pick takes a count before its letter (`pick 2a` is two of row `a`).
+
 Before `log on` none of the three is in the trace: a replay reads it from the script.
 
 ## Forms, steeds and tools (M7c)

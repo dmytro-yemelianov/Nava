@@ -1,0 +1,17 @@
+; p2-paranoid-quit: A alone, q: nothing
+@turns
+@want Really autoselect All\?
+@options paranoid_confirmation:Autoall
+yn-default n
+setup
+identify
+probe
+log on
+key D
+pick A
+yn q
+key D
+pick A
+yn \e
+log off
+probe

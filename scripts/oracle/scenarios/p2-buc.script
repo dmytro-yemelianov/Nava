@@ -1,0 +1,19 @@
+; p2-buc: the blessed, the cursed, the uncursed
+@turns
+@want ^msg You drop a blessed
+yn-default n
+setup
+identify
+probe
+log on
+key D
+pickrow known to be Blessed
+pick b
+key D
+pickrow known to be Cursed
+pick c
+key D
+pickrow known to be Uncursed
+pick a
+log off
+probe

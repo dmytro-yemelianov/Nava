@@ -1,0 +1,19 @@
+; p2-paranoid-words: with Confirm the whole word
+@turns
+@want Really autoselect All\? \[yes\|no
+@options paranoid_confirmation:Confirm Autoall
+yn-default n
+setup
+identify
+probe
+log on
+key D
+pick A
+line y
+line no
+key s
+key D
+pick A
+line yes
+log off
+probe

@@ -1,0 +1,14 @@
+; p2-corpse-gloves: gloved: not asked
+@turns
+@want You drop an? [a-z ]*cockatrice corpse
+yn-default n
+setup
+identify
+probe
+log on
+key W
+yn c
+key d
+yn a
+log off
+probe

@@ -1,0 +1,15 @@
+; p2-paranoid-no: A alone, no: 'a' instead
+@turns
+@want Really autoselect All\?.*What would you like to drop
+@options paranoid_confirmation:Autoall
+yn-default n
+setup
+identify
+probe
+log on
+key D
+pick A
+yn n
+pick a
+log off
+probe

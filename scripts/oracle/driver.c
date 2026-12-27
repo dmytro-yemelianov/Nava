@@ -31,7 +31,8 @@
      mark NAME    write "=== mark NAME" into the log
      yn-default X answer X to every later yn prompt the script does not
                   answer itself (endings: "Die?" and the DYWYPI questions)
-     pick XY      the rows to select in the menu C asks next, by letter
+     pick XY      the rows to select in the menu C asks next, by letter;
+                  digits before a letter are its count (M8b): pick 2a
      pick? XY     the same, but a letter with no row is skipped, and a
                   "pick?" no menu asks for is dropped (a scroll of identify
                   asks for as many rows as a roll allows, or none)
@@ -331,16 +332,24 @@ static int pick_rows(int w, int how, struct menu_item **out) {
     } else
         letters = take("pick ");
 chosen:
-    n = (int) strlen(letters);
+    for (n = 0, k = 0; letters[k]; k++)
+        if (letters[k] < '0' || letters[k] > '9') n++;
     if (!n) return 0;
     if (how == PICK_NONE || (how == PICK_ONE && n != 1) || w < 1 || w > 63)
         menu_fail("!! this menu cannot take pick", letters);
     sel = calloc((size_t) n, sizeof *sel);
-    for (k = 0; k < n; k++) {
-        for (r = 0; r < nrows[w] && rows[w][r].letter != letters[k]; r++) ;
-        if (r == nrows[w]) menu_fail("!! no menu row for pick", letters);
-        sel[k].item = rows[w][r].id;
-        sel[k].count = -1;
+    {
+        const char *p = letters;
+
+        for (k = 0; k < n; k++, p++) {
+            long count = 0;
+
+            while (*p >= '0' && *p <= '9') count = 10 * count + (*p++ - '0');
+            for (r = 0; r < nrows[w] && rows[w][r].letter != *p; r++) ;
+            if (r == nrows[w]) menu_fail("!! no menu row for pick", letters);
+            sel[k].item = rows[w][r].id;
+            sel[k].count = count ? count : -1;
+        }
     }
     *out = sel;
     return n;
