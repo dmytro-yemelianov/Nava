@@ -25,7 +25,7 @@
 # seed: 3051226978
 # now: 1797163200
 # options: autopickup
-# script-hash: cd3dea4be9af8264
+# script-hash: cea784bf5a481d40
 # end-St: 18/02
 # end-Dx: 11
 # end-Co: 18
@@ -39,8 +39,8 @@
 # end-xl: 1
 # end-exp: 0
 # end-dlvl: 1
-# end-nutrition: 899
-# end-moves: 2
+# end-nutrition: 900
+# end-moves: 1
 # end-luck: 0
 # end-encumbrance: Unencumbered
 step init_objects ident=2
@@ -315,6 +315,6 @@ rng rn2(20)=19 @vary_init_attr attrib.c:769
 rng rn2(20)=19 @vary_init_attr attrib.c:769
 step u_init_skills_discoveries ident=53
 step newgame_end ident=53
-draws 7
+draws 2
 msg Velkommen wizard, welcome to NetHack!  You are a neutral human Valkyrie.
-cmd key .
+cmd key \e

@@ -152,7 +152,9 @@ fn wishes(t: &Trace) -> (Vec<Asked>, Vec<String>) {
             TraceEvent::Step { .. }
             | TraceEvent::Draws(_)
             | TraceEvent::State { .. }
-            | TraceEvent::Word(..) => panic!("{event:?}"),
+            | TraceEvent::Word(..)
+            | TraceEvent::File(_)
+            | TraceEvent::History(_) => panic!("{event:?}"),
         }
     }
     (asked, pack)

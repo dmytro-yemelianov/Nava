@@ -25,7 +25,7 @@
 # seed: 3627730391
 # now: 1797163200
 # options: mention_decor,autopickup
-# script-hash: 4ae691e84ce569ff
+# script-hash: 38f98e683b873cdd
 # end-St: 16
 # end-Dx: 13
 # end-Co: 18
@@ -39,8 +39,8 @@
 # end-xl: 1
 # end-exp: 0
 # end-dlvl: 1
-# end-nutrition: 899
-# end-moves: 2
+# end-nutrition: 900
+# end-moves: 1
 # end-luck: 0
 # end-encumbrance: Unencumbered
 step init_objects ident=2
@@ -313,7 +313,7 @@ rng rn2(20)=19 @vary_init_attr attrib.c:769
 rng rn2(20)=7 @vary_init_attr attrib.c:769
 step u_init_skills_discoveries ident=49
 step newgame_end ident=49
-draws 9
+draws 2
 msg Velkommen wizard, welcome to NetHack!  You are a neutral human Valkyrie.
 msg There is a staircase up out of the dungeon here.
-cmd key .
+cmd key \e

@@ -25,7 +25,7 @@
 # seed: 2863331757
 # now: 1797163200
 # options: mention_map
-# script-hash: 536e35e55742debf
+# script-hash: 93de2aa07e6ef2e3
 # end-St: 17
 # end-Dx: 16
 # end-Co: 18
@@ -39,8 +39,8 @@
 # end-xl: 1
 # end-exp: 0
 # end-dlvl: 1
-# end-nutrition: 899
-# end-moves: 2
+# end-nutrition: 900
+# end-moves: 1
 # end-luck: 0
 # end-encumbrance: Unencumbered
 step init_objects ident=2
@@ -312,7 +312,7 @@ rng rn2(20)=17 @vary_init_attr attrib.c:769
 rng rn2(20)=1 @vary_init_attr attrib.c:769
 step u_init_skills_discoveries ident=52
 step newgame_end ident=52
-draws 7
+draws 2
 msg Velkommen wizard, welcome to NetHack!  You are a neutral human Valkyrie.
 msg You are in a rectangular 4 by 5 room.
 msg (north): a tripe ration.
@@ -320,4 +320,4 @@ msg (southeast): a statue of a newt.
 msg (2south,1west): 5 gold pieces.
 msg (2south,2east): doorway.
 msg (3south,1east): a carrot.
-cmd key .
+cmd key \e

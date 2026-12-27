@@ -5,6 +5,6 @@
 @lua -
 @timeout 60
 probe
-key .
+key \e
 log off
 probe

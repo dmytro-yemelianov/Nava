@@ -1,6 +1,7 @@
 ; w2-start-pauper: a pauper: nothing, no skills, no spells
 @want You are without possessions
 @options pauper
+@turns
 @log start
 @lua -
 @timeout 60

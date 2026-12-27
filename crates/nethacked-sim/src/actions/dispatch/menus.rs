@@ -12,21 +12,33 @@ impl SimulationWorld {
         match action {
             ActionAst::Options => self.ask_option(),
             ActionAst::DropSome { picks } => self.drop_picks(&picks, events),
-            // P1: dotogglepickup; P2: doddrop; I2: doprgold, dowipe, itemactions
-            ActionAst::TogglePickup
-            | ActionAst::DropTypes
-            | ActionAst::ShowGold
-            | ActionAst::Wipe
-            | ActionAst::ItemMenu(_) => {}
-            // L2: dolookaround; L3: the rest
-            ActionAst::LookAround
-            | ActionAst::Help
-            | ActionAst::WhatDoes
-            | ActionAst::VersionShort
-            | ActionAst::History
-            | ActionAst::Repeat
-            | ActionAst::HereMenu
-            | ActionAst::ThereMenu => {}
+            ActionAst::TogglePickup => {
+                self.dotogglepickup(events);
+            }
+            ActionAst::DropTypes => {
+                self.doddrop(events);
+            }
+            ActionAst::ShowGold => {
+                self.doprgold(events);
+            }
+            ActionAst::Wipe => {
+                self.dowipe(events);
+            }
+            ActionAst::ItemMenu(index) => {
+                if let Some(&obj) = self.invent().get(index) {
+                    self.itemactions(obj, events);
+                }
+            }
+            ActionAst::LookAround => {
+                self.dolookaround(events);
+            }
+            ActionAst::Help => self.dohelp(events),
+            ActionAst::WhatDoes => self.dowhatdoes(events),
+            ActionAst::VersionShort => self.doversion(events),
+            ActionAst::History => self.dohistory(events),
+            ActionAst::Repeat => self.do_repeat(events),
+            ActionAst::HereMenu => self.doherecmdmenu(events),
+            ActionAst::ThereMenu => self.dotherecmdmenu(events),
             // taken apart before the dispatch
             other => debug_assert!(false, "{other:?} is not a command of a menu"),
         }

@@ -25,7 +25,7 @@
 # seed: 3808875280
 # now: 1797163200
 # options: legacy
-# script-hash: a7de5bface7e3453
+# script-hash: fd8c64fc9335a0b3
 # end-St: 18/03
 # end-Dx: 14
 # end-Co: 14
@@ -254,6 +254,69 @@ draws 3
 step mklev ident=2
 draws 2592
 step makedog ident=53
+level begin dnum=0 dlevel=1 depth=1 ledger=1 cols=80 rows=21 nroom=7 flags={"noteleport":0,"hardfloor":0,"nommap":0,"shortsighted":0,"has_temple":0,"has_shop":0,"has_vault":0,"has_zoo":0,"has_court":0,"has_morgue":0,"has_beehive":0,"has_barracks":0,"has_swamp":0,"has_town":0,"sokoban_rules":0,"is_maze_lev":0,"is_cavernous_lev":0,"arboreal":0,"rndmongen":1,"deathdrops":1,"graveyard":0,"noautosearch":0,"fumaroles":0,"stormy":0,"temperature":0,"nfountains":0,"nsinks":0,"debug_mongen":0} special={"rogue":0,"water":0,"air":0,"fire":0,"earth":0,"astral":0,"stronghold":0,"knox":0,"medusa":0,"oracle":0,"valley":0,"sanctum":0,"wiz1":0,"bigroom":0,"juiblex":0,"mineend":0,"sokoban":0,"endgame":0,"hell":0,"quest":0,"mines":0,"wtower":0,"vtower":0,"invocation":0}
+level looks 148:149 149:148 159:161 161:162 162:159 166:172 167:170 168:167 169:171 170:166 171:169 172:168 173:191 174:183 175:184 176:181 177:187 178:198 179:189 180:192 181:193 182:200 183:199 184:177 185:182 186:194 187:179 188:195 189:176 191:188 192:180 193:196 194:197 195:178 196:175 197:185 198:186 199:174 200:173 201:205 202:207 203:202 204:203 205:204 206:209 207:208 208:211 209:206 210:201 211:210 297:299 298:313 299:320 300:306 301:319 302:309 303:318 304:302 305:304 306:308 307:310 308:297 309:321 310:315 311:307 312:314 313:300 314:317 315:316 316:305 317:312 318:311 319:301 320:303 321:298 323:341 325:348 326:351 327:343 328:354 329:327 330:355 331:352 332:361 333:346 334:326 336:338 337:363 338:339 339:334 340:333 341:353 342:357 343:337 344:329 345:358 346:356 347:323 348:349 349:350 350:330 351:331 352:325 353:347 354:340 355:362 356:360 357:359 358:342 359:344 360:336 361:328 362:332 363:345 366:386 367:378 368:394 369:388 370:368 371:377 372:402 373:390 374:391 375:401 376:383 377:397 378:374 379:389 380:367 381:379 382:405 383:381 384:395 385:387 386:376 387:398 388:366 389:382 390:406 391:392 392:385 393:369 394:403 395:393 396:372 397:384 398:400 399:404 400:375 401:371 402:399 403:380 404:373 405:370 406:396 410:418 411:420 412:434 413:416 414:430 415:437 416:411 417:419 418:423 419:436 420:421 421:410 422:435 423:428 424:425 425:433 426:417 427:412 428:415 429:427 430:422 432:414 433:413 434:426 435:429 436:424 437:432 457:443 479:480 480:479
+level row 0 typ=20{52}2O20{27} flags=0O0O0800{72}080O{4} bits=00{80} seenv=00{80} roomno=00{80}
+level row 1 typ=20{9}2O20{35}2322{6}2E2420{26} flags=0O0O0800{42}01{9}00{21}080O{4} bits=00{45}0B{9}00{26} seenv=00{80} roomno=00{45}08{9}00{26}
+level row 2 typ=20{6}2322{5}2420{17}2322{3}2420{10}212P{7}2N2O{7}20{19} flags=0O0O0800{3}01{7}00{17}01{5}00{10}0100{29}080O{4} bits=00{6}0B{7}00{17}0B{5}00{10}0A02{7}0A00{26} seenv=00{80} roomno=00{6}04{7}00{17}06{5}00{10}08{9}00{26}
+level row 3 typ=20{6}212Q2P{4}2N2O{9}20{8}212P{3}2120{6}2O{4}2N2P{7}2120{6}2O20{19} flags=0O0O0800{3}010100{22}0100{3}0200{10}0400{7}0200{21}080O{4} bits=00{6}0A02{5}0A00{17}0A02{3}0A00{10}0A02{7}0A00{26} seenv=00{80} roomno=00{6}04{7}00{17}06{5}00{10}08{9}00{26}
+level row 4 typ=20{6}212P{5}2120{6}2322{5}2420{4}212P{3}2120{5}2O2O20{3}212P{7}2120{6}2O2O2322{11}2420{5} flags=0O0O0800{3}0100{5}0200{6}01{7}00{4}0100{3}0200{10}0100{7}0200{8}01{13}080O{4} bits=00{6}0A02{5}0A00{6}0B{7}00{4}0A02{3}0A00{10}0A02{7}0A00{8}0B{13}00{5} seenv=00{80} roomno=00{6}04{7}00{6}05{7}00{4}06{5}00{10}08{9}00{8}09{13}00{5}
+level row 5 typ=20{6}212P{5}2N2O{6}2N2P{5}2120202O2O2N2P{3}2120{4}2O2O20{4}25222E22222E22222620{7}2O212P{11}2120{5} flags=0O0O0800{3}0100{5}0400{6}0400{5}0200{8}0200{10}0102{7}0100{8}0100{11}02080O{4} bits=00{6}0A02{5}0A00{6}0A02{5}0A00{4}0A02{3}0A00{10}0B{9}00{8}0A02{11}0A00{5} seenv=00{80} roomno=00{6}04{7}00{6}05{7}00{4}06{5}00{10}08{9}00{8}09{13}00{5}
+level row 6 typ=20{6}212P{5}21202O{5}212P{5}2120202O20212P{3}2120{4}2O20{7}2F20202F20{10}2O2N2P{11}2120{5} flags=0O0O0800{3}0100{5}0200{6}0100{5}0200{4}0100{3}0200{39}02080O{4} bits=00{6}0A02{5}0A00{6}0A02{5}0A00{4}0A02{3}0A00{27}0A02{11}0A00{5} seenv=00{80} roomno=00{6}04{7}00{6}05{7}00{4}06{5}00{27}09{13}00{5}
+level row 7 typ=20{6}212P{5}21202O20{3}2O2N2P{5}2120202O2025222N222620{4}2O20{22}212P{11}2120{5} flags=0O0O0800{3}0100{5}0200{6}0200{5}0200{4}010204020100{27}0100{11}02080O{4} bits=00{6}0A02{5}0A00{6}0A02{5}0A00{4}0B{5}00{27}0A02{11}0A00{5} seenv=00{80} roomno=00{6}04{7}00{6}05{7}00{4}06{5}00{27}09{13}00{5}
+level row 8 typ=20{6}2522{3}2N2226202O20{4}212P{5}2N2O{3}20{3}2O20{6}2O20{22}212P{11}2120{5} flags=0O0O0800{3}0102{3}00020100{6}0100{5}0400{36}0100{11}02080O{4} bits=00{6}0B{7}00{6}0A02{5}0A00{36}0A02{11}0A00{5} seenv=00{80} roomno=00{6}04{7}00{6}05{7}00{36}09{13}00{5}
+level row 9 typ=20{5}2O{6}20{3}2O20{4}212P{5}2120{6}2O2O20{5}2O20{22}212P{11}2120{5} flags=0O0O0800{16}0100{5}0200{36}0100{11}02080O{4} bits=00{19}0A02{5}0A00{36}0A02{11}0A00{5} seenv=00{80} roomno=00{19}05{7}00{36}09{13}00{5}
+level row 10 typ=20{5}2O20{8}2O20{4}2522{5}2620{6}2O2O20{5}2O20{22}2522{11}2620{5} flags=0O0O0800{16}0102{5}0100{36}0102{11}01080O{4} bits=00{19}0B{7}00{36}0B{13}00{5} seenv=00{80} roomno=00{19}05{7}00{36}09{13}00{5}
+level row 11 typ=20{5}2O20{26}2O2O20{5}2O20{40} flags=0O0O0800{72}080O{4} bits=00{80} seenv=00{80} roomno=00{80}
+level row 12 typ=20{3}23222N22222420{23}2O2O20{5}2O20{40} flags=0O0O0801010001{3}00{66}080O{4} bits=00{3}0B{6}00{71} seenv=00{80} roomno=00{3}03{6}00{71}
+level row 13 typ=20{3}212P{3}2Q2120{23}2O{3}20{3}2O2O20{40} flags=0O0O080100{3}020200{66}080O{4} bits=00{3}0A02{4}0A00{71} seenv=00{80} roomno=00{3}03{6}00{71}
+level row 14 typ=20{3}212P{4}2120{22}232N222N242O{3}20{41} flags=0O0O080100{4}0200{22}010201000100{39}080O{4} bits=00{3}0A02{4}0A00{22}0B{5}00{44} seenv=00{80} roomno=00{3}03{6}00{22}07{5}00{44}
+level row 15 typ=20{3}212P{4}2120{22}212P{3}2N2O20{43} flags=0O0O080100{4}0200{22}0100{43}080O{4} bits=00{3}0A02{4}0A00{22}0A02{3}0A00{44} seenv=00{80} roomno=00{3}03{6}00{22}07{5}00{44}
+level row 16 typ=20{3}212P{4}2120{22}212P{3}2120{44} flags=0O0O080100{4}0200{22}0100{3}0200{39}080O{4} bits=00{3}0A02{4}0A00{22}0A02{3}0A00{44} seenv=00{80} roomno=00{3}03{6}00{22}07{5}00{44}
+level row 17 typ=20{3}2522{4}2620{22}212P{3}2120{44} flags=0O0O080102{4}0100{22}0100{3}0200{39}080O{4} bits=00{3}0B{6}00{22}0A02{3}0A00{44} seenv=00{80} roomno=00{3}03{6}00{22}07{5}00{44}
+level row 18 typ=20{31}2522{3}2620{44} flags=0O0O0800{28}0102{3}0100{39}080O{4} bits=00{31}0B{5}00{44} seenv=00{80} roomno=00{31}07{5}00{44}
+level row 19 typ=20{80} flags=0O0O08{74}0O{4} bits=00{80} seenv=00{80} roomno=00{80}
+level row 20 typ=20{80} flags=0O{80} bits=00{80} seenv=00{80} roomno=00{80}
+level room 0 rtype=0 lx=4 hx=7 ly=13 hy=16 rlit=1 irregular=0 doorct=1 nsubrooms=0 fdoor=0 orig_rtype=0 resident=0
+level room 1 rtype=0 lx=7 hx=11 ly=3 hy=7 rlit=1 irregular=0 doorct=3 nsubrooms=0 fdoor=1 orig_rtype=0 resident=0
+level room 2 rtype=0 lx=20 hx=24 ly=5 hy=9 rlit=1 irregular=0 doorct=3 nsubrooms=0 fdoor=4 orig_rtype=0 resident=0
+level room 3 rtype=0 lx=31 hx=33 ly=3 hy=6 rlit=1 irregular=0 doorct=2 nsubrooms=0 fdoor=7 orig_rtype=0 resident=0
+level room 4 rtype=0 lx=32 hx=34 ly=15 hy=17 rlit=1 irregular=0 doorct=3 nsubrooms=0 fdoor=9 orig_rtype=0 resident=0
+level room 5 rtype=0 lx=46 hx=52 ly=2 hy=4 rlit=1 irregular=0 doorct=5 nsubrooms=0 fdoor=12 orig_rtype=0 resident=0
+level room 6 rtype=0 lx=63 hx=73 ly=5 hy=9 rlit=1 irregular=0 doorct=1 nsubrooms=0 fdoor=17 orig_rtype=0 resident=0
+level doors n=18 5,12 12,3 12,5 10,8 19,5 25,8 19,7 32,7 30,5 32,14 35,15 34,14 47,5 52,1 50,5 53,2 45,3 62,6
+level stair 7,3 up=1 ladder=0 to=7,5 traversed=1
+level stair 7,13 up=0 ladder=0 to=0,2 traversed=0
+level floor 52 48 46 44 42 38 35 33 31 29 28 26 23 21 19 16 15 14 13 12 10 8 7 4 2
+level regions n=0 list=[]
+level timers n=1 list=[{"kind":3,"func":1,"when":301,"o_id":10}]
+sq 9 1 typ=24 flags=0 lit=0 pile=[{"o_id":4,"otyp":332,"quan":1,"spe":0,"corpsenm":-1,"owt":5,"known":1,"age":1},{"o_id":2,"otyp":333,"quan":1,"spe":0,"corpsenm":-1,"owt":5,"blessed":1,"known":1,"age":1}]
+sq 33 3 typ=25 flags=0 lit=1 pile=[{"o_id":15,"otyp":438,"quan":4,"spe":0,"corpsenm":-1,"owt":1,"known":1,"age":1}]
+sq 37 4 typ=0 flags=0 lit=0 pile=[{"o_id":28,"otyp":438,"quan":42,"spe":0,"corpsenm":-1,"owt":1,"known":1,"age":1}]
+sq 73 5 typ=25 flags=0 lit=1 pile=[{"o_id":21,"otyp":387,"quan":1,"spe":0,"corpsenm":-1,"owt":50,"known":1,"age":1}]
+sq 7 6 typ=25 flags=0 lit=1 pile=[{"o_id":13,"otyp":290,"quan":1,"spe":0,"corpsenm":-1,"owt":2,"known":1,"age":1}]
+sq 21 6 typ=25 flags=0 lit=1 engr={"text":"T?erc is roth?ng like e???ng a mim?c.","type":4,"guardobjects":0,"nowipeout":0,"time":0}
+sq 42 6 typ=0 flags=0 lit=0 pile=[{"o_id":29,"otyp":438,"quan":7,"spe":0,"corpsenm":-1,"owt":1,"known":1,"age":1}]
+sq 66 6 typ=25 flags=0 lit=1 pile=[{"o_id":19,"otyp":438,"quan":3,"spe":0,"corpsenm":-1,"owt":1,"known":1,"age":1}]
+sq 24 7 typ=25 flags=0 lit=1 pile=[{"o_id":14,"otyp":317,"quan":1,"spe":0,"corpsenm":0,"owt":20,"known":1,"age":1}]
+sq 48 8 typ=0 flags=0 lit=0 pile=[{"o_id":33,"otyp":463,"quan":1,"spe":0,"corpsenm":0,"owt":1,"known":1,"age":1}]
+sq 55 8 typ=0 flags=0 lit=0 pile=[{"o_id":38,"otyp":460,"quan":2,"spe":0,"corpsenm":0,"owt":2,"known":1,"age":1}]
+sq 68 8 typ=25 flags=0 lit=1 pile=[{"o_id":23,"otyp":289,"quan":2,"spe":0,"corpsenm":-1,"owt":2,"known":1,"age":1}]
+sq 35 11 typ=0 flags=0 lit=0 pile=[{"o_id":26,"otyp":469,"quan":2,"spe":0,"corpsenm":0,"owt":2,"known":1,"age":1}]
+sq 61 13 typ=0 flags=0 lit=0 pile=[{"o_id":42,"otyp":464,"quan":1,"spe":0,"corpsenm":0,"owt":1,"known":1,"age":1}]
+sq 65 13 typ=0 flags=0 lit=0 pile=[{"o_id":44,"otyp":438,"quan":21,"spe":0,"corpsenm":-1,"owt":1,"known":1,"age":1}]
+sq 45 14 typ=0 flags=0 lit=0 pile=[{"o_id":31,"otyp":438,"quan":32,"spe":0,"corpsenm":-1,"owt":1,"known":1,"age":1}]
+sq 68 14 typ=0 flags=0 lit=0 pile=[{"o_id":48,"otyp":456,"quan":1,"spe":0,"corpsenm":0,"owt":1,"known":1,"age":1},{"o_id":46,"otyp":473,"quan":1,"spe":0,"corpsenm":0,"owt":10,"known":1,"age":1}]
+sq 7 15 typ=25 flags=0 lit=1 trap={"ttyp":2,"seen":0,"once":0,"madeby_u":0,"dnum":-1,"dlevel":-1,"launch":[-1,-1]} pile=[{"o_id":10,"otyp":265,"quan":1,"spe":0,"corpsenm":165,"owt":650,"known":1,"age":-50,"timed":1,"timers":[[1,301]]},{"o_id":8,"otyp":464,"quan":1,"spe":0,"corpsenm":0,"owt":1,"cursed":1,"known":1,"age":1},{"o_id":7,"otyp":24,"quan":7,"spe":0,"corpsenm":-1,"owt":7,"age":1}]
+sq 73 15 typ=0 flags=0 lit=0 pile=[{"o_id":52,"otyp":438,"quan":48,"spe":0,"corpsenm":-1,"owt":1,"known":1,"age":1}]
+sq 4 16 typ=25 flags=0 lit=1 pile=[{"o_id":12,"otyp":438,"quan":3,"spe":0,"corpsenm":-1,"owt":1,"known":1,"age":1}]
+sq 34 17 typ=25 flags=0 lit=1 pile=[{"o_id":16,"otyp":214,"quan":1,"spe":0,"corpsenm":-1,"owt":370,"known":1,"age":1,"contents":[{"o_id":17,"otyp":302,"quan":1,"spe":0,"corpsenm":0,"owt":20,"known":1,"age":1}]}]
+sq 49 17 typ=0 flags=0 lit=0 pile=[{"o_id":35,"otyp":438,"quan":13,"spe":0,"corpsenm":-1,"owt":1,"known":1,"age":1}]
+mon 18 mnum=322 species=322 cham=-1 x=73 y=9 mux=0 muy=0 mhp=4 mhpmax=4 m_lev=0 movement=0 mtame=0 mpeaceful=0 malign=0 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] mgenmklev=1
+mon 5 mnum=116 species=116 cham=-1 x=4 y=16 mux=0 muy=0 mhp=3 mhpmax=3 m_lev=0 movement=0 mtame=0 mpeaceful=0 malign=0 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] female=1 mgenmklev=1
+hero x=7 y=3 dnum=0 dlevel=1 hp=16 hpmax=16 ulevel=1 str=3 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=0 ident=53 umovement=0 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=0 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=0 ux0=7 uy0=3 uz0=0,0 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=2 uenmax=2 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 multi=0 mon_moving=0 int=0 wis=0 dex=0 con=0 cha=0 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[2,0,0,352321536]] track={"cnt":0,"pnt":0,"sq":[]} pack=[]
+vitals 116 born=1 died=0 flags=16
+vitals 322 born=1 died=0 flags=0
 step u_init_inventory_attrs ident=53
 rng rn2(1)=0 @trquan u_init.c:1117
 rng rnd(2)=2 @next_ident mkobj.c:521
@@ -313,8 +376,10 @@ rng rn2(20)=0 @vary_init_attr attrib.c:769
 rng rn2(7)=0 @vary_init_attr attrib.c:770
 rng rn2(20)=9 @vary_init_attr attrib.c:769
 step u_init_skills_discoveries ident=58
+hero str=21 moves=1 ident=58 int=7 wis=9 dex=14 con=14 cha=8 pack=[{"o_id":53,"otyp":27,"quan":1,"spe":1,"corpsenm":-1,"owt":30,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":97},{"o_id":55,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":98},{"o_id":56,"otyp":150,"quan":1,"spe":3,"corpsenm":-1,"owt":30,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":99},{"o_id":57,"otyp":293,"quan":1,"spe":0,"corpsenm":-1,"owt":20,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":100}]
 step newgame_end ident=58
 draws 4
+hero ac=6 pack=[{"o_id":53,"otyp":27,"quan":1,"spe":1,"corpsenm":-1,"owt":30,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":256,"invlet":97},{"o_id":55,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":1024,"invlet":98},{"o_id":56,"otyp":150,"quan":1,"spe":3,"corpsenm":-1,"owt":30,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":8,"invlet":99},{"o_id":57,"otyp":293,"quan":1,"spe":0,"corpsenm":-1,"owt":20,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":100}]
 win It is written in the Book of Odin:
 win
 win     After the Creation, the cruel god Moloch rebelled
@@ -333,6 +398,7 @@ win to recover the Amulet for your deity, or die in the
 win attempt.  Your hour of destiny has come.  For the sake
 win of us all:  Go bravely with Odin!
 msg Velkommen wizard, welcome to NetHack!  You are a neutral human Valkyrie.
+hero umovement=12 uz0=0,1
 cmd key i
 menu Weapons
 menu a +1 spear (weapon in left hand)

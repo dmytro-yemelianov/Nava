@@ -5,6 +5,7 @@ use nethacked_data::{props::Prop, MonsterSpeciesId};
 
 use nethacked_core::NORMAL_SPEED;
 
+use super::super::deeds;
 use super::super::{Trace, TraceEvent};
 use super::Draw;
 use crate::object_timers::{ObjectTimerKind, ObjectTimerTarget};
@@ -62,6 +63,12 @@ pub(super) fn set_up(exp: &SimulationWorld, group: &[String], draws: Vec<Draw>) 
 /// only after the next one.
 // C: scripts/oracle/oraclestate.h, by potion.c make_confused, make_deaf, make_hallucinated
 fn set_state(w: &mut SimulationWorld, line: &str) {
+    if deeds::option_item(w, line) {
+        return;
+    }
+    if line.starts_with("lost ") {
+        return deeds::lose(w, line);
+    }
     let Some((state, turns)) = line.split_once(' ') else {
         return;
     };
