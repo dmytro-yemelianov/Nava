@@ -148,11 +148,12 @@ impl SimulationWorld {
         say(
             events,
             &match blind {
-                true => Messages::you_feel_the_words(&e.text, loc),
-                false => Messages::you_read(&e.text, loc),
+                true => Messages::you_feel_the_words(&e.text, e.endpunct(), loc),
+                false => Messages::you_read(&e.text, e.endpunct(), loc),
             },
         );
         if let Some(ep) = self.level.engravings.get_mut(&c) {
+            ep.remembered_text = ep.text.clone();
             (ep.eread, ep.erevealed) = (true, true);
         }
     }

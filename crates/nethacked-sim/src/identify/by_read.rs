@@ -67,6 +67,8 @@ impl SimulationWorld {
     /// `doread` up to the effect of the scroll `id`, whose copy is `scroll`:
     /// the hero is literate, the scroll goes, and she is told so. Blank paper
     /// stays, and is all there is to it. Returns C's `gk.known` so far.
+    // decided: C reads a scroll of mail unconfused, and asks an illiterate hero before it: the
+    // system, whose mail daemon brings it
     // C: read.c doread, seffect_blank_paper, seffect_charging
     pub(crate) fn doread_scroll(
         &mut self,

@@ -26,6 +26,8 @@ impl SimulationWorld {
     /// The symbol `sym` of the ground at `at` as the map has it: out of sight a corridor and a
     /// floor are dark, the Rogue level's floor only where she remembers it so (`DARKROOMSYM`).
     /// C's options `dark_room` and `color` are on.
+    // decided: C shows a corridor that was lit as lit, when she feels it, till its next newsym:
+    // the frontends draw the screen from the world at each step
     // C: part of display.c newsym
     pub(crate) fn darkened(&self, at: Coord, sym: usize) -> usize {
         if self.cansee(at) {
