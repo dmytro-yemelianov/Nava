@@ -111,12 +111,18 @@ impl AgentSession {
         if !cursor.is_spent() {
             return refuse("");
         }
+        let stray = cursor.stray.take().map(|key| self.stray_direction(&key));
         // the prefix holds for the command it was typed before, not while it asks
         let requested = match plan {
             Err(Reply::Ask(_)) => false,
             _ => std::mem::take(&mut self.menu_prefix),
         };
-        match plan {
+        // a queued step's lines were printed before the direction was asked
+        let queued = matches!(plan, Ok(Plan::Queue { .. }));
+        if let Some(said) = stray.as_ref().filter(|_| !queued) {
+            self.remember_events(said);
+        }
+        let reply = match plan {
             Ok(Plan::Act(action)) if requested => {
                 self.act_counted(ActionAst::Request(Box::new(action)), count)
             }
@@ -140,10 +146,11 @@ impl AgentSession {
                 bytes: self.save_bytes(),
             },
             Ok(Plan::Quit) => self.quit(),
-            Err(reply) => match cursor.stray.take() {
-                Some(key) => self.stray_direction(&key),
-                None => self.remember(reply, cursor.said()),
-            },
+            Err(reply) => self.remember(reply, cursor.said()),
+        };
+        match stray {
+            Some(events) => self.with_stray(events, reply, queued),
+            None => reply,
         }
     }
 
@@ -329,8 +336,9 @@ pub(crate) fn ask_direction_of(
         Some(Answer::Direction(dir)) => Ok(Some(*dir)),
         Some(Answer::Cancel) => Ok(None),
         Some(Answer::Text(key)) => {
+            // C getdir returns 0 for it as for Escape
             answers.stray = Some(key.clone());
-            Err(refuse(""))
+            Ok(None)
         }
         Some(_) => Err(refuse("")),
     }
