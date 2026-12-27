@@ -88,6 +88,8 @@ pub(crate) fn menu_rows(w: &SimulationWorld, q: &QuestionView) -> Vec<Row<usize>
         let keys = [Some(row.letter), group_key(w, i)].into_iter().flatten();
         rows.push((Some(i), line(row.text.clone(), String::from_iter(keys))));
     }
+    let below = q.heads.iter().filter(|(at, _)| *at >= q.rows.len());
+    rows.extend(below.map(|(_, text)| (None, heading(text.clone()))));
     rows
 }
 
@@ -190,6 +192,7 @@ fn reply_from_text(kind: QuestionKind, text: &str) -> Result<nethacked_core::Rep
                 let count = count.parse().map_err(|_| format!("bad count '{word}'"))?;
                 picks.push((row, count));
             }
+            picks.sort_by_key(|(row, _)| *row); // the order of C's menu
             Ok(Reply::Picks(picks))
         }
     }

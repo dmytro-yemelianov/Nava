@@ -156,13 +156,23 @@ export async function runFlows(lang) {
   const done = () => assert.equal(state.mode, 'play', `still asking ${id()}`);
   const tag = (s) => `${lang}: ${s}`;
 
-  test(tag('i draws the inventory with headings and any key closes it'), () => {
+  test(tag('i draws the inventory with headings and Enter closes it'), () => {
     hero();
     keys('i');
     assert.equal(id(), 'display_inventory:inventory');
     assert.ok(menuHeadings().length >= 2, 'class headings are drawn as headings');
     assert.ok(menuLines().some((l) => l.startsWith('a - ')));
-    keys('Z');
+    keys('<Enter>');
+    done();
+  });
+
+  test(tag('a pick in the inventory opens the menu of what can be done with it'), () => {
+    hero();
+    keys('i', 'a');
+    assert.equal(state.mode, 'prompt');
+    assert.notEqual(id(), 'display_inventory:inventory');
+    assert.ok(menuLines().length > 3, menuLines().join());
+    keys('<Escape>');
     done();
   });
 
@@ -441,7 +451,7 @@ export async function runFlows(lang) {
     assert.equal(state.pending.view.label[0], 1);
     keys('|');
     assert.equal(state.pending.view.label[0], of);
-    keys('Z');
+    keys('<Enter>');
     done();
     // the scroll of identify asks a paged menu of everything unknown
     hero({ items: [{ name: 'scroll of identify', type_known: true, buc: 'cursed' }, ...many.map((name) => ({ name, ...UNKNOWN }))] });

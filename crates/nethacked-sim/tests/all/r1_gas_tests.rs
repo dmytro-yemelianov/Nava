@@ -84,7 +84,7 @@ fn magical_breathing_put_on_in_the_gas_is_known() {
     cloud.player_flags |= nethacked_dungeon::region::REG_HERO_INSIDE;
     w.level.regions.push(cloud);
     let mut events = Vec::new();
-    w.look_here(0, false, &mut events);
+    w.look_here(0, Default::default(), &mut events);
     assert_eq!(said(&events)[0], "There is a poison gas cloud here.");
     let id = carry_spe(&mut w, K::AMULET_OF_MAGICAL_BREATHING, Buc::Uncursed, 0);
     let item = index(&w, id);

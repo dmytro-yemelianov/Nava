@@ -69,10 +69,17 @@ impl SimulationWorld {
         }
         self.worn.reset_remarm();
         self.select_off(obj, events);
+        self.comes_off(obj, events)
+    }
+
+    /// `armor_or_accessory_off` after `select_off`.
+    // C: part of do_wear.c armor_or_accessory_off
+    pub(super) fn comes_off(&mut self, obj: ItemId, events: &mut Vec<GameEvent>) -> Ecmd {
         if self.worn.takeoff.mask == 0 {
             return Ecmd::Ok;
         }
         self.worn.reset_remarm();
+        let is = |slot: Option<ItemId>| slot == Some(obj);
         let w = &self.worn;
         if w.owornmask(obj).intersects(WornMask::W_ARMOR) {
             self.armoroff(obj, events);
@@ -89,11 +96,28 @@ impl SimulationWorld {
 
     /// C `select_off(otmp)`: unless something keeps `otmp` on (C's text),
     /// it joins `takeoff.mask`.
+    /// Gloves over a petrifying corpse wait for the whole word "yes".
     // C: do_wear.c select_off
     pub(crate) fn select_off(&mut self, otmp: ItemId, events: &mut Vec<GameEvent>) {
         let refusal = self
             .ring_off_refusal(otmp)
-            .or_else(|| self.gloves_off_refusal(otmp))
+            .or_else(|| self.gloves_off_refusal(otmp));
+        if refusal.is_none() && Some(otmp) == self.worn.uarmg && self.better_not_take_that_off(otmp)
+        {
+            return;
+        }
+        self.select_off_agreed(otmp, refusal, events);
+    }
+
+    /// `select_off` once she is sure about her gloves.
+    // C: part of do_wear.c select_off
+    pub(super) fn select_off_agreed(
+        &mut self,
+        otmp: ItemId,
+        refusal: Option<String>,
+        events: &mut Vec<GameEvent>,
+    ) {
+        let refusal = refusal
             .or_else(|| self.boots_off_refusal(otmp))
             .or_else(|| self.body_off_refusal(otmp));
         if let Some(text) = refusal {
@@ -196,7 +220,6 @@ impl SimulationWorld {
                 self.locale,
             ));
         }
-        // not modelled: better_not_take_that_off's question with a cockatrice corpse carried; the agent asks (A1)
         None
     }
 

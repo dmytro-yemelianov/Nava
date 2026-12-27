@@ -123,7 +123,7 @@ impl SimulationWorld {
     // C: allmain.c moveloop_preamble; save.c dosave0
     pub fn start_session(&mut self, now: i64) -> Vec<GameEvent> {
         let mut events = Vec::new();
-        self.look_around_first(&mut events);
+        self.first_look(&mut events);
         if self.clock.full_moon() {
             self.change_luck(-1);
         }
@@ -142,6 +142,7 @@ impl SimulationWorld {
             say(&mut events, Messages::friday_the_13th(self.locale));
             self.change_luck(-1);
         }
+        events.append(&mut self.move_ctx.told.start); // the pickup of a new game
         events
     }
 

@@ -7,6 +7,7 @@ use nethacked_types::{Coord, TrapType};
 use super::immune::TrapImmune;
 use crate::events::GameEvent;
 use crate::memory::ttypname;
+use crate::options::{PARANOID_CONFIRM, PARANOID_TRAP};
 use crate::question::{PendingQuestion, TrapQuestion, TrapStage};
 use crate::run::UDir;
 use crate::travel::TEST_MOVE;
@@ -22,8 +23,6 @@ impl SimulationWorld {
     /// question is pending and [`Self::answer_trap`] goes on with the step.
     /// `asked_of_region`: she has said yes to the cloud and is asked of the
     /// trap only.
-    // not modelled: the option `paranoid_confirmation`: `trap` is on and
-    // `Confirm`, which wants a whole "yes", off, as C's default (M8)
     // C: hack.c avoid_trap_andor_region
     pub(crate) fn avoid_trap_andor_region(
         &mut self,
@@ -32,7 +31,11 @@ impl SimulationWorld {
         events: &mut Vec<GameEvent>,
     ) -> bool {
         // skip if player used 'm' prefix or is moving recklessly
-        if self.stunned() || self.confusion() || (self.move_ctx.nopick && self.move_ctx.run == 0) {
+        if !self.paranoid(PARANOID_TRAP)
+            || self.stunned()
+            || self.confusion()
+            || (self.move_ctx.nopick && self.move_ctx.run == 0)
+        {
             return false;
         }
         let asked = match asked_of_region {
@@ -51,6 +54,7 @@ impl SimulationWorld {
             stage,
             last_str_turn: 0,
         }));
+        self.in_whole_words(self.paranoid(PARANOID_CONFIRM), false);
         true
     }
 

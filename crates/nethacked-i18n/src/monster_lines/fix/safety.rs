@@ -19,8 +19,9 @@ impl Messages {
     /// C `cmd_safety_prevention`'s `Norep("%s%s", act, buf)` with
     /// `iflags.cmdassist` (on by default): "You already found a monster.  Use
     /// 'm' prefix to force another search." The prefix is `do_reqmenu`'s key.
-    pub fn safety_monster_nearby(cmd: SafeCmd, locale: Locale) -> &'static str {
-        match (locale, cmd) {
+    /// `hint`: with the sentence about the prefix.
+    pub fn safety_monster_nearby(cmd: SafeCmd, hint: bool, locale: Locale) -> &'static str {
+        let line = match (locale, cmd) {
             (Locale::En, SafeCmd::Search) => {
                 "You already found a monster.  Use 'm' prefix to force another search."
             }
@@ -33,6 +34,10 @@ impl Messages {
             (Locale::Uk, SafeCmd::Wait) => {
                 "Чекаєте, поки вас ударять?  Префікс 'm' змусить нічого не робити (відпочити)."
             }
+        };
+        match line.split_once("  ") {
+            Some((act, _)) if !hint => act,
+            _ => line,
         }
     }
 

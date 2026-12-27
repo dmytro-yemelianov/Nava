@@ -48,12 +48,15 @@ impl SimulationWorld {
     }
 
     /// The end of C's `newgame`, once the player is welcomed: with `mention_map` the hero
-    /// looks around.
+    /// looks around, else she notices the monsters in sight.
     // C: part of newgame (allmain.c)
-    pub(crate) fn look_around_first(&mut self, events: &mut Vec<GameEvent>) {
-        let new_game = std::mem::take(&mut self.moveloop.new_game);
-        if new_game && self.options.mention_map {
-            self.dolookaround(events);
+    pub(crate) fn first_look(&mut self, events: &mut Vec<GameEvent>) {
+        if !std::mem::take(&mut self.moveloop.new_game) {
+            return;
+        }
+        match self.options.mention_map {
+            true => self.dolookaround(events),
+            false => self.notice_all_mons(true, events),
         }
     }
 

@@ -34,7 +34,7 @@ impl SimulationWorld {
             self.encumber_msg(events);
             return;
         }
-        let obj = self.addinv_nomerge(obj, events);
+        let obj = self.addinv_in_place(obj, events);
         self.arena.items[obj].obj.nomerge = false;
         // in case addinv() autoquivered
         let wep = WornMask::W_WEP | WornMask::W_SWAPWEP;

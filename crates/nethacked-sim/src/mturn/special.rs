@@ -7,7 +7,7 @@
 use nethacked_arena::{ActorId, ItemId, MApType};
 use nethacked_data::mondata::{mindless, telepathic};
 use nethacked_data::{ItemKindId as K, Material, MonsterSound, MonsterSpeciesId as M};
-use nethacked_i18n::{Locks, Messages};
+use nethacked_i18n::{Gait, Locks, Messages, MovedWhere};
 use nethacked_types::{AttackType, Buc, Coord, DamageType, DoorState, Tile};
 
 use crate::end::Killer;
@@ -15,6 +15,7 @@ use crate::events::GameEvent;
 use crate::mdeath::KilledHow;
 use crate::mkobj::species::Mndx;
 use crate::mon_types::MmFlags;
+use crate::monmove::gait::gait;
 use crate::props::effects::dist2;
 use crate::trap::parts::Part;
 use crate::world::{say, SimulationWorld};
@@ -389,9 +390,23 @@ impl SimulationWorld {
     }
 
     /// C `msg_mon_movement(mon, from)` (monmove.c): the line for a monster
-    /// seen to move.
-    // not modelled: the option mon_movement (a11y), off by default, which the
-    // engine does not have, with its line's `Monnam` (M8)
+    /// seen to move, with the option `mon_movement`.
     // C: monmove.c msg_mon_movement
-    pub fn msg_mon_movement(&mut self, _mon: ActorId, _from: Coord, _events: &mut Vec<GameEvent>) {}
+    pub fn msg_mon_movement(&mut self, mon: ActorId, from: Coord, events: &mut Vec<GameEvent>) {
+        let m = &self.arena.actors[mon];
+        if !self.options.mon_movement || !self.canspotmon(m) || !m.mon.mspotted {
+            return;
+        }
+        let (at, hero) = (m.coord, self.hero_coord());
+        let (now, before) = (dist2(at, hero), dist2(from, hero));
+        let way = match now {
+            0..=2 => MovedWhere::NextToYou,
+            _ if now > i64::from(BOLT_LIM * BOLT_LIM) => MovedWhere::InTheDistance,
+            _ if now <= before => MovedWhere::Closer,
+            _ => MovedWhere::FurtherAway,
+        };
+        let gait = self.mdat(mon).map_or(Gait::Walks, gait);
+        let line = Messages::mon_movement(&self.monster_view(mon), gait, way, self.locale);
+        say(events, &line);
+    }
 }

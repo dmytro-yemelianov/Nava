@@ -63,7 +63,12 @@ impl SimulationWorld {
         };
         let locale = self.locale;
         if mungspaces(line.bytes()).eq_ignore_ascii_case(b"help") {
-            for line in Messages::wish_help(MAXWISHTRY - tries, self.conducts.wishless(), locale) {
+            let mut help =
+                Messages::wish_help(MAXWISHTRY - tries, self.conducts.wishless(), locale);
+            if !self.options.cmdassist {
+                help.pop(); // C: zap.c wishcmdassist, how to have it no more
+            }
+            for line in help {
                 say(&mut events, &line);
             }
             return events; // the question stays, and this was no try
@@ -208,7 +213,7 @@ impl SimulationWorld {
             index: index as u32,
             expected: None,
         };
-        let mut events = self.handle_zap(wand, Direction::None);
+        let mut events = self.handle_zap(wand, Some(Direction::None));
         if matches!(self.pending, Some(PendingQuestion::Wish(_))) {
             events.extend(self.answer_wish(Reply::Text(wish)));
         }

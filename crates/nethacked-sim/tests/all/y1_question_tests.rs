@@ -100,6 +100,23 @@ fn the_turn_waits_for_the_answer_about_the_change_into_a_beast() {
     assert!(w.hero.upolyd() && w.player_nutrition < fed);
 }
 
+// C: were.c you_were; cmd.c paranoid_query
+#[test]
+fn under_were_change_she_changes_at_the_whole_word_alone() {
+    let mut base = were(false);
+    assert!(base.set_option("paranoid_confirmation:Were").accepted);
+    let w = asked(&base, |w| {
+        is_ask(w, |a| matches!(a, MagicAsk::WereChange { .. }))
+    });
+    let text = w.pending_question().unwrap().text;
+    assert!(text.ends_with("[yes|n] (n)"), "{text}");
+    for (word, beast) in [("y", false), ("yes", true)] {
+        let mut w = w.clone();
+        answer(&mut w, Reply::Text(word.into()));
+        assert_eq!(w.hero.upolyd(), beast, "{word}");
+    }
+}
+
 // C: allmain.c moveloop_core, teleport.c scrolltele
 #[test]
 fn the_turn_waits_for_the_place_of_a_teleportitis() {

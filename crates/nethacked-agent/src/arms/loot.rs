@@ -120,6 +120,7 @@ fn menu_loot(
         all_types: true,
         justpicked: true,
         choose_all: true,
+        hint: true,
         ..CategoryFlags::default()
     };
     let ask = MenuAsk {
@@ -146,7 +147,7 @@ fn menu_loot(
         }
     }
     let flags = ObjlistFlags {
-        use_invlet: put_in,
+        use_invlet: put_in && w.options.fixinv,
         venom: true,
         ..ObjlistFlags::default()
     };

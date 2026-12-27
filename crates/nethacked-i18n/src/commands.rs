@@ -2,16 +2,17 @@
 //! words, the prompts and refusals of the command arms, the greetings and
 //! the blind look.
 
+mod directions;
+mod ground;
 mod keys;
 mod menus;
 mod underfoot;
 mod welcome;
+use crate::{t_align, Locale, Messages};
 use keys::command_help_uk_keys;
 use menus::command_help_uk_menus;
-use underfoot::command_help_uk_underfoot;
-
-use crate::{t_align, Locale, Messages};
 use nethacked_types::Alignment;
+use underfoot::command_help_uk_underfoot;
 
 /// C `read_engr_at`: a period after the text unless it ends in `.`, `!` or `?`.
 pub(crate) fn engraving_stop(text: &str) -> &'static str {
@@ -457,14 +458,6 @@ impl Messages {
         match locale {
             Locale::En => format!("You feel here {object}."),
             Locale::Uk => format!("Ви намацуєте тут: {object}."),
-        }
-    }
-
-    /// C `look_here`, blind, window title for several objects.
-    pub fn things_you_feel_here(locale: Locale) -> &'static str {
-        match locale {
-            Locale::En => "Things that you feel here:",
-            Locale::Uk => "Ось що ви тут намацуєте:",
         }
     }
 

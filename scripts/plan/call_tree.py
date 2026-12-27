@@ -106,6 +106,17 @@ NO_CALL = {("gulpum", "snuff_lit"), ("gulpum", "Finish_digestion"), ("domonabili
            ("map_location", "engr_at"), ("doengrave", "make_blinded"),
            ("picking_lock", "picklock"), ("picking_at", "picklock"), ("dipfountain", "delobj"),
            ("l_obj_gc", "obj_extract_self"),
+           # splits through `getobj_split`, which is a tagged part of `getobj`
+           ("menudrop_split", "splitobj"),
+           # M8b I2: a row of the item's menu queues its command as an `ActionAst`, which the dispatch runs, `m` before it
+           # as `ActionAst::Request` (iactions.c:152-262); `R` and `T` of what she wears are `ActionAst::TakeOff`, and
+           # the wiping is an occupation (`Occupation`, do.c:2396); both callers of the monster's list know that it has
+           # something (invent.c:5395, zap.c:633), and inside an engulfer her window is `minventory_lines`
+           *(("itemactions_pushkeys", f) for f in ("do_reqmenu", "doapply", "dodrink", "dodrop", "doeat", "doinvoke",
+                                                   "donull", "doorganize", "dopay", "doread", "dorub", "dosacrifice",
+                                                   "doswapweapon", "dotip", "dotwoweapon", "dowear")),
+           ("ia_dotakeoff", "dotakeoff"), ("dowipe", "wipeoff"), ("display_minventory", "invdisp_nothing"),
+           ("look_here", "display_minventory"),
            # C only compares the function's address there
            ("rhack", "do_reqmenu"), ("cmd_safety_prevention", "do_reqmenu"), ("handle_tip", "do_reqmenu"),
            ("parse", "do_repeat"), ("rhack", "do_repeat"),

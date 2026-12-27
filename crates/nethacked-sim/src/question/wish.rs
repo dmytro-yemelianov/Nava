@@ -71,7 +71,7 @@ impl SimulationWorld {
     pub(crate) fn ask_wish(&mut self, tries: u8, giver: WishGiver) {
         self.pending = Some(PendingQuestion::Wish(WishQuestion {
             tries,
-            prompt: Messages::what_wish(tries > 0, self.locale).into(),
+            prompt: Messages::what_wish(self.options.cmdassist && tries > 0, self.locale).into(),
             giver,
         }));
     }

@@ -3,8 +3,9 @@
 use nethacked_i18n::{Locale, Messages};
 use nethacked_types::Coord;
 
+use super::super::loader::Loader;
 use super::keys::{cursor_moved, PICK_KEYS};
-use super::setup::drawn;
+use super::setup::{drawn, remember_seen};
 use crate::SimulationWorld;
 
 /// The key of a cursor that picks its square.
@@ -57,4 +58,12 @@ pub(super) fn asks_where_to_look(line: &str) -> bool {
         || [true, false]
             .map(|long| Messages::pick_location(long, Locale::En))
             .contains(&line)
+}
+
+/// A look needs the map that the hero has drawn: what she sees now, and the ground she has seen.
+pub(super) fn draw_for_look(group: &[String], w: &mut SimulationWorld, exp: &Loader) {
+    if looks(group) {
+        drawn(w);
+        remember_seen(w, &exp.squares_seen());
+    }
 }

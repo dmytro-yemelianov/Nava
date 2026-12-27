@@ -238,8 +238,6 @@ impl Loader {
                 plane(text, 2).unwrap_or_else(|e| panic!("level row {y} {k}: {e}")),
             );
         }
-        // seenv: vision_recalc vision.c:514,530,651 (S1 must add it)
-        self.skip("level", "row.seenv");
         let get =
             |k: &str, x: usize| planes.get(k).and_then(|p| p.get(x)).copied().unwrap_or(0) as i64;
         for x in 1..COLNO {
@@ -312,6 +310,7 @@ impl Loader {
             f.insert("horizontal".into(), (get("bits") & 1).into());
             f.insert("edge".into(), (get("bits") >> 3 & 1).into());
             f.insert("roomno".into(), get("roomno").into());
+            f.insert("seenv".into(), get("seenv").into());
             f.insert("candig".into(), (get("bits") >> 4 & 1).into());
         }
         if let Some(own) = self.sq.get(&(x, y)) {

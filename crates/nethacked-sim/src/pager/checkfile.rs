@@ -9,6 +9,7 @@ use nethacked_types::{Coord, Locale};
 use serde::{Deserialize, Serialize};
 
 use crate::events::GameEvent;
+use crate::invent::itemactions::PURSE;
 use crate::overview::strstri;
 use crate::question::{AskForm, Then};
 use crate::world::{say, SimulationWorld};
@@ -198,20 +199,26 @@ impl SimulationWorld {
 
     /// Whether the encyclopedia has something of `obj`.
     // C: pager.c ia_checkfile
-    #[allow(dead_code)] // `itemactions` calls it (I2)
     pub(crate) fn ia_checkfile(&mut self, obj: ItemId) -> bool {
         let name = self.name_to_look_up(obj);
         !self.look_up(&name).entries.is_empty()
     }
 
     /// C `singular(otmp, xname)`, in English as the encyclopedia is.
-    pub(super) fn name_to_look_up(&mut self, obj: ItemId) -> String {
-        objnam::cxname_singular(&self.cxname_view(obj), Locale::En)
+    pub(crate) fn name_to_look_up(&mut self, obj: ItemId) -> String {
+        let view = match obj == PURSE() {
+            true => self.gold_view(1),
+            false => {
+                self.look_at_tin(obj);
+                self.cxname_view(obj)
+            }
+        };
+        objnam::cxname_singular(&view, Locale::En)
     }
 
     /// `checkfile` of what the player typed or picked from her pack: the texts at once.
     // C: pager.c checkfile, chkfilUsrTyped | chkfilDontAsk
-    pub(super) fn checkfile_typed(&self, name: &str, events: &mut Vec<GameEvent>) {
+    pub(crate) fn checkfile_typed(&self, name: &str, events: &mut Vec<GameEvent>) {
         let found = self.look_up(name);
         if found.entries.is_empty() {
             return say(events, Messages::no_information(self.locale));

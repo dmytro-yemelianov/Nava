@@ -5,12 +5,13 @@
 use nethacked_core::EngravingMedium;
 use nethacked_data::mondata::{throws_rocks, verysmall};
 use nethacked_data::ItemKindId as K;
+use nethacked_i18n::Messages;
 use nethacked_types::{Coord, Tile};
 
 use crate::events::GameEvent;
 use crate::monmove::flags::nodiag;
 use crate::throw::zap_pos;
-use crate::world::SimulationWorld;
+use crate::world::{say, SimulationWorld};
 
 /// C `WT_SQUEEZABLE_INV` (weight.h:24): the most a hero who squeezes onto a boulder carries.
 const WT_SQUEEZABLE_INV: i64 = 850;
@@ -18,20 +19,35 @@ const WT_SQUEEZABLE_INV: i64 = 850;
 impl SimulationWorld {
     /// A trap the hero has seen at `at` (C `t_at(x, y)->tseen`; the engine has no vibrating
     /// square) stops a runner.
-    // not modelled: "You stop in front of %s." of the option `mention_walls` (M8)
     // C: hack.c avoid_moving_on_trap
-    pub(crate) fn avoid_moving_on_trap(&self, at: Coord, _msg: bool) -> bool {
-        self.trap_seen_at(at)
+    pub(crate) fn avoid_moving_on_trap(
+        &mut self,
+        at: Coord,
+        msg: bool,
+        events: &mut Vec<GameEvent>,
+    ) -> bool {
+        let seen = self.trap_seen_at(at);
+        if let Some(kind) = self
+            .trap_at(at)
+            .filter(|_| seen && msg && self.options.mention_walls)
+        {
+            let trap = self.trapname(kind);
+            say(events, &Messages::stop_in_front_of(&trap, self.locale));
+        }
+        seen
     }
 
     /// Water or lava at `at` that the hero has seen stops a runner, unless she steps from
     /// the like (C `levl[x][y].typ` the same), or shift-runs or travels onto all but lava
     /// she would fall in, and knows she will not fall in (she levitates or flies, or wears
     /// water walking boots she knows).
-    // not modelled: "You stop at the edge of the %s." of
-    // the option `mention_walls` (M8)
     // C: hack.c avoid_moving_on_liquid
-    pub(crate) fn avoid_moving_on_liquid(&self, at: Coord, _msg: bool) -> bool {
+    pub(crate) fn avoid_moving_on_liquid(
+        &self,
+        at: Coord,
+        msg: bool,
+        events: &mut Vec<GameEvent>,
+    ) -> bool {
         let in_air = self.levitation() || self.flying();
         let (here, there) = (
             self.level.get_tile(self.hero_coord()),
@@ -43,8 +59,13 @@ impl SimulationWorld {
         if no_edge && safe && !there.is_waterwall() && *there != Tile::LavaWall {
             return false;
         }
-        // C `levl[x][y].seenv`: the hero remembers the square
-        (there.is_pool() || there.is_lava()) && self.level.memory.contains_key(&at)
+        let edge = (there.is_pool() || there.is_lava()) && self.level.seenv(at) != 0;
+        if edge && msg && self.options.mention_walls {
+            let lava = !there.is_pool();
+            let line = Messages::stop_at_the_edge(lava, self.locale);
+            self.say_hliquid(line, if lava { "lava" } else { "water" }, events);
+        }
+        edge
     }
 
     /// C `Known_wwalking`: the hero wears water walking boots and knows them.

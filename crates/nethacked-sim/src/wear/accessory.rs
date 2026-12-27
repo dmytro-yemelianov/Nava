@@ -113,7 +113,7 @@ impl SimulationWorld {
         let warns = self.uprop(Prop::WarnOfMon).extrinsic & WornMask::W_WEP.bits() != 0;
         let stinging = self.uwep().is_some() && warns;
         self.vision.full_recalc = true;
-        self.vision_recalc();
+        self.look_round(events);
         if !self.blind() {
             self.newsym_monsters_in_view(); // of each square that she sees again
         }

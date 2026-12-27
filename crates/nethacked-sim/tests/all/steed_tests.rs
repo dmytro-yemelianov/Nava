@@ -129,7 +129,7 @@ fn her_water_walking_boots_do_not_carry_the_pony() {
         w.makeknown(K::WATER_WALKING_BOOTS);
         let east = at(HERO.0 + 1, HERO.1);
         w.level.set_tile(east, Tile::Pool);
-        w.level.memory.insert(east, Default::default());
+        w.level.set_seenv(east, 1);
         if !mounted {
             w.hero.mount = None;
         }

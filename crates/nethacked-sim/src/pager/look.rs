@@ -213,6 +213,7 @@ impl SimulationWorld {
             purpose: PositionPurpose::Look { quick },
             from,
             spent: 0,
+            floats_down: false,
         }));
     }
 

@@ -152,6 +152,7 @@ impl SimulationWorld {
         let _ = self.rnd(9000);
         self.set_wear(None, &mut Vec::new()); // for the side effects of the kit
         self.reset_justpicked();
+        self.first_pickup();
         self.moveloop.seer_turn = u64::from(self.rnd(30));
     }
 
@@ -274,7 +275,7 @@ impl SimulationWorld {
             self.see_monsters(events); // allmain.c:457, 467
         }
         if self.vision.full_recalc {
-            self.vision_recalc(); // allmain.c:470
+            self.look_round(events); // allmain.c:470
         }
         self.m_everyturn_effect(self.player_id, events); // allmain.c:481
     }

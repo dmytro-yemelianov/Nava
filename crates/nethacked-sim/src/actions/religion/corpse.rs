@@ -208,7 +208,7 @@ impl SimulationWorld {
             self.offer_line(OfferLine::PartiallyAbsolved, events);
         } else if self.gods.ublesscnt > 0 {
             self.shorten_prayer_timeout(value, events);
-        } else if !self.bestow_artifact(value.clamp(0, 255) as u8, events) {
+        } else if !self.bestow_artifact(value, events) {
             self.earn_luck(value, events);
         }
     }
@@ -270,7 +270,7 @@ impl SimulationWorld {
     /// Luck, never above the value of the sacrifice, so that a lot of low-valued corpses do not
     /// make the most of it.
     // C: part of `offer_corpse` (pray.c)
-    fn earn_luck(&mut self, value: i32, events: &mut Vec<GameEvent>) {
+    pub(super) fn earn_luck(&mut self, value: i32, events: &mut Vec<GameEvent>) {
         let orig_luck = self.player_luck;
         let increase = value * LUCKMAX / (MAXVALUE * 2);
         self.change_luck(increase.min(value - orig_luck).max(0));

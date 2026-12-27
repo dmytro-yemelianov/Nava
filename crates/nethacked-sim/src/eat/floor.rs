@@ -97,7 +97,7 @@ impl SimulationWorld {
     }
 
     /// `getobj("open", tinopen_ok)`, `getobj("eat", eat_ok)` or `getobj("tin", tin_ok)`.
-    pub(crate) fn floor_getobj(&self, kit: Option<ItemId>) -> Getobj {
+    pub(crate) fn floor_getobj(&self, kit: Option<ItemId>) -> Getobj<'static> {
         match kit {
             Some(_) if self.is_tin_opener(kit) => OPEN_TIN,
             Some(_) => FLOOR_TIN,

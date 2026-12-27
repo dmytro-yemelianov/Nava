@@ -115,5 +115,8 @@
 {"ItemMenu":0}
 "HereMenu"
 "ThereMenu"
+{"ZapNowhere":{"item_index":3}}
+"ExploreMode"
+{"EnhanceFreely":["Dagger","Riding"]}
 "WhatIs"
 {"Glance":{"x":3,"y":4}}

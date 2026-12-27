@@ -254,8 +254,7 @@ impl SimulationWorld {
         let loc = self.locale;
         if self.hero_race == RaceId::Dwarf && self.hallucination() {
             say(events, MealLine::SkipWork.text(loc));
-        } else if self.deaf() {
-            // not modelled: `flags.acoustics` off, which counts as deaf (M8)
+        } else if self.deaf() || !self.options.acoustics {
             say(events, Messages::you_fall_asleep(loc));
         } else if let Some(hear) = self.you_hear() {
             let what = MealLine::SinisterLaughter.text(loc);

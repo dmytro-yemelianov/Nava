@@ -10,7 +10,7 @@
 
 use std::collections::BTreeSet;
 
-use nethacked_core::ActionAst;
+use nethacked_core::{ActionAst, GoldUse};
 use nethacked_i18n::monnam::display::{Helper, Word};
 use nethacked_i18n::{Locale, Messages};
 
@@ -18,9 +18,11 @@ use super::calls::{DiffKind, Touched};
 use super::loader::Loader;
 use super::words::has_words;
 use super::{Draw, Trace, TraceEvent};
+use crate::options::PARANOID_PRAY;
 use crate::world::SimulationWorld;
 
 mod keys;
+mod list_keys;
 mod look_keys;
 mod magic_keys;
 mod menu_keys;
@@ -28,14 +30,17 @@ mod pages;
 mod play;
 mod replies;
 mod setup;
+mod way_keys;
 use keys::{
     answers_after, asked_replies, cursor_moved, cursor_reply, group_action, is_answer, is_prefix,
     is_setup, picked, travel_action, travel_picking, Command,
 };
-use look_keys::{asks_where_to_look, describe_passed, looks, pick_key, place_of};
-use pages::{compared, shows_a_page, shows_a_passage, ATTRIBUTES};
+use look_keys::{asks_where_to_look, describe_passed, draw_for_look, looks, pick_key, place_of};
+use magic_keys::chosen_throne;
+use pages::{compared, helps_to_a_direction, shows_a_page, shows_a_passage, ATTRIBUTES};
 use play::play;
-use setup::{drawn, ends_at_die, looked, remember_seen, set_up, told_of_her_load};
+use setup::{ends_at_die, looked, rerolled, set_up, told_of_her_load};
+use way_keys::after_prefixes;
 
 /// The lines after which C reads the cursor's keys.
 const ASKS_A_PLACE: [fn(Locale) -> &'static str; 4] = [
@@ -172,6 +177,19 @@ impl Turns {
             self.cursor = Some(self.group.len());
             return;
         }
+        // C: getpos.c getpos, which a key that is none of its own ends as Escape does
+        if m.starts_with("Unknown direction: ") && m.ends_with(" (aborted).") && self.cursor_moves()
+        {
+            self.group.push("key \\e".to_string());
+            return;
+        }
+        if m == "Done." && self.cursor.is_some() {
+            return; // C: getpos.c getpos, after that key
+        }
+        // the prompts of `#wizkill` and what its cursor describes
+        if list_keys::slaying(&self.group) && !m.starts_with("You ") {
+            return;
+        }
         let travel = travel_picking(&self.group) && !self.msgs.is_empty();
         if travel || self.cursor_moves() || m.starts_with("(For instructions type a '") {
             return;
@@ -184,7 +202,11 @@ impl Turns {
             self.settle_look();
             self.cursor = Some(self.group.len());
         }
-        if browses || asks_where_to(m) || ASKS_A_PLACE.iter().any(|asks| m == asks(Locale::En)) {
+        if browses
+            || asks_where_to(m)
+            || m == "Move cursor to a monster:"
+            || ASKS_A_PLACE.iter().any(|asks| m == asks(Locale::En))
+        {
             self.cursor = Some(self.group.len());
         }
         // the frontend shows the count that is typed
@@ -216,7 +238,7 @@ impl Turns {
     /// Notes a line of a window that is a page's.
     fn note_window(&mut self, line: &str, menu: bool) {
         let line = line.trim_end();
-        self.enlightened |= menu && line.ends_with(ATTRIBUTES);
+        self.enlightened |= menu && line.ends_with(ATTRIBUTES) || helps_to_a_direction(line);
         let novel = self.draws.last().is_some_and(|d| shows_a_passage(&d.site));
         let shown = self.enlightened || novel || shows_a_page(&self.group, menu);
         if !self.touched.outlived && shown && compared(line) {
@@ -243,6 +265,14 @@ impl Turns {
         }
         let mut group = std::mem::take(&mut self.group);
         self.enlightened = false;
+        // C: wizcmds.c wiz_kill, whose first square is her own
+        let kills_herself = ["ext wizkill", "line yes"].map(|k| group.iter().any(|g| g == k));
+        if kills_herself == [true; 2] {
+            self.cursor = None;
+            group.retain(|g| g != "key .");
+            self.msgs
+                .retain(|m| !m.ends_with(" monster to slay:") && !m.ends_with(" to a monster:"));
+        }
         let mut replies = asked_replies(&group);
         if let Some(from) = self.cursor.take() {
             let keys = group.split_off(from);
@@ -269,6 +299,20 @@ impl Turns {
         }
     }
 
+    /// The group makes the world and is no command: her kit made again, or the set-up, whose
+    /// draws and messages are not a command's.
+    fn close_before_play(&mut self, rerolls: bool, group: Vec<String>, draws: Vec<Draw>) {
+        self.exp.end_group();
+        self.actual = Some(if rerolls {
+            rerolled(&self.exp.world, &group, &draws)
+        } else {
+            let group = with_all_sets(&mut self.sets, group);
+            self.touched = Touched::default();
+            self.words.clear();
+            set_up(&self.exp.world, &group, draws)
+        });
+    }
+
     /// The group is over: play it and compare.
     fn close(&mut self) -> bool {
         if self.group.is_empty() {
@@ -281,12 +325,10 @@ impl Turns {
         let mut draws = std::mem::take(&mut self.draws);
         chosen_throne(&group, &mut draws);
         let msgs = std::mem::take(&mut self.msgs);
-        if group.iter().any(|g| is_setup(g)) {
-            // C's own lines make the world; its draws and messages are not a command's
-            self.exp.end_group();
-            let group = with_all_sets(&mut self.sets, group);
-            (*actual, self.touched) = (set_up(&self.exp.world, &group, draws), Touched::default());
-            self.words.clear();
+        // answers alone, before the first command: "Reroll this character?"
+        let rerolls = self.report.played == 0 && group.iter().all(|g| g.starts_with("yn "));
+        if rerolls || group.iter().any(|g| is_setup(g)) {
+            self.close_before_play(rerolls, group, draws);
             return true;
         }
         self.sets.clear();
@@ -300,12 +342,11 @@ impl Turns {
         let Some((action, count)) = playable(&mut self.report, command, found) else {
             return false;
         };
-        drop_object_answer(&action, &mut replies);
+        drop_object_answer(&action, actual, &mut replies);
         self.report.played += 1;
         self.exp.end_group(); // the monsters of a new level
         draw_for_look(&group, actual, &self.exp);
-        // C's `m` prefix forces a search or a rest (iflags.menu_requested)
-        let forced = !travels && group.iter().any(|g| g == "key m");
+        let (action, forced) = after_prefixes(&group, action, travels);
         let found = play(
             actual,
             (action, &replies),
@@ -332,28 +373,17 @@ impl Turns {
     }
 }
 
-/// A look needs the map that the hero has drawn: what she sees now, and the ground she has seen.
-fn draw_for_look(group: &[String], w: &mut SimulationWorld, exp: &Loader) {
-    if looks(group) {
-        drawn(w);
-        remember_seen(w, &exp.squares_seen());
-    }
-}
-
-/// Debug mode asks which effect the throne has, in the place of the one drawn.
-// C: sit.c throne_sit_effect
-fn chosen_throne(group: &[String], draws: &mut [Draw]) {
-    let effect = |d: &&mut Draw| d.site.contains("throne_sit_effect") && d.args == [13];
-    let line = group.iter().find_map(|g| g.strip_prefix("line "));
-    let chosen = line.and_then(|n| n.parse().ok()).filter(|n| *n != 0);
-    if let (Some(n), Some(draw)) = (chosen, draws.iter_mut().find(effect)) {
-        draw.result = n;
-    }
-}
-
 /// The first answer of `e` named the object, unless she was asked about the floor.
-fn drop_object_answer(action: &Command, replies: &mut Vec<String>) {
-    if matches!(action, Command::Act(ActionAst::Eat(_))) && !replies.is_empty() {
+fn drop_object_answer(action: &Command, world: &SimulationWorld, replies: &mut Vec<String>) {
+    let taken = match action {
+        Command::Act(
+            ActionAst::Eat(_) | ActionAst::ItemMenu(_) | ActionAst::Gold(GoldUse::Menu),
+        ) => true,
+        // the client's "Are you sure you want to pray?"
+        Command::Act(ActionAst::Pray) => world.paranoid(PARANOID_PRAY),
+        _ => false,
+    };
+    if taken && !replies.is_empty() {
         replies.remove(0);
     }
 }
@@ -418,7 +448,8 @@ pub fn replay_turns_from(t: &Trace, prepare: impl Fn(&mut SimulationWorld)) -> T
         if let TraceEvent::Cmd(c) = e {
             let last_key = s.group.last().and_then(|g| g.strip_prefix("key "));
             let last_is_prefix = last_key.is_some_and(is_prefix);
-            let picking = travel_picking(&s.group) || s.cursor_moves();
+            let picking =
+                travel_picking(&s.group) || s.cursor_moves() || list_keys::slaying(&s.group);
             if !is_answer(c) && !last_is_prefix && !picking && !s.close_before_more() {
                 break;
             }

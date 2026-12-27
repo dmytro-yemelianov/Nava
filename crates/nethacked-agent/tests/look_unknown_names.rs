@@ -127,7 +127,7 @@ fn pack_texts(s: &mut AgentSession) -> Vec<String> {
     match s.command(Command::Inventory, &[]) {
         Reply::Ask(p) => match p.kind {
             PromptKind::Menu { items, mode } => {
-                assert_eq!(mode, MenuMode::None, "the inventory picks nothing");
+                assert_eq!(mode, MenuMode::One, "a pick is one object");
                 texts.extend(items.into_iter().map(|i| i.text));
             }
             other => panic!("expected a menu, got {other:?}"),

@@ -28,12 +28,15 @@ impl SimulationWorld {
             }
             ActionAst::Wipe => {
                 self.dowipe(events);
+                self.command_time(true);
             }
             ActionAst::ItemMenu(index) => {
                 if let Some(&obj) = self.invent().get(index) {
-                    self.itemactions(obj, events);
+                    self.itemactions(obj);
                 }
             }
+            // `m` twice
+            ActionAst::Request(_) => self.do_reqmenu(events),
             ActionAst::LookAround => {
                 self.dolookaround(events);
             }
@@ -46,6 +49,7 @@ impl SimulationWorld {
             ActionAst::Repeat => self.do_repeat(events),
             ActionAst::HereMenu => self.doherecmdmenu(events),
             ActionAst::ThereMenu => self.dotherecmdmenu(),
+            ActionAst::ExploreMode => self.enter_explore_mode(events),
             // taken apart before the dispatch
             other => debug_assert!(false, "{other:?} is not a command of a menu"),
         }

@@ -71,6 +71,8 @@ pub enum GoldUse {
     Flip,
     /// `e` and `$` (C `doeat`), of who lives on metal.
     Eat,
+    /// The menu of what can be done with it (C `itemactions`).
+    Menu,
 }
 
 /// How the hero runs: C's `context.run` (context.h:146) set by `rhack` (cmd.c:1397, `do_rush`
@@ -186,6 +188,10 @@ pub enum ActionAst {
         energy: u32,
     },
     CancelZapSelection,
+    /// `z` of a wand that needs a direction and got none (C `dozap` when its `getdir` fails).
+    ZapNowhere {
+        item_index: u32,
+    },
     Wait,
     Pray,
     /// A spell at a square (C `throwspell`'s `getpos`).
@@ -316,6 +322,11 @@ pub enum ActionAst {
     },
     /// `#enhance`: advance a weapon skill (C `enhance_weapon_skill`).
     Enhance(Skill),
+    /// `#enhance` in the debug mode: advance the skills one after another without practice
+    /// (C `enhance_weapon_skill` with `speedy`).
+    EnhanceFreely(Vec<Skill>),
+    /// `#exploremode` (C `enter_explore_mode`).
+    ExploreMode,
     /// `d` with a count: drop `count` of the stack at `item` (C `dodrop`).
     DropCount {
         item: usize,

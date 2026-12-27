@@ -143,7 +143,7 @@ impl SimulationWorld {
     }
 
     /// Whether she was a woman before she took this form, if she took one.
-    pub(super) fn innate_female(&self) -> bool {
+    pub(crate) fn innate_female(&self) -> bool {
         match self.hero.upolyd() {
             true => self.hero.mfemale,
             false => self.flags_female(),

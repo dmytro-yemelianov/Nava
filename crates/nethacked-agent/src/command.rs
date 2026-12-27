@@ -17,6 +17,7 @@ use crate::count::repeats;
 use crate::getobj::{ask_item, carried, carried_ids, Answers, Fit, ItemPick, ItemQuery};
 use crate::session::{observe_world, AgentSession};
 
+mod prefix;
 mod prompt;
 pub use prompt::{Answer, EndSummary, ItemChoice, MenuItem, MenuMode, Prompt, PromptKind, Reply};
 
@@ -128,6 +129,8 @@ pub enum Command {
     Name,
     /// C `dooverview` (`^O`).
     Overview,
+    /// C `enter_explore_mode` (`#exploremode`, M-X).
+    ExploreMode,
     /// C `donamelevel` (`#annotate`, M-A).
     Annotate,
     /// C `doorganize` (`#adjust`, M-a).
@@ -239,10 +242,12 @@ impl AgentSession {
             return self.count_digit(digit);
         }
         if cmd == Command::Reqmenu && self.pending_question().is_none() {
-            self.menu_prefix = !self.menu_prefix;
-            return self.show(Vec::new());
+            return self.menu_prefix_typed();
         }
         self.follow_clock();
+        if let Some(refused) = self.refuse_prefixed(&cmd) {
+            return refused;
+        }
         // C is blocked inside the question: only its answer is read.
         if cmd != Command::Answer {
             if let Some(q) = self.pending_question() {
@@ -382,8 +387,9 @@ impl AgentSession {
             Command::Discoveries => self.discoveries(answers),
             Command::ClassDiscoveries => self.class_discoveries(answers),
             Command::Call | Command::Name => self.call_or_name(answers),
-            Command::Overview => self.overview(answers),
-            Command::Annotate => act(ActionAst::Annotate),
+            Command::Annotate if !self.menu_prefix => act(ActionAst::Annotate),
+            Command::Overview | Command::Annotate => self.overview(answers),
+            Command::Showgold => self.show_gold(answers),
             Command::InventType => self.type_inventory(answers),
             Command::PrevMsg => Ok(Plan::Show(self.messages())),
             Command::Look => Ok(self.look()),
@@ -419,7 +425,9 @@ impl AgentSession {
         }
         Ok(match ask_direction("zap", self.world().locale, answers)? {
             Some(dir) => zap(dir),
-            None => Plan::Act(ActionAst::CancelZapSelection),
+            None => Plan::Act(ActionAst::ZapNowhere {
+                item_index: index as u32,
+            }),
         })
     }
 }

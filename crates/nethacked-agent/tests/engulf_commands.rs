@@ -82,5 +82,5 @@ fn a_look_inside_lists_what_the_engulfer_carries() {
         lines[..2],
         [around, "Contents of the purple worm's stomach:"]
     );
-    assert_eq!(lines[3], "Swallowed Creatures");
+    assert_eq!(lines[2..5], ["Weapons", "a dagger", "Swallowed Creatures"]);
 }

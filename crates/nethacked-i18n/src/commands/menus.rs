@@ -15,6 +15,7 @@ pub(super) fn command_help_uk_menus(name: &str) -> Option<&'static str> {
         "versionshort" => "показати версію гри",
         "history" => "показати довгу версію та історію гри",
         "repeat" => "повторити попередню команду",
+        "exploremode" => "перейти в режим дослідження",
         "herecmdmenu" => "меню того, що можна зробити тут",
         "therecmdmenu" => "меню того, що можна зробити поруч",
         _ => return None,

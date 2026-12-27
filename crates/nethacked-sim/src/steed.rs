@@ -15,12 +15,13 @@ use nethacked_data::mondata::{bigmonst, humanoid, is_swimmer, verysmall};
 use nethacked_data::props::intrinsic::FROMOUTSIDE;
 use nethacked_data::{MonsterSpeciesId, Prop};
 use nethacked_i18n::monnam::{mon_nam, monnam_cap, x_monnam, Article, SUPPRESS_SADDLE};
-use nethacked_i18n::{DismountLine, KickSteed, Messages, RiderLine};
-use nethacked_types::{Direction, Skill, SkillLevel};
+use nethacked_i18n::{DebugLine, DismountLine, KickSteed, Messages, RiderLine};
+use nethacked_types::{Coord, Direction, Skill, SkillLevel};
 
 use crate::events::GameEvent;
 use crate::monmove::isok;
 use crate::mtravel::levels::helpless;
+use crate::question::DebugAsk;
 use crate::world::{say, SimulationWorld};
 
 /// C `MAXULEV / 2 + 5`: her level and its tameness against this.
@@ -28,8 +29,6 @@ const RIDER_ROLL: u32 = 30 / 2 + 5;
 
 impl SimulationWorld {
     /// C `doride`: `#ride` towards `dir`, or off the steed when there is none.
-    // not modelled: the wizard's "Force the mount to succeed?" and `mount_steed`'s
-    // "Heal your leg(s)?" (M8)
     // C: steed.c doride
     pub(crate) fn doride(&mut self, dir: Option<Direction>, events: &mut Vec<GameEvent>) {
         if self.usteed().is_some() {
@@ -41,9 +40,18 @@ impl SimulationWorld {
         };
         let (u, (dx, dy)) = (self.hero_coord(), dir.delta());
         if let Some(at) = isok(u.x as i32 + dx as i32, u.y as i32 + dy as i32) {
-            let took = self.mount_steed(self.m_at(at), at, events);
-            self.command_time(took);
+            if self.wizard() {
+                return self.debug_asks(DebugLine::ForceMount, DebugAsk::ForceMount { at });
+            }
+            self.rides(at, false, events);
         }
+    }
+
+    /// She gets on what is at `at`; `force`: the debug mode's hero has it that she does.
+    // C: part of steed.c doride
+    pub(crate) fn rides(&mut self, at: Coord, force: bool, events: &mut Vec<GameEvent>) {
+        let took = self.mount_steed(self.m_at(at), at, force, events);
+        self.command_time(took);
     }
 
     /// C `can_ride(mtmp)`: whether she can ride it; `can_saddle` as well.

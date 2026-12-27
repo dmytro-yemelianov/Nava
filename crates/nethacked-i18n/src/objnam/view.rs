@@ -246,6 +246,10 @@ pub struct ObjView {
     /// `unpaid_cost(obj, COST_CONTENTS)` with its `currency()` word (which
     /// the caller draws); `None` when nothing in it is.
     pub unpaid: Option<(bool, i64, String)>,
+    /// C `flags.implicit_uncursed`: "uncursed" is left out where it is clear.
+    pub implicit_uncursed: bool,
+    /// What `append_price_quote` adds: the prices the hero saw for the type.
+    pub price_quote: String,
 }
 
 /// What `doname` adds to "(weapon in right hand)" of an artifact that shines.
@@ -333,6 +337,8 @@ impl Default for ObjView {
             samurai: false,
             owner: None,
             unpaid: None,
+            implicit_uncursed: true,
+            price_quote: String::new(),
         }
     }
 }

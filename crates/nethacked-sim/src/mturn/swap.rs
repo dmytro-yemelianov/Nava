@@ -13,6 +13,7 @@ use crate::events::GameEvent;
 use crate::mon_types::{MTrap, MmFlags};
 use crate::monmove::flags::nodiag;
 use crate::mtrap::mintrapflags::NO_TRAP_FLAGS;
+use crate::tips::Tip;
 use crate::world::{say, SimulationWorld};
 
 /// C `WT_TOOMUCH_DIAGONAL`-like bound of `domove_swap_with_pet` (hack.c:2128).
@@ -69,7 +70,7 @@ impl SimulationWorld {
     }
 
     /// C `is_safemon(mon)`: a peaceful monster the hero spots, and she is not
-    /// confused, hallucinating or stunned (`flags.safe_dog` is on).
+    /// confused, hallucinating or stunned, with `safe_pet`.
     // C: display.h is_safemon
     pub(crate) fn is_safemon(&self, mon: ActorId) -> bool {
         let Some(m) = self.arena.actors.get(mon) else {
@@ -77,7 +78,8 @@ impl SimulationWorld {
         };
         let t = &self.hero.afflictions.transient;
         // all tame monsters are also peaceful
-        (m.is_peaceful || tame(m))
+        self.options.safe_pet
+            && (m.is_peaceful || tame(m))
             && self.canspotmon(m)
             && t.confused == 0
             && !self.hallucination()
@@ -120,6 +122,9 @@ impl SimulationWorld {
             if let Some(why) = why {
                 let line = Messages::you_stop_before(&self.monster_view(mon), &why, self.locale);
                 say(events, &line);
+                if matches!(why, Stop::CantMoveOutOf(_)) {
+                    self.handle_tip(Tip::UntrapMon, events);
+                }
             }
             self.u_on_newpos(from); // domove_core: she is back where she was
             self.earth_sense(events);
@@ -144,7 +149,6 @@ impl SimulationWorld {
     /// C's refusals in their order: a pit with a boulder (no line), the
     /// diagonal of a grid bug, a boulder under the hero, a narrow gap, a
     /// trap, a square it may not have. `Some(None)`: refused silently.
-    // not modelled: `handle_tip` of a trapped pet, a tip window (M8)
     // C: hack.c domove_swap_with_pet
     fn refuses_to_swap(
         &mut self,

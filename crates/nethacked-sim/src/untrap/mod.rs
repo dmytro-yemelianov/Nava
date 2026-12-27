@@ -98,8 +98,6 @@ impl SimulationWorld {
     /// C `untrap(force, rx, ry, container)`: she can try, so she does, at
     /// `at` or, for autounlock, on `container`. Whether it takes time; when
     /// it asks, the answer goes on.
-    // not modelled: autounlock's untrap of a door, which asks nothing of
-    // the floor (M8)
     // C: trap.c untrap
     pub(crate) fn untrap(
         &mut self,
@@ -147,6 +145,17 @@ impl SimulationWorld {
             }
         }
         self.untrap_next_box(at, None, force, events)
+    }
+
+    /// `untrap` of autounlock at the locked door `at`, which asks nothing of
+    /// the floor.
+    // C: trap.c untrap
+    pub(crate) fn untrap_locked_door(&mut self, at: Coord, events: &mut Vec<GameEvent>) {
+        let force = self.untrap_force(false);
+        if let Some(ttyp) = self.seen_trap(at) {
+            self.trapname(ttyp); // a hallucinating hero's name draws
+        }
+        self.untrap_door(at, force, events);
     }
 
     /// The next box after `after` where she stands, if `at` is there; one

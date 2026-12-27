@@ -313,7 +313,7 @@ impl SimulationWorld {
         }
         // force vision recalc before printing more messages
         if self.vision.full_recalc {
-            self.vision_recalc();
+            self.look_round(events);
         }
     }
 }

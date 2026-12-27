@@ -31,7 +31,10 @@ impl SimulationWorld {
                 expected_item,
                 dir,
                 ..
-            } => events.extend(self.handle_zap_selected_wand(item_index, expected_item, dir)),
+            } => events.extend(self.handle_zap_selected_wand(item_index, expected_item, Some(dir))),
+            ActionAst::ZapNowhere { item_index } => {
+                events.extend(self.handle_zap_selected_wand(item_index, None, None))
+            }
             ActionAst::CancelZapSelection => events.push(GameEvent::LogMessage {
                 text: nethacked_i18n::Messages::never_mind(self.locale).into(),
             }),

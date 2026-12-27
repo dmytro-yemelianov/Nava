@@ -9,6 +9,7 @@ use nethacked_types::Buc;
 
 use super::twoweapok;
 use crate::attributes::Attr;
+use crate::cmdq::Cq;
 use crate::events::GameEvent;
 use crate::world::{say, SimulationWorld};
 
@@ -19,6 +20,8 @@ impl SimulationWorld {
         let mut events = Vec::new();
         if self.doswapweapon(&mut events) {
             self.scheduler.hero_act(NORMAL_SPEED);
+        } else {
+            self.cmdq_clear(Cq::Canned); // C: cmd.c rhack, a command that failed
         }
         events
     }

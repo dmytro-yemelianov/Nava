@@ -228,7 +228,7 @@ impl SimulationWorld {
             answers.mon.mw = None; // in the pack that went along
         }
         if light {
-            self.vision_recalc();
+            self.look_round(events);
         }
     }
 

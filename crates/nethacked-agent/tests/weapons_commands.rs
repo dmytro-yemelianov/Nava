@@ -607,7 +607,7 @@ fn pickup_asks_before_a_straining_lift() {
 }
 
 /// A Valkyrie whose dagger practice is `practice` with `slots` skill slots.
-fn practised(practice: u16, slots: u8) -> SimulationWorld {
+fn practised(practice: u16, slots: i32) -> SimulationWorld {
     let mut w = valkyrie(0);
     w.hero.skills.advance.insert(Skill::Dagger, practice);
     w.hero.skills.available_slots = slots;

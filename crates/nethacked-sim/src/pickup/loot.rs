@@ -3,17 +3,19 @@
 //! is in `loot_moves.rs`.
 
 use nethacked_arena::ItemId;
-use nethacked_core::energy::NORMAL_SPEED;
+use nethacked_core::{energy::NORMAL_SPEED, ActionAst};
 use nethacked_data::mondata::nolimbs;
 use nethacked_data::ItemKindId as K;
 use nethacked_i18n::{CannotLoot, Messages};
 use nethacked_types::{Coord, Tile};
 
+use crate::cmdq::{Cq, Queued};
 use crate::end::Killer;
 use crate::events::GameEvent;
 use crate::helpless::{MultiReason, NoMoveMsg};
 use crate::identify::is_container;
 use crate::invent::INVLET_BASIC;
+use crate::options::{AUTOUNLOCK_APPLY_KEY, AUTOUNLOCK_FORCE, AUTOUNLOCK_UNTRAP};
 use crate::question::{LootQuestion, LootRun, LootStage, PendingQuestion, QuestionRow};
 use crate::trap::parts::Part;
 use crate::world::{maybe_half_phys, say, SimulationWorld};
@@ -30,9 +32,10 @@ pub(super) enum Looted {
 }
 
 impl SimulationWorld {
-    /// C `doloot()`.
+    /// C `doloot()`; with `m` before it (`menu_requested`) what lies underfoot is skipped
+    /// and she is asked for a direction.
     // C: pickup.c doloot, doloot_core
-    pub(crate) fn doloot(&mut self, events: &mut Vec<GameEvent>) {
+    pub(crate) fn doloot(&mut self, menu_requested: bool, events: &mut Vec<GameEvent>) {
         if self.check_capacity(events) {
             return; // "Can't do that while carrying so much stuff."
         }
@@ -48,7 +51,10 @@ impl SimulationWorld {
                 return self.scheduler.hero_act(NORMAL_SPEED);
             }
         }
-        self.loot_containers(events);
+        match menu_requested {
+            true => self.ask_loot_way(),
+            false => self.loot_containers(events),
+        }
     }
 
     /// `doloot_core` underfoot, from `lootcont`.
@@ -79,7 +85,7 @@ impl SimulationWorld {
         if conts.len() > 1 {
             return self.ask_which(conts);
         }
-        self.loot_next(conts, false, events);
+        self.loot_next(conts, true, false, events);
     }
 
     /// Whether a container lies underfoot that the hero has seen.
@@ -157,20 +163,22 @@ impl SimulationWorld {
     }
 
     /// `doloot_core`'s loop from the first of `conts`, and the time it all
-    /// takes; `took`: some of it is spent.
+    /// takes; `took`: some of it is spent. `first`: none came before them.
     // C: pickup.c doloot_core
     pub(super) fn loot_next(
         &mut self,
         conts: Vec<ItemId>,
+        first: bool,
         mut took: bool,
         events: &mut Vec<GameEvent>,
     ) {
+        let alone = first && conts.len() == 1;
         let mut conts = conts.into_iter();
         while let Some(cobj) = conts.next() {
             if !self.arena.items.contains_key(cobj) {
                 continue;
             }
-            match self.do_loot_cont(cobj, conts.as_slice(), took, events) {
+            match self.do_loot_cont(cobj, conts.as_slice(), (alone, took), events) {
                 Looted::Asked => return,
                 Looted::Next(time) => took |= time,
                 Looted::Abort(time) => {
@@ -194,15 +202,16 @@ impl SimulationWorld {
         }
     }
 
-    /// C `do_loot_cont(&cobj, cindex, ccount)`; `more` are the ones after it.
-    // not modelled: autounlock's untrap and force, as in `pick_lock`; the
-    // containers after a locked one, which its question forgets (M8)
+    /// C `do_loot_cont(&cobj, cindex, ccount)`; `more` are the ones after it,
+    /// `alone` is a `ccount` of 1.
+    // not modelled: the containers after a locked one, which its question
+    // forgets (M8)
     // C: pickup.c do_loot_cont
     fn do_loot_cont(
         &mut self,
         cobj: ItemId,
         more: &[ItemId],
-        took: bool,
+        (alone, took): (bool, bool),
         events: &mut Vec<GameEvent>,
     ) -> Looted {
         let loc = self.locale;
@@ -210,14 +219,7 @@ impl SimulationWorld {
             let (name, known) = (self.xname_observe(cobj), self.arena.items[cobj].obj.lknown);
             say(events, &Messages::container_locked(&name, known, loc));
             self.arena.items[cobj].obj.lknown = true;
-            let Some(tool) = self.autokey(true) else {
-                return Looted::Next(false);
-            };
-            let time = self.pick_lock(tool, self.hero_coord(), Some(cobj), events) != 0;
-            return match self.pending {
-                Some(_) => Looted::Asked,
-                None => Looted::Next(time),
-            };
+            return self.autounlock_box(cobj, alone, events);
         }
         self.arena.items[cobj].obj.lknown = true;
         if self.otyp(cobj) == Some(K::BAG_OF_TRICKS) {
@@ -232,6 +234,27 @@ impl SimulationWorld {
             return Looted::Abort(true);
         }
         self.use_container(cobj, false, more.to_vec(), took, events)
+    }
+
+    /// `do_loot_cont` of the locked box `cobj`: the option `autounlock`.
+    // C: pickup.c do_loot_cont
+    fn autounlock_box(&mut self, cobj: ItemId, alone: bool, events: &mut Vec<GameEvent>) -> Looted {
+        let how = self.options.autounlock;
+        let by_key = how & AUTOUNLOCK_APPLY_KEY != 0;
+        let tool = by_key.then(|| self.autokey(true)).flatten();
+        if tool.is_some() || how & AUTOUNLOCK_UNTRAP != 0 {
+            let time = self.pick_lock(tool, self.hero_coord(), Some(cobj), events) != 0;
+            return match self.pending {
+                Some(_) => Looted::Asked,
+                None => Looted::Next(time),
+            };
+        }
+        if how & AUTOUNLOCK_FORCE != 0 && alone && self.u_have_forceable_weapon() {
+            // doforce asks for confirmation
+            self.cmdq_add(Cq::Canned, Queued::Action(ActionAst::Force));
+            return Looted::Abort(false);
+        }
+        Looted::Next(false)
     }
 
     /// C `use_container(&obj, held, more_containers)` of a container the hero

@@ -66,7 +66,7 @@ impl SimulationWorld {
             return false;
         };
         let new = self.new_doormask(change, state, btrapped);
-        let canseeit = self.unblock_door(mon, new, canseeit);
+        let canseeit = self.unblock_door(mon, new, canseeit, events);
         if btrapped {
             if self.mb_trapped(mon, canseeit, events) {
                 return true;
@@ -101,7 +101,13 @@ impl SimulationWorld {
     /// C's macro `UnblockDoor`: the door takes its new state, the hero's view
     /// follows, and she sees the square if she saw it before or sees it now.
     // C: monmove.c postmov
-    fn unblock_door(&mut self, mon: ActorId, state: DoorState, didseeit: bool) -> bool {
+    fn unblock_door(
+        &mut self,
+        mon: ActorId,
+        state: DoorState,
+        didseeit: bool,
+        events: &mut Vec<GameEvent>,
+    ) -> bool {
         let at = self.arena.actors[mon].coord;
         self.level.set_tile(
             at,
@@ -112,7 +118,7 @@ impl SimulationWorld {
         );
         self.shows_up(mon); // newsym
         self.recalc_block_point(at);
-        self.vision_recalc();
+        self.look_round(events);
         didseeit || self.cansee(at)
     }
 

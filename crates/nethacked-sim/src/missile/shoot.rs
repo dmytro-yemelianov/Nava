@@ -385,6 +385,8 @@ impl SimulationWorld {
         }
         let line = if self.canspotmon(m) {
             Messages::dry_rattle(&self.monster_view(mtmp), self.locale)
+        } else if self.you_hear().is_none() {
+            return;
         } else {
             // not modelled: Soundeffect(se_dry_throat_rattle) (sound)
             Messages::hear_dry_rattle(self.hearing(), self.locale)

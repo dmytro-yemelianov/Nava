@@ -16,6 +16,33 @@ pub enum DoorHands {
 }
 
 impl Messages {
+    /// `pick_lock` with autounlock's untrap: `box_` is `yname(obj)`.
+    // C: lock.c pick_lock
+    pub fn check_box_for_trap(box_: &str, locale: Locale) -> String {
+        match locale {
+            Locale::En => format!("Check {box_} for a trap?"),
+            Locale::Uk => format!("Перевірити, чи нема пастки ({box_})?"),
+        }
+    }
+
+    /// `pick_lock` with autounlock's untrap, at a door.
+    // C: lock.c pick_lock
+    pub fn check_door_for_trap(locale: Locale) -> &'static str {
+        match locale {
+            Locale::En => "Check this door for a trap?",
+            Locale::Uk => "Перевірити, чи нема пастки на цих дверях?",
+        }
+    }
+
+    /// `doopen_indir` with autounlock's kick.
+    // C: lock.c doopen_indir
+    pub fn kick_it(locale: Locale) -> &'static str {
+        match locale {
+            Locale::En => "Kick it?",
+            Locale::Uk => "Вдарити ногою?",
+        }
+    }
+
     /// C `doopen_indir`, `doclose` and `pick_lock`: the hero's body cannot do
     /// it.
     pub fn door_out_of_hands(why: DoorHands, locale: Locale) -> &'static str {

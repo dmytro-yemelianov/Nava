@@ -208,7 +208,7 @@ impl SimulationWorld {
         if !liquid || !self.hallucination() {
             return None;
         }
-        Some(self.waterbody_name(c).name(self.locale))
+        Some(self.waterbody_name(c).nom(self.locale))
     }
 
     /// A square never seen; under water, one that only the map of the dry land has.

@@ -3,7 +3,7 @@
 
 use nethacked_arena::MApType;
 use nethacked_data::symbols::cmap::{S_hcdoor, S_vcdoor};
-use nethacked_i18n::{Gait, Messages};
+use nethacked_i18n::{Gait, Messages, WallLine};
 use nethacked_types::{Coord, Tile};
 
 use super::UDir;
@@ -38,8 +38,6 @@ impl SimulationWorld {
     /// Before each move of a run (C's loop with `multi > 0`): a monster, a door, a trap or
     /// the end of a corridor in sight stops her; in a corridor she turns with it (the run
     /// modes 1, 3 and 8). `u` is C's `u.dx`, `u.dy` and `u.last_str_turn`.
-    // not modelled: the lines of the option `mention_walls`, off (a_monnam's "%s blocks your path.",
-    // "You stop in front of the door.", "The corridor widens here.") (M8)
     // C: hack.c lookaround
     pub fn lookaround(&mut self, u: &mut UDir, events: &mut Vec<GameEvent>) {
         let grid_bug = self.youmonst_data().is_some_and(nodiag);
@@ -69,7 +67,7 @@ impl SimulationWorld {
                 if c == hero || (grid_bug && x != ux && y != uy) {
                     continue;
                 }
-                let look = self.look_at(u, c);
+                let look = self.look_at(u, c, events);
                 if look == Look::Stop {
                     self.nomul();
                     return;
@@ -80,6 +78,7 @@ impl SimulationWorld {
             }
         }
         if corr.corrct > 1 && self.move_ctx.run == 2 {
+            self.mention_wall(WallLine::Widens, events);
             self.nomul();
             return;
         }
@@ -88,7 +87,7 @@ impl SimulationWorld {
 
     /// The body of `lookaround`'s loop for the square `c`, up to its `goto`s.
     // C: hack.c lookaround
-    fn look_at(&self, u: &UDir, c: Coord) -> Look {
+    fn look_at(&mut self, u: &UDir, c: Coord, events: &mut Vec<GameEvent>) -> Look {
         let hero = self.hero_coord();
         let (ux, uy, x, y) = (hero.x as i32, hero.y as i32, c.x as i32, c.y as i32);
         let infront = x == ux + u.dx && y == uy + u.dy;
@@ -101,14 +100,18 @@ impl SimulationWorld {
                 && self.mon_visible(rec)
                 && ((run != 1 && !self.is_safemon(m)) || (infront && !travel))
             {
+                if self.options.mention_walls {
+                    let line = Messages::blocks_your_path(&self.monster_view(m), self.locale);
+                    say(events, &line);
+                }
                 return Look::Stop;
             }
         }
-        let tile = self.level.get_tile(c);
+        let tile = self.level.get_tile(c).clone();
         if matches!(tile, Tile::Stone) || (x == ux - u.dx && y == uy - u.dy) {
             return Look::Pass;
         }
-        if self.avoid_moving_on_trap(c, infront && run > 1) {
+        if self.avoid_moving_on_trap(c, infront && run > 1, events) {
             if run == 1 {
                 return Look::Corridor;
             }
@@ -116,12 +119,18 @@ impl SimulationWorld {
                 return Look::Stop;
             }
         }
-        self.look_at_terrain(u, c, tile, mtmp.is_some(), infront)
+        self.look_at_terrain(u, (c, &tile), (mtmp.is_some(), infront), events)
     }
 
     /// `lookaround`'s terrain of the square `c` (C `levl[x][y].typ`).
     // C: hack.c lookaround
-    fn look_at_terrain(&self, u: &UDir, c: Coord, tile: &Tile, mon: bool, infront: bool) -> Look {
+    fn look_at_terrain(
+        &self,
+        u: &UDir,
+        (c, tile): (Coord, &Tile),
+        (mon, infront): (bool, bool),
+        events: &mut Vec<GameEvent>,
+    ) -> Look {
         let hero = self.hero_coord();
         let (ux, uy, x, y) = (hero.x as i32, hero.y as i32, c.x as i32, c.y as i32);
         let (run, travel) = (self.move_ctx.run, self.move_ctx.travel);
@@ -131,6 +140,7 @@ impl SimulationWorld {
             if x != ux && y != uy {
                 Look::Pass
             } else if run != 1 && !travel {
+                self.mention_wall(WallLine::Door, events);
                 Look::Stop
             } else {
                 Look::Corridor
@@ -138,7 +148,7 @@ impl SimulationWorld {
         } else if matches!(tile, Tile::Corr) {
             Look::Corridor
         } else if tile.is_pool() || tile.is_lava() {
-            if infront && self.avoid_moving_on_liquid(c, true) {
+            if infront && self.avoid_moving_on_liquid(c, true, events) {
                 Look::Stop
             } else {
                 Look::Pass
@@ -276,13 +286,17 @@ impl SimulationWorld {
     /// A runner's step onto a trap she has seen, or, blind, into water she knows of: she
     /// stops; with C's `context.run` 2 or more before the step (true: no time passes).
     // C: hack.c avoid_running_into_trap_or_liquid
-    pub fn avoid_running_into_trap_or_liquid(&mut self, at: Coord) -> bool {
+    pub fn avoid_running_into_trap_or_liquid(
+        &mut self,
+        at: Coord,
+        events: &mut Vec<GameEvent>,
+    ) -> bool {
         let would_stop = self.move_ctx.run >= 2;
         if self.move_ctx.run == 0 {
             return false;
         }
-        if self.avoid_moving_on_trap(at, would_stop)
-            || (self.blind() && self.avoid_moving_on_liquid(at, would_stop))
+        if self.avoid_moving_on_trap(at, would_stop, events)
+            || (self.blind() && self.avoid_moving_on_liquid(at, would_stop, events))
         {
             self.nomul();
             return would_stop;

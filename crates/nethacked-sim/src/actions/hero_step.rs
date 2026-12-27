@@ -10,6 +10,7 @@ use crate::events::GameEvent;
 use crate::mtrap::mintrapflags::NO_TRAP_FLAGS;
 use crate::mtravel::is_pit;
 use crate::object_timers::ObjectTimerKind;
+use crate::pickup::AfterPickup;
 
 use crate::world::{say, SimulationWorld, SpotGuard};
 use nethacked_data::props::intrinsic::{I_SPECIAL, TIMEOUT};
@@ -180,10 +181,9 @@ impl SimulationWorld {
         }
         if !self.marks.in_steed_dismounting {
             // else she is checked again later
-            self.trap_and_pickup(to, pick, trapflag, events);
+            return self.trap_and_pickup(to, pick, trapflag, events);
         }
-        self.warns_of_thin_ice(events);
-        self.monster_at_hero_spot(events);
+        self.spot_rest(None, events);
     }
 
     /// C's static `spottraptyp`.
@@ -194,32 +194,38 @@ impl SimulationWorld {
         }
     }
 
-    /// `spoteffects`' trap and autopickup.
+    /// `spoteffects`' trap and autopickup, and what comes after them.
     // C: hack.c spoteffects
     fn trap_and_pickup(
         &mut self,
         to: Coord,
-        mut pick: bool,
+        pick: bool,
         trapflag: u32,
         events: &mut Vec<GameEvent>,
     ) {
-        let mut trap = self.level.traps.get(&to).map(|t| t.trap_type);
+        let trap = self.level.traps.get(&to).map(|t| t.trap_type);
         // a levitation that runs out on this move: no trap twice
         if trap.is_some() && self.levitation_ends_now() {
             if self.rn2(2) != 0 {
                 self.incr_itimeout(Prop::Levitation, 1); // defer timeout
             } else if self.float_down(I_SPECIAL | TIMEOUT, 0, events) {
-                (trap, pick) = (None, false);
+                // its own trap and pickup, which may ask
+                if let Some(run) = self.waiting_autopick() {
+                    run.after = AfterPickup::Ice;
+                    return;
+                }
+                return self.spot_rest(None, events);
             }
         }
         // if not a pit, pickup before triggering trap; if pit, after
         let pit = trap.is_some_and(is_pit);
         if pick && !pit {
-            let _ = self.autopickup(events);
+            return self.autopickup(AfterPickup::Trap { trapflag }, events);
         }
         self.spring_spot_trap(to, trap, trapflag, events);
-        if pick && pit {
-            let _ = self.autopickup(events);
+        match pick {
+            true => self.autopickup(AfterPickup::Ice, events),
+            false => self.spot_rest(None, events),
         }
     }
 
@@ -241,7 +247,7 @@ impl SimulationWorld {
         }
     }
 
-    /// What `spoteffects` does after a pickup that stopped to ask: the trap under
+    /// What `spoteffects` does after its pickup: the trap under
     /// her, if `trapflag` says it has not sprung, the thin ice and the monster.
     // C: hack.c spoteffects
     pub(crate) fn spot_rest(&mut self, trapflag: Option<u32>, events: &mut Vec<GameEvent>) {

@@ -37,7 +37,7 @@ pub(super) fn sq_room_of(model: &Fields) -> SqRoom {
         nonpasswall: bit(i64::from(W_NONPASSWALL)),
         candig: int(model, "candig") != 0,
         wall_mode: if has_mode { mode } else { 0 },
-        ..SqRoom::default()
+        seenv: int(model, "seenv") as u8,
     }
 }
 

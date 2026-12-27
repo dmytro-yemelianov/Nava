@@ -80,6 +80,15 @@ impl Messages {
         }
     }
 
+    /// `f` with the option `autoquiver` and nothing to fill the quiver with.
+    // C: dothrow.c dofire
+    pub fn nothing_for_your_quiver(locale: Locale) -> &'static str {
+        match locale {
+            Locale::En => "You have nothing appropriate for your quiver.",
+            Locale::Uk => "У вас немає нічого придатного для сагайдака.",
+        }
+    }
+
     /// C `endmultishot` (dothrow.c:594): "You stop throwing after the 1st
     /// toss."
     pub fn stop_volley(firing: bool, i: u32, locale: Locale) -> String {

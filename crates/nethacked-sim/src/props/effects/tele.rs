@@ -8,14 +8,14 @@ use nethacked_data::mondata::{amorphous, is_swimmer, likes_lava, passes_walls, t
 use nethacked_data::{ItemKindId as K, MonsterDef};
 use nethacked_dungeon::room::rtype::VAULT;
 use nethacked_i18n::monnam::mon_nam;
-use nethacked_i18n::Messages;
+use nethacked_i18n::{DebugLine, Messages};
 use nethacked_types::{Buc, Coord, TrapType, COLNO, ROWNO};
 
 use crate::events::GameEvent;
 use crate::mtravel::is_pit;
 use crate::placement::Collect;
 use crate::props::accessible_at;
-use crate::question::{PendingQuestion, PositionPurpose, PositionQuestion};
+use crate::question::{DebugAsk, PendingQuestion, PositionPurpose, PositionQuestion};
 use crate::shk::cstr;
 use crate::sight::UTrapType;
 use crate::throw::closed_door;
@@ -67,8 +67,8 @@ impl SimulationWorld {
         self.scrolltele(None, PositionPurpose::Teleport, events)
     }
 
-    /// C `scrolltele(scroll)`, not in wizard mode. With teleport control or a
-    /// blessed scroll it asks for the place (true), and
+    /// C `scrolltele(scroll)`. With teleport control, a blessed scroll or in the
+    /// debug mode it asks for the place (true), and
     /// [`Self::scrolltele_to`] goes on with the answer.
     // not modelled: make_blinded(0L, FALSE) when !Blinded, which only
     // redraws (interface)
@@ -79,7 +79,7 @@ impl SimulationWorld {
         purpose: PositionPurpose,
         events: &mut Vec<GameEvent>,
     ) -> bool {
-        if self.noteleport_level(self.player_id) {
+        if self.noteleport_level(self.player_id) && !self.wizard() {
             say(events, Messages::teleport_prevented(self.locale));
             if let Some(scroll) = scroll {
                 self.learnscroll(scroll); // this is obviously a teleport scroll
@@ -89,11 +89,28 @@ impl SimulationWorld {
         let astray = self.hero_has_amulet() || self.On_W_tower_level(self.u_uz());
         if astray && self.rn2(3) == 0 {
             say(events, Messages::disoriented_moment(self.locale));
-            return false;
+            if !self.wizard() || self.pending.is_some() {
+                return false;
+            }
+            let scroll = scroll.cloned().map(Box::new);
+            let ask = DebugAsk::Override { scroll, purpose };
+            self.debug_asks(DebugLine::Override, ask);
+            return true;
         }
+        self.scrolltele_goes_on(scroll, purpose, events)
+    }
+
+    /// `scrolltele` once nothing keeps her from it.
+    // C: part of teleport.c scrolltele
+    pub(crate) fn scrolltele_goes_on(
+        &mut self,
+        scroll: Option<&ItemRecord>,
+        purpose: PositionPurpose,
+        events: &mut Vec<GameEvent>,
+    ) -> bool {
         let stunned = self.stunned();
         let blessed = scroll.is_some_and(|s| s.buc == Buc::Blessed);
-        if (self.teleport_control() || blessed) && !stunned {
+        if ((self.teleport_control() || blessed) && !stunned) || self.wizard() {
             if !self.unconscious() {
                 return self.scrolltele_asks(scroll, purpose, events);
             }
@@ -130,6 +147,7 @@ impl SimulationWorld {
         let (x, y) = self.move_ctx.travelcc;
         let from = isok(i64::from(x), i64::from(y)).unwrap_or(self.hero_coord());
         self.pending = Some(PendingQuestion::Position(PositionQuestion {
+            floats_down: false,
             prompt,
             purpose,
             from,
@@ -294,7 +312,8 @@ impl SimulationWorld {
         self.update_player_regions();
         self.see_monsters(events);
         self.nomul();
-        self.vision_recalc(); // vision before effects
+        self.notice_mon_off();
+        self.look_round(events); // vision before effects
         if flags.is_teleport && self.options.verbose {
             say(events, Messages::materialize(c == old, self.locale));
         }
@@ -310,7 +329,10 @@ impl SimulationWorld {
         self.spoteffects(old, c, events);
         if self.ending.game.is_none() {
             self.invocation_message(events);
+            self.notice_mon_on();
             self.notice_all_mons(true, events);
+        } else {
+            self.notice_mon_on();
         }
     }
 

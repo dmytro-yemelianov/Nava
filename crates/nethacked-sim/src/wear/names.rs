@@ -302,8 +302,6 @@ impl SimulationWorld {
         if !own && !count_unpaid(self, id) {
             return None;
         }
-        // not modelled: record_price_quote of the price shown, which doname
-        // cannot do as it reads the world (M8)
         let price = self.unpaid_cost(id, crate::shk::COST_CONTENTS);
         Some((
             own,

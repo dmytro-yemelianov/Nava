@@ -112,7 +112,7 @@ impl SimulationWorld {
                 });
             }
             MenuCmd::LookHere => {
-                let lines = self.look_here(0, false, events);
+                let lines = self.look_here(0, Default::default(), events);
                 if !lines.is_empty() {
                     let title = String::new();
                     events.push(GameEvent::Page { title, lines });

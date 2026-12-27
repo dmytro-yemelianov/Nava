@@ -250,6 +250,28 @@ impl Messages {
         format!(" {prefix} {name:<width$} [{level}]")
     }
 
+    /// A row of C `add_skills_to_menu` in the debug mode: " %s%-*s %-12s %5d(%4d)" with the
+    /// practice she has and what the next level needs.
+    pub fn debug_skill_row(
+        prefix: &str,
+        (name, width): (&str, usize),
+        level: &str,
+        (has, needs): (u16, u16),
+    ) -> String {
+        format!(" {prefix}{name:<width$} {level:<12} {has:>5}({needs:>4})")
+    }
+
+    /// C `enhance_weapon_skill`'s "  (%d slot%s available)", after the title in the debug mode.
+    pub fn slots_available(slots: i32, locale: Locale) -> String {
+        match locale {
+            Locale::En => format!(
+                "  ({slots} slot{} available)",
+                if slots == 1 { "" } else { "s" }
+            ),
+            Locale::Uk => format!("  (вільних місць: {slots})"),
+        }
+    }
+
     /// C `show_skills`' first line (weapon.c:1311).
     pub fn skills_heading(locale: Locale) -> &'static str {
         match locale {

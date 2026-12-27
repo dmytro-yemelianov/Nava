@@ -14,13 +14,14 @@ use super::super::Draw;
 use super::keys::Command;
 use super::pages::{compared, lines_of};
 use super::replies::{self, without_debug};
-use super::{magic_keys, setup};
+use super::{list_keys, magic_keys, setup};
 use crate::cmdq::Cq;
+use crate::end::{EndHow, Killer};
 use crate::events::GameEvent;
 use crate::polyself::POLY_CONTROLLED;
-use crate::world::SimulationWorld;
+use crate::world::{say, SimulationWorld};
 use nethacked_i18n::{Locale, Messages};
-use nethacked_types::MAXULEV;
+use nethacked_types::{Direction, MAXULEV};
 
 pub(super) type Found = Option<(Option<u32>, DiffKind, String, Option<&'static str>)>;
 
@@ -34,13 +35,20 @@ fn answered_here(
     let mut events = Vec::new();
     match command {
         Command::Look => {
-            actual.look_here(0, false, &mut events); // C: invent.c dolook
+            // C: invent.c dolook
+            let start = actual.begin_hero_action(&mut events);
+            actual.look_here(0, Default::default(), &mut events);
+            if actual.blind() {
+                actual.scheduler.hero_act(NORMAL_SPEED); // she feels about her
+                actual.end_hero_action(start, false, &mut events);
+            }
         }
         Command::Inventory => {}
         Command::Escape => actual.cmdq_clear(Cq::Repeat), // C: cmd.c rhack
         // its window is the frontend's, but for the line of an empty pack
         // C: invent.c ddoinv
         Command::Pack => {
+            let _ = actual.display_pickinv_observe(None, None);
             if actual.invent().is_empty() && actual.ending.gold_oid.is_none() {
                 let text = Messages::not_carrying_anything(actual.locale);
                 events.push(GameEvent::LogMessage { text: text.into() });
@@ -51,10 +59,51 @@ fn answered_here(
                 actual.do_mgivenname(at, name, &mut events);
             }
         }
+        Command::Discoveries => events.push(list_keys::discoveries(actual)),
+        Command::ClassDiscoveries => events.extend(list_keys::class_discoveries(actual, replies)),
+        Command::Refused(name) => {
+            let line = actual.refuses_m(name).unwrap_or_default();
+            say(&mut events, &line);
+        }
+        _ => return answered_by_rules(actual, command),
+    }
+    Some(events)
+}
+
+/// The events of a command that the engine's rules answer at once: of the debug mode, or refused
+/// before it takes a turn.
+fn answered_by_rules(actual: &mut SimulationWorld, command: &Command) -> Option<Vec<GameEvent>> {
+    let mut events = Vec::new();
+    match command {
+        Command::WizKill(squares) => list_keys::slay(actual, squares, &mut events),
+        Command::FireNothing => {
+            events = actual.step_player_action(ActionAst::Fire(Direction::None));
+            say(&mut events, Messages::never_mind(actual.locale)); // C: invent.c getobj
+        }
+        // the agent says the line before it asks what to fire
+        // C: dothrow.c dofire
+        Command::Act(refill @ ActionAst::FireRefill { .. }) => {
+            say(&mut events, Messages::have_no_ammunition(actual.locale));
+            events.extend(actual.step_player_action(refill.clone()));
+        }
         Command::WizDetect => {
             actual.findit(&mut events);
         }
         Command::ToQuest => return Some(magic_keys::to_quest(actual)),
+        // C: wizcmds.c wiz_kill
+        Command::WizKillSelf => {
+            let own = Killer::by("his own player");
+            events.extend(actual.end_game(EndHow::Died, own));
+        }
+        Command::Unknown(text) => events.push(GameEvent::LogMessage { text: text.clone() }),
+        Command::NoDirection { keys, trap, then } => {
+            for key in keys {
+                actual.no_direction(key, *trap, &mut events);
+            }
+            if let Some(action) = then {
+                events.extend(actual.step_player_action(action.clone()));
+            }
+        }
         Command::ToAstral => return Some(magic_keys::to_astral(actual)),
         // C: wizcmds.c wiz_level_change
         Command::LevelChange(level) => {
@@ -83,6 +132,11 @@ fn step(
     if let Some(events) = answered_here(actual, &command, replies) {
         return events;
     }
+    if let Command::AfterTwoPrefixes(command) = command {
+        actual.do_reqmenu(&mut events);
+        events.extend(step(actual, *command, replies, false));
+        return events;
+    }
     let debug_polyself = matches!(command, Command::Polyself);
     let action = match command {
         Command::Act(action) => Some(action),
@@ -98,7 +152,7 @@ fn step(
             None
         }
         Command::WizCast(otyp) => {
-            let start = actual.begin_hero_action();
+            let start = actual.begin_hero_action(&mut events);
             if actual.dowizcast(otyp, &mut events) {
                 actual.scheduler.hero_act(NORMAL_SPEED);
             }
@@ -109,13 +163,15 @@ fn step(
     };
     events.extend(match action {
         Some(action) if forced => actual.step_menu_requested(action),
-        Some(action) => actual.step_player_action(action),
+        Some(action) => {
+            if matches!(action, ActionAst::ItemMenu(_)) {
+                actual.display_pickinv_observe(None, None); // its window came first
+            }
+            actual.step_player_action(action)
+        }
         None => Vec::new(),
     });
-    let mut replies = replies.iter();
-    while let Some(reply) = replies::shop_reply(actual, &mut replies) {
-        events.extend(actual.step_player_action(ActionAst::Answer(reply)));
-    }
+    answer_all(actual, replies, &mut events);
     if debug_polyself {
         // it took no time, and the loop comes round to the next key
         actual.m_everyturn_effect(actual.player_id, &mut events); // C: allmain.c:481
@@ -124,6 +180,14 @@ fn step(
         events.extend(actual.step_player_action(ActionAst::Wait));
     }
     events
+}
+
+/// Answers what the engine asks, as C was answered.
+fn answer_all(actual: &mut SimulationWorld, replies: &[String], events: &mut Vec<GameEvent>) {
+    let mut replies = replies.iter();
+    while let Some(reply) = replies::shop_reply(actual, &mut replies) {
+        events.extend(actual.step_player_action(ActionAst::Answer(reply)));
+    }
 }
 
 /// Plays one action on `actual` (after C's `m` prefix when `forced`) and
@@ -151,7 +215,7 @@ pub(super) fn play(
         Err(p) => {
             let d = super::super::compare::unwound(p);
             // C's draws after its `Die?` were dropped, the engine's stay
-            let over = d.text.ends_with("C: no draw left") && actual.game_end().is_some();
+            let over = d.text.ends_with("C: no draw left") && actual.ending.game.is_some();
             if d.text.ends_with("C: no draw left") && touched.unfinished {
                 return None;
             }
@@ -165,17 +229,17 @@ pub(super) fn play(
     let lines = told_lines(&events, help, msgs, actual.locale);
     let mut rust: Vec<&str> = lines.iter().map(|l| l.trim_end()).collect();
     rust.retain(|l| compared(l));
-    let dead = actual.game_end().is_some();
+    let dead = actual.ending.game.is_some();
     if dead && touched.outlived || touched.unfinished {
         rust.truncate(msgs.len()); // C's `really_done`, or the rest, did not run
     }
-    if rust != msgs.iter().map(|m| without_debug(m)).collect::<Vec<_>>() {
-        return Some((
-            None,
-            DiffKind::Message,
-            format!("C {msgs:?}, Rust {rust:?}"),
-            stub,
-        ));
+    let c = msgs
+        .iter()
+        .map(|m| without_debug(m))
+        .filter(|m| compared(m));
+    if rust != c.collect::<Vec<_>>() {
+        let text = format!("C {msgs:?}, Rust {rust:?}");
+        return Some((None, DiffKind::Message, text, stub));
     }
     if touched.outlived && !dead {
         let text = "C's hero dies in this command (Die?), Rust's lives on";

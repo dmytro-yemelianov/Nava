@@ -10,6 +10,7 @@ use crate::end::{EndHow, Killer};
 use crate::events::GameEvent;
 use crate::helpless::MultiReason;
 use crate::mtravel::levels::helpless;
+use crate::mturn::swap::tame;
 use crate::question::ItemsAsk;
 use crate::world::{say, SimulationWorld};
 use nethacked_data::Prop;
@@ -121,8 +122,7 @@ impl SimulationWorld {
         say(events, &Messages::gaze_line(line, &view, self.locale));
     }
 
-    /// Whether she can gaze at `mtmp`, which she sees, and wants to
-    /// (`flags.safe_dog` and `flags.confirm` are on).
+    /// Whether she can gaze at `mtmp`, which she sees, and wants to.
     // C: part of polyself.c dogaze
     fn gaze_at(&mut self, mtmp: ActorId, events: &mut Vec<GameEvent>) -> Gazed {
         let m = &self.arena.actors[mtmp];
@@ -134,9 +134,9 @@ impl SimulationWorld {
             self.gaze_line(GazeLine::CantSeeWhere, mtmp, events);
         } else if matches!(m.mon.m_ap_type, MApType::Furniture | MApType::Object) {
             return Gazed::Next(false);
-        } else if m.tameness > 0 && !sure {
+        } else if self.options.safe_pet && tame(m) && !sure {
             self.gaze_line(GazeLine::AvoidGazing, mtmp, events);
-        } else if m.is_peaceful && !sure {
+        } else if self.options.confirm && (m.is_peaceful || tame(m)) && !sure {
             return Gazed::Asks;
         } else {
             return self.gaze_hits(mtmp, events);

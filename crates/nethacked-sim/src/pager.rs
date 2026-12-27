@@ -274,7 +274,8 @@ impl SimulationWorld {
             Some(id) if obj.view.dknown => {
                 // doname_with_price
                 let name = self.distant_name(id, func);
-                name + &self.asked_price(id)
+                let asked = self.asked_price(id);
+                self.with_price(id, name, &asked)
             }
             Some(id) => self.distant_name(id, func),
             None => func(&obj.view, self.locale),

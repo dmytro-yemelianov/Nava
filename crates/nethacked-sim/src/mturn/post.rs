@@ -340,10 +340,10 @@ impl SimulationWorld {
     }
 
     /// The opening of C `You_hear`, or `None` when the hero hears nothing:
-    /// she is deaf and awake.
+    /// she is deaf and awake, or `acoustics` is off.
     // C: pline.c You_hear
     pub(crate) fn you_hear(&self) -> Option<&'static str> {
-        if self.deaf() && !self.unaware() {
+        if (self.deaf() && !self.unaware()) || !self.options.acoustics {
             return None;
         }
         Some(Messages::you_hear(self.hearing(), self.locale))

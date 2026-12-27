@@ -114,6 +114,7 @@ impl SimulationWorld {
             purpose: PositionPurpose::Click,
             from: self.hero_coord(),
             spent: 0,
+            floats_down: false,
         }));
     }
 

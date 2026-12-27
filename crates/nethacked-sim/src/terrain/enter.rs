@@ -10,7 +10,9 @@ use nethacked_types::{Coord, Tile};
 
 use crate::attack_state::PlnMsg;
 use crate::events::GameEvent;
+use crate::options::PARANOID_SWIM;
 use crate::steed::Dismount;
+use crate::tips::Tip;
 use crate::world::{say, SimulationWorld};
 
 impl SimulationWorld {
@@ -223,8 +225,6 @@ impl SimulationWorld {
 
     /// C `swim_move_danger(x, y)`: the hero sees the water or the lava at
     /// `at` and does not walk into it, unless the `m` prefix says so.
-    // not modelled: TIP_SWIM's bit of `svc.context.tips`, so that the tip
-    // comes each time (M8); ParanoidSwim off, an option (M8)
     // C: hack.c swim_move_danger
     pub(crate) fn swim_move_danger(&mut self, at: Coord, events: &mut Vec<GameEvent>) -> bool {
         let newtyp = self.u_simple_floortyp(at);
@@ -236,7 +236,7 @@ impl SimulationWorld {
         }
         let here = self.hero_coord();
         let clear_head = !self.stunned() && !self.confusion();
-        let seen = self.level.memory.contains_key(&at); // C `seenv`
+        let seen = self.level.seenv(at) != 0;
         if newtyp == self.u_simple_floortyp(here) || !clear_head || !seen || !(pool || lava) {
             return false;
         }
@@ -245,7 +245,14 @@ impl SimulationWorld {
             // completely safe, but do continue over it
             || (lava && !self.known_lwalking() && !self.level.get_tile(here).is_lava())
             || liquid_wall;
-        if !danger || self.move_ctx.nopick {
+        if !danger {
+            return false;
+        }
+        if self.move_ctx.nopick {
+            self.no_tip_of(Tip::Swim); // moving with m-prefix
+            return false;
+        }
+        if !self.paranoid(PARANOID_SWIM) && !liquid_wall {
             return false;
         }
         let stepping = ing_suffix(&self.u_locomotion("step"));
@@ -254,7 +261,7 @@ impl SimulationWorld {
             events,
             &Messages::you_avoid_into(&stepping, what, self.locale),
         );
-        self.liquid_line(LiquidLine::SwimTip, events);
+        self.handle_tip(Tip::Swim, events);
         true
     }
 }

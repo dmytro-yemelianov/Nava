@@ -1,19 +1,21 @@
 //! The general question (C `yn_function`, `getlin`, a menu) with its continuation:
 //! what was asked, how it is answered and what goes on with the answer. A card that
 //! asks something new adds its [`Then`] and the arm of [`SimulationWorld::resume`].
-//! `paranoid_ynq` and `paranoid_query` stand on it (cmd.c).
+//! `paranoid_ynq` and `paranoid_query` stand on it (`word.rs`).
 
 use nethacked_arena::ItemId;
 use nethacked_core::Reply;
 use nethacked_types::Coord;
 use serde::{Deserialize, Serialize};
 
-use super::{PendingQuestion, QuestionKind, QuestionRow, QuestionView, QBUFSZ};
+use super::debug::DebugAsk;
+use super::{PendingQuestion, QuestionKind, QuestionRow, QuestionView};
+use crate::actions::DropRest;
 use crate::cmd_menu::MenuCmd;
 use crate::cmdq::Canned;
+use crate::end::{EndHow, Killer};
 use crate::events::GameEvent;
-use crate::naming::mungspaces;
-use crate::options::PARANOID_CONFIRM;
+use crate::menus::{MenuObj, Pick};
 use crate::pager::InfoStep;
 use crate::world::{say, SimulationWorld};
 
@@ -26,13 +28,6 @@ pub enum AskForm {
     YesNoQuit,
     /// `nyaq`.
     YesNoAllQuit,
-    /// `paranoid_ynq`'s `getlin`: the whole word, with the tries left and the
-    /// prompt without its choices.
-    Paranoid {
-        accept_q: bool,
-        tries: u8,
-        query: String,
-    },
     /// A line of text (`getlin`).
     Line,
     /// A menu of rows.
@@ -53,10 +48,17 @@ pub enum Then {
     Options { names: Vec<String> },
     /// `O`: the new value of a compound option.
     OptionValue { name: String },
-    /// `D`: the menu of classes (P2).
-    DropClasses,
+    /// `D`: the menu of kinds, one row for each of `picks`.
+    DropClasses { picks: Vec<Pick> },
+    /// `D`: "Really autoselect All?" of the kinds picked, each with its count.
+    DropAuto { picks: Vec<(Pick, u32)> },
     /// `D`: the menu of things, one row for each of `items`.
-    DropThings { items: Vec<ItemId> },
+    DropThings { items: Vec<MenuObj> },
+    /// do.c `better_not_try_to_drop_that` of `obj`; `D` goes on with `drops`.
+    DropCorpse {
+        obj: ItemId,
+        drops: Option<DropRest>,
+    },
     /// The menu of what can be done with `obj` (I2).
     ItemActions { obj: ItemId },
     /// `/`: its menu, with the letter and the group accelerator of each row.
@@ -82,8 +84,19 @@ pub enum Then {
     NameMonster { at: Coord },
     /// The menu of a square: the spell to cast.
     SpellToCast,
-    /// The reroll of a new hero (W2).
+    /// The reroll of a new hero.
     Reroll,
+    /// do_wear.c `better_not_take_that_off`; `rest` is what `A` has still to select.
+    GlovesOff {
+        gloves: ItemId,
+        rest: Option<Vec<ItemId>>,
+    },
+    /// cmd.c `enter_explore_mode`.
+    Explore,
+    /// end.c `done`: "Die?" of the explore and debug modes.
+    Die { how: EndHow, killer: Killer },
+    /// What only the debug mode asks.
+    Debug(DebugAsk),
 }
 
 /// The queue is never saved; a question that holds one of its commands is.
@@ -129,6 +142,21 @@ pub enum Said {
     Picks(Vec<(usize, u32)>),
 }
 
+impl Said {
+    /// What the picks of a menu mean, each row one of `rows`, once each, with their
+    /// counts, in the order the window gives them. Nothing if it was closed.
+    // C: windows.c select_menu
+    pub(crate) fn picked<T: Copy>(self, rows: &[T]) -> Vec<(T, u32)> {
+        let Self::Picks(picks) = self else {
+            return Vec::new();
+        };
+        let mut seen = std::collections::BTreeSet::new();
+        let new = picks.into_iter().filter(|(row, _)| seen.insert(*row));
+        new.filter_map(|(row, count)| Some((*rows.get(row)?, count)))
+            .collect()
+    }
+}
+
 /// The state of [`PendingQuestion::Ask`].
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct AskQuestion {
@@ -145,9 +173,7 @@ impl AskQuestion {
             AskForm::YesNo => (QuestionKind::YesNo, Vec::new(), Vec::new()),
             AskForm::YesNoQuit => (QuestionKind::YesNoQuit, Vec::new(), Vec::new()),
             AskForm::YesNoAllQuit => (QuestionKind::YesNoAllQuit, Vec::new(), Vec::new()),
-            AskForm::Paranoid { .. } | AskForm::Line => {
-                (QuestionKind::Text, Vec::new(), Vec::new())
-            }
+            AskForm::Line => (QuestionKind::Text, Vec::new(), Vec::new()),
             AskForm::Menu { rows, heads } => (QuestionKind::Menu, rows.clone(), heads.clone()),
         };
         QuestionView {
@@ -177,28 +203,6 @@ fn said(form: &AskForm, reply: Reply) -> Option<Said> {
     })
 }
 
-/// `paranoid_ynq`'s prompt: the query, cut to C's `QBUFSZ`, and the choices.
-// C: cmd.c paranoid_ynq
-fn paranoid_prompt(query: &str, prefix: &str, confirm: bool, accept_q: bool) -> String {
-    let choices = match (confirm, accept_q) {
-        (true, true) => "[yes|no|quit]",
-        (true, false) => "[yes|no]",
-        (false, true) => "[yes|n|q] (n)",
-        (false, false) => "[yes|n] (n)",
-    };
-    let mut query = query.to_string();
-    let k = prefix.len() + 1 + choices.len();
-    if query.len() + k > QBUFSZ - 1 {
-        let mut end = (QBUFSZ - 1) - k - 4;
-        while !query.is_char_boundary(end) {
-            end -= 1;
-        }
-        query.truncate(end);
-        query.push_str("...?");
-    }
-    format!("{prefix}{query} {choices}")
-}
-
 impl SimulationWorld {
     /// Asks `prompt` in `form`; `then` goes on with the answer.
     pub(crate) fn ask(&mut self, prompt: String, form: AskForm, then: Then) {
@@ -210,87 +214,14 @@ impl SimulationWorld {
         }));
     }
 
-    /// C `paranoid_ynq`: with `be_paranoid` she types the whole word; the answer
-    /// comes to `then` as yes, no, or quit where `accept_q`.
-    // C: cmd.c paranoid_ynq
-    pub(crate) fn paranoid_ynq(
-        &mut self,
-        be_paranoid: bool,
-        prompt: &str,
-        accept_q: bool,
-        then: Then,
-    ) {
-        if !be_paranoid {
-            let form = match accept_q {
-                true => AskForm::YesNoQuit,
-                false => AskForm::YesNo,
-            };
-            return self.ask(prompt.to_string(), form, then);
-        }
-        let confirm = self.options.paranoid_confirmation & PARANOID_CONFIRM != 0;
-        let asked = paranoid_prompt(prompt, "", confirm, accept_q);
-        let form = AskForm::Paranoid {
-            accept_q,
-            tries: 6,
-            query: prompt.to_string(),
-        };
-        self.ask(asked, form, then);
-    }
-
-    /// C `paranoid_query`: yes, or no.
-    // C: cmd.c paranoid_query
-    pub(crate) fn paranoid_query(&mut self, be_paranoid: bool, prompt: &str, then: Then) {
-        self.paranoid_ynq(be_paranoid, prompt, false, then);
-    }
-
-    /// The word typed at a paranoid prompt; `None` when C asks again, which it
-    /// does under `paranoid_confirm:Confirm` for what is neither yes nor no.
-    // C: cmd.c paranoid_ynq
-    fn paranoid_word(&mut self, q: &mut AskQuestion, reply: Reply) -> Option<Said> {
-        let AskForm::Paranoid {
-            accept_q,
-            tries,
-            query,
-        } = &mut q.form
-        else {
-            return None;
-        };
-        let typed = match reply {
-            Reply::Text(typed) => mungspaces(&typed),
-            Reply::Quit => "\u{1b}".to_string(),
-            _ => return None,
-        };
-        let is = |word: &str| typed.eq_ignore_ascii_case(word);
-        let quit = match *accept_q {
-            true => Said::Quit,
-            false => Said::No,
-        };
-        if is("yes") {
-            return Some(Said::Yes);
-        }
-        if is("quit") || typed.starts_with('\u{1b}') {
-            return Some(quit);
-        }
-        let confirm = self.options.paranoid_confirmation & PARANOID_CONFIRM != 0;
-        *tries = tries.saturating_sub(1);
-        if !confirm || is("no") || *tries == 0 {
-            return Some(Said::No);
-        }
-        q.prompt = paranoid_prompt(query, "\"Yes\" or \"No\": ", confirm, *accept_q);
-        None
-    }
-
     /// The answer to [`PendingQuestion::Ask`].
     pub(super) fn answer_ask(&mut self, reply: Reply) -> Vec<GameEvent> {
         let mut events = Vec::new();
-        let Some(PendingQuestion::Ask(mut q)) = self.pending.take() else {
+        let Some(PendingQuestion::Ask(q)) = self.pending.take() else {
             return events;
         };
-        let answer = match q.form {
-            AskForm::Paranoid { .. } => self.paranoid_word(&mut q, reply),
-            _ => said(&q.form, reply),
-        };
-        let Some(answer) = answer else {
+        let Some(answer) = said(&q.form, reply) else {
+            // C's getlin only shows its prompt again
             say(&mut events, &q.prompt);
             self.pending = Some(PendingQuestion::Ask(q));
             return events;
@@ -308,6 +239,11 @@ impl SimulationWorld {
             Then::Options { names } => self.option_picked(&names, said, events),
             Then::OptionValue { name } => self.option_typed(&name, said, events),
             Then::DropThings { items } => self.drop_picked(&items, said, events),
+            Then::DropClasses { picks } => self.drop_kinds_picked(&picks, said, events),
+            Then::DropAuto { picks } => self.drop_auto_answered(picks, said, events),
+            Then::DropCorpse { obj, drops } => {
+                self.drop_corpse_answered(obj, drops, said == Said::Yes, events);
+            }
             Then::LookMenu { picks } => self.look_picked(&picks, said, events),
             Then::LookItem => self.look_item_picked(said, events),
             Then::LookWord => self.look_word_typed(said, events),
@@ -322,8 +258,14 @@ impl SimulationWorld {
             }
             Then::NameMonster { at } => self.monster_named(at, said, events),
             Then::SpellToCast => self.spell_to_cast_picked(said),
-            // each card gives its continuation here
-            Then::DropClasses | Then::ItemActions { .. } | Then::Reroll => {}
+            Then::GlovesOff { gloves, rest } => {
+                self.gloves_off_answered(gloves, rest, said == Said::Yes, events);
+            }
+            Then::Reroll => self.reroll_answered(said, events),
+            Then::Explore => self.explore_mode_answered(said == Said::Yes, events),
+            Then::Die { how, killer } => self.die_answered(how, killer, said == Said::Yes, events),
+            Then::Debug(ask) => self.debug_answered(ask, said, events),
+            Then::ItemActions { obj } => self.item_deed_answered(obj, said, events),
         }
     }
 

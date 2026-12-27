@@ -7,6 +7,7 @@
 //! is `knows.rs`, I2's.
 
 mod knows;
+mod roleplay;
 
 use nethacked_arena::ItemId;
 use nethacked_core::ac::ArmorSlot;
@@ -72,21 +73,21 @@ pub(crate) fn spell_level(def: &ItemDef) -> u32 {
 }
 
 impl SimulationWorld {
-    /// The end of C `newgame` (allmain.c:827-850): the monsters the hero notices.
-    // not modelled: `com_pager` of the legacy text, an option off in the
-    // engine (M8); `welcome` (allmain.c:843), the greeting, which the agent
-    // gives (nethacked-agent session.rs `welcome`)
+    /// The end of C `newgame` (allmain.c:827-850): the monsters the hero notices,
+    /// which [`Self::start_session`] tells after the greeting.
     // not modelled: `obj_delivery` of the wizard's kit, which only the debug
     // mode reads (M8)
     // C: allmain.c newgame
     pub(crate) fn newgame_end(&mut self) {
-        self.notice_all_mons(true, &mut Vec::new());
+        self.notice_mon_on(); // now we can notice monsters
+        self.moveloop.new_game = true;
     }
 
     /// An empty pack, the kits of the role and the race and the gold, then the attributes.
     // not modelled: the wand of wishing of explore mode (M8)
     // C: u_init.c u_init_inventory_attrs
     pub fn u_init_inventory_attrs(&mut self) {
+        self.lastinvnr = 51;
         // from the last, so that the arena gives the new pack the slots in order
         let pack = self.invent();
         for id in pack.into_iter().rev() {
@@ -120,13 +121,13 @@ impl SimulationWorld {
 
     /// What she wears, wields and knows from the kit, her skills, the power for a first spell
     /// and her armor class.
-    // not modelled: `pauper_reinit` (M8)
     // C: u_init.c u_init_skills_discoveries
     pub fn u_init_skills_discoveries(&mut self) {
         for id in self.invent() {
             self.ini_inv_use_obj(id);
         }
         self.skill_init();
+        self.pauper_reinit();
         if self.num_spells() != 0 && self.player_max_pw < SPELL_LEV_PW_1 {
             (self.player_pw, self.player_max_pw) = (SPELL_LEV_PW_1, SPELL_LEV_PW_1);
             self.plight.uenpeak = SPELL_LEV_PW_1 as i32;
@@ -207,12 +208,17 @@ impl SimulationWorld {
         self.ini_inv_with(kit, &mut NoCreate::default());
     }
 
-    /// Not modelled: the pauper's and the nudist's conducts (M8).
+    /// A pauper gets no items and a nudist no armor.
     // C: u_init.c ini_inv
     fn ini_inv_with(&mut self, kit: &[KitItem], nc: &mut NoCreate) {
+        let born = self.progress.history.roleplay;
+        if born.pauper {
+            return;
+        }
         let mut got_sp1 = false;
+        let mut left = None; // C's `quan` goes over to the entry after refused armor
         for trop in kit {
-            let mut quan = self.trquan(trop);
+            let mut quan = left.take().unwrap_or_else(|| self.trquan(trop));
             while quan > 0 {
                 quan -= 1;
                 let id = match trop.trotyp {
@@ -228,6 +234,11 @@ impl SimulationWorld {
                     continue;
                 }
                 self.ini_inv_obj_substitution(id);
+                if born.nudist && self.arena.items[id].class == ItemClass::Armor {
+                    self.dealloc_obj(id);
+                    left = Some(quan + 1);
+                    break;
+                }
                 if self.ini_inv_adjust_obj(trop, id) {
                     quan = 0;
                 }

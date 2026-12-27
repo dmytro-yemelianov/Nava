@@ -2,14 +2,15 @@
 //! level-up slots, `#enhance` and the skill bonuses of a hit.
 
 use nethacked_core::skills::{
-    can_advance, next_level, practice_needed_to_advance, prev_level, slots_required,
-    weapon_dam_bonus, weapon_hit_bonus, BonusContext,
+    can_advance, can_advance_freely, next_level, practice_needed_to_advance, prev_level,
+    slots_required, weapon_dam_bonus, weapon_hit_bonus, BonusContext,
 };
 use nethacked_data::{role_skill_max, RoleId};
 use nethacked_i18n::Messages;
 use nethacked_types::{Skill, SkillLevel};
 
 use crate::events::GameEvent;
+use crate::tips::Tip;
 use crate::weapon::{is_ammo, weapon_type, WeaponObj};
 use crate::world::{say, SimulationWorld};
 
@@ -51,7 +52,10 @@ impl SimulationWorld {
         if let Some(school) = special {
             self.unrestrict_weapon_skill(school as i32, &mut Vec::new());
         }
-        self.skill_based_spellbook_id();
+        // paupers lack advanced access to books
+        if !self.progress.history.roleplay.pauper {
+            self.skill_based_spellbook_id();
+        }
     }
 
     /// C `unrestrict_weapon_skill(skill)`: a restricted skill can be learned to Basic; 0 is
@@ -151,16 +155,7 @@ impl SimulationWorld {
     // C: weapon.c give_may_advance_msg
     fn give_may_advance_msg(&mut self, skill: Option<Skill>, events: &mut Vec<GameEvent>) {
         say(events, &Messages::may_advance(skill, self.locale));
-        self.handle_tip_enhance(events);
-    }
-
-    /// The `#enhance` tip, once (C's `tips` option is on).
-    // C: hack.c handle_tip (TIP_ENHANCE)
-    fn handle_tip_enhance(&mut self, events: &mut Vec<GameEvent>) {
-        if !self.hero.skills.enhance_tip {
-            self.hero.skills.enhance_tip = true;
-            say(events, Messages::enhance_tip(self.locale));
-        }
+        self.handle_tip(Tip::Enhance, events);
     }
 
     /// The weapon skill slots gained or lost between experience levels
@@ -185,8 +180,7 @@ impl SimulationWorld {
             Skill::ALL.iter().filter(|&&s| can_advance(tree, s)).count()
         };
         let before = advanceable(self);
-        let slots = &mut self.hero.skills.available_slots;
-        *slots = slots.saturating_add(n.min(u32::from(u8::MAX)) as u8);
+        self.hero.skills.available_slots += n as i32;
         if before < advanceable(self) {
             self.give_may_advance_msg(None, events);
         }
@@ -205,21 +199,19 @@ impl SimulationWorld {
                 // (none: a C sanity check no record reaches)
                 tree.skills.insert(skill, prev_level(tree.level(skill)));
                 // Lost skill might have taken more than one slot; refund rest.
-                tree.available_slots = slots_required(tree, skill).saturating_sub(1);
+                tree.available_slots = i32::from(slots_required(tree, skill)) - 1;
             }
         }
     }
 
     /// `#enhance`: advance `skill`, the row picked in C's menu, which offers
     /// only the skills `can_advance` allows. No time passes. The menu
-    /// itself (its legend, rows and prompts) is the agent's. Not modelled:
-    /// wizard mode's "Advance skills without practice?" (`speedy`; none:
-    /// the engine has no wizard mode).
+    /// itself (its legend, rows and prompts) is the agent's.
     // C: weapon.c enhance_weapon_skill
     pub(crate) fn enhance(&mut self, skill: Skill) -> Vec<GameEvent> {
         let mut events = Vec::new();
         // player knows about #enhance, don't show tip anymore
-        self.hero.skills.enhance_tip = true;
+        self.no_tip_of(Tip::Enhance);
         if !can_advance(&self.hero.skills, skill) {
             return events;
         }
@@ -234,13 +226,23 @@ impl SimulationWorld {
         events
     }
 
+    /// `#enhance` of the debug mode: the rows picked one after another in the menu that
+    /// comes again until she picks none.
+    // C: weapon.c enhance_weapon_skill, speedy
+    pub(crate) fn enhance_freely(&mut self, skills: &[Skill], events: &mut Vec<GameEvent>) {
+        self.no_tip_of(Tip::Enhance);
+        for &skill in skills {
+            if self.wizard() && can_advance_freely(&self.hero.skills, skill) {
+                self.skill_advance(skill, events);
+            }
+        }
+    }
+
     /// Spend the slots and raise `skill` one level.
     // C: weapon.c skill_advance
     fn skill_advance(&mut self, skill: Skill, events: &mut Vec<GameEvent>) {
         let tree = &mut self.hero.skills;
-        tree.available_slots = tree
-            .available_slots
-            .saturating_sub(slots_required(tree, skill));
+        tree.available_slots -= i32::from(slots_required(tree, skill));
         let level = next_level(tree.level(skill));
         tree.skills.insert(skill, level);
         tree.record.push(skill);

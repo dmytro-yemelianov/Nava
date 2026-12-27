@@ -150,7 +150,6 @@ impl SimulationWorld {
 
     /// `seffect_magic_mapping` of a scroll or of the spell's book: the map of
     /// the level, blurred by a cursed scroll or by confusion.
-    // not modelled: notice_mon_off and notice_mon_on, the option is never on (M8)
     // C: read.c seffect_magic_mapping
     pub(crate) fn seffect_magic_mapping(
         &mut self,
@@ -181,7 +180,9 @@ impl SimulationWorld {
         if cval {
             self.hero.afflictions.transient.confused = 1; // to screw up map
         }
+        self.notice_mon_off();
         self.do_mapping(events);
+        self.notice_mon_on();
         if cval {
             self.hero.afflictions.transient.confused = 0; // restore
             say(events, Messages::cannot_grasp_details(loc));
