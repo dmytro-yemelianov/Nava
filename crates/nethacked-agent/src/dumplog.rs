@@ -20,6 +20,12 @@ impl AgentSession {
     pub(crate) fn dumplog(&mut self, end: &GameEnd) -> String {
         let attributes = self.attributes_page(end);
         let overview = overview_page(self.world_mut(), end);
+        let contents = self
+            .world_mut()
+            .pack_contents(true)
+            .into_iter()
+            .flat_map(|(_, page)| page)
+            .collect::<Vec<_>>();
         let w = self.world();
         let loc = w.locale;
         let mut out = vec![
@@ -37,6 +43,7 @@ impl AgentSession {
             Messages::dump_heading("inventory", loc).into(),
         ]);
         out.extend(self.inventory_page(true));
+        out.extend(contents);
         out.extend(attributes);
         out.push(String::new());
         out.extend(lines_of_events(vec![w.show_gamelog(true)]));
@@ -66,11 +73,13 @@ impl AgentSession {
         text
     }
 
-    /// C `dump_everything`: "Game began ..., ended ...". The session keeps
-    /// no start (C `ubirthday`): the start is the end's date, alone. The end
-    /// has C's "hh:mm:ss" once a frontend gave the time.
+    /// "Game began ..., ended ...". A host that gave no time of the start has the end's date
+    /// for it, alone; the end has C's "hh:mm:ss" once a frontend gave the time.
+    // C: part of end.c dump_everything
     fn dates(&self) -> String {
         let date = date_text(self.end_context.date);
+        let born = self.world().progress.history.birthday;
+        let began = born.map_or_else(|| date.clone(), clock_text);
         let ended = match self.end_context.time {
             Some(t) => format!(
                 "{date} {:02}:{:02}:{:02}",
@@ -80,7 +89,7 @@ impl AgentSession {
             ),
             None => date.clone(),
         };
-        Messages::dump_dates(&date, &ended, self.world().locale)
+        Messages::dump_dates(&began, &ended, self.world().locale)
     }
 
     /// C `dump_everything`: "%s, %s %s %s %s" (name, alignment, race, role;
@@ -94,15 +103,21 @@ impl AgentSession {
     }
 }
 
-// C: spell.c show_spells (ends with a blank line). A hero who knows
-// spells gets no section yet: C's fail and retention columns need the
-// engine's percent_success, spell skills and spell aging.
+/// Her spells, as the dump window writes `dospellmenu`'s menu: no letters, and the heading
+/// without their column. Ends with a blank line.
+// C: spell.c show_spells; windows.c dump_add_menu, dump_end_menu
 fn spells(w: &SimulationWorld) -> Vec<String> {
-    if !w.spells.spl_book.is_empty() {
-        return Vec::new();
+    let rows = w.spell_rows();
+    if rows.is_empty() {
+        let none = Messages::dump_heading("no_spells", w.locale);
+        return vec![none.into(), String::new()];
     }
-    let none = Messages::dump_heading("no_spells", w.locale);
-    vec![none.into(), String::new()]
+    let heading = Messages::spell_menu_heading(w.locale);
+    let mut out = vec![Messages::dump_heading("spells", w.locale).to_string()];
+    out.push(format!(" {}", heading.trim_start()));
+    out.extend(rows.iter().map(|row| format!(" {}", row.text)));
+    out.push(String::new());
+    out
 }
 
 // C: weapon.c show_skills: "Skills:", then add_skills_to_menu(win, FALSE,
@@ -143,6 +158,14 @@ fn or_none(page: Vec<String>, none: bool, key: &str, loc: Locale) -> Vec<String>
     } else {
         page
     }
+}
+
+/// A host's time as "yyyy-mm-dd hh:mm:ss".
+fn clock_text(time: i64) -> String {
+    let date = u32::try_from(nethacked_sim::calendar::yyyymmdd(time)).unwrap_or(0);
+    let secs = time.rem_euclid(24 * 60 * 60);
+    let (h, m, s) = (secs / 3600, secs / 60 % 60, secs % 60);
+    format!("{} {h:02}:{m:02}:{s:02}", date_text(date))
 }
 
 /// yyyymmdd as yyyy-mm-dd.

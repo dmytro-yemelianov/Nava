@@ -10,21 +10,21 @@ Missing calls: observable (the callee or what it calls draws, prints or asks, so
 
 | Milestone of the file | Functions | Ported | Unported | Unported C lines | Missing calls: observable | silent |
 |---|---:|---:|---:|---:|---:|---:|
-| done | 3222 | 2829 | 393 | 10,112 | 373 | 789 |
+| done | 3222 | 2832 | 390 | 9,960 | 370 | 787 |
 | M6b | 338 | 320 | 18 | 541 | 8 | 59 |
 | M6c | 72 | 69 | 3 | 79 | 1 | 28 |
-| M8 | 214 | 144 | 70 | 2,095 | 2 | 59 |
-| ui | 1234 | 287 | 947 | 25,074 | 25 | 107 |
-| **all** | 5080 | 3649 | 1431 | 37,901 | 409 | 1042 |
+| M8 | 214 | 158 | 56 | 1,357 | 3 | 57 |
+| ui | 1234 | 288 | 946 | 25,061 | 26 | 107 |
+| **all** | 5080 | 3667 | 1413 | 36,998 | 408 | 1038 |
 
 ## The plan's tree (M8c)
 
-46 functions on the cards' **Ports** lines, 30 ported; 16 calls their Rust does not make and no marker excuses (0 observable, the rest silent; silent ones in italics); 10 unported functions they reach (283 C lines), 0 of them without an owner.
+46 functions on the cards' **Ports** lines, 45 ported; 19 calls their Rust does not make and no marker excuses (1 observable, the rest silent; silent ones in italics); 8 unported functions they reach (109 C lines), 0 of them without an owner.
 
 | Owner | Reached unported functions | C lines |
 |---|---:|---:|
 | done | 2 | 14 |
-| interface | 8 | 269 |
+| interface | 6 | 95 |
 
 ### A1
 
@@ -58,7 +58,7 @@ Missing calls: observable (the callee or what it calls draws, prints or asks, so
 
 ### E1
 
-4 ports, 1 ported, 0 missing calls, 2 unported functions reached.
+4 ports, 4 ported, 0 missing calls, 2 unported functions reached.
 
 | Reached | Depth | From | C lines | Owner |
 |---|---:|---|---:|---|
@@ -67,14 +67,17 @@ Missing calls: observable (the callee or what it calls draws, prints or asks, so
 
 ### E2
 
-13 ports, 0 ported, 0 missing calls, 4 unported functions reached.
+13 ports, 12 ported, 3 missing calls, 2 unported functions reached.
+
+| Port | Missing calls |
+|---|---|
+| topten.c `prscore` | `init_dungeons`, *`readentry`* |
+| topten.c `writexlentry` | *`money_cnt`* |
 
 | Reached | Depth | From | C lines | Owner |
 |---|---:|---|---:|---|
 | allmain.c `timet_to_seconds` | 1 | `writexlentry` | 6 | interface |
 | topten.c `free_ttlist` | 1 | `prscore` | 11 | interface |
-| topten.c `outentry` | 1 | `prscore` | 162 | interface |
-| topten.c `outheader` | 1 | `prscore` | 12 | interface |
 
 ### F1
 
@@ -145,7 +148,7 @@ Silent calls are in italics.
 | Port | Calls, missing in its Rust |
 |---|---|
 | allmain.c `maybe_do_tutorial` | *`assign_level`* |
-| allmain.c `moveloop_core` | *`on_level`*, `done` |
+| allmain.c `moveloop_core` | *`on_level`* |
 | allmain.c `moveloop_preamble` | *`initrack`*, `enter_explore_mode` |
 | allmain.c `newgame` | `obj_delivery` |
 | allmain.c `regen_hp` | *`on_level`* |
@@ -198,7 +201,7 @@ Silent calls are in italics.
 | attrib.c `extremeattr` | *`is_art`* |
 | attrib.c `from_what` | *`is_art`* |
 | attrib.c `losestr` | *`minuhpmax`* |
-| attrib.c `poisoned` | *`adjuhploss`*, *`minuhpmax`*, *`name_to_mon`*, *`setuhpmax`* |
+| attrib.c `poisoned` | *`name_to_mon`* |
 | attrib.c `uchangealign` | *`on_level`* |
 | ball.c `drag_ball` | *`t_at`* |
 | ball.c `drop_ball` | *`t_at`* |
@@ -215,7 +218,7 @@ Silent calls are in italics.
 | botl.c `do_statusline2` | *`money_cnt`*, `near_capacity` |
 | botl.c `get_strength_str` | *`acurr`* |
 | cmd.c `act_on_act` | *`cmdq_add_key`*, *`xytodir`* |
-| cmd.c `cmd_from_ecname` | *`dohistory` (table)*, `adjust_split` (table), `dip_into` (table), `do_gamelog` (table), `do_repeat` (table), `do_reqmenu` (table), `do_run` (table), `do_rush` (table), `doapply` (table), `doattributes` (table), `docallcmd` (table), `docast` (table), `doclassdisco` (table), `doclose` (table), `doconduct` (table), `doddoremarm` (table), `doddrop` (table), `dodip` (table), `dodiscovered` (table), `dodown` (table), `dodrink` (table), `dodrop` (table), `doeat` (table), `doengrave` (table), `doextlist` (table), `dofire` (table), `doforce` (table), `dogenocided` (table), `dohelp` (table), `doherecmdmenu` (table), `doidtrap` (table), `doinvoke` (table), `dojump` (table), `dokick` (table), `dolookaround` (table), `doloot` (table), `domonability` (table), `donamelevel` (table), `donull` (table), `doopen` (table), `doorganize` (table), `dooverview` (table), `dopay` (table), `dopickup` (table), `dopray` (table), `doprgold` (table), `doputon` (table), `doquickwhatis` (table), `doread` (table), `doremring` (table), `doride` (table), `dorub` (table), `dosacrifice` (table), `dosearch` (table), `dosit` (table), `doswapweapon` (table), `dotakeoff` (table), `dotalk` (table), `dotelecmd` (table), `doterrain` (table), `dotherecmdmenu` (table), `dothrow` (table), `dotip` (table), `dotravel_target` (table), `doturn` (table), `dotwoweapon` (table), `dotypeinv` (table), `dountrap` (table), `doup` (table), `dovanquished` (table), `dovspell` (table), `dowear` (table), `dowhatdoes` (table), `dowhatis` (table), `dowield` (table), `dowieldquiver` (table), `dowipe` (table), `dowizcast` (table), `dozap` (table), `enhance_weapon_skill` (table), `enter_explore_mode` (table), `ia_dotakeoff` (table), `remarm_swapwep` (table) |
+| cmd.c `cmd_from_ecname` | *`dohistory` (table)*, `adjust_split` (table), `dip_into` (table), `do_gamelog` (table), `do_repeat` (table), `do_reqmenu` (table), `do_run` (table), `do_rush` (table), `doapply` (table), `doattributes` (table), `docallcmd` (table), `docast` (table), `doclassdisco` (table), `doclose` (table), `doconduct` (table), `doddoremarm` (table), `doddrop` (table), `dodip` (table), `dodiscovered` (table), `dodown` (table), `dodrink` (table), `dodrop` (table), `doeat` (table), `doengrave` (table), `doextlist` (table), `dofire` (table), `doforce` (table), `dogenocided` (table), `dohelp` (table), `doherecmdmenu` (table), `doidtrap` (table), `doinvoke` (table), `dojump` (table), `dokick` (table), `dolookaround` (table), `doloot` (table), `domonability` (table), `donamelevel` (table), `done2` (table), `donull` (table), `doopen` (table), `doorganize` (table), `dooverview` (table), `dopay` (table), `dopickup` (table), `dopray` (table), `doprgold` (table), `doputon` (table), `doquickwhatis` (table), `doread` (table), `doremring` (table), `doride` (table), `dorub` (table), `dosacrifice` (table), `dosearch` (table), `dosit` (table), `doswapweapon` (table), `dotakeoff` (table), `dotalk` (table), `dotelecmd` (table), `doterrain` (table), `dotherecmdmenu` (table), `dothrow` (table), `dotip` (table), `dotravel_target` (table), `doturn` (table), `dotwoweapon` (table), `dotypeinv` (table), `dountrap` (table), `doup` (table), `dovanquished` (table), `dovspell` (table), `dowear` (table), `dowhatdoes` (table), `dowhatis` (table), `dowield` (table), `dowieldquiver` (table), `dowipe` (table), `dowizcast` (table), `dozap` (table), `enhance_weapon_skill` (table), `enter_explore_mode` (table), `ia_dotakeoff` (table), `remarm_swapwep` (table) |
 | cmd.c `confdir` | `u_maybe_impaired` |
 | cmd.c `do_repeat` | *`cmdq_clear`* |
 | cmd.c `do_reqmenu` | `cmd_from_func` |
@@ -235,7 +238,7 @@ Silent calls are in italics.
 | cmd.c `u_can_see_whole_selection` | *`isok`* |
 | cmd.c `u_have_seen_bounds_selection` | *`isok`* |
 | cmd.c `u_have_seen_whole_selection` | *`isok`* |
-| cmd.c `update_rest_on_space` | *`dohistory` (table)*, `adjust_split` (table), `dip_into` (table), `do_gamelog` (table), `do_repeat` (table), `do_reqmenu` (table), `do_run` (table), `do_rush` (table), `doapply` (table), `doattributes` (table), `docallcmd` (table), `docast` (table), `doclassdisco` (table), `doclose` (table), `doconduct` (table), `doddoremarm` (table), `doddrop` (table), `dodip` (table), `dodiscovered` (table), `dodown` (table), `dodrink` (table), `dodrop` (table), `doeat` (table), `doengrave` (table), `doextlist` (table), `dofire` (table), `doforce` (table), `dogenocided` (table), `dohelp` (table), `doherecmdmenu` (table), `doidtrap` (table), `doinvoke` (table), `dojump` (table), `dokick` (table), `dolookaround` (table), `doloot` (table), `domonability` (table), `donamelevel` (table), `donull` (callback), `donull` (table), `doopen` (table), `doorganize` (table), `dooverview` (table), `dopay` (table), `dopickup` (table), `dopray` (table), `doprgold` (table), `doputon` (table), `doquickwhatis` (table), `doread` (table), `doremring` (table), `doride` (table), `dorub` (table), `dosacrifice` (table), `dosearch` (table), `dosit` (table), `doswapweapon` (table), `dotakeoff` (table), `dotalk` (table), `dotelecmd` (table), `doterrain` (table), `dotherecmdmenu` (table), `dothrow` (table), `dotip` (table), `dotravel_target` (table), `dotravel` (table), `doturn` (table), `dotwoweapon` (table), `dotypeinv` (table), `dountrap` (table), `doup` (table), `dovanquished` (table), `dovspell` (table), `dowear` (table), `dowhatdoes` (table), `dowhatis` (table), `dowield` (table), `dowieldquiver` (table), `dowipe` (table), `dowizcast` (table), `dozap` (table), `enhance_weapon_skill` (table), `enter_explore_mode` (table), `ia_dotakeoff` (table), `remarm_swapwep` (table) |
+| cmd.c `update_rest_on_space` | *`dohistory` (table)*, `adjust_split` (table), `dip_into` (table), `do_gamelog` (table), `do_repeat` (table), `do_reqmenu` (table), `do_run` (table), `do_rush` (table), `doapply` (table), `doattributes` (table), `docallcmd` (table), `docast` (table), `doclassdisco` (table), `doclose` (table), `doconduct` (table), `doddoremarm` (table), `doddrop` (table), `dodip` (table), `dodiscovered` (table), `dodown` (table), `dodrink` (table), `dodrop` (table), `doeat` (table), `doengrave` (table), `doextlist` (table), `dofire` (table), `doforce` (table), `dogenocided` (table), `dohelp` (table), `doherecmdmenu` (table), `doidtrap` (table), `doinvoke` (table), `dojump` (table), `dokick` (table), `dolookaround` (table), `doloot` (table), `domonability` (table), `donamelevel` (table), `done2` (table), `donull` (callback), `donull` (table), `doopen` (table), `doorganize` (table), `dooverview` (table), `dopay` (table), `dopickup` (table), `dopray` (table), `doprgold` (table), `doputon` (table), `doquickwhatis` (table), `doread` (table), `doremring` (table), `doride` (table), `dorub` (table), `dosacrifice` (table), `dosearch` (table), `dosit` (table), `doswapweapon` (table), `dotakeoff` (table), `dotalk` (table), `dotelecmd` (table), `doterrain` (table), `dotherecmdmenu` (table), `dothrow` (table), `dotip` (table), `dotravel_target` (table), `dotravel` (table), `doturn` (table), `dotwoweapon` (table), `dotypeinv` (table), `dountrap` (table), `doup` (table), `dovanquished` (table), `dovspell` (table), `dowear` (table), `dowhatdoes` (table), `dowhatis` (table), `dowield` (table), `dowieldquiver` (table), `dowipe` (table), `dowizcast` (table), `dozap` (table), `enhance_weapon_skill` (table), `enter_explore_mode` (table), `ia_dotakeoff` (table), `remarm_swapwep` (table) |
 | cmd.c `yn_function` | *`cmdq_add_key`* |
 | dbridge.c `close_drawbridge` | *`t_at`* |
 | dbridge.c `destroy_drawbridge` | *`does_block`*, *`on_level`*, *`t_at`*, *`unblock_point`* |
@@ -404,11 +407,11 @@ Silent calls are in italics.
 | eat.c `start_eating` | *`set_occupation`*, `eatfood` (callback) |
 | eat.c `start_tin` | *`set_occupation`* |
 | eat.c `use_tin_opener` | *`tinopen_ok` (callback)* |
-| end.c `artifact_score` | `currency` |
 | end.c `container_contents` | `discover_object` |
 | end.c `delayed_killer` | *`find_delayed_killer`* |
-| end.c `disclose` | `container_contents` |
-| end.c `really_done` | *`adj_lev`*, *`carrying`*, *`dunlev`*, *`free_oname`*, *`get_valuables`*, *`midnight`*, *`money_cnt`*, *`night`*, *`on_level`*, `mksobj`, `obfree`, `record_achievement` |
+| end.c `disclose` | *`should_query_disclose_option`*, `container_contents` |
+| end.c `done_in_by` | *`zombie_maker`* |
+| end.c `really_done` | *`carrying`*, *`dunlev`*, *`free_oname`*, *`get_valuables`*, *`midnight`*, *`money_cnt`*, *`night`*, *`on_level`* |
 | end.c `savelife` | *`sticks`* |
 | engrave.c `can_reach_floor` | *`on_level`*, *`sticks`* |
 | engrave.c `doengrave` | *`set_occupation`*, *`stylus_ok` (callback)* |
@@ -752,7 +755,7 @@ Silent calls are in italics.
 | role.c `genl_player_setup` | *`plnamesuffix`* |
 | role.c `role_init` | *`plnamesuffix`*, *`str2role`* |
 | role.c `role_menu_extra` | *`gotrolefilter`* |
-| save.c `dosave0` | *`ledger_no`*, *`maxledgerno`*, `done`, `set_ustuck`, `vision_recalc` |
+| save.c `dosave0` | *`ledger_no`*, *`maxledgerno`*, `done_object_cleanup`, `done`, `set_ustuck`, `vision_recalc` |
 | selvar.c `selection_do_grow` | *`selection_free`*, *`selection_new`* |
 | selvar.c `selection_filter_mapchar` | *`selection_getbounds`* |
 | selvar.c `selection_filter_percent` | *`selection_getbounds`* |
@@ -847,9 +850,9 @@ Silent calls are in italics.
 | timeout.c `slimed_to_death` | *`del_light_source`* |
 | timeout.c `spot_stop_timers` | `cleanup_burn` (table) |
 | topten.c `get_rnd_toptenentry` | *`readentry`* |
-| topten.c `readentry` | *`str2role`* |
-| topten.c `topten` | *`deepest_lev_reached`*, *`readentry`*, *`yyyymmdd`* |
-| topten.c `tt_doppel` | *`christen_monst`* |
+| topten.c `prscore` | *`readentry`*, `init_dungeons` |
+| topten.c `topten` | *`readentry`* |
+| topten.c `writexlentry` | *`money_cnt`* |
 | trap.c `activate_statue_trap` | *`nxtobj`*, *`sobj_at`* |
 | trap.c `adj_nonconjoined_pit` | *`t_at`* |
 | trap.c `blow_up_landmine` | *`on_level`* |

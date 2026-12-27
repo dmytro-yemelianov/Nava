@@ -143,9 +143,9 @@ fn a_boulder_kills_for_the_hero_who_knew_the_trap() {
     }
 }
 
-// C: trap.c:3414-3424 launch_obj, end.c:1203 really_done
+// C: trap.c:3414-3424 launch_obj
 #[test]
-fn a_boulder_hits_the_hero_and_goes_on_unless_she_dies() {
+fn a_boulder_hits_the_hero_and_goes_on() {
     let way = (K::BOULDER, c(18, 10), c(24, 10), ROLL);
     let draws = [("rnd", 20, 7), ("rnd", 20, 10)];
     let mut w = hall();

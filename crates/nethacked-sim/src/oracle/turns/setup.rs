@@ -9,7 +9,6 @@ use nethacked_core::NORMAL_SPEED;
 use nethacked_types::{Coord, Tile, TrapType};
 
 use super::super::deeds;
-use super::super::{Trace, TraceEvent};
 use super::Draw;
 use crate::mkobj::species::Mndx;
 use crate::mon_types::MmFlags;
@@ -76,13 +75,6 @@ pub(super) fn is_setup(cmd: &str) -> bool {
     ]
     .iter()
     .any(|p| cmd.starts_with(p))
-}
-
-/// Whether the log ends at the "Die?" of debug mode: nothing of C's
-/// `really_done` is in it.
-// C: end.c done
-pub(super) fn ends_at_die(t: &Trace) -> bool {
-    matches!(t.events.last(), Some(TraceEvent::Ask(q)) if q == "Die?")
 }
 
 /// The world after a command of the driver. After `alone` only the angels stay: C tells the

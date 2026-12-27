@@ -5,7 +5,7 @@
 //! dobuzz), gaze (mhitu.c gazemu), theft (steal.c steal) and spells
 //! (mcastu.c castmu). The draws are C's, from a tape.
 
-use nethacked_arena::{ActorId, ActorSex, Epri, ItemLocation};
+use nethacked_arena::{ActorId, ActorSex, Epri, ItemLocation, MApType};
 use nethacked_core::{peace::A_NONE, HungerState};
 use nethacked_data::{create_monster_record, ItemKindId, MonsterSpeciesId, RoleId};
 use nethacked_types::{Attack, AttackType, Buc, Coord, DamageType, Locale, Tile};
@@ -317,6 +317,48 @@ fn done_in_by_names_ghosts_priests_and_uniques_as_c() {
         let mon = spawn(&mut w, id, 1);
         assert_eq!(killer(&mut w, mon), text);
     }
+}
+
+// C: end.c done_in_by, the imitators
+#[test]
+fn done_in_by_names_the_shape_of_an_imitator() {
+    use MonsterSpeciesId as Pm;
+    for (id, cham, text) in [
+        (
+            Pm::NEWT,
+            Pm::CHAMELEON,
+            "killed by a chameleon imitating a newt",
+        ),
+        (
+            Pm::ORACLE,
+            Pm::DOPPELGANGER,
+            "killed by a doppelganger imitating the Oracle",
+        ),
+        (
+            Pm::VAMPIRE_BAT,
+            Pm::VAMPIRE,
+            "killed by a vampire in bat form",
+        ),
+        (
+            Pm::FOG_CLOUD,
+            Pm::VAMPIRE,
+            "killed by a vampire in fog cloud form",
+        ),
+    ] {
+        let mut w = world();
+        let mon = spawn(&mut w, id, 1);
+        let cham = w.ruleset.monster_by_id(cham).unwrap().actor_species();
+        w.arena.actors[mon].mon.cham = Some(cham);
+        assert_eq!(killer(&mut w, mon), text);
+    }
+    let mut w = world();
+    let mimic = spawn(&mut w, Pm::GIANT_MIMIC, 1);
+    let m = &mut w.arena.actors[mimic].mon;
+    (m.m_ap_type, m.mappearance) = (MApType::Monster, u32::from(Pm::NEWT.0));
+    assert_eq!(
+        killer(&mut w, mimic),
+        "killed by a giant mimic disguised as a newt"
+    );
 }
 
 fn searching(w: &mut SimulationWorld) {

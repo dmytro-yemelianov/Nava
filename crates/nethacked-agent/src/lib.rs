@@ -102,7 +102,7 @@ pub use question::QUESTION_STEP_ACTIONS;
 pub use save::SAVE_FORMAT_VERSION;
 pub use session::AgentSession;
 pub use status::Status;
-pub use topten::{insert_entry, parse_record, record_text, TopTenEntry};
+pub use topten::{insert_entry, parse_record, prscore, record_text, TopTenEntry};
 
 #[cfg(test)]
 mod tests {

@@ -7,10 +7,17 @@ use nethacked_data::mondata::{carnivorous, herbivorous, metallivorous};
 use nethacked_data::props::intrinsic::FROMFORM;
 use nethacked_data::{Prop, WornMask};
 
+use nethacked_i18n::Messages;
+
+use crate::end::{EndHow, Killer};
 use crate::events::GameEvent;
 use crate::turn_rest::TurnStage;
 use crate::wear::Slips;
-use crate::world::SimulationWorld;
+use crate::world::{say, SimulationWorld};
+
+/// The turn at which the game ends of itself, so that C's `moves` never wraps.
+// C: allmain.c moveloop_core
+const MOST_TURNS: u64 = 1_000_000_000;
 
 /// The place after a whole pass of `movemon` that returned `can_move`.
 fn all_moved(can_move: bool) -> TurnStage {
@@ -121,6 +128,11 @@ impl SimulationWorld {
         let wtcap = self.hero_encumbrance();
         self.allot_movement(wtcap, moved, owed, events);
         self.scheduler.turn += 1;
+        if self.scheduler.turn >= MOST_TURNS {
+            say(events, Messages::dungeon_capitulates(self.locale));
+            events.extend(self.end_game(EndHow::Escaped, Killer::default()));
+            return;
+        }
         self.marks.hero_seq = (self.scheduler.turn as i64) << 3; // allmain.c:260
         self.age_corpses();
         events.push(GameEvent::TurnAdvanced {

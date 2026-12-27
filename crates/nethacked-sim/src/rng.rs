@@ -113,6 +113,9 @@ impl SimulationWorld {
     #[cfg(feature = "oracle")]
     #[track_caller]
     fn taped(&mut self, func: &str, args: &[i64]) -> Option<i64> {
+        if self.asks_die() {
+            return None; // the rest of a step that the answer plays again
+        }
         self.replay.tape.take(func, args)
     }
 

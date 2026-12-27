@@ -15,7 +15,8 @@ fn lines(n: u32, locale: Locale) -> Vec<String> {
     if locale == Locale::Uk {
         // C gives a valuable's worth in currency(2L) (end.c:1511)
         let worth = i64::from(n);
-        lines.push(Messages::valuable_worth(1, "ruby", false, worth, locale));
+        let sum = (worth, currency(n, locale));
+        lines.push(Messages::valuable_worth(1, "ruby", false, sum, locale));
     }
     lines
 }
@@ -36,7 +37,8 @@ fn one_zorkmid_is_singular_in_every_line() {
             assert!(sum, "{n} {unit}: {line}");
         }
     }
-    let worth = Messages::valuable_worth(1, "ruby", false, 1, Locale::En);
+    let worth =
+        Messages::valuable_worth(1, "ruby", false, (1, currency(2, Locale::En)), Locale::En);
     assert_eq!(worth, "       1 ruby (worth 1 zorkmids),");
 }
 

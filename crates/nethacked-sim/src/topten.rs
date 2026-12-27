@@ -1,16 +1,33 @@
-//! C topten.c's record file: its lines, and the list the host gives the game.
-//! The list is not saved (the host keeps the file).
+//! C topten.c: the record file's lines, the list the host gives the game, and what the end of
+//! a game does with it. The list is not saved (the host keeps the file).
 
+use nethacked_data::choice_ok::{stats_of, str2role};
 use serde::{Deserialize, Serialize};
 
 use crate::world::SimulationWorld;
+
+mod finish;
+mod list;
+mod names;
+mod prscore;
+mod rank;
+#[cfg(all(test, feature = "oracle"))]
+mod tests;
+mod xlog;
+
+pub use prscore::prscore;
+pub use rank::insert_entry;
 
 /// C `NAMSZ`, `ROLESZ`, `DTHSZ` (global.h).
 pub const NAMSZ: usize = 10;
 pub const ROLESZ: usize = 3;
 pub const DTHSZ: usize = 100;
-/// C `config.h` default of `sysopt.pointsmin`.
+/// C `config.h` defaults of `sysopt`'s `pointsmin`, `persmax` and `entrymax`.
 pub const POINTSMIN: i64 = 1;
+pub const PERSMAX: usize = 3;
+pub const ENTRYMAX: usize = 100;
+/// C `VERSION_MAJOR`, `VERSION_MINOR`, `PATCHLEVEL` (patchlevel.h).
+const VERSION: [i32; 3] = [5, 0, 0];
 
 /// One line of the record (C `struct toptenentry`).
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -40,7 +57,51 @@ pub fn clip(s: &str, n: usize) -> String {
     s.chars().take(n).collect()
 }
 
-// C: topten.c readentry (3.3 and later lines; older ones count as garbled)
+/// C `roles[]`, `races[]`' `filecode`: the three first letters of the name.
+fn filecode(name: &str) -> String {
+    let mut letters = name.chars();
+    let first = letters.next().map(|h| h.to_ascii_uppercase());
+    first.into_iter().chain(letters.take(ROLESZ - 1)).collect()
+}
+
+/// C `genders[]`' `filecode`.
+fn gender_code(female: bool) -> &'static str {
+    match female {
+        true => "Fem",
+        false => "Mal",
+    }
+}
+
+/// C `aligns[1 - type]`' `filecode`.
+fn align_code(align: i32) -> &'static str {
+    match align.signum() {
+        1 => "Law",
+        0 => "Neu",
+        _ => "Cha",
+    }
+}
+
+/// Whether the lines of `version` have the letters of the role and the sex alone.
+fn before_33(version: [i32; 3]) -> bool {
+    version[0] < 3 || (version[0] == 3 && version[1] < 3)
+}
+
+/// The codes of the role, race, sex and alignment in the line of a game before 3.3: its two
+/// letters tell the role and the sex. The rest of the line is behind them.
+// C: topten.c readentry
+fn old_codes(rest: &str) -> Option<([String; 4], &str)> {
+    let mut letters = rest.chars();
+    let (role, sex) = (letters.next()?, letters.next()?);
+    let role = role.to_string();
+    let named = str2role(&role).is().map(|r| filecode(stats_of(r).name));
+    let role = named.unwrap_or(role);
+    let unknown = || "?".to_string();
+    let codes = [role, unknown(), gender_code(sex != 'M').into(), unknown()];
+    Some((codes, letters.as_str().trim_start()))
+}
+
+/// A line's entry; none where C reads no points from it.
+// C: topten.c readentry
 fn read_line(line: &str) -> Option<TopTenEntry> {
     let mut rest = line.trim_start();
     let mut word = || {
@@ -55,14 +116,17 @@ fn read_line(line: &str) -> Option<TopTenEntry> {
     for slot in &mut n {
         *slot = word()?.parse().ok()?;
     }
-    let fields: Vec<String> = (0..4)
-        .map(|_| word().map(|w| clip(w, ROLESZ)))
-        .collect::<Option<_>>()?;
-    if version[0] < 3 || (version[0] == 3 && version[1] < 3) {
+    let ([plrole, plrace, plgend, plalign], rest) = if before_33(version) {
+        old_codes(rest)?
+    } else {
+        let mut code = || word().map(|w| clip(w, ROLESZ));
+        ([code()?, code()?, code()?, code()?], rest)
+    };
+    let (name, death) = rest.split_once(',')?;
+    let death = death.trim_end_matches('\r');
+    if name.is_empty() || death.is_empty() {
         return None;
     }
-    let (name, death) = rest.split_once(',')?;
-    let death = death.trim_end_matches(['\n', '\r']);
     let int = |v: i64| i32::try_from(v).ok();
     let y2k = |d: i64| if d < 19_000_000 { d + 19_000_000 } else { d };
     let entry = TopTenEntry {
@@ -77,49 +141,51 @@ fn read_line(line: &str) -> Option<TopTenEntry> {
         deathdate: y2k(n[7]),
         birthdate: y2k(n[8]),
         uid: int(n[9])?,
-        plrole: fields[0].clone(),
-        plrace: fields[1].clone(),
-        plgend: fields[2].clone(),
-        plalign: fields[3].clone(),
+        plrole,
+        plrace,
+        plgend,
+        plalign,
         name: clip(name, NAMSZ),
         death: clip(death, DTHSZ),
     };
     (entry.points >= POINTSMIN).then_some(entry)
 }
 
-/// The record's entries in file order (C `readentry`). A line that does not
-/// parse, or has fewer than C's minimum points, is skipped.
+/// The record's entries in file order. The list ends at a line that does not parse, or has
+/// fewer than C's minimum points.
+// C: topten.c topten, which reads up to an entry of no points
 pub fn parse_record(text: &str) -> Vec<TopTenEntry> {
-    text.lines().filter_map(read_line).collect()
+    let lines = text.lines().filter(|l| !l.trim().is_empty());
+    lines.map_while(read_line).collect()
 }
 
 /// One record line, newline included.
-// C: part of `writeentry` (topten.c)
+// C: topten.c writeentry
 pub fn record_line(e: &TopTenEntry) -> String {
     let [a, b, c] = e.version;
-    let name = if e.name.trim().is_empty() {
-        "_"
-    } else {
-        e.name.as_str()
-    };
-    format!(
-        "{a}.{b}.{c} {} {} {} {} {} {} {} {} {} {} {} {} {} {} {name},{}\n",
+    let numbers = [
         e.points,
-        e.deathdnum,
-        e.deathlev,
-        e.maxlvl,
-        e.hp,
-        e.maxhp,
-        e.deaths,
+        e.deathdnum.into(),
+        e.deathlev.into(),
+        e.maxlvl.into(),
+        e.hp.into(),
+        e.maxhp.into(),
+        e.deaths.into(),
         e.deathdate,
         e.birthdate,
-        e.uid,
-        e.plrole,
-        e.plrace,
-        e.plgend,
-        e.plalign,
-        e.death
-    )
+        e.uid.into(),
+    ];
+    let numbers = numbers.map(|n| n.to_string()).join(" ");
+    let first = |code: &str| clip(code, 1);
+    let codes = match before_33(e.version) {
+        true => first(&e.plrole) + &first(&e.plgend),
+        false => [&*e.plrole, &e.plrace, &e.plgend, &e.plalign].join(" "),
+    };
+    let name = match e.name.trim().is_empty() {
+        true => "_",
+        false => &e.name,
+    };
+    format!("{a}.{b}.{c} {numbers} {codes} {name},{}\n", e.death)
 }
 
 /// The whole record file (C `topten`'s rewrite).
@@ -133,43 +199,13 @@ impl SimulationWorld {
         self.host.scores = record;
     }
 
-    /// The record the host gave.
+    /// The day (yyyymmdd) on which the host says the game ends.
+    pub fn set_end_date(&mut self, day: u32) {
+        self.host.end_date = Some(i64::from(day));
+    }
+
+    /// The record the host gave, with this game's entry after its end.
     pub fn scores(&self) -> &[TopTenEntry] {
         &self.host.scores
-    }
-}
-impl crate::world::SimulationWorld {
-    /// C `classmon`: card E2; `tt_doppel` calls it.
-    #[allow(dead_code, clippy::ptr_arg)] // card E2
-    pub(crate) fn classmon(&mut self, _plch: &str) -> Option<nethacked_data::MonsterSpeciesId> {
-        self.entered_stub("classmon");
-        None
-    }
-
-    /// C `tt_oname`: card E2; `mk_tt_object` calls it.
-    #[allow(dead_code, clippy::ptr_arg)] // card E2
-    pub(crate) fn tt_oname(
-        &mut self,
-        _obj: nethacked_arena::ItemId,
-    ) -> Option<nethacked_arena::ItemId> {
-        self.entered_stub("tt_oname");
-        None
-    }
-
-    /// C `writeentry`: card E2; `topten` calls it.
-    #[allow(dead_code, clippy::ptr_arg)] // card E2
-    pub(crate) fn writeentry(&mut self, _record: &mut String, _entry: &TopTenEntry) {
-        self.entered_stub("writeentry");
-    }
-
-    /// C `writexlentry`: card E2; `topten` calls it.
-    #[allow(dead_code, clippy::ptr_arg)] // card E2
-    pub(crate) fn writexlentry(
-        &mut self,
-        _xlog: &mut String,
-        _entry: &TopTenEntry,
-        _how: crate::end::EndHow,
-    ) {
-        self.entered_stub("writexlentry");
     }
 }

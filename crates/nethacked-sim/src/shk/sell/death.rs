@@ -139,7 +139,7 @@ impl SimulationWorld {
         let owed = !e.bill.is_empty() || debit != 0 || robbed != 0;
         let home = uinshop && self.inhishop(shkp);
         let angry = self.shk_angry(shkp);
-        let rises = self.ending.ugrave_arise.0 >= 0; // LOW_PM
+        let rises = self.ending.ugrave_arise.species().is_some();
         let mut taken = false;
         if numsk > 1 {
             // first-come already took everything you had
@@ -262,8 +262,8 @@ impl SimulationWorld {
         self.hero_rooms.repo = Some((shkp, at));
     }
 
-    /// C `finish_paybill()`: the shopkeeper who took her things has the gold she has left,
-    /// and the rest lies in his shop, or where she died.
+    /// C `finish_paybill()`: the shopkeeper who took her things has the gold she has left, and
+    /// the rest lies on his shop's floor.
     // C: shk.c finish_paybill
     pub fn finish_paybill(&mut self, events: &mut Vec<GameEvent>) {
         // normally done by savebones(), but that's too late in this case
@@ -275,7 +275,8 @@ impl SimulationWorld {
                 self.money2mon(shkp, umoney, events);
             }
         }
-        let at = repo.map_or(self.hero_coord(), |(_, at)| at);
+        // decided: C's impossible() line for a repo that is not set: C's developers
+        let at = repo.map_or_else(|| self.hero_coord(), |(_, at)| at);
         self.drop_upon_death(None, None, at);
     }
 }

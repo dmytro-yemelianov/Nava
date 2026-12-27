@@ -118,6 +118,17 @@ fn log(text: &str) -> GameEvent {
     GameEvent::LogMessage { text: text.into() }
 }
 
+/// `events` without the last, which gives the host the line of the wand's victim.
+fn before_the_end(mut events: Vec<GameEvent>) -> Vec<GameEvent> {
+    let line = "\tdeath=killed by an exploding wand\t";
+    let last = events.pop();
+    assert!(
+        matches!(&last, Some(GameEvent::GameEnded { xlog }) if xlog.contains(line)),
+        "{last:?}"
+    );
+    events
+}
+
 fn explosion(q: u32) -> GameEvent {
     // The q>1 plural keeps C's fixed verb: Rust-only, no C oracle.
     log(if q == 1 {
@@ -354,7 +365,7 @@ fn f_b1_pre_03_half_physical_survives_where_control_dies() {
     w.rng = rng.clone();
     let events = w.step_player_action(zap());
     assert_eq!(
-        events,
+        before_the_end(events),
         vec![
             explosion(1),
             GameEvent::HeroHurt,
@@ -364,7 +375,8 @@ fn f_b1_pre_03_half_physical_survives_where_control_dies() {
     );
     assert_eq!(w.arena.actors[pid].hp, 0);
     assert!(w.arena.actors[pid].is_dead);
-    assert!(w.arena.items.get(id).is_some());
+    // the end uses up what was in use (end.c done_object_cleanup)
+    assert!(w.arena.items.get(id).is_none());
     assert_eq!(w.rng, asked_for_bones(advanced(&rng, 3, false)));
 }
 
@@ -382,7 +394,7 @@ fn f_b1_pre_04_fatal_backfire_stops_before_retirement_exercise_and_time() {
     let events = w.step_player_action(zap());
 
     assert_eq!(
-        events,
+        before_the_end(events),
         vec![
             explosion(1),
             GameEvent::HeroHurt,
@@ -392,12 +404,9 @@ fn f_b1_pre_04_fatal_backfire_stops_before_retirement_exercise_and_time() {
     );
     assert_eq!(w.arena.actors[pid].hp, 0);
     assert!(w.arena.actors[pid].is_dead);
-    // B1's retirement did not run: the charged record is still carried
-    // (Rust state before any death processing; C end.c:1157 is held H8).
-    let mut charged = pre.arena.items[id].clone();
-    charged.enchantment = 0;
-    charged.obj.in_use = true; // backfire, in case losehp() is fatal
-    assert_eq!(w.arena.items.get(id), Some(&charged));
+    // backfire marks it in use, in case losehp() is fatal: the end uses it
+    // up (end.c done_object_cleanup, inven_inuse)
+    assert!(w.arena.items.get(id).is_none());
     assert_eq!(w.worn(), pre.worn());
     assert_eq!(w.object_timers, pre.object_timers);
     // No rn2(2), no AEXE change, no time.
@@ -813,7 +822,7 @@ fn f09_zero_cursed_fatal_backfire_stops_before_retirement_exercise_and_time() {
     let events = w.step_player_action(zap());
 
     assert_eq!(
-        events,
+        before_the_end(events),
         vec![
             log(WREST),
             explosion(1),
@@ -823,11 +832,8 @@ fn f09_zero_cursed_fatal_backfire_stops_before_retirement_exercise_and_time() {
         ]
     );
     assert!(w.arena.actors[pid].is_dead);
-    // The wrested (-1) record is still carried: no retirement or dust.
-    let mut wrested = pre.arena.items[id].clone();
-    wrested.enchantment = -1;
-    wrested.obj.in_use = true;
-    assert_eq!(w.arena.items.get(id), Some(&wrested));
+    // no dust: the end uses up what was in use (end.c done_object_cleanup)
+    assert!(w.arena.items.get(id).is_none());
     // the chronicle's last line is all that the end tells her progress
     let end = w.progress.history.chronicle.pop().unwrap();
     assert_eq!(end.text, "killed by an exploding wand");

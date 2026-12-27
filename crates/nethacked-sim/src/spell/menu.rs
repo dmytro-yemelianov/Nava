@@ -119,8 +119,8 @@ impl SimulationWorld {
     }
 
     /// The rows of `dospellmenu`.
-    // not modelled: the column of turns (debug mode), menu_tab_sep, and the
-    // list of the character's end (`SPELLMENU_DUMP`) (interface, M8)
+    // decided: C adds a column of turns in the debug mode, and tabs with `menu_tab_sep`: C's
+    // developers, other menu styles
     // C: spell.c dospellmenu
     pub fn spell_rows(&self) -> Vec<QuestionRow> {
         let row = |i| {

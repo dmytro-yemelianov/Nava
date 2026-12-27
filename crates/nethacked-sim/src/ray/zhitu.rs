@@ -138,6 +138,7 @@ impl SimulationWorld {
 
     /// `zhitu`'s death ray and disintegration (zap.c:4463-4508): whether
     /// it killed the hero (`done(DIED)`, from which life saving returns).
+    // C: part of zap.c zhitu
     fn zhitu_death(&mut self, abstyp: i32, fltxt: &str, events: &mut Vec<GameEvent>) -> bool {
         use nethacked_core::ac::ArmorSlot;
         if abstyp == zt_breath(ZT_DEATH) {
@@ -183,11 +184,10 @@ impl SimulationWorld {
             return false;
         }
         self.monstunseesu(M_SEEN_MAGR);
-        // when killed by disintegration breath, don't leave corpse
-        self.ending.ugrave_arise = if abstyp == zt_breath(ZT_DEATH) {
-            GraveArise(GraveArise::NON_PM.0 - 2)
-        } else {
-            GraveArise::NON_PM
+        // killed by disintegration breath, she leaves no corpse
+        self.ending.ugrave_arise = match abstyp == zt_breath(ZT_DEATH) {
+            true => GraveArise::NO_CORPSE,
+            false => GraveArise::NON_PM,
         };
         let out = self.end_game(EndHow::Died, Killer::an(fltxt));
         events.extend(out);

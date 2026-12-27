@@ -7,16 +7,14 @@
 //! so with [`SimulationWorld::set_end_waits`] and calls [`SimulationWorld::finish_end`];
 //! any other host gets both halves at once, as with `disclose:none`.
 
-use crate::ball::OVERRIDE_RESTRICTION;
-use crate::gods::{A_CURRENT, A_ORIGINAL};
-use crate::world::{KillerFormat, SimulationWorld};
-use crate::GameEvent;
-use nethacked_arena::ItemId;
-use nethacked_data::{ItemKindId as K, MonsterSpeciesId as M};
-use nethacked_types::{Locale, Tile, BUFSZ};
+use nethacked_data::achievements::{ACH_BLND, ACH_NUDE, ACH_UWIN};
+use nethacked_i18n::Messages;
 
-use super::valuables::EndValuable;
-use super::{EndHow, GameEnd, GraveArise, Killer, PendingEnd};
+use crate::gods::{A_CURRENT, A_ORIGINAL};
+use crate::world::{say, KillerFormat, SimulationWorld};
+use crate::GameEvent;
+
+use super::{EndHow, GameEnd, Killer, PendingEnd};
 
 /// C `really_done` killer of a quit at 0 HP.
 const CHARONS_BOAT: &str = "quit while already on Charon's boat";
@@ -55,6 +53,11 @@ impl SimulationWorld {
         self.host.end_waits = waits;
     }
 
+    /// Whether the game has ended and the second half has run.
+    pub fn end_is_over(&self) -> bool {
+        self.ending.game.is_some() && self.ending.pending.is_none()
+    }
+
     /// The second half of `really_done`, once; nothing when it is not waiting. `stopped`
     /// is C's `done_stopprint`: an answer ended the disclosure.
     // C: end.c really_done, after disclose
@@ -87,11 +90,10 @@ impl SimulationWorld {
         self.progress.urexp = after.progress.urexp;
         self.ending.game = after.ending.game;
         self.host.bones = after.host.bones;
+        self.host.scores = after.host.scores;
     }
 
     /// C `really_done` (end.c) up to the disclosure.
-    // not modelled: the achievements of an end, `record_achievement` of a
-    // blind game, of one without armor and of an ascension (card E1)
     // C: end.c really_done
     pub(super) fn really_done(
         &mut self,
@@ -99,87 +101,71 @@ impl SimulationWorld {
         mut killer: Killer,
         ev: &mut Vec<GameEvent>,
     ) {
-        self.end_object_cleanup();
+        // C `program_state.gameover = 1`
+        self.ending.game = Some(GameEnd::now(self, how, killer.clone()));
+        if how != EndHow::Panicked {
+            self.done_object_cleanup(ev);
+        }
         self.end_time();
-        let bones_ok = how < EndHow::Genocided && self.can_make_bones();
-        self.end_forced_launch(bones_ok, ev);
+        self.end_achievements(how);
+        // a death on the first move: life's not fair
+        if self.scheduler.turn <= 1 && how < EndHow::Panicked {
+            let currency = self.currency(200);
+            say(ev, &Messages::do_not_pass_go(&currency, self.locale));
+        }
+        let bones_ok =
+            how < EndHow::Genocided && self.ending.outside.is_none() && self.can_make_bones();
+        if bones_ok && self.launch_in_progress() {
+            self.force_launch_placement(ev);
+        }
         self.end_ugrave_arise(how);
         self.end_killer_format(&mut how, &mut killer);
         self.fixup_death(how);
         let taken = self.end_shopkeepers(how, ev);
-        // swallowed or between levels, they were off the map
-        self.lift_covet_and_placebc(OVERRIDE_RESTRICTION, ev);
         // identifies the pack and resolves the cat (not after a panic)
-        self.identify_at_end(how);
-        let (score, umoney) = self.end_score(how);
+        let cat = self.identify_at_end(how, ev);
+        let (score, done_money) = self.end_score(how);
         self.ending.game = Some(GameEnd {
-            how,
-            killer,
-            turn: self.scheduler.turn,
-            depth: self.cur_depth(),
             deepest: self.deepest_level(),
             maxlvl: self.dungeon.deepest_lev_reached(true),
             score,
-            done_money: umoney,
+            done_money,
             endtime: self.clock.now,
-            valuables: Vec::new(),
+            taken,
+            cat,
+            ..GameEnd::now(self, how, killer)
         });
-        self.ending.pending = Some(PendingEnd { bones_ok, taken });
+        self.ending.pending = Some(PendingEnd { bones_ok });
         if !self.host.end_waits {
             // the caller records them with the step's
             self.on_a_copy(false, ev);
         }
     }
 
-    /// The second half, in C's order. `_stopped` and `_pending` are for E1's and E2's steps.
-    fn second_half(&mut self, pending: PendingEnd, stopped: bool, ev: &mut Vec<GameEvent>) {
-        let Some(how) = self.ending.game.as_ref().map(|g| g.how) else {
-            return;
-        };
-        self.end_keepdogs(how);
-        self.end_finish_paybill(pending, ev);
-        let corpse = self.end_grave(how, pending);
-        self.end_count_score(how);
-        self.end_rising(stopped, ev);
-        self.end_savebones(how, pending, corpse, ev);
-        if matches!(how, EndHow::Escaped | EndHow::Ascended) {
-            self.end_valuables();
+    /// The last achievements: a blind and a bare game count only with some progress made,
+    /// and the ascension comes last.
+    // C: end.c really_done
+    fn end_achievements(&mut self, how: EndHow) {
+        let history = &self.progress.history;
+        let born = history.roleplay;
+        if !history.uachieved.is_empty() || !self.is_beginner() {
+            if born.blind {
+                self.record_achievement(ACH_BLND as i8);
+            }
+            if born.nudist {
+                self.record_achievement(ACH_NUDE as i8);
+            }
         }
-        self.end_topten(ev);
+        if how == EndHow::Ascended {
+            self.record_achievement(ACH_UWIN as i8);
+        }
     }
-
-    /// The objects on their way are put in their places first: card E1 calls its stub here.
-    fn end_object_cleanup(&mut self) {}
 
     /// The time she played is counted.
     // C: end.c really_done, `urealtime`
     fn end_time(&mut self) {
         let history = &mut self.progress.history;
         history.urealtime = history.urealtime.settled(self.clock.now);
-    }
-
-    /// An object on its way lands first (C: only when bones are made).
-    // C: end.c really_done, `force_launch_placement`
-    fn end_forced_launch(&mut self, bones_ok: bool, ev: &mut Vec<GameEvent>) {
-        if bones_ok && self.launch_in_progress() {
-            self.force_launch_placement(ev);
-        }
-    }
-
-    /// C `u.ugrave_arise` by the way of death.
-    // C: end.c really_done
-    fn end_ugrave_arise(&mut self, how: EndHow) {
-        let slime = self.species_index(M::GREEN_SLIME);
-        self.ending.ugrave_arise = match how {
-            EndHow::Panicked => GraveArise(GraveArise::NON_PM.0 - 3), // no corpse, no grave
-            // leave no corpse
-            EndHow::Burning | EndHow::Dissolved => GraveArise(GraveArise::NON_PM.0 - 2),
-            EndHow::Stoning => GraveArise::LEAVESTATUE,
-            EndHow::TurnedSlime if slime.is_some_and(|m| !self.is_genod(m)) => {
-                GraveArise(M::GREEN_SLIME.0 as i16)
-            }
-            _ => return,
-        };
     }
 
     /// The killer format of a quit and an escape; one who quits with no hit points left
@@ -223,54 +209,10 @@ impl SimulationWorld {
         taken
     }
 
-    /// C `keepdogs(TRUE)` after an escape or an ascension, card E1.
-    fn end_keepdogs(&mut self, _how: EndHow) {}
-
-    /// C `finish_paybill` when bones are made and a shopkeeper took.
-    // C: end.c really_done
-    fn end_finish_paybill(&mut self, pending: PendingEnd, ev: &mut Vec<GameEvent>) {
-        if pending.bones_ok && pending.taken {
-            self.finish_paybill(ev);
-        }
-    }
-
-    /// The hero's corpse and her grave, after the disclosure so that `#overview` has not
-    /// told of it.
-    // C: end.c really_done
-    fn end_grave(&mut self, how: EndHow, pending: PendingEnd) -> Option<ItemId> {
-        let form = self.hero.umonnum;
-        let grave = pending.bones_ok && self.ending.ugrave_arise == GraveArise::NON_PM;
-        if !grave || self.mv_no_corpse(form) {
-            return None;
-        }
-        let upolyd = self.hero.upolyd();
-        // base corpse on race when not poly'd: all role monsters are human
-        let mnum = if upolyd {
-            Some(form)
-        } else {
-            self.own_kinds()[1]
-        };
-        let (at, plname) = (self.hero_coord(), self.plname());
-        let was_already_grave = matches!(self.level.get_tile(at), Tile::Grave { .. });
-        let corpse = self.mk_named_object(K::CORPSE, mnum, Some(at), Some(&plname));
-        let killer = self.ending.game.as_ref()?.killer.clone();
-        let mut text = format!("{plname}, ");
-        let left = BUFSZ - text.len();
-        text += &self.formatkiller(&killer, how, left, Locale::En);
-        self.make_grave(at, Some(&text));
-        if let Tile::Grave { disturbed, .. } = *self.level.get_tile(at) {
-            if !was_already_grave {
-                let empty = true; // corpse isn't buried
-                self.level.set_tile(at, Tile::Grave { disturbed, empty });
-            }
-        }
-        Some(corpse)
-    }
-
     /// Her gold with what her containers hold, and the points from `u.urexp` with it and
     /// the depth: C's score before the bones.
     // C: end.c really_done, "calculate score, before creating bones"
-    fn end_score(&self, how: EndHow) -> (i64, i64) {
+    pub(super) fn end_score(&self, how: EndHow) -> (i64, i64) {
         let umoney = i64::from(self.player_gold) + self.hidden_gold(true);
         let gain = umoney - i64::from(self.ending.umoney0);
         let own_god =
@@ -280,60 +222,6 @@ impl SimulationWorld {
         let how_god = (how, own_god, convert);
         let score = final_score(self.progress.urexp, gain, how_god, self.deepest_level());
         (score, umoney)
-    }
-
-    /// The score and her gold become the game's.
-    fn end_count_score(&mut self, how: EndHow) {
-        let (score, umoney) = self.end_score(how);
-        self.progress.urexp = score;
-        if let Some(end) = self.ending.game.as_mut() {
-            (end.score, end.done_money) = (score, umoney);
-        }
-    }
-
-    /// "Your body rises from the dead as ..." (end.c:1351-1361), card E1.
-    #[allow(clippy::ptr_arg)] // card E1 pushes its line
-    fn end_rising(&mut self, _stopped: bool, _ev: &mut Vec<GameEvent>) {}
-
-    /// C `savebones` when bones are made.
-    // decided: bones in the debug mode: it makes none, so "Save bones?" is not asked
-    // C: end.c really_done
-    fn end_savebones(
-        &mut self,
-        how: EndHow,
-        pending: PendingEnd,
-        corpse: Option<ItemId>,
-        ev: &mut Vec<GameEvent>,
-    ) {
-        if pending.bones_ok {
-            let endtime = self.ending.game.as_ref().and_then(|end| end.endtime);
-            self.savebones(how, endtime, corpse, ev);
-        }
-    }
-
-    /// After an escape or an ascension: the valuables she carries count their cost and
-    /// the artifacts their points.
-    // not modelled: the pets' hit points and the cat's `d(adj_lev, 8)` (card E1)
-    // C: end.c really_done
-    fn end_valuables(&mut self) {
-        let valuables = self.sorted_valuables();
-        let add = |sum: i64, v: &EndValuable| sum.saturating_add(v.worth);
-        let carried = valuables.iter().fold(self.progress.urexp, add);
-        let score = carried.saturating_add(self.artifact_points(&self.invent()));
-        self.progress.urexp = score;
-        if let Some(end) = self.ending.game.as_mut() {
-            (end.score, end.valuables) = (score, valuables);
-        }
-    }
-
-    /// The event of the end, where C's `topten` writes its files.
-    // C: end.c really_done, topten.c topten
-    fn end_topten(&mut self, ev: &mut Vec<GameEvent>) {
-        // card E2 makes the extended line (`writexlentry`); no event without it
-        let xlog = String::new();
-        if !xlog.is_empty() {
-            ev.push(GameEvent::GameEnded { xlog });
-        }
     }
 }
 

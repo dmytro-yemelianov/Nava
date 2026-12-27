@@ -84,7 +84,7 @@ impl SimulationWorld {
                 | Then::DropCorpse { .. }
                 | Then::GlovesOff { .. }
                 | Then::Explore
-                | Then::Die { .. }
+                | Then::Die
                 | Then::Repeated { .. } => true,
                 // C: pray.c dopray suppresses this response with the one before it
                 Then::Debug(DebugAsk::ForceGods) => self.paranoid(PARANOID_PRAY),

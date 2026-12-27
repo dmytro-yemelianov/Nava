@@ -39,13 +39,17 @@ impl SimulationWorld {
         self.trycall_used(obj);
     }
 
+    /// C `flags.beginner`, which `more_experienced` clears.
+    // C: part of exper.c more_experienced
+    pub(crate) fn is_beginner(&self) -> bool {
+        let wizard = self.role_is(nethacked_data::RoleId::Wizard);
+        self.progress.urexp < if wizard { 1000 } else { 2000 }
+    }
+
     /// The line of [`Self::strange_feeling`], all there is without an object.
     // C: part of potion.c strange_feeling
     pub(crate) fn strange_line(&mut self, txt: &str, events: &mut Vec<GameEvent>) {
-        // C: exper.c more_experienced, which clears flags.beginner
-        let wizard = self.role_is(nethacked_data::RoleId::Wizard);
-        let beginner = self.progress.urexp < if wizard { 1000 } else { 2000 };
-        if beginner {
+        if self.is_beginner() {
             let halluc = self.hallucination();
             say(events, Messages::strange_feeling(halluc, self.locale));
         } else {

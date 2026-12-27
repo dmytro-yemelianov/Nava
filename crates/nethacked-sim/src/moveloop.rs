@@ -244,7 +244,6 @@ impl SimulationWorld {
     /// C `moveloop_core` once per hero action, after the turns it took: the
     /// burden report, the random clairvoyance, the
     /// kinds next to her seen close up and her own every-turn effect.
-    // not modelled: `done` of ESCAPED at a billion turns (allmain.c:253-256, M8)
     // C: allmain.c moveloop_core
     pub(crate) fn after_hero_turns(&mut self, umoved: bool, events: &mut Vec<GameEvent>) {
         self.marks.hero_seq += 1; // moves*8 + n for n == 1..7

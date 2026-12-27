@@ -518,6 +518,16 @@ pub(super) const SENTENCES: &[(&str, &str, &str)] = &[
     ),
     ("You have encountered %s", "Вам трапилися %s", ""),
     (
+        "You have disabled loading of bones levels",
+        "Ви вимкнули завантаження рівнів із кістками",
+        "",
+    ),
+    (
+        "You have disabled loading and storing of bones levels",
+        "Ви вимкнули завантаження і збереження рівнів із кістками",
+        "",
+    ),
+    (
         "You haven't encountered any bones levels",
         "Вам не траплялися рівні з кістками",
         "",

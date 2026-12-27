@@ -48,6 +48,7 @@ fn answer(kind: &PromptKind, given: Option<&str>) -> Option<Answer> {
 fn play(name: &str) {
     let t = oracle::load(name);
     let mut w = oracle::world_from_trace(&t);
+    w.set_end_waits(true);
     w.end_game(EndHow::Quit, Killer::default());
     let mut s = AgentSession::new_with_world(w).unwrap();
     s.set_end_context(2026, 20261210, Vec::new());
@@ -91,6 +92,7 @@ fn the_lists_of_the_end_are_c_s() {
 fn an_escaped_order_leaves_the_list_out() {
     let t = oracle::load("a2-end-disclose-a");
     let mut w = oracle::world_from_trace(&t);
+    w.set_end_waits(true);
     w.end_game(EndHow::Quit, Killer::default());
     let mut s = AgentSession::new_with_world(w).unwrap();
     let mut answers = vec![Answer::YesNo('n'), Answer::YesNo('a'), Answer::Cancel];
@@ -113,6 +115,7 @@ fn the_conducts_question_names_the_achievements() {
         if achieved {
             w.record_achievement(nethacked_data::achievements::ACH_MINE as i8);
         }
+        w.set_end_waits(true);
         w.end_game(EndHow::Quit, Killer::default());
         let mut s = AgentSession::new_with_world(w).unwrap();
         let mut answers = Vec::new();

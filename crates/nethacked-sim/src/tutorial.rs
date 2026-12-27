@@ -181,21 +181,19 @@ impl SimulationWorld {
         self.progress.tutorial.nofollowers = false;
     }
 
-    /// "Switch from the tutorial back to regular play?" at a quit; card E1's `done2` asks it.
+    /// Whether a quit first asks "Switch from the tutorial back to regular play?".
     // C: part of `done2` (end.c)
-    #[allow(dead_code)] // card E1
-    pub(crate) fn ask_leave_tutorial(&mut self) {
-        let prompt = Messages::leave_tutorial(self.locale).to_string();
-        self.ask(prompt, AskForm::YesNo, Then::LeaveTutorial);
+    pub fn quit_leaves_tutorial(&self) -> bool {
+        self.u_uz().dnum == self.dungeon.topology.tutorial_dnum
     }
 
-    /// Yes sends her back where she came from; no leaves the rest of `done2` (card E1).
+    /// Back where she came from.
     // C: part of `done2` (end.c)
-    pub(crate) fn leave_tutorial_answered(&mut self, yes: bool, events: &mut Vec<GameEvent>) {
-        if let Some(back) = self.progress.tutorial.came_from.filter(|_| yes) {
+    pub(crate) fn abandon_tutorial(&mut self, events: &mut Vec<GameEvent>) {
+        if let Some(back) = self.progress.tutorial.came_from {
             let line = Messages::resuming_play(self.locale);
             self.schedule_goto(back, utotype::ATSTAIRS, Some(line), None);
-        } else if yes {
+        } else {
             say(events, Messages::resuming_play(self.locale));
         }
     }

@@ -29,7 +29,7 @@ v2-seen-step-lev	whole	3
 v2-set-beartrap	whole	9
 v2-set-beartrap-confused	whole	9
 v2-set-landmine	whole	13
-v2-shop-angry	dies	7
+v2-shop-angry	whole	8
 v2-shop-greet	whole	11
 v2-statue-talk	whole	2
 v2-statue-wish	whole	3

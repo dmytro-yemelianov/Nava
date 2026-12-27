@@ -1,13 +1,15 @@
 //! What a replay of an end needs beyond the trace's own lines: the record and the bones
 //! the host gives, C's end questions, and the level C keeps in its bones file.
 
-use nethacked_arena::{ActorId, ItemId};
+use nethacked_arena::{ActorId, DLevel, ItemId};
+use nethacked_data::achievements::{ACH_AMUL, ACH_ASTR, ACH_ENDG};
+use nethacked_data::ItemKindId as K;
 use nethacked_dungeon::level::Cemetery;
 use nethacked_i18n::{Locale, Messages};
 
 use super::calls::{DiffKind, Touched};
 use super::compare::compare_state;
-use super::loader::{script_of, Loader};
+use super::loader::{scenario_file, script_of, Loader};
 use super::turns::pages::compared;
 use super::turns::replies::without_debug;
 use super::{Trace, TraceEvent};
@@ -24,6 +26,7 @@ pub fn is_end_question(q: &str) -> bool {
     lists.contains(&q)
         || either.iter().any(|&a| {
             q == Messages::conduct_question(a, Locale::En)
+                || q == Messages::what_you_had(a, Locale::En)
                 || either
                     .iter()
                     .any(|&b| q == Messages::genocided_question(a, b, Locale::En))
@@ -42,6 +45,13 @@ pub struct EndLog {
     pub answers: Vec<Option<String>>,
 }
 
+impl EndLog {
+    /// Whether the last answer ended the disclosure (C `done_stopprint`).
+    fn stopped(&self) -> bool {
+        self.answers.last().and_then(Option::as_deref) == Some("yn q")
+    }
+}
+
 /// Reads C's events of the command that ended the game.
 pub fn end_log(events: &[TraceEvent]) -> EndLog {
     let mut log = EndLog::default();
@@ -49,6 +59,10 @@ pub fn end_log(events: &[TraceEvent]) -> EndLog {
     for e in events {
         match e {
             TraceEvent::Msg(m) => lines.push(without_debug(m)),
+            // the stone and the score list go into their windows after an answer that ended the
+            // disclosure too, but C does not display them
+            // C: end.c really_done; topten.c topten
+            TraceEvent::Win(_) if log.stopped() => {}
             TraceEvent::Win(m) | TraceEvent::Menu(m) => lines.push(m.clone()),
             // C: end.c done2's "Dump core?", which only its debug mode asks
             TraceEvent::Ask(q) if q.trim_end() == "Dump core?" => {}
@@ -75,14 +89,19 @@ pub fn compared_lines(lines: &[String]) -> Vec<String> {
 }
 
 /// Completes the world a replay made: the end waits for the disclosure's answers, the
-/// scene's play mode, the record of its `record-N` header lines and the bones that the
-/// trace `bones` left.
+/// scene's play mode, the record its game begins with and the bones that the trace `bones`
+/// left.
 pub fn ready_end(w: &mut SimulationWorld, t: &Trace, bones: Option<&Trace>) {
     w.set_end_waits(true);
     // C's `vitals` lines give every species born a count of its dead, 0 among them; the
     // engine keeps those that died
     w.ending.died.retain(|_, dead| *dead > 0);
-    let script = script_of(t.header.get("scenario").map_or("", String::as_str));
+    let scenario = t.header.get("scenario").map_or("", String::as_str);
+    let script = script_of(scenario);
+    levels_seen(w, &script, &scenario_file(scenario, "lua"));
+    deeds_before(w, &script);
+    // the kit's clock stands still: the game began at the time of its end
+    w.progress.history.birthday = t.header.get("now").and_then(|now| now.parse().ok());
     if script.lines().any(|l| l.trim() == "@playmode explore") {
         w.play_mode = PlayMode::Explore;
     }
@@ -97,13 +116,80 @@ pub fn ready_end(w: &mut SimulationWorld, t: &Trace, bones: Option<&Trace>) {
         }
         w.ask_tutorial(false);
     }
-    let record: String = (1..)
-        .map_while(|n| t.header.get(&format!("record-{n}")))
-        .map(|line| format!("{line}\n"))
-        .collect();
-    w.set_scores(crate::topten::parse_record(&record));
+    w.set_scores(crate::topten::parse_record(&record_before(t)));
     if let Some(source) = bones {
         give_bones_of(w, source);
+    }
+}
+
+/// The text of the record that the scene's game begins with (`@record`), empty without one. The
+/// kit writes its own uid for `@UID@`, and 0 in the header.
+fn record_before(t: &Trace) -> String {
+    let Some(name) = t.header.get("record-from") else {
+        return String::new();
+    };
+    let text = scenario_file(
+        &format!("records/{}", name.trim_end_matches(".record")),
+        "record",
+    );
+    text.replace("@UID@", "0")
+}
+
+/// The lines of C's record after the game, of the header's `record-N`.
+pub fn record_after(t: &Trace) -> Vec<String> {
+    let lines = (1..).map_while(|n| t.header.get(&format!("record-{n}")));
+    lines.cloned().collect()
+}
+
+/// What the scene did before its state was written, which no line of the state tells: the
+/// pet it began with or rides, the artifacts it gave her, the arrival on the Planes and the Amulet.
+// C: dog.c initedog; do.c goto_level; invent.c addinv_core1
+fn deeds_before(w: &mut SimulationWorld, script: &str) {
+    let tamed = |l: &str| l.starts_with("@pet ") || l.starts_with("set ride ");
+    if w.conducts.pets == 0 && script.lines().any(|l| tamed(l.trim())) {
+        w.conducts.pets = 1;
+    }
+    // her setup makes a named artifact as a wish does (C: objnam.c readobjnam)
+    let artifacts = w.invent().into_iter().filter(|&o| w.oartifact(o).is_some());
+    let artifacts = artifacts.count() as u64;
+    if w.conducts.wisharti == 0 {
+        w.conducts.wisharti = artifacts.try_into().unwrap_or_default();
+    }
+    let (here, astral) = (w.u_uz(), w.dungeon.topology.astral_level);
+    if astral.dnum != 0 && here.dnum == astral.dnum {
+        w.record_achievement(ACH_ENDG as i8);
+        if here == astral {
+            w.record_achievement(ACH_ASTR as i8);
+        }
+    }
+    if w.invent()
+        .iter()
+        .any(|&o| w.otyp(o) == Some(K::AMULET_OF_YENDOR))
+    {
+        w.record_achievement(ACH_AMUL as i8);
+    }
+}
+
+/// The levels of the overview, which no line tells: the first one, and hers when a `^V` took
+/// her there. A scene that makes its level anew has it forgotten.
+// C: mklev.c mklev (init_mapseen); cmd.c makemap_prepost (rm_mapseen)
+fn levels_seen(w: &mut SimulationWorld, script: &str, lua: &str) {
+    if !w.dungeon.mapseen.is_empty() {
+        return;
+    }
+    let (first, here) = (DLevel { dnum: 0, dlevel: 1 }, w.u_uz());
+    let steps = || script.lines().map(str::trim);
+    let anew = ["--@include", "des.reset_level"]
+        .iter()
+        .any(|s| lua.contains(s));
+    let setup = steps().position(|l| l == "setup");
+    let went = steps().position(|l| l == "key ^V");
+    let before = went.is_some() && went < setup;
+    if !anew || before {
+        w.init_mapseen(first);
+    }
+    if here != first && !(anew && before) {
+        w.init_mapseen(here);
     }
 }
 
