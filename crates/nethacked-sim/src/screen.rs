@@ -13,6 +13,7 @@ use crate::question::BrowseView;
 use crate::SimulationWorld;
 
 mod browse;
+pub use browse::detected_tails;
 
 /// What a cell shows, top layer first.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
@@ -104,14 +105,25 @@ pub fn on_rogue_level(world: &SimulationWorld) -> bool {
 
 fn perceived(world: &SimulationWorld, perception: Perception) -> Screen {
     let view = View::new(world, perception);
-    let rows = (0..ROWNO)
-        .map(|y| {
-            (0..COLNO)
-                .map(|x| view.glyph_at(Coord::new_unchecked(x, y)))
-                .collect()
-        })
-        .collect();
-    Screen { rows }
+    browse::cells(|at| match shown_under_water(world, at) {
+        true => view.glyph_at(at),
+        false => browse::blank(),
+    })
+}
+
+/// The map shows `at` to a hero under water: the water, the lava and the ice next to her, and to
+/// a blind one only her own square. True on dry land.
+// C: display.c under_water, newsym
+pub fn shown_under_water(world: &SimulationWorld, at: Coord) -> bool {
+    if !world.submerged() {
+        return true;
+    }
+    let here = world.hero_coord();
+    if at == here {
+        return true;
+    }
+    let wet = world.is_pool_or_lava(at) || world.level.get_tile(at).is_ice();
+    at.is_adjacent(here) && wet && !world.blind()
 }
 
 /// `SimulationWorld::compute_perception`: cells in sight, monsters sensed.

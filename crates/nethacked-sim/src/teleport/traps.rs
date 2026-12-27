@@ -112,7 +112,6 @@ impl SimulationWorld {
     /// C `domagicportal(ttmp)`: the hero steps into the portal at `trap`.
     /// C's `on_level(&u.uz, &u.uz0)` holds outside `goto_level`, so it is
     /// not asked.
-    // not modelled: the tutorial's portal, which stuns nobody (M8)
     // C: teleport.c domagicportal
     pub(crate) fn domagicportal(&mut self, trap: Coord, events: &mut Vec<GameEvent>) {
         let dst = self.level.traps.get(&trap).and_then(|t| t.dst);
@@ -133,6 +132,13 @@ impl SimulationWorld {
         let Some(dst) = dst else {
             return; // the engine makes no portal without a destination
         };
+        // coming back from tutorial doesn't trigger stunning
+        let tutorial = self.dungeon.topology.tutorial_dnum;
+        if self.u_uz().dnum == tutorial && dst.0 != tutorial {
+            // returning to normal play => arrive on level 1 stairs
+            let line = Messages::resuming_play(self.locale);
+            return self.schedule_goto(dst, utotype::ATSTAIRS, Some(line), None);
+        }
         let left = self.hero.afflictions.transient.stunned;
         let stunmsg = Messages::portal_dizziness(self.stunned(), self.locale);
         self.make_stunned(left + 3, false, events);

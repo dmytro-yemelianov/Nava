@@ -264,6 +264,8 @@ fn changed_items(got: &SimulationWorld, exp: &SimulationWorld, ch: &mut Changes)
             }
             // C's OBJ_FREE: the ball and the chain of a hero who is swallowed
             ItemLocation::Limbo if bound.into_iter().flatten().any(is_top) => true,
+            // C's `gmst_invent`: what the hero of the tutorial had before
+            ItemLocation::Limbo if got.put_aside().iter().any(|id| is_top(*id)) => true,
             _ => got.level.billobjs.iter().any(|id| is_top(*id)),
         }
     };

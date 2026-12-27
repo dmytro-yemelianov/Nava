@@ -90,8 +90,13 @@ impl SimulationWorld {
                 t.tseen = true;
             }
         }
-        // not modelled: u.ucamefrom, where a portal made by a level's own
-        // script leads: the tutorial's alone (M8)
+        // the tutorial's portal leads where she came from
+        let back = self.progress.tutorial.came_from;
+        if let Some(back) = back.filter(|_| made == Some(TrapType::MagicPortal)) {
+            if let Some(t) = self.level.traps.get_mut(&m) {
+                t.dst = Some(back);
+            }
+        }
         if let Some(kind) = made {
             self.mktrap_has_victim(m, kind, mktrapflags);
         }

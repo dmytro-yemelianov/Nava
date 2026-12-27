@@ -9,6 +9,7 @@ use crate::attributes::Attr;
 use crate::dungeon::Branch;
 use crate::events::GameEvent;
 use crate::splev::lua::State;
+use crate::tutorial::Nhcb;
 use crate::world::MklevGlobals;
 use crate::world::SimulationWorld;
 
@@ -46,7 +47,6 @@ impl SimulationWorld {
     /// C `makelevel()`: the special level at this place, a dungeon's own or filling level, a
     /// maze, or else the ordinary level of rooms and corridors; then what fills each special
     /// room, and what the themed rooms left to do.
-    // not modelled: the level's Lua callback, nh.callback("enter_level") of the tutorial (M8)
     // C: mklev.c makelevel
     fn makelevel(&mut self, events: &mut Vec<GameEvent>) {
         self.oinit();
@@ -62,6 +62,7 @@ impl SimulationWorld {
             self.fill_special_room(i, events);
         }
         self.themerooms_post_level_generate(themes, events);
+        self.nh_callback_run(Nhcb::LvlEnter, events);
     }
 
     /// `makelevel`'s choice (mklev.c:1266-1292): the name it gives to `makemaz`, or `None` for

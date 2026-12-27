@@ -109,6 +109,7 @@ impl SimulationWorld {
         events.extend(self.welcome(true));
         self.first_look(events);
         events.append(&mut self.move_ctx.told.start); // the pickup of the new game
+        self.maybe_do_tutorial(events);
     }
 
     /// The legend of the Amulet, which the greeting shows first.

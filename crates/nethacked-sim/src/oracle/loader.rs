@@ -186,6 +186,11 @@ fn stream_of(t: &Trace) -> Stream {
     if let Some(options) = t.header.get("options") {
         stream.start.set(options);
     }
+    // the hero of the explore mode has a wand of wishing, which she knows
+    let script = script_of(t.header.get("scenario").map_or("", String::as_str));
+    if script.lines().any(|l| l.trim() == "@playmode explore") {
+        stream.start.set("playmode:explore");
+    }
     stream
 }
 

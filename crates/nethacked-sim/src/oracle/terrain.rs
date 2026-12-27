@@ -38,6 +38,7 @@ pub(super) fn sq_room_of(model: &Fields) -> SqRoom {
         candig: int(model, "candig") != 0,
         wall_mode: if has_mode { mode } else { 0 },
         seenv: int(model, "seenv") as u8,
+        waslit: int(model, "waslit") != 0,
     }
 }
 

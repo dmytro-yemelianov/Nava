@@ -334,8 +334,16 @@ impl Messages {
         )
     }
 
+    /// C `reveal_terrain`: the whole map of the explore mode.
+    pub fn showing_underlying_terrain(locale: Locale) -> &'static str {
+        pick(
+            locale,
+            "Showing underlying terrain only...",
+            "Показано лише саму місцевість...",
+        )
+    }
+
     /// C `reveal_terrain`: what the map shows now.
-    // not modelled: the monsters and the whole map of the explore mode (M8)
     pub fn showing_terrain(traps: bool, objects: bool, locale: Locale) -> &'static str {
         match (traps, objects) {
             (false, false) => pick(

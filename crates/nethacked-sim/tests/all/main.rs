@@ -192,6 +192,8 @@ mod m8b_starts_tests;
 mod m8b_travel_menu_tests;
 mod m8b_walk_tests;
 mod m8b_wish_history_tests;
+mod m8c_memory_tests;
+mod m8c_mode_tests;
 mod makemon_tests;
 mod map_object_tests;
 mod mattackm_tests;

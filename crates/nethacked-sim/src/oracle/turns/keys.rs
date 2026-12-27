@@ -34,23 +34,6 @@ pub(super) fn is_prefix(key: &str) -> bool {
     ["m", "F", "G", "g"].contains(&key) || key.len() == 1 && key.as_bytes()[0].is_ascii_digit()
 }
 
-/// The commands of the driver, not of the hero: the world takes the lines.
-pub(super) fn is_setup(cmd: &str) -> bool {
-    // ^F is the debug mode's map of the level
-    [
-        "mkmon ",
-        "monset ",
-        "set ",
-        "maketrap ",
-        "jump ",
-        "hungry ",
-        "alone",
-        "key ^F",
-    ]
-    .iter()
-    .any(|p| cmd.starts_with(p))
-}
-
 pub(super) fn is_answer(cmd: &str) -> bool {
     // an empty line is one without a space after it; Return ends a `--More--`
     cmd == "line"
@@ -68,6 +51,8 @@ pub(super) enum Command {
     Look,
     /// Nothing for the engine to do: a key that only asked, or closed a window.
     Inventory,
+    /// The answers to a question that waits, asked before the first command.
+    Answers,
     /// Escape: she gave the command up, and `^A` has none to repeat.
     Escape,
     /// `i` (C `ddoinv`): a window and no time.
@@ -166,16 +151,20 @@ pub(super) fn asked_replies(group: &[String]) -> Vec<String> {
             .any(|p| g.starts_with(p));
         answers || *g == "line" || by_row && g.starts_with("pickrow ")
     });
-    answers.skip(object + invoke).cloned().collect()
+    let answers: Vec<String> = answers.cloned().collect();
+    // a wand with no direction, whose wish or name comes next
+    let line = object == 2 && answers.get(1).is_some_and(|a| a.starts_with("line "));
+    answers[(object + invoke - usize::from(line)).min(answers.len())..].to_vec()
 }
 
 /// A group with no key: a prefix that nothing followed does nothing, nor do the answers
 /// that C read before the first command ("Reroll this character?").
 // C: cmd.c rhack reads a prefix and waits for the key it is for
-fn no_key(prefix: &str, count: u32, answers: &[&str]) -> Result<(Command, u32), String> {
+fn no_key(prefix: &str, n: u32, answers: &[&str], asks: bool) -> Result<(Command, u32), String> {
     match prefix {
         "" if answers.is_empty() => Err("no key".into()),
-        _ => Ok((Command::Inventory, count)),
+        "" if asks => Ok((Command::Answers, n)), // C: options.c ask_do_tutorial
+        _ => Ok((Command::Inventory, n)),
     }
 }
 
@@ -195,7 +184,7 @@ fn action_of(
         _ => ("", &rest[..]),
     };
     let Some(&key) = rest.last() else {
-        return no_key(prefix, count, answers);
+        return no_key(prefix, count, answers, world.pending.is_some());
     };
     if let Some(command) = after_m(prefix, key) {
         return Ok((command, count));

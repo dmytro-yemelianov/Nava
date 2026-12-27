@@ -1,6 +1,7 @@
 //! The lines of the pages (C's windows), compared line by line as the
 //! messages are: a `Page` event is its title, if it has one, and its lines.
 
+use crate::world::SimulationWorld;
 use std::borrow::Cow;
 
 use nethacked_i18n::{Locale, Messages};
@@ -25,9 +26,8 @@ pub(super) const ATTRIBUTES: &str = "'s attributes:";
 const POSSESSIONS: &str = " possessions:";
 
 /// Whether the lines of a `win` (not a `menu`) window of this command are a
-/// page's: the other windows are the frontend's. The scenes of the end alone (`ends`) compare
-/// C's overview, a menu: no line of another trace tells of the levels she left before it.
-pub(super) fn shows_a_page(group: &[String], menu: bool, ends: bool) -> bool {
+/// page's: the other windows are the frontend's. C's overview is a menu.
+fn shows_a_page(group: &[String], menu: bool) -> bool {
     let commands = [
         "ext chat", // the Oracle's major consultation
         "ext chronicle",
@@ -42,8 +42,23 @@ pub(super) fn shows_a_page(group: &[String], menu: bool, ends: bool) -> bool {
         "key ^V",          // the text of the quest's level
         "key ^W",          // the lines of a quest artifact she wishes for
     ];
-    let overview = ends && group.iter().any(|g| g == "ext overview");
-    overview || !menu && group.iter().any(|g| commands.contains(&g.as_str()))
+    if menu {
+        return group.iter().any(|g| g == "ext overview"); // the engine shows it as a page
+    }
+    group.iter().any(|g| commands.contains(&g.as_str()))
+}
+
+/// Whether a window's line of this command is compared. The overview is a menu of C's, of levels
+/// that only the start of an end scene tells.
+pub(super) fn is_shown(
+    group: &[String],
+    menu: bool,
+    ends: bool,
+    world: Option<&SimulationWorld>,
+) -> bool {
+    let knows = |w: &SimulationWorld| w.find_mapseen(w.u_uz()).is_some();
+    let levels = !menu || ends || world.is_some_and(knows);
+    levels && shows_a_page(group, menu) || ends && shows_a_page(group, true)
 }
 
 /// Whether it is the first line of the window of `help_dir`.

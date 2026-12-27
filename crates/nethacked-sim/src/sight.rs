@@ -101,6 +101,12 @@ impl SimulationWorld {
         }
     }
 
+    /// The squares in sight, and those with a clear path to them, of [`Self::view`].
+    pub(crate) fn view_squares(&self) -> (Squares, Squares) {
+        let view = self.view();
+        (view.cansee, view.couldsee)
+    }
+
     /// The squares in sight and the monsters the hero spots (C `cansee`,
     /// `canspotmon`), as the map shows them: C has done a recalculation that
     /// is due before it waits for a command.

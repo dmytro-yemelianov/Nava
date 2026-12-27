@@ -33,13 +33,16 @@ mod setup;
 mod way_keys;
 use keys::{
     answers_after, asked_replies, cursor_moved, cursor_reply, group_action, is_answer, is_prefix,
-    is_setup, picked, travel_action, travel_picking, Command,
+    picked, travel_action, travel_picking, Command,
 };
 use look_keys::{asks_where_to_look, describe_passed, draw_for_look, looks, pick_key, place_of};
-use pages::{compared, helps_to_a_direction, shows_a_page, shows_a_passage, ATTRIBUTES};
+use pages::{compared, helps_to_a_direction, shows_a_passage, ATTRIBUTES};
 use play::play;
 pub use report::{Ending, TurnDiff, TurnReport};
-use setup::{as_she_was_told, ends_at_die, is_jump, jump, looked, rerolled, set_up};
+use setup::{
+    as_she_was_told, ends_at_die, in_tutorial, is_jump, is_setup, jump, looked, rerolled, set_up,
+    with_all_sets,
+};
 use way_keys::after_prefixes;
 
 /// The lines after which C reads the cursor's keys.
@@ -183,7 +186,8 @@ impl Turns<'_> {
         let line = line.trim_end();
         self.enlightened |= menu && line.ends_with(ATTRIBUTES) || helps_to_a_direction(line);
         let novel = self.draws.last().is_some_and(|d| shows_a_passage(&d.site));
-        let page = shows_a_page(&self.group, menu, self.ending.is_some());
+        let world = self.actual.as_ref();
+        let page = pages::is_shown(&self.group, menu, self.ending.is_some(), world);
         let shown = self.enlightened || novel || page;
         if !self.touched.outlived && shown && compared(line) {
             self.msgs.push(line.to_string());
@@ -257,7 +261,8 @@ impl Turns<'_> {
             let group = with_all_sets(&mut self.sets, group);
             self.touched = Touched::default();
             self.words.clear();
-            set_up(&self.exp.world, &group, draws)
+            let there = in_tutorial(self.actual.take());
+            set_up(there.as_ref().unwrap_or(&self.exp.world), &group, draws)
         });
     }
 
@@ -488,13 +493,4 @@ impl Turns<'_> {
         self.group.push(c.to_owned());
         true
     }
-}
-
-/// The lines of the driver, with every `set` since the last command, which
-/// `sets` keeps: the world is made anew for each group.
-fn with_all_sets(sets: &mut Vec<String>, group: Vec<String>) -> Vec<String> {
-    let (new, mut group): (Vec<_>, Vec<_>) = group.into_iter().partition(|g| g.starts_with("set "));
-    sets.extend(new);
-    group.extend(sets.iter().cloned());
-    group
 }

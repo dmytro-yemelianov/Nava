@@ -14,6 +14,7 @@ use nethacked_types::{Alignment, Coord, Locale, TrapType};
 use super::ObjGlyph;
 use crate::makemon::STRAT_WAITMASK;
 use crate::mdeath::sticks;
+use crate::memory::played_otyp;
 use crate::mturn::swap::tame;
 use crate::sight::{
     MONSEEN_DETECT, MONSEEN_INFRAVIS, MONSEEN_NORMAL, MONSEEN_SEEINVIS, MONSEEN_TELEPAT,
@@ -45,8 +46,8 @@ impl SimulationWorld {
                 && sym == look)
                 .then_some((MApType::Furniture, look)),
             Shown::Posed(Posed::Object { otyp, .. }) => (m.mon.m_ap_type == MApType::Object
-                && otyp == look)
-                .then_some((MApType::Object, look)),
+                && otyp == played_otyp(look))
+            .then_some((MApType::Object, otyp)),
             Shown::Monster(Some(_)) => Some((MApType::Monster, look)),
             _ => None,
         }
@@ -115,7 +116,7 @@ impl SimulationWorld {
     /// at `at`, and how the hero perceives it ("" by sight alone). She
     /// learns the trap that holds a monster she sees.
     // not modelled: `coyotename`, a coyote's mock Latin name (C `coynames`,
-    // not extracted); `iflags.save_uswallow` (M8)
+    // not extracted)
     // C: pager.c look_at_monster
     pub fn look_at_monster(&mut self, mon: ActorId, at: Coord) -> (String, String) {
         let accurate = !self.hallucination();
@@ -160,7 +161,8 @@ impl SimulationWorld {
         }
         let def = self.ruleset.monster_for_actor(&self.arena.actors[mon]);
         let sticky = self.hero.upolyd() && self.youmonst_data().is_some_and(sticks);
-        Some(match self.plight.uswallow {
+        let swallowed = self.plight.uswallow || self.plight.save_uswallow; // monster detection
+        Some(match swallowed {
             true if def.is_some_and(digests) => Held::Swallowing,
             true => Held::Engulfing,
             false if sticky => Held::BeingHeld,
@@ -206,8 +208,10 @@ impl SimulationWorld {
             MApType::Object if self.hallucination() => {
                 return Some(Hidden::Mimicking(self.imagined_disguise(at)))
             }
-            // not modelled: "something" for an object mimic on a square not
-            // remembered as an object, to a hero who sees the truth (M8c)
+            // C's remembered glyph, which is no object
+            MApType::Object if !self.remembers_an_object(at) => {
+                return Some(Hidden::Mimicking(Messages::something(self.locale).into()))
+            }
             MApType::Furniture | MApType::Object => {
                 return Some(Hidden::Mimicking(self.disguise(mon)))
             }
@@ -249,6 +253,13 @@ impl SimulationWorld {
             Some(glyph) => self.name_from_map(glyph, at),
             None => Messages::something(self.locale).into(),
         }
+    }
+
+    /// The hero remembers an object at `at`, or what played one there.
+    // C: glyph_is_object of `levl[x][y].glyph` (display.h)
+    fn remembers_an_object(&self, at: Coord) -> bool {
+        let saw = self.level.last_seen.get(&at);
+        saw.is_some_and(|saw| saw.object.is_some())
     }
 
     /// The simple name of the object the hero remembers at `at`, made for

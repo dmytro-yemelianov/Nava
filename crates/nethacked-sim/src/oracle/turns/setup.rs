@@ -6,7 +6,7 @@ use nethacked_data::{props::Prop, MonsterSpeciesId};
 use std::panic::{catch_unwind, AssertUnwindSafe};
 
 use nethacked_core::NORMAL_SPEED;
-use nethacked_types::{Coord, Tile};
+use nethacked_types::{Coord, Tile, TrapType};
 
 use super::super::deeds;
 use super::super::{Trace, TraceEvent};
@@ -60,6 +60,24 @@ pub(super) fn as_she_was_told(w: &mut SimulationWorld) {
     }
 }
 
+/// The commands of the driver, not of the hero: the world takes the lines.
+pub(super) fn is_setup(cmd: &str) -> bool {
+    // ^F is the debug mode's map of the level
+    [
+        "mkmon ",
+        "monset ",
+        "set ",
+        "maketrap ",
+        "hungry ",
+        "alone",
+        "beside portal",
+        "jump ",
+        "key ^F",
+    ]
+    .iter()
+    .any(|p| cmd.starts_with(p))
+}
+
 /// Whether the log ends at the "Die?" of debug mode: nothing of C's
 /// `really_done` is in it.
 // C: end.c done
@@ -86,6 +104,10 @@ pub(super) fn set_up(exp: &SimulationWorld, group: &[String], draws: Vec<Draw>) 
     for line in group.iter().filter_map(|g| g.strip_prefix("mkmon ")) {
         mkmon(&mut w, line, &mut draws);
     }
+    let mut there = group.iter().filter_map(|g| staged_at(&w, g));
+    if let Some(at) = there.next_back() {
+        stand_at(&mut w, at);
+    }
     for line in group.iter().filter_map(|g| g.strip_prefix("set hatch ")) {
         set_hatch(&mut w, line);
     }
@@ -95,27 +117,61 @@ pub(super) fn set_up(exp: &SimulationWorld, group: &[String], draws: Vec<Draw>) 
     w
 }
 
+/// The lines of the driver, with every `set` since the last command, which
+/// `sets` keeps: the world is made anew for each group.
+pub(super) fn with_all_sets(sets: &mut Vec<String>, group: Vec<String>) -> Vec<String> {
+    let (new, mut group): (Vec<_>, Vec<_>) = group.into_iter().partition(|g| g.starts_with("set "));
+    sets.extend(new);
+    group.extend(sets.iter().cloned());
+    group
+}
+
 /// Whether the group is `jump X Y`.
 pub(super) fn is_jump(group: &[String]) -> bool {
     group.iter().all(|g| g.starts_with("jump "))
 }
 
-/// `jump X Y`: the driver puts her there; a monster in her way goes and rock becomes floor
-/// (scripts/oracle/oraclestate.h). C tells of it only after the next command.
+/// `jump X Y` in the world that goes on: C tells of it only after the next command.
 pub(super) fn jump(w: &mut SimulationWorld, group: &[String]) {
-    let mut events = Vec::new();
-    for xy in group.iter().filter_map(|g| g.strip_prefix("jump ")) {
-        let (x, y) = xy.split_once(' ').expect("jump X Y");
-        let [x, y] = [x, y].map(|n| n.parse().expect("a coordinate"));
-        let at = Coord::new_unchecked(x, y);
-        if let Some(mon) = w.m_at(at) {
-            w.mongone(mon, &mut events);
-        }
-        if !accessible_at(w.level.get_tile(at)) {
-            w.level.set_tile(at, Tile::Room);
-        }
-        w.teleds_by(at, Teleds::NO_FLAGS, &mut events);
+    for at in group
+        .iter()
+        .filter_map(|g| staged_at(w, g))
+        .collect::<Vec<_>>()
+    {
+        stand_at(w, at);
     }
+}
+
+/// The driver puts her there: a monster in her way goes, a wall becomes a floor and loses
+/// the bits of `wall_info`.
+// C: scripts/oracle/oraclestate.h oracle_stage
+fn stand_at(w: &mut SimulationWorld, at: Coord) {
+    if let Some(mon) = w.m_at(at) {
+        w.mongone(mon, &mut Vec::new());
+    }
+    if !accessible_at(w.level.get_tile(at)) {
+        w.level.set_tile(at, Tile::Room);
+        let sq = w.level.sq.entry(at).or_default();
+        (sq.nondiggable, sq.nonpasswall) = (false, false);
+    }
+    w.teleds_by(at, Teleds::NO_FLAGS, &mut Vec::new());
+}
+
+/// `beside portal`: the square west of the magic portal; `jump X Y`: that one.
+// C: scripts/oracle/oraclestate.h oracle_stage
+fn staged_at(w: &SimulationWorld, line: &str) -> Option<Coord> {
+    if let Some((x, y)) = line.strip_prefix("jump ").and_then(|at| at.split_once(' ')) {
+        return Some(Coord::new_unchecked(x.parse().ok()?, y.parse().ok()?));
+    }
+    let mut traps = w.level.traps.iter().filter(|_| line == "beside portal");
+    let portal = traps.find(|(_, trap)| trap.trap_type == TrapType::MagicPortal);
+    portal.map(|(at, _)| Coord::new_unchecked(at.x - 1, at.y))
+}
+
+/// The world `there` of a hero in the tutorial: what is put aside and the scripts' part of it
+/// are in no line of the trace, whose `exp` a command of the driver is given to otherwise.
+pub(super) fn in_tutorial(there: Option<SimulationWorld>) -> Option<SimulationWorld> {
+    there.filter(|w| w.progress.tutorial.aside.is_some())
 }
 
 /// The new hero made again for each "yes", of C's draws: no line of the trace tells her
@@ -178,6 +234,13 @@ fn set_state(w: &mut SimulationWorld, line: &str) {
     let Some((state, turns)) = line.split_once(' ') else {
         return;
     };
+    if state == "hunger" {
+        w.player_nutrition = turns.parse().unwrap_or(w.player_nutrition);
+        w.newuhs(false, &mut Vec::new());
+        // C `parse()`: the key of the next command sets `multi`, so that a faint ends here
+        w.hero.afflictions.transient.helpless = 0;
+        return;
+    }
     let turns = turns.parse().unwrap_or(0);
     let timers = &mut w.hero.afflictions.transient;
     match state {
