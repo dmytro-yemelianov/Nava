@@ -1,6 +1,7 @@
 ; w2-start-pauper-wizard: a pauper wizard knows no spell of the book
 @want level 1 female human Wizard[\s\S]*You are without possessions
 @options pauper
+@turns
 @log start
 @lua -
 @timeout 60

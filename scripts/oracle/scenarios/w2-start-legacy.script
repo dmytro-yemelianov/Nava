@@ -1,6 +1,7 @@
 ; w2-start-legacy: the legend of the game
 @want ^win It is written in the Book of Odin
 @options legacy
+@turns
 @log start
 @lua -
 @timeout 60
