@@ -10,12 +10,12 @@ Missing calls: observable (the callee or what it calls draws, prints or asks, so
 
 | Milestone of the file | Functions | Ported | Unported | Unported C lines | Missing calls: observable | silent |
 |---|---:|---:|---:|---:|---:|---:|
-| done | 3222 | 2748 | 474 | 13,057 | 165 | 763 |
+| done | 3222 | 2748 | 474 | 13,057 | 164 | 763 |
 | M6b | 338 | 320 | 18 | 541 | 1 | 59 |
 | M6c | 72 | 69 | 3 | 79 | 0 | 28 |
 | M8 | 214 | 111 | 103 | 4,171 | 18 | 52 |
 | ui | 1234 | 235 | 999 | 27,672 | 23 | 95 |
-| **all** | 5080 | 3483 | 1597 | 45,520 | 207 | 997 |
+| **all** | 5080 | 3483 | 1597 | 45,520 | 206 | 997 |
 
 ## The plan's tree (M8b)
 
@@ -891,7 +891,7 @@ Silent calls are in italics.
 | teleport.c `teleok` | *`t_at`* |
 | timeout.c `begin_burn` | *`arti_light_radius`*, *`candle_light_range`*, *`get_obj_location`* |
 | timeout.c `cleanup_burn` | *`del_light_source`*, `xname` |
-| timeout.c `end_burn` | *`del_light_source`*, `xname` |
+| timeout.c `end_burn` | *`del_light_source`* |
 | timeout.c `learn_egg_type` | *`little_to_big`* |
 | timeout.c `levitation_dialogue` | *`is_pool_or_lava`*, *`on_level`* |
 | timeout.c `nh_timeout` | *`carrying`*, *`find_delayed_killer`*, `useup` |
