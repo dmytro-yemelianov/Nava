@@ -345,3 +345,44 @@ fn gold_is_among_the_things_to_drop_and_to_throw() {
     assert_eq!(said, ["You can only throw one at a time."]);
     assert!(asked(&thrown).starts_with("What do you want to throw? [$"));
 }
+
+/// A hero who wields a halberd in reach of a newt, with arrows, a bow and `autoquiver`.
+fn halberdier() -> (SimulationWorld, [ItemId; 2]) {
+    let mut w = hero();
+    w.set_option("autoquiver");
+    let halberd = known(&mut w, K::HALBERD, Buc::Uncursed, 0);
+    let arrows = known(&mut w, K::ARROW, Buc::Uncursed, 0);
+    w.arena.items[arrows].quantity = 6;
+    known(&mut w, K::BOW, Buc::Uncursed, 0);
+    w.setworn(Some(halberd), WornMask::W_WEP);
+    w.spawn_monster_by_name("newt", Coord::new_unchecked(12, 5));
+    (w, [halberd, arrows])
+}
+
+// GR36-12. C: dothrow.c dofire: the polearm is tested once the quiver is filled
+#[test]
+fn f_that_fills_the_quiver_applies_the_polearm() {
+    let (w, [halberd, arrows]) = halberdier();
+    // and so does the row of quivered arrows, which asks no way
+    let mut quivered = w.clone();
+    quivered.setworn(Some(arrows), WornMask::W_QUIVER);
+    let said = deed(&mut quivered, arrows, "Throw one of these");
+    assert_eq!(asked(&quivered), "");
+    assert!(said.iter().any(|l| l.contains("the newt")), "{said:?}");
+    let refill = ActionAst::FireRefill {
+        item: arrows,
+        count: 0,
+        shotlimit: None,
+        dir: None,
+    };
+    for action in [ActionAst::Fire(Direction::East), refill] {
+        let mut w = w.clone();
+        let turn = w.scheduler.turn;
+        let said = act(&mut w, action);
+        assert!(said[0].starts_with("You ready: "), "{said:?}");
+        assert!(said[1..].iter().any(|l| l.contains("the newt")), "{said:?}");
+        assert_eq!((w.uwep(), w.uquiver()), (Some(halberd), Some(arrows)));
+        assert_eq!(w.arena.items[arrows].quantity, 6, "none is thrown");
+        assert_eq!(w.scheduler.turn, turn + 1);
+    }
+}

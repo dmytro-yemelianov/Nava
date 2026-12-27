@@ -181,14 +181,7 @@ impl SimulationWorld {
         if !self.ok_to_throw(&mut events) {
             return events;
         }
-        if let Some(uwep) = self.fire_applies() {
-            let took = match self.otyp(uwep) {
-                Some(K::BULLWHIP) => self.use_whip(uwep, &mut events),
-                _ => self.use_pole(uwep, true, &mut events),
-            };
-            if took {
-                self.scheduler.hero_act(NORMAL_SPEED);
-            }
+        if self.fire_applied(&mut events) {
             return events;
         }
         let returns = self.uwep().is_some_and(|w| self.throw_and_return(w));
@@ -197,6 +190,10 @@ impl SimulationWorld {
         if !thrown_as_is && self.uquiver().is_none() {
             if self.options.autoquiver {
                 self.autoquiver(&mut events);
+                // with ammunition quivered the polearm may be the thing to use
+                if self.fire_applied(&mut events) {
+                    return events;
+                }
             } else if self.fireassist(dir).is_none() {
                 say(&mut events, Messages::have_no_ammunition(self.locale));
             }
@@ -214,9 +211,27 @@ impl SimulationWorld {
         events
     }
 
+    /// `f` applies the polearm or the whip in her hands ([`Self::fire_applies`]), and does no
+    /// more.
+    // C: part of dothrow.c dofire
+    fn fire_applied(&mut self, events: &mut Vec<GameEvent>) -> bool {
+        let Some(uwep) = self.fire_applies() else {
+            return false;
+        };
+        let took = match self.otyp(uwep) {
+            Some(K::BULLWHIP) => self.use_whip(uwep, events),
+            _ => self.use_pole(uwep, true, events),
+        };
+        if took {
+            self.scheduler.hero_act(NORMAL_SPEED);
+        }
+        true
+    }
+
     /// `f` with nothing quivered, from C `dofire`'s refill on:
     /// `doquiver_core("fire")` readies `count` of the carried `item` (0:
-    /// the whole stack) with C's "You ready:" line; then fire-assist, when
+    /// the whole stack) with C's "You ready:" line; then the polearm in her hands
+    /// strikes who it reaches, and that is all; else fire-assist, when
     /// it has a plan, ends this `f` (A2 sends its steps), else `throw_obj`
     /// throws the quiver toward `dir` (`None`: the direction was
     /// cancelled). One command, so it takes one move when either part
@@ -237,6 +252,10 @@ impl SimulationWorld {
         }
         let pick = self.fire_pick(item, count);
         let res = self.doquiver_core("fire", pick, &mut events);
+        // C returns what use_pole does: the time of the refill is not counted
+        if self.uquiver().is_some() && self.fire_applied(&mut events) {
+            return events;
+        }
         // C obj = uquiver: nothing readied ends `f`, and so does a plan of
         // fire-assist's (it queues its steps and returns res)
         let altres = match self.uquiver() {
