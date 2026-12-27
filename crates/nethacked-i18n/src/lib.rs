@@ -39,6 +39,7 @@ mod status;
 mod weapon_prompts;
 mod weapons;
 mod wish;
+pub mod words;
 mod worn_menus;
 
 pub use counts::{currency, hallucinated_currency, CURRENCIES};
