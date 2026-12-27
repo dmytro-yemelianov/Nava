@@ -113,14 +113,15 @@ impl SimulationWorld {
                 self.liquid_line(LiquidLine::StartFlying, events);
             }
         }
-        // not modelled: classify_terrain, the status line's terrain of the
-        // option `terrainstatus`, off by default (M8)
+        // decided: C updates classify_terrain, the status line's terrain of the option
+        // `terrainstatus`, off by default: the frontends draw the status line at every step
     }
 
     /// C `pooleffects(newspot)`: the hero leaves the water, or enters water
     /// or lava. `newspot` when she just came there. True to skip the rest of
     /// `spoteffects`.
-    // not modelled: docrt, the frontends draw each step (M8)
+    // decided: C draws docrt, the frontends draw each step: the frontends draw the screen from the
+    // world at each step
     // C: hack.c pooleffects
     pub(crate) fn pooleffects(&mut self, newspot: bool, events: &mut Vec<GameEvent>) -> bool {
         let here = self.hero_coord();

@@ -161,7 +161,7 @@ impl SimulationWorld {
 
     /// C `revive_corpse`'s `OBJ_BURIED`: a zombie digs a pit from below; C
     /// calls the others `impossible`.
-    // not modelled: Soundeffect (M8)
+    // decided: C plays Soundeffect: the engine has no sound library
     // C: do.c revive_corpse
     fn revived_from_the_ground(
         &mut self,

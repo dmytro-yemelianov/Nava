@@ -115,11 +115,12 @@ pub fn lspo_reset_level(
 ) -> Ret {
     let hero = world.hero_coord();
     let _wtower = world.In_W_tower(hero.x as i32, hero.y as i32, world.u_uz());
-    // not modelled: iflags.lua_testing, which only silences an impossible of lspo_object (M8)
+    // decided: C reports iflags.lua_testing, which only silences an impossible of lspo_object: a
+    // check of C's own code, for its developers
     world.making_mut().coder = None;
     world.create_des_coder();
-    // not modelled: makemap_prepost(TRUE, wtower), wizard mode's new level: who and what was on
-    // the old one stays (M8)
+    // decided: C has makemap_prepost(TRUE, wtower), wizard mode's new level: who and what was on
+    // the old one stays: a tool of C's developers
     world.in_mklev = true;
     world.oinit(); // assign level dependent obj probabilities
     world.clear_level_structures();
@@ -143,7 +144,7 @@ pub fn lspo_finalize_level(
             world.fill_special_room(i, events);
         }
     });
-    // not modelled: makemap_prepost(FALSE, wtower), wizard mode's new level: the hero is put on
-    // it, and its message is told (M8)
+    // decided: C has makemap_prepost(FALSE, wtower), wizard mode's new level: the hero is put on
+    // it, and its message is told: a tool of C's developers
     Ok(Vec::new())
 }

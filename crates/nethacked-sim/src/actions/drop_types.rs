@@ -14,7 +14,7 @@ use crate::world::{say, SimulationWorld};
 
 impl SimulationWorld {
     /// `D`: asks what kinds of things to drop, then what things.
-    // not modelled: the other styles of `menustyle` (M8)
+    // decided: C has the other styles of `menustyle`: the engine has the default menu style alone
     // C: do.c doddrop, menu_drop
     pub(crate) fn doddrop(&mut self, events: &mut Vec<GameEvent>) {
         let pack = self.menu_pack();

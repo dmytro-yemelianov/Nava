@@ -19,7 +19,7 @@ use crate::world::{say, SimulationWorld};
 impl SimulationWorld {
     /// C `shk_chat(shkp)`: the hero #chats with a shopkeeper: of his bill, her debt or
     /// credit, his mood, his business.
-    // not modelled: SetVoice (M8)
+    // decided: C calls SetVoice: the engine has no sound library
     // C: shk.c shk_chat
     pub fn shk_chat(&mut self, shkp: ActorId, events: &mut Vec<GameEvent>) {
         let loc = self.locale;
@@ -123,7 +123,7 @@ impl SimulationWorld {
     /// C `price_quote(first_obj)`: the keeper quotes the price of the goods the hero
     /// looks at, from `first_obj` on along its square: one aloud, more in a list (C's
     /// window, here lines of the log).
-    // not modelled: SetVoice (M8)
+    // decided: C calls SetVoice: the engine has no sound library
     // C: shk.c price_quote
     pub fn price_quote(&mut self, first_obj: ItemId, events: &mut Vec<GameEvent>) {
         let rmno = self.inside_shop(self.hero_coord());
@@ -261,7 +261,7 @@ impl SimulationWorld {
 
     /// C `getcad(shkp, dmgstr, x, y, uinshp, animal, pursue)`: the keeper's outcry at the
     /// damage `dmgstr` done to his shop at `at`, and his pursuit.
-    // not modelled: SetVoice (M8)
+    // decided: C calls SetVoice: the engine has no sound library
     // C: shk.c getcad
     #[allow(clippy::too_many_arguments)]
     pub fn getcad(

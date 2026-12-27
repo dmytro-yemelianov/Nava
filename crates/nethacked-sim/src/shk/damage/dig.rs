@@ -42,7 +42,7 @@ impl SimulationWorld {
         let lang = self.shk_lang(shkp);
         if !fall {
             if lang == Lang::Speaks && !self.deaf() && !self.muteshk(shkp) {
-                // not modelled: SetVoice (M8)
+                // decided: C calls SetVoice: the engine has no sound library
                 let pit = self.plight.utraptype == UTrapType::Pit;
                 let female = self.flags_female();
                 say(
@@ -126,7 +126,7 @@ impl SimulationWorld {
 
     /// C `watch_dig(mtmp, x, y, zap)`: a watchman who sees the hero damage a door or a wall
     /// of the town at `at`; `None` looks for one. `zap`: with a wand or a spell of digging.
-    // not modelled: SetVoice (M8)
+    // decided: C calls SetVoice: the engine has no sound library
     // C: dig.c watch_dig
     pub fn watch_dig(
         &mut self,

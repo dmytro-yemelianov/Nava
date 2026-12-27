@@ -90,7 +90,8 @@ impl SimulationWorld {
     ) {
         if self.role_id == Some(RoleId::Healer) {
             if !self.deaf() && self.scheduler.turn % 5 == 0 {
-                // not modelled: SetVoice(magr, 0, 80, 0), a voice (M8)
+                // decided: C calls SetVoice(magr, 0, 80, 0), a voice: the engine has no sound
+                // library
                 say(events, Messages::doc_cooperate(self.locale));
             }
             mhm.damage = 0;

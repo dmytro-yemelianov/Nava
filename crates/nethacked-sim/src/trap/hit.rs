@@ -208,7 +208,7 @@ impl SimulationWorld {
     pub(crate) fn b_trapped(&mut self, item: &str, bodypart: bool, events: &mut Vec<GameEvent>) {
         let lvl = self.hero_level_difficulty();
         let dmg = self.rnd((5 + if lvl < 5 { lvl } else { 2 + lvl / 2 }) as u32) as i32;
-        // not modelled: Soundeffect(se_kaboom) (M8)
+        // decided: C plays Soundeffect(se_kaboom): the engine has no sound library
         say(events, &Messages::was_booby_trapped(item, self.locale));
         self.wake_nearby(false, events);
         let n = maybe_half_phys(dmg, self.half_physical_damage());

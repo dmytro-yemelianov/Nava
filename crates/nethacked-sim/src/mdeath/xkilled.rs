@@ -49,8 +49,8 @@ impl SimulationWorld {
 
     /// [`Self::xkilled`] with C's `iflags.sad_feeling` (`minliquid` sets it
     /// for a pet the hero does not see), said after the death.
-    // not modelled: the mail daemon's scroll of mail, its `mksobj_at`
-    // (mon.c:3579), as the engine has no mail (M8)
+    // decided: C does the mail daemon's scroll of mail, its `mksobj_at` (mon.c:3579): the engine
+    // has no mail
     // C: mon.c xkilled
     pub(crate) fn xkilled_as(
         &mut self,

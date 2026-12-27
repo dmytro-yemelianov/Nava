@@ -82,7 +82,8 @@ impl SimulationWorld {
             } else {
                 // unseen caster summoned seen critter(s)
                 let single = newseen == oldseen + 1;
-                // not modelled: Soundeffect(se_someone_summoning) (M8)
+                // decided: C plays Soundeffect(se_someone_summoning): the engine has no sound
+                // library
                 if !self.deaf() {
                     let you = self.you_hear().unwrap_or_default();
                     say(

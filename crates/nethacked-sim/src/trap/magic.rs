@@ -103,7 +103,8 @@ impl SimulationWorld {
         }
         // deafness effects
         let deafness = if !self.deaf() {
-            // not modelled: Soundeffect(se_deafening_roar_atmospheric) (M8)
+            // decided: C plays Soundeffect(se_deafening_roar_atmospheric): the engine has no sound
+            // library
             if let Some(you) = self.you_hear() {
                 say(events, &Messages::deafening_roar(Some(you), locale));
             }
@@ -125,7 +126,7 @@ impl SimulationWorld {
     // C: trap.c domagictrap
     fn magic_trap_invisible(&mut self, events: &mut Vec<GameEvent>) {
         let (locale, see_invis) = (self.locale, self.see_invisible());
-        // not modelled: Soundeffect(se_low_hum) (M8)
+        // decided: C plays Soundeffect(se_low_hum): the engine has no sound library
         if let Some(you) = self.you_hear() {
             say(events, &Messages::hear_low_hum(you, locale));
         }

@@ -149,8 +149,8 @@ impl SimulationWorld {
                 return at;
             }
         }
-        // not modelled: impossible("get_location:  can't find a place!"), which keeps the last
-        // square (interface, M8)
+        // decided: C reports impossible("get_location:  can't find a place!"), which keeps the last
+        // square: a check of C's own code, for its developers
         if humidity & NO_LOC_WARN != 0 {
             at = (-1, -1);
         }

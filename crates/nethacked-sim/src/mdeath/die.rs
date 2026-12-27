@@ -135,7 +135,7 @@ impl SimulationWorld {
         if self.is_quest_leader(self.arena.actors[mon].mon.m_id) {
             self.quest_state.leader_is_dead = true;
         }
-        // not modelled: the mail daemon's genocide (MAIL_STRUCTURES) (M8)
+        // decided: C does the mail daemon's genocide (MAIL_STRUCTURES): the engine has no mail
         if self.mon_data(mon).is_some_and(|d| d.glyph == 'K') {
             self.kop_returns(mon, events);
         }

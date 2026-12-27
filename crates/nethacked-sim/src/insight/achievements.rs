@@ -73,7 +73,7 @@ const DONE: [(u8, &str); 16] = [
 impl SimulationWorld {
     /// Her achievement `achidx`, negative for a rank gained as a woman; a
     /// second time it is not recorded. The end of the game writes no line.
-    // not modelled: SoundAchievement (M8c)
+    // decided: C plays SoundAchievement: the engine has no sound library
     // C: insight.c record_achievement
     pub fn record_achievement(&mut self, achidx: i8) {
         let number = achidx.unsigned_abs();

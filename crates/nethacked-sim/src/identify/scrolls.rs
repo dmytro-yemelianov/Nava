@@ -204,7 +204,7 @@ impl SimulationWorld {
 
     /// `seffect_mail`: `spe` 2 is a scroll written with a marker, 1 one from
     /// the bones or a wish.
-    // not modelled: readmail, the player's own mail (M8)
+    // decided: C does readmail, the player's own mail: the engine has no mail
     // C: read.c seffect_mail
     pub(crate) fn seffect_mail(&self, sobj: &ItemRecord, events: &mut Vec<GameEvent>) -> bool {
         let odd = sobj.obj.o_id % 2 == 1;
@@ -240,8 +240,8 @@ impl SimulationWorld {
     }
 
     /// C `map_redisplay()`.
-    // not modelled: docrt, under_water and under_ground, the map is drawn
-    // every step (M8)
+    // decided: C draws docrt, under_water and under_ground: the frontends draw the screen from the
+    // world at each step
     // C: detect.c map_redisplay
     pub(crate) fn map_redisplay(&mut self) {
         self.reconstrain_map();

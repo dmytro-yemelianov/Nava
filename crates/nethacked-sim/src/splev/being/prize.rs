@@ -77,10 +77,12 @@ impl SimulationWorld {
         let slot = match (mines, soko) {
             (true, _) => (&mut prize.mines_prize_oid, &mut prize.mines_prize_otyp),
             (_, true) => (&mut prize.soko_prize_oid, &mut prize.soko_prize_otyp),
-            // not modelled: impossible("create_object: unknown achievement") (interface, M8)
+            // decided: C reports impossible("create_object: unknown achievement"): a check of C's
+            // own code, for its developers
             _ => return,
         };
-        // not modelled: impossible("multiple prizes on %s level") (interface, M8)
+        // decided: C reports impossible("multiple prizes on %s level"): a check of C's own code,
+        // for its developers
         if *slot.0 == 0 {
             (*slot.0, *slot.1) = (oid, otyp);
             self.arena.items[otmp].obj.nomerge = true;

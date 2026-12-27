@@ -27,8 +27,8 @@ impl AgentSession {
     }
 }
 
-/// Not modelled: a retry after `ggetobj`, which only the other menu styles
-/// make (M8).
+/// decided: C has a retry after `ggetobj`, which only the other menu styles make: the engine has
+/// the default menu style alone
 // C: do_wear.c menu_remarm
 fn menu_remarm(w: &mut SimulationWorld, answers: &mut Answers) -> Arm {
     let loc = w.locale;

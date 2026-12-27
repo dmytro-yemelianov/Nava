@@ -81,7 +81,8 @@ fn only_int(lua: &State, args: &[Value]) -> Result<i64, Error> {
     }
 }
 
-// not modelled: the lines "Program in disorder!" and "Please report these messages" (interface, M8)
+// decided: C reports the lines "Program in disorder!" and "Please report these messages": a check
+// of C's own code, for its developers
 // C: nhlua.c nhl_impossible
 fn nhl_impossible(lua: &mut State, world: &mut SimulationWorld, args: Vec<Value>) -> Ret {
     let text = only_str(lua, &args)?;

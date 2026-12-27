@@ -136,7 +136,7 @@ impl SimulationWorld {
     }
 
     /// `do_break_wand`'s switch on the kind.
-    // not modelled: Soundeffect (M8)
+    // decided: C plays Soundeffect: the engine has no sound library
     // C: part of apply.c do_break_wand
     fn broken_wand_does(&mut self, obj: ItemId, otyp: K, events: &mut Vec<GameEvent>) -> Breaks {
         let spe = u32::try_from(self.arena.items[obj].enchantment).unwrap_or(0);
@@ -272,7 +272,7 @@ impl SimulationWorld {
     /// The broken wand's magic on who and what is at `at`: around her a
     /// monster first, so that undead turning does not raise an undead's corpse
     /// and then attack it; where she stands the objects first.
-    // not modelled: bot(), the status line is drawn every step (M8)
+    // decided: C updates bot(): the frontends draw the status line at every step
     // C: part of apply.c do_break_wand
     fn broken_wand_strikes(
         &mut self,

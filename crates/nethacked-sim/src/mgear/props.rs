@@ -201,7 +201,7 @@ impl SimulationWorld {
         if !on && self.is_usteed(mon) && self.otyp(obj) == Some(K::SADDLE) {
             self.dismount_steed(Dismount::Fell, events);
         }
-        // not modelled: newsym (M8): the map is drawn every step
+        // decided: C draws newsym: the frontends draw the screen from the world at each step
     }
 
     /// Whether `mon` wears something else than `obj` that confers `which`.

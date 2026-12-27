@@ -100,7 +100,7 @@ impl SimulationWorld {
 
     /// `makelevel`'s special room of the level (mklev.c:1347-1375), deeper down of more kinds,
     /// each made by `do_mkroom`.
-    // not modelled: wizard mode's SHOPTYPE (M8)
+    // decided: C has wizard mode's SHOPTYPE: a tool of C's developers
     // C: mklev.c makelevel
     pub(super) fn mk_special_room(
         &mut self,

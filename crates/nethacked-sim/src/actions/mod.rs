@@ -365,7 +365,8 @@ impl SimulationWorld {
         }
         self.exercise(Attr::Wis, true, events);
         self.feel_newsym(c, events);
-        // not modelled: the map redrawn without what lies on the trap (M8)
+        // decided: C draws the map redrawn without what lies on the trap: the frontends draw the
+        // screen from the world at each step
         let name = self.trapname(kind);
         say(events, &Messages::find_trap(&name, self.locale));
     }

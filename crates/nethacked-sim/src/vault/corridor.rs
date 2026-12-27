@@ -285,7 +285,8 @@ impl SimulationWorld {
     /// vault's squares.
     // C: vault.c move_gold
     pub(super) fn move_gold(&mut self, gold: ItemId, vroom: usize, events: &mut Vec<GameEvent>) {
-        // not modelled: newsym of the squares (display, M8)
+        // decided: C draws newsym of the squares: the frontends draw the screen from the world at
+        // each step
         let Some(r) = self.room_box(vroom) else {
             return;
         };

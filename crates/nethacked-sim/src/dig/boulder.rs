@@ -198,7 +198,7 @@ impl SimulationWorld {
     }
 
     /// `moverock_core`'s lines of the monster beyond the boulder.
-    // not modelled: Soundeffect (M8)
+    // decided: C plays Soundeffect: the engine has no sound library
     // C: hack.c moverock_core
     fn monster_behind(&mut self, p: &Push, mon: ActorId, events: &mut Vec<GameEvent>) {
         let locale = self.locale;

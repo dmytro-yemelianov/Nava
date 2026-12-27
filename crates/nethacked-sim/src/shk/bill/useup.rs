@@ -350,7 +350,7 @@ impl SimulationWorld {
         if let Some(bp) = bp.filter(|_| no_charge || outside) {
             let amount = self.bill_mut(shkp, bp).price;
             self.bill_dummy_object(obj_absorbed, events);
-            // not modelled: SetVoice (M8)
+            // decided: C calls SetVoice: the engine has no sound library
             let unit = self.currency(amount);
             let glob = self.glob_typename(obj_absorbed);
             let angry = self.shk_angry(shkp);

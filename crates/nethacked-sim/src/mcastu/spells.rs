@@ -138,7 +138,7 @@ impl SimulationWorld {
         if count == 0 {
             // nothing was created?
         } else if self.arena.actors[mtmp].mon.iswiz {
-            // not modelled: SetVoice (M8)
+            // decided: C calls SetVoice: the engine has no sound library
             say(events, Messages::destroy_the_thief(count != 1, self.locale));
         } else {
             // messages not quite right if plural monsters created but only
@@ -309,7 +309,7 @@ impl SimulationWorld {
     /// C `mcast_lightning(mtmp, dmg)` (mcastu.c:567).
     // C: mcastu.c mcast_lightning
     fn mcast_lightning(&mut self, mtmp: ActorId, events: &mut Vec<GameEvent>) -> i32 {
-        // not modelled: Soundeffect(se_bolt_of_lightning) (M8)
+        // decided: C plays Soundeffect(se_bolt_of_lightning): the engine has no sound library
         say(
             events,
             Messages::cast_line(CastLine::Lightning, self.locale),

@@ -71,8 +71,8 @@ impl SimulationWorld {
                 if r[x][y].doortable & XL_RIGHT != 0 {
                     self.roguecorr(&mut r, (x, y), XL_RIGHT, events);
                 }
-                // not modelled: impossible("left end of %d, %d never connected?") and
-                // the up end's (interface, M8)
+                // decided: C reports impossible("left end of %d, %d never connected?") and the up
+                // end's: a check of C's own code, for its developers
             }
         }
     }
@@ -155,8 +155,8 @@ impl SimulationWorld {
     ) {
         r[x][y].doortable &= !dir;
         let from = self.rogue_end(r, (x, y), dir, events);
-        // not modelled: impossible("down door from %d,%d going nowhere?"), and the right
-        // one's: miniwalk stays in the grid (interface, M8)
+        // decided: C reports impossible("down door from %d,%d going nowhere?"), and the right
+        // one's: miniwalk stays in the grid: a check of C's own code, for its developers
         let (x2, y2, back) = match dir {
             XL_DOWN => (x, y + 1, XL_UP),
             _ => (x + 1, y, XL_LEFT),
@@ -193,7 +193,8 @@ impl SimulationWorld {
             ),
             _ => ((left - 1, top + self.rn2(here.dy as u32) as i32), (-1, 0)),
         };
-        // not modelled: impossible("down: no wall at %d,%d?") and its like (interface, M8)
+        // decided: C reports impossible("down: no wall at %d,%d?") and its like: a check of C's own
+        // code, for its developers
         self.dodoor(at(door), here.nroom, events);
         self.doorway(at(door));
         (door.0 + out.0, door.1 + out.1)

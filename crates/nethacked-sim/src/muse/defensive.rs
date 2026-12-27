@@ -183,7 +183,7 @@ impl SimulationWorld {
             let bugle = self.doname_observe(obj);
             say(events, &Messages::mon_plays(&view, &bugle, self.locale));
         } else if !self.deaf() && self.you_hear().is_some() {
-            // not modelled: Soundeffect (M8)
+            // decided: C plays Soundeffect: the engine has no sound library
             let how = self.hearing();
             say(events, &Messages::you_hear_reveille(how, self.locale));
         }

@@ -241,8 +241,8 @@ impl SimulationWorld {
 
     /// The end of a run or of travel: C's `context.run` and, with `and_travel`, its
     /// `travel`, `travel1` and `mv`; the travel map; a count left.
-    // not modelled: the status line's time and terrain (`time_botl`, `classify_terrain`)
-    // (M8)
+    // decided: C updates the status line's time and terrain (`time_botl`, `classify_terrain`): the
+    // frontends draw the status line at every step
     // C: hack.c end_running
     pub fn end_running(&mut self, and_travel: bool) {
         let ctx = &mut self.move_ctx;

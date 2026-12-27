@@ -17,7 +17,8 @@ impl SimulationWorld {
     /// C `flash_hits_mon(mtmp, otmp)`: the flash of `otmp`, which comes from
     /// the hero, shows a disguised monster, wakes a sleeping one or blinds it.
     /// 1 if that had an effect she noticed.
-    // not modelled: display_nhwindow, the pause after the message in the dark (M8)
+    // decided: C does display_nhwindow, the pause after the message in the dark: no frontend pauses
+    // inside a command
     // C: uhitm.c flash_hits_mon
     pub(crate) fn flash_hits_mon(
         &mut self,

@@ -191,8 +191,8 @@ impl SimulationWorld {
 
     /// C `set_ustuck(mon)`: who holds the hero; nobody also ends being
     /// engulfed.
-    // not modelled: the sanity check's `impossible` with its `mon_nam`, a
-    // debug option (M8)
+    // decided: C has the sanity check's `impossible` with its `mon_nam`, a debug option: a tool of
+    // C's developers
     // C: mon.c set_ustuck
     pub fn set_ustuck(&mut self, mon: Option<ActorId>) {
         self.plight.ustuck = mon;

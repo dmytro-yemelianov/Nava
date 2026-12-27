@@ -18,8 +18,8 @@ use crate::world::{say, SimulationWorld};
 impl SimulationWorld {
     /// C `gd_mv_monaway(grd, nx, ny)`: a monster on the guard's next square
     /// is sent away.
-    // not modelled: RLOC_ERR, an impossible() when it finds no place (the
-    // interface, M8)
+    // decided: C reports RLOC_ERR, an impossible() when it finds no place: a check of C's own code,
+    // for its developers
     // C: vault.c gd_mv_monaway
     pub(super) fn gd_mv_monaway(&mut self, grd: ActorId, n: Coord, events: &mut Vec<GameEvent>) {
         let Some(mtmp) = self.m_at(n).filter(|&m| m != grd) else {
@@ -34,7 +34,8 @@ impl SimulationWorld {
 
     /// C `gd_pick_corridor_gold(grd, goldx, goldy)`: the guard picks up the
     /// gold in his corridor, stepping to it (and back) if the hero sees it.
-    // not modelled: newsym of the squares (display, M8)
+    // decided: C draws newsym of the squares: the frontends draw the screen from the world at each
+    // step
     // C: vault.c gd_pick_corridor_gold
     pub(super) fn gd_pick_corridor_gold(
         &mut self,
@@ -48,8 +49,8 @@ impl SimulationWorld {
         if under_u {
             // Grab the gold from between the hero's feet.
             let Some(gold) = self.g_at(gold_at) else {
-                // not modelled: impossible("vault guard: no gold at hero's
-                // feet?") (the interface, M8)
+                // decided: C reports impossible("vault guard: no gold at hero's feet?"): a check of
+                // C's own code, for its developers
                 return;
             };
             // If guard is two or more steps away; bring him closer first.
@@ -117,7 +118,7 @@ impl SimulationWorld {
     /// C `gd_move_cleanup(grd, semi_dead, disappear_msg_seen)`: the guard,
     /// his work done, leaves the map for <0,0>, mends the vault and takes
     /// his corridor away as far as he can. 1: he moved, -2: he died.
-    // not modelled: debugpline2 (the interface, M8)
+    // decided: C has debugpline2: a tool of C's developers
     // C: vault.c gd_move_cleanup
     pub(super) fn gd_move_cleanup(
         &mut self,

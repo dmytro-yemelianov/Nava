@@ -66,7 +66,8 @@ impl SimulationWorld {
 
     /// The first part of C `gulpmu`, for a hero not yet swallowed: `Some`
     /// of what `gulpmu` answers when she is not, `None` when she is.
-    // not modelled: swallowed(1), newsym (M8)
+    // decided: C draws swallowed(1), newsym: the frontends draw the screen from the world at each
+    // step
     // C: part of mhitu.c gulpmu
     fn gulp_swallow(
         &mut self,

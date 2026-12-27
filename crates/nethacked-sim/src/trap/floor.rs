@@ -51,7 +51,7 @@ impl SimulationWorld {
     }
 
     /// C `trapeffect_sqky_board(mtmp, trap, trflags)`.
-    // not modelled: Soundeffect of the note (M8)
+    // decided: C plays Soundeffect of the note: the engine has no sound library
     // C: trap.c trapeffect_sqky_board
     pub(super) fn trapeffect_sqky_board(
         &mut self,
@@ -226,7 +226,7 @@ impl SimulationWorld {
             say(events, &line);
             self.seetrap(trap);
         } else if holds && bear {
-            // not modelled: Soundeffect(se_roar) (M8)
+            // decided: C plays Soundeffect(se_roar): the engine has no sound library
             if let Some(you) = self.you_hear() {
                 say(events, &Messages::hear_angry_bear(you, self.locale));
             }

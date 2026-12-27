@@ -104,7 +104,7 @@ impl SimulationWorld {
         let shk = self.shknam_cap(shkp);
         say(events, &Messages::shk_senses_presence(&shk, self.locale));
         if !self.deaf() && !self.muteshk(shkp) {
-            // not modelled: SetVoice (M8)
+            // decided: C calls SetVoice: the engine has no sound library
             say(events, Messages::shk_invisible_not_welcome(self.locale));
         } else {
             let (shk, he) = (self.shknam_cap(shkp), self.noit_pronoun(shkp, Pronoun::He));
@@ -113,7 +113,7 @@ impl SimulationWorld {
     }
 
     /// C `u_entered_shop`'s greeting of a shop of type `rt`, by the keeper's mood.
-    // not modelled: SetVoice (M8)
+    // decided: C calls SetVoice: the engine has no sound library
     // C: shk.c u_entered_shop
     fn shk_greets(&mut self, shkp: ActorId, rt: i32, events: &mut Vec<GameEvent>) {
         let (loc, plname, shtype) = (self.locale, self.plname(), Self::shtype_name(rt));
@@ -162,7 +162,7 @@ impl SimulationWorld {
 
     /// C `u_entered_shop`: a keeper bars the door to a hero with a digging tool or a
     /// steed, and gets an extra move to do it.
-    // not modelled: SetVoice (M8)
+    // decided: C calls SetVoice: the engine has no sound library
     // C: shk.c u_entered_shop
     fn shk_bars_tools(&mut self, shkp: ActorId, events: &mut Vec<GameEvent>) {
         let not_upset = !self.eshk(shkp).is_some_and(|e| e.surcharge);
@@ -285,7 +285,7 @@ impl SimulationWorld {
             // the hero is on the door: a reminder
             let not_upset = !e.surcharge;
             let line = if !self.deaf() && !self.muteshk(shkp) {
-                // not modelled: SetVoice (M8)
+                // decided: C calls SetVoice: the engine has no sound library
                 Messages::shk_pay_before_leaving(&self.plname(), not_upset, self.locale)
             } else {
                 Messages::shk_need_to_pay(&self.shknam_cap(shkp), not_upset, self.locale)
@@ -381,7 +381,7 @@ impl SimulationWorld {
             return;
         }
         let line = if !self.deaf() && !self.muteshk(shkp) {
-            // not modelled: SetVoice (M8)
+            // decided: C calls SetVoice: the engine has no sound library
             Messages::shk_sneaky_pick(self.cad(false), self.locale)
         } else {
             let eyes = self.mdat(shkp).is_some_and(haseyes);

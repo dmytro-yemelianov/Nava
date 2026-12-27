@@ -83,7 +83,8 @@ pub fn lspo_region(
         && !given.irregular
         && !given.arrival_room
         && !world.making_mut().in_mk_themerooms;
-    // not modelled: impossible("Too many rooms on new level!") (interface, M8)
+    // decided: C reports impossible("Too many rooms on new level!"): a check of C's own code, for
+    // its developers
     if room_not_needed || world.level.rooms.len() >= MAXNROFROOMS {
         #[rustfmt::skip]
         let area = SpRegion { x1, y1, x2, y2, rlit: lit.into(), ..SpRegion::default() };
@@ -93,7 +94,8 @@ pub fn lspo_region(
     let troom = world.add_region_room([x1, y1, x2, y2], lit, &given);
     let coder = world.coder_mut();
     if coder.n_subroom > 1 {
-        // not modelled: impossible("region as subroom") (interface, M8)
+        // decided: C reports impossible("region as subroom"): a check of C's own code, for its
+        // developers
         return Ok(Vec::new());
     }
     let n = coder.n_subroom as usize;

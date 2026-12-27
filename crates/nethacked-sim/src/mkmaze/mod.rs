@@ -30,7 +30,7 @@ impl SimulationWorld {
     // C: mkmaze.c makemaz
     pub fn makemaz(&mut self, s: &str, events: &mut Vec<GameEvent>) {
         let mut protofile = self.maze_protofile(s);
-        // not modelled: SPLEVTYPE, the variant that debug mode asks for (M8)
+        // decided: C has SPLEVTYPE, the variant that debug mode asks for: a tool of C's developers
         if !protofile.is_empty() {
             self.check_ransacked(&protofile);
             protofile.push_str(".lua"); // C LEV_EXT
