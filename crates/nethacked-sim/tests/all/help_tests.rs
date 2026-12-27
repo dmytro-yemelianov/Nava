@@ -108,12 +108,12 @@ fn the_version_draws_only_when_it_is_first_asked_for() {
     assert!(!draws(&mut w));
 }
 
-/// What this game lacks, and the commands of debug mode, are no command of a key.
-// C: pager.c dowhatdoes_core
+/// The stairs have no capital and no control key.
+// C: cmd.c reset_commands
 #[test]
-fn a_key_of_a_command_that_is_missing_does_nothing() {
+fn the_control_keys_of_the_stairs_signs_do_nothing() {
     let mut w = pack::hero();
-    for key in ["^^", "^\\", "!", "^Z", "^R", "|"] {
+    for key in ["^^", "^\\"] {
         let told = what_does(&mut w, key);
         assert!(told.starts_with("No such command"), "{key}: {told}");
     }

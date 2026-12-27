@@ -93,17 +93,22 @@ const HELP_ROWS: [(HelpItem, &str); 11] = [
 // C: pager.c setopt_cmd
 const SETOPT_CMD: &str = "'#optionsfull' or 'm O'";
 
-/// The commands of C's table that this game does not have: of its debug mode, its options
-/// and its window, and what only a program in a terminal has a use for.
-// C: cmd.c extcmdlist
-const MISSING: [&str; 16] = [
+/// The commands of C's table that no player of this game has: C's debug mode, and what only
+/// its programs have a use for.
+// C: cmd.c extcmdlist, WIZMODECMD
+const NOT_LISTED: [&str; 24] = [
+    "#",
+    "?",
     "debugfuzzer",
+    "exploremode",
     "levelchange",
     "lightsources",
     "migratemons",
+    "optionsfull",
     "panic",
     "perminv",
     "polyself",
+    "prevmsg",
     "redraw",
     "saveoptions",
     "shell",
@@ -111,18 +116,12 @@ const MISSING: [&str; 16] = [
     "suspend",
     "timeout",
     "toggle",
+    "version",
     "vision",
     "wmode",
+    "bind",
+    "wizcustom",
 ];
-
-/// Whether this game does not have the command `name` of C's table.
-// C: cmd.c extcmdlist, WIZMODECMD
-pub(crate) fn is_missing(name: &str) -> bool {
-    name.starts_with("wiz") || MISSING.contains(&name)
-}
-
-/// The commands that the list leaves out, though a frontend has them or tells of their keys.
-const NOT_LISTED: [&str; 6] = ["#", "?", "exploremode", "optionsfull", "prevmsg", "version"];
 
 fn page(events: &mut Vec<GameEvent>, title: &str, lines: Vec<String>) {
     let title = title.to_string();
@@ -257,8 +256,8 @@ impl SimulationWorld {
         let (words, loc) = (Words::HelpHeading, self.locale);
         let mut lines = vec![words.say("Extended commands", loc).to_string()];
         let listed = EXT_COMMANDS.iter().filter(|c| {
-            let hidden = is_missing(c.name) || NOT_LISTED.contains(&c.name);
-            !hidden && !c.description.is_empty()
+            let debug = c.name.starts_with("wiz") || NOT_LISTED.contains(&c.name);
+            !debug && !c.description.is_empty()
         });
         lines.extend(listed.map(|c| {
             let does = Messages::command_help(c.name, c.description, loc);
