@@ -42,6 +42,7 @@ pub(super) fn is_setup(cmd: &str) -> bool {
         "monset ",
         "set ",
         "maketrap ",
+        "jump ",
         "hungry ",
         "alone",
         "key ^F",

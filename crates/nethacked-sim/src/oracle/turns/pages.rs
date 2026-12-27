@@ -25,8 +25,9 @@ pub(super) const ATTRIBUTES: &str = "'s attributes:";
 const POSSESSIONS: &str = " possessions:";
 
 /// Whether the lines of a `win` (not a `menu`) window of this command are a
-/// page's: the other windows are the frontend's.
-pub(super) fn shows_a_page(group: &[String], menu: bool) -> bool {
+/// page's: the other windows are the frontend's. The scenes of the end alone (`ends`) compare
+/// C's overview, a menu: no line of another trace tells of the levels she left before it.
+pub(super) fn shows_a_page(group: &[String], menu: bool, ends: bool) -> bool {
     let commands = [
         "ext chat", // the Oracle's major consultation
         "ext chronicle",
@@ -41,7 +42,8 @@ pub(super) fn shows_a_page(group: &[String], menu: bool) -> bool {
         "key ^V",          // the text of the quest's level
         "key ^W",          // the lines of a quest artifact she wishes for
     ];
-    !menu && group.iter().any(|g| commands.contains(&g.as_str()))
+    let overview = ends && group.iter().any(|g| g == "ext overview");
+    overview || !menu && group.iter().any(|g| commands.contains(&g.as_str()))
 }
 
 /// Whether it is the first line of the window of `help_dir`.

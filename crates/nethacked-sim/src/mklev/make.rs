@@ -35,10 +35,9 @@ impl SimulationWorld {
     // C: mklev.c mklev
     pub fn mklev(&mut self, events: &mut Vec<GameEvent>) {
         self.init_mapseen(self.u_uz());
-        // C's getbones draws rn2(3), then finds no bones file
-        // not modelled: getlev's deltrap of a portal without its branch, on a bones level (M8)
-        // not modelled: getbones, the bones of another game (M8)
-        let _ = self.rn2(3);
+        if self.getbones(events) {
+            return;
+        }
         self.in_mklev = true;
         self.makelevel(events);
         self.level_finalize_topology();

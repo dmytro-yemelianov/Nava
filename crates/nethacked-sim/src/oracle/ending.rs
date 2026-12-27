@@ -2,6 +2,7 @@
 //! the host gives, C's end questions, and the level C keeps in its bones file.
 
 use nethacked_arena::{ActorId, ItemId};
+use nethacked_dungeon::level::Cemetery;
 use nethacked_i18n::{Locale, Messages};
 
 use super::calls::{DiffKind, Touched};
@@ -10,6 +11,7 @@ use super::loader::{script_of, Loader};
 use super::turns::pages::compared;
 use super::turns::replies::without_debug;
 use super::{Trace, TraceEvent};
+use crate::calendar::yyyymmddhhmmss;
 use crate::options::PlayMode;
 use crate::world::SimulationWorld;
 
@@ -122,12 +124,35 @@ fn saved_level(t: &Trace) -> Option<(Loader, Touched)> {
     Some((loader, touched))
 }
 
+/// The dead hero of `source` in the cemetery of the level, which no line of the state
+/// tells: C's own `xlogfile` line of that death has the same words.
+// C: bones.c savebones, topten.c writexlentry
+fn buried(source: &Trace, at: (i16, i16)) -> Cemetery {
+    let xlog = source.header.get("xlog-1").expect("the line of the death");
+    let field = |key: &str| {
+        let mut fields = xlog.split('\t').filter_map(|f| f.split_once('='));
+        let found = fields.find(|(k, _)| *k == key);
+        found.map_or("", |(_, value)| value)
+    };
+    let who = ["name", "role", "race", "gender", "align"].map(field);
+    Cemetery {
+        who: who.join("-"),
+        how: field("death").into(),
+        when: yyyymmddhhmmss(field("endtime").parse().unwrap_or_default()),
+        frpx: at.0 as u8,
+        frpy: at.1 as u8,
+        bonesknown: false,
+    }
+}
+
 /// Puts into `w`'s bones store the file that C made in `source`, in the engine's format.
 fn give_bones_of(w: &mut SimulationWorld, source: &Trace) {
     let (Some(bonesid), Some((loader, _))) = (bones_left(source), saved_level(source)) else {
         panic!("a bones source with no saved level");
     };
-    let body = loader.world.bones_body();
+    let mut body = loader.world.bones_body();
+    let died = &loader.world.plight; // the hero is no longer on the map
+    body.level.level.bonesinfo = vec![buried(source, (died.ux0, died.uy0))];
     assert!(w.keep_bones(bonesid, &body, &mut Vec::new()), "{bonesid}");
 }
 

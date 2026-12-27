@@ -1,7 +1,7 @@
 //! What a dead hero leaves: the level of her death as a later game may find it. Her
 //! things are in [`super::things`].
 
-use nethacked_arena::{ActorId, ActorSex, DLevel, EBones, ItemId, ItemLocation};
+use nethacked_arena::{ActorId, ActorRecord, ActorSex, DLevel, EBones, ItemId, ItemLocation};
 use nethacked_data::props::intrinsic::INTRINSIC;
 use nethacked_data::roles::race_stats;
 use nethacked_data::{ItemKindId as K, MonsterSound, MonsterSpeciesId as M, Prop};
@@ -429,7 +429,10 @@ impl SimulationWorld {
             fruits,
             level: StoredLevel {
                 level,
-                monsters: monsters.map(|(id, a)| (id, a.clone())).collect(),
+                monsters: monsters
+                    .map(|(id, a)| (id, a.clone()))
+                    .map(forgets_temple)
+                    .collect(),
                 items: items.map(|(id, it)| (id, it.clone())).collect(),
                 tmstamp: self.scheduler.turn,
             },
@@ -437,4 +440,11 @@ impl SimulationWorld {
             timers: timers.filter(|t| timer_stays(&t.target)).cloned().collect(),
         }
     }
+}
+
+/// A priest's shrine is entered anew.
+// C: save.c savemonchn
+fn forgets_temple((id, mut priest): (ActorId, ActorRecord)) -> (ActorId, ActorRecord) {
+    crate::priest::forget_temple_times(&mut priest);
+    (id, priest)
 }

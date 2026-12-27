@@ -184,7 +184,9 @@ fn deep_hall(draws: u32) -> SimulationWorld {
     let mut w = hall();
     w.depth = 12;
     w.level_reached();
-    (0..draws).for_each(|_| drop(w.rn2(2)));
+    for _ in 0..draws {
+        w.rn2(2);
+    }
     w
 }
 

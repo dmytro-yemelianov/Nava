@@ -6,7 +6,7 @@ use nethacked_data::{props::Prop, MonsterSpeciesId};
 use std::panic::{catch_unwind, AssertUnwindSafe};
 
 use nethacked_core::NORMAL_SPEED;
-use nethacked_types::Coord;
+use nethacked_types::{Coord, Tile};
 
 use super::super::deeds;
 use super::super::{Trace, TraceEvent};
@@ -14,6 +14,8 @@ use super::Draw;
 use crate::mkobj::species::Mndx;
 use crate::mon_types::MmFlags;
 use crate::object_timers::{ObjectTimerKind, ObjectTimerTarget};
+use crate::props::accessible_at;
+use crate::props::effects::Teleds;
 use crate::world::SimulationWorld;
 
 /// The world where C's hero has looked round (its `vision_recalc` before the
@@ -91,6 +93,29 @@ pub(super) fn set_up(exp: &SimulationWorld, group: &[String], draws: Vec<Draw>) 
         set_state(&mut w, line);
     }
     w
+}
+
+/// Whether the group is `jump X Y`.
+pub(super) fn is_jump(group: &[String]) -> bool {
+    group.iter().all(|g| g.starts_with("jump "))
+}
+
+/// `jump X Y`: the driver puts her there; a monster in her way goes and rock becomes floor
+/// (scripts/oracle/oraclestate.h). C tells of it only after the next command.
+pub(super) fn jump(w: &mut SimulationWorld, group: &[String]) {
+    let mut events = Vec::new();
+    for xy in group.iter().filter_map(|g| g.strip_prefix("jump ")) {
+        let (x, y) = xy.split_once(' ').expect("jump X Y");
+        let [x, y] = [x, y].map(|n| n.parse().expect("a coordinate"));
+        let at = Coord::new_unchecked(x, y);
+        if let Some(mon) = w.m_at(at) {
+            w.mongone(mon, &mut events);
+        }
+        if !accessible_at(w.level.get_tile(at)) {
+            w.level.set_tile(at, Tile::Room);
+        }
+        w.teleds_by(at, Teleds::NO_FLAGS, &mut events);
+    }
 }
 
 /// The new hero made again for each "yes", of C's draws: no line of the trace tells her

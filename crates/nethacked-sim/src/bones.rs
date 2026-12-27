@@ -6,6 +6,7 @@
 //! `bonesid` and a checksum of the body) and the body. A file that is cut, of another
 //! version or ruleset, or edited by hand is refused with C's line.
 
+mod getlev;
 mod load;
 mod make;
 mod things;
@@ -23,6 +24,8 @@ use crate::object_timers::ObjectTimer;
 use crate::world::{say, SimulationWorld, StoredLevel};
 use crate::worm::Worms;
 use nethacked_arena::DLevel;
+
+pub(crate) use getlev::IdMap;
 
 /// The version of the file's format. Another is refused: no old bones are converted.
 const FORMAT: u32 = 1;
@@ -66,7 +69,8 @@ fn read_file(text: &str, ruleset: &RulesetRef, bonesid: &str) -> Option<Result<B
     if head.bonesid != bonesid {
         return Some(Err(head.bonesid));
     }
-    serde_json::from_str(body).ok().map(Ok)
+    let body: BonesBody = serde_json::from_str(body).ok()?;
+    SimulationWorld::is_whole(&body).then_some(Ok(body))
 }
 
 /// The ways of `level` that lead to a level of its own dungeon `dnum`, `by` levels further

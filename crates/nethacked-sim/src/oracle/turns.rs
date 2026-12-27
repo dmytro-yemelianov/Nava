@@ -39,7 +39,7 @@ use look_keys::{asks_where_to_look, describe_passed, draw_for_look, looks, pick_
 use pages::{compared, helps_to_a_direction, shows_a_page, shows_a_passage, ATTRIBUTES};
 use play::play;
 pub use report::{Ending, TurnDiff, TurnReport};
-use setup::{as_she_was_told, ends_at_die, looked, rerolled, set_up};
+use setup::{as_she_was_told, ends_at_die, is_jump, jump, looked, rerolled, set_up};
 use way_keys::after_prefixes;
 
 /// The lines after which C reads the cursor's keys.
@@ -183,7 +183,8 @@ impl Turns<'_> {
         let line = line.trim_end();
         self.enlightened |= menu && line.ends_with(ATTRIBUTES) || helps_to_a_direction(line);
         let novel = self.draws.last().is_some_and(|d| shows_a_passage(&d.site));
-        let shown = self.enlightened || novel || shows_a_page(&self.group, menu);
+        let page = shows_a_page(&self.group, menu, self.ending.is_some());
+        let shown = self.enlightened || novel || page;
         if !self.touched.outlived && shown && compared(line) {
             self.msgs.push(line.to_string());
         }
@@ -247,6 +248,9 @@ impl Turns<'_> {
     /// draws and messages are not a command's.
     fn close_before_play(&mut self, rerolls: bool, group: Vec<String>, draws: Vec<Draw>) {
         self.exp.end_group();
+        if let Some(w) = self.actual.as_mut().filter(|_| is_jump(&group)) {
+            return jump(w, &group);
+        }
         self.actual = Some(if rerolls {
             rerolled(&self.exp.world, &group, &draws)
         } else {

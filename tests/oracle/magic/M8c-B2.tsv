@@ -1,24 +1,24 @@
-bf-artifact	differs Draw	1
-bf-genocided	differs Draw	1
-bf-ghost	differs Draw	1
-bf-ghost-kills	differs Draw	1
-bf-ghost-look	differs Draw	1
-bf-ghost-name	differs Draw	1
-bf-gold	differs Draw	1
-bf-grave	differs Draw	1
-bf-lava	differs Draw	1
-bf-leash	differs Draw	1
+bf-artifact	whole	46
+bf-genocided	whole	46
+bf-ghost	whole	46
+bf-ghost-kills	differs Message	4
+bf-ghost-look	whole	46
+bf-ghost-name	differs Message	3
+bf-gold	whole	46
+bf-grave	whole	46
+bf-lava	whole	46
+bf-leash	differs Message	5
 bf-oracle	unplayed command 1: no key
-bf-punished	differs Draw	1
-bf-rise-ghoul	differs Draw	1
-bf-rise-mummy	differs Draw	1
-bf-rise-vampire	differs Draw	1
-bf-rise-wraith	differs Draw	1
-bf-rise-zombie	differs Draw	1
-bf-shop	differs Draw	1
-bf-shop-inside	differs Draw	1
-bf-slime	differs Draw	1
-bf-statue	differs Draw	1
-bf-steed	differs Draw	1
-bf-water	differs Draw	1
-bf-wraith-kills	differs Draw	1
+bf-punished	whole	46
+bf-rise-ghoul	differs Message	5
+bf-rise-mummy	whole	46
+bf-rise-vampire	whole	46
+bf-rise-wraith	whole	46
+bf-rise-zombie	whole	46
+bf-shop	whole	46
+bf-shop-inside	whole	49
+bf-slime	differs Message	5
+bf-statue	differs Object	1
+bf-steed	differs Message	5
+bf-water	whole	46
+bf-wraith-kills	differs Message	3

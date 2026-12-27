@@ -1,14 +1,17 @@
 //! What becomes of the objects of a level that turns into bones: the hero's own, and what
 //! each one must not take into the next game.
 
-use nethacked_arena::{ActorId, ItemId};
+use nethacked_arena::{ActorId, ItemId, ItemLocation};
 use nethacked_data::mondata::{
     is_undead, likes_gems, likes_gold, likes_magic, likes_objs, unique_corpstat,
 };
 use nethacked_data::{ItemKindId as K, MonsterSpeciesId as M};
-use nethacked_types::Coord;
+use nethacked_dungeon::room::{rtype::SHOPBASE, NO_ROOM, ROOMOFFSET};
+use nethacked_types::artiexist::ONAME_BONES;
+use nethacked_types::{Coord, ItemClass};
 
 use crate::events::GameEvent;
+use crate::fruit::sanitize_name;
 use crate::monmove::isok;
 use crate::world::SimulationWorld;
 
@@ -36,7 +39,7 @@ impl SimulationWorld {
             return;
         }
         let gold = self.purse_coins(self.player_gold);
-        let hers = nethacked_arena::ItemLocation::CarriedBy(self.player_id);
+        let hers = ItemLocation::CarriedBy(self.player_id);
         self.arena.set_location(gold, hers);
     }
 
@@ -56,6 +59,63 @@ impl SimulationWorld {
             self.strip_name(otmp);
             self.reset_kind(otmp);
         }
+    }
+
+    /// C `resetobjs(ochain, TRUE)`: each object of the chain, and what is in it, is one of
+    /// this game's: no artifact comes twice, and food she cannot have bitten is not for sale.
+    // C: bones.c resetobjs
+    pub(super) fn resetobjs_restoring(&mut self, chain: &[ItemId]) {
+        for &otmp in chain {
+            let contents = self.arena.items_in_container(otmp);
+            self.resetobjs_restoring(&contents);
+            if self.arena.items[otmp].obj.in_use {
+                self.obj_extract_self(otmp);
+                self.dealloc_obj(otmp);
+                continue;
+            }
+            if let Some(art) = self.arena.items[otmp].artifact_id.clone() {
+                self.artifact_of_bones(otmp, &art);
+            } else {
+                let oname = &mut self.arena.items[otmp].obj.oname;
+                *oname = oname.as_deref().map(sanitize_name);
+            }
+            let item = &self.arena.items[otmp];
+            if item.class == ItemClass::Food && item.obj.oeaten != 0 {
+                self.arena.items[otmp].obj.no_charge = self.lies_in_tended_shop(otmp);
+            }
+        }
+    }
+
+    /// An artifact this game has already, or her own quest's, is a plain object.
+    // C: part of `resetobjs` (bones.c)
+    fn artifact_of_bones(&mut self, otmp: ItemId, art: &str) {
+        if self.arena.artiexist.contains(art) || self.is_quest_artifact(otmp) {
+            let item = &mut self.arena.items[otmp];
+            item.artifact_id = None;
+            item.obj.free_oname();
+            return;
+        }
+        self.arena.items[otmp].obj.age = 0;
+        if self.otyp(otmp) == Some(K::RIN_INCREASE_DAMAGE) {
+            self.arena.items[otmp].enchantment = 0;
+        }
+        self.arena.artiexist.origin(art, ONAME_BONES);
+    }
+
+    /// It, or what it is in, lies in a shop whose keeper is there.
+    // C: part of `resetobjs` (bones.c)
+    fn lies_in_tended_shop(&self, otmp: ItemId) -> bool {
+        let mut top = otmp;
+        while let ItemLocation::InContainer(outer) = self.arena.items[top].location {
+            top = outer;
+        }
+        let ItemLocation::Floor(at) = self.arena.items[top].location else {
+            return false;
+        };
+        // can't use costly_spot() since its result depends upon hero's location
+        let shop = self.in_rooms(at, SHOPBASE).first().copied();
+        self.inside_shop(at) != NO_ROOM
+            && shop.is_some_and(|p| self.tended_shop(usize::from(p - ROOMOFFSET)))
     }
 
     /// `resetobjs` while saving: what is known of the object, and whose it was.
@@ -110,7 +170,11 @@ impl SimulationWorld {
             _ if self.is_achievement_prize(otmp) => self.arena.items[otmp].obj.nomerge = false,
             Some(K::AMULET_OF_YENDOR) => self.cursed_as(otmp, K::FAKE_AMULET_OF_YENDOR),
             Some(K::CANDELABRUM_OF_INVOCATION) => self.candles_of(otmp, spe),
-            Some(K::BELL_OF_OPENING) => self.cursed_as(otmp, K::BELL),
+            Some(K::BELL_OF_OPENING) => {
+                let owt = self.arena.items[otmp].weight; // C does not weigh it again
+                self.cursed_as(otmp, K::BELL);
+                self.arena.items[otmp].weight = owt;
+            }
             Some(K::SPE_BOOK_OF_THE_DEAD) => self.cursed_as(otmp, K::SPE_BLANK_PAPER),
             _ => {}
         }
