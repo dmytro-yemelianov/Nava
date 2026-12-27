@@ -9,7 +9,7 @@ use crate::events::GameEvent;
 use crate::world::{say, SimulationWorld};
 
 /// The letter of a menu's row, as C numbers them: `a`-`z`, then `A`-`Z`.
-fn row_letter(row: usize) -> char {
+pub(crate) fn row_letter(row: usize) -> char {
     let letters = ('a'..='z').chain('A'..='Z');
     letters.cycle().nth(row).unwrap_or('a')
 }

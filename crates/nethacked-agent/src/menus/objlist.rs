@@ -3,30 +3,12 @@
 // Every error is an Ask or a Refused reply, never the large Done.
 #![allow(clippy::result_large_err)]
 
-use nethacked_arena::{ItemId, ItemLocation};
-use nethacked_i18n::Messages;
+use nethacked_arena::ItemLocation;
 use nethacked_sim::SimulationWorld;
-use nethacked_types::ItemClass;
 
-use super::{auto_line, heading, line, MenuAsk, Obj, Row};
+use super::{row, MenuAsk, Obj, ObjlistFlags};
 use crate::command::Reply;
 use crate::getobj::Answers;
-
-/// How an object menu lists and picks (C's `qflags` of `query_objlist`, with
-/// `INVORDER_SORT`, which every caller passes).
-#[derive(Debug, Clone, Copy, Default)]
-pub(crate) struct ObjlistFlags {
-    /// `AUTOSELECT_SINGLE`: one object is picked without asking.
-    pub autoselect_single: bool,
-    /// `USE_INVLET`: the rows have the letters of the pack, and go by them.
-    pub use_invlet: bool,
-    /// `INCLUDE_VENOM`.
-    pub venom: bool,
-    /// `FEEL_COCKATRICE`.
-    pub feel_cockatrice: bool,
-    /// C `gt.this_title`: a line above the first heading.
-    pub this_title: Option<&'static str>,
-}
 
 /// What came of an object menu.
 #[derive(Debug, PartialEq, Eq)]
@@ -74,53 +56,15 @@ pub(crate) fn query_objlist(
     if flags.feel_cockatrice && items.any(|id| w.will_feel_cockatrice(id, false)) {
         return Ok(Objlist::Cockatrice);
     }
-    let rows = objlist_rows(w, &allowed, flags);
+    let rows = w
+        .objlist_lines(&allowed, flags)
+        .into_iter()
+        .map(row)
+        .collect();
     let picked = ask.select(rows, answers)?.unwrap_or_default();
     let counted = |(obj, count): (Obj, u32)| match obj.quan(w) {
         quan if count == 0 || count > quan => (obj, quan),
         _ => (obj, count),
     };
     Ok(Objlist::Picked(picked.into_iter().map(counted).collect()))
-}
-
-// C: part of `query_objlist` (pickup.c)
-fn objlist_rows(w: &mut SimulationWorld, allowed: &[Obj], flags: ObjlistFlags) -> Vec<Row<Obj>> {
-    let by = w.menu_sort(flags.use_invlet);
-    // the gold of the pack has the first letter
-    let mut sorted: Vec<Obj> = allowed.to_vec();
-    sorted.retain(|obj| *obj == Obj::Purse);
-    let items: Vec<ItemId> = allowed.iter().filter_map(|obj| obj.item()).collect();
-    sorted.extend(w.sortloot(&items, by).into_iter().map(Obj::Item));
-    let title = flags.this_title.map(|title| (None, line(title, "")));
-    let mut rows: Vec<Row<Obj>> = title.into_iter().collect();
-    let venom = flags.venom.then_some(ItemClass::Venom);
-    let mut first = true;
-    for c in w.inv_order().into_iter().chain(venom) {
-        let mut of_class = sorted.clone();
-        of_class.retain(|obj| obj.class(w) == c);
-        if of_class.is_empty() {
-            continue;
-        }
-        rows.push((
-            None,
-            heading(Messages::let_to_name(Some(c), false, w.locale)),
-        ));
-        for obj in of_class {
-            let text = obj.priced_name(w); // with doname's " (unpaid, ..)"
-            let item = match flags.use_invlet {
-                true => line(text, keys(obj.letter(w), c)),
-                false if first && c == ItemClass::Coin => line(text, keys('$', c)),
-                false => auto_line(text, Some(c.symbol())),
-            };
-            first = false;
-            rows.push((Some(obj), item));
-        }
-    }
-    rows
-}
-
-/// The letter of a row, then the symbol of its class unless they are the same.
-fn keys(letter: char, class: ItemClass) -> String {
-    let symbol = Some(class.symbol()).filter(|symbol| *symbol != letter);
-    [Some(letter), symbol].into_iter().flatten().collect()
 }

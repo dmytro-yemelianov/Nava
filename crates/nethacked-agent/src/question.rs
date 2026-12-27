@@ -175,6 +175,7 @@ fn reply_from_text(kind: QuestionKind, text: &str) -> Result<nethacked_core::Rep
                 let count = count.parse().map_err(|_| format!("bad count '{word}'"))?;
                 picks.push((row, count));
             }
+            picks.sort_by_key(|(row, _)| *row); // the order of C's menu
             Ok(Reply::Picks(picks))
         }
     }

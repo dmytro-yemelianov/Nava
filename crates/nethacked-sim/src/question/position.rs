@@ -37,6 +37,9 @@ pub struct PositionQuestion {
     /// Energy the command spent before it asked.
     #[serde(default)]
     pub spent: u32,
+    /// The drowning hero was floating down (trap.c `float_down`), which goes on.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub floats_down: bool,
 }
 
 impl PositionQuestion {
@@ -84,6 +87,10 @@ impl SimulationWorld {
         }
         if drowning && self.ending.game.is_none() && self.is_pool(self.hero_coord()) {
             self.drown_after_teleport(&mut events);
+        }
+        if q.floats_down && self.ending.game.is_none() && self.pending.is_none() {
+            self.encumber_msg(&mut events);
+            self.float_down_meets(&mut events);
         }
         self.scheduler.hero_act(spent);
         events

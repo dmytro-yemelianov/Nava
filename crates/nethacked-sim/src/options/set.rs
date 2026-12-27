@@ -101,7 +101,11 @@ impl SimulationWorld {
             fruit: &mut fruit,
             initial: false,
         };
+        let decor = store.options.mention_decor;
         parse(&mut store, text, &mut out);
+        if self.options.mention_decor != decor {
+            self.move_ctx.told.prev_decor = 0; // STONE
+        }
         if let Some(name) = fruit {
             out.messages.extend(self.change_fruit(&name));
         }
@@ -279,7 +283,7 @@ fn truth(value: &str) -> Option<bool> {
     }
 }
 
-// not modelled: what a change does besides: `iflags.prev_decor` of mention_decor (P1), `update_rest_on_space` (W1),
+// not modelled: what a change does besides: `update_rest_on_space` (W1),
 // `a11y.msg_loc` of accessiblemsg (L2)
 // C: options.c optfn_boolean
 fn set_boolean(store: &mut Store, change: Change, out: &mut SetOutcome) -> bool {

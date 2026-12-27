@@ -41,6 +41,7 @@ mod status;
 mod weapon_prompts;
 mod weapons;
 mod wish;
+pub mod words;
 mod worn_menus;
 
 pub use counts::{currency, hallucinated_currency, CURRENCIES};
@@ -890,35 +891,11 @@ impl Messages {
         }
     }
 
-    /// C `look_here` window title for several objects.
-    pub fn things_that_are_here(locale: Locale) -> &'static str {
-        match locale {
-            Locale::En => "Things that are here:",
-            Locale::Uk => "Тут лежать такі речі:",
-        }
-    }
-
     /// C `look_here` with no objects.
     pub fn no_objects_here(locale: Locale) -> &'static str {
         match locale {
             Locale::En => "You see no objects here.",
             Locale::Uk => "Ви не бачите тут жодних речей.",
-        }
-    }
-
-    /// C `look_here` once the pile reaches `pile_limit`: "There are %s%s objects here."
-    pub fn objects_here(count: usize, locale: Locale) -> &'static str {
-        match (locale, count) {
-            (Locale::En, 0 | 1) => "There is an object here.",
-            (Locale::En, 2) => "There are two objects here.",
-            (Locale::En, 3 | 4) => "There are a few objects here.",
-            (Locale::En, 5..=9) => "There are several objects here.",
-            (Locale::En, _) => "There are many objects here.",
-            (Locale::Uk, 0 | 1) => "Тут лежить один предмет.",
-            (Locale::Uk, 2) => "Тут лежать два предмети.",
-            (Locale::Uk, 3 | 4) => "Тут лежить кілька предметів.",
-            (Locale::Uk, 5..=9) => "Тут лежить чимало предметів.",
-            (Locale::Uk, _) => "Тут лежить безліч предметів.",
         }
     }
 

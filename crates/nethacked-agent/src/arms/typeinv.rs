@@ -19,7 +19,7 @@ impl AgentSession {
     // C: invent.c dotypeinv
     pub(crate) fn type_inventory(&mut self, answers: &mut Answers) -> Arm {
         let w = self.world_mut();
-        let pack = menus::pack(w);
+        let pack = w.menu_pack();
         let billed = w.hero_rooms.ushops[0] != 0 && w.doinvbill(0) != 0;
         if pack.is_empty() && !billed {
             let line = Messages::arent_carrying_anything(w.locale);

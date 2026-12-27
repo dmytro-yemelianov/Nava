@@ -120,6 +120,7 @@ fn menu_loot(
         all_types: true,
         justpicked: true,
         choose_all: true,
+        hint: true,
         ..CategoryFlags::default()
     };
     let ask = MenuAsk {

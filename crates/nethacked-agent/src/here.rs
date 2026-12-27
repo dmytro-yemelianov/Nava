@@ -12,7 +12,7 @@ use nethacked_core::engraving::EngravingMedium;
 use nethacked_data::get_patron_deity;
 use nethacked_data::mondata::digests;
 use nethacked_i18n::{an, Messages};
-use nethacked_sim::{GameEvent, SimulationWorld, PILE_LIMIT};
+use nethacked_sim::{GameEvent, SimulationWorld};
 use nethacked_types::{Alignment, Coord, DoorState, Tile};
 
 use crate::command::Plan;
@@ -50,20 +50,6 @@ impl AgentSession {
             (None, None) => vec![Messages::no_objects_here(w.locale).into()],
         };
         (lines, events)
-    }
-
-    /// The window of the pile C `pickup.c check_here` shows after a step
-    /// that moved the hero off `from`; the look's lines are the step's.
-    pub(crate) fn check_here(&mut self, from: Option<Coord>) -> Vec<String> {
-        let Some(here) = self
-            .player_coord()
-            .filter(|&c| Some(c) != from && from.is_some())
-        else {
-            return Vec::new();
-        };
-        let w = self.world_mut();
-        let count = w.arena.items_at_floor(here).len();
-        w.here_window(count)
     }
 }
 
@@ -107,7 +93,7 @@ fn look_here(
 ) -> Vec<String> {
     let loc = w.locale;
     let blind = hero_blind(w);
-    let skip_objects = obj_cnt >= PILE_LIMIT;
+    let skip_objects = w.skips_pile(obj_cnt);
     let trap = match skip_objects {
         true => String::new(),
         false => w.trap_lookat(here),
@@ -134,7 +120,7 @@ fn look_here(
         }
     } else if skip_objects {
         lines.extend(engraving);
-        lines.push(Messages::objects_here(obj_cnt, loc).into());
+        lines.push(Messages::objects_here(obj_cnt, false, false, loc).into());
         if let Some((_, id)) = felt_corpse(w, here) {
             lines.push(felt_in_pile(w, id, obj_cnt));
             feel(w, id, &mut lines, events);
@@ -150,7 +136,7 @@ fn look_here(
         let id = w.arena.items_at_floor(here)[0];
         feel(w, id, &mut lines, events);
     } else {
-        lines.push(things_here(blind, loc).into());
+        lines.push(Messages::things_here(blind, false, loc).into());
         if list_pile(w, here, &mut lines, events) {
             return lines;
         }
@@ -265,14 +251,6 @@ fn no_objects_here(blind: bool, loc: nethacked_types::Locale) -> &'static str {
     }
 }
 
-/// C `look_here` window title: "Things that %s here:" with "are" or "you feel".
-fn things_here(blind: bool, loc: nethacked_types::Locale) -> &'static str {
-    match blind {
-        true => Messages::things_you_feel_here(loc),
-        false => Messages::things_that_are_here(loc),
-    }
-}
-
 /// C `invent.c dfeature_at`: the dungeon feature worth naming at `c`.
 fn dfeature_at(w: &SimulationWorld, c: Coord) -> Option<String> {
     match w.level.get_tile(c) {
@@ -289,7 +267,7 @@ fn dfeature_at(w: &SimulationWorld, c: Coord) -> Option<String> {
         Tile::Stairs { .. } | Tile::BranchStairs { .. } | Tile::Ladder { .. } => {
             w.stairway_at(c).map(|s| w.stairs_description(&s))
         }
-        _ => w.dfeature_at(c),
+        _ => w.feature_here(c),
     }
 }
 

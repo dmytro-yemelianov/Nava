@@ -187,6 +187,7 @@ impl SimulationWorld {
             prompt,
             spent: 0,
             rest: None,
+            auto: None,
         };
         match &mut self.pending {
             Some(PendingQuestion::Magic(look)) => look.then_call = Some(call),

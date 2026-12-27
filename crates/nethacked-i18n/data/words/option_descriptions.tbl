@@ -1,0 +1,53 @@
+add location information to messages|додавати до повідомлень, де це сталося
+can your character hear anything|чи чує щось ваш персонаж
+dig if moving and wielding a digging tool|копати, якщо ви рухаєтеся з копальним знаряддям у руках
+walking into a door attempts to open it|спроба зайти в двері намагається їх відчинити
+automatically pick up objects|автоматично підбирати речі
+fill empty quiver automatically when firing|самому заповнювати порожній сагайдак під час стрільби
+action to take when encountering locked door or chest|що робити, натрапивши на замкнені двері чи скриню
+deprecated (use S_boulder in sym file instead)|застаріле (замість цього використовуйте S_boulder у файлі символів)
+give help for errors on direction input|підказувати, коли напрямок введено неправильно
+ask before hitting tame or peaceful monsters|перепитувати перед ударом по приборканих чи мирних монстрах
+don't autopickup dropped items|не підбирати автоматично викинуті речі
+fire-command tries to be helpful|команда стрільби намагається допомогти
+inventory items keep their letters|речі в торбі зберігають свої літери
+name of a fruit you enjoy eating|назва фрукта, який вам смакує
+classify gold as unknown or uncursed|вважати золото невідомим чи непроклятим
+show all available info when using whatis-command|показувати все, що відомо, за командою «що це»
+omit "uncursed" from inventory|не писати «непроклятий» у переліку речей
+use a/b/c rather than o/i/c when looting|під час обшуку використовувати a/b/c замість o/i/c
+give feedback when walking over interesting features|повідомляти, коли проходите повз визначні речі
+give feedback when interesting map locations change|повідомляти про зміни у важливих місцях карти
+give feedback when walking into walls|повідомляти, коли натикаєтеся на стіну
+message when hero sees monster movement|повідомлення, коли персонаж бачить рух монстра
+the inventory order of the items in your pack|порядок видів речей у вашій торбі
+extra prompting in certain situations|додаткові запитання в певних ситуаціях
+maximum burden picked up before prompt|найбільше навантаження, перш ніж вас перепитають
+autopickup stolen items|автопідбирати вкрадені речі
+autopickup thrown items|автопідбирати кинуті речі
+types of objects to pick up automatically|види речей для автопідбирання
+threshold for "there are many objects here"|поріг для повідомлення «тут багато речей»
+display prices you have seen for unidentified objects|показувати бачені ціни невпізнаних речей
+previous weapon goes to secondary slot|попередня зброя переходить у запасний слот
+skip map browse when forced to looked at map|не розглядати карту, коли її показують мимоволі
+space bar is bound to the rest-command|пробіл виконує команду відпочинку
+prevent you from hitting pets|не дає вам бити вихованців
+prevent waiting next to hostiles|не дає чекати поруч із ворогами
+show your character by race rather than role|позначати персонажа за расою, а не за роллю
+preferred order when displaying discovered objects|бажаний порядок переліку відкриттів
+sort object selection lists by description|сортувати переліки речей за описом
+group inventory items by type|групувати речі в торбі за типом
+preferred order when displaying vanquished monsters|бажаний порядок переліку переможених монстрів
+message when hero spots a monster|повідомляти, коли персонаж помічає монстра
+show some helpful tips during gameplay|іноді показувати корисні поради під час гри
+enable traveling via mouse click|дозволити подорож клацанням миші
+show coordinates when auto-describing cursor position|показувати координати, коли описується місце під курсором
+your character is permanently blind|ваш персонаж назавжди сліпий
+your character is permanently deaf|ваш персонаж назавжди глухий
+start your character without armor|почати гру без обладунків
+start your character without any items|почати гру без жодних речей
+allow rerolling of starting inventory and items|дозволити перекинути початковий набір і характеристики
+show introductory message|показувати вступне повідомлення
+name of your starting pet if it is a kitten|ім'я початкового вихованця, якщо це кошеня
+name of your starting pet if it is a little dog|ім'я початкового вихованця, якщо це цуценя
+name of your starting pet if it is a pony|ім'я початкового вихованця, якщо це поні

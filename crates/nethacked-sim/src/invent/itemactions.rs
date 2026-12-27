@@ -35,7 +35,8 @@ impl SimulationWorld {
         if obj == PURSE() && self.player_gold == 0 {
             return;
         }
-        let rows = self.item_deeds(obj, events);
+        let looks_up = self.ia_checkfile(obj, events);
+        let rows = self.item_deeds(obj, looks_up);
         let locale = self.locale;
         let rows = rows.into_iter().map(|(letter, deed)| QuestionRow {
             item: obj,
@@ -57,10 +58,10 @@ impl SimulationWorld {
         self.ask(prompt, form, Then::ItemActions { obj });
     }
 
-    /// The rows of the menu of `obj`, in C's order.
+    /// The rows of the menu of `obj`, in C's order; the last one if the
+    /// encyclopedia `looks_up` the object.
     // C: iactions.c itemactions
-    fn item_deeds(&mut self, obj: ItemId, events: &mut Vec<GameEvent>) -> Rows {
-        let looks_up = self.ia_checkfile(obj, events);
+    fn item_deeds(&mut self, obj: ItemId, looks_up: bool) -> Rows {
         let mut rows = Vec::new();
         if obj == PURSE() {
             self.gold_deeds(&mut rows);

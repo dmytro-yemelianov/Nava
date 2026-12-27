@@ -375,7 +375,9 @@ impl SimulationWorld {
             let n = self.rnd(20) as i32;
             self.incr_itimeout(Prop::Fumbling, n);
         }
-        // not modelled: iflags.defer_decor (deferred_decor, M8)
+        if self.move_ctx.told.defer_decor {
+            self.deferred_decor(false, events); // catch up now
+        }
     }
 
     /// C `inv_weight()`: the pack's weight less the carrying capacity.

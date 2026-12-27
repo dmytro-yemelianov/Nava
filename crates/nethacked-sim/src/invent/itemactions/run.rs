@@ -42,7 +42,8 @@ impl SimulationWorld {
         events: &mut Vec<GameEvent>,
     ) {
         if let Said::Picks(picks) = said {
-            let rows = self.item_deeds(obj, events);
+            // the menu asked the encyclopedia, which draws for a tin
+            let rows = self.item_deeds(obj, true);
             let picked = picks
                 .first()
                 .and_then(|(row, _)| rows.into_iter().nth(*row));

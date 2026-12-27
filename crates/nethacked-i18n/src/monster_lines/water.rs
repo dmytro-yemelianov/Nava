@@ -82,10 +82,27 @@ impl WaterPlace {
         }
     }
 
+    /// The Ukrainian nominative.
+    pub(crate) fn nom_uk(self) -> Cow<'static, str> {
+        match self {
+            Self::Seen(what, liquid) => match liquid.liquid_noun() {
+                Some(noun) => what.uk(noun, Case::Nominative).into(),
+                None => what.truth(liquid.truth()).nom_uk(),
+            },
+            Self::MoltenLava => "розплавлена лава".into(),
+            Self::LimitlessWater => "безмежна вода".into(),
+            Self::WallOfLava => "стіна лави".into(),
+            Self::Water => "вода".into(),
+            _ => super::below_uk(self.forms()[0]).into(),
+        }
+    }
+
     /// The Ukrainian accusative.
     pub(super) fn acc(self) -> Cow<'static, str> {
         let seen = match self {
-            Self::Seen(what, liquid) => liquid.liquid_noun().map(|noun| what.uk(noun)),
+            Self::Seen(what, liquid) => {
+                (liquid.liquid_noun()).map(|noun| what.uk(noun, Case::Accusative))
+            }
             _ => None,
         };
         seen.map_or(self.forms()[1].into(), Cow::Owned)
@@ -93,16 +110,18 @@ impl WaterPlace {
 }
 
 impl SeenWater {
-    /// The accusative with the imagined liquid: "стіну йогурту".
-    fn uk(self, liquid: Noun) -> String {
-        let acc = liquid.form(Case::Accusative);
+    /// The `case` with the imagined liquid: "стіну йогурту".
+    fn uk(self, liquid: Noun, case: Case) -> String {
+        let acc = liquid.form(case);
         let of = liquid.form(Case::Genitive);
-        let agreed = |word| adjective(word, liquid.gender, Case::Accusative);
+        let agreed = |word| adjective(word, liquid.gender, case);
         match self {
             Self::Molten => format!("{} {acc}", agreed("розплавлений")),
             Self::Frozen => format!("{} {acc}", agreed("замерзлий")),
+            Self::PoolOf if case == Case::Nominative => format!("водойма {of}"),
             Self::PoolOf => format!("водойму {of}"),
             Self::Deep => format!("{} {acc}", agreed("глибокий")),
+            Self::WallOf if case == Case::Nominative => format!("стіна {of}"),
             Self::WallOf => format!("стіну {of}"),
         }
     }

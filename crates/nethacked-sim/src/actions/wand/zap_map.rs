@@ -208,7 +208,10 @@ impl SimulationWorld {
                 say(events, Messages::probing_exposes_corridor(loc));
                 *learn_it = true;
             }
-            tile if dz > 0 && (tile.is_ice() || tile.is_furniture()) => *learn_it = true,
+            tile if dz > 0 && (tile.is_ice() || tile.is_furniture()) => {
+                self.force_decor(true, events);
+                *learn_it = true;
+            }
             _ => {}
         }
         self.probe_trap(at, learn_it, events);

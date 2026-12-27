@@ -11,8 +11,8 @@ i1-fireassist-off	whole	6
 i1-fireassist-swap	whole	7
 i1-fixinv-adjust	whole	2
 i1-fixinv-off	whole	6
-i1-goldx	stub doddrop	0
-i1-goldx-off	stub doddrop	0
+i1-goldx	whole	3
+i1-goldx-off	whole	3
 i1-lootabc	differs Message	0
 i1-lootabc-look	stub dowhatis	0
 i1-lootabc-name	whole	1

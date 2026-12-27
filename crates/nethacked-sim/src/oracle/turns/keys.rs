@@ -125,7 +125,7 @@ pub(super) fn asked_replies(group: &[String]) -> Vec<String> {
         true => 2, // the wand and its direction
         false => usize::from(group.iter().any(|g| TAKES_ONE.contains(&g.as_str()))),
     };
-    // the rows of `+`'s menus are picked by their words
+    // the rows of `+`'s menus, and of `D`'s, are picked by their words
     let by_row = group.iter().any(|g| {
         let menus = [
             "key +",
@@ -133,6 +133,7 @@ pub(super) fn asked_replies(group: &[String]) -> Vec<String> {
             "key a",
             "key $",
             "key `",
+            "key D",
             "ext wizcast",
             "key ?",
             "ext herecmdmenu",
