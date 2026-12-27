@@ -2,7 +2,7 @@
 
 This article is for contributors and engineers reading the repository. It describes how the NetHackED engine is put together today. It compares each part with the NetHack 5.0 C code it is modelled on, and it explains which choices aim to make the engine fast, reliable, compatible and fail-proof. It also lists where NetHackED falls short of NetHack and where it is known to diverge from it.
 
-The content and size figures describe v0.17.0; the timings of §5 were measured on 2026-10-04 (Apple Silicon, Rust 1.88.0). References to NetHack C use paths inside the local `NetHack-5.0.0/` reference tree. That tree is git-ignored, so those paths are written as code, not links.
+The content and size figures describe v0.18.0; the timings of §5 were measured on 2026-10-04 (Apple Silicon, Rust 1.88.0). References to NetHack C use paths inside the local `NetHack-5.0.0/` reference tree. That tree is git-ignored, so those paths are written as code, not links.
 
 ---
 
@@ -12,7 +12,7 @@ NetHackED is a Rust reimplementation of a subset of NetHack. The game runs as a 
 
 The workspace has 14 crates with about 354,000 lines of Rust in their `src/` folders (tables generated from C included). A separate Lean 4 project (`NetMechanics/`, 44 modules, 518 theorems, no `sorry`) holds simplified models of selected mechanics, and Rust property tests mirror a selection of them.
 
-The content has C's 383 monster species, 440 object types and 33 artifacts as data, its dungeon and level files, and all thirteen roles. Behaviour is partial: of 543 audited features, 376 work as in C, 145 are partial and 22 are missing (see [parity/](parity/README.md)). Since v0.13.0 the game can be won. Known divergences are documented in the mechanics spec.
+The content has C's 383 monster species, 440 object types and 33 artifacts as data, its dungeon and level files, and all thirteen roles. Behaviour is partial: of 543 audited features, 408 work as in C, 124 are partial and 11 are missing (see [parity/](parity/README.md)). Since v0.13.0 the game can be won. Known divergences are documented in the mechanics spec.
 
 ---
 
@@ -362,7 +362,7 @@ C supports display back ends through one `window_procs` vtable. NetHackED has a 
 
 ## 9. Limitations and roadmap
 
-### 9.1 Scope of v0.17.0 compared with NetHack 5.0
+### 9.1 Scope of v0.18.0 compared with NetHack 5.0
 
 | | NetHack 5.0 C | NetHackED |
 |---|---:|---:|
@@ -380,11 +380,13 @@ The feature-by-feature status is in [parity/](parity/README.md).
 
 - **Interface parts:** the maps and questions of debug mode (M8).
 - **Frontends:** the page asks for no name. In the Python environment a character cannot be chosen, the discrete APPLY action applies the first tool only and READ a spellbook only when there is no scroll; `env.act` takes the rest, counts no step and gives no reward.
-- **Configuration:** no options or config file.
+- **Configuration:** the options of the game are set in the menu of `O` and kept for the next game (the terminal in a file of its data folder, the page in the browser); there is no `nethackrc`.
+- **Options of C's screen:** only the full menu style (`menustyle`); `runmode`, `number_pad`, `color`, `statuslines`, `symset` and the like are not obeyed.
+- **Languages:** the encyclopedia is English in both languages.
 
 ### 9.2 Next
 
-v0.17.0 is the first part of M8 (flavor and meta); the rest of it is in the [roadmap](roadmap.md).
+v0.18.0 is the second part of M8 (flavor and meta); the rest of it is in the [roadmap](roadmap.md).
 
 ### 9.3 Rule packs
 

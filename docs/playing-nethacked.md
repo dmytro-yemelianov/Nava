@@ -80,7 +80,14 @@ Before a new game the page asks, as C does, for the role (all thirteen), race, g
 | `p` `M-p` | Pay, pray |
 | `S` | Save and quit |
 | `#` | A command by its name |
-| `?` | Help |
+| `?` | Help: the texts of the game, its commands and keys, its history and license |
+| `/` `;` `&` | What a symbol, a word or a thing on the map is, with the encyclopedia; what stands on a square; what a key does |
+| `O` `@` | The menu of options; autopickup on and off |
+| `D` | Drop by kind: pick the classes, then the things |
+| `m` | Before a command: ask first, or show its menu |
+| `Ctrl+A` | Repeat the last command with its answers |
+| `#herecmdmenu` `#therecmdmenu` | The menu of what can be done on your square, or in one direction |
+| `#history` `V` `#lookaround` | The history of the game; its version; what is around you in words |
 | `Esc` | Cancel a prompt |
 
 `M-` is Alt: `M-p` is Alt and `p`.
@@ -90,6 +97,8 @@ The game can be won: the way down leads through Gehennom to the Amulet of Yendor
 The [handbook](https://nethacked.yemelianov.dev/handbook/) (also [in Ukrainian](https://nethacked.yemelianov.dev/handbook/?lang=uk)) has the items, monsters and levels, and calculators for shop prices, spell failure and prayer. It is all spoilers; the game page links to it.
 
 `e` asks first about food on the floor. A lamp or a candle is lit and put out by applying it (`a`). A wand is broken by applying it (`a`). A leash, a whistle, a stethoscope, a saddle, a towel, a horn, a whip, a pole-arm and a grappling hook are applied too; `M-T` (`#tip`) also tips your hat. The moon, Friday the 13th and the night come from your computer's clock. `%` on the screen that chooses your character names your fruit.
+
+A pick in the inventory (`i`) opens the menu of what can be done with that object. The options of `O` are kept for the next game; those that make a new hero (`blind`, `deaf`, `nudist`, `pauper`, `reroll`, the pets' names) act only at the start. Only the full menu style is there, `runmode`, `number_pad`, `color`, `statuslines` and `symset` are not obeyed, and the encyclopedia is in English.
 
 When several messages arrive in one turn, they are shown one line at a time with `--More--`. Press any key to see the next one.
 
