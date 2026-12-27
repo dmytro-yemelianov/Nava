@@ -1,6 +1,7 @@
 //! NetHack Canonical ASCII Headstone & Epitaph Renderer.
 
 /// Generates a canonical NetHack ASCII tombstone with centered inscriptions.
+/// `killer` is the whole phrase, "killed by a jackal".
 pub fn render_headstone(
     hero: &str,
     level: u32,
@@ -25,12 +26,6 @@ pub fn render_headstone(
         )
     };
 
-    let killer_desc = if killer.starts_with("a ") || killer.starts_with("an ") {
-        format!("killed by {killer}")
-    } else {
-        format!("killed by a {killer}")
-    };
-
     let mut lines = Vec::new();
     lines.push("               +-----------------------------+".to_string());
     lines.push("              /                               \\".to_string());
@@ -40,7 +35,7 @@ pub fn render_headstone(
     lines.push(center(hero));
     lines.push(center(&format!("Level {level}")));
     lines.push(center(&format!("Died on Dlvl {depth}")));
-    lines.push(center(&killer_desc));
+    lines.push(center(killer));
     lines.push(center(""));
     if !epitaph.is_empty() {
         lines.push(center(epitaph));
@@ -71,7 +66,7 @@ mod tests {
             "Conan",
             5,
             3,
-            "hill orc",
+            "killed by a hill orc",
             "2026-10-04",
             "Always fought bravely",
         );
@@ -79,7 +74,7 @@ mod tests {
         assert!(stone.contains("Conan"));
         assert!(stone.contains("Level 5"));
         assert!(stone.contains("Died on Dlvl 3"));
-        assert!(stone.contains("killed by a hill orc"));
+        assert!(stone.contains("|    killed by a hill orc     |"));
         assert!(stone.contains("Always fought bravely"));
         assert!(stone.contains("2026-10-04"));
         assert!(stone.contains("*************************************"));

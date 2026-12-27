@@ -50,6 +50,8 @@ pub struct Loader {
     pub(super) timers: bool,
     /// `level room`: the `m_id` of each room's resident, 0 for none.
     pub(super) residents: Vec<u32>,
+    /// A `seen` line has come.
+    seen: bool,
     /// A `level begin` has come: the next one at another depth leaves it.
     pub(super) level_loaded: bool,
     /// The level is a new one of a trace older than the `level doors` lines: its lines leave
@@ -310,6 +312,7 @@ impl Loader {
             alignbase: None,
             block: false,
             fresh: Vec::new(),
+            seen: false,
             off: HashMap::new(),
             rows: HashMap::new(),
             risings: Vec::new(),
@@ -345,6 +348,11 @@ impl Loader {
             "mongone" => self.mongone(line),
             "hero" => self.hero_line(line),
             "vitals" => self.vitals_line(line),
+            "seen" => {
+                let first = !std::mem::replace(&mut self.seen, true);
+                super::past::seen(&mut self.world, line, first);
+            }
+            "achieved" => super::past::achieved(&mut self.world, line),
             "call" | "poss" => {}
             "ret" => self.world.level.regions.append(&mut self.new_clouds),
             other => panic!("not a state tag: {other}"),

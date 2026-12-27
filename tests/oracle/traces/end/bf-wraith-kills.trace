@@ -62,6 +62,7 @@ vitals 12 born=1 died=0 flags=0
 vitals 70 born=1 died=0 flags=0
 vitals 116 born=1 died=0 flags=16
 vitals 322 born=1 died=0 flags=0
+seen dnum=0 dlevel=1 ureached=8 br=-1 flags=0 feat=[0,0,0,0,0,0,0,0,0,0,0,0,0] rooms=[]
 cmd key .
 rng rn2(70)=11 @maybe_generate_rnd_mon allmain.c:166
 rng rn2(100)=10 @regen_hp allmain.c:662

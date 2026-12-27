@@ -7,6 +7,7 @@
 //! question, shows the next page, or ends with [`Reply::Ended`].
 
 use nethacked_i18n::Messages;
+use nethacked_sim::calendar::yyyymmdd;
 use nethacked_sim::options::PARANOID_QUIT;
 use nethacked_sim::{EndHow, GameEnd, Quitting, SimulationWorld};
 
@@ -29,6 +30,24 @@ pub(crate) struct EndContext {
     pub year: i32,
     pub date: u32,
     pub time: Option<u32>,
+}
+
+impl EndContext {
+    /// This, with what the host left out taken from the engine's time of the end.
+    // C: end.c really_done, which gives one `endtime` to the stone, the dumplog and the record
+    pub(crate) fn at(&self, end: &GameEnd) -> Self {
+        let mut full = self.clone();
+        if let (0, Some(now)) = (full.date, end.endtime) {
+            full.date = u32::try_from(yyyymmdd(now)).unwrap_or(0);
+            let secs = now.rem_euclid(24 * 60 * 60) as u32;
+            let time = secs / 3600 * 10_000 + secs / 60 % 60 * 100 + secs % 60;
+            full.time.get_or_insert(time);
+        }
+        if full.year == 0 {
+            full.year = (full.date / 10_000) as i32;
+        }
+        full
+    }
 }
 
 /// One DYWYPI question: its `disclose` letter and C's choices. Its page is
@@ -136,7 +155,7 @@ impl AgentSession {
         }
         let end = self.world().game_end().cloned().unwrap_or(end);
         if !stopped {
-            let year = self.end_context.year;
+            let year = self.end_context.at(&end).year;
             page(answers, end_window(self.world(), &end, year))?;
         }
         let mut lines = end.score_list.clone();

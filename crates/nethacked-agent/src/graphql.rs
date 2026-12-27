@@ -143,7 +143,6 @@ impl QueryRoot {
             .map_err(async_graphql::Error::new)
     }
 
-    /// Renders classic 80x21 ASCII dungeon map.
     /// The bones files (`bones`, by level key) and the record of scores (`record`) the
     /// game holds, to keep for later games; after an end, with this game's.
     async fn host_files(
@@ -157,6 +156,7 @@ impl QueryRoot {
             .map_err(async_graphql::Error::new)
     }
 
+    /// Renders classic 80x21 ASCII dungeon map.
     async fn ascii_map(&self, ctx: &Context<'_>) -> async_graphql::Result<String> {
         let state = ctx.data_unchecked::<AppState>();
         state

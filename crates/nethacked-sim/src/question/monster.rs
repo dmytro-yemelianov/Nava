@@ -17,6 +17,7 @@ use serde::{Deserialize, Serialize};
 
 use super::{PendingQuestion, QuestionKind, QuestionView};
 use crate::events::GameEvent;
+use crate::mon_types::MMove;
 use crate::vault::GuardAsk;
 use crate::world::{is_zero_u32, say, SimulationWorld};
 
@@ -94,6 +95,9 @@ impl Undress {
 /// The locals of the C frames above the asking function.
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Resume {
+    /// `dochug`'s `status`, when she asked inside `m_move`: the rest of the turn follows.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub moving: Option<MMove>,
     /// `dochug`'s `distfleeck` (`inrange`, `nearby`, `scared`), which the
     /// rest of its turn reads after the blackmail.
     pub reach: Option<(bool, bool, bool)>,
@@ -222,10 +226,10 @@ impl SimulationWorld {
             self.attack.mon_moving = false;
             return events;
         };
-        let died = self.dochug_resume(q.mon, &q.stage, q.resume.reach, ret, &mut events);
+        let died = self.dochug_resume(q.mon, &q.stage, &q.resume, ret, &mut events);
         if let Some(r) = self.monster_resume() {
-            // not modelled: a question in the rest of its turn, whose dochugw
-            // test is lost; no monster that asks does so twice in a turn
+            // a question in the rest of its turn: its frames wait on
+            r.chugw = q.resume.chugw;
             (r.somebody_can_move, r.umoved) = (q.resume.somebody_can_move, q.resume.umoved);
             r.owed = q.resume.owed;
             self.attack.mon_moving = false;

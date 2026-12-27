@@ -250,7 +250,8 @@ impl SimulationWorld {
         };
         // if invocation did not yet occur, teleporting into the last level
         // of Gehennom is forbidden
-        if self.inhell() && !self.plight.uevent.invoked && newlev >= deepest {
+        let barred = self.inhell() && !self.plight.uevent.invoked;
+        if !self.wizard() && barred && newlev >= deepest {
             newlev = deepest - 1;
             say(events, Messages::tele_sorry(self.locale));
         }

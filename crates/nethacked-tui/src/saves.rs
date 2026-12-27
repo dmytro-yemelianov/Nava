@@ -44,13 +44,19 @@ pub(crate) fn save_path(dir: &Path, name: &str) -> PathBuf {
     dir.join("save").join(format!("{}.ned", safe_name(name)))
 }
 
-/// [`write_save`] of a game, with room made for it: where it cannot be written, bones are
-/// deleted, one at a time, until it can or none is left. No game is lost to them.
+/// Whether a write failed for want of room, which fewer bones can give.
+fn no_room(e: &io::Error) -> bool {
+    use io::ErrorKind::{QuotaExceeded, StorageFull};
+    matches!(e.kind(), StorageFull | QuotaExceeded)
+}
+
+/// [`write_save`] of a game, with room made for it: on a full disk bones are deleted, one at
+/// a time, until it fits or none is left. No game is lost to them.
 pub(crate) fn write_game(path: &Path, bytes: &[u8]) -> io::Result<()> {
     let dir = path.parent().and_then(Path::parent);
     loop {
         match write_save(path, bytes) {
-            Err(_) if dir.is_some_and(bones_files::make_room) => {}
+            Err(e) if no_room(&e) && dir.is_some_and(bones_files::make_room) => {}
             written => return written,
         }
     }
@@ -76,6 +82,21 @@ pub(crate) fn write_save(path: &Path, bytes: &[u8]) -> io::Result<()> {
 mod tests {
     use super::*;
     use std::ffi::OsString;
+
+    /// A save refused for another reason than a full disk costs no bones.
+    #[test]
+    fn only_a_full_disk_costs_bones() {
+        let dir = std::env::temp_dir().join(format!("nh-tui-room-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        let bones = bones_files::folder(&dir).join("D0.3");
+        write_save(&bones, b"head").unwrap();
+        // a file lies where the folder of the saves should be
+        std::fs::write(dir.join("save"), b"").unwrap();
+        assert!(write_game(&save_path(&dir, "Ann"), b"game").is_err());
+        assert!(bones.exists());
+        assert!(no_room(&io::Error::from(io::ErrorKind::StorageFull)));
+        let _ = std::fs::remove_dir_all(&dir);
+    }
 
     #[test]
     fn data_dir_prefers_xdg_then_home() {

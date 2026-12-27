@@ -5,7 +5,7 @@
 //! and tracking graveyard statistics across distributed NetHackED game sessions.
 
 use crate::bones::headstone::render_headstone;
-use crate::bones::BonesUpload;
+use crate::bones::{BonesUpload, MAX_KILLER_CHARS};
 use crate::netconfig::bearer_ok;
 use axum::{
     extract::{Path, State},
@@ -20,7 +20,6 @@ use std::collections::BTreeMap;
 use std::sync::{Arc, Mutex};
 
 pub const MAX_NAME_CHARS: usize = 32;
-pub const MAX_KILLER_CHARS: usize = 64;
 pub const MAX_BONESID_CHARS: usize = 12;
 pub const MAX_FILE_BYTES: usize = 2 * 1024 * 1024;
 pub const MAX_DEPTH: u32 = 60;

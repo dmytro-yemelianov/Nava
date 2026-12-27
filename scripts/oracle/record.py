@@ -98,7 +98,7 @@ BODY_RE = re.compile(
     r"|probe .*|step \S+ ident=\d+|draws \d+"
     # O1 (M8a): an imagined word (orcword.h)
     r'|word [a-z_]+ "(\\.|[^"\\])*"( code=.)? @ \w+\(\S+:\d+\)'
-    r"|(level|sq|mon|mongone|hero|vitals|call|poss|ret)( .*)?)$")
+    r"|(level|sq|mon|mongone|hero|vitals|call|poss|ret|seen|achieved)( .*)?)$")
 
 
 class RecordError(Exception):

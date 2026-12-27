@@ -273,7 +273,7 @@ The script, one line each (`;` starts a comment):
 | `keys STR` | one key per character, e.g. `keys 20s` |
 | `ext NAME` | an extended command; send `key #` first |
 | `line TEXT` | the answer to a `getlin` prompt; `line \s` is one space |
-| `yn X` | the answer to a yes/no, `getobj` or direction prompt; escapes as for `key` |
+| `yn X` | the answer to a yes/no, `getobj` or direction prompt; escapes as for `key`. `\e` at a question with choices is what C's tty gives (win/tty/topl.c): `q`, else `n`, else the default |
 | `line-default TEXT` | (M8b) the answer to every later `getlin` the script does not answer |
 | `history on` | (M8b) each later `putmsghistory` is written as `history TEXT`; a text file C shows is written as `file NAME` |
 | `yn $` | the last letter the prompt offers, i.e. the item added last (starting kits vary, so letters do); the gold where only `$` is offered |

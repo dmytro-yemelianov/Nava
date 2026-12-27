@@ -2,6 +2,7 @@
 //! `getbones`' refusal of a bad file, the two halves of end.c `really_done` and the
 //! host's time.
 
+use nethacked_core::engraving::{Engraving, EngravingMedium};
 use nethacked_sim::bones::BonesBody;
 use nethacked_sim::{EndHow, GameEvent, Killer, SimulationWorld, StoredLevel};
 use nethacked_types::Locale;
@@ -114,4 +115,27 @@ fn the_game_keeps_the_time_it_began_and_the_end_has_the_hosts() {
     w.end_game(EndHow::Quit, Killer::by("starvation"));
     assert_eq!(w.progress.history.birthday, Some(1_000));
     assert_eq!(w.game_end().expect("ended").endtime, Some(3_000));
+}
+
+// GR38-5. C: engrave.c rest_engravings, which counts the blanks itself
+#[test]
+fn a_text_that_begins_beyond_its_line_is_refused() {
+    let mut w = hero(5);
+    let id = w.bonesid(w.u_uz());
+    let mut kept = |off: usize| {
+        let mut body = body_of(&w);
+        let mut text = Engraving::new("ad aerarium", EngravingMedium::Dust);
+        text.off = off;
+        body.level.level.engravings.insert(w.hero_coord(), text);
+        let mut events = Vec::new();
+        assert!(w.keep_bones(&id, &body, &mut events));
+        let whole = w
+            .open_bones(&id, &mut events)
+            .expect("this level's")
+            .is_some();
+        w.take_bones(&id, &mut events);
+        whole
+    };
+    assert!(kept(3));
+    assert!(!kept(usize::MAX) && !kept(1 << 40));
 }
