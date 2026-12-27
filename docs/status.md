@@ -11,7 +11,7 @@ The board of M8a is in the git history (`6bd87cc7c`); its reports are in `~/.cac
 | X1 | sim | Sonnet | done | `ebea940d0` | |
 | X2 | sim | Sonnet | done | `61f244054` | |
 | O1 | oracle | Sonnet | done | `c53ee5b8c` | 488 scenes; 24 of M8a recorded again |
-| O2 | oracle | Sonnet | running | | |
+| O2 | oracle | Sonnet | done | `54aff1bbf` | 123 of 488 scenes whole at the start |
 | P1 | pick | Opus | waits | | |
 | P2 | pick | Opus | waits | | |
 | W1 | walk | Opus | waits | | |
