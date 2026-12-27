@@ -2,17 +2,23 @@
 //! command leaves to be done next, and `CQ_REPEAT`, the last command with its answers
 //! for `^A`. A queued command takes its object and its way from the entries behind it,
 //! and so does every question it asks. Neither queue is saved, as in C.
+//! `^A` itself is in `doagain.rs`.
 
 use std::collections::VecDeque;
 
+use nethacked_arena::ItemId;
 use nethacked_core::{ActionAst, Reply};
+use nethacked_i18n::Messages;
 use nethacked_types::{Coord, Direction};
 
 use crate::dig::DIR_KEYS;
+use crate::doagain::{Doagain, Named};
 use crate::events::GameEvent;
-use crate::question::{AskForm, QuestionKind, Then};
-use crate::trap::pits::DIRS;
-use crate::world::SimulationWorld;
+use crate::invent::compactify;
+use crate::question::{AskForm, PendingQuestion, QuestionKind, Said, Then};
+use crate::trap::pits::{xytodir, DIRS};
+use crate::untrap::GetobjOk;
+use crate::world::{say, SimulationWorld};
 
 /// Which queue.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -55,7 +61,9 @@ pub enum Queued {
     },
     /// The player answers this one.
     UserInput,
-    /// An answer of the command that `^A` repeats.
+    /// The command that `^A` repeats.
+    Again(ActionAst, Named),
+    /// An answer of it.
     Reply(Reply),
 }
 
@@ -65,7 +73,7 @@ pub struct CommandQueue {
     canned: VecDeque<Queued>,
     repeat: VecDeque<Queued>,
     /// `^A` is at work: the entries come from the repeat queue.
-    pub in_doagain: bool,
+    doagain: Option<Doagain>,
 }
 
 impl CommandQueue {
@@ -76,8 +84,33 @@ impl CommandQueue {
         }
     }
 
-    fn current(&self) -> Cq {
-        match self.in_doagain {
+    /// C `gi.in_doagain`.
+    pub fn in_doagain(&self) -> bool {
+        self.doagain.is_some()
+    }
+
+    /// `^A` begins: the entries come from the repeat queue, which is kept.
+    // C: cmd.c do_repeat
+    pub(crate) fn begin_doagain(&mut self) {
+        self.doagain = Some(Doagain {
+            kept: self.repeat.clone(),
+            started: false,
+        });
+    }
+
+    /// `^A` ends once its one command is done; whether it did.
+    // C: cmd.c do_repeat
+    fn end_doagain(&mut self) -> bool {
+        let Some(done) = self.doagain.take_if(|d| d.started) else {
+            return false;
+        };
+        self.repeat = done.kept;
+        true
+    }
+
+    /// The queue in use.
+    pub fn current(&self) -> Cq {
+        match self.in_doagain() {
             true => Cq::Repeat,
             false => Cq::Canned,
         }
@@ -93,6 +126,9 @@ impl CommandQueue {
     // C: cmd.c cmdq_pop
     pub fn pop(&mut self) -> Option<Queued> {
         let q = self.current();
+        if let Some(doagain) = &mut self.doagain {
+            doagain.started = true;
+        }
         self.of(q).pop_front()
     }
 
@@ -184,21 +220,6 @@ impl SimulationWorld {
         }
     }
 
-    /// The command and its answers, for `^A`. A queued answer is not recorded.
-    // C: cmd.c rhack, yn_function
-    pub(crate) fn record_repeat(&mut self, action: &ActionAst) {
-        let queue = &mut self.moveloop.queue;
-        match action {
-            _ if queue.in_doagain => {}
-            ActionAst::Repeat => {}
-            ActionAst::Answer(reply) => queue.add(Cq::Repeat, Queued::Reply(reply.clone())),
-            _ => {
-                queue.clear(Cq::Repeat);
-                queue.add(Cq::Repeat, Queued::Action(action.clone()));
-            }
-        }
-    }
-
     /// Runs what is queued, once the hero can act: a waiting question takes its
     /// answer from the queue, else the next command runs.
     // C: cmd.c rhack
@@ -211,11 +232,19 @@ impl SimulationWorld {
                 events.extend(self.step_player_action(ActionAst::Answer(reply)));
                 continue;
             }
+            if self.moveloop.queue.end_doagain() {
+                continue;
+            }
             if self.hero_helpless() {
                 return;
             }
             match self.moveloop.queue.pop() {
                 None => return,
+                Some(Queued::Again(action, named)) => {
+                    if let Some(action) = self.again(action, &named) {
+                        events.extend(self.step_player_action(action));
+                    }
+                }
                 Some(Queued::Action(action)) => events.extend(self.step_player_action(action)),
                 Some(Queued::Command(cmd)) => self.run_command(cmd, events),
                 Some(Queued::Reply(reply)) => {
@@ -241,7 +270,7 @@ impl SimulationWorld {
                     None => self.cmdq_clear(Cq::Canned),
                 }
             }
-            Some(Queued::UserInput) => self.ask_canned_object(cmd),
+            Some(Queued::UserInput) => self.ask_canned_object(cmd, events),
             _ => self.cmdq_clear(Cq::Canned),
         }
     }
@@ -252,33 +281,96 @@ impl SimulationWorld {
         if cmd == Canned::Throw {
             if let Some(&Queued::Dir { dx, dy, dz }) = self.moveloop.queue.peek(Cq::Canned) {
                 self.moveloop.queue.pop();
+                if dz == 0 && xytodir(dx.into(), dy.into()).is_none() {
+                    return; // C has no direction key for it, and its getdir fails
+                }
                 dir = Some(way(dx, dy, dz));
             }
         }
         events.extend(self.step_player_action(canned_action(cmd, idx, dir)));
     }
 
+    /// The things of the pack that `cmd` takes, each with whether its prompt names it.
+    // C: invent.c getobj; dothrow.c throw_ok; eat.c offer_ok; potion.c dip_ok
+    fn canned_things(&self, cmd: Canned) -> Vec<(ItemId, bool)> {
+        let fit = |&otmp: &ItemId| match cmd {
+            Canned::Throw => self.throw_ok(otmp),
+            Canned::Sacrifice => self.offer_ok(otmp),
+            Canned::Dip => self.dip_ok(Some(otmp)),
+            // every other one comes with its letter
+            _ => GetobjOk::Suggest,
+        };
+        let rows = self.invent().into_iter().filter_map(|o| match fit(&o) {
+            GetobjOk::Suggest => Some((o, true)),
+            GetobjOk::Downplay => Some((o, false)),
+            _ => None,
+        });
+        rows.collect()
+    }
+
     /// The object of a queued command that the player names.
-    // not modelled: the getobj filter of each command (L3)
-    fn ask_canned_object(&mut self, cmd: Canned) {
-        let rows = self.pack_rows();
-        let prompt = "What do you want to use?".to_string();
+    // C: invent.c getobj
+    fn ask_canned_object(&mut self, cmd: Canned, events: &mut Vec<GameEvent>) {
+        let verb = match cmd {
+            Canned::Throw => "throw",
+            Canned::Sacrifice => "sacrifice",
+            Canned::Dip => "dip",
+            Canned::Drop => "drop",
+            _ => "use or apply",
+        };
+        let things = self.canned_things(cmd);
+        if things.is_empty() {
+            self.cmdq_clear(Cq::Canned);
+            return say(events, &Messages::nothing_to(verb, self.locale));
+        }
+        let named = things.iter().filter(|thing| thing.1);
+        let letters: Vec<char> = named.map(|thing| self.inv_letter(thing.0)).collect();
+        let prompt = Messages::getobj_prompt(verb, &compactify(&letters), self.locale);
+        let rows = things.into_iter().map(|(item, _)| self.pack_row(item));
         let form = AskForm::Menu {
-            rows,
+            rows: rows.collect(),
             heads: Vec::new(),
         };
         self.ask(prompt, form, Then::CannedObject(cmd));
+    }
+
+    /// The object the player named for `cmd`.
+    pub(crate) fn canned_object_named(
+        &mut self,
+        cmd: Canned,
+        said: Said,
+        events: &mut Vec<GameEvent>,
+    ) {
+        let picked = match said {
+            Said::Picks(picks) => picks.first().map(|pick| pick.0),
+            _ => None,
+        };
+        let thing = picked.and_then(|row| self.canned_things(cmd).get(row).copied());
+        let place = |(otmp, _)| self.invent().iter().position(|&o| o == otmp);
+        match thing.and_then(place) {
+            Some(idx) => self.run_on(cmd, idx, events),
+            None => self.cmdq_clear(Cq::Canned),
+        }
+    }
+
+    /// The question is for the object of a queued command.
+    fn names_canned_object(&self) -> bool {
+        matches!(&self.pending, Some(PendingQuestion::Ask(q)) if matches!(q.then, Then::CannedObject(_)))
     }
 
     /// The queued answer to the waiting question; `None` when the player is to give it.
     // C: cmd.c yn_function, getdir; getpos.c getpos
     fn queued_answer(&mut self) -> Option<Reply> {
         let view = self.pending_question()?;
-        // a command behind the question waits for the player's answer
-        if matches!(
-            self.moveloop.queue.peek(Cq::Canned)?,
-            Queued::Command(_) | Queued::Action(_)
-        ) {
+        // a command behind the question waits for the player's answer, and so does what
+        // a command takes once its object is named
+        let queue = &self.moveloop.queue;
+        if self.names_canned_object()
+            || matches!(
+                queue.peek(queue.current())?,
+                Queued::Command(_) | Queued::Action(_) | Queued::Again(..)
+            )
+        {
             return None;
         }
         let entry = self.moveloop.queue.pop()?;

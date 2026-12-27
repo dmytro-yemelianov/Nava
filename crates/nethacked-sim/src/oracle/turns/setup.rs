@@ -24,6 +24,30 @@ pub(super) fn looked(world: &SimulationWorld) -> SimulationWorld {
     w
 }
 
+/// No line of a trace names the squares' `seenv` or what the map shows of them: the map as she
+/// sees it from her square, for a command that reads it.
+// C: vision.c vision_recalc
+pub(super) fn drawn(w: &mut SimulationWorld) {
+    w.vision_recalc();
+    w.update_memory();
+}
+
+/// The ground of the squares she has seen (`seenv`) and does not see now, as it is.
+// C: rm.h struct rm seenv
+pub(super) fn remember_seen(w: &mut SimulationWorld, seen: &[(Coord, u8)]) {
+    for &(at, seenv) in seen {
+        if w.remembered_glyph(at).is_none() {
+            w.level.set_seenv(at, seenv);
+            let mut saw = w.sight_of(at, None, None);
+            // a script made the engraving there after she saw the square
+            saw.ground.iter_mut().for_each(|g| g.engraving = false);
+            w.level.last_seen.insert(at, saw);
+            let glyph = w.terrain_glyph(at);
+            w.level.remember(at, glyph, None);
+        }
+    }
+}
+
 /// No line of a trace names `go.oldcap`: `polymon` has told a
 /// hero in another form of her load.
 // C: polyself.c polymon, its encumber_msg

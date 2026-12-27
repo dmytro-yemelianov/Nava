@@ -107,9 +107,7 @@ impl SimulationWorld {
         }
         self.newgame_goes_on();
         events.extend(self.welcome(true));
-        if std::mem::take(&mut self.move_ctx.first_look) {
-            self.notice_all_mons(true, events);
-        }
+        self.first_look(events);
     }
 
     /// The legend of the Amulet, which the greeting shows first.

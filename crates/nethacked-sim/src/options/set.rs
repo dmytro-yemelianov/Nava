@@ -283,8 +283,6 @@ fn truth(value: &str) -> Option<bool> {
     }
 }
 
-// not modelled: what a change does besides:
-// `a11y.msg_loc` of accessiblemsg (L2)
 // C: options.c optfn_boolean
 fn set_boolean(store: &mut Store, change: Change, out: &mut SetOutcome) -> bool {
     let name = change.info.name;

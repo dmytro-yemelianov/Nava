@@ -45,8 +45,7 @@ fn answer(w: &mut SimulationWorld, reply: Reply) -> (Vec<String>, String) {
     )
 }
 
-/// C's menu after the last pick in `scene`: its prompt, and its rows but for the look into
-/// the texts (L1).
+/// C's menu after the last pick in `scene`: its prompt and its rows.
 fn c_menu(scene: &str) -> (String, Vec<String>) {
     let (mut rows, mut asked, mut picked) = (Vec::new(), String::new(), false);
     for event in oracle::load(scene).events {
@@ -60,7 +59,6 @@ fn c_menu(scene: &str) -> (String, Vec<String>) {
             _ => {}
         }
     }
-    rows.retain(|row: &String| !row.starts_with("Look up information"));
     (asked, rows)
 }
 

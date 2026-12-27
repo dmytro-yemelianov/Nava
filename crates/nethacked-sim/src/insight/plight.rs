@@ -14,34 +14,10 @@ use nethacked_types::{ActorId, Buc, Locale};
 use super::page::Mode;
 use super::status::paren;
 use super::Enlightenment;
+use crate::getpos::dxdy_to_dist_descr;
 use crate::sight::UTrapType;
 use crate::trap::parts::{mbodypart, Part};
-use crate::trap::pits::xytodir;
 use crate::world::SimulationWorld;
-
-/// C `dxdy_to_dist_descr(dx, dy, TRUE)`: "here", "northwest" or "2north,3east".
-// C: getpos.c dxdy_to_dist_descr
-fn dxdy_to_dist_descr(dx: i32, dy: i32, word: impl Fn(&'static str) -> String) -> String {
-    let ns = if dy > 0 { "south" } else { "north" };
-    let ew = if dx > 0 { "east" } else { "west" };
-    if dx == 0 && dy == 0 {
-        return word("here");
-    }
-    if xytodir(dx, dy).is_some() {
-        // explicit direction; 'one step' is implicit
-        return word(match (dx, dy) {
-            (0, _) => ns,
-            (_, 0) => ew,
-            (1.., 1..) => "southeast",
-            (1.., _) => "northeast",
-            (_, 1..) => "southwest",
-            _ => "northwest",
-        });
-    }
-    let part = |d: i32, dir| (d != 0).then(|| format!("{}{}", d.abs(), word(dir)));
-    let parts: Vec<String> = [part(dy, ns), part(dx, ew)].into_iter().flatten().collect();
-    parts.join(",")
-}
 
 impl SimulationWorld {
     /// External troubles: a ball, a trap, a monster, a cursed saddle.
@@ -143,7 +119,7 @@ impl SimulationWorld {
             let here = self.hero_coord();
             let (dx, dy) = (at.x as i32 - here.x as i32, at.y as i32 - here.y as i32);
             let word = |w: &'static str| self.enl_word(w).to_string();
-            let dist = dxdy_to_dist_descr(dx, dy, word);
+            let dist = dxdy_to_dist_descr(dx, dy, true, word);
             let text = match self.hero.upolyd() && self.hero_sticks() {
                 true => "holding %s (%s)",
                 false => "held by %s (%s)",

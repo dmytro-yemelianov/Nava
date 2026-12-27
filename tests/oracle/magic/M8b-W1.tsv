@@ -56,8 +56,8 @@ w1-spot	whole	5
 w1-spot-invisible	whole	4
 w1-stairs	whole	2
 w1-stairs-quiet	whole	2
-w1-tips-getpos	stub do_look	0
-w1-tips-getpos-off	stub do_look	0
+w1-tips-getpos	whole	2
+w1-tips-getpos-off	whole	2
 w1-tips-off	whole	3
 w1-tips-swim	whole	4
 w1-walls	whole	6

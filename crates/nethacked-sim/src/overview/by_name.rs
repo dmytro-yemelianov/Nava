@@ -6,7 +6,7 @@ use crate::dungeon::d_level;
 use crate::world::SimulationWorld;
 
 /// Where C's `strstri(text, part)` finds `part`, in any case.
-fn strstri(text: &str, part: &str) -> Option<usize> {
+pub(crate) fn strstri(text: &str, part: &str) -> Option<usize> {
     let mut starts = text.char_indices().map(|(at, _)| at);
     starts.find(|&at| {
         let here = text.as_bytes()[at..].get(..part.len());

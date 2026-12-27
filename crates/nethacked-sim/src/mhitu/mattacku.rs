@@ -142,7 +142,7 @@ impl SimulationWorld {
         let seen = v.youseeit || self.sensemon(&self.arena.actors[mon]);
         let view = self.monster_view(mon);
         if self.plight.ustuck == Some(mon) {
-            say(events, &Messages::loosens_its_grip(&view, self.locale));
+            self.say_of(events, mon, &Messages::loosens_its_grip(&view, self.locale));
         } else if !v.range2 {
             let who = seen.then_some(&view);
             say(events, &Messages::pulls_back_from_prayer(who, self.locale));
@@ -364,13 +364,17 @@ impl SimulationWorld {
         let mdat = self.mdat(mon);
         let (digester, whirly) = (mdat.is_some_and(digests), mdat.is_some_and(is_whirly));
         if digester {
-            say(events, &Messages::gulps_some_air(&view, self.locale));
+            self.say_of(events, mon, &Messages::gulps_some_air(&view, self.locale));
         } else if r.v.youseeit {
             events.push(GameEvent::BlowWide {
                 attacker: mon,
                 at: self.mux(mon),
             });
-            say(events, &Messages::lunges_and_recoils(&view, self.locale));
+            self.say_of(
+                events,
+                mon,
+                &Messages::lunges_and_recoils(&view, self.locale),
+            );
         } else if let Some(opening) = self.you_hear() {
             // not modelled: Soundeffect(se_rushing_wind_noise) (sound)
             say(

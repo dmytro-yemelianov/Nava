@@ -3,6 +3,7 @@
 
 #![allow(clippy::duplicate_mod)] // each module takes the shared files of support/ by its own `#[path]`
 
+mod a11y_tests;
 mod accessory_tests;
 mod actor_identity_tests;
 mod actor_sex_tests;
@@ -79,6 +80,7 @@ mod growth_tests;
 mod hard_book_tests;
 mod he02_zap_exercise_tests;
 mod hear_tests;
+mod help_tests;
 mod helpless_reason_tests;
 mod hero_armor_ac_tests;
 mod hero_attribute_damage_tests;
@@ -117,6 +119,7 @@ mod light_tests;
 mod limbo_tests;
 mod lock_tests;
 mod look_lines_tests;
+mod look_tests;
 mod loot_shop_tests;
 mod loot_tests;
 mod m4_gate1;

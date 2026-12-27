@@ -80,7 +80,7 @@ impl SimulationWorld {
     // C: allmain.c newgame
     pub(crate) fn newgame_end(&mut self) {
         self.notice_mon_on(); // now we can notice monsters
-        self.move_ctx.first_look = true;
+        self.moveloop.new_game = true;
     }
 
     /// An empty pack, the kits of the role and the race and the gold, then the attributes.

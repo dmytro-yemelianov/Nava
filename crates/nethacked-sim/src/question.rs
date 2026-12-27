@@ -37,6 +37,7 @@ mod climb;
 mod debug;
 mod direction;
 mod feature;
+mod fits;
 mod getobj;
 mod help_dir;
 mod identify;

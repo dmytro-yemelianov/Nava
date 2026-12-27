@@ -25,6 +25,10 @@ pub enum PositionPurpose {
     TeleportFromThrone(Coord),
     /// `dotele` by a teleportation trap: at will, but without the hunger.
     TeleportByTrap,
+    /// `;` (`quick`) or `/` (pager.c `do_look`).
+    Look { quick: bool },
+    /// cmd.c `getdir` with `_`: a click on a far square for `#therecmdmenu`.
+    Click,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -56,12 +60,20 @@ impl PositionQuestion {
 
 impl SimulationWorld {
     /// A square, or Escape, ends the question.
-    // C: teleport.c scrolltele, dotele
+    // C: teleport.c scrolltele, dotele; pager.c do_look
     pub(super) fn answer_position(&mut self, reply: Reply) -> Vec<GameEvent> {
         let mut events = Vec::new();
         let Some(PendingQuestion::Position(q)) = self.pending.take() else {
             return events;
         };
+        if let (PositionPurpose::Look { quick }, Reply::Position(at)) = (q.purpose, &reply) {
+            self.look_at_picked(*at, quick, &mut events);
+            return events;
+        }
+        if q.purpose == PositionPurpose::Click && reply != Reply::Quit {
+            self.there_clicked(reply, &mut events);
+            return events;
+        }
         match reply {
             Reply::Position(c) => self.scrolltele_to(c, &mut events),
             Reply::Quit => {} // abort

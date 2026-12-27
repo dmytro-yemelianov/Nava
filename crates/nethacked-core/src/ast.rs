@@ -111,6 +111,10 @@ pub enum ActionAst {
     Wipe,
     /// `#lookaround` (C `dolookaround`).
     LookAround,
+    /// `/` (C `dowhatis`).
+    WhatIs,
+    /// `;` (C `doquickwhatis`): the square, or the player is asked for it.
+    Glance(Option<Coord>),
     /// `?` (C `dohelp`).
     Help,
     /// `&` (C `dowhatdoes`).

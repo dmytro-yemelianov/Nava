@@ -20,10 +20,23 @@ pub(super) fn early_command(
     if let Some(command) = strange_direction(key, answers, world) {
         return Some(Ok(command));
     }
+    if let Some(command) = to_level(key, answers) {
+        return Some(Ok(command));
+    }
     let steed = kick_from_the_saddle(key, answers, world);
     match steed.or_else(|| magic_command(key, answers, world)) {
         Some(command) => Some(Ok(command)),
         None => menu_command(key, answers, world),
+    }
+}
+
+/// `^V` to a row of the menu of levels.
+// C: teleport.c level_tele
+fn to_level(key: &str, answers: &[&str]) -> Option<Command> {
+    match (key, answers) {
+        ("^V", ["line ?", "pickrow  astral:"]) => Some(Command::ToAstral),
+        ("^V", ["line ?", "pickrow Val-strt"]) => Some(Command::ToQuest),
+        _ => None,
     }
 }
 
@@ -76,7 +89,7 @@ fn strange_direction(key: &str, answers: &[&str], world: &SimulationWorld) -> Op
     })
 }
 
-/// The commands of options, help and menus (M8b). `/` has no action of the engine.
+/// The commands of options, help and menus (M8b).
 // C: cmd.c extcmdlist
 fn menu_command(
     key: &str,
@@ -114,10 +127,10 @@ fn menu_command(
         "`" => return Some(Ok(Command::ClassDiscoveries)),
         "?" => ActionAst::Help,
         "&" => ActionAst::WhatDoes,
-        "v" => ActionAst::VersionShort,
-        "V" => ActionAst::History,
+        "v" => ActionAst::Chronicle,
+        "V" => ActionAst::VersionShort,
         "^A" => ActionAst::Repeat,
-        "/" => return Some(Ok(Command::NotPorted("dowhatis", "L1"))),
+        "/" => ActionAst::WhatIs,
         // the letter of an object of the inventory's window opens its menu
         "i" => match answers {
             ["pick $", ..] => ActionAst::Gold(GoldUse::Menu),

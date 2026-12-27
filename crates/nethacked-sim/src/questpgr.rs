@@ -18,10 +18,18 @@ use crate::world::{say, SimulationWorld};
 /// C `QTEXT_FILE`.
 const QTEXT_FILE: &str = "quest.lua";
 
-/// A text of `quest.lua` and whether C shows it in a window.
+/// A text of `quest.lua`, whether C shows it in a window, and the line that `^P` recalls.
 struct QuestText {
     text: String,
     window: bool,
+    synopsis: Option<String>,
+}
+
+/// The line that stands for a long text without one of its own.
+// C: part of questpgr.c com_pager_core
+fn made_synopsis(text: &str) -> String {
+    let cut: String = text.chars().take(BUFSZ - 1 - 2).collect();
+    format!("[{}]", cut.replace('\n', " "))
 }
 
 impl SimulationWorld {
@@ -68,7 +76,7 @@ impl SimulationWorld {
     /// C `com_pager_core(section, msgid, showerror, rawtext)`: a new state for every text, whose
     /// `nhlib.lua` draws, then the text `msgid` of `section` in `quest.lua`, or in the text
     /// `source` of a test. False when there is none.
-    // not modelled: a text's synopsis, a line of ^P's list alone (M8b); the texts in Ukrainian (M8)
+    // not modelled: the texts in Ukrainian (M8)
     // C: questpgr.c com_pager_core
     fn com_pager_core(
         &mut self,
@@ -82,6 +90,10 @@ impl SimulationWorld {
             Some(told) if told.window => self.deliver_by_window(&told.text, events),
             Some(told) => self.deliver_by_pline(&told.text, events),
             None => {}
+        }
+        if let Some(synopsis) = text.as_ref().and_then(|told| told.synopsis.as_deref()) {
+            let text = self.convert_line(synopsis);
+            events.push(GameEvent::MsgHistory { text });
         }
         text.is_some()
     }
@@ -133,6 +145,7 @@ impl SimulationWorld {
         }
         let entry = [found];
         let text = get_table_str_opt(lua, self, &entry, "text", None)?;
+        let synopsis = get_table_str_opt(lua, self, &entry, "synopsis", None)?;
         let howtoput = ["pline", "window", "text", "menu", "default"];
         let output = get_table_option(lua, &entry, "output", Some("default"), &howtoput)?;
         // a text of several lines or a very long one goes to a window by default
@@ -143,7 +156,13 @@ impl SimulationWorld {
                 "default" => long,
                 _ => true,
             };
-            Some(QuestText { text, window })
+            let made = howtoput[output] == "default" && long;
+            let synopsis = synopsis.or_else(|| made.then(|| made_synopsis(&text)));
+            Some(QuestText {
+                text,
+                window,
+                synopsis,
+            })
         };
         if let Some(text) = text {
             return Ok(told(text));

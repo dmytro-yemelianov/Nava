@@ -224,6 +224,8 @@ fn every_action(item: ItemId) -> Vec<A> {
         A::ZapNowhere { item_index: 3 },
         A::ExploreMode,
         A::EnhanceFreely(vec![Skill::Dagger, Skill::Riding]),
+        A::WhatIs,
+        A::Glance(Some(Coord::new_unchecked(3, 4))),
     ]
 }
 
@@ -337,6 +339,8 @@ fn variant(action: &A) -> usize {
         A::ZapNowhere { .. } => 103,
         A::ExploreMode => 104,
         A::EnhanceFreely(_) => 105,
+        A::WhatIs => 106,
+        A::Glance(_) => 107,
     }
 }
 
@@ -393,8 +397,8 @@ fn the_json_of_every_action_is_what_it_was() {
     let item = serde_json::from_str(r#"{"idx":10,"version":1}"#).unwrap();
     let actions = every_action(item);
     let seen: std::collections::BTreeSet<_> = actions.iter().map(variant).collect();
-    assert_eq!(seen.len(), 106, "an action is missing from the list");
-    assert_eq!(seen.last(), Some(&105));
+    assert_eq!(seen.len(), 108, "an action is missing from the list");
+    assert_eq!(seen.last(), Some(&107));
     let want: Vec<&str> = ACTIONS.lines().collect();
     assert_eq!(actions.len(), want.len());
     for (action, line) in actions.iter().zip(&want) {

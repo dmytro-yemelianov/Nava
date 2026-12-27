@@ -254,6 +254,17 @@ impl Loader {
         }
     }
 
+    /// The squares whose `level row` tells that she has seen them, with C's `seenv`.
+    pub(super) fn squares_seen(&self) -> Vec<(Coord, u8)> {
+        let rows = self.rows.iter();
+        let plane = rows.filter_map(|(&y, planes)| Some((y, planes.get("seenv")?)));
+        plane
+            .flat_map(|(y, row)| (1..COLNO.min(row.len())).map(move |x| (x, y, row[x] as u8)))
+            .filter(|&(_, _, seenv)| seenv != 0)
+            .map(|(x, y, seenv)| (coord(x as i64, y as i64), seenv))
+            .collect()
+    }
+
     /// The square's `roomno`, `edge` and `horizontal` from its model.
     // C: rm.h struct rm roomno, edge, horizontal
     pub(super) fn set_sq_room(&mut self, x: usize, y: usize) {

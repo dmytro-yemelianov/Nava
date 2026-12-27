@@ -136,7 +136,7 @@ pub use monster_lines::{SitLine, ThroneLine}; // sitting (F2)
 pub use nethacked_types::Locale;
 use nethacked_types::{Alignment, BranchId};
 pub use objnam::WornPhrase;
-pub use pager::StuckIn;
+pub use pager::{InSight, RoomKnown, StuckIn};
 pub use weapon_prompts::Stack;
 pub use weapons::{
     BlowVerb, BodyBlow, BreakLine, EmptyHands, GoldThanks, Grip, GulpLine, SilverRings, Slipping,
@@ -965,22 +965,6 @@ impl Messages {
         match locale {
             Locale::En => "What do you want to look at:",
             Locale::Uk => "На що ви хочете подивитися:",
-        }
-    }
-
-    /// C `do_look` menu entry `/`.
-    pub fn look_on_map(locale: Locale) -> &'static str {
-        match locale {
-            Locale::En => "something on the map",
-            Locale::Uk => "щось на мапі",
-        }
-    }
-
-    /// C `do_look` menu entry `?`.
-    pub fn look_by_symbol(locale: Locale) -> &'static str {
-        match locale {
-            Locale::En => "something else (by symbol or name)",
-            Locale::Uk => "щось інше (за символом або назвою)",
         }
     }
 

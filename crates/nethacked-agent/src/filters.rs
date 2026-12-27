@@ -3,14 +3,13 @@
 
 use nethacked_arena::{ItemId, ItemRecord};
 use nethacked_core::ac::ArmorSlot;
-use nethacked_data::mondata::throws_rocks;
 use nethacked_data::{item_skill, ItemDef, ItemKindId as K, Prop, WornMask};
 use nethacked_sim::question::GetobjOk;
 use nethacked_sim::SimulationWorld;
 use nethacked_types::ItemClass as C;
 
 use crate::getobj::{carried_ids, Fit, ItemQuery};
-use crate::screen::hero_form;
+use crate::question::fit_of;
 
 /// `hands` is the C callback's answer for `-` (`obj_ok(NULL)`). Gold is
 /// excluded; [`with_gold`] changes that.
@@ -225,36 +224,9 @@ pub(crate) fn is_coin(w: &SimulationWorld, id: ItemId) -> bool {
     w.arena.items.get(id).is_some_and(|i| i.class == C::Coin)
 }
 
-/// C `throws_rocks(gy.youmonst.data)`.
-fn giant(w: &SimulationWorld) -> bool {
-    w.hero.upolyd() && hero_form(w).is_some_and(throws_rocks)
-}
-
 // C: dothrow.c throw_ok
 fn throw_ok(w: &SimulationWorld, index: usize) -> Fit {
-    let Some(o) = obj(w, index) else {
-        return Fit::Exclude;
-    };
-    // not a candidate if known to be stuck
-    if o.item.obj.bknown && w.welded(Some(o.id)) {
-        return Fit::Downplay;
-    }
-    let wielded = w.uwep() == Some(o.id);
-    if (wielded && w.throw_and_return(o.id)) || o.is(&[K::BOOMERANG]) {
-        return Fit::Suggest;
-    }
-    let twoweap_swap = w.uswapwep() == Some(o.id) && w.worn().twoweap();
-    if o.item.quantity == 1 && (wielded || twoweap_swap) {
-        return Fit::Downplay;
-    }
-    let uslinging =
-        w.uwep().and_then(|u| otyp(w, u)).and_then(item_skill) == Some(("sling", false));
-    match o.item.class {
-        C::Weapon if !uslinging => Fit::Suggest,
-        C::Gem if uslinging => Fit::Suggest,
-        _ if o.is(&[K::BOULDER]) && giant(w) => Fit::Suggest,
-        _ => Fit::Downplay,
-    }
+    fit_of(obj(w, index).map(|o| w.throw_ok(o.id)))
 }
 
 // C: do_wear.c equip_ok
@@ -416,22 +388,7 @@ fn rub_ok(w: &SimulationWorld, index: usize) -> Fit {
 
 // C: eat.c offer_ok
 fn offer_ok(w: &SimulationWorld, index: usize) -> Fit {
-    let Some(o) = obj(w, index) else {
-        return Fit::Exclude;
-    };
-    let amulet = o.item.class == C::Amulet;
-    if !amulet && o.item.class != C::Food {
-        return Fit::Exclude;
-    }
-    let corpse = o.item.corpse_species.is_some() || o.is(&[K::CORPSE]);
-    if !corpse && !o.is(&[K::AMULET_OF_YENDOR, K::FAKE_AMULET_OF_YENDOR]) {
-        return Fit::ExcludeSelectable;
-    }
-    // C Is_astralevel: corpses are downplayed there, amulets everywhere else
-    if (w.u_uz() == w.dungeon.topology.astral_level) != amulet {
-        return Fit::Downplay;
-    }
-    Fit::Suggest
+    fit_of(obj(w, index).map(|o| w.offer_ok(o.id)))
 }
 
 // C: do_name.c name_ok

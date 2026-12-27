@@ -110,9 +110,6 @@ pub struct MoveContext {
     /// C `a11y.mon_notices_blocked`: she notices no monster while it is not 0.
     #[serde(skip)]
     pub mon_notices_blocked: u32,
-    /// The new game has not told yet of the monsters she sees first.
-    #[serde(skip)]
-    pub first_look: bool,
     /// The legend a new game opens with (C `com_pager("legacy")`), once it has begun.
     #[serde(skip)]
     pub legend: Vec<String>,

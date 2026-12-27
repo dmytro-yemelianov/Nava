@@ -82,6 +82,11 @@ impl WaterPlace {
         }
     }
 
+    /// C's name; of what a hallucinating hero sees, the name of the true liquid.
+    pub fn plain(self) -> &'static str {
+        self.forms()[0]
+    }
+
     /// The Ukrainian nominative.
     pub(crate) fn nom_uk(self) -> Cow<'static, str> {
         match self {

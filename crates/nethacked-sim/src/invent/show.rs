@@ -231,7 +231,7 @@ impl SimulationWorld {
 
     /// The name of a tin whose making is not settled (an empty one) draws one.
     // C: objnam.c xname_flags; eat.c tin_details
-    pub(super) fn look_at_tin(&mut self, id: ItemId) {
+    pub(crate) fn look_at_tin(&mut self, id: ItemId) {
         if self.otyp(id) == Some(K::TIN) && self.arena.items[id].obj.known {
             self.tin_variety(id, true);
         }

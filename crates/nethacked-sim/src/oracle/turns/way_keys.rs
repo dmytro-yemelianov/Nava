@@ -39,3 +39,13 @@ pub(super) fn kick_from_the_saddle(
         }
     })
 }
+
+/// C's `m` prefix forces a search or a rest (`iflags.menu_requested`); twice, it is none.
+pub(super) fn after_prefixes(group: &[String], action: Command, travels: bool) -> (Command, bool) {
+    let prefixes = group.iter().filter(|g| *g == "key m").count();
+    let action = match prefixes {
+        2.. => Command::AfterTwoPrefixes(Box::new(action)),
+        _ => action,
+    };
+    (action, !travels && prefixes > 0)
+}

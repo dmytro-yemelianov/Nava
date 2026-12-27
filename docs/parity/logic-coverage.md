@@ -9,7 +9,7 @@ Referenced is not the same as ported exactly.
 
 |  | Functions | Mechanics | Referenced | Tested |
 |---|---:|---:|---:|---:|
-| all | 5086 | 1664 | 1515 | 856 |
+| all | 5086 | 1664 | 1522 | 863 |
 
 ## By area
 
@@ -17,7 +17,7 @@ Referenced is not the same as ported exactly.
 |---|---:|---:|---:|---:|
 | combat | 251 | 169 | 169 | 109 |
 | hero | 229 | 90 | 89 | 36 |
-| interface | 1619 | 233 | 119 | 57 |
+| interface | 1619 | 233 | 126 | 64 |
 | items | 1305 | 541 | 522 | 268 |
 | levelgen | 572 | 125 | 115 | 37 |
 | monsters | 462 | 184 | 184 | 140 |
@@ -37,14 +37,14 @@ Referenced is not the same as ported exactly.
 | botl.c | interface | 76 | 9 | 0 | 0 |
 | calendar.c | interface | 11 | 0 | 0 | 0 |
 | cfgfiles.c | interface | 92 | 5 | 1 | 0 |
-| cmd.c | interface | 148 | 36 | 22 | 12 |
+| cmd.c | interface | 148 | 36 | 24 | 14 |
 | coloratt.c | interface | 24 | 2 | 0 | 0 |
 | date.c | interface | 2 | 0 | 0 | 0 |
 | dbridge.c | world | 28 | 8 | 8 | 3 |
 | decl.c | interface | 3 | 0 | 0 | 0 |
 | detect.c | world | 42 | 22 | 22 | 11 |
 | dig.c | world | 34 | 19 | 18 | 13 |
-| display.c | interface | 71 | 1 | 0 | 0 |
+| display.c | interface | 71 | 1 | 1 | 1 |
 | dlb.c | interface | 0 | 0 | 0 | 0 |
 | do.c | world | 44 | 33 | 31 | 22 |
 | do_name.c | interface | 57 | 12 | 12 | 7 |
@@ -62,9 +62,9 @@ Referenced is not the same as ported exactly.
 | exper.c | hero | 9 | 4 | 4 | 2 |
 | explode.c | combat | 8 | 5 | 5 | 3 |
 | extralev.c | levelgen | 6 | 6 | 6 | 0 |
-| files.c | interface | 68 | 5 | 2 | 1 |
+| files.c | interface | 68 | 5 | 2 | 2 |
 | fountain.c | world | 16 | 16 | 16 | 10 |
-| getpos.c | interface | 22 | 3 | 1 | 1 |
+| getpos.c | interface | 22 | 3 | 2 | 1 |
 | glyphs.c | interface | 27 | 0 | 0 | 0 |
 | hack.c | world | 95 | 45 | 44 | 31 |
 | hacklib.c | interface | 49 | 0 | 0 | 0 |
@@ -102,7 +102,7 @@ Referenced is not the same as ported exactly.
 | objects.c | items | 1 | 0 | 0 | 0 |
 | objnam.c | items | 87 | 9 | 7 | 2 |
 | options.c | interface | 224 | 34 | 7 | 3 |
-| pager.c | interface | 46 | 10 | 7 | 1 |
+| pager.c | interface | 46 | 10 | 10 | 4 |
 | pickup.c | items | 66 | 32 | 28 | 19 |
 | pline.c | interface | 31 | 11 | 3 | 1 |
 | polyself.c | hero | 34 | 20 | 20 | 2 |

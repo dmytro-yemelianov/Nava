@@ -4,10 +4,10 @@
 use nethacked_arena::ItemId;
 use nethacked_core::{ActionAst, GoldUse};
 use nethacked_data::{ItemKindId, WornMask};
-use nethacked_types::{Coord, Direction, ItemClass, RingHand, Tile, COLNO, ROWNO};
+use nethacked_types::{Coord, Direction, ItemClass, Tile, COLNO, ROWNO};
 
 use super::list_keys::{list_command, listed_order, slain};
-use super::magic_keys::zap_direction;
+use super::magic_keys::{ring_finger, zap_direction};
 use super::menu_keys::after_m;
 use super::menu_keys::early_command;
 use super::way_keys::walk;
@@ -67,6 +67,8 @@ pub(super) enum Command {
     Look,
     /// Nothing for the engine to do: a key that only asked, or closed a window.
     Inventory,
+    /// Escape: she gave the command up, and `^A` has none to repeat.
+    Escape,
     /// `i` (C `ddoinv`): a window and no time.
     Pack,
     /// `#name` a monster: its square and the name.
@@ -77,6 +79,8 @@ pub(super) enum Command {
     WizWish,
     /// `^V` to the Astral Plane, picked in the debug mode's menu of levels.
     ToAstral,
+    /// `^V` to the first level of the quest, picked in the same menu.
+    ToQuest,
     /// `#polyself` of the debug mode, which takes no time.
     Polyself,
     /// `#levelchange` of the debug mode to a higher level, which takes no time.
@@ -146,13 +150,17 @@ pub(super) fn asked_replies(group: &[String]) -> Vec<String> {
             "key D",
             "ext wizcast",
             "key ?",
+            "key /",
             "ext herecmdmenu",
             "ext therecmdmenu",
+            "ext terrain",
         ];
         menus.contains(&g.as_str())
     });
     let answers = group.iter().filter(|g| {
-        let answers = ["yn ", "pick ", "line "].iter().any(|p| g.starts_with(p));
+        let answers = ["yn ", "pick ", "line ", "at "]
+            .iter()
+            .any(|p| g.starts_with(p));
         answers || *g == "line" || by_row && g.starts_with("pickrow ")
     });
     answers.skip(object + invoke).cloned().collect()
@@ -199,7 +207,8 @@ fn action_of(
     let action = match key {
         ":" => return Ok((Command::Look, count)),
         "i" => return Ok((Command::Pack, count)),
-        "^V" if answers == ["line ?", "pickrow  astral:"] => return Ok((Command::ToAstral, count)),
+        // the frontend's list of the old lines
+        "^P" => return Ok((Command::Inventory, count)),
         "s" => ActionAst::Search,
         "." => ActionAst::Wait,
         ">" => ActionAst::Descend,
@@ -296,6 +305,8 @@ fn extended(answers: &[&str]) -> Result<ActionAst, String> {
         ["ext tip", ..] => Ok(ActionAst::Tip),
         ["ext wipe", ..] => Ok(ActionAst::Wipe),
         ["ext lookaround", ..] => Ok(ActionAst::LookAround),
+        ["ext history", ..] => Ok(ActionAst::History),
+        ["ext versionshort", ..] => Ok(ActionAst::VersionShort),
         ["ext herecmdmenu", ..] => Ok(ActionAst::HereMenu),
         ["ext therecmdmenu", ..] => Ok(ActionAst::ThereMenu),
         other => Err(format!("key \"#\" {other:?} has no action in replay_turns")),
@@ -327,7 +338,7 @@ fn at_direction(key: &str, answers: &[&str], hero: Coord) -> Result<ActionAst, S
 }
 
 /// The keys that pick the cursor's square (C `getpos`: `.`, `,`, `;`, `:`).
-const PICK_KEYS: [&str; 4] = ["key .", "key ,", "key ;", "key :"];
+pub(super) const PICK_KEYS: [&str; 4] = ["key .", "key ,", "key ;", "key :"];
 
 /// A group of `_` (travel) whose cursor has not picked its square yet: the keys that move the
 /// cursor are the command's.
@@ -418,16 +429,6 @@ pub(super) fn group_action(
         }
     }
     action_of(&keys, &answers, world)
-}
-
-/// The answer to "Which ring-finger, Right or Left?".
-// C: do_wear.c accessory_or_armor_on
-fn ring_finger(answer: Option<char>) -> Option<RingHand> {
-    match answer {
-        Some('l') => Some(RingHand::Left),
-        Some('r') => Some(RingHand::Right),
-        _ => None,
-    }
 }
 
 /// The item commands (`w`, `t`, `a`, `q`, `r`, `e`, `d`, `z`, `P`) with the answers C was given.

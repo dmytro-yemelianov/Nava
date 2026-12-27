@@ -4,10 +4,12 @@
 
 mod directions;
 mod ground;
+mod keys;
 mod menus;
 mod underfoot;
 mod welcome;
 use crate::{t_align, Locale, Messages};
+use keys::command_help_uk_keys;
 use menus::command_help_uk_menus;
 use nethacked_types::Alignment;
 use underfoot::command_help_uk_underfoot;
@@ -115,6 +117,7 @@ fn command_help_uk_more(name: &str) -> Option<&'static str> {
     command_help_uk_underfoot(name)
         .or_else(|| command_help_uk_m4(name))
         .or_else(|| command_help_uk_menus(name))
+        .or_else(|| command_help_uk_keys(name))
 }
 
 /// [`command_help_uk`] for the M4 identification commands and M7a's magic.
@@ -463,22 +466,6 @@ impl Messages {
         match locale {
             Locale::En => "You feel no objects here.",
             Locale::Uk => "Ви не намацуєте тут жодних речей.",
-        }
-    }
-
-    /// C `cmd.c get_count`: `Sprintf(qbuf, "Count: %ld", cnt)`.
-    pub fn count_prompt(count: u32, locale: Locale) -> String {
-        match locale {
-            Locale::En => format!("Count: {count}"),
-            Locale::Uk => format!("Кількість: {count}"),
-        }
-    }
-
-    /// C wintty.c `process_menu_window`: `tty_getlin("Search for:", ...)`.
-    pub fn search_for(locale: Locale) -> String {
-        match locale {
-            Locale::En => "Search for:".to_string(),
-            Locale::Uk => "Шукати:".to_string(),
         }
     }
 

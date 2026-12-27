@@ -5,15 +5,18 @@
 
 use nethacked_arena::ItemId;
 use nethacked_core::Reply;
+use nethacked_types::Coord;
 use serde::{Deserialize, Serialize};
 
 use super::debug::DebugAsk;
 use super::{PendingQuestion, QuestionKind, QuestionRow, QuestionView};
 use crate::actions::DropRest;
+use crate::cmd_menu::MenuCmd;
 use crate::cmdq::Canned;
 use crate::end::{EndHow, Killer};
 use crate::events::GameEvent;
 use crate::menus::{MenuObj, Pick};
+use crate::pager::InfoStep;
 use crate::world::{say, SimulationWorld};
 
 /// How the question is put.
@@ -58,8 +61,29 @@ pub enum Then {
     },
     /// The menu of what can be done with `obj` (I2).
     ItemActions { obj: ItemId },
-    /// "More info?" about the encyclopedia's `name` (L1).
-    MoreInfo { name: String },
+    /// `/`: its menu, with the letter and the group accelerator of each row.
+    LookMenu { picks: Vec<(char, Option<char>)> },
+    /// `/`: the object of the pack to look up.
+    LookItem,
+    /// `/`: "Specify what?"
+    LookWord,
+    /// "More info?" about the first of `steps`; the cursor goes on from `again`.
+    MoreInfo {
+        steps: Vec<InfoStep>,
+        again: Option<Coord>,
+    },
+    /// `?`: its menu.
+    HelpMenu,
+    /// `&`: the key.
+    WhatDoes,
+    /// `#therecmdmenu`: the way to the square.
+    ThereWay,
+    /// What can be done with the square `at`, with the command of each row.
+    SquareMenu { at: Coord, picks: Vec<MenuCmd> },
+    /// The new name of the monster at `at`.
+    NameMonster { at: Coord },
+    /// The menu of a square: the spell to cast.
+    SpellToCast,
     /// The reroll of a new hero.
     Reroll,
     /// do_wear.c `better_not_take_that_off`; `rest` is what `A` has still to select.
@@ -211,14 +235,7 @@ impl SimulationWorld {
     fn resume(&mut self, then: Then, said: Said, events: &mut Vec<GameEvent>) {
         match then {
             Then::BreakWand { wand } => self.answer_break_wand(wand, said == Said::Yes, events),
-            Then::CannedObject(cmd) => match said {
-                Said::Picks(picks) => {
-                    if let Some(&(row, _)) = picks.first() {
-                        self.run_on(cmd, row, events);
-                    }
-                }
-                _ => self.cmdq_clear(crate::cmdq::Cq::Canned),
-            },
+            Then::CannedObject(cmd) => self.canned_object_named(cmd, said, events),
             Then::Options { names } => self.option_picked(&names, said, events),
             Then::OptionValue { name } => self.option_typed(&name, said, events),
             Then::DropThings { items } => self.drop_picked(&items, said, events),
@@ -227,6 +244,20 @@ impl SimulationWorld {
             Then::DropCorpse { obj, drops } => {
                 self.drop_corpse_answered(obj, drops, said == Said::Yes, events);
             }
+            Then::LookMenu { picks } => self.look_picked(&picks, said, events),
+            Then::LookItem => self.look_item_picked(said, events),
+            Then::LookWord => self.look_word_typed(said, events),
+            Then::MoreInfo { steps, again } => {
+                self.answer_more_info(steps, again, said == Said::Yes, events);
+            }
+            Then::HelpMenu => self.help_picked(said, events),
+            Then::WhatDoes => self.whatdoes_told(said, events),
+            Then::ThereWay => self.there_way_told(said, events),
+            Then::SquareMenu { at, picks } => {
+                self.square_menu_picked((at, &picks), said, events);
+            }
+            Then::NameMonster { at } => self.monster_named(at, said, events),
+            Then::SpellToCast => self.spell_to_cast_picked(said),
             Then::GlovesOff { gloves, rest } => {
                 self.gloves_off_answered(gloves, rest, said == Said::Yes, events);
             }
@@ -235,19 +266,22 @@ impl SimulationWorld {
             Then::Die { how, killer } => self.die_answered(how, killer, said == Said::Yes, events),
             Then::Debug(ask) => self.debug_answered(ask, said, events),
             Then::ItemActions { obj } => self.item_deed_answered(obj, said, events),
-            // each card gives its continuation here
-            Then::MoreInfo { .. } => {}
         }
     }
 
     /// The rows of a menu of everything she carries.
     pub(crate) fn pack_rows(&self) -> Vec<QuestionRow> {
         (self.invent().into_iter())
-            .map(|item| QuestionRow {
-                item,
-                letter: self.inv_letter(item),
-                text: self.doname(item),
-            })
+            .map(|item| self.pack_row(item))
             .collect()
+    }
+
+    /// One of [`Self::pack_rows`].
+    pub(crate) fn pack_row(&self, item: ItemId) -> QuestionRow {
+        QuestionRow {
+            item,
+            letter: self.inv_letter(item),
+            text: self.doname(item),
+        }
     }
 }

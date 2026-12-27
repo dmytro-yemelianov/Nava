@@ -9,7 +9,7 @@ pub use nethacked_i18n::Tip;
 impl SimulationWorld {
     /// C `handle_tip(tip)`: the tip, unless the option `tips` is off or it was
     /// given before; whether it was given now.
-    // not modelled: TIP_GETPOS, which the look about the map gives (L1)
+    // not modelled: TIP_GETPOS, which the cursor gives (F2)
     // C: hack.c handle_tip
     pub(crate) fn handle_tip(&mut self, tip: Tip, events: &mut Vec<GameEvent>) -> bool {
         if !self.options.tips || self.move_ctx.tips & bit(tip) != 0 {

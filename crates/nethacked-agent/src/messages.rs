@@ -40,7 +40,7 @@ pub fn messages_for(events: &[GameEvent], locale: Locale) -> Vec<String> {
     paged_messages(events, locale).0
 }
 
-/// [`messages_for`], and for each [`GameEvent::Page`] how many of the lines
+/// [`messages_for`], and for each window how many of the lines
 /// are said before its window (C tty `display_nhwindow`).
 fn paged_messages(events: &[GameEvent], locale: Locale) -> (Vec<String>, Vec<usize>) {
     let text = |i: Option<usize>| match i.and_then(|i| events.get(i)) {
@@ -49,7 +49,7 @@ fn paged_messages(events: &[GameEvent], locale: Locale) -> (Vec<String>, Vec<usi
     };
     let (mut lines, mut before) = (Vec::new(), Vec::new());
     for (i, ev) in events.iter().enumerate() {
-        if matches!(ev, GameEvent::Page { .. }) {
+        if matches!(ev, GameEvent::Page { .. } | GameEvent::ShowFile { .. }) {
             before.push(lines.len());
         }
         let around = Around {

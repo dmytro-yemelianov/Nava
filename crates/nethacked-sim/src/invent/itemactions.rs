@@ -12,7 +12,6 @@ use nethacked_i18n::objnam::the_unique_obj;
 use nethacked_i18n::{makeplural, ApplyTo, ItemDeed, Messages, ReadWhat, Which, WornKind};
 use nethacked_types::{ItemClass, Tile};
 
-use crate::events::GameEvent;
 use crate::identify::is_container;
 use crate::question::{AskForm, QuestionRow, Then};
 use crate::trap::parts::Part;
@@ -31,11 +30,11 @@ type Rows = Vec<(char, ItemDeed)>;
 impl SimulationWorld {
     /// The menu of `obj`: it takes no time, and the pick runs the command.
     // C: iactions.c itemactions
-    pub(crate) fn itemactions(&mut self, obj: ItemId, events: &mut Vec<GameEvent>) {
+    pub(crate) fn itemactions(&mut self, obj: ItemId) {
         if obj == PURSE() && self.player_gold == 0 {
             return;
         }
-        let looks_up = self.ia_checkfile(obj, events);
+        let looks_up = self.ia_checkfile(obj);
         let rows = self.item_deeds(obj, looks_up);
         let locale = self.locale;
         let rows = rows.into_iter().map(|(letter, deed)| QuestionRow {

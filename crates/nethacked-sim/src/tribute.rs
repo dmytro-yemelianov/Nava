@@ -7,6 +7,7 @@ use nethacked_i18n::{grammar::cap_the, LoreLine};
 use nethacked_types::generated::grammar::SIR_TERRY_NOVELS;
 
 use crate::events::GameEvent;
+use crate::naming::mungspaces;
 use crate::world::{say, SimulationWorld};
 
 /// C `Death_quote`'s `death_oid`: the id its passages are counted under.
@@ -79,52 +80,60 @@ impl SimulationWorld {
         (novel.id, novel.count, novel.pasg) = (oid, passagecnt.min(max), pasg);
     }
 
-    /// `read_tribute`'s passage of `title` in `section`: a chosen one's lines.
+    /// `read_tribute`'s passage of `title` in `section`: a chosen one's number and lines.
     // C: part of files.c read_tribute
     fn tribute_passage(
         &mut self,
         section: &str,
         title: &str,
         oid: u32,
-    ) -> Option<&'static [&'static str]> {
+    ) -> Option<(u32, &'static [&'static str])> {
         let named = |t: &&TributeTitle| {
             t.section.eq_ignore_ascii_case(section) && t.title.eq_ignore_ascii_case(title)
         };
         let found = TRIBUTE.iter().find(named)?;
         let target = self.choose_passage(found.count, oid);
         let passage = found.passages.iter().find(|(n, _)| *n == target)?;
-        Some(passage.1)
+        Some((target, passage.1))
     }
 
     /// C `read_tribute("books", title, 0, 0, 0, oid)`: a passage of the novel
-    /// on a page. Whether she grasped anything.
+    /// on a page, and its attribution for `^P`'s list. Whether she grasped anything.
     // C: files.c read_tribute
-    // not modelled: putmsghistory of the attribution, a line of ^P's list alone (M8b)
     pub(crate) fn read_tribute(
         &mut self,
         title: &str,
         oid: u32,
         events: &mut Vec<GameEvent>,
     ) -> bool {
-        let lines = self.tribute_passage("books", title, oid).unwrap_or(&[]);
-        if lines.iter().all(|line| line.is_empty()) {
+        let passage = self.tribute_passage("books", title, oid);
+        let (target, lines) = passage.unwrap_or((0, &[]));
+        let Some(lastline) = lines.iter().rev().find(|line| !line.is_empty()) else {
             say(
                 events,
                 &LoreLine::ForeignTranslation(title).text(self.locale),
             );
             return false;
-        }
+        };
         events.push(GameEvent::Page {
             title: String::new(),
             lines: lines.iter().map(|line| line.to_string()).collect(),
         });
+        let mut text = match lastline.contains('[') {
+            true => mungspaces(lastline),
+            false => format!("[{title}, by Terry Pratchett]"),
+        };
+        if let Some(end) = text.rfind(']') {
+            text.replace_range(end.., &format!("; passage #{target}]"));
+        }
+        events.push(GameEvent::MsgHistory { text });
         true
     }
 
     /// C `Death_quote(buf, bufsz)`: a line Death speaks in the novels.
     // C: files.c Death_quote
     pub(crate) fn death_quote(&mut self) -> Option<&'static str> {
-        let lines = self.tribute_passage("Death", "Death Quotes", DEATH_OID)?;
+        let (_, lines) = self.tribute_passage("Death", "Death Quotes", DEATH_OID)?;
         lines.first().copied().filter(|line| !line.is_empty())
     }
 }

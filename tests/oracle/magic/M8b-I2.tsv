@@ -54,8 +54,8 @@ i2-m-tip	whole	1
 i2-m-travel	whole	2
 i2-m-twice	whole	1
 i2-m-vanq	whole	3
-i2-m-version	stub dohistory	0
-i2-potions	stub ia_checkfile	10
+i2-m-version	whole	2
+i2-potions	whole	20
 i2-sink	whole	1
 i2-swap	whole	7
 i2-tools-a	whole	20

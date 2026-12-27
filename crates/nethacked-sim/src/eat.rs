@@ -55,6 +55,15 @@ pub struct Victual {
     pub fullwarn: bool,
 }
 
+/// C `struct tin_info` (context.h:39-43); C's `o_id` finds the tin again
+/// after a save, the id here survives one.
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
+pub struct TinInfo {
+    pub tin: Option<ItemId>,
+    pub usedtime: i32,
+    pub reqtime: i32,
+}
+
 impl SimulationWorld {
     /// C `doeat` for the carried item at `idx`, which `floorfood` would have
     /// given.

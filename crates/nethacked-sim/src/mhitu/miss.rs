@@ -6,7 +6,7 @@ use nethacked_i18n::{Lunge, Messages, WildMiss};
 use nethacked_types::{Attack, AttackType as At, DamageType as Ad};
 
 use crate::events::GameEvent;
-use crate::world::{say, SimulationWorld};
+use crate::world::SimulationWorld;
 
 impl SimulationWorld {
     /// C `missmu(mtmp, nearmiss, mattk)`: the monster missed the hero.
@@ -35,7 +35,7 @@ impl SimulationWorld {
         } else {
             Messages::monster_misses(&view, nearmiss && self.options.verbose, self.locale)
         };
-        say(events, &line);
+        self.say_of(events, mon, &line);
         self.stop_occupation(events);
     }
 
@@ -57,10 +57,8 @@ impl SimulationWorld {
         let one_of = self.arena.items[otemp].quantity > 1;
         let his = self.pronoun_sex(mon);
         let name = self.xname_observe(otemp);
-        say(
-            events,
-            &Messages::monster_swings(&view, verb, one_of, his, &name, self.locale),
-        );
+        let line = Messages::monster_swings(&view, verb, one_of, his, &name, self.locale);
+        self.say_of(events, mon, &line);
     }
 
     /// C `mon_visible(mon)`: the monster is neither invisible to the hero
@@ -106,7 +104,6 @@ impl SimulationWorld {
             _ => 0,
         };
         let view = self.monster_view(mon);
-        // not modelled: set_msg_xy, where the line is shown (display)
         let invisible = self.invis();
         let how = match (unotseen, compat) {
             (true, 0) => match self.rn2(3) {
@@ -124,6 +121,6 @@ impl SimulationWorld {
                 invisible,
             },
         };
-        say(events, &Messages::wild_miss(&view, how, self.locale));
+        self.say_of(events, mon, &Messages::wild_miss(&view, how, self.locale));
     }
 }

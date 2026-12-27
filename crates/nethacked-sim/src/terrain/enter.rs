@@ -53,8 +53,14 @@ impl SimulationWorld {
     /// `waterbody_name` of a hero who does not hallucinate; it draws nothing.
     // C: pager.c waterbody_name
     pub(crate) fn true_waterbody(&self, at: Coord) -> WaterPlace {
+        self.waterbody_of(&self.surface_at(at))
+    }
+
+    /// The name of the liquid or the ice of `tile` on this level.
+    // C: part of pager.c waterbody_name
+    pub(crate) fn waterbody_of(&self, tile: &Tile) -> WaterPlace {
         let top = &self.dungeon.topology;
-        match self.surface_at(at) {
+        match tile {
             Tile::Lava => WaterPlace::MoltenLava,
             Tile::Ice { .. } => WaterPlace::Ice,
             Tile::Pool => WaterPlace::Pool,

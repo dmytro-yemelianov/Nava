@@ -6,8 +6,9 @@ use nethacked_arena::DLevel;
 use nethacked_core::skills::{can_advance, can_advance_freely, next_level};
 use nethacked_core::{ActionAst, Reply};
 use nethacked_i18n::{Locale, Messages};
-use nethacked_types::{Coord, Direction, ItemClass, Skill};
+use nethacked_types::{Coord, Direction, ItemClass, RingHand, Skill};
 
+use super::super::Draw;
 use super::keys::{direction, Command};
 use crate::events::GameEvent;
 use crate::options::{PARANOID_CONFIRM, PARANOID_PRAY, PARANOID_QUIT};
@@ -48,7 +49,7 @@ pub(super) fn magic_command(
         "a" => return applied(answers, world),
         "E" => return engraving(answers, world),
         // Escape as a command does nothing: it closed the window before it
-        "\\e" => Command::Inventory,
+        "\\e" => Command::Escape,
         "Q" => Command::Act(ActionAst::Quiver(
             world.invent()[index_of(answers.first(), world)?],
         )),
@@ -57,9 +58,8 @@ pub(super) fn magic_command(
             let toward = asked.and_then(direction).map(|(dir, _)| dir);
             Command::Act(ActionAst::ShowTrap(toward.unwrap_or(Direction::None)))
         }
-        // C: pager.c do_look. `;` is the client's: its cursor asks the engine
-        // for the square's name, which no trace can follow
-        ";" => Command::NotPorted("do_look", "L1"),
+        // C: pager.c do_look; its cursor's square is the answer
+        ";" => Command::Act(ActionAst::Glance(None)),
         "#" => return extended_magic(answers, world),
         "i" => return dipped_into(answers, world),
         _ => return None,
@@ -307,6 +307,19 @@ pub(super) fn to_astral(actual: &mut SimulationWorld) -> Vec<GameEvent> {
     events
 }
 
+/// `^V` to the first level of the quest.
+// C: teleport.c level_tele
+pub(super) fn to_quest(actual: &mut SimulationWorld) -> Vec<GameEvent> {
+    let start = actual.dungeon.topology.qstart_level;
+    // the scene's own `noflip` stays in C's `gc.coder`, which the next level file takes over
+    actual.coder_mut().allow_flips = 0;
+    let post = Messages::materialize_on_level(actual.locale);
+    let post = actual.options.verbose.then_some(post);
+    actual.schedule_goto((start.dnum, start.dlevel), 0, None, post);
+    actual.ask_teleport(TeleportStage::Level { trycnt: 1 }, TeleportAfter::Nothing);
+    actual.step_player_action(ActionAst::Answer(Reply::Quit))
+}
+
 /// Whether `m` is the prompt of a look about the map, which the engine asks
 /// and which C's trace shows as a message.
 // C: detect.c browse_map
@@ -341,5 +354,26 @@ pub(super) fn cursor_start(w: &SimulationWorld, said: &[String]) -> Coord {
     match hits && uwep.as_ref().is_some_and(is_pole) {
         true => w.pole_starts_at(),
         false => w.hero_coord(),
+    }
+}
+
+/// Debug mode asks which effect the throne has, in the place of the one drawn.
+// C: sit.c throne_sit_effect
+pub(super) fn chosen_throne(group: &[String], draws: &mut [Draw]) {
+    let effect = |d: &&mut Draw| d.site.contains("throne_sit_effect") && d.args == [13];
+    let line = group.iter().find_map(|g| g.strip_prefix("line "));
+    let chosen = line.and_then(|n| n.parse().ok()).filter(|n| *n != 0);
+    if let (Some(n), Some(draw)) = (chosen, draws.iter_mut().find(effect)) {
+        draw.result = n;
+    }
+}
+
+/// The answer to "Which ring-finger, Right or Left?".
+// C: do_wear.c accessory_or_armor_on
+pub(super) fn ring_finger(answer: Option<char>) -> Option<RingHand> {
+    match answer {
+        Some('l') => Some(RingHand::Left),
+        Some('r') => Some(RingHand::Right),
+        _ => None,
     }
 }

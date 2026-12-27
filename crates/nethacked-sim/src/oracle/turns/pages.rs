@@ -35,7 +35,11 @@ pub(super) fn shows_a_page(group: &[String], menu: bool) -> bool {
         "ext vanquished",
         "key \\",
         "key `",
-        "key ^W", // the lines of a quest artifact she wishes for
+        "key /",
+        "key &",
+        "pickrow Look up", // of the item's menu
+        "key ^V",          // the text of the quest's level
+        "key ^W",          // the lines of a quest artifact she wishes for
     ];
     !menu && group.iter().any(|g| commands.contains(&g.as_str()))
 }

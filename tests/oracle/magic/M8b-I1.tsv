@@ -14,7 +14,7 @@ i1-fixinv-off	whole	6
 i1-goldx	whole	3
 i1-goldx-off	whole	3
 i1-lootabc	whole	2
-i1-lootabc-look	stub dowhatis	0
+i1-lootabc-look	whole	1
 i1-lootabc-name	whole	1
 i1-lootabc-off	whole	2
 i1-packorder	whole	2

@@ -55,7 +55,7 @@ impl SimulationWorld {
             GoldUse::Ready { count } => self.ready_gold(count, events),
             GoldUse::Read => self.read_coin(events),
             GoldUse::Flip => self.flip_coin(events),
-            GoldUse::Menu => return self.itemactions(PURSE(), events),
+            GoldUse::Menu => return self.itemactions(PURSE()),
             GoldUse::Eat => return self.eat_gold(events),
         };
         if time {

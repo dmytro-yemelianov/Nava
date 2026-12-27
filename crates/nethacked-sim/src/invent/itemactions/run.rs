@@ -188,9 +188,7 @@ impl SimulationWorld {
                 return self.engrave_deed(obj, idx, events);
             }
             ItemDeed::Fire { .. } => return self.fire_deed(events),
-            ItemDeed::Adjust => {
-                return self.ask_slot(obj, None);
-            }
+            ItemDeed::Adjust => return self.ask_slot(obj, None),
             ItemDeed::Split => return self.split_deed(obj, None, events),
             ItemDeed::OfferCorpse | ItemDeed::OfferAmulet => ActionAst::Sacrifice(idx),
             // C's letter behind dopay is no answer of it, and rhack drops it
@@ -225,12 +223,16 @@ impl SimulationWorld {
             }
             ItemDeed::TwoWeapon { .. } => ActionAst::TwoWeapon,
             ItemDeed::Zap => return self.zap_deed(obj, idx, events),
-            ItemDeed::LookUp { .. } => {
-                self.dowhatis(events);
-                return;
-            }
+            ItemDeed::LookUp { .. } => return self.look_up_deed(obj, events),
         };
         self.queue_action(action);
+    }
+
+    /// The entry of `obj` in the encyclopedia: C queues `/`, `i` and the letter.
+    // C: part of `itemactions_pushkeys` (iactions.c)
+    fn look_up_deed(&mut self, obj: ItemId, events: &mut Vec<GameEvent>) {
+        let name = self.name_to_look_up(obj);
+        self.checkfile_typed(&name, events);
     }
 
     // C: iactions.c itemactions_pushkeys

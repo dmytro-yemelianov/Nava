@@ -1,14 +1,15 @@
 //! The answers C was given, as the engine's replies to its pending questions.
 
 use nethacked_arena::ItemId;
+use nethacked_core::ast::PickKey;
 use nethacked_core::Reply;
-use nethacked_types::Coord;
 
-use crate::question::{AskForm, Then};
+use super::look_keys::place_of;
+use crate::question::AskForm;
 use crate::question::{
     ItemsAsk, ItemsQuestion, LootQuestion, LootStage, LootStep, MagicAsk, MagicQuestion,
     MonsterQuestion, MusicStage, PagesAsk, PagesQuestion, PendingQuestion, QuestionKind,
-    QuestionRow, TeleportQuestion, TeleportStage, TipQuestion, TipStage, UntrapStage,
+    QuestionRow, TeleportQuestion, TeleportStage, Then, TipQuestion, TipStage, UntrapStage,
 };
 use crate::world::SimulationWorld;
 
@@ -141,7 +142,9 @@ fn items_reply<'a>(q: &ItemsQuestion, answers: &mut impl Iterator<Item = &'a Str
 fn picked_rows<'a>(rows: &[QuestionRow], answers: &mut impl Iterator<Item = &'a String>) -> Reply {
     let answer = answers.next().map_or("", String::as_str);
     let words = answer.strip_prefix("pickrow ");
-    if let Some(keys) = answer.strip_prefix("pick ") {
+    // C's getobj asks for a letter where the engine lists the pack
+    let letter = answer.strip_prefix("yn ").filter(|key| *key != "\\e");
+    if let Some(keys) = answer.strip_prefix("pick ").or(letter) {
         let row = |key| rows.iter().position(|r| r.letter == key);
         let typed = counted_letters(keys).into_iter();
         return Reply::Picks(typed.filter_map(|(k, n)| Some((row(k)?, n))).collect());
@@ -221,9 +224,14 @@ fn write_reply<'a>(paper: bool, answers: &mut impl Iterator<Item = &'a String>) 
 
 /// C's getpos: the place it was given.
 fn position_reply<'a>(answers: &mut impl Iterator<Item = &'a String>) -> Reply {
-    let at = answers.find_map(|a| a.strip_prefix("at ")?.split_once(' '));
-    let at = at.and_then(|(x, y)| Coord::new(x.parse().ok()?, y.parse().ok()?));
-    at.map_or(Reply::Quit, Reply::Position)
+    let answer = answers.find_map(|a| Some((place_of(a)?, a.rsplit(' ').next())));
+    match answer {
+        Some((at, Some(","))) => Reply::Pick(at, PickKey::Quick),
+        Some((at, Some(";"))) => Reply::Pick(at, PickKey::Once),
+        Some((at, Some(":"))) => Reply::Pick(at, PickKey::Verbose),
+        Some((at, _)) => Reply::Position(at),
+        None => Reply::Quit,
+    }
 }
 
 /// Whether C reads one key for this: a direction, or a letter of the pack.
@@ -254,8 +262,23 @@ fn ask_or_sell_reply<'a>(
     answers: &mut impl Iterator<Item = &'a String>,
 ) -> Option<Reply> {
     match q {
+        PendingQuestion::Ask(q) if matches!(q.then, Then::WhatDoes | Then::ThereWay) => {
+            Some(key_reply(answers))
+        }
         PendingQuestion::Ask(q) => ask_reply(&q.form, answers),
         _ => sell_reply(answers),
+    }
+}
+
+/// The key C read, by the driver's name of it.
+// C: cmd.c yn_function
+fn key_reply<'a>(answers: &mut impl Iterator<Item = &'a String>) -> Reply {
+    match answers.next().and_then(|a| a.strip_prefix("yn ")) {
+        None | Some("\\e") => Reply::Quit,
+        Some("\\s") => Reply::Text(" ".into()),
+        Some("\\n") => Reply::Text("\n".into()),
+        Some("\\\\") => Reply::Text("\\".into()),
+        Some(key) => Reply::Text(key.into()),
     }
 }
 
@@ -375,6 +398,10 @@ fn yes_no_quit<'a>(answers: &mut impl Iterator<Item = &'a String>) -> Option<Rep
 /// priest.c:649's " (base %ld)" and insight.c:3284's " (%d; hungry %ld; apport %d)". And
 /// eat.c:2184's line of an apple on macOS where the engine says UNIX's "Core dumped.".
 pub(super) fn without_debug(msg: &str) -> String {
+    // version.c getversionstring: C's program is another one
+    if msg.contains(" NetHack Version ") {
+        return format!("NetHackED {}", env!("CARGO_PKG_VERSION"));
+    }
     if msg == "Delicious!  Must be a Macintosh!" {
         return "Core dumped.".into();
     }
