@@ -704,6 +704,110 @@ min_match = 3
 alias = ""
 src = "include/optlist.h:382"
 
+[[options]]
+name = "bones"
+kind = "bool"
+section = "Advanced"
+default = "true"
+flag = "flags.bones"
+description = "allow loading bones files"
+negate_ok = true
+start_only = true
+min_match = 3
+alias = ""
+src = "include/optlist.h:213"
+
+[[options]]
+name = "disclose"
+kind = "compound"
+section = "Advanced"
+default = "ni na nv ng nc no"
+flag = ""
+description = "the kinds of information to disclose at end of game"
+negate_ok = true
+start_only = false
+min_match = 3
+alias = ""
+src = "include/optlist.h:284"
+
+[[options]]
+name = "playmode"
+kind = "compound"
+section = "Advanced"
+default = "normal"
+flag = ""
+description = "normal play, non-scoring explore mode, or debug mode"
+negate_ok = false
+start_only = true
+min_match = 5
+alias = ""
+src = "include/optlist.h:120"
+
+[[options]]
+name = "scores"
+kind = "compound"
+section = "Advanced"
+default = "3 top/2 around"
+flag = ""
+description = "the parts of the score list you wish to see"
+negate_ok = false
+start_only = false
+min_match = 3
+alias = ""
+src = "include/optlist.h:642"
+
+[[options]]
+name = "sparkle"
+kind = "bool"
+section = "Map"
+default = "true"
+flag = "flags.sparkle"
+description = "display sparkly effect when resisting magic"
+negate_ok = true
+start_only = false
+min_match = 3
+alias = ""
+src = "include/optlist.h:705"
+
+[[options]]
+name = "tombstone"
+kind = "bool"
+section = "Advanced"
+default = "true"
+flag = "flags.tombstone"
+description = "show tombstone when your character dies"
+negate_ok = true
+start_only = false
+min_match = 3
+alias = ""
+src = "include/optlist.h:777"
+
+[[options]]
+name = "toptenwin"
+kind = "bool"
+section = "Advanced"
+default = "false"
+flag = "iflags.toptenwin"
+description = "show top scores in window"
+negate_ok = true
+start_only = false
+min_match = 3
+alias = ""
+src = "include/optlist.h:780"
+
+[[options]]
+name = "tutorial"
+kind = "bool"
+section = "Advanced"
+default = "true"
+flag = "flags.tutorial"
+description = "ask if you want the tutorial"
+negate_ok = true
+start_only = true
+min_match = 3
+alias = ""
+src = "include/optlist.h:798"
+
 [[paranoia]]
 name = "Confirm"
 min_len = 1

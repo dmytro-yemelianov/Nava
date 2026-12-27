@@ -6,6 +6,9 @@
 //! `bonesid` and a checksum of the body) and the body. A file that is cut, of another
 //! version or ruleset, or edited by hand is refused with C's line.
 
+mod load;
+mod make;
+
 use std::collections::BTreeMap;
 
 use nethacked_data::RulesetRef;

@@ -10,16 +10,16 @@ Missing calls: observable (the callee or what it calls draws, prints or asks, so
 
 | Milestone of the file | Functions | Ported | Unported | Unported C lines | Missing calls: observable | silent |
 |---|---:|---:|---:|---:|---:|---:|
-| done | 3222 | 2816 | 406 | 10,326 | 296 | 791 |
+| done | 3222 | 2818 | 404 | 10,249 | 299 | 795 |
 | M6b | 338 | 320 | 18 | 541 | 8 | 59 |
 | M6c | 72 | 69 | 3 | 79 | 1 | 28 |
 | M8 | 214 | 131 | 83 | 2,694 | 4 | 48 |
-| ui | 1234 | 264 | 970 | 25,918 | 29 | 99 |
-| **all** | 5080 | 3600 | 1480 | 39,558 | 338 | 1025 |
+| ui | 1234 | 270 | 964 | 25,499 | 35 | 100 |
+| **all** | 5080 | 3608 | 1472 | 39,062 | 347 | 1030 |
 
 ## The plan's tree (M8c)
 
-46 functions on the cards' **Ports** lines, 5 ported; 8 calls their Rust does not make and no marker excuses (5 observable, the rest silent; silent ones in italics); 10 unported functions they reach (283 C lines), 0 of them without an owner.
+46 functions on the cards' **Ports** lines, 10 ported; 22 calls their Rust does not make and no marker excuses (14 observable, the rest silent; silent ones in italics); 10 unported functions they reach (283 C lines), 0 of them without an owner.
 
 | Owner | Reached unported functions | C lines |
 |---|---:|---:|
@@ -57,10 +57,11 @@ Missing calls: observable (the callee or what it calls draws, prints or asks, so
 
 ### E1
 
-4 ports, 2 ported, 5 missing calls, 2 unported functions reached.
+4 ports, 3 ported, 7 missing calls, 2 unported functions reached.
 
 | Port | Missing calls |
 |---|---|
+| end.c `done2` | `done`, *`nomul`* |
 | end.c `done_object_cleanup` | `lift_covet_and_placebc`, `stackobj`, `place_object`, *`isok`*, *`accessible`* |
 
 | Reached | Depth | From | C lines | Owner |
@@ -117,7 +118,12 @@ Missing calls: observable (the callee or what it calls draws, prints or asks, so
 
 ### T1
 
-6 ports, 0 ported, 0 missing calls, 1 unported functions reached.
+6 ports, 4 ported, 12 missing calls, 1 unported functions reached.
+
+| Port | Missing calls |
+|---|---|
+| allmain.c `maybe_do_tutorial` | `deferred_goto`, `vision_recalc`, *`schedule_goto`*, *`assign_level`*, *`find_level`* |
+| nhlua.c `nhl_gamestate` | `init_uhunger`, `addinv_nomerge`, `freeinv`, `useupall`, `setnotworn`, `setworn`, *`extract_nobj`* |
 
 | Reached | Depth | From | C lines | Owner |
 |---|---:|---|---:|---|
@@ -141,7 +147,8 @@ Silent calls are in italics.
 
 | Port | Calls, missing in its Rust |
 |---|---|
-| allmain.c `moveloop_core` | *`on_level`*, `done`, `makewish` |
+| allmain.c `maybe_do_tutorial` | *`assign_level`*, *`find_level`*, *`schedule_goto`*, `deferred_goto`, `vision_recalc` |
+| allmain.c `moveloop_core` | *`on_level`*, `done` |
 | allmain.c `moveloop_preamble` | *`initrack`*, `enter_explore_mode`, `fix_shop_damage`, `read_engr_at` |
 | allmain.c `newgame` | `obj_delivery` |
 | allmain.c `regen_hp` | *`on_level`* |
@@ -223,7 +230,7 @@ Silent calls are in italics.
 | cmd.c `u_can_see_whole_selection` | *`isok`* |
 | cmd.c `u_have_seen_bounds_selection` | *`isok`* |
 | cmd.c `u_have_seen_whole_selection` | *`isok`* |
-| cmd.c `update_rest_on_space` | *`dohistory` (table)*, `adjust_split` (table), `dip_into` (table), `do_gamelog` (table), `do_repeat` (table), `do_reqmenu` (table), `do_run` (table), `do_rush` (table), `doapply` (table), `doattributes` (table), `docallcmd` (table), `docast` (table), `doclassdisco` (table), `doclose` (table), `doconduct` (table), `doddoremarm` (table), `doddrop` (table), `dodip` (table), `dodiscovered` (table), `dodown` (table), `dodrink` (table), `dodrop` (table), `doeat` (table), `doengrave` (table), `doextlist` (table), `dofire` (table), `doforce` (table), `dogenocided` (table), `dohelp` (table), `doherecmdmenu` (table), `doidtrap` (table), `doinvoke` (table), `dojump` (table), `dokick` (table), `dolookaround` (table), `doloot` (table), `domonability` (table), `donamelevel` (table), `donull` (callback), `donull` (table), `doopen` (table), `doorganize` (table), `dooverview` (table), `dopay` (table), `dopickup` (table), `dopray` (table), `doprgold` (table), `doputon` (table), `doquickwhatis` (table), `doread` (table), `doremring` (table), `doride` (table), `dorub` (table), `dosacrifice` (table), `dosearch` (table), `dosit` (table), `doswapweapon` (table), `dotakeoff` (table), `dotalk` (table), `dotelecmd` (table), `doterrain` (table), `dotherecmdmenu` (table), `dothrow` (table), `dotip` (table), `dotravel_target` (table), `dotravel` (table), `doturn` (table), `dotwoweapon` (table), `dotypeinv` (table), `dountrap` (table), `doup` (table), `dovanquished` (table), `dovspell` (table), `dowear` (table), `dowhatdoes` (table), `dowhatis` (table), `dowield` (table), `dowieldquiver` (table), `dowipe` (table), `dowizcast` (table), `dozap` (table), `enhance_weapon_skill` (table), `enter_explore_mode` (table), `ia_dotakeoff` (table), `remarm_swapwep` (table) |
+| cmd.c `update_rest_on_space` | *`dohistory` (table)*, `adjust_split` (table), `dip_into` (table), `do_gamelog` (table), `do_repeat` (table), `do_reqmenu` (table), `do_run` (table), `do_rush` (table), `doapply` (table), `doattributes` (table), `docallcmd` (table), `docast` (table), `doclassdisco` (table), `doclose` (table), `doconduct` (table), `doddoremarm` (table), `doddrop` (table), `dodip` (table), `dodiscovered` (table), `dodown` (table), `dodrink` (table), `dodrop` (table), `doeat` (table), `doengrave` (table), `doextlist` (table), `dofire` (table), `doforce` (table), `dogenocided` (table), `dohelp` (table), `doherecmdmenu` (table), `doidtrap` (table), `doinvoke` (table), `dojump` (table), `dokick` (table), `dolookaround` (table), `doloot` (table), `domonability` (table), `donamelevel` (table), `done2` (table), `donull` (callback), `donull` (table), `doopen` (table), `doorganize` (table), `dooverview` (table), `dopay` (table), `dopickup` (table), `dopray` (table), `doprgold` (table), `doputon` (table), `doquickwhatis` (table), `doread` (table), `doremring` (table), `doride` (table), `dorub` (table), `dosacrifice` (table), `dosearch` (table), `dosit` (table), `doswapweapon` (table), `dotakeoff` (table), `dotalk` (table), `dotelecmd` (table), `doterrain` (table), `dotherecmdmenu` (table), `dothrow` (table), `dotip` (table), `dotravel_target` (table), `dotravel` (table), `doturn` (table), `dotwoweapon` (table), `dotypeinv` (table), `dountrap` (table), `doup` (table), `dovanquished` (table), `dovspell` (table), `dowear` (table), `dowhatdoes` (table), `dowhatis` (table), `dowield` (table), `dowieldquiver` (table), `dowipe` (table), `dowizcast` (table), `dozap` (table), `enhance_weapon_skill` (table), `enter_explore_mode` (table), `ia_dotakeoff` (table), `remarm_swapwep` (table) |
 | cmd.c `yn_function` | *`cmdq_add_key`* |
 | dbridge.c `close_drawbridge` | *`t_at`* |
 | dbridge.c `destroy_drawbridge` | *`does_block`*, *`on_level`*, *`t_at`*, *`unblock_point`* |
@@ -394,6 +401,7 @@ Silent calls are in italics.
 | end.c `container_contents` | `discover_object` |
 | end.c `delayed_killer` | *`find_delayed_killer`* |
 | end.c `disclose` | `container_contents` |
+| end.c `done2` | *`nomul`*, `done` |
 | end.c `done_in_by` | *`Mgender`*, *`the_unique_pm`*, *`zombie_maker`* |
 | end.c `done_object_cleanup` | *`accessible`*, *`isok`*, `lift_covet_and_placebc`, `place_object`, `stackobj` |
 | end.c `really_done` | *`adj_lev`*, *`carrying`*, *`dunlev`*, *`free_oname`*, *`get_valuables`*, *`midnight`*, *`money_cnt`*, *`night`*, *`on_level`*, `make_grave`, `mk_named_object`, `mksobj`, `obfree`, `record_achievement` |
@@ -623,6 +631,7 @@ Silent calls are in italics.
 | nhlsel.c `l_selection_push_new` | *`selection_free`* |
 | nhlsel.c `l_selection_room` | *`selection_free`* |
 | nhlua.c `nhl_deltrap` | *`t_at`* |
+| nhlua.c `nhl_gamestate` | *`extract_nobj`*, `addinv_nomerge`, `freeinv`, `init_uhunger`, `setnotworn`, `setworn`, `useupall` |
 | nhlua.c `nhl_get_timertype` | `cleanup_burn` (table) |
 | nhlua.c `nhl_getmap` | *`t_at`* |
 | nhlua.c `nhl_gettrap` | *`t_at`* |

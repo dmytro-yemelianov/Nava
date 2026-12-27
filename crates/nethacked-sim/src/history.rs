@@ -108,6 +108,8 @@ pub struct History {
     /// C `gg.gamelog`.
     pub chronicle: Vec<ChronicleLine>,
     pub oracles: Oracles,
+    /// C `u.uevent.amulet_wish`: the Amulet has given its wish.
+    pub amulet_wish: bool,
     /// C `u.uevent.minor_oracle`, `major_oracle` and `read_tribute`.
     pub minor_oracle: bool,
     pub major_oracle: bool,

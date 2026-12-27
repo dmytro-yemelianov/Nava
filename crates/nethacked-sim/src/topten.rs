@@ -137,3 +137,38 @@ impl SimulationWorld {
         &self.host.scores
     }
 }
+impl crate::world::SimulationWorld {
+    /// C `classmon`: card E2; `tt_doppel` calls it.
+    #[allow(dead_code, clippy::ptr_arg)] // card E2
+    pub(crate) fn classmon(&mut self, _plch: &str) -> Option<nethacked_data::MonsterSpeciesId> {
+        self.entered_stub("classmon");
+        None
+    }
+
+    /// C `tt_oname`: card E2; `mk_tt_object` calls it.
+    #[allow(dead_code, clippy::ptr_arg)] // card E2
+    pub(crate) fn tt_oname(
+        &mut self,
+        _obj: nethacked_arena::ItemId,
+    ) -> Option<nethacked_arena::ItemId> {
+        self.entered_stub("tt_oname");
+        None
+    }
+
+    /// C `writeentry`: card E2; `topten` calls it.
+    #[allow(dead_code, clippy::ptr_arg)] // card E2
+    pub(crate) fn writeentry(&mut self, _record: &mut String, _entry: &TopTenEntry) {
+        self.entered_stub("writeentry");
+    }
+
+    /// C `writexlentry`: card E2; `topten` calls it.
+    #[allow(dead_code, clippy::ptr_arg)] // card E2
+    pub(crate) fn writexlentry(
+        &mut self,
+        _xlog: &mut String,
+        _entry: &TopTenEntry,
+        _how: crate::end::EndHow,
+    ) {
+        self.entered_stub("writexlentry");
+    }
+}

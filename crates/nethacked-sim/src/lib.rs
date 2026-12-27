@@ -166,6 +166,7 @@ pub mod walls;
 mod weapon;
 pub mod zap_state;
 pub use weapon::{dmgval_extra, ExtraDice};
+pub mod tutorial;
 mod wear;
 mod were;
 mod wield;

@@ -18,6 +18,7 @@ use crate::GameEvent;
 pub(crate) mod delayed;
 mod die;
 mod helpless;
+mod quit;
 mod really_done;
 mod savelife;
 mod valuables;
@@ -154,6 +155,24 @@ pub struct PendingEnd {
     pub taken: bool,
 }
 
+/// C `u.ugrave_arise`: what the dead hero rises as, a monster's number, or how her body is
+/// left (`NON_PM` -1 a corpse, `LEAVESTATUE` -2, -3 nothing, -4 no grave).
+// C: end.c really_done
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(transparent)]
+pub struct GraveArise(pub i16);
+
+impl GraveArise {
+    pub const NON_PM: Self = Self(-1);
+    pub const LEAVESTATUE: Self = Self(-2);
+}
+
+impl Default for GraveArise {
+    fn default() -> Self {
+        Self::NON_PM
+    }
+}
+
 /// End-of-game bookkeeping. Old saves load as a game in progress with no
 /// starting gold, no deaths and nothing vanquished.
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
@@ -178,6 +197,9 @@ pub struct EndState {
     /// Set when the game has ended.
     #[serde(default)]
     pub game: Option<GameEnd>,
+    /// C `u.ugrave_arise`.
+    #[serde(default)]
+    pub ugrave_arise: GraveArise,
     /// The second half still to run.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub pending: Option<PendingEnd>,

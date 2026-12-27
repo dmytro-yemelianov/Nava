@@ -82,6 +82,28 @@ pub struct Edog {
     pub killed_by_u: bool,
 }
 
+/// C `struct ebones` (mextra.h:189): the dead hero a ghost or a risen monster was.
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
+pub struct EBones {
+    /// `parentmid`: the `m_id` of the monster it belongs to.
+    pub parentmid: u32,
+    /// Index into C `roles[]`.
+    pub role: u8,
+    /// Index into C `races[]`.
+    pub race: u8,
+    /// `oldalign`: the character's alignment.
+    pub oldalign: i8,
+    /// The level when dying.
+    pub deathlevel: u8,
+    pub luck: i8,
+    /// The monster type.
+    pub mnum: i16,
+    pub female: bool,
+    /// Had killed the Wizard or done the invocation.
+    pub demigod: bool,
+    pub crowned: bool,
+}
+
 /// C `struct emin` (mextra.h:151): a minion's extension.
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Emin {
@@ -210,6 +232,8 @@ pub struct MonState {
     pub edog: Option<Edog>,
     /// C `wormno`: the slot of a long worm in `wheads`, `wtails` (1..`MAX_NUM_WORMS`), 0 for none.
     pub wormno: u8,
+    /// C `EBONES`: a dead hero's traits.
+    pub ebones: Option<EBones>,
     /// C `EMIN`: a minion's extension.
     pub emin: Option<Emin>,
     /// C `ESHK`: a shopkeeper's extension (`MmFlags::ESHK` and `neweshk` set it).
@@ -276,6 +300,7 @@ const BLANK: MonState = MonState {
     mcorpsenm: None,
     edog: None,
     wormno: 0,
+    ebones: None,
     emin: None,
     eshk: None,
     epri: None,

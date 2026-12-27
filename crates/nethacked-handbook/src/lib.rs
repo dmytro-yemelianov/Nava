@@ -64,3 +64,14 @@ pub fn base_files() -> Vec<(&'static str, String)> {
         ("words.json", words::file()),
     ]
 }
+
+/// A new game of `seed` with the legend not told: the handbook measures the levels, and the
+/// legend's draws are no part of them.
+pub(crate) fn untold(seed: u64) -> nethacked_sim::SimulationWorld {
+    use nethacked_data::ruleset::{Ruleset, RulesetRef};
+    let mut stream = nethacked_sim::world::Stream::from(seed);
+    stream.start.set("!legacy");
+    let (rules, of) = (Ruleset::vanilla(), RulesetRef::vanilla());
+    let config = Default::default();
+    nethacked_sim::SimulationWorld::new_with_character_and_ruleset(stream, config, rules, of)
+}

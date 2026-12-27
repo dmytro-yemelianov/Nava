@@ -3,7 +3,7 @@
 write the Rust table that compiles their text in (crates/nethacked-data/src/generated/level_files.rs).
 
 The list is `SPEC_LEVS`, `QUEST_LEVS`, `dungeon.lua` and the quest's texts, `quest.lua`, of
-sys/unix/Makefile.top, but for the tutorial's `tut-?.lua` (M8).
+sys/unix/Makefile.top.
 
 Usage: c_dat.py [--check]
     --check: exit 1 if a copy or the table differs from what the C tree gives.
@@ -20,7 +20,7 @@ import nhversion as nhv  # noqa: E402
 C = nhv.tree(ROOT)
 OUT = nhv.data_dir(ROOT, C) / "dat"
 TABLE = ROOT / "crates" / "nethacked-data" / "src" / "generated" / "level_files.rs"
-LEFT_OUT = ["tut-?.lua"]
+LEFT_OUT = []
 
 
 def die(msg):

@@ -41,6 +41,9 @@ pub struct HeroProgress {
     pub en_increments: Vec<i32>,
     /// `u.ulevelmax`.
     pub level_max: u32,
+    /// What a tutorial has put aside and registered.
+    #[serde(default)]
+    pub tutorial: crate::tutorial::TutorialState,
     /// What the lists and pages tell of her past.
     #[serde(default)]
     pub history: crate::history::History,
@@ -136,6 +139,7 @@ fn is_unexercised(aexe: &[i8; 6]) -> bool {
 impl Default for HeroProgress {
     fn default() -> Self {
         Self {
+            tutorial: Default::default(),
             attr_base: [0; 6],
             attr_max: [0; 6],
             exp: 0,

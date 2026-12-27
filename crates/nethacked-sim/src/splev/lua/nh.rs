@@ -1,7 +1,6 @@
 //! C `nhlua.c`: the table `nh`, its functions of words, chance and names, and `nhc`.
 //!
-// not modelled: nh.parse_config, nh.eckey, nh.callback, nh.text, nh.menu, nh.getlin,
-// nh.gamestate, nh.variable, nh.get_config, nh.get_config_errors, nh.dump_fmtstr, nh.pushkey,
+// not modelled: nh.text, nh.menu, nh.getlin, nh.variable, nh.get_config, nh.get_config_errors, nh.dump_fmtstr, nh.pushkey,
 // nh.doturn, nh.debug_flags and nh.test, which no level file calls (M8)
 
 use nethacked_data::monsters::{pmname, MonGender};
@@ -21,6 +20,10 @@ type Ret = Result<Vec<Value>, Error>;
 
 const NH: HostFns = &[
     ("abscoord", nhl_abs_coord),
+    ("callback", nhl_callback),
+    ("gamestate", nhl_gamestate),
+    ("eckey", nhl_get_cmd_key),
+    ("parse_config", nhl_parse_config),
     ("impossible", nhl_impossible),
     ("pline", nhl_pline),
     ("verbalize", nhl_verbalize),
@@ -94,6 +97,30 @@ fn nhl_pline(lua: &mut State, world: &mut SimulationWorld, args: Vec<Value>) -> 
     }
     let text = only_str(lua, &args[..1])?;
     say(&mut world.making_mut().events, &text);
+    Ok(Vec::new())
+}
+
+/// C `nhl_callback`: a stub until card T1.
+fn nhl_callback(_lua: &mut State, world: &mut SimulationWorld, _args: Vec<Value>) -> Ret {
+    world.nhl_callback();
+    Ok(Vec::new())
+}
+
+/// C `nhl_gamestate`: a stub until card T1.
+fn nhl_gamestate(_lua: &mut State, world: &mut SimulationWorld, _args: Vec<Value>) -> Ret {
+    world.nhl_gamestate();
+    Ok(Vec::new())
+}
+
+/// C `nhl_get_cmd_key`: a stub until card T1; it gives no key.
+fn nhl_get_cmd_key(_lua: &mut State, world: &mut SimulationWorld, _args: Vec<Value>) -> Ret {
+    world.entered_stub("nhl_get_cmd_key");
+    Ok(vec![Value::str("")])
+}
+
+/// C `nhl_parse_config`: a stub until card T1.
+fn nhl_parse_config(_lua: &mut State, world: &mut SimulationWorld, _args: Vec<Value>) -> Ret {
+    world.entered_stub("nhl_parse_config");
     Ok(Vec::new())
 }
 

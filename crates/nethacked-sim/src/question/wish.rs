@@ -16,6 +16,8 @@ use crate::world::{say, SimulationWorld};
 /// What gave the hero a wish: where C's `makewish` returns to.
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
 pub enum WishGiver {
+    /// The Amulet of Yendor when first picked up; it takes no time.
+    Amulet,
     /// Nothing is left to do.
     #[default]
     Other,

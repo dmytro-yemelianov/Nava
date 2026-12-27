@@ -165,6 +165,18 @@ impl SimulationWorld {
         tile.typ() < 22 || tile.typ() >= 33
     }
 
+    /// The wish that the Amulet gives when it is first picked up, once no other question
+    /// waits.
+    // C: allmain.c moveloop_core
+    pub(crate) fn amulet_wish(&mut self, events: &mut Vec<GameEvent>) {
+        let due = !self.progress.history.amulet_wish && self.pending.is_none();
+        if due && self.hero_has_amulet() {
+            self.progress.history.amulet_wish = true;
+            say(events, Messages::amulet_wish(self.locale)); // urgent_pline
+            self.makewish(WishGiver::Amulet, events);
+        }
+    }
+
     /// Whether she is asked for her wish: `wish_is_over` goes on with the
     /// command and spends its time.
     pub(crate) fn wish_is_asked(&self) -> bool {
@@ -175,7 +187,7 @@ impl SimulationWorld {
     fn wish_is_over(&mut self, giver: WishGiver, events: &mut Vec<GameEvent>) {
         match giver {
             WishGiver::Other => {}
-            WishGiver::Debug => return self.encumber_msg(events),
+            WishGiver::Debug | WishGiver::Amulet => return self.encumber_msg(events),
             WishGiver::Wand(wand) => {
                 self.zapnodir_learns(wand);
                 self.finalize_wand_lifetime(Some(wand), events);

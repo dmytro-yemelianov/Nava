@@ -89,7 +89,7 @@ impl SimulationWorld {
             pickup_encumbrance: 0,
             pending: None,
             options: stream.start.options.clone(),
-            play_mode: Default::default(),
+            play_mode: stream.start.options.playmode,
             births: Default::default(),
             mvflags: Default::default(),
             pack_mvflags: Default::default(),

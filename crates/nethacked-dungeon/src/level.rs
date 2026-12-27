@@ -96,6 +96,22 @@ pub enum Shown {
     Swallowed(i32),
 }
 
+/// C `struct cemetery` (rm.h): a dead hero whose bones a level holds.
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Cemetery {
+    /// Name, role, race, gender and alignment.
+    pub who: String,
+    /// The death, as in the score list.
+    pub how: String,
+    /// `YYYYMMDDhhmmss`.
+    pub when: String,
+    /// The final resting place.
+    pub frpx: u8,
+    pub frpy: u8,
+    /// The hero has seen the remains.
+    pub bonesknown: bool,
+}
+
 /// Complete $80 \times 21$ Dungeon Level.
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct DungeonLevel {
@@ -142,6 +158,9 @@ pub struct DungeonLevel {
     /// C `svd.dndest`: the same for one who arrives from above.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub dndest: Option<crate::room::DestArea>,
+    /// C `level.bonesinfo`: the dead heroes of this level, the latest first.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub bonesinfo: Vec<Cemetery>,
     /// C `utrack`, `utcnt`, `utpnt`: the hero's track on this level.
     #[serde(default, skip_serializing_if = "Utrack::is_empty")]
     pub utrack: Utrack,
@@ -239,6 +258,7 @@ impl DungeonLevel {
             last_seen: HashMap::new(),
             updest: None,
             dndest: None,
+            bonesinfo: Vec::new(),
             utrack: Utrack::default(),
             lit: None,
             remembered_unseen: BTreeSet::new(),

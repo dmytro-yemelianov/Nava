@@ -26,6 +26,8 @@ fn staged(stage: &str, locale: Locale) -> AgentSession {
     s.set_dev(true);
     s.world_mut().locale = locale;
     s.stage(stage).unwrap();
+    // the staged Amulet was carried before: no wish of a first pickup
+    s.world_mut().progress.history.amulet_wish = true;
     s
 }
 
@@ -195,6 +197,12 @@ async fn graphql_answers_each_question() {
         for answer in case.answers {
             assert!(said["questionJson"].is_string(), "{}: {said}", case.action);
             said = gql(&schema, json!({"action": "answer", "text": answer})).await;
+        }
+        // here nothing reaches the world: the wish of the Amulet's first pickup follows
+        if case.stage == CLIMB_WITH_IT {
+            let wish = said["questionJson"].as_str().unwrap_or_default();
+            assert!(wish.contains("For what do you wish?"), "{said}");
+            said = gql(&schema, json!({"action": "answer", "text": "nothing"})).await;
         }
         assert!(said["questionJson"].is_null(), "{}: {said}", case.action);
     }
