@@ -196,6 +196,7 @@ mod m8c_beasts_tests;
 mod m8c_memory_tests;
 mod m8c_mode_tests;
 mod m8c_rest_tests;
+mod m8c_y2_tests;
 mod makemon_tests;
 mod map_object_tests;
 mod mattackm_tests;
