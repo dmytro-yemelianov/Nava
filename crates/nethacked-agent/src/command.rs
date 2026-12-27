@@ -82,8 +82,14 @@ impl AgentSession {
                 return refuse(q.text);
             }
         }
-        if cmd == Command::Options {
-            return self.open_options();
+        match cmd {
+            Command::Options => return self.open_options(),
+            Command::OptionsFull => {
+                self.menu_prefix = true;
+                return self.open_options();
+            }
+            Command::ExtendedList => return self.extended_list(),
+            _ => {}
         }
         let count = std::mem::take(&mut self.count);
         let repeat = if repeats(&cmd, answers) { count } else { 0 };
@@ -214,6 +220,7 @@ impl AgentSession {
             | Command::Run
             | Command::Rush
             | Command::ShiftMove(_)
+            | Command::RushMove(_)
             | Command::Travel
             | Command::Retravel
             | Command::InventoryBill => self.talk_or_travel(cmd, answers),
@@ -308,7 +315,12 @@ pub(crate) fn ask_direction_of(
     text: &str,
     answers: &mut Answers,
 ) -> Result<Option<Direction>, Reply> {
-    match answers.take() {
+    let mut answer = answers.take();
+    // C: cmd.c getdir shows its help for `?` and asks again
+    while matches!(answer, Some(Answer::Text(key)) if key == "?") {
+        answer = answers.take();
+    }
+    match answer {
         None => Err(Reply::Ask(Prompt {
             id: format!("getdir:{cmd}"),
             text: text.into(),

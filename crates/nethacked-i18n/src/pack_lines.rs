@@ -95,6 +95,15 @@ impl Messages {
         }
     }
 
+    /// `m` before the command `name` typed after `#`, which then runs without it.
+    // C: cmd.c doextcmd
+    pub fn m_prefix_no_effect(name: &str, locale: Locale) -> String {
+        match locale {
+            Locale::En => format!("'m' prefix has no effect for the {name} command."),
+            Locale::Uk => format!("Префікс 'm' не діє на команду {name}."),
+        }
+    }
+
     /// `m` before the command `name`, which does not take it.
     // C: cmd.c rhack
     pub fn no_m_prefix(name: &str, locale: Locale) -> String {

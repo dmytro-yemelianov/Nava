@@ -163,10 +163,26 @@ impl AgentSession {
             return Vec::new();
         }
         let mut effects = crate::effects::effects_of(&self.last_events, &self.world);
+        // C: display.c shieldeff draws nothing without `sparkle`
+        if !self.draws("sparkle") {
+            effects = self.without_shields();
+        }
         if crate::screen::on_rogue_level(&self.world) {
             effects.iter_mut().for_each(|e| e.uncolour());
         }
         effects
+    }
+
+    fn without_shields(&self) -> Vec<crate::effects::ScreenEffect> {
+        use nethacked_sim::events::BriefGlyph::Shield;
+        let shield = |e: &&GameEvent| matches!(e, GameEvent::BriefDrawn { glyph: Shield, .. });
+        let kept: Vec<_> = self
+            .last_events
+            .iter()
+            .filter(|e| !shield(e))
+            .cloned()
+            .collect();
+        crate::effects::effects_of(&kept, &self.world)
     }
 
     /// The events of the step just taken, whose effects are not drawn yet.

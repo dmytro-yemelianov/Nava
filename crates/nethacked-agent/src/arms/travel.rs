@@ -41,6 +41,8 @@ impl AgentSession {
                 }
             }
             Command::ShiftMove(dir) => act(ActionAst::Run(dir, RunMode::Shift)),
+            // C: cmd.c do_rush_<dir> sets the run that `G` sets
+            Command::RushMove(dir) => act(ActionAst::Run(dir, RunMode::Run)),
             // after `m` the engine asks with a menu of its own, and reads no goal
             Command::Travel if self.menu_prefix => {
                 act(ActionAst::Travel(self.world().hero_coord()))

@@ -18,20 +18,40 @@ impl AgentSession {
         self.show(vec![line])
     }
 
-    /// A command that does not take the `m` before it: both are forgotten.
-    // not modelled: after `#` C says that `m` has no effect and runs the command; a
-    // `Command` does not tell a key from a name typed after `#` (M8)
+    /// A command named after `#` that does not take the `m` before it: C says that `m`
+    /// has no effect, and the command runs. A frontend calls it once, before
+    /// [`Self::command`], and shows the line.
+    // C: cmd.c doextcmd, accept_menu_prefix
+    pub fn typed_by_name(&mut self, cmd: &Command) -> Option<String> {
+        let (name, _) = self.unwanted_prefix(cmd)?;
+        let line = Messages::m_prefix_no_effect(name, self.world().locale);
+        self.remember_lines(std::slice::from_ref(&line));
+        Some(line)
+    }
+
+    /// A key's command that does not take the `m` before it: both are forgotten.
     // C: cmd.c rhack, accept_menu_prefix
     pub(super) fn refuse_prefixed(&mut self, cmd: &Command) -> Option<Reply> {
-        use Command::{Fight, Move, Run, Rush, ShiftMove};
+        let (_, message) = self.unwanted_prefix(cmd)?;
+        Some(self.remember(refuse(message), &[]))
+    }
+
+    /// The name of a command that refuses the pending `m`, and C's refusal of its key;
+    /// the prefix and the count are then forgotten.
+    fn unwanted_prefix(&mut self, cmd: &Command) -> Option<(&'static str, String)> {
+        use Command::{Fight, Move, Run, Rush, RushMove, ShiftMove};
         // the moves take it, and the other prefixes wait for one
-        if !self.menu_prefix || matches!(cmd, Move(_) | ShiftMove(_) | Run | Rush | Fight) {
+        let moves = matches!(
+            cmd,
+            Move(_) | ShiftMove(_) | RushMove(_) | Run | Rush | Fight
+        );
+        if !self.menu_prefix || moves {
             return None;
         }
         let name = crate::keymap::name_of(cmd)?;
         let message = self.world().refuses_m(name)?;
         self.menu_prefix = false;
         self.count = 0;
-        Some(self.remember(refuse(message), &[]))
+        Some((name, message))
     }
 }

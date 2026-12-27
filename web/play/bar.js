@@ -34,7 +34,7 @@ function promptBar(p, w, fp) {
   if (p.kind === 'Menu') return p.view ? menuBar(p, w) : null;
   if (p.kind === 'Text') return bar('text', [key('Enter', w.ok), esc]);
   if (p.kind === 'Direction') {
-    return bar('direction', [esc], DIRS.map(([k, l], i) => ({ ...key(k, l), ...(fp && AHEAD[i] ? { code: `Numpad${AHEAD[i]}` } : {}) })));
+    return bar('direction', [key('?'), esc], DIRS.map(([k, l], i) => ({ ...key(k, l), ...(fp && AHEAD[i] ? { code: `Numpad${AHEAD[i]}` } : {}) })));
   }
   if (p.kind === 'Position') return bar('position', [key('.', w.here), esc]);
   if (p.kind === 'Page') return bar('page', [key(' ', w.more), esc]);

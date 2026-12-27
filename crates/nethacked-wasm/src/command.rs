@@ -196,6 +196,27 @@ impl WasmGameSession {
         serde_json::to_string(&self.session.effects()).unwrap_or_default()
     }
 
+    /// What C says of a command named after `#` while `m` is pending, or nothing.
+    #[wasm_bindgen(js_name = typedByName)]
+    pub fn typed_by_name(&mut self, command: &str) -> Option<String> {
+        let cmd = serde_json::from_str(command).ok()?;
+        self.session.typed_by_name(&cmd)
+    }
+
+    /// The lines of the window of `?` at a direction (C `help_dir`).
+    #[wasm_bindgen(js_name = directionHelpJson)]
+    pub fn direction_help_json(&self) -> String {
+        serde_json::to_string(&self.session.direction_help()).unwrap_or_default()
+    }
+
+    /// The line for the square under the cursor of a position question; it draws nothing.
+    pub fn farlook(&self, x: u32, y: u32) -> String {
+        match nethacked_types::Coord::new(x as usize, y as usize) {
+            Some(at) => self.session.farlook(at),
+            None => String::new(),
+        }
+    }
+
     /// The carried items, lettered.
     pub fn inventory_json(&self) -> String {
         serde_json::to_string(&self.session.inventory()).unwrap_or_default()

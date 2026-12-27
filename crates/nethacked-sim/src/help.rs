@@ -252,7 +252,7 @@ impl SimulationWorld {
     // not modelled: C's search and its marks of the commands that complete themselves or take
     // `m`; no frontend searches its page (M8c)
     // C: cmd.c doextlist
-    fn doextlist(&mut self, events: &mut Vec<GameEvent>) {
+    pub fn doextlist(&mut self, events: &mut Vec<GameEvent>) {
         let (words, loc) = (Words::HelpHeading, self.locale);
         let mut lines = vec![words.say("Extended commands", loc).to_string()];
         let listed = EXT_COMMANDS.iter().filter(|c| {

@@ -73,9 +73,7 @@ fn every_command_the_help_lists_is_one_that_can_be_typed() {
     let names = page.iter().filter(|l| l.starts_with(' ') && l.len() > 16);
     let names: Vec<_> = names.filter_map(|l| l.split_whitespace().next()).collect();
     assert!(names.len() > 80, "{page:?}");
-    // the rush of one direction has a key alone here (F1)
     let unknown: Vec<_> = { names.iter() }
-        .filter(|n| !n.starts_with("rush"))
         .filter(|n| command_for_name(n).is_none())
         .collect();
     assert!(unknown.is_empty(), "{unknown:?}");

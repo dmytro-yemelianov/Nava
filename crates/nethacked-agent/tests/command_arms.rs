@@ -130,7 +130,7 @@ fn keymap_matches_c() {
     assert_eq!(command_for_name("untrap"), Some(Untrap));
     assert_eq!(command_for_name("movewest"), Some(Move(Direction::West)));
     assert_eq!(command_for_name("conduct"), Some(Conduct));
-    assert_eq!(command_for_name("version"), None);
+    assert_eq!(command_for_name("version"), Some(Version));
     let mut seen: Vec<char> = map.iter().map(|(k, _)| *k).collect();
     seen.sort();
     seen.dedup();

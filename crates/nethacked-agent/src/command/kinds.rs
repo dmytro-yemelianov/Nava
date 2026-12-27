@@ -61,6 +61,8 @@ pub enum Command {
     Run,
     Rush,
     ShiftMove(Direction),
+    /// C `do_rush_<dir>` (`#rush<dir>`, the control key of the way).
+    RushMove(Direction),
     Travel,
     Retravel,
     InventoryBill,
@@ -165,6 +167,12 @@ pub enum Command {
     Whatdoes,
     /// C `doversion`.
     Versionshort,
+    /// C `doextversion` (`#version`, M-v).
+    Version,
+    /// C `doset` (`#optionsfull`).
+    OptionsFull,
+    /// C `doextlist` (`#?`, M-?).
+    ExtendedList,
     /// C `dohistory`.
     History,
     /// C `do_repeat`.
