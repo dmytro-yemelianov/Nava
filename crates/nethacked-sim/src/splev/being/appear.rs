@@ -34,7 +34,8 @@ impl SimulationWorld {
         if !(mimic || shifts) || self.protection_from_shape_changers() {
             return;
         }
-        // not modelled: C's impossible() for a look that is not found (interface, M8)
+        // decided: C reports C's impossible() for a look that is not found: a check of C's own
+        // code, for its developers
         match appear {
             MApType::Nothing => {}
             MApType::Furniture => {

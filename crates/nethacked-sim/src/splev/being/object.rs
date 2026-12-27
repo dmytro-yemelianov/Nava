@@ -85,7 +85,8 @@ impl SimulationWorld {
     /// The object `o` of a level file, in the room `croom` or on the map, in the box or the
     /// pack of a monster if the file fills one; `None` when it is gone again. An unknown class
     /// is an error of the file; C stops the game.
-    // not modelled: the `simpleonames` of impossible()'s unknown achievement (interface, M8)
+    // decided: C reports the `simpleonames` of impossible()'s unknown achievement: a check of C's
+    // own code, for its developers
     // C: sp_lev.c create_object
     pub(super) fn create_object(
         &mut self,
@@ -274,8 +275,8 @@ impl SimulationWorld {
     // C: part of create_object (sp_lev.c)
     fn push_container(&mut self, otmp: ItemId) {
         let making = self.making_mut();
-        // not modelled: impossible("create_object: too deeply nested containers.")
-        // (interface, M8)
+        // decided: C reports impossible("create_object: too deeply nested containers."): a check of
+        // C's own code, for its developers
         if making.container_idx < MAX_CONTAINMENT {
             making.container_obj[making.container_idx] = Some(otmp);
             making.container_idx += 1;

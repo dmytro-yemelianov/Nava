@@ -131,6 +131,14 @@ impl Client {
         w.write_all(keys.as_bytes()).expect("keys written");
     }
 
+    /// A new game opens with the legend's window (C `com_pager("legacy")`): a space
+    /// leaves it.
+    fn past_legend(&mut self) {
+        self.wait_for("Book of");
+        self.wait_for("--More--");
+        self.send(" ");
+    }
+
     fn screen(&self) -> String {
         String::from_utf8_lossy(&self.out.lock().unwrap()).into_owned()
     }
@@ -270,6 +278,7 @@ fn round_trip(name: &str, hup: Hup, extra: &[&str], setup: &str, wait: &str, aft
         eprintln!("no pseudo terminal: skipped");
         return;
     };
+    first.past_legend();
     first.wait_for("Dlvl:1");
     first.send(setup);
     first.wait_for(wait);
@@ -299,6 +308,7 @@ fn in_a_menu(hup: Hup) {
     let Some(mut c) = Client::start(&dir, hup, &BASE) else {
         return;
     };
+    c.past_legend();
     c.wait_for("Dlvl:1");
     c.send("ss");
     c.wait_for("T:3");
@@ -319,6 +329,7 @@ fn in_the_wish_line(hup: Hup) {
         eprintln!("no pseudo terminal: skipped");
         return;
     };
+    c.past_legend();
     c.wait_for("--More--");
     // the welcome's pages, then `--More--` before the question (C `hooked_tty_getlin`)
     c.send("  ");
@@ -397,10 +408,11 @@ fn hangup_ignored_in_character_creation() {
 #[test]
 fn an_idle_client_uses_no_cpu() {
     let dir = test_dir("idle", Hup::Default);
-    let Some(c) = Client::start(&dir, Hup::Default, &BASE) else {
+    let Some(mut c) = Client::start(&dir, Hup::Default, &BASE) else {
         eprintln!("no pseudo terminal: skipped");
         return;
     };
+    c.past_legend();
     c.wait_for("Dlvl:1");
     let before = c.cpu_seconds();
     std::thread::sleep(Duration::from_secs(2));
@@ -416,6 +428,7 @@ fn a_failed_save_says_why_and_ends_with_a_code() {
         eprintln!("no pseudo terminal: skipped");
         return;
     };
+    c.past_legend();
     c.wait_for("Dlvl:1");
     // `save` is a file where the save folder should be: the write fails.
     std::fs::create_dir_all(dir.join("nethacked")).unwrap();
@@ -435,6 +448,7 @@ fn a_failed_save_exits_1_when_stderr_is_the_closed_terminal_too() {
         eprintln!("no pseudo terminal: skipped");
         return;
     };
+    c.past_legend();
     c.wait_for("Dlvl:1");
     std::fs::create_dir_all(dir.join("nethacked")).unwrap();
     std::fs::write(dir.join("nethacked/save"), b"in the way").unwrap();
@@ -450,6 +464,7 @@ fn the_first_cursor_opens_behind_the_tip_of_it() {
     let Some(mut client) = Client::start(&dir, Hup::Default, &BASE) else {
         return;
     };
+    client.past_legend();
     client.wait_for("T:1");
     client.send(";");
     client.wait_for("Tip: Farlooking or selecting a map location");

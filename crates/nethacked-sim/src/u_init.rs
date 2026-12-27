@@ -75,8 +75,8 @@ pub(crate) fn spell_level(def: &ItemDef) -> u32 {
 impl SimulationWorld {
     /// The end of C `newgame` (allmain.c:827-850): the monsters the hero notices,
     /// which [`Self::start_session`] tells after the greeting.
-    // not modelled: `obj_delivery` of the wizard's kit, which only the debug
-    // mode reads (M8)
+    // decided: C has `obj_delivery` of the wizard's kit, which only the debug mode reads: a tool of
+    // C's developers
     // C: allmain.c newgame
     pub(crate) fn newgame_end(&mut self) {
         self.notice_mon_on(); // now we can notice monsters

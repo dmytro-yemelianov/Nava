@@ -159,8 +159,8 @@ impl SimulationWorld {
     }
 
     /// `do_play_instrument` once it has the notes.
-    // not modelled: Hero_playnotes, obj_to_instr and Soundeffect, the sound
-    // library's (interface, M8)
+    // decided: C plays Hero_playnotes, obj_to_instr and Soundeffect, the sound library's: the
+    // engine has no sound library
     // C: music.c do_play_instrument
     fn play_tune(&mut self, instr: ItemId, notes: &Notes, events: &mut Vec<GameEvent>) {
         let name = self.the_xname_observe(instr);

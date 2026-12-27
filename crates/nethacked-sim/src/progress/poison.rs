@@ -27,7 +27,6 @@ impl SimulationWorld {
     /// `reason` is C's, in English, and `told` its line in the hero's
     /// language; `fatal` 0 limits it to the attribute. True if the poison
     /// killed her.
-    // not modelled: the shieldeff of a resisted blast (display, M8)
     pub(crate) fn poisoned(
         &mut self,
         (reason, told): (&str, &str),
@@ -40,7 +39,7 @@ impl SimulationWorld {
             say(events, told);
         }
         if self.poison_resistance() {
-            say(events, Messages::poison_doesnt_affect_you(self.locale));
+            self.poison_spares(reason, events);
             return false;
         }
         let i = match fatal {
@@ -87,6 +86,15 @@ impl SimulationWorld {
         }
         self.encumber_msg(events);
         false
+    }
+
+    /// Her resistance to a poison, which sparkles at a blast.
+    // C: part of attrib.c poisoned
+    fn poison_spares(&mut self, reason: &str, events: &mut Vec<GameEvent>) {
+        if reason == "blast" {
+            self.shieldeff_hero(events);
+        }
+        say(events, Messages::poison_doesnt_affect_you(self.locale));
     }
 
     /// attrib.c:373-382: a poison that is not deadly takes `loss` hit points

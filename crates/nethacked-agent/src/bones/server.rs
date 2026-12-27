@@ -5,6 +5,7 @@
 //! and tracking graveyard statistics across distributed NetHackED game sessions.
 
 use crate::bones::headstone::render_headstone;
+use crate::bones::BonesUpload;
 use crate::netconfig::bearer_ok;
 use axum::{
     extract::{Path, State},
@@ -13,22 +14,24 @@ use axum::{
     routing::{get, post},
     Json, Router,
 };
-use nethacked_types::{BonesData, GraveRecord, GraveyardStats};
+use nethacked_types::{GraveRecord, GraveyardStats};
 use serde_json::json;
-use std::collections::HashMap;
+use std::collections::BTreeMap;
 use std::sync::{Arc, Mutex};
 
 pub const MAX_NAME_CHARS: usize = 32;
 pub const MAX_KILLER_CHARS: usize = 64;
-pub const MAX_ITEMS: usize = 64;
+pub const MAX_BONESID_CHARS: usize = 12;
+pub const MAX_FILE_BYTES: usize = 2 * 1024 * 1024;
 pub const MAX_DEPTH: u32 = 60;
-pub const MAX_BONES_PER_DEPTH: usize = 16;
+pub const MAX_BONES: usize = 256;
 pub const MAX_GRAVES: usize = 1000;
 
 /// Thread-safe in-memory graveyard repository.
 #[derive(Debug, Default)]
 pub struct GraveyardState {
-    pub bones_pool: HashMap<u32, Vec<BonesData>>,
+    /// The files by `bonesid`, one for a level.
+    pub bones: BTreeMap<String, BonesUpload>,
     pub graves: Vec<GraveRecord>,
     pub total_deaths: usize,
 }
@@ -47,7 +50,15 @@ fn lock_graveyard(state: &SharedGraveyard) -> std::sync::MutexGuard<'_, Graveyar
         .unwrap_or_else(std::sync::PoisonError::into_inner)
 }
 
-fn validate_bones(b: &BonesData) -> Result<(), String> {
+fn validate_bones(b: &BonesUpload) -> Result<(), String> {
+    let id = &b.bonesid;
+    let id_chars = id.chars().all(|c| c.is_ascii_alphanumeric() || c == '.');
+    if id.is_empty() || id.len() > MAX_BONESID_CHARS || !id_chars {
+        return Err("bonesid is not a level's key".into());
+    }
+    if b.file.len() > MAX_FILE_BYTES {
+        return Err(format!("file must be at most {MAX_FILE_BYTES} bytes"));
+    }
     let name_len = b.hero_name.chars().count();
     if name_len == 0 || name_len > MAX_NAME_CHARS {
         return Err(format!("hero_name must be 1..={MAX_NAME_CHARS} characters"));
@@ -56,9 +67,6 @@ fn validate_bones(b: &BonesData) -> Result<(), String> {
         return Err(format!(
             "killer must be at most {MAX_KILLER_CHARS} characters"
         ));
-    }
-    if b.items.len() > MAX_ITEMS {
-        return Err(format!("items must contain at most {MAX_ITEMS} entries"));
     }
     if b.depth < 1 || b.depth > MAX_DEPTH {
         return Err(format!("depth must be 1..={MAX_DEPTH}"));
@@ -75,13 +83,18 @@ pub fn create_bones_router(state: SharedGraveyard) -> Router {
 /// Constructs the router with an explicit bearer token guarding mutating routes.
 pub fn create_bones_router_with_token(state: SharedGraveyard, token: Option<String>) -> Router {
     Router::new()
-        .route("/api/v1/bones", post(store_bones))
-        .route("/api/v1/bones/:depth", get(fetch_bones))
+        .route("/api/v1/bones", post(store_bones).get(list_bones))
+        .route(
+            "/api/v1/bones/:bonesid",
+            get(fetch_bones).delete(delete_bones),
+        )
         .route("/api/v1/graves", get(list_graves))
         .route("/api/v1/graves/:hero_name", get(get_grave))
         .route("/api/v1/stats", get(get_stats))
         .route("/api/v1/reset", post(reset_graveyard))
-        .layer(axum::extract::DefaultBodyLimit::max(64 * 1024))
+        .layer(axum::extract::DefaultBodyLimit::max(
+            crate::bones::client::MAX_BODY_BYTES,
+        ))
         .with_state(BonesApp {
             graveyard: state,
             token: token.map(Arc::from),
@@ -100,7 +113,7 @@ fn unauthorized() -> Response {
 async fn store_bones(
     State(app): State<BonesApp>,
     headers: HeaderMap,
-    Json(bones): Json<BonesData>,
+    Json(bones): Json<BonesUpload>,
 ) -> Response {
     if !bearer_ok(&headers, app.token.as_deref()) {
         return unauthorized();
@@ -133,16 +146,14 @@ async fn store_bones(
     };
 
     let mut lock = lock_graveyard(&app.graveyard);
-    let depth = bones.depth;
-    let pool = lock.bones_pool.entry(depth).or_default();
-    if pool.len() >= MAX_BONES_PER_DEPTH {
+    if lock.bones.contains_key(&bones.bonesid) || lock.bones.len() >= MAX_BONES {
         return (
             StatusCode::CONFLICT,
-            Json(json!({"error": "bones pool for this depth is full"})),
+            Json(json!({"error": "bones lie there already, or the graveyard is full"})),
         )
             .into_response();
     }
-    pool.push(bones);
+    lock.bones.insert(bones.bonesid.clone(), bones);
     lock.graves.push(grave.clone());
     if lock.graves.len() > MAX_GRAVES {
         lock.graves.remove(0);
@@ -152,15 +163,34 @@ async fn store_bones(
     (StatusCode::CREATED, Json(grave)).into_response()
 }
 
-/// GET /api/v1/bones/:depth: Retrieve and claim a bones file for dungeon generation.
-async fn fetch_bones(State(app): State<BonesApp>, Path(depth): Path<u32>) -> impl IntoResponse {
-    let mut lock = lock_graveyard(&app.graveyard);
-    if let Some(pool) = lock.bones_pool.get_mut(&depth) {
-        if let Some(bones) = pool.pop() {
-            return (StatusCode::OK, Json(Some(bones)));
-        }
+/// GET /api/v1/bones: the keys of the files.
+async fn list_bones(State(app): State<BonesApp>) -> impl IntoResponse {
+    let lock = lock_graveyard(&app.graveyard);
+    let ids: Vec<String> = lock.bones.keys().cloned().collect();
+    (StatusCode::OK, Json(ids))
+}
+
+/// GET /api/v1/bones/:bonesid: the file of a level.
+async fn fetch_bones(
+    State(app): State<BonesApp>,
+    Path(bonesid): Path<String>,
+) -> impl IntoResponse {
+    let lock = lock_graveyard(&app.graveyard);
+    let file = lock.bones.get(&bonesid).map(|b| b.file.clone());
+    (StatusCode::OK, Json(file))
+}
+
+/// DELETE /api/v1/bones/:bonesid: a game has taken the file.
+async fn delete_bones(
+    State(app): State<BonesApp>,
+    headers: HeaderMap,
+    Path(bonesid): Path<String>,
+) -> Response {
+    if !bearer_ok(&headers, app.token.as_deref()) {
+        return unauthorized();
     }
-    (StatusCode::OK, Json(None))
+    lock_graveyard(&app.graveyard).bones.remove(&bonesid);
+    (StatusCode::OK, "Bones taken.").into_response()
 }
 
 /// GET /api/v1/graves: List all memorials and gravestones.
@@ -189,14 +219,10 @@ async fn get_grave(
 /// GET /api/v1/stats: Return aggregate graveyard statistics.
 async fn get_stats(State(app): State<BonesApp>) -> impl IntoResponse {
     let lock = lock_graveyard(&app.graveyard);
-    let active_bones_count: usize = lock.bones_pool.values().map(|v| v.len()).sum();
-    let mut haunted_depths: Vec<u32> = lock
-        .bones_pool
-        .iter()
-        .filter(|(_, v)| !v.is_empty())
-        .map(|(&d, _)| d)
-        .collect();
+    let active_bones_count = lock.bones.len();
+    let mut haunted_depths: Vec<u32> = lock.bones.values().map(|b| b.depth).collect();
     haunted_depths.sort_unstable();
+    haunted_depths.dedup();
 
     let stats = GraveyardStats {
         total_deaths: lock.total_deaths,
@@ -213,7 +239,7 @@ async fn reset_graveyard(State(app): State<BonesApp>, headers: HeaderMap) -> Res
         return unauthorized();
     }
     let mut lock = lock_graveyard(&app.graveyard);
-    lock.bones_pool.clear();
+    lock.bones.clear();
     lock.graves.clear();
     lock.total_deaths = 0;
     (StatusCode::OK, "Graveyard reset.").into_response()

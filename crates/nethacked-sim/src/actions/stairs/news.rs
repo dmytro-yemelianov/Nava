@@ -36,6 +36,9 @@ impl SimulationWorld {
         self.maybe_lvltport_feedback(events);
         self.deliver_splev_message(events); // a special level's own
         self.enters_gehennom(left, events);
+        if new && self.bones_include_name(&self.plname()) {
+            self.familiar_level_msg(events);
+        }
         self.special_arrival(new, left, events);
         self.temperature_change_msg(left.prev_temperature, left.uz0, events);
         if new {

@@ -8,6 +8,7 @@
 //! breath, -30..-39 its wand.
 
 mod bounce;
+pub(crate) use bounce::zapdir_to_glyph;
 mod breath;
 mod buzz;
 mod floor;
@@ -99,9 +100,9 @@ impl SimulationWorld {
     }
 
     /// C `shieldeff_mon(mtmp)`: magic does nothing to `mon`, on a square she sees.
-    // not modelled: shieldeff, a display effect (M8)
     // C: mon.c shieldeff_mon
     pub(crate) fn shieldeff_mon(&mut self, mon: ActorId, events: &mut Vec<GameEvent>) {
+        self.shieldeff_on(mon, events);
         // does not depend on seeing the monster; the shield effect is visible
         if self.cansee(self.arena.actors[mon].coord) {
             let view = self.monster_view(mon);
@@ -320,7 +321,7 @@ impl SimulationWorld {
     pub(crate) fn flashburn(
         &mut self,
         duration: i64,
-        _via_lightning: bool,
+        via_lightning: bool,
         events: &mut Vec<GameEvent>,
     ) -> bool {
         if !self.resists_blnd_hero() {
@@ -332,7 +333,10 @@ impl SimulationWorld {
             }
             return true;
         }
-        // not modelled: the sparkle of resists_blnd_by_arti (shieldeff, M8)
+        // one sparkle for a lightning ray, not two: her resistance to it had one already
+        if !via_lightning && self.resists_blnd_by_arti(self.player_id) {
+            self.shieldeff_hero(events);
+        }
         false
     }
 

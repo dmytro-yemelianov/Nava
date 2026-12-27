@@ -169,7 +169,7 @@ impl SimulationWorld {
         let who = self.monster_view(mon);
         let bear = matches!(mptr.id, Some(M::OWLBEAR | M::BUGBEAR));
         if bear && !in_sight {
-            // not modelled: Soundeffect (M8)
+            // decided: C plays Soundeffect: the engine has no sound library
             if let Some(you_hear) = self.you_hear() {
                 say(
                     events,

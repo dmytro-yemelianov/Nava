@@ -151,6 +151,7 @@ fn takes_the_amulet(w: &mut SimulationWorld) -> ItemId {
     assert!(bearer.is_some_and(|m| m != w.player_id));
     w.arena.items[amulet].location = ItemLocation::CarriedBy(w.player_id);
     w.attack.made_amulet = true;
+    w.progress.history.amulet_wish = true; // the wish of its first pickup is not this test's
     amulet
 }
 

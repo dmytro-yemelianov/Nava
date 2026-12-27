@@ -108,7 +108,7 @@ impl SimulationWorld {
             events,
             &Messages::mon_speaks(vis.then_some(&view), self.locale),
         );
-        // not modelled: SetVoice (M8)
+        // decided: C calls SetVoice: the engine has no sound library
         if self.rn2(2) != 0 {
             say(events, Messages::djinni_freed_line(true, self.locale));
             self.arena.actors[djinni].is_peaceful = true;
@@ -141,7 +141,7 @@ impl SimulationWorld {
                 &Messages::zaps_and_explodes(&view, &wand, self.locale),
             );
         } else if self.you_hear().is_some() {
-            // not modelled: Soundeffect (M8)
+            // decided: C plays Soundeffect: the engine has no sound library
             let near = self.heard_nearby(mon);
             let line =
                 Messages::you_hear_muse(MuseSound::ZapExplosion, near, self.hearing(), self.locale);
@@ -189,7 +189,7 @@ impl SimulationWorld {
             return; // C's impossible()
         }
         if !self.canseemon(&self.arena.actors[mon]) {
-            // not modelled: Soundeffect (M8)
+            // decided: C plays Soundeffect: the engine has no sound library
             if self.you_hear().is_some() {
                 let near = self.heard_nearby(mon);
                 let line =
@@ -225,7 +225,7 @@ impl SimulationWorld {
         events: &mut Vec<GameEvent>,
     ) {
         if !self.canseemon(&self.arena.actors[mon]) {
-            // not modelled: Soundeffect (M8)
+            // decided: C plays Soundeffect: the engine has no sound library
             if self.you_hear().is_some() {
                 let near = self.heard_nearby(mon);
                 let line =
@@ -262,7 +262,6 @@ impl SimulationWorld {
 
     /// C `mreadmsg(mon, obj)`: the hero sees or hears a monster read a
     /// scroll; an unseen scroll's label is told unless she is deaf.
-    // not modelled: flash_mon of a sensed monster (M8)
     // C: muse.c mreadmsg
     pub fn mreadmsg(&mut self, mon: ActorId, obj: ItemId, events: &mut Vec<GameEvent>) {
         let m = &self.arena.actors[mon];
@@ -284,6 +283,9 @@ impl SimulationWorld {
             let how = self.hearing();
             let line = Messages::you_hear_reading(&who, &onambuf, confused, how, self.locale);
             say(events, &line);
+            if self.sensemon(&self.arena.actors[mon]) {
+                self.flash_mon(mon, events);
+            }
         }
         if self.arena.actors[mon].mon.mconf {
             let who = match vismon {
@@ -326,7 +328,7 @@ impl SimulationWorld {
     }
 
     /// C `mquaffmsg(mon, obj)`: the hero sees or hears a monster drink.
-    // not modelled: Soundeffect (M8)
+    // decided: C plays Soundeffect: the engine has no sound library
     // C: muse.c mquaffmsg
     pub fn mquaffmsg(&mut self, mon: ActorId, obj: ItemId, events: &mut Vec<GameEvent>) {
         if self.canseemon(&self.arena.actors[mon]) {

@@ -268,7 +268,7 @@ impl SimulationWorld {
                 if self.cansee(mc) {
                     let fltxt = self.flash_str(r.fltyp, false);
                     self.ray_hit(&fltxt, mon, exclam(0), events);
-                    // not modelled: shieldeff (display)
+                    self.shieldeff(mc, events);
                     let who = self.mon_nam(&self.arena.actors[mon]);
                     let what = refl.name(self.locale);
                     say(
@@ -426,6 +426,7 @@ impl SimulationWorld {
             let fltxt = self.flash_str(r.fltyp, false);
             say(events, &Messages::ray_hits_you(&fltxt, self.locale));
             if self.h_or_e(Prop::Reflecting) {
+                self.shieldeff_hero(events);
                 if !self.blind() {
                     self.ureflects("But %s reflects from your %s!", Some("it"), events);
                 } else {

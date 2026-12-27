@@ -184,7 +184,8 @@ impl SimulationWorld {
     /// engine has not.
     // C: mklev.c mklev_sanity_check
     fn mklev_sanity_check(&self) {
-        // not modelled: iflags.sanity_check, with chk_okdoor on every square and smeq (M8)
+        // decided: C has iflags.sanity_check, with chk_okdoor on every square and smeq: a tool of
+        // C's developers
     }
 
     /// C `make_engr_at(x, y, s, pristine_s, e_time, e_type)`: engraving `s` at `at` in place

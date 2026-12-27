@@ -71,7 +71,7 @@ impl SimulationWorld {
             // seen/sensed non-adjacent guard(s)
             say(events, &Messages::angry_guards_approach(sct, loc));
         } else {
-            // not modelled: Soundeffect(se_shrill_whistle, 100) (M8)
+            // decided: C plays Soundeffect(se_shrill_whistle, 100): the engine has no sound library
             if let Some(opening) = self.you_hear() {
                 say(events, &Messages::guards_whistle(opening, ct, loc));
             }

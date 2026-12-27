@@ -195,7 +195,7 @@ impl SimulationWorld {
 
     /// `sellobj` where a previous customer robbed the shop (bones): what she drops is a gift.
     /// C's `robbed -= offer < 0L` compares first, so the losses are forgotten whatever the gift.
-    // not modelled: SetVoice (M8)
+    // decided: C calls SetVoice: the engine has no sound library
     // C: shk.c sellobj
     fn restock_robbed(
         &mut self,
@@ -292,7 +292,7 @@ impl SimulationWorld {
 
     /// C `shkcatch(obj, x, y)`: a shopkeeper near `at` catches the pick `obj` thrown into his
     /// shop.
-    // not modelled: SetVoice (M8)
+    // decided: C calls SetVoice: the engine has no sound library
     // C: shk.c shkcatch
     pub fn shkcatch(
         &mut self,

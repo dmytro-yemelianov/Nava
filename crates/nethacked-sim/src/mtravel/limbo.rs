@@ -33,7 +33,7 @@ impl SimulationWorld {
 
     /// C `deal_with_overcrowding(mon)` (mon.c:3986): `mon` has no room, so it
     /// waits in limbo to come back; in the endgame another makes room for it.
-    // not modelled: the `m_monnam` of a debug line (M8)
+    // decided: C has the `m_monnam` of a debug line: a tool of C's developers
     // C: mon.c deal_with_overcrowding
     pub fn deal_with_overcrowding(&mut self, mon: ActorId, events: &mut Vec<GameEvent>) {
         if self.in_endgame() {

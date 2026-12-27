@@ -25,8 +25,8 @@ impl SimulationWorld {
     /// `rnd(COLNO - 1)` and `rn2(ROWNO)`, then every free square in an order
     /// shuffled here, and last a square that only `goodpos` takes. False
     /// when there is none. A monster in column 0 is arriving from elsewhere.
-    // not modelled: the debug choice of a place, `control_mon_tele` (M8), which
-    // keeps C's `false`
+    // decided: C asks for the place in debug mode (`control_mon_tele`, kept `false`): a tool of
+    // C's developers
     // C: teleport.c rloc
     pub fn rloc(&mut self, mon: ActorId, flags: u32, events: &mut Vec<GameEvent>) -> bool {
         if self.is_usteed(mon) {

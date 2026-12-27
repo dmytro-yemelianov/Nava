@@ -466,3 +466,47 @@ fn a_zap_exercises_wisdom_before_its_effect() {
     }
     assert!(gains > 0 && misses > 0);
 }
+
+/// C zap.c `bhitm` of polymorph and of drain life: a monster that resists the magic itself
+/// sparkles and says so.
+#[test]
+fn a_monster_that_resists_polymorph_or_drain_life_says_so() {
+    for (species, spell) in [(M::GRAY_DRAGON, false), (M::HUMAN_ZOMBIE, true)] {
+        let mut w = hero();
+        let mon = target(&mut w);
+        let mut rng = ChaCha8Rng::seed_from_u64(1);
+        let mut resister = w
+            .ruleset
+            .create_monster_record_by_id(species, NEXT, &mut rng)
+            .unwrap();
+        (resister.hp, resister.max_hp, resister.movement) = (500, 500, 0);
+        w.arena.actors[mon] = resister;
+        let events = if spell {
+            w.spells.spl_book.push(nethacked_sim::spell::Spell {
+                sp_id: K::SPE_DRAIN_LIFE,
+                sp_lev: 2,
+                sp_know: 20_000,
+            });
+            (w.player_pw, w.player_max_pw) = (500, 500);
+            let her = w.player_id;
+            w.arena.actors[her].level = 30;
+            (w.arena.actors[her].hp, w.arena.actors[her].max_hp) = (500, 500);
+            w.progress.attr_base[Attr::Int.index()] = 25;
+            let cast = ActionAst::Cast {
+                spell_index: 0,
+                dir: Direction::East,
+            };
+            (0..50)
+                .flat_map(|_| w.step_player_action(cast.clone()))
+                .collect()
+        } else {
+            let id = wand(&mut w, K::WAN_POLYMORPH, true);
+            zap(&mut w, id, Direction::East)
+        };
+        let resists = |e: &GameEvent| matches!(e, GameEvent::LogMessage { text } if text.ends_with(" resists!"));
+        let sparkles = |e: &GameEvent| matches!(e, GameEvent::BriefDrawn { squares, .. } if squares == &[NEXT]);
+        assert!(events.iter().any(resists), "{species:?} {events:?}");
+        assert!(events.iter().any(sparkles), "{species:?}");
+        assert_eq!(w.arena.actors[mon].max_hp, 500);
+    }
+}

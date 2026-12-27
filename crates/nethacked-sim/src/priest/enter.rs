@@ -118,7 +118,7 @@ impl SimulationWorld {
         let Some(msg1) = msg1.filter(|_| can_speak && !self.deaf()) else {
             return;
         };
-        // not modelled: SetVoice (M8)
+        // decided: C calls SetVoice: the engine has no sound library
         say(events, msg1);
         if let Some(msg2) = msg2 {
             say(events, msg2);

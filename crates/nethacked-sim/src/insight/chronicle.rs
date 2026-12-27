@@ -25,7 +25,7 @@ const LL_MAJORS: u32 = LL_WISH
 impl SimulationWorld {
     /// A line of the chronicle, on this turn. It is English in every locale:
     /// it is saved as told, and C builds it at each place it is told from.
-    // not modelled: livelog_add, the log file outside the game (M8c)
+    // decided: C writes livelog_add: the log file is outside the game
     // C: pline.c livelog_printf
     pub(crate) fn livelog_printf(&mut self, flags: u32, text: impl Into<String>) {
         let turn = self.scheduler.turn;

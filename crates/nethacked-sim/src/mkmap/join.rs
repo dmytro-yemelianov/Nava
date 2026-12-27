@@ -81,8 +81,8 @@ impl SimulationWorld {
             if !self.somexy_at(one, &mut sm.0, &mut sm.1)
                 || !self.somexy_at(two, &mut em.0, &mut em.1)
             {
-                // not modelled: impossible("No start/end room loc in join_map.")
-                // (interface, M8)
+                // decided: C reports impossible("No start/end room loc in join_map."): a check of
+                // C's own code, for its developers
                 (sm, em) = (middle(one), middle(two));
             }
             self.dig_corridor(sm, em, false, &ftyp, &btyp);
@@ -105,8 +105,8 @@ impl SimulationWorld {
             if rhx < lx || rlx >= hx || rhy < ly || rly >= hy {
                 continue; // no overlap
             }
-            // not modelled: impossible("regular room in joined map") of a partial overlap
-            // (interface, M8)
+            // decided: C reports impossible("regular room in joined map") of a partial overlap: a
+            // check of C's own code, for its developers
             if rlx >= lx && rhx < hx && rly >= ly && rhy < hy {
                 self.remove_room(i);
             }

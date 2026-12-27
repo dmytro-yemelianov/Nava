@@ -110,7 +110,7 @@ impl SimulationWorld {
             self.monstunseesu(M_SEEN_MAGR);
         } else {
             if self.antimagic() {
-                // not modelled: shieldeff (M8)
+                self.shieldeff_hero(events);
                 self.monstseesu(M_SEEN_MAGR);
             }
             say(events, line(CastLine::Lucky));
@@ -138,7 +138,7 @@ impl SimulationWorld {
         if count == 0 {
             // nothing was created?
         } else if self.arena.actors[mtmp].mon.iswiz {
-            // not modelled: SetVoice (M8)
+            // decided: C calls SetVoice: the engine has no sound library
             say(events, Messages::destroy_the_thief(count != 1, self.locale));
         } else {
             // messages not quite right if plural monsters created but only
@@ -159,7 +159,7 @@ impl SimulationWorld {
     // C: mcastu.c mcast_destroy_armor
     fn mcast_destroy_armor(&mut self, events: &mut Vec<GameEvent>) -> i32 {
         if self.antimagic() {
-            // not modelled: shieldeff (M8)
+            self.shieldeff_hero(events);
             self.monstseesu(M_SEEN_MAGR);
             say(
                 events,
@@ -182,7 +182,7 @@ impl SimulationWorld {
     // C: mcastu.c mcast_weaken_you
     fn mcast_weaken_you(&mut self, mtmp: ActorId, events: &mut Vec<GameEvent>) -> i32 {
         if self.antimagic() {
-            // not modelled: shieldeff (M8)
+            self.shieldeff_hero(events);
             self.monstseesu(M_SEEN_MAGR);
             say(
                 events,
@@ -231,7 +231,7 @@ impl SimulationWorld {
     fn mcast_stun_you(&mut self, events: &mut Vec<GameEvent>) -> i32 {
         let stunned = self.stunned();
         if self.antimagic() || self.free_action() {
-            // not modelled: shieldeff (M8)
+            self.shieldeff_hero(events);
             self.monstseesu(M_SEEN_MAGR);
             if !stunned {
                 say(
@@ -284,7 +284,7 @@ impl SimulationWorld {
         let orig_dmg = self.d(8, 6) as i32;
         let mut dmg = orig_dmg;
         if self.fire_resistance() {
-            // not modelled: shieldeff (M8)
+            self.shieldeff_hero(events);
             self.monstseesu(M_SEEN_FIRE);
             dmg = 0;
         } else {
@@ -309,7 +309,7 @@ impl SimulationWorld {
     /// C `mcast_lightning(mtmp, dmg)` (mcastu.c:567).
     // C: mcastu.c mcast_lightning
     fn mcast_lightning(&mut self, mtmp: ActorId, events: &mut Vec<GameEvent>) -> i32 {
-        // not modelled: Soundeffect(se_bolt_of_lightning) (M8)
+        // decided: C plays Soundeffect(se_bolt_of_lightning): the engine has no sound library
         say(
             events,
             Messages::cast_line(CastLine::Lightning, self.locale),
@@ -318,7 +318,7 @@ impl SimulationWorld {
         let orig_dmg = self.d(8, 6) as i32;
         let mut dmg = orig_dmg;
         if reflects || self.shock_resistance() {
-            // not modelled: shieldeff (M8)
+            self.shieldeff_hero(events);
             dmg = 0;
             if reflects {
                 self.monstseesu(M_SEEN_REFL);
@@ -346,7 +346,7 @@ impl SimulationWorld {
     /// C `mcast_psi_bolt(dmg)` (mcastu.c:597).
     // C: mcastu.c mcast_psi_bolt
     fn mcast_psi_bolt(&mut self, mut dmg: i32, events: &mut Vec<GameEvent>) -> i32 {
-        dmg = self.mcast_magr_halves(dmg);
+        dmg = self.mcast_magr_halves(dmg, events);
         let head = self.body_part(self.player_id, Part::Head);
         say(events, &Messages::psi_bolt(dmg, head, self.locale));
         dmg
@@ -355,15 +355,15 @@ impl SimulationWorld {
     /// C `mcast_open_wounds(dmg)` (mcastu.c:622).
     // C: mcastu.c mcast_open_wounds
     fn mcast_open_wounds(&mut self, mut dmg: i32, events: &mut Vec<GameEvent>) -> i32 {
-        dmg = self.mcast_magr_halves(dmg);
+        dmg = self.mcast_magr_halves(dmg, events);
         say(events, Messages::open_wounds(dmg, self.locale));
         dmg
     }
 
     /// mcastu.c:601-607, :626-632: magic resistance halves the damage.
-    fn mcast_magr_halves(&mut self, dmg: i32) -> i32 {
+    fn mcast_magr_halves(&mut self, dmg: i32, events: &mut Vec<GameEvent>) -> i32 {
         if self.antimagic() {
-            // not modelled: shieldeff (M8)
+            self.shieldeff_hero(events);
             self.monstseesu(M_SEEN_MAGR);
             (dmg + 1) / 2
         } else {
@@ -396,7 +396,7 @@ impl SimulationWorld {
     fn mcast_paralyze(&mut self, mtmp: ActorId, events: &mut Vec<GameEvent>) -> i32 {
         let awake = !self.hero_helpless();
         let dmg = if self.antimagic() || self.free_action() {
-            // not modelled: shieldeff (M8)
+            self.shieldeff_hero(events);
             self.monstseesu(M_SEEN_MAGR);
             if awake {
                 say(
@@ -429,7 +429,7 @@ impl SimulationWorld {
     // C: mcastu.c mcast_confuse_you
     fn mcast_confuse_you(&mut self, mtmp: ActorId, events: &mut Vec<GameEvent>) -> i32 {
         if self.antimagic() {
-            // not modelled: shieldeff (M8)
+            self.shieldeff_hero(events);
             self.monstseesu(M_SEEN_MAGR);
             say(
                 events,

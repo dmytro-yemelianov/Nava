@@ -10,21 +10,21 @@ Missing calls: observable (the callee or what it calls draws, prints or asks, so
 
 | Milestone of the file | Functions | Ported | Unported | Unported C lines | Missing calls: observable | silent |
 |---|---:|---:|---:|---:|---:|---:|
-| done | 3222 | 2813 | 409 | 10,429 | 295 | 787 |
+| done | 3222 | 2819 | 403 | 10,236 | 298 | 795 |
 | M6b | 338 | 320 | 18 | 541 | 8 | 59 |
 | M6c | 72 | 69 | 3 | 79 | 1 | 28 |
-| M8 | 214 | 129 | 85 | 2,766 | 13 | 56 |
-| ui | 1234 | 263 | 971 | 25,895 | 28 | 99 |
-| **all** | 5080 | 3594 | 1486 | 39,710 | 345 | 1029 |
+| M8 | 214 | 131 | 83 | 2,694 | 4 | 48 |
+| ui | 1234 | 272 | 962 | 25,467 | 35 | 103 |
+| **all** | 5080 | 3611 | 1469 | 39,017 | 346 | 1033 |
 
 ## The plan's tree (M8c)
 
-46 functions on the cards' **Ports** lines, 3 ported; 25 calls their Rust does not make and no marker excuses (11 observable, the rest silent; silent ones in italics); 11 unported functions they reach (362 C lines), 0 of them without an owner.
+46 functions on the cards' **Ports** lines, 10 ported; 22 calls their Rust does not make and no marker excuses (14 observable, the rest silent; silent ones in italics); 10 unported functions they reach (283 C lines), 0 of them without an owner.
 
 | Owner | Reached unported functions | C lines |
 |---|---:|---:|
 | done | 2 | 14 |
-| interface | 9 | 348 |
+| interface | 8 | 269 |
 
 ### A1
 
@@ -32,12 +32,7 @@ Missing calls: observable (the callee or what it calls draws, prints or asks, so
 
 ### B1
 
-15 ports, 3 ported, 25 missing calls, 3 unported functions reached.
-
-| Port | Missing calls |
-|---|---|
-| bones.c `drop_upon_death` | `obj_no_longer_held`, `add_to_container`, `add_to_minv`, `curse`, `obj_extract_self`, `place_object`, `end_burn`, *`artifact_light`*, *`obj_is_burning`*, *`weight`* |
-| bones.c `resetobjs` | `curse`, `obj_extract_self`, `set_corpsenm`, `end_burn`, *`artifact_exists`*, *`exist_artifact`*, *`sanitize_name`*, *`free_oname`*, *`dealloc_obj`*, *`weight`*, *`is_quest_artifact`*, *`cant_revive`*, *`inside_shop`*, *`tended_shop`*, *`get_obj_location`* |
+15 ports, 1 ported, 0 missing calls, 3 unported functions reached.
 
 | Reached | Depth | From | C lines | Owner |
 |---|---:|---|---:|---|
@@ -47,15 +42,27 @@ Missing calls: observable (the callee or what it calls draws, prints or asks, so
 
 ### B2
 
-8 ports, 0 ported, 0 missing calls, 1 unported functions reached.
+8 ports, 1 ported, 3 missing calls, 4 unported functions reached.
+
+| Port | Missing calls |
+|---|---|
+| bones.c `getbones` | `mongone`, `fix_shop_damage`, *`sanitize_name`* |
 
 | Reached | Depth | From | C lines | Owner |
 |---|---:|---|---:|---|
 | bones.c `no_bones_level` | 1 | `getbones` | 17 | M8c card B1 |
+| bones.c `resetobjs` | 1 | `getbones` | 143 | M8c card B1 |
+| bones.c `goodfruit` | 2 | `resetobjs` | 7 | M8c card B1 |
+| mkobj.c `free_omonst` | 2 | `resetobjs` | 13 | interface |
 
 ### E1
 
-4 ports, 0 ported, 0 missing calls, 2 unported functions reached.
+4 ports, 3 ported, 7 missing calls, 2 unported functions reached.
+
+| Port | Missing calls |
+|---|---|
+| end.c `done2` | `done`, *`nomul`* |
+| end.c `done_object_cleanup` | `lift_covet_and_placebc`, `stackobj`, `place_object`, *`isok`*, *`accessible`* |
 
 | Reached | Depth | From | C lines | Owner |
 |---|---:|---|---:|---|
@@ -64,7 +71,7 @@ Missing calls: observable (the callee or what it calls draws, prints or asks, so
 
 ### E2
 
-13 ports, 0 ported, 0 missing calls, 5 unported functions reached.
+13 ports, 1 ported, 0 missing calls, 4 unported functions reached.
 
 | Reached | Depth | From | C lines | Owner |
 |---|---:|---|---:|---|
@@ -72,7 +79,6 @@ Missing calls: observable (the callee or what it calls draws, prints or asks, so
 | topten.c `free_ttlist` | 1 | `prscore` | 11 | interface |
 | topten.c `outentry` | 1 | `prscore` | 162 | interface |
 | topten.c `outheader` | 1 | `prscore` | 12 | interface |
-| topten.c `readentry` | 1 | `prscore` | 79 | interface |
 
 ### F1
 
@@ -112,7 +118,12 @@ Missing calls: observable (the callee or what it calls draws, prints or asks, so
 
 ### T1
 
-6 ports, 0 ported, 0 missing calls, 1 unported functions reached.
+6 ports, 4 ported, 12 missing calls, 1 unported functions reached.
+
+| Port | Missing calls |
+|---|---|
+| allmain.c `maybe_do_tutorial` | `deferred_goto`, `vision_recalc`, *`schedule_goto`*, *`assign_level`*, *`find_level`* |
+| nhlua.c `nhl_gamestate` | `init_uhunger`, `addinv_nomerge`, `freeinv`, `useupall`, `setnotworn`, `setworn`, *`extract_nobj`* |
 
 | Reached | Depth | From | C lines | Owner |
 |---|---:|---|---:|---|
@@ -136,7 +147,8 @@ Silent calls are in italics.
 
 | Port | Calls, missing in its Rust |
 |---|---|
-| allmain.c `moveloop_core` | *`on_level`*, `done`, `makewish` |
+| allmain.c `maybe_do_tutorial` | *`assign_level`*, *`find_level`*, *`schedule_goto`*, `deferred_goto`, `vision_recalc` |
+| allmain.c `moveloop_core` | *`on_level`*, `done` |
 | allmain.c `moveloop_preamble` | *`initrack`*, `enter_explore_mode`, `fix_shop_damage`, `read_engr_at` |
 | allmain.c `newgame` | `obj_delivery` |
 | allmain.c `regen_hp` | *`on_level`* |
@@ -194,8 +206,7 @@ Silent calls are in italics.
 | ball.c `drag_ball` | *`t_at`* |
 | ball.c `drop_ball` | *`t_at`* |
 | ball.c `unplacebc_core` | *`on_level`* |
-| bones.c `drop_upon_death` | *`artifact_light`*, *`obj_is_burning`*, *`weight`*, `add_to_container`, `add_to_minv`, `curse`, `end_burn`, `obj_extract_self`, `obj_no_longer_held`, `place_object` |
-| bones.c `resetobjs` | *`artifact_exists`*, *`cant_revive`*, *`dealloc_obj`*, *`exist_artifact`*, *`free_oname`*, *`get_obj_location`*, *`inside_shop`*, *`is_quest_artifact`*, *`sanitize_name`*, *`tended_shop`*, *`weight`*, `curse`, `end_burn`, `obj_extract_self`, `set_corpsenm` |
+| bones.c `getbones` | *`sanitize_name`*, `fix_shop_damage`, `mongone` |
 | botl.c `bot_via_windowport` | *`acurr`*, *`money_cnt`*, *`unconscious`*, `near_capacity` |
 | botl.c `describe_level` | *`In_quest`*, *`dunlev`*, *`on_level`* |
 | botl.c `do_statusline1` | *`acurr`* |
@@ -219,7 +230,7 @@ Silent calls are in italics.
 | cmd.c `u_can_see_whole_selection` | *`isok`* |
 | cmd.c `u_have_seen_bounds_selection` | *`isok`* |
 | cmd.c `u_have_seen_whole_selection` | *`isok`* |
-| cmd.c `update_rest_on_space` | *`dohistory` (table)*, `adjust_split` (table), `dip_into` (table), `do_gamelog` (table), `do_repeat` (table), `do_reqmenu` (table), `do_run` (table), `do_rush` (table), `doapply` (table), `doattributes` (table), `docallcmd` (table), `docast` (table), `doclassdisco` (table), `doclose` (table), `doconduct` (table), `doddoremarm` (table), `doddrop` (table), `dodip` (table), `dodiscovered` (table), `dodown` (table), `dodrink` (table), `dodrop` (table), `doeat` (table), `doengrave` (table), `doextlist` (table), `dofire` (table), `doforce` (table), `dogenocided` (table), `dohelp` (table), `doherecmdmenu` (table), `doidtrap` (table), `doinvoke` (table), `dojump` (table), `dokick` (table), `dolookaround` (table), `doloot` (table), `domonability` (table), `donamelevel` (table), `donull` (callback), `donull` (table), `doopen` (table), `doorganize` (table), `dooverview` (table), `dopay` (table), `dopickup` (table), `dopray` (table), `doprgold` (table), `doputon` (table), `doquickwhatis` (table), `doread` (table), `doremring` (table), `doride` (table), `dorub` (table), `dosacrifice` (table), `dosearch` (table), `dosit` (table), `doswapweapon` (table), `dotakeoff` (table), `dotalk` (table), `dotelecmd` (table), `doterrain` (table), `dotherecmdmenu` (table), `dothrow` (table), `dotip` (table), `dotravel_target` (table), `dotravel` (table), `doturn` (table), `dotwoweapon` (table), `dotypeinv` (table), `dountrap` (table), `doup` (table), `dovanquished` (table), `dovspell` (table), `dowear` (table), `dowhatdoes` (table), `dowhatis` (table), `dowield` (table), `dowieldquiver` (table), `dowipe` (table), `dowizcast` (table), `dozap` (table), `enhance_weapon_skill` (table), `enter_explore_mode` (table), `ia_dotakeoff` (table), `remarm_swapwep` (table) |
+| cmd.c `update_rest_on_space` | *`dohistory` (table)*, `adjust_split` (table), `dip_into` (table), `do_gamelog` (table), `do_repeat` (table), `do_reqmenu` (table), `do_run` (table), `do_rush` (table), `doapply` (table), `doattributes` (table), `docallcmd` (table), `docast` (table), `doclassdisco` (table), `doclose` (table), `doconduct` (table), `doddoremarm` (table), `doddrop` (table), `dodip` (table), `dodiscovered` (table), `dodown` (table), `dodrink` (table), `dodrop` (table), `doeat` (table), `doengrave` (table), `doextlist` (table), `dofire` (table), `doforce` (table), `dogenocided` (table), `dohelp` (table), `doherecmdmenu` (table), `doidtrap` (table), `doinvoke` (table), `dojump` (table), `dokick` (table), `dolookaround` (table), `doloot` (table), `domonability` (table), `donamelevel` (table), `done2` (table), `donull` (callback), `donull` (table), `doopen` (table), `doorganize` (table), `dooverview` (table), `dopay` (table), `dopickup` (table), `dopray` (table), `doprgold` (table), `doputon` (table), `doquickwhatis` (table), `doread` (table), `doremring` (table), `doride` (table), `dorub` (table), `dosacrifice` (table), `dosearch` (table), `dosit` (table), `doswapweapon` (table), `dotakeoff` (table), `dotalk` (table), `dotelecmd` (table), `doterrain` (table), `dotherecmdmenu` (table), `dothrow` (table), `dotip` (table), `dotravel_target` (table), `dotravel` (table), `doturn` (table), `dotwoweapon` (table), `dotypeinv` (table), `dountrap` (table), `doup` (table), `dovanquished` (table), `dovspell` (table), `dowear` (table), `dowhatdoes` (table), `dowhatis` (table), `dowield` (table), `dowieldquiver` (table), `dowipe` (table), `dowizcast` (table), `dozap` (table), `enhance_weapon_skill` (table), `enter_explore_mode` (table), `ia_dotakeoff` (table), `remarm_swapwep` (table) |
 | cmd.c `yn_function` | *`cmdq_add_key`* |
 | dbridge.c `close_drawbridge` | *`t_at`* |
 | dbridge.c `destroy_drawbridge` | *`does_block`*, *`on_level`*, *`t_at`*, *`unblock_point`* |
@@ -274,6 +285,7 @@ Silent calls are in italics.
 | display.c `reset_glyphmap` | *`on_level`* |
 | display.c `see_monsters` | `see_wsegs` |
 | display.c `see_nearby_objects` | *`isok`* |
+| display.c `shieldeff` | *`In_hell`*, *`In_mines`*, *`on_level`* |
 | display.c `swallowed` | *`In_hell`*, *`In_mines`*, *`isok`*, *`on_level`* |
 | display.c `unmap_invisible` | *`isok`* |
 | display.c `unmap_object` | *`In_hell`*, *`In_mines`*, *`on_level`*, *`t_at`* |
@@ -390,8 +402,10 @@ Silent calls are in italics.
 | end.c `container_contents` | `discover_object` |
 | end.c `delayed_killer` | *`find_delayed_killer`* |
 | end.c `disclose` | `container_contents` |
+| end.c `done2` | *`nomul`*, `done` |
 | end.c `done_in_by` | *`Mgender`*, *`the_unique_pm`*, *`zombie_maker`* |
-| end.c `really_done` | *`adj_lev`*, *`carrying`*, *`dunlev`*, *`free_oname`*, *`midnight`*, *`money_cnt`*, *`night`*, *`on_level`*, `finish_paybill`, `keepdogs`, `make_grave`, `mk_named_object`, `mksobj`, `obfree`, `record_achievement` |
+| end.c `done_object_cleanup` | *`accessible`*, *`isok`*, `lift_covet_and_placebc`, `place_object`, `stackobj` |
+| end.c `really_done` | *`adj_lev`*, *`carrying`*, *`dunlev`*, *`free_oname`*, *`get_valuables`*, *`midnight`*, *`money_cnt`*, *`night`*, *`on_level`*, `make_grave`, `mk_named_object`, `mksobj`, `obfree`, `record_achievement` |
 | end.c `savelife` | *`sticks`* |
 | engrave.c `can_reach_floor` | *`on_level`*, *`sticks`* |
 | engrave.c `doengrave` | *`set_occupation`*, *`stylus_ok` (callback)* |
@@ -486,7 +500,7 @@ Silent calls are in italics.
 | mhitm.c `mdisplacem` | *`place_monster`* |
 | mhitm.c `mswingsm` | *`is_art`* |
 | mhitm.c `slept_monst` | *`sticks`* |
-| mhitu.c `doseduce` | *`Mgender`* |
+| mhitu.c `doseduce` | *`Mgender`*, *`yyyymmdd`* |
 | mhitu.c `gazemu` | *`Mgender`* |
 | mhitu.c `getmattk` | *`is_art`* |
 | mhitu.c `gulpmu` | *`incr_itimeout`* |
@@ -499,6 +513,7 @@ Silent calls are in italics.
 | mklev.c `mineralize` | *`on_level`* |
 | mklev.c `mk_knox_portal` | *`on_level`* |
 | mklev.c `mkinvpos` | *`isok`* |
+| mklev.c `mklev` | `getbones` |
 | mklev.c `mktrap` | *`assign_level`*, *`is_pool_or_lava`*, *`on_level`* |
 | mklev.c `place_branch` | *`on_level`* |
 | mklev.c `water_has_kelp` | *`on_level`* |
@@ -536,6 +551,7 @@ Silent calls are in italics.
 | mon.c `corpse_chance` | *`Mgender`*, *`on_level`* |
 | mon.c `dead_species` | *`big_to_little`* |
 | mon.c `elemental_clog` | *`ledger_no`*, *`on_level`* |
+| mon.c `flash_mon` | *`rn2_on_display_rng`* |
 | mon.c `hideunder` | *`is_pool_or_lava`*, *`on_level`* |
 | mon.c `m_consume_obj` | *`dmgtype`* |
 | mon.c `m_detach` | *`del_light_source`*, `stinky_nemesis` |
@@ -617,6 +633,7 @@ Silent calls are in italics.
 | nhlsel.c `l_selection_push_new` | *`selection_free`* |
 | nhlsel.c `l_selection_room` | *`selection_free`* |
 | nhlua.c `nhl_deltrap` | *`t_at`* |
+| nhlua.c `nhl_gamestate` | *`extract_nobj`*, `addinv_nomerge`, `freeinv`, `init_uhunger`, `setnotworn`, `setworn`, `useupall` |
 | nhlua.c `nhl_get_timertype` | `cleanup_burn` (table) |
 | nhlua.c `nhl_getmap` | *`t_at`* |
 | nhlua.c `nhl_gettrap` | *`t_at`* |
@@ -730,7 +747,7 @@ Silent calls are in italics.
 | role.c `genl_player_setup` | *`plnamesuffix`* |
 | role.c `role_init` | *`plnamesuffix`*, *`str2role`* |
 | role.c `role_menu_extra` | *`gotrolefilter`* |
-| save.c `dosave0` | *`ledger_no`*, *`maxledgerno`*, `done`, `set_ustuck`, `vision_recalc` |
+| save.c `dosave0` | *`ledger_no`*, *`maxledgerno`*, `done_object_cleanup`, `done`, `set_ustuck`, `vision_recalc` |
 | selvar.c `selection_do_grow` | *`selection_free`*, *`selection_new`* |
 | selvar.c `selection_filter_mapchar` | *`selection_getbounds`* |
 | selvar.c `selection_filter_percent` | *`selection_getbounds`* |
@@ -743,7 +760,7 @@ Silent calls are in italics.
 | shk.c `call_kops` | *`isok`* |
 | shk.c `costly_adjacent` | *`isok`* |
 | shk.c `delete_contents` | `obj_extract_self` |
-| shk.c `finish_paybill` | *`isok`*, `drop_upon_death` |
+| shk.c `finish_paybill` | *`isok`* |
 | shk.c `globby_bill_fixup` | *`next_shkp`* |
 | shk.c `litter_scatter` | `obj_extract_self`, `remove_object` |
 | shk.c `make_itemized_bill` | *`sortbill_cmp` (callback)* |
@@ -823,7 +840,9 @@ Silent calls are in italics.
 | timeout.c `nh_timeout` | *`carrying`*, *`find_delayed_killer`*, *`on_level`*, `restartcham`, `spoteffects`, `useup` |
 | timeout.c `slimed_to_death` | *`del_light_source`* |
 | timeout.c `spot_stop_timers` | `cleanup_burn` (table) |
-| topten.c `topten` | *`deepest_lev_reached`* |
+| topten.c `get_rnd_toptenentry` | *`readentry`* |
+| topten.c `readentry` | *`str2role`* |
+| topten.c `topten` | *`deepest_lev_reached`*, *`readentry`*, *`writeentry`*, *`yyyymmdd`* |
 | topten.c `tt_doppel` | *`christen_monst`* |
 | trap.c `activate_statue_trap` | *`nxtobj`*, *`sobj_at`* |
 | trap.c `adj_nonconjoined_pit` | *`t_at`* |
@@ -897,13 +916,11 @@ Silent calls are in italics.
 | worn.c `setworn` | *`is_art`*, *`recalc_telepat_range`* |
 | worn.c `update_mon_extrinsics` | *`is_art`* |
 | zap.c `bhit` | *`In_hell`*, *`In_mines`*, *`on_level`* |
-| zap.c `bhitm` | `shieldeff_mon` |
 | zap.c `bhito` | *`set_cknown_lknown`* |
 | zap.c `blank_novel` | *`free_oname`* |
 | zap.c `boomhit` | *`In_hell`*, *`In_mines`*, *`on_level`*, *`xytodir`*, `throwit_mon_hit` |
 | zap.c `break_statue` | `obj_extract_self` |
 | zap.c `dobuzz` | *`on_level`*, *`xytodir`* |
-| zap.c `flashburn` | *`resists_blnd_by_arti`* |
 | zap.c `fracture_rock` | `obj_extract_self` |
 | zap.c `makewish` | *`artifact_origin`*, *`on_level`*, *`wish_history_add`*, `readobjnam` |
 | zap.c `melt_ice` | *`t_at`* |

@@ -74,7 +74,7 @@ impl SimulationWorld {
                 &Messages::element_spares(&view, e, by_monster, self.locale),
             );
         }
-        // not modelled: shieldeff, a display effect (M8)
+        self.shieldeff_on(mdef, events);
         self.golemeffects(mdef, ad, mhm.damage, events);
         mhm.damage = 0;
     }

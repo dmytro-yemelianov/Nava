@@ -57,6 +57,9 @@ pub(super) fn set(store: &mut Store, change: Change, out: &mut SetOutcome) -> bo
         "sortloot" => sortloot(o, change, out),
         "sortvanquished" => sortvanquished(o, change, out),
         "whatis_coord" => whatis_coord(o, change, out),
+        "disclose" => super::end::disclose(o, change, out),
+        "scores" => super::end::scores(o, change, out),
+        "playmode" => super::end::playmode(o, change, out),
         _ => false,
     }
 }

@@ -55,7 +55,8 @@ impl SimulationWorld {
     /// the map with her, the level is stored with the turn each of its monsters saw last, the
     /// new one is entered at its stairs, its portal or anywhere, the companions
     /// and the migrants arrive, and then the timers run.
-    // not modelled: the tutorial's way in and out, `nh.callback`'s level_leave (M8)
+    // not modelled: `nh.callback`'s level_leave, and the tutorial's levels forgotten on the way
+    // out (card T1)
     // C: do.c goto_level
     pub(crate) fn goto_level_by(
         &mut self,
@@ -66,7 +67,7 @@ impl SimulationWorld {
     ) {
         // both are of the level asked for, before it is held to those there are
         let dist = self.depth(d_level((branch, depth))) - self.cur_depth();
-        let left = Left {
+        let mut left = Left {
             up: dist < 0,
             newdungeon: branch != self.current_branch,
             dist,
@@ -84,6 +85,7 @@ impl SimulationWorld {
             }
             depth = self.dungeon.topology.earth_level.dlevel as usize;
         }
+        self.tutorial_way((branch, depth), &mut left);
         if depth == 0 {
             // C new_ledger <= 0
             events.extend(self.end_game(EndHow::Escaped, Killer::default()));
@@ -128,7 +130,10 @@ impl SimulationWorld {
         events: &mut Vec<GameEvent>,
     ) -> Vec<ActorId> {
         self.leave_level(to.1, how.falling, events);
-        let mydogs = self.keepdogs(false, events);
+        let mydogs = match self.progress.tutorial.nofollowers {
+            true => Vec::new(),
+            false => self.keepdogs(false, events),
+        };
         self.recalc_mapseen(); // before she leaves the level
         let cant_go_back = left.newdungeon && to.0 == BranchId::ElementalPlanes;
         if cant_go_back {
@@ -184,6 +189,22 @@ impl SimulationWorld {
             self.look_round(events); // docrt
         }
         new
+    }
+
+    /// The tutorial is told of the way in, or out, after which she enters the first level as
+    /// a new game does.
+    // C: do.c goto_level
+    fn tutorial_way(&mut self, to: (BranchId, usize), left: &mut Left) {
+        if !left.newdungeon || to.0 == BranchId::ElementalPlanes {
+            return;
+        }
+        let branch = self.dungeon.topology.tutorial_dnum;
+        if d_level(to).dnum == branch {
+            self.tutorial(true);
+        } else if left.uz0.dnum == branch {
+            self.tutorial(false);
+            left.up = false;
+        }
     }
 
     /// The force that may turn a hero who climbs through Gehennom with the Amulet: the level

@@ -92,7 +92,7 @@ impl SimulationWorld {
     }
 
     /// `moverock_core`'s HOLE and TRAPDOOR.
-    // not modelled: Soundeffect (M8)
+    // decided: C plays Soundeffect: the engine has no sound library
     // C: hack.c moverock_core
     fn boulder_plugs(&mut self, p: &Push, trap: &TrapRecord, events: &mut Vec<GameEvent>) {
         let (what, locale) = (self.pushed_name(p), self.locale);

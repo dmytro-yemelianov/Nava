@@ -148,7 +148,7 @@ impl SimulationWorld {
 
     /// C `passiveum`'s second switch, two times in three for a hero still
     /// polymorphed: `Ok` of the damage left for `assess_dmg`, `Err` of what
-    /// `passiveum` answers without it. Its `shieldeff` is the frontends'.
+    /// `passiveum` answers without it.
     // C: part of mhitu.c passiveum
     fn passiveum_alive(
         &mut self,
@@ -203,11 +203,11 @@ impl SimulationWorld {
             DamageType::Elec => (Felt::JoltedByYou, false),
             _ => return Ok(0),
         };
-        say(events, &feels(self, felt));
         if element {
-            self.golemeffects(mon, pattk.ad, tmp, events);
+            self.passiveum_spares(mon, (pattk.ad, tmp), felt, events);
             return Ok(0);
         }
+        say(events, &feels(self, felt));
         Ok(tmp)
     }
 

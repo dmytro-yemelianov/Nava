@@ -48,10 +48,11 @@ pub(super) fn remember_seen(w: &mut SimulationWorld, seen: &[(Coord, u8)]) {
     }
 }
 
-/// No line of a trace names `go.oldcap`: `polymon` has told a
-/// hero in another form of her load.
-// C: polyself.c polymon, its encumber_msg
-pub(super) fn told_of_her_load(w: &mut SimulationWorld) {
+/// What no line of a trace names: the harness answered the Amulet's wish while it set the
+/// scene, and `polymon` has told a hero in another form of her load (`go.oldcap`).
+// C: polyself.c polymon, its encumber_msg; allmain.c moveloop_core, amulet_wish
+pub(super) fn as_she_was_told(w: &mut SimulationWorld) {
+    w.progress.history.amulet_wish = w.hero_has_amulet();
     if w.hero.upolyd() {
         w.progress.last_reported_encumbrance = w.hero_encumbrance();
     }

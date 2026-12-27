@@ -38,7 +38,9 @@ impl SimulationWorld {
                 mhm.permdmg = true; // actual damage done by caller
             }
             _ => {
-                // not modelled: shieldeff(u.ux, u.uy) when Antimagic, a display effect (M8)
+                if self.antimagic() {
+                    self.shieldeff_hero(events);
+                }
                 say(events, Messages::death_touch_failed(self.locale));
                 mhm.damage = 0;
             }

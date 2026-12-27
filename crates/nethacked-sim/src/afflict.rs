@@ -50,7 +50,7 @@ impl SimulationWorld {
             || self.defended(mon, D::Sleep)
             || (how >= 0 && self.resist(mon, how, 0, NOTELL, events))
         {
-            // not modelled: shieldeff (display)
+            self.shieldeff_on(mon, events);
         } else if self.arena.actors[mon].mon.mcanmove {
             self.finish_meating(mon);
             let m = &mut self.arena.actors[mon].mon;

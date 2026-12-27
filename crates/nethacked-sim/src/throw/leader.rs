@@ -137,7 +137,7 @@ impl SimulationWorld {
         }
     }
 
-    // not modelled: SetVoice (M8)
+    // decided: C calls SetVoice: the engine has no sound library
     fn leader_says(&self, line: LeaderLine<'_>, events: &mut Vec<GameEvent>) {
         say(events, &Messages::leader_line(line, self.locale));
     }

@@ -479,6 +479,8 @@ fn the_endgames_questions_are_asked_and_answered_by_keys() {
 
         for stage in ["{}", r#"{"items":[{"name":"Amulet of Yendor"}]}"#] {
             let mut s = session(locale, stage);
+            // the staged Amulet was carried before: no wish of a first pickup
+            s.world_mut().progress.history.amulet_wish = true;
             play(&mut s, "<", &[]);
             let asked = play_question(&mut s, &["y"]);
             asked.finished();

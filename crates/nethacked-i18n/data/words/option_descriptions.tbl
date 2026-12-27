@@ -55,3 +55,10 @@ use highlight for pets|виділяти улюбленців
 display sparkly effect when resisting magic|показувати іскри, коли опір магії спрацьовує
 show experience points in status line|показувати очки досвіду в рядку стану
 display game turns in status line|показувати в рядку стану, скільки минуло ходів
+allow loading bones files|дозволити завантажувати рівні з останками
+the kinds of information to disclose at end of game|які відомості розкрити наприкінці гри
+normal play, non-scoring explore mode, or debug mode|звичайна гра, дослідницький режим без очок або режим налагодження
+the parts of the score list you wish to see|які частини списку рекордів показувати
+show tombstone when your character dies|показувати надгробок, коли персонаж гине
+show top scores in window|показувати рекорди у вікні
+ask if you want the tutorial|запитувати, чи потрібне навчання

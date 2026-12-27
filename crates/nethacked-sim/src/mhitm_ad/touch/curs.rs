@@ -76,7 +76,8 @@ impl SimulationWorld {
     fn curs_hero(&mut self, magr: ActorId, events: &mut Vec<GameEvent>) {
         let loc = self.locale;
         if !self.deaf() {
-            // not modelled: Soundeffect(se_laughter, 40), a sound (M8)
+            // decided: C plays Soundeffect(se_laughter, 40), a sound: the engine has no sound
+            // library
             if self.blind() {
                 if let Some(you) = self.you_hear() {
                     say(events, &Messages::hear_laughter(you, loc));

@@ -42,7 +42,8 @@ impl SimulationWorld {
 
     /// C `mkshop()`: the first room with one door and no stairs is a shop, of a type by
     /// chance; `fill_special_room` stocks it at the end of `makelevel`.
-    // not modelled: wizard mode's SHOPTYPE, which calls `mkzoo`, `mktemple` or `mkswamp` (M8)
+    // decided: C has wizard mode's SHOPTYPE, which calls `mkzoo`, `mktemple` or `mkswamp`: a tool
+    // of C's developers
     // C: mkroom.c mkshop
     fn mkshop(&mut self) {
         let eligible = |w: &Self, idx: usize| {

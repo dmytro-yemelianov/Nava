@@ -246,9 +246,7 @@ impl SimulationWorld {
     /// C `moveloop_core` once per hero action, after the turns it took: the
     /// burden report, the random clairvoyance, the
     /// kinds next to her seen close up and her own every-turn effect.
-    // not modelled: `done` of ESCAPED at a billion turns (allmain.c:253-256,
-    // M8); the Amulet's `makewish` when first picked up (allmain.c:446-451,
-    // M8)
+    // not modelled: `done` of ESCAPED at a billion turns (allmain.c:253-256, M8)
     // C: allmain.c moveloop_core
     pub(crate) fn after_hero_turns(&mut self, umoved: bool, events: &mut Vec<GameEvent>) {
         self.marks.hero_seq += 1; // moves*8 + n for n == 1..7
@@ -271,6 +269,7 @@ impl SimulationWorld {
             return;
         }
         self.see_nearby_monsters(); // allmain.c:436
+        self.amulet_wish(events); // allmain.c:446
         if self.redoes_monsters() || self.any_visible_region() {
             self.see_monsters(events); // allmain.c:457, 467
         }

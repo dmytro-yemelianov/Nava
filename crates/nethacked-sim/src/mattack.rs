@@ -262,7 +262,6 @@ impl SimulationWorld {
 
     /// C `gazemu`'s `AD_FIRE` of an uncancelled gazer: a fiery gaze that
     /// burns the hero, her armor and what she carries.
-    // not modelled: shieldeff (M8)
     // C: part of mhitu.c gazemu
     fn gaze_burns(&mut self, mon: ActorId, events: &mut Vec<GameEvent>) {
         let mut dmg = self.d(2, 6) as i32;
@@ -272,6 +271,7 @@ impl SimulationWorld {
         say(events, &Messages::fiery_gaze(&view, self.locale));
         self.stop_occupation(events);
         if self.fire_resistance() {
+            self.shieldeff_hero(events);
             say(
                 events,
                 Messages::engulf_line(EngulfLine::FireNotHot, self.locale),

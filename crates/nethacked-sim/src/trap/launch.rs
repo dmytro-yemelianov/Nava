@@ -87,7 +87,8 @@ impl SimulationWorld {
     /// C `launch_obj(otyp, x1, y1, x2, y2, style)`: moves an object of type
     /// `otyp` from `from` to `to`. 0 if there was none, 1 if it was launched
     /// and placed, 2 if it was used up.
-    // not modelled: curs_on_u and nh_delay_output, the terminal's own (M8)
+    // decided: C draws curs_on_u and nh_delay_output, the terminal's own: the frontends draw the
+    // screen from the world at each step
     // C: trap.c launch_obj
     pub(crate) fn launch_obj(
         &mut self,
@@ -211,7 +212,7 @@ impl SimulationWorld {
     }
 
     /// `launch_obj`'s line of a boulder whose trap the hero did not trigger.
-    // not modelled: Soundeffect (M8)
+    // decided: C plays Soundeffect: the engine has no sound library
     // C: trap.c launch_obj
     fn boulder_starts(&mut self, l: Launched, events: &mut Vec<GameEvent>) {
         if self.cansee(l.at) {
@@ -394,7 +395,7 @@ impl SimulationWorld {
 
     /// `launch_obj`: the boulder stops at another one, which rolls on in its
     /// place.
-    // not modelled: Soundeffect (M8)
+    // decided: C plays Soundeffect: the engine has no sound library
     // C: trap.c launch_obj
     fn boulder_sets_another_rolling(&mut self, l: &mut Launched, events: &mut Vec<GameEvent>) {
         let Some(other) = self.sobj_here(K::BOULDER, l.at) else {

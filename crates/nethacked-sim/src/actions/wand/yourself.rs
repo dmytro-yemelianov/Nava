@@ -48,6 +48,9 @@ impl SimulationWorld {
             }
             K::WAN_MAGIC_MISSILE | K::SPE_MAGIC_MISSILE => {
                 let resists = self.antimagic();
+                if resists {
+                    self.shieldeff_hero(events);
+                }
                 let damage = if resists { 0 } else { self.d(4, 6) as i32 };
                 say(events, Messages::missiles_at_yourself(resists, self.locale));
                 self.seen_to_resist(M_SEEN_MAGR, resists);
@@ -139,10 +142,10 @@ impl SimulationWorld {
     }
 
     /// `zapyourself` with striking.
-    // not modelled: shieldeff (M8)
     // C: part of zap.c zapyourself
     fn bash_self(&mut self, obj: ItemId, ordinary: bool, events: &mut Vec<GameEvent>) -> Effect {
         if self.antimagic() {
+            self.shieldeff_hero(events);
             say(events, Messages::boing(self.locale));
             self.monstseesu(M_SEEN_MAGR);
             return (0, true);
@@ -166,6 +169,7 @@ impl SimulationWorld {
         let resists = self.shock_resistance();
         say(events, Messages::shock_yourself(resists, self.locale));
         if resists {
+            self.shieldeff_hero(events);
             self.monstseesu(M_SEEN_ELEC);
             self.ugolemeffects(AD_ELEC, orig_dmg, events);
         } else {
@@ -187,6 +191,9 @@ impl SimulationWorld {
             true => (self.cold_resistance(), M_SEEN_COLD, DamageType::Cold),
             false => (self.fire_resistance(), M_SEEN_FIRE, DamageType::Fire),
         };
+        if resists {
+            self.shieldeff_hero(events);
+        }
         let feels = Messages::you_sense(Sense::Feel, self.unaware(), false, self.locale);
         let line = Messages::horn_on_herself(cold, resists, feels, self.locale);
         say(events, &line);
@@ -211,6 +218,7 @@ impl SimulationWorld {
     fn sleep_self(&mut self, ordinary: bool, events: &mut Vec<GameEvent>) -> Effect {
         let resists = self.sleep_resistance();
         if resists {
+            self.shieldeff_hero(events);
             say(events, Messages::dont_feel_sleepy(self.locale));
         } else {
             say(events, Messages::sleep_hits_you(ordinary, self.locale));

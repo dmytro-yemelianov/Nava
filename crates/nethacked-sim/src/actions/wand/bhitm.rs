@@ -166,7 +166,6 @@ impl SimulationWorld {
     }
 
     /// `bhitm` of striking and force bolt.
-    // not modelled: shieldeff (M8)
     // C: part of zap.c bhitm
     fn bhitm_striking(&mut self, z: &mut Zap, events: &mut Vec<GameEvent>) {
         let mtmp = z.mtmp;
@@ -181,6 +180,7 @@ impl SimulationWorld {
             if self.arena.actors[mtmp].mon.m_ap_type != MApType::Monster {
                 self.reveal_mimic(z, events);
             }
+            self.shieldeff_on(mtmp, events);
             say(events, Messages::boing(self.locale));
         } else if self.plight.uswallow || (self.rnd(20) as i32) < 10 + self.find_mac(mtmp) {
             self.reveal_mimic(z, events);
@@ -254,7 +254,6 @@ impl SimulationWorld {
     }
 
     /// `bhitm` of polymorph: by a zap, a spell or a thrown potion.
-    // not modelled: shieldeff_mon (M8)
     // C: part of zap.c bhitm
     fn bhitm_polymorph(&mut self, z: &mut Zap, events: &mut Vec<GameEvent>) {
         let mtmp = z.mtmp;
@@ -264,7 +263,11 @@ impl SimulationWorld {
         if long_worm(self) && self.arena.actors[mtmp].mon.mcorpsenm.is_some() {
             return;
         }
-        if self.resists_magm(mtmp) || self.resist(mtmp, z.oclass, 0, NOTELL, events) {
+        if self.resists_magm(mtmp) {
+            self.shieldeff_mon(mtmp, events);
+            return;
+        }
+        if self.resist(mtmp, z.oclass, 0, NOTELL, events) {
             return;
         }
         let sees = self.canseemon(&self.arena.actors[mtmp]);

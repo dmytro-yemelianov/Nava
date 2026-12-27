@@ -177,7 +177,7 @@ impl SimulationWorld {
                     self.cold_resistance()
                 };
                 if resists {
-                    // not modelled: shieldeff, a display effect (M8)
+                    self.shieldeff_hero(events);
                     say(events, Messages::cast_line(CastLine::Resist, locale));
                     self.monstseesu(seen);
                     dmg = 0;
@@ -192,7 +192,7 @@ impl SimulationWorld {
             DamageType::MagicMissile => {
                 say(events, Messages::cast_line(CastLine::Missiles, locale));
                 if self.antimagic() {
-                    // not modelled: shieldeff (M8)
+                    self.shieldeff_hero(events);
                     let line = nethacked_i18n::ZhituLine::MissilesBounce;
                     say(events, Messages::zhitu_line(line, locale));
                     self.monstseesu(M_SEEN_MAGR);
@@ -274,7 +274,9 @@ impl SimulationWorld {
             say(events, Messages::malignant_aura(true, self.locale));
             return;
         }
-        // not modelled: shieldeff when Antimagic (M8)
+        if self.antimagic() {
+            self.shieldeff_hero(events);
+        }
         say(events, Messages::malignant_aura(false, self.locale));
         // gold isn't subject to being cursed or blessed
         let coin = |w: &Self, id| w.arena.items[id].class == ItemClass::Coin;

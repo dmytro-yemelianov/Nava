@@ -42,7 +42,7 @@ impl SimulationWorld {
     }
 
     /// C `svp.plname`: the hero's name.
-    pub(super) fn plname(&self) -> String {
+    pub(crate) fn plname(&self) -> String {
         self.arena.actors[self.player_id].name.clone()
     }
 

@@ -56,7 +56,7 @@ impl SimulationWorld {
     /// C `shkinit(shp, sroom)`: the shopkeeper of shop type `shop` stands inside the door of
     /// room `idx`, with his money and his name. The index of his door, `None` without a good
     /// one.
-    // not modelled: wizard mode's "Where is shopdoor?" lines (M8)
+    // decided: C has wizard mode's "Where is shopdoor?" lines: a tool of C's developers
     // C: shknam.c shkinit
     pub(super) fn shkinit(
         &mut self,

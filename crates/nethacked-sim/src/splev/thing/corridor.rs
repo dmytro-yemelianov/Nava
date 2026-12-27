@@ -63,7 +63,8 @@ impl SimulationWorld {
             self.with_events(|world, events| world.makecorridors(events));
             return;
         }
-        // not modelled: impossible("create_corridor to/from a random wall") (interface, M8)
+        // decided: C reports impossible("create_corridor to/from a random wall"): a check of C's
+        // own code, for its developers
         if [src.wall, dest.wall]
             .iter()
             .any(|&w| w == W_ANY || w == W_RANDOM)

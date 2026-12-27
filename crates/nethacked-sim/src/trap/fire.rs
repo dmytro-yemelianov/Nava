@@ -62,7 +62,7 @@ impl SimulationWorld {
         let mut killed = false;
         if self.resists_elem(mon, Prop::FireRes) {
             if in_sight {
-                // not modelled: shieldeff(mtmp->mx, mtmp->my) (M8)
+                self.shieldeff_on(mon, events);
                 let who = self.monster_view(mon);
                 say(events, &Messages::mon_is_uninjured(&who, self.locale));
             }
@@ -194,7 +194,7 @@ impl SimulationWorld {
     // C: trap.c dofiretrap
     fn fire_trap_scorches(&mut self, orig_dmg: i32, events: &mut Vec<GameEvent>) -> i32 {
         if self.fire_resistance() {
-            // not modelled: shieldeff(u.ux, u.uy) (M8)
+            self.shieldeff_hero(events);
             self.monstseesu(M_SEEN_FIRE);
             return self.rn2(2) as i32;
         }

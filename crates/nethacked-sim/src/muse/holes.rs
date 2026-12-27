@@ -125,7 +125,7 @@ impl SimulationWorld {
                 &Messages::mon_goes_through(&who, dives, self.locale),
             );
         } else {
-            // not modelled: Soundeffect(se_crash_through_floor) (M8)
+            // decided: C plays Soundeffect(se_crash_through_floor): the engine has no sound library
             let surface = self.surface(at);
             if let Some(you) = self.you_hear() {
                 say(

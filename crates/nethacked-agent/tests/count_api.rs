@@ -12,7 +12,7 @@ const HERE: Coord = Coord::new_unchecked(10, 10);
 /// The hero alone in a room, with C's quiet debug flags (no random
 /// monsters, no hunger).
 fn world() -> SimulationWorld {
-    let mut w = SimulationWorld::new_with_seed(413);
+    let mut w = SimulationWorld::new_with_seed(414);
     w.set_locale(Locale::En);
     w.arena.actors.retain(|id, _| id == w.player_id);
     w.arena.items.clear();

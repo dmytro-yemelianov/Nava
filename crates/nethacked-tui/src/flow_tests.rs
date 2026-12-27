@@ -65,7 +65,9 @@ pub(crate) fn session_of(seed: u64, locale: Locale, stage: &str) -> AgentSession
         pettype: nethacked_data::PetType::None,
         ..Default::default()
     };
-    let mut s = AgentSession::new_with_character(seed, config).unwrap();
+    let mut start = nethacked_sim::options::NewGameOptions::default();
+    start.set("!legacy");
+    let mut s = AgentSession::new_with_options(seed, config, start).unwrap();
     s.set_dev(true);
     s.set_locale(locale).unwrap();
     s.stage(stage).unwrap();

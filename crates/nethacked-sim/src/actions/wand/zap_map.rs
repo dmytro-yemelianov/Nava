@@ -49,7 +49,6 @@ impl SimulationWorld {
 
     /// C `maybe_explode_trap(ttmp, otmp, learn_it)`: cancellation that hits
     /// the magical trap at `at` makes it explode.
-    // not modelled: shieldeff (M8)
     // C: zap.c maybe_explode_trap
     pub(crate) fn maybe_explode_trap(
         &mut self,
@@ -67,6 +66,7 @@ impl SimulationWorld {
         };
         let seeit = self.cansee(at);
         if undestroyable_trap(ttyp) {
+            self.shieldeff(at, events);
             if seeit {
                 self.seetrap(at);
                 *learn_it = true;

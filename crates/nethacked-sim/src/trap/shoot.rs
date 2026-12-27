@@ -108,7 +108,8 @@ impl SimulationWorld {
         events: &mut Vec<GameEvent>,
     ) -> bool {
         if self.trap_is_spent(trap) {
-            // not modelled: Soundeffect(se_loud_click, se_soft_click) (M8)
+            // decided: C plays Soundeffect(se_loud_click, se_soft_click): the engine has no sound
+            // library
             if let Some(you) = self.you_hear() {
                 say(events, &Messages::hear_trap_click(you, loud, self.locale));
             }

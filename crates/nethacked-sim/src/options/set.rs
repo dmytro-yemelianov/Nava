@@ -320,6 +320,10 @@ pub(super) fn flag<'a>(
         "travel" => &mut o.travel,
         "verbose" => &mut o.verbose,
         "legacy" => &mut o.legacy,
+        "bones" => &mut o.bones,
+        "tombstone" => &mut o.end.tombstone,
+        "toptenwin" => &mut o.end.toptenwin,
+        "tutorial" => &mut o.tutorial,
         "blind" => &mut r.blind,
         "deaf" => &mut r.deaf,
         "nudist" => &mut r.nudist,
@@ -373,6 +377,10 @@ fn set_boolean(store: &mut Store, change: Change, out: &mut SetOutcome) -> bool 
         return false;
     };
     *field = on;
+    // typed: options.c:434
+    if name == "tutorial" {
+        store.options.tutorial_set = true;
+    }
     // typed: options.c:5290
     if name == "pauper" {
         store.roleplay.nudist = on;

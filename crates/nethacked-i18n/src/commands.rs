@@ -6,6 +6,7 @@ mod directions;
 mod ground;
 mod keys;
 mod menus;
+mod tutorial;
 mod underfoot;
 mod welcome;
 use crate::{t_align, Locale, Messages};

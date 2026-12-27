@@ -15,7 +15,7 @@ use crate::world::{say, SimulationWorld};
 impl SimulationWorld {
     /// C `dosounds()`: once a turn, the sounds of the level's special rooms, each by its own
     /// chance; the first that is heard ends the turn's sounds.
-    // not modelled: Soundeffect, a sound library's (M8)
+    // decided: C plays Soundeffect, a sound library's: the engine has no sound library
     // C: sounds.c dosounds
     pub fn dosounds(&mut self, events: &mut Vec<GameEvent>) {
         let deaf = self.deaf() || !self.options.acoustics;

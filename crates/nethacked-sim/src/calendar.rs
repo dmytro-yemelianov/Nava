@@ -51,6 +51,13 @@ fn civil(days: i64) -> (i64, i64, i64) {
     (year, month, doy - (153 * mp + 2) / 5 + 1)
 }
 
+/// The date of the local time `now` as C's `yyyymmddhhmmss` cut to its day: 20261227.
+// C: calendar.c yyyymmdd
+pub fn yyyymmdd(now: i64) -> i64 {
+    let (year, month, mday) = civil(now.div_euclid(DAY));
+    year * 10_000 + month * 100 + mday
+}
+
 /// The day of the year, 0 for 1 January (C `tm_yday`).
 fn yday(year: i64, month: i64, mday: i64) -> i64 {
     let leap = year % 4 == 0 && (year % 100 != 0 || year % 400 == 0);
@@ -132,6 +139,7 @@ impl SimulationWorld {
         }
         self.clock = Clock::starting(now);
         self.progress.history.urealtime.start_timing = Some(now);
+        self.progress.history.birthday.get_or_insert(now);
         if self.clock.full_moon() {
             say(&mut events, Messages::full_moon_tonight(self.locale));
             self.change_luck(1);

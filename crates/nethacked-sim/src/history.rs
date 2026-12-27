@@ -99,12 +99,17 @@ impl Realtime {
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct History {
+    /// C `ubirthday`: the host's time when the game began, for the record; the seed stays
+    /// what the shop's and the garments' texts come from.
+    pub birthday: Option<i64>,
     /// C `u.uachieved`: the achievements in the order gained; a rank gained
     /// as a woman is negative.
     pub uachieved: Vec<i8>,
     /// C `gg.gamelog`.
     pub chronicle: Vec<ChronicleLine>,
     pub oracles: Oracles,
+    /// C `u.uevent.amulet_wish`: the Amulet has given its wish.
+    pub amulet_wish: bool,
     /// C `u.uevent.minor_oracle`, `major_oracle` and `read_tribute`.
     pub minor_oracle: bool,
     pub major_oracle: bool,

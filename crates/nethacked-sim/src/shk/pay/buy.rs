@@ -119,7 +119,8 @@ impl SimulationWorld {
 
     /// C `dopayobj(shkp, bp, obj, which, itemize, unseen)`: she pays for `obj`, entry `bp` of the
     /// bill: for the used-up part of it if `consumed`. An `unseen` one is not named.
-    // not modelled: `itemize`, the question for each object of menustyle:traditional (the interface, M8)
+    // decided: C has `itemize`, the question for each object of menustyle:traditional: the engine
+    // has the default menu style alone
     // C: shk.c dopayobj
     fn dopayobj(
         &mut self,
@@ -216,7 +217,8 @@ impl SimulationWorld {
 
     /// C `buy_container(shkp, indx, ibillct, ibill)`: the unpaid contents of a container without
     /// itemizing, and the container itself if it is unpaid too.
-    // not modelled: `simpleonames` in its two impossible() lines (M8)
+    // decided: C reports `simpleonames` in its two impossible() lines: a check of C's own code, for
+    // its developers
     // C: shk.c buy_container
     fn buy_container(
         &mut self,
@@ -266,7 +268,7 @@ impl SimulationWorld {
 
     /// C `reject_purchase(shkp, obj, billed_quan)`: the used-up part of `obj`'s stack is to be
     /// paid for before the intact one.
-    // not modelled: SetVoice (M8)
+    // decided: C calls SetVoice: the engine has no sound library
     // C: shk.c reject_purchase
     fn reject_purchase(
         &mut self,

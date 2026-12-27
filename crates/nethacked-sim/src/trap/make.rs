@@ -83,7 +83,8 @@ impl SimulationWorld {
     }
 
     /// `maketrap`: the fixed destination (C's `teledest`) of the teleporter at `at`.
-    // not modelled: impossible("making fixed-dest tele trap pointing to itself") (interface, M8)
+    // decided: C reports impossible("making fixed-dest tele trap pointing to itself"): a check of
+    // C's own code, for its developers
     // C: trap.c maketrap
     fn set_teledest(&mut self, at: Coord, (x, y): (i32, i32)) {
         if isok(x, y).is_none() {

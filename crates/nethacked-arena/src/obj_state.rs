@@ -49,6 +49,8 @@ pub struct ObjState {
     pub oeroded2: u8,
     /// C `greased`.
     pub greased: bool,
+    /// C `ghostly`: it has just been read from a bones file.
+    pub ghostly: bool,
     /// C `nomerge`: the object must not merge (set while it is being split).
     pub nomerge: bool,
     /// C `age`: the turn the object was made, or its fuel.
@@ -166,6 +168,7 @@ impl Default for ObjState {
             lknown: true,
             oeroded2: 0,
             greased: false,
+            ghostly: false,
             nomerge: false,
             age: 0,
             leashmon: 0,

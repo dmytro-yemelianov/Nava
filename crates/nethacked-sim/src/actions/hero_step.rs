@@ -107,8 +107,8 @@ impl SimulationWorld {
         self.spoteffects_from(self.plight.u0(), pick, events);
     }
 
-    // not modelled: `iflags.terrain_typ`, which classify_terrain of the option
-    // `terrainstatus`, off by default, keeps (M8)
+    // decided: C updates `iflags.terrain_typ`, which classify_terrain of the option
+    // `terrainstatus`, off by default, keeps: the frontends draw the status line at every step
     // C: hack.c spoteffects
     pub(crate) fn spoteffects_from(
         &mut self,

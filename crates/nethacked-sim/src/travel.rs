@@ -37,7 +37,7 @@ impl SimulationWorld {
     /// (`hero_rooms`): the next square of a path searched from the goal back to her (or,
     /// guessing, from her to the square nearest the goal), along squares she has seen.
     /// True when a step is found.
-    // not modelled: the search drawn on the map with `iflags.trav_debug` (M8)
+    // decided: C has the search drawn on the map with `iflags.trav_debug`: a tool of C's developers
     // C: hack.c findtravelpath
     pub fn findtravelpath(&mut self, mode: i32, u: &mut UDir, events: &mut Vec<GameEvent>) -> bool {
         if self.move_ctx.travelmap.is_none() {
@@ -245,7 +245,8 @@ impl SimulationWorld {
 
     /// Whether the hero could travel to `at` (the travel cursor's test): her own square, or
     /// one with a path to it; never one of unexplored rock.
-    // not modelled: the cursor of `getpos`, which the frontend is (M8)
+    // decided: C draws the cursor of `getpos`, which the frontend is: the frontends draw the screen
+    // from the world at each step
     // C: hack.c is_valid_travelpt
     pub fn is_valid_travelpt(&mut self, at: Coord, events: &mut Vec<GameEvent>) -> bool {
         let (tx, ty) = (self.hero_rooms.tx, self.hero_rooms.ty);

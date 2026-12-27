@@ -146,7 +146,7 @@ impl SimulationWorld {
         if already_seen && self.rn2(3) != 0 {
             return false;
         }
-        // not modelled: Soundeffect (M8)
+        // decided: C plays Soundeffect: the engine has no sound library
         let known = already_seen.then_some(yours);
         say(events, &Messages::mine_set_off(forcebungle, known, locale));
         true

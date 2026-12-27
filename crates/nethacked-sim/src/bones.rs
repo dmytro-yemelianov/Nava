@@ -1,178 +1,167 @@
-//! Graveyard bones level persistence and ghost reincarnation.
+//! The bones the host keeps, C's bones files: the key of a level, the file of one and
+//! its reading. The engine opens no file; the events `BonesTaken` and `BonesMade` tell the
+//! host what to delete and keep.
+//!
+//! A file is two lines of JSON: a header (the version of the format, the ruleset, the
+//! `bonesid` and a checksum of the body) and the body. A file that is cut, of another
+//! version or ruleset, or edited by hand is refused with C's line.
 
-use nethacked_arena::{HowLost, ItemId, ItemLocation, ItemRecord};
-use nethacked_core::{corrupt_buc_on_death, is_valid_bones_level};
+mod load;
+mod make;
+
+use std::collections::BTreeMap;
+
+use nethacked_data::RulesetRef;
 use nethacked_i18n::Messages;
-use nethacked_types::ONAME_BONES;
-use nethacked_types::{BonesData, BonesItem};
+use serde::{Deserialize, Serialize};
 
 use crate::events::GameEvent;
-use crate::mon_types::MmFlags;
-use crate::world::SimulationWorld;
+use crate::fruit::Fruits;
+use crate::object_timers::ObjectTimer;
+use crate::world::{say, SimulationWorld, StoredLevel};
+use crate::worm::Worms;
+use nethacked_arena::DLevel;
 
-/// Items that `resetobjs` always curses in bones (C `bones.c:170-189`): the Amulet of
-/// Yendor (fake Amulet, `:173`) and the invocation items (Candelabrum `:183`, Bell `:186`,
-/// Book of the Dead `:189`). Quest artifacts are NOT in this list: they take the normal
-/// `rn2(5)` curse roll (`bones.c:291`). Bones records do not carry the item kind, so
-/// detection is by name.
-// not modelled: `sanitize_name` of an object's given name (M8c)
-pub fn always_cursed_in_bones(name: &str) -> bool {
-    const ALWAYS: [&str; 4] = [
-        "Amulet of Yendor",
-        "Candelabrum of Invocation",
-        "Bell of Opening",
-        "Book of the Dead",
-    ];
-    ALWAYS.iter().any(|q| q.eq_ignore_ascii_case(name))
+/// The version of the file's format. Another is refused: no old bones are converted.
+const FORMAT: u32 = 1;
+
+/// The host's bones by `bonesid`, at most one for a level.
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+pub struct BonesStore(BTreeMap<String, String>);
+
+#[derive(Debug, Serialize, Deserialize)]
+struct Header {
+    format: u32,
+    ruleset: RulesetRef,
+    bonesid: String,
+    check: u64,
+}
+
+/// What a bones file holds of a level: the level itself (squares, monsters, objects,
+/// traps, engravings, regions, lights, rooms and cemetery), and what the engine keeps
+/// outside it, the long worms, the timers and the named fruit.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct BonesBody {
+    pub fruits: Fruits,
+    pub level: StoredLevel,
+    pub worms: Worms,
+    pub timers: Vec<ObjectTimer>,
+}
+
+/// FNV-1a: it catches a cut or an edit by hand, not a forger.
+fn checksum(text: &str) -> u64 {
+    let step = |h: u64, b: u8| (h ^ u64::from(b)).wrapping_mul(0x0100_0000_01b3);
+    text.bytes().fold(0xcbf2_9ce4_8422_2325, step)
+}
+
+/// The body of a file, or the `bonesid` it was made for when that is another.
+fn read_file(text: &str, ruleset: &RulesetRef, bonesid: &str) -> Option<Result<BonesBody, String>> {
+    let (head, body) = text.split_once('\n')?;
+    let head: Header = serde_json::from_str(head).ok()?;
+    if head.format != FORMAT || head.ruleset != *ruleset || head.check != checksum(body) {
+        return None;
+    }
+    if head.bonesid != bonesid {
+        return Some(Err(head.bonesid));
+    }
+    serde_json::from_str(body).ok().map(Ok)
 }
 
 impl SimulationWorld {
-    /// An object of a bones level as it is read back (as `savebones` of bones.c
-    /// :104, saves it; `getlev`, restore.c:255, numbers it): what the old hero
-    /// knew of it is gone, and it takes a new number.
-    fn restore_bones_object(&mut self, id: ItemId) {
-        self.artifact_origin(id, ONAME_BONES, &mut Vec::new());
-        let uses_known = self.uses_known(id);
-        let o_id = self.next_ident();
-        let item = &mut self.arena.items[id];
-        item.trap_known = false;
-        let obj = &mut item.obj;
-        obj.known = !uses_known;
-        (obj.dknown, obj.bknown, obj.rknown) = (false, false, false);
-        (obj.lknown, obj.cknown) = (false, false);
-        obj.invlet = '\0';
-        obj.how_lost = HowLost::None;
-        obj.o_id = o_id;
-    }
-
-    /// Saves dead adventurer state and corrupted gear to the bones graveyard file.
-    pub fn save_bones(&mut self, killer: &str) -> Option<BonesData> {
-        self.register_existing_artifacts();
-        if !is_valid_bones_level(self.depth as u32) {
-            return None;
+    /// The key of the bones of `lev`: the dungeon's letter; the role's three-letter code
+    /// in the Quest, else `0`; `.`; the special level's letter, else the level's number.
+    // C: files.c set_bonesfile_name
+    pub fn bonesid(&self, lev: DLevel) -> String {
+        let dungeon = usize::try_from(lev.dnum).ok();
+        let letter = dungeon.and_then(|i| self.dungeon.dungeons.get(i));
+        let letter = letter.map_or(0, |d| d.boneid);
+        let role = if self.In_quest(lev) {
+            self.role_name().chars().take(3).collect()
+        } else {
+            String::from("0")
+        };
+        match self.Is_special(lev) {
+            Some(s) => format!("{}{role}.{}", char::from(letter), char::from(s.boneid)),
+            None => format!("{}{role}.{}", char::from(letter), lev.dlevel),
         }
+    }
 
-        let player = self.arena.actors.get(self.player_id).cloned()?;
-        let carried_ids = self.invent();
+    /// The host gives the bones it keeps under `bonesid`.
+    pub fn give_bones(&mut self, bonesid: impl Into<String>, file: impl Into<String>) {
+        self.host.bones.0.insert(bonesid.into(), file.into());
+    }
 
-        let mut bones_items = Vec::new();
-        for id in carried_ids {
-            let roll = self.rn2(5);
-            if let Some(item) = self.arena.items.get(id) {
-                bones_items.push(BonesItem {
-                    definition: item.definition.clone(),
-                    artifact_id: item.artifact_id.clone(),
-                    name: item.name.clone(),
-                    class: item.class,
-                    weight: item.weight,
-                    buc: corrupt_buc_on_death(item.buc, always_cursed_in_bones(&item.name), roll),
-                    enchantment: item.enchantment,
-                });
-            }
+    /// The bones lying under `bonesid`.
+    pub fn bones_file(&self, bonesid: &str) -> Option<&str> {
+        self.host.bones.0.get(bonesid).map(String::as_str)
+    }
+
+    /// Makes the file of `body` and tells the host to keep it. As in C none is made
+    /// where one lies: then false.
+    pub fn keep_bones(
+        &mut self,
+        bonesid: &str,
+        body: &BonesBody,
+        events: &mut Vec<GameEvent>,
+    ) -> bool {
+        if self.host.bones.0.contains_key(bonesid) {
+            return false;
         }
-
-        let bones = BonesData {
-            depth: self.depth as u32,
-            hero_name: player.name.clone(),
-            hero_level: player.level,
-            max_hp: player.max_hp,
-            ac: player.ac,
-            death_coord: player.coord,
-            items: bones_items,
-            killer: killer.to_string(),
+        let Ok(body) = serde_json::to_string(body) else {
+            return false;
         };
-
-        self.bones_storage.push(bones.clone());
-        Some(bones)
+        let header = Header {
+            format: FORMAT,
+            ruleset: self.ruleset_ref.clone(),
+            bonesid: bonesid.into(),
+            check: checksum(&body),
+        };
+        let Ok(header) = serde_json::to_string(&header) else {
+            return false;
+        };
+        let file = format!("{header}\n{body}");
+        self.give_bones(bonesid, file.clone());
+        events.push(GameEvent::BonesMade {
+            bonesid: bonesid.into(),
+            file,
+        });
+        true
     }
 
-    /// The ghost of a bones file, asleep where its hero died. C makes it while
-    /// it saves the bones level; the engine, when the next hero comes.
-    // not modelled: the sex of the dead hero, `mextra->ebones`, and what C
-    // does first, `clear_bypasses` and `unpunish` (M8)
-    // not modelled: `unleash_all`, `dismount_steed` for bones (M8)
-    // C: part of `savebones` (bones.c)
-    fn make_bones_ghost(&mut self, bones: &BonesData, events: &mut Vec<GameEvent>) {
-        let Some(species) = self.species_named("ghost") else {
-            return;
-        };
-        // C: "trick makemon() into allowing monster creation on your location"
-        let in_mklev = std::mem::replace(&mut self.in_mklev, true);
-        let flags = MmFlags::NONAME | MmFlags::ADJACENTOK;
-        let ghost = self.makemon(Some(species), Some(bones.death_coord), flags, events);
-        self.in_mklev = in_mklev;
-        let Some(ghost) = ghost else {
-            return;
-        };
-        self.christen_monst(ghost, &bones.hero_name);
-        let ghost = &mut self.arena.actors[ghost];
-        ghost.name = format!("ghost of {}", bones.hero_name);
-        ghost.level = bones.hero_level.max(1);
-        ghost.max_hp = nethacked_core::create_ghost_hp(bones.max_hp);
-        ghost.hp = ghost.max_hp;
-        ghost.mon.msleeping = true;
-    }
-
-    /// Checks if a graveyard bones file exists for the current depth and spawns the ghost and corrupted items.
-    pub fn check_and_load_bones(&mut self) -> Vec<GameEvent> {
-        let mut events = Vec::new();
-        let depth_val = self.depth as u32;
-
-        if let Some(idx) = self.bones_storage.iter().position(|b| b.depth == depth_val) {
-            let bones = self.bones_storage.remove(idx);
-            self.progress.history.roleplay.numbones += 1;
-            // 1. Spawn the vengeful ghost at the death site
-            self.make_bones_ghost(&bones, &mut events);
-
-            // 2. Scatter corrupted (cursed) equipment across neighboring floor tiles
-            let mut scatter_coords = bones.death_coord.neighbors();
-            scatter_coords.insert(0, bones.death_coord);
-
-            for (i, b_item) in bones.items.into_iter().enumerate() {
-                let target_coord = scatter_coords[i % scatter_coords.len()];
-                if self.level.is_passable(target_coord) {
-                    let id = self.arena.spawn_item(ItemRecord {
-                        link: 0,
-                        definition: b_item.definition,
-                        saved_monster_traits: None,
-                        artifact_id: b_item.artifact_id.or_else(|| {
-                            self.ruleset
-                                .artifact_id_for_item(&b_item.name)
-                                .map(str::to_owned)
-                        }),
-                        name: b_item.name,
-                        class: b_item.class,
-                        weight: b_item.weight,
-                        buc: b_item.buc,
-                        is_container: false,
-                        is_bag_of_holding: false,
-                        enchantment: b_item.enchantment,
-                        erosion: 0,
-                        proofed: false,
-                        location: ItemLocation::Floor(target_coord),
-                        corpse_no_revive: false,
-                        corpse_species: None,
-                        is_ice_box: false,
-                        corpse_race: None,
-                        corpse_age: 0,
-                        rot_threshold: 50,
-                        recharged: 0,
-                        quantity: 1,
-                        poisoned: false,
-                        locked: false,
-                        trapped: false,
-                        trap_known: false,
-                        obj: Default::default(),
-                    });
-                    self.restore_bones_object(id);
-                }
-            }
-
-            events.push(GameEvent::LogMessage {
-                text: Messages::ghost_encounter(&bones.hero_name, self.locale),
+    /// Deletes the bones of `bonesid`, and tells the host.
+    // C: files.c delete_bonesfile
+    pub fn take_bones(&mut self, bonesid: &str, events: &mut Vec<GameEvent>) -> bool {
+        let lay = self.host.bones.0.remove(bonesid).is_some();
+        if lay {
+            events.push(GameEvent::BonesTaken {
+                bonesid: bonesid.into(),
             });
         }
+        lay
+    }
 
-        events
+    /// The bones of `bonesid`, if the host gave any. A bad file gives C's line about
+    /// unusable bones and is deleted: the level is made anew. `Err` has the `bonesid`
+    /// a whole file was made for when it is not this one (C's trickery, the reader's to
+    /// deal with).
+    // C: bones.c getbones, `validate`
+    pub fn open_bones(
+        &mut self,
+        bonesid: &str,
+        events: &mut Vec<GameEvent>,
+    ) -> Result<Option<BonesBody>, String> {
+        let Some(text) = self.host.bones.0.get(bonesid) else {
+            return Ok(None);
+        };
+        match read_file(text, &self.ruleset_ref, bonesid) {
+            Some(found) => found.map(Some),
+            None => {
+                if !self.wizard() {
+                    say(events, Messages::unusable_bones(self.locale));
+                }
+                self.take_bones(bonesid, events);
+                Ok(None)
+            }
+        }
     }
 }

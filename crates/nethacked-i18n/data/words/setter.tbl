@@ -24,3 +24,5 @@ syntax error in AUTOPICKUP_EXCEPTION|синтаксична помилка в AU
 regex error in AUTOPICKUP_EXCEPTION: %s|помилка регулярного виразу в AUTOPICKUP_EXCEPTION: %s
 Doing that so many times isn't very fruitful.|Стільки разів міняти фрукт нічого не дасть.
 Fruit is now "%s".|Тепер ваш фрукт — "%s".
+Values for %s:top and %s:around must not be negative|Значення %s:top і %s:around не можуть бути від'ємними
+Invalid value for "%s":%s|Неправильне значення "%s":%s

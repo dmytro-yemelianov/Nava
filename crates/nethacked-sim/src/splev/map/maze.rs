@@ -128,7 +128,8 @@ pub fn lspo_drawbridge(
         1 => false,
         _ => world.rn2(2) == 0,
     };
-    // not modelled: impossible("Cannot create drawbridge.") (interface, M8)
+    // decided: C reports impossible("Cannot create drawbridge."): a check of C's own code, for its
+    // developers
     world.create_drawbridge(x, y, dir, db_open);
     if let Some(c) = square(x, y) {
         world.making_mut().splev_map[c.x][c.y] = true;

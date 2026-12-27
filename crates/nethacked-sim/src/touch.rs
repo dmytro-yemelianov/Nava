@@ -72,7 +72,7 @@ impl SimulationWorld {
     /// mhitm.c:1128-1146: the hero's side of `mon_poly`.
     fn hero_poly(&mut self, dmg: i32, events: &mut Vec<GameEvent>) -> i32 {
         if self.antimagic() {
-            // not modelled: shieldeff(u.ux, u.uy), a display effect (M8)
+            self.shieldeff_hero(events);
             return dmg;
         } else if self.unchanging() {
             return dmg; // just take a little damage

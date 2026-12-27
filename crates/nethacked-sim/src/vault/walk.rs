@@ -96,7 +96,7 @@ impl SimulationWorld {
         };
         let (warncnt, dropgoldcnt) = (egrd.warncnt, egrd.dropgoldcnt);
         if warncnt == 3 && !self.deaf() {
-            // not modelled: SetVoice (M8)
+            // decided: C calls SetVoice: the engine has no sound library
             let what = gold.then_some(umoney == 0);
             let repeat = dropgoldcnt != 0 || !gold;
             say(ev, &Messages::follow_me(what, repeat, self.locale));
@@ -122,7 +122,8 @@ impl SimulationWorld {
     }
 
     /// `gd_move`: the guard's door at `at` is the vault's wall again.
-    // not modelled: newsym of the square (display, M8)
+    // decided: C draws newsym of the square: the frontends draw the screen from the world at each
+    // step
     // C: vault.c gd_move
     fn gd_door_back(&mut self, grd: ActorId, at: Coord) {
         let Some(f) = self.egd(grd).and_then(|e| e.fakecorr.first().copied()) else {
@@ -348,8 +349,8 @@ impl SimulationWorld {
     /// `gd_move`'s `proceed`: the opened square `n` lets light by and joins
     /// the corridor, unless it is the goal and the guard stands on it: then
     /// a new goal (`Ok(false)`), or with none he vanishes (`Err`).
-    // not modelled: newsym of the square (display); panic("fakecorr
-    // overflow"), which ends C's game: the square is not kept (M8)
+    // decided: C draws newsym of the square; panic("fakecorr overflow"), which ends C's game: the
+    // square is not kept: the frontends draw the screen from the world at each step
     // C: vault.c gd_move
     fn gd_proceed(
         &mut self,
@@ -401,7 +402,8 @@ impl SimulationWorld {
 
     /// `gd_move`'s `newpos`: the guard steps to `n`, picks up the gold of a
     /// square he opened, and his corridor behind the hero goes.
-    // not modelled: newsym of his square (display, M8)
+    // decided: C draws newsym of his square: the frontends draw the screen from the world at each
+    // step
     // C: vault.c gd_move
     fn gd_newpos(
         &mut self,

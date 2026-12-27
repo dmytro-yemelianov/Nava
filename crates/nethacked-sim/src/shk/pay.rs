@@ -369,7 +369,7 @@ impl SimulationWorld {
     }
 
     /// The thanks of a shopkeeper who was paid: a mute one, or one the hero cannot hear, nods.
-    // not modelled: SetVoice (M8)
+    // decided: C calls SetVoice: the engine has no sound library
     // C: shk.c dopay
     pub(crate) fn pay_thanks(&mut self, shkp: ActorId, paid: bool, events: &mut Vec<GameEvent>) {
         if !paid || self.shk_angry(shkp) {

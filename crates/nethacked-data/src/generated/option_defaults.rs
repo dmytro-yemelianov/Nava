@@ -147,6 +147,20 @@ pub const CATNAME: &str = "";
 pub const DOGNAME: &str = "";
 /// The default of the option `horsename`.
 pub const HORSENAME: &str = "";
+/// The default of the option `bones` (C `flags.bones`).
+pub const BONES: bool = true;
+/// The default of the option `disclose`.
+pub const DISCLOSE: &str = "ni na nv ng nc no";
+/// The default of the option `playmode`.
+pub const PLAYMODE: &str = "normal";
+/// The default of the option `scores`.
+pub const SCORES: &str = "3 top/2 around";
+/// The default of the option `tombstone` (C `flags.tombstone`).
+pub const TOMBSTONE: bool = true;
+/// The default of the option `toptenwin` (C `iflags.toptenwin`).
+pub const TOPTENWIN: bool = false;
+/// The default of the option `tutorial` (C `flags.tutorial`).
+pub const TUTORIAL: bool = true;
 
 /// The options the engine keeps, in the order of the plan (include/optlist.h).
 pub static OPTION_INFO: &[OptionInfo] = &[
@@ -204,6 +218,13 @@ pub static OPTION_INFO: &[OptionInfo] = &[
     OptionInfo { name: "catname", compound: true, section: "Advanced", description: "name of your starting pet if it is a kitten", negate_ok: false, start_only: true, min_match: 3, alias: "" },
     OptionInfo { name: "dogname", compound: true, section: "Advanced", description: "name of your starting pet if it is a little dog", negate_ok: false, start_only: true, min_match: 3, alias: "" },
     OptionInfo { name: "horsename", compound: true, section: "Advanced", description: "name of your starting pet if it is a pony", negate_ok: false, start_only: true, min_match: 3, alias: "" },
+    OptionInfo { name: "bones", compound: false, section: "Advanced", description: "allow loading bones files", negate_ok: true, start_only: true, min_match: 3, alias: "" },
+    OptionInfo { name: "disclose", compound: true, section: "Advanced", description: "the kinds of information to disclose at end of game", negate_ok: true, start_only: false, min_match: 3, alias: "" },
+    OptionInfo { name: "playmode", compound: true, section: "Advanced", description: "normal play, non-scoring explore mode, or debug mode", negate_ok: false, start_only: true, min_match: 5, alias: "" },
+    OptionInfo { name: "scores", compound: true, section: "Advanced", description: "the parts of the score list you wish to see", negate_ok: false, start_only: false, min_match: 3, alias: "" },
+    OptionInfo { name: "tombstone", compound: false, section: "Advanced", description: "show tombstone when your character dies", negate_ok: true, start_only: false, min_match: 3, alias: "" },
+    OptionInfo { name: "toptenwin", compound: false, section: "Advanced", description: "show top scores in window", negate_ok: true, start_only: false, min_match: 3, alias: "" },
+    OptionInfo { name: "tutorial", compound: false, section: "Advanced", description: "ask if you want the tutorial", negate_ok: true, start_only: true, min_match: 3, alias: "" },
 ];
 
 /// C `paranoia[]` (src/options.c).

@@ -137,17 +137,17 @@ impl SimulationWorld {
     }
 
     /// `bhitm` of drain life.
-    // not modelled: shieldeff_mon (M8)
     // C: part of zap.c bhitm
     pub(super) fn bhitm_drain_life(&mut self, z: &mut Zap, events: &mut Vec<GameEvent>) {
         let mtmp = z.mtmp;
         self.reveal_mimic(z, events);
         let dmg = self.monhp_per_lvl(mtmp) as i32;
         let dmg = self.zap_damage(z, dmg);
-        if self.resists_drli(mtmp)
-            || self.resist(mtmp, z.oclass, dmg, NOTELL, events)
-            || self.deadmonster(mtmp)
-        {
+        if self.resists_drli(mtmp) {
+            self.shieldeff_mon(mtmp, events);
+            return;
+        }
+        if self.resist(mtmp, z.oclass, dmg, NOTELL, events) || self.deadmonster(mtmp) {
             return;
         }
         let m = &mut self.arena.actors[mtmp];

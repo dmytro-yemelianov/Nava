@@ -8,6 +8,7 @@
 //! fruit is the history's `fruits.pl_fruit`.
 
 mod compound;
+mod end;
 mod exceptions;
 mod keep;
 mod paranoia;
@@ -15,6 +16,7 @@ mod set;
 mod toggle;
 mod value;
 
+pub use end::{EndOptions, DISCLOSURE_OPTIONS};
 pub use exceptions::AutopickupException;
 pub(crate) use keep::BURDEN_LETTERS;
 pub use set::{option_of, NewGameOptions, SetOutcome};
@@ -101,8 +103,7 @@ pub struct Options {
     pub travel: bool,
     /// `flags.verbose`: the fuller messages.
     pub verbose: bool,
-    /// `flags.legacy`: the introduction of a new game. Start only. C has it on; here a
-    /// game tells it when it is set, since its text draws from the game's stream.
+    /// `flags.legacy`: the introduction of a new game. Start only.
     pub legacy: bool,
     /// `flags.autounlock`: the `AUTOUNLOCK_*` bits.
     pub autounlock: u8,
@@ -132,6 +133,16 @@ pub struct Options {
     pub dogname: String,
     /// `gh.horsename`. Start only.
     pub horsename: String,
+    /// `flags.bones`: save and load bones files. Start only.
+    pub bones: bool,
+    /// What the end of a game shows.
+    pub end: EndOptions,
+    /// `flags.tutorial`. Start only.
+    pub tutorial: bool,
+    /// C `opt_set_in_config[opt_tutorial]`: it was set, and she is not asked.
+    pub tutorial_set: bool,
+    /// The mode a new game starts in (`playmode`). Start only.
+    pub playmode: PlayMode,
     /// C `ga.apelist`, the newest first.
     pub autopickup_exceptions: Vec<AutopickupException>,
 }
@@ -172,7 +183,7 @@ impl Default for Options {
             tips: d::TIPS,
             travel: d::TRAVEL,
             verbose: d::VERBOSE,
-            legacy: false,
+            legacy: d::LEGACY,
             autounlock: d::AUTOUNLOCK,
             boulder: None,
             packorder: d::PACKORDER.into(),
@@ -187,6 +198,11 @@ impl Default for Options {
             catname: d::CATNAME.into(),
             dogname: d::DOGNAME.into(),
             horsename: d::HORSENAME.into(),
+            bones: d::BONES,
+            end: EndOptions::default(),
+            tutorial: d::TUTORIAL,
+            tutorial_set: false,
+            playmode: PlayMode::Normal,
             autopickup_exceptions: Vec::new(),
         }
     }
@@ -222,6 +238,7 @@ mod tests {
     use super::PlayMode;
     use crate::sight::UTrapType;
     use crate::world::SimulationWorld;
+    use nethacked_data::option_defaults as d;
 
     // C: include/optlist.h NHOPTB, include/flag.h explore, debug
     #[test]
@@ -229,6 +246,14 @@ mod tests {
         let mut w = SimulationWorld::new_with_seed(1);
         assert!(w.options.verbose && !w.options.autopickup && w.options.sortpack);
         assert_eq!(w.options.discosort, 'o');
+        let start = super::NewGameOptions::default();
+        for (name, value) in [
+            ("disclose", d::DISCLOSE),
+            ("scores", d::SCORES),
+            ("playmode", d::PLAYMODE),
+        ] {
+            assert_eq!(start.value(name).as_deref(), Some(value));
+        }
         assert_eq!(w.play_mode, PlayMode::Normal);
         assert!(!w.wizard() && !w.discover());
         assert!(w.set_option("!verbose").accepted);

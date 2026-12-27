@@ -90,7 +90,7 @@ impl SimulationWorld {
         };
         let ends = self.branch_ends(&br);
         if ends.portal {
-            // not modelled: iflags.debug_fuzzer, whose portals lead back (M8)
+            // decided: C has iflags.debug_fuzzer, whose portals lead back: a tool of C's developers
             self.mkportal(at.x as i32, at.y as i32, ends.dest.dnum, ends.dest.dlevel);
         } else if ends.make_stairs {
             self.stairway_add(at, ends.goes_up, false, ends.dest);

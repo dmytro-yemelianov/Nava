@@ -37,7 +37,7 @@ impl SimulationWorld {
         if !self.hero.upolyd() {
             self.enl_experience(mode, en);
         }
-        // not modelled: botl_score's line, for there is no option showscore (M8c)
+        // decided: C has botl_score's line: C's own build has no option showscore
     }
 
     /// C `vampshifted(&gy.youmonst)`: the vampire she is in another shape.

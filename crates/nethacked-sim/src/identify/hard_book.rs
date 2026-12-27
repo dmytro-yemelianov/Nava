@@ -126,7 +126,9 @@ impl SimulationWorld {
             events,
             &Messages::book_radiates(unharmed, face, self.locale),
         );
-        if !unharmed {
+        if unharmed {
+            self.shieldeff_hero(events);
+        } else {
             let dmg = 2 * self.rnd(10) as i32 + 5;
             let dmg = maybe_half_phys(dmg, self.half_physical_damage());
             self.losehp(dmg, Killer::an("exploding rune"), events);

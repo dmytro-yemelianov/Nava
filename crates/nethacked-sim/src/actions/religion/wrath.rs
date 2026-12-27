@@ -93,6 +93,7 @@ impl SimulationWorld {
     // C: part of `god_zaps_you` (pray.c)
     fn god_lightning_strikes(&mut self, resp_god: Alignment, events: &mut Vec<GameEvent>) {
         if self.h_or_e(Prop::Reflecting) {
+            self.shieldeff_hero(events);
             if self.blind() {
                 self.wrath_line(WrathLine::SomehowUnaffected, events);
             } else {
@@ -100,6 +101,7 @@ impl SimulationWorld {
             }
             self.monstseesu(M_SEEN_REFL);
         } else if self.h_or_e(Prop::ShockRes) {
+            self.shieldeff_hero(events);
             self.wrath_line(WrathLine::BoltDoesNothing, events);
             self.monstseesu(M_SEEN_ELEC);
             self.monstunseesu(M_SEEN_REFL);

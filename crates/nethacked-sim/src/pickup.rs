@@ -383,8 +383,8 @@ impl SimulationWorld {
     /// C `pick_obj(otmp)`: `otmp` leaves the floor or the engulfer for the
     /// pack, by way of the bill if it lies in a shop; one taken from outside
     /// its shop is a burglary. The object it ended up in.
-    // not modelled: newsym of its square, which the
-    // clients draw from the world (M8)
+    // decided: C draws newsym of its square, which the clients draw from the world: the frontends
+    // draw the screen from the world at each step
     // C: pickup.c pick_obj
     pub(crate) fn pick_obj(&mut self, otmp: ItemId, events: &mut Vec<GameEvent>) -> ItemId {
         let at = self.get_obj_location(otmp);

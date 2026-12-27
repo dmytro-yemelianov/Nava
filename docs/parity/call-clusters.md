@@ -6,7 +6,7 @@ The port work left, derived from the C call graph: each cluster is a group of un
 
 ## How it is derived
 
-- **Graph.** 1664 mechanics functions. 1523 are ported (`rust_src` is not empty) and 8 more are c_logic's own draw, message and prompt primitives (`You`, `yn_function`, ...): both are fixed points that cut the graph. 133 unported functions remain, with 71 calls among them.
+- **Graph.** 1664 mechanics functions. 1525 are ported (`rust_src` is not empty) and 8 more are c_logic's own draw, message and prompt primitives (`You`, `yn_function`, ...): both are fixed points that cut the graph. 131 unported functions remain, with 69 calls among them.
 - **Clusters.** Strongly connected parts first: 0 with more than one function ( functions); a part above the slice size is cut by file, then into callee-first runs. Then a group called from one group only joins it; then groups that call each other in the same file join; then what is left of a file packs in source order, one milestone hint at a time. No merge goes above the slice size; a single function above it is a cluster of its own.
 - **Slice size.** The median engine slice of the M2, M3, M4, M5A, M5B, M5C, M6A, M6B, M6B, M6C, M7A, M7B, M7C, M8A, M8B and M8C plans (below): at most 14 functions and 822 C lines (`end - line`). Draws and messages are shown, not capped.
 - **Milestone.** Through the parity rows that cite a cluster's functions in their C column (the earliest open milestone among them; a row's milestone comes from the roadmap's exit criteria and scope, rules in the script). Else the roadmap's scope by file (the `.c` files the scope names, and those a ruled parity section names), else by area (`monsters` M5, `levelgen` M6c, `hero` M7). Else unassigned, with the first milestone that calls it.
@@ -211,10 +211,10 @@ Unassigned clusters are split by the first milestone that calls them, directly o
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | M5 Living monsters | 1 | 1 | 76 | 0 | 2 | 0 | 0 | 1 |
 | M7 Content breadth | 3 | 3 | 24 | 2 | 1 | 0 | 2 | 1 |
-| M8 Text, flavor and meta | 6 | 31 | 1854 | 4 | 29 | 2 | 4 | 0 |
+| M8 Text, flavor and meta | 5 | 28 | 1672 | 3 | 22 | 1 | 4 | 0 |
 | unassigned, first called from M8 | 3 | 8 | 390 | 0 | 8 | 0 | 0 | 0 |
-| unassigned, first called from no milestone | 27 | 90 | 4879 | 31 | 135 | 0 | 0 | 0 |
-| all | 40 | 133 | 7223 | 37 | 175 | | | |
+| unassigned, first called from no milestone | 27 | 91 | 4850 | 33 | 136 | 0 | 0 | 0 |
+| all | 39 | 131 | 7012 | 38 | 169 | | | |
 
 ## Calls against the milestone order
 
@@ -222,7 +222,7 @@ Calls from a cluster into a cluster of a later milestone, or into an unassigned 
 
 | From | Into | Calls | Calling clusters | Called clusters |
 |---|---|---:|---:|---:|
-| M8 | unassigned | 21 | 3 | 3 |
+| M8 | unassigned | 20 | 3 | 3 |
 
 ## M5 — Living monsters
 
@@ -244,16 +244,15 @@ Calls from a cluster into a cluster of a later milestone, or into an unassigned 
 
 ## M8 — Text, flavor and meta
 
-6 clusters, 31 functions, 1854 C lines, 4 draws, 29 messages.
+5 clusters, 28 functions, 1672 C lines, 3 draws, 22 messages.
 
 | # | Functions | Lines | Draws | Msgs | Why | Parity rows | Later |
 |---|---|---:|---:|---:|---|---|---|
-| M8-01 | options.c: handler_autopickup_exception, handler_menu_colors, handler_msgtype, feature_alert_opts, query_msgtype, add_menu_cmd_alias, doset, handle_add_list_remove | 558 | 0 | 5 | rows | flow-ui: O options; flow-ui: In-game options menu | U-01, U-03 |
-| M8-02 | options.c: ask_do_tutorial, optfn_versinfo, handler_menustyle, handler_align_misc, handler_disclose, handler_menu_objsyms, handler_msg_window, handler_number_pad, handler_perminv_mode, handler_runmode, handler_whatis_filter, handler_versinfo, handler_windowborders, rejectoption | 658 | 0 | 6 | file | - | U-01 |
-| M8-03 | questpgr.c: deliver_by_pline, com_pager_core | 166 | 1 | 1 | file | - | U-02 |
-| M8-04 | bones.c: getbones; restore.c: trickery | 133 | 1 | 7 | rows | objects-dungeon: Bones files | - |
-| M8-05 | mail.c: getmailstatus, md_stop, md_rush, newmail | 233 | 2 | 9 | file | - | - |
-| M8-06 | rumors.c: rumor_check | 106 | 0 | 1 | file | - | - |
+| M8-01 | options.c: handler_autopickup_exception, handler_menu_colors, handler_msgtype, query_msgtype, add_menu_cmd_alias, doset, handle_add_list_remove | 531 | 0 | 3 | rows | flow-ui: O options; flow-ui: In-game options menu | U-01, U-03 |
+| M8-02 | questpgr.c: deliver_by_pline, com_pager_core | 166 | 1 | 1 | file | - | U-02 |
+| M8-03 | options.c: optfn_versinfo, handler_menustyle, handler_align_misc, handler_disclose, handler_menu_objsyms, handler_msg_window, handler_number_pad, handler_perminv_mode, handler_runmode, handler_whatis_filter, handler_versinfo, handler_windowborders, rejectoption, feature_alert_opts | 636 | 0 | 8 | file | - | U-01 |
+| M8-04 | mail.c: getmailstatus, md_stop, md_rush, newmail | 233 | 2 | 9 | file | - | - |
+| M8-05 | rumors.c: rumor_check | 106 | 0 | 1 | file | - | - |
 
 ## M9 — Shape of the engine and its data
 
@@ -264,18 +263,18 @@ Calls from a cluster into a cluster of a later milestone, or into an unassigned 
 
 ## Unassigned
 
-30 clusters, 98 functions, 5269 C lines, 31 draws, 143 messages.
+30 clusters, 99 functions, 5240 C lines, 33 draws, 144 messages.
 
 No parity row, scope file or area places these. *First called from* is the earliest milestone that calls one, directly or through other unassigned clusters; *Callers* are the clusters that call it from there.
 
 | # | Functions | Lines | Draws | Msgs | First called from | Callers | Parity rows |
 |---|---|---:|---:|---:|---|---|---|
-| U-01 | windows.c: genl_message_menu, genl_putmsghistory, choose_classes_menu, add_menu | 176 | 0 | 3 | M8 | M8-01, M8-02, U-03 | - |
-| U-02 | pline.c: impossible, execplinehandler | 95 | 0 | 5 | M8 | M8-03 | - |
+| U-01 | windows.c: genl_message_menu, genl_putmsghistory, choose_classes_menu, add_menu | 176 | 0 | 3 | M8 | M8-01, M8-03, U-03 | - |
+| U-02 | pline.c: impossible, execplinehandler | 95 | 0 | 5 | M8 | M8-02 | - |
 | U-03 | coloratt.c: query_attr, query_color | 119 | 0 | 0 | M8 | M8-01 | - |
 | U-04 | do_wear.c: already_wearing2 | 3 | 0 | 1 | - | - | - |
 | U-05 | cmd.c: can_do_extcmd, extcmd_via_menu, makemap_prepost, dotoggleoption, handler_rebind_keys_add, handler_rebind_keys, handler_change_autocompletions, cmdname_from_func, randomkey, rnd_extcmd_idx, yn_function_menu, dosuspend_core; wizcmds.c: wiz_makemap | 651 | 12 | 14 | - | - | - |
-| U-06 | bones.c: give_to_nearby_mon, can_make_bones, fix_ghostly_obj | 77 | 2 | 1 | - | - | - |
+| U-06 | bones.c: give_to_nearby_mon, drop_upon_death, can_make_bones, fix_ghostly_obj | 121 | 4 | 1 | - | - | - |
 | U-07 | version.c: check_version | 49 | 0 | 2 | - | - | - |
 | U-08 | cfgfiles.c: do_write_config_file, choose_random_part, handle_config_section, config_error_done | 140 | 1 | 8 | - | - | - |
 | U-09 | files.c: commit_bonesfile, docompress_file, livelog_add | 245 | 0 | 3 | - | - | - |
@@ -288,11 +287,11 @@ No parity row, scope file or area places these. *First called from* is the earli
 | U-16 | report.c: dobugreport | 10 | 0 | 1 | - | - | - |
 | U-17 | invent.c: ggetobj, doperminv, repopulate_perminvent, invdisp_nothing, sync_perminvent | 322 | 0 | 12 | - | - | - |
 | U-18 | end.c: fuzzer_savelife | 71 | 6 | 0 | - | - | - |
-| U-19 | restore.c: inven_inuse, restore_msghistory, restore_menu | 120 | 0 | 2 | - | - | - |
+| U-19 | restore.c: inven_inuse, trickery, restore_msghistory, restore_menu | 127 | 0 | 5 | - | - | - |
 | U-20 | pickup.c: simple_look, query_classes, is_boh_item_gone, traditional_loot | 177 | 1 | 3 | - | - | - |
 | U-21 | wizcmds.c: list_migrating_mons, wiz_migrate_mons, wiz_custom | 211 | 0 | 5 | - | - | - |
 | U-22 | sfstruct.c: mread | 45 | 0 | 1 | - | - | - |
-| U-23 | nhlua.c: nhl_getlin, nhl_menu, nhl_text, nhl_test, nhl_gamestate | 241 | 0 | 3 | - | - | - |
+| U-23 | nhlua.c: nhl_getlin, nhl_menu, nhl_text, nhl_test | 161 | 0 | 1 | - | - | - |
 | U-24 | dungeon.c: print_level_annotation | 6 | 0 | 1 | - | - | - |
 | U-25 | botl.c: query_arrayvalue, query_conditions, status_hilite_menu_choose_field, status_hilite_menu_choose_behavior, status_hilite_menu_add, status_hilite_menu_fld, status_hilite_menu | 784 | 0 | 11 | - | - | - |
 | U-26 | save.c: tricked_fileremoved, savestateinlock, save_msghistory | 110 | 0 | 4 | - | - | - |

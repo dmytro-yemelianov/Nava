@@ -101,6 +101,8 @@ impl AgentSession {
 
     pub(crate) fn from_world(mut world: SimulationWorld) -> Result<Self, String> {
         world.update_memory();
+        // the disclosure is asked here, before the second half of the end
+        world.set_end_waits(true);
         Ok(Self {
             world,
             last_events: Vec::new(),
