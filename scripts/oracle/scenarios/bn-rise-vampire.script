@@ -1,0 +1,19 @@
+; bn-rise-vampire: a vampire kills her: the risen monster wears her things
+@end
+@state
+@cap 800
+@want ^call bones saved
+@nowizard
+@magic
+@retry 40
+key ^V
+line 9
+setup
+key ^G
+line vampire
+probe
+log on
+key .
+yn-default y
+repeat 60 keys ms
+repeat 40 key \s

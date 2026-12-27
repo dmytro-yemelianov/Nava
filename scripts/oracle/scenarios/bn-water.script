@@ -1,0 +1,19 @@
+; bn-water: she drowns
+@end
+@state
+@cap 800
+@want ^call bones saved
+@nowizard
+@magic
+@retry 40
+key ^V
+line 9
+setup
+probe
+log on
+key .
+yn-default y
+key m
+key l
+repeat 8 key .
+repeat 40 key \s

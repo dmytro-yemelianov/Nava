@@ -1,0 +1,23 @@
+; bf-lava: the next game finds the bones of bn-lava
+@end
+@state
+@cap 800
+@want ^call bones got
+@nowizard
+@magic
+@retry 40
+@bones bn-lava
+key ^V
+line 8
+setup
+probe
+log on
+key .
+yn-default y
+key >
+key .
+key .
+key :
+key #
+ext overview
+repeat 40 key \s
