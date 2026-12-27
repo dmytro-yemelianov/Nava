@@ -9,7 +9,7 @@ pub use meal::intrinsic_possible;
 mod mimic;
 mod pack;
 mod pickup;
-mod props;
+pub(crate) mod props;
 mod saddle;
 mod select;
 pub(crate) mod species;

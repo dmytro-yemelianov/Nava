@@ -1,7 +1,8 @@
 //! What a replay of an end needs beyond the trace's own lines: the record and the bones
 //! the host gives, C's end questions, and the level C keeps in its bones file.
 
-use nethacked_arena::{ActorId, ItemId, ItemLocation};
+use nethacked_arena::{ActorId, ItemId};
+use nethacked_dungeon::level::Cemetery;
 use nethacked_i18n::{Locale, Messages};
 
 use super::calls::{DiffKind, Touched};
@@ -10,9 +11,9 @@ use super::loader::{script_of, Loader};
 use super::turns::pages::compared;
 use super::turns::replies::without_debug;
 use super::{Trace, TraceEvent};
-use crate::bones::BonesBody;
+use crate::calendar::yyyymmddhhmmss;
 use crate::options::PlayMode;
-use crate::world::{SimulationWorld, StoredLevel};
+use crate::world::SimulationWorld;
 
 /// Whether `q` is one of the questions of C's disclosure.
 // C: end.c disclose
@@ -134,45 +135,36 @@ fn saved_level(t: &Trace) -> Option<(Loader, Touched)> {
     Some((loader, touched))
 }
 
+/// The dead hero of `source` in the cemetery of the level, which no line of the state
+/// tells: C's own `xlogfile` line of that death has the same words.
+// C: bones.c savebones, topten.c writexlentry
+fn buried(source: &Trace, at: (i16, i16)) -> Cemetery {
+    let xlog = source.header.get("xlog-1").expect("the line of the death");
+    let field = |key: &str| {
+        let mut fields = xlog.split('\t').filter_map(|f| f.split_once('='));
+        let found = fields.find(|(k, _)| *k == key);
+        found.map_or("", |(_, value)| value)
+    };
+    let who = ["name", "role", "race", "gender", "align"].map(field);
+    Cemetery {
+        who: who.join("-"),
+        how: field("death").into(),
+        when: yyyymmddhhmmss(field("endtime").parse().unwrap_or_default()),
+        frpx: at.0 as u8,
+        frpy: at.1 as u8,
+        bonesknown: false,
+    }
+}
+
 /// Puts into `w`'s bones store the file that C made in `source`, in the engine's format.
 fn give_bones_of(w: &mut SimulationWorld, source: &Trace) {
     let (Some(bonesid), Some((loader, _))) = (bones_left(source), saved_level(source)) else {
         panic!("a bones source with no saved level");
     };
-    let body = body_of(&loader.world);
+    let mut body = loader.world.bones_body();
+    let died = &loader.world.plight; // the hero is no longer on the map
+    body.level.level.bonesinfo = vec![buried(source, (died.ux0, died.uy0))];
     assert!(w.keep_bones(bonesid, &body, &mut Vec::new()), "{bonesid}");
-}
-
-/// The level of `w` and what stays with it, as a bones file holds them.
-fn body_of(w: &SimulationWorld) -> BonesBody {
-    let hers = |mut id: ItemId| loop {
-        match w.arena.items.get(id).map(|it| it.location.clone()) {
-            Some(ItemLocation::InContainer(outer)) => id = outer,
-            Some(ItemLocation::CarriedBy(a)) => return a == w.player_id,
-            other => {
-                return !matches!(
-                    other,
-                    Some(ItemLocation::Floor(_) | ItemLocation::Buried(_))
-                )
-            }
-        }
-    };
-    let monsters = w.arena.actors.iter().filter(|(id, _)| *id != w.player_id);
-    let items = w.arena.items.iter().filter(|(id, _)| !hers(*id));
-    // a stored level's stasis stands still (C save.c save_adjust_levelflags)
-    let mut level = w.level.clone();
-    level.flags.stasis_until -= w.scheduler.turn as i64;
-    BonesBody {
-        fruits: w.progress.history.fruits.clone(),
-        level: StoredLevel {
-            level,
-            monsters: monsters.map(|(id, a)| (id, a.clone())).collect(),
-            items: items.map(|(id, it)| (id, it.clone())).collect(),
-            tmstamp: w.scheduler.turn,
-        },
-        worms: w.worms.clone(),
-        timers: w.object_timers.entries().to_vec(),
-    }
 }
 
 /// The difference between the level of the bones file that the world holds after an end
@@ -181,7 +173,7 @@ pub fn bones_saved_diff(w: &SimulationWorld, t: &Trace) -> Option<String> {
     let (loader, touched) = saved_level(t)?;
     let bonesid = bones_left(t)?;
     let mut got = w.clone();
-    let body = match got.open_bones(bonesid, &mut Vec::new()) {
+    let mut body = match got.open_bones(bonesid, &mut Vec::new()) {
         Ok(Some(body)) => body,
         _ => return Some(format!("C keeps the bones {bonesid}, Rust none")),
     };
@@ -196,6 +188,8 @@ pub fn bones_saved_diff(w: &SimulationWorld, t: &Trace) -> Option<String> {
         got.object_timers.insert(timer);
     }
     got.cache_object_timers(branch, depth, &items);
+    let uz = got.u_uz();
+    crate::bones::shift_ways(&mut body.level.level, uz.dnum, uz.dlevel);
     got.restore_stored_level(branch, depth, body.level);
     // what C's own lines say of the level and no world of the loader holds
     let unheld = compare_state(&loader.world, &loader, &touched);

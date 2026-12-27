@@ -157,6 +157,13 @@ fn seeded(dice: usize, accept: impl Fn(u32, &[u32], u32) -> bool) -> ChaCha8Rng 
 const FACES_1_2_6_ROLL0: u64 = 43_693;
 const FACES_1_2_6_ROLL1: u64 = 165_475;
 
+/// Her death on the first level draws once more, for bones.
+// C: bones.c can_make_bones
+fn asked_for_bones(mut rng: ChaCha8Rng) -> ChaCha8Rng {
+    let _ = rng.random_range(0..1u32);
+    rng
+}
+
 /// `rng` advanced by the gate, `dice` faces and (optionally) the exercise roll.
 fn advanced(rng: &ChaCha8Rng, dice: usize, exercise: bool) -> ChaCha8Rng {
     let mut rng = rng.clone();
@@ -358,7 +365,7 @@ fn f_b1_pre_03_half_physical_survives_where_control_dies() {
     assert_eq!(w.arena.actors[pid].hp, 0);
     assert!(w.arena.actors[pid].is_dead);
     assert!(w.arena.items.get(id).is_some());
-    assert_eq!(w.rng, advanced(&rng, 3, false));
+    assert_eq!(w.rng, asked_for_bones(advanced(&rng, 3, false)));
 }
 
 #[test]
@@ -402,7 +409,7 @@ fn f_b1_pre_04_fatal_backfire_stops_before_retirement_exercise_and_time() {
         serde_json::to_value(w.scheduler).unwrap(),
         serde_json::to_value(pre.scheduler).unwrap()
     );
-    assert_eq!(w.rng, advanced(&pre.rng, 2, false));
+    assert_eq!(w.rng, asked_for_bones(advanced(&pre.rng, 2, false)));
 }
 
 #[test]
@@ -829,7 +836,10 @@ fn f09_zero_cursed_fatal_backfire_stops_before_retirement_exercise_and_time() {
         serde_json::to_value(w.scheduler).unwrap(),
         serde_json::to_value(pre.scheduler).unwrap()
     );
-    assert_eq!(w.rng, zero_advanced(&pre.rng, true, 1, false));
+    assert_eq!(
+        w.rng,
+        asked_for_bones(zero_advanced(&pre.rng, true, 1, false))
+    );
 }
 
 #[test]

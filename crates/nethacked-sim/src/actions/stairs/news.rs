@@ -84,7 +84,6 @@ impl SimulationWorld {
 
     /// She comes to Gehennom from outside it: the Valley's lines. That she has been past the
     /// Valley (C `u.uevent.gehennom_entered`) is `dunlev_ureached` of Gehennom.
-    // not modelled: a bones level's `familiar_level_msg` (M8c)
     // C: do.c goto_level
     fn enters_gehennom(&mut self, left: &Left, events: &mut Vec<GameEvent>) {
         if self.in_hell(left.uz0) || !self.at_level(self.dungeon.topology.valley_level) {

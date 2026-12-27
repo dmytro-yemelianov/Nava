@@ -14,6 +14,8 @@ use super::Draw;
 use crate::mkobj::species::Mndx;
 use crate::mon_types::MmFlags;
 use crate::object_timers::{ObjectTimerKind, ObjectTimerTarget};
+use crate::props::accessible_at;
+use crate::props::effects::Teleds;
 use crate::world::SimulationWorld;
 
 /// The world where C's hero has looked round (its `vision_recalc` before the
@@ -104,17 +106,7 @@ pub(super) fn set_up(exp: &SimulationWorld, group: &[String], draws: Vec<Draw>) 
     }
     let mut there = group.iter().filter_map(|g| staged_at(&w, g));
     if let Some(at) = there.next_back() {
-        // C's `orc_free_spot`: no monster is there, and a wall becomes a floor
-        if let Some(mon) = w.mon_at(at) {
-            w.mongone(mon, &mut Vec::new());
-        }
-        if !w.level.get_tile(at).accessible() {
-            w.level.set_tile(at, Tile::Room);
-            // the bits of `wall_info` are a wall's
-            let sq = w.level.sq.entry(at).or_default();
-            (sq.nondiggable, sq.nonpasswall) = (false, false);
-        }
-        w.teleds(at, &mut Vec::new());
+        stand_at(&mut w, at);
     }
     for line in group.iter().filter_map(|g| g.strip_prefix("set hatch ")) {
         set_hatch(&mut w, line);
@@ -123,6 +115,46 @@ pub(super) fn set_up(exp: &SimulationWorld, group: &[String], draws: Vec<Draw>) 
         set_state(&mut w, line);
     }
     w
+}
+
+/// The lines of the driver, with every `set` since the last command, which
+/// `sets` keeps: the world is made anew for each group.
+pub(super) fn with_all_sets(sets: &mut Vec<String>, group: Vec<String>) -> Vec<String> {
+    let (new, mut group): (Vec<_>, Vec<_>) = group.into_iter().partition(|g| g.starts_with("set "));
+    sets.extend(new);
+    group.extend(sets.iter().cloned());
+    group
+}
+
+/// Whether the group is `jump X Y`.
+pub(super) fn is_jump(group: &[String]) -> bool {
+    group.iter().all(|g| g.starts_with("jump "))
+}
+
+/// `jump X Y` in the world that goes on: C tells of it only after the next command.
+pub(super) fn jump(w: &mut SimulationWorld, group: &[String]) {
+    for at in group
+        .iter()
+        .filter_map(|g| staged_at(w, g))
+        .collect::<Vec<_>>()
+    {
+        stand_at(w, at);
+    }
+}
+
+/// The driver puts her there: a monster in her way goes, a wall becomes a floor and loses
+/// the bits of `wall_info`.
+// C: scripts/oracle/oraclestate.h oracle_stage
+fn stand_at(w: &mut SimulationWorld, at: Coord) {
+    if let Some(mon) = w.m_at(at) {
+        w.mongone(mon, &mut Vec::new());
+    }
+    if !accessible_at(w.level.get_tile(at)) {
+        w.level.set_tile(at, Tile::Room);
+        let sq = w.level.sq.entry(at).or_default();
+        (sq.nondiggable, sq.nonpasswall) = (false, false);
+    }
+    w.teleds_by(at, Teleds::NO_FLAGS, &mut Vec::new());
 }
 
 /// `beside portal`: the square west of the magic portal; `jump X Y`: that one.

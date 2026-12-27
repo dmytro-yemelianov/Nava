@@ -8,6 +8,7 @@ use nethacked_types::Coord;
 
 use super::clouds::Dissipated;
 use super::shape::*;
+use crate::bones::IdMap;
 use crate::corpse_revival::revive::FM_FMON;
 use crate::events::GameEvent;
 use crate::world::{say, SimulationWorld};
@@ -64,15 +65,20 @@ impl SimulationWorld {
     /// C's `rest_regions` for a level the hero comes back to after `elapsed`
     /// turns: those with a time to live have aged, and those at their end are
     /// gone without the last deed of `expire_f`.
-    // not modelled: the regions of a bones level (M8)
+    /// `ghostly`: they come with a bones level, and those inside have the new numbers it tells.
     // C: region.c rest_regions
-    pub(crate) fn rest_regions(&mut self, elapsed: i64) {
+    pub(crate) fn rest_regions(&mut self, elapsed: i64, ghostly: Option<&IdMap>) {
+        if ghostly.is_some() {
+            self.regions_forget_hero(); // settings pertained to old player
+        }
         for reg in self.level.regions.iter_mut().filter(|r| r.ttl >= 0) {
             reg.ttl = (reg.ttl - elapsed).max(0);
         }
         for i in (0..self.level.regions.len()).rev() {
             if self.level.regions[i].ttl == 0 {
                 self.remove_region(i);
+            } else if let Some(ids) = ghostly {
+                self.reset_region_mids(i, ids);
             }
         }
     }

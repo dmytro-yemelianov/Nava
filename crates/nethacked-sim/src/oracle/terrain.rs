@@ -199,7 +199,7 @@ const TIMER_LEVEL: i64 = 1;
 const TIMER_OBJECT: i64 = 3;
 /// C timeout.h `enum timeout_types`: `ROT_ORGANIC`, `ROT_CORPSE`,
 /// `REVIVE_MON`, `ZOMBIFY_MON`, `BURN_OBJECT`, `HATCH_EGG` and `FIG_TRANSFORM` of an object, `MELT_ICE_AWAY` of a square.
-const OBJECT_FUNCTIONS: [i64; 7] = [0, 1, 2, 3, BURN_OBJECT, HATCH_EGG, FIG_TRANSFORM];
+const OBJECT_FUNCTIONS: [i64; 8] = [0, 1, 2, 3, BURN_OBJECT, HATCH_EGG, FIG_TRANSFORM, 7];
 const MELT_ICE_AWAY: i64 = 8;
 
 /// What a timer the engine can hold is on.

@@ -6,7 +6,7 @@
 use std::collections::BTreeMap;
 
 use nethacked_arena::ActorRecord;
-use nethacked_data::MonsterSpeciesId;
+use nethacked_data::{MonsterSpeciesId, MonsterSpeciesId as M, RaceId};
 use nethacked_i18n::Messages;
 use nethacked_types::Locale;
 use serde::{Deserialize, Serialize};
@@ -340,7 +340,45 @@ impl SimulationWorld {
         say(events, line);
         let killer = self.done_in_by_killer(mon);
         self.fix_multi_reason_for(mon.mon.m_id);
+        self.may_rise_as(mon);
         events.extend(self.end_game(how, killer));
+    }
+
+    /// `done_in_by`: an undead killer makes her rise as one of its kind (C `u.ugrave_arise`).
+    // C: end.c done_in_by
+    fn may_rise_as(&mut self, mon: &ActorRecord) {
+        let Some(mptr) = self.ruleset.monster_for_actor(mon) else {
+            return;
+        };
+        // typed: role.c:589 mummynum, zombienum
+        let (mummy, zombie) = match self.hero_race {
+            RaceId::Human => (M::HUMAN_MUMMY, M::HUMAN_ZOMBIE),
+            RaceId::Elf => (M::ELF_MUMMY, M::ELF_ZOMBIE),
+            RaceId::Dwarf => (M::DWARF_MUMMY, M::DWARF_ZOMBIE),
+            RaceId::Gnome => (M::GNOME_MUMMY, M::GNOME_ZOMBIE),
+            RaceId::Orc => (M::ORC_MUMMY, M::ORC_ZOMBIE),
+        };
+        let ghoul = mptr.id == Some(M::GHOUL);
+        // C: mon.c zombie_maker
+        let zombie_maker = !mon.is_cancelled
+            && match mptr.glyph {
+                'Z' => !ghoul && mptr.id != Some(M::SKELETON),
+                glyph => glyph == 'L',
+            };
+        let rises = match mptr.glyph {
+            'W' => M::WRAITH, // S_WRAITH
+            'M' => mummy,
+            _ if zombie_maker => zombie,
+            'V' if self.hero_race == RaceId::Human => M::VAMPIRE,
+            _ if ghoul => M::GHOUL,
+            _ => return,
+        };
+        let genocided = self.species_index(rises).is_some_and(|m| self.is_genod(m));
+        self.ending.ugrave_arise = if genocided {
+            GraveArise::NON_PM
+        } else {
+            GraveArise(rises.0 as i16)
+        };
     }
 
     /// C `losehp(n, knam, k_format)` (hack.c) through `damage_hero`: at

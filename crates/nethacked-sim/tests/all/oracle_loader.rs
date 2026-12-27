@@ -354,11 +354,14 @@ fn replay_turns_runs_on_every_monster_trace_without_a_panic() {
 
 #[test]
 fn replay_turns_gives_the_first_difference_with_its_turn() {
-    // she dies of the third drink, and the engine leaves no bones (M8)
-    let trace = oracle::load("sink-drink-2");
+    // she dies of the third drink; of that trace the last draw is lost
+    let mut trace = oracle::load("sink-drink-2");
+    let is_draw = |e: &TraceEvent| matches!(e, TraceEvent::Rng(_));
+    let last = trace.events.iter().rposition(is_draw).expect("a draw");
+    trace.events.remove(last);
     let r = replay_turns(&trace);
     println!("{}", r.summary());
-    let d = r.difference.as_ref().expect("no bones in this tree");
+    let d = r.difference.as_ref().expect("a draw too many");
     let start = world_from_trace(&trace).scheduler.turn as i64;
     assert_eq!((d.command, d.turn), (2, start + 2), "{d:?}");
 }

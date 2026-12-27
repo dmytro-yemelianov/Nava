@@ -95,17 +95,22 @@ impl SimulationWorld {
         self.mongone(mon, events);
     }
 
-    /// C `cant_revive(&mnum, TRUE, from_obj)` (read.c): the species that a
-    /// statue or a corpse of `mnum` gives instead, `None` for its own.
+    /// C `cant_revive(&mnum, revival, from_obj)`: the species that a statue or a corpse of
+    /// `mnum` gives instead, `None` for its own. A shopkeeper can be revived.
     // C: read.c cant_revive
-    pub(crate) fn cant_revive(&self, mnum: Mndx, from_obj: ItemId) -> Option<Mndx> {
+    pub(crate) fn cant_revive(
+        &self,
+        mnum: Mndx,
+        revival: bool,
+        from_obj: Option<ItemId>,
+    ) -> Option<Mndx> {
         let def = &self.ruleset.monsters[mnum];
+        let has_omonst = |o: ItemId| self.arena.items[o].saved_monster_traits.is_some();
         let instead = match def.id? {
+            M::SHOPKEEPER if !revival => M::HUMAN_ZOMBIE,
             M::GUARD | M::HIGH_CLERIC | M::ALIGNED_CLERIC | M::ANGEL => M::HUMAN_ZOMBIE,
             M::LONG_WORM_TAIL => M::LONG_WORM,
-            _ if mondata::unique_corpstat(def)
-                && self.arena.items[from_obj].saved_monster_traits.is_none() =>
-            {
+            _ if mondata::unique_corpstat(def) && !from_obj.is_some_and(has_omonst) => {
                 M::DOPPELGANGER
             }
             _ => return None,
@@ -124,7 +129,7 @@ impl SimulationWorld {
             golem_xform: false,
             use_saved_traits: has_omonst,
         };
-        if let Some(mnum) = self.cant_revive(own, statue) {
+        if let Some(mnum) = self.cant_revive(own, true, Some(statue)) {
             let changer = Some(mnum) == self.species_index(M::DOPPELGANGER);
             return Some(Form {
                 mnum,

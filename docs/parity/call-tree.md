@@ -10,16 +10,16 @@ Missing calls: observable (the callee or what it calls draws, prints or asks, so
 
 | Milestone of the file | Functions | Ported | Unported | Unported C lines | Missing calls: observable | silent |
 |---|---:|---:|---:|---:|---:|---:|
-| done | 3222 | 2820 | 402 | 10,281 | 376 | 790 |
+| done | 3222 | 2829 | 393 | 10,112 | 373 | 789 |
 | M6b | 338 | 320 | 18 | 541 | 8 | 59 |
 | M6c | 72 | 69 | 3 | 79 | 1 | 28 |
-| M8 | 214 | 129 | 85 | 2,853 | 2 | 46 |
-| ui | 1234 | 278 | 956 | 25,313 | 30 | 104 |
-| **all** | 5080 | 3616 | 1464 | 39,067 | 417 | 1027 |
+| M8 | 214 | 144 | 70 | 2,095 | 6 | 63 |
+| ui | 1234 | 287 | 947 | 25,074 | 25 | 108 |
+| **all** | 5080 | 3649 | 1431 | 37,901 | 413 | 1047 |
 
 ## The plan's tree (M8c)
 
-46 functions on the cards' **Ports** lines, 8 ported; 3 calls their Rust does not make and no marker excuses (0 observable, the rest silent; silent ones in italics); 10 unported functions they reach (283 C lines), 0 of them without an owner.
+46 functions on the cards' **Ports** lines, 30 ported; 24 calls their Rust does not make and no marker excuses (4 observable, the rest silent; silent ones in italics); 10 unported functions they reach (283 C lines), 0 of them without an owner.
 
 | Owner | Reached unported functions | C lines |
 |---|---:|---:|
@@ -32,7 +32,15 @@ Missing calls: observable (the callee or what it calls draws, prints or asks, so
 
 ### B1
 
-15 ports, 1 ported, 0 missing calls, 3 unported functions reached.
+15 ports, 15 ported, 20 missing calls, 3 unported functions reached.
+
+| Port | Missing calls |
+|---|---|
+| bones.c `fixuporacle` | *`on_level`* |
+| bones.c `goodfruit` | *`fruit_from_indx`* |
+| bones.c `no_bones_level` | *`In_hell`*, *`assign_level`*, *`dunlevs_in_dungeon`*, *`ledger_no`* |
+| bones.c `resetobjs` | *`artifact_exists`*, *`exist_artifact`*, *`sanitize_name`*, *`get_obj_location`* |
+| bones.c `savebones` | `drop_upon_death`, `makemon`, `mk_named_object`, `m_dowear`, *`newebones`*, *`christen_monst`*, *`ledger_no`*, *`iter_mons`*, *`give_u_to_m_resistances`*, *`m_carrying`* |
 
 | Reached | Depth | From | C lines | Owner |
 |---|---:|---|---:|---|
@@ -42,14 +50,11 @@ Missing calls: observable (the callee or what it calls draws, prints or asks, so
 
 ### B2
 
-8 ports, 0 ported, 0 missing calls, 4 unported functions reached.
+8 ports, 8 ported, 1 missing calls, 0 unported functions reached.
 
-| Reached | Depth | From | C lines | Owner |
-|---|---:|---|---:|---|
-| bones.c `no_bones_level` | 1 | `getbones` | 17 | M8c card B1 |
-| bones.c `resetobjs` | 1 | `getbones` | 143 | M8c card B1 |
-| bones.c `goodfruit` | 2 | `resetobjs` | 7 | M8c card B1 |
-| mkobj.c `free_omonst` | 2 | `resetobjs` | 13 | interface |
+| Port | Missing calls |
+|---|---|
+| bones.c `getbones` | *`sanitize_name`* |
 
 ### E1
 
@@ -198,6 +203,12 @@ Silent calls are in italics.
 | ball.c `drag_ball` | *`t_at`* |
 | ball.c `drop_ball` | *`t_at`* |
 | ball.c `unplacebc_core` | *`on_level`* |
+| bones.c `fixuporacle` | *`on_level`* |
+| bones.c `getbones` | *`sanitize_name`* |
+| bones.c `goodfruit` | *`fruit_from_indx`* |
+| bones.c `no_bones_level` | *`In_hell`*, *`assign_level`*, *`dunlevs_in_dungeon`*, *`ledger_no`* |
+| bones.c `resetobjs` | *`artifact_exists`*, *`exist_artifact`*, *`get_obj_location`*, *`sanitize_name`* |
+| bones.c `savebones` | *`christen_monst`*, *`give_u_to_m_resistances`*, *`iter_mons`*, *`ledger_no`*, *`m_carrying`*, *`newebones`*, `drop_upon_death`, `m_dowear`, `makemon`, `mk_named_object` |
 | botl.c `bot_via_windowport` | *`acurr`*, *`money_cnt`*, *`unconscious`*, `near_capacity` |
 | botl.c `describe_level` | *`In_quest`*, *`dunlev`*, *`on_level`* |
 | botl.c `do_statusline1` | *`acurr`* |
@@ -397,8 +408,7 @@ Silent calls are in italics.
 | end.c `container_contents` | `discover_object` |
 | end.c `delayed_killer` | *`find_delayed_killer`* |
 | end.c `disclose` | `container_contents` |
-| end.c `done_in_by` | *`Mgender`*, *`the_unique_pm`*, *`zombie_maker`* |
-| end.c `really_done` | *`adj_lev`*, *`carrying`*, *`dunlev`*, *`free_oname`*, *`get_valuables`*, *`midnight`*, *`money_cnt`*, *`night`*, *`on_level`*, `make_grave`, `mk_named_object`, `mksobj`, `obfree`, `record_achievement` |
+| end.c `really_done` | *`adj_lev`*, *`carrying`*, *`dunlev`*, *`free_oname`*, *`get_valuables`*, *`midnight`*, *`money_cnt`*, *`night`*, *`on_level`*, `mksobj`, `obfree`, `record_achievement` |
 | end.c `savelife` | *`sticks`* |
 | engrave.c `can_reach_floor` | *`on_level`*, *`sticks`* |
 | engrave.c `doengrave` | *`set_occupation`*, *`stylus_ok` (callback)* |
@@ -507,6 +517,7 @@ Silent calls are in italics.
 | mklev.c `mineralize` | *`on_level`* |
 | mklev.c `mk_knox_portal` | *`on_level`* |
 | mklev.c `mkinvpos` | *`isok`* |
+| mklev.c `mklev` | *`rn2_on_display_rng` (callback)* |
 | mklev.c `mktrap` | *`assign_level`*, *`is_pool_or_lava`*, *`on_level`* |
 | mklev.c `place_branch` | *`on_level`* |
 | mklev.c `water_has_kelp` | *`on_level`* |
@@ -734,10 +745,10 @@ Silent calls are in italics.
 | region.c `rest_regions` | *`clear_regions`* |
 | region.c `update_monster_region` | *`mon_in_region`* |
 | restore.c `dorecover` | *`init_oclass_probs`*, *`ledger_no`*, *`on_level`*, `check_special_room`, `setworn`, `welcome` |
-| restore.c `getlev` | *`Is_branchlev`*, *`assign_level`*, *`ledger_no`*, *`on_level`*, *`place_monster`*, *`place_wsegs`*, *`rest_worm`*, *`set_malign`*, *`stairway_add`*, `deltrap`, `mazexy`, `peace_minded`, `rest_regions`, `set_ustuck` |
-| restore.c `restgamestate` | *`assign_level`*, `setworn` |
-| restore.c `restmon` | *`new_mgivenname`*, *`newedog`*, *`newegd`*, *`newemin`*, *`newepri`*, *`neweshk`* |
-| restore.c `restmonchn` | `next_ident`, `propagate` |
+| restore.c `getlev` | *`assign_level`*, *`ledger_no`*, *`on_level`*, *`place_monster`*, *`place_wsegs`*, *`rest_worm`*, *`stairway_add`*, `mazexy`, `set_ustuck` |
+| restore.c `rest_stairs` | *`stairway_add`*, *`stairway_at`*, *`stairway_free_all`* |
+| restore.c `restgamestate` | *`assign_level`*, *`relink_timers`*, *`restore_timers`*, `setworn` |
+| restore.c `restmon` | *`new_mgivenname`*, *`newebones`*, *`newedog`*, *`newegd`*, *`newemin`*, *`newepri`*, *`neweshk`* |
 | role.c `genl_player_setup` | *`plnamesuffix`* |
 | role.c `role_init` | *`plnamesuffix`*, *`str2role`* |
 | role.c `role_menu_extra` | *`gotrolefilter`* |
@@ -807,7 +818,7 @@ Silent calls are in italics.
 | steal.c `stealarm` | *`shop_keeper`* |
 | steal.c `stealgold` | *`findgold`*, *`g_at`*, *`money_cnt`*, `obj_extract_self`, `setnotworn` |
 | steal.c `thiefdead` | `stealarm` (callback), `unstolenarm` (callback) |
-| steed.c `dismount_steed` | *`Mgender`*, *`is_art`*, `rloc` |
+| steed.c `dismount_steed` | *`Mgender`*, *`is_art`* |
 | steed.c `landing_spot` | *`t_at`* |
 | steed.c `mount_steed` | *`Mgender`*, *`is_art`*, *`t_at`*, `heal_legs` |
 | steed.c `place_monster` | *`isok`* |
@@ -832,6 +843,7 @@ Silent calls are in italics.
 | timeout.c `learn_egg_type` | *`little_to_big`* |
 | timeout.c `levitation_dialogue` | *`is_pool_or_lava`*, *`on_level`* |
 | timeout.c `nh_timeout` | *`carrying`*, *`find_delayed_killer`*, *`on_level`*, `restartcham`, `spoteffects`, `useup` |
+| timeout.c `relink_timers` | *`find_oid`* |
 | timeout.c `slimed_to_death` | *`del_light_source`* |
 | timeout.c `spot_stop_timers` | `cleanup_burn` (table) |
 | topten.c `get_rnd_toptenentry` | *`readentry`* |

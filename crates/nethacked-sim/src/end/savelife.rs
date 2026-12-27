@@ -6,7 +6,7 @@ use nethacked_data::{ItemKindId as K, Prop};
 use nethacked_i18n::Messages;
 use nethacked_types::{Locale, BUFSZ};
 
-use super::{say, EndHow, Killer};
+use super::{say, EndHow, GraveArise, Killer};
 use crate::afflict::SICK_ALL;
 use crate::helpless::{MultiReason, NoMoveMsg};
 use crate::mdeath::sticks;
@@ -57,11 +57,11 @@ impl SimulationWorld {
     /// of a sickness cured, the hero helpless for the rest of the turn
     /// (`multi = -1`) with its `nomovemsg` and `multi_reason`, and out of
     /// her engulfer or holder.
-    // not modelled: svc.context.move = 0 (no context.move; the moveloop, M8)
-    // and u.ugrave_arise = NON_PM (bones, M8); disp.botl and curs_on_u
-    // (display); endmultishot(FALSE) is the volley's (throw/volley.rs volley)
+    // not modelled: svc.context.move = 0 (no context.move; the moveloop, M8);
+    // disp.botl and curs_on_u (display); endmultishot(FALSE) is the volley's (throw/volley.rs volley)
     // C: end.c savelife
     pub(super) fn savelife(&mut self, how: EndHow, events: &mut Vec<GameEvent>) {
+        self.ending.ugrave_arise = GraveArise::NON_PM;
         let givehp = 50 + 10 * (self.hero_attr(A_CON) / 2);
         if let Some(p) = self.arena.actors.get_mut(self.player_id) {
             // life-drain/level-loss to experience level 0 kills without

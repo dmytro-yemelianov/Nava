@@ -1,18 +1,18 @@
 sc-debug	differs Draw	2
 sc-doppel	whole	54
-sc-explore	differs Draw	3
-sc-first	differs Draw	2
+sc-explore	differs Message	3
+sc-first	differs Message	2
 sc-grave-empty	whole	48
-sc-high-list	differs Draw	2
+sc-high-list	differs Message	2
 sc-medusa	unplayed command 2: no key
 sc-medusa-empty	unplayed command 2: no key
-sc-mid	differs Draw	2
-sc-no-toptenwin	differs Draw	2
-sc-not-beat	differs Draw	2
-sc-option-list	differs Draw	2
-sc-option-none	differs Draw	2
-sc-others	differs Draw	2
-sc-persmax	differs Draw	2
+sc-mid	differs Message	2
+sc-no-toptenwin	differs Message	2
+sc-not-beat	differs Message	2
+sc-option-list	differs Message	2
+sc-option-none	differs Message	2
+sc-others	differs Message	2
+sc-persmax	differs Message	2
 sc-plname-long	differs Draw	2
-sc-stopped	differs Draw	2
+sc-stopped	differs Message	2
 sc-zero	differs Message	2

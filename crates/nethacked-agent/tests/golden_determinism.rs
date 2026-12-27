@@ -431,10 +431,12 @@ const COMBAT_ROLES: [RoleId; 3] = [RoleId::Valkyrie, RoleId::Wizard, RoleId::Rog
 // the old values pass.
 // Rebaselined on 2026-12-27 for the view's `BriefDrawn` event of `shieldeff` and the like (card S1).
 // With that event left out of the returned events and of `event_log`, all 3 old values pass.
+// Rebaselined on 2026-12-27 for two causes, each proven alone: a death draws `can_make_bones`
+// (card B1), and a blow that ends the game with a drained level knocks nobody back (card B2).
 const EXPECTED_COMBAT: [u64; 3] = [
-    11_043_275_639_105_811_861,
-    3_798_463_565_682_780_749,
-    7_660_791_916_261_564_078,
+    11_987_956_765_665_600_542,
+    4_253_501_943_943_341_448,
+    8_726_538_895_106_371_409,
 ];
 
 /// Every bestiary entry (all 383 C species) fights the hero for up to 20

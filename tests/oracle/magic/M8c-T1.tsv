@@ -4,7 +4,7 @@ ex-choke	dies	8
 ex-conduct	whole	45
 ex-die-no	dies	3
 ex-die-twice	dies	3
-ex-die-yes	differs Draw	3
+ex-die-yes	differs Message	3
 ex-enter	whole	44
 ex-lava	dies	3
 ex-lava-wait	dies	3
