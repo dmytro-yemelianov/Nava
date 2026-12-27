@@ -81,6 +81,14 @@ pub enum GameEvent {
     /// `tmp_at` or `flash_glyph_at` that is neither a ray, a blast nor a
     /// flight. A frontend may leave it out.
     // not modelled: the call sites of shieldeff, tmp_at and flash_glyph_at emit none yet (M8)
+    /// C `display_file`: a text of the game that the frontend shows by its name.
+    ShowFile {
+        name: String,
+    },
+    /// C `putmsghistory`: a line for the list of messages alone, not for the screen.
+    MsgHistory {
+        text: String,
+    },
     /// A page C shows in a window: its title and lines.
     Page {
         title: String,

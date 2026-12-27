@@ -117,10 +117,28 @@ fn picked_rows<'a>(rows: &[QuestionRow], answers: &mut impl Iterator<Item = &'a 
     let answer = answers.next().map_or("", String::as_str);
     let words = answer.strip_prefix("pickrow ");
     let keys = answer.strip_prefix("pick ");
-    let picked = rows.iter().enumerate().filter(|(_, r)| {
-        keys.is_some_and(|k| k.contains(r.letter)) || words.is_some_and(|w| r.text.contains(w))
+    let keys = keys.map(counted_letters);
+    let picked = rows.iter().enumerate().filter_map(|(i, r)| {
+        let typed = keys
+            .as_ref()
+            .and_then(|k| k.iter().find(|k| k.0 == r.letter));
+        let named = words.is_some_and(|w| r.text.contains(w));
+        typed.map(|k| (i, k.1)).or_else(|| named.then_some((i, 0)))
     });
-    Reply::Picks(picked.map(|(i, _)| (i, 0)).collect())
+    Reply::Picks(picked.collect())
+}
+
+/// The letters of a menu's `pick`, each with the count typed before it, 0 for none.
+fn counted_letters(keys: &str) -> Vec<(char, u32)> {
+    let mut count = 0;
+    let mut picks = Vec::new();
+    for c in keys.chars() {
+        match c.to_digit(10) {
+            Some(d) => count = count * 10 + d,
+            None => picks.push((c, std::mem::take(&mut count))),
+        }
+    }
+    picks
 }
 
 /// Whether C's `getlin` asks `q`.
@@ -228,7 +246,7 @@ fn ask_reply<'a>(form: &AskForm, answers: &mut impl Iterator<Item = &'a String>)
     match form {
         AskForm::YesNo | AskForm::YesNoQuit | AskForm::YesNoAllQuit => yes_no_quit(answers),
         AskForm::Paranoid { .. } | AskForm::Line => Some(line_reply(answers)),
-        AskForm::Menu { .. } => None,
+        AskForm::Menu { rows, .. } => Some(picked_rows(rows, answers)),
     }
 }
 

@@ -1,0 +1,68 @@
+w1-acoustics	whole	200
+w1-acoustics-off	differs Draw	0
+w1-autodig	differs Draw	1
+w1-autodig-down	differs Draw	1
+w1-autodig-down-off	whole	2
+w1-autodig-off	whole	4
+w1-autoopen-off	differs Draw	0
+w1-autoopen-off-blind	differs Draw	0
+w1-autounlock-key	whole	1
+w1-autounlock-kick	differs Draw	0
+w1-autounlock-none	whole	1
+w1-autounlock-untrap	whole	1
+w1-autounlock-untrap-key	whole	1
+w1-boulder-sym	differs Message	0
+w1-box-force	differs Draw	2
+w1-box-key	whole	3
+w1-box-none	whole	2
+w1-box-untrap	differs Draw	1
+w1-confirm	differs Draw	0
+w1-confirm-forced	whole	1
+w1-confirm-off	differs Draw	0
+w1-dir-asked	unplayed command 0: no direction
+w1-dir-ctrl	stub help_dir	0
+w1-dir-grid	stub help_dir	0
+w1-dir-help	unplayed command 0: no direction
+w1-dir-nohelp	unplayed command 0: no direction
+w1-dir-zap	stub help_dir	0
+w1-drop	whole	2
+w1-drop-quiet	whole	2
+w1-farsight	differs Draw	8
+w1-farsight-quick	whole	40
+w1-gaze	whole	1
+w1-gaze-off	differs Draw	0
+w1-hit	whole	6
+w1-hit-quiet	whole	6
+w1-missed	differs Draw	0
+w1-missed-quiet	differs Draw	0
+w1-movement	differs Message	1
+w1-movement-alone	whole	7
+w1-rest-space	whole	2
+w1-run-boulder	differs Message	0
+w1-run-door	differs Message	0
+w1-run-lava	differs Message	0
+w1-run-monster	differs Message	0
+w1-run-trap	differs Message	0
+w1-run-water	differs Message	0
+w1-run-widens	differs Message	0
+w1-safe-pet-noconfirm	differs Draw	0
+w1-safe-pet-off	differs Draw	0
+w1-safe-wait	whole	3
+w1-safe-wait-off	differs Draw	0
+w1-safe-wait-once	differs Message	2
+w1-safe-wait-sick	whole	2
+w1-space-off	differs Message	0
+w1-spot	differs Mon	1
+w1-spot-invisible	differs Draw	1
+w1-stairs	whole	2
+w1-stairs-quiet	whole	2
+w1-tips-getpos	stub do_look	0
+w1-tips-getpos-off	stub do_look	0
+w1-tips-off	differs Draw	0
+w1-tips-swim	differs Draw	0
+w1-walls	differs Message	0
+w1-walls-doorway-in	differs Message	0
+w1-walls-doorway-out	differs Message	1
+w1-walls-drawbridge	whole	1
+w1-walls-edge	differs Message	0
+w1-walls-off	whole	7

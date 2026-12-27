@@ -155,7 +155,8 @@ pub(super) fn play(
     let loc = actual.locale;
     // the trace's lines have no space at their end
     let lines = events.iter().flat_map(|e| lines_of(e, loc));
-    let lines = lines.map(str::trim_end).filter(|l| compared(l));
+    let lines: Vec<_> = lines.collect();
+    let lines = lines.iter().map(|l| l.trim_end()).filter(|l| compared(l));
     let mut rust: Vec<&str> = lines.collect();
     let dead = actual.game_end().is_some();
     if dead && touched.outlived {

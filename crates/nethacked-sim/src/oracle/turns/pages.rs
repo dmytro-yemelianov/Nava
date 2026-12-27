@@ -1,6 +1,8 @@
 //! The lines of the pages (C's windows), compared line by line as the
 //! messages are: a `Page` event is its title, if it has one, and its lines.
 
+use std::borrow::Cow;
+
 use nethacked_i18n::{Locale, Messages};
 use nethacked_types::DoorState;
 
@@ -40,7 +42,19 @@ pub(super) fn compared(line: &str) -> bool {
 }
 
 /// The lines of the screen an event is: the frontends word a door's own event.
-pub(super) fn lines_of(event: &GameEvent, locale: Locale) -> Vec<&str> {
+pub(super) fn lines_of(event: &GameEvent, locale: Locale) -> Vec<Cow<'_, str>> {
+    match event {
+        // as the driver writes them
+        GameEvent::ShowFile { name } => vec![format!("file {name}").into()],
+        GameEvent::MsgHistory { text } => vec![format!("history {text}").into()],
+        other => borrowed_lines(other, locale)
+            .into_iter()
+            .map(Cow::Borrowed)
+            .collect(),
+    }
+}
+
+fn borrowed_lines(event: &GameEvent, locale: Locale) -> Vec<&str> {
     match event {
         GameEvent::LogMessage { text } => vec![text],
         GameEvent::Page { title, lines } => {

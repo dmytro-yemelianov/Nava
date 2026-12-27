@@ -57,7 +57,7 @@ pub(super) fn magic_command(
         }
         // C: pager.c do_look. `;` is the client's: its cursor asks the engine
         // for the square's name, which no trace can follow
-        ";" => Command::NotPorted("do_look", "M8c"),
+        ";" => Command::NotPorted("do_look", "L1"),
         "#" => return extended_magic(answers, world),
         "i" => return dipped_into(answers, world),
         _ => return None,

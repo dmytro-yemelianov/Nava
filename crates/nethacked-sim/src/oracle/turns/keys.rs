@@ -6,7 +6,8 @@ use nethacked_data::object_tables::DEF_INV_ORDER;
 use nethacked_data::{ItemKindId, WornMask};
 use nethacked_types::{Coord, Direction, ItemClass, RingHand, Tile, COLNO, ROWNO};
 
-use super::magic_keys::{magic_command, zap_direction};
+use super::magic_keys::zap_direction;
+use super::menu_keys::early_command;
 use crate::world::SimulationWorld;
 
 /// The step of the hero's key in C's direction letters.
@@ -109,7 +110,16 @@ pub(super) fn asked_replies(group: &[String]) -> Vec<String> {
         false => usize::from(group.iter().any(|g| TAKES_ONE.contains(&g.as_str()))),
     };
     // the rows of `+`'s menus are picked by their words
-    let by_row = group.iter().any(|g| g == "key +" || g == "ext wizcast");
+    let by_row = group.iter().any(|g| {
+        let menus = [
+            "key +",
+            "ext wizcast",
+            "key ?",
+            "ext herecmdmenu",
+            "ext therecmdmenu",
+        ];
+        menus.contains(&g.as_str())
+    });
     let answers = group.iter().filter(|g| {
         let answers = ["yn ", "pick ", "line "].iter().any(|p| g.starts_with(p));
         answers || *g == "line" || by_row && g.starts_with("pickrow ")
@@ -119,7 +129,11 @@ pub(super) fn asked_replies(group: &[String]) -> Vec<String> {
 
 /// "Kick your steed?": a rider who says no takes no time.
 // C: dokick.c dokick
-fn kick_from_the_saddle(key: &str, answers: &[&str], world: &SimulationWorld) -> Option<Command> {
+pub(super) fn kick_from_the_saddle(
+    key: &str,
+    answers: &[&str],
+    world: &SimulationWorld,
+) -> Option<Command> {
     let kick = Command::Act(ActionAst::Kick(world.hero_coord()));
     let asked = key == "^D" && world.hero.mount.is_some();
     asked.then(|| {
@@ -172,9 +186,8 @@ fn action_of(
     if let Some((dir, _)) = direction(&key.to_lowercase()).filter(|_| key != key.to_lowercase()) {
         return Ok((Command::Act(ActionAst::Run(dir, RunMode::Shift)), count));
     }
-    let steed = kick_from_the_saddle(key, answers, world);
-    if let Some(command) = steed.or_else(|| magic_command(key, answers, world)) {
-        return Ok((command, count));
+    if let Some(command) = early_command(key, answers, world) {
+        return Ok((command?, count));
     }
     let action = match key {
         ":" => return Ok((Command::Look, count)),
@@ -260,6 +273,10 @@ fn extended(answers: &[&str]) -> Result<ActionAst, String> {
         ["ext force", ..] => Ok(ActionAst::Force),
         ["ext loot", ..] => Ok(ActionAst::Loot),
         ["ext tip", ..] => Ok(ActionAst::Tip),
+        ["ext wipe", ..] => Ok(ActionAst::Wipe),
+        ["ext lookaround", ..] => Ok(ActionAst::LookAround),
+        ["ext herecmdmenu", ..] => Ok(ActionAst::HereMenu),
+        ["ext therecmdmenu", ..] => Ok(ActionAst::ThereMenu),
         other => Err(format!("key \"#\" {other:?} has no action in replay_turns")),
     }
 }

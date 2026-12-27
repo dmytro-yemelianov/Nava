@@ -4,6 +4,8 @@
 //! [`Loader::skipped`]; a field the loader does not know stops it.
 
 use crate::options::PlayMode;
+use crate::world::Stream;
+use crate::{Ruleset, RulesetRef};
 use std::collections::{BTreeSet, HashMap};
 
 use nethacked_arena::ActorId;
@@ -170,6 +172,15 @@ fn plays_without_debug_mode(script: &str) -> bool {
     script.lines().any(|line| line.trim() == "@nowizard")
 }
 
+/// M8b: the new game has the options of `@options` before the hero's kit.
+fn stream_of(t: &Trace) -> Stream {
+    let mut stream = Stream::from(1);
+    if let Some(options) = t.header.get("options") {
+        stream.start.set(options);
+    }
+    stream
+}
+
 /// The hero of the trace's header on an empty level: no pet, no pack, no
 /// monsters, stone everywhere.
 pub(super) fn bare_world(t: &Trace) -> SimulationWorld {
@@ -187,7 +198,12 @@ pub(super) fn bare_world(t: &Trace) -> SimulationWorld {
         pettype: nethacked_data::PetType::None, // the trace's monsters only
         fruit: String::new(),
     };
-    let mut w = SimulationWorld::new_with_character(1, config);
+    let mut w = SimulationWorld::new_with_character_and_ruleset(
+        stream_of(t),
+        config,
+        Ruleset::vanilla(),
+        RulesetRef::vanilla(),
+    );
     if let Some(seed) = t.header.get("seed").and_then(|s| s.parse().ok()) {
         w.dungeon = dungeon_of(seed, w.clone());
     }

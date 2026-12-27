@@ -22,6 +22,7 @@ use crate::world::SimulationWorld;
 
 mod keys;
 mod magic_keys;
+mod menu_keys;
 mod pages;
 mod play;
 mod replies;
@@ -229,6 +230,8 @@ impl Turns {
             TraceEvent::Win(m) => self.note_window(m, false),
             TraceEvent::Menu(m) => self.note_window(m, true),
             TraceEvent::Msg(m) => self.note_line(m),
+            TraceEvent::File(name) if playing => self.msgs.push(format!("file {name}")),
+            TraceEvent::History(text) if playing => self.msgs.push(format!("history {text}")),
             TraceEvent::Word(helper, word) if playing => self.words.push((*helper, word.clone())),
             _ => {}
         }
@@ -375,6 +378,7 @@ pub fn replay_turns_from(t: &Trace, prepare: impl Fn(&mut SimulationWorld)) -> T
                     // the trace does not name `u.urooms`: they are those of her square
                     s.exp.world.hero_stands_in_rooms();
                     super::deeds::arrive(&mut s.exp.world, t);
+                    super::deeds::lost(&mut s.exp.world, t);
                     told_of_her_load(&mut s.exp.world);
                     prepare(s.actual.insert(s.exp.world.clone()));
                     s.actual = s.actual.as_ref().map(looked);

@@ -1,0 +1,57 @@
+p1-all-types	differs Message	0
+p1-attributes	differs Message	0
+p1-boulder	differs Message	1
+p1-boulder-off	whole	3
+p1-boulder-steed	whole	3
+p1-burden-b	differs Draw	0
+p1-burden-container	differs Draw	1
+p1-burden-default	differs Draw	0
+p1-burden-l	differs Draw	0
+p1-burden-n	differs Message	0
+p1-burden-u	differs Draw	0
+p1-burden-u-y	differs Draw	0
+p1-decor-fumble	differs Message	0
+p1-decor-furniture	differs Message	0
+p1-decor-ice-again	differs Message	0
+p1-decor-ice-blind	differs Message	0
+p1-decor-levit	differs Message	1
+p1-decor-levit-off	differs Message	1
+p1-decor-nopick-off	differs Message	0
+p1-decor-off	whole	6
+p1-decor-probe	differs Message	0
+p1-decor-terse	differs Message	0
+p1-decor-water	differs Message	2
+p1-decor-water-hallu	differs Word	1
+p1-dropped	whole	5
+p1-dropped-pick	differs Message	2
+p1-exception-grab	stub dotogglepickup	0
+p1-exception-never	stub dotogglepickup	0
+p1-exception-singular	differs Message	1
+p1-exploding	whole	3
+p1-float-down	differs Message	2
+p1-float-down-off	whole	3
+p1-float-down-water	differs Message	2
+p1-hold-drop	differs Message	0
+p1-hold-keep	whole	1
+p1-nopick	differs Message	1
+p1-notake	whole	1
+p1-pile-0	differs Message	0
+p1-pile-1	differs Message	0
+p1-pile-3	differs Message	1
+p1-pile-default	whole	5
+p1-quiver-off	differs Message	9
+p1-quiver-refill	differs Message	9
+p1-run	differs Message	0
+p1-shop	whole	8
+p1-shop-own	differs Message	7
+p1-start-decor	whole	1
+p1-start-plain	whole	1
+p1-stolen	differs Message	1
+p1-stolen-off	whole	3
+p1-thrown	differs Message	9
+p1-thrown-off	whole	11
+p1-toggle	stub dotogglepickup	0
+p1-trap-arrow	whole	2
+p1-trap-arrow-y	differs Draw	0
+p1-trap-pit	whole	1
+p1-types	differs Message	0

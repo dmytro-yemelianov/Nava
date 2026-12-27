@@ -1,0 +1,31 @@
+l2b-accessible	differs Draw	2
+l2b-accessible-hit	whole	2
+l2b-coord-c	stub dowhatis	0
+l2b-coord-f	stub dowhatis	0
+l2b-coord-long	stub dowhatis	0
+l2b-coord-m	stub dowhatis	0
+l2b-coord-n	stub dowhatis	0
+l2b-coord-s	stub dowhatis	0
+l2b-engr-all	stub dowhatis	0
+l2b-engr-all-none	stub dowhatis	0
+l2b-engr-near	stub dowhatis	0
+l2b-engr-near-none	stub dowhatis	0
+l2b-lookaround-coord	stub dolookaround	0
+l2b-lookaround-corridor	stub dolookaround	0
+l2b-lookaround-dark	stub dolookaround	0
+l2b-lookaround-door	stub dolookaround	0
+l2b-lookaround-room	stub dolookaround	0
+l2b-mention-map	whole	7
+l2b-mon-all	stub dowhatis	0
+l2b-mon-all-none	stub dowhatis	0
+l2b-mon-near	stub dowhatis	0
+l2b-mon-near-none	stub dowhatis	0
+l2b-obj-all	stub dowhatis	0
+l2b-obj-all-none	stub dowhatis	0
+l2b-obj-near	stub dowhatis	0
+l2b-obj-near-none	stub dowhatis	0
+l2b-start-mention-map	whole	1
+l2b-trap-all	stub dowhatis	0
+l2b-trap-all-none	stub dowhatis	0
+l2b-trap-near	stub dowhatis	0
+l2b-trap-near-none	stub dowhatis	0
