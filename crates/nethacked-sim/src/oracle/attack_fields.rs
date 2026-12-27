@@ -86,6 +86,7 @@ pub(super) fn kind_of_function(function: i64) -> Option<ObjectTimerKind> {
         BURN_OBJECT => Some(ObjectTimerKind::BurnObject),
         HATCH_EGG => Some(ObjectTimerKind::HatchEgg),
         FIG_TRANSFORM => Some(ObjectTimerKind::FigTransform),
+        7 => Some(ObjectTimerKind::ShrinkGlob),
         8 => Some(ObjectTimerKind::MeltIceAway),
         _ => None,
     }

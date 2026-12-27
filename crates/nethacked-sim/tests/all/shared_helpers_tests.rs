@@ -222,7 +222,8 @@ fn mdamageu_kills_the_hero_at_zero() {
     assert!(said.is_empty());
     assert_eq!(w.arena.actors[pid].hp, 1);
     assert!(w.ending.game.is_none());
-    let said = on_tape(&mut w, &[], |w, ev| w.mdamageu(jackal, 1, ev));
+    let bones: Draws = &[("rn2", &[1], 0)]; // can_make_bones
+    let said = on_tape(&mut w, bones, |w, ev| w.mdamageu(jackal, 1, ev));
     assert_eq!(said.first().map(String::as_str), Some("You die..."));
     assert!(w.ending.game.is_some());
 }

@@ -158,31 +158,58 @@ fn a_boulder_hits_the_hero_and_goes_on_unless_she_dies() {
     let hp = w.arena.actors[w.player_id].hp;
     assert_eq!((hp, w.moveloop.multi), (83, 0));
 
+    // with bones on their way, which want it on the map
+    let (mut start, mut boulder) = (None, None);
     let mut w = hall();
-    w.arena.actors[w.player_id].hp = 1;
-    let boulder = lay(&mut w, K::BOULDER, c(18, 10));
-    let otyp = i32::from(K::BOULDER.0);
-    let mut start = None;
-    while w.ending.game.is_none() {
-        start = w.get_obj_location(boulder); // it rolls to and fro
-        w.launch_obj(otyp, c(18, 10), c(24, 10), ROLL, &mut Vec::new());
+    for draws in 0..200 {
+        w = deep_hall(draws);
+        w.arena.actors[w.player_id].hp = 1;
+        let stone = lay(&mut w, K::BOULDER, c(18, 10));
+        let mut events = Vec::new();
+        while w.ending.game.is_none() {
+            start = w.get_obj_location(stone); // it rolls to and fro
+            let otyp = i32::from(K::BOULDER.0);
+            w.launch_obj(otyp, c(18, 10), c(24, 10), ROLL, &mut events);
+        }
+        boulder = Some(stone);
+        if events.iter().any(is_bones) {
+            break;
+        }
     }
-    // where a bones file wants it
-    assert!(start.is_some() && w.get_obj_location(boulder) == start);
+    assert!(start.is_some() && w.get_obj_location(boulder.unwrap()) == start);
 }
 
-// C: end.c:1201 really_done: only who dies leaves bones
+/// The hall on a level that bones may be left on, after so many draws.
+fn deep_hall(draws: u32) -> SimulationWorld {
+    let mut w = hall();
+    w.depth = 12;
+    w.level_reached();
+    (0..draws).for_each(|_| drop(w.rn2(2)));
+    w
+}
+
+fn is_bones(e: &GameEvent) -> bool {
+    matches!(e, GameEvent::BonesMade { .. })
+}
+
+// C: end.c:1201 really_done: only who leaves bones needs it there
 #[test]
 fn who_quits_leaves_the_boulder_in_the_air() {
-    for (how, placed) in [(EndHow::Drowning, true), (EndHow::Quit, false)] {
-        let mut w = hall();
-        let item = w.mksobj(K::BOULDER, false, false);
-        w.arena.items[item].trapped = true;
-        let at = c(18, 10);
-        w.carry.launchplace = Some(crate::carry_over::LaunchPlace { item, at });
-        w.end_game(how, Killer::bare("a test"));
-        assert_eq!(w.arena.items_at_floor(at) == [item], placed);
-        assert_eq!(w.arena.items[item].trapped, !placed);
+    let ends = [(EndHow::Drowning, true), (EndHow::Quit, false)];
+    for (how, bones) in ends {
+        let (mut made, mut none) = (0, 0);
+        for draws in 0..40 {
+            let mut w = deep_hall(draws);
+            let item = w.mksobj(K::BOULDER, false, false);
+            w.arena.items[item].trapped = true;
+            let at = c(18, 10);
+            w.carry.launchplace = Some(crate::carry_over::LaunchPlace { item, at });
+            let placed = w.end_game(how, Killer::bare("a test")).iter().any(is_bones);
+            assert_eq!(w.arena.items_at_floor(at) == [item], placed);
+            assert_eq!(w.arena.items[item].trapped, !placed);
+            *(if placed { &mut made } else { &mut none }) += 1;
+        }
+        assert_eq!((made > 0, none > 0), (bones, true));
     }
 }
 

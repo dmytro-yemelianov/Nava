@@ -4,13 +4,13 @@ angry-displeased	whole	3
 angry-lesson	whole	3
 angry-other-altar	whole	3
 angry-punish	whole	3
-angry-zap	differs Draw	0
+angry-zap	whole	1
 angry-zap-armor	differs Draw	0
 angry-zap-disint	whole	3
-angry-zap-engulfed	differs Draw	0
-angry-zap-reflect	differs Draw	0
-angry-zap-shirt	differs Draw	0
-angry-zap-shock	differs Draw	0
+angry-zap-engulfed	whole	1
+angry-zap-reflect	whole	1
+angry-zap-shirt	whole	1
+angry-zap-shock	whole	1
 pray-blind	whole	3
 pray-collapsing	whole	3
 pray-confused	whole	3

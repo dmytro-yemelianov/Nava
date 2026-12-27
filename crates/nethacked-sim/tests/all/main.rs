@@ -48,6 +48,7 @@ mod e1_teleport_tests;
 mod elements_tests;
 mod encumbrance_tests;
 mod end_tests;
+mod ending_bones_tests;
 mod ending_ground_tests;
 mod ending_options_tests;
 mod ending_tests;

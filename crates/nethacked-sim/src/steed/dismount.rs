@@ -10,7 +10,7 @@ use nethacked_types::{Coord, DamageType, TrapType};
 use crate::end::Killer;
 use crate::events::GameEvent;
 use crate::mdeath::KilledHow;
-use crate::monmove::isok;
+use crate::monmove::{isok, RLOC_NOMSG};
 use crate::mtrap::mintrapflags::NO_TRAP_FLAGS;
 use crate::props::accessible_at;
 use crate::props::effects::dist2;
@@ -20,7 +20,6 @@ use crate::travel::TEST_MOVE;
 use crate::world::{maybe_half_phys, say, SimulationWorld};
 
 /// Why she gets off (C `enum dismount_types`).
-// not modelled: DISMOUNT_BONES, of `savebones`, which the engine has not (M8)
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(crate) enum Dismount {
     Generic,
@@ -29,6 +28,8 @@ pub(crate) enum Dismount {
     Knocked,
     Poly,
     Engulfed,
+    /// The hero is dead and her level becomes bones.
+    Bones,
     ByChoice,
 }
 
@@ -130,7 +131,6 @@ impl SimulationWorld {
 
     /// C `dismount_steed(reason)`: she stops riding, unless she chose to and
     /// cannot.
-    // not modelled: for bones the steed goes elsewhere, `rloc` (M8)
     // C: steed.c dismount_steed
     pub(crate) fn dismount_steed(&mut self, reason: Dismount, events: &mut Vec<GameEvent>) {
         let save_utrap = self.plight.utrap != 0;
@@ -153,7 +153,7 @@ impl SimulationWorld {
                 spot = spot.or_else(|| self.landing_spot(reason, true, events));
             }
             // the caller says it, or there is nothing to say
-            Dismount::Engulfed | Dismount::Generic => {}
+            Dismount::Engulfed | Dismount::Bones | Dismount::Generic => {}
             Dismount::ByChoice => {
                 if !self.steps_down(steed, spot, events) {
                     return;
@@ -167,11 +167,11 @@ impl SimulationWorld {
         self.releases_steed(steed, events);
         if !self.deadmonster(steed) {
             self.parts_with(steed, spot, reason, save_utrap, events);
-            if self.ending.game.is_some() {
+            if self.ending.game.is_some() || reason == Dismount::Bones {
                 return;
             }
         }
-        if reason != Dismount::Engulfed {
+        if !matches!(reason, Dismount::Engulfed | Dismount::Bones) {
             // usually return the hero to the surface
             self.marks.in_steed_dismounting = true;
             self.float_down(0, WornMask::W_SADDLE.bits(), events);
@@ -296,6 +296,9 @@ impl SimulationWorld {
         }
         self.attack.off_map = None;
         self.place_monster(steed, steedcc);
+        if reason == Dismount::Bones {
+            return self.makes_room_for_ghost(steed, mdat, events);
+        }
         if let Some(to) = spot.filter(|_| !self.plight.uswallow && self.plight.ustuck.is_none()) {
             self.steed_meets_liquid(steed, events);
             // no need to move the player if the steed died
@@ -322,6 +325,22 @@ impl SimulationWorld {
             // the damage type is just "neither AD_DGST nor -AD_RBRE"
             let how = KilledHow::Attack(DamageType::Phys);
             self.monkilled(steed, Some(""), how, events);
+        }
+    }
+
+    /// No reason to place the hero: the steed makes room for her ghost.
+    // C: part of steed.c dismount_steed
+    fn makes_room_for_ghost(
+        &mut self,
+        steed: ActorId,
+        mdat: Option<nethacked_data::MonsterDef>,
+        events: &mut Vec<GameEvent>,
+    ) {
+        match mdat.and_then(|d| self.enexto(self.hero_coord(), &d)) {
+            Some(cc) => self.rloc_to(steed, cc, events),
+            None => {
+                self.rloc(steed, RLOC_NOMSG, events);
+            }
         }
     }
 

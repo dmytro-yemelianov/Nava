@@ -10,7 +10,7 @@ use crate::world::{say, SimulationWorld};
 
 /// C `res_to_mr(r)`: the `MR_*` bit of a resistance, 0 of any other property.
 // C: prop.h res_to_mr
-pub(super) fn res_to_mr(prop: Prop) -> u16 {
+pub(crate) fn res_to_mr(prop: Prop) -> u16 {
     let r = prop as u16;
     if (Prop::FireRes as u16..=Prop::StoneRes as u16).contains(&r) {
         1 << (r - 1)

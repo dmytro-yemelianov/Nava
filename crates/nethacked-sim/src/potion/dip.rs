@@ -103,7 +103,6 @@ impl SimulationWorld {
 
     /// C `potion_dip(obj, potion)`, with `None` for `&hands_obj`: whether it
     /// takes a move (`ECMD_TIME`).
-    // not modelled: potion->in_use, which keeps the potion out of a bones file (M8)
     // C: potion.c potion_dip
     fn potion_dip(
         &mut self,
@@ -121,6 +120,20 @@ impl SimulationWorld {
             return false;
         };
         self.arena.items[obj].obj.pickup_prev = false; // no longer 'recently picked up'
+                                                       // assume it will be used up; it keeps out of the bones if she dies of it
+        self.arena.items[potion].obj.in_use = true;
+        let took_time = self.dips(obj, potion, events);
+        if self.ending.game.is_none() {
+            if let Some(potion) = self.arena.items.get_mut(potion) {
+                potion.obj.in_use = false; // didn't go poof
+            }
+        }
+        took_time
+    }
+
+    /// `potion_dip` once both are chosen.
+    // C: potion.c potion_dip
+    fn dips(&mut self, obj: ItemId, potion: ItemId, events: &mut Vec<GameEvent>) -> bool {
         let (otyp, into) = (self.otyp(obj), self.otyp(potion));
         if into == Some(K::POT_WATER) {
             if self.dip_into_water(obj, potion, events) {

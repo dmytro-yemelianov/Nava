@@ -8,10 +8,12 @@
 
 mod load;
 mod make;
+mod things;
 
 use std::collections::BTreeMap;
 
 use nethacked_data::RulesetRef;
+use nethacked_dungeon::DungeonLevel;
 use nethacked_i18n::Messages;
 use serde::{Deserialize, Serialize};
 
@@ -65,6 +67,18 @@ fn read_file(text: &str, ruleset: &RulesetRef, bonesid: &str) -> Option<Result<B
         return Some(Err(head.bonesid));
     }
     serde_json::from_str(body).ok().map(Ok)
+}
+
+/// The ways of `level` that lead to a level of its own dungeon `dnum`, `by` levels further
+/// down: a bones file tells them from the level it holds.
+// C: save.c savetrapchn, save_stairs; restore.c getlev, rest_stairs
+pub(crate) fn shift_ways(level: &mut DungeonLevel, dnum: i16, by: i16) {
+    let ways = level.traps.values_mut().filter_map(|t| t.dst.as_mut());
+    for (to, dlevel) in ways.chain(level.stairs.iter_mut().map(|s| &mut s.tolev)) {
+        if *to == dnum {
+            *dlevel += by;
+        }
+    }
 }
 
 impl SimulationWorld {

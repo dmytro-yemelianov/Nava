@@ -91,9 +91,7 @@ pub struct HeroPlight {
     /// C `u.uevent`.
     pub uevent: UEvent,
     /// C `u.ux0`, `u.uy0`: her square before her last move (hack.c:2780,
-    /// teleport.c:490, monmove.c:1651).
-    // not modelled: set also by savebones (bones.c:561), the hero off the map
-    // while bones are saved (M8)
+    /// teleport.c:490, monmove.c:1651, bones.c:561).
     pub ux0: i16,
     pub uy0: i16,
     /// C `u.dx`, `u.dy`, `u.dz`: her last direction.

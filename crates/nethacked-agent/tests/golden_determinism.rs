@@ -432,8 +432,8 @@ const COMBAT_ROLES: [RoleId; 3] = [RoleId::Valkyrie, RoleId::Wizard, RoleId::Rog
 // Rebaselined on 2026-12-27 for the view's `BriefDrawn` event of `shieldeff` and the like (card S1).
 // With that event left out of the returned events and of `event_log`, all 3 old values pass.
 const EXPECTED_COMBAT: [u64; 3] = [
-    11_043_275_639_105_811_861,
-    3_798_463_565_682_780_749,
+    9_642_130_435_339_100_098,
+    2_719_808_249_979_537_359,
     7_660_791_916_261_564_078,
 ];
 
