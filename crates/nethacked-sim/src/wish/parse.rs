@@ -479,8 +479,8 @@ impl WishData {
         if self.trapped == 2 || eq_ci(rest, " object") {
             Some(self.found(*otyp))
         } else if self.trapped == 1 || !rest.is_empty() {
-            // not modelled: the armed trap, by its `trapname`, for
-            // wizterrainwish (M8)
+            // decided: C's wizterrainwish makes the armed trap: a debug command, for C's
+            // developers
             Some(Goto::Wiztrap)
         } else {
             None

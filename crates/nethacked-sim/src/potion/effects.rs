@@ -130,7 +130,9 @@ impl SimulationWorld {
             let more = self.rn1(100, 750);
             self.incr_itimeout(Prop::SeeInvis, more);
         }
-        // not modelled: set_mimic_blocking, see_monsters and newsym (display, M8)
+        // C's set_mimic_blocking: the view asks each time (`sight/block.rs`)
+        self.see_monsters(events);
+        // decided: C draws newsym: the frontends draw the screen from the world at each step
         if msg && !self.blind() {
             say(
                 events,

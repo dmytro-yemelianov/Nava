@@ -37,7 +37,7 @@ impl SimulationWorld {
     }
 
     /// What she typed after `tries` tries; `None`: Escape.
-    // not modelled: "*" of debug mode, a `mongone` of every monster (M8)
+    // decided: C takes "*" for every monster in the debug mode: C's developers
     // C: read.c do_class_genocide
     pub(crate) fn do_class_genocide(
         &mut self,

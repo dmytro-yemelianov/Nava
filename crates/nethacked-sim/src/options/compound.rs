@@ -114,10 +114,10 @@ fn starts_with(word: &str, start: &str) -> bool {
         .is_some_and(|p| p.eq_ignore_ascii_case(start))
 }
 
-// not modelled: the escapes of the symbol (`\x41`, `^A`), the config file's (M8c)
 // C: options.c optfn_boulder
 fn boulder(o: &mut Options, change: Change, out: &mut SetOutcome) -> bool {
-    let Some(c) = required(change, out).and_then(|v| v.chars().next()) else {
+    let Some(c) = required(change, out).and_then(|v| super::escapes::escapes(v).chars().next())
+    else {
         return false;
     };
     let monster = nethacked_data::symbols::MONSTER_CLASS_SYMS

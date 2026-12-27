@@ -3,17 +3,20 @@
 //! temple priest and the minion (C `ispriest`, `isminion`, by
 //! `priestname`), the shopkeeper by his name, the ghost of a bones file (its name "ghost of
 //! `<hero>`"), an invisible, a hallucinogen-distorted and a named monster.
-//! Not modelled: the imitators ("imitating", "disguised as", "in bat form", text, M8) and the bones file's "of"
-//! (`has_ebones`, M8).
+//! Not modelled: the bones file's "of" (`has_ebones`, M8c, owner: B1).
 
-use nethacked_arena::{ActorId, ActorRecord, ActorSex};
+use nethacked_arena::{ActorId, ActorRecord, ActorSex, MApType};
 use nethacked_core::peace::A_NONE;
 use nethacked_data::mondata::type_is_pname;
-use nethacked_data::{get_pantheon_for_role, MonsterDef, MonsterSpeciesId as M};
+use nethacked_data::{get_pantheon_for_role, pmname, MonsterDef, MonsterSpeciesId as M};
+use nethacked_i18n::an;
 use nethacked_i18n::monnam::{m_monnam, Holy};
 use nethacked_types::{Alignment, Locale};
 
 use crate::end::Killer;
+use crate::monmove::resist::vampshifter;
+use crate::monnam::mgender;
+use crate::objnam::the_unique_pm;
 use crate::props::effects::dist2;
 use crate::world::SimulationWorld;
 
@@ -34,7 +37,10 @@ impl SimulationWorld {
         let mut buf = String::new();
         // "killed by the high priest" alone isn't
         let lone_high_priest = |d: &&MonsterDef| d.id == Some(M::HIGH_CLERIC) && !mon.mon.ispriest;
-        let unique = def.filter(|d| d.is_unique && !lone_high_priest(d));
+        let imitation = self.imitation(mon, def);
+        let mimicker = mon.mon.m_ap_type == MApType::Monster;
+        let own_shape = imitation.is_none() || mimicker;
+        let unique = def.filter(|d| d.is_unique && own_shape && !lone_high_priest(d));
         if unique.is_some_and(|d| !type_is_pname(d)) || (ghost && given.is_some()) {
             buf.push_str("the ");
         }
@@ -45,7 +51,9 @@ impl SimulationWorld {
         if self.hallucination() && self.canspotmon(mon) {
             buf.push_str("hallucinogen-distorted ");
         }
-        if ghost {
+        if let Some(imitation) = imitation {
+            buf.push_str(&imitation);
+        } else if ghost {
             buf.push_str("ghost");
             given.inspect(|n| buf.push_str(&format!(" of {n}")));
         } else if let Some(shk) = self.shkp_of(mon) {
@@ -70,6 +78,48 @@ impl SimulationWorld {
         } else {
             Killer::an(buf)
         }
+    }
+
+    /// "doppelganger imitating a gnome", "vampire in bat form", "small mimic disguised as a
+    /// kobold"; `None` for a monster in its own shape. `def` is the shape it has.
+    // C: end.c done_in_by
+    fn imitation(&self, mon: &ActorRecord, def: Option<&MonsterDef>) -> Option<String> {
+        let gender = mgender(mon);
+        let name = |d: &MonsterDef| d.id.map_or("", |id| pmname(id, gender));
+        let mptr = def?;
+        let cham = mon.mon.cham.as_ref();
+        let champtr = cham
+            .and_then(|cham| self.ruleset.monster_for_species(cham))
+            .unwrap_or(mptr);
+        let mimicker = mon.mon.m_ap_type == MApType::Monster;
+        if mptr.id == champtr.id && !mimicker {
+            return None;
+        }
+        let realnm = name(champtr);
+        let alt = vampshifter(mon);
+        let shown = match mimicker {
+            true => self.ruleset.monsters.get(mon.mon.mappearance as usize)?,
+            false => mptr,
+        };
+        let fakenm = match name(shown) {
+            // "vampire in bat form" in preference to "vampire in vampire bat form"
+            "vampire bat" if !mimicker && alt && realnm.contains("vampire") => "bat",
+            fakenm => fakenm,
+        };
+        let shape = if alt || type_is_pname(shown) {
+            fakenm.to_string()
+        } else if the_unique_pm(shown) {
+            format!("the {fakenm}")
+        } else {
+            an(fakenm)
+        };
+        Some(if alt {
+            format!("{realnm} in {shape} form")
+        } else if mimicker {
+            format!("{realnm} disguised as {shape}")
+        } else {
+            format!("{realnm} imitating {shape}")
+        })
     }
 
     /// The shopkeeper this record is of; `None` for any other monster.
