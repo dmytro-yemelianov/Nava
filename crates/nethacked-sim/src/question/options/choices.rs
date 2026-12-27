@@ -12,9 +12,8 @@ use crate::options::BURDEN_LETTERS;
 use crate::world::SimulationWorld;
 
 pub(super) fn has_menu(name: &str) -> bool {
-    // typed: an option's name, options.c:489 parseoptions
     matches!(
-        name,
+        name, // typed: an option's name, options.c:489 parseoptions
         "autounlock"
             | "paranoid_confirmation"
             | "pickup_types"

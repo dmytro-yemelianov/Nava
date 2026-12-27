@@ -225,6 +225,7 @@ impl SimulationWorld {
             "pickup_stolen",
             "dropped_nopick",
         ];
+        // typed: the options C marks "(for autopickup)", options.c doset_simple_menu
         if for_pickup.contains(&e.name) {
             let note = Words::HelpHeading.say("(for autopickup)", loc);
             text = format!("{text}  {note}");

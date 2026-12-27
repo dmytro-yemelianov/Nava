@@ -14,8 +14,8 @@ Missing calls: observable (the callee or what it calls draws, prints or asks, so
 | M6b | 338 | 320 | 18 | 541 | 3 | 59 |
 | M6c | 72 | 69 | 3 | 79 | 0 | 28 |
 | M8 | 214 | 130 | 84 | 2,543 | 16 | 59 |
-| ui | 1234 | 254 | 980 | 26,481 | 26 | 99 |
-| **all** | 5080 | 3584 | 1496 | 40,088 | 307 | 1025 |
+| ui | 1234 | 261 | 973 | 25,995 | 27 | 99 |
+| **all** | 5080 | 3591 | 1489 | 39,602 | 308 | 1025 |
 
 ## The plan's tree (M8b)
 
@@ -718,6 +718,7 @@ Silent calls are in italics.
 | objnam.c `doname_base` | *`append_price_quote`*, *`count_contents`* |
 | objnam.c `readobjnam` | *`consume_oeaten`*, *`genus`*, `obj_extract_self`, `place_object` |
 | options.c `doset_simple_menu` | *`on_level`* |
+| options.c `handler_paranoid_confirmation` | `do_reqmenu` (callback) |
 | options.c `initoptions_finish` | *`on_level`*, `update_rest_on_space` |
 | options.c `optfn_boolean` | *`reassign`*, `update_rest_on_space`, `vision_recalc` |
 | options.c `optfn_boulder` | *`on_level`* |
