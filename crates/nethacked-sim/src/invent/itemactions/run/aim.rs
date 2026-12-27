@@ -7,6 +7,7 @@ use nethacked_i18n::Messages;
 use nethacked_types::Direction;
 
 use crate::actions::equipment::resolve_item_def;
+use crate::cmdq::{Cq, Queued};
 use crate::events::GameEvent;
 use crate::question::way_of;
 use crate::world::SimulationWorld;
@@ -57,16 +58,24 @@ impl SimulationWorld {
         self.queue_action(action);
     }
 
-    // not modelled: fire-assist runs before the direction is asked, here after it (M8)
+    /// `f`: what helps her fire comes before she says where.
     // C: dothrow.c dofire
-    pub(super) fn fire_deed(&mut self, events: &mut Vec<GameEvent>) {
-        if self.ok_to_throw(events) {
-            let fire = ActionAst::Fire(Direction::None);
-            match self.fire_applies() {
-                Some(_) => self.queue_action(fire), // the polearm finds its way
-                None => self.ask_way(fire),
-            }
+    pub(crate) fn fire_deed(&mut self, events: &mut Vec<GameEvent>) {
+        if !self.ok_to_throw(events) {
+            return;
         }
+        let fire = ActionAst::Fire(Direction::None);
+        if self.fire_applies().is_some() {
+            return self.queue_action(fire); // the polearm finds its way
+        }
+        let Some(mut steps) = self.fireassist(Direction::None) else {
+            return self.ask_way(fire);
+        };
+        steps.pop(); // `f` itself
+        for step in steps {
+            self.queue_action(step);
+        }
+        self.cmdq_add(Cq::Canned, Queued::Fire);
     }
 
     // C: dothrow.c dothrow

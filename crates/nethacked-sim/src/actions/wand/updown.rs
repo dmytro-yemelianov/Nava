@@ -1,10 +1,10 @@
 //! A zap up or down where the hero stands (zap.c `zap_updown`).
 
-use nethacked_arena::ItemId;
+use nethacked_arena::{ItemId, ItemLocation};
 use nethacked_core::EngravingMedium;
 use nethacked_data::mondata::hides_under;
 use nethacked_data::ItemKindId as K;
-use nethacked_i18n::{makeplural, Messages, Shatters};
+use nethacked_i18n::{makeplural, Beneath, Messages, Shatters};
 use nethacked_types::{Coord, TrapType};
 
 use crate::end::Killer;
@@ -57,7 +57,6 @@ impl SimulationWorld {
     }
 
     /// `zap_updown` of probing, which does its own `bhitpile`.
-    // not modelled: the window of display_binventory (display, M8)
     // C: part of zap.c zap_updown
     fn probe_updown(&mut self, at: Coord, obj: ItemId, dz: i32, events: &mut Vec<GameEvent>) {
         let (mut ptmp, loc) = (0, self.locale);
@@ -77,36 +76,55 @@ impl SimulationWorld {
                 nethacked_i18n::grammar::the(self.surface(at))
             };
             say(events, &Messages::probe_towards(false, &surf, loc));
-            ptmp += self.probe_beneath(at);
+            ptmp += self.display_binventory(at, events);
         }
         if ptmp == 0 {
             say(events, Messages::probe_reveals_nothing(loc));
         }
     }
 
-    /// `display_binventory(x, y, TRUE)`: how many objects lie in the water
-    /// or are buried there; she knows those that are buried.
-    // C: part of invent.c display_binventory
-    fn probe_beneath(&mut self, at: Coord) -> i32 {
+    /// What lies in the water or the lava at `at`, and what is buried there, which she then
+    /// knows; how many things that is.
+    // C: invent.c display_binventory
+    fn display_binventory(&mut self, at: Coord, events: &mut Vec<GameEvent>) -> i32 {
         let tile = self.level.get_tile(at);
-        let deep = (tile.is_pool() || tile.is_lava()) && !self.plight.uinwater;
-        let sunk = if deep {
-            let sunk = self.arena.items_at_floor(at).len();
-            if sunk > 0 {
-                // C names the liquid in the window it shows
-                self.hliquid(if tile.is_pool() { "water" } else { "lava" });
-            }
-            sunk
-        } else {
-            0
+        let (pool, lava) = (tile.is_pool(), tile.is_lava());
+        let mut sunk = match (pool || lava) && !self.plight.uinwater {
+            true => self.arena.items_at_floor(at),
+            false => Vec::new(),
         };
-        let place = nethacked_arena::ItemLocation::Buried(at);
-        let items = self.arena.items.iter().filter(|(_, i)| i.location == place);
-        let buried: Vec<ItemId> = items.map(|(id, _)| id).collect();
+        let n2 = sunk.len();
+        let mut under = Beneath::Here;
+        if n2 > 0 {
+            let seen = self.hliquid(if pool { "water" } else { "lava" });
+            let place = Messages::under_the_liquid(pool, self.locale);
+            let place = seen.in_line(place, self.locale).into_owned();
+            if let [obj] = sunk[..] {
+                let (name, plural) = (self.doname_observe(obj), self.is_plural(obj));
+                let line = Messages::thing_under_liquid(&name, plural, &place, self.locale);
+                say(events, &line);
+                under = match plural || self.pair_of(obj) {
+                    true => Beneath::UnderThem,
+                    false => Beneath::BeneathIt,
+                };
+            } else {
+                sunk = self.sortloot(&sunk, self.menu_sort(false));
+                let title = Messages::things_under_liquid(&place, self.locale);
+                let lines = sunk.iter().map(|&id| self.doname_with_price(id)).collect();
+                events.push(GameEvent::Page { title, lines });
+                under = Beneath::BeneathThem;
+            }
+        }
+        let buried = nethacked_arena::chain(&self.arena.items, &ItemLocation::Buried(at));
         for &obj in &buried {
             self.observe_object(obj);
         }
-        (sunk + buried.len()) as i32
+        if !buried.is_empty() {
+            let title = Messages::things_buried(under, self.locale).to_string();
+            let lines = self.lines_by_class(&buried, |w, id| w.doname_with_price(id));
+            events.push(GameEvent::Page { title, lines });
+        }
+        (n2 + buried.len()) as i32
     }
 
     /// `zap_updown` of opening.

@@ -19,8 +19,6 @@ type Hit = (i32, bool);
 impl SimulationWorld {
     /// C `bhitpile(obj, bhito, tx, ty, zz)`: the wand `obj` hits each object
     /// on the square; how many it did something to. `zz` is C's `u.dz`.
-    // not modelled: recreate_pile_at, the boulders that a polymorph left under
-    // others (M8)
     // C: zap.c bhitpile
     pub(super) fn bhitpile(
         &mut self,
@@ -67,12 +65,30 @@ impl SimulationWorld {
                 self.create_polymon(top, self.zapping.poly_zapped, events);
             }
         }
+        self.restack_boulders(at, events);
         if hidingunder {
             self.maybe_unhide_at(at, events); // the pile might be gone
             self.plight.uundetected &= !self.arena.items_at_floor(at).is_empty();
         }
         self.fill_pit(at, events);
         hitanything
+    }
+
+    /// Boulders lie on top of a pile: one below something else, as when the ones above it were
+    /// changed, puts the pile together again.
+    // C: part of zap.c bhitpile; mkobj.c recreate_pile_at
+    fn restack_boulders(&mut self, at: Coord, events: &mut Vec<GameEvent>) {
+        let pile = self.arena.items_at_floor(at);
+        let boulder = |id: &ItemId| self.otyp(*id) == Some(K::BOULDER);
+        if !pile.iter().skip_while(|id| boulder(id)).any(boulder) {
+            return;
+        }
+        for &otmp in &pile {
+            self.obj_extract_self(otmp);
+        }
+        for &otmp in pile.iter().rev() {
+            self.place_object_with(otmp, at, events);
+        }
     }
 
     /// C `bhito(obj, otmp)`: the wand or the spell `otmp` hits the object
