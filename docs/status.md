@@ -23,8 +23,9 @@ The board of M8b is in the git history (`d5ba8e75c`); its reports are in `~/.cac
 | R2 | beasts | Opus | done | `7258b2ebf` | its 3 scenes whole; a monster's question ends its move after the answer |
 | P1 | rest | Sonnet | waits | | |
 | A1 | rest | Sonnet | waits | | |
-| F1 | surface | Sonnet | waits | | |
+| F1 | surface | Sonnet | running | | |
 | F2 | surface | Sonnet | waits | | |
+| OR | oracle | Sonnet | done | | the kit's repair: 15 more scenes whole; F231 to F233 |
 | Y1 | end | Opus | running | | GR38-1 to GR38-9 of gate 1's review |
 | Y2 | beasts | Opus | running | | GR38-10 to GR38-17 of gate 1's review |
 | Z1 | sim | Sonnet | waits | | |
