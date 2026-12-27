@@ -1,3 +1,4 @@
+use super::header::strength;
 use super::*;
 
 const THREE: &str = "# scenario: door-open-07\n\
