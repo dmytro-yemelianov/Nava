@@ -10,16 +10,16 @@ Missing calls: observable (the callee or what it calls draws, prints or asks, so
 
 | Milestone of the file | Functions | Ported | Unported | Unported C lines | Missing calls: observable | silent |
 |---|---:|---:|---:|---:|---:|---:|
-| done | 3222 | 2777 | 445 | 11,986 | 180 | 764 |
+| done | 3222 | 2777 | 445 | 11,986 | 177 | 764 |
 | M6b | 338 | 320 | 18 | 541 | 3 | 59 |
 | M6c | 72 | 69 | 3 | 79 | 0 | 28 |
 | M8 | 214 | 111 | 103 | 4,171 | 18 | 52 |
-| ui | 1234 | 242 | 992 | 26,988 | 39 | 97 |
-| **all** | 5080 | 3519 | 1561 | 43,765 | 240 | 1000 |
+| ui | 1234 | 242 | 992 | 26,988 | 23 | 97 |
+| **all** | 5080 | 3519 | 1561 | 43,765 | 221 | 1000 |
 
 ## The plan's tree (M8b)
 
-72 functions on the cards' **Ports** lines, 21 ported; 27 calls their Rust does not make and no marker excuses (19 observable, the rest silent; silent ones in italics); 74 unported functions they reach (1,433 C lines), 0 of them without an owner.
+72 functions on the cards' **Ports** lines, 21 ported; 8 calls their Rust does not make and no marker excuses (0 observable, the rest silent; silent ones in italics); 74 unported functions they reach (1,433 C lines), 0 of them without an owner.
 
 | Owner | Reached unported functions | C lines |
 |---|---:|---:|
@@ -41,15 +41,13 @@ Missing calls: observable (the callee or what it calls draws, prints or asks, so
 
 ### I2
 
-13 ports, 9 ported, 23 missing calls, 16 unported functions reached.
+13 ports, 9 ported, 4 missing calls, 16 unported functions reached.
 
 | Port | Missing calls |
 |---|---|
-| do.c `dowipe` | `wipeoff` (callback), *`set_occupation`* |
+| do.c `dowipe` | *`set_occupation`* |
 | do.c `wipeoff` | *`incr_itimeout`*, *`set_itimeout`* |
-| do_wear.c `ia_dotakeoff` | `dotakeoff` |
-| iactions.c `itemactions_pushkeys` | `doapply` (callback), `dorub` (callback), `doinvoke` (callback), `do_reqmenu` (callback), `dodrop` (callback), `donull` (callback), `dowear` (callback), `doeat` (callback), `doorganize` (callback), `dotip` (callback), `dodrink` (callback), `dosacrifice` (callback), `doread` (callback), `dopay` (callback), `doswapweapon` (callback), `dotwoweapon` (callback), *`cmdq_add_key`* |
-| invent.c `display_minventory` | `invdisp_nothing` |
+| iactions.c `itemactions_pushkeys` | *`cmdq_add_key`* |
 
 | Reached | Depth | From | C lines | Owner |
 |---|---:|---|---:|---|
@@ -381,7 +379,7 @@ Silent calls are in italics.
 | do.c `boulder_hits_pool` | *`is_pool_or_lava`*, *`on_level`*, *`t_at`* |
 | do.c `deferred_goto` | *`assign_level`*, *`on_level`*, *`t_at`* |
 | do.c `dodown` | *`assign_level`*, *`is_pool_or_lava`*, *`on_level`*, `goto_level`, `losehp` |
-| do.c `dowipe` | *`set_occupation`*, `wipeoff` (callback) |
+| do.c `dowipe` | *`set_occupation`* |
 | do.c `drop` | *`dmgtype_fromattack`* |
 | do.c `engulfer_digests_food` | *`dmgtype_fromattack`* |
 | do.c `final_level` | *`iter_mons`* |
@@ -413,7 +411,6 @@ Silent calls are in italics.
 | do_wear.c `canwearobj` | `silly_thing` |
 | do_wear.c `doffing` | `Armor_off` (callback), `Boots_off` (callback), `Cloak_off` (callback), `Gloves_off` (callback), `Helmet_off` (callback), `Shield_off` (callback), `Shirt_off` (callback) |
 | do_wear.c `donning` | *`Shield_on` (callback)*, *`Shirt_on` (callback)*, `Armor_on` (callback), `Boots_on` (callback), `Cloak_on` (callback), `Gloves_on` (callback), `Helmet_on` (callback) |
-| do_wear.c `ia_dotakeoff` | `dotakeoff` |
 | do_wear.c `menu_remarm` | *`is_worn` (callback)*, `query_category` |
 | dog.c `discard_migrations` | `discard_minvent` |
 | dog.c `dogfood` | *`obj_has_timer`* |
@@ -528,7 +525,7 @@ Silent calls are in italics.
 | hack.c `u_simple_floortyp` | *`is_waterwall`* |
 | hack.c `water_turbulence` | *`on_level`* |
 | hack.c `weight_cap` | *`float_vs_flight`*, *`on_level`*, `Boots_on` (callback) |
-| iactions.c `itemactions_pushkeys` | *`cmdq_add_key`*, `do_reqmenu` (callback), `doapply` (callback), `dodrink` (callback), `dodrop` (callback), `doeat` (callback), `doinvoke` (callback), `donull` (callback), `doorganize` (callback), `dopay` (callback), `doread` (callback), `dorub` (callback), `dosacrifice` (callback), `doswapweapon` (callback), `dotip` (callback), `dotwoweapon` (callback), `dowear` (callback) |
+| iactions.c `itemactions_pushkeys` | *`cmdq_add_key`* |
 | insight.c `attributes_enlightenment` | *`on_level`* |
 | insight.c `background_enlightenment` | *`on_level`* |
 | insight.c `mstatusline` | *`dmgtype_fromattack`*, *`sticks`* |
@@ -543,7 +540,6 @@ Silent calls are in italics.
 | invent.c `delobj_core` | `obj_extract_self` |
 | invent.c `dfeature_at` | *`is_lava`* |
 | invent.c `display_inventory` | *`cmdq_clear`*, *`cmdq_pop`* |
-| invent.c `display_minventory` | `invdisp_nothing` |
 | invent.c `display_pickinv` | *`count_unidentified`*, *`inv_cnt`*, *`not_fully_identified`* |
 | invent.c `doorganize` | *`check_invent_gold`* |
 | invent.c `dotypeinv` | *`this_type_only` (callback)*, `query_category` |
