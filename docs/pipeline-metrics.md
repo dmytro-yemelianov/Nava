@@ -776,3 +776,32 @@ At list prices, for the window of `pipeline_metrics.py` from 13:29:05 UTC on 202
 - **The full check of the released commit took 2590 seconds, against 602 to 1216 on a free machine the day before.** A first run was stopped by the system for want of memory: other sessions' builds and an iOS simulator ran beside it.
 - **Parity is 251 present, 253 partial, 37 missing and 2 unsure, of 543 rows.** At v0.15.0 it was 234, 265, 42 and 2.
 - **The page's wasm grew by 4.7%, from 11,980,076 to 12,542,524 bytes.** A save after 28 to 29 levels grew by 0.2%.
+
+## M8a, visions and texts, to v0.17.0 (2026-12-27)
+
+At list prices, for the window of `pipeline_metrics.py` from 02:20 UTC on 2026-12-26, where the window of the M7c section ends, to 00:16 UTC on 2026-12-27, shortly before the merge of pull request #95. The tests and the replays are by `gate_metrics.py v0.16.0` and the replay tables at both commits.
+
+| Group | Agents | Dollars | Active minutes | Note |
+|---|---:|---:|---:|---|
+| Inventory, audit of the parity rows and its repair | 6 | 19.1 | 114.1 | F216 to F222 |
+| Plan review (Opus finders, Sonnet refuters) | 8 | 6.2 | 16.6 | 41 findings, 40 confirmed |
+| State and oracle, wave 0 (Sonnet) | 3 | 19.0 | 412.3 | X1 to X3, O1, O2 |
+| Port batches (Opus) | 4 | 62.0 | 461.2 | V1 and V2, R1 and R2, A1 and A2, E1 and E2 |
+| Ukrainian words U1 (Sonnet) | 1 | 1.4 | 11.0 | |
+| Gate 1 review (Opus) | 9 | 12.6 | 24.9 | GR34, 9 findings |
+| Repairs Y1 and Y3 (Opus) | 2 | 13.9 | 119.8 | |
+| Frontends F1 and F2 (Sonnet) | 2 | 9.3 | 148.2 | F2 closed 13 of GR35 |
+| Oracle repair Y2 (Sonnet) | 1 | 1.1 | 41.1 | |
+| Cleanup Z1 (Sonnet) | 1 | 2.7 | 53.2 | |
+| Final review (Fable) | 8 | 44.0 | 102.1 | GR35, 16 findings |
+| The orchestrator | 1 | 41.7 | 374.9 | |
+| Total | 46 | 233 | 1879 | Opus $141, Sonnet $48, Fable $44; cache write 47%, output 27%, cache read 26% |
+
+- **Gate 1's review cost $12.6 with Opus, against $66.4 with Fable for M7c.** That is $1.40 a finding, against $6.04; the diffs differ, so this compares prices only. The final review with Fable cost $2.75 a finding.
+- **The three reviews cost $62.8, 27% of the release.** In M7c they were 48%.
+- **Of the recorded scenes, 3517 of 3630 replay whole (96.9%).** At v0.16.0 it was 2878 of 2977 (96.7%).
+- **The `#[test]` count went from 4831 to 4939, and `#[ignore` stayed at 3.** Two tests were removed by name, each with its commit in the report of gate_metrics.
+- **Idle time was 1390 of 3270 wall minutes:** 893 with the Mac asleep, 286 unexplained, 212 waiting for a message, none at a usage limit.
+- **A full disk stopped both repair agents once.** Other sessions' temporary folders held about 117 GB; no work was lost.
+- **Parity is 387 present, 134 partial and 22 missing, of 543 rows.** At v0.16.0 it was 251, 253, 37 and 2 unsure. Most of the rise is the audit: old rows whose evidence already proved them.
+- **The page's wasm grew by 8.3%, from 12,542,524 to 13,577,486 bytes.** A save after 29 levels stayed at 7.5 MB.

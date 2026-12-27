@@ -1,7 +1,7 @@
 # Status
 
 **M8a — visions and texts** (v0.17.0): [design of M8](superpowers/specs/2026-12-26-m8-flavor-design.md) and [plan](superpowers/plans/2026-12-26-m8a-visions.md).
-Latest release: [v0.16.0](https://github.com/dmytro-yemelianov/NetHackED/releases/tag/v0.16.0) (M7c, [PR #92](https://github.com/dmytro-yemelianov/NetHackED/pull/92)).
+Latest release: [v0.17.0](https://github.com/dmytro-yemelianov/NetHackED/releases/tag/v0.17.0) (M8a, [PR #95](https://github.com/dmytro-yemelianov/NetHackED/pull/95)).
 The board of M7c is in the git history (`897b6836`); its reports are in `~/.cache/nethacked-m7c/reports/`.
 
 | Task | Lane | Model | State | Commit | Note |
