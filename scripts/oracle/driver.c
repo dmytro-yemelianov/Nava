@@ -267,6 +267,7 @@ static char last_offered(const char *q) {
     return c;
 }
 
+static int key_of(const char *k);
 static char yn_answer(const char *q, int def) {
     const char *it;
     char buf[8];
@@ -279,7 +280,11 @@ static char yn_answer(const char *q, int def) {
         note("cmd", buf);
         return buf[3];
     }
-    if (!strncmp(it, "yn ", 3)) return take("yn ")[0];
+    if (!strncmp(it, "yn ", 3)) {
+        const char *a = take("yn ");
+
+        return a[0] == '\\' ? (char) key_of(a) : a[0];
+    }
     snprintf(buf, sizeof buf, "yn %c", yn_default ? yn_default : (def ? def : '?'));
     note("cmd", buf);
     return yn_default ? yn_default : (char) def;
