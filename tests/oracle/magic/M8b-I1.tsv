@@ -11,8 +11,8 @@ i1-fireassist-off	differs Draw	2
 i1-fireassist-swap	differs Draw	4
 i1-fixinv-adjust	unplayed command 0: key "#" ["ext adjust", "yn b", "yn a"] has no action in replay_turns
 i1-fixinv-off	differs Hero	1
-i1-goldx	stub doddrop	0
-i1-goldx-off	stub doddrop	0
+i1-goldx	whole	3
+i1-goldx-off	whole	3
 i1-lootabc	differs Message	0
 i1-lootabc-look	stub dowhatis	0
 i1-lootabc-name	unplayed command 0: key "#" ["ext name", "pick a"] has no action in replay_turns

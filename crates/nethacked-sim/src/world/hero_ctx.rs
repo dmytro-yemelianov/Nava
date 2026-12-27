@@ -121,6 +121,8 @@ pub struct GroundTold {
     pub levitate_override: bool,
     /// `autopick_testobj`'s static `costly`.
     pub costly: bool,
+    /// `ga.A_first_hint` and `ga.A_second_hint`: the lines under `A` of the menu of kinds.
+    pub hinted: [bool; 2],
     /// The window of a pile that `check_here` showed, until the interface takes it.
     pub window: Vec<String>,
     /// The lines of the pickup at the start of a game, which C shows after those of the moon:

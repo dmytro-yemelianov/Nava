@@ -64,6 +64,7 @@ pub mod cmdq;
 pub mod fruit;
 pub mod history;
 pub mod insight;
+pub mod menus;
 pub mod mgear;
 mod mhitm;
 pub mod mhitm_ad;

@@ -85,6 +85,7 @@ pub use loot::{LootQuestion, LootRun, LootStage, LootStep, StashRest};
 pub use magic::{BrowseView, MagicAsk, MagicQuestion};
 pub use monster::{MonsterQuestion, MonsterStage, Resume, Seduction, Undress};
 pub use music::{MusicQuestion, MusicStage};
+pub(crate) use options::row_letter;
 pub use pages::{PagesAsk, PagesQuestion};
 pub use pay::PayQuestion;
 pub(crate) use pay::{BillStatus, SortBillItem};

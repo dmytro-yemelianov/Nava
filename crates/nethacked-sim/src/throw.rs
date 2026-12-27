@@ -135,9 +135,8 @@ impl SimulationWorld {
     /// getobj's split of a counted pick (invent.c:2075-2084): the object
     /// handed on and the split (the part, its stack). `None`: a count of 0,
     /// getobj's cancel. A count of the whole stack splits nothing, nor
-    /// does an unsplittable stack. The count of a cursed loadstone (C's
-    /// `corpsenm` kludge for `canletgo`) is that of a throw alone, which
-    /// the line reads from its verb.
+    /// does an unsplittable stack; [`Self::canletgo_part`] is told of the
+    /// count of a cursed loadstone (C's `corpsenm` kludge).
     // not modelled here: getobj's prompt, which the interface asks: its
     // lists (`sortloot`) and its refusal of an object the command would not
     // take (`silly_thing`, which the command says, as `drink` does) (M8)
@@ -367,8 +366,7 @@ impl SimulationWorld {
     }
 
     /// Whether `obj` may leave the hero's hands to `verb` it. The saddle she
-    /// sits on, which C refuses too, is never in her pack. Not modelled: the
-    /// count of a dropped cursed loadstone (`corpsenm`) (M8).
+    /// sits on, which C refuses too, is never in her pack.
     // C: do.c canletgo
     pub(crate) fn canletgo(
         &mut self,
@@ -376,24 +374,38 @@ impl SimulationWorld {
         verb: &str,
         events: &mut Vec<GameEvent>,
     ) -> bool {
+        let one = verb == "throw" && self.arena.items[obj].quantity > 1;
+        self.canletgo_part(obj, verb, one, events)
+    }
+
+    /// [`Self::canletgo`] with the count that C's getobj leaves in a cursed loadstone's
+    /// `corpsenm`: `part` when she named one, for the line says so.
+    // C: do.c canletgo
+    pub(crate) fn canletgo_part(
+        &mut self,
+        obj: ItemId,
+        verb: &str,
+        part: bool,
+        events: &mut Vec<GameEvent>,
+    ) -> bool {
         let worn = WornMask(WornMask::W_ARMOR.0 | WornMask::W_ACCESSORY.0);
         if self.owornmask(obj).intersects(worn) {
             if !verb.is_empty() {
-                say(events, &Messages::canletgo(verb, None, self.locale));
+                self.norep(events, &Messages::canletgo(verb, None, self.locale));
             }
             return false;
         }
         if Some(obj) == self.uwep() && self.welded_learn(self.uwep()) {
             if !verb.is_empty() {
                 let hands = self.bimanual(self.uwep());
-                say(events, &Messages::canletgo(verb, Some(hands), self.locale));
+                self.norep(events, &Messages::canletgo(verb, Some(hands), self.locale));
             }
             return false;
         }
         if self.otyp(obj) == Some(K::LOADSTONE) && self.arena.items[obj].buc == Buc::Cursed {
             if !verb.is_empty() {
                 let many = self.arena.items[obj].quantity > 1;
-                let line = Messages::cannot_leave_stone(verb, many, self.locale);
+                let line = Messages::cannot_leave_stone(verb, part, many, self.locale);
                 say(events, &line);
             }
             self.set_bknown(obj, true);

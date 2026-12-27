@@ -18,16 +18,28 @@ use crate::command::{
 use crate::getobj::Answers;
 
 mod category;
-mod obj;
 mod objlist;
 pub mod window;
 
-pub(crate) use category::{query_category, CategoryFlags, Filter, Pick};
-pub(crate) use obj::{pack, Obj};
-pub(crate) use objlist::{query_objlist, Objlist, ObjlistFlags};
+pub(crate) use category::query_category;
+pub(crate) use nethacked_sim::menus::{
+    CategoryFlags, Filter, MenuLine, MenuObj as Obj, ObjlistFlags, Pick,
+};
+pub(crate) use objlist::{query_objlist, Objlist};
 
 /// A line of a menu and what it picks; `None` is a line that is no choice.
 pub(crate) type Row<T> = (Option<T>, MenuItem);
+
+/// The engine's line as a row.
+fn row<T>(line: MenuLine<T>) -> Row<T> {
+    let item = MenuItem {
+        text: line.text,
+        keys: line.keys,
+        heading: line.heading,
+        auto: line.auto,
+    };
+    (line.pick, item)
+}
 
 /// The question of a menu (C `end_menu`, `select_menu`).
 pub(crate) struct MenuAsk<'a> {
