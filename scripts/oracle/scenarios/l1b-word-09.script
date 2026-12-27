@@ -1,0 +1,15 @@
+; l1b-word-09: / ? xyzzy
+@turns
+@want ^cmd line xyzzy\n(win|msg) 
+@cap 600
+yn-default n
+setup
+identify
+probe
+log on
+key /
+pick ?
+line xyzzy
+key \e
+log off
+probe

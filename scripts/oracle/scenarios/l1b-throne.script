@@ -1,0 +1,15 @@
+; l1b-throne: the look at throne
+@turns
+@want ^msg \S +[^\n]*throne
+@cap 600
+yn-default n
+setup
+identify
+probe
+log on
+key ;
+key l
+key l
+key .
+log off
+probe

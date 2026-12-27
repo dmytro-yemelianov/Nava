@@ -1,0 +1,16 @@
+; l1b-self: / on herself
+@turns
+@want a human or elf
+@cap 600
+yn-default n
+setup
+identify
+probe
+log on
+key /
+pick /
+key .
+yn n
+key \e
+log off
+probe

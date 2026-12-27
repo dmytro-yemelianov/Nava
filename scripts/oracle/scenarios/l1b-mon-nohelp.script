@@ -1,0 +1,18 @@
+; l1b-mon-nohelp: !help: no More info?
+@turns
+@want (?i)newt
+@options !help
+@cap 600
+yn-default n
+setup
+identify
+probe
+log on
+key /
+pick /
+key l
+key l
+key .
+key \e
+log off
+probe

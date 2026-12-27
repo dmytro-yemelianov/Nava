@@ -1,0 +1,14 @@
+; l1b-self-norace: !showrace off: the hero of the @ sign
+@turns
+@want human|valkyrie
+@options showrace
+@cap 600
+yn-default n
+setup
+identify
+probe
+log on
+key ;
+key .
+log off
+probe

@@ -1,0 +1,15 @@
+; l1b-opendoor: the look at opendoor
+@turns
+@want ^msg \S +[^\n]*open door
+@cap 600
+yn-default n
+setup
+identify
+probe
+log on
+key ;
+key l
+key l
+key .
+log off
+probe

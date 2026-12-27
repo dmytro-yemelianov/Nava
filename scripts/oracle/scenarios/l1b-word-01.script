@@ -1,0 +1,15 @@
+; l1b-word-01: / ? 3 blessed arrows
+@turns
+@want ^cmd line 3\ blessed\ arrows\n(win|msg) 
+@cap 600
+yn-default n
+setup
+identify
+probe
+log on
+key /
+pick ?
+line 3 blessed arrows
+key \e
+log off
+probe

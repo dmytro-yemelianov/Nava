@@ -1,0 +1,15 @@
+; l1b-word-12: / ? corpse of a newt
+@turns
+@want ^cmd line corpse\ of\ a\ newt\n(win|msg) 
+@cap 600
+yn-default n
+setup
+identify
+probe
+log on
+key /
+pick ?
+line corpse of a newt
+key \e
+log off
+probe
