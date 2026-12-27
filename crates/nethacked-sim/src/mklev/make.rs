@@ -32,7 +32,8 @@ fn engr_medium(e_type: i32) -> EngravingMedium {
 
 impl SimulationWorld {
     /// C `mklev()`: a new level, made while `in_mklev` is set.
-    // not modelled: reseed_random of the core and display RNGs (M8)
+    // C's `reseed_random` of both RNGs does nothing without `has_strong_rngseed` (rnd.c), a
+    // seed that the system drew: a game here goes on from the seed it was given
     // C: mklev.c mklev
     pub fn mklev(&mut self, events: &mut Vec<GameEvent>) {
         self.init_mapseen(self.u_uz());

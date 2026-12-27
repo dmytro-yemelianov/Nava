@@ -168,6 +168,9 @@ type Engine<'a> = dyn FnMut(&mut SimulationWorld, &mut Vec<GameEvent>) + 'a;
 
 fn run(t: &LevelTrace, mark: &Mark, raws: &[u64], ident: u32, engine: &mut Engine) -> Run {
     let mut world = t.start_world(mark, ident);
+    // every `@levels` scenario is `@nodebug`: C's kit clears flags.debug while it makes a level
+    // (oraclestate.h oracle_mklev_begin), as pick_room has `|| wizard`
+    world.play_mode = crate::options::PlayMode::Normal;
     let level = world
         .arena
         .actors

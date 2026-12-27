@@ -3,6 +3,7 @@
 use std::panic::{catch_unwind, AssertUnwindSafe};
 
 use nethacked_arena::ItemLocation;
+use nethacked_sim::options::PlayMode;
 use nethacked_sim::oracle::{self, Draw, Loader, TapeMiss, TraceEvent};
 use nethacked_sim::SimulationWorld;
 use nethacked_types::{Coord, Tile};
@@ -58,6 +59,7 @@ fn run(
     // C's hero has not moved from her place on the level above yet
     let hero = w.player_id;
     w.arena.actors[hero].coord = levels.last().unwrap().hero_coord();
+    w.play_mode = PlayMode::Normal; // C's kit clears flags.debug while makelevel runs
     w.attach_soft_tape(draws.clone());
     let got = catch_unwind(AssertUnwindSafe(|| w.mklev(&mut Vec::new())));
     draws.truncate(w.tape_taken());
