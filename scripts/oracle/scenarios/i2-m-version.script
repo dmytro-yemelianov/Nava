@@ -1,0 +1,13 @@
+; i2-m-version: m before the short version
+@turns
+@want (?i)version
+yn-default n
+setup
+identify
+probe
+log on
+key m
+key V
+key \e
+log off
+probe

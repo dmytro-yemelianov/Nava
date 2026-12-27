@@ -1,0 +1,13 @@
+; i2-do-eat: eat skips the floor
+@turns
+@want Must be a Macintosh
+yn-default n
+setup
+identify
+probe
+log on
+key i
+pick a
+pickrow Eat
+log off
+probe

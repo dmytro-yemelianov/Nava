@@ -1,0 +1,17 @@
+; i2-candelabrum: a lit candle on the candelabrum is told
+@turns
+@want (?i)candelabrum.*\(lit\)|lit
+yn-default n
+setup
+identify
+probe
+log on
+key a
+yn b
+yn y
+key a
+yn a
+key i
+key \e
+log off
+probe

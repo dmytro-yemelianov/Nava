@@ -1,0 +1,13 @@
+; i2-m-offer: m offer skips the floor
+@turns
+@want You don't have anything to sacrifice
+yn-default n
+setup
+identify
+probe
+log on
+key m
+key #
+ext offer
+log off
+probe

@@ -1,0 +1,17 @@
+; i2-do-engrave: engrave with it
+@turns
+@want What do you want to add|write|You engrave|You write
+yn-default n
+setup
+identify
+probe
+log on
+key i
+pick a
+pickrow Engrave
+line x
+key .
+key .
+key .
+log off
+probe

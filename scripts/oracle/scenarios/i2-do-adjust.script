@@ -1,0 +1,16 @@
+; i2-do-adjust: adjust
+@turns
+@want Adjust letter|Moving
+yn-default n
+setup
+identify
+probe
+log on
+key i
+pick a
+pickrow Adjust
+yn z
+key i
+key \e
+log off
+probe

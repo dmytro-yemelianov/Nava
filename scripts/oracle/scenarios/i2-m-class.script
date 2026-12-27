@@ -1,0 +1,15 @@
+; i2-m-class: m ` asks the order
+@turns
+@want Ordering of discoveries
+yn-default n
+setup
+identify
+probe
+log on
+key m
+key `
+pickrow alphabetic
+pickrow weapons
+key \e
+log off
+probe

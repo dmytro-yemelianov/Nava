@@ -1,0 +1,12 @@
+; i2-m-run: m and a run
+@turns
+@want cmd key m
+yn-default n
+setup
+identify
+probe
+log on
+key m
+key L
+log off
+probe

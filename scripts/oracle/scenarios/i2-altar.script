@@ -1,0 +1,20 @@
+; i2-altar: on an altar: sacrifice
+@turns
+@want (?i)sacrifice|offer
+yn-default n
+line-default nothing
+setup
+identify
+probe
+log on
+key i
+pick a
+key \e
+key i
+pick b
+key \e
+key i
+pick c
+key \e
+log off
+probe

@@ -1,0 +1,36 @@
+; i2-gold-misc: gold and special things
+@turns
+@want Flip a coin|fake
+@cap 400
+yn-default n
+line-default nothing
+setup
+identify
+probe
+log on
+key i
+pick a
+key \e
+key i
+pick b
+key \e
+key i
+pick c
+key \e
+key i
+pick d
+key \e
+key i
+pick e
+key \e
+key i
+pick f
+key \e
+key i
+pick g
+key \e
+key i
+pick $
+key \e
+log off
+probe

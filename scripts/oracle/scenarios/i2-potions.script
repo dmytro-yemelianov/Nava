@@ -1,0 +1,41 @@
+; i2-potions: potions, scrolls, books and food
+@turns
+@want Quaff
+@cap 400
+yn-default n
+setup
+identify
+probe
+log on
+key i
+pick a
+key \e
+key i
+pick b
+key \e
+key i
+pick c
+key \e
+key i
+pick d
+key \e
+key i
+pick e
+key \e
+key i
+pick f
+key \e
+key i
+pick g
+key \e
+key i
+pick h
+key \e
+key i
+pick i
+key \e
+key i
+pick j
+key \e
+log off
+probe

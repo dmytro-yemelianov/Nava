@@ -1,0 +1,13 @@
+; i2-do-wield: wield
+@turns
+@want weapon in
+yn-default n
+setup
+identify
+probe
+log on
+key i
+pick a
+pickrow Wield
+log off
+probe

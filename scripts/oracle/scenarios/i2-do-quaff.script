@@ -1,0 +1,13 @@
+; i2-do-quaff: quaff skips the fountain
+@turns
+@want This tastes like water
+yn-default n
+setup
+identify
+probe
+log on
+key i
+pick a
+pickrow Quaff
+log off
+probe

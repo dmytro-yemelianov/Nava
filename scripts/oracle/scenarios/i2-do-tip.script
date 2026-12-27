@@ -1,0 +1,12 @@
+; i2-do-tip: tip a container
+@turns
+@want (?i)empty|spill|tip
+yn-default n
+setup
+probe
+log on
+key i
+pick a
+pickrow Tip
+log off
+probe

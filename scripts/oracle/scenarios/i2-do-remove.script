@@ -1,0 +1,18 @@
+; i2-do-remove: remove a ring from the menu
+@turns
+@want You were wearing|remove
+yn-default n
+setup
+identify
+probe
+log on
+key P
+yn a
+yn l
+key i
+pick a
+pickrow Remove
+key i
+key \e
+log off
+probe

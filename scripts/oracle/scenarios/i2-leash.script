@@ -1,0 +1,16 @@
+; i2-leash: a leashed pet's leash is told
+@turns
+@want leash.*(attached|in use)|\(attached
+yn-default n
+setup
+monset little_dog tame 1
+identify
+probe
+log on
+key a
+yn a
+yn l
+key i
+key \e
+log off
+probe

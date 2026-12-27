@@ -1,0 +1,15 @@
+; i2-m-dip: m dip skips the fountain
+@turns
+@want What do you want to dip .* into
+yn-default n
+setup
+identify
+probe
+log on
+key m
+key #
+ext dip
+yn b
+yn a
+log off
+probe

@@ -1,0 +1,21 @@
+; i2-swap: the menus with a second weapon and two-weapon
+@turns
+@want two
+yn-default n
+setup
+identify
+probe
+log on
+key w
+yn b
+key x
+key w
+yn a
+key i
+pick a
+key \e
+key i
+pick b
+key \e
+log off
+probe

@@ -1,0 +1,13 @@
+; i2-do-drop: drop
+@turns
+@want You drop an uncursed
+yn-default n
+setup
+identify
+probe
+log on
+key i
+pick a
+pickrow Drop
+log off
+probe

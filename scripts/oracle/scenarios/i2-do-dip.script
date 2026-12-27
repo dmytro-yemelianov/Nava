@@ -1,0 +1,14 @@
+; i2-do-dip: dip into the potion
+@turns
+@want What do you want to dip
+yn-default n
+setup
+identify
+probe
+log on
+key i
+pick a
+pickrow Dip
+yn b
+log off
+probe

@@ -1,0 +1,13 @@
+; i2-m-eat: m e skips the floor
+@turns
+@want What do you want to eat
+yn-default n
+setup
+identify
+probe
+log on
+key m
+key e
+yn a
+log off
+probe

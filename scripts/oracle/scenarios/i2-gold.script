@@ -1,0 +1,11 @@
+; i2-gold: $ with gold
+@turns
+@want Your wallet contains 37
+yn-default n
+setup
+identify
+probe
+log on
+key $
+log off
+probe

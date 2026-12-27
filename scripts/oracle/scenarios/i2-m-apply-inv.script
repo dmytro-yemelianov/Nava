@@ -1,0 +1,13 @@
+; i2-m-apply-inv: i takes no m prefix
+@turns
+@want The inventory command does not accept 'm' prefix
+yn-default n
+setup
+identify
+probe
+log on
+key m
+key i
+key \e
+log off
+probe
