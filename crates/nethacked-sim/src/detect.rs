@@ -116,7 +116,10 @@ impl SimulationWorld {
         let kept = saw.is_some_and(|saw| saw.object.is_some())
             || self.level.remembered_unseen.contains(&at);
         let memory = self.level.flags.hero_memory;
-        if memory && !kept && !matches!(self.glyph_at(at), Shown::Posed(_)) {
+        // C reads `levl[x][y].glyph`: a pose that a cloud hides stays too
+        let posed =
+            self.level.posed.contains_key(&at) || matches!(self.glyph_at(at), Shown::Posed(_));
+        if memory && !kept && !posed {
             let mut ground = self.ground_at(at);
             ground.engraving = false;
             let glyph = self.terrain_glyph(at);

@@ -69,6 +69,16 @@ impl SimulationWorld {
         (over && !self.mon_overrides_region(at)).then_some(region)
     }
 
+    /// The map symbol of the cloud that the map shows at `at`: over a square in sight, not
+    /// from inside an engulfer, whose stomach is all the map shows.
+    // C: display.c newsym, the branch of a visible region
+    pub(crate) fn cloud_glyph_at(&self, at: Coord) -> Option<usize> {
+        if self.level.regions.is_empty() || self.plight.uswallow || !self.cansee(at) {
+            return None;
+        }
+        self.shown_region(at).map(|region| self.cloud_sym(region))
+    }
+
     /// A monster at `at` that the hero senses, or has beside her, shows in
     /// the cloud; so does the memory of an unseen one.
     // C: display.c mon_overrides_region

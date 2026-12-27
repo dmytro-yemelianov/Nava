@@ -59,7 +59,8 @@ impl SimulationWorld {
     // C: part of look_all (pager.c)
     fn monster_in_sight(&mut self, at: Coord) -> Option<String> {
         if at == self.hero_coord() && self.canspotself() {
-            return Some(self.self_lookat());
+            let clouded = self.cloud_glyph_at(at).is_some();
+            return (!clouded).then(|| self.self_lookat());
         }
         let shown = self.glyph_at(at);
         match shown {

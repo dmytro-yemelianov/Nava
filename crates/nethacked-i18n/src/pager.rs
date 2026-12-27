@@ -11,6 +11,10 @@ use nethacked_types::Locale;
 /// What an object on the map is stuck in.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum StuckIn {
+    /// A fruit of a tree may still grow there.
+    Tree {
+        dangling: bool,
+    },
     Stone,
     Wall,
     Door,
@@ -22,6 +26,8 @@ impl StuckIn {
     /// What follows the name of the object.
     pub fn after_name(self, locale: Locale) -> &'static str {
         let (en, uk) = match self {
+            Self::Tree { dangling: true } => (" dangling in a tree", " (висить на дереві)"),
+            Self::Tree { dangling: false } => (" stuck in a tree", " (застрягло на дереві)"),
             Self::Stone => (" embedded in stone", " (у камені)"),
             Self::Wall => (" embedded in a wall", " (у стіні)"),
             Self::Door => (" embedded in a door", " (у дверях)"),

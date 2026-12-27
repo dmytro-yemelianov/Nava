@@ -16,6 +16,7 @@ use nethacked_types::{Coord, Locale, Tile};
 
 use super::describe::{Detail, Explained};
 use super::terrain::altar;
+use crate::detect::TER_MON;
 use crate::screen::{screen_of, Cell, CellKind};
 use crate::uhitm::Shown;
 use crate::world::SimulationWorld;
@@ -173,7 +174,12 @@ impl SimulationWorld {
     fn lookat(&mut self, c: Coord, cell: Cell) -> Detail {
         // `#terrain` shows the ground, whoever stands there
         let browse = self.pending_question().and_then(|q| q.browse);
-        let ground = browse.is_some_and(|view| !view.detects());
+        let ground = browse.as_ref().is_some_and(|view| !view.detects());
+        // herself, whatever the map shows over her: a cloud, a worm's tail
+        let monsters = browse.is_none_or(|view| view.ter_typ & TER_MON != 0);
+        if c == self.hero_coord() && self.canspotself() && monsters {
+            return (self.self_look(), String::new());
+        }
         if cell.kind != CellKind::Hero && !ground {
             if let Some(looked) = self.lookat_creature(c) {
                 return looked;

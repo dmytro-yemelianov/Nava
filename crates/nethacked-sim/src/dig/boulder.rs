@@ -104,6 +104,8 @@ impl SimulationWorld {
     fn steps_by_boulder(&mut self, from: Coord, events: &mut Vec<GameEvent>) -> i32 {
         let locale = self.locale;
         let oldglyph = self.glyph_at(from);
+        // C's `feel_location` draws the boulder over a cloud
+        let clouded = self.cloud_glyph_at(from).is_some();
         self.feel_location(from, events);
         if self.hero_throws_rocks() {
             let step = self.u_locomotion("step");
@@ -113,7 +115,7 @@ impl SimulationWorld {
             say(events, Messages::squeeze_by_the_boulder(over, locale));
         } else {
             say(events, Messages::boulder_in_your_way(locale));
-            if self.glyph_at(from) != oldglyph {
+            if clouded || self.glyph_at(from) != oldglyph {
                 // context.door_opened = context.move = TRUE
                 self.scheduler.hero_act(NORMAL_SPEED);
             }

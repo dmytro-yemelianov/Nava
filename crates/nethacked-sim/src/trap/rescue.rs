@@ -7,6 +7,7 @@ use nethacked_types::Coord;
 use crate::attack_state::PlnMsg;
 use crate::end::EndHow;
 use crate::events::GameEvent;
+use crate::memory::is_near;
 use crate::object_timers::ObjectTimerKind;
 use crate::world::SimulationWorld;
 
@@ -31,7 +32,10 @@ impl SimulationWorld {
     // C: pager.c ice_descr
     pub(crate) fn ice_descr(&self, at: Coord) -> &'static str {
         let probed = self.move_ctx.told.levitate_override;
-        if self.levitation() && !self.cansee(at) && !probed {
+        let here = self.hero_coord();
+        let far = !is_near(here, at, self.plight.xray_range);
+        let unseen = !self.cansee(at) && (at != here || self.levitation());
+        if (far || unseen) && !probed {
             return "ice";
         }
         match self.spot_time_left(at, ObjectTimerKind::MeltIceAway) {

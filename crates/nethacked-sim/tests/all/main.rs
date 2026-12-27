@@ -176,6 +176,7 @@ mod m8a_y3_tests;
 mod m8b_asks_tests;
 mod m8b_drop_tests;
 mod m8b_item_menu_tests;
+mod m8b_look_repairs_tests;
 mod m8b_options_tests;
 mod m8b_pack_order_tests;
 mod m8b_pickup_tests;

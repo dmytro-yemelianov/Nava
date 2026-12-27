@@ -40,10 +40,13 @@ pub(crate) enum Shown {
 }
 
 impl SimulationWorld {
-    /// What the map shows at `at` now: a monster she spots (a mimic as what
+    /// What the map shows at `at` now: a cloud, a monster she spots (a mimic as what
     /// it plays), the digit of one she is warned of, else what she remembers.
     // C: display.h glyph_at; display.c newsym, display_monster
     pub(crate) fn glyph_at(&self, at: Coord) -> Shown {
+        if let Some(cloud) = self.cloud_glyph_at(at) {
+            return Shown::Cmap(cloud);
+        }
         if let Some(mon) = self.m_at(at).filter(|&m| self.arena.actors[m].coord != at) {
             if self.wseg_shown(mon, at) {
                 return Shown::Monster(None); // a long worm's tail
