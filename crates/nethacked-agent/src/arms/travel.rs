@@ -41,6 +41,10 @@ impl AgentSession {
                 }
             }
             Command::ShiftMove(dir) => act(ActionAst::Run(dir, RunMode::Shift)),
+            // after `m` the engine asks with a menu of its own, and reads no goal
+            Command::Travel if self.menu_prefix => {
+                act(ActionAst::Travel(self.world().hero_coord()))
+            }
             Command::Travel => {
                 let at = ask_position("travel", Messages::travel_prompt(loc), answers)?;
                 act(ActionAst::Travel(at))

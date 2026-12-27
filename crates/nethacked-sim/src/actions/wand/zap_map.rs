@@ -165,6 +165,14 @@ impl SimulationWorld {
         )
     }
 
+    /// Whether `show_map_spot` drew a trap or an engraving where the map had a cloud.
+    // C: part of zap.c zap_map; detect.c show_map_spot
+    fn maps_over_a_cloud(&self, at: Coord) -> bool {
+        self.cloud_glyph_at(at).is_some()
+            && !self.level.get_tile(at).is_furniture()
+            && (self.known_trap(at).is_some() || self.engr_at(at).is_some())
+    }
+
     /// `zap_map` of probing, up, down or lateral.
     // not modelled: force_decor, the words for ice and furniture under her
     // (display, M8)
@@ -188,7 +196,7 @@ impl SimulationWorld {
         };
         let before = shown(self);
         self.show_map_spot(at, false);
-        *learn_it |= shown(self) != before;
+        *learn_it |= shown(self) != before || self.maps_over_a_cloud(at);
         let loc = self.locale;
         match self.surface_at(at) {
             // a secret door is converted into a regular door

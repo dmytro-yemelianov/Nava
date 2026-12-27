@@ -18,8 +18,8 @@ pub enum DebugLine {
     ForceGods,
     /// C `steed.c doride`.
     ForceMount,
-    /// C `steed.c mount_steed`: `true` both legs.
-    HealLegs(bool),
+    /// C `steed.c mount_steed`.
+    HealLegs,
     /// C `weapon.c enhance_weapon_skill`.
     AdvanceFreely,
     /// C `teleport.c scrolltele`.
@@ -66,8 +66,8 @@ impl DebugLine {
                 "Force the mount to succeed?",
                 "Змусити верхову тварину скоритися?",
             ),
-            Self::HealLegs(false) => ("Heal your leg?", "Зцілити вашу ногу?"),
-            Self::HealLegs(true) => ("Heal your legs?", "Зцілити ваші ноги?"),
+            // C asks the timeout for the sides, which are not in it: never "legs"
+            Self::HealLegs => ("Heal your leg?", "Зцілити вашу ногу?"),
             Self::AdvanceFreely => (
                 "Advance skills without practice?",
                 "Підвищувати вміння без практики?",

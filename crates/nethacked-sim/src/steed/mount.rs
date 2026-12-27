@@ -10,7 +10,7 @@ use nethacked_i18n::monnam::{
     a_monnam, mon_nam, monnam_cap, x_monnam, Article, SUPPRESS_HALLUCINATION, SUPPRESS_INVISIBLE,
     SUPPRESS_IT,
 };
-use nethacked_i18n::{an, DebugLine, LegWork, Messages, MountLine, SaddleLine, WoundedLeg};
+use nethacked_i18n::{an, DebugLine, LegWork, Messages, MountLine, SaddleLine};
 use nethacked_types::{Coord, MountState};
 
 use super::RIDER_ROLL;
@@ -82,9 +82,7 @@ impl SimulationWorld {
         if self.wounded_legs() {
             self.legs_in_no_shape(LegWork::Riding, false, events);
             if force {
-                let both = self.wounded_side() == WoundedLeg::Both;
-                let line = DebugLine::HealLegs(both);
-                self.debug_asks(line, DebugAsk::HealLegs { at });
+                self.debug_asks(DebugLine::HealLegs, DebugAsk::HealLegs { at });
             }
             return false;
         }

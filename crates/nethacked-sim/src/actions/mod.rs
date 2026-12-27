@@ -121,6 +121,7 @@ impl SimulationWorld {
 
         let mut start = self.begin_hero_action(&mut events);
         let action = self.redirect_action(action);
+        let action = self.travel_goal_picked(action);
         let movement_action = matches!(
             action,
             ActionAst::Move(_) | ActionAst::Run(..) | ActionAst::Travel(_) | ActionAst::Retravel

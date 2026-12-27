@@ -28,7 +28,8 @@ const EAST: Coord = Coord::new_unchecked(HERO.0 + 1, HERO.1);
 const TWO_EAST: Coord = Coord::new_unchecked(HERO.0 + 2, HERO.1);
 
 /// The traces of wave 2 that agree to their end.
-const WHOLE: [&str; 15] = [
+const WHOLE: [&str; 16] = [
+    "box-loot",
     "dig-statue",
     "box-kick",
     "fall-kick",
@@ -58,15 +59,6 @@ fn the_traces_of_wave_two_replay_up_to_their_owners() {
         }
     }
     assert!(bad.is_empty(), "{}", bad.join("\n"));
-}
-
-// C: pickup.c menu_loot, which asks the kinds before the things
-#[test]
-fn the_loot_of_a_box_stops_at_the_menu_of_kinds_that_the_engine_has_not() {
-    let r = replay_turns(&oracle::load("box-loot"));
-    let text = r.difference.map(|d| d.text).unwrap_or_default();
-    let asks = r#"C asks "Take out what type of objects?", Rust asks ["Take out what?"]"#;
-    assert_eq!((r.agreed, text.as_str()), (0, asks));
 }
 
 fn act(w: &mut SimulationWorld, action: ActionAst) -> Vec<String> {

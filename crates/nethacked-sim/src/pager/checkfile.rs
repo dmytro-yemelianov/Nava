@@ -143,9 +143,10 @@ fn tells_of_the_horde(name: &str) -> bool {
 
 impl SimulationWorld {
     /// The entries that `inp` leads to: by its alternate description (the name it was given, a
-    /// fruit's kind, or the singular), then by itself, unless that is the same one.
+    /// fruit's kind, or the singular), then by itself, unless that is the same one. `None` of a
+    /// name of which nothing is left to look up, "12", and of which C says nothing.
     // C: part of pager.c checkfile
-    fn look_up(&self, inp: &str) -> Found {
+    fn look_up(&self, inp: &str) -> Option<Found> {
         let lower = inp.to_ascii_lowercase();
         let mut base = simplified(&lower);
         let skipped = lower.len().saturating_sub(base.len());
@@ -154,7 +155,7 @@ impl SimulationWorld {
             called: None,
         };
         if base.is_empty() {
-            return found;
+            return None;
         }
         let mut alt = None;
         if let Some(at) = strstri(&base, " named ") {
@@ -194,14 +195,14 @@ impl SimulationWorld {
         found.entries = steps
             .map(|(name, entry)| InfoStep::Entry { name, entry })
             .collect();
-        found
+        Some(found)
     }
 
     /// Whether the encyclopedia has something of `obj`.
     // C: pager.c ia_checkfile
     pub(crate) fn ia_checkfile(&mut self, obj: ItemId) -> bool {
         let name = self.name_to_look_up(obj);
-        !self.look_up(&name).entries.is_empty()
+        { self.look_up(&name) }.is_some_and(|found| !found.entries.is_empty())
     }
 
     /// C `singular(otmp, xname)`, in English as the encyclopedia is.
@@ -219,7 +220,9 @@ impl SimulationWorld {
     /// `checkfile` of what the player typed or picked from her pack: the texts at once.
     // C: pager.c checkfile, chkfilUsrTyped | chkfilDontAsk
     pub(crate) fn checkfile_typed(&self, name: &str, events: &mut Vec<GameEvent>) {
-        let found = self.look_up(name);
+        let Some(found) = self.look_up(name) else {
+            return;
+        };
         if found.entries.is_empty() {
             return say(events, Messages::no_information(self.locale));
         }
@@ -237,7 +240,9 @@ impl SimulationWorld {
         again: Option<Coord>,
         events: &mut Vec<GameEvent>,
     ) -> bool {
-        let found = self.look_up(name);
+        let Some(found) = self.look_up(name) else {
+            return false;
+        };
         if verbose {
             // C has not asked about the orc, and so says nothing of it
             self.show_infos(&found.entries, events);

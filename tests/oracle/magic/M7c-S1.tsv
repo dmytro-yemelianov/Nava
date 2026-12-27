@@ -62,7 +62,7 @@ s1-mount-slip	whole	1
 s1-mount-success	whole	1
 s1-mount-trapped	whole	1
 s1-mount-wizard-force	whole	1
-s1-mount-wizard-legs	differs Message	0
+s1-mount-wizard-legs	whole	1
 s1-mount-wounded	whole	1
 s1-nymph	whole	8
 s1-pit	whole	2

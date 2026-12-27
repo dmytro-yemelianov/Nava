@@ -69,8 +69,7 @@ fn a_run_goes_to_the_end_of_the_room() {
     assert!(w.scheduler.turn > turn);
 }
 
-/// C cmd.c dotravel and dotravel_target: "Where do you want to travel to?" (none after the
-/// `m` prefix) and the walk there, which forgets the goal (hack.c findtravelpath), so
+/// C cmd.c dotravel and dotravel_target: "Where do you want to travel to?" and the walk there, which forgets the goal (hack.c findtravelpath), so
 /// `#retravel` says "No travel destination set."; a goal under her is "You are already
 /// here.".
 #[test]
@@ -83,9 +82,10 @@ fn travel_goes_to_its_goal_and_then_forgets_it() {
     assert!(run_over(&w));
     let events = w.step_player_action(ActionAst::Retravel);
     assert_eq!(lines(&events), ["No travel destination set."]);
-    let events = w.step_menu_requested(ActionAst::Travel(at(8, 6)));
-    assert_eq!(lines(&events), ["You are already here."]);
-    let events = w.step_menu_requested(ActionAst::Travel(at(20, 10)));
-    assert!(lines(&events).is_empty(), "{:?}", lines(&events));
+    let asks = "Where do you want to travel to?";
+    let events = w.step_player_action(ActionAst::Travel(at(8, 6)));
+    assert_eq!(lines(&events), [asks, "You are already here."]);
+    let events = w.step_player_action(ActionAst::Travel(at(20, 10)));
+    assert_eq!(lines(&events), [asks]);
     assert_eq!(w.hero_coord(), at(20, 10));
 }

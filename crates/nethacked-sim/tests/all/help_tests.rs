@@ -2,6 +2,8 @@
 
 use nethacked_core::Reply;
 use nethacked_data::ItemKindId as K;
+use nethacked_i18n::words::help_text;
+use nethacked_sim::options::NewGameOptions;
 use nethacked_sim::{ActionAst, GameEvent, SimulationWorld};
 use nethacked_types::Locale;
 
@@ -104,4 +106,58 @@ fn the_version_draws_only_when_it_is_first_asked_for() {
     };
     assert!(draws(&mut w));
     assert!(!draws(&mut w));
+}
+
+/// The stairs have no capital and no control key.
+// C: cmd.c reset_commands
+#[test]
+fn the_control_keys_of_the_stairs_signs_do_nothing() {
+    let mut w = pack::hero();
+    for key in ["^^", "^\\"] {
+        let told = what_does(&mut w, key);
+        assert!(told.starts_with("No such command"), "{key}: {told}");
+    }
+    for key in ["#", "?", ">", "<", "s", "^L"] {
+        let told = what_does(&mut w, key);
+        assert!(!told.starts_with("No such command"), "{key}: {told}");
+    }
+}
+
+/// The names of the options and the default in the brackets of each entry of `opthelp`.
+fn brackets(text: &str) -> Vec<(String, String)> {
+    let mut names = "";
+    let mut found = Vec::new();
+    for line in text.lines() {
+        if line.starts_with(|c: char| c.is_ascii_lowercase()) {
+            names = line.split("  ").next().unwrap();
+        }
+        let shown = line.strip_suffix(']').and_then(|l| l.rsplit_once('['));
+        if let Some((_, shown)) = shown {
+            let of = names.split(", ").map(|n| (n.into(), shown.into()));
+            found.extend(of);
+        }
+    }
+    found
+}
+
+// C: optlist.h, the defaults that opthelp puts in brackets
+#[test]
+fn the_brackets_of_the_help_are_the_defaults_of_the_game() {
+    let defaults = NewGameOptions::default();
+    for (locale, on, off) in [(Locale::En, "on", "off"), (Locale::Uk, "увімк.", "вимк.")] {
+        let text = help_text("opthelp", locale).unwrap();
+        let mut toggles = 0;
+        for (name, shown) in brackets(text) {
+            let value = defaults.value(&name).expect(&name);
+            let same = match value.as_str() {
+                "true" | "false" => {
+                    toggles += 1;
+                    shown == if value == "true" { on } else { off }
+                }
+                _ => shown == value || name == "pickup_types",
+            };
+            assert!(same, "{name}: [{shown}] and not {value}");
+        }
+        assert!(toggles > 35, "{toggles} toggles in {locale:?}");
+    }
 }

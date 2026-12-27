@@ -4,9 +4,9 @@
 use nethacked_types::Locale;
 
 use crate::body_parts::body_part_uk;
-use crate::equipment::surface_onto_uk;
 use crate::grammar::the;
 use crate::imagined::Case;
+use crate::monster_lines::surface_nom_uk;
 use crate::{an, makeplural, Messages};
 
 mod tools;
@@ -377,14 +377,15 @@ impl ItemDeed {
                 let verb = pick(*carves, "Вирізьбити напис", "Написати");
                 format!(
                     "{verb} цим: поверхня — {surface}",
-                    surface = surface_onto_uk(surface)
+                    surface = surface_nom_uk(surface)
                 )
             }
             Self::Fire {
                 launcher: Some(with),
                 many,
             } => {
-                format!("Вистрілити {} (у руках: {with})", one_of(many))
+                let this = pick(*many, "одним із них", "цим");
+                format!("Вистрілити {this} (у руках: {with})")
             }
             Self::Fire {
                 launcher: None,
@@ -425,13 +426,16 @@ impl ItemDeed {
                 coins,
                 same,
             } => {
-                let verb = pick(*shoots, "Вистрілити", "Метнути");
-                let what = match (many, coins) {
-                    (false, _) => "цю річ",
-                    (true, true) => "їх",
-                    (true, false) => "одну з цих речей",
+                // the thing that is shot is the means, the thing that is thrown the object
+                let deed = match (shoots, many, coins) {
+                    (true, false, _) => "Вистрілити цією річчю",
+                    (true, true, true) => "Вистрілити ними",
+                    (true, true, false) => "Вистрілити одним із них",
+                    (false, false, _) => "Метнути цю річ",
+                    (false, true, true) => "Метнути їх",
+                    (false, true, false) => "Метнути одну з цих речей",
                 };
-                format!("{verb} {what}{}", pick(*same, " (як і 'f')", ""))
+                format!("{deed}{}", pick(*same, " (як і 'f')", ""))
             }
             Self::WieldWeapon { stack } => {
                 let what = pick(*stack, "цю купку", "цю річ");
@@ -458,7 +462,10 @@ impl Messages {
     pub fn dip_into_word(name: &str, many: bool, locale: Locale) -> String {
         match locale {
             Locale::En => format!("dip into {}{name}", pick(many, "one of ", "")),
-            Locale::Uk => format!("занурити ({name})"),
+            Locale::Uk => {
+                let what = pick(many, "в одне з цих", "в це");
+                format!("занурити {what} ({name})")
+            }
         }
     }
 

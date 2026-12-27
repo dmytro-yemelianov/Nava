@@ -23,7 +23,7 @@ pub(super) fn not_asked(
 
 /// The questions of C that a frontend asks before it gives the engine the action, by their whole
 /// text: the agent's `confirmed` and `agreed`, its menus, and the client's two levels.
-const FRONTENDS: [&str; 18] = [
+const FRONTENDS: [&str; 17] = [
     "Are you sure you want to pray?",              // C: pray.c dopray
     "Really quit without saving?",                 // C: end.c done2
     "Kick your steed?",                            // C: dokick.c dokick
@@ -34,7 +34,6 @@ const FRONTENDS: [&str; 18] = [
     "Ordering of discoveries",                     // C: o_init.c choose_disco_sort
     "Pick up what?",                               // C: pickup.c pickup
     "What would you like to drop?",                // C: do.c menu_drop, the replay's D of coins
-    "Put in what type of objects?",                // C: pickup.c menu_loot
     "Advance skills without practice?",            // C: weapon.c enhance_weapon_skill
     "Pick a skill to advance:",                    // C: weapon.c enhance_weapon_skill
     "To what experience level do you want to be set?", // C: wizcmds.c wiz_level_change
@@ -72,6 +71,21 @@ fn of_the_frontend(q: &str) -> bool {
         || FRONTENDS.contains(&q)
 }
 
+/// The kinds of objects, which the frontend asks for once the engine has asked what to do with
+/// the container.
+// C: pickup.c menu_loot
+fn kinds_of_loot(q: &str) -> bool {
+    [
+        "Put in what type of objects?",
+        "Take out what type of objects?",
+    ]
+    .contains(&q)
+}
+
+fn of_a_container(q: &str) -> bool {
+    q.contains("Do what with ") || q == "Take out what?" || q == "Put in what?"
+}
+
 /// The line that she engraves, which the frontend asks for.
 // C: engrave.c doengrave
 fn engraving_text(q: &str) -> bool {
@@ -103,6 +117,8 @@ fn missing(asked: &[String], ours: &[String], one_dungeon: bool) -> Option<Strin
             None if ["", "What do you want to do?"].contains(&last) && of_the_frontend(c) => {}
             // C: engrave.c doengrave, "add to the current engraving?" comes first
             None if last.starts_with("Do you want to add to ") && engraving_text(c) => {}
+            // C: pickup.c use_container, "Do what with it?" comes first, or the other half
+            None if kinds_of_loot(c) && of_a_container(last) => {}
             None => return Some(format!("C asks {c:?}, Rust asks {:?}", &ours[next..])),
         }
     }
@@ -145,6 +161,15 @@ mod tests {
         assert!(!differs(&[zap, "Die?"], &["Die?"]));
         assert!(differs(&["Die?", zap], &["Die?"]));
         assert!(differs(&["Call a scroll labeled ZELGO MER:"], &[]));
+        let (what, kinds) = (
+            "Your sack is empty.  Do what with it?",
+            "Put in what type of objects?",
+        );
+        assert!(!differs(
+            &[what, kinds, "Put in what?"],
+            &[what, "Put in what?"]
+        ));
+        assert!(differs(&["Die?", kinds], &["Die?"]));
         let (menu, spell) = ("What do you want to do?", "Choose which spell to cast");
         assert!(!differs(&[menu, spell], &[menu]));
     }

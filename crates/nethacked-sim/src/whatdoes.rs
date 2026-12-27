@@ -39,16 +39,21 @@ fn movement(key: u8) -> Option<String> {
             (letter.to_ascii_uppercase(), "run"),
             (letter & 0x1f, "rush"),
         ];
-        let gait = keys.iter().find(|k| k.0 == key)?.1;
-        Some(match letter {
-            b'>' => "down".to_string(),
-            b'<' => "up".to_string(),
-            _ => format!("{gait}{}", format!("{way:?}").to_lowercase()),
-        })
+        match letter {
+            // C binds the capital and the control key of the eight ways alone
+            b'>' => (key == letter).then(|| "down".to_string()),
+            b'<' => (key == letter).then(|| "up".to_string()),
+            _ => {
+                let gait = keys.iter().find(|k| k.0 == key)?.1;
+                Some(format!("{gait}{}", format!("{way:?}").to_lowercase()))
+            }
+        }
     })
 }
 
 /// The command `key` is bound to.
+// Decided (GR36-24): `&` tells of the shell, suspend, redraw and perminv as C does, though this
+// game has none of them; the recorded scenes of `&` hold these lines.
 // C: cmd.c cmdbind_get
 fn bound(key: u8) -> Option<&'static ExtCommand> {
     let named = |name: &str| EXT_COMMANDS.iter().find(|c| c.name == name);

@@ -2,7 +2,7 @@
 //! `do_run_<dir>`, `do_rush_<dir>`, `do_rush`, `do_run`, `dotravel`, `dotravel_target`,
 //! and the step `rhack` gives a movement command.
 
-use nethacked_core::{ActionAst, RunMode};
+use nethacked_core::{ActionAst, Reply, RunMode};
 use nethacked_i18n::Messages;
 use nethacked_types::{Coord, COLNO};
 
@@ -10,6 +10,7 @@ use super::UDir;
 use crate::events::GameEvent;
 use crate::monmove::flags::nodiag;
 use crate::monmove::isok;
+use crate::question::{AskQuestion, PendingQuestion, Then};
 use crate::world::{say, SimulationWorld};
 use crate::worm::segs::C_DIRS;
 
@@ -142,17 +143,44 @@ impl SimulationWorld {
 
     /// C `dotravel`: "Where do you want to travel to?", and the goal the cursor gave
     /// (`at`) is C's `iflags.travelcc` and `u.tx`, `u.ty`.
-    /// The goal comes with the command, chosen by the frontend's cursor.
-    // not modelled: `getpos_menu` after the `m` prefix, a menu of what
-    // `gather_locs_interesting` finds in view (M8, L2)
+    /// The goal comes with the command, chosen by the frontend's cursor; after the `m`
+    /// prefix a menu asks for it, and `at` is not read.
     // C: cmd.c dotravel
     fn dotravel(&mut self, at: Coord, u: &mut UDir, events: &mut Vec<GameEvent>) {
-        if !u.menu_requested {
-            say(events, Messages::travel_prompt(self.locale));
+        if u.menu_requested {
+            self.reset_cmd_vars(); // C rhack after ECMD_OK, if she picks none
+            return self.getpos_menu(events);
         }
+        say(events, Messages::travel_prompt(self.locale));
+        self.set_travel_goal(at);
+        self.dotravel_target(u, events);
+    }
+
+    fn set_travel_goal(&mut self, at: Coord) {
         self.move_ctx.travelcc = (at.x as i16, at.y as i16);
         (self.hero_rooms.tx, self.hero_rooms.ty) = (at.x as i16, at.y as i16);
-        self.dotravel_target(u, events);
+    }
+
+    /// The answer to the menu of goals: with a pick it is `dotravel_target`, whose way and
+    /// moves are those of any travel. Every other action stays as it is.
+    // C: part of cmd.c dotravel
+    pub(crate) fn travel_goal_picked(&mut self, action: ActionAst) -> ActionAst {
+        let Some(PendingQuestion::Ask(AskQuestion {
+            then: Then::TravelGoal { goals },
+            ..
+        })) = &self.pending
+        else {
+            return action;
+        };
+        let ActionAst::Answer(Reply::Picks(picks)) = &action else {
+            return action;
+        };
+        let Some(&goal) = picks.first().and_then(|&(row, _)| goals.get(row)) else {
+            return action;
+        };
+        self.pending = None;
+        self.set_travel_goal(goal);
+        ActionAst::Retravel
     }
 
     /// C `dotravel_target`: travel to `iflags.travelcc` ("No travel destination set." with
