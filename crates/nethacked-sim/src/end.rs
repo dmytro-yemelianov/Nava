@@ -289,6 +289,8 @@ impl SimulationWorld {
     /// lets a worn amulet of life saving save the hero (`savelife`), and
     /// otherwise ends the game with `really_done`'s score. Does nothing once
     /// the game has ended.
+    // decided: C goes on with "You are a very tricky wizard, it seems." in the debug mode, and
+    // logs a trickery's reason: bones in the debug mode, C's developers
     pub fn end_game(&mut self, how: EndHow, killer: Killer) -> Vec<GameEvent> {
         let mut events = Vec::new();
         if self.ending.game.is_some() {

@@ -32,6 +32,7 @@ impl SimulationWorld {
         // each `u_on_newpos` on the way here, that of a bubble which took her along too, set
         // `u.ux0`: C's `u.uz0` was still the level she left
         self.plight.set_u0(self.hero_coord());
+        self.carry.goto.arriving = false;
         self.see_monsters(events); // docrt
         self.maybe_lvltport_feedback(events);
         self.deliver_splev_message(events); // a special level's own
@@ -83,7 +84,6 @@ impl SimulationWorld {
 
     /// She comes to Gehennom from outside it: the Valley's lines. That she has been past the
     /// Valley (C `u.uevent.gehennom_entered`) is `dunlev_ureached` of Gehennom.
-    // not modelled: a bones level's `familiar_level_msg` (M8c)
     // C: do.c goto_level
     fn enters_gehennom(&mut self, left: &Left, events: &mut Vec<GameEvent>) {
         if self.in_hell(left.uz0) || !self.at_level(self.dungeon.topology.valley_level) {

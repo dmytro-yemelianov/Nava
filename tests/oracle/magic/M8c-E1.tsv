@@ -4,47 +4,47 @@ a2-end-disclose-n	whole	1
 a2-end-disclose-q	whole	1
 a2-end-disclose-y	whole	1
 en-ascend	whole	2
-en-bag	stub can_make_bones	1
-en-cat	stub can_make_bones	2
-en-die-pet	stub can_make_bones	1
-en-disclose-n	stub can_make_bones	1
-en-esc-first	stub can_make_bones	1
+en-bag	whole	2
+en-cat	whole	3
+en-die-pet	whole	2
+en-disclose-n	whole	2
+en-esc-first	differs Message	1
 en-escape	whole	2
 en-escape-fake	whole	2
 en-escape-stop	whole	2
 en-genocide-self	whole	2
-en-ghost-jackal	stub can_make_bones	3
-en-gold	stub can_make_bones	1
-en-lava	stub can_make_bones	1
-en-leash	stub can_make_bones	1
-en-lifesave	stub can_make_bones	3
-en-no-tombstone	stub can_make_bones	1
-en-prefix-minus	stub can_make_bones	1
-en-prefix-mixed	stub can_make_bones	1
-en-prefix-no	stub can_make_bones	1
-en-prefix-none	stub can_make_bones	1
-en-prefix-plus	stub can_make_bones	1
-en-prefix-yes	stub can_make_bones	1
-en-punished	stub can_make_bones	1
-en-q-attributes	stub can_make_bones	1
-en-q-conduct	stub can_make_bones	1
-en-q-genocided	stub can_make_bones	1
-en-q-overview	stub can_make_bones	1
-en-q-possessions	stub can_make_bones	1
-en-q-vanquished	stub can_make_bones	1
+en-ghost-jackal	whole	4
+en-gold	whole	2
+en-lava	whole	2
+en-leash	whole	2
+en-lifesave	whole	4
+en-no-tombstone	whole	2
+en-prefix-minus	whole	2
+en-prefix-mixed	whole	2
+en-prefix-no	whole	2
+en-prefix-none	whole	2
+en-prefix-plus	whole	2
+en-prefix-yes	whole	2
+en-punished	whole	2
+en-q-attributes	whole	2
+en-q-conduct	whole	2
+en-q-genocided	whole	2
+en-q-overview	whole	2
+en-q-possessions	whole	2
+en-q-vanquished	whole	2
 en-quit-later	whole	5
 en-quit-no	whole	43
 en-quit-paranoid	whole	2
 en-quit-paranoid-no	whole	43
 en-quit-turn1	whole	1
-en-rise-ghoul	stub can_make_bones	3
-en-rise-mummy	stub can_make_bones	2
-en-rise-vampire	stub can_make_bones	35
-en-rise-wraith	stub can_make_bones	2
-en-rise-zombie	stub can_make_bones	3
-en-shop	stub can_make_bones	9
-en-slime	stub can_make_bones	7
-en-starve	stub can_make_bones	1
-en-steed	stub can_make_bones	1
-en-stone	stub can_make_bones	1
-en-water	stub can_make_bones	1
+en-rise-ghoul	whole	4
+en-rise-mummy	whole	3
+en-rise-vampire	whole	36
+en-rise-wraith	whole	3
+en-rise-zombie	whole	4
+en-shop	whole	10
+en-slime	whole	8
+en-starve	whole	2
+en-steed	whole	2
+en-stone	whole	2
+en-water	whole	2

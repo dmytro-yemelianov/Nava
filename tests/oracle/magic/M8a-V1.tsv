@@ -13,7 +13,7 @@ v1-book-dead	whole	1
 v1-book-fire	whole	1
 v1-boulder-lava	whole	2
 v1-charge	whole	2
-v1-choke	stub can_make_bones	5
+v1-choke	differs Draw	5
 v1-confuse	whole	3
 v1-confuse-blessed	whole	3
 v1-confuse-conf	whole	3
@@ -37,7 +37,7 @@ v1-hit-by-acid	whole	26
 v1-jump-lava	whole	4
 v1-kick-water	whole	2
 v1-lava-book	whole	3
-v1-lava-die	stub can_make_bones	0
+v1-lava-die	whole	1
 v1-lava-predicament	whole	3
 v1-lava-sink-fr	whole	8
 v1-look-liquids	differs Message	4

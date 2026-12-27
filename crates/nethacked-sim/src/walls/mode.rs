@@ -35,6 +35,7 @@ fn made(sq: &SqRoom) -> bool {
     let bare = SqRoom {
         seenv: 0,
         wall_mode: 0,
+        waslit: false,
         ..*sq
     };
     bare != SqRoom::default()

@@ -5,7 +5,7 @@ use std::collections::HashSet;
 
 use nethacked_arena::{ActorId, ActorSex, MApType};
 use nethacked_data::{ItemKindId as K, MonsterSpeciesId, ObjIdx};
-use nethacked_dungeon::Shown;
+use nethacked_dungeon::{Posed, Shown};
 use nethacked_types::Coord;
 
 use crate::world::SimulationWorld;
@@ -25,14 +25,11 @@ impl SimulationWorld {
     /// The map as a hallucinating hero sees it: every monster, warning and
     /// object in sight takes another look. Traps keep theirs. `seen` and
     /// `spotted` are of [`Self::compute_perception`].
-    // not modelled: the imagined object that stays on a square she no longer
-    // sees (M8c)
     // C: allmain.c moveloop_core; display.c see_monsters, see_objects,
     // see_traps, swallowed
     pub(super) fn imagine_the_map(&mut self, seen: &HashSet<Coord>, spotted: &HashSet<ActorId>) {
         self.level.shown.clear();
         if !self.hallucination() {
-            // not modelled: what she imagined stays on a square out of sight (M8c)
             self.level.imagined_objects.clear();
             return;
         }
@@ -47,6 +44,11 @@ impl SimulationWorld {
         piles.sort_by_key(|c| (c.y, c.x));
         for at in piles {
             let looks = self.imagined_object(at);
+            let remembered = match looks {
+                Shown::Object { .. } => looks,
+                _ => self.any_object(), // a statue is remembered as an object
+            };
+            self.remember_imagined(at, remembered);
             self.level.show(at, Some(looks));
         }
         for (at, _) in self.warnings() {
@@ -129,10 +131,29 @@ impl SimulationWorld {
             _ => self.any_object(),
         };
         self.level.imagined_objects.insert(at, remembered);
+        self.remember_imagined(at, remembered);
         if self.disguise_shown(mon).is_none() {
             looks = self.imagined_species_of(mon); // sensed
         }
         looks
+    }
+
+    /// What she imagined stays on a square that she no longer sees.
+    // C: display.c map_object
+    fn remember_imagined(&mut self, at: Coord, looks: Shown) {
+        let Shown::Object { otyp, corpsenm } = looks else {
+            return;
+        };
+        if !self.level.flags.hero_memory {
+            return;
+        }
+        let glyph = self.otyp_glyph(otyp);
+        let posed = Posed::Object { otyp, corpsenm };
+        self.level.remember(at, glyph, Some(posed));
+        let mut saw = self.seen_pose(otyp, corpsenm);
+        let seen = self.level.last_seen.entry(at).or_default();
+        saw.pile = seen.object.as_ref().is_some_and(|o| o.pile);
+        seen.object = Some(saw);
     }
 
     /// Any species, of the gender of `mon`.

@@ -50,7 +50,7 @@ v2-trap-rolling	whole	4
 v2-trap-rolling-seen	whole	9
 v2-trap-squeaky	whole	4
 v2-trap-squeaky-seen	whole	9
-v2-trap-statue	stub can_make_bones	2
+v2-trap-statue	whole	3
 v2-trap-statue-seen	differs Message	8
 v2-trap-web	whole	4
 v2-trap-web-seen	whole	9

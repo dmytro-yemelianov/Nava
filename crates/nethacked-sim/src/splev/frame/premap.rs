@@ -28,6 +28,7 @@ impl SimulationWorld {
                     continue;
                 }
                 self.level.set_seenv(c, SVALL);
+                self.level.set_waslit(c, true);
                 if matches!(self.level.get_tile(c), Tile::SecretDoor { .. }) {
                     // the door's mask is C's `wall_info`
                     self.level.set_wall_info(c, 0);
@@ -35,7 +36,6 @@ impl SimulationWorld {
                     self.level.set_tile(c, Tile::SecretDoor { locked, trapped });
                 }
                 if remembers {
-                    // C's `waslit`
                     let mut ground = self.ground_at(c);
                     ground.lit = true;
                     self.remember_ground(c, self.terrain_glyph(c), ground);

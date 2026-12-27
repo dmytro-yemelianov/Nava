@@ -2,6 +2,7 @@
 //! clock: the host gives the time, as it gives the seed, and the save keeps
 //! it. A world without one is at noon of a day with no moon to speak of.
 
+use nethacked_core::inventory::EncumbranceTier;
 use nethacked_i18n::Messages;
 use serde::{Deserialize, Serialize};
 
@@ -51,11 +52,19 @@ fn civil(days: i64) -> (i64, i64, i64) {
     (year, month, doy - (153 * mp + 2) / 5 + 1)
 }
 
-/// The date of the local time `now` as C's `yyyymmddhhmmss` cut to its day: 20261227.
+/// The date of the local time `now` as a number: 20261227.
 // C: calendar.c yyyymmdd
 pub fn yyyymmdd(now: i64) -> i64 {
     let (year, month, mday) = civil(now.div_euclid(DAY));
     year * 10_000 + month * 100 + mday
+}
+
+/// C `yyyymmddhhmmss(date)`: the local time `now` as fourteen digits.
+// C: calendar.c yyyymmddhhmmss
+pub fn yyyymmddhhmmss(now: i64) -> String {
+    let secs = now.rem_euclid(DAY);
+    let (hour, min, sec) = (secs / 3600, secs / 60 % 60, secs % 60);
+    format!("{:08}{hour:02}{min:02}{sec:02}", yyyymmdd(now))
 }
 
 /// The day of the year, 0 for 1 January (C `tm_yday`).
@@ -130,6 +139,7 @@ impl SimulationWorld {
     // C: allmain.c moveloop_preamble; save.c dosave0
     pub fn start_session(&mut self, now: i64) -> Vec<GameEvent> {
         let mut events = Vec::new();
+        let new_game = self.moveloop.new_game;
         self.first_look(&mut events);
         if self.clock.full_moon() {
             self.change_luck(-1);
@@ -151,7 +161,21 @@ impl SimulationWorld {
             self.change_luck(-1);
         }
         events.append(&mut self.move_ctx.told.start); // the pickup of a new game
+        match new_game {
+            true => self.maybe_do_tutorial(&mut events),
+            false => self.resume_play(&mut events),
+        }
         events
+    }
+
+    /// A restored game goes on: the engraving under her, the damage of the shops, her burden,
+    /// which C has forgotten to have told.
+    // C: allmain.c moveloop_preamble
+    fn resume_play(&mut self, events: &mut Vec<GameEvent>) {
+        self.read_engr_at(self.hero_coord(), events);
+        self.fix_shop_damage(events);
+        self.progress.last_reported_encumbrance = EncumbranceTier::Unencumbered;
+        self.encumber_msg(events);
     }
 
     /// C `ld()`: 29 February, by the host's date now.

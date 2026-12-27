@@ -164,13 +164,14 @@ impl Explained {
 
     /// Object classes after C's `ILLEGAL_OBJECT`. True if venom was skipped on the
     /// map: C adds it back at the end if little else fits.
-    // not modelled: a statue in the letter of its monster (M8c)
     fn objects(&mut self, w: &SimulationWorld) -> bool {
         let (sym, looked, mut venom) = (self.sym, self.looked, false);
         let statue = looked.is_some_and(|(at, _)| w.shows_a_statue(at));
         // C: the level's symbols for a square, the default ones for a typed one
         let shown = OBJECT_CLASS_SYMS.iter().skip(1);
         for o in shown.filter(|o| match (looked, o.class) {
+            // a statue is shown as the monster it depicts
+            (Some(_), ItemClass::Rock) if statue => true,
             (Some(_), class) => w.class_symbol(class) == sym,
             (None, ItemClass::Rock) => w.options.boulder.unwrap_or(o.symbol) == sym,
             (None, _) => o.symbol == sym,
@@ -189,8 +190,10 @@ impl Explained {
     /// The mark of an unseen monster, and the squares never seen.
     fn unseen(&mut self, w: &SimulationWorld) {
         if self.sym == 'I' {
-            // not modelled: clairvoyance under way, which shows no mark of its own (M8c)
-            let mark = match w.blind() {
+            // C: active clairvoyance (EDetect_monsters & I_SPECIAL)
+            let browse = self.terrainmode;
+            let detects = browse & TER_DETECT != 0 && browse & (TER_MAP | TER_MON) != 0;
+            let mark = match detects || w.blind() {
                 true => "unseen creature",
                 false => "remembered, unseen, creature",
             };
@@ -353,7 +356,7 @@ fn is_swallow_sym(c: char) -> bool {
 impl SimulationWorld {
     /// C `Underwater && !Is_waterlevel(&u.uz)`.
     // C: part of pager.c do_screen_description
-    pub(super) fn submerged(&self) -> bool {
+    pub fn submerged(&self) -> bool {
         self.plight.uinwater && !self.is_waterlevel()
     }
 

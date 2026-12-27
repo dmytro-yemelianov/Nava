@@ -27,8 +27,6 @@ impl SimulationWorld {
     /// hider may hide when they were more than `rnd(10)`. Each remembers the
     /// turn the level was stored (`update_mlstmv`), C's `omoves`. The hero
     /// sees nothing of the level yet (do.c `vision_recalc(2)`).
-    // not modelled: the bones of another game (`ghostly`), with `deltrap` of
-    // their dangling portals and the stairs `mazexy` places below Medusa (M8)
     // C: restore.c getlev
     pub(crate) fn catch_up_restored(&mut self, restored: impl Iterator<Item = ActorId>) {
         let restored: HashSet<ActorId> = restored.collect();

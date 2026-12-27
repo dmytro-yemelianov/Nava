@@ -1,15 +1,19 @@
 //! The tutorial: what it puts aside, the callbacks of its script and its two questions.
-//! Card T1 ports `ask_do_tutorial`, `maybe_do_tutorial` and nhlua.c's part.
+//! What `nh.gamestate` moves is in `aside`.
 
+mod aside;
+
+use crate::carry_over::utotype;
 use crate::events::GameEvent;
-use crate::obj_classes::ObjClasses;
 use crate::question::{AskForm, QuestionRow, Said, Then};
+use crate::whatdoes::cmd_from_ecname;
+use crate::wish::Wished;
 use crate::world::{say, SimulationWorld};
 use nethacked_arena::{ActorRecord, ItemId};
-use nethacked_data::MonsterSpeciesId;
+use nethacked_data::{MonsterSpeciesId, ObjIdx};
 use nethacked_i18n::Messages;
 use serde::{Deserialize, Serialize};
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 
 /// C `NHCB_*` (hack.h): when a script's callback runs.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
@@ -20,11 +24,25 @@ pub enum Nhcb {
     EndTurn,
 }
 
+impl Nhcb {
+    /// The one of the name.
+    // C: nhlua.c nhcb_name
+    fn of(hook: &str) -> Option<Self> {
+        Some(match hook {
+            "cmd_before" => Self::CmdBefore,
+            "level_enter" => Self::LvlEnter,
+            "level_leave" => Self::LvlLeave,
+            "end_turn" => Self::EndTurn,
+            _ => return None,
+        })
+    }
+}
+
 /// One callback a script registered: when, and the Lua function's name.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Callback {
     pub when: Nhcb,
-    pub name: String,
+    pub func: String,
 }
 
 /// C `gg.gmst_*`: what `nh.gamestate` puts aside on the way in and gives back on the way out.
@@ -32,17 +50,21 @@ pub struct Callback {
 pub struct PutAside {
     /// C `gmst_moves`.
     pub moves: u64,
-    /// C `gmst_invent`: the pack, each with the bits of what was worn.
+    /// C `gmst_invent`: the pack in the order it is given back, each with the bits of what
+    /// was worn; the things are on no list meanwhile.
     pub pack: Vec<(ItemId, u32)>,
+    /// The `$` stack of `gmst_invent`: how much, and its `o_id`.
+    pub gold: (u32, Option<u32>),
     pub hero: HeroAside,
-    /// C `gmst_disco` and the types' given names.
-    pub discoveries: ObjClasses,
+    /// C `gmst_disco`: each class's discoveries. C keeps no more of `objects[]`.
+    pub discoveries: Vec<Vec<ObjIdx>>,
     pub vitals: Vitals,
     /// C `gmst_spl_book`.
-    pub spells: crate::spell::HeroSpells,
+    pub spells: Vec<crate::spell::Spell>,
 }
 
-/// What of C `gmst_ubak` (`struct u`) the engine keeps in fields.
+/// C `gmst_ubak` (`struct u`), as the engine keeps it in fields. Her hunger is not here: she
+/// comes back as sated as a new hero (`init_uhunger`).
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct HeroAside {
     pub actor: ActorRecord,
@@ -50,11 +72,24 @@ pub struct HeroAside {
     pub props: crate::props::HeroProps,
     pub conducts: nethacked_types::ConductTracker,
     pub gods: crate::gods::HeroGods,
+    pub plight: crate::sight::HeroPlight,
+    pub ball_chain: crate::ball::BallChain,
+    pub rooms: crate::world::HeroRooms,
+    /// Of this the parts that are of `struct u` come back.
+    pub progress: crate::progress::HeroProgress,
     pub luck: i32,
-    pub nutrition: i32,
-    pub hunger: nethacked_core::HungerState,
+    /// C `u.ualign.record` and `u.ublessed`.
+    pub alignment_record: i32,
+    pub ublessed: i32,
+    /// C `u.umovement`.
+    pub umovement: u32,
     pub pw: u32,
     pub max_pw: u32,
+    /// C `u.usptime` and `u.uspmtime`.
+    pub spell_protection: (u8, u8),
+    pub umoney0: u32,
+    pub umortality: u32,
+    pub ugrave_arise: crate::end::GraveArise,
 }
 
 /// C `gmst_mvitals` (`svm.mvitals`).
@@ -63,6 +98,7 @@ pub struct Vitals {
     pub born: BTreeMap<MonsterSpeciesId, u8>,
     pub flags: BTreeMap<MonsterSpeciesId, u8>,
     pub died: BTreeMap<MonsterSpeciesId, u8>,
+    pub photographed: BTreeSet<MonsterSpeciesId>,
 }
 
 /// The tutorial's part of the game. It is saved, a decided difference: C disables saving
@@ -79,6 +115,10 @@ pub struct TutorialState {
     /// C `iflags.nofollowers`: the level change leaves her pets.
     #[serde(skip)]
     pub nofollowers: bool,
+    /// The host answers questions, so a new game may ask "Do you want a tutorial?"
+    /// ([`crate::options::NewGameOptions::asks_tutorial`]).
+    #[serde(skip)]
+    pub asks: bool,
 }
 
 impl SimulationWorld {
@@ -102,17 +142,44 @@ impl SimulationWorld {
 
     /// The answer of [`Self::ask_tutorial`]: asked again until she picks or leaves.
     // C: options.c ask_do_tutorial
-    pub(crate) fn tutorial_answered(&mut self, said: Said) {
+    pub(crate) fn tutorial_answered(&mut self, said: Said, events: &mut Vec<GameEvent>) {
         match said {
             Said::Picks(picks) if picks.is_empty() => self.ask_tutorial(true),
-            Said::Picks(picks) => self.enter_tutorial(picks[0].0 == 0),
-            _ => self.enter_tutorial(false),
+            Said::Picks(picks) if picks[0].0 == 0 => self.enter_tutorial(events),
+            _ => {}
         }
     }
 
-    /// What `maybe_do_tutorial` does with a yes: card T1.
+    /// Before the first command of a new game. She is asked unless the option was set, and
+    /// only by a host that can answer.
+    // C: allmain.c maybe_do_tutorial; options.c ask_do_tutorial
+    pub(crate) fn maybe_do_tutorial(&mut self, events: &mut Vec<GameEvent>) {
+        let asks = std::mem::take(&mut self.progress.tutorial.asks);
+        if self.find_level("tut-1").is_none() {
+            return;
+        }
+        match self.options.tutorial_set {
+            true if self.options.tutorial => self.enter_tutorial(events),
+            false if asks => self.ask_tutorial(false),
+            _ => {}
+        }
+    }
+
+    /// Into the tutorial, without her pet.
     // C: allmain.c maybe_do_tutorial
-    fn enter_tutorial(&mut self, _yes: bool) {}
+    fn enter_tutorial(&mut self, events: &mut Vec<GameEvent>) {
+        let Some(tut) = self.find_level("tut-1").map(|sp| sp.dlevel) else {
+            return;
+        };
+        let uz = self.u_uz();
+        self.progress.tutorial.came_from = Some((uz.dnum, uz.dlevel));
+        self.progress.tutorial.nofollowers = true;
+        let line = Messages::entering_tutorial(self.locale);
+        self.schedule_goto((tut.dnum, tut.dlevel), 0, Some(line), None);
+        self.deferred_goto(events);
+        self.look_round(events);
+        self.progress.tutorial.nofollowers = false;
+    }
 
     /// Whether a quit first asks "Switch from the tutorial back to regular play?".
     // C: part of `done2` (end.c)
@@ -125,25 +192,78 @@ impl SimulationWorld {
     pub(crate) fn abandon_tutorial(&mut self, events: &mut Vec<GameEvent>) {
         if let Some(back) = self.progress.tutorial.came_from {
             let line = Messages::resuming_play(self.locale);
-            self.schedule_goto(back, crate::carry_over::utotype::ATSTAIRS, Some(line), None);
+            self.schedule_goto(back, utotype::ATSTAIRS, Some(line), None);
         } else {
             say(events, Messages::resuming_play(self.locale));
         }
     }
 
-    /// C `nhl_callback`: registers or removes a callback. Card T1.
-    pub(crate) fn nhl_callback(&mut self) {
-        self.entered_stub("nhl_callback");
+    /// C `nhl_callback`: the script's function `name` is to run at `when`, or, with `rm`, no
+    /// more. An unknown `when` does nothing.
+    // C: nhlua.c nhl_callback; dat/nhcore.lua nh_callback_set, nh_callback_rm
+    pub(crate) fn nhl_callback(&mut self, when: &str, name: &str, rm: bool) {
+        let Some(when) = Nhcb::of(when) else {
+            return;
+        };
+        let callbacks = &mut self.progress.tutorial.callbacks;
+        callbacks.retain(|c| (c.when, c.func.as_str()) != (when, name));
+        if !rm {
+            let func = name.into();
+            callbacks.push(Callback { when, func });
+        }
     }
 
-    /// C `nhl_gamestate`: puts the game aside or back. Card T1.
-    pub(crate) fn nhl_gamestate(&mut self) {
-        self.entered_stub("nhl_gamestate");
+    /// Runs the functions registered for `when`. The game's own scripts register two, the
+    /// tutorial's, which are here: C's Lua state of the whole game (`gl.luacore`) has no other.
+    // decided: C has `tutorial_cmd_before`, which refuses only `save`: the engine saves in the
+    // tutorial, what is put aside with the game (a frontend's page may be closed at any time)
+    // C: dat/nhcore.lua nh_callback_run
+    pub(crate) fn nh_callback_run(&mut self, when: Nhcb, events: &mut Vec<GameEvent>) {
+        let callbacks = &self.progress.tutorial.callbacks;
+        let turns = |c: &Callback| c.when == when && c.func == "tutorial_turn";
+        if callbacks.iter().any(turns) {
+            self.tutorial_turn(events);
+        }
     }
 
-    /// C `tutorial(entering)`: the way into and out of the branch. Card T1.
-    // C: nhlua.c tutorial
-    pub(crate) fn tutorial(&mut self, _entering: bool) {
-        self.entered_stub("tutorial");
+    /// The command is over: the level change that it scheduled, then the scripts of the turn's
+    /// end. The movement that the way out of the tutorial gives back pays for the command:
+    /// `start` is what she had before it.
+    // C: part of allmain.c moveloop_core
+    pub(crate) fn after_rhack(&mut self, start: &mut (u32, u64, u32), events: &mut Vec<GameEvent>) {
+        let there = self.progress.tutorial.aside.is_some();
+        let spent = start.0.saturating_sub(self.scheduler.hero_energy);
+        self.goto_if_scheduled(events);
+        if there && self.progress.tutorial.aside.is_none() {
+            let now = &mut self.scheduler;
+            *start = (now.hero_energy, now.turn, now.hero_speed);
+            now.hero_energy = now.hero_energy.saturating_sub(spent);
+        }
+        self.nh_callback_run(Nhcb::EndTurn, events);
+    }
+
+    /// `tutorial_turn` and its one event: a hungry hero is given a ration and told to eat.
+    // C: dat/nhlib.lua tutorial_turn
+    fn tutorial_turn(&mut self, events: &mut Vec<GameEvent>) {
+        if self.progress.tutorial.ration_given || self.player_nutrition >= 148 {
+            return;
+        }
+        // typed: the words of dat/nhlib.lua's `obj.new`
+        if let Wished::Object(obj) = self.readobjnam(Some("blessed food ration"), self.wizard()) {
+            self.place_object_with(obj, self.hero_coord(), events);
+        }
+        say(events, Messages::tutorial_hungry(self.locale));
+        let key = cmd_from_ecname("eat");
+        say(events, &Messages::tutorial_eat(&key, self.locale));
+        self.progress.tutorial.ration_given = true;
+    }
+
+    /// C `tutorial(entering)`, which runs dat/nhlib.lua's `tutorial_enter` or
+    /// `tutorial_leave`. After the way out there is none back in: its levels are gone.
+    // C: nhlua.c tutorial; dat/nhlib.lua tutorial_enter, tutorial_leave
+    pub(crate) fn tutorial(&mut self, entering: bool, events: &mut Vec<GameEvent>) {
+        self.nhl_callback("cmd_before", "tutorial_cmd_before", !entering);
+        self.nhl_callback("end_turn", "tutorial_turn", !entering);
+        self.nhl_gamestate(!entering, events);
     }
 }

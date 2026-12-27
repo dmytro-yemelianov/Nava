@@ -189,8 +189,6 @@ impl SimulationWorld {
 
     /// C `map_object` of an object that is none: a coin for a monster's gold,
     /// what a mimic plays, what a false detection shows.
-    // not modelled: `quan`, and the map while she looks about, which has no
-    // object to show (display, M8)
     // C: display.c map_object
     pub(super) fn map_fake_object(
         &mut self,

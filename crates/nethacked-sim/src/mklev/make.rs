@@ -9,6 +9,7 @@ use crate::attributes::Attr;
 use crate::dungeon::Branch;
 use crate::events::GameEvent;
 use crate::splev::lua::State;
+use crate::tutorial::Nhcb;
 use crate::world::MklevGlobals;
 use crate::world::SimulationWorld;
 
@@ -35,10 +36,9 @@ impl SimulationWorld {
     // C: mklev.c mklev
     pub fn mklev(&mut self, events: &mut Vec<GameEvent>) {
         self.init_mapseen(self.u_uz());
-        // C's getbones draws rn2(3), then finds no bones file
-        // not modelled: getlev's deltrap of a portal without its branch, on a bones level (M8)
-        // not modelled: getbones, the bones of another game (M8)
-        let _ = self.rn2(3);
+        if self.getbones(events) {
+            return;
+        }
         self.in_mklev = true;
         self.makelevel(events);
         self.level_finalize_topology();
@@ -47,7 +47,6 @@ impl SimulationWorld {
     /// C `makelevel()`: the special level at this place, a dungeon's own or filling level, a
     /// maze, or else the ordinary level of rooms and corridors; then what fills each special
     /// room, and what the themed rooms left to do.
-    // not modelled: the level's Lua callback, nh.callback("enter_level") of the tutorial (M8)
     // C: mklev.c makelevel
     fn makelevel(&mut self, events: &mut Vec<GameEvent>) {
         self.oinit();
@@ -63,6 +62,7 @@ impl SimulationWorld {
             self.fill_special_room(i, events);
         }
         self.themerooms_post_level_generate(themes, events);
+        self.nh_callback_run(Nhcb::LvlEnter, events);
     }
 
     /// `makelevel`'s choice (mklev.c:1266-1292): the name it gives to `makemaz`, or `None` for

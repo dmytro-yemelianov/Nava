@@ -27,6 +27,7 @@ pub(crate) const TER_MAP: u32 = 0x01;
 pub(crate) const TER_TRP: u32 = 0x02;
 pub(crate) const TER_OBJ: u32 = 0x04;
 pub(crate) const TER_MON: u32 = 0x08;
+pub(crate) const TER_FULL: u32 = 0x10;
 pub(crate) const TER_DETECT: u32 = 0x20;
 
 impl SimulationWorld {
@@ -53,8 +54,8 @@ impl SimulationWorld {
 
     /// C `browse_map(ter_typ, ter_explain)`: she may look about the map with
     /// the cursor; the square she picks means nothing.
-    // not modelled: iflags.autodescribe and the filter of the cursor by
-    // `ter_typ` (interface, M8)
+    // decided: C describes each square under the cursor (`autodescribe`) and lets it step to
+    // the kinds of `ter_typ` only: the frontends move the cursor themselves (the terminal)
     // C: detect.c browse_map
     pub(crate) fn browse_map(&mut self, view: BrowseView, ter_explain: &str) {
         let prompt = Messages::move_cursor_to(ter_explain, self.locale);
@@ -63,7 +64,6 @@ impl SimulationWorld {
 
     /// C `show_map_spot(x, y, cnf)`: the ground of `at` becomes known, and the
     /// trap or the engraving there; what she remembers there stays.
-    // not modelled: the floor remembered dark (`waslit`) and the drawing (M8)
     // C: detect.c show_map_spot
     // C: display.c magic_map_background, map_trap, map_engraving
     pub(crate) fn show_map_spot(&mut self, at: Coord, cnf: bool) {

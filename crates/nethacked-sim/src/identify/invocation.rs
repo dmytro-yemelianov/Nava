@@ -66,7 +66,6 @@ impl SimulationWorld {
 
     /// Changes the square `(x, y)`, `dist` rings from the stairs: floor, a
     /// trap of fire or the moat, without boulders or old traps.
-    // not modelled: `waslit`, which the engine's squares do not remember (M8)
     // C: mklev.c mkinvpos
     fn mkinvpos(&mut self, (x, y): (i32, i32), dist: i32, events: &mut Vec<GameEvent>) {
         // clip at existing map borders if necessary
@@ -83,6 +82,7 @@ impl SimulationWorld {
         if dist < 6 {
             self.level.set_lit(at, true);
         }
+        self.level.set_waslit(at, true);
         match dist {
             1 if self.is_pool(at) => {}
             1 => {

@@ -60,6 +60,9 @@ pub struct NewGameOptions {
     pub roleplay: Roleplay,
     /// The fruit's name as typed; `None` leaves the character's.
     pub fruit: Option<String>,
+    /// No option of C's: the host can answer "Do you want a tutorial?", which a new game asks
+    /// where C does. A bot and an API leave it off and are never asked.
+    pub asks_tutorial: bool,
 }
 
 /// Where a value goes.

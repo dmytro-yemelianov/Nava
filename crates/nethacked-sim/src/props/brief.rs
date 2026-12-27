@@ -32,6 +32,14 @@ impl SimulationWorld {
                     self.wielding_corpse(self.worn.uswapwep, None, false, events);
                 }
             }
+            // timed fire resistance and timed water walking combine as a way to survive lava
+            // after multiple life-saving attempts fail to relocate her
+            Prop::FireRes if !self.fire_resistance() => {
+                say(events, Messages::no_longer_survives_burning(self.locale));
+            }
+            Prop::Wwalking if !self.wwalking() => {
+                say(events, Messages::no_longer_walks_on_liquid(self.locale));
+            }
             _ => {}
         }
     }

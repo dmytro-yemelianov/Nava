@@ -9,7 +9,7 @@ Referenced is not the same as ported exactly.
 
 |  | Functions | Mechanics | Referenced | Tested |
 |---|---:|---:|---:|---:|
-| all | 5086 | 1664 | 1533 | 877 |
+| all | 5086 | 1664 | 1540 | 883 |
 
 ## By area
 
@@ -17,11 +17,11 @@ Referenced is not the same as ported exactly.
 |---|---:|---:|---:|---:|
 | combat | 251 | 169 | 169 | 109 |
 | hero | 229 | 90 | 89 | 36 |
-| interface | 1619 | 233 | 136 | 74 |
+| interface | 1619 | 233 | 138 | 76 |
 | items | 1305 | 541 | 522 | 271 |
-| levelgen | 572 | 125 | 116 | 37 |
+| levelgen | 572 | 125 | 120 | 41 |
 | monsters | 462 | 184 | 184 | 140 |
-| world | 648 | 322 | 317 | 210 |
+| world | 648 | 322 | 318 | 210 |
 
 ## By file
 
@@ -33,7 +33,7 @@ Referenced is not the same as ported exactly.
 | artifact.c | items | 76 | 23 | 23 | 8 |
 | attrib.c | hero | 34 | 13 | 12 | 11 |
 | ball.c | world | 17 | 7 | 7 | 0 |
-| bones.c | levelgen | 16 | 6 | 2 | 1 |
+| bones.c | levelgen | 16 | 6 | 6 | 4 |
 | botl.c | interface | 76 | 9 | 0 | 0 |
 | calendar.c | interface | 11 | 0 | 0 | 0 |
 | cfgfiles.c | interface | 92 | 5 | 1 | 0 |
@@ -46,7 +46,7 @@ Referenced is not the same as ported exactly.
 | dig.c | world | 34 | 19 | 18 | 13 |
 | display.c | interface | 71 | 1 | 1 | 1 |
 | dlb.c | interface | 0 | 0 | 0 | 0 |
-| do.c | world | 44 | 33 | 31 | 23 |
+| do.c | world | 44 | 33 | 32 | 23 |
 | do_name.c | interface | 57 | 12 | 12 | 7 |
 | do_wear.c | items | 79 | 42 | 41 | 23 |
 | dog.c | monsters | 21 | 9 | 9 | 6 |
@@ -96,7 +96,7 @@ Referenced is not the same as ported exactly.
 | music.c | items | 14 | 9 | 9 | 5 |
 | nhlobj.c | levelgen | 21 | 0 | 0 | 0 |
 | nhlsel.c | levelgen | 33 | 0 | 0 | 0 |
-| nhlua.c | levelgen | 89 | 9 | 5 | 0 |
+| nhlua.c | levelgen | 89 | 9 | 5 | 1 |
 | nhmd4.c | interface | 4 | 0 | 0 | 0 |
 | o_init.c | items | 27 | 7 | 7 | 5 |
 | objects.c | items | 1 | 0 | 0 | 0 |
@@ -115,7 +115,7 @@ Referenced is not the same as ported exactly.
 | rect.c | levelgen | 10 | 1 | 1 | 0 |
 | region.c | world | 33 | 6 | 6 | 5 |
 | report.c | interface | 10 | 1 | 0 | 0 |
-| restore.c | interface | 32 | 6 | 2 | 2 |
+| restore.c | interface | 32 | 6 | 4 | 3 |
 | rip.c | interface | 2 | 0 | 0 | 0 |
 | rnd.c | interface | 15 | 4 | 4 | 3 |
 | role.c | hero | 47 | 12 | 12 | 3 |
@@ -138,7 +138,7 @@ Referenced is not the same as ported exactly.
 | sys.c | interface | 3 | 0 | 0 | 0 |
 | teleport.c | world | 37 | 23 | 22 | 20 |
 | timeout.c | world | 54 | 19 | 19 | 11 |
-| topten.c | interface | 24 | 2 | 2 | 0 |
+| topten.c | interface | 24 | 2 | 2 | 1 |
 | track.c | world | 6 | 0 | 0 | 0 |
 | trap.c | world | 124 | 73 | 73 | 50 |
 | u_init.c | hero | 17 | 6 | 6 | 6 |

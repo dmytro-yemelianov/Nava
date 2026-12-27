@@ -6,7 +6,7 @@ use nethacked_core::Reply;
 use nethacked_i18n::Messages;
 
 use super::{FloorStep, ItemsAsk, ItemsQuestion, DESTROY_ARMOR, FLOOR_OFFER};
-use crate::detect::{TER_MAP, TER_OBJ, TER_TRP};
+use crate::detect::{TER_FULL, TER_MAP, TER_OBJ, TER_TRP};
 use crate::eat::FloorFor;
 use crate::events::GameEvent;
 use crate::question::charge::CHARGE;
@@ -217,6 +217,7 @@ fn terrain_of(reply: &Reply) -> Option<u32> {
     Some(match picks.first().map_or(0, |&(row, _)| row) {
         0 => TER_MAP,
         1 => TER_MAP | TER_TRP,
-        _ => TER_MAP | TER_TRP | TER_OBJ,
+        2 => TER_MAP | TER_TRP | TER_OBJ,
+        _ => TER_MAP | TER_FULL,
     })
 }

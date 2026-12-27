@@ -37,10 +37,11 @@ impl SimulationWorld {
         let corpse = self.end_grave(how, pending);
         self.end_count_score(how);
         self.end_rising(stopped, ev);
-        // decided: C asks "Save bones?" in the debug mode: bones in the debug mode
-        if pending.bones_ok && !self.wizard() {
+        // decided: C asks "Save bones?" in the debug mode: bones in the debug mode, which
+        // `can_make_bones` refuses
+        if pending.bones_ok {
             let endtime = self.ending.game.as_ref().and_then(|g| g.endtime);
-            self.savebones(how, endtime, corpse);
+            self.savebones(how, endtime, corpse, ev);
         }
         if got_out {
             self.end_valuables(&mydogs, stopped);

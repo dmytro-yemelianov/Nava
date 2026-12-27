@@ -12,14 +12,31 @@ impl SimulationWorld {
     /// C `container_contents(gi.invent, TRUE, TRUE, FALSE)`: a page for each container of her
     /// pack, each followed by those inside it, all identified; `dumping` for the dump's shape.
     // C: end.c container_contents
-    pub fn pack_contents(&mut self, dumping: bool) -> Vec<Vec<String>> {
+    pub fn pack_contents(&mut self, dumping: bool) -> Vec<(ItemId, Vec<String>)> {
         let mut pages = Vec::new();
         self.contents_known(&self.invent(), dumping, &mut pages);
         pages
     }
 
+    /// The draws of the page of her pack, or of the container `bx`, as it is shown.
+    // C: objnam.c doname, for display_inventory and container_contents
+    pub fn tins_shown(&mut self, bx: Option<ItemId>) {
+        let listed = match bx {
+            None => self.invent(),
+            Some(bx) => self.arena.items_in_container(bx),
+        };
+        for obj in listed {
+            self.look_at_tin(obj);
+        }
+    }
+
     // C: end.c container_contents, identified and all_containers
-    fn contents_known(&mut self, list: &[ItemId], dumping: bool, pages: &mut Vec<Vec<String>>) {
+    fn contents_known(
+        &mut self,
+        list: &[ItemId],
+        dumping: bool,
+        pages: &mut Vec<(ItemId, Vec<String>)>,
+    ) {
         for &bx in list {
             if !self.holds_or_is_statue(bx) {
                 continue;
@@ -51,7 +68,7 @@ impl SimulationWorld {
             if dumping {
                 page.push(String::new());
             }
-            pages.push(page);
+            pages.push((bx, page));
             self.contents_known(&inside, dumping, pages);
         }
     }
@@ -70,6 +87,7 @@ impl SimulationWorld {
         say(events, &heading);
         for item in self.sortloot(&inside, self.menu_sort(false)) {
             let name = self.doname_observe(item);
+            self.look_at_tin(item);
             let name = match self.is_unpaid(item) {
                 true => name,
                 false => {

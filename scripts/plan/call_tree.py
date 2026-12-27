@@ -93,7 +93,9 @@ GLYPH_MINES = {(f, "In_mines") for f in (
 # and its blow is five calls deep (`fiery_gaze`, `gazed_back`); the words of `tiphat` take the gender from the view
 # the `disclose` of `identify.rs` is the part of `really_done` that makes objects known; the pack at the end is a page of the
 # agent crate (`ending.rs`)
-NO_CALL = {("gulpum", "snuff_lit"), ("gulpum", "Finish_digestion"), ("domonability", "dospit"),
+# M8c T1: `free_tutorial` frees the pack put aside at the end of the program; at the way out it is empty (nhlua.c:1813)
+# M8c B2: `newebones` is the memory for a part that `restmon` reads; here a record is read with all its parts (restore.c:365)
+NO_CALL = {("free_tutorial", "obfree"), ("restmon", "newebones"), ("gulpum", "snuff_lit"), ("gulpum", "Finish_digestion"), ("domonability", "dospit"),
            ("dobreathe", "ubreatheu"), ("dobreathe", "ubuzz"), ("dogaze", "destroy_items"),
            ("dogaze", "ignite_items"), ("dogaze", "killed"), ("dogaze", "done"), ("tiphat", "pronoun_gender"),
            ("use_stone", "any_obj_ok"), ("use_grease", "grease_ok"), ("use_trap", "set_trap"), ("doapply", "set_trap"),
@@ -1066,6 +1068,8 @@ def written(t, k, g):
     if (k[1], g[1]) in NO_CALL:
         return True
     there = t.r.ports.get(g, set()) | t.r.stubs.get(g, set())
+    if any(t.r.fns[i]["name"] in t.r.host_fns for i in there):
+        return True  # registered in a table: Lua calls it by its name
     if there and t.r.reaches(t.r.ports[k], there):
         return True
     if any(t.excuses(o, g) for i in t.r.ports[k] for o in t.r.marked_by[i].get(g[1], ())):

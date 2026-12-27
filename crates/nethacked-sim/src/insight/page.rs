@@ -116,10 +116,14 @@ impl SimulationWorld {
             } else if self.discover() {
                 en.you_are("running in explore mode", "");
             }
-            // flags.bones is always on here: no option turns it off, so C's
-            // "disabled loading of bones levels" has no case
             let numbones = i64::from(self.progress.history.roleplay.numbones);
-            if numbones == 0 {
+            if !self.options.bones {
+                // not saving bones is told of only where she just died
+                en.you_have_x(match mode.fin {
+                    Final::OverDead => "disabled loading and storing of bones levels",
+                    _ => "disabled loading of bones levels",
+                });
+            } else if numbones == 0 {
                 let (now, then) = ("haven't encountered", "didn't encounter");
                 en.msg("You ", now, then, " any bones levels", "");
             } else {

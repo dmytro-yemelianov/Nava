@@ -37,7 +37,9 @@ impl SimulationWorld {
         }
         if said == Quitting::BackToPlay {
             self.abandon_tutorial(&mut events);
-            self.goto_if_scheduled(&mut events); // C: allmain.c, after rhack
+            let now = &self.scheduler;
+            let mut start = (now.hero_energy, now.turn, now.hero_speed);
+            self.after_rhack(&mut start, &mut events);
             self.record_events(&events);
         }
         events

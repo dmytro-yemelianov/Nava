@@ -190,7 +190,7 @@ const STOPS: [(&str, usize, &str, &str); 8] = [
     ("level-plain-01", 0, "\"^V\"", "M8: the debug mode, whose key ^V asks for a level"),
     ("level-plain-02", 0, "\"^V\"", "M8: the debug mode, whose key ^V asks for a level"),
     ("level-plain-03", 0, "\"^V\"", "M8: the debug mode, whose key ^V asks for a level"),
-    ("temple-cross", 8, "13 draws", "M8: the bones of the hero"),
+    ("temple-cross", 8, "12 draws", "decided: bones in the debug mode, with the corpse they need"),
     ("vault-fred", 39, "newsym", "M8: the impossible() of C for a square off the map"),
 ];
 

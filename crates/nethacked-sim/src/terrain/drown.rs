@@ -164,7 +164,7 @@ impl SimulationWorld {
         // map of the water; the one full recalculation does both
         // C: vision.c vision_recalc
         self.set_uinwater(true, events);
-        // not modelled: under_water, the map of the squares around (M8)
+        // C: display.c under_water: the frontends draw it (`screen.rs` `shown_under_water`)
         self.vision.full_recalc = true;
     }
 

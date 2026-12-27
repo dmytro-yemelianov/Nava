@@ -13,7 +13,7 @@ use nethacked_arena::{ItemId, ItemLocation};
 use nethacked_core::{ActionAst, Reply};
 use nethacked_data::ItemKindId as K;
 use nethacked_sim::end::EndHow;
-use nethacked_sim::oracle::{self, replay_turns_from, TraceEvent, TurnReport};
+use nethacked_sim::oracle::{self, replay_turns_from, TurnReport};
 use nethacked_sim::{GameEvent, SimulationWorld};
 use nethacked_types::{BranchId, Coord, Direction, Tile, TrapType};
 
@@ -55,32 +55,12 @@ fn the_traces_of_the_end_agree_whole() {
         ("end-fake-known-high", 1),
         ("end-fake-known-low", 1),
         ("end-fake-known-other", 1),
+        ("end-offer-moloch", 1),
+        ("end-offer-moloch-life", 1),
     ] {
         let r = replay(name);
         let done = (r.agreed, r.played, r.stopped.is_none());
         assert_eq!(done, (commands, commands, true), "{name}: {}", r.summary());
-    }
-}
-
-/// The others stop where C goes on into what the engine has not: `can_make_bones`' draw
-/// (bones.c; the stub is card B1's).
-#[test]
-fn the_other_traces_of_the_end_stop_at_a_named_call() {
-    let bones = "C made 1 draws Rust did not";
-    for name in ["end-offer-moloch", "end-offer-moloch-life"] {
-        let r = replay(name);
-        let d = r.difference.as_ref().expect(name);
-        assert_eq!((r.agreed, d.stub), (0, Some("can_make_bones")), "{name}");
-        assert!(d.text.ends_with(bones), "{name}: {}", d.text);
-    }
-    for name in ["end-offer-moloch", "end-offer-moloch-life"] {
-        let t = oracle::load(name);
-        let site = |e: &TraceEvent| match e {
-            TraceEvent::Rng(draw) => Some(draw.site.clone()),
-            _ => None,
-        };
-        let last = t.events.iter().rev().find_map(site).unwrap();
-        assert!(last.starts_with("can_make_bones"), "{name}: {last}");
     }
 }
 

@@ -3,6 +3,7 @@
 //! once per hero action after the turns it took. The monsters' side stays
 //! in `turns.rs`.
 
+use nethacked_core::energy::NORMAL_SPEED;
 use nethacked_core::inventory::EncumbranceTier as Cap;
 use nethacked_core::religion::tick_prayer_timeout;
 use nethacked_data::{Prop, RoleId};
@@ -140,11 +141,7 @@ impl SimulationWorld {
     /// C `moveloop_preamble` for a new game: the window port's `rndencode`,
     /// the starting gear worn (`set_wear`), the kit not just picked up, and
     /// the first random clairvoyance due on turn `rnd(30)`.
-    // not modelled: `pickup` (1), the look at the starting square, and the
-    // `encumber_msg` after it (allmain.c:75, 91): the engine's preamble
-    // comes before C's welcome, whose lines would follow (M8); a restored
-    // game's `read_engr_at` (allmain.c:87) and `fix_shop_damage`
-    // (allmain.c:88) (M8)
+    // The lines of its `pickup` and of the burden wait for the start of the session.
     // C: allmain.c moveloop_preamble
     pub(crate) fn moveloop_preamble(&mut self) {
         // svc.context.rndencode: the escape of the window port's glyphs
@@ -154,6 +151,7 @@ impl SimulationWorld {
         self.reset_justpicked();
         self.first_pickup();
         self.moveloop.seer_turn = u64::from(self.rnd(30));
+        self.scheduler.hero_energy = NORMAL_SPEED;
     }
 
     /// C `moveloop_core` once per turn after `nh_timeout`, the hero's side,

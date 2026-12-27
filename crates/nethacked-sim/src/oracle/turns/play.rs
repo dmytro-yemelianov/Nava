@@ -6,6 +6,7 @@ use std::panic::{catch_unwind, AssertUnwindSafe};
 
 use nethacked_core::energy::NORMAL_SPEED;
 use nethacked_core::ActionAst;
+use nethacked_data::ItemKindId;
 
 use super::super::calls::{DiffKind, Touched};
 use super::super::compare::compare_state;
@@ -97,7 +98,6 @@ fn answered_by_rules(actual: &mut SimulationWorld, command: &Command) -> Option<
             let own = Killer::by("his own player");
             events.extend(actual.end_game(EndHow::Died, own));
         }
-        Command::Quit => events.extend(actual.done2(Quitting::Yes)),
         Command::Unknown(text) => events.push(GameEvent::LogMessage { text: text.clone() }),
         Command::NoDirection { keys, trap, then } => {
             for key in keys {
@@ -118,6 +118,26 @@ fn answered_by_rules(actual: &mut SimulationWorld, command: &Command) -> Option<
         _ => return None,
     }
     Some(events)
+}
+
+/// `#quit` with the answers to its questions, those that the frontends ask; the one of the
+/// tutorial is returned, as the engine has its text.
+// C: end.c done2
+fn quit(actual: &mut SimulationWorld, replies: &[String]) -> (Vec<GameEvent>, Vec<String>) {
+    let mut replies = replies.iter();
+    let mut asked = Vec::new();
+    if actual.quit_leaves_tutorial() {
+        asked.push(Messages::leave_tutorial(actual.locale).to_string());
+        if replies.next().is_some_and(|key| key == "yn y") {
+            return (actual.done2(Quitting::BackToPlay), asked);
+        }
+    }
+    asked.push(Messages::really_quit(actual.locale).to_string());
+    let said = match replies.next().is_some_and(|key| key == "yn n") {
+        true => Quitting::No,
+        false => Quitting::Yes,
+    };
+    (actual.done2(said), asked)
 }
 
 /// The answers after her own "Commit suicide?", with that question, which is the debug
@@ -144,6 +164,7 @@ fn action_of(
 ) -> Option<ActionAst> {
     match command {
         Command::Act(action) => Some(action),
+        Command::Answers => None,
         // C: wizcmds.c wiz_polyself
         Command::Polyself => {
             let mut speed = actual.scheduler.hero_speed;
@@ -156,11 +177,7 @@ fn action_of(
             None
         }
         Command::WizCast(otyp) => {
-            let start = actual.begin_hero_action(events);
-            if actual.dowizcast(otyp, events) {
-                actual.scheduler.hero_act(NORMAL_SPEED);
-            }
-            actual.end_hero_action(start, false, events);
+            wiz_cast(actual, otyp, events);
             None
         }
         _ => unreachable!("answered above, or the replay stops before it"),
@@ -180,6 +197,9 @@ fn step(
 ) -> (Vec<GameEvent>, Vec<String>) {
     let mut events = Vec::new();
     setup::energy_without_speed(actual);
+    if matches!(command, Command::Quit) {
+        return quit(actual, replies);
+    }
     if let Some(mut events) = answered_here(actual, &command, replies) {
         let asked = match command {
             Command::WizKillSelf => own_death(actual, (replies, end), &mut events),
@@ -217,6 +237,16 @@ fn step(
         asked.extend(answer_all(actual, (&mut replies, end), &mut events));
     }
     (events, asked)
+}
+
+/// `#wizcast` of the spell.
+// C: spell.c dowizcast
+fn wiz_cast(actual: &mut SimulationWorld, otyp: ItemKindId, events: &mut Vec<GameEvent>) {
+    let start = actual.begin_hero_action(events);
+    if actual.dowizcast(otyp, events) {
+        actual.scheduler.hero_act(NORMAL_SPEED);
+    }
+    actual.end_hero_action(start, false, events);
 }
 
 /// Answers what the engine asks, as C was answered, and returns the questions it asked. The

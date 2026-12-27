@@ -2,7 +2,7 @@
 
 use std::collections::HashMap;
 
-use nethacked_arena::{ActorId, ItemId, ItemLocation};
+use nethacked_arena::{ActorId, ActorRecord, ItemId, ItemLocation, ItemRecord};
 use nethacked_core::energy::NORMAL_SPEED;
 use nethacked_i18n::{HeldByPet, Messages};
 use nethacked_types::BranchId;
@@ -93,7 +93,8 @@ impl SimulationWorld {
 
     /// The map as it is stored: a stasis stands still while she is away.
     // C: save.c save_adjust_levelflags
-    fn level_to_store(&self) -> nethacked_dungeon::DungeonLevel {
+    fn level_to_store(&mut self) -> nethacked_dungeon::DungeonLevel {
+        self.rest_doorindex(); // so its file is the same after a save
         let mut level = self.level.clone();
         level.flags.stasis_until -= self.scheduler.turn as i64;
         level
@@ -125,13 +126,28 @@ impl SimulationWorld {
     ) {
         self.level = stored.level;
         self.level.flags.stasis_until += self.scheduler.turn as i64; // C rest_adjust_levelflags
-        self.rest_regions(self.scheduler.turn as i64 - stored.tmstamp as i64);
+        self.rest_doorindex();
+        self.rest_regions(self.scheduler.turn as i64 - stored.tmstamp as i64, None);
+        let (actor_map, item_map) = self.level_is_back(stored.monsters, stored.items);
+        self.food_and_book_are_back(&item_map);
+        self.restore_wielded_by_monsters(actor_map.values().copied(), false);
+        self.restore_object_timers(branch, depth, |old| item_map.get(&old).copied());
+        self.catch_up_restored(actor_map.into_values());
+    }
 
-        let actor_map = self.restore_monsters(stored.monsters);
+    /// The monsters and objects of a level that is read, each where it was; their new
+    /// handles by the old ones.
+    // C: part of `getlev` (restore.c)
+    pub(crate) fn level_is_back(
+        &mut self,
+        monsters: Vec<(ActorId, ActorRecord)>,
+        items: Vec<(ItemId, ItemRecord)>,
+    ) -> (HashMap<ActorId, ActorId>, HashMap<ItemId, ItemId>) {
+        let actor_map = self.restore_monsters(monsters);
         let mut item_map = HashMap::new();
-        let mut spawned = Vec::with_capacity(stored.items.len());
+        let mut spawned = Vec::with_capacity(items.len());
         // oldest first, so that each pile and pack keeps its order
-        let mut stored_items = stored.items;
+        let mut stored_items = items;
         stored_items.sort_by_key(|(_, it)| it.link);
         for (old, it) in stored_items {
             let new = self.arena.spawn_item(it);
@@ -154,10 +170,7 @@ impl SimulationWorld {
                 };
             }
         }
-        self.food_and_book_are_back(&item_map);
-        self.restore_wielded_by_monsters(actor_map.values().copied());
-        self.restore_object_timers(branch, depth, |old| item_map.get(&old).copied());
-        self.catch_up_restored(actor_map.into_values());
+        (actor_map, item_map)
     }
 
     /// The meal, the tin and the book she left on the level are hers to go on with: C finds
@@ -189,6 +202,15 @@ impl SimulationWorld {
         self.look_round(&mut events);
         events.extend(self.run_object_timers());
         events
+    }
+
+    /// The doors C still knows of on a level that comes back (`gd.doorindex`): those up to the
+    /// last room's. A niche's door, which an earlier room got after that, is lost from the end.
+    // C: restore.c getlev
+    pub(crate) fn rest_doorindex(&mut self) {
+        let last = self.level.rooms.last();
+        let doors = last.map_or(0, |room| room.fdoor + i32::from(room.doorct));
+        self.level.doors.truncate(doors.max(0) as usize);
     }
 
     /// The level `branch`, `depth`, restored or made; the hero is not there yet.

@@ -20,7 +20,12 @@ impl AgentSession {
     pub(crate) fn dumplog(&mut self, end: &GameEnd) -> String {
         let attributes = self.attributes_page(end);
         let overview = overview_page(self.world_mut(), end);
-        let contents = self.world_mut().pack_contents(true).concat();
+        let contents = self
+            .world_mut()
+            .pack_contents(true)
+            .into_iter()
+            .flat_map(|(_, page)| page)
+            .collect::<Vec<_>>();
         let w = self.world();
         let loc = w.locale;
         let mut out = vec![

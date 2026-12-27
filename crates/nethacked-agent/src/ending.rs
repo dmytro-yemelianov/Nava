@@ -217,9 +217,18 @@ impl AgentSession {
         }
         let lines = match q.key {
             'i' => {
-                page(answers, self.inventory_page(false))?;
-                for contents in self.world_mut().pack_contents(false) {
-                    page(answers, contents)?;
+                // a page is made once in C and here at each answer: its tins draw as it is shown
+                let shown = page(answers, self.inventory_page(false));
+                if shown.is_err() {
+                    self.world_mut().tins_shown(None);
+                }
+                shown?;
+                for (bx, contents) in self.world_mut().pack_contents(false) {
+                    let shown = page(answers, contents);
+                    if shown.is_err() {
+                        self.world_mut().tins_shown(Some(bx));
+                    }
+                    shown?;
                 }
                 return Ok(());
             }

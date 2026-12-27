@@ -14,6 +14,7 @@ use crate::peace::alignment_type;
 use crate::props::effects::Teleds;
 use crate::splev::themes::LuaThemeGroup;
 use crate::steed::Dismount;
+use crate::tutorial::Nhcb;
 use crate::world::{maybe_half_phys, say, SimulationWorld};
 
 /// How the hero comes to the level: C `goto_level`'s arguments.
@@ -55,8 +56,6 @@ impl SimulationWorld {
     /// the map with her, the level is stored with the turn each of its monsters saw last, the
     /// new one is entered at its stairs, its portal or anywhere, the companions
     /// and the migrants arrive, and then the timers run.
-    // not modelled: `nh.callback`'s level_leave, and the tutorial's levels forgotten on the way
-    // out (card T1)
     // C: do.c goto_level
     pub(crate) fn goto_level_by(
         &mut self,
@@ -85,7 +84,7 @@ impl SimulationWorld {
             }
             depth = self.dungeon.topology.earth_level.dlevel as usize;
         }
-        self.tutorial_way((branch, depth), &mut left);
+        self.tutorial_way((branch, depth), &mut left, events);
         if depth == 0 {
             // C new_ledger <= 0
             events.extend(self.end_game(EndHow::Escaped, Killer::default()));
@@ -120,7 +119,8 @@ impl SimulationWorld {
     }
 
     /// The hero and her companions, who are returned, leave for level `to`, and the level is
-    /// stored; on the way into the endgame every level is dropped.
+    /// stored; on the way into the endgame every level is dropped, on the way out of the tutorial
+    /// the tutorial's.
     // C: do.c goto_level
     fn level_is_stored(
         &mut self,
@@ -129,21 +129,26 @@ impl SimulationWorld {
         how: Arrival,
         events: &mut Vec<GameEvent>,
     ) -> Vec<ActorId> {
+        self.nh_callback_run(Nhcb::LvlLeave, events);
         self.leave_level(to.1, how.falling, events);
         let mydogs = match self.progress.tutorial.nofollowers {
             true => Vec::new(),
             false => self.keepdogs(false, events),
         };
         self.recalc_mapseen(); // before she leaves the level
-        let cant_go_back = left.newdungeon && to.0 == BranchId::ElementalPlanes;
-        if cant_go_back {
+        let tutorial = self.dungeon.topology.tutorial_dnum;
+        let into_endgame = left.newdungeon && to.0 == BranchId::ElementalPlanes;
+        let leaving_tutorial = left.newdungeon && !into_endgame && left.uz0.dnum == tutorial;
+        if into_endgame {
             self.free_luathemes(LuaThemeGroup::MostThemes);
+        } else if leaving_tutorial {
+            self.free_luathemes(LuaThemeGroup::TutThemes);
         } else {
             self.update_mlstmv(); // the monsters are becoming inactive
         }
         self.pack_current_level(&mydogs);
-        if cant_go_back {
-            self.discard_levels();
+        if into_endgame || leaving_tutorial {
+            self.discard_levels(leaving_tutorial.then_some(tutorial));
         }
         // not by a level teleport: a branch she may have seen
         let by_way = how.at_stairs || how.falling || how.portal;
@@ -170,6 +175,7 @@ impl SimulationWorld {
         (self.current_branch, self.depth) = (branch, depth);
         self.carry.goto.utolev = (branch as i16, depth as i16);
         self.carry.goto.utotype = 0;
+        self.carry.goto.arriving = true;
         self.level_reached();
         events.extend(self.unpack_level(branch, depth));
         self.set_uinwater(false, events);
@@ -194,15 +200,20 @@ impl SimulationWorld {
     /// The tutorial is told of the way in, or out, after which she enters the first level as
     /// a new game does.
     // C: do.c goto_level
-    fn tutorial_way(&mut self, to: (BranchId, usize), left: &mut Left) {
+    fn tutorial_way(
+        &mut self,
+        to: (BranchId, usize),
+        left: &mut Left,
+        events: &mut Vec<GameEvent>,
+    ) {
         if !left.newdungeon || to.0 == BranchId::ElementalPlanes {
             return;
         }
         let branch = self.dungeon.topology.tutorial_dnum;
         if d_level(to).dnum == branch {
-            self.tutorial(true);
+            self.tutorial(true, events);
         } else if left.uz0.dnum == branch {
-            self.tutorial(false);
+            self.tutorial(false, events);
             left.up = false;
         }
     }
@@ -306,7 +317,10 @@ impl SimulationWorld {
             }
         } else if how.at_stairs && !self.in_endgame() {
             self.u_on_stairs(left, how.at_ladder, events);
-            self.stair_passage(left.up, how.at_ladder, events);
+            // `!u.dz`: the way out of the tutorial is no flight of stairs
+            if left.up || left.uz0.dnum != self.dungeon.topology.tutorial_dnum {
+                self.stair_passage(left.up, how.at_ladder, events);
+            }
         } else {
             // trap door or level_tele
             self.u_on_rndspot(left.up, left.was_in_w_tower, events);

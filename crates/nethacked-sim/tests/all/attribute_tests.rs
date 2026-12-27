@@ -200,7 +200,9 @@ fn gainstr_and_losestr_follow_c() {
 
     w.arena.actors.get_mut(pid).unwrap().hp = 5;
     w.hero.base_hp = 5;
-    w.attach_tape(tape("rng rn2(4)=3 @losestr attrib.c:235"));
+    w.attach_tape(tape(
+        "rng rn2(4)=3 @losestr attrib.c:235\nrng rn2(1)=0 @can_make_bones bones.c:377",
+    ));
     let events = w.losestr(1, Killer::an(""));
     assert!(lines(&events).iter().any(|l| l == "You die..."));
     let end = w.game_end().expect("losestr killed her");

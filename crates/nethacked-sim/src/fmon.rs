@@ -50,10 +50,12 @@ impl SimulationWorld {
     /// C restore.c:432: a restored monster's weapon is the object of its pack
     /// that has `W_WEP`, because restored objects get new ids.
     // C: restore.c restmonchn
-    pub(crate) fn restore_wielded_by_monsters(&mut self, monsters: impl Iterator<Item = ActorId>) {
+    pub(crate) fn restore_wielded_by_monsters(
+        &mut self,
+        monsters: impl Iterator<Item = ActorId>,
+        ghostly: bool,
+    ) {
         for mon in monsters {
-            self.restshk(mon, false);
-            self.restpriest(mon, false);
             let wielded = self.arena.items.iter().find_map(|(id, item)| {
                 (item.location == ItemLocation::CarriedBy(mon)
                     && item.obj.owornmask & WornMask::W_WEP.0 != 0)
@@ -62,6 +64,8 @@ impl SimulationWorld {
             if let Some(actor) = self.arena.actors.get_mut(mon) {
                 actor.mon.mw = wielded;
             }
+            self.restshk(mon, ghostly);
+            self.restpriest(mon, ghostly);
         }
     }
 }

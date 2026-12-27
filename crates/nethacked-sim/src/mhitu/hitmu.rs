@@ -38,18 +38,15 @@ impl SimulationWorld {
         let first = events.len();
         self.mhitm_adtyping(mon, mattk, self.player_id, &mut mhm, events);
         let wielding = self.arena.actors[mon].mon.mw.is_some();
-        self.mhitm_knockback(
-            mon,
-            self.player_id,
-            mattk,
-            &mut mhm.hitflags,
-            wielding,
-            events,
-        );
-        if mhm.done {
-            return mhm.hitflags;
+        // a drained life may have been her last: C's `done` does not return
+        if self.ending.game.is_none() {
+            let (hero, flags) = (self.player_id, &mut mhm.hitflags);
+            self.mhitm_knockback(mon, hero, mattk, flags, wielding, events);
+            if mhm.done {
+                return mhm.hitflags;
+            }
+            self.hitmu_damage(mon, &mut mhm, events);
         }
-        self.hitmu_damage(mon, &mut mhm, events);
         // the engine's record of the blow, for its observers (no C line); it
         // tells what the blow's poison or fire took too
         let did = events.split_off(first);
