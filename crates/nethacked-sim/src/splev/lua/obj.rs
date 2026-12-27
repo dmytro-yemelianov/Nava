@@ -156,14 +156,14 @@ pub(super) fn nhl_obj_u_giveobj(
 fn l_obj_new_readobjnam(lua: &mut State, world: &mut SimulationWorld, args: Vec<Value>) -> Ret {
     let obj = match args.as_slice() {
         [Value::Str(name)] => {
-            // not modelled: the freer wishes of wizard mode (M8)
-            match world.readobjnam(Some(&String::from_utf8_lossy(name)), false) {
+            let wizard = world.wizard();
+            match world.readobjnam(Some(&String::from_utf8_lossy(name)), wizard) {
                 Wished::Object(obj) => Some(obj),
                 Wished::Nothing | Wished::Refused | Wished::NoMatch => None,
             }
         }
         [Value::Table(_)] => {
-            let id = get_table_objtype(lua, &args)?;
+            let id = get_table_objtype(lua, world, &args)?;
             let class = get_table_objclass(lua, &args)?;
             Some(match id {
                 Some(id) => world.mksobj(id, true, false),

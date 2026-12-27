@@ -223,7 +223,7 @@ impl SimulationWorld {
         self.enexto_maybe(at, pm.map(|pm| &rules.monsters[pm]))
     }
 
-    /// C `mk_roamer` of a species that may be left to chance.
+    /// C `mk_roamer`; its species is left to chance when that of the file is genocided.
     fn file_roamer(
         &mut self,
         pm: Option<Mndx>,
@@ -232,12 +232,11 @@ impl SimulationWorld {
         peaceful: bool,
         events: &mut Vec<GameEvent>,
     ) -> Option<ActorId> {
-        // not modelled: a roamer of a random species, when that of the file is genocided (M8)
-        self.mk_roamer(pm?, alignment, at, peaceful, events)
+        self.mk_roamer(pm, alignment, at, peaceful, events)
     }
 
     /// C `PM_ARCHEOLOGIST <= id && id <= PM_WIZARD`.
-    fn is_mplayer_species(&self, id: Mndx) -> bool {
+    pub(crate) fn is_mplayer_species(&self, id: Mndx) -> bool {
         let id = self.ruleset.monsters[id].id;
         id.is_some_and(|id| (M::ARCHEOLOGIST..=M::WIZARD).contains(&id))
     }

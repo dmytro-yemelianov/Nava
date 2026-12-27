@@ -1,7 +1,8 @@
 //! C `nhlua.c`: the table `nh`, its functions of words, chance and names, and `nhc`.
 //!
-// not modelled: nh.text, nh.menu, nh.getlin, nh.variable, nh.get_config, nh.get_config_errors, nh.dump_fmtstr, nh.pushkey,
-// nh.doturn, nh.debug_flags and nh.test, which no level file calls (M8)
+// decided: C has nh.text, nh.menu, nh.getlin, nh.variable, nh.get_config, nh.get_config_errors, nh.dump_fmtstr,
+// nh.pushkey, nh.doturn, nh.debug_flags and nh.test: no level file calls them, but C's own Lua tests: a tool of
+// C's developers
 
 use nethacked_data::monsters::{pmname, MonGender};
 use nethacked_data::{MonsterSpeciesId, ObjIdx};
@@ -275,7 +276,8 @@ fn nhl_int_to_pm_name(lua: &mut State, _: &mut SimulationWorld, args: Vec<Value>
 /// none, or a type without a name.
 // C: nhlua.c nhl_int_to_obj_name
 fn nhl_int_to_obj_name(lua: &mut State, world: &mut SimulationWorld, args: Vec<Value>) -> Ret {
-    // not modelled: the names of the strange and the generic objects, 0 to 17 (M8)
+    // decided: C names the strange and the generic objects, 0 to 17, too, which only its own Lua tests
+    // ask for: a tool of C's developers
     let otyp = u16::try_from(only_int(lua, &args)?).ok();
     let kind = otyp.and_then(ObjIdx::from_c_otyp).and_then(ObjIdx::kind);
     let def = kind.and_then(|kind| world.ruleset.item_by_id(kind));

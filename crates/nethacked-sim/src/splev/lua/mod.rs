@@ -108,7 +108,8 @@ impl SimulationWorld {
 
     /// C `nhl_init(sbi)`: a state with the host's tables, and `nhlib.lua` run in it, whose
     /// shuffle of `align` draws. A state that was used goes to [`Self::nhl_done`].
-    // not modelled: the sandbox's limits of memory and steps (M8)
+    // C limits the memory and the steps of a state; its own files, the only ones the engine
+    // runs, stay under both
     // C: nhlua.c nhl_init
     pub fn nhl_init(&mut self) -> Result<State, LoadError> {
         let mut lua = self.new_state()?;
