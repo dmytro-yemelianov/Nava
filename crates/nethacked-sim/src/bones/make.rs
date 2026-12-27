@@ -302,6 +302,7 @@ impl SimulationWorld {
         let level = &mut self.level;
         for sq in level.sq.values_mut() {
             sq.seenv = 0;
+            sq.waslit = false;
         }
         level.memory.clear();
         level.posed.clear();

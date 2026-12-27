@@ -431,6 +431,8 @@ const COMBAT_ROLES: [RoleId; 3] = [RoleId::Valkyrie, RoleId::Wizard, RoleId::Rog
 // the old values pass.
 // Rebaselined on 2026-12-27 for the view's `BriefDrawn` event of `shieldeff` and the like (card S1).
 // With that event left out of the returned events and of `event_log`, all 3 old values pass.
+// Rebaselined on 2026-12-27 for two causes, each proven alone: a death draws `can_make_bones`
+// (card B1), and a blow that ends the game with a drained level knocks nobody back (card B2).
 const EXPECTED_COMBAT: [u64; 3] = [
     11_987_956_765_665_600_542,
     4_253_501_943_943_341_448,
