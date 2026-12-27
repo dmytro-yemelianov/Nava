@@ -13,7 +13,8 @@ use std::sync::Mutex;
 use nethacked_agent::{messages_for, AgentSession, Answer, Command, PromptKind, Reply};
 use nethacked_i18n::Messages;
 use nethacked_sim::oracle::{self, DiffKind, Trace, TraceEvent, TurnReport};
-use nethacked_sim::SimulationWorld;
+use nethacked_sim::topten::record_line;
+use nethacked_sim::{GameEvent, SimulationWorld};
 use nethacked_types::Locale;
 
 const ROOT: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/../../tests/oracle");
@@ -89,6 +90,8 @@ fn answer(kind: &PromptKind, key: &str) -> Option<Answer> {
 struct Shown {
     lines: Vec<String>,
     asks: Vec<String>,
+    /// The extended line of the game.
+    xlog: String,
 }
 
 /// The page `lines` shown for the question `asked`, as C's trace has the windows: a row
@@ -125,6 +128,7 @@ fn disclose(s: &mut AgentSession, mut keys: VecDeque<Option<String>>) -> Result<
         // the second half of the end runs once, after the last answer
         if !said && !s.last_events.is_empty() {
             shown.lines.extend(messages_for(&s.last_events, Locale::En));
+            shown.xlog = xlog_of(&s.last_events);
             said = true;
         }
         let prompt = match reply {
@@ -166,8 +170,32 @@ fn disclose(s: &mut AgentSession, mut keys: VecDeque<Option<String>>) -> Result<
     }
 }
 
+/// The extended line that `events` give the host.
+fn xlog_of(events: &[GameEvent]) -> String {
+    let xlog = events.iter().find_map(|e| match e {
+        GameEvent::GameEnded { xlog } => Some(xlog.trim_end().to_string()),
+        _ => None,
+    });
+    xlog.unwrap_or_default()
+}
+
+/// The difference between the files C left, its record and its extended line, and the
+/// engine's.
+fn files_differ(t: &Trace, w: &SimulationWorld, xlog: &str) -> Option<String> {
+    let fields = |line: &str| line.split('\t').map(String::from).collect::<Vec<_>>();
+    let c = t.header.get("xlog-1")?; // the older traces do not have C's files
+    let record = oracle::record_after(t);
+    let ours: Vec<String> = w
+        .scores()
+        .iter()
+        .map(|e| record_line(e).trim_end().to_string())
+        .collect();
+    first_difference("xlog field", &fields(c), &fields(xlog))
+        .or_else(|| first_difference("record line", &record, &ours))
+}
+
 /// Plays the rest of the command that ended the game of `t` on `w`, whose end waits, and
-/// compares what it asked and said, then the bones kept.
+/// compares what it asked and said, then its record and extended line and the bones kept.
 fn end_of_game(
     t: &Trace,
     w: &mut SimulationWorld,
@@ -187,7 +215,8 @@ fn end_of_game(
     };
     let lines = oracle::compared_lines(&[told, &shown.lines].concat());
     let said = first_difference("question", &c.asks, &shown.asks)
-        .or_else(|| first_difference("line", &c.lines, &lines));
+        .or_else(|| first_difference("line", &c.lines, &lines))
+        .or_else(|| files_differ(t, w, &shown.xlog));
     if let Some(text) = said {
         return Some((DiffKind::Message, text));
     }

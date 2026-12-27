@@ -163,6 +163,12 @@ pub struct GameEnd {
     /// C `taken`: a shopkeeper took her things.
     #[serde(default)]
     pub taken: bool,
+    /// Her line in the record; empty for a game of the debug or the explore mode.
+    #[serde(default)]
+    pub record_line: String,
+    /// What C's `topten` prints, up to the score list's last line.
+    #[serde(default)]
+    pub score_list: Vec<String>,
 }
 
 /// One line of C `artifact_score`.
@@ -195,6 +201,8 @@ impl GameEnd {
             pets: Vec::new(),
             cat: false,
             taken: false,
+            record_line: String::new(),
+            score_list: Vec::new(),
         }
     }
 }

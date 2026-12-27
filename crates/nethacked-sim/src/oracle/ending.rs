@@ -88,8 +88,8 @@ pub fn compared_lines(lines: &[String]) -> Vec<String> {
 }
 
 /// Completes the world a replay made: the end waits for the disclosure's answers, the
-/// scene's play mode, the record of its `record-N` header lines and the bones that the
-/// trace `bones` left.
+/// scene's play mode, the record its game begins with and the bones that the trace `bones`
+/// left.
 pub fn ready_end(w: &mut SimulationWorld, t: &Trace, bones: Option<&Trace>) {
     w.set_end_waits(true);
     // C's `vitals` lines give every species born a count of its dead, 0 among them; the
@@ -99,26 +99,49 @@ pub fn ready_end(w: &mut SimulationWorld, t: &Trace, bones: Option<&Trace>) {
     let script = script_of(scenario);
     levels_seen(w, &script, &scenario_file(scenario, "lua"));
     deeds_before(w, &script);
+    // the kit's clock stands still: the game began at the time of its end
+    w.progress.history.birthday = t.header.get("now").and_then(|now| now.parse().ok());
     if script.lines().any(|l| l.trim() == "@playmode explore") {
         w.play_mode = PlayMode::Explore;
     }
-    let record: String = (1..)
-        .map_while(|n| t.header.get(&format!("record-{n}")))
-        .map(|line| format!("{line}\n"))
-        .collect();
-    w.set_scores(crate::topten::parse_record(&record));
+    w.set_scores(crate::topten::parse_record(&record_before(t)));
     if let Some(source) = bones {
         give_bones_of(w, source);
     }
 }
 
+/// The text of the record that the scene's game begins with (`@record`), empty without one. The
+/// kit writes its own uid for `@UID@`, and 0 in the header.
+fn record_before(t: &Trace) -> String {
+    let Some(name) = t.header.get("record-from") else {
+        return String::new();
+    };
+    let text = scenario_file(
+        &format!("records/{}", name.trim_end_matches(".record")),
+        "record",
+    );
+    text.replace("@UID@", "0")
+}
+
+/// The lines of C's record after the game, of the header's `record-N`.
+pub fn record_after(t: &Trace) -> Vec<String> {
+    let lines = (1..).map_while(|n| t.header.get(&format!("record-{n}")));
+    lines.cloned().collect()
+}
+
 /// What the scene did before its state was written, which no line of the state tells: the
-/// pet it began with or rides, the arrival on the Planes and the Amulet.
+/// pet it began with or rides, the artifacts it gave her, the arrival on the Planes and the Amulet.
 // C: dog.c initedog; do.c goto_level; invent.c addinv_core1
 fn deeds_before(w: &mut SimulationWorld, script: &str) {
     let tamed = |l: &str| l.starts_with("@pet ") || l.starts_with("set ride ");
     if w.conducts.pets == 0 && script.lines().any(|l| tamed(l.trim())) {
         w.conducts.pets = 1;
+    }
+    // her setup makes a named artifact as a wish does (C: objnam.c readobjnam)
+    let artifacts = w.invent().into_iter().filter(|&o| w.oartifact(o).is_some());
+    let artifacts = artifacts.count() as u64;
+    if w.conducts.wisharti == 0 {
+        w.conducts.wisharti = artifacts.try_into().unwrap_or_default();
     }
     let (here, astral) = (w.u_uz(), w.dungeon.topology.astral_level);
     if astral.dnum != 0 && here.dnum == astral.dnum {

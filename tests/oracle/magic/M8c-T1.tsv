@@ -9,7 +9,7 @@ ex-enter	whole	44
 ex-lava	whole	17
 ex-lava-wait	whole	74
 ex-list	whole	45
-ex-quit	differs Message	3
+ex-quit	whole	4
 ex-refuse	whole	44
 ex-start	whole	23
 ex-start-priest	whole	21

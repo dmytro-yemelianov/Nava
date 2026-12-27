@@ -90,6 +90,7 @@ impl SimulationWorld {
         self.progress.urexp = after.progress.urexp;
         self.ending.game = after.ending.game;
         self.host.bones = after.host.bones;
+        self.host.scores = after.host.scores;
     }
 
     /// C `really_done` (end.c) up to the disclosure.

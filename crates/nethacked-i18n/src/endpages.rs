@@ -34,6 +34,66 @@ impl Messages {
         }
     }
 
+    /// C `topten`: a game of the debug or the explore mode leaves the record alone.
+    pub fn topten_not_checked(wizard: bool, locale: Locale) -> &'static str {
+        match (wizard, locale) {
+            (true, Locale::En) => {
+                "Since you were in wizard mode, the score list will not be checked."
+            }
+            (false, Locale::En) => {
+                "Since you were in discover mode, the score list will not be checked."
+            }
+            (true, Locale::Uk) => {
+                "Ви грали в режимі чаклуна, тому список результатів не перевірятиметься."
+            }
+            (false, Locale::Uk) => {
+                "Ви грали в режимі відкриттів, тому список результатів не перевірятиметься."
+            }
+        }
+    }
+
+    /// C `prscore`: no entry is wanted. `names` are the players asked for, `count` of them.
+    pub fn no_scores_for(names: &str, count: usize, current_ver: bool, locale: Locale) -> String {
+        match locale {
+            Locale::En => {
+                let current = if current_ver { "current " } else { "" };
+                let whom = match count {
+                    0 => "you".into(),
+                    1 => names.to_string(),
+                    _ => format!("any of {names}"),
+                };
+                format!("Cannot find any {current}entries for {whom}.")
+            }
+            Locale::Uk => {
+                let current = if current_ver {
+                    " поточної версії"
+                } else {
+                    ""
+                };
+                let whom = match count {
+                    0 => "вас".into(),
+                    1 => names.to_string(),
+                    _ => format!("жодного з {names}"),
+                };
+                format!("Не знайдено записів{current} для {whom}.")
+            }
+        }
+    }
+
+    /// C `prscore`: how `program` is asked for scores.
+    pub fn scores_usage(program: &str, locale: Locale) -> [String; 2] {
+        match locale {
+            Locale::En => [
+                format!("Usage: {program} -s [-v] <playertypes> [maxrank] [playernames]"),
+                "Player types are: [-p role] [-r race]".into(),
+            ],
+            Locale::Uk => [
+                format!("Використання: {program} -s [-v] <типи гравців> [макс. місце] [імена]"),
+                "Типи гравців: [-p роль] [-r раса]".into(),
+            ],
+        }
+    }
+
     /// C `topten.c outheader`: the left and right column titles.
     pub fn topten_header(locale: Locale) -> (&'static str, &'static str) {
         match locale {

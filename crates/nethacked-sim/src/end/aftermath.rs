@@ -7,9 +7,10 @@ use nethacked_i18n::Messages;
 use nethacked_types::{ItemClass, Locale, Tile, BUFSZ};
 
 use super::arise::race_mnum;
-use super::{EndHow, GraveArise, PendingEnd};
+use super::{EndHow, GraveArise, Killer, PendingEnd};
 use crate::world::{say, SimulationWorld};
 use crate::GameEvent;
+use crate::{is_fake_amulet, is_real_amulet};
 
 impl SimulationWorld {
     /// The second half, in C's order. `stopped` is C's `done_stopprint`.
@@ -23,6 +24,7 @@ impl SimulationWorld {
         let Some((how, taken)) = self.ending.game.as_ref().map(|g| (g.how, g.taken)) else {
             return;
         };
+        let killer = self.noted_killer(how);
         let got_out = matches!(how, EndHow::Escaped | EndHow::Ascended);
         let mydogs = match got_out {
             true => self.keepdogs(true, ev),
@@ -43,7 +45,7 @@ impl SimulationWorld {
         if got_out {
             self.end_valuables(&mydogs, stopped);
         }
-        self.end_topten(ev);
+        self.topten((how, &killer), stopped, ev);
     }
 
     /// Her corpse and her grave, not in the levels' features of the overview; none of her
@@ -139,9 +141,9 @@ impl SimulationWorld {
                     // C makes one of the kind to name it
                     let otmp = self.mksobj(v.typ, false, false);
                     self.disclose(otmp);
-                    // C's is of 2: every sum but one has the plural, which the Ukrainian
-                    // line has in the genitive
-                    v.unit = self.currency(5);
+                    // C's is of 2, whatever the sum; a Ukrainian unit follows its number
+                    let uk = self.locale == Locale::Uk;
+                    v.unit = self.currency(if uk { v.worth } else { 2 });
                     self.obfree(otmp);
                 }
             }
@@ -153,13 +155,25 @@ impl SimulationWorld {
         }
     }
 
-    /// The event of the end, where C's `topten` writes its files.
-    // C: end.c really_done, topten.c topten
-    fn end_topten(&mut self, ev: &mut Vec<GameEvent>) {
-        // card E2 makes the extended line (`writexlentry`); no event without it
-        let xlog = String::new();
-        if !xlog.is_empty() {
-            ev.push(GameEvent::GameEnded { xlog });
-        }
+    /// The killer with the Amulet she has, or after an escape: from the Astral Plane, where she
+    /// offered it to the wrong god, or with a fake one.
+    // C: part of end.c really_done
+    fn noted_killer(&self, how: EndHow) -> Killer {
+        let game = self.ending.game.as_ref();
+        let mut killer = game.map(|g| g.killer.clone()).unwrap_or_default();
+        let carried = self.invent();
+        let mut carried = carried.iter().filter_map(|id| self.arena.items.get(*id));
+        let escaped = how == EndHow::Escaped;
+        let note = if carried.clone().any(is_real_amulet) {
+            " (with the Amulet)"
+        } else if escaped && self.u_uz() == self.dungeon.topology.astral_level {
+            " (in celestial disgrace)"
+        } else if escaped && carried.any(is_fake_amulet) {
+            " (with a fake Amulet)"
+        } else {
+            ""
+        };
+        killer.name.push_str(note);
+        killer
     }
 }

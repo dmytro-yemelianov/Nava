@@ -64,6 +64,7 @@ fn session(w: SimulationWorld) -> AgentSession {
 fn died() -> AgentSession {
     let t = oracle::load("die-jackal-dywypi");
     let mut w = hero(&t);
+    w.set_end_waits(true); // for the answers
     w.scheduler.turn = 3;
     w.end_game(EndHow::Died, Killer::an("jackal"));
     session(w)
@@ -286,18 +287,18 @@ fn entry(points: i64, name: &str, uid: i32) -> TopTenEntry {
 }
 
 #[test]
-fn garbled_record_is_skipped() {
+fn a_garbled_line_ends_the_record() {
     let good =
         "5.0.0 1234 0 3 5 0 20 1 20261210 20261201 501 Val Hum Fem Neu alice,killed by a jackal\n";
     let other = "5.0.0 99 2 4 4 7 12 1 20261210 20261209 502 Wiz Elf Mal Cha bob,quit\n";
-    let text = format!("{good}5.0.0 12 x garbage\nnot a record line\n{other}");
+    let text = format!("{good}{other}5.0.0 12 x garbage\n{good}");
     let list = parse_record(&text);
     assert_eq!(list.len(), 2);
     assert_eq!(list[0], entry(1234, "alice", 501));
     assert_eq!(list[1].death, "quit");
     // C `writeentry` writes them back as they were read.
     assert_eq!(record_text(&list), format!("{good}{other}"));
-    // Fewer than POINTSMIN points end C's list: such a line is skipped too.
+    // Fewer than POINTSMIN points end C's list too.
     assert!(
         parse_record("5.0.0 0 0 1 1 0 16 1 20261210 20261210 0 Val Hum Fem Neu x,quit").is_empty()
     );

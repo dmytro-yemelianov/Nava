@@ -13,6 +13,6 @@ sc-option-list	stub can_make_bones	2
 sc-option-none	stub can_make_bones	2
 sc-others	stub can_make_bones	2
 sc-persmax	stub can_make_bones	2
-sc-plname-long	differs Draw	2
+sc-plname-long	whole	48
 sc-stopped	stub can_make_bones	2
-sc-zero	differs Message	2
+sc-zero	whole	3

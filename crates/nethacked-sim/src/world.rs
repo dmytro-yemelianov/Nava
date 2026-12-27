@@ -33,6 +33,8 @@ pub use losehp::*;
 pub(crate) struct Host {
     /// The bones it has, by C's `bonesid`.
     pub bones: crate::bones::BonesStore,
+    /// The day (yyyymmdd) of the game's end by the host's clock, for the record.
+    pub end_date: Option<i64>,
     /// Its record of past games, C's `record` file.
     pub scores: Vec<crate::topten::TopTenEntry>,
     /// It asks the disclosure's questions before the second half of the end.

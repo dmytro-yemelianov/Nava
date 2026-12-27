@@ -118,6 +118,17 @@ fn log(text: &str) -> GameEvent {
     GameEvent::LogMessage { text: text.into() }
 }
 
+/// `events` without the last, which gives the host the line of the wand's victim.
+fn before_the_end(mut events: Vec<GameEvent>) -> Vec<GameEvent> {
+    let line = "\tdeath=killed by an exploding wand\t";
+    let last = events.pop();
+    assert!(
+        matches!(&last, Some(GameEvent::GameEnded { xlog }) if xlog.contains(line)),
+        "{last:?}"
+    );
+    events
+}
+
 fn explosion(q: u32) -> GameEvent {
     // The q>1 plural keeps C's fixed verb: Rust-only, no C oracle.
     log(if q == 1 {
@@ -347,7 +358,7 @@ fn f_b1_pre_03_half_physical_survives_where_control_dies() {
     w.rng = rng.clone();
     let events = w.step_player_action(zap());
     assert_eq!(
-        events,
+        before_the_end(events),
         vec![
             explosion(1),
             GameEvent::HeroHurt,
@@ -376,7 +387,7 @@ fn f_b1_pre_04_fatal_backfire_stops_before_retirement_exercise_and_time() {
     let events = w.step_player_action(zap());
 
     assert_eq!(
-        events,
+        before_the_end(events),
         vec![
             explosion(1),
             GameEvent::HeroHurt,
@@ -804,7 +815,7 @@ fn f09_zero_cursed_fatal_backfire_stops_before_retirement_exercise_and_time() {
     let events = w.step_player_action(zap());
 
     assert_eq!(
-        events,
+        before_the_end(events),
         vec![
             log(WREST),
             explosion(1),

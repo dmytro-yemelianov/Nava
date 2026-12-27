@@ -6,11 +6,9 @@
 //! command: each call replays the answers given so far and asks the next
 //! question, shows the next page, or ends with [`Reply::Ended`].
 
-use nethacked_data::roles::race_stats;
 use nethacked_i18n::Messages;
 use nethacked_sim::options::PARANOID_QUIT;
-use nethacked_sim::{is_fake_amulet, is_real_amulet, EndHow, GameEnd, Quitting, SimulationWorld};
-use nethacked_types::{Alignment, Locale};
+use nethacked_sim::{EndHow, GameEnd, Quitting, SimulationWorld};
 
 use crate::arms::agreed;
 use crate::command::{
@@ -19,10 +17,9 @@ use crate::command::{
 use crate::endpages::{conduct_page, genocided_page, overview_page, vanquished_page};
 use crate::getobj::Answers;
 use crate::menus::MenuAsk;
-use crate::rip::{death_text, dnum, end_window, hero_name, is_female};
+use crate::rip::{death_text, end_window};
 use crate::session::AgentSession;
-use crate::topten::{rank, record_line, score_page, TopTenEntry};
-use nethacked_sim::topten::DTHSZ;
+use nethacked_sim::topten::TopTenEntry;
 
 /// What the end of the game needs from outside the world: the year for the
 /// tombstone, the date (yyyymmdd) for the record, and the local time (hhmmss) for
@@ -70,7 +67,9 @@ impl AgentSession {
     pub fn set_end_context(&mut self, year: i32, date: u32, record: Vec<TopTenEntry>) {
         let time = self.end_context.time;
         self.end_context = EndContext { year, date, time };
-        self.world_mut().set_scores(record);
+        let world = self.world_mut();
+        world.set_scores(record);
+        world.set_end_date(date);
     }
 
     /// The local time the game ended, as C `hhmmss()` gives it: 142305 is
@@ -136,12 +135,11 @@ impl AgentSession {
             self.remember_lines(&messages);
         }
         let end = self.world().game_end().cloned().unwrap_or(end);
-        let t0 = self.entry(&end);
         if !stopped {
             let year = self.end_context.year;
             page(answers, end_window(self.world(), &end, year))?;
         }
-        let mut lines = self.score_lines(&t0, &end, stopped);
+        let mut lines = end.score_list.clone();
         if lines.iter().any(|l| !l.is_empty()) {
             page(answers, std::mem::take(&mut lines))?;
         }
@@ -151,7 +149,7 @@ impl AgentSession {
         Err(Reply::Ended(EndSummary {
             how: death_text(self.world()),
             score: end.score,
-            record_line: record_line(&t0),
+            record_line: end.record_line.clone(),
             dumplog: self.dumplog(&end),
             lines,
         }))
@@ -200,14 +198,6 @@ impl AgentSession {
             'c' => Messages::conduct_question(w.count_achievements() > 0, loc),
             key => Messages::disclose_question(key, loc),
         }
-    }
-
-    /// The score list as `topten` prints it; an answer that `stopped` the disclosure leaves
-    /// out the list itself.
-    // C: topten.c topten
-    fn score_lines(&self, t0: &TopTenEntry, end: &GameEnd, stopped: bool) -> Vec<String> {
-        let ranking = rank(self.world().scores(), t0);
-        score_page(&ranking, t0, (end.score, stopped), self.world().locale)
     }
 
     /// The page of `q`, answered `c`. An `a` picks the order of the list
@@ -312,71 +302,6 @@ impl AgentSession {
             lines.push(String::new());
         }
         lines
-    }
-
-    // C: topten.c topten (the new entry, t0)
-    fn entry(&self, end: &GameEnd) -> TopTenEntry {
-        let w = self.world();
-        let hero = w.arena.actors.get(w.player_id);
-        let (hp, maxhp) = w.uhp();
-        let code = |s: &str| {
-            let mut c = s.chars();
-            let head = c.next().map(|h| h.to_ascii_uppercase());
-            head.into_iter().chain(c.take(2)).collect::<String>()
-        };
-        let align = match hero.map(|p| p.alignment) {
-            Some(Alignment::Lawful) => "Law",
-            Some(Alignment::Chaotic) => "Cha",
-            _ => "Neu",
-        };
-        let date = i64::from(self.end_context.date);
-        // C `ubirthday`, when the host gave the time the game began
-        let born = w.progress.history.birthday;
-        let born = born.map_or(date, nethacked_sim::calendar::yyyymmdd);
-        TopTenEntry {
-            version: [5, 0, 0],
-            points: end.score,
-            deathdnum: w.ending.outside.map_or(dnum(w.current_branch), |_| 0),
-            deathlev: end.depth,
-            maxlvl: end.maxlvl,
-            hp,
-            maxhp,
-            deaths: i32::try_from(w.ending.umortality).unwrap_or(i32::MAX),
-            deathdate: date,
-            birthdate: born,
-            uid: 0,
-            plrole: code(w.role_name()),
-            plrace: code(race_stats(w.hero_race).noun),
-            plgend: if is_female(w) { "Fem" } else { "Mal" }.into(),
-            plalign: align.into(),
-            name: hero_name(w).chars().take(10).collect(),
-            death: record_death(w, end),
-        }
-    }
-}
-
-// C: topten.c topten (t0->death): formatkiller(..., TRUE) on the killer
-// name really_done has noted the Amulet on. The record keeps C's English.
-fn record_death(w: &SimulationWorld, end: &GameEnd) -> String {
-    let mut killer = end.killer.clone();
-    killer.name.push_str(amulet_note(w, end.how));
-    w.formatkiller(&killer, end.how, DTHSZ + 1, Locale::En)
-}
-
-/// The Amulet she has, or after an escape: from the Astral Plane, where she offered it to the
-/// wrong god, or with a fake one.
-// C: end.c really_done
-fn amulet_note(w: &SimulationWorld, how: EndHow) -> &'static str {
-    let ids = w.invent();
-    let carried: Vec<_> = ids.iter().filter_map(|id| w.arena.items.get(*id)).collect();
-    if carried.iter().any(|it| is_real_amulet(it)) {
-        " (with the Amulet)"
-    } else if how == EndHow::Escaped && w.u_uz() == w.dungeon.topology.astral_level {
-        " (in celestial disgrace)"
-    } else if how == EndHow::Escaped && carried.iter().any(|it| is_fake_amulet(it)) {
-        " (with a fake Amulet)"
-    } else {
-        ""
     }
 }
 

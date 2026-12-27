@@ -1,4 +1,4 @@
-a2-end-disclose-a	differs Message	0
+a2-end-disclose-a	whole	1
 a2-end-disclose-a-esc	whole	1
 a2-end-disclose-n	whole	1
 a2-end-disclose-q	whole	1
@@ -9,9 +9,9 @@ en-cat	stub can_make_bones	2
 en-die-pet	stub can_make_bones	1
 en-disclose-n	stub can_make_bones	1
 en-esc-first	stub can_make_bones	1
-en-escape	differs Message	1
-en-escape-fake	differs Message	1
-en-escape-stop	differs Message	1
+en-escape	whole	2
+en-escape-fake	whole	2
+en-escape-stop	whole	2
 en-genocide-self	whole	2
 en-ghost-jackal	stub can_make_bones	3
 en-gold	stub can_make_bones	1
@@ -32,7 +32,7 @@ en-q-genocided	stub can_make_bones	1
 en-q-overview	stub can_make_bones	1
 en-q-possessions	stub can_make_bones	1
 en-q-vanquished	stub can_make_bones	1
-en-quit-later	differs Message	4
+en-quit-later	whole	5
 en-quit-no	whole	43
 en-quit-paranoid	whole	2
 en-quit-paranoid-no	whole	43

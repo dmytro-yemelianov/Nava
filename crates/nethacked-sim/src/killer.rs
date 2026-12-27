@@ -2,20 +2,38 @@
 //! named. The forms the engine can mark are the unique monster, the
 //! temple priest and the minion (C `ispriest`, `isminion`, by
 //! `priestname`), the shopkeeper by his name, the ghost of a bones file (its name "ghost of
-//! `<hero>`"), an invisible, a hallucinogen-distorted and a named monster.
-//! Not modelled: the imitators ("imitating", "disguised as", "in bat form", text, M8) and the bones file's "of"
-//! (`has_ebones`, M8).
+//! `<hero>`"), an invisible, a hallucinogen-distorted and a named monster, and one that has
+//! another's shape.
 
-use nethacked_arena::{ActorId, ActorRecord, ActorSex};
+use nethacked_arena::{ActorId, ActorRecord, ActorSex, MApType};
 use nethacked_core::peace::A_NONE;
 use nethacked_data::mondata::type_is_pname;
 use nethacked_data::{get_pantheon_for_role, MonsterDef, MonsterSpeciesId as M};
+use nethacked_i18n::an;
 use nethacked_i18n::monnam::{m_monnam, Holy};
 use nethacked_types::{Alignment, Locale};
 
 use crate::end::Killer;
+use crate::monmove::resist::vampshifter;
+use crate::monnam::mon_pmname;
+use crate::objnam::the_unique_pm;
 use crate::props::effects::dist2;
 use crate::world::SimulationWorld;
+
+/// `real`, then `how` it has the shape of `fake`, called `fakenm`; the form of a vampire ("in")
+/// has no article.
+// C: part of `done_in_by` (end.c)
+fn in_shape(real: &str, how: &str, fake: &MonsterDef, fakenm: String) -> String {
+    if how == "in" {
+        return format!("{real} in {fakenm} form");
+    }
+    let shape = match fake {
+        f if type_is_pname(f) => fakenm,
+        f if the_unique_pm(f) => format!("the {fakenm}"),
+        _ => an(&fakenm),
+    };
+    format!("{real} {how} {shape}")
+}
 
 impl SimulationWorld {
     /// C `done_in_by`'s `svk.killer`: "the X" (`KILLED_BY`) for a unique
@@ -34,7 +52,9 @@ impl SimulationWorld {
         let mut buf = String::new();
         // "killed by the high priest" alone isn't
         let lone_high_priest = |d: &&MonsterDef| d.id == Some(M::HIGH_CLERIC) && !mon.mon.ispriest;
-        let unique = def.filter(|d| d.is_unique && !lone_high_priest(d));
+        let shape = self.imitator_name(mon);
+        let changed = shape.is_some() && mon.mon.m_ap_type != MApType::Monster;
+        let unique = def.filter(|d| d.is_unique && !changed && !lone_high_priest(d));
         if unique.is_some_and(|d| !type_is_pname(d)) || (ghost && given.is_some()) {
             buf.push_str("the ");
         }
@@ -45,7 +65,9 @@ impl SimulationWorld {
         if self.hallucination() && self.canspotmon(mon) {
             buf.push_str("hallucinogen-distorted ");
         }
-        if ghost {
+        if let Some(shape) = shape {
+            buf.push_str(&shape);
+        } else if ghost {
             buf.push_str("ghost");
             given.inspect(|n| buf.push_str(&format!(" of {n}")));
         } else if let Some(shk) = self.shkp_of(mon) {
@@ -62,14 +84,51 @@ impl SimulationWorld {
             // the effect of Hallucination on priestname
             buf.push_str(&m_monnam(&self.view_of_record(mon), Locale::En));
         } else {
-            buf.push_str(&def.map_or_else(|| mon.name.clone(), |d| d.name.clone()));
-            given.inspect(|n| buf.push_str(&format!(" called {n}")));
+            buf.push_str(&mon_pmname(def, mon));
+            let called = if mon.mon.ebones.is_some() {
+                "of"
+            } else {
+                "called"
+            };
+            given.inspect(|n| buf.push_str(&format!(" {called} {n}")));
         }
         if by {
             Killer::by(buf)
         } else {
             Killer::an(buf)
         }
+    }
+
+    /// The name of a monster that has or shows the shape of another: "chameleon imitating a
+    /// newt", "vampire in bat form", "giant mimic disguised as a newt"; `None` for any other.
+    // C: part of `done_in_by` (end.c)
+    fn imitator_name(&self, mon: &ActorRecord) -> Option<String> {
+        let own = self.ruleset.monster_for_actor(mon)?;
+        let cham = mon.mon.cham.as_ref();
+        let champtr = cham
+            .and_then(|c| self.ruleset.monster_for_species(c))
+            .unwrap_or(own);
+        let realnm = mon_pmname(Some(champtr), mon);
+        if mon.mon.m_ap_type == MApType::Monster {
+            let fake = u16::try_from(mon.mon.mappearance).ok();
+            let fake = self.ruleset.monster_by_id(M(fake?))?;
+            let how = if vampshifter(mon) {
+                "in"
+            } else {
+                "disguised as"
+            };
+            return Some(in_shape(&realnm, how, fake, mon_pmname(Some(fake), mon)));
+        }
+        if std::ptr::eq(own, champtr) {
+            return None;
+        }
+        let mut fakenm = mon_pmname(Some(own), mon);
+        // "vampire in bat form" rather than "vampire in vampire bat form"
+        if vampshifter(mon) && own.id == Some(M::VAMPIRE_BAT) && realnm.contains("vampire") {
+            fakenm = "bat".into();
+        }
+        let how = if vampshifter(mon) { "in" } else { "imitating" };
+        Some(in_shape(&realnm, how, own, fakenm))
     }
 
     /// The shopkeeper this record is of; `None` for any other monster.
