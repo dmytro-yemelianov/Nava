@@ -1,5 +1,7 @@
 //! Texts of the far look at an object (C `pager.c` `look_at_object`).
 
+mod look;
+
 use nethacked_types::Locale;
 
 /// What an object on the map is stuck in.

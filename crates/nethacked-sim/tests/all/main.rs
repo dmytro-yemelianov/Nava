@@ -117,6 +117,7 @@ mod light_tests;
 mod limbo_tests;
 mod lock_tests;
 mod look_lines_tests;
+mod look_tests;
 mod loot_shop_tests;
 mod loot_tests;
 mod m4_gate1;

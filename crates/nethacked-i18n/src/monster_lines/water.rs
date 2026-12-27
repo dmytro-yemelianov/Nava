@@ -15,7 +15,7 @@ use nethacked_types::Locale;
 
 use crate::grammar::{otense, vtense};
 use crate::imagined::{adjective, Case, Noun};
-use crate::{Imagined, Messages};
+use crate::{t_explain, Imagined, Messages};
 
 /// C `waterbody_name` (pager.c:561): the English name and its Ukrainian forms.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -82,10 +82,29 @@ impl WaterPlace {
         }
     }
 
+    /// C's name; of what a hallucinating hero sees, the name of the true liquid.
+    pub fn plain(self) -> &'static str {
+        self.forms()[0]
+    }
+
+    /// The name in the locale.
+    pub fn name(self, locale: Locale) -> String {
+        let seen = match self {
+            _ if locale == Locale::En => return self.en().into_owned(),
+            Self::Seen(what, liquid) => {
+                (liquid.liquid_noun()).map(|noun| what.uk(noun, Case::Nominative))
+            }
+            _ => None,
+        };
+        seen.unwrap_or_else(|| t_explain(self.plain(), locale))
+    }
+
     /// The Ukrainian accusative.
     pub(super) fn acc(self) -> Cow<'static, str> {
         let seen = match self {
-            Self::Seen(what, liquid) => liquid.liquid_noun().map(|noun| what.uk(noun)),
+            Self::Seen(what, liquid) => {
+                (liquid.liquid_noun()).map(|noun| what.uk(noun, Case::Accusative))
+            }
             _ => None,
         };
         seen.map_or(self.forms()[1].into(), Cow::Owned)
@@ -93,17 +112,25 @@ impl WaterPlace {
 }
 
 impl SeenWater {
-    /// The accusative with the imagined liquid: "стіну йогурту".
-    fn uk(self, liquid: Noun) -> String {
-        let acc = liquid.form(Case::Accusative);
+    /// The nominative or the accusative with the imagined liquid: "стіну йогурту".
+    fn uk(self, liquid: Noun, case: Case) -> String {
+        let acc = liquid.form(case);
         let of = liquid.form(Case::Genitive);
-        let agreed = |word| adjective(word, liquid.gender, Case::Accusative);
+        let agreed = |word| adjective(word, liquid.gender, case);
+        let one = case == Case::Nominative;
         match self {
             Self::Molten => format!("{} {acc}", agreed("розплавлений")),
             Self::Frozen => format!("{} {acc}", agreed("замерзлий")),
-            Self::PoolOf => format!("водойму {of}"),
+            Self::PoolOf => format!(
+                "{} {of}",
+                if one {
+                    "водойма"
+                } else {
+                    "водойму"
+                }
+            ),
             Self::Deep => format!("{} {acc}", agreed("глибокий")),
-            Self::WallOf => format!("стіну {of}"),
+            Self::WallOf => format!("{} {of}", if one { "стіна" } else { "стіну" }),
         }
     }
 

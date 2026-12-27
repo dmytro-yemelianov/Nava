@@ -1,55 +1,55 @@
-l1b-air	stub do_look	0
-l1b-altar	stub do_look	0
-l1b-bars	stub do_look	0
-l1b-cloud	stub do_look	0
-l1b-comma	stub dowhatis	0
-l1b-door	stub do_look	0
-l1b-fountain	stub do_look	0
-l1b-grave	stub do_look	0
-l1b-ice	stub do_look	0
-l1b-invisible	stub do_look	1
-l1b-item	stub dowhatis	0
-l1b-lava	stub do_look	0
-l1b-loop	stub dowhatis	0
-l1b-menu	stub dowhatis	0
-l1b-mon	stub dowhatis	0
-l1b-mon-nohelp	stub dowhatis	0
-l1b-mon-quick	stub do_look	0
-l1b-object	stub dowhatis	0
-l1b-once	stub dowhatis	0
-l1b-opendoor	stub do_look	0
-l1b-pile	stub dowhatis	0
-l1b-self	stub dowhatis	0
-l1b-self-norace	stub do_look	0
-l1b-sink	stub do_look	0
-l1b-stair	stub do_look	0
-l1b-stone	stub do_look	0
-l1b-supp	stub dowhatis	0
-l1b-supp-fence	stub dowhatis	0
+l1b-air	whole	1
+l1b-altar	whole	1
+l1b-bars	whole	1
+l1b-cloud	whole	1
+l1b-comma	whole	2
+l1b-door	whole	1
+l1b-fountain	whole	1
+l1b-grave	whole	1
+l1b-ice	whole	1
+l1b-invisible	whole	2
+l1b-item	whole	2
+l1b-lava	whole	1
+l1b-loop	whole	1
+l1b-menu	whole	2
+l1b-mon	whole	1
+l1b-mon-nohelp	whole	1
+l1b-mon-quick	whole	1
+l1b-object	whole	1
+l1b-once	whole	1
+l1b-opendoor	whole	1
+l1b-pile	whole	1
+l1b-self	whole	1
+l1b-self-norace	whole	1
+l1b-sink	whole	1
+l1b-stair	whole	1
+l1b-stone	whole	1
+l1b-supp	whole	1
+l1b-supp-fence	whole	1
 l1b-swallowed	differs Draw	0
-l1b-tame	stub dowhatis	0
-l1b-terrain-view	differs Message	0
-l1b-throne	stub do_look	0
-l1b-trap	stub do_look	0
-l1b-tree	stub do_look	0
-l1b-wall	stub do_look	0
-l1b-warning	stub do_look	0
-l1b-water	stub do_look	0
-l1b-word-00	stub dowhatis	0
-l1b-word-01	stub dowhatis	0
-l1b-word-02	stub dowhatis	0
-l1b-word-03	stub dowhatis	0
-l1b-word-04	stub dowhatis	0
-l1b-word-05	stub dowhatis	0
-l1b-word-06	stub dowhatis	0
-l1b-word-07	stub dowhatis	0
-l1b-word-08	stub dowhatis	0
-l1b-word-09	stub dowhatis	0
-l1b-word-10	stub dowhatis	0
-l1b-word-11	stub dowhatis	0
-l1b-word-12	stub dowhatis	0
-l1b-word-13	stub dowhatis	0
-l1b-word-14	stub dowhatis	0
-l1b-word-15	stub dowhatis	0
-l1b-word-16	stub dowhatis	0
-l1b-word-17	stub dowhatis	0
+l1b-tame	whole	1
+l1b-terrain-view	whole	2
+l1b-throne	whole	1
+l1b-trap	whole	1
+l1b-tree	whole	1
+l1b-wall	whole	1
+l1b-warning	differs Message	0
+l1b-water	whole	1
+l1b-word-00	whole	2
+l1b-word-01	whole	2
+l1b-word-02	whole	2
+l1b-word-03	whole	2
+l1b-word-04	whole	2
+l1b-word-05	whole	2
+l1b-word-06	whole	2
+l1b-word-07	whole	2
+l1b-word-08	whole	2
+l1b-word-09	whole	2
+l1b-word-10	whole	2
+l1b-word-11	whole	2
+l1b-word-12	whole	2
+l1b-word-13	whole	2
+l1b-word-14	whole	2
+l1b-word-15	whole	2
+l1b-word-16	whole	2
+l1b-word-17	whole	2

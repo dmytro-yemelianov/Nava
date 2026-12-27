@@ -55,9 +55,8 @@ pub(super) fn magic_command(
             let toward = asked.and_then(direction).map(|(dir, _)| dir);
             Command::Act(ActionAst::ShowTrap(toward.unwrap_or(Direction::None)))
         }
-        // C: pager.c do_look. `;` is the client's: its cursor asks the engine
-        // for the square's name, which no trace can follow
-        ";" => Command::NotPorted("do_look", "L1"),
+        // C: pager.c do_look; its cursor's square is the answer
+        ";" => Command::Act(ActionAst::Glance(None)),
         "#" => return extended_magic(answers, world),
         "i" => return dipped_into(answers, world),
         _ => return None,

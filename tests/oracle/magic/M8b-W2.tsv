@@ -21,9 +21,9 @@ w2-remove-off	whole	2
 w2-remove-ring	whole	2
 w2-ride	whole	1
 w2-start-blind	whole	4
-w2-start-catname	stub dowhatis	0
+w2-start-catname	stub look_all	0
 w2-start-deaf	whole	4
-w2-start-dogname	stub dowhatis	0
+w2-start-dogname	stub look_all	0
 w2-start-legacy	whole	2
 w2-start-nudist	whole	4
 w2-start-pauper	unplayed command 6: key "#" ["ext enhance", "yn n"] has no action in replay_turns

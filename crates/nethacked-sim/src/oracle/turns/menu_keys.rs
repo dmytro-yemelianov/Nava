@@ -51,7 +51,7 @@ fn strange_direction(key: &str, answers: &[&str]) -> bool {
         .is_some_and(|key| key != "\\e" && zap_direction(key).is_none())
 }
 
-/// The commands of options, help and menus (M8b). `/` has no action of the engine.
+/// The commands of options, help and menus (M8b).
 // C: cmd.c extcmdlist
 fn menu_command(
     key: &str,
@@ -87,7 +87,7 @@ fn menu_command(
         "v" => ActionAst::Chronicle,
         "V" => ActionAst::VersionShort,
         "^A" => ActionAst::Repeat,
-        "/" => return Some(Ok(Command::NotPorted("dowhatis", "L1"))),
+        "/" => ActionAst::WhatIs,
         // the letter of an object of the inventory's window opens its menu
         "i" => match answers {
             [pick, ..] if answers.get(1) != Some(&"pick a") => {

@@ -1,10 +1,11 @@
 //! The answers C was given, as the engine's replies to its pending questions.
 
 use nethacked_arena::ItemId;
+use nethacked_core::ast::PickKey;
 use nethacked_core::Reply;
 use nethacked_data::object_tables::DEF_INV_ORDER;
-use nethacked_types::Coord;
 
+use super::look_keys::place_of;
 use crate::question::AskForm;
 use crate::question::{
     ItemsAsk, ItemsQuestion, LootQuestion, LootStage, LootStep, MagicAsk, MagicQuestion,
@@ -198,9 +199,14 @@ fn write_reply<'a>(paper: bool, answers: &mut impl Iterator<Item = &'a String>) 
 
 /// C's getpos: the place it was given.
 fn position_reply<'a>(answers: &mut impl Iterator<Item = &'a String>) -> Reply {
-    let at = answers.find_map(|a| a.strip_prefix("at ")?.split_once(' '));
-    let at = at.and_then(|(x, y)| Coord::new(x.parse().ok()?, y.parse().ok()?));
-    at.map_or(Reply::Quit, Reply::Position)
+    let answer = answers.find_map(|a| Some((place_of(a)?, a.rsplit(' ').next())));
+    match answer {
+        Some((at, Some(","))) => Reply::Pick(at, PickKey::Quick),
+        Some((at, Some(";"))) => Reply::Pick(at, PickKey::Once),
+        Some((at, Some(":"))) => Reply::Pick(at, PickKey::Verbose),
+        Some((at, _)) => Reply::Position(at),
+        None => Reply::Quit,
+    }
 }
 
 /// Whether C reads one key for this: a direction, or a letter of the pack.

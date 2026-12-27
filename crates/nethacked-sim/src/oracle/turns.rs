@@ -21,6 +21,7 @@ use super::{Draw, Trace, TraceEvent};
 use crate::world::SimulationWorld;
 
 mod keys;
+mod look_keys;
 mod magic_keys;
 mod menu_keys;
 mod pages;
@@ -31,9 +32,10 @@ use keys::{
     answers_after, asked_replies, cursor_moved, cursor_reply, group_action, is_answer, is_prefix,
     is_setup, picked, travel_action, travel_picking, Command,
 };
+use look_keys::{asks_where_to_look, looks, pick_key, place_of};
 use pages::{compared, shows_a_page, shows_a_passage, ATTRIBUTES};
 use play::play;
-use setup::{ends_at_die, looked, set_up, told_of_her_load};
+use setup::{drawn, ends_at_die, looked, set_up, told_of_her_load};
 
 /// The lines after which C reads the cursor's keys.
 const ASKS_A_PLACE: [fn(Locale) -> &'static str; 4] = [
@@ -178,11 +180,32 @@ impl Turns {
         if self.group.is_empty() && !browses {
             return;
         }
+        if asks_where_to_look(m) {
+            self.settle_look();
+            self.cursor = Some(self.group.len());
+        }
         if browses || asks_where_to(m) || ASKS_A_PLACE.iter().any(|asks| m == asks(Locale::En)) {
             self.cursor = Some(self.group.len());
         }
         if !browses {
             self.msgs.push(m.to_string());
+        }
+    }
+
+    /// The keys of `/`'s and `;`'s cursor become the square they picked, and the answers
+    /// after it stay.
+    // C: pager.c do_look, which asks for a square again and again
+    fn settle_look(&mut self) {
+        if let Some(from) = self.cursor.take() {
+            let keys = self.group.split_off(from);
+            let last = self.group.iter().rev().find_map(|g| place_of(g));
+            let hero = { self.actual.as_ref() }.map(|w| w.hero_coord());
+            let start = last.or(hero);
+            let picked = start.and_then(|start| cursor_moved(start, &keys));
+            let key = keys.iter().find_map(|k| pick_key(k));
+            let reply = picked.map(|at| format!("{at} {}", key.unwrap_or(".")));
+            self.group.extend(reply);
+            self.group.extend(answers_after(keys));
         }
     }
 
@@ -211,6 +234,9 @@ impl Turns {
     /// The keys of the group and the answers C's questions were given, the
     /// square of a cursor among them.
     fn take_group(&mut self) -> (Vec<String>, Vec<String>) {
+        if looks(&self.group) {
+            self.settle_look();
+        }
         let mut group = std::mem::take(&mut self.group);
         self.enlightened = false;
         let mut replies = asked_replies(&group);
@@ -224,7 +250,9 @@ impl Turns {
 
     /// Notes what C said or drew at `e`, an event that changes no state.
     fn note_event(&mut self, e: &TraceEvent) {
-        let playing = !self.group.is_empty() && !self.touched.outlived;
+        // moving the cursor draws in C, which describes each square (`autodescribe`)
+        let moves = looks(&self.group) && self.cursor_moves();
+        let playing = !self.group.is_empty() && !self.touched.outlived && !moves;
         match e {
             TraceEvent::Rng(d) if playing => self.draws.push(d.clone()),
             TraceEvent::Win(m) => self.note_window(m, false),
@@ -270,7 +298,7 @@ impl Turns {
         drop_object_answer(&action, &mut replies);
         self.report.played += 1;
         self.exp.end_group(); // the monsters of a new level
-
+        draw_for_look(&group, actual);
         // C's `m` prefix forces a search or a rest (iflags.menu_requested)
         let forced = !travels && group.iter().any(|g| g == "key m");
         let found = play(
@@ -296,6 +324,13 @@ impl Turns {
             stub,
         });
         false
+    }
+}
+
+/// A look needs the map that the hero has drawn, which no line of a trace tells.
+fn draw_for_look(group: &[String], w: &mut SimulationWorld) {
+    if looks(group) {
+        drawn(w);
     }
 }
 

@@ -4,9 +4,8 @@
 //! The map may show a type that no object there has: of a potion the hero has
 //! not seen, only its class; to a hero who hallucinates, any type. C then
 //! makes an object up for the look, with the draws of `mksobj`, and frees it.
-//! `#name` and the far look of `;` and `/` (the agent's look.rs) ask here.
+//! `#name` and the far look of `;` and `/` (`look`) ask here.
 //! What it says of a monster, the mark `I` and a warning is in `monster`.
-// not modelled: the list of nearby objects (`look_all`, no card).
 // `that_is_a_mimic` names the object a mimic plays with `mimic_object`
 // (makemon/appears.rs)
 
@@ -22,7 +21,12 @@ use crate::throw::closed_door;
 use crate::uhitm::Shown;
 use crate::world::SimulationWorld;
 
+mod checkfile;
+pub use checkfile::InfoStep;
+mod describe;
 mod idtrap;
+mod look;
+mod lookat;
 pub(crate) mod monster;
 mod myself;
 mod terrain;

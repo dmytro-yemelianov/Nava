@@ -25,6 +25,7 @@ pub(super) fn shows_a_page(group: &[String], menu: bool) -> bool {
         "ext conduct",
         "ext genocided",
         "ext vanquished",
+        "key /",
         "key ^W", // the lines of a quest artifact she wishes for
     ];
     !menu && group.iter().any(|g| commands.contains(&g.as_str()))

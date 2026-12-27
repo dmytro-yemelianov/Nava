@@ -56,8 +56,8 @@ w1-spot	differs Mon	1
 w1-spot-invisible	differs Draw	1
 w1-stairs	whole	2
 w1-stairs-quiet	whole	2
-w1-tips-getpos	stub do_look	0
-w1-tips-getpos-off	stub do_look	0
+w1-tips-getpos	whole	2
+w1-tips-getpos-off	whole	2
 w1-tips-off	differs Draw	0
 w1-tips-swim	differs Draw	0
 w1-walls	differs Message	0

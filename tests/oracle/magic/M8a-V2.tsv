@@ -3,7 +3,7 @@ v2-camera	whole	2
 v2-cat-box	whole	2
 v2-climb-pit	whole	9
 v2-explode	whole	3
-v2-far-look-unseen	stub do_look	0
+v2-far-look-unseen	differs Message	0
 v2-figurine-wish	whole	3
 v2-float-up	whole	3
 v2-floor-name	whole	2
@@ -17,7 +17,7 @@ v2-hit-miss	whole	10
 v2-idtrap	whole	4
 v2-kill	whole	10
 v2-look-here	whole	4
-v2-look-trap	stub do_look	0
+v2-look-trap	whole	2
 v2-name-artifact-refused	whole	2
 v2-name-artifact-slip	whole	2
 v2-named-pet	whole	5
@@ -35,25 +35,25 @@ v2-statue-talk	whole	2
 v2-statue-wish	whole	3
 v2-tame	whole	4
 v2-trap-arrow	whole	4
-v2-trap-arrow-seen	stub do_look	8
+v2-trap-arrow-seen	whole	9
 v2-trap-bear	whole	4
-v2-trap-bear-seen	stub do_look	8
+v2-trap-bear-seen	whole	9
 v2-trap-fire	whole	4
-v2-trap-fire-seen	stub do_look	8
+v2-trap-fire-seen	whole	9
 v2-trap-magic	whole	4
-v2-trap-magic-seen	stub do_look	8
+v2-trap-magic-seen	whole	9
 v2-trap-mon-hole	whole	36
 v2-trap-pit	whole	4
-v2-trap-pit-seen	stub do_look	8
+v2-trap-pit-seen	whole	9
 v2-trap-role	whole	300
 v2-trap-rolling	whole	4
-v2-trap-rolling-seen	stub do_look	8
+v2-trap-rolling-seen	whole	9
 v2-trap-squeaky	whole	4
-v2-trap-squeaky-seen	stub do_look	8
+v2-trap-squeaky-seen	whole	9
 v2-trap-statue	differs Draw	2
-v2-trap-statue-seen	stub do_look	8
+v2-trap-statue-seen	differs Message	8
 v2-trap-web	whole	4
-v2-trap-web-seen	stub do_look	8
+v2-trap-web-seen	whole	9
 v2-trapped-mon	whole	30
 v2-unseen	whole	10
 v2-untrap-arrow	whole	4

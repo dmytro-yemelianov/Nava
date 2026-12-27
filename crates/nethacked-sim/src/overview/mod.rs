@@ -9,6 +9,7 @@ use crate::question::{AnnotateQuestion, PendingQuestion};
 use crate::world::SimulationWorld;
 
 mod by_name;
+pub(crate) use by_name::strstri;
 mod chain;
 #[cfg(test)]
 mod chain_tests;

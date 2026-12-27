@@ -115,14 +115,14 @@ impl SimulationWorld {
 
     /// C `next2u(x, y)`: the hero's square and those about it.
     // C: you.h next2u
-    fn next2u(&self, c: Coord) -> bool {
+    pub(super) fn next2u(&self, c: Coord) -> bool {
         let hero = self.hero_coord();
         c == hero || c.is_adjacent(hero)
     }
 }
 
 /// C `lookat` "%s %saltar" with `align_str`.
-fn altar(align: Alignment, high: bool) -> &'static str {
+pub(super) fn altar(align: Alignment, high: bool) -> &'static str {
     match (align, high) {
         (Alignment::Lawful, false) => "lawful altar",
         (Alignment::Neutral, false) => "neutral altar",

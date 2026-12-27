@@ -18,6 +18,8 @@ use object_menus::{hero, new_object, said, show};
 #[allow(dead_code)]
 #[path = "../../nethacked-sim/tests/all/support/one_hero.rs"]
 mod one_hero;
+#[path = "support/what_is.rs"]
+mod what_is;
 
 fn at(x: usize, y: usize) -> Coord {
     Coord::new_unchecked(x, y)
@@ -119,8 +121,7 @@ fn glance(s: &mut AgentSession, c: Coord) -> Vec<String> {
 
 /// `/`, then its row for the map, at `c`.
 fn what_is(s: &mut AgentSession, c: Coord) -> Vec<String> {
-    let answers = [Answer::Menu(vec![0]), Answer::Position(c)];
-    said(s.command(Command::WhatIs, &answers))
+    what_is::what_is(s, 0, Answer::Position(c))
 }
 
 fn json(w: &SimulationWorld) -> serde_json::Value {

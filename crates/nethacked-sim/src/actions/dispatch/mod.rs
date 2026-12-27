@@ -53,7 +53,7 @@ impl SimulationWorld {
             A::Invoke(_) | A::EatHere | A::TinHere | A::Terrain | A::ShowTrap(_)
             | A::ListGenocided => self.dispatch_items(action, u.menu_requested, events),
             A::Request(_) | A::Options | A::TogglePickup | A::DropTypes | A::DropSome { .. }
-            | A::ShowGold | A::Wipe | A::LookAround | A::Help | A::WhatDoes | A::VersionShort
+            | A::ShowGold | A::Wipe | A::LookAround | A::WhatIs | A::Glance(_) | A::Help | A::WhatDoes | A::VersionShort
             | A::History | A::Repeat | A::ItemMenu(_) | A::HereMenu | A::ThereMenu
             => self.dispatch_menus(action, events),
         }

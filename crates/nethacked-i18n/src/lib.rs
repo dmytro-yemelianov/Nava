@@ -987,22 +987,6 @@ impl Messages {
         }
     }
 
-    /// C `do_look` menu entry `/`.
-    pub fn look_on_map(locale: Locale) -> &'static str {
-        match locale {
-            Locale::En => "something on the map",
-            Locale::Uk => "щось на мапі",
-        }
-    }
-
-    /// C `do_look` menu entry `?`.
-    pub fn look_by_symbol(locale: Locale) -> &'static str {
-        match locale {
-            Locale::En => "something else (by symbol or name)",
-            Locale::Uk => "щось інше (за символом або назвою)",
-        }
-    }
-
     /// C `do_look` `getlin` prompt.
     pub fn specify_what(locale: Locale) -> &'static str {
         match locale {

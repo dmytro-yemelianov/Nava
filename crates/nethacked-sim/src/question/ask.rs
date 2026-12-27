@@ -5,6 +5,7 @@
 
 use nethacked_arena::ItemId;
 use nethacked_core::Reply;
+use nethacked_types::Coord;
 use serde::{Deserialize, Serialize};
 
 use super::{PendingQuestion, QuestionKind, QuestionRow, QuestionView, QBUFSZ};
@@ -12,6 +13,7 @@ use crate::cmdq::Canned;
 use crate::events::GameEvent;
 use crate::naming::mungspaces;
 use crate::options::PARANOID_CONFIRM;
+use crate::pager::InfoStep;
 use crate::world::{say, SimulationWorld};
 
 /// How the question is put.
@@ -56,8 +58,17 @@ pub enum Then {
     DropThings { items: Vec<ItemId> },
     /// The menu of what can be done with `obj` (I2).
     ItemActions { obj: ItemId },
-    /// "More info?" about the encyclopedia's `name` (L1).
-    MoreInfo { name: String },
+    /// `/`: its menu, with the letter and the group accelerator of each row.
+    LookMenu { picks: Vec<(char, Option<char>)> },
+    /// `/`: the object of the pack to look up.
+    LookItem,
+    /// `/`: "Specify what?"
+    LookWord,
+    /// "More info?" about the first of `steps`; the cursor goes on from `again`.
+    MoreInfo {
+        steps: Vec<InfoStep>,
+        again: Option<Coord>,
+    },
     /// The reroll of a new hero (W2).
     Reroll,
 }
@@ -291,9 +302,14 @@ impl SimulationWorld {
             Then::Options { names } => self.option_picked(&names, said, events),
             Then::OptionValue { name } => self.option_typed(&name, said, events),
             Then::DropThings { items } => self.drop_picked(&items, said, events),
-            // each card gives its continuation here
-            Then::DropClasses | Then::ItemActions { .. } | Then::MoreInfo { .. } | Then::Reroll => {
+            Then::LookMenu { picks } => self.look_picked(&picks, said, events),
+            Then::LookItem => self.look_item_picked(said, events),
+            Then::LookWord => self.look_word_typed(said, events),
+            Then::MoreInfo { steps, again } => {
+                self.answer_more_info(steps, again, said == Said::Yes, events);
             }
+            // each card gives its continuation here
+            Then::DropClasses | Then::ItemActions { .. } | Then::Reroll => {}
         }
     }
 

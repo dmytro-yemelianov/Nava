@@ -32,6 +32,8 @@ impl SimulationWorld {
             ActionAst::LookAround => {
                 self.dolookaround(events);
             }
+            ActionAst::WhatIs => self.dowhatis(events),
+            ActionAst::Glance(at) => self.doquickwhatis(at, events),
             ActionAst::Help => self.dohelp(events),
             ActionAst::WhatDoes => self.dowhatdoes(events),
             ActionAst::VersionShort => self.doversion(events),

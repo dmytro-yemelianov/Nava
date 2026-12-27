@@ -117,11 +117,14 @@ pub(super) fn asked_replies(group: &[String]) -> Vec<String> {
             "key ?",
             "ext herecmdmenu",
             "ext therecmdmenu",
+            "ext terrain",
         ];
         menus.contains(&g.as_str())
     });
     let answers = group.iter().filter(|g| {
-        let answers = ["yn ", "pick ", "line "].iter().any(|p| g.starts_with(p));
+        let answers = ["yn ", "pick ", "line ", "at "]
+            .iter()
+            .any(|p| g.starts_with(p));
         answers || *g == "line" || by_row && g.starts_with("pickrow ")
     });
     answers.skip(object + invoke).cloned().collect()
@@ -308,7 +311,7 @@ fn at_direction(key: &str, answers: &[&str], hero: Coord) -> Result<ActionAst, S
 }
 
 /// The keys that pick the cursor's square (C `getpos`: `.`, `,`, `;`, `:`).
-const PICK_KEYS: [&str; 4] = ["key .", "key ,", "key ;", "key :"];
+pub(super) const PICK_KEYS: [&str; 4] = ["key .", "key ,", "key ;", "key :"];
 
 /// A group of `_` (travel) whose cursor has not picked its square yet: the keys that move the
 /// cursor are the command's.

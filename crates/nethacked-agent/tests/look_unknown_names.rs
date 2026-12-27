@@ -13,6 +13,10 @@ use nethacked_data::{ItemKindId, ObjIdx};
 use nethacked_sim::{SimulationWorld, COLNO, ROWNO};
 use nethacked_types::{Buc, Coord, Direction, ItemClass, Tile};
 
+#[path = "support/what_is.rs"]
+mod what_is;
+use what_is::what_is;
+
 const HERO: Coord = Coord::new_unchecked(40, 10);
 /// One step east of the hero.
 const NEXT: Coord = Coord::new_unchecked(41, 10);
@@ -170,8 +174,7 @@ fn unknown_types_keep_their_looks_under_and_near_the_hero() {
         let mut texts = lines(s.command(Command::Move(Direction::East), &[]));
         texts.extend(lines(s.command(Command::Look, &[])));
         texts.extend(lines(s.command(Command::Glance, &[Answer::Position(FAR)])));
-        let by_map = [Answer::Menu(vec![0]), Answer::Position(FAR)];
-        texts.extend(lines(s.command(Command::WhatIs, &by_map)));
+        texts.extend(what_is(&mut s, 0, Answer::Position(FAR)));
         for text in texts.iter().filter(|t| has_word(t, &actual)) {
             leaks.push(format!("{actual}: {text}"));
         }

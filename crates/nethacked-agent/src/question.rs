@@ -4,7 +4,9 @@
 //! writes one.
 
 use nethacked_i18n::Messages;
-use nethacked_sim::question::{GetobjOk, ItemsAsk, PendingQuestion, QuestionKind, QuestionView};
+use nethacked_sim::question::{
+    GetobjOk, ItemsAsk, PendingQuestion, QuestionKind, QuestionView, Then,
+};
 use nethacked_sim::{ActionAst, SimulationWorld};
 use nethacked_types::{Coord, Direction};
 
@@ -83,9 +85,22 @@ pub(crate) fn menu_rows(w: &SimulationWorld, q: &QuestionView) -> Vec<Row<usize>
             rows.push((None, heading(Messages::let_to_name(class, false, w.locale))));
             shown = class;
         }
-        rows.push((Some(i), line(row.text.clone(), row.letter)));
+        let keys = [Some(row.letter), group_key(w, i)].into_iter().flatten();
+        rows.push((Some(i), line(row.text.clone(), String::from_iter(keys))));
     }
     rows
+}
+
+/// The second key of row `i` of `/`'s menu (C `gch` of `add_menu`).
+// C: pager.c do_look
+fn group_key(w: &SimulationWorld, i: usize) -> Option<char> {
+    match &w.pending {
+        Some(PendingQuestion::Ask(q)) => match &q.then {
+            Then::LookMenu { picks } => picks.get(i)?.1,
+            _ => None,
+        },
+        _ => None,
+    }
 }
 
 /// The line the engine reads for an answer to a prompt that is not one: a
@@ -181,8 +196,8 @@ fn reply_from_text(kind: QuestionKind, text: &str) -> Result<nethacked_core::Rep
 }
 
 impl AgentSession {
-    /// C `PICK_ONE` for the menus of places and maps: a letter answers at once.
-    // C: cmd.c doterrain, artifact.c invoke_create_portal, apply.c use_grapple
+    /// C `PICK_ONE` for the menus of places, maps and looks: a letter answers at once.
+    // C: cmd.c doterrain, artifact.c invoke_create_portal, apply.c use_grapple, pager.c do_look
     fn menu_mode(&self) -> MenuMode {
         use ItemsAsk as A;
         match &self.world().pending {
@@ -191,6 +206,11 @@ impl AgentSession {
                     q.ask,
                     A::Terrain | A::InvokePortal { .. } | A::GrappleMenu { .. }
                 ) =>
+            {
+                MenuMode::One
+            }
+            Some(PendingQuestion::Ask(q))
+                if matches!(q.then, Then::LookMenu { .. } | Then::LookItem) =>
             {
                 MenuMode::One
             }

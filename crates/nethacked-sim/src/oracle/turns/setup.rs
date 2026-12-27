@@ -19,6 +19,14 @@ pub(super) fn looked(world: &SimulationWorld) -> SimulationWorld {
     w
 }
 
+/// No line of a trace names the squares' `seenv` or what the map shows of them: the map as she
+/// sees it from her square, for a command that reads it.
+// C: vision.c vision_recalc
+pub(super) fn drawn(w: &mut SimulationWorld) {
+    w.vision_recalc();
+    w.update_memory();
+}
+
 /// No line of a trace names `go.oldcap`: `polymon` has told a
 /// hero in another form of her load.
 // C: polyself.c polymon, its encumber_msg

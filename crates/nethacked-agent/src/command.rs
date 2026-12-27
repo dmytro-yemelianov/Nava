@@ -388,7 +388,7 @@ impl AgentSession {
             Command::PrevMsg => Ok(Plan::Show(self.messages())),
             Command::Look => Ok(self.look()),
             Command::Glance => self.glance(answers),
-            Command::WhatIs => self.what_is(answers),
+            Command::WhatIs => act(ActionAst::WhatIs),
             Command::Save => self.ask_save(answers),
             Command::Quit => self.ask_quit(answers),
             Command::Disclose => self.disclose(answers),
