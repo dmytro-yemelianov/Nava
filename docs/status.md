@@ -15,8 +15,8 @@ The board of M8b is in the git history (`d5ba8e75c`); its reports are in `~/.cac
 | O2 | oracle | Sonnet | done | `e8d5f916c` | 31 of 167 scenes whole at the start |
 | B1 | bones | Opus | done | `7ead2e246` | its scenes wait for E1's questions and for level 1 in the overview |
 | B2 | bones | Opus | done | `7ead2e246` | 15 of 24 scenes whole |
-| E1 | end | Opus | running | | |
-| E2 | end | Opus | waits | | |
+| E1 | end | Opus | done | `e7a391408` | 49 of its 50 scenes whole; `v1-choke` is left |
+| E2 | end | Opus | done | `e7a391408` | 15 of 18 scenes whole; no frontend calls `prscore` yet |
 | T1 | mode | Opus | done | `ccc19b496` | the way back at a quit is wired by E1 |
 | M1 | mode | Opus | done | `ccc19b496` | with T1, 13 more scenes whole |
 | R1 | rest | Opus | running | | |
