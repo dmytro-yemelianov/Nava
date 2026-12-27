@@ -1,0 +1,19 @@
+; p1-shop-own: what she dropped in a shop is no charge and is picked up
+@turns
+@want ^msg a - an apple
+@options autopickup,!dropped_nopick
+yn-default n
+setup
+probe
+log on
+key k
+key k
+key k
+key k
+key k
+key d
+yn a
+key j
+key k
+log off
+probe

@@ -1,0 +1,18 @@
+; p1-burden-default: C's default asks from strained
+@turns
+@want You have much trouble lifting
+@options autopickup
+@retry 20
+yn-default n
+setup
+set str 18
+set con 18
+identify
+probe
+log on
+key l
+yn y
+key l
+yn q
+log off
+probe

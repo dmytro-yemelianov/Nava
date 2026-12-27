@@ -1,0 +1,18 @@
+; p1-decor-levit: levitating: the feature is told as she passes
+@turns
+@want There is a fountain here\.
+@options mention_decor
+yn-default n
+setup
+identify
+probe
+log on
+key P
+yn a
+yn r
+key l
+key l
+key l
+key h
+log off
+probe

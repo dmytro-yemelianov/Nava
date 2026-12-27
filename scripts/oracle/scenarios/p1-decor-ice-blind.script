@@ -1,0 +1,15 @@
+; p1-decor-ice-blind: blind on ice: look_here forces the description
+@turns
+@want You try to feel what is on it
+@options mention_decor
+yn-default n
+setup
+set blind 100
+identify
+probe
+log on
+key l
+key l
+key :
+log off
+probe

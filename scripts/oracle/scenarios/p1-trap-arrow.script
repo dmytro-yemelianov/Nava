@@ -1,0 +1,17 @@
+; p1-trap-arrow: the burden question on a trap's square: the step goes on
+@turns
+@want trouble lifting.*arrow
+@options autopickup,pickup_burden:u
+@retry 30
+yn-default n
+setup
+set str 18
+set con 18
+identify
+probe
+log on
+key l
+yn n
+key h
+log off
+probe

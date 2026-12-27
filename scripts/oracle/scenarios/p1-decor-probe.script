@@ -1,0 +1,15 @@
+; p1-decor-probe: probing downward forces the description
+@turns
+@want There is a fountain here\..*There is a fountain here\.
+@options mention_decor
+yn-default n
+setup
+identify
+probe
+log on
+key l
+key z
+yn a
+yn >
+log off
+probe

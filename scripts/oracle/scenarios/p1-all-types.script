@@ -1,0 +1,15 @@
+; p1-all-types: autopickup with no types takes all
+@turns
+@want ^msg [a-z] - a .*dagger
+@options autopickup
+yn-default n
+setup
+identify
+probe
+log on
+key l
+key l
+key l
+key l
+log off
+probe

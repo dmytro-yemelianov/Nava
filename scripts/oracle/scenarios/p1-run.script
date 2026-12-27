@@ -1,0 +1,12 @@
+; p1-run: a run stops at an object and picks it up
+@turns
+@want ^msg [a-z] - a scroll
+@options autopickup,pickup_types:?
+yn-default n
+setup
+identify
+probe
+log on
+key L
+log off
+probe

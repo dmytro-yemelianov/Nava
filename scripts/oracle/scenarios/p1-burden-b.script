@@ -1,0 +1,16 @@
+; p1-burden-b: pickup_burden burdened: the first level is silent
+@turns
+@want ^msg You have a little trouble lifting b - .*^ask You have trouble lifting
+@options autopickup,pickup_burden:b
+@retry 20
+yn-default n
+setup
+set str 18
+set con 18
+identify
+probe
+log on
+key l
+yn n
+log off
+probe

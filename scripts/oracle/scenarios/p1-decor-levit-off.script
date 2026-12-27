@@ -1,0 +1,17 @@
+; p1-decor-levit-off: levitating without mention_decor: pickup still calls describe_decor
+@turns
+@want There is a fountain here\.
+@options autopickup
+yn-default n
+setup
+identify
+probe
+log on
+key P
+yn a
+yn r
+key l
+key l
+key h
+log off
+probe

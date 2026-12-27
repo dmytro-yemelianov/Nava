@@ -1,0 +1,15 @@
+; p1-stolen-off: !pickup_stolen leaves it
+@turns
+@want ^msg You see here .*dagger
+@options autopickup,pickup_types:$,!pickup_stolen
+yn-default n
+setup
+set lost 12 5 stolen
+identify
+probe
+log on
+key l
+key l
+key l
+log off
+probe

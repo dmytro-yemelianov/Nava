@@ -1,0 +1,15 @@
+; p1-toggle: @ toggles autopickup, with and without types
+@turns
+@want Autopickup: ON, for all objects\..*Autopickup: OFF\..*Autopickup: ON, for \$\?! objects\.
+yn-default n
+setup
+identify
+probe
+log on
+key @
+key @
+set option pickup_types:$?!
+key @
+key @
+log off
+probe

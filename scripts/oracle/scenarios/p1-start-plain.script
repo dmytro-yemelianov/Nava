@@ -1,0 +1,10 @@
+; p1-start-plain: the look and pickup at the start of a game
+@want ^msg There is a staircase up out of the dungeon here\.
+@options autopickup
+@log start
+@lua -
+@timeout 60
+probe
+key .
+log off
+probe

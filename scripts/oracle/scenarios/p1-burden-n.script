@@ -1,0 +1,16 @@
+; p1-burden-n: pickup_burden strained asks from overtaxed
+@turns
+@want You have extreme difficulty lifting
+@options autopickup,pickup_burden:n
+@retry 20
+yn-default n
+setup
+set str 18
+set con 18
+identify
+probe
+log on
+key l
+yn n
+log off
+probe

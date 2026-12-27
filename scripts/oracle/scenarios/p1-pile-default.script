@@ -1,0 +1,15 @@
+; p1-pile-default: the default pile_limit: 4 things listed, 5 counted
+@turns
+@want ^msg There are (several|many) objects here
+yn-default n
+setup
+identify
+probe
+log on
+key l
+key l
+key h
+key h
+key :
+log off
+probe

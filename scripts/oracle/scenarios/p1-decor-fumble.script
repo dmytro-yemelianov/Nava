@@ -1,0 +1,21 @@
+; p1-decor-fumble: about to slip: the description of the floor is put off
+@turns
+@want You (are back on|slip|trip|flounder|make)
+@options mention_decor
+@retry 20
+yn-default n
+setup
+set fumbling 4
+identify
+probe
+log on
+key l
+key l
+key l
+key l
+key h
+key h
+key l
+key l
+log off
+probe

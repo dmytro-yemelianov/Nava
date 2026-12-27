@@ -1,0 +1,16 @@
+; p1-nopick: m before a step: nothing is picked up
+@turns
+@want ^msg a - [^\n]*potion.*^msg \$ - 
+@options autopickup
+yn-default n
+setup
+identify
+probe
+log on
+key m
+key l
+key l
+key h
+key l
+log off
+probe

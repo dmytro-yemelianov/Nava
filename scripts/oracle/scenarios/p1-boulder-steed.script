@@ -1,0 +1,16 @@
+; p1-boulder-steed: a boulder beside a wall: pushing it mounted
+@turns
+@want but in vain|but cannot
+@options autopickup
+yn-default n
+setup
+set ride pony
+set skill riding 1
+identify
+probe
+log on
+key l
+key l
+key l
+log off
+probe

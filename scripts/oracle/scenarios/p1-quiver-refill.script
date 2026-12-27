@@ -1,0 +1,24 @@
+; p1-quiver-refill: a thrown thing fills an empty quiver as it is picked up again
+@turns
+@want ^msg .*dart \((at the ready|in quiver)
+@options autopickup
+yn-default n
+setup
+identify
+probe
+log on
+key t
+yn a
+yn l
+key l
+key l
+key l
+key l
+key l
+key l
+key l
+key l
+key l
+key l
+log off
+probe
