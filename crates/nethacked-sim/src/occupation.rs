@@ -181,6 +181,7 @@ impl SimulationWorld {
         }
         // C rhack: autopickup back on, and travel off until a command sets it
         let ctx = &mut self.move_ctx;
+        ctx.told.window.clear();
         (ctx.nopick, ctx.travel, ctx.travel1) = (false, false, false);
         let ml = &mut self.moveloop;
         ml.interrupted = false;

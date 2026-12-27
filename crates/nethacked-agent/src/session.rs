@@ -256,7 +256,9 @@ impl AgentSession {
     // C: allmain.c moveloop_preamble
     pub fn start_clock(&mut self, now: i64) -> Vec<String> {
         let events = self.world.start_session(now);
-        step_messages(&events, self.world.player_id, self.world.locale)
+        let mut lines = step_messages(&events, self.world.player_id, self.world.locale);
+        lines.extend(self.world.here_window()); // of the first pickup
+        lines
     }
 
     /// tty `defmorestr`, localized.

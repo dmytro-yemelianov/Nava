@@ -16,6 +16,7 @@ use crate::mdeath::sticks;
 use crate::mgear::species::attacktype;
 use crate::mtrap::mintrapflags::TOOKPLUNGE;
 use crate::mtravel::is_pit;
+use crate::pickup::AfterPickup;
 use crate::world::{say, SimulationWorld};
 
 impl SimulationWorld {
@@ -88,10 +89,7 @@ impl SimulationWorld {
         if tile.is_pool() || tile.is_lava() {
             self.pooleffects(false, events);
         } else {
-            self.autopickup(events);
-            if self.level.traps.contains_key(&here) {
-                self.dotrap(here, TOOKPLUNGE, events);
-            }
+            self.autopickup(AfterPickup::Plunge, events);
         }
         true
     }

@@ -11,6 +11,7 @@ mod compound;
 mod exceptions;
 mod paranoia;
 mod set;
+mod toggle;
 mod value;
 
 pub use exceptions::AutopickupException;

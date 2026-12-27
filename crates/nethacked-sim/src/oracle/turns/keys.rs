@@ -8,6 +8,7 @@ use nethacked_types::{Coord, Direction, ItemClass, RingHand, Tile, COLNO, ROWNO}
 
 use super::magic_keys::zap_direction;
 use super::menu_keys::early_command;
+use crate::invent::SortLoot;
 use crate::world::SimulationWorld;
 
 /// The step of the hero's key in C's direction letters.
@@ -109,10 +110,11 @@ pub(super) fn asked_replies(group: &[String]) -> Vec<String> {
         true => 2, // the wand and its direction
         false => usize::from(group.iter().any(|g| TAKES_ONE.contains(&g.as_str()))),
     };
-    // the rows of `+`'s menus are picked by their words
+    // the rows of `+`'s menus, and of `D`'s, are picked by their words
     let by_row = group.iter().any(|g| {
         let menus = [
             "key +",
+            "key D",
             "ext wizcast",
             "key ?",
             "ext herecmdmenu",
@@ -243,9 +245,11 @@ fn pick_up(answers: &[&str], world: &SimulationWorld) -> ActionAst {
     };
     let pile = world.arena.items_at_floor(world.hero_coord());
     let mut rows: Vec<usize> = (0..pile.len()).collect();
+    let sorted = world.clone().sortloot(&pile, SortLoot::Loot);
     let place = |&i: &usize| {
         let class = world.arena.items[pile[i]].class;
-        DEF_INV_ORDER.iter().position(|d| *d == class)
+        let within = sorted.iter().position(|id| *id == pile[i]);
+        (DEF_INV_ORDER.iter().position(|d| *d == class), within)
     };
     rows.sort_by_key(place);
     // gold is `$` in the menu and takes no other letter

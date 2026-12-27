@@ -7,6 +7,7 @@ mod displaced;
 pub mod doors;
 mod drop;
 mod drop_several;
+mod drop_types;
 pub mod engrave;
 pub mod equipment;
 mod hero_step;

@@ -113,19 +113,18 @@ fn items_reply<'a>(q: &ItemsQuestion, answers: &mut impl Iterator<Item = &'a Str
 }
 
 /// The rows of a menu whose letters, or words, C was given: none when it was left.
+/// Letters come in the order typed, as the recorder's driver gives them.
 fn picked_rows<'a>(rows: &[QuestionRow], answers: &mut impl Iterator<Item = &'a String>) -> Reply {
     let answer = answers.next().map_or("", String::as_str);
     let words = answer.strip_prefix("pickrow ");
-    let keys = answer.strip_prefix("pick ");
-    let keys = keys.map(counted_letters);
-    let picked = rows.iter().enumerate().filter_map(|(i, r)| {
-        let typed = keys
-            .as_ref()
-            .and_then(|k| k.iter().find(|k| k.0 == r.letter));
-        let named = words.is_some_and(|w| r.text.contains(w));
-        typed.map(|k| (i, k.1)).or_else(|| named.then_some((i, 0)))
-    });
-    Reply::Picks(picked.collect())
+    if let Some(keys) = answer.strip_prefix("pick ") {
+        let row = |key| rows.iter().position(|r| r.letter == key);
+        let typed = counted_letters(keys).into_iter();
+        return Reply::Picks(typed.filter_map(|(k, n)| Some((row(k)?, n))).collect());
+    }
+    let named = rows.iter().enumerate();
+    let named = named.filter(|(_, r)| words.is_some_and(|w| r.text.contains(w)));
+    Reply::Picks(named.map(|(i, _)| (i, 0)).collect())
 }
 
 /// The letters of a menu's `pick`, each with the count typed before it, 0 for none.
@@ -252,7 +251,7 @@ fn ask_reply<'a>(form: &AskForm, answers: &mut impl Iterator<Item = &'a String>)
 
 fn asks_ynq(q: &PendingQuestion) -> bool {
     match q {
-        PendingQuestion::Lock(_) | PendingQuestion::PayDamage(_) => true,
+        PendingQuestion::Lift(_) | PendingQuestion::Lock(_) | PendingQuestion::PayDamage(_) => true,
         PendingQuestion::Music(q) => q.stage != MusicStage::Tune,
         PendingQuestion::Magic(MagicQuestion { ask, .. }) => matches!(ask, MagicAsk::Offer { .. }),
         PendingQuestion::Untrap(q) => !matches!(q.stage, UntrapStage::Tool { .. }),

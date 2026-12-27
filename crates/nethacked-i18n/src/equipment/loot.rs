@@ -257,17 +257,36 @@ impl Messages {
         }
     }
 
-    /// C `query_category`'s row `A` (`CHOOSE_ALL`) and the hint under it.
-    pub fn auto_select_all(locale: Locale) -> [&'static str; 2] {
+    /// C `query_category`'s row `A` (`CHOOSE_ALL`) and the hints under it: the
+    /// second is of `paranoid_confirmation:Autoall`.
+    pub fn auto_select_all(locale: Locale) -> [&'static str; 3] {
         match locale {
             Locale::En => [
                 "Auto-select every relevant item",
                 "    (ignored unless some other choices are also picked)",
+                "    (if no other choices are picked, 'a' is implied)",
             ],
             Locale::Uk => [
                 "Одразу все, що підходить",
                 "    (діє лише разом з іншим вибором)",
+                "    (якщо більше нічого не вибрано, це також 'a')",
             ],
+        }
+    }
+
+    /// C `query_category` with `paranoid_confirmation:Autoall`, of the row `A`.
+    pub fn really_auto_select_all(locale: Locale) -> &'static str {
+        match locale {
+            Locale::En => "Really autoselect All?",
+            Locale::Uk => "Справді вибрати одразу все?",
+        }
+    }
+
+    /// C `query_category`, of the row `A` picked alone.
+    pub fn no_relevant_items(locale: Locale) -> &'static str {
+        match locale {
+            Locale::En => "No relevant items selected.",
+            Locale::Uk => "Не вибрано нічого, що підходить.",
         }
     }
 

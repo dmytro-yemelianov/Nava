@@ -10,22 +10,22 @@ Missing calls: observable (the callee or what it calls draws, prints or asks, so
 
 | Milestone of the file | Functions | Ported | Unported | Unported C lines | Missing calls: observable | silent |
 |---|---:|---:|---:|---:|---:|---:|
-| done | 3222 | 2748 | 474 | 13,057 | 164 | 763 |
+| done | 3222 | 2764 | 458 | 12,377 | 168 | 773 |
 | M6b | 338 | 320 | 18 | 541 | 1 | 59 |
 | M6c | 72 | 69 | 3 | 79 | 0 | 28 |
 | M8 | 214 | 111 | 103 | 4,171 | 18 | 52 |
-| ui | 1234 | 235 | 999 | 27,672 | 23 | 95 |
-| **all** | 5080 | 3483 | 1597 | 45,520 | 206 | 997 |
+| ui | 1234 | 238 | 996 | 27,636 | 23 | 95 |
+| **all** | 5080 | 3502 | 1578 | 44,804 | 210 | 1007 |
 
 ## The plan's tree (M8b)
 
-72 functions on the cards' **Ports** lines, 4 ported; 1 calls their Rust does not make and no marker excuses (0 observable, the rest silent; silent ones in italics); 80 unported functions they reach (1,941 C lines), 0 of them without an owner.
+72 functions on the cards' **Ports** lines, 12 ported; 5 calls their Rust does not make and no marker excuses (1 observable, the rest silent; silent ones in italics); 75 unported functions they reach (1,536 C lines), 0 of them without an owner.
 
 | Owner | Reached unported functions | C lines |
 |---|---:|---:|
 | M8 | 1 | 33 |
 | M8c | 1 | 59 |
-| interface | 78 | 1,849 |
+| interface | 73 | 1,444 |
 
 ### F1
 
@@ -88,7 +88,7 @@ Missing calls: observable (the callee or what it calls draws, prints or asks, so
 
 ### L3
 
-20 ports, 1 ported, 1 missing calls, 94 unported functions reached.
+20 ports, 1 ported, 1 missing calls, 91 unported functions reached.
 
 | Port | Missing calls |
 |---|---|
@@ -138,7 +138,6 @@ Missing calls: observable (the callee or what it calls draws, prints or asks, so
 | cmd.c `enter_explore_mode` | 1 | `doextlist` (table) | 32 | interface |
 | cmd.c `mcmd_addmenu` | 1 | `there_cmd_menu_common` | 11 | interface |
 | dig.c `wiz_debug_cmd_bury` | 1 | `doextlist` (table) | 33 | M8 |
-| do.c `doddrop` | 1 | `doextlist` (table) | 21 | M8b card P2 |
 | do.c `dowipe` | 1 | `doextlist` (table) | 15 | M8b card I2 |
 | do_name.c `docallcmd` | 1 | `act_on_act` (callback) | 103 | interface |
 | do_wear.c `ia_dotakeoff` | 1 | `doextlist` (table) | 9 | M8b card I2 |
@@ -176,9 +175,7 @@ Missing calls: observable (the callee or what it calls draws, prints or asks, so
 | timeout.c `wiz_timeout_queue` | 1 | `doextlist` (table) | 87 | interface |
 | do.c `wipeoff` | 2 | `dowipe` (callback) | 26 | M8b card I2 |
 | invent.c `dispinv_with_action` | 2 | `doprgold` | 39 | M8b card I2 |
-| invent.c `ggetobj` | 2 | `doddrop` | 168 | interface |
 | pager.c `do_look` | 2 | `doquickwhatis` | 291 | M8b card L1 |
-| pickup.c `add_valid_menu_class` | 2 | `doddrop` | 31 | interface |
 | pager.c `checkfile` | 3 | `do_look` | 300 | M8b card L1 |
 | pager.c `do_screen_description` | 3 | `do_look` | 381 | M8b card L1 |
 | pager.c `do_supplemental_info` | 3 | `do_look` | 64 | M8b card L1 |
@@ -201,21 +198,21 @@ Missing calls: observable (the callee or what it calls draws, prints or asks, so
 
 ### P1
 
-5 ports, 0 ported, 0 missing calls, 0 unported functions reached.
+5 ports, 5 ported, 0 missing calls, 0 unported functions reached.
 
 ### P2
 
-4 ports, 1 ported, 0 missing calls, 9 unported functions reached.
+4 ports, 4 ported, 4 missing calls, 4 unported functions reached.
+
+| Port | Missing calls |
+|---|---|
+| do.c `menu_drop` | *`count_justpicked`*, *`find_justpicked`* |
+| do.c `menudrop_split` | `splitobj`, *`welded`* |
 
 | Reached | Depth | From | C lines | Owner |
 |---|---:|---|---:|---|
 | invent.c `ggetobj` | 1 | `doddrop` | 168 | interface |
-| pickup.c `add_valid_menu_class` | 1 | `doddrop` | 31 | interface |
 | pickup.c `allow_all` | 1 | `menu_drop` (callback) | 4 | interface |
-| pickup.c `allow_category` | 1 | `menu_drop` | 70 | interface |
-| pickup.c `count_justpicked` | 1 | `menu_drop` | 11 | interface |
-| pickup.c `find_justpicked` | 1 | `menu_drop` | 10 | interface |
-| pickup.c `query_category` | 1 | `menu_drop` | 283 | interface |
 | worn.c `bypass_objlist` | 1 | `menu_drop` | 11 | interface |
 | worn.c `nxt_unbypassed_obj` | 1 | `menu_drop` | 11 | interface |
 
@@ -391,6 +388,8 @@ Silent calls are in italics.
 | do.c `flooreffects` | *`t_at`* |
 | do.c `goto_level` | *`assign_level`*, *`ledger_no`*, `ok_to_quest` |
 | do.c `hellish_smoke_mesg` | *`olfaction`* |
+| do.c `menu_drop` | *`count_justpicked`*, *`find_justpicked`* |
+| do.c `menudrop_split` | *`welded`*, `splitobj` |
 | do.c `revive_corpse` | *`get_obj_location`*, *`t_at`* |
 | do.c `revive_mon` | *`get_obj_location`* |
 | do.c `schedule_goto` | *`assign_level`* |
@@ -406,12 +405,13 @@ Silent calls are in italics.
 | do_wear.c `Amulet_off` | *`is_pool_or_lava`*, *`on_level`* |
 | do_wear.c `Amulet_on` | `useup` |
 | do_wear.c `Helmet_on` | `curse` |
-| do_wear.c `accessory_or_armor_on` | *`Shield_on` (callback)*, *`Shirt_on` (callback)*, `Armor_on` (callback), `Boots_on` (callback), `Cloak_on` (callback), `Gloves_on` (callback), `Helmet_on` (callback), `discover_object` |
+| do_wear.c `accessory_or_armor_on` | *`Shield_on` (callback)*, *`Shirt_on` (callback)*, *`is_worn`*, `Armor_on` (callback), `Boots_on` (callback), `Cloak_on` (callback), `Gloves_on` (callback), `Helmet_on` (callback), `discover_object` |
 | do_wear.c `armor_or_accessory_off` | `remove_worn_item` |
 | do_wear.c `cancel_don` | *`Shield_on` (callback)*, *`Shirt_on` (callback)*, `Armor_on` (callback), `Boots_on` (callback), `Cloak_on` (callback), `Gloves_on` (callback), `Helmet_on` (callback) |
 | do_wear.c `canwearobj` | `silly_thing` |
 | do_wear.c `doffing` | `Armor_off` (callback), `Boots_off` (callback), `Cloak_off` (callback), `Gloves_off` (callback), `Helmet_off` (callback), `Shield_off` (callback), `Shirt_off` (callback) |
 | do_wear.c `donning` | *`Shield_on` (callback)*, *`Shirt_on` (callback)*, `Armor_on` (callback), `Boots_on` (callback), `Cloak_on` (callback), `Gloves_on` (callback), `Helmet_on` (callback) |
+| do_wear.c `menu_remarm` | *`is_worn` (callback)*, `query_category` |
 | dog.c `discard_migrations` | `discard_minvent` |
 | dog.c `dogfood` | *`obj_has_timer`* |
 | dog.c `keepdogs` | *`ledger_no`* |
@@ -539,6 +539,7 @@ Silent calls are in italics.
 | invent.c `display_inventory` | *`cmdq_clear`*, *`cmdq_pop`* |
 | invent.c `display_pickinv` | *`count_unidentified`*, *`inv_cnt`*, *`not_fully_identified`* |
 | invent.c `doorganize` | *`check_invent_gold`* |
+| invent.c `dotypeinv` | *`this_type_only` (callback)*, `query_category` |
 | invent.c `freeinv` | *`extract_nobj`* |
 | invent.c `freeinv_core` | *`is_quest_artifact`* |
 | invent.c `getobj` | *`cmdq_add_key`* |
@@ -720,6 +721,7 @@ Silent calls are in italics.
 | pager.c `object_from_map` | *`costly_spot`*, *`obj_stop_timers`*, *`sobj_at`* |
 | pager.c `waterbody_name` | *`isok`*, *`on_level`* |
 | pickup.c `able_to_loot` | *`t_at`* |
+| pickup.c `allow_category` | *`set_bknown`* |
 | pickup.c `boh_loss` | `obj_extract_self` |
 | pickup.c `carry_count` | *`money_cnt`* |
 | pickup.c `do_boh_explosion` | `is_boh_item_gone`, `obj_extract_self` |
@@ -727,10 +729,11 @@ Silent calls are in italics.
 | pickup.c `doloot_core` | *`nxtobj`*, *`sobj_at`* |
 | pickup.c `in_container` | *`sellobj_state`*, *`stop_timer`* |
 | pickup.c `lift_object` | *`carrying`* |
+| pickup.c `menu_loot` | *`allow_category`*, *`count_justpicked`*, *`find_justpicked`*, `query_category` |
 | pickup.c `observe_quantum_cat` | `obj_extract_self` |
 | pickup.c `out_container` | `obj_extract_self` |
 | pickup.c `pick_obj` | `obj_extract_self` |
-| pickup.c `pickup` | *`nomul`*, *`t_at`* |
+| pickup.c `pickup` | *`allow_category`*, *`t_at`* |
 | pickup.c `query_objlist` | *`dmgtype_fromattack`* |
 | pickup.c `reverse_loot` | *`g_at`*, *`inv_cnt`* |
 | pickup.c `tipcontainer` | *`get_obj_location`*, `obj_extract_self`, `useupf` |

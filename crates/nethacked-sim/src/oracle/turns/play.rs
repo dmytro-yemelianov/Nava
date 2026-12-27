@@ -33,7 +33,13 @@ fn answered_here(
     let mut events = Vec::new();
     match command {
         Command::Look => {
-            actual.look_here(0, false, &mut events); // C: invent.c dolook
+            // C: invent.c dolook
+            let start = actual.begin_hero_action();
+            actual.look_here(0, Default::default(), &mut events);
+            if actual.blind() {
+                actual.scheduler.hero_act(NORMAL_SPEED); // she feels about her
+                actual.end_hero_action(start, false, &mut events);
+            }
         }
         Command::Inventory => {}
         // its window is the frontend's, but for the line of an empty pack

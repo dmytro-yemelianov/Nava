@@ -17,7 +17,7 @@ impl AgentSession {
     // C: do_wear.c doddoremarm
     pub(crate) fn take_off_all(&mut self, answers: &mut Answers) -> Arm {
         let w = self.world_mut();
-        let worn = menus::pack(w).into_iter().any(|obj| obj.is_worn(w));
+        let worn = w.menu_pack().into_iter().any(|obj| obj.is_worn(w));
         if w.takeoff_under_way() || !worn {
             // no menu: the engine says "You continue %s." and resumes
             // (takeoff.what || takeoff.mask), or that nothing is worn
@@ -32,7 +32,7 @@ impl AgentSession {
 // C: do_wear.c menu_remarm
 fn menu_remarm(w: &mut SimulationWorld, answers: &mut Answers) -> Arm {
     let loc = w.locale;
-    let pack = menus::pack(w);
+    let pack = w.menu_pack();
     let picks = worn_categories(w, &pack, answers)?;
     if picks.is_empty() {
         return Ok(Plan::Show(Vec::new()));

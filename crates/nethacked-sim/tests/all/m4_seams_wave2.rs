@@ -101,6 +101,7 @@ fn an_action_index_is_an_index_into_invent() {
 
 fn ask(sim: &mut SimulationWorld) {
     sim.pending = Some(PendingQuestion::Call(CallQuestion {
+        auto: None,
         otyp: K::POT_HEALING.obj_index(),
         prompt: "Call a type:".into(),
         spent: 0,
@@ -208,6 +209,7 @@ fn pending_question_round_trips_through_save() {
             giver: WishGiver::Wand(pack[0]),
         }),
         PendingQuestion::Call(CallQuestion {
+            auto: None,
             otyp: K::WAN_SLEEP.obj_index(),
             prompt: "Call it:".into(),
             spent: 12,
