@@ -141,24 +141,16 @@ impl SimulationWorld {
         let mut events = Vec::new();
         let new_game = self.moveloop.new_game;
         self.first_look(&mut events);
-        if self.clock.full_moon() {
-            self.change_luck(-1);
-        }
-        if self.clock.friday13 {
-            self.change_luck(1);
-        }
-        self.clock = Clock::starting(now);
+        self.turn_clock(Clock::starting(now));
         self.progress.history.urealtime.start_timing = Some(now);
         self.progress.history.birthday.get_or_insert(now);
         if self.clock.full_moon() {
             say(&mut events, Messages::full_moon_tonight(self.locale));
-            self.change_luck(1);
         } else if self.clock.new_moon() {
             say(&mut events, Messages::new_moon_tonight(self.locale));
         }
         if self.clock.friday13 {
             say(&mut events, Messages::friday_the_13th(self.locale));
-            self.change_luck(-1);
         }
         events.append(&mut self.move_ctx.told.start); // the pickup of a new game
         match new_game {
@@ -166,6 +158,21 @@ impl SimulationWorld {
             false => self.resume_play(&mut events),
         }
         events
+    }
+
+    /// The time of the host is `clock`. The luck of another day goes, that of its day comes.
+    // C: parts of save.c dosave0 and allmain.c moveloop_preamble
+    pub(crate) fn turn_clock(&mut self, clock: Clock) {
+        let day = |c: &Clock| (c.full_moon(), c.friday13);
+        let (old, new) = (day(&self.clock), day(&clock));
+        self.clock = clock;
+        if old == new {
+            return;
+        }
+        let luck = [(old.0, -1), (old.1, 1), (new.0, 1), (new.1, -1)];
+        for (_, change) in luck.into_iter().filter(|(holds, _)| *holds) {
+            self.change_luck(change);
+        }
     }
 
     /// A restored game goes on: the engraving under her, the damage of the shops, her burden,

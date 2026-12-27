@@ -21,13 +21,14 @@ mod contents;
 pub(crate) mod delayed;
 mod die;
 mod helpless;
+mod kept_step;
 mod quit;
 mod really_done;
 mod savelife;
 mod valuables;
 
 pub use arise::GraveArise;
-pub(crate) use die::KeptStep;
+pub(crate) use kept_step::{DieAnswer, KeptStep};
 pub use quit::Quitting;
 pub use valuables::EndValuable;
 

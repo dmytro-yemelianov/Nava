@@ -8,7 +8,7 @@ impl SimulationWorld {
         let mut snapshot = self.clone_to_save();
         snapshot.register_existing_artifacts();
         snapshot.reconcile_object_timers();
-        serde_json::to_string(&snapshot)
+        self.save_kept_step(serde_json::to_string(&snapshot)?)
     }
 
     /// Deserialize a saved simulation world, validating ruleset reference compatibility.
@@ -19,7 +19,9 @@ impl SimulationWorld {
     ) -> Result<Self, LoadError> {
         // Keep the legacy acceptance contract, including no post-catchup
         // rejection. The bounded owner boundary additionally revalidates.
-        Ok(Self::prepare_native_import(json, rs, rref)?.catch_up_native_import())
+        let mut world = Self::prepare_native_import(json, rs, rref)?.catch_up_native_import();
+        world.load_kept_step(json)?;
+        Ok(world)
     }
 
     /// Compatibility decoder only: preserve native serde policies and error order.
