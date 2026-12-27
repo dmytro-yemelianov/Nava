@@ -805,3 +805,30 @@ At list prices, for the window of `pipeline_metrics.py` from 02:20 UTC on 2026-1
 - **A full disk stopped both repair agents once.** Other sessions' temporary folders held about 117 GB; no work was lost.
 - **Parity is 387 present, 134 partial and 22 missing, of 543 rows.** At v0.16.0 it was 251, 253, 37 and 2 unsure. Most of the rise is the audit: old rows whose evidence already proved them.
 - **The page's wasm grew by 8.3%, from 12,542,524 to 13,577,486 bytes.** A save after 29 levels stayed at 7.5 MB.
+
+## M8b, options, interface and help, to v0.18.0 (2026-12-27)
+
+At list prices, for the window of `pipeline_metrics.py` from 00:16 UTC on 2026-12-27, where the window of the M8a section ends, to 11:39 UTC, before the pull request. The tests and the replays are by `gate_metrics.py v0.17.0`.
+
+| Group | Agents | Dollars | Active minutes | Note |
+|---|---:|---:|---:|---|
+| Plan review (Opus finders, Sonnet refuters) | 8 | 6.9 | 19.1 | |
+| State and oracle, wave 0 (Sonnet) | 2 | 15.6 | 257.6 | X1 and X2, O1 and O2 |
+| Port batches (Opus) | 4 | 83.0 | 512.3 | W1 and W2, L1 to L3, P1 and P2, I1 and I2 |
+| Ukrainian words U1 (Sonnet) | 1 | 1.0 | 6.6 | |
+| Gate 1 review (Opus) | 9 | 13.8 | 30.8 | GR36, 29 findings |
+| Repairs Y1 and Y2 (Opus) | 2 | 13.6 | 103.3 | |
+| Oracle repair Y3 (Sonnet) | 1 | 1.4 | 46.8 | |
+| Frontends F1 and F2 (Sonnet) | 2 | 7.2 | 107.7 | |
+| Cleanup Z1 (Sonnet) | 1 | 2.2 | 29.9 | |
+| Final review (Fable) | 8 | 49.2 | 106.3 | GR37, 16 findings |
+| Repairs Y4 (Opus) and F3 (Sonnet) | 2 | 11.9 | 122.0 | |
+| The orchestrator | 1 | 32.4 | 444.0 | |
+| Total | 41 | 238 | 1786 | Opus $158, Fable $49, Sonnet $31; cache write 47%, output 28%, cache read 26% |
+
+- **Gate 1's review cost $0.48 a finding with Opus, the final one $3.08 with Fable.** The diffs differ, so this compares prices only. The three reviews cost $69.9, 29% of the release (M8a: 27%).
+- **Of the recorded scenes, 4029 of 4118 replay whole (97.8%).** At v0.17.0 it was 3517 of 3630 (96.9%); this release added 488 scenes.
+- **The `#[test]` count went from 4939 to 5114, and `#[ignore` stayed at 3.** Five tests were removed by name, each with its commit in the report of gate_metrics.
+- **Idle time was 250 of 2036 wall minutes:** 121 waiting for background work, 105 unexplained, 24 with the Mac asleep. In M8a it was 1390 of 3270, 893 of them asleep.
+- **Parity is 417 present, 117 partial and 9 missing, of 543 rows.** At v0.17.0 it was 387, 134 and 22.
+- **The page's wasm grew by 8.5%, from 13,577,486 to 14,729,093 bytes.** A save after 29 levels stayed at 7.5 MB, and 200 bot games took a median of 2.06 s each (v0.17.0: 2.04 s).

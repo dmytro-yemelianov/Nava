@@ -1,7 +1,7 @@
 # Status
 
 **M8b — options and commands** (v0.18.0): [design of M8](superpowers/specs/2026-12-26-m8-flavor-design.md) and [plan](superpowers/plans/2026-12-27-m8b-options.md).
-Latest release: [v0.17.0](https://github.com/dmytro-yemelianov/NetHackED/releases/tag/v0.17.0) (M8a, [PR #95](https://github.com/dmytro-yemelianov/NetHackED/pull/95)).
+Latest release: [v0.18.0](https://github.com/dmytro-yemelianov/NetHackED/releases/tag/v0.18.0) (M8b, [PR #97](https://github.com/dmytro-yemelianov/NetHackED/pull/97)).
 The board of M8a is in the git history (`6bd87cc7c`); its reports are in `~/.cache/nethacked-m8a/reports/`.
 
 | Task | Lane | Model | State | Commit | Note |

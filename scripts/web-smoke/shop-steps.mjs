@@ -66,7 +66,9 @@ export async function shopScenes({ key, js, must, t, sleep, send }) {
   const to = await hero();
   check('a touch on the map travels there', to.x === from.x + dx && to.y === from.y + dy, JSON.stringify([from, to]));
   await tap('#touch [data-cmd="travel"]');
-  await must('travel asks where', /Where do you want to travel to\?/);
+  await must('the first cursor of the game shows its tip', /Tip: Farlooking or selecting a map location/);
+  await tap('#touch [data-key=" "]');
+  await must('travel asks where', /Move cursor to the desired destination:(?![\s\S]*Tip:)/);
   await tapCell(from.x, from.y + 1);
   const back = await hero();
   check('the touch names the goal', back.x === from.x && back.y === from.y, JSON.stringify([from, back]));

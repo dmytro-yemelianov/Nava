@@ -18,7 +18,8 @@ export async function steps({ key, type, screen, js, sleep, send }) {
   if (glyph !== 'd') process.exitCode = 1;
   const dir = { '-1,0': 'h', '1,0': 'l', '0,-1': 'k', '0,1': 'j', '-1,-1': 'y', '1,-1': 'u', '-1,1': 'b', '1,1': 'n' }[`${dx},${dy}`];
   await key('C'); await must('C asks what to name', /What do you want to name\?[\s\S]*a monster/); await key('m');
-  await must('C m moves the cursor', /Move cursor to the monster you want to name/); await key(dir); await key('.');
+  await must('C m moves the cursor', /Move cursor to the monster you want to name/);
+  await must('the first cursor of a game shows its tip', /Tip: Farlooking or selecting a map location/); await key(' '); await key(dir); await key('.');
   await must('C m asks the name', /What do you want to call the little dog\?/); await type('Rex'); await key('Enter');
   await key(';'); await key(dir); await key('.'); await must('the pet has its name', /tame little dog called Rex/);
   await key('C'); await key('m'); await key('.'); await must('the hero cannot be renamed', /cannot be renamed/);
