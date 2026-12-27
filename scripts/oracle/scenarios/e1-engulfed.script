@@ -1,0 +1,13 @@
+; e1-engulfed: ^X: engulfed by a fog cloud
+@turns
+@want ^(menu|win) [^\n]*engulfed by
+@retry 30
+yn-default n
+setup
+probe
+log on
+repeat 8 keys ms
+key ^X
+key \e
+log off
+probe

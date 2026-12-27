@@ -204,16 +204,19 @@ impl Messages {
     /// C `doseduce` (mhitu.c:2081, :2085): "%s puts %s on your right %s." or
     /// left.
     pub fn puts_ring_on(who: &str, ring: &str, right: bool, hand: &str, locale: Locale) -> String {
-        let (en, uk) = if right {
-            ("right", "праву")
-        } else {
-            ("left", "ліву")
+        let line = {
+            let (en, uk) = if right {
+                ("right", "праву")
+            } else {
+                ("left", "ліву")
+            };
+            tr(
+                locale,
+                format!("{who} puts {ring} on your {en} {hand}."),
+                format!("{who} надягає {ring} вам на {uk} руку."),
+            )
         };
-        tr(
-            locale,
-            format!("{who} puts {ring} on your {en} {hand}."),
-            format!("{who} надягає {ring} вам на {uk} руку."),
-        )
+        crate::imagined::body_line(line, locale, "hand", hand)
     }
 
     /// C `doseduce` (mhitu.c:2093, :2102): "%s replaces %s with %s."

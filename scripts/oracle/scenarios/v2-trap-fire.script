@@ -1,0 +1,16 @@
+; v2-trap-fire: trapname: she walks into a fire trap
+@turns
+@want ^msg [^\n]*tower of flame erupts
+@retry 30
+@nowizard
+yn-default n
+setup
+set hallu 100
+probe
+log on
+key l
+key s
+key h
+key s
+log off
+probe

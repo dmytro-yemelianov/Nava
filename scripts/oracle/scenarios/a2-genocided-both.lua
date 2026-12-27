@@ -1,0 +1,2 @@
+-- a2-genocided-both: genocided and extinct
+--@include mgroom

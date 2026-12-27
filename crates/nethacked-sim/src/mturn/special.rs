@@ -342,7 +342,7 @@ impl SimulationWorld {
     pub(crate) fn angry_gesture_of(&mut self, mon: ActorId) -> String {
         let nolimbs = self.mdat(mon).is_some_and(nethacked_data::mondata::nolimbs);
         let part = if nolimbs { Part::Head } else { Part::Arm };
-        let his = crate::seduce::sex_of(self.mon_gender(mon));
+        let his = self.pronoun_sex(mon);
         Messages::angry_gesture(nolimbs, his, self.body_part(mon, part), self.locale)
     }
 

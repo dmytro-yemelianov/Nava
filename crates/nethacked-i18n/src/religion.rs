@@ -2,7 +2,9 @@
 //! the voice that comes with it.
 
 use crate::grammar::vtense;
-use crate::{capitalize_first, Locale, Messages};
+use crate::imagined::{god_in, Case};
+use crate::{capitalize_first, t_align, Locale, Messages};
+use nethacked_types::Alignment;
 
 pub mod glow;
 pub mod offering;
@@ -37,25 +39,40 @@ impl Messages {
         feet: &str,
         locale: Locale,
     ) -> String {
-        match (locale, what) {
-            (Locale::En, what) => {
-                let verb = if what.is_some() { "appear" } else { "land" };
-                let place = if levitating { "beneath" } else { "at" };
-                let what = capitalize_first(what.unwrap_or("something"));
-                let verb = vtense(Some(&what), verb);
-                format!("{what} {verb} {place} your {feet}!")
-            }
-            (Locale::Uk, what) => {
-                let place = if levitating {
-                    "Під вашими ногами"
-                } else {
-                    "Біля ваших ніг"
-                };
-                match what {
-                    Some(what) => format!("{place} з'являється {what}!"),
-                    None => format!("{place} щось падає!"),
+        let line = {
+            match (locale, what) {
+                (Locale::En, what) => {
+                    let verb = if what.is_some() { "appear" } else { "land" };
+                    let place = if levitating { "beneath" } else { "at" };
+                    let what = capitalize_first(what.unwrap_or("something"));
+                    let verb = vtense(Some(&what), verb);
+                    format!("{what} {verb} {place} your {feet}!")
+                }
+                (Locale::Uk, what) => {
+                    let place = if levitating {
+                        "Під вашими ногами"
+                    } else {
+                        "Біля ваших ніг"
+                    };
+                    match what {
+                        Some(what) => format!("{place} з'являється {what}!"),
+                        None => format!("{place} щось падає!"),
+                    }
                 }
             }
+        };
+        crate::imagined::body_line(line, locale, "feet", feet)
+    }
+
+    /// C `dfeature_at` of an altar: "%saltar to %s (%s)" with `align_str`.
+    pub fn altar_to(god: &str, align: Alignment, high: bool, locale: Locale) -> String {
+        let god = &god_in(god, Case::Genitive, locale);
+        let align = t_align(align, locale).to_lowercase();
+        match (locale, high) {
+            (Locale::En, false) => format!("altar to {god} ({align})"),
+            (Locale::En, true) => format!("high altar to {god} ({align})"),
+            (Locale::Uk, false) => format!("вівтар {god} ({align})"),
+            (Locale::Uk, true) => format!("високий вівтар {god} ({align})"),
         }
     }
 
@@ -63,6 +80,7 @@ impl Messages {
     /// itself when there are no `words`.
     // C: pray.c godvoice
     pub fn godvoice(god: &str, voice: usize, words: Option<&str>, locale: Locale) -> String {
+        let god = &god_in(god, Case::Genitive, locale);
         let (en, uk) = GODVOICES[voice % GODVOICES.len()];
         let quoted = |open, close| words.map_or(String::new(), |w| format!("{open}{w}{close}"));
         match locale {

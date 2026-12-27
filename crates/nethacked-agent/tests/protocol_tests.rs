@@ -181,7 +181,7 @@ fn mcp_step_enum_matches_accepted_actions() {
             "quivercount" => json!({"text": "1", "expected_item": token}),
             "quiver" => json!({"index": 1}),
             "throw" | "fire" | "chat" | "run" | "rush" => json!({"direction": "east"}),
-            "open_door" | "close_door" | "untrap" => json!({"direction": "east"}),
+            "open_door" | "close_door" | "untrap" | "showtrap" => json!({"direction": "east"}),
             "zap_selected" => json!({"index": 0, "direction": "east"}),
             "travel" => json!({"x": 3, "y": 3}),
             "enhance" => json!({"text": "dagger"}),

@@ -22,7 +22,7 @@ fn at(x: usize, y: usize) -> Coord {
 
 /// The hero of `pack_hero`, at (10, 5), with `quantity` unseen objects of
 /// `kind` on the floor five columns east.
-fn afar(kind: K, quantity: u32) -> (SimulationWorld, ItemId) {
+pub(super) fn afar(kind: K, quantity: u32) -> (SimulationWorld, ItemId) {
     let mut w = hero();
     for (x, y) in (8..=16).flat_map(|x| (3..=7).map(move |y| (x, y))) {
         w.level.set_tile(at(x, y), Tile::Room);
@@ -34,9 +34,9 @@ fn afar(kind: K, quantity: u32) -> (SimulationWorld, ItemId) {
     (w, id)
 }
 
-const FAR: Coord = Coord { x: 15, y: 5 };
+pub(super) const FAR: Coord = Coord { x: 15, y: 5 };
 
-fn call_floor(w: &mut SimulationWorld, at: Coord) -> Vec<String> {
+pub(super) fn call_floor(w: &mut SimulationWorld, at: Coord) -> Vec<String> {
     let name = "x".into();
     act(w, ActionAst::CallFloor { name, at: Some(at) })
 }
@@ -155,6 +155,7 @@ fn a_hallucinating_hero_is_not_told_what_lies_there() {
         if c.rn2(3) != 0 {
             c.rn2(2);
         }
+        w.update_memory();
         let what = who_calls_her(&mut w);
         rings += usize::from(what.ends_with(" ring"));
         plain += usize::from(state(&w) == state(&c));
@@ -183,14 +184,13 @@ fn a_type_she_sees_that_lies_there_is_the_real_one() {
         let on_floor = ItemLocation::Floor(FAR);
         new_object(&mut w, kind, on_floor, Buc::Uncursed, 0);
     }
-    w.update_memory();
     w.hero.afflictions.transient.hallucinating = 1000;
     let mut real = 0;
     for _ in 0..100 {
+        w.update_memory();
         let before = state(&w);
         w.look_at_object(FAR).unwrap();
         real += usize::from(state(&w) == before);
-        w.rn2(2); // the next look is another one
     }
     // but for the 23 looks without a type
     assert!((85..100).contains(&real), "{real}");

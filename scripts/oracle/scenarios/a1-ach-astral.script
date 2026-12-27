@@ -1,0 +1,15 @@
+; a1-ach-astral: achievement astral recorded once, given twice
+@turns
+@want ^cmd ext conduct
+@retry 3
+yn-default n
+setup
+set achievement 8
+set achievement 8
+probe
+log on
+key #
+ext conduct
+key \e
+log off
+probe

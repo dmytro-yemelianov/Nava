@@ -1,0 +1,14 @@
+; a2-genocided-one: one species genocided
+@turns
+@want ^cmd ext genocided
+@retry 3
+yn-default n
+setup
+set genocided jackal
+probe
+log on
+key #
+ext genocided
+key \e
+log off
+probe

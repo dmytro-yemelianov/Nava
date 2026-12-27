@@ -1,0 +1,19 @@
+; v1-hands-stop: hcolor: the red glow of her hands stops
+@turns
+@want ^word hcolor .* @ nohandglow\(
+@retry 20
+yn-default n
+setup
+set hallu 100
+probe
+log on
+key r
+yn a
+key l
+key l
+key l
+key l
+key l
+key l
+log off
+probe

@@ -42,6 +42,13 @@ impl WasmGameSession {
         let lines = self.session.start_clock(now as i64);
         serde_json::to_string(&lines).unwrap_or_else(|_| "[]".into())
     }
+
+    /// The host's time now, as [`Self::start_clock_json`] reads it: the page
+    /// gives it before each command. A game without a clock stays so.
+    #[wasm_bindgen(js_name = setTime)]
+    pub fn set_time(&mut self, now: f64) {
+        self.session.set_time(now as i64);
+    }
 }
 
 #[wasm_bindgen]

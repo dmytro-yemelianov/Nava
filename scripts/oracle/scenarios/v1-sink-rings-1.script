@@ -1,0 +1,40 @@
+; v1-sink-rings-1: hliquid, hcolor: rings down a sink, part 1
+@turns
+@want ^word hliquid .* @ dosinkring\(
+@retry 20
+@cap 500
+yn-default n
+setup
+set hallu 100
+probe
+log on
+key d
+yn a
+key d
+yn b
+key d
+yn c
+key d
+yn d
+key d
+yn e
+key d
+yn f
+key d
+yn g
+key d
+yn h
+key d
+yn i
+key d
+yn j
+key d
+yn k
+key d
+yn l
+key d
+yn m
+key d
+yn n
+log off
+probe

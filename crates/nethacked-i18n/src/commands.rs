@@ -3,6 +3,7 @@
 //! the blind look.
 
 mod underfoot;
+mod welcome;
 use underfoot::command_help_uk_underfoot;
 
 use crate::{t_align, Locale, Messages};
@@ -116,6 +117,10 @@ fn command_help_uk_m4(name: &str) -> Option<&'static str> {
         "showspells" => "переглянути та впорядкувати відомі закляття",
         "turn" => "відігнати нежить",
         "annotate" => "дати назву цьому рівню",
+        "attributes" => "показати ваші властивості",
+        "conduct" => "перелічити дотримані добровільні обмеження",
+        "vanquished" => "перелічити переможених монстрів",
+        "chronicle" => "показати перебіг важливих подій",
         "overview" => "показати огляд дослідженого підземелля",
         "call" => "назвати монстра, окремий предмет або тип предметів",
         "inventtype" => "показати інвентар одного класу предметів",
@@ -181,7 +186,7 @@ impl Messages {
     pub fn which_ring_finger(ring: bool, finger: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("Which {}{finger}, Right or Left?", ring_prefix(ring)),
-            Locale::Uk if ring => "На який палець надіти каблучку, правий (r) чи лівий (l)?".into(),
+            Locale::Uk if ring => crate::imagined::ring_question_uk(finger),
             Locale::Uk => "З якого боку надіти каблучку, праворуч (r) чи ліворуч (l)?".into(),
         }
     }
@@ -351,15 +356,6 @@ impl Messages {
             ("Valkyrie", _) => "Velkommen",
             (_, Locale::En) => "Hello",
             (_, Locale::Uk) => "Вітаю",
-        }
-    }
-
-    /// C `allmain.c welcome(FALSE)`: "%s %s, the%s, welcome back to NetHack!"
-    /// with the race word and the role name.
-    pub fn welcome_back(hello: &str, name: &str, race: &str, role: &str, locale: Locale) -> String {
-        match locale {
-            Locale::En => format!("{hello} {name}, the {race} {role}, welcome back to NetHack!"),
-            Locale::Uk => format!("{hello}, {name} — {role} ({race})! З поверненням до NetHack!"),
         }
     }
 

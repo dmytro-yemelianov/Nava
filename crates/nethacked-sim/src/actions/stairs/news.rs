@@ -1,9 +1,13 @@
 //! What the hero is told and what happens when she has come to a level: the last part of C
 //! do.c `goto_level`.
 
+use nethacked_data::achievements::{
+    ACH_ASTR, ACH_BGRM, ACH_ENDG, ACH_HELL, ACH_MINE, ACH_SOKO, LL_ACHIEVE, LL_DEBUG,
+};
 use nethacked_data::MonsterSpeciesId as M;
 use nethacked_data::RoleId;
-use nethacked_i18n::Messages;
+use nethacked_i18n::{LevelPlace, Messages};
+use nethacked_types::Locale;
 
 use super::goto::Left;
 use crate::end::Killer;
@@ -33,6 +37,9 @@ impl SimulationWorld {
         self.enters_gehennom(left, events);
         self.special_arrival(new, left, events);
         self.temperature_change_msg(left.prev_temperature, left.uz0, events);
+        if new {
+            self.livelog_new_level();
+        }
         if new && self.role_is(RoleId::Tourist) {
             let difficulty = self.hero_level_difficulty().max(0) as u64;
             crate::end::more_experienced(&mut self.progress, difficulty, 0);
@@ -71,7 +78,7 @@ impl SimulationWorld {
 
     /// She comes to Gehennom from outside it: the Valley's lines. That she has been past the
     /// Valley (C `u.uevent.gehennom_entered`) is `dunlev_ureached` of Gehennom.
-    // not modelled: the achievement `ACH_HELL`, a bones level's `familiar_level_msg` (M8)
+    // not modelled: a bones level's `familiar_level_msg` (M8c)
     // C: do.c goto_level
     fn enters_gehennom(&mut self, left: &Left, events: &mut Vec<GameEvent>) {
         if self.in_hell(left.uz0) || !self.at_level(self.dungeon.topology.valley_level) {
@@ -82,16 +89,20 @@ impl SimulationWorld {
         if let Some(hear) = self.you_hear() {
             say(events, &Messages::hear_groans_and_moans(hear, self.locale));
         }
+        self.record_achievement(ACH_HELL as i8); // reached Gehennom
     }
 
     /// The messages and events of a special place.
-    // not modelled: the achievements of the endgame, the Mines, Sokoban and the Big Room (M8)
     // C: do.c goto_level
     fn special_arrival(&mut self, new: bool, left: &Left, events: &mut Vec<GameEvent>) {
         let uz = self.u_uz();
         if self.in_endgame() {
+            if left.newdungeon {
+                self.record_achievement(ACH_ENDG as i8); // reached endgame
+            }
             if new && self.at_level(self.dungeon.topology.astral_level) {
                 self.final_level(events); // guardian angel, &c
+                self.record_achievement(ACH_ASTR as i8); // reached Astral level
             } else if left.newdungeon && self.hero_has_amulet() {
                 self.resurrect(events); // force confrontation with Wizard
             }
@@ -99,12 +110,49 @@ impl SimulationWorld {
             self.onquest(new, left.uz0, events); // might be reaching locate|goal level
         } else if self.at_level(self.dungeon.topology.knox_level) {
             self.knox_alarm(new, events);
-        } else if !self.In_mines(uz) && uz.dnum != self.dungeon.topology.sokoban_dnum {
+        } else if self.In_mines(uz) {
+            if left.newdungeon {
+                self.record_achievement(ACH_MINE as i8);
+            }
+        } else if uz.dnum == self.dungeon.topology.sokoban_dnum {
+            if left.newdungeon {
+                self.record_achievement(ACH_SOKO as i8);
+            }
+        } else {
             if new && self.is_rogue_level() {
                 say(events, Messages::older_primitive_world(self.locale));
+            } else if new && self.at_level(self.dungeon.topology.bigroom_level) {
+                self.record_achievement(ACH_BGRM as i8);
             }
             self.quest_call(new, left, events);
         }
+    }
+
+    /// The chronicle's line of a level she is on for the first time; those of
+    /// the quest and of the endgame are major, but for the Astral Plane's,
+    /// which is an achievement.
+    // C: part of `goto_level` (do.c), `describe_level` (botl.c)
+    pub(crate) fn livelog_new_level(&mut self) {
+        let (uz, depth) = (self.u_uz(), self.depth(self.u_uz()));
+        let dungeon = Messages::dungeon_name(i32::from(uz.dnum), Locale::En);
+        let (quest, endgame) = (self.In_quest(uz), self.in_endgame());
+        let place = if self.at_level(self.dungeon.topology.knox_level) {
+            LevelPlace::Knox(dungeon)
+        } else if quest {
+            LevelPlace::Home(self.shown_level(), Some(dungeon))
+        } else if endgame {
+            LevelPlace::Plane {
+                depth,
+                short: false,
+            }
+        } else {
+            LevelPlace::Level(depth, Some(dungeon))
+        };
+        let astral = self.at_level(self.dungeon.topology.astral_level);
+        let major = endgame && !astral || quest;
+        let flags = if major { LL_ACHIEVE } else { LL_DEBUG };
+        let line = format!("entered {}", Messages::level_with_dungeon(place));
+        self.livelog_printf(flags, line);
     }
 
     /// Fort Ludios wakes; the alarm stops working once Croesus has died.

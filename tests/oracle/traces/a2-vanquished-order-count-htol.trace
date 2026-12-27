@@ -1,0 +1,130 @@
+# scenario: a2-vanquished-order-count-htol
+# role: Valkyrie
+# race: human
+# gender: female
+# align: neutral
+# St: 16
+# Dx: 14
+# Co: 18
+# In: 9
+# Wi: 9
+# Ch: 9
+# hp: 900
+# hpmax: 900
+# pw: 500
+# pwmax: 500
+# xl: 1
+# exp: 0
+# dlvl: 1
+# nutrition: 900
+# moves: 1
+# luck: 0
+# encumbrance: Unencumbered
+# setup: a2-vanquished-order-count-htol.lua
+# debug_flags: mongen=on hunger=off
+# seed: 204316822
+# now: 1797163200
+# script-hash: 6ff5f9598e6542fc
+# end-St: 16
+# end-Dx: 14
+# end-Co: 18
+# end-In: 9
+# end-Wi: 9
+# end-Ch: 9
+# end-hp: 900
+# end-hpmax: 900
+# end-pw: 500
+# end-pwmax: 500
+# end-xl: 1
+# end-exp: 0
+# end-dlvl: 1
+# end-nutrition: 900
+# end-moves: 1
+# end-luck: 0
+# end-encumbrance: Unencumbered
+level begin dnum=0 dlevel=1 depth=1 ledger=1 cols=80 rows=21 nroom=0 flags={"noteleport":0,"hardfloor":0,"nommap":0,"shortsighted":0,"has_temple":0,"has_shop":0,"has_vault":0,"has_zoo":0,"has_court":0,"has_morgue":0,"has_beehive":0,"has_barracks":0,"has_swamp":0,"has_town":0,"sokoban_rules":0,"is_maze_lev":0,"is_cavernous_lev":0,"arboreal":0,"rndmongen":0,"deathdrops":1,"graveyard":0,"noautosearch":0,"fumaroles":0,"stormy":0,"temperature":0,"nfountains":0,"nsinks":0,"debug_mongen":0} special={"rogue":0,"water":0,"air":0,"fire":0,"earth":0,"astral":0,"stronghold":0,"knox":0,"medusa":0,"oracle":0,"valley":0,"sanctum":0,"wiz1":0,"bigroom":0,"juiblex":0,"mineend":0,"sokoban":0,"endgame":0,"hell":0,"quest":0,"mines":0,"wtower":0,"vtower":0,"invocation":0}
+level looks 97:99 98:100 99:98 100:97 146:147 147:149 148:146 149:148 159:160 160:161 161:159 166:170 167:169 168:166 169:167 170:171 171:168 173:178 174:177 175:190 176:188 177:197 178:179 179:193 180:189 181:183 182:185 183:195 184:187 185:180 186:173 187:176 188:196 189:181 190:199 191:194 192:182 193:186 194:198 195:184 196:175 197:200 198:191 199:192 200:174 201:209 202:211 203:207 204:201 205:204 206:205 207:202 208:206 209:208 210:203 211:210 297:319 298:320 299:318 300:302 301:317 302:313 303:300 304:303 305:309 306:299 307:298 308:315 309:314 310:311 311:306 312:297 313:310 314:321 315:316 316:308 317:301 318:305 319:312 320:307 321:304 323:357 324:330 325:350 326:360 327:341 328:354 329:340 330:347 331:356 332:327 333:339 334:328 335:343 336:325 337:353 338:342 339:359 340:363 341:346 342:361 343:331 344:358 345:338 346:336 347:323 348:351 349:329 350:345 351:362 352:333 353:326 354:337 355:344 356:352 357:332 358:348 359:355 360:335 361:349 362:324 363:334 366:400 367:386 368:366 369:377 370:398 373:380 374:370 375:393 376:375 377:394 378:391 379:396 380:382 381:373 382:395 383:387 384:399 385:367 386:385 387:403 388:383 389:384 390:374 391:388 392:389 393:392 394:406 395:381 396:402 398:378 399:379 400:404 401:369 402:376 403:368 404:390 405:401 406:405 410:424 411:434 412:435 413:437 414:421 415:417 416:427 417:436 418:425 419:412 420:410 421:419 422:430 423:420 424:413 425:426 426:414 427:415 428:416 429:432 430:429 431:422 432:423 433:428 434:431 435:418 436:411 437:433 446:443 448:443 457:440
+level row 0 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 1 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 2 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 3 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 4 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 5 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000008{8}3/20{68}00 roomno=00{80}
+level row 6 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 7 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 8 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 9 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 10 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 11 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 12 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 13 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 14 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 15 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 16 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 17 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 18 typ=20202P{77}20 flags=0O0800{68}0100{8}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 19 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 20 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level doors n=0
+level dest updest=[10,5,10,5,-1,-1,-1,-1] dndest=[10,5,10,5,-1,-1,-1,-1]
+level stair 70,18 up=1 ladder=0 to=7,5 traversed=0
+level floor
+level regions n=0 list=[]
+level timers n=0 list=[]
+hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=16 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=78 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=0 ux0=8 uy0=10 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=500 uenmax=500 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 multi=0 mon_moving=0 int=9 wis=9 dex=14 con=18 cha=9 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[2,0,0,352321536]] track={"cnt":0,"pnt":0,"sq":[]} pack=[]
+vitals 0 born=0 died=2 flags=0
+vitals 2 born=0 died=1 flags=0
+vitals 12 born=0 died=1 flags=0
+vitals 13 born=0 died=3 flags=0
+vitals 20 born=0 died=1 flags=0
+vitals 44 born=0 died=2 flags=0
+vitals 49 born=0 died=1 flags=0
+vitals 51 born=0 died=1 flags=0
+vitals 82 born=0 died=120 flags=0
+vitals 165 born=0 died=7 flags=0
+vitals 183 born=0 died=1 flags=16
+vitals 186 born=0 died=1 flags=16
+vitals 271 born=0 died=2 flags=0
+vitals 274 born=0 died=1 flags=0
+vitals 284 born=0 died=1 flags=0
+vitals 286 born=0 died=1 flags=0
+vitals 289 born=0 died=1 flags=16
+vitals 303 born=0 died=1 flags=16
+vitals 311 born=0 died=3 flags=0
+vitals 322 born=0 died=3 flags=0
+cmd key m
+cmd key #
+cmd ext vanquished
+menu traditional: by monster level, by internal monster index
+menu by monster difficulty rating, by internal monster index
+menu alphabetically, first unique monsters, then others
+menu by monster class, low to high level within class
+menu by count, high to low, by internal index within tied count
+menu by count, low to high, by internal index within tied count
+ask Sort order for vanquished monster counts (also genocided types)
+cmd pick n
+win Vanquished creatures:
+win
+win 120 mumakil
+win   7 gnomes
+win   3 foxes
+win     Death (thrice)
+win   3 newts
+win   2 giant ants
+win   2 dwarves
+win   2 shopkeepers
+win   a soldier ant
+win   a jackal
+win   a wolf
+win   a master mind flayer
+win   a homunculus
+win   a lich
+win  an arch-lich
+win the Oracle
+win     Medusa
+win     Croesus
+win   a water demon
+win     Juiblex
+win
+win 154 creatures vanquished.
+cmd key \e

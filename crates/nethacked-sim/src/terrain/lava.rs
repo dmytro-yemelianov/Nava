@@ -10,6 +10,7 @@ use nethacked_types::{DamageType, ItemClass};
 use crate::end::{EndHow, Killer};
 use crate::events::GameEvent;
 use crate::monmove::lined::M_SEEN_FIRE;
+use crate::props::effects::Teleds;
 use crate::sight::UTrapType;
 use crate::world::{say, SimulationWorld};
 
@@ -46,7 +47,7 @@ impl SimulationWorld {
         self.lava_burns_boots(protected, &mut burnt, events);
         if !resists {
             if self.wwalking() {
-                self.liquid_line(LiquidLine::LavaBurnsYou, events);
+                self.hliquid_line(LiquidLine::LavaBurnsYou, "lava", events);
                 if survives {
                     if self.losehp(dmg, Killer::by(LAVA_KILLER), events) {
                         return true;
@@ -152,7 +153,8 @@ impl SimulationWorld {
             } else if self.otyp(obj) == Some(K::SPE_BOOK_OF_THE_DEAD) {
                 if told && !self.blind() {
                     let name = self.xname_observe(obj);
-                    say(events, &Messages::glows_dark_red(&name, self.locale));
+                    let hue = self.hcolor("dark red");
+                    say(events, &Messages::glows_dark_red(&name, hue, self.locale));
                 }
             } else if self.arena.items[obj].obj.in_use {
                 if self.worn.owornmask(obj).bits() != 0 {
@@ -193,7 +195,7 @@ impl SimulationWorld {
             }
             // `spoteffects` waits until she is back on solid ground
             self.move_ctx.in_lava_effects = true;
-            let saved = self.safe_teleds(true, events);
+            let saved = self.safe_teleds(Teleds::DRAG_TELEPORT, events);
             self.move_ctx.in_lava_effects = false;
             if saved {
                 self.rescued_from_terrain(EndHow::Burning, events);
@@ -275,7 +277,7 @@ impl SimulationWorld {
             self.reset_utrap(true, events);
             // levitation or flight have become unblocked, otherwise Tport
             if !self.levitation() && !self.flying() {
-                self.safe_teleds(true, events);
+                self.safe_teleds(Teleds::DRAG_TELEPORT, events);
             }
         } else if !umoved {
             let slimed = self.uprop(Prop::Slimed).intrinsic;

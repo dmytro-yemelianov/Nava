@@ -6,6 +6,7 @@ use nethacked_core::alignlim;
 use nethacked_data::mondata::{is_undead, is_unicorn};
 use nethacked_data::props::intrinsic::FROMOUTSIDE;
 use nethacked_data::{MonsterSpeciesId as M, Prop};
+use nethacked_i18n::objnam::Cxn;
 use nethacked_i18n::{makeplural, Messages, OfferLine};
 use nethacked_types::Alignment;
 
@@ -145,7 +146,6 @@ impl SimulationWorld {
     }
 
     /// C `offer_corpse(otmp, highaltar, altaralign)`.
-    // not modelled: the livelog (M8)
     // C: pray.c offer_corpse
     pub(super) fn offer_corpse(
         &mut self,
@@ -154,7 +154,15 @@ impl SimulationWorld {
         altaralign: Alignment,
         events: &mut Vec<GameEvent>,
     ) {
-        nethacked_core::conducts::record_altar_action(&mut self.conducts);
+        let god = self.align_gname(Some(altaralign)); // a_gname()
+        let article = Cxn {
+            article: true,
+            ..Cxn::default()
+        };
+        self.rejected_atheism(|w| {
+            let what = w.corpse_xname(otmp, "", article);
+            format!("by offering {what} on an altar of {god}")
+        });
         // you're handling this corpse, even if it was killed upon the altar
         self.feel_cockatrice(otmp, true, events);
         if self.ending.game.is_some() || self.rider_corpse_revival(otmp, false, events) {

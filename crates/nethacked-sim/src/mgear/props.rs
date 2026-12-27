@@ -111,9 +111,11 @@ impl SimulationWorld {
         }
         let mspeed = m.mon.mspeed;
         let view = self.monster_view(mon);
-        let line = if adjust == -3 {
+        let line = if adjust == -3 && !self.options.verbose {
+            None
+        } else if adjust == -3 {
             // even if fast movement rate retained via worn speed boots
-            Messages::mon_is_slowing_down(&view, self.locale)
+            Some(Messages::mon_is_slowing_down(&view, self.locale))
         } else {
             // fast to slow (skipping intermediate state) or vice versa
             let much = matches!(
@@ -121,9 +123,16 @@ impl SimulationWorld {
                 (MSpeed::Fast, MSpeed::Slow) | (MSpeed::Slow, MSpeed::Fast)
             );
             let faster = adjust > 0 || mspeed == MSpeed::Fast;
-            Messages::mon_changes_speed(&view, faster, much, self.locale)
+            Some(Messages::mon_changes_speed(
+                &view,
+                faster,
+                much,
+                self.locale,
+            ))
         };
-        say(events, &line);
+        if let Some(line) = line {
+            say(events, &line);
+        }
         // might discover an object if we see the speed change happen
         if let Some(obj) = obj {
             self.learnwand(obj);

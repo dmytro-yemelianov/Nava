@@ -12,18 +12,19 @@
 
 use nethacked_arena::{ActorId, ItemId, MApType};
 use nethacked_data::{ItemKindId as K, MonsterSpeciesId, ObjIdx};
-use nethacked_dungeon::Posed;
+use nethacked_dungeon::{Posed, Shown as Imagined};
 use nethacked_i18n::objnam::{self, ObjKind, ObjView, TypeView};
 use nethacked_i18n::StuckIn;
 use nethacked_types::{Coord, ItemClass, Locale, Tile};
-use rand::Rng;
 
 use crate::mkobj::species::Mndx;
 use crate::throw::closed_door;
 use crate::uhitm::Shown;
 use crate::world::SimulationWorld;
 
+mod idtrap;
 pub(crate) mod monster;
+mod myself;
 mod terrain;
 
 /// What the map shows at a square that an object lies on.
@@ -69,7 +70,7 @@ impl SimulationWorld {
     pub(crate) fn remembered_object(&self, at: Coord) -> Option<ObjGlyph> {
         let shown = self.remembered_glyph(at)?;
         if let Some(posed) = self.remembered_pose(at) {
-            return self.posed_object(posed);
+            return self.posed_object(posed); // out of sight: what she took it for (M8c)
         }
         // not modelled: an object the map still shows and that is gone: the
         // memory has its symbol, not its type (M8); buried objects (M8)
@@ -80,7 +81,12 @@ impl SimulationWorld {
             // object
             let cansee = || self.compute_perception().0.contains(&at);
             let statue = self.otyp(id) == Some(K::STATUE) && cansee();
-            return (!statue).then(|| self.random_obj_to_glyph());
+            if statue {
+                return None;
+            }
+            if let Some(imagined) = self.imagined_object_at(at) {
+                return Some(imagined);
+            }
         }
         Some(match self.map_glyph_of(id).1 {
             true => ObjGlyph::Generic(self.arena.items[id].class),
@@ -94,38 +100,27 @@ impl SimulationWorld {
         let Posed::Object { otyp, corpsenm } = posed else {
             return None;
         };
-        if self.hallucination() {
-            return Some(self.random_obj_to_glyph());
-        }
         let otyp = ObjIdx::from_c_otyp(u16::try_from(otyp).ok()?)?;
         let body = corpsenm.and_then(|m| self.species_index(MonsterSpeciesId(m as u16)));
         Some(ObjGlyph::Type(otyp, body))
     }
 
-    /// The symbol the map has for the object it shows at `at`. A hero who
-    /// hallucinates sees that of a random type, the one that
-    /// [`Self::look_at_object`] names until the next draw.
-    // C: part of `do_screen_description` (pager.c)
-    pub fn object_symbol_at(&self, at: Coord) -> Option<char> {
-        let class = match self.object_glyph_at(at)? {
-            ObjGlyph::Of(id) => self.arena.items[id].class,
-            ObjGlyph::Generic(class) => class,
-            ObjGlyph::Type(otyp, _) => self.objects.row(otyp).class,
-        };
-        Some(self.class_symbol(class))
+    /// The type a hallucinating hero imagines at `at`; `None` where the map
+    /// keeps the truth, as out of sight.
+    // C: display.h random_obj_to_glyph, as glyph_at has it
+    fn imagined_object_at(&self, at: Coord) -> Option<ObjGlyph> {
+        self.glyph_object(self.imagined_at(at)?)
     }
 
-    /// What an object looks like to a hero who hallucinates.
-    // C: display.h random_obj_to_glyph
-    fn random_obj_to_glyph(&self) -> ObjGlyph {
-        // not modelled: the map keeps what it showed her. The engine's memory
-        // has the true glyphs (M8), so each look at a square takes a new type,
-        // also of an object out of sight or seen before she hallucinated
-        let mut display = self.rng.clone(); // C newsym_rn2, as in `namefloorobj`
-        let otyp = ObjIdx(display.random_range(0..ObjIdx::COUNT as u16));
-        let corpse = otyp == K::CORPSE.obj_index();
-        let species = self.ruleset.monsters.len();
-        ObjGlyph::Type(otyp, corpse.then(|| display.random_range(0..species)))
+    /// The object that the map shows as `shown`; `None` for a monster.
+    // C: display.h glyph_to_obj, glyph_to_body_corpsenm
+    fn glyph_object(&self, shown: Imagined) -> Option<ObjGlyph> {
+        let Imagined::Object { otyp, corpsenm } = shown else {
+            return None;
+        };
+        let otyp = ObjIdx::from_c_otyp(u16::try_from(otyp).ok()?)?;
+        let body = corpsenm.and_then(|m| self.species_index(MonsterSpeciesId(m as u16)));
+        Some(ObjGlyph::Type(otyp, body))
     }
 
     /// The object at `at` that the map shows as `glyph`, or one like it, which
@@ -149,7 +144,7 @@ impl SimulationWorld {
                 let there = pile.into_iter().find(|id| self.obj_idx(*id) == Some(otyp));
                 match there {
                     Some(id) => self.real_object(id),
-                    None => made_up(self.view_of_type(otyp, body, false)),
+                    None => made_up(self.view_of_type(otyp, body, None, false)),
                 }
             }
         }
@@ -158,7 +153,13 @@ impl SimulationWorld {
     /// One object of the type, made for its name alone; `near`, seen up
     /// close (next to a hero who sees).
     // C: part of `object_from_map` (pager.c)
-    fn view_of_type(&mut self, otyp: ObjIdx, body: Option<Mndx>, near: bool) -> ObjView {
+    fn view_of_type(
+        &mut self,
+        otyp: ObjIdx,
+        body: Option<Mndx>,
+        fruit: Option<i8>,
+        near: bool,
+    ) -> ObjView {
         let id = match otyp.kind() {
             Some(kind) => self.mksobj(kind, false, false),
             // a look that the shuffle gave to no type: any object of its class
@@ -166,6 +167,10 @@ impl SimulationWorld {
         };
         if body.is_some() {
             self.put_corpsenm(id, body);
+        }
+        if otyp.kind() == Some(K::SLIME_MOLD) {
+            let today = self.progress.history.fruits.current;
+            self.arena.items[id].enchantment = fruit.unwrap_or(today);
         }
         if self.oclass(id) == Some(ItemClass::Coin) {
             self.arena.items[id].quantity = 2; // to force pluralization
@@ -213,7 +218,7 @@ impl SimulationWorld {
 
     /// The object a mimic poses as at `at`: a made-up one of its type, seen
     /// up close next to a hero who sees, or "strange object" for
-    /// `STRANGE_OBJECT`. To a hallucinating hero, a random object.
+    /// `STRANGE_OBJECT`. To a hallucinating hero, the object she imagines.
     // C: pager.c look_at_object, object_from_map (`mimic_obj`); display.h
     // obj_to_glyph
     fn look_at_mimic_object(&mut self, at: Coord) -> Option<String> {
@@ -223,21 +228,25 @@ impl SimulationWorld {
         };
         // a statue's glyph comes first (statue_to_glyph): the mimic's statue
         let statue = otyp == u32::from(K::STATUE.obj_index().c_otyp());
-        if self.hallucination() && !statue {
-            return Some(self.describe_object(self.random_obj_to_glyph(), at));
+        if !statue {
+            if let Some(imagined) = self.imagined_object_at(at) {
+                return Some(self.describe_object(imagined, at));
+            }
         }
         let Some(otyp) = u16::try_from(otyp).ok().and_then(ObjIdx::from_c_otyp) else {
             return Some(self.strange_object());
         };
         // C: "if located at adjacent spot, mark it as having been seen up close"
         let near = at.is_adjacent(self.hero_coord()) && self.observes();
-        // a mimic as a corpse or a statue (has_mcorpsenm); a slime mold's
-        // fruit is C's only one (M8)
-        let body = self.arena.actors[mon].mon.mcorpsenm;
-        let body = body.filter(|_| otyp.kind() != Some(K::SLIME_MOLD));
+        // a mimic as a corpse or a statue (has_mcorpsenm), or the fruit that was
+        // the hero's when it took the shape
+        let number = self.arena.actors[mon].mon.mcorpsenm;
+        let is_fruit = otyp.kind() == Some(K::SLIME_MOLD);
+        let fruit = number.filter(|_| is_fruit).map(|n| n as i8);
+        let body = number.filter(|_| !is_fruit);
         let body = body.and_then(|m| self.species_index(MonsterSpeciesId(m as u16)));
         let known = near || self.arena.actors[mon].mon.m_ap_dknown;
-        let obj = made_up(self.view_of_type(otyp, body, known));
+        let obj = made_up(self.view_of_type(otyp, body, fruit, known));
         self.arena.actors[mon].mon.m_ap_dknown |= obj.view.dknown; // M_AP_F_DKNOWN
         Some(self.name_on_map(obj, at))
     }

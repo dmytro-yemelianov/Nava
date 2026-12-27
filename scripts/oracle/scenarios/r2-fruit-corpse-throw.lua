@@ -1,0 +1,2 @@
+-- r2-fruit-corpse-throw: the fruit 'newt corpse' thrown, wished by the name slime mold and by its own
+--@include mgroom

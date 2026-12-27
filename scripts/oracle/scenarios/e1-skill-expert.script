@@ -1,0 +1,16 @@
+; e1-skill-expert: ^X: skill-expert
+@turns
+@want ^(menu|win) .*(expert|skilled)
+@retry 10
+@cap 400
+yn-default n
+setup
+set skill long_sword 4
+probe
+log on
+key w
+yn a
+key ^X
+key \e
+log off
+probe

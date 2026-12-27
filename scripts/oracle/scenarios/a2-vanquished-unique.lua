@@ -1,0 +1,2 @@
+-- a2-vanquished-unique: only a unique vanquished
+--@include mgroom

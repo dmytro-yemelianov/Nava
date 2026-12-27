@@ -1,0 +1,2 @@
+-- a1-ach-mines-prize: achievement mines-prize recorded once, given twice
+--@include mgroom

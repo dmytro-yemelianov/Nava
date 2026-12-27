@@ -1,0 +1,15 @@
+; r1-level-10-minor: a minor consultation at level 10
+@turns
+@want ^msg .*True to her word
+@retry 30
+yn-default n
+setup
+set level 10
+probe
+log on
+key #
+ext chat
+yn l
+yn y
+log off
+probe

@@ -1,0 +1,17 @@
+; v1-charge: hcolor: charging a wand
+@turns
+@want ^word hcolor .* @ p_glow[23]\(
+@retry 30
+yn-default n
+setup
+set hallu 100
+probe
+log on
+key r
+yn b
+yn a
+key r
+yn c
+yn a
+log off
+probe

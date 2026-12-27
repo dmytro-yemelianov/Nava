@@ -1,0 +1,22 @@
+; r2-fruit-ctrl-throw: the fruit 'kiwi\\x01lime' thrown, wished by the name slime mold and by its own
+@turns
+@want ^cmd key t
+@retry 10
+@fruit kiwi\x01lime
+yn-default n
+setup
+probe
+log on
+key ^W
+line kiwi.lime
+key ^W
+line kiwi.lime
+key t
+yn a
+yn l
+key ^W
+line cursed kiwi.lime
+key i
+key \e
+log off
+probe

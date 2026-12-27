@@ -1,0 +1,19 @@
+; a1-sokoban-entered: the Sokoban line after entering
+@turns
+@want ^cmd ext conduct
+@retry 10
+@cap 400
+yn-default n
+setup
+key ^V
+line sokoban
+probe
+log on
+key #
+ext conduct
+key \e
+key #
+ext chronicle
+key \e
+log off
+probe

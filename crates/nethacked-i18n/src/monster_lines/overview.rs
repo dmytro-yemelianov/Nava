@@ -1,6 +1,7 @@
 //! The dungeon overview (M6b V1): what the hero knows of each level, the
 //! names she gives them, and what `print_dungeon` lists for a wizard.
 
+use crate::imagined::{drawn_god_uk, Case};
 use nethacked_types::Locale;
 
 use crate::grammar::just_an;
@@ -172,7 +173,10 @@ impl Messages {
         };
         parts.extend(holy.map(|holy| match f.god {
             Some(god) if en => format!("{holy} to {god}"),
-            Some(god) => format!("{holy} (бог: {god})"),
+            Some(god) => {
+                let god = drawn_god_uk(god, Case::Nominative);
+                format!("{holy} (бог: {god})")
+            }
             None => holy,
         }));
         let furniture = [

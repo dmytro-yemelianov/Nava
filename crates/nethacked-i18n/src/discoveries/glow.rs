@@ -2,13 +2,11 @@
 //! `chwepon`, `read.c` `seffect_enchant_armor`, `recharge` and
 //! `wand_explode`, `potion.c` `strange_feeling`. `who` is
 //! C's `Yobjnam2` or `Yname2` without its verb, `plural` C's `is_plural`.
-//!
-//! Not modelled: `hcolor`'s random color when hallucinating (M8).
 
 use nethacked_types::Locale;
 
-use crate::grammar::otense;
-use crate::Messages;
+use crate::grammar::{an, otense};
+use crate::{Imagined, Messages};
 
 /// How armor shows an enchantment (C `seffect_enchant_armor`).
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -17,10 +15,8 @@ pub enum ArmorGlow {
     Blind,
     /// It has the color of the glow (C's `same_color`).
     SameColor,
-    /// C `NH_SILVER`.
-    Silver,
-    /// C `NH_BLACK`, of a cursed scroll.
-    Black,
+    /// C `NH_SILVER`, or `NH_BLACK` of a cursed scroll.
+    Colored(Imagined<'static>),
 }
 
 /// How an object shows its new charges (C `p_glow1`, `p_glow2`, `p_glow3`).
@@ -46,20 +42,15 @@ pub enum GlowColor {
 }
 
 impl GlowColor {
-    fn name(self, locale: Locale) -> &'static str {
-        match (locale, self) {
-            (Locale::En, Self::Blue) => "blue",
-            (Locale::En, Self::White) => "white",
-            (Locale::En, Self::Black) => "black",
-            (Locale::En, Self::LightBlue) => "light blue",
-            (Locale::En, Self::Amber) => "amber",
-            (Locale::En, Self::Purple) => "purple",
-            (Locale::Uk, Self::Blue) => "синім",
-            (Locale::Uk, Self::White) => "білим",
-            (Locale::Uk, Self::Black) => "чорним",
-            (Locale::Uk, Self::LightBlue) => "блакитним",
-            (Locale::Uk, Self::Amber) => "бурштиновим",
-            (Locale::Uk, Self::Purple) => "пурпуровим",
+    /// C's word for it.
+    pub fn name(self) -> &'static str {
+        match self {
+            Self::Blue => "blue",
+            Self::White => "white",
+            Self::Black => "black",
+            Self::LightBlue => "light blue",
+            Self::Amber => "amber",
+            Self::Purple => "purple",
         }
     }
 }
@@ -80,12 +71,12 @@ impl ArmorGlow {
         match (locale, self) {
             (Locale::En, Self::Blind) => otense(plural, "vibrate"),
             (Locale::En, Self::SameColor) => otense(plural, "glow"),
-            (Locale::En, Self::Silver) => format!("{} silver", otense(plural, "glow")),
-            (Locale::En, Self::Black) => format!("{} black", otense(plural, "glow")),
+            (Locale::En, Self::Colored(hue)) => {
+                format!("{} {}", otense(plural, "glow"), hue.en())
+            }
             (Locale::Uk, Self::Blind) => "вібрує".into(),
             (Locale::Uk, Self::SameColor) => "світиться".into(),
-            (Locale::Uk, Self::Silver) => "світиться сріблястим".into(),
-            (Locale::Uk, Self::Black) => "світиться чорним".into(),
+            (Locale::Uk, Self::Colored(hue)) => format!("світиться {}", hue.glow_uk()),
         }
     }
 }
@@ -111,21 +102,27 @@ impl Messages {
 
     /// C `chwepon` (wield.c) without a weapon in hand.
     pub fn your_hands_twitch(hands: &str, itch: bool, locale: Locale) -> String {
-        match (locale, itch) {
-            (Locale::En, true) => format!("Your {hands} itch."),
-            (Locale::En, false) => format!("Your {hands} twitch."),
-            (Locale::Uk, true) => "Ваші руки сверблять.".into(),
-            (Locale::Uk, false) => "Ваші руки посмикуються.".into(),
-        }
+        let line = {
+            match (locale, itch) {
+                (Locale::En, true) => format!("Your {hands} itch."),
+                (Locale::En, false) => format!("Your {hands} twitch."),
+                (Locale::Uk, true) => "Ваші руки сверблять.".into(),
+                (Locale::Uk, false) => "Ваші руки посмикуються.".into(),
+            }
+        };
+        crate::imagined::body_line(line, locale, "hands", hands)
     }
 
     /// C `chwepon` (wield.c): a blind hero frees a cursed tin opener.
     /// C says "right" of a left-handed hero too (wield.c:934).
     pub fn your_right_hand_tingles(hand: &str, locale: Locale) -> String {
-        match locale {
-            Locale::En => format!("Your right {hand} tingles."),
-            Locale::Uk => "Ваша права рука поколює.".into(),
-        }
+        let line = {
+            match locale {
+                Locale::En => format!("Your right {hand} tingles."),
+                Locale::Uk => "Ваша права рука поколює.".into(),
+            }
+        };
+        crate::imagined::body_line(line, locale, "hand", hand)
     }
 
     /// C `seffect_enchant_armor` (read.c) with no armor to enchant.
@@ -139,10 +136,13 @@ impl Messages {
     }
 
     /// C `chwepon` (wield.c) of a cursed tin opener.
-    pub fn glows_with_amber_aura(who: &str, plural: bool, locale: Locale) -> String {
+    pub fn glows_with_aura(who: &str, plural: bool, amber: Imagined, locale: Locale) -> String {
         match locale {
-            Locale::En => format!("{who} {} with an amber aura.", otense(plural, "glow")),
-            Locale::Uk => format!("{who} світиться бурштиновою аурою."),
+            Locale::En => {
+                let hue = an(amber.en());
+                format!("{who} {} with {hue} aura.", otense(plural, "glow"))
+            }
+            Locale::Uk => format!("{who} світиться {} аурою.", amber.uk("бурштиновою")),
         }
     }
 
@@ -151,7 +151,7 @@ impl Messages {
     pub fn weapon_glows(
         who: &str,
         plural: bool,
-        raised: bool,
+        hue: Imagined,
         amount: i32,
         locale: Locale,
     ) -> String {
@@ -159,13 +159,12 @@ impl Messages {
         match locale {
             Locale::En => {
                 let violently = if amount == 0 { "violently " } else { "" };
-                let color = if raised { "blue" } else { "black" };
-                let glow = otense(plural, "glow");
+                let (glow, color) = (otense(plural, "glow"), hue.en());
                 format!("{who} {violently}{glow} {color} for a {xtime}.")
             }
             Locale::Uk => {
                 let violently = if amount == 0 { "шалено " } else { "" };
-                let color = if raised { "синім" } else { "чорним" };
+                let color = hue.glow_uk();
                 format!("{who} {xtime} {violently}світиться {color}.")
             }
         }
@@ -175,7 +174,7 @@ impl Messages {
     pub fn weapon_evaporates(
         who: &str,
         plural: bool,
-        raised: bool,
+        hue: Imagined,
         blind: bool,
         locale: Locale,
     ) -> String {
@@ -183,13 +182,12 @@ impl Messages {
         match (locale, blind) {
             (Locale::En, true) => format!("{who} {gone}."),
             (Locale::En, false) => {
-                let color = if raised { "blue" } else { "black" };
-                let glow = otense(plural, "glow");
+                let (glow, color) = (otense(plural, "glow"), hue.en());
                 format!("{who} violently {glow} {color} for a while and then {gone}.")
             }
             (Locale::Uk, true) => format!("{who} випаровується."),
             (Locale::Uk, false) => {
-                let color = if raised { "синім" } else { "чорним" };
+                let color = hue.glow_uk();
                 format!("{who} якийсь час шалено світиться {color}, а тоді випаровується.")
             }
         }
@@ -225,20 +223,20 @@ impl Messages {
         }
     }
 
-    /// C `p_glow1`, `p_glow2`, `p_glow3` (read.c).
+    /// C `p_glow1`, `p_glow2`, `p_glow3` (read.c); `hue` is the color of the
+    /// last two, for who sees it.
     pub fn recharge_glows(
         who: &str,
         plural: bool,
         glow: RechargeGlow,
+        hue: Option<Imagined>,
         blind: bool,
         locale: Locale,
     ) -> String {
-        let hue = match glow {
-            RechargeGlow::For(color) | RechargeGlow::Feebly(color) if !blind => {
-                format!(" {}", color.name(locale))
-            }
-            _ => String::new(),
-        };
+        let hue = hue.map_or(String::new(), |hue| match locale {
+            Locale::En => format!(" {}", hue.en()),
+            Locale::Uk => format!(" {}", hue.glow_uk()),
+        });
         match locale {
             Locale::En => {
                 let verb = otense(plural, if blind { "vibrate" } else { "glow" });

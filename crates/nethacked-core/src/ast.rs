@@ -158,6 +158,14 @@ pub enum ActionAst {
     Terrain,
     /// `#genocided` (C `dogenocided`).
     ListGenocided,
+    /// `^X` (C `doattributes`).
+    Attributes,
+    /// `#conduct` (C `doconduct`).
+    Conduct,
+    /// `#vanquished` (C `dovanquished`).
+    Vanquished,
+    /// `#chronicle` (C `do_gamelog`).
+    Chronicle,
     /// Engrave with a carried object (C `doengrave`'s `getobj`).
     EngraveWith {
         item_index: usize,
@@ -199,6 +207,8 @@ pub enum ActionAst {
     Monster,
     Search,
     Untrap(Coord),
+    /// `^`: which trap is it that she knows there.
+    ShowTrap(Direction),
     /// `P`: put on the carried ring, amulet or eyewear at `item`; `hand`
     /// answers C's ring-finger question (C `doputon`).
     PutOn {

@@ -1,0 +1,45 @@
+; a1-ach-all-normal: every achievement, outside debug mode
+@turns
+@want ^cmd ext conduct
+@retry 3
+@nowizard
+yn-default n
+setup
+set achievement 1
+set achievement 2
+set achievement 3
+set achievement 4
+set achievement 5
+set achievement 6
+set achievement 7
+set achievement 8
+set achievement 9
+set achievement 10
+set achievement 11
+set achievement 12
+set achievement 13
+set achievement 14
+set achievement 15
+set achievement 16
+set achievement 17
+set achievement 18
+set achievement 19
+set achievement 20
+set achievement 21
+set achievement 22
+set achievement 23
+set achievement 24
+set achievement 25
+set achievement 26
+set achievement 27
+set achievement 28
+set achievement 29
+set achievement 30
+set achievement 31
+probe
+log on
+key #
+ext conduct
+key \e
+log off
+probe

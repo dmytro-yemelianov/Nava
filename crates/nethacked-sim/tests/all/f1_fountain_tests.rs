@@ -22,7 +22,7 @@ use rand_chacha::ChaCha8Rng;
 use walk::{at, drop_at, give, grant, room, set_trap, spawn, HERO};
 
 /// The traces that agree to their end; "dig-fountain" is in `dig_tests`.
-const AGREE: [&str; 13] = [
+const AGREE: [&str; 14] = [
     "fountain-kick",
     "sink-kick",
     "fountain-dip",
@@ -36,15 +36,13 @@ const AGREE: [&str; 13] = [
     "sink-wash",
     "sink-drink-1",
     "sink-drink-3",
+    "sink-ring",
 ];
 
 /// A trace that stops: the commands that agree, a word of the difference, its owner.
 type Stop = (&'static str, usize, &'static str, &'static str);
 
-const STOPS: [Stop; 2] = [
-    ("sink-drink-2", 2, "C made 1 draws", "M8: can_make_bones"),
-    ("sink-ring", 0, "dosinkring do.c:649", "M8: dosinkring"),
-];
+const STOPS: [Stop; 1] = [("sink-drink-2", 2, "C made 1 draws", "M8: can_make_bones")];
 
 #[test]
 fn the_traces_of_fountains_and_sinks() {
@@ -308,13 +306,13 @@ fn a_blessed_fountain_restores_and_raises() {
         "A wisp of vapor escapes the fountain..."
     );
     assert_eq!((raised(&w), tile(&w)), (1, FOUNTAIN));
-    base.player_luck = 4;
+    (base.player_luck, base.gods.moreluck) = (4, -8);
     assert_eq!(raised(&drink(&base, "Wow!").0), 6);
     assert_eq!(
         tile(&drink(&base, "The cool draught refreshes you.").0),
         BLESSED
     );
-    base.player_luck = -1;
+    (base.player_luck, base.gods.moreluck) = (-1, 8);
     drink(&base, "This tepid water is tasteless.");
 }
 

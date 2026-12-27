@@ -3,6 +3,7 @@
 
 mod boom;
 mod hero;
+mod names;
 
 use nethacked_arena::{ActorId, HowLost, ItemId};
 use nethacked_data::attack_tables::{EXPL_FIERY, EXPL_FROSTY, EXPL_MAGICAL, EXPL_NOXIOUS};
@@ -107,6 +108,8 @@ impl SimulationWorld {
         let at = self.arena.actors[mon].coord;
         let expltype = adtyp_to_expltype(mattk.ad);
         self.explode_as(at, kind, dmg, MON_EXPLODE, expltype, &killer, events);
+        // reset killer
+        self.attack.mon_blasts_ended = self.attack.mon_blasts_ended.wrapping_add(1);
     }
 }
 

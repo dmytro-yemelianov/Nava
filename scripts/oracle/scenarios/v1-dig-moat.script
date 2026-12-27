@@ -1,0 +1,35 @@
+; v1-dig-moat: hliquid: digging down beside water
+@turns
+@want ^word hliquid .* @ (liquid_flow|dighole)\(
+@retry 40
+@nowizard
+yn-default n
+setup
+set hallu 100
+probe
+log on
+key a
+yn a
+yn >
+key s
+key s
+key s
+key s
+key s
+key s
+key s
+key s
+key s
+key s
+key s
+key s
+key s
+key s
+key s
+key s
+key s
+key s
+key s
+key s
+log off
+probe

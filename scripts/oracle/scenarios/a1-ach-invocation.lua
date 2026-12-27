@@ -1,0 +1,2 @@
+-- a1-ach-invocation: achievement invocation recorded once, given twice
+--@include mgroom

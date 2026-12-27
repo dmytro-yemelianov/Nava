@@ -32,7 +32,6 @@ impl SimulationWorld {
 
     /// C `still_chewing(x, y)`: she chews on the wall, door, bars or boulder
     /// at `at`. Whether it is still in her way.
-    // not modelled: livelog of the first meal (M8)
     // C: hack.c still_chewing
     pub(crate) fn still_chewing(&mut self, at: Coord, events: &mut Vec<GameEvent>) -> bool {
         let loc = self.locale;
@@ -60,7 +59,16 @@ impl SimulationWorld {
             return true;
         }
         // Okay, you've chewed through something
-        self.conducts.food += 1;
+        self.first_food(&mut false, |_| {
+            let through = match what {
+                ChewTarget::Boulder => "a boulder",
+                ChewTarget::Tree => "a tree",
+                ChewTarget::Rock => "rock",
+                ChewTarget::Bars => "iron bars",
+                ChewTarget::Door => "a door",
+            };
+            format!("ate for the first time, by chewing through {through}")
+        });
         self.player_nutrition += self.rnd(20) as i32;
         if let Some(boulder) = boulder {
             self.delobj(boulder, events); // boulder goes bye-bye
@@ -110,7 +118,9 @@ impl SimulationWorld {
             if digging.effort > 100 {
                 return false;
             }
-            say(events, Messages::continue_chewing(what, self.locale));
+            if self.options.verbose {
+                say(events, Messages::continue_chewing(what, self.locale));
+            }
         }
         self.watch_dig(None, at, false, events);
         true

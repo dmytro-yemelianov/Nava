@@ -1,0 +1,15 @@
+; r1-novel-hallu: a novel read hallucinating
+@turns
+@want ^cmd key r
+@retry 30
+yn-default n
+setup
+set hallu 100
+probe
+log on
+key r
+yn a
+key r
+yn a
+log off
+probe

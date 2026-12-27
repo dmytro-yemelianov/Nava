@@ -85,6 +85,10 @@ pub struct ObjState {
     /// record's `corpse_species`, and `ItemRecord::is_corpse()` does not read
     /// this field, so no reader of corpses sees an egg.
     pub corpsenm: Option<CorpseSpecies>,
+    /// C `novelidx` (obj.h, which C keeps in `corpsenm`): the number of a novel's title;
+    /// `None` is C's -1, or 0 of what is no novel.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub novelidx: Option<u8>,
     /// C `owornmask` of an object a monster wears or wields: the bits of
     /// `WornMask` (a `u32`, because this crate does not depend on
     /// `nethacked-data`). The hero's objects keep theirs in `worn`. The object
@@ -178,6 +182,7 @@ impl Default for ObjState {
             in_use: false,
             oname: None,
             corpsenm: None,
+            novelidx: None,
             owornmask: 0,
             ox: 0,
             oy: 0,

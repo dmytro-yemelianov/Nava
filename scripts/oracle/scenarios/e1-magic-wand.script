@@ -1,0 +1,15 @@
+; e1-magic-wand: magic enlightenment by wand
+@turns
+@want ^(menu|win) 
+@retry 10
+@nowizard
+@cap 400
+yn-default n
+setup
+probe
+log on
+key z
+yn a
+key \e
+log off
+probe

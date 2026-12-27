@@ -9,7 +9,6 @@ mod wand;
 mod work;
 
 use nethacked_arena::ItemId;
-use nethacked_core::conducts::record_read;
 use nethacked_core::engraving::{Engraving, EngravingMedium};
 use nethacked_data::mondata::{cantwield, is_animal, is_demon, is_vampire, is_whirly};
 use nethacked_data::ItemKindId as K;
@@ -113,20 +112,19 @@ impl SimulationWorld {
     fn u_can_engrave(&self, events: &mut Vec<GameEvent>) -> bool {
         let (at, loc) = (self.hero_coord(), self.locale);
         let levtyp = self.surface_at(at);
-        let surface = self.surface(at);
         if let Some(d) = self.engulfer().map(|m| self.mdat(m)) {
             if d.is_some_and(is_animal) {
                 say(events, EngraveLine::Jonah.text(loc));
                 return false;
             } else if d.is_some_and(is_whirly) {
-                say(events, &Messages::cant_reach(surface, loc));
+                say(events, &Messages::cant_reach(self.surface(at), loc));
                 return false;
             }
         } else if self.level.get_tile(at).is_lava()
             || self.is_pool(at)
             || matches!(levtyp, Tile::Fountain { .. })
         {
-            say(events, &Messages::cant_write_on(surface, loc));
+            say(events, &Messages::cant_write_on(self.surface(at), loc));
             return false;
         } else if matches!(levtyp, Tile::Cloud | Tile::Air) {
             let line = match levtyp {
@@ -392,7 +390,6 @@ impl SimulationWorld {
 
     /// She says what she writes with, and begins the occupation of writing
     /// `text`, mixed up if the surface or her mind is unsound.
-    // not modelled: livelog of the first text she writes (M8)
     // C: engrave.c doengrave
     fn engrave_text(
         &mut self,
@@ -429,7 +426,7 @@ impl SimulationWorld {
         }
         // A single `x' is the traditional signature of an illiterate person
         if !matches!(ebuf.as_str(), "x" | "X") {
-            record_read(&mut self.conducts);
+            self.became_literate(&format!("engraving \"{ebuf}\""));
         }
         let text = self.mix_up_engraving(&ebuf, de.kind);
         if eow {

@@ -170,7 +170,7 @@ impl SimulationWorld {
             let what = what.map_or("an".to_string(), |n| nethacked_i18n::grammar::an(&n));
             Messages::ohitmon_splat(&view, &what, self.locale)
         } else if vis {
-            let g = harmless.then(|| self.mon_gender(mtmp));
+            let g = harmless.then(|| self.pronoun_sex(mtmp));
             let how = Messages::ohitmon_how(g, damage, self.locale);
             let target = self.hit_target(mtmp); // hit()
             let shot = self.mshot_ordinal(otmp);
@@ -247,8 +247,11 @@ impl SimulationWorld {
                     say(events, &Messages::ohitmon_unaffected(&view, self.locale));
                 }
             } else if vis {
-                // not modelled: hliquid's hallucinatory liquid (M8)
-                say(events, &Messages::ohitmon_acid_burns(&view, self.locale));
+                let acid = self.hliquid("acid");
+                say(
+                    events,
+                    &Messages::ohitmon_acid_burns(&view, acid, self.locale),
+                );
             } else if unseen {
                 say(events, Messages::ohitmon_it_is_burned(self.locale));
             }

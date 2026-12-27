@@ -203,7 +203,7 @@ def plan_rows(parity, label, cards=()):
                 continue
             cells = [c.strip() for c in line.strip().strip("|").split("|")]
             key = cells[1] if cells[0].isdigit() else cells[0]
-            if re.search(rf"\b{re.escape(label)}\b", line):
+            if re.search(rf"\b{re.escape(label)}\b(?!-[A-Z]+\d)", line):  # `M8a-V1.tsv` is evidence, no owner
                 out.append((page.name, key))
                 continue
             m = OPEN_RE.search(cells[-1])

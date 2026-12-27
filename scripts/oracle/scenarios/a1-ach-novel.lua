@@ -1,0 +1,2 @@
+-- a1-ach-novel: achievement novel recorded once, given twice
+--@include mgroom

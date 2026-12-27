@@ -19,7 +19,7 @@ pub use bubble::Bubble;
 pub use compact::compact_level;
 pub use generator::carve_room;
 pub use last_seen::{LastSeen, SeenGround, SeenObject, SeenShape};
-pub use level::{Damage, DungeonLevel, LevelFlags, Posed, SqRoom, Stairway, Utrack, UTSZ};
+pub use level::{Damage, DungeonLevel, LevelFlags, Posed, Shown, SqRoom, Stairway, Utrack, UTSZ};
 pub use level_rooms::{WM_MASK, W_NONDIGGABLE, W_NONPASSWALL};
 pub use raycast::trace_beam_path;
 pub use reach::{find_free_floor, reachable_from, reachable_from_with};

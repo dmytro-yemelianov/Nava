@@ -1,0 +1,19 @@
+; e1-lava-sinking: ^X: lava-sinking
+@turns
+@want ^(menu|win) 
+@retry 40
+@nowizard
+@cap 400
+yn-default n
+setup
+probe
+log on
+key P
+yn a
+yn l
+key m
+key l
+key ^X
+key \e
+log off
+probe

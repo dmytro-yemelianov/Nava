@@ -1,0 +1,18 @@
+; e2-arti-snickersnee: ^X: arti-snickersnee
+@turns
+@want ^(menu|win) 
+@retry 10
+@align lawful
+@cap 400
+yn-default n
+setup
+probe
+log on
+key ^W
+line blessed Snickersnee
+key w
+yn a
+key ^X
+key \e
+log off
+probe

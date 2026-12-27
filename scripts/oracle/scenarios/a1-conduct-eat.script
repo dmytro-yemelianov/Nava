@@ -1,0 +1,25 @@
+; a1-conduct-eat: food, vegan and vegetarian conducts broken by eating
+@turns
+@want ^cmd ext conduct
+@retry 20
+yn-default n
+setup
+probe
+log on
+key e
+yn c
+key #
+ext conduct
+key \e
+key e
+yn b
+key #
+ext conduct
+key \e
+key e
+yn a
+key #
+ext conduct
+key \e
+log off
+probe

@@ -266,10 +266,12 @@ impl SimulationWorld {
             no_pfx: true,
             ..Cxn::default()
         };
-        let cname = self.corpse_xname(obj, "", no_pfx);
-        let (wielded, plural) = (self.uwep() == Some(obj), self.is_plural(obj));
-        let line = Messages::your_corpse_rots(&cname, wielded, plural, self.locale);
-        say(events, &line); // flags.verbose is on
+        if self.options.verbose {
+            let cname = self.corpse_xname(obj, "", no_pfx);
+            let (wielded, plural) = (self.uwep() == Some(obj), self.is_plural(obj));
+            let line = Messages::your_corpse_rots(&cname, wielded, plural, self.locale);
+            say(events, &line);
+        }
         if self.worn.owornmask(obj).bits() != 0 {
             self.remove_worn_item(obj, true, events);
             self.stop_occupation(events);

@@ -37,7 +37,7 @@ impl SimulationWorld {
         let (blessed, cursed) = (otmp.buc == Buc::Blessed, otmp.buc == Buc::Cursed);
         if (blessed && self.rn2(3) == 0) || (!cursed && self.rn2(6) == 0) {
             say(events, QuaffLine::PerceiveYourself.text(self.locale));
-            // not modelled: the window of enlightenment() (M8)
+            self.magic_enlightenment(events);
             say(events, QuaffLine::AwarenessNormal.text(self.locale));
             self.exercise(Attr::Wis, true, events);
         }
@@ -110,7 +110,8 @@ impl SimulationWorld {
         let permchance = 10 - held(self, Prop::Invis, 3) - held(self, Prop::SeeInvis, 6);
         let (cursed, diluted) = (otmp.buc == Buc::Cursed, otmp.obj.odiluted);
         let halluc = self.hallucination();
-        let line = Messages::tastes_like_juice(cursed, diluted, halluc, self.locale);
+        let flavor = self.progress.history.fruits.name(true);
+        let line = Messages::tastes_like_juice(&flavor, cursed, diluted, halluc, self.locale);
         say(events, &line);
         if juice {
             let food = if diluted { 5 } else { 10 };
@@ -185,14 +186,16 @@ impl SimulationWorld {
         let healer = self.role_is(RoleId::Healer);
         say(events, Messages::tastes_like_poison(loc));
         if otmp.buc == Buc::Blessed {
-            say(events, &Messages::in_fact_it_was(true, loc));
+            let juice = self.progress.history.fruits.name(true);
+            say(events, &Messages::in_fact_it_was(&juice, true, loc));
             if !healer {
                 // a blessed potion from the sink is not possible
                 self.losehp(1, Killer::an("mildly contaminated potion"), events);
             }
         } else {
             if self.poison_resistance() {
-                say(events, &Messages::in_fact_it_was(false, loc));
+                let juice = self.progress.history.fruits.name(true);
+                say(events, &Messages::in_fact_it_was(&juice, false, loc));
             }
             if healer {
                 say(events, QuaffLine::Immunized.text(loc));

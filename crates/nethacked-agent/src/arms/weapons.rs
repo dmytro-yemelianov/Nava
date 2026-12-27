@@ -12,7 +12,7 @@ use nethacked_types::{Buc, Direction, ItemClass, ItemId};
 
 use super::Arm;
 use crate::command::{ask_direction, refuse, Answer, Plan, Prompt, PromptKind, Reply};
-use crate::filters::{self, is_worn, otyp, pair_of};
+use crate::filters::{self, is_worn, otyp};
 use crate::getobj::{ask_item, carried_ids, Answers, ItemPick};
 use crate::naming::{is_ammo, obj_name};
 use crate::queue::{ahead, Ahead};
@@ -276,7 +276,7 @@ fn stack_question(
             _ => Messages::all_instead(stack, loc).to_string(),
         }
     } else {
-        Messages::instead_question(stack, quan != 1 || pair_of(w, id), loc)
+        Messages::instead_question(stack, quan != 1 || w.pair_of(id), loc)
     };
     if ynq(cmd, question, answers)? != 'y' {
         // C `Shk_Your`: it observes, so an unpaid stack is named on a copy of the world

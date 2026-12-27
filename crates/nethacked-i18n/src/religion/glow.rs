@@ -1,8 +1,9 @@
 //! What glows, heals or dries when a god helps (pray.c `fix_curse_trouble`,
 //! `fix_worst_trouble`, `pleased`, `water_prayer`).
 
-use crate::grammar::{makeplural, otense, vtense};
-use crate::{Locale, Messages};
+use crate::grammar::{an, makeplural, otense, vtense};
+use crate::imagined::{god_in, Case};
+use crate::{Imagined, Locale, Messages};
 
 /// The ring a god frees, named by its hand.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -25,7 +26,6 @@ pub struct AltarWater {
     pub changed: u32,
     /// C `other`: other potions lie there too.
     pub other: bool,
-    pub bless: bool,
 }
 
 /// C's " and is now as good as new" of a weapon that is mended as it glows.
@@ -39,11 +39,20 @@ fn repaired(plural: bool, repair: bool, locale: Locale) -> String {
 
 impl Messages {
     /// C "%s %s." of `Yobjnam2(obj, "softly glow")` in amber; `repair` adds `pleased`'s part.
-    pub fn softly_glows_amber(who: &str, plural: bool, repair: bool, locale: Locale) -> String {
+    pub fn softly_glows(
+        who: &str,
+        plural: bool,
+        amber: Imagined,
+        repair: bool,
+        locale: Locale,
+    ) -> String {
         let rest = repaired(plural, repair, locale);
         match locale {
-            Locale::En => format!("{who} softly {} amber{rest}.", otense(plural, "glow")),
-            Locale::Uk => format!("{who} м'яко світиться бурштиновим{rest}."),
+            Locale::En => {
+                let glow = otense(plural, "glow");
+                format!("{who} softly {glow} {}{rest}.", amber.en())
+            }
+            Locale::Uk => format!("{who} м'яко світиться {}{rest}.", amber.glow_uk()),
         }
     }
 
@@ -58,19 +67,30 @@ impl Messages {
     }
 
     /// C `pleased` case 1 of an uncursed weapon.
-    pub fn light_blue_weapon_aura(who: &str, plural: bool, repair: bool, locale: Locale) -> String {
+    pub fn weapon_aura(
+        who: &str,
+        plural: bool,
+        light_blue: Imagined,
+        repair: bool,
+        locale: Locale,
+    ) -> String {
         let rest = repaired(plural, repair, locale);
         match locale {
             Locale::En => {
                 let glow = otense(plural, "glow");
-                format!("{who} softly {glow} with a light blue aura{rest}.")
+                let hue = an(light_blue.en());
+                format!("{who} softly {glow} with {hue} aura{rest}.")
             }
-            Locale::Uk => format!("{who} м'яко світиться блакитною аурою{rest}."),
+            Locale::Uk => {
+                let hue = light_blue.uk("блакитною");
+                format!("{who} м'яко світиться {hue} аурою{rest}.")
+            }
         }
     }
 
     /// C `pleased` case 1 of a blind hero: the god's power over a cursed weapon, or its blessing.
     pub fn god_over_weapon(power: bool, god: &str, weapon: &str, locale: Locale) -> String {
+        let god = &god_in(god, Case::Genitive, locale);
         match (locale, power) {
             (Locale::En, true) => format!("You feel the power of {god} over {weapon}."),
             (Locale::En, false) => format!("You feel the blessing of {god} over {weapon}."),
@@ -105,6 +125,7 @@ impl Messages {
 
     /// C `pleased` case 4 of a blind hero.
     pub fn feel_the_power_of(god: &str, locale: Locale) -> String {
+        let god = &god_in(god, Case::Genitive, locale);
         match locale {
             Locale::En => format!("You feel the power of {god}."),
             Locale::Uk => format!("Ви відчуваєте силу божества {god}."),
@@ -113,10 +134,13 @@ impl Messages {
 
     /// C `fix_worst_trouble` of hunger; `stomach` is her `body_part`.
     pub fn stomach_feels_content(stomach: &str, locale: Locale) -> String {
-        match locale {
-            Locale::En => format!("Your {stomach} feels content."),
-            Locale::Uk => "Ваш шлунок вдоволений.".into(),
-        }
+        let line = {
+            match locale {
+                Locale::En => format!("Your {stomach} feels content."),
+                Locale::Uk => "Ваш шлунок вдоволений.".into(),
+            }
+        };
+        crate::imagined::body_line(line, locale, "stomach", stomach)
     }
 
     /// C `fix_worst_trouble` of a collapsing hero; `much` when she lost over 6 points.
@@ -155,8 +179,8 @@ impl Messages {
         })
     }
 
-    /// C `water_prayer`.
-    pub fn altar_water_glows(w: AltarWater, locale: Locale) -> String {
+    /// C `water_prayer`; `hue` is light blue or black.
+    pub fn altar_water_glows(w: AltarWater, hue: Imagined, locale: Locale) -> String {
         let many = w.changed > 1;
         match locale {
             Locale::En => {
@@ -167,7 +191,7 @@ impl Messages {
                 };
                 let potions = if w.other || many { "potions" } else { "potion" };
                 let glow = if many { "glow" } else { "glows" };
-                let hue = if w.bless { "light blue" } else { "black" };
+                let hue = hue.en();
                 format!("{which} {potions} on the altar {glow} {hue} for a moment.")
             }
             Locale::Uk => {
@@ -177,12 +201,7 @@ impl Messages {
                     (false, true) => "Зілля на вівтарі на мить світяться",
                     (false, false) => "Зілля на вівтарі на мить світиться",
                 };
-                let hue = if w.bless {
-                    "блакитним"
-                } else {
-                    "чорним"
-                };
-                format!("{which} {hue}.")
+                format!("{which} {}.", hue.glow_uk())
             }
         }
     }

@@ -74,15 +74,19 @@ fn doname_base(o: &ObjView, vague: bool) -> String {
 /// The start of the prefix: "3 ", "some ", "the ", "a " (an() picks the
 /// article at the end), or nothing before a corpse.
 fn count_or_article(o: &ObjView, vague: bool) -> String {
-    // not modelled: a fruit named after an artifact (M8)
+    // a fruit named after an artifact is called as that is; its plural is not
+    let fake_arti = (o.fruit.as_ref()).filter(|_| o.quan == 1 && o.oname.is_none());
+    let fake_arti = fake_arti.and_then(|f| f.artifact);
     if o.quan != 1 && vague && !o.is_dknown() {
         "some ".to_string()
     } else if o.quan != 1 {
         format!("{} ", o.quan)
     } else if o.typ.kind == ObjKind::Corpse {
         String::new() // corpse_xname's article
-    } else if obj_is_pname(o) || the_unique_obj(o) {
+    } else if fake_arti == Some(true) || obj_is_pname(o) || the_unique_obj(o) {
         "the ".to_string()
+    } else if fake_arti.is_some() {
+        String::new()
     } else {
         "a ".to_string()
     }
@@ -371,7 +375,7 @@ fn shine_words(o: &ObjView, locale: Locale) -> Option<String> {
     let in_hand = matches!(o.worn, WornPhrase::InHand { .. });
     match o.shine.as_ref()? {
         Shine::Warns(strength, color) if in_hand => {
-            Some(Messages::glowing_note(*strength, color, locale))
+            Some(Messages::glowing_note(*strength, *color, locale))
         }
         Shine::Lit(light) if in_hand || o.typ.class == ItemClass::Armor => {
             Some(Messages::lit_note(*light, locale))

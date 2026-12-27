@@ -1,0 +1,24 @@
+; r1-minor-again: a second and a third minor consultation
+@turns
+@want ^msg .*True to her word
+@retry 10
+yn-default n
+setup
+probe
+log on
+key #
+ext chat
+yn l
+yn y
+key #
+ext chat
+yn l
+yn y
+key #
+ext chat
+yn l
+yn y
+key X
+key \e
+log off
+probe

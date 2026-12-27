@@ -163,7 +163,9 @@ impl SimulationWorld {
     ) {
         if self.otyp(otmp).is_some_and(|k| !self.oc_name_known(k)) {
             let name = self.xname_observe(otmp);
-            say(events, &Messages::this_wand_is(&name, kind, self.locale));
+            if self.options.verbose {
+                say(events, &Messages::this_wand_is(&name, kind, self.locale));
+            }
             de.doknown = true;
         }
     }

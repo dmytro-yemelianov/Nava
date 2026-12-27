@@ -243,15 +243,21 @@ impl SimulationWorld {
         if how <= EndHow::Genocided && self.lifesaved() {
             self.use_up_lifesaver(how, &mut events);
             if how != EndHow::Genocided {
+                self.livelog_death_averted(&killer, how);
                 return events;
             }
             say(&mut events, Messages::still_genocided(self.locale));
         }
         // C really_done: a death on the first move.
         if self.scheduler.turn <= 1 && how < EndHow::Panicked {
-            say(&mut events, Messages::do_not_pass_go(self.locale));
+            let currency = self.currency(200);
+            say(
+                &mut events,
+                &Messages::do_not_pass_go(&currency, self.locale),
+            );
         }
         self.really_done(how, killer, &mut events);
+        self.livelog_end();
         events
     }
 
@@ -387,8 +393,31 @@ impl SimulationWorld {
         self.hero.mh = 0;
     }
 
+    /// The time she played is counted; one who quits with no hit points left
+    /// has died.
+    // C: part of `really_done` (end.c)
+    fn settle_the_end(&mut self, how: &mut EndHow, killer: &mut Killer) {
+        let history = &mut self.progress.history;
+        history.urealtime = history.urealtime.settled(self.clock.now);
+        if *how == EndHow::Quit {
+            killer.format = KillerFormat::NoKillerPrefix;
+            if self
+                .arena
+                .actors
+                .get(self.player_id)
+                .is_some_and(|p| p.hp == 0)
+            {
+                *how = EndHow::Died;
+                self.ending.umortality += 1;
+                killer.name = CHARONS_BOAT.into();
+            }
+        }
+    }
+
     /// C `really_done` (end.c): the quit and escape killer formats, the
     /// score and the end record.
+    // not modelled: the achievements of an end, `record_achievement` of a
+    // blind game, of one without armor and of an ascension (M8c)
     // not modelled: bones (M8): the pets kept by `keepdogs` (end.c:1298),
     // the hero's grave (`make_grave`) and corpse of `mk_named_object` (end.c:1313) and
     // `savebones` (end.c:1365), and the call of `finish_paybill` for what
@@ -397,19 +426,7 @@ impl SimulationWorld {
     // `currency` and freed by `obfree` (end.c:1501-1512)
     // C: end.c really_done
     fn really_done(&mut self, mut how: EndHow, mut killer: Killer, ev: &mut Vec<GameEvent>) {
-        if how == EndHow::Quit {
-            killer.format = KillerFormat::NoKillerPrefix;
-            if self
-                .arena
-                .actors
-                .get(self.player_id)
-                .is_some_and(|p| p.hp == 0)
-            {
-                how = EndHow::Died;
-                self.ending.umortality += 1;
-                killer.name = CHARONS_BOAT.into();
-            }
-        }
+        self.settle_the_end(&mut how, &mut killer);
         if matches!(how, EndHow::Escaped | EndHow::Panicked) {
             killer.format = KillerFormat::NoKillerPrefix;
         }
@@ -428,8 +445,9 @@ impl SimulationWorld {
             self.paygd(silently, ev);
             self.clearpriests();
         }
-        // not modelled: can_make_bones (M8), without which C leaves the object
-        // on its way
+        // not modelled: can_make_bones and its draw, the corpse and savebones
+        // (M8), where v1-choke and v1-lava-die stop; C leaves the object on
+        // its way if it makes none
         if how < EndHow::Genocided && self.launch_in_progress() {
             self.force_launch_placement(ev);
         }

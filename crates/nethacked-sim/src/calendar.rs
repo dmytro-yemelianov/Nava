@@ -130,6 +130,7 @@ impl SimulationWorld {
             self.change_luck(1);
         }
         self.clock = Clock::starting(now);
+        self.progress.history.urealtime.start_timing = Some(now);
         if self.clock.full_moon() {
             say(&mut events, Messages::full_moon_tonight(self.locale));
             self.change_luck(1);

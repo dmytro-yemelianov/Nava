@@ -1,0 +1,15 @@
+; a1-ach-sokoban-prize: achievement sokoban-prize recorded once, given twice
+@turns
+@want ^cmd ext conduct
+@retry 3
+yn-default n
+setup
+set achievement 11
+set achievement 11
+probe
+log on
+key #
+ext conduct
+key \e
+log off
+probe

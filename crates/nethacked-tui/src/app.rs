@@ -4,10 +4,7 @@
 use crate::cursor::{position_step, PosStep};
 use crate::endgame::run_end_flow;
 use crate::keys::{local_key, LocalKey};
-use crate::modals::{
-    draw_menu_items, menu_page_lines, show_conducts_modal, show_help_modal, show_item_list,
-    show_page,
-};
+use crate::modals::{draw_menu_items, menu_page_lines, show_help_modal, show_item_list, show_page};
 use crate::prompts::{answer_for_input, key_char, PromptInput, PromptStep};
 use crate::render::{render, toggle, top_width, SHOW_EXP, SHOW_TIME};
 use crate::saves::write_save;
@@ -18,7 +15,7 @@ use crossterm::{
 };
 use nethacked_agent::{
     command_for_key, command_for_name, pack_messages, unknown_command_text, AgentSession, Answer,
-    Command, Prompt, PromptKind, Reply,
+    Command, GameObservation, Prompt, PromptKind, Reply,
 };
 use nethacked_i18n::{t, Locale, Messages};
 use nethacked_sim::Coord;
@@ -145,7 +142,6 @@ fn run_extended(stdout: &mut Stdout, app: &mut App) -> io::Result<()> {
     let name = line.trim();
     match name {
         "" => {}
-        "conduct" => show_conducts_modal(stdout, app.session.world())?,
         _ => match command_for_name(name) {
             Some(cmd) => run_command(stdout, app, cmd)?,
             None => app.message = unknown_command_text(name, app.locale()),
@@ -168,7 +164,7 @@ fn run_command(stdout: &mut Stdout, app: &mut App, cmd: Command) -> io::Result<(
                 observation,
                 ..
             } => {
-                show_messages(stdout, app, &messages)?;
+                show_step(stdout, app, &messages, &observation)?;
                 if observation.is_game_over {
                     run_end_flow(stdout, app)?;
                 }
@@ -185,6 +181,31 @@ fn run_command(stdout: &mut Stdout, app: &mut App, cmd: Command) -> io::Result<(
             }
         }
     }
+}
+
+/// A step's lines and windows in C's order: the lines said before a window
+/// wait at `--More--`, then it opens (C tty `display_nhwindow`).
+fn show_step(
+    stdout: &mut Stdout,
+    app: &mut App,
+    messages: &[String],
+    observation: &GameObservation,
+) -> io::Result<()> {
+    let more = app.session.more_label();
+    let mut from = 0;
+    for (i, page) in observation.pages.iter().enumerate() {
+        let to = observation.page_after.get(i).map_or(from, |&n| n);
+        show_messages(stdout, app, &messages[from..to])?;
+        if !app.message.is_empty() {
+            let waiting = format!("{} {more}", app.message);
+            draw(stdout, app, &waiting)?;
+            read_key(stdout)?;
+            app.message.clear();
+        }
+        show_page(stdout, page, &more)?;
+        from = to;
+    }
+    show_messages(stdout, app, &messages[from..])
 }
 
 /// C `dosave`: write the engine's save, then leave. A failed write keeps the

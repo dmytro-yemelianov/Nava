@@ -1,0 +1,15 @@
+; e1-strangled: ^X: strangled
+@turns
+@want ^(menu|win) .*strangl
+@retry 10
+@cap 400
+yn-default n
+setup
+probe
+log on
+key P
+yn a
+key ^X
+key \e
+log off
+probe

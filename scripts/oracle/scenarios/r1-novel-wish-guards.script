@@ -1,0 +1,16 @@
+; r1-novel-wish-guards: a novel wished by the title Guards! Guards! and read
+@turns
+@want ^msg [^\n]*(novel|Guards!\ Guards!)
+@retry 30
+yn-default n
+setup
+probe
+log on
+key ^W
+line novel named Guards! Guards!
+key i
+key r
+yn a
+key s
+log off
+probe

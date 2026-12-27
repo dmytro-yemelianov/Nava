@@ -139,7 +139,9 @@ impl SimulationWorld {
         if self.mon_data(mon).is_some_and(|d| d.glyph == 'K') {
             self.kop_returns(mon, events);
         }
-        // not modelled: logdeadmon, the achievements and the livelog
+        if let Some(mndx) = mndx {
+            self.logdeadmon(mon, mndx);
+        }
         let at = self.arena.actors[mon].coord;
         self.level.remembered_unseen.remove(&at); // C unmap_object
         self.m_detach(mon, mptr, true, events);

@@ -47,7 +47,7 @@ META = {"role": "Valkyrie", "race": "human", "gender": "female",
         "until": "", "lua": "", "cap": "200", "retry": "12", "want": "", "table": "",
         "from": "", "min": "1", "state": "", "turns": "", "calls": "",
         "pet": "none", "seed": "", "now": "", "plainlevel": "", "nowizard": "", "keep": "", "reseed": "",
-        "levels": "", "nodebug": "", "splevtype": "", "themerm": "", "themermfill": "", "endgame": "", "magic": "", "forms": ""}
+        "levels": "", "nodebug": "", "splevtype": "", "themerm": "", "themermfill": "", "endgame": "", "magic": "", "forms": "", "fruit": None}
 # the clock of every recording (`@now` chooses another): 2026-12-13 12:00 UTC.
 # Phase of the moon 1 (calendar.c phase_of_the_moon: 0 new, 4 full), not a
 # Friday 13th, day (night() is hour < 6 or > 21): the clock is fixed, so none of
@@ -92,6 +92,8 @@ BODY_RE = re.compile(
     r"^(rng \S+\(-?\d+(,-?\d+)?\)=-?\d+ @\S+ \S+:\d+"
     r"|(msg|ask|menu|win)( .*)?|cmd (key|ext|line|yn|pickrow|pick|mklv|mkmon|makedog|hungry|monset|trapset|maketrap|set|jump|beside|crowd|alone|identify)( .*)?"
     r"|probe .*|step \S+ ident=\d+|draws \d+"
+    # O1 (M8a): an imagined word (orcword.h)
+    r'|word [a-z_]+ "(\\.|[^"\\])*"( code=.)? @ \w+\(\S+:\d+\)'
     r"|(level|sq|mon|mongone|hero|vitals|call|poss|ret)( .*)?)$")
 
 
@@ -305,6 +307,8 @@ def run_driver(name, trace, meta, items, seed=None):
     # O1 (M7b): `ask` leaves a part of the character to C's own menus
     opts = ",".join([f"pettype:{meta['pet']}", OPTIONS]
                     + [f"{k}:{meta[k]}" for k in CHARACTER if meta[k] != "ask"])
+    if meta["fruit"] is not None:  # O1 (M8a): `@fruit NAME`, `\x01` escapes
+        opts += ",fruit:" + meta["fruit"].encode().decode("unicode_escape")
     check_calls(meta, name)
     # a clean environment, a fixed clock in UTC and one seed for both generators
     env = {k: os.environ[k] for k in KEEP_ENV if k in os.environ}
@@ -386,7 +390,9 @@ def check_probe_cut(ln):
 
 
 # C's `impossible()` prints an address (`del_light_source: ... id=0x1032...`),
-# which differs from run to run; the trace keeps the line without it.
+# which differs from run to run; the trace keeps the line without it.  Only a
+# message is rewritten: the `flag=` and `info=` of an mfndpos line are
+# numbers of the same shape (mfndpos.h NOTONL is 0x200000).
 POINTER = re.compile(r"\b0x[0-9a-f]{6,}\b")
 
 
@@ -402,7 +408,9 @@ def body_line(ln):
             raise RecordError(f"bad rng line: {ln}")
         # the kit renames a wrapped function to <name>_real: the draw is C's
         return f"rng {m.group(1)} @{re.sub('_real$', '', m.group(2))} {m.group(3) or '?:0'}"
-    return POINTER.sub("0x?", ln.rstrip())
+    if ln.startswith("msg "):
+        return POINTER.sub("0x?", ln.rstrip())
+    return ln.rstrip()
 
 
 def read_probe(lines):
@@ -501,6 +509,25 @@ def build_trace(trace, name, meta, lines, seed=0):
     return cap_trace(header, out, cap)
 
 
+# the `cmd` lines that go on with a command: its answers, and the key after a prefix
+ANSWER_CMDS = tuple(f"cmd {w}" for w in ("yn ", "pick ", "pickrow ", "line ", "ext "))
+ANSWER_CMDS += ("cmd key \\\\n",)
+PREFIX_CMD = re.compile(r"cmd key ([mFGg]|\d)$")
+
+
+def whole_commands(body, n):
+    """How many of the first `n` lines of `body` end with a whole command: up to
+    the start of the last command that begins at or before line `n`; `n` where
+    none begins there (a startup trace has no `cmd` line)."""
+    end, prefixed = n, False
+    for i, ln in enumerate(body[:n + 1]):
+        if ln.startswith("cmd "):
+            if not (prefixed or ln == "cmd line" or ln.startswith(ANSWER_CMDS)):
+                end = i
+            prefixed = PREFIX_CMD.match(ln) is not None
+    return end
+
+
 def cap_trace(header, body, cap=CAP):
     text = "\n".join(header + body) + "\n"
     full = len(text.encode())
@@ -514,6 +541,7 @@ def cap_trace(header, body, cap=CAP):
         if size > cap:
             break
         kept.append(ln)
+    kept = body[:whole_commands(body, len(kept))]
     return "\n".join(header + kept) + "\n"
 
 

@@ -1,0 +1,72 @@
+; v2-trapped-mon: trapname: monsters meeting traps in sight
+@turns
+@want ^word trapname .* @ mintrap\(
+@retry 40
+@nowizard
+yn-default n
+setup
+set hallu 100
+probe
+log on
+key m
+key s
+key m
+key s
+key m
+key s
+key m
+key s
+key m
+key s
+key m
+key s
+key m
+key s
+key m
+key s
+key m
+key s
+key m
+key s
+key m
+key s
+key m
+key s
+key m
+key s
+key m
+key s
+key m
+key s
+key m
+key s
+key m
+key s
+key m
+key s
+key m
+key s
+key m
+key s
+key m
+key s
+key m
+key s
+key m
+key s
+key m
+key s
+key m
+key s
+key m
+key s
+key m
+key s
+key m
+key s
+key m
+key s
+key m
+key s
+log off
+probe

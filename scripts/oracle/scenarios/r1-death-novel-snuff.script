@@ -1,0 +1,36 @@
+; r1-death-novel-snuff: Death and a copy of Snuff
+@turns
+@want ^msg AH, SO YOU HAVE A COPY
+@retry 10
+yn-default n
+setup
+probe
+log on
+key ^W
+line novel named Snuff
+key #
+ext chat
+yn l
+key #
+ext chat
+yn l
+key #
+ext chat
+yn l
+key #
+ext chat
+yn l
+key #
+ext chat
+yn l
+key #
+ext chat
+yn l
+key #
+ext chat
+yn l
+key #
+ext chat
+yn l
+log off
+probe

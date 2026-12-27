@@ -1,5 +1,6 @@
 //! The hero becomes a new one of her own kind (C polyself.c `newman`).
 
+use nethacked_data::achievements::LL_MINORAC;
 use nethacked_i18n::{ChangeLine as Line, Messages, SelfTouch};
 
 use crate::afflict::SICK_ALL;
@@ -14,10 +15,10 @@ impl SimulationWorld {
     /// C `newman()`: a level up to two higher or lower, other attributes,
     /// hit points and power, and the hero's own form; `sex_change_ok` is C's
     /// `gs.sex_change_ok`.
-    // not modelled: the livelog of a new form (M8)
     // C: polyself.c newman
     pub(super) fn newman(&mut self, sex_change_ok: bool, events: &mut Vec<GameEvent>) {
         let oldlvl = self.hero_level() as i32;
+        let oldgend = self.poly_gender();
         let newlvl = oldlvl + self.rn1(5, -2); // new = old + {-2,-1,0,+1,+2}
         if !(1..=127).contains(&newlvl) {
             // old level is still intact (in case of lifesaving)
@@ -55,12 +56,12 @@ impl SimulationWorld {
             self.set_uhp(1, uhpmax);
         }
         self.newuhs(false, events);
-        self.same_kind_again(events);
+        self.same_kind_again(oldgend, newlvl != oldlvl, events);
     }
 
     /// The end of `newman`: she has her own form.
     // C: part of polyself.c newman
-    fn same_kind_again(&mut self, events: &mut Vec<GameEvent>) {
+    fn same_kind_again(&mut self, oldgend: i32, relevelled: bool, events: &mut Vec<GameEvent>) {
         // use saved gender we're about to revert to, not current
         let female = if self.hero.upolyd() {
             self.hero.mfemale
@@ -71,6 +72,18 @@ impl SimulationWorld {
         self.polyman(&line, events);
         if self.ending.game.is_some() {
             return;
+        }
+        // the achievements of new ranks are passed over, and a new form is not
+        // told of when its level is the same
+        if relevelled {
+            let (level, form) = (
+                self.hero_level(),
+                Messages::race_individual(self.hero_race, female),
+            );
+            let line = format!("became experience level {level} as a new {form}");
+            self.livelog_printf(LL_MINORAC, line);
+        } else {
+            self.livelog_newform(true, oldgend, self.poly_gender());
         }
         if self.slimed_left() != 0 {
             self.change_line(Line::StillSlimed, events);

@@ -1,0 +1,2 @@
+-- a1-chronicle-new: the chronicle of a new game
+--@include mgroom

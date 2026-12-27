@@ -1,0 +1,147 @@
+# scenario: e2-arti-magic-mirror-of-merlin
+# role: Knight
+# race: human
+# gender: female
+# align: lawful
+# St: 13
+# Dx: 8
+# Co: 13
+# In: 9
+# Wi: 15
+# Ch: 17
+# hp: 900
+# hpmax: 900
+# pw: 500
+# pwmax: 500
+# xl: 1
+# exp: 0
+# dlvl: 1
+# nutrition: 900
+# moves: 1
+# luck: 0
+# encumbrance: Unencumbered
+# setup: e2-arti-magic-mirror-of-merlin.lua
+# debug_flags: mongen=on hunger=off
+# seed: 3682027319
+# now: 1797163200
+# script-hash: 4b4a61457f1e19c7
+# end-St: 13
+# end-Dx: 8
+# end-Co: 13
+# end-In: 9
+# end-Wi: 15
+# end-Ch: 17
+# end-hp: 900
+# end-hpmax: 900
+# end-pw: 500
+# end-pwmax: 500
+# end-xl: 1
+# end-exp: 0
+# end-dlvl: 1
+# end-nutrition: 900
+# end-moves: 2
+# end-luck: 0
+# end-encumbrance: Unencumbered
+level begin dnum=0 dlevel=1 depth=1 ledger=1 cols=80 rows=21 nroom=0 flags={"noteleport":0,"hardfloor":0,"nommap":0,"shortsighted":0,"has_temple":0,"has_shop":0,"has_vault":0,"has_zoo":0,"has_court":0,"has_morgue":0,"has_beehive":0,"has_barracks":0,"has_swamp":0,"has_town":0,"sokoban_rules":0,"is_maze_lev":0,"is_cavernous_lev":0,"arboreal":0,"rndmongen":0,"deathdrops":1,"graveyard":0,"noautosearch":0,"fumaroles":0,"stormy":0,"temperature":0,"nfountains":0,"nsinks":0,"debug_mongen":0} special={"rogue":0,"water":0,"air":0,"fire":0,"earth":0,"astral":0,"stronghold":0,"knox":0,"medusa":0,"oracle":0,"valley":0,"sanctum":0,"wiz1":0,"bigroom":0,"juiblex":0,"mineend":0,"sokoban":0,"endgame":0,"hell":0,"quest":0,"mines":0,"wtower":0,"vtower":0,"invocation":0}
+level looks 97:99 98:100 99:98 100:97 147:148 148:147 159:162 160:159 162:160 166:170 167:168 168:169 169:166 170:171 171:172 172:167 173:185 174:188 175:198 176:187 177:192 178:173 179:180 180:189 181:200 182:178 183:181 184:177 185:199 186:179 187:186 188:196 189:190 190:193 192:182 193:183 194:197 195:175 196:184 197:195 198:174 199:176 200:194 201:211 202:207 203:204 204:202 205:203 206:205 207:209 209:210 210:206 211:201 297:304 298:303 299:301 300:310 301:308 302:318 303:316 304:309 305:300 306:321 307:311 308:307 309:299 310:317 311:314 312:298 314:312 315:297 316:305 317:306 318:320 319:302 320:319 321:315 323:340 324:329 325:346 326:357 327:323 328:358 329:328 330:347 331:334 332:327 333:326 334:330 335:355 336:344 337:349 338:345 339:341 340:343 341:332 342:325 343:333 344:359 345:336 346:353 347:350 348:342 349:351 350:339 351:335 352:363 353:348 354:337 355:356 356:361 357:362 358:338 359:354 361:352 362:331 363:324 366:396 367:391 368:404 369:370 370:386 371:395 372:392 373:382 374:387 375:401 376:380 377:385 378:369 379:377 380:374 381:390 382:397 383:378 384:399 385:379 386:389 387:403 388:405 389:400 390:393 391:373 392:368 393:366 394:367 395:383 396:381 397:398 398:402 399:371 400:394 401:388 402:375 403:376 404:372 405:406 406:384 410:435 411:426 412:424 413:429 414:433 415:414 416:437 418:421 419:410 420:411 421:423 422:419 423:412 424:436 425:418 426:416 427:434 428:427 429:415 430:428 431:420 433:422 434:413 435:430 436:431 437:425 448:443 479:480 480:479
+level row 0 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 1 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 2 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 3 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 4 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 5 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000008{8}3/20{68}00 roomno=00{80}
+level row 6 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 7 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 8 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 9 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 10 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 11 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 12 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 13 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 14 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 15 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 16 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 17 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 18 typ=20202P{77}20 flags=0O0800{68}0100{8}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 19 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 20 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level doors n=0
+level dest updest=[10,5,10,5,-1,-1,-1,-1] dndest=[10,5,10,5,-1,-1,-1,-1]
+level stair 70,18 up=1 ladder=0 to=7,5 traversed=0
+level floor
+level regions n=0 list=[]
+level timers n=0 list=[]
+hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=13 luck=0 uluck=0 moreluck=0 align=1 alignrecord=10 alignabuse=0 uhave=0 moves=1 ident=113 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=335 umonster=335 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=335 race=260 gold=0 ux0=27 uy0=4 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=500 uenmax=500 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 multi=0 mon_moving=0 int=9 wis=15 dex=8 con=13 cha=17 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[45,0,0,67108864]] track={"cnt":0,"pnt":0,"sq":[]} pack=[]
+cmd key ^W
+ask For what do you wish?
+cmd line blessed The Magic Mirror of Merlin
+rng rnd(2)=2 @next_ident mkobj.c:521
+rng rn2(3)=0 @nhl_rn2 nhlua.c:930
+rng rn2(2)=1 @nhl_rn2 nhlua.c:930
+win As you pick up the Magic Mirror of Merlin, you feel its protective fields
+win form around your body.  You also feel a faint stirring in your mind, as
+win if you are in two places at once, and in the second, you are waking from
+win a long sleep.
+rng rn2(19)=17 @exercise attrib.c:509
+msg a - a looking glass named the Magic Mirror of Merlin.
+rng rn2(100)=84 @makewish zap.c:6422
+hero uhave=16 ident=115 props=[[12,4096,0,0],[30,4096,0,0],[45,0,0,67108864]] pack=[{"o_id":113,"otyp":230,"quan":1,"spe":0,"corpsenm":-1,"owt":13,"oartifact":25,"blessed":1,"known":1,"dknown":1,"invlet":97,"oname":"The Magic Mirror of Merlin"}]
+cmd key w
+ask What do you want to wield? [- or ?*]
+cmd yn a
+msg a - a looking glass named the Magic Mirror of Merlin (wielded).
+rng rn2(2)=1 @getrumor rumors.c:151
+rng RND(24924)=8550 @? ?:0
+rng rn2(19)=16 @exercise attrib.c:509
+msg The looking glass named the Magic Mirror of Merlin whispers:
+msg "Read the manual before entering the cave -- you might get killed otherwise."
+rng rn2(70)=48 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(64)=1 @moveloop_core allmain.c:360
+hero moves=2 track={"cnt":1,"pnt":1,"sq":[[10,5]]} pack=[{"o_id":113,"otyp":230,"quan":1,"spe":0,"corpsenm":-1,"owt":13,"oartifact":25,"blessed":1,"known":1,"dknown":1,"owornmask":256,"invlet":97,"oname":"The Magic Mirror of Merlin"}]
+cmd key ^X
+menu Wizard the Knight's attributes:
+menu
+menu Background:
+menu  You are a Gallant, a level 1 female human Knight.
+menu  You are lawful, on a mission for Lugh
+menu  who is opposed by Brigit (neutral) and Manannan Mac Lir (chaotic).
+menu  You are right-handed.
+menu  You are in the Dungeons of Doom, on level 1.
+menu  You entered the dungeon 2 turns ago.
+menu  You have 0 experience points, 20 needed to attain level 2.
+menu
+menu Basics:
+menu  You have all 900 hit points.
+menu  You have all 500 energy points (spell power).
+menu  Your armor class is 10.
+menu  Your wallet is empty.
+menu  Autopickup is off.
+menu
+menu Characteristics:
+menu  Your strength is 13.
+menu  Your dexterity is 8.
+menu  Your constitution is 13.
+menu  Your intelligence is 9.
+menu  Your wisdom is 15.
+menu  Your charisma is 17.
+menu
+menu Status:
+menu  You aren't hungry <900>.
+menu  You are unencumbered <-687>.
+menu  You are wielding a tool.
+menu  You aren't wearing any armor.
+menu
+menu Attributes:
+menu  You are fervently aligned.
+menu  Your alignment is 10.
+menu  You are magic-protected because of the Magic Mirror of Merlin.
+menu  You are telepathic because of the Magic Mirror of Merlin.
+menu  You can jump intrinsically.
+menu  Your luck is zero.
+menu  You can't safely pray (433).
+menu
+menu Miscellaneous:
+menu  You are running in debug mode.
+menu  You haven't encountered any bones levels.
+menu  Total elapsed playing time is none.
+cmd key \e

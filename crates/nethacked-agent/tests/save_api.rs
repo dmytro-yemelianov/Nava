@@ -8,6 +8,7 @@ use nethacked_agent::{
 };
 use nethacked_data::roles::{CharacterConfig, RoleId};
 use nethacked_data::ruleset::{Ruleset, RulesetRef};
+use nethacked_data::MonsterSpeciesId as M;
 use nethacked_types::{Direction, Locale};
 use serde_json::Value;
 
@@ -201,6 +202,58 @@ fn restore_greets_welcome_back() {
         "Вітаю, Merlin — Маг (людина)! З поверненням до NetHack!"
     );
     assert_ne!(uk, greet("Merlin", RoleId::Wizard, Locale::En));
+}
+
+// C: allmain.c welcome: the line of a hallucinating hero comes before the greeting
+#[test]
+fn a_restored_hero_who_hallucinates_hears_of_the_audience() {
+    for (locale, line) in [
+        (
+            Locale::En,
+            "NetHack is filmed in front of an undead studio audience.",
+        ),
+        (
+            Locale::Uk,
+            "NetHack знімають у студії перед глядачами-нежиттю.",
+        ),
+    ] {
+        let mut s = session(42);
+        s.set_locale(locale).unwrap();
+        let sober = AgentSession::restore(&s.save_bytes()).unwrap().1;
+        let mut env: serde_json::Value = serde_json::from_slice(&s.save_bytes()).unwrap();
+        env["world"]["hero"]["afflictions"]["transient"]["hallucinating"] = 50.into();
+        let greeting = AgentSession::restore(env.to_string().as_bytes()).unwrap().1;
+        assert_eq!(greeting[0], line);
+        assert_eq!(greeting[1..], sober);
+    }
+}
+
+// C: allmain.c welcome: a hero who genocided her own race lives while her form does;
+// polyself.c udeadinside
+#[test]
+fn a_restored_hero_who_is_doomed_is_greeted_with_that_alone() {
+    let greet = |form: M, doomed: bool, locale| {
+        let mut s = session(42);
+        s.set_locale(locale).unwrap();
+        let w = s.world_mut();
+        w.hero.afflictions.transient.hallucinating = 50;
+        w.hero.set_form(form.0.into(), 20, 500);
+        if doomed {
+            w.genocide(M::HUMAN);
+        }
+        AgentSession::restore(&s.save_bytes()).unwrap().1
+    };
+    for (form, en, uk) in [
+        (M::JACKAL, "dead", "смерть усередині"),
+        (M::HUMAN_ZOMBIE, "condemned", "приреченість усередині"),
+        (M::STONE_GOLEM, "empty", "порожнечу всередині"),
+    ] {
+        let line = format!("You're back, but you still feel {en} inside.");
+        assert_eq!(greet(form, true, Locale::En), [line]);
+        let line = format!("Ви повернулися, але досі відчуваєте {uk}.");
+        assert_eq!(greet(form, true, Locale::Uk), [line]);
+        assert_eq!(greet(form, false, Locale::En).len(), 2);
+    }
 }
 
 // C: allmain.c welcome, dungeon.c print_level_annotation: what she remembers and the name she gave

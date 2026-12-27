@@ -38,7 +38,10 @@ pub struct NetHackEDEnv {
 /// time reproduces an episode.
 fn new_session(seed: u64, host_time: Option<i64>) -> PyResult<AgentSession> {
     let mut session = AgentSession::new(seed).map_err(pyo3::exceptions::PyRuntimeError::new_err)?;
-    session.start_clock(host_time.unwrap_or_else(nethacked_agent::host_time::local_now));
+    match host_time {
+        Some(at) => session.start_clock(at),
+        None => session.start_host_clock(),
+    };
     Ok(session)
 }
 
@@ -285,7 +288,7 @@ impl NetHackEDEnv {
         let world = self.session.world();
 
         obs_dict.set_item("ascii_map", &obs.ascii_map)?;
-
+        obs_dict.set_item("pages", obs.pages.clone())?;
         // Map glyphs as flat list of ASCII integer codes (80x21 = 1680 numbers)
         let glyphs_list = PyList::empty(py);
         for b in obs.ascii_map.bytes() {

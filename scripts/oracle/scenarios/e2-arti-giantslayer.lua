@@ -1,0 +1,2 @@
+-- e2-arti-giantslayer: ^X: arti-giantslayer
+--@include mgroom

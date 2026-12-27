@@ -39,8 +39,7 @@ impl SimulationWorld {
             self.dgst_rider(magr, pd, mhm, events);
             return;
         }
-        // flags.verbose is on
-        if !self.deaf() {
+        if self.options.verbose && !self.deaf() {
             say(events, Messages::engulf_line(EngulfLine::Burp, self.locale)); // verbalize
         }
         let c = self.arena.actors[magr].coord;
@@ -185,7 +184,8 @@ impl SimulationWorld {
                 mhm.damage = 0;
             }
             let seen = |w: &Self, m: ActorId| w.canseemon(&w.arena.actors[m]);
-            if mhm.damage == 0 && (seen(self, magr) || seen(self, mdef)) {
+            let told = self.options.verbose && mhm.damage == 0;
+            if told && (seen(self, magr) || seen(self, mdef)) {
                 // Some_Monnam(magr), some_mon_nam(mdef)
                 let (a, d) = (self.augmented_view(magr), self.augmented_view(mdef));
                 say(events, &Messages::brushes_against(&a, &d, self.locale));
@@ -233,7 +233,9 @@ impl SimulationWorld {
             }
         } else {
             mhm.damage = 0;
-            // flags.verbose is on
+            if !self.options.verbose {
+                return;
+            }
             let part = (!coil || tailmiss).then_some(tailmiss);
             say(
                 events,
@@ -298,7 +300,9 @@ impl SimulationWorld {
             }
         } else {
             mhm.damage = 0;
-            // flags.verbose is on
+            if !self.options.verbose {
+                return;
+            }
             let leg = (!coil).then(|| self.body_part(self.player_id, Part::Leg));
             say(
                 events,

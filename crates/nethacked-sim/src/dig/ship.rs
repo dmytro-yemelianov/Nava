@@ -270,13 +270,12 @@ impl SimulationWorld {
         let Some(shkp) = shkp.filter(|_| loss != 0) else {
             return;
         };
-        let unit = self.currency(loss);
         if insider {
-            let shk = self.shkname(shkp);
+            let (shk, unit) = (self.shkname(shkp), self.currency(loss));
             let line = Messages::you_owe_for_destroyed(&shk, loss, &unit, self.locale);
             return say(events, &line);
         }
-        let line = Messages::you_caused_damage(loss, &unit, self.locale);
+        let line = Messages::you_caused_damage(loss, &self.currency(loss), self.locale);
         say(events, &line);
         self.make_angry_shk(shkp, at, events);
     }

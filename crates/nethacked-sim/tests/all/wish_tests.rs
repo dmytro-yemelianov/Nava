@@ -149,9 +149,10 @@ fn wishes(t: &Trace) -> (Vec<Asked>, Vec<String>) {
             }
             TraceEvent::Probe(p) => asked.last_mut().unwrap().probe = Some(p.clone()),
             TraceEvent::Menu(row) => pack.push(row.clone()),
-            TraceEvent::Step { .. } | TraceEvent::Draws(_) | TraceEvent::State { .. } => {
-                panic!("{event:?}")
-            }
+            TraceEvent::Step { .. }
+            | TraceEvent::Draws(_)
+            | TraceEvent::State { .. }
+            | TraceEvent::Word(..) => panic!("{event:?}"),
         }
     }
     (asked, pack)
@@ -555,6 +556,8 @@ fn a_wished_name_goes_onto_the_object() {
     assert_eq!(oname("dagger named Sting Too"), "Sting Too");
     assert_eq!(oname("polearm named Bob"), "", "lost with no artifact");
     assert_eq!(oname("novel named color of magic"), "The Colour of Magic");
+    let idx = all("novel named thud", 0, |i| i.obj.novelidx);
+    assert_eq!(idx, [Some(33)].into());
     let long = format!("dagger named {}", "x".repeat(80));
     assert_eq!(oname(&long).len(), 62, "PL_PSIZ with its NUL");
 }

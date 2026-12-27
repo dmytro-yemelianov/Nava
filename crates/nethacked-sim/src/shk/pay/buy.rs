@@ -280,12 +280,16 @@ impl SimulationWorld {
         self.arena.items[obj].quantity = (billed_quan - i64::from(intact_quan)) as u32;
         let angry = self.shk_angry(shkp);
         let item = self.simpleonames(obj); // short name suffices
-        let shk = self.shknam_cap(shkp);
+        let speaks = !self.deaf() && !self.muteshk(shkp);
+        let shk = match speaks {
+            true => String::new(),
+            false => self.shknam_cap(shkp),
+        };
         let bag = match self.arena.items[obj].location {
             ItemLocation::InContainer(c) => Some(self.thesimpleoname(c)),
             _ => None,
         };
-        let what = if !self.deaf() && !self.muteshk(shkp) {
+        let what = if speaks {
             NotSold::Spoken {
                 many: intact_quan != 1,
                 inside: bag.as_deref(),

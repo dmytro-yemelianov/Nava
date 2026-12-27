@@ -9,6 +9,7 @@ use nethacked_types::{Buc, Coord};
 
 use crate::end::{EndHow, Killer};
 use crate::events::GameEvent;
+use crate::props::effects::Teleds;
 use crate::question::{PendingQuestion, PositionPurpose};
 use crate::steed::Dismount;
 use crate::world::{maybe_half_phys, say, SimulationWorld};
@@ -30,6 +31,11 @@ impl SimulationWorld {
     /// Says a line of the hero in a liquid.
     pub(super) fn liquid_line(&self, line: LiquidLine, events: &mut Vec<GameEvent>) {
         say(events, line.text(self.locale));
+    }
+
+    /// Says a line that names the liquid `truth` by C's `hliquid`.
+    pub(super) fn hliquid_line(&self, line: LiquidLine, truth: &str, events: &mut Vec<GameEvent>) {
+        self.say_hliquid(line.text(self.locale), truth, events);
     }
 
     /// Whether `drown` waits for the square of the drowning hero's teleport
@@ -139,7 +145,9 @@ impl SimulationWorld {
     // C: trap.c drown
     fn goes_under(&mut self, events: &mut Vec<GameEvent>) {
         if self.hero_amphibious() || self.breathless() {
-            self.liquid_line(LiquidLine::NotDrowning, events);
+            if self.options.verbose {
+                self.liquid_line(LiquidLine::NotDrowning, events);
+            }
             let line = match self.hallucination() {
                 true => LiquidLine::KeelHitsBottom,
                 false => LiquidLine::TouchBottom,
@@ -204,7 +212,7 @@ impl SimulationWorld {
         let mut stripped = Vec::new();
         let succ = self.is_waterlevel() || self.emergency_disrobe(&mut lost, &mut stripped);
         events.append(&mut stripped);
-        self.liquid_line(LiquidLine::TryCrawl, events);
+        self.hliquid_line(LiquidLine::TryCrawl, "water", events);
         if lost {
             self.liquid_line(LiquidLine::DumpGear, events);
         }
@@ -233,7 +241,7 @@ impl SimulationWorld {
                 return true;
             }
             // oops, we're still alive. better get out of the water.
-            if self.safe_teleds(true, events) {
+            if self.safe_teleds(Teleds::DRAG_TELEPORT, events) {
                 break; // successful life-save
             }
             // nowhere safe to land; repeat drowning loop...

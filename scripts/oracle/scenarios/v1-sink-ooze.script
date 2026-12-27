@@ -1,0 +1,30 @@
+; v1-sink-ooze: hcolor: black ooze from a kicked sink
+@lua sink-kick
+@want ^word hcolor .* @ kick_nondoor\(
+@seed 3516730457
+@retry 200
+@turns
+@nowizard
+yn-default y
+setup
+set hallu 100
+probe
+log on
+key ^D
+yn l
+key ^D
+yn l
+key ^D
+yn l
+key ^D
+yn l
+key ^D
+yn l
+key ^D
+yn l
+key ^D
+yn l
+key ^D
+yn l
+log off
+probe

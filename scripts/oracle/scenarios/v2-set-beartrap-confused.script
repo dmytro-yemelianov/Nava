@@ -1,0 +1,23 @@
+; v2-set-beartrap-confused: trapname: fumbling a trap
+@turns
+@want ^word trapname .* @ use_trap\(
+@retry 40
+@nowizard
+yn-default n
+setup
+set hallu 100
+set confused 50
+probe
+log on
+key a
+yn a
+key s
+key s
+key s
+key s
+key s
+key s
+key s
+key s
+log off
+probe

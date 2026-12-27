@@ -1,0 +1,18 @@
+; v2-seen-step-lev: trapname: floating over a seen trap
+@turns
+@want ^word trapname .* @ dotrap\(
+@retry 40
+@nowizard
+yn-default n
+setup
+set hallu 100
+probe
+log on
+key P
+yn a
+yn l
+key m
+key l
+key s
+log off
+probe

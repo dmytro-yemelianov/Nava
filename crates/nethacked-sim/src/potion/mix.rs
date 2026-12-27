@@ -192,7 +192,6 @@ impl SimulationWorld {
     }
 
     /// How the mixture `obj` looks, and into the pack with it.
-    // not modelled: hcolor's random color of a hallucinating hero (M8)
     // C: potion.c potion_dip
     fn mixture_is_made(&mut self, obj: ItemId, events: &mut Vec<GameEvent>) {
         let otyp = self.otyp(obj);
@@ -202,7 +201,10 @@ impl SimulationWorld {
             say(events, Messages::mixture_bubbles(self.blind(), self.locale));
         } else if !self.blind() {
             let descr = otyp.and_then(|otyp| self.oc_descr(otyp)).unwrap_or("");
-            say(events, &Messages::mixture_looks(descr, self.locale));
+            say(
+                events,
+                &Messages::mixture_looks(self.hcolor(descr), self.locale),
+            );
         }
         // a part split off gets a slot of its own, or any of it a stack to
         // join; mixing while Fumbling drops the mixture

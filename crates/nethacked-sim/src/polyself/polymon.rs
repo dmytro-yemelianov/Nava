@@ -60,7 +60,6 @@ impl SimulationWorld {
     }
 
     /// `polymon` with C's `gs.sex_change_ok`, which only `polyself` sets.
-    // not modelled: the livelog of the first form (M8)
     // C: polyself.c polymon
     pub(crate) fn polymon_sexed(
         &mut self,
@@ -82,7 +81,10 @@ impl SimulationWorld {
             self.exercise(Attr::Wis, true, events);
             return 0;
         }
-        self.conducts.polyselfs += 1; // KMH, conduct
+        self.changed_form(|w| {
+            let name = w.form_name(&rules.monsters[mndx]);
+            format!(", becoming {}", nethacked_i18n::an(name))
+        });
         self.exercise(Attr::Con, false, events);
         self.exercise(Attr::Wis, true, events);
         let before = self.leave_form(&rules.monsters[mndx], events);
@@ -331,10 +333,9 @@ impl SimulationWorld {
             return false;
         };
         // who holds her may be seen only now
-        let holder = if self.canspotmon(&self.arena.actors[ustuck]) {
-            monnam_cap(&self.monster_view(ustuck), self.locale)
-        } else {
-            was.holder
+        let holder = |w: &Self| match w.canspotmon(&w.arena.actors[ustuck]) {
+            true => monnam_cap(&w.monster_view(ustuck), w.locale),
+            false => was.holder.clone(),
         };
         if self.plight.uswallow {
             let too_big = self.mdat(ustuck).is_some_and(|d| {
@@ -345,12 +346,14 @@ impl SimulationWorld {
                 return false;
             }
             if unsolid(mdat) {
+                let holder = holder(self);
                 self.form_line(Line::CannotContain(&holder), events);
             }
             self.expels(ustuck, None, !unsolid(mdat), events);
             return true;
         }
         if !was.sticking && (sticks(mdat) || unsolid(mdat)) {
+            let holder = holder(self);
             self.set_ustuck(None);
             self.form_line(Line::LosesGrip(&holder), events);
         } else if was.sticking && !sticks(mdat) {
@@ -373,8 +376,8 @@ impl SimulationWorld {
             }
             self.reset_utrap(true, events);
         } else if likes_lava(mdat) && trapped(self, UTrapType::Lava) {
-            // not modelled: hliquid("lava") of a hallucinating hero (M8)
-            self.form_line(Line::LavaSoothes("lava"), events);
+            let lava = self.hliquid("lava").en();
+            self.form_line(Line::LavaSoothes(lava), events);
             self.reset_utrap(true, events);
         }
         if shapeless(mdat) {
@@ -403,7 +406,7 @@ impl SimulationWorld {
     // C: part of polyself.c polymon
     fn say_form_commands(&mut self, events: &mut Vec<GameEvent>) {
         // selftouch may have made her another monster
-        let Some(uptr) = self.youmonst_data() else {
+        let Some(uptr) = self.youmonst_data().filter(|_| self.options.verbose) else {
             return;
         };
         let might_hide = is_hider(uptr) || hides_under(uptr);

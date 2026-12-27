@@ -186,6 +186,13 @@ pub enum MonSays {
     /// `soldier_pax_msg[i]`.
     SoldierPax(usize),
     War,
+    /// Death on a novel the hero carries.
+    HaveACopy {
+        title: &'static str,
+        misquoted: bool,
+    },
+    /// A line of Death's from the novels, English in every game.
+    Quote(&'static str),
 }
 
 impl MonSays {
@@ -194,6 +201,8 @@ impl MonSays {
         let en = locale == Locale::En;
         let pick = |e: &str, u: &str| if en { e.to_string() } else { u.to_string() };
         match self {
+            HaveACopy { title, misquoted } => have_a_copy(title, *misquoted, en),
+            Quote(line) => line.to_string(),
             GoodTimeMaster { night: true } => {
                 pick("Good evening to you Master!", "Доброго вечора, Господарю!")
             }
@@ -234,6 +243,18 @@ impl MonSays {
             SoldierPax(i) => soldier(*i, true, en).into(),
             other => short_line(other, en).into(),
         }
+    }
+}
+
+fn have_a_copy(title: &str, misquoted: bool, en: bool) -> String {
+    let more = match (misquoted, en) {
+        (false, _) => "",
+        (true, true) => "  I may have been misquoted there.",
+        (true, false) => "  Можливо, мене там неточно цитують.",
+    };
+    match en {
+        true => format!("Ah, so you have a copy of /{title}/.{more}"),
+        false => format!("А, то у тебе є примірник /{title}/.{more}"),
     }
 }
 

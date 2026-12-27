@@ -10,6 +10,7 @@ import { runTerrainFlows } from './terrain-flows.mjs';
 import { runLevelFlows } from './level-flows.mjs';
 import { runEndFlows } from './end-flows.mjs';
 import { runMagicFlows } from './magic-flows.mjs';
+import { runPageFlows } from './pages-flows.mjs';
 
 export async function setup(lang) {
   const web = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -77,7 +78,7 @@ function games(wasm) {
   return { newGame, seedFor };
 }
 
-function harness({ wasm, state, commandOf, runCommand, promptKey, extKey, startExt, nextPage, menuLines, askPending }, lang) {
+function harness({ wasm, state, commandOf, runCommand, promptKey, extKey, startExt, nextPage, menuLines, askPending, moreKey, overKey }, lang) {
   const { newGame, seedFor } = games(wasm);
   // A new hero; `stage` JSON puts items and questions in place. She has no pet,
   // which would stand or walk on the staged squares, unless a test asks for one.
@@ -94,9 +95,13 @@ function harness({ wasm, state, commandOf, runCommand, promptKey, extKey, startE
   }
   // One key as the page's key handler routes it (play.js modalKey/playKey).
   function press(key) {
-    if (state.messages.length) state.messages.shift();
+    if (state.messages.length) moreKey();
+    else if (state.mode === 'over') overKey(key);
     else if (state.mode === 'overlay') {
-      if (!nextPage(key)) state.mode = 'play';
+      if (!nextPage(key)) {
+        state.mode = 'play';
+        askPending();
+      }
     } else if (state.mode === 'prompt' && state.overlay && state.pending.kind !== 'Page') nextPage(key);
     else if (state.mode === 'prompt') (state.pending.ext ? extKey : promptKey)(key);
     else if (key === '#') startExt();
@@ -144,6 +149,7 @@ export async function runFlows(lang) {
   runLevelFlows(t, lang);
   runEndFlows(t, lang);
   runMagicFlows(t, lang);
+  runPageFlows(t, lang);
   const { wasm, state, hero, keys, id, seen, menuLines, menuHeadings, through } = t;
   const carried = () => JSON.parse(state.session.get_inventory_json());
   const names = () => carried().map((r) => r.name || r.display_name || '').join('\n');

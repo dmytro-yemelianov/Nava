@@ -67,6 +67,8 @@ pub enum Command {
     Open,
     Close,
     Untrap,
+    /// C `doidtrap` (`^`, "showtrap").
+    ShowTrap,
     Engrave,
     Pray,
     Pay,
@@ -92,6 +94,14 @@ pub enum Command {
     Terrain,
     /// C `dogenocided` (`#genocided`).
     Genocided,
+    /// C `doattributes` (`^X`).
+    Attributes,
+    /// C `doconduct` (`#conduct`).
+    Conduct,
+    /// C `dovanquished` (`#vanquished`).
+    Vanquished,
+    /// C `do_gamelog` (`#chronicle`).
+    Chronicle,
     Up,
     Down,
     Cast,
@@ -198,6 +208,7 @@ impl AgentSession {
         if let Command::Count(digit) = cmd {
             return self.count_digit(digit);
         }
+        self.follow_clock();
         // C is blocked inside the question: only its answer is read.
         if cmd != Command::Answer {
             if let Some(q) = self.pending_question() {

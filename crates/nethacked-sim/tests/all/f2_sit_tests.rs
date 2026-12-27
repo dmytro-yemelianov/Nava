@@ -171,6 +171,15 @@ fn luck_decides_what_a_throne_does() {
     sought(&blind, "Your eyes tingle...");
 }
 
+// C: sit.c throne_sit_effect, sit.c:106 `u.uluck + rn2(5) < 0`
+#[test]
+fn a_luckstone_does_not_buy_the_wish_of_a_throne() {
+    let mut base = on(THRONE);
+    (base.player_luck, base.gods.moreluck) = (-5, 8);
+    let (w, _) = sought(&base, "You feel your luck is changing.");
+    assert_eq!(w.player_luck, -4);
+}
+
 // C: sit.c throne_sit_effect, `!rn2(3)` after the effect
 #[test]
 fn a_throne_may_vanish_after_the_wish_and_the_teleport() {

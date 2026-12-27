@@ -23,7 +23,8 @@ impl SimulationWorld {
         let mut boxes = self.arena.items_at_floor(here);
         boxes.retain(|&o| self.otyp(o).is_some_and(is_container));
         if !boxes.is_empty() && !menu_requested {
-            let line = Messages::cannot_tip_loaded(boxes.len() > 1, self.locale);
+            let many = self.options.verbose.then_some(boxes.len() > 1);
+            let line = Messages::cannot_tip_loaded(many, self.locale);
             if !self.check_capacity_saying(line, events) && self.able_to_loot(here, false, events) {
                 return match boxes[..] {
                     [only] => self.ask_tip_here(only),

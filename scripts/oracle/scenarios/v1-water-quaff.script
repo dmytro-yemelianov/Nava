@@ -1,0 +1,17 @@
+; v1-water-quaff: hliquid: drinking water and holy water
+@turns
+@want ^word hliquid .* @ peffect_water\(
+@retry 10
+yn-default n
+setup
+set hallu 100
+probe
+log on
+key q
+yn a
+key q
+yn b
+key q
+yn c
+log off
+probe

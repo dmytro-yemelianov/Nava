@@ -326,6 +326,7 @@ fn sim_with(race: RaceId, alignment: Alignment, role: RoleId, seed: u64) -> Simu
             gender: Gender::Female,
             alignment,
             pettype: Default::default(),
+            fruit: String::new(),
         },
     );
     let pc = sim.arena.actors.get(sim.player_id).unwrap().coord;

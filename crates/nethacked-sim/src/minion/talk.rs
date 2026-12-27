@@ -3,9 +3,11 @@
 
 use nethacked_arena::ActorId;
 use nethacked_core::Reply;
+use nethacked_data::achievements::LL_UMONST;
 use nethacked_data::mondata::is_dprince;
-use nethacked_i18n::monnam::a_monnam_cap;
+use nethacked_i18n::monnam::{a_monnam_cap, x_monnam, Article, EXACT_NAME};
 use nethacked_i18n::Messages;
+use nethacked_types::Locale;
 
 use super::sgn;
 use crate::attributes::Attr;
@@ -155,7 +157,6 @@ impl SimulationWorld {
     }
 
     /// The end of `demon_talk` with the hero's `offer`.
-    // not modelled: livelog_printf of the bribe (M8)
     // C: minion.c demon_talk
     fn demon_talk_end(
         &mut self,
@@ -177,6 +178,12 @@ impl SimulationWorld {
             self.set_malign(mtmp);
             return 0;
         }
+        // even an imagined one is told as what it is, and paid in zorkmids
+        let view = self.exact_view(mtmp, EXACT_NAME);
+        let demon = x_monnam(&view, Article::A, None, EXACT_NAME, false, Locale::En);
+        let zm = if offer == 1 { "zorkmid" } else { "zorkmids" };
+        let line = format!("bribed {demon} with {offer} {zm} for safe passage");
+        self.livelog_printf(LL_UMONST, line);
         self.mongone(mtmp, events);
         1
     }

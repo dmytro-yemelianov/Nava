@@ -2,11 +2,12 @@
 //! and of hurtling (card M1): C mthrowu.c, dothrow.c `hurtle`, `mhurtle`,
 //! uhitm.c `mhitm_knockback`, potion.c `make_stunned`.
 
+use crate::imagined::your_part_uk;
 use nethacked_types::Locale;
 
 use crate::grammar::{an, cap_the, s_suffix, the, vtense};
-use crate::monnam::{mon_nam, monnam_cap, MonsterView};
-use crate::{capitalize_first, Hearing, Messages, MonGender, MonHand};
+use crate::monnam::{mon_nam, monnam_cap, MonsterView, Sex};
+use crate::{capitalize_first, Hearing, Imagined, Messages, MonHand};
 
 mod hurtle;
 
@@ -20,28 +21,22 @@ fn exclam(force: i32) -> &'static str {
 }
 
 /// C `mhis(mon)`; in Ukrainian the dative, "to him".
-fn his(g: MonGender, locale: Locale) -> &'static str {
+fn his(g: Sex, locale: Locale) -> &'static str {
     match (locale, g) {
-        (Locale::En, MonGender::Male) => "his",
-        (Locale::En, MonGender::Female) => "her",
-        (Locale::En, MonGender::Neuter) => "its",
-        (Locale::En, MonGender::Group) => "their",
-        (Locale::Uk, MonGender::Male | MonGender::Neuter) => "йому",
-        (Locale::Uk, MonGender::Female) => "їй",
-        (Locale::Uk, MonGender::Group) => "їм",
+        (Locale::En, _) => g.his(locale),
+        (Locale::Uk, Sex::Male | Sex::Neuter) => "йому",
+        (Locale::Uk, Sex::Female) => "їй",
+        (Locale::Uk, Sex::Group) => "їм",
     }
 }
 
 /// C `mhim(mon)`.
-fn him(g: MonGender, locale: Locale) -> &'static str {
+fn him(g: Sex, locale: Locale) -> &'static str {
     match (locale, g) {
-        (Locale::En, MonGender::Male) => "him",
-        (Locale::En, MonGender::Female) => "her",
-        (Locale::En, MonGender::Neuter) => "it",
-        (Locale::En, MonGender::Group) => "them",
-        (Locale::Uk, MonGender::Male | MonGender::Neuter) => "нього",
-        (Locale::Uk, MonGender::Female) => "неї",
-        (Locale::Uk, MonGender::Group) => "них",
+        (Locale::En, _) => g.him(locale),
+        (Locale::Uk, Sex::Male | Sex::Neuter) => "нього",
+        (Locale::Uk, Sex::Female) => "неї",
+        (Locale::Uk, Sex::Group) => "них",
     }
 }
 
@@ -175,7 +170,7 @@ impl Messages {
     /// by the damage, or, for a stone missile and a monster of gender
     /// `harmless` that passes through rock, " but passes harmlessly through
     /// him."
-    pub fn ohitmon_how(harmless: Option<MonGender>, dam: i32, locale: Locale) -> String {
+    pub fn ohitmon_how(harmless: Option<Sex>, dam: i32, locale: Locale) -> String {
         let Some(g) = harmless else {
             return exclam(dam).to_string();
         };
@@ -235,11 +230,11 @@ impl Messages {
     }
 
     /// C `ohitmon` (mthrowu.c:439): "The acid burns the newt!"
-    pub fn ohitmon_acid_burns(mon: &MonsterView, locale: Locale) -> String {
+    pub fn ohitmon_acid_burns(mon: &MonsterView, acid: Imagined, locale: Locale) -> String {
         let who = mon_nam(mon, locale);
         match locale {
-            Locale::En => format!("The acid burns {who}!"),
-            Locale::Uk => format!("Кислота обпікає {who}!"),
+            Locale::En => format!("The {} burns {who}!", acid.en()),
+            Locale::Uk => acid.line_uk(format!("Кислота обпікає {who}!")),
         }
     }
 
@@ -361,7 +356,11 @@ impl Messages {
     pub fn sticky_face(face: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("There's something sticky all over your {face}."),
-            Locale::Uk => "Усе ваше обличчя в чомусь липкому.".into(),
+            Locale::Uk if face == "face" => "Усе ваше обличчя в чомусь липкому.".into(),
+            Locale::Uk => {
+                let your = your_part_uk(face).unwrap_or_else(|| "ваше обличчя".into());
+                format!("{} в чомусь липкому.", capitalize_first(&your))
+            }
         }
     }
 
@@ -372,11 +371,14 @@ impl Messages {
 
     /// C `m_throw` (mthrowu.c:776): "Your eyes sting."
     pub fn eyes_sting(eyes: &str, one_eye: bool, locale: Locale) -> String {
-        match (locale, one_eye) {
-            (Locale::En, _) => format!("Your {eyes} {}.", vtense(Some(eyes), "sting")),
-            (Locale::Uk, true) => "Ваше око пече.".into(),
-            (Locale::Uk, false) => "Ваші очі печуть.".into(),
-        }
+        let line = {
+            match (locale, one_eye) {
+                (Locale::En, _) => format!("Your {eyes} {}.", vtense(Some(eyes), "sting")),
+                (Locale::Uk, true) => "Ваше око пече.".into(),
+                (Locale::Uk, false) => "Ваші очі печуть.".into(),
+            }
+        };
+        crate::imagined::body_line(line, locale, "eyes", eyes)
     }
 
     /// C `m_throw` (mthrowu.c:813): "The 2nd dart misses." `missile` is
@@ -407,7 +409,7 @@ impl Messages {
     pub fn returns_landing(
         returns: &str,
         mon: &MonsterView,
-        (g, feet): (MonGender, &str),
+        (g, feet): (Sex, &str),
         locale: Locale,
     ) -> String {
         let who = mon_nam(mon, locale);
@@ -434,7 +436,7 @@ impl Messages {
     pub fn flies_back_hitting(
         flies: &str,
         mon: &MonsterView,
-        (g, arm): (MonGender, &str),
+        (g, arm): (Sex, &str),
         locale: Locale,
     ) -> String {
         let who = mon_nam(mon, locale);

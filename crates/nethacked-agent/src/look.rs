@@ -22,7 +22,7 @@ use nethacked_types::{Alignment, Coord, ItemClass, Locale};
 use crate::command::{refuse, Answer, MenuMode, Plan, Prompt, PromptKind, Reply};
 use crate::getobj::Answers;
 use crate::menus::{line, MenuAsk};
-use crate::screen::{hero_form, screen_of, Cell, CellKind};
+use crate::screen::{screen_of, Cell, CellKind};
 use crate::session::AgentSession;
 
 impl AgentSession {
@@ -143,9 +143,7 @@ fn screen_description(w: &mut SimulationWorld, c: Coord) -> String {
     let Some(&cell) = screen.rows.get(c.y).and_then(|r| r.get(c.x)) else {
         return Messages::never_heard(w.locale).into();
     };
-    // the map has the true symbols (M8); the look has the glyph she sees
-    let sees = w.hallucination().then(|| w.object_symbol_at(c)).flatten();
-    let found = Explained::of(w, sees.unwrap_or(cell.ch), true);
+    let found = Explained::of(w, cell.ch, true);
     let detail = (found.found > 1 || found.need_to_look).then(|| lookat(w, c, cell));
     found.render(detail, w.locale)
 }
@@ -161,7 +159,7 @@ fn lookat(w: &mut SimulationWorld, c: Coord, cell: Cell) -> (String, String) {
     }
     let loc = w.locale;
     let text = match cell.kind {
-        CellKind::Hero => self_lookat(w),
+        CellKind::Hero => return (self_look(w), String::new()),
         // the interior of an engulfer is `lookat_creature`'s; a ray is never in the map
         CellKind::Monster | CellKind::Warning | CellKind::Swallow | CellKind::Zap => String::new(),
         CellKind::Object => w.look_at_object(c).unwrap_or_default(),
@@ -173,6 +171,17 @@ fn lookat(w: &mut SimulationWorld, c: Coord, cell: Cell) -> (String, String) {
         CellKind::Blank => t_explain("unexplored area", loc),
     };
     (text, String::new())
+}
+
+/// C `pager.c lookat` of the hero: the note of how she is perceived is part of
+/// the description itself, so it stands inside the parentheses.
+fn self_look(w: &mut SimulationWorld) -> String {
+    let mut text = w.self_lookat();
+    let seen = w.self_seen();
+    if !seen.is_empty() {
+        text.push_str(&Messages::seen_note(&seen, w.locale));
+    }
+    text
 }
 
 /// C `pager.c lookat` for the map symbol a mimic shows at `c`, in sight or
@@ -189,14 +198,6 @@ fn mimic_terrain(w: &SimulationWorld, c: Coord) -> Option<String> {
         _ => MAP_SYMS.get(sym)?.explain,
     };
     Some(t_explain(en, w.locale))
-}
-
-/// C `pager.c self_lookat`, without the race (not kept by the world).
-pub(crate) fn self_lookat(w: &SimulationWorld) -> String {
-    let hero = w.arena.actors.get(w.player_id);
-    let name = hero.map_or("", |h| h.name.as_str());
-    let form = hero_form(w).map_or(name, |d| d.name.as_str());
-    Messages::called(form, name, w.locale)
 }
 
 /// C `lookat` "%s %saltar" with `align_str`.

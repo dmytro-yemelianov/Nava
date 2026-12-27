@@ -1,0 +1,2 @@
+-- r1-novel-wish-colour: a novel wished by the title The Colour of Magic and read
+--@include mgroom

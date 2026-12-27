@@ -1,6 +1,7 @@
 //! The Book of the Dead (C `spell.c` `deadbook`): the ritual, and the dead it raises.
 
 use nethacked_arena::{ActorId, ItemId};
+use nethacked_data::achievements::ACH_INVK;
 use nethacked_data::mondata::is_undead;
 use nethacked_data::{ItemKindId as K, MonsterSpeciesId as Pm};
 use nethacked_i18n::Messages;
@@ -73,7 +74,6 @@ impl SimulationWorld {
 
     /// `deadbook` with both relics: the way down opens if both are prepared
     /// and neither of them is cursed.
-    // not modelled: record_achievement(ACH_INVK) (M8)
     // C: part of `deadbook` (spell.c)
     fn invokes(&mut self, events: &mut Vec<GameEvent>) {
         let (mut arti1_primed, mut arti2_primed, mut arti_cursed) = (false, false, false);
@@ -102,6 +102,7 @@ impl SimulationWorld {
             let soon = self.d(2, 6); // time til next intervene()
             self.mkinvokearea(events);
             self.plight.uevent.invoked = true;
+            self.record_achievement(ACH_INVK as i8);
             // in case she hasn't killed the Wizard yet, behave as if she just did
             self.plight.uevent.udemigod = true;
             if self.plight.udg_cnt == 0 || self.plight.udg_cnt > soon {

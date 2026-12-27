@@ -132,8 +132,7 @@ impl SimulationWorld {
             }
             dmg = 0;
             self.poly_attacker_leaves(magr, events);
-        } else if vis {
-            // flags.verbose, which is on
+        } else if vis && self.options.verbose {
             say(events, Messages::nothing_happens(self.locale));
         }
         dmg
@@ -162,7 +161,7 @@ impl SimulationWorld {
         let loc = self.locale;
         // either seen or adjacent
         let was_seen = !before.eq_ignore_ascii_case("It");
-        let verbosely = true; // C flags.verbose || !was_seen; flags.verbose is on
+        let verbosely = self.options.verbose || !was_seen;
         if self.canspotmon(&self.arena.actors[mdef]) {
             let suppress = SUPPRESS_NAME | SUPPRESS_IT | SUPPRESS_INVISIBLE;
             let view = self.monster_view(mdef);

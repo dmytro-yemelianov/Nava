@@ -1,0 +1,15 @@
+; e1-quiver: ^X: quiver
+@turns
+@want ^(menu|win) 
+@retry 10
+@cap 400
+yn-default n
+setup
+probe
+log on
+key Q
+yn a
+key ^X
+key \e
+log off
+probe

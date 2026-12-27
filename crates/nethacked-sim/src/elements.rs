@@ -9,7 +9,7 @@ use nethacked_arena::{ActorId, ItemId};
 use nethacked_data::{ItemKindId as K, WornMask};
 use nethacked_i18n::Erosion;
 
-mod destroy;
+pub(crate) mod destroy;
 mod effects;
 mod erode;
 mod hits;

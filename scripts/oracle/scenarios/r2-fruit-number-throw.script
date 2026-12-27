@@ -1,0 +1,22 @@
+; r2-fruit-number-throw: the fruit '12 mangoes' thrown, wished by the name slime mold and by its own
+@turns
+@want ^cmd key t
+@retry 10
+@fruit 12 mangoes
+yn-default n
+setup
+probe
+log on
+key ^W
+line candied 12 mangoe
+key ^W
+line candied 12 mangoe
+key t
+yn a
+yn l
+key ^W
+line cursed candied 12 mangoe
+key i
+key \e
+log off
+probe

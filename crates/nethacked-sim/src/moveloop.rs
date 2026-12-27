@@ -424,7 +424,7 @@ impl SimulationWorld {
     fn interrupt_multi(&mut self, msg: &str, events: &mut Vec<GameEvent>) {
         if self.moveloop.multi > 0 {
             self.nomul();
-            say(events, msg);
+            self.options.verbose.then(|| say(events, msg));
         }
     }
 }

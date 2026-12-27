@@ -945,7 +945,7 @@ fn every_field_of_a_hero_and_a_vitals_line_is_compared_or_skipped() {
             let planted = format!("{tag} {}", with_key(head, key, &new));
             let kinds = plant_over(&base, &planted);
             let known_skipped = skipped.contains(&key.as_str())
-                || ["qexpelled", "udemigod", "verbose"].contains(&key.as_str());
+                || ["qexpelled", "udemigod"].contains(&key.as_str());
             if known_skipped {
                 assert!(!kinds.contains(&kind), "{tag} {key} is skipped");
             } else {

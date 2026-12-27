@@ -5,11 +5,12 @@
 use nethacked_arena::{ActorId, ActorRecord, ActorSex, MApType};
 use nethacked_data::role_tables::{rank_of, role_stats};
 use nethacked_data::{mondata, pmname, MonGender, MonsterDef, MonsterSpeciesId, Ruleset, WornMask};
-use nethacked_i18n::monnam::{Keeper, MonsterView, Sex};
+use nethacked_i18n::monnam::{Keeper, MonsterView, Sex, SUPPRESS_IT, SUPPRESS_MAPPEARANCE};
 
 use crate::world::SimulationWorld;
 
 mod naming;
+mod pronoun;
 
 /// C `Mgender(mtmp)`: which of a species' names a monster takes.
 // C: do_name.c Mgender
@@ -95,9 +96,8 @@ pub(crate) fn view_of(
             (false, true) => Sex::Female,
             (false, false) => Sex::Male,
         },
-        gendered: !is(mondata::is_neuter)
-            && (is(mondata::humanoid) || unique || is(mondata::type_is_pname)),
         concealed: false,
+        display: Default::default(),
     }
 }
 
@@ -121,6 +121,22 @@ impl SimulationWorld {
         view
     }
 
+    /// [`Self::monster_view`] for a name with C's `SUPPRESS_HALLUCINATION`
+    /// among `suppress`: x_monnam names a shopkeeper by `shkname`, which
+    /// imagines another one all the same, from the game's stream.
+    // C: part of `x_monnam` (do_name.c)
+    pub(crate) fn exact_view(&mut self, id: ActorId, suppress: u32) -> MonsterView {
+        let mut view = self.monster_view(id);
+        let known = view.spotted || view.steed || view.engulfer || view.game_over;
+        let told = known || suppress & SUPPRESS_IT != 0;
+        let plain = view.disguise.is_none() || suppress & SUPPRESS_MAPPEARANCE != 0;
+        if self.hallucination() && told && plain && view.keeper.is_some() {
+            let name = self.shkname(id);
+            view.keeper = view.keeper.map(|keeper| Keeper { name, ..keeper });
+        }
+        view
+    }
+
     /// [`Self::monster_view`] of a monster whose record the caller holds: one
     /// that is dead or not in the arena.
     // C: part of `x_monnam` (do_name.c)
@@ -132,6 +148,7 @@ impl SimulationWorld {
         view.steed = steed.is_some_and(|steed| steed.mon.birth == mon.mon.birth);
         view.engulfer = self.plight.uswallow && self.is_stuck_to(mon);
         view.game_over = self.game_end().is_some();
+        view.display = self.display.handle();
         view.hallucinating = self.hallucination();
         view.holy = self.holy_of(mon);
         let astral = self.in_endgame();

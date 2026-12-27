@@ -264,6 +264,29 @@ class LooseWantTests(unittest.TestCase):
         self.assertEqual(sorted(set(self.NOT_SHOWN) - set(loose)), [], "no longer loose")
 
 
+class CutTests(unittest.TestCase):
+    BODY = ["rng rn2(1)=0 @a a.c:1", "cmd key s", "rng rn2(2)=0 @a a.c:1",
+            "cmd key m", "cmd key e", "ask What?", "cmd yn a", "msg eaten",
+            "cmd key s", "msg x" + "x" * 500]  # longer than the note
+
+    def cut(self, keep):
+        """The body lines that a cap which holds `keep` lines leaves."""
+        head = ["# scenario: t"]
+        full = record.cap_trace(head, self.BODY[:], 1 << 20)
+        marked = record.cap_trace(head, self.BODY[:], len(full) - 1)
+        note = marked.splitlines()[1]
+        size = len(("\n".join(head + [note] + self.BODY[:keep]) + "\n").encode())
+        return record.cap_trace(head, self.BODY[:], size).splitlines()[2:]
+
+    def test_a_long_trace_is_cut_after_its_last_whole_command(self):
+        self.assertEqual(self.cut(3), self.BODY[:3])
+        # inside `m` `e` `yn a`: the whole command goes
+        for keep in (4, 5, 6, 7):
+            self.assertEqual(self.cut(keep), self.BODY[:3], keep)
+        self.assertEqual(self.cut(8), self.BODY[:8])
+        self.assertEqual(self.cut(9), self.BODY[:8])
+
+
 class CompactTests(unittest.TestCase):
     def test_no_hashed_run_holds_getbones_and_the_games_draws(self):
         text = ("rng rn2(100)=1 @obj_resists zap.c:1\n"
@@ -320,6 +343,11 @@ class HeaderTests(unittest.TestCase):
             if head["debug_flags"] != record.debug_flags(text):
                 wrong.append(trace.name)
         self.assertEqual(wrong, [])
+
+    def test_only_a_message_loses_its_addresses(self):
+        self.assertEqual(record.body_line("msg id=0x1032abcd0"), "msg id=0x?")
+        for line in ("poss 13,5 info=0x200000", "call mfndpos 61 flag=0x8440000"):
+            self.assertEqual(record.body_line(line), line)
 
 
 if __name__ == "__main__":

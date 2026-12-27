@@ -325,7 +325,7 @@ impl SimulationWorld {
         }
     }
 
-    fn species_def(&self, id: M) -> Option<nethacked_data::MonsterDef> {
+    pub(crate) fn species_def(&self, id: M) -> Option<nethacked_data::MonsterDef> {
         self.ruleset.monster_by_id(id).cloned()
     }
 
@@ -344,7 +344,10 @@ impl SimulationWorld {
             }
             cant_drown(&mdat)
         } else if self.level.get_tile(here).is_lava() {
-            self.dismount_says(DismountLine::PulledIntoLava(&who), events);
+            self.dismount_says(
+                DismountLine::PulledIntoLava(&who, self.hliquid("lava")),
+                events,
+            );
             likes_lava(&mdat)
         } else {
             true

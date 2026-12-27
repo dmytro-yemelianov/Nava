@@ -4,8 +4,8 @@
 use nethacked_arena::ActorId;
 use nethacked_data::{mondata, ItemKindId as K, MonsterSpeciesId, WornMask};
 use nethacked_i18n::grammar::s_suffix;
-use nethacked_i18n::monnam::{monnam_cap, Sex};
-use nethacked_i18n::{Messages, MonGender};
+use nethacked_i18n::monnam::monnam_cap;
+use nethacked_i18n::Messages;
 use nethacked_types::{Attack, Buc, DamageType};
 
 use crate::events::GameEvent;
@@ -15,25 +15,6 @@ use crate::world::{say, SimulationWorld};
 use crate::Attr;
 
 impl SimulationWorld {
-    /// C `mhis(mon)`: `pronoun_gender(mon, PRONOUN_HALLU)`'s "his".
-    pub(crate) fn mhis(&mut self, mon: ActorId) -> &'static str {
-        self.pronoun_sex(mon).his(self.locale)
-    }
-
-    /// C `mhe(mon)`: "he".
-    pub(crate) fn mhe(&mut self, mon: ActorId) -> &'static str {
-        self.pronoun_sex(mon).he(self.locale)
-    }
-
-    pub(crate) fn pronoun_sex(&mut self, mon: ActorId) -> Sex {
-        match self.mon_gender(mon) {
-            MonGender::Male => Sex::Male,
-            MonGender::Female => Sex::Female,
-            MonGender::Neuter => Sex::Neuter,
-            MonGender::Group => Sex::Group,
-        }
-    }
-
     /// Whether `mdef` wears an amulet of life saving.
     fn wears_lifesaver(&self, mdef: ActorId) -> bool {
         let amu = self.which_armor(mdef, WornMask::W_AMUL);

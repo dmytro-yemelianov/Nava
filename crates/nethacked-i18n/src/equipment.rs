@@ -141,6 +141,7 @@ impl Messages {
 pub(crate) fn surface_onto_uk(surface: &str) -> &'static str {
     match surface {
         "water" => "воду",
+        "bottom" => "дно",
         "ice" => "лід",
         "lava" => "лаву",
         "bridge" => "міст",
@@ -279,6 +280,7 @@ impl Messages {
 pub(crate) fn surface_uk(surface: &str) -> &'static str {
     match surface {
         "water" => "воді",
+        "bottom" => "дні",
         "ice" => "льоду",
         "lava" => "лаві",
         "bridge" => "мосту",
@@ -297,6 +299,7 @@ pub(crate) fn surface_uk(surface: &str) -> &'static str {
 pub(crate) fn surface_to_uk(surface: &str) -> &'static str {
     match surface {
         "water" => "води",
+        "bottom" => "дна",
         "ice" => "льоду",
         "lava" => "лави",
         "bridge" => "мосту",

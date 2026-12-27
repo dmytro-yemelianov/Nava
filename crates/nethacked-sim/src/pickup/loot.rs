@@ -125,7 +125,9 @@ impl SimulationWorld {
         let sunk = tile.is_pool() && (looting || !self.plight.uinwater);
         let why = if sunk || tile.is_lava() {
             let lava = tile.is_lava();
-            CannotLoot::Deep { lava }
+            let line = Messages::cannot_loot(CannotLoot::Deep { lava }, "", self.locale);
+            self.say_hliquid(&line, if lava { "lava" } else { "water" }, events);
+            return false;
         } else if self.youmonst_data().is_some_and(nolimbs) {
             CannotLoot::NoLimbs
         } else if looting && !self.freehand() {

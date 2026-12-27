@@ -1,0 +1,15 @@
+; e1-start-knight-lawful: ^X: start-knight-lawful
+@turns
+@want ^(menu|win) .*lawful
+@retry 10
+@role Knight
+@align lawful
+@cap 400
+yn-default n
+setup
+probe
+log on
+key ^X
+key \e
+log off
+probe

@@ -1,0 +1,2 @@
+-- e1-start-priest-chaotic: ^X: start-priest-chaotic
+--@include mgroom

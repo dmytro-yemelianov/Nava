@@ -16,7 +16,6 @@ use nethacked_types::{Coord, MountState};
 use super::RIDER_ROLL;
 use crate::end::Killer;
 use crate::events::GameEvent;
-use crate::memory::trapname;
 use crate::trap::parts::Part;
 use crate::travel::TEST_MOVE;
 use crate::weapon::is_pole;
@@ -146,7 +145,10 @@ impl SimulationWorld {
         }
         if m.mon.mtrapped {
             let trap = self.level.traps.get(&at).map(|t| t.trap_type);
-            let (he, trap) = (self.mhe(mtmp), an(trap.map_or("", trapname)));
+            let (he, trap) = (
+                self.mhe(mtmp),
+                an(&trap.map_or_else(String::new, |t| self.trapname(t))),
+            );
             self.mount_says(MountLine::Trapped(&who, he, &trap), events);
             return false;
         }
@@ -159,7 +161,7 @@ impl SimulationWorld {
         }
         let swims = self.mdat(mtmp).is_some_and(is_swimmer);
         if self.plight.uinwater && !swims {
-            self.mount_says(MountLine::UnderWater, events);
+            self.mount_says(MountLine::UnderWater(self.hliquid("water")), events);
             return false;
         }
         if !self.can_saddle(mtmp) || !self.can_ride(mtmp) {
@@ -214,6 +216,7 @@ impl SimulationWorld {
         // "a saddled mumak" or "a saddled pony called Dobbin"
         let suppress = SUPPRESS_IT | SUPPRESS_INVISIBLE | SUPPRESS_HALLUCINATION;
         let en = nethacked_i18n::Locale::En;
+        let view = self.exact_view(mtmp, suppress);
         let what = x_monnam(&view, Article::A, None, suppress, true, en);
         let dmg = maybe_half_phys(self.rn1(5, 10), self.half_physical_damage());
         let killer = Killer::bare(format!("slipped while mounting {what}"));

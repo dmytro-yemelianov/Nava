@@ -1,0 +1,25 @@
+; v1-underwater-protection: hliquid: protection cast under water
+@turns
+@magic
+@want ^word hliquid .* @ cast_protection\(
+@retry 40
+@nowizard
+yn-default n
+setup
+set hallu 100
+set forget 1
+set spell protection 100
+set int 25
+set wis 25
+set level 20
+probe
+log on
+key P
+yn a
+key m
+key l
+key Z
+pick a
+key s
+log off
+probe

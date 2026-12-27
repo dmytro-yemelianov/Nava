@@ -141,8 +141,10 @@ impl SimulationWorld {
     /// and what a bite gives (`nmod`) go by what is left of it.
     // C: part of eat.c doeat
     fn begin_meal(&mut self, otmp: ItemId, events: &mut Vec<GameEvent>) {
-        // not modelled: livelog_printf of the first meal (M8)
-        self.conducts.food += 1;
+        let mut told = false; // C ll_conduct
+        self.first_food(&mut told, |w| {
+            format!("ate for the first time - {}", w.food_xname(otmp, false))
+        });
         let already_partly_eaten = self.arena.items[otmp].obj.oeaten != 0;
         let Some(otmp) = self.touchfood(otmp, events) else {
             return self.do_reset_eat(events);
@@ -152,7 +154,7 @@ impl SimulationWorld {
         let begun = if self.is_corpse_or_glob(otmp) {
             self.eatcorpse(otmp, events)
         } else {
-            self.first_taste(otmp, already_partly_eaten, events)
+            self.first_taste(otmp, already_partly_eaten, &mut told, events)
         };
         if self.ending.game.is_some() {
             return;
@@ -196,14 +198,14 @@ impl SimulationWorld {
         &mut self,
         otmp: ItemId,
         already_partly_eaten: bool,
+        told: &mut bool,
         events: &mut Vec<GameEvent>,
     ) -> Begun {
         let otyp = self.otyp(otmp);
-        // not modelled: livelog_printf of the first of each (M8)
         if self.material_of(otmp) == Some(Material::Flesh) {
-            self.conducts.unvegan += 1;
+            self.first_unvegan(told, |w| w.by_eating("consumed animal products", otmp));
             if otyp != Some(K::EGG) {
-                self.violated_vegetarian(events);
+                self.first_unvegetarian(told, |w| w.by_eating("tasted meat", otmp), events);
             }
         } else if matches!(
             otyp,
@@ -211,7 +213,10 @@ impl SimulationWorld {
             Some(K::PANCAKE | K::FORTUNE_COOKIE | K::CREAM_PIE)
                 | Some(K::CANDY_BAR | K::LUMP_OF_ROYAL_JELLY)
         ) {
-            self.conducts.unvegan += 1;
+            self.first_unvegan(told, |w| {
+                let food = w.food_xname(otmp, false);
+                format!("consumed animal products ({food}) for the first time")
+            });
         }
         let delay = self.meal_delay(otmp);
         self.moveloop.victual.reqtime = delay;

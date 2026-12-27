@@ -1,0 +1,16 @@
+; e1-form-golem: ^X: form-golem
+@turns
+@want ^(menu|win) 
+@retry 5
+@cap 400
+yn-default n
+setup
+set form iron_golem
+set mh 40
+set mtimedone 500
+probe
+log on
+key ^X
+key \e
+log off
+probe

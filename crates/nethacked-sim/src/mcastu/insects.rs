@@ -1,6 +1,7 @@
 //! A caster's insects, or snakes from sticks (C mcastu.c `mcast_insects`).
 
 use nethacked_arena::ActorId;
+use nethacked_i18n::grammar::makeplural;
 use nethacked_i18n::{InsectsSeen, Messages, SpellAim};
 use nethacked_types::Coord;
 
@@ -67,12 +68,16 @@ impl SimulationWorld {
         let rec = &self.arena.actors[mtmp];
         // not canspotmon() which includes unseen things sensed via warning
         let seecaster = self.canseemon(rec) || self.tp_sensemon(rec) || self.detect_monsters();
-        // not modelled: a hallucinating hero's bogusmon names (M8)
+        let what = match (self.hallucination(), snakes) {
+            (true, _) => makeplural(crate::imagined::bogusmon(self.display.source()).0),
+            (false, true) => "snakes".into(),
+            (false, false) => "insects".into(),
+        };
         if !seecaster {
             if newseen <= oldseen || self.unaware() {
                 // unseen caster fails or summons unseen critters
                 if let Some(you) = self.you_hear() {
-                    say(events, &Messages::insects_heard(you, snakes, None, locale));
+                    say(events, &Messages::insects_heard(you, &what, None, locale));
                 }
             } else {
                 // unseen caster summoned seen critter(s)
@@ -82,10 +87,10 @@ impl SimulationWorld {
                     let you = self.you_hear().unwrap_or_default();
                     say(
                         events,
-                        &Messages::insects_heard(you, snakes, Some(single), locale),
+                        &Messages::insects_heard(you, &what, Some(single), locale),
                     );
                 } else {
-                    say(events, &Messages::insects_appear(snakes, single, locale));
+                    say(events, &Messages::insects_appear(&what, single, locale));
                 }
             }
             return;
@@ -101,6 +106,6 @@ impl SimulationWorld {
             })
         };
         let who = self.caster_monnam(mtmp);
-        say(events, &Messages::insects_seen(seen, &who, snakes, locale));
+        say(events, &Messages::insects_seen(seen, &who, &what, locale));
     }
 }

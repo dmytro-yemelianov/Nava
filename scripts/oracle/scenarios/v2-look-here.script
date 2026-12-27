@@ -1,0 +1,17 @@
+; v2-look-here: trapname: looking at the trap she is in
+@turns
+@want ^word trapname .* @ look_here\(
+@retry 40
+@nowizard
+yn-default n
+setup
+set hallu 100
+probe
+log on
+key m
+key l
+key :
+key ^X
+key \e
+log off
+probe

@@ -9,7 +9,7 @@ use nethacked_types::Locale;
 
 use crate::grammar::{cap_the, s_suffix, vtense};
 use crate::monnam::{mon_nam, monnam_cap, MonsterView};
-use crate::{capitalize_first, Messages};
+use crate::{capitalize_first, Imagined, Messages};
 
 /// Who holds an object a line of erosion names: the hero ("Your"), nobody
 /// ("The") or a monster (its possessive name).
@@ -261,13 +261,17 @@ impl Messages {
     }
 
     /// C maybe_destroy_item (zap.c:5832): the Book of the Dead in fire.
-    pub fn glows_dark_red(name: &str, locale: Locale) -> String {
+    pub fn glows_dark_red(name: &str, dark_red: Imagined, locale: Locale) -> String {
         match locale {
             Locale::En => format!(
-                "{} glows a strange dark red, but remains intact.",
-                cap_the(name)
+                "{} glows a strange {}, but remains intact.",
+                cap_the(name),
+                dark_red.en()
             ),
-            Locale::Uk => format!("{name} дивно світиться темно-червоним, але лишається цілою."),
+            Locale::Uk => {
+                let hue = dark_red.uk("темно-червоним");
+                format!("{name} дивно світиться {hue}, але лишається цілою.")
+            }
         }
     }
 
@@ -435,27 +439,6 @@ impl Messages {
             (Locale::Uk, Element::Fire) => "Вогонь зовсім не гарячий!",
             (Locale::Uk, Element::Cold) => "Мороз зовсім не холодний!",
             (Locale::Uk, Element::Elec) => "Розряд вас не б'є!",
-        }
-    }
-
-    /// C mhitm_ad_acid (uhitm.c:2755, :2760): the hero covered in acid.
-    pub fn you_covered_in_acid(harmless: bool, locale: Locale) -> &'static str {
-        match (locale, harmless) {
-            (Locale::En, true) => "You're covered in acid, but it seems harmless.",
-            (Locale::En, false) => "You're covered in acid!  It burns!",
-            (Locale::Uk, true) => "Вас вкриває кислота, але вона здається нешкідливою.",
-            (Locale::Uk, false) => "Вас вкриває кислота!  Пече!",
-        }
-    }
-
-    /// C mhitm_ad_acid (uhitm.c:2774, :2778).
-    pub fn mon_covered_in_acid(mon: &MonsterView, harmless: bool, locale: Locale) -> String {
-        let who = monnam_cap(mon, locale);
-        match (locale, harmless) {
-            (Locale::En, true) => format!("{who} is covered in acid, but it seems harmless."),
-            (Locale::En, false) => format!("{who} is covered in acid!"),
-            (Locale::Uk, true) => format!("{who} вкритий кислотою, але це нешкідливо."),
-            (Locale::Uk, false) => format!("{who} вкритий кислотою!"),
         }
     }
 

@@ -6,7 +6,6 @@ use nethacked_i18n::{LiquidLine, Messages};
 use nethacked_types::{Coord, TrapType};
 
 use crate::events::GameEvent;
-use crate::memory::trapname;
 use crate::mtrap::mintrapflags::NO_TRAP_FLAGS;
 use crate::mtravel::is_pit;
 use crate::sight::UTrapType;
@@ -45,8 +44,8 @@ impl SimulationWorld {
             // a pit of the map, with no trap record, is in plain sight
             let seen = self.level.traps.get(&at);
             if seen.is_none_or(|t| t.tseen) {
-                let name = trapname(ttyp);
-                say(ev, &Messages::pass_right_over(name, self.locale));
+                let name = self.trapname(ttyp);
+                say(ev, &Messages::pass_right_over(&name, self.locale));
             }
         }
         None
@@ -108,7 +107,7 @@ impl SimulationWorld {
         }
         let what = match self.plight.utraptype {
             UTrapType::Web => "web",
-            UTrapType::Lava => "lava",
+            UTrapType::Lava => self.hliquid("lava").word(self.locale),
             UTrapType::InFloor => self.surface(self.hero_coord()),
             UTrapType::BuriedBall => "buried ball",
             _ => "trap",

@@ -1,0 +1,120 @@
+# scenario: v2-untrap-arrow
+# role: Valkyrie
+# race: human
+# gender: female
+# align: neutral
+# St: 18/01
+# Dx: 13
+# Co: 17
+# In: 11
+# Wi: 8
+# Ch: 7
+# hp: 900
+# hpmax: 900
+# pw: 500
+# pwmax: 500
+# xl: 1
+# exp: 0
+# dlvl: 1
+# nutrition: 900
+# moves: 1
+# luck: 0
+# encumbrance: Unencumbered
+# setup: v2-untrap-arrow.lua
+# debug_flags: mongen=on hunger=off
+# seed: 2242481218
+# now: 1797163200
+# script-hash: 2becd361d4c4e0c6
+# end-St: 18/01
+# end-Dx: 13
+# end-Co: 17
+# end-In: 11
+# end-Wi: 8
+# end-Ch: 7
+# end-hp: 900
+# end-hpmax: 900
+# end-pw: 500
+# end-pwmax: 500
+# end-xl: 1
+# end-exp: 0
+# end-dlvl: 1
+# end-nutrition: 900
+# end-moves: 3
+# end-luck: 0
+# end-encumbrance: Unencumbered
+level begin dnum=0 dlevel=1 depth=1 ledger=1 cols=80 rows=21 nroom=0 flags={"noteleport":0,"hardfloor":0,"nommap":0,"shortsighted":0,"has_temple":0,"has_shop":0,"has_vault":0,"has_zoo":0,"has_court":0,"has_morgue":0,"has_beehive":0,"has_barracks":0,"has_swamp":0,"has_town":0,"sokoban_rules":0,"is_maze_lev":0,"is_cavernous_lev":0,"arboreal":0,"rndmongen":0,"deathdrops":1,"graveyard":0,"noautosearch":0,"fumaroles":0,"stormy":0,"temperature":0,"nfountains":0,"nsinks":0,"debug_mongen":0} special={"rogue":0,"water":0,"air":0,"fire":0,"earth":0,"astral":0,"stronghold":0,"knox":0,"medusa":0,"oracle":0,"valley":0,"sanctum":0,"wiz1":0,"bigroom":0,"juiblex":0,"mineend":0,"sokoban":0,"endgame":0,"hell":0,"quest":0,"mines":0,"wtower":0,"vtower":0,"invocation":0}
+level looks 97:99 99:100 100:97 146:148 147:149 148:146 149:147 159:162 160:159 161:160 162:161 166:172 167:170 168:169 169:166 170:168 172:167 173:180 174:191 175:186 176:199 177:190 178:182 179:177 180:189 181:176 182:184 183:198 184:175 185:200 186:197 187:178 188:179 189:181 190:194 191:195 192:196 193:192 194:193 195:174 196:187 197:188 198:173 199:183 200:185 201:209 202:211 203:207 204:205 205:208 206:202 207:204 208:210 209:206 210:203 211:201 297:306 298:316 299:307 300:319 302:308 303:312 305:311 306:300 307:321 308:309 309:299 310:313 311:310 312:305 313:298 314:297 315:318 316:314 318:320 319:302 320:303 321:315 323:358 324:339 325:347 326:336 327:328 328:334 329:349 330:353 331:345 332:331 333:335 334:337 335:355 336:360 337:357 338:351 339:362 340:344 342:327 343:352 344:356 345:324 347:338 348:361 349:333 350:359 351:343 352:340 353:348 354:350 355:332 356:325 357:363 358:329 359:342 360:330 361:323 362:354 363:326 366:386 367:372 368:374 369:398 370:369 371:385 372:391 373:397 374:382 375:401 376:394 377:404 378:383 379:376 380:403 381:402 382:393 383:379 384:367 385:389 386:371 387:390 388:377 389:400 390:380 391:387 392:368 393:388 394:395 395:381 396:373 397:392 398:406 399:375 400:405 401:399 402:384 403:396 404:378 405:366 406:370 410:425 411:418 412:423 413:430 414:433 415:422 416:420 417:424 418:414 419:426 420:421 421:437 422:432 423:428 424:413 425:434 426:416 427:436 428:411 429:431 430:429 431:412 432:427 433:435 434:415 435:419 436:417 437:410 448:443 457:440
+level row 0 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 1 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 2 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 3 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 4 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 5 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000008{8}3/20{68}00 roomno=00{80}
+level row 6 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 7 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 8 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 9 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 10 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 11 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 12 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 13 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 14 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 15 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 16 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 17 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 18 typ=20202P{77}20 flags=0O0800{68}0100{8}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 19 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 20 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level doors n=0
+level dest updest=[10,5,10,5,-1,-1,-1,-1] dndest=[10,5,10,5,-1,-1,-1,-1]
+level stair 70,18 up=1 ladder=0 to=7,5 traversed=0
+level floor
+level regions n=0 list=[]
+level timers n=0 list=[]
+sq 11 5 typ=25 flags=0 lit=1 trap={"ttyp":1,"seen":1,"once":0,"madeby_u":0,"dnum":-1,"dlevel":-1,"launch":[-1,-1]}
+hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=19 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=78 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=0 ux0=4 uy0=18 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=500 uenmax=500 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 multi=0 mon_moving=0 int=11 wis=8 dex=13 con=17 cha=7 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[2,0,0,352321536],[23,0,0,100]] track={"cnt":0,"pnt":0,"sq":[]} pack=[]
+cmd key #
+cmd ext untrap
+ask In what direction?
+cmd yn l
+word trapname "phone booth" @ untrap(trap.c:5902)
+rng rn2(4)=2 @untrap_prob trap.c:5339
+rng rnl(5)=0 @try_disarm trap.c:5484
+word trapname "pool of quicksand" @ try_disarm(trap.c:5524)
+msg That pool of quicksand is difficult to disarm.
+rng rn2(70)=58 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(79)=70 @moveloop_core allmain.c:360
+hero moves=2 props=[[2,0,0,352321536],[23,0,0,99]] track={"cnt":1,"pnt":1,"sq":[[10,5]]}
+cmd key #
+cmd ext untrap
+ask In what direction?
+cmd yn l
+word trapname "entoptic phenomenon" @ untrap(trap.c:5902)
+rng rn2(4)=0 @untrap_prob trap.c:5339
+msg You disarm the trap.
+rng rnl(50)=18 @disarm_shooting_trap trap.c:5674
+rng rnd(2)=2 @next_ident mkobj.c:521
+rng rn2(6)=0 @mksobj_init mkobj.c:877
+rng rn2(11)=3 @mksobj_init mkobj.c:878
+rng rn2(10)=7 @mksobj_init mkobj.c:881
+rng rn2(10)=0 @blessorcurse mkobj.c:1846
+rng rn2(2)=1 @blessorcurse mkobj.c:1847
+rng rn2(100)=31 @mksobj_init mkobj.c:886
+rng rn2(100)=36 @mkobj_erosions mkobj.c:202
+rng rn2(80)=5 @mkobj_erosions mkobj.c:205
+rng rn2(80)=34 @mkobj_erosions mkobj.c:211
+rng rn2(1000)=230 @mkobj_erosions mkobj.c:219
+rng rn2(70)=50 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(79)=66 @moveloop_core allmain.c:360
+sq 11 5 pile=[{"o_id":78,"otyp":18,"quan":32,"spe":0,"corpsenm":-1,"owt":32,"blessed":1,"age":2}] trap={}
+hero moves=3 ident=80 props=[[2,0,0,352321536],[23,0,0,98]] track={"cnt":2,"pnt":2,"sq":[[10,5],[10,5]]}
+cmd key #
+cmd ext untrap
+ask In what direction?
+cmd yn l
+msg You know of no traps there.
+cmd key #
+cmd ext untrap
+ask In what direction?
+cmd yn l
+msg You know of no traps there.

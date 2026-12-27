@@ -12,7 +12,7 @@ use std::collections::{BTreeMap, HashMap, HashSet};
 use nethacked_arena::{ActorId, MApType};
 use nethacked_data::symbols::cmap;
 use nethacked_data::MonsterSpeciesId;
-use nethacked_dungeon::{LastSeen, SeenGround};
+use nethacked_dungeon::{LastSeen, SeenGround, SeenObject, SeenShape, Shown};
 use nethacked_scene::{
     AltarAlign, Axis, Cell, Creature, Feature, Level, Objects, Pos, Scene, Sense, Terrain, Theme,
     Trap, CONTRACT,
@@ -23,7 +23,7 @@ use nethacked_types::{Alignment, BranchId, TrapType};
 use crate::scene_detect::{detected_cells, detection};
 use crate::scene_effects::{effects_of, Sight};
 use crate::scene_hero::{boots, build_hero, build_hud};
-use crate::scene_look::{creature_from_actor, def_look, seen_look};
+use crate::scene_look::{creature_from_actor, def_look, imagined_look, seen_look};
 use crate::screen::worm_tails;
 use crate::session::AgentSession;
 
@@ -178,6 +178,7 @@ impl SceneTracker {
         }
         self.tracks = next_tracks;
         push_worm_tails(world, (seen, spotted), hero_coord, &mut occupied, &mut out);
+        push_imagined(world, &mut occupied, &mut out);
         push_warnings_and_unseen(world, hero_coord, &mut occupied, &mut out);
         out
     }
@@ -203,8 +204,37 @@ fn push_worm_tails(
             out.push(Creature {
                 at: pos(at),
                 sense: Sense::Seen,
-                look: Some(look.clone()),
+                look: imagined_look(world, at).or_else(|| Some(look.clone())),
                 pet,
+                ridden: false,
+                track: None,
+            });
+        }
+    }
+}
+
+fn is_statue(o: &SeenObject) -> bool {
+    matches!(o.shape, SeenShape::Statue { .. })
+}
+
+fn statue_on_top(world: &SimulationWorld, at: Coord) -> bool {
+    let top = world.arena.items_at_floor(at).first().copied();
+    top.is_some_and(|id| is_statue(&world.seen_object(id, false)))
+}
+
+/// The statues in sight that a hallucinating hero takes for monsters.
+// C: display.h statue_to_glyph
+fn push_imagined(world: &SimulationWorld, occupied: &mut HashSet<Coord>, out: &mut Vec<Creature>) {
+    let mut squares: Vec<Coord> = world.level.shown.keys().copied().collect();
+    squares.retain(|&at| at != world.hero_coord() && statue_on_top(world, at));
+    squares.sort_by_key(|c| (c.y, c.x));
+    for at in squares {
+        if let Some(look) = imagined_look(world, at).filter(|_| occupied.insert(at)) {
+            out.push(Creature {
+                at: pos(at),
+                sense: Sense::Seen,
+                look: Some(look),
+                pet: false,
                 ridden: false,
                 track: None,
             });
@@ -221,6 +251,10 @@ fn push_warnings_and_unseen(
     let mut warnings = world.warnings();
     warnings.sort_by_key(|(c, _)| (c.y, c.x));
     for (at, level) in warnings {
+        let level = match world.imagined_at(at) {
+            Some(Shown::Warning(level)) => level.into(),
+            _ => level,
+        };
         if at != hero_coord && occupied.insert(at) {
             out.push(Creature {
                 at: pos(at),
@@ -267,7 +301,8 @@ fn build_cells(
         for x in 0..COLNO {
             let c = Coord::new_unchecked(x, y);
             cells.push(if seen.contains(&c) {
-                let now = world.sight_of(c, piles.get(&c).copied(), poses.get(&c).copied());
+                let mut now = world.sight_of(c, piles.get(&c).copied(), poses.get(&c).copied());
+                imagine_object(world, c, &mut now);
                 let gas = world.shown_region(c).is_some();
                 let mut cell = build_cell(world, &now, true);
                 // the box she looks into has its lid up (C `gc.current_container`)
@@ -287,6 +322,25 @@ fn build_cells(
         }
     }
     cells
+}
+
+/// The object a hallucinating hero imagines at `c`, in place of the top one;
+/// a statue is a creature to her.
+// C: display.h obj_to_glyph
+fn imagine_object(world: &SimulationWorld, c: Coord, now: &mut LastSeen) {
+    match world.imagined_at(c) {
+        Some(Shown::Object { otyp, corpsenm }) => {
+            if let Some(object) = &mut now.object {
+                let pile = object.pile;
+                *object = world.seen_pose(otyp, corpsenm);
+                object.pile = pile;
+            }
+        }
+        Some(Shown::Monster { .. }) if now.object.as_ref().is_some_and(is_statue) => {
+            now.object = None
+        }
+        _ => {}
+    }
 }
 
 fn build_cell(world: &SimulationWorld, saw: &LastSeen, seen: bool) -> Cell {

@@ -69,6 +69,8 @@ pub struct ChoiceQuestion {
 pub struct CharacterChoice {
     pub name: String,
     pub pettype: PetType,
+    /// What she typed for her fruit; empty for C's default.
+    pub fruit: String,
     /// C `flags.initrole`, `initrace`, `initgend`, `initalign` and the filter.
     pub picks: CharacterPicks,
     pub seed: u64,
@@ -94,6 +96,7 @@ impl CharacterChoice {
         CharacterChoice {
             name,
             pettype,
+            fruit: String::new(),
             picks,
             seed,
             rng: ChaCha8Rng::seed_from_u64(seed),
@@ -115,7 +118,9 @@ impl CharacterChoice {
             initalign: Pick::Is(config.alignment),
             filter: Default::default(),
         };
-        Self::new(seed, config.name, config.pettype, picks)
+        let mut choice = Self::new(seed, config.name, config.pettype, picks);
+        choice.fruit = config.fruit;
+        choice
     }
 
     /// The character, once all four are picked.
@@ -133,6 +138,7 @@ impl CharacterChoice {
             gender,
             alignment,
             pettype: self.pettype,
+            fruit: self.fruit.clone(),
         })
     }
 

@@ -6,6 +6,7 @@ use nethacked_arena::{ActorId, MApType};
 use nethacked_core::energy::NORMAL_SPEED;
 use nethacked_data::mondata::{is_golem, is_rider, touch_petrifies};
 use nethacked_data::{MonsterDef, MonsterSpeciesId as M, Prop, WornMask};
+use nethacked_i18n::monnam::Sex;
 use nethacked_i18n::Messages;
 
 use crate::events::GameEvent;
@@ -144,12 +145,21 @@ impl SimulationWorld {
         if vis && !quietly {
             let rider = self.mdat(attacker).is_some_and(is_rider);
             let (magr, mdef) = (self.monster_view(attacker), self.monster_view(defender));
+            let sex = self.whose_way_sex(attacker, rider);
             say(
                 events,
-                &Messages::moves_out_of_way(&magr, &mdef, rider, self.locale),
+                &Messages::moves_out_of_way(&magr, &mdef, rider, sex, self.locale),
             );
         }
         MAttk::HIT
+    }
+
+    /// C `mhis(magr)` of "out of %s way", which a Rider's "the" does not ask.
+    fn whose_way_sex(&mut self, magr: ActorId, rider: bool) -> Sex {
+        match rider {
+            true => Sex::Neuter,
+            false => self.pronoun_sex(magr),
+        }
     }
 
     /// The one pushed aside: a hider is uncovered, a mimic's disguise
@@ -197,7 +207,9 @@ impl SimulationWorld {
             if vis {
                 let rider = self.mdat(magr).is_some_and(is_rider);
                 let whom = self.monster_view(mdef);
-                let line = Messages::tries_to_move_out_of_way(&view, &whom, rider, self.locale);
+                let sex = self.whose_way_sex(magr, rider);
+                let line =
+                    Messages::tries_to_move_out_of_way(&view, &whom, rider, sex, self.locale);
                 say(events, &line);
             }
             say(events, &Messages::mon_turns_to_stone(&view, self.locale));

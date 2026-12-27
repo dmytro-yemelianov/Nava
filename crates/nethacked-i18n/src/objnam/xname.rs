@@ -80,20 +80,14 @@ fn xcalled(pfx: &str, sfx: &str) -> String {
     format!("{pfx} called {sfx}")
 }
 
-/// C's fruits by index: the engine has no fruit option, so there is only the
-/// default one, whatever the index.
-// C: objnam.c fruit_from_indx
-fn fruit_from_indx(_indx: i32) -> &'static str {
-    // not modelled: svp.pl_fruit and the fruit list (M8)
-    "slime mold"
-}
-
-/// C `fruitname(juice)`: the fruit, or its juice.
+/// C `fruitname(juice)` of the hero's `pl_fruit`: the fruit, or its juice;
+/// of a fruit "slice of pizza" the pizza.
 // C: objnam.c fruitname
-pub fn fruitname(juice: bool) -> String {
-    // not modelled: "slice of pizza", makesingular of a chosen fruit (M8)
+pub fn fruitname(pl_fruit: &str, juice: bool) -> String {
+    let of = pl_fruit.to_ascii_lowercase().find(" of ");
+    let name = of.map_or(pl_fruit, |at| &pl_fruit[at + 4..]);
     let juice = if juice { " juice" } else { "" };
-    format!("{}{juice}", fruit_from_indx(0))
+    format!("{}{juice}", crate::grammar::makesingular(name))
 }
 
 /// `actualn` and `dn` of `xname_flags` and `obj_typename`: the name, a
@@ -212,9 +206,14 @@ fn armor(o: &ObjView, actual: &str, dn: &str) -> String {
     }
 }
 
+/// What the hero calls the fruit `o`.
+pub(super) fn fruit_name(o: &ObjView) -> &str {
+    o.fruit.as_ref().map_or("fruit", |f| &f.name)
+}
+
 fn food(o: &ObjView, actual: &str) -> String {
     match o.typ.kind {
-        ObjKind::SlimeMold => fruit_from_indx(o.spe).to_string(),
+        ObjKind::SlimeMold => fruit_name(o).to_string(),
         ObjKind::Glob => {
             let size = match o.owt {
                 0..=100 => "small",

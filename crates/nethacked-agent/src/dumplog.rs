@@ -6,7 +6,9 @@ use nethacked_sim::{EndHow, GameEnd, SimulationWorld};
 use nethacked_types::{Alignment, Locale};
 
 use crate::arms::skill_lines;
-use crate::endpages::{attributes_page, conduct_page, overview_page, vanquished_page};
+use crate::endpages::{
+    conduct_page, genocided_page, lines_of_events, overview_page, vanquished_page,
+};
 use crate::rip::{death_text, hero_name, summary, tombstone};
 use crate::save::Greeting;
 use crate::session::AgentSession;
@@ -16,6 +18,7 @@ use nethacked_types::COLNO;
 impl AgentSession {
     // C: end.c dump_everything, then really_done's dumplog lines
     pub(crate) fn dumplog(&mut self, end: &GameEnd) -> String {
+        let attributes = self.attributes_page(end);
         let overview = overview_page(self.world_mut(), end);
         let w = self.world();
         let loc = w.locale;
@@ -34,7 +37,9 @@ impl AgentSession {
             Messages::dump_heading("inventory", loc).into(),
         ]);
         out.extend(self.inventory_page(true));
-        out.extend(attributes_page(w, end));
+        out.extend(attributes);
+        out.push(String::new());
+        out.extend(lines_of_events(vec![w.show_gamelog(true)]));
         out.push(String::new());
         out.extend(spells(w));
         out.extend(skills(w));
@@ -42,20 +47,7 @@ impl AgentSession {
         out.push(String::new());
         out.extend(overview);
         out.push(String::new());
-        out.extend(or_none(
-            vanquished_page(w),
-            w.vanquished().is_empty(),
-            "no_vanquished",
-            loc,
-        ));
-        out.push(String::new());
-        out.extend(or_none(
-            w.genocided_page(true),
-            w.num_genocides() + w.num_extinct() == 0,
-            "no_genocided",
-            loc,
-        ));
-        out.push(String::new());
+        out.extend(vanquished_and_genocided(w));
         if end.how <= EndHow::Genocided {
             out.push(Messages::dump_heading("game_over", loc).into());
             let year = self.end_context.year;
@@ -123,6 +115,28 @@ fn skills(w: &SimulationWorld) -> Vec<String> {
             .into_iter()
             .map(|l| format!(" {}", l.text)),
     );
+    out.push(String::new());
+    out
+}
+
+/// The lists of `dump_everything` whose absence it names, each with the blank
+/// line after it.
+// C: part of end.c dump_everything
+fn vanquished_and_genocided(w: &SimulationWorld) -> Vec<String> {
+    let loc = w.locale;
+    let mut out = or_none(
+        vanquished_page(w, true),
+        w.vanquished().is_empty(),
+        "no_vanquished",
+        loc,
+    );
+    out.push(String::new());
+    out.extend(or_none(
+        genocided_page(w, true),
+        w.num_genocides() + w.num_extinct() == 0,
+        "no_genocided",
+        loc,
+    ));
     out.push(String::new());
     out
 }

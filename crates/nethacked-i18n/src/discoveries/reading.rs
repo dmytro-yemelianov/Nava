@@ -1,6 +1,7 @@
 //! The texts of reading: C `read.c` `doread` and the scrolls that show
 //! themselves, `spell.c` `study_book` and `learn`.
 
+use crate::imagined::{body_word, Case};
 use nethacked_types::Locale;
 
 use crate::Messages;
@@ -188,7 +189,10 @@ impl Messages {
             }
             (Locale::Uk, true) => "Книга випромінює вибухову енергію, але вам це не шкодить!",
             (Locale::Uk, false) => {
-                "Поки ви читаєте книгу, вона випромінює вибухову енергію вам в обличчя!"
+                let face = body_word(face, Case::Accusative).unwrap_or("обличчя");
+                return format!(
+                    "Поки ви читаєте книгу, вона випромінює вибухову енергію вам в {face}!"
+                );
             }
         };
         line.into()

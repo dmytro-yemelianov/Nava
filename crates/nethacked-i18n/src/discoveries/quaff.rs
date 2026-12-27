@@ -1,13 +1,10 @@
 //! What a potion tells as its effect works: C `potion.c` `peffect_*` and
 //! `ghost_from_bottle`.
-//!
-//! Not modelled: `rndmonnam` for the ghost when hallucinating (M8).
 
 use nethacked_types::Locale;
 
 use crate::equipment::surface_onto_uk;
 use crate::grammar::makeplural;
-use crate::objnam::fruitname;
 use crate::Messages;
 
 /// A line of a potion without a word that changes.
@@ -43,6 +40,19 @@ pub enum QuaffLine {
     TrippyFeeling,
     /// `peffect_gain_energy`.
     MagicalEnergies,
+}
+
+impl Messages {
+    /// C `ghost_from_bottle`: the ghost as a hallucinating hero sees it.
+    pub fn imagined_ghost(what: &str, locale: Locale) -> String {
+        let what = crate::t_monster(what, locale);
+        match locale {
+            Locale::En => format!("As you open the bottle, an enormous {what} emerges!"),
+            Locale::Uk => {
+                format!("Щойно ви відкорковуєте пляшку, із неї виходить щось величезне: {what}!")
+            }
+        }
+    }
 }
 
 impl QuaffLine {
@@ -114,31 +124,33 @@ impl Messages {
 
     /// C `peffect_paralysis` (potion.c): "Your feet are frozen to the floor!"
     pub fn feet_are_frozen(foot: &str, surface: &str, locale: Locale) -> String {
-        let feet = makeplural(foot);
-        match locale {
-            Locale::En => format!("Your {feet} are frozen to the {surface}!"),
-            Locale::Uk => {
-                let feet = if feet == "feet" {
-                    "ноги"
-                } else {
-                    "кінцівки"
-                };
-                format!("Ваші {feet} наче вмерзають у {}!", surface_onto_uk(surface))
+        let line = {
+            let feet = makeplural(foot);
+            match locale {
+                Locale::En => format!("Your {feet} are frozen to the {surface}!"),
+                Locale::Uk => {
+                    let feet = if feet == "feet" {
+                        "ноги"
+                    } else {
+                        "кінцівки"
+                    };
+                    format!("Ваші {feet} наче вмерзають у {}!", surface_onto_uk(surface))
+                }
             }
-        }
+        };
+        crate::imagined::body_line(line, locale, "foot", foot)
     }
 
     /// C `peffect_sickness` (potion.c): what the potion was, when it did not
     /// harm her much; `stale` for a blessed one.
-    pub fn in_fact_it_was(stale: bool, locale: Locale) -> String {
-        let juice = fruitname(true);
+    pub fn in_fact_it_was(juice: &str, stale: bool, locale: Locale) -> String {
         match (locale, stale) {
             (Locale::En, true) => format!("(But in fact it was mildly stale {juice}.)"),
             (Locale::En, false) => {
                 format!("(But in fact it was biologically contaminated {juice}.)")
             }
             (Locale::Uk, _) => {
-                let juice = crate::t_item(&juice, Locale::Uk);
+                let juice = crate::t_item(juice, Locale::Uk);
                 let how = match stale {
                     true => "трохи несвіжий",
                     false => "біологічно забруднений",

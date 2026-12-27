@@ -1,0 +1,16 @@
+; e2-race-gnome-1: ^X: race-gnome-1
+@turns
+@want ^(menu|win) 
+@retry 10
+@race gnome
+@role Healer
+@align neutral
+@cap 400
+yn-default n
+setup
+probe
+log on
+key ^X
+key \e
+log off
+probe

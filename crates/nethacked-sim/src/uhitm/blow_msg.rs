@@ -35,8 +35,7 @@ impl SimulationWorld {
         let m = &self.arena.actors[mdef];
         let line = if seduce {
             Messages::you_pretend_friendly(&self.mon_nam(m), self.locale)
-        } else if self.canspotmon(m) {
-            // && flags.verbose, which is on
+        } else if self.canspotmon(m) && self.options.verbose {
             Messages::you_miss(&self.mon_nam(m), self.locale)
         } else {
             Messages::you_miss(unseen_monster(self.locale), self.locale)
@@ -71,7 +70,6 @@ impl SimulationWorld {
     /// C `hmon_hitmon_msg_hit`: "You hit the jackal!", or "The dart hits the
     /// jackal." of what flew, unless the blow said its own line or killed;
     /// each missile of a volley tells its hit.
-    // not modelled: "You hit it." without the option `verbose`, on (M8)
     // C: uhitm.c hmon_hitmon_msg_hit
     pub(super) fn hmon_hitmon_msg_hit(
         &mut self,
@@ -92,6 +90,8 @@ impl SimulationWorld {
             let it = who == Messages::ray_it(self.locale);
             let force = if it { "." } else { exclam(hmd.dmg) };
             Messages::missile_hits(name.obj(), ordinal, &who, force, self.locale)
+        } else if !self.options.verbose {
+            Messages::you_hit_it(self.locale).to_string()
         } else {
             let m = &self.arena.actors[mon];
             let end = match self.canseemon(m) {

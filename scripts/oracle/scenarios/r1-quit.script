@@ -1,0 +1,15 @@
+; r1-quit: she quits the question
+@turns
+@want ^ask "Wilt thou settle for a minor
+@retry 30
+yn-default n
+setup
+probe
+log on
+key #
+ext chat
+yn l
+yn q
+key s
+log off
+probe

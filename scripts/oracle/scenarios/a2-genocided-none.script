@@ -1,0 +1,13 @@
+; a2-genocided-none: nothing genocided
+@turns
+@want ^cmd ext genocided
+@retry 3
+yn-default n
+setup
+probe
+log on
+key #
+ext genocided
+key \e
+log off
+probe

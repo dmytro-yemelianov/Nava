@@ -52,7 +52,9 @@ pub(crate) fn part_uk(part: &str) -> &str {
         "tentacle" => "щупальце",
         "body" => "тіло",
         "ray" | "beam" => "промінь",
-        other => other,
+        other => {
+            crate::imagined::body_word(part, crate::imagined::Case::Accusative).unwrap_or(other)
+        }
     }
 }
 
@@ -404,8 +406,7 @@ impl Messages {
     }
 
     /// C `mintrap` (trap.c:3768): `trap` is `trapname`.
-    pub fn mon_pulls_free_of(mon: &MonsterView, trap: &str, locale: Locale) -> String {
-        let who = monnam_cap(mon, locale);
+    pub fn mon_pulls_free_of(who: &str, trap: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("{who} pulls free of the {trap}."),
             Locale::Uk => format!("{who} вивільняється: {}.", t_explain(trap, locale)),

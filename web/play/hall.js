@@ -5,7 +5,7 @@ import { state } from './state.js';
 import { STR, ROLES, PETS } from './strings.js';
 import { saves } from './saves.js';
 import { packBytes, seedNow } from './start.js';
-import { heroSession } from './choice.js';
+import { fruitName, heroSession } from './choice.js';
 import { hallAct, hallHero, hallHints } from './hall-text.js';
 import { MOUSE } from './env.js';
 
@@ -39,7 +39,7 @@ export function hallShow(view) {
 }
 
 // What the bar's buttons say in the hall.
-export const hallBarData = () => ({ pet: `${STR.pet}: ${STR.pets[PETS[state.pet]]}`, saved: saves() });
+export const hallBarData = () => ({ pet: `${STR.pet}: ${STR.pets[PETS[state.pet]]}`, fruit: `${STR.fruit}: ${fruitName()}`, saved: saves() });
 
 const wait = (ms) => new Promise((done) => { setTimeout(done, ms); });
 

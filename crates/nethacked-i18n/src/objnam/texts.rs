@@ -111,10 +111,14 @@ fn hawaiian_design(o_id: u32, ubirthday: u32, locale: Locale) -> String {
 
 impl Messages {
     /// C `doread` (read.c:365): what the shirt shows.
-    pub fn shirt_design(o_id: u32, ubirthday: u32, locale: Locale) -> String {
+    /// `verbose` is C's `flags.verbose`, without which the design is "It".
+    pub fn shirt_design(o_id: u32, ubirthday: u32, verbose: bool, locale: Locale) -> String {
         let design = hawaiian_design(o_id, ubirthday, locale);
         match locale {
-            Locale::En => format!("The design features {design}."),
+            Locale::En => {
+                let what = if verbose { "The design" } else { "It" };
+                format!("{what} features {design}.")
+            }
             Locale::Uk => format!("На малюнку {design}."),
         }
     }

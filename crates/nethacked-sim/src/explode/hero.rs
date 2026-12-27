@@ -19,17 +19,17 @@ use crate::world::{maybe_half_phys, say, SimulationWorld};
 impl SimulationWorld {
     /// C `explode`'s injury of the hero (explode.c:584-680): she is told,
     /// her gear burns, she takes the damage and may die of it.
-    pub(super) fn boom_hero(&mut self, b: &Boom, events: &mut Vec<GameEvent>) {
+    pub(super) fn boom_hero(&mut self, b: &mut Boom, events: &mut Vec<GameEvent>) {
         let scroll = c_oclass(ItemClass::Scroll);
         let mut caught = None;
         // any monster-induced explosion, or a player-induced one other than
-        // a scroll of fire; not modelled: flags.verbose off
-        if b.kind < 0 || b.olet != scroll {
-            // not modelled: do_hallu's rndmonnam (reported)
-            say(
-                events,
-                &Messages::you_caught_in_explosion(b.told(), self.locale),
-            );
+        // a scroll of fire
+        if self.options.verbose && (b.kind < 0 || b.olet != scroll) {
+            if b.do_hallu {
+                b.str = self.imagined_explosion(None);
+            }
+            let line = Messages::you_caught_in_explosion(b.told(), self.locale);
+            say(events, &line);
             // iflags.last_msg = PLNMSG_CAUGHT_IN_EXPLOSION
             caught = Some(events.len() - 1);
         }
@@ -85,8 +85,16 @@ impl SimulationWorld {
     fn boom_hero_dies(&mut self, b: &Boom, caught: Option<usize>, events: &mut Vec<GameEvent>) {
         let (uhim, uhis) = (self.uhim(), self.uhis());
         let killer = if b.olet == MON_EXPLODE {
-            // an unseen blast is just "explosion"
-            Killer::an(&b.str)
+            // A blast within this one emptied svk.killer.name, and an imagined
+            // `str` does not restore it: done() makes "died" of it.
+            let emptied = b.do_hallu && b.blasts_ended != self.attack.mon_blasts_ended;
+            // typed: C compares the text, !strcmp(str, "explosion"): an unseen
+            // blast that no hallucination has named since (explode.c explode)
+            match b.str == "explosion" {
+                true => Killer::an(&b.str),
+                false if emptied => Killer::an(String::new()),
+                false => Killer::an(b.killer.as_deref().unwrap_or(&b.str)),
+            }
         } else if b.olet == TRAP_EXPLODE {
             Killer::bare(format!("caught {uhim}self in a {}", b.str))
         } else if b.kind >= 0 && b.olet != c_oclass(ItemClass::Scroll) {

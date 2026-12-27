@@ -698,7 +698,7 @@ def render_grammar(g):
                     "Option<&str>", [f"Some({rs(r['value'])})" if "value" in r else "None" for r in g["names"]])
     out += slice_of("CAPITAL_MONS", "The `mons[]` half of C's `CapMons` (`init_CapMons`, rumors.c:836, pass 1): "
                     "a capitalized `pmnames` entry, skipping a unique that `the_unique_pm` rejects. "
-                    "The bogusmon half is not modelled (rumors, M8).",
+                    "The bogusmon half is `capital_mon`'s (R1).",
                     "&str", [rs(r["value"]) for r in g["capital_mons"]])
     return out.rstrip("\n") + "\n"
 
@@ -1046,6 +1046,72 @@ def render_epitaphs(t):
     return out.rstrip("\n") + "\n"
 
 
+def render_display_words(t):
+    """The words C's display stream picks from, and the file `get_rnd_text(BOGUSMONFILE)` seeks in."""
+    out = HEADER + "\n"
+    for k, src in (("hcolors", "do_name.c"), ("hliquids", "do_name.c"), ("hallu_gods", "pray.c"),
+                   ("halu_trapnames", "trap.c")):
+        out += slice_of(k.upper(), f"C `{k}[]` ({src}), in C order.", "&str", [rs(r["value"]) for r in t[k]])
+    size = sum(len(r["value"].encode()) + 1 for r in t["bogusmons"])
+    out += f"/// The bytes of [`BOGUSMONS`]: every line with its newline.\npub const BOGUSMONS_SIZE: u32 = {size};\n\n"
+    out += slice_of("BOGUSMONS", "The lines of dat/bogusmon.txt, padded as makedefs pads them; the first is makedefs' default.",
+                    "&str", [rs(r["value"]) for r in t["bogusmons"]])
+    return out.rstrip("\n") + "\n"
+
+
+def render_achievements(t):
+    """C's numbers of the achievements (you.h `enum achivements`)."""
+    out = HEADER + "\n"
+    for a in t["achievements"]:
+        out += f"pub const {a['name']}: u8 = {a['value']};\n"
+    out += "\n// C: global.h LL_, what a line of the chronicle is about\n"
+    for f in t["livelog"]:
+        out += f"pub const {f['name']}: u32 = 0x{f['value']:04x};\n"
+    out += "\n" + slice_of("VANQ_ORDERS", "C insight.c vanqorders: letter, name, description in the menu.",
+                           "(char, &str, &str)",
+                           ["('%s', %s, %s)" % (o["letter"], rs(o["name"]), rs(o["long"])) for o in t["vanq_orders"]])
+    return out
+
+
+def render_lore(t):
+    """The oracles and the tribute, grouped as C reads them."""
+    out = HEADER + "\n"
+    oracles = [[] for _ in range(t["oracle_lines"][-1]["oracle"] + 1)]
+    for r in t["oracle_lines"]:
+        oracles[r["oracle"]].append(rs(r["text"]))
+    out += slice_of("ORACLES", "The oracles, the special one first, then those of dat/oracles.txt; lines of each.",
+                    "&[&str]", ["&[" + ", ".join(o) + "]" for o in oracles])
+    passages = {}
+    for r in t["passage_lines"]:
+        passages.setdefault((r["title"], r["passage"]), []).append(rs(r["text"]))
+    items = []
+    for i, title in enumerate(t["titles"]):
+        ps = ", ".join("(%d, &[%s])" % (n, ", ".join(lines)) for (at, n), lines in passages.items() if at == i)
+        items.append("TributeTitle { section: %s, title: %s, count: %d, passages: &[%s] }"
+                     % (rs(title["section"]), rs(title["title"]), title["count"], ps))
+    out += """/// A `%title` of dat/tribute: its `%passage`s by number.
+pub struct TributeTitle {
+    pub section: &'static str,
+    pub title: &'static str,
+    /// The count in the title's line.
+    pub count: u32,
+    pub passages: &'static [(u32, &'static [&'static str])],
+}
+
+"""
+    out += slice_of("TRIBUTE", "The titles of dat/tribute, in the file's order.", "TributeTitle", items)
+    return out.rstrip("\n") + "\n"
+
+
+def render_options(t):
+    """C's default of each boolean option the engine keeps (optlist.h)."""
+    out = HEADER + "\n"
+    for o in t["options"]:
+        v = "true" if o["on"] else "false"
+        out += f"/// The default of the option `{o['name']}` (C `{o['flag']}`).\npub const {o['name'].upper()}: bool = {v};\n"
+    return out
+
+
 def render_rumors(t):
     """The files C's `getrumor` and `get_rnd_text(ENGRAVEFILE)` seek in."""
     out = HEADER + "\n"
@@ -1106,6 +1172,11 @@ def main():
         "wizard_tables.rs": render_wizard_tables({"wizapp": load("wizard_tables.toml", "wizapp")}),
         "shop_tables.rs": render_shop_tables(tomllib.loads((DATA / "shop_tables.toml").read_text())),
         "epitaphs.rs": render_epitaphs({"epitaphs": load("epitaphs.toml", "epitaphs")}),
+        "display_words.rs": render_display_words({k: load("display_words.toml", k) for k in (
+            "hcolors", "hliquids", "hallu_gods", "halu_trapnames", "bogusmons")}),
+        "achievements.rs": render_achievements({k: load("achievements.toml", k) for k in ("achievements", "livelog", "vanq_orders")}),
+        "lore.rs": render_lore({k: load("lore.toml", k) for k in ("oracle_lines", "titles", "passage_lines")}),
+        "option_defaults.rs": render_options({"options": load("options.toml", "options")}),
         "rumors.rs": render_rumors({k: load("rumors.toml", k) for k in ("true_rumors", "false_rumors", "engravings")}),
         TYPES_OUT / "circles.rs": render_circles({k: load("circles.toml", k) for k in ("circle_data", "circle_start")}),
         "object_tables.rs": render_object_tables(tables, objs),

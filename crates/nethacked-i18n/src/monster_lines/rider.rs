@@ -1,8 +1,7 @@
 //! What happens to a rider and her steed outside steed.c: floating, falling,
 //! slipping, the engulfer that plucks her off, the glow of the saddle.
 
-use super::zap::pick;
-use crate::{capitalize_first, Locale, Messages, WaterPlace};
+use crate::{capitalize_first, Imagined, Locale, Messages, WaterPlace};
 
 /// How the names stand: `mon_nam` or `y_monnam`, `Monnam` where the name
 /// opens the line.
@@ -45,14 +44,6 @@ pub enum Plucks {
     Surges,
 }
 
-/// How a saddle glows.
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum SaddleGlow {
-    Black,
-    Brown,
-    Amber,
-}
-
 impl Messages {
     // C: trap.c float_up, float_down; timeout.c slip_or_trip
     pub fn rider_line(line: RiderLine, locale: Locale) -> String {
@@ -89,13 +80,11 @@ impl Messages {
 
     /// `glows` is `Yobjnam2(otmp, "glow")`.
     // C: sit.c rndcurse; read.c seffect_remove_curse
-    pub fn saddle_glows_color(glows: &str, color: SaddleGlow, locale: Locale) -> String {
-        let color = match color {
-            SaddleGlow::Black => pick(locale, "black", "чорним"),
-            SaddleGlow::Brown => pick(locale, "brown", "коричневим"),
-            SaddleGlow::Amber => pick(locale, "amber", "бурштиновим"),
-        };
-        format!("{glows} {color}.")
+    pub fn saddle_glows_color(glows: &str, hue: Imagined, locale: Locale) -> String {
+        match locale {
+            Locale::En => format!("{glows} {}.", hue.en()),
+            Locale::Uk => format!("{glows} {}.", hue.glow_uk()),
+        }
     }
 
     /// `y_monnam` of the steed that pushes the boulder.

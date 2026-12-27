@@ -1,0 +1,16 @@
+; e2-race-orc-1: ^X: race-orc-1
+@turns
+@want ^(menu|win) 
+@retry 10
+@race orc
+@role Barbarian
+@align chaotic
+@cap 400
+yn-default n
+setup
+probe
+log on
+key ^X
+key \e
+log off
+probe

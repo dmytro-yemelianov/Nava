@@ -17,6 +17,7 @@ mod state;
 pub(crate) mod text;
 
 pub use make::Wished;
+pub(crate) use names::name_to_mon;
 pub(crate) use prefix::SPE_LIM;
 pub(crate) use state::WT_IRON_BALL_INCR;
 pub(crate) use text::mungspaces;
@@ -124,7 +125,7 @@ pub struct WishData {
     pub fruitbuf: Vec<u8>,
 }
 
-/// C `svc.context.current_fruit`. Not modelled: named fruits (M8).
+/// C `svc.context.current_fruit` before the world sets it.
 const CURRENT_FRUIT: i8 = 1;
 
 impl WishData {

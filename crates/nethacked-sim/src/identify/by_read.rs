@@ -2,11 +2,10 @@
 //! scroll of remove curse.
 
 use nethacked_arena::{ItemId, ItemRecord};
-use nethacked_core::conducts::record_read;
 use nethacked_data::{
     mondata, objclass, ItemKindId as K, MonsterDef, MonsterSound, Skill, WornMask,
 };
-use nethacked_i18n::{Messages, SaddleGlow, Unreadable};
+use nethacked_i18n::{Messages, Unreadable};
 use nethacked_types::{Buc, ItemClass};
 
 use crate::attributes::Attr;
@@ -81,7 +80,7 @@ impl SimulationWorld {
             return true;
         }
         self.arena.items[id].obj.in_use = true; // now being read
-        record_read(&mut self.conducts);
+        self.became_literate("reading a scroll");
         let silently = !self.can_chant();
         // "a few scroll feedback messages describe something happening to the
         // scroll itself, so avoid "it disappears" for those"
@@ -186,7 +185,7 @@ impl SimulationWorld {
             self.arena.items[saddle].obj.bknown = false; // skip set_bknown()
         } else if self.is_cursed(saddle) {
             self.uncurse(saddle);
-            self.saddle_glows(saddle, SaddleGlow::Amber, events);
+            self.saddle_glows(saddle, "amber", events);
         }
     }
 

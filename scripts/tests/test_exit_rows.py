@@ -39,6 +39,14 @@ class PlanRowsTest(unittest.TestCase):
             (Path(d) / "flow.md").write_text("| Mechanic | Status |\n| Main loop | 🟡 (M5b card Z1) |\n")
             self.assertEqual(er.plan_rows(d, "M5b"), [("flow.md", "Main loop"), ("monsters.md", "Stoning")])
 
+    def test_a_replay_table_of_the_milestone_is_no_owner(self):
+        with tempfile.TemporaryDirectory() as d:
+            (Path(d) / "hero.md").write_text(
+                "| Mechanic | Status | Note |\n|---|---|---|\n"
+                "| Sinks | ✅ | `oracle_magic` (`M8a-V1.tsv`) |\n"
+                "| Lava | 🟡 | `M8a-V1.tsv`; open: the true word (M8a F1) |\n")
+            self.assertEqual(er.plan_rows(d, "M8a"), [("hero.md", "Lava")])
+
     def test_plan_rows_name_cards_in_the_open_part(self):
         with tempfile.TemporaryDirectory() as d:
             (Path(d) / "monsters.md").write_text(

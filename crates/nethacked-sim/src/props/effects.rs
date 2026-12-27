@@ -18,6 +18,10 @@ use crate::turn_rest::TurnStage;
 use crate::world::{say, SimulationWorld};
 
 mod tele;
+#[cfg(test)]
+mod tele_tests;
+
+pub(crate) use tele::Teleds;
 
 /// C `WARNCOUNT - 1` (display.h): the highest warning level, `5`.
 const MAX_WARNING: u32 = 5;
@@ -231,20 +235,19 @@ impl SimulationWorld {
     pub fn canspotself(&self) -> bool {
         let canseeself =
             self.blind() || self.plight.uswallow || (!self.invisible() && !self.plight.uundetected);
-        let senseself = self.unblind_telepat() || self.h_or_e(Prop::DetectMonsters);
-        canseeself || senseself
+        canseeself || self.senseself()
     }
 
     /// C `display_warning` over the level: each monster of
     /// `Self::mon_warning` which the hero neither sees nor senses shows as
-    /// the digit of its warning level (`Self::warning_of`).
+    /// the digit of its warning level (`Self::warning_of`). The level a
+    /// hallucinating hero imagines is [`Self::imagined_at`]'s.
     // C: display.c display_warning
     pub fn warnings(&self) -> Vec<(Coord, u32)> {
         if !self.warning() {
             return Vec::new();
         }
         let (_, sensed) = self.compute_perception();
-        // not modelled: a hallucinating hero's rn2_on_display_rng level (M8)
         let warned = self.arena.actors.iter().filter(|(id, m)| {
             *id != self.player_id
                 && !m.is_dead

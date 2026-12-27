@@ -1,0 +1,14 @@
+; v2-zap-trap: trapname: zapping a trap
+@turns
+@want ^word trapname .* @ zap_map\(
+@retry 10
+yn-default n
+setup
+set hallu 100
+probe
+log on
+key z
+yn a
+yn l
+log off
+probe

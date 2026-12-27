@@ -1,0 +1,19 @@
+; v1-sit-water: hliquid: sitting in water
+@turns
+@want ^word hliquid .* @ dosit\(
+@retry 10
+@nowizard
+yn-default n
+setup
+set hallu 100
+probe
+log on
+key W
+yn a
+key m
+key l
+key #
+ext sit
+key s
+log off
+probe

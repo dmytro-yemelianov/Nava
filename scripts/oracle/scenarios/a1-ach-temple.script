@@ -1,0 +1,15 @@
+; a1-ach-temple: achievement temple recorded once, given twice
+@turns
+@want ^cmd ext conduct
+@retry 3
+yn-default n
+setup
+set achievement 18
+set achievement 18
+probe
+log on
+key #
+ext conduct
+key \e
+log off
+probe

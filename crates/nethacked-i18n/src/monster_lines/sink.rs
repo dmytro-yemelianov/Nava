@@ -1,6 +1,5 @@
 //! The lines of sinks (fountain.c, do.c `polymorph_sink`, hack.c
 //! `dosinkfall`) and the questions of `dodrink` and `dodip`, card F1.
-// not modelled: hliquid, a hallucinating hero's liquid, for "water" (M8)
 
 use nethacked_types::ItemClass;
 
@@ -8,7 +7,7 @@ use super::fountain::below_uk;
 use super::WaterPlace;
 use crate::monnam::{a_monnam, MonsterView};
 use crate::objnam::look_text_uk;
-use crate::{an, Locale, Messages};
+use crate::{an, Imagined, Locale, Messages};
 
 /// What a sink does, in lines without a name in them.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -196,16 +195,16 @@ impl Messages {
         match locale {
             Locale::En => {
                 let what = match what {
-                    DipInto::Fountain => "fountain",
-                    DipInto::Sink => "sink",
+                    DipInto::Fountain => "fountain".into(),
+                    DipInto::Sink => "sink".into(),
                     DipInto::Pool(place) => place.en(),
                 };
                 format!("Dip {obuf} into the {what}?")
             }
             Locale::Uk => {
                 let what = match what {
-                    DipInto::Fountain => "фонтан",
-                    DipInto::Sink => "раковину",
+                    DipInto::Fountain => "фонтан".into(),
+                    DipInto::Sink => "раковину".into(),
                     DipInto::Pool(place) => place.acc(),
                 };
                 format!("Занурити у {what}: {obuf}?")
@@ -270,20 +269,19 @@ impl Messages {
         }
     }
 
-    /// `drinksink`: `look` is `OBJ_DESCR` of the potion, `None` when blind.
-    // not modelled: hcolor, a hallucinating hero's colour (M8)
-    pub fn liquid_from_faucet(look: Option<&str>, locale: Locale) -> String {
+    /// `drinksink`: `look` is `hcolor(OBJ_DESCR)` of the potion, `None` when blind.
+    pub fn liquid_from_faucet(look: Option<Imagined>, locale: Locale) -> String {
         match (locale, look) {
             (Locale::En, look) => {
                 format!(
                     "Some {} liquid flows from the faucet.",
-                    look.unwrap_or("odd")
+                    look.map_or("odd", |look| look.en())
                 )
             }
             (Locale::Uk, None) => "З крана тече якась дивна рідина.".into(),
             (Locale::Uk, Some(look)) => format!(
                 "З крана тече якась рідина: {}.",
-                look_text_uk(ItemClass::Potion, look)
+                look.uk(&look_text_uk(ItemClass::Potion, look.truth()))
             ),
         }
     }

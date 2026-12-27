@@ -1,0 +1,2 @@
+-- a2-vanquished-order-class-ltoh: vanquished in order class-ltoh
+--@include mgroom

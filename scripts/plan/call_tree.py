@@ -91,6 +91,8 @@ GLYPH_MINES = {(f, "In_mines") for f in (
 # `gulpum` puts the lights out by `gulp_snuffs_lights` and names `Finish_digestion` as an `AfterNmv`; the breath and
 # the spit go on from the direction's answer (`dobreathe_aimed`, `dospit_aimed`); `dogaze` asks between two monsters,
 # and its blow is five calls deep (`fiery_gaze`, `gazed_back`); the words of `tiphat` take the gender from the view
+# the `disclose` of `identify.rs` is the part of `really_done` that makes objects known; the pack at the end is a page of the
+# agent crate (`ending.rs`)
 NO_CALL = {("gulpum", "snuff_lit"), ("gulpum", "Finish_digestion"), ("domonability", "dospit"),
            ("dobreathe", "ubreatheu"), ("dobreathe", "ubuzz"), ("dogaze", "destroy_items"),
            ("dogaze", "ignite_items"), ("dogaze", "killed"), ("dogaze", "done"), ("tiphat", "pronoun_gender"),
@@ -98,7 +100,7 @@ NO_CALL = {("gulpum", "snuff_lit"), ("gulpum", "Finish_digestion"), ("domonabili
            ("use_royal_jelly", "unsplitobj"), ("hornoplenty", "weight"), ("use_whip", "doapply"),
            ("its_dead", "pronoun_gender"), ("use_stethoscope", "simpleonames"), ("loot_mon", "pickup"),
            ("dopickup", "loot_mon"), ("reverse_loot", "remove_worn_item"), ("mount_steed", "trapname"),
-           ("mon_catchup_elapsed_time", "m_unleash"), ("keepdogs", "dismount_steed"), ("dopray", "prayer_done"), ("book_cursed", "learn"), ("getspell", "dospellmenu"),
+           ("mon_catchup_elapsed_time", "m_unleash"), ("keepdogs", "dismount_steed"), ("dopray", "prayer_done"), ("disclose", "display_inventory"), ("book_cursed", "learn"), ("getspell", "dospellmenu"),
            ("dodip", "dip_hands_ok"), ("hold_potion", "near_capacity"), ("dig", "altar_wrath"),
            ("hitval", "mon_hates_blessings"), ("dmgval", "mon_hates_blessings"),
            ("map_location", "engr_at"), ("doengrave", "make_blinded"),
@@ -144,6 +146,22 @@ NO_CALL = {("gulpum", "snuff_lit"), ("gulpum", "Finish_digestion"), ("domonabili
            ("gold_detect", "strange_feeling"), ("food_detect", "strange_feeling"),
            ("object_detect", "strange_feeling"), ("monster_detect", "strange_feeling"),
            ("trap_detect", "strange_feeling"), ("erode_obj_text", "wipeout_text"),
+           # M8a E1, E2: `role_abil` picks a role's table, which is the role's `abilities` here (attrib.c:1011); the
+           # chain of fruits is sorted for C's debug option "fruit" only (insight.c:1963); C's `observable_depth` is
+           # the plain depth, which `GameEnd` brings to the new entry (topten.c:683)
+           ("adjabil", "role_abil"), ("attributes_enlightenment", "reorder_fruit"), ("topten", "observable_depth"),
+           # M8a A1, A2: the page puts the ascension last without recording it again: `ascension_goes_last` does that
+           # before it (insight.c:2281); the order is asked for before the list, whose page goes on in
+           # `order_chosen` (insight.c:2805,2854); lines for C's own debugging of its Lua (nhlua.c:2376)
+           ("show_achievements", "record_achievement"), ("list_vanquished", "set_vanq_order"),
+           ("nhl_done", "livelog_printf"),
+           # the agent asks the end's questions and shows their pages (nethacked-agent ending.rs `disclose`, tested by
+           # `disclose_lists_api`), and no fn of the agent is read as a port (end.c:651,660,670,685)
+           ("disclose", "enlightenment"), ("disclose", "list_vanquished"), ("disclose", "count_achievements"),
+           ("disclose", "show_conduct"),
+           # M8a R2: the message crate's `the` knows the fruits by the list that the engine lends it, `KnownFruits`
+           # (objnam.c:2191)
+           ("the", "fruit_from_name"),
            # M7b A1, A2: the engine's mksobj makes the arrows without fail (artifact.c:1938), and taming reads no
            # scroll but does what the scroll does (artifact.c:1775). An artifact's name in a question is made with the
            # question: `dip_name` (potion.c:2286,2397), the prompts of a quivered or counted stack (wield.c:428,594); the
@@ -569,10 +587,10 @@ def card_meta(plan):
     return out
 
 
-MILESTONES_AHEAD = ("M7c", "M7", "M8")  # the milestones not shipped, in order
-# A marker of before M7 was cut in three says only `M7`: it stands for the last part, and it excuses
+MILESTONES_AHEAD = ("M8a", "M8b", "M8c", "M8")  # the milestones not shipped, in order
+# A marker of before M8 was cut in three says only `M8`: it stands for the last part, and it excuses
 # no call of a function a card of the plan ports (`excuses`).
-WHOLE = {"M7": "M7c"}
+WHOLE = {"M8": "M8c"}
 LATER_OWNERS = MILESTONES_AHEAD + ("interface",)
 
 
@@ -699,7 +717,7 @@ class Tree:
         return False
 
     def excuses(self, own, g):
-        """Whether a marker of owner `own` excuses the call of `g`: its owner is live, and a bare `M7` does not
+        """Whether a marker of owner `own` excuses the call of `g`: its owner is live, and a bare `M8` does not
         name a function that a card of the plan ports."""
         return self.live(own) and not (own in WHOLE and g[1] in self.ported_by)
 
@@ -877,7 +895,7 @@ def render_page(t):
         else:
             r[2] += 1
             r[3] += lines_of(f)
-    order = ["done", "M5b", "M5c", "M6a", "M6b", "M6c", "M7a", "M7b", "M7c", "M7", "M8", "ui"]
+    order = ["done", "M5b", "M5c", "M6a", "M6b", "M6c", "M7a", "M7b", "M7c", "M7", "M8a", "M8b", "M8c", "M8", "ui"]
     for m in order + sorted(set(rows) - set(order)):
         if m in rows:
             r = rows[m]

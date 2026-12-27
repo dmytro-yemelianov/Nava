@@ -2,6 +2,7 @@
 //! `summon_minion`, `demon_talk` and `bribe`; monmove.c `dochug`'s
 //! blackmail; mhitu.c `summonmu`; eat.c `reset_faint`.
 
+use crate::imagined::{god_in, Case};
 use nethacked_types::Locale;
 
 use crate::grammar::s_suffix;
@@ -68,6 +69,7 @@ impl Messages {
     /// C `summon_minion` (minion.c:244, :246): "The voice of %s booms:", or
     /// for a deaf hero "You feel %s booming voice:".
     pub fn voice_booms(god: &str, deaf: bool, locale: Locale) -> String {
+        let god = &god_in(god, Case::Genitive, locale);
         match deaf {
             false => tr(
                 locale,

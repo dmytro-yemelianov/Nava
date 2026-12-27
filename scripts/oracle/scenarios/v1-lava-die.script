@@ -1,0 +1,15 @@
+; v1-lava-die: hliquid: dying hallucinating in lava, the last line and killer
+@turns
+@want ^word hliquid .*@ \w+\(
+@retry 20
+@nowizard
+yn-default n
+setup
+set hallu 100
+probe
+log on
+key m
+key l
+yn-default n
+log off
+probe

@@ -2,7 +2,6 @@
 //! (C `read.c` `doread`).
 
 use nethacked_arena::ItemId;
-use nethacked_core::conducts::record_read;
 use nethacked_core::energy::NORMAL_SPEED;
 use nethacked_data::{pmname, ItemKindId as K, MonGender, MonsterSpeciesId as M, RoleId};
 use nethacked_i18n::{objnam, MarkedLine, Messages};
@@ -37,11 +36,13 @@ impl SimulationWorld {
     pub(crate) fn read_marked(&mut self, id: ItemId, events: &mut Vec<GameEvent>) -> bool {
         let literate = match self.otyp(id) {
             Some(K::FORTUNE_COOKIE) => {
-                say(events, MarkedLine::CookieBroken.text(self.locale));
+                if self.options.verbose {
+                    say(events, MarkedLine::CookieBroken.text(self.locale));
+                }
                 let sign = self.bcsign(id);
                 self.outrumor(sign, events);
                 if !self.blind() {
-                    record_read(&mut self.conducts);
+                    self.became_literate("reading a fortune cookie");
                 }
                 self.useup(id);
                 self.scheduler.hero_act(NORMAL_SPEED);
@@ -60,13 +61,7 @@ impl SimulationWorld {
                 say(events, Messages::no_braille_writing(self.locale));
                 false
             }
-            Some(K::MAGIC_MARKER) => {
-                let o_id = self.arena.items[id].obj.o_id as usize;
-                let red = pmname(RED_MONS[o_id % RED_MONS.len()], MonGender::Neutral);
-                say(events, Messages::it_reads(self.locale));
-                say(events, &Messages::marker_label(red));
-                true
-            }
+            Some(K::MAGIC_MARKER) => self.read_marker(id, events),
             Some(K::CANDY_BAR) => match Messages::wrapper_reads(self.spe(id), self.locale) {
                 Some(line) => {
                     say(events, &line);
@@ -89,9 +84,35 @@ impl SimulationWorld {
             _ => return false,
         };
         if literate {
-            record_read(&mut self.conducts);
+            let what = self.marked_thing(id);
+            self.became_literate(&format!("reading {what}"));
             self.scheduler.hero_act(NORMAL_SPEED);
         }
+        true
+    }
+
+    /// The marked thing as the chronicle's first reading has it.
+    // C: part of `doread` (read.c)
+    fn marked_thing(&self, id: ItemId) -> &'static str {
+        match self.otyp(id) {
+            Some(K::DUNCE_CAP) => "a dunce cap",
+            Some(K::CORNUTHAUM) => "a cornuthaum",
+            Some(K::CREDIT_CARD) => "a credit card",
+            Some(K::MAGIC_MARKER) => "a magic marker",
+            Some(K::CANDY_BAR) => "a candy bar wrapper",
+            _ => "the divine signature of Odin",
+        }
+    }
+
+    /// The sighted reading of a magic marker: its red monster.
+    // C: part of `doread` (read.c)
+    fn read_marker(&mut self, id: ItemId, events: &mut Vec<GameEvent>) -> bool {
+        let o_id = self.arena.items[id].obj.o_id as usize;
+        let red = pmname(RED_MONS[o_id % RED_MONS.len()], MonGender::Neutral);
+        if self.options.verbose {
+            say(events, Messages::it_reads(self.locale));
+        }
+        say(events, &Messages::marker_label(red));
         true
     }
 
@@ -121,10 +142,13 @@ impl SimulationWorld {
         if self.blind() {
             say(events, MarkedLine::EmbossedNumbers.text(self.locale));
         } else {
-            say(events, Messages::it_reads(self.locale));
+            if self.options.verbose {
+                say(events, Messages::it_reads(self.locale));
+            }
             say(events, &Messages::card_issuer(o_id, artifact));
         }
-        say(events, &Messages::card_number(o_id));
+        let dot = self.options.verbose || self.blind();
+        say(events, &Messages::card_number(o_id, dot));
         true
     }
 }

@@ -1,0 +1,13 @@
+; e1-held: ^X: held by a lichen
+@turns
+@want ^(menu|win) [^\n]*held by
+@retry 30
+yn-default n
+setup
+probe
+log on
+repeat 6 keys ms
+key ^X
+key \e
+log off
+probe

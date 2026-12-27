@@ -214,7 +214,8 @@ impl SimulationWorld {
             self.exercise(Attr::Dex, true, events);
         } else if !pudding && self.rn2(3) == 0 && !self.species_gone(M::BLACK_PUDDING) {
             if !blind {
-                self.kick_says(KickLine::OozeGushes, events);
+                let line = nethacked_i18n::Messages::kick_line(KickLine::OozeGushes, self.locale);
+                self.say_hcolor(line, "black", events); // C's "A" stays
             } else if let Some(hears) = self.you_hear() {
                 let line = nethacked_i18n::Messages::hears_gushing(hears, self.locale);
                 crate::world::say(events, &line);

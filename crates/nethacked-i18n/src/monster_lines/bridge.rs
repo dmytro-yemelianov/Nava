@@ -31,7 +31,6 @@ pub enum BridgeFate {
 impl BridgeFate {
     /// The verb C gives `E_phrase`, and the rest of the line.
     fn en(self) -> (&'static str, &'static str) {
-        // not modelled: hliquid, a hallucinating hero's liquid, for "lava" (M8)
         match self {
             Self::CrushedUnderneath => ("are", "crushed underneath the drawbridge."),
             Self::CrushedByPortcullis => ("are", "crushed by the falling portcullis!"),

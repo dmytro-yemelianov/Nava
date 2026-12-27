@@ -121,6 +121,7 @@ pub(crate) fn add_monster(
     rec.is_peaceful = m.peaceful;
     let look = m.disguise.as_deref().and_then(|d| look_of(w, d));
     let id = w.arena.spawn_actor(rec);
+    w.stage_quest_leader(id);
     if m.tame {
         w.newedog(id);
         w.initedog(id, true);

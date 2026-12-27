@@ -158,12 +158,15 @@ impl Messages {
 
     /// C `do_attack` (uhitm.c:545): the first blow with no weapon.
     pub fn begin_bare_handed(monk: bool, gloved: bool, hands: &str, locale: Locale) -> String {
-        let verb = crate::ing_suffix(if monk { "strike" } else { "bash" });
-        let how = if gloved { "gloved" } else { "bare" };
-        match locale {
-            Locale::En => format!("You begin {verb} monsters with your {how} {hands}."),
-            Locale::Uk => "Ви починаєте бити чудовиськ голими руками.".into(),
-        }
+        let line = {
+            let verb = crate::ing_suffix(if monk { "strike" } else { "bash" });
+            let how = if gloved { "gloved" } else { "bare" };
+            match locale {
+                Locale::En => format!("You begin {verb} monsters with your {how} {hands}."),
+                Locale::Uk => "Ви починаєте бити чудовиськ голими руками.".into(),
+            }
+        };
+        crate::imagined::body_line(line, locale, "hands", hands)
     }
 
     /// C `dowield` (wield.c:444) and `doquiver_core` (wield.c:566, "ready").
@@ -408,6 +411,14 @@ impl Messages {
                 "Ви не можете цього зробити, поки носите {}.",
                 xname(o, locale)
             ),
+        }
+    }
+
+    /// C `wield_tool` of a welded weapon without `flags.verbose`.
+    pub fn cant_do_that(locale: Locale) -> &'static str {
+        match locale {
+            Locale::En => "You can't do that.",
+            Locale::Uk => "Ви не можете цього зробити.",
         }
     }
 

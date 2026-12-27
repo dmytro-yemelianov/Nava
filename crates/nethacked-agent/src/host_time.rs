@@ -20,8 +20,15 @@ pub fn local_now() -> i64 {
     utc + zone_offset()
 }
 
+/// The zone's offset, asked once: each command reads the time.
 #[cfg(not(target_arch = "wasm32"))]
 fn zone_offset() -> i64 {
+    static OFFSET: std::sync::OnceLock<i64> = std::sync::OnceLock::new();
+    *OFFSET.get_or_init(asked_offset)
+}
+
+#[cfg(not(target_arch = "wasm32"))]
+fn asked_offset() -> i64 {
     let out = std::process::Command::new("date").arg("+%z").output().ok();
     let text = out.map(|o| String::from_utf8_lossy(&o.stdout).into_owned());
     text.and_then(|t| offset_of(t.trim())).unwrap_or(0)
@@ -44,9 +51,34 @@ fn offset_of(text: &str) -> Option<i64> {
 
 impl AgentSession {
     /// Starts the session's clock at the host's time: the lines it says.
+    /// From here on the clock follows the host's.
     #[cfg(not(target_arch = "wasm32"))]
     pub fn start_host_clock(&mut self) -> Vec<String> {
+        self.host_clock = true;
         self.start_clock(local_now())
+    }
+
+    /// The time now is `now`, for a session that was given a clock; one
+    /// without stays so.
+    pub fn set_time(&mut self, now: i64) {
+        if self.world().clock.now.is_some() {
+            self.world_mut().set_time(now);
+        }
+    }
+
+    /// The host's time now, for a session whose clock follows it.
+    pub(crate) fn host_now(&self) -> Option<i64> {
+        #[cfg(not(target_arch = "wasm32"))]
+        return self.host_clock.then(local_now);
+        #[cfg(target_arch = "wasm32")]
+        None
+    }
+
+    /// Moves a following clock to the host's time, before a command.
+    pub(crate) fn follow_clock(&mut self) {
+        if let Some(now) = self.host_now() {
+            self.set_time(now);
+        }
     }
 
     /// A new game for a running client keeps its dev mode, and starts its
@@ -54,13 +86,9 @@ impl AgentSession {
     /// the time the page gave the old one.
     pub(crate) fn replacing(mut self, old: &Self) -> Self {
         self.set_dev(old.dev());
+        self.host_clock = old.host_clock;
         if let Some(at) = old.world().clock.now {
-            #[cfg(not(target_arch = "wasm32"))]
-            let at = {
-                let _ = at;
-                local_now()
-            };
-            self.start_clock(at);
+            self.start_clock(self.host_now().unwrap_or(at));
         }
         self
     }
@@ -75,6 +103,25 @@ mod tests {
         assert_eq!(offset_of("+0230"), Some(9000));
         assert_eq!(offset_of("-0500"), Some(-18000));
         assert_eq!(offset_of("UTC"), None);
+    }
+
+    #[test]
+    fn only_a_session_of_the_host_clock_follows_it() {
+        let at = |s: &AgentSession| s.world().clock.now;
+        let mut none = AgentSession::new(3).unwrap();
+        none.step(nethacked_sim::ActionAst::Wait).unwrap();
+        assert_eq!(at(&none), None);
+        none.set_time(100);
+        assert_eq!(at(&none), None);
+        let mut given = AgentSession::new(3).unwrap();
+        given.start_clock(100);
+        given.step(nethacked_sim::ActionAst::Wait).unwrap();
+        assert_eq!(at(&given), Some(100));
+        let mut host = AgentSession::new(3).unwrap();
+        host.start_host_clock();
+        host.set_time(100);
+        host.command(crate::Command::Wait, &[]);
+        assert!(at(&host) > Some(100));
     }
 
     #[test]

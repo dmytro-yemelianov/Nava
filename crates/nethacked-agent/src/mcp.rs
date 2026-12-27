@@ -114,15 +114,20 @@ pub const M7_STEP_ACTIONS: &[&str] = &[
     "tin_here",
     "terrain",
     "genocided",
+    "attributes",
+    "conduct",
+    "vanquished",
+    "chronicle",
 ];
 
 /// The tools, scrolls, wands and doors, also in the schema enum: without
 /// `apply` and `read` a client that keeps to the schema cannot do the
-/// invocation. The item is `index`; the doors and `untrap` take a `direction`.
+/// invocation. The item is `index`; the doors, `untrap` and `showtrap` take a
+/// `direction`.
 #[rustfmt::skip]
 pub const TOOL_STEP_ACTIONS: &[&str] = &[
     "apply", "read", "zap_selected", "rub", "drop", "engrave", "search",
-    "open_door", "close_door", "untrap",
+    "open_door", "close_door", "untrap", "showtrap",
 ];
 
 /// The protocol versions `initialize` agrees to, the latest first; the last
@@ -253,7 +258,7 @@ fn tools_list() -> Value {
                         "role": { "type": "string", "enum": nethacked_data::ROLES.iter().map(|r| r.name.to_lowercase()).collect::<Vec<_>>() }, // static-ok: no world yet
                         "race": { "type": "string", "enum": ["human", "elf", "dwarf", "gnome", "orc"] },
                         "gender": { "type": "string", "enum": ["male", "female"] },
-                        "alignment": { "type": "string", "enum": ["lawful", "neutral", "chaotic"] }, "pettype": { "type": "string", "enum": ["dog", "cat", "horse", "none", "random"] }
+                        "alignment": { "type": "string", "enum": ["lawful", "neutral", "chaotic"] }, "pettype": { "type": "string", "enum": ["dog", "cat", "horse", "none", "random"] }, "fruit": { "type": "string", "description": "the name of your favorite fruit; slime mold if left out" }
                     }
                 }
             }

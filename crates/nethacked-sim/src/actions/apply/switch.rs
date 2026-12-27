@@ -117,7 +117,8 @@ impl SimulationWorld {
             if !self.blind() {
                 let who = self.yobjnam2_observe(id, None);
                 let line = Messages::yobjnam2_glows(&who, self.is_plural(id), self.locale);
-                say(events, &Messages::glows_brown(&line, self.locale));
+                let brown = self.hcolor("brown");
+                say(events, &Messages::glows_brown(&line, brown, self.locale));
                 self.arena.items[id].obj.bknown = true;
             }
             self.unbless(id);

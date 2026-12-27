@@ -1,0 +1,16 @@
+; r2-fruit-forty-juice: the juice of the fruit 'abcdefghijklmnopqrstuvwxyzabcdefghijklmn'
+@turns
+@want ^cmd key q
+@retry 10
+@fruit abcdefghijklmnopqrstuvwxyzabcdefghijklmn
+yn-default n
+setup
+identify
+probe
+log on
+key q
+yn a
+key i
+key \e
+log off
+probe

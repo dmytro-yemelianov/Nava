@@ -43,7 +43,8 @@ pub(crate) fn get_rnd_line(
     let text = lines.get(next).unwrap_or(&lines[0]);
     match padlength {
         0 => text,
-        _ => text.trim_end_matches('_'), // C unpadline
+        // C: rumors.c unpadline
+        _ => text.trim_end_matches('_'),
     }
 }
 

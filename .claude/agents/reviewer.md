@@ -1,6 +1,6 @@
 ---
 name: reviewer
-description: Finds or refutes defects in a gate's diff, from the prompt of a review Workflow (docs/workflow.md, Checks). Fable. It wrote none of the code it reads.
+description: Finds or refutes defects in a gate's diff, from the prompt of a review Workflow (docs/workflow.md, Checks). Fable for the final review; a gate's review passes the model opus. It wrote none of the code it reads.
 tools: Bash, Read, Edit, Write, Monitor, TaskStop
 model: fable
 omitClaudeMd: true

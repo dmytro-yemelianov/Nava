@@ -1,0 +1,156 @@
+# scenario: r1-major-empty
+# role: Valkyrie
+# race: human
+# gender: female
+# align: neutral
+# St: 18/02
+# Dx: 10
+# Co: 18
+# In: 9
+# Wi: 10
+# Ch: 8
+# hp: 900
+# hpmax: 900
+# pw: 500
+# pwmax: 500
+# xl: 1
+# exp: 0
+# dlvl: 1
+# nutrition: 900
+# moves: 1
+# luck: 0
+# encumbrance: Unencumbered
+# setup: r1-major-empty.lua
+# debug_flags: mongen=on hunger=off
+# seed: 2762631360
+# now: 1797163200
+# script-hash: 3e2f1b8d976de70c
+# end-St: 18/02
+# end-Dx: 10
+# end-Co: 18
+# end-In: 9
+# end-Wi: 10
+# end-Ch: 8
+# end-hp: 906
+# end-hpmax: 906
+# end-pw: 505
+# end-pwmax: 505
+# end-xl: 2
+# end-exp: 39
+# end-dlvl: 1
+# end-nutrition: 900
+# end-moves: 5
+# end-luck: 0
+# end-encumbrance: Unencumbered
+level begin dnum=0 dlevel=1 depth=1 ledger=1 cols=80 rows=21 nroom=0 flags={"noteleport":0,"hardfloor":0,"nommap":0,"shortsighted":0,"has_temple":0,"has_shop":0,"has_vault":0,"has_zoo":0,"has_court":0,"has_morgue":0,"has_beehive":0,"has_barracks":0,"has_swamp":0,"has_town":0,"sokoban_rules":0,"is_maze_lev":0,"is_cavernous_lev":0,"arboreal":0,"rndmongen":0,"deathdrops":1,"graveyard":0,"noautosearch":0,"fumaroles":0,"stormy":0,"temperature":0,"nfountains":0,"nsinks":0,"debug_mongen":0} special={"rogue":0,"water":0,"air":0,"fire":0,"earth":0,"astral":0,"stronghold":0,"knox":0,"medusa":0,"oracle":0,"valley":0,"sanctum":0,"wiz1":0,"bigroom":0,"juiblex":0,"mineend":0,"sokoban":0,"endgame":0,"hell":0,"quest":0,"mines":0,"wtower":0,"vtower":0,"invocation":0}
+level looks 97:99 98:100 99:98 100:97 146:149 149:146 159:160 160:161 161:162 162:159 166:171 167:166 168:170 169:167 170:172 171:168 172:169 173:183 174:192 175:200 176:191 177:175 178:174 179:196 180:176 181:190 182:177 183:180 184:197 185:194 186:178 187:181 189:182 190:184 191:199 192:195 193:173 194:189 195:193 196:187 197:198 198:179 199:185 200:186 201:204 202:201 203:211 204:203 205:209 206:205 207:202 209:206 211:207 297:306 298:320 299:319 300:305 301:311 302:317 303:300 304:297 305:301 306:298 307:321 309:304 310:303 311:314 312:318 313:312 314:315 315:313 316:307 317:316 318:299 319:309 320:310 321:302 324:326 325:347 326:331 328:343 329:358 330:344 331:330 332:349 333:341 334:346 335:337 336:324 337:345 338:339 339:359 340:361 341:363 342:353 343:328 344:362 345:333 346:351 347:332 348:350 349:348 350:325 351:336 352:354 353:338 354:334 355:329 356:355 357:356 358:352 359:360 360:335 361:357 362:340 363:342 366:406 367:377 368:398 369:373 370:402 371:405 372:396 373:369 374:378 375:394 376:386 377:400 378:383 379:370 380:401 381:393 382:371 383:404 384:391 385:380 386:389 387:368 388:392 389:388 390:375 391:376 392:366 393:399 394:397 395:385 396:403 397:384 398:367 399:372 400:374 401:387 402:382 403:379 404:381 405:390 406:395 410:428 411:430 412:427 413:418 414:437 415:411 416:426 418:434 419:421 421:412 422:414 423:433 424:435 425:432 426:423 427:422 428:431 429:415 430:410 431:425 432:429 433:413 434:436 435:416 436:419 437:424 446:443 479:480 480:479
+level row 0 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 1 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 2 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 3 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 4 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 5 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000008{8}3/20{68}00 roomno=00{80}
+level row 6 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 7 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 8 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 9 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 10 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 11 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 12 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 13 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 14 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 15 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 16 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 17 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 18 typ=20202P{77}20 flags=0O0800{68}0100{8}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 19 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 20 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level doors n=0
+level dest updest=[10,5,10,5,-1,-1,-1,-1] dndest=[10,5,10,5,-1,-1,-1,-1]
+level stair 70,18 up=1 ladder=0 to=7,5 traversed=0
+level floor
+level regions n=0 list=[]
+level timers n=0 list=[]
+mon 47 mnum=274 species=274 cham=-1 x=11 y=5 mux=0 muy=0 mhp=58 mhpmax=58 m_lev=11 movement=0 mtame=0 mpeaceful=1 malign=-15 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] female=1 meverseen=1 minvent=[{"o_id":49,"otyp":302,"quan":1,"spe":0,"corpsenm":0,"owt":20,"known":1,"age":1}]
+hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=20 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=51 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=20000 ux0=11 uy0=13 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=500 uenmax=500 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 multi=0 mon_moving=0 int=9 wis=10 dex=10 con=18 cha=8 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=45 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[2,0,0,352321536]] track={"cnt":0,"pnt":0,"sq":[]} pack=[{"o_id":45,"otyp":438,"quan":20000,"spe":0,"corpsenm":-1,"owt":200,"known":1,"age":1,"invlet":36}]
+vitals 274 born=1 died=0 flags=1
+cmd key #
+cmd ext chat
+ask Talk to whom? (in what direction)
+cmd yn l
+ask "Wilt thou settle for a minor consultation?" (50 zorkmids)
+cmd yn n
+ask "Then dost thou desire a major one?" (550 zorkmids)
+cmd yn y
+rng rnd(2)=2 @next_ident mkobj.c:521
+rng rnd(3)=3 @outoracle rumors.c:665
+win The Oracle meditates for a moment and then intones:
+win
+win If thou hast had trouble with rust on thine armor or weapons, thou shouldst
+win know that thou canst prevent this by, while in a confused state, reading the
+win magical parchments which normally are used to cause their enchantment.
+win Unguents of lubrication may provide similar protection, albeit of a
+win transitory nature.
+rng rn2(19)=13 @exercise attrib.c:509
+rng rnd(8)=1 @newhp attrib.c:1101
+rng rnd(2)=2 @newhp attrib.c:1103
+rng rn2(6)=5 @newpw exper.c:64
+msg Welcome to experience level 2.
+rng rn2(12)=7 @mcalcmove mon.c:1164
+rng rn2(70)=27 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=39 @moveloop_core allmain.c:360
+mon 47 minvent=[{"o_id":51,"otyp":438,"quan":550,"spe":0,"corpsenm":-1,"owt":6,"known":1,"age":1,"invlet":36},{"o_id":49,"otyp":302,"quan":1,"spe":0,"corpsenm":0,"owt":20,"known":1,"age":1}]
+hero hp=906 hpmax=906 ulevel=2 moves=2 ident=53 gold=19450 uexp=39 uen=505 uenmax=505 uhppeak=906 track={"cnt":1,"pnt":1,"sq":[[10,5]]} pack=[{"o_id":45,"otyp":438,"quan":19450,"spe":0,"corpsenm":-1,"owt":195,"known":1,"age":1,"invlet":36}]
+cmd key #
+cmd ext chat
+ask Talk to whom? (in what direction)
+cmd yn l
+ask "Wilt thou settle for a minor consultation?" (50 zorkmids)
+cmd yn n
+ask "Then dost thou desire a major one?" (600 zorkmids)
+cmd yn y
+rng rnd(2)=2 @next_ident mkobj.c:521
+rng rnd(2)=1 @outoracle rumors.c:665
+win The Oracle meditates for a moment and then intones:
+win
+win If thy wand hath run out of charges, thou mayst zap it again and again; though
+win naught will happen at first, verily, thy persistence shall be rewarded, as
+win one last charge may yet be wrested from it!
+rng rn2(19)=7 @exercise attrib.c:509
+rng rn2(12)=1 @mcalcmove mon.c:1164
+rng rn2(70)=56 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=15 @moveloop_core allmain.c:360
+mon 47 minvent=[{"o_id":51,"otyp":438,"quan":1150,"spe":0,"corpsenm":-1,"owt":12,"known":1,"age":1,"invlet":36},{"o_id":49,"otyp":302,"quan":1,"spe":0,"corpsenm":0,"owt":20,"known":1,"age":1}]
+hero moves=3 ident=55 gold=18850 track={"cnt":2,"pnt":2,"sq":[[10,5],[10,5]]} pack=[{"o_id":45,"otyp":438,"quan":18850,"spe":0,"corpsenm":-1,"owt":189,"known":1,"age":1,"invlet":36}]
+cmd key #
+cmd ext chat
+ask Talk to whom? (in what direction)
+cmd yn l
+ask "Wilt thou settle for a minor consultation?" (50 zorkmids)
+cmd yn n
+ask "Then dost thou desire a major one?" (600 zorkmids)
+cmd yn y
+rng rnd(2)=1 @next_ident mkobj.c:521
+rng rnd(1)=1 @outoracle rumors.c:665
+win The Oracle meditates for a moment and then intones:
+win
+win Though the shopkeepers be wary, thieves have nevertheless stolen much by using
+win their digging wands to hasten exits through the pavement.
+rng rn2(19)=15 @exercise attrib.c:509
+rng rn2(12)=6 @mcalcmove mon.c:1164
+rng rn2(70)=27 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=62 @moveloop_core allmain.c:360
+mon 47 minvent=[{"o_id":51,"otyp":438,"quan":1750,"spe":0,"corpsenm":-1,"owt":18,"known":1,"age":1,"invlet":36},{"o_id":49,"otyp":302,"quan":1,"spe":0,"corpsenm":0,"owt":20,"known":1,"age":1}]
+hero moves=4 ident=56 gold=18250 track={"cnt":3,"pnt":3,"sq":[[10,5],[10,5],[10,5]]} pack=[{"o_id":45,"otyp":438,"quan":18250,"spe":0,"corpsenm":-1,"owt":183,"known":1,"age":1,"invlet":36}]
+cmd key #
+cmd ext chat
+ask Talk to whom? (in what direction)
+cmd yn l
+ask "Wilt thou settle for a minor consultation?" (50 zorkmids)
+cmd yn n
+cmd key s
+rng rn2(12)=7 @mcalcmove mon.c:1164
+rng rn2(70)=68 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=33 @moveloop_core allmain.c:360
+rng rn2(31)=29 @moveloop_core allmain.c:415
+hero moves=5 track={"cnt":4,"pnt":4,"sq":[[10,5],[10,5],[10,5],[10,5]]}

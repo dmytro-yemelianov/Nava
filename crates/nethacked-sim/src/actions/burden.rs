@@ -188,10 +188,11 @@ impl SimulationWorld {
         } else if self.blind() {
             Messages::cannot_reach_anything(self.locale).to_string()
         } else {
+            let surf = self.surface(here);
             let surface = match self.trap_at(here) {
                 Some(TrapType::Hole) => "edge of the hole",
                 Some(TrapType::TrapDoor) => "trap door",
-                _ => self.surface(here),
+                _ => surf,
             };
             Messages::cannot_reach_surface(surface, self.locale)
         })

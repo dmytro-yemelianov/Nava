@@ -70,10 +70,11 @@ impl SimulationWorld {
         true
     }
 
-    /// C `current_fruit`: her own, the only one (named fruits are M8's).
+    /// Her own fruit, of the name she gives now.
+    // C: part of `fprefx` (eat.c)
     fn is_own_fruit(&self, otmp: ItemId) -> bool {
         let item = &self.arena.items[otmp];
-        item.buc != Buc::Cursed && item.enchantment == 1
+        item.buc != Buc::Cursed && item.enchantment == self.progress.history.fruits.current
     }
 
     fn is_poisoned_apple(&self, otmp: ItemId) -> bool {
@@ -173,8 +174,7 @@ impl SimulationWorld {
                 let truth = self.bcsign(otmp);
                 self.outrumor(truth, events);
                 if !self.blind() {
-                    // not modelled: livelog_printf of the first text read (M8)
-                    self.conducts.literate += 1;
+                    self.became_literate("reading the fortune inside a cookie");
                 }
             }
             Some(K::LUMP_OF_ROYAL_JELLY) => self.eaten_royal_jelly(cursed, events),

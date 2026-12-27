@@ -33,8 +33,7 @@ impl SimulationWorld {
         let line = if seduces && !self.arena.actors[mon].is_cancelled {
             Messages::pretends_friendly(&view, self.locale)
         } else {
-            // flags.verbose is on
-            Messages::monster_misses(&view, nearmiss, self.locale)
+            Messages::monster_misses(&view, nearmiss && self.options.verbose, self.locale)
         };
         say(events, &line);
         self.stop_occupation(events);
@@ -50,14 +49,13 @@ impl SimulationWorld {
         bash: bool,
         events: &mut Vec<GameEvent>,
     ) {
-        // flags.verbose is on
-        if self.blind() || !self.mon_visible_id(mon) {
+        if !self.options.verbose || self.blind() || !self.mon_visible_id(mon) {
             return;
         }
         let view = self.monster_view(mon);
         let verb = self.mswings_verb(otemp, bash);
         let one_of = self.arena.items[otemp].quantity > 1;
-        let his = self.mon_gender(mon);
+        let his = self.pronoun_sex(mon);
         let name = self.xname_observe(otemp);
         say(
             events,
@@ -85,7 +83,6 @@ impl SimulationWorld {
         if !unotseen && !unotthere && !usubmerged {
             return; // impossible("%s attacks you without knowing your location?")
         }
-        // flags.verbose is on
         if !self.cansee(rec.coord) {
             return;
         }
@@ -93,6 +90,10 @@ impl SimulationWorld {
             attacker: mon,
             at: self.mux(mon),
         });
+        // C returns before its lines and their draws
+        if !self.options.verbose {
+            return;
+        }
         let lunge = match mattk.at {
             At::Bite => Lunge::Snaps,
             At::Kick => Lunge::Kicks,

@@ -1,0 +1,2 @@
+-- e2-arti-longbow-of-diana: ^X: arti-longbow-of-diana
+--@include mgroom

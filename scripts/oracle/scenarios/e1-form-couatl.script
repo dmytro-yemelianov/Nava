@@ -1,0 +1,16 @@
+; e1-form-couatl: ^X: form-couatl
+@turns
+@want ^(menu|win) 
+@retry 5
+@cap 400
+yn-default n
+setup
+set form couatl
+set mh 40
+set mtimedone 500
+probe
+log on
+key ^X
+key \e
+log off
+probe

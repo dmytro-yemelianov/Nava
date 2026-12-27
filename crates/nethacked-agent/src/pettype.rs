@@ -26,7 +26,7 @@ pub fn parse_pettype(pet: Option<&str>) -> Result<PetType, String> {
 }
 
 /// [`parse_character`](crate::parse_character) and the pet, from the fields a client sends: `field`
-/// gives the text of `role`, `race`, `gender`, `alignment` and `pettype`. `seed` draws
+/// gives the text of `role`, `race`, `gender`, `alignment`, `pettype` and `fruit`. `seed` draws
 /// what is `random`.
 pub fn parse_new_game<'a>(
     seed: u64,
@@ -53,5 +53,6 @@ pub fn choose_new_game<'a>(
         field("alignment"),
     )?;
     choice.pettype = parse_pettype(field("pettype"))?;
+    choice.fruit = field("fruit").unwrap_or_default().to_string();
     Ok(choice)
 }

@@ -1,0 +1,2 @@
+-- r1-novel-wish-snuff: a novel wished by the title Snuff and read
+--@include mgroom

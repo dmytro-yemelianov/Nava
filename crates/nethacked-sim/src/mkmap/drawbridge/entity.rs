@@ -14,7 +14,7 @@ use crate::end::{EndHow, Killer};
 use crate::events::GameEvent;
 use crate::mdeath::{KilledHow, XKILL_NOCONDUCT, XKILL_NOCORPSE, XKILL_NOMSG};
 use crate::mtravel::levels::helpless;
-use crate::seduce::sex_of;
+use crate::props::effects::Teleds;
 use crate::world::{say, SimulationWorld};
 
 /// C `struct entity`: `emon` and `ex, ey`; `edata` is `None` for no one, and
@@ -272,7 +272,7 @@ impl SimulationWorld {
                 if let Some(to) = to {
                     let normal = self.hallucination();
                     say(events, Messages::force_teleports_you(normal, self.locale));
-                    self.teleds_drag(to, events); // C TELEDS_NO_FLAGS
+                    self.teleds_by(to, Teleds::NO_FLAGS, events);
                 }
             }
         }
@@ -291,7 +291,7 @@ impl SimulationWorld {
         let view = self.monster_view(mon);
         self.crushed(mon, Some(""), flags | XKILL_NOMSG | XKILL_NOCONDUCT, events);
         if self.deadmonster(mon) && seen {
-            let he = sex_of(self.mon_gender(mon)).he(self.locale);
+            let he = self.mhe(mon);
             say(events, &Messages::still_crushed(&view, he, self.locale));
         }
     }

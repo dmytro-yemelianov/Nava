@@ -109,12 +109,12 @@ ea-nurse	whole	1
 ea-old-1	whole	1
 ea-old-2	whole	1
 ea-old-3	whole	1
-ea-oracle	differs Draw	0
-ea-oracle-2	differs Draw	0
-ea-oracle-3	differs Draw	0
-ea-oracle-4	differs Draw	0
-ea-oracle-5	differs Draw	0
-ea-oracle-6	differs Draw	0
+ea-oracle	whole	1
+ea-oracle-2	whole	1
+ea-oracle-3	whole	1
+ea-oracle-4	whole	1
+ea-oracle-5	whole	1
+ea-oracle-6	whole	1
 ea-orange	whole	13
 ea-palatable	whole	1
 ea-palatable-rot	whole	1

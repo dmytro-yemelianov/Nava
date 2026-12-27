@@ -77,10 +77,15 @@ impl SimulationWorld {
         }
         self.leave_slots(obj, events);
         if let Some(mon) = self.engulfer() {
-            // barrier between you and the floor; flags.verbose is on
-            self.say_drop_into(mon, obj, events);
+            // barrier between you and the floor
+            if self.options.verbose {
+                self.say_drop_into(mon, obj, events);
+            }
         } else {
-            // not modelled: dosinkring, a ring down a sink (M8: 160 lines of C)
+            if self.goes_down_sink(obj) {
+                self.dosinkring(obj, events);
+                return true;
+            }
             if !self.can_reach_floor(true) {
                 self.drop_from_above(obj, events);
                 return true;
@@ -113,6 +118,9 @@ impl SimulationWorld {
 
     /// "You drop <doname>.", which observes the object.
     fn say_drop(&mut self, obj: ItemId, events: &mut Vec<GameEvent>) {
+        if !self.options.verbose {
+            return;
+        }
         let name = self.doname_observe(obj);
         say(events, &Messages::you_drop(&name, self.locale));
     }

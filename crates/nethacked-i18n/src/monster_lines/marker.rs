@@ -107,11 +107,21 @@ fn tr(locale: Locale, en: String, uk: String) -> String {
 impl Messages {
     /// `who` is `Tobjnam(pen)`, `fingers` is `fingers_or_gloves`.
     pub fn slips_from_your(who: &str, plural: bool, fingers: &str, locale: Locale) -> String {
-        tr(
-            locale,
-            format!("{who} {} from your {fingers}.", otense(plural, "slip")),
-            format!("{who}: вислизає у вас із рук."),
-        )
+        let line = {
+            tr(
+                locale,
+                format!("{who} {} from your {fingers}.", otense(plural, "slip")),
+                {
+                    let slips = if plural {
+                        "вислизають"
+                    } else {
+                        "вислизає"
+                    };
+                    format!("{who}: {slips} у вас із пальців.")
+                },
+            )
+        };
+        crate::imagined::body_line(line, locale, "fingers", fingers)
     }
 
     pub fn dont_know_if_blank(paper: Paper, locale: Locale) -> String {

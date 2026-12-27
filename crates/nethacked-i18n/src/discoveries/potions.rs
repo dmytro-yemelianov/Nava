@@ -3,12 +3,10 @@
 
 use nethacked_types::{Buc, Locale};
 
-use crate::objnam::fruitname;
 use crate::Messages;
 
 impl Messages {
     /// C `peffect_water` (potion.c) of plain water.
-    // not modelled: hliquid, a hallucinated liquid (M8)
     pub fn tastes_like_water(locale: Locale) -> &'static str {
         match locale {
             Locale::En => "This tastes like water.",
@@ -49,9 +47,14 @@ impl Messages {
     }
 
     /// C `peffect_see_invisible` (potion.c), of fruit juice too.
-    pub fn tastes_like_juice(cursed: bool, diluted: bool, halluc: bool, locale: Locale) -> String {
-        let juice = fruitname(true);
-        let juice_uk = crate::t_item(&juice, Locale::Uk);
+    pub fn tastes_like_juice(
+        juice: &str,
+        cursed: bool,
+        diluted: bool,
+        halluc: bool,
+        locale: Locale,
+    ) -> String {
+        let juice_uk = crate::t_item(juice, Locale::Uk);
         match (locale, cursed, halluc) {
             (Locale::En, true, true) => "Yecch!  This tastes overripe.".into(),
             (Locale::En, true, false) => "Yecch!  This tastes rotten.".into(),

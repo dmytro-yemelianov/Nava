@@ -1,0 +1,20 @@
+; a1-conduct-genocide-class: a class genocide counted
+@turns
+@want ^cmd ext conduct
+@retry 5
+@cap 400
+yn-default n
+setup
+probe
+log on
+key r
+yn a
+line d
+key #
+ext conduct
+key \e
+key #
+ext chronicle
+key \e
+log off
+probe

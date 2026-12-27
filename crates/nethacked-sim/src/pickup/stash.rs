@@ -1,6 +1,7 @@
 //! Putting an object into a carried container (C pickup.c `in_container`).
 
 use nethacked_arena::{ItemId, ItemLocation};
+use nethacked_data::achievements::LL_ACHIEVE;
 use nethacked_data::mondata::bigmonst;
 use nethacked_data::{ItemKindId as K, WornMask};
 use nethacked_i18n::{BallLine, Messages};
@@ -178,6 +179,8 @@ impl SimulationWorld {
         was_unpaid: bool,
         events: &mut Vec<GameEvent>,
     ) {
+        let line = format!("just blew up {} bag of holding", self.uhis());
+        self.livelog_printf(LL_ACHIEVE, line);
         // explicitly mention what item is triggering the explosion
         let name = self.doname_observe(obj);
         say(

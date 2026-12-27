@@ -1,0 +1,18 @@
+; e2-arti-stormbringer: ^X: arti-stormbringer
+@turns
+@want ^(menu|win) 
+@retry 10
+@align chaotic
+@cap 400
+yn-default n
+setup
+probe
+log on
+key ^W
+line blessed Stormbringer
+key w
+yn a
+key ^X
+key \e
+log off
+probe

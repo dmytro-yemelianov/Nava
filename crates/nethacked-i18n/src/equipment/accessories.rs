@@ -12,28 +12,33 @@ impl Messages {
     /// amulet and %s." ("ring-", `fingers_or_gloves(FALSE)`, "some lenses"
     /// or "a blindfold").
     pub fn puton_full(ring: bool, fingers: &str, lenses: bool, locale: Locale) -> String {
-        match locale {
-            Locale::En => {
-                let eyes = if lenses { "some lenses" } else { "a blindfold" };
-                format!(
-                    "Your {}{fingers} are full, and you're already wearing an amulet and {eyes}.",
-                    ring_prefix(ring)
-                )
-            }
-            Locale::Uk => {
-                let eyes = if lenses {
-                    "лінзи"
-                } else {
-                    "пов'язка"
-                };
-                match ring {
-                    true => {
-                        format!("Ваші пальці для каблучок зайняті, а ще на вас амулет і {eyes}.")
+        let line = {
+            match locale {
+                Locale::En => {
+                    let eyes = if lenses { "some lenses" } else { "a blindfold" };
+                    format!(
+                        "Your {}{fingers} are full, and you're already wearing an amulet and {eyes}.",
+                        ring_prefix(ring)
+                    )
+                }
+                Locale::Uk => {
+                    let eyes = if lenses {
+                        "лінзи"
+                    } else {
+                        "пов'язка"
+                    };
+                    match ring {
+                        true => {
+                            format!(
+                                "Ваші пальці для каблучок зайняті, а ще на вас амулет і {eyes}."
+                            )
+                        }
+                        false => format!("На вас уже дві каблучки, а ще амулет і {eyes}."),
                     }
-                    false => format!("На вас уже дві каблучки, а ще амулет і {eyes}."),
                 }
             }
-        }
+        };
+        crate::imagined::body_line(line, locale, "fingers", fingers)
     }
 
     /// C `Ring_on` (see invisible): "Suddenly you are transparent, but
@@ -190,12 +195,15 @@ impl Messages {
     /// C `Amulet_off` (strangulation): "Your %s is no longer constricted!"
     /// (Breathless, `body_part(NECK)`) or "You can breathe more easily!"
     pub fn throat_freed(breathless: bool, neck: &str, locale: Locale) -> String {
-        match (locale, breathless) {
-            (Locale::En, true) => format!("Your {neck} is no longer constricted!"),
-            (Locale::En, false) => "You can breathe more easily!".into(),
-            (Locale::Uk, true) => "Вашу шию більше не стискає!".into(),
-            (Locale::Uk, false) => "Вам легше дихати!".into(),
-        }
+        let line = {
+            match (locale, breathless) {
+                (Locale::En, true) => format!("Your {neck} is no longer constricted!"),
+                (Locale::En, false) => "You can breathe more easily!".into(),
+                (Locale::Uk, true) => "Вашу шию більше не стискає!".into(),
+                (Locale::Uk, false) => "Вам легше дихати!".into(),
+            }
+        };
+        crate::imagined::body_line(line, locale, "neck", neck)
     }
 
     /// C `Amulet_off` (flying): "You %s." ("stop flying" over water or
@@ -252,63 +260,64 @@ impl Messages {
     /// hero who is blindfolded; her eyes twitch or itch.
     // C: potion.c make_blinded, make_hallucinated
     pub fn eyes_momentarily(eyes: &str, twitch: bool, locale: Locale) -> String {
-        let verb = if twitch { "twitch" } else { "itch" };
-        match (locale, twitch) {
-            (Locale::En, _) => {
-                let verb = crate::grammar::vtense(Some(eyes), verb);
-                format!("Your {eyes} momentarily {verb}.")
+        let line = {
+            let verb = if twitch { "twitch" } else { "itch" };
+            match (locale, twitch) {
+                (Locale::En, _) => {
+                    let verb = crate::grammar::vtense(Some(eyes), verb);
+                    format!("Your {eyes} momentarily {verb}.")
+                }
+                (Locale::Uk, true) => "Ваші очі на мить сіпаються.".into(),
+                (Locale::Uk, false) => "Ваші очі на мить сверблять.".into(),
             }
-            (Locale::Uk, true) => "Ваші очі на мить сіпаються.".into(),
-            (Locale::Uk, false) => "Ваші очі на мить сверблять.".into(),
-        }
+        };
+        crate::imagined::body_line(line, locale, "eyes", eyes)
     }
 
-    /// C timeout.c `choke_texts[]` (`blue` is `hcolor(NH_BLUE)`) and
-    /// `choke_texts2[]` (Breathless or one in 50; `neck` is
-    /// `body_part(NECK)`), for `Strangled` at `i` (5 down to 1).
-    pub fn choke_text(i: u32, second: bool, neck: &str, blue: &str, locale: Locale) -> String {
-        let k = 5usize.saturating_sub(i as usize).min(4);
-        match (locale, second) {
-            (Locale::En, false) => {
-                let texts = [
-                    "You find it hard to breathe.",
-                    "You're gasping for air.",
-                    "You can no longer breathe.",
-                    "You're turning %s.",
-                    "You suffocate.",
-                ];
-                texts[k].replace("%s", blue)
-            }
-            (Locale::En, true) => {
-                let texts = [
+    /// C timeout.c `choke_texts[]`, for `Strangled` at `i` (5 down to 1); at 2
+    /// the line names `hcolor(NH_BLUE)`.
+    pub fn choke_text(i: u32, locale: Locale) -> &'static str {
+        let texts = match locale {
+            Locale::En => [
+                "You find it hard to breathe.",
+                "You're gasping for air.",
+                "You can no longer breathe.",
+                "You're turning blue.",
+                "You suffocate.",
+            ],
+            Locale::Uk => [
+                "Вам важко дихати.",
+                "Ви хапаєте ротом повітря.",
+                "Ви більше не можете дихати.",
+                "Ви набуваєте синього кольору.",
+                "Ви задихаєтеся.",
+            ],
+        };
+        texts[5usize.saturating_sub(i as usize).min(4)]
+    }
+
+    /// C timeout.c `choke_texts2[]` (Breathless or one in 50); `neck` is
+    /// `body_part(NECK)`.
+    pub fn choke_text2(i: u32, neck: &str, locale: Locale) -> String {
+        let line = {
+            let texts = match locale {
+                Locale::En => [
                     "Your %s is becoming constricted.",
                     "Your blood is having trouble reaching your brain.",
                     "The pressure on your %s increases.",
                     "Your consciousness is fading.",
                     "You suffocate.",
-                ];
-                texts[k].replace("%s", neck)
-            }
-            (Locale::Uk, false) => {
-                let texts = [
-                    "Вам важко дихати.",
-                    "Ви хапаєте ротом повітря.",
-                    "Ви більше не можете дихати.",
-                    "Ви синієте.",
-                    "Ви задихаєтеся.",
-                ];
-                texts[k].into()
-            }
-            (Locale::Uk, true) => {
-                let texts = [
+                ],
+                Locale::Uk => [
                     "Вашу шию стискає дедалі сильніше.",
                     "Кров ледве доходить до мозку.",
                     "Тиск на шию зростає.",
                     "Свідомість згасає.",
                     "Ви задихаєтеся.",
-                ];
-                texts[k].into()
-            }
-        }
+                ],
+            };
+            texts[5usize.saturating_sub(i as usize).min(4)].replace("%s", neck)
+        };
+        crate::imagined::body_line(line, locale, "neck", neck)
     }
 }

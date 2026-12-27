@@ -37,10 +37,13 @@ impl SimulationWorld {
             return false;
         }
         if self.welded_learn(self.uwep()) {
-            // not modelled: !flags.verbose's "You can't do that." (verbose is on)
-            let hands = self.bimanual(self.uwep());
-            let line = Messages::tool_weapon_welded(hands, verb, named.obj(), self.locale);
-            say(events, &line);
+            if self.options.verbose {
+                let hands = self.bimanual(self.uwep());
+                let line = Messages::tool_weapon_welded(hands, verb, named.obj(), self.locale);
+                say(events, &line);
+            } else {
+                say(events, Messages::cant_do_that(self.locale));
+            }
             return false;
         }
         if self.cantwield() {

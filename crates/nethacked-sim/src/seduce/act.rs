@@ -5,7 +5,7 @@
 use nethacked_arena::{ActorId, ActorSex};
 use nethacked_core::alignlim;
 use nethacked_data::MonsterSpeciesId as M;
-use nethacked_i18n::monnam::{monnam_cap, noit_mon_nam, noit_monnam_cap, pronoun_gender};
+use nethacked_i18n::monnam::{monnam_cap, noit_mon_nam, noit_monnam_cap};
 use nethacked_i18n::{Messages, NightLine};
 use nethacked_types::Alignment;
 
@@ -187,7 +187,7 @@ impl SimulationWorld {
         if self.arena.actors[mon].is_tame {
             // don't charge
         } else if (self.rn2(20) as i32) < self.acurr(Attr::Cha) {
-            let him = pronoun_gender(&view, true).him(self.locale);
+            let him = self.noit_sex(mon).him(self.locale);
             say(events, &Messages::demands_pay(&who, him, self.locale));
         } else if self.hero.upolyd()
             && self

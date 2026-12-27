@@ -240,7 +240,25 @@ It is a frontend card and holds up neither M6c nor M7. Released with v0.13.0. Le
 - options;
 - bones on every frontend.
 
+**Releases** (owner, 2026-12-26; [design](superpowers/specs/2026-12-26-m8-flavor-design.md)): v0.17.0 visions and texts, achievements, enlightenment, the named fruit; v0.18.0 options and the remaining commands; v0.19.0 the end of the game, bones, the explore mode.
+
 **Exit criteria.** [flow-ui.md](parity/flow-ui.md) sections D and F are ✅.
+
+### M9 — Shape of the engine and its data · after 1.0 (owner, 2026-12-26)
+
+**Goal.** The engine is easier to read, change and extend, and plays exactly as before. Not planned yet; nothing of it starts before M8 is released.
+
+Measured 2026-12-26, in `nethacked-sim`: about 1,900 dice rolls with their numbers in the code (C has about 1,970), and 413 of 1,052 files name single objects.
+
+- **Measure first:** the time of a turn, of a save, of the page's load, of a build and of the tests. What is not slow is not made faster.
+- **Architecture:** the engine in smaller crates; doubled code and the detours of the port removed; one clean API for the frontends, MCP and the first-person view; a decision on `nethacked-py`.
+- **Effects as data:** what an object or a monster gives, resists, teaches and says stands in the tables, so that a common new one needs no code. One group first, the rings; the rest only if it became simpler.
+- **Numbers of balance** (chances, prices, durations) that someone would want to change move into data. A number that belongs to one rule stays beside it, and rules such as prayer and shopkeeping stay code.
+- **Repeated sequences** of the rules become shared parts.
+- The tables extracted from C keep their form, so that a new version of NetHack can still be taken in by the generators.
+- The rules of the original are frozen. New rules, balance or comforts are a mode or variant of their own above the engine.
+
+**Exit criteria.** Every recorded game of C that matched before still matches, no golden moves, and the measurements before and after are written down.
 
 ## Order and dependencies
 
@@ -249,7 +267,7 @@ M1 core loop ──► M2 progression & endings ──► M3 equipment ──►
                                     │                                  │
                                     └──────────► M5 living monsters ◄──┘
                                                        │
-                                     M6 dungeon breadth ◄┘ ──► M7 content breadth ──► M8 flavor
+                                     M6 dungeon breadth ◄┘ ──► M7 content breadth ──► M8 flavor ──► 1.0 ──► M9 shape
 ```
 
 - M2 depends on M1's message and status plumbing.

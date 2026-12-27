@@ -1,6 +1,7 @@
 //! The lines of zap.c `zap_map` and `zap_updown`: what a zap does to the
 //! place it comes to.
 
+use crate::imagined::{body_word, Case};
 use nethacked_types::Locale;
 
 use super::pick;
@@ -45,12 +46,15 @@ impl Messages {
 
     /// C `zap_updown` of striking, upwards.
     pub fn rock_dislodged(ceiling: &str, head: &str, locale: Locale) -> String {
-        match locale {
-            Locale::En => {
-                format!("A rock is dislodged from the {ceiling} and falls on your {head}.")
+        let line = {
+            match locale {
+                Locale::En => {
+                    format!("A rock is dislodged from the {ceiling} and falls on your {head}.")
+                }
+                Locale::Uk => "Згори відламується камінь і падає вам на голову.".into(),
             }
-            Locale::Uk => "Згори відламується камінь і падає вам на голову.".into(),
-        }
+        };
+        crate::imagined::body_line(line, locale, "head", head)
     }
 
     pub fn trapdoor_shatters(how: Shatters, locale: Locale) -> &'static str {
@@ -101,33 +105,39 @@ impl Messages {
     pub fn blood_drips(face: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("Blood drips on your {face}."),
-            Locale::Uk => "Кров капає вам на обличчя.".into(),
+            Locale::Uk => {
+                let face = body_word(face, Case::Accusative).unwrap_or("обличчя");
+                format!("Кров капає вам на {face}.")
+            }
         }
     }
 
     /// C `zap_updown` of stone to flesh, downwards; `feet` is
     /// `makeplural(body_part(FOOT))`.
     pub fn blood_pools(lava: bool, floats: bool, feet: &str, locale: Locale) -> String {
-        match locale {
-            Locale::En => {
-                let verb = if lava { "boils" } else { "pools" };
-                let at = if floats { "beneath" } else { "at" };
-                format!("Blood {verb} {at} your {feet}.")
+        let line = {
+            match locale {
+                Locale::En => {
+                    let verb = if lava { "boils" } else { "pools" };
+                    let at = if floats { "beneath" } else { "at" };
+                    format!("Blood {verb} {at} your {feet}.")
+                }
+                Locale::Uk => {
+                    let verb = if lava {
+                        "кипить"
+                    } else {
+                        "збирається калюжею"
+                    };
+                    let at = if floats {
+                        "під вами"
+                    } else {
+                        "біля ваших ніг"
+                    };
+                    format!("Кров {verb} {at}.")
+                }
             }
-            Locale::Uk => {
-                let verb = if lava {
-                    "кипить"
-                } else {
-                    "збирається калюжею"
-                };
-                let at = if floats {
-                    "під вами"
-                } else {
-                    "біля ваших ніг"
-                };
-                format!("Кров {verb} {at}.")
-            }
-        }
+        };
+        crate::imagined::body_line(line, locale, "feet", feet)
     }
 
     /// C `zap_map` of stone to flesh on what is engraved.

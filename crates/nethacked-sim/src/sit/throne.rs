@@ -87,7 +87,8 @@ impl SimulationWorld {
             4 => self.much_better(events),
             5 => self.take_gold(events),
             6 => {
-                if self.luck() + self.rn2(5) as i32 >= 0 {
+                // u.uluck alone: a luckstone has no part in it
+                if self.player_luck + self.rn2(5) as i32 >= 0 {
                     self.makewish(WishGiver::Throne(at), events);
                     return false;
                 }

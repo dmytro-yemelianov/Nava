@@ -1,0 +1,32 @@
+; v2-unseen: rndmonnam: blind and hallucinating she fights an unseen monster
+@turns
+@want ^msg You (hit|miss|kill) it
+@retry 30
+yn-default n
+setup
+set hallu 100
+set blind 100
+probe
+log on
+key F
+key l
+key F
+key l
+key F
+key l
+key F
+key l
+key F
+key l
+key F
+key l
+key F
+key l
+key F
+key l
+key F
+key l
+key F
+key l
+log off
+probe

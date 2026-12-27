@@ -9,12 +9,12 @@
 
 use nethacked_arena::MApType;
 use nethacked_data::mondata::{nolimbs, type_is_pname};
-use nethacked_data::props::intrinsic::TIMEOUT;
+use nethacked_data::props::intrinsic::{I_SPECIAL, TIMEOUT};
 use nethacked_data::MonsterSpeciesId as M;
 use nethacked_data::Prop;
-use nethacked_i18n::grammar::the;
-use nethacked_i18n::Messages;
-use nethacked_types::{PetrificationState, SlimingState};
+use nethacked_i18n::grammar::{the, vtense};
+use nethacked_i18n::{capitalize_first, Messages};
+use nethacked_types::{Locale, PetrificationState, SlimingState};
 
 use crate::attributes::Attr;
 use crate::end::{EndHow, Killer};
@@ -135,9 +135,15 @@ impl SimulationWorld {
         }
         if t % 2 != 0 && (0..5).contains(&i) {
             let what = match i {
-                // not modelled: hcolor's hallucinated colour (display RNG, M8)
-                4 => Messages::slime_green(self.locale).to_string(),
-                // not modelled: rndmonnam under Hallucination (display RNG, M8)
+                4 if self.blind() => String::new(),
+                4 => {
+                    let green = self.hcolor("green");
+                    Messages::slime_green(green, self.locale).to_string()
+                }
+                0 | 1 if self.hallucination() => {
+                    let what = nethacked_i18n::t_monster(&self.rndmonnam(), self.locale);
+                    nethacked_i18n::grammar::an(&what)
+                }
                 0 | 1 => nethacked_i18n::grammar::an(Messages::green_slime(self.locale)),
                 _ => String::new(),
             };
@@ -168,12 +174,38 @@ impl SimulationWorld {
         let i = j / 2;
         if (1..=3).contains(&i) && j % 2 != 0 {
             let food = i32::from(self.plight.usick_type) & SICK_NONVOMITABLE == 0;
-            // not modelled: "  She is inviting you in." under Hallucination:
-            // mhe's hallucinated pronoun is drawn on the display RNG (M8)
-            let text = Messages::sickness_text(i, food, None, self.locale);
+            // mhe(&youmonst): pronoun_gender's rn2(4), on the game's stream,
+            // whatever the monster
+            let inviting = (i == 1 && self.hallucination()).then(|| {
+                let sex = self.pronoun_sex(self.player_id);
+                let he = sex.he(self.locale);
+                let are = vtense(Some(he), "are");
+                match self.locale {
+                    Locale::En => format!("{} {are}", capitalize_first(he)),
+                    Locale::Uk => capitalize_first(he),
+                }
+            });
+            let text = Messages::sickness_text(i, food, inviting.as_deref(), self.locale);
             say(events, &text);
         }
         self.exercise(Attr::Con, false, events);
+    }
+
+    /// The game ends by the timeout of `which`, which the page of the end
+    /// tells from an affliction that goes on.
+    // C: timeout.c done_timeout
+    pub(crate) fn done_timeout(
+        &mut self,
+        how: EndHow,
+        which: Prop,
+        killer: Killer,
+        events: &mut Vec<GameEvent>,
+    ) {
+        self.set_intrinsic(which, I_SPECIAL);
+        events.extend(self.end_game(how, killer));
+        if self.ending.game.is_none() {
+            self.clear_intrinsic(which, I_SPECIAL); // life-saved
+        }
     }
 
     /// nh_timeout's STONED case: the hero is a statue.
@@ -182,8 +214,7 @@ impl SimulationWorld {
         let kptr = self.dealloc_killer(Prop::Stoned);
         let killer = kptr.filter(|k| !k.name.is_empty());
         let killer = killer.unwrap_or_else(|| Killer::bare("killed by petrification"));
-        // not modelled: done_timeout's I_SPECIAL, read by the final disclosure (M8)
-        events.extend(self.end_game(EndHow::Stoning, killer));
+        self.done_timeout(EndHow::Stoning, Prop::Stoned, killer, events);
     }
 
     /// C `slimed_to_death(kptr)`: the hero is a green slime.
@@ -206,7 +237,7 @@ impl SimulationWorld {
         self.clear_mvflags(green, kept);
         self.polymon(slime as i32, events);
         self.add_mvflags(green, kept);
-        events.extend(self.end_game(EndHow::TurnedSlime, killer));
+        self.done_timeout(EndHow::TurnedSlime, Prop::Slimed, killer, events);
         if genocided && self.ending.game.is_none() {
             // life-saved; even so, hero still has turned into green slime
             say(events, Messages::slime_genocided(self.locale));
@@ -232,8 +263,10 @@ impl SimulationWorld {
         // done() takes deaths[POISONING] for an empty name
         let kptr = kptr.filter(|k| !k.name.is_empty()).unwrap_or_default();
         let killer = self.illness_killer(kptr);
-        events.extend(self.end_game(EndHow::Poisoning, killer));
-        self.plight.usick_type = 0;
+        self.done_timeout(EndHow::Poisoning, Prop::Sick, killer, events);
+        if self.ending.game.is_none() {
+            self.plight.usick_type = 0;
+        }
     }
 
     /// The name of the illness's killer: a unique monster is `KILLED_BY`,

@@ -131,7 +131,7 @@ impl SimulationWorld {
 
     /// What the line calls the mimic (C's `what`).
     // C: uhitm.c that_is_a_mimic
-    fn mimic_what(&self, mtmp: ActorId) -> String {
+    fn mimic_what(&mut self, mtmp: ActorId) -> String {
         let m = &self.arena.actors[mtmp];
         let (view, locale, shape) = (self.monster_view(mtmp), self.locale, m.mon.m_ap_type);
         let mimic = self.mdat(mtmp).is_some_and(|d| d.glyph == 'm'); // S_MIMIC
@@ -140,6 +140,7 @@ impl SimulationWorld {
             // a cloned Wizard who played another monster and went invisible
             Messages::a_monster(locale).into()
         } else if shape == MApType::Monster {
+            let view = self.exact_view(mtmp, EXACT_NAME);
             monnam::x_monnam(&view, Article::A, None, EXACT_NAME, true, locale)
         } else if mimic && matches!(shape, MApType::Object | MApType::Furniture) && still {
             // BUG: this will misclassify a paralyzed mimic as sleeping

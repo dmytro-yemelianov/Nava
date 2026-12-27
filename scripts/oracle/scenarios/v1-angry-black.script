@@ -1,0 +1,22 @@
+; v1-angry-black: hcolor: the black glow of a god
+@lua angry-black
+@want ^word hcolor .* @ angrygods\(
+@seed 2493056798
+@retry 60
+@turns
+@nowizard
+@endgame
+yn-default n
+setup
+set hallu 100
+set blesscnt 0
+set angry 2
+set luck -1
+probe
+log on
+key #
+ext pray
+yn y
+repeat 2 key s
+log off
+probe

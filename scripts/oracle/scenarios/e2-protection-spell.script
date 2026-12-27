@@ -1,0 +1,20 @@
+; e2-protection-spell: ^X: protection-spell
+@turns
+@want ^(menu|win) 
+@retry 40
+@cap 400
+yn-default n
+setup
+set forget 1
+set spell protection 100
+set int 25
+set wis 25
+set level 20
+probe
+log on
+key Z
+pick a
+key ^X
+key \e
+log off
+probe

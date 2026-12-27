@@ -276,6 +276,10 @@ pub struct CharacterConfig {
     /// The starting pet (`makedog`).
     #[serde(default, skip_serializing_if = "PetType::is_default")]
     pub pettype: PetType,
+    /// The option `fruit` as the player typed it; an empty one is the slime
+    /// mold.
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    pub fruit: String,
 }
 
 impl Default for CharacterConfig {
@@ -287,6 +291,7 @@ impl Default for CharacterConfig {
             gender: Gender::Female,
             alignment: Alignment::Neutral,
             pettype: PetType::Any,
+            fruit: String::new(),
         }
     }
 }

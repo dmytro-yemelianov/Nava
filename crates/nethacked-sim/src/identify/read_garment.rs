@@ -1,7 +1,6 @@
 //! Reading what is written on a shirt or an apron (C `read.c`).
 
 use nethacked_arena::{ItemId, ItemRecord};
-use nethacked_core::conducts::record_read;
 use nethacked_core::energy::NORMAL_SPEED;
 use nethacked_core::ArmorSlot;
 use nethacked_data::ItemKindId as K;
@@ -76,21 +75,27 @@ impl SimulationWorld {
         self.scheduler.hero_act(NORMAL_SPEED);
         let item = self.arena.items[id].clone();
         if otyp == Some(K::HAWAIIAN_SHIRT) {
-            let line = Messages::shirt_design(item.obj.o_id, self.ubirthday(), self.locale);
+            let (o_id, verbose) = (item.obj.o_id, self.options.verbose);
+            let line = Messages::shirt_design(o_id, self.ubirthday(), verbose, self.locale);
             say(events, &line);
             return true;
         }
-        record_read(&mut self.conducts);
+        self.became_literate(match otyp {
+            Some(K::T_SHIRT) => "reading a T-shirt",
+            _ => "reading an apron",
+        });
         let Some((text, cnt, seed)) = self.garment_text(&item) else {
             return true;
         };
         let mesg = self.wipeout_text(text, cnt, seed);
         // we will be displaying a sentence; need ending punctuation
-        let endpunct = match mesg.chars().last() {
-            Some(c) if !".!?".contains(c) => ".",
-            _ => "",
-        };
-        say(events, Messages::it_reads(self.locale));
+        let mut endpunct = "";
+        if self.options.verbose {
+            if mesg.chars().last().is_some_and(|c| !".!?".contains(c)) {
+                endpunct = ".";
+            }
+            say(events, Messages::it_reads(self.locale));
+        }
         say(events, &format!("\"{mesg}\"{endpunct}"));
         true
     }

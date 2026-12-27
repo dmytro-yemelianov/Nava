@@ -10,7 +10,7 @@ use nethacked_data::{MonsterSize, Prop, WornMask};
 use nethacked_i18n::grammar::an;
 use nethacked_i18n::monnam::{a_monnam, x_monnam, Article, AUGMENT_IT, EXACT_NAME};
 use nethacked_i18n::monnam::{SUPPRESS_NAME, SUPPRESS_SADDLE};
-use nethacked_i18n::{LiquidLine, Messages, MonGender, Sense};
+use nethacked_i18n::{LiquidLine, Messages, Sense};
 use nethacked_types::{Coord, DoorState, Tile};
 
 use super::flight::{closed_door, isok, zap_pos};
@@ -280,7 +280,7 @@ impl SimulationWorld {
         let suppress = if named { SUPPRESS_SADDLE } else { 0 } | AUGMENT_IT;
         let mnam = x_monnam(&view, Article::A, None, suppress, false, self.locale);
         let found =
-            (!matches!(glyph, Shown::Monster(_) | Shown::Invisible)).then(|| self.noit_gender(mon));
+            (!matches!(glyph, Shown::Monster(_) | Shown::Invisible)).then(|| self.noit_sex(mon));
         say(events, &Messages::bump_into_mon(&mnam, found, self.locale));
         self.wakeup(mon, false, events);
         if !self.canspotmon(&self.arena.actors[mon]) {
@@ -298,21 +298,6 @@ impl SimulationWorld {
             self.minstapetrify(mon, true, events);
         }
         self.wake_nearto(at, 10, events);
-    }
-
-    /// C `pronoun_gender(mtmp, PRONOUN_NO_IT)`, which picks `noit_mhim`.
-    // C: mondata.c pronoun_gender
-    fn noit_gender(&self, mon: ActorId) -> MonGender {
-        let m = &self.arena.actors[mon];
-        let person = self.mdat(mon).is_some_and(|d| {
-            use nethacked_data::mondata::{humanoid, is_neuter, type_is_pname};
-            !is_neuter(d) && (humanoid(d) || d.is_unique || type_is_pname(d))
-        });
-        match (person, m.sex) {
-            (false, _) => MonGender::Neuter,
-            (true, Some(nethacked_arena::ActorSex::Female)) => MonGender::Female,
-            (true, _) => MonGender::Male,
-        }
     }
 
     /// C `uarmu || uarm || uarmc`.
@@ -484,7 +469,7 @@ impl SimulationWorld {
             let article = if tame { Article::Your } else { Article::A };
             let suppress = EXACT_NAME | SUPPRESS_NAME;
             let who = x_monnam(
-                &view,
+                &self.exact_view(mon, suppress),
                 article,
                 Some("hurtling"),
                 suppress,

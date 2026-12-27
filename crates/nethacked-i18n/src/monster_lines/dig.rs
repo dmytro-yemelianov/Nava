@@ -4,7 +4,7 @@
 use nethacked_types::Locale;
 
 use crate::monnam::{monnam_cap, MonsterView};
-use crate::{t_explain, Messages};
+use crate::{t_explain, Imagined, Messages};
 
 mod beam;
 mod chew;
@@ -24,6 +24,7 @@ pub use push::{next_boulder, BoulderPlug, PastBoulder};
 pub(super) fn surface_nom_uk(surface: &str) -> &'static str {
     match surface {
         "water" => "вода",
+        "bottom" => "дно",
         "ice" => "лід",
         "lava" => "лава",
         "bridge" => "міст",
@@ -60,6 +61,7 @@ pub(crate) fn reach_uk(what: &str) -> &'static str {
         "rock cavern" | "rock above" => "скелі над вами",
         "floor" => "підлоги",
         "water" => "води",
+        "bottom" => "дна",
         "ice" => "льоду",
         "lava" => "лави",
         "stairs" => "сходів",
@@ -69,13 +71,13 @@ pub(crate) fn reach_uk(what: &str) -> &'static str {
 }
 
 /// "water" or "lava" (C `hliquid`), as the subject of a line.
-// not modelled: hliquid's liquids of a hallucinating hero (M8)
-fn liquid(lava: bool, locale: Locale) -> &'static str {
-    match (locale, lava) {
-        (Locale::En, true) => "lava",
-        (Locale::En, false) => "water",
-        (Locale::Uk, true) => "лава",
-        (Locale::Uk, false) => "вода",
+pub(super) fn liquid<'a>(seen: Imagined<'a>, locale: Locale) -> std::borrow::Cow<'a, str> {
+    match locale {
+        Locale::En => seen.en().into(),
+        Locale::Uk => seen.uk(match seen.truth() {
+            "lava" => "лава",
+            _ => "вода",
+        }),
     }
 }
 

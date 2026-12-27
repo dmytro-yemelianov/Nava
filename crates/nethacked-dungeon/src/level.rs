@@ -1,7 +1,7 @@
 //! Complete 80x21 Dungeon Level data structure and tile accessors.
 
 use nethacked_core::engraving::Engraving;
-use nethacked_types::{Coord, Tile, COLNO, ROWNO};
+use nethacked_types::{Coord, Tile, TrapType, COLNO, ROWNO};
 use serde::{Deserialize, Serialize};
 use std::collections::{BTreeSet, HashMap};
 use std::sync::atomic::{AtomicU64, Ordering};
@@ -72,6 +72,30 @@ pub enum Posed {
     Object { otyp: u32, corpsenm: Option<i32> },
 }
 
+/// The glyph the display last drew at a square, where what it drew cannot be
+/// read again from what lies there: what a hallucination imagined, a
+/// warning, the monster that swallowed the hero. Whoever draws writes it;
+/// a look, the screen and the scene only read it.
+// C: display.h GLYPH_* ranges, display.c newsym, swallowed
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+pub enum Shown {
+    /// The C `otyp` of the object, and the species of a corpse or a statue.
+    Object {
+        otyp: u32,
+        corpsenm: Option<i32>,
+    },
+    /// The species number of the monster and its gender.
+    Monster {
+        species: i32,
+        female: bool,
+    },
+    Trap(TrapType),
+    /// C's warning level.
+    Warning(u8),
+    /// The species number of the monster around the hero.
+    Swallowed(i32),
+}
+
 /// Complete $80 \times 21$ Dungeon Level.
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct DungeonLevel {
@@ -101,6 +125,13 @@ pub struct DungeonLevel {
     /// writes both.
     #[serde(default, with = "coord_map", skip_serializing_if = "HashMap::is_empty")]
     pub posed: HashMap<Coord, Posed>,
+    /// The squares the display drew otherwise than what lies there.
+    #[serde(default, with = "coord_map", skip_serializing_if = "HashMap::is_empty")]
+    pub shown: HashMap<Coord, Shown>,
+    /// The random object that a hallucinating hero remembers where she saw a
+    /// mimic play one (C `levl[x][y].glyph`), also under the monster `shown`.
+    #[serde(default, with = "coord_map", skip_serializing_if = "HashMap::is_empty")]
+    pub imagined_objects: HashMap<Coord, Shown>,
     /// What the hero last saw of each square of `memory`: written and forgotten with its glyph.
     #[serde(default, with = "coord_map", skip_serializing_if = "HashMap::is_empty")]
     pub last_seen: HashMap<Coord, LastSeen>,
@@ -203,6 +234,8 @@ impl DungeonLevel {
             shortsighted: false,
             memory: HashMap::new(),
             posed: HashMap::new(),
+            shown: HashMap::new(),
+            imagined_objects: HashMap::new(),
             last_seen: HashMap::new(),
             updest: None,
             dndest: None,
@@ -222,6 +255,14 @@ impl DungeonLevel {
             regions: Vec::new(),
             bubbles: Vec::new(),
         }
+    }
+
+    /// The display draws `shown` at `at`; `None`: what lies there.
+    pub fn show(&mut self, at: Coord, shown: Option<Shown>) {
+        match shown {
+            Some(shown) => self.shown.insert(at, shown),
+            None => self.shown.remove(&at),
+        };
     }
 
     /// The hero remembers `glyph` at `at` (C `levl[x][y].glyph = glyph`), `posed` if a mimic

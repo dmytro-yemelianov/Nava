@@ -20,7 +20,7 @@
           -- some more context on whether it failed because of difficulty or
 --- a/include/hack.h
 +++ b/include/hack.h
-@@ -1568,5 +1568,9 @@
+@@ -1569,5 +1569,9 @@
  
  #endif  /* RECOVER_C */
  
@@ -32,7 +32,7 @@
  
 --- a/include/rnglog.h
 +++ b/include/rnglog.h
-@@ -0,0 +1,37 @@
+@@ -0,0 +1,46 @@
 +/* oracle kit (scripts/oracle): log every core RNG call with its call site */
 +#ifndef RNGLOG_H
 +#define RNGLOG_H
@@ -69,6 +69,15 @@
 +#define rne(x) rnglog_rne((x), __func__, __FILE__, __LINE__)
 +#define rnz(x) rnglog_rnz((x), __func__, __FILE__, __LINE__)
 +#define d(n, x) rnglog_d((n), (x), __func__, __FILE__, __LINE__)
++/* O1 (M8a): the imagined words (orcword.h); a call notes its caller */
++extern void oracle_at(const char *, const char *, int);
++extern const char *oracle_word(const char *, const char *, const char *);
++#define ORC_AT() oracle_at(__func__, __FILE__, __LINE__)
++#define hcolor(c) (ORC_AT(), hcolor(c))
++#define hliquid(c) (ORC_AT(), hliquid(c))
++#define rndmonnam(c) (ORC_AT(), rndmonnam(c))
++#define halu_gname(a) (ORC_AT(), halu_gname(a))
++#define trapname(t, o) (ORC_AT(), trapname(t, o))
 +#endif
 --- a/src/allmain.c
 +++ b/src/allmain.c
@@ -200,6 +209,95 @@
  {
      coord cc;
  
+--- a/src/do_name.c
++++ b/src/do_name.c
+@@ -347,7 +347,7 @@
+         bufp = !strncmpi(buf, "the ", 4) ? (buf + 4) : buf;
+         do {
+             wipeout_text(bufp, rnd_on_display_rng(2), (unsigned) 0);
+-        } while (!strcmp(buf, bufcpy));
++        } while (!strcmp(buf, bufcpy)); (void) oracle_word("do_oname", buf, 0);
+         pline("While engraving, your %s slips.", body_part(HAND));
+         display_nhwindow(WIN_MESSAGE, FALSE);
+         You("engrave: \"%s\".", buf);
+@@ -566,7 +566,7 @@
+     case 'i': /* name an individual object in inventory */
+         obj = getobj("name", name_ok, GETOBJ_PROMPT);
+         if (obj)
+-            do_oname(obj);
++            (ORC_AT(), do_oname(obj));
+         break;
+     case 'o': /* name a type of object in inventory */
+         obj = getobj("call", call_ok, GETOBJ_NOFLAGS);
+@@ -588,7 +588,7 @@
+         }
+         break;
+     case 'f': /* name a type of object visible on the floor */
+-        namefloorobj();
++        (ORC_AT(), namefloorobj());
+         break;
+     case 'd': /* name a type of object on the discoveries list */
+         rename_disco();
+@@ -740,7 +740,7 @@
+         unames[5] = "Wibbly Wobbly";
+         pline("%s %s to call you \"%s.\"",
+               The(buf), use_plural ? "decide" : "decides",
+-              unames[rn2_on_display_rng(SIZE(unames))]);
++              oracle_word("namefloorobj", unames[rn2_on_display_rng(SIZE(unames))], 0));
+     } else if (call_ok(obj) == GETOBJ_EXCLUDE) {
+         pline("%s %s can't be assigned a type name.",
+               use_plural ? "Those" : "That", buf);
+@@ -1404,7 +1404,7 @@
+ 
+ /* return a random monster name, for hallucination */
+ char *
+-rndmonnam(char *code)
++(rndmonnam)(char *code)
+ {
+     static char buf[BUFSZ];
+     char *mnam;
+@@ -1424,7 +1424,7 @@
+     } else {
+         mnam = strcpy(buf, pmname(&mons[name], rn2_on_display_rng(2)));
+     }
+-    return mnam;
++    return (char *) oracle_word("rndmonnam", mnam, mnam != buf ? buf : "");
+ #undef BOGUSMONSIZE
+ }
+ 
+@@ -1476,10 +1476,10 @@
+ };
+ 
+ const char *
+-hcolor(const char *colorpref)
++(hcolor)(const char *colorpref)
+ {
+     return (Hallucination || !colorpref)
+-        ? hcolors[rn2_on_display_rng(SIZE(hcolors))]
++        ? oracle_word("hcolor", hcolors[rn2_on_display_rng(SIZE(hcolors))], 0)
+         : colorpref;
+ }
+ 
+@@ -1508,7 +1508,7 @@
+ 
+ /* if hallucinating, return a random liquid instead of 'liquidpref' */
+ const char *
+-hliquid(
++(hliquid)(
+     const char *liquidpref) /* use as-is when not hallucintg (unless empty) */
+ {
+     boolean hallucinate = Hallucination && !program_state.gameover;
+@@ -1522,8 +1522,8 @@
+             ++count;
+         indx = rn2_on_display_rng(count);
+         if (IndexOk(indx, hliquids))
+-            return hliquids[indx];
+-    }
++            return oracle_word("hliquid", hliquids[indx], 0);
++        return oracle_word("hliquid", liquidpref, 0); }
+     return liquidpref;
+ }
+ 
 --- a/src/dog.c
 +++ b/src/dog.c
 @@ -417,7 +417,7 @@
@@ -213,7 +311,7 @@
      coordxy xlocale, ylocale, xyloc, xyflags;
 --- a/src/dogmove.c
 +++ b/src/dogmove.c
-@@ -974,7 +974,7 @@
+@@ -976,7 +976,7 @@
   *    (may have attacked something)
   */
  int
@@ -584,7 +682,7 @@
          mv_bubble(b, b->dx + 1 - (!b->dx ? rx : (rx ? 1 : 0)),
 --- a/src/mon.c
 +++ b/src/mon.c
-@@ -1844,7 +1844,7 @@
+@@ -1857,7 +1857,7 @@
  
  /* monster picks up one item stack from the map location they are at */
  boolean
@@ -593,7 +691,7 @@
  {
      struct obj *otmp, *otmp2, *otmp3;
      int carryamt = 0;
-@@ -2137,7 +2137,7 @@
+@@ -2150,7 +2150,7 @@
  
  /* return number of acceptable neighbour positions */
  int
@@ -602,7 +700,7 @@
      struct monst *mon,
      struct mfndposdata *data,
      long flag)
-@@ -3952,7 +3952,7 @@
+@@ -3965,7 +3965,7 @@
  /* make monster mtmp next to you (if possible);
     might place monst on far side of a wall or boulder */
  void
@@ -611,7 +709,7 @@
  {
      coord mm;
  
-@@ -5275,7 +5275,7 @@
+@@ -5288,7 +5288,7 @@
     (possibly self-inflicted) become a different monster;
     returns 1 if it actually changes form */
  int
@@ -822,6 +920,26 @@
      return 0;
  }
  
+--- a/src/pray.c
++++ b/src/pray.c
+@@ -2574,7 +2574,7 @@
+ /* hallucination handling for priest/minion names: select a random god
+    iff character is hallucinating */
+ const char *
+-halu_gname(aligntyp alignment)
++(halu_gname)(aligntyp alignment)
+ {
+     const char *gnam = NULL;
+     int which;
+@@ -2620,7 +2620,7 @@
+     }
+     if (*gnam == '_')
+         ++gnam;
+-    return gnam;
++    return oracle_word("halu_gname", gnam, 0);
+ }
+ 
+ /* deity's title */
 --- a/src/rnd.c
 +++ b/src/rnd.c
 @@ -2,6 +2,7 @@
@@ -994,6 +1112,35 @@
 +/* oracle kit, O5: the state lines (scripts/oracle/oraclestate.h) */
 +#include "oraclestate.h"
 +#endif /* RNGLOG */
+--- a/src/rumors.c
++++ b/src/rumors.c
+@@ -951,6 +951,26 @@
+     }
+     CapMonSiz = 0;
+ }
++#ifdef RNGLOG
++/* oracle kit, O1 (M8a): `set oracle_cnt N`, the first N of the oracles */
++int
++oracle_keep_oracles(int n)
++{
++    if (!go.oracle_flg) {
++        dlb *fp = dlb_fopen(ORACLEFILE, "r");
++
++        if (!fp)
++            return 0;
++        init_oracles(fp);
++        go.oracle_flg = 1;
++        (void) dlb_fclose(fp);
++    }
++    if (n < 0 || (unsigned) n > svo.oracle_cnt)
++        return 0;
++    svo.oracle_cnt = (unsigned) n;
++    return 1;
++}
++#endif /* RNGLOG */
+ #endif /* !SFCTOOL */
+ 
+ /*rumors.c*/
 --- a/src/sp_lev.c
 +++ b/src/sp_lev.c
 @@ -6438,6 +6438,10 @@
@@ -1068,6 +1215,33 @@
      struct obj *otmp,
      const char *ostr,
      int type,
+@@ -7112,7 +7112,7 @@
+ /* Return the string name of the trap type passed in, unless the player is
+    hallucinating, in which case return a random or hallucinatory trap name. */
+ const char *
+-trapname(
++(trapname)(
+     int ttyp,
+     boolean override) /* if True, ignore Hallucination */
+ {
+@@ -7158,14 +7158,14 @@
+                               : rank_of(u.ulevel, Role_switch, fem),
+                        (int) (sizeof roletrap - sizeof " trap"));
+             Strcat(roletrap, " trap");
+-            return lcase(roletrap);
++            return oracle_word("trapname", lcase(roletrap), 0);
+         } else if (nameidx >= TRAPNUM) {
+             nameidx -= TRAPNUM;
+-            return halu_trapnames[nameidx];
++            return oracle_word("trapname", halu_trapnames[nameidx], 0);
+         } /* else use an actual trap type */
+         if (nameidx != NO_TRAP)
+             ttyp = nameidx;
+-    }
++        return oracle_word("trapname", defsyms[trap_to_defsym(ttyp)].explanation, 0); }
+     return defsyms[trap_to_defsym(ttyp)].explanation;
+ }
+ 
 --- a/src/u_init.c
 +++ b/src/u_init.c
 @@ -1006,7 +1006,11 @@

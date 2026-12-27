@@ -84,6 +84,7 @@ impl SimulationWorld {
     /// only what is engraved or burned, and only on a floor in reach.
     // C: engrave.c read_engr_at
     pub fn read_engr_at(&mut self, c: Coord, events: &mut Vec<GameEvent>) {
+        let eloc = self.surface(c);
         let Some(e) = self.engr_at(c).filter(|e| !e.text.is_empty()).cloned() else {
             return;
         };
@@ -102,10 +103,7 @@ impl SimulationWorld {
         }
         let ice = matches!(self.level.get_tile(c), Tile::Ice { .. });
         let loc = self.locale;
-        say(
-            events,
-            &Messages::engraving_here(kind, self.surface(c), ice, loc),
-        );
+        say(events, &Messages::engraving_here(kind, eloc, ice, loc));
         say(
             events,
             &match blind {

@@ -41,8 +41,23 @@ pub(super) fn magic_command(
         "+" => Command::Act(ActionAst::KnownSpells),
         "^E" => Command::WizDetect,
         "^W" => Command::WizWish,
+        "^X" => Command::Act(ActionAst::Attributes),
+        "X" => Command::Act(ActionAst::TwoWeapon),
         "a" => return applied(answers, world),
         "E" => return engraving(answers, world),
+        // Escape as a command does nothing: it closed the window before it
+        "\\e" => Command::Inventory,
+        "Q" => Command::Act(ActionAst::Quiver(
+            world.invent()[index_of(answers.first(), world)?],
+        )),
+        "^" => {
+            let asked = answers.iter().find_map(|a| a.strip_prefix("yn "));
+            let toward = asked.and_then(direction).map(|(dir, _)| dir);
+            Command::Act(ActionAst::ShowTrap(toward.unwrap_or(Direction::None)))
+        }
+        // C: pager.c do_look. `;` is the client's: its cursor asks the engine
+        // for the square's name, which no trace can follow
+        ";" => Command::NotPorted("do_look", "M8c"),
         "#" => return extended_magic(answers, world),
         "i" => return dipped_into(answers, world),
         _ => return None,
@@ -118,8 +133,50 @@ fn extended_magic(answers: &[&str], world: &SimulationWorld) -> Option<Command> 
         "ext invoke" => Command::Act(ActionAst::Invoke(index_of(answers.get(1), world)?)),
         "ext terrain" => Command::Act(ActionAst::Terrain),
         "ext genocided" => Command::Act(ActionAst::ListGenocided),
+        "ext conduct" => Command::Act(ActionAst::Conduct),
+        "ext vanquished" => Command::Act(ActionAst::Vanquished),
+        "ext chronicle" => Command::Act(ActionAst::Chronicle),
+        "ext overview" => Command::Act(ActionAst::Overview),
+        "ext twoweapon" => Command::Act(ActionAst::TwoWeapon),
+        "ext levelchange" => {
+            Command::LevelChange(answers.get(1)?.strip_prefix("line ")?.parse().ok()?)
+        }
+        "ext name" => return named(answers, world),
+        // C: end.c disclose, whose questions the agent asks: its test
+        // `disclose_lists_api` plays these scenes
+        "ext quit" => Command::NotPorted("disclose", "M8c"),
         _ => return None,
     })
+}
+
+/// `#name` of an object she carries, or of one on the floor under her.
+// C: do_name.c docallcmd
+fn named(answers: &[&str], world: &SimulationWorld) -> Option<Command> {
+    Some(Command::Act(match *answers.get(1)? {
+        "pick i" => ActionAst::NameItem {
+            item: index_of(answers.get(2), world)?,
+            name: answers.get(3)?.strip_prefix("line ")?.to_string(),
+        },
+        "pick f" => ActionAst::CallFloor {
+            name: String::new(),
+            at: None,
+        },
+        "pick m" => return Some(Command::NameMonster),
+        _ => return None,
+    }))
+}
+
+/// The square and the name of `#name` on a monster: what the cursor picked
+/// (`at x y`) and the line.
+// C: do_name.c do_mgivenname
+pub(super) fn square_and_name(replies: &[String]) -> Option<(Coord, &str)> {
+    let mut square = replies
+        .iter()
+        .find_map(|r| r.strip_prefix("at "))?
+        .split(' ');
+    let at = Coord::new(square.next()?.parse().ok()?, square.next()?.parse().ok()?)?;
+    let name = replies.iter().find_map(|r| r.strip_prefix("line "))?;
+    Some((at, name))
 }
 
 /// `#ride`: towards the direction C read, or off the steed when it asked
@@ -187,8 +244,9 @@ pub(super) fn to_astral(actual: &mut SimulationWorld) -> Vec<GameEvent> {
         dnum: i16::MIN,
         ..astral
     };
-    let post = Messages::materialize_on_level(actual.locale); // flags.verbose
-    actual.schedule_goto((astral.dnum, astral.dlevel), 0, None, Some(post));
+    let post = Messages::materialize_on_level(actual.locale);
+    let post = actual.options.verbose.then_some(post);
+    actual.schedule_goto((astral.dnum, astral.dlevel), 0, None, post);
     actual.ask_teleport(TeleportStage::Level { trycnt: 1 }, TeleportAfter::Nothing);
     let events = actual.step_player_action(ActionAst::Answer(Reply::Quit));
     actual.dungeon.topology.earth_level = earth;
@@ -210,9 +268,14 @@ pub(super) fn browses(m: &str) -> bool {
     ];
     let goals = goals.map(|goal| goal.text(Locale::En));
     let any = Messages::anything_of_interest(Locale::En);
+    // C: do_name.c namefloorobj, its getpos
+    let object = "object on map";
+    // C: do_name.c do_mgivenname, its getpos
+    let monster = "the monster you want to name";
     m.strip_prefix("Move cursor to ").is_some_and(|goal| {
         let mut goals = goals.iter().chain([&any]);
         goals.any(|known| goal.starts_with(known))
+            || [object, monster].iter().any(|own| goal.starts_with(own))
     })
 }
 

@@ -139,7 +139,10 @@ impl SimulationWorld {
             DigCheck::FailCantDig | DigCheck::FailTooHard | DigCheck::FailUndestroyableTrap => {
                 DigFail::TooHard(self.surface(at))
             }
-            DigCheck::FailWaterLevel => DigFail::Water,
+            DigCheck::FailWaterLevel => {
+                let line = Messages::dig_fail(DigFail::Water, chop, self.locale);
+                return self.say_hliquid(&line, "water", events);
+            }
         };
         say(events, &Messages::dig_fail(why, chop, self.locale));
     }

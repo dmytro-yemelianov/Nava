@@ -5,8 +5,8 @@
 
 use nethacked_arena::{ActorId, ItemId};
 use nethacked_data::MonsterSpeciesId as M;
-use nethacked_i18n::monnam::{mon_nam, monnam_cap, Sex};
-use nethacked_i18n::{Messages, MonGender};
+use nethacked_i18n::monnam::{mon_nam, monnam_cap};
+use nethacked_i18n::Messages;
 
 use crate::events::GameEvent;
 use crate::props::effects::dist2;
@@ -43,7 +43,7 @@ impl SimulationWorld {
             && female;
         let (mcan, tired) = (m.is_cancelled, m.mspec_used != 0);
         if mcan || tired {
-            let he = sex_of(self.mon_gender(mon)).he(self.locale);
+            let he = self.mhe(mon);
             let who = monnam_cap(&self.monster_view(mon), self.locale);
             say(
                 events,
@@ -159,15 +159,5 @@ impl SimulationWorld {
     // C: you.h m_next2u
     pub(crate) fn m_next2u(&self, mon: ActorId) -> bool {
         dist2(self.arena.actors[mon].coord, self.hero_coord()) <= 2
-    }
-}
-
-/// The pronouns of `mhe`'s gender.
-pub(crate) fn sex_of(g: MonGender) -> Sex {
-    match g {
-        MonGender::Male => Sex::Male,
-        MonGender::Female => Sex::Female,
-        MonGender::Neuter => Sex::Neuter,
-        MonGender::Group => Sex::Group,
     }
 }

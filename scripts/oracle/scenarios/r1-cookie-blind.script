@@ -1,0 +1,14 @@
+; r1-cookie-blind: a fortune cookie eaten blind
+@turns
+@want ^msg [^\n]*cookie
+@retry 5
+yn-default n
+setup
+set blind 100
+probe
+log on
+key e
+yn a
+key s
+log off
+probe

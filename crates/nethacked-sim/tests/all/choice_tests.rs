@@ -385,18 +385,19 @@ fn a_weak_or_extinct_one_has_no_clone() {
 // C: makemon.c clone_mon, makemon.c:906-920 rn2(max(2 + u.uluck, 2))
 #[test]
 fn a_clone_of_a_friend_may_be_a_foe() {
-    let peaceful = |luck, mon_moving| {
+    let with_stone = |luck, moreluck, mon_moving| {
         let mut n = 0;
         for seed in 0..200 {
             let (mut w, mon) = pudding(10);
             w.rng = ChaCha8Rng::seed_from_u64(seed);
-            w.player_luck = luck;
+            (w.player_luck, w.gods.moreluck) = (luck, moreluck);
             w.arena.actors[mon].is_peaceful = true;
             let clone = w.clone_mon(mon, None, mon_moving, &mut Vec::new());
             n += usize::from(w.arena.actors[clone.unwrap()].is_peaceful);
         }
         n
     };
+    let peaceful = |luck, mon_moving| with_stone(luck, 0, mon_moving);
     assert_eq!(peaceful(0, true), 200, "not by the hero's deed");
     assert!((80..120).contains(&peaceful(0, false)));
     assert!(
@@ -404,4 +405,6 @@ fn a_clone_of_a_friend_may_be_a_foe() {
         "no worse than even"
     );
     assert!((170..200).contains(&peaceful(8, false)), "nine in ten");
+    let stone = with_stone(8, -8, false);
+    assert!((170..200).contains(&stone), "a luckstone has no part in it");
 }

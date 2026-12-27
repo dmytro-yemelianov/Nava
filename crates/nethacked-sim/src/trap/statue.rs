@@ -312,10 +312,10 @@ impl SimulationWorld {
             say(events, &line);
         } else if self.hallucination() {
             // they don't know it's a statue
-            // not modelled: rndmonnam, what she takes it for (M8)
+            let what = self.rndmonnam();
             say(
                 events,
-                &Messages::suddenly_seems_more_animated(None, locale),
+                &Messages::suddenly_seems_more_animated(&what, locale),
             );
         } else if s.cause == Animate::Shatter {
             let seen = self

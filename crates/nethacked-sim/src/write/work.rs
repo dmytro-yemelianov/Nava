@@ -2,7 +2,6 @@
 //! she gives on).
 
 use nethacked_arena::ItemId;
-use nethacked_core::conducts::record_read;
 use nethacked_data::{ItemKindId as K, ObjIdx, RoleId};
 use nethacked_i18n::{MarkerLine, Messages, Paper};
 use nethacked_types::{Buc, ItemClass, Locale, MAXULEV};
@@ -44,7 +43,6 @@ fn typed_name(text: &str) -> String {
 impl SimulationWorld {
     /// She writes `text` on the blank `paper`; whether it takes the move, as
     /// everything does from here on.
-    // not modelled: livelog of the first thing she writes (M8)
     // C: write.c dowrite
     pub(super) fn write_on(
         &mut self,
@@ -70,7 +68,10 @@ impl SimulationWorld {
         if self.cannot_write(wanted, paper, events) {
             return true;
         }
-        record_read(&mut self.conducts);
+        self.became_literate(match book {
+            true => "writing a spellbook",
+            false => "writing a scroll",
+        });
         let new_obj = self.mksobj(wanted.otyp, false, false);
         let bknown = |w: &Self, o: ItemId| w.arena.items[o].obj.bknown;
         let both = bknown(self, paper) && bknown(self, pen);

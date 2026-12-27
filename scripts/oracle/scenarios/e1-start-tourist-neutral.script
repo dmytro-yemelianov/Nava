@@ -1,0 +1,15 @@
+; e1-start-tourist-neutral: ^X: start-tourist-neutral
+@turns
+@want ^(menu|win) .*neutral
+@retry 10
+@role Tourist
+@align neutral
+@cap 400
+yn-default n
+setup
+probe
+log on
+key ^X
+key \e
+log off
+probe

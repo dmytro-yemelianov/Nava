@@ -1,0 +1,1025 @@
+# scenario: v2-trap-mon-hole
+# role: Valkyrie
+# race: human
+# gender: female
+# align: neutral
+# St: 18/04
+# Dx: 16
+# Co: 15
+# In: 7
+# Wi: 9
+# Ch: 9
+# hp: 900
+# hpmax: 900
+# pw: 500
+# pwmax: 500
+# xl: 1
+# exp: 0
+# dlvl: 1
+# nutrition: 900
+# moves: 1
+# luck: 0
+# encumbrance: Unencumbered
+# setup: v2-trap-mon-hole.lua
+# debug_flags: mongen=on hunger=off
+# seed: 1106429716
+# now: 1797163200
+# script-hash: bc66473402cc491a
+# end-St: 18/04
+# end-Dx: 16
+# end-Co: 15
+# end-In: 7
+# end-Wi: 9
+# end-Ch: 9
+# end-hp: 693
+# end-hpmax: 900
+# end-pw: 500
+# end-pwmax: 500
+# end-xl: 1
+# end-exp: 0
+# end-dlvl: 1
+# end-nutrition: 900
+# end-moves: 37
+# end-luck: 0
+# end-encumbrance: Unencumbered
+level begin dnum=0 dlevel=1 depth=1 ledger=1 cols=80 rows=21 nroom=0 flags={"noteleport":0,"hardfloor":0,"nommap":0,"shortsighted":0,"has_temple":0,"has_shop":0,"has_vault":0,"has_zoo":0,"has_court":0,"has_morgue":0,"has_beehive":0,"has_barracks":0,"has_swamp":0,"has_town":0,"sokoban_rules":0,"is_maze_lev":0,"is_cavernous_lev":0,"arboreal":0,"rndmongen":0,"deathdrops":1,"graveyard":0,"noautosearch":0,"fumaroles":0,"stormy":0,"temperature":0,"nfountains":0,"nsinks":0,"debug_mongen":0} special={"rogue":0,"water":0,"air":0,"fire":0,"earth":0,"astral":0,"stronghold":0,"knox":0,"medusa":0,"oracle":0,"valley":0,"sanctum":0,"wiz1":0,"bigroom":0,"juiblex":0,"mineend":0,"sokoban":0,"endgame":0,"hell":0,"quest":0,"mines":0,"wtower":0,"vtower":0,"invocation":0}
+level looks 97:100 98:99 99:97 100:98 146:147 147:146 148:149 149:148 160:161 161:162 162:160 166:169 168:170 169:166 170:168 171:172 172:171 174:194 175:174 176:187 177:183 178:200 179:199 180:192 182:175 183:184 184:196 185:176 186:178 187:180 188:185 189:188 190:198 192:182 193:189 194:190 195:186 196:197 197:195 198:193 199:177 200:179 201:209 202:201 203:210 204:202 205:211 206:203 207:204 208:207 209:205 210:206 211:208 297:313 298:320 299:307 300:316 301:321 302:305 303:314 304:306 305:308 306:304 307:300 308:315 309:319 310:301 311:310 313:318 314:309 315:298 316:311 317:299 318:302 319:303 320:317 321:297 323:325 324:349 325:359 326:360 327:335 328:355 329:326 330:346 331:351 332:334 333:344 334:357 335:323 336:340 337:361 338:333 339:354 340:338 341:336 342:363 343:332 344:348 345:341 346:330 347:362 348:345 349:329 350:343 351:331 352:337 353:328 354:327 355:358 356:350 357:353 358:352 359:356 360:347 361:342 362:339 363:324 366:391 367:370 368:385 369:383 370:400 371:392 372:375 373:395 374:378 375:372 376:367 378:398 379:390 380:374 381:388 382:368 383:396 384:381 385:402 386:376 387:403 388:384 389:380 390:389 391:379 392:373 393:397 394:393 395:401 396:369 397:404 398:405 399:406 400:371 401:394 402:366 403:387 404:386 405:382 406:399 410:413 411:423 412:420 413:436 414:429 415:422 416:412 417:432 418:424 419:417 420:427 421:426 422:414 423:434 424:416 425:415 426:431 427:430 428:410 429:435 430:419 431:421 432:411 433:418 434:433 435:437 436:428 437:425 446:443 448:443 457:445
+level row 0 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 1 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 2 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 3 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 4 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 5 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000008{8}3/20{68}00 roomno=00{80}
+level row 6 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 7 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 8 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 9 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 10 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 11 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 12 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 13 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 14 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 15 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 16 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 17 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 18 typ=20202P{77}20 flags=0O0800{68}0100{8}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 19 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 20 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level doors n=0
+level dest updest=[10,5,10,5,-1,-1,-1,-1] dndest=[10,5,10,5,-1,-1,-1,-1]
+level stair 70,18 up=1 ladder=0 to=7,5 traversed=0
+level floor
+level regions n=0 list=[]
+level timers n=0 list=[]
+sq 11 4 typ=25 flags=0 lit=1 trap={"ttyp":5,"seen":0,"once":0,"madeby_u":0,"dnum":-1,"dlevel":-1,"launch":[-1,-1]}
+sq 8 5 typ=25 flags=0 lit=1 trap={"ttyp":4,"seen":0,"once":0,"madeby_u":0,"dnum":-1,"dlevel":-1,"launch":[-1,-1],"tnote":6}
+sq 12 5 typ=25 flags=0 lit=1 trap={"ttyp":11,"seen":0,"once":0,"madeby_u":0,"dnum":-1,"dlevel":-1,"launch":[-1,-1],"conjoined":0}
+sq 11 6 typ=25 flags=0 lit=1 trap={"ttyp":18,"seen":0,"once":0,"madeby_u":0,"dnum":-1,"dlevel":-1,"launch":[-1,-1]}
+mon 57 mnum=44 species=44 cham=-1 x=12 y=7 mux=0 muy=0 mhp=4 mhpmax=4 m_lev=1 movement=0 mtame=0 mpeaceful=0 malign=4 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] meverseen=1 misc_worn_check=38 minvent=[{"o_id":64,"otyp":438,"quan":3,"spe":0,"corpsenm":-1,"owt":1,"known":1,"age":1},{"o_id":62,"otyp":91,"quan":1,"spe":0,"corpsenm":-1,"owt":40,"dknown":1,"age":1,"owornmask":4},{"o_id":61,"otyp":71,"quan":1,"spe":0,"corpsenm":-1,"owt":120,"age":1},{"o_id":60,"otyp":49,"quan":1,"spe":0,"corpsenm":-1,"owt":30,"age":1},{"o_id":59,"otyp":164,"quan":1,"spe":0,"corpsenm":-1,"owt":50,"dknown":1,"age":1,"owornmask":32},{"o_id":58,"otyp":141,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"dknown":1,"age":1,"owornmask":2}]
+mon 56 mnum=12 species=12 cham=-1 x=7 y=5 mux=0 muy=0 mhp=2 mhpmax=2 m_lev=0 movement=0 mtame=0 mpeaceful=0 malign=0 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] female=1 meverseen=1
+mon 54 mnum=322 species=322 cham=-1 x=12 y=3 mux=0 muy=0 mhp=4 mhpmax=4 m_lev=0 movement=0 mtame=0 mpeaceful=0 malign=0 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] meverseen=1
+mon 52 mnum=12 species=12 cham=-1 x=13 y=5 mux=0 muy=0 mhp=2 mhpmax=2 m_lev=0 movement=0 mtame=0 mpeaceful=0 malign=0 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] female=1 meverseen=1
+hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=22 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=66 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=0 ux0=23 uy0=13 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=500 uenmax=500 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 multi=0 mon_moving=0 int=7 wis=9 dex=16 con=15 cha=9 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[2,0,0,352321536],[23,0,0,100]] track={"cnt":0,"pnt":0,"sq":[]} pack=[]
+vitals 12 born=2 died=0 flags=0
+vitals 44 born=1 died=0 flags=0
+vitals 322 born=1 died=0 flags=0
+cmd key m
+cmd key s
+rng rnl(8)=2 @dosearch0 detect.c:2079
+rng rnl(8)=0 @dosearch0 detect.c:2079
+rng rn2(19)=1 @exercise attrib.c:509
+word trapname "entoptic phenomenon" @ find_trap(detect.c:1956)
+msg You find an entoptic phenomenon.
+rng rn2(12)=4 @mcalcmove mon.c:1164
+rng rn2(12)=5 @mcalcmove mon.c:1164
+rng rn2(12)=8 @mcalcmove mon.c:1164
+rng rn2(12)=2 @mcalcmove mon.c:1164
+rng rn2(70)=64 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(88)=9 @moveloop_core allmain.c:360
+sq 11 6 trap={"ttyp":18,"seen":1,"once":0,"madeby_u":0,"dnum":-1,"dlevel":-1,"launch":[-1,-1]}
+mon 57 movement=12
+mon 56 movement=12
+mon 52 movement=12
+hero moves=2 props=[[2,0,0,352321536],[23,0,0,99]] track={"cnt":1,"pnt":1,"sq":[[10,5]]}
+cmd key m
+cmd key s
+rng rnl(8)=6 @dosearch0 detect.c:2079
+rng rn2(5)=3 @distfleeck monmove.c:538
+word rndmonnam "baby gold dragon" code=- @ x_monnam(do_name.c:952)
+msg The baby gold dragon is caught in a spider web.
+rng rn2(5)=4 @distfleeck monmove.c:538
+rng rn2(5)=0 @distfleeck monmove.c:538
+word rndmonnam "baby bong worm" code=- @ x_monnam(do_name.c:952)
+msg A board beneath the baby bong worm squeaks an F sharp loudly.
+rng rn2(5)=1 @distfleeck monmove.c:538
+rng rn2(5)=1 @distfleeck monmove.c:538
+word rndmonnam "baby parable worm" code=- @ x_monnam(do_name.c:952)
+msg The baby parable worm falls into a pit!
+rng rnd(6)=4 @trapeffect_pit trap.c:2006
+word rndmonnam "hobgoblin" code=- @ x_monnam(do_name.c:952)
+msg The hobgoblin is killed!
+rng rn2(2)=0 @corpse_chance mon.c:3261
+rng rnd(2)=1 @next_ident mkobj.c:521
+rng rn2(3)=1 @rndmonst_adj makemon.c:1716
+rng rn2(4)=0 @rndmonst_adj makemon.c:1716
+rng rn2(5)=1 @rndmonst_adj makemon.c:1716
+rng rn2(7)=4 @rndmonst_adj makemon.c:1716
+rng rn2(8)=2 @rndmonst_adj makemon.c:1716
+rng rn2(11)=9 @rndmonst_adj makemon.c:1716
+rng rn2(15)=3 @rndmonst_adj makemon.c:1716
+rng rn2(16)=15 @rndmonst_adj makemon.c:1716
+rng rn2(21)=0 @rndmonst_adj makemon.c:1716
+rng rn2(2)=1 @mksobj mkobj.c:1222
+rng rnz(10)=39 @start_corpse_timeout mkobj.c:1413
+rng rn2(12)=8 @mcalcmove mon.c:1164
+rng rn2(12)=3 @mcalcmove mon.c:1164
+rng rn2(12)=1 @mcalcmove mon.c:1164
+rng rn2(70)=5 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(88)=43 @moveloop_core allmain.c:360
+sq 8 5 trap={"ttyp":4,"seen":1,"once":0,"madeby_u":0,"dnum":-1,"dlevel":-1,"launch":[-1,-1],"tnote":6}
+sq 12 5 trap={"ttyp":11,"seen":1,"once":0,"madeby_u":0,"dnum":-1,"dlevel":-1,"launch":[-1,-1],"conjoined":0} pile=[{"o_id":66,"otyp":265,"quan":1,"spe":1,"corpsenm":12,"owt":300,"known":1,"age":2,"timed":1,"timers":[[1,281]]}]
+level timers n=1 list=[{"kind":3,"func":1,"when":281,"o_id":66}]
+mon 57 x=11 y=6 mux=10 muy=5 movement=0 mtrack=[[12,7],[0,0],[0,0],[0,0]] mtrapped=1 mtrapseen=132104
+mon 56 x=8 mux=10 muy=5 mtrack=[[7,5],[0,0],[0,0],[0,0]] mtrapseen=8
+mon 54 movement=12
+mongone 52
+hero moves=3 ident=67 props=[[2,0,0,352321536],[23,0,0,98]] track={"cnt":2,"pnt":2,"sq":[[10,5],[10,5]]}
+vitals 12 born=2 died=1 flags=0
+cmd key m
+cmd key s
+rng rnl(8)=0 @dosearch0 detect.c:2079
+rng rn2(19)=1 @exercise attrib.c:509
+word trapname "slippery slope" @ find_trap(detect.c:1956)
+msg You find a slippery slope.
+rng rn2(5)=2 @distfleeck monmove.c:538
+rng rn2(32)=23 @m_move monmove.c:1963
+rng rn2(5)=2 @distfleeck monmove.c:538
+rng rn2(5)=2 @distfleeck monmove.c:538
+rng rn2(5)=2 @distfleeck monmove.c:538
+rng rn2(12)=8 @mcalcmove mon.c:1164
+rng rn2(12)=10 @mcalcmove mon.c:1164
+rng rn2(12)=1 @mcalcmove mon.c:1164
+rng rn2(70)=50 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(88)=48 @moveloop_core allmain.c:360
+sq 11 4 trap={"ttyp":5,"seen":1,"once":0,"madeby_u":0,"dnum":-1,"dlevel":-1,"launch":[-1,-1]}
+mon 57 mtrapseen=132120
+mon 56 x=9 mtrack=[[8,5],[7,5],[0,0],[0,0]]
+mon 54 x=11 y=4 mux=10 muy=5 mtrack=[[12,3],[0,0],[0,0],[0,0]] mtrapseen=16
+hero moves=4 props=[[2,0,0,352321536],[23,0,0,97]] track={"cnt":3,"pnt":3,"sq":[[10,5],[10,5],[10,5]]}
+cmd key m
+cmd key s
+rng rn2(5)=3 @distfleeck monmove.c:538
+rng rnd(20)=5 @mattacku mhitu.c:810
+rng d(1,2)=1 @hitmu mhitu.c:1191
+word rndmonnam "jackalope" code=- @ x_monnam(do_name.c:952)
+msg The jackalope bites!
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
+rng rn2(6)=5 @mhitm_knockback uhitm.c:5269
+rng rn2(5)=4 @distfleeck monmove.c:538
+rng rnd(20)=12 @mattacku mhitu.c:810
+rng d(1,2)=2 @hitmu mhitu.c:1191
+word rndmonnam "killer bunny" code=- @ x_monnam(do_name.c:952)
+msg The killer bunny bites!
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
+rng rn2(6)=3 @mhitm_knockback uhitm.c:5269
+rng rn2(12)=6 @mcalcmove mon.c:1164
+rng rn2(12)=6 @mcalcmove mon.c:1164
+rng rn2(12)=3 @mcalcmove mon.c:1164
+rng rn2(70)=35 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(100)=75 @regen_hp allmain.c:662
+rng rn2(2)=0 @exercise attrib.c:509
+rng rn2(88)=5 @moveloop_core allmain.c:360
+hero hp=897 moves=5 props=[[2,0,0,352321536],[23,0,0,96]] track={"cnt":4,"pnt":4,"sq":[[10,5],[10,5],[10,5],[10,5]]}
+cmd key m
+cmd key s
+rng rn2(5)=2 @distfleeck monmove.c:538
+rng rnd(20)=9 @mattacku mhitu.c:810
+rng d(1,2)=1 @hitmu mhitu.c:1191
+word rndmonnam "steam vortex" code=- @ x_monnam(do_name.c:952)
+msg The steam vortex bites!
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
+rng rn2(6)=4 @mhitm_knockback uhitm.c:5269
+rng rn2(5)=0 @distfleeck monmove.c:538
+rng rnd(20)=15 @mattacku mhitu.c:810
+rng d(1,2)=2 @hitmu mhitu.c:1191
+word rndmonnam "coyote" code=- @ x_monnam(do_name.c:952)
+msg The coyote bites!
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
+rng rn2(6)=1 @mhitm_knockback uhitm.c:5269
+rng rn2(12)=2 @mcalcmove mon.c:1164
+rng rn2(12)=10 @mcalcmove mon.c:1164
+rng rn2(12)=6 @mcalcmove mon.c:1164
+rng rn2(70)=15 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(100)=83 @regen_hp allmain.c:662
+rng rn2(88)=27 @moveloop_core allmain.c:360
+mon 57 movement=12
+mon 54 movement=0
+hero hp=894 moves=6 props=[[2,0,0,352321536],[23,0,0,95]] track={"cnt":5,"pnt":5,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key m
+cmd key s
+rng rn2(5)=2 @distfleeck monmove.c:538
+word rndmonnam "stuffed raccoon puppet" code=- @ x_monnam(do_name.c:952)
+msg The stuffed raccoon puppet wields a broad pick!
+rng rn2(5)=3 @distfleeck monmove.c:538
+rng rnd(20)=4 @mattacku mhitu.c:810
+rng d(1,2)=2 @hitmu mhitu.c:1191
+word rndmonnam "clay golem" code=- @ x_monnam(do_name.c:952)
+msg The clay golem bites!
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
+rng rn2(6)=0 @mhitm_knockback uhitm.c:5269
+rng rn2(12)=5 @mcalcmove mon.c:1164
+rng rn2(12)=11 @mcalcmove mon.c:1164
+rng rn2(12)=7 @mcalcmove mon.c:1164
+rng rn2(70)=8 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(100)=62 @regen_hp allmain.c:662
+rng rn2(88)=35 @moveloop_core allmain.c:360
+mon 57 weapon_check=1 mw=61 minvent=[{"o_id":64,"otyp":438,"quan":3,"spe":0,"corpsenm":-1,"owt":1,"known":1,"age":1},{"o_id":62,"otyp":91,"quan":1,"spe":0,"corpsenm":-1,"owt":40,"dknown":1,"age":1,"owornmask":4},{"o_id":61,"otyp":71,"quan":1,"spe":0,"corpsenm":-1,"owt":120,"age":1,"owornmask":256},{"o_id":60,"otyp":49,"quan":1,"spe":0,"corpsenm":-1,"owt":30,"age":1},{"o_id":59,"otyp":164,"quan":1,"spe":0,"corpsenm":-1,"owt":50,"dknown":1,"age":1,"owornmask":32},{"o_id":58,"otyp":141,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"dknown":1,"age":1,"owornmask":2}]
+hero hp=892 moves=7 props=[[2,0,0,352321536],[23,0,0,94]] track={"cnt":6,"pnt":6,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key m
+cmd key s
+rng rn2(5)=1 @distfleeck monmove.c:538
+word rndmonnam "genetic engineer" code=- @ x_monnam(do_name.c:952)
+rng rn2(4)=0 @pronoun_gender mondata.c:1200
+msg The genetic engineer swings his broad pick.
+rng rnd(20)=12 @mattacku mhitu.c:916
+rng d(1,8)=8 @hitmu mhitu.c:1191
+rng rnd(12)=12 @dmgval weapon.c:265
+word rndmonnam "winged gargoyle" code=- @ x_monnam(do_name.c:952)
+msg The winged gargoyle hits!
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
+rng rn2(6)=4 @mhitm_knockback uhitm.c:5269
+rng rn2(5)=1 @distfleeck monmove.c:538
+rng rnd(20)=16 @mattacku mhitu.c:810
+rng d(1,2)=1 @hitmu mhitu.c:1191
+word rndmonnam "fire vortex" code=- @ x_monnam(do_name.c:952)
+msg The fire vortex bites!
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
+rng rn2(6)=4 @mhitm_knockback uhitm.c:5269
+rng rn2(12)=11 @mcalcmove mon.c:1164
+rng rn2(12)=2 @mcalcmove mon.c:1164
+rng rn2(12)=7 @mcalcmove mon.c:1164
+rng rn2(70)=55 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(100)=82 @regen_hp allmain.c:662
+rng rn2(88)=27 @moveloop_core allmain.c:360
+mon 57 movement=0
+hero hp=871 moves=8 props=[[2,0,0,352321536],[23,0,0,93]] track={"cnt":7,"pnt":7,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key m
+cmd key s
+rng rn2(5)=2 @distfleeck monmove.c:538
+rng rnd(20)=14 @mattacku mhitu.c:810
+rng d(1,2)=2 @hitmu mhitu.c:1191
+word rndmonnam "imp" code=- @ x_monnam(do_name.c:952)
+msg The imp bites!
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
+rng rn2(6)=1 @mhitm_knockback uhitm.c:5269
+rng rn2(12)=5 @mcalcmove mon.c:1164
+rng rn2(12)=7 @mcalcmove mon.c:1164
+rng rn2(12)=8 @mcalcmove mon.c:1164
+rng rn2(70)=62 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(100)=11 @regen_hp allmain.c:662
+rng rn2(88)=20 @moveloop_core allmain.c:360
+mon 57 movement=12
+hero hp=870 moves=9 props=[[2,0,0,352321536],[23,0,0,92]] track={"cnt":8,"pnt":8,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key m
+cmd key s
+rng rn2(5)=3 @distfleeck monmove.c:538
+word rndmonnam "winter wolf cub" code=- @ x_monnam(do_name.c:952)
+rng rn2(4)=2 @pronoun_gender mondata.c:1200
+msg The winter wolf cub swings its broad pick.
+rng rnd(20)=17 @mattacku mhitu.c:916
+rng d(1,8)=7 @hitmu mhitu.c:1191
+rng rnd(12)=5 @dmgval weapon.c:265
+word rndmonnam "vampire lord" code=- @ x_monnam(do_name.c:952)
+msg The vampire lord hits!
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
+rng rn2(6)=1 @mhitm_knockback uhitm.c:5269
+rng rn2(5)=1 @distfleeck monmove.c:538
+rng rnd(20)=1 @mattacku mhitu.c:810
+rng d(1,2)=1 @hitmu mhitu.c:1191
+word rndmonnam "gnome king" code=- @ x_monnam(do_name.c:952)
+msg The gnome king bites!
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
+rng rn2(6)=0 @mhitm_knockback uhitm.c:5269
+rng rn2(12)=2 @mcalcmove mon.c:1164
+rng rn2(12)=5 @mcalcmove mon.c:1164
+rng rn2(12)=10 @mcalcmove mon.c:1164
+rng rn2(70)=18 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(100)=38 @regen_hp allmain.c:662
+rng rn2(19)=1 @exercise attrib.c:509
+rng rn2(2)=0 @exercise attrib.c:509
+rng rn2(88)=6 @moveloop_core allmain.c:360
+hero hp=857 moves=10 props=[[2,0,0,352321536],[23,0,0,91]] track={"cnt":9,"pnt":9,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key m
+cmd key s
+rng rn2(5)=3 @distfleeck monmove.c:538
+word rndmonnam "fog cloud" code=- @ x_monnam(do_name.c:952)
+rng rn2(4)=3 @pronoun_gender mondata.c:1200
+msg The fog cloud swings their broad pick.
+rng rnd(20)=5 @mattacku mhitu.c:916
+rng d(1,8)=7 @hitmu mhitu.c:1191
+rng rnd(12)=1 @dmgval weapon.c:265
+word rndmonnam "vampiric watermelon" code=- @ x_monnam(do_name.c:952)
+msg The vampiric watermelon hits!
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
+rng rn2(6)=4 @mhitm_knockback uhitm.c:5269
+rng rn2(5)=1 @distfleeck monmove.c:538
+rng rnd(20)=16 @mattacku mhitu.c:810
+rng d(1,2)=2 @hitmu mhitu.c:1191
+word rndmonnam "large cat" code=- @ x_monnam(do_name.c:952)
+msg The large cat bites!
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
+rng rn2(6)=4 @mhitm_knockback uhitm.c:5269
+rng rn2(12)=2 @mcalcmove mon.c:1164
+rng rn2(12)=5 @mcalcmove mon.c:1164
+rng rn2(12)=0 @mcalcmove mon.c:1164
+rng rn2(70)=22 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(100)=75 @regen_hp allmain.c:662
+rng rn2(88)=27 @moveloop_core allmain.c:360
+mon 54 movement=12
+hero hp=847 moves=11 props=[[2,0,0,352321536],[23,0,0,90]] track={"cnt":10,"pnt":10,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key m
+cmd key s
+rng rn2(5)=2 @distfleeck monmove.c:538
+word rndmonnam "gelatinous cube" code=- @ x_monnam(do_name.c:952)
+rng rn2(4)=2 @pronoun_gender mondata.c:1200
+msg The gelatinous cube swings its broad pick.
+rng rnd(20)=19 @mattacku mhitu.c:916
+word rndmonnam "lichen" code=- @ x_monnam(do_name.c:952)
+msg The lichen misses!
+rng rn2(5)=2 @distfleeck monmove.c:538
+rng rnd(20)=10 @mattacku mhitu.c:810
+rng d(1,2)=2 @hitmu mhitu.c:1191
+word rndmonnam "Sigmund" code=+ @ x_monnam(do_name.c:952)
+msg Sigmund bites!
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
+rng rn2(6)=2 @mhitm_knockback uhitm.c:5269
+rng rn2(5)=2 @distfleeck monmove.c:538
+rng rnd(20)=11 @mattacku mhitu.c:810
+rng d(1,2)=2 @hitmu mhitu.c:1191
+word rndmonnam "kobold zombie" code=- @ x_monnam(do_name.c:952)
+msg The kobold zombie bites!
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
+rng rn2(6)=3 @mhitm_knockback uhitm.c:5269
+rng rn2(12)=7 @mcalcmove mon.c:1164
+rng rn2(12)=2 @mcalcmove mon.c:1164
+rng rn2(12)=7 @mcalcmove mon.c:1164
+rng rn2(70)=54 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(100)=89 @regen_hp allmain.c:662
+rng rn2(88)=60 @moveloop_core allmain.c:360
+mon 57 movement=0
+mon 54 movement=0
+hero hp=843 moves=12 props=[[2,0,0,352321536],[23,0,0,89]] track={"cnt":11,"pnt":11,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key m
+cmd key s
+rng rn2(5)=1 @distfleeck monmove.c:538
+rng rnd(20)=16 @mattacku mhitu.c:810
+rng d(1,2)=2 @hitmu mhitu.c:1191
+word rndmonnam "brawny mold" code=- @ x_monnam(do_name.c:952)
+msg The brawny mold bites!
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
+rng rn2(6)=0 @mhitm_knockback uhitm.c:5269
+rng rn2(12)=9 @mcalcmove mon.c:1164
+rng rn2(12)=6 @mcalcmove mon.c:1164
+rng rn2(12)=4 @mcalcmove mon.c:1164
+rng rn2(70)=12 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(100)=24 @regen_hp allmain.c:662
+rng rn2(88)=4 @moveloop_core allmain.c:360
+mon 54 movement=12
+hero hp=841 moves=13 props=[[2,0,0,352321536],[23,0,0,88]] track={"cnt":12,"pnt":12,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key m
+cmd key s
+rng rn2(5)=2 @distfleeck monmove.c:538
+rng rnd(20)=11 @mattacku mhitu.c:810
+rng d(1,2)=2 @hitmu mhitu.c:1191
+word rndmonnam "sewer rat" code=- @ x_monnam(do_name.c:952)
+msg The sewer rat bites!
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
+rng rn2(6)=2 @mhitm_knockback uhitm.c:5269
+rng rn2(5)=1 @distfleeck monmove.c:538
+rng rnd(20)=12 @mattacku mhitu.c:810
+rng d(1,2)=1 @hitmu mhitu.c:1191
+word rndmonnam "rust monster" code=- @ x_monnam(do_name.c:952)
+msg The rust monster bites!
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
+rng rn2(6)=4 @mhitm_knockback uhitm.c:5269
+rng rn2(12)=8 @mcalcmove mon.c:1164
+rng rn2(12)=0 @mcalcmove mon.c:1164
+rng rn2(12)=7 @mcalcmove mon.c:1164
+rng rn2(70)=51 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(100)=0 @regen_hp allmain.c:662
+rng rn2(88)=21 @moveloop_core allmain.c:360
+mon 54 movement=0
+hero hp=839 moves=14 props=[[2,0,0,352321536],[23,0,0,87]] track={"cnt":13,"pnt":13,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key m
+cmd key s
+rng rn2(5)=0 @distfleeck monmove.c:538
+rng rnd(20)=19 @mattacku mhitu.c:810
+rng d(1,2)=2 @hitmu mhitu.c:1191
+word rndmonnam "corpulent porpoise" code=- @ x_monnam(do_name.c:952)
+msg The corpulent porpoise bites!
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
+rng rn2(6)=3 @mhitm_knockback uhitm.c:5269
+rng rn2(12)=5 @mcalcmove mon.c:1164
+rng rn2(12)=6 @mcalcmove mon.c:1164
+rng rn2(12)=0 @mcalcmove mon.c:1164
+rng rn2(70)=26 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(100)=81 @regen_hp allmain.c:662
+rng rn2(2)=1 @exercise attrib.c:509
+rng rn2(88)=59 @moveloop_core allmain.c:360
+rng rn2(31)=12 @moveloop_core allmain.c:415
+mon 57 movement=12
+mon 54 movement=12
+hero hp=837 moves=15 props=[[2,0,0,352321536],[23,0,0,86]] track={"cnt":14,"pnt":14,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key m
+cmd key s
+rng rn2(5)=1 @distfleeck monmove.c:538
+word rndmonnam "Domo-kun" code=+ @ x_monnam(do_name.c:952)
+rng rn2(4)=1 @pronoun_gender mondata.c:1200
+msg Domo-kun swings her broad pick.
+rng rnd(20)=11 @mattacku mhitu.c:916
+rng d(1,8)=4 @hitmu mhitu.c:1191
+rng rnd(12)=7 @dmgval weapon.c:265
+word rndmonnam "gelatinous cube" code=- @ x_monnam(do_name.c:952)
+msg The gelatinous cube hits!
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
+rng rn2(6)=4 @mhitm_knockback uhitm.c:5269
+rng rn2(5)=1 @distfleeck monmove.c:538
+rng rnd(20)=15 @mattacku mhitu.c:810
+rng d(1,2)=2 @hitmu mhitu.c:1191
+word rndmonnam "arch-pedant" code=- @ x_monnam(do_name.c:952)
+msg The arch-pedant bites!
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
+rng rn2(6)=4 @mhitm_knockback uhitm.c:5269
+rng rn2(5)=1 @distfleeck monmove.c:538
+rng rnd(20)=1 @mattacku mhitu.c:810
+rng d(1,2)=1 @hitmu mhitu.c:1191
+word rndmonnam "hezrou" code=- @ x_monnam(do_name.c:952)
+msg The hezrou bites!
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
+rng rn2(6)=4 @mhitm_knockback uhitm.c:5269
+rng rn2(12)=11 @mcalcmove mon.c:1164
+rng rn2(12)=1 @mcalcmove mon.c:1164
+rng rn2(12)=9 @mcalcmove mon.c:1164
+rng rn2(70)=59 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(100)=95 @regen_hp allmain.c:662
+rng rn2(88)=9 @moveloop_core allmain.c:360
+mon 57 movement=0
+mon 54 movement=0
+hero hp=823 moves=16 props=[[2,0,0,352321536],[23,0,0,85]] track={"cnt":15,"pnt":15,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key m
+cmd key s
+rng rn2(5)=4 @distfleeck monmove.c:538
+rng rnd(20)=2 @mattacku mhitu.c:810
+rng d(1,2)=1 @hitmu mhitu.c:1191
+word rndmonnam "erinys" code=- @ x_monnam(do_name.c:952)
+msg The erinys bites!
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
+rng rn2(6)=4 @mhitm_knockback uhitm.c:5269
+rng rn2(12)=1 @mcalcmove mon.c:1164
+rng rn2(12)=10 @mcalcmove mon.c:1164
+rng rn2(12)=0 @mcalcmove mon.c:1164
+rng rn2(70)=26 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(100)=7 @regen_hp allmain.c:662
+rng rn2(88)=5 @moveloop_core allmain.c:360
+mon 57 movement=12
+mon 54 movement=12
+hero moves=17 props=[[2,0,0,352321536],[23,0,0,84]] track={"cnt":16,"pnt":16,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key m
+cmd key s
+rng rn2(5)=3 @distfleeck monmove.c:538
+word rndmonnam "horned devil" code=- @ x_monnam(do_name.c:952)
+rng rn2(4)=0 @pronoun_gender mondata.c:1200
+msg The horned devil swings his broad pick.
+rng rnd(20)=8 @mattacku mhitu.c:916
+rng d(1,8)=6 @hitmu mhitu.c:1191
+rng rnd(12)=3 @dmgval weapon.c:265
+word rndmonnam "erinys" code=- @ x_monnam(do_name.c:952)
+msg The erinys hits!
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
+rng rn2(6)=0 @mhitm_knockback uhitm.c:5269
+rng rn2(5)=2 @distfleeck monmove.c:538
+rng rnd(20)=8 @mattacku mhitu.c:810
+rng d(1,2)=2 @hitmu mhitu.c:1191
+word rndmonnam "ice troll" code=- @ x_monnam(do_name.c:952)
+msg The ice troll bites!
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
+rng rn2(6)=3 @mhitm_knockback uhitm.c:5269
+rng rn2(5)=0 @distfleeck monmove.c:538
+rng rnd(20)=9 @mattacku mhitu.c:810
+rng d(1,2)=2 @hitmu mhitu.c:1191
+word rndmonnam "frosted giant" code=- @ x_monnam(do_name.c:952)
+msg The frosted giant bites!
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
+rng rn2(6)=2 @mhitm_knockback uhitm.c:5269
+rng rn2(12)=9 @mcalcmove mon.c:1164
+rng rn2(12)=7 @mcalcmove mon.c:1164
+rng rn2(12)=6 @mcalcmove mon.c:1164
+rng rn2(70)=34 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(100)=50 @regen_hp allmain.c:662
+rng rn2(88)=86 @moveloop_core allmain.c:360
+mon 57 movement=0
+mon 54 movement=0
+hero hp=810 moves=18 props=[[2,0,0,352321536],[23,0,0,83]] track={"cnt":17,"pnt":17,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key m
+cmd key s
+rng rn2(5)=2 @distfleeck monmove.c:538
+rng rnd(20)=18 @mattacku mhitu.c:810
+rng d(1,2)=1 @hitmu mhitu.c:1191
+word rndmonnam "blue jelly" code=- @ x_monnam(do_name.c:952)
+msg The blue jelly bites!
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
+rng rn2(6)=5 @mhitm_knockback uhitm.c:5269
+rng rn2(12)=3 @mcalcmove mon.c:1164
+rng rn2(12)=1 @mcalcmove mon.c:1164
+rng rn2(12)=10 @mcalcmove mon.c:1164
+rng rn2(70)=10 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(100)=36 @regen_hp allmain.c:662
+rng rn2(88)=70 @moveloop_core allmain.c:360
+mon 57 movement=12
+hero hp=809 moves=19 props=[[2,0,0,352321536],[23,0,0,82]] track={"cnt":18,"pnt":18,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key m
+cmd key s
+rng rn2(5)=3 @distfleeck monmove.c:538
+word rndmonnam "Angel" code=- @ x_monnam(do_name.c:952)
+rng rn2(4)=3 @pronoun_gender mondata.c:1200
+msg The Angel swings their broad pick.
+rng rnd(20)=12 @mattacku mhitu.c:916
+rng d(1,8)=2 @hitmu mhitu.c:1191
+rng rnd(12)=5 @dmgval weapon.c:265
+word rndmonnam "barbed devil" code=- @ x_monnam(do_name.c:952)
+msg The barbed devil hits!
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
+rng rn2(6)=4 @mhitm_knockback uhitm.c:5269
+rng rn2(5)=0 @distfleeck monmove.c:538
+rng rnd(20)=18 @mattacku mhitu.c:810
+rng d(1,2)=2 @hitmu mhitu.c:1191
+word rndmonnam "horse" code=- @ x_monnam(do_name.c:952)
+msg The horse bites!
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
+rng rn2(6)=3 @mhitm_knockback uhitm.c:5269
+rng rn2(12)=3 @mcalcmove mon.c:1164
+rng rn2(12)=6 @mcalcmove mon.c:1164
+rng rn2(12)=0 @mcalcmove mon.c:1164
+rng rn2(70)=26 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(100)=90 @regen_hp allmain.c:662
+rng rn2(19)=8 @exercise attrib.c:509
+rng rn2(2)=1 @exercise attrib.c:509
+rng rn2(88)=0 @moveloop_core allmain.c:360
+rng rnd(3)=3 @moveloop_core allmain.c:361
+mon 54 movement=12
+hero hp=800 moves=20 props=[[2,0,0,352321536],[23,0,0,81]] track={"cnt":19,"pnt":19,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key m
+cmd key s
+rng rn2(5)=3 @distfleeck monmove.c:538
+word rndmonnam "baby gold dragon" code=- @ x_monnam(do_name.c:952)
+rng rn2(4)=0 @pronoun_gender mondata.c:1200
+msg The baby gold dragon swings his broad pick.
+rng rnd(20)=14 @mattacku mhitu.c:916
+rng d(1,8)=6 @hitmu mhitu.c:1191
+rng rnd(12)=8 @dmgval weapon.c:265
+word rndmonnam "teenage mutant ninja turtle" code=- @ x_monnam(do_name.c:952)
+msg The teenage mutant ninja turtle hits!
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
+rng rn2(6)=0 @mhitm_knockback uhitm.c:5269
+rng rn2(5)=0 @distfleeck monmove.c:538
+rng rnd(20)=10 @mattacku mhitu.c:810
+rng d(1,2)=2 @hitmu mhitu.c:1191
+word rndmonnam "kobold" code=- @ x_monnam(do_name.c:952)
+msg The kobold bites!
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
+rng rn2(6)=2 @mhitm_knockback uhitm.c:5269
+rng rn2(5)=3 @distfleeck monmove.c:538
+rng rnd(20)=2 @mattacku mhitu.c:810
+rng d(1,2)=1 @hitmu mhitu.c:1191
+word rndmonnam "aquator" code=- @ x_monnam(do_name.c:952)
+msg The aquator bites!
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
+rng rn2(6)=3 @mhitm_knockback uhitm.c:5269
+rng rn2(12)=1 @mcalcmove mon.c:1164
+rng rn2(12)=11 @mcalcmove mon.c:1164
+rng rn2(12)=8 @mcalcmove mon.c:1164
+rng rn2(70)=59 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(100)=77 @regen_hp allmain.c:662
+rng rn2(88)=55 @moveloop_core allmain.c:360
+mon 54 movement=0
+hero hp=783 moves=21 props=[[2,0,0,352321536],[23,0,0,80]] track={"cnt":20,"pnt":20,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key m
+cmd key s
+rng rn2(5)=4 @distfleeck monmove.c:538
+word rndmonnam "doppelganger" code=- @ x_monnam(do_name.c:952)
+rng rn2(4)=2 @pronoun_gender mondata.c:1200
+msg The doppelganger swings its broad pick.
+rng rnd(20)=5 @mattacku mhitu.c:916
+rng d(1,8)=7 @hitmu mhitu.c:1191
+rng rnd(12)=7 @dmgval weapon.c:265
+word rndmonnam "netsplit" code=- @ x_monnam(do_name.c:952)
+msg The netsplit hits!
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
+rng rn2(6)=0 @mhitm_knockback uhitm.c:5269
+rng rn2(5)=3 @distfleeck monmove.c:538
+rng rnd(20)=18 @mattacku mhitu.c:810
+rng d(1,2)=1 @hitmu mhitu.c:1191
+word rndmonnam "snake" code=- @ x_monnam(do_name.c:952)
+msg The snake bites!
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
+rng rn2(6)=1 @mhitm_knockback uhitm.c:5269
+rng rn2(12)=2 @mcalcmove mon.c:1164
+rng rn2(12)=6 @mcalcmove mon.c:1164
+rng rn2(12)=6 @mcalcmove mon.c:1164
+rng rn2(70)=44 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(100)=7 @regen_hp allmain.c:662
+rng rn2(88)=87 @moveloop_core allmain.c:360
+hero hp=769 moves=22 props=[[2,0,0,352321536],[23,0,0,79]] track={"cnt":21,"pnt":21,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key m
+cmd key s
+rng rn2(5)=3 @distfleeck monmove.c:538
+word rndmonnam "dog" code=- @ x_monnam(do_name.c:952)
+rng rn2(4)=1 @pronoun_gender mondata.c:1200
+msg The dog swings her broad pick.
+rng rnd(20)=8 @mattacku mhitu.c:916
+rng d(1,8)=3 @hitmu mhitu.c:1191
+rng rnd(12)=3 @dmgval weapon.c:265
+word rndmonnam "ogre" code=- @ x_monnam(do_name.c:952)
+msg The ogre hits!
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
+rng rn2(6)=0 @mhitm_knockback uhitm.c:5269
+rng rn2(5)=1 @distfleeck monmove.c:538
+rng rnd(20)=5 @mattacku mhitu.c:810
+rng d(1,2)=2 @hitmu mhitu.c:1191
+word rndmonnam "sergeant" code=- @ x_monnam(do_name.c:952)
+msg The sergeant bites!
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
+rng rn2(6)=1 @mhitm_knockback uhitm.c:5269
+rng rn2(12)=0 @mcalcmove mon.c:1164
+rng rn2(12)=8 @mcalcmove mon.c:1164
+rng rn2(12)=0 @mcalcmove mon.c:1164
+rng rn2(70)=45 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(100)=96 @regen_hp allmain.c:662
+rng rn2(88)=71 @moveloop_core allmain.c:360
+mon 54 movement=12
+hero hp=761 moves=23 props=[[2,0,0,352321536],[23,0,0,78]] track={"cnt":22,"pnt":22,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key m
+cmd key s
+rng rn2(5)=1 @distfleeck monmove.c:538
+word rndmonnam "antagonistic undecagonstring" code=- @ x_monnam(do_name.c:952)
+rng rn2(4)=0 @pronoun_gender mondata.c:1200
+msg The antagonistic undecagonstring swings his broad pick.
+rng rnd(20)=12 @mattacku mhitu.c:916
+rng d(1,8)=7 @hitmu mhitu.c:1191
+rng rnd(12)=4 @dmgval weapon.c:265
+word rndmonnam "baby long worm" code=- @ x_monnam(do_name.c:952)
+msg The baby long worm hits!
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
+rng rn2(6)=3 @mhitm_knockback uhitm.c:5269
+rng rn2(5)=0 @distfleeck monmove.c:538
+rng rnd(20)=11 @mattacku mhitu.c:810
+rng d(1,2)=2 @hitmu mhitu.c:1191
+word rndmonnam "black naga hatchling" code=- @ x_monnam(do_name.c:952)
+msg The black naga hatchling bites!
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
+rng rn2(6)=1 @mhitm_knockback uhitm.c:5269
+rng rn2(5)=0 @distfleeck monmove.c:538
+rng rnd(20)=15 @mattacku mhitu.c:810
+rng d(1,2)=1 @hitmu mhitu.c:1191
+word rndmonnam "chameleon" code=- @ x_monnam(do_name.c:952)
+msg The chameleon bites!
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
+rng rn2(6)=5 @mhitm_knockback uhitm.c:5269
+rng rn2(12)=11 @mcalcmove mon.c:1164
+rng rn2(12)=1 @mcalcmove mon.c:1164
+rng rn2(12)=4 @mcalcmove mon.c:1164
+rng rn2(70)=27 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(100)=75 @regen_hp allmain.c:662
+rng rn2(88)=34 @moveloop_core allmain.c:360
+mon 57 movement=0
+hero hp=747 moves=24 props=[[2,0,0,352321536],[23,0,0,77]] track={"cnt":23,"pnt":23,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key m
+cmd key s
+rng rn2(5)=4 @distfleeck monmove.c:538
+rng rnd(20)=3 @mattacku mhitu.c:810
+rng d(1,2)=2 @hitmu mhitu.c:1191
+word rndmonnam "umbrella hulk" code=- @ x_monnam(do_name.c:952)
+msg The umbrella hulk bites!
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
+rng rn2(6)=4 @mhitm_knockback uhitm.c:5269
+rng rn2(5)=0 @distfleeck monmove.c:538
+rng rnd(20)=20 @mattacku mhitu.c:810
+word rndmonnam "jaguar" code=- @ x_monnam(do_name.c:952)
+msg The jaguar just misses!
+rng rn2(12)=1 @mcalcmove mon.c:1164
+rng rn2(12)=9 @mcalcmove mon.c:1164
+rng rn2(12)=0 @mcalcmove mon.c:1164
+rng rn2(70)=23 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(100)=98 @regen_hp allmain.c:662
+rng rn2(2)=0 @exercise attrib.c:509
+rng rn2(88)=78 @moveloop_core allmain.c:360
+mon 57 movement=12
+hero hp=745 moves=25 props=[[2,0,0,352321536],[23,0,0,76]] track={"cnt":24,"pnt":24,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key m
+cmd key s
+rng rn2(5)=2 @distfleeck monmove.c:538
+word rndmonnam "incubus" code=- @ x_monnam(do_name.c:952)
+rng rn2(4)=1 @pronoun_gender mondata.c:1200
+msg The incubus swings her broad pick.
+rng rnd(20)=20 @mattacku mhitu.c:916
+word rndmonnam "fire elemental" code=- @ x_monnam(do_name.c:952)
+msg The fire elemental misses!
+rng rn2(5)=3 @distfleeck monmove.c:538
+rng rnd(20)=13 @mattacku mhitu.c:810
+rng d(1,2)=1 @hitmu mhitu.c:1191
+word rndmonnam "green mold" code=- @ x_monnam(do_name.c:952)
+msg The green mold bites!
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
+rng rn2(6)=5 @mhitm_knockback uhitm.c:5269
+rng rn2(5)=0 @distfleeck monmove.c:538
+rng rnd(20)=17 @mattacku mhitu.c:810
+rng d(1,2)=1 @hitmu mhitu.c:1191
+word rndmonnam "grant beetle" code=- @ x_monnam(do_name.c:952)
+msg The grant beetle bites!
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
+rng rn2(6)=2 @mhitm_knockback uhitm.c:5269
+rng rn2(12)=9 @mcalcmove mon.c:1164
+rng rn2(12)=0 @mcalcmove mon.c:1164
+rng rn2(12)=7 @mcalcmove mon.c:1164
+rng rn2(70)=16 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(100)=18 @regen_hp allmain.c:662
+rng rn2(88)=59 @moveloop_core allmain.c:360
+mon 57 movement=0
+mon 54 movement=0
+hero hp=743 moves=26 props=[[2,0,0,352321536],[23,0,0,75]] track={"cnt":25,"pnt":25,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key m
+cmd key s
+rng rn2(5)=4 @distfleeck monmove.c:538
+rng rnd(20)=7 @mattacku mhitu.c:810
+rng d(1,2)=2 @hitmu mhitu.c:1191
+word rndmonnam "hill giant" code=- @ x_monnam(do_name.c:952)
+msg The hill giant bites!
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
+rng rn2(6)=4 @mhitm_knockback uhitm.c:5269
+rng rn2(12)=4 @mcalcmove mon.c:1164
+rng rn2(12)=9 @mcalcmove mon.c:1164
+rng rn2(12)=9 @mcalcmove mon.c:1164
+rng rn2(70)=36 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(100)=92 @regen_hp allmain.c:662
+rng rn2(88)=68 @moveloop_core allmain.c:360
+mon 57 movement=12
+hero hp=741 moves=27 props=[[2,0,0,352321536],[23,0,0,74]] track={"cnt":26,"pnt":26,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key m
+cmd key s
+rng rn2(5)=4 @distfleeck monmove.c:538
+word rndmonnam "dingo" code=- @ x_monnam(do_name.c:952)
+rng rn2(4)=1 @pronoun_gender mondata.c:1200
+msg The dingo swings her broad pick.
+rng rnd(20)=18 @mattacku mhitu.c:916
+word rndmonnam "gloating eye" code=- @ x_monnam(do_name.c:952)
+msg The gloating eye just misses!
+rng rn2(5)=4 @distfleeck monmove.c:538
+rng rnd(20)=14 @mattacku mhitu.c:810
+rng d(1,2)=2 @hitmu mhitu.c:1191
+word rndmonnam "dwarf" code=- @ x_monnam(do_name.c:952)
+msg The dwarf bites!
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
+rng rn2(6)=4 @mhitm_knockback uhitm.c:5269
+rng rn2(12)=0 @mcalcmove mon.c:1164
+rng rn2(12)=5 @mcalcmove mon.c:1164
+rng rn2(12)=3 @mcalcmove mon.c:1164
+rng rn2(70)=21 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(100)=88 @regen_hp allmain.c:662
+rng rn2(88)=36 @moveloop_core allmain.c:360
+mon 54 movement=12
+hero hp=739 moves=28 props=[[2,0,0,352321536],[23,0,0,73]] track={"cnt":27,"pnt":27,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key m
+cmd key s
+rng rn2(5)=4 @distfleeck monmove.c:538
+word rndmonnam "captain" code=- @ x_monnam(do_name.c:952)
+rng rn2(4)=2 @pronoun_gender mondata.c:1200
+msg The captain swings its broad pick.
+rng rnd(20)=19 @mattacku mhitu.c:916
+word rndmonnam "Luggage" code=- @ x_monnam(do_name.c:952)
+msg The Luggage misses!
+rng rn2(5)=1 @distfleeck monmove.c:538
+rng rnd(20)=11 @mattacku mhitu.c:810
+rng d(1,2)=1 @hitmu mhitu.c:1191
+word rndmonnam "umbrella hulk" code=- @ x_monnam(do_name.c:952)
+msg The umbrella hulk bites!
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
+rng rn2(6)=0 @mhitm_knockback uhitm.c:5269
+rng rn2(5)=3 @distfleeck monmove.c:538
+rng rnd(20)=15 @mattacku mhitu.c:810
+rng d(1,2)=1 @hitmu mhitu.c:1191
+word rndmonnam "pit fiend" code=- @ x_monnam(do_name.c:952)
+msg The pit fiend bites!
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
+rng rn2(6)=1 @mhitm_knockback uhitm.c:5269
+rng rn2(12)=5 @mcalcmove mon.c:1164
+rng rn2(12)=9 @mcalcmove mon.c:1164
+rng rn2(12)=11 @mcalcmove mon.c:1164
+rng rn2(70)=34 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(100)=84 @regen_hp allmain.c:662
+rng rn2(88)=44 @moveloop_core allmain.c:360
+mon 54 movement=0
+hero hp=737 moves=29 props=[[2,0,0,352321536],[23,0,0,72]] track={"cnt":28,"pnt":28,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key m
+cmd key s
+rng rn2(5)=2 @distfleeck monmove.c:538
+word rndmonnam "dog" code=- @ x_monnam(do_name.c:952)
+rng rn2(4)=2 @pronoun_gender mondata.c:1200
+msg The dog swings its broad pick.
+rng rnd(20)=13 @mattacku mhitu.c:916
+rng d(1,8)=7 @hitmu mhitu.c:1191
+rng rnd(12)=1 @dmgval weapon.c:265
+word rndmonnam "Archon" code=- @ x_monnam(do_name.c:952)
+msg The Archon hits!
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
+rng rn2(6)=3 @mhitm_knockback uhitm.c:5269
+rng rn2(5)=4 @distfleeck monmove.c:538
+rng rnd(20)=7 @mattacku mhitu.c:810
+rng d(1,2)=2 @hitmu mhitu.c:1191
+word rndmonnam "kobold lord" code=- @ x_monnam(do_name.c:952)
+msg The kobold lord bites!
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
+rng rn2(6)=2 @mhitm_knockback uhitm.c:5269
+rng rn2(12)=10 @mcalcmove mon.c:1164
+rng rn2(12)=3 @mcalcmove mon.c:1164
+rng rn2(12)=2 @mcalcmove mon.c:1164
+rng rn2(70)=46 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(100)=15 @regen_hp allmain.c:662
+rng rn2(19)=15 @exercise attrib.c:509
+rng rn2(2)=1 @exercise attrib.c:509
+rng rn2(88)=34 @moveloop_core allmain.c:360
+mon 57 movement=0
+mon 54 movement=12
+hero hp=728 moves=30 props=[[2,0,0,352321536],[23,0,0,71]] track={"cnt":29,"pnt":29,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key m
+cmd key s
+rng rn2(5)=0 @distfleeck monmove.c:538
+rng rnd(20)=10 @mattacku mhitu.c:810
+rng d(1,2)=2 @hitmu mhitu.c:1191
+word rndmonnam "hearse" code=- @ x_monnam(do_name.c:952)
+msg The hearse bites!
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
+rng rn2(6)=1 @mhitm_knockback uhitm.c:5269
+rng rn2(5)=2 @distfleeck monmove.c:538
+rng rnd(20)=16 @mattacku mhitu.c:810
+rng d(1,2)=2 @hitmu mhitu.c:1191
+word rndmonnam "green dragon" code=- @ x_monnam(do_name.c:952)
+msg The green dragon bites!
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
+rng rn2(6)=3 @mhitm_knockback uhitm.c:5269
+rng rn2(12)=0 @mcalcmove mon.c:1164
+rng rn2(12)=3 @mcalcmove mon.c:1164
+rng rn2(12)=3 @mcalcmove mon.c:1164
+rng rn2(70)=59 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(100)=16 @regen_hp allmain.c:662
+rng rn2(88)=9 @moveloop_core allmain.c:360
+mon 57 movement=12
+hero hp=724 moves=31 props=[[2,0,0,352321536],[23,0,0,70]] track={"cnt":30,"pnt":30,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key m
+cmd key s
+rng rn2(5)=2 @distfleeck monmove.c:538
+word rndmonnam "leocrotta" code=- @ x_monnam(do_name.c:952)
+rng rn2(4)=0 @pronoun_gender mondata.c:1200
+msg The leocrotta swings his broad pick.
+rng rnd(20)=1 @mattacku mhitu.c:916
+rng d(1,8)=3 @hitmu mhitu.c:1191
+rng rnd(12)=2 @dmgval weapon.c:265
+word rndmonnam "iron piercer" code=- @ x_monnam(do_name.c:952)
+msg The iron piercer hits!
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
+rng rn2(6)=2 @mhitm_knockback uhitm.c:5269
+rng rn2(5)=2 @distfleeck monmove.c:538
+rng rnd(20)=20 @mattacku mhitu.c:810
+word rndmonnam "pyrolisk" code=- @ x_monnam(do_name.c:952)
+msg The pyrolisk just misses!
+rng rn2(5)=4 @distfleeck monmove.c:538
+rng rnd(20)=3 @mattacku mhitu.c:810
+rng d(1,2)=2 @hitmu mhitu.c:1191
+word rndmonnam "mimmoth" code=- @ x_monnam(do_name.c:952)
+msg The mimmoth bites!
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
+rng rn2(6)=0 @mhitm_knockback uhitm.c:5269
+rng rn2(12)=9 @mcalcmove mon.c:1164
+rng rn2(12)=10 @mcalcmove mon.c:1164
+rng rn2(12)=1 @mcalcmove mon.c:1164
+rng rn2(70)=24 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(100)=90 @regen_hp allmain.c:662
+rng rn2(88)=75 @moveloop_core allmain.c:360
+mon 57 movement=0
+hero hp=717 moves=32 props=[[2,0,0,352321536],[23,0,0,69]] track={"cnt":31,"pnt":31,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key m
+cmd key s
+rng rn2(5)=3 @distfleeck monmove.c:538
+rng rnd(20)=7 @mattacku mhitu.c:810
+rng d(1,2)=2 @hitmu mhitu.c:1191
+word rndmonnam "newt" code=- @ x_monnam(do_name.c:952)
+msg The newt bites!
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
+rng rn2(6)=3 @mhitm_knockback uhitm.c:5269
+rng rn2(5)=4 @distfleeck monmove.c:538
+rng rnd(20)=7 @mattacku mhitu.c:810
+rng d(1,2)=2 @hitmu mhitu.c:1191
+word rndmonnam "glossy golem" code=- @ x_monnam(do_name.c:952)
+msg The glossy golem bites!
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
+rng rn2(6)=0 @mhitm_knockback uhitm.c:5269
+rng rn2(12)=2 @mcalcmove mon.c:1164
+rng rn2(12)=6 @mcalcmove mon.c:1164
+rng rn2(12)=1 @mcalcmove mon.c:1164
+rng rn2(70)=52 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(100)=49 @regen_hp allmain.c:662
+rng rn2(88)=61 @moveloop_core allmain.c:360
+mon 57 movement=12
+hero hp=713 moves=33 props=[[2,0,0,352321536],[23,0,0,68]] track={"cnt":32,"pnt":32,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key m
+cmd key s
+rng rn2(5)=4 @distfleeck monmove.c:538
+word rndmonnam "nyan cat" code=- @ x_monnam(do_name.c:952)
+rng rn2(4)=0 @pronoun_gender mondata.c:1200
+msg The nyan cat swings his broad pick.
+rng rnd(20)=14 @mattacku mhitu.c:916
+rng d(1,8)=6 @hitmu mhitu.c:1191
+rng rnd(12)=7 @dmgval weapon.c:265
+word rndmonnam "doppelganger" code=- @ x_monnam(do_name.c:952)
+msg The doppelganger hits!
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
+rng rn2(6)=3 @mhitm_knockback uhitm.c:5269
+rng rn2(5)=2 @distfleeck monmove.c:538
+rng rnd(20)=11 @mattacku mhitu.c:810
+rng d(1,2)=1 @hitmu mhitu.c:1191
+word rndmonnam "horned devil" code=- @ x_monnam(do_name.c:952)
+msg The horned devil bites!
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
+rng rn2(6)=3 @mhitm_knockback uhitm.c:5269
+rng rn2(5)=3 @distfleeck monmove.c:538
+rng rnd(20)=17 @mattacku mhitu.c:810
+rng d(1,2)=2 @hitmu mhitu.c:1191
+word rndmonnam "Semigorgon" code=_ @ x_monnam(do_name.c:952)
+msg The Semigorgon bites!
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
+rng rn2(6)=2 @mhitm_knockback uhitm.c:5269
+rng rn2(12)=7 @mcalcmove mon.c:1164
+rng rn2(12)=11 @mcalcmove mon.c:1164
+rng rn2(12)=7 @mcalcmove mon.c:1164
+rng rn2(70)=34 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(100)=2 @regen_hp allmain.c:662
+rng rn2(88)=69 @moveloop_core allmain.c:360
+mon 57 movement=0
+mon 54 movement=0
+hero hp=698 moves=34 props=[[2,0,0,352321536],[23,0,0,67]] track={"cnt":33,"pnt":33,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key m
+cmd key s
+rng rn2(5)=0 @distfleeck monmove.c:538
+rng rnd(20)=11 @mattacku mhitu.c:810
+rng d(1,2)=2 @hitmu mhitu.c:1191
+word rndmonnam "Ravenous Bugblatter Beast of Traal" code=- @ x_monnam(do_name.c:952)
+msg The Ravenous Bugblatter Beast of Traal bites!
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
+rng rn2(6)=3 @mhitm_knockback uhitm.c:5269
+rng rn2(12)=11 @mcalcmove mon.c:1164
+rng rn2(12)=4 @mcalcmove mon.c:1164
+rng rn2(12)=6 @mcalcmove mon.c:1164
+rng rn2(70)=60 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(100)=95 @regen_hp allmain.c:662
+rng rn2(2)=0 @exercise attrib.c:509
+rng rn2(88)=83 @moveloop_core allmain.c:360
+hero hp=696 moves=35 props=[[2,0,0,352321536],[23,0,0,66]] track={"cnt":34,"pnt":34,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key m
+cmd key s
+rng rn2(5)=0 @distfleeck monmove.c:538
+rng rnd(20)=4 @mattacku mhitu.c:810
+rng d(1,2)=1 @hitmu mhitu.c:1191
+word rndmonnam "nalfeshnee" code=- @ x_monnam(do_name.c:952)
+msg The nalfeshnee bites!
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
+rng rn2(6)=1 @mhitm_knockback uhitm.c:5269
+rng rn2(12)=6 @mcalcmove mon.c:1164
+rng rn2(12)=8 @mcalcmove mon.c:1164
+rng rn2(12)=4 @mcalcmove mon.c:1164
+rng rn2(70)=43 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(100)=53 @regen_hp allmain.c:662
+rng rn2(88)=70 @moveloop_core allmain.c:360
+mon 54 movement=12
+hero hp=695 moves=36 props=[[2,0,0,352321536],[23,0,0,65]] track={"cnt":35,"pnt":35,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key m
+cmd key s
+rng rn2(5)=1 @distfleeck monmove.c:538
+rng rnd(20)=15 @mattacku mhitu.c:810
+rng d(1,2)=2 @hitmu mhitu.c:1191
+word rndmonnam "ghoul" code=- @ x_monnam(do_name.c:952)
+msg The ghoul bites!
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
+rng rn2(6)=5 @mhitm_knockback uhitm.c:5269
+rng rn2(5)=3 @distfleeck monmove.c:538
+rng rnd(20)=13 @mattacku mhitu.c:810
+rng d(1,2)=1 @hitmu mhitu.c:1191
+word rndmonnam "white unicorn" code=- @ x_monnam(do_name.c:952)
+msg The white unicorn bites!
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
+rng rn2(6)=5 @mhitm_knockback uhitm.c:5269
+rng rn2(12)=7 @mcalcmove mon.c:1164
+rng rn2(12)=6 @mcalcmove mon.c:1164
+rng rn2(12)=2 @mcalcmove mon.c:1164
+rng rn2(70)=45 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(100)=2 @regen_hp allmain.c:662
+rng rn2(88)=76 @moveloop_core allmain.c:360
+hero hp=693 moves=37 props=[[2,0,0,352321536],[23,0,0,64]] track={"cnt":36,"pnt":36,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}

@@ -171,7 +171,7 @@ impl SimulationWorld {
             actor: self.player_id,
             item: wep,
         });
-        if was_twoweap && !self.worn().twoweap() {
+        if self.options.verbose && was_twoweap && !self.worn().twoweap() {
             if let Some(uwep) = self.uwep().and_then(|id| self.weapon_obj(id)) {
                 let can = !twoweapok(&uwep) || uwep.bimanual;
                 say(events, Messages::no_longer_twoweap(can, self.locale));
@@ -255,8 +255,8 @@ impl SimulationWorld {
         let line = if !self.deaf() && !mute {
             Messages::be_careful_with_my(&who, name.obj(), self.locale)
         } else {
-            let view = self.monster_view(shkp);
-            Messages::apprehensive_about_wielding(&who, &view, name.obj(), self.locale)
+            let his = self.pronoun_sex(shkp);
+            Messages::apprehensive_about_wielding(&who, his, name.obj(), self.locale)
         };
         say(events, &line);
     }

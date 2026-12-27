@@ -137,7 +137,7 @@ class CallTreeTest(unittest.TestCase):
         self.assertIn(("a.c", "grab"), clo)
         self.assertIn(("a.c", "hide"), clo)
         self.assertEqual(self.t.owner(("a.c", "grab")), "M5b card A1")  # the plan names it
-        self.assertEqual(self.t.owner(("a.c", "hide")), "M8")           # its marker
+        self.assertEqual(self.t.owner(("a.c", "hide")), "M8c")          # its marker, which says only M8
         self.assertEqual(self.t.owner(("b.c", "deep")), "M8")           # its file
         self.assertEqual(clo[("b.c", "deep")][0], 2)
 
@@ -353,8 +353,8 @@ class PlanMilestone(unittest.TestCase):
         self.assertEqual(ct.milestone_of(None), "M5b")
 
     def test_the_plans_own_milestone_excuses_nothing(self):
-        self.assertEqual(ct.later_owners("M5b"), ("M7c", "M7", "M8", "interface"))
-        self.assertEqual(ct.later_owners("M7a"), ("M7c", "M7", "M8", "interface"))
+        self.assertEqual(ct.later_owners("M5b"), ("M8a", "M8b", "M8c", "M8", "interface"))
+        self.assertEqual(ct.later_owners("M8a"), ("M8b", "M8c", "M8", "interface"))
         self.assertEqual(ct.later_owners("M8"), ("interface",))
 
     def test_no_function_is_left_to_a_shipped_m6a(self):
@@ -364,14 +364,14 @@ class PlanMilestone(unittest.TestCase):
         self.assertNotIn("M6a", [*ms["files"].values(), *ms["functions"].values()])
         self.assertNotIn("M6a", ct.MILESTONES_AHEAD)
 
-    def test_a_bare_m7_excuses_no_function_of_a_card(self):
+    def test_a_bare_m8_excuses_no_function_of_a_card(self):
         t = ct.Tree.__new__(ct.Tree)
-        t.plan_label, t.later = "M7a", ct.later_owners("M7a")
+        t.plan_label, t.later = "M8a", ct.later_owners("M8a")
         t.card_ports, t.named, t.ported_by = {"T1": {"dotrap"}}, {}, {"dotrap": "T1"}
-        self.assertFalse(t.excuses("M7", ("trap.c", "dotrap")))
-        self.assertTrue(t.excuses("M7", ("sp_lev.c", "fill_special_room")))
-        self.assertTrue(t.excuses("M8", ("trap.c", "dotrap")))
-        self.assertFalse(t.excuses("M7a", ("sp_lev.c", "fill_special_room")))
+        self.assertFalse(t.excuses("M8", ("trap.c", "dotrap")))
+        self.assertTrue(t.excuses("M8", ("sp_lev.c", "fill_special_room")))
+        self.assertTrue(t.excuses("M8b", ("trap.c", "dotrap")))
+        self.assertFalse(t.excuses("M8a", ("sp_lev.c", "fill_special_room")))
 
     def test_a_card_of_another_plan_owns_nothing(self):
         t = ct.Tree.__new__(ct.Tree)
@@ -381,7 +381,7 @@ class PlanMilestone(unittest.TestCase):
         self.assertEqual(t.norm_owner("M5b card H0"), "M5b card H0")  # M5b's H0, not this plan's
         self.assertEqual(t.norm_owner("A1"), "A1")                    # a bare id: an older plan's card
         self.assertFalse(t.live("M5b card H0"))
-        self.assertTrue(t.live("M7"))
+        self.assertTrue(t.live("M8"))
         self.assertFalse(t.live("M6"))
         self.assertEqual(ct.marker_owner("not modelled: x (M5b card H0)"), "M5b card H0")
 
@@ -548,7 +548,7 @@ class StubsAndSeams(unittest.TestCase):
         self.assertNotIn(("a.c", "grab"), self.done_caller("    grab();"))
 
     def test_a_later_owners_marker_or_a_caller_that_makes_the_call_drops_the_row(self):
-        self.assertNotIn(("a.c", "grab"), self.done_caller("", marker="// not modelled: grab (M8)\n"))
+        self.assertNotIn(("a.c", "grab"), self.done_caller("", marker="// not modelled: grab (M8b)\n"))
         self.assertIn(("a.c", "grab"), self.done_caller("", marker="// not modelled: grab (M5c)\n"))
         self.assertNotIn(("a.c", "grab"), self.done_caller("", caller=True))
 

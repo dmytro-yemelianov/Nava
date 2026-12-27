@@ -1,0 +1,2 @@
+-- a1-conduct-pauper-2: #conduct after conduct pauper broken 2 time(s)
+--@include mgroom

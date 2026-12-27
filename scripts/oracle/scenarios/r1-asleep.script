@@ -1,0 +1,14 @@
+; r1-asleep: the Oracle asleep
+@turns
+@want ^msg .*(Oracle|seems not to notice)
+@retry 30
+yn-default n
+setup
+probe
+log on
+key #
+ext chat
+yn l
+key s
+log off
+probe

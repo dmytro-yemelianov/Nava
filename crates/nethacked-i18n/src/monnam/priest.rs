@@ -1,8 +1,10 @@
 //! The name of a priest or a minion (C priest.c `priestname`): "the priest
 //! of Tyr", "the guardian Angel of Crom".
 
+use crate::imagined::{drawn_god_uk, Case};
 use nethacked_types::Locale;
 
+use super::display::{bogon_is_pname, DisplaySource};
 use super::{with_state_uk, Article, MonsterView, Sex};
 use crate::grammar::just_an;
 use crate::tn;
@@ -30,8 +32,6 @@ pub struct Holy {
 /// Tyr", "a high priestess of Moloch", "an invisible renegade Angel of Crom".
 /// `do_hallu` is C's `Hallucination` and `invisible` its `minvis`, which
 /// `x_monnam` may block.
-// not modelled: rndmonnam, the random name of a hallucinating hero's minion,
-// with its code for bogon_is_pname (M8)
 // C: priest.c priestname
 pub fn priestname(
     view: &MonsterView,
@@ -42,17 +42,30 @@ pub fn priestname(
     locale: Locale,
 ) -> String {
     let cleric = holy.ispriest || holy.aligned_priest || holy.high_priest;
-    let what = match (cleric, do_hallu, view.sex) {
-        (true, true, _) => "poohbah",
-        (true, false, Sex::Female) => "priestess",
-        (true, false, _) => "priest",
-        (false, ..) => &view.name,
+    let imagined = do_hallu.then(|| view.display.rndmonnam());
+    let what = match (cleric, &imagined, view.sex) {
+        (true, Some(_), _) => "poohbah",
+        (true, None, Sex::Female) => "priestess",
+        (true, None, _) => "priest",
+        (false, Some(word), _) => &word.text,
+        (false, None, _) => &view.name,
+    };
+    let article = match imagined
+        .as_ref()
+        .is_some_and(|word| bogon_is_pname(word.code))
+    {
+        true => Article::None,
+        false => article,
     };
     let high = (holy.ispriest || holy.aligned_priest) && holy.high_priest;
     let guardian =
         !(holy.ispriest || holy.aligned_priest) && view.tame && what.eq_ignore_ascii_case("Angel");
     let told = do_hallu || reveal_high_priest || !holy.concealed;
-    let god = told.then_some(holy.god.as_str());
+    let god = told.then(|| match do_hallu {
+        true => view.display.halu_gname(),
+        false => holy.god.clone(),
+    });
+    let god = god.as_deref();
     if locale == Locale::Uk {
         let name = priest_uk(what, high, god);
         let states = [
@@ -105,7 +118,7 @@ fn priest_article(article: Article, holy: &Holy, what: &str, invisible: bool) ->
     }
 }
 
-/// "верховна жриця Moloch"; the god's name as the game's other lines have it.
+/// "верховна жриця Молоха"; the god's name as the game's other lines have it.
 fn priest_uk(what: &str, high: bool, god: Option<&str>) -> String {
     let what = match (what, high) {
         ("poohbah", true) => "найбільше цабе".into(),
@@ -117,7 +130,7 @@ fn priest_uk(what: &str, high: bool, god: Option<&str>) -> String {
         (other, _) => tn(other, Locale::Uk),
     };
     match god {
-        Some(god) => format!("{what} {god}"),
+        Some(god) => format!("{what} {}", drawn_god_uk(god, Case::Genitive)),
         None => what,
     }
 }

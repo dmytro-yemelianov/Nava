@@ -29,8 +29,12 @@ impl Messages {
                 "You aren't sure whether {the_box} has {} or its corpse inside.",
                 an(cat)
             ),
-            Locale::Uk => {
+            Locale::Uk if cat == "cat" => {
                 format!("Ви не певні, що всередині ({the_box}): кішка чи її труп.")
+            }
+            Locale::Uk => {
+                let cat = crate::t_monster(cat, locale);
+                format!("Ви не певні, що всередині ({the_box}): {cat} чи труп.")
             }
         }
     }
@@ -39,7 +43,11 @@ impl Messages {
     pub fn statue_shatters(what: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("The {what} shatters."),
-            Locale::Uk => "Статуя розлітається на друзки.".into(),
+            Locale::Uk if what == "statue" => "Статуя розлітається на друзки.".into(),
+            Locale::Uk => {
+                let what = crate::capitalize_first(&crate::t_monster(what, locale));
+                format!("{what} розлітається на друзки.")
+            }
         }
     }
 

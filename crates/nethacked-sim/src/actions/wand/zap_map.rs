@@ -11,7 +11,6 @@ use nethacked_types::{Coord, Tile, TrapType};
 use crate::dig::is_magical_trap;
 use crate::events::GameEvent;
 use crate::explode::TRAP_EXPLODE;
-use crate::memory::trapname;
 use crate::trap::undestroyable_trap;
 use crate::world::{say, SimulationWorld};
 
@@ -227,12 +226,11 @@ impl SimulationWorld {
         if already && !hallu {
             return;
         }
-        // not modelled: a hallucinated trap name (halu_trapnames, M8)
         let use_the = match hallu {
             false => ttyp == TrapType::VibratingSquare && self.invocation_lev(),
             true => self.rn2(4) == 0,
         };
-        let line = Messages::probing_finds_trap(trapname(ttyp), use_the, self.locale);
+        let line = Messages::probing_finds_trap(&self.trapname(ttyp), use_the, self.locale);
         say(events, &line);
         *learn_it = !hallu;
     }

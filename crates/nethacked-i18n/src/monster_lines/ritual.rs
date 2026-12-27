@@ -26,10 +26,13 @@ impl Messages {
 
     /// C `invocation_message`; `feet` is `makeplural(body_part(FOOT))`.
     pub fn vibration_underfoot(feet: &str, locale: Locale) -> String {
-        match locale {
-            Locale::En => format!("You feel a strange vibration under your {feet}."),
-            Locale::Uk => "Ви відчуваєте дивну вібрацію під ногами.".into(),
-        }
+        let line = {
+            match locale {
+                Locale::En => format!("You feel a strange vibration under your {feet}."),
+                Locale::Uk => "Ви відчуваєте дивну вібрацію під ногами.".into(),
+            }
+        };
+        crate::imagined::body_line(line, locale, "feet", feet)
     }
 
     /// C `invocation_message`: the lit Candelabrum with its seven candles.

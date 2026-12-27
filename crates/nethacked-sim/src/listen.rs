@@ -11,9 +11,8 @@ use nethacked_data::mondata::is_whirly;
 use nethacked_data::symbols::MAP_SYMS;
 use nethacked_data::{pmname, ItemKindId as K, MonsterSpeciesId, ObjIdx, RoleId};
 use nethacked_i18n::monnam::{self, Article, SUPPRESS_INVISIBLE, SUPPRESS_IT};
-use nethacked_i18n::{
-    t_explain, t_item, t_monster, CannotLoot, FoundOut, Messages, SteSound, SteWords,
-};
+use nethacked_i18n::objnam::{simpleonames, ObjView};
+use nethacked_i18n::{t_explain, t_monster, CannotLoot, FoundOut, Messages, SteSound, SteWords};
 use nethacked_types::{Coord, Tile};
 
 use crate::events::GameEvent;
@@ -199,7 +198,7 @@ impl SimulationWorld {
             self.seemimic(mtmp, events);
             let really = FoundOut::Really(&what, plural, &mnm);
             say(events, &Messages::stethoscope_finds(really, loc));
-        } else if !spotted {
+        } else if self.options.verbose && !spotted {
             say(
                 events,
                 &Messages::stethoscope_finds(FoundOut::There(&mnm), loc),
@@ -221,8 +220,14 @@ impl SimulationWorld {
             MApType::Object => {
                 let idx = ObjIdx::from_c_otyp(look as u16);
                 let kind = idx.and_then(ObjIdx::kind);
-                if kind == Some(K::SLIME_MOLD) {
-                    return (t_item("slime mold", loc), false);
+                if let (Some(i), Some(K::SLIME_MOLD), Some(fid)) = (idx, kind, m.mon.mcorpsenm) {
+                    // "fruit" is the name of its type
+                    let fruit = ObjView {
+                        typ: self.type_view(i),
+                        fruit: self.fruit_of_spe(fid as i8),
+                        ..ObjView::default()
+                    };
+                    return (simpleonames(&fruit, loc), false);
                 }
                 let def = kind.and_then(|k| self.ruleset.item_by_id(k));
                 let slot = def.and_then(|d| d.armor.as_ref()).map(|a| a.slot);

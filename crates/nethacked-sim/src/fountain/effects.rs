@@ -3,6 +3,7 @@
 use nethacked_arena::ActorId;
 use nethacked_data::mondata::is_watch;
 use nethacked_data::{ItemKindId as K, MonsterSpeciesId as M};
+use nethacked_i18n::grammar::makeplural;
 use nethacked_i18n::{FountainLine as Line, Messages};
 use nethacked_types::{Coord, Tile};
 
@@ -10,7 +11,6 @@ use crate::events::GameEvent;
 use crate::mon_types::MmFlags;
 use crate::mtrap::mintrapflags::NO_TRAP_FLAGS;
 use crate::question::WishGiver;
-use crate::seduce::sex_of;
 use crate::sight::UTrapType;
 
 use crate::world::{say, SimulationWorld};
@@ -62,8 +62,11 @@ impl SimulationWorld {
             return;
         }
         if !self.blind() {
-            // not modelled: rndmonnam of a hallucinating hero, for "snakes" (M8)
-            say(events, Line::Snakes.text(self.locale));
+            let what = match self.hallucination() {
+                true => makeplural(&self.rndmonnam()),
+                false => "snakes".into(),
+            };
+            say(events, &Messages::endless_stream(&what, self.locale));
         } else if let Some(you_hear) = self.you_hear() {
             say(events, &Messages::something_hissing(you_hear, self.locale));
         }
@@ -92,7 +95,7 @@ impl SimulationWorld {
         }
         // Give those on low levels a (slightly) better chance of survival
         if self.rnd(100) as i32 > 80 + self.hero_level_difficulty() {
-            let who = sex_of(self.mon_gender(mon));
+            let who = self.pronoun_sex(mon);
             say(events, &Messages::grateful_for_release(who, self.locale));
             // give a wish and discard the monster
             let here = self.hero_coord();

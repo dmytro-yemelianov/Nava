@@ -1,0 +1,17 @@
+; v2-camera: rndmonnam: a camera flash
+@turns
+@want ^word rndmonnam
+@retry 30
+yn-default n
+setup
+set hallu 100
+probe
+log on
+key a
+yn a
+yn l
+key a
+yn a
+yn .
+log off
+probe

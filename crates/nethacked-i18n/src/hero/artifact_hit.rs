@@ -1,7 +1,7 @@
 //! The words of a blow with an artifact (artifact.c `artifact_hit`,
 //! `Mb_hit`). `whom` is C's `hittee`, `None` for the hero.
 
-use crate::{capitalize_first, Messages};
+use crate::{capitalize_first, Imagined, Messages};
 use nethacked_types::Locale;
 
 /// The four brands of `artifact_hit`.
@@ -33,10 +33,10 @@ pub enum ArtiBlow<'a> {
     Beheads {
         decapitates: bool,
     },
-    /// The life is drawn by `by`, a name with its article; `None` for
-    /// Stormbringer. `force`: the "animating force" of the nonliving.
+    /// The life is drawn by `by`, a name with its article, or by the blade
+    /// of Stormbringer, which is black. `force`: the "animating force" of the nonliving.
     Draws {
-        by: Option<&'a str>,
+        by: Result<&'a str, Imagined<'static>>,
         force: bool,
     },
     DrainFelt {
@@ -140,7 +140,10 @@ fn blow_en(blow: ArtiBlow<'_>, whom: Option<&str>) -> String {
         ArtiBlow::Beheads { decapitates: false } => format!("Vorpal Blade beheads {who}!"),
         ArtiBlow::Beheads { decapitates: true } => format!("Vorpal Blade decapitates {who}!"),
         ArtiBlow::Draws { by, force } => {
-            let by = by.map_or("The black blade".into(), capitalize_first);
+            let by = match by {
+                Ok(name) => capitalize_first(name),
+                Err(black) => format!("The {} blade", black.en()),
+            };
             match whom {
                 Some(w) => format!("{by} draws the {} from {w}!", life(force)),
                 None => format!("{by} drains your {}!", life(force)),
@@ -190,7 +193,10 @@ fn blow_uk(blow: ArtiBlow<'_>, whom: Option<&str>) -> String {
             format!("Гостросічний меч обезголовлює: {who}!")
         }
         ArtiBlow::Draws { by, force } => {
-            let by = by.map_or("Чорний клинок".into(), capitalize_first);
+            let by = match by {
+                Ok(name) => capitalize_first(name),
+                Err(black) => format!("{} клинок", capitalize_first(&black.uk("чорний"))),
+            };
             match whom {
                 Some(w) => format!("{by} витягує {}: {w}!", life(force)),
                 None => format!("{by} висмоктує з вас {}!", life(force)),

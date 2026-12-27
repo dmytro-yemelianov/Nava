@@ -1,0 +1,16 @@
+; a1-chronicle-altar: an altar converted
+@turns
+@want ^cmd ext chronicle
+@retry 60
+yn-default n
+setup
+probe
+log on
+key #
+ext offer
+yn a
+key #
+ext chronicle
+key \e
+log off
+probe

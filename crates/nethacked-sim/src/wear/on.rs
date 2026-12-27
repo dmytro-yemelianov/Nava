@@ -307,12 +307,15 @@ impl SimulationWorld {
     // C: do_wear.c on_msg
     pub(crate) fn on_msg(&mut self, otmp: ItemId, events: &mut Vec<GameEvent>) {
         let mask = self.worn.owornmask(otmp);
-        // C flags.verbose holds: eyewear is not listed here
-        if mask.intersects(WornMask::W_RING | WornMask::W_AMUL) {
+        let eyewear = !self.options.verbose && mask.intersects(WornMask::W_TOOL);
+        if mask.intersects(WornMask::W_RING | WornMask::W_AMUL) || eyewear {
             // C invent.c prinv: one port, given doname's slot phrase
             let phrase = self.slot_phrase(otmp);
             let line = self.prinv(None, otmp, Some(phrase), 0);
             say(events, &line);
+            return;
+        }
+        if !self.options.verbose {
             return;
         }
         let towel = self.otyp(otmp) == Some(K::TOWEL);

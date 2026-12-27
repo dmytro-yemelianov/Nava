@@ -1,0 +1,2 @@
+-- a2-end-disclose-a: the end's pages answered a
+--@include mgroom

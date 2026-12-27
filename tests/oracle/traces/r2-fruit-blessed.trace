@@ -1,0 +1,236 @@
+# scenario: r2-fruit-blessed
+# role: Valkyrie
+# race: human
+# gender: female
+# align: neutral
+# St: 18/03
+# Dx: 9
+# Co: 17
+# In: 10
+# Wi: 7
+# Ch: 11
+# hp: 900
+# hpmax: 900
+# pw: 500
+# pwmax: 500
+# xl: 1
+# exp: 0
+# dlvl: 1
+# nutrition: 900
+# moves: 1
+# luck: 0
+# encumbrance: Unencumbered
+# setup: r2-fruit-blessed.lua
+# debug_flags: mongen=on hunger=off
+# seed: 1173276457
+# now: 1797163200
+# script-hash: c765d7db82420917
+# end-St: 18/03
+# end-Dx: 9
+# end-Co: 17
+# end-In: 10
+# end-Wi: 7
+# end-Ch: 11
+# end-hp: 900
+# end-hpmax: 900
+# end-pw: 500
+# end-pwmax: 500
+# end-xl: 1
+# end-exp: 0
+# end-dlvl: 1
+# end-nutrition: 900
+# end-moves: 26
+# end-luck: 0
+# end-encumbrance: Unencumbered
+level begin dnum=0 dlevel=1 depth=1 ledger=1 cols=80 rows=21 nroom=0 flags={"noteleport":0,"hardfloor":0,"nommap":0,"shortsighted":0,"has_temple":0,"has_shop":0,"has_vault":0,"has_zoo":0,"has_court":0,"has_morgue":0,"has_beehive":0,"has_barracks":0,"has_swamp":0,"has_town":0,"sokoban_rules":0,"is_maze_lev":0,"is_cavernous_lev":0,"arboreal":0,"rndmongen":0,"deathdrops":1,"graveyard":0,"noautosearch":0,"fumaroles":0,"stormy":0,"temperature":0,"nfountains":0,"nsinks":0,"debug_mongen":0} special={"rogue":0,"water":0,"air":0,"fire":0,"earth":0,"astral":0,"stronghold":0,"knox":0,"medusa":0,"oracle":0,"valley":0,"sanctum":0,"wiz1":0,"bigroom":0,"juiblex":0,"mineend":0,"sokoban":0,"endgame":0,"hell":0,"quest":0,"mines":0,"wtower":0,"vtower":0,"invocation":0}
+level looks 99:100 100:99 146:148 147:146 148:149 149:147 159:162 161:159 162:161 166:170 167:171 168:169 169:172 170:167 171:166 172:168 173:199 174:194 175:184 176:174 177:190 178:200 179:186 180:189 181:183 182:175 183:182 184:173 185:197 186:176 187:185 188:178 189:198 190:181 191:193 192:180 193:192 194:179 195:196 196:187 197:195 198:191 199:177 200:188 201:202 202:211 203:208 204:210 205:209 206:207 207:203 208:206 209:205 210:204 211:201 297:307 298:318 299:311 300:310 301:299 302:303 303:297 305:306 306:319 307:309 308:317 309:300 310:321 311:320 312:313 313:308 314:305 316:301 317:312 318:302 319:316 320:298 321:314 323:357 324:349 325:337 326:356 327:339 328:323 329:334 330:329 331:330 332:348 333:355 334:328 335:341 337:332 338:347 339:325 340:363 341:333 342:344 343:361 344:351 345:353 346:350 347:331 348:352 349:342 350:340 351:360 352:335 353:359 354:324 355:362 356:343 357:345 358:326 359:354 360:338 361:358 362:327 363:346 366:390 367:404 368:383 369:405 370:384 371:389 372:396 373:386 374:398 375:371 376:393 377:392 378:399 379:401 380:397 381:366 382:387 383:368 384:403 385:370 386:377 387:369 388:367 389:406 390:388 391:382 392:373 393:402 394:379 395:375 396:394 397:380 398:400 399:374 400:381 401:378 402:391 403:385 404:372 405:376 406:395 410:414 411:431 412:411 413:418 414:427 415:410 416:420 417:436 418:415 419:425 420:435 421:412 422:423 423:428 424:434 425:429 426:419 427:437 428:413 429:421 430:433 431:430 432:422 433:432 434:417 435:426 436:416 437:424 457:440 479:480 480:479
+level row 0 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 1 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 2 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 3 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 4 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 5 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000008{8}3/20{68}00 roomno=00{80}
+level row 6 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 7 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 8 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 9 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 10 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 11 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 12 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 13 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 14 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 15 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 16 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 17 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 18 typ=20202P{77}20 flags=0O0800{68}0100{8}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 19 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 20 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level doors n=0
+level dest updest=[10,5,10,5,-1,-1,-1,-1] dndest=[10,5,10,5,-1,-1,-1,-1]
+level stair 70,18 up=1 ladder=0 to=7,5 traversed=0
+level floor
+level regions n=0 list=[]
+level timers n=0 list=[]
+hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=21 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=55 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=0 ux0=56 uy0=15 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=500 uenmax=500 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 multi=0 mon_moving=0 int=10 wis=7 dex=9 con=17 cha=11 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[2,0,0,352321536]] track={"cnt":0,"pnt":0,"sq":[]} pack=[{"o_id":54,"otyp":237,"quan":1,"spe":0,"corpsenm":-1,"owt":4,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":97}]
+cmd key ^W
+ask For what do you wish?
+cmd line spinach
+rng rnd(2)=1 @next_ident mkobj.c:521
+rng rn2(6)=1 @mksobj_init mkobj.c:927
+rng rn2(3)=2 @rndmonst_adj makemon.c:1716
+rng rn2(4)=3 @rndmonst_adj makemon.c:1716
+rng rn2(5)=3 @rndmonst_adj makemon.c:1716
+rng rn2(7)=1 @rndmonst_adj makemon.c:1716
+rng rn2(8)=0 @rndmonst_adj makemon.c:1716
+rng rn2(11)=4 @rndmonst_adj makemon.c:1716
+rng rn2(15)=10 @rndmonst_adj makemon.c:1716
+rng rn2(16)=9 @rndmonst_adj makemon.c:1716
+rng rn2(21)=11 @rndmonst_adj makemon.c:1716
+rng rn2(15)=3 @set_tin_variety eat.c:1481
+rng rn2(10)=3 @blessorcurse mkobj.c:1846
+rng rn2(6)=1 @mksobj_init mkobj.c:971
+msg b - a tin.
+rng rn2(100)=89 @makewish zap.c:6422
+hero ident=56 pack=[{"o_id":54,"otyp":237,"quan":1,"spe":0,"corpsenm":-1,"owt":4,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":97},{"o_id":55,"otyp":296,"quan":1,"spe":1,"corpsenm":-1,"owt":10,"dknown":1,"age":1,"invlet":98}]
+cmd key ^W
+ask For what do you wish?
+cmd line spinach
+rng rnd(2)=1 @next_ident mkobj.c:521
+rng rn2(6)=5 @mksobj_init mkobj.c:927
+rng rn2(3)=2 @rndmonst_adj makemon.c:1716
+rng rn2(4)=1 @rndmonst_adj makemon.c:1716
+rng rn2(5)=2 @rndmonst_adj makemon.c:1716
+rng rn2(7)=4 @rndmonst_adj makemon.c:1716
+rng rn2(8)=5 @rndmonst_adj makemon.c:1716
+rng rn2(11)=6 @rndmonst_adj makemon.c:1716
+rng rn2(15)=0 @rndmonst_adj makemon.c:1716
+rng rn2(16)=12 @rndmonst_adj makemon.c:1716
+rng rn2(21)=13 @rndmonst_adj makemon.c:1716
+rng rn2(15)=13 @set_tin_variety eat.c:1481
+rng rn2(10)=4 @blessorcurse mkobj.c:1846
+rng rn2(6)=2 @mksobj_init mkobj.c:971
+msg b - a tin
+rng rn2(100)=85 @makewish zap.c:6422
+hero ident=57 pack=[{"o_id":54,"otyp":237,"quan":1,"spe":0,"corpsenm":-1,"owt":4,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":97},{"o_id":55,"otyp":296,"quan":2,"spe":1,"corpsenm":-1,"owt":20,"dknown":1,"age":1,"invlet":98}]
+cmd key ^W
+ask For what do you wish?
+cmd line spinach
+rng rnd(2)=1 @next_ident mkobj.c:521
+rng rn2(6)=0 @mksobj_init mkobj.c:927
+rng rn2(10)=2 @blessorcurse mkobj.c:1846
+rng rn2(6)=0 @mksobj_init mkobj.c:971
+msg b - a tin
+rng rn2(100)=47 @makewish zap.c:6422
+hero ident=58 pack=[{"o_id":54,"otyp":237,"quan":1,"spe":0,"corpsenm":-1,"owt":4,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":97},{"o_id":55,"otyp":296,"quan":3,"spe":1,"corpsenm":-1,"owt":30,"dknown":1,"age":1,"invlet":98}]
+cmd key i
+menu Comestibles
+menu 3 tins
+menu Tools
+menu an uncursed stethoscope
+cmd key \e
+cmd key ;
+msg Pick a monster, object or location.
+menu Tip: Farlooking or selecting a map location
+menu
+menu You are now in a "farlook" mode - the movement keys move the cursor,
+menu not your character.  Game time does not advance.  This mode is used
+menu to look around the map, or to select a location on it.
+menu
+menu When in this mode, you can press ESC to return to normal game mode,
+menu and pressing ? will show the key help.
+msg Move cursor to a monster, object or location:
+cmd key l
+msg floor of a room
+cmd key l
+msg floor of a room
+cmd key .
+msg .        a doorway or the floor of a room or the dark part of a room or ice (floor of a room)
+cmd key a
+ask What do you want to use or apply? [a or ?*]
+cmd yn a
+ask In what direction?
+cmd yn .
+msg Status of wizard (nominally neutral):  Level 1  HP 900(900)  AC 10.
+cmd key e
+ask What do you want to eat? [b or ?*]
+cmd yn b
+msg It is not so easy to open this tin.
+rng rn2(18)=12 @start_tin eat.c:1784
+rng rn2(70)=32 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(67)=28 @moveloop_core allmain.c:360
+rng rn2(70)=0 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(67)=38 @moveloop_core allmain.c:360
+rng rn2(70)=62 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(67)=40 @moveloop_core allmain.c:360
+rng rn2(70)=42 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(67)=18 @moveloop_core allmain.c:360
+rng rn2(70)=17 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(67)=65 @moveloop_core allmain.c:360
+rng rn2(70)=69 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(67)=57 @moveloop_core allmain.c:360
+rng rn2(70)=2 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(67)=60 @moveloop_core allmain.c:360
+rng rn2(70)=61 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(67)=25 @moveloop_core allmain.c:360
+rng rn2(70)=5 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(19)=16 @exercise attrib.c:509
+rng rn2(67)=5 @moveloop_core allmain.c:360
+rng rn2(70)=29 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(67)=46 @moveloop_core allmain.c:360
+rng rn2(70)=56 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(67)=34 @moveloop_core allmain.c:360
+rng rn2(70)=59 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(67)=62 @moveloop_core allmain.c:360
+rng rn2(70)=1 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(67)=25 @moveloop_core allmain.c:360
+rng rn2(70)=3 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(67)=38 @moveloop_core allmain.c:360
+rng rn2(70)=48 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(67)=62 @moveloop_core allmain.c:360
+rng rn2(70)=45 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(67)=44 @moveloop_core allmain.c:360
+rng rn2(70)=33 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(67)=28 @moveloop_core allmain.c:360
+rng rn2(70)=38 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(67)=56 @moveloop_core allmain.c:360
+rng rn2(70)=35 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(19)=18 @exercise attrib.c:509
+rng rn2(67)=35 @moveloop_core allmain.c:360
+rng rn2(70)=23 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(67)=23 @moveloop_core allmain.c:360
+rng rn2(70)=62 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(67)=24 @moveloop_core allmain.c:360
+rng rn2(70)=7 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(67)=15 @moveloop_core allmain.c:360
+rng rn2(31)=8 @moveloop_core allmain.c:415
+msg You succeed in opening the tin.
+msg It contains spinach.
+ask Eat it?
+cmd yn n
+msg You discard the open tin.
+rng rn2(70)=7 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(67)=0 @moveloop_core allmain.c:360
+rng rnd(3)=2 @moveloop_core allmain.c:361
+hero moves=24 track={"cnt":23,"pnt":23,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]} pack=[{"o_id":54,"otyp":237,"quan":1,"spe":0,"corpsenm":-1,"owt":4,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":97},{"o_id":55,"otyp":296,"quan":2,"spe":1,"corpsenm":-1,"owt":20,"known":1,"dknown":1,"age":1,"invlet":98}]
+cmd key d
+ask What do you want to drop? [ab or ?*]
+cmd yn b
+msg You drop 2 tins of spinach.
+rng rn2(70)=52 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(67)=4 @moveloop_core allmain.c:360
+sq 10 5 pile=[{"o_id":55,"otyp":296,"quan":2,"spe":1,"corpsenm":-1,"owt":20,"known":1,"dknown":1,"age":1,"invlet":98}]
+hero moves=25 track={"cnt":24,"pnt":24,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]} pack=[{"o_id":54,"otyp":237,"quan":1,"spe":0,"corpsenm":-1,"owt":4,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":97}]
+cmd key :
+msg You see here 2 tins of spinach.
+cmd key ,
+msg b - 2 tins of spinach.
+rng rn2(70)=48 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(67)=20 @moveloop_core allmain.c:360
+sq 10 5 pile=[]
+hero moves=26 track={"cnt":25,"pnt":25,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]} pack=[{"o_id":54,"otyp":237,"quan":1,"spe":0,"corpsenm":-1,"owt":4,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":97},{"o_id":55,"otyp":296,"quan":2,"spe":1,"corpsenm":-1,"owt":20,"known":1,"dknown":1,"age":1,"invlet":98}]
+cmd key i
+menu Comestibles
+menu 2 tins of spinach
+menu Tools
+menu an uncursed stethoscope
+cmd key \e

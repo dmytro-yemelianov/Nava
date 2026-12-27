@@ -12,6 +12,7 @@ use crate::attack_state::PlnMsg;
 use crate::attributes::Attr;
 use crate::end::EndHow;
 use crate::events::GameEvent;
+use crate::props::effects::Teleds;
 use crate::sight::UTrapType;
 use crate::trap::parts::Part;
 use crate::world::{say, SimulationWorld};
@@ -23,10 +24,10 @@ impl SimulationWorld {
     }
 
     /// C "%s %s." of `Yobjnam2(obj, "softly glow")` and amber.
-    // not modelled: hcolor's random color of a hallucination (display RNG, M8)
     pub(super) fn softly_glows(&mut self, obj: ItemId, repair: bool, events: &mut Vec<GameEvent>) {
         let who = self.yobjnam2_observe(obj, None);
-        let line = Messages::softly_glows_amber(&who, self.is_plural(obj), repair, self.locale);
+        let (plural, amber) = (self.is_plural(obj), self.hcolor("amber"));
+        let line = Messages::softly_glows(&who, plural, amber, repair, self.locale);
         self.say_flagged(events, &line, PlnMsg::ObjGlows);
     }
 
@@ -56,7 +57,8 @@ impl SimulationWorld {
             match ring {
                 Some(ring) => {
                     let line = Messages::ring_softly_glows(ring, self.locale);
-                    self.say_flagged(events, line, PlnMsg::ObjGlows);
+                    let line = self.hcolor("amber").in_line(line, self.locale);
+                    self.say_flagged(events, &line, PlnMsg::ObjGlows);
                 }
                 None => self.softly_glows(otmp, false, events),
             }
@@ -93,7 +95,7 @@ impl SimulationWorld {
             STRANGLED => self.fix_strangled(events),
             LAVA => {
                 // teleport should always succeed, but if not, just untrap them
-                if !self.safe_teleds(false, events) {
+                if !self.safe_teleds(Teleds::NO_FLAGS, events) {
                     self.reset_utrap(true, events);
                 }
                 // Dissolved: the pending cause of death had it not been cured
@@ -213,7 +215,7 @@ impl SimulationWorld {
     // C: part of `fix_worst_trouble` (pray.c)
     fn fix_stuck_in_wall(&mut self, events: &mut Vec<GameEvent>) {
         // no control, but works on no-teleport levels
-        if self.safe_teleds(false, events) {
+        if self.safe_teleds(Teleds::NO_FLAGS, events) {
             self.pray_say(PrayerLine::SurroundingsChange, events);
             return;
         }

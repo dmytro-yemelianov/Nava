@@ -1,0 +1,14 @@
+; r1-novel-blind: a novel read blind
+@turns
+@want ^msg .*(can't|cannot|blind)
+@retry 30
+yn-default n
+setup
+set blind 100
+probe
+log on
+key r
+yn a
+key s
+log off
+probe

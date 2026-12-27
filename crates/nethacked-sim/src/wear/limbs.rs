@@ -255,33 +255,40 @@ impl SimulationWorld {
             }
             Some(K::HELM_OF_OPPOSITE_ALIGNMENT) => {
                 self.set_known(uarmh);
+                let odd = self.arena.items[uarmh].obj.o_id % 2 != 0;
                 let new = match self.hero_alignment() {
                     Alignment::Lawful => Alignment::Chaotic,
                     Alignment::Chaotic => Alignment::Lawful,
-                    // not modelled: uarmh->o_id % 2; a neutral hero turns lawful
+                    _ if odd => Alignment::Chaotic,
                     _ => Alignment::Lawful,
                 };
                 self.uchangealign(new, AlignChange::HelmOn, events);
                 // C falls through into DUNCE_CAP
-                self.dunce_cap_on(uarmh, events);
+                self.dunce_cap_on(events);
             }
-            Some(K::DUNCE_CAP) => self.dunce_cap_on(uarmh, events),
+            Some(K::DUNCE_CAP) => self.dunce_cap_on(events),
             // C HELMET, DENTED_POT, ELVEN_LEATHER_HELM, DWARVISH_IRON_HELM, ORCISH_HELM, HELM_OF_TELEPATHY
             Some(K::HELM_OF_CAUTION) => self.see_monsters(events),
             _ => {}
         }
-        // helmet's +/- evident because of status line AC
-        self.set_known(uarmh);
+        // helmet's +/- evident because of status line AC; uchangealign may have
+        // made her lose it
+        if let Some(uarmh) = self.worn.uarmh {
+            self.set_known(uarmh);
+        }
     }
 
     /// C `Helmet_on`'s `DUNCE_CAP` case (the helm of opposite alignment
-    /// falls into it): the cap curses itself.
-    fn dunce_cap_on(&mut self, uarmh: ItemId, events: &mut Vec<GameEvent>) {
+    /// falls into it): the cap curses itself, if she still wears it.
+    fn dunce_cap_on(&mut self, events: &mut Vec<GameEvent>) {
         let loc = self.locale;
-        if !self.is_cursed(uarmh) {
+        let worn = self.worn.uarmh;
+        if let Some(uarmh) = worn.filter(|&id| !self.is_cursed(id)) {
             // Tobjnam (do_wear.c:478, 480) names it, blind or not
             self.observe_for_name(uarmh);
-            let text = Messages::dunce_cap_curses(&self.the_xname(uarmh), self.blind(), loc);
+            let cap = self.the_xname(uarmh);
+            let black = (!self.blind()).then(|| self.hcolor("black"));
+            let text = Messages::dunce_cap_curses(&cap, black, loc);
             say(events, &text);
             // C curse(uarmh): a helm is no coin, light, bag, figurine or book
             if let Some(item) = self.arena.items.get_mut(uarmh) {
@@ -295,7 +302,7 @@ impl SimulationWorld {
         }
         if self.hallucination() {
             say(events, Messages::dunce_cap_feel(true, false, loc));
-        } else if self.otyp(uarmh) == Some(K::DUNCE_CAP) {
+        } else if worn.and_then(|id| self.otyp(id)) == Some(K::DUNCE_CAP) {
             let p = &self.progress;
             let i = Attr::Int.index();
             let corner = self.acurr(Attr::Int) <= p.attr_base[i] + p.abon[i] + p.atemp[i];
@@ -369,7 +376,7 @@ impl SimulationWorld {
             let airborne = self.levitation() || self.flying();
             if let Some(steed) = self.usteed().filter(|_| !on) {
                 let how = SUPPRESS_SADDLE | SUPPRESS_HALLUCINATION;
-                let view = self.monster_view(steed);
+                let view = self.exact_view(steed, how);
                 let who = x_monnam(&view, Article::Your, None, how, false, self.locale);
                 return self.rider_says(RiderLine::Noisy(&who), events);
             }

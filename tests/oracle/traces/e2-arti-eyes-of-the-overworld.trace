@@ -1,0 +1,149 @@
+# scenario: e2-arti-eyes-of-the-overworld
+# role: Monk
+# race: human
+# gender: female
+# align: neutral
+# St: 18
+# Dx: 11
+# Co: 11
+# In: 13
+# Wi: 12
+# Ch: 10
+# hp: 900
+# hpmax: 900
+# pw: 500
+# pwmax: 500
+# xl: 1
+# exp: 0
+# dlvl: 1
+# nutrition: 900
+# moves: 1
+# luck: 0
+# encumbrance: Unencumbered
+# setup: e2-arti-eyes-of-the-overworld.lua
+# debug_flags: mongen=on hunger=off
+# seed: 3124078888
+# now: 1797163200
+# script-hash: 3eceac7cd4d4bb15
+# end-St: 18
+# end-Dx: 11
+# end-Co: 11
+# end-In: 13
+# end-Wi: 12
+# end-Ch: 10
+# end-hp: 900
+# end-hpmax: 900
+# end-pw: 500
+# end-pwmax: 500
+# end-xl: 1
+# end-exp: 0
+# end-dlvl: 1
+# end-nutrition: 900
+# end-moves: 2
+# end-luck: 0
+# end-encumbrance: Unencumbered
+level begin dnum=0 dlevel=1 depth=1 ledger=1 cols=80 rows=21 nroom=0 flags={"noteleport":0,"hardfloor":0,"nommap":0,"shortsighted":0,"has_temple":0,"has_shop":0,"has_vault":0,"has_zoo":0,"has_court":0,"has_morgue":0,"has_beehive":0,"has_barracks":0,"has_swamp":0,"has_town":0,"sokoban_rules":0,"is_maze_lev":0,"is_cavernous_lev":0,"arboreal":0,"rndmongen":0,"deathdrops":1,"graveyard":0,"noautosearch":0,"fumaroles":0,"stormy":0,"temperature":0,"nfountains":0,"nsinks":0,"debug_mongen":0} special={"rogue":0,"water":0,"air":0,"fire":0,"earth":0,"astral":0,"stronghold":0,"knox":0,"medusa":0,"oracle":0,"valley":0,"sanctum":0,"wiz1":0,"bigroom":0,"juiblex":0,"mineend":0,"sokoban":0,"endgame":0,"hell":0,"quest":0,"mines":0,"wtower":0,"vtower":0,"invocation":0}
+level looks 98:100 99:98 100:99 146:147 147:146 159:162 160:161 161:159 162:160 168:169 169:168 170:172 171:170 172:171 173:191 174:192 175:195 176:178 177:181 178:176 179:194 180:193 181:174 182:173 183:198 184:199 185:177 186:182 188:180 189:186 190:185 191:200 192:196 193:184 194:190 195:189 196:175 197:188 198:197 199:183 200:179 201:208 202:206 203:209 205:201 206:203 207:205 208:211 209:202 210:207 211:210 297:308 298:310 299:320 300:305 301:314 302:298 303:321 304:318 305:317 307:316 308:307 309:297 310:304 311:301 312:315 313:299 314:300 315:309 316:302 317:313 318:319 319:303 320:312 321:311 323:350 324:328 325:357 326:325 327:339 328:362 329:340 330:327 331:356 332:348 333:353 334:343 335:351 336:326 337:329 338:352 339:345 340:324 341:334 342:338 343:347 344:337 345:333 346:342 347:360 348:344 349:355 350:358 351:349 352:346 353:323 354:341 355:354 356:332 357:363 358:359 359:330 360:335 361:336 362:331 363:361 366:373 367:405 368:378 369:372 370:392 371:406 372:367 373:369 374:370 375:393 376:396 377:384 378:377 379:376 380:389 381:401 382:374 383:379 384:387 385:381 386:380 387:386 388:371 389:404 390:382 391:388 392:385 393:403 394:397 395:398 396:400 397:391 398:368 399:366 400:395 401:383 403:390 404:375 405:399 406:394 410:413 411:415 412:417 413:429 414:433 415:436 416:412 417:435 418:416 419:431 420:437 421:422 422:421 423:428 425:427 426:423 427:434 428:420 429:419 430:426 431:410 432:414 433:418 434:432 435:425 436:430 437:411 446:443 479:480 480:479
+level row 0 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 1 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 2 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 3 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 4 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 5 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000008{8}3/20{68}00 roomno=00{80}
+level row 6 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 7 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 8 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 9 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 10 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 11 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 12 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 13 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 14 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 15 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 16 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 17 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 18 typ=20202P{77}20 flags=0O0800{68}0100{8}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 19 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 20 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level doors n=0
+level dest updest=[10,5,10,5,-1,-1,-1,-1] dndest=[10,5,10,5,-1,-1,-1,-1]
+level stair 70,18 up=1 ladder=0 to=7,5 traversed=0
+level floor
+level regions n=0 list=[]
+level timers n=0 list=[]
+hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=18 luck=0 uluck=0 moreluck=0 align=0 alignrecord=10 alignabuse=0 uhave=0 moves=1 ident=116 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=336 umonster=336 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=336 race=260 gold=0 ux0=28 uy0=18 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=500 uenmax=500 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=14 ublessed=0 multi=0 mon_moving=0 int=13 wis=12 dex=11 con=11 cha=10 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[3,0,0,83886080],[29,0,0,83886080],[64,0,0,83886080]] track={"cnt":0,"pnt":0,"sq":[]} pack=[]
+cmd key ^W
+ask For what do you wish?
+cmd line blessed The Eyes of the Overworld
+rng rnd(2)=1 @next_ident mkobj.c:521
+rng rn2(3)=0 @nhl_rn2 nhlua.c:930
+rng rn2(2)=1 @nhl_rn2 nhlua.c:930
+win As you pick up the Eyes of the Overworld, you feel the essence of
+win Chih Sung-tzu fill your soul.  You know now why Master Kaen stole them from
+win the Monastery of Chan-Sune, for with them, a Monk of Chih Sung-tzu could
+win easily defeat his plans.
+win
+win You sense a message from Chih Sung-tzu.  Though not verbal, you
+win get the impression that you must return to the Grand Master as soon
+win as possible.
+rng rn2(19)=11 @exercise attrib.c:509
+msg a - a pair of lenses named the Eyes of the Overworld.
+rng rn2(100)=36 @makewish zap.c:6422
+hero uhave=16 ident=117 pack=[{"o_id":116,"otyp":232,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"oartifact":26,"blessed":1,"known":1,"dknown":1,"invlet":97,"oname":"The Eyes of the Overworld"}]
+cmd key P
+ask What do you want to put on? [a or ?*]
+cmd yn a
+msg You are now wearing a pair of lenses named the Eyes of the Overworld.
+rng rn2(70)=11 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(3)=0 @u_calc_moveamt allmain.c:131
+rng rn2(73)=32 @moveloop_core allmain.c:360
+hero moves=2 umovement=24 xray_range=3 props=[[3,0,0,83886080],[12,524288,0,0],[15,0,524288,0],[29,0,0,83886080],[64,0,0,83886080]] track={"cnt":1,"pnt":1,"sq":[[10,5]]} pack=[{"o_id":116,"otyp":232,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"oartifact":26,"blessed":1,"known":1,"dknown":1,"owornmask":524288,"invlet":97,"oname":"The Eyes of the Overworld"}]
+cmd key ^X
+menu Wizard the Monk's attributes:
+menu
+menu Background:
+menu  You are a Candidate, a level 1 female human Monk.
+menu  You are neutral, on a mission for Chih Sung-tzu
+menu  who is opposed by Shan Lai Ching (lawful) and Huan Ti (chaotic).
+menu  You are right-handed.
+menu  You are in the Dungeons of Doom, on level 1.
+menu  You entered the dungeon 2 turns ago.
+menu  You have 0 experience points, 20 needed to attain level 2.
+menu
+menu Basics:
+menu  You have all 900 hit points.
+menu  You have all 500 energy points (spell power).
+menu  Your armor class is 10.
+menu  Your wallet is empty.
+menu  Autopickup is off.
+menu
+menu Characteristics:
+menu  Your strength is 18.
+menu  Your dexterity is 11.
+menu  Your constitution is 11.
+menu  Your intelligence is 13.
+menu  Your wisdom is 12.
+menu  Your charisma is 10.
+menu
+menu Status:
+menu  You aren't hungry <900>.
+menu  You are unencumbered <-772>.
+menu  You are bare handed.
+menu  You have basic skill with martial arts.
+menu  You aren't wearing any armor.
+menu
+menu Attributes:
+menu  You are fervently aligned.
+menu  Your alignment is 10.
+menu  You are magic-protected because of the Eyes of the Overworld.
+menu  You are sleep resistant innately.
+menu  You see invisible innately.
+menu  You are fast innately.
+menu  Your luck is zero.
+menu  You can't safely pray (385).
+menu
+menu Miscellaneous:
+menu  You are running in debug mode.
+menu  You haven't encountered any bones levels.
+menu  Total elapsed playing time is none.
+cmd key \e

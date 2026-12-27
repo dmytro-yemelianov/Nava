@@ -3,17 +3,22 @@
 //! Provides first-class English (canonical NetHack) and Ukrainian (uk-UA)
 //! localized ontologies, UI strings, message formatters, and status descriptions.
 
+pub mod body_parts;
+mod chooser_lines;
 mod commands;
 mod counts;
+mod deeds;
 mod discoveries;
 mod ending;
 mod endpages;
+mod enlightenment; // the page of ^X and of the end (M8a E1)
 mod equipment;
 mod gait;
 pub mod grammar;
 pub mod handbook;
 mod hero;
 mod identifying;
+pub mod imagined;
 mod invent;
 mod monmove;
 pub mod monnam;
@@ -37,10 +42,16 @@ mod wish;
 mod worn_menus;
 
 pub use counts::{currency, hallucinated_currency, CURRENCIES};
+pub use deeds::{Achieved, Deed};
 pub use discoveries::{
     Amnesia, ArmorGlow, BallOops, BallPlace, BallSight, BrowseGoal, Coating, CrystalBallLine,
     DiscoClass, FoodSense, GlowColor, GoldLack, HandGlow, LevelDistance, QuaffLine, RechargeGlow,
     Unreadable,
+};
+pub use ending::ordin;
+pub use enlightenment::{
+    counted, elapsed_time, enlightenment_plain, enlightenment_uk, enlightenment_word, n_times,
+    Phrase,
 };
 pub use equipment::FormRefusal; // what a form cannot wear (M7c Y2)
 pub use equipment::QuantumCat;
@@ -58,6 +69,7 @@ pub use hero::{
 };
 pub use hero::{CantHide, GazeLine, HeroFound, Hiding, PowerLine}; // #monster
 pub use identifying::{GemGift, Reappears};
+pub use imagined::Imagined;
 pub use invent::Adjusted;
 pub use monster_lines::MirrorSelf; // the mirror (M7a W1)
 pub use monster_lines::Wail; // what a hero near her death is told (M7c Y3)
@@ -68,18 +80,18 @@ pub use monster_lines::{
 pub use monster_lines::{AngelVoice, SmokeColor, TooSoon}; // the end of the game (M6c E1)
 pub use monster_lines::{
     AnimalNoise, ArtiLight, Burst, BurstSound, DoorSmash, Fading, GolemEnd, Growth, MealGift,
-    MealSound, MonGender, MonHand, Near, Reflector, Shines, Welded, HALLU_SOUNDS,
+    MealSound, MonHand, Near, Reflector, Shines, Welded, HALLU_SOUNDS,
 };
 pub use monster_lines::{ArmorDust, Bumped, Lapidify, RiderRise, SafeCmd, Squeeze};
 pub use monster_lines::{AskName, BranchWay, DungeonSpan, EntranceAt, HereMark, LevelPlace};
 pub use monster_lines::{
     Awakes, Crash, DontFall, EdgeWay, FootUnder, HeldIn, MonFoot, PitFall, Rumbling, WebWay,
 };
-pub use monster_lines::{BackUp, DipInto, DrinkFrom, SinkLine, Tap}; // sinks (F1)
+pub use monster_lines::{BackUp, DipInto, DrinkFrom, RingLine, SinkLine, Tap}; // sinks (F1)
 pub use monster_lines::{BearMisses, Gush, Homesick, Lethargy}; // the traps (T1)
 pub use monster_lines::{Blast, BreakTrail, EngulfLine, Engulfer, Felt, Inside, Kept};
 pub use monster_lines::{BodySize, StatusFigures, StatusNote}; // the status lines
-pub use monster_lines::{BoulderPlugs, FloorLine, LiquidLine, WaterPlace, ZapLine};
+pub use monster_lines::{BoulderPlugs, FloorLine, LiquidLine, SeenWater, WaterPlace, ZapLine};
 pub use monster_lines::{
     BoxVerb, CantUntrap, ChestLine, Disarmed, DoorHands, Forcing, GasLook, LetGoBy, LockAct,
     LockWork, LuckyTrap, NoForce, NoLock, NoLonger, UntrapLine, WebCut,
@@ -109,11 +121,12 @@ pub use monster_lines::{
 pub use monster_lines::{HookEnd, LeaderLine, ReachLine, WhipBlow, WhipWrap, Yank};
 pub use monster_lines::{LessWorn, PotionDipLine}; // dipping (M7a Q1)
 pub use monster_lines::{LevelSound, MonDoes, MonSays, VaultSound};
+pub use monster_lines::{LoreLine, Telling};
 pub use monster_lines::{MonLeavesBy, SurfaceBy, TeleLack};
 pub use monster_lines::{MonSelfTouch, SelfTouch, Warmth};
 pub use monster_lines::{OverviewFeatures, OverviewNote, OverviewWay}; // the overview (V1)
 pub use monster_lines::{PlayMode, Riff, ShakenPlace, Topples}; // music (U1)
-pub use monster_lines::{Plucks, RiderLine, SaddleGlow}; // a rider
+pub use monster_lines::{Plucks, RiderLine}; // a rider
 pub use monster_lines::{SitLine, ThroneLine}; // sitting (F2)
 pub use nethacked_types::Locale;
 use nethacked_types::{Alignment, BranchId};
@@ -176,18 +189,6 @@ pub const ALL_KEYS: &[&str] = &[
     "tui.inventory_title",
     "tui.pack_empty",
     "tui.in_hand",
-    "tui.conducts_title",
-    "tui.conduct_active",
-    "tui.conduct_broken",
-    "conduct.pacifist",
-    "conduct.vegan",
-    "conduct.vegetarian",
-    "conduct.atheist",
-    "conduct.illiterate",
-    "conduct.genocideless",
-    "conduct.polypileless",
-    "conduct.wishless",
-    "tui.return_prompt",
     "tui.help_title",
     "tui.help_quit",
     "tui.seed",
@@ -295,18 +296,6 @@ pub fn t(key: &'static str, locale: Locale) -> &'static str {
             "tui.inventory_title" => "=== CHARACTER INVENTORY (any key to close) ===",
             "tui.pack_empty" => "Your pack is empty.",
             "tui.in_hand" => " (weapon in hand)",
-            "tui.conducts_title" => "=== VOLUNTARY CONDUCTS TRACKER (NetHack Formal Conducts) ===",
-            "tui.conduct_active" => "[ACTIVE]",
-            "tui.conduct_broken" => "[BROKEN]",
-            "conduct.pacifist" => "Pacifist (Never kill any creature directly)",
-            "conduct.vegan" => "Vegan (Never consume animal products)",
-            "conduct.vegetarian" => "Vegetarian (Never consume meat)",
-            "conduct.atheist" => "Atheist (Never pray or sacrifice at altars)",
-            "conduct.illiterate" => "Illiterate (Never read scrolls or books)",
-            "conduct.genocideless" => "Genocideless (Never cast or read genocide)",
-            "conduct.polypileless" => "Polypileless (Never polypile items)",
-            "conduct.wishless" => "Wishless (Never wish for items)",
-            "tui.return_prompt" => "Press Esc or Space to return to the dungeon...",
             "tui.help_title" => "=== NETHACKED COMMAND & KEYBINDING REFERENCE ===",
             "tui.help_quit" => "Esc / Ctrl-C : quit (asks y/n)",
             "tui.seed" => "Seed",
@@ -407,18 +396,6 @@ pub fn t(key: &'static str, locale: Locale) -> &'static str {
             "tui.inventory_title" => "=== ІНВЕНТАР ПЕРСОНАЖА (будь-яка клавіша закриває) ===",
             "tui.pack_empty" => "Ваш інвентар порожній.",
             "tui.in_hand" => " (в руці)",
-            "tui.conducts_title" => "=== ДОБРОВІЛЬНІ ОБІТНИЦІ (NetHack Voluntary Conducts) ===",
-            "tui.conduct_active" => "[НЕПОРУШЕНО]",
-            "tui.conduct_broken" => "[ПОРУШЕНО]",
-            "conduct.pacifist" => "Пацифіст (ніколи не вбивати істот безпосередньо)",
-            "conduct.vegan" => "Веган (ніколи не вживати продуктів тваринного походження)",
-            "conduct.vegetarian" => "Вегетаріанець (ніколи не їсти м'яса)",
-            "conduct.atheist" => "Атеїст (ніколи не молитися і не приносити жертв на вівтарях)",
-            "conduct.illiterate" => "Неписьменний (ніколи не читати сувоїв чи книг)",
-            "conduct.genocideless" => "Без геноциду (ніколи не застосовувати геноцид)",
-            "conduct.polypileless" => "Без поліпайлу (ніколи не перетворювати купи предметів)",
-            "conduct.wishless" => "Без бажань (ніколи не загадувати бажань)",
-            "tui.return_prompt" => "Натисніть Esc або Пробіл для повернення до гри...",
             "tui.help_title" => "=== NETHACKED ДОВІДНИК КЛАВІШ ТА КОМАНД ===",
             "tui.help_quit" => "Esc / Ctrl-C : вихід (запитує y/n)",
             "tui.seed" => "Зерно",
@@ -955,17 +932,6 @@ impl Messages {
         }
     }
 
-    /// C `dfeature_at` of an altar: "%saltar to %s (%s)" with `align_str`.
-    pub fn altar_to(god: &str, align: Alignment, high: bool, locale: Locale) -> String {
-        let align = t_align(align, locale).to_lowercase();
-        match (locale, high) {
-            (Locale::En, false) => format!("altar to {god} ({align})"),
-            (Locale::En, true) => format!("high altar to {god} ({align})"),
-            (Locale::Uk, false) => format!("вівтар {god} ({align})"),
-            (Locale::Uk, true) => format!("високий вівтар {god} ({align})"),
-        }
-    }
-
     /// C `read_engr_at`: how an engraving of C type `kind` ("dust",
     /// "engrave", "burn", "mark" or "blood") shows on `surface` (C `surface`); `ice`
     /// is C `is_ice`.
@@ -1069,14 +1035,6 @@ impl Messages {
         }
     }
 
-    /// C `self_lookat`: "%s called %s".
-    pub fn called(what: &str, name: &str, locale: Locale) -> String {
-        match locale {
-            Locale::En => format!("{what} called {name}"),
-            Locale::Uk => format!("{} на ім'я {name}", tn(what, locale)),
-        }
-    }
-
     /// C `test_move` (hack.c:1147): "You can't move diagonally into an intact
     /// doorway." Shown under water; elsewhere C needs `mention_walls`, off.
     pub fn no_diagonal_into_doorway(locale: Locale) -> &'static str {
@@ -1140,7 +1098,10 @@ static SYMBOLS_UK_TSV: &str = include_str!("../data/symbols.uk.tsv");
 pub fn t_explain(en: &str, locale: Locale) -> String {
     match locale {
         Locale::En => en.into(),
-        Locale::Uk => uk_from_table(SYMBOLS_UK_TSV, en).unwrap_or(en).into(),
+        Locale::Uk => match uk_from_table(SYMBOLS_UK_TSV, en) {
+            Some(uk) => uk.into(),
+            None => imagined::imagined_trap(en, imagined::Case::Nominative),
+        },
     }
 }
 
@@ -1316,6 +1277,8 @@ pub fn t_monster(name: &str, locale: Locale) -> String {
                 format!("привид героя {rest}")
             } else if let Some(uk) = monster_uk_from_table(name) {
                 uk.to_string()
+            } else if let Some(bogon) = imagined::bogon_uk(name) {
+                bogon.form(imagined::BogonForm::Nominative).to_string()
             } else {
                 name.to_string()
             }

@@ -1,0 +1,15 @@
+; v1-boulder-lava: hliquid: a boulder pushed into lava
+@turns
+@want ^word hliquid .* @ boulder_hits_pool\(
+@retry 40
+@nowizard
+yn-default n
+setup
+set hallu 100
+probe
+log on
+key r
+yn a
+key s
+log off
+probe

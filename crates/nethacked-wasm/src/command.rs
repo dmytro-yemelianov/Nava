@@ -42,6 +42,7 @@ const DIRECTION_ACTIONS: &[&str] = &[
     "open_door",
     "close_door",
     "untrap",
+    "showtrap",
 ];
 /// Actions whose argument is free text. M3's take their item and the rest in
 /// one string (`wieldcount` "2 5", `throw` "2 east"; see `parse_action`);
@@ -101,21 +102,38 @@ fn error_json(msg: impl std::fmt::Display) -> String {
     serde_json::json!({ "error": msg.to_string() }).to_string()
 }
 
-/// The top-line pages of a reply: `Done` messages, or a non-empty `Refused`
-/// message, else none (C: `update_topl` packing, `pack_messages`).
-fn pages_of(reply: &Reply, width: usize, locale: Locale) -> Vec<String> {
+/// The top-line pages of a reply: those said before each of its windows, and
+/// those after the last (all of them when it has none).
+fn pages_of(reply: &Reply, width: usize, locale: Locale) -> (Vec<Vec<String>>, Vec<String>) {
+    let pack = |lines: &[String]| pack_messages(lines, width, locale);
     match reply {
-        Reply::Done { messages, .. } => pack_messages(messages, width, locale),
-        Reply::Refused { message } if !message.is_empty() => {
-            pack_messages(std::slice::from_ref(message), width, locale)
+        Reply::Done {
+            messages,
+            observation,
+            ..
+        } => {
+            let mut from = 0;
+            let before = observation.page_after.iter().map(|&to| {
+                let lines = pack(&messages[from..to]);
+                from = to;
+                lines
+            });
+            let before = before.collect();
+            (before, pack(&messages[from..]))
         }
-        Reply::Ask(_) | Reply::Saved { .. } | Reply::Ended(_) | Reply::Refused { .. } => Vec::new(),
+        Reply::Refused { message } if !message.is_empty() => {
+            (Vec::new(), pack(std::slice::from_ref(message)))
+        }
+        Reply::Ask(_) | Reply::Saved { .. } | Reply::Ended(_) | Reply::Refused { .. } => {
+            (Vec::new(), Vec::new())
+        }
     }
 }
 
 #[wasm_bindgen]
 impl WasmGameSession {
-    /// Run a command with its answers: `{"reply": <Reply>, "pages": [..]}`.
+    /// Run a command with its answers:
+    /// `{"reply": <Reply>, "before": [[..]], "pages": [..]}`.
     /// `command` is the JSON of `Command`, `answers` a JSON array of `Answer`.
     pub fn command_json(&mut self, command: &str, answers: &str, width: u32) -> String {
         let cmd: Command = match serde_json::from_str(command) {
@@ -128,8 +146,8 @@ impl WasmGameSession {
         };
         let reply = self.session.command(cmd, &answers);
         let locale = self.session.world().get_locale();
-        let pages = pages_of(&reply, width as usize, locale);
-        serde_json::json!({ "reply": reply, "pages": pages }).to_string()
+        let (before, pages) = pages_of(&reply, width as usize, locale);
+        serde_json::json!({ "reply": reply, "before": before, "pages": pages }).to_string()
     }
 
     /// The question the engine waits on, as JSON (`QuestionView`), or `null`.

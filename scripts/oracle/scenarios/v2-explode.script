@@ -1,0 +1,15 @@
+; v2-explode: rndmonnam: an explosion of fire that hits several monsters and her
+@turns
+@want ^msg [^\n]*caught in the (fireball|tower of flame)
+@retry 60
+yn-default n
+setup
+set hallu 100
+probe
+log on
+key r
+yn a
+key .
+key s
+log off
+probe

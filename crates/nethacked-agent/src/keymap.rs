@@ -28,7 +28,7 @@ pub fn command_for_key(key: char) -> Option<Command> {
 }
 
 /// The `Command` of a C extended-command name; `None` for the names the
-/// command API does not run (`conduct`, ...).
+/// command API does not run (`version`, ...).
 pub fn command_for_name(name: &str) -> Option<Command> {
     use Command::*;
     Some(match name {
@@ -129,7 +129,7 @@ fn talk_or_travel_name(name: &str) -> Option<Command> {
 }
 
 /// [`command_for_name`] of magic and items: the jump, the turning, the spell
-/// list, `#invoke`, `#terrain`, `#genocided`.
+/// list, `#invoke`, `#terrain`, `#genocided` and the pages.
 fn magic_name(name: &str) -> Option<Command> {
     // typed: a command name a player or a client gives
     Some(match name {
@@ -138,7 +138,12 @@ fn magic_name(name: &str) -> Option<Command> {
         "showspells" => Command::KnownSpells,
         "invoke" => Command::Invoke,
         "terrain" => Command::Terrain,
+        "showtrap" => Command::ShowTrap,
         "genocided" => Command::Genocided,
+        "attributes" => Command::Attributes,
+        "conduct" => Command::Conduct,
+        "vanquished" => Command::Vanquished,
+        "chronicle" => Command::Chronicle,
         _ => return None,
     })
 }

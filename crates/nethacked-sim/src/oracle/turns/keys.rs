@@ -60,8 +60,12 @@ pub(super) enum Command {
     Act(ActionAst),
     /// `:` (C `dolook`), which takes no time and so has no action.
     Look,
-    /// `i` (C `ddoinv`): a window and no time.
+    /// Nothing for the engine to do: a key that only asked, or closed a window.
     Inventory,
+    /// `i` (C `ddoinv`): a window and no time.
+    Pack,
+    /// `#name` a monster: its square and the name.
+    NameMonster,
     /// `^E` (C `wiz_detect`): `findit`, and no time.
     WizDetect,
     /// `^W` (C `wiz_wish`), which takes no time.
@@ -70,18 +74,20 @@ pub(super) enum Command {
     ToAstral,
     /// `#polyself` of the debug mode, which takes no time.
     Polyself,
+    /// `#levelchange` of the debug mode to a higher level, which takes no time.
+    LevelChange(u32),
     /// `#wizcast` (C `dowizcast`) of the spell picked in its menu.
     WizCast(ItemKindId),
     /// A command the engine does not have: C's function and the card that
     /// calls it ([`super::magic_keys`]).
-    #[allow(dead_code)] // every command C was given has its action now
     NotPorted(&'static str, &'static str),
 }
 
 /// The answers C was given in the group beside the first `yn`, which picks a command's object
 /// or its direction.
 pub(super) fn asked_replies(group: &[String]) -> Vec<String> {
-    const TAKES_ONE: [&str; 12] = [
+    const TAKES_ONE: [&str; 14] = [
+        "ext chat", // the direction
         "ext ride",
         "ext rub",
         "ext wizcast",
@@ -92,6 +98,7 @@ pub(super) fn asked_replies(group: &[String]) -> Vec<String> {
         "key c",
         "key r",
         "key ^D",
+        "key ^",
         "ext dip",
         "ext untrap",
     ];
@@ -124,6 +131,15 @@ fn kick_from_the_saddle(key: &str, answers: &[&str], world: &SimulationWorld) ->
     })
 }
 
+/// A group with no key: a prefix that nothing followed does nothing.
+// C: cmd.c rhack reads a prefix and waits for the key it is for
+fn no_key(prefix: &str, count: u32) -> Result<(Command, u32), String> {
+    match prefix {
+        "" => Err("no key".into()),
+        _ => Ok((Command::Inventory, count)),
+    }
+}
+
 /// The recorded keys of one command as the engine's action; the count (digits) is returned too.
 fn action_of(
     keys: &[&str],
@@ -140,7 +156,7 @@ fn action_of(
         _ => ("", &rest[..]),
     };
     let Some(&key) = rest.last() else {
-        return Err("no key".into());
+        return no_key(prefix, count);
     };
     if let Some((dir, (dx, dy))) = direction(key) {
         let at = Coord::new_unchecked((hero.x as i64 + dx) as usize, (hero.y as i64 + dy) as usize);
@@ -162,7 +178,7 @@ fn action_of(
     }
     let action = match key {
         ":" => return Ok((Command::Look, count)),
-        "i" => return Ok((Command::Inventory, count)),
+        "i" => return Ok((Command::Pack, count)),
         "^V" if answers == ["line ?", "pickrow  astral:"] => return Ok((Command::ToAstral, count)),
         "s" => ActionAst::Search,
         "." => ActionAst::Wait,
@@ -295,7 +311,7 @@ fn escapes(line: &str) -> bool {
 
 /// The answers of a group whose cursor has picked its square, among its `keys`.
 pub(super) fn answers_after(keys: Vec<String>) -> impl Iterator<Item = String> {
-    let answers = ["yn ", "pick ", "pickrow "];
+    let answers = ["yn ", "pick ", "pickrow ", "line "];
     let of_cursor = |k: &String| !(escapes(k) || PICK_KEYS.contains(&k.as_str()));
     let after = keys.into_iter().skip_while(of_cursor);
     after.filter(move |k| answers.iter().any(|a| k.starts_with(a)))
@@ -348,10 +364,18 @@ pub(super) fn group_action(
         .filter(|g| !is_answer(g))
         .filter_map(|g| g.strip_prefix("key "))
         .collect();
-    let answers: Vec<&str> = (group.iter())
+    let mut answers: Vec<&str> = (group.iter())
         .filter(|g| is_answer(g))
         .map(String::as_str)
         .collect();
+    // C: invent.c getobj; `?` and `*` list the objects, and the letter is picked there
+    let picked;
+    if let ["yn ?" | "yn *", row, ..] = answers[..] {
+        if let Some(letter) = row.strip_prefix("pick ") {
+            picked = format!("yn {letter}");
+            answers.splice(0..2, [picked.as_str()]);
+        }
+    }
     action_of(&keys, &answers, world)
 }
 

@@ -1,0 +1,14 @@
+; v1-choke: hcolor: turning blue
+@turns
+@lua amulet-strangulation
+@want ^word hcolor .* @ choke_dialogue\(
+@seed 1268647712
+@retry 60
+setup
+set hallu 100
+probe
+log on
+key P
+yn $
+yn-default y
+repeat 20 keys ms

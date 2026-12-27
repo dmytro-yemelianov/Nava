@@ -9,7 +9,7 @@ pub(super) use offense::ceiling_uk;
 
 use super::turn::Hearing;
 use crate::grammar::{an, s_suffix};
-use crate::monnam::{a_monnam, mon_nam, monnam_cap, monverbself, pronoun_gender, MonsterView, Sex};
+use crate::monnam::{a_monnam, mon_nam, monnam_cap, monverbself, MonsterView, Sex};
 use crate::Messages;
 
 /// What the hero hears of a monster she does not see use an item.
@@ -67,9 +67,8 @@ impl Messages {
 
     /// C `precheck` (muse.c:85): a ghost from a milky potion; `halluc` is
     /// the random name a hallucinating hero sees instead.
-    pub fn bottle_ghost_emerges(mon: &MonsterView, halluc: Option<&str>, locale: Locale) -> String {
-        let who = mon_nam(mon, locale);
-        let ghost = halluc.unwrap_or(pick(locale, "ghost", "привид"));
+    pub fn bottle_ghost_emerges(who: &str, halluc: Option<&str>, locale: Locale) -> String {
+        let ghost = crate::t_monster(halluc.unwrap_or("ghost"), locale);
         match locale {
             Locale::En => format!("As {who} opens the bottle, an enormous {ghost} emerges!"),
             Locale::Uk => {
@@ -162,9 +161,8 @@ impl Messages {
 
     /// C `mzapwand` (muse.c:183): "The gnome lord zaps himself with a wand
     /// of teleportation (0:4)!"; `wand` is C `doname`.
-    pub fn zaps_himself_with(mon: &MonsterView, wand: &str, locale: Locale) -> String {
+    pub fn zaps_himself_with(mon: &MonsterView, wand: &str, sex: Sex, locale: Locale) -> String {
         let who = monnam_cap(mon, locale);
-        let sex = pronoun_gender(mon, false);
         match locale {
             Locale::En => format!("{} with {wand}!", monverbself(&who, "zap", None, sex)),
             Locale::Uk => format!("{who} застосовує {wand} на {}!", sex.himself(locale)),
@@ -182,9 +180,14 @@ impl Messages {
 
     /// C `mplayhorn` (muse.c:218, 225): a horn directed at the monster
     /// itself or at the hero; `horn` is C `xname`.
-    pub fn plays_horn_at(mon: &MonsterView, horn: &str, at_self: bool, locale: Locale) -> String {
+    pub fn plays_horn_at(
+        mon: &MonsterView,
+        horn: &str,
+        at_self: bool,
+        sex: Sex,
+        locale: Locale,
+    ) -> String {
         let who = monnam_cap(mon, locale);
-        let sex = pronoun_gender(mon, false);
         match (locale, at_self) {
             (Locale::En, true) => {
                 let objbuf = format!("a {horn} directed at");

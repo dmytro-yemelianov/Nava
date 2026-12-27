@@ -1,0 +1,18 @@
+; a1-conduct-read: literacy and gnosticism broken
+@turns
+@want ^cmd ext conduct
+@retry 5
+yn-default n
+setup
+probe
+log on
+key r
+yn a
+key #
+ext conduct
+key \e
+key #
+ext chronicle
+key \e
+log off
+probe

@@ -3,6 +3,7 @@
 
 use nethacked_arena::{ItemId, ItemLocation};
 use nethacked_core::Reply;
+use nethacked_data::display_words::BOGUSMONS;
 use nethacked_data::{ItemKindId as K, ObjIdx, RoleId};
 use nethacked_i18n::Messages;
 use nethacked_sim::oracle::{self, Trace, TraceEvent};
@@ -557,7 +558,12 @@ fn a_hallucinating_hero_is_called_names() {
         let said = call_floor(&mut w, None, "x");
         let name = said[0].strip_prefix("The rings decide to call you \"");
         let name = name.and_then(|n| n.strip_suffix(".\"")).unwrap();
-        assert!(names.contains(&name), "{name}");
+        // C's unames: the four fixed ones and, twice, a bogus monster
+        let bogus = BOGUSMONS.iter().any(|line| {
+            let line = line.trim_end_matches('_');
+            line.strip_prefix(['-', '_', '+', '|', '=']).unwrap_or(line) == name
+        });
+        assert!(names.contains(&name) || bogus, "{name}");
         w.rn2(7); // another moment
     }
     assert_eq!(w.oc_uname(K::RIN_HUNGER), None);

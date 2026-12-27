@@ -220,9 +220,15 @@ fn lifesaving_once() {
     assert_eq!(w.player_nutrition, 900);
     assert!(w.uamul().is_none() && !w.arena.items.contains_key(amulet));
     assert_eq!(w.ending.umortality, 1);
+    // C done's and really_done's lines of the chronicle
+    let told = |w: &SimulationWorld| w.progress.history.chronicle.last().map(|l| l.text.clone());
+    let averted = "averted death (died of starvation)";
+    assert_eq!(told(&w).as_deref(), Some(averted));
 
     w.player_nutrition = -1000;
     wait_until(&mut w, "");
+    let end = told(&w).unwrap();
+    assert!(end.starts_with("died of starvation"), "{end}");
     assert_eq!(w.game_end().map(|e| e.how), Some(EndHow::Starving));
     assert_eq!(w.ending.umortality, 2);
 }

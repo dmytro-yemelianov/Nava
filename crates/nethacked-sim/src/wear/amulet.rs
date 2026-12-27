@@ -118,7 +118,7 @@ impl SimulationWorld {
             // a form of one sex: only her own sex changed
             say(events, Messages::not_like_yourself(loc));
         }
-        // not modelled: livelog_newform (M8)
+        self.livelog_newform(false, orig_sex, new_sex);
         say(events, Messages::amulet_disintegrates(loc));
         if new_sex == orig_sex {
             self.trycall(amul);
@@ -270,7 +270,7 @@ impl SimulationWorld {
     fn breath_ends(&mut self, mkn: &mut bool, events: &mut Vec<GameEvent>) {
         let cant = self.youmonst_data().is_some_and(cant_drown);
         if self.plight.uinwater && !cant && !self.swimming() {
-            say(events, LiquidLine::InhaleWater.text(self.locale));
+            self.say_hliquid(LiquidLine::InhaleWater.text(self.locale), "water", events);
             *mkn = true; // in case of life-saving
             self.drown(events);
         }

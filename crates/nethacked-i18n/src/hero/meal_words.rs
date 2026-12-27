@@ -1,5 +1,8 @@
 //! What a meal says of a thing, a taste or a gift (C eat.c), beside the fixed
 //! lines of `meal.rs`. Names come from the engine, in the nominative.
+use crate::body_parts::body_state_uk;
+use crate::imagined::Case;
+use crate::imagined::UkGender;
 use crate::{capitalize_first, Messages};
 use nethacked_types::Locale;
 
@@ -95,7 +98,10 @@ impl Messages {
     pub fn rather_light_headed(head: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("You feel rather {head}."),
-            Locale::Uk => "Вам трохи паморочиться.".into(),
+            Locale::Uk => {
+                let state = body_state_uk(head, UkGender::Masculine, Case::Instrumental);
+                format!("Ви почуваєтеся трохи {}.", state.as_deref().unwrap_or(head))
+            }
         }
     }
 
@@ -235,12 +241,15 @@ impl Messages {
 
     /// C `doeat` once detected food was judged: `nose` is `body_part(NOSE)`.
     pub fn nose_stops_tingling(nose: &str, locale: Locale) -> String {
-        match locale {
-            Locale::En => {
-                format!("Your {nose} stops tingling and your sense of smell returns to normal.")
+        let line = {
+            match locale {
+                Locale::En => {
+                    format!("Your {nose} stops tingling and your sense of smell returns to normal.")
+                }
+                Locale::Uk => "Вам більше не лоскоче в носі, і нюх повертається до норми.".into(),
             }
-            Locale::Uk => "Вам більше не лоскоче в носі, і нюх повертається до норми.".into(),
-        }
+        };
+        crate::imagined::body_line(line, locale, "nose", nose)
     }
 
     /// C `doeat` of a rust monster's rustproof meal.

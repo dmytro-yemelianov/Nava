@@ -1,0 +1,14 @@
+; a1-conduct-numbones-1: #conduct after conduct numbones broken 1 time(s)
+@turns
+@want ^cmd ext conduct
+@retry 3
+yn-default n
+setup
+set conduct numbones 1
+probe
+log on
+key #
+ext conduct
+key \e
+log off
+probe

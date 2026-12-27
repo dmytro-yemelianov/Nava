@@ -1,0 +1,2 @@
+-- a2-vanquished-unique-many: a unique dead thrice
+--@include mgroom

@@ -2,15 +2,18 @@
 
 use nethacked_types::Locale;
 
-use crate::Messages;
+use crate::{Imagined, Messages};
 
 impl Messages {
     /// C `canletgo` (do.c:702): a leash tied to a pet.
     pub fn leash_tied(hand: &str, locale: Locale) -> String {
-        match locale {
-            Locale::En => format!("The leash is tied around your {hand}."),
-            Locale::Uk => "Повідець обвʼязано навколо вашої руки.".into(),
-        }
+        let line = {
+            match locale {
+                Locale::En => format!("The leash is tied around your {hand}."),
+                Locale::Uk => "Повідець обвʼязано навколо вашої руки.".into(),
+            }
+        };
+        crate::imagined::body_line(line, locale, "hand", hand)
     }
 
     /// C `in_container` (pickup.c:2592): `tobj` is `Tobjnam(obj, "are")`.
@@ -22,10 +25,10 @@ impl Messages {
     }
 
     /// C `doapply` of a eucalyptus leaf: `glows` is `Yobjnam2(obj, "glow")`.
-    pub fn glows_brown(glows: &str, locale: Locale) -> String {
+    pub fn glows_brown(glows: &str, brown: Imagined, locale: Locale) -> String {
         match locale {
-            Locale::En => format!("{glows} brown."),
-            Locale::Uk => format!("{glows} коричневим."),
+            Locale::En => format!("{glows} {}.", brown.en()),
+            Locale::Uk => format!("{glows} {}.", brown.glow_uk()),
         }
     }
 

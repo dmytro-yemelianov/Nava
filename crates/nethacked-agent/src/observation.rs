@@ -32,9 +32,28 @@ pub struct GameObservation {
     pub ascii_map: String,
     pub last_events: Vec<GameEvent>,
     pub is_game_over: bool,
+    /// The pages of the last step, which C shows in a window (`^X`, `#conduct`,
+    /// a novel's passage): each its title, if it has one, and its lines.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub pages: Vec<Vec<String>>,
+    /// For each page, how many of the step's lines are said before its window.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub page_after: Vec<usize>,
     /// The question the engine waits on; answer it with the `answer` action.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub question: Option<Box<nethacked_sim::question::QuestionView>>,
+}
+
+/// The pages of a step's events.
+pub fn pages_of(events: &[GameEvent]) -> Vec<Vec<String>> {
+    let page = |e: &GameEvent| match e {
+        GameEvent::Page { title, lines } => {
+            let head = (!title.is_empty()).then(|| title.clone());
+            Some(head.into_iter().chain(lines.iter().cloned()).collect())
+        }
+        _ => None,
+    };
+    events.iter().filter_map(page).collect()
 }
 
 /// Detailed inspection of a specific tile.
@@ -45,4 +64,25 @@ pub struct TileInspection {
     pub is_passable: bool,
     pub is_transparent: bool,
     pub occupant: Option<ActorObservation>,
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn an_untitled_page_keeps_its_blank_lines_whatever_follows_it() {
+        let lines = vec!["one".to_string(), String::new(), "two".to_string()];
+        let title = String::new();
+        let events = [
+            GameEvent::Page {
+                title,
+                lines: lines.clone(),
+            },
+            GameEvent::LogMessage {
+                text: "after".into(),
+            },
+        ];
+        assert_eq!(pages_of(&events), vec![lines]);
+    }
 }

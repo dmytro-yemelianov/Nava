@@ -10,7 +10,6 @@ use nethacked_types::{Coord, Locale, Tile, TrapType};
 use super::defensive::DefUse;
 use super::escape::MIGR_RANDOM;
 use crate::events::GameEvent;
-use crate::memory::trapname;
 use crate::mon_types::MTrap;
 use crate::monmove::gait::gait;
 use crate::mtrap::mintrapflags::FORCEBUNGLE;
@@ -68,12 +67,11 @@ impl SimulationWorld {
                 Locale::En => nethacked_i18n::grammar::vtense(Some("mon"), &verb),
                 Locale::Uk => verb,
             };
-            // not modelled: trapname's names for a hallucinating hero (M8)
             let ttyp = self.trap_at(to).unwrap_or(TrapType::Teleport);
-            let (trap, view) = (trapname(ttyp), self.monster_view(mon));
+            let (trap, view) = (self.trapname(ttyp), self.monster_view(mon));
             let line = match is_hole(ttyp) {
-                true => Messages::mon_goes_into_trap(&view, &verb, trap, self.locale),
-                false => Messages::moves_onto_trap(&view, &verb, trap, self.locale),
+                true => Messages::mon_goes_into_trap(&view, &verb, &trap, self.locale),
+                false => Messages::moves_onto_trap(&view, &verb, &trap, self.locale),
             };
             say(events, &line);
         }
@@ -126,13 +124,15 @@ impl SimulationWorld {
                 events,
                 &Messages::mon_goes_through(&who, dives, self.locale),
             );
-        } else if let Some(you) = self.you_hear() {
+        } else {
             // not modelled: Soundeffect(se_crash_through_floor) (M8)
             let surface = self.surface(at);
-            say(
-                events,
-                &Messages::hear_crash_through(you, surface, self.locale),
-            );
+            if let Some(you) = self.you_hear() {
+                say(
+                    events,
+                    &Messages::hear_crash_through(you, surface, self.locale),
+                );
+            }
         }
         self.fill_pit(at, events);
         // we made sure that there is a level for mtmp to go to

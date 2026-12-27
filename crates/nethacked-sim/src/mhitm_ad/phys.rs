@@ -9,7 +9,7 @@ use nethacked_data::monsters::MonsterSpeciesId as Pm;
 use nethacked_data::{ItemKindId as K, Prop, WornMask};
 use nethacked_i18n::grammar::s_suffix;
 use nethacked_i18n::monnam::{mon_nam_too, monnam_cap};
-use nethacked_i18n::{Locale, Messages};
+use nethacked_i18n::Messages;
 use nethacked_types::{Attack, AttackType as At};
 
 use crate::attributes::Attr;
@@ -180,11 +180,11 @@ impl SimulationWorld {
             return;
         }
         let view = self.monster_view(magr);
-        let monnam = monnam_cap(&view, Locale::En);
+        let monnam = monnam_cap(&view, self.locale);
         let subj = self.mon_poisons_subj(magr, mattk);
         let buf = format!("{} {subj}", s_suffix(&monnam));
         // the same line as attrib.c:334's of `buf`, in the hero's language
-        let told = Messages::mon_attack_poisoned(&view, subj, self.locale);
+        let told = Messages::mon_attack_poisoned(&monnam, subj, self.locale);
         self.poisoned(
             (&buf, &told),
             (crate::progress::A_STR, &view.name),
@@ -307,7 +307,8 @@ impl SimulationWorld {
             let told = self.artifact_hit(Some(magr), mdef, mwep, &mut mhm.damage, dieroll, events);
             if !told {
                 if self.attack.vis {
-                    let whom = mon_nam_too(&self.monster_view(mdef), mdef == magr, self.locale);
+                    let same = (mdef == magr).then(|| self.pronoun_sex(mdef));
+                    let whom = mon_nam_too(&self.monster_view(mdef), same, self.locale);
                     let who = self.monster_view(magr);
                     say(events, &Messages::mon_hits_mon(&who, &whom, self.locale));
                 }

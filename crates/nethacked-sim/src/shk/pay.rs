@@ -121,7 +121,8 @@ impl SimulationWorld {
             shkp = self.next_shkp(after(&fmon, shkp), false)?;
         }
         if Some(shkp) != k.resident && !self.m_next2u(shkp) {
-            self.pay_say(PayLine::NotNear(&self.shknam_cap(shkp)), events);
+            let shk = self.shknam_cap(shkp);
+            self.pay_say(PayLine::NotNear(&shk), events);
             return None;
         }
         Some(shkp)
@@ -156,7 +157,8 @@ impl SimulationWorld {
             return None;
         }
         if Some(mtmp) != resident && !self.m_next2u(mtmp) {
-            self.pay_say(PayLine::TooFar(&self.shknam_cap(mtmp)), events);
+            let shk = self.shknam_cap(mtmp);
+            self.pay_say(PayLine::TooFar(&shk), events);
             return None;
         }
         Some(mtmp)
@@ -182,8 +184,8 @@ impl SimulationWorld {
         }
         if self.mon_helpless(shkp) {
             // still asleep/paralyzed
-            let naps = self.rn2(2) != 0;
-            self.pay_say(PayLine::Napping(&self.shknam_cap(shkp), naps), events);
+            let (shk, naps) = (self.shknam_cap(shkp), self.rn2(2) != 0);
+            self.pay_say(PayLine::Napping(&shk, naps), events);
             return false;
         }
         if Some(shkp) != resident && !self.shk_angry(shkp) {
@@ -223,8 +225,9 @@ impl SimulationWorld {
         stashed: bool,
         events: &mut Vec<GameEvent>,
     ) {
-        let (umoney, shk) = (self.money_cnt(), self.shkname(shkp));
+        let umoney = self.money_cnt();
         if ltmp == 0 {
+            let shk = self.shkname(shkp);
             return self.pay_say(PayLine::OweNothing(&shk), events);
         }
         if umoney == 0 {
@@ -237,8 +240,8 @@ impl SimulationWorld {
             }
             return;
         }
-        let he = self.noit_pronoun(shkp, Pronoun::He);
-        let asked = (umoney > ltmp).then_some((ltmp, he));
+        let shk = self.shkname(shkp);
+        let asked = (umoney > ltmp).then(|| (ltmp, self.noit_pronoun(shkp, Pronoun::He)));
         say(
             events,
             &Messages::you_give_shk(&shk, asked, stashed, self.locale),
@@ -248,6 +251,7 @@ impl SimulationWorld {
             self.pay_say(PayLine::GoldHidden, events);
         }
         if umoney < ltmp / 2 || (umoney < ltmp && stashed) {
+            let he = self.noit_pronoun(shkp, Pronoun::He);
             self.pay_say(PayLine::NotSatisfied(he), events);
         } else {
             self.make_happy_shk(shkp, false, events);
@@ -264,8 +268,9 @@ impl SimulationWorld {
         stashed: bool,
         events: &mut Vec<GameEvent>,
     ) {
-        let (umoney, shk) = (self.money_cnt(), self.shkname(shkp));
+        let umoney = self.money_cnt();
         if ltmp == 0 && !self.shk_angry(shkp) {
+            let shk = self.shkname(shkp);
             self.pay_say(PayLine::OweNothing(&shk), events);
             if umoney == 0 {
                 say(
@@ -274,12 +279,14 @@ impl SimulationWorld {
                 );
             }
         } else if ltmp != 0 {
+            let shk = self.shkname(shkp);
             self.pay_say(PayLine::AfterBlood(&shk), events);
             if umoney < ltmp / 2 || (umoney < ltmp && stashed) {
                 return self.too_poor_for(shkp, stashed, events);
             }
             let his = self.noit_pronoun(shkp, Pronoun::His);
             self.pay_say(PayLine::ShopRobbed(his), events);
+            let (shk, his) = (self.shkname(shkp), self.noit_pronoun(shkp, Pronoun::His));
             self.pay_say(PayLine::Compensate(umoney < ltmp, &shk, his), events);
             self.pay(umoney.min(ltmp), shkp, events);
             self.make_happy_shk(shkp, false, events);
@@ -303,7 +310,8 @@ impl SimulationWorld {
     /// A thousand gold pieces for a shopkeeper who is after her hide.
     // C: shk.c dopay
     fn appease_shk(&mut self, shkp: ActorId, stashed: bool, events: &mut Vec<GameEvent>) {
-        self.pay_say(PayLine::AfterYourHide(&self.shknam_cap(shkp)), events);
+        let shk = self.shknam_cap(shkp);
+        self.pay_say(PayLine::AfterYourHide(&shk), events);
         if self.money_cnt() < 1000 {
             return self.too_poor_for(shkp, stashed, events);
         }
@@ -320,7 +328,8 @@ impl SimulationWorld {
         if !customer || self.rn2(3) != 0 {
             self.make_happy_shk(shkp, false, events);
         } else {
-            self.pay_say(PayLine::AngryAsEver(&self.shkname(shkp)), events);
+            let shk = self.shkname(shkp);
+            self.pay_say(PayLine::AngryAsEver(&shk), events);
         }
     }
 
@@ -372,8 +381,8 @@ impl SimulationWorld {
         let (shk, nods) = if !self.deaf() && !self.muteshk(shkp) {
             (self.shkname(shkp), None)
         } else {
-            let his = self.noit_pronoun(shkp, Pronoun::His);
-            (self.shknam_cap(shkp), Some(his))
+            let shk = self.shknam_cap(shkp);
+            (shk, Some(self.noit_pronoun(shkp, Pronoun::His)))
         };
         say(
             events,

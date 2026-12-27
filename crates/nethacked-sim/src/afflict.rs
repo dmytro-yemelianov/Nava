@@ -242,7 +242,8 @@ impl SimulationWorld {
         let vis = self.attack.vis;
         if vis && spot_a {
             let subj = self.mon_poisons_subj(magr, mattk);
-            let text = Messages::mon_attack_poisoned(&self.monster_view(magr), subj, self.locale);
+            let who = nethacked_i18n::monnam::monnam_cap(&self.monster_view(magr), self.locale);
+            let text = Messages::mon_attack_poisoned(&who, subj, self.locale);
             say(events, &text);
         }
         if self.resists_elem(mdef, Prop::PoisonRes) {

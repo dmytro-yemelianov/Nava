@@ -1,0 +1,23 @@
+; v1-underwater-fire-blessed: hliquid: a confused scroll of fire under water
+@turns
+@want ^word hliquid .* @ seffect_fire\(
+@retry 40
+@nowizard
+yn-default n
+setup
+set hallu 100
+set confused 60
+probe
+log on
+key P
+yn a
+key m
+key l
+key r
+yn b
+key h
+key h
+key .
+key s
+log off
+probe

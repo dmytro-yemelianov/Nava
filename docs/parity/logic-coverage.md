@@ -9,19 +9,19 @@ Referenced is not the same as ported exactly.
 
 |  | Functions | Mechanics | Referenced | Tested |
 |---|---:|---:|---:|---:|
-| all | 5081 | 1664 | 1471 | 829 |
+| all | 5086 | 1664 | 1484 | 834 |
 
 ## By area
 
 | Area | Functions | Mechanics | Referenced | Tested |
 |---|---:|---:|---:|---:|
-| combat | 251 | 169 | 169 | 107 |
+| combat | 251 | 169 | 169 | 108 |
 | hero | 229 | 90 | 89 | 36 |
-| interface | 1616 | 233 | 87 | 44 |
-| items | 1303 | 541 | 517 | 260 |
+| interface | 1619 | 233 | 98 | 50 |
+| items | 1305 | 541 | 517 | 262 |
 | levelgen | 572 | 125 | 115 | 37 |
-| monsters | 462 | 184 | 183 | 141 |
-| world | 648 | 322 | 311 | 204 |
+| monsters | 462 | 184 | 184 | 139 |
+| world | 648 | 322 | 312 | 202 |
 
 ## By file
 
@@ -46,8 +46,8 @@ Referenced is not the same as ported exactly.
 | dig.c | world | 34 | 19 | 18 | 13 |
 | display.c | interface | 71 | 1 | 0 | 0 |
 | dlb.c | interface | 0 | 0 | 0 | 0 |
-| do.c | world | 44 | 33 | 25 | 19 |
-| do_name.c | interface | 55 | 12 | 11 | 6 |
+| do.c | world | 44 | 33 | 26 | 18 |
+| do_name.c | interface | 57 | 12 | 12 | 7 |
 | do_wear.c | items | 79 | 42 | 40 | 22 |
 | dog.c | monsters | 21 | 9 | 9 | 6 |
 | dogmove.c | monsters | 20 | 9 | 9 | 8 |
@@ -57,20 +57,20 @@ Referenced is not the same as ported exactly.
 | dungeon.c | levelgen | 110 | 15 | 15 | 8 |
 | earlyarg.c | interface | 12 | 0 | 0 | 0 |
 | eat.c | items | 77 | 41 | 40 | 13 |
-| end.c | interface | 29 | 9 | 8 | 6 |
+| end.c | interface | 29 | 9 | 8 | 7 |
 | engrave.c | world | 34 | 14 | 14 | 8 |
 | exper.c | hero | 9 | 4 | 4 | 2 |
 | explode.c | combat | 8 | 5 | 5 | 3 |
 | extralev.c | levelgen | 6 | 6 | 6 | 0 |
-| files.c | interface | 68 | 5 | 0 | 0 |
+| files.c | interface | 68 | 5 | 2 | 1 |
 | fountain.c | world | 16 | 16 | 16 | 10 |
 | getpos.c | interface | 22 | 3 | 1 | 1 |
 | glyphs.c | interface | 27 | 0 | 0 | 0 |
 | hack.c | world | 95 | 45 | 44 | 29 |
-| hacklib.c | interface | 48 | 0 | 0 | 0 |
+| hacklib.c | interface | 49 | 0 | 0 | 0 |
 | iactions.c | interface | 5 | 1 | 0 | 0 |
-| insight.c | interface | 46 | 8 | 6 | 0 |
-| invent.c | items | 119 | 37 | 28 | 16 |
+| insight.c | interface | 46 | 8 | 8 | 1 |
+| invent.c | items | 120 | 37 | 28 | 16 |
 | isaac64.c | interface | 8 | 0 | 0 | 0 |
 | light.c | items | 29 | 0 | 0 | 0 |
 | lock.c | world | 20 | 11 | 11 | 8 |
@@ -86,7 +86,7 @@ Referenced is not the same as ported exactly.
 | mkmaze.c | levelgen | 44 | 23 | 22 | 4 |
 | mkobj.c | items | 99 | 23 | 23 | 13 |
 | mkroom.c | levelgen | 30 | 12 | 12 | 4 |
-| mon.c | monsters | 129 | 47 | 46 | 39 |
+| mon.c | monsters | 129 | 47 | 47 | 37 |
 | mondata.c | monsters | 59 | 3 | 3 | 3 |
 | monmove.c | monsters | 52 | 21 | 21 | 16 |
 | monst.c | monsters | 1 | 0 | 0 | 0 |
@@ -101,8 +101,8 @@ Referenced is not the same as ported exactly.
 | o_init.c | items | 27 | 7 | 7 | 4 |
 | objects.c | items | 1 | 0 | 0 | 0 |
 | objnam.c | items | 87 | 9 | 7 | 2 |
-| options.c | interface | 224 | 34 | 0 | 0 |
-| pager.c | interface | 46 | 10 | 1 | 1 |
+| options.c | interface | 224 | 34 | 3 | 1 |
+| pager.c | interface | 46 | 10 | 2 | 1 |
 | pickup.c | items | 66 | 32 | 27 | 19 |
 | pline.c | interface | 31 | 11 | 3 | 1 |
 | polyself.c | hero | 34 | 20 | 20 | 2 |
@@ -119,12 +119,12 @@ Referenced is not the same as ported exactly.
 | rip.c | interface | 2 | 0 | 0 | 0 |
 | rnd.c | interface | 15 | 4 | 4 | 3 |
 | role.c | hero | 47 | 12 | 12 | 3 |
-| rumors.c | interface | 17 | 5 | 2 | 0 |
+| rumors.c | interface | 17 | 5 | 4 | 1 |
 | save.c | interface | 26 | 5 | 2 | 2 |
 | selvar.c | interface | 26 | 5 | 5 | 0 |
 | sfbase.c | interface | 111 | 0 | 0 | 0 |
 | sfstruct.c | interface | 17 | 1 | 0 | 0 |
-| shk.c | items | 137 | 47 | 47 | 30 |
+| shk.c | items | 138 | 47 | 47 | 32 |
 | shknam.c | items | 17 | 7 | 7 | 3 |
 | sit.c | items | 7 | 7 | 7 | 6 |
 | sounds.c | interface | 28 | 15 | 15 | 6 |
@@ -137,12 +137,12 @@ Referenced is not the same as ported exactly.
 | symbols.c | interface | 27 | 1 | 0 | 0 |
 | sys.c | interface | 3 | 0 | 0 | 0 |
 | teleport.c | world | 37 | 23 | 22 | 20 |
-| timeout.c | world | 54 | 19 | 19 | 10 |
+| timeout.c | world | 54 | 19 | 19 | 11 |
 | topten.c | interface | 24 | 2 | 2 | 0 |
 | track.c | world | 6 | 0 | 0 | 0 |
-| trap.c | world | 124 | 73 | 73 | 52 |
+| trap.c | world | 124 | 73 | 73 | 50 |
 | u_init.c | hero | 17 | 6 | 6 | 6 |
-| uhitm.c | combat | 102 | 80 | 80 | 44 |
+| uhitm.c | combat | 102 | 80 | 80 | 45 |
 | utf8map.c | interface | 6 | 0 | 0 | 0 |
 | vault.c | world | 25 | 11 | 11 | 6 |
 | version.c | interface | 18 | 2 | 0 | 0 |

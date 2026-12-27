@@ -47,11 +47,7 @@ struct SessionState {
 impl AgentSession {
     /// The save of this session: the world and the `^P` ring (C `dosave0`).
     pub fn save_bytes(&self) -> Vec<u8> {
-        let world = self
-            .world()
-            .to_save_json()
-            .and_then(|json| serde_json::from_str(&json))
-            .expect("the world serializes");
+        let world = self.world_value();
         let envelope = Envelope {
             magic: MAGIC.into(),
             format: SAVE_FORMAT_VERSION,
@@ -62,6 +58,21 @@ impl AgentSession {
             },
         };
         serde_json::to_vec(&envelope).expect("the envelope serializes")
+    }
+
+    /// The world as a save holds it, the time played added up to now (C
+    /// `dosave0`).
+    // C: save.c dosave0
+    fn world_value(&self) -> Value {
+        let world = self.world();
+        let mut value: Value = world
+            .to_save_json()
+            .and_then(|json| serde_json::from_str(&json))
+            .expect("the world serializes");
+        let now = self.host_now().or(world.clock.now);
+        let time = world.progress.history.urealtime.settled(now);
+        value["progress"]["history"]["urealtime"] = serde_json::json!(time);
+        value
     }
 
     /// Restore a save made under the vanilla rules; return the session and
@@ -155,14 +166,25 @@ fn locale_of(value: &Value) -> Locale {
 
 // C: allmain.c welcome(FALSE): Hello(), the name, then the race adjective and
 // the role name. C adds the alignment only after a conversion and the sex only
-// after a change; the core has neither.
+// after a change; the core has neither. A hallucinating hero first hears of the
+// audience (allmain.c:869-870). A doomed one has a line of her own, and nothing
+// else (allmain.c:862-867).
 fn welcome_back(w: &SimulationWorld) -> Vec<String> {
+    if let Some(how) = w.doomed_inside() {
+        return vec![Messages::back_but_dead_inside(how, w.locale)];
+    }
     let g = Greeting::of(w);
     let (race, role) = (&g.race, &g.role);
     let welcome = Messages::welcome_back(g.hello, g.name, race, role, w.locale);
     let mut events = Vec::new();
     w.hellish_smoke_mesg(&mut events);
-    let mut lines = vec![welcome];
+    let audience = Messages::filmed_undead_audience(w.locale);
+    let mut lines: Vec<String> = w
+        .hallucination()
+        .then(|| audience.into())
+        .into_iter()
+        .collect();
+    lines.push(welcome);
     lines.extend(lines_of_events(events));
     lines.extend(w.level_annotation());
     lines

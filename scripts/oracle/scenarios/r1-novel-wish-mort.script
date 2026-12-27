@@ -1,0 +1,16 @@
+; r1-novel-wish-mort: a novel wished by the title Mort and read
+@turns
+@want ^msg [^\n]*(novel|Mort)
+@retry 30
+yn-default n
+setup
+probe
+log on
+key ^W
+line novel named Mort
+key i
+key r
+yn a
+key s
+log off
+probe

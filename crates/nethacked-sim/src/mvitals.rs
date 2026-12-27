@@ -75,7 +75,7 @@ impl SimulationWorld {
     }
 
     /// C's genocideless conduct: `num_genocides() == 0`.
-    // C: insight.c show_conduct
+    // C: part of `show_conduct` (insight.c)
     pub fn genocideless(&self) -> bool {
         self.num_genocides() == 0
     }

@@ -17,7 +17,7 @@ use nethacked_types::{Alignment, Coord, DoorState, Tile};
 
 use crate::command::Plan;
 use crate::ending::game_over;
-use crate::look::{floor_names, self_lookat};
+use crate::look::floor_names;
 use crate::messages::step_messages;
 use crate::session::AgentSession;
 
@@ -108,9 +108,12 @@ fn look_here(
     let loc = w.locale;
     let blind = hero_blind(w);
     let skip_objects = obj_cnt >= PILE_LIMIT;
-    let trap = w.trap_lookat(here);
+    let trap = match skip_objects {
+        true => String::new(),
+        false => w.trap_lookat(here),
+    };
     let mut lines = Vec::new();
-    if !skip_objects && !trap.is_empty() {
+    if !trap.is_empty() {
         lines.push(Messages::there_is_here(&trap, loc));
     }
     let mut feature = dfeature_at(w, here);
@@ -212,7 +215,7 @@ fn look_inside(w: &mut SimulationWorld, mon: ActorId, events: &mut Vec<GameEvent
     lines.extend(minvent.iter().map(|&id| w.doname_observe(id)));
     let ptr = w.ruleset.monster_for_actor(&w.arena.actors[mon]);
     lines.push(Messages::swallowed_creatures(ptr.is_some_and(digests), loc).into());
-    lines.push(an(&self_lookat(w)));
+    lines.push(an(&w.self_lookat()));
     lines
 }
 
@@ -236,7 +239,7 @@ fn feel_floor(
             lines.push(Messages::try_to_feel_on_it(loc).into());
         }
         tile => {
-            let on = reach.then(|| w.surface(here));
+            let on = reach.then(|| w.true_surface(here));
             lines.push(Messages::try_to_feel(on, loc));
             // C: a dfeature equal to `surface`, the doorway, is not repeated.
             if matches!(
@@ -328,7 +331,7 @@ fn read_engr_at(w: &SimulationWorld, c: Coord) -> Vec<String> {
         false => Messages::you_read(&e.text, loc),
     };
     vec![
-        Messages::engraving_here(kind, w.surface(c), ice, loc),
+        Messages::engraving_here(kind, w.true_surface(c), ice, loc),
         words,
     ]
 }

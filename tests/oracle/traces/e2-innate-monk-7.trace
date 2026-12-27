@@ -1,0 +1,163 @@
+# scenario: e2-innate-monk-7
+# role: Monk
+# race: human
+# gender: female
+# align: neutral
+# St: 16
+# Dx: 12
+# Co: 13
+# In: 10
+# Wi: 14
+# Ch: 11
+# hp: 900
+# hpmax: 900
+# pw: 500
+# pwmax: 500
+# xl: 1
+# exp: 0
+# dlvl: 1
+# nutrition: 900
+# moves: 1
+# luck: 0
+# encumbrance: Unencumbered
+# setup: e2-innate-monk-7.lua
+# debug_flags: mongen=on hunger=off
+# seed: 2911995862
+# now: 1797163200
+# script-hash: a83a8aa289911119
+# end-St: 16
+# end-Dx: 12
+# end-Co: 13
+# end-In: 10
+# end-Wi: 14
+# end-Ch: 11
+# end-hp: 926
+# end-hpmax: 926
+# end-pw: 533
+# end-pwmax: 533
+# end-xl: 7
+# end-exp: 640
+# end-dlvl: 1
+# end-nutrition: 900
+# end-moves: 1
+# end-luck: 0
+# end-encumbrance: Unencumbered
+level begin dnum=0 dlevel=1 depth=1 ledger=1 cols=80 rows=21 nroom=0 flags={"noteleport":0,"hardfloor":0,"nommap":0,"shortsighted":0,"has_temple":0,"has_shop":0,"has_vault":0,"has_zoo":0,"has_court":0,"has_morgue":0,"has_beehive":0,"has_barracks":0,"has_swamp":0,"has_town":0,"sokoban_rules":0,"is_maze_lev":0,"is_cavernous_lev":0,"arboreal":0,"rndmongen":0,"deathdrops":1,"graveyard":0,"noautosearch":0,"fumaroles":0,"stormy":0,"temperature":0,"nfountains":0,"nsinks":0,"debug_mongen":0} special={"rogue":0,"water":0,"air":0,"fire":0,"earth":0,"astral":0,"stronghold":0,"knox":0,"medusa":0,"oracle":0,"valley":0,"sanctum":0,"wiz1":0,"bigroom":0,"juiblex":0,"mineend":0,"sokoban":0,"endgame":0,"hell":0,"quest":0,"mines":0,"wtower":0,"vtower":0,"invocation":0}
+level looks 97:99 99:100 100:97 146:149 148:146 149:148 159:160 160:161 161:162 162:159 168:170 170:168 173:194 174:177 175:173 176:179 177:188 178:193 179:198 180:189 182:178 183:180 184:176 185:184 186:190 187:195 188:183 189:199 190:175 191:186 192:182 193:174 194:192 195:185 196:187 197:200 198:191 199:197 200:196 201:204 202:207 203:210 204:209 205:211 206:202 207:206 208:203 209:205 210:201 211:208 297:314 298:311 299:313 301:304 302:320 303:315 304:307 305:308 306:310 307:309 308:298 309:301 310:312 311:299 312:319 313:302 314:303 315:321 316:297 317:306 318:305 319:316 320:318 321:317 323:354 324:329 325:352 326:357 327:362 328:363 329:325 330:346 331:338 332:340 333:335 334:341 335:349 336:361 337:324 338:332 339:356 340:355 341:323 342:360 343:328 344:334 345:327 346:351 348:345 349:336 350:348 351:344 352:326 353:331 354:343 355:358 356:337 357:333 358:330 360:353 361:342 362:339 363:350 366:377 367:404 368:385 369:379 370:367 371:397 373:369 374:391 375:386 376:396 377:380 378:375 379:366 380:406 381:371 382:388 383:403 384:405 385:399 386:373 387:382 388:395 389:400 390:383 391:387 392:368 393:392 395:398 396:374 397:370 398:384 399:378 400:393 401:390 402:381 403:389 404:402 405:376 406:401 410:414 412:435 413:430 414:424 415:413 416:429 417:423 418:420 419:426 420:425 421:412 422:417 423:436 424:416 425:433 426:431 427:419 428:410 429:421 430:415 431:428 432:422 433:418 435:427 436:437 437:432 448:443 457:445
+level row 0 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 1 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 2 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 3 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 4 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 5 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000008{8}3/20{68}00 roomno=00{80}
+level row 6 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 7 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 8 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 9 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 10 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 11 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 12 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 13 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 14 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 15 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 16 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 17 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 18 typ=20202P{77}20 flags=0O0800{68}0100{8}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 19 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 20 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level doors n=0
+level dest updest=[10,5,10,5,-1,-1,-1,-1] dndest=[10,5,10,5,-1,-1,-1,-1]
+level stair 70,18 up=1 ladder=0 to=7,5 traversed=0
+level floor
+level regions n=0 list=[]
+level timers n=0 list=[]
+hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=16 luck=0 uluck=0 moreluck=0 align=0 alignrecord=10 alignabuse=0 uhave=0 moves=1 ident=130 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=336 umonster=336 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=336 race=260 gold=0 ux0=60 uy0=17 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=500 uenmax=500 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=14 ublessed=0 multi=0 mon_moving=0 int=10 wis=14 dex=12 con=13 cha=11 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[3,0,0,83886080],[29,0,0,83886080],[64,0,0,83886080]] track={"cnt":0,"pnt":0,"sq":[]} pack=[]
+cmd key #
+cmd ext levelchange
+ask To what experience level do you want to be set?
+cmd line 7
+msg You feel more experienced.
+rng rnd(8)=6 @newhp attrib.c:1101
+rng rnd(2)=2 @newhp attrib.c:1103
+rng rn2(9)=0 @newpw exper.c:64
+msg Welcome to experience level 2.
+msg You feel more experienced.
+rng rnd(8)=1 @newhp attrib.c:1101
+rng rnd(2)=1 @newhp attrib.c:1103
+rng rn2(9)=4 @newpw exper.c:64
+msg Welcome to experience level 3.
+msg You feel healthy!
+msg You feel more experienced.
+rng rnd(8)=2 @newhp attrib.c:1101
+rng rnd(2)=1 @newhp attrib.c:1103
+rng rn2(9)=3 @newpw exper.c:64
+msg Welcome to experience level 4.
+msg You feel more experienced.
+rng rnd(8)=1 @newhp attrib.c:1101
+rng rnd(2)=1 @newhp attrib.c:1103
+rng rn2(9)=6 @newpw exper.c:64
+msg Welcome to experience level 5.
+msg You feel stealthy!
+msg You feel more experienced.
+rng rnd(8)=5 @newhp attrib.c:1101
+rng rnd(2)=1 @newhp attrib.c:1103
+rng rn2(9)=1 @newpw exper.c:64
+msg Welcome to experience level 6.
+msg You feel more experienced.
+rng rnd(8)=4 @newhp attrib.c:1101
+rng rnd(2)=1 @newhp attrib.c:1103
+rng rn2(9)=7 @newpw exper.c:64
+msg Welcome to experience level 7.
+msg You feel sensitive!
+hero hp=926 hpmax=926 ulevel=7 uexp=640 uen=533 uenmax=533 uhppeak=926 props=[[3,0,0,83886080],[6,0,0,16777216],[29,0,0,83886080],[31,0,0,16777216],[42,0,0,16777216],[64,0,0,83886080]]
+cmd key ^X
+menu Wizard the Monk's attributes:
+menu
+menu Background:
+menu  You are an Initiate, a level 7 female human Monk.
+menu  You are neutral, on a mission for Chih Sung-tzu
+menu  who is opposed by Shan Lai Ching (lawful) and Huan Ti (chaotic).
+menu  You are right-handed.
+menu  You are in the Dungeons of Doom, on level 1.
+menu  You have just started your adventure.
+menu  You have 640 experience points, 640 more needed to attain level 8.
+menu
+menu Basics:
+menu  You have all 926 hit points.
+menu  You have all 533 energy points (spell power).
+menu  Your armor class is 10.
+menu  Your wallet is empty.
+menu  Autopickup is off.
+menu
+menu Characteristics:
+menu  Your strength is 16.
+menu  Your dexterity is 12.
+menu  Your constitution is 13.
+menu  Your intelligence is 10.
+menu  Your wisdom is 14.
+menu  Your charisma is 11.
+menu
+menu Status:
+menu  You aren't hungry <900>.
+menu  You are unencumbered <-775>.
+menu  You are bare handed.
+menu  You have basic skill with martial arts.
+menu  You aren't wearing any armor.
+menu
+menu Attributes:
+menu  You are fervently aligned.
+menu  Your alignment is 10.
+menu  You are sleep resistant innately.
+menu  You are poison resistant because of your experience.
+menu  You see invisible innately.
+menu  You are warned because of your experience.
+menu  You are stealthy because of your experience.
+menu  You are fast innately.
+menu  Your luck is zero.
+menu  You can't safely pray (300).
+menu
+menu Miscellaneous:
+menu  You are running in debug mode.
+menu  You haven't encountered any bones levels.
+menu  Total elapsed playing time is none.
+cmd key \e

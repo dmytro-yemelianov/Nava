@@ -63,8 +63,10 @@ impl SimulationWorld {
     // The session asks "Kick your steed?" before it sends the command.
     // C: dokick.c dokick
     pub(crate) fn dokick(&mut self, target: Coord, events: &mut Vec<GameEvent>) -> bool {
-        if let Some(why) = self.cannot_kick() {
-            self.say_cannot_kick(why, events);
+        if let Err(why) = self.can_kick() {
+            if let Some(why) = why {
+                self.say_cannot_kick(why, events);
+            }
             return false;
         }
         if self.kicks_the_steed(events) {
@@ -118,7 +120,11 @@ impl SimulationWorld {
         let pool = self.is_pool(at);
         if (pool || tile == Tile::LavaWall) != self.plight.uinwater {
             // objects normally can't be removed from water by kicking
-            return say(events, Messages::kick_splashes(!pool, self.locale));
+            return self.say_hliquid(
+                Messages::kick_splashes(!pool, self.locale),
+                if pool { "water" } else { "lava" },
+                events,
+            );
         }
         let floats = self.levitation() && !self.is_airlevel() && !self.is_waterlevel();
         let pile = !self.arena.items_at_floor(at).is_empty();
@@ -152,39 +158,44 @@ impl SimulationWorld {
         self.h_or_e(Prop::PassesWalls) || self.youmonst_data().is_some_and(passes_walls)
     }
 
-    /// `dokick`: why the hero cannot kick at all.
+    /// `dokick`'s `no_kick`: `Err` when the hero cannot kick at all, with the
+    /// reason if C has a line for it.
     // C: dokick.c dokick
-    fn cannot_kick(&mut self) -> Option<CannotKick> {
+    fn can_kick(&mut self) -> Result<(), Option<CannotKick>> {
         let form = |test: fn(&nethacked_data::ruleset::MonsterDef) -> bool| {
             self.youmonst_data().is_some_and(test)
         };
         if form(|d| nolimbs(d) || slithy(d)) {
-            return Some(CannotKick::NoLegs);
+            return Err(Some(CannotKick::NoLegs));
         } else if form(verysmall) {
-            return Some(CannotKick::TooSmall);
+            return Err(Some(CannotKick::TooSmall));
         } else if self.usteed().is_some() {
-            return None; // what follows is of her own feet
+            return Ok(()); // what follows is of her own feet
         }
         if self.wounded_legs() {
-            return Some(CannotKick::Wounded(self.wounded_side()));
+            return Err(Some(CannotKick::Wounded(self.wounded_side())));
         } else if self.calc_capacity(0) > EncumbranceTier::Burdened {
-            return Some(CannotKick::Loaded);
+            return Err(Some(CannotKick::Loaded));
         } else if form(|d| d.glyph == ':') {
-            return Some(CannotKick::Lizard); // S_LIZARD
+            return Err(Some(CannotKick::Lizard)); // S_LIZARD
         } else if self.plight.uinwater && self.rn2(2) == 0 {
-            return Some(CannotKick::Swimming);
+            return Err(Some(CannotKick::Swimming));
         }
         let ghostly = self.hero_passes_walls();
         if self.plight.utrap != 0 {
             return match self.plight.utraptype {
-                UTrapType::Pit if ghostly => None,
-                UTrapType::Pit => Some(CannotKick::InPit),
+                UTrapType::Pit if ghostly => Ok(()),
+                UTrapType::Pit => Err(Some(CannotKick::InPit)),
+                UTrapType::Web | UTrapType::BearTrap => Err(Some(CannotKick::Held)),
                 // C has no line for lava, the floor and a buried ball
-                _ => Some(CannotKick::Held),
+                _ => Err(None),
             };
         }
         let boulder = self.sobj_at(K::BOULDER, self.hero_coord()) && !ghostly;
-        boulder.then_some(CannotKick::UnderBoulder)
+        match boulder {
+            true => Err(Some(CannotKick::UnderBoulder)),
+            false => Ok(()),
+        }
     }
 
     /// `dokick` inside an engulfer.
@@ -340,7 +351,9 @@ impl SimulationWorld {
     fn door_gives_way(&mut self, at: Coord, trapped: bool, events: &mut Vec<GameEvent>) {
         let shopdoor = !self.in_rooms(at, SHOPBASE).is_empty();
         if trapped {
-            self.kick_says(KickLine::DoorKicked, events);
+            if self.options.verbose {
+                self.kick_says(KickLine::DoorKicked, events);
+            }
             self.exercise(Attr::Str, false, events);
             self.kicked_door_is(at, DoorState::NoDoor, events);
             self.b_trapped("door", true, events);

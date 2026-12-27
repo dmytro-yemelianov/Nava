@@ -2,7 +2,7 @@
 //! `m_dowear_type`).
 
 use nethacked_arena::{ActorId, ItemId};
-use nethacked_i18n::monnam::{y_monnam, MonsterView};
+use nethacked_i18n::monnam::{mon_nam, monnam_cap, y_monnam};
 use nethacked_i18n::{objnam, Messages, Shines};
 
 use crate::events::GameEvent;
@@ -11,7 +11,7 @@ use crate::world::{say, SimulationWorld};
 /// What the hero knew of the monster before its visibility changed.
 pub(super) struct SeenBefore {
     /// C `nambuf`: its name.
-    pub(super) mon: MonsterView,
+    nambuf: String,
     /// C `sawmon`: she saw it with her eyes.
     pub(super) sawmon: bool,
     /// C `sawloc`: she saw its square.
@@ -23,7 +23,7 @@ impl SimulationWorld {
     pub(super) fn seen_before_wearing(&self, mon: ActorId) -> SeenBefore {
         let m = &self.arena.actors[mon];
         SeenBefore {
-            mon: self.monster_view(mon),
+            nambuf: mon_nam(&self.monster_view(mon), self.locale),
             sawmon: self.canseemon(m),
             sawloc: self.cansee(m.coord),
         }
@@ -34,7 +34,7 @@ impl SimulationWorld {
     // C: part of m_dowear_type (worn.c)
     pub(super) fn mon_puts_on(
         &mut self,
-        mon: &MonsterView,
+        mon: ActorId,
         old: Option<ItemId>,
         best: ItemId,
         autocurse: bool,
@@ -42,15 +42,16 @@ impl SimulationWorld {
     ) {
         let oldarm = old.map(|old| self.distant_name(old, objnam::doname));
         let newarm = self.distant_name(best, objnam::doname);
-        let line = Messages::mon_puts_on(mon, oldarm.as_deref(), &newarm, self.locale);
+        let view = self.monster_view(mon);
+        let line = Messages::mon_puts_on(&view, oldarm.as_deref(), &newarm, self.locale);
         say(events, &line);
         if autocurse {
+            let who = monnam_cap(&view, self.locale);
             let item = self.simpleonames(best);
             let plural = self.is_plural(best);
-            say(
-                events,
-                &Messages::mon_armor_glows_black(mon, &item, plural, self.locale),
-            );
+            let black = self.hcolor("black");
+            let line = Messages::mon_armor_glows_black(&who, &item, plural, black, self.locale);
+            say(events, &line);
         }
     }
 
@@ -116,7 +117,7 @@ impl SimulationWorld {
         }
         say(
             events,
-            &Messages::suddenly_cannot_see(&before.mon, self.locale),
+            &Messages::suddenly_cannot_see(&before.nambuf, self.locale),
         );
         if let Some(otyp) = self.otyp(best) {
             self.makeknown(otyp);

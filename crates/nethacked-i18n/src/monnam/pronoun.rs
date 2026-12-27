@@ -1,4 +1,4 @@
-//! What stands for a monster's name (C mondata.c `gender`, `pronoun_gender`;
+//! What stands for a monster's name (C mondata.c `gender`;
 //! do_name.c `mon_nam_too`, `monverbself`; role.c `genders[]`).
 
 use nethacked_types::Locale;
@@ -77,26 +77,14 @@ pub fn gender(view: &MonsterView) -> Sex {
     view.sex
 }
 
-/// C `pronoun_gender(mon, flags)`: [`gender`], but a monster that is not
-/// spotted and a lower animal are "it". `no_it` is C's `PRONOUN_NO_IT`: not
-/// because it is unseen.
-// C: mondata.c pronoun_gender
-pub fn pronoun_gender(view: &MonsterView, no_it: bool) -> Sex {
-    // not modelled: PRONOUN_HALLU, rn2(4) of a hallucinating hero (M8)
-    if (no_it || view.spotted) && view.gendered {
-        gender(view)
-    } else {
-        Sex::Neuter
-    }
-}
-
-/// C `mon_nam_too(mon, other_mon)`: the monster's name, or "himself" when the
-/// `same` monster is both.
+/// C `mon_nam_too(mon, other_mon)`: the monster's name, or "himself" when one
+/// monster is both: `same` is then its `pronoun_gender(mon, PRONOUN_HALLU)`,
+/// which the caller drew.
 // C: do_name.c mon_nam_too
-pub fn mon_nam_too(view: &MonsterView, same: bool, locale: Locale) -> String {
+pub fn mon_nam_too(view: &MonsterView, same: Option<Sex>, locale: Locale) -> String {
     match same {
-        true => pronoun_gender(view, false).himself(locale).into(),
-        false => mon_nam(view, locale),
+        Some(sex) => sex.himself(locale).into(),
+        None => mon_nam(view, locale),
     }
 }
 

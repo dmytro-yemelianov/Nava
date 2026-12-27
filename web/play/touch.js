@@ -2,7 +2,7 @@
 // answers of a question (a menu's pages and counts, yes and no, a line, a
 // direction, an item's letter) and a tap on the map. Every control sends what
 // the page already takes (bar.js says which); no rule is kept here.
-import { choiceBarData, choiceTapKey } from './choice.js';
+import { choiceBarData, choiceTapKey, fruitTyping, setFruitLine } from './choice.js';
 import { state } from './state.js';
 import { menuLines, menuTapKey, setLine, tapMap } from './prompt.js';
 import { canvas, term, pixel } from './env.js';
@@ -26,7 +26,10 @@ line.id = 'touch-line';
 line.type = 'text';
 line.autocomplete = 'off';
 line.setAttribute('autocapitalize', 'off');
-line.addEventListener('input', () => { setLine(line.value); send('nh-redraw'); });
+line.addEventListener('input', () => {
+  (fruitTyping() ? setFruitLine : setLine)(line.value);
+  send('nh-redraw');
+});
 line.addEventListener('keydown', (e) => {
   if (e.key !== 'Enter' && e.key !== 'Escape') return;
   e.preventDefault();
@@ -111,6 +114,6 @@ export function touchSync() {
     pad.scrollLeft = 0;
     pad.hidden = !spec.pad.length;
   }
-  const typed = state.pending?.text ?? '';
+  const typed = choice?.typing ?? state.pending?.text ?? '';
   if (spec.kind === 'text' && line.value !== typed) line.value = typed;
 }

@@ -6,7 +6,7 @@ use nethacked_types::Locale;
 use super::{a_your, your_uk};
 use crate::grammar::{makeplural, s_suffix};
 use crate::monnam::{mon_nam, monnam_cap, MonsterView};
-use crate::Messages;
+use crate::{Imagined, Messages};
 
 /// C `mbodypart(mon, FOOT)` (polyself.c), without the "rear " that
 /// `trapeffect_vibrating_square` takes off.
@@ -164,12 +164,12 @@ impl Messages {
         }
     }
 
-    /// C `blow_up_landmine` (trap.c:3203): the `fillmsg` of `liquid_flow`,
-    /// where `%s` is the liquid.
-    pub fn hole_fills_with(locale: Locale) -> &'static str {
+    /// C `blow_up_landmine` (trap.c:3203): the `fillmsg` of `liquid_flow`.
+    pub fn hole_fills_with(liquid: Imagined, locale: Locale) -> String {
+        let what = crate::monster_lines::dig::liquid(liquid, locale);
         match locale {
-            Locale::En => "The hole fills with %s!",
-            Locale::Uk => "Яму заповнює %s!",
+            Locale::En => format!("The hole fills with {what}!"),
+            Locale::Uk => format!("Яму заповнює {what}!"),
         }
     }
 

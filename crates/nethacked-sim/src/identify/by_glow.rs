@@ -2,6 +2,8 @@
 //! others by a `strange_feeling` (`potion.c`) when there is nothing to do.
 
 use nethacked_arena::{ItemId, ItemRecord};
+use nethacked_core::ArmorSlot;
+use nethacked_data::ItemKindId as K;
 use nethacked_i18n::{objnam, Messages, RechargeGlow};
 
 use crate::events::GameEvent;
@@ -12,6 +14,16 @@ impl SimulationWorld {
     // C: obj.h is_plural
     pub(crate) fn is_plural(&self, id: ItemId) -> bool {
         objnam::is_plural(&self.obj_view_unobserved(id), self.whose(id))
+    }
+
+    /// C `pair_of(obj)`: lenses, gloves and boots.
+    // C: obj.h pair_of
+    pub fn pair_of(&self, id: ItemId) -> bool {
+        let def = self.arena.items.get(id);
+        let def = def.and_then(|i| self.ruleset.item(&i.name));
+        let slot = def.and_then(|d| d.armor.as_ref()).map(|a| a.slot);
+        self.otyp(id) == Some(K::LENSES)
+            || matches!(slot, Some(ArmorSlot::Gloves | ArmorSlot::Boots))
     }
 
     /// `strange_feeling`: `txt`, unless the hero is still a beginner; then
@@ -52,7 +64,14 @@ impl SimulationWorld {
     ) {
         let who = self.yobjnam2_observe(obj, None);
         let plural = self.is_plural(obj);
-        let line = Messages::recharge_glows(&who, plural, glow, self.blind(), self.locale);
+        let blind = self.blind();
+        let hue = match glow {
+            RechargeGlow::For(color) | RechargeGlow::Feebly(color) if !blind => {
+                Some(self.hcolor(color.name()))
+            }
+            _ => None,
+        };
+        let line = Messages::recharge_glows(&who, plural, glow, hue, blind, self.locale);
         say(events, &line);
     }
 

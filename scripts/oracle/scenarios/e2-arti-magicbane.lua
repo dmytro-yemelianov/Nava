@@ -1,0 +1,2 @@
+-- e2-arti-magicbane: ^X: arti-magicbane
+--@include mgroom

@@ -1,0 +1,19 @@
+; e2-arti-longbow-of-diana: ^X: arti-longbow-of-diana
+@turns
+@want ^(menu|win) 
+@retry 10
+@role Ranger
+@align chaotic
+@cap 400
+yn-default n
+setup
+probe
+log on
+key ^W
+line blessed The Longbow of Diana
+key w
+yn a
+key ^X
+key \e
+log off
+probe

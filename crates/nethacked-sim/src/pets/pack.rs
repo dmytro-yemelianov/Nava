@@ -211,10 +211,12 @@ impl SimulationWorld {
         };
         if self.cansee(here) {
             // distant_name for its side effects even if not printed, while
-            // otmp is still on the floor; not modelled: flags.verbose (on)
+            // otmp is still on the floor
             let name = self.distant_name(otmp, objnam::doname);
-            let view = self.monster_view(mon);
-            say(events, &Messages::mon_picks_up(&view, &name, self.locale));
+            if self.options.verbose {
+                let view = self.monster_view(mon);
+                say(events, &Messages::mon_picks_up(&view, &name, self.locale));
+            }
         }
         self.arena.set_location(otmp, ItemLocation::Limbo);
         self.mpickobj(mon, otmp, events);

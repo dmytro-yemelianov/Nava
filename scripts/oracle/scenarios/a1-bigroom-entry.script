@@ -1,0 +1,16 @@
+; a1-bigroom-entry: entering the Big Room
+@turns
+@want ^cmd ext conduct
+@retry 10
+@cap 400
+yn-default n
+setup
+key ^V
+line bigrm
+probe
+log on
+key #
+ext conduct
+key \e
+log off
+probe

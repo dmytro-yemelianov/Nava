@@ -1,6 +1,7 @@
 //! A dip into a fountain (fountain.c `dipfountain`, `wash_hands`).
 
 use nethacked_arena::ItemId;
+use nethacked_data::achievements::LL_ARTIFACT;
 use nethacked_data::ItemKindId as K;
 use nethacked_i18n::{makeplural, DipLine as Line, Messages, MonHand};
 use nethacked_types::{Alignment, Buc, Tile};
@@ -66,7 +67,6 @@ impl SimulationWorld {
     }
 
     /// The Lady of the Lake blesses the sword of a lawful hero, or curses it.
-    // not modelled: the livelog of the gift and of its denial (M8)
     // C: part of `dipfountain` (fountain.c)
     fn lady_of_the_lake(&mut self, obj: ItemId, events: &mut Vec<GameEvent>) {
         let lawful = self.hero_alignment() == Alignment::Lawful;
@@ -85,7 +85,7 @@ impl SimulationWorld {
             o.proofed = true;
         } else {
             // Ha!  Trying to cheat her.
-            say(events, Line::FreezingMist.text(self.locale));
+            self.say_hliquid(Line::FreezingMist.text(self.locale), "water", events);
             say(events, Line::FountainDisappears.text(self.locale));
             // in two-weapon combat her second sword falls into the fountain,
             // where it lasts
@@ -96,6 +96,14 @@ impl SimulationWorld {
             self.arena.items[obj].proofed = false;
         }
         self.exercise(Attr::Wis, lawful, events);
+        let line = match lawful {
+            true => "was given Excalibur by the Lady of the Lake".into(),
+            false => {
+                let hero = self.uhim();
+                format!("was denied Excalibur!  The Lady of the Lake has deemed {hero} unworthy")
+            }
+        };
+        self.livelog_printf(LL_ARTIFACT, line);
         let here = self.hero_coord();
         self.set_levltyp(here, Tile::Room);
         if self.in_town(here) {
@@ -117,7 +125,7 @@ impl SimulationWorld {
             17..=20 => match obj.filter(|_| buc == Some(Buc::Cursed)) {
                 Some(obj) => {
                     if !self.blind() {
-                        say(events, Line::Glows.text(loc));
+                        self.say_hliquid(Line::Glows.text(loc), "water", events);
                     }
                     self.buc_of_lit(obj, Self::uncurse, events);
                 }
@@ -168,7 +176,7 @@ impl SimulationWorld {
         let here = self.hero_coord();
         self.mkgold(amount, here);
         if !self.blind() {
-            say(events, Line::Coins.text(self.locale));
+            self.say_hliquid(Line::Coins.text(self.locale), "water", events);
         }
         self.exercise(Attr::Wis, true, events);
     }
@@ -188,7 +196,8 @@ impl SimulationWorld {
     pub(crate) fn wash_hands(&mut self, events: &mut Vec<GameEvent>) -> i32 {
         let hand = self.youmonst_data().map_or(MonHand::Hand, mon_hand);
         let (uarmg, was_glib) = (self.worn.uarmg, self.glib());
-        let line = Messages::you_wash_hands(uarmg.is_some(), hand, self.locale);
+        let line =
+            Messages::you_wash_hands(uarmg.is_some(), hand, self.hliquid("water"), self.locale);
         say(events, &line);
         if was_glib {
             self.make_glib(0, events);

@@ -180,7 +180,7 @@ impl Messages {
     }
 
     /// C `mon_givit` (mon.c:1808). The name is the one from before.
-    pub fn mon_fades(mon: &MonsterView, how: Fading, locale: Locale) -> String {
+    pub fn mon_fades(who: &str, how: Fading, locale: Locale) -> String {
         let what = match (locale, how) {
             (Locale::En, Fading::Vanishes) => "vanishes",
             (Locale::En, Fading::Flickers) => "seems to flicker",
@@ -189,7 +189,7 @@ impl Messages {
             (Locale::Uk, Fading::Flickers) => "ніби мерехтить",
             (Locale::Uk, Fading::Invisible) => "стає невидимою істотою",
         };
-        format!("{} {what}.", monnam_cap(mon, locale))
+        format!("{who} {what}.")
     }
 
     /// C `quickmimic` (dogmove.c:1532): a pet that ate a mimic takes a shape

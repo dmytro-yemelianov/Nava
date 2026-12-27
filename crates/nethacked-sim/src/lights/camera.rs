@@ -115,7 +115,6 @@ impl SimulationWorld {
 
     /// C `release_camera_demon(obj, x, y)`: a broken camera lets out what
     /// painted its pictures, one time in three.
-    // not modelled: rndmonnam for a hallucinating hero (M8)
     // C: dothrow.c release_camera_demon
     pub(crate) fn release_camera_demon(
         &mut self,
@@ -135,7 +134,9 @@ impl SimulationWorld {
             return;
         };
         if self.canspotmon(&self.arena.actors[mtmp]) {
-            say(events, Messages::camera_demon_released(self.locale));
+            let imagined = self.hallucination().then(|| self.rndmonnam());
+            let line = Messages::camera_demon_released(imagined.as_deref(), self.locale);
+            say(events, &line);
         }
         self.arena.actors[mtmp].is_peaceful = self.arena.items[obj].buc != Buc::Cursed;
         self.set_malign(mtmp);

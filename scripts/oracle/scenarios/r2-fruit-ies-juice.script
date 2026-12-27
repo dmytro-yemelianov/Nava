@@ -1,0 +1,16 @@
+; r2-fruit-ies-juice: the juice of the fruit 'strawberries'
+@turns
+@want ^cmd key q
+@retry 10
+@fruit strawberries
+yn-default n
+setup
+identify
+probe
+log on
+key q
+yn a
+key i
+key \e
+log off
+probe

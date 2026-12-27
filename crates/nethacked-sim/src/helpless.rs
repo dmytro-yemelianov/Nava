@@ -271,7 +271,7 @@ impl SimulationWorld {
             | SUPPRESS_HALLUCINATION
             | SUPPRESS_SADDLE
             | SUPPRESS_NAME;
-        let view = self.monster_view(mon);
+        let view = self.exact_view(mon, suppress);
         let who = x_monnam(&view, Article::A, None, suppress, false, Locale::En);
         let text = match by_gaze {
             false => format!("{verb} by {who}"),

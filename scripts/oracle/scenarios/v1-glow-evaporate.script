@@ -1,0 +1,22 @@
+; v1-glow-evaporate: hcolor: a weapon violently glows
+@lua po-weapon-evaporate
+@want ^word hcolor .* @ chwepon\(
+@seed 974965298
+@retry 60
+@turns
+yn-default n
+setup
+set hallu 100
+identify
+probe
+log on
+key w
+yn b
+key r
+yn a
+key m
+key .
+key m
+key .
+log off
+probe

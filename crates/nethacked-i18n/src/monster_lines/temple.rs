@@ -1,6 +1,7 @@
 //! The lines of the temple and the vault (cards T1 and V1): C priest.c
 //! `intemple`, `priest_talk`, `pri_move` and `ghod_hitsu`; vault.c's guard.
 
+use crate::imagined::{drawn_god_uk, god_in, Case};
 use nethacked_types::Locale;
 
 use crate::grammar::s_suffix;
@@ -285,6 +286,8 @@ impl Messages {
     /// C `ghod_hitsu` (priest.c:852-860): the god of the shrine, `god`, before
     /// the lightning.
     pub fn god_roars(god: &str, roar: GodRoar, locale: Locale) -> String {
+        let god_name = god.to_string();
+        let god = &god_in(god, Case::Nominative, locale);
         match (locale, roar) {
             (Locale::En, GodRoar::Suffer) => {
                 format!("{god} roars in anger:  \"Thou shalt suffer!\"")
@@ -298,7 +301,10 @@ impl Messages {
             }
             (Locale::Uk, GodRoar::Suffer) => format!("{god} гнівно реве: «Ти страждатимеш!»"),
             (Locale::Uk, GodRoar::Servant) => {
-                format!("Голос {god} гримить: «Як смієш ти кривдити мого слугу!»")
+                format!(
+                    "Голос {} гримить: «Як смієш ти кривдити мого слугу!»",
+                    drawn_god_uk(&god_name, Case::Genitive)
+                )
             }
             (Locale::Uk, GodRoar::Profane) => {
                 format!("{god} реве: «Ти оскверняєш мою святиню!»")

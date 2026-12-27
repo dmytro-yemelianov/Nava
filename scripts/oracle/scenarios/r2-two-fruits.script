@@ -1,0 +1,24 @@
+; r2-two-fruits: two different fruits carried at once
+@turns
+@want ^cmd key i
+@retry 10
+yn-default n
+setup
+key ^W
+line slime mold
+set fruit banana
+probe
+log on
+key ^W
+line slime mold
+key ^W
+line banana
+key i
+key \e
+key d
+yn a
+key d
+yn b
+key :
+log off
+probe

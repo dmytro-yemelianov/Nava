@@ -195,8 +195,8 @@ impl SimulationWorld {
                 if self.is_pick(uwep) {
                     let seen = self.level.traps[&at].tseen;
                     let tool = self.yobjnam_observe(uwep, None);
-                    let name = crate::memory::trapname(kind);
-                    let line = Messages::destroy_the_trap(name, seen, &tool, self.locale);
+                    let name = self.trapname(kind);
+                    let line = Messages::destroy_the_trap(&name, seen, &tool, self.locale);
                     say(events, &line);
                 }
                 self.deltrap(at, events);
@@ -303,6 +303,7 @@ impl SimulationWorld {
         if !self.does_block(at) {
             self.unblock_point(at); // vision: can see through
         }
+        self.feel_newsym(at, events);
         if let Some(line) = digtxt.filter(|_| !self.carry.digging.quiet) {
             say(events, &line);
         }

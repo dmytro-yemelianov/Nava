@@ -16,7 +16,6 @@ use crate::world::{maybe_half_phys, say, SimulationWorld};
 impl SimulationWorld {
     /// C `peffect_water(otmp)`: what holy water does turns on whom the hero
     /// prays to and what she is.
-    // not modelled: hliquid's other liquids for a hallucinating hero (M8)
     // C: potion.c peffect_water
     pub(crate) fn peffect_water(
         &mut self,
@@ -24,7 +23,7 @@ impl SimulationWorld {
         events: &mut Vec<GameEvent>,
     ) -> Quaffed {
         if otmp.buc == Buc::Uncursed {
-            say(events, Messages::tastes_like_water(self.locale));
+            self.say_hliquid(Messages::tastes_like_water(self.locale), "water", events);
             self.player_nutrition += self.rnd(10) as i32;
             self.newuhs(false, events);
             return Quaffed::Shown;
@@ -109,6 +108,10 @@ impl SimulationWorld {
     }
 
     fn say_drink(&self, line: HolyDrink, events: &mut Vec<GameEvent>) {
-        say(events, Messages::holy_drink(line, self.locale));
+        let text = Messages::holy_drink(line, self.locale);
+        match line {
+            HolyDrink::Burns => self.say_hliquid(text, "acid", events),
+            _ => say(events, text),
+        }
     }
 }

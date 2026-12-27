@@ -122,14 +122,20 @@ impl SimulationWorld {
         if let Some(phrase) = phrase {
             view.worn = phrase;
         }
-        let total = (view.quan < total).then_some(total);
-        Messages::prinv(prefix, letter, &view, total, self.locale)
+        let part = view.quan < total;
+        let shown = (self.options.verbose && part).then_some(total);
+        let locale = self.locale;
+        let mut line = self.priced(view, |v| Messages::prinv(prefix, letter, v, shown, locale));
+        if part && !self.options.verbose {
+            line.pop(); // the period goes with the total
+        }
+        line
     }
 
     /// [`Self::prinv`] of `quan` coins of the purse, C's `$` stack.
     // C: invent.c prinv
     pub(crate) fn prinv_gold(&self, prefix: Option<&str>, quan: u32) -> String {
-        let total = (quan < self.player_gold).then_some(self.player_gold);
+        let total = (self.options.verbose && quan < self.player_gold).then_some(self.player_gold);
         let view = self.gold_view(quan);
         Messages::prinv(prefix, GOLD_SYM, &view, total, self.locale)
     }

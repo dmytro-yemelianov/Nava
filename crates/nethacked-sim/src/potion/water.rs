@@ -34,8 +34,6 @@ impl SimulationWorld {
     /// dipped into the water `potion`, or a steed's saddle splashed by it.
     /// `useeit`: the hero sees the glow, of which `objphrase` is "Your widget
     /// glows". Whether anything happened.
-    // not modelled: hcolor's random color of a hallucinating hero, of the
-    // display's draws (M8)
     // C: potion.c H2Opotion_dip
     #[allow(non_snake_case)]
     pub(crate) fn H2Opotion_dip(
@@ -60,9 +58,10 @@ impl SimulationWorld {
         // feedback before altering the target: the hero has to see the glow
         // for bknown, which distorted perception clears
         if useeit {
+            let hue = self.hcolor(glow.name());
             say(
                 events,
-                &Messages::object_glows(objphrase, glow, self.locale),
+                &Messages::object_glows(objphrase, glow, hue, self.locale),
             );
             let known = !self.hallucination();
             self.arena.items[targobj].obj.bknown = known;

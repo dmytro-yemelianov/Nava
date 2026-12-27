@@ -1,0 +1,1578 @@
+# scenario: v2-trap-role
+# role: Valkyrie
+# race: human
+# gender: female
+# align: neutral
+# St: 18/04
+# Dx: 10
+# Co: 15
+# In: 9
+# Wi: 9
+# Ch: 8
+# hp: 900
+# hpmax: 900
+# pw: 500
+# pwmax: 500
+# xl: 1
+# exp: 0
+# dlvl: 1
+# nutrition: 900
+# moves: 1
+# luck: 0
+# encumbrance: Unencumbered
+# setup: v2-trap-role.lua
+# debug_flags: mongen=on hunger=off
+# seed: 1189731464
+# now: 1797163200
+# script-hash: 5687845b96628b4d
+# end-St: 18/04
+# end-Dx: 10
+# end-Co: 15
+# end-In: 9
+# end-Wi: 9
+# end-Ch: 8
+# end-hp: 900
+# end-hpmax: 900
+# end-pw: 500
+# end-pwmax: 500
+# end-xl: 1
+# end-exp: 0
+# end-dlvl: 1
+# end-nutrition: 900
+# end-moves: 1
+# end-luck: 0
+# end-encumbrance: Unencumbered
+level begin dnum=0 dlevel=1 depth=1 ledger=1 cols=80 rows=21 nroom=0 flags={"noteleport":0,"hardfloor":0,"nommap":0,"shortsighted":0,"has_temple":0,"has_shop":0,"has_vault":0,"has_zoo":0,"has_court":0,"has_morgue":0,"has_beehive":0,"has_barracks":0,"has_swamp":0,"has_town":0,"sokoban_rules":0,"is_maze_lev":0,"is_cavernous_lev":0,"arboreal":0,"rndmongen":0,"deathdrops":1,"graveyard":0,"noautosearch":0,"fumaroles":0,"stormy":0,"temperature":0,"nfountains":0,"nsinks":0,"debug_mongen":0} special={"rogue":0,"water":0,"air":0,"fire":0,"earth":0,"astral":0,"stronghold":0,"knox":0,"medusa":0,"oracle":0,"valley":0,"sanctum":0,"wiz1":0,"bigroom":0,"juiblex":0,"mineend":0,"sokoban":0,"endgame":0,"hell":0,"quest":0,"mines":0,"wtower":0,"vtower":0,"invocation":0}
+level looks 99:100 100:99 147:149 149:147 159:161 161:162 162:159 166:169 167:166 168:170 169:171 170:172 171:168 172:167 173:187 174:193 175:180 176:179 177:197 178:177 179:181 180:199 181:192 182:198 183:186 184:185 185:195 186:175 187:176 188:200 189:183 190:174 191:178 192:182 193:188 194:189 195:190 197:194 198:191 199:184 200:173 201:208 202:203 203:211 205:210 206:202 208:209 209:205 210:201 211:206 297:320 298:310 299:318 301:321 302:297 304:305 305:309 306:315 307:314 308:299 309:317 310:312 311:313 312:311 313:307 314:301 315:298 316:308 317:306 318:319 319:316 320:302 321:304 323:360 324:326 325:324 326:361 327:340 328:333 329:354 330:344 331:332 332:341 333:323 334:346 335:356 336:352 337:331 339:357 340:348 341:339 342:359 343:363 344:345 345:343 346:334 348:329 349:335 350:351 351:362 352:355 353:330 354:325 355:353 356:328 357:350 358:336 359:349 360:342 361:337 362:327 363:358 366:372 367:399 368:375 369:379 370:371 371:402 372:384 373:391 374:381 375:389 376:385 377:403 378:393 379:367 380:373 381:394 382:395 383:397 384:405 385:387 386:404 387:406 388:383 389:368 390:369 391:378 392:374 393:392 394:370 395:396 396:376 397:400 398:377 399:382 400:398 401:386 402:401 403:380 404:390 405:366 406:388 410:430 411:431 412:429 413:436 414:418 415:411 416:433 417:427 418:415 419:416 420:410 421:422 422:425 423:414 424:419 425:420 427:421 428:435 429:413 430:417 431:423 432:412 433:434 434:432 435:437 436:428 437:424 457:445
+level row 0 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 1 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 2 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 3 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 4 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 5 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000008{8}3/20{68}00 roomno=00{80}
+level row 6 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 7 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 8 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 9 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 10 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 11 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 12 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 13 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 14 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 15 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 16 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 17 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 18 typ=20202P{77}20 flags=0O0800{68}0100{8}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 19 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 20 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level doors n=0
+level dest updest=[10,5,10,5,-1,-1,-1,-1] dndest=[10,5,10,5,-1,-1,-1,-1]
+level stair 70,18 up=1 ladder=0 to=7,5 traversed=0
+level floor
+level regions n=0 list=[]
+level timers n=0 list=[]
+sq 11 5 typ=25 flags=0 lit=1 trap={"ttyp":11,"seen":1,"once":0,"madeby_u":0,"dnum":-1,"dlevel":-1,"launch":[-1,-1],"conjoined":0}
+hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=22 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=57 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=0 ux0=20 uy0=4 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=500 uenmax=500 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 multi=0 mon_moving=0 int=9 wis=9 dex=10 con=15 cha=8 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[2,0,0,352321536],[23,0,0,100]] track={"cnt":0,"pnt":0,"sq":[]} pack=[]
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "devil teleporter" @ doidtrap(pager.c:2373)
+msg That is a devil teleporter.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "pool of quicksand" @ doidtrap(pager.c:2373)
+msg That is a pool of quicksand.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "pile of poo" @ doidtrap(pager.c:2373)
+msg That is a pile of poo.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "trapped door" @ doidtrap(pager.c:2373)
+msg That is a trapped door.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "bear trap" @ doidtrap(pager.c:2373)
+msg That is a bear trap.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "tensor field" @ doidtrap(pager.c:2373)
+msg That is a tensor field.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "squeaky board" @ doidtrap(pager.c:2373)
+msg That is a squeaky board.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "whirlpool" @ doidtrap(pager.c:2373)
+msg That is a whirlpool.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "axeblade trap" @ doidtrap(pager.c:2373)
+msg That is an axeblade trap.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "thermal detonator" @ doidtrap(pager.c:2373)
+msg That is a thermal detonator.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "phone booth" @ doidtrap(pager.c:2373)
+msg That is a phone booth.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "thermal detonator" @ doidtrap(pager.c:2373)
+msg That is a thermal detonator.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "monochrome trap" @ doidtrap(pager.c:2373)
+msg That is a monochrome trap.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "singularity" @ doidtrap(pager.c:2373)
+msg That is a singularity.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "suntrap" @ doidtrap(pager.c:2373)
+msg That is a suntrap.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "roach motel (tm)" @ doidtrap(pager.c:2373)
+msg That is a roach motel (tm).
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "vacillating triangle" @ doidtrap(pager.c:2373)
+msg That is a vacillating triangle.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "pit" @ doidtrap(pager.c:2373)
+msg That is a pit.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "suntrap" @ doidtrap(pager.c:2373)
+msg That is a suntrap.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "yellow snow" @ doidtrap(pager.c:2373)
+msg That is a yellow snow.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "level teleporter" @ doidtrap(pager.c:2373)
+msg That is a level teleporter.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "event horizon" @ doidtrap(pager.c:2373)
+msg That is an event horizon.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "axeblade trap" @ doidtrap(pager.c:2373)
+msg That is an axeblade trap.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "rolling boulder trap" @ doidtrap(pager.c:2373)
+msg That is a rolling boulder trap.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "rat trap" @ doidtrap(pager.c:2373)
+msg That is a rat trap.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "exploding runes" @ doidtrap(pager.c:2373)
+msg That is an exploding runes.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "pit" @ doidtrap(pager.c:2373)
+msg That is a pit.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "pit" @ doidtrap(pager.c:2373)
+msg That is a pit.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "slippery slope" @ doidtrap(pager.c:2373)
+msg That is a slippery slope.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "sleeping gas trap" @ doidtrap(pager.c:2373)
+msg That is a sleeping gas trap.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "monochrome trap" @ doidtrap(pager.c:2373)
+msg That is a monochrome trap.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "phone booth" @ doidtrap(pager.c:2373)
+msg That is a phone booth.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "phone booth" @ doidtrap(pager.c:2373)
+msg That is a phone booth.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "pile of poo" @ doidtrap(pager.c:2373)
+msg That is a pile of poo.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "illusory floor" @ doidtrap(pager.c:2373)
+msg That is an illusory floor.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "magic portal" @ doidtrap(pager.c:2373)
+msg That is a magic portal.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "honey trap" @ doidtrap(pager.c:2373)
+msg That is a honey trap.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "banana peel" @ doidtrap(pager.c:2373)
+msg That is a banana peel.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "whirlpool" @ doidtrap(pager.c:2373)
+msg That is a whirlpool.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "electrified web" @ doidtrap(pager.c:2373)
+msg That is an electrified web.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "thirst trap" @ doidtrap(pager.c:2373)
+msg That is a thirst trap.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "event horizon" @ doidtrap(pager.c:2373)
+msg That is an event horizon.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "owlbear trap" @ doidtrap(pager.c:2373)
+msg That is an owlbear trap.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "magic trap" @ doidtrap(pager.c:2373)
+msg That is a magic trap.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "trapped door" @ doidtrap(pager.c:2373)
+msg That is a trapped door.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "pit" @ doidtrap(pager.c:2373)
+msg That is a pit.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "field of caltrops" @ doidtrap(pager.c:2373)
+msg That is a field of caltrops.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "weeping gas trap" @ doidtrap(pager.c:2373)
+msg That is a weeping gas trap.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "legal trap" @ doidtrap(pager.c:2373)
+msg That is a legal trap.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "rat trap" @ doidtrap(pager.c:2373)
+msg That is a rat trap.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "pollywog trap" @ doidtrap(pager.c:2373)
+msg That is a pollywog trap.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "pool of quicksand" @ doidtrap(pager.c:2373)
+msg That is a pool of quicksand.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "black hole" @ doidtrap(pager.c:2373)
+msg That is a black hole.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "jack-in-a-box" @ doidtrap(pager.c:2373)
+msg That is a jack-in-a-box.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "illusory floor" @ doidtrap(pager.c:2373)
+msg That is an illusory floor.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "weeping gas trap" @ doidtrap(pager.c:2373)
+msg That is a weeping gas trap.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "queasy board" @ doidtrap(pager.c:2373)
+msg That is a queasy board.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "polymorphism trap" @ doidtrap(pager.c:2373)
+msg That is a polymorphism trap.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "pit of snakes" @ doidtrap(pager.c:2373)
+msg That is a pit of snakes.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "rust trap" @ doidtrap(pager.c:2373)
+msg That is a rust trap.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "trapped door" @ doidtrap(pager.c:2373)
+msg That is a trapped door.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "trap door" @ doidtrap(pager.c:2373)
+msg That is a trap door.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "pit" @ doidtrap(pager.c:2373)
+msg That is a pit.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "poisoned nail" @ doidtrap(pager.c:2373)
+msg That is a poisoned nail.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "fire trap" @ doidtrap(pager.c:2373)
+msg That is a fire trap.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "monochrome trap" @ doidtrap(pager.c:2373)
+msg That is a monochrome trap.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "weeping gas trap" @ doidtrap(pager.c:2373)
+msg That is a weeping gas trap.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "negative space" @ doidtrap(pager.c:2373)
+msg That is a negative space.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "tensor field" @ doidtrap(pager.c:2373)
+msg That is a tensor field.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "fire trap" @ doidtrap(pager.c:2373)
+msg That is a fire trap.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "vibrating square" @ doidtrap(pager.c:2373)
+msg That is a vibrating square.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "honey trap" @ doidtrap(pager.c:2373)
+msg That is a honey trap.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "web" @ doidtrap(pager.c:2373)
+msg That is a web.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "vacillating triangle" @ doidtrap(pager.c:2373)
+msg That is a vacillating triangle.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "monochrome trap" @ doidtrap(pager.c:2373)
+msg That is a monochrome trap.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "spiked pit" @ doidtrap(pager.c:2373)
+msg That is a spiked pit.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "trap door" @ doidtrap(pager.c:2373)
+msg That is a trap door.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "sleeping gas trap" @ doidtrap(pager.c:2373)
+msg That is a sleeping gas trap.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "sand mine" @ doidtrap(pager.c:2373)
+msg That is a sand mine.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "revolving wall" @ doidtrap(pager.c:2373)
+msg That is a revolving wall.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "magic trap" @ doidtrap(pager.c:2373)
+msg That is a magic trap.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "falling rock trap" @ doidtrap(pager.c:2373)
+msg That is a falling rock trap.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "black hole" @ doidtrap(pager.c:2373)
+msg That is a black hole.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "whoopie cushion" @ doidtrap(pager.c:2373)
+msg That is a whoopie cushion.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "fire trap" @ doidtrap(pager.c:2373)
+msg That is a fire trap.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "pit of snakes" @ doidtrap(pager.c:2373)
+msg That is a pit of snakes.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "fly trap" @ doidtrap(pager.c:2373)
+msg That is a fly trap.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "spiked floor" @ doidtrap(pager.c:2373)
+msg That is a spiked floor.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "pit" @ doidtrap(pager.c:2373)
+msg That is a pit.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "spiked floor" @ doidtrap(pager.c:2373)
+msg That is a spiked floor.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "pile of poo" @ doidtrap(pager.c:2373)
+msg That is a pile of poo.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "teleportation trap" @ doidtrap(pager.c:2373)
+msg That is a teleportation trap.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "slippery slope" @ doidtrap(pager.c:2373)
+msg That is a slippery slope.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "queasy board" @ doidtrap(pager.c:2373)
+msg That is a queasy board.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "pit" @ doidtrap(pager.c:2373)
+msg That is a pit.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "ice trap" @ doidtrap(pager.c:2373)
+msg That is an ice trap.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "singularity" @ doidtrap(pager.c:2373)
+msg That is a singularity.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "sand mine" @ doidtrap(pager.c:2373)
+msg That is a sand mine.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "monochrome trap" @ doidtrap(pager.c:2373)
+msg That is a monochrome trap.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "roach motel (tm)" @ doidtrap(pager.c:2373)
+msg That is a roach motel (tm).
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "imperial fleet" @ doidtrap(pager.c:2373)
+msg That is an imperial fleet.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "trapped chest" @ doidtrap(pager.c:2373)
+msg That is a trapped chest.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "rust trap" @ doidtrap(pager.c:2373)
+msg That is a rust trap.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "trapped door" @ doidtrap(pager.c:2373)
+msg That is a trapped door.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "rust trap" @ doidtrap(pager.c:2373)
+msg That is a rust trap.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "ice trap" @ doidtrap(pager.c:2373)
+msg That is an ice trap.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "level teleporter" @ doidtrap(pager.c:2373)
+msg That is a level teleporter.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "trapped chest" @ doidtrap(pager.c:2373)
+msg That is a trapped chest.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "disintegration trap" @ doidtrap(pager.c:2373)
+msg That is a disintegration trap.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "illusory floor" @ doidtrap(pager.c:2373)
+msg That is an illusory floor.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "buzzsaw trap" @ doidtrap(pager.c:2373)
+msg That is a buzzsaw trap.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "honey trap" @ doidtrap(pager.c:2373)
+msg That is a honey trap.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "tourist trap" @ doidtrap(pager.c:2373)
+msg That is a tourist trap.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "pit" @ doidtrap(pager.c:2373)
+msg That is a pit.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "pit" @ doidtrap(pager.c:2373)
+msg That is a pit.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "yellow snow" @ doidtrap(pager.c:2373)
+msg That is a yellow snow.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "trap door" @ doidtrap(pager.c:2373)
+msg That is a trap door.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "singularity" @ doidtrap(pager.c:2373)
+msg That is a singularity.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "bottomless pit" @ doidtrap(pager.c:2373)
+msg That is a bottomless pit.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "illusory floor" @ doidtrap(pager.c:2373)
+msg That is an illusory floor.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "devil teleporter" @ doidtrap(pager.c:2373)
+msg That is a devil teleporter.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "queasy board" @ doidtrap(pager.c:2373)
+msg That is a queasy board.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "axeblade trap" @ doidtrap(pager.c:2373)
+msg That is an axeblade trap.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "finger trap" @ doidtrap(pager.c:2373)
+msg That is a finger trap.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "axeblade trap" @ doidtrap(pager.c:2373)
+msg That is an axeblade trap.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "arrow trap" @ doidtrap(pager.c:2373)
+msg That is an arrow trap.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "polymorph trap" @ doidtrap(pager.c:2373)
+msg That is a polymorph trap.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "squeaky board" @ doidtrap(pager.c:2373)
+msg That is a squeaky board.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "statue trap" @ doidtrap(pager.c:2373)
+msg That is a statue trap.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "uneven floor" @ doidtrap(pager.c:2373)
+msg That is an uneven floor.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "phone booth" @ doidtrap(pager.c:2373)
+msg That is a phone booth.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "ice trap" @ doidtrap(pager.c:2373)
+msg That is an ice trap.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "banana peel" @ doidtrap(pager.c:2373)
+msg That is a banana peel.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "arrow trap" @ doidtrap(pager.c:2373)
+msg That is an arrow trap.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "field of caltrops" @ doidtrap(pager.c:2373)
+msg That is a field of caltrops.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "banana peel" @ doidtrap(pager.c:2373)
+msg That is a banana peel.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "honey trap" @ doidtrap(pager.c:2373)
+msg That is a honey trap.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "trip wire" @ doidtrap(pager.c:2373)
+msg That is a trip wire.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "magic trap" @ doidtrap(pager.c:2373)
+msg That is a magic trap.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "legal trap" @ doidtrap(pager.c:2373)
+msg That is a legal trap.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "ice trap" @ doidtrap(pager.c:2373)
+msg That is an ice trap.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "queasy board" @ doidtrap(pager.c:2373)
+msg That is a queasy board.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "web" @ doidtrap(pager.c:2373)
+msg That is a web.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "squeaky board" @ doidtrap(pager.c:2373)
+msg That is a squeaky board.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "level teleporter" @ doidtrap(pager.c:2373)
+msg That is a level teleporter.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "honey trap" @ doidtrap(pager.c:2373)
+msg That is a honey trap.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "rat trap" @ doidtrap(pager.c:2373)
+msg That is a rat trap.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "statue trap" @ doidtrap(pager.c:2373)
+msg That is a statue trap.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "event horizon" @ doidtrap(pager.c:2373)
+msg That is an event horizon.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "sleeping gas trap" @ doidtrap(pager.c:2373)
+msg That is a sleeping gas trap.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "dart trap" @ doidtrap(pager.c:2373)
+msg That is a dart trap.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "whirlpool" @ doidtrap(pager.c:2373)
+msg That is a whirlpool.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "garden rake" @ doidtrap(pager.c:2373)
+msg That is a garden rake.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "pit" @ doidtrap(pager.c:2373)
+msg That is a pit.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "garden rake" @ doidtrap(pager.c:2373)
+msg That is a garden rake.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "disintegration trap" @ doidtrap(pager.c:2373)
+msg That is a disintegration trap.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "garden rake" @ doidtrap(pager.c:2373)
+msg That is a garden rake.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "spiked pit" @ doidtrap(pager.c:2373)
+msg That is a spiked pit.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "event horizon" @ doidtrap(pager.c:2373)
+msg That is an event horizon.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "anti-magic field" @ doidtrap(pager.c:2373)
+msg That is an anti-magic field.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "falling boulder trap" @ doidtrap(pager.c:2373)
+msg That is a falling boulder trap.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "polymorph trap" @ doidtrap(pager.c:2373)
+msg That is a polymorph trap.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "event horizon" @ doidtrap(pager.c:2373)
+msg That is an event horizon.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "owlbear trap" @ doidtrap(pager.c:2373)
+msg That is an owlbear trap.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "black hole" @ doidtrap(pager.c:2373)
+msg That is a black hole.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "trapped chest" @ doidtrap(pager.c:2373)
+msg That is a trapped chest.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "whoopie cushion" @ doidtrap(pager.c:2373)
+msg That is a whoopie cushion.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "falling rock trap" @ doidtrap(pager.c:2373)
+msg That is a falling rock trap.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "pit of snakes" @ doidtrap(pager.c:2373)
+msg That is a pit of snakes.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "suntrap" @ doidtrap(pager.c:2373)
+msg That is a suntrap.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "spiked floor" @ doidtrap(pager.c:2373)
+msg That is a spiked floor.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "warp zone" @ doidtrap(pager.c:2373)
+msg That is a warp zone.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "thermal detonator" @ doidtrap(pager.c:2373)
+msg That is a thermal detonator.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "pollywog trap" @ doidtrap(pager.c:2373)
+msg That is a pollywog trap.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "magic trap" @ doidtrap(pager.c:2373)
+msg That is a magic trap.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "death trap" @ doidtrap(pager.c:2373)
+msg That is a death trap.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "axeblade trap" @ doidtrap(pager.c:2373)
+msg That is an axeblade trap.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "death trap" @ doidtrap(pager.c:2373)
+msg That is a death trap.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "legal trap" @ doidtrap(pager.c:2373)
+msg That is a legal trap.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "polymorph trap" @ doidtrap(pager.c:2373)
+msg That is a polymorph trap.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "arrow trap" @ doidtrap(pager.c:2373)
+msg That is an arrow trap.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "vibrating square" @ doidtrap(pager.c:2373)
+msg That is a vibrating square.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "fire trap" @ doidtrap(pager.c:2373)
+msg That is a fire trap.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "falling boulder trap" @ doidtrap(pager.c:2373)
+msg That is a falling boulder trap.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "rat trap" @ doidtrap(pager.c:2373)
+msg That is a rat trap.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "vacillating triangle" @ doidtrap(pager.c:2373)
+msg That is a vacillating triangle.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "owlbear trap" @ doidtrap(pager.c:2373)
+msg That is an owlbear trap.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "honey trap" @ doidtrap(pager.c:2373)
+msg That is a honey trap.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "tourist trap" @ doidtrap(pager.c:2373)
+msg That is a tourist trap.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "vacillating triangle" @ doidtrap(pager.c:2373)
+msg That is a vacillating triangle.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "illusory floor" @ doidtrap(pager.c:2373)
+msg That is an illusory floor.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "exploding runes" @ doidtrap(pager.c:2373)
+msg That is an exploding runes.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "spiked floor" @ doidtrap(pager.c:2373)
+msg That is a spiked floor.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "legal trap" @ doidtrap(pager.c:2373)
+msg That is a legal trap.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "spiked pit" @ doidtrap(pager.c:2373)
+msg That is a spiked pit.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "rat trap" @ doidtrap(pager.c:2373)
+msg That is a rat trap.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "entoptic phenomenon" @ doidtrap(pager.c:2373)
+msg That is an entoptic phenomenon.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "monochrome trap" @ doidtrap(pager.c:2373)
+msg That is a monochrome trap.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "trapped door" @ doidtrap(pager.c:2373)
+msg That is a trapped door.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "singularity" @ doidtrap(pager.c:2373)
+msg That is a singularity.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "land mine" @ doidtrap(pager.c:2373)
+msg That is a land mine.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "owlbear trap" @ doidtrap(pager.c:2373)
+msg That is an owlbear trap.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "thermal detonator" @ doidtrap(pager.c:2373)
+msg That is a thermal detonator.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "trapped door" @ doidtrap(pager.c:2373)
+msg That is a trapped door.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "spiked pit" @ doidtrap(pager.c:2373)
+msg That is a spiked pit.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "sand mine" @ doidtrap(pager.c:2373)
+msg That is a sand mine.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "axeblade trap" @ doidtrap(pager.c:2373)
+msg That is an axeblade trap.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "trip wire" @ doidtrap(pager.c:2373)
+msg That is a trip wire.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "negative space" @ doidtrap(pager.c:2373)
+msg That is a negative space.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "death trap" @ doidtrap(pager.c:2373)
+msg That is a death trap.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "death trap" @ doidtrap(pager.c:2373)
+msg That is a death trap.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "pollywog trap" @ doidtrap(pager.c:2373)
+msg That is a pollywog trap.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "negative space" @ doidtrap(pager.c:2373)
+msg That is a negative space.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "electrified web" @ doidtrap(pager.c:2373)
+msg That is an electrified web.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "devil teleporter" @ doidtrap(pager.c:2373)
+msg That is a devil teleporter.
+cmd key ^
+ask In what direction?
+cmd yn l
+rng rn2(3)=1 @trapname trap.c:7156
+word trapname "valkyrie trap" @ doidtrap(pager.c:2373)
+msg That is a valkyrie trap.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "polymorph trap" @ doidtrap(pager.c:2373)
+msg That is a polymorph trap.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "slime pit" @ doidtrap(pager.c:2373)
+msg That is a slime pit.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "level teleporter" @ doidtrap(pager.c:2373)
+msg That is a level teleporter.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "pit" @ doidtrap(pager.c:2373)
+msg That is a pit.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "pollywog trap" @ doidtrap(pager.c:2373)
+msg That is a pollywog trap.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "pit" @ doidtrap(pager.c:2373)
+msg That is a pit.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "devil teleporter" @ doidtrap(pager.c:2373)
+msg That is a devil teleporter.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "vibrating square" @ doidtrap(pager.c:2373)
+msg That is a vibrating square.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "devil teleporter" @ doidtrap(pager.c:2373)
+msg That is a devil teleporter.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "bottomless pit" @ doidtrap(pager.c:2373)
+msg That is a bottomless pit.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "never-ending elevator" @ doidtrap(pager.c:2373)
+msg That is a never-ending elevator.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "vibrating square" @ doidtrap(pager.c:2373)
+msg That is a vibrating square.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "thirst trap" @ doidtrap(pager.c:2373)
+msg That is a thirst trap.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "level teleporter" @ doidtrap(pager.c:2373)
+msg That is a level teleporter.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "revolving wall" @ doidtrap(pager.c:2373)
+msg That is a revolving wall.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "pollywog trap" @ doidtrap(pager.c:2373)
+msg That is a pollywog trap.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "hole" @ doidtrap(pager.c:2373)
+msg That is a hole.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "arrow trap" @ doidtrap(pager.c:2373)
+msg That is an arrow trap.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "box and stick trap" @ doidtrap(pager.c:2373)
+msg That is a box and stick trap.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "pit of snakes" @ doidtrap(pager.c:2373)
+msg That is a pit of snakes.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "ice trap" @ doidtrap(pager.c:2373)
+msg That is an ice trap.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "poisoned nail" @ doidtrap(pager.c:2373)
+msg That is a poisoned nail.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "warp zone" @ doidtrap(pager.c:2373)
+msg That is a warp zone.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "bear trap" @ doidtrap(pager.c:2373)
+msg That is a bear trap.
+cmd key ^
+ask In what direction?
+cmd yn l
+rng rn2(3)=2 @trapname trap.c:7156
+word trapname "valkyrie trap" @ doidtrap(pager.c:2373)
+msg That is a valkyrie trap.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "roach motel (tm)" @ doidtrap(pager.c:2373)
+msg That is a roach motel (tm).
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "rat trap" @ doidtrap(pager.c:2373)
+msg That is a rat trap.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "queasy board" @ doidtrap(pager.c:2373)
+msg That is a queasy board.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "trapped door" @ doidtrap(pager.c:2373)
+msg That is a trapped door.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "exploding runes" @ doidtrap(pager.c:2373)
+msg That is an exploding runes.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "rolling boulder trap" @ doidtrap(pager.c:2373)
+msg That is a rolling boulder trap.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "singularity" @ doidtrap(pager.c:2373)
+msg That is a singularity.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "trip wire" @ doidtrap(pager.c:2373)
+msg That is a trip wire.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "falling boulder trap" @ doidtrap(pager.c:2373)
+msg That is a falling boulder trap.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "bottomless pit" @ doidtrap(pager.c:2373)
+msg That is a bottomless pit.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "pit" @ doidtrap(pager.c:2373)
+msg That is a pit.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "statue trap" @ doidtrap(pager.c:2373)
+msg That is a statue trap.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "revolving wall" @ doidtrap(pager.c:2373)
+msg That is a revolving wall.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "revolving wall" @ doidtrap(pager.c:2373)
+msg That is a revolving wall.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "axeblade trap" @ doidtrap(pager.c:2373)
+msg That is an axeblade trap.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "vacillating triangle" @ doidtrap(pager.c:2373)
+msg That is a vacillating triangle.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "snare" @ doidtrap(pager.c:2373)
+msg That is a snare.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "pit of snakes" @ doidtrap(pager.c:2373)
+msg That is a pit of snakes.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "magic trap" @ doidtrap(pager.c:2373)
+msg That is a magic trap.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "anti-anti-magic field" @ doidtrap(pager.c:2373)
+msg That is an anti-anti-magic field.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "death trap" @ doidtrap(pager.c:2373)
+msg That is a death trap.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "magic portal" @ doidtrap(pager.c:2373)
+msg That is a magic portal.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "statue trap" @ doidtrap(pager.c:2373)
+msg That is a statue trap.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "uneven floor" @ doidtrap(pager.c:2373)
+msg That is an uneven floor.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "honey trap" @ doidtrap(pager.c:2373)
+msg That is a honey trap.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "trip wire" @ doidtrap(pager.c:2373)
+msg That is a trip wire.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "vacillating triangle" @ doidtrap(pager.c:2373)
+msg That is a vacillating triangle.
+cmd key ^
+ask In what direction?
+cmd yn l
+rng rn2(3)=0 @trapname trap.c:7156
+word trapname "stripling trap" @ doidtrap(pager.c:2373)
+msg That is a stripling trap.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "revolving wall" @ doidtrap(pager.c:2373)
+msg That is a revolving wall.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "anti-anti-magic field" @ doidtrap(pager.c:2373)
+msg That is an anti-anti-magic field.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "suntrap" @ doidtrap(pager.c:2373)
+msg That is a suntrap.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "owlbear trap" @ doidtrap(pager.c:2373)
+msg That is an owlbear trap.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "roach motel (tm)" @ doidtrap(pager.c:2373)
+msg That is a roach motel (tm).
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "jack-in-a-box" @ doidtrap(pager.c:2373)
+msg That is a jack-in-a-box.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "sleeping gas trap" @ doidtrap(pager.c:2373)
+msg That is a sleeping gas trap.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "box and stick trap" @ doidtrap(pager.c:2373)
+msg That is a box and stick trap.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "suntrap" @ doidtrap(pager.c:2373)
+msg That is a suntrap.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "web" @ doidtrap(pager.c:2373)
+msg That is a web.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "imperial fleet" @ doidtrap(pager.c:2373)
+msg That is an imperial fleet.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "poisoned nail" @ doidtrap(pager.c:2373)
+msg That is a poisoned nail.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "revolving wall" @ doidtrap(pager.c:2373)
+msg That is a revolving wall.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "black hole" @ doidtrap(pager.c:2373)
+msg That is a black hole.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "whoopie cushion" @ doidtrap(pager.c:2373)
+msg That is a whoopie cushion.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "pool of quicksand" @ doidtrap(pager.c:2373)
+msg That is a pool of quicksand.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "bottomless pit" @ doidtrap(pager.c:2373)
+msg That is a bottomless pit.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "slime pit" @ doidtrap(pager.c:2373)
+msg That is a slime pit.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "dart trap" @ doidtrap(pager.c:2373)
+msg That is a dart trap.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "banana peel" @ doidtrap(pager.c:2373)
+msg That is a banana peel.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "bottomless pit" @ doidtrap(pager.c:2373)
+msg That is a bottomless pit.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "bear trap" @ doidtrap(pager.c:2373)
+msg That is a bear trap.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "devil teleporter" @ doidtrap(pager.c:2373)
+msg That is a devil teleporter.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "rolling boulder trap" @ doidtrap(pager.c:2373)
+msg That is a rolling boulder trap.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "buzzsaw trap" @ doidtrap(pager.c:2373)
+msg That is a buzzsaw trap.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "black hole" @ doidtrap(pager.c:2373)
+msg That is a black hole.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "finger trap" @ doidtrap(pager.c:2373)
+msg That is a finger trap.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "pit" @ doidtrap(pager.c:2373)
+msg That is a pit.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "land mine" @ doidtrap(pager.c:2373)
+msg That is a land mine.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "jack-in-a-box" @ doidtrap(pager.c:2373)
+msg That is a jack-in-a-box.
+cmd key ^
+ask In what direction?
+cmd yn l
+word trapname "imperial fleet" @ doidtrap(pager.c:2373)
+msg That is an imperial fleet.

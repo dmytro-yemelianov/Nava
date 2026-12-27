@@ -68,10 +68,14 @@ impl Messages {
     }
 
     /// sounds.c:1337: `pline_The("%s seems not to notice you.", "statue")`.
-    pub fn statue_seems_not_to_notice(locale: Locale) -> &'static str {
+    pub fn statue_seems_not_to_notice(what: &str, locale: Locale) -> String {
         match locale {
-            Locale::En => "The statue seems not to notice you.",
-            Locale::Uk => "Статуя, здається, вас не помічає.",
+            Locale::En => format!("The {what} seems not to notice you."),
+            Locale::Uk if what == "statue" => "Статуя, здається, вас не помічає.".into(),
+            Locale::Uk => {
+                let what = crate::capitalize_first(&crate::t_monster(what, locale));
+                format!("{what}, здається, вас не помічає.")
+            }
         }
     }
 

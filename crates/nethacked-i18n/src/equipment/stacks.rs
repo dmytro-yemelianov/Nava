@@ -42,7 +42,6 @@ impl LiftFrom<'_> {
 
 impl Messages {
     /// C `pickup_checks` (hack.c:3830-3843) where no object lies.
-    // not modelled: hliquid, a hallucinating hero's liquid (M8)
     pub fn stays_where_it_is(what: Fixture, locale: Locale) -> &'static str {
         let (en, uk) = match what {
             Fixture::Throne { looted: false } => {
@@ -205,10 +204,13 @@ impl Messages {
 
     /// C `lift_object`, for a boulder in Sokoban, with `body_part(HAND)`.
     pub fn cannot_get_hands_around(hand: &str, what: &str, locale: Locale) -> String {
-        match locale {
-            Locale::En => format!("You cannot get your {hand} around this {what}."),
-            Locale::Uk => format!("Ви не можете обхопити це рукою: {what}."),
-        }
+        let line = {
+            match locale {
+                Locale::En => format!("You cannot get your {hand} around this {what}."),
+                Locale::Uk => format!("Ви не можете обхопити це рукою: {what}."),
+            }
+        };
+        crate::imagined::body_line(line, locale, "hand", hand)
     }
 
     /// C `pickup_object` (pickup.c:1854): the scroll of scare monster picked up

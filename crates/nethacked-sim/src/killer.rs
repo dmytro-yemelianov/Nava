@@ -24,7 +24,7 @@ impl SimulationWorld {
     /// priest, else the species name and "called <name>" (`KILLED_BY_AN`);
     /// "invisible " and "hallucinogen-distorted " before the name.
     // C: end.c done_in_by
-    pub(crate) fn done_in_by_killer(&self, mon: &ActorRecord) -> Killer {
+    pub(crate) fn done_in_by_killer(&mut self, mon: &ActorRecord) -> Killer {
         let def = self.ruleset.monster_for_actor(mon);
         let ghost = def.is_some_and(|d| d.id == Some(M::GHOST));
         // the bones file's ghost keeps its hero's name in its own
@@ -105,11 +105,10 @@ impl SimulationWorld {
         })
     }
 
-    /// C `halu_gname(mon_aligntyp(mon))` of `priestname`: the god of the
-    /// priest's shrine or the minion's.
+    /// The god of the priest's shrine or the minion's; `priestname` draws
+    /// the `halu_gname` of a hallucinating hero itself.
     // C: priest.c priestname
     fn priest_gname(&self, mon: &ActorRecord) -> String {
-        // not modelled: halu_gname's random god of a hallucination (display RNG, M8)
         let god = match self.mon_aligntyp(mon) {
             A_NONE => None,
             a if a > 0 => Some(Alignment::Lawful),

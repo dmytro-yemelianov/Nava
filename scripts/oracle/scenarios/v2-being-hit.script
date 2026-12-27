@@ -1,0 +1,35 @@
+; v2-being-hit: rndmonnam: a jackal and a newt hit and miss her
+@turns
+@want ^word rndmonnam .* @ x_monnam\(.*^msg The .* (bites|hits)
+@retry 30
+yn-default n
+setup
+set hallu 100
+probe
+log on
+key m
+key s
+key m
+key s
+key m
+key s
+key m
+key s
+key m
+key s
+key m
+key s
+key m
+key s
+key m
+key s
+key m
+key s
+key m
+key s
+key m
+key s
+key m
+key s
+log off
+probe

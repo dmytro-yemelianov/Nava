@@ -1,0 +1,13 @@
+; e1-swallowed: ^X: swallowed by a purple worm
+@turns
+@want ^(menu|win) [^\n]*swallowed by
+@retry 60
+yn-default n
+setup
+probe
+log on
+repeat 6 keys ms
+key ^X
+key \e
+log off
+probe

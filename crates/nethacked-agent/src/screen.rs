@@ -5,6 +5,7 @@ use std::collections::HashSet;
 
 use nethacked_arena::{ActorId, ActorRecord, MApType};
 use nethacked_data::{monster_color, MonsterDef, MonsterSpeciesId, NO_COLOR};
+use nethacked_dungeon::Shown as Imagined;
 use nethacked_sim::question::BrowseView;
 use nethacked_sim::{Coord, SimulationWorld, COLNO, ROWNO};
 use serde::{Deserialize, Serialize};
@@ -165,6 +166,14 @@ impl<'a> View<'a> {
         let tails = worm_tails(world, &sensed, &seen).into_iter();
         let tails = tails.map(|(c, tame)| (c, Some((tail, tame, CellKind::Monster))));
         let monsters = monsters.chain(tails);
+        let monsters = monsters.map(|(c, m)| {
+            (
+                c,
+                imagined_glyph(world, c)
+                    .map(|(g, kind)| (g, false, kind))
+                    .or(m),
+            )
+        });
         let objects = world.floor_object_glyphs().into_iter();
         let traps = world.level.traps.keys().map(|&c| (c, world.trap_glyph(c)));
         let memory = world.level.memory.iter().map(|(&c, &g)| (c, Some(g)));
@@ -180,7 +189,13 @@ impl<'a> View<'a> {
             seen: Grid::of(seen.into_iter().map(|c| (c, true)), false),
             hero: hero.map(|h| (h.coord, hero_glyph(world))),
             monsters: Grid::of(monsters, None),
-            warnings: Grid::of(warnings.map(|(c, n)| (c, Some(warning_glyph(n)))), None),
+            warnings: Grid::of(
+                warnings.map(|(c, n)| {
+                    let imagined = imagined_glyph(world, c).map(|(g, _)| g);
+                    (c, imagined.or(Some(warning_glyph(n))))
+                }),
+                None,
+            ),
             unseen: Grid::of(
                 world.level.remembered_unseen.iter().map(|&c| (c, true)),
                 false,
@@ -237,7 +252,10 @@ impl<'a> View<'a> {
         if !self.seen.at(c) {
             return None;
         }
-        let object = self.objects.at(c).map(|g| cell(g, CellKind::Object));
+        let object = self.objects.at(c).map(|g| {
+            let (g, kind) = imagined_glyph(self.world, c).unwrap_or((g, CellKind::Object));
+            cell(g, kind)
+        });
         let trap = || self.traps.at(c).map(|g| cell(g, CellKind::Trap));
         let terrain = || cell(self.world.terrain_glyph_in_sight(c), CellKind::Terrain);
         Some(object.or_else(trap).unwrap_or_else(terrain))
@@ -263,6 +281,28 @@ fn warning_glyph(level: u32) -> Glyph {
     const COLORS: [u8; 6] = [15, 1, 1, 1, 5, 13]; // CLR_WHITE .. CLR_BRIGHT_MAGENTA
     let level = level.min(5) as usize;
     (char::from(b'0' + level as u8), COLORS[level])
+}
+
+/// What a hallucinating hero sees at `c` in place of the monster, the warning
+/// or the object that is there.
+// C: display.c display_monster, display_warning, map_object
+fn imagined_glyph(world: &SimulationWorld, c: Coord) -> Option<(Glyph, CellKind)> {
+    Some(match world.imagined_at(c)? {
+        Imagined::Monster { species, .. } => (species_glyph(world, species), CellKind::Monster),
+        Imagined::Object { otyp, corpsenm } => {
+            let (ch, color) = world.otyp_glyph(otyp);
+            let body = corpsenm.map(|species| species_glyph(world, species).1);
+            ((ch, body.unwrap_or(color)), CellKind::Object)
+        }
+        Imagined::Warning(level) => (warning_glyph(level.into()), CellKind::Warning),
+        Imagined::Trap(_) | Imagined::Swallowed(_) => return None,
+    })
+}
+
+/// The glyph of C's species number.
+pub(crate) fn species_glyph(world: &SimulationWorld, species: i32) -> Glyph {
+    let id = u16::try_from(species).ok().map(MonsterSpeciesId);
+    def_glyph(id.and_then(|id| world.ruleset.monster_by_id(id)))
 }
 
 /// A monster's species glyph and colour; `I` (C `DEF_INVISIBLE`) when its
@@ -340,6 +380,10 @@ fn swallowed(world: &SimulationWorld) -> Option<Screen> {
         };
         // C isok(): column 0 is off the map
         if x != 0 && x < COLNO && y < ROWNO {
+            let color = match world.imagined_at(Coord::new_unchecked(x, y)) {
+                Some(Imagined::Swallowed(species)) => species_glyph(world, species).1,
+                _ => color,
+            };
             rows[y][x] = cell((MAP_SYMS[sym].symbol, color), CellKind::Swallow);
         }
     }

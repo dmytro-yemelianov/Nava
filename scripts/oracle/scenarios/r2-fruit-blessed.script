@@ -1,0 +1,35 @@
+; r2-fruit-blessed: the fruit 'blessed tin of spinach': wished, seen, eaten, dropped and named
+@turns
+@want ^cmd key \^W
+@retry 10
+@fruit blessed tin of spinach
+yn-default n
+setup
+identify
+probe
+log on
+key ^W
+line spinach
+key ^W
+line spinach
+key ^W
+line spinach
+key i
+key \e
+key ;
+key l
+key l
+key .
+key a
+yn a
+yn .
+key e
+yn b
+key d
+yn b
+key :
+key ,
+key i
+key \e
+log off
+probe

@@ -135,7 +135,15 @@ impl SimulationWorld {
         match stage {
             UntrapStage::Floor { .. } | UntrapStage::Box { .. } if quit => 0,
             UntrapStage::Floor { at } => match self.seen_trap(at).filter(|_| yes) {
-                Some(ttyp) => self.untrap_floor(at, ttyp, force, events),
+                Some(ttyp) => {
+                    // not modelled: C keeps the name that the question has; a
+                    // hallucinating hero reads another one here (M8b)
+                    let name = match self.plight.utrap {
+                        0 => String::new(),
+                        _ => self.trapname(ttyp),
+                    };
+                    self.untrap_floor(at, (ttyp, &name), force, events)
+                }
                 None => self.untrap_next_box(at, None, force, events),
             },
             UntrapStage::Box { b, at } if !yes => self.untrap_next_box(at, Some(b), force, events),

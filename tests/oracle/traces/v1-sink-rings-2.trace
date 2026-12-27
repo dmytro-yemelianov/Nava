@@ -1,0 +1,219 @@
+# scenario: v1-sink-rings-2
+# role: Valkyrie
+# race: human
+# gender: female
+# align: neutral
+# St: 18/01
+# Dx: 12
+# Co: 18
+# In: 7
+# Wi: 10
+# Ch: 9
+# hp: 900
+# hpmax: 900
+# pw: 500
+# pwmax: 500
+# xl: 1
+# exp: 0
+# dlvl: 1
+# nutrition: 900
+# moves: 1
+# luck: 0
+# encumbrance: Unencumbered
+# setup: v1-sink-rings-2.lua
+# debug_flags: mongen=on hunger=off
+# seed: 822187604
+# now: 1797163200
+# script-hash: 77688cd032d22444
+# end-St: 18/01
+# end-Dx: 12
+# end-Co: 18
+# end-In: 7
+# end-Wi: 10
+# end-Ch: 9
+# end-hp: 900
+# end-hpmax: 900
+# end-pw: 500
+# end-pwmax: 500
+# end-xl: 1
+# end-exp: 0
+# end-dlvl: 1
+# end-nutrition: 900
+# end-moves: 15
+# end-luck: 0
+# end-encumbrance: Unencumbered
+level begin dnum=0 dlevel=1 depth=1 ledger=1 cols=80 rows=21 nroom=0 flags={"noteleport":0,"hardfloor":0,"nommap":0,"shortsighted":0,"has_temple":0,"has_shop":0,"has_vault":0,"has_zoo":0,"has_court":0,"has_morgue":0,"has_beehive":0,"has_barracks":0,"has_swamp":0,"has_town":0,"sokoban_rules":0,"is_maze_lev":0,"is_cavernous_lev":0,"arboreal":0,"rndmongen":0,"deathdrops":1,"graveyard":0,"noautosearch":0,"fumaroles":0,"stormy":0,"temperature":0,"nfountains":0,"nsinks":0,"debug_mongen":0} special={"rogue":0,"water":0,"air":0,"fire":0,"earth":0,"astral":0,"stronghold":0,"knox":0,"medusa":0,"oracle":0,"valley":0,"sanctum":0,"wiz1":0,"bigroom":0,"juiblex":0,"mineend":0,"sokoban":0,"endgame":0,"hell":0,"quest":0,"mines":0,"wtower":0,"vtower":0,"invocation":0}
+level looks 99:100 100:99 146:148 147:149 148:147 149:146 159:160 160:161 161:159 166:168 167:170 168:172 169:171 170:166 171:167 172:169 173:188 174:200 175:176 176:175 177:199 178:196 179:189 180:198 181:174 182:190 183:194 184:193 185:173 186:185 187:180 188:184 189:182 190:191 191:181 192:197 193:183 194:178 195:186 196:179 197:177 198:187 199:195 200:192 201:209 202:204 203:205 204:201 205:202 206:203 207:206 208:207 209:210 210:211 211:208 297:316 298:302 299:306 301:299 302:297 303:318 304:317 305:311 306:310 307:320 308:304 309:321 310:312 311:313 312:309 313:301 315:307 316:298 317:303 318:319 319:315 320:305 321:308 323:347 324:362 325:344 326:338 327:350 328:326 329:359 330:339 331:351 332:325 333:355 334:332 335:354 336:358 337:324 338:348 339:337 340:360 341:352 342:330 343:323 344:345 345:346 346:357 347:349 348:328 349:361 350:341 351:327 352:329 353:356 354:363 355:353 356:335 357:340 358:343 359:334 360:336 361:342 362:333 363:331 366:377 367:405 368:373 369:366 370:399 371:380 372:384 373:383 374:394 375:393 376:382 377:390 378:367 379:391 380:385 381:386 382:376 383:368 384:402 385:396 386:372 387:389 388:387 389:388 390:403 391:381 392:371 393:379 394:369 395:406 396:404 397:395 398:400 399:378 400:370 402:375 403:374 404:398 405:392 406:397 410:430 411:428 412:420 413:432 414:431 415:434 416:415 417:412 418:437 419:411 420:426 421:424 422:423 423:419 424:422 425:427 426:416 427:418 428:435 429:414 430:429 431:417 432:410 434:425 435:436 436:413 437:421 448:443 457:443 479:480 480:479
+level row 0 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 1 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 2 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 3 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 4 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 5 typ=20202P{8}2U2P{68}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000008{8}3/20{68}00 roomno=00{80}
+level row 6 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 7 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 8 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 9 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 10 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 11 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 12 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 13 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 14 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 15 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 16 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 17 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 18 typ=20202P{77}20 flags=0O0800{68}0100{8}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 19 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 20 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level doors n=0
+level dest updest=[10,5,10,5,-1,-1,-1,-1] dndest=[10,5,10,5,-1,-1,-1,-1]
+level stair 70,18 up=1 ladder=0 to=7,5 traversed=0
+level floor
+level regions n=0 list=[]
+level timers n=0 list=[]
+hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=19 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=68 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=0 ux0=44 uy0=6 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=500 uenmax=500 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 multi=0 mon_moving=0 int=7 wis=10 dex=12 con=18 cha=9 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[2,0,0,352321536],[23,0,0,100]] track={"cnt":0,"pnt":0,"sq":[]} pack=[{"o_id":44,"otyp":187,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"age":1,"invlet":97},{"o_id":46,"otyp":188,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"age":1,"invlet":98},{"o_id":48,"otyp":189,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"age":1,"invlet":99},{"o_id":50,"otyp":190,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"age":1,"invlet":100},{"o_id":51,"otyp":191,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"age":1,"invlet":101},{"o_id":53,"otyp":192,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"age":1,"invlet":102},{"o_id":55,"otyp":193,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"age":1,"invlet":103},{"o_id":57,"otyp":194,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"age":1,"invlet":104},{"o_id":59,"otyp":195,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"age":1,"invlet":105},{"o_id":61,"otyp":196,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"age":1,"invlet":106},{"o_id":62,"otyp":197,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"age":1,"invlet":107},{"o_id":64,"otyp":198,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"age":1,"invlet":108},{"o_id":65,"otyp":199,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"age":1,"invlet":109},{"o_id":66,"otyp":200,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"age":1,"invlet":110}]
+cmd key d
+ask What do you want to drop? [a-n or ?*]
+cmd yn a
+msg You drop a ring down the drain.
+word hcolor "salty" @ dosinkring(do.c:630)
+msg The sink glows salty for a moment.
+rng rn2(20)=17 @dosinkring do.c:649
+rng rn2(5)=2 @dosinkring do.c:653
+rng rn2(70)=61 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(76)=32 @moveloop_core allmain.c:360
+hero moves=2 props=[[2,0,0,352321536],[23,0,0,99]] track={"cnt":1,"pnt":1,"sq":[[10,5]]} pack=[{"o_id":46,"otyp":188,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"age":1,"invlet":98},{"o_id":48,"otyp":189,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"age":1,"invlet":99},{"o_id":50,"otyp":190,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"age":1,"invlet":100},{"o_id":51,"otyp":191,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"age":1,"invlet":101},{"o_id":53,"otyp":192,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"age":1,"invlet":102},{"o_id":55,"otyp":193,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"age":1,"invlet":103},{"o_id":57,"otyp":194,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"age":1,"invlet":104},{"o_id":59,"otyp":195,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"age":1,"invlet":105},{"o_id":61,"otyp":196,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"age":1,"invlet":106},{"o_id":62,"otyp":197,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"age":1,"invlet":107},{"o_id":64,"otyp":198,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"age":1,"invlet":108},{"o_id":65,"otyp":199,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"age":1,"invlet":109},{"o_id":66,"otyp":200,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"age":1,"invlet":110}]
+cmd key d
+ask What do you want to drop? [b-n or ?*]
+cmd yn b
+msg You drop a ring down the drain.
+msg You smell rotten slime molds.
+rng rn2(20)=11 @dosinkring do.c:649
+rng rn2(5)=1 @dosinkring do.c:653
+rng rn2(70)=18 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(76)=65 @moveloop_core allmain.c:360
+hero moves=3 props=[[2,0,0,352321536],[23,0,0,98]] track={"cnt":2,"pnt":2,"sq":[[10,5],[10,5]]} pack=[{"o_id":48,"otyp":189,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"age":1,"invlet":99},{"o_id":50,"otyp":190,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"age":1,"invlet":100},{"o_id":51,"otyp":191,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"age":1,"invlet":101},{"o_id":53,"otyp":192,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"age":1,"invlet":102},{"o_id":55,"otyp":193,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"age":1,"invlet":103},{"o_id":57,"otyp":194,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"age":1,"invlet":104},{"o_id":59,"otyp":195,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"age":1,"invlet":105},{"o_id":61,"otyp":196,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"age":1,"invlet":106},{"o_id":62,"otyp":197,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"age":1,"invlet":107},{"o_id":64,"otyp":198,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"age":1,"invlet":108},{"o_id":65,"otyp":199,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"age":1,"invlet":109},{"o_id":66,"otyp":200,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"age":1,"invlet":110}]
+cmd key d
+ask What do you want to drop? [c-n or ?*]
+cmd yn c
+msg You drop a ring down the drain.
+word hliquid "bone oil" @ dosinkring(do.c:616)
+msg The hot bone oil faucet flashes brightly for a moment.
+rng rn2(20)=10 @dosinkring do.c:649
+rng rn2(5)=3 @dosinkring do.c:653
+rng rn2(70)=29 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(76)=42 @moveloop_core allmain.c:360
+hero moves=4 props=[[2,0,0,352321536],[23,0,0,97]] track={"cnt":3,"pnt":3,"sq":[[10,5],[10,5],[10,5]]} pack=[{"o_id":50,"otyp":190,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"age":1,"invlet":100},{"o_id":51,"otyp":191,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"age":1,"invlet":101},{"o_id":53,"otyp":192,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"age":1,"invlet":102},{"o_id":55,"otyp":193,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"age":1,"invlet":103},{"o_id":57,"otyp":194,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"age":1,"invlet":104},{"o_id":59,"otyp":195,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"age":1,"invlet":105},{"o_id":61,"otyp":196,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"age":1,"invlet":106},{"o_id":62,"otyp":197,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"age":1,"invlet":107},{"o_id":64,"otyp":198,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"age":1,"invlet":108},{"o_id":65,"otyp":199,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"age":1,"invlet":109},{"o_id":66,"otyp":200,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"age":1,"invlet":110}]
+cmd key d
+ask What do you want to drop? [d-n or ?*]
+cmd yn d
+msg You drop a ring down the drain.
+word hliquid "ink" @ dosinkring(do.c:620)
+msg The cold ink faucet flashes brightly for a moment.
+rng rn2(20)=2 @dosinkring do.c:649
+rng rn2(5)=3 @dosinkring do.c:653
+rng rn2(70)=13 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(2)=1 @exercise attrib.c:509
+rng rn2(76)=18 @moveloop_core allmain.c:360
+hero moves=5 props=[[2,0,0,352321536],[23,0,0,96]] track={"cnt":4,"pnt":4,"sq":[[10,5],[10,5],[10,5],[10,5]]} pack=[{"o_id":51,"otyp":191,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"age":1,"invlet":101},{"o_id":53,"otyp":192,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"age":1,"invlet":102},{"o_id":55,"otyp":193,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"age":1,"invlet":103},{"o_id":57,"otyp":194,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"age":1,"invlet":104},{"o_id":59,"otyp":195,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"age":1,"invlet":105},{"o_id":61,"otyp":196,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"age":1,"invlet":106},{"o_id":62,"otyp":197,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"age":1,"invlet":107},{"o_id":64,"otyp":198,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"age":1,"invlet":108},{"o_id":65,"otyp":199,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"age":1,"invlet":109},{"o_id":66,"otyp":200,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"age":1,"invlet":110}]
+cmd key d
+ask What do you want to drop? [e-n or ?*]
+cmd yn e
+msg You drop a ring down the drain.
+msg Static electricity surrounds the sink.
+rng rn2(20)=17 @dosinkring do.c:649
+rng rn2(5)=4 @dosinkring do.c:653
+rng rn2(70)=48 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(76)=62 @moveloop_core allmain.c:360
+hero moves=6 props=[[2,0,0,352321536],[23,0,0,95]] track={"cnt":5,"pnt":5,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5]]} pack=[{"o_id":53,"otyp":192,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"age":1,"invlet":102},{"o_id":55,"otyp":193,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"age":1,"invlet":103},{"o_id":57,"otyp":194,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"age":1,"invlet":104},{"o_id":59,"otyp":195,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"age":1,"invlet":105},{"o_id":61,"otyp":196,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"age":1,"invlet":106},{"o_id":62,"otyp":197,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"age":1,"invlet":107},{"o_id":64,"otyp":198,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"age":1,"invlet":108},{"o_id":65,"otyp":199,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"age":1,"invlet":109},{"o_id":66,"otyp":200,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"age":1,"invlet":110}]
+cmd key d
+ask What do you want to drop? [f-n or ?*]
+cmd yn f
+msg You drop a ring down the drain.
+msg You see the ring slide right down the drain!
+rng rn2(20)=12 @dosinkring do.c:649
+rng rn2(5)=0 @dosinkring do.c:653
+rng rn2(70)=0 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(76)=21 @moveloop_core allmain.c:360
+hero moves=7 props=[[2,0,0,352321536],[23,0,0,94]] track={"cnt":6,"pnt":6,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]} pack=[{"o_id":55,"otyp":193,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"age":1,"invlet":103},{"o_id":57,"otyp":194,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"age":1,"invlet":104},{"o_id":59,"otyp":195,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"age":1,"invlet":105},{"o_id":61,"otyp":196,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"age":1,"invlet":106},{"o_id":62,"otyp":197,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"age":1,"invlet":107},{"o_id":64,"otyp":198,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"age":1,"invlet":108},{"o_id":65,"otyp":199,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"age":1,"invlet":109},{"o_id":66,"otyp":200,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"age":1,"invlet":110}]
+cmd key d
+ask What do you want to drop? [g-n or ?*]
+cmd yn g
+msg You drop a ring down the drain.
+msg The ring is regurgitated!
+rng rn2(70)=62 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(76)=43 @moveloop_core allmain.c:360
+sq 10 5 pile=[{"o_id":55,"otyp":193,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"age":1,"invlet":103}]
+hero moves=8 props=[[2,0,0,352321536],[23,0,0,93]] track={"cnt":7,"pnt":7,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]} pack=[{"o_id":57,"otyp":194,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"age":1,"invlet":104},{"o_id":59,"otyp":195,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"age":1,"invlet":105},{"o_id":61,"otyp":196,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"age":1,"invlet":106},{"o_id":62,"otyp":197,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"age":1,"invlet":107},{"o_id":64,"otyp":198,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"age":1,"invlet":108},{"o_id":65,"otyp":199,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"age":1,"invlet":109},{"o_id":66,"otyp":200,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"age":1,"invlet":110}]
+cmd key d
+ask What do you want to drop? [h-n or ?*]
+cmd yn h
+msg You drop a ring down the drain.
+rng rnd(77)=66 @teleport_sink do.c:472
+rng rn2(19)=4 @teleport_sink do.c:473
+msg The sink vanishes.
+rng rn2(20)=11 @dosinkring do.c:649
+rng rn2(5)=0 @dosinkring do.c:653
+rng rn2(70)=36 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(300)=173 @dosounds sounds.c:220
+rng rn2(76)=1 @moveloop_core allmain.c:360
+sq 10 5 typ=25
+sq 67 5 typ=30
+hero moves=9 props=[[2,0,0,352321536],[23,0,0,92]] track={"cnt":8,"pnt":8,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]} pack=[{"o_id":59,"otyp":195,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"age":1,"invlet":105},{"o_id":61,"otyp":196,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"age":1,"invlet":106},{"o_id":62,"otyp":197,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"age":1,"invlet":107},{"o_id":64,"otyp":198,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"age":1,"invlet":108},{"o_id":65,"otyp":199,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"age":1,"invlet":109},{"o_id":66,"otyp":200,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"age":1,"invlet":110}]
+cmd key d
+ask What do you want to drop? [i-n or ?*]
+cmd yn i
+msg You drop a ring.
+rng rn2(70)=44 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(300)=229 @dosounds sounds.c:220
+rng rn2(19)=2 @exercise attrib.c:509
+rng rn2(2)=0 @exercise attrib.c:509
+rng rn2(76)=41 @moveloop_core allmain.c:360
+sq 10 5 pile=[{"o_id":59,"otyp":195,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"age":1,"invlet":105},{"o_id":55,"otyp":193,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"age":1,"invlet":103}]
+hero moves=10 props=[[2,0,0,352321536],[23,0,0,91]] track={"cnt":9,"pnt":9,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]} pack=[{"o_id":61,"otyp":196,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"age":1,"invlet":106},{"o_id":62,"otyp":197,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"age":1,"invlet":107},{"o_id":64,"otyp":198,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"age":1,"invlet":108},{"o_id":65,"otyp":199,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"age":1,"invlet":109},{"o_id":66,"otyp":200,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"age":1,"invlet":110}]
+cmd key d
+ask What do you want to drop? [jklmn or ?*]
+cmd yn j
+msg You drop a ring.
+rng rn2(70)=6 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(300)=64 @dosounds sounds.c:220
+rng rn2(76)=67 @moveloop_core allmain.c:360
+sq 10 5 pile=[{"o_id":61,"otyp":196,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"age":1,"invlet":106},{"o_id":59,"otyp":195,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"age":1,"invlet":105},{"o_id":55,"otyp":193,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"age":1,"invlet":103}]
+hero moves=11 props=[[2,0,0,352321536],[23,0,0,90]] track={"cnt":10,"pnt":10,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]} pack=[{"o_id":62,"otyp":197,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"age":1,"invlet":107},{"o_id":64,"otyp":198,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"age":1,"invlet":108},{"o_id":65,"otyp":199,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"age":1,"invlet":109},{"o_id":66,"otyp":200,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"age":1,"invlet":110}]
+cmd key d
+ask What do you want to drop? [klmn or ?*]
+cmd yn k
+msg You drop a ring.
+rng rn2(70)=41 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(300)=41 @dosounds sounds.c:220
+rng rn2(76)=57 @moveloop_core allmain.c:360
+sq 10 5 pile=[{"o_id":62,"otyp":197,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"age":1,"invlet":107},{"o_id":61,"otyp":196,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"age":1,"invlet":106},{"o_id":59,"otyp":195,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"age":1,"invlet":105},{"o_id":55,"otyp":193,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"age":1,"invlet":103}]
+hero moves=12 props=[[2,0,0,352321536],[23,0,0,89]] track={"cnt":11,"pnt":11,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]} pack=[{"o_id":64,"otyp":198,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"age":1,"invlet":108},{"o_id":65,"otyp":199,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"age":1,"invlet":109},{"o_id":66,"otyp":200,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"age":1,"invlet":110}]
+cmd key d
+ask What do you want to drop? [lmn or ?*]
+cmd yn l
+msg You drop a ring.
+rng rn2(70)=8 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(300)=239 @dosounds sounds.c:220
+rng rn2(76)=36 @moveloop_core allmain.c:360
+sq 10 5 pile=[{"o_id":64,"otyp":198,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"age":1,"invlet":108},{"o_id":62,"otyp":197,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"age":1,"invlet":107},{"o_id":61,"otyp":196,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"age":1,"invlet":106},{"o_id":59,"otyp":195,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"age":1,"invlet":105},{"o_id":55,"otyp":193,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"age":1,"invlet":103}]
+hero moves=13 props=[[2,0,0,352321536],[23,0,0,88]] track={"cnt":12,"pnt":12,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]} pack=[{"o_id":65,"otyp":199,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"age":1,"invlet":109},{"o_id":66,"otyp":200,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"age":1,"invlet":110}]
+cmd key d
+ask What do you want to drop? [mn or ?*]
+cmd yn m
+msg You drop a ring.
+rng rn2(70)=43 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(300)=183 @dosounds sounds.c:220
+rng rn2(76)=54 @moveloop_core allmain.c:360
+sq 10 5 pile=[{"o_id":65,"otyp":199,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"age":1,"invlet":109},{"o_id":64,"otyp":198,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"age":1,"invlet":108},{"o_id":62,"otyp":197,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"age":1,"invlet":107},{"o_id":61,"otyp":196,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"age":1,"invlet":106},{"o_id":59,"otyp":195,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"age":1,"invlet":105},{"o_id":55,"otyp":193,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"age":1,"invlet":103}]
+hero moves=14 props=[[2,0,0,352321536],[23,0,0,87]] track={"cnt":13,"pnt":13,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]} pack=[{"o_id":66,"otyp":200,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"age":1,"invlet":110}]
+cmd key d
+ask What do you want to drop? [n or ?*]
+cmd yn n
+msg You drop a ring.
+rng rn2(70)=60 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(300)=149 @dosounds sounds.c:220
+rng rn2(2)=1 @exercise attrib.c:509
+rng rn2(76)=20 @moveloop_core allmain.c:360
+sq 10 5 pile=[{"o_id":66,"otyp":200,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"age":1,"invlet":110},{"o_id":65,"otyp":199,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"age":1,"invlet":109},{"o_id":64,"otyp":198,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"age":1,"invlet":108},{"o_id":62,"otyp":197,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"age":1,"invlet":107},{"o_id":61,"otyp":196,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"age":1,"invlet":106},{"o_id":59,"otyp":195,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"age":1,"invlet":105},{"o_id":55,"otyp":193,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"age":1,"invlet":103}]
+hero moves=15 props=[[2,0,0,352321536],[23,0,0,86]] track={"cnt":14,"pnt":14,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]} pack=[]

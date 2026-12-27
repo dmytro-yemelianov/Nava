@@ -2,6 +2,7 @@
 //! and `lantern_message`; apply.c `use_lamp`; do_wear.c `Armor_on`. A name
 //! in Ukrainian goes without its owner, as [`crate::objnam::yname2`] does.
 
+use crate::imagined::{body_word, Case};
 use nethacked_types::Locale;
 
 use crate::grammar::otense;
@@ -371,7 +372,10 @@ impl Messages {
     pub fn you_burn_your_face(face: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("You burn your {face}."),
-            Locale::Uk => "Ви обпікаєте собі обличчя.".into(),
+            Locale::Uk => {
+                let face = body_word(face, Case::Accusative).unwrap_or("обличчя");
+                format!("Ви обпікаєте собі {face}.")
+            }
         }
     }
 }

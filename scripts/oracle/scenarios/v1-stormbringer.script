@@ -1,0 +1,31 @@
+; v1-stormbringer: hcolor: Stormbringer drains a monster
+@lua af-stormbringer-1
+@want ^word hcolor .* @ artifact_hit\(
+@seed 2697489775
+@retry 60
+@turns
+@role Rogue
+@race human
+@gender male
+@align chaotic
+yn-default n
+setup
+set hallu 100
+set artifact a Stormbringer
+identify
+probe
+log on
+key w
+yn a
+key l
+key l
+key l
+key l
+key l
+key l
+key l
+key l
+key l
+key l
+log off
+probe

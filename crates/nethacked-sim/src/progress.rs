@@ -41,6 +41,9 @@ pub struct HeroProgress {
     pub en_increments: Vec<i32>,
     /// `u.ulevelmax`.
     pub level_max: u32,
+    /// What the lists and pages tell of her past.
+    #[serde(default)]
+    pub history: crate::history::History,
     /// C `u.aexe[]` (`AEXE()`, `schar`, you.h/attrib.h): per-attribute
     /// exercise counters indexed by [`A_STR`]..[`A_CHA`], initially 0.
     /// Old saves load as all zero. Omitted from saves while all zero, so
@@ -139,6 +142,7 @@ impl Default for HeroProgress {
             hp_increments: Vec::new(),
             en_increments: Vec::new(),
             level_max: 0,
+            history: Default::default(),
             attr_exercise: [0; 6],
             last_reported_encumbrance: unencumbered(),
             urexp: 0,

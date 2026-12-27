@@ -1,0 +1,17 @@
+; r1-novel-blank: a novel made blank by water and read
+@turns
+@want ^msg [^\n]*(blank|fades)
+@retry 60
+@nowizard
+yn-default n
+setup
+probe
+log on
+key m
+key l
+key s
+key s
+key r
+yn a
+log off
+probe

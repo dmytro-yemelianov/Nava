@@ -1,0 +1,15 @@
+; v2-statue-talk: rndmonnam: chat with a statue
+@turns
+@want ^word rndmonnam 
+@retry 5
+yn-default n
+setup
+set hallu 100
+probe
+log on
+key #
+ext chat
+yn l
+key s
+log off
+probe

@@ -1,0 +1,14 @@
+; v1-kick-water: hliquid: kicking at water
+@turns
+@want ^word hliquid .* @ dokick\(
+@retry 3
+yn-default n
+setup
+set hallu 100
+probe
+log on
+key ^D
+yn l
+key s
+log off
+probe

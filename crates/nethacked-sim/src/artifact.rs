@@ -2,8 +2,8 @@
 
 use std::sync::Arc;
 
-use nethacked_arena::ItemId;
-use nethacked_core::conducts::record_read;
+use nethacked_arena::{ItemId, ItemLocation};
+use nethacked_data::achievements::{LL_ARTIFACT, LL_CONDUCT};
 use nethacked_data::artifacts::{artifact_marks, artifact_role_matches, ArtifactDef};
 use nethacked_data::{item_skill_id, race_hostile, WornMask};
 use nethacked_types::{Alignment, ItemClass, SkillLevel, ONAME_VIA_NAMING};
@@ -13,7 +13,7 @@ use crate::world::SimulationWorld;
 
 mod glow;
 mod hit;
-mod intrinsic;
+pub(crate) mod intrinsic;
 mod invoke;
 mod magicbane;
 mod power;
@@ -68,7 +68,7 @@ impl SimulationWorld {
         }
         // violate illiteracy conduct since successfully wrote arti-name
         if flags & ONAME_VIA_NAMING != 0 {
-            record_read(&mut self.conducts);
+            self.named_an_artifact(obj);
         }
     }
 
@@ -80,7 +80,6 @@ impl SimulationWorld {
     }
 
     /// C `find_artifact(otmp)`: she has come by the artifact, or seen it.
-    // not modelled: the livelog, "found Excalibur on the floor" (M8)
     // C: artifact.c find_artifact, found_artifact
     pub(crate) fn find_artifact(&mut self, otmp: ItemId) {
         let art = self
@@ -88,9 +87,40 @@ impl SimulationWorld {
             .items
             .get(otmp)
             .and_then(|o| o.artifact_id.clone());
-        if let Some(art) = art.filter(|art| self.exist_artifact(art)) {
-            self.arena.artiexist.found(&art);
+        let Some(art) = art.filter(|art| self.exist_artifact(art)) else {
+            return;
+        };
+        if self.arena.artiexist.info(&art).found {
+            return;
         }
+        self.arena.artiexist.found(&art);
+        let place = match self.arena.items[otmp].location {
+            ItemLocation::Floor(at) if self.inside_shop(at) != 0 => " in a shop",
+            ItemLocation::Floor(_) => " on the floor",
+            // it could be inside one if it comes from a bones level
+            ItemLocation::InContainer(_) => " in a container",
+            // perhaps probing, or seeing monster wield artifact
+            ItemLocation::CarriedBy(who) if who != self.player_id => " carried by a monster",
+            _ => "", // probably picked up while blind but now seen
+        };
+        self.livelog_en(LL_ARTIFACT, |w| {
+            format!("found {}{place}", w.bare_artifactname_observe(otmp))
+        });
+    }
+
+    /// The deed of `oname` by the hero's own hand: she wrote the name.
+    // C: part of `oname` (do_name.c)
+    fn named_an_artifact(&mut self, obj: ItemId) {
+        let first = self.conducts.literate == 0;
+        self.conducts.literate += 1;
+        let flags = LL_ARTIFACT | if first { LL_CONDUCT } else { 0 };
+        self.livelog_en(flags, |w| {
+            let own = w.bare_artifactname_observe(obj);
+            match first {
+                true => format!("became literate by naming {own}"),
+                false => format!("chose {} to be named \"{own}\"", w.ansimpleoname(obj)),
+            }
+        });
     }
 
     /// C `mk_artifact(NULL, alignment, max_giftvalue, adjust_spe)`: a new artifact for her of

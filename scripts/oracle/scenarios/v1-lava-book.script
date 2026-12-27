@@ -1,0 +1,17 @@
+; v1-lava-book: hcolor: the Book of the Dead survives lava
+@turns
+@want ^word hcolor .* @ lava_effects\(
+@retry 60
+@nowizard
+yn-default n
+setup
+set hallu 100
+probe
+log on
+key W
+yn b
+key m
+key l
+key s
+log off
+probe

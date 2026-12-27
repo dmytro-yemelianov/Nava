@@ -1,0 +1,151 @@
+# scenario: v1-look-liquids
+# role: Valkyrie
+# race: human
+# gender: female
+# align: neutral
+# St: 16
+# Dx: 13
+# Co: 16
+# In: 11
+# Wi: 9
+# Ch: 10
+# hp: 900
+# hpmax: 900
+# pw: 500
+# pwmax: 500
+# xl: 1
+# exp: 0
+# dlvl: 1
+# nutrition: 900
+# moves: 1
+# luck: 0
+# encumbrance: Unencumbered
+# setup: v1-look-liquids.lua
+# debug_flags: mongen=on hunger=off
+# seed: 3024790225
+# now: 1797163200
+# script-hash: 7827923491274080
+# end-St: 16
+# end-Dx: 13
+# end-Co: 16
+# end-In: 11
+# end-Wi: 9
+# end-Ch: 10
+# end-hp: 900
+# end-hpmax: 900
+# end-pw: 500
+# end-pwmax: 500
+# end-xl: 1
+# end-exp: 0
+# end-dlvl: 1
+# end-nutrition: 900
+# end-moves: 1
+# end-luck: 0
+# end-encumbrance: Unencumbered
+level begin dnum=0 dlevel=1 depth=1 ledger=1 cols=80 rows=21 nroom=0 flags={"noteleport":0,"hardfloor":0,"nommap":0,"shortsighted":0,"has_temple":0,"has_shop":0,"has_vault":0,"has_zoo":0,"has_court":0,"has_morgue":0,"has_beehive":0,"has_barracks":0,"has_swamp":0,"has_town":0,"sokoban_rules":0,"is_maze_lev":0,"is_cavernous_lev":0,"arboreal":0,"rndmongen":0,"deathdrops":1,"graveyard":0,"noautosearch":0,"fumaroles":0,"stormy":0,"temperature":0,"nfountains":0,"nsinks":0,"debug_mongen":0} special={"rogue":0,"water":0,"air":0,"fire":0,"earth":0,"astral":0,"stronghold":0,"knox":0,"medusa":0,"oracle":0,"valley":0,"sanctum":0,"wiz1":0,"bigroom":0,"juiblex":0,"mineend":0,"sokoban":0,"endgame":0,"hell":0,"quest":0,"mines":0,"wtower":0,"vtower":0,"invocation":0}
+level looks 99:100 100:99 147:149 149:147 159:161 160:159 161:160 166:169 167:166 168:167 169:168 171:172 172:171 173:185 174:175 175:187 176:182 177:198 178:184 179:189 180:190 181:179 182:199 183:191 184:176 185:178 186:173 187:200 188:181 189:180 190:193 191:194 192:174 193:195 194:186 195:188 197:183 198:192 199:177 200:197 201:205 202:203 203:210 204:202 205:206 206:201 207:204 208:209 209:208 210:211 211:207 297:315 298:309 300:301 301:303 302:297 303:313 304:319 305:306 306:298 307:321 308:304 309:300 310:305 311:302 312:308 313:314 314:317 315:316 316:312 317:318 318:310 319:311 320:307 321:320 323:333 324:332 325:350 326:360 327:329 328:330 329:355 330:361 331:336 332:358 333:348 334:342 335:345 336:356 337:331 338:325 339:362 340:343 341:337 342:349 343:353 344:363 345:328 346:334 347:340 348:341 349:327 350:357 351:323 352:339 353:359 354:326 355:347 356:346 357:352 358:338 359:335 360:324 361:354 362:344 363:351 366:400 367:375 368:373 369:404 370:387 371:398 372:374 373:383 374:376 375:389 376:401 377:394 378:403 379:378 380:368 381:388 382:390 383:381 384:380 385:399 386:369 387:402 388:386 389:382 390:384 391:395 392:366 393:391 394:379 395:405 396:406 397:367 398:377 399:372 400:397 401:393 402:371 403:392 404:396 405:370 406:385 410:423 411:426 412:436 413:424 414:437 415:417 416:410 417:419 418:431 419:413 420:411 421:425 423:432 424:430 425:416 426:418 427:434 428:429 429:433 430:414 431:421 432:427 433:415 434:412 435:420 436:435 437:428 446:443 457:440 479:480 480:479
+level row 0 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 1 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 2 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 3 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 4 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 5 typ=20202P{9}2H2G2K2I2L2P{63}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000008{8}3/20{68}00 roomno=00{80}
+level row 6 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 7 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 8 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 9 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 10 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 11 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 12 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 13 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 14 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 15 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 16 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 17 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 18 typ=20202P{77}20 flags=0O0800{68}0100{8}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 19 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 20 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level doors n=0
+level dest updest=[10,5,10,5,-1,-1,-1,-1] dndest=[10,5,10,5,-1,-1,-1,-1]
+level stair 70,18 up=1 ladder=0 to=7,5 traversed=0
+level floor
+level regions n=0 list=[]
+level timers n=0 list=[]
+hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=16 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=70 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=0 ux0=46 uy0=15 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=500 uenmax=500 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 multi=0 mon_moving=0 int=11 wis=9 dex=13 con=16 cha=10 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[2,0,0,352321536],[23,0,0,100]] track={"cnt":0,"pnt":0,"sq":[]} pack=[]
+cmd key ;
+msg Pick a monster, object or location.
+menu Tip: Farlooking or selecting a map location
+menu
+menu You are now in a "farlook" mode - the movement keys move the cursor,
+menu not your character.  Game time does not advance.  This mode is used
+menu to look around the map, or to select a location on it.
+menu
+menu When in this mode, you can press ESC to return to normal game mode,
+menu and pressing ? will show the key help.
+msg Move cursor to a monster, object or location:
+cmd key l
+word hliquid "nectar" @ waterbody_name(pager.c:585)
+msg deep nectar
+cmd key .
+word hliquid "vinaigrette" @ waterbody_name(pager.c:585)
+msg }        pool or moat or wall of water or lava or wall of lava (deep vinaigrette)
+cmd key ;
+msg Pick a monster, object or location.
+cmd key l
+word hliquid "custard" @ waterbody_name(pager.c:585)
+msg deep custard
+cmd key l
+word hliquid "ink" @ waterbody_name(pager.c:580)
+msg pool of ink
+cmd key .
+word hliquid "mineral water" @ waterbody_name(pager.c:580)
+msg }        pool or moat or wall of water or lava or wall of lava (pool of mineral water)
+cmd key ;
+msg Pick a monster, object or location.
+cmd key l
+word hliquid "clotted blood" @ waterbody_name(pager.c:585)
+msg deep clotted blood
+cmd key l
+word hliquid "bone oil" @ waterbody_name(pager.c:580)
+msg pool of bone oil
+cmd key l
+word hliquid "bone oil" @ waterbody_name(pager.c:572)
+msg molten bone oil
+cmd key .
+word hliquid "quicksilver" @ waterbody_name(pager.c:572)
+msg }        pool or moat or wall of water or lava or wall of lava (molten quicksilver)
+cmd key ;
+msg Pick a monster, object or location.
+cmd key l
+word hliquid "bone oil" @ waterbody_name(pager.c:585)
+msg deep bone oil
+cmd key l
+word hliquid "oobleck" @ waterbody_name(pager.c:580)
+msg pool of oobleck
+cmd key l
+word hliquid "grey goo" @ waterbody_name(pager.c:572)
+msg molten grey goo
+cmd key l
+word hliquid "custard" @ waterbody_name(pager.c:603)
+msg wall of custard
+cmd key .
+word hliquid "creamy foam" @ waterbody_name(pager.c:603)
+msg }        pool or moat or wall of water or lava or wall of lava (wall of creamy foam)
+cmd key ;
+msg Pick a monster, object or location.
+cmd key l
+word hliquid "oil" @ waterbody_name(pager.c:585)
+msg deep oil
+cmd key l
+word hliquid "clotted blood" @ waterbody_name(pager.c:580)
+msg pool of clotted blood
+cmd key l
+word hliquid "fruit juice" @ waterbody_name(pager.c:572)
+msg molten fruit juice
+cmd key l
+word hliquid "gastric acid" @ waterbody_name(pager.c:603)
+msg wall of gastric acid
+cmd key l
+msg floor of a room
+cmd key .
+msg .        a doorway or the floor of a room or the dark part of a room or ice (floor of a room)

@@ -4,7 +4,7 @@ use crate::equipment::surface_uk;
 use crate::grammar::{an, s_suffix};
 use crate::monnam::{l_monnam, mon_nam, monnam_cap, y_monnam, MonsterView};
 use crate::monster_lines::WaterPlace;
-use crate::{t_monster, Messages};
+use crate::{phrase, t_monster, Messages, Phrase};
 use nethacked_types::{DamageType, Locale};
 
 /// A line of a power that names nothing.
@@ -127,6 +127,21 @@ pub enum Hiding {
 }
 
 impl Hiding {
+    /// What the page of enlightenment says of her, after "You are".
+    // C: insight.c youhiding
+    pub fn phrase(&self, locale: Locale) -> Phrase {
+        let uk = locale == Locale::Uk;
+        match self {
+            Self::Mimicking(what) if uk => phrase!("mimicking %s", what),
+            Self::InWater(_) if uk => phrase!("hiding in the %s", "воді"),
+            Self::InWater(place) => phrase!("hiding in the %s", place.en()),
+            Self::Underneath(what) => phrase!("hiding underneath %s", what),
+            Self::OnCeiling(_) if uk => "hiding above".into(),
+            Self::OnSurface(what) if uk => phrase!("hiding on the %s", surface_uk(what)),
+            other => other.en().as_str().into(),
+        }
+    }
+
     fn en(&self) -> String {
         match self {
             Self::Mimicking(what) => format!("mimicking {}", an(what)),

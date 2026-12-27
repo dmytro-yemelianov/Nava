@@ -52,43 +52,50 @@ pub enum LootRow {
 impl Messages {
     /// C `doloot_core`, `able_to_loot`, `u_handsy`; `hand` is `body_part(HAND)`.
     pub fn cannot_loot(why: CannotLoot, hand: &str, locale: Locale) -> String {
-        use CannotLoot::*;
-        let en = locale == Locale::En;
-        match why {
-            NoFreeHand if en => return format!("Without a free {hand}, you cannot loot anything."),
-            HandsFull if en => return format!("You have no free {hand}."),
-            _ => {}
-        }
-        let (english, ukrainian) = match why {
-            Deep { lava: false } => (
-                "You cannot loot things that are deep in the water.",
-                "Ви не дістанете того, що глибоко у воді.",
-            ),
-            Deep { lava: true } => (
-                "You cannot loot things that are deep in the lava.",
-                "Ви не дістанете того, що глибоко в лаві.",
-            ),
-            NoLimbs => (
-                "Without limbs, you cannot loot anything.",
-                "Без кінцівок ви нічого не дістанете.",
-            ),
-            NoFreeHand => ("", "Без вільної руки ви нічого не дістанете."),
-            HandsFull => ("", "У вас немає вільної руки."),
-            NoHands => ("You have no hands!", "У вас немає рук!"),
-            Confused => (
-                "Being confused, you find nothing to loot.",
-                "У сум'ятті ви не знаходите, що тут взяти.",
-            ),
-            Grave => (
-                "You need to dig up the grave to effectively loot it...",
-                "Щоб пограбувати могилу, її треба розкопати...",
-            ),
-            NothingHere => (
-                "You don't find anything here to loot.",
-                "Тут немає нічого, що можна відкрити.",
-            ),
+        let line = {
+            use CannotLoot::*;
+            let en = locale == Locale::En;
+            match why {
+                NoFreeHand if en => {
+                    return format!("Without a free {hand}, you cannot loot anything.")
+                }
+                HandsFull if en => return format!("You have no free {hand}."),
+                _ => {}
+            }
+            let (english, ukrainian) = match why {
+                Deep { lava: false } => (
+                    "You cannot loot things that are deep in the water.",
+                    "Ви не дістанете того, що глибоко у воді.",
+                ),
+                Deep { lava: true } => (
+                    "You cannot loot things that are deep in the lava.",
+                    "Ви не дістанете того, що глибоко в лаві.",
+                ),
+                NoLimbs => (
+                    "Without limbs, you cannot loot anything.",
+                    "Без кінцівок ви нічого не дістанете.",
+                ),
+                NoFreeHand => ("", "Без вільної руки ви нічого не дістанете."),
+                HandsFull => ("", "У вас немає вільної руки."),
+                // a form without hands has no word for one to give the line
+                NoHands if en => return "You have no hands!".into(),
+                NoHands => return "У вас немає рук!".into(),
+                Confused => (
+                    "Being confused, you find nothing to loot.",
+                    "У сум'ятті ви не знаходите, що тут взяти.",
+                ),
+                Grave => (
+                    "You need to dig up the grave to effectively loot it...",
+                    "Щоб пограбувати могилу, її треба розкопати...",
+                ),
+                NothingHere => (
+                    "You don't find anything here to loot.",
+                    "Тут немає нічого, що можна відкрити.",
+                ),
+            };
+            if en { english } else { ukrainian }.into()
         };
-        if en { english } else { ukrainian }.into()
+        crate::imagined::body_line(line, locale, "hand", hand)
     }
 
     /// C `doloot_core`: the title of the menu of containers.
@@ -281,8 +288,8 @@ pub enum QuantumCat<'a> {
     Brushed { foot: &'a str },
     /// It lives; `who` is `Monnam`.
     Alive { who: &'a str },
-    /// It is dead.
-    Dead,
+    /// It is dead; `cat` is "housecat", or what she imagines.
+    Dead { cat: &'a str },
 }
 
 impl Messages {
@@ -295,12 +302,16 @@ impl Messages {
             (Locale::En, QuantumCat::Alive { who }) => {
                 format!("{who} inside the box is still alive!")
             }
-            (Locale::En, QuantumCat::Dead) => "The housecat inside the box is dead!".into(),
+            (Locale::En, QuantumCat::Dead { cat }) => format!("The {cat} inside the box is dead!"),
             (Locale::Uk, QuantumCat::Brushed { .. }) => {
                 "Здається, щось торкнулося вашої ноги.".into()
             }
             (Locale::Uk, QuantumCat::Alive { who }) => format!("{who} у скрині досі живе!"),
-            (Locale::Uk, QuantumCat::Dead) => "Кішка у скрині мертва!".into(),
+            (Locale::Uk, QuantumCat::Dead { cat: "housecat" }) => "Кішка у скрині мертва!".into(),
+            (Locale::Uk, QuantumCat::Dead { cat }) => {
+                let cat = capitalize_first(&crate::t_monster(cat, locale));
+                format!("{cat} у скрині не подає ознак життя!")
+            }
         }
     }
 

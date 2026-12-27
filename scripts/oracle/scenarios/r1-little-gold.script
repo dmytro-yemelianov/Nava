@@ -1,0 +1,14 @@
+; r1-little-gold: ten pieces are not enough for a minor consultation
+@turns
+@want ^msg You don't even have enough gold
+@retry 30
+yn-default n
+setup
+probe
+log on
+key #
+ext chat
+yn l
+yn y
+log off
+probe

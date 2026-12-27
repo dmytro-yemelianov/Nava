@@ -192,3 +192,31 @@ fn a_draw_through_a_pointer_to_rn2_is_read_as_rn2() {
     let d = &draws(&t)[0];
     assert_eq!((d.func.as_str(), d.args[0], d.result), ("rn2", 2834, 277));
 }
+
+/// The display stream answers the word helpers from the `word` records, in their order, and
+/// tells what it could not answer or was not asked for.
+#[test]
+fn a_word_record_is_read_and_replayed() {
+    use nethacked_i18n::monnam::display::{DisplaySource, Helper};
+    let t = parse("word rndmonnam \"a \\\"quoted\\\" \\\\name\" code=- @ x(y.c:1)\n").unwrap();
+    let TraceEvent::Word(helper, word) = &t.events[0] else {
+        panic!("{:?}", t.events)
+    };
+    assert_eq!(
+        (*helper, word.text.as_str()),
+        (Helper::RndMonNam, "a \"quoted\" \\name")
+    );
+    assert_eq!(word.code, None);
+    let w = SimulationWorld::new_with_seed(5);
+    w.display.replay_words(vec![(*helper, word.clone())]);
+    let left = super::words::words_left(&w).expect("a record not asked for");
+    assert!(left.contains("C made 1 imagined words"), "{left}");
+    let other = w
+        .display
+        .handle()
+        .recorded(Helper::HColor)
+        .expect("replayed");
+    assert!(other.text.is_empty());
+    let asked = super::words::words_left(&w).expect("another helper's record");
+    assert!(asked.contains("the engine asks hcolor"), "{asked}");
+}

@@ -1,10 +1,11 @@
 //! The lines of a mirror: apply.c `use_mirror`.
 
+use crate::imagined::{body_word, Case};
 use nethacked_types::Locale;
 
 use crate::grammar::{an, s_suffix};
 use crate::monnam::{monverbself, Sex};
-use crate::{capitalize_first, Messages};
+use crate::{capitalize_first, Imagined, Messages};
 
 fn pick(locale: Locale, en: &'static str, uk: &'static str) -> &'static str {
     match locale {
@@ -24,6 +25,8 @@ pub enum MirrorSelf {
     Peaked,
     /// She is weak from hunger.
     Undernourished,
+    /// C `hcolor(NULL)`: she hallucinates.
+    Colored(Imagined<'static>),
     /// C `beautiful()`.
     As(&'static str),
 }
@@ -40,7 +43,12 @@ impl Messages {
     pub fn cant_see_your_face(uvisage: &str, face: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("You can't see your {uvisage} {face}."),
-            Locale::Uk => "Ви не бачите свого обличчя.".into(),
+            Locale::Uk if face == "face" => "Ви не бачите свого обличчя.".into(),
+            Locale::Uk => {
+                let face = body_word(face, Case::Accusative);
+                let face = face.unwrap_or("своє обличчя");
+                format!("Ви не можете побачити {face}.")
+            }
         }
     }
 
@@ -74,6 +82,12 @@ impl Messages {
             MirrorSelf::Peaked => ("You look peaked.", "Ви маєте хворобливий вигляд."),
             MirrorSelf::Undernourished => {
                 ("You look undernourished.", "Ви маєте виснажений вигляд.")
+            }
+            MirrorSelf::Colored(hue) => {
+                return match locale {
+                    Locale::En => format!("You look {}.", hue.en()),
+                    Locale::Uk => format!("Ви маєте {} вигляд.", hue.uk("ультрафіолетовий")),
+                }
             }
             MirrorSelf::As(visage) => {
                 return match locale {

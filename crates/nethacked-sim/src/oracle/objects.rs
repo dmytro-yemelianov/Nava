@@ -52,13 +52,11 @@ pub const SKIPPED_OBJ_FIELDS: [&str; 3] = [
     "globby",
     // C `usecount`: a spellbook's is loaded, not compared; no place for the rest, apply.c (M8)
     "usecount",
-    // C `timed`: `object_timers` holds the timers, but the trace has no expiry to
-    // start one with; mon.c meatcorpse (G3), revive timers (start_corpse_timeout's Riders, M8)
+    // C `timed`: no expiry in the trace; meatcorpse (G3), start_corpse_timeout's Riders (M8)
     "timed",
 ];
 
-/// C's artifact number (`oartifact`, from 1) to the engine's `artifact_id`:
-/// the artifacts of `artilist` are in the order of the engine's table.
+/// C's artifact number (`oartifact`, from 1) to the engine's `artifact_id`.
 fn artifact_id(n: i64) -> Option<String> {
     let all = nethacked_data::artifacts::vanilla_artifacts();
     usize::try_from(n - 1)
@@ -179,8 +177,7 @@ pub(super) fn kind_of(otyp: i64) -> K {
     kind.unwrap_or_else(|| panic!("otyp {otyp} is not an item kind of the engine"))
 }
 
-/// Whether `corpsenm` of this type is a species (C `obj->corpsenm` of a
-/// corpse, egg, tin, statue, figurine or glob); other types are left out.
+/// Whether `corpsenm` of this type is a species.
 fn has_species(kind: K) -> bool {
     is_pudding(Some(kind)) || matches!(kind, K::CORPSE | K::EGG | K::TIN | K::STATUE | K::FIGURINE)
 }
@@ -190,12 +187,16 @@ fn has_leashmon(kind: K) -> bool {
     matches!(kind, K::LEASH | K::SADDLE)
 }
 
+/// Whether the engine holds what C keeps in `corpsenm` of this type.
+fn reads_corpsenm(kind: K) -> bool {
+    has_species(kind) || has_leashmon(kind) || kind == K::SPE_NOVEL
+}
+
 fn num(o: &Map<String, Value>, key: &str) -> i64 {
     o.get(key).and_then(Value::as_i64).unwrap_or(0)
 }
 
-/// Makes the objects of a list at `place`, the first of the list the newest
-/// (the head of the chain). `skipped` gets the fields left out.
+/// Makes the objects of a list at `place`, the first (the head) the newest.
 pub(super) fn spawn_chain(
     w: &mut SimulationWorld,
     list: &[Value],
@@ -270,7 +271,7 @@ fn spawn_object(
     id
 }
 
-/// The species, the contents and the weight, which need the item in the arena.
+/// What needs the item in the arena.
 fn finish_object(
     w: &mut SimulationWorld,
     id: ItemId,
@@ -288,9 +289,9 @@ fn finish_object(
         w.put_corpsenm(id, Some(mndx.expect("corpsenm is a species")));
     } else if has_leashmon(kind) && species >= 0 {
         w.arena.items[id].obj.leashmon = species as u32;
+    } else if kind == K::SPE_NOVEL {
+        w.arena.items[id].obj.novelidx = u8::try_from(species).ok();
     } else if species != -1 {
-        // C leaves 0 or -1 in `corpsenm` of other types; only figurines, statues, tins,
-        // eggs and corpses have a species, and the engine holds exactly those
         skipped.insert("obj.corpsenm (of a type that has no species)".into());
     }
     let item = &mut w.arena.items[id];
@@ -323,7 +324,7 @@ fn sync_corpse_age(item: &mut ItemRecord, moves: i64) {
     }
 }
 
-/// [`sync_corpse_age`] of every corpse, when `moves` comes.
+/// [`sync_corpse_age`] of every corpse.
 pub(super) fn sync_corpse_ages(w: &mut SimulationWorld) {
     let moves = w.scheduler.turn as i64;
     for (_, item) in w.arena.items.iter_mut() {
@@ -331,8 +332,7 @@ pub(super) fn sync_corpse_ages(w: &mut SimulationWorld) {
     }
 }
 
-/// The ball and the chain fill their slots of `worn[]` wherever they lie, and
-/// keep no slot bit, as the pack in `rebuild_worn`.
+/// The ball and the chain fill their slots of `worn[]` and keep no slot bit.
 fn bind(w: &mut SimulationWorld, id: ItemId) {
     let mask = &mut w.arena.items[id].obj.owornmask;
     if *mask & WornMask::W_BALL.0 != 0 {
@@ -346,7 +346,7 @@ fn bind(w: &mut SimulationWorld, id: ItemId) {
 
 /// C's `struct obj` of an item as a state line writes it: `o_id otyp quan
 /// spe corpsenm owt` always, the other fields when not 0.
-/// C's `corpsenm`, which is `leashmon` for a leash or a saddled leash.
+/// C's `corpsenm`, or `leashmon` or `novelidx`.
 fn corpsenm_field(w: &SimulationWorld, id: ItemId, kind: Option<K>) -> i64 {
     let species = match kind {
         Some(k) if has_species(k) => w.corpsenm(id).and_then(|m| w.ruleset.monsters[m].id),
@@ -355,6 +355,7 @@ fn corpsenm_field(w: &SimulationWorld, id: ItemId, kind: Option<K>) -> i64 {
     match (kind, w.arena.items[id].obj.leashmon) {
         (Some(K::LEASH), n) => i64::from(n),
         (Some(K::SADDLE), n) if n != 0 => i64::from(n),
+        (Some(K::SPE_NOVEL), _) => w.arena.items[id].obj.novelidx.map_or(-1, i64::from),
         _ => species.map_or(-1, |s| s.0 as i64),
     }
 }
@@ -468,13 +469,12 @@ fn compare_object(got: &Value, want: &Value, path: &str) -> Vec<String> {
     let mut keys: BTreeSet<&String> = g.keys().chain(w.keys()).collect();
     // `timers` only where the trace has them: a trace of O7's kind has the key on
     // every object ([`mark_timers`]), so a timer the engine alone has is reported.
-    // An older trace lacks the key always.
     let timers = w.contains_key("timers");
     keys.retain(|k| !SKIPPED_OBJ_FIELDS.contains(&k.as_str()) && k.as_str() != "contents");
     keys.retain(|k| timers || k.as_str() != "timers");
     keys.retain(|k| k.as_str() != "leashmon"); // `corpsenm`
     for k in keys {
-        let skip = k.as_str() == "corpsenm" && !has_species(kind) && !has_leashmon(kind);
+        let skip = k.as_str() == "corpsenm" && !reads_corpsenm(kind);
         let none = |o: &Map<String, Value>| match o.get(k) {
             Some(Value::Array(a)) if a.is_empty() => Value::from(0),
             other => other.cloned().unwrap_or(Value::from(0)),

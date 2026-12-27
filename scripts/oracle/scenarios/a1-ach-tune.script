@@ -1,0 +1,15 @@
+; a1-ach-tune: achievement tune recorded once, given twice
+@turns
+@want ^cmd ext conduct
+@retry 3
+yn-default n
+setup
+set achievement 31
+set achievement 31
+probe
+log on
+key #
+ext conduct
+key \e
+log off
+probe

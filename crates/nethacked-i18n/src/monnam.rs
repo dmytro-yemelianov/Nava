@@ -7,17 +7,23 @@ use nethacked_types::Locale;
 use crate::grammar::{just_an, s_suffix};
 use crate::{capitalize_first, tn, Messages};
 
+pub mod display;
+pub mod idtrap;
 pub mod look;
 mod naming;
 mod notice;
 mod priest;
 mod pronoun;
 mod states;
+mod unseen;
 
+use display::{bogon_is_pname, DisplaySource, Word};
 pub use notice::noticed_nam;
 pub use priest::{priestname, Holy};
-pub use pronoun::{gender, mon_nam_too, monverbself, pronoun_gender, Sex};
+pub use pronoun::{gender, mon_nam_too, monverbself, Sex};
 use states::with_state_uk;
+use unseen::unseen;
+pub use unseen::unseen_monster;
 
 /// C `ARTICLE_*` (hack.h:1010).
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -92,10 +98,10 @@ pub struct MonsterView {
     pub someone: bool,
     /// C `gender`.
     pub sex: Sex,
-    /// "he" or "she" when spotted, not "it" (C `pronoun_gender`).
-    pub gendered: bool,
     /// A high cleric on the Astral Plane seen from afar (C `distant_monnam`).
     pub concealed: bool,
+    /// Where an imagined name is drawn from ([`display`]).
+    pub display: display::DisplayHandle,
 }
 
 /// What a shopkeeper's name is made of (C `shkname`).
@@ -117,6 +123,8 @@ struct Parts<'a> {
     pm_name: &'a str,
     given: Option<&'a str>,
     called: bool,
+    /// C `rndmonnam`: whom a hallucinating hero has here, whoever it is.
+    imagined: Option<Word>,
 }
 
 /// C `x_monnam(mtmp, article, adjective, suppress, called)`: the monster-naming
@@ -132,10 +140,7 @@ pub fn x_monnam(
     locale: Locale,
 ) -> String {
     if view.hero {
-        return match locale {
-            Locale::En => "you".into(),
-            Locale::Uk => "ви".into(),
-        };
+        return look::pick(locale, "you", "ви").into();
     }
     if article == Article::Your && !view.tame {
         article = Article::The;
@@ -156,8 +161,6 @@ pub fn x_monnam(
     }
     // C do_hallu, under which no shopkeeper is seen; an ended game names truly (do_name.c:846-847)
     let hallu = view.hallucinating && !view.game_over && !without(SUPPRESS_HALLUCINATION);
-    // not modelled: a hallucinating hero's names (rndmonnam, bogusmon), who
-    // sees no given name either (M8)
     let disguise = view.disguise.as_deref();
     let disguise = disguise.filter(|_| !without(SUPPRESS_MAPPEARANCE));
     let invisible = view.invisible && !without(SUPPRESS_INVISIBLE);
@@ -166,6 +169,8 @@ pub fn x_monnam(
         let exact = suppress & EXACT_NAME == EXACT_NAME;
         return priestname(view, holy, article, exact, (hallu, invisible), locale);
     }
+    let keeper = view.keeper.as_ref();
+    let keeper = keeper.filter(|_| !hallu && disguise.is_none());
     let nameless = without(SUPPRESS_NAME) && !view.proper_name;
     let parts = Parts {
         view,
@@ -176,33 +181,12 @@ pub fn x_monnam(
         pm_name: disguise.unwrap_or(&view.name),
         given: view.given_name.as_deref().filter(|_| !nameless),
         called,
+        imagined: hallu.then(|| view.display.rndmonnam()),
     };
-    match (&view.keeper, locale) {
-        (Some(keeper), _) if !hallu && disguise.is_none() => parts.shopkeeper(keeper, locale),
+    match (keeper, locale) {
+        (Some(keeper), _) => parts.shopkeeper(keeper, locale),
         (_, Locale::En) => parts.english(),
         (_, Locale::Uk) => parts.ukrainian(),
-    }
-}
-
-/// C `x_monnam`'s "it" (do_name.c:880): a monster the hero does not spot.
-/// Ukrainian says "щось", which keeps its form as a subject and as an object.
-pub fn unseen_monster(locale: Locale) -> &'static str {
-    match locale {
-        Locale::En => "it",
-        Locale::Uk => "щось",
-    }
-}
-
-/// [`unseen_monster`], or where that is `augmented` "someone" for a humanoid
-/// with a mind and "something" for the rest.
-// C: part of `x_monnam` (do_name.c)
-fn unseen(someone: bool, augmented: bool, locale: Locale) -> &'static str {
-    match (locale, someone, augmented) {
-        (_, _, false) => unseen_monster(locale),
-        (Locale::En, true, true) => "someone",
-        (Locale::En, false, true) => "something",
-        (Locale::Uk, true, true) => "хтось",
-        (Locale::Uk, false, true) => "щось",
     }
 }
 
@@ -251,7 +235,10 @@ impl Parts<'_> {
         let mut article = self.article;
         let (name, name_at_start) = self.english_name();
         // "<name> the <adjective> <invisible> <saddled> <rank>"
-        let titled = self.view.player_monster && self.given.is_some() && !self.called;
+        let titled = self.view.player_monster
+            && self.imagined.is_none()
+            && self.given.is_some()
+            && !self.called;
         match split_title(&name).filter(|_| titled) {
             Some((who, rank)) => {
                 buf = format!("{who}{buf}{rank}");
@@ -279,6 +266,9 @@ impl Parts<'_> {
     /// The name without adjectives, and whether it starts with a proper one.
     fn english_name(&self) -> (String, bool) {
         let (view, pm_name) = (self.view, self.pm_name);
+        if let Some(Word { text, code }) = &self.imagined {
+            return (text.clone(), bogon_is_pname(*code));
+        }
         match (self.given, &view.rank) {
             (Some(name), _) if view.ghost => (format!("{} ghost", s_suffix(name)), true),
             (Some(name), _) if self.called => {
@@ -296,6 +286,9 @@ impl Parts<'_> {
         let (view, loc) = (self.view, Locale::Uk);
         let pm_name = tn(self.pm_name, loc);
         let mut name = match (self.given, &view.rank) {
+            _ if self.imagined.is_some() => {
+                (self.imagined.as_ref()).map_or_else(String::new, |word| tn(&word.text, loc))
+            }
             (Some(name), _) if view.ghost || self.called => format!("{pm_name} на ім'я {name}"),
             (Some(name), _) => name.into(),
             (None, Some(rank)) => Messages::rank_title(rank, loc).to_lowercase(),
@@ -399,11 +392,12 @@ pub fn victim_nam(view: &MonsterView, locale: Locale) -> String {
     if !view.tame {
         return mon_nam(view, locale);
     }
-    let article = match view.given_name {
-        Some(_) => Article::None,
-        None => Article::The,
+    let namedpet = view.given_name.is_some() && !view.hallucinating;
+    let (article, suppress) = match namedpet {
+        true => (Article::None, SUPPRESS_SADDLE),
+        false => (Article::The, 0),
     };
-    x_monnam(view, article, Some("poor"), no_saddle(view), false, locale)
+    x_monnam(view, article, Some("poor"), suppress, false, locale)
 }
 
 /// C `domove_swap_with_pet`'s name of a `peaceful` monster that the hero swaps

@@ -43,7 +43,7 @@ impl SimulationWorld {
         let is_acid = self.otyp(*obj) == Some(K::ACID_VENOM);
         let uac = self.arena.actors.get(self.player_id).map_or(10, |p| p.ac);
         let dieroll = self.rnd(20) as i32;
-        let blind = self.blind(); // || !flags.verbose: verbose is on
+        let blind = self.blind() || !self.options.verbose;
         if uac + tlev <= dieroll {
             self.attack.mesg_given += 1;
             let line = match blind {

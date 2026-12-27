@@ -1,5 +1,6 @@
 //! The god is pleased (pray.c `pleased`): troubles mended, and favors.
 
+use nethacked_data::achievements::ACH_TUNE;
 use nethacked_data::mondata::is_human;
 use nethacked_data::props::intrinsic::{FROMOUTSIDE, INTRINSIC};
 use nethacked_data::{ItemKindId as K, Prop};
@@ -244,7 +245,6 @@ impl SimulationWorld {
     }
 
     /// Case 1: the weapon is uncursed or blessed, and mended.
-    // not modelled: hcolor's random color of a hallucination (display RNG, M8)
     // C: part of `pleased` (pray.c)
     fn favor_weapon(&mut self, events: &mut Vec<GameEvent>) {
         let uwep = self.uwep();
@@ -274,7 +274,8 @@ impl SimulationWorld {
                 self.softly_glows(obj, eroded, events);
             } else {
                 let who = self.yobjnam2_observe(obj, None);
-                let line = Messages::light_blue_weapon_aura(&who, plural, eroded, self.locale);
+                let hue = self.hcolor("light blue");
+                let line = Messages::weapon_aura(&who, plural, hue, eroded, self.locale);
                 self.say_flagged(events, &line, PlnMsg::ObjGlows);
             }
             match buc {
@@ -298,7 +299,6 @@ impl SimulationWorld {
     }
 
     /// Case 3: takes 2 hints to get the music to enter the stronghold.
-    // not modelled: record_achievement(ACH_TUNE) (M8)
     // C: part of `pleased` (pray.c)
     fn favor_tune(&mut self, g_align: Alignment, events: &mut Vec<GameEvent>) {
         match self.plight.uevent.uheard_tune {
@@ -318,16 +318,18 @@ impl SimulationWorld {
             }
         }
         self.plight.uevent.uheard_tune += 1;
+        if self.plight.uevent.uheard_tune == 2 {
+            self.record_achievement(ACH_TUNE as i8);
+        }
     }
 
     /// Case 2: a lost level comes back, or 5 more hit points; strength and
     /// food too.
-    // not modelled: hcolor's random color of a hallucination (display RNG, M8)
     // C: part of `pleased` (pray.c)
     fn favor_golden_glow(&mut self, events: &mut Vec<GameEvent>) {
         if !self.blind() {
             let line = Messages::surrounded_by_glow(HeroGlow::Golden, self.locale);
-            say(events, line);
+            say(events, &self.hcolor("golden").an_in_line(line, self.locale));
         }
         let (player, upolyd) = (self.player_id, self.hero.upolyd());
         // if any levels have been lost (and not yet regained), treat this
@@ -364,7 +366,6 @@ impl SimulationWorld {
     }
 
     /// Case 4: every cursed thing in her pack is uncursed.
-    // not modelled: hcolor's random color of a hallucination (display RNG, M8)
     // C: part of `pleased` (pray.c)
     fn favor_uncurse(&mut self, events: &mut Vec<GameEvent>) {
         if self.blind() {
@@ -372,7 +373,8 @@ impl SimulationWorld {
             say(events, &Messages::feel_the_power_of(&god, self.locale));
         } else {
             let line = Messages::surrounded_by_glow(HeroGlow::LightBlue, self.locale);
-            say(events, line);
+            let hue = self.hcolor("light blue");
+            say(events, &hue.an_in_line(line, self.locale));
         }
         for otmp in self.invent() {
             // [see worst_cursed_item()]

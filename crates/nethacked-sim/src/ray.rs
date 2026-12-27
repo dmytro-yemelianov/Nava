@@ -263,8 +263,8 @@ impl SimulationWorld {
     pub(crate) fn hit_target(&self, mon: ActorId) -> String {
         let rec = &self.arena.actors[mon];
         let seen = self.attack.bhitpos.is_some_and(|c| self.cansee(c));
-        let verbosely =
-            mon == self.player_id || seen || self.canspotmon(rec) || self.engulfing_u(mon);
+        let verbosely = mon == self.player_id
+            || (self.options.verbose && (seen || self.canspotmon(rec) || self.engulfing_u(mon)));
         match verbosely {
             true => self.mon_nam(rec),
             false => Messages::ray_it(self.locale).to_string(),
@@ -277,7 +277,7 @@ impl SimulationWorld {
     pub(crate) fn miss_target(&self, mon: ActorId) -> String {
         let rec = &self.arena.actors[mon];
         let seen = self.attack.bhitpos.is_some_and(|c| self.cansee(c));
-        match seen || self.canspotmon(rec) {
+        match self.options.verbose && (seen || self.canspotmon(rec)) {
             true if rec.is_tame => monnam::noit_mon_nam(&self.monster_view(mon), self.locale),
             true => self.mon_nam(rec),
             false => Messages::ray_it(self.locale).to_string(),

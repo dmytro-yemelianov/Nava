@@ -162,7 +162,7 @@ impl SimulationWorld {
             self.dissolve_bars(at, events);
             return true;
         }
-        if seen {
+        if self.options.verbose && seen {
             let (view, through) = (self.monster_view(mon), passes_walls(ptr));
             let line = Messages::mon_passes_bars(&view, gait(ptr), through, self.locale);
             self.norep(events, &line);
@@ -297,7 +297,7 @@ impl SimulationWorld {
         canseeit: bool,
         events: &mut Vec<GameEvent>,
     ) -> bool {
-        self.mb_trapped_as(mon, canseeit, true, events)
+        self.mb_trapped_as(mon, canseeit, self.options.verbose, events)
     }
 
     /// [`Self::mb_trapped`] with C's `flags.verbose`, which `vamprises`

@@ -5,7 +5,7 @@ use nethacked_types::Locale;
 
 use crate::grammar::{makeplural, s_suffix};
 use crate::monnam::{adjmonnam_cap, mon_nam, monnam_cap, MonsterView};
-use crate::{Gait, Messages};
+use crate::{Gait, Imagined, Messages};
 
 /// What a monster feels of a passive answer: C `passiveum` (mhitu.c:2564-
 /// 2602) and `passivemm` (mhitm.c:1398-1441) say it a little differently.
@@ -33,34 +33,35 @@ pub enum Felt {
 
 impl Messages {
     /// C `passive` (uhitm.c:5911): "You are splashed by the acid blob's acid!"
-    // not modelled: hliquid, a hallucinating hero's liquid (M8)
-    pub fn splashed_by_acid(mon: &MonsterView, locale: Locale) -> String {
-        let whose = mon_nam(mon, locale);
+    /// `acid` here and below is `hliquid`'s.
+    pub fn splashed_by_acid(whose: &str, acid: Imagined, locale: Locale) -> String {
         match locale {
-            Locale::En => format!("You are splashed by {} acid!", s_suffix(&whose)),
-            Locale::Uk => format!("Вас забризкує кислота: {whose}!"),
+            Locale::En => {
+                format!("You are splashed by {} {}!", s_suffix(whose), acid.en())
+            }
+            Locale::Uk => acid.line_uk(format!("Вас забризкує кислота: {whose}!")),
         }
     }
 
     /// C `passiveum` (mhitu.c:2466): "The jackal is splashed by your acid!",
     /// without "your " once the hero is no longer polymorphed.
-    pub fn splashed_by_your_acid(mon: &MonsterView, yours: bool, locale: Locale) -> String {
-        let who = monnam_cap(mon, locale);
+    pub fn splashed_by_your_acid(who: &str, yours: bool, acid: Imagined, locale: Locale) -> String {
         match (locale, yours) {
-            (Locale::En, true) => format!("{who} is splashed by your acid!"),
-            (Locale::En, false) => format!("{who} is splashed by acid!"),
-            (Locale::Uk, true) => format!("{who}: забризкано вашою кислотою!"),
-            (Locale::Uk, false) => format!("{who}: забризкано кислотою!"),
+            (Locale::En, true) => format!("{who} is splashed by your {}!", acid.en()),
+            (Locale::En, false) => format!("{who} is splashed by {}!", acid.en()),
+            (Locale::Uk, true) => acid.line_uk(format!("{who}: забризкано вашою кислотою!")),
+            (Locale::Uk, false) => acid.line_uk(format!("{who}: забризкано кислотою!")),
         }
     }
 
     /// C `passivemm` (mhitm.c:1336): "The jackal is splashed by the acid
     /// blob's acid!"
-    pub fn splashed_by_mon_acid(magr: &MonsterView, mdef: &MonsterView, locale: Locale) -> String {
-        let (who, whose) = (monnam_cap(magr, locale), mon_nam(mdef, locale));
+    pub fn splashed_by_mon_acid(who: &str, whose: &str, acid: Imagined, locale: Locale) -> String {
         match locale {
-            Locale::En => format!("{who} is splashed by {} acid!", s_suffix(&whose)),
-            Locale::Uk => format!("{who}: забризкано кислотою ({whose})!"),
+            Locale::En => {
+                format!("{who} is splashed by {} {}!", s_suffix(whose), acid.en())
+            }
+            Locale::Uk => acid.line_uk(format!("{who}: забризкано кислотою ({whose})!")),
         }
     }
 
@@ -131,19 +132,23 @@ impl Messages {
     /// C `passivemm`'s format (mhitm.c:1374-1378): "The floating eye's gaze
     /// is reflected by the newt's amulet."
     pub fn mon_gaze_reflected(
-        mdef: &MonsterView,
+        eye: &str,
         owner: &MonsterView,
         what: &str,
         locale: Locale,
     ) -> String {
-        let (eye, whose) = (monnam_cap(mdef, locale), mon_nam(owner, locale));
+        let whose = mon_nam(owner, locale);
         match locale {
             Locale::En => format!(
                 "{} gaze is reflected by {} {what}.",
-                s_suffix(&eye),
+                s_suffix(eye),
                 s_suffix(&whose)
             ),
-            Locale::Uk => format!("Погляд ({eye}) відбиває: {what} ({whose})."),
+            Locale::Uk => {
+                let eye = crate::imagined::body_word(eye, crate::imagined::Case::Nominative)
+                    .unwrap_or(eye);
+                format!("Погляд ({eye}) відбиває: {what} ({whose}).")
+            }
         }
     }
 
@@ -161,8 +166,8 @@ impl Messages {
 
     /// C `passivemm` (mhitm.c:1382): "The jackal is frozen by the floating
     /// eye's gaze!"
-    pub fn mon_frozen_by_gaze(magr: &MonsterView, mdef: &MonsterView, locale: Locale) -> String {
-        let (who, whose) = (monnam_cap(magr, locale), mon_nam(mdef, locale));
+    pub fn mon_frozen_by_gaze(who: &str, mdef: &MonsterView, locale: Locale) -> String {
+        let whose = mon_nam(mdef, locale);
         match locale {
             Locale::En => format!("{who} is frozen by {} gaze!", s_suffix(&whose)),
             Locale::Uk => format!("{who}: знерухомлено поглядом ({whose})!"),

@@ -1,6 +1,5 @@
 //! What the far look names at a square that is no object and no monster: a
-//! trap, the terrain, the hero (C pager.c `lookat`, `trap_description`,
-//! `self_lookat`). `look_here` and the agent's look ask here.
+//! trap, the terrain (C pager.c `lookat`, `trap_description`). `look_here` and the agent's look ask here.
 
 use nethacked_data::symbols::cmap::{
     S_altar, S_cloud, S_ice, S_lava, S_lavawall, S_ndoor, S_poisoncloud, S_pool, S_trapped_chest,
@@ -9,7 +8,7 @@ use nethacked_data::symbols::cmap::{
 use nethacked_data::symbols::MAP_SYMS;
 use nethacked_dungeon::Posed;
 use nethacked_i18n::{t_explain, Messages};
-use nethacked_types::{Alignment, Coord, DoorState, Tile};
+use nethacked_types::{Alignment, Coord, DoorState, Tile, TrapType};
 
 use crate::detect::ttyp_of;
 use crate::world::SimulationWorld;
@@ -17,7 +16,6 @@ use crate::world::SimulationWorld;
 impl SimulationWorld {
     /// The trap the hero has seen at `c`, or the trapped door or chest that
     /// the map shows there; "" if none.
-    // not modelled: trapname of a hallucinating hero (display, M8)
     // C: pager.c trap_description
     pub fn trap_lookat(&mut self, c: Coord) -> String {
         let marked = self
@@ -32,7 +30,11 @@ impl SimulationWorld {
         } else if self.trapped_door_at(tnum, c) {
             S_trapped_door
         } else {
-            sym
+            let name = match TrapType::from_ttyp(tnum as i32) {
+                Some(kind) => self.trapname(kind),
+                None => MAP_SYMS[sym].explain.into(),
+            };
+            return t_explain(&name, self.locale);
         };
         t_explain(MAP_SYMS[sym].explain, self.locale)
     }
@@ -74,7 +76,10 @@ impl SimulationWorld {
             }
             _ if sym == S_cloud => self.cloud_words(),
             _ if [S_pool, S_water, S_lava, S_lavawall, S_ice].contains(&sym) => {
-                self.waterbody_name(c).en()
+                match self.true_waterbody(c).en() {
+                    std::borrow::Cow::Borrowed(name) => name,
+                    std::borrow::Cow::Owned(_) => "water", // only an imagined one
+                }
             }
             _ => MAP_SYMS[sym].explain,
         };
@@ -113,17 +118,6 @@ impl SimulationWorld {
     fn next2u(&self, c: Coord) -> bool {
         let hero = self.hero_coord();
         c == hero || c.is_adjacent(hero)
-    }
-
-    /// C `self_lookat`, without the race (not kept by the world).
-    // C: pager.c self_lookat
-    pub fn self_lookat(&self) -> String {
-        let hero = self.arena.actors.get(self.player_id);
-        let name = hero.map_or("", |h| h.name.as_str());
-        let form = self.youmonst_data().map_or(name, |d| d.name.as_str());
-        let cloud = hero.and_then(|h| self.cloud_at(h.coord));
-        let cloud = cloud.map_or("", |poison| Messages::in_a_cloud(poison, self.locale));
-        Messages::called(form, name, self.locale) + cloud
     }
 }
 

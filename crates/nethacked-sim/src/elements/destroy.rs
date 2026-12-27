@@ -30,19 +30,26 @@ struct Ruin {
     chargeit: bool,
 }
 
+/// The resistance to the damage `dmgtyp`.
+// C: zap.c adtyp_to_prop
+pub(crate) fn adtyp_to_prop(dmgtyp: DamageType) -> Option<Prop> {
+    Some(match dmgtyp {
+        DamageType::Cold => Prop::ColdRes,
+        DamageType::Fire => Prop::FireRes,
+        DamageType::Elec => Prop::ShockRes,
+        DamageType::Acid => Prop::AcidRes,
+        DamageType::Disintegrate => Prop::DisintRes,
+        _ => return None,
+    })
+}
+
 impl SimulationWorld {
     /// C `u_adtyp_resistance_obj(dmgtyp)` (zap.c:5676): the percentage a worn
     /// or wielded resistance protects the pack with.
     // C: zap.c u_adtyp_resistance_obj
     pub(crate) fn u_adtyp_resistance_obj(&self, dmgtyp: DamageType) -> i32 {
-        // C: zap.c adtyp_to_prop
-        let prop = match dmgtyp {
-            DamageType::Cold => Prop::ColdRes,
-            DamageType::Fire => Prop::FireRes,
-            DamageType::Elec => Prop::ShockRes,
-            DamageType::Acid => Prop::AcidRes,
-            DamageType::Disintegrate => Prop::DisintRes,
-            _ => return 0,
+        let Some(prop) = adtyp_to_prop(dmgtyp) else {
+            return 0;
         };
         let worn = WornMask::W_ARMOR | WornMask::W_ACCESSORY | WornMask::W_WEP | WornMask::W_ART;
         if self.uprop(prop).extrinsic & worn.bits() != 0 {
@@ -274,9 +281,9 @@ impl SimulationWorld {
         let r = self.ruin_of(carrier, obj, dmgtyp);
         let book = dmgtyp == DamageType::Fire && self.otyp(obj) == Some(K::SPE_BOOK_OF_THE_DEAD);
         if book && if u_carry { !self.blind() } else { vis } {
-            // not modelled: hcolor of a hallucinating hero (M8); distant_name's far look
-            let name = self.xname_observe(obj);
-            say(events, &Messages::glows_dark_red(&name, self.locale));
+            // not modelled: distant_name's far look (M8)
+            let (name, hue) = (self.xname_observe(obj), self.hcolor("dark red"));
+            say(events, &Messages::glows_dark_red(&name, hue, self.locale));
         }
         if r.chargeit {
             if u_carry {

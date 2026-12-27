@@ -6,8 +6,9 @@ use nethacked_types::Locale;
 
 use crate::equipment::surface_uk;
 use crate::grammar::{an, cap_the, makeplural, the};
+use crate::imagined::{adjective, Case, UkGender};
 use crate::monnam::{mon_nam, monnam_cap, MonsterView};
-use crate::{t_item, Gait, Messages};
+use crate::{t_item, Gait, Imagined, Messages};
 
 /// Why the hero touches the corpse she wields: C's `arg` of `selftouch`.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -46,6 +47,59 @@ pub enum Squeeze {
     Load,
     /// 3: Sokoban does not let her.
     Sokoban,
+}
+
+/// "твердому замерзлому йогурті": how thick the ice is, by [`ICETYP`]'s
+/// locative `how`, that it is frozen, and the liquid she sees it as.
+fn frozen_uk(how: Option<&str>, liquid: &Imagined, case: Case) -> String {
+    // C's `hliquid` may draw the true word, water
+    let (gender, noun) = match liquid.liquid_noun() {
+        Some(noun) => (noun.gender, noun.form(case)),
+        None if case == Case::Locative => (UkGender::Feminine, "воді"),
+        None if case == Case::Instrumental => (UkGender::Feminine, "водою"),
+        None => (UkGender::Feminine, "вода"),
+    };
+    let how = how.and_then(|upon| upon.strip_suffix("ому"));
+    let how = how.map(|stem| adjective(&format!("{stem}ий"), gender, case) + " ");
+    let frozen = adjective("замерзлий", gender, case);
+    format!("{}{frozen} {noun}", how.unwrap_or_default())
+}
+
+/// The place of `back_on_ground`: `ice` has the ice's words, `on` tells a
+/// surface from a cloud or the air.
+fn back_on_uk(
+    surf: &str,
+    ice: Option<(&str, &str, &str)>,
+    frozen: Option<Imagined>,
+    on: bool,
+    over: bool,
+) -> String {
+    if let Some(liquid) = frozen.filter(|_| ice.is_some() || surf == "ice") {
+        let (preposit, case) = match over {
+            true => ("над", Case::Instrumental),
+            false => ("на", Case::Locative),
+        };
+        let how = ice.map(|(_, upon, _)| upon);
+        return format!("{preposit} {}", frozen_uk(how, &liquid, case));
+    }
+    match surf {
+        _ if ice.is_some() => {
+            let (_, upon, above) = ice.unwrap_or_default();
+            match over {
+                true => format!("над {above} льодом"),
+                false => format!("на {upon} льоду"),
+            }
+        }
+        _ if on && over => format!("над {}", surface_over_uk(surf)),
+        "floor" | "ground" => "на твердій землі".into(),
+        "headstone" => "на надгробку".into(),
+        "bottom" => "на дні".into(),
+        "cloud" => "у хмарі".into(),
+        "air" => "в повітрі".into(),
+        "fountain" => "у фонтані".into(),
+        _ if on || surf == "doorway" => format!("на {}", surface_uk(surf)),
+        _ => format!("у {}", surface_uk(surf)),
+    }
 }
 
 impl Messages {
@@ -97,10 +151,12 @@ impl Messages {
     }
 
     /// C `float_up` (trap.c:3943): `You("float up, out of the %s!", ..)`.
-    pub fn float_out_of_the_pit(locale: Locale) -> &'static str {
+    /// `pit` is C's `trapname`.
+    pub fn float_out_of_the_pit(pit: &str, locale: Locale) -> String {
         match locale {
-            Locale::En => "You float up, out of the pit!",
-            Locale::Uk => "Ви злітаєте вгору, геть із ями!",
+            Locale::En => format!("You float up, out of the {pit}!"),
+            Locale::Uk if pit == "pit" => "Ви злітаєте вгору, геть із ями!".into(),
+            Locale::Uk => format!("Ви злітаєте вгору ({})!", crate::t_explain(pit, locale)),
         }
     }
 
@@ -268,18 +324,28 @@ impl Messages {
 
     /// C `back_on_ground` (trap.c:5007): "You are back on solid ground.", or
     /// for a rescued hero "You find yourself ...". `surf` is C `surface`,
-    /// `over` whether she levitates or flies.
-    pub fn back_on_ground(rescued: bool, over: bool, surf: &str, locale: Locale) -> String {
+    /// `over` whether she levitates or flies. Ice has C `ice_descr`'s words
+    /// ("thin ice"); "on" is of a surface, not of the cloud, the air, the
+    /// wall or the doorway. `frozen` is C's `hliquid("water")` for the ice of
+    /// a hallucinating hero ("on thin frozen yoghurt").
+    pub fn back_on_ground(
+        rescued: bool,
+        over: bool,
+        verbose: bool,
+        surf: &str,
+        frozen: Option<Imagined>,
+        locale: Locale,
+    ) -> String {
         let you_are_back = match (locale, rescued) {
             (Locale::En, true) => "You find yourself",
-            (Locale::En, false) => "You are back",
+            (Locale::En, false) if verbose => "You are back",
+            (Locale::En, false) => "Back",
             (Locale::Uk, true) => "Ви опиняєтеся",
-            (Locale::Uk, false) => "Ви знову",
+            (Locale::Uk, false) if verbose => "Ви знову",
+            (Locale::Uk, false) => "Знову",
         };
         let ground = matches!(surf, "floor" | "ground");
-        // C ice_descr: "thin ice"
         let ice = ICETYP.iter().find(|i| i.0 == surf);
-        // on the surface, not in the cloud, the air, the wall, the doorway
         let on = ground
             || ice.is_some()
             || matches!(
@@ -289,6 +355,7 @@ impl Messages {
         let place = match locale {
             Locale::En => {
                 let surf = match surf {
+                    _ if frozen.is_some() => Self::seen_ice(surf, frozen, locale),
                     _ if ice.is_some() || surf == "ice" => surf.to_string(),
                     _ if ground => "solid ground".to_string(),
                     "stairs" | "lava" | "bottom" | "air" => the(surf),
@@ -301,27 +368,22 @@ impl Messages {
                 };
                 format!("{preposit} {surf}")
             }
-            Locale::Uk if ice.is_some() => {
-                let (_, upon, above) = ice.copied().unwrap_or_default();
-                if over {
-                    format!("над {above} льодом")
-                } else {
-                    format!("на {upon} льоду")
-                }
-            }
-            Locale::Uk if on && over => format!("над {}", surface_over_uk(surf)),
-            Locale::Uk => match surf {
-                _ if ground => "на твердій землі".into(),
-                "headstone" => "на надгробку".into(),
-                "bottom" => "на дні".into(),
-                "cloud" => "у хмарі".into(),
-                "air" => "в повітрі".into(),
-                "fountain" => "у фонтані".into(),
-                _ if on || surf == "doorway" => format!("на {}", surface_uk(surf)),
-                _ => format!("у {}", surface_uk(surf)),
-            },
+            Locale::Uk => back_on_uk(surf, ice.copied(), frozen, on, over),
         };
         format!("{you_are_back} {place}.")
+    }
+
+    /// C `ice_descr` (pager.c:634, :646): `ice` is "ice", "thin ice" ..; to a
+    /// hallucinating hero it is another liquid that is `frozen`.
+    pub fn seen_ice(ice: &str, frozen: Option<Imagined>, locale: Locale) -> String {
+        match (locale, frozen) {
+            (Locale::En, Some(liquid)) => ice.replace("ice", &format!("frozen {}", liquid.en())),
+            (Locale::Uk, Some(liquid)) => {
+                let how = ICETYP.iter().find(|i| i.0 == ice).map(|i| i.1);
+                frozen_uk(how, &liquid, Case::Nominative)
+            }
+            (_, None) => ice.into(),
+        }
     }
 
     /// C `rescued_from_terrain` (trap.c:5026): saved from drowning, and still
@@ -358,10 +420,14 @@ impl Messages {
     }
 
     /// C `rescued_from_terrain` (trap.c:5044).
-    pub fn find_yourself_on_lava(locale: Locale) -> &'static str {
-        match locale {
-            Locale::En => "You find yourself on top of molten lava.",
-            Locale::Uk => "Ви опиняєтеся на поверхні розплавленої лави.",
+    pub fn find_yourself_on_lava(lava: Imagined, locale: Locale) -> String {
+        match (locale, lava.liquid_noun()) {
+            (Locale::En, _) => format!("You find yourself on top of {}.", lava.en()),
+            (Locale::Uk, Some(liquid)) => {
+                let liquid = liquid.form(Case::Genitive);
+                format!("Ви опиняєтеся на поверхні {liquid}.")
+            }
+            (Locale::Uk, None) => "Ви опиняєтеся на поверхні розплавленої лави.".into(),
         }
     }
 }

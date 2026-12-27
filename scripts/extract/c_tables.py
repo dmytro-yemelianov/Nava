@@ -1580,17 +1580,17 @@ def engrave_tables():
     return {"rubouts": rows}
 
 
-def padlines(lines):
-    """makedefs' padline: each (text, src) padded with `_` to MD_PAD_RUMORS bytes, its newline the last
+def padlines(lines, pad_macro="MD_PAD_RUMORS"):
+    """makedefs' padline: each (text, src) padded with `_` to `pad_macro` bytes, its newline the last
     of them. C draws rn2 of the sum of those lengths (get_rnd_line), so the layout is part of the data."""
-    pad = re.search(r"#define MD_PAD_RUMORS (\d+)u", (C / "include" / "global.h").read_text())
+    pad = re.search(rf"#define {pad_macro} (\d+)u", (C / "include" / "global.h").read_text())
     if not pad:
-        die("global.h: no MD_PAD_RUMORS")
+        die(f"global.h: no {pad_macro}")
     width = int(pad[1]) - 1
     return [{"value": t + "_" * max(0, width - len(t.encode())), "src": s} for t, s in lines]
 
 
-def rnd_access_file(name, file):
+def rnd_access_file(name, file, pad_macro="MD_PAD_RUMORS"):
     """dat/<file> as makedefs writes it (do_rnd_access_file): the default line first, then every line
     that is not a comment or empty. Its grep leaves out what `^?NAME` to `^.` keeps for an option:
     MAIL, the one named, is off in the game of the traces (sys/unix/hints/macOS.500: NOMAIL)."""
@@ -1598,7 +1598,7 @@ def rnd_access_file(name, file):
     at = next((i for i, l in enumerate(src) if f"do_rnd_access_file({name}" in l), None)
     if at is None:
         die(f"makedefs.c: no do_rnd_access_file({name}")
-    default = next((m for l in src[at:at + 6] if (m := re.fullmatch(r'\s*"([^"]*)",', l))), None)
+    default = next((m for l in src[at:at + 6] if (m := re.fullmatch(r'\s*"([^"]*)",( MD_PAD_BOGONS\);)?', l))), None)
     if not default:
         die(f"makedefs.c: no default line of {name}")
     lines = [(default[1], "util/makedefs.c:%d" % (src.index(default[0]) + 1))]
@@ -1610,7 +1610,118 @@ def rnd_access_file(name, file):
             writing = line == "^."
         elif writing and line and not line.startswith("#"):
             lines.append((line, f"dat/{file}:{i + 1}"))
-    return padlines(lines)
+    return padlines(lines, pad_macro)
+
+
+# (table, file, declaration line): the words C's display stream picks from (do_name.c, pray.c, trap.c).
+WORD_ARRAYS = [("hcolors", "do_name.c", 1459), ("hliquids", "do_name.c", 1497),
+               ("hallu_gods", "pray.c", 2557), ("halu_trapnames", "trap.c", 7119)]
+
+
+def display_words():
+    """The imagined words: the arrays of WORD_ARRAYS and dat/bogusmon.txt in makedefs' layout."""
+    out = {}
+    for name, file, line in WORD_ARRAYS:
+        out[name] = table_rows(C / "src" / file, f"const char *const {name}[", ["value"], ["str"], line=line)
+        if not out[name]:
+            die(f"{file}:{line}: {name} is empty")
+    return {**out, "bogusmons": rnd_access_file("BOGUSMONFILE", "bogusmon.txt", "MD_PAD_BOGONS")}
+
+
+# The boolean options the engine keeps (nethacked-sim/src/options.rs), by C's name.
+OPTIONS = ["acoustics", "autodig", "autoopen", "autopickup", "autoquiver", "fixinv", "lootabc",
+           "mention_decor", "mention_walls", "mon_movement", "pickup_thrown", "pushweapon",
+           "sortpack", "verbose"]
+
+
+def achievements():
+    """The numbers of C's `enum achivements` (include/you.h)."""
+    path = C / "include" / "you.h"
+    text = path.read_text()
+    m = re.search(r"enum achivements \{(.*?)\};", text, re.S) or die("you.h: no enum achivements")
+    body = re.sub(r"/\*.*?\*/", "", m[1], flags=re.S)
+    out, value = [], 0
+    for item in filter(None, (i.strip() for i in body.split(","))):
+        name, _, given = (x.strip() for x in item.partition("="))
+        if not re.fullmatch(r"ACH_\w+|N_ACH", name) or (given and not given.isdigit()):
+            die(f"you.h: {item!r} of enum achivements is not known")
+        value = int(given) if given else value + 1
+        out.append({"name": name, "value": value, "src": "include/you.h"})
+    flags = re.findall(r"^#define (LL_\w+)\s+(0x[0-9a-fA-F]+)L", (C / "include" / "global.h").read_text(), re.M)
+    if not flags:
+        die("global.h: no LL_ flags")
+    insight = (C / "src" / "insight.c").read_text()
+    m = re.search(r"vanqorders\[NUM_VANQ_ORDER_MODES\]\[3\] = \{(.*?)\n\};", insight, re.S) or die("insight.c: no vanqorders")
+    orders = []
+    for row in re.findall(r"\{(.*?)\}", m[1], re.S):
+        letter, name, long = re.findall(r'"([^"]*)"', row)
+        orders.append({"letter": letter, "name": name, "long": long, "src": "src/insight.c"})
+    return {"achievements": out,
+            "vanq_orders": orders,
+            "livelog": [{"name": n, "value": int(v, 16), "src": "include/global.h"} for n, v in flags]}
+
+
+def oracle_texts():
+    """The oracles as makedefs' do_oracles lays them out: the special one of makedefs.c first, then
+    every block of dat/oracles.txt that a line of dashes ends. One record for each line."""
+    make = (C / "util" / "makedefs.c").read_text()
+    m = re.search(r"special_oracle\[\] = \{(.*?)\n\};", make, re.S) or die("makedefs.c: no special_oracle")
+    body = re.sub(r"\(\s*(\"[^\n]*\")\s*(\"[^\n]*\")\s*\)", r"\1 \2", m[1])
+    special = []
+    for part in re.split(r",\s*\n", body.strip()):
+        pieces = re.findall(r'"((?:[^"\\]|\\.)*)"', part)
+        special.append("".join(pieces).replace('\\"', '"'))
+    blocks, block = [special], []
+    for line in (C / "dat" / "oracles.txt").read_text().split("\n")[:-1]:
+        if line.startswith("#"):
+            continue
+        if line.startswith("-----"):
+            if block:
+                blocks.append(block)
+            block = []
+        else:
+            block.append(line)
+    if block:
+        blocks.append(block)
+    return {"oracle_lines": [{"oracle": i, "text": t, "src": "dat/oracles.txt"}
+                             for i, b in enumerate(blocks) for t in b]}
+
+
+def tribute_texts():
+    """dat/tribute as read_tribute (files.c) reads it: the passages of each title of each section."""
+    titles, lines = [], []
+    section = title = passage = None
+    for i, line in enumerate((C / "dat" / "tribute").read_text().split("\n")):
+        src = f"dat/tribute:{i + 1}"
+        if line.startswith("%section "):
+            section = line[9:].strip()
+        elif line.startswith("%title "):
+            name, _, count = line[7:].partition("(")
+            if ")" not in count:
+                die(f"{src}: a title without its count")
+            title = " ".join(name.split())
+            titles.append({"section": section, "title": title, "count": int(count.split(")")[0]), "src": src})
+        elif line.startswith("%passage "):
+            passage = int(re.match(r"\d+", line[9:].strip())[0])
+        elif line.startswith("%e "):
+            passage = None
+        elif passage is not None and not line.startswith(("#", "%")):
+            lines.append({"title": len(titles) - 1, "passage": passage, "text": line, "src": src})
+    return {"titles": titles, "passage_lines": lines}
+
+
+def option_defaults():
+    """The default and the flag of each option of OPTIONS, from its NHOPTB of include/optlist.h."""
+    path = C / "include" / "optlist.h"
+    text = path.read_text()
+    out = []
+    for name in OPTIONS:
+        m = re.search(rf"NHOPTB\({name},[^)]*?,\s*(On|Off),[^)]*?&(\w+\.\w+),", text)
+        if not m:
+            die(f"optlist.h: no NHOPTB of {name}")
+        out.append({"name": name, "flag": m[2], "on": m[1] == "On",
+                    "src": f"include/optlist.h:{text.count(chr(10), 0, m.start()) + 1}"})
+    return {"options": out}
 
 
 def epitaphs():
@@ -1755,6 +1866,15 @@ def main():
         "epitaphs.toml": to_toml_tables("epitaphs of dat/epitaph.txt in makedefs' layout", *epitaphs().items()),
         "rumors.toml": to_toml_tables("rumors and random engravings (dat/rumors.tru, rumors.fal, engrave.txt) in "
                                       "makedefs' layout", *rumors().items()),
+        "display_words.toml": to_toml_tables(
+            "words of hallucination (do_name.c, pray.c, trap.c) and dat/bogusmon.txt in makedefs' layout",
+            *display_words().items()),
+        "achievements.toml": to_toml_tables("C's numbers of the achievements (you.h) and the livelog flags (global.h)",
+                                            *achievements().items()),
+        "lore.toml": to_toml_tables("the oracles (dat/oracles.txt, makedefs.c special_oracle) and dat/tribute",
+                                    *oracle_texts().items(), *tribute_texts().items()),
+        "options.toml": to_toml_tables("C's defaults of the options the engine keeps (optlist.h)",
+                                       *option_defaults().items()),
         "shop_tables.toml": to_toml_tables("shopkeeper names and sound texts (shknam.c, sounds.c, priest.c)",
                                            *shop_tables().items()),
         **u_init_files(objs, mons, arts),

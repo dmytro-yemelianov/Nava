@@ -39,8 +39,7 @@ impl CharacterChoice {
     }
 
     // C: role.c randrole
-    // not modelled: `for_display`, the role of a hallucinated rank, which `rndmonnam`'s
-    // callers draw themselves on the display's stream (M8)
+    // `for_display` is `imagined::randrole`'s
     pub(super) fn randrole(&mut self) -> RoleId {
         RoleId::ALL[self.rn2(RoleId::ALL.len())]
     }

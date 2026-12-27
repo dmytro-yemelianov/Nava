@@ -30,16 +30,20 @@ impl SetLit {
     }
 }
 
-/// C `count_level_features()`: the level's fountains and sinks.
-// C: mklev.c count_level_features
-pub(crate) fn count_level_features(level: &mut DungeonLevel) {
+/// The fountains and sinks that C `count_level_features` counts.
+pub(crate) fn level_features(level: &DungeonLevel) -> (u8, u8) {
     let count = |is: fn(&Tile) -> bool| {
         let squares = level.tiles.iter().flatten();
         squares.filter(|t| is(t)).count().min(255) as u8
     };
     let fountains = count(|t| matches!(t, Tile::Fountain { .. }));
-    let sinks = count(|t| matches!(t, Tile::Sink { .. }));
-    (level.flags.nfountains, level.flags.nsinks) = (fountains, sinks);
+    (fountains, count(|t| matches!(t, Tile::Sink { .. })))
+}
+
+/// C `count_level_features()`: the level's fountains and sinks.
+// C: mklev.c count_level_features
+pub(crate) fn count_level_features(level: &mut DungeonLevel) {
+    (level.flags.nfountains, level.flags.nsinks) = level_features(level);
 }
 
 impl SimulationWorld {

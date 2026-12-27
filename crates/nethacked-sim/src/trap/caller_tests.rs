@@ -113,7 +113,7 @@ fn a_drawbridge_is_not_worked_by_hand() {
         assert_eq!(said(&w.handle_close_door(east)), [to_close]);
     }
     // C is_pool, SURFACE_AT: a raised bridge is its moat
-    assert!(w.is_pool(east) && w.surface(east) == "water");
+    assert!(w.is_pool(east) && w.true_surface(east) == "water");
     let state = DoorState::NoDoor;
     w.level.set_tile(
         w.hero_coord(),

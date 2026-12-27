@@ -1,0 +1,13 @@
+; r1-cookie-cursed: a cursed fortune cookie
+@turns
+@want ^msg [^\n]*(cookie|fortune)
+@retry 5
+yn-default n
+setup
+probe
+log on
+key e
+yn a
+key s
+log off
+probe

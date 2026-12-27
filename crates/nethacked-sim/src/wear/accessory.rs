@@ -54,15 +54,16 @@ impl SimulationWorld {
         let mut changed = false;
         if self.blind() && !already_blind {
             changed = true;
-            // C flags.verbose holds
-            say(events, Messages::blindf_on_sight(0, loc));
+            if self.options.verbose {
+                say(events, Messages::blindf_on_sight(0, loc));
+            }
             // set ball&chain variables before the hero goes blind
             self.set_bc(false);
         } else if already_blind && !self.blind() {
             changed = true;
-            // not modelled: u.uroleplay.blind, "For the first time in your
-            // life, you can see!" (M8)
-            say(events, Messages::blindf_on_sight(1, loc));
+            let first = std::mem::take(&mut self.progress.history.roleplay.blind);
+            let sees = if first { 2 } else { 1 };
+            say(events, Messages::blindf_on_sight(sees, loc));
         }
         if changed {
             self.toggle_blindness(events);

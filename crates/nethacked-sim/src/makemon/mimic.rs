@@ -216,7 +216,7 @@ impl SimulationWorld {
         let kind = ObjIdx::from_c_otyp(otyp as u16).and_then(ObjIdx::kind);
         match kind {
             Some(K::STATUE | K::FIGURINE | K::CORPSE | K::EGG | K::TIN) => {}
-            Some(K::SLIME_MOLD) => return Some(1), // C current_fruit: the only fruit (M8)
+            Some(K::SLIME_MOLD) => return Some(self.current_fruit_made().into()),
             _ => return None,
         }
         let place = self.birthplace();

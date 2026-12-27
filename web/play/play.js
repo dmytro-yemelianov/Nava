@@ -5,13 +5,13 @@
 import { wasm, term, pixel, params, LANG } from './env.js';
 import { state } from './state.js';
 import { COLS, STR, ROLES, PETS } from './strings.js';
-import { beginEnd, commandOf, itemList, showPages, openPages, nextPage, arrowKey, keyLabel, runCommand, askPending, promptKey, runNamed, extKey, startExt, prevMessage, helpPages } from './prompt.js';
+import { moreKey, overKey, commandOf, itemList, showPages, openPages, nextPage, arrowKey, keyLabel, runCommand, askPending, promptKey, runNamed, extKey, startExt, prevMessage, helpPages } from './prompt.js';
 import { draw } from './draw.js';
 import { saves, readSave, forgetSave } from './saves.js';
 import { setEndContext, downloadDumplog } from './records.js';
 import { latinKey } from './layout.js';
 import { forgetSeed, startClock, packBytes } from './start.js';
-import { choiceBegun, choiceDrop, choiceKey, choicePet, choiceRole, choiceSession } from './choice.js';
+import { askFruit, choiceBegun, choiceDrop, choiceKey, choicePet, choiceRole, choiceSession, fruitTyping } from './choice.js';
 import { fpCommand, fpDying, fpHallKey, fpHallShown, fpHurry, fpKey, fpSmall, fpStart, fpToggle } from './fp.js';
 import { soundKey } from './sound.js';
 import { splashKey, splashStart } from './splash.js';
@@ -76,6 +76,7 @@ function onDisplayKey(key) {
 
 // Whether the keys are the letters of a line (a name, a search text), not commands.
 function typing() {
+  if (state.mode === 'pick' && fruitTyping()) return true;
   const p = state.mode === 'prompt' && state.pending;
   return Boolean(p) && (p.kind === 'Text' || typeof p.search === 'string');
 }
@@ -124,6 +125,8 @@ function continueGame(name) {
 // the pet before the questions, as the hall's line says. A question the hall hides takes no key.
 function pickKey(key) {
   if (starting) return;
+  if (fruitTyping()) return void choiceKey(key);
+  if (key === '%') return askFruit();
   if (key === '=' || (key === 'p' && !choiceBegun())) {
     state.pet = (state.pet + 1) % PETS.length;
     choicePet();
@@ -136,6 +139,7 @@ function pickKey(key) {
 }
 
 function openHelp(pages) {
+  state.overlayNext = [];
   openPages(pages);
   state.mode = 'overlay';
 }
@@ -157,17 +161,18 @@ function playKey(key) {
 function modalKey(key) {
   if (state.messages.length) {
     // --More--: any key advances.
-    state.messages.shift();
-    if (!state.messages.length && state.mode === 'over') beginEnd();
+    moreKey();
   } else if (state.mode === 'saved') {
     endGame();
     state.pickMessage = state.bye;
-  } else if (state.mode === 'over') beginEnd();
+  } else if (state.mode === 'over') overKey(key);
   else if (state.mode === 'ended') {
     if (key === 'd') downloadDumplog(state.over.dumplog, state.over.name);
     else endGame();
   } else if (state.mode === 'overlay') {
-    if (!nextPage(key)) state.mode = 'play';
+    if (nextPage(key)) return true;
+    state.mode = 'play';
+    askPending();
   } else if (state.mode === 'prompt' && state.overlay && state.pending.kind !== 'Page') nextPage(key);
   else if (state.mode === 'prompt') (state.pending.ext ? extKey : promptKey)(key);
   else return false;
@@ -209,7 +214,7 @@ function onKey(e) {
     if (!e.repeat) window_(draw);
     return;
   }
-  if (state.mode === 'pick' && !e.ctrlKey && !e.metaKey && !e.altKey && fpHallKey(latinKey(e), takeHero, draw)) {
+  if (state.mode === 'pick' && !fruitTyping() && !e.ctrlKey && !e.metaKey && !e.altKey && fpHallKey(latinKey(e), takeHero, draw)) {
     e.preventDefault();
     return;
   }

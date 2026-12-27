@@ -8,7 +8,6 @@ import subprocess
 import sys
 import tempfile
 import unittest
-from datetime import date
 from pathlib import Path
 
 SCRIPTS = Path(__file__).resolve().parents[1]
@@ -229,11 +228,11 @@ class ClaudeGuards(unittest.TestCase):
         cls.amg = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(cls.amg)
 
-    def agent(self, kind, desc, model=None, today=date(2026, 12, 20)):
+    def agent(self, kind, desc, model=None):
         inp = {"subagent_type": kind, "description": desc}
         if model:
             inp["model"] = model
-        return self.amg.decide(inp, today)
+        return self.amg.decide(inp)
 
     def test_batch_pattern_with_a_part_letter(self):
         self.assertIsNone(self.agent("porter", "M5B batch Hit H1,H2"))
@@ -253,9 +252,9 @@ class ClaudeGuards(unittest.TestCase):
         self.assertIsNone(self.agent("chore", "Cw"))
         self.assertIn("Opus", self.agent("porter", "Tools K0"))
 
-    def test_opus_review_until_the_fable_limit_is_back(self):
-        self.assertIsNone(self.agent("reviewer", "M5B review gate 1", "opus", date(2026, 12, 24)))
-        self.assertIsNotNone(self.agent("reviewer", "M5B review gate 1", "opus", date(2026, 12, 25)))
+    def test_a_review_runs_on_opus_or_fable(self):
+        self.assertIsNone(self.agent("reviewer", "M8A review gate 1", "opus"))
+        self.assertIsNone(self.agent("reviewer", "M8A final review"))
 
     def test_general_purpose_is_refused(self):
         self.assertIsNotNone(self.agent("general-purpose", "M5B batch Hit H1", "opus"))

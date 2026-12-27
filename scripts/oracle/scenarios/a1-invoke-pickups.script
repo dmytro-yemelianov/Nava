@@ -1,0 +1,18 @@
+; a1-invoke-pickups: picking up the Bell, the Candelabrum and the Book
+@turns
+@want ^cmd ext conduct
+@retry 5
+yn-default n
+setup
+probe
+log on
+key ,
+pick abc
+key #
+ext conduct
+key \e
+key #
+ext chronicle
+key \e
+log off
+probe

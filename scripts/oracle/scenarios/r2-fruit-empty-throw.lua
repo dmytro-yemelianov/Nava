@@ -1,0 +1,2 @@
+-- r2-fruit-empty-throw: the fruit '\\x20' thrown, wished by the name slime mold and by its own
+--@include mgroom

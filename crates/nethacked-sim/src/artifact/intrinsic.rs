@@ -23,6 +23,33 @@ const PLAIN: [(u64, Prop); 9] = [
     (SPFX_PROTECT, Prop::Protection),
 ];
 
+/// The damage a resistance of `prop` is to, for the artifacts that defend.
+// C: artifact.c abil_to_adtyp
+pub(crate) fn abil_to_adtyp(prop: Prop) -> Option<DamageType> {
+    const DEFENDS: [DamageType; 7] = [
+        DamageType::Fire,
+        DamageType::Cold,
+        DamageType::Elec,
+        DamageType::MagicMissile,
+        DamageType::Disintegrate,
+        DamageType::DrainStr,
+        DamageType::DrainLife,
+    ];
+    DEFENDS.into_iter().find(|d| defn_prop(*d) == Some(prop))
+}
+
+/// The power of an artifact that confers `prop`.
+// C: artifact.c abil_to_spfx
+pub(crate) fn abil_to_spfx(prop: Prop) -> Option<u64> {
+    match prop {
+        Prop::HallucRes => Some(SPFX_HALRES),
+        Prop::WarnOfMon | Prop::Warning => Some(SPFX_WARN),
+        Prop::Reflecting => Some(SPFX_REFLECT),
+        Prop::Protection => None, // not in C's table
+        _ => PLAIN.iter().find(|(_, p)| *p == prop).map(|(s, _)| *s),
+    }
+}
+
 /// The resistance an artifact that defends against `dtyp` confers.
 fn defn_prop(dtyp: DamageType) -> Option<Prop> {
     Some(match dtyp {

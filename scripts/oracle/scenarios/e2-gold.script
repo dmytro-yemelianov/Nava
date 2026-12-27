@@ -1,0 +1,13 @@
+; e2-gold: ^X with gold
+@turns
+@want ^(menu|win) 
+@retry 10
+@cap 400
+yn-default n
+setup
+probe
+log on
+key ^X
+key \e
+log off
+probe

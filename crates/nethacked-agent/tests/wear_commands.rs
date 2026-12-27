@@ -31,6 +31,7 @@ fn valkyrie(extra: &[I]) -> SimulationWorld {
         gender: Gender::Female,
         alignment: Alignment::Neutral,
         pettype: Default::default(),
+        fruit: String::new(),
     };
     let mut w = SimulationWorld::new_with_character(2, config);
     // no luck of the kit's draws in the names

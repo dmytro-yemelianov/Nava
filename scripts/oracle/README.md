@@ -88,6 +88,21 @@ C tree twice (`cp -R NetHack-5.0.0/ a; cp -R a b`, remove the link
 `NetHack-5.0.0` inside each, `patch -p1 < rnglog.patch` in `b`), edit `b`, and
 `scripts/oracle/mkpatch.sh a b > rnglog.patch`.
 
+## Imagined words (O1, M8a)
+
+While `log on` holds, the trace has one line for each call of a C helper that drew an imagined word,
+in C's order among the draws and messages (`orcword.h`):
+
+    word <helper> "<result>"[ code=<c>] @ <caller>(<file.c>:<line>)
+
+`<helper>` is `hcolor`, `hliquid`, `rndmonnam` (with `code=`, C's personal code of a bogus name, `-` for
+none), `halu_gname`, `trapname`, `namefloorobj` or `do_oname`; `"` and `\` are escaped by `\`. A call
+that did not draw (not hallucinating, `override`, the game over) writes none. A record is also written
+when the draw gave the true word (`hliquid`'s own slot, a real trap type of `trapname`): the engine
+draws there too. Draws on the display's stream are not logged; `trapname`'s and `halu_gname`'s draws on
+the game's stream are ordinary `rng` lines before the word. A word that C draws without a helper
+(`mcastu.c`'s `bogusmon` for summoned insects, the pronouns) has no record.
+
 ## The same game twice (O6)
 
 Found late, two more sources of difference: `ubirthday` of C (`u_init.c`,
@@ -387,6 +402,20 @@ More `set` items: `set hunger N`, `set fuel LETTER N` (a lamp's or candle's
 light left), `set rot LETTER N` (a corpse N turns old), `set artifact LETTER
 NAME_WITH_UNDERSCORES`, `set genocided KIND_WITH_UNDERSCORES`,
 `set hallu|blind|sick|vomiting N`, `set glib N`, `set confused N`, `set hatch L N` (the egg in slot L hatches in N turns).
+
+## Deeds, oracles and fruit (O1, M8a)
+
+`orcdeeds.h` adds these `set` items (values with `_` for spaces):
+
+- `set achievement N`: C's `record_achievement(N)` (`you.h` `ACH_*`; negative is a female's rank).
+- `set minor_oracle 1`, `set major_oracle 1`, `set read_tribute 1`: `u.uevent`.
+- `set oracle_cnt N`: the first N of C's oracle offsets stay (index 0 is the special one).
+- `set died NAME N`, `set born NAME N`: `svm.mvitals`.
+- `set conduct FIELD N`: a field of `u.uconduct` or `u.uroleplay`.
+- `set fruit NAME`: the `fruit` option as given in a game (`parseoptions`).
+
+`@fruit NAME` gives a new game the option (`@log start`); `\x01` escapes are read, and `@fruit` alone is an
+empty name.
 
 ## Forms, steeds and tools (M7c)
 

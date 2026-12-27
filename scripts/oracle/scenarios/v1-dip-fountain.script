@@ -1,0 +1,23 @@
+; v1-dip-fountain: #dip into a fountain while hallucinating
+@turns
+@want ^word (hcolor|hliquid) 
+@retry 60
+yn-default n
+setup
+set hallu 100
+probe
+log on
+key #
+ext dip
+yn a
+yn y
+key #
+ext dip
+yn a
+yn y
+key #
+ext dip
+yn a
+yn y
+log off
+probe

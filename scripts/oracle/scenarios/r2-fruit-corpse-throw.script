@@ -1,0 +1,22 @@
+; r2-fruit-corpse-throw: the fruit 'newt corpse' thrown, wished by the name slime mold and by its own
+@turns
+@want ^cmd key t
+@retry 10
+@fruit newt corpse
+yn-default n
+setup
+probe
+log on
+key ^W
+line candied newt corpse
+key ^W
+line candied newt corpse
+key t
+yn a
+yn l
+key ^W
+line cursed candied newt corpse
+key i
+key \e
+log off
+probe

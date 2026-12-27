@@ -2,7 +2,6 @@
 
 use nethacked_data::props::intrinsic::FROMOUTSIDE;
 use nethacked_data::Prop;
-use nethacked_i18n::objnam::fruitname;
 use nethacked_i18n::{FountainLine as Line, Messages};
 use nethacked_types::{Buc, ItemClass, Tile};
 
@@ -26,7 +25,7 @@ impl SimulationWorld {
             self.floating_above("fountain", events);
             return;
         }
-        if mgkftn && self.luck() >= 0 && fate >= 10 {
+        if mgkftn && self.player_luck >= 0 && fate >= 10 {
             self.magic_fountain(events);
             return;
         }
@@ -49,7 +48,7 @@ impl SimulationWorld {
     /// The gift of a blessed fountain, which has one.
     // C: part of `drinkfountain` (fountain.c)
     fn magic_fountain(&mut self, events: &mut Vec<GameEvent>) {
-        let littleluck = self.luck() < 4;
+        let littleluck = self.player_luck < 4;
         say(events, Line::FeelGreat.text(self.locale));
         // blessed restore ability
         let p = &mut self.progress;
@@ -81,8 +80,7 @@ impl SimulationWorld {
         match fate {
             19 => {
                 say(events, Line::SelfKnowledge.text(loc));
-                // not modelled: enlightenment(MAGICENLIGHTENMENT), the
-                // window of what she learns of herself (M8)
+                self.magic_enlightenment(events);
                 self.exercise(Attr::Wis, true, events);
                 say(events, Line::Subsides.text(loc));
             }
@@ -100,14 +98,14 @@ impl SimulationWorld {
             26 => {
                 let detected = self.monster_detect(None, None, events);
                 if !matches!(detected, Detected::Something { .. }) {
-                    say(events, Line::LikeNothing.text(loc));
+                    self.say_hliquid(Line::LikeNothing.text(loc), "water", events);
                 }
                 self.exercise(Attr::Wis, true, events);
             }
             27 if !self.fountain_is_looted() => self.dofindgem(events),
             27 | 28 => self.dowaternymph(events),
             29 => {
-                say(events, Line::BadBreath.text(loc));
+                self.say_hliquid(Line::BadBreath.text(loc), "water", events);
                 for mon in self.fmon() {
                     if !self.deadmonster(mon) {
                         self.monflee(mon, 0, false, false, events);
@@ -115,7 +113,7 @@ impl SimulationWorld {
                 }
             }
             30 => self.dogushforth(1, events),
-            _ => say(events, Line::Tepid.text(loc)),
+            _ => self.say_hliquid(Line::Tepid.text(loc), "water", events),
         }
         self.ending.game.is_some()
     }
@@ -125,7 +123,8 @@ impl SimulationWorld {
     fn contaminated(&mut self, events: &mut Vec<GameEvent>) -> bool {
         say(events, Line::Contaminated.text(self.locale));
         if self.poison_resistance() {
-            let line = Messages::runoff_from_farm(&fruitname(false), self.locale);
+            let line =
+                Messages::runoff_from_farm(&self.progress.history.fruits.name(false), self.locale);
             say(events, &line);
             let dmg = self.rnd(4) as i32;
             return self.losehp(dmg, Killer::an("unrefrigerated sip of juice"), events);

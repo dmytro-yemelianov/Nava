@@ -9,7 +9,7 @@ mod were;
 use nethacked_types::Locale;
 
 use crate::grammar::{an, s_suffix, vtense};
-use crate::monnam::{mon_nam, monnam_cap, some_monnam_cap, MonsterView};
+use crate::monnam::{monnam_cap, some_monnam_cap, MonsterView};
 use crate::{capitalize_first, Messages};
 
 impl Messages {
@@ -43,12 +43,11 @@ impl Messages {
     /// C use_misc (muse.c:2454): "The gnome's body takes on a strange
     /// transparency."; `before` is the monster as seen before the change
     /// (C's `nambuf`).
-    pub fn body_takes_transparency(before: &MonsterView, hallu: bool, locale: Locale) -> String {
-        let nambuf = mon_nam(before, locale);
+    pub fn body_takes_transparency(nambuf: &str, hallu: bool, locale: Locale) -> String {
         match locale {
             Locale::En => format!(
                 "{} body takes on a {} transparency.",
-                capitalize_first(&s_suffix(&nambuf)),
+                capitalize_first(&s_suffix(nambuf)),
                 if hallu { "normal" } else { "strange" }
             ),
             Locale::Uk => format!(

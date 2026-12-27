@@ -9,14 +9,28 @@ import { seedNow } from './start.js';
 import { choiceKeyOf, choiceScreen, turn } from './choice-text.js';
 
 let made = null, page = 0, begun = false, shown = null;
+// The fruit's name as typed (empty leaves C's default), and the line being typed, `from` what the
+// screen showed before.
+let fruit = '', line = null;
 
-const make = (role) => new wasm.WasmChoice(seedNow(), STR.hero, PETS[state.pet], LANG, role);
+function make(role) {
+  const choice = new wasm.WasmChoice(seedNow(), STR.hero, PETS[state.pet], LANG, role);
+  choice.setFruit(fruit);
+  return choice;
+}
 const now = () => made ??= make('');
 
 // Past the first screen: the hall gives way to the questions.
 export const choiceBegun = () => begun;
 
+export const fruitTyping = () => line !== null;
+export const fruitName = () => now().fruit();
+export function setFruitLine(text) {
+  if (line) line.text = text.slice(0, 255); // C BUFSZ
+}
+
 export function choiceDrop() {
+  line = null;
   made?.free();
   made = null;
   page = 0;
@@ -43,6 +57,7 @@ function frame() {
   const foot = [
     '',
     `  = - ${STR.pet}: ${STR.pets[PETS[state.pet]]}`,
+    `  % - ${STR.fruit}: ${now().fruit()}`,
     games && `  ${games}`,
     state.packLabel && `  ${STR.pack}: ${state.packLabel}`,
   ].filter((l, i) => i === 0 || l);
@@ -51,8 +66,31 @@ function frame() {
   return { title, foot, message: state.pickMessage, of: STR.pageOf };
 }
 
+// `%`: the fruit's name, asked as C's option menu asks it (tty getlin). The hall gives way.
+export function askFruit() {
+  if (line) return;
+  line = { text: '', from: begun };
+  begun = true;
+}
+
+// C hooked_tty_getlin: Escape empties a line with text, else it cancels; an empty line leaves
+// the name as it was, and so does a line of blanks.
+function fruitKey(key) {
+  if (key === 'Backspace') line.text = [...line.text].slice(0, -1).join('');
+  else if (key === 'Escape' && line.text) line.text = '';
+  else if (key === 'Enter' || key === 'Escape') {
+    if (key === 'Enter' && line.text.trim()) {
+      fruit = line.text;
+      now().setFruit(fruit);
+    }
+    begun = line.from;
+    line = null;
+  } else if ([...key].length === 1 && key >= ' ' && key !== '\x7f') line.text += key;
+}
+
 // The screen's lines. A choice already made waits for its ruleset on the screen it left.
 export function choiceLines() {
+  if (line) return [`${STR.fruitAsk} ${line.text}`];
   const view = JSON.parse(now().viewJson());
   if (view) shown = choiceScreen(view, page, frame());
   return shown.lines;
@@ -60,6 +98,14 @@ export function choiceLines() {
 
 // A key of the choice. True when the character is chosen; a choice that was left starts over.
 export function choiceKey(key) {
+  if (line) {
+    fruitKey(key);
+    return false;
+  }
+  if (key === '%') {
+    askFruit();
+    return false;
+  }
   if (!shown) choiceLines();
   const to = turn(key, page, shown.pages);
   if (to !== null) {
@@ -86,6 +132,7 @@ export const choiceTapKey = (row) => shown?.keys.get(row) ?? null;
 
 // What the touch bar offers while the choice waits.
 export function choiceBarData() {
+  if (line) return { typing: line.text };
   const view = JSON.parse(now().viewJson());
   if (!view) return null;
   return {
@@ -93,6 +140,7 @@ export function choiceBarData() {
     paged: (shown?.pages ?? 1) > 1,
     rows: view.lines.filter((l) => l.key).map((l) => l.key),
     pet: `${STR.pet}: ${STR.pets[PETS[state.pet]]}`,
+    fruit: `${STR.fruit}: ${now().fruit()}`,
     saved: saves(),
   };
 }

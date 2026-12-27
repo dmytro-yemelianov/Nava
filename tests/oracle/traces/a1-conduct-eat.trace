@@ -1,0 +1,145 @@
+# scenario: a1-conduct-eat
+# role: Valkyrie
+# race: human
+# gender: female
+# align: neutral
+# St: 18/06
+# Dx: 8
+# Co: 16
+# In: 8
+# Wi: 8
+# Ch: 9
+# hp: 900
+# hpmax: 900
+# pw: 500
+# pwmax: 500
+# xl: 1
+# exp: 0
+# dlvl: 1
+# nutrition: 900
+# moves: 1
+# luck: 0
+# encumbrance: Unencumbered
+# setup: a1-conduct-eat.lua
+# debug_flags: mongen=on hunger=off
+# seed: 2750408647
+# now: 1797163200
+# script-hash: b380c11726b927ff
+# end-St: 18/06
+# end-Dx: 8
+# end-Co: 16
+# end-In: 8
+# end-Wi: 8
+# end-Ch: 9
+# end-hp: 900
+# end-hpmax: 900
+# end-pw: 500
+# end-pwmax: 500
+# end-xl: 1
+# end-exp: 1
+# end-dlvl: 1
+# end-nutrition: 1230
+# end-moves: 6
+# end-luck: 0
+# end-encumbrance: Unencumbered
+level begin dnum=0 dlevel=1 depth=1 ledger=1 cols=80 rows=21 nroom=0 flags={"noteleport":0,"hardfloor":0,"nommap":0,"shortsighted":0,"has_temple":0,"has_shop":0,"has_vault":0,"has_zoo":0,"has_court":0,"has_morgue":0,"has_beehive":0,"has_barracks":0,"has_swamp":0,"has_town":0,"sokoban_rules":0,"is_maze_lev":0,"is_cavernous_lev":0,"arboreal":0,"rndmongen":0,"deathdrops":1,"graveyard":0,"noautosearch":0,"fumaroles":0,"stormy":0,"temperature":0,"nfountains":0,"nsinks":0,"debug_mongen":0} special={"rogue":0,"water":0,"air":0,"fire":0,"earth":0,"astral":0,"stronghold":0,"knox":0,"medusa":0,"oracle":0,"valley":0,"sanctum":0,"wiz1":0,"bigroom":0,"juiblex":0,"mineend":0,"sokoban":0,"endgame":0,"hell":0,"quest":0,"mines":0,"wtower":0,"vtower":0,"invocation":0}
+level looks 97:100 98:99 99:98 100:97 146:148 147:146 148:149 149:147 160:161 161:160 166:171 167:170 168:172 169:168 170:167 171:169 172:166 173:190 174:184 175:176 176:196 177:183 178:182 179:177 180:186 181:174 182:193 183:188 184:187 185:180 186:173 187:200 188:197 189:194 190:199 191:185 192:175 193:181 194:198 195:179 196:192 197:189 198:195 199:191 200:178 201:204 202:203 203:201 204:210 207:211 208:202 210:208 211:207 297:305 298:313 299:312 300:315 301:300 302:314 303:317 304:321 305:303 306:301 307:297 308:316 309:318 310:311 311:299 312:308 313:320 314:306 315:304 316:302 317:309 318:310 319:298 320:319 321:307 323:357 324:355 325:356 326:346 327:341 328:333 329:343 330:342 331:332 332:358 333:337 334:349 335:328 336:362 337:353 338:336 340:344 341:352 342:363 343:361 344:323 345:360 346:326 347:359 348:345 349:347 350:327 351:334 352:338 353:331 355:350 356:324 357:340 358:329 359:330 360:325 361:335 362:348 363:351 366:381 367:399 368:398 369:395 370:366 371:387 372:373 373:397 374:393 375:372 376:384 377:375 378:382 379:406 380:389 381:379 382:374 383:403 384:383 385:401 386:367 387:370 388:368 389:377 390:371 392:376 393:396 394:404 395:392 396:369 397:386 398:390 399:388 400:385 401:378 402:380 403:402 404:400 405:394 406:405 410:411 411:410 412:435 413:433 414:424 415:422 416:426 417:437 418:425 419:417 420:434 421:432 422:419 423:420 424:412 425:431 426:430 428:416 429:423 430:415 431:413 432:414 433:429 434:421 435:418 436:428 437:436 448:443
+level row 0 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 1 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 2 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 3 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 4 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 5 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000008{8}3/20{68}00 roomno=00{80}
+level row 6 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 7 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 8 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 9 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 10 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 11 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 12 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 13 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 14 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 15 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 16 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 17 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 18 typ=20202P{77}20 flags=0O0800{68}0100{8}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 19 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 20 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level doors n=0
+level dest updest=[10,5,10,5,-1,-1,-1,-1] dndest=[10,5,10,5,-1,-1,-1,-1]
+level stair 70,18 up=1 ladder=0 to=7,5 traversed=0
+level floor
+level regions n=0 list=[]
+level timers n=0 list=[]
+hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=24 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=73 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=0 ux0=71 uy0=5 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=500 uenmax=500 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 multi=0 mon_moving=0 int=8 wis=8 dex=8 con=16 cha=9 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[2,0,0,352321536]] track={"cnt":0,"pnt":0,"sq":[]} pack=[{"o_id":68,"otyp":264,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"known":1,"age":1,"invlet":97},{"o_id":70,"otyp":266,"quan":1,"spe":0,"corpsenm":-1,"owt":1,"age":1,"invlet":98},{"o_id":71,"otyp":277,"quan":1,"spe":0,"corpsenm":-1,"owt":2,"known":1,"age":1,"invlet":99}]
+cmd key e
+ask What do you want to eat? [abc or ?*]
+cmd yn c
+msg Delicious!  Must be a Macintosh!
+rng rn2(70)=57 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(64)=29 @moveloop_core allmain.c:360
+hero moves=2 uhunger=950 track={"cnt":1,"pnt":1,"sq":[[10,5]]} pack=[{"o_id":68,"otyp":264,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"known":1,"age":1,"invlet":97},{"o_id":70,"otyp":266,"quan":1,"spe":0,"corpsenm":-1,"owt":1,"age":1,"invlet":98}]
+cmd key #
+cmd ext conduct
+win Voluntary challenges:
+win  Character rerolling was not enabled.
+win  You have followed a strict vegan diet.
+win  You have been an atheist.
+win  You have never hit with a wielded weapon.
+win  You have been a pacifist.
+win  You have been illiterate.
+win  You have never had a pet.
+win  You have never genocided any monsters.
+win  You have never polymorphed an object.
+win  You have never changed form.
+win  You have used no wishes.
+cmd key \e
+cmd key e
+ask What do you want to eat? [ab or ?*]
+cmd yn b
+msg This egg is delicious!
+rng rn2(70)=26 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(64)=26 @moveloop_core allmain.c:360
+hero moves=3 uhunger=1030 uhs=0 track={"cnt":2,"pnt":2,"sq":[[10,5],[10,5]]} pack=[{"o_id":68,"otyp":264,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"known":1,"age":1,"invlet":97}]
+cmd key #
+cmd ext conduct
+win Voluntary challenges:
+win  Character rerolling was not enabled.
+win  You have been vegetarian.
+win  You have been an atheist.
+win  You have never hit with a wielded weapon.
+win  You have been a pacifist.
+win  You have been illiterate.
+win  You have never had a pet.
+win  You have never genocided any monsters.
+win  You have never polymorphed an object.
+win  You have never changed form.
+win  You have used no wishes.
+cmd key \e
+cmd key e
+ask What do you want to eat? [a or ?*]
+cmd yn a
+msg Yak - dog food!
+rng rn2(2)=0 @fprefx eat.c:2146
+rng rn2(70)=7 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(64)=34 @moveloop_core allmain.c:360
+rng rn2(70)=20 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(64)=56 @moveloop_core allmain.c:360
+msg You finish eating the tripe ration.
+rng rn2(70)=28 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(64)=13 @moveloop_core allmain.c:360
+hero moves=6 uhunger=1230 uexp=1 track={"cnt":5,"pnt":5,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5]]} pack=[]
+cmd key #
+cmd ext conduct
+win Voluntary challenges:
+win  Character rerolling was not enabled.
+win  You have been an atheist.
+win  You have never hit with a wielded weapon.
+win  You have been a pacifist.
+win  You have been illiterate.
+win  You have never had a pet.
+win  You have never genocided any monsters.
+win  You have never polymorphed an object.
+win  You have never changed form.
+win  You have used no wishes.
+cmd key \e

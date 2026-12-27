@@ -7,8 +7,8 @@ use nethacked_types::Coord;
 
 use crate::question::{
     ItemsAsk, ItemsQuestion, LootQuestion, LootStage, LootStep, MagicAsk, MagicQuestion,
-    MonsterQuestion, MusicStage, PendingQuestion, QuestionKind, QuestionRow, TeleportQuestion,
-    TeleportStage, TipQuestion, TipStage, UntrapStage,
+    MonsterQuestion, MusicStage, PagesAsk, PagesQuestion, PendingQuestion, QuestionKind,
+    QuestionRow, TeleportQuestion, TeleportStage, TipQuestion, TipStage, UntrapStage,
 };
 use crate::world::SimulationWorld;
 
@@ -63,7 +63,7 @@ pub(super) fn shop_reply<'a>(
         })) => return Some(write_reply(*paper == ItemId::default(), answers)),
         Some(PendingQuestion::Magic(q)) => return Some(magic_reply(q, answers)),
         Some(PendingQuestion::Position(_)) => return Some(position_reply(answers)),
-        // a menu C left with nothing chosen
+        Some(PendingQuestion::Pages(q)) => return Some(pages_reply(q, answers)),
         Some(PendingQuestion::Identify(q)) => return Some(picked_rows(&q.rows, answers)),
         _ => return None,
     };
@@ -73,6 +73,18 @@ pub(super) fn shop_reply<'a>(
     let picked = |(_, r): &(usize, &QuestionRow)| letters.contains(r.letter);
     let rows = q.rows.iter().enumerate().filter(picked);
     Some(Reply::Picks(rows.map(|(i, _)| (i, 0)).collect()))
+}
+
+/// The Oracle's two offers, or the menu of the sort order.
+// C: rumors.c doconsult; insight.c set_vanq_order
+fn pages_reply<'a>(q: &PagesQuestion, answers: &mut impl Iterator<Item = &'a String>) -> Reply {
+    match q.ask {
+        PagesAsk::Consult { .. } => yes_no_quit(answers).unwrap_or(Reply::Quit),
+        PagesAsk::SortOrder { .. } => match answers.next() {
+            Some(a) if a.starts_with("pick") => picked_rows(&q.rows, &mut std::iter::once(a)),
+            _ => Reply::Quit, // the menu was escaped
+        },
+    }
 }
 
 /// The answer to a question of M7b's commands and items, by its kind: C's

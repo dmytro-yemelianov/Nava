@@ -1,7 +1,7 @@
 //! Where a hero saved from the water or the lava finds herself (C trap.c
 //! `back_on_ground`, `rescued_from_terrain`), card H0.
 
-use nethacked_i18n::Messages;
+use nethacked_i18n::{Imagined, Messages, WaterPlace};
 use nethacked_types::Coord;
 
 use crate::attack_state::PlnMsg;
@@ -17,19 +17,19 @@ impl SimulationWorld {
     pub(crate) fn back_on_ground(&mut self, rescued: bool, events: &mut Vec<GameEvent>) {
         let over = self.levitation() || self.flying();
         let here = self.hero_coord();
-        // not modelled: flags.verbose off, "Back" (M8)
-        let surf = match self.level.get_tile(here).is_ice() {
-            true => self.ice_descr(here),
-            false => self.surface(here),
+        let (surf, frozen) = match self.level.get_tile(here).is_ice() {
+            true => (self.ice_descr(here), self.frozen_liquid(here)),
+            false => (self.surface(here), None),
         };
-        let line = Messages::back_on_ground(rescued, over, surf, self.locale);
+        let verbose = self.options.verbose;
+        let line = Messages::back_on_ground(rescued, over, verbose, surf, frozen, self.locale);
         self.say_flagged(events, &line, PlnMsg::BackOnGround);
     }
 
     /// C `ice_descr(x, y)` of ice that the hero sees or stands on: how much
     /// of it has still to melt.
     // C: pager.c ice_descr
-    fn ice_descr(&self, at: Coord) -> &'static str {
+    pub(crate) fn ice_descr(&self, at: Coord) -> &'static str {
         if self.levitation() && !self.cansee(at) {
             return "ice";
         }
@@ -43,6 +43,16 @@ impl SimulationWorld {
         }
     }
 
+    /// What the ice at `at` is frozen of, to a hallucinating hero: C's
+    /// `waterbody_name` in `ice_descr`.
+    // C: pager.c ice_descr
+    pub(crate) fn frozen_liquid(&self, at: Coord) -> Option<Imagined<'static>> {
+        match self.waterbody_name(at) {
+            WaterPlace::Seen(_, liquid) => Some(liquid),
+            _ => None,
+        }
+    }
+
     /// C `rescued_from_terrain(how)`: life-saving or divine rescue has
     /// attempted to get the hero out of hostile terrain and put her in an
     /// unexpected spot, or failed due to an overfull level and just prevented
@@ -51,25 +61,29 @@ impl SimulationWorld {
     pub(crate) fn rescued_from_terrain(&mut self, how: EndHow, events: &mut Vec<GameEvent>) {
         let tile = self.level.get_tile(self.hero_coord());
         let l = self.locale;
-        // not modelled: hliquid's hallucinated liquids (M8)
         let plane = self.is_waterlevel();
+        let seen = |truth: &str, line| self.hliquid(truth).in_line(line, l);
         let line = match how {
-            EndHow::Drowning if tile.is_pool() => Some(Messages::find_yourself_of_water(
-                plane || tile.is_waterwall(),
-                l,
-            )),
-            EndHow::Drowning if tile.is_air() => Some(Messages::find_yourself_in_air(plane, l)),
+            EndHow::Drowning if tile.is_pool() => {
+                let midst = plane || tile.is_waterwall();
+                Some(seen("water", Messages::find_yourself_of_water(midst, l)))
+            }
+            EndHow::Drowning if tile.is_air() => {
+                Some(Messages::find_yourself_in_air(plane, l).into())
+            }
             EndHow::Burning | EndHow::Dissolved if tile.is_pool() => {
-                Some(Messages::find_yourself_water(self.plight.uinwater, l))
+                let inside = self.plight.uinwater;
+                Some(seen("water", Messages::find_yourself_water(inside, l)))
             }
             EndHow::Burning | EndHow::Dissolved if tile.is_lava() => {
-                Some(Messages::find_yourself_on_lava(l))
+                let lava = self.hliquid("molten lava");
+                Some(Messages::find_yourself_on_lava(lava, l).into())
             }
             _ => None,
         };
         match line {
             // for describe_decor()
-            Some(line) => self.say_flagged(events, line, PlnMsg::BackOnGround),
+            Some(line) => self.say_flagged(events, &line, PlnMsg::BackOnGround),
             None => self.back_on_ground(true, events),
         }
         let here = self.hero_coord();

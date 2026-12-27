@@ -1,0 +1,2 @@
+-- a1-ach-amulet: achievement amulet recorded once, given twice
+--@include mgroom

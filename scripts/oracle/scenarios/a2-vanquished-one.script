@@ -1,0 +1,14 @@
+; a2-vanquished-one: one species vanquished once
+@turns
+@want ^cmd ext vanquished
+@retry 3
+yn-default n
+setup
+set died newt 1
+probe
+log on
+key #
+ext vanquished
+key \e
+log off
+probe

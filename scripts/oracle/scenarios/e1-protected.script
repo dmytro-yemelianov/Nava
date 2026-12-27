@@ -1,0 +1,19 @@
+; e1-protected: ^X: protection bought from a priest
+@turns
+@want ^(menu|win) [^\n]*defense bonus
+@retry 60
+@reseed
+yn-default n
+setup
+probe
+log on
+key l
+key l
+key #
+ext chat
+yn l
+line 500
+key ^X
+key \e
+log off
+probe

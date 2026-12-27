@@ -7,4 +7,5 @@ mod effects;
 mod gush;
 mod sink;
 mod sink_dip;
+mod sink_ring;
 mod sinkfall;

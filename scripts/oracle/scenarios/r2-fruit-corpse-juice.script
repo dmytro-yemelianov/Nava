@@ -1,0 +1,16 @@
+; r2-fruit-corpse-juice: the juice of the fruit 'newt corpse'
+@turns
+@want ^cmd key q
+@retry 10
+@fruit newt corpse
+yn-default n
+setup
+identify
+probe
+log on
+key q
+yn a
+key i
+key \e
+log off
+probe

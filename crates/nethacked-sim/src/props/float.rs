@@ -83,7 +83,8 @@ impl SimulationWorld {
         match self.plight.utraptype {
             UTrapType::Pit => {
                 self.reset_utrap(false, events);
-                say(events, Messages::float_out_of_the_pit(locale));
+                let pit = self.trapname(TrapType::Pit);
+                say(events, &Messages::float_out_of_the_pit(&pit, locale));
                 self.vision.full_recalc = true; // vision limits change
                 self.fill_pit(here, events);
             }

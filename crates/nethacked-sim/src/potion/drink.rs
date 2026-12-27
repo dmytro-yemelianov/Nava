@@ -3,7 +3,7 @@
 
 use nethacked_arena::ItemId;
 use nethacked_core::energy::NORMAL_SPEED;
-use nethacked_data::MonsterSpeciesId as M;
+use nethacked_data::{ItemKindId as K, MonsterSpeciesId as M};
 use nethacked_i18n::{Messages, QuaffLine};
 use nethacked_types::ItemClass;
 
@@ -49,8 +49,16 @@ impl SimulationWorld {
         } else {
             // C uses it up at the end, also when she dies of it (`in_use`)
             let drunk = self.arena.items[otmp].clone();
-            self.useup(otmp);
+            // the page of enlightenment tells her load with the potion in it
+            let shown = [K::POT_ENLIGHTENMENT, K::POT_HALLUCINATION].map(Some);
+            let first = !shown.contains(&self.otyp(otmp));
+            if first {
+                self.useup(otmp);
+            }
             self.dopotion(&drunk, false, events);
+            if !first {
+                self.useup(otmp);
+            }
         }
         self.scheduler.hero_act(NORMAL_SPEED);
     }
@@ -67,8 +75,6 @@ impl SimulationWorld {
     }
 
     /// A ghost comes out of the bottle, and the hero cannot move for fright.
-    // not modelled: rndmonnam of a hallucinating hero (display RNG, M8);
-    // flags.verbose off (M8)
     // C: potion.c ghost_from_bottle
     pub(crate) fn ghost_from_bottle(&mut self, events: &mut Vec<GameEvent>) {
         let (here, species) = (self.hero_coord(), self.species_index(M::GHOST));
@@ -78,9 +84,16 @@ impl SimulationWorld {
             (_, true) => QuaffLine::SomethingEmerges,
             (_, false) => QuaffLine::GhostEmerges,
         };
-        say(events, line.text(self.locale));
+        let imagined =
+            (line == QuaffLine::GhostEmerges && self.hallucination()).then(|| self.rndmonnam());
+        match imagined {
+            Some(what) => say(events, &Messages::imagined_ghost(&what, self.locale)),
+            None => say(events, line.text(self.locale)),
+        }
         if line == QuaffLine::GhostEmerges {
-            say(events, Messages::frightened_unable_to_move(self.locale));
+            if self.options.verbose {
+                say(events, Messages::frightened_unable_to_move(self.locale));
+            }
             self.nomul_wake(3, false);
             self.moveloop.multi_reason = Some(MultiReason::BeingFrightened);
             self.moveloop.nomovemsg = Some(NoMoveMsg::RegainComposure);

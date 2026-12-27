@@ -1,0 +1,2 @@
+-- r2-fruit-blessed-throw: the fruit 'blessed tin of spinach' thrown, wished by the name slime mold and by its own
+--@include mgroom

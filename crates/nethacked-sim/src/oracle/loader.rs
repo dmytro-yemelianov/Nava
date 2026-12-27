@@ -3,6 +3,7 @@
 //! Every field of a line is applied, compared (see the writers) or named in
 //! [`Loader::skipped`]; a field the loader does not know stops it.
 
+use crate::options::PlayMode;
 use std::collections::{BTreeSet, HashMap};
 
 use nethacked_arena::ActorId;
@@ -96,6 +97,7 @@ fn hand_of(t: &Trace) -> Handedness {
         let words = [
             "(weapon in left hand",
             "dominant left hand",
+            "are normally left-handed",
             "are left-handed",
             "were left-handed",
         ];
@@ -114,6 +116,19 @@ fn hand_of(t: &Trace) -> Handedness {
     }
 }
 
+/// `u.mhmax` of the form that the script gave her, which C drew before the
+/// log: only the page of enlightenment tells it.
+// C: insight.c basics_enlightenment
+fn form_maximum(t: &Trace) -> Option<i32> {
+    t.events.iter().find_map(|e| match e {
+        TraceEvent::Menu(line) => {
+            let max = line.trim().split_once(" out of ")?.1;
+            max.strip_suffix(" hit points.")?.parse().ok()
+        }
+        _ => None,
+    })
+}
+
 fn alignment(word: &str) -> Alignment {
     match word {
         "lawful" => Alignment::Lawful,
@@ -129,7 +144,7 @@ fn dungeon_of(seed: u64, mut game: SimulationWorld) -> Dungeon {
     let core = splitmix(seed).next().unwrap_or(0);
     let mut g = Isaac64::new(core);
     game.attach_raw((0..2_000).map(|_| g.next_u64()).collect());
-    game.replay.wizard = true;
+    game.play_mode = PlayMode::Debug;
     game.init_objects();
     game.role_init_draws();
     game.init_dungeons();
@@ -140,15 +155,19 @@ fn dungeon_of(seed: u64, mut game: SimulationWorld) -> Dungeon {
     dungeon
 }
 
-/// The kit plays in the debug mode, except where the scenario says `@nowizard`. No line of a
-/// trace tells that, so it is read from the scenario itself.
-fn plays_without_debug_mode(scenario: &str) -> bool {
+/// The scenario's script; "" when there is none.
+pub(super) fn script_of(scenario: &str) -> String {
     let dir = concat!(
         env!("CARGO_MANIFEST_DIR"),
         "/../../scripts/oracle/scenarios"
     );
-    std::fs::read_to_string(format!("{dir}/{scenario}.script"))
-        .is_ok_and(|script| script.lines().any(|line| line.trim() == "@nowizard"))
+    std::fs::read_to_string(format!("{dir}/{scenario}.script")).unwrap_or_default()
+}
+
+/// The kit plays in the debug mode, except where the scenario says `@nowizard`. No line of a
+/// trace tells that, so it is read from the scenario itself.
+fn plays_without_debug_mode(script: &str) -> bool {
+    script.lines().any(|line| line.trim() == "@nowizard")
 }
 
 /// The hero of the trace's header on an empty level: no pet, no pack, no
@@ -166,12 +185,18 @@ pub(super) fn bare_world(t: &Trace) -> SimulationWorld {
         },
         alignment: alignment(h("align")),
         pettype: nethacked_data::PetType::None, // the trace's monsters only
+        fruit: String::new(),
     };
     let mut w = SimulationWorld::new_with_character(1, config);
     if let Some(seed) = t.header.get("seed").and_then(|s| s.parse().ok()) {
         w.dungeon = dungeon_of(seed, w.clone());
     }
-    w.replay.wizard = !plays_without_debug_mode(h("scenario"));
+    let script = script_of(h("scenario"));
+    w.play_mode = if plays_without_debug_mode(&script) {
+        PlayMode::Normal
+    } else {
+        PlayMode::Debug
+    };
     w.set_locale(Locale::En);
     w.hero.uhandedness = hand_of(t);
     let pid = w.player_id;
@@ -192,6 +217,10 @@ pub(super) fn bare_world(t: &Trace) -> SimulationWorld {
     if t.header.contains_key("hp") {
         super::hero_from_header(&mut w, t);
     }
+    super::deeds::stage(&mut w, &script);
+    if w.hero.mh > 0 {
+        w.hero.mhmax = form_maximum(t).unwrap_or(w.hero.mhmax);
+    }
     w
 }
 
@@ -209,6 +238,8 @@ impl Loader {
                 .skipped
                 .insert(format!("header.role {word}: a Valkyrie stands in"));
         }
+        let base = loader.world.gods.ualignbase;
+        loader.alignbase = (base[0] != base[1]).then_some(base); // the script converted her
         loader
     }
 

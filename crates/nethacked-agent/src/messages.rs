@@ -37,33 +37,49 @@ const RING_COLUMNS: usize = 80;
 /// (C: `lock.c:906`, `:1040`); a broken door prints nothing here (the kick
 /// says its own line). Level changes and every other event print nothing.
 pub fn messages_for(events: &[GameEvent], locale: Locale) -> Vec<String> {
+    paged_messages(events, locale).0
+}
+
+/// [`messages_for`], and for each [`GameEvent::Page`] how many of the lines
+/// are said before its window (C tty `display_nhwindow`).
+fn paged_messages(events: &[GameEvent], locale: Locale) -> (Vec<String>, Vec<usize>) {
     let text = |i: Option<usize>| match i.and_then(|i| events.get(i)) {
         Some(GameEvent::LogMessage { text }) => Some(text.as_str()),
         _ => None,
     };
-    events
-        .iter()
-        .enumerate()
-        .filter_map(|(i, ev)| {
-            let around = Around {
-                prev: text(i.checked_sub(1)),
-                next: text(Some(i + 1)),
-            };
-            event_line(ev, around, locale)
-        })
-        .collect()
+    let (mut lines, mut before) = (Vec::new(), Vec::new());
+    for (i, ev) in events.iter().enumerate() {
+        if matches!(ev, GameEvent::Page { .. }) {
+            before.push(lines.len());
+        }
+        let around = Around {
+            prev: text(i.checked_sub(1)),
+            next: text(Some(i + 1)),
+        };
+        lines.extend(event_line(ev, around, locale));
+    }
+    (lines, before)
 }
 
 /// [`messages_for`] of a step of the game whose hero is `hero`. The generic
 /// miss line is the hero's; a monster's
 /// blow says C's lines (mhitu.c `hitmsg`, `missmu`), so its event gets none.
 pub fn step_messages(events: &[GameEvent], hero: ActorId, locale: Locale) -> Vec<String> {
+    step_paged_messages(events, hero, locale).0
+}
+
+/// [`step_messages`] with the lines before each window.
+pub(crate) fn step_paged_messages(
+    events: &[GameEvent],
+    hero: ActorId,
+    locale: Locale,
+) -> (Vec<String>, Vec<usize>) {
     let theirs = |e: &&GameEvent| {
         matches!(e, GameEvent::AttackLanded { attacker, .. }
             | GameEvent::AttackMissed { attacker, .. } if *attacker != hero)
     };
     let kept: Vec<GameEvent> = events.iter().filter(|e| !theirs(e)).cloned().collect();
-    messages_for(&kept, locale)
+    paged_messages(&kept, locale)
 }
 
 /// The engine lines just before and after an event.

@@ -17,11 +17,12 @@ const TEXTS: &str = r#"questtext = {
 fn pages(w: &mut SimulationWorld, section: &str, msgid: &str) -> Option<Vec<String>> {
     let mut events = Vec::new();
     let found = w.com_pager_core(section, msgid, Some(TEXTS), &mut events);
-    let text = |e: GameEvent| match e {
-        GameEvent::LogMessage { text } => Some(text),
-        _ => None,
+    let lines = |e: GameEvent| match e {
+        GameEvent::LogMessage { text } => vec![text],
+        GameEvent::Page { lines, .. } => lines,
+        _ => Vec::new(),
     };
-    found.then(|| events.into_iter().filter_map(text).collect())
+    found.then(|| events.into_iter().flat_map(lines).collect())
 }
 
 // C: questpgr.c com_pager_core
@@ -44,6 +45,33 @@ fn a_text_comes_from_the_table_of_the_file() {
     // no such section, no such text, an array of one
     for (section, msgid) in [("Wiz", "call"), ("common", "goal_alt"), ("common", "lone")] {
         assert_eq!(pages(&mut w, section, msgid), None, "{section} {msgid}");
+    }
+}
+
+// C: questpgr.c com_pager_core, deliver_by_window
+#[test]
+fn a_text_of_several_lines_comes_on_a_page_with_its_blank_lines() {
+    let texts = r#"questtext = { common = {
+        default = { text = "One.\n\nTwo.\n" },
+        pline = { output = "pline", text = "One.\n\nTwo.\n" },
+        text = { output = "text", text = "One." },
+        short = { text = "One." },
+    } }"#;
+    let page = |lines: &[&str]| GameEvent::Page {
+        title: String::new(),
+        lines: lines.iter().map(|l| l.to_string()).collect(),
+    };
+    let line = |text: &str| GameEvent::LogMessage { text: text.into() };
+    for (msgid, told) in [
+        ("default", vec![page(&["One.", "", "Two."])]),
+        ("pline", vec![line("One."), line("Two.")]),
+        ("text", vec![page(&["One."])]),
+        ("short", vec![line("One.")]),
+    ] {
+        let mut w = SimulationWorld::new_with_seed(1);
+        let mut events = Vec::new();
+        assert!(w.com_pager_core("common", msgid, Some(texts), &mut events));
+        assert_eq!(format!("{events:?}"), format!("{told:?}"), "{msgid}");
     }
 }
 
@@ -91,8 +119,11 @@ fn the_games_file_has_every_text_that_quest_c_asks_for() {
         for msgid in texts.split_whitespace() {
             let mut events = Vec::new();
             w.qt_pager(msgid, &mut events);
-            let told =
-                |e: &GameEvent| matches!(e, GameEvent::LogMessage { text } if !text.contains('%'));
+            let told = |e: &GameEvent| match e {
+                GameEvent::LogMessage { text } => !text.contains('%'),
+                GameEvent::Page { lines, .. } => !lines.concat().contains('%'),
+                _ => false,
+            };
             assert!(
                 !events.is_empty() && events.iter().all(told),
                 "{role} {msgid}: {events:?}"

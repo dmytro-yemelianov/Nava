@@ -1,0 +1,19 @@
+; v1-passive-acid: hitting an acid blob while hallucinating
+@turns
+@want ^word hliquid [^\n]*@ passive
+@retry 60
+yn-default n
+setup
+set hallu 100
+probe
+log on
+key l
+key l
+key l
+key l
+key l
+key l
+key l
+key l
+log off
+probe

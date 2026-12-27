@@ -81,8 +81,8 @@ fn heard_uk(sound: &LevelSound) -> String {
         S::Zoo(0) => "звук, ніби слон наступив на арахіс.",
         S::Zoo(1) => "звук, схожий на гавкіт тюленя.",
         S::Zoo(_) => "доктора Дуліттла!",
-        S::Temple(0, god) => return format!("когось, хто славить {god}."),
-        S::Temple(1, god) => return format!("когось, хто благає {god}."),
+        S::Temple(0, god) => return format!("когось, хто славить {}.", praised(god)),
+        S::Temple(1, god) => return format!("когось, хто благає {}.", praised(god)),
         S::Temple(2, _) => "як у жертву приносять тушу тварини.",
         S::Temple(..) => "пронизливе благання про пожертви.",
         S::Oracle(i) => oracle_uk(*i),
@@ -93,6 +93,11 @@ fn heard_uk(sound: &LevelSound) -> String {
         S::Shop(_) => "як сперечаються Нейман і Маркус!",
     };
     s.to_string()
+}
+
+/// The god of a temple's line, who is praised or prayed to.
+fn praised(god: &str) -> String {
+    crate::imagined::drawn_god_uk(god, crate::imagined::Case::Accusative)
 }
 
 fn oracle_uk(i: usize) -> &'static str {

@@ -14,7 +14,6 @@ use crate::events::GameEvent;
 use crate::identify::is_box;
 use crate::mdeath::sticks;
 use crate::mtrap::mintrapflags::VIASITTING;
-use crate::seduce::sex_of;
 use crate::sight::UTrapType;
 use crate::trap::parts::Part;
 use crate::world::{say, SimulationWorld};
@@ -98,7 +97,7 @@ impl SimulationWorld {
         // holding monster is next to hero rather than beneath, but
         // hero is in no condition to actually sit at has/her own spot
         let his = self.mdat(ustuck).is_some_and(humanoid);
-        let his = his.then(|| sex_of(self.mon_gender(ustuck)));
+        let his = his.then(|| self.pronoun_sex(ustuck));
         let holder = self.monster_view(ustuck);
         say(events, &Messages::no_lap(&holder, his, loc));
         true
@@ -182,7 +181,7 @@ impl SimulationWorld {
             }
             UTrapType::Lava => {
                 // Must have fire resistance or they'd be dead already
-                say(events, Line::InLava.text(loc));
+                self.say_hliquid(Line::InLava.text(loc), "lava", events);
                 self.burn_away_slime(events);
                 self.plight.utrap += self.rnd(4);
                 let dmg = self.d(2, 10) as i32; // lava damage
@@ -198,7 +197,7 @@ impl SimulationWorld {
 
     // C: sit.c dosit (in_water)
     fn sit_in_water(&mut self, gremlin: bool, events: &mut Vec<GameEvent>) {
-        say(events, Line::InWater.text(self.locale));
+        self.say_hliquid(Line::InWater.text(self.locale), "water", events);
         if gremlin {
             // splitting--or failing to do so--protects gear from the water
             let here = self.hero_coord();
@@ -242,7 +241,7 @@ impl SimulationWorld {
             Tile::Stairs { .. } | Tile::BranchStairs { .. } => say(events, &on("stairs")),
             Tile::Ladder { .. } => say(events, &on("ladder")),
             tile if tile.is_lava() => {
-                say(events, &on("lava")); // must be WWalking
+                say(events, &on(self.hliquid("lava").word(loc))); // must be WWalking
                 self.sit_on_lava(events);
             }
             tile if tile.is_ice() => {
@@ -266,10 +265,10 @@ impl SimulationWorld {
     fn sit_on_lava(&mut self, events: &mut Vec<GameEvent>) {
         self.burn_away_slime(events);
         if self.youmonst_data().is_some_and(likes_lava) {
-            say(events, Line::LavaWarm.text(self.locale));
+            self.say_hliquid(Line::LavaWarm.text(self.locale), "lava", events);
             return;
         }
-        say(events, Line::LavaBurns.text(self.locale));
+        self.say_hliquid(Line::LavaBurns.text(self.locale), "lava", events);
         let dice = if self.fire_resistance() { 2 } else { 10 };
         let dmg = self.d(dice, 10) as i32; // lava damage
         self.losehp(dmg, Killer::by("sitting on lava"), events);

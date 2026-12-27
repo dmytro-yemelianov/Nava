@@ -1,7 +1,7 @@
 //! Pits a ray of digging opens beside the hero's own (dig.c
 //! `adj_pit_checks`, `pit_flow`), card D1. `zap_dig` calls both.
 
-use nethacked_i18n::{AdjPit, Messages};
+use nethacked_i18n::{AdjPit, Imagined, Messages};
 use nethacked_types::{Coord, Tile, TrapVl};
 
 use super::liquid::liquid_tile;
@@ -56,10 +56,11 @@ impl SimulationWorld {
             TrapVl::Conjoined(sides) => sides,
             _ => 0,
         };
-        let line = (at == self.hero_coord())
-            .then(|| Messages::flows_from_the_adjacent_pit(liquid.is_lava(), self.locale));
+        let loc = self.locale;
+        let line = move |seen: Imagined| Messages::flows_from_the_adjacent_pit(seen, loc);
+        let fillmsg = (at == self.hero_coord()).then_some(&line as &dyn Fn(_) -> _);
         self.level.set_tile(at, liquid);
-        self.liquid_flow(at, filltyp, Some(at), line.as_deref(), events);
+        self.liquid_flow(at, filltyp, Some(at), fillmsg, events);
         for (idx, (dx, dy)) in DIRS.into_iter().enumerate() {
             if joins & (1 << idx) != 0 {
                 if let Some(next) = isok(at.x as i32 + dx, at.y as i32 + dy) {

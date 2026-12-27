@@ -1,0 +1,14 @@
+; v1-temple-sounds: the sounds of a temple while hallucinating
+@turns
+@want ^word halu_gname [^\n]*@ temple_priest_sound
+@retry 40
+@cap 4000
+@timeout 200
+yn-default n
+setup
+set hallu 2000
+probe
+log on
+repeat 300 keys ms
+log off
+probe

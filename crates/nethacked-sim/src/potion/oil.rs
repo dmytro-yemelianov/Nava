@@ -134,7 +134,6 @@ impl SimulationWorld {
 
     /// `potion_dip` of a unicorn's horn or an amethyst, which change the
     /// potion: one of a stack is split off for it.
-    // not modelled: hcolor's random color of a hallucinating hero (M8)
     // C: potion.c potion_dip
     pub(super) fn horn_changes_potion(
         &mut self,
@@ -175,7 +174,9 @@ impl SimulationWorld {
             }
             let clears = water && self.arena.items[single].obj.dknown;
             let old_look = old_kind.and_then(|k| self.oc_descr(k));
+            let old_look = old_look.map(|look| self.hcolor(look));
             let new = self.oc_descr(mixture).filter(|_| !clears);
+            let new = new.map(|look| self.hcolor(look));
             let line = Messages::dipped_potion_turns(old_look, of_many, new, self.locale);
             say(events, &line);
             // C's docall of a fake object of the old type: trycall's terms

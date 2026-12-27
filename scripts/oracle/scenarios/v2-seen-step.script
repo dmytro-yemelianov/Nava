@@ -1,0 +1,42 @@
+; v2-seen-step: trapname: stepping on a seen trap and escaping it
+@turns
+@want ^word trapname .* @ dotrap\(
+@retry 40
+@nowizard
+yn-default n
+setup
+set hallu 100
+probe
+log on
+key m
+key l
+key h
+key m
+key l
+key m
+key l
+key h
+key m
+key l
+key m
+key l
+key h
+key m
+key l
+key m
+key l
+key h
+key m
+key l
+key m
+key l
+key h
+key m
+key l
+key m
+key l
+key h
+key m
+key l
+log off
+probe

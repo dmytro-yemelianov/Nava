@@ -8,7 +8,7 @@ use crate::attributes::Attr;
 use crate::events::GameEvent;
 use crate::grave::{get_rnd_line, MD_PAD_RUMORS};
 use crate::world::{say, SimulationWorld};
-use nethacked_i18n::MealLine;
+use nethacked_i18n::{LoreLine, MealLine, Messages, Telling};
 
 /// What a rumor that speaks of its fortune cookie starts with.
 const COOKIE_MARKER: &str = "[cookie] ";
@@ -42,8 +42,26 @@ impl SimulationWorld {
         }
     }
 
-    /// C `outrumor(truth, BY_COOKIE)`: the paper of a fortune cookie.
-    // not modelled: the Oracle's rumor and that of a paper read (M8)
+    /// C `outrumor(1, BY_ORACLE)`: the rumor of a minor consultation.
+    // C: rumors.c outrumor
+    pub(crate) fn oracles_rumor(&mut self, events: &mut Vec<GameEvent>) {
+        // WIS exercised by getrumor
+        let rumor = self.getrumor(1, true);
+        let how = if self.rn2(4) == 0 {
+            Telling::Offhandedly
+        } else if self.rn2(3) == 0 {
+            Telling::Casually
+        } else if self.rn2(2) != 0 {
+            Telling::Nonchalantly
+        } else {
+            Telling::Plainly
+        };
+        say(events, &LoreLine::TrueToHerWord(how).text(self.locale));
+        say(events, &Messages::verbalize(rumor, self.locale));
+    }
+
+    /// C `outrumor(truth, BY_COOKIE)`: the paper of a fortune cookie. No
+    /// caller of C asks for `BY_PAPER`.
     // C: rumors.c outrumor
     pub(crate) fn outrumor(&mut self, truth: i32, events: &mut Vec<GameEvent>) {
         if self.fainted() {

@@ -239,31 +239,34 @@ impl Messages {
 
     /// C `dokick`: why there is no kick; `leg` is her `body_part(LEG)`.
     pub fn cannot_kick(why: CannotKick, leg: &str, locale: Locale) -> String {
-        use CannotKick as C;
-        let text = match (why, locale) {
-            (C::NoLegs, Locale::En) => "You have no legs to kick with.",
-            (C::NoLegs, Locale::Uk) => "Вам нема чим копати: ніг немає.",
-            (C::TooSmall, Locale::En) => "You are too small to do any kicking.",
-            (C::TooSmall, Locale::Uk) => "Ви замалі, щоб копати ногами.",
-            (C::Loaded, Locale::En) => "Your load is too heavy to balance yourself for a kick.",
-            (C::Loaded, Locale::Uk) => "Із такою ношею на одній нозі не встояти.",
-            (C::Lizard, Locale::En) => "Your legs cannot kick effectively.",
-            (C::Lizard, Locale::Uk) => "Вашими лапами до пуття не копнеш.",
-            (C::Swimming, Locale::En) => "Your slow motion kick doesn't hit anything.",
-            (C::Swimming, Locale::Uk) => "У воді копняк виходить повільний і нікуди не влучає.",
-            (C::InPit, Locale::En) => "There's not enough room to kick down here.",
-            (C::InPit, Locale::Uk) => "Тут, унизу, замало місця для копняка.",
-            (C::UnderBoulder, Locale::En) => "There's not enough room to kick in here.",
-            (C::UnderBoulder, Locale::Uk) => "Тут замало місця для копняка.",
-            (C::NothingToBrace, Locale::En) => "You have nothing to brace yourself against.",
-            (C::NothingToBrace, Locale::Uk) => "Вам нема від чого відштовхнутися.",
-            (C::Held, Locale::En) => return format!("You can't move your {leg}!"),
-            (C::Held, Locale::Uk) => "Ви не можете поворухнути ногою!",
-            (C::Wounded(which), _) => {
-                return Self::legs_in_no_shape(which, leg, LegWork::Kicking, locale)
-            }
+        let line = {
+            use CannotKick as C;
+            let text = match (why, locale) {
+                (C::NoLegs, Locale::En) => "You have no legs to kick with.",
+                (C::NoLegs, Locale::Uk) => "Вам нема чим копати: ніг немає.",
+                (C::TooSmall, Locale::En) => "You are too small to do any kicking.",
+                (C::TooSmall, Locale::Uk) => "Ви замалі, щоб копати ногами.",
+                (C::Loaded, Locale::En) => "Your load is too heavy to balance yourself for a kick.",
+                (C::Loaded, Locale::Uk) => "Із такою ношею на одній нозі не встояти.",
+                (C::Lizard, Locale::En) => "Your legs cannot kick effectively.",
+                (C::Lizard, Locale::Uk) => "Вашими лапами до пуття не копнеш.",
+                (C::Swimming, Locale::En) => "Your slow motion kick doesn't hit anything.",
+                (C::Swimming, Locale::Uk) => "У воді копняк виходить повільний і нікуди не влучає.",
+                (C::InPit, Locale::En) => "There's not enough room to kick down here.",
+                (C::InPit, Locale::Uk) => "Тут, унизу, замало місця для копняка.",
+                (C::UnderBoulder, Locale::En) => "There's not enough room to kick in here.",
+                (C::UnderBoulder, Locale::Uk) => "Тут замало місця для копняка.",
+                (C::NothingToBrace, Locale::En) => "You have nothing to brace yourself against.",
+                (C::NothingToBrace, Locale::Uk) => "Вам нема від чого відштовхнутися.",
+                (C::Held, Locale::En) => return format!("You can't move your {leg}!"),
+                (C::Held, Locale::Uk) => "Ви не можете поворухнути ногою!",
+                (C::Wounded(which), _) => {
+                    return Self::legs_in_no_shape(which, leg, LegWork::Kicking, locale)
+                }
+            };
+            text.to_string()
         };
-        text.to_string()
+        crate::imagined::body_line(line, locale, "leg", leg)
     }
 
     /// C `dokick`: `pline("%s burps loudly.", Monnam(u.ustuck))`.

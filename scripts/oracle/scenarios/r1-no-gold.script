@@ -1,0 +1,13 @@
+; r1-no-gold: the Oracle and a hero without gold
+@turns
+@want ^msg You have no gold
+@retry 30
+yn-default n
+setup
+probe
+log on
+key #
+ext chat
+yn l
+log off
+probe

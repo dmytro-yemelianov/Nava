@@ -144,10 +144,13 @@ impl Messages {
 
     /// C `dobuzz` (zap.c:4986): a blind hero feels the lightning go by.
     pub fn arm_tingles(arm: &str, locale: Locale) -> String {
-        match locale {
-            Locale::En => format!("Your {arm} tingles."),
-            Locale::Uk => "Ваша рука поколює.".into(),
-        }
+        let line = {
+            match locale {
+                Locale::En => format!("Your {arm} tingles."),
+                Locale::Uk => "Ваша рука поколює.".into(),
+            }
+        };
+        crate::imagined::body_line(line, locale, "arm", arm)
     }
 
     /// C `dobuzz` (zap.c:4971): a blind hero's reflection.

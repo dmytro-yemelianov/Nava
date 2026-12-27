@@ -17,7 +17,7 @@ use super::level::sq_diff;
 use super::loader::{mon_by_id, Loader};
 use super::mon_fields::born_and_died;
 use super::monsters::{compare_mon, mon_fields};
-use super::rooms::room_lines;
+use super::rooms::{level_flags, room_lines};
 use super::state::Fields;
 use super::TapeMiss;
 use crate::events::GameEvent;
@@ -393,19 +393,16 @@ pub fn level_diff(got: &SimulationWorld, exp: &SimulationWorld) -> Vec<&'static 
 /// than the `level regions` lines.
 fn level_parts(got: &SimulationWorld, exp: &SimulationWorld, clouds: bool) -> Vec<&'static str> {
     let (g, e) = (&got.level, &exp.level);
-    // the lines tell of no stasis, so that one which is over is as good as none
-    let flags = |w: &SimulationWorld| {
-        let mut f = w.level.flags;
-        f.stasis_until *= i64::from(f.stasis_until >= got.scheduler.turn as i64);
-        f
-    };
     [
         ("rooms", room_lines(got) == room_lines(exp)),
         ("doors", g.doors == e.doors),
         ("stairs_up", g.stairs_up == e.stairs_up),
         ("stairs_down", g.stairs_down == e.stairs_down),
         ("noteleport", g.no_teleport == e.no_teleport),
-        ("flags", flags(got) == flags(exp)),
+        (
+            "flags",
+            level_flags(got, got, e) == level_flags(exp, got, e),
+        ),
         ("dest", (g.updest, g.dndest) == (e.updest, e.dndest)),
         ("regions", !clouds || g.regions == e.regions),
     ]

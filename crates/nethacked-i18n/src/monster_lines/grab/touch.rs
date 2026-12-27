@@ -334,12 +334,15 @@ impl Messages {
     /// C `heal_legs` (do.c:2468): "Your %s %s better.", all the `leg`s of
     /// her form when both were wounded.
     pub fn legs_feel_better(leg: &str, both: bool, locale: Locale) -> String {
-        match (locale, both) {
-            (Locale::En, true) => format!("Your {} feel better.", crate::makeplural(leg)),
-            (Locale::En, false) => format!("Your {leg} feels better."),
-            (Locale::Uk, true) => "Вашим ногам краще.".to_string(),
-            (Locale::Uk, false) => "Вашій нозі краще.".to_string(),
-        }
+        let line = {
+            match (locale, both) {
+                (Locale::En, true) => format!("Your {} feel better.", crate::makeplural(leg)),
+                (Locale::En, false) => format!("Your {leg} feels better."),
+                (Locale::Uk, true) => "Вашим ногам краще.".to_string(),
+                (Locale::Uk, false) => "Вашій нозі краще.".to_string(),
+            }
+        };
+        crate::imagined::body_line(line, locale, "leg", leg)
     }
 
     /// C `mhitm_ad_pest` (uhitm.c:3822): "%s reaches out, and you feel

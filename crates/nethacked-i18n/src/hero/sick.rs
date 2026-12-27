@@ -74,10 +74,13 @@ impl Nausea {
 impl Messages {
     /// C `vomit` on an empty stomach.
     pub fn stomach_heaves(stomach: &str, locale: Locale) -> String {
-        match locale {
-            Locale::En => format!("Your {stomach} heaves convulsively!"),
-            Locale::Uk => "Ваш шлунок судомно стискається!".into(),
-        }
+        let line = {
+            match locale {
+                Locale::En => format!("Your {stomach} heaves convulsively!"),
+                Locale::Uk => "Ваш шлунок судомно стискається!".into(),
+            }
+        };
+        crate::imagined::body_line(line, locale, "stomach", stomach)
     }
 
     /// C `hatch_egg` of an egg she carries: `you` is the opening of

@@ -38,10 +38,13 @@ impl Messages {
 
     /// C `zap_dig` upwards: the rock comes down.
     pub fn falls_on_your_head(head: &str, locale: Locale) -> String {
-        match locale {
-            Locale::En => format!("It falls on your {head}!"),
-            Locale::Uk => "Він падає вам на голову!".into(),
-        }
+        let line = {
+            match locale {
+                Locale::En => format!("It falls on your {head}!"),
+                Locale::Uk => "Він падає вам на голову!".into(),
+            }
+        };
+        crate::imagined::body_line(line, locale, "head", head)
     }
 
     pub fn door_is_razed(locale: Locale) -> &'static str {

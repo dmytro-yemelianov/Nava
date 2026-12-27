@@ -41,7 +41,7 @@ impl SimulationWorld {
     // C: pline.c You_hear
     fn you_hear_a_meal(&self, sound: MealSound, events: &mut Vec<GameEvent>) {
         let unaware = self.unaware();
-        if self.h_or_e(Prop::Deaf) && !unaware {
+        if !self.options.verbose || (self.h_or_e(Prop::Deaf) && !unaware) {
             return;
         }
         say(
@@ -55,8 +55,10 @@ impl SimulationWorld {
     // C: part of meatmetal, meatobj, meatcorpse (mon.c)
     fn mon_eats(&mut self, mon: ActorId, obj: ItemId, events: &mut Vec<GameEvent>) {
         let name = self.distant_name(obj, objnam::doname);
-        let view = self.monster_view(mon);
-        say(events, &Messages::mon_eats(&view, &name, self.locale));
+        if self.options.verbose {
+            let view = self.monster_view(mon);
+            say(events, &Messages::mon_eats(&view, &name, self.locale));
+        }
     }
 
     /// C `mstoning(obj)`: the flesh of it turns the eater to stone.
@@ -139,7 +141,9 @@ impl SimulationWorld {
         if vis {
             let name = self.distant_name(otmp, objnam::doname);
             let view = self.monster_view(mon);
-            say(events, &Messages::mon_spits_out(&view, &name, self.locale));
+            if self.options.verbose {
+                say(events, &Messages::mon_spits_out(&view, &name, self.locale));
+            }
         }
     }
 
@@ -205,7 +209,7 @@ impl SimulationWorld {
                     ecount += 1;
                     // distant_name for its side effects even if it is not shown
                     let name = self.distant_name(otmp, objnam::doname);
-                    if ecount <= 2 && self.cansee(at) {
+                    if ecount <= 2 {
                         let name = (ecount == 1).then_some(name);
                         let view = self.monster_view(mon);
                         buf = Messages::mon_engulfs(&view, name.as_deref(), self.locale);
@@ -231,7 +235,7 @@ impl SimulationWorld {
             // Engulf & devour is instant, so don't set meating
         }
         if ecount > 0 {
-            if self.cansee(at) && !buf.is_empty() {
+            if self.options.verbose && self.cansee(at) && !buf.is_empty() {
                 say(events, &buf);
             } else {
                 let several = ecount > 1;

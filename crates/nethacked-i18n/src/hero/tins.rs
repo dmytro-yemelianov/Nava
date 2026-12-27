@@ -186,10 +186,13 @@ impl Messages {
 
     /// C `start_tin`, her fingers slippery.
     pub fn tin_slips(fingers: &str, locale: Locale) -> String {
-        match locale {
-            Locale::En => format!("The tin slips from your {fingers}."),
-            Locale::Uk => "Бляшанка вислизає з ваших пальців.".into(),
-        }
+        let line = {
+            match locale {
+                Locale::En => format!("The tin slips from your {fingers}."),
+                Locale::Uk => "Бляшанка вислизає з ваших пальців.".into(),
+            }
+        };
+        crate::imagined::body_line(line, locale, "fingers", fingers)
     }
 
     /// C `consume_tin`: "It smells like newts."
@@ -225,14 +228,17 @@ impl Messages {
 
     /// C `consume_tin` of a greasy one; `fingers` is `fingers_or_gloves`'s.
     pub fn greasy_meal(way: &str, fingers: &str, already: bool, locale: Locale) -> String {
-        match (locale, already) {
-            (Locale::En, _) => {
-                let how = if already { "even more" } else { "very" };
-                format!("Eating {way} food made your {fingers} {how} slippery.")
+        let line = {
+            match (locale, already) {
+                (Locale::En, _) => {
+                    let how = if already { "even more" } else { "very" };
+                    format!("Eating {way} food made your {fingers} {how} slippery.")
+                }
+                (Locale::Uk, true) => "Від жирної їжі ваші пальці стають ще слизькішими.".into(),
+                (Locale::Uk, false) => "Від жирної їжі ваші пальці стають дуже слизькими.".into(),
             }
-            (Locale::Uk, true) => "Від жирної їжі ваші руки стають ще слизькішими.".into(),
-            (Locale::Uk, false) => "Від жирної їжі ваші руки стають дуже слизькими.".into(),
-        }
+        };
+        crate::imagined::body_line(line, locale, "fingers", fingers)
     }
 
     /// C `consume_tin` of cursed spinach; its colour is for who sees it.

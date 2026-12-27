@@ -1,13 +1,11 @@
 //! What a scroll tells as it works: C `read.c` `seffect_*` and `wield.c`
 //! `chwepon` of a crysknife, of Magicbane and of too great an enchantment.
-//!
-//! Not modelled: `hcolor`'s and `hliquid`'s random words when hallucinating
-//! (M8).
 
+use crate::capitalize_first;
 use nethacked_types::Locale;
 
 use crate::grammar::otense;
-use crate::Messages;
+use crate::{Imagined, Messages};
 
 /// What a confused reading covers an object with.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -20,6 +18,27 @@ pub enum Coating {
     BlackGlow,
     /// "a mottled purple glow", of a weapon and a cursed scroll.
     PurpleGlow,
+}
+
+impl Coating {
+    /// C's word for its color.
+    pub fn color(self) -> &'static str {
+        match self {
+            Coating::Shield | Coating::Layer => "golden",
+            Coating::BlackGlow => "black",
+            Coating::PurpleGlow => "purple",
+        }
+    }
+}
+
+impl HandGlow {
+    /// C's word for its color.
+    pub fn color(self) -> &'static str {
+        match self {
+            HandGlow::BeginPurple => "purple",
+            _ => "red",
+        }
+    }
 }
 
 /// What the scroll of confuse monster does to the reader's hands.
@@ -46,26 +65,33 @@ pub enum Amnesia {
 
 impl Messages {
     /// C `seffect_enchant_armor`, `seffect_enchant_weapon`: confused, and not
-    /// blind.
-    pub fn covered_by(who: &str, plural: bool, by: Coating, locale: Locale) -> String {
+    /// blind. `hue` is of [`Coating::color`].
+    pub fn covered_by(
+        who: &str,
+        plural: bool,
+        by: Coating,
+        hue: Imagined,
+        locale: Locale,
+    ) -> String {
         match locale {
             Locale::En => {
-                let coat = match by {
-                    Coating::Shield => "shimmering golden shield",
-                    Coating::Layer => "shimmering golden layer",
-                    Coating::BlackGlow => "mottled black glow",
-                    Coating::PurpleGlow => "mottled purple glow",
+                let (how, coat) = match by {
+                    Coating::Shield => ("shimmering", "shield"),
+                    Coating::Layer => ("shimmering", "layer"),
+                    Coating::BlackGlow | Coating::PurpleGlow => ("mottled", "glow"),
                 };
-                format!("{who} {} covered by a {coat}!", otense(plural, "are"))
+                let (are, hue) = (otense(plural, "are"), hue.en());
+                format!("{who} {are} covered by a {how} {hue} {coat}!")
             }
             Locale::Uk => {
-                let coat = match by {
-                    Coating::Shield => "мерехтливий золотий щит",
-                    Coating::Layer => "мерехтливий золотий шар",
-                    Coating::BlackGlow => "плямисте чорне сяйво",
-                    Coating::PurpleGlow => "плямисте пурпурове сяйво",
+                let (how, truth, coat) = match by {
+                    Coating::Shield => ("мерехтливий", "золотий", "щит"),
+                    Coating::Layer => ("мерехтливий", "золотий", "шар"),
+                    Coating::BlackGlow => ("плямисте", "чорне", "сяйво"),
+                    Coating::PurpleGlow => ("плямисте", "пурпурове", "сяйво"),
                 };
-                format!("{who}: поверхню вкриває {coat}!")
+                let hue = hue.uk(truth);
+                format!("{who}: поверхню вкриває {how} {hue} {coat}!")
             }
         }
     }
@@ -164,21 +190,24 @@ impl Messages {
     }
 
     /// C `chwepon`: an artifact that a cursed scroll cannot harm.
-    pub fn faintly_glows_black(who: &str, plural: bool, locale: Locale) -> String {
+    pub fn faintly_glows(who: &str, plural: bool, black: Imagined, locale: Locale) -> String {
         match locale {
-            Locale::En => format!("{who} faintly {} black.", otense(plural, "glow")),
-            Locale::Uk => format!("{who} ледь світиться чорним."),
+            Locale::En => format!("{who} faintly {} {}.", otense(plural, "glow"), black.en()),
+            Locale::Uk => format!("{who} ледь світиться {}.", black.glow_uk()),
         }
     }
 
     /// C `chwepon` of Magicbane.
     pub fn right_hand_flinches(hand: &str, flinches: bool, locale: Locale) -> String {
-        match (locale, flinches) {
-            (Locale::En, true) => format!("Your right {hand} flinches!"),
-            (Locale::En, false) => format!("Your right {hand} itches!"),
-            (Locale::Uk, true) => "Ваша права рука смикається!".into(),
-            (Locale::Uk, false) => "Ваша права рука свербить!".into(),
-        }
+        let line = {
+            match (locale, flinches) {
+                (Locale::En, true) => format!("Your right {hand} flinches!"),
+                (Locale::En, false) => format!("Your right {hand} itches!"),
+                (Locale::Uk, true) => "Ваша права рука смикається!".into(),
+                (Locale::Uk, false) => "Ваша права рука свербить!".into(),
+            }
+        };
+        crate::imagined::body_line(line, locale, "hand", hand)
     }
 
     /// C `seffect_confuse_monster` of one who is not human, or a cursed scroll.
@@ -189,54 +218,73 @@ impl Messages {
         }
     }
 
-    /// C `seffect_confuse_monster`: she sees her hands.
-    pub fn hands_glow(hands: &str, glow: HandGlow, locale: Locale) -> String {
-        match (locale, glow) {
-            (Locale::En, HandGlow::BeginPurple) => format!("Your {hands} begin to glow purple."),
-            (Locale::En, HandGlow::BeginRed) => format!("Your {hands} begin to glow red."),
-            (Locale::En, HandGlow::Intensifies) => {
-                format!("The red glow of your {hands} intensifies.")
+    /// C `seffect_confuse_monster`: she sees her hands. `hue` is of
+    /// [`HandGlow::color`].
+    pub fn hands_glow(hands: &str, glow: HandGlow, hue: Imagined, locale: Locale) -> String {
+        let line = {
+            let en = hue.en();
+            match (locale, glow) {
+                (Locale::En, HandGlow::BeginPurple | HandGlow::BeginRed) => {
+                    format!("Your {hands} begin to glow {en}.")
+                }
+                (Locale::En, HandGlow::Intensifies) => {
+                    format!("The {en} glow of your {hands} intensifies.")
+                }
+                (Locale::En, HandGlow::Brilliant(more)) => {
+                    let a = if more { "an even more" } else { "a" };
+                    format!("Your {hands} glow {a} brilliant {en}.")
+                }
+                (Locale::Uk, HandGlow::BeginPurple | HandGlow::BeginRed) => {
+                    format!("Ваші руки починають світитися {}.", hue.glow_uk())
+                }
+                (Locale::Uk, HandGlow::Intensifies) => {
+                    let glow = capitalize_first(&hue.uk("червоне"));
+                    format!("{glow} сяйво ваших рук яскравішає.")
+                }
+                (Locale::Uk, HandGlow::Brilliant(false)) => {
+                    format!("Ваші руки світяться яскраво-{}.", hue.glow_uk())
+                }
+                (Locale::Uk, HandGlow::Brilliant(true)) => {
+                    format!("Ваші руки світяться ще яскравішим {}.", hue.glow_uk())
+                }
             }
-            (Locale::En, HandGlow::Brilliant(more)) => {
-                let a = if more { "an even more" } else { "a" };
-                format!("Your {hands} glow {a} brilliant red.")
-            }
-            (Locale::Uk, HandGlow::BeginPurple) => {
-                "Ваші руки починають світитися пурпуровим.".into()
-            }
-            (Locale::Uk, HandGlow::BeginRed) => "Ваші руки починають світитися червоним.".into(),
-            (Locale::Uk, HandGlow::Intensifies) => "Червоне сяйво ваших рук яскравішає.".into(),
-            (Locale::Uk, HandGlow::Brilliant(false)) => {
-                "Ваші руки світяться яскраво-червоним.".into()
-            }
-            (Locale::Uk, HandGlow::Brilliant(true)) => {
-                "Ваші руки світяться ще яскравішим червоним.".into()
-            }
-        }
+        };
+        crate::imagined::body_line(line, locale, "hands", hands)
     }
 
     /// C `seffect_confuse_monster`: she does not see her hands. `how` is what
     /// follows "tingle", or `None` for the confused "begin to tingle".
     pub fn hands_tingle(hands: &str, how: Option<&str>, locale: Locale) -> String {
-        match (locale, how) {
-            (Locale::En, None) => format!("Your {hands} begin to tingle."),
-            (Locale::En, Some(how)) => format!("Your {hands} tingle{how}."),
-            (Locale::Uk, None) => "Ваші руки починає поколювати.".into(),
-            (Locale::Uk, Some(" even more")) => "Ваші руки поколює ще дужче.".into(),
-            (Locale::Uk, Some(" very sharply")) => "Ваші руки дуже різко поколює.".into(),
-            (Locale::Uk, Some(" even more sharply")) => "Ваші руки поколює ще різкіше.".into(),
-            (Locale::Uk, Some(_)) => "Ваші руки поколює.".into(),
-        }
+        let line = {
+            match (locale, how) {
+                (Locale::En, None) => format!("Your {hands} begin to tingle."),
+                (Locale::En, Some(how)) => format!("Your {hands} tingle{how}."),
+                (Locale::Uk, None) => "Ваші руки починає поколювати.".into(),
+                (Locale::Uk, Some(" even more")) => "Ваші руки поколює ще дужче.".into(),
+                (Locale::Uk, Some(" very sharply")) => "Ваші руки дуже різко поколює.".into(),
+                (Locale::Uk, Some(" even more sharply")) => "Ваші руки поколює ще різкіше.".into(),
+                (Locale::Uk, Some(_)) => "Ваші руки поколює.".into(),
+            }
+        };
+        crate::imagined::body_line(line, locale, "hands", hands)
     }
 
-    /// C `seffect_confuse_monster`, blessed and confused.
-    pub fn surrounds_your_head(head: &str, unseen: bool, locale: Locale) -> String {
-        match (locale, unseen) {
-            (Locale::En, true) => format!("A faint buzz surrounds your {head}."),
-            (Locale::En, false) => format!("A red glow surrounds your {head}."),
-            (Locale::Uk, true) => "Вашу голову оточує слабке дзижчання.".into(),
-            (Locale::Uk, false) => "Вашу голову оточує червоне сяйво.".into(),
-        }
+    /// C `seffect_confuse_monster`, blessed and confused; `red` for the glow
+    /// she sees, before which C's "A" stays.
+    pub fn surrounds_your_head(head: &str, red: Option<Imagined>, locale: Locale) -> String {
+        let line = {
+            match (locale, red) {
+                (Locale::En, None) => format!("A faint buzz surrounds your {head}."),
+                (Locale::En, Some(red)) => {
+                    format!("A {} glow surrounds your {head}.", red.en())
+                }
+                (Locale::Uk, None) => "Вашу голову оточує слабке дзижчання.".into(),
+                (Locale::Uk, Some(red)) => {
+                    format!("Вашу голову оточує {} сяйво.", red.uk("червоне"))
+                }
+            }
+        };
+        crate::imagined::body_line(line, locale, "head", head)
     }
 
     /// C `seffect_scare_monster`: `hear` opens it.
@@ -325,20 +373,26 @@ impl Messages {
 
     /// C `seffect_fire`, confused, of one who resists fire.
     pub fn pretty_scroll_fire(hands: &str, blind: bool, feel: &str, locale: Locale) -> String {
-        match (locale, blind) {
-            (Locale::En, false) => format!("Oh, look, what a pretty fire in your {hands}."),
-            (Locale::En, true) => format!("{feel} a pleasant warmth in your {hands}."),
-            (Locale::Uk, false) => "О, гляньте, який гарний вогонь у ваших руках.".into(),
-            (Locale::Uk, true) => "Ви відчуваєте приємне тепло в руках.".into(),
-        }
+        let line = {
+            match (locale, blind) {
+                (Locale::En, false) => format!("Oh, look, what a pretty fire in your {hands}."),
+                (Locale::En, true) => format!("{feel} a pleasant warmth in your {hands}."),
+                (Locale::Uk, false) => "О, гляньте, який гарний вогонь у ваших руках.".into(),
+                (Locale::Uk, true) => "Ви відчуваєте приємне тепло в руках.".into(),
+            }
+        };
+        crate::imagined::body_line(line, locale, "hands", hands)
     }
 
     /// C `seffect_fire`, confused.
     pub fn scroll_burns_hands(hands: &str, locale: Locale) -> String {
-        match locale {
-            Locale::En => format!("The scroll catches fire and you burn your {hands}."),
-            Locale::Uk => "Сувій спалахує, і ви обпікаєте руки.".into(),
-        }
+        let line = {
+            match locale {
+                Locale::En => format!("The scroll catches fire and you burn your {hands}."),
+                Locale::Uk => "Сувій спалахує, і ви обпікаєте руки.".into(),
+            }
+        };
+        crate::imagined::body_line(line, locale, "hands", hands)
     }
 
     /// C `seffect_fire`, blessed.

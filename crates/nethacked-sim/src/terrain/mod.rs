@@ -13,4 +13,6 @@ mod levltyp;
 mod q1_tests;
 mod towel;
 
+#[cfg(feature = "oracle")]
+pub(crate) use levltyp::level_features;
 pub(crate) use levltyp::{count_level_features, SetLit};

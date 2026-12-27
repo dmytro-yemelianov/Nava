@@ -138,6 +138,15 @@ impl Damageable {
     }
 }
 
+/// The named fruit of a slime mold.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct FruitView {
+    pub name: String,
+    /// The artifact that is called so (C `fake_arti`), and whether its own
+    /// name starts with "the" (C `force_the`).
+    pub artifact: Option<bool>,
+}
+
 /// An object as the hero sees it: its type, its state and what the hero
 /// knows of it. The knowledge bits are those C has after `xname_flags`
 /// observed the object.
@@ -145,6 +154,8 @@ impl Damageable {
 pub struct ObjView {
     /// C `noit_mon_nam` of the pet a leash is tied to (`leashmon`).
     pub leashed_to: Option<String>,
+    /// The fruit of id `spe` (C `fruit_from_indx`), of a slime mold.
+    pub fruit: Option<FruitView>,
     pub typ: TypeView,
     /// C `quan`.
     pub quan: u32,
@@ -240,8 +251,8 @@ pub struct ObjView {
 /// What `doname` adds to "(weapon in right hand)" of an artifact that shines.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum Shine {
-    /// It warns of monsters: C `glow_strength` and its colour's name.
-    Warns(usize, String),
+    /// It warns of monsters: C `glow_strength` and its colour.
+    Warns(usize, crate::Imagined<'static>),
     /// C `artifact_light` that is lit.
     Lit(crate::ArtiLight),
 }
@@ -271,6 +282,7 @@ impl Default for ObjView {
     fn default() -> Self {
         Self {
             leashed_to: None,
+            fruit: None,
             typ: TypeView::default(),
             quan: 1,
             spe: 0,

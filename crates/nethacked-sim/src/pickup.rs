@@ -16,8 +16,8 @@ use nethacked_core::energy::NORMAL_SPEED;
 use nethacked_data::mondata::{is_clinger, is_floater, likes_lava};
 use nethacked_data::ItemKindId as K;
 use nethacked_dungeon::room::rtype::SHOPBASE;
-use nethacked_i18n::{Fixture, FloorLine, Messages, WornPhrase};
-use nethacked_types::{Buc, DoorState, ItemClass, Tile};
+use nethacked_i18n::{FloorLine, Messages, WornPhrase};
+use nethacked_types::{Buc, ItemClass};
 
 use crate::events::GameEvent;
 use crate::invent::SortLoot;
@@ -97,7 +97,7 @@ impl SimulationWorld {
         let mut list: Vec<(ItemId, u32)> = Vec::new();
         for (index, count) in picks {
             let Some(&obj) = pile.get(*index) else {
-                return say(events, self.nothing_to_lift());
+                return self.say_nothing_to_lift(events);
             };
             if self.worn_by_engulfer(obj, events) {
                 continue;
@@ -124,10 +124,13 @@ impl SimulationWorld {
             }
             // C loot_mon: no engulfer bears a saddle, so it asks nothing
         } else if let Some(line) = self.out_of_reach_in_liquid() {
-            return say(events, line.text(self.locale));
+            return match line {
+                FloorLine::CannotDive => self.say_hliquid(line.text(self.locale), "water", events),
+                _ => say(events, line.text(self.locale)),
+            };
         } else if picks.is_empty() {
             // C pickup_checks takes no time
-            return say(events, self.nothing_to_lift());
+            return self.say_nothing_to_lift(events);
         } else if let Some(line) = self.cannot_reach_floor_line() {
             return say(events, &line);
         } else if self.only_looks(events) {
@@ -162,26 +165,6 @@ impl SimulationWorld {
             (_, false) => Some(FloorLine::WouldBurn),
             _ => None,
         }
-    }
-
-    /// What `,` says where no object lies. C has no line of its own for a
-    /// ladder.
-    // C: part of `pickup_checks` (hack.c)
-    fn nothing_to_lift(&self) -> &'static str {
-        let fixture = match *self.level.get_tile(self.hero_coord()) {
-            Tile::Throne { looted } => Fixture::Throne { looted },
-            Tile::Sink { .. } => Fixture::Sink,
-            Tile::Grave { .. } => Fixture::Grave,
-            Tile::Fountain { .. } => Fixture::Fountain,
-            Tile::Door {
-                state: DoorState::Open,
-                ..
-            } => Fixture::OpenDoor,
-            Tile::Altar { .. } => Fixture::Altar,
-            Tile::Stairs { .. } | Tile::BranchStairs { .. } => Fixture::Stairs,
-            _ => return Messages::nothing_to_pickup(self.locale),
-        };
-        Messages::stays_where_it_is(fixture, self.locale)
     }
 
     /// C's loop over the picks, and the end of the command. A question waits

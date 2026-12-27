@@ -7,7 +7,7 @@ use super::{liquid, surface_nom_uk};
 use crate::equipment::surface_uk;
 use crate::grammar::{an, cap_the, s_suffix};
 use crate::monnam::{monnam_cap, MonsterView};
-use crate::Messages;
+use crate::{Imagined, Messages};
 
 /// C `digcheck_fail_message`: why nothing is dug here.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -102,14 +102,14 @@ impl Messages {
     }
 
     /// C `dighole` into water or lava.
-    pub fn liquid_sloshes(lava: bool, locale: Locale) -> String {
-        let what = liquid(lava, locale);
+    pub fn liquid_sloshes(seen: Imagined, locale: Locale) -> String {
+        let what = liquid(seen, locale);
         match locale {
             Locale::En => {
                 format!("The {what} sloshes furiously for a moment, then subsides.")
             }
             Locale::Uk => {
-                let what = crate::capitalize_first(what);
+                let what = crate::capitalize_first(&what);
                 format!("{what} мить люто хлюпоче, а тоді заспокоюється.")
             }
         }
@@ -142,8 +142,8 @@ impl Messages {
     }
 
     /// C `dighole`'s `fillmsg` to `liquid_flow`.
-    pub fn hole_fills(lava: bool, locale: Locale) -> String {
-        let what = liquid(lava, locale);
+    pub fn hole_fills(seen: Imagined, locale: Locale) -> String {
+        let what = liquid(seen, locale);
         match locale {
             Locale::En => format!("As you dig, the hole fills with {what}!"),
             Locale::Uk => format!("Ви копаєте, і яму заповнює {what}!"),
@@ -151,8 +151,8 @@ impl Messages {
     }
 
     /// C `pit_flow`'s `fillmsg` to `liquid_flow`.
-    pub fn flows_from_the_adjacent_pit(lava: bool, locale: Locale) -> String {
-        let what = liquid(lava, locale);
+    pub fn flows_from_the_adjacent_pit(seen: Imagined, locale: Locale) -> String {
+        let what = liquid(seen, locale);
         match locale {
             Locale::En => format!("Suddenly {what} flows in from the adjacent pit!"),
             Locale::Uk => format!("Раптом із сусідньої ями ринула {what}!"),

@@ -1,0 +1,18 @@
+; v1-book-dead: hcolor: the pages of the Book of the Dead
+@lua t3-book-dead-deaf
+@want ^word hcolor .* @ flip_through_book\(
+@seed 4257717426
+@retry 60
+@turns
+@forms
+yn-default n
+setup
+set hallu 100
+identify
+set deaf 100
+probe
+log on
+key a
+yn a
+log off
+probe

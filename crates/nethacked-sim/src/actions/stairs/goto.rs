@@ -11,6 +11,7 @@ use crate::end::{EndHow, Killer};
 use crate::events::GameEvent;
 use crate::mklev::coord_of;
 use crate::peace::alignment_type;
+use crate::props::effects::Teleds;
 use crate::splev::themes::LuaThemeGroup;
 use crate::steed::Dismount;
 use crate::world::{maybe_half_phys, say, SimulationWorld};
@@ -222,7 +223,7 @@ impl SimulationWorld {
         say(events, Messages::mysterious_force_surrounds(self.locale));
         self.mysterious_force_count += self.rn2(diff as u32 + 2);
         if newlevel == uz {
-            self.safe_teleds(false, events);
+            self.safe_teleds(Teleds::NO_FLAGS, events);
             let _ = self.next_to_u(events);
         }
         Some(newlevel.dlevel as usize)
@@ -322,7 +323,6 @@ impl SimulationWorld {
     // C: do.c goto_level
     fn stair_passage(&mut self, up: bool, ladder: bool, events: &mut Vec<GameEvent>) {
         let loc = self.locale;
-        // flags.verbose holds
         let how = if up {
             let verb = match (self.levitation(), self.flying()) {
                 (true, _) => "float",
@@ -341,7 +341,14 @@ impl SimulationWorld {
         } else {
             StairPassage::Down
         };
-        say(events, &Messages::stair_passage(how, ladder, loc));
+        let told = match how {
+            StairPassage::FallDown => true,
+            StairPassage::Up { great, .. } => great || self.options.verbose,
+            _ => self.options.verbose,
+        };
+        if told {
+            say(events, &Messages::stair_passage(how, ladder, loc));
+        }
         if how == StairPassage::FallDown {
             if self.punished() {
                 self.drag_down(events);

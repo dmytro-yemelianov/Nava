@@ -1,0 +1,2 @@
+-- a1-ach-rank8: achievement rank8 recorded once, given twice
+--@include mgroom
