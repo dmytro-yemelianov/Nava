@@ -4,7 +4,7 @@
 mod asked;
 
 use nethacked_core::Reply;
-use nethacked_sim::options::NewGameOptions;
+use nethacked_sim::options::{NewGameOptions, PlayMode};
 use nethacked_sim::world::{SimulationWorld, Stream};
 use nethacked_sim::{ActionAst, GameEvent, Ruleset, RulesetRef};
 
@@ -97,4 +97,40 @@ fn a_hero_of_the_explore_mode_starts_with_a_wand_of_wishing() {
     let wishing = |w: &SimulationWorld| pack(w).iter().any(|name| name.contains("wishing"));
     assert!(!wishing(&started("!legacy", false).0));
     assert!(wishing(&started("!legacy,playmode:explore", false).0));
+}
+
+// GR38-8. C: restore.c restgamestate (`deferred_X`); allmain.c moveloop_preamble
+#[test]
+fn a_restored_game_is_asked_about_the_explore_mode_of_the_options() {
+    const FRIDAY: i64 = 1_794_528_000; // 2026-11-13
+    let friday = "Watch out!  Bad things can happen on Friday the 13th.";
+    let restored = |mode, wanted| {
+        let mut w = started("!legacy", false).0;
+        w.play_mode = mode;
+        let mut w = loaded(&w);
+        w.restored_under(wanted);
+        let told = said(&w.start_session(FRIDAY));
+        (w, told)
+    };
+    for mode in [PlayMode::Normal, PlayMode::Debug] {
+        for (reply, after) in [(Reply::Yes, PlayMode::Explore), (Reply::No, mode)] {
+            let (mut w, told) = restored(mode, PlayMode::Explore);
+            assert!(
+                told.len() == 1 && told[0].starts_with("Beware!"),
+                "{told:?}"
+            );
+            assert!(w.pending_question().is_some());
+            let told = act(&mut w, ActionAst::Answer(reply));
+            assert_eq!(w.play_mode, after);
+            assert_eq!(told[1], friday, "{told:?}");
+        }
+    }
+    for (mode, wanted) in [
+        (PlayMode::Explore, PlayMode::Explore),
+        (PlayMode::Normal, PlayMode::Normal),
+    ] {
+        let (w, told) = restored(mode, wanted);
+        assert!(w.pending_question().is_none());
+        assert_eq!(told[0], friday);
+    }
 }

@@ -7,6 +7,7 @@ use std::sync::Arc;
 
 use nethacked_data::ruleset::{Ruleset, RulesetRef};
 use nethacked_i18n::Messages;
+use nethacked_sim::options::PlayMode;
 use nethacked_sim::{GameEvent, LoadError, SimulationWorld};
 use nethacked_types::{Locale, Tile, COLNO, ROWNO};
 use serde::{Deserialize, Serialize};
@@ -111,6 +112,13 @@ impl AgentSession {
             _ => None,
         }));
         Ok((session, greeting))
+    }
+
+    /// The restored game goes on under a host whose options have `playmode` as `mode`: before
+    /// the session's clock starts, which asks about the explore mode where C does.
+    // C: restore.c restgamestate
+    pub fn restored_under(&mut self, mode: PlayMode) {
+        self.world_mut().restored_under(mode);
     }
 
     /// What C shows once the save is written (C `dosave`): "Saving..." on

@@ -45,6 +45,8 @@ pub(crate) struct Host {
     pub before_die: Option<Box<crate::end::KeptStep>>,
     /// The answer "Die?" got in this step.
     pub die_said: Option<bool>,
+    /// C `iflags.deferred_X`: the options of a restored game ask for the explore mode.
+    pub deferred_explore: bool,
 }
 
 /// Stored state of a dungeon level when player travels to other floors.
