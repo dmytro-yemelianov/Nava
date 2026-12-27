@@ -1,0 +1,14 @@
+; l3b-help-whatkey: the help menu: Info on what a given key
+@turns
+@want ^(?:cmd pickrow Info on what a given key)[^\n]*\n(?:msg|ask|win|menu) 
+@cap 900
+yn-default n
+setup
+identify
+probe
+log on
+key ?
+pickrow Info on what a given key
+yn i
+log off
+probe

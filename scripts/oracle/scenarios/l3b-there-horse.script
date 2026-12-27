@@ -1,0 +1,16 @@
+; l3b-there-horse: a tame horse without saddle
+@turns
+@want ^(?:cmd ext therecmdmenu)[^\n]*\n(?:msg|ask|win|menu) 
+@cap 900
+yn-default n
+setup
+monset pony tame 1
+identify
+probe
+log on
+key #
+ext therecmdmenu
+yn l
+key \e
+log off
+probe

@@ -1,0 +1,14 @@
+; l3b-here-act-look-at-what: the entry Look at what
+@turns
+@want ^(?:cmd pickrow Look at what)[^\n]*\n(?:(?!cmd )[^\n]*\n)*?(?:hero|mon|sq|obj|msg|ask|menu|win) 
+@cap 900
+yn-default n
+setup
+identify
+probe
+log on
+key #
+ext herecmdmenu
+pickrow Look at what
+log off
+probe

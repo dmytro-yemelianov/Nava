@@ -1,0 +1,8 @@
+; l3b-repeat-none: ^A with nothing to repeat, at the start
+@want no command available to repeat
+@log start
+@lua -
+@timeout 60
+key ^A
+log off
+probe

@@ -1,0 +1,15 @@
+; l3b-here-steed: riding
+@turns
+@want ^menu Dismount
+@cap 900
+yn-default n
+setup
+set ride pony
+identify
+probe
+log on
+key #
+ext herecmdmenu
+key \e
+log off
+probe

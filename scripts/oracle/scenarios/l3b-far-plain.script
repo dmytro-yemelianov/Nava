@@ -1,0 +1,19 @@
+; l3b-far-plain: a far square by the simulated mouse
+@turns
+@want ^menu Travel here
+@cap 900
+yn-default n
+setup
+identify
+probe
+log on
+key #
+ext therecmdmenu
+yn _
+key l
+key l
+key l
+key ,
+key \e
+log off
+probe

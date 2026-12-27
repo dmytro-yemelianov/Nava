@@ -1,0 +1,282 @@
+# scenario: l3b-help-keys
+# role: Valkyrie
+# race: human
+# gender: female
+# align: neutral
+# St: 18
+# Dx: 13
+# Co: 16
+# In: 9
+# Wi: 10
+# Ch: 9
+# hp: 900
+# hpmax: 900
+# pw: 500
+# pwmax: 500
+# xl: 1
+# exp: 0
+# dlvl: 1
+# nutrition: 900
+# moves: 1
+# luck: 0
+# encumbrance: Unencumbered
+# setup: l3b-help-keys.lua
+# debug_flags: mongen=on hunger=off
+# seed: 1316817044
+# now: 1797163200
+# script-hash: 5c82201ab988db47
+# end-St: 18
+# end-Dx: 13
+# end-Co: 16
+# end-In: 9
+# end-Wi: 10
+# end-Ch: 9
+# end-hp: 900
+# end-hpmax: 900
+# end-pw: 500
+# end-pwmax: 500
+# end-xl: 1
+# end-exp: 0
+# end-dlvl: 1
+# end-nutrition: 900
+# end-moves: 1
+# end-luck: 0
+# end-encumbrance: Unencumbered
+level begin dnum=0 dlevel=1 depth=1 ledger=1 cols=80 rows=21 nroom=0 flags={"noteleport":0,"hardfloor":0,"nommap":0,"shortsighted":0,"has_temple":0,"has_shop":0,"has_vault":0,"has_zoo":0,"has_court":0,"has_morgue":0,"has_beehive":0,"has_barracks":0,"has_swamp":0,"has_town":0,"sokoban_rules":0,"is_maze_lev":0,"is_cavernous_lev":0,"arboreal":0,"rndmongen":0,"deathdrops":1,"graveyard":0,"noautosearch":0,"fumaroles":0,"stormy":0,"temperature":0,"nfountains":0,"nsinks":0,"debug_mongen":0} special={"rogue":0,"water":0,"air":0,"fire":0,"earth":0,"astral":0,"stronghold":0,"knox":0,"medusa":0,"oracle":0,"valley":0,"sanctum":0,"wiz1":0,"bigroom":0,"juiblex":0,"mineend":0,"sokoban":0,"endgame":0,"hell":0,"quest":0,"mines":0,"wtower":0,"vtower":0,"invocation":0}
+level looks 97:100 99:97 100:99 146:148 147:149 148:147 149:146 159:161 160:159 161:160 166:171 167:170 170:166 171:172 172:167 173:174 174:194 175:177 176:188 177:178 178:185 179:186 180:199 181:184 182:175 183:200 184:182 185:193 186:173 187:183 188:176 189:187 190:198 191:195 192:179 193:180 194:196 195:191 196:181 197:189 198:192 199:197 200:190 201:203 202:206 203:211 204:207 205:201 206:208 207:204 208:210 209:205 210:209 211:202 297:318 298:317 299:314 300:303 301:315 302:297 303:312 304:319 305:316 306:304 307:299 308:320 309:321 310:307 311:310 312:311 314:308 315:302 316:305 317:298 318:306 319:309 320:301 321:300 323:359 324:334 325:335 326:361 327:353 328:342 329:323 330:347 331:327 332:324 333:332 334:325 335:358 336:330 337:350 338:331 339:357 340:336 341:339 342:344 343:338 344:348 345:346 346:362 347:351 348:337 349:343 350:341 351:328 352:340 353:326 355:345 356:333 357:356 358:360 359:349 360:329 361:363 362:352 363:355 366:388 367:380 368:391 369:366 370:399 371:383 372:398 373:401 374:371 375:379 376:374 377:373 378:389 379:376 380:400 381:392 382:387 383:367 384:403 385:372 386:405 387:370 388:393 389:381 390:384 391:382 392:386 393:406 394:375 396:368 397:394 398:396 399:385 400:402 401:378 402:390 403:397 404:369 405:377 406:404 410:417 411:420 412:426 413:412 414:415 415:421 417:414 418:432 419:434 420:425 421:418 422:427 423:437 424:410 425:435 426:419 427:428 428:431 429:422 430:411 431:424 432:433 433:436 434:423 435:430 436:413 437:429 446:443 457:440 479:480 480:479
+level row 0 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 1 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 2 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 3 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 4 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 5 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000008{8}3/20{68}00 roomno=00{80}
+level row 6 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 7 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 8 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 9 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 10 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 11 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 12 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 13 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 14 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 15 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 16 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 17 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 18 typ=20202P{77}20 flags=0O0800{68}0100{8}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 19 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 20 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level doors n=0
+level dest updest=[10,5,10,5,-1,-1,-1,-1] dndest=[10,5,10,5,-1,-1,-1,-1]
+level stair 70,18 up=1 ladder=0 to=7,5 traversed=0
+level floor
+level regions n=0 list=[]
+level timers n=0 list=[]
+hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=18 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=60 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=0 ux0=75 uy0=14 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=500 uenmax=500 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 multi=0 mon_moving=0 int=9 wis=10 dex=13 con=16 cha=9 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[2,0,0,352321536]] track={"cnt":0,"pnt":0,"sq":[]} pack=[]
+cmd key ?
+menu About NetHack (version information).
+menu Long description of the game and commands.
+menu List of game commands.
+menu Concise history of NetHack.
+menu Info on a character in the game display.
+menu Info on what a given key does.
+menu List of game options.
+menu Longer explanation of game options.
+menu Using the '#optionsfull' or 'm O' command to set options.
+menu Full list of keyboard commands.
+menu List of extended commands.
+menu List menu control keys.
+menu The NetHack license.
+menu Support information.
+menu List of wizard-mode commands.
+ask Select one item:
+cmd pickrow Full list of keyboard
+win
+win             Full Current Key Bindings List
+win         (also commands with no key assignment)
+win
+win Directional keys:
+win           y  k  u
+win            \ | /
+win           h- . -l
+win            / | \
+win           b  j  n
+win
+win Ctrl+<direction> will run in specified direction until something very
+win         interesting is seen.
+win Shift+<direction> will run in specified direction until you encounter
+win         an obstacle.
+win
+win Miscellaneous keys:
+win <esc>   cancel current prompt or pending prefix
+win ^C      interrupt: break out of NetHack (SIGINT)
+win
+win Menu control keys:
+win >       Go to next page
+win <       Go to previous page
+win ^       Go to first page
+win |       Go to last page
+win .       Select all items in entire menu
+win @       Invert selection for all items
+win -       Unselect all items in entire menu
+win ,       Select all items on current page
+win ~       Invert current page's selections
+win \       Unselect all items on current page
+win :       Search and invert matching items
+win Return  Accept current choice(s) and dismiss menu
+win Enter   Same as Return
+win Space   If not on last page, advance one page;
+win         when on last page, treat like Return
+win Escape  Cancel menu without making any choice(s)
+win
+win General commands:
+win ^A      repeat        repeat a previous command
+win ^O      overview      show a summary of the explored dungeon
+win ^P      prevmsg       view recent game messages
+win ^R      redraw        redraw screen
+win ^X      attributes    show your attributes
+win ^Z      suspend       push game to background ('fg' to come back)
+win !       shell         leave game to enter a sub-shell ('exit' to come back)
+win "       seeamulet     show the amulet currently worn
+win #       #             enter and perform an extended command
+win $       showgold      show gold, possibly shop credit or debt
+win &       whatdoes      tell what a command does
+win (       seetools      show the tools currently in use
+win )       seeweapon     show the weapon currently wielded
+win *       seeall        show all equipment in use
+win +       showspells    list and reorder known spells
+win /       whatis        show what type of thing a symbol corresponds to
+win ;       glance        show what type of thing a map symbol corresponds to
+win =       seerings      show the ring(s) currently worn
+win ?       help          give a help message
+win @       autopickup    toggle the 'autopickup' option on/off
+win C       call          name a monster, specific object, or type of object
+win I       inventtype    show inventory of one specific item class
+win O       options       show option settings
+win S       save          save the game and exit
+win V       versionshort  show version and date+time program was built
+win [       seearmor      show the armor currently worn
+win \       known         show what object types have been discovered
+win ^       showtrap      describe an adjacent, discovered trap
+win `       knownclass    show discovered types for one class of objects
+win i       inventory     show your inventory
+win v       chronicle     show journal of major events
+win |       perminv       scroll persistent inventory display
+win <del>   terrain       view map without monsters or objects obstructing it
+win M-?     ?             list all extended commands
+win M-A     annotate      name current level
+win M-C     conduct       list voluntary challenges you have maintained
+win M-N     name          same as call; name a monster or object or object type
+win M-O     overview      show a summary of the explored dungeon
+win M-V     vanquished    list vanquished monsters
+win M-X     exploremode   enter explore (discovery) mode
+win M-a     adjust        adjust inventory letters
+win M-e     enhance       advance or check weapon and spell skills
+win M-g     genocided     list monsters that have been genocided or become extinct
+win M-n     name          same as call; name a monster or object or object type
+win M-v     version       list compile time options for this version of NetHack
+win #bugreport            file a bug report
+win #herecmdmenu          show menu of commands you can do here
+win #history              show a summary of the game's development
+win #lookaround           describe what you can see
+win #optionsfull          show all option settings, possibly change them
+win #quit                 exit without saving current game
+win #saveoptions          save the game configuration
+win #therecmdmenu         menu of commands you can do from here to adjacent spot
+win #toggle               toggle boolean option
+win
+win Game commands:
+win ^D      kick          kick something
+win ^T      teleport      teleport around the level
+win ^_      retravel      travel to previously selected travel location
+win ,       pickup        pick up things at the current location
+win -       fight         prefix: force fight even if you don't see a monster
+win .       wait          rest one move while doing nothing
+win 5       run           prefix: run until something interesting is seen
+win :       look          look at what is here
+win <       up            go up a staircase
+win >       down          go down a staircase
+win A       takeoffall    remove all armor
+win D       droptype      drop specific item types
+win E       engrave       engrave writing on the floor
+win F       fight         prefix: force fight even if you don't see a monster
+win G       run           prefix: run until something interesting is seen
+win P       puton         put on an accessory (ring, amulet, etc)
+win Q       quiver        select ammunition for quiver
+win R       remove        remove an accessory (ring, amulet, etc)
+win T       takeoff       take off one piece of armor
+win W       wear          wear a piece of armor
+win X       twoweapon     toggle two-weapon combat
+win Z       cast          zap (cast) a spell
+win _       travel        travel to a specific location on the map
+win a       apply         apply (use) a tool (pick-axe, key, lamp...)
+win c       close         close a door
+win d       drop          drop an item
+win e       eat           eat something
+win f       fire          fire ammunition from quiver
+win g       rush          prefix: rush until something interesting is seen
+win m       reqmenu       prefix: request menu or modify command
+win o       open          open a door
+win p       pay           pay your shopping bill
+win q       quaff         quaff (drink) something
+win r       read          read a scroll or spellbook
+win s       search        search for traps and secret doors
+win t       throw         throw something
+win w       wield         wield (put in use) a weapon
+win x       swap          swap wielded and secondary weapons
+win z       zap           zap a wand
+win M-2     twoweapon     toggle two-weapon combat
+win M-5     rush          prefix: rush until something interesting is seen
+win M-R     ride          mount or dismount a saddled steed
+win M-T     tip           empty a container
+win M-c     chat          talk to someone
+win M-d     dip           dip an object into something
+win M-f     force         force a lock
+win M-i     invoke        invoke an object's special powers
+win M-j     jump          jump to another location
+win M-l     loot          loot a box on the floor
+win M-m     monster       use monster's special ability
+win M-o     offer         offer a sacrifice to the gods
+win M-p     pray          pray to the gods for help
+win M-r     rub           rub a lamp or a stone
+win M-s     sit           sit down
+win M-t     turn          turn undead away
+win M-u     untrap        untrap something
+win M-w     wipe          wipe off your face
+win
+win Debug mode commands:
+win ^E      wizdetect     reveal hidden things within a small radius
+win ^F      wizmap        map the level
+win ^G      wizgenesis    create a monster
+win ^I      wizidentify   identify all items in inventory
+win ^V      wizlevelport  teleport to another level
+win ^W      wizwish       wish for something
+win #debugfuzzer          start the fuzz tester
+win #levelchange          change experience level
+win #lightsources         show mobile light sources
+win #migratemons          show migrating monsters and migrate N random ones
+win #panic                test panic routine (fatal to game)
+win #polyself             polymorph self
+win #stats                show memory statistics
+win #timeout              look at timeout queue and hero's timed intrinsics
+win #vision               show vision array
+win #wizborn              show stats of monsters created
+win #wizbury              bury objs under and around you
+win #wizcast              cast any spell
+win #wizcustom            show customized glyphs
+win #wizdispmacros        validate the display macro ranges
+win #wizfliplevel         flip the level
+win #wizintrinsic         set an intrinsic
+win #wizkill              slay a monster
+win #wizloaddes           load and execute a des-file lua script
+win #wizloadlua           load and execute a lua script
+win #wizobjprobs          list object generation probabilities
+win #wizmakemap           recreate the current level
+win #wizmondiff           validate the difficulty ratings of monsters
+win #wizrumorcheck        verify rumor boundaries
+win #wizseenv             show map locations' seen vectors
+win #wizshownhuuid        show NHUUID for this game
+win #wizsmell             smell monster
+win #wiztelekinesis       telekinesis
+win #wizwhere             show locations of special levels
+win #wmode                show wall modes
+cmd key \e

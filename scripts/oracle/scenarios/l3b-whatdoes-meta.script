@@ -1,0 +1,85 @@
+; l3b-whatdoes-meta: & for keys: meta
+@turns
+@want ask What command\?
+@cap 900
+yn-default n
+setup
+identify
+probe
+log on
+key &
+yn M-a
+key &
+yn M-b
+key &
+yn M-c
+key &
+yn M-d
+key &
+yn M-e
+key &
+yn M-f
+key &
+yn M-g
+key &
+yn M-h
+key &
+yn M-i
+key &
+yn M-j
+key &
+yn M-k
+key &
+yn M-l
+key &
+yn M-m
+key &
+yn M-n
+key &
+yn M-o
+key &
+yn M-p
+key &
+yn M-q
+key &
+yn M-r
+key &
+yn M-s
+key &
+yn M-t
+key &
+yn M-u
+key &
+yn M-v
+key &
+yn M-w
+key &
+yn M-x
+key &
+yn M-y
+key &
+yn M-z
+key &
+yn M-A
+key &
+yn M-C
+key &
+yn M-D
+key &
+yn M-E
+key &
+yn M-F
+key &
+yn M-M
+key &
+yn M-O
+key &
+yn M-T
+key &
+yn M-V
+key &
+yn M-?
+key &
+yn M-2
+log off
+probe

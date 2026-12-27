@@ -251,11 +251,13 @@ The script, one line each (`;` starts a comment):
 | `setup` | `#wizloadlua <name>.lua` |
 | `probe` | read the hero's state (`probe.lua` and `^X`). One right before `log on` gives the header; one after `log off` gives the `end-` keys |
 | `log on`, `log off` | the recorded part |
-| `key X` | one key: a character, `^X`, `\n`, `\e` |
+| `key X` | one key: a character, `^X`, `\n`, `\e`, `\s` (a space), `M-x` |
 | `keys STR` | one key per character, e.g. `keys 20s` |
 | `ext NAME` | an extended command; send `key #` first |
 | `line TEXT` | the answer to a `getlin` prompt; `line \s` is one space |
-| `yn X` | the answer to a yes/no, `getobj` or direction prompt |
+| `yn X` | the answer to a yes/no, `getobj` or direction prompt; escapes as for `key` |
+| `line-default TEXT` | (M8b) the answer to every later `getlin` the script does not answer |
+| `history on` | (M8b) each later `putmsghistory` is written as `history TEXT`; a text file C shows is written as `file NAME` |
 | `yn $` | the last letter the prompt offers, i.e. the item added last (starting kits vary, so letters do); the gold where only `$` is offered |
 | `yn-default X` | the answer to every later prompt the script does not answer |
 | `pick LETTERS` | the rows to select in the menu C shows next, by the letters tty gives them (`a`-`z`, `A`-`Z` down the selectable rows C leaves unlettered); it must be the line right after the input that brings up the menu. Without it a menu selects nothing |

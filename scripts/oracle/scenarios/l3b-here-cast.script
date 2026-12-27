@@ -1,0 +1,15 @@
+; l3b-here-cast: a known spell
+@turns
+@want ^(?:cmd pickrow Cast)[^\n]*\n(?:msg|ask|win|menu) 
+@cap 900
+yn-default n
+setup
+set spell force_bolt 10000
+identify
+probe
+log on
+key #
+ext herecmdmenu
+pickrow Cast
+log off
+probe

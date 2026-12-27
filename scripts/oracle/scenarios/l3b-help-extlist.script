@@ -1,0 +1,14 @@
+; l3b-help-extlist: the help menu: List of extended
+@turns
+@want ^(?:cmd pickrow List of extended)[^\n]*\n(?:msg|ask|win|menu) 
+@cap 900
+yn-default n
+setup
+identify
+probe
+log on
+key ?
+pickrow List of extended
+key \e
+log off
+probe

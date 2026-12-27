@@ -1,0 +1,17 @@
+; l3b-far-adjacent-open: right click on an open door
+@turns
+@want ^(?:cmd pickrow Close)[^\n]*\n(?:(?!cmd )[^\n]*\n)*?(?:hero|mon|sq|obj|msg|ask|menu|win) 
+@cap 900
+yn-default n
+setup
+identify
+probe
+log on
+key #
+ext therecmdmenu
+yn _
+key l
+key .
+pickrow Close
+log off
+probe

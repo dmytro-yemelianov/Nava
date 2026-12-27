@@ -1,0 +1,15 @@
+; l3b-there-trap-examine: a trap: Examine trap
+@turns
+@want ^(?:cmd pickrow Examine trap)[^\n]*\n(?:msg|ask|win|menu) 
+@cap 900
+yn-default n
+setup
+identify
+probe
+log on
+key #
+ext therecmdmenu
+yn l
+pickrow Examine trap
+log off
+probe

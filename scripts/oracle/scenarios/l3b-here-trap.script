@@ -1,0 +1,14 @@
+; l3b-here-trap: a trap under her
+@turns
+@want ^menu (Attempt to disarm|Untrap|Escape)|cmd ext herecmdmenu
+@cap 900
+yn-default n
+setup
+identify
+probe
+log on
+key #
+ext herecmdmenu
+key \e
+log off
+probe

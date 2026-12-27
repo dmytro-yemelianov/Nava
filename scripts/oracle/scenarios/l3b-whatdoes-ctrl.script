@@ -1,0 +1,63 @@
+; l3b-whatdoes-ctrl: & for keys: ctrl
+@turns
+@want No such command
+@cap 900
+yn-default n
+setup
+identify
+probe
+log on
+key &
+yn ^A
+key &
+yn ^B
+key &
+yn ^C
+key &
+yn ^D
+key &
+yn ^E
+key &
+yn ^F
+key &
+yn ^G
+key &
+yn ^H
+key &
+yn ^I
+key &
+yn ^J
+key &
+yn ^K
+key &
+yn ^L
+key &
+yn ^M
+key &
+yn ^N
+key &
+yn ^O
+key &
+yn ^P
+key &
+yn ^Q
+key &
+yn ^R
+key &
+yn ^S
+key &
+yn ^T
+key &
+yn ^U
+key &
+yn ^V
+key &
+yn ^W
+key &
+yn ^X
+key &
+yn ^Y
+key &
+yn ^Z
+log off
+probe

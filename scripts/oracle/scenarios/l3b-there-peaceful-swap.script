@@ -1,0 +1,15 @@
+; l3b-there-peaceful-swap: a peaceful gnome: Swap places
+@turns
+@want ^(?:cmd pickrow Swap places)[^\n]*\n(?:(?!cmd )[^\n]*\n)*?(?:hero|mon|sq|obj|msg|ask|menu|win) 
+@cap 900
+yn-default n
+setup
+identify
+probe
+log on
+key #
+ext therecmdmenu
+yn l
+pickrow Swap places
+log off
+probe

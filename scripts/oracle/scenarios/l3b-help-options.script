@@ -1,0 +1,14 @@
+; l3b-help-options: the help menu: List of game options
+@turns
+@want ^(?:cmd pickrow List of game options)[^\n]*\n(?:(?!cmd )[^\n]*\n)*?(?:hero|mon|sq|obj|msg|ask|menu|win) 
+@cap 900
+yn-default n
+setup
+identify
+probe
+log on
+key ?
+pickrow List of game options
+key \e
+log off
+probe

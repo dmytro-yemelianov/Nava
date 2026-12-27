@@ -1,0 +1,16 @@
+; l3b-history-novel: a novel's attribution goes into the message history
+@turns
+@want ^history 
+@cap 900
+yn-default n
+setup
+history on
+identify
+probe
+log on
+key r
+yn a
+key \e
+key ^P
+log off
+probe

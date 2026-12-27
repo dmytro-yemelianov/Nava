@@ -1,0 +1,14 @@
+; l3b-here-chest-loot: loot it
+@turns
+@want ^(?:cmd pickrow Loot)[^\n]*\n(?:(?!cmd )[^\n]*\n)*?(?:hero|mon|sq|obj|msg|ask|menu|win) 
+@cap 900
+yn-default n
+setup
+identify
+probe
+log on
+key #
+ext herecmdmenu
+pickrow Loot
+log off
+probe

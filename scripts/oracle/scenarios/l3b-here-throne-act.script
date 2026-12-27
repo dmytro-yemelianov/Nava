@@ -1,0 +1,15 @@
+; l3b-here-throne-act: and takes it
+@turns
+@want ^(?:cmd pickrow Sit)[^\n]*\n(?:msg|ask|win|menu) 
+@cap 900
+yn-default n
+setup
+identify
+probe
+log on
+key #
+ext herecmdmenu
+pickrow Sit on
+line 1
+log off
+probe

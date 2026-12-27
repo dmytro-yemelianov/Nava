@@ -1,0 +1,14 @@
+; l3b-help-history: the help menu: Concise history
+@turns
+@want ^file history$
+@cap 900
+yn-default n
+setup
+identify
+probe
+log on
+key ?
+pickrow Concise history
+key \e
+log off
+probe

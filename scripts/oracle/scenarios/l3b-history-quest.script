@@ -1,0 +1,19 @@
+; l3b-history-quest: the quest text's synopsis goes into the message history
+@turns
+@want ^history \[
+@cap 1500
+yn-default n
+setup
+history on
+set level 14
+identify
+probe
+log on
+key ^V
+line ?
+pickrow Val-strt
+key \e
+key \e
+key ^P
+log off
+probe

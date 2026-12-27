@@ -1,0 +1,63 @@
+; l3b-whatdoes-lower: & for keys: lower
+@turns
+@want ask What command\?
+@cap 900
+yn-default n
+setup
+identify
+probe
+log on
+key &
+yn a
+key &
+yn b
+key &
+yn c
+key &
+yn d
+key &
+yn e
+key &
+yn f
+key &
+yn g
+key &
+yn h
+key &
+yn i
+key &
+yn j
+key &
+yn k
+key &
+yn l
+key &
+yn m
+key &
+yn n
+key &
+yn o
+key &
+yn p
+key &
+yn q
+key &
+yn r
+key &
+yn s
+key &
+yn t
+key &
+yn u
+key &
+yn v
+key &
+yn w
+key &
+yn x
+key &
+yn y
+key &
+yn z
+log off
+probe

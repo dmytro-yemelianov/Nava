@@ -1,0 +1,16 @@
+; l3b-there-horse-saddle: apply a saddle
+@turns
+@want ^(?:cmd pickrow Put)[^\n]*\n(?:(?!cmd )[^\n]*\n)*?(?:hero|mon|sq|obj|msg|ask|menu|win) 
+@cap 900
+yn-default n
+setup
+monset pony tame 1
+identify
+probe
+log on
+key #
+ext therecmdmenu
+yn l
+pickrow Put saddle
+log off
+probe

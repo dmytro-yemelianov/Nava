@@ -1,0 +1,14 @@
+; l3b-help-commands: the help menu: List of game commands
+@turns
+@want ^file hh$
+@cap 900
+yn-default n
+setup
+identify
+probe
+log on
+key ?
+pickrow List of game commands
+key \e
+log off
+probe

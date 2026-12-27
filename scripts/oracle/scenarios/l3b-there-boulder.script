@@ -1,0 +1,15 @@
+; l3b-there-boulder: a boulder
+@turns
+@want ^(?:cmd pickrow Push)[^\n]*\n(?:msg|ask|win|menu) 
+@cap 900
+yn-default n
+setup
+identify
+probe
+log on
+key #
+ext therecmdmenu
+yn l
+pickrow Push
+log off
+probe

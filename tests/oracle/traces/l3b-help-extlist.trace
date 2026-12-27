@@ -1,0 +1,268 @@
+# scenario: l3b-help-extlist
+# role: Valkyrie
+# race: human
+# gender: female
+# align: neutral
+# St: 18/02
+# Dx: 10
+# Co: 18
+# In: 12
+# Wi: 8
+# Ch: 9
+# hp: 900
+# hpmax: 900
+# pw: 500
+# pwmax: 500
+# xl: 1
+# exp: 0
+# dlvl: 1
+# nutrition: 900
+# moves: 1
+# luck: 0
+# encumbrance: Unencumbered
+# setup: l3b-help-extlist.lua
+# debug_flags: mongen=on hunger=off
+# seed: 3484916711
+# now: 1797163200
+# script-hash: 860c5e341ff5651e
+# end-St: 18/02
+# end-Dx: 10
+# end-Co: 18
+# end-In: 12
+# end-Wi: 8
+# end-Ch: 9
+# end-hp: 900
+# end-hpmax: 900
+# end-pw: 500
+# end-pwmax: 500
+# end-xl: 1
+# end-exp: 0
+# end-dlvl: 1
+# end-nutrition: 900
+# end-moves: 1
+# end-luck: 0
+# end-encumbrance: Unencumbered
+level begin dnum=0 dlevel=1 depth=1 ledger=1 cols=80 rows=21 nroom=0 flags={"noteleport":0,"hardfloor":0,"nommap":0,"shortsighted":0,"has_temple":0,"has_shop":0,"has_vault":0,"has_zoo":0,"has_court":0,"has_morgue":0,"has_beehive":0,"has_barracks":0,"has_swamp":0,"has_town":0,"sokoban_rules":0,"is_maze_lev":0,"is_cavernous_lev":0,"arboreal":0,"rndmongen":0,"deathdrops":1,"graveyard":0,"noautosearch":0,"fumaroles":0,"stormy":0,"temperature":0,"nfountains":0,"nsinks":0,"debug_mongen":0} special={"rogue":0,"water":0,"air":0,"fire":0,"earth":0,"astral":0,"stronghold":0,"knox":0,"medusa":0,"oracle":0,"valley":0,"sanctum":0,"wiz1":0,"bigroom":0,"juiblex":0,"mineend":0,"sokoban":0,"endgame":0,"hell":0,"quest":0,"mines":0,"wtower":0,"vtower":0,"invocation":0}
+level looks 99:100 100:99 146:148 147:149 148:146 149:147 159:162 161:159 162:161 166:172 167:166 168:170 169:167 170:169 172:168 173:193 174:200 175:191 176:186 177:174 178:197 179:192 180:198 181:175 182:199 183:178 185:181 186:188 187:182 188:176 189:177 190:194 191:183 192:179 193:187 194:190 195:196 196:195 197:189 198:173 199:180 200:185 201:205 202:209 203:201 204:208 205:211 206:204 207:206 208:210 209:207 210:202 211:203 297:298 298:321 299:305 300:319 301:320 302:318 303:314 304:297 305:302 306:307 307:306 308:299 309:303 310:311 311:313 312:310 313:309 314:316 316:308 317:312 318:304 319:300 320:317 321:301 323:347 324:334 325:344 326:359 327:349 328:362 329:361 330:356 331:358 332:324 333:342 334:345 335:341 336:338 337:331 338:325 339:335 340:336 341:332 342:343 343:350 344:360 345:327 346:323 347:355 348:329 349:351 350:354 351:353 352:333 353:328 354:337 355:339 356:330 358:346 359:348 360:326 361:363 362:340 363:352 366:369 367:406 368:403 369:397 370:388 371:387 372:405 373:402 374:383 375:366 376:385 377:399 378:379 379:384 380:396 381:391 382:400 383:373 384:390 385:376 386:375 387:389 388:398 389:393 390:370 391:367 392:395 393:401 394:372 395:377 396:374 397:378 398:404 399:371 400:392 401:382 402:386 403:381 404:380 405:368 406:394 410:421 411:425 412:434 413:418 414:428 415:426 416:414 417:422 418:429 419:432 420:424 421:417 422:411 423:413 424:436 425:416 426:430 427:419 428:410 429:412 430:437 431:427 432:423 433:420 434:433 435:415 436:435 437:431 446:443 448:443 457:445 479:480 480:479
+level row 0 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 1 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 2 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 3 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 4 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 5 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000008{8}3/20{68}00 roomno=00{80}
+level row 6 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 7 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 8 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 9 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 10 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 11 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 12 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 13 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 14 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 15 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 16 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 17 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 18 typ=20202P{77}20 flags=0O0800{68}0100{8}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 19 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 20 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level doors n=0
+level dest updest=[10,5,10,5,-1,-1,-1,-1] dndest=[10,5,10,5,-1,-1,-1,-1]
+level stair 70,18 up=1 ladder=0 to=7,5 traversed=0
+level floor
+level regions n=0 list=[]
+level timers n=0 list=[]
+hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=20 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=73 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=0 ux0=13 uy0=8 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=500 uenmax=500 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 multi=0 mon_moving=0 int=12 wis=8 dex=10 con=18 cha=9 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[2,0,0,352321536]] track={"cnt":0,"pnt":0,"sq":[]} pack=[]
+cmd key ?
+menu About NetHack (version information).
+menu Long description of the game and commands.
+menu List of game commands.
+menu Concise history of NetHack.
+menu Info on a character in the game display.
+menu Info on what a given key does.
+menu List of game options.
+menu Longer explanation of game options.
+menu Using the '#optionsfull' or 'm O' command to set options.
+menu Full list of keyboard commands.
+menu List of extended commands.
+menu List menu control keys.
+menu The NetHack license.
+menu Support information.
+menu List of wizard-mode commands.
+ask Select one item:
+cmd pickrow List of extended
+menu Extended Commands List
+menu
+menu Switch to excluding commands that don't autocomplete
+menu Search extended commands
+menu Switch to showing all alphabetically, including debugging commands
+menu
+menu Extended commands
+menu  #               [m] enter and perform an extended command
+menu  ?              [mA] list all extended commands
+menu  adjust          [A] adjust inventory letters
+menu  annotate       [mA] name current level
+menu  apply           [m] apply (use) a tool (pick-axe, key, lamp...)
+menu  attributes          show your attributes
+menu  autopickup          toggle the 'autopickup' option on/off
+menu  bugreport           file a bug report
+menu  call                name a monster, specific object, or type of object
+menu  cast                zap (cast) a spell
+menu  chat            [A] talk to someone
+menu  chronicle       [A] show journal of major events
+menu  close               close a door
+menu  conduct         [A] list voluntary challenges you have maintained
+menu  dip            [mA] dip an object into something
+menu  down            [m] go down a staircase
+menu  drop                drop an item
+menu  droptype            drop specific item types
+menu  eat             [m] eat something
+menu  engrave             engrave writing on the floor
+menu  enhance         [A] advance or check weapon and spell skills
+menu  exploremode         enter explore (discovery) mode
+menu  fight               prefix: force fight even if you don't see a monster
+menu  fire                fire ammunition from quiver
+menu  force           [A] force a lock
+menu  genocided      [mA] list monsters that have been genocided or become extinct
+menu  glance              show what type of thing a map symbol corresponds to
+menu  help                give a help message
+menu  herecmdmenu     [A] show menu of commands you can do here
+menu  history         [A] show a summary of the game's development
+menu  inventory           show your inventory
+menu  inventtype          show inventory of one specific item class
+menu  invoke          [A] invoke an object's special powers
+menu  jump            [A] jump to another location
+menu  kick                kick something
+menu  known           [m] show what object types have been discovered
+menu  knownclass      [m] show discovered types for one class of objects
+menu  look                look at what is here
+menu  lookaround          describe what you can see
+menu  loot           [mA] loot a box on the floor
+menu  monster         [A] use monster's special ability
+menu  name            [A] same as call; name a monster or object or object type
+menu  offer          [mA] offer a sacrifice to the gods
+menu  open                open a door
+menu  options         [m] show option settings
+menu  optionsfull     [m] show all option settings, possibly change them
+menu  overview       [mA] show a summary of the explored dungeon
+menu  pay             [m] pay your shopping bill
+menu  perminv             scroll persistent inventory display
+menu  pickup          [m] pick up things at the current location
+menu  pray            [A] pray to the gods for help
+menu  prevmsg             view recent game messages
+menu  puton               put on an accessory (ring, amulet, etc)
+menu  quaff           [m] quaff (drink) something
+menu  quit            [A] exit without saving current game
+menu  quiver              select ammunition for quiver
+menu  read                read a scroll or spellbook
+menu  redraw              redraw screen
+menu  remove              remove an accessory (ring, amulet, etc)
+menu  repeat              repeat a previous command
+menu  reqmenu             prefix: request menu or modify command
+menu  retravel            travel to previously selected travel location
+menu  ride            [A] mount or dismount a saddled steed
+menu  rub             [A] rub a lamp or a stone
+menu  run                 prefix: run until something interesting is seen
+menu  rush                prefix: rush until something interesting is seen
+menu  save                save the game and exit
+menu  saveoptions         save the game configuration
+menu  search          [m] search for traps and secret doors
+menu  seeall          [m] show all equipment in use
+menu  seeamulet       [m] show the amulet currently worn
+menu  seearmor        [m] show the armor currently worn
+menu  seerings        [m] show the ring(s) currently worn
+menu  seetools        [m] show the tools currently in use
+menu  seeweapon       [m] show the weapon currently wielded
+menu  showgold        [m] show gold, possibly shop credit or debt
+menu  showspells          list and reorder known spells
+menu  showtrap            describe an adjacent, discovered trap
+menu  sit             [A] sit down
+menu  suspend             push game to background ('fg' to come back)
+menu  swap                swap wielded and secondary weapons
+menu  takeoff             take off one piece of armor
+menu  takeoffall          remove all armor
+menu  teleport        [m] teleport around the level
+menu  terrain         [A] view map without monsters or objects obstructing it
+menu  therecmdmenu    [A] menu of commands you can do from here to adjacent spot
+menu  throw               throw something
+menu  tip            [mA] empty a container
+menu  toggle              toggle boolean option
+menu  travel          [m] travel to a specific location on the map
+menu  turn            [A] turn undead away
+menu  twoweapon           toggle two-weapon combat
+menu  untrap          [A] untrap something
+menu  up              [m] go up a staircase
+menu  vanquished     [mA] list vanquished monsters
+menu  version         [A] list compile time options for this version of NetHack
+menu  versionshort    [m] show version and date+time program was built
+menu  wait            [m] rest one move while doing nothing
+menu  wear                wear a piece of armor
+menu  whatdoes            tell what a command does
+menu  whatis              show what type of thing a symbol corresponds to
+menu  wield               wield (put in use) a weapon
+menu  wipe            [A] wipe off your face
+menu  zap                 zap a wand
+menu  movewest        [m] move west (screen left)
+menu  movenorthwest   [m] move northwest (screen upper left)
+menu  movenorth       [m] move north (screen up)
+menu  movenortheast   [m] move northeast (screen upper right)
+menu  moveeast        [m] move east (screen right)
+menu  movesoutheast   [m] move southeast (screen lower right)
+menu  movesouth       [m] move south (screen down)
+menu  movesouthwest   [m] move southwest (screen lower left)
+menu  rushwest        [m] rush west (screen left)
+menu  rushnorthwest   [m] rush northwest (screen upper left)
+menu  rushnorth       [m] rush north (screen up)
+menu  rushnortheast   [m] rush northeast (screen upper right)
+menu  rusheast        [m] rush east (screen right)
+menu  rushsoutheast   [m] rush southeast (screen lower right)
+menu  rushsouth       [m] rush south (screen down)
+menu  rushsouthwest   [m] rush southwest (screen lower left)
+menu  runwest         [m] run west (screen left)
+menu  runnorthwest    [m] run northwest (screen upper left)
+menu  runnorth        [m] run north (screen up)
+menu  runnortheast    [m] run northeast (screen upper right)
+menu  runeast         [m] run east (screen right)
+menu  runsoutheast    [m] run southeast (screen lower right)
+menu  runsouth        [m] run south (screen down)
+menu  runsouthwest    [m] run southwest (screen lower left)
+menu
+menu Debugging Extended Commands
+menu  debugfuzzer         start the fuzz tester
+menu  levelchange     [A] change experience level
+menu  lightsources    [A] show mobile light sources
+menu  migratemons     [A] show migrating monsters and migrate N random ones
+menu  panic           [A] test panic routine (fatal to game)
+menu  polyself        [A] polymorph self
+menu  stats           [A] show memory statistics
+menu  timeout         [A] look at timeout queue and hero's timed intrinsics
+menu  vision          [A] show vision array
+menu  wizborn             show stats of monsters created
+menu  wizbury         [A] bury objs under and around you
+menu  wizcast             cast any spell
+menu  wizcustom           show customized glyphs
+menu  wizdetect           reveal hidden things within a small radius
+menu  wizdispmacros   [A] validate the display macro ranges
+menu  wizfliplevel        flip the level
+menu  wizgenesis          create a monster
+menu  wizidentify         identify all items in inventory
+menu  wizintrinsic    [A] set an intrinsic
+menu  wizkill        [mA] slay a monster
+menu  wizlevelport    [m] teleport to another level
+menu  wizloaddes          load and execute a des-file lua script
+menu  wizloadlua          load and execute a lua script
+menu  wizobjprobs         list object generation probabilities
+menu  wizmakemap          recreate the current level
+menu  wizmap              map the level
+menu  wizmondiff      [A] validate the difficulty ratings of monsters
+menu  wizrumorcheck   [A] verify rumor boundaries
+menu  wizseenv        [A] show map locations' seen vectors
+menu  wizshownhuuid   [A] show NHUUID for this game
+menu  wizsmell        [A] smell monster
+menu  wiztelekinesis  [A] telekinesis
+menu  wizwhere        [A] show locations of special levels
+menu  wizwish         [m] wish for something
+menu  wmode           [A] show wall modes
+menu
+menu [A] Command autocompletes
+menu [m] Command accepts 'm' prefix
+cmd key \e

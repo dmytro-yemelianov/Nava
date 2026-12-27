@@ -1,0 +1,14 @@
+; l3b-here-altar-act: and takes it
+@turns
+@want ^(?:cmd pickrow Sacrifice)[^\n]*\n(?:msg|ask|win|menu) 
+@cap 900
+yn-default n
+setup
+identify
+probe
+log on
+key #
+ext herecmdmenu
+pickrow Sacrifice
+log off
+probe

@@ -29,6 +29,7 @@
    hungry N       every pet's hungrytime = moves + N (N may be negative)
    table NAME ..  write a table to $NH_ORACLE_TABLE (sight, names, mondata)
      mark NAME    write "=== mark NAME" into the log
+     history on     write "history TEXT" for each later putmsghistory()
      line-default T
                   answer T to every later getlin() the script does not
      yn-default X answer X to every later yn prompt the script does not
@@ -114,6 +115,7 @@ struct menu_item { any_t item; long count; unsigned itemflags; };
 static char *items[MAXITEMS];
 static int nitems, pos, wintype[64], nwin;
 static char yn_default;
+static int history_on;
 static char line_default[64];
 static int script_done;
 /* the selectable rows of each window's menu: letter and identifier */
@@ -158,6 +160,7 @@ static const char *next_item(void) {
 #endif
         }
         else if (!strncmp(it, "yn-default ", 11)) yn_default = it[11];
+        else if (!strcmp(it, "history on")) history_on = 1;
         else if (!strncmp(it, "line-default ", 13))
             snprintf(line_default, sizeof line_default, "%s", it + 13);
         else if (!strncmp(it, "table ", 6)) oracle_table(it + 6);
@@ -244,6 +247,7 @@ static int key_of(const char *k) {
     if (!strcmp(k, "\\e")) return 27;
     if (!strcmp(k, "\\s")) return ' ';
     if (k[0] == '^' && k[1]) return k[1] & 0x1f;
+    if (k[0] == 'M' && k[1] == '-' && k[2]) return (k[2] | 0x80) & 0xff;
     return (unsigned char) k[0];
 }
 
@@ -283,7 +287,9 @@ static char yn_answer(const char *q, int def) {
     if (!strncmp(it, "yn ", 3)) {
         const char *a = take("yn ");
 
-        return a[0] == '\\' ? (char) key_of(a) : a[0];
+        /* a backslash escape, ^X or M-x; a lone "^" is itself */
+        return (a[0] == '\\' || (a[0] == '^' && a[1])
+                || (a[0] == 'M' && a[1] == '-')) ? (char) key_of(a) : a[0];
     }
     snprintf(buf, sizeof buf, "yn %c", yn_default ? yn_default : (def ? def : '?'));
     note("cmd", buf);
@@ -404,6 +410,11 @@ static void cb(const char *name, void *ret, const char *fmt, ...) {
     } else if (!strcmp(name, "shim_select_menu")) {
         int w = va_arg(ap, int), how = va_arg(ap, int);
         *(int *) ret = pick_rows(w, how, va_arg(ap, struct menu_item **));
+    } else if (!strcmp(name, "shim_display_file")) {
+        note("file", va_arg(ap, const char *)); /* a text of the playground */
+    } else if (!strcmp(name, "shim_putmsghistory")) {
+        const char *s = va_arg(ap, const char *);
+        if (history_on && s) note("history", s);
     } else if (!strcmp(name, "shim_raw_print") || !strcmp(name, "shim_raw_print_bold")) {
         note("msg", va_arg(ap, const char *));
     } else if (!strcmp(name, "shim_nhgetch") || !strcmp(name, "shim_nh_poskey")) {

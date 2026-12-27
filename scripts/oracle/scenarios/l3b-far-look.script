@@ -1,0 +1,19 @@
+; l3b-far-look: look at a far thing
+@turns
+@want ^(?:cmd pickrow Look)[^\n]*\n(?:msg|ask|win|menu) 
+@cap 900
+yn-default n
+setup
+identify
+probe
+log on
+key #
+ext therecmdmenu
+yn _
+key l
+key l
+key l
+key .
+pickrow Look
+log off
+probe

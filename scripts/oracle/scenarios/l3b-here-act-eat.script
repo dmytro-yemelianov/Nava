@@ -1,0 +1,14 @@
+; l3b-here-act-eat: the entry Eat
+@turns
+@want ^(?:cmd pickrow Eat)[^\n]*\n(?:(?!cmd )[^\n]*\n)*?(?:hero|mon|sq|obj|msg|ask|menu|win) 
+@cap 900
+yn-default n
+setup
+identify
+probe
+log on
+key #
+ext herecmdmenu
+pickrow Eat
+log off
+probe
