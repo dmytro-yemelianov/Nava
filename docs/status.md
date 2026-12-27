@@ -18,9 +18,9 @@ The board of M8a is in the git history (`6bd87cc7c`); its reports are in `~/.cac
 | W2 | walk | Opus | done | `ddaec8e94` | |
 | I1 | pack | Opus | done | `eb6d6d2d9` | |
 | I2 | pack | Opus | done | `9d0fd56ee` | |
-| L1 | look | Opus | running | | |
-| L2 | look | Opus | waits | | |
-| L3 | look | Opus | waits | | |
+| L1 | look | Opus | done | `9d7ac0a3e` | |
+| L2 | look | Opus | done | `f8d69bfc5` | |
+| L3 | look | Opus | done | `e15d12153` | |
 | U1 | surface | Sonnet | done | `1905a5ddf` | |
 | F1 | surface | Sonnet | waits | | |
 | F2 | surface | Sonnet | waits | | |

@@ -10,16 +10,16 @@ Missing calls: observable (the callee or what it calls draws, prints or asks, so
 
 | Milestone of the file | Functions | Ported | Unported | Unported C lines | Missing calls: observable | silent |
 |---|---:|---:|---:|---:|---:|---:|
-| done | 3222 | 2811 | 411 | 10,444 | 378 | 781 |
+| done | 3222 | 2811 | 411 | 10,444 | 262 | 780 |
 | M6b | 338 | 320 | 18 | 541 | 3 | 59 |
 | M6c | 72 | 69 | 3 | 79 | 0 | 28 |
-| M8 | 214 | 130 | 84 | 2,543 | 21 | 59 |
-| ui | 1234 | 254 | 980 | 26,481 | 27 | 99 |
-| **all** | 5080 | 3584 | 1496 | 40,088 | 429 | 1026 |
+| M8 | 214 | 130 | 84 | 2,543 | 16 | 59 |
+| ui | 1234 | 254 | 980 | 26,481 | 26 | 99 |
+| **all** | 5080 | 3584 | 1496 | 40,088 | 307 | 1025 |
 
 ## The plan's tree (M8b)
 
-72 functions on the cards' **Ports** lines, 66 ported; 158 calls their Rust does not make and no marker excuses (122 observable, the rest silent; silent ones in italics); 71 unported functions they reach (1,343 C lines), 0 of them without an owner.
+72 functions on the cards' **Ports** lines, 66 ported; 35 calls their Rust does not make and no marker excuses (0 observable, the rest silent; silent ones in italics); 71 unported functions they reach (1,343 C lines), 0 of them without an owner.
 
 | Owner | Reached unported functions | C lines |
 |---|---:|---:|
@@ -41,13 +41,13 @@ Missing calls: observable (the callee or what it calls draws, prints or asks, so
 
 ### I2
 
-13 ports, 9 ported, 5 missing calls, 2 unported functions reached.
+13 ports, 9 ported, 4 missing calls, 2 unported functions reached.
 
 | Port | Missing calls |
 |---|---|
 | do.c `dowipe` | *`set_occupation`* |
 | do.c `wipeoff` | *`incr_itimeout`*, *`set_itimeout`* |
-| iactions.c `itemactions_pushkeys` | `dowhatis` (callback), *`cmdq_add_key`* |
+| iactions.c `itemactions_pushkeys` | *`cmdq_add_key`* |
 
 | Reached | Depth | From | C lines | Owner |
 |---|---:|---|---:|---|
@@ -56,18 +56,16 @@ Missing calls: observable (the callee or what it calls draws, prints or asks, so
 
 ### L1
 
-10 ports, 9 ported, 7 missing calls, 0 unported functions reached.
+10 ports, 9 ported, 3 missing calls, 0 unported functions reached.
 
 | Port | Missing calls |
 |---|---|
 | pager.c `add_cmap_descr` | *`on_level`* |
-| pager.c `do_look` | `display_inventory`, `singular` |
-| pager.c `do_screen_description` | `ok_to_quest`, *`In_hell`*, *`In_mines`* |
-| pager.c `ia_checkfile` | `checkfile` |
+| pager.c `do_screen_description` | *`In_hell`*, *`In_mines`* |
 
 ### L2
 
-14 ports, 14 ported, 18 missing calls, 0 unported functions reached.
+14 ports, 14 ported, 17 missing calls, 0 unported functions reached.
 
 | Port | Missing calls |
 |---|---|
@@ -78,22 +76,19 @@ Missing calls: observable (the callee or what it calls draws, prints or asks, so
 | cmd.c `u_have_seen_whole_selection` | *`isok`* |
 | getpos.c `gather_locs_interesting` | *`isok`*, *`selection_getpoint`* |
 | getpos.c `known_vibrating_square_at` | *`t_at`* |
-| pager.c `look_all` | `look_at_monster` |
 | pager.c `look_engrs` | *`In_hell`*, *`In_mines`*, *`on_level`* |
 | pager.c `look_traps` | *`In_hell`*, *`In_mines`*, *`on_level`*, *`t_at`* |
 
 ### L3
 
-20 ports, 19 ported, 124 missing calls, 66 unported functions reached.
+20 ports, 19 ported, 7 missing calls, 66 unported functions reached.
 
 | Port | Missing calls |
 |---|---|
-| cmd.c `act_on_act` | `doapply` (callback), `do_reqmenu` (callback), `domonability` (callback), `dotravel_target` (callback), `dosearch` (callback), `dodown` (callback), `dodown` (table), `dodrop` (callback), `donull` (callback), `doup` (callback), `doup` (table), `docallcmd` (callback), `dokick` (callback), `dothrow` (callback), `doeat` (callback), `dopickup` (callback), `doclose` (callback), `doopen` (callback), `doidtrap` (callback), `doloot` (callback), `dotip` (callback), `dodip` (callback), `dodrink` (callback), `dosacrifice` (callback), `dosit` (callback), `dotalk` (callback), `docast` (callback), `doride` (callback), `dountrap` (callback), *`cmdq_add_key`*, *`xytodir`* |
-| cmd.c `do_repeat` | `rhack`, *`cmdq_clear`* |
-| cmd.c `doextlist` | `doapply` (table), `dojump` (table), `dorub` (table), `doinvoke` (table), `do_repeat` (table), `do_reqmenu` (table), `do_run` (table), `do_rush` (table), `doherecmdmenu` (table), `dolookaround` (table), `domonability` (table), `doterrain` (table), `dotherecmdmenu` (table), `dotravel` (table), `dotravel_target` (table), `enter_explore_mode` (table), `dosearch` (table), `doddrop` (table), `dodown` (table), `dodrop` (table), `donull` (table), `doup` (table), `dowipe` (table), `docallcmd` (table), `doddoremarm` (table), `doputon` (table), `doremring` (table), `dotakeoff` (table), `dowear` (table), `ia_dotakeoff` (table), `remarm_swapwep` (table), `dokick` (table), `dofire` (table), `dothrow` (table), `donamelevel` (table), `dooverview` (table), `doeat` (table), `doengrave` (table), `dopickup` (table), `do_gamelog` (table), `doattributes` (table), `doconduct` (table), `dogenocided` (table), `dovanquished` (table), `adjust_split` (table), `doorganize` (table), `doprgold` (table), `dotypeinv` (table), `doclose` (table), `doforce` (table), `doopen` (table), `doclassdisco` (table), `dodiscovered` (table), `dohelp` (table), `doidtrap` (table), `doquickwhatis` (table), `dowhatdoes` (table), `dowhatis` (table), `doloot` (table), `dotip` (table), `dip_into` (table), `dodip` (table), `dodrink` (table), `dopray` (table), `dosacrifice` (table), `doturn` (table), `doread` (table), `dopay` (table), `dosit` (table), `dotalk` (table), `docast` (table), `dovspell` (table), `dowizcast` (table), `doride` (table), `dotelecmd` (table), `dountrap` (table), `enhance_weapon_skill` (table), `doswapweapon` (table), `dotwoweapon` (table), `dowield` (table), `dowieldquiver` (table), `dozap` (table), *`dohistory` (table)* |
-| cmd.c `dotherecmdmenu` | `here_cmd_menu` |
+| cmd.c `act_on_act` | *`cmdq_add_key`*, *`xytodir`* |
+| cmd.c `do_repeat` | *`cmdq_clear`* |
 | cmd.c `key2extcmddesc` | *`movecmd`* |
-| cmd.c `there_cmd_menu` | `dotravel_target` (callback), `dodown` (table), `doup` (table), *`xytodir`* |
+| cmd.c `there_cmd_menu` | *`xytodir`* |
 | cmd.c `there_cmd_menu_next2u` | *`t_at`* |
 | cmd.c `there_cmd_menu_self` | *`t_at`* |
 
@@ -293,12 +288,10 @@ Silent calls are in italics.
 | botl.c `do_statusline1` | *`acurr`* |
 | botl.c `do_statusline2` | *`money_cnt`*, `near_capacity` |
 | botl.c `get_strength_str` | *`acurr`* |
-| cmd.c `act_on_act` | *`cmdq_add_key`*, *`xytodir`*, `do_reqmenu` (callback), `doapply` (callback), `docallcmd` (callback), `docast` (callback), `doclose` (callback), `dodip` (callback), `dodown` (callback), `dodown` (table), `dodrink` (callback), `dodrop` (callback), `doeat` (callback), `doidtrap` (callback), `dokick` (callback), `doloot` (callback), `domonability` (callback), `donull` (callback), `doopen` (callback), `dopickup` (callback), `doride` (callback), `dosacrifice` (callback), `dosearch` (callback), `dosit` (callback), `dotalk` (callback), `dothrow` (callback), `dotip` (callback), `dotravel_target` (callback), `dountrap` (callback), `doup` (callback), `doup` (table) |
+| cmd.c `act_on_act` | *`cmdq_add_key`*, *`xytodir`* |
 | cmd.c `confdir` | `u_maybe_impaired` |
-| cmd.c `do_repeat` | *`cmdq_clear`*, `rhack` |
-| cmd.c `doextlist` | *`dohistory` (table)*, `adjust_split` (table), `dip_into` (table), `do_gamelog` (table), `do_repeat` (table), `do_reqmenu` (table), `do_run` (table), `do_rush` (table), `doapply` (table), `doattributes` (table), `docallcmd` (table), `docast` (table), `doclassdisco` (table), `doclose` (table), `doconduct` (table), `doddoremarm` (table), `doddrop` (table), `dodip` (table), `dodiscovered` (table), `dodown` (table), `dodrink` (table), `dodrop` (table), `doeat` (table), `doengrave` (table), `dofire` (table), `doforce` (table), `dogenocided` (table), `dohelp` (table), `doherecmdmenu` (table), `doidtrap` (table), `doinvoke` (table), `dojump` (table), `dokick` (table), `dolookaround` (table), `doloot` (table), `domonability` (table), `donamelevel` (table), `donull` (table), `doopen` (table), `doorganize` (table), `dooverview` (table), `dopay` (table), `dopickup` (table), `dopray` (table), `doprgold` (table), `doputon` (table), `doquickwhatis` (table), `doread` (table), `doremring` (table), `doride` (table), `dorub` (table), `dosacrifice` (table), `dosearch` (table), `dosit` (table), `doswapweapon` (table), `dotakeoff` (table), `dotalk` (table), `dotelecmd` (table), `doterrain` (table), `dotherecmdmenu` (table), `dothrow` (table), `dotip` (table), `dotravel_target` (table), `dotravel` (table), `doturn` (table), `dotwoweapon` (table), `dotypeinv` (table), `dountrap` (table), `doup` (table), `dovanquished` (table), `dovspell` (table), `dowear` (table), `dowhatdoes` (table), `dowhatis` (table), `dowield` (table), `dowieldquiver` (table), `dowipe` (table), `dowizcast` (table), `dozap` (table), `enhance_weapon_skill` (table), `enter_explore_mode` (table), `ia_dotakeoff` (table), `remarm_swapwep` (table) |
+| cmd.c `do_repeat` | *`cmdq_clear`* |
 | cmd.c `dolookaround` | *`isok`* |
-| cmd.c `dotherecmdmenu` | `here_cmd_menu` |
 | cmd.c `getdir` | *`cmdq_add_key`*, *`dxdy_moveok`*, *`xytodir`* |
 | cmd.c `key2extcmddesc` | *`movecmd`* |
 | cmd.c `lookaround_known_room` | *`dolookaround_floodfill_findroom` (callback)*, *`selection_free`*, *`selection_getpoint`* |
@@ -307,7 +300,7 @@ Silent calls are in italics.
 | cmd.c `reset_commands` | *`cmdbind_get`*, `dodown` (table), `dotypeinv` (callback), `doup` (table), `update_rest_on_space` |
 | cmd.c `rhack` | *`cmdbind_get`*, *`cmdq_peek`*, *`set_occupation`* |
 | cmd.c `set_occupation` | *`timed_occupation` (callback)* |
-| cmd.c `there_cmd_menu` | *`xytodir`*, `dodown` (table), `dotravel_target` (callback), `doup` (table) |
+| cmd.c `there_cmd_menu` | *`xytodir`* |
 | cmd.c `there_cmd_menu_next2u` | *`t_at`* |
 | cmd.c `there_cmd_menu_self` | *`t_at`* |
 | cmd.c `u_can_see_whole_selection` | *`isok`* |
@@ -525,7 +518,7 @@ Silent calls are in italics.
 | hack.c `u_simple_floortyp` | *`is_waterwall`* |
 | hack.c `water_turbulence` | *`on_level`* |
 | hack.c `weight_cap` | *`float_vs_flight`*, *`on_level`*, `Boots_on` (callback) |
-| iactions.c `itemactions_pushkeys` | *`cmdq_add_key`*, `dowhatis` (callback) |
+| iactions.c `itemactions_pushkeys` | *`cmdq_add_key`* |
 | insight.c `attributes_enlightenment` | *`on_level`* |
 | insight.c `background_enlightenment` | *`on_level`* |
 | insight.c `mstatusline` | *`dmgtype_fromattack`*, *`sticks`* |
@@ -719,11 +712,8 @@ Silent calls are in italics.
 | options.c `optfn_sortdiscoveries` | `choose_disco_sort` |
 | options.c `optfn_sortvanquished` | `set_vanq_order` |
 | pager.c `add_cmap_descr` | *`on_level`* |
-| pager.c `do_look` | `display_inventory`, `singular` |
-| pager.c `do_screen_description` | *`In_hell`*, *`In_mines`*, `ok_to_quest` |
-| pager.c `ia_checkfile` | `checkfile` |
+| pager.c `do_screen_description` | *`In_hell`*, *`In_mines`* |
 | pager.c `ice_descr` | *`db_under_typ`* |
-| pager.c `look_all` | `look_at_monster` |
 | pager.c `look_at_monster` | *`Mgender`*, *`dmgtype_fromattack`*, *`sticks`* |
 | pager.c `look_engrs` | *`In_hell`*, *`In_mines`*, *`on_level`* |
 | pager.c `look_traps` | *`In_hell`*, *`In_mines`*, *`on_level`*, *`t_at`* |
