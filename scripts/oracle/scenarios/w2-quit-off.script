@@ -1,0 +1,13 @@
+; w2-quit-off: !quit: y or n
+@turns
+@want Really quit without saving\?
+yn-default n
+setup
+identify
+probe
+log on
+key #
+ext quit
+yn n
+log off
+probe

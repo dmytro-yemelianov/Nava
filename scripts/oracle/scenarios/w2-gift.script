@@ -1,0 +1,17 @@
+; w2-gift: an artifact gift is asked
+@turns
+@want Gift an artifact\?
+@retry 40
+yn-default n
+setup
+set blesscnt 0
+set luck 5
+set level 5
+identify
+probe
+log on
+key #
+ext offer
+yn y
+log off
+probe

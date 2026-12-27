@@ -1,0 +1,12 @@
+; w2-trap: trap: asked before a known trap, y or n
+@turns
+@want Really step (into|onto) that sleeping gas trap\?
+yn-default n
+setup
+identify
+probe
+log on
+key l
+yn n
+log off
+probe

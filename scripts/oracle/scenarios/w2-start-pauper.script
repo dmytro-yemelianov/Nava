@@ -1,0 +1,21 @@
+; w2-start-pauper: a pauper: nothing, no skills, no spells
+@want You are without possessions
+@options pauper
+@log start
+@lua -
+@timeout 60
+yn-default n
+probe
+key #
+ext conduct
+key \e
+key i
+key \e
+key +
+key \e
+key #
+ext enhance
+yn n
+key \e
+log off
+probe

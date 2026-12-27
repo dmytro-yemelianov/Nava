@@ -1,0 +1,17 @@
+; w2-all: all: the questions in whole words
+@turns
+@want pray\? \[yes\|no\][\s\S]*quit without saving\? \[yes\|no\]
+@options paranoid_confirmation:all
+yn-default n
+setup
+identify
+probe
+log on
+key #
+ext pray
+line no
+key #
+ext quit
+line no
+log off
+probe

@@ -1,0 +1,17 @@
+; w2-die: die: suicide, then Die? in whole words
+@turns
+@want Die\? \[yes\|n\] \(n\)
+@options paranoid_confirmation:die
+@retry 1
+yn-default n
+setup
+identify
+probe
+log on
+key #
+ext wizkill
+key .
+line yes
+line n
+log off
+probe

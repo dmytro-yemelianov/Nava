@@ -1,0 +1,13 @@
+; w2-remove-off: !Remove: T takes the one piece off
+@turns
+@want \A(?![\s\S]*What do you want to take off)[\s\S]*You were wearing
+yn-default n
+setup
+identify
+probe
+log on
+key W
+yn a
+key T
+log off
+probe

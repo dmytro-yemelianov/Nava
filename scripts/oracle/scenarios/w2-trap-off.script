@@ -1,0 +1,13 @@
+; w2-trap-off: !trap: she walks into the trap
+@turns
+@want \A(?![\s\S]*Really step)[\s\S]*A cloud of gas puts you to sleep
+@options paranoid_confirmation:none
+@retry 10
+yn-default n
+setup
+identify
+probe
+log on
+key l
+log off
+probe

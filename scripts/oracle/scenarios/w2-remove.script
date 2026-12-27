@@ -1,0 +1,15 @@
+; w2-remove: Remove: T with one piece asks which
+@turns
+@want cmd key T\nask What do you want to take off\?
+@options paranoid_confirmation:Remove
+yn-default n
+setup
+identify
+probe
+log on
+key W
+yn a
+key T
+yn a
+log off
+probe

@@ -1,0 +1,13 @@
+; w2-wand-off: !wand-break: y or n
+@turns
+@want Are you really sure you want to break [^\n]*\?
+yn-default n
+setup
+identify
+probe
+log on
+key a
+yn a
+yn n
+log off
+probe

@@ -1,0 +1,13 @@
+; w2-trap-confirm: Confirm+trap: yes or no
+@turns
+@want Really step (into|onto) that sleeping gas trap\? \[yes\|no\]
+@options paranoid_confirmation:Confirm trap
+yn-default n
+setup
+identify
+probe
+log on
+key l
+line no
+log off
+probe

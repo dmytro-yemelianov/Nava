@@ -1,0 +1,17 @@
+; w2-pray-force: the prayer's luck is asked of the debug hero
+@turns
+@want Force the gods to be pleased\?[\s\S]*You finish your prayer
+yn-default n
+setup
+identify
+probe
+log on
+key #
+ext pray
+yn y
+yn y
+key .
+key .
+key .
+log off
+probe

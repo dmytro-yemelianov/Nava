@@ -1,0 +1,14 @@
+; w2-explore: quit: explore mode is asked in whole words
+@turns
+@want Do you want to enter explore mode\? \[yes\|n\]
+@options paranoid_confirmation:quit
+yn-default n
+setup
+identify
+probe
+log on
+key #
+ext exploremode
+line y
+log off
+probe
