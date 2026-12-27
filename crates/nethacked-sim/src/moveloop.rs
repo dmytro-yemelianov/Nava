@@ -76,6 +76,10 @@ pub struct MoveLoop {
     /// The game is new, and its player not yet welcomed.
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     pub new_game: bool,
+    /// C `gb.bldrpush_oid` and `gb.bldrpushtime`: the boulder she pushed last, and when. C
+    /// does not save them.
+    #[serde(skip)]
+    pub bldrpush: (u32, u64),
     /// What this run of the program has told once.
     #[serde(skip)]
     pub told_once: crate::help::ToldOnce,

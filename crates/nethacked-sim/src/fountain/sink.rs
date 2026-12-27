@@ -136,8 +136,6 @@ impl SimulationWorld {
     }
 
     /// A potion of any kind but water runs from the faucet, and she drinks it.
-    // not modelled: obj->fromsink of docall, which asks of "a stream of ...
-    // fluid" (M8)
     // C: part of `drinksink` (fountain.c)
     fn potion_from_faucet(&mut self, events: &mut Vec<GameEvent>) {
         let otmp = loop {
@@ -158,6 +156,7 @@ impl SimulationWorld {
         if !blind && !self.hallucination() {
             self.observe_object(otmp);
         }
+        self.arena.items[otmp].obj.fromsink = true;
         let drunk = self.arena.items[otmp].clone();
         self.dopotion(&drunk, true, events);
         self.obfree(otmp);

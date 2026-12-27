@@ -92,7 +92,7 @@ impl SimulationWorld {
             return false; // still the same monster
         }
         self.mgender_from_permonst(mon, mdat);
-        // not modelled: an endgame player monster's title (M8)
+        self.loses_title(mon, olddata);
         if self.arena.actors[mon].mon.wormno != 0 {
             self.wormgone(mon); // throw tail away; the head stays on its square
         }
@@ -115,6 +115,18 @@ impl SimulationWorld {
             self.newcham_takes_stock(mon, events);
         }
         true
+    }
+
+    /// An endgame player monster in another shape loses the title in its name.
+    // C: part of newcham (mon.c)
+    fn loses_title(&mut self, mon: ActorId, olddata: Mndx) {
+        if !self.in_endgame() || !self.is_mplayer_species(olddata) {
+            return;
+        }
+        let name = &mut self.arena.actors[mon].mon.mgivenname;
+        if let Some(cut) = name.as_deref().and_then(|name| name.find(" the ")) {
+            *name = name.as_deref().map(|name| name[..cut].to_owned());
+        }
     }
 
     /// `newcham`'s new long worm: a tail of its own, laid at random.

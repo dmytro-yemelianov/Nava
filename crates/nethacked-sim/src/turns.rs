@@ -6,7 +6,6 @@ use nethacked_core::inventory::EncumbranceTier;
 use nethacked_data::mondata::{carnivorous, herbivorous, metallivorous};
 use nethacked_data::props::intrinsic::FROMFORM;
 use nethacked_data::{Prop, WornMask};
-
 use nethacked_i18n::Messages;
 
 use crate::end::{EndHow, Killer};

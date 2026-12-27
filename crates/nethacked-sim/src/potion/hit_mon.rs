@@ -181,10 +181,11 @@ impl SimulationWorld {
         }
     }
 
-    // not modelled: mon_perma_blind, the eyes a monster lost for good (M8)
     // C: potion.c potionhit
     fn potion_blinds_mon(&mut self, mon: ActorId, events: &mut Vec<GameEvent>) {
-        if !self.mon_is(mon, mondata::haseyes) {
+        let m = &self.arena.actors[mon].mon;
+        let perma_blind = !m.mcansee && m.mblinded == 0;
+        if !self.mon_is(mon, mondata::haseyes) || perma_blind {
             return;
         }
         let mut btmp = 64 + self.rn2(32);

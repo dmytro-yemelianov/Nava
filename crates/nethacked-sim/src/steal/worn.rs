@@ -92,8 +92,7 @@ impl SimulationWorld {
         if self.hero_helpless() {
             self.attack.stealoid = self.arena.items[otmp].obj.o_id;
             self.attack.stealmid = self.arena.actors[t.mtmp].mon.m_id;
-            // not modelled: ga.afternmv as a function; stealarm() runs
-            // from theft_afternmv by stealoid and stealmid (M8)
+            // afternmv = stealarm: theft_afternmv runs it by stealoid and stealmid
             return Some(0);
         }
         None

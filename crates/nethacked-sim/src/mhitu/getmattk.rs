@@ -31,7 +31,7 @@ pub(crate) fn attack_slot(mptr: &MonsterDef, i: usize) -> Attack {
 }
 
 /// The variables `calc_mattacku_vars` works out for `mattacku`.
-#[derive(Debug, Clone, Copy)]
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
 pub(crate) struct UVars {
     /// The monster is not next to the hero (`mdistu > 3`).
     pub ranged: bool,

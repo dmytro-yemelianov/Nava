@@ -106,7 +106,7 @@ pub enum MonList {
 
 /// C's result of `mattackm` and `mdisplacem`: the `M_ATTK_*` bits
 /// (monattk.h:108-112).
-#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize)]
 pub struct MAttk(pub u32);
 
 #[allow(missing_docs)]

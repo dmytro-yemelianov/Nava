@@ -3,7 +3,7 @@
 use nethacked_arena::DLevel;
 use nethacked_sim::oracle::{self, replay_turns_from, world_from_trace};
 use nethacked_sim::{ActionAst, SimulationWorld};
-use nethacked_types::{BranchId, Tile};
+use nethacked_types::{BranchId, Tile, COLNO, ROWNO};
 
 /// Puts the world on the plane of the trace, which the loader takes for a level of the main
 /// dungeon.
@@ -85,6 +85,24 @@ fn a_bubble_carries_the_hero_and_a_saved_one_goes_on() {
     let saved = w.to_save_json().unwrap();
     let rules = (w.ruleset.clone(), w.ruleset_ref.clone());
     let mut again = SimulationWorld::from_save_json(&saved, rules.0, &rules.1).unwrap();
+    // C: restore_waterlevel turns the bubbles at the border, and no other
+    let ways = |w: &SimulationWorld| -> Vec<_> {
+        let all = w.level.bubbles.iter();
+        all.map(|b| (b.x, b.y, b.dx.abs(), b.dy.abs())).collect()
+    };
+    assert_eq!(ways(&again), ways(&w));
+    let pairs = again.level.bubbles.iter().zip(&w.level.bubbles);
+    let turned: Vec<_> = pairs.filter(|(a, b)| a != b).map(|(a, _)| a).collect();
+    let (wide, high) = (COLNO as i32 - 3, ROWNO as i32 - 2); // C's gbxmax and gbymax
+    for b in &turned {
+        let (right, low) = (b.x + i32::from(b.bm[0]) - 1, b.y + i32::from(b.bm[1]) - 1);
+        assert!(
+            b.x <= 4 || b.y <= 2 || right >= wide || low >= high,
+            "{b:?}"
+        );
+    }
+    assert!(!turned.is_empty() && turned.len() < w.level.bubbles.len());
+    again.level.bubbles = w.level.bubbles.clone();
     w.step_player_action(ActionAst::Wait);
     again.step_player_action(ActionAst::Wait);
     assert_eq!(again.level.bubbles, w.level.bubbles);

@@ -128,9 +128,8 @@ impl SimulationWorld {
     }
 
     /// The bill of `shkp`, up to its menu: whether the menu is up. `paid`: a debt was.
-    // decided: C has menustyle:traditional and `m p`, which ask "Itemized billing?" and then for
-    // each object ("%s for %ld %s.  Pay?"); the engine has the default style's menu alone: the
-    // engine has the default menu style alone
+    // decided: C has menustyle:traditional, which asks "Itemized billing?" and then for each
+    // object: other menu styles are not ported. `m p`, which asks the same, is card R1's
     // C: shk.c dopay
     // C: shk.c pay_billed_items
     pub(super) fn ask_for_items(

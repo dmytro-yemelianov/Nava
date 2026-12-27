@@ -103,10 +103,10 @@ impl SimulationWorld {
             let eyes = self.mdat(mdef).is_some_and(mondata::haseyes);
             if !self.arena.actors[magr].is_cancelled && eyes && d.mon.mcansee {
                 if self.attack.vis && self.canseemon(d) {
-                    // not modelled: pline_mon's highlight of mdef (M8)
                     let who = monnam_cap(&self.monster_view(mdef), self.locale);
-                    say(
+                    self.say_of(
                         events,
+                        mdef,
                         &Messages::looks_confused(&who, d.mon.mconf, self.locale),
                     );
                 }
@@ -130,9 +130,9 @@ impl SimulationWorld {
         events: &mut Vec<GameEvent>,
     ) {
         if mdef == self.player_id && magr != self.player_id {
-            // mhitu; not modelled: pline_mon's highlight of magr (M8)
+            // mhitu
             let who = monnam_cap(&self.monster_view(magr), self.locale);
-            say(events, &Messages::body_shrivels(&who, self.locale));
+            self.say_of(events, magr, &Messages::body_shrivels(&who, self.locale));
             self.exercise(Attr::Con, false, events);
             if !self.fainted() {
                 let n = self.rn1(40, 40);
@@ -163,9 +163,9 @@ impl SimulationWorld {
         events: &mut Vec<GameEvent>,
     ) {
         if mdef == self.player_id && magr != self.player_id {
-            // mhitu; not modelled: pline_mon's highlight of magr (M8)
+            // mhitu
             let who = monnam_cap(&self.monster_view(magr), self.locale);
-            say(events, &Messages::fever_and_chills(&who, self.locale));
+            self.say_of(events, magr, &Messages::fever_and_chills(&who, self.locale));
             let _ = self.diseasemu(magr, events);
             return; // plus the normal damage
         }

@@ -85,7 +85,7 @@ impl SimulationWorld {
     }
 
     /// C `u.uhave.questart`: the artifact of her Quest is in her pack.
-    fn has_questart(&self) -> bool {
+    pub(crate) fn has_questart(&self) -> bool {
         self.invent().into_iter().any(|o| self.is_quest_artifact(o))
     }
 
@@ -164,7 +164,8 @@ impl SimulationWorld {
 
     /// C `is_pure(talk)`: 1 for a good record and the alignment she began
     /// with, -1 for a convert, else 0.
-    // not modelled: what a wizard-mode hero is told and asked (`wizard`, M8)
+    // decided: C tells a hero in debug mode what she lacks and asks "adjust?": a tool of C's
+    // developers
     // C: quest.c is_pure
     pub(crate) fn is_pure(&self) -> i32 {
         let original = self.gods.ualignbase[A_ORIGINAL];

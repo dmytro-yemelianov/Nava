@@ -26,8 +26,8 @@ fn shop_string(rtype: u8) -> &'static str {
 }
 
 /// C `br_string2(br)`: what joins the level to the branch.
-// not modelled: "Sealed portal" of a hero expelled from the quest
-// (u.uevent.qexpelled) (M8)
+// C has a "Sealed portal" of a hero expelled from the quest (u.uevent.qexpelled), which nothing
+// in C sets: `expulsion(TRUE)` (quest.c) has no caller
 // C: dungeon.c br_string2
 fn br_string2(br: &Branch) -> OverviewWay {
     let up = br.end1_up;

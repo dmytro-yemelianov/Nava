@@ -8,6 +8,7 @@ use nethacked_arena::{ActorId, ItemId, ItemLocation};
 use nethacked_dungeon::room::rtype::*;
 use nethacked_dungeon::Room;
 use nethacked_sim::object_timers::ObjectTimerTarget;
+use nethacked_sim::options::PlayMode;
 use nethacked_sim::oracle::{level_diffs, Draw, LevelMode, LevelTrace, Mark, Reach, Seg, TapeMiss};
 use nethacked_sim::SimulationWorld;
 use nethacked_types::{Coord, Tile};
@@ -180,6 +181,7 @@ fn mkzoo_picks_c_s_room() {
         let mut all = draws(&t).expect("an uncompacted trace");
         all.retain(|d| d.site.starts_with("pick_room"));
         let n = all.len();
+        w.play_mode = PlayMode::Normal; // `@nodebug`: pick_room has `|| wizard`
         w.attach_tape(all);
         w.do_mkroom(kind.into(), &mut Vec::new());
         assert_eq!((w.tape_taken(), w.level.rooms[idx]), (n, c), "{name}");

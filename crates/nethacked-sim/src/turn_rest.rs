@@ -23,8 +23,7 @@ use crate::world::SimulationWorld;
 pub enum TurnStage {
     /// mon.c `movemon`: the monsters of its pass that have not moved, and
     /// its `somebody_can_move`.
-    // not modelled: the rest of the asking monster's own `dochug`, which
-    // runs before the answer: `mattacku` would need its frames kept (M8)
+    /// The rest of the asking monster's own turn is `attack.asker`'s.
     Monsters { left: Vec<ActorId>, can_move: bool },
     /// do_wear.c `glibr`: what has still to slide off, then `nh_timeout`.
     Slips { rest: Slips, wtcap: EncumbranceTier },
@@ -145,6 +144,15 @@ impl SimulationWorld {
         match rest.stage {
             TurnStage::Monsters { left, can_move } => {
                 self.attack.mon_moving = true;
+                if self.asker_goes_on(events) {
+                    if let Some(r) = self.monster_resume() {
+                        r.somebody_can_move = can_move;
+                    }
+                    self.turn_stops(TurnStage::Monsters { left, can_move });
+                    self.attack.mon_moving = false;
+                    self.loop_stops(TurnStage::Done, moved, rest.owed);
+                    return;
+                }
                 let can_move = self.movemon_pass(left, can_move, events);
                 self.attack.mon_moving = false;
                 return self.turn_loop(Some(can_move), moved, rest.owed, events);

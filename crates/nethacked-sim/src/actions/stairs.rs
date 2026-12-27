@@ -125,6 +125,7 @@ impl SimulationWorld {
         stored: StoredLevel,
     ) {
         self.level = stored.level;
+        self.level.visited = true;
         self.level.flags.stasis_until += self.scheduler.turn as i64; // C rest_adjust_levelflags
         self.rest_doorindex();
         self.rest_regions(self.scheduler.turn as i64 - stored.tmstamp as i64, None);

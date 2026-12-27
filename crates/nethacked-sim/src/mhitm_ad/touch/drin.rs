@@ -168,9 +168,8 @@ impl SimulationWorld {
         let vis = self.attack.vis;
         if self.attack.notonhead || !self.mdat(mdef).is_some_and(mondata::has_head) {
             if vis && self.canspotmon(&self.arena.actors[mdef]) {
-                // not modelled: pline_mon's highlight of mdef (M8)
                 let who = monnam_cap(&self.monster_view(mdef), loc);
-                say(events, &Messages::touch_fails(Some(&who), 2, loc));
+                self.say_of(events, mdef, &Messages::touch_fails(Some(&who), 2, loc));
             }
             // Not clear what to do for green slimes
             mhm.damage = 0;
