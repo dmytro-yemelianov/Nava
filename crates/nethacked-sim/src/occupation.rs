@@ -307,8 +307,6 @@ impl SimulationWorld {
     /// C `nomul(0)`: a count or a run stops (`end_running`), and the hero wakes; a
     /// helpless hero (C `multi < 0`) is left as she is. The engine's `nomul(-n)` is the
     /// hero's helplessness, set where C calls it.
-    // not modelled: `cmdq_clear` of C's queue of repeated commands, which the engine does not
-    // hold (the interface, M8)
     // C: hack.c nomul
     pub(crate) fn nomul(&mut self) {
         if self.hero_helpless() {

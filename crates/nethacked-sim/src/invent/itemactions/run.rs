@@ -1,23 +1,24 @@
 //! What the picked row of an object's menu runs (C `itemactions_pushkeys`), and what that
-//! command still asks. The command waits in the canned queue, complete but for the answer.
+//! command still asks. The command waits in its question, complete but for the answer: the
+//! queue is not saved, and the question is.
 
 use nethacked_arena::ItemId;
 use nethacked_core::ast::RingHand;
 use nethacked_core::energy::NORMAL_SPEED;
 use nethacked_core::{ActionAst, GoldUse, Reply};
-use nethacked_data::{ItemKindId as K, WandDir, WornMask};
+use nethacked_data::{ItemKindId as K, WornMask};
 
 use nethacked_i18n::{ApplyTo, ItemDeed, Messages, Stack};
-use nethacked_types::{Direction, ItemClass};
+use nethacked_types::ItemClass;
 
+mod aim;
 mod stack;
 
 use super::PURSE;
-use crate::actions::equipment::resolve_item_def;
 use crate::cmdq::{Cq, Queued};
 use crate::events::GameEvent;
 use crate::invent::{AdjustSlot, SplitAmount};
-use crate::question::{way_of, Aim, AskForm, Chosen, Getobj, Said, Then};
+use crate::question::{AskForm, Chosen, Getobj, Said, Then};
 use crate::untrap::GetobjOk;
 use crate::world::{say, SimulationWorld};
 
@@ -25,8 +26,6 @@ use crate::world::{say, SimulationWorld};
 const UNASKED: char = '\0';
 /// What C's `doorganize_core` calls a cancel.
 const ESC: char = '\u{1b}';
-/// The energy of a zap: the engine does not read it.
-const ZAP_ENERGY: u32 = 6;
 
 /// `m` before the command.
 fn requested(action: ActionAst) -> ActionAst {
@@ -34,14 +33,20 @@ fn requested(action: ActionAst) -> ActionAst {
 }
 
 impl SimulationWorld {
-    /// The answer to the menu of `obj`, or to what its command asked.
+    /// The answer to the menu of `obj`, or to what its command `action` asked.
+    // C: iactions.c itemactions; cmd.c do_repeat, whose `^A` is over when the command runs
     pub(crate) fn item_deed_answered(
         &mut self,
         obj: ItemId,
+        action: Option<ActionAst>,
         said: Said,
         events: &mut Vec<GameEvent>,
     ) {
-        if let Said::Picks(picks) = said {
+        let Some(action) = action else {
+            let Said::Picks(picks) = said else {
+                return; // the menu was left
+            };
+            self.moveloop.queue.end_doagain();
             // the menu asked the encyclopedia, which draws for a tin
             let rows = self.item_deeds(obj, true);
             let picked = picks
@@ -54,9 +59,6 @@ impl SimulationWorld {
                 true => self.run_gold_deed(deed),
                 false => self.run_item_deed(obj, deed, events),
             };
-        }
-        let Some(action) = self.cmdq_pop_action() else {
-            return; // the menu was left
         };
         match action {
             ActionAst::Quiver(_) | ActionAst::QuiverCount { .. } => {
@@ -73,45 +75,14 @@ impl SimulationWorld {
         }
     }
 
-    fn queue_action(&mut self, action: ActionAst) {
+    pub(super) fn queue_action(&mut self, action: ActionAst) {
         self.cmdq_add(Cq::Canned, Queued::Action(action));
     }
 
-    /// `action` waits for the answer of the question.
-    fn queue_asking(&mut self, obj: ItemId, action: ActionAst, prompt: String, form: AskForm) {
-        self.queue_action(action);
-        self.ask(prompt, form, Then::ItemActions { obj });
-    }
-
-    /// `action` waits for its way.
-    fn queue_aiming(&mut self, action: ActionAst) {
-        self.queue_action(action);
-        let prompt = Messages::in_what_direction(self.locale).to_string();
-        self.ask_aim(prompt, None, Aim::Queued);
-    }
-
-    /// `getdir`'s answer for the waiting command.
-    // C: part of `throw_obj` (dothrow.c); part of `dozap` (zap.c)
-    pub(crate) fn queued_aim(&mut self, reply: Reply) {
-        let dir = match reply {
-            Reply::Text(key) => way_of(&key),
-            _ => None,
-        };
-        let action = match (self.cmdq_pop_action(), dir) {
-            (Some(ActionAst::ZapSelectedWand { .. }), None) => ActionAst::CancelZapSelection,
-            (_, None) | (None, _) => return,
-            (Some(mut action), Some(way)) => {
-                match &mut action {
-                    ActionAst::Throw { dir, .. } | ActionAst::Gold(GoldUse::Throw { dir, .. }) => {
-                        *dir = Some(way)
-                    }
-                    ActionAst::Fire(dir) | ActionAst::ZapSelectedWand { dir, .. } => *dir = way,
-                    _ => {}
-                }
-                action
-            }
-        };
-        self.queue_action(action);
+    /// `action` waits in the question for its answer.
+    fn ask_for(&mut self, obj: ItemId, action: ActionAst, prompt: String, form: AskForm) {
+        let action = Some(action);
+        self.ask(prompt, form, Then::ItemActions { obj, action });
     }
 
     /// What `getlin` or a `yn` of one key gave the waiting command.
@@ -146,7 +117,7 @@ impl SimulationWorld {
     fn ask_ring_hand(&mut self, obj: ItemId, action: ActionAst) {
         let (ring, finger) = self.ring_finger();
         let prompt = Messages::which_ring_finger(ring, finger, self.locale);
-        self.queue_asking(obj, action, prompt, AskForm::Line);
+        self.ask_for(obj, action, prompt, AskForm::Line);
     }
 
     /// The commands of the gold.
@@ -163,7 +134,7 @@ impl SimulationWorld {
             }),
             ItemDeed::Throw { .. } => {
                 let (count, dir) = (None, None);
-                self.queue_aiming(gold(GoldUse::Throw { count, dir }));
+                self.ask_way(gold(GoldUse::Throw { count, dir }));
             }
             // getobj's wield_ok leaves coins out: nothing is wielded
             _ => {}
@@ -269,7 +240,7 @@ impl SimulationWorld {
             Ok(prompt) => {
                 let name = String::new();
                 let action = ActionAst::NameItem { item, name };
-                self.queue_asking(obj, action, prompt, AskForm::Line);
+                self.ask_for(obj, action, prompt, AskForm::Line);
             }
         }
     }
@@ -279,7 +250,7 @@ impl SimulationWorld {
         let name = String::new();
         let action = ActionAst::CallType { item, name };
         match self.docall_prompt(obj) {
-            Some(prompt) => self.queue_asking(obj, action, prompt, AskForm::Line),
+            Some(prompt) => self.ask_for(obj, action, prompt, AskForm::Line),
             None => self.queue_action(action),
         }
     }
@@ -292,57 +263,18 @@ impl SimulationWorld {
         let prompt = self.engrave_prompt(Some(obj));
         let text = String::new();
         let action = ActionAst::EngraveWith { item_index, text };
-        self.queue_asking(obj, action, prompt, AskForm::Line);
+        self.ask_for(obj, action, prompt, AskForm::Line);
     }
 
-    // not modelled: fire-assist runs before the direction is asked, here after it (M8)
-    // C: dothrow.c dofire
-    fn fire_deed(&mut self, events: &mut Vec<GameEvent>) {
-        if self.ok_to_throw(events) {
-            self.queue_aiming(ActionAst::Fire(Direction::None));
-        }
-    }
-
-    // C: dothrow.c dothrow
-    fn throw_deed(&mut self, item: usize, events: &mut Vec<GameEvent>) {
-        if self.ok_to_throw(events) {
-            self.queue_aiming(ActionAst::Throw {
-                item,
-                count: None,
-                shotlimit: None,
-                dir: None,
-            });
-        }
-    }
-
-    // C: zap.c dozap
-    fn zap_deed(&mut self, obj: ItemId, idx: usize, events: &mut Vec<GameEvent>) {
-        if self.check_capacity(events) {
-            return;
-        }
-        let def = resolve_item_def(&self.arena.items[obj], &self.ruleset);
-        let nodir = def.is_some_and(|d| self.wand_oc_dir(d) == Some(WandDir::NoDir));
-        let action = ActionAst::ZapSelectedWand {
-            item_index: idx as u32,
-            expected_item: None,
-            dir: Direction::East,
-            energy: ZAP_ENERGY,
-        };
-        match nodir {
-            true => self.queue_action(action),
-            false => self.queue_aiming(action),
-        }
-    }
-
-    // C: do_wear.c doputon, accessory_or_armor_on
+    /// C queues `W` for what `P` puts on: its tests come before a finger is asked for.
+    // C: iactions.c itemactions_pushkeys (IA_WEAR_OBJ); do_wear.c dowear, accessory_or_armor_on
     fn puton_item(&mut self, obj: ItemId, item: usize) {
-        let action = ActionAst::PutOn { item, hand: None };
         let ring =
             self.oclass(obj) == Some(ItemClass::Ring) || self.otyp(obj) == Some(K::MEAT_RING);
         let free = self.worn.uleft.is_none() && self.worn.uright.is_none();
-        match ring && free && self.form_wears_rings() {
-            true => self.ask_ring_hand(obj, action),
-            false => self.queue_action(action),
+        match ring && free && self.form_wears_rings() && !self.form_wears_no_armor() {
+            true => self.ask_ring_hand(obj, ActionAst::PutOn { item, hand: None }),
+            false => self.queue_action(ActionAst::Wear(item)),
         }
     }
 
@@ -379,7 +311,7 @@ impl SimulationWorld {
             to: UNASKED,
             count,
         };
-        self.queue_asking(obj, action, prompt, AskForm::Line);
+        self.ask_for(obj, action, prompt, AskForm::Line);
     }
 
     /// How many of the stack go, once `amount` is typed.
@@ -395,7 +327,7 @@ impl SimulationWorld {
                     to: UNASKED,
                     count: Some(0), // the amount itself is asked
                 };
-                self.queue_asking(obj, action, prompt, AskForm::Line);
+                self.ask_for(obj, action, prompt, AskForm::Line);
             }
         }
     }
@@ -430,7 +362,10 @@ impl SimulationWorld {
             say(events, Messages::select_an_inventory_slot(self.locale));
             return self.ask_slot(obj, count);
         }
-        self.queue_action(ActionAst::Adjust { from, to, count });
+        match count {
+            Some(n) => self.adjust_part(obj, n, to, events),
+            None => self.queue_action(ActionAst::Adjust { from, to, count }),
+        }
     }
 
     /// What goes into the potion `obj`?
@@ -442,7 +377,7 @@ impl SimulationWorld {
             item_index: None,
             potion: Some(idx),
         };
-        self.queue_asking(obj, action, prompt, AskForm::Line);
+        self.ask_for(obj, action, prompt, AskForm::Line);
     }
 
     fn dip_word(&self, potion: ItemId) -> String {

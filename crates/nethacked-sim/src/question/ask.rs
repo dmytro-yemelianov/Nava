@@ -4,7 +4,7 @@
 //! `paranoid_ynq` and `paranoid_query` stand on it (`word.rs`).
 
 use nethacked_arena::ItemId;
-use nethacked_core::Reply;
+use nethacked_core::{ActionAst, Reply};
 use nethacked_types::Coord;
 use serde::{Deserialize, Serialize};
 
@@ -12,7 +12,7 @@ use super::debug::DebugAsk;
 use super::{PendingQuestion, QuestionKind, QuestionRow, QuestionView};
 use crate::actions::DropRest;
 use crate::cmd_menu::MenuCmd;
-use crate::cmdq::Canned;
+use crate::cmdq::{Behind, Canned};
 use crate::end::{EndHow, Killer};
 use crate::events::GameEvent;
 use crate::menus::{MenuObj, Pick};
@@ -42,8 +42,12 @@ pub enum AskForm {
 pub enum Then {
     /// apply.c `do_break_wand`.
     BreakWand { wand: ItemId },
-    /// The object of a queued command.
-    CannedObject(#[serde(with = "canned")] Canned),
+    /// The object of a queued command, with what the queue has behind it.
+    CannedObject {
+        #[serde(with = "canned")]
+        cmd: Canned,
+        behind: Option<Behind>,
+    },
     /// `O`: the menu of the options, with the names of its rows.
     Options { names: Vec<String> },
     /// `O`: the new value of a compound option.
@@ -59,8 +63,11 @@ pub enum Then {
         obj: ItemId,
         drops: Option<DropRest>,
     },
-    /// The menu of what can be done with `obj` (I2).
-    ItemActions { obj: ItemId },
+    /// The menu of what can be done with `obj` (I2), or what `action`, picked there, asks.
+    ItemActions {
+        obj: ItemId,
+        action: Option<ActionAst>,
+    },
     /// `/`: its menu, with the letter and the group accelerator of each row.
     LookMenu { picks: Vec<(char, Option<char>)> },
     /// `/`: the object of the pack to look up.
@@ -99,12 +106,13 @@ pub enum Then {
     Debug(DebugAsk),
 }
 
-/// The queue is never saved; a question that holds one of its commands is.
+/// The queue is never saved; a question that holds one of its commands is, with what that
+/// command still takes from the queue.
 mod canned {
     use super::Canned;
     use serde::{Deserialize, Deserializer, Serialize, Serializer};
 
-    const ALL: [Canned; 13] = [
+    const ALL: [Canned; 12] = [
         Canned::Apply,
         Canned::Rub,
         Canned::Drop,
@@ -115,7 +123,6 @@ mod canned {
         Canned::Read,
         Canned::Quaff,
         Canned::Invoke,
-        Canned::Sacrifice,
         Canned::Throw,
         Canned::Dip,
     ];
@@ -235,7 +242,9 @@ impl SimulationWorld {
     fn resume(&mut self, then: Then, said: Said, events: &mut Vec<GameEvent>) {
         match then {
             Then::BreakWand { wand } => self.answer_break_wand(wand, said == Said::Yes, events),
-            Then::CannedObject(cmd) => self.canned_object_named(cmd, said, events),
+            Then::CannedObject { cmd, behind } => {
+                self.canned_object_named(cmd, behind, said, events);
+            }
             Then::Options { names } => self.option_picked(&names, said, events),
             Then::OptionValue { name } => self.option_typed(&name, said, events),
             Then::DropThings { items } => self.drop_picked(&items, said, events),
@@ -265,7 +274,9 @@ impl SimulationWorld {
             Then::Explore => self.explore_mode_answered(said == Said::Yes, events),
             Then::Die { how, killer } => self.die_answered(how, killer, said == Said::Yes, events),
             Then::Debug(ask) => self.debug_answered(ask, said, events),
-            Then::ItemActions { obj } => self.item_deed_answered(obj, said, events),
+            Then::ItemActions { obj, action } => {
+                self.item_deed_answered(obj, action, said, events);
+            }
         }
     }
 

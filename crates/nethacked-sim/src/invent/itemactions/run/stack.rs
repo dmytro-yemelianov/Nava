@@ -31,7 +31,7 @@ impl SimulationWorld {
                 (Messages::instead_question(stack, plural, loc), whole)
             }
         };
-        self.queue_asking(obj, action, prompt, AskForm::YesNoQuit);
+        self.ask_for(obj, action, prompt, AskForm::YesNoQuit);
     }
 
     // C: part of `doquiver_core` and `dowield` (wield.c)
@@ -60,6 +60,6 @@ impl SimulationWorld {
             }
         };
         let prompt = Messages::all_instead(stack, self.locale).to_string();
-        self.queue_asking(obj, whole, prompt, AskForm::YesNoQuit);
+        self.ask_for(obj, whole, prompt, AskForm::YesNoQuit);
     }
 }
