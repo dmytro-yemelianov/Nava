@@ -1,0 +1,16 @@
+; en-lava: lava: she burns
+@end
+@state
+@cap 800
+@want burn
+@nowizard
+@magic
+setup
+probe
+log on
+key .
+yn-default y
+key m
+key l
+repeat 4 key .
+repeat 40 key \s

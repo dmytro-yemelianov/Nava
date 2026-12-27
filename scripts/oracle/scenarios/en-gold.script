@@ -1,0 +1,16 @@
+; en-gold: she dies with gold outside a shop
+@end
+@state
+@cap 800
+@want 500 pieces of gold
+@nowizard
+@magic
+setup
+probe
+log on
+key .
+yn-default y
+key z
+yn $
+yn .
+repeat 40 key \s

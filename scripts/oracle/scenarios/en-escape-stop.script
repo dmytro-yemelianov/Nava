@@ -1,0 +1,17 @@
+; en-escape-stop: q at the first question: the valuables are not listed
+@end
+@state
+@cap 800
+@want escaped
+@nowizard
+@magic
+@pet dog
+@retry 3
+setup
+probe
+log on
+key .
+yn-default y
+key <
+yn y
+repeat 40 key \s

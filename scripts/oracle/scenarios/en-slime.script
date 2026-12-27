@@ -1,0 +1,16 @@
+; en-slime: green slime turns her; a slime keeps her things
+@end
+@state
+@cap 800
+@want You turn into a green slime
+@nowizard
+@magic
+setup
+probe
+log on
+key .
+yn-default y
+key e
+yn $
+keys hlhlhlhlhlhlhlhlhlhlhlhlhlhlhlhl
+repeat 40 key \s

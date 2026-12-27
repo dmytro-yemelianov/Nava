@@ -1,0 +1,17 @@
+; en-no-tombstone: no tombstone
+@end
+@state
+@cap 800
+@want You die
+@nowizard
+@magic
+@options !tombstone
+setup
+probe
+log on
+key .
+yn-default y
+key z
+yn $
+yn .
+repeat 40 key \s

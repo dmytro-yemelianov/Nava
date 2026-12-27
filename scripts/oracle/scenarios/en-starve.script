@@ -1,0 +1,15 @@
+; en-starve: she starves
+@end
+@state
+@cap 800
+@want (starvation|starved)
+@nowizard
+@magic
+setup
+set hunger -400
+probe
+log on
+key .
+yn-default y
+repeat 30 key .
+repeat 40 key \s
