@@ -81,7 +81,7 @@ pub use chest_trap::{ChestLine, GasLook, LuckyTrap};
 pub use create::Near;
 pub use damage::{Element, Erosion, Holder, OnFire};
 pub use death::{Burst, BurstSound, DoorSmash, GolemEnd, Growth};
-pub(crate) use dig::dig_killer_uk;
+pub(crate) use dig::{dig_killer_uk, surface_nom_uk};
 pub use dig::{next_boulder, BarSound, BoulderPlug, GateStr, Muffled, PastBoulder};
 pub use dig::{
     AdjPit, ChewDone, ChewTarget, DigDone, DigFail, DigTarget, Fumble, GraveFind, Swing,

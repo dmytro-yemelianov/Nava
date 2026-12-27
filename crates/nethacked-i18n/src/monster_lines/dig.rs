@@ -21,7 +21,7 @@ pub use pick::{DigDone, DigTarget, Fumble, Swing};
 pub use push::{next_boulder, BoulderPlug, PastBoulder};
 
 /// The nominative of a name of C's `surface()`.
-pub(super) fn surface_nom_uk(surface: &str) -> &'static str {
+pub(crate) fn surface_nom_uk(surface: &str) -> &'static str {
     match surface {
         "water" => "вода",
         "bottom" => "дно",
