@@ -3,7 +3,9 @@
 use nethacked_i18n::{Locale, Messages};
 use nethacked_types::Coord;
 
-use super::keys::PICK_KEYS;
+use super::keys::{cursor_moved, PICK_KEYS};
+use super::setup::drawn;
+use crate::SimulationWorld;
 
 /// The key of a cursor that picks its square.
 pub(super) fn pick_key(line: &str) -> Option<&str> {
@@ -18,10 +20,28 @@ pub(super) fn place_of(answer: &str) -> Option<Coord> {
     Coord::new(number()?, number()?)
 }
 
-/// Whether the group is `/` or `;`, which ask for a square with a cursor.
+/// C describes each square the cursor passes (`autodescribe`), which makes an object beside her
+/// seen. A cursor of the engine's frontends changes nothing.
+// C: getpos.c auto_describe; pager.c object_from_map
+pub(super) fn describe_passed(w: &mut SimulationWorld, from: Coord, keys: &[String]) {
+    drawn(w);
+    for n in 1..keys.len() {
+        let at = cursor_moved(from, &keys[..n]).and_then(|at| place_of(&at));
+        let Some(at) = at.filter(|at| at.is_adjacent(w.hero_coord())) else {
+            continue;
+        };
+        if w.m_at(at).is_none() {
+            w.look_at_object(at);
+        }
+    }
+}
+
+/// Whether the group is `/`, `;` or `#lookaround`, which read the map.
 // C: pager.c do_look
 pub(super) fn looks(group: &[String]) -> bool {
-    group.iter().any(|g| g == "key /" || g == "key ;")
+    group
+        .iter()
+        .any(|g| ["key /", "key ;", "ext lookaround"].contains(&g.as_str()))
 }
 
 /// Whether the line is the question of `/` and `;`.

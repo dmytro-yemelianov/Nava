@@ -123,6 +123,7 @@ impl SimulationWorld {
     // C: allmain.c moveloop_preamble; save.c dosave0
     pub fn start_session(&mut self, now: i64) -> Vec<GameEvent> {
         let mut events = Vec::new();
+        self.look_around_first(&mut events);
         if self.clock.full_moon() {
             self.change_luck(-1);
         }

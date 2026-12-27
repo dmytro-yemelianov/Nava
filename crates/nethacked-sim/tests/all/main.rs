@@ -3,6 +3,7 @@
 
 #![allow(clippy::duplicate_mod)] // each module takes the shared files of support/ by its own `#[path]`
 
+mod a11y_tests;
 mod accessory_tests;
 mod actor_identity_tests;
 mod actor_sex_tests;

@@ -18,15 +18,6 @@ use crate::sight::UTrapType;
 use crate::world::{say, SimulationWorld};
 use nethacked_types::{Coord, DamageType, Tile, COLNO, MAXULEV, ROWNO};
 
-/// C `struct tin_info` (context.h:39-43); C's `o_id` finds the tin again
-/// after a save, the id here survives one.
-#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
-pub struct TinInfo {
-    pub tin: Option<nethacked_arena::ItemId>,
-    pub usedtime: i32,
-    pub reqtime: i32,
-}
-
 /// C `struct engrave_info` (context.h:77-85).
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
 pub struct EngraveInfo {
@@ -71,7 +62,7 @@ pub struct MoveLoop {
     /// C `svc.context.victual`: the meal under way or left off.
     pub victual: crate::eat::Victual,
     /// C `svc.context.tin`: the tin being opened.
-    pub tin: TinInfo,
+    pub tin: crate::eat::TinInfo,
     /// C `svc.context.engraving`: the writing under way.
     pub engraving: EngraveInfo,
     /// C `ga.afternmv` when it is none of the armor's, `unfaint` and the
@@ -81,6 +72,12 @@ pub struct MoveLoop {
     pub turn_rest: Option<crate::turn_rest::TurnRest>,
     /// The rest of a prayer while a question asked in it waits.
     pub prayer_rest: Option<crate::turn_rest::PrayerRest>,
+    /// The game is new, and its player not yet welcomed.
+    #[serde(skip)]
+    pub new_game: bool,
+    /// The map as `mention_map` last told of it.
+    #[serde(skip)]
+    pub map_told: Option<crate::a11y::MapTold>,
     /// A question of the hero's own command waited when the turn began: it
     /// does not stop the turn.
     #[serde(skip)]

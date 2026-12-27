@@ -18,7 +18,7 @@ use crate::mgear::NEED_AXE;
 use crate::mon_types::MonSquare;
 use crate::props::effects::dist2;
 use crate::throw::closed_door;
-use crate::world::{say, SimulationWorld};
+use crate::world::SimulationWorld;
 
 /// C `enum wpn_chk_flags` (monst.h): `weapon_check` for one that digs.
 const NEED_PICK_AXE: u8 = 4;
@@ -33,7 +33,8 @@ impl SimulationWorld {
             return false;
         }
         let who = monnam_cap(&self.monster_view(mon), self.locale);
-        say(events, &Messages::cannot_escape_from_you(&who, self.locale));
+        let line = Messages::cannot_escape_from_you(&who, self.locale);
+        self.say_of(events, mon, &line);
         true
     }
 

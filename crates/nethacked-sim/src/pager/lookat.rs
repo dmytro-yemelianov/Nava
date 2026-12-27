@@ -12,7 +12,7 @@ use nethacked_data::symbols::cmap::*;
 use nethacked_data::symbols::MAP_SYMS;
 use nethacked_dungeon::Posed;
 use nethacked_i18n::{t_explain, Messages};
-use nethacked_types::{Coord, Locale};
+use nethacked_types::{Coord, Locale, Tile};
 
 use super::describe::{Detail, Explained};
 use super::terrain::altar;
@@ -21,13 +21,19 @@ use crate::uhitm::Shown;
 use crate::world::SimulationWorld;
 
 /// What was said of a square or a symbol, and what is to be looked up of it.
-pub(super) struct Described {
+pub(crate) struct Described {
     pub(super) line: String,
+    /// The one thing it is, else the first that it can be (C `firstmatch`).
+    pub(crate) first: String,
     /// The one thing it is, in English: the encyclopedia's key.
     pub(super) one: Option<String>,
     /// An orc stands there as itself, of whom a name may tell more.
     pub(super) orc: bool,
 }
+
+/// The ground on which an engraving is seen.
+// C: engrave.h spot_shows_engravings
+const SHOWS_ENGRAVINGS: [usize; 5] = [S_room, S_darkroom, S_corr, S_litcorr, S_ice];
 
 impl SimulationWorld {
     /// The line that `;` says of `c`. A look may draw and may observe an object.
@@ -47,17 +53,20 @@ impl SimulationWorld {
         let found = Explained::of(self, sym, None);
         Described {
             line: found.render(None, self.locale),
+            first: t_explain(found.first, self.locale),
             one: (found.found == 1).then(|| found.first.to_string()),
             orc: false,
         }
     }
 
     // C: pager.c do_screen_description
-    pub(super) fn describe_square(&mut self, c: Coord) -> Described {
+    pub(crate) fn describe_square(&mut self, c: Coord) -> Described {
         let screen = screen_of(self);
-        let Some(&cell) = screen.rows.get(c.y).and_then(|r| r.get(c.x)) else {
+        let cell = screen.rows.get(c.y).and_then(|r| r.get(c.x));
+        let Some(cell) = cell.map(|&cell| self.with_engraving(c, cell)) else {
             return Described {
                 line: Messages::never_heard(self.locale).into(),
+                first: String::new(),
                 one: None,
                 orc: false,
             };
@@ -67,6 +76,7 @@ impl SimulationWorld {
         if found.found <= 1 && !found.need_to_look {
             return Described {
                 line: found.render(None, self.locale),
+                first: t_explain(first, self.locale),
                 one: (found.found == 1).then(|| first.to_string()),
                 orc: false,
             };
@@ -79,11 +89,49 @@ impl SimulationWorld {
         });
         let (text, seen) = self.look_named(c, cell, first);
         let key = english.unwrap_or_else(|| text.clone());
-        let detail = (self.quoting(c, text), seen);
+        let detail = (self.quoting(c, text.clone()), seen);
         let line = found.render(Some(detail), self.locale);
         let one = Some(key).filter(|key| !key.is_empty());
         let orc = self.shows_an_orc(c);
-        Described { line, one, orc }
+        Described {
+            line,
+            first: text,
+            one,
+            orc,
+        }
+    }
+
+    /// The symbol (`S_engroom`, `S_engrcorr`) of the engraving that C's map shows at `c`.
+    // not modelled: the map draws none, only its look tells of it (M8, `map_engraving`)
+    // C: display.h engraving_to_glyph; engrave.h spot_shows_engravings
+    pub(crate) fn shows_engraving(&self, c: Coord) -> Option<usize> {
+        if !matches!(self.glyph_at(c), Shown::Cmap(sym) if SHOWS_ENGRAVINGS.contains(&sym)) {
+            return None;
+        }
+        let saw = self.level.last_seen.get(&c)?;
+        let bare = saw.object.is_none() && saw.trap.is_none();
+        let hero = c == self.hero_coord() && self.canspotself();
+        if hero || !bare || !saw.ground.is_some_and(|g| g.engraving) {
+            return None;
+        }
+        Some(self.engraving_sym(c))
+    }
+
+    /// The symbol of an engraving at `c`, whatever covers it.
+    // C: display.h engraving_to_glyph
+    pub(super) fn engraving_sym(&self, c: Coord) -> usize {
+        match self.level.get_tile(c) {
+            Tile::Corr => S_engrcorr,
+            _ => S_engroom,
+        }
+    }
+
+    /// The cell of the map as C draws it: an engraving there has its symbol.
+    fn with_engraving(&self, c: Coord, cell: Cell) -> Cell {
+        let ground = matches!(cell.kind, CellKind::Terrain | CellKind::Remembered);
+        let sym = ground.then(|| self.shows_engraving(c)).flatten();
+        let ch = sym.map_or(cell.ch, |sym| self.cmap_glyph(sym).0);
+        Cell { ch, ..cell }
     }
 
     /// `lookat`'s name, else the first match; ice and barred stairs say more.
@@ -132,6 +180,9 @@ impl SimulationWorld {
             }
         }
         let text = match cell.kind {
+            CellKind::Terrain | CellKind::Remembered if self.shows_engraving(c).is_some() => {
+                t_explain("engraving", self.locale)
+            }
             CellKind::Hero => return (self.self_look(), String::new()),
             // the interior of an engulfer is `lookat_creature`'s; a ray is never in the map
             CellKind::Monster | CellKind::Warning | CellKind::Swallow | CellKind::Zap => {

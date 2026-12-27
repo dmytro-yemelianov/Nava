@@ -25,6 +25,7 @@ mod checkfile;
 pub use checkfile::InfoStep;
 mod describe;
 mod idtrap;
+mod in_sight;
 mod look;
 mod lookat;
 pub(crate) mod monster;

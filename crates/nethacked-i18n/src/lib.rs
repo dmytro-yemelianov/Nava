@@ -131,7 +131,7 @@ pub use monster_lines::{SitLine, ThroneLine}; // sitting (F2)
 pub use nethacked_types::Locale;
 use nethacked_types::{Alignment, BranchId};
 pub use objnam::WornPhrase;
-pub use pager::StuckIn;
+pub use pager::{InSight, RoomKnown, StuckIn};
 pub use weapon_prompts::Stack;
 pub use weapons::{
     BlowVerb, BodyBlow, BreakLine, EmptyHands, GoldThanks, Grip, GulpLine, SilverRings, Slipping,

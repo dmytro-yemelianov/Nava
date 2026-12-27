@@ -4,6 +4,7 @@
 use nethacked_data::{props::Prop, MonsterSpeciesId};
 
 use nethacked_core::NORMAL_SPEED;
+use nethacked_types::Coord;
 
 use super::super::deeds;
 use super::super::{Trace, TraceEvent};
@@ -25,6 +26,22 @@ pub(super) fn looked(world: &SimulationWorld) -> SimulationWorld {
 pub(super) fn drawn(w: &mut SimulationWorld) {
     w.vision_recalc();
     w.update_memory();
+}
+
+/// The ground of the squares she has seen (`seenv`) and does not see now, as it is.
+// C: rm.h struct rm seenv
+pub(super) fn remember_seen(w: &mut SimulationWorld, seen: &[(Coord, u8)]) {
+    for &(at, seenv) in seen {
+        if w.remembered_glyph(at).is_none() {
+            w.level.set_seenv(at, seenv);
+            let mut saw = w.sight_of(at, None, None);
+            // a script made the engraving there after she saw the square
+            saw.ground.iter_mut().for_each(|g| g.engraving = false);
+            w.level.last_seen.insert(at, saw);
+            let glyph = w.terrain_glyph(at);
+            w.level.remember(at, glyph, None);
+        }
+    }
 }
 
 /// No line of a trace names `go.oldcap`: `polymon` has told a

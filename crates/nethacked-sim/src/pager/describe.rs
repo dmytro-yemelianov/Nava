@@ -340,7 +340,7 @@ impl Explained {
 }
 
 /// C `is_cmap_trap`.
-fn is_trap(idx: usize) -> bool {
+pub(super) fn is_trap(idx: usize) -> bool {
     (S_arrow_trap..=S_trapped_chest).contains(&idx)
 }
 

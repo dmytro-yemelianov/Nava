@@ -115,6 +115,7 @@ pub(super) fn asked_replies(group: &[String]) -> Vec<String> {
             "key +",
             "ext wizcast",
             "key ?",
+            "key /",
             "ext herecmdmenu",
             "ext therecmdmenu",
             "ext terrain",

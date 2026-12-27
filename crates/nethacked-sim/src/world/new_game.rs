@@ -158,6 +158,7 @@ impl SimulationWorld {
         self.u_init_skills_discoveries();
         self.newgame_end();
         self.chronicle_of_a_new_game(); // C welcome, allmain.c:918
+        self.moveloop.new_game = true;
         self.moveloop_preamble();
     }
 

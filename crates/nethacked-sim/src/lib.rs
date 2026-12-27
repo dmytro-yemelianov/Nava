@@ -1,5 +1,6 @@
 //! Complete, deterministic simulation engine for NetHackED.
 
+mod a11y;
 pub mod actions;
 mod ad_effects;
 mod afflict;
@@ -32,6 +33,7 @@ mod exercise;
 mod experience;
 mod explode;
 pub mod fmon;
+mod getpos;
 pub mod glow;
 mod grave;
 pub mod helpless;
@@ -47,6 +49,7 @@ mod kick;
 mod killer;
 mod leash;
 mod listen;
+mod lookaround;
 mod lregion;
 mod luck;
 pub mod makemon;

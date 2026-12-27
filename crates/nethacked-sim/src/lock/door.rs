@@ -158,7 +158,7 @@ impl SimulationWorld {
         // C compares the whole doormask: with a trap it is "locked"
         let locked = trapped || state == DoorState::Locked;
         let named = if locked { DoorState::Locked } else { state };
-        say(events, Messages::this_door(named, loc));
+        self.say_at(events, at, Messages::this_door(named, loc));
         match self.autokey(true).filter(|_| locked) {
             Some(tool) => self.pick_lock(tool, at, None, events) != DID_NOTHING,
             None => res,
@@ -192,7 +192,7 @@ impl SimulationWorld {
     fn pull_door(&mut self, at: Coord, trapped: bool, events: &mut Vec<GameEvent>) {
         if (self.rnl(20) as i32) >= self.door_pull_strength() {
             self.exercise(Attr::Str, true, events);
-            say(events, Messages::door_resists(self.locale));
+            self.say_at(events, at, Messages::door_resists(self.locale));
             return;
         }
         events.push(GameEvent::DoorToggled {

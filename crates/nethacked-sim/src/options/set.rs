@@ -267,8 +267,7 @@ fn truth(value: &str) -> Option<bool> {
 }
 
 // not modelled: what a change does besides: `reassign` with fixinv off (I1),
-// `iflags.prev_decor` of mention_decor (P1), `update_rest_on_space` (W1),
-// `a11y.msg_loc` of accessiblemsg (L2)
+// `iflags.prev_decor` of mention_decor (P1), `update_rest_on_space` (W1)
 // C: options.c optfn_boolean
 fn set_boolean(store: &mut Store, change: Change, out: &mut SetOutcome) -> bool {
     let name = change.info.name;

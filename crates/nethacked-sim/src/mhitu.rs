@@ -17,7 +17,7 @@ use crate::mdeath::XKILL_NOMSG;
 use crate::mon_types::{MAttk, MmFlags};
 use crate::monmove::lined::cvt_adtyp_to_mseenres;
 use crate::monmove::resist::dmgtype;
-use crate::world::{say, SimulationWorld};
+use crate::world::SimulationWorld;
 
 mod explmu;
 mod found_out;
@@ -145,7 +145,7 @@ impl SimulationWorld {
         rec.hp = u32::try_from(mhp.max(0)).unwrap_or(u32::MAX);
         if mhp <= 0 {
             let view = self.monster_view(mon);
-            say(events, &Messages::monster_dies(&view, self.locale));
+            self.say_of(events, mon, &Messages::monster_dies(&view, self.locale));
             self.xkilled(mon, XKILL_NOMSG, events);
             if !self.deadmonster(mon) {
                 return MAttk::HIT;

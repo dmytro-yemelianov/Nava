@@ -1,6 +1,9 @@
 //! Texts of the far look at an object (C `pager.c` `look_at_object`).
 
+mod in_sight;
 mod look;
+
+pub use in_sight::{InSight, RoomKnown};
 
 use nethacked_types::Locale;
 

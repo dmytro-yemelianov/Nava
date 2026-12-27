@@ -32,10 +32,10 @@ use keys::{
     answers_after, asked_replies, cursor_moved, cursor_reply, group_action, is_answer, is_prefix,
     is_setup, picked, travel_action, travel_picking, Command,
 };
-use look_keys::{asks_where_to_look, looks, pick_key, place_of};
+use look_keys::{asks_where_to_look, describe_passed, looks, pick_key, place_of};
 use pages::{compared, shows_a_page, shows_a_passage, ATTRIBUTES};
 use play::play;
-use setup::{drawn, ends_at_die, looked, set_up, told_of_her_load};
+use setup::{drawn, ends_at_die, looked, remember_seen, set_up, told_of_her_load};
 
 /// The lines after which C reads the cursor's keys.
 const ASKS_A_PLACE: [fn(Locale) -> &'static str; 4] = [
@@ -201,6 +201,9 @@ impl Turns {
             let last = self.group.iter().rev().find_map(|g| place_of(g));
             let hero = { self.actual.as_ref() }.map(|w| w.hero_coord());
             let start = last.or(hero);
+            if let (Some(start), Some(w)) = (start, self.actual.as_mut()) {
+                describe_passed(w, start, &keys);
+            }
             let picked = start.and_then(|start| cursor_moved(start, &keys));
             let key = keys.iter().find_map(|k| pick_key(k));
             let reply = picked.map(|at| format!("{at} {}", key.unwrap_or(".")));
@@ -298,7 +301,7 @@ impl Turns {
         drop_object_answer(&action, &mut replies);
         self.report.played += 1;
         self.exp.end_group(); // the monsters of a new level
-        draw_for_look(&group, actual);
+        draw_for_look(&group, actual, &self.exp);
         // C's `m` prefix forces a search or a rest (iflags.menu_requested)
         let forced = !travels && group.iter().any(|g| g == "key m");
         let found = play(
@@ -327,10 +330,11 @@ impl Turns {
     }
 }
 
-/// A look needs the map that the hero has drawn, which no line of a trace tells.
-fn draw_for_look(group: &[String], w: &mut SimulationWorld) {
+/// A look needs the map that the hero has drawn: what she sees now, and the ground she has seen.
+fn draw_for_look(group: &[String], w: &mut SimulationWorld, exp: &Loader) {
     if looks(group) {
         drawn(w);
+        remember_seen(w, &exp.squares_seen());
     }
 }
 
