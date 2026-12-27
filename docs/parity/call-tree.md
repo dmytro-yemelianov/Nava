@@ -13,13 +13,13 @@ Missing calls: observable (the callee or what it calls draws, prints or asks, so
 | done | 3222 | 2829 | 393 | 10,112 | 373 | 789 |
 | M6b | 338 | 320 | 18 | 541 | 8 | 59 |
 | M6c | 72 | 69 | 3 | 79 | 1 | 28 |
-| M8 | 214 | 144 | 70 | 2,095 | 6 | 63 |
+| M8 | 214 | 144 | 70 | 2,095 | 2 | 59 |
 | ui | 1234 | 287 | 947 | 25,074 | 25 | 107 |
-| **all** | 5080 | 3649 | 1431 | 37,901 | 413 | 1046 |
+| **all** | 5080 | 3649 | 1431 | 37,901 | 409 | 1042 |
 
 ## The plan's tree (M8c)
 
-46 functions on the cards' **Ports** lines, 30 ported; 24 calls their Rust does not make and no marker excuses (4 observable, the rest silent; silent ones in italics); 10 unported functions they reach (283 C lines), 0 of them without an owner.
+46 functions on the cards' **Ports** lines, 30 ported; 16 calls their Rust does not make and no marker excuses (0 observable, the rest silent; silent ones in italics); 10 unported functions they reach (283 C lines), 0 of them without an owner.
 
 | Owner | Reached unported functions | C lines |
 |---|---:|---:|
@@ -32,7 +32,7 @@ Missing calls: observable (the callee or what it calls draws, prints or asks, so
 
 ### B1
 
-15 ports, 15 ported, 20 missing calls, 3 unported functions reached.
+15 ports, 15 ported, 12 missing calls, 3 unported functions reached.
 
 | Port | Missing calls |
 |---|---|
@@ -40,7 +40,7 @@ Missing calls: observable (the callee or what it calls draws, prints or asks, so
 | bones.c `goodfruit` | *`fruit_from_indx`* |
 | bones.c `no_bones_level` | *`In_hell`*, *`assign_level`*, *`dunlevs_in_dungeon`*, *`ledger_no`* |
 | bones.c `resetobjs` | *`artifact_exists`*, *`exist_artifact`*, *`sanitize_name`*, *`get_obj_location`* |
-| bones.c `savebones` | `drop_upon_death`, `makemon`, `mk_named_object`, `m_dowear`, *`newebones`*, *`christen_monst`*, *`ledger_no`*, *`iter_mons`*, *`give_u_to_m_resistances`*, *`m_carrying`* |
+| bones.c `savebones` | *`ledger_no`*, *`iter_mons`* |
 
 | Reached | Depth | From | C lines | Owner |
 |---|---:|---|---:|---|
@@ -208,7 +208,7 @@ Silent calls are in italics.
 | bones.c `goodfruit` | *`fruit_from_indx`* |
 | bones.c `no_bones_level` | *`In_hell`*, *`assign_level`*, *`dunlevs_in_dungeon`*, *`ledger_no`* |
 | bones.c `resetobjs` | *`artifact_exists`*, *`exist_artifact`*, *`get_obj_location`*, *`sanitize_name`* |
-| bones.c `savebones` | *`christen_monst`*, *`give_u_to_m_resistances`*, *`iter_mons`*, *`ledger_no`*, *`m_carrying`*, *`newebones`*, `drop_upon_death`, `m_dowear`, `makemon`, `mk_named_object` |
+| bones.c `savebones` | *`iter_mons`*, *`ledger_no`* |
 | botl.c `bot_via_windowport` | *`acurr`*, *`money_cnt`*, *`unconscious`*, `near_capacity` |
 | botl.c `describe_level` | *`In_quest`*, *`dunlev`*, *`on_level`* |
 | botl.c `do_statusline1` | *`acurr`* |

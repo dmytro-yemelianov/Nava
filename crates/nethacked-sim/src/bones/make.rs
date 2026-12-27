@@ -220,6 +220,12 @@ impl SimulationWorld {
         mon
     }
 
+    /// The object belongs with the monster: her corpse with her ghost.
+    // C: mkobj.c obj_attach_mid
+    fn obj_attach_mid(&mut self, obj: ItemId, mon: ActorId) {
+        self.arena.items[obj].obj.omid = Some(self.arena.actors[mon].mon.m_id);
+    }
+
     /// Her things go to what she rises as, into her statue, or to the floor under her
     /// ghost; false when no level is kept then.
     // C: part of `savebones` (bones.c)
@@ -254,10 +260,8 @@ impl SimulationWorld {
             let Some(ghost) = self.makemon_on_hero(M::GHOST, MmFlags::NONAME, ev) else {
                 return false;
             };
-            // C: mkobj.c obj_attach_mid
             if let Some(corpse) = corpse.filter(|c| self.arena.items.contains_key(*c)) {
-                let m_id = self.arena.actors[ghost].mon.m_id;
-                self.arena.items[corpse].obj.omid = Some(m_id);
+                self.obj_attach_mid(corpse, ghost);
             }
             Some(ghost)
         };
