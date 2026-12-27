@@ -24,14 +24,14 @@ pub(super) fn screen(world: &SimulationWorld, view: &BrowseView, seen: Perceptio
     screen
 }
 
-fn cells(mut of: impl FnMut(Coord) -> Cell) -> Screen {
+pub(super) fn cells(mut of: impl FnMut(Coord) -> Cell) -> Screen {
     let rows = (0..ROWNO)
         .map(|y| (0..COLNO).map(|x| of(Coord::new_unchecked(x, y))).collect())
         .collect();
     Screen { rows }
 }
 
-fn blank() -> Cell {
+pub(super) fn blank() -> Cell {
     Cell {
         ch: ' ',
         kind: CellKind::Blank,
@@ -63,12 +63,40 @@ fn trap_shown(world: &SimulationWorld, at: Coord, which: u32) -> Option<Glyph> {
     world.trap_glyph(at)
 }
 
+/// The tails of the long worms that a monster detection shows, and whether they are tame;
+/// clairvoyance (which keeps the map) shows none.
+// C: worm.c detect_wsegs; detect.c map_monst
+pub fn detected_tails(world: &SimulationWorld, view: &BrowseView) -> Vec<(Coord, bool)> {
+    let mut tails = Vec::new();
+    for &(_, id) in view.monsters.iter().filter(|_| !view.keeps_map()) {
+        let worm = world.arena.actors.get(id).filter(|m| m.mon.wormno != 0);
+        for at in worm.map_or(&[][..], |m| {
+            &world.worms.segments[usize::from(m.mon.wormno)]
+        }) {
+            let tame = worm.is_some_and(|m| m.is_tame || m.tameness > 0);
+            tails.extend((at.x != 0).then_some((*at, tame)));
+        }
+    }
+    tails
+}
+
 /// The detected objects, then the detected monsters, over whatever is there.
 fn found(world: &SimulationWorld, view: &BrowseView, screen: &mut Screen) {
     for &(at, id) in &view.objects {
         if world.arena.items.get(id).is_some() {
             screen.rows[at.y][at.x] = cell(world.map_glyph_of(id).0, CellKind::Object);
         }
+    }
+    let tail = def_glyph(
+        world
+            .ruleset
+            .monster_by_id(MonsterSpeciesId::LONG_WORM_TAIL),
+    );
+    for (at, pet) in detected_tails(world, view) {
+        screen.rows[at.y][at.x] = Cell {
+            pet,
+            ..cell(tail, CellKind::Monster)
+        };
     }
     for &(at, id) in &view.monsters {
         if let Some(m) = world.arena.actors.get(id) {

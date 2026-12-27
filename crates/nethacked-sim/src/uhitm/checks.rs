@@ -75,13 +75,15 @@ impl SimulationWorld {
         if let Some(posed) = self.remembered_pose(at) {
             return Shown::Posed(posed);
         }
-        let is_shown = |id: &ItemId| self.map_glyph_of(*id).0 == glyph;
+        // what she imagines in sight is remembered in place of the object
+        let imagined = self.hallucination() && self.level.posed.contains_key(&at);
+        let is_shown = |id: &ItemId| imagined || self.map_glyph_of(*id).0 == glyph;
         if let Some(id) = self.arena.items_at_floor(at).into_iter().find(is_shown) {
             return Shown::Object(id);
         }
         match self.trap_glyph(at) == Some(glyph) {
             true => Shown::Cmap(self.seen_trap_sym(at).unwrap_or_default()),
-            false => Shown::Cmap(self.terrain_sym(at)),
+            false => Shown::Cmap(self.darkened(at, self.terrain_sym(at))),
         }
     }
 
@@ -302,8 +304,6 @@ impl SimulationWorld {
 
     /// C `unmap_object(x, y)`: the memory of `at` forgets its object or 'I'
     /// and keeps a seen trap, else the terrain of a square seen before.
-    // not modelled: a remembered engraving (`map_engraving`), a dark room
-    // square remembered dark (M8)
     // C: display.c unmap_object
     pub(crate) fn unmap_object(&mut self, at: Coord) {
         self.level.remembered_unseen.remove(&at);
@@ -314,5 +314,6 @@ impl SimulationWorld {
         };
         self.level.remember(at, glyph, None);
         self.unmap_last_seen(at);
+        self.forget_dark_floor(at); // in sight C's callers draw it again
     }
 }

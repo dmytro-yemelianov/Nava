@@ -184,8 +184,8 @@ impl CharacterChoice {
     }
 
     /// Takes the role, race, gender and alignment off the end of her name: "Bilbo-Rog-orc".
-    // not modelled: `sysopt.genericusers`, `askname` for a name that is empty, and a login name
-    // with a dash of its own (`gp.plnamelen`), which are the start of the game's (M8)
+    // decided: `sysopt.genericusers`, `askname` for a name that is empty, and a login name with
+    // a dash of its own (`gp.plnamelen`): names of the system's users; a frontend has her name
     // C: role.c plnamesuffix
     pub fn plnamesuffix(&mut self) {
         let whole = std::mem::take(&mut self.name);

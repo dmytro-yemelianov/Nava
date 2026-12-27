@@ -308,6 +308,7 @@ impl Loader {
             f.insert("flags".into(), get("flags").into());
             f.insert("lit".into(), (get("bits") >> 1 & 1).into());
             f.insert("horizontal".into(), (get("bits") & 1).into());
+            f.insert("waslit".into(), (get("bits") >> 2 & 1).into());
             f.insert("edge".into(), (get("bits") >> 3 & 1).into());
             f.insert("roomno".into(), get("roomno").into());
             f.insert("seenv".into(), get("seenv").into());

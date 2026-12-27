@@ -11,10 +11,12 @@ use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::Mutex;
 
 use nethacked_agent::{messages_for, AgentSession, Answer, Command, PromptKind, Reply};
+use nethacked_arena::{ItemLocation, ObjState};
+use nethacked_data::{create_item_record, ItemKindId};
 use nethacked_i18n::Messages;
 use nethacked_sim::oracle::{self, DiffKind, Trace, TraceEvent, TurnReport};
-use nethacked_sim::SimulationWorld;
-use nethacked_types::Locale;
+use nethacked_sim::{Buc, SimulationWorld};
+use nethacked_types::{Coord, Locale};
 
 const ROOT: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/../../tests/oracle");
 
@@ -200,14 +202,38 @@ fn outcome(report: &TurnReport) -> String {
     format!("whole\t{}", report.agreed)
 }
 
+/// The trace does not tell what lies under the floor: the object of the scenario
+/// (scripts/oracle/scenarios/me-buried.lua), with the id C gave it.
+fn bury_its_dagger(w: &mut SimulationWorld) {
+    let place = ItemLocation::Buried(Coord::new_unchecked(11, 5));
+    let mut dagger = create_item_record(ItemKindId::DAGGER, place, Buc::Uncursed);
+    dagger.obj = ObjState {
+        o_id: 65,
+        age: 1,
+        known: false,
+        dknown: false,
+        bknown: false,
+        rknown: false,
+        cknown: false,
+        lknown: false,
+        ..Default::default()
+    };
+    w.arena.spawn_item(dagger);
+}
+
 fn replay(name: &str) -> String {
     let t = load(name);
     let bones = t.header.get("bones-from").map(|source| load(source));
     let ending = |w: &mut SimulationWorld, told: &[String], events: &[TraceEvent]| {
         end_of_game(&t, w, told, events)
     };
-    let report =
-        oracle::replay_turns_ending(&t, |w| oracle::ready_end(w, &t, bones.as_ref()), &ending);
+    let prepare = |w: &mut SimulationWorld| {
+        oracle::ready_end(w, &t, bones.as_ref());
+        if name == "me-buried" {
+            bury_its_dagger(w);
+        }
+    };
+    let report = oracle::replay_turns_ending(&t, prepare, &ending);
     if std::env::var_os("SHOW_END_REPLAY").is_some() {
         println!("{name}: {}", report.summary());
     }

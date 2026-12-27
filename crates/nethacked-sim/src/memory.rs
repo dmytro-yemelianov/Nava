@@ -10,6 +10,7 @@
 
 mod imagined;
 mod last_seen;
+mod light;
 mod seen_state;
 mod symset;
 
@@ -18,7 +19,7 @@ use std::collections::{HashMap, HashSet};
 use nethacked_arena::{ActorId, ItemId, ItemRecord, MApType, MonState};
 use nethacked_data::symbols::{cmap::*, MAP_SYMS};
 use nethacked_data::{monster_color, ItemKindId as K, MonsterSpeciesId, ObjIdx, NO_COLOR};
-use nethacked_dungeon::Posed;
+use nethacked_dungeon::{Posed, SeenShape};
 use nethacked_types::{Coord, DbUnder, DoorState, ItemClass, Tile, TrapType};
 
 use crate::actions::equipment::resolve_item_def;
@@ -39,6 +40,30 @@ pub(crate) fn is_near(here: Coord, at: Coord, xray: i32) -> bool {
     dx * dx + dy * dy <= neardist
 }
 
+/// C `FIRST_REAL_GEM` to `LAST_GLASS_GEM`, and `FIRST_SPELL` to `LAST_SPELL` (objects.h).
+fn is_gem_or_spell(otyp: ObjIdx) -> bool {
+    let hidden = [
+        (K::DILITHIUM_CRYSTAL, K::WORTHLESS_VIOLET_GLASS),
+        (K::SPE_DIG, K::SPE_BLANK_PAPER),
+    ];
+    let within = |(first, last): (K, K)| (first.obj_index()..=last.obj_index()).contains(&otyp);
+    hidden.into_iter().any(within)
+}
+
+/// The type of the object that the map shows for a mimic's `mappearance`: its fake object has
+/// no class, so a gem or a spellbook, which C takes for the generic object of its class, is the
+/// strange object. A potion is asked for by the class and stays.
+// C: display.c display_monster (`obj = cg.zeroobj`); display.h obj_is_generic
+pub(crate) fn played_otyp(mappearance: u32) -> u32 {
+    let idx = u16::try_from(mappearance)
+        .ok()
+        .and_then(ObjIdx::from_c_otyp);
+    match idx.is_some_and(is_gem_or_spell) {
+        true => 0, // STRANGE_OBJECT
+        false => mappearance,
+    }
+}
+
 /// The glyph of what `m` poses as: a corpse's and a statue's tell the species, a tengu's when
 /// it has none.
 // C: display.c display_monster; display.h obj_to_glyph
@@ -50,6 +75,7 @@ pub(crate) fn posed_as(m: &MonState) -> Option<Posed> {
             let of = |kind: K| otyp == u32::from(kind.obj_index().c_otyp());
             let body = of(K::CORPSE) || of(K::STATUE);
             let corpsenm = body.then(|| m.mcorpsenm.unwrap_or(MonsterSpeciesId::TENGU.0.into()));
+            let otyp = played_otyp(otyp);
             Some(Posed::Object { otyp, corpsenm })
         }
         MApType::Monster | MApType::Nothing => None,
@@ -81,6 +107,10 @@ impl SimulationWorld {
         }
         self.specify_near_generics(&seen);
         let piles = self.floor_piles();
+        self.remember_light();
+        for (at, ep) in &mut self.level.engravings {
+            ep.erevealed |= seen.contains(at); // even when covered
+        }
         let recalculated = self.sees_from_vision();
         for &c in &seen {
             if self.shown_region(c).is_some() {
@@ -108,6 +138,7 @@ impl SimulationWorld {
         if !self.cansee(here) && !self.plight.uswallow && !self.plight.uinwater {
             self.feel_location(here, &mut Vec::new());
         }
+        self.rogue_floor_darkens();
         self.imagine_the_map(&seen, &spotted);
     }
 
@@ -134,8 +165,6 @@ impl SimulationWorld {
     /// symbol, or an object (the strange object `]`, `objects[0]` of colour
     /// 0, for `otyp` 0). `None` for a monster that poses as none, or as a
     /// monster (`disguise_monster_glyph` has that one).
-    // not modelled: the generic look of a potion far away and the colour of
-    // a corpse's species (display.c map_object, obj_to_glyph)
     // C: display.c display_monster
     pub fn disguise_glyph(&self, mon: ActorId) -> Option<(char, u8)> {
         let m = &self.arena.actors[mon].mon;
@@ -144,8 +173,25 @@ impl SimulationWorld {
             MApType::Furniture => MAP_SYMS
                 .get(look as usize)
                 .map(|_| self.disguise_cmap(mon, look as usize)),
-            MApType::Object => Some(self.otyp_glyph(look)),
+            MApType::Object => Some(self.posed_glyph(mon, played_otyp(look))),
             MApType::Monster | MApType::Nothing => None,
+        }
+    }
+
+    /// The glyph of the object that `mon` plays: a corpse in the colour of its species, a
+    /// statue in the letter of its monster.
+    // C: display.c display_monster, map_object; display.h obj_to_glyph
+    fn posed_glyph(&self, mon: ActorId, otyp: u32) -> (char, u8) {
+        let (ch, color) = self.otyp_glyph(otyp);
+        let saw = match posed_as(&self.arena.actors[mon].mon) {
+            Some(Posed::Object { corpsenm, .. }) => self.seen_pose(otyp, corpsenm),
+            _ => return (ch, color),
+        };
+        let species = saw.corpsenm.map(|mndx| &self.ruleset.monsters[mndx]);
+        match (saw.shape, species) {
+            (SeenShape::Corpse, Some(def)) => (ch, def.id.map_or(NO_COLOR, monster_color)),
+            (SeenShape::Statue { .. }, Some(def)) => (def.glyph, color),
+            _ => (ch, color),
         }
     }
 
@@ -198,7 +244,7 @@ impl SimulationWorld {
     }
 
     /// The class symbol and colour of an object, by this game's looks. A corpse
-    /// has the colour of its species; a statue has its type's.
+    /// has the colour of its species; a statue has its type's, and the letter of its monster.
     // C: display.h corpse_to_glyph; display.c reset_glyphmap
     pub(crate) fn object_glyph(&self, item: &ItemRecord) -> (char, u8) {
         if let Some(mndx) = self.corpsenm_of(item).filter(|_| item.is_corpse()) {
@@ -214,13 +260,25 @@ impl SimulationWorld {
         let color = def
             .and_then(|d| d.id)
             .map_or(NO_COLOR, |id| self.oc_color(id));
-        (self.class_symbol(item.class), color)
+        (
+            self.statue_letter(item)
+                .unwrap_or_else(|| self.class_symbol(item.class)),
+            color,
+        )
+    }
+
+    /// The letter of the monster that the statue `item` depicts.
+    // C: display.h statue_to_glyph; display.c reset_glyphmap
+    fn statue_letter(&self, item: &ItemRecord) -> Option<char> {
+        let statue = resolve_item_def(item, &self.ruleset)?.id == Some(K::STATUE);
+        let mndx = self.corpsenm_of(item).filter(|_| statue)?;
+        Some(self.ruleset.monsters[mndx].glyph)
     }
 
     /// The class symbol and colour of an object that the hero has seen if
     /// `dknown`: the generic object's while its look would give away what she
     /// does not know. What a hallucinating hero sees instead is
-    /// [`Self::imagined_at`]. Not modelled: a statue's monster letter (M8c).
+    /// [`Self::imagined_at`].
     // C: display.h obj_to_glyph
     pub(crate) fn obj_to_glyph(&self, item: &ItemRecord, dknown: bool) -> (char, u8) {
         if !dknown && self.obj_is_generic(item) {
@@ -234,18 +292,9 @@ impl SimulationWorld {
     /// the novel and the Book of the Dead. The caller has `dknown`.
     // C: display.h obj_is_generic
     fn obj_is_generic(&self, item: &ItemRecord) -> bool {
-        // C's markers (objects.h): FIRST_REAL_GEM to LAST_GLASS_GEM, and
-        // FIRST_SPELL to LAST_SPELL
-        let hidden = [
-            (K::DILITHIUM_CRYSTAL, K::WORTHLESS_VIOLET_GLASS),
-            (K::SPE_DIG, K::SPE_BLANK_PAPER),
-        ];
         let def = resolve_item_def(item, &self.ruleset);
         let otyp = def.and_then(|d| d.id).map(|id| id.obj_index());
-        let within = |(first, last): (K, K)| {
-            otyp.is_some_and(|o| (first.obj_index()..=last.obj_index()).contains(&o))
-        };
-        item.class == ItemClass::Potion || hidden.into_iter().any(within)
+        item.class == ItemClass::Potion || otyp.is_some_and(is_gem_or_spell)
     }
 
     /// The symbol and colour the map has for the object `id` (C `map_object`),
@@ -342,6 +391,7 @@ impl SimulationWorld {
             },
             Tile::Wall { .. } | Tile::SecretDoor { .. } => self.wall_sym(c, seenv),
             Tile::Room => S_room,
+            Tile::Corr if self.level.waslit(c) => S_litcorr,
             Tile::Corr => S_corr,
             Tile::Door { state, .. } => door_sym(*state, horizontal),
             Tile::Stairs { up: true } => S_upstair,

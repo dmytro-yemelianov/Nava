@@ -37,6 +37,9 @@ impl SimulationWorld {
     // C: part of `vision_recalc` (vision.c)
     pub(crate) fn sides_in_view(&self, c: Coord) -> u8 {
         let here = self.hero_coord();
+        if self.rogue_lit_room(here).is_some_and(|room| room.within(c)) {
+            return SVALL; // C rogue_vision
+        }
         let xray = usize::try_from(self.plight.xray_range).unwrap_or(0);
         if xray > 0 && circle_squares(here, xray).any(|near| near == c) {
             return SVALL;

@@ -35,7 +35,7 @@ fn more(count: &mut u8) {
 impl SimulationWorld {
     /// C `svl.lastseentyp[x][y]` as a map symbol; `None` for a square she
     /// never saw.
-    pub(super) fn lastseen_sym(&self, at: Coord) -> Option<usize> {
+    pub(crate) fn lastseen_sym(&self, at: Coord) -> Option<usize> {
         let saw = self.level.last_seen.get(&at);
         saw.and_then(|s| s.ground.as_ref()).map(|g| g.sym as usize)
     }

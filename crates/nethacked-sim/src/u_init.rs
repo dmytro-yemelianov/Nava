@@ -84,7 +84,6 @@ impl SimulationWorld {
     }
 
     /// An empty pack, the kits of the role and the race and the gold, then the attributes.
-    // not modelled: the wand of wishing of explore mode (M8)
     // C: u_init.c u_init_inventory_attrs
     pub fn u_init_inventory_attrs(&mut self) {
         self.lastinvnr = 51;
@@ -99,6 +98,9 @@ impl SimulationWorld {
         if let Some(role) = self.role_id {
             self.u_init_role(role);
             self.u_init_race(role);
+        }
+        if self.discover() {
+            self.ini_inv(kits::WISHING);
         }
         if self.ending.umoney0 > 0 {
             self.ini_inv(kits::MONEY);

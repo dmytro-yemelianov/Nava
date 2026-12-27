@@ -106,13 +106,15 @@ impl SimulationWorld {
 
     /// The hero comes to `c` (or stays there) on the level she is on: every
     /// step, swap and teleport within a level. Coming closer she sees what
-    /// lies near. A hero who comes from another level sees nothing by it: her
-    /// arrival writes the place itself, and the map does the rest.
+    /// lies near. A hero who comes from another level sees nothing by it: the
+    /// map does the rest.
     // C: part of `u_on_newpos` (dungeon.c)
     pub(crate) fn u_on_newpos(&mut self, c: Coord) {
         self.plight.uundetected = false;
-        let looks =
-            self.observes() && !self.plight.uswallow && !self.unseen_objects_near(c).is_empty();
+        let looks = !self.carry.goto.arriving
+            && self.observes()
+            && !self.plight.uswallow
+            && !self.unseen_objects_near(c).is_empty();
         // C has not looked round yet (`vision_recalc` comes after): `cansee`
         // is that of the square she leaves
         let cansee = match looks {

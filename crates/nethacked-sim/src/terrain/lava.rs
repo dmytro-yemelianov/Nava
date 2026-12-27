@@ -145,7 +145,7 @@ impl SimulationWorld {
         mut burnt: Burnt,
         events: &mut Vec<GameEvent>,
     ) {
-        let told = self.lifesaved();
+        let told = self.lifesaved() || self.discover() || self.wizard();
         for obj in self.invent() {
             if Some(obj) == protected {
                 // skipped; the caller expects to retain access

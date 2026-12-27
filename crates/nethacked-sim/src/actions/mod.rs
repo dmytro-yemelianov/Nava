@@ -139,7 +139,7 @@ impl SimulationWorld {
             );
         }
         if self.pending.is_none() {
-            self.goto_if_scheduled(&mut events); // C allmain.c:539, after rhack
+            self.after_rhack(&mut start, &mut events);
         }
         self.end_hero_action(start, movement_action, &mut events);
         self.migrants_leave();

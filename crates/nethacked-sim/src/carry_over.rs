@@ -66,6 +66,9 @@ pub struct Goto {
     /// `gd.dfr_pre_msg`, `gd.dfr_post_msg`.
     pub pre_msg: Option<String>,
     pub post_msg: Option<String>,
+    /// C's `!on_level(&u.uz, &u.uz0)`: she is on the new level and has not looked round.
+    #[serde(skip)]
+    pub arriving: bool,
 }
 
 /// C `struct dig_info` (context.h), `context.digging`.

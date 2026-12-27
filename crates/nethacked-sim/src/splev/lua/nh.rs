@@ -13,6 +13,7 @@ use super::args::nhl_error;
 use super::coord::nhl_abs_coord;
 use super::des::{register_global, HostFns};
 use super::{nh_level, nh_timer, State};
+use crate::whatdoes::cmd_from_ecname;
 use crate::wish::names::name_to_mon;
 use crate::world::{say, SimulationWorld};
 
@@ -90,7 +91,8 @@ fn nhl_impossible(lua: &mut State, world: &mut SimulationWorld, args: Vec<Value>
     Ok(Vec::new())
 }
 
-// not modelled: the --More-- a true second argument asks for (interface, M8)
+// decided: C waits for `--More--` where the second argument is true: a frontend shows every
+// line, and pages them itself
 // C: nhlua.c nhl_pline
 fn nhl_pline(lua: &mut State, world: &mut SimulationWorld, args: Vec<Value>) -> Ret {
     if !(1..=2).contains(&args.len()) {
@@ -101,29 +103,47 @@ fn nhl_pline(lua: &mut State, world: &mut SimulationWorld, args: Vec<Value>) -> 
     Ok(Vec::new())
 }
 
-/// `nh.callback`, a stub until card T1.
-// C: part of `nhl_callback` (nhlua.c)
-fn callback(_lua: &mut State, world: &mut SimulationWorld, _args: Vec<Value>) -> Ret {
-    world.nhl_callback();
+/// `nh.callback("end_turn", "tutorial_turn")`; a true third argument removes it.
+// C: nhlua.c nhl_callback
+fn callback(lua: &mut State, world: &mut SimulationWorld, args: Vec<Value>) -> Ret {
+    let ([when, name], rm) = match args.as_slice() {
+        [when, name] => ([when, name], false),
+        [when, name, rm] => ([when, name], rm.truthy()),
+        _ => return Ok(Vec::new()),
+    };
+    let name = only_str(lua, std::slice::from_ref(name))?;
+    let when = only_str(lua, std::slice::from_ref(when))?;
+    world.nhl_callback(&when, &name, rm);
     Ok(Vec::new())
 }
 
-/// `nh.gamestate`, a stub until card T1.
-// C: part of `nhl_gamestate` (nhlua.c)
-fn gamestate(_lua: &mut State, world: &mut SimulationWorld, _args: Vec<Value>) -> Ret {
-    world.nhl_gamestate();
+/// `nh.gamestate()` puts the game aside, `nh.gamestate(true)` brings it back.
+// C: nhlua.c nhl_gamestate
+fn gamestate(_lua: &mut State, world: &mut SimulationWorld, args: Vec<Value>) -> Ret {
+    let reststate = args.last().is_some_and(Value::truthy);
+    world.with_events(|world, events| world.nhl_gamestate(reststate, events));
     Ok(Vec::new())
 }
 
-/// C `nhl_get_cmd_key`: a stub until card T1; it gives no key.
-fn nhl_get_cmd_key(_lua: &mut State, world: &mut SimulationWorld, _args: Vec<Value>) -> Ret {
-    world.entered_stub("nhl_get_cmd_key");
-    Ok(vec![Value::str("")])
+/// `nh.eckey("eat")`: the command's key. The frontends bind C's own.
+// C: nhlua.c nhl_get_cmd_key
+fn nhl_get_cmd_key(lua: &mut State, _: &mut SimulationWorld, args: Vec<Value>) -> Ret {
+    match args.as_slice() {
+        [_] => Ok(vec![Value::str(cmd_from_ecname(&only_str(lua, &args)?))]),
+        _ => Ok(Vec::new()),
+    }
 }
 
-/// C `nhl_parse_config`: a stub until card T1.
-fn nhl_parse_config(_lua: &mut State, world: &mut SimulationWorld, _args: Vec<Value>) -> Ret {
-    world.entered_stub("nhl_parse_config");
+/// `nh.parse_config("OPTIONS=mention_walls")`: a line of C's configuration file. A script
+/// sets options alone, and without a word.
+// C: nhlua.c nhl_parse_config; cfgfiles.c parse_config_line
+fn nhl_parse_config(lua: &mut State, world: &mut SimulationWorld, args: Vec<Value>) -> Ret {
+    let line = only_str(lua, &args)?;
+    if let Some(options) = line.strip_prefix("OPTIONS=") {
+        for option in options.rsplit(',') {
+            world.change_option(option, false);
+        }
+    }
     Ok(Vec::new())
 }
 
