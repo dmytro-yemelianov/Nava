@@ -46,6 +46,16 @@ class SeedTests(unittest.TestCase):
         record.check_calls(dict(record.META, calls="m_move onscary"), "x")
 
 
+class OptionsTests(unittest.TestCase):
+    def test_a_scene_wins_over_the_fixed_options(self):
+        got = record.merged_options("!autopickup,!legacy,number_pad:0,fruit:a",
+                                    "autopickup,fruit:b,!autodescribe")
+        self.assertEqual(got, "!legacy,number_pad:0,autopickup,fruit:b,!autodescribe")
+
+    def test_no_options_change_nothing(self):
+        self.assertEqual(record.merged_options(record.OPTIONS, ""), record.OPTIONS)
+
+
 @unittest.skipUnless(record.DRIVER.exists() and (record.nhv.tree(ROOT) / "include").is_dir(),
                      "the oracle kit is not built, or no C tree")
 class SameGameTwice(unittest.TestCase):
