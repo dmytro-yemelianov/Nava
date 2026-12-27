@@ -113,10 +113,16 @@ pub struct MoveContext {
     /// The new game has not told yet of the monsters she sees first.
     #[serde(skip)]
     pub first_look: bool,
+    /// The legend a new game opens with (C `com_pager("legacy")`), once it has begun.
+    #[serde(skip)]
+    pub legend: Vec<String>,
     /// C `ga.already_found_flag` and `gd.did_nothing_flag`: `cmd_safety_prevention` told of
     /// the prefix, for a search and for a rest (never saved).
     #[serde(skip)]
     pub prefix_told: [bool; 2],
+    /// The pending question wants a whole word (cmd.c `paranoid_ynq`).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub word: Option<crate::question::WholeWord>,
 }
 
 /// C's statics of `spoteffects`, which keep it from the hero's square a second

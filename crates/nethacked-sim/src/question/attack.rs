@@ -48,7 +48,7 @@ impl Asker {
 }
 
 impl AttackQuestion {
-    /// Yes or no (`paranoid_query` without `paranoid_confirm:hit`).
+    /// Yes or no (`paranoid_query`).
     pub(super) fn view(&self) -> QuestionView {
         QuestionView {
             text: self.prompt.clone(),

@@ -61,11 +61,11 @@ pub use equipment::{CannotLoot, Fixture, HornGift, LiftFrom, LootRow, SpillEnd, 
 pub use equipment::{LootAt, LootBack}; // #loot towards a direction
 pub use gait::Gait;
 pub use hero::{
-    ArtiBlow, BallLine, Brand, Candles, CantSetTrap, ChangeLine, Conveyed, DeadInside, DropsFrom,
-    EggBlow, Eyewear, FigurineLine, FigurineSet, FoodToolLine, FormLine, GlobLine, Glowing,
-    HatchedFrom, Hides, HolyDrink, InvokeLine, LightAt, MarkedLine, MbVerb, MealLine, MealRisk,
-    Nausea, NoSuchClass, PulledOutOf, Pushed, Sailor, Seared, Splash, StairPassage, StickyEscape,
-    Streak, Taste, TinLine, TinMeat, ToolLine, TrapWork, VomitLine, WontBeHeld,
+    ArtiBlow, BallLine, Brand, Candles, CantSetTrap, ChangeLine, Conveyed, DeadInside, DebugLine,
+    DropsFrom, EggBlow, Eyewear, FigurineLine, FigurineSet, FoodToolLine, FormLine, GlobLine,
+    Glowing, HatchedFrom, Hides, HolyDrink, InvokeLine, LightAt, MarkedLine, MbVerb, MealLine,
+    MealRisk, Nausea, NoSuchClass, PulledOutOf, Pushed, Sailor, Seared, Splash, StairPassage,
+    StickyEscape, Streak, Taste, TinLine, TinMeat, ToolLine, TrapWork, VomitLine, WontBeHeld,
 };
 pub use hero::{CantHide, GazeLine, HeroFound, Hiding, PowerLine}; // #monster
 pub use identifying::{GemGift, Reappears};

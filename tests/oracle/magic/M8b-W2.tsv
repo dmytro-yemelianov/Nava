@@ -1,21 +1,21 @@
-w2-all	stub disclose	1
-w2-attack	differs Draw	1
+w2-all	whole	2
+w2-attack	whole	2
 w2-attack-confirm	whole	1
 w2-confirm-pray	whole	1
-w2-die	unplayed command 0: key "#" ["ext wizkill"] has no action in replay_turns
-w2-die-off	unplayed command 0: key "#" ["ext wizkill"] has no action in replay_turns
+w2-die	whole	1
+w2-die-off	whole	1
 w2-eat	whole	1
 w2-eat-off	whole	1
-w2-enhance	unplayed command 0: key "#" ["ext enhance", "yn y", "pick a"] has no action in replay_turns
-w2-explore	unplayed command 0: key "#" ["ext exploremode", "line y"] has no action in replay_turns
-w2-fountain	differs Draw	2
-w2-gift	differs Draw	0
-w2-gloves	differs Draw	1
+w2-enhance	whole	1
+w2-explore	whole	1
+w2-fountain	whole	40
+w2-gift	whole	1
+w2-gloves	whole	3
 w2-pray	whole	1
-w2-pray-force	differs Draw	0
-w2-pray-off	differs Draw	0
-w2-quit	stub disclose	0
-w2-quit-off	stub disclose	0
+w2-pray-force	whole	4
+w2-pray-off	whole	4
+w2-quit	whole	1
+w2-quit-off	whole	1
 w2-remove	whole	2
 w2-remove-off	whole	2
 w2-remove-ring	whole	2
@@ -26,17 +26,17 @@ w2-start-deaf	whole	4
 w2-start-dogname	stub dowhatis	0
 w2-start-legacy	whole	2
 w2-start-nudist	whole	4
-w2-start-pauper	unplayed command 6: key "#" ["ext enhance", "yn n"] has no action in replay_turns
-w2-start-pauper-knight	differs Message	0
-w2-start-pauper-wizard	differs Message	6
-w2-start-reroll	unplayed command 0: no key
+w2-start-pauper	whole	8
+w2-start-pauper-knight	stub dowhatis	2
+w2-start-pauper-wizard	whole	8
+w2-start-reroll	whole	5
 w2-swim-off	whole	1
 w2-teleport	whole	2
-w2-throne	differs Draw	0
+w2-throne	whole	1
 w2-trap	whole	1
 w2-trap-cloud	whole	2
 w2-trap-confirm	whole	1
-w2-trap-off	differs Draw	0
+w2-trap-off	whole	1
 w2-wand	whole	2
 w2-wand-off	whole	1
 w2-were	whole	151

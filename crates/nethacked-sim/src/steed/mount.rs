@@ -10,12 +10,13 @@ use nethacked_i18n::monnam::{
     a_monnam, mon_nam, monnam_cap, x_monnam, Article, SUPPRESS_HALLUCINATION, SUPPRESS_INVISIBLE,
     SUPPRESS_IT,
 };
-use nethacked_i18n::{an, LegWork, Messages, MountLine, SaddleLine};
+use nethacked_i18n::{an, DebugLine, LegWork, Messages, MountLine, SaddleLine, WoundedLeg};
 use nethacked_types::{Coord, MountState};
 
 use super::RIDER_ROLL;
 use crate::end::Killer;
 use crate::events::GameEvent;
+use crate::question::DebugAsk;
 use crate::trap::parts::Part;
 use crate::travel::TEST_MOVE;
 use crate::weapon::is_pole;
@@ -26,14 +27,14 @@ impl SimulationWorld {
         say(events, &Messages::mount_line(line, self.locale));
     }
 
-    /// C `mount_steed(mtmp, force)`, never forced: she gets on the monster
-    /// at `at`; whether she did.
-    // not modelled: the wizard's answer that heals her legs, `heal_legs` (M8)
+    /// C `mount_steed(mtmp, force)`: she gets on the monster at `at`; whether she
+    /// did. `force` only in the debug mode.
     // C: steed.c mount_steed
     pub(super) fn mount_steed(
         &mut self,
         mtmp: Option<ActorId>,
         at: Coord,
+        force: bool,
         events: &mut Vec<GameEvent>,
     ) -> bool {
         if let Some(steed) = self.usteed() {
@@ -41,10 +42,10 @@ impl SimulationWorld {
             self.mount_says(MountLine::Already(&who), events);
             return false;
         }
-        if !self.rider_is_fit(events) {
+        if !self.rider_is_fit(at, force, events) {
             return false;
         }
-        let Some(mtmp) = mtmp.filter(|&m| self.mount_in_view(m)) else {
+        let Some(mtmp) = mtmp.filter(|&m| force || self.mount_in_view(m)) else {
             say(events, Messages::nobody_there(self.locale));
             return false;
         };
@@ -56,18 +57,23 @@ impl SimulationWorld {
             self.mount_says(MountLine::NotSaddled(&who), events);
             return false;
         };
-        if !self.steed_is_willing(mtmp, events) || self.slips_off(mtmp, saddle, events) {
+        if !self.steed_is_willing(mtmp, force, events)
+            || (!force && self.slips_off(mtmp, saddle, events))
+        {
             return false;
         }
         self.maybewakesteed(mtmp, events);
+        if !force {
+            self.tells_mount(mtmp, events);
+        }
         self.sits_up(mtmp, events);
         true
     }
 
     /// Whether she could ride anything: her wits, legs, form and load.
     // C: part of steed.c mount_steed
-    fn rider_is_fit(&mut self, events: &mut Vec<GameEvent>) -> bool {
-        if self.hallucination() {
+    fn rider_is_fit(&mut self, at: Coord, force: bool, events: &mut Vec<GameEvent>) -> bool {
+        if self.hallucination() && !force {
             self.mount_says(MountLine::DesignatedDriver, events);
             return false;
         }
@@ -75,6 +81,11 @@ impl SimulationWorld {
         // heal hers, one whose legs are wounded may not mount
         if self.wounded_legs() {
             self.legs_in_no_shape(LegWork::Riding, false, events);
+            if force {
+                let both = self.wounded_side() == WoundedLeg::Both;
+                let line = DebugLine::HealLegs(both);
+                self.debug_asks(line, DebugAsk::HealLegs { at });
+            }
             return false;
         }
         let unfit = |d| !humanoid(d) || verysmall(d) || bigmonst(d) || slithy(d);
@@ -82,7 +93,7 @@ impl SimulationWorld {
             self.mount_says(MountLine::WontFit, events);
             return false;
         }
-        if self.hero_encumbrance() > EncumbranceTier::Burdened {
+        if !force && self.hero_encumbrance() > EncumbranceTier::Burdened {
             self.mount_says(MountLine::Burdened, events);
             return false;
         }
@@ -125,7 +136,12 @@ impl SimulationWorld {
 
     /// Whether `mtmp`, which wears a saddle, lets her on.
     // C: part of steed.c mount_steed
-    fn steed_is_willing(&mut self, mtmp: ActorId, events: &mut Vec<GameEvent>) -> bool {
+    fn steed_is_willing(
+        &mut self,
+        mtmp: ActorId,
+        force: bool,
+        events: &mut Vec<GameEvent>,
+    ) -> bool {
         let loc = self.locale;
         let who = mon_nam(&self.monster_view(mtmp), loc);
         let petrifies = self.mdat(mtmp).is_some_and(touch_petrifies);
@@ -152,7 +168,7 @@ impl SimulationWorld {
             self.mount_says(MountLine::Trapped(&who, he, &trap), events);
             return false;
         }
-        if !self.role_is(RoleId::Knight) {
+        if !force && !self.role_is(RoleId::Knight) {
             self.set_mtame(mtmp, tame - 1);
             if tame == 1 {
                 self.no_longer_tame(mtmp, events);
@@ -160,7 +176,7 @@ impl SimulationWorld {
             }
         }
         let swims = self.mdat(mtmp).is_some_and(is_swimmer);
-        if self.plight.uinwater && !swims {
+        if !force && self.plight.uinwater && !swims {
             self.mount_says(MountLine::UnderWater(self.hliquid("water")), events);
             return false;
         }
@@ -229,9 +245,9 @@ impl SimulationWorld {
         (self.mdat(mtmp)).is_some_and(|d| is_floater(d) || is_flyer(d))
     }
 
-    /// She is up.
+    /// What she is told as she gets up.
     // C: part of steed.c mount_steed
-    fn sits_up(&mut self, mtmp: ActorId, events: &mut Vec<GameEvent>) {
+    fn tells_mount(&mut self, mtmp: ActorId, events: &mut Vec<GameEvent>) {
         let (view, loc) = (self.monster_view(mtmp), self.locale);
         let who = mon_nam(&view, loc);
         if self.levitation() && !self.steed_in_air(mtmp) {
@@ -242,6 +258,11 @@ impl SimulationWorld {
         if self.flying() {
             self.mount_says(MountLine::TakeFlight(&who), events);
         }
+    }
+
+    /// She is up.
+    // C: part of steed.c mount_steed
+    fn sits_up(&mut self, mtmp: ActorId, events: &mut Vec<GameEvent>) {
         // setuwep handles polearms differently when you're mounted
         if self.wields_pole() {
             self.marks.unweapon = false;

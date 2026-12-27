@@ -15,6 +15,7 @@ use crate::makemon::STRAT_WAITMASK;
 use crate::memory::posed_as;
 use crate::monmove::resist::dmgtype;
 use crate::mturn::swap::tame;
+use crate::options::PARANOID_HIT;
 use crate::question::{AttackQuestion, PendingQuestion};
 use crate::world::{say, SimulationWorld};
 
@@ -245,8 +246,7 @@ impl SimulationWorld {
     }
 
     /// C asks before the hero hits a peaceful monster she spots, while she is
-    /// not confused, hallucinating or stunned (`paranoid_confirm:hit` is off,
-    /// so `y` or `n`). The question stops the attack, and `y` goes on with
+    /// not confused, hallucinating or stunned. The question stops the attack, and `y` goes on with
     /// it ([`Self::answer_attack`]).
     // C: uhitm.c attack_checks
     fn confirm_attack(&mut self, mtmp: ActorId) -> bool {
@@ -262,6 +262,7 @@ impl SimulationWorld {
             spent: 0,
             asker: Default::default(),
         }));
+        self.in_whole_words(self.paranoid(PARANOID_HIT), false);
         true
     }
 

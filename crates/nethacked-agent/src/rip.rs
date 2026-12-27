@@ -7,8 +7,8 @@ use nethacked_i18n::Messages;
 use nethacked_sim::{EndHow, GameEnd, SimulationWorld};
 use nethacked_types::{BranchId, Locale};
 
-use crate::save::Greeting;
 use crate::valuables::valuables_lines;
+use nethacked_sim::greeting::Greeting;
 
 /// C `rip_txt[]` (`rip.c`, not `NH320_DEDICATION`) with the three carved
 /// words left out: they go in by [`center`] in the locale.

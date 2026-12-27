@@ -12,8 +12,8 @@ use crate::{Skill, SkillLevel};
 pub struct SkillTree {
     /// C `P_SKILL`: a skill not listed is restricted.
     pub skills: HashMap<Skill, SkillLevel>,
-    /// C `u.weapon_slots`.
-    pub available_slots: u8,
+    /// C `u.weapon_slots`; below 0 after the debug mode's advances.
+    pub available_slots: i32,
     /// C `P_MAX_SKILL`: a skill not listed is restricted.
     #[serde(default)]
     pub max: BTreeMap<Skill, SkillLevel>,

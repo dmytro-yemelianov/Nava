@@ -5,7 +5,7 @@ use nethacked_core::Reply;
 use nethacked_data::object_tables::DEF_INV_ORDER;
 use nethacked_types::Coord;
 
-use crate::question::AskForm;
+use crate::question::{AskForm, Then};
 use crate::question::{
     ItemsAsk, ItemsQuestion, LootQuestion, LootStage, LootStep, MagicAsk, MagicQuestion,
     MonsterQuestion, MusicStage, PagesAsk, PagesQuestion, PendingQuestion, QuestionKind,
@@ -13,13 +13,29 @@ use crate::question::{
 };
 use crate::world::SimulationWorld;
 
+/// Whether the scene stops at the question with the `answers` it has left.
+// C: end.c done; a scene is over at "Die?", but where she says yes
+fn scene_is_over(world: &SimulationWorld, answers: &[String]) -> bool {
+    if world.asks_die() && !answers.first().is_some_and(|a| says_yes(a)) {
+        return true;
+    }
+    // the script of the scene stopped at it
+    let debug =
+        matches!(&world.pending, Some(PendingQuestion::Ask(q)) if matches!(q.then, Then::Debug(_)));
+    debug && answers.is_empty()
+}
+
 /// The next of C's `answers` as the reply to a pending question of a shop, a dig or a lock; `None` when none is
 /// pending. C read Escape where it was given no more.
 pub(super) fn shop_reply<'a>(
     world: &SimulationWorld,
-    answers: &mut impl Iterator<Item = &'a String>,
+    answers: &mut std::slice::Iter<'a, String>,
 ) -> Option<Reply> {
+    if scene_is_over(world, answers.as_slice()) {
+        return None;
+    }
     let q = match &world.pending {
+        Some(_) if world.move_ctx.word.is_some() => return Some(line_reply(answers)),
         Some(PendingQuestion::Items(q)) => return Some(items_reply(q, answers)),
         Some(PendingQuestion::Pay(q)) => q,
         Some(PendingQuestion::Loot(q)) => return Some(loot_reply(q, world, answers)),
@@ -67,12 +83,21 @@ pub(super) fn shop_reply<'a>(
         Some(PendingQuestion::Identify(q)) => return Some(picked_rows(&q.rows, answers)),
         _ => return None,
     };
+    Some(bills_reply(&q.rows, answers))
+}
+
+/// The bills picked by their letters.
+fn bills_reply(rows: &[QuestionRow], answers: &mut std::slice::Iter<'_, String>) -> Reply {
     let Some(letters) = answers.next().and_then(|a| a.strip_prefix("pick ")) else {
-        return Some(Reply::Quit);
+        return Reply::Quit;
     };
     let picked = |(_, r): &(usize, &QuestionRow)| letters.contains(r.letter);
-    let rows = q.rows.iter().enumerate().filter(picked);
-    Some(Reply::Picks(rows.map(|(i, _)| (i, 0)).collect()))
+    let rows = rows.iter().enumerate().filter(picked);
+    Reply::Picks(rows.map(|(i, _)| (i, 0)).collect())
+}
+
+fn says_yes(answer: &str) -> bool {
+    matches!(answer, "yn y" | "line yes")
 }
 
 /// The Oracle's two offers, or the menu of the sort order.
@@ -245,7 +270,7 @@ fn sell_reply<'a>(answers: &mut impl Iterator<Item = &'a String>) -> Option<Repl
 fn ask_reply<'a>(form: &AskForm, answers: &mut impl Iterator<Item = &'a String>) -> Option<Reply> {
     match form {
         AskForm::YesNo | AskForm::YesNoQuit | AskForm::YesNoAllQuit => yes_no_quit(answers),
-        AskForm::Paranoid { .. } | AskForm::Line => Some(line_reply(answers)),
+        AskForm::Line => Some(line_reply(answers)),
         AskForm::Menu { rows, .. } => Some(picked_rows(rows, answers)),
     }
 }

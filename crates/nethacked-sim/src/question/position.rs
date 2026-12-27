@@ -68,24 +68,33 @@ impl SimulationWorld {
                 return events;
             }
         }
-        let drowning = q.purpose == PositionPurpose::TeleportDrowning;
-        let at_will = drowning || q.purpose == PositionPurpose::TeleportAtWill;
-        let by_trap = q.purpose == PositionPurpose::TeleportByTrap;
+        self.after_the_place(q.purpose, &mut events);
+        self.scheduler.hero_act(q.spent);
+        events
+    }
+
+    /// What follows the teleport she was asked about, wherever it took her.
+    // C: teleport.c dotele; sit.c throne_sit_effect; trap.c drown
+    pub(super) fn after_the_place(
+        &mut self,
+        purpose: PositionPurpose,
+        events: &mut Vec<GameEvent>,
+    ) {
+        let drowning = purpose == PositionPurpose::TeleportDrowning;
+        let at_will = drowning || purpose == PositionPurpose::TeleportAtWill;
+        let by_trap = purpose == PositionPurpose::TeleportByTrap;
         if (at_will || by_trap) && self.ending.game.is_none() {
-            let _ = self.next_to_u(&mut events); // her leashed pets come too
+            let _ = self.next_to_u(events); // her leashed pets come too
         }
         if at_will && self.ending.game.is_none() {
-            self.more_hungry(100, &mut events);
+            self.more_hungry(100, events);
         }
-        let mut spent = q.spent;
-        if let PositionPurpose::TeleportFromThrone(at) = q.purpose {
-            self.throne_may_vanish(at, &mut events);
-            spent = NORMAL_SPEED; // dosit's ECMD_TIME, which it left to the answer
+        if let PositionPurpose::TeleportFromThrone(at) = purpose {
+            self.throne_may_vanish(at, events);
+            self.scheduler.hero_act(NORMAL_SPEED); // dosit's ECMD_TIME, which it left to the answer
         }
         if drowning && self.ending.game.is_none() && self.is_pool(self.hero_coord()) {
-            self.drown_after_teleport(&mut events);
+            self.drown_after_teleport(events);
         }
-        self.scheduler.hero_act(spent);
-        events
     }
 }

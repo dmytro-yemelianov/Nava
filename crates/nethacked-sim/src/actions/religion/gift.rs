@@ -4,12 +4,13 @@
 use nethacked_arena::ItemId;
 use nethacked_data::achievements::{LL_ARTIFACT, LL_DIVINEGIFT};
 use nethacked_data::ItemKindId as K;
-use nethacked_i18n::Messages;
+use nethacked_i18n::{DebugLine, Messages};
 use nethacked_types::Buc;
 use nethacked_types::{ONAME_GIFT, ONAME_KNOW_ARTI};
 
 use crate::attributes::Attr;
 use crate::events::GameEvent;
+use crate::question::DebugAsk;
 use crate::spell::SpellKnowledge;
 use crate::weapon::weapon_type;
 use crate::world::{say, SimulationWorld};
@@ -20,13 +21,9 @@ const GIFT_KNOWN: u32 = ONAME_GIFT | ONAME_KNOW_ARTI;
 
 impl SimulationWorld {
     /// C `bestow_artifact(max_giftvalue)`: whether an artifact lies at her feet now.
-    // not modelled: wizard mode's "Gift an artifact?" (M8b)
+    /// The debug mode's hero is asked: [`Self::gift_answered`] goes on.
     // C: pray.c bestow_artifact
-    pub(super) fn bestow_artifact(
-        &mut self,
-        max_giftvalue: u8,
-        events: &mut Vec<GameEvent>,
-    ) -> bool {
+    pub(super) fn bestow_artifact(&mut self, value: i32, events: &mut Vec<GameEvent>) -> bool {
         self.register_existing_artifacts();
         let nartifacts = self.arena.artiexist.len() as i32; // nartifact_exist()
                                                             // you were already in pretty good standing; the chance goes down as
@@ -34,9 +31,28 @@ impl SimulationWorld {
         if self.hero_level() <= 2 || self.player_luck < 0 {
             return false;
         }
+        if self.wizard() {
+            self.debug_asks(DebugLine::GiftArtifact, DebugAsk::Gift { value });
+            return true;
+        }
         if self.rn2((6 + 2 * self.gods.ugifts * nartifacts) as u32) != 0 {
             return false;
         }
+        self.artifact_bestowed(value, events)
+    }
+
+    /// The answer to "Gift an artifact?".
+    // C: part of pray.c bestow_artifact, offer_corpse
+    pub(crate) fn gift_answered(&mut self, value: i32, yes: bool, events: &mut Vec<GameEvent>) {
+        if !(yes && self.artifact_bestowed(value, events)) {
+            self.earn_luck(value, events);
+        }
+    }
+
+    // C: part of pray.c bestow_artifact
+    fn artifact_bestowed(&mut self, value: i32, events: &mut Vec<GameEvent>) -> bool {
+        let max_giftvalue = value.clamp(0, 255) as u8;
+        let nartifacts = self.arena.artiexist.len() as i32; // nartifact_exist()
         let altar = self.level.get_tile(self.hero_coord()).altar_of();
         let god = altar.map_or(self.hero_alignment(), |(align, _)| align);
         let Some(otmp) = self.mk_artifact_aligned(god, max_giftvalue, true) else {

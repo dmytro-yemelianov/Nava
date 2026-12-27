@@ -41,7 +41,7 @@ impl SimulationWorld {
             | A::PutOn { .. } | A::TakeOff(_) | A::TakeOffAll(_) | A::WieldHands
             | A::WieldCount { .. } | A::QuiverEmpty | A::QuiverCount { .. } | A::Swap
             | A::TwoWeapon | A::Throw { .. } | A::FireRefill { .. }
-            | A::Enhance(_) => self.dispatch_worn(action, events),
+            | A::Enhance(_) | A::EnhanceFreely(_) => self.dispatch_worn(action, events),
             A::Quaff(_) | A::Read(_) | A::Cast { .. } | A::ZapWand { .. }
             | A::ZapSelectedWand { .. } | A::CancelZapSelection | A::ZapNowhere { .. } | A::Wish(_) | A::Pray
             | A::Sacrifice(_) | A::Rub(_) | A::Apply(_)
@@ -54,7 +54,7 @@ impl SimulationWorld {
             | A::ListGenocided => self.dispatch_items(action, u.menu_requested, events),
             A::Request(_) | A::Options | A::TogglePickup | A::DropTypes | A::DropSome { .. }
             | A::ShowGold | A::Wipe | A::LookAround | A::Help | A::WhatDoes | A::VersionShort
-            | A::History | A::Repeat | A::ItemMenu(_) | A::HereMenu | A::ThereMenu
+            | A::History | A::Repeat | A::ItemMenu(_) | A::HereMenu | A::ThereMenu | A::ExploreMode
             => self.dispatch_menus(action, events),
         }
     }

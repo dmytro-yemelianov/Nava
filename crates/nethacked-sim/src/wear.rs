@@ -16,6 +16,7 @@ mod body;
 mod delay;
 mod dust;
 mod form;
+mod gloves;
 mod inaccessible;
 mod limbs;
 mod names;

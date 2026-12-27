@@ -34,6 +34,7 @@ mod explode;
 pub mod fmon;
 pub mod glow;
 mod grave;
+pub mod greeting;
 pub mod helpless;
 pub mod hero_marks;
 mod hunger;

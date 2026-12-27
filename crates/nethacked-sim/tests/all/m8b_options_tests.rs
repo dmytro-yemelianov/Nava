@@ -173,8 +173,8 @@ fn the_options_of_the_start_are_taken_only_there_and_saved() {
     stream.start = start;
     let (ruleset, of) = (Ruleset::vanilla(), RulesetRef::vanilla());
     let mut w = SimulationWorld::new_with_character_and_ruleset(stream, config, ruleset, of);
-    // her kit is still made (W2), and its armor ends the nudism
-    assert!(w.progress.history.roleplay.pauper);
+    let chosen = &w.progress.history.roleplay;
+    assert!(chosen.pauper && chosen.nudist, "no kit ends the nudism");
     assert_eq!(w.options.dogname, "Rex");
     assert_eq!(w.option_value("fruit").as_deref(), Some("kumquat"));
     for text in ["blind", "!pauper", "legacy", "dogname:Fido"] {

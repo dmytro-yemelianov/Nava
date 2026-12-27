@@ -5,13 +5,14 @@ use nethacked_arena::{ActorId, ItemId};
 use nethacked_core::energy::NORMAL_SPEED;
 use nethacked_data::mondata::{is_demon, is_undead};
 use nethacked_data::ItemKindId as K;
-use nethacked_i18n::{AltarWater, Messages, PrayerLine};
+use nethacked_i18n::{AltarWater, DebugLine, Messages, PrayerLine};
 use nethacked_types::{Alignment, Buc, ItemClass};
 
 use crate::attributes::Attr;
 use crate::end::Killer;
 use crate::events::GameEvent;
 use crate::helpless::{AfterNmv, MultiReason, NoMoveMsg};
+use crate::question::DebugAsk;
 use crate::trap::statue::Animate;
 use crate::world::{say, SimulationWorld};
 
@@ -106,7 +107,6 @@ impl SimulationWorld {
     }
 
     /// C `dopray()` once she is sure.
-    // not modelled: "Force the gods to be pleased?" of wizard mode (M8b)
     // C: pray.c dopray
     pub(crate) fn dopray(&mut self, events: &mut Vec<GameEvent>) {
         self.rejected_atheism(|_| "with a prayer".into());
@@ -114,6 +114,27 @@ impl SimulationWorld {
         if !self.can_pray(true, events) {
             return;
         }
+        if self.wizard() && self.gods.p_type >= 0 {
+            return self.debug_asks(DebugLine::ForceGods, DebugAsk::ForceGods);
+        }
+        self.prayer_begins(events);
+    }
+
+    /// The debug mode's hero has it that her god is pleased.
+    // C: part of pray.c dopray
+    pub(crate) fn gods_are_pleased(&mut self) {
+        self.gods.ublesscnt = 0;
+        self.player_luck = self.player_luck.max(0);
+        self.alignment_record = self.alignment_record.max(1);
+        self.gods.ugangr = 0;
+        if self.gods.p_type < COALIGNED - 1 {
+            self.gods.p_type = COALIGNED;
+        }
+    }
+
+    /// The three turns of a prayer.
+    // C: part of pray.c dopray
+    pub(crate) fn prayer_begins(&mut self, events: &mut Vec<GameEvent>) {
         self.nomul_helpless(3, NoMoveMsg::FinishPrayer, MultiReason::Praying);
         self.moveloop.afternmv = Some(AfterNmv::PrayerDone);
         if self.gods.p_type == COALIGNED && !self.inhell() {

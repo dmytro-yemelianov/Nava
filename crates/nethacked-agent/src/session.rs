@@ -10,7 +10,6 @@ use nethacked_sim::{Ruleset, RulesetRef};
 use crate::ending::{game_over, EndContext};
 use crate::messages::{step_messages, step_paged_messages, MessageRing};
 use crate::observation::{ActorObservation, GameObservation, TileInspection};
-use crate::save::Greeting;
 use crate::screen::{screen_of, screen_with, Screen};
 use std::sync::atomic::{AtomicBool, Ordering};
 
@@ -236,17 +235,23 @@ impl AgentSession {
         self.ring.push_step(lines, self.world.locale);
     }
 
-    /// C `allmain.c welcome(TRUE)`: the new game's greeting. C's line for a
-    /// hallucinating hero is left out: a new hero never is.
+    /// C `allmain.c welcome(TRUE)`: the new game's greeting. While she may be made again
+    /// there is none; it comes with the answer that keeps her. The lines of the legend, when
+    /// `legacy` is set, stand before it.
     pub fn welcome(&self) -> Vec<String> {
+        self.greeted(true)
+    }
+
+    pub(crate) fn greeted(&self, new_game: bool) -> Vec<String> {
         let w = &self.world;
-        let g = Greeting::of(w);
-        let player = w.arena.actors.get(w.player_id);
-        let align = player.map_or(nethacked_types::Alignment::Neutral, |p| p.alignment);
-        let (race, role) = (&g.race, &g.role);
-        let line =
-            Messages::welcome_new_game(g.hello, g.name, align, g.female, race, role, w.locale);
-        vec![line]
+        let events = w.welcome(new_game);
+        let legend = events.iter().find_map(|e| match e {
+            GameEvent::Page { lines, .. } => Some(lines.clone()),
+            _ => None,
+        });
+        let mut lines = legend.unwrap_or_default();
+        lines.extend(step_messages(&events, w.player_id, w.locale));
+        lines
     }
 
     /// The session starts at the host's time `now`, local seconds since

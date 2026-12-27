@@ -246,7 +246,7 @@ impl SimulationWorld {
             self.no_tip_of(Tip::Swim); // moving with m-prefix
             return false;
         }
-        if self.options.paranoid_confirmation & PARANOID_SWIM == 0 && !liquid_wall {
+        if !self.paranoid(PARANOID_SWIM) && !liquid_wall {
             return false;
         }
         let stepping = ing_suffix(&self.u_locomotion("step"));

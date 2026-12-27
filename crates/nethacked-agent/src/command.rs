@@ -128,6 +128,8 @@ pub enum Command {
     Name,
     /// C `dooverview` (`^O`).
     Overview,
+    /// C `enter_explore_mode` (`#exploremode`, M-X).
+    ExploreMode,
     /// C `donamelevel` (`#annotate`, M-A).
     Annotate,
     /// C `doorganize` (`#adjust`, M-a).

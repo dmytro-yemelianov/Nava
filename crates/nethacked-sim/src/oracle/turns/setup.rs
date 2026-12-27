@@ -68,6 +68,25 @@ pub(super) fn set_up(exp: &SimulationWorld, group: &[String], draws: Vec<Draw>) 
     w
 }
 
+/// The new hero made again for each "yes", of C's draws: no line of the trace tells her
+/// pack before the first command. `exp` has the number of the next object after her.
+// C: allmain.c newgame
+pub(super) fn rerolled(exp: &SimulationWorld, group: &[String], draws: &[Draw]) -> SimulationWorld {
+    let made = |ident: u32| {
+        let mut w = looked(exp);
+        w.ident = ident;
+        w.attach_soft_tape(draws.to_vec());
+        for _ in group.iter().filter(|g| *g == "yn y") {
+            w.progress.history.roleplay.numrerolls += 1;
+            w.u_init_inventory_attrs();
+        }
+        w.u_init_skills_discoveries();
+        w
+    };
+    let used = made(0).ident;
+    made(exp.ident.saturating_sub(used))
+}
+
 /// `mkmon KIND X Y FLAGS`: C's lines tell of the monster only after the next
 /// command, so the world makes it here with its draws, unless it is there.
 // C: scripts/oracle/oraclestate.h oracle_mkmon

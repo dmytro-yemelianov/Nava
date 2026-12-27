@@ -116,20 +116,21 @@ impl SimulationWorld {
     }
 
     /// C `makedog()`: the hero's starting pet, next to her, with no things of
-    /// its own; a pony wears a saddle and a little dog has the role's name.
-    /// No pet (`'n'`) draws nothing.
-    // not modelled: the options dogname, catname and horsename, and
-    // petname_used (A2); a pauper hero, whose pony has no saddle (M8)
+    /// its own; a pony wears a saddle, but not a pauper's. It has the name the
+    /// options give its kind, else a little dog the role's. No pet (`'n'`)
+    /// draws nothing.
     // C: dog.c makedog
     pub fn makedog(&mut self, preferred: PetType, events: &mut Vec<GameEvent>) -> Option<ActorId> {
         if preferred == PetType::None {
             return None;
         }
         let pettype = self.pet_type(preferred);
-        let petname = if pettype == M::LITTLE_DOG {
-            dog_name(self.role_id)
-        } else {
-            ""
+        let petname = match pettype {
+            M::LITTLE_DOG if self.options.dogname.is_empty() => dog_name(self.role_id).into(),
+            M::LITTLE_DOG => self.options.dogname.clone(),
+            M::KITTEN => self.options.catname.clone(),
+            M::PONY => self.options.horsename.clone(),
+            _ => String::new(),
         };
         let species = self.species_index(pettype)?;
         let here = self.hero_coord();
@@ -141,7 +142,7 @@ impl SimulationWorld {
         )?; // pets were genocided [how?]
         if self.startingpet_mid == 0 {
             self.startingpet_mid = self.arena.actors[mon].mon.m_id;
-            if pettype == M::PONY {
+            if pettype == M::PONY && !self.progress.history.roleplay.pauper {
                 self.put_saddle_on_mon(None, mon, events);
             }
             // its type has been seen up close; a tourist's, photographed
@@ -151,7 +152,7 @@ impl SimulationWorld {
             self.see_monster_closeup(mon, photo.is_some(), events);
         }
         if !petname.is_empty() {
-            self.christen_monst(mon, petname);
+            self.christen_monst(mon, &petname);
         }
         self.initedog(mon, true);
         Some(mon)

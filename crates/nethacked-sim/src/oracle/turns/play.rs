@@ -15,6 +15,7 @@ use super::keys::Command;
 use super::pages::{compared, lines_of};
 use super::replies::{self, without_debug};
 use super::{magic_keys, setup};
+use crate::end::{EndHow, Killer};
 use crate::events::GameEvent;
 use crate::polyself::POLY_CONTROLLED;
 use crate::world::SimulationWorld;
@@ -51,6 +52,11 @@ fn answered_here(
         }
         Command::WizDetect => {
             actual.findit(&mut events);
+        }
+        // C: wizcmds.c wiz_kill
+        Command::WizKillSelf => {
+            let own = Killer::by("his own player");
+            events.extend(actual.end_game(EndHow::Died, own));
         }
         Command::Unknown(text) => events.push(GameEvent::LogMessage { text: text.clone() }),
         Command::NoDirection { keys, trap, then } => {
@@ -153,7 +159,7 @@ pub(super) fn play(
         Err(p) => {
             let d = super::super::compare::unwound(p);
             // C's draws after its `Die?` were dropped, the engine's stay
-            let over = d.text.ends_with("C: no draw left") && actual.game_end().is_some();
+            let over = d.text.ends_with("C: no draw left") && actual.ending.game.is_some();
             return (!over || !touched.outlived).then(|| (None, d.kind, d.text, stub(actual)));
         }
     };
@@ -167,7 +173,7 @@ pub(super) fn play(
     let lines: Vec<_> = lines.collect();
     let lines = lines.iter().map(|l| l.trim_end()).filter(|l| compared(l));
     let mut rust: Vec<&str> = lines.collect();
-    let dead = actual.game_end().is_some();
+    let dead = actual.ending.game.is_some();
     if dead && touched.outlived {
         rust.truncate(msgs.len()); // C's `really_done` did not run
     }
@@ -178,6 +184,9 @@ pub(super) fn play(
             format!("C {msgs:?}, Rust {rust:?}"),
             stub,
         ));
+    }
+    if touched.asked && actual.pending.is_some() {
+        return None;
     }
     if touched.outlived && !dead {
         let text = "C's hero dies in this command (Die?), Rust's lives on";

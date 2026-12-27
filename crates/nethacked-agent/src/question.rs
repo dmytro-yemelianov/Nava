@@ -85,6 +85,8 @@ pub(crate) fn menu_rows(w: &SimulationWorld, q: &QuestionView) -> Vec<Row<usize>
         }
         rows.push((Some(i), line(row.text.clone(), row.letter)));
     }
+    let below = q.heads.iter().filter(|(at, _)| *at >= q.rows.len());
+    rows.extend(below.map(|(_, text)| (None, heading(text.clone()))));
     rows
 }
 

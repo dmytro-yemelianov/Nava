@@ -3,13 +3,15 @@
 //! function on its path, which no port calls yet, and the card that does.
 
 use nethacked_arena::DLevel;
+use nethacked_core::skills::{can_advance, can_advance_freely, next_level};
 use nethacked_core::{ActionAst, Reply};
 use nethacked_i18n::{Locale, Messages};
-use nethacked_types::{Coord, Direction, ItemClass};
+use nethacked_types::{Coord, Direction, ItemClass, Skill};
 
 use super::keys::{direction, Command};
 use crate::events::GameEvent;
-use crate::question::{TeleportAfter, TeleportStage};
+use crate::options::{PARANOID_CONFIRM, PARANOID_PRAY, PARANOID_QUIT};
+use crate::question::{TeleportAfter, TeleportStage, WholeWord};
 use crate::weapon::is_pole;
 use crate::world::SimulationWorld;
 
@@ -115,12 +117,22 @@ fn engraving(answers: &[&str], world: &SimulationWorld) -> Option<Command> {
 
 /// The commands of `#`.
 fn extended_magic(answers: &[&str], world: &SimulationWorld) -> Option<Command> {
+    let really = Messages::really_quit(Locale::En);
+    let whole_quit = world.paranoid(PARANOID_QUIT);
     Some(match *answers.first()? {
-        "ext pray" => match answers.get(1) {
-            // the confirmation alone: nothing is asked of the engine
-            Some(&"yn y") => Command::Act(ActionAst::Pray),
-            _ => Command::Inventory,
-        },
+        // the confirmation alone: nothing is asked of the engine
+        "ext pray" if world.paranoid(PARANOID_PRAY) => {
+            let whole = world.paranoid(PARANOID_CONFIRM);
+            match agreed(whole, Messages::pray_confirm(Locale::En), answers, world) {
+                true => Command::Act(ActionAst::Pray),
+                false => Command::Inventory,
+            }
+        }
+        "ext pray" => Command::Act(ActionAst::Pray),
+        "ext exploremode" => Command::Act(ActionAst::ExploreMode),
+        "ext enhance" => enhanced(answers, world),
+        // C: wizcmds.c wiz_kill, of herself
+        "ext wizkill" if answers.get(1) == Some(&"line yes") => Command::WizKillSelf,
         "ext turn" => Command::Act(ActionAst::TurnUndead),
         "ext jump" => Command::Act(ActionAst::Jump),
         "ext polyself" => Command::Polyself,
@@ -144,9 +156,51 @@ fn extended_magic(answers: &[&str], world: &SimulationWorld) -> Option<Command> 
         "ext name" => return named(answers, world),
         // C: end.c disclose, whose questions the agent asks: its test
         // `disclose_lists_api` plays these scenes
+        "ext quit" if !agreed(whole_quit, really, answers, world) => Command::Inventory,
         "ext quit" => Command::NotPorted("disclose", "M8c"),
         _ => return None,
     })
+}
+
+/// The client's `paranoid_query` before a command: the answers after its name say yes.
+// C: cmd.c paranoid_ynq
+fn agreed(whole: bool, query: &str, answers: &[&str], world: &SimulationWorld) -> bool {
+    let given = &answers[1..];
+    if !whole {
+        return given.first() == Some(&"yn y");
+    }
+    let mut word = WholeWord::new(world, query, false);
+    let mut lines = given.iter().map_while(|a| a.strip_prefix("line "));
+    lines.find_map(|line| word.typed(line)) == Some(Reply::Yes)
+}
+
+/// `#enhance` of the debug mode: whether without practice, then the rows picked.
+// C: weapon.c enhance_weapon_skill
+fn enhanced(answers: &[&str], world: &SimulationWorld) -> Command {
+    let freely = answers.get(1) == Some(&"yn y");
+    let mut tree = world.hero.skills.clone();
+    let mut picked = Vec::new();
+    for letter in answers.iter().filter_map(|a| a.strip_prefix("pick ")) {
+        let (weapons, bare): (Vec<Skill>, _) = Skill::ALL
+            .into_iter()
+            .partition(|s| *s < Skill::FIRST_H_TO_H);
+        let can = |s: &Skill| match freely {
+            true => can_advance_freely(&tree, *s),
+            false => can_advance(&tree, *s),
+        };
+        let row = letter.bytes().next().map_or(0, |l| usize::from(l - b'a'));
+        let mut rows = bare.into_iter().chain(weapons).filter(can);
+        let Some(skill) = rows.nth(row) else { break };
+        drop(rows);
+        tree.skills.insert(skill, next_level(tree.level(skill)));
+        tree.record.push(skill);
+        picked.push(skill);
+    }
+    match (freely, picked.first()) {
+        (true, _) => Command::Act(ActionAst::EnhanceFreely(picked)),
+        (false, Some(skill)) => Command::Act(ActionAst::Enhance(*skill)),
+        (false, None) => Command::Inventory,
+    }
 }
 
 /// `#name` of an object she carries, or of one on the floor under her.

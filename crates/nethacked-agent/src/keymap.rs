@@ -126,6 +126,7 @@ fn talk_or_travel_name(name: &str) -> Option<Command> {
         "retravel" => Command::Retravel,
         "inventorybill" => Command::InventoryBill,
         "overview" => Command::Overview,
+        "exploremode" => Command::ExploreMode,
         "annotate" => Command::Annotate,
         _ => return None,
     })

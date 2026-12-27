@@ -4,6 +4,8 @@ use nethacked_data::{ItemKindId as K, MonsterSpeciesId as M, Prop};
 use nethacked_sim::{ActionAst, GameEvent, SimulationWorld};
 use nethacked_types::{DbDir, DbUnder, Direction, DoorState, Tile};
 
+#[path = "support/made.rs"]
+mod made;
 #[allow(dead_code)]
 #[path = "support/one_hero.rs"]
 mod one_hero;
@@ -189,5 +191,18 @@ fn a_question_asked_again_helps_with_cmdassist() {
             !hint.is_empty(),
             "{option}"
         );
+    }
+}
+
+// C: do.c goto_level
+#[test]
+fn a_quiet_hero_is_not_told_of_the_stairs() {
+    for (options, line) in [(&[][..], true), (&["!verbose"][..], false)] {
+        let mut w = hero(options);
+        made::made(&mut w);
+        made::stairs_at(&mut w, at(HERO.0, HERO.1), false);
+        let events = act(&mut w, ActionAst::Descend);
+        assert_eq!(w.depth, 2, "{events:?}");
+        assert_eq!(told(&events, "You descend the stairs."), line, "{events:?}");
     }
 }

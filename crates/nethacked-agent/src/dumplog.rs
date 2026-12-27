@@ -10,9 +10,9 @@ use crate::endpages::{
     conduct_page, genocided_page, lines_of_events, overview_page, vanquished_page,
 };
 use crate::rip::{death_text, hero_name, summary, tombstone};
-use crate::save::Greeting;
 use crate::session::AgentSession;
 use crate::status::lines_of;
+use nethacked_sim::greeting::Greeting;
 use nethacked_types::COLNO;
 
 impl AgentSession {
@@ -110,11 +110,7 @@ fn spells(w: &SimulationWorld) -> Vec<String> {
 // per line) and dump_end_menu("")'s blank line.
 fn skills(w: &SimulationWorld) -> Vec<String> {
     let mut out = vec![Messages::skills_heading(w.locale).to_string()];
-    out.extend(
-        skill_lines(w, false)
-            .into_iter()
-            .map(|l| format!(" {}", l.text)),
-    );
+    out.extend(skill_lines(w).into_iter().map(|l| format!(" {}", l.text)));
     out.push(String::new());
     out
 }

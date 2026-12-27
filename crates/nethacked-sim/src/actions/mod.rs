@@ -111,7 +111,7 @@ impl SimulationWorld {
             return events;
         };
 
-        if player.is_dead || self.ending.game.is_some() {
+        if (player.is_dead || self.ending.game.is_some()) && !self.asks_die() {
             return events;
         }
 

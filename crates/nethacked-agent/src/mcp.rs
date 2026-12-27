@@ -93,7 +93,16 @@ pub const M4_STEP_ACTIONS: &[&str] = &[
 /// `quaff` without `index` drinks from the fountain or the sink; `dip` takes
 /// `text` "index:here" for the feature underfoot.
 pub const M6A_STEP_ACTIONS: &[&str] = &[
-    "sit", "force", "loot", "tip", "quaff", "dip", "teleport", "overview", "annotate",
+    "sit",
+    "force",
+    "loot",
+    "tip",
+    "quaff",
+    "dip",
+    "teleport",
+    "overview",
+    "annotate",
+    "exploremode",
 ];
 
 /// M7a and M7b: the commands of magic and of items, also in the schema enum. The item is `index`,
