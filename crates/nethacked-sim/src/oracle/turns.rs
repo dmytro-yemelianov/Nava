@@ -28,6 +28,7 @@ mod magic_keys;
 mod menu_keys;
 mod pages;
 mod play;
+mod questions;
 mod replies;
 mod setup;
 mod way_keys;
@@ -36,7 +37,6 @@ use keys::{
     is_setup, picked, travel_action, travel_picking, Command,
 };
 use look_keys::{asks_where_to_look, describe_passed, draw_for_look, looks, pick_key, place_of};
-use magic_keys::chosen_throne;
 use pages::{compared, helps_to_a_direction, shows_a_page, shows_a_passage, ATTRIBUTES};
 use play::play;
 use setup::{ends_at_die, looked, rerolled, set_up, told_of_her_load};
@@ -293,6 +293,7 @@ impl Turns {
             TraceEvent::Menu(m) => self.note_window(m, true),
             TraceEvent::Msg(m) => self.note_line(m),
             TraceEvent::File(name) if playing => self.msgs.push(format!("file {name}")),
+            TraceEvent::Ask(q) if playing => self.touched.asks.push(q.clone()),
             TraceEvent::History(text) if playing => self.msgs.push(format!("history {text}")),
             TraceEvent::Word(helper, word) if playing => self.words.push((*helper, word.clone())),
             _ => {}
@@ -322,8 +323,7 @@ impl Turns {
         self.report.commands += 1;
         let (group, mut replies) = self.take_group();
         let actual = self.actual.get_or_insert_with(|| looked(&self.exp.world));
-        let mut draws = std::mem::take(&mut self.draws);
-        chosen_throne(&group, &mut draws);
+        let draws = std::mem::take(&mut self.draws);
         let msgs = std::mem::take(&mut self.msgs);
         // answers alone, before the first command: "Reroll this character?"
         let rerolls = self.report.played == 0 && group.iter().all(|g| g.starts_with("yn "));
@@ -479,7 +479,10 @@ pub fn replay_turns_from(t: &Trace, prepare: impl Fn(&mut SimulationWorld)) -> T
     }
     if s.report.difference.is_none() && s.report.stopped.is_none() {
         s.touched.outlived |= ends_at_die(t);
-        s.touched.unfinished = matches!(t.events.last(), Some(TraceEvent::Ask(_)));
+        s.touched.unfinished = match t.events.last() {
+            Some(TraceEvent::Ask(q)) => Some(q.clone()),
+            _ => None,
+        };
         s.close();
     }
     s.report.skipped = s.exp.skipped.clone();

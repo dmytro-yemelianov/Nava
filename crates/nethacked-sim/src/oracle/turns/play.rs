@@ -14,7 +14,7 @@ use super::super::Draw;
 use super::keys::Command;
 use super::pages::{compared, lines_of};
 use super::replies::{self, without_debug};
-use super::{list_keys, magic_keys, setup};
+use super::{list_keys, magic_keys, questions, setup};
 use crate::cmdq::Cq;
 use crate::end::{EndHow, Killer};
 use crate::events::GameEvent;
@@ -126,16 +126,16 @@ fn step(
     command: Command,
     replies: &[String],
     forced: bool,
-) -> Vec<GameEvent> {
+) -> (Vec<GameEvent>, Vec<String>) {
     let mut events = Vec::new();
     setup::energy_without_speed(actual);
     if let Some(events) = answered_here(actual, &command, replies) {
-        return events;
+        return (events, Vec::new());
     }
     if let Command::AfterTwoPrefixes(command) = command {
         actual.do_reqmenu(&mut events);
-        events.extend(step(actual, *command, replies, false));
-        return events;
+        let (more, asked) = step(actual, *command, replies, false);
+        return ([events, more].concat(), asked);
     }
     let debug_polyself = matches!(command, Command::Polyself);
     let action = match command {
@@ -171,7 +171,7 @@ fn step(
         }
         None => Vec::new(),
     });
-    answer_all(actual, replies, &mut events);
+    let asked = answer_all(actual, replies, &mut events);
     if debug_polyself {
         // it took no time, and the loop comes round to the next key
         actual.m_everyturn_effect(actual.player_id, &mut events); // C: allmain.c:481
@@ -179,15 +179,22 @@ fn step(
     while actual.hero_helpless() && actual.hero_in_play() {
         events.extend(actual.step_player_action(ActionAst::Wait));
     }
-    events
+    (events, asked)
 }
 
-/// Answers what the engine asks, as C was answered.
-fn answer_all(actual: &mut SimulationWorld, replies: &[String], events: &mut Vec<GameEvent>) {
+/// Answers what the engine asks, as C was answered, and returns the questions it asked.
+fn answer_all(
+    actual: &mut SimulationWorld,
+    replies: &[String],
+    events: &mut Vec<GameEvent>,
+) -> Vec<String> {
     let mut replies = replies.iter();
+    let mut asked = Vec::new();
     while let Some(reply) = replies::shop_reply(actual, &mut replies) {
+        asked.extend(actual.pending_question().map(|q| q.text));
         events.extend(actual.step_player_action(ActionAst::Answer(reply)));
     }
+    asked
 }
 
 /// Plays one action on `actual` (after C's `m` prefix when `forced`) and
@@ -210,15 +217,12 @@ pub(super) fn play(
     );
     let run = catch_unwind(AssertUnwindSafe(|| step(actual, action, replies, forced)));
     let stub = |w: &mut SimulationWorld| w.take_entered_stubs().first().copied();
-    let events = match run {
+    let (events, ours) = match run {
         Ok(e) => e,
         Err(p) => {
             let d = super::super::compare::unwound(p);
             // C's draws after its `Die?` were dropped, the engine's stay
             let over = d.text.ends_with("C: no draw left") && actual.ending.game.is_some();
-            if d.text.ends_with("C: no draw left") && touched.unfinished {
-                return None;
-            }
             return (!over || !touched.outlived).then(|| (None, d.kind, d.text, stub(actual)));
         }
     };
@@ -226,30 +230,42 @@ pub(super) fn play(
     if let Some((kind, text)) = left_over(actual) {
         return Some((None, kind, text, stub));
     }
-    let lines = told_lines(&events, help, msgs, actual.locale);
-    let mut rust: Vec<&str> = lines.iter().map(|l| l.trim_end()).collect();
-    rust.retain(|l| compared(l));
     let dead = actual.ending.game.is_some();
-    if dead && touched.outlived || touched.unfinished {
-        rust.truncate(msgs.len()); // C's `really_done`, or the rest, did not run
-    }
-    let c = msgs
-        .iter()
-        .map(|m| without_debug(m))
-        .filter(|m| compared(m));
-    if rust != c.collect::<Vec<_>>() {
-        let text = format!("C {msgs:?}, Rust {rust:?}");
+    // C's `really_done`, or the rest, did not run
+    let cut = dead && touched.outlived || touched.unfinished.is_some();
+    let told = told_lines(&events, help, msgs, actual.locale);
+    if let Some(text) = lines_differ(&told, msgs, cut) {
         return Some((None, DiffKind::Message, text, stub));
     }
     if touched.outlived && !dead {
         let text = "C's hero dies in this command (Die?), Rust's lives on";
         return Some((None, DiffKind::Hero, text.into(), stub));
     }
-    if touched.unfinished || dead && (touched.outlived || !touched.hero) {
+    if let Some(text) = questions::not_asked(actual, &touched.asks, ours) {
+        return Some((None, DiffKind::Message, text, stub));
+    }
+    if touched.unfinished.is_some() {
+        return None; // the question alone tells that the engine stopped there too
+    }
+    if dead && (touched.outlived || !touched.hero) {
         return None; // C's `done` writes no state of a game that is over
     }
     let first = compare_state(actual, exp, touched).into_iter().next();
     first.map(|d| (monster_of(&d.text), d.kind, d.text, stub))
+}
+
+/// The difference of Rust's lines from C's `msgs`; where C's command is `cut`, of as many.
+fn lines_differ(told: &[String], msgs: &[String], cut: bool) -> Option<String> {
+    let mut rust: Vec<&str> = told.iter().map(|l| l.trim_end()).collect();
+    rust.retain(|l| compared(l));
+    if cut {
+        rust.truncate(msgs.len());
+    }
+    let c = msgs
+        .iter()
+        .map(|m| without_debug(m))
+        .filter(|m| compared(m));
+    (rust != c.collect::<Vec<_>>()).then(|| format!("C {msgs:?}, Rust {rust:?}"))
 }
 
 /// The lines of `events` that the trace has too.

@@ -1,0 +1,151 @@
+//! Whether the engine asks what C asked. A question that C has and the engine has not, or words
+//! otherwise, is a difference; and where the log ends at a question, which tells nothing of the
+//! rest of the command, it is the only proof that the engine stopped there too.
+
+use crate::world::SimulationWorld;
+
+/// The difference of the questions of a command: C asked `asked`, and `actual` asked
+/// `answered`, which C's answers took, besides what is pending. None where her game is over,
+/// whose questions are the frontend's.
+pub(super) fn not_asked(
+    actual: &SimulationWorld,
+    asked: &[String],
+    mut answered: Vec<String>,
+) -> Option<String> {
+    if actual.ending.game.is_some() {
+        return None;
+    }
+    answered.extend(actual.pending_question().map(|q| q.text));
+    let reached = actual.dungeon.dungeons.iter();
+    let one = reached.filter(|d| d.dunlev_ureached != 0).count() <= 1;
+    missing(asked, &answered, one)
+}
+
+/// The questions of C that a frontend asks before it gives the engine the action, by their whole
+/// text: the agent's `confirmed` and `agreed`, its menus, and the client's two levels.
+const FRONTENDS: [&str; 18] = [
+    "Are you sure you want to pray?",              // C: pray.c dopray
+    "Really quit without saving?",                 // C: end.c done2
+    "Kick your steed?",                            // C: dokick.c dokick
+    "Choose which spell to cast",                  // C: spell.c getspell
+    "Cast which spell?",                           // C: spell.c getspell
+    "What do you want to name?",                   // C: do_name.c docallcmd
+    "View discoveries for which sort of objects?", // C: o_init.c doclassdisco
+    "Ordering of discoveries",                     // C: o_init.c choose_disco_sort
+    "Pick up what?",                               // C: pickup.c pickup
+    "What would you like to drop?",                // C: do.c menu_drop, the replay's D of coins
+    "Put in what type of objects?",                // C: pickup.c menu_loot
+    "Advance skills without practice?",            // C: weapon.c enhance_weapon_skill
+    "Pick a skill to advance:",                    // C: weapon.c enhance_weapon_skill
+    "To what experience level do you want to be set?", // C: wizcmds.c wiz_level_change
+    "To what level do you want to teleport?",      // C: teleport.c level_tele
+    "Level teleport to where:",                    // C: dungeon.c print_dungeon
+    "Pick an interesting thing in view for travel destination", // C: getpos.c getpos_menu
+    "Talk to whom? (in what direction)",           // C: sounds.c dochat, its getdir
+];
+
+/// Whether a frontend asks `q`: one of [`FRONTENDS`], or one of the kinds that C words with a
+/// name in it.
+fn of_the_frontend(q: &str) -> bool {
+    // C: cmd.c paranoid_query, which may add `"Yes" or "No":` and "[yes|no]"
+    let q = q.strip_prefix("\"Yes\" or \"No\": ").unwrap_or(q);
+    let paranoid = FRONTENDS[..2]
+        .iter()
+        .any(|p| q.strip_prefix(p).is_some_and(|rest| rest.starts_with(" [")));
+    let between = |start: &str, end: &str| q.starts_with(start) && q.ends_with(end);
+    // C: invent.c getobj, "What do you want to drink? [fg or ?*]"
+    let object = between("What do you want to ", "]") && q.contains("? [");
+    let other = [
+        between("Adjust letter to what [", "(? see used letters)?"), // C: invent.c doorganize
+        between("Do what with ", "?"),                               // C: invent.c itemactions
+        engraving_text(q),
+        between("What do you want to call ", "?"), // C: do_name.c do_mgivenname; docall has "Call"
+        between("What do you want to name this ", "?"), // C: do_name.c do_oname
+        between("Which ", ", Right or Left?"),     // C: do_wear.c accessory_or_armor_on
+        between("Dip ", "?") && q.contains(" into the "), // C: potion.c dodip
+        q.starts_with("Current skills:"),          // C: weapon.c enhance_weapon_skill
+    ];
+    q == "In what direction?"
+        || object
+        || paranoid
+        || other.contains(&true)
+        || FRONTENDS.contains(&q)
+}
+
+/// The line that she engraves, which the frontend asks for.
+// C: engrave.c doengrave
+fn engraving_text(q: &str) -> bool {
+    q.starts_with("What do you want to ") && q.ends_with(" here?")
+}
+
+/// A menu's title that the driver logs and that asks nothing: C shows the window of a
+/// monster's things, and picks the only dungeon of a portal itself.
+// C: invent.c display_minventory; artifact.c invoke_create_portal
+fn asks_nothing(q: &str, one_dungeon: bool) -> bool {
+    q.ends_with(" possessions:") || one_dungeon && q == "Open a portal to which dungeon?"
+}
+
+/// C's first question of `asked` that the engine, which asked `ours` in this order, has not.
+/// A frontend's questions come before the action: after the engine's first none is excused,
+/// but after its menu of a square, which queues the command that the frontend asks for, and the
+/// line of an engraving after the engine's question whether to add to the old one.
+fn missing(asked: &[String], ours: &[String], one_dungeon: bool) -> Option<String> {
+    let mut next = 0;
+    let mut last = "";
+    for c in asked.iter().map(|q| q.trim_end()) {
+        match ours[next..].iter().position(|q| q.trim_end() == c) {
+            Some(at) => {
+                next += at + 1;
+                last = c;
+            }
+            None if asks_nothing(c, one_dungeon) => {}
+            // C: cmd.c there_cmd_menu, here_cmd_menu
+            None if ["", "What do you want to do?"].contains(&last) && of_the_frontend(c) => {}
+            // C: engrave.c doengrave, "add to the current engraving?" comes first
+            None if last.starts_with("Do you want to add to ") && engraving_text(c) => {}
+            None => return Some(format!("C asks {c:?}, Rust asks {:?}", &ours[next..])),
+        }
+    }
+    None
+}
+
+#[cfg(test)]
+mod tests {
+    use super::missing;
+
+    fn texts(of: &[&str]) -> Vec<String> {
+        of.iter().map(|q| q.to_string()).collect()
+    }
+
+    fn differs(asked: &[&str], ours: &[&str]) -> bool {
+        missing(&texts(asked), &texts(ours), false).is_some()
+    }
+
+    #[test]
+    fn a_scene_cut_at_a_question_passes_only_when_that_question_is_pending() {
+        let dry = "Dry up fountain?";
+        assert!(!differs(&[dry], &[dry]));
+        assert!(differs(&[dry], &[]));
+        assert!(differs(&[dry], &["Die?"]));
+    }
+
+    #[test]
+    fn an_answered_question_must_be_asked_in_cs_words_and_order() {
+        assert!(differs(&["Really attack?", "Die?"], &["Die?"]));
+        assert!(differs(
+            &["Die?", "Really attack?"],
+            &["Really attack?", "Die?"]
+        ));
+    }
+
+    #[test]
+    fn only_a_frontends_question_before_the_engines_is_excused() {
+        let zap = "What do you want to zap? [a or ?*]";
+        assert!(!differs(&[zap, "In what direction?"], &[]));
+        assert!(!differs(&[zap, "Die?"], &["Die?"]));
+        assert!(differs(&["Die?", zap], &["Die?"]));
+        assert!(differs(&["Call a scroll labeled ZELGO MER:"], &[]));
+        let (menu, spell) = ("What do you want to do?", "Choose which spell to cast");
+        assert!(!differs(&[menu, spell], &[menu]));
+    }
+}

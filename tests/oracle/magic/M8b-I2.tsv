@@ -27,7 +27,7 @@ i2-do-whatis	whole	2
 i2-do-wield	whole	1
 i2-do-zap	whole	1
 i2-gold	whole	1
-i2-gold-bag	whole	2
+i2-gold-bag	differs Message	0
 i2-gold-menu	whole	2
 i2-gold-misc	whole	16
 i2-gold-none	whole	1
