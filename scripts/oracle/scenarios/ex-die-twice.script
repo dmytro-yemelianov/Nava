@@ -1,6 +1,6 @@
 ; ex-die-twice: she refuses twice, then dies
 @end
-@state
+@turns
 @cap 800
 @want ask Die\?
 @nowizard

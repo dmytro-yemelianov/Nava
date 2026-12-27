@@ -1,8 +1,9 @@
 ; tu-burdened: a heavy pack: the start's lines come after
 @end
-@state
+@turns
 @cap 1200
 @log start
+@keep newgame_end
 @lua -
 @asktutorial
 @magic

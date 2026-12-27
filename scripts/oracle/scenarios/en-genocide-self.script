@@ -1,6 +1,6 @@
 ; en-genocide-self: she reads of genocide and names her own race
 @end
-@state
+@turns
 @cap 800
 @want You die
 @nowizard

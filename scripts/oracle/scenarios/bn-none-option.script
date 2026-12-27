@@ -1,6 +1,6 @@
 ; bn-none-option: none with the option off
 @end
-@state
+@turns
 @cap 800
 @want \A(?!.*^call bones saved).*You die
 @nowizard

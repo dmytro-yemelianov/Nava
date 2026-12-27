@@ -1,6 +1,6 @@
 ; en-quit-paranoid-no: a paranoid quit answered y is no
 @end
-@state
+@turns
 @cap 800
 @want Really quit
 @nowizard

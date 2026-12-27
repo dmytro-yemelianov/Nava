@@ -1,6 +1,6 @@
 ; bn-none-explore: none in explore mode
 @end
-@state
+@turns
 @cap 800
 @want \A(?!.*^call bones saved).*non-scoring
 @nowizard

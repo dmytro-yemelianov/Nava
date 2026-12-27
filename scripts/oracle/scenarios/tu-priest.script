@@ -1,8 +1,9 @@
 ; tu-priest: a priest's pack and spells are put aside and come back
 @end
-@state
+@turns
 @cap 1200
 @log start
+@keep newgame_end
 @lua -
 @asktutorial
 @magic

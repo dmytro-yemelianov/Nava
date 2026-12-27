@@ -1,6 +1,6 @@
 ; bn-none-shallow: none at depth 1
 @end
-@state
+@turns
 @cap 800
 @want \A(?!.*^call bones saved).*You die
 @nowizard

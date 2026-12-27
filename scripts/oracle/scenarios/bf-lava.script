@@ -1,6 +1,6 @@
 ; bf-lava: the next game finds the bones of bn-lava
 @end
-@state
+@turns
 @cap 800
 @want ^call bones got
 @nowizard

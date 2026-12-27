@@ -1,6 +1,6 @@
 ; ex-terrain: #terrain shows more in the explore mode
 @end
-@state
+@turns
 @cap 800
 @want (known map|full map)
 @nowizard

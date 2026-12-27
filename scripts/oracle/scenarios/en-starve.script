@@ -1,6 +1,6 @@
 ; en-starve: she starves
 @end
-@state
+@turns
 @cap 800
 @want (starvation|starved)
 @nowizard

@@ -1,6 +1,6 @@
 ; sc-option-none: scores: none shown
 @end
-@state
+@turns
 @cap 800
 @want Farvel
 @nowizard

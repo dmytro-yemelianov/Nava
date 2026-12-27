@@ -1,6 +1,6 @@
 ; ex-die-yes: she dies in the explore mode: no score, no bones
 @end
-@state
+@turns
 @cap 800
 @want Since you were in discover mode
 @nowizard

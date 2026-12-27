@@ -1,6 +1,6 @@
 ; ex-enter: she enters the explore mode
 @end
-@state
+@turns
 @cap 800
 @want You are now in non-scoring explore mode
 @nowizard

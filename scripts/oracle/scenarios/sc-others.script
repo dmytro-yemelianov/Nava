@@ -1,6 +1,6 @@
 ; sc-others: entries of others do not limit hers
 @end
-@state
+@turns
 @cap 800
 @want You made the top ten list
 @nowizard

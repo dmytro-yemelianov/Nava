@@ -1,6 +1,6 @@
 ; en-stone: a cockatrice corpse turns her to stone
 @end
-@state
+@turns
 @cap 800
 @want (petrified|turn to stone)
 @nowizard

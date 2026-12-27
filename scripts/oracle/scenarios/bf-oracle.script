@@ -1,6 +1,6 @@
 ; bf-oracle: the Oracle's bones at this game's depth
 @end
-@state
+@turns
 @cap 800
 @want ^call bones got
 @nowizard

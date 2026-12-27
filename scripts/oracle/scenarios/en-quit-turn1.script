@@ -1,6 +1,6 @@
 ; en-quit-turn1: she quits on the first turn: no Do not pass Go for a quit
 @end
-@state
+@turns
 @cap 800
 @want after 1 move\.
 @nowizard

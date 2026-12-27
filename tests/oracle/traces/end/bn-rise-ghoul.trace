@@ -27,7 +27,7 @@
 # record-1: 5.0.0 400 0 9 9 0 16 1 20261213 20261213 0 Val Hum Fem Neu wizard,killed by a ghoul
 # xlog-1: version=5.0.0	points=400	deathdnum=0	deathlev=9	maxlvl=9	hp=0	maxhp=16	deaths=1	deathdate=20261213	birthdate=20261213	uid=0	role=Val	race=Hum	gender=Fem	align=Neu	name=wizard	death=killed by a ghoul	conduct=0x2fff	turns=2	achieve=0x20000	achieveX=entered_a_temple	conductX=foodless,vegan,vegetarian,atheist,weaponless,pacifist,illiterate,polyless,polyselfless,wishless,artiwishless,genocideless,petless,unrerolled	realtime=0	starttime=1797163200	endtime=1797163200	gender0=Fem	align0=Neu	flags=0x4	gold=0	wish_cnt=0	arti_wish_cnt=0	bones=0	rerolls=0
 # bones-left: bonD0.9.Z
-# script-hash: 03c17306bffa6d52
+# script-hash: 474eb3a11c05ab7b
 level begin dnum=0 dlevel=9 depth=9 ledger=9 cols=80 rows=21 nroom=0 flags={"noteleport":0,"hardfloor":0,"nommap":0,"shortsighted":0,"has_temple":0,"has_shop":0,"has_vault":0,"has_zoo":0,"has_court":0,"has_morgue":0,"has_beehive":0,"has_barracks":0,"has_swamp":0,"has_town":0,"sokoban_rules":0,"is_maze_lev":0,"is_cavernous_lev":0,"arboreal":0,"rndmongen":0,"deathdrops":1,"graveyard":0,"noautosearch":0,"fumaroles":0,"stormy":0,"temperature":0,"nfountains":0,"nsinks":0,"debug_mongen":0} special={"rogue":0,"water":0,"air":0,"fire":0,"earth":0,"astral":0,"stronghold":0,"knox":0,"medusa":0,"oracle":0,"valley":0,"sanctum":0,"wiz1":0,"bigroom":0,"juiblex":0,"mineend":0,"sokoban":0,"endgame":0,"hell":0,"quest":0,"mines":0,"wtower":0,"vtower":0,"invocation":0}
 level looks 97:100 98:97 100:98 146:148 147:149 148:147 149:146 159:161 161:159 166:171 167:169 169:167 170:166 171:172 172:170 173:186 174:189 175:188 176:174 177:175 178:198 179:200 180:199 181:173 182:193 183:194 184:182 185:191 186:183 187:178 188:181 189:187 190:192 191:185 192:184 193:177 194:176 195:196 196:190 197:195 198:179 199:197 200:180 201:205 202:209 203:211 204:208 205:204 206:210 207:206 208:203 209:202 210:201 211:207 297:316 298:307 299:297 300:318 302:303 303:315 304:299 305:313 306:304 307:314 308:306 309:312 310:309 311:321 312:298 313:320 314:308 315:311 316:305 317:300 318:319 319:302 320:317 321:310 323:326 324:360 325:323 326:329 327:353 328:335 329:333 331:338 332:337 333:331 335:362 336:325 337:340 338:339 339:332 340:359 341:347 342:344 343:350 344:363 345:336 346:357 347:358 348:345 349:356 350:355 351:327 353:351 354:341 355:349 356:346 357:342 358:354 359:348 360:343 361:324 362:361 363:328 366:392 367:401 368:371 369:374 370:386 371:402 372:397 373:382 374:406 375:376 376:395 377:372 378:366 379:389 380:368 381:403 382:404 383:400 384:385 385:391 386:370 387:380 388:384 389:394 391:373 392:383 393:377 394:379 395:375 396:381 397:388 398:387 400:393 401:405 402:369 403:378 404:367 405:396 406:398 410:417 411:435 412:434 413:412 415:419 416:415 417:420 418:411 419:436 420:416 421:430 422:418 423:413 424:425 425:433 426:432 427:421 428:424 429:423 430:431 431:428 432:422 433:437 434:426 435:429 436:410 437:427 448:443
 level row 0 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
@@ -70,6 +70,8 @@ rng rn2(12)=1 @mcalcmove mon.c:1164
 rng rn2(70)=18 @maybe_generate_rnd_mon allmain.c:166
 rng rn2(100)=16 @regen_hp allmain.c:662
 rng rn2(88)=75 @moveloop_core allmain.c:360
+mon 112 movement=12
+hero moves=2 track={"cnt":1,"pnt":1,"sq":[[10,5]]}
 cmd key m
 cmd key s
 rng rn2(5)=3 @distfleeck monmove.c:538

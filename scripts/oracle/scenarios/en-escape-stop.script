@@ -1,6 +1,6 @@
 ; en-escape-stop: q at the first question: the valuables are not listed
 @end
-@state
+@turns
 @cap 800
 @want escaped
 @nowizard

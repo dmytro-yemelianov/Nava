@@ -1,6 +1,6 @@
 ; bn-gold: gold outside a shop
 @end
-@state
+@turns
 @cap 800
 @want ^call bones saved
 @nowizard

@@ -1,8 +1,9 @@
 ; tu-portal-items: the pack of the tutorial stays there
 @end
-@state
+@turns
 @cap 1200
 @log start
+@keep newgame_end
 @lua -
 @asktutorial
 @magic

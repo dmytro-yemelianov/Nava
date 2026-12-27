@@ -1,6 +1,6 @@
 ; en-disclose-n: every question answered n
 @end
-@state
+@turns
 @cap 800
 @want Do you want your possessions identified
 @nowizard

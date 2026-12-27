@@ -1,6 +1,6 @@
 ; en-shop: she picks up in a shop and dies there: the keeper takes her things
 @end
-@state
+@turns
 @cap 800
 @want takes all your possessions
 @nowizard

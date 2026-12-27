@@ -1,6 +1,6 @@
 ; en-cat: a cat in its box is drawn once at the end
 @end
-@state
+@turns
 @cap 800
 @want (?i)\bcat\b
 @nowizard

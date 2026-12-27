@@ -1,6 +1,6 @@
 ; en-slime: green slime turns her; a slime keeps her things
 @end
-@state
+@turns
 @cap 800
 @want You turn into a green slime
 @nowizard

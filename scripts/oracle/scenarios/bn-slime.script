@@ -1,6 +1,6 @@
 ; bn-slime: slime keeps her things
 @end
-@state
+@turns
 @cap 800
 @want ^call bones saved
 @nowizard

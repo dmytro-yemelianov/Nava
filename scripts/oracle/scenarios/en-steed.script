@@ -1,6 +1,6 @@
 ; en-steed: she dies on her pony
 @end
-@state
+@turns
 @cap 800
 @want You die
 @nowizard

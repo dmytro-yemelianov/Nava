@@ -30,7 +30,7 @@
 # record-4: 5.0.0 89997 0 3 3 0 16 1 20260101 20250101 1003 Val Hum Fem Neu o3,killed by a newt
 # xlog-1: version=5.0.0	points=450	deathdnum=0	deathlev=1	maxlvl=1	hp=0	maxhp=16	deaths=1	deathdate=20261213	birthdate=20261213	uid=0	role=Val	race=Hum	gender=Fem	align=Neu	name=wizard	death=shot herself with a death ray	conduct=0x2fff	turns=3	achieve=0x0	achieveX=	conductX=foodless,vegan,vegetarian,atheist,weaponless,pacifist,illiterate,polyless,polyselfless,wishless,artiwishless,genocideless,petless,unrerolled	realtime=0	starttime=1797163200	endtime=1797163200	gender0=Fem	align0=Neu	flags=0x6	gold=500	wish_cnt=0	arti_wish_cnt=0	bones=0	rerolls=0
 # record-from: others.record
-# script-hash: ca5cc60efdd3de9c
+# script-hash: 0114fb2fa2312338
 level begin dnum=0 dlevel=1 depth=1 ledger=1 cols=80 rows=21 nroom=0 flags={"noteleport":0,"hardfloor":0,"nommap":0,"shortsighted":0,"has_temple":0,"has_shop":0,"has_vault":0,"has_zoo":0,"has_court":0,"has_morgue":0,"has_beehive":0,"has_barracks":0,"has_swamp":0,"has_town":0,"sokoban_rules":0,"is_maze_lev":0,"is_cavernous_lev":0,"arboreal":0,"rndmongen":0,"deathdrops":1,"graveyard":0,"noautosearch":0,"fumaroles":0,"stormy":0,"temperature":0,"nfountains":0,"nsinks":0,"debug_mongen":0} special={"rogue":0,"water":0,"air":0,"fire":0,"earth":0,"astral":0,"stronghold":0,"knox":0,"medusa":0,"oracle":0,"valley":0,"sanctum":0,"wiz1":0,"bigroom":0,"juiblex":0,"mineend":0,"sokoban":0,"endgame":0,"hell":0,"quest":0,"mines":0,"wtower":0,"vtower":0,"invocation":0}
 level looks 97:100 98:99 99:98 100:97 147:149 149:147 159:160 160:162 162:159 169:171 170:169 171:170 173:188 174:176 175:190 176:197 177:178 178:194 179:193 181:175 182:196 183:199 184:174 185:184 186:200 187:198 188:177 189:173 190:179 191:187 192:181 193:183 194:182 196:191 197:186 198:192 199:185 200:189 201:202 202:208 204:207 205:206 206:201 207:205 208:204 209:211 211:209 297:308 298:303 299:300 300:310 301:320 302:317 303:315 304:312 305:318 306:304 307:321 308:302 309:307 310:298 311:301 312:306 315:297 316:311 317:309 318:319 319:305 320:299 321:316 323:341 324:362 325:346 326:323 327:343 328:351 329:340 330:334 331:325 332:333 333:329 334:357 335:358 337:355 339:348 340:344 341:327 342:360 343:354 344:361 345:349 346:330 347:337 348:356 349:328 350:332 351:324 352:350 353:335 354:353 355:339 356:331 357:359 358:345 359:347 360:342 361:363 362:326 363:352 366:391 367:401 368:367 369:405 370:374 371:390 372:370 373:386 374:366 375:369 376:382 377:392 378:375 379:396 380:406 381:403 382:385 383:388 384:389 385:371 386:394 387:372 388:373 389:380 390:381 391:368 392:383 393:395 394:387 395:378 396:384 397:393 398:379 399:404 400:402 401:376 402:397 403:400 404:377 405:399 406:398 410:420 411:433 412:418 413:427 414:421 415:414 416:424 417:412 418:423 419:436 420:416 421:428 422:437 423:413 424:417 425:410 426:411 427:430 428:425 429:431 430:434 431:415 432:426 433:429 434:419 436:422 437:432 446:443 457:443
 level row 0 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
@@ -64,9 +64,11 @@ hero x=10 y=5 dnum=0 dlevel=1 hp=16 hpmax=16 ulevel=1 str=19 luck=0 uluck=0 more
 cmd key .
 rng rn2(70)=1 @maybe_generate_rnd_mon allmain.c:166
 rng rn2(76)=44 @moveloop_core allmain.c:360
+hero moves=2 track={"cnt":1,"pnt":1,"sq":[[10,5]]}
 cmd key .
 rng rn2(70)=52 @maybe_generate_rnd_mon allmain.c:166
 rng rn2(76)=26 @moveloop_core allmain.c:360
+hero moves=3 track={"cnt":2,"pnt":2,"sq":[[10,5],[10,5]]}
 cmd key #
 cmd ext exploremode
 msg Beware!  From explore mode there will be no return to normal game,

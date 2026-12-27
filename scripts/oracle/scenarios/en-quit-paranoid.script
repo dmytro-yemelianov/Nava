@@ -1,6 +1,6 @@
 ; en-quit-paranoid: a paranoid quit wants yes in words
 @end
-@state
+@turns
 @cap 800
 @want quit
 @nowizard

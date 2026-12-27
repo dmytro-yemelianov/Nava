@@ -24,7 +24,7 @@
 # debug_flags: mongen=on hunger=on
 # seed: 800941336
 # now: 1797163200
-# script-hash: 21920175a15d8ba4
+# script-hash: 7587a5d2d4843b71
 step init_objects ident=2
 rng rn2(2)=1 @randomize_gem_colors o_init.c:89
 rng rn2(2)=1 @randomize_gem_colors o_init.c:92
@@ -419,10 +419,12 @@ rng rn2(20)=2 @vary_init_attr attrib.c:769
 step u_init_skills_discoveries ident=97
 hero str=10 moves=1 ident=97 int=14 wis=18 dex=10 con=15 cha=8 amax=[10,14,18,10,15,8] lastinvnr=8 pack=[{"o_id":63,"otyp":73,"quan":1,"spe":1,"corpsenm":-1,"owt":30,"blessed":1,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":97},{"o_id":64,"otyp":143,"quan":1,"spe":0,"corpsenm":-1,"owt":15,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":98},{"o_id":65,"otyp":150,"quan":1,"spe":0,"corpsenm":-1,"owt":30,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":99},{"o_id":68,"otyp":322,"quan":4,"spe":0,"corpsenm":0,"owt":80,"blessed":1,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":100},{"o_id":73,"otyp":284,"quan":1,"spe":0,"corpsenm":-1,"owt":1,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":101},{"o_id":75,"otyp":283,"quan":1,"spe":0,"corpsenm":-1,"owt":1,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":102},{"o_id":84,"otyp":372,"quan":1,"spe":0,"corpsenm":-1,"owt":50,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":103},{"o_id":94,"otyp":383,"quan":1,"spe":0,"corpsenm":-1,"owt":50,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":104},{"o_id":95,"otyp":414,"quan":1,"spe":3,"corpsenm":-1,"owt":7,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":105}]
 step newgame_end ident=97
-draws 10
 hero ac=7 spells=[[372,1,20000],[383,2,20000]] skills=[[10,1,4,0],[11,2,4,20],[12,1,4,0],[13,1,4,0],[14,1,4,0],[15,1,4,0],[16,1,3,0],[17,1,3,0],[18,1,3,0],[19,1,2,0],[20,1,2,0],[21,1,2,0],[22,1,2,0],[23,1,2,0],[24,1,2,0],[25,1,2,0],[27,1,3,0],[29,1,4,0],[30,1,4,0],[32,2,4,20],[35,1,2,0]] pack=[{"o_id":63,"otyp":73,"quan":1,"spe":1,"corpsenm":-1,"owt":30,"blessed":1,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":256,"invlet":97},{"o_id":64,"otyp":143,"quan":1,"spe":0,"corpsenm":-1,"owt":15,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":2,"invlet":98},{"o_id":65,"otyp":150,"quan":1,"spe":0,"corpsenm":-1,"owt":30,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":8,"invlet":99},{"o_id":68,"otyp":322,"quan":4,"spe":0,"corpsenm":0,"owt":80,"blessed":1,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":100},{"o_id":73,"otyp":284,"quan":1,"spe":0,"corpsenm":-1,"owt":1,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":101},{"o_id":75,"otyp":283,"quan":1,"spe":0,"corpsenm":-1,"owt":1,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":102},{"o_id":84,"otyp":372,"quan":1,"spe":0,"corpsenm":-1,"owt":50,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":103},{"o_id":94,"otyp":383,"quan":1,"spe":0,"corpsenm":-1,"owt":50,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":104},{"o_id":95,"otyp":414,"quan":1,"spe":3,"corpsenm":-1,"owt":7,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":105}]
 msg Hello Oracle, welcome to NetHack!  You are a lawful human Priestess.
 msg You are in non-scoring explore/discovery mode.
+rng rnd(9000)=5510 @moveloop_preamble allmain.c:72
+rng rnd(30)=17 @moveloop_preamble allmain.c:79
+hero umovement=12 uz0=0,1
 level begin dnum=0 dlevel=1 depth=1 ledger=1 cols=80 rows=21 nroom=7 flags={"noteleport":0,"hardfloor":0,"nommap":0,"shortsighted":0,"has_temple":0,"has_shop":0,"has_vault":1,"has_zoo":0,"has_court":0,"has_morgue":0,"has_beehive":0,"has_barracks":0,"has_swamp":0,"has_town":0,"sokoban_rules":0,"is_maze_lev":0,"is_cavernous_lev":0,"arboreal":0,"rndmongen":1,"deathdrops":1,"graveyard":0,"noautosearch":0,"fumaroles":0,"stormy":0,"temperature":0,"nfountains":0,"nsinks":0,"debug_mongen":0} special={"rogue":0,"water":0,"air":0,"fire":0,"earth":0,"astral":0,"stronghold":0,"knox":0,"medusa":0,"oracle":0,"valley":0,"sanctum":0,"wiz1":0,"bigroom":0,"juiblex":0,"mineend":0,"sokoban":0,"endgame":0,"hell":0,"quest":0,"mines":0,"wtower":0,"vtower":0,"invocation":0}
 level looks 97:98 98:97 146:148 148:149 149:146 161:162 162:161 166:169 167:172 168:166 169:170 170:167 172:168 173:185 174:191 175:198 176:181 177:188 178:187 179:175 180:195 181:173 182:200 183:190 185:177 186:176 187:193 188:180 189:174 190:179 191:186 192:199 193:196 195:183 196:178 198:189 199:182 200:192 201:209 202:208 203:202 204:203 205:204 206:210 207:206 208:205 209:207 210:211 211:201 297:314 298:302 299:304 300:301 301:309 302:321 303:308 304:310 305:303 306:311 307:306 308:318 309:319 310:297 311:299 312:317 313:320 314:305 316:307 317:316 318:313 319:298 320:300 321:312 323:348 324:328 325:324 326:331 327:363 328:345 329:352 330:359 331:326 332:329 333:347 334:355 335:337 336:327 337:341 338:330 339:353 340:323 341:340 342:332 343:333 344:360 345:349 346:357 347:342 348:338 349:362 350:351 351:343 352:325 353:336 354:334 355:354 356:361 357:358 358:350 359:335 360:356 361:346 362:344 363:339 366:386 367:403 368:375 369:397 370:404 371:387 372:395 373:374 374:380 375:382 376:391 377:371 378:379 379:369 380:390 381:402 382:378 383:401 384:393 385:377 386:384 387:399 388:372 389:396 390:400 391:398 392:389 393:406 394:388 395:368 396:381 397:392 398:383 399:366 400:385 401:367 402:376 403:394 404:373 406:370 410:427 411:437 412:415 413:426 414:420 415:410 416:421 417:414 418:430 419:413 420:419 421:424 422:418 423:417 424:432 426:416 427:436 428:422 429:411 430:412 431:435 432:423 433:428 434:433 435:434 436:431 437:429 446:443 448:443 457:440
 level row 0 typ=20{7}2O20{41}2O20{30} flags=0O0800{68}080O{9} bits=00{80} seenv=00{80} roomno=00{80}
@@ -484,6 +486,16 @@ vitals 116 born=1 died=0 flags=16
 vitals 158 born=1 died=0 flags=0
 vitals 322 born=1 died=0 flags=0
 cmd key s
+rng rn2(12)=7 @mcalcmove mon.c:1164
+rng rn2(12)=2 @mcalcmove mon.c:1164
+rng rn2(12)=6 @mcalcmove mon.c:1164
+rng rn2(12)=11 @mcalcmove mon.c:1164
+rng rn2(70)=47 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(200)=136 @dosounds sounds.c:238
+rng rn2(20)=18 @gethungry eat.c:3194
+rng rn2(70)=7 @moveloop_core allmain.c:360
+mon 21 movement=12
+hero moves=2 uhunger=899 track={"cnt":1,"pnt":1,"sq":[[9,2]]} spells=[[372,1,19999],[383,2,19999]]
 cmd key \s
 msg Unknown command ' '.
 cmd key \s

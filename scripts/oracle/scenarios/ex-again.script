@@ -1,6 +1,6 @@
 ; ex-again: she is in it already
 @end
-@state
+@turns
 @cap 800
 @want You are already in explore mode
 @nowizard

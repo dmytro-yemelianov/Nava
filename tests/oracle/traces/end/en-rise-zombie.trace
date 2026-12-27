@@ -25,7 +25,7 @@
 # seed: 1635982812
 # now: 1797163200
 # xlog-1: version=5.0.0	points=0	deathdnum=0	deathlev=1	maxlvl=1	hp=0	maxhp=16	deaths=1	deathdate=20261213	birthdate=20261213	uid=0	role=Val	race=Hum	gender=Fem	align=Neu	name=wizard	death=killed by a human zombie	conduct=0x2fff	turns=3	achieve=0x0	achieveX=	conductX=foodless,vegan,vegetarian,atheist,weaponless,pacifist,illiterate,polyless,polyselfless,wishless,artiwishless,genocideless,petless,unrerolled	realtime=0	starttime=1797163200	endtime=1797163200	gender0=Fem	align0=Neu	flags=0x4	gold=0	wish_cnt=0	arti_wish_cnt=0	bones=0	rerolls=0
-# script-hash: e781a7e19b134f5c
+# script-hash: 44e9352f498593dd
 level begin dnum=0 dlevel=1 depth=1 ledger=1 cols=80 rows=21 nroom=0 flags={"noteleport":0,"hardfloor":0,"nommap":0,"shortsighted":0,"has_temple":0,"has_shop":0,"has_vault":0,"has_zoo":0,"has_court":0,"has_morgue":0,"has_beehive":0,"has_barracks":0,"has_swamp":0,"has_town":0,"sokoban_rules":0,"is_maze_lev":0,"is_cavernous_lev":0,"arboreal":0,"rndmongen":0,"deathdrops":1,"graveyard":0,"noautosearch":0,"fumaroles":0,"stormy":0,"temperature":0,"nfountains":0,"nsinks":0,"debug_mongen":0} special={"rogue":0,"water":0,"air":0,"fire":0,"earth":0,"astral":0,"stronghold":0,"knox":0,"medusa":0,"oracle":0,"valley":0,"sanctum":0,"wiz1":0,"bigroom":0,"juiblex":0,"mineend":0,"sokoban":0,"endgame":0,"hell":0,"quest":0,"mines":0,"wtower":0,"vtower":0,"invocation":0}
 level looks 97:99 98:97 99:100 100:98 146:147 147:148 148:149 149:146 160:162 161:160 162:161 166:169 167:168 168:167 169:166 170:171 171:172 172:170 173:182 174:198 175:180 176:191 177:193 178:199 179:185 180:196 181:187 182:200 183:173 184:177 185:183 186:175 187:197 188:176 189:184 190:186 191:192 192:174 193:189 194:178 195:188 196:181 197:179 198:190 199:194 200:195 202:208 203:209 204:203 205:207 206:205 207:211 208:210 209:202 210:204 211:206 297:307 298:317 299:316 300:310 301:314 302:320 303:301 304:312 305:321 306:300 307:308 308:304 309:319 310:318 311:303 312:297 313:306 314:299 315:313 316:309 317:302 318:298 319:311 320:305 321:315 323:344 324:328 325:341 326:324 327:351 328:357 329:350 330:326 331:361 332:333 333:356 334:331 335:360 336:358 339:342 340:352 341:343 342:336 343:355 344:359 345:354 346:332 347:353 348:363 349:362 350:323 351:334 352:348 353:330 354:339 355:346 356:335 357:340 358:325 359:327 360:345 361:347 362:349 363:329 366:386 367:370 368:395 369:393 370:384 371:377 372:382 373:381 374:368 375:406 376:397 377:374 378:404 379:396 380:385 381:398 382:402 383:371 384:380 385:387 386:369 387:399 388:401 389:367 391:366 392:378 393:373 394:405 395:389 396:379 397:383 398:400 399:372 400:391 401:388 402:394 403:375 404:392 405:403 406:376 410:427 411:428 412:432 413:414 414:431 415:422 416:410 417:416 418:423 419:417 420:418 421:436 422:415 423:429 424:433 425:413 426:425 427:411 428:421 429:434 430:426 431:420 432:419 433:430 434:412 435:424 436:437 437:435 446:443 448:443 457:440
 level row 0 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
@@ -66,6 +66,7 @@ rng rn2(12)=7 @mcalcmove mon.c:1164
 rng rn2(70)=11 @maybe_generate_rnd_mon allmain.c:166
 rng rn2(100)=62 @regen_hp allmain.c:662
 rng rn2(70)=46 @moveloop_core allmain.c:360
+hero moves=2 track={"cnt":1,"pnt":1,"sq":[[10,5]]}
 cmd key m
 cmd key s
 rng rn2(12)=1 @mcalcmove mon.c:1164
@@ -73,6 +74,8 @@ rng rn2(70)=53 @maybe_generate_rnd_mon allmain.c:166
 rng rn2(100)=71 @regen_hp allmain.c:662
 rng rn2(70)=27 @moveloop_core allmain.c:360
 rng rn2(31)=27 @moveloop_core allmain.c:415
+mon 70 movement=12
+hero moves=3 track={"cnt":2,"pnt":2,"sq":[[10,5],[10,5]]}
 cmd key m
 cmd key s
 rng rn2(5)=0 @distfleeck monmove.c:538

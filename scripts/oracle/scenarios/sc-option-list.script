@@ -1,6 +1,6 @@
 ; sc-option-list: scores: two from the top, one around, her own
 @end
-@state
+@turns
 @cap 800
 @want Points
 @nowizard

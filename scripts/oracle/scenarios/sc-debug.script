@@ -1,6 +1,6 @@
 ; sc-debug: debug mode takes no entry
 @end
-@state
+@turns
 @cap 800
 @want Since you were in wizard mode
 @magic

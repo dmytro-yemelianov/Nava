@@ -1,8 +1,9 @@
 ; tu-pet: her pet stays on level 1
 @end
-@state
+@turns
 @cap 1200
 @log start
+@keep newgame_end
 @lua -
 @asktutorial
 @magic

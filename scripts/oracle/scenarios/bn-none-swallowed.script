@@ -1,6 +1,6 @@
 ; bn-none-swallowed: none while swallowed
 @end
-@state
+@turns
 @cap 800
 @want \A(?!.*^call bones saved).*engulf
 @nowizard

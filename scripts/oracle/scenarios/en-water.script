@@ -1,6 +1,6 @@
 ; en-water: water: she drowns
 @end
-@state
+@turns
 @cap 800
 @want drown
 @nowizard

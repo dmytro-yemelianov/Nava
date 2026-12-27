@@ -1,6 +1,6 @@
 ; bn-ghost: a ghost over her things, with everything resetobjs changes
 @end
-@state
+@turns
 @cap 800
 @want ^call bones saved
 @nowizard

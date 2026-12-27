@@ -1,6 +1,6 @@
 ; bn-punished: punished: the ball and chain go
 @end
-@state
+@turns
 @cap 800
 @want ^call bones saved
 @nowizard

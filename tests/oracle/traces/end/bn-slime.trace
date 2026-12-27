@@ -27,7 +27,7 @@
 # record-1: 5.0.0 400 0 9 9 0 16 1 20261213 20261213 0 Val Hum Fem Neu wizard,turned into green slime
 # xlog-1: version=5.0.0	points=400	deathdnum=0	deathlev=9	maxlvl=9	hp=0	maxhp=16	deaths=1	deathdate=20261213	birthdate=20261213	uid=0	role=Val	race=Hum	gender=Fem	align=Neu	name=wizard	death=turned into green slime	conduct=0x2efc	turns=12	achieve=0x0	achieveX=	conductX=vegetarian,atheist,weaponless,pacifist,illiterate,polyless,wishless,artiwishless,genocideless,petless,unrerolled	realtime=0	starttime=1797163200	endtime=1797163200	gender0=Fem	align0=Neu	flags=0x4	gold=0	wish_cnt=0	arti_wish_cnt=0	bones=0	rerolls=0
 # bones-left: bonD0.9.Z
-# script-hash: 65824ec10058f436
+# script-hash: 239f0bfb6177bfe0
 level begin dnum=0 dlevel=9 depth=9 ledger=9 cols=80 rows=21 nroom=0 flags={"noteleport":0,"hardfloor":0,"nommap":0,"shortsighted":0,"has_temple":0,"has_shop":0,"has_vault":0,"has_zoo":0,"has_court":0,"has_morgue":0,"has_beehive":0,"has_barracks":0,"has_swamp":0,"has_town":0,"sokoban_rules":0,"is_maze_lev":0,"is_cavernous_lev":0,"arboreal":0,"rndmongen":0,"deathdrops":1,"graveyard":0,"noautosearch":0,"fumaroles":0,"stormy":0,"temperature":0,"nfountains":0,"nsinks":0,"debug_mongen":0} special={"rogue":0,"water":0,"air":0,"fire":0,"earth":0,"astral":0,"stronghold":0,"knox":0,"medusa":0,"oracle":0,"valley":0,"sanctum":0,"wiz1":0,"bigroom":0,"juiblex":0,"mineend":0,"sokoban":0,"endgame":0,"hell":0,"quest":0,"mines":0,"wtower":0,"vtower":0,"invocation":0}
 level looks 97:98 98:100 99:97 100:99 146:147 147:148 148:146 161:162 162:161 166:172 168:166 169:168 172:169 173:179 174:190 175:196 176:184 177:191 178:189 179:175 180:198 181:177 182:174 184:199 185:187 186:192 187:185 188:195 189:193 190:176 191:173 192:181 193:182 194:200 195:188 196:186 197:194 198:178 199:197 200:180 201:205 202:210 203:211 204:201 205:206 206:203 207:209 208:204 209:202 210:208 211:207 297:312 298:304 299:309 300:320 301:315 302:298 304:314 305:311 306:310 309:302 310:305 311:313 312:321 313:301 314:317 315:297 316:306 317:300 318:316 319:299 320:319 321:318 323:333 324:338 325:355 326:347 327:325 328:332 329:327 330:329 331:354 332:352 333:356 334:337 335:330 336:363 337:357 338:326 339:351 340:323 341:349 342:346 343:359 344:331 345:335 346:350 347:334 348:339 349:360 350:361 351:353 352:343 353:341 354:328 355:358 356:340 357:345 358:362 359:324 360:342 361:336 362:344 363:348 366:384 367:388 368:390 369:391 370:381 371:370 372:398 373:375 374:395 375:382 376:400 377:405 378:402 379:404 380:403 381:385 382:393 383:376 384:389 385:406 386:378 387:396 388:372 389:379 390:380 391:371 392:383 393:368 395:367 396:387 397:392 398:369 400:397 402:386 403:366 404:377 405:374 406:373 410:423 411:413 412:430 413:426 414:418 415:436 416:431 417:424 418:422 419:435 420:415 421:417 422:437 423:416 424:427 425:411 426:432 427:429 429:420 430:414 431:419 432:421 433:425 434:410 435:412 436:433 437:434 446:443 457:443 479:480 480:479
 level row 0 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
@@ -63,6 +63,7 @@ vitals 322 born=3 died=0 flags=0
 cmd key .
 rng rn2(70)=12 @maybe_generate_rnd_mon allmain.c:166
 rng rn2(79)=62 @moveloop_core allmain.c:360
+hero moves=2 track={"cnt":1,"pnt":1,"sq":[[10,5]]}
 cmd key e
 ask What do you want to eat? [b or ?*]
 cmd yn b
@@ -96,22 +97,27 @@ msg Your limbs are getting oozy.
 rng rn2(2)=0 @exercise attrib.c:509
 rng rn2(100)=6 @regen_hp allmain.c:662
 rng rn2(79)=61 @moveloop_core allmain.c:360
+level timers n=0 list=[]
+hero hp=8 moves=6 uhunger=918 dkillers=[[22,0,""]] props=[[2,0,0,352321536],[7,0,0,13],[22,0,0,6]] track={"cnt":5,"pnt":5,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5]]} pack=[{"o_id":108,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"age":1,"invlet":97}]
 cmd key h
 rng rn2(70)=64 @maybe_generate_rnd_mon allmain.c:166
 rng rn2(2)=0 @exercise attrib.c:509
 rng rn2(100)=42 @regen_hp allmain.c:662
 rng rn2(79)=44 @moveloop_core allmain.c:360
+hero x=9 moves=7 ux0=10 uy0=5 props=[[2,0,0,352321536],[7,0,0,12],[22,0,0,5]] track={"cnt":6,"pnt":6,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[9,5]]}
 cmd key l
 rng rn2(70)=49 @maybe_generate_rnd_mon allmain.c:166
 msg Your skin begins to peel away.
 rng rn2(2)=0 @exercise attrib.c:509
 rng rn2(100)=7 @regen_hp allmain.c:662
 rng rn2(79)=45 @moveloop_core allmain.c:360
+hero x=10 hp=9 moves=8 ux0=9 props=[[2,0,0,352321536],[7,0,0,11],[22,0,0,4]] track={"cnt":7,"pnt":7,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[9,5],[10,5]]}
 cmd key h
 rng rn2(70)=53 @maybe_generate_rnd_mon allmain.c:166
 rng rn2(2)=0 @exercise attrib.c:509
 rng rn2(100)=19 @regen_hp allmain.c:662
 rng rn2(79)=12 @moveloop_core allmain.c:360
+hero x=9 moves=9 ux0=10 props=[[2,0,0,352321536],[7,0,0,10],[22,0,0,3]] track={"cnt":8,"pnt":8,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[9,5],[10,5],[9,5]]}
 cmd key l
 rng rn2(70)=6 @maybe_generate_rnd_mon allmain.c:166
 msg You are turning into a green slime.
@@ -119,11 +125,13 @@ rng rn2(2)=0 @exercise attrib.c:509
 rng rn2(100)=49 @regen_hp allmain.c:662
 rng rn2(19)=17 @exercise attrib.c:509
 rng rn2(79)=11 @moveloop_core allmain.c:360
+hero x=10 moves=10 ux0=9 props=[[2,0,0,352321536],[7,0,0,9],[22,0,0,2]] track={"cnt":9,"pnt":9,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[9,5],[10,5],[9,5],[10,5]]}
 cmd key h
 rng rn2(70)=62 @maybe_generate_rnd_mon allmain.c:166
 rng rn2(2)=0 @exercise attrib.c:509
 rng rn2(100)=36 @regen_hp allmain.c:662
 rng rn2(79)=22 @moveloop_core allmain.c:360
+hero x=9 moves=11 ux0=10 props=[[2,0,0,352321536],[7,0,0,8],[22,0,0,1]] track={"cnt":10,"pnt":10,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[9,5],[10,5],[9,5],[10,5],[9,5]]}
 cmd key l
 rng rn2(70)=62 @maybe_generate_rnd_mon allmain.c:166
 msg You have become a green slime.

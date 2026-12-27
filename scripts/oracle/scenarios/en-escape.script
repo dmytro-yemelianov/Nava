@@ -1,6 +1,6 @@
 ; en-escape: she leaves the dungeon with gems, an artifact and her dog
 @end
-@state
+@turns
 @cap 800
 @want escaped
 @nowizard

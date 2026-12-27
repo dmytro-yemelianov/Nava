@@ -1,6 +1,6 @@
 ; ex-choke: she refuses to choke
 @end
-@state
+@turns
 @cap 800
 @want ask Die\?
 @nowizard

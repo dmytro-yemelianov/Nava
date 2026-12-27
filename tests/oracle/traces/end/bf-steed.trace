@@ -25,7 +25,7 @@
 # seed: 4121099239
 # now: 1797163200
 # bones-from: bn-steed
-# script-hash: 60e23bde57720d1b
+# script-hash: f090add3d50f0a02
 level begin dnum=0 dlevel=8 depth=8 ledger=8 cols=80 rows=21 nroom=0 flags={"noteleport":0,"hardfloor":0,"nommap":0,"shortsighted":0,"has_temple":0,"has_shop":0,"has_vault":0,"has_zoo":0,"has_court":0,"has_morgue":0,"has_beehive":0,"has_barracks":0,"has_swamp":0,"has_town":0,"sokoban_rules":0,"is_maze_lev":0,"is_cavernous_lev":0,"arboreal":0,"rndmongen":0,"deathdrops":1,"graveyard":0,"noautosearch":0,"fumaroles":0,"stormy":0,"temperature":0,"nfountains":0,"nsinks":0,"debug_mongen":0} special={"rogue":0,"water":0,"air":0,"fire":0,"earth":0,"astral":0,"stronghold":0,"knox":0,"medusa":0,"oracle":0,"valley":0,"sanctum":0,"wiz1":0,"bigroom":0,"juiblex":0,"mineend":0,"sokoban":0,"endgame":0,"hell":0,"quest":0,"mines":0,"wtower":0,"vtower":0,"invocation":0}
 level looks 146:147 147:146 159:162 160:159 162:160 166:172 168:166 169:170 170:168 171:169 172:171 173:192 175:183 176:179 177:187 178:182 179:188 180:185 182:195 183:180 184:190 185:194 186:177 187:196 188:197 189:200 190:193 192:175 193:178 194:186 195:176 196:189 197:173 198:199 199:198 200:184 201:207 202:205 204:210 205:208 207:204 208:209 209:211 210:201 211:202 297:313 298:309 299:301 300:320 301:319 302:312 303:311 304:303 305:302 306:308 307:321 308:298 309:318 310:307 311:300 312:305 313:315 314:299 315:316 316:317 317:306 318:314 319:297 320:304 321:310 323:329 324:357 325:361 326:335 327:341 328:327 329:334 330:340 331:353 332:355 333:324 334:325 335:332 336:339 337:331 338:342 339:344 340:343 341:354 342:352 343:333 344:347 345:351 346:345 347:338 348:330 349:346 350:356 351:363 352:348 353:326 354:323 355:358 356:362 357:337 358:349 360:328 361:336 362:350 363:360 366:374 367:391 368:396 369:406 370:386 371:369 372:367 373:380 374:373 375:403 376:392 377:398 378:395 379:371 380:383 381:366 382:370 383:394 384:401 385:390 386:388 387:397 388:375 390:400 391:368 392:384 393:385 394:377 395:382 396:381 397:393 398:405 399:402 400:387 401:379 402:399 403:372 405:378 406:376 410:429 411:434 412:416 413:418 414:430 415:414 416:420 417:415 418:437 419:426 420:424 421:411 422:427 423:422 424:413 425:431 426:421 427:412 428:410 429:425 430:423 431:435 434:419 435:417 436:428 437:436 457:440 479:480 480:479
 level row 0 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
@@ -61,6 +61,7 @@ vitals 322 born=2 died=0 flags=0
 cmd key .
 rng rn2(70)=26 @maybe_generate_rnd_mon allmain.c:166
 rng rn2(85)=45 @moveloop_core allmain.c:360
+hero moves=2 track={"cnt":1,"pnt":1,"sq":[[10,5]]}
 cmd key >
 rng rn2(3)=0 @getbones bones.c:645
 rng rnd(2)=1 @next_ident mkobj.c:521
@@ -121,6 +122,9 @@ rng rn2(12)=6 @mcalcmove mon.c:1164
 rng rn2(12)=3 @mcalcmove mon.c:1164
 rng rn2(70)=28 @maybe_generate_rnd_mon allmain.c:166
 rng rn2(85)=33 @moveloop_core allmain.c:360
+mon 150 meverseen=1
+mon 151 x=10 y=6 mux=10 muy=9 mtrack=[[10,5],[11,4],[0,0],[0,0]]
+hero y=9 moves=3 ux0=10 uy0=9 uz0=0,9 track={"cnt":2,"pnt":2,"sq":[[11,5],[10,9]]}
 cmd key .
 rng rn2(5)=0 @distfleeck monmove.c:538
 rng rn2(28)=1 @m_move monmove.c:1963
@@ -132,6 +136,8 @@ rng rn2(12)=8 @mcalcmove mon.c:1164
 rng rn2(12)=10 @mcalcmove mon.c:1164
 rng rn2(70)=33 @maybe_generate_rnd_mon allmain.c:166
 rng rn2(85)=58 @moveloop_core allmain.c:360
+mon 151 y=8 movement=12 mtrack=[[10,7],[10,6],[10,5],[11,4]]
+hero moves=4 track={"cnt":3,"pnt":3,"sq":[[11,5],[10,9],[10,9]]}
 cmd key .
 msg Are you waiting to get hit?  Use 'm' prefix to force a no-op (to rest).
 cmd key :

@@ -1,6 +1,6 @@
 ; sc-grave-empty: a grave opened with an empty list: the draws of today
 @end
-@state
+@turns
 @cap 800
 @want unearth a corpse
 @nowizard

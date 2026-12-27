@@ -25,7 +25,7 @@
 # seed: 694446561
 # now: 1797163200
 # xlog-1: version=5.0.0	points=0	deathdnum=0	deathlev=1	maxlvl=1	hp=0	maxhp=16	deaths=2	deathdate=20261213	birthdate=20261213	uid=0	role=Val	race=Hum	gender=Fem	align=Neu	name=wizard	death=shot herself with a death ray	conduct=0x2fff	turns=4	achieve=0x0	achieveX=	conductX=foodless,vegan,vegetarian,atheist,weaponless,pacifist,illiterate,polyless,polyselfless,wishless,artiwishless,genocideless,petless,unrerolled	realtime=0	starttime=1797163200	endtime=1797163200	gender0=Fem	align0=Neu	flags=0x4	gold=0	wish_cnt=0	arti_wish_cnt=0	bones=0	rerolls=0
-# script-hash: 26ba826702dbbdaf
+# script-hash: 8a53f1d8a5470410
 level begin dnum=0 dlevel=1 depth=1 ledger=1 cols=80 rows=21 nroom=0 flags={"noteleport":0,"hardfloor":0,"nommap":0,"shortsighted":0,"has_temple":0,"has_shop":0,"has_vault":0,"has_zoo":0,"has_court":0,"has_morgue":0,"has_beehive":0,"has_barracks":0,"has_swamp":0,"has_town":0,"sokoban_rules":0,"is_maze_lev":0,"is_cavernous_lev":0,"arboreal":0,"rndmongen":0,"deathdrops":1,"graveyard":0,"noautosearch":0,"fumaroles":0,"stormy":0,"temperature":0,"nfountains":0,"nsinks":0,"debug_mongen":0} special={"rogue":0,"water":0,"air":0,"fire":0,"earth":0,"astral":0,"stronghold":0,"knox":0,"medusa":0,"oracle":0,"valley":0,"sanctum":0,"wiz1":0,"bigroom":0,"juiblex":0,"mineend":0,"sokoban":0,"endgame":0,"hell":0,"quest":0,"mines":0,"wtower":0,"vtower":0,"invocation":0}
 level looks 97:98 98:99 99:97 146:149 148:146 149:148 160:161 161:162 162:160 166:171 167:168 168:166 169:172 171:167 172:169 173:195 174:184 175:180 176:193 177:191 179:176 180:177 181:190 182:196 184:186 185:199 186:187 187:173 188:174 189:200 190:189 191:175 192:198 193:188 194:192 195:185 196:182 197:194 198:179 199:197 200:181 201:205 202:210 203:209 204:202 205:207 206:201 207:211 209:204 210:203 211:206 297:317 298:313 299:308 300:297 301:305 302:298 303:299 304:318 305:316 306:311 307:301 308:314 309:315 310:319 311:302 312:309 313:306 314:300 315:303 316:310 317:307 318:304 319:320 320:321 321:312 323:350 324:333 325:323 326:345 327:348 328:340 329:357 330:324 331:334 332:352 333:339 334:353 335:326 337:327 338:325 339:341 340:349 341:338 342:351 343:356 344:332 345:358 346:342 347:329 348:330 349:361 350:347 351:343 352:355 353:354 354:337 355:346 356:344 357:331 358:328 359:335 360:363 361:359 363:360 367:372 368:401 369:392 370:380 371:398 372:397 373:384 374:385 375:389 376:404 377:393 379:374 380:379 381:370 382:371 383:388 384:369 385:368 386:387 387:395 388:373 389:391 390:377 391:406 392:383 393:394 394:403 395:396 396:375 397:376 398:405 399:381 400:390 401:386 402:367 403:382 404:402 405:399 406:400 410:427 411:428 412:426 413:425 414:422 415:430 416:436 417:424 418:434 419:435 420:429 421:431 422:437 423:421 424:419 425:412 426:420 427:432 428:413 429:423 430:433 431:415 432:414 433:410 434:417 435:411 436:416 437:418 446:443 448:443 457:440
 level row 0 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
@@ -59,12 +59,14 @@ hero x=10 y=5 dnum=0 dlevel=1 hp=16 hpmax=16 ulevel=1 str=20 luck=0 uluck=0 more
 cmd key .
 rng rn2(70)=50 @maybe_generate_rnd_mon allmain.c:166
 rng rn2(76)=35 @moveloop_core allmain.c:360
+hero moves=2 track={"cnt":1,"pnt":1,"sq":[[10,5]]}
 cmd key P
 ask What do you want to put on? [a or ?*]
 cmd yn a
 msg a - a perforated amulet (being worn).
 rng rn2(70)=49 @maybe_generate_rnd_mon allmain.c:166
 rng rn2(76)=47 @moveloop_core allmain.c:360
+hero moves=3 props=[[2,0,0,352321536],[68,65536,0,0]] track={"cnt":2,"pnt":2,"sq":[[10,5],[10,5]]} pack=[{"o_id":45,"otyp":202,"quan":1,"spe":0,"corpsenm":-1,"owt":20,"known":1,"dknown":1,"age":1,"owornmask":65536,"invlet":97},{"o_id":46,"otyp":433,"quan":1,"spe":7,"corpsenm":-1,"owt":7,"age":1,"invlet":98},{"o_id":47,"otyp":433,"quan":1,"spe":4,"corpsenm":-1,"owt":7,"age":1,"invlet":99}]
 cmd key z
 ask What do you want to zap? [bc or ?*]
 cmd yn b
@@ -81,6 +83,7 @@ rng rn2(19)=1 @exercise attrib.c:509
 rng rn2(70)=45 @maybe_generate_rnd_mon allmain.c:166
 rng rn2(76)=53 @moveloop_core allmain.c:360
 msg You survived that attempt on your life.
+hero moves=4 con=17 props=[[2,0,0,352321536]] track={"cnt":3,"pnt":3,"sq":[[10,5],[10,5],[10,5]]} pack=[{"o_id":46,"otyp":433,"quan":1,"spe":6,"corpsenm":-1,"owt":7,"dknown":1,"age":1,"invlet":98},{"o_id":47,"otyp":433,"quan":1,"spe":4,"corpsenm":-1,"owt":7,"age":1,"invlet":99}]
 cmd key z
 ask What do you want to zap? [bc or ?*]
 cmd yn c

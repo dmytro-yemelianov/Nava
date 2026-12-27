@@ -24,7 +24,7 @@
 # debug_flags: mongen=on hunger=on
 # seed: 2755942185
 # now: 1797163200
-# script-hash: 8676a35c06676458
+# script-hash: 2b3d7846f707731a
 step init_objects ident=2
 rng rn2(2)=0 @randomize_gem_colors o_init.c:89
 rng rn2(2)=0 @randomize_gem_colors o_init.c:92
@@ -372,9 +372,10 @@ rng rn2(20)=18 @vary_init_attr attrib.c:769
 step u_init_skills_discoveries ident=77
 hero str=21 moves=1 ident=77 int=7 wis=8 dex=12 con=18 cha=9 amax=[21,7,8,12,18,9] lastinvnr=3 pack=[{"o_id":72,"otyp":27,"quan":1,"spe":1,"corpsenm":-1,"owt":30,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":97},{"o_id":73,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":98},{"o_id":75,"otyp":150,"quan":1,"spe":3,"corpsenm":-1,"owt":30,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":99},{"o_id":76,"otyp":293,"quan":1,"spe":0,"corpsenm":-1,"owt":20,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":100}]
 step newgame_end ident=77
-draws 11
 hero ac=6 skills=[[1,2,4,20],[3,1,4,0],[4,1,3,0],[5,1,3,0],[6,1,3,0],[7,1,4,0],[8,1,4,0],[9,1,2,0],[14,1,4,0],[15,1,2,0],[16,1,3,0],[17,2,4,20],[18,1,2,0],[19,1,3,0],[21,1,2,0],[28,1,2,0],[33,1,2,0],[35,1,4,0],[36,1,3,0],[37,1,3,0]] pack=[{"o_id":72,"otyp":27,"quan":1,"spe":1,"corpsenm":-1,"owt":30,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":256,"invlet":97},{"o_id":73,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":1024,"invlet":98},{"o_id":75,"otyp":150,"quan":1,"spe":3,"corpsenm":-1,"owt":30,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":8,"invlet":99},{"o_id":76,"otyp":293,"quan":1,"spe":0,"corpsenm":-1,"owt":20,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":100}]
 msg Velkommen wizard, welcome to NetHack!  You are a neutral human Valkyrie.
+rng rnd(9000)=7916 @moveloop_preamble allmain.c:72
+rng rnd(30)=19 @moveloop_preamble allmain.c:79
 menu Yes, do a tutorial
 menu No, just start play
 menu
@@ -388,6 +389,7 @@ menu Put "OPTIONS=!tutorial" in .nethackrc to skip this query.
 menu (Please choose 'y' or 'n'.)
 ask Do you want a tutorial?
 cmd pick n
+hero umovement=12 uz0=0,1
 level begin dnum=0 dlevel=1 depth=1 ledger=1 cols=80 rows=21 nroom=7 flags={"noteleport":0,"hardfloor":0,"nommap":0,"shortsighted":0,"has_temple":0,"has_shop":0,"has_vault":1,"has_zoo":0,"has_court":0,"has_morgue":0,"has_beehive":0,"has_barracks":0,"has_swamp":0,"has_town":0,"sokoban_rules":0,"is_maze_lev":0,"is_cavernous_lev":0,"arboreal":0,"rndmongen":1,"deathdrops":1,"graveyard":0,"noautosearch":0,"fumaroles":0,"stormy":0,"temperature":0,"nfountains":0,"nsinks":0,"debug_mongen":0} special={"rogue":0,"water":0,"air":0,"fire":0,"earth":0,"astral":0,"stronghold":0,"knox":0,"medusa":0,"oracle":0,"valley":0,"sanctum":0,"wiz1":0,"bigroom":0,"juiblex":0,"mineend":0,"sokoban":0,"endgame":0,"hell":0,"quest":0,"mines":0,"wtower":0,"vtower":0,"invocation":0}
 level looks 146:148 147:149 148:146 149:147 161:162 162:161 166:168 168:166 171:172 172:171 173:193 174:181 176:174 177:179 178:182 179:199 180:178 181:177 182:195 183:196 185:189 186:183 187:180 188:194 189:185 192:197 193:188 194:198 195:176 196:200 197:187 198:186 199:192 200:173 201:211 203:208 206:207 207:203 208:210 209:201 210:206 211:209 297:301 298:306 299:314 300:305 301:309 302:299 303:317 304:310 305:298 306:315 307:320 308:300 309:316 310:304 311:308 312:319 313:321 314:303 315:302 316:311 317:312 318:307 319:313 320:318 321:297 323:348 324:358 325:339 326:332 327:326 328:335 329:344 330:353 331:337 332:323 333:331 334:363 335:359 336:330 337:338 338:354 339:350 340:360 341:346 342:328 343:324 344:333 345:327 346:336 347:356 348:341 349:357 350:347 351:349 352:329 353:352 354:325 356:351 357:334 358:361 359:342 360:362 361:345 362:343 363:340 366:368 367:375 368:384 369:380 370:374 371:399 372:385 373:402 374:395 375:376 376:367 377:372 378:398 379:373 380:379 381:403 382:396 383:381 384:366 385:382 386:391 387:389 388:386 389:369 390:401 391:388 393:397 394:393 395:377 396:378 397:371 398:406 399:400 400:387 401:370 402:383 403:405 404:394 405:390 406:404 410:431 411:421 412:436 413:424 414:435 415:422 416:413 417:418 418:410 419:420 420:430 421:414 422:423 423:433 424:419 425:416 426:411 428:415 429:417 430:437 431:412 432:426 433:428 435:432 436:425 437:429 457:440
 level row 0 typ=20{80} flags=0O{80} bits=00{80} seenv=00{80} roomno=00{80}
@@ -462,6 +464,16 @@ vitals 70 born=2 died=0 flags=0
 vitals 158 born=1 died=0 flags=0
 vitals 322 born=1 died=0 flags=0
 cmd key s
+rng rn2(12)=9 @mcalcmove mon.c:1164
+rng rn2(12)=9 @mcalcmove mon.c:1164
+rng rn2(12)=7 @mcalcmove mon.c:1164
+rng rn2(12)=8 @mcalcmove mon.c:1164
+rng rn2(12)=10 @mcalcmove mon.c:1164
+rng rn2(70)=32 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(200)=30 @dosounds sounds.c:238
+rng rn2(20)=11 @gethungry eat.c:3194
+rng rn2(76)=24 @moveloop_core allmain.c:360
+hero moves=2 uhunger=899 track={"cnt":1,"pnt":1,"sq":[[59,5]]}
 cmd key \s
 msg Unknown command ' '.
 cmd key \s

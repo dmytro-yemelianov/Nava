@@ -1,6 +1,6 @@
 ; en-prefix-yes: disclose:yi ya yv yg yc yo
 @end
-@state
+@turns
 @cap 800
 @want You die
 @nowizard

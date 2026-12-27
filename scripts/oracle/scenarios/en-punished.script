@@ -1,6 +1,6 @@
 ; en-punished: she dies punished
 @end
-@state
+@turns
 @cap 800
 @want You die
 @nowizard

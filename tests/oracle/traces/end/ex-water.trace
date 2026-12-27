@@ -24,7 +24,7 @@
 # debug_flags: mongen=on hunger=off
 # seed: 1665990755
 # now: 1797163200
-# script-hash: 276600aa1a691455
+# script-hash: 2781664e8b8c2e51
 level begin dnum=0 dlevel=1 depth=1 ledger=1 cols=80 rows=21 nroom=0 flags={"noteleport":0,"hardfloor":0,"nommap":0,"shortsighted":0,"has_temple":0,"has_shop":0,"has_vault":0,"has_zoo":0,"has_court":0,"has_morgue":0,"has_beehive":0,"has_barracks":0,"has_swamp":0,"has_town":0,"sokoban_rules":0,"is_maze_lev":0,"is_cavernous_lev":0,"arboreal":0,"rndmongen":0,"deathdrops":1,"graveyard":0,"noautosearch":0,"fumaroles":0,"stormy":0,"temperature":0,"nfountains":0,"nsinks":0,"debug_mongen":0} special={"rogue":0,"water":0,"air":0,"fire":0,"earth":0,"astral":0,"stronghold":0,"knox":0,"medusa":0,"oracle":0,"valley":0,"sanctum":0,"wiz1":0,"bigroom":0,"juiblex":0,"mineend":0,"sokoban":0,"endgame":0,"hell":0,"quest":0,"mines":0,"wtower":0,"vtower":0,"invocation":0}
 level looks 99:100 100:99 160:162 161:160 162:161 166:171 167:172 168:170 169:168 170:169 171:166 172:167 173:189 174:180 175:193 176:175 177:198 178:174 179:173 180:187 181:183 182:199 183:178 184:188 185:181 186:192 187:177 188:190 189:184 190:194 191:185 192:176 193:197 194:191 195:179 196:182 197:200 198:186 199:195 200:196 201:208 202:211 203:202 204:201 205:210 207:205 208:209 209:203 210:207 211:204 297:308 298:321 299:312 300:307 301:319 302:305 304:315 305:304 306:297 307:310 308:300 309:299 310:318 312:301 313:320 314:313 315:317 316:309 317:314 318:306 319:298 320:302 321:316 323:332 324:361 325:350 326:360 327:335 328:339 330:337 331:323 332:362 333:358 334:336 335:359 336:356 337:344 338:330 339:333 340:345 341:363 342:341 343:349 344:327 345:348 346:342 347:352 348:355 349:324 350:326 351:328 352:334 353:351 354:347 355:343 356:357 357:338 358:353 359:346 360:340 361:354 362:325 363:331 366:378 367:405 368:391 369:366 371:404 372:394 373:396 374:395 375:379 376:375 377:401 378:403 379:385 380:390 381:371 382:398 383:387 384:397 385:372 386:393 387:373 388:374 389:380 390:386 391:399 392:376 393:402 394:368 395:377 396:383 397:382 398:381 399:406 400:388 401:369 402:367 403:389 404:392 405:384 406:400 410:425 411:437 412:420 413:415 414:426 415:421 416:423 417:416 418:414 419:428 420:432 421:422 422:434 423:424 424:431 425:411 426:417 427:418 428:413 429:427 430:429 431:419 432:430 433:412 434:433 435:410 436:435 437:436 448:443 457:440 479:480 480:479
 level row 0 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
@@ -61,6 +61,7 @@ rng rn2(70)=67 @maybe_generate_rnd_mon allmain.c:166
 rng rn2(73)=54 @moveloop_core allmain.c:360
 rng rn2(70)=42 @maybe_generate_rnd_mon allmain.c:166
 rng rn2(73)=25 @moveloop_core allmain.c:360
+hero moves=3 track={"cnt":2,"pnt":2,"sq":[[10,5],[10,5]]}
 cmd key #
 cmd ext exploremode
 msg Beware!  From explore mode there will be no return to normal game,
@@ -72,6 +73,7 @@ rng rn2(70)=12 @maybe_generate_rnd_mon allmain.c:166
 rng rn2(73)=12 @moveloop_core allmain.c:360
 rng rn2(70)=46 @maybe_generate_rnd_mon allmain.c:166
 rng rn2(73)=56 @moveloop_core allmain.c:360
+hero moves=5 track={"cnt":4,"pnt":4,"sq":[[10,5],[10,5],[10,5],[10,5]]}
 cmd key m
 cmd key l
 msg You fall into the moat!
@@ -103,11 +105,13 @@ msg You survived that attempt on your life.
 rng rn2(70)=43 @maybe_generate_rnd_mon allmain.c:166
 rng rn2(73)=39 @moveloop_core allmain.c:360
 rng rn2(31)=10 @moveloop_core allmain.c:415
+hero x=64 y=0 moves=7 ux0=11 uy0=5 track={"cnt":6,"pnt":6,"sq":[[10,5],[10,5],[10,5],[10,5],[64,0],[64,0]]} pack=[{"o_id":68,"otyp":471,"quan":3,"spe":0,"corpsenm":0,"owt":1500,"cursed":1,"known":1,"dknown":1,"age":1,"invlet":97}]
 cmd key .
 rng rn2(70)=22 @maybe_generate_rnd_mon allmain.c:166
 rng rn2(73)=40 @moveloop_core allmain.c:360
 rng rn2(70)=46 @maybe_generate_rnd_mon allmain.c:166
 rng rn2(73)=14 @moveloop_core allmain.c:360
+hero moves=9 track={"cnt":8,"pnt":8,"sq":[[10,5],[10,5],[10,5],[10,5],[64,0],[64,0],[64,0],[64,0]]}
 cmd key .
 rng rn2(70)=61 @maybe_generate_rnd_mon allmain.c:166
 rng rn2(19)=7 @exercise attrib.c:509
@@ -115,26 +119,31 @@ rng rn2(19)=13 @exercise attrib.c:509
 rng rn2(73)=51 @moveloop_core allmain.c:360
 rng rn2(70)=60 @maybe_generate_rnd_mon allmain.c:166
 rng rn2(73)=66 @moveloop_core allmain.c:360
+hero moves=11 track={"cnt":10,"pnt":10,"sq":[[10,5],[10,5],[10,5],[10,5],[64,0],[64,0],[64,0],[64,0],[64,0],[64,0]]}
 cmd key .
 rng rn2(70)=15 @maybe_generate_rnd_mon allmain.c:166
 rng rn2(73)=20 @moveloop_core allmain.c:360
 rng rn2(70)=1 @maybe_generate_rnd_mon allmain.c:166
 rng rn2(73)=28 @moveloop_core allmain.c:360
+hero moves=13 track={"cnt":12,"pnt":12,"sq":[[10,5],[10,5],[10,5],[10,5],[64,0],[64,0],[64,0],[64,0],[64,0],[64,0],[64,0],[64,0]]}
 cmd key .
 rng rn2(70)=65 @maybe_generate_rnd_mon allmain.c:166
 rng rn2(73)=45 @moveloop_core allmain.c:360
 rng rn2(70)=17 @maybe_generate_rnd_mon allmain.c:166
 rng rn2(73)=26 @moveloop_core allmain.c:360
+hero moves=15 track={"cnt":14,"pnt":14,"sq":[[10,5],[10,5],[10,5],[10,5],[64,0],[64,0],[64,0],[64,0],[64,0],[64,0],[64,0],[64,0],[64,0],[64,0]]}
 cmd key .
 rng rn2(70)=64 @maybe_generate_rnd_mon allmain.c:166
 rng rn2(73)=32 @moveloop_core allmain.c:360
 rng rn2(70)=18 @maybe_generate_rnd_mon allmain.c:166
 rng rn2(73)=44 @moveloop_core allmain.c:360
+hero moves=17 track={"cnt":16,"pnt":16,"sq":[[10,5],[10,5],[10,5],[10,5],[64,0],[64,0],[64,0],[64,0],[64,0],[64,0],[64,0],[64,0],[64,0],[64,0],[64,0],[64,0]]}
 cmd key .
 rng rn2(70)=42 @maybe_generate_rnd_mon allmain.c:166
 rng rn2(73)=57 @moveloop_core allmain.c:360
 rng rn2(70)=8 @maybe_generate_rnd_mon allmain.c:166
 rng rn2(73)=39 @moveloop_core allmain.c:360
+hero moves=19 track={"cnt":18,"pnt":18,"sq":[[10,5],[10,5],[10,5],[10,5],[64,0],[64,0],[64,0],[64,0],[64,0],[64,0],[64,0],[64,0],[64,0],[64,0],[64,0],[64,0],[64,0],[64,0]]}
 cmd key .
 rng rn2(70)=8 @maybe_generate_rnd_mon allmain.c:166
 rng rn2(19)=14 @exercise attrib.c:509
@@ -142,11 +151,13 @@ rng rn2(19)=11 @exercise attrib.c:509
 rng rn2(73)=29 @moveloop_core allmain.c:360
 rng rn2(70)=59 @maybe_generate_rnd_mon allmain.c:166
 rng rn2(73)=26 @moveloop_core allmain.c:360
+hero moves=21 track={"cnt":20,"pnt":20,"sq":[[10,5],[10,5],[10,5],[10,5],[64,0],[64,0],[64,0],[64,0],[64,0],[64,0],[64,0],[64,0],[64,0],[64,0],[64,0],[64,0],[64,0],[64,0],[64,0],[64,0]]}
 cmd key .
 rng rn2(70)=43 @maybe_generate_rnd_mon allmain.c:166
 rng rn2(73)=31 @moveloop_core allmain.c:360
 rng rn2(70)=63 @maybe_generate_rnd_mon allmain.c:166
 rng rn2(73)=64 @moveloop_core allmain.c:360
+hero moves=23 track={"cnt":22,"pnt":22,"sq":[[10,5],[10,5],[10,5],[10,5],[64,0],[64,0],[64,0],[64,0],[64,0],[64,0],[64,0],[64,0],[64,0],[64,0],[64,0],[64,0],[64,0],[64,0],[64,0],[64,0],[64,0],[64,0]]}
 cmd key \s
 msg Unknown command ' '.
 cmd key \s

@@ -1,6 +1,6 @@
 ; bf-ghost-kills: the dead hero kills the next
 @end
-@state
+@turns
 @cap 800
 @want (?=.*^call bones got).*You die
 @nowizard

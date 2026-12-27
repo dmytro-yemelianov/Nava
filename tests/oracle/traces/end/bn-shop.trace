@@ -27,7 +27,7 @@
 # record-1: 5.0.0 400 0 9 9 0 400 1 20261213 20261213 0 Val Hum Fem Neu wizard,shot herself with a death ray
 # xlog-1: version=5.0.0	points=400	deathdnum=0	deathlev=9	maxlvl=9	hp=0	maxhp=400	deaths=1	deathdate=20261213	birthdate=20261213	uid=0	role=Val	race=Hum	gender=Fem	align=Neu	name=wizard	death=shot herself with a death ray	conduct=0x2fff	turns=10	achieve=0x10000	achieveX=entered_a_shop	conductX=foodless,vegan,vegetarian,atheist,weaponless,pacifist,illiterate,polyless,polyselfless,wishless,artiwishless,genocideless,petless,unrerolled	realtime=0	starttime=1797163200	endtime=1797163200	gender0=Fem	align0=Neu	flags=0x4	gold=0	wish_cnt=0	arti_wish_cnt=0	bones=0	rerolls=0
 # bones-left: bonD0.9.Z
-# script-hash: 39b2589d258e52ed
+# script-hash: 7a035f873227fef1
 level begin dnum=0 dlevel=9 depth=9 ledger=9 cols=80 rows=21 nroom=1 flags={"noteleport":0,"hardfloor":0,"nommap":0,"shortsighted":0,"has_temple":0,"has_shop":1,"has_vault":0,"has_zoo":0,"has_court":0,"has_morgue":0,"has_beehive":0,"has_barracks":0,"has_swamp":0,"has_town":0,"sokoban_rules":0,"is_maze_lev":0,"is_cavernous_lev":0,"arboreal":0,"rndmongen":0,"deathdrops":1,"graveyard":0,"noautosearch":0,"fumaroles":0,"stormy":0,"temperature":0,"nfountains":0,"nsinks":0,"debug_mongen":0} special={"rogue":0,"water":0,"air":0,"fire":0,"earth":0,"astral":0,"stronghold":0,"knox":0,"medusa":0,"oracle":0,"valley":0,"sanctum":0,"wiz1":0,"bigroom":0,"juiblex":0,"mineend":0,"sokoban":0,"endgame":0,"hell":0,"quest":0,"mines":0,"wtower":0,"vtower":0,"invocation":0}
 level looks 97:99 98:100 99:98 100:97 146:147 147:148 148:149 149:146 166:172 167:166 168:167 169:170 170:168 172:169 173:180 174:183 175:177 176:179 177:178 178:188 179:182 180:181 181:192 182:196 183:198 184:190 185:200 187:199 188:185 189:187 190:189 191:197 192:176 193:175 194:173 195:184 196:194 197:195 198:193 199:174 200:191 201:207 202:201 203:211 204:205 205:202 206:209 207:206 208:204 209:208 210:203 211:210 297:317 298:307 299:309 300:298 301:310 302:316 303:308 304:314 305:297 307:305 308:299 309:321 310:301 311:315 312:313 313:318 314:302 315:311 316:319 317:304 318:320 319:300 320:303 321:312 323:325 324:348 325:357 326:334 327:352 328:333 329:344 330:338 331:327 332:354 333:326 334:362 335:358 336:328 337:350 338:329 339:355 340:347 341:359 342:356 343:349 344:337 345:324 346:341 347:342 348:361 349:335 350:360 351:343 352:331 353:323 354:353 355:340 356:330 357:345 358:363 359:346 360:332 361:339 362:336 363:351 366:404 367:398 368:401 369:397 370:368 371:373 372:370 373:406 374:371 375:388 376:391 377:405 378:387 379:383 380:395 381:392 382:381 383:369 384:400 385:390 386:379 387:377 388:402 389:399 390:366 391:380 392:372 393:374 394:384 395:393 396:375 397:389 398:367 399:378 400:386 401:376 402:394 404:396 405:385 406:382 410:417 411:426 412:410 413:424 414:420 415:416 416:418 417:419 418:436 419:428 420:411 421:431 422:433 423:435 424:415 425:413 426:437 427:422 428:430 429:432 430:429 431:425 432:421 433:414 435:427 436:423 437:412 448:443 457:445 479:480 480:479
 level row 0 typ=20{80} flags=0O{80} bits=000002{77}00 seenv=00{80} roomno=00{80}
@@ -82,6 +82,10 @@ rng rn2(12)=0 @mcalcmove mon.c:1164
 rng rn2(70)=49 @maybe_generate_rnd_mon allmain.c:166
 rng rn2(200)=152 @dosounds sounds.c:313
 rng rn2(82)=43 @moveloop_core allmain.c:360
+mon 129 movement=12
+mon 124 movement=12
+mon 107 movement=24
+hero moves=2 track={"cnt":1,"pnt":1,"sq":[[21,9]]}
 cmd key k
 rng rn2(5)=2 @distfleeck monmove.c:538
 rng rn2(1)=0 @move_special priest.c:85
@@ -99,6 +103,10 @@ rng rn2(12)=2 @mcalcmove mon.c:1164
 rng rn2(70)=37 @maybe_generate_rnd_mon allmain.c:166
 rng rn2(200)=110 @dosounds sounds.c:313
 rng rn2(82)=19 @moveloop_core allmain.c:360
+mon 129 movement=0
+mon 124 movement=0
+mon 107 x=20 y=4 mux=21 muy=8
+hero y=8 moves=3 ux0=21 uy0=9 track={"cnt":2,"pnt":2,"sq":[[21,9],[21,8]]}
 cmd key k
 rng rn2(5)=2 @distfleeck monmove.c:538
 rng rn2(5)=2 @distfleeck monmove.c:538
@@ -111,6 +119,10 @@ rng rn2(12)=8 @mcalcmove mon.c:1164
 rng rn2(70)=1 @maybe_generate_rnd_mon allmain.c:166
 rng rn2(200)=39 @dosounds sounds.c:313
 rng rn2(82)=74 @moveloop_core allmain.c:360
+mon 129 movement=12
+mon 124 movement=12
+mon 107 muy=7 movement=12
+hero y=7 moves=4 uy0=8 track={"cnt":3,"pnt":3,"sq":[[21,9],[21,8],[21,7]]}
 cmd key k
 msg "Velkommen, wizard!  Welcome to Manlobbi's general store!"
 rng rn2(5)=3 @distfleeck monmove.c:538
@@ -122,6 +134,13 @@ rng rn2(12)=9 @mcalcmove mon.c:1164
 rng rn2(70)=64 @maybe_generate_rnd_mon allmain.c:166
 rng rn2(200)=150 @dosounds sounds.c:313
 rng rn2(82)=46 @moveloop_core allmain.c:360
+sq 20 4 pile=[{"o_id":132,"otyp":308,"quan":1,"spe":0,"corpsenm":0,"owt":20,"known":1,"dknown":1,"age":1}]
+sq 21 4 pile=[{"o_id":134,"otyp":466,"quan":1,"spe":0,"corpsenm":0,"owt":1,"known":1,"dknown":1,"age":1}]
+sq 22 4 pile=[{"o_id":138,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"dknown":1,"age":1}]
+mon 129 movement=0
+mon 124 movement=0
+mon 107 muy=6 eshk={"following":0,"shk":[21,5],"shd":[21,6],"shoptype":14,"shoproom":3,"billct":0,"robbed":0,"credit":0,"debit":0,"loan":0,"surcharge":0,"dismiss_kops":0,"shdnum":0,"shdlevel":9,"break_seq":0,"seq_peaceful":0,"visitct":1,"customer":"wizard","shknam":"Manlobbi","bill":[]}
+hero y=6 moves=5 uy0=7 ushops=[3] track={"cnt":4,"pnt":4,"sq":[[21,9],[21,8],[21,7],[21,6]]}
 cmd key s
 rng rn2(5)=0 @distfleeck monmove.c:538
 rng rn2(5)=1 @distfleeck monmove.c:538
@@ -132,6 +151,8 @@ rng rn2(12)=9 @mcalcmove mon.c:1164
 rng rn2(70)=44 @maybe_generate_rnd_mon allmain.c:166
 rng rn2(200)=81 @dosounds sounds.c:313
 rng rn2(82)=48 @moveloop_core allmain.c:360
+mon 135 movement=12
+hero moves=6 track={"cnt":5,"pnt":5,"sq":[[21,9],[21,8],[21,7],[21,6],[21,6]]}
 cmd key s
 rng rn2(5)=4 @distfleeck monmove.c:538
 rng rn2(5)=0 @distfleeck monmove.c:538
@@ -142,6 +163,9 @@ rng rn2(12)=0 @mcalcmove mon.c:1164
 rng rn2(70)=10 @maybe_generate_rnd_mon allmain.c:166
 rng rn2(200)=142 @dosounds sounds.c:313
 rng rn2(82)=49 @moveloop_core allmain.c:360
+mon 135 movement=0
+mon 107 movement=24
+hero moves=7 track={"cnt":6,"pnt":6,"sq":[[21,9],[21,8],[21,7],[21,6],[21,6],[21,6]]}
 cmd key k
 rng rn2(5)=0 @distfleeck monmove.c:538
 rng rn2(5)=1 @distfleeck monmove.c:538
@@ -154,6 +178,10 @@ rng rn2(12)=5 @mcalcmove mon.c:1164
 rng rn2(70)=3 @maybe_generate_rnd_mon allmain.c:166
 rng rn2(200)=190 @dosounds sounds.c:313
 rng rn2(82)=27 @moveloop_core allmain.c:360
+sq 21 3 pile=[{"o_id":133,"otyp":264,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"known":1,"dknown":1,"age":1}]
+sq 23 4 pile=[{"o_id":142,"otyp":293,"quan":2,"spe":0,"corpsenm":-1,"owt":40,"known":1,"dknown":1,"age":1}]
+mon 107 y=5 muy=5 movement=12
+hero y=5 moves=8 uy0=6 ushops0=[3] track={"cnt":7,"pnt":7,"sq":[[21,9],[21,8],[21,7],[21,6],[21,6],[21,6],[21,5]]}
 cmd key u
 msg You see here a dagger (for sale, 5 zorkmids).
 rng rn2(5)=3 @distfleeck monmove.c:538
@@ -165,6 +193,11 @@ rng rn2(12)=6 @mcalcmove mon.c:1164
 rng rn2(70)=17 @maybe_generate_rnd_mon allmain.c:166
 rng rn2(200)=138 @dosounds sounds.c:313
 rng rn2(82)=43 @moveloop_core allmain.c:360
+sq 23 3 pile=[{"o_id":140,"otyp":336,"quan":1,"spe":0,"corpsenm":-1,"owt":5,"known":1,"dknown":1,"age":1}]
+mon 135 movement=12
+mon 124 movement=12
+mon 107 mux=22 muy=4
+hero x=22 y=4 moves=9 uy0=5 track={"cnt":8,"pnt":8,"sq":[[21,9],[21,8],[21,7],[21,6],[21,6],[21,6],[21,5],[22,4]]}
 cmd key ,
 rng rn2(4)=1 @append_honorific shk.c:3621
 msg "For you, honored lady; only 5 zorkmids for this dagger."
@@ -179,6 +212,11 @@ rng rn2(70)=16 @maybe_generate_rnd_mon allmain.c:166
 rng rn2(200)=139 @dosounds sounds.c:313
 rng rn2(19)=18 @exercise attrib.c:509
 rng rn2(82)=28 @moveloop_core allmain.c:360
+sq 22 4 pile=[]
+mon 135 movement=0
+mon 129 movement=12
+mon 107 x=21 movement=24 eshk={"following":0,"shk":[21,5],"shd":[21,6],"shoptype":14,"shoproom":3,"billct":1,"robbed":0,"credit":0,"debit":0,"loan":0,"surcharge":0,"dismiss_kops":0,"shdnum":0,"shdlevel":9,"break_seq":0,"seq_peaceful":0,"visitct":1,"customer":"wizard","shknam":"Manlobbi","bill":[[138,0,5,1]]}
+hero moves=10 track={"cnt":9,"pnt":9,"sq":[[21,9],[21,8],[21,7],[21,6],[21,6],[21,6],[21,5],[22,4],[22,4]]} lastinvnr=1 pack=[{"o_id":143,"otyp":438,"quan":6000,"spe":0,"corpsenm":-1,"owt":60,"known":1,"age":1,"invlet":36},{"o_id":144,"otyp":433,"quan":1,"spe":8,"corpsenm":-1,"owt":7,"age":1,"invlet":97},{"o_id":138,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"dknown":1,"unpaid":1,"age":1,"invlet":98}]
 cmd key z
 ask What do you want to zap? [a or ?*]
 cmd yn a

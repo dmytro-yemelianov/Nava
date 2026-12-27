@@ -1,6 +1,6 @@
 ; en-lava: lava: she burns
 @end
-@state
+@turns
 @cap 800
 @want burn
 @nowizard

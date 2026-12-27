@@ -1,6 +1,6 @@
 ; bf-wraith-kills: the risen monster kills the next
 @end
-@state
+@turns
 @cap 800
 @want (?=.*^call bones got).*You die
 @nowizard
