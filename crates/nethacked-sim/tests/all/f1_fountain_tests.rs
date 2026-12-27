@@ -496,6 +496,16 @@ fn each_fate_of_a_drink_from_a_sink() {
     ] {
         drink(&base, text);
     }
+    let asks = |w: &SimulationWorld| w.pending_question().map(|q| q.text);
+    let stream = (0..400).find_map(|seed| {
+        let mut w = base.clone();
+        w.rng = ChaCha8Rng::seed_from_u64(seed);
+        act(&mut w, ActionAst::Quaff(None));
+        asks(&w).filter(|q| q.starts_with("Call a"))
+    });
+    let stream = stream.expect("a potion that shows nothing"); // C: docall, `fromsink`
+    let named = stream.strip_prefix("Call a stream of ");
+    assert!(named.is_some_and(|q| q.ends_with(" fluid:")), "{stream}");
     let (w, _) = drink(&base, "You take a sip of scalding hot water.");
     let hp = w.arena.actors[w.player_id].hp;
     assert!((194..200).contains(&hp), "{hp}");
