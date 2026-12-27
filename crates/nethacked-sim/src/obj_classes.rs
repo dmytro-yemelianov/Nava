@@ -63,6 +63,20 @@ pub struct ObjClasses {
 }
 
 impl ObjClasses {
+    /// C `svd.disco[]`, every class's.
+    pub(crate) fn all_disco(&self) -> Vec<Vec<ObjIdx>> {
+        self.disco.clone()
+    }
+
+    /// `svd.disco[]` again as it was put aside; the names the hero gave the types are gone.
+    // C: nhlua.c nhl_gamestate
+    pub(crate) fn set_all_disco(&mut self, disco: Vec<Vec<ObjIdx>>) {
+        self.disco = disco;
+        for row in &mut self.rows {
+            row.uname = None;
+        }
+    }
+
     /// The state of a new world: C's generated rows, then the ruleset's pack
     /// items. A row's probability is the weight the ruleset gives its item,
     /// and 0 when the ruleset leaves the item out; its class is the item's.

@@ -85,6 +85,17 @@ pub fn ready_end(w: &mut SimulationWorld, t: &Trace, bones: Option<&Trace>) {
     if script.lines().any(|l| l.trim() == "@playmode explore") {
         w.play_mode = PlayMode::Explore;
     }
+    // no line of the trace tells of the question that C asks before the first command, nor of
+    // what the preamble did before it: a fedora's luck, her movement
+    // C: allmain.c moveloop_preamble
+    if script.lines().any(|l| l.trim() == "@asktutorial") {
+        w.scheduler.hero_energy = nethacked_core::energy::NORMAL_SPEED;
+        w.set_wear(None, &mut Vec::new());
+        if w.find_mapseen(w.u_uz()).is_none() {
+            w.init_mapseen(w.u_uz()); // of `mklev`
+        }
+        w.ask_tutorial(false);
+    }
     let record: String = (1..)
         .map_while(|n| t.header.get(&format!("record-{n}")))
         .map(|line| format!("{line}\n"))

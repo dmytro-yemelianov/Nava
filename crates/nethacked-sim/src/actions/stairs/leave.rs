@@ -39,10 +39,14 @@ impl SimulationWorld {
     }
 
     /// Into the endgame there is no way back: `goto_level` drops every level made so far, the
-    /// overview's records of them, and what was on its way to them.
+    /// overview's records of them, and what was on its way to them. `only`: out of the
+    /// tutorial, those of its dungeon.
     // C: do.c goto_level
-    pub(super) fn discard_levels(&mut self) {
+    pub(super) fn discard_levels(&mut self, only: Option<i16>) {
         for l_idx in (1..=self.maxledgerno()).rev() {
+            if only.is_some_and(|dnum| dnum != self.ledger_to_dnum(l_idx)) {
+                continue;
+            }
             let branch = branch_of(self.ledger_to_dnum(l_idx));
             let key = (branch, self.ledger_to_dlev(l_idx) as usize);
             self.stored_levels.retain(|(k, _)| *k != key);

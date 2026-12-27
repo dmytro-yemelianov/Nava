@@ -53,6 +53,35 @@ impl Messages {
         "Амулет дарує вам бажання!"
     );
 
+    line!(
+        "C `maybe_do_tutorial`'s line on the way in.",
+        entering_tutorial,
+        "Entering the tutorial.",
+        "Починається навчання."
+    );
+    line!(
+        "`tutorial_turn` (dat/nhlib.lua) to a hungry hero.",
+        tutorial_hungry,
+        "Looks like you're getting hungry.  You'll starve to death, unless you eat something.",
+        "Схоже, ви зголодніли.  Ви помрете з голоду, якщо чогось не з'їсте."
+    );
+
+    /// `tutorial_turn` (dat/nhlib.lua): the key that eats.
+    pub fn tutorial_eat(key: &str, locale: Locale) -> String {
+        match locale {
+            Locale::En => format!("Comestibles are eaten with '{key}'"),
+            Locale::Uk => format!("Їстівне їдять клавішею '{key}'"),
+        }
+    }
+
+    /// C `nhl_gamestate`'s line on the way out of the tutorial.
+    pub fn resetting_time(moves: u64, locale: Locale) -> String {
+        match locale {
+            Locale::En => format!("Resetting time to move #{moves}."),
+            Locale::Uk => format!("Час повернуто до ходу №{moves}."),
+        }
+    }
+
     /// C `ask_do_tutorial`'s two choices.
     pub fn tutorial_row(yes: bool, locale: Locale) -> &'static str {
         match (yes, locale) {

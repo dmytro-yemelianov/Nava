@@ -2,6 +2,7 @@
 //! clock: the host gives the time, as it gives the seed, and the save keeps
 //! it. A world without one is at noon of a day with no moon to speak of.
 
+use nethacked_core::inventory::EncumbranceTier;
 use nethacked_i18n::Messages;
 use serde::{Deserialize, Serialize};
 
@@ -130,6 +131,7 @@ impl SimulationWorld {
     // C: allmain.c moveloop_preamble; save.c dosave0
     pub fn start_session(&mut self, now: i64) -> Vec<GameEvent> {
         let mut events = Vec::new();
+        let new_game = self.moveloop.new_game;
         self.first_look(&mut events);
         if self.clock.full_moon() {
             self.change_luck(-1);
@@ -151,7 +153,21 @@ impl SimulationWorld {
             self.change_luck(-1);
         }
         events.append(&mut self.move_ctx.told.start); // the pickup of a new game
+        match new_game {
+            true => self.maybe_do_tutorial(&mut events),
+            false => self.resume_play(&mut events),
+        }
         events
+    }
+
+    /// A restored game goes on: the engraving under her, the damage of the shops, her burden,
+    /// which C has forgotten to have told.
+    // C: allmain.c moveloop_preamble
+    fn resume_play(&mut self, events: &mut Vec<GameEvent>) {
+        self.read_engr_at(self.hero_coord(), events);
+        self.fix_shop_damage(events);
+        self.progress.last_reported_encumbrance = EncumbranceTier::Unencumbered;
+        self.encumber_msg(events);
     }
 
     /// C `ld()`: 29 February, by the host's date now.

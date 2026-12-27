@@ -5,7 +5,7 @@ use nethacked_core::ast::PickKey;
 use nethacked_core::Reply;
 
 use super::look_keys::place_of;
-use crate::question::AskForm;
+use crate::question::{AskForm, AskQuestion};
 use crate::question::{
     ItemsAsk, ItemsQuestion, LootQuestion, LootStage, LootStep, MagicAsk, MagicQuestion,
     MonsterQuestion, MusicStage, PagesAsk, PagesQuestion, PendingQuestion, QuestionKind,
@@ -265,6 +265,15 @@ fn ask_or_sell_reply<'a>(
         PendingQuestion::Ask(q) if matches!(q.then, Then::WhatDoes | Then::ThereWay) => {
             Some(key_reply(answers))
         }
+        // Escape leaves this menu, and nothing picked asks again
+        PendingQuestion::Ask(AskQuestion {
+            then: Then::Tutorial,
+            form: AskForm::Menu { rows, .. },
+            ..
+        }) => Some(match answers.next().map(String::as_str) {
+            None | Some("pick \\e") => Reply::Quit,
+            Some(pick) => picked_rows(rows, &mut std::iter::once(&pick.to_string())),
+        }),
         PendingQuestion::Ask(q) => ask_reply(&q.form, answers),
         _ => sell_reply(answers),
     }

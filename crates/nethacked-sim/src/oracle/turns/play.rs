@@ -6,6 +6,7 @@ use std::panic::{catch_unwind, AssertUnwindSafe};
 
 use nethacked_core::energy::NORMAL_SPEED;
 use nethacked_core::ActionAst;
+use nethacked_data::ItemKindId;
 
 use super::super::calls::{DiffKind, Touched};
 use super::super::compare::compare_state;
@@ -145,6 +146,7 @@ fn step(
     let debug_polyself = matches!(command, Command::Polyself);
     let action = match command {
         Command::Act(action) => Some(action),
+        Command::Answers => None,
         // C: wizcmds.c wiz_polyself
         Command::Polyself => {
             let mut speed = actual.scheduler.hero_speed;
@@ -157,11 +159,7 @@ fn step(
             None
         }
         Command::WizCast(otyp) => {
-            let start = actual.begin_hero_action(&mut events);
-            if actual.dowizcast(otyp, &mut events) {
-                actual.scheduler.hero_act(NORMAL_SPEED);
-            }
-            actual.end_hero_action(start, false, &mut events);
+            wiz_cast(actual, otyp, &mut events);
             None
         }
         _ => unreachable!("answered above, or the replay stops before it"),
@@ -185,6 +183,16 @@ fn step(
         events.extend(actual.step_player_action(ActionAst::Wait));
     }
     (events, asked)
+}
+
+/// `#wizcast` of the spell.
+// C: spell.c dowizcast
+fn wiz_cast(actual: &mut SimulationWorld, otyp: ItemKindId, events: &mut Vec<GameEvent>) {
+    let start = actual.begin_hero_action(events);
+    if actual.dowizcast(otyp, events) {
+        actual.scheduler.hero_act(NORMAL_SPEED);
+    }
+    actual.end_hero_action(start, false, events);
 }
 
 /// Answers what the engine asks, as C was answered, and returns the questions it asked. The

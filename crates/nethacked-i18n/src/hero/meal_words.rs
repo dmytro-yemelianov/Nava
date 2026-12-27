@@ -294,6 +294,22 @@ impl Messages {
         }
     }
 
+    /// C `nh_timeout`'s FIRE_RES: the resistance of one who could not be saved from lava.
+    pub fn no_longer_survives_burning(locale: Locale) -> &'static str {
+        match locale {
+            Locale::En => "Your temporary ability to survive burning has ended.",
+            Locale::Uk => "Ваша тимчасова здатність переживати горіння минула.",
+        }
+    }
+
+    /// C `nh_timeout`'s WWALKING: the water walking of one who could not be saved.
+    pub fn no_longer_walks_on_liquid(locale: Locale) -> &'static str {
+        match locale {
+            Locale::En => "Your temporary ability to walk on liquid has ended.",
+            Locale::Uk => "Ваша тимчасова здатність ходити по рідині минула.",
+        }
+    }
+
     /// C `nh_timeout`: a timed invisibility ends.
     pub fn invisible_no_more(see_invisible: bool, locale: Locale) -> &'static str {
         match (locale, see_invisible) {

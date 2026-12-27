@@ -279,7 +279,7 @@ impl SimulationWorld {
                 self.gloves_off_answered(gloves, rest, said == Said::Yes, events);
             }
             Then::Reroll => self.reroll_answered(said, events),
-            Then::Tutorial => self.tutorial_answered(said),
+            Then::Tutorial => self.tutorial_answered(said, events),
             Then::LeaveTutorial => self.leave_tutorial_answered(said == Said::Yes, events),
             Then::Explore => self.explore_mode_answered(said == Said::Yes, events),
             Then::Die { how, killer } => self.die_answered(how, killer, said == Said::Yes, events),

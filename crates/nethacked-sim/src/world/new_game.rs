@@ -130,6 +130,7 @@ impl SimulationWorld {
         self.progress.history.roleplay = start.roleplay;
         self.progress.history.started_female = config.gender == nethacked_data::Gender::Female;
         self.first_fruit(start.fruit.as_deref().unwrap_or(&config.fruit));
+        self.progress.tutorial.asks = start.asks_tutorial;
         self.newgame(player_id, config);
         self
     }
@@ -186,7 +187,9 @@ impl SimulationWorld {
         self.mklev(&mut Vec::new());
         self.levels = vec![self.level.clone()];
         let mut events = Vec::new();
+        self.carry.goto.arriving = true; // C: `u.uz0` is no level yet
         self.u_on_upstairs(&mut events);
+        self.carry.goto.arriving = false;
         let (here, there) = (self.hero_coord(), self.hero_coord());
         events.extend(self.check_special_room(false, here, there));
         if let Some(mon) = self.mon_at(self.hero_coord()) {

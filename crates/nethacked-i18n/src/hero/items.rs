@@ -192,17 +192,19 @@ impl Messages {
     }
 
     /// C `doterrain`'s rows of normal play.
-    pub fn terrain_choices(locale: Locale) -> [&'static str; 3] {
+    pub fn terrain_choices(locale: Locale) -> [&'static str; 4] {
         match locale {
             Locale::En => [
                 "known map without monsters, objects, and traps",
                 "known map without monsters and objects",
                 "known map without monsters",
+                "full map without monsters, objects, and traps",
             ],
             Locale::Uk => [
                 "відома мапа без монстрів, речей і пасток",
                 "відома мапа без монстрів і речей",
                 "відома мапа без монстрів",
+                "уся мапа без монстрів, речей і пасток",
             ],
         }
     }

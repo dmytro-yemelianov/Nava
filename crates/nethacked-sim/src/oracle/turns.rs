@@ -33,13 +33,13 @@ mod setup;
 mod way_keys;
 use keys::{
     answers_after, asked_replies, cursor_moved, cursor_reply, group_action, is_answer, is_prefix,
-    is_setup, picked, travel_action, travel_picking, Command,
+    picked, travel_action, travel_picking, Command,
 };
 use look_keys::{asks_where_to_look, describe_passed, draw_for_look, looks, pick_key, place_of};
 use pages::{compared, helps_to_a_direction, shows_a_page, shows_a_passage, ATTRIBUTES};
 use play::play;
 pub use report::{Ending, TurnDiff, TurnReport};
-use setup::{as_she_was_told, ends_at_die, looked, rerolled, set_up};
+use setup::{as_she_was_told, ends_at_die, in_tutorial, is_setup, looked, rerolled, set_up};
 use way_keys::after_prefixes;
 
 /// The lines after which C reads the cursor's keys.
@@ -183,7 +183,10 @@ impl Turns<'_> {
         let line = line.trim_end();
         self.enlightened |= menu && line.ends_with(ATTRIBUTES) || helps_to_a_direction(line);
         let novel = self.draws.last().is_some_and(|d| shows_a_passage(&d.site));
-        let shown = self.enlightened || novel || shows_a_page(&self.group, menu);
+        // the overview is a menu of C's, of levels that only the start of an end scene tells
+        let knows = |w: &SimulationWorld| w.find_mapseen(w.u_uz()).is_some();
+        let levels = !menu || self.actual.as_ref().is_some_and(knows);
+        let shown = self.enlightened || novel || levels && shows_a_page(&self.group, menu);
         if !self.touched.outlived && shown && compared(line) {
             self.msgs.push(line.to_string());
         }
@@ -253,7 +256,8 @@ impl Turns<'_> {
             let group = with_all_sets(&mut self.sets, group);
             self.touched = Touched::default();
             self.words.clear();
-            set_up(&self.exp.world, &group, draws)
+            let there = in_tutorial(self.actual.take());
+            set_up(there.as_ref().unwrap_or(&self.exp.world), &group, draws)
         });
     }
 

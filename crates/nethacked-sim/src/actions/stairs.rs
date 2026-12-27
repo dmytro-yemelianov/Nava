@@ -93,7 +93,8 @@ impl SimulationWorld {
 
     /// The map as it is stored: a stasis stands still while she is away.
     // C: save.c save_adjust_levelflags
-    fn level_to_store(&self) -> nethacked_dungeon::DungeonLevel {
+    fn level_to_store(&mut self) -> nethacked_dungeon::DungeonLevel {
+        self.rest_doorindex(); // so its file is the same after a save
         let mut level = self.level.clone();
         level.flags.stasis_until -= self.scheduler.turn as i64;
         level
@@ -125,6 +126,7 @@ impl SimulationWorld {
     ) {
         self.level = stored.level;
         self.level.flags.stasis_until += self.scheduler.turn as i64; // C rest_adjust_levelflags
+        self.rest_doorindex();
         self.rest_regions(self.scheduler.turn as i64 - stored.tmstamp as i64);
 
         let actor_map = self.restore_monsters(stored.monsters);
@@ -189,6 +191,15 @@ impl SimulationWorld {
         self.look_round(&mut events);
         events.extend(self.run_object_timers());
         events
+    }
+
+    /// The doors C still knows of on a level that comes back (`gd.doorindex`): those up to the
+    /// last room's. A niche's door, which an earlier room got after that, is lost from the end.
+    // C: restore.c getlev
+    pub(crate) fn rest_doorindex(&mut self) {
+        let last = self.level.rooms.last();
+        let doors = last.map_or(0, |room| room.fdoor + i32::from(room.doorct));
+        self.level.doors.truncate(doors.max(0) as usize);
     }
 
     /// The level `branch`, `depth`, restored or made; the hero is not there yet.
