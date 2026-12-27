@@ -68,6 +68,9 @@ impl SimulationWorld {
         if self.fire_applies().is_some() {
             return self.queue_action(fire); // the polearm finds its way
         }
+        if self.wielded_returns() {
+            return self.ask_way(fire);
+        }
         let Some(mut steps) = self.fireassist(Direction::None) else {
             return self.ask_way(fire);
         };
