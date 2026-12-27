@@ -9,7 +9,7 @@ use nethacked_types::{Coord, Tile, TrapType};
 
 use crate::events::GameEvent;
 use crate::monmove::isok;
-use crate::world::{say, SimulationWorld};
+use crate::world::SimulationWorld;
 
 impl SimulationWorld {
     /// C `maybe_spin_web(mon)`: a web spinner that is free to act may spin a
@@ -46,7 +46,11 @@ impl SimulationWorld {
         if self.cansee(at) {
             let m = &self.arena.actors[mon];
             let view = self.canspotmon(m).then(|| self.monster_view(mon));
-            say(events, &Messages::spins_a_web(view.as_ref(), self.locale));
+            self.say_of(
+                events,
+                mon,
+                &Messages::spins_a_web(view.as_ref(), self.locale),
+            );
             if let Some(web) = self.level.traps.get_mut(&at) {
                 web.tseen = true;
             }

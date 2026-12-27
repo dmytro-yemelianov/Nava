@@ -30,7 +30,7 @@ impl SimulationWorld {
         let surface = self.surface(self.arena.actors[mon].coord);
         let who = self.monster_view(mon);
         let line = Messages::mon_has_dug(&who, hole, surface, self.locale);
-        say(events, &line);
+        self.say_of(events, mon, &line);
     }
 
     /// `use_defensive`'s trap door or hole (muse.c:1037-1064).
@@ -73,7 +73,7 @@ impl SimulationWorld {
                 true => Messages::mon_goes_into_trap(&view, &verb, &trap, self.locale),
                 false => Messages::moves_onto_trap(&view, &verb, &trap, self.locale),
             };
-            say(events, &line);
+            self.say_of(events, u.mon, &line);
         }
         // if trap was in a concealed niche, it's no longer concealed
         self.reveal_trap(to, u.vis);
@@ -120,8 +120,9 @@ impl SimulationWorld {
             self.mon_has_dug(mon, true, events);
             let dives = self.mdat(mon).is_some_and(is_flyer);
             let who = self.monster_view(mon);
-            say(
+            self.say_of(
                 events,
+                u.mon,
                 &Messages::mon_goes_through(&who, dives, self.locale),
             );
         } else {

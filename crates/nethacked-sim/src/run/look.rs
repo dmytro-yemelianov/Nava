@@ -102,7 +102,7 @@ impl SimulationWorld {
             {
                 if self.options.mention_walls {
                     let line = Messages::blocks_your_path(&self.monster_view(m), self.locale);
-                    say(events, &line);
+                    self.say_at(events, c, &line);
                 }
                 return Look::Stop;
             }
@@ -140,7 +140,7 @@ impl SimulationWorld {
             if x != ux && y != uy {
                 Look::Pass
             } else if run != 1 && !travel {
-                self.mention_wall(WallLine::Door, events);
+                self.mention_wall_at(c, WallLine::Door, events);
                 Look::Stop
             } else {
                 Look::Corridor

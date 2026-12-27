@@ -124,7 +124,7 @@ impl SimulationWorld {
             return Some(MAttk::HIT); // lifesaved
         }
         if self.arena.actors[magr].tameness > 0 && !self.attack.vis {
-            say(events, Messages::peculiarly_sad_feeling(self.locale));
+            self.say_of(events, magr, Messages::peculiarly_sad_feeling(self.locale));
         }
         Some(MAttk::AGR_DIED)
     }

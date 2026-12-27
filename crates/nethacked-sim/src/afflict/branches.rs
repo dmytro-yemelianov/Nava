@@ -132,7 +132,7 @@ impl SimulationWorld {
         }
         if self.attack.vis && self.canspotmon(&self.arena.actors[mdef]) {
             let view = self.monster_view(mdef);
-            say(events, &Messages::becomes_weaker(&view, self.locale));
+            self.say_of(events, mdef, &Messages::becomes_weaker(&view, self.locale));
         }
         self.drain_mhpmax(mdef, mhm.damage);
         let m = &mut self.arena.actors[mdef];

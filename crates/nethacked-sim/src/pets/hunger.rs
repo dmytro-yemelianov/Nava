@@ -21,7 +21,7 @@ impl SimulationWorld {
             self.leash_says(LeashLine::GoesSlack, events);
         } else if self.cansee(self.arena.actors[mon].coord) {
             let view = self.monster_view(mon);
-            say(events, &Messages::mon_starves(&view, self.locale));
+            self.say_of(events, mon, &Messages::mon_starves(&view, self.locale));
         } else {
             let line = Messages::you_feel_sad_for_a_moment(self.hallucination(), self.locale);
             say(events, line);
@@ -78,8 +78,9 @@ impl SimulationWorld {
         let at = self.arena.actors[mon].coord;
         if self.cansee(at) {
             let view = self.monster_view(mon);
-            say(
+            self.say_of(
                 events,
+                mon,
                 &Messages::mon_confused_from_hunger(&view, self.locale),
             );
         } else if self.couldsee(at) {

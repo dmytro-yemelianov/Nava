@@ -23,7 +23,12 @@ impl SimulationWorld {
         }
         self.shows_up(birth.mon);
         if !birth.mmflags.contains(MmFlags::NOMSG) {
-            if let Some(text) = self.appears_line(birth) {
+            if let Some(mut text) = self.appears_line(birth) {
+                // C: set_msg_xy before Norep, which compares the line with its place
+                let at = self.arena.actors[birth.mon].coord;
+                if self.options.accessiblemsg && at.x > 0 {
+                    text = self.with_place(at, &text);
+                }
                 self.norep(events, &text);
             }
         }

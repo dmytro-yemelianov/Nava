@@ -8,7 +8,7 @@ use nethacked_i18n::Messages;
 
 use crate::events::GameEvent;
 use crate::mkobj::species::{little_to_big, Mndx};
-use crate::world::{say, SimulationWorld};
+use crate::world::SimulationWorld;
 
 /// What `grow_up` is to raise, and by how much.
 struct Gain {
@@ -203,7 +203,7 @@ impl SimulationWorld {
             };
             Messages::grows_up(&view, how, &name(fem), self.locale)
         };
-        say(events, &line);
+        self.say_of(events, mon, &line);
     }
 }
 

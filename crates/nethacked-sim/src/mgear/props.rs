@@ -6,7 +6,7 @@ use nethacked_i18n::Messages;
 
 use crate::events::GameEvent;
 use crate::steed::Dismount;
-use crate::world::{say, SimulationWorld};
+use crate::world::SimulationWorld;
 
 /// C `res_to_mr(r)`: the `MR_*` bit of a resistance, 0 of any other property.
 // C: prop.h res_to_mr
@@ -131,7 +131,7 @@ impl SimulationWorld {
             ))
         };
         if let Some(line) = line {
-            say(events, &line);
+            self.say_of(events, mon, &line);
         }
         // might discover an object if we see the speed change happen
         if let Some(obj) = obj {

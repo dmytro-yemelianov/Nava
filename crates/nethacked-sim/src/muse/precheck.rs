@@ -99,8 +99,9 @@ impl SimulationWorld {
     fn djinni_freed(&mut self, djinni: ActorId, vis: bool, events: &mut Vec<GameEvent>) {
         let view = self.monster_view(djinni);
         if vis {
-            say(
+            self.say_of(
                 events,
+                djinni,
                 &Messages::djinni_emerges_in_smoke(&view, self.locale),
             );
         }
@@ -136,8 +137,9 @@ impl SimulationWorld {
         if vis {
             let view = self.monster_view(mon);
             let wand = self.xname_observe(obj);
-            say(
+            self.say_of(
                 events,
+                mon,
                 &Messages::zaps_and_explodes(&view, &wand, self.locale),
             );
         } else if self.you_hear().is_some() {
@@ -201,14 +203,15 @@ impl SimulationWorld {
             let view = self.monster_view(mon);
             let wand = self.doname_observe(obj);
             let sex = self.pronoun_sex(mon);
-            say(
+            self.say_of(
                 events,
+                mon,
                 &Messages::zaps_himself_with(&view, &wand, sex, self.locale),
             );
         } else {
             let view = self.monster_view(mon);
             let wand = self.xname_observe(obj);
-            say(events, &Messages::mon_zaps(&view, &wand, self.locale));
+            self.say_of(events, mon, &Messages::mon_zaps(&view, &wand, self.locale));
             self.stop_occupation(events);
         }
         self.arena.items[obj].enchantment -= 1;
@@ -246,8 +249,9 @@ impl SimulationWorld {
                 true => self.pronoun_sex(mon),
                 false => Default::default(),
             };
-            say(
+            self.say_of(
                 events,
+                mon,
                 &Messages::plays_horn_at(&view, &horn, self_play, sex, self.locale),
             );
             if let Some(kind) = self.otyp(obj) {
@@ -276,7 +280,11 @@ impl SimulationWorld {
         };
         let view = self.monster_view(mon);
         if vismon {
-            say(events, &Messages::mon_reads(&view, &onambuf, self.locale));
+            self.say_of(
+                events,
+                mon,
+                &Messages::mon_reads(&view, &onambuf, self.locale),
+            );
         } else if self.you_hear().is_some() {
             let who = self.reader_heard(mon);
             let confused = self.arena.actors[mon].mon.mconf;
@@ -335,7 +343,11 @@ impl SimulationWorld {
             self.observe_object(obj);
             let view = self.monster_view(mon);
             let potion = self.singular_observe(obj, &objnam::doname);
-            say(events, &Messages::mon_drinks(&view, &potion, self.locale));
+            self.say_of(
+                events,
+                mon,
+                &Messages::mon_drinks(&view, &potion, self.locale),
+            );
         } else if !self.deaf() && self.you_hear().is_some() {
             let line = Messages::you_hear_chugging(self.hearing(), self.locale);
             say(events, &line);

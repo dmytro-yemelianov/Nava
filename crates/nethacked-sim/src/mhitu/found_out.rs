@@ -86,8 +86,9 @@ impl SimulationWorld {
         let Some(mut cc) = cc.filter(|_| !fish) else {
             self.place_monster(mon, there); // put back
             let view = self.monster_view(mon);
-            say(
+            self.say_of(
                 events,
+                mon,
                 &Messages::draws_back_as_you_drop(&view, self.locale),
             );
             return;

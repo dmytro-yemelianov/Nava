@@ -14,7 +14,7 @@ use nethacked_types::{Coord, DoorState, Tile};
 use crate::events::GameEvent;
 use crate::mdeath::{Dying, NC_SHOW_MSG, NO_NC_FLAGS};
 use crate::mkobj::species::Mndx;
-use crate::world::{say, SimulationWorld};
+use crate::world::SimulationWorld;
 
 impl SimulationWorld {
     /// C `vamprises(mon)`: a vampire killed as a bat, a wolf or fog rises in
@@ -73,8 +73,9 @@ impl SimulationWorld {
         let mut told = false;
         if self.canspotmon(&self.arena.actors[mon]) {
             let new = self.monster_view(mon);
-            say(
+            self.say_of(
                 events,
+                mon,
                 &Messages::vampire_rises(&old, &new, spec, self.locale),
             );
             told = true;
@@ -169,7 +170,7 @@ impl SimulationWorld {
             }
         }
         if self.canspotmon(&self.arena.actors[mon]) {
-            say(events, &line);
+            self.say_of(events, mon, &line);
         }
         self.newcham(mon, Some(mndx), NO_NC_FLAGS, self.attack.mon_moving, events);
         let now = self.monsndx(mon);
@@ -180,7 +181,7 @@ impl SimulationWorld {
             let at = self.arena.actors[mon].coord;
             let view = self.monster_view(mon);
             let text = Messages::rises_with_renewed_agility(&view, self.surface(at), self.locale);
-            say(events, &text);
+            self.say_of(events, mon, &text);
         }
         false // didn't petrify
     }
@@ -200,7 +201,7 @@ impl SimulationWorld {
         };
         if let Some((you, how)) = how {
             let line = Messages::door_smashed(you, how, trapped, self.locale);
-            say(events, &line);
+            self.say_at(events, at, &line);
         }
         let door = Tile::Door {
             state: DoorState::NoDoor,
@@ -213,7 +214,7 @@ impl SimulationWorld {
             let trap_killed = self.mb_trapped_as(mon, seeit, false, events);
             if trap_killed && self.canspotmon(&self.arena.actors[mon]) && !self.unaware() {
                 let view = self.monster_view(mon);
-                say(events, &Messages::mon_is_destroyed(&view, self.locale));
+                self.say_of(events, mon, &Messages::mon_is_destroyed(&view, self.locale));
             }
         }
     }

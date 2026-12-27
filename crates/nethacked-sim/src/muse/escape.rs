@@ -120,8 +120,9 @@ impl SimulationWorld {
         }
         if vismon {
             let view = self.monster_view(mon);
-            say(
+            self.say_of(
                 events,
+                mon,
                 &Messages::mon_escapes(&view, Escape::Dungeon, self.locale),
             );
         }
@@ -161,7 +162,7 @@ impl SimulationWorld {
                     if u.vismon {
                         let him = self.pronoun_sex(mon); // mhim
                         let line = Messages::mysterious_force_on_stairs(&view, him, self.locale);
-                        say(events, &line);
+                        self.say_of(events, u.mon, &line);
                     }
                     self.migrate_to_level(mon, (b, depth + 1), (MIGR_RANDOM, None), events);
                     return 2;

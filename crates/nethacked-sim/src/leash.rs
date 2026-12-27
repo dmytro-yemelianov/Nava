@@ -52,7 +52,7 @@ impl SimulationWorld {
             if self.canseemon(&self.arena.actors[mtmp]) {
                 let his = self.mhis(mtmp);
                 let who = monnam::monnam_cap(&self.monster_view(mtmp), self.locale);
-                self.leash_says(LeashLine::PullsFree(&who, his), events);
+                self.leash_says_of(mtmp, LeashLine::PullsFree(&who, his), events);
             } else {
                 self.leash_says(LeashLine::FallsSlack, events);
             }
@@ -65,6 +65,12 @@ impl SimulationWorld {
 
     pub(crate) fn leash_says(&self, line: LeashLine, events: &mut Vec<GameEvent>) {
         say(events, &Messages::leash_line(line, self.locale));
+    }
+
+    /// [`Self::leash_says`] of what the pet `mon` does, said where it is.
+    // C: pline.c pline_mon
+    pub(crate) fn leash_says_of(&self, mon: ActorId, line: LeashLine, events: &mut Vec<GameEvent>) {
+        self.say_of(events, mon, &Messages::leash_line(line, self.locale));
     }
 
     /// C `unleash_all()`: the hero is about to die, or is swallowed.
@@ -363,7 +369,7 @@ impl SimulationWorld {
             return;
         }
         let who = monnam::monnam_cap(&view, self.locale);
-        self.leash_says(LeashLine::Choked(&who), events);
+        self.leash_says_of(mtmp, LeashLine::Choked(&who), events);
         // tameness eventually drops to 1 here (never 0)
         let mtame = self.arena.actors[mtmp].tameness;
         if mtame != 0 && self.rn2(mtame) != 0 {

@@ -139,7 +139,12 @@ impl SimulationWorld {
             (m.mon.minvis, m.mon.perminvis) = (false, false);
             // Why?  For the same reason in real demon talk
             let who = a_monnam_cap(&self.monster_view(mon), self.locale);
-            say(events, &Messages::gets_angry(&who, self.locale));
+            // C: set_msg_xy only when it is seen
+            let line = Messages::gets_angry(&who, self.locale);
+            match self.canseemon(&self.arena.actors[mon]) {
+                true => self.say_of(events, mon, &line),
+                false => say(events, &line),
+            }
             self.arena.actors[mon].is_peaceful = false;
             self.set_malign(mon);
             // since no way is an image going to pay it off

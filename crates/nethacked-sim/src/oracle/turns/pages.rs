@@ -100,6 +100,9 @@ fn borrowed_lines(event: &GameEvent, locale: Locale) -> Vec<&str> {
             let title = Some(title).filter(|t| !t.is_empty());
             title.into_iter().chain(lines).map(String::as_str).collect()
         }
+        GameEvent::DoorToggled {
+            told: Some(line), ..
+        } => vec![line.as_str()],
         GameEvent::DoorToggled { new_state, .. } => match new_state {
             DoorState::Open => vec![Messages::door_opens(locale)],
             DoorState::Closed => vec![Messages::door_closes(locale)],

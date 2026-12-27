@@ -11,7 +11,7 @@ use crate::events::GameEvent;
 use crate::mgear::species::attacktype;
 use crate::mgear::{NEED_HTH_WEAPON, NEED_WEAPON};
 use crate::mon_types::DogFood;
-use crate::world::{say, SimulationWorld};
+use crate::world::SimulationWorld;
 
 /// A tool of a kind the pet keeps: none yet, C's `&dummy` (one it cannot use,
 /// so that any of the kind is a duplicate), or one of its pack.
@@ -215,7 +215,11 @@ impl SimulationWorld {
             let name = self.distant_name(otmp, objnam::doname);
             if self.options.verbose {
                 let view = self.monster_view(mon);
-                say(events, &Messages::mon_picks_up(&view, &name, self.locale));
+                self.say_of(
+                    events,
+                    mon,
+                    &Messages::mon_picks_up(&view, &name, self.locale),
+                );
             }
         }
         self.arena.set_location(otmp, ItemLocation::Limbo);

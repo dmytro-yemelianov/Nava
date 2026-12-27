@@ -60,7 +60,7 @@ impl SimulationWorld {
             && !(self.blind() || self.hallucination())
             && !self.could_move_onto_boulder(at)
         {
-            self.mention_wall(WallLine::Boulder, events);
+            self.mention_wall_at(at, WallLine::Boulder, events);
             return false;
         }
         // tunneling monsters will chew before pushing
@@ -115,10 +115,10 @@ impl SimulationWorld {
         } else if self.options.mention_walls {
             let sym = self.terrain_sym(to);
             if sym == S_stone {
-                self.mention_wall(WallLine::SolidStone, events);
+                self.mention_wall_at(to, WallLine::SolidStone, events);
             } else {
                 let what = nethacked_data::symbols::MAP_SYMS[sym].explain;
-                say(events, &Messages::it_is_a(what, self.locale));
+                self.say_at(events, to, &Messages::it_is_a(what, self.locale));
             }
         }
         false
@@ -129,6 +129,14 @@ impl SimulationWorld {
     pub(crate) fn mention_wall(&self, line: WallLine, events: &mut Vec<GameEvent>) {
         if self.options.mention_walls {
             say(events, line.text(self.locale));
+        }
+    }
+
+    /// [`Self::mention_wall`] of what stands at `at`, next to the hero.
+    // C: pline.c pline_dir, set_msg_xy
+    pub(crate) fn mention_wall_at(&self, at: Coord, line: WallLine, events: &mut Vec<GameEvent>) {
+        if self.options.mention_walls {
+            self.say_at(events, at, line.text(self.locale));
         }
     }
 

@@ -45,15 +45,16 @@ impl SimulationWorld {
         if mcan || tired {
             let he = self.mhe(mon);
             let who = monnam_cap(&self.monster_view(mon), self.locale);
-            say(
+            self.say_of(
                 events,
+                mon,
                 &Messages::acts_headache(&who, he, mcan, self.locale),
             );
             return 0;
         }
         if self.unresponsive() {
             let who = monnam_cap(&self.monster_view(mon), self.locale);
-            say(events, &Messages::dismayed_at_you(&who, self.locale));
+            self.say_of(events, mon, &Messages::dismayed_at_you(&who, self.locale));
             return 0;
         }
         let seewho = self.canseemon(&self.arena.actors[mon]);

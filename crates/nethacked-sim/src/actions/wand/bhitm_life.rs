@@ -30,7 +30,7 @@ impl SimulationWorld {
             let what = self.simple_typename(ap);
             let color = u32::from(self.oc_color_at(ap));
             let line = Messages::mimic_more_vivid(&what, color, self.locale);
-            say(events, &line);
+            self.say_of(events, mtmp, &line);
         }
     }
 
@@ -129,7 +129,10 @@ impl SimulationWorld {
             }
         } else if glyph == Some('m') && is_stone_shape(&self.arena.actors[mtmp].mon) {
             if self.cansee(self.arena.actors[mtmp].coord) {
+                // C: set_msg_xy before that_is_a_mimic
+                let (at, from) = (self.arena.actors[mtmp].coord, events.len());
                 self.that_is_a_mimic(mtmp, true, true, events);
+                self.place_line_from(events, from, at);
             }
         } else {
             z.wake = false;

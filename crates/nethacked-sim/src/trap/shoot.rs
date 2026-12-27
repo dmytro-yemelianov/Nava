@@ -174,7 +174,7 @@ impl SimulationWorld {
                     true => Messages::trap_door_above_mon(&who, self.locale),
                     false => Messages::mon_triggers_nothing(&who, self.locale),
                 };
-                say(events, &line);
+                self.say_of(events, mon, &line);
             }
             self.deltrap(trap, events);
             return MTrap::NotCaught; // Trap_Is_Gone

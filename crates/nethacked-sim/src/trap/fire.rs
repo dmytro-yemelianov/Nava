@@ -47,15 +47,17 @@ impl SimulationWorld {
         let surface = self.surface(self.arena.actors[mon].coord);
         if in_sight {
             let who = self.monster_view(mon);
-            say(
+            self.say_of(
                 events,
+                mon,
                 &Messages::flame_under_mon(&who, surface, self.locale),
             );
         } else if see_it {
             // evidently `mtmp' is invisible
             let you = self.you_see();
-            say(
+            self.say_of(
                 events,
+                mon,
                 &Messages::see_flame_erupt(you, surface, self.locale),
             );
         }
@@ -64,7 +66,7 @@ impl SimulationWorld {
             if in_sight {
                 self.shieldeff_on(mon, events);
                 let who = self.monster_view(mon);
-                say(events, &Messages::mon_is_uninjured(&who, self.locale));
+                self.say_of(events, mon, &Messages::mon_is_uninjured(&who, self.locale));
             }
         } else {
             killed = self.fire_trap_burns(mon, orig_dmg, events);

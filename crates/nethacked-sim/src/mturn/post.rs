@@ -157,7 +157,7 @@ impl SimulationWorld {
         if eats && !self.level.sq(at).nondiggable {
             if seen {
                 let line = Messages::mon_eats_bars(&self.monster_view(mon), self.locale);
-                say(events, &line);
+                self.say_of(events, mon, &line);
             }
             self.dissolve_bars(at, events);
             return true;
@@ -313,7 +313,7 @@ impl SimulationWorld {
         let at = self.arena.actors[mon].coord;
         let locale = self.locale;
         if verbose && canseeit && !self.unaware() {
-            say(events, Messages::door_explodes(locale));
+            self.say_of(events, mon, Messages::door_explodes(locale));
         } else if verbose && !self.deaf() {
             let distant = dist2(at, self.hero_coord()) > 7 * 7;
             if let Some(you) = self.you_hear() {

@@ -79,6 +79,7 @@ impl SimulationWorld {
         let mcanmove = self.arena.actors[mon].mon.mcanmove;
         let immobile = !mcanmove || self.mdat(mon).is_some_and(|d| d.speed == 0);
         let view = self.monster_view(mon);
+        let mut shouts = false;
         let line = if immobile {
             Messages::mon_flinches(&view, loc)
         } else if !self.flees_light(mon) {
@@ -95,9 +96,13 @@ impl SimulationWorld {
             };
             Messages::gremlin_flees_light(&view, Some(&light), loc)
         } else {
+            shouts = true;
             Messages::bright_light(loc).to_string()
         };
-        say(events, &line);
+        match shouts {
+            true => say(events, &line),
+            false => self.say_of(events, mon, &line),
+        }
     }
 
     /// C `flees_light(mon)`: a gremlin that sees the light of Sunsword or of

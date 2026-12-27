@@ -11,7 +11,7 @@ use nethacked_types::{Coord, Tile};
 use crate::events::GameEvent;
 use crate::monmove::flags::nodiag;
 use crate::throw::zap_pos;
-use crate::world::{say, SimulationWorld};
+use crate::world::SimulationWorld;
 
 /// C `WT_SQUEEZABLE_INV` (weight.h:24): the most a hero who squeezes onto a boulder carries.
 const WT_SQUEEZABLE_INV: i64 = 850;
@@ -32,7 +32,7 @@ impl SimulationWorld {
             .filter(|_| seen && msg && self.options.mention_walls)
         {
             let trap = self.trapname(kind);
-            say(events, &Messages::stop_in_front_of(&trap, self.locale));
+            self.say_at(events, at, &Messages::stop_in_front_of(&trap, self.locale));
         }
         seen
     }
@@ -63,7 +63,8 @@ impl SimulationWorld {
         if edge && msg && self.options.mention_walls {
             let lava = !there.is_pool();
             let line = Messages::stop_at_the_edge(lava, self.locale);
-            self.say_hliquid(line, if lava { "lava" } else { "water" }, events);
+            let liquid = self.hliquid(if lava { "lava" } else { "water" });
+            self.say_at(events, at, &liquid.in_line(line, self.locale));
         }
         edge
     }

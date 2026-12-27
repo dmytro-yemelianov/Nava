@@ -15,7 +15,7 @@ use crate::monmove::isok;
 use crate::props::effects::dist2;
 use crate::steed::Dismount;
 use crate::trap::pits::{xytodir, DIRS};
-use crate::world::{say, SimulationWorld};
+use crate::world::SimulationWorld;
 
 /// The square a pet chose (C's `nix`, `niy`, `chi`), and what it does there.
 #[derive(Debug, Clone, Copy)]
@@ -336,7 +336,7 @@ impl SimulationWorld {
                 // play it safe
                 let his = self.mhis(mon);
                 let who = monnam::monnam_cap(&self.monster_view(mon), self.locale);
-                self.leash_says(LeashLine::BreaksLoose(&who, his), events);
+                self.leash_says_of(mon, LeashLine::BreaksLoose(&who, his), events);
                 self.m_unleash(mon, false, events);
             }
             self.mattacku(mon, events);
@@ -417,7 +417,7 @@ impl SimulationWorld {
         let view = self.monster_view(mon);
         let line =
             Messages::pet_steps_reluctantly(&view, &verb, over, what.as_deref(), self.locale);
-        say(events, &line);
+        self.say_of(events, mon, &line);
     }
 
     /// C `finish_meating(mtmp)`: `mon` is done eating; a pet that ate a mimic
