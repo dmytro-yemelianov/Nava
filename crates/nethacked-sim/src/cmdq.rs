@@ -7,15 +7,17 @@
 use std::collections::VecDeque;
 
 use nethacked_arena::ItemId;
-use nethacked_core::{ActionAst, Reply};
+use nethacked_core::{ActionAst, GoldUse, Reply};
 use nethacked_i18n::Messages;
 use nethacked_types::{Coord, Direction};
+use serde::{Deserialize, Serialize};
 
 use crate::dig::DIR_KEYS;
 use crate::doagain::{Doagain, Named};
 use crate::events::GameEvent;
-use crate::invent::compactify;
-use crate::question::{AskForm, PendingQuestion, QuestionKind, Said, Then};
+use crate::invent::itemactions::PURSE;
+use crate::invent::{compactify, letters::GOLD_SYM};
+use crate::question::{AskForm, PendingQuestion, QuestionKind, QuestionRow, Said, Then};
 use crate::trap::pits::{xytodir, DIRS};
 use crate::untrap::GetobjOk;
 use crate::world::{say, SimulationWorld};
@@ -40,7 +42,6 @@ pub enum Canned {
     Read,
     Quaff,
     Invoke,
-    Sacrifice,
     /// Its way is the entry after the object.
     Throw,
     Dip,
@@ -65,6 +66,14 @@ pub enum Queued {
     Again(ActionAst, Named),
     /// An answer of it.
     Reply(Reply),
+}
+
+/// What a command that asks for its object still takes from the queue: kept with the
+/// question, which is saved.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+pub enum Behind {
+    Key(char),
+    Dir(i8, i8, i8),
 }
 
 /// C's `gc.command_queue` and `gi.in_doagain`.
@@ -100,12 +109,28 @@ impl CommandQueue {
 
     /// `^A` ends once its one command is done; whether it did.
     // C: cmd.c do_repeat
-    fn end_doagain(&mut self) -> bool {
+    pub(crate) fn end_doagain(&mut self) -> bool {
         let Some(done) = self.doagain.take_if(|d| d.started) else {
             return false;
         };
         self.repeat = done.kept;
         true
+    }
+
+    /// A cancelled command leaves nothing to be done and is not repeated.
+    // C: cmd.c reset_cmd_vars
+    pub(crate) fn clear_both(&mut self) {
+        self.canned.clear();
+        self.repeat.clear();
+    }
+
+    /// Nothing is left to be done or to be repeated, not even what `^A` put aside.
+    // C: allmain.c moveloop_core, cmdq_clear of both queues
+    pub(crate) fn forget_all(&mut self) {
+        self.clear_both();
+        if let Some(doagain) = &mut self.doagain {
+            doagain.kept.clear();
+        }
     }
 
     /// The queue in use.
@@ -147,12 +172,24 @@ impl CommandQueue {
     }
 }
 
-/// The action of `cmd` on the carried object at `idx`; `dir` is the queued way.
-fn canned_action(cmd: Canned, idx: usize, dir: Option<Direction>) -> ActionAst {
+/// `cmd` of the gold, or of `count` of it.
+fn gold_action(cmd: Canned, count: Option<u32>, dir: Option<Direction>) -> ActionAst {
+    ActionAst::Gold(match cmd {
+        Canned::Throw => GoldUse::Throw { count, dir },
+        _ => GoldUse::Drop { count },
+    })
+}
+
+/// The action of `cmd` on the carried object at `idx`, or on `count` of it; `dir` is the
+/// queued way.
+fn canned_action(cmd: Canned, idx: usize, count: Option<u32>, dir: Option<Direction>) -> ActionAst {
     match cmd {
         Canned::Apply => ActionAst::Apply(idx),
         Canned::Rub => ActionAst::Rub(idx),
-        Canned::Drop => ActionAst::Drop(idx),
+        Canned::Drop => match count {
+            Some(count) => ActionAst::DropCount { item: idx, count },
+            None => ActionAst::Drop(idx),
+        },
         Canned::Wield => ActionAst::Wield(idx),
         Canned::Wear => ActionAst::Wear(idx),
         Canned::TakeOff => ActionAst::TakeOff(idx),
@@ -160,14 +197,13 @@ fn canned_action(cmd: Canned, idx: usize, dir: Option<Direction>) -> ActionAst {
         Canned::Read => ActionAst::Read(idx),
         Canned::Quaff => ActionAst::Quaff(Some(idx)),
         Canned::Invoke => ActionAst::Invoke(idx),
-        Canned::Sacrifice => ActionAst::Sacrifice(idx),
         Canned::Dip => ActionAst::Dip {
             item_index: Some(idx),
             potion: None,
         },
         Canned::Throw => ActionAst::Throw {
             item: idx,
-            count: None,
+            count,
             shotlimit: None,
             dir,
         },
@@ -209,13 +245,14 @@ impl SimulationWorld {
     }
 
     /// The next canned command that needs nothing more, taken off the queue by a
-    /// frontend that runs it itself with [`Self::step_queued`].
+    /// frontend that runs it itself with [`Self::step_queued`], also while `^A` is at work.
     pub fn cmdq_pop_action(&mut self) -> Option<ActionAst> {
-        match self.moveloop.queue.peek(Cq::Canned) {
-            Some(Queued::Action(_)) => match self.moveloop.queue.pop() {
-                Some(Queued::Action(action)) => Some(action),
-                _ => None,
-            },
+        let canned = self.moveloop.queue.of(Cq::Canned);
+        if !matches!(canned.front(), Some(Queued::Action(_))) {
+            return None;
+        }
+        match canned.pop_front() {
+            Some(Queued::Action(action)) => Some(action),
             _ => None,
         }
     }
@@ -251,6 +288,9 @@ impl SimulationWorld {
                     events.extend(self.step_player_action(ActionAst::Answer(reply)));
                 }
                 // a key that no command asked for
+                // not modelled: C takes the `y` that a menu of a square leaves behind a
+                // command which did not ask (`#tip` with a menu, eating, a drink) for the key
+                // of the step northwest; the player did not ask for that step (GR36-11)
                 Some(_) => return self.cmdq_clear(Cq::Canned),
             }
         }
@@ -266,7 +306,7 @@ impl SimulationWorld {
                     .map(|o| self.inv_letter(o))
                     .position(|c| c == letter)
                 {
-                    Some(idx) => self.run_on(cmd, idx, events),
+                    Some(idx) => self.run_on(cmd, Some(idx), None, events),
                     None => self.cmdq_clear(Cq::Canned),
                 }
             }
@@ -275,27 +315,38 @@ impl SimulationWorld {
         }
     }
 
-    /// `cmd` of the object at `idx`, with the queued way if it takes one.
-    pub(crate) fn run_on(&mut self, cmd: Canned, idx: usize, events: &mut Vec<GameEvent>) {
+    /// `cmd` of the object at `idx`, `None` for the gold, or of `count` of it, with the
+    /// queued way if it takes one.
+    fn run_on(
+        &mut self,
+        cmd: Canned,
+        idx: Option<usize>,
+        count: Option<u32>,
+        events: &mut Vec<GameEvent>,
+    ) {
         let mut dir = None;
         if cmd == Canned::Throw {
             if let Some(&Queued::Dir { dx, dy, dz }) = self.moveloop.queue.peek(Cq::Canned) {
-                self.moveloop.queue.pop();
+                self.moveloop.queue.of(Cq::Canned).pop_front();
                 if dz == 0 && xytodir(dx.into(), dy.into()).is_none() {
                     return; // C has no direction key for it, and its getdir fails
                 }
                 dir = Some(way(dx, dy, dz));
             }
         }
-        events.extend(self.step_player_action(canned_action(cmd, idx, dir)));
+        let action = match idx {
+            Some(idx) => canned_action(cmd, idx, count, dir),
+            None => gold_action(cmd, count, dir),
+        };
+        events.extend(self.step_player_action(action));
     }
 
-    /// The things of the pack that `cmd` takes, each with whether its prompt names it.
-    // C: invent.c getobj; dothrow.c throw_ok; eat.c offer_ok; potion.c dip_ok
+    /// The things of the pack that `cmd` takes, each with whether its prompt names it; the
+    /// gold, [`PURSE`], is the first.
+    // C: invent.c getobj, any_obj_ok; dothrow.c throw_ok; potion.c dip_ok
     fn canned_things(&self, cmd: Canned) -> Vec<(ItemId, bool)> {
         let fit = |&otmp: &ItemId| match cmd {
             Canned::Throw => self.throw_ok(otmp),
-            Canned::Sacrifice => self.offer_ok(otmp),
             Canned::Dip => self.dip_ok(Some(otmp)),
             // every other one comes with its letter
             _ => GetobjOk::Suggest,
@@ -305,7 +356,9 @@ impl SimulationWorld {
             GetobjOk::Downplay => Some((o, false)),
             _ => None,
         });
-        rows.collect()
+        let gold = matches!(cmd, Canned::Drop | Canned::Throw) && self.player_gold > 0;
+        let gold = gold.then(|| (PURSE(), true));
+        gold.into_iter().chain(rows).collect()
     }
 
     /// The object of a queued command that the player names.
@@ -313,7 +366,6 @@ impl SimulationWorld {
     fn ask_canned_object(&mut self, cmd: Canned, events: &mut Vec<GameEvent>) {
         let verb = match cmd {
             Canned::Throw => "throw",
-            Canned::Sacrifice => "sacrifice",
             Canned::Dip => "dip",
             Canned::Drop => "drop",
             _ => "use or apply",
@@ -324,38 +376,73 @@ impl SimulationWorld {
             return say(events, &Messages::nothing_to(verb, self.locale));
         }
         let named = things.iter().filter(|thing| thing.1);
-        let letters: Vec<char> = named.map(|thing| self.inv_letter(thing.0)).collect();
-        let prompt = Messages::getobj_prompt(verb, &compactify(&letters), self.locale);
-        let rows = things.into_iter().map(|(item, _)| self.pack_row(item));
-        let form = AskForm::Menu {
-            rows: rows.collect(),
-            heads: Vec::new(),
+        let gold = QuestionRow {
+            item: PURSE(),
+            letter: GOLD_SYM,
+            text: self.purse_name().unwrap_or_default(),
         };
-        self.ask(prompt, form, Then::CannedObject(cmd));
+        let row = |item| match item == PURSE() {
+            true => gold.clone(),
+            false => self.pack_row(item),
+        };
+        let letters: Vec<char> = named.map(|thing| row(thing.0).letter).collect();
+        let prompt = Messages::getobj_prompt(verb, &compactify(&letters), self.locale);
+        let rows = things.iter().map(|thing| row(thing.0)).collect();
+        let heads = Vec::new();
+        let canned = self.moveloop.queue.of(Cq::Canned);
+        let behind = match canned.front() {
+            Some(&Queued::Key(key)) => Some(Behind::Key(key)),
+            Some(&Queued::Dir { dx, dy, dz }) => Some(Behind::Dir(dx, dy, dz)),
+            _ => None,
+        };
+        if behind.is_some() {
+            canned.pop_front();
+        }
+        self.ask(
+            prompt,
+            AskForm::Menu { rows, heads },
+            Then::CannedObject { cmd, behind },
+        );
     }
 
-    /// The object the player named for `cmd`.
+    /// The object the player named for `cmd`, which goes on with what was `behind` it.
+    // C: invent.c getobj, with the count of its menu
     pub(crate) fn canned_object_named(
         &mut self,
         cmd: Canned,
+        behind: Option<Behind>,
         said: Said,
         events: &mut Vec<GameEvent>,
     ) {
         let picked = match said {
-            Said::Picks(picks) => picks.first().map(|pick| pick.0),
+            Said::Picks(picks) => picks.first().copied(),
             _ => None,
         };
-        let thing = picked.and_then(|row| self.canned_things(cmd).get(row).copied());
-        let place = |(otmp, _)| self.invent().iter().position(|&o| o == otmp);
-        match thing.and_then(place) {
-            Some(idx) => self.run_on(cmd, idx, events),
-            None => self.cmdq_clear(Cq::Canned),
+        let thing = picked.and_then(|(row, n)| {
+            let (thing, _) = *self.canned_things(cmd).get(row)?;
+            Some((thing, (n > 0).then_some(n)))
+        });
+        let Some((thing, count)) = thing else {
+            return self.cmdq_clear(Cq::Canned);
+        };
+        if let Some(behind) = behind {
+            let entry = match behind {
+                Behind::Key(key) => Queued::Key(key),
+                Behind::Dir(dx, dy, dz) => Queued::Dir { dx, dy, dz },
+            };
+            self.moveloop.queue.of(Cq::Canned).push_front(entry);
         }
+        let idx = self.invent().iter().position(|&o| o == thing);
+        if cmd == Canned::Throw && idx.is_some() && count.is_some_and(|n| n > 1) {
+            say(events, Messages::only_throw_one(self.locale));
+            return self.ask_canned_object(cmd, events);
+        }
+        self.run_on(cmd, idx, count, events);
     }
 
     /// The question is for the object of a queued command.
     fn names_canned_object(&self) -> bool {
-        matches!(&self.pending, Some(PendingQuestion::Ask(q)) if matches!(q.then, Then::CannedObject(_)))
+        matches!(&self.pending, Some(PendingQuestion::Ask(q)) if matches!(q.then, Then::CannedObject { .. }))
     }
 
     /// The queued answer to the waiting question; `None` when the player is to give it.

@@ -50,6 +50,7 @@ impl AgentSession {
         let flags = ObjlistFlags {
             autoselect_single: true,
             feel_cockatrice: count == 0,
+            flat: !w.options.sortpack,
             ..ObjlistFlags::default()
         };
         let enough = |w: &SimulationWorld, obj: Obj| obj.quan(w) >= count;

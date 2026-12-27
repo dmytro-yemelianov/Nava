@@ -822,3 +822,32 @@ fn quivercount_takes_its_token_in_text() {
     };
     assert!(parse_action("quivercount", &args).is_err());
 }
+
+// C: dothrow.c dofire: the polearm is tested once more when the quiver is filled
+#[test]
+fn f_asks_no_way_when_the_filled_quiver_lets_the_polearm_strike() {
+    let mut w = valkyrie(0);
+    let here = w.hero_coord();
+    let halberd = stack(&mut w, I::HALBERD, 1);
+    let arrows = stack(&mut w, I::ARROW, 6);
+    let newt = Coord::new_unchecked(here.x + 2, here.y);
+    for x in 1..=2 {
+        let floor = Coord::new_unchecked(here.x + x, here.y);
+        w.level.set_tile(floor, Tile::Room);
+    }
+    w.spawn_monster_by_name("newt", newt);
+    w.set_option("autoquiver");
+    w.setworn(Some(halberd), nethacked_data::WornMask::W_WEP);
+    let mut s = session(w);
+    let messages = match s.command(Command::Fire, &[]) {
+        Reply::Done { messages, .. } => messages,
+        other => panic!("it asks: {other:?}"),
+    };
+    assert!(messages[0].starts_with("You ready: "), "{messages:?}");
+    assert!(
+        messages[1..].iter().any(|l| l.contains("newt")),
+        "{messages:?}"
+    );
+    assert_eq!(s.world().arena.items[arrows].quantity, 6);
+    assert_eq!(s.world().uwep(), Some(halberd));
+}

@@ -64,7 +64,8 @@ impl SimulationWorld {
             M::Eat => vec![Q::Action(A::EatHere), yes],
             M::Drop => vec![Q::Command(Canned::Drop), Q::UserInput],
             M::Rest => vec![Q::Action(A::Wait)],
-            M::Offer => vec![Q::Command(Canned::Sacrifice), Q::UserInput],
+            // dosacrifice's floorfood asks for the corpse here first
+            M::Offer => vec![Q::Action(A::OfferHere)],
             M::Name | M::Inventory | M::LookHere | M::CastSpell | M::LookAt => {
                 return self.show_or_ask(act, at, events);
             }

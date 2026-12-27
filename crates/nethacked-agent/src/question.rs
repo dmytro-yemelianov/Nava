@@ -220,7 +220,7 @@ impl AgentSession {
                         | Then::HelpMenu
                         | Then::SquareMenu { .. }
                         | Then::SpellToCast
-                        | Then::CannedObject(_)
+                        | Then::CannedObject { .. }
                 ) =>
             {
                 MenuMode::One

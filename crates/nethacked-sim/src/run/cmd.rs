@@ -83,6 +83,7 @@ impl SimulationWorld {
             self.move_ctx.run = 0;
             self.move_ctx.domove_attempting = 0;
             self.reset_cmd_vars(); // C rhack after ECMD_CANCEL
+            self.moveloop.queue.clear_both();
             return false;
         }
         self.move_ctx.run = if rush { 2 } else { 3 };
@@ -101,6 +102,7 @@ impl SimulationWorld {
         if !self.move_ctx.travel && !self.dxdy_moveok(u) {
             say(events, Messages::cant_get_there(self.locale));
             self.reset_cmd_vars();
+            self.moveloop.queue.clear_both();
             return;
         }
         if attempting & DOMOVE_WALK != 0 {
@@ -127,8 +129,8 @@ impl SimulationWorld {
         u.dx != 0 || u.dy != 0
     }
 
-    /// C `reset_cmd_vars(TRUE)`: the command's state cleared.
-    // not modelled: the command queue, which the engine does not hold (M8)
+    /// C `reset_cmd_vars`: the command's state cleared. After ECMD_OK the queues stay; who
+    /// cancels clears them too.
     // C: cmd.c reset_cmd_vars
     fn reset_cmd_vars(&mut self) {
         let ctx = &mut self.move_ctx;

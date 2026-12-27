@@ -142,3 +142,26 @@ fn the_legend_comes_before_the_greeting_and_the_greeting_after_the_reroll() {
         "{messages:?}"
     );
 }
+
+// C: pickup.c query_objlist: INVORDER_SORT, and with it the headings, comes with `sortpack`
+#[test]
+fn a_pile_is_one_list_without_sortpack() {
+    let menu = |options: &str| {
+        let mut s = session(options);
+        let w = s.world_mut();
+        let here = ItemLocation::Floor(w.hero_coord());
+        for kind in [K::DAGGER, K::APPLE, K::ORANGE, K::SHORT_SWORD] {
+            let item = w
+                .ruleset
+                .create_item_record_by_id(kind, here.clone(), Buc::Uncursed);
+            w.arena.spawn_item(item.unwrap());
+        }
+        match asks(s.command(Command::Pickup, &[])).1 {
+            PromptKind::Menu { items, .. } => items,
+            other => panic!("no menu: {other:?}"),
+        }
+    };
+    let heads = |options: &str| menu(options).iter().filter(|row| row.heading).count();
+    assert_eq!((heads("sortpack"), heads("!sortpack")), (2, 0));
+    assert_eq!(menu("!sortpack").len(), 4);
+}

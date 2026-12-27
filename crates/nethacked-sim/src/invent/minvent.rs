@@ -22,21 +22,19 @@ impl SimulationWorld {
         events.push(GameEvent::Page { title, lines });
     }
 
-    /// The rows: under the headings of their classes with the option `sortpack`, and
-    /// without the prices of a shop.
+    /// The rows: under the headings of their classes, whatever `sortpack` says, and without
+    /// the prices of a shop.
     // C: part of `display_minventory` (invent.c); pickup.c query_objlist
     pub fn minventory_lines(&mut self, mon: ActorId) -> Vec<String> {
         let minvent = self.minvent(mon);
         let mut ids = self.sortloot(&minvent, self.menu_sort(false));
-        if self.options.sortpack {
-            self.group_by_class(&mut ids);
-        }
+        self.group_by_class(&mut ids); // INVORDER_SORT
         let mut lines = Vec::new();
         let mut class = None;
         self.move_ctx.suppress_price += 1;
         for id in ids {
             let now = self.oclass(id);
-            if self.options.sortpack && now != class {
+            if now != class {
                 class = now;
                 lines.push(Messages::let_to_name(class, false, self.locale));
             }

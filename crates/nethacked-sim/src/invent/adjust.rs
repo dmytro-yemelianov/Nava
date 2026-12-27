@@ -145,7 +145,7 @@ impl SimulationWorld {
 
     /// The amount to split off a stack, for the item menu's "split": a stack
     /// of two needs no question, and `amount` is what was typed at it. The
-    /// split itself is `ActionAst::Adjust` with the count.
+    /// split itself is [`Self::adjust_part`].
     // C: invent.c adjust_split
     pub fn adjust_split(&self, obj: ItemId, amount: Option<u32>) -> SplitAmount {
         let quan = self.arena.items.get(obj).map_or(0, |item| item.quantity);
@@ -189,6 +189,22 @@ impl SimulationWorld {
             }
         }
         events
+    }
+
+    /// `n` of the stack `obj` take the letter `to`: the item menu's "split". No `getobj`
+    /// looks at the count, so a welded stack splits as any other.
+    // C: invent.c adjust_split
+    pub(crate) fn adjust_part(
+        &mut self,
+        obj: ItemId,
+        n: u32,
+        to: char,
+        events: &mut Vec<GameEvent>,
+    ) {
+        if (1..self.arena.items[obj].quantity).contains(&n) {
+            let part = self.splitobj(obj, n);
+            self.doorganize_core(part, Some(obj), to, events);
+        }
     }
 
     /// The stack `getobj` picks for the letter `from` and a typed count, or

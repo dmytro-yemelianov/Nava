@@ -7,14 +7,15 @@ use nethacked_types::ItemClass;
 use super::{MenuLine, MenuObj};
 use crate::world::SimulationWorld;
 
-/// How an object menu lists and picks (C's `qflags` of `query_objlist`, with
-/// `INVORDER_SORT`, which every caller passes).
+/// How an object menu lists and picks (C's `qflags` of `query_objlist`).
 #[derive(Debug, Clone, Copy, Default)]
 pub struct ObjlistFlags {
     /// `AUTOSELECT_SINGLE`: one object is picked without asking.
     pub autoselect_single: bool,
     /// `USE_INVLET`: the rows have the letters of the pack, and go by them.
     pub use_invlet: bool,
+    /// No `INVORDER_SORT`: one list without headings, which `,` has without `sortpack`.
+    pub flat: bool,
     /// `INCLUDE_VENOM`.
     pub venom: bool,
     /// `FEEL_COCKATRICE`.
@@ -24,8 +25,8 @@ pub struct ObjlistFlags {
 }
 
 impl SimulationWorld {
-    /// The lines of the objects `allowed`, under the headings of their classes, by letter or as
-    /// `sortloot` has them.
+    /// The lines of the objects `allowed`, under the headings of their classes unless `flat`, by
+    /// letter or as `sortloot` has them.
     // C: part of pickup.c query_objlist
     pub fn objlist_lines(
         &mut self,
@@ -41,6 +42,10 @@ impl SimulationWorld {
         let title = flags.this_title.map(MenuLine::note);
         let mut rows: Vec<MenuLine<MenuObj>> = title.into_iter().collect();
         let venom = flags.venom.then_some(ItemClass::Venom);
+        if flags.flat {
+            self.push_objects(&sorted, flags, true, &mut rows);
+            return rows;
+        }
         let mut first = true;
         for c in self.inv_order().into_iter().chain(venom) {
             let mut of_class = sorted.clone();
@@ -52,21 +57,35 @@ impl SimulationWorld {
                 heading: true,
                 ..MenuLine::note(Messages::let_to_name(Some(c), false, self.locale))
             });
-            for obj in of_class {
-                let text = obj.priced_name(self); // with doname's " (unpaid, ..)"
-                let (keys, auto) = match flags.use_invlet {
-                    true => (keys(obj.letter(self), c), false),
-                    false if first && c == ItemClass::Coin => (keys('$', c), false),
-                    false => (c.symbol().to_string(), true),
-                };
-                first = false;
-                rows.push(MenuLine {
-                    auto,
-                    ..MenuLine::choice(obj, text, keys)
-                });
-            }
+            self.push_objects(&of_class, flags, first, &mut rows);
+            first = false;
         }
         rows
+    }
+
+    /// A row for each of `objs`; gold that is the first row of all has the letter `$`.
+    // C: part of pickup.c query_objlist
+    fn push_objects(
+        &mut self,
+        objs: &[MenuObj],
+        flags: ObjlistFlags,
+        mut first: bool,
+        rows: &mut Vec<MenuLine<MenuObj>>,
+    ) {
+        for &obj in objs {
+            let c = obj.class(self);
+            let text = obj.priced_name(self); // with doname's " (unpaid, ..)"
+            let (keys, auto) = match flags.use_invlet {
+                true => (keys(obj.letter(self), c), false),
+                false if first && c == ItemClass::Coin => (keys('$', c), false),
+                false => (c.symbol().to_string(), true),
+            };
+            first = false;
+            rows.push(MenuLine {
+                auto,
+                ..MenuLine::choice(obj, text, keys)
+            });
+        }
     }
 }
 

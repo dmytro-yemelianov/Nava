@@ -46,7 +46,7 @@ pub enum Aim {
     Spit,
     /// pickup.c `doloot`, of a monster's saddle.
     Loot,
-    /// The command that waits in the canned queue.
+    /// The command that waits in the question.
     Queued,
 }
 
@@ -59,6 +59,9 @@ pub struct DirectionQuestion {
     pub obj: Option<ItemId>,
     #[serde(default)]
     pub aim: Aim,
+    /// The command that goes on with the way ([`Aim::Queued`]).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub waiting: Option<ActionAst>,
 }
 
 impl DirectionQuestion {
@@ -128,8 +131,22 @@ impl SimulationWorld {
 
     /// The same of a command that may apply nothing.
     pub(crate) fn ask_aim(&mut self, prompt: String, obj: Option<ItemId>, aim: Aim) {
-        let q = DirectionQuestion { prompt, obj, aim };
-        self.pending = Some(PendingQuestion::Direction(q));
+        self.pending = Some(PendingQuestion::Direction(DirectionQuestion {
+            prompt,
+            obj,
+            aim,
+            waiting: None,
+        }));
+    }
+
+    /// The same for `action`, which runs with the answer.
+    pub(crate) fn ask_queued_aim(&mut self, prompt: String, action: ActionAst) {
+        self.pending = Some(PendingQuestion::Direction(DirectionQuestion {
+            prompt,
+            obj: None,
+            aim: Aim::Queued,
+            waiting: Some(action),
+        }));
     }
 
     /// C `getdir(prompt)` once a key is read: `u.dx`, `u.dy` and `u.dz`.
@@ -216,8 +233,8 @@ impl SimulationWorld {
         let Some(PendingQuestion::Direction(q)) = self.pending.take() else {
             return events;
         };
-        if q.aim == Aim::Queued {
-            self.queued_aim(reply);
+        if let Some(action) = q.waiting {
+            self.queued_aim(action, reply, &mut events);
             return events;
         }
         // C draws it before its getdir

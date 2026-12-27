@@ -54,7 +54,7 @@ impl SimulationWorld {
             }
         };
         let prompt = Messages::do_what_with_item(&name, locale);
-        self.ask(prompt, form, Then::ItemActions { obj });
+        self.ask(prompt, form, Then::ItemActions { obj, action: None });
     }
 
     /// The rows of the menu of `obj`, in C's order; the last one if the
