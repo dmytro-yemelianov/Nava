@@ -93,6 +93,10 @@ pub enum Then {
     SpellToCast,
     /// The reroll of a new hero.
     Reroll,
+    /// "Do you want a tutorial?".
+    Tutorial,
+    /// The way back from the tutorial at a quit.
+    LeaveTutorial,
     /// do_wear.c `better_not_take_that_off`; `rest` is what `A` has still to select.
     GlovesOff {
         gloves: ItemId,
@@ -275,6 +279,8 @@ impl SimulationWorld {
                 self.gloves_off_answered(gloves, rest, said == Said::Yes, events);
             }
             Then::Reroll => self.reroll_answered(said, events),
+            Then::Tutorial => self.tutorial_answered(said),
+            Then::LeaveTutorial => self.leave_tutorial_answered(said == Said::Yes, events),
             Then::Explore => self.explore_mode_answered(said == Said::Yes, events),
             Then::Die { how, killer } => self.die_answered(how, killer, said == Said::Yes, events),
             Then::Debug(ask) => self.debug_answered(ask, said, events),

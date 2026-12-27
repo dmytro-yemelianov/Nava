@@ -39,7 +39,7 @@ use keys::{
 use look_keys::{asks_where_to_look, describe_passed, draw_for_look, looks, pick_key, place_of};
 use pages::{compared, helps_to_a_direction, shows_a_page, shows_a_passage, ATTRIBUTES};
 use play::play;
-use setup::{ends_at_die, looked, rerolled, set_up, told_of_her_load};
+use setup::{as_she_was_told, ends_at_die, looked, rerolled, set_up};
 use way_keys::after_prefixes;
 
 /// The lines after which C reads the cursor's keys.
@@ -462,7 +462,7 @@ pub fn replay_turns_from(t: &Trace, prepare: impl Fn(&mut SimulationWorld)) -> T
                     s.exp.world.hero_stands_in_rooms();
                     super::deeds::arrive(&mut s.exp.world, t);
                     super::deeds::lost(&mut s.exp.world, t);
-                    told_of_her_load(&mut s.exp.world);
+                    as_she_was_told(&mut s.exp.world);
                     prepare(s.actual.insert(s.exp.world.clone()));
                     s.actual = s.actual.as_ref().map(looked);
                 }

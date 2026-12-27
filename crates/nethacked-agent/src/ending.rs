@@ -22,16 +22,15 @@ use crate::menus::MenuAsk;
 use crate::rip::{death_text, dnum, end_window, hero_name, is_female};
 use crate::session::AgentSession;
 use crate::topten::{rank, record_line, score_page, TopTenEntry};
-use crate::valuables::final_points;
+use nethacked_sim::topten::DTHSZ;
 
 /// What the end of the game needs from outside the world: the year for the
-/// tombstone, the date (yyyymmdd) for the record and the record itself,
-/// and the local time (hhmmss) for the dumplog, when a frontend gave one.
+/// tombstone, the date (yyyymmdd) for the record, and the local time (hhmmss) for
+/// the dumplog, when a frontend gave one. The record itself is the engine's.
 #[derive(Debug, Clone, Default)]
 pub(crate) struct EndContext {
     pub year: i32,
     pub date: u32,
-    pub record: Vec<TopTenEntry>,
     pub time: Option<u32>,
 }
 
@@ -70,12 +69,8 @@ impl AgentSession {
     /// the record (C's `record` file) the score list is ranked against.
     pub fn set_end_context(&mut self, year: i32, date: u32, record: Vec<TopTenEntry>) {
         let time = self.end_context.time;
-        self.end_context = EndContext {
-            year,
-            date,
-            record,
-            time,
-        };
+        self.end_context = EndContext { year, date, time };
+        self.world_mut().set_scores(record);
     }
 
     /// The local time the game ended, as C `hhmmss()` gives it: 142305 is
@@ -117,13 +112,9 @@ impl AgentSession {
     // C: end.c disclose, then really_done's end window and topten
     #[allow(clippy::result_large_err)]
     pub(crate) fn disclose(&mut self, answers: &mut Answers) -> Result<Plan, Reply> {
-        let Some(mut end) = self.world().game_end().cloned() else {
+        let Some(end) = self.world().game_end().cloned() else {
             return Err(refuse(""));
         };
-        // C: really_done identifies the pack before `disclose` (each call
-        // replays the answers; naming it again changes nothing)
-        self.world_mut().identify_at_end(end.how);
-        end.score = final_points(self.world(), &end);
         let loc = self.world().locale;
         let mut stopped = false;
         for q in self.questions() {
@@ -154,13 +145,21 @@ impl AgentSession {
                 self.disclosed(&q, c, &end, answers)?;
             }
         }
+        // the second half runs once, after the last answer
+        let events = self.world_mut().finish_end(stopped);
+        if !events.is_empty() {
+            self.set_last_events(events);
+            let messages = self.said();
+            self.remember_lines(&messages);
+        }
+        let end = self.world().game_end().cloned().unwrap_or(end);
         let t0 = self.entry(&end);
         if !stopped {
             page(
                 answers,
                 end_window(self.world(), &end, self.end_context.year),
             )?;
-            let ranking = rank(&self.end_context.record, &t0);
+            let ranking = rank(self.world().scores(), &t0);
             page(answers, score_page(&ranking, &t0, end.score, loc))?;
         }
         Err(Reply::Ended(EndSummary {
@@ -285,6 +284,9 @@ impl AgentSession {
             _ => "Neu",
         };
         let date = i64::from(self.end_context.date);
+        // C `ubirthday`, when the host gave the time the game began
+        let born = w.progress.history.birthday;
+        let born = born.map_or(date, nethacked_sim::calendar::yyyymmdd);
         TopTenEntry {
             version: [5, 0, 0],
             points: end.score,
@@ -295,7 +297,7 @@ impl AgentSession {
             maxhp,
             deaths: i32::try_from(w.ending.umortality).unwrap_or(i32::MAX),
             deathdate: date,
-            birthdate: date,
+            birthdate: born,
             uid: 0,
             plrole: code(w.role_name()),
             plrace: code(race_stats(w.hero_race).noun),
@@ -306,9 +308,6 @@ impl AgentSession {
         }
     }
 }
-
-/// C `DTHSZ`: the record's death text holds at most this many characters.
-pub(crate) const DTHSZ: usize = 100;
 
 // C: topten.c topten (t0->death): formatkiller(..., TRUE) on the killer
 // name really_done has noted the Amulet on. The record keeps C's English.

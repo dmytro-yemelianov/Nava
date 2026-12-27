@@ -9,7 +9,8 @@ confirm dropped_nopick fireassist fixinv fruit goldX help implicit_uncursed loot
 mention_map mention_walls mon_movement packorder paranoid_confirmation pickup_burden pickup_stolen
 pickup_thrown pickup_types pile_limit price_quotes pushweapon quick_farsight rest_on_space safe_pet
 safe_wait showrace sortdiscoveries sortloot sortpack sortvanquished spot_monsters tips travel verbose
-whatis_coord blind deaf nudist pauper reroll legacy catname dogname horsename""".split()
+whatis_coord blind deaf nudist pauper reroll legacy catname dogname horsename bones disclose playmode
+scores tombstone toptenwin tutorial""".split()
 
 TEXTS = ["help", "hh", "keyhelp", "opthelp", "optmenu", "history", "license"]
 
@@ -92,7 +93,13 @@ def compound_defaults(c, classes):
     burden = need(r"flags\.pickup_types\[0\] = '\\0';\s*flags\.pickup_burden = (\w+);")
     levels = {"UNENCUMBERED": 0, "SLT_ENCUMBER": 1, "MOD_ENCUMBER": 2}
     unlock = need(r"flags\.autounlock = AUTOUNLOCK_(\w+);\s*return optn_ok;\s*\}\s*if \(req == do_set\)")
+    letters = re.search(r'disclosure_options\[\] = "(\w+)"', (c / "src" / "decl.c").read_text())[1]
+    ask = re.search(r"#define DISCLOSE_PROMPT_DEFAULT_NO\s+'(\w)'", (c / "include" / "flag.h").read_text())[1]
+    top, around = need(r"flags\.end_top = (\d+);"), need(r"flags\.end_around = (\d+);")
     return {
+        "disclose": " ".join(ask + letter for letter in letters),
+        "playmode": need(r'wizard \? "debug" : discover \? "explore" : "(\w+)"'),
+        "scores": f"{top} top/{around} around",
         "autounlock": unlock.lower().replace("_", "-"),
         "boulder": "",
         "catname": "", "dogname": "", "horsename": "",

@@ -30,10 +30,14 @@ fn raw(addr: &str, method: &str, path: &str, extra_headers: &str, body: &str) ->
     (code, body)
 }
 
-fn bones(name: &str, depth: u32) -> String {
-    json!({"depth":depth,"hero_name":name,"hero_level":3,"max_hp":20,"ac":5,
-           "death_coord":{"x":10,"y":5},"items":[],"killer":"jackal"})
+fn upload(bonesid: &str, name: &str, depth: u32, killer: &str) -> String {
+    json!({"bonesid":bonesid,"file":"f","hero_name":name,"hero_level":3,
+           "depth":depth,"killer":killer})
     .to_string()
+}
+
+fn bones(name: &str, depth: u32) -> String {
+    upload(&format!("D0.{depth}"), name, depth, "jackal")
 }
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
@@ -67,40 +71,30 @@ async fn validation_rejects_bad_payloads() {
         bones("", 3),
         bones("Ok", 0),
         bones("Ok", 61),
-        json!({"depth":3,"hero_name":"Ok","hero_level":1,"max_hp":1,"ac":0,"death_coord":{"x":10,"y":5},"items":[],"killer":"k".repeat(65)}).to_string(),
+        upload("D0.3", "Ok", 3, &"k".repeat(65)),
+        upload("../D0.3", "Ok", 3, "jackal"),
     ] {
         let a = addr.clone();
-        let (code, _) = tokio::task::spawn_blocking(move || raw(&a, "POST", "/api/v1/bones", "", &body)).await.unwrap();
+        let (code, _) =
+            tokio::task::spawn_blocking(move || raw(&a, "POST", "/api/v1/bones", "", &body))
+                .await
+                .unwrap();
         assert_eq!(code, 422);
     }
-    // Out-of-range coordinate fails JSON extraction (4xx), never panics.
-    let a = addr.clone();
-    let bad = bones("Ok", 3).replace(r#""x":10"#, r#""x":1000"#);
-    let (code, _) = tokio::task::spawn_blocking(move || raw(&a, "POST", "/api/v1/bones", "", &bad))
-        .await
-        .unwrap();
-    assert!((400..500).contains(&code));
 }
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
-async fn per_depth_cap_and_poison_recovery() {
+async fn one_file_for_a_level_and_poison_recovery() {
     let (addr, state) = spawn(None).await;
-    for i in 0..16 {
+    for (name, expected) in [("First", 201), ("Second", 409)] {
         let a = addr.clone();
         let (code, _) = tokio::task::spawn_blocking(move || {
-            raw(&a, "POST", "/api/v1/bones", "", &bones(&format!("H{i}"), 4))
+            raw(&a, "POST", "/api/v1/bones", "", &bones(name, 4))
         })
         .await
         .unwrap();
-        assert_eq!(code, 201);
+        assert_eq!(code, expected);
     }
-    let a = addr.clone();
-    let (code, _) = tokio::task::spawn_blocking(move || {
-        raw(&a, "POST", "/api/v1/bones", "", &bones("Overflow", 4))
-    })
-    .await
-    .unwrap();
-    assert_eq!(code, 409);
 
     // Poison the mutex from another thread; server must keep serving.
     let st = state.clone();
@@ -178,7 +172,8 @@ fn bind_addr_resolution() {
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn oversized_body_rejected() {
     let (addr, _s) = spawn(None).await;
-    let big = "x".repeat(70 * 1024);
+    // one byte over the limit, so that the server has read all it was sent
+    let big = "x".repeat(4 * 1024 * 1024 + 1);
     let (code, _) =
         tokio::task::spawn_blocking(move || raw(&addr, "POST", "/api/v1/bones", "", &big))
             .await

@@ -1,5 +1,9 @@
 //! Integration test suite for NetHackED simulation engine.
 
+#[allow(dead_code)]
+#[path = "support/one_hero.rs"]
+mod one_hero;
+
 use nethacked_arena::{ActorRecord, ItemLocation, ItemRecord};
 use nethacked_core::engraving::{Engraving, EngravingMedium};
 use nethacked_core::Reply;
@@ -239,7 +243,7 @@ fn test_simulation_world_serde_roundtrip() {
 
 #[test]
 fn test_zap_wand_beam_propagation_and_damage() {
-    let mut sim = SimulationWorld::new_with_seed(101);
+    let mut sim = one_hero::untold(101, Default::default());
     let p_coord = sim.arena.actors.get(sim.player_id).unwrap().coord;
     for dx in 1..=4 {
         let c = Coord::new(p_coord.x + dx, p_coord.y).unwrap();
@@ -2422,126 +2426,6 @@ fn test_monster_lich_summon_and_curse() {
 }
 
 #[test]
-fn test_bones_file_generation_and_ghost_encounter() {
-    let mut sim1 = SimulationWorld::new_with_seed(42);
-    sim1.depth = 3;
-    let death_coord = Coord::new_unchecked(15, 12);
-    if let Some(p) = sim1.arena.actors.get_mut(sim1.player_id) {
-        p.name = "Conan".into();
-        p.coord = death_coord;
-        p.level = 5;
-        p.max_hp = 45;
-        p.hp = 0;
-        p.is_dead = true;
-    }
-
-    let _sword = sim1.arena.spawn_item(ItemRecord {
-        link: 0,
-        definition: None,
-        saved_monster_traits: None,
-        artifact_id: None,
-        name: "long sword".into(),
-        class: ItemClass::Weapon,
-        weight: 30,
-        buc: Buc::Blessed,
-        is_container: false,
-        is_bag_of_holding: false,
-        enchantment: 2,
-        erosion: 0,
-        proofed: false,
-        location: ItemLocation::CarriedBy(sim1.player_id),
-        corpse_no_revive: false,
-        corpse_species: None,
-        is_ice_box: false,
-        corpse_race: None,
-        corpse_age: 0,
-        rot_threshold: 50,
-        recharged: 0,
-        quantity: 1,
-        poisoned: false,
-        locked: false,
-        trapped: false,
-        trap_known: false,
-        obj: Default::default(),
-    });
-
-    // Save bones on death
-    let bones = sim1
-        .save_bones("hill orc")
-        .expect("Bones should be valid on depth 3");
-    assert_eq!(bones.hero_name, "Conan");
-    assert_eq!(bones.depth, 3);
-    assert_eq!(bones.death_coord, death_coord);
-    assert!(!bones.items.is_empty());
-    // Odds are covered by test_bones_curse_ratio_over_seeded_deaths. For any roll, the sword
-    // (blessed originally) is either cursed or keeps its BUC, and the always-cursed items are cursed.
-    assert!(bones
-        .items
-        .iter()
-        .filter(|item| item.name == "long sword")
-        .all(|item| matches!(item.buc, Buc::Cursed | Buc::Blessed)));
-    assert!(bones
-        .items
-        .iter()
-        .filter(|item| item.name == "Amulet of Yendor")
-        .all(|item| item.buc == Buc::Cursed));
-    assert!(bones.items.iter().any(|item| item.name == "long sword"));
-
-    let sword_buc = bones
-        .items
-        .iter()
-        .find(|item| item.name == "long sword")
-        .unwrap()
-        .buc;
-
-    // New run enters depth 3
-    let mut sim2 = SimulationWorld::new_with_seed(100);
-    sim2.depth = 3;
-    sim2.bones_storage.push(bones);
-
-    // Clear floor around death coord
-    sim2.level.set_tile(death_coord, Tile::Room);
-    for n in death_coord.neighbors() {
-        sim2.level.set_tile(n, Tile::Room);
-    }
-
-    let events = sim2.check_and_load_bones();
-    assert!(events
-        .iter()
-        .any(|e| matches!(e, GameEvent::LogMessage { text } if text.contains("ghost of Conan"))));
-
-    // Ghost actor spawned
-    let ghost_id = sim2
-        .actor_at(death_coord)
-        .expect("Ghost should occupy death location");
-    let ghost = sim2.arena.actors.get(ghost_id).unwrap();
-    assert_eq!(ghost.name, "ghost of Conan");
-    assert_eq!(ghost.mon.mgivenname.as_deref(), Some("Conan"));
-    assert_eq!(ghost.hp, 45);
-
-    // Items scattered on floor keep their bones BUC
-    let floor_items = sim2.arena.items_at_floor(death_coord);
-    let floor_items_neighbor: Vec<_> = death_coord
-        .neighbors()
-        .into_iter()
-        .flat_map(|c| sim2.arena.items_at_floor(c))
-        .collect();
-    let all_bones_items: Vec<_> = floor_items
-        .into_iter()
-        .chain(floor_items_neighbor)
-        .collect();
-    assert!(all_bones_items.iter().any(|&it_id| sim2
-        .arena
-        .items
-        .get(it_id)
-        .map(|it| it.buc == sword_buc && it.name == "long sword")
-        .unwrap_or(false)));
-
-    // Bones consumed
-    assert!(sim2.bones_storage.is_empty());
-}
-
-#[test]
 fn test_potion_dilution_and_water_transformation() {
     let mut sim = SimulationWorld::new_with_seed(42);
     let potion = sim.arena.spawn_item(create_item_record(
@@ -3217,7 +3101,7 @@ fn test_quest_nemesis_boss_fight_and_completion() {
 
 /// A hero without a pet, whose rolls it would move, after a potion of polymorph.
 fn quaffs_polymorph(seed: u64) -> SimulationWorld {
-    let mut sim = SimulationWorld::new_with_character(
+    let mut sim = one_hero::untold(
         seed,
         nethacked_data::CharacterConfig {
             pettype: nethacked_data::PetType::None,
@@ -4192,90 +4076,6 @@ fn test_luck_decay_fires_every_300_with_amulet() {
         sim.player_luck, 4,
         "luck decays at turn 300 with the Amulet"
     );
-}
-
-#[test]
-fn test_bones_curse_ratio_over_seeded_deaths() {
-    let mut cursed = 0usize;
-    let mut total = 0usize;
-    for seed in 0..200u64 {
-        let mut sim = SimulationWorld::new_with_seed(seed);
-        sim.depth = 3;
-        for _ in 0..20 {
-            sim.arena.spawn_item(create_item_record(
-                ItemKindId::LUCKSTONE,
-                ItemLocation::CarriedBy(sim.player_id),
-                Buc::Blessed,
-            ));
-        }
-        let bones = sim.save_bones("test").unwrap();
-        for it in &bones.items {
-            total += 1;
-            if it.buc == Buc::Cursed {
-                cursed += 1;
-            }
-        }
-    }
-    let ratio = cursed as f64 / total as f64;
-    assert!(
-        (0.7..=0.9).contains(&ratio),
-        "cursed ratio {ratio} outside 0.7-0.9"
-    );
-}
-
-#[test]
-fn test_bones_amulet_and_invocation_items_always_cursed() {
-    // C bones.c:173-189: Amulet, Candelabrum, Bell, Book of the Dead always cursed.
-    for kind in [
-        ItemKindId::AMULET_OF_YENDOR,
-        ItemKindId::CANDELABRUM_OF_INVOCATION,
-        ItemKindId::BELL_OF_OPENING,
-        ItemKindId::SPE_BOOK_OF_THE_DEAD,
-    ] {
-        for seed in 0..50u64 {
-            let mut sim = SimulationWorld::new_with_seed(seed);
-            sim.depth = 3;
-            sim.arena.spawn_item(create_item_record(
-                kind,
-                ItemLocation::CarriedBy(sim.player_id),
-                Buc::Blessed,
-            ));
-            let bones = sim.save_bones("test").unwrap();
-            let name = nethacked_data::get_item_archetype(kind).name;
-            let item = bones.items.iter().find(|i| i.name == name).unwrap();
-            assert_eq!(item.buc, Buc::Cursed, "{kind:?} seed {seed}");
-        }
-    }
-}
-
-#[test]
-fn test_bones_quest_artifact_takes_normal_curse_roll() {
-    // C bones.c:291: quest artifacts are cursed only by the rn2(5) roll (about 4/5).
-    let (mut cursed, mut kept) = (0, 0);
-    for seed in 0..200u64 {
-        let mut sim = SimulationWorld::new_with_seed(seed);
-        sim.depth = 3;
-        sim.arena.spawn_item(create_item_record(
-            ItemKindId::ART_ORB_OF_FATE,
-            ItemLocation::CarriedBy(sim.player_id),
-            Buc::Blessed,
-        ));
-        let bones = sim.save_bones("test").unwrap();
-        let orb = bones
-            .items
-            .iter()
-            .find(|i| {
-                i.name == nethacked_data::get_item_archetype(ItemKindId::ART_ORB_OF_FATE).name
-            })
-            .unwrap();
-        match orb.buc {
-            Buc::Cursed => cursed += 1,
-            Buc::Blessed => kept += 1,
-            other => panic!("unexpected {other:?}"),
-        }
-    }
-    assert!(kept > 0, "quest artifact must sometimes keep its BUC");
-    assert!(cursed > kept, "most rolls curse");
 }
 
 #[test]

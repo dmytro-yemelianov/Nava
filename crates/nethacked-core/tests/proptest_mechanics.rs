@@ -5,13 +5,12 @@
 use nethacked_core::{
     apply_erosion, arm_bonus, attack_hits, attack_nemesis, buy_price, calculate_damage,
     calculate_encumbrance, calculate_malign, calculate_summon_count, calculate_tournament_score,
-    can_detect_monster, choose_pet_goal, consult_leader, corrupt_buc_on_death, create_ghost_hp,
-    decide_tactical_action, destroy_drawbridge, dilute_potion, dmgval, feed_pet, find_ac,
-    hero_damage_after_ac, hunger_of_nutrition, hunger_tier, interact_with_occupant,
-    is_elbereth_ward_active, is_hero_eligible_for_quest, is_hp_critical, is_valid_bones_level,
-    luck_decay_period, mattacku_die, mbag_explodes, melee_damage, mhitm_to_hit,
-    monster_attack_damage, monster_attack_hits, monster_hit_damage, monster_to_hit_value,
-    onscary_exempt, peace_minded, pet_tile_steppable, pick_up_quest_artifact,
+    can_detect_monster, choose_pet_goal, consult_leader, decide_tactical_action,
+    destroy_drawbridge, dilute_potion, dmgval, feed_pet, find_ac, hero_damage_after_ac,
+    hunger_of_nutrition, hunger_tier, interact_with_occupant, is_elbereth_ward_active,
+    is_hero_eligible_for_quest, is_hp_critical, luck_decay_period, mattacku_die, mbag_explodes,
+    melee_damage, mhitm_to_hit, monster_attack_damage, monster_attack_hits, monster_hit_damage,
+    monster_to_hit_value, onscary_exempt, peace_minded, pet_tile_steppable, pick_up_quest_artifact,
     priest_donation_outcome, priest_donation_quan, priest_suggested_donation, priest_uncurse,
     promote_pet, protection_purchase_count, protection_purchase_step, quest_progress_rank,
     recharge_wand, reflect, resisted, resolve_breath_damage, resolve_gaze,
@@ -1078,46 +1077,6 @@ proptest! {
     ) {
         let count = calculate_summon_count(cur, cap, desired);
         prop_assert!(cur + count <= cap.max(cur));
-    }
-
-    // -------------------------------------------------------------
-    // Bones cursing vs reference from bones.c:290-291 / resetobjs
-    // -------------------------------------------------------------
-    #[test]
-    fn prop_corrupt_buc_matches_c_reference(
-        buc in arb_buc(),
-        quest in proptest::bool::ANY,
-        roll in 0u32..8,
-    ) {
-        // C: `if (rn2(5)) curse(otmp);` rn2(5) in 0..=4; Amulet/invocation items always cursed.
-        fn reference(b: Buc, quest: bool, r: u32) -> Buc {
-            if quest || r.min(4) != 0 { Buc::Cursed } else { b }
-        }
-        let got = corrupt_buc_on_death(buc, quest, roll);
-        prop_assert_eq!(got, reference(buc, quest, roll));
-        // idempotent for any fixed roll
-        prop_assert_eq!(corrupt_buc_on_death(got, quest, roll), got);
-    }
-
-    // -------------------------------------------------------------
-    // Theorems: ghost_hp_bounded & ghost_hp_strictly_positive
-    // -------------------------------------------------------------
-    #[test]
-    fn prop_ghost_hp_theorems(hp in 0u32..500) {
-        let ghost_hp = create_ghost_hp(hp);
-        prop_assert!(ghost_hp >= 1);
-        if hp >= 1 {
-            prop_assert_eq!(ghost_hp, hp);
-        }
-    }
-
-    // -------------------------------------------------------------
-    // Theorem: valid_bones_level_ge_one
-    // -------------------------------------------------------------
-    #[test]
-    fn prop_valid_bones_level_theorems(depth in 0u32..100) {
-        let is_valid = is_valid_bones_level(depth);
-        prop_assert_eq!(is_valid, depth >= 1);
     }
 
     // -------------------------------------------------------------
