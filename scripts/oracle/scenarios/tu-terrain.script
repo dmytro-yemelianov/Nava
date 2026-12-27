@@ -1,0 +1,22 @@
+; tu-terrain: walls and decor are told there
+@end
+@state
+@cap 1200
+@log start
+@lua -
+@asktutorial
+@magic
+@want Entering the tutorial
+pick y
+cprobe
+log on
+key j
+key j
+key h
+key h
+key ^X
+key \e
+key #
+ext overview
+key \e
+repeat 10 key \s

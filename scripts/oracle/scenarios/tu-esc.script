@@ -1,0 +1,14 @@
+; tu-esc: she presses Escape at the menu
+@end
+@state
+@cap 1200
+@log start
+@lua -
+@asktutorial
+@magic
+@want Do you want a tutorial
+pick \e
+cprobe
+log on
+key s
+repeat 10 key \s

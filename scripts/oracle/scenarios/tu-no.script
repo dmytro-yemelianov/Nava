@@ -1,0 +1,14 @@
+; tu-no: she does not
+@end
+@state
+@cap 1200
+@log start
+@lua -
+@asktutorial
+@magic
+@want Do you want a tutorial
+pick n
+cprobe
+log on
+key s
+repeat 10 key \s

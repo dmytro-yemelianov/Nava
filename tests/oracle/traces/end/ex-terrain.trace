@@ -1,0 +1,169 @@
+# scenario: ex-terrain
+# role: Valkyrie
+# race: human
+# gender: female
+# align: neutral
+# St: 15
+# Dx: 15
+# Co: 18
+# In: 8
+# Wi: 9
+# Ch: 10
+# hp: 16
+# hpmax: 16
+# pw: 2
+# pwmax: 2
+# xl: 1
+# exp: 0
+# dlvl: 1
+# nutrition: 900
+# moves: 1
+# luck: 0
+# encumbrance: Unencumbered
+# setup: ex-terrain.lua
+# debug_flags: mongen=on hunger=off
+# seed: 3280134935
+# now: 1797163200
+# script-hash: efed0d4ca3ada57a
+level begin dnum=0 dlevel=1 depth=1 ledger=1 cols=80 rows=21 nroom=0 flags={"noteleport":0,"hardfloor":0,"nommap":0,"shortsighted":0,"has_temple":0,"has_shop":0,"has_vault":0,"has_zoo":0,"has_court":0,"has_morgue":0,"has_beehive":0,"has_barracks":0,"has_swamp":0,"has_town":0,"sokoban_rules":0,"is_maze_lev":0,"is_cavernous_lev":0,"arboreal":0,"rndmongen":0,"deathdrops":1,"graveyard":0,"noautosearch":0,"fumaroles":0,"stormy":0,"temperature":0,"nfountains":0,"nsinks":0,"debug_mongen":0} special={"rogue":0,"water":0,"air":0,"fire":0,"earth":0,"astral":0,"stronghold":0,"knox":0,"medusa":0,"oracle":0,"valley":0,"sanctum":0,"wiz1":0,"bigroom":0,"juiblex":0,"mineend":0,"sokoban":0,"endgame":0,"hell":0,"quest":0,"mines":0,"wtower":0,"vtower":0,"invocation":0}
+level looks 97:99 98:97 99:100 100:98 161:162 162:161 166:169 167:172 169:167 170:171 171:166 172:170 173:179 174:176 175:192 176:197 177:183 178:180 179:194 180:191 181:178 183:193 184:177 185:184 186:196 188:185 189:175 190:200 191:198 192:195 193:186 194:189 195:188 196:174 197:199 198:181 199:190 200:173 201:202 202:207 204:211 206:210 207:201 208:209 209:204 210:206 211:208 297:312 298:297 299:318 300:313 301:308 303:298 304:309 305:300 306:314 307:317 308:301 309:299 310:303 311:310 312:306 313:305 314:316 315:321 316:315 317:307 318:319 319:320 320:304 321:311 323:324 324:354 325:362 326:333 327:329 328:344 329:325 330:345 331:326 332:349 333:336 334:347 335:358 336:337 337:348 338:360 339:332 340:350 341:346 343:356 344:341 345:351 346:343 347:355 348:339 349:331 350:334 351:323 352:327 353:328 354:335 355:338 356:361 357:353 358:352 360:340 361:357 362:363 363:330 366:396 367:398 368:377 369:404 370:405 371:387 372:401 373:380 374:406 375:397 376:392 377:386 378:383 379:376 380:370 381:384 382:385 383:395 384:394 385:393 386:373 387:402 388:381 389:388 390:379 391:378 392:366 393:374 394:390 395:400 396:391 397:375 398:367 400:371 401:389 402:382 403:372 404:369 405:368 406:403 410:419 411:425 412:421 414:434 415:417 416:415 417:427 418:436 419:431 420:426 421:414 422:418 423:416 424:412 425:428 426:430 427:437 428:411 429:423 430:410 431:420 432:424 433:422 434:433 435:429 436:432 437:435
+level row 0 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 1 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 2 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 3 typ=20202P{77}20 flags=0O0800{15}0100{61}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 4 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 5 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000008{8}3/20{68}00 roomno=00{80}
+level row 6 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 7 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 8 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 9 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 10 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 11 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 12 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 13 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 14 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 15 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 16 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 17 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 18 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 19 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 20 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level doors n=0
+level dest updest=[10,5,10,5,-1,-1,-1,-1] dndest=[10,5,10,5,-1,-1,-1,-1]
+level stair 17,3 up=1 ladder=0 to=7,5 traversed=0
+level floor
+level regions n=0 list=[]
+level timers n=0 list=[]
+hero x=10 y=5 dnum=0 dlevel=1 hp=16 hpmax=16 ulevel=1 str=15 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=54 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=0 ux0=15 uy0=6 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=2 uenmax=2 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 multi=0 mon_moving=0 int=8 wis=9 dex=15 con=18 cha=10 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[2,0,0,352321536]] track={"cnt":0,"pnt":0,"sq":[]} spells=[] skills=[[1,2,4,20],[3,1,4,0],[4,1,3,0],[5,1,3,0],[6,1,3,0],[7,1,4,0],[8,1,4,0],[9,1,2,0],[14,1,4,0],[15,1,2,0],[16,1,3,0],[17,2,4,20],[18,1,2,0],[19,1,3,0],[21,1,2,0],[28,1,2,0],[33,1,2,0],[35,1,4,0],[36,1,3,0],[37,1,3,0]] weaponslots=0 skillsadvanced=0 mh=0 mhmax=0 mtimedone=0 ulevelmax=1 macurr=[0,0,0,0,0,0] mamax=[0,0,0,0,0,0] amax=[15,8,9,15,18,10] uhpinc=[16] ueninc=[2] uspellprot=0 usptime=0 uspmtime=0 ugifts=0 lastinvnr=51 umconf=0 pack=[]
+cmd key .
+rng rn2(70)=10 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(85)=46 @moveloop_core allmain.c:360
+cmd key #
+cmd ext exploremode
+msg Beware!  From explore mode there will be no return to normal game,
+ask Do you want to enter explore mode?
+cmd yn y
+msg You are now in non-scoring explore mode.
+cmd key .
+rng rn2(70)=0 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(85)=73 @moveloop_core allmain.c:360
+cmd key #
+cmd ext terrain
+menu known map without monsters, objects, and traps
+menu known map without monsters and objects
+menu known map without monsters
+menu full map without monsters, objects, and traps
+ask View which?
+cmd pick d
+msg Showing underlying terrain only...
+menu Tip: Farlooking or selecting a map location
+menu
+menu You are now in a "farlook" mode - the movement keys move the cursor,
+menu not your character.  Game time does not advance.  This mode is used
+menu to look around the map, or to select a location on it.
+menu
+menu When in this mode, you can press ESC to return to normal game mode,
+menu and pressing ? will show the key help.
+msg (For instructions type a '?')
+msg Move cursor to anything of interest:
+cmd key .
+cmd key \s
+msg Unknown command ' '.
+cmd key \s
+msg Unknown command ' '.
+cmd key \s
+msg Unknown command ' '.
+cmd key \s
+msg Unknown command ' '.
+cmd key \s
+msg Unknown command ' '.
+cmd key \s
+msg Unknown command ' '.
+cmd key \s
+msg Unknown command ' '.
+cmd key \s
+msg Unknown command ' '.
+cmd key \s
+msg Unknown command ' '.
+cmd key \s
+msg Unknown command ' '.
+cmd key \s
+msg Unknown command ' '.
+cmd key \s
+msg Unknown command ' '.
+cmd key \s
+msg Unknown command ' '.
+cmd key \s
+msg Unknown command ' '.
+cmd key \s
+msg Unknown command ' '.
+cmd key \s
+msg Unknown command ' '.
+cmd key \s
+msg Unknown command ' '.
+cmd key \s
+msg Unknown command ' '.
+cmd key \s
+msg Unknown command ' '.
+cmd key \s
+msg Unknown command ' '.
+cmd key \s
+msg Unknown command ' '.
+cmd key \s
+msg Unknown command ' '.
+cmd key \s
+msg Unknown command ' '.
+cmd key \s
+msg Unknown command ' '.
+cmd key \s
+msg Unknown command ' '.
+cmd key \s
+msg Unknown command ' '.
+cmd key \s
+msg Unknown command ' '.
+cmd key \s
+msg Unknown command ' '.
+cmd key \s
+msg Unknown command ' '.
+cmd key \s
+msg Unknown command ' '.
+cmd key \s
+msg Unknown command ' '.
+cmd key \s
+msg Unknown command ' '.
+cmd key \s
+msg Unknown command ' '.
+cmd key \s
+msg Unknown command ' '.
+cmd key \s
+msg Unknown command ' '.
+cmd key \s
+msg Unknown command ' '.
+cmd key \s
+msg Unknown command ' '.
+cmd key \s
+msg Unknown command ' '.
+cmd key \s
+msg Unknown command ' '.
+cmd key \s
+msg Unknown command ' '.

@@ -1,0 +1,19 @@
+; ex-attributes: ^X in the explore mode
+@end
+@state
+@cap 800
+@want explore mode
+@nowizard
+@magic
+setup
+probe
+log on
+key .
+yn-default n
+key #
+ext exploremode
+yn y
+key .
+key ^X
+key \e
+repeat 40 key \s

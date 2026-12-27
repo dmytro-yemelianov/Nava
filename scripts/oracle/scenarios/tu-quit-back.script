@@ -1,0 +1,20 @@
+; tu-quit-back: a quit there goes back to the game
+@end
+@state
+@cap 1200
+@log start
+@lua -
+@asktutorial
+@magic
+@want Resuming regular play
+pick y
+cprobe
+log on
+key s
+key #
+ext quit
+yn y
+key .
+key i
+key \e
+repeat 10 key \s

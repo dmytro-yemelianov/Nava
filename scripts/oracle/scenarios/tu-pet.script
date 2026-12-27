@@ -1,0 +1,20 @@
+; tu-pet: her pet stays on level 1
+@end
+@state
+@cap 1200
+@log start
+@lua -
+@asktutorial
+@magic
+@want Entering the tutorial
+@pet dog
+pick y
+cprobe
+log on
+beside portal
+key l
+yn y
+key .
+key .
+key .
+repeat 10 key \s

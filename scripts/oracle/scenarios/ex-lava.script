@@ -1,0 +1,24 @@
+; ex-lava: lava and a refused death: the gifts that keep her
+@end
+@state
+@cap 800
+@want ask Die\?
+@nowizard
+@magic
+setup
+probe
+log on
+key .
+yn-default n
+key #
+ext exploremode
+yn y
+key .
+key m
+key l
+yn n
+repeat 12 key .
+key #
+ext terrain
+pick a
+repeat 40 key \s

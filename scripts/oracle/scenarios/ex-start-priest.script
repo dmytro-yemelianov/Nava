@@ -1,0 +1,15 @@
+; ex-start-priest: a priest from the start in the explore mode
+@end
+@state
+@cap 800
+@log start
+@lua -
+@playmode explore
+@magic
+@want non-scoring
+@role Priest
+@align lawful
+cprobe
+log on
+key s
+repeat 20 key \s

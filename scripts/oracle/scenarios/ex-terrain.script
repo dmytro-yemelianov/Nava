@@ -1,0 +1,21 @@
+; ex-terrain: #terrain shows more in the explore mode
+@end
+@state
+@cap 800
+@want (known map|full map)
+@nowizard
+@magic
+setup
+probe
+log on
+key .
+yn-default n
+key #
+ext exploremode
+yn y
+key .
+key #
+ext terrain
+pick d
+key .
+repeat 40 key \s

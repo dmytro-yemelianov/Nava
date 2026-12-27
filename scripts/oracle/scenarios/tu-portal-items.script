@@ -1,0 +1,22 @@
+; tu-portal-items: the pack of the tutorial stays there
+@end
+@state
+@cap 1200
+@log start
+@lua -
+@asktutorial
+@magic
+@want Entering the tutorial
+pick y
+cprobe
+log on
+jump 9 3
+key ,
+keys lll
+key ,
+beside portal
+key l
+yn y
+key i
+key \e
+repeat 10 key \s

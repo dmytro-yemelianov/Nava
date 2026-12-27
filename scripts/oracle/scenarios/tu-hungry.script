@@ -1,0 +1,23 @@
+; tu-hungry: a hungry hero there gets one ration, once
+@end
+@state
+@cap 1200
+@log start
+@lua -
+@asktutorial
+@magic
+@want Looks like you're getting hungry
+pick y
+cprobe
+log on
+set hunger 100
+key .
+key .
+key :
+set hunger 100
+key .
+key ,
+key e
+yn $
+key .
+repeat 10 key \s

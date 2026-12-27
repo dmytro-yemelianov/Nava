@@ -1,0 +1,21 @@
+; tu-burdened: a heavy pack: the start's lines come after
+@end
+@state
+@cap 1200
+@log start
+@lua -
+@asktutorial
+@magic
+@want Entering the tutorial
+@role Archeologist
+@align lawful
+@options pickup_burden:unencumbered
+pick y
+cprobe
+log on
+beside portal
+key l
+yn y
+key .
+key .
+repeat 10 key \s
