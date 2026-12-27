@@ -64,8 +64,8 @@ fn taken_off(answers: &[&str], world: &SimulationWorld) -> Result<usize, String>
     at.ok_or("she wears no armor".into())
 }
 
-/// The command whose direction was answered with a key that is none. The driver's answer to
-/// a `yn` has no escapes: its `\e` is a backslash.
+/// The command whose direction was answered with a key that is none. The driver's `\e` is
+/// Escape, which C's `getdir` takes without a word.
 // C: cmd.c getdir
 fn strange_direction(key: &str, answers: &[&str], world: &SimulationWorld) -> Option<Command> {
     let at = match key {
@@ -81,7 +81,9 @@ fn strange_direction(key: &str, answers: &[&str], world: &SimulationWorld) -> Op
     }
     let wand = (key == "z").then(|| magic_keys::index_of(answers.first(), world));
     Some(Command::NoDirection {
-        keys: typed.into_iter().map(String::from).collect(),
+        keys: (typed.into_iter())
+            .map(|key| if key == "\\e" { "\x1b" } else { key }.to_string())
+            .collect(),
         trap: key == "^",
         then: wand.flatten().map(|at| ActionAst::ZapNowhere {
             item_index: at as u32,

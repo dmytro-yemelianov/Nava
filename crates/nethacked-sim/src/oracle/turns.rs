@@ -32,8 +32,8 @@ mod report;
 mod setup;
 mod way_keys;
 use keys::{
-    answers_after, asked_replies, cursor_moved, cursor_reply, group_action, is_answer, is_prefix,
-    picked, travel_action, travel_picking, Command,
+    answers_after, asked_replies, cursor_among, cursor_moved, cursor_reply, group_action,
+    is_answer, is_prefix, picked, travel_action, travel_picking, Command,
 };
 use look_keys::{asks_where_to_look, describe_passed, draw_for_look, looks, pick_key, place_of};
 use pages::{compared, helps_to_a_direction, shows_a_passage, ATTRIBUTES};
@@ -122,7 +122,10 @@ impl Turns<'_> {
     fn cursor_answer(&self, keys: &[String]) -> Option<String> {
         let start = { self.actual.as_ref() }.map(|w| magic_keys::cursor_start(w, &self.msgs));
         match start.filter(|_| !self.msgs.iter().any(|m| asks_where_to(m))) {
-            Some(start) => cursor_moved(start, keys),
+            Some(start) => {
+                let mons = { self.actual.as_ref() }.map(magic_keys::cursor_monsters);
+                cursor_among(start, keys, &mons.unwrap_or_default())
+            }
             None => Some(cursor_reply(&self.exp.world)),
         }
     }

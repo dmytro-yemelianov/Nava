@@ -1,5 +1,6 @@
 """Parse the state lines of a monster trace (tests/oracle/README.md,
-*Monster state lines*): `level sq mon mongone hero vitals call poss ret`.
+*Monster state lines*): `level sq mon mongone hero vitals call poss ret
+seen achieved`.
 
 parse(line) -> (tag, words, fields): `words` are the leading bare words and
 numbers (`sq 3 4` gives ['3', '4']), `fields` the `key=value` pairs with
@@ -10,7 +11,7 @@ import json
 import re
 
 TAGS = ("level", "sq", "mon", "mongone", "hero", "vitals", "call", "poss",
-        "ret")
+        "ret", "seen", "achieved")
 
 
 # the lines a table file adds to the state lines (sight, names)

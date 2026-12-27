@@ -48,7 +48,9 @@ pub struct EndLog {
 impl EndLog {
     /// Whether the last answer ended the disclosure (C `done_stopprint`).
     fn stopped(&self) -> bool {
-        self.answers.last().and_then(Option::as_deref) == Some("yn q")
+        // Escape is `q` at these questions (C win/tty/topl.c tty_yn_function)
+        let last = self.answers.last().and_then(Option::as_deref);
+        matches!(last, Some("yn q" | "yn \\e"))
     }
 }
 
