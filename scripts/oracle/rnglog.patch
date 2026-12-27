@@ -1566,3 +1566,23 @@
  LIBNHSYSSRC = ../sys/libnh/libnhmain.c \
  		../sys/share/ioctl.c ../sys/share/unixtty.c \
  		../sys/unix/unixunix.c ../sys/unix/unixres.c \
+--- a/src/bones.c
++++ b/src/bones.c
+@@ -618,6 +618,8 @@
+     Sfo_char(nhfp, bonesid, "bonesid", (int) c);       /* DD.nnn */
+     savefruitchn(nhfp);
+     update_mlstmv(); /* update monsters for eventual restoration */
++    { extern void oracle_bones(const char *); oracle_bones("saved"); }
++#line 621
+     savelev(nhfp, ledger_no(&u.uz));
+     close_nhfile(nhfp);
+     commit_bonesfile(&u.uz);
+@@ -735,6 +737,8 @@
+     program_state.reading_bonesfile = 0;
+     sanitize_engravings();
+     u.uroleplay.numbones++;
++    { extern void oracle_bones(const char *); oracle_bones("got"); }
++#line 738
+ 
+     if (wizard) {
+         if (y_n("Unlink bones?") == 'n') {

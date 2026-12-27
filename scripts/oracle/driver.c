@@ -203,7 +203,7 @@ static const char *next_item(void) {
         else if (!strncmp(it, "set ", 4) || !strncmp(it, "jump ", 5)
                  || !strcmp(it, "alone")
                  || !strncmp(it, "beside ", 7) || !strncmp(it, "crowd ", 6)
-                 || !strcmp(it, "identify")) {
+                 || !strcmp(it, "identify") || !strcmp(it, "probe")) {
             note("cmd", it); /* O1 (M6c): staging no command does */
             if (!oracle_stage(it)) { note("!! could not stage", it); exit(3); }
         }
