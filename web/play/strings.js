@@ -38,10 +38,8 @@ export const STR = {
       open: 'Open', close: 'Close', kick: 'Kick', untrap: 'Untrap', loot: 'Loot', tip: 'Tip out', up: 'Up', down: 'Down', offer: 'Offer',
       fire: 'Fire', throw: 'Throw', zap: 'Zap', cast: 'Cast', eat: 'Eat', quaff: 'Drink', read: 'Read',
       wear: 'Wear', puton: 'Put on', apply: 'Use', search: 'Search', begin: 'Begin', any: 'Any',
-      look: 'Look down', glance: 'What is it',
+      look: 'Look down', glance: 'What is it', options: 'Options',
     },
-    helpTitle: 'NetHackED keys   (#name runs a command by name, Esc cancels a prompt)',
-    helpTail: 'F1: all the keys in one window   (any key: next)',
     help: {
       title: 'Keys', close: 'Close (Esc)', windows: 'Windows and display', fp: 'First-person view', map: 'Map', ask: 'Which thing?', commands: 'Commands',
       windowKeys: [['F1', 'this window'], ['F6', 'first person or map'], ['F7', 'small window: on the map, the first-person picture; in first person, the map near or whole'], ['F2', 'display system'], ['F3', 'palette'], ['F4', 'visual effects'], ['F8', 'turn counter'], ['F9', 'experience points'], ['F10', 'buttons of the actions that fit now'], ['Esc', 'cancel a question'], ['?', "the game's own list"]],
@@ -84,10 +82,8 @@ export const STR = {
       open: 'Відчинити', close: 'Зачинити', kick: 'Копнути', untrap: 'Знешкодити', loot: 'Заглянути', tip: 'Висипати', up: 'Нагору', down: 'Униз', offer: 'Пожертвувати',
       fire: 'Стріляти', throw: 'Кинути', zap: 'Жезл', cast: 'Закляття', eat: 'Їсти', quaff: 'Випити', read: 'Читати',
       wear: 'Вдягнути', puton: 'Надіти', apply: 'Ужити', search: 'Шукати', begin: 'Почати', any: 'Навмання',
-      look: 'Під ноги', glance: 'Що це',
+      look: 'Під ноги', glance: 'Що це', options: 'Опції',
     },
-    helpTitle: 'Клавіші NetHackED   (#назва — команда за назвою, Esc скасовує запит)',
-    helpTail: 'F1: усі клавіші в одному вікні   (будь-яка клавіша: далі)',
     help: {
       title: 'Клавіші', close: 'Закрити (Esc)', windows: 'Вікна й зображення', fp: 'Від першої особи', map: 'Карта', ask: 'Яка річ?', commands: 'Команди',
       windowKeys: [['F1', 'це вікно'], ['F6', 'від першої особи або карта'], ['F7', 'мале вікно: на карті — вид від першої особи; у виді від першої особи — карта поблизу або вся'], ['F2', 'система дисплея'], ['F3', 'палітра'], ['F4', 'візуальні ефекти'], ['F8', 'лічильник ходів'], ['F9', 'очки досвіду'], ['F10', 'кнопки доступних дій'], ['Esc', 'скасувати запит'], ['?', 'список самої гри']],

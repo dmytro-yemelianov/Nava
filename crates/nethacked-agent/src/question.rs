@@ -10,6 +10,7 @@ use nethacked_sim::question::{
 use nethacked_sim::{ActionAst, SimulationWorld};
 use nethacked_types::{Coord, Direction};
 
+use crate::command::MenuItem;
 use crate::command::{Answer, MenuMode, Plan, Prompt, PromptKind, Reply as CommandReply};
 use crate::getobj::{item_prompt, Answers, Fit, ItemQuery};
 use crate::menus::{heading, line, MenuAsk, Row};
@@ -80,7 +81,7 @@ pub(crate) fn menu_rows(w: &SimulationWorld, q: &QuestionView) -> Vec<Row<usize>
     for (i, row) in q.rows.iter().enumerate() {
         let class = w.arena.items.get(row.item).map(|item| item.class);
         let own = q.heads.iter().filter(|(at, _)| *at == i);
-        rows.extend(own.map(|(_, text)| (None, heading(text.clone()))));
+        rows.extend(own.map(|(_, text)| (None, head(text))));
         if q.heads.is_empty() && class != shown {
             rows.push((None, heading(Messages::let_to_name(class, false, w.locale))));
             shown = class;
@@ -89,8 +90,17 @@ pub(crate) fn menu_rows(w: &SimulationWorld, q: &QuestionView) -> Vec<Row<usize>
         rows.push((Some(i), line(row.text.clone(), String::from_iter(keys))));
     }
     let below = q.heads.iter().filter(|(at, _)| *at >= q.rows.len());
-    rows.extend(below.map(|(_, text)| (None, heading(text.clone()))));
+    rows.extend(below.map(|(_, text)| (None, head(text))));
     rows
+}
+
+/// A line of a menu that picks nothing: a heading, or, set in by four spaces, the text of
+/// the row above (C `add_menu_str`).
+fn head(text: &str) -> MenuItem {
+    match text.starts_with("    ") {
+        true => line(text, ""),
+        false => heading(text),
+    }
 }
 
 /// The second key of row `i` of `/`'s menu (C `gch` of `add_menu`).

@@ -5,8 +5,10 @@
 import { wasm, term, pixel, params, LANG } from './env.js';
 import { state } from './state.js';
 import { COLS, STR, ROLES, PETS } from './strings.js';
-import { moreKey, overKey, commandOf, itemList, showPages, openPages, nextPage, arrowKey, keyLabel, runCommand, askPending, promptKey, runNamed, extKey, startExt, prevMessage, helpPages } from './prompt.js';
+import { moreKey, overKey, commandOf, itemList, showPages, openPages, nextPage, arrowKey, keyLabel, runCommand, askPending, promptKey, runNamed, extKey, startExt, prevMessage } from './prompt.js';
 import { draw } from './draw.js';
+import { keepOptions, storedOptions, toggleDrawn } from './options.js';
+import { pagesOf, queueWindows } from './windows.js';
 import { saves, readSave, forgetSave } from './saves.js';
 import { setEndContext, downloadDumplog } from './records.js';
 import { latinKey } from './layout.js';
@@ -50,18 +52,23 @@ async function startGame() {
   state.prev = null;
   state.pickMessage = '';
   const clock = startClock(state.session);
-  const lines = state.message ? clock : [...JSON.parse(state.session.welcomeJson()), ...clock];
-  if (lines.length) greet(lines);
+  const { legend, greeting } = JSON.parse(state.session.openingJson());
+  keepOptions();
+  const failed = state.message;
+  const lines = failed ? clock : [...greeting, ...clock];
   state.mode = 'play';
+  // C com_pager("legacy"): the legend has a window of its own, before the greeting
+  if (legend.length && !failed) queueWindows([pagesOf(legend).flat()], [[]], packed(lines));
+  else if (lines.length) greet(lines);
+  // C reroll_menu: she may be made again before the game greets her
+  askPending();
   draw();
 }
 
 // F2 / F3 / F4: display system, palette, visual effects (pixel renderer only).
 function onDisplayKey(key) {
   if (key === 'F8' || key === 'F9') {
-    const flag = key === 'F8' ? 'showTime' : 'showExp';
-    state[flag] = !state[flag];
-    try { localStorage.setItem(key === 'F8' ? 'nethacked.time' : 'nethacked.exp', state[flag] ? '1' : '0'); } catch { /* storage unavailable */ }
+    toggleDrawn(key === 'F8' ? 'time' : 'showexp');
     draw();
     return true;
   }
@@ -107,6 +114,8 @@ function continueGame(name) {
     forgetSave(name);
     choiceDrop();
     state.session = r.take();
+    state.session.keepOptions(storedOptions());
+    keepOptions();
     if (params.get('dev') === '1') state.session.setDev(true);
     setEndContext(state.session);
     state.over = null;
@@ -138,21 +147,18 @@ function pickKey(key) {
   if (choiceKey(key)) startGame();
 }
 
-function openHelp(pages) {
-  state.overlayNext = [];
-  openPages(pages);
-  state.mode = 'overlay';
-}
-
 // Engine lines as top-line pages, --More-- between them (C `update_topl`).
 function greet(lines) {
-  showPages(JSON.parse(state.session.packJson(JSON.stringify(lines), COLS)), false);
+  showPages(packed(lines), false);
 }
+
+const packed = (lines) => JSON.parse(state.session.packJson(JSON.stringify(lines), COLS));
 
 function playKey(key) {
   state.message = '';
   const cmd = commandOf(key);
-  if (!cmd && key === '?') openHelp(helpPages());
+  // C binds Space to nothing unless rest_on_space makes it wait
+  if (key === ' ' && state.session.restsOnSpace()) runCommand(commandOf('.'));
   else if (!cmd && key === '#') startExt();
   else if (cmd) fpCommand(cmd, () => runCommand(cmd), draw);
   else if (key !== 'Escape') state.message = STR.unknown(keyLabel(key));
@@ -260,7 +266,6 @@ if (pixel) {
   requestAnimationFrame(loop);
 }
 
-try { state.showTime = localStorage.getItem('nethacked.time') !== '0'; state.showExp = localStorage.getItem('nethacked.exp') === '1'; } catch { /* storage unavailable */ }
 const packParam = params.get('pack');
 if (packParam) state.packLabel = packParam;
 splashStart(draw);

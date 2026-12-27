@@ -87,7 +87,7 @@ export function barFor(state, words, { hall = null, fp = false, help = false, ch
   const looks = ['look', 'glance'].filter((n) => w[n] && (here || n === 'glance'));
   return bar(
     'play',
-    [...(fp ? WALK : ['travel', 'retravel', 'run'].map((n) => cmd(n, w[n]))), cmd('inventory', w.inventory), key('#')],
+    [...(fp ? WALK : ['travel', 'retravel', 'run'].map((n) => cmd(n, w[n]))), cmd('inventory', w.inventory), cmd('options', w.options), key('#')],
     [...now, 'search', 'drop', ...looks].map((n) => cmd(n, w[n])),
   );
 }

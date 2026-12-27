@@ -34,6 +34,8 @@ function session(over = {}) {
   return {
     sent: [],
     setTime() {},
+    draws: () => false,
+    changedOptions() {},
     command_json(cmd, answers) {
       this.sent.push(JSON.parse(answers));
       return JSON.stringify({ error: 'bad answers: ' + answers });
