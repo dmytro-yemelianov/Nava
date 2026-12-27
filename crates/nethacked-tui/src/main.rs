@@ -7,6 +7,7 @@
 use crate::app::{end_after_hangup, run, show_messages, App};
 use crate::args::{parse_args, TuiArgs};
 use crate::chargen::choose;
+use crate::keep::Keeper;
 use crossterm::{
     cursor::{Hide, Show},
     execute,
@@ -30,6 +31,7 @@ mod flow_tests;
 #[cfg(test)]
 mod headless_tests;
 mod input;
+mod keep;
 mod keys;
 #[cfg(test)]
 mod level_tests;
@@ -123,23 +125,25 @@ fn restore_session(
     Ok(Some(restored.map(at_host_time)))
 }
 
-/// A new game of the character chosen, greeted.
+/// A new game of the character chosen: it, the legend and the greeting.
 fn new_session(
     args: &TuiArgs,
     mut session: AgentSession,
-) -> io::Result<(AgentSession, Vec<String>)> {
+) -> io::Result<(AgentSession, Vec<String>, Vec<String>)> {
     let _ = session.set_locale(args.locale);
     session.set_dev(args.dev);
     if let Some(json) = args.stage.as_deref().filter(|_| args.dev) {
         session.stage(json).map_err(io::Error::other)?;
     }
-    let greeting = session.welcome();
-    Ok(at_host_time((session, greeting)))
+    let (legend, greeting) = session.opening();
+    let (session, greeting) = at_host_time((session, greeting));
+    Ok((session, legend, greeting))
 }
 
 /// What comes of the start of the game.
 enum Start {
-    Play(Box<AgentSession>, Vec<String>),
+    /// The game, the legend's window and the greeting.
+    Play(Box<AgentSession>, Vec<String>, Vec<String>),
     /// A saved game the engine refused.
     Refused(String),
     /// She left the choice.
@@ -153,10 +157,11 @@ fn open_session(
     ruleset: Arc<Ruleset>,
     ruleset_ref: RulesetRef,
     save_file: &std::path::Path,
+    keeper: &Keeper,
 ) -> io::Result<Start> {
     if let Some(restored) = restore_session(ruleset.clone(), &ruleset_ref, save_file)? {
         return Ok(match restored {
-            Ok((session, greeting)) => Start::Play(Box::new(session), greeting),
+            Ok((session, greeting)) => Start::Play(Box::new(session), Vec::new(), greeting),
             Err(message) => Start::Refused(message),
         });
     }
@@ -166,11 +171,13 @@ fn open_session(
     if !choose(stdout, &mut chooser, args.locale)? {
         return Ok(Start::Left);
     }
-    let session = chooser.into_session(ruleset, ruleset_ref);
+    let (start, refused) = keeper.new_game(args.locale);
+    let session = chooser.into_session_with(ruleset, ruleset_ref, start);
     let session = session.ok_or_else(|| io::Error::other("no character"))?;
     let session = session.map_err(io::Error::other)?;
-    let (session, greeting) = new_session(args, session)?;
-    Ok(Start::Play(Box::new(session), greeting))
+    let (session, legend, mut greeting) = new_session(args, session)?;
+    greeting.splice(0..0, refused);
+    Ok(Start::Play(Box::new(session), legend, greeting))
 }
 
 /// The session starts at the host's time: C says its lines of the moon and of
@@ -189,6 +196,33 @@ fn saved_name(name: &str) -> &str {
     name.split('-').next().unwrap_or_default()
 }
 
+/// C `com_pager("legacy")`: the legend in a window of its own.
+// C: allmain.c newgame
+fn show_legend(stdout: &mut Stdout, app: &App, legend: &[String]) -> io::Result<()> {
+    if legend.is_empty() {
+        return Ok(());
+    }
+    modals::show_page(stdout, legend, &app.session.more_label())
+}
+
+/// The game from its opening to its end; what stderr says when the terminal is gone and
+/// the game could not be saved.
+fn play(
+    stdout: &mut Stdout,
+    app: &mut App,
+    legend: &[String],
+    greeting: &[String],
+) -> io::Result<Option<String>> {
+    let played = show_legend(stdout, app, legend)
+        .and_then(|()| show_messages(stdout, app, greeting))
+        .and_then(|()| run(stdout, app));
+    match played {
+        Ok(()) => Ok(None),
+        Err(e) if input::is_gone(&e) => Ok(end_after_hangup(app, &saves::data_dir()).err()),
+        Err(e) => Err(e),
+    }
+}
+
 fn main() -> io::Result<()> {
     let args: Vec<String> = std::env::args().collect();
     let tui_args = parse_args(&args).unwrap_or_else(|msg| fail(msg));
@@ -203,17 +237,26 @@ fn main() -> io::Result<()> {
         let mut stdout = stdout();
         let _guard = TerminalGuard::new(&mut stdout)?;
         let save_file = saves::save_path(&saves::data_dir(), saved_name(&tui_args.name));
-        let start = open_session(&mut stdout, &tui_args, ruleset, ruleset_ref, &save_file);
+        let mut keeper = Keeper::load(&saves::data_dir());
+        let start = open_session(
+            &mut stdout,
+            &tui_args,
+            ruleset,
+            ruleset_ref,
+            &save_file,
+            &keeper,
+        );
         match start {
             // The terminal is gone before the game: nothing to save.
             Err(e) if input::is_gone(&e) => return Ok(()),
             Err(e) => return Err(e),
             Ok(Start::Left) => return Ok(()),
             Ok(Start::Refused(message)) => Some(message),
-            Ok(Start::Play(session, greeting)) => {
+            Ok(Start::Play(session, legend, greeting)) => {
                 let mut session = *session;
                 execute!(stdout, Clear(ClearType::All))?;
                 endgame::set_context(&mut session, &saves::data_dir());
+                keeper.attach(&mut session);
                 let mut app = App {
                     session,
                     seed: tui_args.seed,
@@ -221,16 +264,10 @@ fn main() -> io::Result<()> {
                     save_file,
                     done: false,
                     farewell: None,
+                    keeper,
                 };
-                let played = show_messages(&mut stdout, &mut app, &greeting)
-                    .and_then(|()| run(&mut stdout, &mut app));
-                match played {
-                    Ok(()) => farewell = app.farewell.take(),
-                    Err(e) if input::is_gone(&e) => {
-                        not_saved = end_after_hangup(&mut app, &saves::data_dir()).err()
-                    }
-                    Err(e) => return Err(e),
-                }
+                not_saved = play(&mut stdout, &mut app, &legend, &greeting)?;
+                farewell = app.farewell.take();
                 None
             }
         }

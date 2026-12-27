@@ -14,16 +14,6 @@ use nethacked_agent::{AgentSession, Cell, CellKind, Screen};
 use nethacked_i18n::t;
 use nethacked_sim::{Coord, SimulationWorld};
 use std::io::{self, Stdout, Write};
-use std::sync::atomic::{AtomicBool, Ordering};
-
-/// Display toggles of the status line (C options `time` and `showexp`).
-pub(crate) static SHOW_TIME: AtomicBool = AtomicBool::new(true);
-pub(crate) static SHOW_EXP: AtomicBool = AtomicBool::new(false);
-
-/// Flip a status toggle; returns the new value.
-pub(crate) fn toggle(flag: &AtomicBool) -> bool {
-    !flag.fetch_xor(true, Ordering::Relaxed)
-}
 
 /// Width and height of the classic NetHack screen.
 const VIEW_COLS: u16 = 80;
@@ -126,12 +116,16 @@ fn render_at(
     let (width, height) = (cols.min(VIEW_COLS), rows.min(VIEW_ROWS));
     let world = session.world();
     draw_top(stdout, (ox, oy), width, world, top, seed)?;
-    draw_map(stdout, &session.screen(), (ox, oy), (width, height), cursor)?;
+    let mut screen = session.screen();
+    if !session.draws("hilite_pet") {
+        screen.rows.iter_mut().flatten().for_each(|c| c.pet = false);
+    }
+    draw_map(stdout, &screen, (ox, oy), (width, height), cursor)?;
     draw_effects(stdout, &session.effects(), (ox, oy), (width, height))?;
     let lines = session.status_lines(
         width as usize,
-        SHOW_TIME.load(Ordering::Relaxed),
-        SHOW_EXP.load(Ordering::Relaxed),
+        session.draws("time"),
+        session.draws("showexp"),
     );
     for (row, line) in (22u16..24).zip(&lines) {
         if height > row {
