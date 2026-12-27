@@ -1,0 +1,72 @@
+General|Загальне
+Behavior|Поведінка
+Map|Карта
+Status|Стан
+Advanced|Додатково
+true|увімкнено
+false|вимкнено
+none|нічого
+all|усе
+(none)|(немає)
+untrap|знешкодити пастку
+apply-key|відімкнути ключем
+kick|вибити ногою
+force|зламати
+unencumbered|без навантаження
+burdened|обтяжений
+stressed|напружений
+strained|перетяжений
+overtaxed|виснажений
+overloaded|перевантажений
+loot|здобич
+full|усе, разом із торбою
+map|карта
+compass|сторони світу
+full compass|сторони світу повністю
+screen|екран
+Confirm|суворе підтвердження
+quit|вихід
+die|смерть
+bones|кістки
+attack|напад
+wand-break|ламання жезла
+eat|їжа
+Were-change|перевертництво
+pray|молитва
+trap|пастка
+Autoall|вибрати все
+swim|плавання
+Remove|зняття
+for "yes" confirmations, require "no" to reject|там, де треба «yes», для відмови вимагати «no»
+yes vs y to quit or to enter explore mode|«yes» замість «y», щоб вийти чи перейти в режим дослідження
+yes vs y to die (explore mode or debug mode)|«yes» замість «y», щоб померти (дослідження чи налагодження)
+yes vs y to save bones data when dying in debug mode|«yes» замість «y», щоб зберегти кістки, гинучи в налагодженні
+yes vs y to attack a peaceful monster|«yes» замість «y», щоб напасти на мирного монстра
+yes vs y to break a wand via (a)pply|«yes» замість «y», щоб зламати жезл командою (a)
+yes vs y to continue eating after first bite when satiated|«yes» замість «y», щоб їсти далі, коли ви вже ситі
+yes vs y to change form when lycanthropy is controllable|«yes» замість «y», щоб змінити подобу, коли перевертництво кероване
+y required to pray (supersedes old "prayconfirm" option)|для молитви потрібне «y» (замість старої опції «prayconfirm»)
+y required to enter known trap unless considered harmless|«y», щоб ступити у відому пастку, якщо вона не безпечна
+y required to pick filter choice 'A' for menustyle:Full|«y», щоб вибрати пункт 'A' у меню menustyle:Full
+'m' prefix necessary to deliberately walk into lava or water|щоб свідомо зайти в лаву чи воду, потрібен префікс 'm'
+always pick from inventory for Remove and Takeoff|для зняття й роздягання завжди вибирати з торби
+by order of discovery within each class|за порядком відкриття в кожному класі
+sortloot order (by class with some sub-class groupings)|порядок sortloot (за класами з деякими підгрупами)
+alphabetical within each class|за абеткою в кожному класі
+alphabetical across all classes|за абеткою серед усіх класів
+traditional: by monster level|традиційно: за рівнем монстра
+by monster difficulty rating|за складністю монстра
+alphabetically, unique monsters separate|за абеткою, унікальні монстри окремо
+alphabetically, unique monsters intermixed|за абеткою, унікальні разом з іншими
+by monster class, high to low level in class|за класом монстра, у класі від вищого рівня
+by monster class, low to high level in class|за класом монстра, у класі від нижчого рівня
+by count, high to low|за кількістю, від більшої
+by count, low to high|за кількістю, від меншої
+traditional: by monster level, by internal monster index|традиційно: за рівнем монстра, потім за внутрішнім номером
+by monster difficulty rating, by internal monster index|за складністю монстра, потім за внутрішнім номером
+alphabetically, first unique monsters, then others|за абеткою: спершу унікальні монстри, потім інші
+alphabetically, unique monsters and others intermixed|за абеткою, унікальні монстри впереміш з іншими
+by monster class, high to low level within class|за класом монстра, у межах класу від вищого рівня
+by monster class, low to high level within class|за класом монстра, у межах класу від нижчого рівня
+by count, high to low, by internal index within tied count|за кількістю від більшої, при рівності за внутрішнім номером
+by count, low to high, by internal index within tied count|за кількістю від меншої, при рівності за внутрішнім номером

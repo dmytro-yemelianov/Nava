@@ -1,0 +1,11 @@
+How setting options works:
+
+The 'O' command shows a menu of the options that can be changed during the
+game, each with its current value.
+
+Pick one to change it.  A yes-or-no option flips at once.  Any other option
+asks for its new value; type it and press Enter, or press Escape to leave it
+as it was.  Leaving the menu without picking changes nothing.
+
+Options that can only be set before the game starts are not in the menu.
+The saved game keeps the values of its options.

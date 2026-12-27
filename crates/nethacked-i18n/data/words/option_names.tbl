@@ -1,0 +1,54 @@
+accessiblemsg|повідомлення з місцем події
+acoustics|слух
+autodig|автокопання
+autoopen|автовідчинення
+autopickup|автопідбирання
+autoquiver|автозаповнення сагайдака
+autounlock|замкнене відмикати
+boulder|символ валуна
+cmdassist|підказки до команд
+confirm|перепитувати перед ударом
+dropped_nopick|не підбирати викинуте
+fireassist|допомога зі стрільбою
+fixinv|сталі літери речей
+fruit|улюблений фрукт
+goldX|благословенність золота
+help|повний опис
+implicit_uncursed|не писати «непроклятий»
+lootabc|літери a/b/c для обшуку
+mention_decor|згадувати визначне під ногами
+mention_map|згадувати зміни на карті
+mention_walls|згадувати стіни
+mon_movement|рухи монстрів
+packorder|порядок речей у торбі
+paranoid_confirmation|особливі підтвердження
+pickup_burden|межа навантаження
+pickup_stolen|підбирати вкрадене
+pickup_thrown|підбирати кинуте
+pickup_types|що підбирати
+pile_limit|поріг купи
+price_quotes|запам'ятовані ціни
+pushweapon|стару зброю в запас
+quick_farsight|швидке далекобачення
+rest_on_space|пробіл — відпочинок
+safe_pet|берегти вихованця
+safe_wait|безпечне очікування
+showrace|показувати расу
+sortdiscoveries|порядок відкриттів
+sortloot|сортування здобичі
+sortpack|групувати речі за типом
+sortvanquished|порядок переможених
+spot_monsters|помічені монстри
+tips|поради
+travel|подорож клацанням
+verbose|докладні повідомлення
+whatis_coord|координати
+blind|сліпота
+deaf|глухота
+nudist|без обладунків
+pauper|без жодних речей
+reroll|перекидання початкового набору
+legacy|вступне повідомлення
+catname|ім'я кошеняти
+dogname|ім'я цуценяти
+horsename|ім'я поні

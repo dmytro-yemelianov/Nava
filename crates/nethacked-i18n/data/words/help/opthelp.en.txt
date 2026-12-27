@@ -1,0 +1,86 @@
+Options change how the game behaves.  Use the 'O' command to see them and to
+change them during the game; a few can only be chosen when a new game starts.
+The default of each is in [brackets].
+
+Picking up:
+autopickup          pick things up as you move over them             [off]
+pickup_types        kinds of objects to pick up, as their symbols;
+                    empty means all                                [all]
+pickup_thrown       also pick up what you have thrown               [on]
+pickup_stolen       also pick up what was stolen from you           [on]
+dropped_nopick      leave what you have dropped                     [on]
+pickup_burden       ask before a pickup makes your load heavier
+                    than this level                                 [stressed]
+autopickup_exception
+                    patterns that override pickup_types, matched
+                    against an object's name; '<' picks up, '>' or
+                    nothing leaves
+
+Feedback:
+verbose             more commentary                                 [on]
+mention_walls       say when you walk into a wall                   [off]
+mention_decor       say what you walk over                          [off]
+mention_map         say when interesting places on the map change   [off]
+accessiblemsg       add the place to messages                       [off]
+spot_monsters       say when you spot a monster                     [off]
+mon_movement        say when you see a monster move                 [off]
+pile_limit          how many objects make "many objects here";
+                    0 always lists them                             [5]
+whatis_coord        show coordinates when a place is described      [none]
+help                tell all there is about a symbol                [on]
+cmdassist           help when a direction is given wrongly          [on]
+tips                show helpful tips                               [on]
+acoustics           your character hears things                     [on]
+price_quotes        show remembered prices of unidentified things   [off]
+
+Safety:
+confirm             ask before hitting tame or peaceful monsters    [on]
+safe_pet            keep you from hitting your pet                  [on]
+safe_wait           require 'm' to rest or search beside enemies    [on]
+paranoid_confirmation
+                    situations that want a fuller answer: Confirm,
+                    quit, die, bones, attack, wand-break, eat,
+                    Were-change, pray, trap, Autoall, swim, Remove  [pray trap swim]
+
+Inventory and weapons:
+fixinv              objects keep their letters                      [on]
+sortpack            group objects by their kind                     [on]
+packorder           the order of the kinds, as their symbols
+sortloot            sort lists of objects: none, loot, full         [loot]
+implicit_uncursed   leave out "uncursed"                            [on]
+goldX               count gold as of unknown status, not uncursed   [off]
+lootabc             use a/b/c instead of o/i/c when looting         [off]
+autoquiver          fill an empty quiver when you fire              [off]
+fireassist          the fire command tries to help                  [on]
+pushweapon          a weapon you replace becomes the secondary one  [off]
+
+Lists:
+sortdiscoveries     order of discoveries: o, s, c or a              [o]
+sortvanquished      order of vanquished monsters: t, d, a, A, C,
+                    c, n or z                                       [t]
+
+Moving and acting:
+autodig             dig when you move with a digging tool wielded   [off]
+autoopen            walking into a door tries to open it            [on]
+autounlock          what to do at a locked door or box: none, or
+                    untrap, apply-key, kick, force                  [apply-key]
+travel              let a click on the map send you there           [on]
+rest_on_space       the space bar rests                             [off]
+quick_farsight      don't browse the map after forced clairvoyance  [off]
+
+Other:
+fruit               the name of a fruit you enjoy                   [slime mold]
+showrace            show your race rather than your role            [off]
+boulder             another symbol for a boulder
+
+Only when a new game starts:
+blind, deaf         your character is permanently blind or deaf     [off]
+nudist              start without armor                             [off]
+pauper              start without anything                          [off]
+reroll              allow rerolling the starting kit and attributes [off]
+legacy              show the introductory message                   [on]
+catname, dogname, horsename
+                    the name of your starting pet
+
+Colors, fonts, the status line and other matters of the screen belong to the
+terminal or the web page, which have settings of their own.
