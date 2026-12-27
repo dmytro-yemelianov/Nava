@@ -18,6 +18,7 @@ use super::PURSE;
 use crate::cmdq::{Cq, Queued};
 use crate::events::GameEvent;
 use crate::invent::{AdjustSlot, SplitAmount};
+use crate::question::repeat::{typed_line, with_line};
 use crate::question::{AskForm, Chosen, Getobj, Said, Then};
 use crate::untrap::GetobjOk;
 use crate::world::{say, SimulationWorld};
@@ -87,28 +88,18 @@ impl SimulationWorld {
 
     /// What `getlin` or a `yn` of one key gave the waiting command.
     fn text_answered(&mut self, obj: ItemId, mut action: ActionAst, said: Said) {
-        let line = match said {
-            Said::Line(line) => Some(line),
-            _ => None,
+        if typed_line(&mut action).is_some() {
+            return with_line(action, said).map_or((), |action| self.queue_action(action));
+        }
+        let Said::Line(line) = said else {
+            return;
         };
-        match (&mut action, line) {
-            // C goes on with no text: a wand has spent its charge
-            (ActionAst::EngraveWith { text, .. }, line) => *text = line.unwrap_or_default(),
-            (_, None) => return,
-            (ActionAst::NameItem { name, .. } | ActionAst::CallType { name, .. }, Some(line)) => {
-                if line.starts_with(ESC) {
-                    return;
-                }
-                *name = line;
-            }
-            (ActionAst::PutOn { hand, .. }, Some(line)) => {
-                *hand = match line.trim() {
-                    "l" | "L" => Some(RingHand::Left),
-                    "r" | "R" => Some(RingHand::Right),
-                    _ => return self.ask_ring_hand(obj, action),
-                };
-            }
-            _ => {}
+        if let ActionAst::PutOn { hand, .. } = &mut action {
+            *hand = match line.trim() {
+                "l" | "L" => Some(RingHand::Left),
+                "r" | "R" => Some(RingHand::Right),
+                _ => return self.ask_ring_hand(obj, action),
+            };
         }
         self.queue_action(action);
     }

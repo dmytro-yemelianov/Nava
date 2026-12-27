@@ -10,6 +10,7 @@ use nethacked_types::Coord;
 
 use crate::cmdq::{Cq, Queued};
 use crate::events::GameEvent;
+use crate::question::repeat::unasked;
 use crate::world::SimulationWorld;
 
 /// What `^A` put aside while it runs.
@@ -29,11 +30,43 @@ pub struct Named {
     way: Option<(isize, isize)>,
 }
 
+/// A place of an action that numbers a thing of the pack.
+enum Thing<'a> {
+    Item(&'a mut usize),
+    Wand(&'a mut u32),
+}
+
+impl Thing<'_> {
+    fn get(&self) -> usize {
+        match self {
+            Self::Item(i) => **i,
+            Self::Wand(i) => **i as usize,
+        }
+    }
+
+    fn set(self, index: usize) {
+        match self {
+            Self::Item(i) => *i = index,
+            Self::Wand(i) => *i = index as u32,
+        }
+    }
+}
+
 /// The places of `action` that number a thing of the pack.
-fn things(action: &mut ActionAst) -> Vec<&mut usize> {
+fn things(action: &mut ActionAst) -> Vec<Thing<'_>> {
     use ActionAst as A;
     match action {
         A::Request(inner) => things(inner),
+        A::ZapSelectedWand { item_index: i, .. } | A::ZapNowhere { item_index: i } => {
+            vec![Thing::Wand(i)]
+        }
+        action => items(action).into_iter().map(Thing::Item).collect(),
+    }
+}
+
+fn items(action: &mut ActionAst) -> Vec<&mut usize> {
+    use ActionAst as A;
+    match action {
         A::Drop(i)
         | A::Wield(i)
         | A::Wear(i)
@@ -73,12 +106,9 @@ fn square(action: &mut ActionAst) -> Option<&mut Coord> {
     use ActionAst as A;
     match action {
         A::Request(inner) => square(inner),
-        A::MeleeAttack(at)
-        | A::OpenDoor(at)
-        | A::CloseDoor(at)
-        | A::Kick(at)
-        | A::Untrap(at)
-        | A::CastAt { at, .. } => Some(at),
+        A::MeleeAttack(at) | A::OpenDoor(at) | A::CloseDoor(at) | A::Kick(at) | A::Untrap(at) => {
+            Some(at)
+        }
         _ => None,
     }
 }
@@ -86,11 +116,11 @@ fn square(action: &mut ActionAst) -> Option<&mut Coord> {
 /// `action` as the queue keeps it: what C asks of a menu is asked again, and a count is
 /// not kept.
 fn kept(action: &ActionAst) -> ActionAst {
-    let mut action = action.clone();
+    let mut action = unasked(action.clone());
     match &mut action {
         ActionAst::Throw { shotlimit, .. } => *shotlimit = None,
-        ActionAst::DropSome { .. } => return ActionAst::DropTypes,
-        ActionAst::PickUpSome { .. } => return ActionAst::PickUp,
+        // C takes whatever has the letter by then
+        ActionAst::ZapSelectedWand { expected_item, .. } => *expected_item = None,
         _ => {}
     }
     action
@@ -107,10 +137,13 @@ impl SimulationWorld {
             return;
         }
         let entry = match action {
+            // C: a paranoid no leaves the command to be repeated
+            ActionAst::Answer(_) if self.asks_beside_the_queue() => return,
             ActionAst::Answer(Reply::Quit) => return self.cmdq_clear(Cq::Repeat),
-            // the rows of a menu are picked anew
-            ActionAst::Answer(Reply::Picks(_)) => Queued::UserInput,
+            ActionAst::Answer(_) if !self.asks_a_recorded_key() => return,
             ActionAst::Answer(reply) => Queued::Reply(reply.clone()),
+            // the turns of a prayer or a faint are no command (C's `rhack` waits for them)
+            _ if self.hero_helpless() => return,
             _ => {
                 self.cmdq_clear(Cq::Repeat);
                 let mut action = kept(action);
@@ -127,7 +160,7 @@ impl SimulationWorld {
     fn named(&self, action: &mut ActionAst) -> Named {
         let pack = self.invent();
         let letters = (things(action).into_iter())
-            .filter_map(|i| pack.get(*i).map(|&o| self.inv_letter(o)))
+            .filter_map(|i| pack.get(i.get()).map(|&o| self.inv_letter(o)))
             .collect();
         let u = self.hero_coord();
         let off = |to: usize, from: usize| to as isize - from as isize;
@@ -140,7 +173,7 @@ impl SimulationWorld {
     pub(crate) fn again(&self, mut action: ActionAst, named: &Named) -> Option<ActionAst> {
         let pack = self.invent();
         for (thing, letter) in things(&mut action).into_iter().zip(&named.letters) {
-            *thing = pack.iter().position(|&o| self.inv_letter(o) == *letter)?;
+            thing.set(pack.iter().position(|&o| self.inv_letter(o) == *letter)?);
         }
         if let (Some(at), Some((dx, dy))) = (square(&mut action), named.way) {
             let u = self.hero_coord();

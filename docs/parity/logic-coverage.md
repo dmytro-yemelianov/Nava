@@ -9,7 +9,7 @@ Referenced is not the same as ported exactly.
 
 |  | Functions | Mechanics | Referenced | Tested |
 |---|---:|---:|---:|---:|
-| all | 5086 | 1664 | 1530 | 871 |
+| all | 5086 | 1664 | 1531 | 876 |
 
 ## By area
 
@@ -17,11 +17,11 @@ Referenced is not the same as ported exactly.
 |---|---:|---:|---:|---:|
 | combat | 251 | 169 | 169 | 109 |
 | hero | 229 | 90 | 89 | 36 |
-| interface | 1619 | 233 | 134 | 70 |
-| items | 1305 | 541 | 522 | 270 |
+| interface | 1619 | 233 | 135 | 73 |
+| items | 1305 | 541 | 522 | 271 |
 | levelgen | 572 | 125 | 115 | 37 |
 | monsters | 462 | 184 | 184 | 140 |
-| world | 648 | 322 | 317 | 209 |
+| world | 648 | 322 | 317 | 210 |
 
 ## By file
 
@@ -46,7 +46,7 @@ Referenced is not the same as ported exactly.
 | dig.c | world | 34 | 19 | 18 | 13 |
 | display.c | interface | 71 | 1 | 1 | 1 |
 | dlb.c | interface | 0 | 0 | 0 | 0 |
-| do.c | world | 44 | 33 | 31 | 22 |
+| do.c | world | 44 | 33 | 31 | 23 |
 | do_name.c | interface | 57 | 12 | 12 | 7 |
 | do_wear.c | items | 79 | 42 | 41 | 23 |
 | dog.c | monsters | 21 | 9 | 9 | 6 |
@@ -69,7 +69,7 @@ Referenced is not the same as ported exactly.
 | hack.c | world | 95 | 45 | 44 | 31 |
 | hacklib.c | interface | 49 | 0 | 0 | 0 |
 | iactions.c | interface | 5 | 1 | 1 | 1 |
-| insight.c | interface | 46 | 8 | 8 | 1 |
+| insight.c | interface | 46 | 8 | 8 | 2 |
 | invent.c | items | 120 | 37 | 31 | 19 |
 | isaac64.c | interface | 8 | 0 | 0 | 0 |
 | light.c | items | 29 | 0 | 0 | 0 |
@@ -98,10 +98,10 @@ Referenced is not the same as ported exactly.
 | nhlsel.c | levelgen | 33 | 0 | 0 | 0 |
 | nhlua.c | levelgen | 89 | 9 | 4 | 0 |
 | nhmd4.c | interface | 4 | 0 | 0 | 0 |
-| o_init.c | items | 27 | 7 | 7 | 4 |
+| o_init.c | items | 27 | 7 | 7 | 5 |
 | objects.c | items | 1 | 0 | 0 | 0 |
 | objnam.c | items | 87 | 9 | 7 | 2 |
-| options.c | interface | 224 | 34 | 13 | 5 |
+| options.c | interface | 224 | 34 | 13 | 6 |
 | pager.c | interface | 46 | 10 | 10 | 5 |
 | pickup.c | items | 66 | 32 | 28 | 19 |
 | pline.c | interface | 31 | 11 | 3 | 1 |
@@ -150,7 +150,7 @@ Referenced is not the same as ported exactly.
 | weapon.c | items | 40 | 13 | 13 | 7 |
 | were.c | combat | 8 | 5 | 5 | 5 |
 | wield.c | items | 26 | 14 | 14 | 8 |
-| windows.c | interface | 73 | 5 | 0 | 0 |
+| windows.c | interface | 73 | 5 | 1 | 1 |
 | wizard.c | monsters | 21 | 10 | 10 | 9 |
 | wizcmds.c | interface | 48 | 22 | 3 | 1 |
 | worm.c | combat | 27 | 3 | 3 | 3 |

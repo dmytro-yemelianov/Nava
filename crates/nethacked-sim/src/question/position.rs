@@ -29,6 +29,8 @@ pub enum PositionPurpose {
     Look { quick: bool },
     /// cmd.c `getdir` with `_`: a click on a far square for `#therecmdmenu`.
     Click,
+    /// cmd.c `dotravel` of a repeated `_`.
+    Travel,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -75,6 +77,9 @@ impl SimulationWorld {
             return events;
         }
         match reply {
+            Reply::Position(c) if q.purpose == PositionPurpose::Travel => {
+                self.travel_goal_told(c);
+            }
             Reply::Position(c) => self.scrolltele_to(c, &mut events),
             Reply::Quit => {} // abort
             _ => {

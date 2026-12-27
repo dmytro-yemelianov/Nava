@@ -26,8 +26,8 @@ impl StuckIn {
     /// What follows the name of the object.
     pub fn after_name(self, locale: Locale) -> &'static str {
         let (en, uk) = match self {
-            Self::Tree { dangling: true } => (" dangling in a tree", " (висить на дереві)"),
-            Self::Tree { dangling: false } => (" stuck in a tree", " (застрягло на дереві)"),
+            Self::Tree { dangling: true } => (" dangling in a tree", " (на гілці дерева)"),
+            Self::Tree { dangling: false } => (" stuck in a tree", " (у гілках дерева)"),
             Self::Stone => (" embedded in stone", " (у камені)"),
             Self::Wall => (" embedded in a wall", " (у стіні)"),
             Self::Door => (" embedded in a door", " (у дверях)"),

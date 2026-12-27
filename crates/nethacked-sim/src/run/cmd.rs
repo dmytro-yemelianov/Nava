@@ -156,7 +156,7 @@ impl SimulationWorld {
         self.dotravel_target(u, events);
     }
 
-    fn set_travel_goal(&mut self, at: Coord) {
+    pub(crate) fn set_travel_goal(&mut self, at: Coord) {
         self.move_ctx.travelcc = (at.x as i16, at.y as i16);
         (self.hero_rooms.tx, self.hero_rooms.ty) = (at.x as i16, at.y as i16);
     }

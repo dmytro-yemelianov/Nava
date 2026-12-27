@@ -18,16 +18,16 @@ use pack_hero::{act, carry_spe, hero, index, lines, new_object};
 
 const HERE: Coord = Coord::new_unchecked(10, 5);
 
-fn answer(w: &mut SimulationWorld, reply: Reply) -> Vec<String> {
+pub(crate) fn answer(w: &mut SimulationWorld, reply: Reply) -> Vec<String> {
     act(w, ActionAst::Answer(reply))
 }
 
-fn text(w: &mut SimulationWorld, line: &str) -> Vec<String> {
+pub(crate) fn text(w: &mut SimulationWorld, line: &str) -> Vec<String> {
     answer(w, Reply::Text(line.into()))
 }
 
 /// The prompt of the question that waits; empty if there is none.
-fn asked(w: &SimulationWorld) -> String {
+pub(crate) fn asked(w: &SimulationWorld) -> String {
     w.pending_question().map_or_else(String::new, |q| q.text)
 }
 
@@ -44,14 +44,14 @@ fn deed(w: &mut SimulationWorld, id: ItemId, word: &str) -> Vec<String> {
     pick(w, word, 0)
 }
 
-fn known(w: &mut SimulationWorld, kind: K, buc: Buc, spe: i8) -> ItemId {
+pub(crate) fn known(w: &mut SimulationWorld, kind: K, buc: Buc, spe: i8) -> ItemId {
     let id = carry_spe(w, kind, buc, spe);
     w.set_oc_name_known(kind, true);
     w.arena.items[id].obj.bknown = true;
     id
 }
 
-fn loaded(w: &SimulationWorld) -> SimulationWorld {
+pub(crate) fn loaded(w: &SimulationWorld) -> SimulationWorld {
     serde_json::from_str(&serde_json::to_string(w).unwrap()).unwrap()
 }
 
@@ -198,6 +198,71 @@ fn the_menu_of_the_square_offers_the_corpse_on_the_altar() {
     let said = sacrifice(&mut confused);
     assert_eq!(said, ["You are too impaired to perform the rite."]);
     assert_eq!(asked(&confused), "");
+}
+
+fn on_an_altar() -> SimulationWorld {
+    let mut w = hero();
+    w.level.set_tile(
+        HERE,
+        Tile::Altar {
+            align: Alignment::Neutral,
+            shrine: false,
+            sanctum: false,
+        },
+    );
+    w
+}
+
+fn corpse(w: &mut SimulationWorld, kind: &str, at: ItemLocation) -> ItemId {
+    let id = new_object(w, K::CORPSE, at, Buc::Uncursed, 0);
+    w.arena.items[id].corpse_species = Some(CorpseSpecies::Vanilla(kind.into()));
+    w.arena.items[id].obj.invlet = 'x';
+    id
+}
+
+// GR37-4. C: cmd.c act_on_act; pray.c dosacrifice; eat.c floorfood, its getobj
+#[test]
+fn the_menu_of_the_square_offers_the_corpse_of_the_pack() {
+    let mut w = on_an_altar();
+    let pack = ItemLocation::CarriedBy(w.player_id);
+    let jackal = corpse(&mut w, "JACKAL", pack);
+    let newt = corpse(&mut w, "NEWT", ItemLocation::Floor(HERE));
+    let turn = w.scheduler.turn;
+    act(&mut w, ActionAst::HereMenu);
+    pick(&mut w, "Sacrifice something", 0);
+    assert_eq!(asked(&w), "There is a newt corpse here; sacrifice it?");
+    answer(&mut w, Reply::No);
+    let what = "What do you want to sacrifice? [x or ?*]";
+    assert_eq!(asked(&w), what);
+
+    let mut left = loaded(&w);
+    answer(&mut left, Reply::Quit);
+    assert_eq!((asked(&left), left.scheduler.turn), (String::new(), turn));
+    assert_eq!(left.moveloop.queue.peek(Cq::Canned), None);
+    assert!(left.arena.items.contains_key(jackal));
+
+    text(&mut w, "x");
+    assert!(!w.arena.items.contains_key(jackal), "it is burnt");
+    assert!(w.arena.items.contains_key(newt));
+    assert!(w.scheduler.turn > turn);
+}
+
+// GR37-4. C: eat.c floorfood: "You can't sacrifice that!" takes no time
+#[test]
+fn an_empty_altar_asks_the_pack_at_once() {
+    let mut w = on_an_altar();
+    let pack = ItemLocation::CarriedBy(w.player_id);
+    act(&mut w, ActionAst::OfferHere);
+    assert_eq!(asked(&w), "");
+    corpse(&mut w, "JACKAL", pack);
+    let apple = carry_spe(&mut w, K::APPLE, Buc::Uncursed, 0);
+    w.arena.items[apple].obj.invlet = 'y';
+    let turn = w.scheduler.turn;
+    act(&mut w, ActionAst::HereMenu);
+    pick(&mut w, "Sacrifice something", 0);
+    assert!(asked(&w).starts_with("What do you want to sacrifice?"));
+    assert_eq!(text(&mut w, "y"), ["You can't sacrifice that!"]);
+    assert_eq!((asked(&w), w.scheduler.turn), (String::new(), turn));
 }
 
 // GR36-7. C clears its queues in save.c, but cannot save inside a question

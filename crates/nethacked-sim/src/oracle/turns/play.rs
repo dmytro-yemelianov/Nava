@@ -120,11 +120,12 @@ fn answered_by_rules(actual: &mut SimulationWorld, command: &Command) -> Option<
 /// The hero's command, after C's `m` prefix when `forced`. C reads no
 /// command while the hero is helpless (allmain.c:379-387, 532-536): the turns
 /// she cannot act are the command's she lost them in.
-/// The questions of a shop, a priest and a guard take `replies`, as C was answered.
+/// The questions of a shop, a priest and a guard take `replies`, as C was answered; the one
+/// at the `end` of the log takes none.
 fn step(
     actual: &mut SimulationWorld,
     command: Command,
-    replies: &[String],
+    (replies, end): (&[String], Option<&str>),
     forced: bool,
 ) -> (Vec<GameEvent>, Vec<String>) {
     let mut events = Vec::new();
@@ -134,7 +135,7 @@ fn step(
     }
     if let Command::AfterTwoPrefixes(command) = command {
         actual.do_reqmenu(&mut events);
-        let (more, asked) = step(actual, *command, replies, false);
+        let (more, asked) = step(actual, *command, (replies, end), false);
         return ([events, more].concat(), asked);
     }
     let debug_polyself = matches!(command, Command::Polyself);
@@ -171,26 +172,34 @@ fn step(
         }
         None => Vec::new(),
     });
-    let asked = answer_all(actual, replies, &mut events);
+    let asked = answer_all(actual, (replies, end), &mut events);
     if debug_polyself {
         // it took no time, and the loop comes round to the next key
         actual.m_everyturn_effect(actual.player_id, &mut events); // C: allmain.c:481
     }
-    while actual.hero_helpless() && actual.hero_in_play() {
+    while actual.hero_helpless() && actual.hero_in_play() && actual.pending.is_none() {
         events.extend(actual.step_player_action(ActionAst::Wait));
     }
     (events, asked)
 }
 
-/// Answers what the engine asks, as C was answered, and returns the questions it asked.
+/// Answers what the engine asks, as C was answered, and returns the questions it asked. The
+/// question `end`, at which the log ends, waits: C had no answer for it.
 fn answer_all(
     actual: &mut SimulationWorld,
-    replies: &[String],
+    (replies, end): (&[String], Option<&str>),
     events: &mut Vec<GameEvent>,
 ) -> Vec<String> {
     let mut replies = replies.iter();
     let mut asked = Vec::new();
-    while let Some(reply) = replies::shop_reply(actual, &mut replies) {
+    let ends = |w: &SimulationWorld, left: &[String]| {
+        let pending = w.pending_question().filter(|_| left.is_empty());
+        end.is_some_and(|end| pending.is_some_and(|q| q.text.trim_end() == end.trim_end()))
+    };
+    while !ends(actual, replies.as_slice()) {
+        let Some(reply) = replies::shop_reply(actual, &mut replies) else {
+            break;
+        };
         asked.extend(actual.pending_question().map(|q| q.text));
         events.extend(actual.step_player_action(ActionAst::Answer(reply)));
     }
@@ -215,7 +224,8 @@ pub(super) fn play(
         &action,
         Command::Act(ActionAst::Help | ActionAst::VersionShort | ActionAst::HereMenu)
     );
-    let run = catch_unwind(AssertUnwindSafe(|| step(actual, action, replies, forced)));
+    let answers = (replies, touched.unfinished.as_deref());
+    let run = catch_unwind(AssertUnwindSafe(|| step(actual, action, answers, forced)));
     let stub = |w: &mut SimulationWorld| w.take_entered_stubs().first().copied();
     let (events, ours) = match run {
         Ok(e) => e,
@@ -241,11 +251,15 @@ pub(super) fn play(
         let text = "C's hero dies in this command (Die?), Rust's lives on";
         return Some((None, DiffKind::Hero, text.into(), stub));
     }
+    let asked = !ours.is_empty();
     if let Some(text) = questions::not_asked(actual, &touched.asks, ours) {
         return Some((None, DiffKind::Message, text, stub));
     }
-    if touched.unfinished.is_some() {
-        return None; // the question alone tells that the engine stopped there too
+    if let Some(q) = &touched.unfinished {
+        // the question alone tells that the engine stopped there too
+        let pending = actual.pending_question().map(|q| q.text);
+        let text = questions::stops_elsewhere(q, pending.as_deref(), asked);
+        return text.map(|text| (None, DiffKind::Message, text, stub));
     }
     if dead && (touched.outlived || !touched.hero) {
         return None; // C's `done` writes no state of a game that is over

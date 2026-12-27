@@ -24,6 +24,11 @@ map|карта
 compass|сторони світу
 full compass|сторони світу повністю
 screen|екран
+compass ('east' or '3s' or '2n,4w')|сторони світу («east», «3s» чи «2n,4w»)
+full compass ('east' or '3south' or '2north,4west')|сторони світу повністю («east», «3south» чи «2north,4west»)
+map <x,y>|карта <x,y>
+screen [row,column]|екран [рядок,стовпець]
+none (no coordinates displayed)|немає (координат не показано)
 Confirm|суворе підтвердження
 quit|вихід
 die|смерть

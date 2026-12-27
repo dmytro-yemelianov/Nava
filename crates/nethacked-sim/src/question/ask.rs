@@ -106,6 +106,8 @@ pub enum Then {
     Debug(DebugAsk),
     /// getpos.c `getpos_menu` of `m _`: the squares that its rows stand for.
     TravelGoal { goals: Vec<Coord> },
+    /// What `^A` asks before it runs `action` again.
+    Repeated { action: ActionAst },
 }
 
 /// The queue is never saved; a question that holds one of its commands is, with what that
@@ -281,6 +283,7 @@ impl SimulationWorld {
             }
             // none picked: a pick is `travel_goal_picked`'s
             Then::TravelGoal { .. } => {}
+            Then::Repeated { action } => self.repeated_answered(action, said),
         }
     }
 

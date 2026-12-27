@@ -5,7 +5,7 @@ use nethacked_core::Reply;
 use nethacked_data::ItemKindId as K;
 use nethacked_sim::cmdq::{Canned, Cq, Queued};
 use nethacked_sim::question::{PendingQuestion, QuestionKind};
-use nethacked_sim::{ActionAst, AfterPickup, SimulationWorld};
+use nethacked_sim::{ActionAst, AfterPickup, SimulationWorld, Tile};
 
 #[allow(dead_code)]
 #[path = "support/one_hero.rs"]
@@ -156,12 +156,34 @@ fn a_queued_command_takes_its_object_and_answer_from_the_queue_or_the_player() {
     answer(&mut w, Reply::Picks(vec![(row, 0)]));
     assert!(on_floor(&w, apple));
 
+    let here = w.hero_coord();
+    w.level.set_tile(
+        here,
+        Tile::Fountain {
+            looted: false,
+            warned: false,
+            blessed: false,
+        },
+    );
+    let turn = w.scheduler.turn;
+    w.cmdq_add(Cq::Canned, Queued::Action(ActionAst::Quaff(None)));
+    w.cmdq_add(Cq::Canned, Queued::Key('y'));
+    w.step_player_action(ActionAst::Search);
+    assert!(w.pending.is_none(), "the queue has the yes");
+    assert!(w.scheduler.turn > turn);
+
     let wand = carry(&mut w, K::WAN_LIGHT, 1);
     let i = index(&w, wand);
     w.cmdq_add(Cq::Canned, Queued::Action(ActionAst::BreakWand(i)));
     w.cmdq_add(Cq::Canned, Queued::Key('y'));
     w.step_player_action(ActionAst::Wait);
-    assert!(w.pending.is_none() && !w.invent().contains(&wand));
+    assert!(
+        w.pending.is_some(),
+        "paranoid_query takes no key of a queue"
+    );
+    w.cmdq_clear(Cq::Canned);
+    answer(&mut w, Reply::Yes);
+    assert!(!w.invent().contains(&wand));
 }
 
 // C: do.c menu_drop; shk.c sellobj

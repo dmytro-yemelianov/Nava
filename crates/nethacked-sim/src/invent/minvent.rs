@@ -18,7 +18,10 @@ impl SimulationWorld {
     pub(crate) fn display_minventory(&mut self, mon: ActorId, events: &mut Vec<GameEvent>) {
         let who = noit_monnam_cap(&self.monster_view(mon), self.locale);
         let title = Messages::possessions(&who, self.locale);
-        let lines = self.minventory_lines(mon);
+        let mut lines = self.minventory_lines(mon);
+        if self.engulfing_u(mon) {
+            lines.extend(self.herself_inside(mon));
+        }
         events.push(GameEvent::Page { title, lines });
     }
 

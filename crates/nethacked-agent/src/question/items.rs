@@ -189,6 +189,7 @@ impl AgentSession {
                 ItemsAsk::GreaseWhat { .. } => Some(&GREASE),
                 ItemsAsk::JellyWhat { .. } => Some(&RUB_JELLY),
                 ItemsAsk::StoneWhat { stone } => Some(stone_query(self.world(), stone)),
+                ItemsAsk::OfferPick => Some(&crate::filters::OFFER),
                 ItemsAsk::FloorPick { kit: None } => Some(crate::filters::eat_query(self.world())),
                 ItemsAsk::FloorPick { kit } if self.world().is_tin_opener(kit) => Some(&OPEN_PICK),
                 ItemsAsk::FloorPick { kit: Some(_) } => Some(&TIN_PICK),

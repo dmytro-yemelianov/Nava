@@ -12,13 +12,12 @@ use nethacked_i18n::Messages;
 use nethacked_types::{Coord, Direction};
 use serde::{Deserialize, Serialize};
 
-use crate::dig::DIR_KEYS;
 use crate::doagain::{Doagain, Named};
 use crate::events::GameEvent;
 use crate::invent::itemactions::PURSE;
 use crate::invent::{compactify, letters::GOLD_SYM};
-use crate::question::{AskForm, PendingQuestion, QuestionKind, QuestionRow, Said, Then};
-use crate::trap::pits::{xytodir, DIRS};
+use crate::question::{dir_key, AskForm, PendingQuestion, QuestionKind, QuestionRow, Said, Then};
+use crate::trap::pits::xytodir;
 use crate::untrap::GetobjOk;
 use crate::world::{say, SimulationWorld};
 
@@ -157,6 +156,15 @@ impl CommandQueue {
         self.of(q).pop_front()
     }
 
+    /// `action` is the next command; of `^A` it is the one that runs.
+    pub(crate) fn run_next(&mut self, action: ActionAst) {
+        if let Some(doagain) = &mut self.doagain {
+            doagain.started = false;
+        }
+        let q = self.current();
+        self.of(q).push_front(Queued::Action(action));
+    }
+
     /// The top entry, left there.
     // C: cmd.c cmdq_peek
     pub fn peek(&self, q: Cq) -> Option<&Queued> {
@@ -222,17 +230,6 @@ fn way(dx: i8, dy: i8, dz: i8) -> Direction {
     }
 }
 
-/// C `gc.Cmd.dirchars` for a queued direction.
-fn dir_key(dx: i8, dy: i8, dz: i8) -> String {
-    let flat = (i32::from(dx), i32::from(dy));
-    match (dz, DIRS.iter().position(|d| (d.0, d.1) == flat)) {
-        (1.., _) => ">".into(),
-        (..=-1, _) => "<".into(),
-        (0, Some(nth)) if nth < DIR_KEYS.len() => DIR_KEYS[nth].to_string(),
-        _ => ".".into(),
-    }
-}
-
 impl SimulationWorld {
     /// Adds an entry to a queue; a card's only way to leave something to be done.
     pub fn cmdq_add(&mut self, q: Cq, entry: Queued) {
@@ -278,7 +275,8 @@ impl SimulationWorld {
             match self.moveloop.queue.pop() {
                 None => return,
                 Some(Queued::Again(action, named)) => {
-                    if let Some(action) = self.again(action, &named) {
+                    let action = self.again(action, &named);
+                    if let Some(action) = action.and_then(|a| self.asked_anew(a, events)) {
                         events.extend(self.step_player_action(action));
                     }
                 }
@@ -449,6 +447,10 @@ impl SimulationWorld {
     // C: cmd.c yn_function, getdir; getpos.c getpos
     fn queued_answer(&mut self) -> Option<Reply> {
         let view = self.pending_question()?;
+        let asked = self.moveloop.queue.in_doagain() && !self.asks_a_recorded_key();
+        if asked || self.asks_beside_the_queue() {
+            return None;
+        }
         // a command behind the question waits for the player's answer, and so does what
         // a command takes once its object is named
         let queue = &self.moveloop.queue;
