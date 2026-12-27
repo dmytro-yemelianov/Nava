@@ -30,7 +30,8 @@ impl SimulationWorld {
     /// of it has still to melt.
     // C: pager.c ice_descr
     pub(crate) fn ice_descr(&self, at: Coord) -> &'static str {
-        if self.levitation() && !self.cansee(at) {
+        let probed = self.move_ctx.told.levitate_override;
+        if self.levitation() && !self.cansee(at) && !probed {
             return "ice";
         }
         match self.spot_time_left(at, ObjectTimerKind::MeltIceAway) {
@@ -88,7 +89,6 @@ impl SimulationWorld {
         }
         let here = self.hero_coord();
         self.update_lastseentyp(here.x as i32, here.y as i32);
-        // not modelled: iflags.prev_decor, which only the option mention_decor
-        // reads (M8)
+        self.move_ctx.told.prev_decor = self.level.get_tile(here).typ();
     }
 }

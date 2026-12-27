@@ -25,7 +25,7 @@
 # seed: 777602697
 # now: 1797163200
 # options: paranoid_confirmation:Autoall
-# script-hash: e4cf25119e94992c
+# script-hash: d0a94fed1b33be56
 # end-St: 17
 # end-Dx: 16
 # end-Co: 18
@@ -90,31 +90,3 @@ ask Drop what type of items?
 cmd pick A
 ask Really autoselect All?
 cmd yn q
-cmd key D
-menu Auto-select every relevant item
-menu     (if no other choices are picked, 'a' is implied)
-menu
-menu All types
-menu Weapons
-menu Comestibles
-menu Potions
-menu
-menu Items known to be Blessed
-menu Items known to be Cursed
-menu Items known to be Uncursed
-menu Items you just picked up
-ask Drop what type of items?
-cmd pick A
-ask Really autoselect All?
-cmd yn \e
-msg yn_function() returned '\'; using 'n' instead
-msg Program in disorder!  (Saving and reloading may fix this problem.)
-msg Please report these messages to devteam@nethack.org.
-menu Weapons
-menu a blessed +0 dagger
-menu 5 +0 darts
-menu Comestibles
-menu an uncursed apple
-menu Potions
-menu a cursed potion of booze
-ask What would you like to drop?

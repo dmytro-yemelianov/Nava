@@ -1,46 +1,88 @@
-//! The look after the hero arrives on a square (C pickup.c `pickup(1)`,
-//! `check_here`; engrave.c `read_engr_at`). Autopickup is an option the
-//! engine does not have (C's `flags.pickup` off, as the oracle plays): the
-//! hero only looks (F108).
+//! What the hero finds where she arrives (C pickup.c `pickup(1)`, `check_here`; engrave.c
+//! `read_engr_at`): what lies there is picked up with the option `autopickup`, else looked at.
 
 use nethacked_core::engraving::EngravingMedium;
 use nethacked_data::mondata::notake;
 use nethacked_i18n::Messages;
 use nethacked_types::{Coord, Tile};
 
+use super::AfterPickup;
 use crate::engrave::place::engr_can_be_felt;
 use crate::events::GameEvent;
+use crate::invent::here::LookHere;
 use crate::world::{say, SimulationWorld};
 
 impl SimulationWorld {
-    /// C `pickup(1)` with `flags.pickup` off: the hero who arrives looks at
-    /// what lies here. The lines of a pile's window are returned.
-    // not modelled: describe_decor of a hero who cannot reach the floor,
-    // which reads `iflags.prev_decor`, `uteetering_at_seen_pit` and
-    // `uescaped_shaft`, asked only with `flags.pickup` on, and autopick inside an engulfer (M8)
+    /// C `pickup(1)`: the hero who arrives picks up what the options let her, or only looks at
+    /// what lies here. Then comes `after`, once the questions of the pickup are answered.
     // C: pickup.c pickup
-    pub(crate) fn autopickup(&mut self, events: &mut Vec<GameEvent>) -> Vec<String> {
+    pub(crate) fn autopickup(&mut self, after: AfterPickup, events: &mut Vec<GameEvent>) {
+        self.move_ctx.told.window.clear();
         if self.hero_helpless() && self.unconscious() {
-            return Vec::new(); // C iflags.prev_decor = STONE
+            self.move_ctx.told.prev_decor = Tile::Stone.typ();
+            return self.after_pickup(after, events);
         }
         self.pickup_encumbrance = 0; // used by pickup_object()
-        if self.plight.uswallow {
-            return Vec::new();
+        if !self.plight.uswallow {
+            if self.arrives_and_looks(events) {
+                return self.after_pickup(after, events);
+            }
+            // if there's anything here, stop running
+            if !matches!(self.move_ctx.run, 0 | 8) {
+                self.nomul();
+            }
         }
+        let picks = self.autopick(&self.pickup_pile());
+        if !picks.is_empty() {
+            self.reset_justpicked();
+        }
+        self.auto_pickup(picks, after, events);
+    }
+
+    /// The `pickup(1)` at the hero's first square, and the `encumber_msg` after it. Its lines
+    /// wait for those of the moon.
+    // C: allmain.c moveloop_preamble
+    pub(crate) fn first_pickup(&mut self) {
+        let mut events = Vec::new();
+        self.autopickup(AfterPickup::Nothing, &mut events);
+        self.encumber_msg(&mut events);
+        self.move_ctx.told.start = events;
+    }
+
+    /// C `pickup(1)` of a hero who picks nothing up here: she is told of the ground, the
+    /// engraving or the pile. Whether that is all.
+    // C: part of pickup.c pickup
+    fn arrives_and_looks(&mut self, events: &mut Vec<GameEvent>) -> bool {
         let here = self.hero_coord();
         let tile = self.level.get_tile(here);
         let sunk = tile.is_lava() || (tile.is_pool() && !self.plight.uinwater);
-        let pile = self.arena.items_at_floor(here);
         // no auto-pick if no-pick move, nothing there, or in a pool
-        if self.move_ctx.nopick || pile.is_empty() || sunk || !self.can_reach_floor_here() {
+        if self.move_ctx.nopick || self.arena.items_at_floor(here).is_empty() || sunk {
+            if self.options.mention_decor {
+                self.describe_decor(events);
+            }
             self.read_engr_at(here, events);
-            return Vec::new();
+            return true;
         }
-        let lines = self.check_here(false, events);
-        if self.youmonst_data().is_some_and(notake) {
+        // in the middle of some other action, or of one that she did not choose
+        let busy = self.moveloop.multi > 0 || self.hero_helpless();
+        let only_looks = (busy && self.move_ctx.run == 0) || !self.options.autopickup;
+        // no pickup if levitating & not on air or water level
+        if !self.can_reach_floor_here() {
+            self.describe_decor(events); // even when !flags.mention_decor
+            if only_looks || self.uteetering_at_seen_pit(here) || self.uescaped_shaft(here) {
+                self.read_engr_at(here, events);
+            }
+            return true;
+        }
+        let unable = self.youmonst_data().is_some_and(notake);
+        if only_looks || unable {
+            self.check_here(false, events);
+        }
+        if unable {
             say(events, Messages::incapable_of_picking_up(self.locale));
         }
-        lines
+        only_looks || unable
     }
 
     /// C `pickup(-count)` of a form that cannot pick up (`notake`): she only
@@ -55,29 +97,28 @@ impl SimulationWorld {
         looks
     }
 
-    /// C `check_here(picked_some)`: a look at the objects here, or at the
-    /// engraving when there are none. The lines of a pile's window are
-    /// returned.
+    /// C `check_here(picked_some)`: a look at the ground, if the option `mention_decor` asks
+    /// for it, and at the objects here, or at the engraving when there are none. The window of
+    /// a pile is kept for the interface.
     // C: pickup.c check_here
-    pub(crate) fn check_here(
-        &mut self,
-        picked_some: bool,
-        events: &mut Vec<GameEvent>,
-    ) -> Vec<String> {
-        // not modelled: flags.mention_decor's describe_decor, an option (M8)
+    pub(crate) fn check_here(&mut self, picked_some: bool, events: &mut Vec<GameEvent>) {
+        let skip_dfeature = self.options.mention_decor && self.describe_decor(events);
         let here = self.hero_coord();
         // count the objects here
         let pile = self.arena.items_at_floor(here).into_iter();
         let ct = pile.filter(|o| self.worn.uchain != Some(*o)).count();
         // If there are objects here, take a look.
         if ct == 0 {
-            self.read_engr_at(here, events);
-            return Vec::new();
+            return self.read_engr_at(here, events);
         }
         if self.move_ctx.run != 0 {
             self.nomul();
         }
-        self.look_here(ct, picked_some, events)
+        let flags = LookHere {
+            picked_some,
+            skip_dfeature,
+        };
+        self.move_ctx.told.window = self.look_here(ct, flags, events);
     }
 
     /// C `read_engr_at(x, y)`: what is written at `c`. Blind, the hero feels

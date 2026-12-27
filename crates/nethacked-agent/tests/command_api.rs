@@ -220,13 +220,13 @@ fn commands_without_prompts_and_read_only_commands() {
         panic!("Search is done at once");
     };
     assert_eq!(events, expected);
-    // C display_inventory: a menu that picks nothing; any answer ends it
+    // C ddoinv: a pick opens the menu of that object; any other answer ends it
     let menu = ask(s.command(Command::Inventory, &[]));
     assert_eq!(menu.id, "display_inventory:inventory");
     let PromptKind::Menu { items, mode } = menu.kind else {
         panic!("a menu");
     };
-    assert_eq!(mode, MenuMode::None);
+    assert_eq!(mode, MenuMode::One);
     let rows: Vec<_> = items.iter().map(|i| (i.heading, i.keys.as_str())).collect();
     assert_eq!(
         rows,

@@ -281,12 +281,15 @@ const EXPECTED_RUNS: [u64; 4] = [
 // (`hmon_hitmon`, uhitm.c), before the pet's yelp. With the events of a step sorted, all are the old.
 // M7c T2: log 9 moves with dofire (dothrow.c), which applies the wielded bullwhip or polearm when
 // nothing is quivered; with that one branch of `fire` taken out the old value passes.
+// M8b I1: log 5 moves with the Knight's `f` (dothrow.c dofire): the engine now runs the swap to
+// the lance and the `f` which fire-assist queues, where the caller had to. With the queue of
+// `queue_fireassist` left empty the old value passes.
 const EXPECTED_LOGS: [u64; 9] = [
     17_366_065_504_817_511_739,
     927_220_254_532_349_711,
     15_003_084_052_294_243_724,
     11_586_492_850_141_718_931,
-    13_019_126_273_657_662_386,
+    2_397_020_256_661_809_688,
     13_326_466_896_514_377_009,
     11_472_632_018_158_575_457,
     13_023_278_245_593_762_634,

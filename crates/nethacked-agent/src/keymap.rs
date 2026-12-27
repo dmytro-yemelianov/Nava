@@ -30,6 +30,12 @@ pub fn command_for_key(key: char) -> Option<Command> {
     command_for_name(row.name)
 }
 
+/// C's name of `cmd`, `ef_txt`; `None` for a walk key and what C has no name for.
+pub(crate) fn name_of(cmd: &Command) -> Option<&'static str> {
+    let named = |name: &str| command_for_name(name).as_ref() == Some(cmd);
+    EXT_COMMANDS.iter().map(|c| c.name).find(|name| named(name))
+}
+
 /// The `Command` of a C extended-command name; `None` for the names the
 /// command API does not run (`version`, ...).
 pub fn command_for_name(name: &str) -> Option<Command> {

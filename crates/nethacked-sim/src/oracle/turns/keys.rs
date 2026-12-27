@@ -1,13 +1,16 @@
 //! The table of keys of [`super::replay_turns`]: a trace's keys and the
 //! answers C was given, as the engine's action.
 
-use nethacked_core::{ActionAst, GoldUse, RunMode};
-use nethacked_data::object_tables::DEF_INV_ORDER;
+use nethacked_arena::ItemId;
+use nethacked_core::{ActionAst, GoldUse};
 use nethacked_data::{ItemKindId, WornMask};
 use nethacked_types::{Coord, Direction, ItemClass, RingHand, Tile, COLNO, ROWNO};
 
+use super::list_keys::{list_command, listed_order, slain};
 use super::magic_keys::zap_direction;
+use super::menu_keys::after_m;
 use super::menu_keys::early_command;
+use super::way_keys::walk;
 use crate::world::SimulationWorld;
 
 /// The step of the hero's key in C's direction letters.
@@ -51,6 +54,7 @@ pub(super) fn is_answer(cmd: &str) -> bool {
     // an empty line is one without a space after it; Return ends a `--More--`
     cmd == "line"
         || cmd == "key \\\\n"
+        || cmd == "key \\n"
         || ["yn ", "pick ", "pickrow ", "line ", "ext "]
             .iter()
             .any(|p| cmd.starts_with(p))
@@ -89,6 +93,18 @@ pub(super) enum Command {
         trap: bool,
         then: Option<ActionAst>,
     },
+    /// `\` (C `dodiscovered`): a page and no time.
+    Discoveries,
+    /// `#wizkill` of the debug mode: the squares of the monsters it slays.
+    WizKill(Vec<Coord>),
+    /// `f` that asked what to fire and was not told.
+    FireNothing,
+    /// `` ` `` (C `doclassdisco`): a page and no time.
+    ClassDiscoveries,
+    /// `m` before a command that does not take it, by its name.
+    Refused(&'static str),
+    /// `m` twice, then a command without it.
+    AfterTwoPrefixes(Box<Command>),
     /// A command the engine does not have: C's function and the card that
     /// calls it ([`super::magic_keys`]).
     NotPorted(&'static str, &'static str),
@@ -119,10 +135,15 @@ pub(super) fn asked_replies(group: &[String]) -> Vec<String> {
         true => 2, // the wand and its direction
         false => usize::from(group.iter().any(|g| TAKES_ONE.contains(&g.as_str()))),
     };
-    // the rows of `+`'s menus are picked by their words
+    // the rows of `+`'s menus, and of `D`'s, are picked by their words
     let by_row = group.iter().any(|g| {
         let menus = [
             "key +",
+            "key i",
+            "key a",
+            "key $",
+            "key `",
+            "key D",
             "ext wizcast",
             "key ?",
             "ext herecmdmenu",
@@ -135,24 +156,6 @@ pub(super) fn asked_replies(group: &[String]) -> Vec<String> {
         answers || *g == "line" || by_row && g.starts_with("pickrow ")
     });
     answers.skip(object + invoke).cloned().collect()
-}
-
-/// "Kick your steed?": a rider who says no takes no time.
-// C: dokick.c dokick
-pub(super) fn kick_from_the_saddle(
-    key: &str,
-    answers: &[&str],
-    world: &SimulationWorld,
-) -> Option<Command> {
-    let kick = Command::Act(ActionAst::Kick(world.hero_coord()));
-    let asked = key == "^D" && world.hero.mount.is_some();
-    asked.then(|| {
-        if answers == ["yn y"] {
-            kick
-        } else {
-            Command::Inventory
-        }
-    })
 }
 
 /// A group with no key: a prefix that nothing followed does nothing, nor do the answers
@@ -183,21 +186,14 @@ fn action_of(
     let Some(&key) = rest.last() else {
         return no_key(prefix, count, answers);
     };
-    if let Some((dir, (dx, dy))) = direction(key) {
-        let at = Coord::new_unchecked((hero.x as i64 + dx) as usize, (hero.y as i64 + dy) as usize);
-        let action = match prefix {
-            "F" => ActionAst::MeleeAttack(at),
-            "G" => ActionAst::Run(dir, RunMode::Run),
-            "g" => ActionAst::Run(dir, RunMode::Rush),
-            _ => ActionAst::Move(dir),
-        };
+    if let Some(command) = after_m(prefix, key) {
+        return Ok((command, count));
+    }
+    if let Some(action) = walk(prefix, key, hero) {
         return Ok((Command::Act(action), count));
     }
-    // C `do_run_<dir>`: the shifted way
-    if let Some((dir, _)) = direction(&key.to_lowercase()).filter(|_| key != key.to_lowercase()) {
-        return Ok((Command::Act(ActionAst::Run(dir, RunMode::Shift)), count));
-    }
-    if let Some(command) = early_command(key, answers, world) {
+    let listed = list_command(key, answers, world).map(Ok);
+    if let Some(command) = listed.or_else(|| early_command(key, answers, world)) {
         return Ok((command?, count));
     }
     let action = match key {
@@ -245,30 +241,44 @@ fn eats_here(answers: &[&str], world: &SimulationWorld) -> bool {
     }
 }
 
-/// `,`, with the letters of its menu if C showed one, which go by the classes' order
-/// (`sortloot`).
+/// `,`, with the letters of its menu if C showed one, or its menu left alone.
 // C: pickup.c query_objlist
 fn pick_up(answers: &[&str], world: &SimulationWorld) -> ActionAst {
-    let Some(letters) = answers.iter().find_map(|a| a.strip_prefix("pick ")) else {
-        return ActionAst::PickUp;
-    };
     let pile = world.arena.items_at_floor(world.hero_coord());
-    let mut rows: Vec<usize> = (0..pile.len()).collect();
-    let place = |&i: &usize| {
-        let class = world.arena.items[pile[i]].class;
-        DEF_INV_ORDER.iter().position(|d| *d == class)
+    let picks = match answers.iter().find_map(|a| a.strip_prefix("pick ")) {
+        Some(letters) => picked_of(world, &pile, letters),
+        // the chain is never listed
+        None if pile
+            .iter()
+            .filter(|id| Some(**id) != world.worn.uchain)
+            .count()
+            > 1 =>
+        {
+            Vec::new()
+        }
+        None => return ActionAst::PickUp,
     };
-    rows.sort_by_key(place);
-    // gold is `$` in the menu and takes no other letter
+    ActionAst::PickUpSome { picks }
+}
+
+/// The places in `ids` of what the `letters` of a menu of them name. Gold is `$` when it
+/// is the first and takes no other letter.
+// C: pickup.c query_objlist
+pub(super) fn picked_of(
+    world: &SimulationWorld,
+    ids: &[ItemId],
+    letters: &str,
+) -> Vec<(usize, u32)> {
     let mut others = 'a'..='z';
-    let picked = rows.into_iter().filter(|&i| {
-        let gold = world.arena.items[pile[i]].class == ItemClass::Coin;
+    let mut picks = Vec::new();
+    for id in listed_order(world, ids) {
+        let gold = world.arena.items[id].class == ItemClass::Coin;
         let letter = if gold { Some('$') } else { others.next() };
-        letter.is_some_and(|l| letters.contains(l))
-    });
-    ActionAst::PickUpSome {
-        picks: picked.map(|i| (i, 0)).collect(),
+        if letter.is_some_and(|l| letters.contains(l)) {
+            picks.extend(ids.iter().position(|i| *i == id).map(|i| (i, 0)));
+        }
     }
+    picks
 }
 
 /// The commands of `#` that ask for a direction.
@@ -392,6 +402,9 @@ pub(super) fn group_action(
         .filter(|g| !is_answer(g))
         .filter_map(|g| g.strip_prefix("key "))
         .collect();
+    if let Some(squares) = slain(group, world) {
+        return Ok((Command::WizKill(squares), 0));
+    }
     let mut answers: Vec<&str> = (group.iter())
         .filter(|g| is_answer(g))
         .map(String::as_str)

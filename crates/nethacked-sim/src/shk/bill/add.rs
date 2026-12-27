@@ -256,7 +256,7 @@ impl SimulationWorld {
             // remember the weight this glob had when it was added to bill
             self.arena.items[obj].obj.omid = Some(self.arena.items[obj].weight);
         }
-        let otyp = self.otyp(obj).map_or(0, |k| i32::from(k.obj_index().0));
+        let otyp = self.obj_idx(obj);
         let item = &mut self.arena.items[obj];
         let bp = BillX {
             bo_id: item.obj.o_id,
@@ -266,7 +266,9 @@ impl SimulationWorld {
         };
         item.obj.unpaid = true;
         self.eshk_mut(shkp).expect("a shopkeeper").bill.push(bp);
-        self.record_price_quote(otyp, price as u64, true);
+        if let Some(otyp) = otyp {
+            self.record_price_quote(otyp, price as u64, true);
+        }
     }
 
     /// C `add_to_billobjs(obj)`: the used-up `obj` stays on the bill, on

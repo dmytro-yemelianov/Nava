@@ -30,6 +30,9 @@ impl SimulationWorld {
         otmp.obj.owornmask = 0;
         otmp.obj.lamplit = false; // ditto; obj_split_light_source sets it again
         let otmp = self.arena.spawn_item(otmp);
+        if let Some(at) = self.carry.invent_chain.iter().position(|id| *id == obj) {
+            self.carry.invent_chain.insert(at + 1, otmp);
+        }
         self.arena.items[obj].quantity -= num;
         self.set_own_weight(obj);
         self.set_own_weight(otmp);

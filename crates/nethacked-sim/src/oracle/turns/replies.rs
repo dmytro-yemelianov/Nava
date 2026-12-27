@@ -2,7 +2,6 @@
 
 use nethacked_arena::ItemId;
 use nethacked_core::Reply;
-use nethacked_data::object_tables::DEF_INV_ORDER;
 use nethacked_types::Coord;
 
 use crate::question::{AskForm, Then};
@@ -138,19 +137,18 @@ fn items_reply<'a>(q: &ItemsQuestion, answers: &mut impl Iterator<Item = &'a Str
 }
 
 /// The rows of a menu whose letters, or words, C was given: none when it was left.
+/// Letters come in the order typed, as the recorder's driver gives them.
 fn picked_rows<'a>(rows: &[QuestionRow], answers: &mut impl Iterator<Item = &'a String>) -> Reply {
     let answer = answers.next().map_or("", String::as_str);
     let words = answer.strip_prefix("pickrow ");
-    let keys = answer.strip_prefix("pick ");
-    let keys = keys.map(counted_letters);
-    let picked = rows.iter().enumerate().filter_map(|(i, r)| {
-        let typed = keys
-            .as_ref()
-            .and_then(|k| k.iter().find(|k| k.0 == r.letter));
-        let named = words.is_some_and(|w| r.text.contains(w));
-        typed.map(|k| (i, k.1)).or_else(|| named.then_some((i, 0)))
-    });
-    Reply::Picks(picked.collect())
+    if let Some(keys) = answer.strip_prefix("pick ") {
+        let row = |key| rows.iter().position(|r| r.letter == key);
+        let typed = counted_letters(keys).into_iter();
+        return Reply::Picks(typed.filter_map(|(k, n)| Some((row(k)?, n))).collect());
+    }
+    let named = rows.iter().enumerate();
+    let named = named.filter(|(_, r)| words.is_some_and(|w| r.text.contains(w)));
+    Reply::Picks(named.map(|(i, _)| (i, 0)).collect())
 }
 
 /// The letters of a menu's `pick`, each with the count typed before it, 0 for none.
@@ -243,6 +241,13 @@ fn line_reply<'a>(answers: &mut impl Iterator<Item = &'a String>) -> Reply {
     typed.map_or(Reply::Quit, typed_line)
 }
 
+/// C's getlin, or its yn_function with a letter or a count.
+fn key_or_line<'a>(answers: &mut impl Iterator<Item = &'a String>) -> Reply {
+    let typed = answers.next();
+    let typed = typed.and_then(|a| a.strip_prefix("yn ").or(a.strip_prefix("line ")));
+    typed.map_or(Reply::Quit, typed_line)
+}
+
 /// The general question or a shop's offer.
 fn ask_or_sell_reply<'a>(
     q: &PendingQuestion,
@@ -270,14 +275,14 @@ fn sell_reply<'a>(answers: &mut impl Iterator<Item = &'a String>) -> Option<Repl
 fn ask_reply<'a>(form: &AskForm, answers: &mut impl Iterator<Item = &'a String>) -> Option<Reply> {
     match form {
         AskForm::YesNo | AskForm::YesNoQuit | AskForm::YesNoAllQuit => yes_no_quit(answers),
-        AskForm::Line => Some(line_reply(answers)),
+        AskForm::Line => Some(key_or_line(answers)),
         AskForm::Menu { rows, .. } => Some(picked_rows(rows, answers)),
     }
 }
 
 fn asks_ynq(q: &PendingQuestion) -> bool {
     match q {
-        PendingQuestion::Lock(_) | PendingQuestion::PayDamage(_) => true,
+        PendingQuestion::Lift(_) | PendingQuestion::Lock(_) | PendingQuestion::PayDamage(_) => true,
         PendingQuestion::Music(q) => q.stage != MusicStage::Tune,
         PendingQuestion::Magic(MagicQuestion { ask, .. }) => matches!(ask, MagicAsk::Offer { .. }),
         PendingQuestion::Untrap(q) => !matches!(q.stage, UntrapStage::Tool { .. }),
@@ -294,7 +299,13 @@ fn loot_reply<'a>(
     world: &SimulationWorld,
     answers: &mut impl Iterator<Item = &'a String>,
 ) -> Reply {
-    let mut picked = || answers.next().and_then(|a| a.strip_prefix("pick "));
+    let answer = answers.next().map_or("", String::as_str);
+    let words = answer.strip_prefix("pickrow ");
+    if let (Some(words), false) = (words, matches!(q.stage, LootStage::Step(_))) {
+        let row = q.rows.iter().position(|r| r.text.contains(words));
+        return row.map_or(Reply::Quit, |row| Reply::Picks(vec![(row, 0)]));
+    }
+    let mut keys = answer.strip_prefix("pick ");
     let mut rows: Vec<usize> = (0..q.rows.len()).collect();
     let mut letters: Vec<char> = q.rows.iter().map(|r| r.letter).collect();
     if let LootStage::Step(run) = &q.stage {
@@ -303,16 +314,22 @@ fn loot_reply<'a>(
             .iter()
             .map(|r| world.arena.items.get(r.item).map(|i| i.class))
             .collect();
-        if classes.iter().any(|c| *c != classes[0]) && picked() != Some("a") {
-            return Reply::Quit;
+        if classes.iter().any(|c| *c != classes[0]) {
+            // the class by its words; the letters behind it name the things
+            if keys != Some("a") && words.is_none() {
+                return Reply::Quit;
+            }
+            keys = answers.next().and_then(|a| a.strip_prefix("pick "));
         }
         if run.steps.first() == Some(&LootStep::Out) {
-            let place = |c| DEF_INV_ORDER.iter().position(|d| Some(*d) == c);
-            rows.sort_by_key(|&r| place(classes[r]));
+            let items: Vec<ItemId> = q.rows.iter().map(|r| r.item).collect();
+            let listed = super::list_keys::listed_order(world, &items);
+            let place = |r: &usize| listed.iter().position(|id| *id == items[*r]);
+            rows.sort_by_key(place);
             letters = ('a'..='z').take(rows.len()).collect();
         }
     }
-    let Some(keys) = picked() else {
+    let Some(keys) = keys else {
         return Reply::Quit;
     };
     let chosen = rows

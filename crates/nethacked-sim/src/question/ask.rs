@@ -9,9 +9,11 @@ use serde::{Deserialize, Serialize};
 
 use super::debug::DebugAsk;
 use super::{PendingQuestion, QuestionKind, QuestionRow, QuestionView};
+use crate::actions::DropRest;
 use crate::cmdq::Canned;
 use crate::end::{EndHow, Killer};
 use crate::events::GameEvent;
+use crate::menus::{MenuObj, Pick};
 use crate::world::{say, SimulationWorld};
 
 /// How the question is put.
@@ -43,10 +45,17 @@ pub enum Then {
     Options { names: Vec<String> },
     /// `O`: the new value of a compound option.
     OptionValue { name: String },
-    /// `D`: the menu of classes (P2).
-    DropClasses,
+    /// `D`: the menu of kinds, one row for each of `picks`.
+    DropClasses { picks: Vec<Pick> },
+    /// `D`: "Really autoselect All?" of the kinds picked, each with its count.
+    DropAuto { picks: Vec<(Pick, u32)> },
     /// `D`: the menu of things, one row for each of `items`.
-    DropThings { items: Vec<ItemId> },
+    DropThings { items: Vec<MenuObj> },
+    /// do.c `better_not_try_to_drop_that` of `obj`; `D` goes on with `drops`.
+    DropCorpse {
+        obj: ItemId,
+        drops: Option<DropRest>,
+    },
     /// The menu of what can be done with `obj` (I2).
     ItemActions { obj: ItemId },
     /// "More info?" about the encyclopedia's `name` (L1).
@@ -107,6 +116,21 @@ pub enum Said {
     All,
     Line(String),
     Picks(Vec<(usize, u32)>),
+}
+
+impl Said {
+    /// What the picks of a menu mean, each row one of `rows`, once each, with their
+    /// counts, in the order the window gives them. Nothing if it was closed.
+    // C: windows.c select_menu
+    pub(crate) fn picked<T: Copy>(self, rows: &[T]) -> Vec<(T, u32)> {
+        let Self::Picks(picks) = self else {
+            return Vec::new();
+        };
+        let mut seen = std::collections::BTreeSet::new();
+        let new = picks.into_iter().filter(|(row, _)| seen.insert(*row));
+        new.filter_map(|(row, count)| Some((*rows.get(row)?, count)))
+            .collect()
+    }
 }
 
 /// The state of [`PendingQuestion::Ask`].
@@ -173,6 +197,7 @@ impl SimulationWorld {
             return events;
         };
         let Some(answer) = said(&q.form, reply) else {
+            // C's getlin only shows its prompt again
             say(&mut events, &q.prompt);
             self.pending = Some(PendingQuestion::Ask(q));
             return events;
@@ -197,6 +222,11 @@ impl SimulationWorld {
             Then::Options { names } => self.option_picked(&names, said, events),
             Then::OptionValue { name } => self.option_typed(&name, said, events),
             Then::DropThings { items } => self.drop_picked(&items, said, events),
+            Then::DropClasses { picks } => self.drop_kinds_picked(&picks, said, events),
+            Then::DropAuto { picks } => self.drop_auto_answered(picks, said, events),
+            Then::DropCorpse { obj, drops } => {
+                self.drop_corpse_answered(obj, drops, said == Said::Yes, events);
+            }
             Then::GlovesOff { gloves, rest } => {
                 self.gloves_off_answered(gloves, rest, said == Said::Yes, events);
             }
@@ -204,8 +234,9 @@ impl SimulationWorld {
             Then::Explore => self.explore_mode_answered(said == Said::Yes, events),
             Then::Die { how, killer } => self.die_answered(how, killer, said == Said::Yes, events),
             Then::Debug(ask) => self.debug_answered(ask, said, events),
+            Then::ItemActions { obj } => self.item_deed_answered(obj, said, events),
             // each card gives its continuation here
-            Then::DropClasses | Then::ItemActions { .. } | Then::MoreInfo { .. } => {}
+            Then::MoreInfo { .. } => {}
         }
     }
 

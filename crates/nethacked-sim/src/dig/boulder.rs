@@ -1,7 +1,7 @@
 //! The hero who pushes a boulder (hack.c `moverock`), card D2: what stops
 //! her, and what she does instead. The push itself is in `push.rs`.
 
-use nethacked_arena::{ActorId, HowLost, ItemId, ItemLocation};
+use nethacked_arena::{ActorId, ItemId};
 use nethacked_core::energy::NORMAL_SPEED;
 use nethacked_data::mondata::{is_rider, noncorporeal, throws_rocks, verysmall};
 use nethacked_data::{ItemKindId as K, MonsterSpeciesId};
@@ -248,10 +248,10 @@ impl SimulationWorld {
         // into a free slot, or into the overflow slot unless she has one
         let canpickup = !self.sokoban_rules()
             && (self.inv_cnt(false) < INVLET_BASIC || self.carrying(K::BOULDER).is_none());
-        // not modelled: the option `pickup`, off (M8)
-        let pickup = false;
-        let willpickup =
-            canpickup && pickup && !self.move_ctx.nopick && self.autopick_testobj(p.obj, true);
+        let willpickup = canpickup
+            && self.options.autopickup
+            && !self.move_ctx.nopick
+            && self.autopick_testobj(p.obj, true);
         if let Some(steed) = self
             .steed_who_pushes()
             .filter(|_| self.unskilled_rider().is_some())
@@ -319,38 +319,6 @@ impl SimulationWorld {
         if let Some(cc) = self.enexto(at, &mdat) {
             self.rloc_to(mon, cc, events);
         }
-    }
-
-    /// C `autopick_testobj(otmp, calc_costly)`: whether autopickup takes
-    /// `obj`. C keeps `costly` between the calls of one autopickup; here
-    /// each asks.
-    // not modelled: the options `pickup_types`, empty, `pickup_thrown`,
-    // `pickup_stolen` and `nopick_dropped`, on (M8)
-    // C: pickup.c autopick_testobj
-    pub(crate) fn autopick_testobj(&mut self, obj: ItemId, calc_costly: bool) -> bool {
-        let costly = match self.arena.items[obj].location {
-            ItemLocation::Floor(at) => calc_costly && self.costly_spot(at),
-            _ => false,
-        };
-        let o = &self.arena.items[obj].obj;
-        // first check: reject if an unpaid item in a shop
-        if costly && !o.no_charge {
-            return false;
-        }
-        match o.how_lost {
-            HowLost::Thrown | HowLost::Stolen => true,
-            HowLost::Dropped | HowLost::Exploding => false,
-            HowLost::None => self.check_autopickup_exceptions(obj).unwrap_or(true),
-        }
-    }
-
-    /// C `check_autopickup_exceptions(obj)`: whether the exception that
-    /// matches `obj` grabs it; `None` when none does.
-    // not modelled: the option `autopickup_exception`, whose list is empty, so
-    // no `doname` to match (M8)
-    // C: pickup.c check_autopickup_exceptions
-    fn check_autopickup_exceptions(&self, _obj: ItemId) -> Option<bool> {
-        None
     }
 
     // C: hack.c moverock_core, throws_rocks(youmonst.data)

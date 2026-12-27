@@ -23,12 +23,15 @@ impl SimulationWorld {
             }
             ActionAst::Wipe => {
                 self.dowipe(events);
+                self.command_time(true);
             }
             ActionAst::ItemMenu(index) => {
                 if let Some(&obj) = self.invent().get(index) {
                     self.itemactions(obj, events);
                 }
             }
+            // `m` twice
+            ActionAst::Request(_) => self.do_reqmenu(events),
             ActionAst::LookAround => {
                 self.dolookaround(events);
             }

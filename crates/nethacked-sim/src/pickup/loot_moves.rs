@@ -9,7 +9,6 @@ use super::loot::Looted;
 use super::stash::Stashed;
 use super::Pickup;
 use crate::events::GameEvent;
-use crate::invent::SortLoot;
 use crate::question::{
     LiftQuestion, LootQuestion, LootRun, LootStage, LootStep, PendingQuestion, QuestionRow,
     SellQuestion, StashRest,
@@ -19,6 +18,10 @@ use crate::world::{say, SimulationWorld};
 
 /// A pick to put in: an object, or none for the hero's gold, and how many (0: all).
 type Pick = (Option<ItemId>, u32);
+
+/// The letters of the choices of a container's menu that `lootabc` changes, and those it shows.
+const LOOTCHARS: &str = "oibrs";
+const ABC_CHARS: &[u8; 5] = b"abcde";
 
 impl SimulationWorld {
     /// What the hero can put into `container`: her gold, then the rest of the
@@ -66,7 +69,7 @@ impl SimulationWorld {
         let the_box = self.thesimpleoname(obj);
         let rows = (choices.into_iter().filter(|c| c.0)).map(|(_, letter, row)| QuestionRow {
             item: obj,
-            letter,
+            letter: self.shown_loot_letter(letter),
             text: Messages::loot_row(row, &the_box, loc),
         });
         self.pending = Some(PendingQuestion::Loot(LootQuestion {
@@ -108,7 +111,7 @@ impl SimulationWorld {
             }
             LootStage::Do(run) => {
                 let key = match picks.as_deref() {
-                    Some([(row, _), ..]) => q.rows[*row].letter,
+                    Some([(row, _), ..]) => self.loot_letter_meant(q.rows[*row].letter),
                     Some([]) if !run.more.is_empty() => 'n',
                     _ => 'q',
                 };
@@ -117,6 +120,25 @@ impl SimulationWorld {
             LootStage::Step(run) => self.loot_step(run, picks, &mut events),
         }
         events
+    }
+
+    /// The letter the menu shows for the choice `c` (C `lootchars`, `abc_chars`).
+    // C: part of `in_or_out_menu` (pickup.c)
+    fn shown_loot_letter(&self, c: char) -> char {
+        match LOOTCHARS.find(c) {
+            Some(at) if self.options.lootabc => char::from(ABC_CHARS[at]),
+            _ => c,
+        }
+    }
+
+    /// The choice that the letter `shown` in the menu stands for.
+    // C: part of `in_or_out_menu` (pickup.c)
+    fn loot_letter_meant(&self, shown: char) -> char {
+        let abc = ABC_CHARS.iter().position(|c| char::from(*c) == shown);
+        match abc.filter(|_| self.options.lootabc) {
+            Some(at) => char::from(LOOTCHARS.as_bytes()[at]),
+            None => shown,
+        }
     }
 
     /// `use_container` with the choice `c` of its menu.
@@ -371,11 +393,14 @@ impl SimulationWorld {
         }
         let name = self.xname_observe(obj);
         say(events, &Messages::container_holds(&name, self.locale));
-        for item in self.sortloot(&inside, SortLoot::Loot) {
+        for item in self.sortloot(&inside, self.menu_sort(false)) {
             let name = self.doname_observe(item);
             let name = match self.is_unpaid(item) {
                 true => name,
-                false => self.doname_with_price(item),
+                false => {
+                    self.record_shown_price(item, true);
+                    self.doname_with_price(item)
+                }
             };
             say(events, &format!("  {name}"));
         }

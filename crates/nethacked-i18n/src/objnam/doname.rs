@@ -107,7 +107,6 @@ pub fn is_empty(o: &ObjView) -> bool {
 }
 
 /// The blessing C shows (objnam.c:1318-1348), `None` when it shows none.
-/// `flags.implicit_uncursed` is on, C's default: the engine has no option.
 pub fn shown_buc(o: &ObjView) -> Option<Buc> {
     let t = &o.typ;
     if !o.is_bknown() || t.class == ItemClass::Coin {
@@ -119,6 +118,9 @@ pub fn shown_buc(o: &ObjView) -> Option<Buc> {
     }
     if o.buc != Buc::Uncursed {
         return Some(o.buc);
+    }
+    if !o.implicit_uncursed {
+        return Some(Buc::Uncursed);
     }
     // an object whose charges or enchantment are shown is wholly known, so
     // one without "blessed" or "cursed" must be uncursed
@@ -393,7 +395,7 @@ fn worn_suffix(o: &ObjView) -> String {
 // C: objnam.c doname_base
 pub(super) fn unpaid_suffix(o: &ObjView, locale: Locale) -> String {
     let Some((own, price, unit)) = &o.unpaid else {
-        return String::new();
+        return o.price_quote.clone();
     };
     // separately formatted suffix avoids need for ConcatF3()
     let pricebuf = format!("{price} {unit}");

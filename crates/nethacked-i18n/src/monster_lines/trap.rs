@@ -381,7 +381,13 @@ impl Messages {
                 let how = ICETYP.iter().find(|i| i.0 == ice).map(|i| i.1);
                 frozen_uk(how, &liquid, Case::Nominative)
             }
-            (_, None) => ice.into(),
+            (Locale::En, None) => ice.into(),
+            (Locale::Uk, None) => {
+                let how = ICETYP
+                    .iter()
+                    .find_map(|i| i.1.strip_suffix("ому").filter(|_| i.0 == ice));
+                how.map_or("лід".into(), |stem| format!("{stem}ий лід"))
+            }
         }
     }
 

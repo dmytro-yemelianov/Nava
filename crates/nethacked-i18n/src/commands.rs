@@ -3,6 +3,7 @@
 //! the blind look.
 
 mod directions;
+mod ground;
 mod menus;
 mod underfoot;
 mod welcome;
@@ -454,14 +455,6 @@ impl Messages {
         match locale {
             Locale::En => format!("You feel here {object}."),
             Locale::Uk => format!("Ви намацуєте тут: {object}."),
-        }
-    }
-
-    /// C `look_here`, blind, window title for several objects.
-    pub fn things_you_feel_here(locale: Locale) -> &'static str {
-        match locale {
-            Locale::En => "Things that you feel here:",
-            Locale::Uk => "Ось що ви тут намацуєте:",
         }
     }
 

@@ -24,6 +24,7 @@ use nethacked_core::{ActionAst, Reply};
 use serde::{Deserialize, Serialize};
 
 use crate::events::GameEvent;
+use crate::pickup::AutoRun;
 use crate::world::SimulationWorld;
 
 mod annotate;
@@ -74,6 +75,7 @@ pub use charge::ChargeQuestion;
 pub(crate) use charge::CHARGE;
 pub use climb::ClimbQuestion;
 pub use debug::DebugAsk;
+pub(crate) use direction::way_of;
 pub use direction::{Aim, DirectionQuestion};
 pub use feature::{FeatureAsked, FeatureQuestion};
 pub(crate) use getobj::{Chosen, Getobj};
@@ -88,6 +90,7 @@ pub use loot::{LootQuestion, LootRun, LootStage, LootStep, StashRest};
 pub use magic::{BrowseView, MagicAsk, MagicQuestion};
 pub use monster::{MonsterQuestion, MonsterStage, Resume, Seduction, Undress};
 pub use music::{MusicQuestion, MusicStage};
+pub(crate) use options::row_letter;
 pub use pages::{PagesAsk, PagesQuestion};
 pub use pay::PayQuestion;
 pub(crate) use pay::{BillStatus, SortBillItem};
@@ -283,6 +286,10 @@ impl SimulationWorld {
         | Some(PendingQuestion::PayDamage(PayDamageQuestion { spent, .. }))
         | Some(PendingQuestion::Pay(PayQuestion { spent, .. }))
         | Some(PendingQuestion::Priest(PriestQuestion { spent, .. }))
+        | Some(PendingQuestion::Lift(LiftQuestion {
+            auto: Some(AutoRun { spent, .. }),
+            ..
+        }))
         | Some(PendingQuestion::Position(PositionQuestion { spent, .. }))
         | Some(PendingQuestion::Teleport(TeleportQuestion { spent, .. }))
         | Some(PendingQuestion::Lock(LockQuestion { spent, .. }))

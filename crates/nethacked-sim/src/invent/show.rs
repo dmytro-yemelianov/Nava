@@ -4,7 +4,6 @@
 //! stack in both. The in-use list is the agent's.
 
 use nethacked_arena::ItemId;
-use nethacked_data::object_tables::DEF_INV_ORDER;
 use nethacked_data::{ItemKindId as K, NO_COLOR};
 use nethacked_i18n::{InUse, Messages};
 use nethacked_types::ItemClass;
@@ -82,8 +81,8 @@ impl SimulationWorld {
     /// she looks; [`Self::display_pickinv_observe`] also stores that she did.
     ///
     /// Not modelled: the permanent inventory window, the wizard's `^I` list,
-    /// the options `force_invmenu` (its "(list everything)" row), `sortloot`,
-    /// `sortpack`, `fixinv` and `menu_head_objsym`, the in-use list (the
+    /// the options `force_invmenu` (its "(list everything)" row) and
+    /// `menu_head_objsym`, the in-use list (the
     /// agent's `see_worn`), and a hallucinated glyph (the display RNG).
     // not modelled: the wizard's `^I` list, its `identify` and
     // `identify_pack` (M8)
@@ -115,8 +114,10 @@ impl SimulationWorld {
     fn pickinv_menu(&self, lets: Option<&str>, xtra_choice: Option<&str>) -> Vec<InvRow> {
         let mut rows = Vec::new();
         if let Some(txt) = xtra_choice {
-            let heading = Messages::in_use_heading(InUse::Miscellaneous, self.locale);
-            rows.push(InvRow::Heading(heading.into()));
+            if self.options.sortpack {
+                let heading = Messages::in_use_heading(InUse::Miscellaneous, self.locale);
+                rows.push(InvRow::Heading(heading.into()));
+            }
             rows.push(InvRow::Item {
                 id: None,
                 letter: HANDS_SYM,
@@ -126,15 +127,24 @@ impl SimulationWorld {
         }
         let mut invent = self.invent();
         invent.retain(|otmp| lets.is_none_or(|lets| lets.contains(self.inv_letter(*otmp))));
-        self.sort_by_invlet(&mut invent);
+        let invent = self.loot_order(&invent, self.pickinv_sort());
         let shown = Shown {
             purse: lets.is_none_or(|lets| lets.contains(GOLD_SYM)),
             // sortloot classifies, and so observes, a pack of two or more
             observed: self.listed() > 1 && self.observes(),
         };
-        let classes = DEF_INV_ORDER.iter().copied().chain([ItemClass::Venom]);
-        self.rows_by_class(&invent, shown, classes, &mut rows);
+        self.rows_by_class(&invent, shown, Some(ItemClass::Venom), &mut rows);
         rows
+    }
+
+    /// The order of the pack's list: by letter, or as loot with the option
+    /// `sortloot:full`.
+    // C: part of `display_pickinv` (invent.c)
+    fn pickinv_sort(&self) -> SortLoot {
+        match self.options.sortloot {
+            'f' => SortLoot::Loot,
+            _ => SortLoot::Invlet,
+        }
     }
 
     /// [`Self::display_pickinv`] with what C does to the objects: sorting a
@@ -145,6 +155,7 @@ impl SimulationWorld {
         lets: Option<&str>,
         xtra_choice: Option<&str>,
     ) -> InvView {
+        self.reassign_loose();
         let mut view = self.display_pickinv(lets, xtra_choice);
         match &mut view {
             InvView::Empty(_) => {}
@@ -156,7 +167,7 @@ impl SimulationWorld {
             InvView::Menu(rows) => {
                 if self.listed() > 1 {
                     let pack = self.invent();
-                    let _ = self.sortloot(&pack, SortLoot::Invlet);
+                    let _ = self.sortloot(&pack, self.pickinv_sort());
                 }
                 self.observe_rows(rows);
                 self.price_rows(rows);
@@ -202,7 +213,7 @@ impl SimulationWorld {
             purse: avoid != Some(GOLD_SYM),
             observed: false,
         };
-        self.rows_by_class(&invent, shown, DEF_INV_ORDER.iter().copied(), &mut rows);
+        self.rows_by_class(&invent, shown, None, &mut rows);
         rows
     }
 
@@ -212,7 +223,17 @@ impl SimulationWorld {
         for row in rows {
             if let InvRow::Item { id: Some(id), .. } = row {
                 self.observe_for_name(*id);
+                self.record_shown_price(*id, false);
+                self.look_at_tin(*id);
             }
+        }
+    }
+
+    /// The name of a tin whose making is not settled (an empty one) draws one.
+    // C: objnam.c xname_flags; eat.c tin_details
+    pub(super) fn look_at_tin(&mut self, id: ItemId) {
+        if self.otyp(id) == Some(K::TIN) && self.arena.items[id].obj.known {
+            self.tin_variety(id, true);
         }
     }
 
@@ -239,17 +260,22 @@ impl SimulationWorld {
         self.purse_name().map(row)
     }
 
-    /// Adds a heading and the objects of `ids`, in their order, for each of
-    /// `classes` that has any. C takes an object's glyph before `doname`
-    /// observes it.
+    /// Adds a heading and the objects of `ids`, in their order, for each class
+    /// that has any, `last` after those of the pack's order; without the
+    /// option `sortpack` all of them in one list.
     fn rows_by_class(
         &self,
         ids: &[ItemId],
         shown: Shown,
-        classes: impl Iterator<Item = ItemClass>,
+        last: Option<ItemClass>,
         rows: &mut Vec<InvRow>,
     ) {
-        for class in classes {
+        if !self.options.sortpack {
+            rows.extend(shown.purse.then(|| self.purse_row()).flatten());
+            rows.extend(ids.iter().map(|&id| self.item_row(id, shown)));
+            return;
+        }
+        for class in self.inv_order().into_iter().chain(last) {
             let of_class = |id: &&ItemId| self.arena.items[**id].class == class;
             let mut of_class = ids.iter().filter(of_class).peekable();
             let gold = shown.purse && class == ItemClass::Coin;
@@ -259,16 +285,20 @@ impl SimulationWorld {
                 rows.push(InvRow::Heading(heading));
             }
             rows.extend(gold);
-            rows.extend(of_class.map(|&id| {
-                let item = &self.arena.items[id];
-                let dknown = shown.observed || item.obj.dknown;
-                InvRow::Item {
-                    id: Some(id),
-                    letter: self.inv_letter(id),
-                    text: self.doname(id),
-                    color: self.obj_to_glyph(item, dknown).1,
-                }
-            }));
+            rows.extend(of_class.map(|&id| self.item_row(id, shown)));
+        }
+    }
+
+    /// The row of a carried object. C takes its glyph before `doname` observes
+    /// it.
+    fn item_row(&self, id: ItemId, shown: Shown) -> InvRow {
+        let item = &self.arena.items[id];
+        let dknown = shown.observed || item.obj.dknown;
+        InvRow::Item {
+            id: Some(id),
+            letter: self.inv_letter(id),
+            text: self.doname(id),
+            color: self.obj_to_glyph(item, dknown).1,
         }
     }
 }

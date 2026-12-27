@@ -2,6 +2,7 @@
 //! letter an object shows.
 
 use nethacked_arena::ItemId;
+use nethacked_core::ActionAst;
 use nethacked_types::ItemClass;
 
 use crate::world::SimulationWorld;
@@ -32,10 +33,26 @@ fn index(letter: char) -> Option<usize> {
 }
 
 impl SimulationWorld {
+    /// The letter that the hero reads on `id`. With the option `fixinv` off
+    /// C letters the pack anew before it shows a letter (`obj_to_let`,
+    /// `display_pickinv`, `getobj`), so it is the one of its place.
+    // C: invent.c obj_to_let
+    pub fn inv_letter(&self, id: ItemId) -> char {
+        let coin = |id: &ItemId| self.arena.items[*id].class == ItemClass::Coin;
+        if self.options.fixinv || !self.arena.items.contains_key(id) || coin(&id) {
+            return self.kept_letter(id);
+        }
+        let pack = self.invent().into_iter().filter(|id| !coin(id));
+        match pack.into_iter().position(|carried| carried == id) {
+            Some(place) => letter(place),
+            None => self.kept_letter(id),
+        }
+    }
+
     /// C `obj->invlet`: the letter of `id`, or, while the object has none, the
     /// letter of its position in [`Self::invent`] (`#` when it is not carried
     /// or past the 52 letters).
-    pub fn inv_letter(&self, id: ItemId) -> char {
+    pub(super) fn kept_letter(&self, id: ItemId) -> char {
         match self.arena.items.get(id).map(|item| item.obj.invlet) {
             Some(letter) if letter != '\0' => letter,
             _ => self
@@ -44,6 +61,66 @@ impl SimulationWorld {
                 .position(|carried| *carried == id)
                 .map_or(NOINVSYM, letter),
         }
+    }
+
+    /// `if (!flags.invlet_constant) reassign();`: with the option `fixinv`
+    /// off, gold goes to the head of the pack as `$` and the rest take the
+    /// letters in their order.
+    // C: invent.c reassign
+    pub fn reassign_loose(&mut self) {
+        if self.options.fixinv {
+            return;
+        }
+        let mut chain = self.invent();
+        let coin = |id: &ItemId| self.arena.items[*id].class == ItemClass::Coin;
+        let gold = chain.iter().position(coin).map(|at| chain.remove(at));
+        for (i, id) in chain.iter().enumerate() {
+            self.arena.items[*id].obj.invlet = letter(i);
+        }
+        self.lastinvnr = chain.len().min(INVLET_BASIC - 1) as u8;
+        if let Some(gold) = gold {
+            self.arena.items[gold].obj.invlet = GOLD_SYM;
+            chain.insert(0, gold);
+        }
+        self.carry.invent_chain = chain;
+    }
+
+    /// [`Self::reassign_loose`] before a command that asks for an object of the pack:
+    /// `action` names the answer.
+    // C: part of `getobj` (invent.c)
+    pub(crate) fn reassign_for(&mut self, action: &ActionAst) {
+        use ActionAst as A;
+        let asks = match action {
+            A::Quaff(item) => item.is_some(),
+            A::Drop(_) | A::DropCount { .. } | A::Throw { .. } | A::FireRefill { .. } => true,
+            A::Wield(_) | A::WieldHands | A::WieldCount { .. } => true,
+            A::Quiver(_) | A::QuiverEmpty | A::QuiverCount { .. } => true,
+            A::Wear(_) | A::PutOn { .. } | A::Remove(_) | A::TakeOff(_) => true,
+            A::Eat(_) | A::Read(_) | A::Apply(_) | A::Rub(_) | A::Dip { .. } => true,
+            A::ZapSelectedWand { .. } | A::BreakWand(_) | A::EngraveWith { .. } => true,
+            A::Invoke(_) | A::Sacrifice(_) => true,
+            A::NameItem { .. } | A::CallType { .. } => true,
+            _ => false,
+        };
+        if asks {
+            self.reassign_loose();
+        }
+    }
+
+    /// Where the new object `obj` of the pack stands: by its letter, or at the
+    /// end with the option `fixinv` off.
+    // C: part of `addinv_core0` (invent.c)
+    pub(super) fn chain_new(&mut self, obj: ItemId) {
+        self.carry.invent_chain.retain(|id| *id != obj);
+        let mut chain = match self.options.fixinv {
+            true => Vec::new(), // reorder_invent
+            false => self.invent(),
+        };
+        if !self.options.fixinv {
+            chain.retain(|id| *id != obj);
+            chain.push(obj);
+        }
+        self.carry.invent_chain = chain;
     }
 
     /// Gives `otmp` its letter: its old one while no other carried object has
@@ -58,7 +135,7 @@ impl SimulationWorld {
         }
         let mut inuse = [false; INVLET_BASIC];
         for obj in self.invent().into_iter().filter(|obj| *obj != otmp) {
-            let i = self.inv_letter(obj);
+            let i = self.kept_letter(obj);
             if let Some(i) = index(i) {
                 inuse[i] = true;
             }

@@ -11,7 +11,6 @@ use nethacked_i18n::{grammar, objnam, Fixture, LiftFrom, Messages};
 use nethacked_types::{DoorState, ItemClass, Locale, Tile};
 
 use crate::events::GameEvent;
-use crate::invent::hold::PICKUP_BURDEN;
 use crate::invent::letters::INVLET_BASIC;
 use crate::trap::parts::Part;
 use crate::world::{say, SimulationWorld};
@@ -349,12 +348,20 @@ impl SimulationWorld {
         self.ask_to_lift(obj, container.is_some(), load, telekinesis)
     }
 
+    /// C `flags.pickup_burden`: past this load, or her own, she is asked.
+    pub(crate) fn pickup_burden(&self) -> EncumbranceTier {
+        use EncumbranceTier::*;
+        let tiers = [Unencumbered, Burdened, Stressed, Strained, Overtaxed];
+        let at = usize::from(self.options.pickup_burden);
+        tiers.get(at).copied().unwrap_or(Overloaded)
+    }
+
     /// `lift_object`'s question, when the load would pass both the hero's
     /// encumbrance and `pickup_burden`.
     // C: pickup.c lift_object
     fn ask_to_lift(&mut self, obj: ItemId, removing: bool, load: Load, telekinesis: bool) -> Lift {
         let count = load.count;
-        let prev_encumbr = self.hero_encumbrance().max(PICKUP_BURDEN);
+        let prev_encumbr = self.hero_encumbrance().max(self.pickup_burden());
         let next_encumbr = self.calc_capacity(load.after - load.before);
         if next_encumbr <= prev_encumbr {
             return Lift::Take(count);

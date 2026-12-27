@@ -8,7 +8,7 @@ use super::{AskForm, QuestionKind, QuestionView, Then, QBUFSZ};
 use crate::events::GameEvent;
 use crate::naming::mungspaces;
 use crate::options::PARANOID_CONFIRM;
-use crate::world::{say, SimulationWorld};
+use crate::world::SimulationWorld;
 
 /// A question put as `paranoid_ynq` puts it.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -144,11 +144,10 @@ impl SimulationWorld {
             Reply::Quit => Some("\u{1b}".to_string()),
             _ => None,
         };
+        // C's getlin only shows its prompt again
         line.and_then(|line| word.typed(&line)).ok_or_else(|| {
-            let mut events = Vec::new();
-            say(&mut events, &word.prompt);
             self.move_ctx.word = Some(word);
-            events
+            Vec::new()
         })
     }
 }

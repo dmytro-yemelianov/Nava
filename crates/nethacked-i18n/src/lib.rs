@@ -20,11 +20,13 @@ mod hero;
 mod identifying;
 pub mod imagined;
 mod invent;
+mod item_deeds; // the menu of what to do with an object (M8b I2)
 mod monmove;
 pub mod monnam;
 mod monster_lines;
 mod moon;
 pub mod naming;
+mod pack_lines; // `$`, `#wipe`, belongings, the prefix `m` (M8b I2)
 pub use naming::NameWhat;
 pub use religion::glow::{AltarWater, GlowingRing, HeroGlow};
 pub use religion::offering::{OfferLine, Rite, Turning};
@@ -39,6 +41,7 @@ mod status;
 mod weapon_prompts;
 mod weapons;
 mod wish;
+pub mod words;
 mod worn_menus;
 
 pub use counts::{currency, hallucinated_currency, CURRENCIES};
@@ -71,6 +74,7 @@ pub use hero::{CantHide, GazeLine, HeroFound, Hiding, PowerLine}; // #monster
 pub use identifying::{GemGift, Reappears};
 pub use imagined::Imagined;
 pub use invent::Adjusted;
+pub use item_deeds::{ApplyTo, ItemDeed, ReadWhat, Which, WornKind};
 pub use monster_lines::MirrorSelf; // the mirror (M7a W1)
 pub use monster_lines::Wail; // what a hero near her death is told (M7c Y3)
 pub use monster_lines::{next_boulder, BarSound, BoulderPlug, GateStr, Muffled, PastBoulder};
@@ -888,35 +892,11 @@ impl Messages {
         }
     }
 
-    /// C `look_here` window title for several objects.
-    pub fn things_that_are_here(locale: Locale) -> &'static str {
-        match locale {
-            Locale::En => "Things that are here:",
-            Locale::Uk => "Тут лежать такі речі:",
-        }
-    }
-
     /// C `look_here` with no objects.
     pub fn no_objects_here(locale: Locale) -> &'static str {
         match locale {
             Locale::En => "You see no objects here.",
             Locale::Uk => "Ви не бачите тут жодних речей.",
-        }
-    }
-
-    /// C `look_here` once the pile reaches `pile_limit`: "There are %s%s objects here."
-    pub fn objects_here(count: usize, locale: Locale) -> &'static str {
-        match (locale, count) {
-            (Locale::En, 0 | 1) => "There is an object here.",
-            (Locale::En, 2) => "There are two objects here.",
-            (Locale::En, 3 | 4) => "There are a few objects here.",
-            (Locale::En, 5..=9) => "There are several objects here.",
-            (Locale::En, _) => "There are many objects here.",
-            (Locale::Uk, 0 | 1) => "Тут лежить один предмет.",
-            (Locale::Uk, 2) => "Тут лежать два предмети.",
-            (Locale::Uk, 3 | 4) => "Тут лежить кілька предметів.",
-            (Locale::Uk, 5..=9) => "Тут лежить чимало предметів.",
-            (Locale::Uk, _) => "Тут лежить безліч предметів.",
         }
     }
 

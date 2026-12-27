@@ -110,6 +110,8 @@ impl SimulationWorld {
         quan: u32,
     ) -> String {
         self.observe_for_name(id);
+        self.record_shown_price(id, false);
+        self.reassign_loose();
         let letter = self.inv_letter(id);
         let mut view = self.obj_view(id);
         let total = view.quan;

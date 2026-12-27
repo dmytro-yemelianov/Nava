@@ -147,7 +147,7 @@ impl SimulationWorld {
     /// C `do_takeoff()`: the item in `takeoff.what` comes off unless cursed;
     /// the armor or accessory, for `off_msg`.
     // C: do_wear.c do_takeoff
-    fn do_takeoff(&mut self, events: &mut Vec<GameEvent>) -> Option<ItemId> {
+    pub(crate) fn do_takeoff(&mut self, events: &mut Vec<GameEvent>) -> Option<ItemId> {
         let was_twoweap = self.worn.twoweap;
         self.worn.takeoff.mask |= I_SPECIAL;
         let what = WornMask(self.worn.takeoff.what);

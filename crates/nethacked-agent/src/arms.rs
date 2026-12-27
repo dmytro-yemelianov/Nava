@@ -5,6 +5,7 @@
 // Every error is an Ask or a Refused reply, never the large Done.
 #![allow(clippy::result_large_err)]
 
+use nethacked_arena::ItemId;
 use nethacked_core::engraving::EngravingMedium;
 use nethacked_data::{ItemKindId as K, WornMask};
 use nethacked_i18n::{Locale, Messages};
@@ -46,13 +47,21 @@ fn nothing() -> Arm {
     Ok(Plan::Show(Vec::new()))
 }
 
+/// The menu of what can be done with a carried `id`.
+// C: invent.c dispinv_with_action; iactions.c itemactions
+fn item_menu(w: &SimulationWorld, id: ItemId) -> Arm {
+    match carried_ids(w).iter().position(|o| *o == id) {
+        Some(index) => Ok(Plan::Act(ActionAst::ItemMenu(index))),
+        None => nothing(),
+    }
+}
+
 /// The commands of options and help, which ask nothing here.
 fn menu_command(cmd: &Command) -> Option<ActionAst> {
     Some(match *cmd {
         Command::Options => ActionAst::Options,
         Command::Autopickup => ActionAst::TogglePickup,
         Command::Droptype => ActionAst::DropTypes,
-        Command::Showgold => ActionAst::ShowGold,
         Command::Wipe => ActionAst::Wipe,
         Command::Lookaround => ActionAst::LookAround,
         Command::Help => ActionAst::Help,

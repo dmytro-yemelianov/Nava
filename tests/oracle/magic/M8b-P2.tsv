@@ -1,38 +1,38 @@
-p2-all	stub doddrop	0
-p2-altar	stub doddrop	0
-p2-autoall	stub doddrop	0
-p2-autoall-alone	stub doddrop	0
-p2-autoall-hint-once	stub doddrop	0
-p2-buc	stub doddrop	0
-p2-class	stub doddrop	0
+p2-all	whole	3
+p2-altar	whole	1
+p2-autoall	whole	1
+p2-autoall-alone	whole	1
+p2-autoall-hint-once	whole	2
+p2-buc	whole	3
+p2-class	whole	1
 p2-corpse-gloves	whole	2
-p2-corpse-no	differs Draw	0
-p2-corpse-words	differs Draw	0
+p2-corpse-no	whole	2
+p2-corpse-words	whole	2
 p2-corpse-yes	whole	2
-p2-count	stub doddrop	0
-p2-gold	stub doddrop	0
-p2-justpicked-count	stub doddrop	2
-p2-justpicked-one	stub doddrop	2
-p2-justpicked-two	differs Message	1
-p2-leash	stub doddrop	0
-p2-levitating	stub doddrop	1
-p2-loadstone	stub doddrop	0
+p2-count	whole	2
+p2-gold	whole	1
+p2-justpicked-count	whole	3
+p2-justpicked-one	whole	3
+p2-justpicked-two	whole	4
+p2-leash	whole	1
+p2-levitating	whole	2
+p2-loadstone	whole	2
 p2-none	whole	3
-p2-nothing	stub doddrop	0
+p2-nothing	whole	1
 p2-paranoid-class-no	whole	2
-p2-paranoid-no	stub doddrop	0
-p2-paranoid-quit	stub doddrop	1
-p2-paranoid-words	stub doddrop	2
-p2-paranoid-yes	stub doddrop	0
-p2-saddle	stub doddrop	0
-p2-shop-a	stub doddrop	5
-p2-shop-gold	stub doddrop	5
-p2-shop-q	stub doddrop	5
-p2-shop-sell	stub doddrop	5
-p2-shop-unpaid	stub doddrop	6
-p2-single-category	stub doddrop	0
-p2-sink	stub doddrop	0
-p2-terse	stub doddrop	0
-p2-unknown	stub doddrop	0
-p2-welded	stub doddrop	1
-p2-worn	stub doddrop	1
+p2-paranoid-no	whole	1
+p2-paranoid-quit	whole	1
+p2-paranoid-words	whole	3
+p2-paranoid-yes	whole	1
+p2-saddle	whole	1
+p2-shop-a	whole	6
+p2-shop-gold	whole	7
+p2-shop-q	whole	6
+p2-shop-sell	whole	8
+p2-shop-unpaid	whole	7
+p2-single-category	whole	1
+p2-sink	whole	1
+p2-terse	whole	2
+p2-unknown	whole	1
+p2-welded	whole	3
+p2-worn	whole	2

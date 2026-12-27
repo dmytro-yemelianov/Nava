@@ -110,6 +110,11 @@ pub struct CarryOver {
     /// C `svc.context.jingle`: the last improvised tune.
     #[serde(default, skip_serializing_if = "String::is_empty")]
     pub jingle: String,
+    /// C `gi.invent` while its order is not that of the letters: with the
+    /// option `fixinv` off a new object goes to the end. Empty: by letter.
+    /// Ids of objects that left the pack may stay in it.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub(crate) invent_chain: Vec<nethacked_arena::ItemId>,
 }
 
 impl CarryOver {

@@ -8,7 +8,6 @@ use nethacked_i18n::Messages;
 use nethacked_types::Locale;
 
 use crate::events::GameEvent;
-use crate::invent::SortLoot;
 use crate::question::QBUFSZ;
 use crate::world::{say, SimulationWorld};
 
@@ -43,9 +42,10 @@ impl SimulationWorld {
         if minvent.is_empty() {
             let who = noit_monnam_cap(&self.monster_view(mtmp), self.locale);
             let line = Messages::is_not_carrying(&who, self.engulfing_u(mtmp), self.locale);
-            say(events, &line);
+            return say(events, &line);
         }
         self.probe_objchain(&minvent);
+        self.display_minventory(mtmp, events);
     }
 
     /// C `display_cinventory(obj)`: what is in the container, its window as
@@ -63,7 +63,9 @@ impl SimulationWorld {
         if inside.is_empty() {
             say(events, Messages::contents_empty(loc));
         }
-        for item in self.sortloot(&inside, SortLoot::Loot) {
+        let mut inside = self.sortloot(&inside, self.menu_sort(false));
+        self.group_by_class(&mut inside);
+        for item in inside {
             let name = self.doname_observe(item);
             say(events, &name);
         }

@@ -65,6 +65,7 @@ pub mod cmdq;
 pub mod fruit;
 pub mod history;
 pub mod insight;
+pub mod menus;
 pub mod mgear;
 mod mhitm;
 pub mod mhitm_ad;
@@ -95,6 +96,7 @@ pub mod options;
 #[cfg(feature = "oracle")]
 pub mod oracle;
 mod overview;
+pub use overview::OverviewRow;
 mod pager;
 pub mod peace;
 mod pets;
@@ -125,6 +127,7 @@ pub mod gods;
 mod lights;
 mod lock;
 mod region;
+mod reqmenu; // the prefix `m` (M8b I2)
 mod shknam;
 pub mod sight;
 mod sit;
@@ -170,7 +173,7 @@ pub use character_choice::{CharacterChoice, ChoiceAsk, ChoiceQuestion};
 pub use discoveries::{DiscoClass, DiscoLine};
 pub use end::{EndHow, EndState, GameEnd, Killer};
 pub use events::{Flown, GameEvent};
-pub use invent::here::PILE_LIMIT;
+pub use invent::here::LookHere;
 pub use invent::{
     compactify, invletter_value, AdjustSlot, InvRow, InvView, SortLoot, SplitAmount, INVLET_BASIC,
 };

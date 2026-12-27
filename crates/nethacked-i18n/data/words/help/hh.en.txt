@@ -1,0 +1,113 @@
+Move commands:
+ y k u        yuhjklbn:  go one step in the specified direction
+  \|/         YUHJKLBN:  go in that direction until you hit a wall
+ h-.-l                   or run into something
+  /|\         g<dir>:    run until something interesting is seen
+ b j n        G<dir>:    same, but a branching corridor isn't interesting
+  < up        m<dir>:    move without picking up objects or fighting
+  > down      F<dir>:    fight even if you don't sense a monster
+
+General commands:
+?      help         display one of several informative texts
+#quit  quit         end the game without saving
+S      save         save the game, to be continued later
+O      options      set options
+/      whatis       tell what a map symbol represents
+&      whatdoes     describe the command a keystroke invokes
+\      known        show what has been discovered
+`      knownclass   show discoveries for one class of objects
+v      chronicle    list the important events
+V      versionshort show the version
+^A     repeat       redo the previous command
+^P     prevmsg      repeat earlier messages
+#      (extended)   enter a command by its name
+
+Control characters are written as '^' and a letter: hold Ctrl and type the
+letter.  M- stands for the Meta (Alt) key held with the letter.
+
+Game commands:
+^D     kick         kick a door or something else
+^O     overview     show what you know of the visited levels
+^T     teleport     teleport, if you can
+^X     attributes   show your attributes
+a      apply        apply or use a tool (pick-axe, key, camera...)
+A      takeoffall   take off, remove and unwield several things
+c      close        close a door
+C      call         name a monster, an object, or a type of object
+d      drop         drop an object;  d7a drops seven of object 'a'
+D      droptype     drop several things at once
+e      eat          eat something
+E      engrave      write in the dust on the floor  (E- uses your fingers)
+f      fire         fire ammunition from the quiver
+F      fight        followed by a direction, fight a monster
+i      inventory    list what you are carrying
+I      inventtype   list some of what you are carrying
+o      open         open a door
+p      pay          pay your bill in a shop
+P      puton        put on an accessory (ring, amulet...)
+q      quaff        drink something
+Q      quiver       select ammunition for the quiver
+r      read         read a scroll or spellbook
+R      remove       remove an accessory
+s      search       search for secret doors, traps and monsters
+t      throw        throw or shoot something
+T      takeoff      take off armor
+w      wield        wield a weapon  (w- uses your bare hands)
+W      wear         wear armor
+x      swap         swap your wielded and secondary weapons
+X      twoweapon    toggle two-weapon combat
+z      zap          zap a wand
+Z      cast         cast a spell
+<      up           go up the stairs
+>      down         go down the stairs
+^      showtrap     identify a trap you found earlier
+)      seeweapon    show the weapon you are wielding
+[      seearmor     show the armor you are wearing
+=      seerings     show the rings you are wearing
+"      seeamulet    show the amulet you are wearing
+(      seetools     show the tools you are using
+*      seeall       show all of your equipment
+$      showgold     count your gold
++      showspells   list the spells you know
+_      travel       travel to a point on the map
+^_     retravel     go on to the previous destination
+.      wait         rest a moment
+,      pickup       pick things up
+@      autopickup   turn automatic pickup on or off
+:      look         look at what is here
+;      glance       look at what is somewhere else on the map
+m      reqmenu      prefix that asks a command for its menu or its care
+
+Extended commands with the Meta key:
+M-a    adjust       change inventory letters
+M-A    annotate     add a note to the current dungeon level
+M-c    chat         talk to someone
+M-C    conduct      list your voluntary challenges
+M-d    dip          dip an object into something
+M-e    enhance      show weapon and spell skills, and improve them
+M-f    force        force a lock
+M-g    genocided    list genocided and extinct monsters
+M-i    invoke       invoke the special powers of an object
+M-j    jump         jump to another place
+M-l    loot         loot a box on the floor
+M-m    monster      use your monster form's special ability
+M-n    name         name a monster, an object, or a type of object
+M-o    offer        offer a sacrifice to the gods
+M-p    pray         pray to the gods for help
+M-r    rub          rub a lamp or a stone
+M-R    ride         mount or dismount a saddled steed
+M-s    sit          sit down
+M-t    turn         turn undead
+M-T    tip          empty a container
+M-u    untrap       disarm a trap
+M-V    vanquished   list the vanquished monsters
+M-w    wipe         wipe your face
+
+Commands entered by name:
+#herecmdmenu    menu of what can be done on your square
+#therecmdmenu   menu of what can be done on a square beside you
+#lookaround     describe what is around you
+#history        show the history of the game
+#terrain        show the map without monsters and objects
+
+A number before a command repeats it that many times, as in "20s".

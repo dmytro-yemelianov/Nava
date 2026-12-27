@@ -64,7 +64,7 @@ impl SimulationWorld {
         let purse = self.player_gold > 0;
         match pack.as_slice() {
             [] => Some(Messages::nothing_to_adjust(!purse, self.locale)),
-            [gold] if !purse && self.is_gold(*gold) && self.inv_letter(*gold) == GOLD_SYM => {
+            [gold] if !purse && self.is_gold(*gold) && self.kept_letter(*gold) == GOLD_SYM => {
                 Some(Messages::nothing_to_adjust(false, self.locale))
             }
             _ => None,
@@ -78,7 +78,7 @@ impl SimulationWorld {
         let mut gold = self.invent();
         gold.retain(|otmp| self.is_gold(*otmp));
         gold.len() + usize::from(self.player_gold > 0) > 1
-            || gold.iter().any(|otmp| self.inv_letter(*otmp) != GOLD_SYM)
+            || gold.iter().any(|otmp| self.kept_letter(*otmp) != GOLD_SYM)
     }
 
     fn is_gold(&self, id: ItemId) -> bool {
@@ -97,15 +97,31 @@ impl SimulationWorld {
         if split && !self.part_mergable(id) {
             pack.push(id);
         }
-        let used: Vec<char> = pack.iter().map(|otmp| self.inv_letter(*otmp)).collect();
-        let free = ('a'..='z').chain('A'..='Z').filter(|c| !used.contains(c));
+        let used: Vec<char> = pack.iter().map(|otmp| self.kept_letter(*otmp)).collect();
+        let slots = self.slots_offered(id);
+        let free = ('a'..='z').chain('A'..='Z').take(slots);
+        let free = free.filter(|c| !used.contains(c));
         let gold = self.is_gold(id).then_some(GOLD_SYM);
-        let overflow = used.contains(&NOINVSYM).then_some(NOINVSYM);
+        let overflow = used.contains(&NOINVSYM) && slots == INVLET_BASIC;
+        let overflow = overflow.then_some(NOINVSYM);
         let letters: Vec<char> = gold.into_iter().chain(free).chain(overflow).collect();
         match letters.len() {
             0..=5 => letters.into_iter().collect(),
             _ => compactify(&letters),
         }
+    }
+
+    /// How many letters may be offered: with the option `fixinv` off the list
+    /// ends after the first free one. A part already split off is in the count.
+    // C: part of `doorganize_core` (invent.c)
+    fn slots_offered(&self, id: ItemId) -> usize {
+        let count = self.inv_cnt(false);
+        if self.options.fixinv || count >= INVLET_BASIC {
+            return INVLET_BASIC;
+        }
+        let same = |o: &ItemId| *o != id && self.kept_letter(*o) == self.kept_letter(id);
+        let parted = self.invent().iter().any(same);
+        count + usize::from(!parted)
     }
 
     /// What the letter `to`, typed for `id` or for a part of it (`split`),
@@ -114,7 +130,7 @@ impl SimulationWorld {
     // C: invent.c doorganize_core
     pub fn adjust_slot(&self, id: ItemId, split: bool, to: char) -> AdjustSlot {
         let quit = matches!(to, ' ' | '\r' | '\n' | '\x1b' | '\0');
-        if quit || (split && to == self.inv_letter(id)) {
+        if quit || (split && to == self.kept_letter(id)) {
             AdjustSlot::Cancel
         } else if to == GOLD_SYM && !self.is_gold(id) {
             AdjustSlot::OnlyGold
@@ -130,9 +146,6 @@ impl SimulationWorld {
     /// The amount to split off a stack, for the item menu's "split": a stack
     /// of two needs no question, and `amount` is what was typed at it. The
     /// split itself is `ActionAst::Adjust` with the count.
-    // not modelled here: the item menu's queued split, `splitobj` and
-    // `doorganize_core`: the interface sends `ActionAst::Adjust` with the
-    // count, whose `doorganize` splits (M8)
     // C: invent.c adjust_split
     pub fn adjust_split(&self, obj: ItemId, amount: Option<u32>) -> SplitAmount {
         let quan = self.arena.items.get(obj).map_or(0, |item| item.quantity);
@@ -152,8 +165,7 @@ impl SimulationWorld {
 
     /// `#adjust`: the stack with the letter `from`, or `count` of it, takes
     /// the letter `to`. It takes no time, but a split draws an object id,
-    /// also when it is undone. Not modelled: `reassign` (the option `fixinv`
-    /// turned off).
+    /// also when it is undone.
     // C: invent.c doorganize
     pub(crate) fn doorganize(
         &mut self,
@@ -166,6 +178,7 @@ impl SimulationWorld {
             say(&mut events, line);
             return events;
         }
+        self.reassign_loose();
         match self.stack_to_adjust(from, count) {
             Err(line) => say(&mut events, &line),
             Ok(obj) => {
@@ -188,7 +201,7 @@ impl SimulationWorld {
             return Err(Messages::cannot_verb_gold("adjust", self.locale));
         }
         let mut pack = self.invent().into_iter();
-        let Some(otmp) = pack.find(|otmp| self.inv_letter(*otmp) == from) else {
+        let Some(otmp) = pack.find(|otmp| self.kept_letter(*otmp) == from) else {
             return Err(Messages::no_such_object(self.locale).into());
         };
         if self.is_gold(otmp) && !self.check_invent_gold() {
@@ -241,7 +254,8 @@ impl SimulationWorld {
             self.assigninvlet(bumped);
             self.arena.set_location(bumped, invent);
         }
-        // the lines wait until the pack is whole again
+        self.carry.invent_chain.clear(); // reorder_invent
+                                         // the lines wait until the pack is whole again
         let moved = [Some((how, held)), bumped.map(|id| (Adjusted::Moving, id))];
         for (how, id) in moved.into_iter().flatten() {
             let prefix = Messages::adjusted(how, self.locale);
@@ -262,7 +276,7 @@ impl SimulationWorld {
         to: char,
         events: &mut Vec<GameEvent>,
     ) -> Option<(Adjusted, ItemId, Option<ItemId>)> {
-        let from = self.inv_letter(obj);
+        let from = self.kept_letter(obj);
         // not freeinv and addinv: they touch artifacts, douse lamps, curse
         // loadstones
         self.take_out(obj);
@@ -270,7 +284,7 @@ impl SimulationWorld {
             return Some((Adjusted::Collecting, self.collect_stacks(obj, events), None));
         }
         let mut pack = self.invent().into_iter();
-        let Some(otmp) = pack.find(|otmp| self.inv_letter(*otmp) == to) else {
+        let Some(otmp) = pack.find(|otmp| self.kept_letter(*otmp) == to) else {
             let how = match splitting {
                 Some(_) => Adjusted::Splitting,
                 None => Adjusted::Moving,

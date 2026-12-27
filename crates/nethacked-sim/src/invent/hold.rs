@@ -16,10 +16,6 @@ use crate::throw::throwing_weapon;
 use crate::weapon::is_ammo;
 use crate::world::{say, SimulationWorld};
 
-/// C `flags.pickup_burden`, the load past which a lift is asked about: the
-/// engine has no options, so C's default (options.c:7207).
-pub(crate) const PICKUP_BURDEN: EncumbranceTier = EncumbranceTier::Stressed;
-
 impl SimulationWorld {
     /// Adds `obj` to the hero's inventory: it merges with what it can, or gets
     /// a letter. Returns the object that holds it. Coins go into the purse
@@ -42,10 +38,20 @@ impl SimulationWorld {
         result
     }
 
+    /// The hero's own object comes back to its place in the pack (C's `obj`
+    /// before the one that followed it) and merges with nothing.
+    // C: invent.c addinv_before
+    pub(crate) fn addinv_in_place(&mut self, obj: ItemId, events: &mut Vec<GameEvent>) -> ItemId {
+        let chain = self.carry.invent_chain.clone();
+        let held = self.addinv_nomerge(obj, events);
+        if chain.contains(&held) {
+            self.carry.invent_chain = chain;
+        }
+        held
+    }
+
     /// `obj` joins the pack: [`Self::addinv`] without its own name. An object
     /// that exploded has `LOST_EXPLODING`, which none has.
-    // not modelled: `other_obj` and `addinv_before`, for the option fixinv
-    // turned off (M8)
     // C: invent.c addinv_core0
     pub(crate) fn addinv_core0(&mut self, obj: ItemId, events: &mut Vec<GameEvent>) -> ItemId {
         self.arena.items[obj].obj.no_charge = false;
@@ -72,10 +78,11 @@ impl SimulationWorld {
             Some(otmp) => otmp,
             None => {
                 self.assigninvlet(obj);
+                self.chain_new(obj);
                 self.arena
                     .set_location(obj, ItemLocation::CarriedBy(self.player_id));
-                // C flags.pickup_thrown, on by default
-                if obj_was_thrown && self.uquiver().is_none() && self.refills_quiver(obj) {
+                let refills = obj_was_thrown && self.options.pickup_thrown;
+                if refills && self.uquiver().is_none() && self.refills_quiver(obj) {
                     self.set_uquiver(Some(obj));
                 }
                 obj
@@ -189,7 +196,8 @@ impl SimulationWorld {
         hold_msg: Option<&str>,
         events: &mut Vec<GameEvent>,
     ) -> Option<ItemId> {
-        self.hold_with_burden(obj, drop_line, hold_msg, PICKUP_BURDEN, events)
+        let burden = self.pickup_burden();
+        self.hold_with_burden(obj, drop_line, hold_msg, burden, events)
     }
 
     /// [`Self::hold_another_object`] with C's `flags.pickup_burden` at
@@ -216,21 +224,19 @@ impl SimulationWorld {
         if self.arena.items[obj].class == ItemClass::Coin {
             return self.hold_gold(obj, fumbling, (drop_line, hold_msg), events);
         }
-        if fumbling {
-            self.arena.items[obj].obj.nomerge = true;
-            let obj = self.addinv_core0(obj, events);
-            self.drop_held(obj, drop_line, events);
-            return None;
-        }
-        let fatal = !self.u_safe_from_fatal_corpse(obj);
-        if fatal && std::mem::take(&mut self.arena.items[obj].obj.wishedfor) {
+        let fatal = !fumbling && !self.u_safe_from_fatal_corpse(obj);
+        if fumbling || fatal && std::mem::take(&mut self.arena.items[obj].obj.wishedfor) {
+            self.arena.items[obj].obj.nomerge |= fumbling;
             let obj = self.addinv_core0(obj, events);
             self.drop_held(obj, drop_line, events);
             return None;
         }
         let oquan = self.arena.items[obj].quantity;
         // encumbrance limit is max( current_state, pickup_burden )
-        let prev_encumbr = (self.hero_encumbrance().max(PICKUP_BURDEN)).max(burden);
+        let prev_encumbr = self
+            .hero_encumbrance()
+            .max(self.pickup_burden())
+            .max(burden);
         let obj = self.addinv_core0(obj, events);
         let cursed = self.arena.items[obj].buc == nethacked_types::Buc::Cursed;
         let stuck = cursed && self.otyp(obj) == Some(K::LOADSTONE);
@@ -246,8 +252,7 @@ impl SimulationWorld {
             self.drop_held(obj, drop_line, events);
             return None;
         }
-        // not modelled: flags.autoquiver's `setuqwep`, an option off by
-        // default (M8)
+        self.quiver_held(obj);
         if hold_msg.is_some() || drop_line.is_some() {
             let line = self.prinv(hold_msg, obj, None, oquan);
             say(events, &line);
@@ -305,7 +310,7 @@ impl SimulationWorld {
         }
         let coins = self.arena.items[gold].clone();
         let quan = coins.quantity;
-        let prev_encumbr = self.hero_encumbrance().max(PICKUP_BURDEN);
+        let prev_encumbr = self.hero_encumbrance().max(self.pickup_burden());
         let held = self.addinv(gold, events);
         if self.inv_cnt(false) > INVLET_BASIC || self.hero_encumbrance() > prev_encumbr {
             let gold = self.out_of_purse(coins);

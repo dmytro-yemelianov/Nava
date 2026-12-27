@@ -35,13 +35,17 @@ impl SimulationWorld {
 
     /// `doloot_core` where she looted no container: it asks for a direction
     /// if there is a monster near.
-    // not modelled: `iflags.menu_requested`, `m` before `#loot`, for which
-    // the command has no word (M8)
     // C: part of pickup.c doloot_core
     pub(super) fn loot_beside(&mut self, events: &mut Vec<GameEvent>) {
         if !self.mon_beside(self.hero_coord()) {
             return self.cannot_loot(CannotLoot::NothingHere, events);
         }
+        self.ask_loot_way();
+    }
+
+    /// "Loot in what direction?"
+    // C: part of pickup.c doloot_core
+    pub(super) fn ask_loot_way(&mut self) {
         let [prompt, _] = Messages::loot_where(self.locale);
         self.ask_aim(prompt.into(), None, Aim::Loot);
     }

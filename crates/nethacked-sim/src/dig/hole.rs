@@ -15,6 +15,7 @@ use crate::explode::TRAP_EXPLODE;
 use crate::mtrap::mintrapflags::NO_TRAP_FLAGS;
 use crate::mtravel::is_pit;
 use crate::muse::MIGR_RANDOM;
+use crate::pickup::AfterPickup;
 use crate::priest::amask2align;
 use crate::shk::SHOP_PIT_COST;
 use crate::sight::UTrapType;
@@ -204,7 +205,7 @@ impl SimulationWorld {
                 self.vision.full_recalc = true; // vision limits change
             }
             if self.arena.items_at_floor(at) != dug.pile {
-                let _ = self.autopickup(events); // something unearthed
+                self.autopickup(AfterPickup::Nothing, events); // something unearthed
             }
         } else if let Some(mtmp) = self.m_at(at) {
             let (flies, floats) = self
@@ -246,11 +247,13 @@ impl SimulationWorld {
             if !pile.is_empty() {
                 self.impact_drop(None, at, 0, events);
             }
-            if pile != dug.pile {
-                let _ = self.autopickup(events);
-            }
-            if dug.shopdoor && dug.heros_fault() {
-                self.pay_for_damage("ruin", false, events);
+            let after = match dug.shopdoor && dug.heros_fault() {
+                true => AfterPickup::Ruin,
+                false => AfterPickup::Nothing,
+            };
+            match self.arena.items_at_floor(at) != dug.pile {
+                true => self.autopickup(after, events),
+                false => self.after_pickup(after, events),
             }
             return;
         }

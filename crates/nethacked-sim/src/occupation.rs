@@ -42,6 +42,8 @@ pub enum Occupation {
     Engraving,
     /// C `set_occupation(set_trap, "setting the trap", 0)`: `marks.trapinfo`.
     SettingTrap,
+    /// C `set_occupation(wipeoff, "wiping off your `<face>`", 0)`: the face's name.
+    Wiping(String),
 }
 
 impl Occupation {
@@ -61,6 +63,7 @@ impl Occupation {
             Occupation::Digging { chopping, .. } if *chopping => "chopping",
             Occupation::Digging { .. } => "digging",
             Occupation::SettingTrap => "setting the trap",
+            Occupation::Wiping(_) => "wiping off your face",
             Occupation::PickingLock(act) => act.text(Locale::En),
             Occupation::ForcingLock => "forcing the lock",
             Occupation::Studying => "studying",
@@ -184,6 +187,7 @@ impl SimulationWorld {
         }
         // C rhack: autopickup back on, and travel off until a command sets it
         let ctx = &mut self.move_ctx;
+        ctx.told.window.clear();
         (ctx.nopick, ctx.travel, ctx.travel1) = (false, false, false);
         let ml = &mut self.moveloop;
         ml.interrupted = false;
@@ -240,6 +244,7 @@ impl SimulationWorld {
             Some(Occupation::Engraving) => self.engrave(&mut events),
             Some(Occupation::OpeningTin) => self.opentin(&mut events),
             Some(Occupation::SettingTrap) => self.set_trap(&mut events),
+            Some(Occupation::Wiping(_)) => self.wipeoff(&mut events),
             None => false,
         };
         if !going {
@@ -272,6 +277,7 @@ impl SimulationWorld {
             if !self.maybe_finished_meal(&occ, events) {
                 let line = match &occ {
                     Occupation::Eating(food) => Messages::stop_eating(food, self.locale),
+                    Occupation::Wiping(face) => Messages::stop_wiping(face, self.locale),
                     Occupation::Searching => Messages::stop_searching(false, self.locale).into(),
                     Occupation::Waiting => Messages::stop_searching(true, self.locale).into(),
                     Occupation::TakingOff { disarming } => {

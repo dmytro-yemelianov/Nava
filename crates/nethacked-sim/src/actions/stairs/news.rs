@@ -12,6 +12,7 @@ use nethacked_types::Locale;
 use super::goto::Left;
 use crate::end::Killer;
 use crate::events::GameEvent;
+use crate::pickup::AfterPickup;
 use crate::world::{maybe_half_phys, say, SimulationWorld};
 
 impl SimulationWorld {
@@ -62,7 +63,7 @@ impl SimulationWorld {
             self.losehp(dmg, Killer::by("falling down a mine shaft"), events);
         }
         if self.ending.game.is_none() {
-            let _ = self.autopickup(events);
+            self.autopickup(AfterPickup::Nothing, events);
         }
     }
 
