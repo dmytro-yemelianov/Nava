@@ -21,7 +21,7 @@ class ApiMapTests(unittest.TestCase):
     def test_variant_wield(self):
         out = run("--variant", "Wield")
         self.assertIn("## Command::Wield", out)
-        self.assertIn("def:    crates/nethacked-agent/src/command.rs:", out)
+        self.assertIn("def:    crates/nethacked-agent/src/command/kinds.rs:", out)
         self.assertIn("[agent: keymap]", out)
         self.assertIn("keys:   w ", out)
         self.assertIn("## ActionAst::Wield", out)
