@@ -1,0 +1,21 @@
+; ex-water: drowning refused
+@end
+@state
+@cap 800
+@want ask Die\?
+@nowizard
+@magic
+setup
+probe
+log on
+key .
+yn-default n
+key #
+ext exploremode
+yn y
+key .
+key m
+key l
+yn n
+repeat 8 key .
+repeat 40 key \s

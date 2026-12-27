@@ -231,6 +231,24 @@ default: `mklv medusa 1`) or a dungeon's name with `_` for spaces and its level 
 The_Gnomish_Mines 1`; `-1` the last). The hero stands off the map. A place the game does not have
 (no Big Room) is an error, which `@reseed` turns into the next seed.
 
+## Ends and bones (O1, M8c)
+
+`@end` writes the trace to `tests/oracle/traces/end/`, apart from the traces the Rust replays
+glob today. After C has ended the game, the header holds what it left:
+`# record-N:` (the lines of the score list, uid 0), `# xlog-N:` (the extended log), `# bones-left:`
+(the bones files), `# bones-from:` and `# record-from:`.
+
+- `@record FILE`: the score list begins as `scenarios/records/FILE` (`@UID@` is the recording user's).
+- `@bones TRACE`: the game of the stored trace `end/TRACE` is played again with its seed, and the
+  playground of this scenario begins with the bones files it left. Its script is part of the hash.
+- The patched `bones.c` writes the whole level as `savebones` keeps it (`call bones saved`, the
+  block, `ret bones saved`) and as `getbones` has read it (`call bones got` ...), with `@state`.
+- Bones scenes run with `@nowizard`, at a depth of 4 or more: below it `can_make_bones` never
+  leaves bones. `getbones` reads them one time in three.
+- `@playmode explore|normal` starts without `-D` (no `#wizloadlua`, so `@log start`, `@lua -`);
+  `cprobe` is the probe without Lua. `@asktutorial` leaves the option `tutorial` unset, so C asks.
+- `set hunger N` (`u.uhunger`) and `set achieve N` (`record_achievement`) stage a hero.
+
 ## Adding a scenario
 
 A scenario is `scenarios/<name>.lua` and `scenarios/<name>.script`.
@@ -260,7 +278,7 @@ The script, one line each (`;` starts a comment):
 | `history on` | (M8b) each later `putmsghistory` is written as `history TEXT`; a text file C shows is written as `file NAME` |
 | `yn $` | the last letter the prompt offers, i.e. the item added last (starting kits vary, so letters do); the gold where only `$` is offered |
 | `yn-default X` | the answer to every later prompt the script does not answer |
-| `pick LETTERS` | the rows to select in the menu C shows next, by the letters tty gives them (`a`-`z`, `A`-`Z` down the selectable rows C leaves unlettered); it must be the line right after the input that brings up the menu. Without it a menu selects nothing |
+| `pick LETTERS` | the rows to select in the menu C shows next, by the letters tty gives them (`a`-`z`, `A`-`Z` down the selectable rows C leaves unlettered); `pick 0` picks nothing and `pick \e` is Escape at the menu; it must be the line right after the input that brings up the menu. Without it a menu selects nothing |
 | `mkmon M X Y F` | call `makemon(&mons[M], X, Y, F)` (M is `-` for NULL; F is hex flags) from the script, with no game command; used by `makemon-all` and `makemon-random`. The trace shows `cmd mkmon ...`, then the draws and the `call makemon` block |
 | `makedog` | call `makedog()`: the pet of `@pet` (without `@pet dog` there is none), beside the hero |
 | `set KEY V` | (M6c) `tune` (the passtune), `uheard`, `record`, `level` (`u.ulevel` alone), `luck`, `confused`, `deaf` (turns), `sanctum 1` (every altar of the level becomes a high altar: `des.altar` makes one only inside a temple) |

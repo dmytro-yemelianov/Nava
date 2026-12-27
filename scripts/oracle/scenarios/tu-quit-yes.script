@@ -1,0 +1,18 @@
+; tu-quit-yes: a quit there that quits
+@end
+@state
+@cap 1200
+@log start
+@lua -
+@asktutorial
+@magic
+@want Farvel|Goodbye
+pick y
+cprobe
+log on
+key #
+ext quit
+yn n
+yn y
+yn n
+repeat 10 key \s

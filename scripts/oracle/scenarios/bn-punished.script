@@ -1,0 +1,20 @@
+; bn-punished: punished: the ball and chain go
+@end
+@state
+@cap 800
+@want ^call bones saved
+@nowizard
+@magic
+@retry 40
+key ^V
+line 9
+setup
+set punished 1
+probe
+log on
+key .
+yn-default y
+key z
+yn $
+yn .
+repeat 40 key \s

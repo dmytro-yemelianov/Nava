@@ -1,0 +1,19 @@
+; bn-none-swallowed: none while swallowed
+@end
+@state
+@cap 800
+@want \A(?!.*^call bones saved).*engulf
+@nowizard
+@magic
+@retry 40
+key ^V
+line 9
+setup
+key ^G
+line fog cloud
+probe
+log on
+key .
+yn-default y
+repeat 80 keys ms
+repeat 40 key \s

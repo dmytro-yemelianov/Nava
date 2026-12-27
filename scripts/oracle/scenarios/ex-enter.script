@@ -1,0 +1,18 @@
+; ex-enter: she enters the explore mode
+@end
+@state
+@cap 800
+@want You are now in non-scoring explore mode
+@nowizard
+@magic
+setup
+probe
+log on
+key .
+yn-default n
+key .
+key #
+ext exploremode
+yn y
+key .
+repeat 40 key \s

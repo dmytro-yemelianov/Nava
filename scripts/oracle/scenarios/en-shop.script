@@ -1,0 +1,23 @@
+; en-shop: she picks up in a shop and dies there: the keeper takes her things
+@end
+@state
+@cap 800
+@want takes all your possessions
+@nowizard
+@magic
+@retry 20
+@seed 3673196322
+setup
+probe
+log on
+key .
+yn-default y
+keys kkk
+keys ss
+key k
+key u
+key ,
+key z
+yn $
+yn .
+repeat 40 key \s

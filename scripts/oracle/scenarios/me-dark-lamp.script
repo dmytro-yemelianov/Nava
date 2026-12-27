@@ -1,0 +1,27 @@
+; me-dark-lamp: a floor seen by lamp is remembered dark
+@end
+@state
+@cap 800
+@want lamp is now off
+@magic
+@turns
+@retry 20
+setup
+probe
+log on
+key .
+yn-default n
+key a
+yn a
+keys llll
+keys jj
+keys hhhh
+keys kk
+key a
+yn a
+keys llll
+keys jj
+keys hhhh
+keys kk
+key s
+probe

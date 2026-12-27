@@ -1,0 +1,23 @@
+; me-clairvoyance: clairvoyance marks the map
+@end
+@state
+@cap 800
+@want cmd pick a
+@magic
+@turns
+@retry 20
+@role Wizard
+@retry 60
+setup
+set spell clairvoyance 20000
+probe
+log on
+key .
+yn-default n
+keys ll
+key Z
+pick a
+key .
+keys ll
+key s
+probe

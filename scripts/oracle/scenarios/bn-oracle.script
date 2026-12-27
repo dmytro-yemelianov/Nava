@@ -1,0 +1,19 @@
+; bn-oracle: she dies on the Oracle's level
+@end
+@state
+@cap 800
+@want ^call bones saved
+@nowizard
+@magic
+@retry 40
+key ^V
+line oracle
+setup
+probe
+log on
+key .
+yn-default y
+key z
+yn $
+yn .
+repeat 40 key \s

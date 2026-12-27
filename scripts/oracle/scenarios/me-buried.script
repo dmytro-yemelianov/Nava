@@ -1,0 +1,22 @@
+; me-buried: a look over a buried thing
+@end
+@state
+@cap 800
+@want (see no objects|You see|here)
+@magic
+@turns
+@retry 20
+setup
+probe
+log on
+key .
+yn-default n
+keys l
+key :
+key a
+yn a
+yn >
+key .
+key :
+key s
+probe

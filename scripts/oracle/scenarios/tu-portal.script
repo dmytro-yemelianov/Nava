@@ -1,0 +1,23 @@
+; tu-portal: she leaves by the portal: the hero, pack and time come back
+@end
+@state
+@cap 1200
+@log start
+@lua -
+@asktutorial
+@magic
+@want Resuming regular play
+pick y
+cprobe
+log on
+key i
+key \e
+beside portal
+key l
+yn y
+key .
+key i
+key \e
+key ^X
+key \e
+repeat 10 key \s

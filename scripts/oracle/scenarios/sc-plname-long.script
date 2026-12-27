@@ -1,0 +1,24 @@
+; sc-plname-long: a name of the list on a statue she breaks
+@end
+@state
+@cap 800
+@want unearth a corpse
+@nowizard
+@magic
+@record names.record
+@retry 60
+setup
+probe
+log on
+key .
+yn-default y
+key .
+key a
+yn $
+yn >
+key .
+key .
+key .
+key .
+key :
+repeat 40 key \s

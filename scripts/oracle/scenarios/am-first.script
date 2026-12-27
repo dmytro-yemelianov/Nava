@@ -1,0 +1,20 @@
+; am-first: the Amulet picked up the first time grants a wish
+@end
+@state
+@cap 800
+@want wish
+@magic
+@turns
+setup
+probe
+log on
+key .
+yn-default n
+key ,
+line blessed +2 gray dragon scale mail
+key d
+yn $
+key ,
+key .
+repeat 10 key \s
+repeat 40 key \s

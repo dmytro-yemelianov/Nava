@@ -1,0 +1,20 @@
+; ex-again: she is in it already
+@end
+@state
+@cap 800
+@want You are already in explore mode
+@nowizard
+@magic
+setup
+probe
+log on
+key .
+yn-default n
+key #
+ext exploremode
+yn y
+key .
+key #
+ext exploremode
+key .
+repeat 40 key \s

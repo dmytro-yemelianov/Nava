@@ -47,12 +47,16 @@ META = {"role": "Valkyrie", "race": "human", "gender": "female",
         "until": "", "lua": "", "cap": "200", "retry": "12", "want": "", "table": "",
         "from": "", "min": "1", "state": "", "turns": "", "calls": "",
         "pet": "none", "options": "", "seed": "", "now": "", "plainlevel": "", "nowizard": "", "keep": "", "reseed": "",
-        "levels": "", "nodebug": "", "splevtype": "", "themerm": "", "themermfill": "", "endgame": "", "magic": "", "forms": "", "fruit": None}
+        "levels": "", "nodebug": "", "splevtype": "", "themerm": "", "themermfill": "", "endgame": "", "magic": "", "forms": "", "fruit": None,
+        "end": "", "record": "", "bones": "", "playmode": "", "asktutorial": ""}
 # the clock of every recording (`@now` chooses another): 2026-12-13 12:00 UTC.
 # Phase of the moon 1 (calendar.c phase_of_the_moon: 0 new, 4 full), not a
 # Friday 13th, day (night() is hour < 6 or > 21): the clock is fixed, so none of
 # these depends on the day of a recording
 DEFAULT_NOW = "2026-12-13T12:00"
+# O1 (M8c): the traces of an end (`@end`), apart: the Rust replays glob traces/*.trace
+# and do not play them yet (card O2)
+END = "end"
 # the functions the kit wraps for `@calls` (oraclestate.h orc_call_on)
 CALLS = {"mfndpos", "set_apparxy", "m_move", "postmov", "dog_move", "m_dowear",
          "mon_wield_item", "mpickstuff", "onscary", "makemon", "newcham",
@@ -119,7 +123,7 @@ def drop_profiles(before):
 
 # the `@` lines that need no value: written bare, they are on
 SWITCHES = ("state", "turns", "plainlevel", "nowizard", "reseed", "levels", "nodebug",
-            "endgame", "magic", "forms")
+            "endgame", "magic", "forms", "end", "asktutorial")
 
 
 def setup_text(lua):
@@ -131,6 +135,12 @@ def setup_text(lua):
     return [ln for ln in lines if ln and not ln.startswith("--")]
 
 
+def bones_source(name):
+    """The trace whose bones scenario `name` begins with (`@bones TRACE`), or ""."""
+    m = re.search(r"^@bones\s+(\S+)", (SCENARIOS / f"{name}.script").read_text(), re.M)
+    return m.group(1) if m else ""
+
+
 def script_hash(name):
     """What a trace of scenario `name` was made from: the script without its
     comments and its `@want`, and the setup files it loads."""
@@ -140,6 +150,11 @@ def script_hash(name):
     own = next((ln.split()[1] for ln in script if ln.startswith("@lua ")), name)
     setups = [own] + [ln[4:].strip() for ln in script if ln.startswith("run ")]
     parts = script + [ln for lua in setups if lua != "-" for ln in setup_text(lua)]
+    src = bones_source(name)
+    if src:  # O1 (M8c): the bones come from that scenario's game
+        parts.append(script_hash(scenario_of(src)))
+    records = [ln.split()[1] for ln in script if ln.startswith("@record ")]
+    parts += [(SCENARIOS / "records" / r).read_text() for r in records]
     return hashlib.sha256("\n".join(parts).encode()).hexdigest()[:16]
 
 
@@ -168,6 +183,8 @@ def expand_line(name, line):
         return ["key #", "ext wizloadlua", f"line {line[4:].strip()}.lua"]
     if line == "line":  # an empty answer to a getlin prompt
         return ["line "]
+    if line == "cprobe":  # O1 (M8c): a probe without the debug mode's Lua
+        return ["mark probe", "probe", "key ^X", "mark probe-end"]
     if line == "probe":
         return ["mark probe", "key #", "ext wizloadlua", "line probe.lua",
                 "key ^X", "mark probe-end"]
@@ -281,8 +298,8 @@ def include_libs(text):
     return re.sub(r"^--@include (\w+)$", lib, text, flags=re.M)
 
 
-def reset_playground(name):
-    for pattern in ("*wizard.*", "save/*", "bon*"):
+def reset_playground(name, meta, bones=None):
+    for pattern in ("*wizard.*", "?lock.*", "save/*", "bon*"):
         for p in PLAY.glob(pattern):
             p.unlink()
     for f in ("record", "logfile", "xlogfile", "livelog", "perm"):
@@ -292,6 +309,11 @@ def reset_playground(name):
     for src in SCENARIOS.glob("*.lua"):
         (PLAY / src.name).write_text(include_libs(src.read_text()))
     shutil.copy(KIT / "probe.lua", PLAY / "probe.lua")
+    if meta["record"]:  # O1 (M8c): the score list the game begins with
+        text = (SCENARIOS / "records" / meta["record"]).read_text()
+        (PLAY / "record").write_text(text.replace("@UID@", str(os.getuid())))
+    for file, data in (bones or {}).items():
+        (PLAY / file).write_bytes(data)
 
 
 def option_name(option):
@@ -309,12 +331,53 @@ def merged_options(fixed, extra):
     return ",".join(kept + ([extra] if extra.strip() else []))
 
 
-def run_driver(name, trace, meta, items, seed=None):
+def bones_files():
+    return {p.name: p.read_bytes() for p in sorted(PLAY.glob("bon*"))}
+
+
+def source_bones(meta):
+    """O1 (M8c): play the game that `@bones TRACE` names again, with the seed
+    its stored trace records, and return the bones files it left."""
+    path = TRACES / END / f"{meta['bones']}.trace"
+    name = scenario_of(meta["bones"])
+    seed = re.search(r"^# seed: (\d+)$", path.read_text(), re.M) if path.exists() else None
+    if not name or not seed:
+        raise RecordError(f"@bones {meta['bones']}: record it first")
+    src_meta, src_items = expand(name, SCENARIOS / f"{name}.script")
+    run_driver(name, meta["bones"], src_meta, src_items, int(seed.group(1)))
+    found = bones_files()
+    if not found:
+        raise RecordError(f"@bones {meta['bones']}: that game left no bones")
+    return found
+
+
+def end_header(meta):
+    """O1 (M8c): what the game left in the playground, as header lines: the
+    score list, the extended log and the bones files. The uid is 0."""
+    out = []
+    uid = os.getuid()
+    for file, key in (("record", "record"), ("xlogfile", "xlog")):
+        for n, ln in enumerate((PLAY / file).read_text().splitlines(), 1):
+            ln = ln.replace(f"uid={uid}\t", "uid=0\t")
+            f = ln.split(" ")
+            if key == "record" and len(f) > 11 and f[10] == str(uid):
+                f[10] = "0"
+                ln = " ".join(f)
+            out.append(f"# {key}-{n}: {ln}".rstrip())
+    out += [f"# bones-left: {name}" for name in bones_files()]
+    if meta["bones"]:
+        out.append(f"# bones-from: {meta['bones']}")
+    if meta["record"]:
+        out.append(f"# record-from: {meta['record']}")
+    return out
+
+
+def run_driver(name, trace, meta, items, seed=None, bones=None):
     """Run one scenario in C; return the raw log lines."""
     if not DRIVER.exists():
         raise RecordError(f"no driver at {DRIVER}; run scripts/oracle/build.sh")
     LOGS.mkdir(parents=True, exist_ok=True)
-    reset_playground(name)
+    reset_playground(name, meta, bones)
     script, log = LOGS / f"{trace}.script", LOGS / f"{trace}.log"
     script.write_text("\n".join(items) + "\n")
     if meta["pet"] not in ("dog", "cat", "none"):
@@ -325,6 +388,11 @@ def run_driver(name, trace, meta, items, seed=None):
     if meta["fruit"] is not None:  # O1 (M8a): `@fruit NAME`, `\x01` escapes
         opts += ",fruit:" + meta["fruit"].encode().decode("unicode_escape")
     opts = merged_options(opts, meta["options"])
+    if meta["asktutorial"]:  # O1 (M8c): unset, so that C asks
+        opts = ",".join(o for o in opts.split(",") if option_name(o) != "tutorial")
+    mode = {"": ["-D"], "explore": ["-X"], "normal": []}.get(meta["playmode"])
+    if mode is None:
+        raise RecordError(f"@playmode {meta['playmode']}: explore or normal")
     check_calls(meta, name)
     # a clean environment, a fixed clock in UTC and one seed for both generators
     env = {k: os.environ[k] for k in KEEP_ENV if k in os.environ}
@@ -357,7 +425,7 @@ def run_driver(name, trace, meta, items, seed=None):
     if meta["calls"]:
         env["NH_ORACLE_CALLS"] = ",".join(meta["calls"].split())
     env.update(levels.env(meta))
-    done = subprocess.run([str(DRIVER), str(script), "-u", "Oracle", "-D"],
+    done = subprocess.run([str(DRIVER), str(script), "-u", "Oracle"] + mode,
                           cwd=PLAY, env=env, stdin=subprocess.DEVNULL,
                           stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
                           timeout=int(meta["timeout"]) + 15)
@@ -431,10 +499,15 @@ def body_line(ln):
 
 def read_probe(lines):
     """Hero state from the probe message and the ^X menu."""
-    state = {}
+    state, outside = {}, {}
     for ln in lines:
         text = ln.split(" ", 1)[1] if " " in ln else ""
-        if text.startswith("probe "):
+        if text.startswith(("probe ", "@probe ")):  # O1 (M8c): `cprobe`
+            kvs = dict(kv.split("=") for kv in text.split()[1:])
+            if "enc" in kvs:  # ^X outside the debug mode tells neither
+                outside = {"luck": kvs["uluck"],
+                           "encumbrance": ENCUMBRANCE[int(kvs["enc"])]}
+            text = text.lstrip("@")
             for k, v in (kv.split("=") for kv in text[6:].split()):
                 if k in PROBE_KEYS:
                     state[PROBE_KEYS[k]] = v
@@ -453,6 +526,7 @@ def read_probe(lines):
                 state["encumbrance"] = m.group(1).capitalize()
     if any(re.search(r"hit di(ce|e)\b", ln) for ln in lines):
         state.setdefault("exp", "0")  # a polymorphed hero's ^X tells no experience
+    state = {**outside, **state}
     missing = [k for k in STATE if k not in state]
     if missing:
         raise RecordError(f"probe did not give {', '.join(missing)}")
@@ -514,6 +588,8 @@ def build_trace(trace, name, meta, lines, seed=0):
     header = [f"# {k}: {head[k]}" for k in HEADER]
     # O6: the seed and the clock of the recording, so that it can be made again
     header += [f"# seed: {seed}", f"# now: {epoch_of(meta['now'])}"]
+    if meta["end"]:
+        header += end_header(meta)
     if meta["options"]:  # O1 (M8b): the replay gives these to the new game
         header.append(f"# options: {meta['options']}")
     header.append(f"# script-hash: {script_hash(name)}")
@@ -637,7 +713,8 @@ def record(name):
     # `@until`, it keeps `@min` traces, the last one the first that matches.
     # Without `@from` the old files are removed first and every run is kept.
     legacy = not meta["from"]
-    traces = levels.folder(meta, TRACES)
+    traces = TRACES / END if meta["end"] else levels.folder(meta, TRACES)
+    bones = source_bones(meta) if meta["bones"] else None
     if legacy:
         for old in traces.glob(f"{name}*.trace"):
             if re.fullmatch(rf"{re.escape(name)}(-\d\d)?\.trace", old.name):
@@ -652,7 +729,9 @@ def record(name):
             try:
                 seed = seed_of(meta, trace, i, attempt)
                 text = build_trace(trace, name, meta,
-                                   run_driver(name, trace, meta, items, seed), seed)
+                                   run_driver(name, trace, meta, items, seed,
+                                              **({"bones": bones} if bones else {})),
+                                   seed)
                 if meta["want"] and not re.search(meta["want"], subject_of(text), re.M | re.S):
                     raise WantMiss(f"no match for @want {meta['want']}")
                 break

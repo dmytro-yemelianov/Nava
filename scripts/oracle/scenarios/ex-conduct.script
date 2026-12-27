@@ -1,0 +1,20 @@
+; ex-conduct: #conduct in the explore mode
+@end
+@state
+@cap 800
+@want (explore|discover)
+@nowizard
+@magic
+setup
+probe
+log on
+key .
+yn-default n
+key #
+ext exploremode
+yn y
+key .
+key #
+ext conduct
+key \e
+repeat 40 key \s

@@ -1,0 +1,18 @@
+; en-die-pet: she dies beside her dog: no points for it
+@end
+@state
+@cap 800
+@want You die
+@nowizard
+@magic
+@pet dog
+setup
+makedog
+probe
+log on
+key .
+yn-default y
+key z
+yn $
+yn .
+repeat 40 key \s

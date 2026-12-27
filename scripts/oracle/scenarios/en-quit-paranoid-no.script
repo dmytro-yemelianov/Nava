@@ -1,0 +1,18 @@
+; en-quit-paranoid-no: a paranoid quit answered y is no
+@end
+@state
+@cap 800
+@want Really quit
+@nowizard
+@magic
+@options paranoid_confirmation:quit
+setup
+probe
+log on
+key .
+yn-default y
+key #
+ext quit
+line y
+key .
+repeat 40 key \s

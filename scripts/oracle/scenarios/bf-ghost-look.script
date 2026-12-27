@@ -1,0 +1,24 @@
+; bf-ghost-look: she walks to the grave and its things
+@end
+@state
+@cap 800
+@want ^call bones got
+@nowizard
+@magic
+@retry 40
+@bones bn-ghost
+key ^V
+line 8
+setup
+probe
+log on
+key .
+yn-default y
+key >
+jump 10 6
+key .
+key :
+jump 9 5
+key .
+key :
+repeat 40 key \s

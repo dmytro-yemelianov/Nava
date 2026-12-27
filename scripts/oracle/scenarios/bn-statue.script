@@ -1,0 +1,19 @@
+; bn-statue: petrified: a statue holds her things
+@end
+@state
+@cap 800
+@want ^call bones saved
+@nowizard
+@magic
+@retry 40
+key ^V
+line 9
+setup
+probe
+log on
+key .
+yn-default y
+key e
+yn $
+repeat 6 key .
+repeat 40 key \s

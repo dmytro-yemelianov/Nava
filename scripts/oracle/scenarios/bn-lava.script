@@ -1,0 +1,19 @@
+; bn-lava: lava burns her: no body, a ghost
+@end
+@state
+@cap 800
+@want ^call bones saved
+@nowizard
+@magic
+@retry 40
+key ^V
+line 9
+setup
+probe
+log on
+key .
+yn-default y
+key m
+key l
+repeat 4 key .
+repeat 40 key \s

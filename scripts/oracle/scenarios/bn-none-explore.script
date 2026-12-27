@@ -1,0 +1,23 @@
+; bn-none-explore: none in explore mode
+@end
+@state
+@cap 800
+@want \A(?!.*^call bones saved).*non-scoring
+@nowizard
+@magic
+@retry 40
+key ^V
+line 9
+setup
+probe
+log on
+key .
+yn-default y
+key #
+ext exploremode
+yn y
+key z
+yn $
+yn .
+yn y
+repeat 40 key \s

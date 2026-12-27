@@ -1,0 +1,17 @@
+; en-quit-no: she does not quit
+@end
+@state
+@cap 800
+@want Really quit
+@nowizard
+@magic
+setup
+probe
+log on
+key .
+yn-default n
+key #
+ext quit
+yn n
+key .
+repeat 40 key \s

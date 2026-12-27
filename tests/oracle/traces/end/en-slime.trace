@@ -1,0 +1,227 @@
+# scenario: en-slime
+# role: Valkyrie
+# race: human
+# gender: female
+# align: neutral
+# St: 18/02
+# Dx: 9
+# Co: 18
+# In: 9
+# Wi: 10
+# Ch: 9
+# hp: 16
+# hpmax: 16
+# pw: 2
+# pwmax: 2
+# xl: 1
+# exp: 0
+# dlvl: 1
+# nutrition: 900
+# moves: 1
+# luck: 0
+# encumbrance: Unencumbered
+# setup: en-slime.lua
+# debug_flags: mongen=on hunger=off
+# seed: 2980227556
+# now: 1797163200
+# xlog-1: version=5.0.0	points=0	deathdnum=0	deathlev=1	maxlvl=1	hp=0	maxhp=16	deaths=1	deathdate=20261213	birthdate=20261213	uid=0	role=Val	race=Hum	gender=Fem	align=Neu	name=wizard	death=turned into green slime	conduct=0x2efc	turns=12	achieve=0x0	achieveX=	conductX=vegetarian,atheist,weaponless,pacifist,illiterate,polyless,wishless,artiwishless,genocideless,petless,unrerolled	realtime=0	starttime=1797163200	endtime=1797163200	gender0=Fem	align0=Neu	flags=0x4	gold=0	wish_cnt=0	arti_wish_cnt=0	bones=0	rerolls=0
+# script-hash: 6239e9a95f511c59
+level begin dnum=0 dlevel=1 depth=1 ledger=1 cols=80 rows=21 nroom=0 flags={"noteleport":0,"hardfloor":0,"nommap":0,"shortsighted":0,"has_temple":0,"has_shop":0,"has_vault":0,"has_zoo":0,"has_court":0,"has_morgue":0,"has_beehive":0,"has_barracks":0,"has_swamp":0,"has_town":0,"sokoban_rules":0,"is_maze_lev":0,"is_cavernous_lev":0,"arboreal":0,"rndmongen":0,"deathdrops":1,"graveyard":0,"noautosearch":0,"fumaroles":0,"stormy":0,"temperature":0,"nfountains":0,"nsinks":0,"debug_mongen":0} special={"rogue":0,"water":0,"air":0,"fire":0,"earth":0,"astral":0,"stronghold":0,"knox":0,"medusa":0,"oracle":0,"valley":0,"sanctum":0,"wiz1":0,"bigroom":0,"juiblex":0,"mineend":0,"sokoban":0,"endgame":0,"hell":0,"quest":0,"mines":0,"wtower":0,"vtower":0,"invocation":0}
+level looks 97:100 99:97 100:99 146:147 147:149 149:146 159:162 162:159 166:168 168:171 169:170 170:169 171:166 173:199 174:192 175:191 176:181 177:180 178:173 179:174 180:196 181:184 182:179 183:177 184:185 185:193 186:175 187:194 188:189 189:190 190:176 191:183 192:188 193:187 194:198 195:200 196:197 197:182 198:178 199:186 200:195 201:207 202:211 203:202 204:208 205:209 207:204 208:210 209:201 210:203 211:205 297:298 298:312 299:300 300:307 301:309 302:315 303:311 304:302 305:313 307:299 308:314 309:297 310:319 311:318 312:301 313:304 314:303 315:316 316:308 317:305 318:310 319:321 321:317 323:359 324:327 325:323 326:361 327:355 328:336 329:333 330:338 331:339 332:363 333:341 334:360 335:348 336:329 337:344 338:326 339:350 340:353 341:356 342:343 343:324 344:346 345:330 346:328 347:358 348:331 349:347 350:335 351:362 352:351 353:342 354:345 355:332 356:340 357:334 358:325 359:357 360:352 361:354 362:349 363:337 366:392 367:373 368:396 369:389 370:405 371:397 372:393 373:369 374:406 375:398 376:401 377:376 378:370 379:400 380:383 381:403 382:371 383:399 384:379 385:382 386:388 387:402 388:372 389:391 390:386 391:395 392:385 393:380 394:404 395:368 396:381 397:366 398:377 399:387 400:374 401:375 402:378 403:394 404:384 405:390 406:367 410:412 411:422 412:428 413:414 414:433 415:410 416:431 417:421 418:419 419:437 420:423 421:429 422:436 423:424 424:427 425:413 426:432 427:411 428:426 429:435 430:417 431:416 432:415 433:425 434:418 435:420 436:434 437:430 457:445 479:480 480:479
+level row 0 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 1 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 2 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 3 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 4 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 5 typ=20202P{77}20 flags=0O0800{72}0100{4}08 bits=000006{77}00 seenv=000008{8}3/20{68}00 roomno=00{80}
+level row 6 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 7 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 8 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 9 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 10 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 11 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 12 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 13 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 14 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 15 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 16 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 17 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 18 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 19 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 20 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level doors n=0
+level dest updest=[10,5,10,5,-1,-1,-1,-1] dndest=[10,5,10,5,-1,-1,-1,-1]
+level stair 74,5 up=1 ladder=0 to=7,5 traversed=0
+level floor
+level regions n=0 list=[]
+level timers n=1 list=[{"kind":3,"func":7,"when":28,"o_id":53}]
+hero x=10 y=5 dnum=0 dlevel=1 hp=16 hpmax=16 ulevel=1 str=20 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=54 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=0 ux0=5 uy0=3 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=2 uenmax=2 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 multi=0 mon_moving=0 int=9 wis=10 dex=9 con=18 cha=9 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[2,0,0,352321536]] track={"cnt":0,"pnt":0,"sq":[]} spells=[] skills=[[1,2,4,20],[3,1,4,0],[4,1,3,0],[5,1,3,0],[6,1,3,0],[7,1,4,0],[8,1,4,0],[9,1,2,0],[14,1,4,0],[15,1,2,0],[16,1,3,0],[17,2,4,20],[18,1,2,0],[19,1,3,0],[21,1,2,0],[28,1,2,0],[33,1,2,0],[35,1,4,0],[36,1,3,0],[37,1,3,0]] weaponslots=0 skillsadvanced=0 mh=0 mhmax=0 mtimedone=0 ulevelmax=1 macurr=[0,0,0,0,0,0] mamax=[0,0,0,0,0,0] amax=[20,9,10,9,18,9] uhpinc=[16] ueninc=[2] uspellprot=0 usptime=0 uspmtime=0 ugifts=0 lastinvnr=0 umconf=0 pack=[{"o_id":53,"otyp":273,"quan":1,"spe":0,"corpsenm":208,"owt":20,"known":1,"dknown":1,"globby":1,"age":1,"invlet":97,"timed":1,"timers":[[7,28]]}]
+cmd key .
+rng rn2(70)=38 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(67)=63 @moveloop_core allmain.c:360
+cmd key e
+ask What do you want to eat? [a or ?*]
+cmd yn a
+rng rn2(20)=15 @eatcorpse eat.c:1888
+msg You have a very bad case of stomach acid.
+rng rnd(15)=7 @eatcorpse eat.c:1929
+msg You don't feel very well.
+rng rn2(70)=37 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(2)=0 @exercise attrib.c:509
+rng rn2(100)=52 @regen_hp allmain.c:662
+rng rn2(67)=25 @moveloop_core allmain.c:360
+rng rn2(70)=1 @maybe_generate_rnd_mon allmain.c:166
+msg You are turning a little green.
+rng rn2(2)=1 @exercise attrib.c:509
+rng rn2(100)=41 @regen_hp allmain.c:662
+rng rn2(67)=12 @moveloop_core allmain.c:360
+rng rn2(70)=3 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(2)=1 @exercise attrib.c:509
+rng rn2(100)=57 @regen_hp allmain.c:662
+rng rn2(67)=2 @moveloop_core allmain.c:360
+msg You finish eating the small glob of green slime.
+rng rn2(1)=0 @corpse_intrinsic eat.c:1363
+rng rn2(2)=0 @corpse_intrinsic eat.c:1363
+rng rn2(15)=7 @should_givit eat.c:988
+rng rn2(6)=0 @temp_givit eat.c:996
+msg You feel less concerned about becoming petrified.
+rng d(3,6)=13 @givit eat.c:1094
+rng rn2(70)=69 @maybe_generate_rnd_mon allmain.c:166
+msg Your limbs are getting oozy.
+rng rn2(2)=0 @exercise attrib.c:509
+rng rn2(100)=76 @regen_hp allmain.c:662
+rng rn2(67)=51 @moveloop_core allmain.c:360
+cmd key h
+rng rn2(70)=41 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(2)=0 @exercise attrib.c:509
+rng rn2(100)=11 @regen_hp allmain.c:662
+rng rn2(67)=25 @moveloop_core allmain.c:360
+cmd key l
+rng rn2(70)=39 @maybe_generate_rnd_mon allmain.c:166
+msg Your skin begins to peel away.
+rng rn2(2)=0 @exercise attrib.c:509
+rng rn2(100)=38 @regen_hp allmain.c:662
+rng rn2(67)=45 @moveloop_core allmain.c:360
+cmd key h
+rng rn2(70)=35 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(2)=0 @exercise attrib.c:509
+rng rn2(100)=58 @regen_hp allmain.c:662
+rng rn2(67)=58 @moveloop_core allmain.c:360
+cmd key l
+rng rn2(70)=13 @maybe_generate_rnd_mon allmain.c:166
+msg You are turning into a green slime.
+rng rn2(2)=0 @exercise attrib.c:509
+rng rn2(100)=9 @regen_hp allmain.c:662
+rng rn2(19)=1 @exercise attrib.c:509
+rng rn2(67)=49 @moveloop_core allmain.c:360
+cmd key h
+rng rn2(70)=39 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(2)=1 @exercise attrib.c:509
+rng rn2(100)=67 @regen_hp allmain.c:662
+rng rn2(67)=4 @moveloop_core allmain.c:360
+cmd key l
+rng rn2(70)=8 @maybe_generate_rnd_mon allmain.c:166
+msg You have become a green slime.
+rng rn2(2)=0 @exercise attrib.c:509
+rng rn2(2)=0 @exercise attrib.c:509
+rng rn2(19)=8 @exercise attrib.c:509
+msg You turn into a green slime!
+rng rn2(500)=138 @polymon polyself.c:813
+rng d(6,8)=30 @polymon polyself.c:868
+rng rn2(1)=0 @can_make_bones bones.c:377
+ask Do you want to see your attributes?
+cmd yn y
+win Wizard the Valkyrie's attributes:
+win
+win Background:
+win  You were in green slime form.
+win  You were actually a Stripling, a level 1 human Valkyrie.
+win  You were neutral, on a mission for Odin
+win  who was opposed by Tyr (lawful) and Loki (chaotic).
+win  You were normally right-handed.
+win  You were in the Dungeons of Doom, on level 1.
+win  You entered the dungeon 12 turns ago.
+win
+win Basics:
+win  You had 0 out of 30 hit points.
+win  You had both energy points (spell power).
+win  You had 6 hit dice.
+win  Your armor class was 6.
+win  Your wallet was empty.
+win  Autopickup was off.
+win
+win Final Characteristics:
+win  Your strength was 18.
+win  Your dexterity was 9.
+win  Your constitution was 18.
+win  Your intelligence was 9.
+win  Your wisdom was 10.
+win  Your charisma was 9.
+win
+win Final Status:
+win  You were transformed.
+win  You turned into slime.
+win  You were innately blind.
+win  You weren't hungry.
+win  You were unencumbered.
+win  You weren't wielding anything.
+win  You were unskilled in bare handed combat.
+win  You weren't wearing any armor.
+win
+win Final Attributes:
+win  You were nominally aligned.
+win  You were cold resistant.
+win  You were shock resistant.
+win  You were poison resistant.
+win  You were acid resistant.
+win  You were petrification resistant.
+win  You could survive without air.
+win  You are dead.
+win
+win Miscellaneous:
+win  You didn't encounter any bones levels.
+win  Total elapsed playing time was none.
+ask Do you want to see your conduct?
+cmd yn y
+win Voluntary challenges:
+win  Character rerolling was not enabled.
+win  You were vegetarian.
+win  You were an atheist.
+win  You never hit with a wielded weapon.
+win  You were a pacifist.
+win  You were illiterate.
+win  You never had a pet.
+win  You never genocided any monsters.
+win  You never polymorphed an object.
+win  You used no wishes.
+ask Do you want to see the dungeon overview?
+cmd yn y
+msg Your revenant persists as a green slime...
+win
+win                        ----------
+win                       /          \
+win                      /    REST    \
+win                     /      IN      \
+win                    /     PEACE      \
+win                   /                  \
+win                   |      wizard      |
+win                   |       0 Au       |
+win                   |   turned into    |
+win                   |   green slime    |
+win                   |                  |
+win                   |                  |
+win                   |       2026       |
+win                  *|     *  *  *      | *
+win         _________)/\\_//(\/(/\)/\//\/|_)_______
+win
+win
+win Farvel wizard the Valkyrie...
+win
+win You turned into slime in The Dungeons of Doom on dungeon level 1 with 0 points,
+win and 0 pieces of gold, after 12 moves.
+win You were level 1 with a maximum of 16 hit points when you turned into slime.
+win
+win
+win  No  Points     Name                                                   Hp [max]
+win              0  wizard-Val-Hum-Fem-Neu died in The Dungeons of Doom
+win                 on level 1.  Turned into green slime.                   -  [16]

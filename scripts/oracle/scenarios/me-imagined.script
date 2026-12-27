@@ -1,0 +1,23 @@
+; me-imagined: what she imagined out of sight
+@end
+@state
+@cap 800
+@want (Oh wow|dizz|cosmic|groovy)
+@magic
+@turns
+@retry 20
+setup
+probe
+log on
+key .
+yn-default n
+key q
+yn a
+keys llll
+keys jj
+keys hhhh
+keys kk
+keys llll
+keys jjjj
+key s
+probe

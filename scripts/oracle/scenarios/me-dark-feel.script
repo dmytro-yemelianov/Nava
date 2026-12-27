@@ -1,0 +1,23 @@
+; me-dark-feel: she feels her way in the dark
+@end
+@state
+@cap 800
+@want You see here an? dagger
+@magic
+@turns
+@retry 20
+setup
+probe
+log on
+key .
+yn-default n
+keys llll
+keys jj
+keys hhhh
+keys kk
+keys llll
+keys jj
+keys hhhh
+keys kk
+key s
+probe

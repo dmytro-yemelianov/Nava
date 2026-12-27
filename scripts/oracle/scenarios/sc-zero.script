@@ -1,0 +1,18 @@
+; sc-zero: a score of nothing
+@end
+@state
+@cap 800
+@want Farvel
+@nowizard
+@magic
+@record mid.record
+setup
+probe
+log on
+key .
+yn-default y
+key .
+key #
+ext quit
+yn y
+repeat 40 key \s

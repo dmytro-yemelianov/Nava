@@ -1,0 +1,21 @@
+; sc-doppel: a doppelganger takes a name of the list
+@end
+@state
+@cap 800
+@want Hero\d
+@nowizard
+@magic
+@record names.record
+@retry 60
+@calls newcham
+setup
+key ^G
+line doppelganger
+set record 0
+probe
+log on
+key .
+yn-default y
+key .
+repeat 12 key s
+repeat 40 key \s

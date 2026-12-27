@@ -1,0 +1,15 @@
+; tu-again: the menu is asked until it is answered
+@end
+@state
+@cap 1200
+@log start
+@lua -
+@asktutorial
+@magic
+@want Please choose
+pick 0
+pick n
+cprobe
+log on
+key s
+repeat 10 key \s

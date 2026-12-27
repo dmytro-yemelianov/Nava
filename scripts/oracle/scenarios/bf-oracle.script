@@ -1,0 +1,15 @@
+; bf-oracle: the Oracle's bones at this game's depth
+@end
+@state
+@cap 800
+@want ^call bones got
+@nowizard
+@magic
+@retry 40
+@bones bn-oracle
+setup
+probe
+log on
+key .
+mklv oracle
+repeat 40 key \s

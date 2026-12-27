@@ -1,0 +1,23 @@
+; bf-rise-mummy: the next game finds the bones of bn-rise-mummy
+@end
+@state
+@cap 800
+@want ^call bones got
+@nowizard
+@magic
+@retry 40
+@bones bn-rise-mummy
+key ^V
+line 8
+setup
+probe
+log on
+key .
+yn-default y
+key >
+key .
+key .
+key :
+key #
+ext overview
+repeat 40 key \s
