@@ -3,6 +3,7 @@
 use nethacked_data::achievements::VANQ_ORDERS;
 use nethacked_data::option_defaults as d;
 use nethacked_i18n::words::{help_text, Words};
+use nethacked_i18n::StuckIn;
 use nethacked_types::Locale;
 
 const TABLES: [Words; 7] = [
@@ -78,4 +79,12 @@ fn the_help_texts_are_in_both_languages() {
     for o in d::OPTION_INFO {
         assert!(opthelp.contains(o.name), "{}", o.name);
     }
+}
+
+// C: pager.c look_at_object. The place stands beside the name, whatever its gender.
+#[test]
+fn what_hangs_in_a_tree_is_told_by_its_place() {
+    let hung = |dangling| StuckIn::Tree { dangling }.after_name(Locale::Uk);
+    assert_eq!(hung(true), " (на гілці дерева)");
+    assert_eq!(hung(false), " (у гілках дерева)");
 }
