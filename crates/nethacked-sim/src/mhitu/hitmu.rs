@@ -4,8 +4,9 @@ use nethacked_arena::ActorId;
 use nethacked_data::mondata::hides_under;
 use nethacked_data::RoleId;
 use nethacked_i18n::{HiddenUnder, Messages};
-use nethacked_types::Attack;
+use nethacked_types::{Attack, DamageType as Ad};
 
+use super::rest::{HitRest, HitStage};
 use crate::events::GameEvent;
 use crate::mhitm_ad::MhitmData;
 use crate::mon_types::MAttk;
@@ -16,12 +17,7 @@ impl SimulationWorld {
     /// effect, and what the hero's form does back.
     // C: mhitu.c hitmu
     pub fn hitmu(&mut self, mon: ActorId, mattk: &Attack, events: &mut Vec<GameEvent>) -> MAttk {
-        let olduasmon = self.youmonst_data().and_then(|d| {
-            self.ruleset
-                .monsters
-                .iter()
-                .position(|m| std::ptr::eq(m, d))
-        });
+        let olduasmon = self.uasmon();
         let mut mhm = MhitmData {
             hitflags: MAttk::MISS,
             ..MhitmData::default()
@@ -35,13 +31,65 @@ impl SimulationWorld {
         if (undead || self.is_vampshifter(mon)) && self.midnight() {
             mhm.damage += self.d(u32::from(mattk.n), u32::from(mattk.d)) as i32;
         }
-        let first = events.len();
+        let rest = |mhm, at| HitRest {
+            mattk: *mattk,
+            mhm,
+            olduasmon,
+            at,
+        };
+        let (first, asked) = (events.len(), self.turn_asks());
         self.mhitm_adtyping(mon, mattk, self.player_id, &mut mhm, events);
+        if self.attack_asks(asked) {
+            self.asker_rest(mon).hit = Some(rest(mhm, HitStage::Typed));
+            return MAttk::HIT;
+        }
+        self.hitmu_typed(mon, rest(mhm, HitStage::Typed), first, events)
+    }
+
+    /// C `gy.youmonst.data`, an index into the ruleset's monsters.
+    fn uasmon(&self) -> Option<usize> {
+        let you = self.youmonst_data()?;
+        let mons = &self.ruleset.monsters;
+        mons.iter().position(|m| std::ptr::eq(m, you))
+    }
+
+    /// The rest of `hitmu` after the question that stopped it.
+    // C: mhitu.c hitmu
+    pub(super) fn hitmu_goes_on(
+        &mut self,
+        mon: ActorId,
+        mut hit: HitRest,
+        events: &mut Vec<GameEvent>,
+    ) -> MAttk {
+        match hit.at {
+            HitStage::Typed => {
+                match hit.mattk.ad {
+                    Ad::Teleport => self.tlpt_not_fatal(&mut hit.mhm),
+                    Ad::Polymorph => self.tired_of_poly(mon, self.uasmon() != hit.olduasmon),
+                    _ => {} // "Die?"
+                }
+                self.hitmu_typed(mon, hit, events.len(), events)
+            }
+            HitStage::Damaged => self.hitmu_answered(mon, &hit, events),
+        }
+    }
+
+    /// C `hitmu` from its `mhitm_knockback` on. `first`: the events before the attack.
+    // C: part of mhitu.c hitmu
+    fn hitmu_typed(
+        &mut self,
+        mon: ActorId,
+        mut hit: HitRest,
+        first: usize,
+        events: &mut Vec<GameEvent>,
+    ) -> MAttk {
+        let (mattk, asked) = (hit.mattk, self.turn_asks());
+        let mhm = &mut hit.mhm;
         let wielding = self.arena.actors[mon].mon.mw.is_some();
         self.mhitm_knockback(
             mon,
             self.player_id,
-            mattk,
+            &mattk,
             &mut mhm.hitflags,
             wielding,
             events,
@@ -49,7 +97,7 @@ impl SimulationWorld {
         if mhm.done {
             return mhm.hitflags;
         }
-        self.hitmu_damage(mon, &mut mhm, events);
+        self.hitmu_damage(mon, mhm, events);
         // the engine's record of the blow, for its observers (no C line); it
         // tells what the blow's poison or fire took too
         let did = events.split_off(first);
@@ -63,11 +111,27 @@ impl SimulationWorld {
             damage: mhm.damage.max(0) as u32,
             lethal: self.ending.game.is_some(),
         });
+        if self.attack_asks(asked) {
+            hit.at = HitStage::Damaged;
+            self.asker_rest(mon).hit = Some(hit);
+            return MAttk::HIT;
+        }
         if self.ending.game.is_some() {
             return mhm.hitflags; // C mdamageu: done_in_by does not return
         }
-        let res = if mhm.damage != 0 {
-            self.passiveum(olduasmon, mon, mattk, events)
+        self.hitmu_answered(mon, &hit, events)
+    }
+
+    /// The end of C `hitmu`: what her form does back.
+    // C: part of mhitu.c hitmu
+    fn hitmu_answered(
+        &mut self,
+        mon: ActorId,
+        hit: &HitRest,
+        events: &mut Vec<GameEvent>,
+    ) -> MAttk {
+        let res = if hit.mhm.damage != 0 {
+            self.passiveum(hit.olduasmon, mon, &hit.mattk, events)
         } else {
             MAttk::HIT
         };

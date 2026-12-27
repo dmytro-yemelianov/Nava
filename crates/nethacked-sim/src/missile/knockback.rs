@@ -42,8 +42,10 @@ impl SimulationWorld {
                 .mdat(mtmp)
                 .is_some_and(|d| is_flyer(d) || is_floater(d)),
         };
-        // not modelled: the Planes of Air and Water (M8)
-        if airborne {
+        // C asks after her square, whoever `mtmp` is: air or cloud, and an air bubble
+        let in_the_air =
+            self.is_airlevel() || (self.is_waterlevel() && !self.is_pool(self.hero_coord()));
+        if airborne || in_the_air {
             return false;
         }
         if self.is_art(otmp, "ART_GIANTSLAYER") {
