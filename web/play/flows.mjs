@@ -12,6 +12,7 @@ import { runEndFlows } from './end-flows.mjs';
 import { runMagicFlows } from './magic-flows.mjs';
 import { runPageFlows } from './pages-flows.mjs';
 import { runOptionFlows } from './option-flows.mjs';
+import { runRepairFlows } from './repair-flows.mjs';
 import { runNameFlows } from './name-flows.mjs';
 
 export async function setup(lang) {
@@ -83,15 +84,17 @@ function games(wasm) {
   return { newGame, seedFor };
 }
 
-function harness({ wasm, state, commandOf, runCommand, promptKey, extKey, startExt, nextPage, menuLines, askPending, moreKey, overKey }, lang) {
+function harness({ wasm, state, commandOf, runCommand, promptKey, extKey, startExt, nextPage, menuLines, askPending, moreKey, overKey, spaceKey }, lang) {
   const { newGame, seedFor } = games(wasm);
   // A new hero; `stage` JSON puts items and questions in place. She has no pet,
   // which would stand or walk on the staged squares, unless a test asks for one.
   // `skip` takes a later game, for a test whose own roll may go against it.
-  function hero(stage = {}, role = 'valkyrie', { pet = 'none', skip = 0n } = {}) {
+  function hero(stage = {}, role = 'valkyrie', { pet = 'none', skip = 0n, tips = false } = {}) {
     const s = newGame(seedFor(role, pet) + skip, role, pet);
     if (lang === 'uk') s.set_locale('uk');
     s.setDev(true);
+    // the window of the first cursor's tip has its own test (repair-flows.mjs)
+    if (!tips) s.setOption('!tips');
     const out = JSON.parse(s.step('stage', JSON.stringify(stage)));
     assert.ok(!out.error, JSON.stringify(out));
     Object.assign(state, { session: s, mode: 'play', pending: null, overlay: null, overlayRest: [], messages: [], message: '' });
@@ -113,7 +116,8 @@ function harness({ wasm, state, commandOf, runCommand, promptKey, extKey, startE
     else {
       state.message = '';
       const cmd = commandOf(key);
-      if (cmd) runCommand(cmd);
+      if (key === ' ') spaceKey(commandOf('.')); // as play.js
+      else if (cmd) runCommand(cmd);
     }
   }
   // Keys are characters; 'Enter', 'Escape' are named with a leading `<` `>`.
@@ -156,6 +160,7 @@ export async function runFlows(lang) {
   runMagicFlows(t, lang);
   runPageFlows(t, lang);
   runOptionFlows(t, lang);
+  runRepairFlows(t, lang);
   runNameFlows(t, lang);
   const { wasm, state, hero, keys, id, seen, menuLines, menuHeadings, through } = t;
   const carried = () => JSON.parse(state.session.get_inventory_json());

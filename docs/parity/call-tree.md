@@ -10,12 +10,12 @@ Missing calls: observable (the callee or what it calls draws, prints or asks, so
 
 | Milestone of the file | Functions | Ported | Unported | Unported C lines | Missing calls: observable | silent |
 |---|---:|---:|---:|---:|---:|---:|
-| done | 3222 | 2813 | 409 | 10,429 | 261 | 781 |
+| done | 3222 | 2813 | 409 | 10,429 | 260 | 781 |
 | M6b | 338 | 320 | 18 | 541 | 3 | 59 |
 | M6c | 72 | 69 | 3 | 79 | 0 | 28 |
 | M8 | 214 | 130 | 84 | 2,543 | 16 | 59 |
-| ui | 1234 | 263 | 971 | 25,895 | 27 | 99 |
-| **all** | 5080 | 3595 | 1485 | 39,487 | 307 | 1026 |
+| ui | 1234 | 263 | 971 | 25,895 | 26 | 99 |
+| **all** | 5080 | 3595 | 1485 | 39,487 | 305 | 1026 |
 
 ## The plan's tree (M8b)
 
@@ -249,7 +249,7 @@ Silent calls are in italics.
 | apply.c `catch_lit` | *`shop_keeper`* |
 | apply.c `check_leash` | *`find_mid`* |
 | apply.c `could_pole_mon` | *`is_art`* |
-| apply.c `doapply` | *`is_art`*, *`set_bknown`*, `Blindf_off`, `Blindf_on`, `bagotricks`, `cursed`, `do_play_instrument`, `dowrite`, `hornoplenty`, `light_cocktail`, `unbless`, `use_camera`, `use_candelabrum`, `use_candle`, `use_cream_pie`, `use_crystal_ball`, `use_figurine`, `use_grapple`, `use_grease`, `use_lamp`, `use_leash`, `use_magic_whistle`, `use_mirror`, `use_pole`, `use_royal_jelly`, `use_saddle`, `use_stethoscope`, `use_stone`, `use_tin_opener`, `use_tinning_kit`, `use_towel`, `use_trap`, `use_unicorn_horn`, `use_whip`, `use_whistle` |
+| apply.c `doapply` | *`is_art`*, *`set_bknown`*, `Blindf_off`, `Blindf_on`, `bagotricks`, `cursed`, `do_play_instrument`, `dowrite`, `hornoplenty`, `light_cocktail`, `unbless`, `use_camera`, `use_candelabrum`, `use_candle`, `use_cream_pie`, `use_crystal_ball`, `use_figurine`, `use_grapple`, `use_grease`, `use_lamp`, `use_leash`, `use_magic_whistle`, `use_mirror`, `use_royal_jelly`, `use_saddle`, `use_stethoscope`, `use_stone`, `use_tin_opener`, `use_tinning_kit`, `use_towel`, `use_trap`, `use_unicorn_horn`, `use_whip`, `use_whistle` |
 | apply.c `figurine_location_checks` | *`isok`* |
 | apply.c `flip_coin` | `splitobj` |
 | apply.c `get_valid_polearm_position` | *`isok`* |
@@ -513,7 +513,7 @@ Silent calls are in italics.
 | fountain.c `dryup` | *`get_iter_mons`* |
 | getpos.c `auto_describe` | `is_valid_travelpt` |
 | getpos.c `gather_locs_interesting` | *`isok`*, *`selection_getpoint`* |
-| getpos.c `getpos` | *`cmdq_add_key`*, *`movecmd`*, `do_run` (callback), `do_rush` (callback), `handle_tip` |
+| getpos.c `getpos` | *`cmdq_add_key`*, *`movecmd`*, `do_run` (callback), `do_rush` (callback) |
 | getpos.c `known_vibrating_square_at` | *`t_at`* |
 | hack.c `air_turbulence` | *`on_level`* |
 | hack.c `avoid_moving_on_liquid` | *`is_pool_or_lava`* |

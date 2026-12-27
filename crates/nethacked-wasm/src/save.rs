@@ -81,6 +81,12 @@ impl WasmGameSession {
         serde_json::to_string(&self.session.cursor_start(prompt_id)).unwrap_or_default()
     }
 
+    /// `{"window": [..], "line": ".."}` at the first cursor of a game (C's tip), else `null`.
+    #[wasm_bindgen(js_name = cursorTipJson)]
+    pub fn cursor_tip_json(&mut self, prompt_id: &str, text: &str) -> String {
+        serde_json::to_string(&self.session.cursor_tip(prompt_id, text)).unwrap_or_default()
+    }
+
     /// C's text for an empty inventory, localized.
     #[wasm_bindgen(js_name = emptyInventoryText)]
     pub fn empty_inventory_text(&self) -> String {

@@ -5,7 +5,7 @@
 // Every error is an Ask or a Refused reply, never the large Done.
 #![allow(clippy::result_large_err)]
 
-use nethacked_i18n::Messages;
+use nethacked_i18n::{GetposGoal, Messages};
 use nethacked_sim::question::{ItemsAsk, PendingQuestion};
 use nethacked_sim::{ActionAst, SimulationWorld};
 use nethacked_types::Coord;
@@ -13,6 +13,13 @@ use nethacked_types::Coord;
 use crate::command::{refuse, Answer, Plan, Prompt, PromptKind, Reply};
 use crate::getobj::Answers;
 use crate::session::AgentSession;
+
+/// [`AgentSession::cursor_tip`].
+#[derive(Debug, Clone, PartialEq, Eq, serde::Serialize)]
+pub struct CursorTip {
+    pub window: Vec<String>,
+    pub line: String,
+}
 
 impl AgentSession {
     /// The line that `;` would say of `c`, for a client that shows what is
@@ -47,6 +54,26 @@ impl AgentSession {
         } else {
             hero()
         }
+    }
+
+    /// What C shows when a cursor first opens for the prompt `prompt_id`, `text`: the
+    /// window of its tip and the line that then stands over the map. `None`: no tip.
+    // C: getpos.c getpos; hack.c handle_tip
+    pub fn cursor_tip(&mut self, prompt_id: &str, text: &str) -> Option<CursorTip> {
+        let goal = match prompt_id {
+            "getpos:travel" => Some(GetposGoal::Destination),
+            "getpos:glance" => Some(GetposGoal::Location),
+            "question:answer" => self.world().asked_goal(),
+            _ => None,
+        };
+        let window = self.world_mut().getpos_tip()?;
+        let locale = self.world().locale;
+        let line = goal.map_or_else(
+            || text.to_string(),
+            |g| Messages::move_cursor_to(g.text(locale), locale),
+        );
+        self.remember_lines(std::slice::from_ref(&line));
+        Some(CursorTip { window, line })
     }
 
     // C: pager.c doquickwhatis
