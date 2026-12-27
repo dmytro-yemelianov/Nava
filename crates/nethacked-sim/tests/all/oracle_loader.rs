@@ -380,7 +380,7 @@ fn load_table_reads_sight_and_names() {
 #[test]
 fn the_skipped_fields_are_named() {
     let (_, skipped) = oracle::world_with_skipped(&oracle::load("walk-room"));
-    assert!(skipped.contains("hero.uluck"));
+    assert!(skipped.contains("hero.uz0"));
 }
 
 // The hero's properties (C `u.uprops[]`).
@@ -943,8 +943,7 @@ fn every_field_of_a_hero_and_a_vitals_line_is_compared_or_skipped() {
             }
             let planted = format!("{tag} {}", with_key(head, key, &new));
             let kinds = plant_over(&base, &planted);
-            let known_skipped = skipped.contains(&key.as_str())
-                || ["qexpelled", "udemigod"].contains(&key.as_str());
+            let known_skipped = skipped.contains(&key.as_str()) || key == "qexpelled";
             if known_skipped {
                 assert!(!kinds.contains(&kind), "{tag} {key} is skipped");
             } else {
