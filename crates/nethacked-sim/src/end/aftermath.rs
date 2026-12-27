@@ -24,7 +24,6 @@ impl SimulationWorld {
         let Some((how, taken)) = self.ending.game.as_ref().map(|g| (g.how, g.taken)) else {
             return;
         };
-        let killer = self.noted_killer(how);
         let got_out = matches!(how, EndHow::Escaped | EndHow::Ascended);
         let mydogs = match got_out {
             true => self.keepdogs(true, ev),
@@ -43,6 +42,7 @@ impl SimulationWorld {
             let endtime = self.ending.game.as_ref().and_then(|g| g.endtime);
             self.savebones(how, endtime, corpse, ev);
         }
+        let killer = self.noted_killer(how); // of what the bones left her
         if got_out {
             self.end_valuables(&mydogs, stopped);
         }

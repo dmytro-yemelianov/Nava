@@ -132,3 +132,18 @@ fn worn_gold_dragon_scales_shine_no_more_in_the_bones() {
         assert!(!mail.expect("her mail").obj.lamplit, "{how:?}");
     }
 }
+
+// GR38-18. C: end.c really_done, which notes the Amulet once the bones have taken it
+#[test]
+fn the_record_has_no_amulet_that_lies_in_the_bones() {
+    let (w, body) = bones(EndHow::Starving, |w| {
+        let hers = ItemLocation::CarriedBy(w.player_id);
+        let amulet = create_item_record(K::AMULET_OF_YENDOR, hers, Buc::Uncursed);
+        w.arena.spawn_item(amulet);
+    });
+    // resetobjs leaves a cheap plastic imitation of it
+    let name = &w.ruleset.item_by_id(K::FAKE_AMULET_OF_YENDOR).unwrap().name;
+    assert!(body.level.items.iter().any(|(_, i)| i.name == *name));
+    let line = &w.game_end().expect("ended").record_line;
+    assert!(line.ends_with("starvation\n"), "{line}");
+}
