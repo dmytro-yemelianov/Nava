@@ -27,7 +27,7 @@ pub fn always_cursed_in_bones(name: &str) -> bool {
 }
 
 impl SimulationWorld {
-    /// An object of a bones level as it is read back (C `savebones`, bones.c
+    /// An object of a bones level as it is read back (as `savebones` of bones.c
     /// :104, saves it; `getlev`, restore.c:255, numbers it): what the old hero
     /// knew of it is gone, and it takes a new number.
     fn restore_bones_object(&mut self, id: ItemId) {
@@ -91,7 +91,7 @@ impl SimulationWorld {
     // not modelled: the sex of the dead hero, `mextra->ebones`, and what C
     // does first, `clear_bypasses` and `unpunish` (M8)
     // not modelled: `unleash_all`, `dismount_steed` for bones (M8)
-    // C: bones.c savebones
+    // C: part of `savebones` (bones.c)
     fn make_bones_ghost(&mut self, bones: &BonesData, events: &mut Vec<GameEvent>) {
         let Some(species) = self.species_named("ghost") else {
             return;
