@@ -63,7 +63,10 @@ impl MenuObj {
     pub fn priced_name(self, w: &mut SimulationWorld) -> String {
         let name = self.doname(w);
         match self.item() {
-            Some(id) if !w.is_unpaid(id) => w.doname_with_price(id),
+            Some(id) if !w.is_unpaid(id) => {
+                w.record_shown_price(id, true);
+                w.doname_with_price(id)
+            }
             _ => name,
         }
     }

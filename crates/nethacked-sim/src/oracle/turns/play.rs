@@ -14,12 +14,12 @@ use super::super::Draw;
 use super::keys::Command;
 use super::pages::{compared, lines_of};
 use super::replies::{self, without_debug};
-use super::{magic_keys, setup};
+use super::{list_keys, magic_keys, setup};
 use crate::events::GameEvent;
 use crate::polyself::POLY_CONTROLLED;
-use crate::world::SimulationWorld;
+use crate::world::{say, SimulationWorld};
 use nethacked_i18n::Messages;
-use nethacked_types::MAXULEV;
+use nethacked_types::{Direction, MAXULEV};
 
 pub(super) type Found = Option<(Option<u32>, DiffKind, String, Option<&'static str>)>;
 
@@ -45,6 +45,7 @@ fn answered_here(
         // its window is the frontend's, but for the line of an empty pack
         // C: invent.c ddoinv
         Command::Pack => {
+            let _ = actual.display_pickinv_observe(None, None);
             if actual.invent().is_empty() && actual.ending.gold_oid.is_none() {
                 let text = Messages::not_carrying_anything(actual.locale);
                 events.push(GameEvent::LogMessage { text: text.into() });
@@ -54,6 +55,17 @@ fn answered_here(
             if let Some((at, name)) = magic_keys::square_and_name(replies) {
                 actual.do_mgivenname(at, name, &mut events);
             }
+        }
+        Command::Discoveries => events.push(list_keys::discoveries(actual)),
+        Command::ClassDiscoveries => events.extend(list_keys::class_discoveries(actual, replies)),
+        Command::Refused(name) => {
+            let line = actual.refuses_m(name).unwrap_or_default();
+            say(&mut events, &line);
+        }
+        Command::WizKill(squares) => list_keys::slay(actual, squares, &mut events),
+        Command::FireNothing => {
+            events = actual.step_player_action(ActionAst::Fire(Direction::None));
+            say(&mut events, Messages::never_mind(actual.locale)); // C: invent.c getobj
         }
         Command::WizDetect => {
             actual.findit(&mut events);
@@ -86,6 +98,11 @@ fn step(
     if let Some(events) = answered_here(actual, &command, replies) {
         return events;
     }
+    if let Command::AfterTwoPrefixes(command) = command {
+        actual.do_reqmenu(&mut events);
+        events.extend(step(actual, *command, replies, false));
+        return events;
+    }
     let debug_polyself = matches!(command, Command::Polyself);
     let action = match command {
         Command::Act(action) => Some(action),
@@ -112,13 +129,15 @@ fn step(
     };
     events.extend(match action {
         Some(action) if forced => actual.step_menu_requested(action),
-        Some(action) => actual.step_player_action(action),
+        Some(action) => {
+            if matches!(action, ActionAst::ItemMenu(_)) {
+                actual.display_pickinv_observe(None, None); // its window came first
+            }
+            actual.step_player_action(action)
+        }
         None => Vec::new(),
     });
-    let mut replies = replies.iter();
-    while let Some(reply) = replies::shop_reply(actual, &mut replies) {
-        events.extend(actual.step_player_action(ActionAst::Answer(reply)));
-    }
+    answer_all(actual, replies, &mut events);
     if debug_polyself {
         // it took no time, and the loop comes round to the next key
         actual.m_everyturn_effect(actual.player_id, &mut events); // C: allmain.c:481
@@ -127,6 +146,14 @@ fn step(
         events.extend(actual.step_player_action(ActionAst::Wait));
     }
     events
+}
+
+/// Answers what the engine asks, as C was answered.
+fn answer_all(actual: &mut SimulationWorld, replies: &[String], events: &mut Vec<GameEvent>) {
+    let mut replies = replies.iter();
+    while let Some(reply) = replies::shop_reply(actual, &mut replies) {
+        events.extend(actual.step_player_action(ActionAst::Answer(reply)));
+    }
 }
 
 /// Plays one action on `actual` (after C's `m` prefix when `forced`) and
@@ -168,13 +195,13 @@ pub(super) fn play(
     if dead && touched.outlived {
         rust.truncate(msgs.len()); // C's `really_done` did not run
     }
-    if rust != msgs.iter().map(|m| without_debug(m)).collect::<Vec<_>>() {
-        return Some((
-            None,
-            DiffKind::Message,
-            format!("C {msgs:?}, Rust {rust:?}"),
-            stub,
-        ));
+    let c = msgs
+        .iter()
+        .map(|m| without_debug(m))
+        .filter(|m| compared(m));
+    if rust != c.collect::<Vec<_>>() {
+        let text = format!("C {msgs:?}, Rust {rust:?}");
+        return Some((None, DiffKind::Message, text, stub));
     }
     if touched.outlived && !dead {
         let text = "C's hero dies in this command (Die?), Rust's lives on";

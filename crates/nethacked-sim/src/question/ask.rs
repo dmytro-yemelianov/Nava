@@ -323,8 +323,9 @@ impl SimulationWorld {
             Then::DropCorpse { obj, drops } => {
                 self.drop_corpse_answered(obj, drops, said == Said::Yes, events);
             }
+            Then::ItemActions { obj } => self.item_deed_answered(obj, said, events),
             // each card gives its continuation here
-            Then::ItemActions { .. } | Then::MoreInfo { .. } | Then::Reroll => {}
+            Then::MoreInfo { .. } | Then::Reroll => {}
         }
     }
 

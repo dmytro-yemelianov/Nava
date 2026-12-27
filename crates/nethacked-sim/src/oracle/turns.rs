@@ -10,7 +10,7 @@
 
 use std::collections::BTreeSet;
 
-use nethacked_core::ActionAst;
+use nethacked_core::{ActionAst, GoldUse};
 use nethacked_i18n::monnam::display::{Helper, Word};
 use nethacked_i18n::{Locale, Messages};
 
@@ -21,12 +21,14 @@ use super::{Draw, Trace, TraceEvent};
 use crate::world::SimulationWorld;
 
 mod keys;
+mod list_keys;
 mod magic_keys;
 mod menu_keys;
 mod pages;
 mod play;
 mod replies;
 mod setup;
+mod way_keys;
 use keys::{
     answers_after, asked_replies, cursor_moved, cursor_reply, group_action, is_answer, is_prefix,
     is_setup, picked, travel_action, travel_picking, Command,
@@ -170,6 +172,10 @@ impl Turns {
             self.cursor = Some(self.group.len());
             return;
         }
+        // the prompts of `#wizkill` and what its cursor describes
+        if list_keys::slaying(&self.group) && !m.starts_with("You ") {
+            return;
+        }
         let travel = travel_picking(&self.group) && !self.msgs.is_empty();
         if travel || self.cursor_moves() || m.starts_with("(For instructions type a '") {
             return;
@@ -271,8 +277,7 @@ impl Turns {
         self.report.played += 1;
         self.exp.end_group(); // the monsters of a new level
 
-        // C's `m` prefix forces a search or a rest (iflags.menu_requested)
-        let forced = !travels && group.iter().any(|g| g == "key m");
+        let (action, forced) = after_prefixes(&group, action, travels);
         let found = play(
             actual,
             (action, &replies),
@@ -299,9 +304,23 @@ impl Turns {
     }
 }
 
+/// C's `m` prefix forces a search or a rest (`iflags.menu_requested`); twice, it is none.
+fn after_prefixes(group: &[String], action: Command, travels: bool) -> (Command, bool) {
+    let prefixes = group.iter().filter(|g| *g == "key m").count();
+    let action = match prefixes {
+        2.. => Command::AfterTwoPrefixes(Box::new(action)),
+        _ => action,
+    };
+    (action, !travels && prefixes > 0)
+}
+
 /// The first answer of `e` named the object, unless she was asked about the floor.
 fn drop_object_answer(action: &Command, replies: &mut Vec<String>) {
-    if matches!(action, Command::Act(ActionAst::Eat(_))) && !replies.is_empty() {
+    let named = matches!(
+        action,
+        Command::Act(ActionAst::Eat(_) | ActionAst::ItemMenu(_) | ActionAst::Gold(GoldUse::Menu))
+    );
+    if named && !replies.is_empty() {
         replies.remove(0);
     }
 }
@@ -366,7 +385,8 @@ pub fn replay_turns_from(t: &Trace, prepare: impl Fn(&mut SimulationWorld)) -> T
         if let TraceEvent::Cmd(c) = e {
             let last_key = s.group.last().and_then(|g| g.strip_prefix("key "));
             let last_is_prefix = last_key.is_some_and(is_prefix);
-            let picking = travel_picking(&s.group) || s.cursor_moves();
+            let picking =
+                travel_picking(&s.group) || s.cursor_moves() || list_keys::slaying(&s.group);
             if !is_answer(c) && !last_is_prefix && !picking && !s.close_before_more() {
                 break;
             }

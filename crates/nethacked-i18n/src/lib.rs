@@ -20,11 +20,13 @@ mod hero;
 mod identifying;
 pub mod imagined;
 mod invent;
+mod item_deeds; // the menu of what to do with an object (M8b I2)
 mod monmove;
 pub mod monnam;
 mod monster_lines;
 mod moon;
 pub mod naming;
+mod pack_lines; // `$`, `#wipe`, belongings, the prefix `m` (M8b I2)
 pub use naming::NameWhat;
 pub use religion::glow::{AltarWater, GlowingRing, HeroGlow};
 pub use religion::offering::{OfferLine, Rite, Turning};
@@ -72,6 +74,7 @@ pub use hero::{CantHide, GazeLine, HeroFound, Hiding, PowerLine}; // #monster
 pub use identifying::{GemGift, Reappears};
 pub use imagined::Imagined;
 pub use invent::Adjusted;
+pub use item_deeds::{ApplyTo, ItemDeed, ReadWhat, Which, WornKind};
 pub use monster_lines::MirrorSelf; // the mirror (M7a W1)
 pub use monster_lines::Wail; // what a hero near her death is told (M7c Y3)
 pub use monster_lines::{next_boulder, BarSound, BoulderPlug, GateStr, Muffled, PastBoulder};

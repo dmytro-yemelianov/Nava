@@ -74,7 +74,7 @@ impl SimulationWorld {
         if !self.invent().is_empty() {
             // 'i' unless there are so many containers that it is in use
             let letter = match rows.len() {
-                0..=8 => 'i',
+                0..=8 if !self.options.lootabc => 'i',
                 n => letters.clone().nth(n).unwrap_or('i'),
             };
             rows.push(QuestionRow {

@@ -6,7 +6,6 @@ use crate::world::SimulationWorld;
 
 mod look;
 mod menus;
-mod pack;
 mod walk;
 
 /// The names of the stubs entered, in order, each with the draws the tape had

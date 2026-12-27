@@ -77,6 +77,7 @@ impl SimulationWorld {
             return events;
         }
         self.record_repeat(&action);
+        self.reassign_for(&action);
         let mut events = self.finish_armor_delay(&action);
         let asked = self.asked_way();
         if asked.is_none() {

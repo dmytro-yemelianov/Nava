@@ -106,10 +106,17 @@ fn menu(p: &Prompt) -> Vec<(String, String)> {
     }
 }
 
+fn row_text(row: MenuItem) -> String {
+    match row.heading {
+        true => row.text,
+        false => format!("{} - {}", row.keys, row.text),
+    }
+}
+
 fn page(p: Prompt) -> Vec<String> {
     match p.kind {
-        PromptKind::Page { lines } => lines,
-        other => panic!("expected a page, got {other:?}"),
+        PromptKind::Menu { items, .. } => items.into_iter().map(row_text).collect(),
+        other => panic!("expected a menu, got {other:?}"),
     }
 }
 

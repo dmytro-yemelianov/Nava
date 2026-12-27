@@ -4,7 +4,7 @@
 
 use nethacked_data::mondata::hides_under;
 use nethacked_i18n::{Messages, NameWhat};
-use nethacked_sim::{ActionAst, DiscoClass, DiscoLine, SimulationWorld};
+use nethacked_sim::{ActionAst, DiscoClass, DiscoLine, GoldUse, OverviewRow, SimulationWorld};
 use nethacked_types::Coord;
 
 use super::{nothing, Arm};
@@ -40,15 +40,63 @@ impl AgentSession {
         }
     }
 
-    /// `^O`: the levels she remembers, in a window.
-    // C: dungeon.c dooverview
+    /// `$`: how much gold she has; after `m` the inventory's row of it, whose pick
+    /// opens the menu of what can be done with it.
+    // C: invent.c doprgold
+    pub(crate) fn show_gold(&mut self, answers: &mut Answers) -> Arm {
+        let w = self.world_mut();
+        let gold = w.purse_name().filter(|_| w.player_gold > 0);
+        let Some(gold) = gold.filter(|_| self.menu_prefix) else {
+            return Ok(Plan::Act(ActionAst::ShowGold));
+        };
+        let mut events = Vec::new();
+        self.world_mut().doprgold(&mut events);
+        let said = lines_of_events(events);
+        said.into_iter().for_each(|line| answers.say(line));
+        let ask = MenuAsk {
+            id: "showgold",
+            title: answers.said().join("  "),
+            how: MenuMode::One,
+        };
+        match ask.select(vec![(Some(()), line(gold, '$'))], answers)? {
+            Some(picks) if !picks.is_empty() => Ok(Plan::Act(ActionAst::Gold(GoldUse::Menu))),
+            _ => nothing(),
+        }
+    }
+
+    /// `^O`: the levels she remembers, in a window; after `m` a menu of them, whose
+    /// pick she names.
+    // C: dungeon.c dooverview, show_overview, donamelevel
     pub(crate) fn overview(&mut self, answers: &mut Answers) -> Arm {
+        if self.menu_prefix {
+            return self.name_a_level(answers);
+        }
         if answers.take().is_some() {
             return nothing();
         }
         let mut events = Vec::new();
         self.world_mut().dooverview(&mut events);
         Err(window("overview", lines_of_events(events)))
+    }
+
+    // C: dungeon.c show_overview
+    fn name_a_level(&mut self, answers: &mut Answers) -> Arm {
+        let w = self.world_mut();
+        let row = |r: OverviewRow| match r.level {
+            Some(lev) => (Some(lev), auto_line(r.text, None)),
+            None if r.heading => (None, heading(r.text)),
+            None => (None, line(r.text, "")),
+        };
+        let rows = w.overview_rows(-1, 0).into_iter().map(row).collect();
+        let ask = MenuAsk {
+            id: "overview",
+            title: String::new(),
+            how: MenuMode::One,
+        };
+        if let Some((lev, _)) = ask.select(rows, answers)?.unwrap_or_default().first() {
+            w.query_annotation(Some(*lev)); // the engine waits for the name
+        }
+        nothing()
     }
 
     /// C: the `m` row of `docallcmd`: getpos, then `do_mgivenname`'s question.
@@ -199,11 +247,10 @@ impl AgentSession {
 
     /// Asks for the order of the lists, which stays for the next ones; false
     /// for an escape, which ends the command. C asks after the prefix `m`
-    /// alone (`iflags.menu_requested`); the commands here have no prefix, so
-    /// a count typed before them stands for it.
+    /// alone.
     // C: o_init.c choose_disco_sort
     fn choose_disco_sort(&mut self, one_class: bool, answers: &mut Answers) -> Result<bool, Reply> {
-        if self.prefix == 0 {
+        if !self.menu_prefix {
             return Ok(true);
         }
         let w = self.world_mut();
@@ -232,7 +279,7 @@ impl AgentSession {
 }
 
 /// The rows of `docallcmd`'s menu, with C's letters and second keys.
-// not modelled: the option `lootabc` (M8)
+/// With the option `lootabc` the rows go by a, b and c, and keep the second key.
 // C: part of `docallcmd` (do_name.c)
 fn name_rows(w: &SimulationWorld) -> Vec<Row<NameWhat>> {
     let mut rows = vec![
@@ -244,7 +291,14 @@ fn name_rows(w: &SimulationWorld) -> Vec<Row<NameWhat>> {
     if !w.pack_is_empty() {
         rows.splice(1..1, [(NameWhat::Object, "iy"), (NameWhat::Type, "on")]);
     }
-    let row = |(what, keys)| (Some(what), line(Messages::name_what(what, w.locale), keys));
+    let row = |(what, keys): (NameWhat, &str)| {
+        let text = Messages::name_what(what, w.locale);
+        let item = match w.options.lootabc {
+            true => auto_line(text, keys.chars().nth(1)),
+            false => line(text, keys),
+        };
+        (Some(what), item)
+    };
     rows.into_iter().map(row).collect()
 }
 

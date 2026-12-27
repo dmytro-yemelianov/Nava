@@ -95,6 +95,7 @@ pub mod options;
 #[cfg(feature = "oracle")]
 pub mod oracle;
 mod overview;
+pub use overview::OverviewRow;
 mod pager;
 pub mod peace;
 mod pets;
@@ -125,6 +126,7 @@ pub mod gods;
 mod lights;
 mod lock;
 mod region;
+mod reqmenu; // the prefix `m` (M8b I2)
 mod shknam;
 pub mod sight;
 mod sit;

@@ -1,8 +1,8 @@
 //! The see-worn commands: `)` `[` `=` `"` `(` `*` (C `invent.c doprwep`,
 //! `doprarm`, `doprring`, `dopramulet`, `doprtool`, `doprinuse`). One
 //! object is told as `prinv`'s line; several are `display_inventory`'s
-//! in-use menu, shown as a page. Not modelled: the `m` prefix and the item
-//! actions a pick in that menu offers (`itemactions`) and lit lamps (M8).
+//! in-use menu, as is one after `m`; a pick there opens the menu of what can
+//! be done with it. Not modelled: lit lamps (M8).
 
 use nethacked_arena::ItemId;
 use nethacked_core::ac::ArmorSlot;
@@ -11,9 +11,10 @@ use nethacked_i18n::{InUse, Messages};
 use nethacked_sim::SimulationWorld;
 use nethacked_types::ItemClass;
 
-use super::Arm;
-use crate::command::{Command, Plan, Prompt, PromptKind, Reply};
+use super::{item_menu, nothing, Arm};
+use crate::command::{Command, MenuMode, Plan, Prompt, PromptKind, Reply};
 use crate::getobj::{carried_ids, Answers};
+use crate::menus::{heading, line, Row};
 use crate::naming::{doname, xprname};
 use crate::session::AgentSession;
 
@@ -45,7 +46,13 @@ impl AgentSession {
         let slot = |m| w.worn().slot(m);
         let no_armor = w.no_armor_line();
         let (ids, label, none): (Vec<ItemId>, _, &str) = match cmd {
-            Command::SeeWeapon => return Ok(Plan::Tell(doprwep(w))),
+            Command::SeeWeapon if !self.menu_prefix || w.uwep().is_none() => {
+                return Ok(Plan::Tell(doprwep(w)))
+            }
+            Command::SeeWeapon => {
+                let held = [w.uwep(), w.uswapwep(), w.uquiver()];
+                (held.into_iter().flatten().collect(), None, "")
+            }
             // C: invent.c doprarm (uarm, uarmc, uarms, uarmh, uarmg, uarmf, uarmu)
             Command::SeeArmor => {
                 use ArmorSlot::*;
@@ -85,7 +92,7 @@ impl AgentSession {
         match ids.as_slice() {
             [] => Ok(Plan::Tell(vec![none.into()])),
             // C display_pickinv: one object of interest is a message line
-            [id] => Ok(Plan::Tell(vec![xprname(w, *id, true)])),
+            [id] if !self.menu_prefix => Ok(Plan::Tell(vec![xprname(w, *id, true)])),
             _ => in_use_page(w, cmd, &ids, label, false, answers),
         }
     }
@@ -148,47 +155,64 @@ fn in_use_page(
     hands: bool,
     answers: &mut Answers,
 ) -> Arm {
-    if answers.take().is_some() {
-        return Ok(Plan::Show(Vec::new()));
-    }
-    let loc = w.locale;
-    let gloves = w.worn_in(ArmorSlot::Gloves).is_some();
-    let mut rows: Vec<(usize, u8, String)> = ids
-        .iter()
-        .map(|id| {
-            let (rating, class) = classify(w, *id);
-            let letter = crate::naming::letter(w, *id);
-            (rating, class, format!("{letter} - {}", doname(w, *id)))
-        })
-        .collect();
-    if hands {
-        let row = format!(
-            "- - {}",
-            Messages::no_weapon_hands(gloves, &w.hands_word(), loc)
-        );
-        rows.push((10, 3, row));
-    }
-    rows.sort_by(|a, b| b.0.cmp(&a.0));
-    let mut lines = vec![Messages::in_use_heading(InUse::Top, loc).to_string()];
-    let mut class = 0;
-    for (_, c, row) in rows {
-        if c != class {
-            let heading = match c {
-                1 => InUse::Miscellaneous,
-                2 => InUse::Armor,
-                3 => InUse::Weapons,
-                _ => label.unwrap_or(InUse::Accessories),
-            };
-            lines.push(Messages::in_use_heading(heading, loc).into());
-            class = c;
-        }
-        lines.push(row);
+    let rows = in_use_rows(w, ids, label, hands);
+    if let Some(answer) = answers.take() {
+        let picks = answer.picks().unwrap_or_default();
+        let picked = picks.first().and_then(|(row, _)| rows.get(*row)?.0);
+        return match picked {
+            Some(id) => item_menu(w, id),
+            None => nothing(),
+        };
     }
     Err(Reply::Ask(Prompt {
         id: format!("display_inventory:{}", cmd_name(cmd)),
         text: String::new(),
-        kind: PromptKind::Page { lines },
+        kind: PromptKind::Menu {
+            items: rows.into_iter().map(|(_, item)| item).collect(),
+            mode: MenuMode::One,
+        },
     }))
+}
+
+/// The rows of [`in_use_page`].
+// C: invent.c display_pickinv
+fn in_use_rows(
+    w: &SimulationWorld,
+    ids: &[ItemId],
+    label: Option<InUse>,
+    hands: bool,
+) -> Vec<Row<ItemId>> {
+    let loc = w.locale;
+    let mut listed: Vec<(usize, u8, Row<ItemId>)> = ids
+        .iter()
+        .map(|id| {
+            let (rating, class) = classify(w, *id);
+            let letter = crate::naming::letter(w, *id);
+            (rating, class, (Some(*id), line(doname(w, *id), letter)))
+        })
+        .collect();
+    if hands {
+        let gloves = w.worn_in(ArmorSlot::Gloves).is_some();
+        let text = Messages::no_weapon_hands(gloves, &w.hands_word(), loc);
+        listed.push((10, 3, (None, line(text, '-'))));
+    }
+    listed.sort_by(|a, b| b.0.cmp(&a.0));
+    let head = |what| (None, heading(Messages::in_use_heading(what, loc)));
+    let mut rows = vec![head(InUse::Top)];
+    let mut class = 0;
+    for (_, c, row) in listed {
+        if c != class {
+            rows.push(head(match c {
+                1 => InUse::Miscellaneous,
+                2 => InUse::Armor,
+                3 => InUse::Weapons,
+                _ => label.unwrap_or(InUse::Accessories),
+            }));
+            class = c;
+        }
+        rows.push(row);
+    }
+    rows
 }
 
 // C: invent.c doprinuse

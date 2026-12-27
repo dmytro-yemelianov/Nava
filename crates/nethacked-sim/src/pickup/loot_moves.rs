@@ -9,7 +9,6 @@ use super::loot::Looted;
 use super::stash::Stashed;
 use super::Pickup;
 use crate::events::GameEvent;
-use crate::invent::SortLoot;
 use crate::question::{
     LiftQuestion, LootQuestion, LootRun, LootStage, LootStep, PendingQuestion, QuestionRow,
     SellQuestion, StashRest,
@@ -64,9 +63,14 @@ impl SimulationWorld {
             (true, 'q', LootRow::Quit { used: run.used }),
         ];
         let the_box = self.thesimpleoname(obj);
+        // C `lootchars`, `abc_chars`
+        let abc = |letter: char| match "oibrs".find(letter) {
+            Some(at) if self.options.lootabc => char::from(b"abcde"[at]),
+            _ => letter,
+        };
         let rows = (choices.into_iter().filter(|c| c.0)).map(|(_, letter, row)| QuestionRow {
             item: obj,
-            letter,
+            letter: abc(letter),
             text: Messages::loot_row(row, &the_box, loc),
         });
         self.pending = Some(PendingQuestion::Loot(LootQuestion {
@@ -371,11 +375,14 @@ impl SimulationWorld {
         }
         let name = self.xname_observe(obj);
         say(events, &Messages::container_holds(&name, self.locale));
-        for item in self.sortloot(&inside, SortLoot::Loot) {
+        for item in self.sortloot(&inside, self.menu_sort(false)) {
             let name = self.doname_observe(item);
             let name = match self.is_unpaid(item) {
                 true => name,
-                false => self.doname_with_price(item),
+                false => {
+                    self.record_shown_price(item, true);
+                    self.doname_with_price(item)
+                }
             };
             say(events, &format!("  {name}"));
         }

@@ -1,12 +1,13 @@
 //! The keys of options, help and menus (M8b), and the commands of other files that are
 //! tried before the keys of `action_of`.
 
-use nethacked_core::ActionAst;
+use nethacked_core::{ActionAst, GoldUse};
 use nethacked_data::WornMask;
 use nethacked_types::Direction;
 
-use super::keys::{kick_from_the_saddle, Command};
+use super::keys::Command;
 use super::magic_keys::{magic_command, zap_direction};
+use super::way_keys::kick_from_the_saddle;
 use crate::world::SimulationWorld;
 
 /// A direction that is none, the saddle's kick, magic and M8b's menus, in that order.
@@ -23,6 +24,18 @@ pub(super) fn early_command(
     match steed.or_else(|| magic_command(key, answers, world)) {
         Some(command) => Some(Ok(command)),
         None => menu_command(key, answers, world),
+    }
+}
+
+/// A key after `m` whose window is the frontend's, or that does not take the prefix.
+// C: cmd.c rhack, accept_menu_prefix
+pub(super) fn after_m(prefix: &str, key: &str) -> Option<Command> {
+    match (prefix, key) {
+        ("m", "r") => Some(Command::Refused("read")),
+        ("m", "i") => Some(Command::Refused("inventory")),
+        // one weapon is a menu too; the goal's menu was left alone
+        ("m", ")" | "_") => Some(Command::Inventory),
+        _ => None,
     }
 }
 
@@ -81,7 +94,9 @@ fn menu_command(
         "@" => ActionAst::TogglePickup,
         // her coins alone from its menu are a drop of gold
         "D" if answers != ["pick $"] => ActionAst::DropTypes,
+        "$" if answers.first() == Some(&"pick $") => ActionAst::Gold(GoldUse::Menu),
         "$" => ActionAst::ShowGold,
+        "`" => return Some(Ok(Command::ClassDiscoveries)),
         "?" => ActionAst::Help,
         "&" => ActionAst::WhatDoes,
         "v" => ActionAst::VersionShort,
@@ -90,9 +105,8 @@ fn menu_command(
         "/" => return Some(Ok(Command::NotPorted("dowhatis", "L1"))),
         // the letter of an object of the inventory's window opens its menu
         "i" => match answers {
-            [pick, ..] if answers.get(1) != Some(&"pick a") => {
-                return item_menu(pick.strip_prefix("pick ")?)
-            }
+            ["pick $", ..] => ActionAst::Gold(GoldUse::Menu),
+            [pick, ..] => return item_menu(pick.strip_prefix("pick ")?),
             _ => return None,
         },
         _ => return None,

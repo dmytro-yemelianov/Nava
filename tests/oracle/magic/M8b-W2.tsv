@@ -2,8 +2,8 @@ w2-all	stub disclose	1
 w2-attack	differs Draw	0
 w2-attack-confirm	differs Draw	0
 w2-confirm-pray	whole	1
-w2-die	unplayed command 0: key "#" ["ext wizkill"] has no action in replay_turns
-w2-die-off	unplayed command 0: key "#" ["ext wizkill"] has no action in replay_turns
+w2-die	differs Draw	0
+w2-die-off	differs Draw	0
 w2-eat	whole	1
 w2-eat-off	whole	1
 w2-enhance	unplayed command 0: key "#" ["ext enhance", "yn y", "pick a"] has no action in replay_turns

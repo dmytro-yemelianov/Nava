@@ -2,11 +2,10 @@
 //! what the hero has not paid for.
 
 use nethacked_arena::{ItemId, ItemLocation};
-use nethacked_data::object_tables::DEF_INV_ORDER;
 use nethacked_i18n::{objnam, Messages};
-use nethacked_sim::SimulationWorld;
+use nethacked_sim::{ActionAst, GoldUse, SimulationWorld};
 
-use super::{nothing, Arm};
+use super::{item_menu, nothing, Arm};
 use crate::command::{MenuMode, Plan};
 use crate::getobj::{carried_ids, Answers};
 use crate::menus::{self, CategoryFlags, MenuAsk, Obj, Objlist, ObjlistFlags, Pick};
@@ -48,7 +47,7 @@ impl AgentSession {
             return used_up(w, answers);
         }
         let flags = ObjlistFlags {
-            use_invlet: true,
+            use_invlet: w.options.fixinv,
             venom: true,
             this_title: this_title(w, kind),
             ..ObjlistFlags::default()
@@ -60,9 +59,12 @@ impl AgentSession {
         };
         let this_type = |w: &SimulationWorld, obj| kind.this_type_only(w, obj);
         match menus::query_objlist(w, &pack, flags, ask, &this_type, answers)? {
-            // not modelled: the menu of what to do with the one picked
-            // (itemactions, M8)
-            Objlist::Picked(_) | Objlist::Nothing | Objlist::Cockatrice => nothing(),
+            Objlist::Picked(picks) => match picks.first() {
+                Some((Obj::Item(id), _)) => item_menu(w, *id),
+                Some((Obj::Purse, _)) => Ok(Plan::Act(ActionAst::Gold(GoldUse::Menu))),
+                None => nothing(),
+            },
+            Objlist::Nothing | Objlist::Cockatrice => nothing(),
         }
     }
 }
@@ -98,6 +100,7 @@ fn dounpaid(w: &mut SimulationWorld, pack: &[ItemId], answers: &mut Answers) -> 
     if answers.take().is_some() {
         return nothing(); // the window is closed
     }
+    w.reassign_loose();
     let mut carried = pack.to_vec();
     carried.retain(|id| w.arena.items[*id].obj.unpaid); // C otmp->unpaid
     let mut contained = Vec::new();
@@ -109,18 +112,19 @@ fn dounpaid(w: &mut SimulationWorld, pack: &[ItemId], answers: &mut Answers) -> 
         _ => false,
     };
     let (mut lines, mut total) = (Vec::new(), 0);
-    for c in DEF_INV_ORDER.iter().copied() {
-        let mut of_class = carried.clone();
-        of_class.retain(|id| Obj::Item(*id).class(w) == c);
-        if !of_class.is_empty() {
+    let mut class = None;
+    if w.options.sortpack {
+        w.group_by_class(&mut carried);
+    }
+    for id in carried {
+        let c = Obj::Item(id).class(w);
+        if w.options.sortpack && class.replace(c) != Some(c) {
             lines.push(Messages::let_to_name(Some(c), true, w.locale));
         }
-        for id in of_class {
-            let letter = w.inv_letter(id);
-            lines.push(unpaid_line(w, id, letter, &mut total));
-        }
+        let letter = w.inv_letter(id);
+        lines.push(unpaid_line(w, id, letter, &mut total));
     }
-    if !contained.is_empty() {
+    if !contained.is_empty() && w.options.sortpack {
         lines.push(Messages::let_to_name(None, true, w.locale));
     }
     for holder in pack.iter().copied() {

@@ -1,12 +1,31 @@
 //! The classification C sorts loot and the sortloot discoveries by.
 
 use nethacked_core::ac::ArmorSlot;
-use nethacked_data::object_tables::DEF_INV_ORDER;
 use nethacked_data::{item_skill_id, ItemKindId as K, Material, ObjIdx};
 use nethacked_types::{ItemClass, Skill};
 
 use crate::mkobj::kinds::is_pudding;
 use crate::world::SimulationWorld;
+
+/// C `def_srt_order[]`: the order of the classes without the option `sortpack`.
+// C: invent.c def_srt_order
+const DEF_SRT_ORDER: [ItemClass; 15] = [
+    ItemClass::Coin,
+    ItemClass::Amulet,
+    ItemClass::Ring,
+    ItemClass::Wand,
+    ItemClass::Potion,
+    ItemClass::Scroll,
+    ItemClass::Spellbook,
+    ItemClass::Gem,
+    ItemClass::Food,
+    ItemClass::Tool,
+    ItemClass::Weapon,
+    ItemClass::Armor,
+    ItemClass::Rock,
+    ItemClass::Ball,
+    ItemClass::Chain,
+];
 
 /// What C's `loot_classify` stores in a `Loot`: lower numbers come first.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
@@ -36,12 +55,15 @@ impl SimulationWorld {
     /// object first unless the hero is blind, which is the caller's here.
     // C: part of `loot_classify` (invent.c)
     pub(crate) fn loot_classify(&self, idx: ObjIdx, seen: bool) -> LootClass {
-        // not modelled: def_srt_order, used without the option sortpack (M8)
         let class = self.objects.row(idx).class;
         let discovered = self.oc_name_known_at(idx);
         let kind = (idx.index() < ObjIdx::COUNT).then(|| idx.kind()).flatten();
-        let place = DEF_INV_ORDER.iter().position(|c| *c == class);
-        let outside = DEF_INV_ORDER.len() + usize::from(class != ItemClass::Venom);
+        let order = match self.options.sortpack {
+            true => self.inv_order(),
+            false => DEF_SRT_ORDER.to_vec(),
+        };
+        let place = order.iter().position(|c| *c == class);
+        let outside = order.len() + usize::from(class != ItemClass::Venom);
         let subclass = match class {
             ItemClass::Armor => self.armor_group(kind),
             ItemClass::Weapon => weapon_group(kind),

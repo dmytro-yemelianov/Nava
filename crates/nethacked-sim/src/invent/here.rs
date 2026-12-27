@@ -126,7 +126,8 @@ impl SimulationWorld {
     /// `look_here`'s name of an object: C `doname_with_price`, whose `xname` observes it.
     fn priced_name(&mut self, obj: ItemId) -> String {
         self.observe_for_name(obj);
-        self.doname(obj) + &self.asked_price(obj)
+        let asked = self.asked_price(obj);
+        self.with_price(obj, self.doname(obj), &asked)
     }
 
     /// `look_here` of a pile too big to name: how many, and the cockatrice
@@ -198,9 +199,8 @@ impl SimulationWorld {
                 return Vec::new();
             }
         }
-        // not modelled: the class headings of display_minventory's menu (M8)
         let mut window = vec![Messages::engulfer_contents(&into, blind, loc)];
-        window.extend(minvent.iter().map(|&id| self.doname_observe(id)));
+        window.extend(self.minventory_lines(mon));
         let ptr = self.ruleset.monster_for_actor(&self.arena.actors[mon]);
         window.push(Messages::swallowed_creatures(ptr.is_some_and(digests), loc).into());
         window.push(an(&self.self_lookat()));

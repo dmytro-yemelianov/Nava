@@ -13,7 +13,6 @@ use crate::world::{say, SimulationWorld};
 impl SimulationWorld {
     /// Wield `obj` to `verb` it ("wield" when `None`); whether it is
     /// wielded after.
-    // not modelled: the option `pushweapon`, off, and its `setuswapwep` (M8)
     // C: wield.c wield_tool
     pub fn wield_tool(
         &mut self,
@@ -68,6 +67,7 @@ impl SimulationWorld {
         if self.uquiver() == Some(obj) {
             self.set_uquiver(None);
         }
+        let oldwep = self.uwep();
         if self.uswapwep() == Some(obj) {
             self.doswapweapon(events);
             // doswapweapon might fail
@@ -77,6 +77,7 @@ impl SimulationWorld {
         } else if self.will_weld(obj) {
             // hope none of ready_weapon()'s early returns apply here...
             self.ready_weapon(Some(obj), events);
+            self.push_weapon(oldwep);
         } else {
             let named = self.obj_name_observe(obj);
             let phrase = self.worn_phrase(obj);
@@ -85,6 +86,7 @@ impl SimulationWorld {
                 &Messages::now_wield(named.obj(), phrase, self.locale),
             );
             self.setuwep(Some(obj), events);
+            self.push_weapon(oldwep);
         }
         if self.uwep().is_some_and(|w| w != obj) {
             return false; // rewielded old object after dying

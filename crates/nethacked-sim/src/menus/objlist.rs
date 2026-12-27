@@ -1,12 +1,10 @@
 //! The menu of objects (C `pickup.c query_objlist`).
 
 use nethacked_arena::ItemId;
-use nethacked_data::object_tables::DEF_INV_ORDER;
 use nethacked_i18n::Messages;
 use nethacked_types::ItemClass;
 
 use super::{MenuLine, MenuObj};
-use crate::invent::SortLoot;
 use crate::world::SimulationWorld;
 
 /// How an object menu lists and picks (C's `qflags` of `query_objlist`, with
@@ -34,10 +32,7 @@ impl SimulationWorld {
         allowed: &[MenuObj],
         flags: ObjlistFlags,
     ) -> Vec<MenuLine<MenuObj>> {
-        let by = match flags.use_invlet {
-            true => SortLoot::Invlet,
-            false => SortLoot::Loot,
-        };
+        let by = self.menu_sort(flags.use_invlet);
         // the gold of the pack has the first letter
         let mut sorted: Vec<MenuObj> = allowed.to_vec();
         sorted.retain(|obj| *obj == MenuObj::Purse);
@@ -47,7 +42,7 @@ impl SimulationWorld {
         let mut rows: Vec<MenuLine<MenuObj>> = title.into_iter().collect();
         let venom = flags.venom.then_some(ItemClass::Venom);
         let mut first = true;
-        for c in DEF_INV_ORDER.iter().copied().chain(venom) {
+        for c in self.inv_order().into_iter().chain(venom) {
             let mut of_class = sorted.clone();
             of_class.retain(|obj| obj.class(self) == c);
             if of_class.is_empty() {

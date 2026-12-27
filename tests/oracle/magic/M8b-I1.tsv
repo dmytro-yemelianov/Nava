@@ -1,37 +1,37 @@
-i1-adjust	unplayed command 0: key "#" ["ext adjust", "yn b", "yn z"] has no action in replay_turns
-i1-autoquiver	differs Draw	0
-i1-autoquiver-nothing	differs Message	0
+i1-adjust	whole	3
+i1-autoquiver	whole	1
+i1-autoquiver-nothing	whole	1
 i1-autoquiver-off	stub help_dir	0
-i1-disc-a	unplayed command 0: key "\\" has no action in replay_turns
-i1-disc-c	unplayed command 0: key "\\" has no action in replay_turns
-i1-disc-o	unplayed command 0: key "\\" has no action in replay_turns
-i1-disc-s	unplayed command 0: key "\\" has no action in replay_turns
-i1-fireassist	differs Draw	2
-i1-fireassist-off	differs Draw	2
-i1-fireassist-swap	differs Draw	4
-i1-fixinv-adjust	unplayed command 0: key "#" ["ext adjust", "yn b", "yn a"] has no action in replay_turns
-i1-fixinv-off	differs Hero	1
+i1-disc-a	whole	2
+i1-disc-c	whole	2
+i1-disc-o	whole	2
+i1-disc-s	whole	2
+i1-fireassist	whole	5
+i1-fireassist-off	whole	6
+i1-fireassist-swap	whole	7
+i1-fixinv-adjust	whole	2
+i1-fixinv-off	whole	6
 i1-goldx	whole	3
 i1-goldx-off	whole	3
 i1-lootabc	differs Message	0
 i1-lootabc-look	stub dowhatis	0
-i1-lootabc-name	unplayed command 0: key "#" ["ext name", "pick a"] has no action in replay_turns
+i1-lootabc-name	whole	1
 i1-lootabc-off	whole	2
 i1-packorder	whole	2
-i1-pushweapon	differs Hero	1
+i1-pushweapon	whole	4
 i1-pushweapon-off	whole	4
-i1-quotes	differs Hero	7
-i1-quotes-off	differs Hero	7
-i1-sortloot-full	differs Draw	3
-i1-sortloot-loot	differs Draw	3
-i1-sortloot-none	differs Draw	3
+i1-quotes	whole	13
+i1-quotes-off	whole	13
+i1-sortloot-full	whole	5
+i1-sortloot-loot	whole	5
+i1-sortloot-none	whole	5
 i1-sortpack-off	whole	2
-i1-sortpack-off-loot	differs Draw	2
+i1-sortpack-off-loot	whole	4
 i1-uncursed	whole	2
 i1-uncursed-on	whole	2
-i1-vanq-a	unplayed command 0: key "#" ["ext wizkill"] has no action in replay_turns
-i1-vanq-c	unplayed command 0: key "#" ["ext wizkill"] has no action in replay_turns
-i1-vanq-d	unplayed command 0: key "#" ["ext wizkill"] has no action in replay_turns
-i1-vanq-n	unplayed command 0: key "#" ["ext wizkill"] has no action in replay_turns
-i1-vanq-t	unplayed command 0: key "#" ["ext wizkill"] has no action in replay_turns
-i1-vanq-z	unplayed command 0: key "#" ["ext wizkill"] has no action in replay_turns
+i1-vanq-a	whole	3
+i1-vanq-c	whole	3
+i1-vanq-d	whole	3
+i1-vanq-n	whole	3
+i1-vanq-t	whole	3
+i1-vanq-z	whole	3

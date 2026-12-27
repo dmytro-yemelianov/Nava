@@ -82,6 +82,16 @@ impl AgentSession {
         })
     }
 
+    /// `f` with an empty quiver which nothing fills: C's line, then what to ready.
+    fn ready_to_fire(&self, answers: &mut Answers) -> Result<Result<Ready, Plan>, Reply> {
+        let w = self.world();
+        answers.say(match w.options.autoquiver {
+            true => Messages::nothing_for_your_quiver(w.locale),
+            false => Messages::have_no_ammunition(w.locale),
+        });
+        self.ready("fire", answers)
+    }
+
     /// C `doquiver_core(verb)`'s questions: `Ok` is what to ready, `Err`
     /// ends the command.
     // C: wield.c doquiver_core
@@ -194,8 +204,13 @@ impl AgentSession {
                 // C queues `x`, then `f`, which applies the polearm
                 return Ok(Plan::Act(ActionAst::Swap));
             }
-            answers.say(Messages::have_no_ammunition(loc));
-            match self.ready("fire", answers)? {
+            // C fills the quiver and goes on as after her own pick
+            let filled = w.autoquiver_pick().filter(|_| w.options.autoquiver);
+            let ready = match filled {
+                Some(item) => Ok(Ready::Item(item, 0)),
+                None => self.ready_to_fire(answers)?,
+            };
+            match ready {
                 Ok(Ready::Hands) => return Ok(Plan::Act(ActionAst::QuiverEmpty)),
                 Ok(Ready::Item(item, count)) => steps.push(ActionAst::FireRefill {
                     item,

@@ -10,7 +10,6 @@ mod floor;
 mod oname;
 
 use nethacked_arena::{ItemId, ItemRecord};
-use nethacked_data::object_tables::DEF_INV_ORDER;
 use nethacked_data::{objclass, ItemKindId as K, ObjIdx};
 use nethacked_i18n::objnam::ObjView;
 use nethacked_i18n::Messages;
@@ -203,7 +202,7 @@ impl SimulationWorld {
     pub fn callable_discoveries(&self) -> Vec<DiscoLine> {
         let mut lines = Vec::new();
         // the unique items are in their classes; venom takes no name
-        for class in DEF_INV_ORDER.iter().copied() {
+        for class in self.inv_order() {
             let mut types = self.disco_types(class);
             types.retain(|idx| self.objtyp_is_callable(*idx));
             if types.is_empty() {
@@ -250,8 +249,8 @@ impl SimulationWorld {
     /// What C says when nothing the menu offers is picked.
     fn rename_disco_refused(&mut self, events: &mut Vec<GameEvent>) {
         let locale = self.locale;
-        let mut classes = DEF_INV_ORDER.iter();
-        let line = if classes.all(|class| self.disco_types(*class).is_empty()) {
+        let mut classes = self.inv_order().into_iter();
+        let line = if classes.all(|class| self.disco_types(class).is_empty()) {
             Messages::havent_discovered_anything(locale).into()
         } else if self.callable_discoveries().is_empty() {
             Messages::no_nameable_discoveries(locale).into()
