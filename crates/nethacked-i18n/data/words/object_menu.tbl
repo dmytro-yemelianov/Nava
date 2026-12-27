@@ -1,19 +1,19 @@
 Do what with %s?|Що зробити з предметом: %s?
-Wield '-' to un-wield this weapon|Узяти '-', щоб прибрати цю зброю з рук
-Wield '-' to un-wield these weapons|Узяти '-', щоб прибрати ці одиниці зброї з рук
-Wield '-' to un-wield this item|Узяти '-', щоб прибрати цю річ із рук
-Wield '-' to un-wield these items|Узяти '-', щоб прибрати ці речі з рук
-Quiver '-' to un-ready this weapon|Зарядити '-', щоб прибрати цю зброю з напоготові
-Quiver '-' to un-ready these weapons|Зарядити '-', щоб прибрати ці одиниці зброї з напоготові
-Quiver '-' to un-ready this item|Зарядити '-', щоб прибрати цю річ із напоготові
-Quiver '-' to un-ready these items|Зарядити '-', щоб прибрати ці речі з напоготові
+Wield '-' to un-wield this weapon|Вибрати '-', щоб прибрати цю зброю з рук
+Wield '-' to un-wield these weapons|Вибрати '-', щоб прибрати цю зброю з рук
+Wield '-' to un-wield this item|Вибрати '-', щоб прибрати цю річ із рук
+Wield '-' to un-wield these items|Вибрати '-', щоб прибрати ці речі з рук
+Quiver '-' to un-ready this weapon|Вибрати '-', щоб прибрати цю зброю із сагайдака
+Quiver '-' to un-ready these weapons|Вибрати '-', щоб прибрати цю зброю із сагайдака
+Quiver '-' to un-ready this item|Вибрати '-', щоб прибрати цю річ із сагайдака
+Quiver '-' to un-ready these items|Вибрати '-', щоб прибрати ці речі із сагайдака
 Flip a coin|Підкинути монету
-Hit yourself with this cream pie|Вліпити собі цим тортом із кремом
+Hit yourself with this cream pie|Вліпити собі цим кремовим пирогом
 Lash out with this whip|Хльоснути цим батогом
 Grapple something with this hook|Зачепити щось цим гаком
 Reach into this bag|Запустити руку в цю торбу
 Open this container|Відкрити це вмістище
-Use the can to grease an item|Змастити річ із цієї бляшанки
+Use the can to grease an item|Змастити якусь річ цим мастилом
 Use this tool to pick a lock|Відімкнути замок цим знаряддям
 Use this kit to tin a corpse|Законсервувати труп цим набором
 Tie a pet to this leash|Взяти вихованця на цей повідець
@@ -22,7 +22,7 @@ Blow this whistle|Свиснути в цей свисток
 Use this leaf as a whistle|Свиснути в цей листок
 Listen through the stethoscope|Послухати крізь стетоскоп
 Show something its reflection|Показати комусь його відображення
-Ring the bell|Задзвонити у дзвін
+Ring the bell|Задзвонити у дзвіночок
 Light the candelabrum|Запалити канделябр
 Extinguish the candelabrum|Загасити канделябр
 Attach this to your candelabrum, or light it|Вставити в канделябр або запалити
@@ -43,7 +43,7 @@ Take a photograph|Зробити знімок
 Clean yourself off with this towel|Обтертися цим рушником
 Peer into this crystal ball|Зазирнути в цю кришталеву кулю
 Write on something with this marker|Написати щось цим маркером
-Make this figurine transform|Оживити цю фігурку
+Make this figurine transform|Оживити цю статуетку
 Use this unicorn horn|Скористатися цим рогом єдинорога
 Blow into the horn of plenty|Подути в ріг достатку
 Play this musical instrument|Зіграти на цьому музичному інструменті
@@ -60,10 +60,10 @@ Call the type for %s|Назвати вид: %s
 Re-call or un-call the type for %s|Змінити або прибрати назву виду: %s
 Drop this item|Покласти цю річ
 Drop this stack|Покласти цей стос
-Open this tin and eat the contents|Відкрити цю бляшанку і з'їсти вміст
-Open one of these tins and eat the contents|Відкрити одну з цих бляшанок і з'їсти вміст
-Open this tin with your tin opener and eat the contents|Відкрити цю бляшанку ножем для консервів і з'їсти вміст
-Open one of these tins with your tin opener and eat the contents|Відкрити одну з цих бляшанок ножем для консервів і з'їсти вміст
+Open this tin and eat the contents|Відкрити цю консерву і з'їсти вміст
+Open one of these tins and eat the contents|Відкрити одну з цих консерв і з'їсти вміст
+Open this tin with your tin opener and eat the contents|Відкрити цю консерву консервним ножем і з'їсти вміст
+Open one of these tins with your tin opener and eat the contents|Відкрити одну з цих консерв консервним ножем і з'їсти вміст
 Eat this|З'їсти це
 Eat one of these|З'їсти щось одне з цього
 Wipe the floor with this towel|Витерти підлогу цим рушником
@@ -92,10 +92,10 @@ Put this on|Надягти це
 Put this on to blindfold yourself|Зав'язати собі очі
 Quaff (drink) this potion|Випити це зілля
 Quaff (drink) one of these potions|Випити одне з цих зіль
-Quiver this item for easy shooting with 'f'ire|Покласти напоготові, щоб легко стріляти командою 'f'
-Quiver this stack for easy shooting with 'f'ire|Покласти стос напоготові, щоб легко стріляти командою 'f'
-Quiver this item for easy throwing with 'f'ire|Покласти напоготові, щоб легко кидати командою 'f'
-Quiver this stack for easy throwing with 'f'ire|Покласти стос напоготові, щоб легко кидати командою 'f'
+Quiver this item for easy shooting with 'f'ire|Покласти в сагайдак, щоб легко стріляти командою 'f'
+Quiver this stack for easy shooting with 'f'ire|Покласти стос у сагайдак, щоб легко стріляти командою 'f'
+Quiver this item for easy throwing with 'f'ire|Покласти в сагайдак, щоб легко кидати командою 'f'
+Quiver this stack for easy throwing with 'f'ire|Покласти стос у сагайдак, щоб легко кидати командою 'f'
 Read the message inside this cookie|Прочитати записку з цього печива
 Read the slogan on the shirt|Прочитати напис на футболці
 Read the slogan on the apron|Прочитати напис на фартусі
@@ -127,7 +127,7 @@ Tip all the contents out of this container|Висипати все з цього
 Try to invoke a unique power of this object|Спробувати прикликати особливу силу цієї речі
 Wield this item as your weapon|Узяти цю річ як зброю
 Wield this stack as your weapon|Узяти цей стос як зброю
-Wield the tin opener to easily open tins|Узяти ніж для консервів, щоб легко відкривати бляшанки
+Wield the tin opener to easily open tins|Узяти консервний ніж, щоб легко відкривати консерви
 Wield this item in your %s|Узяти цю річ у %s
 Wield this stack in your %s|Узяти цей стос у %s
 Wear this armor|Надягти ці обладунки
