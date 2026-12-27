@@ -101,8 +101,9 @@ fn asks_nothing(q: &str, one_dungeon: bool) -> bool {
 
 /// C's first question of `asked` that the engine, which asked `ours` in this order, has not.
 /// A frontend's questions come before the action: after the engine's first none is excused,
-/// but after its menu of a square, which queues the command that the frontend asks for, and the
-/// line of an engraving after the engine's question whether to add to the old one.
+/// but the line of an engraving after the engine's question whether to add to the old one, and
+/// the kinds of things after that what to do with a container. What a row of the menu of a
+/// square asks (C: cmd.c here_cmd_menu, there_cmd_menu) is the engine's to ask.
 fn missing(asked: &[String], ours: &[String], one_dungeon: bool) -> Option<String> {
     let mut next = 0;
     let mut last = "";
@@ -113,8 +114,7 @@ fn missing(asked: &[String], ours: &[String], one_dungeon: bool) -> Option<Strin
                 last = c;
             }
             None if asks_nothing(c, one_dungeon) => {}
-            // C: cmd.c there_cmd_menu, here_cmd_menu
-            None if ["", "What do you want to do?"].contains(&last) && of_the_frontend(c) => {}
+            None if last.is_empty() && of_the_frontend(c) => {}
             // C: engrave.c doengrave, "add to the current engraving?" comes first
             None if last.starts_with("Do you want to add to ") && engraving_text(c) => {}
             // C: pickup.c use_container, "Do what with it?" comes first, or the other half
@@ -125,9 +125,17 @@ fn missing(asked: &[String], ours: &[String], one_dungeon: bool) -> Option<Strin
     None
 }
 
+/// The difference where the log ends at C's question `q` and the engine, which has `asked` in
+/// this command, waits at `pending`: another one, or none.
+pub(super) fn stops_elsewhere(q: &str, pending: Option<&str>, asked: bool) -> Option<String> {
+    let same = pending.map(str::trim_end) == Some(q.trim_end());
+    let frontends = pending.is_none() && !asked;
+    (!same && !frontends).then(|| format!("C stops at {q:?}, Rust at {pending:?}"))
+}
+
 #[cfg(test)]
 mod tests {
-    use super::missing;
+    use super::{missing, stops_elsewhere};
 
     fn texts(of: &[&str]) -> Vec<String> {
         of.iter().map(|q| q.to_string()).collect()
@@ -171,6 +179,16 @@ mod tests {
         ));
         assert!(differs(&["Die?", kinds], &["Die?"]));
         let (menu, spell) = ("What do you want to do?", "Choose which spell to cast");
-        assert!(!differs(&[menu, spell], &[menu]));
+        assert!(differs(&[menu, spell], &[menu]));
+    }
+
+    #[test]
+    fn a_scene_that_ends_at_a_question_ends_there_for_the_engine_too() {
+        let (die, dry) = ("Die?", "Dry up fountain?");
+        let elsewhere = |pending, asked| stops_elsewhere(dry, pending, asked).is_some();
+        assert!(!elsewhere(Some(dry), true));
+        assert!(elsewhere(Some(die), true));
+        assert!(elsewhere(None, true), "asked and answered");
+        assert!(!elsewhere(None, false), "a frontend's");
     }
 }
