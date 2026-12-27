@@ -40,7 +40,7 @@ impl NetHackEDEnv {
             let reply = match question.kind {
                 _ if matches!(pending, Some(PendingQuestion::Music(_))) => Reply::Quit,
                 _ if adds => Reply::No,
-                QuestionKind::YesNoQuit => Reply::Yes,
+                QuestionKind::YesNoQuit | QuestionKind::YesNoAllQuit => Reply::Yes,
                 QuestionKind::YesNo if chosen => Reply::Yes,
                 QuestionKind::YesNo => Reply::No,
                 QuestionKind::Text | QuestionKind::Menu | QuestionKind::Position => Reply::Quit,

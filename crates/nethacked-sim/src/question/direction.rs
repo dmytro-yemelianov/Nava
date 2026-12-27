@@ -2,6 +2,7 @@
 //! for dig.c `use_pick_axe`, lock.c `pick_lock` and apply.c `use_camera`): its state, its prompt and its answer, a movement key as text.
 
 use nethacked_arena::ItemId;
+use nethacked_core::ast::PickKey;
 use nethacked_core::energy::NORMAL_SPEED;
 use nethacked_core::{ActionAst, Reply};
 use nethacked_i18n::Messages;
@@ -142,6 +143,32 @@ impl SimulationWorld {
         };
         let (x, y) = self.getdir(dir, events)?.delta();
         Some((x as i32, y as i32, dz))
+    }
+
+    /// C `getdir` of `#therecmdmenu`, which also takes a far square picked with one
+    /// of `getpos`'s keys: `u.dx`, `u.dy`, `u.dz` and the click, 1 for `,` and `;`,
+    /// 2 for `.` and `:`.
+    // C: cmd.c getdir, dotherecmdmenu
+    pub fn getdir_click(
+        &mut self,
+        reply: Reply,
+        events: &mut Vec<GameEvent>,
+    ) -> Option<(i32, i32, i32, Option<u8>)> {
+        let at = match reply {
+            Reply::Position(at) => at,
+            reply => {
+                let (dx, dy, dz) = self.getdir_reply(reply, events)?;
+                return Some((dx, dy, dz, None));
+            }
+        };
+        let u = self.hero_coord();
+        let (dx, dy) = (at.x as i32 - u.x as i32, at.y as i32 - u.y as i32);
+        self.plight.set_udir(dx.signum(), dy.signum(), 0);
+        let click = match self.move_ctx.picked {
+            PickKey::Quick | PickKey::Once => 1,
+            PickKey::Traditional | PickKey::Verbose => 2,
+        };
+        Some((dx, dy, 0, Some(click)))
     }
 
     /// C `getdir`'s end, with the direction already named by the command:

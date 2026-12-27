@@ -34,7 +34,7 @@ impl SimulationWorld {
             if !self.wield_tool(obj, Some("cast"), events) {
                 return false;
             }
-            self.moveloop.canned_rub = Some(obj); // C cmdq: apply it again
+            self.queue_again(crate::cmdq::Canned::Apply, obj);
             return true;
         }
         let prompt = Messages::where_to_hit(self.locale);

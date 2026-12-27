@@ -235,6 +235,8 @@ fn occupation_state_is_saved_and_old_saves_load_without_it() {
     monster(&mut w, MonsterSpeciesId::JACKAL, EAST, 12);
     w.step_player_action(ActionAst::Eat(idx));
     assert!(w.moveloop.victual.piece.is_some(), "a meal left off");
+    // C saves neither of its command queues
+    w.cmdq_clear(nethacked_sim::cmdq::Cq::Repeat);
     let back: SimulationWorld = serde_json::from_value(serde_json::to_value(&w).unwrap()).unwrap();
     assert_eq!(back.moveloop, w.moveloop);
     let mut v = serde_json::to_value(&w).unwrap();

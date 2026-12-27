@@ -9,7 +9,7 @@ Referenced is not the same as ported exactly.
 
 |  | Functions | Mechanics | Referenced | Tested |
 |---|---:|---:|---:|---:|
-| all | 5086 | 1664 | 1484 | 834 |
+| all | 5086 | 1664 | 1506 | 838 |
 
 ## By area
 
@@ -17,11 +17,11 @@ Referenced is not the same as ported exactly.
 |---|---:|---:|---:|---:|
 | combat | 251 | 169 | 169 | 108 |
 | hero | 229 | 90 | 89 | 36 |
-| interface | 1619 | 233 | 98 | 50 |
-| items | 1305 | 541 | 517 | 262 |
+| interface | 1619 | 233 | 111 | 53 |
+| items | 1305 | 541 | 522 | 262 |
 | levelgen | 572 | 125 | 115 | 37 |
 | monsters | 462 | 184 | 184 | 139 |
-| world | 648 | 322 | 312 | 202 |
+| world | 648 | 322 | 316 | 203 |
 
 ## By file
 
@@ -36,8 +36,8 @@ Referenced is not the same as ported exactly.
 | bones.c | levelgen | 16 | 6 | 2 | 1 |
 | botl.c | interface | 76 | 9 | 0 | 0 |
 | calendar.c | interface | 11 | 0 | 0 | 0 |
-| cfgfiles.c | interface | 92 | 5 | 0 | 0 |
-| cmd.c | interface | 148 | 36 | 14 | 8 |
+| cfgfiles.c | interface | 92 | 5 | 1 | 0 |
+| cmd.c | interface | 148 | 36 | 18 | 9 |
 | coloratt.c | interface | 24 | 2 | 0 | 0 |
 | date.c | interface | 2 | 0 | 0 | 0 |
 | dbridge.c | world | 28 | 8 | 8 | 3 |
@@ -46,9 +46,9 @@ Referenced is not the same as ported exactly.
 | dig.c | world | 34 | 19 | 18 | 13 |
 | display.c | interface | 71 | 1 | 0 | 0 |
 | dlb.c | interface | 0 | 0 | 0 | 0 |
-| do.c | world | 44 | 33 | 26 | 18 |
+| do.c | world | 44 | 33 | 30 | 19 |
 | do_name.c | interface | 57 | 12 | 12 | 7 |
-| do_wear.c | items | 79 | 42 | 40 | 22 |
+| do_wear.c | items | 79 | 42 | 41 | 22 |
 | dog.c | monsters | 21 | 9 | 9 | 6 |
 | dogmove.c | monsters | 20 | 9 | 9 | 8 |
 | dokick.c | world | 22 | 15 | 15 | 11 |
@@ -68,9 +68,9 @@ Referenced is not the same as ported exactly.
 | glyphs.c | interface | 27 | 0 | 0 | 0 |
 | hack.c | world | 95 | 45 | 44 | 29 |
 | hacklib.c | interface | 49 | 0 | 0 | 0 |
-| iactions.c | interface | 5 | 1 | 0 | 0 |
+| iactions.c | interface | 5 | 1 | 1 | 0 |
 | insight.c | interface | 46 | 8 | 8 | 1 |
-| invent.c | items | 120 | 37 | 28 | 16 |
+| invent.c | items | 120 | 37 | 31 | 16 |
 | isaac64.c | interface | 8 | 0 | 0 | 0 |
 | light.c | items | 29 | 0 | 0 | 0 |
 | lock.c | world | 20 | 11 | 11 | 8 |
@@ -101,9 +101,9 @@ Referenced is not the same as ported exactly.
 | o_init.c | items | 27 | 7 | 7 | 4 |
 | objects.c | items | 1 | 0 | 0 | 0 |
 | objnam.c | items | 87 | 9 | 7 | 2 |
-| options.c | interface | 224 | 34 | 3 | 1 |
-| pager.c | interface | 46 | 10 | 2 | 1 |
-| pickup.c | items | 66 | 32 | 27 | 19 |
+| options.c | interface | 224 | 34 | 7 | 3 |
+| pager.c | interface | 46 | 10 | 5 | 1 |
+| pickup.c | items | 66 | 32 | 28 | 19 |
 | pline.c | interface | 31 | 11 | 3 | 1 |
 | polyself.c | hero | 34 | 20 | 20 | 2 |
 | potion.c | items | 66 | 50 | 50 | 19 |

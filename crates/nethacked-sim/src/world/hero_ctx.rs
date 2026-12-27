@@ -85,6 +85,8 @@ pub struct MoveContext {
     /// `gv.vault_x`, `gv.vault_y` (decl.h:1003): where `mklev` put the vault.
     pub vault_x: i16,
     pub vault_y: i16,
+    /// The key that picked the last square (C `getpos`'s result).
+    pub picked: nethacked_core::ast::PickKey,
     /// `gs.sell_response` and `gs.sell_how` (decl.h): what the hero answered to an offer.
     pub sell_response: i8,
     pub sell_how: i8,

@@ -43,6 +43,27 @@ fn nothing() -> Arm {
     Ok(Plan::Show(Vec::new()))
 }
 
+/// The commands of options and help, which ask nothing here.
+fn menu_command(cmd: &Command) -> Option<ActionAst> {
+    Some(match *cmd {
+        Command::Options => ActionAst::Options,
+        Command::Autopickup => ActionAst::TogglePickup,
+        Command::Droptype => ActionAst::DropTypes,
+        Command::Showgold => ActionAst::ShowGold,
+        Command::Wipe => ActionAst::Wipe,
+        Command::Lookaround => ActionAst::LookAround,
+        Command::Help => ActionAst::Help,
+        Command::Whatdoes => ActionAst::WhatDoes,
+        Command::Versionshort => ActionAst::VersionShort,
+        Command::History => ActionAst::History,
+        Command::Repeat => ActionAst::Repeat,
+        Command::Itemmenu(index) => ActionAst::ItemMenu(index),
+        Command::Herecmdmenu => ActionAst::HereMenu,
+        Command::Therecmdmenu => ActionAst::ThereMenu,
+        _ => return None,
+    })
+}
+
 impl AgentSession {
     /// The arm of `cmd`; commands with no arm are not implemented.
     pub(crate) fn arm(&self, cmd: Command, answers: &mut Answers) -> Arm {
@@ -101,7 +122,15 @@ impl AgentSession {
             Command::Turn | Command::KnownSpells => magic_arm(w, cmd, answers),
             Command::Ride => ride(w, answers),
             Command::Monster => Ok(Plan::Act(ActionAst::Monster)),
-            cmd => self.m3_arm(cmd, answers),
+            cmd => self.later_arm(cmd, answers),
+        }
+    }
+
+    /// The arm of a command that is not in [`Self::arm`]'s own list.
+    fn later_arm(&self, cmd: Command, answers: &mut Answers) -> Arm {
+        match menu_command(&cmd) {
+            Some(action) => Ok(Plan::Act(action)),
+            None => self.m3_arm(cmd, answers),
         }
     }
 

@@ -3,10 +3,10 @@
 //! middle of the command; here the question waits in
 //! [`PendingQuestion::Wish`], and the answer goes on from there.
 
-use crate::weapon::is_pole;
+use crate::cmdq::{Canned, Cq, Queued};
 use nethacked_arena::{ActorId, ItemId};
 use nethacked_core::energy::NORMAL_SPEED;
-use nethacked_core::{ActionAst, Reply};
+use nethacked_core::Reply;
 use nethacked_data::achievements::{LL_ARTIFACT, LL_CONDUCT, LL_WISH};
 use nethacked_data::mondata::nohands;
 use nethacked_data::{ItemKindId as K, MonsterSpeciesId as M};
@@ -215,31 +215,12 @@ impl SimulationWorld {
         events
     }
 
-    /// The rub, or what she applies (a pick, an axe, a whip, a polearm, a grapple), that waits for the wield before it, once the hero can act: her next command.
-    // C: cmd.c rhack, cmdq_pop; invent.c getobj, the object from the queue
-    pub(super) fn run_canned(&mut self, events: &mut Vec<GameEvent>) {
-        if !self.hero_in_play() || self.hero_helpless() || self.pending.is_some() {
-            return;
-        }
-        let Some(obj) = self.moveloop.canned_rub.take() else {
-            return;
-        };
-        if let Some(idx) = self.invent().iter().position(|&id| id == obj) {
-            let action = if self.applies_after_wield(obj) {
-                ActionAst::Apply(idx)
-            } else {
-                ActionAst::Rub(idx)
-            };
-            events.extend(self.step_player_action(action));
-        }
-    }
-
-    /// Whether the command that waits for the wield of `obj` is `#apply`.
-    fn applies_after_wield(&self, obj: ItemId) -> bool {
-        self.is_pick(obj)
-            || self.is_axe(obj)
-            || matches!(self.otyp(obj), Some(K::BULLWHIP | K::GRAPPLING_HOOK))
-            || self.weapon_obj(obj).is_some_and(|w| is_pole(&w))
+    /// Queues `cmd` of `obj` behind the wield that goes before it.
+    // C: apply.c dorub; cmd.c cmdq_add_ec, cmdq_add_key
+    pub(crate) fn queue_again(&mut self, cmd: Canned, obj: ItemId) {
+        let letter = self.inv_letter(obj);
+        self.cmdq_add(Cq::Canned, Queued::Command(cmd));
+        self.cmdq_add(Cq::Canned, Queued::Key(letter));
     }
 
     /// `#rub` of the object at `item_index` of the pack.
@@ -269,7 +250,7 @@ impl SimulationWorld {
         }
         if self.uwep() != Some(obj) {
             if self.wield_tool(obj, Some("rub"), &mut events) {
-                self.moveloop.canned_rub = Some(obj); // cmdq_add_ec
+                self.queue_again(crate::cmdq::Canned::Rub, obj);
                 self.scheduler.hero_act(NORMAL_SPEED);
             }
             return events;

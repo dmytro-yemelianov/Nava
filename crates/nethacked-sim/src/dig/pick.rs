@@ -34,7 +34,7 @@ impl SimulationWorld {
             // we're now wielding it. next turn, apply to dig.
             // cmdq_add_ec(CQ_CANNED, doapply) and the tool's letter
             // C: apply.c doapply
-            self.moveloop.canned_rub = Some(obj);
+            self.queue_again(crate::cmdq::Canned::Apply, obj);
             return true;
         }
         let chop = !self.is_pick(obj);

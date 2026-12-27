@@ -171,7 +171,7 @@ fn mcp_carries_each_kind_and_takes_its_answer() {
             if *kind == "identify" { 2 } else { 0 }
         );
         let answer = match qk {
-            QuestionKind::YesNo | QuestionKind::YesNoQuit => "y",
+            QuestionKind::YesNo | QuestionKind::YesNoQuit | QuestionKind::YesNoAllQuit => "y",
             QuestionKind::Text => "an axe",
             QuestionKind::Menu => "1:0 0",
             QuestionKind::Position => "3,4",

@@ -82,6 +82,8 @@ pub enum Answer {
     Item(char),
     Direction(Direction),
     Position(Coord),
+    /// A position picked with another of C's `getpos` keys than `.`.
+    Pick(Coord, nethacked_core::ast::PickKey),
     YesNo(char),
     Text(String),
     Menu(Vec<usize>),

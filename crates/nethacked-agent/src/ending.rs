@@ -222,7 +222,8 @@ impl AgentSession {
         let picked = menu.select(orders.into_iter().map(row).collect(), answers)?;
         // a menu closed without a pick keeps the order
         if let Some((mode, _)) = picked.as_ref().and_then(|rows| rows.first()) {
-            self.world_mut().options.vanq_sortmode = *mode;
+            self.world_mut()
+                .set_option(&format!("sortvanquished:{mode}"));
         }
         Ok(picked.is_some())
     }

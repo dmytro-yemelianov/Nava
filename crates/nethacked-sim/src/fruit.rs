@@ -223,9 +223,8 @@ impl SimulationWorld {
     /// The hero's fruit gets another name during the game. It replaces the
     /// last one while none of that was made.
     // C: options.c optfn_fruit
-    // not modelled: "Doing that so many times isn't very fruitful." and
-    // "Fruit is now", the option menu's (M8b)
-    pub fn change_fruit(&mut self, typed: &str) {
+    /// Gives what C says of it.
+    pub(crate) fn change_fruit(&mut self, typed: &str) -> Option<String> {
         let op = mungspaces(typed);
         let fruits = &mut self.progress.history.fruits;
         let mut forig = None;
@@ -234,13 +233,15 @@ impl SimulationWorld {
                 forig = fruits.from_name(&fruits.pl_fruit, false).map(|f| f.fid);
             }
             if forig.is_none() && fruits.highest_fid() >= 100 {
-                return;
+                return Some("Doing that so many times isn't very fruitful.".into());
             }
         }
         fruits.pl_fruit = typed_fruit(&op);
         let of_food = ObjIdx::all().filter(|&i| self.objects.row(i).class == ItemClass::Food);
         let foods: Vec<String> = of_food.filter_map(|i| self.name_in_play(i)).collect();
         self.name_own_fruit(forig, &foods);
+        let name = &self.progress.history.fruits.pl_fruit;
+        Some(format!("Fruit is now \"{name}\"."))
     }
 
     /// C `OBJ_NAME(objects[i])` while a game runs: the slime mold's row is

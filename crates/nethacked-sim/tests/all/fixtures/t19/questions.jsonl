@@ -30,3 +30,4 @@
 {"Magic":{"ask":{"RefreshSpell":{"book":{"idx":10,"version":1}}},"prompt":"Refresh your memory anyway?","rows":[],"spent":0,"then_call":null}}
 {"Items":{"ask":{"ExplodeWhere":{"dam":35}},"prompt":"Where do you want to center the explosion?","rows":[],"spent":12}}
 {"Pages":{"ask":{"SortOrder":{"modes":[0,6]}},"prompt":"Sort order for vanquished monster counts (also genocided types)","rows":[]}}
+{"Ask":{"prompt":"Are you sure?","form":"YesNo","then":{"BreakWand":{"wand":{"idx":10,"version":1}}},"spent":0}}

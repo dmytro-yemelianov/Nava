@@ -121,7 +121,7 @@ fn the_rub_follows_the_wield_by_itself() {
     assert!(said[0].starts_with("You now wield "), "{said:?}");
     assert_eq!(said[1..], ["Nothing happens."]);
     assert_eq!(w.scheduler.turn, turn + 2, "a turn for each");
-    assert_eq!(w.moveloop.canned_rub, None);
+    assert_eq!(w.moveloop.queue.peek(nethacked_sim::cmdq::Cq::Canned), None);
 }
 
 // C: allmain.c stop_occupation (:695), hack.c nomul (:4172)
@@ -141,5 +141,11 @@ fn a_blow_drops_the_rub_that_waits() {
     let said = act(&mut w, rub);
     assert!(said.iter().any(|l| l.contains("jackal")), "{said:?}");
     assert!(!said.iter().any(|l| l == "Nothing happens."), "{said:?}");
-    assert_eq!((w.uwep(), w.moveloop.canned_rub), (Some(lamp), None));
+    assert_eq!(
+        (
+            w.uwep(),
+            w.moveloop.queue.peek(nethacked_sim::cmdq::Cq::Canned)
+        ),
+        (Some(lamp), None)
+    );
 }

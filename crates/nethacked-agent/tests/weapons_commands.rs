@@ -481,8 +481,10 @@ fn a_count_prefix_limits_the_volley_after_fire_assist() {
     // ok_to_throw reads the same command_count (dothrow.c:299), which caps
     // the volley and says so (dothrow.c:236-247).
     for seed in 1..=11 {
-        let (w, arrows) = orc_archer(seed);
+        let (mut w, arrows) = orc_archer(seed);
         assert!(w.fireassist(EAST).is_some(), "seed {seed}: bow wielded");
+        // alone: a blow during the swap would empty C's queue (stop_occupation)
+        w.arena.actors.retain(|id, _| id == w.player_id);
         let mut s = session(w);
         s.command(Command::Count(1), &[]);
         let Reply::Done { messages, .. } = s.command(Command::Fire, &[Answer::Direction(EAST)])

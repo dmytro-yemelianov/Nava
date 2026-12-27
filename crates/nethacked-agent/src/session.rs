@@ -2,7 +2,10 @@
 
 use nethacked_data::roles::CharacterConfig;
 use nethacked_i18n::Messages;
+use nethacked_sim::options::NewGameOptions;
+use nethacked_sim::world::Stream;
 use nethacked_sim::{ActionAst, Coord, GameEvent, SimulationWorld};
+use nethacked_sim::{Ruleset, RulesetRef};
 
 use crate::ending::{game_over, EndContext};
 use crate::messages::{step_messages, step_paged_messages, MessageRing};
@@ -28,6 +31,8 @@ pub struct AgentSession {
     pub(crate) end_attributes: Option<(nethacked_types::Locale, Vec<String>)>,
     /// C `gc.command_count`: the digits typed before the next command.
     pub(crate) count: u32,
+    /// The `m` prefix was typed before the next command.
+    pub(crate) menu_prefix: bool,
     /// The count of the command being planned (C `gc.command_count` as
     /// `ok_to_throw` reads it): `t`'s and `f`'s `shotlimit`.
     pub(crate) prefix: u32,
@@ -50,6 +55,19 @@ impl AgentSession {
 
     pub fn new_with_character(seed: u64, config: CharacterConfig) -> Result<Self, String> {
         Self::from_world(SimulationWorld::new_with_character(seed, config))
+    }
+
+    /// [`new_with_character`](Self::new_with_character) with options set for the start.
+    pub fn new_with_options(
+        seed: u64,
+        config: CharacterConfig,
+        start: NewGameOptions,
+    ) -> Result<Self, String> {
+        let mut stream = Stream::from(seed);
+        stream.start = start;
+        let (ruleset, of) = (Ruleset::vanilla(), RulesetRef::vanilla());
+        let world = SimulationWorld::new_with_character_and_ruleset(stream, config, ruleset, of);
+        Self::from_world(world)
     }
 
     pub fn new_with_ruleset(
@@ -88,6 +106,7 @@ impl AgentSession {
             end_context: EndContext::default(),
             end_attributes: None,
             count: 0,
+            menu_prefix: false,
             prefix: 0,
             dev: false,
             host_clock: false,

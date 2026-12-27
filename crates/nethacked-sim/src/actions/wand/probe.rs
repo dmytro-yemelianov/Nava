@@ -9,10 +9,8 @@ use nethacked_types::Locale;
 
 use crate::events::GameEvent;
 use crate::invent::SortLoot;
+use crate::question::QBUFSZ;
 use crate::world::{say, SimulationWorld};
-
-/// C `QBUFSZ` (global.h).
-const QBUFSZ: usize = 128;
 
 /// C `cinv_doname(obj)`: `doname` with "trapped" before the state of the lock
 /// (`trapped` is C `obj->otrapped`).

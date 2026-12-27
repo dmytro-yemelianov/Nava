@@ -27,8 +27,26 @@ pub enum Reply {
     /// The rows picked from a menu: each is a row's index and a count (0: all
     /// of it).
     Picks(Vec<(usize, u32)>),
-    /// The square chosen with the cursor (`getpos`).
+    /// The square chosen with the cursor (`getpos`), picked with `.`.
     Position(Coord),
+    /// The same, picked with the named one of C's four keys.
+    Pick(Coord, PickKey),
+    /// `a` of a yes/no/all/quit question.
+    All,
+}
+
+/// The key that picks a square in C's `getpos` (`NHKF_GETPOS_PICK*`).
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize)]
+pub enum PickKey {
+    /// `.`
+    #[default]
+    Traditional,
+    /// `,`
+    Quick,
+    /// `;`
+    Once,
+    /// `:`
+    Verbose,
 }
 
 /// What a command does with the hero's gold. It is C's one `$` stack of the
@@ -73,6 +91,40 @@ impl RunMode {}
 pub enum ActionAst {
     Move(Direction),
     MeleeAttack(Coord),
+    /// The command after C's `m` prefix (`do_reqmenu`).
+    Request(Box<ActionAst>),
+    /// `O` (C `doset_simple`).
+    Options,
+    /// `@` (C `dotogglepickup`).
+    TogglePickup,
+    /// `D` (C `doddrop`).
+    DropTypes,
+    /// The picks of `D`'s menu: each a carried index and a count (0: all).
+    DropSome {
+        picks: Vec<(usize, u32)>,
+    },
+    /// `$` (C `doprgold`).
+    ShowGold,
+    /// `#wipe` (C `dowipe`).
+    Wipe,
+    /// `#lookaround` (C `dolookaround`).
+    LookAround,
+    /// `?` (C `dohelp`).
+    Help,
+    /// `&` (C `dowhatdoes`).
+    WhatDoes,
+    /// `V` (C `doversion`).
+    VersionShort,
+    /// `#history` (C `dohistory`).
+    History,
+    /// `^A` (C `do_repeat`).
+    Repeat,
+    /// The menu of what can be done with the carried object (C `itemactions`).
+    ItemMenu(usize),
+    /// `#herecmdmenu` (C `doherecmdmenu`).
+    HereMenu,
+    /// `#therecmdmenu` (C `dotherecmdmenu`).
+    ThereMenu,
     OpenDoor(Coord),
     CloseDoor(Coord),
     Kick(Coord),

@@ -29,6 +29,7 @@ impl AgentSession {
                 rest: Vec::new(),
                 loot: None,
                 grapple: None,
+                auto: None,
             }),
             "wish" => PendingQuestion::Wish(WishQuestion {
                 tries: 0,

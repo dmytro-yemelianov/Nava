@@ -18,6 +18,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
 import nhversion as nhv  # noqa: E402  (the one place that names the C version)
+sys.path.insert(0, str(ROOT / "scripts" / "extract"))
+import gen_options  # noqa: E402
 DATA = nhv.data_dir(ROOT)
 OUT = ROOT / "crates" / "nethacked-data" / "src" / "generated"
 TYPES_OUT = ROOT / "crates" / "nethacked-types" / "src" / "generated"
@@ -1103,15 +1105,6 @@ pub struct TributeTitle {
     return out.rstrip("\n") + "\n"
 
 
-def render_options(t):
-    """C's default of each boolean option the engine keeps (optlist.h)."""
-    out = HEADER + "\n"
-    for o in t["options"]:
-        v = "true" if o["on"] else "false"
-        out += f"/// The default of the option `{o['name']}` (C `{o['flag']}`).\npub const {o['name'].upper()}: bool = {v};\n"
-    return out
-
-
 def render_rumors(t):
     """The files C's `getrumor` and `get_rnd_text(ENGRAVEFILE)` seek in."""
     out = HEADER + "\n"
@@ -1176,7 +1169,9 @@ def main():
             "hcolors", "hliquids", "hallu_gods", "halu_trapnames", "bogusmons")}),
         "achievements.rs": render_achievements({k: load("achievements.toml", k) for k in ("achievements", "livelog", "vanq_orders")}),
         "lore.rs": render_lore({k: load("lore.toml", k) for k in ("oracle_lines", "titles", "passage_lines")}),
-        "option_defaults.rs": render_options({"options": load("options.toml", "options")}),
+        "option_defaults.rs": gen_options.render_options(
+            {k: load("options.toml", k) for k in ("options", "paranoia", "unlock_types", "burden_types",
+                                                  "sortloot_types", "option_consts")}, HEADER),
         "rumors.rs": render_rumors({k: load("rumors.toml", k) for k in ("true_rumors", "false_rumors", "engravings")}),
         TYPES_OUT / "circles.rs": render_circles({k: load("circles.toml", k) for k in ("circle_data", "circle_start")}),
         "object_tables.rs": render_object_tables(tables, objs),
@@ -1200,6 +1195,9 @@ def main():
         else:
             p.parent.mkdir(parents=True, exist_ok=True)
             p.write_text(text)
+    blob = gen_options.pack(load("encyclopedia.toml", "entries"), load("help_texts.toml", "help_texts"))
+    if not gen_options.write_pack(OUT / "texts.bin", blob, "--check" in sys.argv):
+        stale.append("texts.bin")
     if stale:
         die("stale: " + ", ".join(map(str, stale)) + " (run scripts/extract/gen_rust.py)")
     print("generated:", ", ".join(Path(n).name for n in files))

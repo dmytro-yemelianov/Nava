@@ -162,7 +162,7 @@ const SHOP_WORDS: [ShopWords; 2] = [
         unpaid_row: "a +0 dagger",
         pay_menu: "Pay for which items?",
         bought: "You bought a +0 dagger for 6 gold pieces.",
-        offer: "offers 23 gold pieces for your food ration.  Sell it? [ynq]",
+        offer: "offers 23 gold pieces for your food ration.  Sell it? [ynaq]",
         sold: "You sold an uncursed food ration for 23 gold pieces.",
     },
     ShopWords {
@@ -173,7 +173,7 @@ const SHOP_WORDS: [ShopWords; 2] = [
         unpaid_row: "кинджал +0",
         pay_menu: "За що заплатити?",
         bought: "Ви купили кинджал +0 за 6 зоркмідів.",
-        offer: "пропонує 23 зоркміди за пайок.  Продати це? [ynq]",
+        offer: "пропонує 23 зоркміди за пайок.  Продати це? [ynaq]",
         sold: "Ви продали пайок (непрокляте) за 23 зоркміди.",
     },
 ];

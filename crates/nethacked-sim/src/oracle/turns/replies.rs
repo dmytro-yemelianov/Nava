@@ -5,6 +5,7 @@ use nethacked_core::Reply;
 use nethacked_data::object_tables::DEF_INV_ORDER;
 use nethacked_types::Coord;
 
+use crate::question::AskForm;
 use crate::question::{
     ItemsAsk, ItemsQuestion, LootQuestion, LootStage, LootStep, MagicAsk, MagicQuestion,
     MonsterQuestion, MusicStage, PagesAsk, PagesQuestion, PendingQuestion, QuestionKind,
@@ -30,12 +31,11 @@ pub(super) fn shop_reply<'a>(
             answers.next(); // what she writes with
             return yes_no_quit(answers);
         }
-        Some(q) if asks_ynq(q) => return yes_no_quit(answers),
-        Some(q) if asks_a_line(q) => {
-            // C's getlin, after the direction of a #chat
-            let typed = answers.find_map(|a| a.strip_prefix("line "));
-            return Some(typed.map_or(Reply::Quit, typed_line));
+        Some(q @ (PendingQuestion::Ask(_) | PendingQuestion::Sell(_))) => {
+            return ask_or_sell_reply(q, answers)
         }
+        Some(q) if asks_ynq(q) => return yes_no_quit(answers),
+        Some(q) if asks_a_line(q) => return Some(line_reply(answers)),
         Some(q) if asks_a_key(q) => {
             let key = answers.next().and_then(|a| a.strip_prefix("yn "));
             return Some(key.map_or(Reply::Quit, |k| Reply::Text(k.into())));
@@ -194,9 +194,47 @@ fn asks_a_key(q: &PendingQuestion) -> bool {
 }
 
 /// Whether C asks this with `ynq` or `ynaq`.
+/// C's getlin, after the direction of a #chat.
+fn line_reply<'a>(answers: &mut impl Iterator<Item = &'a String>) -> Reply {
+    let typed = answers.find_map(|a| a.strip_prefix("line "));
+    typed.map_or(Reply::Quit, typed_line)
+}
+
+/// The general question or a shop's offer.
+fn ask_or_sell_reply<'a>(
+    q: &PendingQuestion,
+    answers: &mut impl Iterator<Item = &'a String>,
+) -> Option<Reply> {
+    match q {
+        PendingQuestion::Ask(q) => ask_reply(&q.form, answers),
+        _ => sell_reply(answers),
+    }
+}
+
+/// C's answer to an offer: `a` is its own reply.
+fn sell_reply<'a>(answers: &mut impl Iterator<Item = &'a String>) -> Option<Reply> {
+    let mut answers = answers.peekable();
+    match answers.peek().map(|a| a.as_str()) {
+        Some("yn a") => {
+            answers.next();
+            Some(Reply::All)
+        }
+        _ => yes_no_quit(&mut answers),
+    }
+}
+
+/// The answer to a general question, by how it is put.
+fn ask_reply<'a>(form: &AskForm, answers: &mut impl Iterator<Item = &'a String>) -> Option<Reply> {
+    match form {
+        AskForm::YesNo | AskForm::YesNoQuit | AskForm::YesNoAllQuit => yes_no_quit(answers),
+        AskForm::Paranoid { .. } | AskForm::Line => Some(line_reply(answers)),
+        AskForm::Menu { .. } => None,
+    }
+}
+
 fn asks_ynq(q: &PendingQuestion) -> bool {
     match q {
-        PendingQuestion::Lock(_) | PendingQuestion::Sell(_) | PendingQuestion::PayDamage(_) => true,
+        PendingQuestion::Lock(_) | PendingQuestion::PayDamage(_) => true,
         PendingQuestion::Music(q) => q.stage != MusicStage::Tune,
         PendingQuestion::Magic(MagicQuestion { ask, .. }) => matches!(ask, MagicAsk::Offer { .. }),
         PendingQuestion::Untrap(q) => !matches!(q.stage, UntrapStage::Tool { .. }),

@@ -292,7 +292,7 @@ impl SimulationWorld {
             }
         }
         self.nomul();
-        self.moveloop.canned_rub = None; // cmdq_clear, also of a helpless hero
+        self.cmdq_clear(crate::cmdq::Cq::Canned); // cmdq_clear, also of a helpless hero
     }
 
     /// C `nomul(0)`: a count or a run stops (`end_running`), and the hero wakes; a
@@ -311,7 +311,7 @@ impl SimulationWorld {
         self.moveloop.multi_reason = None;
         self.moveloop.interrupted = true;
         self.end_running(true);
-        self.moveloop.canned_rub = None; // cmdq_clear
+        self.cmdq_clear(crate::cmdq::Cq::Canned); // cmdq_clear
     }
 
     /// C `steal`: `stop_donning(otmp)`, then "you're going to notice the
