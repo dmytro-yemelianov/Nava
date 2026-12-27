@@ -44,6 +44,21 @@ impl SimulationWorld {
         count
     }
 
+    /// The unpaid objects on the floor, and those buried in it.
+    // C: part of invent.c dotypeinv
+    pub fn unpaid_beside(&self) -> (usize, usize) {
+        let (mut floor, mut buried) = (Vec::new(), Vec::new());
+        for (id, item) in self.arena.items.iter() {
+            match item.location {
+                ItemLocation::Floor(_) => floor.push(id),
+                ItemLocation::Buried(_) => buried.push(id),
+                _ => {}
+            }
+        }
+        let count = |list: &[ItemId]| usize::try_from(self.count_unpaid(list)).unwrap_or(0);
+        (count(&floor), count(&buried))
+    }
+
     /// C `addupbill(shkp)`: what `shkp`'s bill comes to.
     // C: shk.c addupbill
     pub fn addupbill(&self, shkp: ActorId) -> i64 {

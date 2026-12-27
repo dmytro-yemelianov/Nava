@@ -63,6 +63,18 @@ impl SimulationWorld {
         matches!(glyph, Shown::Object(id) if self.otyp(id) == Some(otyp))
     }
 
+    /// Whether the pole she wields may hit at `at`.
+    // C: apply.c get_valid_polearm_position
+    pub(crate) fn pole_may_hit(&self, at: Coord) -> bool {
+        self.get_valid_polearm_position(at, self.calc_pole_range())
+    }
+
+    /// Whether the hook she wields may hit at `at`.
+    // C: apply.c can_grapple_location
+    pub(crate) fn can_grapple_location(&self, at: Coord) -> bool {
+        self.cansee(at) && dist2(self.hero_coord(), at) <= self.reach_max()
+    }
+
     // C: apply.c get_valid_polearm_position
     fn get_valid_polearm_position(&self, at: Coord, reach: Reach) -> bool {
         let dist = dist2(self.hero_coord(), at);
@@ -143,8 +155,6 @@ impl SimulationWorld {
 
     /// C `use_pole(obj, autohit)`: she wields it first, then is asked where
     /// to hit; `autohit` (`f`) takes the only monster in reach.
-    // not modelled: display_polearm_positions, the squares she may hit,
-    // shown as she looks (M8)
     // C: apply.c use_pole
     pub(crate) fn use_pole(
         &mut self,

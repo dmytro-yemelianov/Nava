@@ -2,7 +2,7 @@
 //! fault by a panic, and she always arrives on a square of the map.
 
 use super::*;
-use nethacked_core::ActionAst;
+use nethacked_core::{ActionAst, Reply};
 use nethacked_data::props::intrinsic::FROMOUTSIDE;
 use nethacked_data::Prop;
 use nethacked_types::{Coord, Tile};
@@ -81,6 +81,9 @@ fn goes_down(w: &mut SimulationWorld, at: Coord) -> Option<String> {
         }
         w.u_on_newpos(at);
         told.extend(w.step_player_action(ActionAst::Descend));
+        if w.pending_question().is_some() {
+            told.extend(w.step_player_action(ActionAst::Answer(Reply::Yes))); // to enter Gehennom
+        }
         if w.depth != from {
             return None;
         }

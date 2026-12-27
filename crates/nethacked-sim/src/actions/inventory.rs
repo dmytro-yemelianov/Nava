@@ -112,16 +112,21 @@ impl SimulationWorld {
         }
     }
 
-    /// C `do_boh_explosion(boh, on_floor)` of a carried bag: what was in it is
-    /// gone or flies about.
-    // not modelled: mbag_item_gone's price of a shop's things (M8)
+    /// C `do_boh_explosion(boh, on_floor)`: what was in it is gone or flies about.
     // C: pickup.c do_boh_explosion
-    pub(crate) fn do_boh_explosion(&mut self, bag: ItemId, events: &mut Vec<GameEvent>) {
+    pub(crate) fn do_boh_explosion(
+        &mut self,
+        bag: ItemId,
+        on_floor: bool,
+        events: &mut Vec<GameEvent>,
+    ) {
         let here = self.hero_coord();
         self.arena.items[bag].obj.in_use = true;
         for otmp in self.arena.items_in_container(bag) {
             if self.rn2(13) == 0 {
-                self.obfree(otmp); // is_boh_item_gone
+                // is_boh_item_gone
+                self.obj_extract_self(otmp);
+                self.mbag_item_gone(!on_floor, otmp, true, events);
             } else {
                 let _ = self.scatter(here, 4, MAY_HIT | MAY_DESTROY, Some(otmp), events);
             }
@@ -132,8 +137,7 @@ impl SimulationWorld {
     /// carried container `container_index`: C `menu_loot`'s put-in of one
     /// object, which takes the turn even when `in_container` refuses it
     /// (pickup.c:3365-3376,3391).
-    // not modelled here: a count on the menu's take-out or put-in (`splitobj`,
-    // `unsplitobj`): the command moves a whole stack (M8)
+    // The menus of a container (`loot_moves`) take counts; this command moves a whole stack.
     // C: pickup.c menu_loot
     pub(crate) fn handle_put_in_container(
         &mut self,

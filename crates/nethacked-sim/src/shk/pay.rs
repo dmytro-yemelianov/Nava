@@ -5,6 +5,7 @@
 mod buy;
 mod itemized;
 mod money;
+mod one_by_one;
 mod report;
 
 use nethacked_arena::ActorId;
@@ -13,9 +14,12 @@ use nethacked_i18n::monnam::{monnam_cap, x_monnam, Article};
 use nethacked_i18n::{Messages, NoGold, PayLine};
 use nethacked_types::Coord;
 
+pub use one_by_one::PayEach;
+
 use super::keeper::Pronoun;
 use super::query::after;
 use crate::events::GameEvent;
+use crate::question::{PendingQuestion, PositionPurpose, PositionQuestion};
 use crate::world::{say, SimulationWorld};
 
 /// The shopkeepers of the level as `dopay` counts them.
@@ -37,8 +41,14 @@ impl SimulationWorld {
     /// `p`: pay the bill. The time passes here if she paid, or when the menu is answered.
     // C: shk.c dopay
     pub fn dopay(&mut self) -> Vec<GameEvent> {
+        self.dopay_by(false)
+    }
+
+    /// `p`, with `m` before it if `one_by_one`: then no menu asks what to pay for.
+    // C: shk.c dopay
+    pub(crate) fn dopay_by(&mut self, one_by_one: bool) -> Vec<GameEvent> {
         let mut events = Vec::new();
-        if self.dopay_core(&mut events) {
+        if self.dopay_core(one_by_one, &mut events) {
             self.scheduler.hero_act(NORMAL_SPEED);
         }
         events
@@ -46,15 +56,14 @@ impl SimulationWorld {
 
     /// C `dopay()`: whether it takes time. It may end in the menu of the bill, which
     /// [`Self::answer_pay`] goes on from.
-    // not modelled: `m` before `p`, which asks for each thing without the menu (M8)
     // C: shk.c dopay
-    pub(crate) fn dopay_core(&mut self, events: &mut Vec<GameEvent>) -> bool {
+    pub(crate) fn dopay_core(&mut self, one_by_one: bool, events: &mut Vec<GameEvent>) -> bool {
         self.moveloop.multi = 0;
         let keepers = self.count_keepers();
-        let Some(shkp) = self.payee(&keepers, events) else {
+        let Some(shkp) = self.payee(&keepers, one_by_one, events) else {
             return false;
         };
-        self.proceed_to_pay(shkp, keepers.resident, events)
+        self.proceed_to_pay(shkp, (keepers.resident, one_by_one), events)
     }
 
     fn pay_say(&self, line: PayLine, events: &mut Vec<GameEvent>) {
@@ -92,7 +101,12 @@ impl SimulationWorld {
 
     /// The shopkeeper she pays, or the line that there is none.
     // C: shk.c dopay
-    fn payee(&mut self, k: &Keepers, events: &mut Vec<GameEvent>) -> Option<ActorId> {
+    fn payee(
+        &mut self,
+        k: &Keepers,
+        one_by_one: bool,
+        events: &mut Vec<GameEvent>,
+    ) -> Option<ActorId> {
         if k.nexttosk == 1 {
             return k.nxtm;
         }
@@ -110,9 +124,16 @@ impl SimulationWorld {
             return k.resident;
         }
         if k.seensk > 1 {
-            self.pay_say(PayLine::PayWhom, events);
-            // not modelled: getpos, the cursor that answers with a square for `pay_whom`; the
-            // command ends as after Escape (the interface, M8)
+            // C: getpos "the creature you want to pay"
+            let prompt = Messages::pay_line(PayLine::PayWhom, self.locale);
+            say(events, &prompt);
+            self.pending = Some(PendingQuestion::Position(PositionQuestion {
+                prompt,
+                purpose: PositionPurpose::PayWhom { one_by_one },
+                from: self.hero_coord(),
+                spent: 0,
+                floats_down: false,
+            }));
             return None;
         }
         let fmon = self.fmon();
@@ -127,6 +148,23 @@ impl SimulationWorld {
             return None;
         }
         Some(shkp)
+    }
+
+    /// The square `at` picked for "Pay whom?", or Escape: the command goes on.
+    // C: shk.c dopay
+    pub(crate) fn whom_answered(
+        &mut self,
+        at: Option<Coord>,
+        one_by_one: bool,
+        events: &mut Vec<GameEvent>,
+    ) {
+        let Some(shkp) = at.and_then(|at| self.pay_whom(Some(at), events)) else {
+            return;
+        };
+        let resident = self.count_keepers().resident;
+        if self.proceed_to_pay(shkp, (resident, one_by_one), events) {
+            self.scheduler.hero_act(NORMAL_SPEED);
+        }
     }
 
     /// The square `at` picked for "Pay whom?": the shopkeeper there, or the line why she cannot
@@ -170,7 +208,7 @@ impl SimulationWorld {
     fn proceed_to_pay(
         &mut self,
         shkp: ActorId,
-        resident: Option<ActorId>,
+        (resident, one_by_one): (Option<ActorId>, bool),
         events: &mut Vec<GameEvent>,
     ) -> bool {
         let stashed = self.hidden_gold(true) > 0;
@@ -210,7 +248,7 @@ impl SimulationWorld {
         }
         let mut paid = debit != 0;
         // now check items on bill
-        if billct != 0 && self.ask_for_items(shkp, stashed, &mut paid, events) {
+        if billct != 0 && self.ask_for_items(shkp, (stashed, one_by_one), &mut paid, events) {
             return false; // the menu goes on
         }
         self.pay_thanks(shkp, paid, events);

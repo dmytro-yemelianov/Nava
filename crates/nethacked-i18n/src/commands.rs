@@ -2,6 +2,7 @@
 //! words, the prompts and refusals of the command arms, the greetings and
 //! the blind look.
 
+mod asked;
 mod directions;
 mod ground;
 mod keys;
@@ -10,20 +11,11 @@ mod tutorial;
 mod underfoot;
 mod welcome;
 use crate::{t_align, Locale, Messages};
+pub use asked::Beneath;
 use keys::command_help_uk_keys;
 use menus::command_help_uk_menus;
 use nethacked_types::Alignment;
 use underfoot::command_help_uk_underfoot;
-
-/// C `read_engr_at`: a period after the text unless it ends in `.`, `!` or `?`.
-pub(crate) fn engraving_stop(text: &str) -> &'static str {
-    let ends = text.chars().count() >= 2 && text.ends_with(['.', '!', '?']);
-    if ends {
-        ""
-    } else {
-        "."
-    }
-}
 
 /// Ukrainian C `getobj` words, infinitives after "Що ви хочете".
 pub(crate) fn getobj_verb_uk(verb: &str) -> Option<&'static str> {
@@ -438,6 +430,14 @@ impl Messages {
         }
     }
 
+    /// C `look_here`, blind on the Planes of Air and Water.
+    pub fn try_to_feel_floating(locale: Locale) -> &'static str {
+        match locale {
+            Locale::En => "You try to feel what is floating here.",
+            Locale::Uk => "Ви намагаєтеся намацати, що тут плаває.",
+        }
+    }
+
     /// C `look_here`, blind on ice.
     pub fn try_to_feel_on_it(locale: Locale) -> &'static str {
         match locale {
@@ -471,8 +471,7 @@ impl Messages {
     }
 
     /// C `engrave.c read_engr_at`, blind: You("feel the words: \"%s\"%s").
-    pub fn you_feel_the_words(text: &str, locale: Locale) -> String {
-        let stop = engraving_stop(text);
+    pub fn you_feel_the_words(text: &str, stop: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("You feel the words: \"{text}\"{stop}"),
             Locale::Uk => format!("Ви намацуєте слова: \"{text}\"{stop}"),

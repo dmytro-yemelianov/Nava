@@ -128,15 +128,14 @@ impl SimulationWorld {
     }
 
     /// The bill of `shkp`, up to its menu: whether the menu is up. `paid`: a debt was.
-    // decided: C has menustyle:traditional and `m p`, which ask "Itemized billing?" and then for
-    // each object ("%s for %ld %s.  Pay?"); the engine has the default style's menu alone: the
-    // engine has the default menu style alone
+    /// `one_by_one` is `m` before the command.
+    // decided: C has menustyle:traditional, which asks as `m p` does here: other menu styles
     // C: shk.c dopay
     // C: shk.c pay_billed_items
     pub(super) fn ask_for_items(
         &mut self,
         shkp: ActorId,
-        stashed: bool,
+        (stashed, one_by_one): (bool, bool),
         paid: &mut bool,
         events: &mut Vec<GameEvent>,
     ) -> bool {
@@ -151,20 +150,25 @@ impl SimulationWorld {
         let Some(first) = ibill.first() else {
             return false; // C panics: no object of the bill is found
         };
+        let bill = self.eshk(shkp).map_or(&[][..], |e| &e.bill[..]);
+        let billct = bill.len();
+        let partly = bill.first().is_some_and(|bp| {
+            let otmp = self.bp_to_obj(bp);
+            otmp.is_some_and(|o| i64::from(self.arena.items[o].quantity) < bp.bquan)
+        });
+        let more_than_one =
+            billct > 1 || partly || first.usedup == BillStatus::UndisclosedContainer;
         if umoney + credit < cheapest_item(&ibill) {
-            let bill = self.eshk(shkp).map_or(&[][..], |e| &e.bill[..]);
-            let partly = bill.first().is_some_and(|bp| {
-                let otmp = self.bp_to_obj(bp);
-                otmp.is_some_and(|o| i64::from(self.arena.items[o].quantity) < bp.bquan)
-            });
-            let more_than_one =
-                bill.len() > 1 || partly || first.usedup == BillStatus::UndisclosedContainer;
-            let line = Messages::cant_buy_any(more_than_one, bill.len() > 1, self.locale);
+            let line = Messages::cant_buy_any(more_than_one, billct > 1, self.locale);
             say(events, &line);
             if stashed {
                 say(events, Messages::maybe_gold_stashed(self.locale));
             }
             return false;
+        }
+        if one_by_one {
+            self.ask_itemized(shkp, ibill, (*paid, more_than_one), events);
+            return true;
         }
         self.menu_pick_pay_items(shkp, ibill, *paid);
         true

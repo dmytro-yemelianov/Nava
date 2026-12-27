@@ -221,7 +221,7 @@ impl SimulationWorld {
 
     /// The names of the options, and what those with a value are for.
     // not modelled: the names of the configuration file and of the environment's variable,
-    // which are the command line's, and the options of C's screen (M8c)
+    // which are the command line's, and the options of C's screen (owner: R1's gaps)
     // C: options.c option_help
     fn option_help(&mut self, events: &mut Vec<GameEvent>) {
         let (words, loc) = (Words::HelpHeading, self.locale);
@@ -250,7 +250,7 @@ impl SimulationWorld {
 
     /// The commands of `#` with what they do.
     // not modelled: C's search and its marks of the commands that complete themselves or take
-    // `m`; no frontend searches its page (M8c)
+    // `m`; no frontend searches its page (owner: R1's gaps)
     // C: cmd.c doextlist
     pub fn doextlist(&mut self, events: &mut Vec<GameEvent>) {
         let (words, loc) = (Words::HelpHeading, self.locale);

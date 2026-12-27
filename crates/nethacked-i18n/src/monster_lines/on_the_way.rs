@@ -38,6 +38,8 @@ pub enum GetposGoal {
     Destination,
     Position,
     Spot,
+    /// shk.c `dopay`, "Pay whom?".
+    Creditor,
 }
 
 impl GetposGoal {
@@ -48,6 +50,10 @@ impl GetposGoal {
             Self::Destination => ("the desired destination", "бажане місце призначення"),
             Self::Position => ("the desired position", "бажану позицію"),
             Self::Spot => ("the spot to hit", "місце для удару"),
+            Self::Creditor => (
+                "the creature you want to pay",
+                "істоту, якій хочете заплатити",
+            ),
         };
         match locale {
             Locale::En => en,

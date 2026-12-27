@@ -13,15 +13,25 @@ use crate::question::{BillStatus, SortBillItem};
 use crate::shk::COST_CONTENTS;
 use crate::world::{say, SimulationWorld};
 
-/// C's `PAY_*` (shk.c:17). `PAY_BROKE` is of item-by-item paying alone.
+/// C's `PAY_*` (shk.c:17). `PAY_BROKE` is `pay_each`'s own.
 #[derive(Clone, Copy, PartialEq, Eq)]
-enum Purchase {
+pub(super) enum Purchase {
     /// `PAY_BUY`.
     Buy,
     /// `PAY_CANT`: too poor.
     Cant,
     /// `PAY_SKIP`.
     Skip,
+}
+
+/// How `dopayobj` pays for an object.
+struct PayHow {
+    /// Only the used-up part of it.
+    consumed: bool,
+    /// It is not named.
+    unseen: bool,
+    /// She said no to it.
+    declined: bool,
 }
 
 /// What `buy_container` returns when it bought nothing.
@@ -47,36 +57,77 @@ impl SimulationWorld {
             if !ibill[indx].queuedpay {
                 continue;
             }
-            let otmp = ibill[indx].obj; // ordinary object or outermost container
-            let buy = if ibill[indx].usedup >= BillStatus::KnownContainer {
-                match self.buy_container(shkp, indx, ibill, events) {
-                    Ok(()) => Purchase::Buy,
-                    Err(why) => {
-                        if matches!(why, NotBought::Untold) {
-                            let bag = self.simpleonames(otmp);
-                            say(events, &Messages::remove_unpaid_items(&bag, self.locale));
-                        }
-                        Purchase::Cant
-                    }
-                }
-            } else {
-                let Some(bidx) = ibill[indx].bidx else {
-                    continue;
-                };
-                let consumed = ibill[indx].usedup <= BillStatus::PartlyUsedUp;
-                let buy = self.dopayobj(shkp, bidx, otmp, consumed, false, events);
-                if buy == Purchase::Buy {
-                    self.update_bill(Some(indx), ibill, shkp, bidx, otmp);
-                }
-                buy
-            };
-            match buy {
+            match self.pay_entry(shkp, indx, ibill, (false, true), events) {
                 Purchase::Cant => return false,
                 Purchase::Skip => {}
                 Purchase::Buy => *paid = true,
             }
         }
         true
+    }
+
+    /// The entry `indx` of the bill is paid for; `itemize`: she was asked about it, and `yes`
+    /// is what she said.
+    // C: shk.c pay_billed_items
+    pub(super) fn pay_entry(
+        &mut self,
+        shkp: ActorId,
+        indx: usize,
+        ibill: &mut [SortBillItem],
+        (itemize, yes): (bool, bool),
+        events: &mut Vec<GameEvent>,
+    ) -> Purchase {
+        let otmp = ibill[indx].obj; // ordinary object or outermost container
+        if ibill[indx].usedup >= BillStatus::KnownContainer {
+            return match self.buy_container(shkp, indx, ibill, events) {
+                Ok(()) => Purchase::Buy,
+                Err(why) => {
+                    if matches!(why, NotBought::Untold) {
+                        let bag = self.simpleonames(otmp);
+                        say(events, &Messages::remove_unpaid_items(&bag, self.locale));
+                    }
+                    Purchase::Cant
+                }
+            };
+        }
+        let Some(bidx) = ibill[indx].bidx else {
+            return Purchase::Skip;
+        };
+        let consumed = ibill[indx].usedup <= BillStatus::PartlyUsedUp;
+        let how = PayHow {
+            consumed,
+            unseen: false,
+            declined: !yes,
+        };
+        let buy = self.dopayobj(shkp, bidx, otmp, how, events);
+        if buy == Purchase::Buy {
+            self.update_bill(Some(indx), ibill, shkp, bidx, otmp);
+        }
+        match buy {
+            Purchase::Cant if itemize => Purchase::Skip,
+            buy => buy,
+        }
+    }
+
+    /// How many of `obj`, entry `bp` of the bill, are to be paid for, and what they cost: the
+    /// used-up part of it if `consumed`.
+    // C: part of shk.c dopayobj
+    pub(super) fn quantity_to_pay(
+        &mut self,
+        shkp: ActorId,
+        bp: usize,
+        obj: ItemId,
+        consumed: bool,
+    ) -> (i64, i64) {
+        let bill = *self.bill_mut(shkp, bp);
+        let left = i64::from(self.arena.items[obj].quantity);
+        let quan = match consumed {
+            // either completely used up (simple), or split needed
+            true if bill.bquan > left => bill.bquan - left, // the amount used up
+            true => bill.bquan,
+            false => left,
+        };
+        (quan, bill.price * quan)
     }
 
     /// C `update_bill(indx, ibillct, ibill, eshkp, bp, paiditem)`: `paiditem` has been bought and
@@ -118,17 +169,18 @@ impl SimulationWorld {
     }
 
     /// C `dopayobj(shkp, bp, obj, which, itemize, unseen)`: she pays for `obj`, entry `bp` of the
-    /// bill: for the used-up part of it if `consumed`. An `unseen` one is not named.
-    // decided: C has `itemize`, the question for each object of menustyle:traditional: the engine
-    // has the default menu style alone
+    /// bill, as `how` says. Its `itemize`, the question for each object, is `pay_each`'s.
     // C: shk.c dopayobj
     fn dopayobj(
         &mut self,
         shkp: ActorId,
         bp: usize,
         obj: ItemId,
-        consumed: bool,
-        unseen: bool,
+        PayHow {
+            consumed,
+            unseen,
+            declined,
+        }: PayHow,
         events: &mut Vec<GameEvent>,
     ) -> Purchase {
         let bill = *self.bill_mut(shkp, bp);
@@ -138,21 +190,14 @@ impl SimulationWorld {
             return Purchase::Buy; // impossible("Paid object on bill??")
         }
         // part of the original quantity may have been used up while part remains unpaid
-        let mut quan = i64::from(save_quan);
-        if consumed {
-            // either completely used up (simple), or split needed
-            quan = if bill.bquan > quan {
-                bill.bquan - quan // the amount used up
-            } else {
-                bill.bquan
-            };
-        }
-        let ltmp = bill.price * quan;
+        let (quan, ltmp) = self.quantity_to_pay(shkp, bp, obj, consumed);
         self.arena.items[obj].quantity = quan as u32; // to be used by doname()
         self.move_ctx.suppress_price += 1; // affects containers
         let buy = if quan < bill.bquan && !consumed {
             // shk won't sell the intact portion until the used up portion has been paid for
             self.reject_purchase(shkp, obj, bill.bquan, events);
+            Purchase::Skip
+        } else if declined {
             Purchase::Skip
         } else if self.insufficient_funds(shkp, obj, ltmp, events) {
             Purchase::Cant
@@ -245,7 +290,12 @@ impl SimulationWorld {
                 return Err(NotBought::Untold); // impossible: it disappeared from bill
             };
             // feedback just for container+contents, even when those contents are known
-            if self.dopayobj(shkp, bp, otmp, false, true, events) != Purchase::Buy {
+            let how = PayHow {
+                consumed: false,
+                unseen: true,
+                declined: false,
+            };
+            if self.dopayobj(shkp, bp, otmp, how, events) != Purchase::Buy {
                 continue; // impossible("Buying contents failed unexpectedly")
             }
             let own = (boid == own_id).then_some(indx);
@@ -310,7 +360,7 @@ impl SimulationWorld {
     /// C `insufficient_funds(shkp, item, cost)`: she has no gold and no credit (`cost` 0), or
     /// less than `cost` of both.
     // C: shk.c insufficient_funds
-    fn insufficient_funds(
+    pub(super) fn insufficient_funds(
         &mut self,
         shkp: ActorId,
         item: ItemId,

@@ -44,6 +44,7 @@ mod wish;
 pub mod words;
 mod worn_menus;
 
+pub use commands::Beneath;
 pub use counts::{currency, hallucinated_currency, CURRENCIES};
 pub use deeds::{Achieved, Deed};
 pub use discoveries::{
@@ -940,10 +941,8 @@ impl Messages {
         }
     }
 
-    /// C `read_engr_at`: You("read: \"%s\"%s"), with a period unless the
-    /// text ends in `.`, `!` or `?`.
-    pub fn you_read(text: &str, locale: Locale) -> String {
-        let stop = commands::engraving_stop(text);
+    /// C `read_engr_at`: You("read: \"%s\"%s"), `stop` as C's `endpunct`.
+    pub fn you_read(text: &str, stop: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("You read: \"{text}\"{stop}"),
             Locale::Uk => format!("Ви читаєте: \"{text}\"{stop}"),

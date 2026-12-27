@@ -117,6 +117,9 @@ pub struct MoveLoop {
     /// was just picked up (C never saves it).
     #[serde(skip)]
     pub loot_reset_justpicked: bool,
+    /// What `#loot` comes to after the locked box it asks about; whether it has taken time.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub loot_rest: Option<(Vec<nethacked_arena::ItemId>, bool)>,
     /// `dokick` set `kickedloc` during this command (never saved).
     #[serde(skip)]
     pub kicked_now: bool,

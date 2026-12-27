@@ -209,8 +209,8 @@ impl SimulationWorld {
 
     /// The stack `getobj` picks for the letter `from` and a typed count, or
     /// the line it refuses them with. The purse has the letter `$`.
-    // not modelled here: the hands `-`, which the command layer refuses with
-    // `mime_action`'s line before a stack is looked for (M8)
+    // The hands `-` the command layer refuses with `mime_action`'s line before a stack is
+    // looked for.
     // C: invent.c getobj
     fn stack_to_adjust(&self, from: char, count: Option<u32>) -> Result<ItemId, String> {
         if from == GOLD_SYM && self.player_gold > 0 && !self.check_invent_gold() {
@@ -232,11 +232,8 @@ impl SimulationWorld {
 
     /// Puts `obj` into the slot `to`. With `splitting`, `obj` was just split
     /// off that stack and goes back to it when the slot is refused or the
-    /// pack too full. A letter that is none ends the action; C asks again,
-    /// which the agent does.
-    // not modelled here: the list of the letters in use that the answer `?`
-    // shows (`display_used_invlets`): the interface asks before the command
-    // (M8)
+    /// pack too full. A letter that is none ends the action: whoever gave the
+    /// command asked again before, and showed the list of `?`.
     // C: invent.c doorganize_core
     fn doorganize_core(
         &mut self,

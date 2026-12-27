@@ -30,24 +30,37 @@ impl SimulationWorld {
     // C: part of `display_minventory` (invent.c); pickup.c query_objlist
     pub fn minventory_lines(&mut self, mon: ActorId) -> Vec<String> {
         let minvent = self.minvent(mon);
-        let mut ids = self.sortloot(&minvent, self.menu_sort(false));
-        self.group_by_class(&mut ids); // INVORDER_SORT
+        self.move_ctx.suppress_price += 1;
+        let lines = self.lines_by_class(&minvent, |w, id| {
+            let name = w.doname_observe(id);
+            let phrase = w.monster_phrase(mon, id);
+            let quan = w.arena.items[id].quantity;
+            let phrase = Messages::worn_phrase(phrase, quan, w.locale);
+            format!("{name}{phrase}")
+        });
+        self.move_ctx.suppress_price -= 1;
+        lines
+    }
+
+    /// The things `objs`, each in the words of `row`, under the headings of their classes.
+    // C: pickup.c query_objlist (INVORDER_SORT)
+    pub(crate) fn lines_by_class(
+        &mut self,
+        objs: &[ItemId],
+        row: impl Fn(&mut Self, ItemId) -> String,
+    ) -> Vec<String> {
+        let mut ids = self.sortloot(objs, self.menu_sort(false));
+        self.group_by_class(&mut ids);
         let mut lines = Vec::new();
         let mut class = None;
-        self.move_ctx.suppress_price += 1;
         for id in ids {
             let now = self.oclass(id);
             if now != class {
                 class = now;
                 lines.push(Messages::let_to_name(class, false, self.locale));
             }
-            let name = self.doname_observe(id);
-            let phrase = self.monster_phrase(mon, id);
-            let quan = self.arena.items[id].quantity;
-            let phrase = Messages::worn_phrase(phrase, quan, self.locale);
-            lines.push(format!("{name}{phrase}"));
+            lines.push(row(self, id));
         }
-        self.move_ctx.suppress_price -= 1;
         lines
     }
 

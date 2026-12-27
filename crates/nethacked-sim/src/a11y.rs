@@ -76,8 +76,8 @@ impl SimulationWorld {
 
     /// `mention_map`: what came into view on the map since it was noted. A level she comes to
     /// is drawn whole and not told.
-    // not modelled: what comes and goes within one command, and the place of these lines
-    // among the command's own (M8)
+    // decided: C tells a square as it draws it, within the command: the terminal, which each
+    // frontend draws once a step
     // C: part of show_glyph (display.c)
     pub(crate) fn tell_map_changes(&mut self, events: &mut Vec<GameEvent>) {
         // the map of `#terrain` is C's `docrt`, and it waits with its question

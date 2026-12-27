@@ -47,6 +47,9 @@ pub struct UEvent {
     /// C `u.uevent.uhand_of_elbereth`: crowned, and as which title (1-3).
     // C: you.h:51
     pub uhand_of_elbereth: u8,
+    /// C `u.uevent.gehennom_entered`: she went down from the Valley of the Dead, or passed it by.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub gehennom_entered: bool,
 }
 
 /// C `struct you`'s words for the view and for who holds the hero.

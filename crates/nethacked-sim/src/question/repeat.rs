@@ -111,7 +111,7 @@ impl SimulationWorld {
     /// What a client asks before it gives the engine the command, `^A` asks here. `action`
     /// comes back if nothing is to be asked; else the answer goes on with it.
     // not modelled: C asks for the text of an engraving after "Do you want to add", and its
-    // `getlin` takes the key recorded for that as the text (M8)
+    // `getlin` takes the key recorded for that as the text (owner: R1's gaps)
     // C: pray.c dopray; cmd.c dotravel; engrave.c doengrave; do_name.c do_oname, docall
     pub(crate) fn asked_anew(
         &mut self,

@@ -13,6 +13,7 @@ mod sell;
 mod special;
 mod used_up;
 
+pub use pay::PayEach;
 pub(crate) use query::{cstr, has_room, on_level, without_prefix, ANY_SHOP};
 
 use nethacked_arena::{ActorId, DLevel, ItemId};

@@ -32,6 +32,9 @@ pub struct LootRun {
     pub used: bool,
     /// C `timepassed`: one before it did.
     pub took: bool,
+    /// `A` picks for her: only what moves takes time.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub auto: bool,
     /// What she still wants to do; the first is asked about.
     pub steps: Vec<LootStep>,
 }

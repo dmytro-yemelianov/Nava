@@ -8,7 +8,7 @@ use nethacked_arena::ItemId;
 use nethacked_core::Coord;
 use nethacked_data::symbols::cmap::*;
 use nethacked_i18n::Messages;
-use nethacked_types::{TrapType, COLNO, ROWNO};
+use nethacked_types::TrapType;
 
 use crate::events::GameEvent;
 use crate::question::row_letter;
@@ -16,6 +16,9 @@ use crate::question::{AskForm, QuestionRow, Then};
 use crate::trap::pits::xytodir;
 use crate::uhitm::Shown;
 use crate::world::{say, SimulationWorld};
+
+mod gather;
+pub use gather::Gloc;
 
 /// C `dxdy_to_dist_descr(dx, dy, fulldir)`: "here", "northwest" or "2north,3east"; the short
 /// form of the last is "2n,3e".
@@ -103,7 +106,7 @@ impl SimulationWorld {
     }
 
     /// Whether what the map shows at `at` is no ground like any other (C `GLOC_INTERESTING`).
-    // not modelled: the other kinds of squares, to which only the keys of a cursor go (M8c)
+    /// The other kinds are [`Self::gather_locs`]'s.
     // C: getpos.c gather_locs_interesting
     pub(crate) fn gather_locs_interesting(&self, at: Coord) -> bool {
         let shown = match self.glyph_at(at) {
@@ -115,23 +118,11 @@ impl SimulationWorld {
         shown || self.known_vibrating_square_at(at)
     }
 
-    /// The squares in view that are worth a stop, the nearest first; hers is none of them.
-    // C: getpos.c gather_locs, cmp_coord_distu
-    fn gather_locs_in_view(&self) -> Vec<Coord> {
-        let hero = self.hero_coord();
-        let squares = (1..COLNO).flat_map(|x| (0..ROWNO).map(move |y| Coord::new_unchecked(x, y)));
-        let worth =
-            |at: &Coord| *at != hero && self.cansee(*at) && self.gather_locs_interesting(*at);
-        let mut found: Vec<Coord> = squares.filter(worth).collect();
-        let far = |at: &Coord| at.x.abs_diff(hero.x).max(at.y.abs_diff(hero.y));
-        found.sort_by_key(|at| (far(at), at.y, at.x));
-        found
-    }
-
     /// The menu of where to travel, for `m _`.
     // C: getpos.c getpos_menu
     pub(crate) fn getpos_menu(&mut self, events: &mut Vec<GameEvent>) {
-        let goals = self.gather_locs_in_view();
+        // hers is the first
+        let goals = self.gather_locs(Gloc::Interesting, true).split_off(1);
         if goals.is_empty() {
             return say(events, Messages::sees_nothing_interesting(self.locale));
         }

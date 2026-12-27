@@ -30,3 +30,13 @@ Ordering of discoveries|Порядок відкриттів
 Autopickup what?|Що підбирати самому?
 Select '%s' actions:|Виберіть дії для '%s':
 This text is only in English.|Цей текст є лише англійською.
+(%s currently set)|(задано: %s)
+Do what?|Що зробити?
+add new autopickup exception|додати виняток з автопідбирання
+list autopickup exceptions|показати винятки з автопідбирання
+remove existing autopickup exception|прибрати виняток з автопідбирання
+exit this menu|вийти з цього меню
+Always pickup '<'; never pickup '>'|Завжди підбирати '<'; ніколи не підбирати '>'
+List of autopickup exceptions|Винятки з автопідбирання
+Remove which autopickup exceptions|Які винятки з автопідбирання прибрати
+What new autopickup exception pattern?|Який новий шаблон винятку з автопідбирання?

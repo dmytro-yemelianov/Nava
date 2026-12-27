@@ -239,8 +239,7 @@ pub(super) fn tin_variety(o: &ObjView) -> Option<usize> {
     let r = if o.buc == Buc::Cursed {
         rotten
     } else {
-        // not modelled: the draw for a tin without a variety; it changes no
-        // name, as tin_details reads it only for a negative spe (M8)
+        // C draws for a tin without a variety, but tin_details asks only for a negative spe
         usize::try_from(-o.spe - 1).ok()?
     };
     let nonrotting = o.monster.as_ref().is_some_and(|m| m.nonrotting);
