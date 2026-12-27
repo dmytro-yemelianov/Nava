@@ -52,6 +52,15 @@ pub(crate) const FLOOR_EAT: Getobj = Getobj {
     allowcnt: false,
 };
 
+/// C `getobj("sacrifice", offer_ok, GETOBJ_NOFLAGS)`.
+pub(crate) const FLOOR_OFFER: Getobj = Getobj {
+    word: "sacrifice",
+    ok: SimulationWorld::offer_ok,
+    gold: GetobjOk::Exclude,
+    hands: GetobjOk::Exclude,
+    allowcnt: false,
+};
+
 /// C `getobj("tin", tin_ok, GETOBJ_NOFLAGS)`.
 pub(crate) const FLOOR_TIN: Getobj = Getobj {
     word: "tin",

@@ -200,6 +200,71 @@ fn the_menu_of_the_square_offers_the_corpse_on_the_altar() {
     assert_eq!(asked(&confused), "");
 }
 
+fn on_an_altar() -> SimulationWorld {
+    let mut w = hero();
+    w.level.set_tile(
+        HERE,
+        Tile::Altar {
+            align: Alignment::Neutral,
+            shrine: false,
+            sanctum: false,
+        },
+    );
+    w
+}
+
+fn corpse(w: &mut SimulationWorld, kind: &str, at: ItemLocation) -> ItemId {
+    let id = new_object(w, K::CORPSE, at, Buc::Uncursed, 0);
+    w.arena.items[id].corpse_species = Some(CorpseSpecies::Vanilla(kind.into()));
+    w.arena.items[id].obj.invlet = 'x';
+    id
+}
+
+// GR37-4. C: cmd.c act_on_act; pray.c dosacrifice; eat.c floorfood, its getobj
+#[test]
+fn the_menu_of_the_square_offers_the_corpse_of_the_pack() {
+    let mut w = on_an_altar();
+    let pack = ItemLocation::CarriedBy(w.player_id);
+    let jackal = corpse(&mut w, "JACKAL", pack);
+    let newt = corpse(&mut w, "NEWT", ItemLocation::Floor(HERE));
+    let turn = w.scheduler.turn;
+    act(&mut w, ActionAst::HereMenu);
+    pick(&mut w, "Sacrifice something", 0);
+    assert_eq!(asked(&w), "There is a newt corpse here; sacrifice it?");
+    answer(&mut w, Reply::No);
+    let what = "What do you want to sacrifice? [x or ?*]";
+    assert_eq!(asked(&w), what);
+
+    let mut left = loaded(&w);
+    answer(&mut left, Reply::Quit);
+    assert_eq!((asked(&left), left.scheduler.turn), (String::new(), turn));
+    assert_eq!(left.moveloop.queue.peek(Cq::Canned), None);
+    assert!(left.arena.items.contains_key(jackal));
+
+    text(&mut w, "x");
+    assert!(!w.arena.items.contains_key(jackal), "it is burnt");
+    assert!(w.arena.items.contains_key(newt));
+    assert!(w.scheduler.turn > turn);
+}
+
+// GR37-4. C: eat.c floorfood: "You can't sacrifice that!" takes no time
+#[test]
+fn an_empty_altar_asks_the_pack_at_once() {
+    let mut w = on_an_altar();
+    let pack = ItemLocation::CarriedBy(w.player_id);
+    act(&mut w, ActionAst::OfferHere);
+    assert_eq!(asked(&w), "");
+    corpse(&mut w, "JACKAL", pack);
+    let apple = carry_spe(&mut w, K::APPLE, Buc::Uncursed, 0);
+    w.arena.items[apple].obj.invlet = 'y';
+    let turn = w.scheduler.turn;
+    act(&mut w, ActionAst::HereMenu);
+    pick(&mut w, "Sacrifice something", 0);
+    assert!(asked(&w).starts_with("What do you want to sacrifice?"));
+    assert_eq!(text(&mut w, "y"), ["You can't sacrifice that!"]);
+    assert_eq!((asked(&w), w.scheduler.turn), (String::new(), turn));
+}
+
 // GR36-7. C clears its queues in save.c, but cannot save inside a question
 #[test]
 fn a_command_that_asks_goes_on_after_a_load() {

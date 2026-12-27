@@ -17,7 +17,7 @@ mod pick;
 mod tools;
 
 pub use pick::FloorStep;
-pub(crate) use pick::{DESTROY_ARMOR, FLOOR_EAT, FLOOR_TIN, OPEN_TIN};
+pub(crate) use pick::{DESTROY_ARMOR, FLOOR_EAT, FLOOR_OFFER, FLOOR_TIN, OPEN_TIN};
 
 /// What is asked, with what its answer needs.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -49,6 +49,8 @@ pub enum ItemsAsk {
     },
     /// eat.c `floorfood` -> `getobj("eat")` or `getobj("tin")`.
     FloorPick { kit: Option<ItemId> },
+    /// eat.c `floorfood` -> `getobj("sacrifice")`.
+    OfferPick,
     /// read.c `seffect_destroy_armor`, blessed -> `getobj("destroy")`.
     DestroyArmor { scroll: ItemId },
     /// read.c `seffect_fire`, blessed -> `getpos`; `dam` is already drawn.
@@ -116,6 +118,7 @@ impl ItemsAsk {
             | A::GenocideSpecies { .. }
             | A::GenocideClass { .. }
             | A::FloorPick { .. }
+            | A::OfferPick
             | A::DestroyArmor { .. }
             | A::CrystalBall { .. }
             | A::GreaseWhat { .. }
