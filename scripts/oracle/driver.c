@@ -8,7 +8,7 @@
    the log then begins with "=== log on".
 
    Script lines (one per input; ';' starts a comment):
-     key X        a key: one character (\s is a space), ^X for control, \n, \e, \s (space)
+     key X        a key: one character, ^X for control, \n, \e, \s (space)
      ext NAME     an extended command, picked from extcmdlist[] by name
      line TEXT    the answer to a getlin() prompt
      yn X         the answer to a yn_function() prompt (also getobj, getdir)
