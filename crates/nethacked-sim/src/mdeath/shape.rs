@@ -110,8 +110,7 @@ impl SimulationWorld {
         if let Some(oldname) = before.oldname.as_ref().filter(|_| !told) {
             self.newcham_line(mon, oldname, before.seenorsensed, events);
         }
-        self.newcham_after(mon, mdat, &before, events);
-        if mon_moving {
+        if self.newcham_after(mon, mdat, &before, events) && mon_moving {
             self.newcham_takes_stock(mon, events);
         }
         true
@@ -278,7 +277,8 @@ impl SimulationWorld {
     }
 
     /// C `newcham` after the line: a new vampire, the weapon and armor that
-    /// no longer fit, and a former giant's boulders.
+    /// no longer fit, and a former giant's boulders. False when its cockatrice
+    /// corpse killed it, which ends the change.
     // C: part of newcham (mon.c)
     fn newcham_after(
         &mut self,
@@ -286,7 +286,7 @@ impl SimulationWorld {
         mdat: Mndx,
         before: &Before,
         events: &mut Vec<GameEvent>,
-    ) {
+    ) -> bool {
         let rules = std::sync::Arc::clone(&self.ruleset);
         let new = &rules.monsters[mdat];
         let shifts = !self.protection_from_shape_changers();
@@ -303,6 +303,11 @@ impl SimulationWorld {
             let arg = Some(MonSelfTouch::NoLongerResistant);
             self.mselftouch(mon, arg, !before.mon_moving, events);
         }
+        // a wielded cockatrice corpse petrifies the new form outright
+        if self.deadmonster(mon) {
+            return false;
+        }
+        self.maybe_set_terrain_effects(mon);
         self.check_gear_next_turn(mon);
         // former giants can't continue carrying boulders
         if !mondata::throws_rocks(new) {
@@ -323,6 +328,7 @@ impl SimulationWorld {
             let oldshape = rules.monsters[before.olddata].id;
             self.poly_steed(mon, oldshape, events);
         }
+        true
     }
 
     /// C `decide_to_shapeshift(mon)`: a shapeshifter changes on `rn2(6)` and
@@ -404,9 +410,11 @@ impl SimulationWorld {
     pub fn normal_shape(&mut self, mon: ActorId, events: &mut Vec<GameEvent>) {
         if let Some(mcham) = self.cham_of(mon) {
             let mcan = self.arena.actors[mon].is_cancelled;
-            // rescham and restore_cham are the hero's (her protection, her
-            // arrival)
-            self.newcham(mon, Some(mcham), NC_SHOW_MSG, false, events);
+            let mon_moving = self.attack.mon_moving;
+            self.newcham(mon, Some(mcham), NC_SHOW_MSG, mon_moving, events);
+            if self.deadmonster(mon) {
+                return;
+            }
             self.arena.actors[mon].mon.cham = None;
             // newcham() may uncancel a polymorphing monster; override that
             if mcan {

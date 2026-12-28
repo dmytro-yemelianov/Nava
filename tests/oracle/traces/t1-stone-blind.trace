@@ -78,6 +78,6 @@ cmd yn a
 ask What do you want to rub on the stone? [*]
 cmd yn b
 msg "scritch, scritch"
-rng rn2(70)=57 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=52 @moveloop_core allmain.c:360
+rng rn2(70)=57 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=52 @moveloop_core allmain.c:376
 hero moves=2 props=[[2,0,0,352321536],[15,0,0,99]] track={"cnt":1,"pnt":1,"sq":[[10,5]]} hero_seq=17

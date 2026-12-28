@@ -75,36 +75,36 @@ hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=17 luck=0 uluck=0 mo
 cmd key e
 ask What do you want to eat? [a or ?*]
 cmd yn a
-rng rn2(20)=12 @eatcorpse eat.c:1887
+rng rn2(20)=12 @eatcorpse eat.c:1893
 msg You have a very bad case of stomach acid.
-rng rnd(15)=15 @eatcorpse eat.c:1926
+rng rnd(15)=15 @eatcorpse eat.c:1934
 msg You don't feel very well.
-rng rn2(70)=19 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=19 @maybe_generate_rnd_mon allmain.c:175
 rng rn2(2)=0 @exercise attrib.c:509
-rng rn2(100)=29 @regen_hp allmain.c:662
-rng rn2(94)=92 @moveloop_core allmain.c:360
-rng rn2(31)=6 @moveloop_core allmain.c:415
-rng rn2(70)=53 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(100)=29 @regen_hp allmain.c:684
+rng rn2(94)=92 @moveloop_core allmain.c:376
+rng rn2(31)=6 @moveloop_core allmain.c:431
+rng rn2(70)=53 @maybe_generate_rnd_mon allmain.c:175
 msg You are turning a little green.
 rng rn2(2)=1 @exercise attrib.c:509
-rng rn2(100)=38 @regen_hp allmain.c:662
-rng rn2(94)=31 @moveloop_core allmain.c:360
-rng rn2(70)=41 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(100)=38 @regen_hp allmain.c:684
+rng rn2(94)=31 @moveloop_core allmain.c:376
+rng rn2(70)=41 @maybe_generate_rnd_mon allmain.c:175
 rng rn2(2)=0 @exercise attrib.c:509
-rng rn2(100)=55 @regen_hp allmain.c:662
-rng rn2(94)=66 @moveloop_core allmain.c:360
+rng rn2(100)=55 @regen_hp allmain.c:684
+rng rn2(94)=66 @moveloop_core allmain.c:376
 msg You finish eating the small glob of green slime.
-rng rn2(1)=0 @corpse_intrinsic eat.c:1363
-rng rn2(2)=1 @corpse_intrinsic eat.c:1363
-rng rn2(15)=7 @should_givit eat.c:988
-rng rn2(3)=2 @temp_givit eat.c:996
+rng rn2(1)=0 @corpse_intrinsic eat.c:1368
+rng rn2(2)=1 @corpse_intrinsic eat.c:1368
+rng rn2(15)=7 @should_givit eat.c:993
+rng rn2(3)=2 @temp_givit eat.c:1001
 msg You feel less concerned about being harmed by acid.
-rng d(3,6)=14 @givit eat.c:1087
-rng rn2(70)=20 @maybe_generate_rnd_mon allmain.c:166
+rng d(3,6)=14 @givit eat.c:1092
+rng rn2(70)=20 @maybe_generate_rnd_mon allmain.c:175
 msg Your limbs are getting oozy.
 rng rn2(2)=1 @exercise attrib.c:509
-rng rn2(100)=33 @regen_hp allmain.c:662
-rng rn2(94)=64 @moveloop_core allmain.c:360
+rng rn2(100)=33 @regen_hp allmain.c:684
+rng rn2(94)=64 @moveloop_core allmain.c:376
 level timers n=0 list=[]
 hero hp=885 moves=5 uhunger=918 dkillers=[[22,0,""]] props=[[2,0,0,352321536],[7,0,0,13],[22,0,0,6]] track={"cnt":4,"pnt":4,"sq":[[10,5],[10,5],[10,5],[10,5]]} pack=[]
 cmd key .

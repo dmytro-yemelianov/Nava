@@ -78,42 +78,42 @@ hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=19 luck=0 uluck=0 mo
 cmd key ^
 ask In what direction?
 cmd yn l
-word trapname "rat trap" @ doidtrap(pager.c:2373)
+word trapname "rat trap" @ doidtrap(pager.c:2384)
 msg That is a rat trap.
 cmd key ^
 ask In what direction?
 cmd yn l
-word trapname "rust trap" @ doidtrap(pager.c:2373)
+word trapname "rust trap" @ doidtrap(pager.c:2384)
 msg That is a rust trap.
 cmd key ^
 ask In what direction?
 cmd yn l
-word trapname "singularity" @ doidtrap(pager.c:2373)
+word trapname "singularity" @ doidtrap(pager.c:2384)
 msg That is a singularity.
 cmd key ^
 ask In what direction?
 cmd yn l
-word trapname "level teleporter" @ doidtrap(pager.c:2373)
+word trapname "level teleporter" @ doidtrap(pager.c:2384)
 msg That is a level teleporter.
 cmd key ^
 ask In what direction?
 cmd yn l
-word trapname "tourist trap" @ doidtrap(pager.c:2373)
+word trapname "tourist trap" @ doidtrap(pager.c:2384)
 msg That is a tourist trap.
 cmd key ^
 ask In what direction?
 cmd yn l
-word trapname "imperial fleet" @ doidtrap(pager.c:2373)
+word trapname "imperial fleet" @ doidtrap(pager.c:2384)
 msg That is an imperial fleet.
 cmd key ^
 ask In what direction?
 cmd yn l
-word trapname "box and stick trap" @ doidtrap(pager.c:2373)
+word trapname "box and stick trap" @ doidtrap(pager.c:2384)
 msg That is a box and stick trap.
 cmd key ^
 ask In what direction?
 cmd yn l
-word trapname "roach motel (tm)" @ doidtrap(pager.c:2373)
+word trapname "roach motel (tm)" @ doidtrap(pager.c:2384)
 msg That is a roach motel (tm).
 cmd key ;
 msg Pick a monster, object or location.

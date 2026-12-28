@@ -59,9 +59,6 @@ pub struct ToldOnce {
     /// The tip of `&`.
     // C: `once` of pager.c dowhatdoes
     pub whatdoes: bool,
-    /// The version of Lua, for `m V`.
-    // C: nhlua.c get_lua_version
-    pub lua_version: bool,
 }
 
 /// The rows of C's `help_menu_items` that this game keeps.
@@ -188,12 +185,6 @@ impl SimulationWorld {
     /// The version and what it was made after. C goes on with how its program was compiled.
     // C: version.c doextversion
     fn doextversion(&mut self, events: &mut Vec<GameEvent>) {
-        // C: nhlua.c get_lua_version, whose state draws as every one does; it is asked for once
-        if !std::mem::replace(&mut self.moveloop.told_once.lua_version, true) {
-            if let Ok(lua) = self.nhl_init() {
-                self.nhl_done(lua);
-            }
-        }
         let after = Messages::made_after_nethack(self.locale);
         page(events, "", vec![version(), String::new(), after.into()]);
     }

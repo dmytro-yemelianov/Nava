@@ -9,6 +9,7 @@ use nethacked_data::ItemKindId as K;
 use nethacked_data::{mondata, MonsterDef, MonsterSpeciesId as M, WornMask};
 
 use super::outfit::uses_no_items;
+use crate::mtravel::mon_offmap;
 use crate::world::SimulationWorld;
 
 impl SimulationWorld {
@@ -112,7 +113,7 @@ impl SimulationWorld {
             // C get_iter_mons: the living on the map
             let blocks = self.fmon().into_iter().any(|m| {
                 let r = &self.arena.actors[m];
-                r.hp > 0 && r.mon.mstate == 0 && self.m_blocks_teleporting(m)
+                r.hp > 0 && !mon_offmap(r) && self.m_blocks_teleporting(m)
             });
             if blocks {
                 return true;

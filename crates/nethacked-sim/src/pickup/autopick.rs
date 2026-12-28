@@ -38,6 +38,10 @@ impl SimulationWorld {
         if self.move_ctx.told.costly && !item.obj.no_charge {
             return false;
         }
+        // or if it's in use, such as a bag of holding blowing up
+        if item.obj.in_use {
+            return false;
+        }
         // these override pickup_types and the exceptions
         match item.obj.how_lost {
             HowLost::Thrown if self.options.pickup_thrown => return true,

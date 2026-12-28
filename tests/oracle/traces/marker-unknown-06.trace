@@ -3,11 +3,11 @@
 # race: human
 # gender: female
 # align: neutral
-# St: 10
-# Dx: 17
-# Co: 13
+# St: 11
+# Dx: 16
+# Co: 12
 # In: 18
-# Wi: 9
+# Wi: 10
 # Ch: 8
 # hp: 900
 # hpmax: 900
@@ -24,11 +24,12 @@
 # debug_flags: mongen=on hunger=off
 # seed: 272772736
 # now: 1797163200
-# end-St: 10
-# end-Dx: 17
-# end-Co: 13
+# script-hash: b4b1c901e1b29a06
+# end-St: 11
+# end-Dx: 16
+# end-Co: 12
 # end-In: 18
-# end-Wi: 9
+# end-Wi: 10
 # end-Ch: 8
 # end-hp: 900
 # end-hpmax: 900
@@ -70,7 +71,7 @@ level stair 70,18 up=1 ladder=0 to=7,5 traversed=0
 level floor
 level regions n=0 list=[]
 level timers n=0 list=[]
-hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=10 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=61 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=343 umonster=343 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=343 race=260 gold=0 ux0=55 uy0=6 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=500 uenmax=500 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=12 ublessed=0 multi=0 mon_moving=0 int=18 wis=9 dex=17 con=13 cha=8 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[] track={"cnt":0,"pnt":0,"sq":[]} spells=[[376,1,20000],[382,2,20000]] skills=[[1,1,4,0],[2,1,3,0],[3,1,3,0],[5,1,2,0],[10,1,3,0],[11,1,2,0],[15,2,4,20],[16,1,3,0],[17,1,2,0],[18,1,2,0],[21,1,3,0],[23,1,4,0],[24,1,2,0],[28,2,4,20],[29,1,3,0],[30,1,4,0],[31,2,3,20],[32,1,3,0],[33,1,4,0],[34,1,4,0],[35,1,2,0],[37,1,2,0]] weaponslots=0 skillsadvanced=0 mh=0 mhmax=0 mtimedone=0 ulevelmax=1 macurr=[0,0,0,0,0,0] mamax=[0,0,0,0,0,0] amax=[10,18,9,17,13,8] uhpinc=[12] ueninc=[6] uspellprot=0 usptime=0 uspmtime=0 ugifts=0 pack=[{"o_id":58,"otyp":242,"quan":1,"spe":90,"corpsenm":-1,"owt":2,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":97},{"o_id":60,"otyp":365,"quan":1,"spe":0,"corpsenm":-1,"owt":5,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":98}]
+hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=11 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=61 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=343 umonster=343 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=343 race=260 gold=0 ux0=55 uy0=6 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=500 uenmax=500 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=12 ublessed=0 multi=0 mon_moving=0 int=18 wis=10 dex=16 con=12 cha=8 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[] track={"cnt":0,"pnt":0,"sq":[]} spells=[[376,1,20000],[384,3,20000]] skills=[[1,1,4,0],[2,1,3,0],[3,1,3,0],[5,1,2,0],[10,1,3,0],[11,1,2,0],[15,2,4,20],[16,1,3,0],[17,1,2,0],[18,1,2,0],[21,1,3,0],[23,1,4,0],[24,1,2,0],[28,2,4,20],[29,1,3,0],[30,1,4,0],[31,2,3,20],[32,1,3,0],[33,1,4,0],[34,1,4,0],[35,1,2,0],[37,1,2,0]] weaponslots=0 skillsadvanced=0 mh=0 mhmax=0 mtimedone=0 ulevelmax=1 macurr=[0,0,0,0,0,0] mamax=[0,0,0,0,0,0] amax=[11,18,10,16,12,8] uhpinc=[12] ueninc=[6] uspellprot=0 usptime=0 uspmtime=0 ugifts=0 lastinvnr=1 umconf=0 pack=[{"o_id":58,"otyp":242,"quan":1,"spe":90,"corpsenm":-1,"owt":2,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":97},{"o_id":60,"otyp":365,"quan":1,"spe":0,"corpsenm":-1,"owt":5,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":98}]
 cmd key a
 ask What do you want to use or apply? [a or ?*]
 cmd yn a
@@ -78,20 +79,20 @@ ask What do you want to write on? [b or ?*]
 cmd yn b
 ask What type of scroll do you want to write?
 cmd line genocide
-rng rnd(2)=1 @next_ident mkobj.c:521
-rng rn2(15)=0 @dowrite write.c:265
-rng rn2(19)=11 @exercise attrib.c:509
-rng rnl(5)=4 @dowrite write.c:321
+rng rnd(2)=1 @next_ident mkobj.c:528
+rng rn2(15)=5 @dowrite write.c:266
+rng rn2(19)=12 @exercise attrib.c:509
+rng rnl(5)=1 @dowrite write.c:322
 msg You don't know how to write that.
 msg You write "wizard was here!" and the scroll disappears.
-rng rn2(70)=25 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(91)=61 @moveloop_core allmain.c:360
-hero moves=2 ident=62 track={"cnt":1,"pnt":1,"sq":[[10,5]]} spells=[[376,1,19999],[382,2,19999]] pack=[{"o_id":58,"otyp":242,"quan":1,"spe":75,"corpsenm":-1,"owt":2,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":97}]
+rng rn2(70)=39 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(88)=56 @moveloop_core allmain.c:376
+hero moves=2 ident=62 track={"cnt":1,"pnt":1,"sq":[[10,5]]} spells=[[376,1,19999],[384,3,19999]] pack=[{"o_id":58,"otyp":242,"quan":1,"spe":70,"corpsenm":-1,"owt":2,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":97}]
 cmd key s
-rng rn2(70)=6 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(91)=53 @moveloop_core allmain.c:360
-hero moves=3 track={"cnt":2,"pnt":2,"sq":[[10,5],[10,5]]} spells=[[376,1,19998],[382,2,19998]]
+rng rn2(70)=56 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(88)=66 @moveloop_core allmain.c:376
+hero moves=3 track={"cnt":2,"pnt":2,"sq":[[10,5],[10,5]]} spells=[[376,1,19998],[384,3,19998]]
 cmd key s
-rng rn2(70)=56 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(91)=56 @moveloop_core allmain.c:360
-hero moves=4 track={"cnt":3,"pnt":3,"sq":[[10,5],[10,5],[10,5]]} spells=[[376,1,19997],[382,2,19997]]
+rng rn2(70)=14 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(88)=15 @moveloop_core allmain.c:376
+hero moves=4 track={"cnt":3,"pnt":3,"sq":[[10,5],[10,5],[10,5]]} spells=[[376,1,19997],[384,3,19997]]

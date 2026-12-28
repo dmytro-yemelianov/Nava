@@ -61,9 +61,9 @@ pub fn to_hit_value(level: i32, luck: i32, enchant: i32, skill_hit: i32, target_
         .saturating_add(skill_hit)
 }
 
-/// Ordinary-form `abon()` from NetHack-5.0.0_Released `weapon.c:950-989`.
+/// Ordinary-form `abon()` from NetHack 5.0.1 `weapon.c` `abon`.
 /// Strength uses C encoding: 18/xx = 18 + xx, 19..25 = 119..125.
-/// Inputs are capped to the effective `acurr()` ranges (`attrib.c:1200-1238`).
+/// Inputs are capped to the effective `acurr()` ranges (`attrib.c` `acurr`).
 /// The level below 3 bonus is separate from the experience level already in
 /// [`to_hit_value`]. Equipment/temporary attribute adjustments and the
 /// polymorphed `adj_lev() - 3` branch are the caller's responsibility.
@@ -88,8 +88,8 @@ pub fn ordinary_hero_attribute_hit_bonus(strength: i32, dexterity: i32, level: u
     strength_bonus + dexterity_bonus + i32::from(level < 3)
 }
 
-/// Ordinary-form strength damage contribution from NetHack-5.0.0_Released
-/// `weapon.c:991-1017` (`dbon`). STR uses C encoding: 18/xx = 18 + xx,
+/// Ordinary-form strength damage contribution from NetHack 5.0.1
+/// `weapon.c` `dbon`. STR uses C encoding: 18/xx = 18 + xx,
 /// 19..25 = 119..125, capped to `acurr()`'s effective range (3..=125).
 /// The caller supplies stored strength and handles polymorph separately.
 /// Equipment/temporary attributes and two-handed/dual-attack scaling are
@@ -162,11 +162,11 @@ pub fn attack_hits(d20: u32, to_hit: i32) -> bool {
     (d20.clamp(1, 20) as i32) < to_hit
 }
 
-/// The damage die size for a hero melee attack (C `NetHack-5.0.0/src/weapon.c:216`
-/// and `NetHack-5.0.0/src/uhitm.c:847`):
+/// The damage die size for a hero melee attack (C `weapon.c` `dmgval`
+/// and `uhitm.c` `hmon_hitmon_barehands`):
 ///
 /// - Weapon (`Some((small, large))`): `large` if `target_large`, else `small`.
-/// - Bare hands (`None`): `4` for martial arts (Monk, C `uhitm.c:847`), else `2` (C `uhitm.c:847`).
+/// - Bare hands (`None`): `4` for martial arts (Monk, C `uhitm.c` `hmon_hitmon_barehands`), else `2`.
 pub fn weapon_damage_die(
     weapon: Option<(u32, u32)>,
     target_large: bool,
@@ -190,8 +190,8 @@ pub fn weapon_damage_die(
     }
 }
 
-/// Hero base weapon damage (C `dmgval`, `NetHack-5.0.0/src/weapon.c:216` and
-/// `NetHack-5.0.0/src/uhitm.c:847`):
+/// Hero base weapon damage (C `weapon.c` `dmgval` and
+/// `uhitm.c` `hmon_hitmon_barehands`):
 ///
 /// Draws `rnd(die)` where `die` is from [`weapon_damage_die`].
 /// Returns 0 if `die == 0`, otherwise `roll.clamp(1, die)`.

@@ -205,7 +205,7 @@ impl SimulationWorld {
         let m = &mut self.arena.actors[mon].mon;
         m.mfrozen = m_delay as u8;
         if m.mfrozen != 0 {
-            m.mcanmove = false;
+            (m.mcanmove, m.mtimed_sleep) = (false, false);
         }
     }
 

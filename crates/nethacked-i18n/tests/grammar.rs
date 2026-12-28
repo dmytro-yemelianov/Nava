@@ -27,7 +27,7 @@ fn replay(name: &str, port: fn(&str) -> String) {
         }
     }
     // the oracle adds rows for `makesingular` only (GR0 R12)
-    let recorded = if name == "makesingular" { 4497 } else { 1648 };
+    let recorded = if name == "makesingular" { 6664 } else { 1648 };
     assert_eq!(rows, recorded, "rows of {name}");
     assert!(wrong.is_empty(), "{}:\n{}", wrong.len(), wrong.join("\n"));
 }

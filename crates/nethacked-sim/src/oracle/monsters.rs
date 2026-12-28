@@ -141,6 +141,7 @@ impl Loader {
 
     /// Makes a monster from its first line (every field it lists; the rest is 0).
     pub(super) fn spawn_mon(&mut self, id: u32, fields: &Fields) {
+        self.left_its_level(id);
         let m = int(fields, "species");
         let rules = Arc::clone(&self.world.ruleset);
         let def = rules.monster_by_id(MonsterSpeciesId(m as u16));
@@ -151,6 +152,17 @@ impl Loader {
         let aid = self.world.arena.spawn_actor(rec);
         self.mons.insert(id, fields.clone());
         self.apply_mon(aid, fields, true);
+    }
+
+    /// A monster is on one level: the level it left with her, stored whole, has it no more.
+    fn left_its_level(&mut self, id: u32) {
+        for (_, level) in &mut self.world.stored_levels {
+            let who = level.monsters.iter().position(|(_, a)| a.mon.m_id == id);
+            if let Some((aid, _)) = who.map(|i| level.monsters.remove(i)) {
+                let packed = ItemLocation::CarriedBy(aid);
+                level.items.retain(|(_, item)| item.location != packed);
+            }
+        }
     }
 
     fn update_mon(&mut self, id: u32, part: &Fields) {

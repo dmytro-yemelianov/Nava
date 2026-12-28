@@ -2,7 +2,6 @@
 //! on each square it passes, one at a time.
 
 use nethacked_arena::ItemId;
-use nethacked_data::ItemKindId as K;
 use nethacked_dungeon::SeenObject;
 use nethacked_types::Coord;
 
@@ -16,8 +15,11 @@ use crate::world::SimulationWorld;
 pub(crate) struct FlightDraw {
     /// C `obj_to_glyph(obj)` at the start; `None` for an object that is gone.
     object: Option<SeenObject>,
-    /// A tethered weapon is shown on squares out of sight too.
+    /// A tethered weapon is shown on a square only if she also sees the one
+    /// before it, where its cord goes.
     tether: bool,
+    /// The last square it passed, shown or not.
+    passed: Option<Coord>,
     squares: Vec<Coord>,
     /// The flight goes before the blows it ended in.
     first: usize,
@@ -50,6 +52,7 @@ impl SimulationWorld {
         FlightDraw {
             object: there.then(|| self.seen_object(obj, false)),
             tether,
+            passed: None,
             squares: Vec::new(),
             first: events.len(),
         }
@@ -57,26 +60,28 @@ impl SimulationWorld {
 
     /// C `tmp_at(x, y)`: the object on the next square, once if it stays.
     pub(crate) fn draw_flight_at(&self, draw: &mut FlightDraw, at: Coord) {
-        if (draw.tether || self.cansee(at)) && draw.squares.last() != Some(&at) {
+        let before = draw.passed.replace(at).filter(|_| draw.tether);
+        let seen = self.cansee(at) && before.is_none_or(|c| self.cansee(c));
+        if seen && draw.squares.last() != Some(&at) {
             draw.squares.push(at);
         }
     }
 
     /// The flight of `obj` back to `to`: from `from` against `(dx, dy)`, the
-    /// way it came.
-    // C: dothrow.c sho_obj_return_to_u, and the loop of mthrowu.c return_from_mtoss
+    /// way it came. A tethered one is shown there on the squares she sees, too.
+    // C: dothrow.c sho_obj_return_to_u, display.c tmp_at (BACKTRACK), and the loop
+    // of mthrowu.c return_from_mtoss
     pub(crate) fn draw_flight_back(
         &self,
         obj: ItemId,
         (from, to): (Coord, Coord),
         (dx, dy): (isize, isize),
-        tether: bool,
         events: &mut Vec<GameEvent>,
     ) {
         if from == to || (dx, dy) == (0, 0) {
             return;
         }
-        let mut draw = self.flight_draw(obj, tether, events);
+        let mut draw = self.flight_draw(obj, false, events);
         let mut at = Some(from);
         while let Some(c) = at.filter(|&c| c != to) {
             self.draw_flight_at(&mut draw, c);
@@ -100,8 +105,7 @@ impl SimulationWorld {
             return;
         }
         if let Some(last) = isok(end.x as isize - shot.dx, end.y as isize - shot.dy) {
-            let tether = self.otyp(obj) == Some(K::AKLYS);
-            self.draw_flight_back(obj, (last, hero), (shot.dx, shot.dy), tether, events);
+            self.draw_flight_back(obj, (last, hero), (shot.dx, shot.dy), events);
         }
     }
 }

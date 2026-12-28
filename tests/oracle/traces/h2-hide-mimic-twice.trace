@@ -75,16 +75,16 @@ hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=118 luck=0 uluck=0 m
 cmd key #
 cmd ext monster
 msg You are now mimicking a strange object.
-rng rn2(70)=33 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=76 @moveloop_core allmain.c:360
-rng rn2(70)=13 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=38 @moveloop_core allmain.c:360
-rng rn2(70)=27 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=18 @moveloop_core allmain.c:360
-rng rn2(70)=57 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=1 @moveloop_core allmain.c:360
-rng rn2(70)=18 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=71 @moveloop_core allmain.c:360
+rng rn2(70)=33 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=76 @moveloop_core allmain.c:376
+rng rn2(70)=13 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=38 @moveloop_core allmain.c:376
+rng rn2(70)=27 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=18 @moveloop_core allmain.c:376
+rng rn2(70)=57 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=1 @moveloop_core allmain.c:376
+rng rn2(70)=18 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=71 @moveloop_core allmain.c:376
 hero moves=6 umovement=12 track={"cnt":5,"pnt":5,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5]]} mtimedone=895 hero_seq=49
 cmd key #
 cmd ext monster

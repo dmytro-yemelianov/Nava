@@ -77,20 +77,20 @@ hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=23 luck=0 uluck=0 mo
 cmd key ^
 ask In what direction?
 cmd yn l
-word trapname "magic trap" @ doidtrap(pager.c:2373)
+word trapname "magic trap" @ doidtrap(pager.c:2384)
 msg That is a magic trap.
 cmd key ^
 ask In what direction?
 cmd yn l
-word trapname "spiked pit" @ doidtrap(pager.c:2373)
+word trapname "spiked pit" @ doidtrap(pager.c:2384)
 msg That is a spiked pit.
 cmd key ^
 ask In what direction?
 cmd yn l
-word trapname "negative space" @ doidtrap(pager.c:2373)
+word trapname "negative space" @ doidtrap(pager.c:2384)
 msg That is a negative space.
 cmd key ^
 ask In what direction?
 cmd yn l
-word trapname "trip wire" @ doidtrap(pager.c:2373)
+word trapname "trip wire" @ doidtrap(pager.c:2384)
 msg That is a trip wire.

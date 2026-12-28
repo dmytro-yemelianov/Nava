@@ -92,8 +92,8 @@ menu a blessed +0 dagger
 ask What would you like to drop?
 cmd pick b
 msg You drop a blessed +0 dagger.
-rng rn2(70)=22 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(67)=15 @moveloop_core allmain.c:360
+rng rn2(70)=22 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(67)=15 @moveloop_core allmain.c:376
 sq 10 5 pile=[{"o_id":40,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"blessed":1,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":98}]
 hero moves=2 track={"cnt":1,"pnt":1,"sq":[[10,5]]} pack=[{"o_id":38,"otyp":277,"quan":1,"spe":0,"corpsenm":-1,"owt":2,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":97},{"o_id":42,"otyp":317,"quan":1,"spe":0,"corpsenm":0,"owt":20,"cursed":1,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":99},{"o_id":43,"otyp":24,"quan":5,"spe":0,"corpsenm":-1,"owt":5,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":100},{"o_id":45,"otyp":278,"quan":1,"spe":0,"corpsenm":-1,"owt":2,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":101}]
 cmd key D
@@ -115,8 +115,8 @@ menu a cursed potion of booze
 ask What would you like to drop?
 cmd pick c
 msg You drop a cursed potion of booze.
-rng rn2(70)=42 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(67)=5 @moveloop_core allmain.c:360
+rng rn2(70)=42 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(67)=5 @moveloop_core allmain.c:376
 sq 10 5 pile=[{"o_id":42,"otyp":317,"quan":1,"spe":0,"corpsenm":0,"owt":20,"cursed":1,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":99},{"o_id":40,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"blessed":1,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":98}]
 hero moves=3 track={"cnt":2,"pnt":2,"sq":[[10,5],[10,5]]} pack=[{"o_id":38,"otyp":277,"quan":1,"spe":0,"corpsenm":-1,"owt":2,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":97},{"o_id":43,"otyp":24,"quan":5,"spe":0,"corpsenm":-1,"owt":5,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":100},{"o_id":45,"otyp":278,"quan":1,"spe":0,"corpsenm":-1,"owt":2,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":101}]
 cmd key D
@@ -139,7 +139,7 @@ menu an uncursed orange
 ask What would you like to drop?
 cmd pick a
 msg You drop an uncursed apple.
-rng rn2(70)=35 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(67)=33 @moveloop_core allmain.c:360
+rng rn2(70)=35 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(67)=33 @moveloop_core allmain.c:376
 sq 10 5 pile=[{"o_id":38,"otyp":277,"quan":1,"spe":0,"corpsenm":-1,"owt":2,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":97},{"o_id":42,"otyp":317,"quan":1,"spe":0,"corpsenm":0,"owt":20,"cursed":1,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":99},{"o_id":40,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"blessed":1,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":98}]
 hero moves=4 track={"cnt":3,"pnt":3,"sq":[[10,5],[10,5],[10,5]]} pack=[{"o_id":43,"otyp":24,"quan":5,"spe":0,"corpsenm":-1,"owt":5,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":100},{"o_id":45,"otyp":278,"quan":1,"spe":0,"corpsenm":-1,"owt":2,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":101}]

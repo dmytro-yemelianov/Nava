@@ -90,26 +90,12 @@ cmd key l
 msg newt
 cmd key .
 msg You kill the newt!
-rng rn2(6)=4 @xkilled mon.c:3600
-rng rn2(3)=0 @corpse_chance mon.c:3261
-rng rnd(2)=2 @next_ident mkobj.c:521
-rng rn2(3)=0 @rndmonst_adj makemon.c:1716
-rng rn2(4)=3 @rndmonst_adj makemon.c:1716
-rng rn2(5)=4 @rndmonst_adj makemon.c:1716
-rng rn2(7)=3 @rndmonst_adj makemon.c:1716
-rng rn2(8)=6 @rndmonst_adj makemon.c:1716
-rng rn2(11)=8 @rndmonst_adj makemon.c:1716
-rng rn2(15)=7 @rndmonst_adj makemon.c:1716
-rng rn2(16)=7 @rndmonst_adj makemon.c:1716
-rng rn2(21)=0 @rndmonst_adj makemon.c:1716
-rng rn2(2)=0 @mksobj mkobj.c:1222
-rng rnz(10)=6 @start_corpse_timeout mkobj.c:1413
+rng rn2(6)=3 @xkilled mon.c:3605
+rng rn2(3)=1 @corpse_chance mon.c:3264
 msg Next monster:
 cmd key \e
-sq 11 5 pile=[{"o_id":63,"otyp":265,"quan":1,"spe":2,"corpsenm":322,"owt":10,"known":1,"age":1,"timed":1,"timers":[[1,247]]}]
-level timers n=1 list=[{"kind":3,"func":1,"when":247,"o_id":63}]
 mongone 61
-hero ident=65 uexp=1
+hero uexp=1
 vitals 322 born=1 died=1 flags=0
 cmd key m
 cmd key #

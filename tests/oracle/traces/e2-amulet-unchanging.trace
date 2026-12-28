@@ -76,8 +76,8 @@ cmd key P
 ask What do you want to put on? [a or ?*]
 cmd yn a
 msg a - a triangular amulet (being worn).
-rng rn2(70)=50 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=54 @moveloop_core allmain.c:360
+rng rn2(70)=50 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=54 @moveloop_core allmain.c:376
 hero moves=2 props=[[2,0,0,352321536],[63,65536,0,0]] track={"cnt":1,"pnt":1,"sq":[[10,5]]} pack=[{"o_id":51,"otyp":207,"quan":1,"spe":0,"corpsenm":-1,"owt":20,"known":1,"dknown":1,"age":1,"owornmask":65536,"invlet":97}]
 cmd key ^X
 menu Wizard the Valkyrie's attributes:

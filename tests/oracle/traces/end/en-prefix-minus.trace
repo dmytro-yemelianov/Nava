@@ -24,7 +24,7 @@
 # debug_flags: mongen=on hunger=off
 # seed: 4116526688
 # now: 1797163200
-# xlog-1: version=5.0.0	points=0	deathdnum=0	deathlev=1	maxlvl=1	hp=0	maxhp=16	deaths=1	deathdate=20261213	birthdate=20261213	uid=0	role=Val	race=Hum	gender=Fem	align=Neu	name=wizard	death=shot herself with a death ray	conduct=0x27ff	turns=2	achieve=0x0	achieveX=	conductX=foodless,vegan,vegetarian,atheist,weaponless,pacifist,illiterate,polyless,polyselfless,wishless,artiwishless,petless,unrerolled	realtime=0	starttime=1797163200	endtime=1797163200	gender0=Fem	align0=Neu	flags=0x4	gold=0	wish_cnt=0	arti_wish_cnt=0	bones=0	rerolls=0
+# xlog-1: version=5.0.1	points=0	deathdnum=0	deathlev=1	maxlvl=1	hp=0	maxhp=16	deaths=1	deathdate=20261213	birthdate=20261213	uid=0	role=Val	race=Hum	gender=Fem	align=Neu	name=wizard	death=shot herself with a death ray	conduct=0x27ff	turns=2	achieve=0x0	achieveX=	conductX=foodless,vegan,vegetarian,atheist,weaponless,pacifist,illiterate,polyless,polyselfless,wishless,artiwishless,petless,unrerolled	realtime=0	starttime=1797163200	endtime=1797163200	gender0=Fem	align0=Neu	flags=0x4	gold=0	wish_cnt=0	arti_wish_cnt=0	bones=0	rerolls=0
 # options: disclose:-i -a -v -g -c -o
 # script-hash: b5135d1298138910
 level begin dnum=0 dlevel=1 depth=1 ledger=1 cols=80 rows=21 nroom=0 flags={"noteleport":0,"hardfloor":0,"nommap":0,"shortsighted":0,"has_temple":0,"has_shop":0,"has_vault":0,"has_zoo":0,"has_court":0,"has_morgue":0,"has_beehive":0,"has_barracks":0,"has_swamp":0,"has_town":0,"sokoban_rules":0,"is_maze_lev":0,"is_cavernous_lev":0,"arboreal":0,"rndmongen":0,"deathdrops":1,"graveyard":0,"noautosearch":0,"fumaroles":0,"stormy":0,"temperature":0,"nfountains":0,"nsinks":0,"debug_mongen":0} special={"rogue":0,"water":0,"air":0,"fire":0,"earth":0,"astral":0,"stronghold":0,"knox":0,"medusa":0,"oracle":0,"valley":0,"sanctum":0,"wiz1":0,"bigroom":0,"juiblex":0,"mineend":0,"sokoban":0,"endgame":0,"hell":0,"quest":0,"mines":0,"wtower":0,"vtower":0,"invocation":0}
@@ -60,8 +60,8 @@ hero x=10 y=5 dnum=0 dlevel=1 hp=16 hpmax=16 ulevel=1 str=17 luck=0 uluck=0 more
 vitals 165 born=0 died=0 flags=18
 vitals 322 born=0 died=3 flags=0
 cmd key .
-rng rn2(70)=15 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=11 @moveloop_core allmain.c:360
+rng rn2(70)=15 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=11 @moveloop_core allmain.c:376
 hero moves=2 track={"cnt":1,"pnt":1,"sq":[[10,5]]}
 cmd key z
 ask What do you want to zap? [a or ?*]
@@ -70,7 +70,7 @@ ask In what direction?
 cmd yn .
 msg You irradiate yourself with pure energy!
 msg You die.
-rng rn2(1)=0 @can_make_bones bones.c:377
+rng rn2(1)=0 @can_make_bones bones.c:381
 win
 win                        ----------
 win                       /          \

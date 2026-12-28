@@ -71,54 +71,62 @@ level stair 70,18 up=1 ladder=0 to=7,5 traversed=0
 level floor
 level regions n=0 list=[]
 level timers n=0 list=[]
-mon 46 mnum=16 species=16 cham=-1 x=11 y=5 mux=0 muy=0 mhp=2 mhpmax=2 m_lev=1 movement=0 mtame=10 mpeaceful=1 malign=-9 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] female=1 meverseen=1 mcorpsenm=-1 edog={"droptime":0,"dropdist":10000,"apport":9,"whistletime":0,"hungrytime":1001,"ogoal":[-1,-1],"abuse":0,"revivals":0,"mhpmax_penalty":0,"killed_by_u":0}
+mon 46 mnum=16 species=16 cham=-1 x=11 y=5 mux=0 muy=0 mhp=8 mhpmax=8 m_lev=1 movement=0 mtame=10 mpeaceful=1 malign=-9 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] female=1 meverseen=1 mcorpsenm=-1 edog={"droptime":0,"dropdist":10000,"apport":9,"whistletime":0,"hungrytime":1001,"ogoal":[-1,-1],"abuse":0,"revivals":0,"mhpmax_penalty":0,"killed_by_u":0}
 hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=18 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=48 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=0 ux0=65 uy0=5 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=500 uenmax=500 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 multi=0 mon_moving=0 int=8 wis=10 dex=13 con=17 cha=9 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[2,0,0,352321536],[23,0,0,100]] track={"cnt":0,"pnt":0,"sq":[]} pack=[]
 vitals 16 born=1 died=0 flags=0
 cmd key l
-rng rn2(19)=9 @exercise attrib.c:509
+rng rn2(19)=1 @exercise attrib.c:509
 rng rnd(20)=7 @hitum uhitm.c:780
-rng rn2(19)=6 @exercise attrib.c:509
-rng rnd(2)=1 @hmon_hitmon_barehands uhitm.c:847
-rng rnd(100)=88 @hmon_hitmon_stagger uhitm.c:1576
-rng rn2(9)=6 @abuse_dog dog.c:1383
-rng rn2(35)=16 @yelp sounds.c:437
-word rndmonnam "winter wolf cub" code=- @ x_monnam(do_name.c:952)
-msg The winter wolf cub twitters!
-word rndmonnam "lemming" code=- @ x_monnam(do_name.c:952)
-msg You kill the poor lemming!
-rng rn2(6)=4 @xkilled mon.c:3600
-rng rn2(3)=0 @corpse_chance mon.c:3261
-rng rnd(2)=2 @next_ident mkobj.c:521
-rng rn2(3)=0 @rndmonst_adj makemon.c:1716
-rng rn2(4)=3 @rndmonst_adj makemon.c:1716
-rng rn2(5)=2 @rndmonst_adj makemon.c:1716
-rng rn2(7)=2 @rndmonst_adj makemon.c:1716
-rng rn2(8)=3 @rndmonst_adj makemon.c:1716
-rng rn2(11)=5 @rndmonst_adj makemon.c:1716
-rng rn2(15)=12 @rndmonst_adj makemon.c:1716
-rng rn2(16)=8 @rndmonst_adj makemon.c:1716
-rng rn2(21)=18 @rndmonst_adj makemon.c:1716
-rng rn2(2)=0 @mksobj mkobj.c:1222
-rng rnz(10)=33 @start_corpse_timeout mkobj.c:1413
-rng rn2(2)=1 @xkilled mon.c:3677
-msg You hear the studio audience applaud!
-rng rn2(70)=46 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=27 @moveloop_core allmain.c:360
-sq 11 5 pile=[{"o_id":48,"otyp":265,"quan":1,"spe":1,"corpsenm":16,"owt":150,"known":1,"age":1,"timed":1,"timers":[[1,274]]}]
-level timers n=1 list=[{"kind":3,"func":1,"when":274,"o_id":48}]
-mongone 46
-hero luck=-1 uluck=-1 alignrecord=-24 alignabuse=24 moves=2 ident=50 ux0=10 uexp=5 props=[[2,0,0,352321536],[23,0,0,99]] track={"cnt":1,"pnt":1,"sq":[[10,5]]}
-vitals 16 born=1 died=1 flags=0
+rng rn2(19)=9 @exercise attrib.c:509
+rng rnd(2)=2 @hmon_hitmon_barehands uhitm.c:847
+rng rnd(100)=89 @hmon_hitmon_stagger uhitm.c:1585
+rng rn2(9)=2 @abuse_dog dog.c:1393
+rng rn2(35)=11 @yelp sounds.c:437
+word rndmonnam "winter wolf cub" code=- @ x_monnam(do_name.c:961)
+msg The winter wolf cub tinkles!
+rng rnd(4)=3 @hmon_hitmon_pet uhitm.c:1608
+word rndmonnam "lemming" code=- @ x_monnam(do_name.c:961)
+msg You hit the lemming.
+rng rn2(25)=24 @known_hitum uhitm.c:625
+rng rn2(3)=0 @passive uhitm.c:6036
+rng rn2(12)=7 @mcalcmove mon.c:1164
+rng rn2(70)=22 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=34 @moveloop_core allmain.c:376
+mon 46 mhp=4 movement=12 mtame=9 mflee=1 mfleetim=29 edog={"droptime":0,"dropdist":10000,"apport":9,"whistletime":0,"hungrytime":1001,"ogoal":[-1,-1],"abuse":1,"revivals":0,"mhpmax_penalty":0,"killed_by_u":0}
+hero moves=2 ux0=10 props=[[2,0,0,352321536],[23,0,0,99]] track={"cnt":1,"pnt":1,"sq":[[10,5]]}
 cmd key h
-rng rn2(70)=7 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=63 @moveloop_core allmain.c:360
+rng rn2(40)=19 @dochug monmove.c:746
+rng rn2(5)=3 @distfleeck monmove.c:539
+rng rn2(4)=0 @dog_goal dogmove.c:577
+rng rn2(5)=0 @distfleeck monmove.c:539
+rng rn2(12)=0 @mcalcmove mon.c:1164
+rng rn2(70)=20 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=22 @moveloop_core allmain.c:376
+mon 46 x=10 mux=9 muy=5 movement=24 mtrack=[[11,5],[0,0],[0,0],[0,0]] mfleetim=28 edog={"droptime":0,"dropdist":10000,"apport":9,"whistletime":0,"hungrytime":1001,"ogoal":[0,-1],"abuse":1,"revivals":0,"mhpmax_penalty":0,"killed_by_u":0}
 hero x=9 moves=3 props=[[2,0,0,352321536],[23,0,0,98]] track={"cnt":2,"pnt":2,"sq":[[10,5],[9,5]]}
 cmd key l
-rng rn2(70)=59 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=26 @moveloop_core allmain.c:360
-hero x=10 moves=4 ux0=9 props=[[2,0,0,352321536],[23,0,0,97]] track={"cnt":3,"pnt":3,"sq":[[10,5],[9,5],[10,5]]}
+rng rn2(19)=15 @exercise attrib.c:509
+rng rnd(20)=12 @hitum uhitm.c:780
+rng rn2(19)=3 @exercise attrib.c:509
+rng rnd(2)=2 @hmon_hitmon_barehands uhitm.c:847
+rng rnd(100)=17 @hmon_hitmon_stagger uhitm.c:1585
+rng rn2(8)=3 @abuse_dog dog.c:1393
+rng rn2(35)=7 @yelp sounds.c:437
+word rndmonnam "guardian naga hatchling" code=- @ x_monnam(do_name.c:961)
+msg The guardian naga hatchling ululates!
+word rndmonnam "stalker" code=- @ x_monnam(do_name.c:961)
+msg You kill the poor stalker!
+rng rn2(6)=3 @xkilled mon.c:3605
+rng rn2(3)=1 @corpse_chance mon.c:3264
+rng rn2(2)=0 @xkilled mon.c:3682
+msg You hear the studio audience applaud!
+rng rn2(70)=36 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=52 @moveloop_core allmain.c:376
+mongone 46
+hero luck=-1 uluck=-1 alignrecord=-24 alignabuse=24 moves=4 ux0=9 uexp=5 props=[[2,0,0,352321536],[23,0,0,97]] track={"cnt":3,"pnt":3,"sq":[[10,5],[9,5],[9,5]]}
+vitals 16 born=1 died=1 flags=0
 cmd key s
-rng rn2(70)=36 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=40 @maybe_generate_rnd_mon allmain.c:175
 rng rn2(2)=0 @exercise attrib.c:509
-rng rn2(79)=22 @moveloop_core allmain.c:360
-hero moves=5 props=[[2,0,0,352321536],[23,0,0,96]] track={"cnt":4,"pnt":4,"sq":[[10,5],[9,5],[10,5],[10,5]]}
+rng rn2(79)=64 @moveloop_core allmain.c:376
+hero moves=5 props=[[2,0,0,352321536],[23,0,0,96]] track={"cnt":4,"pnt":4,"sq":[[10,5],[9,5],[9,5],[9,5]]}

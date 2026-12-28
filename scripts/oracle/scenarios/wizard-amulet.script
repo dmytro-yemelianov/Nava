@@ -1,6 +1,8 @@
 ; wizard-amulet: the Wizard of Yendor next to a hero who carries the Amulet
+@seed 1
 @want ^call strategy
 @state
+@magic
 @calls strategy tactics intervene mattacku
 @cap 1500
 @timeout 240

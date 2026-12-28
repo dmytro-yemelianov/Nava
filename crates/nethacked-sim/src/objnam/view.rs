@@ -3,6 +3,7 @@
 
 use nethacked_arena::{ItemId, ItemRecord};
 use nethacked_core::ac::ArmorSlot;
+use nethacked_data::mondata::vegetarian;
 use nethacked_data::{
     artifacts::canonical_artifact_id, item_skill_id, objclass, pmname, ItemDef, ItemKindId as K,
     Material, MonGender, MonsterDef, MonsterSpeciesId as Pm, ObjIdx, Prop, RoleId,
@@ -26,7 +27,10 @@ impl SimulationWorld {
     // C: objnam.c xname_flags (observe_object, then obj_is_pname)
     pub fn obj_view(&self, id: ItemId) -> ObjView {
         let mut view = self.obj_view_unobserved(id);
-        view.dknown |= self.observes();
+        if !view.dknown && self.observes() {
+            view.dknown = true;
+            view.price_quote = self.shown_quote(id, true);
+        }
         view.identified = !self.not_fully_identified_at(id, view.dknown);
         if view.typ.class == ItemClass::Armor {
             view.armor_simple = self.armor_name(id, view.dknown);
@@ -63,9 +67,10 @@ impl SimulationWorld {
             contents: self.arena.items_in_container(id).len() as u32,
             identified: !self.not_fully_identified(id),
             unpaid: self.unpaid_quote(id),
-            price_quote: self.shown_quote(id),
+            price_quote: self.shown_quote(id, item.obj.dknown),
             partly_used: self.partly_used(id),
             leashed_to: self.leashed_to(id),
+            corpse_gender: self.tells_sex(id),
             ..self.record_view(item)
         }
     }
@@ -484,17 +489,5 @@ pub(crate) fn the_unique_pm(m: &MonsterDef) -> bool {
         Some(Pm::HIGH_CLERIC | Pm::LONG_WORM_TAIL) => false,
         Some(Pm::WIZARD_OF_YENDOR) => true,
         _ => m.gen_flags.iter().any(|f| f == "uniq"),
-    }
-}
-
-/// C `vegetarian(ptr)`, with `vegan` and `noncorporeal` (mondata.h:232).
-// C: mondata.h vegetarian
-fn vegetarian(m: &MonsterDef) -> bool {
-    match m.glyph {
-        'b' | 'j' | 'F' | 'v' | 'y' | ' ' => true,
-        'E' => m.id != Some(Pm::STALKER),
-        '\'' => !matches!(m.id, Some(Pm::FLESH_GOLEM | Pm::LEATHER_GOLEM)),
-        'P' => m.id != Some(Pm::BLACK_PUDDING),
-        _ => false,
     }
 }

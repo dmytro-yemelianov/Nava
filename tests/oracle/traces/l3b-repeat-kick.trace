@@ -77,12 +77,12 @@ ask In what direction?
 cmd yn l
 rng rn2(2)=1 @exercise attrib.c:509
 msg You kick at empty space.
-rng rn2(70)=29 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(91)=86 @moveloop_core allmain.c:360
+rng rn2(70)=29 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(91)=86 @moveloop_core allmain.c:376
 hero moves=2 track={"cnt":1,"pnt":1,"sq":[[10,5]]}
 cmd key ^A
 rng rn2(2)=1 @exercise attrib.c:509
 msg You kick at empty space.
-rng rn2(70)=6 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(91)=53 @moveloop_core allmain.c:360
+rng rn2(70)=6 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(91)=53 @moveloop_core allmain.c:376
 hero moves=3 track={"cnt":2,"pnt":2,"sq":[[10,5],[10,5]]}

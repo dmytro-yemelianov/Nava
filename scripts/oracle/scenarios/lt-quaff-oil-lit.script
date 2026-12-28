@@ -1,7 +1,7 @@
 ; lt-quaff-oil-lit: she drinks a burning potion of oil
 @turns
 @magic
-@want @peffect_oil potion\.c:1277\b
+@want @peffect_oil potion\.c:1287\b
 yn-default n
 setup
 identify

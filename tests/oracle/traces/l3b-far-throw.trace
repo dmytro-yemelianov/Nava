@@ -39,7 +39,7 @@
 # end-exp: 0
 # end-dlvl: 1
 # end-nutrition: 900
-# end-moves: 1
+# end-moves: 2
 # end-luck: 0
 # end-encumbrance: Unencumbered
 level begin dnum=0 dlevel=1 depth=1 ledger=1 cols=80 rows=21 nroom=0 flags={"noteleport":0,"hardfloor":0,"nommap":0,"shortsighted":0,"has_temple":0,"has_shop":0,"has_vault":0,"has_zoo":0,"has_court":0,"has_morgue":0,"has_beehive":0,"has_barracks":0,"has_swamp":0,"has_town":0,"sokoban_rules":0,"is_maze_lev":0,"is_cavernous_lev":0,"arboreal":0,"rndmongen":0,"deathdrops":1,"graveyard":0,"noautosearch":0,"fumaroles":0,"stormy":0,"temperature":0,"nfountains":0,"nsinks":0,"debug_mongen":0} special={"rogue":0,"water":0,"air":0,"fire":0,"earth":0,"astral":0,"stronghold":0,"knox":0,"medusa":0,"oracle":0,"valley":0,"sanctum":0,"wiz1":0,"bigroom":0,"juiblex":0,"mineend":0,"sokoban":0,"endgame":0,"hell":0,"quest":0,"mines":0,"wtower":0,"vtower":0,"invocation":0}
@@ -95,8 +95,13 @@ msg floor of a room
 cmd key ,
 menu Throw something
 menu Travel here
-menu Look at map symbol
 ask What do you want to do?
 cmd pickrow Throw
 ask What do you want to throw? [a or ?*]
 cmd yn a
+rng rn2(100)=32 @obj_resists zap.c:1492
+rng rn2(70)=39 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(88)=49 @moveloop_core allmain.c:376
+rng rn2(31)=17 @moveloop_core allmain.c:431
+sq 17 5 pile=[{"o_id":70,"otyp":24,"quan":1,"spe":0,"corpsenm":-1,"owt":1,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":97}]
+hero moves=2 track={"cnt":1,"pnt":1,"sq":[[10,5]]} pack=[]

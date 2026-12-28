@@ -77,12 +77,12 @@ msg This door is locked.
 ask Unlock it with your lock pick?
 cmd yn y
 rng rn2(100)=86 @picklock lock.c:98
-rng rn2(70)=54 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=48 @moveloop_core allmain.c:360
+rng rn2(70)=54 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=48 @moveloop_core allmain.c:376
 rng rn2(100)=19 @picklock lock.c:98
 msg You succeed in picking the lock.
 rng rn2(19)=7 @exercise attrib.c:509
-rng rn2(70)=4 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=52 @moveloop_core allmain.c:360
+rng rn2(70)=4 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=52 @moveloop_core allmain.c:376
 sq 11 5 flags=4 doormask=4
 hero moves=3 ux0=10 uy0=5 track={"cnt":2,"pnt":2,"sq":[[10,5],[10,5]]}

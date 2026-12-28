@@ -284,10 +284,11 @@ fn a_command_that_asks_goes_on_after_a_load() {
     let dagger = known(&mut w, K::DAGGER, Buc::Uncursed, 0);
     w.cmdq_add(Cq::Canned, Queued::Command(Canned::Throw));
     w.cmdq_add(Cq::Canned, Queued::UserInput);
+    // C: cmd.c getdir: a throw at a square far off goes the way it lies
     w.cmdq_add(
         Cq::Canned,
         Queued::Dir {
-            dx: 1,
+            dx: 3,
             dy: 0,
             dz: 0,
         },
@@ -395,8 +396,14 @@ fn gold_is_among_the_things_to_drop_and_to_throw() {
     w.player_gold = 50;
     let darts = known(&mut w, K::DART, Buc::Uncursed, 0);
     w.arena.items[darts].quantity = 7;
-    act(&mut w, ActionAst::HereMenu);
-    pick(&mut w, "Drop items", 0);
+    // the menu of the square asks for the types first
+    let mut by_type = w.clone();
+    act(&mut by_type, ActionAst::HereMenu);
+    pick(&mut by_type, "Drop items", 0);
+    assert_eq!(asked(&by_type), "Drop what type of items?");
+    w.cmdq_add(Cq::Canned, Queued::Command(Canned::Drop));
+    w.cmdq_add(Cq::Canned, Queued::UserInput);
+    w.step_player_action(ActionAst::Search);
     assert_eq!(w.pending_question().unwrap().rows.len(), 2);
     let mut thrown = w.clone();
     pick(&mut w, "dart", 3);

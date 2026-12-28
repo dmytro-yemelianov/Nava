@@ -24,6 +24,7 @@
 # debug_flags: mongen=off hunger=off
 # seed: 1893542229
 # now: 1797163200
+# script-hash: 58e1f4701ab8e636
 # end-St: 18/01
 # end-Dx: 14
 # end-Co: 18
@@ -65,6 +66,7 @@ level row 18 typ=20202P{77}20 flags=0O0800{68}0100{8}08 bits=000006{77}00 seenv=
 level row 19 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
 level row 20 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
 level doors n=0
+level dest updest=[10,5,10,5,-1,-1,-1,-1] dndest=[10,5,10,5,-1,-1,-1,-1]
 level stair 70,18 up=1 ladder=0 to=7,5 traversed=0
 level floor
 level regions n=0 list=[]
@@ -79,51 +81,51 @@ cmd yn l
 msg This door is locked.
 ask Unlock it with your key?
 cmd yn y
-rng rn2(70)=13 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(82)=27 @moveloop_core allmain.c:360
+rng rn2(70)=13 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=27 @moveloop_core allmain.c:376
 rng rn2(100)=67 @picklock lock.c:98
 msg You succeed in unlocking the door.
 rng rn2(19)=0 @exercise attrib.c:509
-rng rn2(70)=5 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(82)=48 @moveloop_core allmain.c:360
+rng rn2(70)=5 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=48 @moveloop_core allmain.c:376
 sq 11 5 flags=4 doormask=4
 hero moves=3 track={"cnt":2,"pnt":2,"sq":[[10,5],[10,5]]} pack=[{"o_id":48,"otyp":221,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"dknown":1,"age":1,"invlet":97}]
 cmd key s
-rng rn2(70)=11 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(82)=75 @moveloop_core allmain.c:360
+rng rn2(70)=11 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=75 @moveloop_core allmain.c:376
 hero moves=4 track={"cnt":3,"pnt":3,"sq":[[10,5],[10,5],[10,5]]}
 cmd key s
-rng rn2(70)=32 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(82)=69 @moveloop_core allmain.c:360
+rng rn2(70)=32 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=69 @moveloop_core allmain.c:376
 hero moves=5 track={"cnt":4,"pnt":4,"sq":[[10,5],[10,5],[10,5],[10,5]]}
 cmd key s
-rng rn2(70)=39 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(82)=54 @moveloop_core allmain.c:360
+rng rn2(70)=39 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=54 @moveloop_core allmain.c:376
 hero moves=6 track={"cnt":5,"pnt":5,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5]]}
 cmd key s
-rng rn2(70)=32 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(82)=45 @moveloop_core allmain.c:360
+rng rn2(70)=32 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=45 @moveloop_core allmain.c:376
 hero moves=7 track={"cnt":6,"pnt":6,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
 cmd key s
-rng rn2(70)=6 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(82)=4 @moveloop_core allmain.c:360
+rng rn2(70)=6 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=4 @moveloop_core allmain.c:376
 hero moves=8 track={"cnt":7,"pnt":7,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
 cmd key s
-rng rn2(70)=29 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(82)=26 @moveloop_core allmain.c:360
+rng rn2(70)=29 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=26 @moveloop_core allmain.c:376
 hero moves=9 track={"cnt":8,"pnt":8,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
 cmd key o
 ask In what direction?
 cmd yn l
-rng rnl(20)=5 @doopen_indir lock.c:904
+rng rnl(20)=5 @doopen_indir lock.c:924
 msg The door opens.
-rng rn2(70)=21 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=21 @maybe_generate_rnd_mon allmain.c:175
 rng rn2(19)=4 @exercise attrib.c:509
-rng rn2(82)=55 @moveloop_core allmain.c:360
+rng rn2(82)=55 @moveloop_core allmain.c:376
 sq 11 5 flags=2 doormask=2
 hero moves=10 track={"cnt":9,"pnt":9,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
 cmd key s
-rng rn2(70)=52 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(82)=21 @moveloop_core allmain.c:360
-rng rn2(31)=29 @moveloop_core allmain.c:415
+rng rn2(70)=52 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=21 @moveloop_core allmain.c:376
+rng rn2(31)=29 @moveloop_core allmain.c:431
 hero moves=11 track={"cnt":10,"pnt":10,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}

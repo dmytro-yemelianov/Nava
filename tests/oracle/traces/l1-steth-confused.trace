@@ -79,8 +79,8 @@ ask What do you want to use or apply? [a or ?*]
 cmd yn a
 ask In what direction?
 cmd yn l
-rng rn2(5)=1 @u_maybe_impaired hack.c:2420
-rng rn2(5)=0 @u_maybe_impaired hack.c:2420
-rng rn2(8)=2 @confdir cmd.c:4304
+rng rn2(5)=0 @u_maybe_impaired hack.c:2422
+rng rn2(8)=2 @confdir cmd.c:4321
+rng rn2(5)=2 @u_maybe_impaired hack.c:2422
 msg Status of the jackal (neutral, small):  Level 0  HP 2(2)  AC 7.
 hero stethoscope_seq=8

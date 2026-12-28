@@ -24,6 +24,7 @@
 # debug_flags: mongen=on hunger=off
 # seed: 379317893
 # now: 1797163200
+# script-hash: 835dd24469ee4a0d
 # end-St: 18/03
 # end-Dx: 13
 # end-Co: 16
@@ -84,137 +85,8 @@ sq 27 14 typ=0 flags=0 lit=0 pile=[{"o_id":60,"otyp":438,"quan":38,"spe":0,"corp
 sq 39 16 typ=0 flags=0 lit=0 pile=[{"o_id":68,"otyp":438,"quan":10,"spe":0,"corpsenm":-1,"owt":1,"known":1,"age":1}]
 sq 55 18 typ=0 flags=0 lit=0 pile=[{"o_id":83,"otyp":438,"quan":46,"spe":0,"corpsenm":-1,"owt":1,"known":1,"age":1}]
 mon 87 mnum=73 species=73 cham=-1 x=7 y=4 mux=0 muy=0 mhp=200 mhpmax=200 m_lev=1 movement=0 mtame=0 mpeaceful=0 malign=4 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] female=1 meverseen=1
-hero x=6 y=4 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=21 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=93 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=6 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=0 ux0=64 uy0=5 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=2 uenmax=2 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 multi=0 mon_moving=0 int=9 wis=7 dex=13 con=16 cha=9 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[2,0,0,352321536]] track={"cnt":0,"pnt":0,"sq":[]} pack=[{"o_id":50,"otyp":27,"quan":1,"spe":1,"corpsenm":-1,"owt":30,"blessed":1,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":256,"invlet":97},{"o_id":51,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":1024,"invlet":98},{"o_id":53,"otyp":150,"quan":1,"spe":3,"corpsenm":-1,"owt":30,"blessed":1,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":8,"invlet":99},{"o_id":54,"otyp":293,"quan":1,"spe":0,"corpsenm":-1,"owt":20,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":100},{"o_id":89,"otyp":477,"quan":1,"spe":0,"corpsenm":-1,"owt":480,"known":1,"dknown":1,"age":1,"invlet":101},{"o_id":91,"otyp":478,"quan":1,"spe":0,"corpsenm":-1,"owt":120,"known":1,"dknown":1,"age":1,"invlet":102},{"o_id":92,"otyp":478,"quan":1,"spe":0,"corpsenm":-1,"owt":120,"known":1,"dknown":1,"age":1,"invlet":103}]
+hero x=6 y=4 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=21 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=95 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=6 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=0 ux0=64 uy0=5 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=2 uenmax=2 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 multi=0 mon_moving=0 int=9 wis=7 dex=13 con=16 cha=9 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[2,0,0,352321536]] track={"cnt":0,"pnt":0,"sq":[]} pack=[{"o_id":50,"otyp":27,"quan":1,"spe":1,"corpsenm":-1,"owt":30,"blessed":1,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":256,"invlet":97},{"o_id":51,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":1024,"invlet":98},{"o_id":53,"otyp":150,"quan":1,"spe":3,"corpsenm":-1,"owt":30,"blessed":1,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":8,"invlet":99},{"o_id":54,"otyp":293,"quan":1,"spe":0,"corpsenm":-1,"owt":20,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":100},{"o_id":91,"otyp":477,"quan":1,"spe":0,"corpsenm":-1,"owt":480,"known":1,"dknown":1,"age":1,"invlet":101},{"o_id":92,"otyp":478,"quan":1,"spe":0,"corpsenm":-1,"owt":120,"known":1,"dknown":1,"age":1,"invlet":102},{"o_id":93,"otyp":478,"quan":1,"spe":0,"corpsenm":-1,"owt":120,"known":1,"dknown":1,"age":1,"invlet":103}]
 vitals 73 born=1 died=0 flags=0
-cmd key ^D
-ask In what direction?
-cmd yn l
-rng rn2(3)=1 @kick_monster dokick.c:237
-rng rn2(2)=1 @kick_monster dokick.c:246
-msg You kick the hill orc.
-rng rn2(4)=0 @kick_monster dokick.c:257
-rng rnd(3)=3 @kickdmg dokick.c:81
-rng rn2(19)=2 @exercise attrib.c:509
-rng rn2(3)=0 @passive uhitm.c:6019
-rng rn2(12)=11 @mcalcmove mon.c:1164
-rng rn2(70)=26 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=23 @moveloop_core allmain.c:360
-rng rn2(31)=28 @moveloop_core allmain.c:415
-mon 87 mhp=197
-hero moves=2 track={"cnt":1,"pnt":1,"sq":[[6,4]]}
-cmd key ^D
-ask In what direction?
-cmd yn l
-rng rn2(3)=2 @kick_monster dokick.c:237
-rng rn2(2)=0 @kick_monster dokick.c:246
-msg You kick the hill orc.
-rng rn2(3)=0 @kick_monster dokick.c:257
-rng rnd(1)=1 @kickdmg dokick.c:81
-rng rn2(19)=8 @exercise attrib.c:509
-rng rn2(3)=0 @passive uhitm.c:6019
-rng rn2(12)=5 @mcalcmove mon.c:1164
-rng rn2(70)=43 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=9 @moveloop_core allmain.c:360
-mon 87 mhp=196 movement=12
-hero moves=3 track={"cnt":2,"pnt":2,"sq":[[6,4],[6,4]]}
-cmd key ^D
-ask In what direction?
-cmd yn l
-rng rn2(3)=0 @kick_monster dokick.c:237
-msg Your clumsy kick does no damage.
-rng rn2(3)=1 @passive uhitm.c:6019
-rng rn2(5)=1 @distfleeck monmove.c:538
-rng rnd(20)=6 @mattacku mhitu.c:916
-rng d(1,6)=6 @hitmu mhitu.c:1191
-msg The hill orc hits!
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=5 @mhitm_knockback uhitm.c:5269
-rng rn2(12)=2 @mcalcmove mon.c:1164
-rng rn2(70)=60 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=86 @regen_hp allmain.c:662
-rng rn2(79)=1 @moveloop_core allmain.c:360
-mon 87 mux=6 muy=4 weapon_check=1
-hero hp=894 moves=4 track={"cnt":3,"pnt":3,"sq":[[6,4],[6,4],[6,4]]}
-cmd key ^D
-ask In what direction?
-cmd yn l
-rng rn2(3)=0 @kick_monster dokick.c:237
-msg Your clumsy kick does no damage.
-rng rn2(3)=0 @passive uhitm.c:6019
-rng rn2(5)=1 @distfleeck monmove.c:538
-rng rnd(20)=20 @mattacku mhitu.c:916
-msg The hill orc misses!
-rng rn2(12)=2 @mcalcmove mon.c:1164
-rng rn2(70)=28 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=13 @regen_hp allmain.c:662
-rng rn2(79)=3 @moveloop_core allmain.c:360
-hero hp=895 moves=5 track={"cnt":4,"pnt":4,"sq":[[6,4],[6,4],[6,4],[6,4]]}
-cmd key ^D
-ask In what direction?
-cmd yn l
-rng rn2(3)=2 @kick_monster dokick.c:237
-rng rn2(2)=0 @kick_monster dokick.c:246
-msg You kick the hill orc.
-rng rn2(3)=0 @kick_monster dokick.c:257
-rng rnd(1)=1 @kickdmg dokick.c:81
-rng rn2(19)=14 @exercise attrib.c:509
-rng rn2(3)=0 @passive uhitm.c:6019
-rng rn2(5)=1 @distfleeck monmove.c:538
-rng rnd(20)=6 @mattacku mhitu.c:916
-rng d(1,6)=4 @hitmu mhitu.c:1191
-msg The hill orc hits!
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=1 @mhitm_knockback uhitm.c:5269
-rng rn2(12)=6 @mcalcmove mon.c:1164
-rng rn2(70)=19 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=89 @regen_hp allmain.c:662
-rng rn2(79)=35 @moveloop_core allmain.c:360
-mon 87 mhp=195
-hero hp=891 moves=6 track={"cnt":5,"pnt":5,"sq":[[6,4],[6,4],[6,4],[6,4],[6,4]]}
-cmd key ^D
-ask In what direction?
-cmd yn l
-rng rn2(3)=2 @kick_monster dokick.c:237
-rng rn2(2)=0 @kick_monster dokick.c:246
-msg You kick the hill orc.
-rng rn2(3)=0 @kick_monster dokick.c:257
-rng rnd(1)=1 @kickdmg dokick.c:81
-rng rn2(19)=16 @exercise attrib.c:509
-rng rn2(3)=0 @passive uhitm.c:6019
-rng rn2(5)=2 @distfleeck monmove.c:538
-rng rnd(20)=6 @mattacku mhitu.c:916
-rng d(1,6)=4 @hitmu mhitu.c:1191
-msg The hill orc hits!
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=3 @mhitm_knockback uhitm.c:5269
-rng rn2(12)=5 @mcalcmove mon.c:1164
-rng rn2(70)=3 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=87 @regen_hp allmain.c:662
-rng rn2(79)=4 @moveloop_core allmain.c:360
-mon 87 mhp=194
-hero hp=887 moves=7 track={"cnt":6,"pnt":6,"sq":[[6,4],[6,4],[6,4],[6,4],[6,4],[6,4]]}
-cmd key ^D
-ask In what direction?
-cmd yn l
-rng rn2(3)=1 @kick_monster dokick.c:237
-rng rn2(2)=1 @kick_monster dokick.c:246
-msg You kick the hill orc.
-rng rn2(4)=1 @kick_monster dokick.c:257
-rng rnd(3)=1 @kickdmg dokick.c:81
-rng rn2(19)=1 @exercise attrib.c:509
-rng rn2(3)=0 @passive uhitm.c:6019
-rng rn2(5)=4 @distfleeck monmove.c:538
-rng rnd(20)=10 @mattacku mhitu.c:916
-rng d(1,6)=2 @hitmu mhitu.c:1191
-msg The hill orc hits!
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=3 @mhitm_knockback uhitm.c:5269
-rng rn2(12)=4 @mcalcmove mon.c:1164
-rng rn2(70)=0 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=34 @regen_hp allmain.c:662
-rng rn2(79)=65 @moveloop_core allmain.c:360
-mon 87 mhp=193
-hero hp=885 moves=8 track={"cnt":7,"pnt":7,"sq":[[6,4],[6,4],[6,4],[6,4],[6,4],[6,4],[6,4]]}
 cmd key ^D
 ask In what direction?
 cmd yn l
@@ -223,17 +95,143 @@ rng rn2(2)=0 @kick_monster dokick.c:246
 msg You kick the hill orc.
 rng rn2(3)=2 @kick_monster dokick.c:257
 rng rnd(1)=1 @kickdmg dokick.c:81
-rng rn2(19)=12 @exercise attrib.c:509
-rng rn2(3)=2 @passive uhitm.c:6019
-rng rn2(5)=1 @distfleeck monmove.c:538
-rng rnd(20)=16 @mattacku mhitu.c:916
+rng rn2(19)=8 @exercise attrib.c:509
+rng rn2(3)=0 @passive uhitm.c:6036
+rng rn2(12)=0 @mcalcmove mon.c:1164
+rng rn2(70)=26 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=29 @moveloop_core allmain.c:376
+rng rn2(31)=18 @moveloop_core allmain.c:431
+mon 87 mhp=199 movement=12
+hero moves=2 track={"cnt":1,"pnt":1,"sq":[[6,4]]}
+cmd key ^D
+ask In what direction?
+cmd yn l
+rng rn2(3)=0 @kick_monster dokick.c:237
+msg Your clumsy kick does no damage.
+rng rn2(3)=2 @passive uhitm.c:6036
+rng rn2(5)=1 @distfleeck monmove.c:539
+rng rnd(20)=2 @mattacku mhitu.c:916
+rng d(1,6)=3 @hitmu mhitu.c:1191
+msg The hill orc hits!
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=5 @mhitm_knockback uhitm.c:5286
+rng rn2(12)=0 @mcalcmove mon.c:1164
+rng rn2(70)=63 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=94 @regen_hp allmain.c:684
+rng rn2(79)=73 @moveloop_core allmain.c:376
+mon 87 mux=6 muy=4 weapon_check=1
+hero hp=897 moves=3 track={"cnt":2,"pnt":2,"sq":[[6,4],[6,4]]}
+cmd key ^D
+ask In what direction?
+cmd yn l
+rng rn2(3)=0 @kick_monster dokick.c:237
+msg Your clumsy kick does no damage.
+rng rn2(3)=0 @passive uhitm.c:6036
+rng rn2(5)=2 @distfleeck monmove.c:539
+rng rnd(20)=17 @mattacku mhitu.c:916
+msg The hill orc just misses!
+rng rn2(12)=2 @mcalcmove mon.c:1164
+rng rn2(70)=29 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=14 @regen_hp allmain.c:684
+rng rn2(79)=33 @moveloop_core allmain.c:376
+hero hp=898 moves=4 track={"cnt":3,"pnt":3,"sq":[[6,4],[6,4],[6,4]]}
+cmd key ^D
+ask In what direction?
+cmd yn l
+rng rn2(3)=2 @kick_monster dokick.c:237
+rng rn2(2)=1 @kick_monster dokick.c:246
+msg You kick the hill orc.
+rng rn2(4)=2 @kick_monster dokick.c:257
+rng rnd(3)=1 @kickdmg dokick.c:81
+rng rn2(19)=17 @exercise attrib.c:509
+rng rn2(3)=1 @passive uhitm.c:6036
+rng rn2(5)=2 @distfleeck monmove.c:539
+rng rnd(20)=8 @mattacku mhitu.c:916
 rng d(1,6)=1 @hitmu mhitu.c:1191
 msg The hill orc hits!
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=3 @mhitm_knockback uhitm.c:5269
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=3 @mhitm_knockback uhitm.c:5286
 rng rn2(12)=8 @mcalcmove mon.c:1164
-rng rn2(70)=60 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=21 @regen_hp allmain.c:662
-rng rn2(79)=76 @moveloop_core allmain.c:360
-mon 87 mhp=192
+rng rn2(70)=9 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=62 @regen_hp allmain.c:684
+rng rn2(79)=48 @moveloop_core allmain.c:376
+mon 87 mhp=198
+hero hp=897 moves=5 track={"cnt":4,"pnt":4,"sq":[[6,4],[6,4],[6,4],[6,4]]}
+cmd key ^D
+ask In what direction?
+cmd yn l
+rng rn2(3)=0 @kick_monster dokick.c:237
+msg Your clumsy kick does no damage.
+rng rn2(3)=0 @passive uhitm.c:6036
+rng rn2(5)=1 @distfleeck monmove.c:539
+rng rnd(20)=3 @mattacku mhitu.c:916
+rng d(1,6)=4 @hitmu mhitu.c:1191
+msg The hill orc hits!
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=1 @mhitm_knockback uhitm.c:5286
+rng rn2(12)=3 @mcalcmove mon.c:1164
+rng rn2(70)=42 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=25 @regen_hp allmain.c:684
+rng rn2(79)=2 @moveloop_core allmain.c:376
+hero hp=893 moves=6 track={"cnt":5,"pnt":5,"sq":[[6,4],[6,4],[6,4],[6,4],[6,4]]}
+cmd key ^D
+ask In what direction?
+cmd yn l
+rng rn2(3)=2 @kick_monster dokick.c:237
+rng rn2(2)=1 @kick_monster dokick.c:246
+msg You kick the hill orc.
+rng rn2(4)=1 @kick_monster dokick.c:257
+rng rnd(3)=1 @kickdmg dokick.c:81
+rng rn2(19)=3 @exercise attrib.c:509
+rng rn2(3)=1 @passive uhitm.c:6036
+rng rn2(5)=1 @distfleeck monmove.c:539
+rng rnd(20)=8 @mattacku mhitu.c:916
+rng d(1,6)=2 @hitmu mhitu.c:1191
+msg The hill orc hits!
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=2 @mhitm_knockback uhitm.c:5286
+rng rn2(12)=0 @mcalcmove mon.c:1164
+rng rn2(70)=34 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=29 @regen_hp allmain.c:684
+rng rn2(79)=15 @moveloop_core allmain.c:376
+mon 87 mhp=197
+hero hp=891 moves=7 track={"cnt":6,"pnt":6,"sq":[[6,4],[6,4],[6,4],[6,4],[6,4],[6,4]]}
+cmd key ^D
+ask In what direction?
+cmd yn l
+rng rn2(3)=1 @kick_monster dokick.c:237
+rng rn2(2)=1 @kick_monster dokick.c:246
+msg You kick the hill orc.
+rng rn2(4)=0 @kick_monster dokick.c:257
+rng rnd(3)=3 @kickdmg dokick.c:81
+rng rn2(19)=10 @exercise attrib.c:509
+rng rn2(3)=2 @passive uhitm.c:6036
+rng rn2(5)=1 @distfleeck monmove.c:539
+rng rnd(20)=1 @mattacku mhitu.c:916
+rng d(1,6)=3 @hitmu mhitu.c:1191
+msg The hill orc hits!
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=0 @mhitm_knockback uhitm.c:5286
+rng rn2(12)=2 @mcalcmove mon.c:1164
+rng rn2(70)=26 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=55 @regen_hp allmain.c:684
+rng rn2(79)=58 @moveloop_core allmain.c:376
+mon 87 mhp=194
+hero hp=888 moves=8 track={"cnt":7,"pnt":7,"sq":[[6,4],[6,4],[6,4],[6,4],[6,4],[6,4],[6,4]]}
+cmd key ^D
+ask In what direction?
+cmd yn l
+rng rn2(3)=0 @kick_monster dokick.c:237
+msg Your clumsy kick does no damage.
+rng rn2(3)=0 @passive uhitm.c:6036
+rng rn2(5)=2 @distfleeck monmove.c:539
+rng rnd(20)=11 @mattacku mhitu.c:916
+rng d(1,6)=4 @hitmu mhitu.c:1191
+msg The hill orc hits!
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=3 @mhitm_knockback uhitm.c:5286
+rng rn2(12)=5 @mcalcmove mon.c:1164
+rng rn2(70)=20 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=37 @regen_hp allmain.c:684
+rng rn2(79)=19 @moveloop_core allmain.c:376
 hero hp=884 moves=9 track={"cnt":8,"pnt":8,"sq":[[6,4],[6,4],[6,4],[6,4],[6,4],[6,4],[6,4],[6,4]]}

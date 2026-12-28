@@ -75,15 +75,15 @@ fn assert_replays(trace: &str, calls: &[(&str, usize)]) {
 /// O8's `wizard-amulet`: the Wizard goes for the Amulet the hero carries.
 #[test]
 fn wizard_amulet_replays() {
-    assert_replays("wizard-amulet", &[("strategy", 48), ("tactics", 48)]);
+    assert_replays("wizard-amulet", &[("strategy", 95), ("tactics", 95)]);
 }
 
 /// O8's `wizard-dead`: the Wizard killed, the trouble that follows.
 #[test]
 fn wizard_dead_replays() {
     let calls = [
-        ("strategy", 92),
-        ("tactics", 92),
+        ("strategy", 252),
+        ("tactics", 252),
         ("intervene", 3),
         ("resurrect", 1),
     ];
@@ -943,14 +943,15 @@ fn common_lines(name: &str) -> Vec<String> {
 // C: wizard.c:870-881; questpgr.c:565 rn2(nelems) + 1, convert_arg %p and %D
 #[test]
 fn cuss_of_minions_and_demons() {
-    // nhlib.lua's shuffle of `align`, then the text (questpgr.c com_pager_core)
-    let pager = |n, i| [("rn2", 3, 0), ("rn2", 2, 0), ("rn2", n, i)];
+    // nhlib.lua's shuffle of `align` before the first text alone (questpgr.c com_pager_core)
+    let first = |n, i| [("rn2", 3, 0), ("rn2", 2, 0), ("rn2", n, i)];
+    let pager = |n, i| [("rn2", n, i)];
     let mut w = room();
     let angel = spawn(&mut w, M::ANGEL, at(15, 10));
     let angel_cuss = common_lines("angel_cuss");
     let n = angel_cuss.len() as u32;
     assert_eq!(
-        cuss_with(&mut w, angel, &pager(n, 0)),
+        cuss_with(&mut w, angel, &first(n, 0)),
         [angel_cuss[0].as_str()]
     );
     let name = w.arena.actors[w.player_id].name.clone();

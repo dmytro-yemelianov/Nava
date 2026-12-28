@@ -24,6 +24,7 @@
 # debug_flags: mongen=off hunger=off
 # seed: 2216276850
 # now: 1797163200
+# script-hash: edfab88bcc0b3616
 # end-St: 16
 # end-Dx: 15
 # end-Co: 18
@@ -65,6 +66,7 @@ level row 18 typ=20202P{77}20 flags=0O0800{68}0100{8}08 bits=000006{77}00 seenv=
 level row 19 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
 level row 20 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
 level doors n=0
+level dest updest=[10,5,10,5,-1,-1,-1,-1] dndest=[10,5,10,5,-1,-1,-1,-1]
 level stair 70,18 up=1 ladder=0 to=7,5 traversed=0
 level floor 58
 level regions n=0 list=[]
@@ -80,14 +82,14 @@ ask In what direction?
 cmd yn l
 msg You kick a large box.
 msg THUD!
-rng rn2(100)=71 @obj_resists zap.c:1470
+rng rn2(100)=71 @obj_resists zap.c:1492
 msg You hear a muffled shatter.
-rng rn2(100)=40 @obj_resists zap.c:1470
+rng rn2(100)=40 @obj_resists zap.c:1492
 msg You hear a muffled shatter.
-rng rn2(100)=11 @obj_resists zap.c:1470
+rng rn2(100)=11 @obj_resists zap.c:1492
 rng rn2(5)=3 @really_kick_object dokick.c:657
-rng rn2(70)=60 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(85)=68 @moveloop_core allmain.c:360
+rng rn2(70)=60 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(85)=68 @moveloop_core allmain.c:376
 sq 11 5 pile=[{"o_id":58,"otyp":214,"quan":1,"spe":0,"corpsenm":-1,"owt":430,"known":1,"dknown":1,"olocked":1,"age":1,"contents":[{"o_id":65,"otyp":307,"quan":3,"spe":0,"corpsenm":0,"owt":60,"known":1,"age":1},{"o_id":62,"otyp":307,"quan":1,"spe":0,"corpsenm":0,"owt":20,"cursed":1,"known":1,"age":1}]}]
 hero moves=2 track={"cnt":1,"pnt":1,"sq":[[10,5]]}
 cmd key ^D
@@ -95,13 +97,13 @@ ask In what direction?
 cmd yn l
 msg You kick a large box.
 msg THUD!
-rng rn2(100)=75 @obj_resists zap.c:1470
+rng rn2(100)=75 @obj_resists zap.c:1492
 msg You hear a muffled shatter.
-rng rn2(100)=65 @obj_resists zap.c:1470
+rng rn2(100)=65 @obj_resists zap.c:1492
 msg You hear a muffled shatter.
 rng rn2(5)=4 @really_kick_object dokick.c:657
-rng rn2(70)=32 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(85)=9 @moveloop_core allmain.c:360
+rng rn2(70)=32 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(85)=9 @moveloop_core allmain.c:376
 sq 11 5 pile=[{"o_id":58,"otyp":214,"quan":1,"spe":0,"corpsenm":-1,"owt":390,"known":1,"dknown":1,"olocked":1,"age":1,"contents":[{"o_id":65,"otyp":307,"quan":2,"spe":0,"corpsenm":0,"owt":40,"known":1,"age":1}]}]
 hero moves=3 track={"cnt":2,"pnt":2,"sq":[[10,5],[10,5]]}
 cmd key ^D
@@ -109,12 +111,12 @@ ask In what direction?
 cmd yn l
 msg You kick a large box.
 msg THUD!
-rng rn2(100)=10 @obj_resists zap.c:1470
+rng rn2(100)=10 @obj_resists zap.c:1492
 rng rn2(5)=3 @really_kick_object dokick.c:657
-rng rn2(70)=63 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(85)=70 @moveloop_core allmain.c:360
+rng rn2(70)=63 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(85)=70 @moveloop_core allmain.c:376
 hero moves=4 track={"cnt":3,"pnt":3,"sq":[[10,5],[10,5],[10,5]]}
 cmd key s
-rng rn2(70)=19 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(85)=71 @moveloop_core allmain.c:360
+rng rn2(70)=19 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(85)=71 @moveloop_core allmain.c:376
 hero moves=5 track={"cnt":4,"pnt":4,"sq":[[10,5],[10,5],[10,5],[10,5]]}

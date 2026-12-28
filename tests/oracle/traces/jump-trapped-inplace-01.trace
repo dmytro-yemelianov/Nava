@@ -4,8 +4,8 @@
 # gender: female
 # align: neutral
 # St: 8
-# Dx: 12
-# Co: 15
+# Dx: 14
+# Co: 13
 # In: 25
 # Wi: 14
 # Ch: 8
@@ -24,20 +24,21 @@
 # debug_flags: mongen=on hunger=off
 # seed: 1743033286
 # now: 1797163200
+# script-hash: c8b24e59d88a8ffb
 # end-St: 8
-# end-Dx: 11
-# end-Co: 15
+# end-Dx: 13
+# end-Co: 13
 # end-In: 25
 # end-Wi: 14
 # end-Ch: 8
-# end-hp: 888
+# end-hp: 891
 # end-hpmax: 900
-# end-pw: 496
+# end-pw: 497
 # end-pwmax: 500
 # end-xl: 30
 # end-exp: 0
 # end-dlvl: 1
-# end-nutrition: 893
+# end-nutrition: 897
 # end-moves: 4
 # end-luck: 0
 # end-encumbrance: Unencumbered
@@ -71,27 +72,28 @@ level floor
 level regions n=0 list=[]
 level timers n=0 list=[]
 sq 11 5 typ=25 flags=0 lit=1 trap={"ttyp":5,"seen":0,"once":0,"madeby_u":0,"dnum":-1,"dlevel":-1,"launch":[-1,-1]}
-hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=30 str=8 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=78 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=343 umonster=343 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=343 race=260 gold=0 ux0=51 uy0=3 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=500 uenmax=500 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=12 ublessed=0 multi=0 mon_moving=0 int=25 wis=14 dex=12 con=15 cha=8 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[] track={"cnt":0,"pnt":0,"sq":[]} spells=[[404,1,20000]] skills=[[1,1,4,0],[2,1,3,0],[3,1,3,0],[5,1,2,0],[10,1,3,0],[11,1,2,0],[15,2,4,20],[16,1,3,0],[17,1,2,0],[18,1,2,0],[21,1,3,0],[23,1,4,0],[24,1,2,0],[28,2,4,20],[29,1,3,0],[30,1,4,0],[31,2,3,20],[32,1,3,0],[33,1,4,0],[34,1,4,0],[35,1,2,0],[37,1,2,0]] weaponslots=0 skillsadvanced=0 mh=0 mhmax=0 mtimedone=0 ulevelmax=1 macurr=[0,0,0,0,0,0] mamax=[0,0,0,0,0,0] amax=[8,25,14,12,15,8] uhpinc=[12,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0] ueninc=[7,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0] uspellprot=0 usptime=0 uspmtime=0 ugifts=0 pack=[]
+hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=30 str=8 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=72 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=343 umonster=343 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=343 race=260 gold=0 ux0=51 uy0=3 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=500 uenmax=500 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=12 ublessed=0 multi=0 mon_moving=0 int=25 wis=14 dex=14 con=13 cha=8 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[] track={"cnt":0,"pnt":0,"sq":[]} spells=[[404,1,20000]] skills=[[1,1,4,0],[2,1,3,0],[3,1,3,0],[5,1,2,0],[10,1,3,0],[11,1,2,0],[15,2,4,20],[16,1,3,0],[17,1,2,0],[18,1,2,0],[21,1,3,0],[23,1,4,0],[24,1,2,0],[28,2,4,20],[29,1,3,0],[30,1,4,0],[31,2,3,20],[32,1,3,0],[33,1,4,0],[34,1,4,0],[35,1,2,0],[37,1,2,0]] weaponslots=0 skillsadvanced=0 mh=0 mhmax=0 mtimedone=0 ulevelmax=1 macurr=[0,0,0,0,0,0] mamax=[0,0,0,0,0,0] amax=[8,25,14,14,13,8] uhpinc=[12,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0] ueninc=[7,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0] uspellprot=0 usptime=0 uspmtime=0 ugifts=0 lastinvnr=51 umconf=0 pack=[]
 cmd key l
-rng d(2,4)=4 @trapeffect_bear_trap trap.c:1493
-rng rn2(4)=2 @trapeffect_bear_trap trap.c:1509
+rng d(2,4)=3 @trapeffect_bear_trap trap.c:1495
+rng rn2(4)=0 @trapeffect_bear_trap trap.c:1511
 msg A bear trap closes on your foot!
-rng rn2(2)=0 @trapeffect_bear_trap trap.c:1523
-rng rn2(10)=6 @trapeffect_bear_trap trap.c:1523
-rng rn2(2)=0 @exercise attrib.c:509
-rng rn2(70)=17 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=41 @regen_hp allmain.c:662
-rng rn2(73)=17 @moveloop_core allmain.c:360
+rng rn2(2)=1 @trapeffect_bear_trap trap.c:1525
+rng rn2(10)=6 @trapeffect_bear_trap trap.c:1525
+rng rn2(2)=1 @exercise attrib.c:509
+rng rn2(70)=25 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=17 @regen_hp allmain.c:684
+rng rn2(79)=31 @moveloop_core allmain.c:376
+rng rn2(31)=23 @moveloop_core allmain.c:431
 sq 11 5 trap={"ttyp":5,"seen":1,"once":0,"madeby_u":0,"dnum":-1,"dlevel":-1,"launch":[-1,-1]}
-hero x=11 hp=897 moves=2 utrap=6 utraptype=1 ux0=10 uy0=5 props=[[26,131072,0,15]] track={"cnt":1,"pnt":1,"sq":[[11,5]]} spells=[[404,1,19999]]
+hero x=11 hp=898 moves=2 utrap=4 utraptype=1 ux0=10 uy0=5 props=[[26,262144,0,15]] track={"cnt":1,"pnt":1,"sq":[[11,5]]} spells=[[404,1,19999]]
 cmd key Z
 menu     Name                 Level Category     Fail Retention  turns
 menu jumping                1   escape         0%  76%-100%  19999
 ask Choose which spell to cast
 cmd pick a
-rng rnd(100)=62 @spelleffects_check spell.c:1372
-rng rn2(19)=17 @exercise attrib.c:509
-rng rnd(2)=1 @next_ident mkobj.c:521
+rng rnd(100)=80 @spelleffects_check spell.c:1386
+rng rn2(19)=16 @exercise attrib.c:509
+rng rnd(2)=1 @next_ident mkobj.c:528
 msg Where do you want to jump?
 menu Tip: Farlooking or selecting a map location
 menu
@@ -104,18 +106,18 @@ menu and pressing ? will show the key help.
 msg (For instructions type a '?')
 msg Move cursor to the desired position:
 cmd key .
-rng rn2(3)=2 @jump apply.c:2080
+rng rn2(3)=0 @jump apply.c:2097
 msg You rip yourself free of the bear trap!  Ouch!
-rng rnd(10)=10 @jump apply.c:2082
-rng rn2(1000)=78 @jump apply.c:2084
-rng rnd(10)=7 @jump apply.c:2121
-rng rn2(70)=5 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=12 @regen_hp allmain.c:662
-rng rn2(73)=55 @moveloop_core allmain.c:360
-hero hp=888 moves=3 ident=79 utrap=0 utraptype=0 uhunger=893 uen=495 props=[[26,131072,0,577]] track={"cnt":2,"pnt":2,"sq":[[11,5],[11,5]]} spells=[[404,1,19998]] skills=[[1,1,4,0],[2,1,3,0],[3,1,3,0],[5,1,2,0],[10,1,3,0],[11,1,2,0],[15,2,4,20],[16,1,3,0],[17,1,2,0],[18,1,2,0],[21,1,3,0],[23,1,4,0],[24,1,2,0],[28,2,4,20],[29,1,3,0],[30,1,4,0],[31,2,3,20],[32,1,3,0],[33,1,4,1],[34,1,4,0],[35,1,2,0],[37,1,2,0]]
+rng rnd(10)=9 @jump apply.c:2099
+rng rn2(1000)=784 @jump apply.c:2101
+rng rnd(10)=3 @jump apply.c:2138
+rng rn2(70)=68 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=36 @regen_hp allmain.c:684
+rng rn2(79)=54 @moveloop_core allmain.c:376
+hero hp=890 moves=3 ident=73 utrap=0 utraptype=0 uhunger=897 uen=495 props=[[26,262144,0,1283]] track={"cnt":2,"pnt":2,"sq":[[11,5],[11,5]]} spells=[[404,1,19998]] skills=[[1,1,4,0],[2,1,3,0],[3,1,3,0],[5,1,2,0],[10,1,3,0],[11,1,2,0],[15,2,4,20],[16,1,3,0],[17,1,2,0],[18,1,2,0],[21,1,3,0],[23,1,4,0],[24,1,2,0],[28,2,4,20],[29,1,3,0],[30,1,4,0],[31,2,3,20],[32,1,3,0],[33,1,4,1],[34,1,4,0],[35,1,2,0],[37,1,2,0]]
 cmd key s
-rng rn2(70)=42 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=81 @regen_hp allmain.c:662
-rng rn2(3)=0 @regen_pw allmain.c:615
-rng rn2(73)=21 @moveloop_core allmain.c:360
-hero moves=4 uen=496 props=[[26,131072,0,576]] track={"cnt":3,"pnt":3,"sq":[[11,5],[11,5],[11,5]]} spells=[[404,1,19997]]
+rng rn2(70)=17 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=41 @regen_hp allmain.c:684
+rng rn2(3)=1 @regen_pw allmain.c:637
+rng rn2(79)=21 @moveloop_core allmain.c:376
+hero hp=891 moves=4 uen=497 props=[[26,262144,0,1282]] track={"cnt":3,"pnt":3,"sq":[[11,5],[11,5],[11,5]]} spells=[[404,1,19997]]

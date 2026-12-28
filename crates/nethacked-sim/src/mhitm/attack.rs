@@ -15,6 +15,7 @@ use crate::mgear::{NEED_HTH_WEAPON, NEED_WEAPON};
 use crate::mhitu::getmattk::NATTK;
 use crate::mon_types::MAttk;
 use crate::mtrap::mintrapflags::NO_TRAP_FLAGS;
+use crate::mtravel::mon_offmap;
 use crate::world::{say, SimulationWorld};
 
 /// What one slot of `mattackm`'s loop did: C's `continue`, a `return` from
@@ -233,13 +234,8 @@ impl SimulationWorld {
         if res.contains(MAttk::AGR_DONE) || self.mon_helpless(magr) {
             return Some(res);
         }
-        // the defender was knocked off the level (C mon_offmap: not MON_FLOOR)
-        if self
-            .arena
-            .actors
-            .get(mdef)
-            .is_none_or(|d| d.mon.mstate != 0)
-        {
+        // the defender was knocked off the level
+        if self.arena.actors.get(mdef).is_none_or(mon_offmap) {
             return Some(res);
         }
         if res.contains(MAttk::HIT) {
@@ -405,8 +401,9 @@ impl SimulationWorld {
             return;
         };
         if self.attack.vis && self.canspotmon(&self.arena.actors[mdef]) {
+            let who = self.caster_monnam(mdef);
             let whom = mon_nam(&self.monster_view(magr), self.locale);
-            let line = Messages::divides_as_hits(&self.monster_view(mdef), &whom, self.locale);
+            let line = Messages::divides_as_hits(&who, &whom, self.locale);
             say(events, &line);
         }
         self.mintrap(mclone, NO_TRAP_FLAGS, events);

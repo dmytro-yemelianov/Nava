@@ -8,9 +8,8 @@ use nethacked_data::mondata::{is_hider, regenerates};
 use nethacked_data::props::intrinsic::I_SPECIAL;
 use nethacked_types::BOLT_LIM;
 
-use super::post::MON_FLOOR;
 use crate::events::GameEvent;
-use crate::mtravel::MON_MIGRATING;
+use crate::mtravel::{is_migrating, is_parked, mon_offmap};
 use crate::props::effects::dist2;
 use crate::turn_rest::TurnStage;
 use crate::world::SimulationWorld;
@@ -98,7 +97,7 @@ impl SimulationWorld {
         };
         // a vault guard parked at <0,0>, live or dead, whose corridor may
         // still be on the map: gd_move once a turn, and no other move
-        if m.mon.isgd && m.coord.x == 0 && m.mon.mstate & MON_MIGRATING == 0 {
+        if is_parked(m) && !is_migrating(m) {
             let moves = self.scheduler.turn as i64;
             if moves > m.mon.mlstmv {
                 let _ = self.gd_move(mon, events);
@@ -111,7 +110,7 @@ impl SimulationWorld {
             }
             return;
         }
-        if m.hp == 0 || m.is_dead || m.mon.mstate != MON_FLOOR {
+        if m.hp == 0 || m.is_dead || mon_offmap(m) {
             self.arena.actors[mon].movement = 0;
             return;
         }
@@ -289,7 +288,9 @@ impl SimulationWorld {
         }
         if s.mfrozen > 0 {
             s.mfrozen -= 1;
-            s.mcanmove |= s.mfrozen == 0;
+            if s.mfrozen == 0 {
+                (s.mcanmove, s.mtimed_sleep) = (true, false);
+            }
         }
         if s.mfleetim > 0 {
             s.mfleetim -= 1;

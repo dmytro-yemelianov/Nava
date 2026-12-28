@@ -75,9 +75,9 @@ hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=18 luck=0 uluck=0 mo
 cmd key ^W
 ask For what do you wish?
 cmd line blessed The Eyes of the Overworld
-rng rnd(2)=1 @next_ident mkobj.c:521
-rng rn2(3)=0 @nhl_rn2 nhlua.c:930
-rng rn2(2)=1 @nhl_rn2 nhlua.c:930
+rng rnd(2)=1 @next_ident mkobj.c:528
+rng rn2(3)=0 @nhl_rn2 nhlua.c:925
+rng rn2(2)=1 @nhl_rn2 nhlua.c:925
 win As you pick up the Eyes of the Overworld, you feel the essence of
 win Chih Sung-tzu fill your soul.  You know now why Master Kaen stole them from
 win the Monastery of Chan-Sune, for with them, a Monk of Chih Sung-tzu could
@@ -88,15 +88,15 @@ win get the impression that you must return to the Grand Master as soon
 win as possible.
 rng rn2(19)=11 @exercise attrib.c:509
 msg a - a pair of lenses named the Eyes of the Overworld.
-rng rn2(100)=36 @makewish zap.c:6422
+rng rn2(100)=36 @makewish zap.c:6470
 hero uhave=16 ident=117 pack=[{"o_id":116,"otyp":232,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"oartifact":26,"blessed":1,"known":1,"dknown":1,"invlet":97,"oname":"The Eyes of the Overworld"}]
 cmd key P
 ask What do you want to put on? [a or ?*]
 cmd yn a
 msg You are now wearing a pair of lenses named the Eyes of the Overworld.
-rng rn2(70)=11 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(3)=0 @u_calc_moveamt allmain.c:131
-rng rn2(73)=32 @moveloop_core allmain.c:360
+rng rn2(70)=11 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(3)=0 @u_calc_moveamt allmain.c:140
+rng rn2(73)=32 @moveloop_core allmain.c:376
 hero moves=2 umovement=24 xray_range=3 props=[[3,0,0,83886080],[12,524288,0,0],[15,0,524288,0],[29,0,0,83886080],[64,0,0,83886080]] track={"cnt":1,"pnt":1,"sq":[[10,5]]} pack=[{"o_id":116,"otyp":232,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"oartifact":26,"blessed":1,"known":1,"dknown":1,"owornmask":524288,"invlet":97,"oname":"The Eyes of the Overworld"}]
 cmd key ^X
 menu Wizard the Monk's attributes:

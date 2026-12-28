@@ -3,12 +3,12 @@
 # race: human
 # gender: female
 # align: neutral
-# St: 18/02
-# Dx: 7
-# Co: 18
+# St: 18
+# Dx: 12
+# Co: 15
 # In: 8
-# Wi: 11
-# Ch: 11
+# Wi: 12
+# Ch: 10
 # hp: 16
 # hpmax: 16
 # pw: 2
@@ -22,13 +22,16 @@
 # encumbrance: Unencumbered
 # setup: quaff-by-blessing.lua
 # debug_flags: mongen=off hunger=off
-# end-St: 18/02
-# end-Dx: 7
-# end-Co: 18
+# seed: 2374210817
+# now: 1797163200
+# script-hash: 1e40d2c56436d475
+# end-St: 18
+# end-Dx: 12
+# end-Co: 15
 # end-In: 8
-# end-Wi: 11
-# end-Ch: 11
-# end-hp: 12
+# end-Wi: 12
+# end-Ch: 10
+# end-hp: 11
 # end-hpmax: 16
 # end-pw: 2
 # end-pwmax: 2
@@ -42,41 +45,41 @@
 cmd key q
 ask What do you want to drink? [abc or ?*]
 cmd yn a
-rng rn2(100)=90 @peffect_monster_detection potion.c:928
+rng rn2(100)=22 @peffect_monster_detection potion.c:937
 msg You feel lonely.
-rng rn2(70)=31 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(61)=6 @moveloop_core allmain.c:360
+rng rn2(70)=20 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=61 @moveloop_core allmain.c:376
 cmd key q
 ask What do you want to drink? [abc or ?*]
 cmd yn a
-rng rn2(100)=39 @peffect_monster_detection potion.c:928
+rng rn2(100)=54 @peffect_monster_detection potion.c:937
 msg You feel lonely.
 msg You have a peculiar feeling for a moment, then it passes.
-rng rn2(70)=33 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(61)=53 @moveloop_core allmain.c:360
+rng rn2(70)=27 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=30 @moveloop_core allmain.c:376
 cmd key q
 ask What do you want to drink? [bc or ?*]
 cmd yn b
 msg You have a strange feeling for a moment, then it passes.
-ask Call a swirly potion:
+ask Call a purple-red potion:
 cmd line buzz
-rng rn2(70)=18 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(61)=43 @moveloop_core allmain.c:360
+rng rn2(70)=17 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=70 @moveloop_core allmain.c:376
 cmd key q
 ask What do you want to drink? [c or ?*]
 cmd yn c
 msg You start to float in the air!
-rng rnd(10)=4 @peffect_levitation potion.c:1200
+rng rnd(10)=6 @peffect_levitation potion.c:1209
 msg You hit your head on the ceiling.
-rng rn2(19)=12 @exercise attrib.c:509
-rng rn2(70)=20 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(19)=0 @exercise attrib.c:509
+rng rn2(70)=8 @maybe_generate_rnd_mon allmain.c:175
 msg You float gently to the floor.
-rng rn2(100)=84 @regen_hp allmain.c:659
-rng rn2(61)=55 @moveloop_core allmain.c:360
+rng rn2(100)=14 @regen_hp allmain.c:684
+rng rn2(76)=36 @moveloop_core allmain.c:376
 cmd key s
-rng rn2(70)=64 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=75 @regen_hp allmain.c:659
-rng rn2(61)=36 @moveloop_core allmain.c:360
+rng rn2(70)=44 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=90 @regen_hp allmain.c:684
+rng rn2(76)=2 @moveloop_core allmain.c:376
 cmd key \
 win Discoveries, by order of discovery within each class
 win
@@ -126,5 +129,5 @@ win * pair of iron shoes (hard shoes)
 win * pair of high boots (jackboots)
 win   small shield (wooden shield)
 win Potions
-win   potion called buzz (swirly)
-win   potion of levitation (effervescent)
+win   potion called buzz (purple-red)
+win   potion of levitation (emerald)

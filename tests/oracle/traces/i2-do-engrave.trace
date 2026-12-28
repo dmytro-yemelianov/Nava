@@ -91,19 +91,19 @@ ask What do you want to engrave in the floor here?
 cmd line x
 msg Your dagger gets dull.
 msg a - a -1 dagger.
-rng rn2(70)=37 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(82)=41 @moveloop_core allmain.c:360
+rng rn2(70)=37 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=41 @moveloop_core allmain.c:376
 sq 10 5 engr={"text":"x","type":2,"guardobjects":0,"nowipeout":0,"time":1}
 hero moves=2 track={"cnt":1,"pnt":1,"sq":[[10,5]]} pack=[{"o_id":64,"otyp":34,"quan":1,"spe":-1,"corpsenm":-1,"owt":10,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":97}]
 cmd key .
-rng rn2(70)=22 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(82)=68 @moveloop_core allmain.c:360
+rng rn2(70)=22 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=68 @moveloop_core allmain.c:376
 hero moves=3 track={"cnt":2,"pnt":2,"sq":[[10,5],[10,5]]}
 cmd key .
-rng rn2(70)=21 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(82)=40 @moveloop_core allmain.c:360
+rng rn2(70)=21 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=40 @moveloop_core allmain.c:376
 hero moves=4 track={"cnt":3,"pnt":3,"sq":[[10,5],[10,5],[10,5]]}
 cmd key .
-rng rn2(70)=14 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(82)=35 @moveloop_core allmain.c:360
+rng rn2(70)=14 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=35 @moveloop_core allmain.c:376
 hero moves=5 track={"cnt":4,"pnt":4,"sq":[[10,5],[10,5],[10,5],[10,5]]}

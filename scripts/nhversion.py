@@ -3,13 +3,14 @@
 
 Every script that reads the C tree or the data folder takes the path from here:
 
-  tree(root)      the C tree: $NETHACK_SRC, else <root>/NetHack-5.0.0 (the link in the repo root); when
+  tree(root)      the C tree: $NETHACK_SRC, else <root>/NetHack-5.0.1 (the link in the repo root); when
                   <root>/upstream/patches/ holds upstream fixes (scripts/upstream.py), a read-only copy
                   of that tree with them applied, made once in ~/.cache/nethacked-upstream/trees
   version(tree)   (major, minor, patch) from the tree's include/patchlevel.h, or None
   data_name(tree) `nethack-<major>.<minor>` from that version; the default when the tree is absent
   data_dir(root)  <root>/data/<data_name>
-  tag(tree)       the GitHub tag of the release: NetHack-<major>.<minor>.<patch>_Released
+  tag(tree)       the GitHub tag of the release: upstream/pin.toml's `base` when it names the tree's version
+                  (5.0.1 is tagged `_Release`, 5.0.0 `_Released`), else NetHack-<major>.<minor>.<patch>_Released
 
 Shell scripts ask the command line: `python3 scripts/nhversion.py tree|data|data-name|tag [--root R]`.
 To move the port to another release, set NETHACK_SRC to its tree (scripts/plan/upstream_diff.py lists
@@ -25,7 +26,7 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-DEFAULT_TREE = "NetHack-5.0.0"  # the link in the repository root to the C tree the port follows
+DEFAULT_TREE = "NetHack-5.0.1"  # the link in the repository root to the C tree the port follows
 DEFAULT_DATA = "nethack-5.0"  # data/<this>: the tables read from the default tree
 
 
@@ -115,7 +116,15 @@ def data_dir(root=None, src=None):
 
 def tag(src=None, root=None):
     v = version(src if src is not None else tree(root))
-    return "NetHack-%d.%d.%d_Released" % v if v else DEFAULT_TREE + "_Released"
+    if not v:
+        return DEFAULT_TREE + "_Released"
+    name = "NetHack-%d.%d.%d" % v
+    try:
+        pin = (Path(root or ROOT) / "upstream" / "pin.toml").read_text()
+    except OSError:
+        pin = ""
+    m = re.search(rf'^base\s*=\s*"({re.escape(name)}_Released?)"', pin, re.M)
+    return m[1] if m else name + "_Released"
 
 
 def main(argv):

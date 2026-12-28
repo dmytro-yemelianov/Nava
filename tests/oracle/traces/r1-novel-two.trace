@@ -75,8 +75,8 @@ hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=17 luck=0 uluck=0 mo
 cmd key r
 ask What do you want to read? [ab or ?*]
 cmd yn a
-rng rn2(41)=22 @noveltitle do_name.c:1633
-rng rn2(15)=11 @choose_passage files.c:3463
+rng rn2(41)=22 @noveltitle do_name.c:1642
+rng rn2(15)=11 @choose_passage files.c:3491
 win "No--" Ridcully began, and realised that it was hopeless.  And he was losing
 win the initiative.  He carefully formulated the most genteel battle cry in the
 win history of bowdlerism,
@@ -89,14 +89,14 @@ rng rnd(8)=6 @newhp attrib.c:1101
 rng rnd(2)=1 @newhp attrib.c:1103
 rng rn2(5)=4 @newpw exper.c:64
 msg Welcome to experience level 2.
-rng rn2(70)=62 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(91)=22 @moveloop_core allmain.c:360
+rng rn2(70)=62 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(91)=22 @moveloop_core allmain.c:376
 hero hp=909 hpmax=909 ulevel=2 moves=2 uexp=20 uen=504 uenmax=504 uhppeak=909 track={"cnt":1,"pnt":1,"sq":[[10,5]]}
 cmd key r
 ask What do you want to read? [ab or ?*]
 cmd yn b
-rng rn2(41)=1 @noveltitle do_name.c:1633
-rng rn2(10)=6 @choose_passage files.c:3463
+rng rn2(41)=1 @noveltitle do_name.c:1642
+rng rn2(10)=6 @choose_passage files.c:3491
 win The town was smaller than Ohulan, and very different because it lay on the
 win junction of three trade routes quite apart from the river itself.  It was
 win built around one enormous square which was a cross between a permanent
@@ -120,25 +120,25 @@ win plus long nights in uncomfortable surroundings, merely to get their hands
 win on perfectly ordinary large boxes of jewels.
 win
 win   [Equal Rites, by Terry Pratchett]
-rng rn2(70)=25 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(91)=59 @moveloop_core allmain.c:360
+rng rn2(70)=25 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(91)=59 @moveloop_core allmain.c:376
 hero moves=3 track={"cnt":2,"pnt":2,"sq":[[10,5],[10,5]]}
 cmd key r
 ask What do you want to read? [ab or ?*]
 cmd yn a
-rng rn2(41)=23 @noveltitle do_name.c:1633
-rng rn2(15)=1 @choose_passage files.c:3463
+rng rn2(41)=23 @noveltitle do_name.c:1642
+rng rn2(15)=1 @choose_passage files.c:3491
 win Five exclamation marks, the sure sign of an insane mind.
 win
 win   [Reaper Man, by Terry Pratchett]
-rng rn2(70)=54 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(91)=54 @moveloop_core allmain.c:360
+rng rn2(70)=54 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(91)=54 @moveloop_core allmain.c:376
 hero moves=4 track={"cnt":3,"pnt":3,"sq":[[10,5],[10,5],[10,5]]}
 cmd key r
 ask What do you want to read? [ab or ?*]
 cmd yn b
-rng rn2(41)=27 @noveltitle do_name.c:1633
-rng rn2(10)=3 @choose_passage files.c:3463
+rng rn2(41)=27 @noveltitle do_name.c:1642
+rng rn2(10)=3 @choose_passage files.c:3491
 win Smith took a spade from beside the back door and hesitated.
 win
 win "Granny."
@@ -156,6 +156,6 @@ win
 win "Reluctantly."
 win
 win   [Equal Rites, by Terry Pratchett]
-rng rn2(70)=66 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(91)=62 @moveloop_core allmain.c:360
+rng rn2(70)=66 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(91)=62 @moveloop_core allmain.c:376
 hero moves=5 track={"cnt":4,"pnt":4,"sq":[[10,5],[10,5],[10,5],[10,5]]}

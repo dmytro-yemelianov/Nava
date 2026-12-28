@@ -24,6 +24,7 @@
 # debug_flags: mongen=on hunger=off
 # seed: 2232618381
 # now: 1797163200
+# script-hash: babfa291d91c5783
 # end-St: 17
 # end-Dx: 11
 # end-Co: 18
@@ -70,22 +71,22 @@ level stair 70,18 up=1 ladder=0 to=7,5 traversed=0
 level floor
 level regions n=0 list=[]
 level timers n=1 list=[{"kind":3,"func":5,"when":4,"o_id":68}]
-hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=17 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=69 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=0 ux0=53 uy0=3 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=500 uenmax=500 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 multi=0 mon_moving=0 int=10 wis=8 dex=11 con=18 cha=9 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[2,0,0,352321536]] track={"cnt":0,"pnt":0,"sq":[]} spells=[] skills=[[1,2,4,20],[3,1,4,0],[4,1,3,0],[5,1,3,0],[6,1,3,0],[7,1,4,0],[8,1,4,0],[9,1,2,0],[14,1,4,0],[15,1,2,0],[16,1,3,0],[17,2,4,20],[18,1,2,0],[19,1,3,0],[21,1,2,0],[28,1,2,0],[33,1,2,0],[35,1,4,0],[36,1,3,0],[37,1,3,0]] weaponslots=0 skillsadvanced=0 mh=0 mhmax=0 mtimedone=0 ulevelmax=1 macurr=[0,0,0,0,0,0] mamax=[0,0,0,0,0,0] amax=[17,10,8,11,18,9] uhpinc=[16] ueninc=[2] uspellprot=0 usptime=0 uspmtime=0 ugifts=0 lastinvnr=0 pack=[{"o_id":68,"otyp":266,"quan":1,"spe":0,"corpsenm":146,"owt":1,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":97,"timed":1,"timers":[[5,4]]}]
+hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=17 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=69 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=0 ux0=53 uy0=3 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=500 uenmax=500 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 multi=0 mon_moving=0 int=10 wis=8 dex=11 con=18 cha=9 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[2,0,0,352321536]] track={"cnt":0,"pnt":0,"sq":[]} spells=[] skills=[[1,2,4,20],[3,1,4,0],[4,1,3,0],[5,1,3,0],[6,1,3,0],[7,1,4,0],[8,1,4,0],[9,1,2,0],[14,1,4,0],[15,1,2,0],[16,1,3,0],[17,2,4,20],[18,1,2,0],[19,1,3,0],[21,1,2,0],[28,1,2,0],[33,1,2,0],[35,1,4,0],[36,1,3,0],[37,1,3,0]] weaponslots=0 skillsadvanced=0 mh=0 mhmax=0 mtimedone=0 ulevelmax=1 macurr=[0,0,0,0,0,0] mamax=[0,0,0,0,0,0] amax=[17,10,8,11,18,9] uhpinc=[16] ueninc=[2] uspellprot=0 usptime=0 uspmtime=0 ugifts=0 lastinvnr=0 umconf=0 pack=[{"o_id":68,"otyp":266,"quan":1,"spe":0,"corpsenm":146,"owt":1,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":97,"timed":1,"timers":[[5,4]]}]
 vitals 146 born=0 died=0 flags=8
 cmd key m
 cmd key .
-rng rn2(70)=34 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(73)=22 @moveloop_core allmain.c:360
+rng rn2(70)=34 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(73)=22 @moveloop_core allmain.c:376
 hero moves=2 track={"cnt":1,"pnt":1,"sq":[[10,5]]}
 cmd key m
 cmd key .
-rng rn2(70)=0 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(73)=14 @moveloop_core allmain.c:360
+rng rn2(70)=0 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(73)=14 @moveloop_core allmain.c:376
 hero moves=3 track={"cnt":2,"pnt":2,"sq":[[10,5],[10,5]]}
 cmd key m
 cmd key .
-rng rn2(70)=40 @maybe_generate_rnd_mon allmain.c:166
-rng rnd(1)=1 @hatch_egg timeout.c:1042
+rng rn2(70)=40 @maybe_generate_rnd_mon allmain.c:175
+rng rnd(1)=1 @hatch_egg timeout.c:1040
 rng rn2(8)=4 @collect_coords teleport.c:700
 rng rn2(7)=3 @collect_coords teleport.c:700
 rng rn2(6)=5 @collect_coords teleport.c:700
@@ -131,12 +132,12 @@ rng rn2(5)=3 @collect_coords teleport.c:700
 rng rn2(4)=3 @collect_coords teleport.c:700
 rng rn2(3)=2 @collect_coords teleport.c:700
 rng rn2(2)=0 @collect_coords teleport.c:700
-rng rnd(2)=1 @next_ident mkobj.c:521
+rng rnd(2)=1 @next_ident mkobj.c:528
 rng d(11,8)=60 @newmonhp makemon.c:1042
 rng rn2(2)=0 @makemon makemon.c:1279
 msg You see a baby red dragon fly out of your pack!
 msg "Gleep!"
-rng rn2(73)=8 @moveloop_core allmain.c:360
+rng rn2(73)=8 @moveloop_core allmain.c:376
 level timers n=0 list=[]
 mon 69 mnum=136 species=136 cham=-1 x=11 y=5 mux=0 muy=0 mhp=60 mhpmax=60 m_lev=11 movement=0 mtame=5 mpeaceful=1 malign=0 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] meverseen=1 mcorpsenm=-1 edog={"droptime":0,"dropdist":10000,"apport":9,"whistletime":0,"hungrytime":1004,"ogoal":[-1,-1],"abuse":0,"revivals":0,"mhpmax_penalty":0,"killed_by_u":0}
 hero moves=4 ident=70 track={"cnt":3,"pnt":3,"sq":[[10,5],[10,5],[10,5]]} pack=[]
@@ -144,13 +145,13 @@ vitals 136 born=1 died=0 flags=0
 cmd key m
 cmd key .
 rng rn2(12)=4 @mcalcmove mon.c:1164
-rng rn2(70)=53 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(73)=8 @moveloop_core allmain.c:360
+rng rn2(70)=53 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(73)=8 @moveloop_core allmain.c:376
 mon 69 movement=12
 hero moves=5 track={"cnt":4,"pnt":4,"sq":[[10,5],[10,5],[10,5],[10,5]]}
 cmd key m
 cmd key .
-rng rn2(5)=1 @distfleeck monmove.c:538
+rng rn2(5)=1 @distfleeck monmove.c:539
 rng rn2(1)=0 @dog_move dogmove.c:1257
 rng rn2(2)=1 @dog_move dogmove.c:1257
 rng rn2(3)=2 @dog_move dogmove.c:1257
@@ -158,15 +159,15 @@ rng rn2(4)=1 @dog_move dogmove.c:1257
 rng rn2(5)=4 @dog_move dogmove.c:1257
 rng rn2(6)=1 @dog_move dogmove.c:1257
 rng rn2(7)=3 @dog_move dogmove.c:1257
-rng rn2(5)=2 @distfleeck monmove.c:538
+rng rn2(5)=2 @distfleeck monmove.c:539
 rng rn2(12)=8 @mcalcmove mon.c:1164
-rng rn2(70)=50 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(73)=56 @moveloop_core allmain.c:360
+rng rn2(70)=50 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(73)=56 @moveloop_core allmain.c:376
 mon 69 x=10 y=4 mux=10 muy=5 mtrack=[[11,5],[0,0],[0,0],[0,0]] edog={"droptime":0,"dropdist":10000,"apport":9,"whistletime":0,"hungrytime":1004,"ogoal":[0,-1],"abuse":0,"revivals":0,"mhpmax_penalty":0,"killed_by_u":0}
 hero moves=6 track={"cnt":5,"pnt":5,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5]]}
 cmd key m
 cmd key .
-rng rn2(5)=3 @distfleeck monmove.c:538
+rng rn2(5)=3 @distfleeck monmove.c:539
 rng rn2(1)=0 @dog_move dogmove.c:1257
 rng rn2(2)=1 @dog_move dogmove.c:1257
 rng rn2(3)=0 @dog_move dogmove.c:1257
@@ -174,15 +175,15 @@ rng rn2(4)=0 @dog_move dogmove.c:1257
 rng rn2(5)=1 @dog_move dogmove.c:1257
 rng rn2(6)=5 @dog_move dogmove.c:1257
 rng rn2(7)=2 @dog_move dogmove.c:1257
-rng rn2(5)=4 @distfleeck monmove.c:538
+rng rn2(5)=4 @distfleeck monmove.c:539
 rng rn2(12)=0 @mcalcmove mon.c:1164
-rng rn2(70)=38 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(73)=54 @moveloop_core allmain.c:360
+rng rn2(70)=38 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(73)=54 @moveloop_core allmain.c:376
 mon 69 y=3 mtrack=[[10,4],[11,5],[0,0],[0,0]]
 hero moves=7 track={"cnt":6,"pnt":6,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
 cmd key m
 cmd key .
-rng rn2(5)=3 @distfleeck monmove.c:538
+rng rn2(5)=3 @distfleeck monmove.c:539
 rng rn2(4)=3 @dog_goal dogmove.c:577
 rng rn2(1)=0 @dog_move dogmove.c:1257
 rng rn2(2)=0 @dog_move dogmove.c:1257
@@ -192,22 +193,22 @@ rng rn2(5)=0 @dog_move dogmove.c:1257
 rng rn2(6)=1 @dog_move dogmove.c:1257
 rng rn2(7)=5 @dog_move dogmove.c:1257
 rng rn2(8)=0 @dog_move dogmove.c:1257
-rng rn2(5)=0 @distfleeck monmove.c:538
+rng rn2(5)=0 @distfleeck monmove.c:539
 rng rn2(12)=10 @mcalcmove mon.c:1164
-rng rn2(70)=54 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(73)=66 @moveloop_core allmain.c:360
+rng rn2(70)=54 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(73)=66 @moveloop_core allmain.c:376
 mon 69 x=11 y=4 movement=0 mtrack=[[10,3],[10,4],[11,5],[0,0]]
 hero moves=8 track={"cnt":7,"pnt":7,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
 cmd key m
 cmd key .
 rng rn2(12)=8 @mcalcmove mon.c:1164
-rng rn2(70)=35 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(73)=59 @moveloop_core allmain.c:360
+rng rn2(70)=35 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(73)=59 @moveloop_core allmain.c:376
 mon 69 movement=12
 hero moves=9 track={"cnt":8,"pnt":8,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
 cmd key m
 cmd key .
-rng rn2(5)=0 @distfleeck monmove.c:538
+rng rn2(5)=0 @distfleeck monmove.c:539
 rng rn2(4)=0 @dog_goal dogmove.c:577
 rng rn2(3)=2 @dog_move dogmove.c:1259
 rng rn2(12)=11 @dog_move dogmove.c:1259
@@ -216,16 +217,16 @@ rng rn2(1)=0 @dog_move dogmove.c:1257
 rng rn2(12)=8 @dog_move dogmove.c:1259
 rng rn2(12)=7 @dog_move dogmove.c:1259
 rng rn2(12)=4 @dog_move dogmove.c:1259
-rng rn2(5)=2 @distfleeck monmove.c:538
+rng rn2(5)=2 @distfleeck monmove.c:539
 rng rn2(12)=0 @mcalcmove mon.c:1164
-rng rn2(70)=5 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=5 @maybe_generate_rnd_mon allmain.c:175
 rng rn2(19)=3 @exercise attrib.c:509
-rng rn2(73)=14 @moveloop_core allmain.c:360
+rng rn2(73)=14 @moveloop_core allmain.c:376
 mon 69 y=5 mtrack=[[11,4],[10,3],[10,4],[11,5]]
 hero moves=10 track={"cnt":9,"pnt":9,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
 cmd key m
 cmd key .
-rng rn2(5)=1 @distfleeck monmove.c:538
+rng rn2(5)=1 @distfleeck monmove.c:539
 rng rn2(1)=0 @dog_move dogmove.c:1257
 rng rn2(2)=0 @dog_move dogmove.c:1257
 rng rn2(3)=0 @dog_move dogmove.c:1257
@@ -233,15 +234,15 @@ rng rn2(4)=3 @dog_move dogmove.c:1257
 rng rn2(5)=3 @dog_move dogmove.c:1257
 rng rn2(6)=0 @dog_move dogmove.c:1257
 rng rn2(7)=2 @dog_move dogmove.c:1257
-rng rn2(5)=4 @distfleeck monmove.c:538
+rng rn2(5)=4 @distfleeck monmove.c:539
 rng rn2(12)=0 @mcalcmove mon.c:1164
-rng rn2(70)=42 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(73)=53 @moveloop_core allmain.c:360
+rng rn2(70)=42 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(73)=53 @moveloop_core allmain.c:376
 mon 69 x=12 mtrack=[[11,5],[11,4],[10,3],[10,4]]
 hero moves=11 track={"cnt":10,"pnt":10,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
 cmd key m
 cmd key .
-rng rn2(5)=0 @distfleeck monmove.c:538
+rng rn2(5)=0 @distfleeck monmove.c:539
 rng rn2(4)=2 @dog_goal dogmove.c:577
 rng rn2(1)=0 @dog_move dogmove.c:1257
 rng rn2(2)=1 @dog_move dogmove.c:1257
@@ -251,15 +252,15 @@ rng rn2(5)=1 @dog_move dogmove.c:1257
 rng rn2(6)=5 @dog_move dogmove.c:1257
 rng rn2(7)=5 @dog_move dogmove.c:1257
 rng rn2(8)=6 @dog_move dogmove.c:1257
-rng rn2(5)=1 @distfleeck monmove.c:538
+rng rn2(5)=1 @distfleeck monmove.c:539
 rng rn2(12)=5 @mcalcmove mon.c:1164
-rng rn2(70)=25 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(73)=6 @moveloop_core allmain.c:360
+rng rn2(70)=25 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(73)=6 @moveloop_core allmain.c:376
 mon 69 y=4 mtrack=[[12,5],[11,5],[11,4],[10,3]]
 hero moves=12 track={"cnt":11,"pnt":11,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
 cmd key m
 cmd key .
-rng rn2(5)=0 @distfleeck monmove.c:538
+rng rn2(5)=0 @distfleeck monmove.c:539
 rng rn2(4)=2 @dog_goal dogmove.c:577
 rng rn2(1)=0 @dog_move dogmove.c:1257
 rng rn2(2)=1 @dog_move dogmove.c:1257
@@ -269,9 +270,9 @@ rng rn2(5)=3 @dog_move dogmove.c:1257
 rng rn2(6)=5 @dog_move dogmove.c:1257
 rng rn2(7)=3 @dog_move dogmove.c:1257
 rng rn2(8)=3 @dog_move dogmove.c:1257
-rng rn2(5)=0 @distfleeck monmove.c:538
+rng rn2(5)=0 @distfleeck monmove.c:539
 rng rn2(12)=8 @mcalcmove mon.c:1164
-rng rn2(70)=36 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(73)=45 @moveloop_core allmain.c:360
+rng rn2(70)=36 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(73)=45 @moveloop_core allmain.c:376
 mon 69 x=11 y=3 mtrack=[[12,4],[12,5],[11,5],[11,4]]
 hero moves=13 track={"cnt":12,"pnt":12,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}

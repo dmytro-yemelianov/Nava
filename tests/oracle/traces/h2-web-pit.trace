@@ -76,10 +76,10 @@ hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=118 luck=0 uluck=0 m
 vitals 96 born=0 died=0 flags=8
 cmd key l
 msg You fall into a pit!
-rng rn2(6)=0 @trapeffect_pit trap.c:1923
-rng rnd(6)=5 @trapeffect_pit trap.c:1953
-rng rn2(70)=23 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=30 @moveloop_core allmain.c:360
+rng rn2(6)=0 @trapeffect_pit trap.c:1925
+rng rnd(6)=5 @trapeffect_pit trap.c:1956
+rng rn2(70)=23 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=30 @moveloop_core allmain.c:376
 sq 11 5 trap={"ttyp":11,"seen":1,"once":0,"madeby_u":0,"dnum":-1,"dlevel":-1,"launch":[-1,-1],"conjoined":0}
 hero x=11 moves=2 umovement=15 utrap=2 utraptype=2 ux0=10 uy0=5 track={"cnt":1,"pnt":1,"sq":[[11,5]]} mh=595 mtimedone=899 hero_seq=17
 cmd key #

@@ -194,7 +194,6 @@ impl SimulationWorld {
             return false;
         }
         self.hook_finds(mtmp, hook, events);
-        self.check_caitiff(mtmp, events);
         self.applied_hits(mtmp, hook, events);
         true
     }

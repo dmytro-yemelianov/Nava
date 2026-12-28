@@ -82,9 +82,9 @@ msg Your dagger rusts!
 rng rn2(2)=1 @dipfountain fountain.c:454
 rng rnd(30)=7 @dipfountain fountain.c:458
 rng rn2(3)=1 @dryup fountain.c:204
-rng rn2(70)=53 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=53 @maybe_generate_rnd_mon allmain.c:175
 rng rn2(400)=39 @dosounds sounds.c:213
-rng rn2(82)=10 @moveloop_core allmain.c:360
+rng rn2(82)=10 @moveloop_core allmain.c:376
 hero moves=2 props=[[2,0,0,352321536],[23,0,0,99]] track={"cnt":1,"pnt":1,"sq":[[10,5]]} pack=[{"o_id":56,"otyp":34,"quan":1,"spe":1,"corpsenm":-1,"owt":10,"oeroded":1,"age":1,"invlet":97}]
 cmd key #
 cmd ext dip
@@ -96,14 +96,14 @@ msg Your dagger rusts further!
 rng rn2(2)=1 @dipfountain fountain.c:454
 rng rnd(30)=29 @dipfountain fountain.c:458
 rng rnd(58)=1 @dipfountain fountain.c:539
-rng rnd(2)=2 @next_ident mkobj.c:521
+rng rnd(2)=2 @next_ident mkobj.c:528
 word hliquid "herbal infusion" @ dipfountain(fountain.c:543)
 msg Far below you, you see coins glistening in the herbal infusion.
 rng rn2(19)=15 @exercise attrib.c:509
 rng rn2(3)=1 @dryup fountain.c:204
-rng rn2(70)=58 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=58 @maybe_generate_rnd_mon allmain.c:175
 rng rn2(400)=22 @dosounds sounds.c:213
-rng rn2(82)=34 @moveloop_core allmain.c:360
+rng rn2(82)=34 @moveloop_core allmain.c:376
 sq 10 5 flags=1 pile=[{"o_id":57,"otyp":438,"quan":6,"spe":0,"corpsenm":-1,"owt":1,"known":1,"age":2}]
 hero moves=3 ident=59 props=[[2,0,0,352321536],[23,0,0,98]] track={"cnt":2,"pnt":2,"sq":[[10,5],[10,5]]} pack=[{"o_id":56,"otyp":34,"quan":1,"spe":1,"corpsenm":-1,"owt":10,"oeroded":2,"age":1,"invlet":97}]
 cmd key #
@@ -114,7 +114,7 @@ ask Dip a very rusty dagger into the fountain?
 cmd yn y
 msg Your dagger rusts completely!
 rng rn2(2)=0 @dipfountain fountain.c:454
-rng rn2(70)=58 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=58 @maybe_generate_rnd_mon allmain.c:175
 rng rn2(400)=262 @dosounds sounds.c:213
-rng rn2(82)=17 @moveloop_core allmain.c:360
+rng rn2(82)=17 @moveloop_core allmain.c:376
 hero moves=4 props=[[2,0,0,352321536],[23,0,0,97]] track={"cnt":3,"pnt":3,"sq":[[10,5],[10,5],[10,5]]} pack=[{"o_id":56,"otyp":34,"quan":1,"spe":1,"corpsenm":-1,"owt":10,"oeroded":3,"age":1,"invlet":97}]

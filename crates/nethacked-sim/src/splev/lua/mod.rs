@@ -96,7 +96,7 @@ impl SimulationWorld {
 
     /// A state with the host's tables: C's `nhl_init` before its files.
     // C: nhlua.c nhl_init
-    fn new_state(&self) -> Result<State, LoadError> {
+    pub(crate) fn new_state(&self) -> Result<State, LoadError> {
         let mut lua = State::new();
         nh::register(&mut lua);
         u::init_u_data(&mut lua);

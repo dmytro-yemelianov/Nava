@@ -31,8 +31,8 @@ pub struct ClassPick {
 
 impl SimulationWorld {
     /// What `rndmonst` reads of the level: the alignment of the special level, else of the
-    /// dungeon (which C's three bits lose, `init_dungeon_dungeons`). C keeps the special level
-    /// it found first in the turn; here each call asks for it.
+    /// dungeon. C keeps the special level it found until the turn or the level changes; here
+    /// each call asks for it.
     // C: makemon.c align_shift, temperature_shift
     pub(crate) fn monster_context(&self, place: Birthplace) -> MonsterGenContext {
         let lev = d_level((place.branch, place.depth));

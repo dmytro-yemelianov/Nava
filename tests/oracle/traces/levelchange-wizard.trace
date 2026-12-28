@@ -3,12 +3,12 @@
 # race: human
 # gender: male
 # align: neutral
-# St: 9
-# Dx: 17
-# Co: 12
+# St: 12
+# Dx: 14
+# Co: 10
 # In: 18
-# Wi: 7
-# Ch: 12
+# Wi: 11
+# Ch: 10
 # hp: 12
 # hpmax: 12
 # pw: 8
@@ -22,12 +22,15 @@
 # encumbrance: Unencumbered
 # setup: levelchange-wizard.lua
 # debug_flags: mongen=off hunger=off
-# end-St: 9
-# end-Dx: 17
-# end-Co: 12
+# seed: 3868677246
+# now: 1797163200
+# script-hash: b20cd5a9fd89a90a
+# end-St: 12
+# end-Dx: 14
+# end-Co: 10
 # end-In: 18
-# end-Wi: 7
-# end-Ch: 12
+# end-Wi: 11
+# end-Ch: 10
 # end-hp: 12
 # end-hpmax: 12
 # end-pw: 8
@@ -44,65 +47,65 @@ cmd ext levelchange
 ask To what experience level do you want to be set?
 cmd line 14
 msg You feel more experienced.
-rng rnd(8)=7 @newhp attrib.c:1101
-rng rnd(2)=2 @newhp attrib.c:1103
-rng rn2(5)=0 @newpw exper.c:64
-msg Welcome to experience level 2.
-msg You feel more experienced.
-rng rnd(8)=3 @newhp attrib.c:1101
-rng rnd(2)=1 @newhp attrib.c:1103
-rng rn2(5)=2 @newpw exper.c:64
-msg Welcome to experience level 3.
-msg You feel more experienced.
-rng rnd(8)=7 @newhp attrib.c:1101
-rng rnd(2)=2 @newhp attrib.c:1103
-rng rn2(5)=0 @newpw exper.c:64
-msg Welcome to experience level 4.
-msg You feel more experienced.
-rng rnd(8)=1 @newhp attrib.c:1101
-rng rnd(2)=2 @newhp attrib.c:1103
-rng rn2(5)=1 @newpw exper.c:64
-msg Welcome to experience level 5.
-msg You feel more experienced.
 rng rnd(8)=5 @newhp attrib.c:1101
 rng rnd(2)=2 @newhp attrib.c:1103
-rng rn2(5)=4 @newpw exper.c:64
+rng rn2(7)=5 @newpw exper.c:64
+msg Welcome to experience level 2.
+msg You feel more experienced.
+rng rnd(8)=8 @newhp attrib.c:1101
+rng rnd(2)=1 @newhp attrib.c:1103
+rng rn2(7)=0 @newpw exper.c:64
+msg Welcome to experience level 3.
+msg You feel more experienced.
+rng rnd(8)=3 @newhp attrib.c:1101
+rng rnd(2)=2 @newhp attrib.c:1103
+rng rn2(7)=4 @newpw exper.c:64
+msg Welcome to experience level 4.
+msg You feel more experienced.
+rng rnd(8)=2 @newhp attrib.c:1101
+rng rnd(2)=1 @newhp attrib.c:1103
+rng rn2(7)=5 @newpw exper.c:64
+msg Welcome to experience level 5.
+msg You feel more experienced.
+rng rnd(8)=3 @newhp attrib.c:1101
+rng rnd(2)=2 @newhp attrib.c:1103
+rng rn2(7)=6 @newpw exper.c:64
 msg Welcome to experience level 6.
 msg You feel more experienced.
-rng rnd(8)=6 @newhp attrib.c:1101
-rng rnd(2)=1 @newhp attrib.c:1103
-rng rn2(5)=2 @newpw exper.c:64
+rng rnd(8)=3 @newhp attrib.c:1101
+rng rnd(2)=2 @newhp attrib.c:1103
+rng rn2(7)=6 @newpw exper.c:64
 msg Welcome to experience level 7.
+msg You feel more experienced.
+rng rnd(8)=7 @newhp attrib.c:1101
+rng rnd(2)=1 @newhp attrib.c:1103
+rng rn2(7)=0 @newpw exper.c:64
+msg Welcome to experience level 8.
+msg You feel more experienced.
+rng rnd(8)=8 @newhp attrib.c:1101
+rng rnd(2)=1 @newhp attrib.c:1103
+rng rn2(7)=5 @newpw exper.c:64
+msg Welcome to experience level 9.
 msg You feel more experienced.
 rng rnd(8)=4 @newhp attrib.c:1101
 rng rnd(2)=1 @newhp attrib.c:1103
-rng rn2(5)=4 @newpw exper.c:64
-msg Welcome to experience level 8.
-msg You feel more experienced.
-rng rnd(8)=1 @newhp attrib.c:1101
-rng rnd(2)=2 @newhp attrib.c:1103
-rng rn2(5)=3 @newpw exper.c:64
-msg Welcome to experience level 9.
-msg You feel more experienced.
-rng rnd(8)=2 @newhp attrib.c:1101
-rng rnd(2)=2 @newhp attrib.c:1103
-rng rn2(5)=4 @newpw exper.c:64
+rng rn2(7)=1 @newpw exper.c:64
 msg Welcome to experience level 10.
 msg You feel more experienced.
 rng rnd(8)=8 @newhp attrib.c:1101
 rng rnd(2)=1 @newhp attrib.c:1103
-rng rn2(5)=3 @newpw exper.c:64
+rng rn2(7)=5 @newpw exper.c:64
 msg Welcome to experience level 11.
 msg You feel more experienced.
-rng rnd(8)=4 @newhp attrib.c:1101
+rng rnd(8)=8 @newhp attrib.c:1101
 rng rnd(2)=2 @newhp attrib.c:1103
-rng rn2(5)=1 @newpw exper.c:64
+rng rn2(7)=1 @newpw exper.c:64
 msg Welcome to experience level 12.
 msg You feel more experienced.
-rng rn2(6)=4 @newpw exper.c:64
+rng rn2(8)=2 @newpw exper.c:64
 msg Welcome to experience level 13.
 msg You feel more experienced.
-rng rn2(6)=2 @newpw exper.c:64
+rng rn2(8)=1 @newpw exper.c:64
 msg Welcome to experience level 14.
 cmd key #
 cmd ext levelchange

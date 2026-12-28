@@ -75,7 +75,7 @@ hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=16 luck=0 uluck=0 mo
 cmd key m
 cmd key l
 msg You fall into the moat.
-rng rn2(3)=2 @drown trap.c:5091
+rng rn2(3)=2 @drown trap.c:5109
 rng rn2(8)=5 @collect_coords teleport.c:700
 rng rn2(7)=0 @collect_coords teleport.c:700
 rng rn2(6)=0 @collect_coords teleport.c:700
@@ -121,13 +121,13 @@ rng rn2(5)=1 @collect_coords teleport.c:700
 rng rn2(4)=3 @collect_coords teleport.c:700
 rng rn2(3)=0 @collect_coords teleport.c:700
 rng rn2(2)=1 @collect_coords teleport.c:700
-rng rnd(2)=2 @next_ident mkobj.c:521
+rng rnd(2)=2 @next_ident mkobj.c:528
 rng d(4,8)=21 @newmonhp makemon.c:1042
 rng rn2(2)=1 @makemon makemon.c:1279
 msg You multiply!
 rng rn2(12)=3 @mcalcmove mon.c:1164
-rng rn2(70)=47 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=30 @moveloop_core allmain.c:360
+rng rn2(70)=47 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=30 @moveloop_core allmain.c:376
 mon 64 mnum=40 species=40 cham=-1 x=10 y=6 mux=11 muy=5 mhp=300 mhpmax=300 m_lev=5 movement=12 mtame=5 mpeaceful=1 malign=9 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] female=1 mcloned=1 meverseen=1 mgivenname="wizard" mcorpsenm=-1 edog={"droptime":0,"dropdist":10000,"apport":9,"whistletime":0,"hungrytime":1001,"ogoal":[-1,-1],"abuse":0,"revivals":0,"mhpmax_penalty":0,"killed_by_u":0}
 hero x=11 moves=2 ident=66 ux0=10 uy0=5 uinwater=1 track={"cnt":1,"pnt":1,"sq":[[11,5]]} mh=300 mhmax=300 mtimedone=899 hero_seq=17
 vitals 40 born=1 died=0 flags=0
@@ -178,41 +178,41 @@ rng rn2(5)=1 @collect_coords teleport.c:700
 rng rn2(4)=3 @collect_coords teleport.c:700
 rng rn2(3)=0 @collect_coords teleport.c:700
 rng rn2(2)=0 @collect_coords teleport.c:700
-rng rnd(2)=1 @next_ident mkobj.c:521
+rng rnd(2)=1 @next_ident mkobj.c:528
 rng d(4,8)=15 @newmonhp makemon.c:1042
 rng rn2(2)=0 @makemon makemon.c:1279
-rng rn2(3)=1 @set_apparxy monmove.c:2250
-rng rn2(3)=2 @set_apparxy monmove.c:2251
-rng rn2(3)=1 @set_apparxy monmove.c:2250
-rng rn2(3)=2 @set_apparxy monmove.c:2251
-rng rn2(3)=0 @set_apparxy monmove.c:2250
-rng rn2(3)=2 @set_apparxy monmove.c:2251
-rng rn2(3)=1 @set_apparxy monmove.c:2250
-rng rn2(3)=0 @set_apparxy monmove.c:2251
-rng rn2(3)=1 @set_apparxy monmove.c:2250
-rng rn2(3)=2 @set_apparxy monmove.c:2251
-rng rn2(3)=1 @set_apparxy monmove.c:2250
-rng rn2(3)=0 @set_apparxy monmove.c:2251
-rng rn2(3)=0 @set_apparxy monmove.c:2250
-rng rn2(3)=0 @set_apparxy monmove.c:2251
-rng rn2(3)=2 @set_apparxy monmove.c:2250
-rng rn2(3)=0 @set_apparxy monmove.c:2251
-rng rn2(3)=0 @set_apparxy monmove.c:2250
-rng rn2(3)=2 @set_apparxy monmove.c:2251
-rng rn2(3)=0 @set_apparxy monmove.c:2250
-rng rn2(3)=2 @set_apparxy monmove.c:2251
-rng rn2(3)=0 @set_apparxy monmove.c:2250
-rng rn2(3)=0 @set_apparxy monmove.c:2251
-rng rn2(3)=1 @set_apparxy monmove.c:2250
-rng rn2(3)=0 @set_apparxy monmove.c:2251
-rng rn2(3)=1 @set_apparxy monmove.c:2250
-rng rn2(3)=2 @set_apparxy monmove.c:2251
-rng rn2(3)=2 @set_apparxy monmove.c:2250
-rng rn2(3)=1 @set_apparxy monmove.c:2251
-rng rn2(3)=2 @set_apparxy monmove.c:2250
-rng rn2(3)=0 @set_apparxy monmove.c:2251
-rng rn2(3)=1 @set_apparxy monmove.c:2250
-rng rn2(3)=1 @set_apparxy monmove.c:2251
+rng rn2(3)=1 @set_apparxy monmove.c:2253
+rng rn2(3)=2 @set_apparxy monmove.c:2254
+rng rn2(3)=1 @set_apparxy monmove.c:2253
+rng rn2(3)=2 @set_apparxy monmove.c:2254
+rng rn2(3)=0 @set_apparxy monmove.c:2253
+rng rn2(3)=2 @set_apparxy monmove.c:2254
+rng rn2(3)=1 @set_apparxy monmove.c:2253
+rng rn2(3)=0 @set_apparxy monmove.c:2254
+rng rn2(3)=1 @set_apparxy monmove.c:2253
+rng rn2(3)=2 @set_apparxy monmove.c:2254
+rng rn2(3)=1 @set_apparxy monmove.c:2253
+rng rn2(3)=0 @set_apparxy monmove.c:2254
+rng rn2(3)=0 @set_apparxy monmove.c:2253
+rng rn2(3)=0 @set_apparxy monmove.c:2254
+rng rn2(3)=2 @set_apparxy monmove.c:2253
+rng rn2(3)=0 @set_apparxy monmove.c:2254
+rng rn2(3)=0 @set_apparxy monmove.c:2253
+rng rn2(3)=2 @set_apparxy monmove.c:2254
+rng rn2(3)=0 @set_apparxy monmove.c:2253
+rng rn2(3)=2 @set_apparxy monmove.c:2254
+rng rn2(3)=0 @set_apparxy monmove.c:2253
+rng rn2(3)=0 @set_apparxy monmove.c:2254
+rng rn2(3)=1 @set_apparxy monmove.c:2253
+rng rn2(3)=0 @set_apparxy monmove.c:2254
+rng rn2(3)=1 @set_apparxy monmove.c:2253
+rng rn2(3)=2 @set_apparxy monmove.c:2254
+rng rn2(3)=2 @set_apparxy monmove.c:2253
+rng rn2(3)=1 @set_apparxy monmove.c:2254
+rng rn2(3)=2 @set_apparxy monmove.c:2253
+rng rn2(3)=0 @set_apparxy monmove.c:2254
+rng rn2(3)=1 @set_apparxy monmove.c:2253
+rng rn2(3)=1 @set_apparxy monmove.c:2254
 msg You multiply!
 mon 66 mnum=40 species=40 cham=-1 x=12 y=4 mux=11 muy=5 mhp=150 mhpmax=150 m_lev=5 movement=0 mtame=5 mpeaceful=1 malign=9 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] mcloned=1 mgivenname="wizard" mcorpsenm=-1 edog={"droptime":0,"dropdist":10000,"apport":9,"whistletime":0,"hungrytime":1002,"ogoal":[-1,-1],"abuse":0,"revivals":0,"mhpmax_penalty":0,"killed_by_u":0}
 hero ident=67 mh=150 mhmax=150

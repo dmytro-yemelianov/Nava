@@ -247,9 +247,17 @@ It is a frontend card and holds up neither M6c nor M7. Released with v0.13.0. Le
 
 **Exit criteria.** [flow-ui.md](parity/flow-ui.md) sections D and F are ✅.
 
+### M8d — NetHack 5.0.1 · v0.20.0 (owner, 2026-12-28)
+
+**Goal.** The port follows NetHack 5.0.1 instead of 5.0.0 with 30 of its later fixes. Nothing else changes in the release.
+
+**Scope:** the C functions, tables, texts and level files that 5.0.1 changed, ported; the scenes of the oracle recorded again; the goldens and the handbook's data made again. Games saved by an earlier version are not supported.
+
+**Exit criteria.** The [plan](superpowers/plans/2026-12-28-m8d-nh501.md)'s cards and reviews are done.
+
 ## What 1.0 still needs
 
-M8 ends with v0.19.0. What stands between it and 1.0 is below; the findings are in [findings.md](findings.md).
+M8 ended with v0.19.0, and v0.20.0 moved the port to NetHack 5.0.1. What stands between it and 1.0 is below; the findings are in [findings.md](findings.md).
 
 **Known differences from C, to be ported or decided:**
 
@@ -269,6 +277,8 @@ M8 ends with v0.19.0. What stands between it and 1.0 is below; the findings are 
 **Not ported, decided (owner, 2026-12-26):** sounds; the status line's drawing and highlights; the terminal's own drawing, `^R` and the mouse's menu; shell, suspend, bug report, mail and the livelog file; C's developer and debug commands; the other menu styles; the score line that C's build leaves out; `reseed_random`; bones in the debug mode.
 
 ### M9 — Shape of the engine and its data · after 1.0 (owner, 2026-12-26)
+
+The measurements come first, right after v0.20.0 and before 1.0 (owner, 2026-12-28): the speed of a turn, the build, the tests, the largest modules, the repeats, the numbers written in code. They change no code of the game. The plan of M9 is written after 1.0, from them.
 
 **Goal.** The engine is easier to read, change and extend, and plays exactly as before. Not planned yet; nothing of it starts before M8 is released.
 

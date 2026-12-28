@@ -78,13 +78,13 @@ ask What do you want to put on? [a or ?*]
 cmd yn a
 msg a - a cursed amulet of strangulation (being worn).
 msg It constricts your throat!
-rng rn2(70)=37 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(85)=12 @moveloop_core allmain.c:360
-rng rn2(70)=68 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=37 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(85)=12 @moveloop_core allmain.c:376
+rng rn2(70)=68 @maybe_generate_rnd_mon allmain.c:175
 rng rn2(50)=46 @choke_dialogue timeout.c:300
 msg You find it hard to breathe.
-rng rn2(85)=51 @moveloop_core allmain.c:360
-rng rn2(31)=11 @moveloop_core allmain.c:415
+rng rn2(85)=51 @moveloop_core allmain.c:376
+rng rn2(31)=11 @moveloop_core allmain.c:431
 hero moves=3 umovement=15 props=[[1,0,0,268435456],[2,0,0,83886080],[19,65536,0,4],[29,0,0,268435456],[36,0,0,268435456],[49,0,0,268435456]] track={"cnt":2,"pnt":2,"sq":[[10,5],[10,5]]} mtimedone=898 hero_seq=25 pack=[{"o_id":50,"otyp":203,"quan":1,"spe":0,"corpsenm":-1,"owt":20,"cursed":1,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":65536,"invlet":97}]
 cmd key #
 cmd ext monster

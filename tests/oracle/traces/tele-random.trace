@@ -24,6 +24,7 @@
 # debug_flags: mongen=off hunger=off
 # seed: 2816048291
 # now: 1797163200
+# script-hash: 6caa8bd4c139b138
 # end-St: 18/01
 # end-Dx: 18
 # end-Co: 16
@@ -65,6 +66,7 @@ level row 18 typ=20{71}2P20{8} flags=0O{3}0800{68}080O{7} bits=000002{77}00 seen
 level row 19 typ=20{80} flags=0O{3}08{70}0O{7} bits=000002{77}00 seenv=00{80} roomno=00{80}
 level row 20 typ=20{80} flags=0O{80} bits=000002{77}00 seenv=00{80} roomno=00{80}
 level doors n=0
+level dest updest=[10,5,10,5,-1,-1,-1,-1] dndest=[10,5,10,5,-1,-1,-1,-1]
 level floor 92 89 87 84 82 81 80 78 77 76 74 70 68 66 61
 level regions n=0 list=[]
 level timers n=0 list=[]
@@ -123,12 +125,12 @@ rng rn2(21)=7 @safe_teleds teleport.c:738
 rng rnd(79)=24 @safe_teleds teleport.c:737
 rng rn2(21)=11 @safe_teleds teleport.c:738
 msg You materialize in a different location!
-rng rn2(70)=48 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(94)=85 @moveloop_core allmain.c:360
+rng rn2(70)=48 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(94)=85 @moveloop_core allmain.c:376
 hero x=24 y=11 moves=2 ux0=10 uy0=5 track={"cnt":1,"pnt":1,"sq":[[24,11]]} pack=[{"o_id":94,"otyp":333,"quan":1,"spe":0,"corpsenm":-1,"owt":5,"known":1,"age":1,"invlet":97}]
 cmd key s
-rng rn2(70)=56 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(94)=74 @moveloop_core allmain.c:360
+rng rn2(70)=56 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(94)=74 @moveloop_core allmain.c:376
 hero moves=3 track={"cnt":2,"pnt":2,"sq":[[24,11],[24,11]]}
 cmd key r
 ask What do you want to read? [a or ?*]
@@ -140,10 +142,10 @@ rng rn2(21)=12 @safe_teleds teleport.c:738
 rng rnd(79)=22 @safe_teleds teleport.c:737
 rng rn2(21)=10 @safe_teleds teleport.c:738
 msg You materialize in a different location!
-rng rn2(70)=64 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(94)=39 @moveloop_core allmain.c:360
+rng rn2(70)=64 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(94)=39 @moveloop_core allmain.c:376
 hero x=22 y=10 moves=4 ux0=24 uy0=11 track={"cnt":3,"pnt":3,"sq":[[24,11],[24,11],[22,10]]} pack=[]
 cmd key s
-rng rn2(70)=66 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(94)=27 @moveloop_core allmain.c:360
+rng rn2(70)=66 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(94)=27 @moveloop_core allmain.c:376
 hero moves=5 track={"cnt":4,"pnt":4,"sq":[[24,11],[24,11],[22,10],[22,10]]}

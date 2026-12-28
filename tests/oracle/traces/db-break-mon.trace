@@ -24,6 +24,7 @@
 # debug_flags: mongen=on hunger=off
 # seed: 697970747
 # now: 1797163200
+# script-hash: abdc419652f3d524
 # end-St: 18
 # end-Dx: 10
 # end-Co: 18
@@ -70,7 +71,7 @@ level stair 9,3 up=1 ladder=0 to=7,5 traversed=0
 level floor
 level regions n=0 list=[]
 level timers n=0 list=[]
-mon 74 mnum=12 species=12 cham=-1 x=11 y=5 mux=0 muy=0 mhp=4 mhpmax=4 m_lev=0 movement=0 mtame=0 mpeaceful=0 malign=0 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] msleeping=1 meverseen=1
+mon 74 mnum=12 species=12 cham=-1 x=11 y=5 mux=0 muy=0 mhp=2 mhpmax=2 m_lev=0 movement=0 mtame=0 mpeaceful=0 malign=0 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] msleeping=1 meverseen=1
 hero x=9 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=18 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=76 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=0 ux0=75 uy0=16 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=2 uenmax=2 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 multi=0 mon_moving=0 int=9 wis=9 dex=10 con=18 cha=11 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[2,0,0,352321536]] track={"cnt":0,"pnt":0,"sq":[]} pack=[{"o_id":73,"otyp":417,"quan":1,"spe":6,"corpsenm":-1,"owt":7,"age":1,"invlet":97}]
 vitals 12 born=1 died=0 flags=0
 cmd key z
@@ -78,29 +79,62 @@ ask What do you want to zap? [a or ?*]
 cmd yn a
 ask In what direction?
 cmd yn l
-rng rn2(19)=2 @exercise attrib.c:509
-rng rn2(8)=4 @weffects zap.c:3449
+rng rn2(19)=13 @exercise attrib.c:509
+rng rn2(8)=7 @weffects zap.c:3485
 msg The drawbridge collapses into the moat!
 msg The jackal wakes up.
-rng rn2(6)=1 @destroy_drawbridge dbridge.c:949
-rng rn2(2)=0 @destroy_drawbridge dbridge.c:953
-rng rn2(2)=1 @destroy_drawbridge dbridge.c:953
-rng rnd(2)=1 @next_ident mkobj.c:521
-rng rn2(8)=7 @scatter explode.c:847
+rng rn2(6)=4 @destroy_drawbridge dbridge.c:961
+rng rn2(2)=1 @destroy_drawbridge dbridge.c:965
+rng rn2(2)=0 @destroy_drawbridge dbridge.c:965
+rng rnd(2)=2 @next_ident mkobj.c:528
+rng rn2(8)=2 @scatter explode.c:847
 rng rnd(1)=1 @scatter explode.c:853
-rng rn2(20)=4 @water_damage trap.c:4774
-rng rnd(8)=4 @e_missed dbridge.c:524
-msg The jackal is hit by a huge chunk of metal!
-msg You kill the jackal!
-rng rn2(19)=18 @exercise attrib.c:509
-rng rn2(70)=63 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(70)=20 @moveloop_core allmain.c:360
-sq 11 5 typ=17 flags=0
-sq 11 6 pile=[{"o_id":76,"otyp":478,"quan":1,"spe":0,"corpsenm":-1,"owt":120,"known":1,"dknown":1,"age":1}]
+rng rn2(20)=11 @water_damage trap.c:4792
+rng rn2(2)=1 @destroy_drawbridge dbridge.c:965
+rng rn2(2)=1 @destroy_drawbridge dbridge.c:965
+rng rnd(2)=1 @next_ident mkobj.c:528
+rng rn2(8)=1 @scatter explode.c:847
+rng rnd(1)=1 @scatter explode.c:853
+rng rn2(2)=1 @destroy_drawbridge dbridge.c:965
+rng rn2(2)=0 @destroy_drawbridge dbridge.c:965
+rng rnd(2)=2 @next_ident mkobj.c:528
+rng rn2(8)=0 @scatter explode.c:847
+rng rnd(1)=1 @scatter explode.c:853
+rng rn2(2)=0 @destroy_drawbridge dbridge.c:965
+rng rn2(2)=0 @destroy_drawbridge dbridge.c:965
+rng rnd(2)=2 @next_ident mkobj.c:528
+rng rn2(8)=6 @scatter explode.c:847
+rng rnd(1)=1 @scatter explode.c:853
+rng rnd(8)=2 @e_missed dbridge.c:524
+msg You drown the jackal.
+rng rn2(6)=4 @xkilled mon.c:3605
+rng rn2(2)=0 @corpse_chance mon.c:3264
+rng rnd(2)=1 @next_ident mkobj.c:528
+rng rn2(3)=0 @rndmonst_adj makemon.c:1719
+rng rn2(4)=1 @rndmonst_adj makemon.c:1719
+rng rn2(5)=1 @rndmonst_adj makemon.c:1719
+rng rn2(7)=4 @rndmonst_adj makemon.c:1719
+rng rn2(8)=7 @rndmonst_adj makemon.c:1719
+rng rn2(11)=3 @rndmonst_adj makemon.c:1719
+rng rn2(15)=10 @rndmonst_adj makemon.c:1719
+rng rn2(16)=1 @rndmonst_adj makemon.c:1719
+rng rn2(21)=5 @rndmonst_adj makemon.c:1719
+rng rn2(2)=1 @mandatory_initializations mkobj.c:1210
+rng rnz(10)=10 @start_corpse_timeout mkobj.c:1427
+rng rn2(19)=14 @exercise attrib.c:509
+rng rn2(100)=63 @obj_resists zap.c:1492
+rng rn2(70)=17 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(70)=56 @moveloop_core allmain.c:376
+sq 10 4 pile=[{"o_id":78,"otyp":478,"quan":1,"spe":0,"corpsenm":-1,"owt":120,"known":1,"dknown":1,"age":1}]
+sq 11 4 pile=[{"o_id":76,"otyp":478,"quan":1,"spe":0,"corpsenm":-1,"owt":120,"oeroded":1,"known":1,"dknown":1,"age":1}]
+sq 10 5 pile=[{"o_id":79,"otyp":478,"quan":1,"spe":0,"corpsenm":-1,"owt":120,"known":1,"dknown":1,"age":1}]
+sq 11 5 typ=17 flags=0 pile=[{"o_id":83,"otyp":265,"quan":1,"spe":2,"corpsenm":12,"owt":300,"known":1,"age":1,"timed":1,"timers":[[1,251]]}]
+sq 12 5 pile=[{"o_id":81,"otyp":478,"quan":1,"spe":0,"corpsenm":-1,"owt":120,"known":1,"dknown":1,"age":1}]
+level timers n=1 list=[{"kind":3,"func":1,"when":251,"o_id":83}]
 mongone 74
-hero moves=2 ident=77 uexp=1 track={"cnt":1,"pnt":1,"sq":[[9,5]]} pack=[{"o_id":73,"otyp":417,"quan":1,"spe":5,"corpsenm":-1,"owt":7,"dknown":1,"age":1,"invlet":97}]
+hero moves=2 ident=84 uexp=1 track={"cnt":1,"pnt":1,"sq":[[9,5]]} pack=[{"o_id":73,"otyp":417,"quan":1,"spe":5,"corpsenm":-1,"owt":7,"dknown":1,"age":1,"invlet":97}]
 vitals 12 born=1 died=1 flags=0
 cmd key s
-rng rn2(70)=49 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(70)=38 @moveloop_core allmain.c:360
+rng rn2(70)=17 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(70)=44 @moveloop_core allmain.c:376
 hero moves=3 track={"cnt":2,"pnt":2,"sq":[[9,5],[9,5]]}

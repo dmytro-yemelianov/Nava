@@ -81,6 +81,10 @@ menu Tip a chest
 menu Rest one turn
 menu Search around you
 menu Look at what is here
+menu Pray here
+menu Engrave here
+menu View attributes
+menu Access memories
 ask What do you want to do?
 sq 10 5 pile=[{"o_id":48,"otyp":215,"quan":1,"spe":0,"corpsenm":-1,"owt":632,"known":1,"dknown":1,"age":1,"contents":[{"o_id":57,"otyp":285,"quan":1,"spe":1,"corpsenm":-1,"owt":5,"known":1,"age":1},{"o_id":55,"otyp":307,"quan":1,"spe":0,"corpsenm":0,"owt":20,"known":1,"age":1},{"o_id":53,"otyp":438,"quan":36,"spe":0,"corpsenm":-1,"owt":1,"known":1,"age":1},{"o_id":51,"otyp":467,"quan":1,"spe":0,"corpsenm":0,"owt":1,"known":1,"age":1},{"o_id":49,"otyp":332,"quan":1,"spe":0,"corpsenm":-1,"owt":5,"known":1,"age":1}]}]
 cmd key \e

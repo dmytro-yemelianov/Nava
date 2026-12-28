@@ -79,28 +79,28 @@ cmd key l
 msg You have a little trouble lifting b - a plate mail.
 msg You have trouble lifting c - a plate mail.
 msg You rebalance your load.  Movement is difficult.
-rng rn2(70)=5 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=55 @moveloop_core allmain.c:360
-rng rn2(70)=34 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=48 @moveloop_core allmain.c:360
+rng rn2(70)=5 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=55 @moveloop_core allmain.c:376
+rng rn2(70)=34 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=48 @moveloop_core allmain.c:376
 sq 11 5 pile=[]
 hero x=11 moves=3 ux0=10 uy0=5 track={"cnt":2,"pnt":2,"sq":[[11,5],[11,5]]} pack=[{"o_id":53,"otyp":474,"quan":90,"spe":0,"corpsenm":0,"owt":900,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":97},{"o_id":57,"otyp":121,"quan":1,"spe":0,"corpsenm":-1,"owt":450,"dknown":1,"age":1,"invlet":98},{"o_id":55,"otyp":121,"quan":1,"spe":0,"corpsenm":-1,"owt":450,"dknown":1,"age":1,"invlet":99}]
 cmd key l
 msg You have much trouble lifting d - a plate mail.
 msg You have extreme difficulty lifting e - a plate mail.
 msg You can barely move a handspan with this load!
-rng rn2(70)=2 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=30 @moveloop_core allmain.c:360
-rng rn2(70)=34 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=69 @moveloop_core allmain.c:360
-rng rn2(70)=19 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=73 @moveloop_core allmain.c:360
-rng rn2(70)=68 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=4 @moveloop_core allmain.c:360
-rng rn2(70)=24 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=24 @moveloop_core allmain.c:360
-rng rn2(70)=45 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=60 @moveloop_core allmain.c:360
-rng rn2(31)=5 @moveloop_core allmain.c:415
+rng rn2(70)=2 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=30 @moveloop_core allmain.c:376
+rng rn2(70)=34 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=69 @moveloop_core allmain.c:376
+rng rn2(70)=19 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=73 @moveloop_core allmain.c:376
+rng rn2(70)=68 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=4 @moveloop_core allmain.c:376
+rng rn2(70)=24 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=24 @moveloop_core allmain.c:376
+rng rn2(70)=45 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=60 @moveloop_core allmain.c:376
+rng rn2(31)=5 @moveloop_core allmain.c:431
 sq 12 5 pile=[]
 hero x=12 moves=9 ux0=11 track={"cnt":8,"pnt":8,"sq":[[11,5],[11,5],[12,5],[12,5],[12,5],[12,5],[12,5],[12,5]]} pack=[{"o_id":53,"otyp":474,"quan":90,"spe":0,"corpsenm":0,"owt":900,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":97},{"o_id":57,"otyp":121,"quan":1,"spe":0,"corpsenm":-1,"owt":450,"dknown":1,"age":1,"invlet":98},{"o_id":55,"otyp":121,"quan":1,"spe":0,"corpsenm":-1,"owt":450,"dknown":1,"age":1,"invlet":99},{"o_id":60,"otyp":121,"quan":1,"spe":0,"corpsenm":-1,"owt":450,"dknown":1,"age":1,"invlet":100},{"o_id":58,"otyp":121,"quan":1,"spe":-2,"corpsenm":-1,"owt":450,"dknown":1,"age":1,"invlet":101}]

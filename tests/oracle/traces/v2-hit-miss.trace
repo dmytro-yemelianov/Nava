@@ -31,12 +31,12 @@
 # end-In: 9
 # end-Wi: 8
 # end-Ch: 9
-# end-hp: 880
+# end-hp: 900
 # end-hpmax: 900
 # end-pw: 500
 # end-pwmax: 500
 # end-xl: 1
-# end-exp: 0
+# end-exp: 7
 # end-dlvl: 1
 # end-nutrition: 900
 # end-moves: 11
@@ -71,155 +71,116 @@ level stair 70,18 up=1 ladder=0 to=7,5 traversed=0
 level floor
 level regions n=0 list=[]
 level timers n=0 list=[]
-mon 66 mnum=44 species=44 cham=-1 x=11 y=5 mux=0 muy=0 mhp=7 mhpmax=7 m_lev=1 movement=0 mtame=0 mpeaceful=0 malign=4 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] meverseen=1 misc_worn_check=15 minvent=[{"o_id":76,"otyp":126,"quan":1,"spe":0,"corpsenm":-1,"owt":150,"blessed":1,"dknown":1,"age":1,"owornmask":1},{"o_id":75,"otyp":91,"quan":1,"spe":0,"corpsenm":-1,"owt":40,"dknown":1,"age":1,"owornmask":4},{"o_id":73,"otyp":157,"quan":1,"spe":0,"corpsenm":-1,"owt":100,"dknown":1,"age":1,"owornmask":8},{"o_id":71,"otyp":44,"quan":1,"spe":0,"corpsenm":-1,"owt":60,"age":1},{"o_id":69,"otyp":49,"quan":1,"spe":0,"corpsenm":-1,"owt":30,"age":1},{"o_id":67,"otyp":141,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"dknown":1,"age":1,"owornmask":2}]
-hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=21 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=77 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=0 ux0=42 uy0=12 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=500 uenmax=500 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 multi=0 mon_moving=0 int=9 wis=8 dex=12 con=16 cha=9 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[2,0,0,352321536],[23,0,0,100]] track={"cnt":0,"pnt":0,"sq":[]} pack=[]
+mon 66 mnum=44 species=44 cham=-1 x=11 y=5 mux=0 muy=0 mhp=6 mhpmax=6 m_lev=1 movement=0 mtame=0 mpeaceful=0 malign=4 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] meverseen=1 minvent=[{"o_id":67,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"age":1}]
+hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=21 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=69 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=0 ux0=42 uy0=12 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=500 uenmax=500 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 multi=0 mon_moving=0 int=9 wis=8 dex=12 con=16 cha=9 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[2,0,0,352321536],[23,0,0,100]] track={"cnt":0,"pnt":0,"sq":[]} pack=[]
 vitals 44 born=1 died=0 flags=0
 cmd key F
 cmd key l
-rng rn2(19)=5 @exercise attrib.c:509
-rng rnd(20)=17 @hitum uhitm.c:780
-word rndmonnam "giant bat" code=- @ x_monnam(do_name.c:952)
+rng rn2(19)=18 @exercise attrib.c:509
+rng rnd(20)=20 @hitum uhitm.c:780
+word rndmonnam "giant bat" code=- @ x_monnam(do_name.c:961)
 msg You miss the giant bat.
-rng rn2(3)=2 @passive uhitm.c:6019
-rng rn2(12)=8 @mcalcmove mon.c:1164
-rng rn2(70)=24 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=12 @moveloop_core allmain.c:360
+rng rn2(3)=2 @passive uhitm.c:6036
+rng rn2(12)=4 @mcalcmove mon.c:1164
+rng rn2(70)=15 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=10 @moveloop_core allmain.c:376
+mon 66 movement=12
 hero moves=2 ux0=10 uy0=5 props=[[2,0,0,352321536],[23,0,0,99]] track={"cnt":1,"pnt":1,"sq":[[10,5]]}
 cmd key F
 cmd key l
-rng rn2(19)=0 @exercise attrib.c:509
-rng rnd(20)=15 @hitum uhitm.c:780
-word rndmonnam "master mind flayer" code=- @ x_monnam(do_name.c:952)
-msg You miss the master mind flayer.
-rng rn2(3)=2 @passive uhitm.c:6019
-rng rn2(12)=6 @mcalcmove mon.c:1164
-rng rn2(70)=61 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=53 @moveloop_core allmain.c:360
+rng rn2(19)=3 @exercise attrib.c:509
+rng rnd(20)=9 @hitum uhitm.c:780
+rng rn2(19)=15 @exercise attrib.c:509
+rng rnd(2)=1 @hmon_hitmon_barehands uhitm.c:847
+rng rnd(100)=37 @hmon_hitmon_stagger uhitm.c:1585
+word rndmonnam "master mind flayer" code=- @ x_monnam(do_name.c:961)
+msg You hit the master mind flayer.
+rng rn2(25)=7 @known_hitum uhitm.c:625
+rng rn2(3)=0 @passive uhitm.c:6036
+rng rn2(5)=2 @distfleeck monmove.c:539
+word rndmonnam "large dog" code=- @ x_monnam(do_name.c:961)
+msg The large dog wields a dagger!
+rng rn2(12)=10 @mcalcmove mon.c:1164
+rng rn2(70)=10 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=10 @moveloop_core allmain.c:376
+mon 66 mux=10 muy=5 mhp=2 movement=0 weapon_check=1 mw=67 minvent=[{"o_id":67,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"age":1,"owornmask":256}]
 hero moves=3 props=[[2,0,0,352321536],[23,0,0,98]] track={"cnt":2,"pnt":2,"sq":[[10,5],[10,5]]}
 cmd key F
 cmd key l
-rng rn2(19)=6 @exercise attrib.c:509
-rng rnd(20)=17 @hitum uhitm.c:780
-word rndmonnam "brawny mold" code=- @ x_monnam(do_name.c:952)
-msg You miss the brawny mold.
-rng rn2(3)=0 @passive uhitm.c:6019
-rng rn2(12)=10 @mcalcmove mon.c:1164
-rng rn2(70)=27 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=50 @moveloop_core allmain.c:360
-hero moves=4 props=[[2,0,0,352321536],[23,0,0,97]] track={"cnt":3,"pnt":3,"sq":[[10,5],[10,5],[10,5]]}
+rng rn2(19)=16 @exercise attrib.c:509
+rng rnd(20)=12 @hitum uhitm.c:780
+rng rn2(19)=17 @exercise attrib.c:509
+rng rnd(2)=2 @hmon_hitmon_barehands uhitm.c:847
+rng rnd(100)=62 @hmon_hitmon_stagger uhitm.c:1585
+word rndmonnam "dhole" code=- @ x_monnam(do_name.c:961)
+msg You kill the dhole!
+rng rn2(6)=0 @xkilled mon.c:3605
+rng rnd(100)=59 @mkobj_otyp_from_oclass mkobj.c:279
+rng rnd(1000)=738 @mkobj_otyp_from_oclass mkobj.c:288
+rng rnd(2)=1 @next_ident mkobj.c:528
+rng rn2(4)=1 @blessorcurse mkobj.c:1879
+rng rn2(2)=0 @corpse_chance mon.c:3264
+rng rnd(2)=1 @next_ident mkobj.c:528
+rng rn2(3)=2 @rndmonst_adj makemon.c:1719
+rng rn2(4)=0 @rndmonst_adj makemon.c:1719
+rng rn2(5)=3 @rndmonst_adj makemon.c:1719
+rng rn2(7)=3 @rndmonst_adj makemon.c:1719
+rng rn2(8)=6 @rndmonst_adj makemon.c:1719
+rng rn2(11)=7 @rndmonst_adj makemon.c:1719
+rng rn2(15)=3 @rndmonst_adj makemon.c:1719
+rng rn2(16)=3 @rndmonst_adj makemon.c:1719
+rng rn2(21)=17 @rndmonst_adj makemon.c:1719
+rng rnz(10)=2 @start_corpse_timeout mkobj.c:1427
+rng rn2(70)=27 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=50 @moveloop_core allmain.c:376
+sq 11 5 pile=[{"o_id":70,"otyp":265,"quan":1,"spe":2,"corpsenm":44,"owt":900,"known":1,"age":3,"timed":1,"timers":[[1,245]]},{"o_id":69,"otyp":314,"quan":1,"spe":0,"corpsenm":0,"owt":20,"known":1,"age":3},{"o_id":67,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"age":1}]
+level timers n=1 list=[{"kind":3,"func":1,"when":245,"o_id":70}]
+mongone 66
+hero alignrecord=4 moves=4 ident=71 uexp=7 props=[[2,0,0,352321536],[23,0,0,97]] track={"cnt":3,"pnt":3,"sq":[[10,5],[10,5],[10,5]]}
+vitals 44 born=1 died=1 flags=0
 cmd key F
 cmd key l
-rng rn2(19)=11 @exercise attrib.c:509
-rng rnd(20)=12 @hitum uhitm.c:780
-word rndmonnam "wood nymph" code=- @ x_monnam(do_name.c:952)
-msg You miss the wood nymph.
-rng rn2(3)=2 @passive uhitm.c:6019
-rng rn2(12)=10 @mcalcmove mon.c:1164
-rng rn2(70)=30 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(2)=0 @exercise attrib.c:509
-rng rn2(76)=64 @moveloop_core allmain.c:360
+msg You attack thin air.
+rng rn2(70)=6 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(2)=1 @exercise attrib.c:509
+rng rn2(76)=24 @moveloop_core allmain.c:376
 hero moves=5 props=[[2,0,0,352321536],[23,0,0,96]] track={"cnt":4,"pnt":4,"sq":[[10,5],[10,5],[10,5],[10,5]]}
 cmd key F
 cmd key l
-rng rn2(19)=10 @exercise attrib.c:509
-rng rnd(20)=6 @hitum uhitm.c:780
-word rndmonnam "plains centaur" code=- @ x_monnam(do_name.c:952)
-msg You miss the plains centaur.
-rng rn2(3)=0 @passive uhitm.c:6019
-rng rn2(12)=9 @mcalcmove mon.c:1164
-rng rn2(70)=63 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=21 @moveloop_core allmain.c:360
-rng rn2(31)=20 @moveloop_core allmain.c:415
+msg You attack thin air.
+rng rn2(70)=48 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=22 @moveloop_core allmain.c:376
+rng rn2(31)=20 @moveloop_core allmain.c:431
 hero moves=6 props=[[2,0,0,352321536],[23,0,0,95]] track={"cnt":5,"pnt":5,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5]]}
 cmd key F
 cmd key l
-rng rn2(19)=1 @exercise attrib.c:509
-rng rnd(20)=14 @hitum uhitm.c:780
-word rndmonnam "sewer rat" code=- @ x_monnam(do_name.c:952)
-msg You miss the sewer rat.
-rng rn2(3)=0 @passive uhitm.c:6019
-rng rn2(12)=0 @mcalcmove mon.c:1164
-rng rn2(70)=58 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=24 @moveloop_core allmain.c:360
-mon 66 movement=12
+msg You attack thin air.
+rng rn2(70)=50 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=67 @moveloop_core allmain.c:376
 hero moves=7 props=[[2,0,0,352321536],[23,0,0,94]] track={"cnt":6,"pnt":6,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
 cmd key F
 cmd key l
-rng rn2(19)=10 @exercise attrib.c:509
-rng rnd(20)=8 @hitum uhitm.c:780
-word rndmonnam "gray unicorn" code=- @ x_monnam(do_name.c:952)
-msg You miss the gray unicorn.
-rng rn2(3)=2 @passive uhitm.c:6019
-rng rn2(5)=0 @distfleeck monmove.c:538
-word rndmonnam "genetic engineer" code=- @ x_monnam(do_name.c:952)
-msg The genetic engineer wields a broad short sword!
-rng rn2(12)=6 @mcalcmove mon.c:1164
-rng rn2(70)=26 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=14 @moveloop_core allmain.c:360
-mon 66 mux=10 muy=5 movement=0 weapon_check=1 mw=69 minvent=[{"o_id":76,"otyp":126,"quan":1,"spe":0,"corpsenm":-1,"owt":150,"blessed":1,"dknown":1,"age":1,"owornmask":1},{"o_id":75,"otyp":91,"quan":1,"spe":0,"corpsenm":-1,"owt":40,"dknown":1,"age":1,"owornmask":4},{"o_id":73,"otyp":157,"quan":1,"spe":0,"corpsenm":-1,"owt":100,"dknown":1,"age":1,"owornmask":8},{"o_id":71,"otyp":44,"quan":1,"spe":0,"corpsenm":-1,"owt":60,"age":1},{"o_id":69,"otyp":49,"quan":1,"spe":0,"corpsenm":-1,"owt":30,"age":1,"owornmask":256},{"o_id":67,"otyp":141,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"dknown":1,"age":1,"owornmask":2}]
+msg You attack thin air.
+rng rn2(70)=55 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=21 @moveloop_core allmain.c:376
 hero moves=8 props=[[2,0,0,352321536],[23,0,0,93]] track={"cnt":7,"pnt":7,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
 cmd key F
 cmd key l
-rng rn2(19)=0 @exercise attrib.c:509
-rng rnd(20)=11 @hitum uhitm.c:780
-word rndmonnam "small mimic" code=- @ x_monnam(do_name.c:952)
-msg You miss the small mimic.
-rng rn2(3)=2 @passive uhitm.c:6019
-rng rn2(12)=4 @mcalcmove mon.c:1164
-rng rn2(70)=48 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=37 @moveloop_core allmain.c:360
-mon 66 movement=12
+msg You attack thin air.
+rng rn2(70)=55 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=39 @moveloop_core allmain.c:376
 hero moves=9 props=[[2,0,0,352321536],[23,0,0,92]] track={"cnt":8,"pnt":8,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
 cmd key F
 cmd key l
-rng rn2(19)=18 @exercise attrib.c:509
-rng rnd(20)=3 @hitum uhitm.c:780
-rng rn2(19)=3 @exercise attrib.c:509
-rng rnd(2)=1 @hmon_hitmon_barehands uhitm.c:847
-rng rnd(100)=59 @hmon_hitmon_stagger uhitm.c:1576
-word rndmonnam "panther" code=- @ x_monnam(do_name.c:952)
-msg You hit the panther.
-rng rn2(25)=9 @known_hitum uhitm.c:625
-rng rn2(3)=1 @passive uhitm.c:6019
-rng rn2(5)=2 @distfleeck monmove.c:538
-word rndmonnam "flying pig" code=- @ x_monnam(do_name.c:952)
-rng rn2(4)=0 @pronoun_gender mondata.c:1200
-msg The flying pig thrusts his broad short sword.
-rng rnd(20)=1 @mattacku mhitu.c:916
-rng d(1,8)=1 @hitmu mhitu.c:1191
-rng rnd(7)=4 @dmgval weapon.c:265
-word rndmonnam "steam vortex" code=- @ x_monnam(do_name.c:952)
-msg The steam vortex hits!
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=3 @mhitm_knockback uhitm.c:5269
-rng rn2(12)=1 @mcalcmove mon.c:1164
-rng rn2(70)=28 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=61 @regen_hp allmain.c:662
-rng rn2(19)=9 @exercise attrib.c:509
-rng rn2(2)=1 @exercise attrib.c:509
-rng rn2(76)=1 @moveloop_core allmain.c:360
-mon 66 mhp=3
-hero hp=895 moves=10 props=[[2,0,0,352321536],[23,0,0,91]] track={"cnt":9,"pnt":9,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+msg You attack thin air.
+rng rn2(70)=67 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(19)=2 @exercise attrib.c:509
+rng rn2(2)=0 @exercise attrib.c:509
+rng rn2(76)=61 @moveloop_core allmain.c:376
+hero moves=10 props=[[2,0,0,352321536],[23,0,0,91]] track={"cnt":9,"pnt":9,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
 cmd key F
 cmd key l
-rng rn2(19)=11 @exercise attrib.c:509
-rng rnd(20)=11 @hitum uhitm.c:780
-word rndmonnam "Semigorgon" code=_ @ x_monnam(do_name.c:952)
-msg You miss the Semigorgon.
-rng rn2(3)=1 @passive uhitm.c:6019
-rng rn2(5)=1 @distfleeck monmove.c:538
-word rndmonnam "grant beetle" code=- @ x_monnam(do_name.c:952)
-rng rn2(4)=3 @pronoun_gender mondata.c:1200
-msg The grant beetle thrusts their broad short sword.
-rng rnd(20)=19 @mattacku mhitu.c:916
-rng d(1,8)=8 @hitmu mhitu.c:1191
-rng rnd(7)=7 @dmgval weapon.c:265
-word rndmonnam "sleazoid" code=- @ x_monnam(do_name.c:952)
-msg The sleazoid hits!
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=3 @mhitm_knockback uhitm.c:5269
-rng rn2(12)=3 @mcalcmove mon.c:1164
-rng rn2(70)=55 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=31 @regen_hp allmain.c:662
-rng rn2(76)=61 @moveloop_core allmain.c:360
-hero hp=880 moves=11 props=[[2,0,0,352321536],[23,0,0,90]] track={"cnt":10,"pnt":10,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+msg You attack thin air.
+rng rn2(70)=17 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=52 @moveloop_core allmain.c:376
+hero moves=11 props=[[2,0,0,352321536],[23,0,0,90]] track={"cnt":10,"pnt":10,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}

@@ -24,6 +24,7 @@
 # debug_flags: mongen=on hunger=off
 # seed: 984294489
 # now: 1797163200
+# script-hash: 9a85c34187f2b459
 # end-St: 16
 # end-Dx: 15
 # end-Co: 18
@@ -44,72 +45,72 @@
 cmd key ^W
 ask For what do you wish?
 cmd line zombifying newt corpse
-rng rn2(1)=0 @rnd_otyp_by_namedesc objnam.c:3522
-rng rnd(2)=2 @next_ident mkobj.c:521
-rng rn2(3)=2 @rndmonst_adj makemon.c:1716
-rng rn2(4)=2 @rndmonst_adj makemon.c:1716
-rng rn2(5)=4 @rndmonst_adj makemon.c:1716
-rng rn2(7)=5 @rndmonst_adj makemon.c:1716
-rng rn2(8)=0 @rndmonst_adj makemon.c:1716
-rng rn2(11)=7 @rndmonst_adj makemon.c:1716
-rng rn2(15)=14 @rndmonst_adj makemon.c:1716
-rng rn2(16)=8 @rndmonst_adj makemon.c:1716
-rng rn2(21)=5 @rndmonst_adj makemon.c:1716
-rng rn2(2)=0 @mksobj mkobj.c:1222
-rng rnz(10)=6 @start_corpse_timeout mkobj.c:1413
-rng rn2(2)=1 @readobjnam objnam.c:5163
-rng rnz(10)=17 @start_corpse_timeout mkobj.c:1413
+rng rn2(1)=0 @rnd_otyp_by_namedesc objnam.c:3583
+rng rnd(2)=2 @next_ident mkobj.c:528
+rng rn2(3)=2 @rndmonst_adj makemon.c:1719
+rng rn2(4)=2 @rndmonst_adj makemon.c:1719
+rng rn2(5)=4 @rndmonst_adj makemon.c:1719
+rng rn2(7)=5 @rndmonst_adj makemon.c:1719
+rng rn2(8)=0 @rndmonst_adj makemon.c:1719
+rng rn2(11)=7 @rndmonst_adj makemon.c:1719
+rng rn2(15)=14 @rndmonst_adj makemon.c:1719
+rng rn2(16)=8 @rndmonst_adj makemon.c:1719
+rng rn2(21)=5 @rndmonst_adj makemon.c:1719
+rng rn2(2)=0 @mandatory_initializations mkobj.c:1210
+rng rnz(10)=6 @start_corpse_timeout mkobj.c:1427
+rng rn2(2)=1 @readobjnam objnam.c:5227
+rng rnz(10)=17 @start_corpse_timeout mkobj.c:1427
 msg e - a newt corpse.
-rng rn2(100)=30 @makewish zap.c:6422
+rng rn2(100)=30 @makewish zap.c:6470
 cmd key #
 cmd ext wizloadlua
 ask Load which lua file?
 cmd line f73-zombify-dump.lua
-rng rn2(3)=1 @nhl_rn2 nhlua.c:930
-rng rn2(2)=1 @nhl_rn2 nhlua.c:930
+rng rn2(3)=1 @nhl_rn2 nhlua.c:925
+rng rn2(2)=1 @nhl_rn2 nhlua.c:925
 probe tmr pack o_id=46 quan=1 corpsenm=322 zombify-mon=0 rot-corpse=258 revive-mon=0 now=1
 probe tmr end
 cmd key 1
 cmd key 5
 msg Count: 15
 cmd key s
-rng rn2(70)=38 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(85)=50 @moveloop_core allmain.c:360
-rng rn2(70)=14 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(85)=37 @moveloop_core allmain.c:360
-rng rn2(70)=34 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(85)=39 @moveloop_core allmain.c:360
-rng rn2(70)=47 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(85)=1 @moveloop_core allmain.c:360
-rng rn2(70)=38 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(85)=65 @moveloop_core allmain.c:360
-rng rn2(70)=31 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(85)=65 @moveloop_core allmain.c:360
-rng rn2(70)=63 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(85)=22 @moveloop_core allmain.c:360
-rng rn2(70)=67 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(85)=10 @moveloop_core allmain.c:360
-rng rn2(70)=68 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=38 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(85)=50 @moveloop_core allmain.c:376
+rng rn2(70)=14 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(85)=37 @moveloop_core allmain.c:376
+rng rn2(70)=34 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(85)=39 @moveloop_core allmain.c:376
+rng rn2(70)=47 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(85)=1 @moveloop_core allmain.c:376
+rng rn2(70)=38 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(85)=65 @moveloop_core allmain.c:376
+rng rn2(70)=31 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(85)=65 @moveloop_core allmain.c:376
+rng rn2(70)=63 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(85)=22 @moveloop_core allmain.c:376
+rng rn2(70)=67 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(85)=10 @moveloop_core allmain.c:376
+rng rn2(70)=68 @maybe_generate_rnd_mon allmain.c:175
 rng rn2(19)=0 @exercise attrib.c:509
-rng rn2(85)=71 @moveloop_core allmain.c:360
-rng rn2(70)=66 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(85)=12 @moveloop_core allmain.c:360
-rng rn2(70)=35 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(85)=66 @moveloop_core allmain.c:360
-rng rn2(31)=26 @moveloop_core allmain.c:415
-rng rn2(70)=24 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(85)=9 @moveloop_core allmain.c:360
-rng rn2(70)=31 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(85)=73 @moveloop_core allmain.c:360
-rng rn2(70)=50 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(85)=21 @moveloop_core allmain.c:360
-rng rn2(70)=9 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(85)=20 @moveloop_core allmain.c:360
+rng rn2(85)=71 @moveloop_core allmain.c:376
+rng rn2(70)=66 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(85)=12 @moveloop_core allmain.c:376
+rng rn2(70)=35 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(85)=66 @moveloop_core allmain.c:376
+rng rn2(31)=26 @moveloop_core allmain.c:431
+rng rn2(70)=24 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(85)=9 @moveloop_core allmain.c:376
+rng rn2(70)=31 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(85)=73 @moveloop_core allmain.c:376
+rng rn2(70)=50 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(85)=21 @moveloop_core allmain.c:376
+rng rn2(70)=9 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(85)=20 @moveloop_core allmain.c:376
 cmd key #
 cmd ext wizloadlua
 ask Load which lua file?
 cmd line f73-zombify-dump.lua
-rng rn2(3)=0 @nhl_rn2 nhlua.c:930
-rng rn2(2)=1 @nhl_rn2 nhlua.c:930
+rng rn2(3)=0 @nhl_rn2 nhlua.c:925
+rng rn2(2)=1 @nhl_rn2 nhlua.c:925
 probe tmr pack o_id=46 quan=1 corpsenm=322 zombify-mon=0 rot-corpse=258 revive-mon=0 now=16
 probe tmr end

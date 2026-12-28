@@ -87,80 +87,80 @@ hero x=21 y=9 dnum=0 dlevel=1 hp=16 hpmax=16 ulevel=1 str=20 luck=0 uluck=0 more
 vitals 271 born=1 died=0 flags=0
 cmd key k
 rng rn2(12)=10 @mcalcmove mon.c:1164
-rng rn2(70)=63 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=63 @maybe_generate_rnd_mon allmain.c:175
 rng rn2(200)=125 @dosounds sounds.c:313
-rng rn2(76)=58 @moveloop_core allmain.c:360
+rng rn2(76)=58 @moveloop_core allmain.c:376
 mon 56 movement=12
 hero y=8 moves=2 ux0=21 uy0=9 props=[[2,0,0,352321536],[23,0,0,99]] track={"cnt":1,"pnt":1,"sq":[[21,8]]}
 cmd key k
-rng rn2(5)=2 @distfleeck monmove.c:538
+rng rn2(5)=2 @distfleeck monmove.c:539
 rng rn2(1)=0 @move_special priest.c:85
 rng rn2(2)=0 @move_special priest.c:85
 rng rn2(3)=1 @move_special priest.c:85
 rng rn2(4)=2 @move_special priest.c:85
 rng rn2(5)=2 @move_special priest.c:85
-rng rn2(5)=1 @distfleeck monmove.c:538
+rng rn2(5)=1 @distfleeck monmove.c:539
 rng rn2(12)=6 @mcalcmove mon.c:1164
-rng rn2(70)=46 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=46 @maybe_generate_rnd_mon allmain.c:175
 rng rn2(200)=2 @dosounds sounds.c:313
-rng rn2(76)=17 @moveloop_core allmain.c:360
+rng rn2(76)=17 @moveloop_core allmain.c:376
 mon 56 x=20 mux=21 muy=7
 hero y=7 moves=3 uy0=8 props=[[2,0,0,352321536],[23,0,0,98]] track={"cnt":2,"pnt":2,"sq":[[21,8],[21,7]]}
 cmd key k
-word rndmonnam "gnome" code=- @ x_monnam(do_name.c:952)
+word rndmonnam "gnome" code=- @ x_monnam(do_name.c:961)
 rng rn2(11)=6 @shkname shknam.c:884
 rng rn2(32)=20 @shkname shknam.c:888
 msg "Velkommen, wizard!  Welcome to Varjag Njarga's delicatessen!"
-rng rn2(5)=2 @distfleeck monmove.c:538
-rng rn2(5)=3 @distfleeck monmove.c:538
+rng rn2(5)=2 @distfleeck monmove.c:539
+rng rn2(5)=3 @distfleeck monmove.c:539
 rng rn2(12)=0 @mcalcmove mon.c:1164
-rng rn2(70)=52 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=52 @maybe_generate_rnd_mon allmain.c:175
 rng rn2(200)=163 @dosounds sounds.c:313
-rng rn2(76)=46 @moveloop_core allmain.c:360
-rng rn2(31)=6 @moveloop_core allmain.c:415
+rng rn2(76)=46 @moveloop_core allmain.c:376
+rng rn2(31)=6 @moveloop_core allmain.c:431
 mon 56 muy=6 movement=24 eshk={"following":0,"shk":[21,5],"shd":[21,6],"shoptype":19,"shoproom":3,"billct":0,"robbed":0,"credit":0,"debit":0,"loan":0,"surcharge":0,"dismiss_kops":0,"shdnum":0,"shdlevel":1,"break_seq":0,"seq_peaceful":0,"visitct":1,"customer":"wizard","shknam":"Djasinga","bill":[]}
 hero y=6 moves=4 uy0=7 ushops=[3] props=[[2,0,0,352321536],[23,0,0,97]] track={"cnt":3,"pnt":3,"sq":[[21,8],[21,7],[21,6]]}
 cmd key s
 msg You already found a monster.  Use 'm' prefix to force another search.
 cmd key s
 cmd key k
-rng rn2(5)=0 @distfleeck monmove.c:538
-rng rn2(5)=1 @distfleeck monmove.c:538
-rng rn2(5)=4 @distfleeck monmove.c:538
-rng rn2(5)=2 @distfleeck monmove.c:538
+rng rn2(5)=0 @distfleeck monmove.c:539
+rng rn2(5)=1 @distfleeck monmove.c:539
+rng rn2(5)=4 @distfleeck monmove.c:539
+rng rn2(5)=2 @distfleeck monmove.c:539
 rng rn2(12)=4 @mcalcmove mon.c:1164
-rng rn2(70)=19 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=19 @maybe_generate_rnd_mon allmain.c:175
 rng rn2(200)=132 @dosounds sounds.c:313
 rng rn2(2)=1 @exercise attrib.c:509
-rng rn2(76)=32 @moveloop_core allmain.c:360
+rng rn2(76)=32 @moveloop_core allmain.c:376
 mon 56 muy=5 movement=12
 hero y=5 moves=5 uy0=6 ushops0=[3] props=[[2,0,0,352321536],[23,0,0,96]] track={"cnt":4,"pnt":4,"sq":[[21,8],[21,7],[21,6],[21,5]]}
 cmd key u
 rng rn2(21)=12 @currency invent.c:1551
 msg You see here a banana (for sale, 12 nanites).
-rng rn2(5)=0 @distfleeck monmove.c:538
-rng rn2(5)=4 @distfleeck monmove.c:538
+rng rn2(5)=0 @distfleeck monmove.c:539
+rng rn2(5)=4 @distfleeck monmove.c:539
 rng rn2(12)=11 @mcalcmove mon.c:1164
-rng rn2(70)=50 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=50 @maybe_generate_rnd_mon allmain.c:175
 rng rn2(200)=30 @dosounds sounds.c:313
-rng rn2(76)=5 @moveloop_core allmain.c:360
+rng rn2(76)=5 @moveloop_core allmain.c:376
 mon 56 mux=22 muy=4
 hero x=22 y=4 moves=6 uy0=5 props=[[2,0,0,352321536],[23,0,0,95]] track={"cnt":5,"pnt":5,"sq":[[21,8],[21,7],[21,6],[21,5],[22,4]]}
 cmd key :
 rng rn2(21)=14 @currency invent.c:1551
 msg You see here a banana (for sale, 12 simoleons).
 cmd key ,
-rng rn2(4)=0 @append_honorific shk.c:3621
+rng rn2(4)=0 @append_honorific shk.c:3657
 rng rn2(21)=4 @currency invent.c:1551
 msg "For you, good lady; only 12 cirbozoids for this banana."
 rng rn2(21)=4 @currency invent.c:1551
 msg a - a banana (unpaid, 12 cirbozoids).
-rng rn2(5)=2 @distfleeck monmove.c:538
-rng rn2(5)=1 @distfleeck monmove.c:538
+rng rn2(5)=2 @distfleeck monmove.c:539
+rng rn2(5)=1 @distfleeck monmove.c:539
 rng rn2(12)=5 @mcalcmove mon.c:1164
-rng rn2(70)=6 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=6 @maybe_generate_rnd_mon allmain.c:175
 rng rn2(200)=130 @dosounds sounds.c:313
-rng rn2(76)=17 @moveloop_core allmain.c:360
+rng rn2(76)=17 @moveloop_core allmain.c:376
 sq 22 4 pile=[]
 mon 56 x=21 eshk={"following":0,"shk":[21,5],"shd":[21,6],"shoptype":19,"shoproom":3,"billct":1,"robbed":0,"credit":0,"debit":0,"loan":0,"surcharge":0,"dismiss_kops":0,"shdnum":0,"shdlevel":1,"break_seq":0,"seq_peaceful":0,"visitct":1,"customer":"wizard","shknam":"Djasinga","bill":[[73,0,12,1]]}
 hero moves=7 props=[[2,0,0,352321536],[23,0,0,94]] track={"cnt":6,"pnt":6,"sq":[[21,8],[21,7],[21,6],[21,5],[22,4],[22,4]]} pack=[{"o_id":76,"otyp":438,"quan":6000,"spe":0,"corpsenm":-1,"owt":60,"known":1,"age":1,"invlet":36},{"o_id":73,"otyp":281,"quan":1,"spe":0,"corpsenm":-1,"owt":2,"known":1,"unpaid":1,"age":1,"invlet":97}]
@@ -168,22 +168,22 @@ cmd key p
 menu 12 Zm, a banana
 ask Pay for which items?
 cmd pick a
-rng rnd(2)=2 @next_ident mkobj.c:521
+rng rnd(2)=2 @next_ident mkobj.c:528
 msg A banana; you bought it for 12 gold pieces.
-word rndmonnam "leather golem" code=- @ x_monnam(do_name.c:952)
+word rndmonnam "verbal jabberwock" code=- @ x_monnam(do_name.c:961)
 rng rn2(11)=8 @shkname shknam.c:884
 rng rn2(40)=36 @shkname shknam.c:888
 msg "Thank you for shopping in Rebrol-nek's delicatessen!"
-rng rn2(5)=2 @distfleeck monmove.c:538
+rng rn2(5)=2 @distfleeck monmove.c:539
 rng rn2(1)=0 @move_special priest.c:85
 rng rn2(2)=0 @move_special priest.c:85
 rng rn2(3)=2 @move_special priest.c:85
 rng rn2(4)=2 @move_special priest.c:85
-rng rn2(5)=1 @distfleeck monmove.c:538
+rng rn2(5)=1 @distfleeck monmove.c:539
 rng rn2(12)=2 @mcalcmove mon.c:1164
-rng rn2(70)=11 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=11 @maybe_generate_rnd_mon allmain.c:175
 rng rn2(200)=177 @dosounds sounds.c:313
-rng rn2(76)=15 @moveloop_core allmain.c:360
+rng rn2(76)=15 @moveloop_core allmain.c:376
 mon 56 x=20 movement=24 eshk={"following":0,"shk":[21,5],"shd":[21,6],"shoptype":19,"shoproom":3,"billct":0,"robbed":0,"credit":0,"debit":0,"loan":0,"surcharge":0,"dismiss_kops":0,"shdnum":0,"shdlevel":1,"break_seq":0,"seq_peaceful":0,"visitct":1,"customer":"wizard","shknam":"Djasinga","bill":[]} minvent=[{"o_id":80,"otyp":438,"quan":2692,"spe":0,"corpsenm":-1,"owt":27,"known":1,"age":1},{"o_id":61,"otyp":428,"quan":1,"spe":6,"corpsenm":-1,"owt":7,"age":1},{"o_id":60,"otyp":417,"quan":1,"spe":5,"corpsenm":-1,"owt":7,"age":1},{"o_id":58,"otyp":221,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"age":1}]
 hero moves=8 ident=82 gold=5988 props=[[2,0,0,352321536],[23,0,0,93]] track={"cnt":7,"pnt":7,"sq":[[21,8],[21,7],[21,6],[21,5],[22,4],[22,4],[22,4]]} pack=[{"o_id":76,"otyp":438,"quan":5988,"spe":0,"corpsenm":-1,"owt":60,"known":1,"age":1,"invlet":36},{"o_id":73,"otyp":281,"quan":1,"spe":0,"corpsenm":-1,"owt":2,"known":1,"age":1,"invlet":97}]
 cmd key i

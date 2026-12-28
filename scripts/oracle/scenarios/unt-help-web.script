@@ -1,7 +1,7 @@
 ; unt-help-web: the hero fails to help a peaceful dwarf out of a web
+@retry 150
 @turns
 @timeout 6
-@retry 1
 @want pull|grab|reach out|disentangle|remove|free
 yn-default y
 setup

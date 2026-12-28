@@ -3,12 +3,12 @@
 # race: human
 # gender: female
 # align: neutral
-# St: 18/01
-# Dx: 11
+# St: 16
+# Dx: 13
 # Co: 18
 # In: 8
-# Wi: 8
-# Ch: 11
+# Wi: 12
+# Ch: 8
 # hp: 16
 # hpmax: 16
 # pw: 2
@@ -22,84 +22,81 @@
 # encumbrance: Unencumbered
 # setup: wish-djinni-open.lua
 # debug_flags: mongen=on hunger=off
+# seed: 2581806433
+# now: 1797163200
+# script-hash: a934d61b3cc07772
 cmd key #
 cmd ext rub
 ask What do you want to rub? [e or ?*]
 cmd yn e
 msg You now wield a lamp.
-rng rn2(70)=24 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(73)=13 @moveloop_core allmain.c:360
-rng rn2(3)=0 @dorub apply.c:1817
-rng rn2(500)=158 @dorub apply.c:1826
+rng rn2(70)=35 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=14 @moveloop_core allmain.c:376
+rng rn2(3)=0 @dorub apply.c:1834
+rng rn2(500)=136 @dorub apply.c:1843
 rng rn2(8)=3 @collect_coords teleport.c:700
 rng rn2(7)=0 @collect_coords teleport.c:700
-rng rn2(6)=5 @collect_coords teleport.c:700
-rng rn2(5)=1 @collect_coords teleport.c:700
-rng rn2(4)=1 @collect_coords teleport.c:700
-rng rn2(3)=0 @collect_coords teleport.c:700
-rng rn2(2)=1 @collect_coords teleport.c:700
-rng rn2(16)=5 @collect_coords teleport.c:700
-rng rn2(15)=12 @collect_coords teleport.c:700
-rng rn2(14)=12 @collect_coords teleport.c:700
-rng rn2(13)=5 @collect_coords teleport.c:700
-rng rn2(12)=2 @collect_coords teleport.c:700
-rng rn2(11)=0 @collect_coords teleport.c:700
-rng rn2(10)=5 @collect_coords teleport.c:700
-rng rn2(9)=1 @collect_coords teleport.c:700
-rng rn2(8)=7 @collect_coords teleport.c:700
-rng rn2(7)=4 @collect_coords teleport.c:700
-rng rn2(6)=3 @collect_coords teleport.c:700
-rng rn2(5)=4 @collect_coords teleport.c:700
-rng rn2(4)=2 @collect_coords teleport.c:700
-rng rn2(3)=0 @collect_coords teleport.c:700
-rng rn2(2)=1 @collect_coords teleport.c:700
-rng rn2(24)=16 @collect_coords teleport.c:700
-rng rn2(23)=17 @collect_coords teleport.c:700
-rng rn2(22)=14 @collect_coords teleport.c:700
-rng rn2(21)=20 @collect_coords teleport.c:700
-rng rn2(20)=1 @collect_coords teleport.c:700
-rng rn2(19)=12 @collect_coords teleport.c:700
-rng rn2(18)=2 @collect_coords teleport.c:700
-rng rn2(17)=11 @collect_coords teleport.c:700
-rng rn2(16)=15 @collect_coords teleport.c:700
-rng rn2(15)=5 @collect_coords teleport.c:700
-rng rn2(14)=0 @collect_coords teleport.c:700
-rng rn2(13)=2 @collect_coords teleport.c:700
-rng rn2(12)=6 @collect_coords teleport.c:700
-rng rn2(11)=3 @collect_coords teleport.c:700
-rng rn2(10)=8 @collect_coords teleport.c:700
-rng rn2(9)=3 @collect_coords teleport.c:700
-rng rn2(8)=4 @collect_coords teleport.c:700
-rng rn2(7)=0 @collect_coords teleport.c:700
-rng rn2(6)=4 @collect_coords teleport.c:700
-rng rn2(5)=3 @collect_coords teleport.c:700
+rng rn2(6)=2 @collect_coords teleport.c:700
+rng rn2(5)=2 @collect_coords teleport.c:700
 rng rn2(4)=3 @collect_coords teleport.c:700
 rng rn2(3)=1 @collect_coords teleport.c:700
 rng rn2(2)=0 @collect_coords teleport.c:700
-rng rnd(2)=2 @next_ident mkobj.c:521
-rng d(6,8)=28 @newmonhp makemon.c:1042
+rng rn2(16)=4 @collect_coords teleport.c:700
+rng rn2(15)=8 @collect_coords teleport.c:700
+rng rn2(14)=13 @collect_coords teleport.c:700
+rng rn2(13)=12 @collect_coords teleport.c:700
+rng rn2(12)=8 @collect_coords teleport.c:700
+rng rn2(11)=1 @collect_coords teleport.c:700
+rng rn2(10)=4 @collect_coords teleport.c:700
+rng rn2(9)=4 @collect_coords teleport.c:700
+rng rn2(8)=5 @collect_coords teleport.c:700
+rng rn2(7)=3 @collect_coords teleport.c:700
+rng rn2(6)=0 @collect_coords teleport.c:700
+rng rn2(5)=1 @collect_coords teleport.c:700
+rng rn2(4)=3 @collect_coords teleport.c:700
+rng rn2(3)=1 @collect_coords teleport.c:700
+rng rn2(2)=0 @collect_coords teleport.c:700
+rng rn2(24)=11 @collect_coords teleport.c:700
+rng rn2(23)=2 @collect_coords teleport.c:700
+rng rn2(22)=14 @collect_coords teleport.c:700
+rng rn2(21)=10 @collect_coords teleport.c:700
+rng rn2(20)=5 @collect_coords teleport.c:700
+rng rn2(19)=2 @collect_coords teleport.c:700
+rng rn2(18)=0 @collect_coords teleport.c:700
+rng rn2(17)=6 @collect_coords teleport.c:700
+rng rn2(16)=3 @collect_coords teleport.c:700
+rng rn2(15)=8 @collect_coords teleport.c:700
+rng rn2(14)=4 @collect_coords teleport.c:700
+rng rn2(13)=11 @collect_coords teleport.c:700
+rng rn2(12)=8 @collect_coords teleport.c:700
+rng rn2(11)=3 @collect_coords teleport.c:700
+rng rn2(10)=0 @collect_coords teleport.c:700
+rng rn2(9)=2 @collect_coords teleport.c:700
+rng rn2(8)=1 @collect_coords teleport.c:700
+rng rn2(7)=4 @collect_coords teleport.c:700
+rng rn2(6)=3 @collect_coords teleport.c:700
+rng rn2(5)=3 @collect_coords teleport.c:700
+rng rn2(4)=3 @collect_coords teleport.c:700
+rng rn2(3)=2 @collect_coords teleport.c:700
+rng rn2(2)=0 @collect_coords teleport.c:700
+rng rnd(2)=1 @next_ident mkobj.c:528
+rng d(6,8)=36 @newmonhp makemon.c:1042
 rng rn2(2)=1 @makemon makemon.c:1279
-rng rn2(16)=14 @peace_minded makemon.c:2306
-rng rn2(2)=0 @peace_minded makemon.c:2307
-rng rn2(75)=18 @m_initweap makemon.c:570
-rng rn2(50)=39 @m_initinv makemon.c:826
-rng rn2(100)=0 @m_initinv makemon.c:828
-rng rn2(40)=23 @rnd_misc_item muse.c:2669
-rng rn2(3)=0 @rnd_misc_item muse.c:2672
-rng rn2(6)=4 @rnd_misc_item muse.c:2676
-rng rnd(2)=2 @next_ident mkobj.c:521
-rng rn2(4)=0 @blessorcurse mkobj.c:1846
-rng rn2(2)=1 @blessorcurse mkobj.c:1847
-rng rn2(100)=13 @makemon makemon.c:1447
+rng rn2(16)=3 @peace_minded makemon.c:2309
+rng rn2(2)=1 @peace_minded makemon.c:2310
+rng rn2(75)=59 @m_initweap makemon.c:570
+rng rn2(50)=33 @m_initinv makemon.c:826
+rng rn2(100)=85 @m_initinv makemon.c:828
+rng rn2(100)=14 @makemon makemon.c:1447
 msg In a cloud of smoke, a djinni emerges!
 msg The djinni speaks.
-rng rn2(5)=4 @djinni_from_bottle potion.c:2833
-rng rnd(4)=4 @djinni_from_bottle potion.c:2835
+rng rn2(5)=4 @djinni_from_bottle potion.c:2850
+rng rnd(4)=4 @djinni_from_bottle potion.c:2852
 msg "You disturbed me, fool!"
-rng rn2(19)=5 @exercise attrib.c:509
-rng rn2(12)=1 @mcalcmove mon.c:1164
-rng rn2(70)=47 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(73)=66 @moveloop_core allmain.c:360
+rng rn2(19)=14 @exercise attrib.c:509
+rng rn2(12)=3 @mcalcmove mon.c:1164
+rng rn2(70)=64 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=44 @moveloop_core allmain.c:376
 cmd key ;
 msg Pick a monster, object or location.
 menu Tip: Farlooking or selecting a map location

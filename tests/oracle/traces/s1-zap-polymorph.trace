@@ -3,12 +3,12 @@
 # race: human
 # gender: female
 # align: neutral
-# St: 18/02
+# St: 16
 # Dx: 11
 # Co: 18
-# In: 8
-# Wi: 10
-# Ch: 8
+# In: 10
+# Wi: 9
+# Ch: 11
 # hp: 900
 # hpmax: 900
 # pw: 500
@@ -22,16 +22,16 @@
 # encumbrance: Unencumbered
 # setup: s1-zap-polymorph.lua
 # debug_flags: mongen=on hunger=off
-# seed: 763699091
+# seed: 13
 # now: 1797163200
-# script-hash: 64c80160d3db2688
-# end-St: 18/02
+# script-hash: be89c76d1748d5d8
+# end-St: 16
 # end-Dx: 10
 # end-Co: 18
-# end-In: 8
-# end-Wi: 10
-# end-Ch: 8
-# end-hp: 887
+# end-In: 10
+# end-Wi: 9
+# end-Ch: 11
+# end-hp: 883
 # end-hpmax: 900
 # end-pw: 500
 # end-pwmax: 500
@@ -43,7 +43,7 @@
 # end-luck: 0
 # end-encumbrance: Unencumbered
 level begin dnum=0 dlevel=1 depth=1 ledger=1 cols=80 rows=21 nroom=0 flags={"noteleport":0,"hardfloor":0,"nommap":0,"shortsighted":0,"has_temple":0,"has_shop":0,"has_vault":0,"has_zoo":0,"has_court":0,"has_morgue":0,"has_beehive":0,"has_barracks":0,"has_swamp":0,"has_town":0,"sokoban_rules":0,"is_maze_lev":0,"is_cavernous_lev":0,"arboreal":0,"rndmongen":0,"deathdrops":1,"graveyard":0,"noautosearch":0,"fumaroles":0,"stormy":0,"temperature":0,"nfountains":0,"nsinks":0,"debug_mongen":0} special={"rogue":0,"water":0,"air":0,"fire":0,"earth":0,"astral":0,"stronghold":0,"knox":0,"medusa":0,"oracle":0,"valley":0,"sanctum":0,"wiz1":0,"bigroom":0,"juiblex":0,"mineend":0,"sokoban":0,"endgame":0,"hell":0,"quest":0,"mines":0,"wtower":0,"vtower":0,"invocation":0}
-level looks 99:100 100:99 146:148 147:146 148:147 159:160 160:162 162:159 166:169 167:166 168:170 169:171 170:172 171:168 172:167 173:195 174:199 175:174 176:189 177:191 178:182 179:187 180:194 181:175 182:192 183:190 184:196 185:173 186:179 187:178 188:198 189:185 190:197 191:200 192:180 193:183 194:177 195:176 196:184 197:193 198:186 199:188 200:181 201:206 202:203 203:209 204:201 205:208 206:207 207:205 208:210 209:204 210:202 297:299 299:304 300:308 301:297 302:320 303:307 304:302 305:309 306:310 307:313 308:311 309:316 310:318 311:306 312:315 313:301 314:303 315:317 316:314 317:321 318:312 319:305 320:319 321:300 323:343 324:349 325:344 326:342 327:357 328:330 329:358 330:361 332:356 333:348 334:353 335:363 336:326 338:360 339:355 340:335 341:334 342:339 343:333 344:329 345:332 346:340 347:341 348:351 349:327 350:345 351:325 352:350 353:324 355:352 356:347 357:346 358:362 359:336 360:323 361:359 362:338 363:328 366:370 367:390 368:374 369:400 370:388 371:395 372:402 373:382 374:371 375:387 376:379 377:386 378:373 379:381 380:401 381:384 382:403 383:372 384:383 385:389 386:398 387:396 388:368 389:375 390:385 391:404 392:367 393:406 394:377 395:394 396:369 398:393 399:366 400:391 401:399 402:376 403:378 404:405 405:392 406:380 410:436 411:421 412:424 413:411 414:425 415:427 416:418 417:428 418:429 419:423 420:416 421:419 422:430 423:433 424:413 425:432 426:415 427:417 428:437 429:426 430:434 431:414 432:435 433:412 434:422 435:420 436:431 437:410 446:443 457:440
+level looks 98:99 99:100 100:98 146:148 148:149 149:146 159:161 160:159 161:160 166:172 167:171 168:167 169:166 171:168 172:169 173:182 174:183 175:184 176:181 177:180 178:194 179:177 180:197 181:185 182:191 183:195 184:187 185:198 186:178 187:199 188:173 189:196 190:186 191:192 192:193 193:179 194:200 195:188 196:175 197:174 198:190 199:176 200:189 201:204 202:207 203:211 204:202 205:210 206:203 207:206 209:205 210:201 211:209 297:308 298:302 299:312 300:303 301:309 302:321 303:304 304:300 305:313 306:314 307:301 308:320 309:318 310:316 311:315 312:319 313:297 314:299 315:305 316:311 318:306 319:307 320:310 321:298 323:330 324:338 326:363 327:357 328:355 329:353 330:341 331:329 332:343 333:336 334:340 335:359 336:362 338:354 339:352 340:344 341:332 342:350 343:327 344:356 345:334 346:326 347:358 348:346 349:351 350:347 351:360 352:331 353:339 354:328 355:342 356:348 357:333 358:349 359:323 360:361 361:345 362:335 363:324 366:388 367:393 368:371 369:403 370:406 371:400 372:367 373:405 374:366 375:373 376:387 377:391 378:404 379:397 380:379 381:395 384:399 385:386 386:372 387:374 388:389 389:378 390:402 391:375 392:377 393:384 394:368 395:398 396:376 397:396 398:392 399:380 400:401 401:390 402:385 403:369 404:370 405:381 406:394 410:419 411:429 412:433 413:417 415:434 416:415 417:421 418:424 419:435 421:410 422:425 423:431 424:427 425:423 426:416 427:422 428:418 429:426 430:432 431:430 432:428 433:437 434:436 435:411 436:412 437:413 446:443 448:443 457:443
 level row 0 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0m1W10{67}00 roomno=00{80}
 level row 1 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0m1W10{67}00 roomno=00{80}
 level row 2 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0m1W10{67}00 roomno=00{80}
@@ -71,32 +71,32 @@ level stair 70,18 up=1 ladder=0 to=7,5 traversed=0
 level floor
 level regions n=0 list=[]
 level timers n=0 list=[]
-mon 54 mnum=100 species=100 cham=-1 x=11 y=5 mux=0 muy=0 mhp=12 mhpmax=12 m_lev=2 movement=0 mtame=10 mpeaceful=1 malign=-9 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] meverseen=1 misc_worn_check=1048576 mcorpsenm=-1 edog={"droptime":0,"dropdist":10000,"apport":8,"whistletime":0,"hungrytime":1001,"ogoal":[-1,-1],"abuse":0,"revivals":0,"mhpmax_penalty":0,"killed_by_u":0} minvent=[{"o_id":57,"otyp":235,"quan":1,"spe":0,"corpsenm":54,"owt":200,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":1048576,"leashmon":54}]
-hero x=11 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=20 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=59 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=54 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=0 ux0=10 uy0=5 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=500 uenmax=500 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 multi=0 mon_moving=0 int=8 wis=10 dex=11 con=18 cha=8 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[2,0,0,352321536],[42,0,67108864,0]] track={"cnt":0,"pnt":0,"sq":[]} spells=[] skills=[[1,2,4,20],[3,1,4,0],[4,1,3,0],[5,1,3,0],[6,1,3,0],[7,1,4,0],[8,1,4,0],[9,1,2,0],[14,1,4,0],[15,1,2,0],[16,1,3,0],[17,2,4,20],[18,1,2,0],[19,1,3,0],[21,1,2,0],[28,1,2,0],[33,1,2,0],[35,1,4,0],[36,1,3,0],[37,1,3,0]] weaponslots=0 skillsadvanced=0 mh=0 mhmax=0 mtimedone=0 ulevelmax=1 macurr=[0,0,0,0,0,0] mamax=[0,0,0,0,0,0] amax=[20,8,10,11,18,8] uhpinc=[16] ueninc=[2] uspellprot=0 usptime=0 uspmtime=0 ugifts=0 lastinvnr=0 umconf=0 unweapon=0 ucreamed=0 ugallop=0 hitmon=0 snickersnee_turn=0 hero_seq=8 stethoscope_seq=0 bcrestriction=0 trapinfo={"tobj":0,"tx":0,"ty":0,"time_needed":0,"force_bungle":0} leader_m_id=0 leader_is_dead=0 got_thanks=0 qcompleted=0 pack=[{"o_id":55,"otyp":422,"quan":1,"spe":8,"corpsenm":-1,"owt":7,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":97}]
+mon 48 mnum=100 species=100 cham=-1 x=11 y=5 mux=0 muy=0 mhp=14 mhpmax=14 m_lev=2 movement=0 mtame=10 mpeaceful=1 malign=-9 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] female=1 meverseen=1 misc_worn_check=1048576 mcorpsenm=-1 edog={"droptime":0,"dropdist":10000,"apport":11,"whistletime":0,"hungrytime":1001,"ogoal":[-1,-1],"abuse":0,"revivals":0,"mhpmax_penalty":0,"killed_by_u":0} minvent=[{"o_id":50,"otyp":235,"quan":1,"spe":0,"corpsenm":48,"owt":200,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":1048576,"leashmon":48}]
+hero x=11 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=16 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=52 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=48 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=0 ux0=10 uy0=5 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=500 uenmax=500 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 multi=0 mon_moving=0 int=10 wis=9 dex=11 con=18 cha=11 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[2,0,0,352321536],[42,0,67108864,0]] track={"cnt":0,"pnt":0,"sq":[]} spells=[] skills=[[1,2,4,20],[3,1,4,0],[4,1,3,0],[5,1,3,0],[6,1,3,0],[7,1,4,0],[8,1,4,0],[9,1,2,0],[14,1,4,0],[15,1,2,0],[16,1,3,0],[17,2,4,20],[18,1,2,0],[19,1,3,0],[21,1,2,0],[28,1,2,0],[33,1,2,0],[35,1,4,0],[36,1,3,0],[37,1,3,0]] weaponslots=0 skillsadvanced=0 mh=0 mhmax=0 mtimedone=0 ulevelmax=1 macurr=[0,0,0,0,0,0] mamax=[0,0,0,0,0,0] amax=[16,10,9,11,18,11] uhpinc=[16] ueninc=[2] uspellprot=0 usptime=0 uspmtime=0 ugifts=0 lastinvnr=0 umconf=0 unweapon=0 ucreamed=0 ugallop=0 hitmon=0 snickersnee_turn=0 hero_seq=8 stethoscope_seq=0 bcrestriction=0 trapinfo={"tobj":0,"tx":0,"ty":0,"time_needed":0,"force_bungle":0} leader_m_id=0 leader_is_dead=0 got_thanks=0 qcompleted=0 pack=[{"o_id":49,"otyp":422,"quan":1,"spe":7,"corpsenm":-1,"owt":7,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":97}]
 vitals 100 born=1 died=0 flags=0
 cmd key z
 ask What do you want to zap? [a or ?*]
 cmd yn a
 ask In what direction?
 cmd yn >
-rng rn2(19)=11 @exercise attrib.c:509
-rng rn2(110)=49 @resist zap.c:6142
-rng rn2(25)=12 @bhitm zap.c:291
-rng rn2(330)=215 @select_newcham_form mon.c:5230
-rng rn2(10)=7 @mgender_from_permonst mon.c:5282
-rng d(3,8)=13 @newmonhp makemon.c:1042
+rng rn2(19)=4 @exercise attrib.c:509
+rng rn2(110)=95 @resist zap.c:6192
+rng rn2(25)=7 @bhitm zap.c:295
+rng rn2(330)=215 @select_newcham_form mon.c:5240
+rng rn2(10)=8 @mgender_from_permonst mon.c:5292
+rng d(3,8)=20 @newmonhp makemon.c:1042
 msg Your pony turns into a saddled snake!
-rng rn2(3)=2 @landing_spot steed.c:543
-rng rn2(5)=4 @landing_spot steed.c:543
-rng rn2(7)=5 @landing_spot steed.c:543
+rng rn2(3)=2 @landing_spot steed.c:544
+rng rn2(5)=1 @landing_spot steed.c:544
+rng rn2(7)=1 @landing_spot steed.c:544
 msg You fall off of the saddled snake!
-rng rn2(10)=3 @dismount_steed steed.c:612
-rng rn2(5)=3 @dismount_steed steed.c:614
+rng rn2(10)=7 @dismount_steed steed.c:613
+rng rn2(5)=1 @dismount_steed steed.c:616
 msg The snake's saddle falls off.
-rng rn2(12)=9 @mcalcmove mon.c:1164
-rng rn2(70)=48 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=38 @regen_hp allmain.c:662
-rng rn2(70)=14 @moveloop_core allmain.c:360
-sq 11 5 pile=[{"o_id":57,"otyp":235,"quan":1,"spe":0,"corpsenm":54,"owt":200,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"leashmon":54}]
-mon 54 mnum=215 species=215 mhp=13 mhpmax=13 m_lev=3 movement=12 misc_worn_check=536870912 minvent=[]
-hero x=10 hp=887 moves=2 usteed=0 ux0=11 props=[[2,0,0,352321536],[26,393216,0,7]] track={"cnt":1,"pnt":1,"sq":[[10,5]]} hero_seq=17 pack=[{"o_id":55,"otyp":422,"quan":1,"spe":7,"corpsenm":-1,"owt":7,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":97}]
+rng rn2(12)=7 @mcalcmove mon.c:1164
+rng rn2(70)=60 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=55 @regen_hp allmain.c:684
+rng rn2(70)=21 @moveloop_core allmain.c:376
+sq 11 5 pile=[{"o_id":50,"otyp":235,"quan":1,"spe":0,"corpsenm":48,"owt":200,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"leashmon":48}]
+mon 48 mnum=215 species=215 mhp=20 mhpmax=20 m_lev=3 movement=12 misc_worn_check=536870912 minvent=[]
+hero x=10 hp=883 moves=2 usteed=0 ux0=11 props=[[2,0,0,352321536],[26,393216,0,5]] track={"cnt":1,"pnt":1,"sq":[[10,5]]} hero_seq=17 pack=[{"o_id":49,"otyp":422,"quan":1,"spe":6,"corpsenm":-1,"owt":7,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":97}]

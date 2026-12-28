@@ -24,6 +24,7 @@
 # debug_flags: mongen=off hunger=off
 # seed: 2748330971
 # now: 1797163200
+# script-hash: 5045f4f6515c8321
 # end-St: 17
 # end-Dx: 12
 # end-Co: 18
@@ -65,6 +66,7 @@ level row 18 typ=20202P{77}20 flags=0O0800{68}0100{8}08 bits=000006{77}00 seenv=
 level row 19 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
 level row 20 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
 level doors n=0
+level dest updest=[10,5,10,5,-1,-1,-1,-1] dndest=[10,5,10,5,-1,-1,-1,-1]
 level stair 70,18 up=1 ladder=0 to=7,5 traversed=0
 level floor
 level regions n=0 list=[]
@@ -77,31 +79,31 @@ ask What do you want to throw? [a or ?*]
 cmd yn a
 ask In what direction?
 cmd yn l
-rng rn2(5)=1 @bhit zap.c:3907
-rng rn2(100)=41 @obj_resists zap.c:1470
+rng rn2(5)=1 @bhit zap.c:3951
+rng rn2(100)=41 @obj_resists zap.c:1492
 msg Clonk!
-rng rn2(100)=98 @obj_resists zap.c:1470
-rng rn2(70)=56 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=48 @moveloop_core allmain.c:360
+rng rn2(100)=98 @obj_resists zap.c:1492
+rng rn2(70)=56 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=48 @moveloop_core allmain.c:376
 sq 11 5 pile=[{"o_id":61,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"age":1,"invlet":97}]
 hero moves=2 track={"cnt":1,"pnt":1,"sq":[[10,5]]} pack=[{"o_id":62,"otyp":307,"quan":1,"spe":0,"corpsenm":0,"owt":20,"known":1,"age":1,"invlet":98}]
 cmd key s
-rng rn2(70)=23 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=35 @moveloop_core allmain.c:360
+rng rn2(70)=23 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=35 @moveloop_core allmain.c:376
 hero moves=3 track={"cnt":2,"pnt":2,"sq":[[10,5],[10,5]]}
 cmd key t
 ask What do you want to throw? [*]
 cmd yn b
 ask In what direction?
 cmd yn l
-rng rn2(5)=3 @bhit zap.c:3907
-rng rn2(100)=46 @obj_resists zap.c:1470
+rng rn2(5)=3 @bhit zap.c:3951
+rng rn2(100)=46 @obj_resists zap.c:1492
 msg A milky potion shatters!
-rng rn2(100)=18 @obj_resists zap.c:1470
-rng rn2(70)=58 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=13 @moveloop_core allmain.c:360
+rng rn2(100)=18 @obj_resists zap.c:1492
+rng rn2(70)=58 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=13 @moveloop_core allmain.c:376
 hero moves=4 track={"cnt":3,"pnt":3,"sq":[[10,5],[10,5],[10,5]]} pack=[]
 cmd key s
-rng rn2(70)=55 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=51 @moveloop_core allmain.c:360
+rng rn2(70)=55 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=51 @moveloop_core allmain.c:376
 hero moves=5 track={"cnt":4,"pnt":4,"sq":[[10,5],[10,5],[10,5],[10,5]]}

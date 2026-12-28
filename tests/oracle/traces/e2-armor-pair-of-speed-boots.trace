@@ -75,12 +75,12 @@ hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=18 luck=0 uluck=0 mo
 cmd key W
 ask What do you want to wear? [a or ?*]
 cmd yn a
-rng rn2(70)=12 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(3)=1 @u_calc_moveamt allmain.c:127
-rng rn2(73)=14 @moveloop_core allmain.c:360
-rng rn2(70)=23 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(3)=0 @u_calc_moveamt allmain.c:127
-rng rn2(73)=11 @moveloop_core allmain.c:360
+rng rn2(70)=12 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(3)=1 @u_calc_moveamt allmain.c:136
+rng rn2(73)=14 @moveloop_core allmain.c:376
+rng rn2(70)=23 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(3)=0 @u_calc_moveamt allmain.c:136
+rng rn2(73)=11 @moveloop_core allmain.c:376
 msg You finish your dressing maneuver.
 rng rn2(19)=7 @exercise attrib.c:509
 msg You feel yourself speed up.

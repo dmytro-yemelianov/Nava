@@ -2,7 +2,7 @@
 @turns
 @magic
 @reseed
-@want @bounded_increase eat\.c:2247\b
+@want @bounded_increase eat\.c:2256\b
 @retry 300
 yn-default n
 setup

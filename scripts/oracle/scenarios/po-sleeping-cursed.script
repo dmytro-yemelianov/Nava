@@ -1,7 +1,7 @@
 ; po-sleeping-cursed: she drinks a cursed potion of sleeping
 @turns
 @magic
-@want @peffect_sleeping potion\.c:909\b
+@want @peffect_sleeping potion\.c:918\b
 yn-default n
 setup
 identify

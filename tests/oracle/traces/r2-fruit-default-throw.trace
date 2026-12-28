@@ -75,37 +75,37 @@ hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=17 luck=0 uluck=0 mo
 cmd key ^W
 ask For what do you wish?
 cmd line slime mold
-rng rnd(2)=2 @next_ident mkobj.c:521
-rng rn2(6)=4 @mksobj_init mkobj.c:971
+rng rnd(2)=2 @next_ident mkobj.c:528
+rng rn2(6)=4 @mksobj_init mkobj.c:978
 msg a - a slime mold.
-rng rn2(100)=16 @makewish zap.c:6422
+rng rn2(100)=16 @makewish zap.c:6470
 hero ident=65 pack=[{"o_id":63,"otyp":285,"quan":1,"spe":1,"corpsenm":-1,"owt":5,"known":1,"dknown":1,"age":1,"invlet":97}]
 cmd key ^W
 ask For what do you wish?
 cmd line slime mold
-rng rnd(2)=1 @next_ident mkobj.c:521
-rng rn2(6)=4 @mksobj_init mkobj.c:971
+rng rnd(2)=1 @next_ident mkobj.c:528
+rng rn2(6)=4 @mksobj_init mkobj.c:978
 msg a - a slime mold
-rng rn2(100)=67 @makewish zap.c:6422
+rng rn2(100)=67 @makewish zap.c:6470
 hero ident=66 pack=[{"o_id":63,"otyp":285,"quan":2,"spe":1,"corpsenm":-1,"owt":10,"known":1,"dknown":1,"age":1,"invlet":97}]
 cmd key t
 ask What do you want to throw? [*]
 cmd yn a
 ask In what direction?
 cmd yn l
-rng rnd(2)=1 @next_ident mkobj.c:521
-rng rn2(100)=95 @obj_resists zap.c:1470
-rng rn2(70)=44 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(82)=8 @moveloop_core allmain.c:360
+rng rnd(2)=1 @next_ident mkobj.c:528
+rng rn2(100)=95 @obj_resists zap.c:1492
+rng rn2(70)=44 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=8 @moveloop_core allmain.c:376
 sq 18 5 pile=[{"o_id":66,"otyp":285,"quan":1,"spe":1,"corpsenm":-1,"owt":5,"known":1,"dknown":1,"age":1,"invlet":97}]
 hero moves=2 ident=67 track={"cnt":1,"pnt":1,"sq":[[10,5]]} pack=[{"o_id":63,"otyp":285,"quan":1,"spe":1,"corpsenm":-1,"owt":5,"known":1,"dknown":1,"age":1,"invlet":97}]
 cmd key ^W
 ask For what do you wish?
 cmd line cursed slime mold
-rng rnd(2)=2 @next_ident mkobj.c:521
-rng rn2(6)=1 @mksobj_init mkobj.c:971
+rng rnd(2)=2 @next_ident mkobj.c:528
+rng rn2(6)=1 @mksobj_init mkobj.c:978
 msg b - a slime mold.
-rng rn2(100)=2 @makewish zap.c:6422
+rng rn2(100)=2 @makewish zap.c:6470
 hero ident=69 pack=[{"o_id":63,"otyp":285,"quan":1,"spe":1,"corpsenm":-1,"owt":5,"known":1,"dknown":1,"age":1,"invlet":97},{"o_id":67,"otyp":285,"quan":1,"spe":1,"corpsenm":-1,"owt":5,"cursed":1,"known":1,"dknown":1,"age":2,"invlet":98}]
 cmd key i
 menu Comestibles

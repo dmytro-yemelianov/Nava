@@ -3,12 +3,12 @@
 # race: human
 # gender: female
 # align: neutral
-# St: 18/07
-# Dx: 9
-# Co: 12
-# In: 10
+# St: 18/04
+# Dx: 12
+# Co: 16
+# In: 7
 # Wi: 8
-# Ch: 11
+# Ch: 10
 # hp: 16
 # hpmax: 16
 # pw: 2
@@ -22,12 +22,15 @@
 # encumbrance: Unencumbered
 # setup: purse.lua
 # debug_flags: mongen=off hunger=off
-# end-St: 18/07
-# end-Dx: 9
-# end-Co: 12
-# end-In: 10
+# seed: 1164354540
+# now: 1797163200
+# script-hash: f23fae18044277ce
+# end-St: 18/04
+# end-Dx: 12
+# end-Co: 16
+# end-In: 7
 # end-Wi: 8
-# end-Ch: 11
+# end-Ch: 10
 # end-hp: 16
 # end-hpmax: 16
 # end-pw: 2
@@ -45,32 +48,32 @@ cmd yn 2
 cmd key 0
 msg Count: 20
 cmd key $
-rng rnd(2)=2 @next_ident mkobj.c:521
+rng rnd(2)=1 @next_ident mkobj.c:528
 msg You drop 20 gold pieces.
-rng rn2(70)=17 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(67)=54 @moveloop_core allmain.c:360
+rng rn2(70)=54 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=66 @moveloop_core allmain.c:376
 cmd key d
 ask What do you want to drop? [$a-e or ?*]
 cmd yn 5
 cmd key $
-rng rnd(2)=1 @next_ident mkobj.c:521
+rng rnd(2)=2 @next_ident mkobj.c:528
 msg You drop 5 gold pieces.
-rng rn2(70)=19 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(67)=1 @moveloop_core allmain.c:360
+rng rn2(70)=45 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=71 @moveloop_core allmain.c:376
 cmd key t
 ask What do you want to throw? [$a or ?*]
 cmd yn 5
 cmd key $
-rng rnd(2)=2 @next_ident mkobj.c:521
+rng rnd(2)=2 @next_ident mkobj.c:528
 ask In what direction?
 cmd yn l
-rng rn2(70)=60 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(67)=24 @moveloop_core allmain.c:360
+rng rn2(70)=34 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=21 @moveloop_core allmain.c:376
 cmd key t
 ask What do you want to throw? [$a or ?*]
 cmd yn 5
 cmd key $
-rng rnd(2)=1 @next_ident mkobj.c:521
+rng rnd(2)=2 @next_ident mkobj.c:528
 ask In what direction?
 cmd yn .
 msg You cannot throw gold at yourself.
@@ -78,7 +81,7 @@ cmd key t
 ask What do you want to throw? [$a or ?*]
 cmd yn 5
 cmd key $
-rng rnd(2)=2 @next_ident mkobj.c:521
+rng rnd(2)=2 @next_ident mkobj.c:528
 ask In what direction?
 cmd yn 
 cmd key t
@@ -90,22 +93,22 @@ cmd key t
 ask What do you want to throw? [$a or ?*]
 cmd yn 1
 cmd key $
-rng rnd(2)=1 @next_ident mkobj.c:521
+rng rnd(2)=1 @next_ident mkobj.c:528
 ask In what direction?
 cmd yn <
 msg The gold hits the ceiling, then falls back on top of your head.
-rng rn2(70)=41 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(67)=55 @moveloop_core allmain.c:360
+rng rn2(70)=60 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=29 @moveloop_core allmain.c:376
 cmd key t
 ask What do you want to throw? [$a or ?*]
 cmd yn 2
 cmd key $
-rng rnd(2)=2 @next_ident mkobj.c:521
+rng rnd(2)=2 @next_ident mkobj.c:528
 ask In what direction?
 cmd yn >
 msg The gold hits the floor.
-rng rn2(70)=1 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(67)=5 @moveloop_core allmain.c:360
+rng rn2(70)=31 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=35 @moveloop_core allmain.c:376
 cmd key t
 ask What do you want to throw? [$a or ?*]
 cmd yn 9
@@ -116,17 +119,18 @@ msg You only have 67.
 ask What do you want to throw? [$a or ?*]
 cmd yn 4
 cmd key $
-rng rnd(2)=2 @next_ident mkobj.c:521
+rng rnd(2)=2 @next_ident mkobj.c:528
 ask In what direction?
 cmd yn >
 msg The gold hits the floor.
-rng rn2(70)=47 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(67)=17 @moveloop_core allmain.c:360
+rng rn2(70)=16 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=24 @moveloop_core allmain.c:376
+rng rn2(31)=13 @moveloop_core allmain.c:431
 cmd key Q
 ask What do you want to ready? [$a or ?*]
 cmd yn 5
 cmd key $
-rng rnd(2)=1 @next_ident mkobj.c:521
+rng rnd(2)=1 @next_ident mkobj.c:528
 msg You can't ready only part of your gold.
 cmd key w
 ask What do you want to wield? [- a or ?*]
@@ -182,17 +186,16 @@ ask What do you want to read? [*]
 cmd yn $$
 msg You read:
 msg "1 Zorkmid.  857 GUE.  In Frobs We Trust."
-rng rn2(70)=47 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(67)=15 @moveloop_core allmain.c:360
+rng rn2(70)=32 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=74 @moveloop_core allmain.c:376
 cmd key a
 ask What do you want to use or apply? [*]
 cmd yn $$
 msg You flip a gold piece.
-rng rn2(9)=2 @flip_coin apply.c:4537
-rng rn2(2)=0 @flip_coin apply.c:4553
-msg It comes up tails.
-rng rn2(70)=26 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(67)=20 @moveloop_core allmain.c:360
+rng rn2(2)=1 @flip_coin apply.c:4569
+msg It comes up heads.
+rng rn2(70)=22 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=45 @moveloop_core allmain.c:376
 cmd key I
 menu Coins
 menu Weapons
@@ -210,9 +213,9 @@ menu Coins
 menu 63 gold pieces
 cmd key ,
 msg $ - 32 gold pieces (95 in total).
-rng rn2(70)=17 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(19)=6 @exercise attrib.c:509
-rng rn2(67)=38 @moveloop_core allmain.c:360
+rng rn2(70)=69 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(19)=5 @exercise attrib.c:509
+rng rn2(76)=70 @moveloop_core allmain.c:376
 cmd key I
 menu Coins
 menu Weapons
@@ -229,12 +232,12 @@ cmd key d
 ask What do you want to drop? [$a-e or ?*]
 cmd yn $$
 msg You drop 95 gold pieces.
-rng rn2(70)=38 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(67)=3 @moveloop_core allmain.c:360
+rng rn2(70)=41 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=23 @moveloop_core allmain.c:376
 cmd key ,
 msg $ - 95 gold pieces.
-rng rn2(70)=8 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(67)=60 @moveloop_core allmain.c:360
+rng rn2(70)=8 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=70 @moveloop_core allmain.c:376
 cmd key I
 menu Coins
 menu Weapons

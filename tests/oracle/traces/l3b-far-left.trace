@@ -93,6 +93,7 @@ msg floor of a room
 cmd key l
 msg floor of a room
 cmd key .
-menu Look at map symbol
+menu Throw something
+menu Travel here
 ask What do you want to do?
 cmd key \e

@@ -103,7 +103,7 @@ pub(super) fn apply_hit_points(w: &mut SimulationWorld, f: &Fields) {
         true => (h.mh, h.mhmax),
         false => (h.base_hp, h.base_max_hp),
     };
-    if f.contains_key("hp") {
+    if ["hp", "mh"].iter().any(|k| f.contains_key(*k)) {
         let you = &mut w.arena.actors[w.player_id];
         (you.hp, you.max_hp) = (hp.max(0) as u32, max.max(0) as u32);
     }

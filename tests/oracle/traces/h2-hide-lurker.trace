@@ -75,15 +75,15 @@ hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=118 luck=0 uluck=0 m
 cmd key #
 cmd ext monster
 msg You are now hiding on the ceiling.
-rng rn2(70)=11 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=8 @moveloop_core allmain.c:360
-rng rn2(70)=32 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=29 @moveloop_core allmain.c:360
-rng rn2(70)=36 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=73 @moveloop_core allmain.c:360
-rng rn2(70)=66 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=15 @moveloop_core allmain.c:360
-rng rn2(70)=67 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=51 @moveloop_core allmain.c:360
-rng rn2(31)=0 @moveloop_core allmain.c:415
+rng rn2(70)=11 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=8 @moveloop_core allmain.c:376
+rng rn2(70)=32 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=29 @moveloop_core allmain.c:376
+rng rn2(70)=36 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=73 @moveloop_core allmain.c:376
+rng rn2(70)=66 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=15 @moveloop_core allmain.c:376
+rng rn2(70)=67 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=51 @moveloop_core allmain.c:376
+rng rn2(31)=0 @moveloop_core allmain.c:431
 hero moves=6 umovement=12 uundetected=1 track={"cnt":5,"pnt":5,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5]]} mtimedone=895 hero_seq=49

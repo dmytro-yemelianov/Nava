@@ -78,6 +78,10 @@ menu Sit on the throne
 menu Rest one turn
 menu Search around you
 menu Look at what is here
+menu Pray here
+menu Engrave here
+menu View attributes
+menu Access memories
 ask What do you want to do?
 cmd pickrow Sit on
 msg You sit on the opulent throne.

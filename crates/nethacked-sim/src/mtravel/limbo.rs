@@ -10,7 +10,10 @@ use nethacked_arena::{ActorId, ActorRecord};
 use nethacked_data::generation::is_home_elemental;
 use nethacked_i18n::{Messages, Sense};
 
-use super::{migr, MON_ENDGAME_MIGR, MON_LIMBO, MON_MIGRATING, MON_OBLITERATE};
+use super::{
+    migr, MON_ENDGAME_MIGR, MON_LIMBO, MON_MIGRATING, MON_OBLITERATE, MON_OFF_MAP_BITS,
+    TERRAIN_FALLOUT_MASK,
+};
 use crate::events::GameEvent;
 use crate::mturn::swap::tame;
 use crate::world::{say, SimulationWorld};
@@ -18,6 +21,18 @@ use crate::world::{say, SimulationWorld};
 /// C `mon->mstate & MON_MIGRATING`: it is on `migrating_mons`, on no level.
 pub(crate) fn is_migrating(m: &ActorRecord) -> bool {
     m.mon.mstate & MON_MIGRATING != 0
+}
+
+/// C `PARKEDMONSTER(mon)`: a vault's guard at <0,0> until his corridor is gone.
+// C: monst.h PARKEDMONSTER
+pub(crate) fn is_parked(m: &ActorRecord) -> bool {
+    m.mon.isgd && m.coord.x == 0
+}
+
+/// C `mon_offmap(mon)`: some bit of its state says that it is on no square.
+// C: monst.h mon_offmap
+pub(crate) fn mon_offmap(m: &ActorRecord) -> bool {
+    m.mon.mstate & MON_OFF_MAP_BITS != 0
 }
 
 impl SimulationWorld {
@@ -100,7 +115,8 @@ impl SimulationWorld {
         }
         if let Some(gone) = self.makes_room_for(mon) {
             let at = self.arena.actors[gone].coord;
-            self.arena.actors[gone].mon.mstate |= MON_OBLITERATE;
+            let m = &mut self.arena.actors[gone].mon;
+            m.mstate = (m.mstate | MON_OBLITERATE) & !TERRAIN_FALLOUT_MASK;
             self.mongone(gone, events);
             self.rloc_to(mon, at, events);
         } else if !self.at_level(self.dungeon.topology.astral_level) {

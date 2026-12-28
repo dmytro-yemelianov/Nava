@@ -77,42 +77,42 @@ hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=15 luck=0 uluck=0 mo
 cmd key ^
 ask In what direction?
 cmd yn l
-word trapname "legal trap" @ doidtrap(pager.c:2373)
+word trapname "legal trap" @ doidtrap(pager.c:2384)
 msg That is a legal trap.
 cmd key ^
 ask In what direction?
 cmd yn l
-word trapname "falling rock trap" @ doidtrap(pager.c:2373)
+word trapname "falling rock trap" @ doidtrap(pager.c:2384)
 msg That is a falling rock trap.
 cmd key ^
 ask In what direction?
 cmd yn l
-word trapname "jack-in-a-box" @ doidtrap(pager.c:2373)
+word trapname "jack-in-a-box" @ doidtrap(pager.c:2384)
 msg That is a jack-in-a-box.
 cmd key ^
 ask In what direction?
 cmd yn l
-word trapname "warp zone" @ doidtrap(pager.c:2373)
+word trapname "warp zone" @ doidtrap(pager.c:2384)
 msg That is a warp zone.
 cmd key ^
 ask In what direction?
 cmd yn l
-word trapname "phone booth" @ doidtrap(pager.c:2373)
+word trapname "phone booth" @ doidtrap(pager.c:2384)
 msg That is a phone booth.
 cmd key ^
 ask In what direction?
 cmd yn l
-word trapname "web" @ doidtrap(pager.c:2373)
+word trapname "web" @ doidtrap(pager.c:2384)
 msg That is a web.
 cmd key ^
 ask In what direction?
 cmd yn l
-word trapname "statue trap" @ doidtrap(pager.c:2373)
+word trapname "statue trap" @ doidtrap(pager.c:2384)
 msg That is a statue trap.
 cmd key ^
 ask In what direction?
 cmd yn l
-word trapname "tourist trap" @ doidtrap(pager.c:2373)
+word trapname "tourist trap" @ doidtrap(pager.c:2384)
 msg That is a tourist trap.
 cmd key ;
 msg Pick a monster, object or location.

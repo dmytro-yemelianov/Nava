@@ -177,7 +177,7 @@ fn a_flaming_sphere_explodes_at_the_edge_of_the_map() {
 
 // C: exper.c pluslvl, makemon.c monhp_per_lvl
 #[test]
-fn a_level_gained_in_a_form_heals_the_form_first() {
+fn a_level_gained_in_a_form_raises_the_form_too() {
     for hp in [(3, 12), (11, 12)] {
         let mut w = in_form(M::KITTEN, hp);
         let you = w.player_id;
@@ -192,7 +192,7 @@ fn a_level_gained_in_a_form_heals_the_form_first() {
         w.wiz_level_change(2);
         own.wiz_level_change(2);
         let form = &w.arena.actors[you];
-        assert_eq!((form.hp, form.max_hp), ((hp.0 + gain).min(12), 12));
+        assert_eq!((form.hp, form.max_hp), (hp.0 + gain, hp.1 + gain));
         assert_eq!(w.hero.base_max_hp, own.hero.base_max_hp);
         assert_eq!(w.rng, own.rng);
     }

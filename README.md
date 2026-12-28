@@ -2,7 +2,7 @@
 
 *NetHackED — from Yemelianov (Emelyanov Dmytro)*
 
-NetHackED is a Rust reimplementation of selected **NetHack** mechanics (derived from the NetHack 5.0.0 source), accompanied by **Lean 4** models of those mechanics in `NetMechanics/`.
+NetHackED is a Rust reimplementation of selected **NetHack** mechanics (derived from the NetHack 5.0.1 source), accompanied by **Lean 4** models of those mechanics in `NetMechanics/`.
 
 **Play now:** [nethacked.yemelianov.dev](https://nethacked.yemelianov.dev/) (clean keyboard terminal) · [developer web client](https://dmytro-yemelianov.github.io/NetHackED/) · [pack manager](https://dmytro-yemelianov.github.io/NetHackED/packs.html) · terminal and SSH: see [Playing NetHackED](docs/playing-nethacked.md)
 
@@ -12,6 +12,8 @@ NetHackED is a Rust reimplementation of selected **NetHack** mechanics (derived 
 
 
 **Status: work in progress.** Of 543 player-visible NetHack 5.0 features audited against the C source, 525 work as in C, 13 are partial and 5 are missing. It has all 383 NetHack monster species as data (generated from the C source), all 440 object types and 33 artifacts. See the [parity tables](docs/parity/README.md) and the [roadmap](docs/roadmap.md).
+
+**Next: v0.20.0 (M8d, NetHack 5.0.1).** The port follows NetHack 5.0.1 in place of 5.0.0 with 30 of its later fixes, and nothing else is new. Among what a player meets: a thrown or swung aklys on its tether, explosions of bags, wands destroyed while they are zapped, wishes counted with the refused ones, questions that name the container, monsters that change shape over water or lava, and three wands that are rarer or commoner. Games saved by an earlier version are not supported.
 
 **Latest release: [v0.19.0](https://github.com/dmytro-yemelianov/NetHackED/releases/tag/v0.19.0) (M8c, the end and the bones).** A death or a quit asks what to disclose, draws the tombstone and writes the list of scores (`#` on the start screen). A dead hero's level stays as bones, as in C, for a later hero to find, in the terminal, the page and the APIs. A new player is offered the tutorial, and `!` on the start screen (`-X` in the terminal) begins the explore mode. Blows, rays and explosions show briefly on the map (less motion in the browser turns them off), the cursor takes the keys of C's, `O` has more options of the screen (`color`, `dark_room`, `hilite_pile`, `lit_corridor`, `showdamage`), and the page asks for the hero's name.
 
@@ -31,7 +33,7 @@ Not in it: the page asks for no name and the Python environment cannot choose a 
 
 **Before it, [v0.14.0](https://github.com/dmytro-yemelianov/NetHackED/releases/tag/v0.14.0) (M7a)** brought magic: spells, prayer and sacrifice, wands, potions, engraving and the change of form, with spell failure and prayer calculators in the handbook. The game can be won since v0.13.0.
 
-It follows NetHack 5.0.0 with 30 later upstream fixes, six of them for bugs we reported (`upstream/patches/`).
+It follows NetHack 5.0.1. That release holds the fixes of six C bugs we found and reported while porting 5.0.0 (the list is in [docs/findings.md](docs/findings.md#upstream-candidates-nethack-50-c)).
 
 What is and is not claimed:
 
@@ -41,7 +43,7 @@ What is and is not claimed:
 
 Frontends: a **WebAssembly (WASM)** browser terminal, a human **terminal TUI**, a **Model Context Protocol (MCP)** server, a line-delimited **JSON** stdio stream, and a **GraphQL** API for autonomous agents and reinforcement learning.
 
-> `NetHack-5.0.0/` is a local, git-ignored reference copy of the NetHack source; obtain it from nethack.org. Paths into it in this repository are plain code paths, not links.
+> `NetHack-5.0.1/` is a local, git-ignored reference copy of the NetHack source; obtain it from nethack.org. Paths into it in this repository are plain code paths, not links.
 
 ---
 
@@ -55,7 +57,7 @@ The repository includes a comprehensive, formal architectural reference suite in
 
 2. **[docs/formal-mechanics-spec.md](docs/formal-mechanics-spec.md)**:
    * **Mathematical Specifications**: Exact formulas and state machine recurrences for BUC transitions, Acyclic container hierarchies, Bag of Holding weight scaling, Encumbrance tiers, Turn speed scheduler, Grid/Door DFAs, and AD&D descending AC combat formulas.
-   * **Legacy C Cross-References**: Mapping of formulas to legacy routines in `NetHack-5.0.0/src/`, and a list of known divergences from C.
+   * **Legacy C Cross-References**: Mapping of formulas to legacy routines in `NetHack-5.0.1/src/`, and a list of known divergences from C.
 
 3. **[docs/c-to-rust-migration-architecture.md](docs/c-to-rust-migration-architecture.md)**:
    * **Architectural Blueprint**: Eliminating global ambient state (`ga`..`gz`, `sv*`, `u`), transitioning from intrusive pointers (`union vptrs`) to generational handle arenas (`slotmap`), event-driven presentation decoupling, and a single seeded ChaCha8 RNG (cross-platform replay not yet tested).
@@ -131,7 +133,7 @@ NetHackED/
 ├── examples/                              # Agent integration examples (mcp_agent_client.py)
 ├── scripts/                               # Repository tooling (check-doc-links.sh)
 ├── Cargo.toml                             # Rust workspace manifest
-└── NetHack-5.0.0/                         # Local, git-ignored copy of the NetHack source (reference only)
+└── NetHack-5.0.1/                         # Local, git-ignored copy of the NetHack source (reference only)
 ```
 
 ---

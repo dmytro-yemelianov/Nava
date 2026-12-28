@@ -3,7 +3,7 @@
 use nethacked_data::achievements::VANQ_ORDERS;
 use nethacked_data::option_defaults as d;
 use nethacked_i18n::words::{help_text, Words};
-use nethacked_i18n::StuckIn;
+use nethacked_i18n::{Messages, StuckIn};
 use nethacked_types::Locale;
 
 const TABLES: [Words; 7] = [
@@ -87,4 +87,15 @@ fn what_hangs_in_a_tree_is_told_by_its_place() {
     let hung = |dangling| StuckIn::Tree { dangling }.after_name(Locale::Uk);
     assert_eq!(hung(true), " (на гілці дерева)");
     assert_eq!(hung(false), " (у гілках дерева)");
+}
+
+// C: shk.c says
+#[test]
+fn one_who_speaks_signs_to_a_deaf_hero() {
+    assert_eq!(Messages::says(true, Locale::En), "signs");
+    assert_eq!(Messages::says(false, Locale::En), "says");
+    assert_ne!(
+        Messages::says(true, Locale::Uk),
+        Messages::says(false, Locale::Uk)
+    );
 }

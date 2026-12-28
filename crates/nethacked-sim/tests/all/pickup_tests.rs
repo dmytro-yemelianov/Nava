@@ -43,14 +43,7 @@ fn pickup_partial_replays() {
     let t = oracle::load("pickup-partial");
     let mut w = hero_with_kit();
     oracle::hero_from_header(&mut w, &t);
-    // 281 is what a pack of 110 leaves room for: the kit (90) and, in the
-    // recorded game, a second ration or a lamp (20 each)
-    if w.hero_carried_weight() == 90 {
-        floor(&mut w, K::FOOD_RATION, 1, HERE);
-        act(&mut w, ActionAst::PickUp);
-        w.scheduler.turn = 1;
-    }
-    assert_eq!(w.hero_carried_weight(), 110);
+    assert_eq!(w.hero_carried_weight(), 90, "her kit");
     let pile = floor(&mut w, K::DAGGER, 300, HERE);
     let answered = t
         .events
@@ -84,8 +77,8 @@ fn pickup_partial_replays() {
     w.attach_tape(drawn(after));
     assert_eq!(act(&mut w, yes()), said(after));
     assert_eq!(w.tape_left(), 0, "C draws Rust did not make");
-    assert_eq!((asked(&w), quantity(&w, pile)), (None, Some(19)));
-    assert_eq!(pack(&w)[1], ('b', 282));
+    assert_eq!((asked(&w), quantity(&w, pile)), (None, Some(25)));
+    assert_eq!(pack(&w)[1], ('b', 276));
 }
 
 // C: pickup.c lift_object

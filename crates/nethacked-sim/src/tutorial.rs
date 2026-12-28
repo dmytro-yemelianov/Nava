@@ -121,6 +121,9 @@ pub struct TutorialState {
     pub asks: bool,
     /// [`crate::options::NewGameOptions::tutorial_key`], as `asks` is taken.
     pub skip_key: Option<char>,
+    /// C disregards the option `mention_decor` until the question of the tutorial is settled
+    /// and she stands where she begins (options.c initoptions_finish).
+    pub decor_waits: bool,
     /// The options a level's script changed and she has not set since: they hold for this
     /// game only (C writes no configuration file by itself).
     pub script_options: BTreeSet<String>,
@@ -156,8 +159,23 @@ impl SimulationWorld {
         match said {
             Said::Picks(picks) if picks.is_empty() => self.ask_tutorial(true),
             Said::Picks(picks) if picks[0].0 == 0 => self.enter_tutorial(events),
-            _ => {}
+            _ => self.decor_settled(),
         }
+    }
+
+    /// Whether the ground is told of where she walks: the option `mention_decor`, once it is
+    /// heeded.
+    pub(crate) fn mentions_decor(&self) -> bool {
+        self.options.mention_decor && !self.progress.tutorial.decor_waits
+    }
+
+    /// The option `mention_decor` holds from now on.
+    // decided: C reads it from the configuration file again also when it loads a game or leaves
+    // the tutorial by `#quit`, over what she set since; the host keeps what she sets as hers
+    // C: cfgfiles.c rcfile_only_this_option; part of options.c optfn_boolean
+    pub(crate) fn decor_settled(&mut self) {
+        self.progress.tutorial.decor_waits = false;
+        self.move_ctx.told.prev_decor = 0; // STONE
     }
 
     /// Before the first command of a new game. She is asked unless the option was set, and
@@ -166,17 +184,17 @@ impl SimulationWorld {
     pub(crate) fn maybe_do_tutorial(&mut self, events: &mut Vec<GameEvent>) {
         let asks = std::mem::take(&mut self.progress.tutorial.asks);
         if self.find_level("tut-1").is_none() {
-            return;
+            return self.decor_settled();
         }
         match self.options.tutorial_set {
             true if self.options.tutorial => self.enter_tutorial(events),
             false if asks => self.ask_tutorial(false),
-            _ => {}
+            _ => self.decor_settled(),
         }
     }
 
     /// Into the tutorial, without her pet.
-    // C: allmain.c maybe_do_tutorial
+    // C: allmain.c maybe_do_tutorial, moveloop
     fn enter_tutorial(&mut self, events: &mut Vec<GameEvent>) {
         let Some(tut) = self.find_level("tut-1").map(|sp| sp.dlevel) else {
             return;
@@ -184,11 +202,13 @@ impl SimulationWorld {
         let uz = self.u_uz();
         self.progress.tutorial.came_from = Some((uz.dnum, uz.dlevel));
         self.progress.tutorial.nofollowers = true;
+        self.progress.tutorial.decor_waits = true;
         let line = Messages::entering_tutorial(self.locale);
         self.schedule_goto((tut.dnum, tut.dlevel), 0, Some(line), None);
         self.deferred_goto(events);
         self.look_round(events);
         self.progress.tutorial.nofollowers = false;
+        self.decor_settled();
     }
 
     /// Whether a quit first asks "Switch from the tutorial back to regular play?".
@@ -244,6 +264,9 @@ impl SimulationWorld {
         let there = self.progress.tutorial.aside.is_some();
         let spent = start.0.saturating_sub(self.scheduler.hero_energy);
         self.goto_if_scheduled(events);
+        if self.vision.full_recalc {
+            self.look_round(events);
+        }
         if there && self.progress.tutorial.aside.is_none() {
             let now = &mut self.scheduler;
             *start = (now.hero_energy, now.turn, now.hero_speed);
@@ -275,5 +298,8 @@ impl SimulationWorld {
         self.nhl_callback("cmd_before", "tutorial_cmd_before", !entering);
         self.nhl_callback("end_turn", "tutorial_turn", !entering);
         self.nhl_gamestate(!entering, events);
+        if entering {
+            say(events, Messages::tutorial_armor_off(self.locale));
+        }
     }
 }

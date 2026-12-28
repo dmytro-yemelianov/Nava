@@ -3,16 +3,16 @@
 # race: human
 # gender: female
 # align: lawful
-# St: 14
-# Dx: 8
-# Co: 14
-# In: 7
-# Wi: 16
-# Ch: 17
+# St: 15
+# Dx: 9
+# Co: 11
+# In: 8
+# Wi: 14
+# Ch: 18
 # hp: 16
 # hpmax: 16
-# pw: 4
-# pwmax: 4
+# pw: 6
+# pwmax: 6
 # xl: 1
 # exp: 0
 # dlvl: 1
@@ -22,16 +22,19 @@
 # encumbrance: Unencumbered
 # setup: wield-cursed.lua
 # debug_flags: mongen=off hunger=off
-# end-St: 14
-# end-Dx: 8
-# end-Co: 14
-# end-In: 7
-# end-Wi: 16
-# end-Ch: 17
+# seed: 2375162608
+# now: 1797163200
+# script-hash: 93b28b150c351a7c
+# end-St: 15
+# end-Dx: 9
+# end-Co: 11
+# end-In: 8
+# end-Wi: 14
+# end-Ch: 18
 # end-hp: 16
 # end-hpmax: 16
-# end-pw: 4
-# end-pwmax: 4
+# end-pw: 6
+# end-pwmax: 6
 # end-xl: 1
 # end-exp: 0
 # end-dlvl: 1
@@ -43,8 +46,8 @@ cmd key w
 ask What do you want to wield? [- abi or ?*]
 cmd yn i
 msg The long sword welds itself to your dominant right hand!
-rng rn2(70)=1 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(64)=56 @moveloop_core allmain.c:360
+rng rn2(70)=42 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(67)=49 @moveloop_core allmain.c:376
 cmd key w
 ask What do you want to wield? [- abi or ?*]
 cmd yn -

@@ -4,7 +4,7 @@
 
 use nethacked_types::Locale;
 
-use crate::equipment::surface_uk;
+use crate::equipment::{surface_onto_uk, surface_uk};
 use crate::grammar::{otense, the, vtense};
 use crate::{capitalize_first, Messages};
 
@@ -50,10 +50,18 @@ impl Messages {
     }
 
     /// C `dotip`: the two halves of "There is a chest here, tip it?".
-    pub fn tip_it_question(locale: Locale) -> [&'static str; 2] {
+    ///
+    /// `onto`: the `surface()` it can only be tipped onto.
+    pub fn tip_it_question(onto: Option<&str>, locale: Locale) -> [String; 2] {
         match locale {
-            Locale::En => ["There is ", " here, tip it?"],
-            Locale::Uk => ["Висипати: ", "?"],
+            Locale::En => {
+                let onto = onto.map_or(String::new(), |s| format!(" onto the {s}"));
+                ["There is ".into(), format!(" here, tip it{onto}?")]
+            }
+            Locale::Uk => {
+                let onto = onto.map_or(String::new(), |s| format!(" на {}", surface_onto_uk(s)));
+                [format!("Висипати{onto}: "), "?".into()]
+            }
         }
     }
 
@@ -89,11 +97,11 @@ impl Messages {
         }
     }
 
-    /// C `tipcontainer_gettarget`: its first row.
-    pub fn on_the_floor(locale: Locale) -> &'static str {
+    /// C `tipcontainer_gettarget`: its first row, by `surface()`.
+    pub fn on_the_surface(surface: &str, locale: Locale) -> String {
         match locale {
-            Locale::En => "on the floor",
-            Locale::Uk => "на підлогу",
+            Locale::En => format!("on the {surface}"),
+            Locale::Uk => format!("на {}", surface_onto_uk(surface)),
         }
     }
 

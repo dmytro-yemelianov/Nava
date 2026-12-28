@@ -498,13 +498,13 @@ pub static H_SOUNDS: &[&str] = &[
     "warble",
 ];
 
-/// C `vampmsg[]` (src/sounds.c:786), in C order.
+/// C `vampmsg[]` (src/sounds.c:789), in C order.
 pub static VAMPMSG: &[&str] = &[
     "I vant to suck your %s!",
     "I vill come after %s without regret!",
 ];
 
-/// C `laugh_msg[]` (src/sounds.c:977), in C order.
+/// C `laugh_msg[]` (src/sounds.c:982), in C order.
 pub static LAUGH_MSG: &[&str] = &[
     "giggles.",
     "chuckles.",
@@ -512,14 +512,14 @@ pub static LAUGH_MSG: &[&str] = &[
     "laughs.",
 ];
 
-/// C `arrest_msg[]` (src/sounds.c:1134), in C order.
+/// C `arrest_msg[]` (src/sounds.c:1139), in C order.
 pub static ARREST_MSG: &[&str] = &[
     "Anything you say can be used against you.",
     "You're under arrest!",
     "Stop in the name of the Law!",
 ];
 
-/// C `walltalk[]` (src/sounds.c:1354), in C order.
+/// C `walltalk[]` (src/sounds.c:1265), in C order.
 pub static WALLTALK: &[&str] = &[
     "gripes about its job.",
     "tells you a funny joke!",
@@ -531,7 +531,7 @@ pub static WALLTALK: &[&str] = &[
     "doesn't seem to be interested.",
 ];
 
-/// C `cranky_msg[]` (src/priest.c:585), in C order.
+/// C `cranky_msg[]` (src/priest.c:587), in C order.
 pub static CRANKY_MSG: &[&str] = &[
     "Thou wouldst have words, eh?  I'll give thee a word or two!",
     "Talk?  Here is what I have to say!",

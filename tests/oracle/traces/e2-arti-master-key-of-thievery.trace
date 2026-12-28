@@ -75,16 +75,16 @@ hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=13 luck=0 uluck=0 mo
 cmd key ^W
 ask For what do you wish?
 cmd line blessed The Master Key of Thievery
-rng rnd(2)=2 @next_ident mkobj.c:521
-rng rn2(3)=2 @nhl_rn2 nhlua.c:930
-rng rn2(2)=1 @nhl_rn2 nhlua.c:930
+rng rnd(2)=2 @next_ident mkobj.c:528
+rng rn2(3)=2 @nhl_rn2 nhlua.c:925
+rng rn2(2)=1 @nhl_rn2 nhlua.c:925
 win As you pick up the Master Key of Thievery, the hairs on the back of your
 win neck fall out.  At once you realize why the Master Assassin was
 win willing to die to keep it out of the Master of Thieves' hands.  Somehow
 win you know that you must do likewise.
 rng rn2(19)=15 @exercise attrib.c:509
 msg a - a key named the Master Key of Thievery.
-rng rn2(100)=47 @makewish zap.c:6422
+rng rn2(100)=47 @makewish zap.c:6470
 hero uhave=16 ident=52 props=[[31,4096,0,0],[42,0,0,83886080],[47,4096,0,0],[56,4096,0,0]] pack=[{"o_id":50,"otyp":221,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"oartifact":29,"blessed":1,"known":1,"dknown":1,"invlet":97,"oname":"The Master Key of Thievery"}]
 cmd key ^X
 menu Wizard the Rogue's attributes:

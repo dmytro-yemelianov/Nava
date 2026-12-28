@@ -187,15 +187,14 @@ fn an_ice_boxs_corpse_is_of_the_level_and_keeps_no_timer() {
         made::made(&mut w);
         let mut rules = (*w.ruleset).clone();
         for def in &mut rules.monsters {
-            // the jackal's chance is 1: C's dungeons keep no alignment of dungeon.lua's
-            // (dungeon.c:1092, three bits of a mask four bits up)
+            // the jackal's chance is 1, and 2 more in the lawful Mines
             (def.frequency, def.maligntyp) = (u32::from(def.id == Some(jackal)), 0);
             if def.id != Some(jackal) {
                 def.gen_flags.push("nogen".into());
             }
         }
         w.ruleset = std::sync::Arc::new(rules);
-        let (mut species, mut made) = (vec![("rn2", 1, 0)], "JACKAL");
+        let (mut species, mut made) = (vec![("rn2", 3, 0)], "JACKAL");
         if genocided {
             w.genocide(jackal);
             // genocide sets G_NOCORPSE: 50 tries, then a human's corpse

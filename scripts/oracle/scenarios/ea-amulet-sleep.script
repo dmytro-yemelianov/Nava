@@ -1,7 +1,7 @@
 ; ea-amulet-sleep: a xorn eats amulet of restful sleep
 @turns
 @magic
-@want @eataccessory eat\.c:2393\b
+@want @eataccessory eat\.c:2402\b
 @retry 150
 yn-default n
 setup

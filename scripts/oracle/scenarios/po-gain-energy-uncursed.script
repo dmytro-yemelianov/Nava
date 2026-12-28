@@ -1,7 +1,7 @@
 ; po-gain-energy-uncursed: she drinks a uncursed potion of gain energy
 @turns
 @magic
-@want @peffect_gain_energy potion\.c:1242\b
+@want @peffect_gain_energy potion\.c:1252\b
 @retry 2
 yn-default n
 setup

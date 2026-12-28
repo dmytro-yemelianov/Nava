@@ -2,7 +2,7 @@
 // Do not edit: change the data or the generator.
 //! C's word lists of naming and grammar, each named after its C array.
 
-/// C `special_subjs[]` (src/objnam.c:2550).
+/// C `special_subjs[]` (src/objnam.c:2605).
 pub static SPECIAL_SUBJS: &[&str] = &[
     "erinys",
     "manes",
@@ -17,7 +17,7 @@ pub static SPECIAL_SUBJS: &[&str] = &[
     "nemesis",
 ];
 
-/// C `as_is[]` (src/objnam.c:2689).
+/// C `as_is[]` (src/objnam.c:2744).
 pub static AS_IS: &[&str] = &[
     "boots",
     "shoes",
@@ -54,14 +54,14 @@ pub static AS_IS: &[&str] = &[
     "Bordeaux",
 ];
 
-/// C `already_plural[]` (src/objnam.c:2905).
+/// C `already_plural[]` (src/objnam.c:2960).
 pub static ALREADY_PLURAL: &[&str] = &[
     "ae",
     "eaux",
     "matzot",
 ];
 
-/// C `ch_k[]` (src/objnam.c:3172).
+/// C `ch_k[]` (src/objnam.c:3227).
 pub static CH_K: &[&str] = &[
     "monarch",
     "poch",
@@ -84,7 +84,7 @@ pub static CH_K: &[&str] = &[
     "symposiarch",
 ];
 
-/// C `no_men[]` (src/objnam.c:3199).
+/// C `no_men[]` (src/objnam.c:3254).
 pub static NO_MEN: &[&str] = &[
     "albu",
     "antihu",
@@ -124,7 +124,7 @@ pub static NO_MEN: &[&str] = &[
     "a",
 ];
 
-/// C `no_man[]` (src/objnam.c:3207).
+/// C `no_man[]` (src/objnam.c:3262).
 pub static NO_MAN: &[&str] = &[
     "abdo",
     "acu",
@@ -159,7 +159,7 @@ pub static NO_MAN: &[&str] = &[
     "a",
 ];
 
-/// C `compounds[]` (src/objnam.c:2787).
+/// C `compounds[]` (src/objnam.c:2842).
 pub static COMPOUNDS: &[&str] = &[
     " of ",
     " labeled ",
@@ -180,7 +180,7 @@ pub static COMPOUNDS: &[&str] = &[
     "-at-",
 ];
 
-/// C `sir_terry_novels[]` (src/do_name.c:1609).
+/// C `sir_terry_novels[]` (src/do_name.c:1618).
 pub static SIR_TERRY_NOVELS: &[&str] = &[
     "The Colour of Magic",
     "The Light Fantastic",
@@ -225,7 +225,7 @@ pub static SIR_TERRY_NOVELS: &[&str] = &[
     "The Shepherd's Crown",
 ];
 
-/// C `candy_wrappers[]` (src/read.c:283).
+/// C `candy_wrappers[]` (src/read.c:284).
 pub static CANDY_WRAPPERS: &[&str] = &[
     "",
     "Apollo",
@@ -322,9 +322,10 @@ pub static SHIRT_MSGS: &[&str] = &[
     "It is easier to curse the darkness than to light a candle",
     "rock--paper--scissors--lizard--Spock!",
     "/Valar morghulis/ -- /Valar dohaeris/",
+    "Asidonhopo once said: the namesake of my enemy is my enemy",
 ];
 
-/// C `hawaiian_motifs[]` (src/read.c:192).
+/// C `hawaiian_motifs[]` (src/read.c:193).
 pub static HAWAIIAN_MOTIFS: &[&str] = &[
     "flamingo",
     "parrot",
@@ -344,7 +345,7 @@ pub static HAWAIIAN_MOTIFS: &[&str] = &[
     "ukulele",
 ];
 
-/// C `apron_msgs[]` (src/read.c:256).
+/// C `apron_msgs[]` (src/read.c:257).
 pub static APRON_MSGS: &[&str] = &[
     "Kiss the cook",
     "I'm making SCIENCE!",
@@ -358,7 +359,7 @@ pub static APRON_MSGS: &[&str] = &[
     "I am an alchemist; if you see me running, try to catch up...",
 ];
 
-/// C `one_off[]` (src/objnam.c:2662): `(singular, plural)`.
+/// C `one_off[]` (src/objnam.c:2717): `(singular, plural)`.
 pub static ONE_OFF: &[(&str, &str)] = &[
     ("child", "children"),
     ("cubus", "cubi"),
@@ -417,7 +418,7 @@ pub static TINTXTS: &[Tintxt] = &[
     Tintxt { txt: "", nut: 0, fodder: false, greasy: false },
 ];
 
-/// C `names[]` (src/invent.c:4808): the class names of the inventory, by class.
+/// C `names[]` (src/invent.c:4873): the class names of the inventory, by class.
 pub static NAMES: &[Option<&str>] = &[
     None,
     Some("Illegal objects"),

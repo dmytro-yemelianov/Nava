@@ -58,7 +58,7 @@ impl SimulationWorld {
         let sunk = tile.is_lava() || (tile.is_pool() && !self.plight.uinwater);
         // no auto-pick if no-pick move, nothing there, or in a pool
         if self.move_ctx.nopick || self.arena.items_at_floor(here).is_empty() || sunk {
-            if self.options.mention_decor {
+            if self.mentions_decor() {
                 self.describe_decor(events);
             }
             self.read_engr_at(here, events);
@@ -102,7 +102,7 @@ impl SimulationWorld {
     /// a pile is kept for the interface.
     // C: pickup.c check_here
     pub(crate) fn check_here(&mut self, picked_some: bool, events: &mut Vec<GameEvent>) {
-        let skip_dfeature = self.options.mention_decor && self.describe_decor(events);
+        let skip_dfeature = self.mentions_decor() && self.describe_decor(events);
         let here = self.hero_coord();
         // count the objects here
         let pile = self.arena.items_at_floor(here).into_iter();

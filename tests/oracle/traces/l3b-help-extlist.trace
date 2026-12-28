@@ -164,7 +164,6 @@ menu  rub             [A] rub a lamp or a stone
 menu  run                 prefix: run until something interesting is seen
 menu  rush                prefix: rush until something interesting is seen
 menu  save                save the game and exit
-menu  saveoptions         save the game configuration
 menu  search          [m] search for traps and secret doors
 menu  seeall          [m] show all equipment in use
 menu  seeamulet       [m] show the amulet currently worn
@@ -259,6 +258,7 @@ menu  wizseenv        [A] show map locations' seen vectors
 menu  wizshownhuuid   [A] show NHUUID for this game
 menu  wizsmell        [A] smell monster
 menu  wiztelekinesis  [A] telekinesis
+menu  wizthrowranges  [A] throw/hurtle range calc
 menu  wizwhere        [A] show locations of special levels
 menu  wizwish         [m] wish for something
 menu  wmode           [A] show wall modes

@@ -24,6 +24,7 @@
 # debug_flags: mongen=off hunger=off
 # seed: 3509545447
 # now: 1797163200
+# script-hash: 3be1e684a1f8d3d4
 # end-St: 18
 # end-Dx: 11
 # end-Co: 18
@@ -65,6 +66,7 @@ level row 18 typ=20202P{77}20 flags=0O0800{68}0100{8}08 bits=000006{77}00 seenv=
 level row 19 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
 level row 20 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
 level doors n=0
+level dest updest=[10,5,10,5,-1,-1,-1,-1] dndest=[10,5,10,5,-1,-1,-1,-1]
 level stair 70,18 up=1 ladder=0 to=7,5 traversed=0
 level floor
 level regions n=0 list=[]
@@ -78,25 +80,25 @@ cmd yn a
 ask In what direction?
 cmd yn l
 rng rn2(19)=15 @exercise attrib.c:509
-rng rn2(7)=2 @dobuzz zap.c:4824
+rng rn2(7)=2 @dobuzz zap.c:4874
 msg The ice crackles and melts.
-rng rnd(2)=2 @next_ident mkobj.c:521
-rng rn2(100)=60 @obj_resists zap.c:1470
+rng rnd(2)=2 @next_ident mkobj.c:528
+rng rn2(100)=60 @obj_resists zap.c:1492
 rng rn2(19)=7 @exercise attrib.c:509
-rng rn2(70)=3 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(73)=15 @moveloop_core allmain.c:360
+rng rn2(70)=3 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(73)=15 @moveloop_core allmain.c:376
 sq 11 5 typ=17 flags=0
 sq 12 5 typ=17 flags=0 pile=[{"o_id":58,"otyp":244,"quan":1,"spe":0,"corpsenm":-1,"owt":200,"known":1,"age":1}] trap={}
 hero moves=2 ident=60 track={"cnt":1,"pnt":1,"sq":[[10,5]]} pack=[{"o_id":56,"otyp":430,"quan":1,"spe":5,"corpsenm":-1,"owt":7,"dknown":1,"age":1,"invlet":97}]
 cmd key s
-rng rn2(70)=48 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(73)=29 @moveloop_core allmain.c:360
+rng rn2(70)=48 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(73)=29 @moveloop_core allmain.c:376
 hero moves=3 track={"cnt":2,"pnt":2,"sq":[[10,5],[10,5]]}
 cmd key s
-rng rn2(70)=34 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(73)=65 @moveloop_core allmain.c:360
+rng rn2(70)=34 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(73)=65 @moveloop_core allmain.c:376
 hero moves=4 track={"cnt":3,"pnt":3,"sq":[[10,5],[10,5],[10,5]]}
 cmd key s
-rng rn2(70)=57 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(73)=46 @moveloop_core allmain.c:360
+rng rn2(70)=57 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(73)=46 @moveloop_core allmain.c:376
 hero moves=5 track={"cnt":4,"pnt":4,"sq":[[10,5],[10,5],[10,5],[10,5]]}

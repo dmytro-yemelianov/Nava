@@ -82,70 +82,70 @@ sq 19 4 typ=25 flags=0 lit=1 pile=[{"o_id":78,"otyp":215,"quan":1,"spe":0,"corps
 sq 20 4 typ=25 flags=0 lit=1 pile=[{"o_id":86,"otyp":462,"quan":1,"spe":0,"corpsenm":0,"owt":1,"known":1,"age":1},{"o_id":64,"otyp":293,"quan":1,"spe":0,"corpsenm":-1,"owt":20,"known":1,"age":1}]
 sq 21 4 typ=25 flags=0 lit=1 pile=[{"o_id":90,"otyp":312,"quan":1,"spe":0,"corpsenm":0,"owt":20,"known":1,"age":1},{"o_id":60,"otyp":317,"quan":1,"spe":0,"corpsenm":0,"owt":20,"known":1,"age":1}]
 sq 22 4 typ=25 flags=0 lit=1 pile=[{"o_id":94,"otyp":264,"quan":2,"spe":0,"corpsenm":-1,"owt":20,"known":1,"age":1}]
-sq 23 4 typ=25 flags=0 lit=1 pile=[{"o_id":98,"otyp":419,"quan":1,"spe":4,"corpsenm":-1,"owt":7,"age":1}]
+sq 23 4 typ=25 flags=0 lit=1 pile=[{"o_id":98,"otyp":420,"quan":1,"spe":4,"corpsenm":-1,"owt":7,"age":1}]
 mon 65 mnum=271 species=271 cham=-1 x=21 y=5 mux=0 muy=0 mhp=43 mhpmax=43 m_lev=11 movement=0 mtame=0 mpeaceful=1 malign=-15 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] female=1 isshk=1 meverseen=1 mtrapseen=-1 mcorpsenm=-1 eshk={"following":0,"shk":[21,5],"shd":[21,6],"shoptype":14,"shoproom":3,"billct":0,"robbed":0,"credit":0,"debit":0,"loan":0,"surcharge":0,"dismiss_kops":0,"shdnum":0,"shdlevel":1,"break_seq":0,"seq_peaceful":0,"visitct":0,"customer":"","shknam":"Aklavik","bill":[]} minvent=[{"o_id":76,"otyp":342,"quan":1,"spe":0,"corpsenm":-1,"owt":5,"blessed":1,"known":1,"age":1},{"o_id":74,"otyp":438,"quan":3070,"spe":0,"corpsenm":-1,"owt":31,"known":1,"age":1},{"o_id":72,"otyp":333,"quan":1,"spe":0,"corpsenm":-1,"owt":5,"known":1,"age":1},{"o_id":70,"otyp":417,"quan":1,"spe":8,"corpsenm":-1,"owt":7,"cursed":1,"age":1},{"o_id":69,"otyp":307,"quan":1,"spe":0,"corpsenm":0,"owt":20,"known":1,"age":1},{"o_id":67,"otyp":308,"quan":1,"spe":0,"corpsenm":0,"owt":20,"known":1,"age":1},{"o_id":66,"otyp":221,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"age":1}]
 hero x=21 y=9 dnum=0 dlevel=1 hp=16 hpmax=16 ulevel=1 str=21 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=102 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=0 ux0=57 uy0=13 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=2 uenmax=2 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 multi=0 mon_moving=0 int=11 wis=8 dex=10 con=18 cha=8 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[2,0,0,352321536]] track={"cnt":0,"pnt":0,"sq":[]} pack=[{"o_id":100,"otyp":317,"quan":1,"spe":0,"corpsenm":0,"owt":20,"known":1,"age":1,"invlet":97}]
 vitals 271 born=1 died=0 flags=0
 cmd key k
 rng rn2(12)=8 @mcalcmove mon.c:1164
-rng rn2(70)=7 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=7 @maybe_generate_rnd_mon allmain.c:175
 rng rn2(200)=123 @dosounds sounds.c:313
-rng rn2(70)=18 @moveloop_core allmain.c:360
+rng rn2(70)=18 @moveloop_core allmain.c:376
 mon 65 movement=12
 hero y=8 moves=2 ux0=21 uy0=9 track={"cnt":1,"pnt":1,"sq":[[21,8]]}
 cmd key k
-rng rn2(5)=2 @distfleeck monmove.c:538
+rng rn2(5)=2 @distfleeck monmove.c:539
 rng rn2(1)=0 @move_special priest.c:85
 rng rn2(2)=0 @move_special priest.c:85
 rng rn2(3)=2 @move_special priest.c:85
 rng rn2(4)=3 @move_special priest.c:85
 rng rn2(5)=3 @move_special priest.c:85
-rng rn2(5)=2 @distfleeck monmove.c:538
+rng rn2(5)=2 @distfleeck monmove.c:539
 rng rn2(12)=9 @mcalcmove mon.c:1164
-rng rn2(70)=42 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=42 @maybe_generate_rnd_mon allmain.c:175
 rng rn2(200)=16 @dosounds sounds.c:313
-rng rn2(70)=7 @moveloop_core allmain.c:360
+rng rn2(70)=7 @moveloop_core allmain.c:376
 mon 65 x=20 mux=21 muy=7
 hero y=7 moves=3 uy0=8 track={"cnt":2,"pnt":2,"sq":[[21,8],[21,7]]}
 cmd key k
 msg "Velkommen, wizard!  Welcome to Aklavik's general store!"
-rng rn2(5)=0 @distfleeck monmove.c:538
-rng rn2(5)=3 @distfleeck monmove.c:538
+rng rn2(5)=0 @distfleeck monmove.c:539
+rng rn2(5)=3 @distfleeck monmove.c:539
 rng rn2(12)=2 @mcalcmove mon.c:1164
-rng rn2(70)=16 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=16 @maybe_generate_rnd_mon allmain.c:175
 rng rn2(200)=194 @dosounds sounds.c:313
-rng rn2(70)=31 @moveloop_core allmain.c:360
+rng rn2(70)=31 @moveloop_core allmain.c:376
 sq 20 4 pile=[{"o_id":86,"otyp":462,"quan":1,"spe":0,"corpsenm":0,"owt":1,"known":1,"dknown":1,"age":1},{"o_id":64,"otyp":293,"quan":1,"spe":0,"corpsenm":-1,"owt":20,"known":1,"age":1}]
 sq 21 4 pile=[{"o_id":90,"otyp":312,"quan":1,"spe":0,"corpsenm":0,"owt":20,"known":1,"dknown":1,"age":1},{"o_id":60,"otyp":317,"quan":1,"spe":0,"corpsenm":0,"owt":20,"known":1,"age":1}]
 sq 22 4 pile=[{"o_id":94,"otyp":264,"quan":2,"spe":0,"corpsenm":-1,"owt":20,"known":1,"dknown":1,"age":1}]
 mon 65 muy=6 movement=24 eshk={"following":0,"shk":[21,5],"shd":[21,6],"shoptype":14,"shoproom":3,"billct":0,"robbed":0,"credit":0,"debit":0,"loan":0,"surcharge":0,"dismiss_kops":0,"shdnum":0,"shdlevel":1,"break_seq":0,"seq_peaceful":0,"visitct":1,"customer":"wizard","shknam":"Aklavik","bill":[]}
 hero y=6 moves=4 uy0=7 ushops=[3] track={"cnt":3,"pnt":3,"sq":[[21,8],[21,7],[21,6]]}
 cmd key k
-rng rn2(5)=3 @distfleeck monmove.c:538
-rng rn2(5)=3 @distfleeck monmove.c:538
-rng rn2(5)=3 @distfleeck monmove.c:538
-rng rn2(5)=4 @distfleeck monmove.c:538
+rng rn2(5)=3 @distfleeck monmove.c:539
+rng rn2(5)=3 @distfleeck monmove.c:539
+rng rn2(5)=3 @distfleeck monmove.c:539
+rng rn2(5)=4 @distfleeck monmove.c:539
 rng rn2(12)=7 @mcalcmove mon.c:1164
-rng rn2(70)=34 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=34 @maybe_generate_rnd_mon allmain.c:175
 rng rn2(200)=129 @dosounds sounds.c:313
-rng rn2(70)=31 @moveloop_core allmain.c:360
+rng rn2(70)=31 @moveloop_core allmain.c:376
 sq 21 3 pile=[{"o_id":88,"otyp":389,"quan":1,"spe":0,"corpsenm":-1,"owt":50,"known":1,"dknown":1,"age":1},{"o_id":62,"otyp":332,"quan":1,"spe":0,"corpsenm":-1,"owt":5,"known":1,"age":1}]
 sq 22 3 pile=[{"o_id":92,"otyp":397,"quan":1,"spe":0,"corpsenm":-1,"owt":50,"known":1,"dknown":1,"age":1}]
 sq 19 4 pile=[{"o_id":78,"otyp":215,"quan":1,"spe":0,"corpsenm":-1,"owt":617,"known":1,"dknown":1,"age":1,"contents":[{"o_id":84,"otyp":461,"quan":1,"spe":0,"corpsenm":0,"owt":1,"known":1,"age":1},{"o_id":83,"otyp":334,"quan":1,"spe":0,"corpsenm":-1,"owt":5,"cursed":1,"known":1,"age":1},{"o_id":82,"otyp":332,"quan":1,"spe":0,"corpsenm":-1,"owt":5,"known":1,"age":1},{"o_id":81,"otyp":291,"quan":1,"spe":0,"corpsenm":-1,"owt":5,"known":1,"age":1},{"o_id":80,"otyp":469,"quan":1,"spe":0,"corpsenm":0,"owt":1,"known":1,"age":1}]}]
-sq 23 4 pile=[{"o_id":98,"otyp":419,"quan":1,"spe":4,"corpsenm":-1,"owt":7,"dknown":1,"age":1}]
+sq 23 4 pile=[{"o_id":98,"otyp":420,"quan":1,"spe":4,"corpsenm":-1,"owt":7,"dknown":1,"age":1}]
 mon 65 muy=5 movement=12
 hero y=5 moves=5 uy0=6 ushops0=[3] track={"cnt":4,"pnt":4,"sq":[[21,8],[21,7],[21,6],[21,5]]}
 cmd key k
 win Things that are here:
 win a cyan potion (for sale, 200 zorkmids)
 win an emerald potion (for sale, 89 zorkmids)
-rng rn2(5)=2 @distfleeck monmove.c:538
-rng rn2(5)=1 @distfleeck monmove.c:538
+rng rn2(5)=2 @distfleeck monmove.c:539
+rng rn2(5)=1 @distfleeck monmove.c:539
 rng rn2(12)=3 @mcalcmove mon.c:1164
-rng rn2(70)=16 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=16 @maybe_generate_rnd_mon allmain.c:175
 rng rn2(200)=157 @dosounds sounds.c:313
-rng rn2(70)=0 @moveloop_core allmain.c:360
-rng rnd(3)=1 @moveloop_core allmain.c:361
+rng rn2(70)=0 @moveloop_core allmain.c:376
+rng rnd(3)=1 @moveloop_core allmain.c:377
 sq 19 3 pile=[{"o_id":77,"otyp":307,"quan":1,"spe":0,"corpsenm":0,"owt":20,"known":1,"dknown":1,"age":1}]
 sq 23 3 pile=[{"o_id":96,"otyp":293,"quan":1,"spe":0,"corpsenm":-1,"owt":20,"known":1,"dknown":1,"age":1}]
 sq 21 4 pile=[{"o_id":90,"otyp":312,"quan":1,"spe":0,"corpsenm":0,"owt":20,"known":1,"dknown":1,"age":1},{"o_id":60,"otyp":317,"quan":1,"spe":0,"corpsenm":0,"owt":20,"known":1,"dknown":1,"age":1}]
@@ -161,17 +161,17 @@ menu a cyan potion (for sale, 200 zorkmids)
 menu an emerald potion (for sale, 89 zorkmids)
 ask Pick up what?
 cmd pick a
-rng rn2(4)=2 @append_honorific shk.c:3621
+rng rn2(4)=2 @append_honorific shk.c:3657
 msg "For you, most gracious lady; only 200 zorkmids for this cyan potion."
 msg b - a cyan potion (unpaid, 200 zorkmids).
-rng rn2(5)=2 @distfleeck monmove.c:538
-rng rn2(5)=1 @distfleeck monmove.c:538
-rng rn2(5)=2 @distfleeck monmove.c:538
-rng rn2(5)=4 @distfleeck monmove.c:538
+rng rn2(5)=2 @distfleeck monmove.c:539
+rng rn2(5)=1 @distfleeck monmove.c:539
+rng rn2(5)=2 @distfleeck monmove.c:539
+rng rn2(5)=4 @distfleeck monmove.c:539
 rng rn2(12)=1 @mcalcmove mon.c:1164
-rng rn2(70)=18 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=18 @maybe_generate_rnd_mon allmain.c:175
 rng rn2(200)=191 @dosounds sounds.c:313
-rng rn2(70)=63 @moveloop_core allmain.c:360
+rng rn2(70)=63 @moveloop_core allmain.c:376
 sq 21 4 pile=[{"o_id":60,"otyp":317,"quan":1,"spe":0,"corpsenm":0,"owt":20,"known":1,"dknown":1,"age":1}]
 mon 65 eshk={"following":0,"shk":[21,5],"shd":[21,6],"shoptype":14,"shoproom":3,"billct":1,"robbed":0,"credit":0,"debit":0,"loan":0,"surcharge":0,"dismiss_kops":0,"shdnum":0,"shdlevel":1,"break_seq":0,"seq_peaceful":0,"visitct":1,"customer":"wizard","shknam":"Aklavik","bill":[[90,0,200,1]]}
 hero moves=7 track={"cnt":6,"pnt":6,"sq":[[21,8],[21,7],[21,6],[21,5],[21,4],[21,4]]} pack=[{"o_id":100,"otyp":317,"quan":1,"spe":0,"corpsenm":0,"owt":20,"known":1,"age":1,"invlet":97},{"o_id":90,"otyp":312,"quan":1,"spe":0,"corpsenm":0,"owt":20,"known":1,"dknown":1,"unpaid":1,"age":1,"invlet":98}]
@@ -185,18 +185,18 @@ cmd key d
 ask What do you want to drop? [ab or ?*]
 cmd yn b
 msg You drop a cyan potion (unpaid, 200 zorkmids).
-rng rn2(5)=3 @distfleeck monmove.c:538
+rng rn2(5)=3 @distfleeck monmove.c:539
 rng rn2(1)=0 @move_special priest.c:85
 rng rn2(2)=0 @move_special priest.c:85
 rng rn2(3)=2 @move_special priest.c:85
 rng rn2(4)=3 @move_special priest.c:85
-rng rn2(5)=3 @distfleeck monmove.c:538
-rng rn2(5)=4 @distfleeck monmove.c:538
-rng rn2(5)=0 @distfleeck monmove.c:538
+rng rn2(5)=3 @distfleeck monmove.c:539
+rng rn2(5)=4 @distfleeck monmove.c:539
+rng rn2(5)=0 @distfleeck monmove.c:539
 rng rn2(12)=5 @mcalcmove mon.c:1164
-rng rn2(70)=27 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=27 @maybe_generate_rnd_mon allmain.c:175
 rng rn2(200)=64 @dosounds sounds.c:313
-rng rn2(70)=25 @moveloop_core allmain.c:360
+rng rn2(70)=25 @moveloop_core allmain.c:376
 sq 21 4 pile=[{"o_id":90,"otyp":312,"quan":1,"spe":0,"corpsenm":0,"owt":20,"known":1,"dknown":1,"age":1,"invlet":98},{"o_id":60,"otyp":317,"quan":1,"spe":0,"corpsenm":0,"owt":20,"known":1,"dknown":1,"age":1}]
 mon 65 movement=12 eshk={"following":0,"shk":[21,5],"shd":[21,6],"shoptype":14,"shoproom":3,"billct":0,"robbed":0,"credit":0,"debit":0,"loan":0,"surcharge":0,"dismiss_kops":0,"shdnum":0,"shdlevel":1,"break_seq":0,"seq_peaceful":0,"visitct":1,"customer":"wizard","shknam":"Aklavik","bill":[]}
 hero moves=8 track={"cnt":7,"pnt":7,"sq":[[21,8],[21,7],[21,6],[21,5],[21,4],[21,4],[21,4]]} pack=[{"o_id":100,"otyp":317,"quan":1,"spe":0,"corpsenm":0,"owt":20,"known":1,"dknown":1,"age":1,"invlet":97}]
@@ -256,7 +256,7 @@ win   potion (cyan) {buy 200}
 win   potion (murky)
 win   potion (emerald) {buy 89}
 win Wands
-win   wand (tin)
+win   wand (uranium)
 win Gems/Stones
 win   blue gem
 cmd key \e

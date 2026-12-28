@@ -24,6 +24,7 @@
 # debug_flags: mongen=off hunger=off
 # seed: 104087245
 # now: 1797163200
+# script-hash: bc62888199e7b192
 # end-St: 18/02
 # end-Dx: 11
 # end-Co: 18
@@ -65,6 +66,7 @@ level row 18 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{
 level row 19 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
 level row 20 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
 level doors n=0
+level dest updest=[10,5,10,5,-1,-1,-1,-1] dndest=[10,5,10,5,-1,-1,-1,-1]
 level floor
 level regions n=0 list=[]
 level timers n=0 list=[]
@@ -93,6 +95,7 @@ level row 18 typ=20202P{77}20 flags=0O0800{68}0100{8}08 bits=000006{77}00 seenv=
 level row 19 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
 level row 20 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
 level doors n=0
+level dest updest=[10,5,10,5,-1,-1,-1,-1] dndest=[10,5,10,5,-1,-1,-1,-1]
 level stair 70,18 up=1 ladder=0 to=7,5 traversed=0
 level floor
 level regions n=0 list=[]
@@ -107,9 +110,9 @@ vitals 322 born=3 died=0 flags=0
 cmd key l
 msg You activated a magic portal!
 msg You feel slightly dizzy.
-rng rn2(70)=5 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(73)=55 @moveloop_core allmain.c:360
-rng rn2(31)=21 @moveloop_core allmain.c:415
+rng rn2(70)=5 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(73)=55 @moveloop_core allmain.c:376
+rng rn2(31)=21 @moveloop_core allmain.c:431
 level begin dnum=0 dlevel=2 depth=2 ledger=2 cols=80 rows=21 nroom=0 flags={"noteleport":0,"hardfloor":0,"nommap":0,"shortsighted":0,"has_temple":0,"has_shop":0,"has_vault":0,"has_zoo":0,"has_court":0,"has_morgue":0,"has_beehive":0,"has_barracks":0,"has_swamp":0,"has_town":0,"sokoban_rules":0,"is_maze_lev":0,"is_cavernous_lev":0,"arboreal":0,"rndmongen":1,"deathdrops":1,"graveyard":0,"noautosearch":0,"fumaroles":0,"stormy":0,"temperature":0,"nfountains":0,"nsinks":0,"debug_mongen":1} special={"rogue":0,"water":0,"air":0,"fire":0,"earth":0,"astral":0,"stronghold":0,"knox":0,"medusa":0,"oracle":0,"valley":0,"sanctum":0,"wiz1":0,"bigroom":0,"juiblex":0,"mineend":0,"sokoban":0,"endgame":0,"hell":0,"quest":0,"mines":0,"wtower":0,"vtower":0,"invocation":0}
 level looks 97:98 98:100 100:97 147:149 149:147 159:162 160:159 161:160 162:161 166:170 167:172 168:167 170:168 172:166 173:174 174:178 175:194 176:199 177:197 178:198 179:173 180:193 181:188 182:179 183:190 184:182 185:181 186:180 187:185 188:186 189:184 190:183 191:187 192:189 193:175 194:192 195:177 196:176 197:191 198:195 199:200 200:196 201:209 202:210 203:202 204:207 205:206 206:203 207:204 208:205 209:211 210:201 211:208 297:309 298:297 299:305 300:301 301:300 304:316 305:320 307:318 308:311 309:317 310:307 311:308 312:313 313:314 314:315 315:321 316:312 317:319 318:310 319:304 320:298 321:299 323:326 325:355 326:339 327:360 328:351 329:348 330:346 331:353 332:343 333:335 334:342 335:328 336:323 337:363 338:327 339:349 340:362 341:354 342:347 343:330 344:338 345:331 346:356 347:329 348:334 349:344 350:337 351:352 352:336 353:361 354:341 355:333 356:340 357:345 358:332 359:350 360:325 361:359 362:357 363:358 366:371 367:389 368:392 369:386 370:404 371:374 372:380 373:394 374:397 375:372 376:370 377:400 378:401 379:398 380:395 381:366 382:399 383:402 384:391 385:375 386:406 387:368 388:405 389:373 390:377 391:369 392:382 393:384 394:367 395:393 396:381 397:383 398:378 399:385 400:396 401:376 402:390 403:388 404:403 405:379 406:387 410:421 411:428 412:426 413:414 414:417 415:434 416:437 417:412 418:410 419:424 420:416 421:422 422:427 423:431 424:432 425:435 426:420 427:430 428:433 429:415 430:425 431:423 432:418 433:436 434:411 435:429 436:419 437:413 446:443
 level row 0 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0m1G1W10{66}00 roomno=00{80}
@@ -134,6 +137,7 @@ level row 18 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{
 level row 19 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}06050301{66}00 roomno=00{80}
 level row 20 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}06050301{66}00 roomno=00{80}
 level doors n=0
+level dest updest=[10,5,10,5,-1,-1,-1,-1] dndest=[10,5,10,5,-1,-1,-1,-1]
 level floor
 level regions n=0 list=[]
 level timers n=0 list=[]
@@ -145,11 +149,11 @@ vitals 59 born=1 died=0 flags=0
 vitals 88 born=1 died=0 flags=0
 vitals 322 born=3 died=0 flags=0
 cmd key s
-rng rn2(70)=24 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(73)=1 @moveloop_core allmain.c:360
+rng rn2(70)=24 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(73)=1 @moveloop_core allmain.c:376
 hero moves=3 props=[[2,0,0,352321536],[13,0,0,1]] track={"cnt":2,"pnt":2,"sq":[[12,7],[12,7]]}
 cmd key s
-rng rn2(70)=9 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=9 @maybe_generate_rnd_mon allmain.c:175
 msg You feel a bit steadier now.
-rng rn2(73)=47 @moveloop_core allmain.c:360
+rng rn2(73)=47 @moveloop_core allmain.c:376
 hero moves=4 props=[[2,0,0,352321536]] track={"cnt":3,"pnt":3,"sq":[[12,7],[12,7],[12,7]]}

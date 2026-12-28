@@ -90,6 +90,7 @@ impl SimulationWorld {
             return false;
         };
         self.check_unpaid(obj, events);
+        let mut wand = Some(obj);
         let need_dir = self.otyp(obj).and_then(|k| self.oc_dir(k)) != Some(WandDir::NoDir);
         if !self.zappable(obj, events) {
             say(events, Messages::nothing_happens(self.locale));
@@ -102,11 +103,11 @@ impl SimulationWorld {
         } else if need_dir {
             match dir.and_then(|dir| self.getdir(dir, events)) {
                 None => self.glows_and_fades(obj, events),
-                Some(Direction::None) => self.zap_at_self(obj, events),
-                Some(dir) => self.zap_away(obj, dir, events),
+                Some(Direction::None) => wand = self.zap_at_self(obj, events),
+                Some(dir) => wand = self.zap_away(obj, dir, events),
             }
         } else {
-            self.zap_away(obj, dir.unwrap_or(Direction::None), events);
+            wand = self.zap_away(obj, dir.unwrap_or(Direction::None), events);
         }
         if matches!(self.pending, Some(PendingQuestion::Wish(_))) {
             return false; // wish_is_over goes on
@@ -116,7 +117,7 @@ impl SimulationWorld {
         }
         // C does not come back from the hero's death
         if self.ending.game.is_none() {
-            self.finalize_wand_lifetime(Some(obj), events);
+            self.finalize_wand_lifetime(wand, events);
         }
         true
     }
@@ -211,30 +212,35 @@ impl SimulationWorld {
         }
     }
 
-    /// `dozap` at herself.
+    /// `dozap` at herself: the wand, if the effect did not use it up. That may
+    /// happen, so it is named first.
     // C: part of zap.c dozap
-    fn zap_at_self(&mut self, obj: ItemId, events: &mut Vec<GameEvent>) {
+    fn zap_at_self(&mut self, obj: ItemId, events: &mut Vec<GameEvent>) -> Option<ItemId> {
+        let with = self.killer_xname_observe(obj);
+        let name = format!("zapped {}self with {with}", self.uhim());
+        self.attack.current_wand = Some(obj);
         let damage = self.zapyourself(obj, true, events);
-        if damage == 0 || self.ending.game.is_some() {
-            return;
+        let wand = self.attack.current_wand.take();
+        if damage != 0 && self.ending.game.is_none() {
+            let format = KillerFormat::NoKillerPrefix;
+            let damage = maybe_half_phys(damage, self.half_physical_damage());
+            self.losehp(damage, Killer { format, name }, events);
         }
-        let name = format!(
-            "zapped {}self with {}",
-            self.uhim(),
-            self.killer_xname_observe(obj)
-        );
-        let format = KillerFormat::NoKillerPrefix;
-        let damage = maybe_half_phys(damage, self.half_physical_damage());
-        self.losehp(damage, Killer { format, name }, events);
+        wand
     }
 
-    /// `dozap` anywhere else. A wand that its own ray destroyed is gone from
-    /// `gc.current_wand`, and from the pack with it.
+    /// `dozap` anywhere else: the wand, unless its own ray, or the lightning
+    /// of an angry god, destroyed it.
     // C: part of zap.c dozap
-    fn zap_away(&mut self, obj: ItemId, dir: Direction, events: &mut Vec<GameEvent>) {
+    fn zap_away(
+        &mut self,
+        obj: ItemId,
+        dir: Direction,
+        events: &mut Vec<GameEvent>,
+    ) -> Option<ItemId> {
         self.attack.current_wand = Some(obj);
         self.weffects(obj, way_of(dir), events);
-        self.attack.current_wand = None;
+        self.attack.current_wand.take()
     }
 
     /// C `uhim()`: the hero's sex as "zapped himself" says it, in English as

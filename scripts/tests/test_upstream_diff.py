@@ -3,7 +3,7 @@
 """Tests for scripts/plan/upstream_diff.py, scripts/oracle/patch_report.py and scripts/nhversion.py.
 
 They plant one change at a time in a copy of the C tree's `src/` and `include/` (needs the tree at
-$NETHACK_SRC or NetHack-5.0.0, as the other C tests do) and read the work list the diff prints.
+$NETHACK_SRC or NetHack-5.0.1, as the other C tests do) and read the work list the diff prints.
 """
 import contextlib
 import io

@@ -24,6 +24,7 @@
 # debug_flags: mongen=off hunger=off
 # seed: 3938502953
 # now: 1797163200
+# script-hash: c18dad66ca047c83
 # end-St: 18
 # end-Dx: 12
 # end-Co: 17
@@ -65,6 +66,7 @@ level row 18 typ=20{71}2P20{8} flags=0O{3}0800{68}080O{7} bits=000002{77}00 seen
 level row 19 typ=20{80} flags=0O{3}08{70}0O{7} bits=000002{77}00 seenv=00{80} roomno=00{80}
 level row 20 typ=20{80} flags=0O{80} bits=000002{77}00 seenv=00{80} roomno=00{80}
 level doors n=0
+level dest updest=[10,5,10,5,-1,-1,-1,-1] dndest=[10,5,10,5,-1,-1,-1,-1]
 level floor 81 80 75 74 72 70 63 62 61 58 56 55 54 53 52 47 46
 level regions n=0 list=[]
 level timers n=0 list=[]
@@ -92,20 +94,20 @@ vitals 158 born=1 died=0 flags=0
 vitals 322 born=1 died=0 flags=0
 cmd key l
 msg Click!  You trigger a rolling boulder trap!
-rng rn2(5)=3 @random_teleport_level teleport.c:2196
-rng rn2(3)=2 @random_teleport_level teleport.c:2239
+rng rn2(5)=3 @random_teleport_level teleport.c:2206
+rng rn2(3)=2 @random_teleport_level teleport.c:2249
 msg Suddenly the rolling boulder disappears!
-rng rn2(70)=41 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=34 @moveloop_core allmain.c:360
+rng rn2(70)=41 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=34 @moveloop_core allmain.c:376
 sq 7 5 pile=[]
 sq 8 5 trap={"ttyp":16,"seen":1,"once":0,"madeby_u":0,"dnum":-1,"dlevel":-1,"launch":[-1,-1]}
 sq 11 5 trap={"ttyp":7,"seen":1,"once":0,"madeby_u":0,"dnum":-1,"dlevel":-1,"launch":[7,5],"launch2":[15,5]}
 hero x=11 moves=2 ux0=10 uy0=5 track={"cnt":1,"pnt":1,"sq":[[11,5]]}
 cmd key s
-rng rn2(70)=44 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=16 @moveloop_core allmain.c:360
+rng rn2(70)=44 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=16 @moveloop_core allmain.c:376
 hero moves=3 track={"cnt":2,"pnt":2,"sq":[[11,5],[11,5]]}
 cmd key s
-rng rn2(70)=7 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=68 @moveloop_core allmain.c:360
+rng rn2(70)=7 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=68 @moveloop_core allmain.c:376
 hero moves=4 track={"cnt":3,"pnt":3,"sq":[[11,5],[11,5],[11,5]]}

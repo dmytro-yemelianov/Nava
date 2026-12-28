@@ -78,41 +78,41 @@ cmd yn a
 ask Which ring-finger, Right or Left?
 cmd yn l
 msg a - a ring (on left hand).
-rng rn2(70)=28 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(73)=49 @moveloop_core allmain.c:360
+rng rn2(70)=28 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(73)=49 @moveloop_core allmain.c:376
 hero moves=2 props=[[1,131072,0,0],[2,0,0,352321536],[23,0,0,99]] track={"cnt":1,"pnt":1,"sq":[[10,5]]} pack=[{"o_id":64,"otyp":189,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"age":1,"owornmask":131072,"invlet":97}]
 cmd key m
 cmd key l
-rng d(6,6)=19 @lava_effects trap.c:6815
-rng rn2(4)=0 @lava_effects trap.c:6983
-rng rn2(4)=2 @lava_effects trap.c:6984
+rng d(6,6)=19 @lava_effects trap.c:6834
+rng rn2(4)=0 @lava_effects trap.c:7013
+rng rn2(4)=2 @lava_effects trap.c:7014
 word hliquid "vinaigrette" @ waterbody_name(pager.c:572)
 msg You sink into the molten vinaigrette, but it only burns slightly!
-rng rn2(5)=3 @destroy_items zap.c:5999
-word hliquid "ketchup" @ surface(dungeon.c:1769)
-rng rn2(70)=64 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=10 @regen_hp allmain.c:662
-rng rn2(73)=54 @moveloop_core allmain.c:360
+rng rn2(5)=3 @destroy_items zap.c:6049
+word hliquid "ketchup" @ surface(dungeon.c:1805)
+rng rn2(70)=64 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=10 @regen_hp allmain.c:684
+rng rn2(73)=54 @moveloop_core allmain.c:376
 hero x=11 moves=3 utrap=3332 utraptype=4 ux0=10 uy0=5 props=[[1,131072,0,0],[2,0,0,352321536],[23,0,0,98]] track={"cnt":2,"pnt":2,"sq":[[10,5],[11,5]]}
 cmd key l
 msg You are stuck in the lava.
-rng rn2(70)=19 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(73)=34 @moveloop_core allmain.c:360
+rng rn2(70)=19 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(73)=34 @moveloop_core allmain.c:376
 hero moves=4 utrap=3075 ux0=11 props=[[1,131072,0,0],[2,0,0,352321536],[23,0,0,97]] track={"cnt":3,"pnt":3,"sq":[[10,5],[11,5],[11,5]]}
 cmd key l
-rng rn2(70)=4 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=4 @maybe_generate_rnd_mon allmain.c:175
 rng rn2(2)=1 @exercise attrib.c:509
-rng rn2(73)=20 @moveloop_core allmain.c:360
+rng rn2(73)=20 @moveloop_core allmain.c:376
 hero moves=5 utrap=2818 props=[[1,131072,0,0],[2,0,0,352321536],[23,0,0,96]] track={"cnt":4,"pnt":4,"sq":[[10,5],[11,5],[11,5],[11,5]]}
 cmd key h
-rng rn2(70)=43 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(73)=40 @moveloop_core allmain.c:360
+rng rn2(70)=43 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(73)=40 @moveloop_core allmain.c:376
 hero moves=6 utrap=2561 props=[[1,131072,0,0],[2,0,0,352321536],[23,0,0,95]] track={"cnt":5,"pnt":5,"sq":[[10,5],[11,5],[11,5],[11,5],[11,5]]}
 cmd key h
-word hliquid "purified water" @ trapmove(hack.c:1626)
+word hliquid "purified water" @ trapmove(hack.c:1628)
 msg You pull yourself to the edge of the purified water.
-rng rn2(70)=4 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(73)=59 @moveloop_core allmain.c:360
+rng rn2(70)=4 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(73)=59 @moveloop_core allmain.c:376
 hero moves=7 utrap=0 utraptype=0 props=[[1,131072,0,0],[2,0,0,352321536],[23,0,0,94]] track={"cnt":6,"pnt":6,"sq":[[10,5],[11,5],[11,5],[11,5],[11,5],[11,5]]}
 cmd key ^X
 menu Wizard the Valkyrie's attributes:

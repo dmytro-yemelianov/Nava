@@ -75,25 +75,25 @@ hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=17 luck=0 uluck=0 mo
 cmd key ^W
 ask For what do you wish?
 cmd line Excalibur
-rng rnd(2)=1 @next_ident mkobj.c:521
-rng rn2(11)=7 @mksobj_init mkobj.c:878
-rng rn2(10)=0 @mksobj_init mkobj.c:881
-rng rne(3)=4 @mksobj_init mkobj.c:883
-rng rn2(1)=0 @readobjnam objnam.c:5374
+rng rnd(2)=1 @next_ident mkobj.c:528
+rng rn2(11)=7 @mksobj_init mkobj.c:885
+rng rn2(10)=0 @mksobj_init mkobj.c:888
+rng rne(3)=4 @mksobj_init mkobj.c:890
+rng rn2(1)=0 @readobjnam objnam.c:5438
 msg You are blasted by the long sword named Excalibur's power!
 rng d(4,10)=28 @touch_artifact artifact.c:953
 rng rn2(2)=0 @exercise attrib.c:509
 msg a - a long sword named Excalibur.
-rng rn2(100)=50 @makewish zap.c:6422
+rng rn2(100)=50 @makewish zap.c:6470
 hero hp=872 ident=58 pack=[{"o_id":57,"otyp":54,"quan":1,"spe":-4,"corpsenm":-1,"owt":40,"oartifact":1,"cursed":1,"dknown":1,"invlet":97,"oname":"Excalibur"}]
 cmd key ^W
 ask For what do you wish?
 cmd line food ration
-rng rn2(381)=64 @rnd_otyp_by_namedesc objnam.c:3522
-rng rnd(2)=1 @next_ident mkobj.c:521
-rng rn2(6)=2 @mksobj_init mkobj.c:971
+rng rn2(381)=64 @rnd_otyp_by_namedesc objnam.c:3583
+rng rnd(2)=1 @next_ident mkobj.c:528
+rng rn2(6)=2 @mksobj_init mkobj.c:978
 msg b - a food ration.
-rng rn2(100)=3 @makewish zap.c:6422
+rng rn2(100)=3 @makewish zap.c:6470
 hero ident=59 pack=[{"o_id":57,"otyp":54,"quan":1,"spe":-4,"corpsenm":-1,"owt":40,"oartifact":1,"cursed":1,"dknown":1,"invlet":97,"oname":"Excalibur"},{"o_id":58,"otyp":293,"quan":1,"spe":0,"corpsenm":-1,"owt":20,"known":1,"dknown":1,"age":1,"invlet":98}]
 cmd key #
 cmd ext conduct
@@ -108,5 +108,5 @@ win  You have never had a pet.
 win  You have never genocided any monsters.
 win  You have never polymorphed an object.
 win  You have never changed form.
-win  You have used 2 wishes (1 for an artifact).
+win  You have attempted 2 wishes (1 for an artifact).
 cmd key \e

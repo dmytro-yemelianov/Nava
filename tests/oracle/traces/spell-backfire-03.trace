@@ -4,11 +4,11 @@
 # gender: female
 # align: neutral
 # St: 8
-# Dx: 16
-# Co: 12
+# Dx: 15
+# Co: 14
 # In: 18
-# Wi: 9
-# Ch: 12
+# Wi: 10
+# Ch: 10
 # hp: 900
 # hpmax: 900
 # pw: 500
@@ -24,15 +24,16 @@
 # debug_flags: mongen=on hunger=off
 # seed: 999068491
 # now: 1797163200
+# script-hash: 9052627a51d826c1
 # end-St: 8
-# end-Dx: 16
-# end-Co: 12
+# end-Dx: 15
+# end-Co: 14
 # end-In: 18
-# end-Wi: 9
-# end-Ch: 12
+# end-Wi: 10
+# end-Ch: 10
 # end-hp: 900
 # end-hpmax: 900
-# end-pw: 497
+# end-pw: 499
 # end-pwmax: 500
 # end-xl: 1
 # end-exp: 0
@@ -70,7 +71,7 @@ level stair 70,18 up=1 ladder=0 to=7,5 traversed=0
 level floor
 level regions n=0 list=[]
 level timers n=0 list=[]
-hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=8 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=74 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=343 umonster=343 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=343 race=260 gold=0 ux0=57 uy0=11 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=500 uenmax=500 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=12 ublessed=0 multi=0 mon_moving=0 int=18 wis=9 dex=16 con=12 cha=12 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[] track={"cnt":0,"pnt":0,"sq":[]} spells=[[376,1,0]] skills=[[1,1,4,0],[2,1,3,0],[3,1,3,0],[5,1,2,0],[10,1,3,0],[11,1,2,0],[15,2,4,20],[16,1,3,0],[17,1,2,0],[18,1,2,0],[21,1,3,0],[23,1,4,0],[24,1,2,0],[28,2,4,20],[29,1,3,0],[30,1,4,0],[31,2,3,20],[32,1,3,0],[33,1,4,0],[34,1,4,0],[35,1,2,0],[37,1,2,0]] weaponslots=0 skillsadvanced=0 mh=0 mhmax=0 mtimedone=0 ulevelmax=1 macurr=[0,0,0,0,0,0] mamax=[0,0,0,0,0,0] amax=[8,18,9,16,12,12] uhpinc=[12] ueninc=[6] uspellprot=0 usptime=0 uspmtime=0 ugifts=0 pack=[]
+hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=8 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=72 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=343 umonster=343 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=343 race=260 gold=0 ux0=23 uy0=7 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=500 uenmax=500 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=12 ublessed=0 multi=0 mon_moving=0 int=18 wis=10 dex=15 con=14 cha=10 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[] track={"cnt":0,"pnt":0,"sq":[]} spells=[[376,1,0]] skills=[[1,1,4,0],[2,1,3,0],[3,1,3,0],[5,1,2,0],[10,1,3,0],[11,1,2,0],[15,2,4,20],[16,1,3,0],[17,1,2,0],[18,1,2,0],[21,1,3,0],[23,1,4,0],[24,1,2,0],[28,2,4,20],[29,1,3,0],[30,1,4,0],[31,2,3,20],[32,1,3,0],[33,1,4,0],[34,1,4,0],[35,1,2,0],[37,1,2,0]] weaponslots=0 skillsadvanced=0 mh=0 mhmax=0 mtimedone=0 ulevelmax=1 macurr=[0,0,0,0,0,0] mamax=[0,0,0,0,0,0] amax=[8,18,10,15,14,10] uhpinc=[12] ueninc=[6] uspellprot=0 usptime=0 uspmtime=0 ugifts=0 lastinvnr=51 umconf=0 pack=[]
 cmd key Z
 menu     Name                 Level Category     Fail Retention  turns
 menu force bolt             1   attack         0%    (gone)      0
@@ -78,17 +79,16 @@ ask Choose which spell to cast
 cmd pick a
 msg Your knowledge of this spell is twisted.
 msg It invokes nightmarish images in your mind...
-rng rn2(10)=6 @spell_backfire spell.c:1194
-rng rnd(5)=3 @spelleffects_check spell.c:1255
-rng rn2(70)=34 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(88)=77 @moveloop_core allmain.c:360
-hero moves=2 uen=497 props=[[13,0,0,1],[14,0,0,3]] track={"cnt":1,"pnt":1,"sq":[[10,5]]}
+rng rn2(10)=3 @spell_backfire spell.c:1208
+rng rnd(5)=1 @spelleffects_check spell.c:1269
+rng rn2(70)=67 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(85)=4 @moveloop_core allmain.c:376
+hero moves=2 uen=499 props=[[14,0,0,5]] track={"cnt":1,"pnt":1,"sq":[[10,5]]}
 cmd key s
-rng rn2(70)=39 @maybe_generate_rnd_mon allmain.c:166
-msg You feel a bit steadier now.
-rng rn2(88)=4 @moveloop_core allmain.c:360
-hero moves=3 props=[[14,0,0,2]] track={"cnt":2,"pnt":2,"sq":[[10,5],[10,5]]}
+rng rn2(70)=6 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(85)=77 @moveloop_core allmain.c:376
+hero moves=3 props=[[14,0,0,4]] track={"cnt":2,"pnt":2,"sq":[[10,5],[10,5]]}
 cmd key s
-rng rn2(70)=31 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(88)=68 @moveloop_core allmain.c:360
-hero moves=4 props=[[14,0,0,1]] track={"cnt":3,"pnt":3,"sq":[[10,5],[10,5],[10,5]]}
+rng rn2(70)=34 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(85)=22 @moveloop_core allmain.c:376
+hero moves=4 props=[[14,0,0,3]] track={"cnt":3,"pnt":3,"sq":[[10,5],[10,5],[10,5]]}

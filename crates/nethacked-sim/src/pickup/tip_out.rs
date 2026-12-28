@@ -181,6 +181,8 @@ impl SimulationWorld {
         let (name, plural) = (self.doname_observe(otmp), self.is_plural(otmp));
         let line = Messages::tumbles_and_blasts(&name, plural, self.locale);
         say(events, &line);
+        // keep the bag until it's used up below
+        self.arena.items[target].obj.in_use = true;
         if self.otyp(otmp) == Some(K::BAG_OF_HOLDING) {
             self.do_boh_explosion(otmp, !held, events); // one bag of holding into another
         }

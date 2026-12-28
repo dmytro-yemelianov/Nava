@@ -75,13 +75,13 @@ hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=19 luck=0 uluck=0 mo
 cmd key a
 ask What do you want to use or apply? [a or ?*]
 cmd yn a
-rng rn2(13)=12 @hornoplenty mkobj.c:2867
-rng rnd(1000)=582 @mkobj mkobj.c:289
-rng rnd(2)=1 @next_ident mkobj.c:521
-rng rn2(6)=1 @mksobj_init mkobj.c:971
-rng rn2(7)=2 @hornoplenty mkobj.c:2880
+rng rn2(13)=12 @hornoplenty mkobj.c:2902
+rng rnd(1000)=582 @mkobj_otyp_from_oclass mkobj.c:288
+rng rnd(2)=1 @next_ident mkobj.c:528
+rng rn2(6)=1 @mksobj_init mkobj.c:978
+rng rn2(7)=2 @hornoplenty mkobj.c:2915
 msg Some food spills out.
 msg b - a food ration.
-rng rn2(70)=32 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=61 @moveloop_core allmain.c:360
+rng rn2(70)=32 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=61 @moveloop_core allmain.c:376
 hero moves=2 ident=42 track={"cnt":1,"pnt":1,"sq":[[10,5]]} lastinvnr=1 hero_seq=17 pack=[{"o_id":39,"otyp":252,"quan":1,"spe":8,"corpsenm":-1,"owt":18,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":97},{"o_id":41,"otyp":293,"quan":1,"spe":0,"corpsenm":-1,"owt":20,"known":1,"dknown":1,"age":1,"invlet":98}]

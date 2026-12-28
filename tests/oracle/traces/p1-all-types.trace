@@ -79,27 +79,27 @@ sq 14 5 typ=25 flags=0 lit=1 pile=[{"o_id":53,"otyp":34,"quan":1,"spe":0,"corpse
 hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=17 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=55 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=0 ux0=42 uy0=11 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=500 uenmax=500 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 multi=0 mon_moving=0 int=8 wis=11 dex=13 con=18 cha=9 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[2,0,0,352321536]] track={"cnt":0,"pnt":0,"sq":[]} pack=[]
 cmd key l
 msg $ - 20 gold pieces.
-rng rn2(70)=52 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=39 @moveloop_core allmain.c:360
+rng rn2(70)=52 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=39 @moveloop_core allmain.c:376
 sq 11 5 pile=[]
 sq 13 5 pile=[{"o_id":52,"otyp":339,"quan":1,"spe":0,"corpsenm":-1,"owt":5,"known":1,"dknown":1,"age":1}]
 hero x=11 moves=2 gold=20 ux0=10 uy0=5 goldoid=49 track={"cnt":1,"pnt":1,"sq":[[11,5]]} pack=[{"o_id":49,"otyp":438,"quan":20,"spe":0,"corpsenm":-1,"owt":1,"known":1,"dknown":1,"age":1,"invlet":36}]
 cmd key l
 msg a - a purple-red potion.
-rng rn2(70)=57 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=48 @moveloop_core allmain.c:360
+rng rn2(70)=57 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=48 @moveloop_core allmain.c:376
 sq 12 5 pile=[]
 sq 14 5 pile=[{"o_id":53,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"dknown":1,"age":1}]
 hero x=12 moves=3 ux0=11 track={"cnt":2,"pnt":2,"sq":[[11,5],[12,5]]} pack=[{"o_id":49,"otyp":438,"quan":20,"spe":0,"corpsenm":-1,"owt":1,"known":1,"dknown":1,"age":1,"invlet":36},{"o_id":51,"otyp":317,"quan":1,"spe":0,"corpsenm":0,"owt":20,"known":1,"dknown":1,"age":1,"invlet":97}]
 cmd key l
 msg b - a scroll labeled VELOX NEB.
-rng rn2(70)=0 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=37 @moveloop_core allmain.c:360
+rng rn2(70)=0 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=37 @moveloop_core allmain.c:376
 sq 13 5 pile=[]
 hero x=13 moves=4 ux0=12 track={"cnt":3,"pnt":3,"sq":[[11,5],[12,5],[13,5]]} pack=[{"o_id":49,"otyp":438,"quan":20,"spe":0,"corpsenm":-1,"owt":1,"known":1,"dknown":1,"age":1,"invlet":36},{"o_id":51,"otyp":317,"quan":1,"spe":0,"corpsenm":0,"owt":20,"known":1,"dknown":1,"age":1,"invlet":97},{"o_id":52,"otyp":339,"quan":1,"spe":0,"corpsenm":-1,"owt":5,"known":1,"dknown":1,"age":1,"invlet":98}]
 cmd key l
 msg c - a dagger.
-rng rn2(70)=8 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=60 @moveloop_core allmain.c:360
+rng rn2(70)=8 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=60 @moveloop_core allmain.c:376
 sq 14 5 pile=[]
 hero x=14 moves=5 ux0=13 track={"cnt":4,"pnt":4,"sq":[[11,5],[12,5],[13,5],[14,5]]} pack=[{"o_id":49,"otyp":438,"quan":20,"spe":0,"corpsenm":-1,"owt":1,"known":1,"dknown":1,"age":1,"invlet":36},{"o_id":51,"otyp":317,"quan":1,"spe":0,"corpsenm":0,"owt":20,"known":1,"dknown":1,"age":1,"invlet":97},{"o_id":52,"otyp":339,"quan":1,"spe":0,"corpsenm":-1,"owt":5,"known":1,"dknown":1,"age":1,"invlet":98},{"o_id":53,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"dknown":1,"age":1,"invlet":99}]

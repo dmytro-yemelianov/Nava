@@ -4,8 +4,8 @@
 # gender: female
 # align: neutral
 # St: 13
-# Dx: 13
-# Co: 11
+# Dx: 12
+# Co: 12
 # In: 18
 # Wi: 9
 # Ch: 11
@@ -26,8 +26,8 @@
 # now: 1797163200
 # script-hash: e6e491e6ba052fd3
 # end-St: 13
-# end-Dx: 13
-# end-Co: 11
+# end-Dx: 12
+# end-Co: 12
 # end-In: 18
 # end-Wi: 9
 # end-Ch: 11
@@ -71,7 +71,7 @@ level stair 70,18 up=1 ladder=0 to=7,5 traversed=0
 level floor
 level regions n=0 list=[]
 level timers n=0 list=[]
-hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=13 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=63 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=343 umonster=343 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=343 race=260 gold=0 ux0=30 uy0=4 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=500 uenmax=500 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=12 ublessed=0 multi=0 mon_moving=0 int=18 wis=9 dex=13 con=11 cha=11 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[] track={"cnt":0,"pnt":0,"sq":[]} pack=[]
+hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=13 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=69 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=343 umonster=343 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=343 race=260 gold=0 ux0=45 uy0=6 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=500 uenmax=500 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=12 ublessed=0 multi=0 mon_moving=0 int=18 wis=9 dex=12 con=12 cha=11 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[] track={"cnt":0,"pnt":0,"sq":[]} pack=[]
 cmd key ^X
 menu Wizard the Wizard's attributes:
 menu
@@ -93,15 +93,15 @@ menu  Autopickup is off.
 menu
 menu Characteristics:
 menu  Your strength is 13.
-menu  Your dexterity is 13.
-menu  Your constitution is 11.
+menu  Your dexterity is 12.
+menu  Your constitution is 12.
 menu  Your intelligence is 18.
 menu  Your wisdom is 9.
 menu  Your charisma is 11.
 menu
 menu Status:
 menu  You aren't hungry <900>.
-menu  You are unencumbered <-650>.
+menu  You are unencumbered <-675>.
 menu  You are bare handed.
 menu  You are unskilled in bare handed combat.
 menu  You aren't wearing any armor.

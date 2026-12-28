@@ -24,15 +24,16 @@
 # debug_flags: mongen=on hunger=on
 # seed: 91962668
 # now: 1797163200
+# script-hash: dcc6576bdc7b65c9
 level dgn draws rn2(3)=2 rn2(2)=0 rn2(100)=15 rn2(5)=2 rn2(100)=44 rn2(100)=58 rn2(100)=35 rn2(100)=52 rn2(100)=88 rn2(4)=2 rn2(5)=2 rn2(3)=0 rn2(4)=2 rn2(1)=0 rn2(100)=86 rn2(5)=0 rn2(1)=0 rn2(100)=17 rn2(100)=46 rn2(100)=28 rn2(100)=96 rn2(100)=40 rn2(100)=20 rn2(100)=1 rn2(100)=70 rn2(100)=96 rn2(100)=50 rn2(100)=75 rn2(1)=0 rn2(1)=0 rn2(4)=0 rn2(4)=1 rn2(4)=1 rn2(6)=0 rn2(1)=0 rn2(1)=0 rn2(3)=0 rn2(4)=2 rn2(3)=2 rn2(100)=54 rn2(2)=0 rn2(3)=1 rn2(100)=98 rn2(100)=17 rn2(2)=1 rn2(1)=0 rn2(100)=82 rn2(2)=1 rn2(2)=0 rn2(100)=37 rn2(100)=70 rn2(100)=12 rn2(1)=0 rn2(1)=0 rn2(1)=0 rn2(100)=2 rn2(1)=0 rn2(100)=30 rn2(100)=16 rn2(100)=32 rn2(100)=5 rn2(1)=0 rn2(1)=0 rn2(1)=0 rn2(1)=0 rn2(100)=90 rn2(4)=0 rn2(100)=39 rn2(1)=0 rn2(100)=71 rn2(5)=3 rn2(100)=44 rn2(100)=63 rn2(100)=76 rn2(1)=0 rn2(1)=0 rn2(1)=0 rn2(100)=36 rn2(1)=0 rn2(100)=31 rn2(100)=92 rn2(100)=49 rn2(100)=91 rn2(100)=93 rn2(100)=7 rn2(1)=0 rn2(1)=0 rn2(1)=0 rn2(1)=0 rn2(1)=0 rn2(1)=0 rn2(100)=81 rn2(100)=19 rn2(100)=53 rn2(1)=0 rn2(1)=0 rn2(7)=1 rn2(7)=3 rn2(7)=6 rn2(7)=5 rn2(7)=0
 level dgn begin n=9 tune=BDGFA
 level dgn dungeon 0 name="The Dungeons of Doom" proto="" fill="" themes="themerms.lua" flags=0 entry=1 num=27 ledger=0 depth=1
 level dgn dungeon 1 name="Gehennom" proto="" fill="hellfill" themes="" flags=6 entry=1 num=20 ledger=27 depth=28
-level dgn dungeon 2 name="The Gnomish Mines" proto="" fill="minefill" themes="" flags=4 entry=1 num=8 ledger=47 depth=5
+level dgn dungeon 2 name="The Gnomish Mines" proto="" fill="minefill" themes="" flags=68 entry=1 num=8 ledger=47 depth=5
 level dgn dungeon 3 name="The Quest" proto="" fill="" themes="" flags=0 entry=1 num=6 ledger=55 depth=14
-level dgn dungeon 4 name="Sokoban" proto="" fill="" themes="" flags=4 entry=4 num=4 ledger=61 depth=4
+level dgn dungeon 4 name="Sokoban" proto="" fill="" themes="" flags=36 entry=4 num=4 ledger=61 depth=4
 level dgn dungeon 5 name="Fort Ludios" proto="" fill="" themes="" flags=4 entry=1 num=1 ledger=65 depth=19
-level dgn dungeon 6 name="Vlad's Tower" proto="tower" fill="" themes="" flags=4 entry=3 num=3 ledger=66 depth=37
+level dgn dungeon 6 name="Vlad's Tower" proto="tower" fill="" themes="" flags=20 entry=3 num=3 ledger=66 depth=37
 level dgn dungeon 7 name="The Elemental Planes" proto="" fill="" themes="" flags=4 entry=5 num=6 ledger=69 depth=-5
 level dgn dungeon 8 name="The Tutorial" proto="" fill="" themes="" flags=132 entry=1 num=2 ledger=75 depth=1
 level dgn branches list=[[6,2,0,1,7,5,1],[1,0,0,4,2,1,0],[3,0,0,8,4,4,1],[2,3,0,14,3,1,0],[0,1,0,27,1,1,0],[5,0,1,13,6,3,1],[4,3,9,19,5,1,0]]
@@ -144,50 +145,50 @@ sq 19 5 typ=25 flags=0 lit=1 pile=[{"o_id":131,"otyp":265,"quan":1,"spe":0,"corp
 sq 21 5 typ=25 flags=0 lit=1 pile=[{"o_id":133,"otyp":265,"quan":1,"spe":0,"corpsenm":369,"owt":1450,"known":1,"age":1,"timed":1,"timers":[[1,289]]}]
 sq 24 5 typ=25 flags=0 lit=1 pile=[{"o_id":136,"otyp":265,"quan":1,"spe":0,"corpsenm":369,"owt":1450,"known":1,"age":1,"timed":1,"timers":[[1,298]]}]
 sq 26 5 typ=25 flags=0 lit=1 pile=[{"o_id":146,"otyp":265,"quan":1,"spe":0,"corpsenm":369,"owt":1450,"known":1,"age":1,"timed":1,"timers":[[1,242]]}]
-sq 59 5 typ=25 flags=0 lit=1 pile=[{"o_id":166,"otyp":265,"quan":1,"spe":0,"corpsenm":275,"owt":1450,"known":1,"age":1,"timed":1,"timers":[[1,324]]}]
-sq 64 5 typ=25 flags=0 lit=1 pile=[{"o_id":167,"otyp":265,"quan":2,"spe":0,"corpsenm":275,"owt":2900,"known":1,"age":1,"timed":1,"timers":[[1,249]]}]
-sq 70 5 typ=25 flags=0 lit=1 pile=[{"o_id":161,"otyp":265,"quan":3,"spe":0,"corpsenm":275,"owt":4350,"known":1,"age":1,"timed":1,"timers":[[1,234]]}]
+sq 59 5 typ=25 flags=0 lit=1 pile=[{"o_id":166,"otyp":265,"quan":1,"spe":1,"corpsenm":275,"owt":1450,"known":1,"age":1,"timed":1,"timers":[[1,324]]}]
+sq 64 5 typ=25 flags=0 lit=1 pile=[{"o_id":167,"otyp":265,"quan":2,"spe":1,"corpsenm":275,"owt":2900,"known":1,"age":1,"timed":1,"timers":[[1,249]]}]
+sq 70 5 typ=25 flags=0 lit=1 pile=[{"o_id":161,"otyp":265,"quan":3,"spe":1,"corpsenm":275,"owt":4350,"known":1,"age":1,"timed":1,"timers":[[1,234]]}]
 sq 12 6 typ=0 flags=0 lit=0 pile=[{"o_id":234,"otyp":438,"quan":22,"spe":0,"corpsenm":-1,"owt":1,"known":1,"age":1}]
 sq 25 6 typ=25 flags=0 lit=1 pile=[{"o_id":145,"otyp":265,"quan":2,"spe":0,"corpsenm":369,"owt":2900,"known":1,"age":1,"timed":1,"timers":[[1,268]]}]
-sq 62 6 typ=25 flags=0 lit=1 pile=[{"o_id":165,"otyp":265,"quan":1,"spe":0,"corpsenm":275,"owt":1450,"known":1,"age":1,"timed":1,"timers":[[1,259]]}]
-sq 65 6 typ=25 flags=0 lit=1 pile=[{"o_id":158,"otyp":265,"quan":1,"spe":0,"corpsenm":275,"owt":1450,"known":1,"age":1,"timed":1,"timers":[[1,238]]}]
-sq 67 6 typ=25 flags=0 lit=1 pile=[{"o_id":150,"otyp":265,"quan":1,"spe":0,"corpsenm":275,"owt":1450,"known":1,"age":1,"timed":1,"timers":[[1,320]]}]
+sq 62 6 typ=25 flags=0 lit=1 pile=[{"o_id":165,"otyp":265,"quan":1,"spe":1,"corpsenm":275,"owt":1450,"known":1,"age":1,"timed":1,"timers":[[1,259]]}]
+sq 65 6 typ=25 flags=0 lit=1 pile=[{"o_id":158,"otyp":265,"quan":1,"spe":1,"corpsenm":275,"owt":1450,"known":1,"age":1,"timed":1,"timers":[[1,238]]}]
+sq 67 6 typ=25 flags=0 lit=1 pile=[{"o_id":150,"otyp":265,"quan":1,"spe":1,"corpsenm":275,"owt":1450,"known":1,"age":1,"timed":1,"timers":[[1,320]]}]
 sq 65 7 typ=25 flags=0 lit=1 pile=[{"o_id":147,"otyp":265,"quan":1,"spe":0,"corpsenm":334,"owt":1450,"known":1,"age":1,"timed":1,"timers":[[1,267]]}]
-sq 62 8 typ=25 flags=0 lit=1 pile=[{"o_id":163,"otyp":265,"quan":1,"spe":0,"corpsenm":275,"owt":1450,"known":1,"age":1,"timed":1,"timers":[[1,271]]}]
-sq 63 8 typ=25 flags=0 lit=1 pile=[{"o_id":153,"otyp":265,"quan":1,"spe":0,"corpsenm":275,"owt":1450,"known":1,"age":1,"timed":1,"timers":[[1,266]]}]
-sq 70 8 typ=25 flags=0 lit=1 pile=[{"o_id":156,"otyp":265,"quan":1,"spe":0,"corpsenm":275,"owt":1450,"known":1,"age":1,"timed":1,"timers":[[1,314]]}]
-sq 71 8 typ=25 flags=0 lit=1 pile=[{"o_id":152,"otyp":265,"quan":1,"spe":0,"corpsenm":275,"owt":1450,"known":1,"age":1,"timed":1,"timers":[[1,242]]}]
+sq 62 8 typ=25 flags=0 lit=1 pile=[{"o_id":163,"otyp":265,"quan":1,"spe":1,"corpsenm":275,"owt":1450,"known":1,"age":1,"timed":1,"timers":[[1,271]]}]
+sq 63 8 typ=25 flags=0 lit=1 pile=[{"o_id":153,"otyp":265,"quan":1,"spe":1,"corpsenm":275,"owt":1450,"known":1,"age":1,"timed":1,"timers":[[1,266]]}]
+sq 70 8 typ=25 flags=0 lit=1 pile=[{"o_id":156,"otyp":265,"quan":1,"spe":1,"corpsenm":275,"owt":1450,"known":1,"age":1,"timed":1,"timers":[[1,314]]}]
+sq 71 8 typ=25 flags=0 lit=1 pile=[{"o_id":152,"otyp":265,"quan":1,"spe":1,"corpsenm":275,"owt":1450,"known":1,"age":1,"timed":1,"timers":[[1,242]]}]
 sq 4 9 typ=24 flags=0 lit=0 pile=[{"o_id":220,"otyp":333,"quan":1,"spe":0,"corpsenm":-1,"owt":5,"known":1,"age":1}]
-sq 65 9 typ=25 flags=0 lit=1 pile=[{"o_id":148,"otyp":265,"quan":1,"spe":0,"corpsenm":275,"owt":1450,"known":1,"age":1,"timed":1,"timers":[[1,256]]}]
-sq 40 11 typ=25 flags=0 lit=1 pile=[{"o_id":188,"otyp":265,"quan":1,"spe":0,"corpsenm":333,"owt":1450,"known":1,"age":1,"timed":1,"timers":[[1,260]]}]
+sq 65 9 typ=25 flags=0 lit=1 pile=[{"o_id":148,"otyp":265,"quan":1,"spe":1,"corpsenm":275,"owt":1450,"known":1,"age":1,"timed":1,"timers":[[1,256]]}]
+sq 40 11 typ=25 flags=0 lit=1 pile=[{"o_id":188,"otyp":265,"quan":1,"spe":1,"corpsenm":333,"owt":1450,"known":1,"age":1,"timed":1,"timers":[[1,260]]}]
 sq 33 12 typ=24 flags=0 lit=0 pile=[{"o_id":219,"otyp":475,"quan":1,"spe":0,"corpsenm":0,"owt":6000,"known":1,"dknown":1,"age":1}]
-sq 36 12 typ=25 flags=0 lit=1 pile=[{"o_id":174,"otyp":265,"quan":1,"spe":0,"corpsenm":333,"owt":1450,"known":1,"age":1,"timed":1,"timers":[[1,233]]}]
+sq 36 12 typ=25 flags=0 lit=1 pile=[{"o_id":174,"otyp":265,"quan":1,"spe":1,"corpsenm":333,"owt":1450,"known":1,"age":1,"timed":1,"timers":[[1,233]]}]
 sq 71 12 typ=0 flags=0 lit=0 pile=[{"o_id":248,"otyp":438,"quan":12,"spe":0,"corpsenm":-1,"owt":1,"known":1,"age":1}]
 sq 10 13 typ=25 flags=0 lit=1 pile=[{"o_id":193,"otyp":265,"quan":1,"spe":0,"corpsenm":342,"owt":1450,"known":1,"age":1,"timed":1,"timers":[[1,233]]}]
-sq 38 13 typ=25 flags=0 lit=1 pile=[{"o_id":178,"otyp":265,"quan":1,"spe":0,"corpsenm":333,"owt":1450,"known":1,"age":1,"timed":1,"timers":[[1,263]]}]
-sq 40 13 typ=25 flags=0 lit=1 pile=[{"o_id":172,"otyp":265,"quan":3,"spe":0,"corpsenm":333,"owt":4350,"known":1,"age":1,"timed":1,"timers":[[1,234]]}]
+sq 38 13 typ=25 flags=0 lit=1 pile=[{"o_id":178,"otyp":265,"quan":1,"spe":1,"corpsenm":333,"owt":1450,"known":1,"age":1,"timed":1,"timers":[[1,263]]}]
+sq 40 13 typ=25 flags=0 lit=1 pile=[{"o_id":172,"otyp":265,"quan":3,"spe":1,"corpsenm":333,"owt":4350,"known":1,"age":1,"timed":1,"timers":[[1,234]]}]
 sq 49 13 typ=25 flags=0 lit=1 pile=[{"o_id":231,"otyp":438,"quan":25,"spe":0,"corpsenm":-1,"owt":1,"known":1,"age":1}]
 sq 71 13 typ=0 flags=0 lit=0 pile=[{"o_id":249,"otyp":468,"quan":1,"spe":0,"corpsenm":0,"owt":1,"known":1,"age":1}]
 sq 9 14 typ=25 flags=0 lit=1 pile=[{"o_id":215,"otyp":265,"quan":1,"spe":0,"corpsenm":371,"owt":1450,"known":1,"age":1,"timed":1,"timers":[[1,238]]}]
 sq 10 14 typ=25 flags=0 lit=1 pile=[{"o_id":216,"otyp":265,"quan":1,"spe":0,"corpsenm":371,"owt":1450,"known":1,"age":1,"timed":1,"timers":[[1,241]]}]
 sq 25 14 typ=25 flags=0 lit=1 pile=[{"o_id":229,"otyp":438,"quan":3,"spe":0,"corpsenm":-1,"owt":1,"known":1,"age":1}]
-sq 36 14 typ=25 flags=0 lit=1 pile=[{"o_id":176,"otyp":265,"quan":1,"spe":0,"corpsenm":333,"owt":1450,"known":1,"age":1,"timed":1,"timers":[[1,246]]}]
-sq 38 14 typ=25 flags=0 lit=1 pile=[{"o_id":170,"otyp":265,"quan":1,"spe":0,"corpsenm":333,"owt":1450,"known":1,"age":1,"timed":1,"timers":[[1,269]]}]
+sq 36 14 typ=25 flags=0 lit=1 pile=[{"o_id":176,"otyp":265,"quan":1,"spe":1,"corpsenm":333,"owt":1450,"known":1,"age":1,"timed":1,"timers":[[1,246]]}]
+sq 38 14 typ=25 flags=0 lit=1 pile=[{"o_id":170,"otyp":265,"quan":1,"spe":1,"corpsenm":333,"owt":1450,"known":1,"age":1,"timed":1,"timers":[[1,269]]}]
 sq 8 15 typ=25 flags=0 lit=1 pile=[{"o_id":201,"otyp":265,"quan":1,"spe":0,"corpsenm":371,"owt":1450,"known":1,"age":1,"timed":1,"timers":[[1,242]]}]
 sq 10 15 typ=25 flags=0 lit=1 pile=[{"o_id":218,"otyp":265,"quan":1,"spe":0,"corpsenm":371,"owt":1450,"known":1,"age":1,"timed":1,"timers":[[1,251]]}]
 sq 11 15 typ=25 flags=0 lit=1 pile=[{"o_id":211,"otyp":265,"quan":1,"spe":0,"corpsenm":371,"owt":1450,"known":1,"age":1,"timed":1,"timers":[[1,266]]}]
-sq 36 15 typ=25 flags=0 lit=1 pile=[{"o_id":175,"otyp":265,"quan":1,"spe":0,"corpsenm":333,"owt":1450,"known":1,"age":1,"timed":1,"timers":[[1,235]]}]
-sq 37 15 typ=25 flags=0 lit=1 pile=[{"o_id":186,"otyp":265,"quan":1,"spe":0,"corpsenm":333,"owt":1450,"known":1,"age":1,"timed":1,"timers":[[1,239]]}]
-sq 39 15 typ=25 flags=0 lit=1 pile=[{"o_id":180,"otyp":265,"quan":1,"spe":0,"corpsenm":333,"owt":1450,"known":1,"age":1,"timed":1,"timers":[[1,244]]}]
-sq 40 15 typ=25 flags=0 lit=1 pile=[{"o_id":169,"otyp":265,"quan":1,"spe":0,"corpsenm":333,"owt":1450,"known":1,"age":1,"timed":1,"timers":[[1,267]]}]
+sq 36 15 typ=25 flags=0 lit=1 pile=[{"o_id":175,"otyp":265,"quan":1,"spe":1,"corpsenm":333,"owt":1450,"known":1,"age":1,"timed":1,"timers":[[1,235]]}]
+sq 37 15 typ=25 flags=0 lit=1 pile=[{"o_id":186,"otyp":265,"quan":1,"spe":1,"corpsenm":333,"owt":1450,"known":1,"age":1,"timed":1,"timers":[[1,239]]}]
+sq 39 15 typ=25 flags=0 lit=1 pile=[{"o_id":180,"otyp":265,"quan":1,"spe":1,"corpsenm":333,"owt":1450,"known":1,"age":1,"timed":1,"timers":[[1,244]]}]
+sq 40 15 typ=25 flags=0 lit=1 pile=[{"o_id":169,"otyp":265,"quan":1,"spe":1,"corpsenm":333,"owt":1450,"known":1,"age":1,"timed":1,"timers":[[1,267]]}]
 sq 58 15 typ=0 flags=0 lit=0 pile=[{"o_id":242,"otyp":438,"quan":4,"spe":0,"corpsenm":-1,"owt":1,"known":1,"age":1}]
 sq 9 16 typ=25 flags=0 lit=1 pile=[{"o_id":196,"otyp":265,"quan":3,"spe":0,"corpsenm":371,"owt":4350,"known":1,"age":1,"timed":1,"timers":[[1,261]]}]
 sq 10 16 typ=25 flags=0 lit=1 pile=[{"o_id":195,"otyp":265,"quan":1,"spe":0,"corpsenm":342,"owt":1450,"known":1,"age":1,"timed":1,"timers":[[1,244]]}]
 sq 12 16 typ=25 flags=0 lit=1 pile=[{"o_id":205,"otyp":265,"quan":1,"spe":0,"corpsenm":371,"owt":1450,"known":1,"age":1,"timed":1,"timers":[[1,367]]},{"o_id":190,"otyp":265,"quan":1,"spe":0,"corpsenm":342,"owt":1450,"known":1,"age":1,"timed":1,"timers":[[1,271]]}]
 sq 13 16 typ=25 flags=0 lit=1 pile=[{"o_id":217,"otyp":265,"quan":1,"spe":0,"corpsenm":371,"owt":1450,"known":1,"age":1,"timed":1,"timers":[[1,304]]}]
-sq 36 16 typ=25 flags=0 lit=1 pile=[{"o_id":182,"otyp":265,"quan":1,"spe":0,"corpsenm":333,"owt":1450,"known":1,"age":1,"timed":1,"timers":[[1,255]]}]
-sq 37 16 typ=25 flags=0 lit=1 pile=[{"o_id":183,"otyp":265,"quan":1,"spe":0,"corpsenm":333,"owt":1450,"known":1,"age":1,"timed":1,"timers":[[1,275]]}]
-sq 40 16 typ=25 flags=0 lit=1 pile=[{"o_id":179,"otyp":265,"quan":1,"spe":0,"corpsenm":333,"owt":1450,"known":1,"age":1,"timed":1,"timers":[[1,258]]}]
+sq 36 16 typ=25 flags=0 lit=1 pile=[{"o_id":182,"otyp":265,"quan":1,"spe":1,"corpsenm":333,"owt":1450,"known":1,"age":1,"timed":1,"timers":[[1,255]]}]
+sq 37 16 typ=25 flags=0 lit=1 pile=[{"o_id":183,"otyp":265,"quan":1,"spe":1,"corpsenm":333,"owt":1450,"known":1,"age":1,"timed":1,"timers":[[1,275]]}]
+sq 40 16 typ=25 flags=0 lit=1 pile=[{"o_id":179,"otyp":265,"quan":1,"spe":1,"corpsenm":333,"owt":1450,"known":1,"age":1,"timed":1,"timers":[[1,258]]}]
 sq 10 17 typ=25 flags=0 lit=1 pile=[{"o_id":200,"otyp":265,"quan":2,"spe":0,"corpsenm":371,"owt":2900,"known":1,"age":1,"timed":1,"timers":[[1,272]]}]
 sq 12 17 typ=25 flags=0 lit=1 pile=[{"o_id":209,"otyp":265,"quan":1,"spe":0,"corpsenm":371,"owt":1450,"known":1,"age":1,"timed":1,"timers":[[1,274]]},{"o_id":192,"otyp":265,"quan":1,"spe":0,"corpsenm":342,"owt":1450,"known":1,"age":1,"timed":1,"timers":[[1,318]]}]
 sq 14 17 typ=25 flags=0 lit=1 pile=[{"o_id":213,"otyp":265,"quan":2,"spe":0,"corpsenm":371,"owt":2900,"known":1,"age":1,"timed":1,"timers":[[1,325]]}]

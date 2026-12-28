@@ -3,7 +3,7 @@
 
 use nethacked_arena::ItemId;
 use nethacked_core::Reply;
-use nethacked_i18n::{LootRow, Messages};
+use nethacked_i18n::{objnam, LootRow, LootWhat, Messages};
 
 use super::loot::Looted;
 use super::stash::Stashed;
@@ -224,23 +224,44 @@ impl SimulationWorld {
                 .collect(),
         };
         let letters = (b'a'..=b'z').chain(b'A'..=b'Z').cycle().map(char::from);
-        let rows = (list.into_iter().zip(letters)).map(|(item, letter)| QuestionRow {
+        let first = list.iter().flatten().next();
+        let chain = first.map_or(Vec::new(), |id| self.nobj_chain(*id));
+        let row = |w: &mut Self, item: Option<ItemId>, letter| QuestionRow {
             letter: match item {
                 None => '$',
-                Some(o) if put_in => self.inv_letter(o),
+                Some(o) if put_in => w.inv_letter(o),
                 Some(_) => letter,
             },
             text: match item {
-                None => self.purse_name().unwrap_or_default(),
-                Some(o) => self.doname_observe(o),
+                None => w.purse_name().unwrap_or_default(),
+                Some(o) => w.doname_observe(o),
             },
             item: item.unwrap_or_default(),
+        };
+        let rows = self.telling_sexes(&chain, |w| {
+            let list = list.into_iter().zip(letters);
+            list.map(|(item, letter)| row(w, item, letter)).collect()
         });
+        let what = if put_in { LootWhat::In } else { LootWhat::Out };
         self.pending = Some(PendingQuestion::Loot(LootQuestion {
-            rows: rows.collect(),
-            prompt: Messages::loot_what(put_in, false, self.locale).into(),
+            rows,
+            prompt: self.loot_what(run.container, what),
             stage: LootStage::Step(run),
         }));
+    }
+
+    /// What is asked of the things that go into `container`, or come out.
+    // C: part of pickup.c menu_loot, invent.c getobj
+    pub fn loot_what(&mut self, container: ItemId, what: LootWhat) -> String {
+        let [ask, last_r] = Messages::loot_what(what, self.locale);
+        let (name, alt) = (&objnam::doname, Some(&objnam::ansimpleoname as _));
+        // C sets cknown before it asks for the things, not for their kinds;
+        // here the answer sets it, and the name already tells it
+        let cknown = self.arena.items[container].obj.cknown;
+        self.arena.items[container].obj.cknown |= what == LootWhat::Out;
+        let asked = self.safe_qbuf_observe(ask, "?", container, name, alt, last_r);
+        self.arena.items[container].obj.cknown = cknown;
+        asked
     }
 
     /// The picks of a step; `None`: she named no kind of objects.

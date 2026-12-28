@@ -9,7 +9,7 @@ use nethacked_data::MonsterSpeciesId as M;
 use nethacked_i18n::{monnam::monnam_cap, LeashLine, Messages};
 use nethacked_types::{BranchId, Coord};
 
-use super::{migr, MON_MIGRATING};
+use super::{migr, MON_MIGRATING, TERRAIN_FALLOUT_MASK};
 use crate::dungeon::d_level;
 use crate::events::GameEvent;
 use crate::makemon::STRAT_WAITFORU;
@@ -206,6 +206,7 @@ impl SimulationWorld {
         let Some(mig) = self.migrating.first_mut() else {
             return;
         };
+        mig.actor.mon.mstate &= !TERRAIN_FALLOUT_MASK;
         mig.actor.mon.mstate |= MON_MIGRATING;
         mig.actor.mon.wormno = num_segs;
         mig.actor.mon.mlstmv = self.scheduler.turn as i64;

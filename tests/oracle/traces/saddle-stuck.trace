@@ -24,6 +24,7 @@
 # debug_flags: mongen=on hunger=off
 # seed: 2228001170
 # now: 1797163200
+# script-hash: acf1906630180505
 # end-St: 18
 # end-Dx: 14
 # end-Co: 16
@@ -97,7 +98,7 @@ sq 6 15 typ=0 flags=0 lit=0 pile=[{"o_id":65,"otyp":466,"quan":1,"spe":0,"corpse
 sq 36 15 typ=0 flags=0 lit=0 pile=[{"o_id":96,"otyp":438,"quan":45,"spe":0,"corpsenm":-1,"owt":1,"known":1,"age":1}]
 sq 59 15 typ=0 flags=0 lit=0 pile=[{"o_id":117,"otyp":438,"quan":42,"spe":0,"corpsenm":-1,"owt":1,"known":1,"age":1}]
 sq 58 16 typ=0 flags=0 lit=0 pile=[{"o_id":114,"otyp":438,"quan":26,"spe":0,"corpsenm":-1,"owt":1,"known":1,"age":1}]
-mon 131 mnum=100 species=100 cham=-1 x=7 y=4 mux=0 muy=0 mhp=7 mhpmax=7 m_lev=2 movement=0 mtame=0 mpeaceful=1 malign=-9 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] female=1 meverseen=1 misc_worn_check=1048576 minvent=[{"o_id":133,"otyp":235,"quan":1,"spe":0,"corpsenm":131,"owt":200,"cursed":1,"known":1,"age":1,"owornmask":1048576}]
+mon 131 mnum=100 species=100 cham=-1 x=7 y=4 mux=0 muy=0 mhp=10 mhpmax=10 m_lev=2 movement=0 mtame=0 mpeaceful=1 malign=-9 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] female=1 meverseen=1 misc_worn_check=1048576 minvent=[{"o_id":132,"otyp":235,"quan":1,"spe":0,"corpsenm":131,"owt":200,"cursed":1,"known":1,"age":1,"owornmask":1048576}]
 hero x=6 y=4 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=18 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=134 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=6 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=0 ux0=38 uy0=6 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=2 uenmax=2 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 multi=0 mon_moving=0 int=8 wis=8 dex=14 con=16 cha=11 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[2,0,0,352321536]] track={"cnt":0,"pnt":0,"sq":[]} pack=[{"o_id":55,"otyp":27,"quan":1,"spe":1,"corpsenm":-1,"owt":30,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":256,"invlet":97},{"o_id":57,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":1024,"invlet":98},{"o_id":59,"otyp":150,"quan":1,"spe":3,"corpsenm":-1,"owt":30,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":8,"invlet":99},{"o_id":61,"otyp":293,"quan":1,"spe":0,"corpsenm":-1,"owt":20,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":100},{"o_id":63,"otyp":227,"quan":1,"spe":1,"corpsenm":-1,"owt":20,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1136,"invlet":101}]
 vitals 100 born=1 died=0 flags=0
 cmd key #
@@ -107,8 +108,8 @@ cmd yn l
 ask Do you want to remove the saddle from the pony?
 cmd yn y
 msg You can't.  The saddle seems to be stuck to the pony.
-rng rn2(12)=6 @mcalcmove mon.c:1164
-rng rn2(70)=35 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(82)=2 @moveloop_core allmain.c:360
+rng rn2(12)=9 @mcalcmove mon.c:1164
+rng rn2(70)=14 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=49 @moveloop_core allmain.c:376
 mon 131 movement=12
 hero moves=2 track={"cnt":1,"pnt":1,"sq":[[6,4]]}

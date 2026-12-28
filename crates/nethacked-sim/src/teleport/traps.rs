@@ -130,7 +130,8 @@ impl SimulationWorld {
             return;
         }
         let Some(dst) = dst else {
-            return; // the engine makes no portal without a destination
+            // C: a destination of -1
+            return say(events, Messages::nostalgic(self.locale));
         };
         // coming back from tutorial doesn't trigger stunning
         let tutorial = self.dungeon.topology.tutorial_dnum;

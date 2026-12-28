@@ -75,13 +75,13 @@ hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=118 luck=0 uluck=0 m
 cmd key q
 ask What do you want to drink? [a or ?*]
 cmd yn a
-word hliquid "honey" @ peffect_water(potion.c:729)
+word hliquid "honey" @ peffect_water(potion.c:736)
 msg This burns like honey!
-rng d(2,6)=6 @peffect_water potion.c:738
-rng rn2(70)=37 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=52 @moveloop_core allmain.c:360
+rng d(2,6)=6 @peffect_water potion.c:745
+rng rn2(70)=37 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=52 @moveloop_core allmain.c:376
 hero moves=2 props=[[2,0,0,83886080],[3,0,0,268435456],[6,0,0,268435456],[9,0,0,268435456],[23,0,0,99],[32,0,0,33554432],[49,0,0,268435456],[57,0,0,268435456]] track={"cnt":1,"pnt":1,"sq":[[10,5]]} pack=[]
 cmd key s
-rng rn2(70)=4 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=3 @moveloop_core allmain.c:360
+rng rn2(70)=4 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=3 @moveloop_core allmain.c:376
 hero moves=3 props=[[2,0,0,83886080],[3,0,0,268435456],[6,0,0,268435456],[9,0,0,268435456],[23,0,0,98],[32,0,0,33554432],[49,0,0,268435456],[57,0,0,268435456]] track={"cnt":2,"pnt":2,"sq":[[10,5],[10,5]]}

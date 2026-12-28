@@ -85,17 +85,13 @@ fn a_repeat_does_not_take_what_moved_into_the_place_of_the_old_object() {
     assert_eq!(w.invent(), [orange]);
 }
 
-// C: nhlua.c get_lua_version, which keeps what it found
+// C: nhlua.c get_lua_version, which makes no state of Lua
 #[test]
-fn the_version_draws_only_when_it_is_first_asked_for() {
+fn the_version_draws_nothing() {
     let mut w = pack::hero();
-    let draws = |w: &mut SimulationWorld| {
-        let before = w.rng.clone();
-        w.step_menu_requested(ActionAst::VersionShort);
-        w.rng != before
-    };
-    assert!(draws(&mut w));
-    assert!(!draws(&mut w));
+    let before = w.rng.clone();
+    w.step_menu_requested(ActionAst::VersionShort);
+    assert!(w.rng == before);
 }
 
 /// The stairs have no capital and no control key.

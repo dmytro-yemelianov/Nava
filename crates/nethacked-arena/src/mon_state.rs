@@ -204,6 +204,10 @@ pub struct MonState {
     pub mwandexp: bool,
     /// C `mgenmklev`: made by the level generation.
     pub mgenmklev: bool,
+    /// C `mtimed_sleep` (5.0.1 monst.h:175): it is asleep, not held, while
+    /// `mfrozen` runs and `mcanmove` is clear; no meaning otherwise.
+    /// Nothing sets it yet (M8d W1).
+    pub mtimed_sleep: bool,
     /// C `mstrategy` (`STRAT_*`).
     pub mstrategy: u32,
     /// C `mgoal`.
@@ -286,6 +290,7 @@ const BLANK: MonState = MonState {
     mspotted: false,
     mwandexp: false,
     mgenmklev: false,
+    mtimed_sleep: false,
     mstrategy: 0,
     mgoal: MCoord { x: 0, y: 0 },
     mtrapseen: 0,

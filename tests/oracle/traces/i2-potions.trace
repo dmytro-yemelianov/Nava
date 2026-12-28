@@ -79,7 +79,7 @@ menu an uncursed +0 alchemy smock
 menu an uncursed +0 Hawaiian shirt
 menu Comestibles
 menu an uncursed fortune cookie
-rng rn2(15)=12 @tin_variety eat.c:1503
+rng rn2(15)=12 @tin_variety eat.c:1508
 menu an uncursed tin of newt meat
 menu an uncursed food ration
 menu Scrolls
@@ -107,7 +107,7 @@ menu an uncursed +0 alchemy smock
 menu an uncursed +0 Hawaiian shirt
 menu Comestibles
 menu an uncursed fortune cookie
-rng rn2(15)=8 @tin_variety eat.c:1503
+rng rn2(15)=8 @tin_variety eat.c:1508
 menu an uncursed tin of newt meat
 menu an uncursed food ration
 menu Scrolls
@@ -135,7 +135,7 @@ menu an uncursed +0 alchemy smock
 menu an uncursed +0 Hawaiian shirt
 menu Comestibles
 menu an uncursed fortune cookie
-rng rn2(15)=5 @tin_variety eat.c:1503
+rng rn2(15)=5 @tin_variety eat.c:1508
 menu an uncursed tin of newt meat
 menu an uncursed food ration
 menu Scrolls
@@ -162,7 +162,7 @@ menu an uncursed +0 alchemy smock
 menu an uncursed +0 Hawaiian shirt
 menu Comestibles
 menu an uncursed fortune cookie
-rng rn2(15)=5 @tin_variety eat.c:1503
+rng rn2(15)=5 @tin_variety eat.c:1508
 menu an uncursed tin of newt meat
 menu an uncursed food ration
 menu Scrolls
@@ -189,7 +189,7 @@ menu an uncursed +0 alchemy smock
 menu an uncursed +0 Hawaiian shirt
 menu Comestibles
 menu an uncursed fortune cookie
-rng rn2(15)=10 @tin_variety eat.c:1503
+rng rn2(15)=10 @tin_variety eat.c:1508
 menu an uncursed tin of newt meat
 menu an uncursed food ration
 menu Scrolls
@@ -217,7 +217,7 @@ menu an uncursed +0 alchemy smock
 menu an uncursed +0 Hawaiian shirt
 menu Comestibles
 menu an uncursed fortune cookie
-rng rn2(15)=13 @tin_variety eat.c:1503
+rng rn2(15)=13 @tin_variety eat.c:1508
 menu an uncursed tin of newt meat
 menu an uncursed food ration
 menu Scrolls
@@ -234,9 +234,9 @@ menu Open this tin and eat the contents
 menu Adjust inventory by assigning new letter
 menu Throw this item
 menu Wield this item in your hands
-rng rn2(15)=8 @tin_variety eat.c:1503
+rng rn2(15)=8 @tin_variety eat.c:1508
 menu Look up information about this
-rng rn2(15)=2 @tin_variety eat.c:1503
+rng rn2(15)=2 @tin_variety eat.c:1508
 ask Do what with the tin of newt meat?
 cmd key \e
 cmd key i
@@ -246,7 +246,7 @@ menu an uncursed +0 alchemy smock
 menu an uncursed +0 Hawaiian shirt
 menu Comestibles
 menu an uncursed fortune cookie
-rng rn2(15)=7 @tin_variety eat.c:1503
+rng rn2(15)=7 @tin_variety eat.c:1508
 menu an uncursed tin of newt meat
 menu an uncursed food ration
 menu Scrolls
@@ -273,7 +273,7 @@ menu an uncursed +0 alchemy smock
 menu an uncursed +0 Hawaiian shirt
 menu Comestibles
 menu an uncursed fortune cookie
-rng rn2(15)=1 @tin_variety eat.c:1503
+rng rn2(15)=1 @tin_variety eat.c:1508
 menu an uncursed tin of newt meat
 menu an uncursed food ration
 menu Scrolls
@@ -300,7 +300,7 @@ menu an uncursed +0 alchemy smock
 menu an uncursed +0 Hawaiian shirt
 menu Comestibles
 menu an uncursed fortune cookie
-rng rn2(15)=6 @tin_variety eat.c:1503
+rng rn2(15)=6 @tin_variety eat.c:1508
 menu an uncursed tin of newt meat
 menu an uncursed food ration
 menu Scrolls
@@ -327,7 +327,7 @@ menu an uncursed +0 alchemy smock
 menu an uncursed +0 Hawaiian shirt
 menu Comestibles
 menu an uncursed fortune cookie
-rng rn2(15)=6 @tin_variety eat.c:1503
+rng rn2(15)=6 @tin_variety eat.c:1508
 menu an uncursed tin of newt meat
 menu an uncursed food ration
 menu Scrolls

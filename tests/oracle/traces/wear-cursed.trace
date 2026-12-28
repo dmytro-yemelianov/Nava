@@ -3,12 +3,12 @@
 # race: human
 # gender: female
 # align: neutral
-# St: 17
-# Dx: 14
+# St: 18/01
+# Dx: 12
 # Co: 18
-# In: 8
-# Wi: 8
-# Ch: 10
+# In: 9
+# Wi: 9
+# Ch: 8
 # hp: 16
 # hpmax: 16
 # pw: 2
@@ -22,12 +22,15 @@
 # encumbrance: Unencumbered
 # setup: wear-cursed.lua
 # debug_flags: mongen=off hunger=off
-# end-St: 17
-# end-Dx: 14
+# seed: 1158672748
+# now: 1797163200
+# script-hash: 44fccc7ecb951caf
+# end-St: 18/01
+# end-Dx: 12
 # end-Co: 18
-# end-In: 8
-# end-Wi: 8
-# end-Ch: 10
+# end-In: 9
+# end-Wi: 9
+# end-Ch: 8
 # end-hp: 16
 # end-hpmax: 16
 # end-pw: 2
@@ -42,8 +45,9 @@
 cmd key W
 ask What do you want to wear? [e or ?*]
 cmd yn e
-rng rn2(70)=54 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(82)=61 @moveloop_core allmain.c:360
+rng rn2(70)=32 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=0 @moveloop_core allmain.c:376
+rng rnd(3)=1 @moveloop_core allmain.c:377
 msg You finish your dressing maneuver.
 cmd key T
 ask What do you want to take off? [ce or ?*]

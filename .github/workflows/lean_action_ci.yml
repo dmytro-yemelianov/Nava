@@ -98,14 +98,15 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: NetHack/NetHack
-          ref: NetHack-5.0.0_Released
-          path: NetHack-5.0.0
+          ref: NetHack-5.0.1_Release
+          path: NetHack-5.0.1
           sparse-checkout: |
             /src/
             /include/
             /sys/
             /dat/
             /util/
+            /nhlua/
           sparse-checkout-cone-mode: false
       - run: python3 scripts/upstream.py check
       - run: python3 scripts/extract/c_tables.py --check

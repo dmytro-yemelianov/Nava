@@ -58,6 +58,7 @@ impl SimulationWorld {
             if amt > 0 {
                 m.mcanmove = false;
                 m.mfrozen = amt.min(127) as u8;
+                m.mtimed_sleep = true;
             } else {
                 m.msleeping = true;
             }
@@ -72,6 +73,7 @@ impl SimulationWorld {
         let m = &mut self.arena.actors[mon].mon;
         m.mcanmove = false;
         m.mfrozen = amt.clamp(0, 127) as u8;
+        m.mtimed_sleep = false; // paralysis, not sleep
         m.meating = 0; // terminate any meal-in-progress
         m.mstrategy &= !STRAT_WAITFORU;
     }

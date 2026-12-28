@@ -24,6 +24,7 @@
 # debug_flags: mongen=off hunger=off
 # seed: 1432423888
 # now: 1797163200
+# script-hash: 8e91c693f81a438a
 # end-St: 18/02
 # end-Dx: 8
 # end-Co: 18
@@ -65,6 +66,7 @@ level row 18 typ=20{71}2P20{8} flags=0O{3}0800{68}080O{7} bits=000002{77}00 seen
 level row 19 typ=20{80} flags=0O{3}08{70}0O{7} bits=000002{77}00 seenv=00{80} roomno=00{80}
 level row 20 typ=20{80} flags=0O{80} bits=000002{77}00 seenv=00{80} roomno=00{80}
 level doors n=0
+level dest updest=[10,5,10,5,-1,-1,-1,-1] dndest=[10,5,10,5,-1,-1,-1,-1]
 level floor 93 90 88 86 84 80 78 74 70 68 66 64 61 60 59 56 55
 level regions n=0 list=[]
 level timers n=0 list=[]
@@ -95,51 +97,51 @@ rng rnd(20)=15 @dmgval weapon.c:265
 rng rnd(20)=14 @thitu mthrowu.c:106
 msg You are hit by a boulder!
 rng rn2(2)=1 @exercise attrib.c:509
-rng rn2(10)=6 @launch_obj trap.c:3438
+rng rn2(10)=6 @launch_obj trap.c:3459
 msg KAABLAMM!!!  The rolling boulder triggers a land mine.
-rng rn2(60)=40 @fracture_rock zap.c:5561
-rng rnd(46)=19 @scatter explode.c:764
-rng rnd(2)=2 @next_ident mkobj.c:521
-rng rn2(10)=4 @scatter explode.c:809
-rng rn2(8)=3 @scatter explode.c:821
-rng rnd(1)=1 @scatter explode.c:827
-rng rnd(27)=25 @scatter explode.c:764
-rng rnd(2)=2 @next_ident mkobj.c:521
-rng rn2(10)=7 @scatter explode.c:809
-rng rn2(8)=7 @scatter explode.c:821
-rng rnd(1)=1 @scatter explode.c:827
-rng rnd(2)=1 @scatter explode.c:764
-rng rnd(2)=2 @next_ident mkobj.c:521
-rng rn2(10)=0 @scatter explode.c:809
-rng rn2(100)=31 @obj_resists zap.c:1470
-rng rn2(8)=4 @scatter explode.c:821
-rng rnd(4)=4 @scatter explode.c:827
-rng rnd(1)=1 @scatter explode.c:764
-rng rnd(2)=1 @next_ident mkobj.c:521
-rng rn2(10)=1 @scatter explode.c:809
-rng rn2(8)=5 @scatter explode.c:821
-rng rnd(4)=2 @scatter explode.c:827
-rng rn2(10)=8 @scatter explode.c:809
-rng rn2(8)=3 @scatter explode.c:821
-rng rnd(4)=4 @scatter explode.c:827
+rng rn2(60)=40 @fracture_rock zap.c:5611
+rng rnd(46)=19 @scatter explode.c:790
+rng rnd(2)=2 @next_ident mkobj.c:528
+rng rn2(10)=4 @scatter explode.c:835
+rng rn2(8)=3 @scatter explode.c:847
+rng rnd(1)=1 @scatter explode.c:853
+rng rnd(27)=25 @scatter explode.c:790
+rng rnd(2)=2 @next_ident mkobj.c:528
+rng rn2(10)=7 @scatter explode.c:835
+rng rn2(8)=7 @scatter explode.c:847
+rng rnd(1)=1 @scatter explode.c:853
+rng rnd(2)=1 @scatter explode.c:790
+rng rnd(2)=2 @next_ident mkobj.c:528
+rng rn2(10)=0 @scatter explode.c:835
+rng rn2(100)=31 @obj_resists zap.c:1492
+rng rn2(8)=4 @scatter explode.c:847
+rng rnd(4)=4 @scatter explode.c:853
+rng rnd(1)=1 @scatter explode.c:790
+rng rnd(2)=1 @next_ident mkobj.c:528
+rng rn2(10)=1 @scatter explode.c:835
+rng rn2(8)=5 @scatter explode.c:847
+rng rnd(4)=2 @scatter explode.c:853
+rng rn2(10)=8 @scatter explode.c:835
+rng rn2(8)=3 @scatter explode.c:847
+rng rnd(4)=4 @scatter explode.c:853
 rng rnd(3)=1 @dmgval weapon.c:265
 rng rnd(20)=11 @thitu mthrowu.c:106
 msg You are hit by a rock.
 rng rn2(2)=1 @exercise attrib.c:509
-rng rn2(70)=19 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=84 @regen_hp allmain.c:662
-rng rn2(64)=45 @moveloop_core allmain.c:360
+rng rn2(70)=19 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=84 @regen_hp allmain.c:684
+rng rn2(64)=45 @moveloop_core allmain.c:376
 sq 8 5 pile=[{"o_id":93,"otyp":474,"quan":46,"spe":0,"corpsenm":0,"owt":460,"known":1,"age":1}] trap={}
 sq 11 5 trap={"ttyp":7,"seen":1,"once":0,"madeby_u":0,"dnum":-1,"dlevel":-1,"launch":[15,5],"launch2":[7,5]} pile=[{"o_id":99,"otyp":474,"quan":1,"spe":0,"corpsenm":0,"owt":10,"known":1,"dknown":1,"age":1}]
 sq 15 5 pile=[]
 hero x=11 hp=884 moves=2 ident=102 ux0=10 uy0=5 track={"cnt":1,"pnt":1,"sq":[[11,5]]}
 cmd key s
-rng rn2(70)=19 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=48 @regen_hp allmain.c:662
-rng rn2(64)=63 @moveloop_core allmain.c:360
+rng rn2(70)=19 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=48 @regen_hp allmain.c:684
+rng rn2(64)=63 @moveloop_core allmain.c:376
 hero moves=3 track={"cnt":2,"pnt":2,"sq":[[11,5],[11,5]]}
 cmd key s
-rng rn2(70)=33 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=38 @regen_hp allmain.c:662
-rng rn2(64)=15 @moveloop_core allmain.c:360
+rng rn2(70)=33 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=38 @regen_hp allmain.c:684
+rng rn2(64)=15 @moveloop_core allmain.c:376
 hero moves=4 track={"cnt":3,"pnt":3,"sq":[[11,5],[11,5],[11,5]]}

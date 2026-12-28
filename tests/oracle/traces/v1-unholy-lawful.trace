@@ -75,16 +75,16 @@ hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=23 luck=0 uluck=0 mo
 cmd key q
 ask What do you want to drink? [a or ?*]
 cmd yn a
-word hliquid "bouillon" @ peffect_water(potion.c:758)
+word hliquid "bouillon" @ peffect_water(potion.c:766)
 msg This burns like bouillon!
-rng d(2,6)=4 @peffect_water potion.c:759
+rng d(2,6)=4 @peffect_water potion.c:767
 rng rn2(2)=0 @exercise attrib.c:509
-rng rn2(70)=68 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=94 @regen_hp allmain.c:662
-rng rn2(67)=58 @moveloop_core allmain.c:360
+rng rn2(70)=68 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=94 @regen_hp allmain.c:684
+rng rn2(67)=58 @moveloop_core allmain.c:376
 hero hp=896 moves=2 props=[[2,0,0,352321536],[23,0,0,99]] track={"cnt":1,"pnt":1,"sq":[[10,5]]} pack=[]
 cmd key s
-rng rn2(70)=44 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=70 @regen_hp allmain.c:662
-rng rn2(67)=41 @moveloop_core allmain.c:360
+rng rn2(70)=44 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=70 @regen_hp allmain.c:684
+rng rn2(67)=41 @moveloop_core allmain.c:376
 hero moves=3 props=[[2,0,0,352321536],[23,0,0,98]] track={"cnt":2,"pnt":2,"sq":[[10,5],[10,5]]}

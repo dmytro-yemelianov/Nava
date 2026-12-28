@@ -24,6 +24,7 @@
 # debug_flags: mongen=on hunger=off
 # seed: 3859956422
 # now: 1797163200
+# script-hash: 3f2559fb85c5d2d8
 # end-St: 18
 # end-Dx: 12
 # end-Co: 18
@@ -98,15 +99,15 @@ ask Really attack the little dog?
 cmd yn y
 msg You kick the little dog.
 rng rn2(4)=1 @kick_monster dokick.c:257
-rng rn2(9)=6 @abuse_dog dog.c:1383
+rng rn2(9)=6 @abuse_dog dog.c:1393
 msg The little dog yelps!
 rng rnd(3)=1 @kickdmg dokick.c:74
 rng rnd(3)=1 @kickdmg dokick.c:81
 rng rn2(19)=0 @exercise attrib.c:509
-rng rn2(3)=1 @passive uhitm.c:6019
+rng rn2(3)=1 @passive uhitm.c:6036
 rng rn2(12)=7 @mcalcmove mon.c:1164
-rng rn2(70)=47 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=4 @moveloop_core allmain.c:360
+rng rn2(70)=47 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=4 @moveloop_core allmain.c:376
 mon 50 mhp=89 movement=12 mtame=9 mflee=1 mfleetim=1 edog={"droptime":0,"dropdist":10000,"apport":3,"whistletime":0,"hungrytime":1000,"ogoal":[-1,-1],"abuse":1,"revivals":0,"mhpmax_penalty":0,"killed_by_u":0}
 hero moves=2 track={"cnt":1,"pnt":1,"sq":[[6,4]]}
 cmd key ^D
@@ -116,18 +117,18 @@ ask Really attack the little dog?
 cmd yn y
 msg You kick the little dog.
 rng rn2(4)=1 @kick_monster dokick.c:257
-rng rn2(8)=6 @abuse_dog dog.c:1383
+rng rn2(8)=6 @abuse_dog dog.c:1393
 msg The little dog yelps!
 rng rnd(3)=1 @kickdmg dokick.c:74
 rng rnd(3)=1 @kickdmg dokick.c:81
 rng rn2(19)=13 @exercise attrib.c:509
-rng rn2(3)=2 @passive uhitm.c:6019
-rng rn2(40)=21 @dochug monmove.c:745
-rng rn2(5)=0 @distfleeck monmove.c:538
-rng rn2(5)=1 @distfleeck monmove.c:538
+rng rn2(3)=2 @passive uhitm.c:6036
+rng rn2(40)=21 @dochug monmove.c:746
+rng rn2(5)=0 @distfleeck monmove.c:539
+rng rn2(5)=1 @distfleeck monmove.c:539
 rng rn2(12)=7 @mcalcmove mon.c:1164
-rng rn2(70)=36 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=5 @moveloop_core allmain.c:360
+rng rn2(70)=36 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=5 @moveloop_core allmain.c:376
 mon 50 mhp=88 mtame=8 edog={"droptime":0,"dropdist":10000,"apport":3,"whistletime":0,"hungrytime":1000,"ogoal":[0,-1],"abuse":2,"revivals":0,"mhpmax_penalty":0,"killed_by_u":0} mstrategy=0
 hero moves=3 track={"cnt":2,"pnt":2,"sq":[[6,4],[6,4]]}
 cmd key ^D
@@ -137,17 +138,17 @@ ask Really attack the little dog?
 cmd yn y
 msg You kick the little dog.
 rng rn2(4)=3 @kick_monster dokick.c:257
-rng rn2(7)=0 @abuse_dog dog.c:1383
+rng rn2(7)=0 @abuse_dog dog.c:1393
 msg The little dog growls!
 rng rnd(3)=2 @kickdmg dokick.c:74
 rng rnd(3)=2 @kickdmg dokick.c:81
 rng rn2(19)=1 @exercise attrib.c:509
-rng rn2(3)=0 @passive uhitm.c:6019
-rng rn2(40)=23 @dochug monmove.c:745
-rng rn2(5)=0 @distfleeck monmove.c:538
-rng rn2(5)=1 @distfleeck monmove.c:538
+rng rn2(3)=0 @passive uhitm.c:6036
+rng rn2(40)=23 @dochug monmove.c:746
+rng rn2(5)=0 @distfleeck monmove.c:539
+rng rn2(5)=1 @distfleeck monmove.c:539
 rng rn2(12)=9 @mcalcmove mon.c:1164
-rng rn2(70)=33 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=2 @moveloop_core allmain.c:360
+rng rn2(70)=33 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=2 @moveloop_core allmain.c:376
 mon 50 mhp=86 mtame=7 mfleetim=2 edog={"droptime":0,"dropdist":10000,"apport":3,"whistletime":0,"hungrytime":1000,"ogoal":[0,-1],"abuse":3,"revivals":0,"mhpmax_penalty":0,"killed_by_u":0}
 hero moves=4 track={"cnt":3,"pnt":3,"sq":[[6,4],[6,4],[6,4]]}

@@ -502,20 +502,22 @@ def class_probs():
 
 # ------------------------------------------------------------ roles / races
 
-def c_array(path, decl, line=None):
-    """The `{ ... }` initializer body of `decl` (e.g. `roles[NUM_ROLES+1]`).
+def c_array(path, decl, static=False):
+    """The `{ ... }` initializer body of `decl` (e.g. `roles[NUM_ROLES+1]`), and the line of its `{`.
 
-    With `line`, `decl` must stand on that line (1-based): a `static` array inside a function body
-    is found by its name and line, so a later use of the same name is never taken for it.
+    With `static`, `decl` is the start of a `static` declaration with an initializer (a table inside a
+    function body): there must be exactly one in the file, so a use of the same name is never taken for
+    it and a line that moves changes nothing.
     """
     text = path.read_text()
-    if line is None:
+    if not static:
         at = text.index(decl)
     else:
-        at = sum(len(l) + 1 for l in text.split("\n")[:line - 1])
-        at = text.find(decl, at)
-        if at < 0 or text.count("\n", 0, at) + 1 != line:
-            die(f"{path.name}:{line}: no `{decl}` on that line")
+        found = [m.start() for m in re.finditer(
+            rf"\bstatic\b[^;{{}}()=]*?{re.escape(decl)}[^\]]*\]\s*=", text)]
+        if len(found) != 1:
+            die(f"{path.name}: {len(found)} declarations `static ... {decl}] =`, expected one")
+        at = found[0]
     start = text.index("{", at)
     depth = 0
     for i in range(start, len(text)):
@@ -530,12 +532,12 @@ def c_array(path, decl, line=None):
 
 # ------------------------------------------- M4: naming, grammar and o_init tables
 
-def c_rows(path, decl, line=None):
+def c_rows(path, decl, static=False):
     """Top-level elements of the C initializer of `decl`: token lists, or nested rows for `{ .. }`.
 
     A trailing comma and the C terminator row (`0`, `{ 0, .. }`) are the caller's to drop.
     """
-    body, line = c_array(path, decl, line)
+    body, line = c_array(path, decl, static)
     node, _ = brace(TOKEN.findall(blank_comments(body)), 0)
     while node and node[-1] == []:
         node.pop()
@@ -559,10 +561,10 @@ def c_ident(toks, where):
     return t[0]
 
 
-def table_rows(path, decl, cols, kinds, terminator=True, line=None):
+def table_rows(path, decl, cols, kinds, terminator=True, static=False):
     """Rows of a C table as dicts: `cols` names the cells, `kinds` (str, char, obj, class, int) reads each."""
     rel = f"src/{path.name}"
-    rows, line = c_rows(path, decl, line)
+    rows, line = c_rows(path, decl, static)
     where = f"{rel}:{line} {decl}"
     read = {"str": c_str, "obj": c_ident, "class": c_ident, "char": lambda t, w: chr(char_code(t[0], w))}
     out = []
@@ -1618,18 +1620,18 @@ def rnd_access_file(name, file, pad_macro="MD_PAD_RUMORS"):
     return padlines(lines, pad_macro)
 
 
-# (table, file, declaration line): the words C's display stream picks from (do_name.c, pray.c, trap.c).
-WORD_ARRAYS = [("hcolors", "do_name.c", 1459), ("hliquids", "do_name.c", 1497),
-               ("hallu_gods", "pray.c", 2557), ("halu_trapnames", "trap.c", 7119)]
+# (table, file): the words C's display stream picks from (do_name.c, pray.c, trap.c).
+WORD_ARRAYS = [("hcolors", "do_name.c"), ("hliquids", "do_name.c"),
+               ("hallu_gods", "pray.c"), ("halu_trapnames", "trap.c")]
 
 
 def display_words():
     """The imagined words: the arrays of WORD_ARRAYS and dat/bogusmon.txt in makedefs' layout."""
     out = {}
-    for name, file, line in WORD_ARRAYS:
-        out[name] = table_rows(C / "src" / file, f"const char *const {name}[", ["value"], ["str"], line=line)
+    for name, file in WORD_ARRAYS:
+        out[name] = table_rows(C / "src" / file, f"const char *const {name}[", ["value"], ["str"], static=True)
         if not out[name]:
-            die(f"{file}:{line}: {name} is empty")
+            die(f"{file}: {name} is empty")
     return {**out, "bogusmons": rnd_access_file("BOGUSMONFILE", "bogusmon.txt", "MD_PAD_BOGONS")}
 
 
@@ -1723,31 +1725,30 @@ def rumors():
     return {**half, "engravings": rnd_access_file("ENGRAVEFILE", "engrave.txt")}
 
 
-# (table, file, C name, declaration line): the shopkeepers' names (shknam.c) and the texts of the
+# (table, file, C name): the shopkeepers' names (shknam.c) and the texts of the
 # level's sounds (sounds.c, priest.c). A `static` inside a function is found by its name and line.
 SHOP_SOUND_ARRAYS = [
-    *[(n, "shknam.c", n.lower(), l) for n, l in [
-        ("SHKLIQUORS", 32), ("SHKBOOKS", 47), ("SHKARMORS", 58), ("SHKWANDS", 69), ("SHKRINGS", 80),
-        ("SHKFOODS", 92), ("SHKWEAPONS", 105), ("SHKTOOLS", 116), ("SHKLIGHT", 151), ("SHKGENERAL", 162),
-        ("SHKHEALTHFOODS", 178)]],
-    ("THRONE_MSG", "sounds.c", "throne_msg", 35), ("ZOO_MSG", "sounds.c", "zoo_msg", 120),
-    ("TEMPLE_MSG", "sounds.c", "temple_msg", 146), ("ORA_MSG", "sounds.c", "ora_msg", 189),
-    ("FOUNTAIN_MSG", "sounds.c", "fountain_msg", 214), ("SINK_MSG", "sounds.c", "sink_msg", 221),
-    ("SWAMP_MSG", "sounds.c", "swamp_msg", 231), ("BARRACKS_MSG", "sounds.c", "barracks_msg", 287),
-    ("SHOP_MSG", "sounds.c", "shop_msg", 321), ("H_SOUNDS", "sounds.c", "h_sounds", 341),
-    ("VAMPMSG", "sounds.c", "vampmsg", 786), ("LAUGH_MSG", "sounds.c", "laugh_msg", 977),
-    ("ARREST_MSG", "sounds.c", "arrest_msg", 1134), ("WALLTALK", "sounds.c", "walltalk", 1354),
-    ("CRANKY_MSG", "priest.c", "cranky_msg", 585),
+    *[(n, "shknam.c", n.lower()) for n in (
+        "SHKLIQUORS", "SHKBOOKS", "SHKARMORS", "SHKWANDS", "SHKRINGS", "SHKFOODS", "SHKWEAPONS", "SHKTOOLS",
+        "SHKLIGHT", "SHKGENERAL", "SHKHEALTHFOODS")],
+    ("THRONE_MSG", "sounds.c", "throne_msg"), ("ZOO_MSG", "sounds.c", "zoo_msg"),
+    ("TEMPLE_MSG", "sounds.c", "temple_msg"), ("ORA_MSG", "sounds.c", "ora_msg"),
+    ("FOUNTAIN_MSG", "sounds.c", "fountain_msg"), ("SINK_MSG", "sounds.c", "sink_msg"),
+    ("SWAMP_MSG", "sounds.c", "swamp_msg"), ("BARRACKS_MSG", "sounds.c", "barracks_msg"),
+    ("SHOP_MSG", "sounds.c", "shop_msg"), ("H_SOUNDS", "sounds.c", "h_sounds"),
+    ("VAMPMSG", "sounds.c", "vampmsg"), ("LAUGH_MSG", "sounds.c", "laugh_msg"),
+    ("ARREST_MSG", "sounds.c", "arrest_msg"), ("WALLTALK", "sounds.c", "walltalk"),
+    ("CRANKY_MSG", "priest.c", "cranky_msg"),
 ]
 
 
 def shop_tables():
-    """The name and sound arrays of SHOP_SOUND_ARRAYS, each read from C by name and line, sentinel dropped."""
+    """The name and sound arrays of SHOP_SOUND_ARRAYS, each read from C by name, sentinel dropped."""
     out = {}
-    for rust, file, name, line in SHOP_SOUND_ARRAYS:
-        rows = table_rows(C / "src" / file, f"const char *const {name}[", ["value"], ["str"], line=line)
+    for rust, file, name in SHOP_SOUND_ARRAYS:
+        rows = table_rows(C / "src" / file, f"const char *const {name}[", ["value"], ["str"], static=True)
         if not rows:
-            die(f"{file}:{line}: {name} is empty")
+            die(f"{file}: {name} is empty")
         out[name] = rows
     return out
 
@@ -1851,6 +1852,8 @@ def main():
         "epitaphs.toml": to_toml_tables("epitaphs of dat/epitaph.txt in makedefs' layout", *epitaphs().items()),
         "rumors.toml": to_toml_tables("rumors and random engravings (dat/rumors.tru, rumors.fal, engrave.txt) in "
                                       "makedefs' layout", *rumors().items()),
+        "version.toml": to_toml("version", [dict(zip(("major", "minor", "patch"), nhv.version(C)))],
+                                "VERSION_MAJOR, VERSION_MINOR and PATCHLEVEL of include/patchlevel.h"),
         "display_words.toml": to_toml_tables(
             "words of hallucination (do_name.c, pray.c, trap.c) and dat/bogusmon.txt in makedefs' layout",
             *display_words().items()),

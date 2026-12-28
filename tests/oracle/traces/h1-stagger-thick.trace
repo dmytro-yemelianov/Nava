@@ -4,10 +4,10 @@
 # gender: female
 # align: neutral
 # St: 18
-# Dx: 12
-# Co: 11
+# Dx: 13
+# Co: 12
 # In: 11
-# Wi: 14
+# Wi: 12
 # Ch: 11
 # hp: 900
 # hpmax: 900
@@ -26,12 +26,12 @@
 # now: 1797163200
 # script-hash: 9807ead85bb4a220
 # end-St: 18
-# end-Dx: 12
-# end-Co: 11
+# end-Dx: 13
+# end-Co: 12
 # end-In: 11
-# end-Wi: 14
+# end-Wi: 12
 # end-Ch: 11
-# end-hp: 651
+# end-hp: 714
 # end-hpmax: 900
 # end-pw: 500
 # end-pwmax: 500
@@ -39,7 +39,7 @@
 # end-exp: 0
 # end-dlvl: 1
 # end-nutrition: 900
-# end-moves: 11
+# end-moves: 12
 # end-luck: 0
 # end-encumbrance: Unencumbered
 level begin dnum=0 dlevel=1 depth=1 ledger=1 cols=80 rows=21 nroom=0 flags={"noteleport":0,"hardfloor":0,"nommap":0,"shortsighted":0,"has_temple":0,"has_shop":0,"has_vault":0,"has_zoo":0,"has_court":0,"has_morgue":0,"has_beehive":0,"has_barracks":0,"has_swamp":0,"has_town":0,"sokoban_rules":0,"is_maze_lev":0,"is_cavernous_lev":0,"arboreal":0,"rndmongen":0,"deathdrops":1,"graveyard":0,"noautosearch":0,"fumaroles":0,"stormy":0,"temperature":0,"nfountains":0,"nsinks":0,"debug_mongen":0} special={"rogue":0,"water":0,"air":0,"fire":0,"earth":0,"astral":0,"stronghold":0,"knox":0,"medusa":0,"oracle":0,"valley":0,"sanctum":0,"wiz1":0,"bigroom":0,"juiblex":0,"mineend":0,"sokoban":0,"endgame":0,"hell":0,"quest":0,"mines":0,"wtower":0,"vtower":0,"invocation":0}
@@ -71,299 +71,313 @@ level stair 70,18 up=1 ladder=0 to=7,5 traversed=0
 level floor
 level regions n=0 list=[]
 level timers n=0 list=[]
-mon 91 mnum=82 species=82 cham=-1 x=11 y=5 mux=0 muy=0 mhp=500 mhpmax=500 m_lev=4 movement=0 mtame=0 mpeaceful=0 malign=5 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] meverseen=1
-hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=18 luck=0 uluck=0 moreluck=0 align=0 alignrecord=10 alignabuse=0 uhave=0 moves=1 ident=93 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=336 umonster=336 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=336 race=260 gold=0 ux0=64 uy0=17 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=500 uenmax=500 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=14 ublessed=0 multi=0 mon_moving=0 int=11 wis=14 dex=12 con=11 cha=11 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[3,0,0,83886080],[29,0,0,83886080],[64,0,0,83886080]] track={"cnt":0,"pnt":0,"sq":[]} spells=[[374,1,20000]] skills=[[15,1,2,0],[17,1,2,0],[22,1,2,0],[24,1,2,0],[28,1,2,0],[29,2,4,20],[30,1,2,0],[31,1,2,0],[32,1,3,0],[33,1,3,0],[34,1,2,0],[35,6,6,20]] weaponslots=0 skillsadvanced=0 mh=0 mhmax=0 mtimedone=0 ulevelmax=1 macurr=[0,0,0,0,0,0] mamax=[0,0,0,0,0,0] amax=[18,11,14,12,11,11] uhpinc=[14] ueninc=[5] uspellprot=0 usptime=0 uspmtime=0 ugifts=0 lastinvnr=51 umconf=0 unweapon=0 ucreamed=0 ugallop=0 hitmon=0 snickersnee_turn=0 hero_seq=8 stethoscope_seq=0 bcrestriction=0 trapinfo={"tobj":0,"tx":0,"ty":0,"time_needed":0,"force_bungle":0} leader_m_id=0 leader_is_dead=0 got_thanks=0 qcompleted=0 pack=[]
+mon 87 mnum=82 species=82 cham=-1 x=11 y=5 mux=0 muy=0 mhp=500 mhpmax=500 m_lev=4 movement=0 mtame=0 mpeaceful=0 malign=5 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] female=1 meverseen=1
+hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=18 luck=0 uluck=0 moreluck=0 align=0 alignrecord=10 alignabuse=0 uhave=0 moves=1 ident=88 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=336 umonster=336 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=336 race=260 gold=0 ux0=64 uy0=17 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=500 uenmax=500 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=14 ublessed=0 multi=0 mon_moving=0 int=11 wis=12 dex=13 con=12 cha=11 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[3,0,0,83886080],[29,0,0,83886080],[64,0,0,83886080]] track={"cnt":0,"pnt":0,"sq":[]} spells=[[403,1,20000]] skills=[[15,1,2,0],[17,1,2,0],[22,1,2,0],[24,1,2,0],[28,1,2,0],[29,2,4,20],[30,1,2,0],[31,1,2,0],[32,1,3,0],[33,1,3,0],[34,1,2,0],[35,6,6,20]] weaponslots=0 skillsadvanced=0 mh=0 mhmax=0 mtimedone=0 ulevelmax=1 macurr=[0,0,0,0,0,0] mamax=[0,0,0,0,0,0] amax=[18,11,12,13,12,11] uhpinc=[14] ueninc=[5] uspellprot=0 usptime=0 uspmtime=0 ugifts=0 lastinvnr=51 umconf=0 unweapon=0 ucreamed=0 ugallop=0 hitmon=0 snickersnee_turn=0 hero_seq=8 stethoscope_seq=0 bcrestriction=0 trapinfo={"tobj":0,"tx":0,"ty":0,"time_needed":0,"force_bungle":0} leader_m_id=0 leader_is_dead=0 got_thanks=0 qcompleted=0 pack=[]
 vitals 82 born=1 died=0 flags=0
 cmd key l
-rng rn2(19)=0 @exercise attrib.c:509
-rng rn2(5)=1 @double_punch uhitm.c:752
-rng rnd(20)=20 @hitum uhitm.c:780
-msg You miss the mumak.
-rng rn2(3)=0 @passive uhitm.c:6019
-rng rnd(20)=15 @hitum uhitm.c:804
-msg You miss the mumak.
-rng rn2(12)=10 @mcalcmove mon.c:1164
-rng rn2(70)=5 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(3)=1 @u_calc_moveamt allmain.c:131
-rng rn2(76)=50 @moveloop_core allmain.c:360
-hero moves=2 ux0=10 uy0=5 track={"cnt":1,"pnt":1,"sq":[[10,5]]} spells=[[374,1,19999]] hero_seq=17
-cmd key l
-rng rn2(19)=8 @exercise attrib.c:509
-rng rn2(5)=4 @double_punch uhitm.c:752
-rng rnd(20)=1 @hitum uhitm.c:780
-rng rn2(19)=14 @exercise attrib.c:509
-rng rnd(4)=2 @hmon_hitmon_barehands uhitm.c:847
-rng rnd(100)=74 @hmon_hitmon_stagger uhitm.c:1576
-msg You hit the mumak!
-rng rn2(25)=13 @known_hitum uhitm.c:625
-rng rn2(3)=2 @passive uhitm.c:6019
-rng rn2(12)=0 @mcalcmove mon.c:1164
-rng rn2(70)=56 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(3)=0 @u_calc_moveamt allmain.c:131
-rng rn2(76)=17 @moveloop_core allmain.c:360
-mon 91 mhp=487 movement=12
-hero moves=3 umovement=24 track={"cnt":2,"pnt":2,"sq":[[10,5],[10,5]]} spells=[[374,1,19998]] skills=[[15,1,2,0],[17,1,2,0],[22,1,2,0],[24,1,2,0],[28,1,2,0],[29,2,4,20],[30,1,2,0],[31,1,2,0],[32,1,3,0],[33,1,3,0],[34,1,2,0],[35,6,6,21]] hero_seq=25
-cmd key l
-rng rn2(19)=13 @exercise attrib.c:509
-rng rn2(5)=4 @double_punch uhitm.c:752
-rng rnd(20)=17 @hitum uhitm.c:780
-msg You miss the mumak.
-rng rn2(3)=1 @passive uhitm.c:6019
-rng rn2(5)=2 @distfleeck monmove.c:538
-rng rnd(20)=17 @mattacku mhitu.c:810
-rng d(4,12)=17 @hitmu mhitu.c:1191
-msg The mumak butts!
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=5 @mhitm_knockback uhitm.c:5269
-rng rnd(21)=11 @mattacku mhitu.c:810
-rng d(2,6)=5 @hitmu mhitu.c:1191
-msg The mumak bites!
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=1 @mhitm_knockback uhitm.c:5269
-mon 91 mux=10 muy=5 movement=0
-hero hp=878 umovement=12 hero_seq=26
-cmd key l
-rng rn2(19)=13 @exercise attrib.c:509
-rng rn2(5)=3 @double_punch uhitm.c:752
-rng rnd(20)=16 @hitum uhitm.c:780
-msg You miss the mumak.
-rng rn2(3)=0 @passive uhitm.c:6019
-rng rnd(20)=15 @hitum uhitm.c:804
-msg You miss the mumak.
-rng rn2(12)=1 @mcalcmove mon.c:1164
-rng rn2(70)=64 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(3)=1 @u_calc_moveamt allmain.c:131
-rng rn2(100)=11 @regen_hp allmain.c:662
-rng rn2(76)=42 @moveloop_core allmain.c:360
-mon 91 movement=12
-hero hp=879 moves=4 track={"cnt":3,"pnt":3,"sq":[[10,5],[10,5],[10,5]]} spells=[[374,1,19997]] hero_seq=33
-cmd key l
-rng rn2(19)=7 @exercise attrib.c:509
-rng rn2(5)=4 @double_punch uhitm.c:752
-rng rnd(20)=13 @hitum uhitm.c:780
-msg You miss the mumak.
-rng rn2(3)=2 @passive uhitm.c:6019
-rng rn2(5)=4 @distfleeck monmove.c:538
-rng rnd(20)=9 @mattacku mhitu.c:810
-rng d(4,12)=33 @hitmu mhitu.c:1191
-msg The mumak butts!
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=0 @mhitm_knockback uhitm.c:5269
-rng rnd(21)=11 @mattacku mhitu.c:810
-rng d(2,6)=5 @hitmu mhitu.c:1191
-msg The mumak bites!
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=4 @mhitm_knockback uhitm.c:5269
-rng rn2(12)=7 @mcalcmove mon.c:1164
-rng rn2(70)=37 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(3)=2 @u_calc_moveamt allmain.c:131
-rng rn2(100)=95 @regen_hp allmain.c:662
-rng rn2(76)=30 @moveloop_core allmain.c:360
-hero hp=841 moves=5 track={"cnt":4,"pnt":4,"sq":[[10,5],[10,5],[10,5],[10,5]]} spells=[[374,1,19996]] hero_seq=41
-cmd key l
-rng rn2(19)=8 @exercise attrib.c:509
-rng rn2(5)=3 @double_punch uhitm.c:752
-rng rnd(20)=8 @hitum uhitm.c:780
-rng rn2(19)=7 @exercise attrib.c:509
-rng rnd(4)=1 @hmon_hitmon_barehands uhitm.c:847
-rng rnd(100)=48 @hmon_hitmon_stagger uhitm.c:1576
-msg You hit the mumak!
-rng rn2(25)=18 @known_hitum uhitm.c:625
-rng rn2(3)=0 @passive uhitm.c:6019
-rng rnd(20)=14 @hitum uhitm.c:804
-msg You miss the mumak.
-rng rn2(5)=4 @distfleeck monmove.c:538
-rng rnd(20)=14 @mattacku mhitu.c:810
-rng d(4,12)=31 @hitmu mhitu.c:1191
-msg The mumak butts!
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=0 @mhitm_knockback uhitm.c:5269
-rng rnd(21)=20 @mattacku mhitu.c:810
-rng d(2,6)=7 @hitmu mhitu.c:1191
-msg The mumak bites!
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=3 @mhitm_knockback uhitm.c:5269
-rng rn2(12)=0 @mcalcmove mon.c:1164
-rng rn2(70)=30 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(3)=0 @u_calc_moveamt allmain.c:131
-rng rn2(100)=22 @regen_hp allmain.c:662
-rng rn2(76)=51 @moveloop_core allmain.c:360
-mon 91 mhp=475
-hero hp=803 moves=6 umovement=24 track={"cnt":5,"pnt":5,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5]]} spells=[[374,1,19995]] hero_seq=49
-cmd key l
-rng rn2(19)=4 @exercise attrib.c:509
+rng rn2(19)=2 @exercise attrib.c:509
 rng rn2(5)=2 @double_punch uhitm.c:752
-rng rnd(20)=7 @hitum uhitm.c:780
-rng rn2(19)=3 @exercise attrib.c:509
-rng rnd(4)=4 @hmon_hitmon_barehands uhitm.c:847
-rng rnd(100)=73 @hmon_hitmon_stagger uhitm.c:1576
-msg You hit the mumak!
-rng rn2(25)=23 @known_hitum uhitm.c:625
-rng rn2(3)=0 @passive uhitm.c:6019
-rng rnd(20)=10 @hitum uhitm.c:804
-rng rnd(4)=2 @hmon_hitmon_barehands uhitm.c:847
-rng rnd(100)=56 @hmon_hitmon_stagger uhitm.c:1576
-msg You hit the mumak!
-rng rn2(25)=23 @known_hitum uhitm.c:625
-rng rn2(3)=1 @passive uhitm.c:6019
-rng rn2(5)=4 @distfleeck monmove.c:538
-rng rnd(20)=7 @mattacku mhitu.c:810
-rng d(4,12)=26 @hitmu mhitu.c:1191
-msg The mumak butts!
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=1 @mhitm_knockback uhitm.c:5269
-rng rnd(21)=5 @mattacku mhitu.c:810
-rng d(2,6)=8 @hitmu mhitu.c:1191
-msg The mumak bites!
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=3 @mhitm_knockback uhitm.c:5269
-mon 91 mhp=447 movement=0
-hero hp=769 umovement=12 skills=[[15,1,2,0],[17,1,2,0],[22,1,2,0],[24,1,2,0],[28,1,2,0],[29,2,4,20],[30,1,2,0],[31,1,2,0],[32,1,3,0],[33,1,3,0],[34,1,2,0],[35,6,6,23]] hero_seq=50
-cmd key l
-rng rn2(19)=6 @exercise attrib.c:509
-rng rn2(5)=2 @double_punch uhitm.c:752
-rng rnd(20)=3 @hitum uhitm.c:780
-rng rn2(19)=14 @exercise attrib.c:509
-rng rnd(4)=3 @hmon_hitmon_barehands uhitm.c:847
-rng rnd(100)=79 @hmon_hitmon_stagger uhitm.c:1576
-msg You hit the mumak!
-rng rn2(25)=13 @known_hitum uhitm.c:625
-rng rn2(3)=1 @passive uhitm.c:6019
-rng rnd(20)=6 @hitum uhitm.c:804
+rng rnd(20)=9 @hitum uhitm.c:780
+rng rn2(19)=17 @exercise attrib.c:509
 rng rnd(4)=1 @hmon_hitmon_barehands uhitm.c:847
-rng rnd(100)=68 @hmon_hitmon_stagger uhitm.c:1576
-msg You hit the mumak!
-rng rn2(25)=11 @known_hitum uhitm.c:625
-rng rn2(3)=1 @passive uhitm.c:6019
-rng rn2(12)=4 @mcalcmove mon.c:1164
-rng rn2(70)=12 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(3)=0 @u_calc_moveamt allmain.c:131
-rng rn2(100)=70 @regen_hp allmain.c:662
-rng rn2(76)=60 @moveloop_core allmain.c:360
-mon 91 mhp=421 movement=12
-hero moves=7 umovement=24 track={"cnt":6,"pnt":6,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]} spells=[[374,1,19994]] skills=[[15,1,2,0],[17,1,2,0],[22,1,2,0],[24,1,2,0],[28,1,2,0],[29,2,4,20],[30,1,2,0],[31,1,2,0],[32,1,3,0],[33,1,3,0],[34,1,2,0],[35,6,6,24]] hero_seq=57
-cmd key l
-rng rn2(19)=10 @exercise attrib.c:509
-rng rn2(5)=3 @double_punch uhitm.c:752
-rng rnd(20)=2 @hitum uhitm.c:780
-rng rn2(19)=10 @exercise attrib.c:509
-rng rnd(4)=1 @hmon_hitmon_barehands uhitm.c:847
-rng rnd(100)=12 @hmon_hitmon_stagger uhitm.c:1576
+rng rnd(100)=17 @hmon_hitmon_stagger uhitm.c:1585
 msg You hit the mumak!
 rng rn2(25)=7 @known_hitum uhitm.c:625
-rng rn2(3)=0 @passive uhitm.c:6019
-rng rnd(20)=14 @hitum uhitm.c:804
+rng rn2(3)=1 @passive uhitm.c:6036
+rng rnd(20)=20 @hitum uhitm.c:804
 msg You miss the mumak.
-rng rn2(5)=3 @distfleeck monmove.c:538
-rng rnd(20)=10 @mattacku mhitu.c:810
-rng d(4,12)=32 @hitmu mhitu.c:1191
-msg The mumak butts!
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=0 @mhitm_knockback uhitm.c:5269
-rng rnd(21)=5 @mattacku mhitu.c:810
-rng d(2,6)=10 @hitmu mhitu.c:1191
-msg The mumak bites!
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=4 @mhitm_knockback uhitm.c:5269
-mon 91 mhp=409 movement=0
-hero hp=727 umovement=12 hero_seq=58
+rng rn2(12)=6 @mcalcmove mon.c:1164
+rng rn2(70)=4 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(3)=1 @u_calc_moveamt allmain.c:140
+rng rn2(79)=40 @moveloop_core allmain.c:376
+mon 87 mhp=488 movement=12
+hero moves=2 ux0=10 uy0=5 track={"cnt":1,"pnt":1,"sq":[[10,5]]} spells=[[403,1,19999]] hero_seq=17
 cmd key l
-rng rn2(19)=9 @exercise attrib.c:509
+rng rn2(19)=5 @exercise attrib.c:509
 rng rn2(5)=3 @double_punch uhitm.c:752
-rng rnd(20)=18 @hitum uhitm.c:780
-msg You miss the mumak.
-rng rn2(3)=1 @passive uhitm.c:6019
-rng rnd(20)=15 @hitum uhitm.c:804
-msg You miss the mumak.
-rng rn2(12)=9 @mcalcmove mon.c:1164
-rng rn2(70)=11 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(3)=1 @u_calc_moveamt allmain.c:131
-rng rn2(100)=26 @regen_hp allmain.c:662
-rng rn2(76)=61 @moveloop_core allmain.c:360
-hero moves=8 track={"cnt":7,"pnt":7,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]} spells=[[374,1,19993]] hero_seq=65
-cmd key l
-rng rn2(19)=3 @exercise attrib.c:509
-rng rn2(5)=0 @double_punch uhitm.c:752
-rng rnd(20)=19 @hitum uhitm.c:780
-msg You miss the mumak.
-rng rn2(3)=1 @passive uhitm.c:6019
-rng rnd(20)=7 @hitum uhitm.c:804
-rng rnd(4)=3 @hmon_hitmon_barehands uhitm.c:847
-rng rnd(100)=35 @hmon_hitmon_stagger uhitm.c:1576
-msg You hit the mumak!
-rng rn2(25)=1 @known_hitum uhitm.c:625
-rng rn2(3)=0 @passive uhitm.c:6019
-rng rn2(12)=2 @mcalcmove mon.c:1164
-rng rn2(70)=23 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(3)=0 @u_calc_moveamt allmain.c:131
-rng rn2(100)=20 @regen_hp allmain.c:662
-rng rn2(76)=64 @moveloop_core allmain.c:360
-mon 91 mhp=395 movement=12
-hero moves=9 umovement=24 track={"cnt":8,"pnt":8,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]} spells=[[374,1,19992]] skills=[[15,1,2,0],[17,1,2,0],[22,1,2,0],[24,1,2,0],[28,1,2,0],[29,2,4,20],[30,1,2,0],[31,1,2,0],[32,1,3,0],[33,1,3,0],[34,1,2,0],[35,6,6,25]] hero_seq=73
-cmd key l
-rng rn2(19)=0 @exercise attrib.c:509
-rng rn2(5)=4 @double_punch uhitm.c:752
-rng rnd(20)=16 @hitum uhitm.c:780
-msg You miss the mumak.
-rng rn2(3)=1 @passive uhitm.c:6019
-rng rn2(5)=1 @distfleeck monmove.c:538
-rng rnd(20)=11 @mattacku mhitu.c:810
-rng d(4,12)=40 @hitmu mhitu.c:1191
-msg The mumak butts!
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=4 @mhitm_knockback uhitm.c:5269
-rng rnd(21)=1 @mattacku mhitu.c:810
-rng d(2,6)=10 @hitmu mhitu.c:1191
-msg The mumak bites!
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=4 @mhitm_knockback uhitm.c:5269
-mon 91 movement=0
-hero hp=677 umovement=12 hero_seq=74
-cmd key l
-rng rn2(19)=7 @exercise attrib.c:509
-rng rn2(5)=4 @double_punch uhitm.c:752
-rng rnd(20)=12 @hitum uhitm.c:780
+rng rnd(20)=5 @hitum uhitm.c:780
 rng rn2(19)=15 @exercise attrib.c:509
-rng rnd(4)=4 @hmon_hitmon_barehands uhitm.c:847
-rng rnd(100)=37 @hmon_hitmon_stagger uhitm.c:1576
+rng rnd(4)=1 @hmon_hitmon_barehands uhitm.c:847
+rng rnd(100)=53 @hmon_hitmon_stagger uhitm.c:1585
 msg You hit the mumak!
-rng rn2(25)=22 @known_hitum uhitm.c:625
-rng rn2(3)=0 @passive uhitm.c:6019
-rng rn2(12)=4 @mcalcmove mon.c:1164
-rng rn2(70)=43 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(3)=2 @u_calc_moveamt allmain.c:131
-rng rn2(100)=31 @regen_hp allmain.c:662
-rng rn2(19)=4 @exercise attrib.c:509
-rng rn2(76)=61 @moveloop_core allmain.c:360
-mon 91 mhp=380 movement=12
-hero moves=10 track={"cnt":9,"pnt":9,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]} spells=[[374,1,19991]] skills=[[15,1,2,0],[17,1,2,0],[22,1,2,0],[24,1,2,0],[28,1,2,0],[29,2,4,20],[30,1,2,0],[31,1,2,0],[32,1,3,0],[33,1,3,0],[34,1,2,0],[35,6,6,26]] hero_seq=81
-cmd key l
-rng rn2(19)=0 @exercise attrib.c:509
-rng rn2(5)=1 @double_punch uhitm.c:752
-rng rnd(20)=14 @hitum uhitm.c:780
-msg You miss the mumak.
-rng rn2(3)=0 @passive uhitm.c:6019
-rng rnd(20)=10 @hitum uhitm.c:804
-rng rnd(4)=3 @hmon_hitmon_barehands uhitm.c:847
-rng rnd(100)=13 @hmon_hitmon_stagger uhitm.c:1576
+rng rn2(25)=13 @known_hitum uhitm.c:625
+rng rn2(3)=0 @passive uhitm.c:6036
+rng rnd(20)=4 @hitum uhitm.c:804
+rng rnd(4)=2 @hmon_hitmon_barehands uhitm.c:847
+rng rnd(100)=73 @hmon_hitmon_stagger uhitm.c:1585
 msg You hit the mumak!
-rng rn2(25)=22 @known_hitum uhitm.c:625
-rng rn2(3)=1 @passive uhitm.c:6019
-rng rn2(5)=4 @distfleeck monmove.c:538
-rng rnd(20)=19 @mattacku mhitu.c:810
-rng d(4,12)=22 @hitmu mhitu.c:1191
+rng rn2(25)=21 @known_hitum uhitm.c:625
+rng rn2(3)=0 @passive uhitm.c:6036
+rng rn2(5)=0 @distfleeck monmove.c:539
+rng rnd(20)=6 @mattacku mhitu.c:810
+rng d(4,12)=18 @hitmu mhitu.c:1191
 msg The mumak butts!
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=5 @mhitm_knockback uhitm.c:5269
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=5 @mhitm_knockback uhitm.c:5286
 rng rnd(21)=7 @mattacku mhitu.c:810
 rng d(2,6)=4 @hitmu mhitu.c:1191
 msg The mumak bites!
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=1 @mhitm_knockback uhitm.c:5269
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=5 @mhitm_knockback uhitm.c:5286
+rng rn2(12)=10 @mcalcmove mon.c:1164
+rng rn2(70)=25 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(3)=0 @u_calc_moveamt allmain.c:140
+rng rn2(100)=62 @regen_hp allmain.c:684
+rng rn2(79)=63 @moveloop_core allmain.c:376
+mon 87 mux=10 muy=5 mhp=463 movement=0
+hero hp=878 moves=3 umovement=24 track={"cnt":2,"pnt":2,"sq":[[10,5],[10,5]]} spells=[[403,1,19998]] skills=[[15,1,2,0],[17,1,2,0],[22,1,2,0],[24,1,2,0],[28,1,2,0],[29,2,4,20],[30,1,2,0],[31,1,2,0],[32,1,3,0],[33,1,3,0],[34,1,2,0],[35,6,6,21]] hero_seq=25
+cmd key l
+rng rn2(19)=13 @exercise attrib.c:509
+rng rn2(5)=3 @double_punch uhitm.c:752
+rng rnd(20)=16 @hitum uhitm.c:780
+msg You miss the mumak.
+rng rn2(3)=0 @passive uhitm.c:6036
+rng rnd(20)=15 @hitum uhitm.c:804
+msg You miss the mumak.
+hero umovement=12 hero_seq=26
+cmd key l
+rng rn2(19)=18 @exercise attrib.c:509
+rng rn2(5)=4 @double_punch uhitm.c:752
+rng rnd(20)=12 @hitum uhitm.c:780
+rng rn2(19)=15 @exercise attrib.c:509
+rng rnd(4)=3 @hmon_hitmon_barehands uhitm.c:847
+rng rnd(100)=26 @hmon_hitmon_stagger uhitm.c:1585
+msg You hit the mumak!
+rng rn2(25)=14 @known_hitum uhitm.c:625
+rng rn2(3)=2 @passive uhitm.c:6036
+rng rn2(12)=5 @mcalcmove mon.c:1164
+rng rn2(70)=69 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(3)=0 @u_calc_moveamt allmain.c:140
+rng rn2(100)=52 @regen_hp allmain.c:684
+rng rn2(79)=71 @moveloop_core allmain.c:376
+mon 87 mhp=449 movement=12
+hero moves=4 umovement=24 track={"cnt":3,"pnt":3,"sq":[[10,5],[10,5],[10,5]]} spells=[[403,1,19997]] skills=[[15,1,2,0],[17,1,2,0],[22,1,2,0],[24,1,2,0],[28,1,2,0],[29,2,4,20],[30,1,2,0],[31,1,2,0],[32,1,3,0],[33,1,3,0],[34,1,2,0],[35,6,6,22]] hero_seq=33
+cmd key l
+rng rn2(19)=8 @exercise attrib.c:509
+rng rn2(5)=1 @double_punch uhitm.c:752
+rng rnd(20)=6 @hitum uhitm.c:780
+rng rn2(19)=5 @exercise attrib.c:509
+rng rnd(4)=4 @hmon_hitmon_barehands uhitm.c:847
+rng rnd(100)=3 @hmon_hitmon_stagger uhitm.c:1585
+msg You hit the mumak!
+rng rn2(25)=0 @known_hitum uhitm.c:625
+rng rn2(3)=0 @passive uhitm.c:6036
+rng rnd(20)=19 @hitum uhitm.c:804
+msg You miss the mumak.
+rng rn2(5)=2 @distfleeck monmove.c:539
+rng rnd(20)=18 @mattacku mhitu.c:810
+rng d(4,12)=23 @hitmu mhitu.c:1191
+msg The mumak butts!
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=5 @mhitm_knockback uhitm.c:5286
+rng rnd(21)=7 @mattacku mhitu.c:810
+rng d(2,6)=9 @hitmu mhitu.c:1191
+msg The mumak bites!
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=3 @mhitm_knockback uhitm.c:5286
+mon 87 mhp=434 movement=0
+hero hp=846 umovement=12 skills=[[15,1,2,0],[17,1,2,0],[22,1,2,0],[24,1,2,0],[28,1,2,0],[29,2,4,20],[30,1,2,0],[31,1,2,0],[32,1,3,0],[33,1,3,0],[34,1,2,0],[35,6,6,23]] hero_seq=34
+cmd key l
+rng rn2(19)=5 @exercise attrib.c:509
+rng rn2(5)=4 @double_punch uhitm.c:752
+rng rnd(20)=14 @hitum uhitm.c:780
+msg You miss the mumak.
+rng rn2(3)=1 @passive uhitm.c:6036
+rng rn2(12)=9 @mcalcmove mon.c:1164
+rng rn2(70)=42 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(3)=2 @u_calc_moveamt allmain.c:140
+rng rn2(100)=5 @regen_hp allmain.c:684
+rng rn2(79)=8 @moveloop_core allmain.c:376
+hero hp=847 moves=5 track={"cnt":4,"pnt":4,"sq":[[10,5],[10,5],[10,5],[10,5]]} spells=[[403,1,19996]] hero_seq=41
+cmd key l
+rng rn2(19)=5 @exercise attrib.c:509
+rng rn2(5)=2 @double_punch uhitm.c:752
+rng rnd(20)=11 @hitum uhitm.c:780
+rng rn2(19)=3 @exercise attrib.c:509
+rng rnd(4)=2 @hmon_hitmon_barehands uhitm.c:847
+rng rnd(100)=1 @hmon_hitmon_stagger uhitm.c:1585
+msg You hit the mumak!
+rng rn2(25)=0 @known_hitum uhitm.c:625
+rng rn2(3)=0 @passive uhitm.c:6036
+rng rnd(20)=3 @hitum uhitm.c:804
+rng rnd(4)=4 @hmon_hitmon_barehands uhitm.c:847
+rng rnd(100)=46 @hmon_hitmon_stagger uhitm.c:1585
+msg You hit the mumak!
+rng rn2(25)=2 @known_hitum uhitm.c:625
+rng rn2(3)=0 @passive uhitm.c:6036
+rng rn2(12)=10 @mcalcmove mon.c:1164
+rng rn2(70)=55 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(3)=1 @u_calc_moveamt allmain.c:140
+rng rn2(100)=73 @regen_hp allmain.c:684
+rng rn2(79)=37 @moveloop_core allmain.c:376
+mon 87 mhp=406
+hero moves=6 track={"cnt":5,"pnt":5,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5]]} spells=[[403,1,19995]] skills=[[15,1,2,0],[17,1,2,0],[22,1,2,0],[24,1,2,0],[28,1,2,0],[29,2,4,20],[30,1,2,0],[31,1,2,0],[32,1,3,0],[33,1,3,0],[34,1,2,0],[35,6,6,25]] hero_seq=49
+cmd key l
+rng rn2(19)=6 @exercise attrib.c:509
+rng rn2(5)=2 @double_punch uhitm.c:752
+rng rnd(20)=16 @hitum uhitm.c:780
+msg You miss the mumak.
+rng rn2(3)=0 @passive uhitm.c:6036
+rng rnd(20)=12 @hitum uhitm.c:804
+rng rnd(4)=4 @hmon_hitmon_barehands uhitm.c:847
+rng rnd(100)=27 @hmon_hitmon_stagger uhitm.c:1585
+msg You hit the mumak!
+rng rn2(25)=3 @known_hitum uhitm.c:625
+rng rn2(3)=0 @passive uhitm.c:6036
+rng rn2(12)=4 @mcalcmove mon.c:1164
+rng rn2(70)=16 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(3)=2 @u_calc_moveamt allmain.c:140
+rng rn2(100)=75 @regen_hp allmain.c:684
+rng rn2(79)=0 @moveloop_core allmain.c:376
+rng rnd(3)=3 @moveloop_core allmain.c:377
+rng rn2(31)=4 @moveloop_core allmain.c:431
+mon 87 mhp=391 movement=12
+hero moves=7 track={"cnt":6,"pnt":6,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]} spells=[[403,1,19994]] skills=[[15,1,2,0],[17,1,2,0],[22,1,2,0],[24,1,2,0],[28,1,2,0],[29,2,4,20],[30,1,2,0],[31,1,2,0],[32,1,3,0],[33,1,3,0],[34,1,2,0],[35,6,6,26]] hero_seq=57
+cmd key l
+rng rn2(19)=10 @exercise attrib.c:509
+rng rn2(5)=0 @double_punch uhitm.c:752
+rng rnd(20)=18 @hitum uhitm.c:780
+msg You miss the mumak.
+rng rn2(3)=1 @passive uhitm.c:6036
+rng rnd(20)=3 @hitum uhitm.c:804
+rng rnd(4)=3 @hmon_hitmon_barehands uhitm.c:847
+rng rnd(100)=95 @hmon_hitmon_stagger uhitm.c:1585
+msg You hit the mumak!
+rng rn2(25)=3 @known_hitum uhitm.c:625
+rng rn2(3)=2 @passive uhitm.c:6036
+rng rn2(5)=3 @distfleeck monmove.c:539
+rng rnd(20)=6 @mattacku mhitu.c:810
+rng d(4,12)=30 @hitmu mhitu.c:1191
+msg The mumak butts!
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=2 @mhitm_knockback uhitm.c:5286
+rng rnd(21)=7 @mattacku mhitu.c:810
+rng d(2,6)=6 @hitmu mhitu.c:1191
+msg The mumak bites!
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=1 @mhitm_knockback uhitm.c:5286
+rng rn2(12)=9 @mcalcmove mon.c:1164
+rng rn2(70)=25 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(3)=1 @u_calc_moveamt allmain.c:140
+rng rn2(100)=11 @regen_hp allmain.c:684
+rng rn2(79)=52 @moveloop_core allmain.c:376
+mon 87 mhp=377 movement=0
+hero hp=812 moves=8 track={"cnt":7,"pnt":7,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]} spells=[[403,1,19993]] skills=[[15,1,2,0],[17,1,2,0],[22,1,2,0],[24,1,2,0],[28,1,2,0],[29,2,4,20],[30,1,2,0],[31,1,2,0],[32,1,3,0],[33,1,3,0],[34,1,2,0],[35,6,6,27]] hero_seq=65
+cmd key l
+rng rn2(19)=18 @exercise attrib.c:509
+rng rn2(5)=3 @double_punch uhitm.c:752
+rng rnd(20)=19 @hitum uhitm.c:780
+msg You miss the mumak.
+rng rn2(3)=2 @passive uhitm.c:6036
+rng rnd(20)=16 @hitum uhitm.c:804
+msg You miss the mumak.
+rng rn2(12)=3 @mcalcmove mon.c:1164
+rng rn2(70)=11 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(3)=0 @u_calc_moveamt allmain.c:140
+rng rn2(100)=74 @regen_hp allmain.c:684
+rng rn2(79)=16 @moveloop_core allmain.c:376
+mon 87 movement=12
+hero moves=9 umovement=24 track={"cnt":8,"pnt":8,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]} spells=[[403,1,19992]] hero_seq=73
+cmd key l
+rng rn2(19)=14 @exercise attrib.c:509
+rng rn2(5)=3 @double_punch uhitm.c:752
+rng rnd(20)=20 @hitum uhitm.c:780
+msg You miss the mumak.
+rng rn2(3)=0 @passive uhitm.c:6036
+rng rnd(20)=3 @hitum uhitm.c:804
+rng rnd(4)=2 @hmon_hitmon_barehands uhitm.c:847
+rng rnd(100)=34 @hmon_hitmon_stagger uhitm.c:1585
+msg You hit the mumak!
+rng rn2(25)=22 @known_hitum uhitm.c:625
+rng rn2(3)=1 @passive uhitm.c:6036
+rng rn2(5)=4 @distfleeck monmove.c:539
+rng rnd(20)=14 @mattacku mhitu.c:810
+rng d(4,12)=27 @hitmu mhitu.c:1191
+msg The mumak butts!
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=4 @mhitm_knockback uhitm.c:5286
+rng rnd(21)=7 @mattacku mhitu.c:810
+rng d(2,6)=5 @hitmu mhitu.c:1191
+msg The mumak bites!
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=0 @mhitm_knockback uhitm.c:5286
+mon 87 mhp=364 movement=0
+hero hp=780 umovement=12 skills=[[15,1,2,0],[17,1,2,0],[22,1,2,0],[24,1,2,0],[28,1,2,0],[29,2,4,20],[30,1,2,0],[31,1,2,0],[32,1,3,0],[33,1,3,0],[34,1,2,0],[35,6,6,28]] hero_seq=74
+cmd key l
+rng rn2(19)=0 @exercise attrib.c:509
+rng rn2(5)=3 @double_punch uhitm.c:752
+rng rnd(20)=3 @hitum uhitm.c:780
+rng rn2(19)=8 @exercise attrib.c:509
+rng rnd(4)=4 @hmon_hitmon_barehands uhitm.c:847
+rng rnd(100)=21 @hmon_hitmon_stagger uhitm.c:1585
+msg You hit the mumak!
+rng rn2(25)=17 @known_hitum uhitm.c:625
+rng rn2(3)=1 @passive uhitm.c:6036
+rng rnd(20)=10 @hitum uhitm.c:804
+rng rnd(4)=4 @hmon_hitmon_barehands uhitm.c:847
+rng rnd(100)=48 @hmon_hitmon_stagger uhitm.c:1585
+msg You hit the mumak!
+rng rn2(25)=11 @known_hitum uhitm.c:625
+rng rn2(3)=0 @passive uhitm.c:6036
 rng rn2(12)=6 @mcalcmove mon.c:1164
-rng rn2(70)=33 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(3)=1 @u_calc_moveamt allmain.c:131
-rng rn2(100)=82 @regen_hp allmain.c:662
-rng rn2(76)=30 @moveloop_core allmain.c:360
-mon 91 mhp=366
-hero hp=651 moves=11 track={"cnt":10,"pnt":10,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]} spells=[[374,1,19990]] skills=[[15,1,2,0],[17,1,2,0],[22,1,2,0],[24,1,2,0],[28,1,2,0],[29,2,4,20],[30,1,2,0],[31,1,2,0],[32,1,3,0],[33,1,3,0],[34,1,2,0],[35,6,6,27]] hero_seq=89
+rng rn2(70)=40 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(3)=2 @u_calc_moveamt allmain.c:140
+rng rn2(100)=39 @regen_hp allmain.c:684
+rng rn2(19)=5 @exercise attrib.c:509
+rng rn2(79)=61 @moveloop_core allmain.c:376
+mon 87 mhp=334 movement=12
+hero moves=10 track={"cnt":9,"pnt":9,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]} spells=[[403,1,19991]] skills=[[15,1,2,0],[17,1,2,0],[22,1,2,0],[24,1,2,0],[28,1,2,0],[29,2,4,20],[30,1,2,0],[31,1,2,0],[32,1,3,0],[33,1,3,0],[34,1,2,0],[35,6,6,30]] hero_seq=81
+cmd key l
+rng rn2(19)=14 @exercise attrib.c:509
+rng rn2(5)=3 @double_punch uhitm.c:752
+rng rnd(20)=14 @hitum uhitm.c:780
+msg You miss the mumak.
+rng rn2(3)=1 @passive uhitm.c:6036
+rng rnd(20)=11 @hitum uhitm.c:804
+rng rnd(4)=2 @hmon_hitmon_barehands uhitm.c:847
+rng rnd(100)=30 @hmon_hitmon_stagger uhitm.c:1585
+msg You hit the mumak!
+rng rn2(25)=6 @known_hitum uhitm.c:625
+rng rn2(3)=1 @passive uhitm.c:6036
+rng rn2(5)=1 @distfleeck monmove.c:539
+rng rnd(20)=17 @mattacku mhitu.c:810
+rng d(4,12)=33 @hitmu mhitu.c:1191
+msg The mumak butts!
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=3 @mhitm_knockback uhitm.c:5286
+rng rnd(21)=15 @mattacku mhitu.c:810
+rng d(2,6)=10 @hitmu mhitu.c:1191
+msg The mumak bites!
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=1 @mhitm_knockback uhitm.c:5286
+rng rn2(12)=0 @mcalcmove mon.c:1164
+rng rn2(70)=59 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(3)=2 @u_calc_moveamt allmain.c:140
+rng rn2(100)=12 @regen_hp allmain.c:684
+rng rn2(79)=16 @moveloop_core allmain.c:376
+mon 87 mhp=321
+hero hp=738 moves=11 track={"cnt":10,"pnt":10,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]} spells=[[403,1,19990]] skills=[[15,1,2,0],[17,1,2,0],[22,1,2,0],[24,1,2,0],[28,1,2,0],[29,2,4,20],[30,1,2,0],[31,1,2,0],[32,1,3,0],[33,1,3,0],[34,1,2,0],[35,6,6,31]] hero_seq=89
+cmd key l
+rng rn2(19)=12 @exercise attrib.c:509
+rng rn2(5)=4 @double_punch uhitm.c:752
+rng rnd(20)=19 @hitum uhitm.c:780
+msg You miss the mumak.
+rng rn2(3)=2 @passive uhitm.c:6036
+rng rn2(5)=0 @distfleeck monmove.c:539
+rng rnd(20)=16 @mattacku mhitu.c:810
+rng d(4,12)=21 @hitmu mhitu.c:1191
+msg The mumak butts!
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=1 @mhitm_knockback uhitm.c:5286
+rng rnd(21)=10 @mattacku mhitu.c:810
+rng d(2,6)=3 @hitmu mhitu.c:1191
+msg The mumak bites!
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=4 @mhitm_knockback uhitm.c:5286
+rng rn2(12)=10 @mcalcmove mon.c:1164
+rng rn2(70)=4 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(3)=0 @u_calc_moveamt allmain.c:140
+rng rn2(100)=60 @regen_hp allmain.c:684
+rng rn2(79)=5 @moveloop_core allmain.c:376
+mon 87 movement=0
+hero hp=714 moves=12 umovement=24 track={"cnt":11,"pnt":11,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]} spells=[[403,1,19989]] hero_seq=97

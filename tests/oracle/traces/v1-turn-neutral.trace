@@ -4,9 +4,9 @@
 # gender: female
 # align: neutral
 # St: 12
-# Dx: 13
-# Co: 12
-# In: 10
+# Dx: 12
+# Co: 13
+# In: 9
 # Wi: 18
 # Ch: 11
 # hp: 900
@@ -26,12 +26,12 @@
 # now: 1797163200
 # script-hash: 89f56389cb39c5c2
 # end-St: 12
-# end-Dx: 13
-# end-Co: 12
-# end-In: 10
+# end-Dx: 12
+# end-Co: 13
+# end-In: 9
 # end-Wi: 18
 # end-Ch: 11
-# end-hp: 900
+# end-hp: 897
 # end-hpmax: 900
 # end-pw: 500
 # end-pwmax: 500
@@ -39,7 +39,7 @@
 # end-exp: 0
 # end-dlvl: 1
 # end-nutrition: 900
-# end-moves: 7
+# end-moves: 6
 # end-luck: 0
 # end-encumbrance: Unencumbered
 level begin dnum=0 dlevel=1 depth=1 ledger=1 cols=80 rows=21 nroom=0 flags={"noteleport":0,"hardfloor":0,"nommap":0,"shortsighted":0,"has_temple":0,"has_shop":0,"has_vault":0,"has_zoo":0,"has_court":0,"has_morgue":0,"has_beehive":0,"has_barracks":0,"has_swamp":0,"has_town":0,"sokoban_rules":0,"is_maze_lev":0,"is_cavernous_lev":0,"arboreal":0,"rndmongen":0,"deathdrops":1,"graveyard":0,"noautosearch":0,"fumaroles":0,"stormy":0,"temperature":0,"nfountains":0,"nsinks":0,"debug_mongen":0} special={"rogue":0,"water":0,"air":0,"fire":0,"earth":0,"astral":0,"stronghold":0,"knox":0,"medusa":0,"oracle":0,"valley":0,"sanctum":0,"wiz1":0,"bigroom":0,"juiblex":0,"mineend":0,"sokoban":0,"endgame":0,"hell":0,"quest":0,"mines":0,"wtower":0,"vtower":0,"invocation":0}
@@ -71,58 +71,55 @@ level stair 70,18 up=1 ladder=0 to=7,5 traversed=0
 level floor
 level regions n=0 list=[]
 level timers n=0 list=[]
-mon 79 mnum=239 species=239 cham=-1 x=11 y=5 mux=0 muy=0 mhp=2 mhpmax=2 m_lev=0 movement=0 mtame=0 mpeaceful=0 malign=5 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] female=1 meverseen=1
-hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=12 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=81 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=337 umonster=337 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=337 race=260 gold=0 ux0=64 uy0=15 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=500 uenmax=500 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=14 ublessed=0 multi=0 mon_moving=0 int=10 wis=18 dex=13 con=12 cha=11 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[23,0,0,100]] track={"cnt":0,"pnt":0,"sq":[]} pack=[]
+mon 71 mnum=239 species=239 cham=-1 x=11 y=5 mux=0 muy=0 mhp=2 mhpmax=2 m_lev=0 movement=0 mtame=0 mpeaceful=0 malign=5 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] female=1 meverseen=1
+hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=12 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=73 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=337 umonster=337 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=337 race=260 gold=0 ux0=64 uy0=15 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=500 uenmax=500 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=14 ublessed=0 multi=0 mon_moving=0 int=9 wis=18 dex=12 con=13 cha=11 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[23,0,0,100]] track={"cnt":0,"pnt":0,"sq":[]} pack=[]
 vitals 239 born=1 died=0 flags=16
 cmd key #
 cmd ext turn
 word halu_gname "Ptah" @ doturn(pray.c:2429)
 msg Calling upon Ptah, you chant an arcane formula.
 rng rn2(19)=15 @exercise attrib.c:509
-rng rn2(100)=90 @resist zap.c:6142
-word rndmonnam "Uruk-hai" code=- @ x_monnam(do_name.c:952)
+rng rn2(100)=90 @resist zap.c:6192
+word rndmonnam "Uruk-hai" code=- @ x_monnam(do_name.c:961)
 msg The Uruk-hai turns to flee.
 rng rn2(12)=3 @mcalcmove mon.c:1164
-rng rn2(70)=52 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=0 @moveloop_core allmain.c:360
-rng rnd(3)=1 @moveloop_core allmain.c:361
-rng rn2(40)=30 @dochug monmove.c:745
-rng rn2(25)=9 @dochug monmove.c:759
-rng rn2(5)=3 @distfleeck monmove.c:538
-rng rn2(5)=3 @distfleeck monmove.c:538
-rng rn2(12)=1 @mcalcmove mon.c:1164
-rng rn2(70)=54 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=62 @moveloop_core allmain.c:360
-rng rn2(40)=17 @dochug monmove.c:745
-rng rn2(25)=17 @dochug monmove.c:759
-rng rn2(5)=1 @distfleeck monmove.c:538
-rng rn2(32)=22 @m_move monmove.c:1963
-rng rn2(5)=1 @distfleeck monmove.c:538
-rng rn2(12)=1 @mcalcmove mon.c:1164
-rng rn2(70)=37 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=21 @moveloop_core allmain.c:360
-rng rn2(40)=3 @dochug monmove.c:745
-rng rn2(25)=8 @dochug monmove.c:759
-rng rn2(5)=0 @distfleeck monmove.c:538
-rng rn2(32)=11 @m_move monmove.c:1963
-rng rn2(5)=4 @distfleeck monmove.c:538
+rng rn2(70)=52 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=20 @moveloop_core allmain.c:376
+rng rn2(40)=27 @dochug monmove.c:746
+rng rn2(25)=0 @dochug monmove.c:760
+rng rn2(5)=4 @distfleeck monmove.c:539
+rng rnd(20)=9 @mattacku mhitu.c:810
+rng d(1,4)=1 @hitmu mhitu.c:1191
+word rndmonnam "kobold mummy" code=- @ x_monnam(do_name.c:961)
+msg The kobold mummy hits!
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=0 @mhitm_knockback uhitm.c:5286
+rng rn2(12)=6 @mcalcmove mon.c:1164
+rng rn2(70)=67 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=42 @regen_hp allmain.c:684
+rng rn2(76)=3 @moveloop_core allmain.c:376
+rng rn2(12)=10 @mcalcmove mon.c:1164
+rng rn2(70)=6 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=89 @regen_hp allmain.c:684
+rng rn2(76)=9 @moveloop_core allmain.c:376
 rng rn2(12)=0 @mcalcmove mon.c:1164
-rng rn2(70)=43 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(2)=1 @exercise attrib.c:509
-rng rn2(79)=49 @moveloop_core allmain.c:360
-rng rn2(40)=9 @dochug monmove.c:745
-rng rn2(25)=15 @dochug monmove.c:759
-rng rn2(5)=0 @distfleeck monmove.c:538
-rng rn2(32)=9 @m_move monmove.c:1963
-rng rn2(5)=0 @distfleeck monmove.c:538
+rng rn2(70)=43 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=58 @regen_hp allmain.c:684
+rng rn2(2)=0 @exercise attrib.c:509
+rng rn2(76)=15 @moveloop_core allmain.c:376
+rng rn2(5)=4 @distfleeck monmove.c:539
+rng rnd(20)=1 @mattacku mhitu.c:810
+rng d(1,4)=2 @hitmu mhitu.c:1191
+word rndmonnam "ice trowel" code=- @ x_monnam(do_name.c:961)
+msg The ice trowel hits!
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=0 @mhitm_knockback uhitm.c:5286
 rng rn2(12)=9 @mcalcmove mon.c:1164
-rng rn2(70)=49 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=6 @moveloop_core allmain.c:360
+rng rn2(70)=20 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=60 @regen_hp allmain.c:684
+rng rn2(76)=41 @moveloop_core allmain.c:376
 msg You can move again.
-mon 79 x=13 y=8 mux=10 muy=5 mtrack=[[14,8],[13,7],[12,6],[11,5]] mflee=1
-hero moves=6 props=[[23,0,0,95]] track={"cnt":5,"pnt":5,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5]]}
+mon 71 mux=10 muy=5
+hero hp=897 moves=6 props=[[23,0,0,95]] track={"cnt":5,"pnt":5,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5]]}
 cmd key s
-rng rn2(12)=7 @mcalcmove mon.c:1164
-rng rn2(70)=38 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=24 @moveloop_core allmain.c:360
-hero moves=7 props=[[23,0,0,94]] track={"cnt":6,"pnt":6,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+msg You already found a monster.  Use 'm' prefix to force another search.

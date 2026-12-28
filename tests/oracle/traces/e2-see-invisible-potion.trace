@@ -76,9 +76,9 @@ cmd key q
 ask What do you want to drink? [a or ?*]
 cmd yn a
 msg This tastes like slime mold juice.
-rng rn2(100)=21 @peffect_see_invisible potion.c:870
-rng rn2(70)=11 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(70)=65 @moveloop_core allmain.c:360
+rng rn2(100)=21 @peffect_see_invisible potion.c:879
+rng rn2(70)=11 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(70)=65 @moveloop_core allmain.c:376
 hero moves=2 props=[[2,0,0,352321536],[29,0,0,770]] track={"cnt":1,"pnt":1,"sq":[[10,5]]} pack=[]
 cmd key ^X
 menu Wizard the Valkyrie's attributes:

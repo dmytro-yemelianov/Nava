@@ -1,7 +1,7 @@
 ; tn-hatch-genocided: a genocided egg does not hatch
 @turns
 @magic
-@want @hatch_egg timeout\.c:1042\b
+@want @hatch_egg timeout\.c:1040\b
 @retry 5
 yn-default n
 setup

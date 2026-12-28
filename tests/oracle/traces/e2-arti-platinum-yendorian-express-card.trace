@@ -75,15 +75,14 @@ hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=10 luck=0 uluck=0 mo
 cmd key ^W
 ask For what do you wish?
 cmd line blessed The Platinum Yendorian Express Card
-rng rnd(2)=1 @next_ident mkobj.c:521
-rng rn2(3)=2 @nhl_rn2 nhlua.c:930
-rng rn2(2)=1 @nhl_rn2 nhlua.c:930
-win As you pick up the Platinum Yendorian Express Card, you feel a great
-win weight has been lifted from your shoulders.  Your only thoughts are
-win to quickly return to Ankh-Morpork and find Twoflower.
+rng rnd(2)=1 @next_ident mkobj.c:528
+rng rn2(3)=2 @nhl_rn2 nhlua.c:925
+rng rn2(2)=1 @nhl_rn2 nhlua.c:925
+win You feel a rich contentment as you pick up the Platinum Yendorian Express Card.
+win That'll do nicely!  You'd better return it to Twoflower as soon as possible.
 rng rn2(19)=15 @exercise attrib.c:509
 msg a - a credit card named the Platinum Yendorian Express Card.
-rng rn2(100)=0 @makewish zap.c:6422
+rng rn2(100)=0 @makewish zap.c:6470
 hero uhave=16 ident=60 props=[[12,4096,0,0],[30,4096,0,0],[55,4096,0,0]] pack=[{"o_id":59,"otyp":223,"quan":1,"spe":0,"corpsenm":-1,"owt":1,"oartifact":31,"blessed":1,"known":1,"dknown":1,"invlet":97,"oname":"The Platinum Yendorian Express Card"}]
 cmd key ^X
 menu Wizard the Tourist's attributes:

@@ -22,17 +22,21 @@ fn shorten(left: &mut u8, imv: i32) {
 
 impl SimulationWorld {
     /// C restore.c `getlev` (restore.c:1196-1221): each monster of a level
-    /// the hero comes back to, in the order of `fmon`: a hider stays under
-    /// its object, it catches up with the turns it was left alone, and a
+    /// the hero comes back to, in the order of `fmon`: a hider is under its
+    /// object no more, as the floor has none yet; it catches up with the turns it was left alone, and a
     /// hider may hide when they were more than `rnd(10)`. Each remembers the
     /// turn the level was stored (`update_mlstmv`), C's `omoves`. The hero
     /// sees nothing of the level yet (do.c `vision_recalc(2)`).
+    // decided: C reads the level of a saved game so too, and its hiders come out; a save of the
+    // engine changes nothing
     // C: restore.c getlev
     pub(crate) fn catch_up_restored(&mut self, restored: impl Iterator<Item = ActorId>) {
         let restored: HashSet<ActorId> = restored.collect();
         let now = self.scheduler.turn as i64;
         let mut events = Vec::new();
+        self.carry.loading = true;
         for mon in self.fmon().into_iter().filter(|m| restored.contains(m)) {
+            self.terrain_effects_again(mon);
             self.set_residency(mon, false);
             self.pet_times_stood_still(mon, now);
             let m = &self.arena.actors[mon];
@@ -54,6 +58,7 @@ impl SimulationWorld {
                 self.hide_monst(mon, &mut events);
             }
         }
+        self.carry.loading = false;
     }
 
     /// A level is stored with its pets' times relative to the move it was left on: they stand

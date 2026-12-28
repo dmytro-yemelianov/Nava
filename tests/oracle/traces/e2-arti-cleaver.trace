@@ -75,20 +75,20 @@ hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=18 luck=0 uluck=0 mo
 cmd key ^W
 ask For what do you wish?
 cmd line blessed Cleaver
-rng rnd(2)=2 @next_ident mkobj.c:521
-rng rn2(11)=0 @mksobj_init mkobj.c:878
-rng rne(3)=1 @mksobj_init mkobj.c:879
-rng rn2(2)=1 @mksobj_init mkobj.c:880
-rng rn2(1)=0 @readobjnam objnam.c:5374
+rng rnd(2)=2 @next_ident mkobj.c:528
+rng rn2(11)=0 @mksobj_init mkobj.c:885
+rng rne(3)=1 @mksobj_init mkobj.c:886
+rng rn2(2)=1 @mksobj_init mkobj.c:887
+rng rn2(1)=0 @readobjnam objnam.c:5438
 msg a - a battle-axe named Cleaver.
-rng rn2(100)=59 @makewish zap.c:6422
+rng rn2(100)=59 @makewish zap.c:6470
 hero ident=46 pack=[{"o_id":44,"otyp":45,"quan":1,"spe":1,"corpsenm":-1,"owt":120,"oartifact":4,"blessed":1,"dknown":1,"invlet":97,"oname":"Cleaver"}]
 cmd key w
 ask What do you want to wield? [- a or ?*]
 cmd yn a
 msg a - a battle-axe named Cleaver (weapon in hands).
-rng rn2(70)=50 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=26 @moveloop_core allmain.c:360
+rng rn2(70)=50 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=26 @moveloop_core allmain.c:376
 hero moves=2 track={"cnt":1,"pnt":1,"sq":[[10,5]]} pack=[{"o_id":44,"otyp":45,"quan":1,"spe":1,"corpsenm":-1,"owt":120,"oartifact":4,"blessed":1,"dknown":1,"owornmask":256,"invlet":97,"oname":"Cleaver"}]
 cmd key ^X
 menu Wizard the Valkyrie's attributes:

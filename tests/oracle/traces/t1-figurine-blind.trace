@@ -78,12 +78,12 @@ cmd yn a
 ask In what direction?
 cmd yn l
 msg You set the figurine beside you and it supposedly transforms.
-rng rnd(2)=1 @next_ident mkobj.c:521
+rng rnd(2)=1 @next_ident mkobj.c:528
 rng rnd(4)=1 @newmonhp makemon.c:1039
 rng rn2(10)=0 @make_familiar dog.c:186
 rng rn2(12)=10 @mcalcmove mon.c:1164
-rng rn2(70)=52 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=42 @moveloop_core allmain.c:360
+rng rn2(70)=52 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=42 @moveloop_core allmain.c:376
 mon 67 mnum=12 species=12 cham=-1 x=11 y=5 mux=0 muy=0 mhp=2 mhpmax=2 m_lev=0 movement=12 mtame=5 mpeaceful=1 malign=0 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] mcorpsenm=-1 edog={"droptime":0,"dropdist":10000,"apport":10,"whistletime":0,"hungrytime":1001,"ogoal":[-1,-1],"abuse":0,"revivals":0,"mhpmax_penalty":0,"killed_by_u":0}
 hero moves=2 ident=68 props=[[2,0,0,352321536],[15,0,0,99]] track={"cnt":1,"pnt":1,"sq":[[10,5]]} hero_seq=17 pack=[]
 vitals 12 born=1 died=0 flags=0

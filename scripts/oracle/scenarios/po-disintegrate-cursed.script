@@ -1,7 +1,7 @@
 ; po-disintegrate-cursed: a blessed destroy armor takes the cursed piece
 @turns
 @magic
-@want @disintegrate_cursed_armor read\.c:1317\b
+@want @disintegrate_cursed_armor read\.c:1321\b
 @retry 40
 yn-default n
 setup

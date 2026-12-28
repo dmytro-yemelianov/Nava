@@ -134,11 +134,24 @@ pub fn ask_item(
     q: &ItemQuery,
     answers: &mut Answers,
 ) -> Result<ItemPick, Reply> {
+    ask_item_as(s, cmd, None, q, answers)
+}
+
+/// [`ask_item`] in the words of `title`, if there is one.
+// C: invent.c getobj
+#[allow(clippy::result_large_err)]
+pub(crate) fn ask_item_as(
+    s: &AgentSession,
+    cmd: &str,
+    title: Option<String>,
+    q: &ItemQuery,
+    answers: &mut Answers,
+) -> Result<ItemPick, Reply> {
     let world = s.world();
     let loc = world.locale;
     let all = s.pack_choices();
     let fits: Vec<Fit> = all.iter().map(|c| fit_of(world, q, c)).collect();
-    let prompt = item_prompt(cmd, q, all.clone(), &fits, loc)?;
+    let prompt = item_prompt(cmd, title, q, all.clone(), &fits, loc)?;
     loop {
         let (letter, count) = match answers.take() {
             None => {
@@ -236,6 +249,7 @@ fn counted_pick(
 #[allow(clippy::result_large_err)]
 pub(crate) fn item_prompt(
     cmd: &str,
+    title: Option<String>,
     q: &ItemQuery,
     all: Vec<ItemChoice>,
     fits: &[Fit],
@@ -263,7 +277,10 @@ pub(crate) fn item_prompt(
     };
     Ok(Prompt {
         id: format!("getobj:{cmd}"),
-        text: Messages::getobj_prompt(q.verb, &letters, loc),
+        text: match title {
+            Some(title) => Messages::with_letters(&title, &letters, loc),
+            None => Messages::getobj_prompt(q.verb, &letters, loc),
+        },
         kind: PromptKind::Item {
             verb: q.verb.to_string(),
             candidates,

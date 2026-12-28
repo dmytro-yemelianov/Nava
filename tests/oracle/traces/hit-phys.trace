@@ -24,13 +24,14 @@
 # debug_flags: mongen=on hunger=off
 # seed: 212511832
 # now: 1797163200
+# script-hash: 388cef83b1cd366e
 # end-St: 18/02
 # end-Dx: 14
 # end-Co: 15
 # end-In: 8
 # end-Wi: 7
 # end-Ch: 10
-# end-hp: 1974
+# end-hp: 1959
 # end-hpmax: 2000
 # end-pw: 2
 # end-pwmax: 2
@@ -64,260 +65,281 @@ level row 17 typ=20{80} flags=0O{80} bits=00{80} seenv=00{80} roomno=00{80}
 level row 18 typ=20{80} flags=0O{80} bits=00{80} seenv=00{80} roomno=00{80}
 level row 19 typ=20{80} flags=0O{80} bits=00{80} seenv=00{80} roomno=00{80}
 level row 20 typ=20{80} flags=0O{80} bits=00{80} seenv=00{80} roomno=00{80}
+level doors n=0
+level dest updest=[8,5,8,5,-1,-1,-1,-1] dndest=[8,5,8,5,-1,-1,-1,-1]
 level stair 13,6 up=1 ladder=0 to=7,5 traversed=0
 level floor
-mon 68 mnum=0 species=0 cham=-1 x=9 y=5 mux=0 muy=0 mhp=3 mhpmax=3 m_lev=1 movement=0 mtame=0 mpeaceful=0 malign=0 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] meverseen=1
-hero x=8 y=5 dnum=0 dlevel=1 hp=2000 hpmax=2000 ulevel=1 str=20 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=69 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=6 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=0 ux0=43 uy0=7 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=2 uenmax=2 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 multi=0 mon_moving=0 multi_reason="" props=[[2,0,0,352321536]] track={"cnt":0,"pnt":0,"sq":[]} pack=[{"o_id":62,"otyp":27,"quan":1,"spe":1,"corpsenm":-1,"owt":30,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":256,"invlet":97},{"o_id":64,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":1024,"invlet":98},{"o_id":65,"otyp":150,"quan":1,"spe":3,"corpsenm":-1,"owt":30,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":8,"invlet":99},{"o_id":67,"otyp":293,"quan":1,"spe":0,"corpsenm":-1,"owt":20,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":100}]
+level regions n=0 list=[]
+level timers n=0 list=[]
+mon 68 mnum=0 species=0 cham=-1 x=9 y=5 mux=0 muy=0 mhp=2 mhpmax=2 m_lev=1 movement=0 mtame=0 mpeaceful=0 malign=0 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] meverseen=1
+hero x=8 y=5 dnum=0 dlevel=1 hp=2000 hpmax=2000 ulevel=1 str=20 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=69 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=6 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=0 ux0=43 uy0=7 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=2 uenmax=2 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 multi=0 mon_moving=0 int=8 wis=7 dex=14 con=15 cha=10 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[2,0,0,352321536]] track={"cnt":0,"pnt":0,"sq":[]} pack=[{"o_id":62,"otyp":27,"quan":1,"spe":1,"corpsenm":-1,"owt":30,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":256,"invlet":97},{"o_id":64,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":1024,"invlet":98},{"o_id":65,"otyp":150,"quan":1,"spe":3,"corpsenm":-1,"owt":30,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":8,"invlet":99},{"o_id":67,"otyp":293,"quan":1,"spe":0,"corpsenm":-1,"owt":20,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":100}]
 vitals 0 born=1 died=0 flags=0
 cmd key m
 cmd key s
-rng rn2(12)=0 @mcalcmove mon.c:1164
-rng rn2(70)=24 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(82)=2 @moveloop_core allmain.c:360
+rng rn2(12)=4 @mcalcmove mon.c:1164
+rng rn2(70)=52 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=22 @moveloop_core allmain.c:376
 cmd key m
 cmd key s
-rng rn2(5)=3 @distfleeck monmove.c:538
+rng rn2(5)=1 @distfleeck monmove.c:539
 mon 68 mux=8 muy=5 movement=12
 hero moves=2 umovement=0 mon_moving=1 track={"cnt":1,"pnt":1,"sq":[[8,5]]}
 call mattacku 68
-rng rnd(20)=7 @mattacku mhitu.c:810
+rng rnd(20)=12 @mattacku mhitu.c:810
 call hitmu 68 aatyp=2 adtyp=0 damn=1 damd=4
 rng d(1,4)=4 @hitmu mhitu.c:1191
 msg The giant ant bites!
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=1 @mhitm_knockback uhitm.c:5269
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=1 @mhitm_knockback uhitm.c:5286
 hero hp=1996
 ret hitmu 1
 ret mattacku 0
-rng rn2(5)=3 @distfleeck monmove.c:538
+rng rn2(5)=1 @distfleeck monmove.c:539
 mon 68 movement=0
-call mattacku 68
-rng rnd(20)=17 @mattacku mhitu.c:810
-msg The giant ant just misses!
-ret mattacku 0
-rng rn2(12)=2 @mcalcmove mon.c:1164
-rng rn2(70)=21 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=10 @regen_hp allmain.c:662
-rng rn2(82)=40 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(5)=2 @distfleeck monmove.c:538
-mon 68 movement=12
-hero hp=1997 moves=3 track={"cnt":2,"pnt":2,"sq":[[8,5],[8,5]]}
-call mattacku 68
-rng rnd(20)=19 @mattacku mhitu.c:810
-msg The giant ant misses!
-ret mattacku 0
-rng rn2(5)=4 @distfleeck monmove.c:538
-mon 68 movement=0
-call mattacku 68
-rng rnd(20)=11 @mattacku mhitu.c:810
-call hitmu 68 aatyp=2 adtyp=0 damn=1 damd=4
-rng d(1,4)=3 @hitmu mhitu.c:1191
-msg The giant ant bites!
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=1 @mhitm_knockback uhitm.c:5269
-hero hp=1994
-ret hitmu 1
-ret mattacku 0
-rng rn2(12)=8 @mcalcmove mon.c:1164
-rng rn2(70)=18 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=49 @regen_hp allmain.c:662
-rng rn2(82)=45 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(5)=1 @distfleeck monmove.c:538
-hero moves=4 track={"cnt":3,"pnt":3,"sq":[[8,5],[8,5],[8,5]]}
-call mattacku 68
-rng rnd(20)=19 @mattacku mhitu.c:810
-msg The giant ant misses!
-ret mattacku 0
-rng rn2(12)=6 @mcalcmove mon.c:1164
-rng rn2(70)=7 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=28 @regen_hp allmain.c:662
-rng rn2(82)=80 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(5)=1 @distfleeck monmove.c:538
-hero moves=5 track={"cnt":4,"pnt":4,"sq":[[8,5],[8,5],[8,5],[8,5]]}
-call mattacku 68
-rng rnd(20)=20 @mattacku mhitu.c:810
-msg The giant ant misses!
-ret mattacku 0
-rng rn2(12)=1 @mcalcmove mon.c:1164
-rng rn2(70)=38 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=27 @regen_hp allmain.c:662
-rng rn2(82)=21 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(5)=2 @distfleeck monmove.c:538
-mon 68 movement=12
-hero moves=6 track={"cnt":5,"pnt":5,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5]]}
-call mattacku 68
-rng rnd(20)=14 @mattacku mhitu.c:810
-call hitmu 68 aatyp=2 adtyp=0 damn=1 damd=4
-rng d(1,4)=1 @hitmu mhitu.c:1191
-msg The giant ant bites!
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=1 @mhitm_knockback uhitm.c:5269
-hero hp=1993
-ret hitmu 1
-ret mattacku 0
-rng rn2(5)=1 @distfleeck monmove.c:538
-mon 68 movement=0
-call mattacku 68
-rng rnd(20)=11 @mattacku mhitu.c:810
-call hitmu 68 aatyp=2 adtyp=0 damn=1 damd=4
-rng d(1,4)=2 @hitmu mhitu.c:1191
-msg The giant ant bites!
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=0 @mhitm_knockback uhitm.c:5269
-hero hp=1991
-ret hitmu 1
-ret mattacku 0
-rng rn2(12)=10 @mcalcmove mon.c:1164
-rng rn2(70)=24 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=3 @regen_hp allmain.c:662
-rng rn2(82)=70 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(5)=2 @distfleeck monmove.c:538
-hero hp=1992 moves=7 track={"cnt":6,"pnt":6,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
-call mattacku 68
-rng rnd(20)=7 @mattacku mhitu.c:810
-call hitmu 68 aatyp=2 adtyp=0 damn=1 damd=4
-rng d(1,4)=2 @hitmu mhitu.c:1191
-msg The giant ant bites!
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=4 @mhitm_knockback uhitm.c:5269
-hero hp=1990
-ret hitmu 1
-ret mattacku 0
-rng rn2(12)=10 @mcalcmove mon.c:1164
-rng rn2(70)=34 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=91 @regen_hp allmain.c:662
-rng rn2(82)=53 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(5)=0 @distfleeck monmove.c:538
-hero moves=8 track={"cnt":7,"pnt":7,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
 call mattacku 68
 rng rnd(20)=3 @mattacku mhitu.c:810
 call hitmu 68 aatyp=2 adtyp=0 damn=1 damd=4
-rng d(1,4)=1 @hitmu mhitu.c:1191
+rng d(1,4)=4 @hitmu mhitu.c:1191
 msg The giant ant bites!
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=3 @mhitm_knockback uhitm.c:5269
-hero hp=1989
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=2 @mhitm_knockback uhitm.c:5286
+hero hp=1992
 ret hitmu 1
 ret mattacku 0
 rng rn2(12)=0 @mcalcmove mon.c:1164
-rng rn2(70)=14 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=89 @regen_hp allmain.c:662
-rng rn2(82)=38 @moveloop_core allmain.c:360
+rng rn2(70)=8 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=94 @regen_hp allmain.c:684
+rng rn2(82)=66 @moveloop_core allmain.c:376
 cmd key m
 cmd key s
-rng rn2(5)=0 @distfleeck monmove.c:538
+rng rn2(5)=2 @distfleeck monmove.c:539
 mon 68 movement=12
-hero moves=9 track={"cnt":8,"pnt":8,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+hero moves=3 track={"cnt":2,"pnt":2,"sq":[[8,5],[8,5]]}
 call mattacku 68
 rng rnd(20)=2 @mattacku mhitu.c:810
 call hitmu 68 aatyp=2 adtyp=0 damn=1 damd=4
-rng d(1,4)=4 @hitmu mhitu.c:1191
+rng d(1,4)=2 @hitmu mhitu.c:1191
 msg The giant ant bites!
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=0 @mhitm_knockback uhitm.c:5269
-hero hp=1985
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=2 @mhitm_knockback uhitm.c:5286
+hero hp=1990
 ret hitmu 1
 ret mattacku 0
-rng rn2(5)=2 @distfleeck monmove.c:538
+rng rn2(5)=4 @distfleeck monmove.c:539
 mon 68 movement=0
 call mattacku 68
-rng rnd(20)=4 @mattacku mhitu.c:810
+rng rnd(20)=12 @mattacku mhitu.c:810
 call hitmu 68 aatyp=2 adtyp=0 damn=1 damd=4
 rng d(1,4)=1 @hitmu mhitu.c:1191
 msg The giant ant bites!
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=4 @mhitm_knockback uhitm.c:5269
-hero hp=1984
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=0 @mhitm_knockback uhitm.c:5286
+hero hp=1989
 ret hitmu 1
 ret mattacku 0
-rng rn2(12)=0 @mcalcmove mon.c:1164
-rng rn2(70)=0 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=26 @regen_hp allmain.c:662
-rng rn2(19)=1 @exercise attrib.c:509
-rng rn2(82)=65 @moveloop_core allmain.c:360
+rng rn2(12)=9 @mcalcmove mon.c:1164
+rng rn2(70)=18 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=38 @regen_hp allmain.c:684
+rng rn2(82)=4 @moveloop_core allmain.c:376
 cmd key m
 cmd key s
-rng rn2(5)=0 @distfleeck monmove.c:538
-mon 68 movement=12
-hero moves=10 track={"cnt":9,"pnt":9,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+rng rn2(5)=4 @distfleeck monmove.c:539
+hero moves=4 track={"cnt":3,"pnt":3,"sq":[[8,5],[8,5],[8,5]]}
 call mattacku 68
-rng rnd(20)=13 @mattacku mhitu.c:810
+rng rnd(20)=6 @mattacku mhitu.c:810
 call hitmu 68 aatyp=2 adtyp=0 damn=1 damd=4
-rng d(1,4)=2 @hitmu mhitu.c:1191
+rng d(1,4)=1 @hitmu mhitu.c:1191
 msg The giant ant bites!
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=1 @mhitm_knockback uhitm.c:5269
-hero hp=1982
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=5 @mhitm_knockback uhitm.c:5286
+hero hp=1988
 ret hitmu 1
-ret mattacku 0
-rng rn2(5)=1 @distfleeck monmove.c:538
-mon 68 movement=0
-call mattacku 68
-rng rnd(20)=20 @mattacku mhitu.c:810
-msg The giant ant misses!
 ret mattacku 0
 rng rn2(12)=7 @mcalcmove mon.c:1164
-rng rn2(70)=17 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=81 @regen_hp allmain.c:662
-rng rn2(82)=13 @moveloop_core allmain.c:360
+rng rn2(70)=53 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=28 @regen_hp allmain.c:684
+rng rn2(82)=26 @moveloop_core allmain.c:376
 cmd key m
 cmd key s
-rng rn2(5)=1 @distfleeck monmove.c:538
-hero moves=11 track={"cnt":10,"pnt":10,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+rng rn2(5)=2 @distfleeck monmove.c:539
+hero moves=5 track={"cnt":4,"pnt":4,"sq":[[8,5],[8,5],[8,5],[8,5]]}
 call mattacku 68
-rng rnd(20)=14 @mattacku mhitu.c:810
+rng rnd(20)=12 @mattacku mhitu.c:810
 call hitmu 68 aatyp=2 adtyp=0 damn=1 damd=4
 rng d(1,4)=3 @hitmu mhitu.c:1191
 msg The giant ant bites!
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=5 @mhitm_knockback uhitm.c:5269
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=0 @mhitm_knockback uhitm.c:5286
+hero hp=1985
+ret hitmu 1
+ret mattacku 0
+rng rn2(12)=6 @mcalcmove mon.c:1164
+rng rn2(70)=34 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=74 @regen_hp allmain.c:684
+rng rn2(82)=79 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(5)=1 @distfleeck monmove.c:539
+hero moves=6 track={"cnt":5,"pnt":5,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5]]}
+call mattacku 68
+rng rnd(20)=3 @mattacku mhitu.c:810
+call hitmu 68 aatyp=2 adtyp=0 damn=1 damd=4
+rng d(1,4)=3 @hitmu mhitu.c:1191
+msg The giant ant bites!
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=2 @mhitm_knockback uhitm.c:5286
+hero hp=1982
+ret hitmu 1
+ret mattacku 0
+rng rn2(12)=10 @mcalcmove mon.c:1164
+rng rn2(70)=6 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=44 @regen_hp allmain.c:684
+rng rn2(82)=69 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(5)=0 @distfleeck monmove.c:539
+hero moves=7 track={"cnt":6,"pnt":6,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+call mattacku 68
+rng rnd(20)=1 @mattacku mhitu.c:810
+call hitmu 68 aatyp=2 adtyp=0 damn=1 damd=4
+rng d(1,4)=3 @hitmu mhitu.c:1191
+msg The giant ant bites!
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=3 @mhitm_knockback uhitm.c:5286
 hero hp=1979
 ret hitmu 1
 ret mattacku 0
 rng rn2(12)=3 @mcalcmove mon.c:1164
-rng rn2(70)=10 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=25 @regen_hp allmain.c:662
-rng rn2(82)=9 @moveloop_core allmain.c:360
+rng rn2(70)=44 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=24 @regen_hp allmain.c:684
+rng rn2(82)=69 @moveloop_core allmain.c:376
 cmd key m
 cmd key s
-rng rn2(5)=0 @distfleeck monmove.c:538
+rng rn2(5)=1 @distfleeck monmove.c:539
 mon 68 movement=12
-hero moves=12 track={"cnt":11,"pnt":11,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+hero moves=8 track={"cnt":7,"pnt":7,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
 call mattacku 68
-rng rnd(20)=15 @mattacku mhitu.c:810
+rng rnd(20)=6 @mattacku mhitu.c:810
 call hitmu 68 aatyp=2 adtyp=0 damn=1 damd=4
-rng d(1,4)=1 @hitmu mhitu.c:1191
+rng d(1,4)=2 @hitmu mhitu.c:1191
 msg The giant ant bites!
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=0 @mhitm_knockback uhitm.c:5269
-hero hp=1978
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=4 @mhitm_knockback uhitm.c:5286
+hero hp=1977
 ret hitmu 1
 ret mattacku 0
-rng rn2(5)=4 @distfleeck monmove.c:538
+rng rn2(5)=1 @distfleeck monmove.c:539
 mon 68 movement=0
 call mattacku 68
-rng rnd(20)=8 @mattacku mhitu.c:810
+rng rnd(20)=13 @mattacku mhitu.c:810
 call hitmu 68 aatyp=2 adtyp=0 damn=1 damd=4
 rng d(1,4)=4 @hitmu mhitu.c:1191
 msg The giant ant bites!
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=3 @mhitm_knockback uhitm.c:5269
-hero hp=1974
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=1 @mhitm_knockback uhitm.c:5286
+hero hp=1973
 ret hitmu 1
 ret mattacku 0
-rng rn2(12)=8 @mcalcmove mon.c:1164
-rng rn2(70)=43 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=52 @regen_hp allmain.c:662
-rng rn2(82)=47 @moveloop_core allmain.c:360
+rng rn2(12)=10 @mcalcmove mon.c:1164
+rng rn2(70)=6 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=50 @regen_hp allmain.c:684
+rng rn2(82)=20 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(5)=0 @distfleeck monmove.c:539
+hero moves=9 track={"cnt":8,"pnt":8,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+call mattacku 68
+rng rnd(20)=10 @mattacku mhitu.c:810
+call hitmu 68 aatyp=2 adtyp=0 damn=1 damd=4
+rng d(1,4)=2 @hitmu mhitu.c:1191
+msg The giant ant bites!
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=5 @mhitm_knockback uhitm.c:5286
+hero hp=1971
+ret hitmu 1
+ret mattacku 0
+rng rn2(12)=10 @mcalcmove mon.c:1164
+rng rn2(70)=53 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=71 @regen_hp allmain.c:684
+rng rn2(19)=2 @exercise attrib.c:509
+rng rn2(82)=63 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(5)=2 @distfleeck monmove.c:539
+hero moves=10 track={"cnt":9,"pnt":9,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+call mattacku 68
+rng rnd(20)=2 @mattacku mhitu.c:810
+call hitmu 68 aatyp=2 adtyp=0 damn=1 damd=4
+rng d(1,4)=2 @hitmu mhitu.c:1191
+msg The giant ant bites!
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=1 @mhitm_knockback uhitm.c:5286
+hero hp=1969
+ret hitmu 1
+ret mattacku 0
+rng rn2(12)=2 @mcalcmove mon.c:1164
+rng rn2(70)=40 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=17 @regen_hp allmain.c:684
+rng rn2(82)=43 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(5)=0 @distfleeck monmove.c:539
+mon 68 movement=12
+hero moves=11 track={"cnt":10,"pnt":10,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+call mattacku 68
+rng rnd(20)=6 @mattacku mhitu.c:810
+call hitmu 68 aatyp=2 adtyp=0 damn=1 damd=4
+rng d(1,4)=2 @hitmu mhitu.c:1191
+msg The giant ant bites!
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=4 @mhitm_knockback uhitm.c:5286
+hero hp=1967
+ret hitmu 1
+ret mattacku 0
+rng rn2(5)=0 @distfleeck monmove.c:539
+mon 68 movement=0
+call mattacku 68
+rng rnd(20)=14 @mattacku mhitu.c:810
+call hitmu 68 aatyp=2 adtyp=0 damn=1 damd=4
+rng d(1,4)=1 @hitmu mhitu.c:1191
+msg The giant ant bites!
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=5 @mhitm_knockback uhitm.c:5286
+hero hp=1966
+ret hitmu 1
+ret mattacku 0
+rng rn2(12)=3 @mcalcmove mon.c:1164
+rng rn2(70)=39 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=55 @regen_hp allmain.c:684
+rng rn2(82)=72 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(5)=3 @distfleeck monmove.c:539
+mon 68 movement=12
+hero moves=12 track={"cnt":11,"pnt":11,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+call mattacku 68
+rng rnd(20)=13 @mattacku mhitu.c:810
+call hitmu 68 aatyp=2 adtyp=0 damn=1 damd=4
+rng d(1,4)=4 @hitmu mhitu.c:1191
+msg The giant ant bites!
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=5 @mhitm_knockback uhitm.c:5286
+hero hp=1962
+ret hitmu 1
+ret mattacku 0
+rng rn2(5)=4 @distfleeck monmove.c:539
+mon 68 movement=0
+call mattacku 68
+rng rnd(20)=16 @mattacku mhitu.c:810
+call hitmu 68 aatyp=2 adtyp=0 damn=1 damd=4
+rng d(1,4)=3 @hitmu mhitu.c:1191
+msg The giant ant bites!
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=3 @mhitm_knockback uhitm.c:5286
+hero hp=1959
+ret hitmu 1
+ret mattacku 0
+rng rn2(12)=4 @mcalcmove mon.c:1164
+rng rn2(70)=28 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=52 @regen_hp allmain.c:684
+rng rn2(82)=50 @moveloop_core allmain.c:376

@@ -191,6 +191,9 @@ impl SimulationWorld {
         if was_unpaid {
             self.addtobill(obj, false, false, true, events);
         }
+        // keep the bag where it is until it's used up below; things landing at
+        // the hero's feet can knock it down a hole
+        self.arena.items[bag].obj.in_use = true;
         if self.otyp(obj) == Some(K::BAG_OF_HOLDING) {
             self.do_boh_explosion(obj, false, events); // one bag of holding into another
         }

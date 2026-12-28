@@ -75,6 +75,6 @@ hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=118 luck=0 uluck=0 m
 cmd key #
 cmd ext monster
 msg Nothing happens.
-rng rn2(70)=35 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(82)=66 @moveloop_core allmain.c:360
+rng rn2(70)=35 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=66 @moveloop_core allmain.c:376
 hero moves=2 umovement=24 track={"cnt":1,"pnt":1,"sq":[[10,5]]} mtimedone=899 hero_seq=17

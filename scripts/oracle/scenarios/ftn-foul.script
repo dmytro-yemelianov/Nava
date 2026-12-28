@@ -1,7 +1,7 @@
 ; ftn-foul: drinking from a fountain: foul water
+@retry 150
 @turns
 @timeout 6
-@retry 1
 @seed 58
 @nowizard
 @want ^msg [^\n]*(foul)

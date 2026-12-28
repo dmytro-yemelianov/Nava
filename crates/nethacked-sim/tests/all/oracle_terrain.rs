@@ -290,12 +290,12 @@ fn the_loader_follows_the_change_of_level_in_the_trace() {
         }
     }
     l.end_group();
-    assert_eq!(l.world.depth, 2);
+    assert_eq!(l.world.depth, 5);
     let stored: Vec<usize> = l.world.stored_levels.iter().map(|(k, _)| k.1).collect();
     assert_eq!(
         stored,
-        [1],
-        "the level she left, and no copy of the one she is on"
+        [2, 1],
+        "the levels she left, and no copy of the one she is on"
     );
 }
 

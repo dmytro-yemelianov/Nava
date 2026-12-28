@@ -77,23 +77,23 @@ cmd key #
 cmd ext untrap
 ask In what direction?
 cmd yn l
-word trapname "box and stick trap" @ untrap(trap.c:5902)
+word trapname "box and stick trap" @ untrap(trap.c:5920)
 msg Try filling the pit instead.
 cmd key #
 cmd ext untrap
 ask In what direction?
 cmd yn l
-word trapname "squeaky board" @ untrap(trap.c:5902)
+word trapname "squeaky board" @ untrap(trap.c:5920)
 msg Try filling the pit instead.
 cmd key #
 cmd ext untrap
 ask In what direction?
 cmd yn l
-word trapname "bear trap" @ untrap(trap.c:5902)
+word trapname "bear trap" @ untrap(trap.c:5920)
 msg Try filling the pit instead.
 cmd key #
 cmd ext untrap
 ask In what direction?
 cmd yn l
-word trapname "fire trap" @ untrap(trap.c:5902)
+word trapname "fire trap" @ untrap(trap.c:5920)
 msg Try filling the pit instead.

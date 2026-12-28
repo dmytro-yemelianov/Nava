@@ -127,7 +127,7 @@ fn restore_refuses_bad_input() {
     assert!(!truncated.is_empty());
 
     let mut env = envelope(&bytes);
-    env["format"] = Value::from(2);
+    env["format"] = Value::from(SAVE_FORMAT_VERSION - 1);
     let format = restore_err(env.to_string().as_bytes());
     env["format"] = Value::from(SAVE_FORMAT_VERSION);
     env["magic"] = Value::from("NetHack-save");
@@ -147,7 +147,7 @@ fn restore_refuses_bad_input() {
     // The refusal speaks the save's language.
     s.set_locale(Locale::Uk).unwrap();
     let mut env = envelope(&s.save_bytes());
-    env["format"] = Value::from(2);
+    env["format"] = Value::from(SAVE_FORMAT_VERSION - 1);
     let uk = restore_err(env.to_string().as_bytes());
     assert!(!uk.is_empty());
     assert_ne!(uk, format);
@@ -355,7 +355,7 @@ fn restore_refuses_a_broken_map() {
     run(&mut s, 0..5);
     let bytes = saved(&mut s);
     let mut env = envelope(&bytes);
-    env["format"] = Value::from(2);
+    env["format"] = Value::from(SAVE_FORMAT_VERSION - 1);
     let refusal = restore_err(env.to_string().as_bytes());
 
     let mut env = envelope(&bytes);

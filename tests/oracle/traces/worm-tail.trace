@@ -24,13 +24,14 @@
 # debug_flags: mongen=on hunger=off
 # seed: 1576858526
 # now: 1797163200
+# script-hash: 31a583234354f0a4
 # end-St: 18
 # end-Dx: 15
 # end-Co: 15
 # end-In: 10
 # end-Wi: 9
 # end-Ch: 8
-# end-hp: 1822
+# end-hp: 1767
 # end-hpmax: 2000
 # end-pw: 2
 # end-pwmax: 2
@@ -64,1493 +65,1561 @@ level row 17 typ=20{80} flags=0O{80} bits=00{80} seenv=00{80} roomno=00{80}
 level row 18 typ=20{80} flags=0O{80} bits=00{80} seenv=00{80} roomno=00{80}
 level row 19 typ=20{80} flags=0O{80} bits=00{80} seenv=00{80} roomno=00{80}
 level row 20 typ=20{80} flags=0O{80} bits=00{80} seenv=00{80} roomno=00{80}
+level doors n=0
+level dest updest=[8,5,8,5,-1,-1,-1,-1] dndest=[8,5,8,5,-1,-1,-1,-1]
 level stair 13,4 up=1 ladder=0 to=7,5 traversed=0
 level floor
-mon 46 mnum=114 species=114 cham=-1 x=12 y=3 mux=0 muy=0 mhp=37 mhpmax=37 m_lev=8 movement=0 mtame=0 mpeaceful=0 malign=0 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] female=1 wormno=1 meverseen=1 wtail={"grow":0,"sq":[[10,5],[11,4],[12,3]]}
-hero x=8 y=5 dnum=0 dlevel=1 hp=2000 hpmax=2000 ulevel=1 str=18 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=48 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=6 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=0 ux0=57 uy0=17 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=2 uenmax=2 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 props=[[2,0,0,352321536]] track={"cnt":0,"pnt":0,"sq":[]} pack=[{"o_id":40,"otyp":27,"quan":1,"spe":1,"corpsenm":-1,"owt":30,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":256,"invlet":97},{"o_id":42,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":1024,"invlet":98},{"o_id":43,"otyp":150,"quan":1,"spe":3,"corpsenm":-1,"owt":30,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":8,"invlet":99},{"o_id":45,"otyp":293,"quan":1,"spe":0,"corpsenm":-1,"owt":20,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":100}]
+level regions n=0 list=[]
+level timers n=0 list=[]
+mon 46 mnum=114 species=114 cham=-1 x=12 y=3 mux=0 muy=0 mhp=34 mhpmax=34 m_lev=8 movement=0 mtame=0 mpeaceful=0 malign=0 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] female=1 wormno=1 meverseen=1 wtail={"grow":0,"sq":[[12,3]]}
+hero x=8 y=5 dnum=0 dlevel=1 hp=2000 hpmax=2000 ulevel=1 str=18 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=48 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=6 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=0 ux0=57 uy0=17 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=2 uenmax=2 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 multi=0 mon_moving=0 int=10 wis=9 dex=15 con=15 cha=8 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[2,0,0,352321536]] track={"cnt":0,"pnt":0,"sq":[]} pack=[{"o_id":40,"otyp":27,"quan":1,"spe":1,"corpsenm":-1,"owt":30,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":256,"invlet":97},{"o_id":42,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":1024,"invlet":98},{"o_id":43,"otyp":150,"quan":1,"spe":3,"corpsenm":-1,"owt":30,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":8,"invlet":99},{"o_id":45,"otyp":293,"quan":1,"spe":0,"corpsenm":-1,"owt":20,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":100}]
 vitals 114 born=1 died=0 flags=0
 cmd key m
 cmd key s
-rng rn2(12)=8 @mcalcmove mon.c:1164
-rng rn2(70)=33 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(85)=63 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
 rng rn2(12)=11 @mcalcmove mon.c:1164
-rng rn2(70)=55 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(85)=33 @moveloop_core allmain.c:360
+rng rn2(70)=29 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(85)=21 @moveloop_core allmain.c:376
 cmd key m
 cmd key s
 rng rn2(12)=5 @mcalcmove mon.c:1164
-rng rn2(70)=34 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(85)=77 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(12)=6 @mcalcmove mon.c:1164
-rng rn2(70)=13 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(85)=43 @moveloop_core allmain.c:360
-rng rn2(31)=3 @moveloop_core allmain.c:415
-cmd key m
-cmd key s
-rng rn2(12)=4 @mcalcmove mon.c:1164
-rng rn2(70)=39 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(85)=8 @moveloop_core allmain.c:360
+rng rn2(70)=3 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(85)=62 @moveloop_core allmain.c:376
 cmd key m
 cmd key s
 rng rn2(12)=2 @mcalcmove mon.c:1164
-rng rn2(70)=41 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(85)=5 @moveloop_core allmain.c:360
+rng rn2(70)=39 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(85)=13 @moveloop_core allmain.c:376
 cmd key m
 cmd key s
-rng rn2(5)=3 @distfleeck monmove.c:538
-mon 46 x=11 mux=8 muy=5
-hero moves=7 umovement=0 track={"cnt":6,"pnt":6,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+rng rn2(5)=4 @distfleeck monmove.c:539
+mon 46 x=11 y=4 mux=8 muy=5
+hero moves=4 umovement=0 mon_moving=1 track={"cnt":3,"pnt":3,"sq":[[8,5],[8,5],[8,5]]}
 call worm_move 46
-rng rnd(5)=4 @worm_move worm.c:224
-rng d(2,2)=2 @worm_move worm.c:257
-mon 46 mhp=39 mhpmax=39 wtail={"grow":11,"sq":[[10,5],[11,4],[12,3],[11,3]]}
+rng rnd(5)=5 @worm_move worm.c:224
+rng d(2,2)=3 @worm_move worm.c:257
+mon 46 mhp=37 mhpmax=37 wtail={"grow":9,"sq":[[12,3],[11,4]]}
 ret worm_move -
-rng rn2(5)=2 @distfleeck monmove.c:538
-rng rn2(12)=4 @mcalcmove mon.c:1164
-rng rn2(70)=28 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(85)=38 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
+rng rn2(5)=2 @distfleeck monmove.c:539
 rng rn2(12)=0 @mcalcmove mon.c:1164
-rng rn2(70)=15 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(85)=76 @moveloop_core allmain.c:360
+rng rn2(70)=32 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(85)=68 @moveloop_core allmain.c:376
+rng rn2(31)=29 @moveloop_core allmain.c:431
 cmd key m
 cmd key s
-rng rn2(5)=1 @distfleeck monmove.c:538
-mon 46 x=10 y=4 mtrack=[[12,3],[0,0],[0,0],[0,0]]
-hero moves=9 track={"cnt":8,"pnt":8,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+rng rn2(5)=2 @distfleeck monmove.c:539
+mon 46 x=10 y=5 mtrack=[[12,3],[0,0],[0,0],[0,0]]
+hero moves=5 track={"cnt":4,"pnt":4,"sq":[[8,5],[8,5],[8,5],[8,5]]}
 call worm_move 46
-mon 46 wtail={"grow":11,"sq":[[11,4],[12,3],[11,3],[10,4]]}
+mon 46 wtail={"grow":9,"sq":[[11,4],[10,5]]}
 ret worm_move -
-rng rn2(5)=0 @distfleeck monmove.c:538
-rng rn2(12)=6 @mcalcmove mon.c:1164
-rng rn2(70)=19 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(19)=2 @exercise attrib.c:509
-rng rn2(85)=18 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(12)=11 @mcalcmove mon.c:1164
-rng rn2(70)=43 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(85)=33 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(12)=11 @mcalcmove mon.c:1164
-rng rn2(70)=54 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(85)=30 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(12)=3 @mcalcmove mon.c:1164
-rng rn2(70)=50 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(85)=72 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(12)=5 @mcalcmove mon.c:1164
-rng rn2(70)=58 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(85)=1 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(12)=9 @mcalcmove mon.c:1164
-rng rn2(70)=57 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(85)=30 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(12)=9 @mcalcmove mon.c:1164
-rng rn2(70)=20 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(85)=61 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(12)=10 @mcalcmove mon.c:1164
-rng rn2(70)=29 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(85)=46 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(12)=11 @mcalcmove mon.c:1164
-rng rn2(70)=48 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(85)=50 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(12)=5 @mcalcmove mon.c:1164
-rng rn2(70)=26 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(85)=82 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(12)=5 @mcalcmove mon.c:1164
-rng rn2(70)=68 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(19)=18 @exercise attrib.c:509
-rng rn2(85)=18 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
+rng rn2(5)=0 @distfleeck monmove.c:539
 rng rn2(12)=1 @mcalcmove mon.c:1164
-rng rn2(70)=8 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(85)=71 @moveloop_core allmain.c:360
+rng rn2(70)=3 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(85)=49 @moveloop_core allmain.c:376
 cmd key m
 cmd key s
-rng rn2(5)=4 @distfleeck monmove.c:538
-mon 46 x=9 y=5 mtrack=[[11,3],[12,3],[0,0],[0,0]]
-hero moves=21 track={"cnt":20,"pnt":20,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+rng rn2(5)=2 @distfleeck monmove.c:539
+mon 46 x=9 mtrack=[[11,4],[12,3],[0,0],[0,0]]
+hero moves=6 track={"cnt":5,"pnt":5,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5]]}
 call worm_move 46
-rng rn2(10)=4 @worm_move worm.c:233
-rng d(2,2)=2 @worm_move worm.c:257
-mon 46 mhp=41 mhpmax=41 wtail={"grow":45,"sq":[[11,4],[12,3],[11,3],[10,4],[9,5]]}
+mon 46 wtail={"grow":9,"sq":[[10,5],[9,5]]}
 ret worm_move -
-rng rn2(5)=0 @distfleeck monmove.c:538
-rng rn2(12)=7 @mcalcmove mon.c:1164
-rng rn2(70)=46 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(85)=66 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(12)=11 @mcalcmove mon.c:1164
-rng rn2(70)=50 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(85)=20 @moveloop_core allmain.c:360
-rng rn2(31)=26 @moveloop_core allmain.c:415
-cmd key m
-cmd key s
-rng rn2(12)=3 @mcalcmove mon.c:1164
-rng rn2(70)=7 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(85)=62 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(12)=5 @mcalcmove mon.c:1164
-rng rn2(70)=28 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(85)=14 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(12)=1 @mcalcmove mon.c:1164
-rng rn2(70)=51 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(85)=83 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(5)=4 @distfleeck monmove.c:538
-rng rnd(20)=1 @mattacku mhitu.c:810
-rng d(2,4)=5 @hitmu mhitu.c:1191
-msg The long worm bites!
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=0 @mhitm_knockback uhitm.c:5269
+rng rn2(5)=3 @distfleeck monmove.c:539
 rng rn2(12)=9 @mcalcmove mon.c:1164
-rng rn2(70)=37 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=7 @regen_hp allmain.c:662
-rng rn2(85)=43 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(12)=2 @mcalcmove mon.c:1164
-rng rn2(70)=11 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=45 @regen_hp allmain.c:662
-rng rn2(85)=71 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(5)=2 @distfleeck monmove.c:538
-rng rnd(20)=10 @mattacku mhitu.c:810
-rng d(2,4)=4 @hitmu mhitu.c:1191
-msg The long worm bites!
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=1 @mhitm_knockback uhitm.c:5269
-rng rn2(12)=9 @mcalcmove mon.c:1164
-rng rn2(70)=22 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=38 @regen_hp allmain.c:662
-rng rn2(85)=4 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(12)=11 @mcalcmove mon.c:1164
-rng rn2(70)=45 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=65 @regen_hp allmain.c:662
-rng rn2(19)=3 @exercise attrib.c:509
-rng rn2(85)=30 @moveloop_core allmain.c:360
+rng rn2(70)=58 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(85)=19 @moveloop_core allmain.c:376
 cmd key m
 cmd key s
 rng rn2(12)=4 @mcalcmove mon.c:1164
-rng rn2(70)=69 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=29 @regen_hp allmain.c:662
-rng rn2(85)=34 @moveloop_core allmain.c:360
+rng rn2(70)=39 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(85)=8 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(12)=2 @mcalcmove mon.c:1164
+rng rn2(70)=41 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(85)=5 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(5)=3 @distfleeck monmove.c:539
+rng rnd(20)=4 @mattacku mhitu.c:810
+rng d(2,4)=4 @hitmu mhitu.c:1191
+msg The long worm bites!
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=4 @mhitm_knockback uhitm.c:5286
+rng rn2(12)=10 @mcalcmove mon.c:1164
+rng rn2(70)=58 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=12 @regen_hp allmain.c:684
+rng rn2(19)=7 @exercise attrib.c:509
+rng rn2(85)=76 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(12)=5 @mcalcmove mon.c:1164
+rng rn2(70)=45 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=42 @regen_hp allmain.c:684
+rng rn2(85)=14 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(12)=2 @mcalcmove mon.c:1164
+rng rn2(70)=18 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=35 @regen_hp allmain.c:684
+rng rn2(85)=78 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(5)=3 @distfleeck monmove.c:539
+rng rnd(20)=20 @mattacku mhitu.c:810
+rng d(2,4)=5 @hitmu mhitu.c:1191
+msg The long worm bites!
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=4 @mhitm_knockback uhitm.c:5286
+rng rn2(12)=9 @mcalcmove mon.c:1164
+rng rn2(70)=53 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=38 @regen_hp allmain.c:684
+rng rn2(85)=1 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(12)=9 @mcalcmove mon.c:1164
+rng rn2(70)=57 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=80 @regen_hp allmain.c:684
+rng rn2(85)=53 @moveloop_core allmain.c:376
 cmd key m
 cmd key s
 rng rn2(12)=10 @mcalcmove mon.c:1164
-rng rn2(70)=38 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=89 @regen_hp allmain.c:662
-rng rn2(85)=55 @moveloop_core allmain.c:360
+rng rn2(70)=1 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=6 @regen_hp allmain.c:684
+rng rn2(85)=69 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(12)=7 @mcalcmove mon.c:1164
+rng rn2(70)=41 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=8 @regen_hp allmain.c:684
+rng rn2(85)=50 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(12)=5 @mcalcmove mon.c:1164
+rng rn2(70)=26 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=77 @regen_hp allmain.c:684
+rng rn2(85)=36 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(12)=10 @mcalcmove mon.c:1164
+rng rn2(70)=43 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=33 @regen_hp allmain.c:684
+rng rn2(85)=34 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(12)=6 @mcalcmove mon.c:1164
+rng rn2(70)=1 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=79 @regen_hp allmain.c:684
+rng rn2(85)=19 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(12)=4 @mcalcmove mon.c:1164
+rng rn2(70)=4 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=55 @regen_hp allmain.c:684
+rng rn2(19)=13 @exercise attrib.c:509
+rng rn2(85)=61 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(12)=3 @mcalcmove mon.c:1164
+rng rn2(70)=29 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=40 @regen_hp allmain.c:684
+rng rn2(85)=20 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(12)=7 @mcalcmove mon.c:1164
+rng rn2(70)=31 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=47 @regen_hp allmain.c:684
+rng rn2(85)=62 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(12)=5 @mcalcmove mon.c:1164
+rng rn2(70)=28 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=64 @regen_hp allmain.c:684
+rng rn2(85)=21 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(12)=5 @mcalcmove mon.c:1164
+rng rn2(70)=33 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=39 @regen_hp allmain.c:684
+rng rn2(85)=30 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(12)=1 @mcalcmove mon.c:1164
+rng rn2(70)=46 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=28 @regen_hp allmain.c:684
+rng rn2(85)=21 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(5)=0 @distfleeck monmove.c:539
+rng rnd(20)=18 @mattacku mhitu.c:810
+rng d(2,4)=5 @hitmu mhitu.c:1191
+msg The long worm bites!
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=3 @mhitm_knockback uhitm.c:5286
+rng rn2(12)=1 @mcalcmove mon.c:1164
+rng rn2(70)=21 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=2 @regen_hp allmain.c:684
+rng rn2(85)=39 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(5)=4 @distfleeck monmove.c:539
+rng rnd(20)=1 @mattacku mhitu.c:810
+rng d(2,4)=7 @hitmu mhitu.c:1191
+msg The long worm bites!
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=2 @mhitm_knockback uhitm.c:5286
+rng rn2(12)=6 @mcalcmove mon.c:1164
+rng rn2(70)=64 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=43 @regen_hp allmain.c:684
+rng rn2(85)=55 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(12)=9 @mcalcmove mon.c:1164
+rng rn2(70)=32 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=80 @regen_hp allmain.c:684
+rng rn2(85)=75 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(12)=5 @mcalcmove mon.c:1164
+rng rn2(70)=39 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=24 @regen_hp allmain.c:684
+rng rn2(85)=38 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(12)=10 @mcalcmove mon.c:1164
+rng rn2(70)=69 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=60 @regen_hp allmain.c:684
+rng rn2(19)=8 @exercise attrib.c:509
+rng rn2(85)=82 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(12)=4 @mcalcmove mon.c:1164
+rng rn2(70)=13 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=8 @regen_hp allmain.c:684
+rng rn2(85)=25 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(12)=4 @mcalcmove mon.c:1164
+rng rn2(70)=51 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=9 @regen_hp allmain.c:684
+rng rn2(85)=40 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(12)=1 @mcalcmove mon.c:1164
+rng rn2(70)=30 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=24 @regen_hp allmain.c:684
+rng rn2(85)=50 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(5)=3 @distfleeck monmove.c:539
+rng rnd(20)=5 @mattacku mhitu.c:810
+rng d(2,4)=8 @hitmu mhitu.c:1191
+msg The long worm bites!
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=1 @mhitm_knockback uhitm.c:5286
+rng rn2(12)=3 @mcalcmove mon.c:1164
+rng rn2(70)=9 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=13 @regen_hp allmain.c:684
+rng rn2(85)=75 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(12)=2 @mcalcmove mon.c:1164
+rng rn2(70)=1 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=19 @regen_hp allmain.c:684
+rng rn2(85)=21 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(5)=0 @distfleeck monmove.c:539
+rng rnd(20)=12 @mattacku mhitu.c:810
+rng d(2,4)=6 @hitmu mhitu.c:1191
+msg The long worm bites!
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=3 @mhitm_knockback uhitm.c:5286
+rng rn2(12)=10 @mcalcmove mon.c:1164
+rng rn2(70)=37 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=29 @regen_hp allmain.c:684
+rng rn2(85)=24 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(12)=1 @mcalcmove mon.c:1164
+rng rn2(70)=17 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=78 @regen_hp allmain.c:684
+rng rn2(85)=82 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(5)=1 @distfleeck monmove.c:539
+rng rnd(20)=15 @mattacku mhitu.c:810
+rng d(2,4)=4 @hitmu mhitu.c:1191
+msg The long worm bites!
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=2 @mhitm_knockback uhitm.c:5286
+rng rn2(12)=1 @mcalcmove mon.c:1164
+rng rn2(70)=53 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=36 @regen_hp allmain.c:684
+rng rn2(85)=8 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(5)=4 @distfleeck monmove.c:539
+rng rnd(20)=10 @mattacku mhitu.c:810
+rng d(2,4)=8 @hitmu mhitu.c:1191
+msg The long worm bites!
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=1 @mhitm_knockback uhitm.c:5286
+rng rn2(12)=7 @mcalcmove mon.c:1164
+rng rn2(70)=66 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=11 @regen_hp allmain.c:684
+rng rn2(85)=75 @moveloop_core allmain.c:376
 cmd key m
 cmd key s
 rng rn2(12)=11 @mcalcmove mon.c:1164
-rng rn2(70)=2 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=92 @regen_hp allmain.c:662
-rng rn2(85)=38 @moveloop_core allmain.c:360
+rng rn2(70)=30 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=99 @regen_hp allmain.c:684
+rng rn2(19)=3 @exercise attrib.c:509
+rng rn2(85)=18 @moveloop_core allmain.c:376
 cmd key m
 cmd key s
 rng rn2(12)=8 @mcalcmove mon.c:1164
-rng rn2(70)=40 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=52 @regen_hp allmain.c:662
-rng rn2(85)=26 @moveloop_core allmain.c:360
+rng rn2(70)=8 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=92 @regen_hp allmain.c:684
+rng rn2(85)=51 @moveloop_core allmain.c:376
 cmd key m
 cmd key s
 rng rn2(12)=1 @mcalcmove mon.c:1164
-rng rn2(70)=25 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=61 @regen_hp allmain.c:662
-rng rn2(85)=5 @moveloop_core allmain.c:360
+rng rn2(70)=40 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=44 @regen_hp allmain.c:684
+rng rn2(85)=64 @moveloop_core allmain.c:376
 cmd key m
 cmd key s
-rng rn2(5)=4 @distfleeck monmove.c:538
+rng rn2(5)=1 @distfleeck monmove.c:539
 rng rnd(20)=11 @mattacku mhitu.c:810
 rng d(2,4)=4 @hitmu mhitu.c:1191
 msg The long worm bites!
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=5 @mhitm_knockback uhitm.c:5269
-rng rn2(12)=7 @mcalcmove mon.c:1164
-rng rn2(70)=65 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=55 @regen_hp allmain.c:662
-rng rn2(85)=4 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(12)=1 @mcalcmove mon.c:1164
-rng rn2(70)=0 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=86 @regen_hp allmain.c:662
-rng rn2(85)=51 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(5)=4 @distfleeck monmove.c:538
-rng rnd(20)=12 @mattacku mhitu.c:810
-rng d(2,4)=5 @hitmu mhitu.c:1191
-msg The long worm bites!
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=1 @mhitm_knockback uhitm.c:5269
-rng rn2(12)=1 @mcalcmove mon.c:1164
-rng rn2(70)=45 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=22 @regen_hp allmain.c:662
-rng rn2(85)=2 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(5)=4 @distfleeck monmove.c:538
-rng rnd(20)=20 @mattacku mhitu.c:810
-rng d(2,4)=4 @hitmu mhitu.c:1191
-msg The long worm bites!
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=3 @mhitm_knockback uhitm.c:5269
-rng rn2(12)=3 @mcalcmove mon.c:1164
-rng rn2(70)=24 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=62 @regen_hp allmain.c:662
-rng rn2(85)=34 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(12)=8 @mcalcmove mon.c:1164
-rng rn2(70)=56 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=45 @regen_hp allmain.c:662
-rng rn2(19)=2 @exercise attrib.c:509
-rng rn2(85)=66 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(12)=8 @mcalcmove mon.c:1164
-rng rn2(70)=44 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=49 @regen_hp allmain.c:662
-rng rn2(85)=46 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(12)=3 @mcalcmove mon.c:1164
-rng rn2(70)=12 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=43 @regen_hp allmain.c:662
-rng rn2(85)=26 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=4 @mhitm_knockback uhitm.c:5286
 rng rn2(12)=10 @mcalcmove mon.c:1164
-rng rn2(70)=11 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=10 @regen_hp allmain.c:662
-rng rn2(85)=1 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(12)=10 @mcalcmove mon.c:1164
-rng rn2(70)=59 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=44 @regen_hp allmain.c:662
-rng rn2(85)=18 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(12)=8 @mcalcmove mon.c:1164
-rng rn2(70)=8 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=92 @regen_hp allmain.c:662
-rng rn2(85)=51 @moveloop_core allmain.c:360
+rng rn2(70)=55 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=52 @regen_hp allmain.c:684
+rng rn2(85)=62 @moveloop_core allmain.c:376
 cmd key m
 cmd key s
 rng rn2(12)=1 @mcalcmove mon.c:1164
-rng rn2(70)=40 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=44 @regen_hp allmain.c:662
-rng rn2(85)=64 @moveloop_core allmain.c:360
+rng rn2(70)=9 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=23 @regen_hp allmain.c:684
+rng rn2(85)=21 @moveloop_core allmain.c:376
 cmd key m
 cmd key s
-rng rn2(5)=1 @distfleeck monmove.c:538
-rng rnd(20)=11 @mattacku mhitu.c:810
-rng d(2,4)=4 @hitmu mhitu.c:1191
-msg The long worm bites!
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=4 @mhitm_knockback uhitm.c:5269
-rng rn2(12)=10 @mcalcmove mon.c:1164
-rng rn2(70)=55 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=52 @regen_hp allmain.c:662
-rng rn2(85)=62 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(12)=1 @mcalcmove mon.c:1164
-rng rn2(70)=9 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=23 @regen_hp allmain.c:662
-rng rn2(85)=21 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(5)=4 @distfleeck monmove.c:538
+rng rn2(5)=4 @distfleeck monmove.c:539
 rng rnd(20)=5 @mattacku mhitu.c:810
 rng d(2,4)=5 @hitmu mhitu.c:1191
 msg The long worm bites!
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=1 @mhitm_knockback uhitm.c:5269
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=1 @mhitm_knockback uhitm.c:5286
 rng rn2(12)=9 @mcalcmove mon.c:1164
-rng rn2(70)=56 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=84 @regen_hp allmain.c:662
-rng rn2(85)=7 @moveloop_core allmain.c:360
+rng rn2(70)=56 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=84 @regen_hp allmain.c:684
+rng rn2(85)=7 @moveloop_core allmain.c:376
 cmd key m
 cmd key s
 rng rn2(12)=1 @mcalcmove mon.c:1164
-rng rn2(70)=6 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=33 @regen_hp allmain.c:662
-rng rn2(19)=11 @exercise attrib.c:509
-rng rn2(85)=29 @moveloop_core allmain.c:360
+rng rn2(70)=6 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=33 @regen_hp allmain.c:684
+rng rn2(85)=11 @moveloop_core allmain.c:376
 cmd key m
 cmd key s
-rng rn2(5)=3 @distfleeck monmove.c:538
-rng rnd(20)=17 @mattacku mhitu.c:810
-rng d(2,4)=3 @hitmu mhitu.c:1191
-msg The long worm bites!
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=3 @mhitm_knockback uhitm.c:5269
-rng rn2(12)=3 @mcalcmove mon.c:1164
-rng rn2(70)=23 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=49 @regen_hp allmain.c:662
-rng rn2(85)=77 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(12)=11 @mcalcmove mon.c:1164
-rng rn2(70)=19 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=38 @regen_hp allmain.c:662
-rng rn2(85)=4 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(12)=2 @mcalcmove mon.c:1164
-rng rn2(70)=42 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=20 @regen_hp allmain.c:662
-rng rn2(85)=49 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(5)=4 @distfleeck monmove.c:538
-rng rnd(20)=4 @mattacku mhitu.c:810
+rng rn2(5)=4 @distfleeck monmove.c:539
+rng rnd(20)=14 @mattacku mhitu.c:810
 rng d(2,4)=2 @hitmu mhitu.c:1191
 msg The long worm bites!
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=0 @mhitm_knockback uhitm.c:5269
-rng rn2(12)=10 @mcalcmove mon.c:1164
-rng rn2(70)=62 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=38 @regen_hp allmain.c:662
-rng rn2(85)=27 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(12)=9 @mcalcmove mon.c:1164
-rng rn2(70)=18 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=34 @regen_hp allmain.c:662
-rng rn2(85)=25 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(12)=10 @mcalcmove mon.c:1164
-rng rn2(70)=41 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=27 @regen_hp allmain.c:662
-rng rn2(85)=46 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=4 @mhitm_knockback uhitm.c:5286
 rng rn2(12)=3 @mcalcmove mon.c:1164
-rng rn2(70)=68 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=40 @regen_hp allmain.c:662
-rng rn2(85)=30 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(12)=2 @mcalcmove mon.c:1164
-rng rn2(70)=60 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=52 @regen_hp allmain.c:662
-rng rn2(85)=31 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(5)=4 @distfleeck monmove.c:538
-rng rnd(20)=16 @mattacku mhitu.c:810
-rng d(2,4)=6 @hitmu mhitu.c:1191
-msg The long worm bites!
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=2 @mhitm_knockback uhitm.c:5269
-rng rn2(12)=6 @mcalcmove mon.c:1164
-rng rn2(70)=69 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=51 @regen_hp allmain.c:662
-rng rn2(85)=9 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(12)=7 @mcalcmove mon.c:1164
-rng rn2(70)=29 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=6 @regen_hp allmain.c:662
-rng rn2(19)=15 @exercise attrib.c:509
-rng rn2(85)=62 @moveloop_core allmain.c:360
+rng rn2(70)=3 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=83 @regen_hp allmain.c:684
+rng rn2(85)=69 @moveloop_core allmain.c:376
 cmd key m
 cmd key s
 rng rn2(12)=8 @mcalcmove mon.c:1164
-rng rn2(70)=49 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=98 @regen_hp allmain.c:662
-rng rn2(85)=72 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(12)=7 @mcalcmove mon.c:1164
-rng rn2(70)=61 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=43 @regen_hp allmain.c:662
-rng rn2(85)=4 @moveloop_core allmain.c:360
+rng rn2(70)=35 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=19 @regen_hp allmain.c:684
+rng rn2(85)=73 @moveloop_core allmain.c:376
 cmd key m
 cmd key s
 rng rn2(12)=10 @mcalcmove mon.c:1164
-rng rn2(70)=37 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=84 @regen_hp allmain.c:662
-rng rn2(85)=7 @moveloop_core allmain.c:360
+rng rn2(70)=32 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=72 @regen_hp allmain.c:684
+rng rn2(85)=45 @moveloop_core allmain.c:376
+rng rn2(31)=21 @moveloop_core allmain.c:431
+cmd key m
+cmd key s
+rng rn2(12)=10 @mcalcmove mon.c:1164
+rng rn2(70)=33 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=28 @regen_hp allmain.c:684
+rng rn2(19)=11 @exercise attrib.c:509
+rng rn2(85)=58 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(12)=0 @mcalcmove mon.c:1164
+rng rn2(70)=22 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=72 @regen_hp allmain.c:684
+rng rn2(85)=68 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(5)=2 @distfleeck monmove.c:539
+rng rnd(20)=2 @mattacku mhitu.c:810
+rng d(2,4)=4 @hitmu mhitu.c:1191
+msg The long worm bites!
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=4 @mhitm_knockback uhitm.c:5286
+rng rn2(12)=7 @mcalcmove mon.c:1164
+rng rn2(70)=7 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=71 @regen_hp allmain.c:684
+rng rn2(85)=84 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(12)=10 @mcalcmove mon.c:1164
+rng rn2(70)=20 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=40 @regen_hp allmain.c:684
+rng rn2(85)=55 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(12)=4 @mcalcmove mon.c:1164
+rng rn2(70)=52 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=31 @regen_hp allmain.c:684
+rng rn2(85)=74 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(12)=7 @mcalcmove mon.c:1164
+rng rn2(70)=49 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=47 @regen_hp allmain.c:684
+rng rn2(85)=71 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(12)=2 @mcalcmove mon.c:1164
+rng rn2(70)=2 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=39 @regen_hp allmain.c:684
+rng rn2(85)=6 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(5)=4 @distfleeck monmove.c:539
+rng rnd(20)=4 @mattacku mhitu.c:810
+rng d(2,4)=7 @hitmu mhitu.c:1191
+msg The long worm bites!
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=0 @mhitm_knockback uhitm.c:5286
+rng rn2(12)=8 @mcalcmove mon.c:1164
+rng rn2(70)=49 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=98 @regen_hp allmain.c:684
+rng rn2(85)=72 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(12)=7 @mcalcmove mon.c:1164
+rng rn2(70)=61 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=43 @regen_hp allmain.c:684
+rng rn2(85)=4 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(12)=10 @mcalcmove mon.c:1164
+rng rn2(70)=37 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=84 @regen_hp allmain.c:684
+rng rn2(85)=7 @moveloop_core allmain.c:376
 cmd key m
 cmd key s
 rng rn2(12)=1 @mcalcmove mon.c:1164
-rng rn2(70)=60 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=89 @regen_hp allmain.c:662
-rng rn2(85)=54 @moveloop_core allmain.c:360
-rng rn2(31)=24 @moveloop_core allmain.c:415
+rng rn2(70)=60 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=89 @regen_hp allmain.c:684
+rng rn2(19)=7 @exercise attrib.c:509
+rng rn2(85)=69 @moveloop_core allmain.c:376
 cmd key m
 cmd key s
-rng rn2(5)=1 @distfleeck monmove.c:538
+rng rn2(5)=1 @distfleeck monmove.c:539
 rng rnd(20)=5 @mattacku mhitu.c:810
 rng d(2,4)=4 @hitmu mhitu.c:1191
 msg The long worm bites!
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=3 @mhitm_knockback uhitm.c:5269
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=3 @mhitm_knockback uhitm.c:5286
 rng rn2(12)=6 @mcalcmove mon.c:1164
-rng rn2(70)=68 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=37 @regen_hp allmain.c:662
-rng rn2(85)=34 @moveloop_core allmain.c:360
+rng rn2(70)=68 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=37 @regen_hp allmain.c:684
+rng rn2(85)=34 @moveloop_core allmain.c:376
 cmd key m
 cmd key s
 rng rn2(12)=4 @mcalcmove mon.c:1164
-rng rn2(70)=9 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=95 @regen_hp allmain.c:662
-rng rn2(85)=48 @moveloop_core allmain.c:360
+rng rn2(70)=9 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=95 @regen_hp allmain.c:684
+rng rn2(85)=48 @moveloop_core allmain.c:376
 cmd key m
 cmd key s
 rng rn2(12)=4 @mcalcmove mon.c:1164
-rng rn2(70)=0 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=22 @regen_hp allmain.c:662
-rng rn2(85)=69 @moveloop_core allmain.c:360
+rng rn2(70)=0 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=22 @regen_hp allmain.c:684
+rng rn2(85)=69 @moveloop_core allmain.c:376
 cmd key m
 cmd key s
 rng rn2(12)=2 @mcalcmove mon.c:1164
-rng rn2(70)=21 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=28 @regen_hp allmain.c:662
-rng rn2(85)=82 @moveloop_core allmain.c:360
+rng rn2(70)=21 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=28 @regen_hp allmain.c:684
+rng rn2(85)=82 @moveloop_core allmain.c:376
 cmd key m
 cmd key s
-rng rn2(5)=3 @distfleeck monmove.c:538
+rng rn2(5)=3 @distfleeck monmove.c:539
 rng rnd(20)=7 @mattacku mhitu.c:810
 rng d(2,4)=6 @hitmu mhitu.c:1191
 msg The long worm bites!
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=1 @mhitm_knockback uhitm.c:5269
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=1 @mhitm_knockback uhitm.c:5286
 rng rn2(12)=5 @mcalcmove mon.c:1164
-rng rn2(70)=27 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=49 @regen_hp allmain.c:662
-rng rn2(85)=28 @moveloop_core allmain.c:360
+rng rn2(70)=27 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=49 @regen_hp allmain.c:684
+rng rn2(85)=28 @moveloop_core allmain.c:376
 cmd key m
 cmd key s
 rng rn2(12)=8 @mcalcmove mon.c:1164
-rng rn2(70)=69 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=54 @regen_hp allmain.c:662
-rng rn2(19)=17 @exercise attrib.c:509
-rng rn2(85)=13 @moveloop_core allmain.c:360
+rng rn2(70)=69 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=54 @regen_hp allmain.c:684
+rng rn2(85)=69 @moveloop_core allmain.c:376
 cmd key m
 cmd key s
-rng rn2(12)=2 @mcalcmove mon.c:1164
-rng rn2(70)=23 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=87 @regen_hp allmain.c:662
-rng rn2(85)=80 @moveloop_core allmain.c:360
+rng rn2(12)=11 @mcalcmove mon.c:1164
+rng rn2(70)=60 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=3 @regen_hp allmain.c:684
+rng rn2(85)=22 @moveloop_core allmain.c:376
 cmd key m
 cmd key s
-rng rn2(5)=2 @distfleeck monmove.c:538
-rng rnd(20)=8 @mattacku mhitu.c:810
-rng d(2,4)=5 @hitmu mhitu.c:1191
-msg The long worm bites!
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=1 @mhitm_knockback uhitm.c:5269
-rng rn2(12)=6 @mcalcmove mon.c:1164
-rng rn2(70)=22 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=38 @regen_hp allmain.c:662
-rng rn2(85)=69 @moveloop_core allmain.c:360
+rng rn2(12)=4 @mcalcmove mon.c:1164
+rng rn2(70)=27 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=87 @regen_hp allmain.c:684
+rng rn2(85)=66 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(12)=10 @mcalcmove mon.c:1164
+rng rn2(70)=46 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=5 @regen_hp allmain.c:684
+rng rn2(85)=42 @moveloop_core allmain.c:376
 cmd key m
 cmd key s
 rng rn2(12)=0 @mcalcmove mon.c:1164
-rng rn2(70)=49 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=59 @regen_hp allmain.c:662
-rng rn2(85)=68 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(5)=3 @distfleeck monmove.c:538
-rng rnd(20)=14 @mattacku mhitu.c:810
-rng d(2,4)=5 @hitmu mhitu.c:1191
-msg The long worm bites!
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=4 @mhitm_knockback uhitm.c:5269
-rng rn2(12)=6 @mcalcmove mon.c:1164
-rng rn2(70)=24 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=29 @regen_hp allmain.c:662
-rng rn2(85)=53 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(12)=9 @mcalcmove mon.c:1164
-rng rn2(70)=3 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=90 @regen_hp allmain.c:662
-rng rn2(85)=28 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(12)=4 @mcalcmove mon.c:1164
-rng rn2(70)=10 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=40 @regen_hp allmain.c:662
-rng rn2(85)=7 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(12)=6 @mcalcmove mon.c:1164
-rng rn2(70)=40 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=75 @regen_hp allmain.c:662
-rng rn2(85)=16 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(12)=9 @mcalcmove mon.c:1164
-rng rn2(70)=10 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=65 @regen_hp allmain.c:662
-rng rn2(85)=36 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(12)=9 @mcalcmove mon.c:1164
-rng rn2(70)=35 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=97 @regen_hp allmain.c:662
-rng rn2(85)=49 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(12)=4 @mcalcmove mon.c:1164
-rng rn2(70)=28 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=83 @regen_hp allmain.c:662
-rng rn2(19)=10 @exercise attrib.c:509
-rng rn2(85)=59 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(12)=6 @mcalcmove mon.c:1164
-rng rn2(70)=26 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=26 @regen_hp allmain.c:662
-rng rn2(85)=54 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(12)=11 @mcalcmove mon.c:1164
-rng rn2(70)=43 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=63 @regen_hp allmain.c:662
-rng rn2(85)=2 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(12)=2 @mcalcmove mon.c:1164
-rng rn2(70)=6 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=41 @regen_hp allmain.c:662
-rng rn2(85)=41 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(5)=3 @distfleeck monmove.c:538
-rng rnd(20)=8 @mattacku mhitu.c:810
-rng d(2,4)=5 @hitmu mhitu.c:1191
-msg The long worm bites!
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=2 @mhitm_knockback uhitm.c:5269
-rng rn2(12)=10 @mcalcmove mon.c:1164
-rng rn2(70)=65 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=32 @regen_hp allmain.c:662
-rng rn2(85)=78 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(12)=11 @mcalcmove mon.c:1164
-rng rn2(70)=0 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=15 @regen_hp allmain.c:662
-rng rn2(85)=11 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(12)=10 @mcalcmove mon.c:1164
-rng rn2(70)=2 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=31 @regen_hp allmain.c:662
-rng rn2(85)=50 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(12)=2 @mcalcmove mon.c:1164
-rng rn2(70)=65 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=33 @regen_hp allmain.c:662
-rng rn2(85)=44 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(5)=0 @distfleeck monmove.c:538
-rng rnd(20)=1 @mattacku mhitu.c:810
-rng d(2,4)=5 @hitmu mhitu.c:1191
-msg The long worm bites!
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=0 @mhitm_knockback uhitm.c:5269
-rng rn2(12)=4 @mcalcmove mon.c:1164
-rng rn2(70)=7 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=91 @regen_hp allmain.c:662
-rng rn2(85)=28 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(12)=5 @mcalcmove mon.c:1164
-rng rn2(70)=62 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=63 @regen_hp allmain.c:662
-rng rn2(85)=47 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(12)=5 @mcalcmove mon.c:1164
-rng rn2(70)=19 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=34 @regen_hp allmain.c:662
+rng rn2(70)=58 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=84 @regen_hp allmain.c:684
 rng rn2(19)=14 @exercise attrib.c:509
-rng rn2(85)=65 @moveloop_core allmain.c:360
+rng rn2(85)=79 @moveloop_core allmain.c:376
 cmd key m
 cmd key s
-rng rn2(12)=5 @mcalcmove mon.c:1164
-rng rn2(70)=65 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=9 @regen_hp allmain.c:662
-rng rn2(85)=58 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(12)=0 @mcalcmove mon.c:1164
-rng rn2(70)=44 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=70 @regen_hp allmain.c:662
-rng rn2(85)=84 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(5)=0 @distfleeck monmove.c:538
-rng rnd(20)=8 @mattacku mhitu.c:810
+rng rn2(5)=4 @distfleeck monmove.c:539
+rng rnd(20)=9 @mattacku mhitu.c:810
 rng d(2,4)=5 @hitmu mhitu.c:1191
 msg The long worm bites!
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=4 @mhitm_knockback uhitm.c:5269
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=0 @mhitm_knockback uhitm.c:5286
 rng rn2(12)=8 @mcalcmove mon.c:1164
-rng rn2(70)=58 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=11 @regen_hp allmain.c:662
-rng rn2(85)=71 @moveloop_core allmain.c:360
+rng rn2(70)=48 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=26 @regen_hp allmain.c:684
+rng rn2(85)=79 @moveloop_core allmain.c:376
 cmd key m
 cmd key s
-rng rn2(12)=10 @mcalcmove mon.c:1164
-rng rn2(70)=65 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=14 @regen_hp allmain.c:662
-rng rn2(85)=34 @moveloop_core allmain.c:360
+rng rn2(12)=1 @mcalcmove mon.c:1164
+rng rn2(70)=18 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=13 @regen_hp allmain.c:684
+rng rn2(85)=3 @moveloop_core allmain.c:376
 cmd key m
 cmd key s
-rng rn2(12)=5 @mcalcmove mon.c:1164
-rng rn2(70)=57 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=95 @regen_hp allmain.c:662
-rng rn2(85)=22 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(12)=10 @mcalcmove mon.c:1164
-rng rn2(70)=18 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=73 @regen_hp allmain.c:662
-rng rn2(85)=1 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
+rng rn2(5)=0 @distfleeck monmove.c:539
+rng rnd(20)=9 @mattacku mhitu.c:810
+rng d(2,4)=4 @hitmu mhitu.c:1191
+msg The long worm bites!
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=4 @mhitm_knockback uhitm.c:5286
 rng rn2(12)=6 @mcalcmove mon.c:1164
-rng rn2(70)=17 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=9 @regen_hp allmain.c:662
-rng rn2(85)=70 @moveloop_core allmain.c:360
+rng rn2(70)=40 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=75 @regen_hp allmain.c:684
+rng rn2(85)=16 @moveloop_core allmain.c:376
 cmd key m
 cmd key s
 rng rn2(12)=9 @mcalcmove mon.c:1164
-rng rn2(70)=3 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=25 @regen_hp allmain.c:662
-rng rn2(85)=37 @moveloop_core allmain.c:360
+rng rn2(70)=10 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=65 @regen_hp allmain.c:684
+rng rn2(85)=36 @moveloop_core allmain.c:376
 cmd key m
 cmd key s
-rng rn2(12)=7 @mcalcmove mon.c:1164
-rng rn2(70)=14 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=72 @regen_hp allmain.c:662
-rng rn2(85)=70 @moveloop_core allmain.c:360
+rng rn2(12)=9 @mcalcmove mon.c:1164
+rng rn2(70)=35 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=97 @regen_hp allmain.c:684
+rng rn2(85)=49 @moveloop_core allmain.c:376
 cmd key m
 cmd key s
 rng rn2(12)=4 @mcalcmove mon.c:1164
-rng rn2(70)=51 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=25 @regen_hp allmain.c:662
-rng rn2(19)=11 @exercise attrib.c:509
-rng rn2(85)=3 @moveloop_core allmain.c:360
+rng rn2(70)=28 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=83 @regen_hp allmain.c:684
+rng rn2(85)=74 @moveloop_core allmain.c:376
 cmd key m
 cmd key s
+rng rn2(12)=6 @mcalcmove mon.c:1164
+rng rn2(70)=52 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=36 @regen_hp allmain.c:684
+rng rn2(85)=51 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(12)=0 @mcalcmove mon.c:1164
+rng rn2(70)=59 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=13 @regen_hp allmain.c:684
+rng rn2(85)=38 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(5)=2 @distfleeck monmove.c:539
+rng rnd(20)=15 @mattacku mhitu.c:810
+rng d(2,4)=3 @hitmu mhitu.c:1191
+msg The long worm bites!
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=1 @mhitm_knockback uhitm.c:5286
 rng rn2(12)=11 @mcalcmove mon.c:1164
-rng rn2(70)=2 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=45 @regen_hp allmain.c:662
-rng rn2(85)=64 @moveloop_core allmain.c:360
+rng rn2(70)=37 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=26 @regen_hp allmain.c:684
+rng rn2(85)=17 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(12)=2 @mcalcmove mon.c:1164
+rng rn2(70)=36 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=95 @regen_hp allmain.c:684
+rng rn2(19)=16 @exercise attrib.c:509
+rng rn2(85)=78 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(5)=3 @distfleeck monmove.c:539
+rng rnd(20)=1 @mattacku mhitu.c:810
+rng d(2,4)=7 @hitmu mhitu.c:1191
+msg The long worm bites!
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=4 @mhitm_knockback uhitm.c:5286
+rng rn2(12)=3 @mcalcmove mon.c:1164
+rng rn2(70)=45 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=26 @regen_hp allmain.c:684
+rng rn2(85)=80 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(12)=5 @mcalcmove mon.c:1164
+rng rn2(70)=49 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=70 @regen_hp allmain.c:684
+rng rn2(85)=80 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(12)=5 @mcalcmove mon.c:1164
+rng rn2(70)=64 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=36 @regen_hp allmain.c:684
+rng rn2(85)=60 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(12)=4 @mcalcmove mon.c:1164
+rng rn2(70)=7 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=91 @regen_hp allmain.c:684
+rng rn2(85)=28 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(12)=5 @mcalcmove mon.c:1164
+rng rn2(70)=62 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=63 @regen_hp allmain.c:684
+rng rn2(85)=47 @moveloop_core allmain.c:376
+rng rn2(31)=0 @moveloop_core allmain.c:431
 cmd key m
 cmd key s
 rng rn2(12)=9 @mcalcmove mon.c:1164
-rng rn2(70)=4 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=62 @regen_hp allmain.c:662
-rng rn2(85)=84 @moveloop_core allmain.c:360
+rng rn2(70)=54 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=98 @regen_hp allmain.c:684
+rng rn2(85)=65 @moveloop_core allmain.c:376
 cmd key m
 cmd key s
+rng rn2(12)=5 @mcalcmove mon.c:1164
+rng rn2(70)=65 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=9 @regen_hp allmain.c:684
+rng rn2(85)=58 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(12)=0 @mcalcmove mon.c:1164
+rng rn2(70)=44 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=70 @regen_hp allmain.c:684
+rng rn2(85)=84 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(5)=0 @distfleeck monmove.c:539
+rng rnd(20)=8 @mattacku mhitu.c:810
+rng d(2,4)=5 @hitmu mhitu.c:1191
+msg The long worm bites!
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=4 @mhitm_knockback uhitm.c:5286
+rng rn2(12)=8 @mcalcmove mon.c:1164
+rng rn2(70)=58 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=11 @regen_hp allmain.c:684
+rng rn2(85)=71 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(12)=10 @mcalcmove mon.c:1164
+rng rn2(70)=65 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=14 @regen_hp allmain.c:684
+rng rn2(19)=2 @exercise attrib.c:509
+rng rn2(85)=78 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(12)=11 @mcalcmove mon.c:1164
+rng rn2(70)=35 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=2 @regen_hp allmain.c:684
+rng rn2(85)=13 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(12)=2 @mcalcmove mon.c:1164
+rng rn2(70)=13 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=76 @regen_hp allmain.c:684
+rng rn2(85)=58 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(5)=2 @distfleeck monmove.c:539
+rng rnd(20)=10 @mattacku mhitu.c:810
+rng d(2,4)=3 @hitmu mhitu.c:1191
+msg The long worm bites!
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=1 @mhitm_knockback uhitm.c:5286
+rng rn2(12)=5 @mcalcmove mon.c:1164
+rng rn2(70)=59 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=4 @regen_hp allmain.c:684
+rng rn2(85)=57 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(12)=5 @mcalcmove mon.c:1164
+rng rn2(70)=66 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=31 @regen_hp allmain.c:684
+rng rn2(85)=80 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(12)=0 @mcalcmove mon.c:1164
+rng rn2(70)=68 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=99 @regen_hp allmain.c:684
+rng rn2(85)=67 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(5)=0 @distfleeck monmove.c:539
+rng rnd(20)=10 @mattacku mhitu.c:810
+rng d(2,4)=5 @hitmu mhitu.c:1191
+msg The long worm bites!
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=5 @mhitm_knockback uhitm.c:5286
 rng rn2(12)=7 @mcalcmove mon.c:1164
-rng rn2(70)=1 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=29 @regen_hp allmain.c:662
-rng rn2(85)=33 @moveloop_core allmain.c:360
-rng rn2(31)=20 @moveloop_core allmain.c:415
+rng rn2(70)=1 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=29 @regen_hp allmain.c:684
+rng rn2(85)=33 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(12)=1 @mcalcmove mon.c:1164
+rng rn2(70)=15 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=34 @regen_hp allmain.c:684
+rng rn2(85)=45 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(5)=4 @distfleeck monmove.c:539
+rng rnd(20)=7 @mattacku mhitu.c:810
+rng d(2,4)=3 @hitmu mhitu.c:1191
+msg The long worm bites!
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=3 @mhitm_knockback uhitm.c:5286
+rng rn2(12)=3 @mcalcmove mon.c:1164
+rng rn2(70)=19 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=4 @regen_hp allmain.c:684
+rng rn2(85)=9 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(12)=5 @mcalcmove mon.c:1164
+rng rn2(70)=61 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=78 @regen_hp allmain.c:684
+rng rn2(85)=50 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(12)=10 @mcalcmove mon.c:1164
+rng rn2(70)=6 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=4 @regen_hp allmain.c:684
+rng rn2(19)=1 @exercise attrib.c:509
+rng rn2(85)=31 @moveloop_core allmain.c:376
+rng rn2(31)=1 @moveloop_core allmain.c:431
 cmd key m
 cmd key s
 rng rn2(12)=3 @mcalcmove mon.c:1164
-rng rn2(70)=34 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=30 @regen_hp allmain.c:662
-rng rn2(85)=84 @moveloop_core allmain.c:360
+rng rn2(70)=32 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=79 @regen_hp allmain.c:684
+rng rn2(85)=79 @moveloop_core allmain.c:376
 cmd key m
 cmd key s
-rng rn2(12)=2 @mcalcmove mon.c:1164
-rng rn2(70)=52 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=17 @regen_hp allmain.c:662
-rng rn2(85)=56 @moveloop_core allmain.c:360
+rng rn2(12)=10 @mcalcmove mon.c:1164
+rng rn2(70)=47 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=96 @regen_hp allmain.c:684
+rng rn2(85)=58 @moveloop_core allmain.c:376
 cmd key m
 cmd key s
-rng rn2(5)=0 @distfleeck monmove.c:538
-rng rnd(20)=8 @mattacku mhitu.c:810
-rng d(2,4)=5 @hitmu mhitu.c:1191
-msg The long worm bites!
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=5 @mhitm_knockback uhitm.c:5269
-rng rn2(12)=1 @mcalcmove mon.c:1164
-rng rn2(70)=68 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=65 @regen_hp allmain.c:662
-rng rn2(85)=25 @moveloop_core allmain.c:360
+rng rn2(12)=10 @mcalcmove mon.c:1164
+rng rn2(70)=10 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=56 @regen_hp allmain.c:684
+rng rn2(85)=33 @moveloop_core allmain.c:376
 cmd key m
 cmd key s
-rng rn2(5)=1 @distfleeck monmove.c:538
-rng rnd(20)=5 @mattacku mhitu.c:810
-rng d(2,4)=6 @hitmu mhitu.c:1191
-msg The long worm bites!
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=3 @mhitm_knockback uhitm.c:5269
 rng rn2(12)=6 @mcalcmove mon.c:1164
-rng rn2(70)=39 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=24 @regen_hp allmain.c:662
-rng rn2(85)=42 @moveloop_core allmain.c:360
+rng rn2(70)=38 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=41 @regen_hp allmain.c:684
+rng rn2(85)=27 @moveloop_core allmain.c:376
 cmd key m
 cmd key s
-rng rn2(12)=7 @mcalcmove mon.c:1164
-rng rn2(70)=66 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=28 @regen_hp allmain.c:662
-rng rn2(85)=35 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(12)=2 @mcalcmove mon.c:1164
-rng rn2(70)=26 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=23 @regen_hp allmain.c:662
-rng rn2(85)=54 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(5)=3 @distfleeck monmove.c:538
-rng rnd(20)=2 @mattacku mhitu.c:810
-rng d(2,4)=3 @hitmu mhitu.c:1191
-msg The long worm bites!
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=0 @mhitm_knockback uhitm.c:5269
-rng rn2(12)=2 @mcalcmove mon.c:1164
-rng rn2(70)=18 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=39 @regen_hp allmain.c:662
-rng rn2(19)=18 @exercise attrib.c:509
-rng rn2(85)=21 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(5)=3 @distfleeck monmove.c:538
-rng rnd(20)=7 @mattacku mhitu.c:810
-rng d(2,4)=5 @hitmu mhitu.c:1191
-msg The long worm bites!
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=5 @mhitm_knockback uhitm.c:5269
 rng rn2(12)=9 @mcalcmove mon.c:1164
-rng rn2(70)=12 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=35 @regen_hp allmain.c:662
-rng rn2(85)=14 @moveloop_core allmain.c:360
+rng rn2(70)=60 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=72 @regen_hp allmain.c:684
+rng rn2(85)=82 @moveloop_core allmain.c:376
 cmd key m
 cmd key s
 rng rn2(12)=0 @mcalcmove mon.c:1164
-rng rn2(70)=53 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=22 @regen_hp allmain.c:662
-rng rn2(85)=52 @moveloop_core allmain.c:360
+rng rn2(70)=39 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=97 @regen_hp allmain.c:684
+rng rn2(85)=21 @moveloop_core allmain.c:376
 cmd key m
 cmd key s
-rng rn2(5)=4 @distfleeck monmove.c:538
+rng rn2(5)=3 @distfleeck monmove.c:539
+rng rnd(20)=7 @mattacku mhitu.c:810
+rng d(2,4)=5 @hitmu mhitu.c:1191
+msg The long worm bites!
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=5 @mhitm_knockback uhitm.c:5286
+rng rn2(12)=9 @mcalcmove mon.c:1164
+rng rn2(70)=12 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=35 @regen_hp allmain.c:684
+rng rn2(85)=14 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(12)=0 @mcalcmove mon.c:1164
+rng rn2(70)=53 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=22 @regen_hp allmain.c:684
+rng rn2(85)=52 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(5)=4 @distfleeck monmove.c:539
 rng rnd(20)=3 @mattacku mhitu.c:810
 rng d(2,4)=5 @hitmu mhitu.c:1191
 msg The long worm bites!
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=4 @mhitm_knockback uhitm.c:5269
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=4 @mhitm_knockback uhitm.c:5286
 rng rn2(12)=9 @mcalcmove mon.c:1164
-rng rn2(70)=15 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=65 @regen_hp allmain.c:662
-rng rn2(85)=59 @moveloop_core allmain.c:360
+rng rn2(70)=15 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=65 @regen_hp allmain.c:684
+rng rn2(85)=59 @moveloop_core allmain.c:376
 cmd key m
 cmd key s
 rng rn2(12)=2 @mcalcmove mon.c:1164
-rng rn2(70)=8 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=79 @regen_hp allmain.c:662
-rng rn2(85)=77 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(5)=1 @distfleeck monmove.c:538
-rng rnd(20)=5 @mattacku mhitu.c:810
-rng d(2,4)=3 @hitmu mhitu.c:1191
-msg The long worm bites!
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=2 @mhitm_knockback uhitm.c:5269
-rng rn2(12)=6 @mcalcmove mon.c:1164
-rng rn2(70)=45 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=69 @regen_hp allmain.c:662
-rng rn2(85)=18 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(12)=9 @mcalcmove mon.c:1164
-rng rn2(70)=20 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=65 @regen_hp allmain.c:662
-rng rn2(85)=23 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(12)=2 @mcalcmove mon.c:1164
-rng rn2(70)=60 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=46 @regen_hp allmain.c:662
-rng rn2(85)=11 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(5)=1 @distfleeck monmove.c:538
-rng rnd(20)=10 @mattacku mhitu.c:810
-rng d(2,4)=5 @hitmu mhitu.c:1191
-msg The long worm bites!
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=1 @mhitm_knockback uhitm.c:5269
-rng rn2(12)=6 @mcalcmove mon.c:1164
-rng rn2(70)=9 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=88 @regen_hp allmain.c:662
-rng rn2(85)=78 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(12)=4 @mcalcmove mon.c:1164
-rng rn2(70)=1 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=59 @regen_hp allmain.c:662
-rng rn2(85)=72 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(12)=4 @mcalcmove mon.c:1164
-rng rn2(70)=42 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=21 @regen_hp allmain.c:662
-rng rn2(19)=15 @exercise attrib.c:509
-rng rn2(85)=73 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(12)=3 @mcalcmove mon.c:1164
-rng rn2(70)=28 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=14 @regen_hp allmain.c:662
-rng rn2(85)=68 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(12)=10 @mcalcmove mon.c:1164
-rng rn2(70)=40 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=29 @regen_hp allmain.c:662
-rng rn2(85)=9 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(12)=1 @mcalcmove mon.c:1164
-rng rn2(70)=60 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=78 @regen_hp allmain.c:662
-rng rn2(85)=31 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(5)=4 @distfleeck monmove.c:538
-rng rnd(20)=2 @mattacku mhitu.c:810
-rng d(2,4)=5 @hitmu mhitu.c:1191
-msg The long worm bites!
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=5 @mhitm_knockback uhitm.c:5269
-rng rn2(12)=11 @mcalcmove mon.c:1164
-rng rn2(70)=49 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=41 @regen_hp allmain.c:662
-rng rn2(85)=38 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(12)=6 @mcalcmove mon.c:1164
-rng rn2(70)=56 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=2 @regen_hp allmain.c:662
-rng rn2(85)=19 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(12)=7 @mcalcmove mon.c:1164
-rng rn2(70)=30 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=17 @regen_hp allmain.c:662
-rng rn2(85)=78 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(12)=4 @mcalcmove mon.c:1164
-rng rn2(70)=69 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=75 @regen_hp allmain.c:662
-rng rn2(85)=35 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(12)=0 @mcalcmove mon.c:1164
-rng rn2(70)=61 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=41 @regen_hp allmain.c:662
-rng rn2(85)=20 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(5)=4 @distfleeck monmove.c:538
-rng rnd(20)=10 @mattacku mhitu.c:810
-rng d(2,4)=4 @hitmu mhitu.c:1191
-msg The long worm bites!
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=1 @mhitm_knockback uhitm.c:5269
-rng rn2(12)=8 @mcalcmove mon.c:1164
-rng rn2(70)=48 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=96 @regen_hp allmain.c:662
-rng rn2(85)=72 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(12)=4 @mcalcmove mon.c:1164
-rng rn2(70)=38 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=89 @regen_hp allmain.c:662
-rng rn2(19)=18 @exercise attrib.c:509
-rng rn2(85)=37 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(12)=3 @mcalcmove mon.c:1164
-rng rn2(70)=61 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=63 @regen_hp allmain.c:662
-rng rn2(85)=19 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(12)=11 @mcalcmove mon.c:1164
-rng rn2(70)=50 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=67 @regen_hp allmain.c:662
-rng rn2(85)=15 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(12)=6 @mcalcmove mon.c:1164
-rng rn2(70)=51 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=98 @regen_hp allmain.c:662
-rng rn2(85)=64 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(12)=11 @mcalcmove mon.c:1164
-rng rn2(70)=6 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=84 @regen_hp allmain.c:662
-rng rn2(85)=70 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(12)=10 @mcalcmove mon.c:1164
-rng rn2(70)=39 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=45 @regen_hp allmain.c:662
-rng rn2(85)=29 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(12)=4 @mcalcmove mon.c:1164
-rng rn2(70)=28 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=17 @regen_hp allmain.c:662
-rng rn2(85)=14 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(12)=7 @mcalcmove mon.c:1164
-rng rn2(70)=63 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=28 @regen_hp allmain.c:662
-rng rn2(85)=27 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(12)=9 @mcalcmove mon.c:1164
-rng rn2(70)=5 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=47 @regen_hp allmain.c:662
-rng rn2(85)=37 @moveloop_core allmain.c:360
-rng rn2(31)=9 @moveloop_core allmain.c:415
-cmd key m
-cmd key s
-rng rn2(12)=7 @mcalcmove mon.c:1164
-rng rn2(70)=63 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=62 @regen_hp allmain.c:662
-rng rn2(85)=50 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(12)=6 @mcalcmove mon.c:1164
-rng rn2(70)=37 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=28 @regen_hp allmain.c:662
-rng rn2(19)=2 @exercise attrib.c:509
-rng rn2(85)=47 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(12)=11 @mcalcmove mon.c:1164
-rng rn2(70)=35 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=68 @regen_hp allmain.c:662
-rng rn2(85)=24 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(12)=7 @mcalcmove mon.c:1164
-rng rn2(70)=35 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=33 @regen_hp allmain.c:662
-rng rn2(85)=68 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(12)=1 @mcalcmove mon.c:1164
-rng rn2(70)=14 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=49 @regen_hp allmain.c:662
-rng rn2(85)=76 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(5)=2 @distfleeck monmove.c:538
-rng rnd(20)=17 @mattacku mhitu.c:810
-rng d(2,4)=6 @hitmu mhitu.c:1191
-msg The long worm bites!
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=2 @mhitm_knockback uhitm.c:5269
-rng rn2(12)=11 @mcalcmove mon.c:1164
-rng rn2(70)=35 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=81 @regen_hp allmain.c:662
-rng rn2(85)=54 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(12)=11 @mcalcmove mon.c:1164
-rng rn2(70)=20 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=78 @regen_hp allmain.c:662
-rng rn2(85)=7 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(12)=7 @mcalcmove mon.c:1164
-rng rn2(70)=54 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=22 @regen_hp allmain.c:662
-rng rn2(85)=24 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(12)=7 @mcalcmove mon.c:1164
-rng rn2(70)=68 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=9 @regen_hp allmain.c:662
-rng rn2(85)=24 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(12)=3 @mcalcmove mon.c:1164
-rng rn2(70)=64 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=87 @regen_hp allmain.c:662
-rng rn2(85)=76 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(12)=8 @mcalcmove mon.c:1164
-rng rn2(70)=66 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=19 @regen_hp allmain.c:662
-rng rn2(85)=55 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(12)=1 @mcalcmove mon.c:1164
-rng rn2(70)=14 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=42 @regen_hp allmain.c:662
+rng rn2(70)=8 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=79 @regen_hp allmain.c:684
 rng rn2(19)=4 @exercise attrib.c:509
-rng rn2(85)=27 @moveloop_core allmain.c:360
+rng rn2(85)=51 @moveloop_core allmain.c:376
 cmd key m
 cmd key s
-rng rn2(5)=0 @distfleeck monmove.c:538
-rng rnd(20)=6 @mattacku mhitu.c:810
-rng d(2,4)=4 @hitmu mhitu.c:1191
-msg The long worm bites!
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=5 @mhitm_knockback uhitm.c:5269
-rng rn2(12)=8 @mcalcmove mon.c:1164
-rng rn2(70)=16 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=1 @regen_hp allmain.c:662
-rng rn2(85)=64 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(12)=0 @mcalcmove mon.c:1164
-rng rn2(70)=57 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=24 @regen_hp allmain.c:662
-rng rn2(85)=78 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(5)=2 @distfleeck monmove.c:538
-rng rnd(20)=16 @mattacku mhitu.c:810
-rng d(2,4)=5 @hitmu mhitu.c:1191
-msg The long worm bites!
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=3 @mhitm_knockback uhitm.c:5269
-rng rn2(12)=2 @mcalcmove mon.c:1164
-rng rn2(70)=12 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=29 @regen_hp allmain.c:662
-rng rn2(85)=58 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(5)=3 @distfleeck monmove.c:538
+rng rn2(5)=4 @distfleeck monmove.c:539
 rng rnd(20)=13 @mattacku mhitu.c:810
-rng d(2,4)=3 @hitmu mhitu.c:1191
-msg The long worm bites!
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=0 @mhitm_knockback uhitm.c:5269
-rng rn2(12)=0 @mcalcmove mon.c:1164
-rng rn2(70)=64 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=42 @regen_hp allmain.c:662
-rng rn2(85)=42 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(5)=4 @distfleeck monmove.c:538
-rng rnd(20)=16 @mattacku mhitu.c:810
-rng d(2,4)=5 @hitmu mhitu.c:1191
-msg The long worm bites!
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=5 @mhitm_knockback uhitm.c:5269
-rng rn2(12)=0 @mcalcmove mon.c:1164
-rng rn2(70)=27 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=2 @regen_hp allmain.c:662
-rng rn2(85)=47 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(5)=0 @distfleeck monmove.c:538
-rng rnd(20)=8 @mattacku mhitu.c:810
-rng d(2,4)=6 @hitmu mhitu.c:1191
-msg The long worm bites!
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=4 @mhitm_knockback uhitm.c:5269
-rng rn2(12)=0 @mcalcmove mon.c:1164
-rng rn2(70)=64 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=4 @regen_hp allmain.c:662
-rng rn2(85)=37 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(5)=3 @distfleeck monmove.c:538
-rng rnd(20)=16 @mattacku mhitu.c:810
 rng d(2,4)=4 @hitmu mhitu.c:1191
 msg The long worm bites!
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=3 @mhitm_knockback uhitm.c:5269
-rng rn2(12)=11 @mcalcmove mon.c:1164
-rng rn2(70)=59 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=7 @regen_hp allmain.c:662
-rng rn2(85)=20 @moveloop_core allmain.c:360
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=0 @mhitm_knockback uhitm.c:5286
+rng rn2(12)=1 @mcalcmove mon.c:1164
+rng rn2(70)=39 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=68 @regen_hp allmain.c:684
+rng rn2(85)=11 @moveloop_core allmain.c:376
 cmd key m
 cmd key s
-rng rn2(12)=6 @mcalcmove mon.c:1164
-rng rn2(70)=69 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=96 @regen_hp allmain.c:662
-rng rn2(85)=78 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(12)=0 @mcalcmove mon.c:1164
-rng rn2(70)=43 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=12 @regen_hp allmain.c:662
-rng rn2(85)=58 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(5)=3 @distfleeck monmove.c:538
-rng rnd(20)=5 @mattacku mhitu.c:810
-rng d(2,4)=5 @hitmu mhitu.c:1191
+rng rn2(5)=0 @distfleeck monmove.c:539
+rng rnd(20)=6 @mattacku mhitu.c:810
+rng d(2,4)=7 @hitmu mhitu.c:1191
 msg The long worm bites!
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=3 @mhitm_knockback uhitm.c:5269
-rng rn2(12)=5 @mcalcmove mon.c:1164
-rng rn2(70)=5 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=0 @regen_hp allmain.c:662
-rng rn2(19)=16 @exercise attrib.c:509
-rng rn2(85)=56 @moveloop_core allmain.c:360
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=0 @mhitm_knockback uhitm.c:5286
+rng rn2(12)=4 @mcalcmove mon.c:1164
+rng rn2(70)=61 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=69 @regen_hp allmain.c:684
+rng rn2(85)=81 @moveloop_core allmain.c:376
 cmd key m
 cmd key s
 rng rn2(12)=2 @mcalcmove mon.c:1164
-rng rn2(70)=4 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=62 @regen_hp allmain.c:662
-rng rn2(85)=38 @moveloop_core allmain.c:360
+rng rn2(70)=24 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=53 @regen_hp allmain.c:684
+rng rn2(85)=8 @moveloop_core allmain.c:376
 cmd key m
 cmd key s
-rng rn2(5)=1 @distfleeck monmove.c:538
-rng rnd(20)=20 @mattacku mhitu.c:810
-rng d(2,4)=5 @hitmu mhitu.c:1191
+rng rn2(5)=4 @distfleeck monmove.c:539
+rng rnd(20)=9 @mattacku mhitu.c:810
+rng d(2,4)=2 @hitmu mhitu.c:1191
 msg The long worm bites!
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=4 @mhitm_knockback uhitm.c:5269
-rng rn2(12)=0 @mcalcmove mon.c:1164
-rng rn2(70)=50 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=63 @regen_hp allmain.c:662
-rng rn2(85)=1 @moveloop_core allmain.c:360
-rng rn2(31)=12 @moveloop_core allmain.c:415
-cmd key m
-cmd key s
-rng rn2(5)=1 @distfleeck monmove.c:538
-rng rnd(20)=17 @mattacku mhitu.c:810
-rng d(2,4)=4 @hitmu mhitu.c:1191
-msg The long worm bites!
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=5 @mhitm_knockback uhitm.c:5269
-rng rn2(12)=1 @mcalcmove mon.c:1164
-rng rn2(70)=18 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=41 @regen_hp allmain.c:662
-rng rn2(85)=17 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(5)=0 @distfleeck monmove.c:538
-rng rnd(20)=12 @mattacku mhitu.c:810
-rng d(2,4)=5 @hitmu mhitu.c:1191
-msg The long worm bites!
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=5 @mhitm_knockback uhitm.c:5269
-rng rn2(12)=5 @mcalcmove mon.c:1164
-rng rn2(70)=41 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=9 @regen_hp allmain.c:662
-rng rn2(85)=23 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=5 @mhitm_knockback uhitm.c:5286
 rng rn2(12)=4 @mcalcmove mon.c:1164
-rng rn2(70)=40 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=30 @regen_hp allmain.c:662
-rng rn2(85)=67 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(12)=8 @mcalcmove mon.c:1164
-rng rn2(70)=2 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=35 @regen_hp allmain.c:662
-rng rn2(85)=46 @moveloop_core allmain.c:360
+rng rn2(70)=62 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=92 @regen_hp allmain.c:684
+rng rn2(85)=11 @moveloop_core allmain.c:376
 cmd key m
 cmd key s
 rng rn2(12)=6 @mcalcmove mon.c:1164
-rng rn2(70)=9 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=24 @regen_hp allmain.c:662
-rng rn2(85)=41 @moveloop_core allmain.c:360
+rng rn2(70)=58 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=31 @regen_hp allmain.c:684
+rng rn2(85)=48 @moveloop_core allmain.c:376
 cmd key m
 cmd key s
-rng rn2(12)=10 @mcalcmove mon.c:1164
-rng rn2(70)=40 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=42 @regen_hp allmain.c:662
-rng rn2(85)=2 @moveloop_core allmain.c:360
+rng rn2(12)=6 @mcalcmove mon.c:1164
+rng rn2(70)=18 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=18 @regen_hp allmain.c:684
+rng rn2(85)=45 @moveloop_core allmain.c:376
+rng rn2(31)=5 @moveloop_core allmain.c:431
 cmd key m
 cmd key s
 rng rn2(12)=9 @mcalcmove mon.c:1164
-rng rn2(70)=38 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=19 @regen_hp allmain.c:662
-rng rn2(85)=27 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(12)=4 @mcalcmove mon.c:1164
-rng rn2(70)=40 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=8 @regen_hp allmain.c:662
-rng rn2(19)=17 @exercise attrib.c:509
-rng rn2(85)=25 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(12)=6 @mcalcmove mon.c:1164
-rng rn2(70)=41 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=35 @regen_hp allmain.c:662
-rng rn2(85)=15 @moveloop_core allmain.c:360
+rng rn2(70)=27 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=60 @regen_hp allmain.c:684
+rng rn2(85)=43 @moveloop_core allmain.c:376
 cmd key m
 cmd key s
 rng rn2(12)=0 @mcalcmove mon.c:1164
-rng rn2(70)=47 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=46 @regen_hp allmain.c:662
-rng rn2(85)=71 @moveloop_core allmain.c:360
+rng rn2(70)=9 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=81 @regen_hp allmain.c:684
+rng rn2(85)=59 @moveloop_core allmain.c:376
 cmd key m
 cmd key s
-rng rn2(5)=3 @distfleeck monmove.c:538
+rng rn2(5)=0 @distfleeck monmove.c:539
+rng rnd(20)=11 @mattacku mhitu.c:810
+rng d(2,4)=8 @hitmu mhitu.c:1191
+msg The long worm bites!
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=1 @mhitm_knockback uhitm.c:5286
+rng rn2(12)=2 @mcalcmove mon.c:1164
+rng rn2(70)=26 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=26 @regen_hp allmain.c:684
+rng rn2(85)=37 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(5)=4 @distfleeck monmove.c:539
+rng rnd(20)=16 @mattacku mhitu.c:810
+rng d(2,4)=3 @hitmu mhitu.c:1191
+msg The long worm bites!
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=4 @mhitm_knockback uhitm.c:5286
+rng rn2(12)=3 @mcalcmove mon.c:1164
+rng rn2(70)=25 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=85 @regen_hp allmain.c:684
+rng rn2(19)=14 @exercise attrib.c:509
+rng rn2(85)=36 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(12)=9 @mcalcmove mon.c:1164
+rng rn2(70)=25 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=19 @regen_hp allmain.c:684
+rng rn2(85)=44 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(12)=6 @mcalcmove mon.c:1164
+rng rn2(70)=18 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=29 @regen_hp allmain.c:684
+rng rn2(85)=11 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(12)=8 @mcalcmove mon.c:1164
+rng rn2(70)=48 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=96 @regen_hp allmain.c:684
+rng rn2(85)=72 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(12)=4 @mcalcmove mon.c:1164
+rng rn2(70)=38 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=89 @regen_hp allmain.c:684
+rng rn2(85)=48 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(12)=10 @mcalcmove mon.c:1164
+rng rn2(70)=35 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=71 @regen_hp allmain.c:684
+rng rn2(85)=63 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(12)=7 @mcalcmove mon.c:1164
+rng rn2(70)=33 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=80 @regen_hp allmain.c:684
+rng rn2(85)=2 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(12)=1 @mcalcmove mon.c:1164
+rng rn2(70)=54 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=61 @regen_hp allmain.c:684
+rng rn2(85)=38 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(5)=4 @distfleeck monmove.c:539
+rng rnd(20)=8 @mattacku mhitu.c:810
+rng d(2,4)=4 @hitmu mhitu.c:1191
+msg The long worm bites!
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=4 @mhitm_knockback uhitm.c:5286
+rng rn2(12)=1 @mcalcmove mon.c:1164
+rng rn2(70)=25 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=4 @regen_hp allmain.c:684
+rng rn2(85)=1 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(5)=3 @distfleeck monmove.c:539
+rng rnd(20)=18 @mattacku mhitu.c:810
+rng d(2,4)=6 @hitmu mhitu.c:1191
+msg The long worm bites!
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=0 @mhitm_knockback uhitm.c:5286
+rng rn2(12)=5 @mcalcmove mon.c:1164
+rng rn2(70)=13 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=65 @regen_hp allmain.c:684
+rng rn2(85)=27 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(12)=3 @mcalcmove mon.c:1164
+rng rn2(70)=24 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=3 @regen_hp allmain.c:684
+rng rn2(19)=0 @exercise attrib.c:509
+rng rn2(85)=82 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(12)=0 @mcalcmove mon.c:1164
+rng rn2(70)=28 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=17 @regen_hp allmain.c:684
+rng rn2(85)=18 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(5)=0 @distfleeck monmove.c:539
+rng rnd(20)=13 @mattacku mhitu.c:810
+rng d(2,4)=8 @hitmu mhitu.c:1191
+msg The long worm bites!
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=5 @mhitm_knockback uhitm.c:5286
+rng rn2(12)=7 @mcalcmove mon.c:1164
+rng rn2(70)=35 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=33 @regen_hp allmain.c:684
+rng rn2(85)=68 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(12)=1 @mcalcmove mon.c:1164
+rng rn2(70)=14 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=49 @regen_hp allmain.c:684
+rng rn2(85)=76 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(5)=2 @distfleeck monmove.c:539
+rng rnd(20)=17 @mattacku mhitu.c:810
+rng d(2,4)=6 @hitmu mhitu.c:1191
+msg The long worm bites!
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=2 @mhitm_knockback uhitm.c:5286
+rng rn2(12)=11 @mcalcmove mon.c:1164
+rng rn2(70)=35 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=81 @regen_hp allmain.c:684
+rng rn2(85)=54 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(12)=11 @mcalcmove mon.c:1164
+rng rn2(70)=20 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=78 @regen_hp allmain.c:684
+rng rn2(85)=7 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(12)=7 @mcalcmove mon.c:1164
+rng rn2(70)=54 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=22 @regen_hp allmain.c:684
+rng rn2(85)=24 @moveloop_core allmain.c:376
+rng rn2(31)=19 @moveloop_core allmain.c:431
+cmd key m
+cmd key s
+rng rn2(12)=10 @mcalcmove mon.c:1164
+rng rn2(70)=29 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=4 @regen_hp allmain.c:684
+rng rn2(85)=21 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(12)=0 @mcalcmove mon.c:1164
+rng rn2(70)=27 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=31 @regen_hp allmain.c:684
+rng rn2(85)=58 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(5)=1 @distfleeck monmove.c:539
+rng rnd(20)=20 @mattacku mhitu.c:810
+rng d(2,4)=6 @hitmu mhitu.c:1191
+msg The long worm bites!
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=0 @mhitm_knockback uhitm.c:5286
+rng rn2(12)=2 @mcalcmove mon.c:1164
+rng rn2(70)=22 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=80 @regen_hp allmain.c:684
+rng rn2(85)=55 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(5)=3 @distfleeck monmove.c:539
+rng rnd(20)=11 @mattacku mhitu.c:810
+rng d(2,4)=6 @hitmu mhitu.c:1191
+msg The long worm bites!
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=4 @mhitm_knockback uhitm.c:5286
+rng rn2(12)=5 @mcalcmove mon.c:1164
+rng rn2(70)=24 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=92 @regen_hp allmain.c:684
+rng rn2(19)=8 @exercise attrib.c:509
+rng rn2(85)=4 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(12)=2 @mcalcmove mon.c:1164
+rng rn2(70)=2 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=15 @regen_hp allmain.c:684
+rng rn2(85)=80 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(5)=4 @distfleeck monmove.c:539
+rng rnd(20)=10 @mattacku mhitu.c:810
+rng d(2,4)=7 @hitmu mhitu.c:1191
+msg The long worm bites!
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=3 @mhitm_knockback uhitm.c:5286
+rng rn2(12)=7 @mcalcmove mon.c:1164
+rng rn2(70)=18 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=12 @regen_hp allmain.c:684
+rng rn2(85)=15 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(12)=0 @mcalcmove mon.c:1164
+rng rn2(70)=18 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=70 @regen_hp allmain.c:684
+rng rn2(85)=4 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(5)=4 @distfleeck monmove.c:539
+rng rnd(20)=3 @mattacku mhitu.c:810
+rng d(2,4)=8 @hitmu mhitu.c:1191
+msg The long worm bites!
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=1 @mhitm_knockback uhitm.c:5286
+rng rn2(12)=10 @mcalcmove mon.c:1164
+rng rn2(70)=1 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=57 @regen_hp allmain.c:684
+rng rn2(85)=5 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(12)=11 @mcalcmove mon.c:1164
+rng rn2(70)=2 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=77 @regen_hp allmain.c:684
+rng rn2(85)=45 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(12)=11 @mcalcmove mon.c:1164
+rng rn2(70)=57 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=37 @regen_hp allmain.c:684
+rng rn2(85)=65 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(12)=10 @mcalcmove mon.c:1164
+rng rn2(70)=16 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=44 @regen_hp allmain.c:684
+rng rn2(85)=69 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(12)=5 @mcalcmove mon.c:1164
+rng rn2(70)=33 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=15 @regen_hp allmain.c:684
+rng rn2(85)=29 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(12)=4 @mcalcmove mon.c:1164
+rng rn2(70)=67 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=17 @regen_hp allmain.c:684
+rng rn2(85)=56 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(12)=3 @mcalcmove mon.c:1164
+rng rn2(70)=27 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=50 @regen_hp allmain.c:684
+rng rn2(19)=10 @exercise attrib.c:509
+rng rn2(85)=49 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(12)=4 @mcalcmove mon.c:1164
+rng rn2(70)=23 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=44 @regen_hp allmain.c:684
+rng rn2(85)=23 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(12)=4 @mcalcmove mon.c:1164
+rng rn2(70)=38 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=78 @regen_hp allmain.c:684
+rng rn2(85)=79 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(12)=10 @mcalcmove mon.c:1164
+rng rn2(70)=57 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=3 @regen_hp allmain.c:684
+rng rn2(85)=24 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(12)=5 @mcalcmove mon.c:1164
+rng rn2(70)=5 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=0 @regen_hp allmain.c:684
+rng rn2(85)=36 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(12)=3 @mcalcmove mon.c:1164
+rng rn2(70)=66 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=44 @regen_hp allmain.c:684
+rng rn2(85)=62 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(12)=7 @mcalcmove mon.c:1164
+rng rn2(70)=26 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=99 @regen_hp allmain.c:684
+rng rn2(85)=79 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(12)=2 @mcalcmove mon.c:1164
+rng rn2(70)=38 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=92 @regen_hp allmain.c:684
+rng rn2(85)=40 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(5)=0 @distfleeck monmove.c:539
+rng rnd(20)=4 @mattacku mhitu.c:810
+rng d(2,4)=5 @hitmu mhitu.c:1191
+msg The long worm bites!
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=0 @mhitm_knockback uhitm.c:5286
+rng rn2(12)=1 @mcalcmove mon.c:1164
+rng rn2(70)=59 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=26 @regen_hp allmain.c:684
+rng rn2(85)=5 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(5)=1 @distfleeck monmove.c:539
+rng rnd(20)=9 @mattacku mhitu.c:810
+rng d(2,4)=4 @hitmu mhitu.c:1191
+msg The long worm bites!
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=1 @mhitm_knockback uhitm.c:5286
+rng rn2(12)=1 @mcalcmove mon.c:1164
+rng rn2(70)=10 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=41 @regen_hp allmain.c:684
+rng rn2(85)=31 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(5)=1 @distfleeck monmove.c:539
+rng rnd(20)=12 @mattacku mhitu.c:810
+rng d(2,4)=6 @hitmu mhitu.c:1191
+msg The long worm bites!
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=2 @mhitm_knockback uhitm.c:5286
+rng rn2(12)=2 @mcalcmove mon.c:1164
+rng rn2(70)=7 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=12 @regen_hp allmain.c:684
+rng rn2(19)=6 @exercise attrib.c:509
+rng rn2(85)=80 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(5)=1 @distfleeck monmove.c:539
+rng rnd(20)=19 @mattacku mhitu.c:810
+rng d(2,4)=5 @hitmu mhitu.c:1191
+msg The long worm bites!
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=4 @mhitm_knockback uhitm.c:5286
+rng rn2(12)=8 @mcalcmove mon.c:1164
+rng rn2(70)=22 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=7 @regen_hp allmain.c:684
+rng rn2(85)=51 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(12)=8 @mcalcmove mon.c:1164
+rng rn2(70)=59 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=7 @regen_hp allmain.c:684
+rng rn2(85)=77 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(12)=4 @mcalcmove mon.c:1164
+rng rn2(70)=68 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=21 @regen_hp allmain.c:684
+rng rn2(85)=25 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(12)=6 @mcalcmove mon.c:1164
+rng rn2(70)=41 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=35 @regen_hp allmain.c:684
+rng rn2(85)=15 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(12)=0 @mcalcmove mon.c:1164
+rng rn2(70)=47 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=46 @regen_hp allmain.c:684
+rng rn2(85)=71 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(5)=3 @distfleeck monmove.c:539
 rng rnd(20)=9 @mattacku mhitu.c:810
 rng d(2,4)=6 @hitmu mhitu.c:1191
 msg The long worm bites!
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=0 @mhitm_knockback uhitm.c:5269
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=0 @mhitm_knockback uhitm.c:5286
 rng rn2(12)=0 @mcalcmove mon.c:1164
-rng rn2(70)=22 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=58 @regen_hp allmain.c:662
-rng rn2(85)=9 @moveloop_core allmain.c:360
+rng rn2(70)=22 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=58 @regen_hp allmain.c:684
+rng rn2(85)=9 @moveloop_core allmain.c:376
 cmd key m
 cmd key s
-rng rn2(5)=4 @distfleeck monmove.c:538
+rng rn2(5)=4 @distfleeck monmove.c:539
 rng rnd(20)=18 @mattacku mhitu.c:810
 rng d(2,4)=7 @hitmu mhitu.c:1191
 msg The long worm bites!
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=2 @mhitm_knockback uhitm.c:5269
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=2 @mhitm_knockback uhitm.c:5286
 rng rn2(12)=6 @mcalcmove mon.c:1164
-rng rn2(70)=7 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=20 @regen_hp allmain.c:662
-rng rn2(85)=60 @moveloop_core allmain.c:360
+rng rn2(70)=7 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=20 @regen_hp allmain.c:684
+rng rn2(85)=60 @moveloop_core allmain.c:376
 cmd key m
 cmd key s
 rng rn2(12)=5 @mcalcmove mon.c:1164
-rng rn2(70)=28 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=69 @regen_hp allmain.c:662
-rng rn2(85)=44 @moveloop_core allmain.c:360
+rng rn2(70)=28 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=69 @regen_hp allmain.c:684
+rng rn2(85)=44 @moveloop_core allmain.c:376
 cmd key m
 cmd key s
 rng rn2(12)=6 @mcalcmove mon.c:1164
-rng rn2(70)=12 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=86 @regen_hp allmain.c:662
-rng rn2(85)=80 @moveloop_core allmain.c:360
+rng rn2(70)=12 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=86 @regen_hp allmain.c:684
+rng rn2(85)=80 @moveloop_core allmain.c:376
 cmd key m
 cmd key s
 rng rn2(12)=7 @mcalcmove mon.c:1164
-rng rn2(70)=46 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=26 @regen_hp allmain.c:662
-rng rn2(85)=19 @moveloop_core allmain.c:360
+rng rn2(70)=46 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=26 @regen_hp allmain.c:684
+rng rn2(19)=2 @exercise attrib.c:509
+rng rn2(85)=22 @moveloop_core allmain.c:376
+rng rn2(31)=8 @moveloop_core allmain.c:431
 cmd key m
 cmd key s
-rng rn2(12)=6 @mcalcmove mon.c:1164
-rng rn2(70)=30 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=40 @regen_hp allmain.c:662
-rng rn2(85)=4 @moveloop_core allmain.c:360
+rng rn2(12)=0 @mcalcmove mon.c:1164
+rng rn2(70)=49 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=26 @regen_hp allmain.c:684
+rng rn2(85)=44 @moveloop_core allmain.c:376
 cmd key m
 cmd key s
-rng rn2(12)=10 @mcalcmove mon.c:1164
-rng rn2(70)=29 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=99 @regen_hp allmain.c:662
-rng rn2(85)=53 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(12)=5 @mcalcmove mon.c:1164
-rng rn2(70)=10 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=76 @regen_hp allmain.c:662
-rng rn2(19)=17 @exercise attrib.c:509
-rng rn2(85)=83 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(12)=2 @mcalcmove mon.c:1164
-rng rn2(70)=30 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=67 @regen_hp allmain.c:662
-rng rn2(85)=53 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(5)=3 @distfleeck monmove.c:538
-rng rnd(20)=16 @mattacku mhitu.c:810
+rng rn2(5)=4 @distfleeck monmove.c:539
+rng rnd(20)=9 @mattacku mhitu.c:810
 rng d(2,4)=5 @hitmu mhitu.c:1191
 msg The long worm bites!
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=4 @mhitm_knockback uhitm.c:5269
-rng rn2(12)=8 @mcalcmove mon.c:1164
-rng rn2(70)=9 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=45 @regen_hp allmain.c:662
-rng rn2(85)=52 @moveloop_core allmain.c:360
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=3 @mhitm_knockback uhitm.c:5286
+rng rn2(12)=10 @mcalcmove mon.c:1164
+rng rn2(70)=48 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=50 @regen_hp allmain.c:684
+rng rn2(85)=77 @moveloop_core allmain.c:376
 cmd key m
 cmd key s
+rng rn2(12)=10 @mcalcmove mon.c:1164
+rng rn2(70)=58 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=55 @regen_hp allmain.c:684
+rng rn2(85)=22 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(12)=1 @mcalcmove mon.c:1164
+rng rn2(70)=61 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=2 @regen_hp allmain.c:684
+rng rn2(85)=28 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(5)=4 @distfleeck monmove.c:539
+rng rnd(20)=6 @mattacku mhitu.c:810
+rng d(2,4)=6 @hitmu mhitu.c:1191
+msg The long worm bites!
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=5 @mhitm_knockback uhitm.c:5286
 rng rn2(12)=11 @mcalcmove mon.c:1164
-rng rn2(70)=21 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=29 @regen_hp allmain.c:662
-rng rn2(85)=51 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(12)=7 @mcalcmove mon.c:1164
-rng rn2(70)=18 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=73 @regen_hp allmain.c:662
-rng rn2(85)=44 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(12)=10 @mcalcmove mon.c:1164
-rng rn2(70)=59 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=59 @regen_hp allmain.c:662
-rng rn2(85)=70 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(12)=5 @mcalcmove mon.c:1164
-rng rn2(70)=55 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=39 @regen_hp allmain.c:662
-rng rn2(85)=44 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(12)=7 @mcalcmove mon.c:1164
-rng rn2(70)=59 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=61 @regen_hp allmain.c:662
-rng rn2(85)=77 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(12)=5 @mcalcmove mon.c:1164
-rng rn2(70)=32 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=90 @regen_hp allmain.c:662
-rng rn2(85)=17 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(12)=10 @mcalcmove mon.c:1164
-rng rn2(70)=24 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=92 @regen_hp allmain.c:662
-rng rn2(85)=17 @moveloop_core allmain.c:360
-rng rn2(31)=9 @moveloop_core allmain.c:415
+rng rn2(70)=17 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=8 @regen_hp allmain.c:684
+rng rn2(85)=48 @moveloop_core allmain.c:376
 cmd key m
 cmd key s
 rng rn2(12)=8 @mcalcmove mon.c:1164
-rng rn2(70)=55 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=2 @regen_hp allmain.c:662
-rng rn2(19)=6 @exercise attrib.c:509
-rng rn2(85)=33 @moveloop_core allmain.c:360
+rng rn2(70)=20 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=89 @regen_hp allmain.c:684
+rng rn2(85)=69 @moveloop_core allmain.c:376
 cmd key m
 cmd key s
 rng rn2(12)=9 @mcalcmove mon.c:1164
-rng rn2(70)=37 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=45 @regen_hp allmain.c:662
-rng rn2(85)=78 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(12)=8 @mcalcmove mon.c:1164
-rng rn2(70)=14 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=66 @regen_hp allmain.c:662
-rng rn2(85)=54 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(12)=1 @mcalcmove mon.c:1164
-rng rn2(70)=43 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=14 @regen_hp allmain.c:662
-rng rn2(85)=82 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(5)=3 @distfleeck monmove.c:538
-rng rnd(20)=9 @mattacku mhitu.c:810
-rng d(2,4)=4 @hitmu mhitu.c:1191
-msg The long worm bites!
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=2 @mhitm_knockback uhitm.c:5269
-rng rn2(12)=3 @mcalcmove mon.c:1164
-rng rn2(70)=16 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=74 @regen_hp allmain.c:662
-rng rn2(85)=48 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(12)=5 @mcalcmove mon.c:1164
-rng rn2(70)=53 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=48 @regen_hp allmain.c:662
-rng rn2(85)=14 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(12)=2 @mcalcmove mon.c:1164
-rng rn2(70)=27 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=73 @regen_hp allmain.c:662
-rng rn2(85)=34 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(5)=0 @distfleeck monmove.c:538
-rng rnd(20)=5 @mattacku mhitu.c:810
-rng d(2,4)=5 @hitmu mhitu.c:1191
-msg The long worm bites!
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=4 @mhitm_knockback uhitm.c:5269
-rng rn2(12)=3 @mcalcmove mon.c:1164
-rng rn2(70)=44 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=31 @regen_hp allmain.c:662
-rng rn2(85)=17 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(12)=4 @mcalcmove mon.c:1164
-rng rn2(70)=49 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=80 @regen_hp allmain.c:662
-rng rn2(85)=52 @moveloop_core allmain.c:360
+rng rn2(70)=65 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=85 @regen_hp allmain.c:684
+rng rn2(85)=39 @moveloop_core allmain.c:376
 cmd key m
 cmd key s
 rng rn2(12)=10 @mcalcmove mon.c:1164
-rng rn2(70)=50 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=18 @regen_hp allmain.c:662
-rng rn2(85)=42 @moveloop_core allmain.c:360
+rng rn2(70)=47 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=39 @regen_hp allmain.c:684
+rng rn2(85)=46 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(12)=8 @mcalcmove mon.c:1164
+rng rn2(70)=69 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=2 @regen_hp allmain.c:684
+rng rn2(85)=5 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(12)=10 @mcalcmove mon.c:1164
+rng rn2(70)=18 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=44 @regen_hp allmain.c:684
+rng rn2(19)=12 @exercise attrib.c:509
+rng rn2(85)=17 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(12)=10 @mcalcmove mon.c:1164
+rng rn2(70)=12 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=45 @regen_hp allmain.c:684
+rng rn2(85)=2 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(12)=10 @mcalcmove mon.c:1164
+rng rn2(70)=63 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=49 @regen_hp allmain.c:684
+rng rn2(85)=77 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(12)=5 @mcalcmove mon.c:1164
+rng rn2(70)=38 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=24 @regen_hp allmain.c:684
+rng rn2(85)=59 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(12)=6 @mcalcmove mon.c:1164
+rng rn2(70)=59 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=5 @regen_hp allmain.c:684
+rng rn2(85)=8 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(12)=6 @mcalcmove mon.c:1164
+rng rn2(70)=22 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=38 @regen_hp allmain.c:684
+rng rn2(85)=8 @moveloop_core allmain.c:376
 cmd key m
 cmd key s
 rng rn2(12)=1 @mcalcmove mon.c:1164
-rng rn2(70)=0 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=11 @regen_hp allmain.c:662
-rng rn2(19)=10 @exercise attrib.c:509
-rng rn2(85)=67 @moveloop_core allmain.c:360
+rng rn2(70)=37 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=43 @regen_hp allmain.c:684
+rng rn2(85)=23 @moveloop_core allmain.c:376
 cmd key m
 cmd key s
-rng rn2(5)=2 @distfleeck monmove.c:538
-rng rnd(20)=4 @mattacku mhitu.c:810
+rng rn2(5)=1 @distfleeck monmove.c:539
+rng rnd(20)=7 @mattacku mhitu.c:810
+rng d(2,4)=5 @hitmu mhitu.c:1191
+msg The long worm bites!
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=5 @mhitm_knockback uhitm.c:5286
+rng rn2(12)=4 @mcalcmove mon.c:1164
+rng rn2(70)=24 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=82 @regen_hp allmain.c:684
+rng rn2(85)=37 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(12)=9 @mcalcmove mon.c:1164
+rng rn2(70)=14 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=45 @regen_hp allmain.c:684
+rng rn2(85)=79 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(12)=7 @mcalcmove mon.c:1164
+rng rn2(70)=24 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=38 @regen_hp allmain.c:684
+rng rn2(85)=38 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(12)=3 @mcalcmove mon.c:1164
+rng rn2(70)=44 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=31 @regen_hp allmain.c:684
+rng rn2(19)=8 @exercise attrib.c:509
+rng rn2(85)=59 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(12)=3 @mcalcmove mon.c:1164
+rng rn2(70)=30 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=47 @regen_hp allmain.c:684
+rng rn2(85)=32 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(12)=8 @mcalcmove mon.c:1164
+rng rn2(70)=8 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=32 @regen_hp allmain.c:684
+rng rn2(85)=33 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(12)=6 @mcalcmove mon.c:1164
+rng rn2(70)=51 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=12 @regen_hp allmain.c:684
+rng rn2(85)=67 @moveloop_core allmain.c:376
+rng rn2(31)=22 @moveloop_core allmain.c:431
+cmd key m
+cmd key s
+rng rn2(12)=3 @mcalcmove mon.c:1164
+rng rn2(70)=31 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=12 @regen_hp allmain.c:684
+rng rn2(85)=35 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(12)=2 @mcalcmove mon.c:1164
+rng rn2(70)=54 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=93 @regen_hp allmain.c:684
+rng rn2(85)=74 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(5)=3 @distfleeck monmove.c:539
+rng rnd(20)=18 @mattacku mhitu.c:810
+rng d(2,4)=7 @hitmu mhitu.c:1191
+msg The long worm bites!
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=5 @mhitm_knockback uhitm.c:5286
+rng rn2(12)=0 @mcalcmove mon.c:1164
+rng rn2(70)=41 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=45 @regen_hp allmain.c:684
+rng rn2(85)=22 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(5)=4 @distfleeck monmove.c:539
+rng rnd(20)=13 @mattacku mhitu.c:810
 rng d(2,4)=3 @hitmu mhitu.c:1191
 msg The long worm bites!
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=2 @mhitm_knockback uhitm.c:5269
-rng rn2(12)=6 @mcalcmove mon.c:1164
-rng rn2(70)=3 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=64 @regen_hp allmain.c:662
-rng rn2(85)=53 @moveloop_core allmain.c:360
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=0 @mhitm_knockback uhitm.c:5286
+rng rn2(12)=1 @mcalcmove mon.c:1164
+rng rn2(70)=51 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=63 @regen_hp allmain.c:684
+rng rn2(85)=46 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(5)=2 @distfleeck monmove.c:539
+rng rnd(20)=16 @mattacku mhitu.c:810
+rng d(2,4)=4 @hitmu mhitu.c:1191
+msg The long worm bites!
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=2 @mhitm_knockback uhitm.c:5286
+rng rn2(12)=4 @mcalcmove mon.c:1164
+rng rn2(70)=36 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=33 @regen_hp allmain.c:684
+rng rn2(85)=30 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(12)=7 @mcalcmove mon.c:1164
+rng rn2(70)=67 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=33 @regen_hp allmain.c:684
+rng rn2(85)=81 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(12)=0 @mcalcmove mon.c:1164
+rng rn2(70)=58 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=17 @regen_hp allmain.c:684
+rng rn2(19)=17 @exercise attrib.c:509
+rng rn2(85)=73 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(5)=3 @distfleeck monmove.c:539
+rng rnd(20)=17 @mattacku mhitu.c:810
+rng d(2,4)=7 @hitmu mhitu.c:1191
+msg The long worm bites!
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=4 @mhitm_knockback uhitm.c:5286
+rng rn2(12)=8 @mcalcmove mon.c:1164
+rng rn2(70)=26 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=33 @regen_hp allmain.c:684
+rng rn2(85)=1 @moveloop_core allmain.c:376

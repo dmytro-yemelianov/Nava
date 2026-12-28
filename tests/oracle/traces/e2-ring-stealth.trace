@@ -79,8 +79,8 @@ ask Which ring-finger, Right or Left?
 cmd yn l
 msg You move very quietly.
 msg a - a sapphire ring (on left hand).
-rng rn2(70)=30 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=24 @moveloop_core allmain.c:360
+rng rn2(70)=30 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=24 @moveloop_core allmain.c:376
 hero moves=2 props=[[2,0,0,352321536],[42,131072,0,0]] pack=[{"o_id":57,"otyp":181,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"dknown":1,"age":1,"owornmask":131072,"invlet":97}]
 cmd key ^X
 menu Wizard the Valkyrie's attributes:

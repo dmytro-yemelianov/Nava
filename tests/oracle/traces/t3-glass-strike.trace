@@ -79,10 +79,10 @@ cmd yn a
 ask In what direction?
 cmd yn l
 rng rn2(19)=2 @exercise attrib.c:509
-rng rn2(8)=2 @weffects zap.c:3449
-rng rn2(100)=96 @obj_resists zap.c:1470
+rng rn2(8)=2 @weffects zap.c:3485
+rng rn2(100)=96 @obj_resists zap.c:1492
 msg The mail cracks!
-rng rn2(70)=36 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(82)=70 @moveloop_core allmain.c:360
+rng rn2(70)=36 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=70 @moveloop_core allmain.c:376
 sq 12 5 pile=[{"o_id":61,"otyp":122,"quan":1,"spe":-1,"corpsenm":-1,"owt":415,"cursed":1,"oeroded":1,"dknown":1,"age":1}]
 hero moves=2 track={"cnt":1,"pnt":1,"sq":[[10,5]]} hero_seq=17 pack=[{"o_id":60,"otyp":417,"quan":1,"spe":6,"corpsenm":-1,"owt":7,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":97}]

@@ -92,9 +92,9 @@ menu and pressing ? will show the key help.
 msg (For instructions type a '?')
 msg Move cursor to object on map (or '.' for one under you):
 cmd key .
-rng rn2(3)=1 @roguename do_name.c:1455
-rng rn2(2)=0 @roguename do_name.c:1455
-word namefloorobj "Kenneth Arnold" @ docallcmd(do_name.c:591)
+rng rn2(3)=1 @roguename do_name.c:1464
+rng rn2(2)=0 @roguename do_name.c:1464
+word namefloorobj "Kenneth Arnold" @ docallcmd(do_name.c:600)
 msg The apple decides to call you "Kenneth Arnold."
 cmd key #
 cmd ext name
@@ -106,9 +106,9 @@ ask What do you want to name?
 cmd pick f
 msg (For instructions type a '?')
 cmd key .
-rng rn2(3)=1 @roguename do_name.c:1455
-rng rn2(2)=0 @roguename do_name.c:1455
-word namefloorobj "Skirmisher" @ docallcmd(do_name.c:591)
+rng rn2(3)=1 @roguename do_name.c:1464
+rng rn2(2)=0 @roguename do_name.c:1464
+word namefloorobj "Skirmisher" @ docallcmd(do_name.c:600)
 msg The apple decides to call you "Skirmisher."
 cmd key #
 cmd ext name
@@ -120,9 +120,9 @@ ask What do you want to name?
 cmd pick f
 msg (For instructions type a '?')
 cmd key .
-rng rn2(3)=2 @roguename do_name.c:1455
-rng rn2(2)=1 @roguename do_name.c:1455
-word namefloorobj "Heroine" @ docallcmd(do_name.c:591)
+rng rn2(3)=2 @roguename do_name.c:1464
+rng rn2(2)=1 @roguename do_name.c:1464
+word namefloorobj "Heroine" @ docallcmd(do_name.c:600)
 msg The apple decides to call you "Heroine."
 cmd key #
 cmd ext name
@@ -134,9 +134,9 @@ ask What do you want to name?
 cmd pick f
 msg (For instructions type a '?')
 cmd key .
-rng rn2(3)=1 @roguename do_name.c:1455
-rng rn2(2)=0 @roguename do_name.c:1455
-word namefloorobj "Swashbuckler" @ docallcmd(do_name.c:591)
+rng rn2(3)=1 @roguename do_name.c:1464
+rng rn2(2)=0 @roguename do_name.c:1464
+word namefloorobj "Swashbuckler" @ docallcmd(do_name.c:600)
 msg The apple decides to call you "Swashbuckler."
 cmd key #
 cmd ext name
@@ -148,9 +148,9 @@ ask What do you want to name?
 cmd pick f
 msg (For instructions type a '?')
 cmd key .
-rng rn2(3)=2 @roguename do_name.c:1455
-rng rn2(2)=1 @roguename do_name.c:1455
-word namefloorobj "Woman-at-arms" @ docallcmd(do_name.c:591)
+rng rn2(3)=2 @roguename do_name.c:1464
+rng rn2(2)=1 @roguename do_name.c:1464
+word namefloorobj "Woman-at-arms" @ docallcmd(do_name.c:600)
 msg The apple decides to call you "Woman-at-arms."
 cmd key #
 cmd ext name
@@ -162,9 +162,9 @@ ask What do you want to name?
 cmd pick f
 msg (For instructions type a '?')
 cmd key .
-rng rn2(3)=2 @roguename do_name.c:1455
-rng rn2(2)=0 @roguename do_name.c:1455
-word namefloorobj "ice trowel" @ docallcmd(do_name.c:591)
+rng rn2(3)=2 @roguename do_name.c:1464
+rng rn2(2)=0 @roguename do_name.c:1464
+word namefloorobj "ice trowel" @ docallcmd(do_name.c:600)
 msg The apple decides to call you "ice trowel."
 cmd key #
 cmd ext name
@@ -176,9 +176,9 @@ ask What do you want to name?
 cmd pick f
 msg (For instructions type a '?')
 cmd key .
-rng rn2(3)=1 @roguename do_name.c:1455
-rng rn2(2)=1 @roguename do_name.c:1455
-word namefloorobj "Valkyrie" @ docallcmd(do_name.c:591)
+rng rn2(3)=1 @roguename do_name.c:1464
+rng rn2(2)=1 @roguename do_name.c:1464
+word namefloorobj "Valkyrie" @ docallcmd(do_name.c:600)
 msg The apple decides to call you "Valkyrie."
 cmd key #
 cmd ext name
@@ -190,7 +190,7 @@ ask What do you want to name?
 cmd pick f
 msg (For instructions type a '?')
 cmd key .
-rng rn2(3)=2 @roguename do_name.c:1455
-rng rn2(2)=0 @roguename do_name.c:1455
-word namefloorobj "Wibbly Wobbly" @ docallcmd(do_name.c:591)
+rng rn2(3)=2 @roguename do_name.c:1464
+rng rn2(2)=0 @roguename do_name.c:1464
+word namefloorobj "Wibbly Wobbly" @ docallcmd(do_name.c:600)
 msg The apple decides to call you "Wibbly Wobbly."

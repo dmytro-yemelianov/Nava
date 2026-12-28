@@ -10,6 +10,7 @@ use nethacked_data::{ItemKindId as K, MonsterSpeciesId as M};
 use nethacked_types::{Coord, LevelRegionType, Tile, COLNO, ROWNO};
 
 use crate::mon_types::MmFlags;
+use crate::mtravel::{is_migrating, MON_OFF_MAP_BITS};
 use crate::props::accessible_at;
 use crate::throw::{closed_door, zap_pos};
 use crate::world::SimulationWorld;
@@ -31,12 +32,16 @@ pub(crate) struct Collect {
 }
 
 impl SimulationWorld {
-    /// C `place_monster(mon, x, y)`: `mon` stands at `at`. The level keeps
-    /// each monster's place, no grid of them and no `mstate`; C's
-    /// `impossible` of a bad place is a bug report only.
+    /// C `place_monster(mon, x, y)`: `mon` stands at `at`, and is on the map:
+    /// the other bits of its state stay. The level keeps each monster's place,
+    /// no grid of them; C's `impossible` of a bad place is a bug report only.
     // C: steed.c place_monster
     pub(crate) fn place_monster(&mut self, mon: ActorId, at: Coord) {
-        self.arena.actors[mon].coord = at;
+        let m = &mut self.arena.actors[mon];
+        m.coord = at;
+        if m.hp > 0 || m.mon.isgd {
+            m.mon.mstate &= !MON_OFF_MAP_BITS;
+        }
     }
 }
 
@@ -57,8 +62,7 @@ impl SimulationWorld {
         let mut actors = self.arena.actors.iter();
         let here = |id: ActorId| id != self.player_id && Some(id) != steed;
         let head = actors.find_map(|(id, a)| {
-            (a.coord == c && !a.is_dead && here(id) && !crate::mtravel::is_migrating(a))
-                .then_some(id)
+            (a.coord == c && !a.is_dead && here(id) && !is_migrating(a)).then_some(id)
         });
         head.or_else(|| self.worm_tail_at(c))
     }

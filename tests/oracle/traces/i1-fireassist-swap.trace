@@ -76,21 +76,21 @@ cmd key w
 ask What do you want to wield? [- abc or ?*]
 cmd yn b
 msg b - a +0 bow (weapon in right hand).
-rng rn2(70)=18 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(70)=39 @moveloop_core allmain.c:360
+rng rn2(70)=18 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(70)=39 @moveloop_core allmain.c:376
 hero moves=2 track={"cnt":1,"pnt":1,"sq":[[10,5]]} pack=[{"o_id":52,"otyp":54,"quan":1,"spe":0,"corpsenm":-1,"owt":40,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":97},{"o_id":54,"otyp":83,"quan":1,"spe":0,"corpsenm":-1,"owt":30,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":256,"invlet":98},{"o_id":56,"otyp":18,"quan":3,"spe":0,"corpsenm":-1,"owt":3,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":99}]
 cmd key x
 msg You are bare handed.
 msg b - a +0 bow (alternate weapon; not wielded).
-rng rn2(70)=53 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(70)=54 @moveloop_core allmain.c:360
+rng rn2(70)=53 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(70)=54 @moveloop_core allmain.c:376
 hero moves=3 track={"cnt":2,"pnt":2,"sq":[[10,5],[10,5]]} pack=[{"o_id":52,"otyp":54,"quan":1,"spe":0,"corpsenm":-1,"owt":40,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":97},{"o_id":54,"otyp":83,"quan":1,"spe":0,"corpsenm":-1,"owt":30,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":1024,"invlet":98},{"o_id":56,"otyp":18,"quan":3,"spe":0,"corpsenm":-1,"owt":3,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":99}]
 cmd key w
 ask What do you want to wield? [- abc or ?*]
 cmd yn a
 msg a - a +0 long sword (weapon in right hand).
-rng rn2(70)=36 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(70)=68 @moveloop_core allmain.c:360
+rng rn2(70)=36 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(70)=68 @moveloop_core allmain.c:376
 hero moves=4 track={"cnt":3,"pnt":3,"sq":[[10,5],[10,5],[10,5]]} pack=[{"o_id":52,"otyp":54,"quan":1,"spe":0,"corpsenm":-1,"owt":40,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":256,"invlet":97},{"o_id":54,"otyp":83,"quan":1,"spe":0,"corpsenm":-1,"owt":30,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":1024,"invlet":98},{"o_id":56,"otyp":18,"quan":3,"spe":0,"corpsenm":-1,"owt":3,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":99}]
 cmd key Q
 ask What do you want to ready? [c or ?*]
@@ -100,24 +100,24 @@ hero pack=[{"o_id":52,"otyp":54,"quan":1,"spe":0,"corpsenm":-1,"owt":40,"known":
 cmd key f
 msg b - a +0 bow (weapon in right hand).
 msg a - a +0 long sword (alternate weapon; not wielded).
-rng rn2(70)=50 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(70)=39 @moveloop_core allmain.c:360
+rng rn2(70)=50 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(70)=39 @moveloop_core allmain.c:376
 hero moves=5 track={"cnt":4,"pnt":4,"sq":[[10,5],[10,5],[10,5],[10,5]]} pack=[{"o_id":52,"otyp":54,"quan":1,"spe":0,"corpsenm":-1,"owt":40,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":1024,"invlet":97},{"o_id":54,"otyp":83,"quan":1,"spe":0,"corpsenm":-1,"owt":30,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":256,"invlet":98},{"o_id":56,"otyp":18,"quan":3,"spe":0,"corpsenm":-1,"owt":3,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":512,"invlet":99}]
 ask In what direction?
 cmd yn l
 rng rnd(1)=1 @throw_obj dothrow.c:233
-rng rnd(2)=1 @next_ident mkobj.c:521
-rng rn2(100)=89 @obj_resists zap.c:1470
-rng rn2(70)=29 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(70)=69 @moveloop_core allmain.c:360
-rng rn2(31)=25 @moveloop_core allmain.c:415
+rng rnd(2)=1 @next_ident mkobj.c:528
+rng rn2(100)=89 @obj_resists zap.c:1492
+rng rn2(70)=29 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(70)=69 @moveloop_core allmain.c:376
+rng rn2(31)=25 @moveloop_core allmain.c:431
 sq 20 5 pile=[{"o_id":57,"otyp":18,"quan":1,"spe":0,"corpsenm":-1,"owt":1,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":99}]
 hero moves=6 ident=58 track={"cnt":5,"pnt":5,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5]]} pack=[{"o_id":52,"otyp":54,"quan":1,"spe":0,"corpsenm":-1,"owt":40,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":1024,"invlet":97},{"o_id":54,"otyp":83,"quan":1,"spe":0,"corpsenm":-1,"owt":30,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":256,"invlet":98},{"o_id":56,"otyp":18,"quan":2,"spe":0,"corpsenm":-1,"owt":2,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":512,"invlet":99}]
 cmd key .
-rng rn2(70)=22 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(70)=7 @moveloop_core allmain.c:360
+rng rn2(70)=22 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(70)=7 @moveloop_core allmain.c:376
 hero moves=7 track={"cnt":6,"pnt":6,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
 cmd key .
-rng rn2(70)=36 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(70)=20 @moveloop_core allmain.c:360
+rng rn2(70)=36 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(70)=20 @moveloop_core allmain.c:376
 hero moves=8 track={"cnt":7,"pnt":7,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}

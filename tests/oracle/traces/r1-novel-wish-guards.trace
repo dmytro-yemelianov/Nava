@@ -75,13 +75,13 @@ hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=18 luck=0 uluck=0 mo
 cmd key ^W
 ask For what do you wish?
 cmd line novel named Guards! Guards!
-rng rn2(2)=1 @rnd_otyp_by_namedesc objnam.c:3522
-rng rnd(2)=2 @next_ident mkobj.c:521
-rng rn2(17)=0 @blessorcurse mkobj.c:1846
-rng rn2(2)=0 @blessorcurse mkobj.c:1847
-rng rn2(41)=11 @noveltitle do_name.c:1633
+rng rn2(2)=1 @rnd_otyp_by_namedesc objnam.c:3583
+rng rnd(2)=2 @next_ident mkobj.c:528
+rng rn2(17)=0 @blessorcurse mkobj.c:1879
+rng rn2(2)=0 @blessorcurse mkobj.c:1880
+rng rn2(41)=11 @noveltitle do_name.c:1642
 msg a - a paperback book named Guards! Guards!.
-rng rn2(100)=58 @makewish zap.c:6422
+rng rn2(100)=58 @makewish zap.c:6470
 hero ident=44 pack=[{"o_id":42,"otyp":408,"quan":1,"spe":0,"corpsenm":7,"owt":10,"cursed":1,"dknown":1,"age":1,"invlet":97,"oname":"Guards! Guards!"}]
 cmd key i
 menu Spellbooks
@@ -89,8 +89,8 @@ menu a paperback book named Guards! Guards!
 cmd key r
 ask What do you want to read? [a or ?*]
 cmd yn a
-rng rn2(41)=35 @noveltitle do_name.c:1633
-rng rn2(14)=11 @choose_passage files.c:3463
+rng rn2(41)=35 @noveltitle do_name.c:1642
+rng rn2(14)=11 @choose_passage files.c:3491
 win A number of religions in Ankh-Morpork still practised human sacrifice,
 win except that they really didn't need to practise any more because they had
 win got so good at it.  City law said that only condemned criminals should be
@@ -103,10 +103,10 @@ rng rnd(8)=5 @newhp attrib.c:1101
 rng rnd(2)=1 @newhp attrib.c:1103
 rng rn2(4)=0 @newpw exper.c:64
 msg Welcome to experience level 2.
-rng rn2(70)=12 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=53 @moveloop_core allmain.c:360
+rng rn2(70)=12 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=53 @moveloop_core allmain.c:376
 hero hp=909 hpmax=909 ulevel=2 moves=2 uexp=20 uen=501 uenmax=501 uhppeak=909 track={"cnt":1,"pnt":1,"sq":[[10,5]]}
 cmd key s
-rng rn2(70)=37 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=32 @moveloop_core allmain.c:360
+rng rn2(70)=37 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=32 @moveloop_core allmain.c:376
 hero moves=3 track={"cnt":2,"pnt":2,"sq":[[10,5],[10,5]]}

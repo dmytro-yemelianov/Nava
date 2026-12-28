@@ -76,6 +76,6 @@ cmd key a
 ask What do you want to use or apply? [a or ?*]
 cmd yn a
 msg You produce a shrill whistling sound.
-rng rn2(70)=17 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(73)=36 @moveloop_core allmain.c:360
+rng rn2(70)=17 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(73)=36 @moveloop_core allmain.c:376
 hero moves=2 track={"cnt":1,"pnt":1,"sq":[[10,5]]} hero_seq=17

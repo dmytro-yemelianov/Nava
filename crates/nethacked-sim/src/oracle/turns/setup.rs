@@ -160,9 +160,27 @@ fn staged_at(w: &SimulationWorld, line: &str) -> Option<Coord> {
     portal.map(|(at, _)| Coord::new_unchecked(at.x - 1, at.y))
 }
 
+/// The world played so far, given up for `exp`, the one of the lines. C tells no more of a level
+/// she has left: what its monsters saw of the trap she went by is the played world's to say.
+// C: trap.c dotrap, its mons_see_trap
+pub(super) fn left_behind(
+    exp: &mut SimulationWorld,
+    played: Option<SimulationWorld>,
+) -> Option<SimulationWorld> {
+    let levels = played.iter().flat_map(|w| &w.stored_levels);
+    for (key, level) in levels {
+        let of_exp = exp.stored_levels.iter_mut().find(|(k, _)| k == key);
+        for (_, a) in of_exp.into_iter().flat_map(|(_, l)| &mut l.monsters) {
+            let saw = (level.monsters.iter()).find(|(_, m)| m.mon.m_id == a.mon.m_id);
+            a.mon.mtrapseen |= saw.map_or(0, |(_, m)| m.mon.mtrapseen);
+        }
+    }
+    in_tutorial(played)
+}
+
 /// The world `there` of a hero in the tutorial: what is put aside and the scripts' part of it
 /// are in no line of the trace, whose `exp` a command of the driver is given to otherwise.
-pub(super) fn in_tutorial(there: Option<SimulationWorld>) -> Option<SimulationWorld> {
+fn in_tutorial(there: Option<SimulationWorld>) -> Option<SimulationWorld> {
     there.filter(|w| w.progress.tutorial.aside.is_some())
 }
 

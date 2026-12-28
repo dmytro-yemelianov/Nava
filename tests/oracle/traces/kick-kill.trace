@@ -24,6 +24,7 @@
 # debug_flags: mongen=on hunger=off
 # seed: 781846332
 # now: 1797163200
+# script-hash: 47130edcfa988c10
 # end-St: 18/01
 # end-Dx: 9
 # end-Co: 18
@@ -85,8 +86,8 @@ sq 60 16 typ=0 flags=0 lit=0 pile=[{"o_id":88,"otyp":448,"quan":1,"spe":0,"corps
 sq 12 17 typ=0 flags=0 lit=0 pile=[{"o_id":60,"otyp":438,"quan":31,"spe":0,"corpsenm":-1,"owt":1,"known":1,"age":1}]
 sq 63 17 typ=0 flags=0 lit=0 pile=[{"o_id":91,"otyp":438,"quan":3,"spe":0,"corpsenm":-1,"owt":1,"known":1,"age":1}]
 sq 66 17 typ=0 flags=0 lit=0 pile=[{"o_id":93,"otyp":438,"quan":9,"spe":0,"corpsenm":-1,"owt":1,"known":1,"age":1}]
-mon 95 mnum=73 species=73 cham=-1 x=7 y=4 mux=0 muy=0 mhp=3 mhpmax=6 m_lev=1 movement=0 mtame=0 mpeaceful=0 malign=4 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] female=1 meverseen=1 misc_worn_check=536870912
-hero x=6 y=4 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=19 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=99 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=6 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=0 ux0=5 uy0=6 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=2 uenmax=2 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 multi=0 mon_moving=0 int=10 wis=14 dex=9 con=18 cha=8 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[2,0,0,352321536]] track={"cnt":0,"pnt":0,"sq":[]} pack=[{"o_id":50,"otyp":27,"quan":1,"spe":1,"corpsenm":-1,"owt":30,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":256,"invlet":97},{"o_id":52,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"blessed":1,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":1024,"invlet":98},{"o_id":54,"otyp":150,"quan":1,"spe":3,"corpsenm":-1,"owt":30,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":8,"invlet":99},{"o_id":55,"otyp":293,"quan":2,"spe":0,"corpsenm":-1,"owt":40,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":100}]
+mon 95 mnum=73 species=73 cham=-1 x=7 y=4 mux=0 muy=0 mhp=3 mhpmax=8 m_lev=1 movement=0 mtame=0 mpeaceful=0 malign=4 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] female=1 meverseen=1 misc_worn_check=536870912
+hero x=6 y=4 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=19 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=100 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=6 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=0 ux0=5 uy0=6 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=2 uenmax=2 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 multi=0 mon_moving=0 int=10 wis=14 dex=9 con=18 cha=8 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[2,0,0,352321536]] track={"cnt":0,"pnt":0,"sq":[]} pack=[{"o_id":50,"otyp":27,"quan":1,"spe":1,"corpsenm":-1,"owt":30,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":256,"invlet":97},{"o_id":52,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"blessed":1,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":1024,"invlet":98},{"o_id":54,"otyp":150,"quan":1,"spe":3,"corpsenm":-1,"owt":30,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":8,"invlet":99},{"o_id":55,"otyp":293,"quan":2,"spe":0,"corpsenm":-1,"owt":40,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":100}]
 vitals 73 born=1 died=0 flags=0
 cmd key ^D
 ask In what direction?
@@ -95,10 +96,10 @@ msg You kick the hill orc.
 rng rn2(4)=3 @kick_monster dokick.c:257
 rng rnd(3)=2 @kickdmg dokick.c:81
 rng rn2(19)=1 @exercise attrib.c:509
-rng rn2(3)=0 @passive uhitm.c:6019
+rng rn2(3)=0 @passive uhitm.c:6036
 rng rn2(12)=6 @mcalcmove mon.c:1164
-rng rn2(70)=36 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(67)=33 @moveloop_core allmain.c:360
+rng rn2(70)=36 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(67)=33 @moveloop_core allmain.c:376
 mon 95 mhp=1 movement=12
 hero moves=2 track={"cnt":1,"pnt":1,"sq":[[6,4]]}
 cmd key ^D
@@ -109,10 +110,10 @@ rng rn2(4)=3 @kick_monster dokick.c:257
 rng rnd(3)=3 @kickdmg dokick.c:81
 rng rn2(19)=13 @exercise attrib.c:509
 msg You kill the hill orc!
-rng rn2(6)=1 @xkilled mon.c:3600
-rng rn2(2)=1 @corpse_chance mon.c:3261
-rng rn2(70)=50 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(67)=54 @moveloop_core allmain.c:360
+rng rn2(6)=1 @xkilled mon.c:3605
+rng rn2(2)=1 @corpse_chance mon.c:3264
+rng rn2(70)=50 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(67)=54 @moveloop_core allmain.c:376
 mongone 95
 hero alignrecord=4 moves=3 uexp=7 track={"cnt":2,"pnt":2,"sq":[[6,4],[6,4]]}
 vitals 73 born=1 died=1 flags=0
@@ -122,6 +123,6 @@ cmd yn l
 rng rn2(2)=0 @exercise attrib.c:509
 rng rn2(3)=1 @kick_dumb dokick.c:867
 msg You kick at empty space.
-rng rn2(70)=38 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(67)=47 @moveloop_core allmain.c:360
+rng rn2(70)=38 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(67)=47 @moveloop_core allmain.c:376
 hero moves=4 track={"cnt":3,"pnt":3,"sq":[[6,4],[6,4],[6,4]]}

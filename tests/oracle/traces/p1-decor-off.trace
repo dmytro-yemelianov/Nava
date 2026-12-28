@@ -75,37 +75,37 @@ level timers n=0 list=[]
 sq 15 5 typ=31 flags=0 lit=1 engr={"text":"x","type":6,"guardobjects":0,"nowipeout":0,"time":0}
 hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=20 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=49 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=0 ux0=37 uy0=4 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=500 uenmax=500 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 multi=0 mon_moving=0 int=8 wis=9 dex=11 con=16 cha=11 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[2,0,0,352321536]] track={"cnt":0,"pnt":0,"sq":[]} pack=[]
 cmd key l
-rng rn2(70)=26 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(400)=32 @dosounds sounds.c:213
-rng rn2(300)=266 @dosounds sounds.c:220
-rng rn2(73)=68 @moveloop_core allmain.c:360
-rng rn2(31)=28 @moveloop_core allmain.c:415
+rng rn2(70)=2 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(400)=266 @dosounds sounds.c:213
+rng rn2(300)=291 @dosounds sounds.c:220
+rng rn2(73)=36 @moveloop_core allmain.c:376
+rng rn2(31)=28 @moveloop_core allmain.c:431
 hero x=11 moves=2 ux0=10 uy0=5 track={"cnt":1,"pnt":1,"sq":[[11,5]]}
 cmd key l
-rng rn2(70)=52 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(400)=162 @dosounds sounds.c:213
-rng rn2(300)=63 @dosounds sounds.c:220
-rng rn2(73)=51 @moveloop_core allmain.c:360
+rng rn2(70)=52 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(400)=63 @dosounds sounds.c:213
+rng rn2(300)=191 @dosounds sounds.c:220
+rng rn2(73)=64 @moveloop_core allmain.c:376
 hero x=12 moves=3 ux0=11 track={"cnt":2,"pnt":2,"sq":[[11,5],[12,5]]}
 cmd key l
-rng rn2(70)=25 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(400)=186 @dosounds sounds.c:213
-rng rn2(300)=112 @dosounds sounds.c:220
-rng rn2(73)=46 @moveloop_core allmain.c:360
+rng rn2(70)=36 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(400)=12 @dosounds sounds.c:213
+rng rn2(300)=117 @dosounds sounds.c:220
+rng rn2(73)=27 @moveloop_core allmain.c:376
 hero x=13 moves=4 ux0=12 track={"cnt":3,"pnt":3,"sq":[[11,5],[12,5],[13,5]]}
 cmd key l
-rng rn2(70)=2 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(400)=343 @dosounds sounds.c:213
-rng rn2(300)=70 @dosounds sounds.c:220
-rng rn2(73)=15 @moveloop_core allmain.c:360
+rng rn2(70)=63 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(400)=170 @dosounds sounds.c:213
+rng rn2(300)=283 @dosounds sounds.c:220
+rng rn2(73)=63 @moveloop_core allmain.c:376
 hero x=14 moves=5 ux0=13 track={"cnt":4,"pnt":4,"sq":[[11,5],[12,5],[13,5],[14,5]]}
 cmd key l
 msg Something is engraved here on the headstone.
 msg You read: "x".
-rng rn2(70)=7 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(400)=86 @dosounds sounds.c:213
-rng rn2(300)=214 @dosounds sounds.c:220
-rng rn2(73)=18 @moveloop_core allmain.c:360
+rng rn2(70)=16 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(400)=214 @dosounds sounds.c:213
+rng rn2(300)=297 @dosounds sounds.c:220
+rng rn2(73)=34 @moveloop_core allmain.c:376
 hero x=15 moves=6 ux0=14 track={"cnt":5,"pnt":5,"sq":[[11,5],[12,5],[13,5],[14,5],[15,5]]}
 cmd key :
 msg There is a grave here.

@@ -24,13 +24,14 @@
 # debug_flags: mongen=on hunger=off
 # seed: 418551975
 # now: 1797163200
+# script-hash: 538f97484f67c40d
 # end-St: 15
 # end-Dx: 12
 # end-Co: 17
 # end-In: 8
 # end-Wi: 14
 # end-Ch: 9
-# end-hp: 1973
+# end-hp: 1719
 # end-hpmax: 2000
 # end-pw: 2
 # end-pwmax: 2
@@ -64,30 +65,257 @@ level row 17 typ=20{80} flags=0O{80} bits=00{80} seenv=00{80} roomno=00{80}
 level row 18 typ=20{80} flags=0O{80} bits=00{80} seenv=00{80} roomno=00{80}
 level row 19 typ=20{80} flags=0O{80} bits=00{80} seenv=00{80} roomno=00{80}
 level row 20 typ=20{80} flags=0O{80} bits=00{80} seenv=00{80} roomno=00{80}
+level doors n=0
+level dest updest=[8,5,8,5,-1,-1,-1,-1] dndest=[8,5,8,5,-1,-1,-1,-1]
 level stair 17,6 up=1 ladder=0 to=7,5 traversed=0
 level floor
-mon 55 mnum=276 species=276 cham=-1 x=13 y=5 mux=0 muy=0 mhp=100 mhpmax=100 m_lev=24 movement=0 mtame=0 mpeaceful=0 malign=3 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] isminion=1 meverseen=1 misc_worn_check=10 mcorpsenm=-1 emin={"min_align":0,"renegade":0} minvent=[{"o_id":61,"otyp":438,"quan":25,"spe":0,"corpsenm":-1,"owt":1,"known":1,"age":1},{"o_id":60,"otyp":150,"quan":1,"spe":0,"corpsenm":-1,"owt":30,"dknown":1,"age":1,"owornmask":8},{"o_id":58,"otyp":143,"quan":1,"spe":0,"corpsenm":-1,"owt":15,"dknown":1,"age":1,"owornmask":2},{"o_id":56,"otyp":73,"quan":1,"spe":1,"corpsenm":-1,"owt":30,"age":1}]
-hero x=8 y=5 dnum=0 dlevel=1 hp=2000 hpmax=2000 ulevel=1 str=15 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=62 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=6 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=0 ux0=49 uy0=14 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=2 uenmax=2 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 props=[[2,0,0,352321536]] track={"cnt":0,"pnt":0,"sq":[]} pack=[{"o_id":50,"otyp":27,"quan":1,"spe":1,"corpsenm":-1,"owt":30,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":256,"invlet":97},{"o_id":51,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":1024,"invlet":98},{"o_id":52,"otyp":150,"quan":1,"spe":3,"corpsenm":-1,"owt":30,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":8,"invlet":99},{"o_id":53,"otyp":293,"quan":1,"spe":0,"corpsenm":-1,"owt":20,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":100}]
+level regions n=0 list=[]
+level timers n=0 list=[]
+mon 55 mnum=276 species=276 cham=-1 x=13 y=5 mux=0 muy=0 mhp=103 mhpmax=103 m_lev=24 movement=0 mtame=0 mpeaceful=0 malign=5 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] isminion=1 meverseen=1 misc_worn_check=10 mcorpsenm=-1 emin={"min_align":1,"renegade":0} minvent=[{"o_id":62,"otyp":438,"quan":24,"spe":0,"corpsenm":-1,"owt":1,"known":1,"age":1},{"o_id":60,"otyp":150,"quan":1,"spe":0,"corpsenm":-1,"owt":30,"oerodeproof":1,"dknown":1,"age":1,"owornmask":8},{"o_id":58,"otyp":143,"quan":1,"spe":0,"corpsenm":-1,"owt":15,"oerodeproof":1,"dknown":1,"age":1,"owornmask":2},{"o_id":56,"otyp":73,"quan":1,"spe":2,"corpsenm":-1,"owt":30,"cursed":1,"age":1}]
+hero x=8 y=5 dnum=0 dlevel=1 hp=2000 hpmax=2000 ulevel=1 str=15 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=63 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=6 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=0 ux0=49 uy0=14 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=2 uenmax=2 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 multi=0 mon_moving=0 int=8 wis=14 dex=12 con=17 cha=9 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[2,0,0,352321536]] track={"cnt":0,"pnt":0,"sq":[]} pack=[{"o_id":50,"otyp":27,"quan":1,"spe":1,"corpsenm":-1,"owt":30,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":256,"invlet":97},{"o_id":51,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":1024,"invlet":98},{"o_id":52,"otyp":150,"quan":1,"spe":3,"corpsenm":-1,"owt":30,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":8,"invlet":99},{"o_id":53,"otyp":293,"quan":1,"spe":0,"corpsenm":-1,"owt":20,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":100}]
 vitals 276 born=1 died=0 flags=0
 cmd key m
 cmd key s
-rng rn2(12)=8 @mcalcmove mon.c:1164
-rng rn2(70)=3 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=41 @moveloop_core allmain.c:360
+rng rn2(12)=9 @mcalcmove mon.c:1164
+rng rn2(70)=49 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=26 @moveloop_core allmain.c:376
 cmd key m
 cmd key s
-rng rn2(5)=0 @distfleeck monmove.c:538
+rng rn2(5)=1 @distfleeck monmove.c:539
 mon 55 mux=8 muy=5
-hero moves=2 umovement=0 track={"cnt":1,"pnt":1,"sq":[[8,5]]}
+hero moves=2 umovement=0 mon_moving=1 track={"cnt":1,"pnt":1,"sq":[[8,5]]}
 call castmu 55 aatyp=255 adtyp=240 damn=2 damd=8 thinks_it_foundyou=0 foundyou=0
-rng rn2(24)=13 @choose_monster_spell mcastu.c:111
-rng rn2(5)=4 @spell_would_be_useless mcastu.c:938
-ret castmu 0
-call castmu 55 aatyp=255 adtyp=240 damn=2 damd=8 thinks_it_foundyou=0 foundyou=0
-rng rn2(24)=6 @choose_monster_spell mcastu.c:111
-ret castmu 0
-rng rn2(5)=1 @distfleeck monmove.c:538
-mon 55 x=12 mtrack=[[13,5],[0,0],[0,0],[0,0]]
+rng rn2(24)=8 @choose_monster_spell mcastu.c:111
+rng rn2(240)=30 @castmu mcastu.c:208
+msg The priest of Tyr casts a spell!
+rng rn2(9)=4 @mkclass_aligned makemon.c:1937
+rng rn2(9)=8 @mkclass_aligned makemon.c:1937
+rng rn2(2)=1 @mkclass_aligned makemon.c:1949
+rng rnd(4)=2 @mkclass_aligned makemon.c:1972
+rng rnd(6)=2 @mcast_insects mcastu.c:666
+rng rn2(8)=5 @collect_coords teleport.c:700
+rng rn2(7)=5 @collect_coords teleport.c:700
+rng rn2(6)=1 @collect_coords teleport.c:700
+rng rn2(5)=2 @collect_coords teleport.c:700
+rng rn2(4)=2 @collect_coords teleport.c:700
+rng rn2(3)=0 @collect_coords teleport.c:700
+rng rn2(2)=1 @collect_coords teleport.c:700
+rng rn2(16)=6 @collect_coords teleport.c:700
+rng rn2(15)=14 @collect_coords teleport.c:700
+rng rn2(14)=5 @collect_coords teleport.c:700
+rng rn2(13)=12 @collect_coords teleport.c:700
+rng rn2(12)=5 @collect_coords teleport.c:700
+rng rn2(11)=4 @collect_coords teleport.c:700
+rng rn2(10)=2 @collect_coords teleport.c:700
+rng rn2(9)=2 @collect_coords teleport.c:700
+rng rn2(8)=4 @collect_coords teleport.c:700
+rng rn2(7)=6 @collect_coords teleport.c:700
+rng rn2(6)=0 @collect_coords teleport.c:700
+rng rn2(5)=1 @collect_coords teleport.c:700
+rng rn2(4)=2 @collect_coords teleport.c:700
+rng rn2(3)=2 @collect_coords teleport.c:700
+rng rn2(2)=1 @collect_coords teleport.c:700
+rng rn2(24)=13 @collect_coords teleport.c:700
+rng rn2(23)=14 @collect_coords teleport.c:700
+rng rn2(22)=10 @collect_coords teleport.c:700
+rng rn2(21)=1 @collect_coords teleport.c:700
+rng rn2(20)=16 @collect_coords teleport.c:700
+rng rn2(19)=4 @collect_coords teleport.c:700
+rng rn2(18)=7 @collect_coords teleport.c:700
+rng rn2(17)=16 @collect_coords teleport.c:700
+rng rn2(16)=5 @collect_coords teleport.c:700
+rng rn2(15)=3 @collect_coords teleport.c:700
+rng rn2(14)=3 @collect_coords teleport.c:700
+rng rn2(13)=9 @collect_coords teleport.c:700
+rng rn2(12)=9 @collect_coords teleport.c:700
+rng rn2(11)=0 @collect_coords teleport.c:700
+rng rn2(10)=7 @collect_coords teleport.c:700
+rng rn2(9)=5 @collect_coords teleport.c:700
+rng rn2(8)=0 @collect_coords teleport.c:700
+rng rn2(7)=6 @collect_coords teleport.c:700
+rng rn2(6)=0 @collect_coords teleport.c:700
+rng rn2(5)=2 @collect_coords teleport.c:700
+rng rn2(4)=1 @collect_coords teleport.c:700
+rng rn2(3)=1 @collect_coords teleport.c:700
+rng rn2(2)=1 @collect_coords teleport.c:700
+rng rn2(9)=4 @mkclass_aligned makemon.c:1937
+rng rn2(9)=8 @mkclass_aligned makemon.c:1937
+rng rn2(2)=1 @mkclass_aligned makemon.c:1949
+rng rnd(4)=2 @mkclass_aligned makemon.c:1972
+rng rnd(2)=2 @next_ident mkobj.c:528
+rng d(1,8)=8 @newmonhp makemon.c:1042
+rng rn2(2)=0 @makemon makemon.c:1279
+rng rn2(50)=48 @m_initinv makemon.c:826
+rng rn2(100)=3 @m_initinv makemon.c:828
+rng rn2(100)=67 @makemon makemon.c:1447
+rng rn2(8)=0 @collect_coords teleport.c:700
+rng rn2(7)=6 @collect_coords teleport.c:700
+rng rn2(6)=1 @collect_coords teleport.c:700
+rng rn2(5)=4 @collect_coords teleport.c:700
+rng rn2(4)=0 @collect_coords teleport.c:700
+rng rn2(3)=1 @collect_coords teleport.c:700
+rng rn2(2)=1 @collect_coords teleport.c:700
+rng rn2(16)=9 @collect_coords teleport.c:700
+rng rn2(15)=4 @collect_coords teleport.c:700
+rng rn2(14)=0 @collect_coords teleport.c:700
+rng rn2(13)=1 @collect_coords teleport.c:700
+rng rn2(12)=5 @collect_coords teleport.c:700
+rng rn2(11)=1 @collect_coords teleport.c:700
+rng rn2(10)=3 @collect_coords teleport.c:700
+rng rn2(9)=4 @collect_coords teleport.c:700
+rng rn2(8)=6 @collect_coords teleport.c:700
+rng rn2(7)=1 @collect_coords teleport.c:700
+rng rn2(6)=3 @collect_coords teleport.c:700
+rng rn2(5)=4 @collect_coords teleport.c:700
+rng rn2(4)=0 @collect_coords teleport.c:700
+rng rn2(3)=2 @collect_coords teleport.c:700
+rng rn2(2)=0 @collect_coords teleport.c:700
+rng rn2(24)=11 @collect_coords teleport.c:700
+rng rn2(23)=17 @collect_coords teleport.c:700
+rng rn2(22)=1 @collect_coords teleport.c:700
+rng rn2(21)=14 @collect_coords teleport.c:700
+rng rn2(20)=14 @collect_coords teleport.c:700
+rng rn2(19)=15 @collect_coords teleport.c:700
+rng rn2(18)=16 @collect_coords teleport.c:700
+rng rn2(17)=6 @collect_coords teleport.c:700
+rng rn2(16)=6 @collect_coords teleport.c:700
+rng rn2(15)=3 @collect_coords teleport.c:700
+rng rn2(14)=4 @collect_coords teleport.c:700
+rng rn2(13)=1 @collect_coords teleport.c:700
+rng rn2(12)=6 @collect_coords teleport.c:700
+rng rn2(11)=2 @collect_coords teleport.c:700
+rng rn2(10)=1 @collect_coords teleport.c:700
+rng rn2(9)=6 @collect_coords teleport.c:700
+rng rn2(8)=3 @collect_coords teleport.c:700
+rng rn2(7)=6 @collect_coords teleport.c:700
+rng rn2(6)=5 @collect_coords teleport.c:700
+rng rn2(5)=2 @collect_coords teleport.c:700
+rng rn2(4)=0 @collect_coords teleport.c:700
+rng rn2(3)=2 @collect_coords teleport.c:700
+rng rn2(2)=0 @collect_coords teleport.c:700
+rng rn2(9)=1 @mkclass_aligned makemon.c:1937
+rng rn2(9)=8 @mkclass_aligned makemon.c:1937
+rng rn2(2)=0 @mkclass_aligned makemon.c:1949
+rng rn2(9)=3 @mkclass_aligned makemon.c:1937
+rng rn2(9)=6 @mkclass_aligned makemon.c:1937
+rng rn2(9)=1 @mkclass_aligned makemon.c:1937
+rng rn2(2)=1 @mkclass_aligned makemon.c:1949
+rng rnd(12)=3 @mkclass_aligned makemon.c:1972
+rng rnd(2)=1 @next_ident mkobj.c:528
+rng d(1,8)=1 @newmonhp makemon.c:1042
+rng rn2(2)=0 @makemon makemon.c:1279
+rng rn2(50)=24 @m_initinv makemon.c:826
+rng rn2(100)=9 @m_initinv makemon.c:828
+rng rn2(100)=80 @makemon makemon.c:1447
+rng rn2(8)=1 @collect_coords teleport.c:700
+rng rn2(7)=3 @collect_coords teleport.c:700
+rng rn2(6)=5 @collect_coords teleport.c:700
+rng rn2(5)=1 @collect_coords teleport.c:700
+rng rn2(4)=2 @collect_coords teleport.c:700
+rng rn2(3)=1 @collect_coords teleport.c:700
+rng rn2(2)=1 @collect_coords teleport.c:700
+rng rn2(16)=7 @collect_coords teleport.c:700
+rng rn2(15)=12 @collect_coords teleport.c:700
+rng rn2(14)=13 @collect_coords teleport.c:700
+rng rn2(13)=6 @collect_coords teleport.c:700
+rng rn2(12)=11 @collect_coords teleport.c:700
+rng rn2(11)=4 @collect_coords teleport.c:700
+rng rn2(10)=9 @collect_coords teleport.c:700
+rng rn2(9)=8 @collect_coords teleport.c:700
+rng rn2(8)=5 @collect_coords teleport.c:700
+rng rn2(7)=2 @collect_coords teleport.c:700
+rng rn2(6)=3 @collect_coords teleport.c:700
+rng rn2(5)=4 @collect_coords teleport.c:700
+rng rn2(4)=2 @collect_coords teleport.c:700
+rng rn2(3)=1 @collect_coords teleport.c:700
+rng rn2(2)=1 @collect_coords teleport.c:700
+rng rn2(24)=7 @collect_coords teleport.c:700
+rng rn2(23)=19 @collect_coords teleport.c:700
+rng rn2(22)=4 @collect_coords teleport.c:700
+rng rn2(21)=6 @collect_coords teleport.c:700
+rng rn2(20)=10 @collect_coords teleport.c:700
+rng rn2(19)=5 @collect_coords teleport.c:700
+rng rn2(18)=5 @collect_coords teleport.c:700
+rng rn2(17)=10 @collect_coords teleport.c:700
+rng rn2(16)=5 @collect_coords teleport.c:700
+rng rn2(15)=4 @collect_coords teleport.c:700
+rng rn2(14)=4 @collect_coords teleport.c:700
+rng rn2(13)=1 @collect_coords teleport.c:700
+rng rn2(12)=9 @collect_coords teleport.c:700
+rng rn2(11)=3 @collect_coords teleport.c:700
+rng rn2(10)=7 @collect_coords teleport.c:700
+rng rn2(9)=3 @collect_coords teleport.c:700
+rng rn2(8)=1 @collect_coords teleport.c:700
+rng rn2(7)=1 @collect_coords teleport.c:700
+rng rn2(6)=4 @collect_coords teleport.c:700
+rng rn2(5)=0 @collect_coords teleport.c:700
+rng rn2(4)=1 @collect_coords teleport.c:700
+rng rn2(3)=0 @collect_coords teleport.c:700
+rng rn2(2)=0 @collect_coords teleport.c:700
+rng rn2(9)=0 @mkclass_aligned makemon.c:1937
+rng rn2(9)=0 @mkclass_aligned makemon.c:1937
+rng rn2(2)=1 @mkclass_aligned makemon.c:1949
+rng rnd(4)=2 @mkclass_aligned makemon.c:1972
+rng rnd(2)=2 @next_ident mkobj.c:528
+rng d(1,8)=2 @newmonhp makemon.c:1042
+rng rn2(2)=0 @makemon makemon.c:1279
+rng rn2(50)=44 @m_initinv makemon.c:826
+rng rn2(100)=72 @m_initinv makemon.c:828
+rng rn2(100)=98 @makemon makemon.c:1447
+msg The priest of Tyr summons insects!
+mon 66 mnum=0 species=0 cham=-1 x=8 y=4 mux=0 muy=0 mhp=2 mhpmax=2 m_lev=1 movement=0 mtame=0 mpeaceful=0 malign=0 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] meverseen=1
+mon 65 mnum=0 species=0 cham=-1 x=7 y=4 mux=0 muy=0 mhp=2 mhpmax=2 m_lev=1 movement=0 mtame=0 mpeaceful=0 malign=0 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] meverseen=1
+mon 63 mnum=0 species=0 cham=-1 x=7 y=6 mux=0 muy=0 mhp=8 mhpmax=8 m_lev=1 movement=0 mtame=0 mpeaceful=0 malign=0 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] meverseen=1
+mon 55 mspec_used=2
+hero ident=68
+vitals 0 born=3 died=0 flags=0
+ret castmu 1
+rng rn2(5)=3 @distfleeck monmove.c:539
+rng rn2(12)=2 @mcalcmove mon.c:1164
+rng rn2(12)=5 @mcalcmove mon.c:1164
+rng rn2(12)=10 @mcalcmove mon.c:1164
+rng rn2(12)=6 @mcalcmove mon.c:1164
+rng rn2(70)=62 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=68 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(5)=1 @distfleeck monmove.c:539
+mon 66 mux=8 muy=5 movement=12
+mon 65 movement=24
+mon 63 movement=12
+mon 55 movement=12 mspec_used=1
+hero moves=3 track={"cnt":2,"pnt":2,"sq":[[8,5],[8,5]]}
+call mattacku 66
+rng rnd(20)=13 @mattacku mhitu.c:810
+rng d(1,4)=1 @hitmu mhitu.c:1191
+msg The giant ant bites!
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=2 @mhitm_knockback uhitm.c:5286
+hero hp=1999
+ret mattacku 0
+rng rn2(5)=3 @distfleeck monmove.c:539
+mon 65 mux=8 muy=5 movement=12
+call mattacku 65
+rng rnd(20)=6 @mattacku mhitu.c:810
+rng d(1,4)=2 @hitmu mhitu.c:1191
+msg The giant ant bites!
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=2 @mhitm_knockback uhitm.c:5286
+hero hp=1997
+ret mattacku 0
+rng rn2(5)=1 @distfleeck monmove.c:539
+mon 63 mux=8 muy=5 movement=0
+call mattacku 63
+rng rnd(20)=7 @mattacku mhitu.c:810
+rng d(1,4)=2 @hitmu mhitu.c:1191
+msg The giant ant bites!
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=5 @mhitm_knockback uhitm.c:5286
+hero hp=1995
+ret mattacku 0
+rng rn2(5)=0 @distfleeck monmove.c:539
+rng rn2(5)=4 @distfleeck monmove.c:539
+mon 55 x=12 movement=0 mtrack=[[13,5],[0,0],[0,0],[0,0]]
 call mattacku 55
 mon 55 weapon_check=1
 call buzzmu 55 aatyp=255 adtyp=240 damn=2 damd=8
@@ -95,23 +323,73 @@ ret buzzmu 0
 call buzzmu 55 aatyp=255 adtyp=240 damn=2 damd=8
 ret buzzmu 0
 ret mattacku 0
+rng rn2(5)=1 @distfleeck monmove.c:539
+mon 66 movement=0
+call mattacku 66
+rng rnd(20)=14 @mattacku mhitu.c:810
+rng d(1,4)=4 @hitmu mhitu.c:1191
+msg The giant ant bites!
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=1 @mhitm_knockback uhitm.c:5286
+hero hp=1991
+ret mattacku 0
+rng rn2(5)=1 @distfleeck monmove.c:539
+mon 65 movement=0
+call mattacku 65
+rng rnd(20)=20 @mattacku mhitu.c:810
+msg The giant ant misses!
+ret mattacku 0
+rng rn2(12)=3 @mcalcmove mon.c:1164
+rng rn2(12)=0 @mcalcmove mon.c:1164
+rng rn2(12)=2 @mcalcmove mon.c:1164
 rng rn2(12)=5 @mcalcmove mon.c:1164
-rng rn2(70)=19 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=17 @moveloop_core allmain.c:360
+rng rn2(70)=2 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=88 @regen_hp allmain.c:684
+rng rn2(76)=51 @moveloop_core allmain.c:376
 cmd key m
 cmd key s
-rng rn2(5)=1 @distfleeck monmove.c:538
-hero moves=3 track={"cnt":2,"pnt":2,"sq":[[8,5],[8,5]]}
+rng rn2(5)=2 @distfleeck monmove.c:539
+mon 66 movement=12
+mon 65 movement=24
+mon 63 movement=24
+mon 55 movement=12 mspec_used=0
+hero moves=4 track={"cnt":3,"pnt":3,"sq":[[8,5],[8,5],[8,5]]}
+call mattacku 66
+rng rnd(20)=6 @mattacku mhitu.c:810
+rng d(1,4)=2 @hitmu mhitu.c:1191
+msg The giant ant bites!
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=0 @mhitm_knockback uhitm.c:5286
+hero hp=1989
+ret mattacku 0
+rng rn2(5)=1 @distfleeck monmove.c:539
+mon 65 movement=12
+call mattacku 65
+rng rnd(20)=9 @mattacku mhitu.c:810
+rng d(1,4)=2 @hitmu mhitu.c:1191
+msg The giant ant bites!
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=4 @mhitm_knockback uhitm.c:5286
+hero hp=1987
+ret mattacku 0
+rng rn2(5)=1 @distfleeck monmove.c:539
+mon 63 movement=12
+call mattacku 63
+rng rnd(20)=20 @mattacku mhitu.c:810
+msg The giant ant misses!
+ret mattacku 0
+rng rn2(5)=4 @distfleeck monmove.c:539
+mon 55 movement=0
 call castmu 55 aatyp=255 adtyp=240 damn=2 damd=8 thinks_it_foundyou=0 foundyou=0
-rng rn2(24)=5 @choose_monster_spell mcastu.c:111
-ret castmu 0
-call castmu 55 aatyp=255 adtyp=240 damn=2 damd=8 thinks_it_foundyou=0 foundyou=0
-rng rn2(24)=17 @choose_monster_spell mcastu.c:111
-rng rn2(13)=3 @choose_monster_spell mcastu.c:112
+rng rn2(24)=14 @choose_monster_spell mcastu.c:111
+rng rn2(13)=1 @choose_monster_spell mcastu.c:112
 rng rn2(13)=11 @choose_monster_spell mcastu.c:113
 ret castmu 0
-rng rn2(32)=14 @m_move monmove.c:1963
-rng rn2(5)=3 @distfleeck monmove.c:538
+call castmu 55 aatyp=255 adtyp=240 damn=2 damd=8 thinks_it_foundyou=0 foundyou=0
+rng rn2(24)=0 @choose_monster_spell mcastu.c:111
+ret castmu 0
+rng rn2(32)=9 @m_move monmove.c:1966
+rng rn2(5)=2 @distfleeck monmove.c:539
 mon 55 x=11 mtrack=[[12,5],[13,5],[0,0],[0,0]]
 call mattacku 55
 call buzzmu 55 aatyp=255 adtyp=240 damn=2 damd=8
@@ -119,25 +397,81 @@ ret buzzmu 0
 call buzzmu 55 aatyp=255 adtyp=240 damn=2 damd=8
 ret buzzmu 0
 ret mattacku 0
-rng rn2(12)=1 @mcalcmove mon.c:1164
-rng rn2(70)=26 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=22 @moveloop_core allmain.c:360
+rng rn2(5)=4 @distfleeck monmove.c:539
+mon 66 movement=0
+call mattacku 66
+rng rnd(20)=13 @mattacku mhitu.c:810
+rng d(1,4)=1 @hitmu mhitu.c:1191
+msg The giant ant bites!
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=1 @mhitm_knockback uhitm.c:5286
+hero hp=1986
+ret mattacku 0
+rng rn2(5)=1 @distfleeck monmove.c:539
+mon 65 movement=0
+call mattacku 65
+rng rnd(20)=18 @mattacku mhitu.c:810
+msg The giant ant misses!
+ret mattacku 0
+rng rn2(5)=2 @distfleeck monmove.c:539
+mon 63 movement=0
+call mattacku 63
+rng rnd(20)=5 @mattacku mhitu.c:810
+rng d(1,4)=3 @hitmu mhitu.c:1191
+msg The giant ant bites!
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=4 @mhitm_knockback uhitm.c:5286
+hero hp=1983
+ret mattacku 0
+rng rn2(12)=2 @mcalcmove mon.c:1164
+rng rn2(12)=0 @mcalcmove mon.c:1164
+rng rn2(12)=0 @mcalcmove mon.c:1164
+rng rn2(12)=10 @mcalcmove mon.c:1164
+rng rn2(70)=47 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=92 @regen_hp allmain.c:684
+rng rn2(76)=75 @moveloop_core allmain.c:376
 cmd key m
 cmd key s
-rng rn2(5)=2 @distfleeck monmove.c:538
+rng rn2(5)=4 @distfleeck monmove.c:539
+mon 66 movement=12
+mon 65 movement=24
+mon 63 movement=24
 mon 55 movement=12
-hero moves=4 track={"cnt":3,"pnt":3,"sq":[[8,5],[8,5],[8,5]]}
+hero moves=5 track={"cnt":4,"pnt":4,"sq":[[8,5],[8,5],[8,5],[8,5]]}
+call mattacku 66
+rng rnd(20)=17 @mattacku mhitu.c:810
+msg The giant ant just misses!
+ret mattacku 0
+rng rn2(5)=4 @distfleeck monmove.c:539
+mon 65 movement=12
+call mattacku 65
+rng rnd(20)=8 @mattacku mhitu.c:810
+rng d(1,4)=1 @hitmu mhitu.c:1191
+msg The giant ant bites!
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=5 @mhitm_knockback uhitm.c:5286
+hero hp=1982
+ret mattacku 0
+rng rn2(5)=3 @distfleeck monmove.c:539
+mon 63 movement=12
+call mattacku 63
+rng rnd(20)=4 @mattacku mhitu.c:810
+rng d(1,4)=4 @hitmu mhitu.c:1191
+msg The giant ant bites!
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=5 @mhitm_knockback uhitm.c:5286
+hero hp=1978
+ret mattacku 0
+rng rn2(5)=3 @distfleeck monmove.c:539
+mon 55 movement=0
 call castmu 55 aatyp=255 adtyp=240 damn=2 damd=8 thinks_it_foundyou=0 foundyou=0
-rng rn2(24)=13 @choose_monster_spell mcastu.c:111
-rng rn2(5)=1 @spell_would_be_useless mcastu.c:938
+rng rn2(24)=2 @choose_monster_spell mcastu.c:111
 ret castmu 0
 call castmu 55 aatyp=255 adtyp=240 damn=2 damd=8 thinks_it_foundyou=0 foundyou=0
-rng rn2(24)=17 @choose_monster_spell mcastu.c:111
-rng rn2(13)=12 @choose_monster_spell mcastu.c:112
-rng rn2(13)=0 @choose_monster_spell mcastu.c:113
+rng rn2(24)=3 @choose_monster_spell mcastu.c:111
 ret castmu 0
-rng rn2(32)=20 @m_move monmove.c:1963
-rng rn2(5)=3 @distfleeck monmove.c:538
+rng rn2(32)=18 @m_move monmove.c:1966
+rng rn2(5)=1 @distfleeck monmove.c:539
 mon 55 x=12 y=6 mtrack=[[11,5],[12,5],[13,5],[0,0]]
 call mattacku 55
 call buzzmu 55 aatyp=255 adtyp=240 damn=2 damd=8
@@ -145,1014 +479,1725 @@ ret buzzmu 0
 call buzzmu 55 aatyp=255 adtyp=240 damn=2 damd=8
 ret buzzmu 0
 ret mattacku 0
-rng rn2(5)=2 @distfleeck monmove.c:538
-mon 55 movement=0
+rng rn2(5)=1 @distfleeck monmove.c:539
+mon 66 movement=0
+call mattacku 66
+rng rnd(20)=20 @mattacku mhitu.c:810
+msg The giant ant misses!
+ret mattacku 0
+rng rn2(5)=0 @distfleeck monmove.c:539
+mon 65 movement=0
+call mattacku 65
+rng rnd(20)=20 @mattacku mhitu.c:810
+msg The giant ant misses!
+ret mattacku 0
+rng rn2(5)=0 @distfleeck monmove.c:539
+mon 63 movement=0
+call mattacku 63
+rng rnd(20)=3 @mattacku mhitu.c:810
+rng d(1,4)=3 @hitmu mhitu.c:1191
+msg The giant ant bites!
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=4 @mhitm_knockback uhitm.c:5286
+hero hp=1975
+ret mattacku 0
+rng rn2(12)=8 @mcalcmove mon.c:1164
+rng rn2(12)=6 @mcalcmove mon.c:1164
+rng rn2(12)=5 @mcalcmove mon.c:1164
+rng rn2(12)=0 @mcalcmove mon.c:1164
+rng rn2(70)=64 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=37 @regen_hp allmain.c:684
+rng rn2(76)=25 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(5)=3 @distfleeck monmove.c:539
+mon 65 movement=12
+mon 63 movement=24
+mon 55 movement=24
+hero moves=6 track={"cnt":5,"pnt":5,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5]]}
+call mattacku 66
+rng rnd(20)=8 @mattacku mhitu.c:810
+rng d(1,4)=2 @hitmu mhitu.c:1191
+msg The giant ant bites!
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=3 @mhitm_knockback uhitm.c:5286
+hero hp=1973
+ret mattacku 0
+rng rn2(5)=2 @distfleeck monmove.c:539
+mon 65 movement=0
+call mattacku 65
+rng rnd(20)=8 @mattacku mhitu.c:810
+rng d(1,4)=3 @hitmu mhitu.c:1191
+msg The giant ant bites!
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=1 @mhitm_knockback uhitm.c:5286
+hero hp=1970
+ret mattacku 0
+rng rn2(5)=1 @distfleeck monmove.c:539
+mon 63 movement=12
+call mattacku 63
+rng rnd(20)=16 @mattacku mhitu.c:810
+rng d(1,4)=1 @hitmu mhitu.c:1191
+msg The giant ant bites!
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=2 @mhitm_knockback uhitm.c:5286
+hero hp=1969
+ret mattacku 0
+rng rn2(5)=4 @distfleeck monmove.c:539
+mon 55 movement=12
 call castmu 55 aatyp=255 adtyp=240 damn=2 damd=8 thinks_it_foundyou=0 foundyou=0
-rng rn2(24)=6 @choose_monster_spell mcastu.c:111
+rng rn2(24)=7 @choose_monster_spell mcastu.c:111
 ret castmu 0
 call castmu 55 aatyp=255 adtyp=240 damn=2 damd=8 thinks_it_foundyou=0 foundyou=0
-rng rn2(24)=10 @choose_monster_spell mcastu.c:111
-ret castmu 0
-rng rn2(32)=28 @m_move monmove.c:1963
-rng rn2(28)=5 @m_move monmove.c:1963
-rng rn2(24)=13 @m_move monmove.c:1963
-rng rn2(5)=1 @distfleeck monmove.c:538
-mon 55 x=11 mtrack=[[12,6],[11,5],[12,5],[13,5]]
+rng rn2(24)=14 @choose_monster_spell mcastu.c:111
+rng rn2(13)=12 @choose_monster_spell mcastu.c:112
+rng rn2(13)=9 @choose_monster_spell mcastu.c:113
+rng rn2(240)=184 @castmu mcastu.c:208
+msg The priest of Tyr casts a spell!
+rng rn2(9)=6 @mkclass_aligned makemon.c:1937
+rng rn2(9)=1 @mkclass_aligned makemon.c:1937
+rng rn2(2)=0 @mkclass_aligned makemon.c:1949
+rng rn2(9)=8 @mkclass_aligned makemon.c:1937
+rng rn2(9)=7 @mkclass_aligned makemon.c:1937
+rng rn2(9)=3 @mkclass_aligned makemon.c:1937
+rng rn2(2)=0 @mkclass_aligned makemon.c:1949
+rng rn2(9)=7 @mkclass_aligned makemon.c:1937
+rng rnd(15)=6 @mkclass_aligned makemon.c:1972
+rng rnd(6)=4 @mcast_insects mcastu.c:666
+rng rn2(8)=4 @collect_coords teleport.c:700
+rng rn2(7)=4 @collect_coords teleport.c:700
+rng rn2(6)=4 @collect_coords teleport.c:700
+rng rn2(5)=3 @collect_coords teleport.c:700
+rng rn2(4)=3 @collect_coords teleport.c:700
+rng rn2(3)=2 @collect_coords teleport.c:700
+rng rn2(2)=1 @collect_coords teleport.c:700
+rng rn2(16)=2 @collect_coords teleport.c:700
+rng rn2(15)=5 @collect_coords teleport.c:700
+rng rn2(14)=8 @collect_coords teleport.c:700
+rng rn2(13)=11 @collect_coords teleport.c:700
+rng rn2(12)=6 @collect_coords teleport.c:700
+rng rn2(11)=0 @collect_coords teleport.c:700
+rng rn2(10)=3 @collect_coords teleport.c:700
+rng rn2(9)=0 @collect_coords teleport.c:700
+rng rn2(8)=2 @collect_coords teleport.c:700
+rng rn2(7)=4 @collect_coords teleport.c:700
+rng rn2(6)=1 @collect_coords teleport.c:700
+rng rn2(5)=0 @collect_coords teleport.c:700
+rng rn2(4)=2 @collect_coords teleport.c:700
+rng rn2(3)=0 @collect_coords teleport.c:700
+rng rn2(2)=0 @collect_coords teleport.c:700
+rng rn2(24)=6 @collect_coords teleport.c:700
+rng rn2(23)=22 @collect_coords teleport.c:700
+rng rn2(22)=10 @collect_coords teleport.c:700
+rng rn2(21)=8 @collect_coords teleport.c:700
+rng rn2(20)=17 @collect_coords teleport.c:700
+rng rn2(19)=14 @collect_coords teleport.c:700
+rng rn2(18)=0 @collect_coords teleport.c:700
+rng rn2(17)=2 @collect_coords teleport.c:700
+rng rn2(16)=15 @collect_coords teleport.c:700
+rng rn2(15)=4 @collect_coords teleport.c:700
+rng rn2(14)=4 @collect_coords teleport.c:700
+rng rn2(13)=4 @collect_coords teleport.c:700
+rng rn2(12)=0 @collect_coords teleport.c:700
+rng rn2(11)=5 @collect_coords teleport.c:700
+rng rn2(10)=2 @collect_coords teleport.c:700
+rng rn2(9)=0 @collect_coords teleport.c:700
+rng rn2(8)=3 @collect_coords teleport.c:700
+rng rn2(7)=3 @collect_coords teleport.c:700
+rng rn2(6)=4 @collect_coords teleport.c:700
+rng rn2(5)=3 @collect_coords teleport.c:700
+rng rn2(4)=2 @collect_coords teleport.c:700
+rng rn2(3)=0 @collect_coords teleport.c:700
+rng rn2(2)=1 @collect_coords teleport.c:700
+rng rn2(9)=1 @mkclass_aligned makemon.c:1937
+rng rn2(9)=2 @mkclass_aligned makemon.c:1937
+rng rn2(2)=0 @mkclass_aligned makemon.c:1949
+rng rn2(9)=5 @mkclass_aligned makemon.c:1937
+rng rn2(9)=7 @mkclass_aligned makemon.c:1937
+rng rn2(9)=7 @mkclass_aligned makemon.c:1937
+rng rn2(2)=1 @mkclass_aligned makemon.c:1949
+rng rnd(12)=9 @mkclass_aligned makemon.c:1972
+rng rnd(2)=1 @next_ident mkobj.c:528
+rng d(2,8)=11 @newmonhp makemon.c:1042
+rng rn2(2)=1 @makemon makemon.c:1279
+rng rn2(50)=24 @m_initinv makemon.c:826
+rng rn2(100)=8 @m_initinv makemon.c:828
+rng rn2(100)=28 @makemon makemon.c:1447
+rng rn2(8)=4 @collect_coords teleport.c:700
+rng rn2(7)=6 @collect_coords teleport.c:700
+rng rn2(6)=0 @collect_coords teleport.c:700
+rng rn2(5)=1 @collect_coords teleport.c:700
+rng rn2(4)=1 @collect_coords teleport.c:700
+rng rn2(3)=2 @collect_coords teleport.c:700
+rng rn2(2)=0 @collect_coords teleport.c:700
+rng rn2(16)=3 @collect_coords teleport.c:700
+rng rn2(15)=4 @collect_coords teleport.c:700
+rng rn2(14)=9 @collect_coords teleport.c:700
+rng rn2(13)=12 @collect_coords teleport.c:700
+rng rn2(12)=10 @collect_coords teleport.c:700
+rng rn2(11)=9 @collect_coords teleport.c:700
+rng rn2(10)=0 @collect_coords teleport.c:700
+rng rn2(9)=3 @collect_coords teleport.c:700
+rng rn2(8)=4 @collect_coords teleport.c:700
+rng rn2(7)=5 @collect_coords teleport.c:700
+rng rn2(6)=2 @collect_coords teleport.c:700
+rng rn2(5)=2 @collect_coords teleport.c:700
+rng rn2(4)=2 @collect_coords teleport.c:700
+rng rn2(3)=1 @collect_coords teleport.c:700
+rng rn2(2)=1 @collect_coords teleport.c:700
+rng rn2(24)=7 @collect_coords teleport.c:700
+rng rn2(23)=10 @collect_coords teleport.c:700
+rng rn2(22)=8 @collect_coords teleport.c:700
+rng rn2(21)=4 @collect_coords teleport.c:700
+rng rn2(20)=17 @collect_coords teleport.c:700
+rng rn2(19)=15 @collect_coords teleport.c:700
+rng rn2(18)=0 @collect_coords teleport.c:700
+rng rn2(17)=4 @collect_coords teleport.c:700
+rng rn2(16)=14 @collect_coords teleport.c:700
+rng rn2(15)=14 @collect_coords teleport.c:700
+rng rn2(14)=5 @collect_coords teleport.c:700
+rng rn2(13)=5 @collect_coords teleport.c:700
+rng rn2(12)=6 @collect_coords teleport.c:700
+rng rn2(11)=6 @collect_coords teleport.c:700
+rng rn2(10)=4 @collect_coords teleport.c:700
+rng rn2(9)=7 @collect_coords teleport.c:700
+rng rn2(8)=4 @collect_coords teleport.c:700
+rng rn2(7)=3 @collect_coords teleport.c:700
+rng rn2(6)=3 @collect_coords teleport.c:700
+rng rn2(5)=4 @collect_coords teleport.c:700
+rng rn2(4)=1 @collect_coords teleport.c:700
+rng rn2(3)=0 @collect_coords teleport.c:700
+rng rn2(2)=1 @collect_coords teleport.c:700
+rng rn2(9)=8 @mkclass_aligned makemon.c:1937
+rng rn2(9)=1 @mkclass_aligned makemon.c:1937
+rng rn2(2)=0 @mkclass_aligned makemon.c:1949
+rng rn2(9)=2 @mkclass_aligned makemon.c:1937
+rng rn2(9)=8 @mkclass_aligned makemon.c:1937
+rng rn2(9)=4 @mkclass_aligned makemon.c:1937
+rng rn2(2)=0 @mkclass_aligned makemon.c:1949
+rng rn2(9)=0 @mkclass_aligned makemon.c:1937
+rng rnd(15)=5 @mkclass_aligned makemon.c:1972
+rng rnd(2)=2 @next_ident mkobj.c:528
+rng d(1,8)=7 @newmonhp makemon.c:1042
+rng rn2(50)=5 @m_initinv makemon.c:826
+rng rn2(100)=31 @m_initinv makemon.c:828
+rng rn2(100)=62 @makemon makemon.c:1447
+rng rn2(8)=7 @collect_coords teleport.c:700
+rng rn2(7)=5 @collect_coords teleport.c:700
+rng rn2(6)=5 @collect_coords teleport.c:700
+rng rn2(5)=4 @collect_coords teleport.c:700
+rng rn2(4)=2 @collect_coords teleport.c:700
+rng rn2(3)=2 @collect_coords teleport.c:700
+rng rn2(2)=1 @collect_coords teleport.c:700
+rng rn2(16)=9 @collect_coords teleport.c:700
+rng rn2(15)=14 @collect_coords teleport.c:700
+rng rn2(14)=9 @collect_coords teleport.c:700
+rng rn2(13)=6 @collect_coords teleport.c:700
+rng rn2(12)=10 @collect_coords teleport.c:700
+rng rn2(11)=2 @collect_coords teleport.c:700
+rng rn2(10)=9 @collect_coords teleport.c:700
+rng rn2(9)=7 @collect_coords teleport.c:700
+rng rn2(8)=7 @collect_coords teleport.c:700
+rng rn2(7)=5 @collect_coords teleport.c:700
+rng rn2(6)=4 @collect_coords teleport.c:700
+rng rn2(5)=1 @collect_coords teleport.c:700
+rng rn2(4)=2 @collect_coords teleport.c:700
+rng rn2(3)=0 @collect_coords teleport.c:700
+rng rn2(2)=1 @collect_coords teleport.c:700
+rng rn2(24)=21 @collect_coords teleport.c:700
+rng rn2(23)=6 @collect_coords teleport.c:700
+rng rn2(22)=12 @collect_coords teleport.c:700
+rng rn2(21)=9 @collect_coords teleport.c:700
+rng rn2(20)=6 @collect_coords teleport.c:700
+rng rn2(19)=9 @collect_coords teleport.c:700
+rng rn2(18)=5 @collect_coords teleport.c:700
+rng rn2(17)=4 @collect_coords teleport.c:700
+rng rn2(16)=9 @collect_coords teleport.c:700
+rng rn2(15)=10 @collect_coords teleport.c:700
+rng rn2(14)=12 @collect_coords teleport.c:700
+rng rn2(13)=5 @collect_coords teleport.c:700
+rng rn2(12)=10 @collect_coords teleport.c:700
+rng rn2(11)=1 @collect_coords teleport.c:700
+rng rn2(10)=8 @collect_coords teleport.c:700
+rng rn2(9)=3 @collect_coords teleport.c:700
+rng rn2(8)=1 @collect_coords teleport.c:700
+rng rn2(7)=3 @collect_coords teleport.c:700
+rng rn2(6)=0 @collect_coords teleport.c:700
+rng rn2(5)=4 @collect_coords teleport.c:700
+rng rn2(4)=1 @collect_coords teleport.c:700
+rng rn2(3)=0 @collect_coords teleport.c:700
+rng rn2(2)=1 @collect_coords teleport.c:700
+rng rn2(9)=8 @mkclass_aligned makemon.c:1937
+rng rn2(9)=6 @mkclass_aligned makemon.c:1937
+rng rn2(2)=0 @mkclass_aligned makemon.c:1949
+rng rn2(9)=8 @mkclass_aligned makemon.c:1937
+rng rn2(9)=8 @mkclass_aligned makemon.c:1937
+rng rn2(9)=3 @mkclass_aligned makemon.c:1937
+rng rn2(2)=1 @mkclass_aligned makemon.c:1949
+rng rnd(12)=7 @mkclass_aligned makemon.c:1972
+rng rnd(2)=2 @next_ident mkobj.c:528
+rng d(1,8)=5 @newmonhp makemon.c:1042
+rng rn2(50)=41 @m_initinv makemon.c:826
+rng rn2(100)=46 @m_initinv makemon.c:828
+rng rn2(100)=39 @makemon makemon.c:1447
+rng rn2(8)=7 @collect_coords teleport.c:700
+rng rn2(7)=3 @collect_coords teleport.c:700
+rng rn2(6)=1 @collect_coords teleport.c:700
+rng rn2(5)=1 @collect_coords teleport.c:700
+rng rn2(4)=1 @collect_coords teleport.c:700
+rng rn2(3)=2 @collect_coords teleport.c:700
+rng rn2(2)=1 @collect_coords teleport.c:700
+rng rn2(16)=13 @collect_coords teleport.c:700
+rng rn2(15)=10 @collect_coords teleport.c:700
+rng rn2(14)=6 @collect_coords teleport.c:700
+rng rn2(13)=0 @collect_coords teleport.c:700
+rng rn2(12)=1 @collect_coords teleport.c:700
+rng rn2(11)=2 @collect_coords teleport.c:700
+rng rn2(10)=9 @collect_coords teleport.c:700
+rng rn2(9)=0 @collect_coords teleport.c:700
+rng rn2(8)=2 @collect_coords teleport.c:700
+rng rn2(7)=6 @collect_coords teleport.c:700
+rng rn2(6)=0 @collect_coords teleport.c:700
+rng rn2(5)=2 @collect_coords teleport.c:700
+rng rn2(4)=1 @collect_coords teleport.c:700
+rng rn2(3)=0 @collect_coords teleport.c:700
+rng rn2(2)=0 @collect_coords teleport.c:700
+rng rn2(24)=10 @collect_coords teleport.c:700
+rng rn2(23)=18 @collect_coords teleport.c:700
+rng rn2(22)=7 @collect_coords teleport.c:700
+rng rn2(21)=18 @collect_coords teleport.c:700
+rng rn2(20)=2 @collect_coords teleport.c:700
+rng rn2(19)=9 @collect_coords teleport.c:700
+rng rn2(18)=10 @collect_coords teleport.c:700
+rng rn2(17)=5 @collect_coords teleport.c:700
+rng rn2(16)=2 @collect_coords teleport.c:700
+rng rn2(15)=14 @collect_coords teleport.c:700
+rng rn2(14)=0 @collect_coords teleport.c:700
+rng rn2(13)=10 @collect_coords teleport.c:700
+rng rn2(12)=5 @collect_coords teleport.c:700
+rng rn2(11)=3 @collect_coords teleport.c:700
+rng rn2(10)=9 @collect_coords teleport.c:700
+rng rn2(9)=1 @collect_coords teleport.c:700
+rng rn2(8)=4 @collect_coords teleport.c:700
+rng rn2(7)=4 @collect_coords teleport.c:700
+rng rn2(6)=0 @collect_coords teleport.c:700
+rng rn2(5)=3 @collect_coords teleport.c:700
+rng rn2(4)=3 @collect_coords teleport.c:700
+rng rn2(3)=0 @collect_coords teleport.c:700
+rng rn2(2)=0 @collect_coords teleport.c:700
+rng rn2(9)=0 @mkclass_aligned makemon.c:1937
+rng rn2(9)=2 @mkclass_aligned makemon.c:1937
+rng rn2(2)=1 @mkclass_aligned makemon.c:1949
+rng rnd(4)=3 @mkclass_aligned makemon.c:1972
+rng rnd(2)=1 @next_ident mkobj.c:528
+rng d(1,8)=4 @newmonhp makemon.c:1042
+rng rn2(2)=1 @makemon makemon.c:1279
+rng rn2(50)=41 @m_initinv makemon.c:826
+rng rn2(100)=2 @m_initinv makemon.c:828
+rng rn2(100)=61 @makemon makemon.c:1447
+rng rn2(8)=1 @collect_coords teleport.c:700
+rng rn2(7)=0 @collect_coords teleport.c:700
+rng rn2(6)=4 @collect_coords teleport.c:700
+rng rn2(5)=4 @collect_coords teleport.c:700
+rng rn2(4)=0 @collect_coords teleport.c:700
+rng rn2(3)=2 @collect_coords teleport.c:700
+rng rn2(2)=0 @collect_coords teleport.c:700
+rng rn2(16)=14 @collect_coords teleport.c:700
+rng rn2(15)=11 @collect_coords teleport.c:700
+rng rn2(14)=1 @collect_coords teleport.c:700
+rng rn2(13)=12 @collect_coords teleport.c:700
+rng rn2(12)=6 @collect_coords teleport.c:700
+rng rn2(11)=2 @collect_coords teleport.c:700
+rng rn2(10)=1 @collect_coords teleport.c:700
+rng rn2(9)=1 @collect_coords teleport.c:700
+rng rn2(8)=4 @collect_coords teleport.c:700
+rng rn2(7)=3 @collect_coords teleport.c:700
+rng rn2(6)=1 @collect_coords teleport.c:700
+rng rn2(5)=3 @collect_coords teleport.c:700
+rng rn2(4)=0 @collect_coords teleport.c:700
+rng rn2(3)=0 @collect_coords teleport.c:700
+rng rn2(2)=0 @collect_coords teleport.c:700
+rng rn2(24)=9 @collect_coords teleport.c:700
+rng rn2(23)=14 @collect_coords teleport.c:700
+rng rn2(22)=5 @collect_coords teleport.c:700
+rng rn2(21)=3 @collect_coords teleport.c:700
+rng rn2(20)=18 @collect_coords teleport.c:700
+rng rn2(19)=7 @collect_coords teleport.c:700
+rng rn2(18)=15 @collect_coords teleport.c:700
+rng rn2(17)=5 @collect_coords teleport.c:700
+rng rn2(16)=2 @collect_coords teleport.c:700
+rng rn2(15)=2 @collect_coords teleport.c:700
+rng rn2(14)=11 @collect_coords teleport.c:700
+rng rn2(13)=5 @collect_coords teleport.c:700
+rng rn2(12)=7 @collect_coords teleport.c:700
+rng rn2(11)=8 @collect_coords teleport.c:700
+rng rn2(10)=5 @collect_coords teleport.c:700
+rng rn2(9)=4 @collect_coords teleport.c:700
+rng rn2(8)=1 @collect_coords teleport.c:700
+rng rn2(7)=6 @collect_coords teleport.c:700
+rng rn2(6)=1 @collect_coords teleport.c:700
+rng rn2(5)=1 @collect_coords teleport.c:700
+rng rn2(4)=2 @collect_coords teleport.c:700
+rng rn2(3)=0 @collect_coords teleport.c:700
+rng rn2(2)=0 @collect_coords teleport.c:700
+rng rn2(9)=2 @mkclass_aligned makemon.c:1937
+rng rn2(9)=3 @mkclass_aligned makemon.c:1937
+rng rn2(2)=0 @mkclass_aligned makemon.c:1949
+rng rn2(9)=7 @mkclass_aligned makemon.c:1937
+rng rn2(9)=6 @mkclass_aligned makemon.c:1937
+rng rn2(9)=2 @mkclass_aligned makemon.c:1937
+rng rn2(2)=0 @mkclass_aligned makemon.c:1949
+rng rn2(9)=0 @mkclass_aligned makemon.c:1937
+rng rnd(15)=1 @mkclass_aligned makemon.c:1972
+rng rnd(2)=1 @next_ident mkobj.c:528
+rng d(1,8)=5 @newmonhp makemon.c:1042
+rng rn2(2)=1 @makemon makemon.c:1279
+rng rn2(50)=9 @m_initinv makemon.c:826
+rng rn2(100)=40 @m_initinv makemon.c:828
+rng rn2(100)=44 @makemon makemon.c:1447
+msg The priest of Tyr summons insects!
+mon 74 mnum=0 species=0 cham=-1 x=9 y=4 mux=0 muy=0 mhp=5 mhpmax=5 m_lev=1 movement=0 mtame=0 mpeaceful=0 malign=0 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] female=1 meverseen=1
+mon 73 mnum=0 species=0 cham=-1 x=7 y=5 mux=0 muy=0 mhp=4 mhpmax=4 m_lev=1 movement=0 mtame=0 mpeaceful=0 malign=0 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] female=1 meverseen=1
+mon 71 mnum=1 species=1 cham=-1 x=8 y=6 mux=0 muy=0 mhp=5 mhpmax=5 m_lev=1 movement=0 mtame=0 mpeaceful=0 malign=0 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] female=1 meverseen=1
+mon 69 mnum=1 species=1 cham=-1 x=9 y=6 mux=0 muy=0 mhp=7 mhpmax=7 m_lev=1 movement=0 mtame=0 mpeaceful=0 malign=0 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] female=1 meverseen=1
+mon 68 mnum=3 species=3 cham=-1 x=9 y=5 mux=0 muy=0 mhp=11 mhpmax=11 m_lev=2 movement=0 mtame=0 mpeaceful=0 malign=0 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] female=1 meverseen=1
+mon 55 mspec_used=2
+hero ident=75
+vitals 0 born=5 died=0 flags=0
+vitals 1 born=2 died=0 flags=0
+vitals 3 born=1 died=0 flags=0
+ret castmu 1
+rng rn2(5)=3 @distfleeck monmove.c:539
+rng rn2(5)=2 @distfleeck monmove.c:539
+mon 63 movement=0
+call mattacku 63
+rng rnd(20)=1 @mattacku mhitu.c:810
+rng d(1,4)=2 @hitmu mhitu.c:1191
+msg The giant ant bites!
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=0 @mhitm_knockback uhitm.c:5286
+hero hp=1967
+ret mattacku 0
+rng rn2(5)=3 @distfleeck monmove.c:539
+rng rn2(32)=3 @m_move monmove.c:1966
+rng rn2(28)=9 @m_move monmove.c:1966
+rng rn2(24)=7 @m_move monmove.c:1966
+rng rn2(5)=2 @distfleeck monmove.c:539
+mon 55 x=11 movement=0 mtrack=[[12,6],[11,5],[12,5],[13,5]]
 call mattacku 55
 call buzzmu 55 aatyp=255 adtyp=240 damn=2 damd=8
 ret buzzmu 0
 call buzzmu 55 aatyp=255 adtyp=240 damn=2 damd=8
 ret buzzmu 0
 ret mattacku 0
+rng rn2(12)=1 @mcalcmove mon.c:1164
+rng rn2(12)=0 @mcalcmove mon.c:1164
+rng rn2(12)=5 @mcalcmove mon.c:1164
+rng rn2(12)=11 @mcalcmove mon.c:1164
+rng rn2(12)=0 @mcalcmove mon.c:1164
 rng rn2(12)=2 @mcalcmove mon.c:1164
-rng rn2(70)=43 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=24 @moveloop_core allmain.c:360
+rng rn2(12)=5 @mcalcmove mon.c:1164
+rng rn2(12)=8 @mcalcmove mon.c:1164
+rng rn2(12)=1 @mcalcmove mon.c:1164
+rng rn2(70)=66 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=71 @regen_hp allmain.c:684
+rng rn2(76)=13 @moveloop_core allmain.c:376
 cmd key m
 cmd key s
-rng rn2(5)=1 @distfleeck monmove.c:538
-mon 55 movement=12
-hero moves=5 track={"cnt":4,"pnt":4,"sq":[[8,5],[8,5],[8,5],[8,5]]}
+rng rn2(5)=3 @distfleeck monmove.c:539
+mon 74 mux=8 muy=5 movement=12
+mon 73 movement=24
+mon 71 movement=24
+mon 69 movement=12
+mon 68 movement=24
+mon 66 movement=24
+mon 65 movement=24
+mon 63 movement=12
+mon 55 movement=24 mspec_used=1
+hero moves=7 track={"cnt":6,"pnt":6,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+call mattacku 74
+rng rnd(20)=15 @mattacku mhitu.c:810
+rng d(1,4)=3 @hitmu mhitu.c:1191
+msg The giant ant bites!
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=3 @mhitm_knockback uhitm.c:5286
+hero hp=1964
+ret mattacku 0
+rng rn2(5)=0 @distfleeck monmove.c:539
+mon 73 mux=8 muy=5 movement=12
+call mattacku 73
+rng rnd(20)=14 @mattacku mhitu.c:810
+rng d(1,4)=4 @hitmu mhitu.c:1191
+msg The giant ant bites!
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=4 @mhitm_knockback uhitm.c:5286
+hero hp=1960
+ret mattacku 0
+rng rn2(5)=2 @distfleeck monmove.c:539
+mon 71 mux=8 muy=5 movement=12
+call mattacku 71
+rng rnd(20)=1 @mattacku mhitu.c:810
+rng d(1,3)=3 @hitmu mhitu.c:1191
+rng rn2(10)=5 @mhitm_mgc_atk_negated uhitm.c:87
+msg The killer bee stings!
+rng rn2(8)=0 @mhitm_ad_drst uhitm.c:3170
+msg The killer bee's sting was poisoned!
+rng rn2(30)=12 @poisoned attrib.c:362
+rng rn2(10)=0 @poisoned attrib.c:388
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=5 @mhitm_knockback uhitm.c:5286
+hero hp=1951
+ret mattacku 0
+rng rn2(5)=1 @distfleeck monmove.c:539
+mon 69 mux=8 muy=5 movement=0
+call mattacku 69
+rng rnd(20)=7 @mattacku mhitu.c:810
+rng d(1,3)=3 @hitmu mhitu.c:1191
+rng rn2(10)=9 @mhitm_mgc_atk_negated uhitm.c:87
+msg The killer bee stings!
+rng rn2(8)=5 @mhitm_ad_drst uhitm.c:3170
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=3 @mhitm_knockback uhitm.c:5286
+hero hp=1948
+ret mattacku 0
+rng rn2(5)=4 @distfleeck monmove.c:539
+mon 68 mux=8 muy=5 movement=12
+call mattacku 68
+rng rnd(20)=10 @mattacku mhitu.c:810
+rng d(2,4)=5 @hitmu mhitu.c:1191
+msg The fire ant bites!
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=0 @mhitm_knockback uhitm.c:5286
+rng rnd(21)=17 @mattacku mhitu.c:810
+rng d(2,4)=3 @hitmu mhitu.c:1191
+msg The fire ant bites again!
+rng rn2(10)=3 @mhitm_mgc_atk_negated uhitm.c:87
+msg You're on fire!
+rng rn2(20)=1 @mhitm_ad_fire uhitm.c:2595
+rng rn2(5)=4 @destroy_items zap.c:6049
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=3 @mhitm_knockback uhitm.c:5286
+hero hp=1940
+ret mattacku 0
+rng rn2(5)=4 @distfleeck monmove.c:539
+mon 66 movement=12
+call mattacku 66
+rng rnd(20)=10 @mattacku mhitu.c:810
+rng d(1,4)=1 @hitmu mhitu.c:1191
+msg The giant ant bites!
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=1 @mhitm_knockback uhitm.c:5286
+hero hp=1939
+ret mattacku 0
+rng rn2(5)=1 @distfleeck monmove.c:539
+mon 65 movement=12
+call mattacku 65
+rng rnd(20)=8 @mattacku mhitu.c:810
+rng d(1,4)=2 @hitmu mhitu.c:1191
+msg The giant ant bites!
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=4 @mhitm_knockback uhitm.c:5286
+hero hp=1937
+ret mattacku 0
+rng rn2(5)=4 @distfleeck monmove.c:539
+mon 63 movement=0
+call mattacku 63
+rng rnd(20)=10 @mattacku mhitu.c:810
+rng d(1,4)=3 @hitmu mhitu.c:1191
+msg The giant ant bites!
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=1 @mhitm_knockback uhitm.c:5286
+hero hp=1934
+ret mattacku 0
+rng rn2(5)=1 @distfleeck monmove.c:539
+rng rn2(28)=22 @m_move monmove.c:1966
+rng rn2(24)=8 @m_move monmove.c:1966
+rng rn2(32)=23 @m_move monmove.c:1966
+rng rn2(5)=2 @distfleeck monmove.c:539
+mon 55 x=10 y=5 movement=12 mtrack=[[11,6],[12,6],[11,5],[12,5]]
+call mattacku 55
+call buzzmu 55 aatyp=255 adtyp=240 damn=2 damd=8
+ret buzzmu 0
+call buzzmu 55 aatyp=255 adtyp=240 damn=2 damd=8
+ret buzzmu 0
+ret mattacku 0
+rng rn2(5)=0 @distfleeck monmove.c:539
+mon 74 movement=0
+call mattacku 74
+rng rnd(20)=7 @mattacku mhitu.c:810
+rng d(1,4)=4 @hitmu mhitu.c:1191
+msg The giant ant bites!
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=2 @mhitm_knockback uhitm.c:5286
+hero hp=1930
+ret mattacku 0
+rng rn2(5)=1 @distfleeck monmove.c:539
+mon 73 movement=0
+call mattacku 73
+rng rnd(20)=10 @mattacku mhitu.c:810
+rng d(1,4)=3 @hitmu mhitu.c:1191
+msg The giant ant bites!
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=1 @mhitm_knockback uhitm.c:5286
+hero hp=1927
+ret mattacku 0
+rng rn2(5)=1 @distfleeck monmove.c:539
+mon 71 movement=0
+call mattacku 71
+rng rnd(20)=1 @mattacku mhitu.c:810
+rng d(1,3)=2 @hitmu mhitu.c:1191
+rng rn2(10)=1 @mhitm_mgc_atk_negated uhitm.c:87
+msg The killer bee stings!
+rng rn2(8)=0 @mhitm_ad_drst uhitm.c:3170
+msg The killer bee's sting was poisoned!
+rng rn2(30)=18 @poisoned attrib.c:362
+rng rn2(10)=2 @poisoned attrib.c:388
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=2 @mhitm_knockback uhitm.c:5286
+hero hp=1917
+ret mattacku 0
+rng rn2(5)=0 @distfleeck monmove.c:539
+mon 68 movement=0
+call mattacku 68
+rng rnd(20)=18 @mattacku mhitu.c:810
+msg The fire ant just misses!
+rng rnd(21)=18 @mattacku mhitu.c:810
+msg The fire ant just misses!
+ret mattacku 0
+rng rn2(5)=2 @distfleeck monmove.c:539
+mon 66 movement=0
+call mattacku 66
+rng rnd(20)=10 @mattacku mhitu.c:810
+rng d(1,4)=4 @hitmu mhitu.c:1191
+msg The giant ant bites!
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=4 @mhitm_knockback uhitm.c:5286
+hero hp=1913
+ret mattacku 0
+rng rn2(5)=4 @distfleeck monmove.c:539
+mon 65 movement=0
+call mattacku 65
+rng rnd(20)=15 @mattacku mhitu.c:810
+rng d(1,4)=3 @hitmu mhitu.c:1191
+msg The giant ant bites!
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=0 @mhitm_knockback uhitm.c:5286
+hero hp=1910
+ret mattacku 0
+rng rn2(5)=3 @distfleeck monmove.c:539
+msg The priest of Tyr wields a mace!
+msg The mace welds itself to the priest of Tyr's hand!
+rng rn2(12)=7 @mcalcmove mon.c:1164
+rng rn2(12)=6 @mcalcmove mon.c:1164
+rng rn2(12)=10 @mcalcmove mon.c:1164
+rng rn2(12)=8 @mcalcmove mon.c:1164
+rng rn2(12)=4 @mcalcmove mon.c:1164
+rng rn2(12)=11 @mcalcmove mon.c:1164
+rng rn2(12)=7 @mcalcmove mon.c:1164
+rng rn2(12)=2 @mcalcmove mon.c:1164
+rng rn2(12)=8 @mcalcmove mon.c:1164
+rng rn2(70)=43 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=68 @regen_hp allmain.c:684
+rng rn2(76)=74 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(5)=0 @distfleeck monmove.c:539
+mon 73 movement=12
+mon 71 movement=12
+mon 69 movement=12
+mon 68 movement=24
+mon 66 movement=12
+mon 65 movement=12
+mon 63 movement=24
+mon 55 mw=56 minvent=[{"o_id":62,"otyp":438,"quan":24,"spe":0,"corpsenm":-1,"owt":1,"known":1,"age":1},{"o_id":60,"otyp":150,"quan":1,"spe":0,"corpsenm":-1,"owt":30,"oerodeproof":1,"dknown":1,"age":1,"owornmask":8},{"o_id":58,"otyp":143,"quan":1,"spe":0,"corpsenm":-1,"owt":15,"oerodeproof":1,"dknown":1,"age":1,"owornmask":2},{"o_id":56,"otyp":73,"quan":1,"spe":2,"corpsenm":-1,"owt":30,"cursed":1,"dknown":1,"bknown":1,"age":1,"owornmask":256}] mspec_used=0
+hero moves=8 track={"cnt":7,"pnt":7,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+call mattacku 74
+rng rnd(20)=16 @mattacku mhitu.c:810
+rng d(1,4)=4 @hitmu mhitu.c:1191
+msg The giant ant bites!
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=4 @mhitm_knockback uhitm.c:5286
+hero hp=1906
+ret mattacku 0
+rng rn2(5)=2 @distfleeck monmove.c:539
+mon 73 movement=0
+call mattacku 73
+rng rnd(20)=7 @mattacku mhitu.c:810
+rng d(1,4)=3 @hitmu mhitu.c:1191
+msg The giant ant bites!
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=1 @mhitm_knockback uhitm.c:5286
+hero hp=1903
+ret mattacku 0
+rng rn2(5)=0 @distfleeck monmove.c:539
+mon 71 movement=0
+call mattacku 71
+rng rnd(20)=1 @mattacku mhitu.c:810
+rng d(1,3)=3 @hitmu mhitu.c:1191
+rng rn2(10)=0 @mhitm_mgc_atk_negated uhitm.c:87
+msg The killer bee stings!
+rng rn2(8)=6 @mhitm_ad_drst uhitm.c:3170
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=5 @mhitm_knockback uhitm.c:5286
+hero hp=1900
+ret mattacku 0
+rng rn2(5)=3 @distfleeck monmove.c:539
+mon 69 movement=0
+call mattacku 69
+rng rnd(20)=13 @mattacku mhitu.c:810
+rng d(1,3)=2 @hitmu mhitu.c:1191
+rng rn2(10)=1 @mhitm_mgc_atk_negated uhitm.c:87
+msg The killer bee stings!
+rng rn2(8)=0 @mhitm_ad_drst uhitm.c:3170
+msg The killer bee's sting was poisoned!
+rng rn2(30)=22 @poisoned attrib.c:362
+rng rn2(10)=4 @poisoned attrib.c:388
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=4 @mhitm_knockback uhitm.c:5286
+hero hp=1888
+ret mattacku 0
+rng rn2(5)=1 @distfleeck monmove.c:539
+mon 68 movement=12
+call mattacku 68
+rng rnd(20)=1 @mattacku mhitu.c:810
+rng d(2,4)=7 @hitmu mhitu.c:1191
+msg The fire ant bites!
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=4 @mhitm_knockback uhitm.c:5286
+rng rnd(21)=16 @mattacku mhitu.c:810
+rng d(2,4)=6 @hitmu mhitu.c:1191
+msg The fire ant bites again!
+rng rn2(10)=3 @mhitm_mgc_atk_negated uhitm.c:87
+msg You're on fire!
+rng rn2(20)=17 @mhitm_ad_fire uhitm.c:2595
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=5 @mhitm_knockback uhitm.c:5286
+hero hp=1875
+ret mattacku 0
+rng rn2(5)=1 @distfleeck monmove.c:539
+mon 66 movement=0
+call mattacku 66
+rng rnd(20)=20 @mattacku mhitu.c:810
+msg The giant ant misses!
+ret mattacku 0
+rng rn2(5)=4 @distfleeck monmove.c:539
+mon 65 movement=0
+call mattacku 65
+rng rnd(20)=19 @mattacku mhitu.c:810
+msg The giant ant misses!
+ret mattacku 0
+rng rn2(5)=2 @distfleeck monmove.c:539
+mon 63 movement=12
+call mattacku 63
+rng rnd(20)=10 @mattacku mhitu.c:810
+rng d(1,4)=1 @hitmu mhitu.c:1191
+msg The giant ant bites!
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=1 @mhitm_knockback uhitm.c:5286
+hero hp=1874
+ret mattacku 0
+rng rn2(5)=0 @distfleeck monmove.c:539
+mon 55 movement=0
 call castmu 55 aatyp=255 adtyp=240 damn=2 damd=8 thinks_it_foundyou=0 foundyou=0
-rng rn2(24)=19 @choose_monster_spell mcastu.c:111
-rng rn2(13)=1 @choose_monster_spell mcastu.c:112
+rng rn2(24)=9 @choose_monster_spell mcastu.c:111
+rng rn2(240)=56 @castmu mcastu.c:208
+msg The priest of Tyr casts a spell!
+rng rn2(9)=5 @mkclass_aligned makemon.c:1937
+rng rn2(9)=7 @mkclass_aligned makemon.c:1937
+rng rn2(2)=1 @mkclass_aligned makemon.c:1949
+rng rnd(4)=2 @mkclass_aligned makemon.c:1972
+rng rnd(6)=1 @mcast_insects mcastu.c:666
+rng rn2(8)=2 @collect_coords teleport.c:700
+rng rn2(7)=0 @collect_coords teleport.c:700
+rng rn2(6)=2 @collect_coords teleport.c:700
+rng rn2(5)=2 @collect_coords teleport.c:700
+rng rn2(4)=1 @collect_coords teleport.c:700
+rng rn2(3)=2 @collect_coords teleport.c:700
+rng rn2(2)=0 @collect_coords teleport.c:700
+rng rn2(16)=8 @collect_coords teleport.c:700
+rng rn2(15)=5 @collect_coords teleport.c:700
+rng rn2(14)=6 @collect_coords teleport.c:700
+rng rn2(13)=10 @collect_coords teleport.c:700
+rng rn2(12)=4 @collect_coords teleport.c:700
+rng rn2(11)=8 @collect_coords teleport.c:700
+rng rn2(10)=1 @collect_coords teleport.c:700
+rng rn2(9)=3 @collect_coords teleport.c:700
+rng rn2(8)=5 @collect_coords teleport.c:700
+rng rn2(7)=5 @collect_coords teleport.c:700
+rng rn2(6)=2 @collect_coords teleport.c:700
+rng rn2(5)=1 @collect_coords teleport.c:700
+rng rn2(4)=2 @collect_coords teleport.c:700
+rng rn2(3)=0 @collect_coords teleport.c:700
+rng rn2(2)=0 @collect_coords teleport.c:700
+rng rn2(24)=12 @collect_coords teleport.c:700
+rng rn2(23)=1 @collect_coords teleport.c:700
+rng rn2(22)=19 @collect_coords teleport.c:700
+rng rn2(21)=5 @collect_coords teleport.c:700
+rng rn2(20)=14 @collect_coords teleport.c:700
+rng rn2(19)=13 @collect_coords teleport.c:700
+rng rn2(18)=17 @collect_coords teleport.c:700
+rng rn2(17)=2 @collect_coords teleport.c:700
+rng rn2(16)=13 @collect_coords teleport.c:700
+rng rn2(15)=11 @collect_coords teleport.c:700
+rng rn2(14)=6 @collect_coords teleport.c:700
+rng rn2(13)=8 @collect_coords teleport.c:700
+rng rn2(12)=1 @collect_coords teleport.c:700
+rng rn2(11)=10 @collect_coords teleport.c:700
+rng rn2(10)=2 @collect_coords teleport.c:700
+rng rn2(9)=3 @collect_coords teleport.c:700
+rng rn2(8)=2 @collect_coords teleport.c:700
+rng rn2(7)=0 @collect_coords teleport.c:700
+rng rn2(6)=4 @collect_coords teleport.c:700
+rng rn2(5)=1 @collect_coords teleport.c:700
+rng rn2(4)=0 @collect_coords teleport.c:700
+rng rn2(3)=2 @collect_coords teleport.c:700
+rng rn2(2)=0 @collect_coords teleport.c:700
+rng rn2(9)=4 @mkclass_aligned makemon.c:1937
+rng rn2(9)=7 @mkclass_aligned makemon.c:1937
+rng rn2(2)=1 @mkclass_aligned makemon.c:1949
+rng rnd(4)=1 @mkclass_aligned makemon.c:1972
+rng rnd(2)=1 @next_ident mkobj.c:528
+rng d(1,8)=6 @newmonhp makemon.c:1042
+rng rn2(2)=0 @makemon makemon.c:1279
+rng rn2(50)=5 @m_initinv makemon.c:826
+rng rn2(100)=50 @m_initinv makemon.c:828
+rng rn2(100)=50 @makemon makemon.c:1447
+rng rn2(8)=7 @collect_coords teleport.c:700
+rng rn2(7)=6 @collect_coords teleport.c:700
+rng rn2(6)=4 @collect_coords teleport.c:700
+rng rn2(5)=0 @collect_coords teleport.c:700
+rng rn2(4)=2 @collect_coords teleport.c:700
+rng rn2(3)=2 @collect_coords teleport.c:700
+rng rn2(2)=1 @collect_coords teleport.c:700
+rng rn2(16)=3 @collect_coords teleport.c:700
+rng rn2(15)=1 @collect_coords teleport.c:700
+rng rn2(14)=9 @collect_coords teleport.c:700
+rng rn2(13)=12 @collect_coords teleport.c:700
+rng rn2(12)=4 @collect_coords teleport.c:700
+rng rn2(11)=6 @collect_coords teleport.c:700
+rng rn2(10)=2 @collect_coords teleport.c:700
+rng rn2(9)=6 @collect_coords teleport.c:700
+rng rn2(8)=2 @collect_coords teleport.c:700
+rng rn2(7)=4 @collect_coords teleport.c:700
+rng rn2(6)=2 @collect_coords teleport.c:700
+rng rn2(5)=3 @collect_coords teleport.c:700
+rng rn2(4)=3 @collect_coords teleport.c:700
+rng rn2(3)=2 @collect_coords teleport.c:700
+rng rn2(2)=1 @collect_coords teleport.c:700
+rng rn2(24)=9 @collect_coords teleport.c:700
+rng rn2(23)=5 @collect_coords teleport.c:700
+rng rn2(22)=9 @collect_coords teleport.c:700
+rng rn2(21)=4 @collect_coords teleport.c:700
+rng rn2(20)=2 @collect_coords teleport.c:700
+rng rn2(19)=10 @collect_coords teleport.c:700
+rng rn2(18)=15 @collect_coords teleport.c:700
+rng rn2(17)=3 @collect_coords teleport.c:700
+rng rn2(16)=10 @collect_coords teleport.c:700
+rng rn2(15)=12 @collect_coords teleport.c:700
+rng rn2(14)=1 @collect_coords teleport.c:700
+rng rn2(13)=1 @collect_coords teleport.c:700
+rng rn2(12)=7 @collect_coords teleport.c:700
+rng rn2(11)=1 @collect_coords teleport.c:700
+rng rn2(10)=3 @collect_coords teleport.c:700
+rng rn2(9)=1 @collect_coords teleport.c:700
+rng rn2(8)=6 @collect_coords teleport.c:700
+rng rn2(7)=5 @collect_coords teleport.c:700
+rng rn2(6)=0 @collect_coords teleport.c:700
+rng rn2(5)=4 @collect_coords teleport.c:700
+rng rn2(4)=2 @collect_coords teleport.c:700
+rng rn2(3)=0 @collect_coords teleport.c:700
+rng rn2(2)=0 @collect_coords teleport.c:700
+rng rn2(9)=7 @mkclass_aligned makemon.c:1937
+rng rn2(9)=7 @mkclass_aligned makemon.c:1937
+rng rn2(2)=0 @mkclass_aligned makemon.c:1949
+rng rn2(9)=3 @mkclass_aligned makemon.c:1937
+rng rn2(9)=0 @mkclass_aligned makemon.c:1937
+rng rn2(9)=3 @mkclass_aligned makemon.c:1937
+rng rn2(2)=1 @mkclass_aligned makemon.c:1949
+rng rnd(12)=11 @mkclass_aligned makemon.c:1972
+rng rnd(2)=2 @next_ident mkobj.c:528
+rng d(4,8)=18 @newmonhp makemon.c:1042
+rng rn2(2)=1 @makemon makemon.c:1279
+rng rn2(50)=30 @m_initinv makemon.c:826
+rng rn2(100)=43 @m_initinv makemon.c:828
+rng rn2(100)=47 @makemon makemon.c:1447
+rng rn2(8)=6 @collect_coords teleport.c:700
+rng rn2(7)=1 @collect_coords teleport.c:700
+rng rn2(6)=3 @collect_coords teleport.c:700
+rng rn2(5)=1 @collect_coords teleport.c:700
+rng rn2(4)=3 @collect_coords teleport.c:700
+rng rn2(3)=2 @collect_coords teleport.c:700
+rng rn2(2)=1 @collect_coords teleport.c:700
+rng rn2(16)=1 @collect_coords teleport.c:700
+rng rn2(15)=1 @collect_coords teleport.c:700
+rng rn2(14)=11 @collect_coords teleport.c:700
+rng rn2(13)=10 @collect_coords teleport.c:700
+rng rn2(12)=8 @collect_coords teleport.c:700
+rng rn2(11)=10 @collect_coords teleport.c:700
+rng rn2(10)=1 @collect_coords teleport.c:700
+rng rn2(9)=6 @collect_coords teleport.c:700
+rng rn2(8)=3 @collect_coords teleport.c:700
+rng rn2(7)=2 @collect_coords teleport.c:700
+rng rn2(6)=1 @collect_coords teleport.c:700
+rng rn2(5)=1 @collect_coords teleport.c:700
+rng rn2(4)=3 @collect_coords teleport.c:700
+rng rn2(3)=1 @collect_coords teleport.c:700
+rng rn2(2)=0 @collect_coords teleport.c:700
+rng rn2(24)=23 @collect_coords teleport.c:700
+rng rn2(23)=21 @collect_coords teleport.c:700
+rng rn2(22)=4 @collect_coords teleport.c:700
+rng rn2(21)=5 @collect_coords teleport.c:700
+rng rn2(20)=19 @collect_coords teleport.c:700
+rng rn2(19)=18 @collect_coords teleport.c:700
+rng rn2(18)=16 @collect_coords teleport.c:700
+rng rn2(17)=15 @collect_coords teleport.c:700
+rng rn2(16)=1 @collect_coords teleport.c:700
+rng rn2(15)=14 @collect_coords teleport.c:700
+rng rn2(14)=8 @collect_coords teleport.c:700
+rng rn2(13)=10 @collect_coords teleport.c:700
+rng rn2(12)=11 @collect_coords teleport.c:700
+rng rn2(11)=2 @collect_coords teleport.c:700
+rng rn2(10)=1 @collect_coords teleport.c:700
+rng rn2(9)=0 @collect_coords teleport.c:700
+rng rn2(8)=6 @collect_coords teleport.c:700
+rng rn2(7)=4 @collect_coords teleport.c:700
+rng rn2(6)=5 @collect_coords teleport.c:700
+rng rn2(5)=1 @collect_coords teleport.c:700
+rng rn2(4)=1 @collect_coords teleport.c:700
+rng rn2(3)=0 @collect_coords teleport.c:700
+rng rn2(2)=0 @collect_coords teleport.c:700
+rng rn2(9)=4 @mkclass_aligned makemon.c:1937
+rng rn2(9)=6 @mkclass_aligned makemon.c:1937
+rng rn2(2)=0 @mkclass_aligned makemon.c:1949
+rng rn2(9)=6 @mkclass_aligned makemon.c:1937
+rng rn2(9)=4 @mkclass_aligned makemon.c:1937
+rng rn2(9)=5 @mkclass_aligned makemon.c:1937
+rng rn2(2)=0 @mkclass_aligned makemon.c:1949
+rng rn2(9)=4 @mkclass_aligned makemon.c:1937
+rng rnd(15)=5 @mkclass_aligned makemon.c:1972
+rng rnd(2)=2 @next_ident mkobj.c:528
+rng d(1,8)=7 @newmonhp makemon.c:1042
+rng rn2(50)=41 @m_initinv makemon.c:826
+rng rn2(100)=90 @m_initinv makemon.c:828
+rng rn2(100)=94 @makemon makemon.c:1447
+msg The priest of Tyr summons insects!
+mon 78 mnum=1 species=1 cham=-1 x=7 y=3 mux=0 muy=0 mhp=7 mhpmax=7 m_lev=1 movement=0 mtame=0 mpeaceful=0 malign=0 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] female=1 meverseen=1
+mon 76 mnum=4 species=4 cham=-1 x=9 y=3 mux=0 muy=0 mhp=18 mhpmax=18 m_lev=4 movement=0 mtame=0 mpeaceful=0 malign=0 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] female=1 meverseen=1
+mon 75 mnum=0 species=0 cham=-1 x=10 y=4 mux=0 muy=0 mhp=6 mhpmax=6 m_lev=1 movement=0 mtame=0 mpeaceful=0 malign=0 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] meverseen=1
+mon 55 mspec_used=2
+hero ident=80
+vitals 0 born=6 died=0 flags=0
+vitals 1 born=3 died=0 flags=0
+vitals 4 born=1 died=0 flags=0
+ret castmu 1
+rng rn2(5)=3 @distfleeck monmove.c:539
+rng rn2(5)=1 @distfleeck monmove.c:539
+mon 68 movement=0
+call mattacku 68
+rng rnd(20)=12 @mattacku mhitu.c:810
+rng d(2,4)=5 @hitmu mhitu.c:1191
+msg The fire ant bites!
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=2 @mhitm_knockback uhitm.c:5286
+rng rnd(21)=8 @mattacku mhitu.c:810
+rng d(2,4)=2 @hitmu mhitu.c:1191
+msg The fire ant bites again!
+rng rn2(10)=5 @mhitm_mgc_atk_negated uhitm.c:87
+msg You're on fire!
+rng rn2(20)=1 @mhitm_ad_fire uhitm.c:2595
+rng rn2(5)=3 @destroy_items zap.c:6049
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=4 @mhitm_knockback uhitm.c:5286
+hero hp=1867
+ret mattacku 0
+rng rn2(5)=4 @distfleeck monmove.c:539
+mon 63 movement=0
+call mattacku 63
+rng rnd(20)=6 @mattacku mhitu.c:810
+rng d(1,4)=4 @hitmu mhitu.c:1191
+msg The giant ant bites!
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=0 @mhitm_knockback uhitm.c:5286
+hero hp=1863
+ret mattacku 0
+rng rn2(12)=8 @mcalcmove mon.c:1164
+rng rn2(12)=5 @mcalcmove mon.c:1164
+rng rn2(12)=0 @mcalcmove mon.c:1164
+rng rn2(12)=3 @mcalcmove mon.c:1164
+rng rn2(12)=10 @mcalcmove mon.c:1164
+rng rn2(12)=10 @mcalcmove mon.c:1164
+rng rn2(12)=4 @mcalcmove mon.c:1164
+rng rn2(12)=8 @mcalcmove mon.c:1164
+rng rn2(12)=3 @mcalcmove mon.c:1164
+rng rn2(12)=11 @mcalcmove mon.c:1164
+rng rn2(12)=5 @mcalcmove mon.c:1164
+rng rn2(12)=7 @mcalcmove mon.c:1164
+rng rn2(70)=60 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=3 @regen_hp allmain.c:684
+rng rn2(76)=27 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(5)=3 @distfleeck monmove.c:539
+rng rn2(5)=0 @distfleeck monmove.c:539
+rng rn2(5)=0 @distfleeck monmove.c:539
+rng rn2(5)=4 @distfleeck monmove.c:539
+rng rn2(5)=2 @distfleeck monmove.c:539
+rng rn2(5)=4 @distfleeck monmove.c:539
+rng rn2(5)=4 @distfleeck monmove.c:539
+mon 78 x=8 mux=8 muy=5 mtrack=[[7,3],[0,0],[0,0],[0,0]]
+mon 76 x=10 mux=8 muy=5 mtrack=[[9,3],[0,0],[0,0],[0,0]]
+mon 75 x=9 y=3 mux=8 muy=5 movement=12 mtrack=[[10,4],[0,0],[0,0],[0,0]]
+mon 74 movement=12
+mon 73 movement=12
+mon 71 movement=12
+mon 69 movement=24
+mon 68 movement=12
+mon 66 movement=24
+mon 65 movement=12
+mon 63 movement=24
+mon 55 movement=12 mspec_used=1
+hero hp=1864 moves=9 track={"cnt":8,"pnt":8,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+call mattacku 74
+rng rnd(20)=15 @mattacku mhitu.c:810
+rng d(1,4)=2 @hitmu mhitu.c:1191
+msg The giant ant bites!
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=4 @mhitm_knockback uhitm.c:5286
+hero hp=1862
+ret mattacku 0
+rng rn2(5)=0 @distfleeck monmove.c:539
+mon 73 movement=0
+call mattacku 73
+rng rnd(20)=7 @mattacku mhitu.c:810
+rng d(1,4)=1 @hitmu mhitu.c:1191
+msg The giant ant bites!
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=2 @mhitm_knockback uhitm.c:5286
+hero hp=1861
+ret mattacku 0
+rng rn2(5)=1 @distfleeck monmove.c:539
+mon 71 movement=0
+call mattacku 71
+rng rnd(20)=20 @mattacku mhitu.c:810
+msg The killer bee misses!
+ret mattacku 0
+rng rn2(5)=4 @distfleeck monmove.c:539
+mon 69 movement=12
+call mattacku 69
+rng rnd(20)=1 @mattacku mhitu.c:810
+rng d(1,3)=3 @hitmu mhitu.c:1191
+rng rn2(10)=8 @mhitm_mgc_atk_negated uhitm.c:87
+msg The killer bee stings!
+rng rn2(8)=0 @mhitm_ad_drst uhitm.c:3170
+msg The killer bee's sting was poisoned!
+rng rn2(30)=26 @poisoned attrib.c:362
+rng rn2(10)=0 @poisoned attrib.c:388
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=5 @mhitm_knockback uhitm.c:5286
+hero hp=1852
+ret mattacku 0
+rng rn2(5)=0 @distfleeck monmove.c:539
+mon 68 movement=0
+call mattacku 68
+rng rnd(20)=2 @mattacku mhitu.c:810
+rng d(2,4)=5 @hitmu mhitu.c:1191
+msg The fire ant bites!
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=1 @mhitm_knockback uhitm.c:5286
+rng rnd(21)=12 @mattacku mhitu.c:810
+rng d(2,4)=5 @hitmu mhitu.c:1191
+msg The fire ant bites again!
+rng rn2(10)=6 @mhitm_mgc_atk_negated uhitm.c:87
+msg You're on fire!
+rng rn2(20)=13 @mhitm_ad_fire uhitm.c:2595
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=4 @mhitm_knockback uhitm.c:5286
+hero hp=1842
+ret mattacku 0
+rng rn2(5)=3 @distfleeck monmove.c:539
+mon 66 movement=12
+call mattacku 66
+rng rnd(20)=1 @mattacku mhitu.c:810
+rng d(1,4)=1 @hitmu mhitu.c:1191
+msg The giant ant bites!
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=5 @mhitm_knockback uhitm.c:5286
+hero hp=1841
+ret mattacku 0
+rng rn2(5)=2 @distfleeck monmove.c:539
+mon 65 movement=0
+call mattacku 65
+rng rnd(20)=7 @mattacku mhitu.c:810
+rng d(1,4)=4 @hitmu mhitu.c:1191
+msg The giant ant bites!
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=5 @mhitm_knockback uhitm.c:5286
+hero hp=1837
+ret mattacku 0
+rng rn2(5)=0 @distfleeck monmove.c:539
+mon 63 movement=12
+call mattacku 63
+rng rnd(20)=8 @mattacku mhitu.c:810
+rng d(1,4)=3 @hitmu mhitu.c:1191
+msg The giant ant bites!
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=5 @mhitm_knockback uhitm.c:5286
+hero hp=1834
+ret mattacku 0
+rng rn2(5)=0 @distfleeck monmove.c:539
+rng rn2(12)=11 @m_move monmove.c:1966
+rng rn2(20)=1 @m_move monmove.c:1966
+rng rn2(5)=2 @distfleeck monmove.c:539
+mon 55 y=4 movement=0 mtrack=[[10,5],[11,6],[12,6],[11,5]]
+call mattacku 55
+call buzzmu 55 aatyp=255 adtyp=240 damn=2 damd=8
+ret buzzmu 0
+call buzzmu 55 aatyp=255 adtyp=240 damn=2 damd=8
+ret buzzmu 0
+ret mattacku 0
+rng rn2(5)=0 @distfleeck monmove.c:539
+rng rn2(5)=0 @distfleeck monmove.c:539
+mon 75 movement=0
+call mattacku 75
+ret mattacku 0
+rng rn2(5)=1 @distfleeck monmove.c:539
+mon 74 movement=0
+call mattacku 74
+rng rnd(20)=9 @mattacku mhitu.c:810
+rng d(1,4)=3 @hitmu mhitu.c:1191
+msg The giant ant bites!
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=2 @mhitm_knockback uhitm.c:5286
+hero hp=1831
+ret mattacku 0
+rng rn2(5)=3 @distfleeck monmove.c:539
+mon 69 movement=0
+call mattacku 69
+rng rnd(20)=11 @mattacku mhitu.c:810
+rng d(1,3)=3 @hitmu mhitu.c:1191
+rng rn2(10)=9 @mhitm_mgc_atk_negated uhitm.c:87
+msg The killer bee stings!
+rng rn2(8)=2 @mhitm_ad_drst uhitm.c:3170
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=3 @mhitm_knockback uhitm.c:5286
+hero hp=1828
+ret mattacku 0
+rng rn2(5)=0 @distfleeck monmove.c:539
+mon 66 movement=0
+call mattacku 66
+rng rnd(20)=16 @mattacku mhitu.c:810
+rng d(1,4)=3 @hitmu mhitu.c:1191
+msg The giant ant bites!
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=1 @mhitm_knockback uhitm.c:5286
+hero hp=1825
+ret mattacku 0
+rng rn2(5)=2 @distfleeck monmove.c:539
+mon 63 movement=0
+call mattacku 63
+rng rnd(20)=7 @mattacku mhitu.c:810
+rng d(1,4)=1 @hitmu mhitu.c:1191
+msg The giant ant bites!
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=0 @mhitm_knockback uhitm.c:5286
+hero hp=1824
+ret mattacku 0
+rng rn2(12)=4 @mcalcmove mon.c:1164
+rng rn2(12)=0 @mcalcmove mon.c:1164
+rng rn2(12)=9 @mcalcmove mon.c:1164
+rng rn2(12)=9 @mcalcmove mon.c:1164
+rng rn2(12)=1 @mcalcmove mon.c:1164
+rng rn2(12)=6 @mcalcmove mon.c:1164
+rng rn2(12)=10 @mcalcmove mon.c:1164
+rng rn2(12)=9 @mcalcmove mon.c:1164
+rng rn2(12)=4 @mcalcmove mon.c:1164
+rng rn2(12)=5 @mcalcmove mon.c:1164
+rng rn2(12)=3 @mcalcmove mon.c:1164
+rng rn2(12)=0 @mcalcmove mon.c:1164
+rng rn2(70)=19 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=49 @regen_hp allmain.c:684
+rng rn2(19)=18 @exercise attrib.c:509
+rng rn2(76)=49 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(5)=4 @distfleeck monmove.c:539
+rng rn2(5)=0 @distfleeck monmove.c:539
+rng rn2(5)=2 @distfleeck monmove.c:539
+rng rn2(5)=2 @distfleeck monmove.c:539
+rng rn2(5)=4 @distfleeck monmove.c:539
+rng rn2(5)=3 @distfleeck monmove.c:539
+rng rn2(5)=0 @distfleeck monmove.c:539
+mon 78 x=7 movement=12 mtrack=[[8,3],[7,3],[0,0],[0,0]]
+mon 76 x=11 y=4 mtrack=[[10,3],[9,3],[0,0],[0,0]]
+mon 75 x=8 mtrack=[[9,3],[10,4],[0,0],[0,0]]
+mon 73 movement=24
+mon 71 movement=12
+mon 69 movement=12
+mon 68 movement=12
+mon 66 movement=24
+mon 65 movement=24
+mon 63 movement=24
+mon 55 movement=24 mspec_used=0
+hero moves=10 track={"cnt":9,"pnt":9,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+call mattacku 74
+rng rnd(20)=6 @mattacku mhitu.c:810
+rng d(1,4)=1 @hitmu mhitu.c:1191
+msg The giant ant bites!
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=1 @mhitm_knockback uhitm.c:5286
+hero hp=1823
+ret mattacku 0
+rng rn2(5)=2 @distfleeck monmove.c:539
+mon 73 movement=12
+call mattacku 73
+rng rnd(20)=3 @mattacku mhitu.c:810
+rng d(1,4)=3 @hitmu mhitu.c:1191
+msg The giant ant bites!
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=3 @mhitm_knockback uhitm.c:5286
+hero hp=1820
+ret mattacku 0
+rng rn2(5)=3 @distfleeck monmove.c:539
+mon 71 movement=0
+call mattacku 71
+rng rnd(20)=17 @mattacku mhitu.c:810
+msg The killer bee just misses!
+ret mattacku 0
+rng rn2(5)=2 @distfleeck monmove.c:539
+mon 69 movement=0
+call mattacku 69
+rng rnd(20)=7 @mattacku mhitu.c:810
+rng d(1,3)=2 @hitmu mhitu.c:1191
+rng rn2(10)=6 @mhitm_mgc_atk_negated uhitm.c:87
+msg The killer bee stings!
+rng rn2(8)=2 @mhitm_ad_drst uhitm.c:3170
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=2 @mhitm_knockback uhitm.c:5286
+hero hp=1818
+ret mattacku 0
+rng rn2(5)=0 @distfleeck monmove.c:539
+mon 68 movement=0
+call mattacku 68
+rng rnd(20)=17 @mattacku mhitu.c:810
+rng d(2,4)=2 @hitmu mhitu.c:1191
+msg The fire ant bites!
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=5 @mhitm_knockback uhitm.c:5286
+rng rnd(21)=12 @mattacku mhitu.c:810
+rng d(2,4)=6 @hitmu mhitu.c:1191
+msg The fire ant bites again!
+rng rn2(10)=5 @mhitm_mgc_atk_negated uhitm.c:87
+msg You're on fire!
+rng rn2(20)=9 @mhitm_ad_fire uhitm.c:2595
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=0 @mhitm_knockback uhitm.c:5286
+hero hp=1810
+ret mattacku 0
+rng rn2(5)=1 @distfleeck monmove.c:539
+mon 66 movement=12
+call mattacku 66
+rng rnd(20)=11 @mattacku mhitu.c:810
+rng d(1,4)=2 @hitmu mhitu.c:1191
+msg The giant ant bites!
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=2 @mhitm_knockback uhitm.c:5286
+hero hp=1808
+ret mattacku 0
+rng rn2(5)=3 @distfleeck monmove.c:539
+mon 65 movement=12
+call mattacku 65
+rng rnd(20)=14 @mattacku mhitu.c:810
+rng d(1,4)=3 @hitmu mhitu.c:1191
+msg The giant ant bites!
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=3 @mhitm_knockback uhitm.c:5286
+hero hp=1805
+ret mattacku 0
+rng rn2(5)=0 @distfleeck monmove.c:539
+mon 63 movement=12
+call mattacku 63
+rng rnd(20)=6 @mattacku mhitu.c:810
+rng d(1,4)=4 @hitmu mhitu.c:1191
+msg The giant ant bites!
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=0 @mhitm_knockback uhitm.c:5286
+hero hp=1801
+ret mattacku 0
+rng rn2(5)=0 @distfleeck monmove.c:539
+mon 55 movement=12
+call castmu 55 aatyp=255 adtyp=240 damn=2 damd=8 thinks_it_foundyou=0 foundyou=0
+rng rn2(24)=23 @choose_monster_spell mcastu.c:111
+rng rn2(13)=3 @choose_monster_spell mcastu.c:112
 rng rn2(13)=10 @choose_monster_spell mcastu.c:113
 ret castmu 0
 call castmu 55 aatyp=255 adtyp=240 damn=2 damd=8 thinks_it_foundyou=0 foundyou=0
-rng rn2(24)=0 @choose_monster_spell mcastu.c:111
-ret castmu 0
-rng rn2(28)=3 @m_move monmove.c:1963
-rng rn2(24)=20 @m_move monmove.c:1963
-rng rn2(32)=25 @m_move monmove.c:1963
-rng rn2(5)=1 @distfleeck monmove.c:538
-mon 55 x=12 y=7 mtrack=[[11,6],[12,6],[11,5],[12,5]]
-call mattacku 55
-call buzzmu 55 aatyp=255 adtyp=240 damn=2 damd=8
-ret buzzmu 0
-call buzzmu 55 aatyp=255 adtyp=240 damn=2 damd=8
-ret buzzmu 0
-ret mattacku 0
-rng rn2(5)=2 @distfleeck monmove.c:538
-mon 55 movement=0
-call castmu 55 aatyp=255 adtyp=240 damn=2 damd=8 thinks_it_foundyou=0 foundyou=0
-rng rn2(24)=2 @choose_monster_spell mcastu.c:111
-ret castmu 0
-call castmu 55 aatyp=255 adtyp=240 damn=2 damd=8 thinks_it_foundyou=0 foundyou=0
-rng rn2(24)=16 @choose_monster_spell mcastu.c:111
-rng rn2(13)=1 @choose_monster_spell mcastu.c:112
+rng rn2(24)=23 @choose_monster_spell mcastu.c:111
+rng rn2(13)=8 @choose_monster_spell mcastu.c:112
 rng rn2(13)=2 @choose_monster_spell mcastu.c:113
 ret castmu 0
-rng rn2(20)=17 @m_move monmove.c:1963
-rng rn2(16)=5 @m_move monmove.c:1963
-rng rn2(5)=3 @distfleeck monmove.c:538
-mon 55 x=11 mtrack=[[12,7],[11,6],[12,6],[11,5]]
+rng rn2(20)=13 @m_move monmove.c:1966
+rng rn2(8)=6 @m_move monmove.c:1966
+rng rn2(5)=1 @distfleeck monmove.c:539
+mon 55 x=11 y=3 mtrack=[[10,4],[10,5],[11,6],[12,6]]
 call mattacku 55
 call buzzmu 55 aatyp=255 adtyp=240 damn=2 damd=8
 ret buzzmu 0
 call buzzmu 55 aatyp=255 adtyp=240 damn=2 damd=8
 ret buzzmu 0
 ret mattacku 0
-rng rn2(12)=9 @mcalcmove mon.c:1164
-rng rn2(70)=3 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=73 @moveloop_core allmain.c:360
+rng rn2(5)=3 @distfleeck monmove.c:539
+rng rn2(5)=2 @distfleeck monmove.c:539
+rng rn2(5)=3 @distfleeck monmove.c:539
+mon 78 x=6 y=4 movement=0 mtrack=[[7,3],[8,3],[7,3],[0,0]]
+mon 73 movement=0
+call mattacku 73
+rng rnd(20)=11 @mattacku mhitu.c:810
+rng d(1,4)=3 @hitmu mhitu.c:1191
+msg The giant ant bites!
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=4 @mhitm_knockback uhitm.c:5286
+hero hp=1798
+ret mattacku 0
+rng rn2(5)=4 @distfleeck monmove.c:539
+mon 66 movement=0
+call mattacku 66
+rng rnd(20)=13 @mattacku mhitu.c:810
+rng d(1,4)=4 @hitmu mhitu.c:1191
+msg The giant ant bites!
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=5 @mhitm_knockback uhitm.c:5286
+hero hp=1794
+ret mattacku 0
+rng rn2(5)=3 @distfleeck monmove.c:539
+mon 65 movement=0
+call mattacku 65
+rng rnd(20)=12 @mattacku mhitu.c:810
+rng d(1,4)=2 @hitmu mhitu.c:1191
+msg The giant ant bites!
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=4 @mhitm_knockback uhitm.c:5286
+hero hp=1792
+ret mattacku 0
+rng rn2(5)=2 @distfleeck monmove.c:539
+mon 63 movement=0
+call mattacku 63
+rng rnd(20)=1 @mattacku mhitu.c:810
+rng d(1,4)=2 @hitmu mhitu.c:1191
+msg The giant ant bites!
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=3 @mhitm_knockback uhitm.c:5286
+hero hp=1790
+ret mattacku 0
+rng rn2(5)=4 @distfleeck monmove.c:539
+mon 55 movement=0
+call castmu 55 aatyp=255 adtyp=240 damn=2 damd=8 thinks_it_foundyou=0 foundyou=0
+rng rn2(24)=5 @choose_monster_spell mcastu.c:111
+ret castmu 0
+call castmu 55 aatyp=255 adtyp=240 damn=2 damd=8 thinks_it_foundyou=0 foundyou=0
+rng rn2(24)=4 @choose_monster_spell mcastu.c:111
+ret castmu 0
+rng rn2(16)=2 @m_move monmove.c:1966
+rng rn2(5)=1 @distfleeck monmove.c:539
+mon 55 x=12 mtrack=[[11,3],[10,4],[10,5],[11,6]]
+call mattacku 55
+call buzzmu 55 aatyp=255 adtyp=240 damn=2 damd=8
+ret buzzmu 0
+call buzzmu 55 aatyp=255 adtyp=240 damn=2 damd=8
+ret buzzmu 0
+ret mattacku 0
+rng rn2(12)=8 @mcalcmove mon.c:1164
+rng rn2(12)=10 @mcalcmove mon.c:1164
+rng rn2(12)=1 @mcalcmove mon.c:1164
+rng rn2(12)=3 @mcalcmove mon.c:1164
+rng rn2(12)=10 @mcalcmove mon.c:1164
+rng rn2(12)=8 @mcalcmove mon.c:1164
+rng rn2(12)=0 @mcalcmove mon.c:1164
+rng rn2(12)=3 @mcalcmove mon.c:1164
+rng rn2(12)=10 @mcalcmove mon.c:1164
+rng rn2(12)=8 @mcalcmove mon.c:1164
+rng rn2(12)=1 @mcalcmove mon.c:1164
+rng rn2(12)=5 @mcalcmove mon.c:1164
+rng rn2(70)=36 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=98 @regen_hp allmain.c:684
+rng rn2(76)=20 @moveloop_core allmain.c:376
 cmd key m
 cmd key s
-rng rn2(5)=4 @distfleeck monmove.c:538
-hero moves=6 track={"cnt":5,"pnt":5,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5]]}
+rng rn2(5)=2 @distfleeck monmove.c:539
+rng rn2(12)=9 @m_move monmove.c:1966
+rng rn2(5)=1 @distfleeck monmove.c:539
+rng rn2(5)=0 @distfleeck monmove.c:539
+rng rn2(8)=0 @m_move monmove.c:1966
+rng rn2(5)=0 @distfleeck monmove.c:539
+rng rn2(5)=2 @distfleeck monmove.c:539
+mon 78 y=5 mtrack=[[6,4],[7,3],[8,3],[7,3]]
+mon 75 x=7 movement=12 mtrack=[[8,3],[9,3],[10,4],[0,0]]
+mon 74 movement=12
+mon 73 movement=12
+mon 71 movement=12
+mon 69 movement=24
+mon 68 movement=24
+mon 66 movement=12
+mon 65 movement=12
+mon 63 movement=24
+mon 55 movement=12
+hero moves=11 track={"cnt":10,"pnt":10,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+call mattacku 74
+rng rnd(20)=14 @mattacku mhitu.c:810
+rng d(1,4)=1 @hitmu mhitu.c:1191
+msg The giant ant bites!
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=2 @mhitm_knockback uhitm.c:5286
+hero hp=1789
+ret mattacku 0
+rng rn2(5)=2 @distfleeck monmove.c:539
+mon 73 movement=0
+call mattacku 73
+rng rnd(20)=2 @mattacku mhitu.c:810
+rng d(1,4)=1 @hitmu mhitu.c:1191
+msg The giant ant bites!
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=1 @mhitm_knockback uhitm.c:5286
+hero hp=1788
+ret mattacku 0
+rng rn2(5)=4 @distfleeck monmove.c:539
+mon 71 movement=0
+call mattacku 71
+rng rnd(20)=5 @mattacku mhitu.c:810
+rng d(1,3)=2 @hitmu mhitu.c:1191
+rng rn2(10)=2 @mhitm_mgc_atk_negated uhitm.c:87
+msg The killer bee stings!
+rng rn2(8)=1 @mhitm_ad_drst uhitm.c:3170
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=1 @mhitm_knockback uhitm.c:5286
+hero hp=1786
+ret mattacku 0
+rng rn2(5)=4 @distfleeck monmove.c:539
+mon 69 movement=12
+call mattacku 69
+rng rnd(20)=15 @mattacku mhitu.c:810
+rng d(1,3)=2 @hitmu mhitu.c:1191
+rng rn2(10)=2 @mhitm_mgc_atk_negated uhitm.c:87
+msg The killer bee stings!
+rng rn2(8)=6 @mhitm_ad_drst uhitm.c:3170
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=3 @mhitm_knockback uhitm.c:5286
+hero hp=1784
+ret mattacku 0
+rng rn2(5)=4 @distfleeck monmove.c:539
+mon 68 movement=12
+call mattacku 68
+rng rnd(20)=5 @mattacku mhitu.c:810
+rng d(2,4)=8 @hitmu mhitu.c:1191
+msg The fire ant bites!
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=0 @mhitm_knockback uhitm.c:5286
+rng rnd(21)=7 @mattacku mhitu.c:810
+rng d(2,4)=6 @hitmu mhitu.c:1191
+msg The fire ant bites again!
+rng rn2(10)=0 @mhitm_mgc_atk_negated uhitm.c:87
+msg You're on fire!
+rng rn2(20)=12 @mhitm_ad_fire uhitm.c:2595
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=0 @mhitm_knockback uhitm.c:5286
+hero hp=1770
+ret mattacku 0
+rng rn2(5)=2 @distfleeck monmove.c:539
+mon 66 movement=0
+call mattacku 66
+rng rnd(20)=19 @mattacku mhitu.c:810
+msg The giant ant misses!
+ret mattacku 0
+rng rn2(5)=4 @distfleeck monmove.c:539
+mon 65 movement=0
+call mattacku 65
+rng rnd(20)=11 @mattacku mhitu.c:810
+rng d(1,4)=4 @hitmu mhitu.c:1191
+msg The giant ant bites!
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=2 @mhitm_knockback uhitm.c:5286
+hero hp=1766
+ret mattacku 0
+rng rn2(5)=0 @distfleeck monmove.c:539
+mon 63 movement=12
+call mattacku 63
+rng rnd(20)=1 @mattacku mhitu.c:810
+rng d(1,4)=3 @hitmu mhitu.c:1191
+msg The giant ant bites!
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=5 @mhitm_knockback uhitm.c:5286
+hero hp=1763
+ret mattacku 0
+rng rn2(5)=0 @distfleeck monmove.c:539
+mon 55 movement=0
 call castmu 55 aatyp=255 adtyp=240 damn=2 damd=8 thinks_it_foundyou=0 foundyou=0
 rng rn2(24)=21 @choose_monster_spell mcastu.c:111
 rng rn2(13)=9 @choose_monster_spell mcastu.c:112
 rng rn2(13)=12 @choose_monster_spell mcastu.c:113
 ret castmu 0
 call castmu 55 aatyp=255 adtyp=240 damn=2 damd=8 thinks_it_foundyou=0 foundyou=0
-rng rn2(24)=4 @choose_monster_spell mcastu.c:111
-ret castmu 0
-rng rn2(16)=10 @m_move monmove.c:1963
-rng rn2(12)=7 @m_move monmove.c:1963
-rng rn2(20)=7 @m_move monmove.c:1963
-rng rn2(5)=2 @distfleeck monmove.c:538
-mon 55 x=10 mtrack=[[11,7],[12,7],[11,6],[12,6]]
-call mattacku 55
-call buzzmu 55 aatyp=255 adtyp=240 damn=2 damd=8
-ret buzzmu 0
-call buzzmu 55 aatyp=255 adtyp=240 damn=2 damd=8
-ret buzzmu 0
-ret mattacku 0
-rng rn2(12)=9 @mcalcmove mon.c:1164
-rng rn2(70)=59 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=45 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(5)=1 @distfleeck monmove.c:538
-msg The priest of Odin wields a mace!
-rng rn2(12)=4 @mcalcmove mon.c:1164
-rng rn2(70)=69 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=5 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(5)=4 @distfleeck monmove.c:538
-mon 55 mw=56 minvent=[{"o_id":61,"otyp":438,"quan":25,"spe":0,"corpsenm":-1,"owt":1,"known":1,"age":1},{"o_id":60,"otyp":150,"quan":1,"spe":0,"corpsenm":-1,"owt":30,"dknown":1,"age":1,"owornmask":8},{"o_id":58,"otyp":143,"quan":1,"spe":0,"corpsenm":-1,"owt":15,"dknown":1,"age":1,"owornmask":2},{"o_id":56,"otyp":73,"quan":1,"spe":1,"corpsenm":-1,"owt":30,"dknown":1,"age":1,"owornmask":256}]
-hero moves=8 track={"cnt":7,"pnt":7,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
-call castmu 55 aatyp=255 adtyp=240 damn=2 damd=8 thinks_it_foundyou=0 foundyou=0
-rng rn2(24)=14 @choose_monster_spell mcastu.c:111
+rng rn2(24)=17 @choose_monster_spell mcastu.c:111
 rng rn2(13)=1 @choose_monster_spell mcastu.c:112
 rng rn2(13)=3 @choose_monster_spell mcastu.c:113
 ret castmu 0
-call castmu 55 aatyp=255 adtyp=240 damn=2 damd=8 thinks_it_foundyou=0 foundyou=0
-rng rn2(24)=23 @choose_monster_spell mcastu.c:111
-rng rn2(13)=9 @choose_monster_spell mcastu.c:112
-rng rn2(13)=7 @choose_monster_spell mcastu.c:113
-ret castmu 0
-rng rn2(12)=6 @m_move monmove.c:1963
-rng rn2(20)=19 @m_move monmove.c:1963
-rng rn2(5)=4 @distfleeck monmove.c:538
-mon 55 y=6 mtrack=[[10,7],[11,7],[12,7],[11,6]]
+rng rn2(16)=15 @m_move monmove.c:1966
+rng rn2(5)=4 @distfleeck monmove.c:539
+mon 55 y=4 mtrack=[[12,3],[11,3],[10,4],[10,5]]
 call mattacku 55
 call buzzmu 55 aatyp=255 adtyp=240 damn=2 damd=8
 ret buzzmu 0
 call buzzmu 55 aatyp=255 adtyp=240 damn=2 damd=8
 ret buzzmu 0
 ret mattacku 0
-rng rn2(12)=10 @mcalcmove mon.c:1164
-rng rn2(70)=4 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=47 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(5)=4 @distfleeck monmove.c:538
-hero moves=9 track={"cnt":8,"pnt":8,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
-call castmu 55 aatyp=255 adtyp=240 damn=2 damd=8 thinks_it_foundyou=0 foundyou=0
-rng rn2(24)=11 @choose_monster_spell mcastu.c:111
-ret castmu 0
-call castmu 55 aatyp=255 adtyp=240 damn=2 damd=8 thinks_it_foundyou=0 foundyou=0
-rng rn2(24)=0 @choose_monster_spell mcastu.c:111
-ret castmu 0
-rng rn2(32)=1 @m_move monmove.c:1963
-rng rn2(20)=10 @m_move monmove.c:1963
-rng rn2(28)=6 @m_move monmove.c:1963
-rng rn2(5)=0 @distfleeck monmove.c:538
-mon 55 x=11 y=5 mtrack=[[10,6],[10,7],[11,7],[12,7]]
-call mattacku 55
-call buzzmu 55 aatyp=255 adtyp=240 damn=2 damd=8
-ret buzzmu 0
-call buzzmu 55 aatyp=255 adtyp=240 damn=2 damd=8
-ret buzzmu 0
-ret mattacku 0
-rng rn2(12)=4 @mcalcmove mon.c:1164
-rng rn2(70)=57 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(19)=3 @exercise attrib.c:509
-rng rn2(76)=47 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(5)=0 @distfleeck monmove.c:538
-hero moves=10 track={"cnt":9,"pnt":9,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
-call castmu 55 aatyp=255 adtyp=240 damn=2 damd=8 thinks_it_foundyou=0 foundyou=0
-rng rn2(24)=20 @choose_monster_spell mcastu.c:111
-rng rn2(13)=2 @choose_monster_spell mcastu.c:112
-rng rn2(13)=12 @choose_monster_spell mcastu.c:113
-ret castmu 0
-call castmu 55 aatyp=255 adtyp=240 damn=2 damd=8 thinks_it_foundyou=0 foundyou=0
-rng rn2(24)=7 @choose_monster_spell mcastu.c:111
-ret castmu 0
-rng rn2(32)=16 @m_move monmove.c:1963
-rng rn2(5)=1 @distfleeck monmove.c:538
-mon 55 x=12 y=6 mtrack=[[11,5],[10,6],[10,7],[11,7]]
-call mattacku 55
-call buzzmu 55 aatyp=255 adtyp=240 damn=2 damd=8
-ret buzzmu 0
-call buzzmu 55 aatyp=255 adtyp=240 damn=2 damd=8
-ret buzzmu 0
-ret mattacku 0
-rng rn2(12)=1 @mcalcmove mon.c:1164
-rng rn2(70)=7 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=55 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(5)=3 @distfleeck monmove.c:538
-mon 55 movement=12
-hero moves=11 track={"cnt":10,"pnt":10,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
-call castmu 55 aatyp=255 adtyp=240 damn=2 damd=8 thinks_it_foundyou=0 foundyou=0
-rng rn2(24)=23 @choose_monster_spell mcastu.c:111
-rng rn2(13)=6 @choose_monster_spell mcastu.c:112
-rng rn2(13)=8 @choose_monster_spell mcastu.c:113
-rng rn2(240)=65 @castmu mcastu.c:208
-msg The priest of Odin casts a spell!
-rng rn2(9)=6 @mkclass_aligned makemon.c:1934
-rng rn2(9)=3 @mkclass_aligned makemon.c:1934
-rng rn2(2)=1 @mkclass_aligned makemon.c:1946
-rng rnd(4)=2 @mkclass_aligned makemon.c:1969
-rng rnd(12)=10 @mcast_insects mcastu.c:658
-rng rn2(8)=6 @collect_coords teleport.c:700
-rng rn2(7)=5 @collect_coords teleport.c:700
-rng rn2(6)=0 @collect_coords teleport.c:700
-rng rn2(5)=4 @collect_coords teleport.c:700
-rng rn2(4)=0 @collect_coords teleport.c:700
-rng rn2(3)=0 @collect_coords teleport.c:700
-rng rn2(2)=0 @collect_coords teleport.c:700
-rng rn2(16)=9 @collect_coords teleport.c:700
-rng rn2(15)=10 @collect_coords teleport.c:700
-rng rn2(14)=1 @collect_coords teleport.c:700
-rng rn2(13)=6 @collect_coords teleport.c:700
-rng rn2(12)=2 @collect_coords teleport.c:700
-rng rn2(11)=4 @collect_coords teleport.c:700
-rng rn2(10)=1 @collect_coords teleport.c:700
-rng rn2(9)=0 @collect_coords teleport.c:700
-rng rn2(8)=6 @collect_coords teleport.c:700
-rng rn2(7)=6 @collect_coords teleport.c:700
-rng rn2(6)=1 @collect_coords teleport.c:700
-rng rn2(5)=0 @collect_coords teleport.c:700
-rng rn2(4)=2 @collect_coords teleport.c:700
-rng rn2(3)=1 @collect_coords teleport.c:700
-rng rn2(2)=1 @collect_coords teleport.c:700
-rng rn2(24)=21 @collect_coords teleport.c:700
-rng rn2(23)=18 @collect_coords teleport.c:700
-rng rn2(22)=15 @collect_coords teleport.c:700
-rng rn2(21)=10 @collect_coords teleport.c:700
-rng rn2(20)=18 @collect_coords teleport.c:700
-rng rn2(19)=14 @collect_coords teleport.c:700
-rng rn2(18)=3 @collect_coords teleport.c:700
-rng rn2(17)=3 @collect_coords teleport.c:700
-rng rn2(16)=11 @collect_coords teleport.c:700
-rng rn2(15)=0 @collect_coords teleport.c:700
-rng rn2(14)=13 @collect_coords teleport.c:700
-rng rn2(13)=11 @collect_coords teleport.c:700
-rng rn2(12)=6 @collect_coords teleport.c:700
-rng rn2(11)=8 @collect_coords teleport.c:700
-rng rn2(10)=4 @collect_coords teleport.c:700
-rng rn2(9)=5 @collect_coords teleport.c:700
-rng rn2(8)=7 @collect_coords teleport.c:700
-rng rn2(7)=4 @collect_coords teleport.c:700
-rng rn2(6)=3 @collect_coords teleport.c:700
-rng rn2(5)=2 @collect_coords teleport.c:700
-rng rn2(4)=1 @collect_coords teleport.c:700
-rng rn2(3)=0 @collect_coords teleport.c:700
-rng rn2(2)=0 @collect_coords teleport.c:700
-rng rn2(9)=1 @mkclass_aligned makemon.c:1934
-rng rn2(9)=5 @mkclass_aligned makemon.c:1934
-rng rn2(2)=0 @mkclass_aligned makemon.c:1946
-rng rn2(9)=0 @mkclass_aligned makemon.c:1934
-rng rn2(9)=7 @mkclass_aligned makemon.c:1934
-rng rn2(9)=6 @mkclass_aligned makemon.c:1934
-rng rn2(2)=0 @mkclass_aligned makemon.c:1946
-rng rn2(9)=0 @mkclass_aligned makemon.c:1934
-rng rnd(15)=10 @mkclass_aligned makemon.c:1969
-rng rnd(2)=2 @next_ident mkobj.c:521
-rng d(4,8)=15 @newmonhp makemon.c:1042
-rng rn2(2)=0 @makemon makemon.c:1279
-rng rn2(50)=22 @m_initinv makemon.c:826
-rng rn2(100)=98 @m_initinv makemon.c:828
-rng rn2(100)=83 @makemon makemon.c:1447
-rng rn2(8)=6 @collect_coords teleport.c:700
-rng rn2(7)=1 @collect_coords teleport.c:700
-rng rn2(6)=4 @collect_coords teleport.c:700
-rng rn2(5)=1 @collect_coords teleport.c:700
-rng rn2(4)=2 @collect_coords teleport.c:700
-rng rn2(3)=1 @collect_coords teleport.c:700
-rng rn2(2)=0 @collect_coords teleport.c:700
-rng rn2(16)=0 @collect_coords teleport.c:700
-rng rn2(15)=4 @collect_coords teleport.c:700
-rng rn2(14)=7 @collect_coords teleport.c:700
-rng rn2(13)=10 @collect_coords teleport.c:700
-rng rn2(12)=6 @collect_coords teleport.c:700
-rng rn2(11)=3 @collect_coords teleport.c:700
-rng rn2(10)=5 @collect_coords teleport.c:700
-rng rn2(9)=3 @collect_coords teleport.c:700
-rng rn2(8)=4 @collect_coords teleport.c:700
-rng rn2(7)=1 @collect_coords teleport.c:700
-rng rn2(6)=2 @collect_coords teleport.c:700
-rng rn2(5)=0 @collect_coords teleport.c:700
-rng rn2(4)=2 @collect_coords teleport.c:700
-rng rn2(3)=2 @collect_coords teleport.c:700
-rng rn2(2)=1 @collect_coords teleport.c:700
-rng rn2(24)=2 @collect_coords teleport.c:700
-rng rn2(23)=13 @collect_coords teleport.c:700
-rng rn2(22)=9 @collect_coords teleport.c:700
-rng rn2(21)=3 @collect_coords teleport.c:700
-rng rn2(20)=2 @collect_coords teleport.c:700
-rng rn2(19)=18 @collect_coords teleport.c:700
-rng rn2(18)=0 @collect_coords teleport.c:700
-rng rn2(17)=0 @collect_coords teleport.c:700
-rng rn2(16)=11 @collect_coords teleport.c:700
-rng rn2(15)=3 @collect_coords teleport.c:700
-rng rn2(14)=4 @collect_coords teleport.c:700
-rng rn2(13)=7 @collect_coords teleport.c:700
-rng rn2(12)=6 @collect_coords teleport.c:700
-rng rn2(11)=5 @collect_coords teleport.c:700
-rng rn2(10)=9 @collect_coords teleport.c:700
-rng rn2(9)=6 @collect_coords teleport.c:700
-rng rn2(8)=1 @collect_coords teleport.c:700
-rng rn2(7)=3 @collect_coords teleport.c:700
-rng rn2(6)=1 @collect_coords teleport.c:700
-rng rn2(5)=1 @collect_coords teleport.c:700
-rng rn2(4)=2 @collect_coords teleport.c:700
-rng rn2(3)=0 @collect_coords teleport.c:700
-rng rn2(2)=1 @collect_coords teleport.c:700
-rng rn2(9)=5 @mkclass_aligned makemon.c:1934
-rng rn2(9)=7 @mkclass_aligned makemon.c:1934
-rng rn2(2)=1 @mkclass_aligned makemon.c:1946
-rng rnd(4)=4 @mkclass_aligned makemon.c:1969
-rng rnd(2)=1 @next_ident mkobj.c:521
-rng d(1,8)=7 @newmonhp makemon.c:1042
-rng rn2(2)=1 @makemon makemon.c:1279
-rng rn2(50)=15 @m_initinv makemon.c:826
-rng rn2(100)=48 @m_initinv makemon.c:828
-rng rn2(100)=49 @makemon makemon.c:1447
-rng rn2(8)=0 @collect_coords teleport.c:700
-rng rn2(7)=3 @collect_coords teleport.c:700
-rng rn2(6)=2 @collect_coords teleport.c:700
-rng rn2(5)=2 @collect_coords teleport.c:700
-rng rn2(4)=3 @collect_coords teleport.c:700
-rng rn2(3)=1 @collect_coords teleport.c:700
-rng rn2(2)=1 @collect_coords teleport.c:700
-rng rn2(16)=9 @collect_coords teleport.c:700
-rng rn2(15)=12 @collect_coords teleport.c:700
-rng rn2(14)=8 @collect_coords teleport.c:700
-rng rn2(13)=4 @collect_coords teleport.c:700
-rng rn2(12)=7 @collect_coords teleport.c:700
-rng rn2(11)=6 @collect_coords teleport.c:700
-rng rn2(10)=0 @collect_coords teleport.c:700
-rng rn2(9)=6 @collect_coords teleport.c:700
-rng rn2(8)=4 @collect_coords teleport.c:700
-rng rn2(7)=5 @collect_coords teleport.c:700
-rng rn2(6)=5 @collect_coords teleport.c:700
-rng rn2(5)=2 @collect_coords teleport.c:700
-rng rn2(4)=3 @collect_coords teleport.c:700
-rng rn2(3)=2 @collect_coords teleport.c:700
-rng rn2(2)=0 @collect_coords teleport.c:700
-rng rn2(24)=8 @collect_coords teleport.c:700
-rng rn2(23)=1 @collect_coords teleport.c:700
-rng rn2(22)=0 @collect_coords teleport.c:700
-rng rn2(21)=20 @collect_coords teleport.c:700
-rng rn2(20)=15 @collect_coords teleport.c:700
-rng rn2(19)=9 @collect_coords teleport.c:700
-rng rn2(18)=17 @collect_coords teleport.c:700
-rng rn2(17)=0 @collect_coords teleport.c:700
-rng rn2(16)=14 @collect_coords teleport.c:700
-rng rn2(15)=8 @collect_coords teleport.c:700
-rng rn2(14)=12 @collect_coords teleport.c:700
-rng rn2(13)=12 @collect_coords teleport.c:700
-rng rn2(12)=3 @collect_coords teleport.c:700
-rng rn2(11)=5 @collect_coords teleport.c:700
-rng rn2(10)=1 @collect_coords teleport.c:700
-rng rn2(9)=7 @collect_coords teleport.c:700
-rng rn2(8)=7 @collect_coords teleport.c:700
-rng rn2(7)=2 @collect_coords teleport.c:700
-rng rn2(6)=1 @collect_coords teleport.c:700
-rng rn2(5)=0 @collect_coords teleport.c:700
-rng rn2(4)=2 @collect_coords teleport.c:700
-rng rn2(3)=0 @collect_coords teleport.c:700
-rng rn2(2)=1 @collect_coords teleport.c:700
-rng rn2(9)=4 @mkclass_aligned makemon.c:1934
-rng rn2(9)=8 @mkclass_aligned makemon.c:1934
-rng rn2(2)=0 @mkclass_aligned makemon.c:1946
-rng rn2(9)=2 @mkclass_aligned makemon.c:1934
-rng rn2(9)=3 @mkclass_aligned makemon.c:1934
-rng rn2(9)=2 @mkclass_aligned makemon.c:1934
-rng rn2(2)=1 @mkclass_aligned makemon.c:1946
-rng rnd(12)=2 @mkclass_aligned makemon.c:1969
-rng rnd(2)=1 @next_ident mkobj.c:521
-rng d(1,8)=8 @newmonhp makemon.c:1042
-rng rn2(2)=1 @makemon makemon.c:1279
-rng rn2(50)=26 @m_initinv makemon.c:826
-rng rn2(100)=63 @m_initinv makemon.c:828
-rng rn2(100)=7 @makemon makemon.c:1447
-rng rn2(8)=3 @collect_coords teleport.c:700
-rng rn2(7)=6 @collect_coords teleport.c:700
-rng rn2(6)=1 @collect_coords teleport.c:700
-rng rn2(5)=2 @collect_coords teleport.c:700
-rng rn2(4)=0 @collect_coords teleport.c:700
-rng rn2(3)=0 @collect_coords teleport.c:700
-rng rn2(2)=0 @collect_coords teleport.c:700
-rng rn2(16)=10 @collect_coords teleport.c:700
-rng rn2(15)=11 @collect_coords teleport.c:700
-rng rn2(14)=0 @collect_coords teleport.c:700
-rng rn2(13)=12 @collect_coords teleport.c:700
-rng rn2(12)=2 @collect_coords teleport.c:700
-rng rn2(11)=1 @collect_coords teleport.c:700
-rng rn2(10)=4 @collect_coords teleport.c:700
-rng rn2(9)=7 @collect_coords teleport.c:700
-rng rn2(8)=4 @collect_coords teleport.c:700
-rng rn2(7)=6 @collect_coords teleport.c:700
-rng rn2(6)=4 @collect_coords teleport.c:700
-rng rn2(5)=3 @collect_coords teleport.c:700
-rng rn2(4)=3 @collect_coords teleport.c:700
-rng rn2(3)=0 @collect_coords teleport.c:700
-rng rn2(2)=0 @collect_coords teleport.c:700
-rng rn2(24)=1 @collect_coords teleport.c:700
-rng rn2(23)=5 @collect_coords teleport.c:700
-rng rn2(22)=3 @collect_coords teleport.c:700
-rng rn2(21)=18 @collect_coords teleport.c:700
-rng rn2(20)=12 @collect_coords teleport.c:700
-rng rn2(19)=7 @collect_coords teleport.c:700
-rng rn2(18)=9 @collect_coords teleport.c:700
-rng rn2(17)=16 @collect_coords teleport.c:700
-rng rn2(16)=4 @collect_coords teleport.c:700
-rng rn2(15)=3 @collect_coords teleport.c:700
-rng rn2(14)=4 @collect_coords teleport.c:700
-rng rn2(13)=0 @collect_coords teleport.c:700
-rng rn2(12)=8 @collect_coords teleport.c:700
-rng rn2(11)=7 @collect_coords teleport.c:700
-rng rn2(10)=6 @collect_coords teleport.c:700
-rng rn2(9)=0 @collect_coords teleport.c:700
-rng rn2(8)=1 @collect_coords teleport.c:700
-rng rn2(7)=0 @collect_coords teleport.c:700
-rng rn2(6)=2 @collect_coords teleport.c:700
-rng rn2(5)=4 @collect_coords teleport.c:700
-rng rn2(4)=3 @collect_coords teleport.c:700
-rng rn2(3)=1 @collect_coords teleport.c:700
-rng rn2(2)=0 @collect_coords teleport.c:700
-rng rn2(9)=3 @mkclass_aligned makemon.c:1934
-rng rn2(9)=4 @mkclass_aligned makemon.c:1934
-rng rn2(2)=0 @mkclass_aligned makemon.c:1946
-rng rn2(9)=2 @mkclass_aligned makemon.c:1934
-rng rn2(9)=7 @mkclass_aligned makemon.c:1934
-rng rn2(9)=2 @mkclass_aligned makemon.c:1934
-rng rn2(2)=1 @mkclass_aligned makemon.c:1946
-rng rnd(12)=1 @mkclass_aligned makemon.c:1969
-rng rnd(2)=1 @next_ident mkobj.c:521
-rng d(1,8)=8 @newmonhp makemon.c:1042
-rng rn2(2)=1 @makemon makemon.c:1279
-rng rn2(50)=44 @m_initinv makemon.c:826
-rng rn2(100)=84 @m_initinv makemon.c:828
-rng rn2(100)=12 @makemon makemon.c:1447
-rng rn2(8)=4 @collect_coords teleport.c:700
-rng rn2(7)=3 @collect_coords teleport.c:700
-rng rn2(6)=4 @collect_coords teleport.c:700
-rng rn2(5)=1 @collect_coords teleport.c:700
-rng rn2(4)=3 @collect_coords teleport.c:700
-rng rn2(3)=1 @collect_coords teleport.c:700
-rng rn2(2)=0 @collect_coords teleport.c:700
-rng rn2(16)=2 @collect_coords teleport.c:700
-rng rn2(15)=13 @collect_coords teleport.c:700
-rng rn2(14)=1 @collect_coords teleport.c:700
-rng rn2(13)=6 @collect_coords teleport.c:700
-rng rn2(12)=4 @collect_coords teleport.c:700
-rng rn2(11)=1 @collect_coords teleport.c:700
-rng rn2(10)=6 @collect_coords teleport.c:700
-rng rn2(9)=5 @collect_coords teleport.c:700
-rng rn2(8)=0 @collect_coords teleport.c:700
-rng rn2(7)=0 @collect_coords teleport.c:700
-rng rn2(6)=1 @collect_coords teleport.c:700
-rng rn2(5)=0 @collect_coords teleport.c:700
-rng rn2(4)=2 @collect_coords teleport.c:700
-rng rn2(3)=1 @collect_coords teleport.c:700
-rng rn2(2)=1 @collect_coords teleport.c:700
-rng rn2(24)=7 @collect_coords teleport.c:700
-rng rn2(23)=9 @collect_coords teleport.c:700
-rng rn2(22)=14 @collect_coords teleport.c:700
-rng rn2(21)=12 @collect_coords teleport.c:700
-rng rn2(20)=8 @collect_coords teleport.c:700
-rng rn2(19)=7 @collect_coords teleport.c:700
-rng rn2(18)=12 @collect_coords teleport.c:700
-rng rn2(17)=2 @collect_coords teleport.c:700
-rng rn2(16)=13 @collect_coords teleport.c:700
-rng rn2(15)=8 @collect_coords teleport.c:700
-rng rn2(14)=8 @collect_coords teleport.c:700
-rng rn2(13)=10 @collect_coords teleport.c:700
-rng rn2(12)=4 @collect_coords teleport.c:700
-rng rn2(11)=5 @collect_coords teleport.c:700
-rng rn2(10)=2 @collect_coords teleport.c:700
-rng rn2(9)=7 @collect_coords teleport.c:700
-rng rn2(8)=1 @collect_coords teleport.c:700
-rng rn2(7)=5 @collect_coords teleport.c:700
-rng rn2(6)=3 @collect_coords teleport.c:700
-rng rn2(5)=4 @collect_coords teleport.c:700
-rng rn2(4)=2 @collect_coords teleport.c:700
-rng rn2(3)=2 @collect_coords teleport.c:700
-rng rn2(2)=1 @collect_coords teleport.c:700
-rng rn2(9)=8 @mkclass_aligned makemon.c:1934
-rng rn2(9)=7 @mkclass_aligned makemon.c:1934
-rng rn2(2)=1 @mkclass_aligned makemon.c:1946
-rng rnd(4)=4 @mkclass_aligned makemon.c:1969
-rng rnd(2)=2 @next_ident mkobj.c:521
-rng d(1,8)=5 @newmonhp makemon.c:1042
-rng rn2(2)=1 @makemon makemon.c:1279
-rng rn2(50)=47 @m_initinv makemon.c:826
-rng rn2(100)=39 @m_initinv makemon.c:828
-rng rn2(100)=4 @makemon makemon.c:1447
-rng rn2(8)=0 @collect_coords teleport.c:700
-rng rn2(7)=3 @collect_coords teleport.c:700
-rng rn2(6)=5 @collect_coords teleport.c:700
-rng rn2(5)=2 @collect_coords teleport.c:700
-rng rn2(4)=1 @collect_coords teleport.c:700
-rng rn2(3)=0 @collect_coords teleport.c:700
-rng rn2(2)=0 @collect_coords teleport.c:700
-rng rn2(16)=10 @collect_coords teleport.c:700
-rng rn2(15)=10 @collect_coords teleport.c:700
-rng rn2(14)=6 @collect_coords teleport.c:700
-rng rn2(13)=12 @collect_coords teleport.c:700
-rng rn2(12)=3 @collect_coords teleport.c:700
-rng rn2(11)=6 @collect_coords teleport.c:700
-rng rn2(10)=5 @collect_coords teleport.c:700
-rng rn2(9)=0 @collect_coords teleport.c:700
-rng rn2(8)=5 @collect_coords teleport.c:700
-rng rn2(7)=6 @collect_coords teleport.c:700
-rng rn2(6)=1 @collect_coords teleport.c:700
-rng rn2(5)=1 @collect_coords teleport.c:700
-rng rn2(4)=2 @collect_coords teleport.c:700
-rng rn2(3)=2 @collect_coords teleport.c:700
-rng rn2(2)=1 @collect_coords teleport.c:700
-rng rn2(24)=16 @collect_coords teleport.c:700
-rng rn2(23)=16 @collect_coords teleport.c:700
-rng rn2(22)=4 @collect_coords teleport.c:700
-rng rn2(21)=8 @collect_coords teleport.c:700
-rng rn2(20)=6 @collect_coords teleport.c:700
-rng rn2(19)=8 @collect_coords teleport.c:700
-rng rn2(18)=9 @collect_coords teleport.c:700
-rng rn2(17)=0 @collect_coords teleport.c:700
-rng rn2(16)=15 @collect_coords teleport.c:700
-rng rn2(15)=4 @collect_coords teleport.c:700
-rng rn2(14)=13 @collect_coords teleport.c:700
-rng rn2(13)=2 @collect_coords teleport.c:700
-rng rn2(12)=10 @collect_coords teleport.c:700
-rng rn2(11)=9 @collect_coords teleport.c:700
-rng rn2(10)=7 @collect_coords teleport.c:700
-rng rn2(9)=0 @collect_coords teleport.c:700
-rng rn2(8)=1 @collect_coords teleport.c:700
-rng rn2(7)=2 @collect_coords teleport.c:700
-rng rn2(6)=5 @collect_coords teleport.c:700
-rng rn2(5)=4 @collect_coords teleport.c:700
-rng rn2(4)=0 @collect_coords teleport.c:700
-rng rn2(3)=2 @collect_coords teleport.c:700
-rng rn2(2)=1 @collect_coords teleport.c:700
-rng rn2(9)=5 @mkclass_aligned makemon.c:1934
-rng rn2(9)=3 @mkclass_aligned makemon.c:1934
-rng rn2(2)=0 @mkclass_aligned makemon.c:1946
-rng rn2(9)=2 @mkclass_aligned makemon.c:1934
-rng rn2(9)=1 @mkclass_aligned makemon.c:1934
-rng rn2(9)=3 @mkclass_aligned makemon.c:1934
-rng rn2(2)=1 @mkclass_aligned makemon.c:1946
-rng rnd(12)=10 @mkclass_aligned makemon.c:1969
-rng rnd(2)=1 @next_ident mkobj.c:521
-rng d(4,8)=17 @newmonhp makemon.c:1042
-rng rn2(2)=1 @makemon makemon.c:1279
-rng rn2(50)=43 @m_initinv makemon.c:826
-rng rn2(100)=13 @m_initinv makemon.c:828
-rng rn2(100)=10 @makemon makemon.c:1447
-rng rn2(8)=6 @collect_coords teleport.c:700
-rng rn2(7)=1 @collect_coords teleport.c:700
-rng rn2(6)=4 @collect_coords teleport.c:700
-rng rn2(5)=2 @collect_coords teleport.c:700
-rng rn2(4)=0 @collect_coords teleport.c:700
-rng rn2(3)=0 @collect_coords teleport.c:700
-rng rn2(2)=1 @collect_coords teleport.c:700
-rng rn2(16)=7 @collect_coords teleport.c:700
-rng rn2(15)=9 @collect_coords teleport.c:700
-rng rn2(14)=2 @collect_coords teleport.c:700
-rng rn2(13)=2 @collect_coords teleport.c:700
-rng rn2(12)=6 @collect_coords teleport.c:700
-rng rn2(11)=2 @collect_coords teleport.c:700
-rng rn2(10)=4 @collect_coords teleport.c:700
-rng rn2(9)=6 @collect_coords teleport.c:700
-rng rn2(8)=6 @collect_coords teleport.c:700
-rng rn2(7)=3 @collect_coords teleport.c:700
-rng rn2(6)=2 @collect_coords teleport.c:700
-rng rn2(5)=3 @collect_coords teleport.c:700
-rng rn2(4)=1 @collect_coords teleport.c:700
-rng rn2(3)=0 @collect_coords teleport.c:700
-rng rn2(2)=1 @collect_coords teleport.c:700
-rng rn2(24)=12 @collect_coords teleport.c:700
-rng rn2(23)=11 @collect_coords teleport.c:700
-rng rn2(22)=18 @collect_coords teleport.c:700
-rng rn2(21)=13 @collect_coords teleport.c:700
-rng rn2(20)=19 @collect_coords teleport.c:700
-rng rn2(19)=14 @collect_coords teleport.c:700
-rng rn2(18)=1 @collect_coords teleport.c:700
-rng rn2(17)=9 @collect_coords teleport.c:700
-rng rn2(16)=5 @collect_coords teleport.c:700
-rng rn2(15)=14 @collect_coords teleport.c:700
-rng rn2(14)=3 @collect_coords teleport.c:700
-rng rn2(13)=9 @collect_coords teleport.c:700
-rng rn2(12)=7 @collect_coords teleport.c:700
-rng rn2(11)=5 @collect_coords teleport.c:700
-rng rn2(10)=3 @collect_coords teleport.c:700
-rng rn2(9)=4 @collect_coords teleport.c:700
-rng rn2(8)=6 @collect_coords teleport.c:700
-rng rn2(7)=4 @collect_coords teleport.c:700
-rng rn2(6)=3 @collect_coords teleport.c:700
-rng rn2(5)=3 @collect_coords teleport.c:700
-rng rn2(4)=0 @collect_coords teleport.c:700
-rng rn2(3)=0 @collect_coords teleport.c:700
-rng rn2(2)=0 @collect_coords teleport.c:700
-rng rn2(9)=7 @mkclass_aligned makemon.c:1934
-rng rn2(9)=6 @mkclass_aligned makemon.c:1934
-rng rn2(2)=0 @mkclass_aligned makemon.c:1946
-rng rn2(9)=7 @mkclass_aligned makemon.c:1934
-rng rn2(9)=8 @mkclass_aligned makemon.c:1934
-rng rn2(9)=0 @mkclass_aligned makemon.c:1934
-rng rn2(2)=1 @mkclass_aligned makemon.c:1946
-rng rnd(12)=11 @mkclass_aligned makemon.c:1969
-rng rnd(2)=2 @next_ident mkobj.c:521
-rng d(4,8)=15 @newmonhp makemon.c:1042
-rng rn2(2)=0 @makemon makemon.c:1279
-rng rn2(50)=31 @m_initinv makemon.c:826
-rng rn2(100)=81 @m_initinv makemon.c:828
-rng rn2(100)=22 @makemon makemon.c:1447
-rng rn2(8)=1 @collect_coords teleport.c:700
-rng rn2(7)=0 @collect_coords teleport.c:700
-rng rn2(6)=0 @collect_coords teleport.c:700
-rng rn2(5)=0 @collect_coords teleport.c:700
-rng rn2(4)=0 @collect_coords teleport.c:700
-rng rn2(3)=0 @collect_coords teleport.c:700
-rng rn2(2)=1 @collect_coords teleport.c:700
-rng rn2(16)=1 @collect_coords teleport.c:700
-rng rn2(15)=10 @collect_coords teleport.c:700
-rng rn2(14)=6 @collect_coords teleport.c:700
-rng rn2(13)=11 @collect_coords teleport.c:700
-rng rn2(12)=3 @collect_coords teleport.c:700
-rng rn2(11)=3 @collect_coords teleport.c:700
-rng rn2(10)=0 @collect_coords teleport.c:700
-rng rn2(9)=3 @collect_coords teleport.c:700
-rng rn2(8)=3 @collect_coords teleport.c:700
-rng rn2(7)=1 @collect_coords teleport.c:700
-rng rn2(6)=0 @collect_coords teleport.c:700
-rng rn2(5)=1 @collect_coords teleport.c:700
-rng rn2(4)=1 @collect_coords teleport.c:700
-rng rn2(3)=1 @collect_coords teleport.c:700
-rng rn2(2)=0 @collect_coords teleport.c:700
-rng rn2(24)=3 @collect_coords teleport.c:700
-rng rn2(23)=22 @collect_coords teleport.c:700
-rng rn2(22)=18 @collect_coords teleport.c:700
-rng rn2(21)=17 @collect_coords teleport.c:700
-rng rn2(20)=18 @collect_coords teleport.c:700
-rng rn2(19)=1 @collect_coords teleport.c:700
-rng rn2(18)=13 @collect_coords teleport.c:700
-rng rn2(17)=10 @collect_coords teleport.c:700
-rng rn2(16)=6 @collect_coords teleport.c:700
-rng rn2(15)=12 @collect_coords teleport.c:700
-rng rn2(14)=11 @collect_coords teleport.c:700
-rng rn2(13)=8 @collect_coords teleport.c:700
-rng rn2(12)=0 @collect_coords teleport.c:700
-rng rn2(11)=5 @collect_coords teleport.c:700
-rng rn2(10)=5 @collect_coords teleport.c:700
-rng rn2(9)=1 @collect_coords teleport.c:700
-rng rn2(8)=0 @collect_coords teleport.c:700
-rng rn2(7)=6 @collect_coords teleport.c:700
-rng rn2(6)=0 @collect_coords teleport.c:700
-rng rn2(5)=1 @collect_coords teleport.c:700
-rng rn2(4)=1 @collect_coords teleport.c:700
-rng rn2(3)=1 @collect_coords teleport.c:700
-rng rn2(2)=1 @collect_coords teleport.c:700
-rng rn2(9)=1 @mkclass_aligned makemon.c:1934
-rng rn2(9)=7 @mkclass_aligned makemon.c:1934
-rng rn2(2)=1 @mkclass_aligned makemon.c:1946
-rng rnd(4)=3 @mkclass_aligned makemon.c:1969
-rng rnd(2)=1 @next_ident mkobj.c:521
-rng d(1,8)=2 @newmonhp makemon.c:1042
-rng rn2(2)=1 @makemon makemon.c:1279
-rng rn2(50)=39 @m_initinv makemon.c:826
-rng rn2(100)=15 @m_initinv makemon.c:828
-rng rn2(100)=77 @makemon makemon.c:1447
-rng rn2(8)=3 @collect_coords teleport.c:700
-rng rn2(7)=2 @collect_coords teleport.c:700
-rng rn2(6)=1 @collect_coords teleport.c:700
-rng rn2(5)=3 @collect_coords teleport.c:700
-rng rn2(4)=3 @collect_coords teleport.c:700
-rng rn2(3)=0 @collect_coords teleport.c:700
-rng rn2(2)=0 @collect_coords teleport.c:700
-rng rn2(16)=4 @collect_coords teleport.c:700
-rng rn2(15)=7 @collect_coords teleport.c:700
-rng rn2(14)=11 @collect_coords teleport.c:700
-rng rn2(13)=1 @collect_coords teleport.c:700
-rng rn2(12)=0 @collect_coords teleport.c:700
-rng rn2(11)=4 @collect_coords teleport.c:700
-rng rn2(10)=0 @collect_coords teleport.c:700
-rng rn2(9)=2 @collect_coords teleport.c:700
-rng rn2(8)=2 @collect_coords teleport.c:700
-rng rn2(7)=6 @collect_coords teleport.c:700
-rng rn2(6)=3 @collect_coords teleport.c:700
-rng rn2(5)=3 @collect_coords teleport.c:700
-rng rn2(4)=0 @collect_coords teleport.c:700
-rng rn2(3)=2 @collect_coords teleport.c:700
-rng rn2(2)=1 @collect_coords teleport.c:700
-rng rn2(24)=16 @collect_coords teleport.c:700
-rng rn2(23)=17 @collect_coords teleport.c:700
-rng rn2(22)=13 @collect_coords teleport.c:700
-rng rn2(21)=18 @collect_coords teleport.c:700
-rng rn2(20)=0 @collect_coords teleport.c:700
-rng rn2(19)=0 @collect_coords teleport.c:700
-rng rn2(18)=1 @collect_coords teleport.c:700
-rng rn2(17)=1 @collect_coords teleport.c:700
-rng rn2(16)=2 @collect_coords teleport.c:700
-rng rn2(15)=7 @collect_coords teleport.c:700
-rng rn2(14)=9 @collect_coords teleport.c:700
-rng rn2(13)=1 @collect_coords teleport.c:700
-rng rn2(12)=0 @collect_coords teleport.c:700
-rng rn2(11)=6 @collect_coords teleport.c:700
-rng rn2(10)=6 @collect_coords teleport.c:700
-rng rn2(9)=2 @collect_coords teleport.c:700
-rng rn2(8)=3 @collect_coords teleport.c:700
-rng rn2(7)=1 @collect_coords teleport.c:700
-rng rn2(6)=2 @collect_coords teleport.c:700
-rng rn2(5)=3 @collect_coords teleport.c:700
-rng rn2(4)=0 @collect_coords teleport.c:700
-rng rn2(3)=1 @collect_coords teleport.c:700
-rng rn2(2)=0 @collect_coords teleport.c:700
-rng rn2(9)=0 @mkclass_aligned makemon.c:1934
-rng rn2(9)=4 @mkclass_aligned makemon.c:1934
-rng rn2(2)=1 @mkclass_aligned makemon.c:1946
-rng rnd(4)=3 @mkclass_aligned makemon.c:1969
-rng rnd(2)=1 @next_ident mkobj.c:521
-rng d(1,8)=7 @newmonhp makemon.c:1042
-rng rn2(2)=1 @makemon makemon.c:1279
-rng rn2(50)=10 @m_initinv makemon.c:826
-rng rn2(100)=13 @m_initinv makemon.c:828
-rng rn2(100)=7 @makemon makemon.c:1447
-rng rn2(8)=3 @collect_coords teleport.c:700
-rng rn2(7)=4 @collect_coords teleport.c:700
-rng rn2(6)=0 @collect_coords teleport.c:700
-rng rn2(5)=0 @collect_coords teleport.c:700
-rng rn2(4)=1 @collect_coords teleport.c:700
-rng rn2(3)=0 @collect_coords teleport.c:700
-rng rn2(2)=0 @collect_coords teleport.c:700
-rng rn2(16)=12 @collect_coords teleport.c:700
-rng rn2(15)=0 @collect_coords teleport.c:700
-rng rn2(14)=1 @collect_coords teleport.c:700
-rng rn2(13)=3 @collect_coords teleport.c:700
-rng rn2(12)=2 @collect_coords teleport.c:700
-rng rn2(11)=3 @collect_coords teleport.c:700
-rng rn2(10)=6 @collect_coords teleport.c:700
-rng rn2(9)=4 @collect_coords teleport.c:700
-rng rn2(8)=5 @collect_coords teleport.c:700
-rng rn2(7)=6 @collect_coords teleport.c:700
-rng rn2(6)=3 @collect_coords teleport.c:700
-rng rn2(5)=4 @collect_coords teleport.c:700
-rng rn2(4)=1 @collect_coords teleport.c:700
-rng rn2(3)=2 @collect_coords teleport.c:700
-rng rn2(2)=0 @collect_coords teleport.c:700
-rng rn2(24)=20 @collect_coords teleport.c:700
-rng rn2(23)=15 @collect_coords teleport.c:700
-rng rn2(22)=0 @collect_coords teleport.c:700
-rng rn2(21)=2 @collect_coords teleport.c:700
-rng rn2(20)=0 @collect_coords teleport.c:700
-rng rn2(19)=8 @collect_coords teleport.c:700
-rng rn2(18)=9 @collect_coords teleport.c:700
-rng rn2(17)=15 @collect_coords teleport.c:700
-rng rn2(16)=10 @collect_coords teleport.c:700
-rng rn2(15)=12 @collect_coords teleport.c:700
-rng rn2(14)=10 @collect_coords teleport.c:700
-rng rn2(13)=6 @collect_coords teleport.c:700
-rng rn2(12)=4 @collect_coords teleport.c:700
-rng rn2(11)=3 @collect_coords teleport.c:700
-rng rn2(10)=1 @collect_coords teleport.c:700
-rng rn2(9)=8 @collect_coords teleport.c:700
-rng rn2(8)=7 @collect_coords teleport.c:700
-rng rn2(7)=6 @collect_coords teleport.c:700
-rng rn2(6)=0 @collect_coords teleport.c:700
-rng rn2(5)=2 @collect_coords teleport.c:700
-rng rn2(4)=2 @collect_coords teleport.c:700
-rng rn2(3)=2 @collect_coords teleport.c:700
-rng rn2(2)=0 @collect_coords teleport.c:700
-rng rn2(9)=7 @mkclass_aligned makemon.c:1934
-rng rn2(9)=4 @mkclass_aligned makemon.c:1934
-rng rn2(2)=0 @mkclass_aligned makemon.c:1946
-rng rn2(9)=5 @mkclass_aligned makemon.c:1934
-rng rn2(9)=5 @mkclass_aligned makemon.c:1934
-rng rn2(9)=4 @mkclass_aligned makemon.c:1934
-rng rn2(2)=0 @mkclass_aligned makemon.c:1946
-rng rn2(9)=4 @mkclass_aligned makemon.c:1934
-rng rnd(15)=12 @mkclass_aligned makemon.c:1969
-rng rnd(2)=2 @next_ident mkobj.c:521
-rng d(4,8)=9 @newmonhp makemon.c:1042
-rng rn2(2)=0 @makemon makemon.c:1279
-rng rn2(50)=44 @m_initinv makemon.c:826
-rng rn2(100)=33 @m_initinv makemon.c:828
-rng rn2(100)=91 @makemon makemon.c:1447
-rng rn2(8)=0 @collect_coords teleport.c:700
-rng rn2(7)=0 @collect_coords teleport.c:700
-rng rn2(6)=3 @collect_coords teleport.c:700
-rng rn2(5)=0 @collect_coords teleport.c:700
-rng rn2(4)=0 @collect_coords teleport.c:700
-rng rn2(3)=2 @collect_coords teleport.c:700
-rng rn2(2)=0 @collect_coords teleport.c:700
-rng rn2(16)=4 @collect_coords teleport.c:700
-rng rn2(15)=0 @collect_coords teleport.c:700
-rng rn2(14)=11 @collect_coords teleport.c:700
-rng rn2(13)=2 @collect_coords teleport.c:700
-rng rn2(12)=3 @collect_coords teleport.c:700
-rng rn2(11)=1 @collect_coords teleport.c:700
-rng rn2(10)=9 @collect_coords teleport.c:700
-rng rn2(9)=5 @collect_coords teleport.c:700
-rng rn2(8)=6 @collect_coords teleport.c:700
-rng rn2(7)=6 @collect_coords teleport.c:700
-rng rn2(6)=2 @collect_coords teleport.c:700
-rng rn2(5)=0 @collect_coords teleport.c:700
-rng rn2(4)=2 @collect_coords teleport.c:700
-rng rn2(3)=0 @collect_coords teleport.c:700
-rng rn2(2)=1 @collect_coords teleport.c:700
-rng rn2(24)=7 @collect_coords teleport.c:700
-rng rn2(23)=12 @collect_coords teleport.c:700
-rng rn2(22)=12 @collect_coords teleport.c:700
-rng rn2(21)=2 @collect_coords teleport.c:700
-rng rn2(20)=12 @collect_coords teleport.c:700
-rng rn2(19)=14 @collect_coords teleport.c:700
-rng rn2(18)=13 @collect_coords teleport.c:700
-rng rn2(17)=5 @collect_coords teleport.c:700
-rng rn2(16)=0 @collect_coords teleport.c:700
-rng rn2(15)=8 @collect_coords teleport.c:700
-rng rn2(14)=6 @collect_coords teleport.c:700
-rng rn2(13)=10 @collect_coords teleport.c:700
-rng rn2(12)=6 @collect_coords teleport.c:700
-rng rn2(11)=4 @collect_coords teleport.c:700
-rng rn2(10)=7 @collect_coords teleport.c:700
-rng rn2(9)=3 @collect_coords teleport.c:700
-rng rn2(8)=6 @collect_coords teleport.c:700
-rng rn2(7)=6 @collect_coords teleport.c:700
-rng rn2(6)=2 @collect_coords teleport.c:700
-rng rn2(5)=2 @collect_coords teleport.c:700
-rng rn2(4)=3 @collect_coords teleport.c:700
-rng rn2(3)=1 @collect_coords teleport.c:700
-rng rn2(2)=1 @collect_coords teleport.c:700
-rng rn2(9)=7 @mkclass_aligned makemon.c:1934
-rng rn2(9)=8 @mkclass_aligned makemon.c:1934
-rng rn2(2)=0 @mkclass_aligned makemon.c:1946
-rng rn2(9)=6 @mkclass_aligned makemon.c:1934
-rng rn2(9)=7 @mkclass_aligned makemon.c:1934
-rng rn2(9)=5 @mkclass_aligned makemon.c:1934
-rng rn2(2)=1 @mkclass_aligned makemon.c:1946
-rng rnd(12)=5 @mkclass_aligned makemon.c:1969
-rng rnd(2)=2 @next_ident mkobj.c:521
-rng d(1,8)=4 @newmonhp makemon.c:1042
-rng rn2(50)=8 @m_initinv makemon.c:826
-rng rn2(100)=62 @m_initinv makemon.c:828
-rng rn2(100)=34 @makemon makemon.c:1447
-msg The priest of Odin summons insects!
-mon 76 mnum=1 species=1 cham=-1 x=7 y=3 mux=0 muy=0 mhp=4 mhpmax=4 m_lev=1 movement=0 mtame=0 mpeaceful=0 malign=0 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] female=1 meverseen=1
-mon 74 mnum=4 species=4 cham=-1 x=7 y=7 mux=0 muy=0 mhp=9 mhpmax=9 m_lev=4 movement=0 mtame=0 mpeaceful=0 malign=0 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] meverseen=1
-mon 73 mnum=0 species=0 cham=-1 x=10 y=3 mux=0 muy=0 mhp=7 mhpmax=7 m_lev=1 movement=0 mtame=0 mpeaceful=0 malign=0 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] female=1 meverseen=1
-mon 72 mnum=0 species=0 cham=-1 x=8 y=4 mux=0 muy=0 mhp=2 mhpmax=2 m_lev=1 movement=0 mtame=0 mpeaceful=0 malign=0 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] female=1 meverseen=1
-mon 70 mnum=4 species=4 cham=-1 x=7 y=6 mux=0 muy=0 mhp=15 mhpmax=15 m_lev=4 movement=0 mtame=0 mpeaceful=0 malign=0 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] meverseen=1
-mon 69 mnum=4 species=4 cham=-1 x=9 y=6 mux=0 muy=0 mhp=17 mhpmax=17 m_lev=4 movement=0 mtame=0 mpeaceful=0 malign=0 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] female=1 meverseen=1
-mon 67 mnum=0 species=0 cham=-1 x=9 y=5 mux=0 muy=0 mhp=5 mhpmax=5 m_lev=1 movement=0 mtame=0 mpeaceful=0 malign=0 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] female=1 meverseen=1
-mon 66 mnum=0 species=0 cham=-1 x=7 y=5 mux=0 muy=0 mhp=8 mhpmax=8 m_lev=1 movement=0 mtame=0 mpeaceful=0 malign=0 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] female=1 meverseen=1
-mon 65 mnum=0 species=0 cham=-1 x=7 y=4 mux=0 muy=0 mhp=8 mhpmax=8 m_lev=1 movement=0 mtame=0 mpeaceful=0 malign=0 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] female=1 meverseen=1
-mon 64 mnum=0 species=0 cham=-1 x=9 y=4 mux=0 muy=0 mhp=7 mhpmax=7 m_lev=1 movement=0 mtame=0 mpeaceful=0 malign=0 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] female=1 meverseen=1
-mon 62 mnum=4 species=4 cham=-1 x=8 y=6 mux=0 muy=0 mhp=15 mhpmax=15 m_lev=4 movement=0 mtame=0 mpeaceful=0 malign=0 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] meverseen=1
-mon 55 mspec_used=2
-hero ident=78
-vitals 0 born=6 died=0 flags=0
-vitals 1 born=1 died=0 flags=0
-vitals 4 born=4 died=0 flags=0
-ret castmu 1
-rng rn2(5)=0 @distfleeck monmove.c:538
-rng rn2(5)=1 @distfleeck monmove.c:538
-rng rn2(32)=7 @m_move monmove.c:1963
-rng rn2(20)=0 @m_move monmove.c:1963
-rng rn2(5)=2 @distfleeck monmove.c:538
-mon 55 x=11 movement=0 mtrack=[[12,6],[11,5],[10,6],[10,7]]
-call mattacku 55
-call buzzmu 55 aatyp=255 adtyp=240 damn=2 damd=8
-ret buzzmu 0
-call buzzmu 55 aatyp=255 adtyp=240 damn=2 damd=8
-ret buzzmu 0
-ret mattacku 0
-rng rn2(12)=3 @mcalcmove mon.c:1164
-rng rn2(12)=4 @mcalcmove mon.c:1164
-rng rn2(12)=10 @mcalcmove mon.c:1164
-rng rn2(12)=9 @mcalcmove mon.c:1164
-rng rn2(12)=2 @mcalcmove mon.c:1164
-rng rn2(12)=6 @mcalcmove mon.c:1164
-rng rn2(12)=1 @mcalcmove mon.c:1164
-rng rn2(12)=5 @mcalcmove mon.c:1164
-rng rn2(12)=2 @mcalcmove mon.c:1164
-rng rn2(12)=11 @mcalcmove mon.c:1164
-rng rn2(12)=0 @mcalcmove mon.c:1164
-rng rn2(12)=11 @mcalcmove mon.c:1164
-rng rn2(70)=69 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=54 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(5)=2 @distfleeck monmove.c:538
-rng rn2(5)=4 @distfleeck monmove.c:538
-rng rn2(5)=2 @distfleeck monmove.c:538
-rng rn2(5)=3 @distfleeck monmove.c:538
-rng rn2(5)=3 @distfleeck monmove.c:538
-rng rn2(5)=0 @distfleeck monmove.c:538
-rng rn2(5)=4 @distfleeck monmove.c:538
-mon 76 x=8 mux=8 muy=5 movement=12 mtrack=[[7,3],[0,0],[0,0],[0,0]]
-mon 74 x=8 mux=8 muy=5 mtrack=[[7,7],[0,0],[0,0],[0,0]]
-mon 73 x=9 mux=8 muy=5 mtrack=[[10,3],[0,0],[0,0],[0,0]]
-mon 72 mux=8 muy=5
-mon 70 movement=12
-mon 67 movement=24
-mon 66 movement=24
-mon 65 movement=24
-mon 64 movement=12
-mon 62 movement=12
-mon 55 movement=12 mspec_used=1
-hero moves=12 track={"cnt":11,"pnt":11,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
-call mattacku 72
-rng rnd(20)=17 @mattacku mhitu.c:810
-msg The giant ant just misses!
-ret mattacku 0
-rng rn2(5)=3 @distfleeck monmove.c:538
-mon 70 mux=8 muy=5 movement=0
-call mattacku 70
-rng rnd(20)=6 @mattacku mhitu.c:810
-rng d(3,6)=5 @hitmu mhitu.c:1191
-msg The giant beetle bites!
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=1 @mhitm_knockback uhitm.c:5269
-hero hp=1995
-ret mattacku 0
-rng rn2(5)=3 @distfleeck monmove.c:538
-mon 67 mux=8 muy=5 movement=12
-call mattacku 67
-rng rnd(20)=8 @mattacku mhitu.c:810
+rng rn2(5)=4 @distfleeck monmove.c:539
+rng rn2(12)=0 @m_move monmove.c:1966
+rng rn2(5)=4 @distfleeck monmove.c:539
+rng rn2(5)=3 @distfleeck monmove.c:539
+mon 75 x=8 movement=0 mtrack=[[7,3],[8,3],[9,3],[10,4]]
+mon 74 movement=0
+call mattacku 74
+rng rnd(20)=9 @mattacku mhitu.c:810
 rng d(1,4)=2 @hitmu mhitu.c:1191
 msg The giant ant bites!
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=2 @mhitm_knockback uhitm.c:5269
-hero hp=1993
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=3 @mhitm_knockback uhitm.c:5286
+hero hp=1761
 ret mattacku 0
-rng rn2(5)=0 @distfleeck monmove.c:538
-mon 66 mux=8 muy=5 movement=12
-call mattacku 66
-rng rnd(20)=6 @mattacku mhitu.c:810
-rng d(1,4)=1 @hitmu mhitu.c:1191
+rng rn2(5)=0 @distfleeck monmove.c:539
+mon 69 movement=0
+call mattacku 69
+rng rnd(20)=18 @mattacku mhitu.c:810
+msg The killer bee misses!
+ret mattacku 0
+rng rn2(5)=3 @distfleeck monmove.c:539
+mon 68 movement=0
+call mattacku 68
+rng rnd(20)=11 @mattacku mhitu.c:810
+rng d(2,4)=6 @hitmu mhitu.c:1191
+msg The fire ant bites!
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=3 @mhitm_knockback uhitm.c:5286
+rng rnd(21)=15 @mattacku mhitu.c:810
+rng d(2,4)=7 @hitmu mhitu.c:1191
+msg The fire ant bites again!
+rng rn2(10)=7 @mhitm_mgc_atk_negated uhitm.c:87
+msg You're on fire!
+rng rn2(20)=11 @mhitm_ad_fire uhitm.c:2595
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=0 @mhitm_knockback uhitm.c:5286
+hero hp=1748
+ret mattacku 0
+rng rn2(5)=4 @distfleeck monmove.c:539
+mon 63 movement=0
+call mattacku 63
+rng rnd(20)=20 @mattacku mhitu.c:810
+msg The giant ant misses!
+ret mattacku 0
+rng rn2(12)=6 @mcalcmove mon.c:1164
+rng rn2(12)=2 @mcalcmove mon.c:1164
+rng rn2(12)=6 @mcalcmove mon.c:1164
+rng rn2(12)=3 @mcalcmove mon.c:1164
+rng rn2(12)=4 @mcalcmove mon.c:1164
+rng rn2(12)=5 @mcalcmove mon.c:1164
+rng rn2(12)=5 @mcalcmove mon.c:1164
+rng rn2(12)=6 @mcalcmove mon.c:1164
+rng rn2(12)=11 @mcalcmove mon.c:1164
+rng rn2(12)=2 @mcalcmove mon.c:1164
+rng rn2(12)=1 @mcalcmove mon.c:1164
+rng rn2(12)=10 @mcalcmove mon.c:1164
+rng rn2(70)=2 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=29 @regen_hp allmain.c:684
+rng rn2(76)=9 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(5)=0 @distfleeck monmove.c:539
+rng rn2(8)=6 @m_move monmove.c:1966
+rng rn2(5)=0 @distfleeck monmove.c:539
+rng rn2(5)=0 @distfleeck monmove.c:539
+rng rn2(28)=23 @m_move monmove.c:1966
+rng rn2(5)=3 @distfleeck monmove.c:539
+rng rn2(5)=4 @distfleeck monmove.c:539
+rng rn2(8)=1 @m_move monmove.c:1966
+rng rn2(5)=2 @distfleeck monmove.c:539
+rng rn2(5)=2 @distfleeck monmove.c:539
+mon 78 y=6 mtrack=[[6,5],[6,4],[7,3],[8,3]]
+mon 76 x=10 y=5 mtrack=[[11,4],[10,3],[9,3],[0,0]]
+mon 75 x=9 mtrack=[[8,3],[7,3],[8,3],[9,3]]
+mon 74 movement=12
+mon 73 movement=24
+mon 71 movement=24
+mon 69 movement=24
+mon 68 movement=12
+mon 66 movement=12
+mon 65 movement=24
+mon 63 movement=24
+mon 55 movement=12
+hero moves=12 track={"cnt":11,"pnt":11,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+call mattacku 74
+rng rnd(20)=13 @mattacku mhitu.c:810
+rng d(1,4)=2 @hitmu mhitu.c:1191
 msg The giant ant bites!
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=4 @mhitm_knockback uhitm.c:5269
-hero hp=1992
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=3 @mhitm_knockback uhitm.c:5286
+hero hp=1746
 ret mattacku 0
-rng rn2(5)=0 @distfleeck monmove.c:538
-mon 65 mux=8 muy=5 movement=12
-call mattacku 65
-rng rnd(20)=12 @mattacku mhitu.c:810
-rng d(1,4)=1 @hitmu mhitu.c:1191
-msg The giant ant bites!
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=0 @mhitm_knockback uhitm.c:5269
-hero hp=1991
-ret mattacku 0
-rng rn2(5)=4 @distfleeck monmove.c:538
-mon 64 mux=8 muy=5 movement=0
-call mattacku 64
-rng rnd(20)=7 @mattacku mhitu.c:810
-rng d(1,4)=3 @hitmu mhitu.c:1191
-msg The giant ant bites!
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=2 @mhitm_knockback uhitm.c:5269
-hero hp=1988
-ret mattacku 0
-rng rn2(5)=3 @distfleeck monmove.c:538
-mon 62 mux=8 muy=5 movement=0
-call mattacku 62
-rng rnd(20)=8 @mattacku mhitu.c:810
-rng d(3,6)=11 @hitmu mhitu.c:1191
-msg The giant beetle bites!
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=5 @mhitm_knockback uhitm.c:5269
-hero hp=1977
-ret mattacku 0
-rng rn2(5)=3 @distfleeck monmove.c:538
-rng rn2(24)=13 @m_move monmove.c:1963
-rng rn2(20)=11 @m_move monmove.c:1963
-rng rn2(28)=20 @m_move monmove.c:1963
-rng rn2(32)=14 @m_move monmove.c:1963
-rng rn2(5)=1 @distfleeck monmove.c:538
-mon 55 x=10 y=5 movement=0 mtrack=[[11,6],[12,6],[11,5],[10,6]]
-call mattacku 55
-call buzzmu 55 aatyp=255 adtyp=240 damn=2 damd=8
-ret buzzmu 0
-call buzzmu 55 aatyp=255 adtyp=240 damn=2 damd=8
-ret buzzmu 0
-ret mattacku 0
-rng rn2(5)=4 @distfleeck monmove.c:538
-rng rn2(5)=2 @distfleeck monmove.c:538
-rng rn2(5)=4 @distfleeck monmove.c:538
-mon 76 x=7 movement=0 mtrack=[[8,3],[7,3],[0,0],[0,0]]
-mon 67 movement=0
-call mattacku 67
+rng rn2(5)=1 @distfleeck monmove.c:539
+mon 73 movement=12
+call mattacku 73
 rng rnd(20)=19 @mattacku mhitu.c:810
 msg The giant ant misses!
 ret mattacku 0
-rng rn2(5)=2 @distfleeck monmove.c:538
+rng rn2(5)=0 @distfleeck monmove.c:539
+mon 71 movement=12
+call mattacku 71
+rng rnd(20)=15 @mattacku mhitu.c:810
+rng d(1,3)=2 @hitmu mhitu.c:1191
+rng rn2(10)=9 @mhitm_mgc_atk_negated uhitm.c:87
+msg The killer bee stings!
+rng rn2(8)=4 @mhitm_ad_drst uhitm.c:3170
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=4 @mhitm_knockback uhitm.c:5286
+hero hp=1744
+ret mattacku 0
+rng rn2(5)=3 @distfleeck monmove.c:539
+mon 69 movement=12
+call mattacku 69
+rng rnd(20)=19 @mattacku mhitu.c:810
+msg The killer bee misses!
+ret mattacku 0
+rng rn2(5)=2 @distfleeck monmove.c:539
+mon 68 movement=0
+call mattacku 68
+rng rnd(20)=9 @mattacku mhitu.c:810
+rng d(2,4)=5 @hitmu mhitu.c:1191
+msg The fire ant bites!
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=3 @mhitm_knockback uhitm.c:5286
+rng rnd(21)=8 @mattacku mhitu.c:810
+rng d(2,4)=7 @hitmu mhitu.c:1191
+msg The fire ant bites again!
+rng rn2(10)=8 @mhitm_mgc_atk_negated uhitm.c:87
+msg You're on fire!
+rng rn2(20)=8 @mhitm_ad_fire uhitm.c:2595
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=5 @mhitm_knockback uhitm.c:5286
+hero hp=1732
+ret mattacku 0
+rng rn2(5)=3 @distfleeck monmove.c:539
 mon 66 movement=0
 call mattacku 66
+rng rnd(20)=5 @mattacku mhitu.c:810
+rng d(1,4)=1 @hitmu mhitu.c:1191
+msg The giant ant bites!
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=1 @mhitm_knockback uhitm.c:5286
+hero hp=1731
+ret mattacku 0
+rng rn2(5)=4 @distfleeck monmove.c:539
+mon 65 movement=12
+call mattacku 65
+rng rnd(20)=9 @mattacku mhitu.c:810
+rng d(1,4)=3 @hitmu mhitu.c:1191
+msg The giant ant bites!
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=0 @mhitm_knockback uhitm.c:5286
+hero hp=1728
+ret mattacku 0
+rng rn2(5)=3 @distfleeck monmove.c:539
+mon 63 movement=12
+call mattacku 63
+rng rnd(20)=14 @mattacku mhitu.c:810
+rng d(1,4)=2 @hitmu mhitu.c:1191
+msg The giant ant bites!
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=3 @mhitm_knockback uhitm.c:5286
+hero hp=1726
+ret mattacku 0
+rng rn2(5)=1 @distfleeck monmove.c:539
+mon 55 movement=0
+call castmu 55 aatyp=255 adtyp=240 damn=2 damd=8 thinks_it_foundyou=0 foundyou=0
+rng rn2(24)=2 @choose_monster_spell mcastu.c:111
+ret castmu 0
+call castmu 55 aatyp=255 adtyp=240 damn=2 damd=8 thinks_it_foundyou=0 foundyou=0
+rng rn2(24)=21 @choose_monster_spell mcastu.c:111
+rng rn2(13)=3 @choose_monster_spell mcastu.c:112
+rng rn2(13)=12 @choose_monster_spell mcastu.c:113
+ret castmu 0
+rng rn2(28)=20 @m_move monmove.c:1966
+rng rn2(32)=1 @m_move monmove.c:1966
+rng rn2(5)=3 @distfleeck monmove.c:539
+mon 55 x=11 y=5 mtrack=[[12,4],[12,3],[11,3],[10,4]]
+call mattacku 55
+call buzzmu 55 aatyp=255 adtyp=240 damn=2 damd=8
+ret buzzmu 0
+call buzzmu 55 aatyp=255 adtyp=240 damn=2 damd=8
+ret buzzmu 0
+ret mattacku 0
+rng rn2(5)=3 @distfleeck monmove.c:539
+mon 74 movement=0
+call mattacku 74
 rng rnd(20)=17 @mattacku mhitu.c:810
 msg The giant ant just misses!
 ret mattacku 0
-rng rn2(5)=1 @distfleeck monmove.c:538
+rng rn2(5)=0 @distfleeck monmove.c:539
+mon 73 movement=0
+call mattacku 73
+rng rnd(20)=1 @mattacku mhitu.c:810
+rng d(1,4)=1 @hitmu mhitu.c:1191
+msg The giant ant bites!
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=0 @mhitm_knockback uhitm.c:5286
+hero hp=1725
+ret mattacku 0
+rng rn2(5)=4 @distfleeck monmove.c:539
+mon 71 movement=0
+call mattacku 71
+rng rnd(20)=18 @mattacku mhitu.c:810
+msg The killer bee misses!
+ret mattacku 0
+rng rn2(5)=1 @distfleeck monmove.c:539
+mon 69 movement=0
+call mattacku 69
+rng rnd(20)=9 @mattacku mhitu.c:810
+rng d(1,3)=1 @hitmu mhitu.c:1191
+rng rn2(10)=1 @mhitm_mgc_atk_negated uhitm.c:87
+msg The killer bee stings!
+rng rn2(8)=4 @mhitm_ad_drst uhitm.c:3170
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=0 @mhitm_knockback uhitm.c:5286
+hero hp=1724
+ret mattacku 0
+rng rn2(5)=4 @distfleeck monmove.c:539
 mon 65 movement=0
 call mattacku 65
-rng rnd(20)=13 @mattacku mhitu.c:810
-rng d(1,4)=4 @hitmu mhitu.c:1191
+rng rnd(20)=3 @mattacku mhitu.c:810
+rng d(1,4)=3 @hitmu mhitu.c:1191
 msg The giant ant bites!
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=4 @mhitm_knockback uhitm.c:5269
-hero hp=1973
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=3 @mhitm_knockback uhitm.c:5286
+hero hp=1721
 ret mattacku 0
-rng rn2(12)=4 @mcalcmove mon.c:1164
-rng rn2(12)=3 @mcalcmove mon.c:1164
-rng rn2(12)=8 @mcalcmove mon.c:1164
-rng rn2(12)=4 @mcalcmove mon.c:1164
+rng rn2(5)=0 @distfleeck monmove.c:539
+mon 63 movement=0
+call mattacku 63
+rng rnd(20)=2 @mattacku mhitu.c:810
+rng d(1,4)=2 @hitmu mhitu.c:1191
+msg The giant ant bites!
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=1 @mhitm_knockback uhitm.c:5286
+hero hp=1719
+ret mattacku 0
+rng rn2(12)=6 @mcalcmove mon.c:1164
+rng rn2(12)=10 @mcalcmove mon.c:1164
+rng rn2(12)=2 @mcalcmove mon.c:1164
+rng rn2(12)=10 @mcalcmove mon.c:1164
+rng rn2(12)=10 @mcalcmove mon.c:1164
+rng rn2(12)=9 @mcalcmove mon.c:1164
 rng rn2(12)=5 @mcalcmove mon.c:1164
-rng rn2(12)=10 @mcalcmove mon.c:1164
 rng rn2(12)=3 @mcalcmove mon.c:1164
-rng rn2(12)=2 @mcalcmove mon.c:1164
-rng rn2(12)=2 @mcalcmove mon.c:1164
-rng rn2(12)=11 @mcalcmove mon.c:1164
-rng rn2(12)=8 @mcalcmove mon.c:1164
-rng rn2(12)=10 @mcalcmove mon.c:1164
-rng rn2(70)=30 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=46 @regen_hp allmain.c:662
-rng rn2(76)=11 @moveloop_core allmain.c:360
+rng rn2(12)=5 @mcalcmove mon.c:1164
+rng rn2(12)=3 @mcalcmove mon.c:1164
+rng rn2(12)=0 @mcalcmove mon.c:1164
+rng rn2(12)=3 @mcalcmove mon.c:1164
+rng rn2(70)=38 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=69 @regen_hp allmain.c:684
+rng rn2(76)=29 @moveloop_core allmain.c:376

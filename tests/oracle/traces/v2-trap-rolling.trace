@@ -80,26 +80,26 @@ rng rnd(20)=19 @dmgval weapon.c:265
 rng rnd(20)=6 @thitu mthrowu.c:106
 msg You are hit by a boulder!
 rng rn2(2)=1 @exercise attrib.c:509
-rng rn2(70)=45 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=5 @regen_hp allmain.c:662
-rng rn2(82)=13 @moveloop_core allmain.c:360
+rng rn2(70)=45 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=5 @regen_hp allmain.c:684
+rng rn2(82)=13 @moveloop_core allmain.c:376
 sq 3 5 pile=[]
 sq 11 5 trap={"ttyp":7,"seen":1,"once":0,"madeby_u":0,"dnum":-1,"dlevel":-1,"launch":[3,5],"launch2":[19,5]}
 sq 19 5 pile=[{"o_id":75,"otyp":475,"quan":1,"spe":0,"corpsenm":0,"owt":6000,"known":1,"dknown":1,"age":1}]
 hero x=11 hp=882 moves=2 ux0=10 uy0=5 props=[[2,0,0,352321536],[23,0,0,99]] track={"cnt":1,"pnt":1,"sq":[[11,5]]}
 cmd key s
-rng rn2(70)=52 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=0 @regen_hp allmain.c:662
-rng rn2(82)=74 @moveloop_core allmain.c:360
+rng rn2(70)=52 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=0 @regen_hp allmain.c:684
+rng rn2(82)=74 @moveloop_core allmain.c:376
 hero hp=883 moves=3 props=[[2,0,0,352321536],[23,0,0,98]] track={"cnt":2,"pnt":2,"sq":[[11,5],[11,5]]}
 cmd key h
-rng rn2(70)=11 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=10 @regen_hp allmain.c:662
-rng rn2(82)=9 @moveloop_core allmain.c:360
+rng rn2(70)=11 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=10 @regen_hp allmain.c:684
+rng rn2(82)=9 @moveloop_core allmain.c:376
 hero x=10 hp=884 moves=4 ux0=11 props=[[2,0,0,352321536],[23,0,0,97]] track={"cnt":3,"pnt":3,"sq":[[11,5],[11,5],[10,5]]}
 cmd key s
-rng rn2(70)=4 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=40 @regen_hp allmain.c:662
+rng rn2(70)=4 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=40 @regen_hp allmain.c:684
 rng rn2(2)=1 @exercise attrib.c:509
-rng rn2(82)=20 @moveloop_core allmain.c:360
+rng rn2(82)=20 @moveloop_core allmain.c:376
 hero moves=5 props=[[2,0,0,352321536],[23,0,0,96]] track={"cnt":4,"pnt":4,"sq":[[11,5],[11,5],[10,5],[10,5]]}

@@ -79,8 +79,8 @@ ask Which ring-finger, Right or Left?
 cmd yn r
 msg You start to float in the air!
 msg a - an uncursed ring of levitation (on right hand).
-rng rn2(70)=4 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=41 @moveloop_core allmain.c:360
+rng rn2(70)=4 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=41 @moveloop_core allmain.c:376
 hero moves=2 props=[[2,0,0,352321536],[48,262144,0,0],[49,0,536870912,0]] track={"cnt":1,"pnt":1,"sq":[[10,5]]} pack=[{"o_id":42,"otyp":183,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":262144,"invlet":97},{"o_id":43,"otyp":277,"quan":1,"spe":0,"corpsenm":-1,"owt":2,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":98},{"o_id":45,"otyp":317,"quan":1,"spe":0,"corpsenm":0,"owt":20,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":99}]
 cmd key D
 menu Auto-select every relevant item
@@ -105,16 +105,16 @@ ask What would you like to drop?
 cmd pick bc
 msg You drop an uncursed apple.
 msg An uncursed apple hits the floor.
-rng rn2(100)=54 @obj_resists zap.c:1470
+rng rn2(100)=54 @obj_resists zap.c:1492
 msg You drop an uncursed potion of booze.
 msg An uncursed potion of booze hits the floor.
-rng rn2(100)=42 @obj_resists zap.c:1470
+rng rn2(100)=42 @obj_resists zap.c:1492
 msg An uncursed potion of booze shatters!
 msg You smell a peculiar odor...
 msg You feel somewhat dizzy.
-rng rnd(5)=4 @potionbreathe potion.c:2031
-rng rn2(100)=47 @obj_resists zap.c:1470
-rng rn2(70)=42 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=51 @moveloop_core allmain.c:360
+rng rnd(5)=4 @potionbreathe potion.c:2043
+rng rn2(100)=47 @obj_resists zap.c:1492
+rng rn2(70)=42 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=51 @moveloop_core allmain.c:376
 sq 10 5 pile=[{"o_id":43,"otyp":277,"quan":1,"spe":0,"corpsenm":-1,"owt":2,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":98}]
 hero moves=3 props=[[2,0,0,352321536],[14,0,0,3],[48,262144,0,0],[49,0,536870912,0]] track={"cnt":2,"pnt":2,"sq":[[10,5],[10,5]]} pack=[{"o_id":42,"otyp":183,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":262144,"invlet":97}]

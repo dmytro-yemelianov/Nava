@@ -4,7 +4,7 @@ use std::path::{Path, PathBuf};
 
 pub fn dat_dir() -> Option<PathBuf> {
     let root = std::env::var_os("NETHACK_SRC").map_or_else(
-        || Path::new(env!("CARGO_MANIFEST_DIR")).join("../../NetHack-5.0.0"),
+        || Path::new(env!("CARGO_MANIFEST_DIR")).join("../../NetHack-5.0.1"),
         PathBuf::from,
     );
     let dat = root.join("dat");

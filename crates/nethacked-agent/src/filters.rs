@@ -396,7 +396,8 @@ fn name_ok(w: &SimulationWorld, index: usize) -> Fit {
     let Some(o) = obj(w, index) else {
         return Fit::Exclude;
     };
-    let artifact = o.item.artifact_id.is_some();
+    let artifact = o.item.artifact_id.as_deref();
+    let artifact = artifact.is_some_and(|a| !w.undiscovered_artifact(a));
     match !o.item.obj.dknown || artifact || o.is(&[K::SPE_NOVEL]) {
         true => Fit::Downplay,
         false => Fit::Suggest,

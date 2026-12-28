@@ -50,9 +50,11 @@ impl SimulationWorld {
     }
 
     /// C `break_armor()`: what does not fit the hero's form breaks or falls.
-    /// Rings and an amulet stay worn.
+    /// Rings and an amulet stay worn. What falls may end the form: then the
+    /// rest is no more the business of `uptr`.
     // C: polyself.c break_armor
     pub(super) fn break_armor(&mut self, uptr: &MonsterDef, events: &mut Vec<GameEvent>) {
+        let form = self.marks.uasmon_generation;
         if breakarm(uptr) {
             self.break_out(uptr, events);
         } else if sliparm(uptr) {
@@ -62,7 +64,10 @@ impl SimulationWorld {
             self.horns_meet_helmet(uptr, events);
         }
         if nohands(uptr) || verysmall(uptr) {
-            self.lose_hand_armor(events);
+            self.lose_hand_armor(form, events);
+        }
+        if self.marks.uasmon_generation != form {
+            return;
         }
         // S_CENTAUR
         if nohands(uptr) || verysmall(uptr) || slithy(uptr) || uptr.glyph == 'C' {
@@ -78,6 +83,9 @@ impl SimulationWorld {
                 self.boots_off(events);
                 self.dropp(uarmf, events);
             }
+        }
+        if self.marks.uasmon_generation != form {
+            return; // boots_off() may have dropped her into something
         }
         // eyewear needs a head to wear it on
         if let Some(ublindf) = self.worn.ublindf.filter(|_| !has_head(uptr)) {
@@ -197,7 +205,7 @@ impl SimulationWorld {
 
     /// `break_armor` of a form with no hands, or a very small one.
     // C: part of polyself.c break_armor
-    fn lose_hand_armor(&mut self, events: &mut Vec<GameEvent>) {
+    fn lose_hand_armor(&mut self, form: u32, events: &mut Vec<GameEvent>) {
         if let Some(uarmg) = self.worn.uarmg {
             self.interrupt_donning(uarmg);
             // Drop weapon along with gloves
@@ -206,6 +214,10 @@ impl SimulationWorld {
             self.drop_weapon(false, events);
             self.gloves_off(events); // ends Glib too
             self.dropp(uarmg, events);
+        }
+        // an artifact dropped may have kept her above water or lava
+        if self.marks.uasmon_generation != form {
+            return;
         }
         if let Some(uarms) = self.worn.uarms {
             self.form_line(Line::ShieldLost, events);

@@ -3,16 +3,16 @@
 # race: human
 # gender: male
 # align: neutral
-# St: 9
-# Dx: 12
-# Co: 17
+# St: 12
+# Dx: 8
+# Co: 18
 # In: 18
 # Wi: 11
 # Ch: 8
 # hp: 12
 # hpmax: 12
-# pw: 7
-# pwmax: 7
+# pw: 6
+# pwmax: 6
 # xl: 1
 # exp: 0
 # dlvl: 1
@@ -22,16 +22,19 @@
 # encumbrance: Unencumbered
 # setup: none
 # debug_flags: mongen=on hunger=on
-# end-St: 9
-# end-Dx: 12
-# end-Co: 17
+# seed: 204447303
+# now: 1797163200
+# script-hash: 0fc2aa391818cc56
+# end-St: 12
+# end-Dx: 8
+# end-Co: 18
 # end-In: 18
 # end-Wi: 11
 # end-Ch: 8
 # end-hp: 12
 # end-hpmax: 12
-# end-pw: 7
-# end-pwmax: 7
+# end-pw: 6
+# end-pwmax: 6
 # end-xl: 1
 # end-exp: 0
 # end-dlvl: 1
@@ -43,200 +46,200 @@ step init_objects ident=2
 rng rn2(2)=0 @randomize_gem_colors o_init.c:89
 rng rn2(2)=0 @randomize_gem_colors o_init.c:92
 rng rn2(4)=1 @randomize_gem_colors o_init.c:95
-rng rn2(11)=10 @shuffle o_init.c:129
-rng rn2(10)=8 @shuffle o_init.c:129
-rng rn2(9)=2 @shuffle o_init.c:129
-rng rn2(8)=6 @shuffle o_init.c:129
-rng rn2(7)=0 @shuffle o_init.c:129
-rng rn2(6)=1 @shuffle o_init.c:129
-rng rn2(5)=0 @shuffle o_init.c:129
-rng rn2(4)=0 @shuffle o_init.c:129
-rng rn2(3)=0 @shuffle o_init.c:129
+rng rn2(11)=1 @shuffle o_init.c:129
+rng rn2(10)=2 @shuffle o_init.c:129
+rng rn2(9)=0 @shuffle o_init.c:129
+rng rn2(8)=0 @shuffle o_init.c:129
+rng rn2(7)=5 @shuffle o_init.c:129
+rng rn2(6)=5 @shuffle o_init.c:129
+rng rn2(5)=2 @shuffle o_init.c:129
+rng rn2(4)=3 @shuffle o_init.c:129
+rng rn2(3)=2 @shuffle o_init.c:129
 rng rn2(2)=0 @shuffle o_init.c:129
 rng rn2(1)=0 @shuffle o_init.c:129
 rng rn2(25)=18 @shuffle o_init.c:129
-rng rn2(24)=10 @shuffle o_init.c:129
-rng rn2(23)=8 @shuffle o_init.c:129
-rng rn2(22)=3 @shuffle o_init.c:129
-rng rn2(21)=2 @shuffle o_init.c:129
+rng rn2(24)=0 @shuffle o_init.c:129
+rng rn2(23)=19 @shuffle o_init.c:129
+rng rn2(22)=19 @shuffle o_init.c:129
+rng rn2(21)=7 @shuffle o_init.c:129
 rng rn2(20)=6 @shuffle o_init.c:129
-rng rn2(19)=2 @shuffle o_init.c:129
-rng rn2(18)=8 @shuffle o_init.c:129
-rng rn2(17)=13 @shuffle o_init.c:129
-rng rn2(16)=1 @shuffle o_init.c:129
-rng rn2(15)=6 @shuffle o_init.c:129
-rng rn2(14)=2 @shuffle o_init.c:129
-rng rn2(13)=11 @shuffle o_init.c:129
-rng rn2(12)=6 @shuffle o_init.c:129
-rng rn2(11)=0 @shuffle o_init.c:129
-rng rn2(10)=7 @shuffle o_init.c:129
-rng rn2(9)=7 @shuffle o_init.c:129
-rng rn2(8)=6 @shuffle o_init.c:129
-rng rn2(7)=4 @shuffle o_init.c:129
-rng rn2(6)=2 @shuffle o_init.c:129
-rng rn2(5)=4 @shuffle o_init.c:129
-rng rn2(4)=3 @shuffle o_init.c:129
-rng rn2(3)=1 @shuffle o_init.c:129
-rng rn2(2)=1 @shuffle o_init.c:129
-rng rn2(1)=0 @shuffle o_init.c:129
-rng rn2(28)=7 @shuffle o_init.c:129
-rng rn2(27)=18 @shuffle o_init.c:129
-rng rn2(26)=0 @shuffle o_init.c:129
-rng rn2(25)=5 @shuffle o_init.c:129
-rng rn2(24)=16 @shuffle o_init.c:129
-rng rn2(23)=22 @shuffle o_init.c:129
-rng rn2(22)=20 @shuffle o_init.c:129
-rng rn2(21)=0 @shuffle o_init.c:129
-rng rn2(20)=16 @shuffle o_init.c:129
 rng rn2(19)=11 @shuffle o_init.c:129
-rng rn2(18)=1 @shuffle o_init.c:129
+rng rn2(18)=14 @shuffle o_init.c:129
 rng rn2(17)=13 @shuffle o_init.c:129
-rng rn2(16)=14 @shuffle o_init.c:129
+rng rn2(16)=5 @shuffle o_init.c:129
 rng rn2(15)=8 @shuffle o_init.c:129
-rng rn2(14)=10 @shuffle o_init.c:129
-rng rn2(13)=5 @shuffle o_init.c:129
-rng rn2(12)=9 @shuffle o_init.c:129
+rng rn2(14)=13 @shuffle o_init.c:129
+rng rn2(13)=12 @shuffle o_init.c:129
+rng rn2(12)=0 @shuffle o_init.c:129
 rng rn2(11)=7 @shuffle o_init.c:129
-rng rn2(10)=3 @shuffle o_init.c:129
+rng rn2(10)=6 @shuffle o_init.c:129
 rng rn2(9)=7 @shuffle o_init.c:129
-rng rn2(8)=2 @shuffle o_init.c:129
+rng rn2(8)=5 @shuffle o_init.c:129
 rng rn2(7)=3 @shuffle o_init.c:129
+rng rn2(6)=3 @shuffle o_init.c:129
+rng rn2(5)=0 @shuffle o_init.c:129
+rng rn2(4)=3 @shuffle o_init.c:129
+rng rn2(3)=2 @shuffle o_init.c:129
+rng rn2(2)=0 @shuffle o_init.c:129
+rng rn2(1)=0 @shuffle o_init.c:129
+rng rn2(28)=22 @shuffle o_init.c:129
+rng rn2(27)=1 @shuffle o_init.c:129
+rng rn2(26)=7 @shuffle o_init.c:129
+rng rn2(25)=13 @shuffle o_init.c:129
+rng rn2(24)=15 @shuffle o_init.c:129
+rng rn2(23)=8 @shuffle o_init.c:129
+rng rn2(22)=21 @shuffle o_init.c:129
+rng rn2(21)=20 @shuffle o_init.c:129
+rng rn2(20)=15 @shuffle o_init.c:129
+rng rn2(19)=2 @shuffle o_init.c:129
+rng rn2(18)=11 @shuffle o_init.c:129
+rng rn2(17)=13 @shuffle o_init.c:129
+rng rn2(16)=15 @shuffle o_init.c:129
+rng rn2(15)=9 @shuffle o_init.c:129
+rng rn2(14)=1 @shuffle o_init.c:129
+rng rn2(13)=1 @shuffle o_init.c:129
+rng rn2(12)=9 @shuffle o_init.c:129
+rng rn2(11)=6 @shuffle o_init.c:129
+rng rn2(10)=2 @shuffle o_init.c:129
+rng rn2(9)=3 @shuffle o_init.c:129
+rng rn2(8)=1 @shuffle o_init.c:129
+rng rn2(7)=1 @shuffle o_init.c:129
 rng rn2(6)=5 @shuffle o_init.c:129
 rng rn2(5)=4 @shuffle o_init.c:129
 rng rn2(4)=3 @shuffle o_init.c:129
-rng rn2(3)=0 @shuffle o_init.c:129
+rng rn2(3)=2 @shuffle o_init.c:129
 rng rn2(2)=0 @shuffle o_init.c:129
 rng rn2(1)=0 @shuffle o_init.c:129
-rng rn2(41)=34 @shuffle o_init.c:129
-rng rn2(40)=39 @shuffle o_init.c:129
-rng rn2(39)=21 @shuffle o_init.c:129
-rng rn2(38)=18 @shuffle o_init.c:129
-rng rn2(37)=30 @shuffle o_init.c:129
-rng rn2(36)=24 @shuffle o_init.c:129
-rng rn2(35)=31 @shuffle o_init.c:129
-rng rn2(34)=15 @shuffle o_init.c:129
-rng rn2(33)=21 @shuffle o_init.c:129
-rng rn2(32)=19 @shuffle o_init.c:129
-rng rn2(31)=21 @shuffle o_init.c:129
-rng rn2(30)=17 @shuffle o_init.c:129
-rng rn2(29)=25 @shuffle o_init.c:129
-rng rn2(28)=20 @shuffle o_init.c:129
-rng rn2(27)=18 @shuffle o_init.c:129
-rng rn2(26)=7 @shuffle o_init.c:129
-rng rn2(25)=15 @shuffle o_init.c:129
-rng rn2(24)=10 @shuffle o_init.c:129
-rng rn2(23)=14 @shuffle o_init.c:129
-rng rn2(22)=20 @shuffle o_init.c:129
-rng rn2(21)=14 @shuffle o_init.c:129
-rng rn2(20)=12 @shuffle o_init.c:129
+rng rn2(41)=1 @shuffle o_init.c:129
+rng rn2(40)=19 @shuffle o_init.c:129
+rng rn2(39)=8 @shuffle o_init.c:129
+rng rn2(38)=7 @shuffle o_init.c:129
+rng rn2(37)=21 @shuffle o_init.c:129
+rng rn2(36)=22 @shuffle o_init.c:129
+rng rn2(35)=18 @shuffle o_init.c:129
+rng rn2(34)=7 @shuffle o_init.c:129
+rng rn2(33)=28 @shuffle o_init.c:129
+rng rn2(32)=16 @shuffle o_init.c:129
+rng rn2(31)=1 @shuffle o_init.c:129
+rng rn2(30)=0 @shuffle o_init.c:129
+rng rn2(29)=13 @shuffle o_init.c:129
+rng rn2(28)=25 @shuffle o_init.c:129
+rng rn2(27)=7 @shuffle o_init.c:129
+rng rn2(26)=3 @shuffle o_init.c:129
+rng rn2(25)=0 @shuffle o_init.c:129
+rng rn2(24)=14 @shuffle o_init.c:129
+rng rn2(23)=8 @shuffle o_init.c:129
+rng rn2(22)=1 @shuffle o_init.c:129
+rng rn2(21)=16 @shuffle o_init.c:129
+rng rn2(20)=13 @shuffle o_init.c:129
 rng rn2(19)=11 @shuffle o_init.c:129
-rng rn2(18)=11 @shuffle o_init.c:129
+rng rn2(18)=8 @shuffle o_init.c:129
+rng rn2(17)=10 @shuffle o_init.c:129
+rng rn2(16)=5 @shuffle o_init.c:129
+rng rn2(15)=13 @shuffle o_init.c:129
+rng rn2(14)=9 @shuffle o_init.c:129
+rng rn2(13)=4 @shuffle o_init.c:129
+rng rn2(12)=3 @shuffle o_init.c:129
+rng rn2(11)=8 @shuffle o_init.c:129
+rng rn2(10)=9 @shuffle o_init.c:129
+rng rn2(9)=4 @shuffle o_init.c:129
+rng rn2(8)=2 @shuffle o_init.c:129
+rng rn2(7)=3 @shuffle o_init.c:129
+rng rn2(6)=5 @shuffle o_init.c:129
+rng rn2(5)=2 @shuffle o_init.c:129
+rng rn2(4)=1 @shuffle o_init.c:129
+rng rn2(3)=2 @shuffle o_init.c:129
+rng rn2(2)=0 @shuffle o_init.c:129
+rng rn2(1)=0 @shuffle o_init.c:129
+rng rn2(41)=23 @shuffle o_init.c:129
+rng rn2(40)=22 @shuffle o_init.c:129
+rng rn2(39)=32 @shuffle o_init.c:129
+rng rn2(38)=33 @shuffle o_init.c:129
+rng rn2(37)=2 @shuffle o_init.c:129
+rng rn2(36)=17 @shuffle o_init.c:129
+rng rn2(35)=10 @shuffle o_init.c:129
+rng rn2(34)=8 @shuffle o_init.c:129
+rng rn2(33)=23 @shuffle o_init.c:129
+rng rn2(32)=31 @shuffle o_init.c:129
+rng rn2(31)=11 @shuffle o_init.c:129
+rng rn2(30)=26 @shuffle o_init.c:129
+rng rn2(29)=23 @shuffle o_init.c:129
+rng rn2(28)=2 @shuffle o_init.c:129
+rng rn2(27)=18 @shuffle o_init.c:129
+rng rn2(26)=23 @shuffle o_init.c:129
+rng rn2(25)=23 @shuffle o_init.c:129
+rng rn2(24)=13 @shuffle o_init.c:129
+rng rn2(23)=0 @shuffle o_init.c:129
+rng rn2(22)=3 @shuffle o_init.c:129
+rng rn2(21)=15 @shuffle o_init.c:129
+rng rn2(20)=15 @shuffle o_init.c:129
+rng rn2(19)=2 @shuffle o_init.c:129
+rng rn2(18)=8 @shuffle o_init.c:129
 rng rn2(17)=6 @shuffle o_init.c:129
-rng rn2(16)=11 @shuffle o_init.c:129
-rng rn2(15)=9 @shuffle o_init.c:129
-rng rn2(14)=0 @shuffle o_init.c:129
-rng rn2(13)=10 @shuffle o_init.c:129
-rng rn2(12)=6 @shuffle o_init.c:129
-rng rn2(11)=1 @shuffle o_init.c:129
-rng rn2(10)=1 @shuffle o_init.c:129
-rng rn2(9)=6 @shuffle o_init.c:129
+rng rn2(16)=15 @shuffle o_init.c:129
+rng rn2(15)=13 @shuffle o_init.c:129
+rng rn2(14)=13 @shuffle o_init.c:129
+rng rn2(13)=0 @shuffle o_init.c:129
+rng rn2(12)=8 @shuffle o_init.c:129
+rng rn2(11)=4 @shuffle o_init.c:129
+rng rn2(10)=4 @shuffle o_init.c:129
+rng rn2(9)=8 @shuffle o_init.c:129
 rng rn2(8)=6 @shuffle o_init.c:129
 rng rn2(7)=1 @shuffle o_init.c:129
-rng rn2(6)=0 @shuffle o_init.c:129
+rng rn2(6)=5 @shuffle o_init.c:129
 rng rn2(5)=0 @shuffle o_init.c:129
+rng rn2(4)=0 @shuffle o_init.c:129
+rng rn2(3)=1 @shuffle o_init.c:129
+rng rn2(2)=0 @shuffle o_init.c:129
+rng rn2(1)=0 @shuffle o_init.c:129
+rng rn2(28)=17 @shuffle o_init.c:129
+rng rn2(27)=11 @shuffle o_init.c:129
+rng rn2(26)=23 @shuffle o_init.c:129
+rng rn2(25)=15 @shuffle o_init.c:129
+rng rn2(24)=7 @shuffle o_init.c:129
+rng rn2(23)=0 @shuffle o_init.c:129
+rng rn2(22)=5 @shuffle o_init.c:129
+rng rn2(21)=19 @shuffle o_init.c:129
+rng rn2(20)=3 @shuffle o_init.c:129
+rng rn2(19)=11 @shuffle o_init.c:129
+rng rn2(18)=5 @shuffle o_init.c:129
+rng rn2(17)=1 @shuffle o_init.c:129
+rng rn2(16)=6 @shuffle o_init.c:129
+rng rn2(15)=7 @shuffle o_init.c:129
+rng rn2(14)=11 @shuffle o_init.c:129
+rng rn2(13)=0 @shuffle o_init.c:129
+rng rn2(12)=2 @shuffle o_init.c:129
+rng rn2(11)=9 @shuffle o_init.c:129
+rng rn2(10)=9 @shuffle o_init.c:129
+rng rn2(9)=5 @shuffle o_init.c:129
+rng rn2(8)=1 @shuffle o_init.c:129
+rng rn2(7)=4 @shuffle o_init.c:129
+rng rn2(6)=1 @shuffle o_init.c:129
+rng rn2(5)=3 @shuffle o_init.c:129
 rng rn2(4)=3 @shuffle o_init.c:129
 rng rn2(3)=0 @shuffle o_init.c:129
 rng rn2(2)=0 @shuffle o_init.c:129
 rng rn2(1)=0 @shuffle o_init.c:129
-rng rn2(41)=34 @shuffle o_init.c:129
-rng rn2(40)=2 @shuffle o_init.c:129
-rng rn2(39)=13 @shuffle o_init.c:129
-rng rn2(38)=28 @shuffle o_init.c:129
-rng rn2(37)=0 @shuffle o_init.c:129
-rng rn2(36)=2 @shuffle o_init.c:129
-rng rn2(35)=8 @shuffle o_init.c:129
-rng rn2(34)=11 @shuffle o_init.c:129
-rng rn2(33)=20 @shuffle o_init.c:129
-rng rn2(32)=29 @shuffle o_init.c:129
-rng rn2(31)=20 @shuffle o_init.c:129
-rng rn2(30)=22 @shuffle o_init.c:129
-rng rn2(29)=27 @shuffle o_init.c:129
-rng rn2(28)=11 @shuffle o_init.c:129
-rng rn2(27)=21 @shuffle o_init.c:129
-rng rn2(26)=13 @shuffle o_init.c:129
-rng rn2(25)=15 @shuffle o_init.c:129
-rng rn2(24)=17 @shuffle o_init.c:129
-rng rn2(23)=20 @shuffle o_init.c:129
-rng rn2(22)=12 @shuffle o_init.c:129
-rng rn2(21)=2 @shuffle o_init.c:129
-rng rn2(20)=19 @shuffle o_init.c:129
-rng rn2(19)=6 @shuffle o_init.c:129
-rng rn2(18)=14 @shuffle o_init.c:129
-rng rn2(17)=14 @shuffle o_init.c:129
-rng rn2(16)=13 @shuffle o_init.c:129
-rng rn2(15)=7 @shuffle o_init.c:129
-rng rn2(14)=2 @shuffle o_init.c:129
-rng rn2(13)=6 @shuffle o_init.c:129
-rng rn2(12)=1 @shuffle o_init.c:129
-rng rn2(11)=0 @shuffle o_init.c:129
-rng rn2(10)=0 @shuffle o_init.c:129
-rng rn2(9)=8 @shuffle o_init.c:129
-rng rn2(8)=6 @shuffle o_init.c:129
-rng rn2(7)=5 @shuffle o_init.c:129
-rng rn2(6)=2 @shuffle o_init.c:129
-rng rn2(5)=1 @shuffle o_init.c:129
-rng rn2(4)=2 @shuffle o_init.c:129
-rng rn2(3)=2 @shuffle o_init.c:129
 rng rn2(2)=1 @shuffle o_init.c:129
 rng rn2(1)=0 @shuffle o_init.c:129
-rng rn2(28)=25 @shuffle o_init.c:129
-rng rn2(27)=12 @shuffle o_init.c:129
-rng rn2(26)=1 @shuffle o_init.c:129
-rng rn2(25)=12 @shuffle o_init.c:129
-rng rn2(24)=17 @shuffle o_init.c:129
-rng rn2(23)=21 @shuffle o_init.c:129
-rng rn2(22)=10 @shuffle o_init.c:129
-rng rn2(21)=0 @shuffle o_init.c:129
-rng rn2(20)=1 @shuffle o_init.c:129
-rng rn2(19)=6 @shuffle o_init.c:129
-rng rn2(18)=1 @shuffle o_init.c:129
-rng rn2(17)=8 @shuffle o_init.c:129
-rng rn2(16)=5 @shuffle o_init.c:129
-rng rn2(15)=4 @shuffle o_init.c:129
-rng rn2(14)=6 @shuffle o_init.c:129
-rng rn2(13)=8 @shuffle o_init.c:129
-rng rn2(12)=0 @shuffle o_init.c:129
-rng rn2(11)=6 @shuffle o_init.c:129
-rng rn2(10)=9 @shuffle o_init.c:129
-rng rn2(9)=2 @shuffle o_init.c:129
-rng rn2(8)=7 @shuffle o_init.c:129
-rng rn2(7)=6 @shuffle o_init.c:129
+rng rn2(4)=2 @shuffle o_init.c:129
+rng rn2(3)=1 @shuffle o_init.c:129
+rng rn2(2)=1 @shuffle o_init.c:129
+rng rn2(1)=0 @shuffle o_init.c:129
+rng rn2(4)=2 @shuffle o_init.c:129
+rng rn2(3)=0 @shuffle o_init.c:129
+rng rn2(2)=1 @shuffle o_init.c:129
+rng rn2(1)=0 @shuffle o_init.c:129
+rng rn2(4)=2 @shuffle o_init.c:129
+rng rn2(3)=0 @shuffle o_init.c:129
+rng rn2(2)=0 @shuffle o_init.c:129
+rng rn2(1)=0 @shuffle o_init.c:129
+rng rn2(7)=4 @shuffle o_init.c:129
 rng rn2(6)=4 @shuffle o_init.c:129
 rng rn2(5)=0 @shuffle o_init.c:129
-rng rn2(4)=0 @shuffle o_init.c:129
-rng rn2(3)=0 @shuffle o_init.c:129
-rng rn2(2)=1 @shuffle o_init.c:129
-rng rn2(1)=0 @shuffle o_init.c:129
-rng rn2(2)=0 @shuffle o_init.c:129
-rng rn2(1)=0 @shuffle o_init.c:129
-rng rn2(4)=1 @shuffle o_init.c:129
-rng rn2(3)=0 @shuffle o_init.c:129
-rng rn2(2)=0 @shuffle o_init.c:129
-rng rn2(1)=0 @shuffle o_init.c:129
-rng rn2(4)=0 @shuffle o_init.c:129
-rng rn2(3)=2 @shuffle o_init.c:129
-rng rn2(2)=0 @shuffle o_init.c:129
-rng rn2(1)=0 @shuffle o_init.c:129
 rng rn2(4)=1 @shuffle o_init.c:129
 rng rn2(3)=2 @shuffle o_init.c:129
 rng rn2(2)=1 @shuffle o_init.c:129
-rng rn2(1)=0 @shuffle o_init.c:129
-rng rn2(7)=6 @shuffle o_init.c:129
-rng rn2(6)=1 @shuffle o_init.c:129
-rng rn2(5)=0 @shuffle o_init.c:129
-rng rn2(4)=1 @shuffle o_init.c:129
-rng rn2(3)=2 @shuffle o_init.c:129
-rng rn2(2)=0 @shuffle o_init.c:129
 rng rn2(1)=0 @shuffle o_init.c:129
 rng rn2(2)=0 @init_objects o_init.c:234
 step role_init ident=2
@@ -248,119 +251,110 @@ draws 0
 step u_init_misc ident=2
 draws 4
 step mklev ident=2
-draws 2281
-step makedog ident=68
-draws 0
-step u_init_inventory_attrs ident=68
-rng rn2(1)=0 @trquan u_init.c:1113
-rng rnd(2)=1 @next_ident mkobj.c:521
-rng rn2(11)=9 @mksobj_init mkobj.c:878
-rng rn2(10)=3 @mksobj_init mkobj.c:881
-rng rn2(10)=3 @blessorcurse mkobj.c:1846
-rng rn2(1)=0 @trquan u_init.c:1113
-rng rn2(1)=0 @trquan u_init.c:1113
-rng rnd(2)=2 @next_ident mkobj.c:521
-rng rn2(10)=8 @mksobj_init mkobj.c:1086
-rng rn2(11)=5 @mksobj_init mkobj.c:1090
-rng rn2(10)=1 @mksobj_init mkobj.c:1093
-rng rn2(10)=7 @blessorcurse mkobj.c:1846
-rng rn2(1)=0 @trquan u_init.c:1113
-rng rnd(1000)=935 @mkobj mkobj.c:289
-rng rnd(2)=2 @next_ident mkobj.c:521
-rng rn2(5)=3 @mksobj_init mkobj.c:1124
-rng rn2(17)=6 @blessorcurse mkobj.c:1846
-rng rn2(1)=0 @trquan u_init.c:1113
-rng rnd(28)=6 @mkobj mkobj.c:289
-rng rnd(2)=1 @next_ident mkobj.c:521
-rng rn2(3)=2 @blessorcurse mkobj.c:1846
-rng rn2(10)=5 @mksobj_init mkobj.c:1131
-rng rn2(10)=5 @mksobj_init mkobj.c:1132
-rng rn2(2)=0 @mksobj_init mkobj.c:1135
-rng rne(3)=1 @mksobj_init mkobj.c:1135
-rng rn2(5)=4 @mksobj_init mkobj.c:1141
-rng rne(3)=1 @ini_inv_adjust_obj u_init.c:1241
-rng rnd(28)=4 @mkobj mkobj.c:289
-rng rnd(2)=2 @next_ident mkobj.c:521
-rng rn2(3)=1 @blessorcurse mkobj.c:1846
-rng rn2(10)=5 @mksobj_init mkobj.c:1131
-rng rn2(10)=2 @mksobj_init mkobj.c:1132
-rng rn2(2)=0 @mksobj_init mkobj.c:1135
-rng rne(3)=1 @mksobj_init mkobj.c:1135
-rng rn2(5)=2 @mksobj_init mkobj.c:1141
-rng rne(3)=1 @ini_inv_adjust_obj u_init.c:1241
-rng rn2(1)=0 @trquan u_init.c:1113
-rng rnd(1000)=192 @mkobj mkobj.c:289
-rng rnd(2)=2 @next_ident mkobj.c:521
-rng rn2(4)=2 @blessorcurse mkobj.c:1846
-rng rnd(1000)=942 @mkobj mkobj.c:289
-rng rnd(2)=2 @next_ident mkobj.c:521
-rng rn2(4)=0 @blessorcurse mkobj.c:1846
-rng rn2(2)=0 @blessorcurse mkobj.c:1847
-rng rnd(1000)=365 @mkobj mkobj.c:289
-rng rnd(2)=1 @next_ident mkobj.c:521
-rng rn2(4)=3 @blessorcurse mkobj.c:1846
-rng rn2(1)=0 @trquan u_init.c:1113
-rng rnd(1000)=768 @mkobj mkobj.c:289
-rng rnd(2)=1 @next_ident mkobj.c:521
-rng rn2(4)=3 @blessorcurse mkobj.c:1846
-rng rnd(1000)=203 @mkobj mkobj.c:289
-rng rnd(2)=1 @next_ident mkobj.c:521
-rng rn2(4)=3 @blessorcurse mkobj.c:1846
-rng rnd(1000)=497 @mkobj mkobj.c:289
-rng rnd(2)=2 @next_ident mkobj.c:521
-rng rn2(4)=0 @blessorcurse mkobj.c:1846
-rng rn2(2)=0 @blessorcurse mkobj.c:1847
-rng rn2(1)=0 @trquan u_init.c:1113
-rng rnd(2)=1 @next_ident mkobj.c:521
-rng rn2(17)=6 @blessorcurse mkobj.c:1846
-rng rn2(1)=0 @trquan u_init.c:1113
-rng rnd(1000)=408 @mkobj mkobj.c:289
-rng rnd(2)=1 @next_ident mkobj.c:521
-rng rn2(17)=5 @blessorcurse mkobj.c:1846
-rng rn2(1)=0 @trquan u_init.c:1113
-rng rnd(2)=2 @next_ident mkobj.c:521
-rng rn2(70)=57 @mksobj_init mkobj.c:1026
-rng rn2(1)=0 @trquan u_init.c:1113
-rng rn2(4)=0 @ini_inv_adjust_obj u_init.c:1236
-rng rn2(5)=3 @u_init_role u_init.c:776
-rng rn2(100)=99 @rnd_attr attrib.c:684
-rng rn2(100)=50 @rnd_attr attrib.c:684
-rng rn2(100)=82 @rnd_attr attrib.c:684
+draws 2177
+step makedog ident=57
+step u_init_inventory_attrs ident=57
+rng rn2(1)=0 @trquan u_init.c:1116
+rng rnd(2)=2 @next_ident mkobj.c:528
+rng rn2(11)=6 @mksobj_init mkobj.c:885
+rng rn2(10)=8 @mksobj_init mkobj.c:888
+rng rn2(10)=4 @blessorcurse mkobj.c:1879
+rng rn2(1)=0 @trquan u_init.c:1116
+rng rn2(1)=0 @trquan u_init.c:1116
+rng rnd(2)=2 @next_ident mkobj.c:528
+rng rn2(10)=4 @mksobj_init mkobj.c:1092
+rng rn2(11)=9 @mksobj_init mkobj.c:1096
+rng rn2(10)=1 @mksobj_init mkobj.c:1099
+rng rn2(10)=3 @blessorcurse mkobj.c:1879
+rng rn2(1)=0 @trquan u_init.c:1116
+rng rnd(1000)=335 @mkobj_otyp_from_oclass mkobj.c:288
+rng rnd(2)=2 @next_ident mkobj.c:528
+rng rn2(5)=0 @mksobj_init mkobj.c:1130
+rng rn2(17)=4 @blessorcurse mkobj.c:1879
+rng rn2(1)=0 @trquan u_init.c:1116
+rng rnd(28)=22 @mkobj_otyp_from_oclass mkobj.c:288
+rng rnd(2)=2 @next_ident mkobj.c:528
+rng rn2(10)=5 @mksobj_init mkobj.c:1149
+rng rnd(28)=7 @mkobj_otyp_from_oclass mkobj.c:288
+rng rnd(2)=2 @next_ident mkobj.c:528
+rng rn2(10)=0 @mksobj_init mkobj.c:1149
+rng rn2(1)=0 @trquan u_init.c:1116
+rng rnd(1000)=122 @mkobj_otyp_from_oclass mkobj.c:288
+rng rnd(2)=2 @next_ident mkobj.c:528
+rng rn2(4)=3 @blessorcurse mkobj.c:1879
+rng rnd(1000)=526 @mkobj_otyp_from_oclass mkobj.c:288
+rng rnd(2)=2 @next_ident mkobj.c:528
+rng rn2(4)=0 @blessorcurse mkobj.c:1879
+rng rn2(2)=0 @blessorcurse mkobj.c:1880
+rng rnd(1000)=395 @mkobj_otyp_from_oclass mkobj.c:288
+rng rnd(2)=1 @next_ident mkobj.c:528
+rng rn2(4)=2 @blessorcurse mkobj.c:1879
+rng rn2(1)=0 @trquan u_init.c:1116
+rng rnd(1000)=154 @mkobj_otyp_from_oclass mkobj.c:288
+rng rnd(2)=1 @next_ident mkobj.c:528
+rng rn2(4)=0 @blessorcurse mkobj.c:1879
+rng rn2(2)=0 @blessorcurse mkobj.c:1880
+rng rnd(1000)=393 @mkobj_otyp_from_oclass mkobj.c:288
+rng rnd(2)=2 @next_ident mkobj.c:528
+rng rn2(4)=0 @blessorcurse mkobj.c:1879
+rng rn2(2)=0 @blessorcurse mkobj.c:1880
+rng rnd(1000)=158 @mkobj_otyp_from_oclass mkobj.c:288
+rng rnd(2)=2 @next_ident mkobj.c:528
+rng rn2(4)=2 @blessorcurse mkobj.c:1879
+rng rn2(1)=0 @trquan u_init.c:1116
+rng rnd(2)=1 @next_ident mkobj.c:528
+rng rn2(17)=11 @blessorcurse mkobj.c:1879
+rng rn2(1)=0 @trquan u_init.c:1116
+rng rnd(1000)=592 @mkobj_otyp_from_oclass mkobj.c:288
+rng rnd(1000)=21 @mkobj_otyp_from_oclass mkobj.c:288
+rng rnd(2)=1 @next_ident mkobj.c:528
+rng rn2(17)=6 @blessorcurse mkobj.c:1879
+rng rn2(1)=0 @trquan u_init.c:1116
+rng rnd(2)=1 @next_ident mkobj.c:528
+rng rn2(70)=14 @mksobj_init mkobj.c:1032
+rng rn2(1)=0 @trquan u_init.c:1116
+rng rn2(4)=3 @ini_inv_adjust_obj u_init.c:1234
+rng rn2(5)=4 @u_init_role u_init.c:776
+rng rn2(100)=86 @rnd_attr attrib.c:684
+rng rn2(100)=89 @rnd_attr attrib.c:684
+rng rn2(100)=29 @rnd_attr attrib.c:684
 rng rn2(100)=16 @rnd_attr attrib.c:684
-rng rn2(100)=79 @rnd_attr attrib.c:684
-rng rn2(100)=6 @rnd_attr attrib.c:684
-rng rn2(100)=85 @rnd_attr attrib.c:684
-rng rn2(100)=43 @rnd_attr attrib.c:684
-rng rn2(100)=26 @rnd_attr attrib.c:684
-rng rn2(100)=45 @rnd_attr attrib.c:684
-rng rn2(100)=68 @rnd_attr attrib.c:684
-rng rn2(100)=75 @rnd_attr attrib.c:684
+rng rn2(100)=48 @rnd_attr attrib.c:684
 rng rn2(100)=51 @rnd_attr attrib.c:684
-rng rn2(100)=78 @rnd_attr attrib.c:684
-rng rn2(100)=74 @rnd_attr attrib.c:684
-rng rn2(100)=76 @rnd_attr attrib.c:684
-rng rn2(100)=58 @rnd_attr attrib.c:684
+rng rn2(100)=33 @rnd_attr attrib.c:684
+rng rn2(100)=98 @rnd_attr attrib.c:684
+rng rn2(100)=89 @rnd_attr attrib.c:684
+rng rn2(100)=84 @rnd_attr attrib.c:684
+rng rn2(100)=5 @rnd_attr attrib.c:684
+rng rn2(100)=27 @rnd_attr attrib.c:684
+rng rn2(100)=40 @rnd_attr attrib.c:684
+rng rn2(100)=42 @rnd_attr attrib.c:684
+rng rn2(100)=81 @rnd_attr attrib.c:684
+rng rn2(100)=70 @rnd_attr attrib.c:684
 rng rn2(100)=12 @rnd_attr attrib.c:684
 rng rn2(100)=88 @rnd_attr attrib.c:684
-rng rn2(100)=37 @rnd_attr attrib.c:684
-rng rn2(100)=14 @rnd_attr attrib.c:684
-rng rn2(100)=27 @rnd_attr attrib.c:684
-rng rn2(100)=22 @rnd_attr attrib.c:684
-rng rn2(100)=69 @rnd_attr attrib.c:684
-rng rn2(100)=44 @rnd_attr attrib.c:684
-rng rn2(100)=81 @rnd_attr attrib.c:684
+rng rn2(100)=7 @rnd_attr attrib.c:684
+rng rn2(100)=3 @rnd_attr attrib.c:684
+rng rn2(100)=71 @rnd_attr attrib.c:684
+rng rn2(100)=0 @rnd_attr attrib.c:684
 rng rn2(100)=17 @rnd_attr attrib.c:684
-rng rn2(100)=75 @rnd_attr attrib.c:684
-rng rn2(100)=1 @rnd_attr attrib.c:684
-rng rn2(100)=44 @rnd_attr attrib.c:684
-rng rn2(20)=7 @vary_init_attr attrib.c:769
+rng rn2(100)=13 @rnd_attr attrib.c:684
+rng rn2(100)=81 @rnd_attr attrib.c:684
+rng rn2(100)=29 @rnd_attr attrib.c:684
+rng rn2(100)=86 @rnd_attr attrib.c:684
+rng rn2(100)=43 @rnd_attr attrib.c:684
+rng rn2(100)=38 @rnd_attr attrib.c:684
+rng rn2(100)=19 @rnd_attr attrib.c:684
+rng rn2(100)=76 @rnd_attr attrib.c:684
+rng rn2(100)=8 @rnd_attr attrib.c:684
 rng rn2(20)=5 @vary_init_attr attrib.c:769
-rng rn2(20)=2 @vary_init_attr attrib.c:769
-rng rn2(20)=12 @vary_init_attr attrib.c:769
-rng rn2(20)=12 @vary_init_attr attrib.c:769
 rng rn2(20)=8 @vary_init_attr attrib.c:769
-step u_init_skills_discoveries ident=89
-step newgame_end ident=89
+rng rn2(20)=3 @vary_init_attr attrib.c:769
+rng rn2(20)=2 @vary_init_attr attrib.c:769
+rng rn2(20)=6 @vary_init_attr attrib.c:769
+rng rn2(20)=1 @vary_init_attr attrib.c:769
+step u_init_skills_discoveries ident=80
+step newgame_end ident=80
 draws 4
 msg Hello wizard, welcome to NetHack!  You are a neutral male human Wizard.
 cmd key #
@@ -463,10 +457,10 @@ probe type 93 name="cornuthaum" descr="conical hat" color=4 material=cloth name_
 probe type 94 name="dunce cap" descr="conical hat" color=4 material=cloth name_known=0 encountered=0 uname="" tough=0 prob=5
 probe type 95 name="dented pot" descr="" color=0 material=iron name_known=1 encountered=0 uname="" tough=0 prob=2
 probe type 96 name="helm of brilliance" descr="crystal helmet" color=15 material=glass name_known=0 encountered=0 uname="" tough=0 prob=6
-probe type 97 name="helmet" descr="etched helmet" color=2 material=iron name_known=0 encountered=0 uname="" tough=0 prob=10
+probe type 97 name="helmet" descr="crested helmet" color=6 material=iron name_known=0 encountered=0 uname="" tough=0 prob=10
 probe type 98 name="helm of caution" descr="plumed helmet" color=6 material=iron name_known=0 encountered=0 uname="" tough=0 prob=6
-probe type 99 name="helm of opposite alignment" descr="crested helmet" color=6 material=iron name_known=0 encountered=0 uname="" tough=0 prob=10
-probe type 100 name="helm of telepathy" descr="visored helmet" color=6 material=iron name_known=0 encountered=0 uname="" tough=0 prob=4
+probe type 99 name="helm of opposite alignment" descr="visored helmet" color=6 material=iron name_known=0 encountered=0 uname="" tough=0 prob=10
+probe type 100 name="helm of telepathy" descr="etched helmet" color=2 material=iron name_known=0 encountered=0 uname="" tough=0 prob=4
 probe type 101 name="gray dragon scale mail" descr="" color=7 material=dragonhide name_known=1 encountered=0 uname="" tough=0 prob=0
 probe type 102 name="gold dragon scale mail" descr="" color=11 material=dragonhide name_known=1 encountered=0 uname="" tough=0 prob=0
 probe type 103 name="silver dragon scale mail" descr="" color=14 material=dragonhide name_known=1 encountered=0 uname="" tough=0 prob=0
@@ -512,10 +506,10 @@ probe type 142 name="oilskin cloak" descr="slippery cloak" color=3 material=clot
 probe type 143 name="robe" descr="" color=1 material=cloth name_known=1 encountered=0 uname="" tough=0 prob=6
 probe type 144 name="alchemy smock" descr="apron" color=15 material=cloth name_known=0 encountered=0 uname="" tough=0 prob=11
 probe type 145 name="leather cloak" descr="" color=3 material=leather name_known=1 encountered=0 uname="" tough=0 prob=8
-probe type 146 name="cloak of protection" descr="opera cloak" color=13 material=cloth name_known=0 encountered=0 uname="" tough=0 prob=11
-probe type 147 name="cloak of invisibility" descr="piece of cloth" color=3 material=cloth name_known=0 encountered=0 uname="" tough=0 prob=12
+probe type 146 name="cloak of protection" descr="ornamental cope" color=15 material=cloth name_known=0 encountered=0 uname="" tough=0 prob=11
+probe type 147 name="cloak of invisibility" descr="opera cloak" color=13 material=cloth name_known=0 encountered=0 uname="" tough=0 prob=12
 probe type 148 name="cloak of magic resistance" descr="tattered cape" color=3 material=cloth name_known=1 encountered=1 uname="" tough=0 prob=6
-probe type 149 name="cloak of displacement" descr="ornamental cope" color=15 material=cloth name_known=0 encountered=0 uname="" tough=0 prob=12
+probe type 149 name="cloak of displacement" descr="piece of cloth" color=3 material=cloth name_known=0 encountered=0 uname="" tough=0 prob=12
 probe type 150 name="small shield" descr="wooden shield" color=3 material=wooden name_known=0 encountered=0 uname="" tough=0 prob=6
 probe type 151 name="shield of drain resistance" descr="wooden shield" color=3 material=wooden name_known=0 encountered=0 uname="" tough=0 prob=12
 probe type 152 name="shield of shock resistance" descr="wooden shield" color=3 material=wooden name_known=0 encountered=0 uname="" tough=0 prob=12
@@ -525,59 +519,59 @@ probe type 155 name="orcish shield" descr="red-eyed shield" color=1 material=iro
 probe type 156 name="large shield" descr="" color=6 material=iron name_known=1 encountered=0 uname="" tough=0 prob=4
 probe type 157 name="dwarvish roundshield" descr="large round shield" color=6 material=iron name_known=0 encountered=0 uname="" tough=0 prob=3
 probe type 158 name="shield of reflection" descr="polished silver shield" color=7 material=silver name_known=0 encountered=0 uname="" tough=0 prob=7
-probe type 159 name="leather gloves" descr="old gloves" color=3 material=leather name_known=0 encountered=0 uname="" tough=0 prob=15
-probe type 160 name="gauntlets of fumbling" descr="fencing gloves" color=3 material=leather name_known=0 encountered=0 uname="" tough=0 prob=8
-probe type 161 name="gauntlets of power" descr="riding gloves" color=3 material=iron name_known=0 encountered=0 uname="" tough=0 prob=8
-probe type 162 name="gauntlets of dexterity" descr="padded gloves" color=3 material=leather name_known=0 encountered=0 uname="" tough=0 prob=8
+probe type 159 name="leather gloves" descr="riding gloves" color=3 material=leather name_known=0 encountered=0 uname="" tough=0 prob=15
+probe type 160 name="gauntlets of fumbling" descr="padded gloves" color=3 material=leather name_known=0 encountered=0 uname="" tough=0 prob=8
+probe type 161 name="gauntlets of power" descr="fencing gloves" color=3 material=iron name_known=0 encountered=0 uname="" tough=0 prob=8
+probe type 162 name="gauntlets of dexterity" descr="old gloves" color=3 material=leather name_known=0 encountered=0 uname="" tough=0 prob=8
 probe type 163 name="low boots" descr="walking shoes" color=3 material=leather name_known=0 encountered=0 uname="" tough=0 prob=23
 probe type 164 name="iron shoes" descr="hard shoes" color=6 material=iron name_known=0 encountered=0 uname="" tough=0 prob=7
 probe type 165 name="high boots" descr="jackboots" color=3 material=leather name_known=0 encountered=0 uname="" tough=0 prob=14
-probe type 166 name="speed boots" descr="snow boots" color=3 material=leather name_known=0 encountered=0 uname="" tough=0 prob=12
-probe type 167 name="water walking boots" descr="hiking boots" color=3 material=leather name_known=0 encountered=0 uname="" tough=0 prob=12
-probe type 168 name="jumping boots" descr="jungle boots" color=3 material=leather name_known=0 encountered=0 uname="" tough=0 prob=12
-probe type 169 name="elven boots" descr="buckled boots" color=3 material=leather name_known=0 encountered=0 uname="" tough=0 prob=12
-probe type 170 name="kicking boots" descr="combat boots" color=3 material=iron name_known=0 encountered=0 uname="" tough=0 prob=12
-probe type 171 name="fumble boots" descr="riding boots" color=3 material=leather name_known=0 encountered=0 uname="" tough=0 prob=12
-probe type 172 name="levitation boots" descr="mud boots" color=3 material=leather name_known=0 encountered=0 uname="" tough=0 prob=12
-probe type 173 name="adornment" descr="tiger eye" color=3 material=gemstone name_known=0 encountered=0 uname="" tough=0 prob=1
-probe type 174 name="gain strength" descr="twisted" color=6 material=iron name_known=0 encountered=0 uname="" tough=0 prob=1
-probe type 175 name="gain constitution" descr="opal" color=7 material=stone name_known=0 encountered=0 uname="" tough=0 prob=1
-probe type 176 name="increase accuracy" descr="jade" color=2 material=gemstone name_known=1 encountered=1 uname="" tough=0 prob=1
-probe type 177 name="increase damage" descr="steel" color=6 material=iron name_known=0 encountered=0 uname="" tough=1 prob=1
-probe type 178 name="protection" descr="shiny" color=14 material=iron name_known=1 encountered=1 uname="" tough=0 prob=1
-probe type 179 name="regeneration" descr="engagement" color=6 material=iron name_known=0 encountered=0 uname="" tough=0 prob=1
-probe type 180 name="searching" descr="wooden" color=3 material=wooden name_known=0 encountered=0 uname="" tough=0 prob=1
-probe type 181 name="stealth" descr="emerald" color=10 material=gemstone name_known=0 encountered=0 uname="" tough=1 prob=1
-probe type 182 name="sustain ability" descr="coral" color=9 material=stone name_known=0 encountered=0 uname="" tough=0 prob=1
-probe type 183 name="levitation" descr="topaz" color=6 material=gemstone name_known=0 encountered=0 uname="" tough=1 prob=1
-probe type 184 name="hunger" descr="clay" color=1 material=stone name_known=0 encountered=0 uname="" tough=0 prob=1
-probe type 185 name="aggravate monster" descr="moonstone" color=7 material=stone name_known=0 encountered=0 uname="" tough=0 prob=1
-probe type 186 name="conflict" descr="silver" color=7 material=silver name_known=0 encountered=0 uname="" tough=0 prob=1
-probe type 187 name="warning" descr="agate" color=1 material=gemstone name_known=0 encountered=0 uname="" tough=0 prob=1
-probe type 188 name="poison resistance" descr="bronze" color=11 material=copper name_known=0 encountered=0 uname="" tough=0 prob=1
+probe type 166 name="speed boots" descr="buckled boots" color=3 material=leather name_known=0 encountered=0 uname="" tough=0 prob=12
+probe type 167 name="water walking boots" descr="riding boots" color=3 material=leather name_known=0 encountered=0 uname="" tough=0 prob=12
+probe type 168 name="jumping boots" descr="hiking boots" color=3 material=leather name_known=0 encountered=0 uname="" tough=0 prob=12
+probe type 169 name="elven boots" descr="combat boots" color=3 material=leather name_known=0 encountered=0 uname="" tough=0 prob=12
+probe type 170 name="kicking boots" descr="snow boots" color=3 material=iron name_known=0 encountered=0 uname="" tough=0 prob=12
+probe type 171 name="fumble boots" descr="mud boots" color=3 material=leather name_known=0 encountered=0 uname="" tough=0 prob=12
+probe type 172 name="levitation boots" descr="jungle boots" color=3 material=leather name_known=0 encountered=0 uname="" tough=0 prob=12
+probe type 173 name="adornment" descr="gold" color=11 material=gold name_known=0 encountered=0 uname="" tough=0 prob=1
+probe type 174 name="gain strength" descr="opal" color=7 material=stone name_known=0 encountered=0 uname="" tough=0 prob=1
+probe type 175 name="gain constitution" descr="bronze" color=11 material=copper name_known=0 encountered=0 uname="" tough=0 prob=1
+probe type 176 name="increase accuracy" descr="iron" color=6 material=iron name_known=0 encountered=0 uname="" tough=0 prob=1
+probe type 177 name="increase damage" descr="twisted" color=6 material=iron name_known=0 encountered=0 uname="" tough=0 prob=1
+probe type 178 name="protection" descr="ruby" color=1 material=gemstone name_known=0 encountered=0 uname="" tough=1 prob=1
+probe type 179 name="regeneration" descr="shiny" color=14 material=iron name_known=1 encountered=1 uname="" tough=0 prob=1
+probe type 180 name="searching" descr="moonstone" color=7 material=stone name_known=0 encountered=0 uname="" tough=0 prob=1
+probe type 181 name="stealth" descr="ivory" color=15 material=bone name_known=0 encountered=0 uname="" tough=0 prob=1
+probe type 182 name="sustain ability" descr="topaz" color=6 material=gemstone name_known=0 encountered=0 uname="" tough=1 prob=1
+probe type 183 name="levitation" descr="silver" color=7 material=silver name_known=0 encountered=0 uname="" tough=0 prob=1
+probe type 184 name="hunger" descr="emerald" color=10 material=gemstone name_known=0 encountered=0 uname="" tough=1 prob=1
+probe type 185 name="aggravate monster" descr="tiger eye" color=3 material=gemstone name_known=0 encountered=0 uname="" tough=0 prob=1
+probe type 186 name="conflict" descr="wooden" color=3 material=wooden name_known=0 encountered=0 uname="" tough=0 prob=1
+probe type 187 name="warning" descr="pearl" color=15 material=bone name_known=0 encountered=0 uname="" tough=0 prob=1
+probe type 188 name="poison resistance" descr="clay" color=1 material=stone name_known=0 encountered=0 uname="" tough=0 prob=1
 probe type 189 name="fire resistance" descr="wire" color=6 material=iron name_known=0 encountered=0 uname="" tough=0 prob=1
-probe type 190 name="cold resistance" descr="diamond" color=15 material=gemstone name_known=0 encountered=0 uname="" tough=1 prob=1
-probe type 191 name="shock resistance" descr="ruby" color=1 material=gemstone name_known=0 encountered=0 uname="" tough=1 prob=1
-probe type 192 name="free action" descr="sapphire" color=4 material=gemstone name_known=0 encountered=0 uname="" tough=1 prob=1
-probe type 193 name="slow digestion" descr="gold" color=11 material=gold name_known=0 encountered=0 uname="" tough=0 prob=1
-probe type 194 name="teleportation" descr="brass" color=11 material=copper name_known=0 encountered=0 uname="" tough=0 prob=1
-probe type 195 name="teleport control" descr="black onyx" color=0 material=stone name_known=0 encountered=0 uname="" tough=0 prob=1
-probe type 196 name="polymorph" descr="pearl" color=15 material=bone name_known=0 encountered=0 uname="" tough=0 prob=1
-probe type 197 name="polymorph control" descr="ivory" color=15 material=bone name_known=0 encountered=0 uname="" tough=0 prob=1
-probe type 198 name="invisibility" descr="iron" color=6 material=iron name_known=0 encountered=0 uname="" tough=0 prob=1
-probe type 199 name="see invisible" descr="granite" color=7 material=stone name_known=0 encountered=0 uname="" tough=0 prob=1
-probe type 200 name="protection from shape changers" descr="copper" color=11 material=copper name_known=0 encountered=0 uname="" tough=0 prob=1
-probe type 201 name="amulet of ESP" descr="cubical" color=6 material=iron name_known=0 encountered=0 uname="" tough=0 prob=120
-probe type 202 name="amulet of life saving" descr="perforated" color=6 material=iron name_known=0 encountered=0 uname="" tough=0 prob=75
-probe type 203 name="amulet of strangulation" descr="pyramidal" color=6 material=iron name_known=0 encountered=0 uname="" tough=0 prob=115
-probe type 204 name="amulet of restful sleep" descr="spherical" color=6 material=iron name_known=0 encountered=0 uname="" tough=0 prob=115
-probe type 205 name="amulet versus poison" descr="oval" color=6 material=iron name_known=0 encountered=0 uname="" tough=0 prob=115
-probe type 206 name="amulet of change" descr="concave" color=6 material=iron name_known=0 encountered=0 uname="" tough=0 prob=115
-probe type 207 name="amulet of unchanging" descr="square" color=6 material=iron name_known=0 encountered=0 uname="" tough=0 prob=60
-probe type 208 name="amulet of reflection" descr="hexagonal" color=6 material=iron name_known=0 encountered=0 uname="" tough=0 prob=75
-probe type 209 name="amulet of magical breathing" descr="octagonal" color=6 material=iron name_known=0 encountered=0 uname="" tough=0 prob=75
-probe type 210 name="amulet of guarding" descr="triangular" color=6 material=iron name_known=0 encountered=0 uname="" tough=0 prob=75
-probe type 211 name="amulet of flying" descr="circular" color=6 material=iron name_known=0 encountered=0 uname="" tough=0 prob=60
+probe type 190 name="cold resistance" descr="jade" color=2 material=gemstone name_known=0 encountered=0 uname="" tough=0 prob=1
+probe type 191 name="shock resistance" descr="steel" color=6 material=iron name_known=0 encountered=0 uname="" tough=1 prob=1
+probe type 192 name="free action" descr="black onyx" color=0 material=stone name_known=0 encountered=0 uname="" tough=0 prob=1
+probe type 193 name="slow digestion" descr="agate" color=1 material=gemstone name_known=0 encountered=0 uname="" tough=0 prob=1
+probe type 194 name="teleportation" descr="coral" color=9 material=stone name_known=1 encountered=1 uname="" tough=0 prob=1
+probe type 195 name="teleport control" descr="sapphire" color=4 material=gemstone name_known=0 encountered=0 uname="" tough=1 prob=1
+probe type 196 name="polymorph" descr="copper" color=11 material=copper name_known=0 encountered=0 uname="" tough=0 prob=1
+probe type 197 name="polymorph control" descr="brass" color=11 material=copper name_known=0 encountered=0 uname="" tough=0 prob=1
+probe type 198 name="invisibility" descr="granite" color=7 material=stone name_known=0 encountered=0 uname="" tough=0 prob=1
+probe type 199 name="see invisible" descr="engagement" color=6 material=iron name_known=0 encountered=0 uname="" tough=0 prob=1
+probe type 200 name="protection from shape changers" descr="diamond" color=15 material=gemstone name_known=0 encountered=0 uname="" tough=1 prob=1
+probe type 201 name="amulet of ESP" descr="spherical" color=6 material=iron name_known=0 encountered=0 uname="" tough=0 prob=120
+probe type 202 name="amulet of life saving" descr="triangular" color=6 material=iron name_known=0 encountered=0 uname="" tough=0 prob=75
+probe type 203 name="amulet of strangulation" descr="oval" color=6 material=iron name_known=0 encountered=0 uname="" tough=0 prob=115
+probe type 204 name="amulet of restful sleep" descr="circular" color=6 material=iron name_known=0 encountered=0 uname="" tough=0 prob=115
+probe type 205 name="amulet versus poison" descr="perforated" color=6 material=iron name_known=0 encountered=0 uname="" tough=0 prob=115
+probe type 206 name="amulet of change" descr="cubical" color=6 material=iron name_known=0 encountered=0 uname="" tough=0 prob=115
+probe type 207 name="amulet of unchanging" descr="octagonal" color=6 material=iron name_known=0 encountered=0 uname="" tough=0 prob=60
+probe type 208 name="amulet of reflection" descr="square" color=6 material=iron name_known=0 encountered=0 uname="" tough=0 prob=75
+probe type 209 name="amulet of magical breathing" descr="hexagonal" color=6 material=iron name_known=0 encountered=0 uname="" tough=0 prob=75
+probe type 210 name="amulet of guarding" descr="pyramidal" color=6 material=iron name_known=0 encountered=0 uname="" tough=0 prob=75
+probe type 211 name="amulet of flying" descr="concave" color=6 material=iron name_known=0 encountered=0 uname="" tough=0 prob=60
 probe type 212 name="cheap plastic imitation of the Amulet of Yendor" descr="Amulet of Yendor" color=6 material=plastic name_known=0 encountered=0 uname="" tough=0 prob=0
 probe type 213 name="Amulet of Yendor" descr="Amulet of Yendor" color=6 material=mithril name_known=0 encountered=0 uname="" tough=0 prob=0
 probe type 214 name="large box" descr="" color=3 material=wooden name_known=1 encountered=0 uname="" tough=0 prob=40
@@ -664,146 +658,146 @@ probe type 294 name="K-ration" descr="" color=3 material=organic name_known=1 en
 probe type 295 name="C-ration" descr="" color=3 material=organic name_known=1 encountered=0 uname="" tough=0 prob=0
 probe type 296 name="tin" descr="" color=6 material=metal name_known=1 encountered=0 uname="" tough=0 prob=75
 probe type 297 name="gain ability" descr="black" color=0 material=glass name_known=0 encountered=0 uname="" tough=0 prob=40
-probe type 298 name="restore ability" descr="puce" color=1 material=glass name_known=0 encountered=0 uname="" tough=0 prob=40
-probe type 299 name="confusion" descr="purple-red" color=5 material=glass name_known=0 encountered=0 uname="" tough=0 prob=40
-probe type 300 name="blindness" descr="cyan" color=6 material=glass name_known=0 encountered=0 uname="" tough=0 prob=30
-probe type 301 name="paralysis" descr="yellow" color=11 material=glass name_known=0 encountered=0 uname="" tough=0 prob=40
-probe type 302 name="speed" descr="pink" color=13 material=glass name_known=1 encountered=1 uname="" tough=0 prob=40
-probe type 303 name="levitation" descr="brilliant blue" color=12 material=glass name_known=0 encountered=0 uname="" tough=0 prob=40
-probe type 304 name="hallucination" descr="smoky" color=7 material=glass name_known=0 encountered=0 uname="" tough=0 prob=30
-probe type 305 name="invisibility" descr="fizzy" color=6 material=glass name_known=0 encountered=0 uname="" tough=0 prob=40
-probe type 306 name="see invisible" descr="orange" color=9 material=glass name_known=1 encountered=1 uname="" tough=0 prob=40
-probe type 307 name="healing" descr="cloudy" color=15 material=glass name_known=0 encountered=0 uname="" tough=0 prob=115
-probe type 308 name="extra healing" descr="swirly" color=3 material=glass name_known=0 encountered=0 uname="" tough=0 prob=45
-probe type 309 name="gain level" descr="white" color=15 material=glass name_known=0 encountered=0 uname="" tough=0 prob=20
-probe type 310 name="enlightenment" descr="golden" color=11 material=glass name_known=0 encountered=0 uname="" tough=0 prob=20
-probe type 311 name="monster detection" descr="bubbly" color=15 material=glass name_known=0 encountered=0 uname="" tough=0 prob=40
-probe type 312 name="object detection" descr="dark" color=0 material=glass name_known=0 encountered=0 uname="" tough=0 prob=40
-probe type 313 name="gain energy" descr="milky" color=15 material=glass name_known=0 encountered=0 uname="" tough=0 prob=40
-probe type 314 name="sleeping" descr="magenta" color=5 material=glass name_known=0 encountered=0 uname="" tough=0 prob=40
-probe type 315 name="full healing" descr="sky blue" color=6 material=glass name_known=0 encountered=0 uname="" tough=0 prob=10
-probe type 316 name="polymorph" descr="emerald" color=10 material=glass name_known=0 encountered=0 uname="" tough=0 prob=10
-probe type 317 name="booze" descr="murky" color=3 material=glass name_known=0 encountered=0 uname="" tough=0 prob=40
-probe type 318 name="sickness" descr="brown" color=3 material=glass name_known=0 encountered=0 uname="" tough=0 prob=40
-probe type 319 name="fruit juice" descr="effervescent" color=7 material=glass name_known=0 encountered=0 uname="" tough=0 prob=40
-probe type 320 name="acid" descr="dark green" color=2 material=glass name_known=0 encountered=0 uname="" tough=0 prob=10
-probe type 321 name="oil" descr="ruby" color=1 material=glass name_known=0 encountered=0 uname="" tough=0 prob=30
-probe type 322 name="water" descr="clear" color=6 material=glass name_known=1 encountered=1 uname="" tough=0 prob=80
-probe type 323 name="enchant armor" descr="EIRIS SAZUN IDISI" color=15 material=paper name_known=0 encountered=0 uname="" tough=0 prob=63
-probe type 324 name="destroy armor" descr="STRC PRST SKRZ KRK" color=15 material=paper name_known=0 encountered=0 uname="" tough=0 prob=45
-probe type 325 name="confuse monster" descr="GARVEN DEH" color=15 material=paper name_known=0 encountered=0 uname="" tough=0 prob=53
-probe type 326 name="scare monster" descr="FOOBIE BLETCH" color=15 material=paper name_known=0 encountered=0 uname="" tough=0 prob=35
-probe type 327 name="remove curse" descr="ZELGO MER" color=15 material=paper name_known=1 encountered=1 uname="" tough=0 prob=65
-probe type 328 name="enchant weapon" descr="ABRA KA DABRA" color=15 material=paper name_known=0 encountered=0 uname="" tough=0 prob=80
-probe type 329 name="create monster" descr="MAPIRO MAHAMA DIROMAT" color=15 material=paper name_known=0 encountered=0 uname="" tough=0 prob=45
-probe type 330 name="taming" descr="TEMOV" color=15 material=paper name_known=0 encountered=0 uname="" tough=0 prob=15
-probe type 331 name="genocide" descr="DAIYEN FOOELS" color=15 material=paper name_known=0 encountered=0 uname="" tough=0 prob=15
-probe type 332 name="light" descr="KO BATE" color=15 material=paper name_known=1 encountered=1 uname="" tough=0 prob=90
-probe type 333 name="teleportation" descr="ZLORFIK" color=15 material=paper name_known=0 encountered=0 uname="" tough=0 prob=55
-probe type 334 name="gold detection" descr="VERR YED HORRE" color=15 material=paper name_known=0 encountered=0 uname="" tough=0 prob=33
-probe type 335 name="food detection" descr="LEP GEX VEN ZEA" color=15 material=paper name_known=0 encountered=0 uname="" tough=0 prob=25
-probe type 336 name="identify" descr="HAPAX LEGOMENON" color=15 material=paper name_known=1 encountered=1 uname="" tough=0 prob=180
-probe type 337 name="magic mapping" descr="GNIK SISI VLE" color=15 material=paper name_known=0 encountered=0 uname="" tough=0 prob=45
-probe type 338 name="amnesia" descr="PRIRUTSENIE" color=15 material=paper name_known=0 encountered=0 uname="" tough=0 prob=35
-probe type 339 name="fire" descr="VENZAR BORGAVVE" color=15 material=paper name_known=0 encountered=0 uname="" tough=0 prob=30
-probe type 340 name="earth" descr="FNORD" color=15 material=paper name_known=0 encountered=0 uname="" tough=0 prob=18
-probe type 341 name="punishment" descr="ELAM EBOW" color=15 material=paper name_known=0 encountered=0 uname="" tough=0 prob=15
-probe type 342 name="charging" descr="XOR OTA" color=15 material=paper name_known=0 encountered=0 uname="" tough=0 prob=15
-probe type 343 name="stinking cloud" descr="PRATYAVAYAH" color=15 material=paper name_known=0 encountered=0 uname="" tough=0 prob=15
-probe type 344 name="" descr="KERNOD WEL" color=15 material=paper name_known=0 encountered=0 uname="" tough=0 prob=0
-probe type 345 name="" descr="XIXAXA XOXAXA XUXAXA" color=15 material=paper name_known=0 encountered=0 uname="" tough=0 prob=0
-probe type 346 name="" descr="VELOX NEB" color=15 material=paper name_known=0 encountered=0 uname="" tough=0 prob=0
-probe type 347 name="" descr="ASHPD SODALG" color=15 material=paper name_known=0 encountered=0 uname="" tough=0 prob=0
-probe type 348 name="" descr="GHOTI" color=15 material=paper name_known=0 encountered=0 uname="" tough=0 prob=0
-probe type 349 name="" descr="PHOL ENDE WODAN" color=15 material=paper name_known=0 encountered=0 uname="" tough=0 prob=0
-probe type 350 name="" descr="KIRJE" color=15 material=paper name_known=0 encountered=0 uname="" tough=0 prob=0
-probe type 351 name="" descr="VAS CORP BET MANI" color=15 material=paper name_known=0 encountered=0 uname="" tough=0 prob=0
-probe type 352 name="" descr="LOREM IPSUM" color=15 material=paper name_known=0 encountered=0 uname="" tough=0 prob=0
-probe type 353 name="" descr="ANDOVA BEGARIN" color=15 material=paper name_known=0 encountered=0 uname="" tough=0 prob=0
-probe type 354 name="" descr="VE FORBRYDERNE" color=15 material=paper name_known=0 encountered=0 uname="" tough=0 prob=0
-probe type 355 name="" descr="THARR" color=15 material=paper name_known=0 encountered=0 uname="" tough=0 prob=0
-probe type 356 name="" descr="HACKEM MUCHE" color=15 material=paper name_known=0 encountered=0 uname="" tough=0 prob=0
-probe type 357 name="" descr="ELBIB YLOH" color=15 material=paper name_known=0 encountered=0 uname="" tough=0 prob=0
-probe type 358 name="" descr="NR 9" color=15 material=paper name_known=0 encountered=0 uname="" tough=0 prob=0
-probe type 359 name="" descr="ETAOIN SHRDLU" color=15 material=paper name_known=0 encountered=0 uname="" tough=0 prob=0
-probe type 360 name="" descr="JUYED AWK YACC" color=15 material=paper name_known=0 encountered=0 uname="" tough=0 prob=0
-probe type 361 name="" descr="READ ME" color=15 material=paper name_known=0 encountered=0 uname="" tough=0 prob=0
+probe type 298 name="restore ability" descr="pink" color=13 material=glass name_known=0 encountered=0 uname="" tough=0 prob=40
+probe type 299 name="confusion" descr="fizzy" color=6 material=glass name_known=0 encountered=0 uname="" tough=0 prob=40
+probe type 300 name="blindness" descr="dark" color=0 material=glass name_known=1 encountered=1 uname="" tough=0 prob=30
+probe type 301 name="paralysis" descr="puce" color=1 material=glass name_known=0 encountered=0 uname="" tough=0 prob=40
+probe type 302 name="speed" descr="emerald" color=10 material=glass name_known=0 encountered=0 uname="" tough=0 prob=40
+probe type 303 name="levitation" descr="effervescent" color=7 material=glass name_known=0 encountered=0 uname="" tough=0 prob=40
+probe type 304 name="hallucination" descr="orange" color=9 material=glass name_known=0 encountered=0 uname="" tough=0 prob=30
+probe type 305 name="invisibility" descr="sky blue" color=6 material=glass name_known=0 encountered=0 uname="" tough=0 prob=40
+probe type 306 name="see invisible" descr="bubbly" color=15 material=glass name_known=0 encountered=0 uname="" tough=0 prob=40
+probe type 307 name="healing" descr="ruby" color=1 material=glass name_known=1 encountered=1 uname="" tough=0 prob=115
+probe type 308 name="extra healing" descr="murky" color=3 material=glass name_known=1 encountered=1 uname="" tough=0 prob=45
+probe type 309 name="gain level" descr="dark green" color=2 material=glass name_known=0 encountered=0 uname="" tough=0 prob=20
+probe type 310 name="enlightenment" descr="swirly" color=3 material=glass name_known=0 encountered=0 uname="" tough=0 prob=20
+probe type 311 name="monster detection" descr="brilliant blue" color=12 material=glass name_known=0 encountered=0 uname="" tough=0 prob=40
+probe type 312 name="object detection" descr="magenta" color=5 material=glass name_known=0 encountered=0 uname="" tough=0 prob=40
+probe type 313 name="gain energy" descr="white" color=15 material=glass name_known=0 encountered=0 uname="" tough=0 prob=40
+probe type 314 name="sleeping" descr="yellow" color=11 material=glass name_known=0 encountered=0 uname="" tough=0 prob=40
+probe type 315 name="full healing" descr="smoky" color=7 material=glass name_known=0 encountered=0 uname="" tough=0 prob=10
+probe type 316 name="polymorph" descr="cyan" color=6 material=glass name_known=0 encountered=0 uname="" tough=0 prob=10
+probe type 317 name="booze" descr="brown" color=3 material=glass name_known=0 encountered=0 uname="" tough=0 prob=40
+probe type 318 name="sickness" descr="milky" color=15 material=glass name_known=0 encountered=0 uname="" tough=0 prob=40
+probe type 319 name="fruit juice" descr="purple-red" color=5 material=glass name_known=0 encountered=0 uname="" tough=0 prob=40
+probe type 320 name="acid" descr="cloudy" color=15 material=glass name_known=0 encountered=0 uname="" tough=0 prob=10
+probe type 321 name="oil" descr="golden" color=11 material=glass name_known=0 encountered=0 uname="" tough=0 prob=30
+probe type 322 name="water" descr="clear" color=6 material=glass name_known=0 encountered=0 uname="" tough=0 prob=80
+probe type 323 name="enchant armor" descr="JUYED AWK YACC" color=15 material=paper name_known=0 encountered=0 uname="" tough=0 prob=63
+probe type 324 name="destroy armor" descr="VELOX NEB" color=15 material=paper name_known=0 encountered=0 uname="" tough=0 prob=45
+probe type 325 name="confuse monster" descr="VENZAR BORGAVVE" color=15 material=paper name_known=1 encountered=1 uname="" tough=0 prob=53
+probe type 326 name="scare monster" descr="NR 9" color=15 material=paper name_known=0 encountered=0 uname="" tough=0 prob=35
+probe type 327 name="remove curse" descr="ETAOIN SHRDLU" color=15 material=paper name_known=0 encountered=0 uname="" tough=0 prob=65
+probe type 328 name="enchant weapon" descr="FNORD" color=15 material=paper name_known=0 encountered=0 uname="" tough=0 prob=80
+probe type 329 name="create monster" descr="READ ME" color=15 material=paper name_known=0 encountered=0 uname="" tough=0 prob=45
+probe type 330 name="taming" descr="ELAM EBOW" color=15 material=paper name_known=1 encountered=1 uname="" tough=0 prob=15
+probe type 331 name="genocide" descr="GHOTI" color=15 material=paper name_known=0 encountered=0 uname="" tough=0 prob=15
+probe type 332 name="light" descr="PRATYAVAYAH" color=15 material=paper name_known=0 encountered=0 uname="" tough=0 prob=90
+probe type 333 name="teleportation" descr="THARR" color=15 material=paper name_known=0 encountered=0 uname="" tough=0 prob=55
+probe type 334 name="gold detection" descr="XIXAXA XOXAXA XUXAXA" color=15 material=paper name_known=0 encountered=0 uname="" tough=0 prob=33
+probe type 335 name="food detection" descr="VERR YED HORRE" color=15 material=paper name_known=0 encountered=0 uname="" tough=0 prob=25
+probe type 336 name="identify" descr="VAS CORP BET MANI" color=15 material=paper name_known=0 encountered=0 uname="" tough=0 prob=180
+probe type 337 name="magic mapping" descr="FOOBIE BLETCH" color=15 material=paper name_known=0 encountered=0 uname="" tough=0 prob=45
+probe type 338 name="amnesia" descr="VE FORBRYDERNE" color=15 material=paper name_known=0 encountered=0 uname="" tough=0 prob=35
+probe type 339 name="fire" descr="ANDOVA BEGARIN" color=15 material=paper name_known=0 encountered=0 uname="" tough=0 prob=30
+probe type 340 name="earth" descr="ZLORFIK" color=15 material=paper name_known=0 encountered=0 uname="" tough=0 prob=18
+probe type 341 name="punishment" descr="LOREM IPSUM" color=15 material=paper name_known=0 encountered=0 uname="" tough=0 prob=15
+probe type 342 name="charging" descr="ZELGO MER" color=15 material=paper name_known=0 encountered=0 uname="" tough=0 prob=15
+probe type 343 name="stinking cloud" descr="ELBIB YLOH" color=15 material=paper name_known=0 encountered=0 uname="" tough=0 prob=15
+probe type 344 name="" descr="EIRIS SAZUN IDISI" color=15 material=paper name_known=0 encountered=0 uname="" tough=0 prob=0
+probe type 345 name="" descr="HAPAX LEGOMENON" color=15 material=paper name_known=0 encountered=0 uname="" tough=0 prob=0
+probe type 346 name="" descr="KIRJE" color=15 material=paper name_known=0 encountered=0 uname="" tough=0 prob=0
+probe type 347 name="" descr="PRIRUTSENIE" color=15 material=paper name_known=0 encountered=0 uname="" tough=0 prob=0
+probe type 348 name="" descr="ASHPD SODALG" color=15 material=paper name_known=0 encountered=0 uname="" tough=0 prob=0
+probe type 349 name="" descr="XOR OTA" color=15 material=paper name_known=0 encountered=0 uname="" tough=0 prob=0
+probe type 350 name="" descr="HACKEM MUCHE" color=15 material=paper name_known=0 encountered=0 uname="" tough=0 prob=0
+probe type 351 name="" descr="GNIK SISI VLE" color=15 material=paper name_known=0 encountered=0 uname="" tough=0 prob=0
+probe type 352 name="" descr="KO BATE" color=15 material=paper name_known=0 encountered=0 uname="" tough=0 prob=0
+probe type 353 name="" descr="KERNOD WEL" color=15 material=paper name_known=0 encountered=0 uname="" tough=0 prob=0
+probe type 354 name="" descr="STRC PRST SKRZ KRK" color=15 material=paper name_known=0 encountered=0 uname="" tough=0 prob=0
+probe type 355 name="" descr="DAIYEN FOOELS" color=15 material=paper name_known=0 encountered=0 uname="" tough=0 prob=0
+probe type 356 name="" descr="PHOL ENDE WODAN" color=15 material=paper name_known=0 encountered=0 uname="" tough=0 prob=0
+probe type 357 name="" descr="MAPIRO MAHAMA DIROMAT" color=15 material=paper name_known=0 encountered=0 uname="" tough=0 prob=0
+probe type 358 name="" descr="GARVEN DEH" color=15 material=paper name_known=0 encountered=0 uname="" tough=0 prob=0
+probe type 359 name="" descr="YUM YUM" color=15 material=paper name_known=0 encountered=0 uname="" tough=0 prob=0
+probe type 360 name="" descr="ABRA KA DABRA" color=15 material=paper name_known=0 encountered=0 uname="" tough=0 prob=0
+probe type 361 name="" descr="TEMOV" color=15 material=paper name_known=0 encountered=0 uname="" tough=0 prob=0
 probe type 362 name="" descr="DUAM XNAHT" color=15 material=paper name_known=0 encountered=0 uname="" tough=0 prob=0
-probe type 363 name="" descr="YUM YUM" color=15 material=paper name_known=0 encountered=0 uname="" tough=0 prob=0
+probe type 363 name="" descr="LEP GEX VEN ZEA" color=15 material=paper name_known=0 encountered=0 uname="" tough=0 prob=0
 probe type 364 name="mail" descr="stamped" color=15 material=paper name_known=0 encountered=0 uname="" tough=0 prob=0
 probe type 365 name="blank paper" descr="unlabeled" color=15 material=paper name_known=0 encountered=0 uname="" tough=0 prob=28
-probe type 366 name="dig" descr="gold" color=11 material=paper name_known=0 encountered=0 uname="" tough=0 prob=20
-probe type 367 name="magic missile" descr="dog eared" color=15 material=paper name_known=1 encountered=0 uname="" tough=0 prob=45
-probe type 368 name="fireball" descr="dark green" color=2 material=paper name_known=0 encountered=0 uname="" tough=0 prob=20
-probe type 369 name="cone of cold" descr="bronze" color=11 material=paper name_known=0 encountered=0 uname="" tough=0 prob=10
-probe type 370 name="sleep" descr="mottled" color=15 material=paper name_known=1 encountered=0 uname="" tough=0 prob=30
-probe type 371 name="finger of death" descr="leathery" color=3 material=paper name_known=0 encountered=0 uname="" tough=0 prob=5
-probe type 372 name="light" descr="light green" color=10 material=paper name_known=1 encountered=0 uname="" tough=0 prob=45
-probe type 373 name="detect monsters" descr="light blue" color=12 material=paper name_known=1 encountered=0 uname="" tough=0 prob=43
-probe type 374 name="healing" descr="gray" color=7 material=paper name_known=1 encountered=0 uname="" tough=0 prob=40
-probe type 375 name="knock" descr="thin" color=15 material=paper name_known=1 encountered=0 uname="" tough=0 prob=25
-probe type 376 name="force bolt" descr="dusty" color=15 material=paper name_known=1 encountered=1 uname="" tough=0 prob=30
-probe type 377 name="confuse monster" descr="silver" color=7 material=paper name_known=1 encountered=0 uname="" tough=0 prob=49
-probe type 378 name="cure blindness" descr="thick" color=15 material=paper name_known=0 encountered=0 uname="" tough=0 prob=25
-probe type 379 name="drain life" descr="tan" color=3 material=paper name_known=1 encountered=0 uname="" tough=0 prob=10
-probe type 380 name="slow monster" descr="glittering" color=15 material=paper name_known=1 encountered=1 uname="" tough=0 prob=30
-probe type 381 name="wizard lock" descr="white" color=15 material=paper name_known=0 encountered=0 uname="" tough=0 prob=25
-probe type 382 name="create monster" descr="vellum" color=3 material=leather name_known=0 encountered=0 uname="" tough=0 prob=35
-probe type 383 name="detect food" descr="parchment" color=3 material=leather name_known=0 encountered=0 uname="" tough=0 prob=30
-probe type 384 name="cause fear" descr="pink" color=13 material=paper name_known=1 encountered=0 uname="" tough=0 prob=25
-probe type 385 name="clairvoyance" descr="turquoise" color=14 material=paper name_known=0 encountered=0 uname="" tough=0 prob=15
-probe type 386 name="cure sickness" descr="purple" color=5 material=paper name_known=0 encountered=0 uname="" tough=0 prob=32
-probe type 387 name="charm monster" descr="checkered" color=7 material=paper name_known=0 encountered=0 uname="" tough=0 prob=20
-probe type 388 name="haste self" descr="ragged" color=15 material=paper name_known=0 encountered=0 uname="" tough=0 prob=33
-probe type 389 name="detect unseen" descr="dull" color=15 material=paper name_known=0 encountered=0 uname="" tough=0 prob=20
-probe type 390 name="levitation" descr="stained" color=15 material=paper name_known=0 encountered=0 uname="" tough=0 prob=20
-probe type 391 name="extra healing" descr="velvet" color=5 material=paper name_known=0 encountered=0 uname="" tough=0 prob=27
-probe type 392 name="restore ability" descr="orange" color=9 material=paper name_known=0 encountered=0 uname="" tough=0 prob=25
-probe type 393 name="invisibility" descr="wrinkled" color=15 material=paper name_known=0 encountered=0 uname="" tough=0 prob=20
-probe type 394 name="detect treasure" descr="cyan" color=6 material=paper name_known=0 encountered=0 uname="" tough=0 prob=20
-probe type 395 name="remove curse" descr="red" color=1 material=paper name_known=0 encountered=0 uname="" tough=0 prob=25
-probe type 396 name="magic mapping" descr="dark brown" color=3 material=paper name_known=0 encountered=0 uname="" tough=0 prob=18
-probe type 397 name="identify" descr="dark blue" color=4 material=paper name_known=0 encountered=0 uname="" tough=0 prob=20
-probe type 398 name="turn undead" descr="magenta" color=5 material=paper name_known=0 encountered=0 uname="" tough=0 prob=16
-probe type 399 name="polymorph" descr="yellow" color=11 material=paper name_known=0 encountered=0 uname="" tough=0 prob=10
-probe type 400 name="teleport away" descr="light brown" color=3 material=paper name_known=0 encountered=0 uname="" tough=0 prob=15
-probe type 401 name="create familiar" descr="violet" color=5 material=paper name_known=0 encountered=0 uname="" tough=0 prob=10
-probe type 402 name="cancellation" descr="cloth" color=3 material=paper name_known=0 encountered=0 uname="" tough=0 prob=15
-probe type 403 name="protection" descr="indigo" color=4 material=paper name_known=1 encountered=0 uname="" tough=0 prob=18
-probe type 404 name="jumping" descr="copper" color=11 material=paper name_known=1 encountered=0 uname="" tough=0 prob=20
-probe type 405 name="stone to flesh" descr="plaid" color=2 material=paper name_known=0 encountered=0 uname="" tough=0 prob=15
-probe type 406 name="chain lightning" descr="shining" color=15 material=paper name_known=1 encountered=0 uname="" tough=0 prob=25
+probe type 366 name="dig" descr="violet" color=5 material=paper name_known=0 encountered=0 uname="" tough=0 prob=20
+probe type 367 name="magic missile" descr="parchment" color=3 material=leather name_known=1 encountered=1 uname="" tough=0 prob=45
+probe type 368 name="fireball" descr="gold" color=11 material=paper name_known=0 encountered=0 uname="" tough=0 prob=20
+probe type 369 name="cone of cold" descr="shining" color=15 material=paper name_known=0 encountered=0 uname="" tough=0 prob=10
+probe type 370 name="sleep" descr="cloth" color=3 material=paper name_known=1 encountered=0 uname="" tough=0 prob=30
+probe type 371 name="finger of death" descr="purple" color=5 material=paper name_known=0 encountered=0 uname="" tough=0 prob=5
+probe type 372 name="light" descr="turquoise" color=14 material=paper name_known=1 encountered=0 uname="" tough=0 prob=45
+probe type 373 name="detect monsters" descr="dark green" color=2 material=paper name_known=1 encountered=0 uname="" tough=0 prob=43
+probe type 374 name="healing" descr="bronze" color=11 material=paper name_known=1 encountered=0 uname="" tough=0 prob=40
+probe type 375 name="knock" descr="checkered" color=7 material=paper name_known=1 encountered=0 uname="" tough=0 prob=25
+probe type 376 name="force bolt" descr="magenta" color=5 material=paper name_known=1 encountered=1 uname="" tough=0 prob=30
+probe type 377 name="confuse monster" descr="dull" color=15 material=paper name_known=1 encountered=0 uname="" tough=0 prob=49
+probe type 378 name="cure blindness" descr="glittering" color=15 material=paper name_known=0 encountered=0 uname="" tough=0 prob=25
+probe type 379 name="drain life" descr="leathery" color=3 material=paper name_known=1 encountered=0 uname="" tough=0 prob=10
+probe type 380 name="slow monster" descr="copper" color=11 material=paper name_known=1 encountered=0 uname="" tough=0 prob=30
+probe type 381 name="wizard lock" descr="thin" color=15 material=paper name_known=0 encountered=0 uname="" tough=0 prob=25
+probe type 382 name="create monster" descr="thick" color=15 material=paper name_known=0 encountered=0 uname="" tough=0 prob=35
+probe type 383 name="detect food" descr="dusty" color=15 material=paper name_known=0 encountered=0 uname="" tough=0 prob=30
+probe type 384 name="cause fear" descr="light blue" color=12 material=paper name_known=1 encountered=0 uname="" tough=0 prob=25
+probe type 385 name="clairvoyance" descr="stained" color=15 material=paper name_known=0 encountered=0 uname="" tough=0 prob=15
+probe type 386 name="cure sickness" descr="yellow" color=11 material=paper name_known=0 encountered=0 uname="" tough=0 prob=32
+probe type 387 name="charm monster" descr="dog eared" color=15 material=paper name_known=0 encountered=0 uname="" tough=0 prob=20
+probe type 388 name="haste self" descr="tan" color=3 material=paper name_known=0 encountered=0 uname="" tough=0 prob=33
+probe type 389 name="detect unseen" descr="white" color=15 material=paper name_known=0 encountered=0 uname="" tough=0 prob=20
+probe type 390 name="levitation" descr="cyan" color=6 material=paper name_known=0 encountered=0 uname="" tough=0 prob=20
+probe type 391 name="extra healing" descr="pink" color=13 material=paper name_known=0 encountered=0 uname="" tough=0 prob=27
+probe type 392 name="restore ability" descr="mottled" color=15 material=paper name_known=0 encountered=0 uname="" tough=0 prob=25
+probe type 393 name="invisibility" descr="plaid" color=2 material=paper name_known=0 encountered=0 uname="" tough=0 prob=20
+probe type 394 name="detect treasure" descr="gray" color=7 material=paper name_known=0 encountered=0 uname="" tough=0 prob=20
+probe type 395 name="remove curse" descr="orange" color=9 material=paper name_known=0 encountered=0 uname="" tough=0 prob=25
+probe type 396 name="magic mapping" descr="ragged" color=15 material=paper name_known=0 encountered=0 uname="" tough=0 prob=18
+probe type 397 name="identify" descr="indigo" color=4 material=paper name_known=0 encountered=0 uname="" tough=0 prob=20
+probe type 398 name="turn undead" descr="dark brown" color=3 material=paper name_known=0 encountered=0 uname="" tough=0 prob=16
+probe type 399 name="polymorph" descr="light brown" color=3 material=paper name_known=0 encountered=0 uname="" tough=0 prob=10
+probe type 400 name="teleport away" descr="vellum" color=3 material=leather name_known=0 encountered=0 uname="" tough=0 prob=15
+probe type 401 name="create familiar" descr="light green" color=10 material=paper name_known=0 encountered=0 uname="" tough=0 prob=10
+probe type 402 name="cancellation" descr="red" color=1 material=paper name_known=0 encountered=0 uname="" tough=0 prob=15
+probe type 403 name="protection" descr="wrinkled" color=15 material=paper name_known=1 encountered=0 uname="" tough=0 prob=18
+probe type 404 name="jumping" descr="silver" color=7 material=paper name_known=1 encountered=0 uname="" tough=0 prob=20
+probe type 405 name="stone to flesh" descr="velvet" color=5 material=paper name_known=0 encountered=0 uname="" tough=0 prob=15
+probe type 406 name="chain lightning" descr="dark blue" color=4 material=paper name_known=1 encountered=0 uname="" tough=0 prob=25
 probe type 407 name="blank paper" descr="plain" color=15 material=paper name_known=0 encountered=0 uname="" tough=0 prob=18
 probe type 408 name="novel" descr="paperback" color=12 material=paper name_known=0 encountered=0 uname="" tough=0 prob=1
 probe type 409 name="Book of the Dead" descr="papyrus" color=15 material=paper name_known=0 encountered=0 uname="" tough=0 prob=0
-probe type 410 name="light" descr="forked" color=3 material=wooden name_known=0 encountered=0 uname="" tough=0 prob=95
-probe type 411 name="secret door detection" descr="platinum" color=15 material=platinum name_known=0 encountered=0 uname="" tough=0 prob=50
-probe type 412 name="enlightenment" descr="maple" color=3 material=wooden name_known=0 encountered=0 uname="" tough=0 prob=15
-probe type 413 name="create monster" descr="zinc" color=6 material=metal name_known=0 encountered=0 uname="" tough=0 prob=50
-probe type 414 name="wishing" descr="short" color=6 material=iron name_known=0 encountered=0 uname="" tough=0 prob=5
-probe type 415 name="stasis" descr="spiked" color=6 material=iron name_known=0 encountered=0 uname="" tough=0 prob=45
-probe type 416 name="nothing" descr="aluminum" color=6 material=metal name_known=0 encountered=0 uname="" tough=0 prob=25
-probe type 417 name="striking" descr="ebony" color=3 material=wooden name_known=0 encountered=0 uname="" tough=0 prob=30
-probe type 418 name="make invisible" descr="tin" color=6 material=metal name_known=0 encountered=0 uname="" tough=0 prob=45
-probe type 419 name="slow monster" descr="crystal" color=14 material=glass name_known=0 encountered=0 uname="" tough=0 prob=50
-probe type 420 name="speed monster" descr="copper" color=11 material=copper name_known=0 encountered=0 uname="" tough=0 prob=50
-probe type 421 name="undead turning" descr="steel" color=6 material=iron name_known=0 encountered=0 uname="" tough=0 prob=50
-probe type 422 name="polymorph" descr="uranium" color=6 material=metal name_known=0 encountered=0 uname="" tough=0 prob=45
-probe type 423 name="cancellation" descr="silver" color=7 material=silver name_known=0 encountered=0 uname="" tough=0 prob=45
-probe type 424 name="teleportation" descr="hexagonal" color=6 material=iron name_known=0 encountered=0 uname="" tough=0 prob=45
-probe type 425 name="opening" descr="long" color=6 material=iron name_known=0 encountered=0 uname="" tough=0 prob=30
-probe type 426 name="locking" descr="oak" color=3 material=wooden name_known=0 encountered=0 uname="" tough=0 prob=30
-probe type 427 name="probing" descr="marble" color=7 material=stone name_known=0 encountered=0 uname="" tough=0 prob=30
+probe type 410 name="light" descr="uranium" color=6 material=metal name_known=0 encountered=0 uname="" tough=0 prob=95
+probe type 411 name="secret door detection" descr="silver" color=7 material=silver name_known=0 encountered=0 uname="" tough=0 prob=50
+probe type 412 name="enlightenment" descr="forked" color=3 material=wooden name_known=0 encountered=0 uname="" tough=0 prob=15
+probe type 413 name="create monster" descr="iron" color=6 material=iron name_known=0 encountered=0 uname="" tough=0 prob=50
+probe type 414 name="wishing" descr="copper" color=11 material=copper name_known=0 encountered=0 uname="" tough=0 prob=5
+probe type 415 name="stasis" descr="redwood" color=1 material=wooden name_known=0 encountered=0 uname="" tough=0 prob=25
+probe type 416 name="nothing" descr="pine" color=3 material=wooden name_known=0 encountered=0 uname="" tough=0 prob=25
+probe type 417 name="striking" descr="spiked" color=6 material=iron name_known=0 encountered=0 uname="" tough=0 prob=30
+probe type 418 name="make invisible" descr="oak" color=3 material=wooden name_known=1 encountered=1 uname="" tough=0 prob=45
+probe type 419 name="slow monster" descr="hexagonal" color=6 material=iron name_known=0 encountered=0 uname="" tough=0 prob=50
+probe type 420 name="speed monster" descr="zinc" color=6 material=metal name_known=0 encountered=0 uname="" tough=0 prob=50
+probe type 421 name="undead turning" descr="balsa" color=3 material=wooden name_known=0 encountered=0 uname="" tough=0 prob=50
+probe type 422 name="polymorph" descr="maple" color=3 material=wooden name_known=0 encountered=0 uname="" tough=0 prob=45
+probe type 423 name="cancellation" descr="tin" color=6 material=metal name_known=0 encountered=0 uname="" tough=0 prob=45
+probe type 424 name="teleportation" descr="crystal" color=14 material=glass name_known=0 encountered=0 uname="" tough=0 prob=45
+probe type 425 name="opening" descr="brass" color=11 material=copper name_known=0 encountered=0 uname="" tough=0 prob=30
+probe type 426 name="locking" descr="marble" color=7 material=stone name_known=0 encountered=0 uname="" tough=0 prob=40
+probe type 427 name="probing" descr="ebony" color=3 material=wooden name_known=0 encountered=0 uname="" tough=0 prob=40
 probe type 428 name="digging" descr="jeweled" color=7 material=iron name_known=0 encountered=0 uname="" tough=0 prob=40
-probe type 429 name="magic missile" descr="pine" color=3 material=wooden name_known=0 encountered=0 uname="" tough=0 prob=50
-probe type 430 name="fire" descr="iron" color=6 material=iron name_known=0 encountered=0 uname="" tough=0 prob=40
+probe type 429 name="magic missile" descr="curved" color=6 material=iron name_known=0 encountered=0 uname="" tough=0 prob=50
+probe type 430 name="fire" descr="short" color=6 material=iron name_known=0 encountered=0 uname="" tough=0 prob=40
 probe type 431 name="cold" descr="iridium" color=14 material=metal name_known=0 encountered=0 uname="" tough=0 prob=40
-probe type 432 name="sleep" descr="redwood" color=1 material=wooden name_known=1 encountered=1 uname="" tough=0 prob=50
-probe type 433 name="death" descr="balsa" color=3 material=wooden name_known=0 encountered=0 uname="" tough=0 prob=5
-probe type 434 name="lightning" descr="curved" color=6 material=iron name_known=0 encountered=0 uname="" tough=0 prob=40
-probe type 435 name="" descr="glass" color=14 material=glass name_known=0 encountered=0 uname="" tough=0 prob=0
-probe type 436 name="" descr="brass" color=11 material=copper name_known=0 encountered=0 uname="" tough=0 prob=0
-probe type 437 name="" descr="runed" color=6 material=iron name_known=0 encountered=0 uname="" tough=0 prob=0
+probe type 432 name="sleep" descr="long" color=6 material=iron name_known=0 encountered=0 uname="" tough=0 prob=50
+probe type 433 name="death" descr="glass" color=14 material=glass name_known=0 encountered=0 uname="" tough=0 prob=5
+probe type 434 name="lightning" descr="aluminum" color=6 material=metal name_known=0 encountered=0 uname="" tough=0 prob=40
+probe type 435 name="" descr="platinum" color=15 material=platinum name_known=0 encountered=0 uname="" tough=0 prob=0
+probe type 436 name="" descr="runed" color=6 material=iron name_known=0 encountered=0 uname="" tough=0 prob=0
+probe type 437 name="" descr="steel" color=6 material=iron name_known=0 encountered=0 uname="" tough=0 prob=0
 probe type 438 name="gold piece" descr="" color=11 material=gold name_known=1 encountered=0 uname="" tough=0 prob=1000
 probe type 439 name="dilithium crystal" descr="white" color=15 material=gemstone name_known=0 encountered=0 uname="" tough=0 prob=0
 probe type 440 name="diamond" descr="white" color=15 material=gemstone name_known=0 encountered=0 uname="" tough=1 prob=0
@@ -847,20 +841,19 @@ probe type 477 name="heavy iron ball" descr="" color=6 material=iron name_known=
 probe type 478 name="iron chain" descr="" color=6 material=iron name_known=1 encountered=0 uname="" tough=0 prob=1000
 probe type 479 name="splash of blinding venom" descr="splash of venom" color=3 material=liquid name_known=0 encountered=0 uname="" tough=0 prob=500
 probe type 480 name="splash of acid venom" descr="splash of venom" color=3 material=liquid name_known=0 encountered=0 uname="" tough=0 prob=500
-probe pack invlet=a owornmask=256 name="quarterstaff" o_id=68 otyp=79 owt=40 quan=1 spe=1 blessed=1 known=1 dknown=1 bknown=1 rknown=1 corpsenm=-1 age=1
-probe pack invlet=b owornmask=2 name="cloak of magic resistance" o_id=69 otyp=148 owt=10 quan=1 spe=0 known=1 dknown=1 bknown=1 rknown=1 corpsenm=-1 age=1
-probe pack invlet=c owornmask=0 name="sleep" o_id=71 otyp=432 owt=7 quan=1 spe=7 known=1 dknown=1 bknown=1 rknown=1 corpsenm=-1 age=1
-probe pack invlet=d owornmask=0 name="protection" o_id=73 otyp=178 owt=3 quan=1 spe=1 known=1 dknown=1 bknown=1 rknown=1 corpsenm=-1 age=1
-probe pack invlet=e owornmask=0 name="increase accuracy" o_id=74 otyp=176 owt=3 quan=1 spe=1 known=1 dknown=1 bknown=1 rknown=1 corpsenm=-1 age=1
-probe pack invlet=f owornmask=0 name="speed" o_id=76 otyp=302 owt=20 quan=1 spe=0 known=1 dknown=1 bknown=1 rknown=1 age=1
-probe pack invlet=g owornmask=0 name="water" o_id=78 otyp=322 owt=20 quan=1 spe=0 known=1 dknown=1 bknown=1 rknown=1 age=1
-probe pack invlet=h owornmask=0 name="see invisible" o_id=80 otyp=306 owt=20 quan=1 spe=0 known=1 dknown=1 bknown=1 rknown=1 age=1
-probe pack invlet=i owornmask=0 name="identify" o_id=81 otyp=336 owt=5 quan=1 spe=0 known=1 dknown=1 bknown=1 rknown=1 corpsenm=-1 age=1
-probe pack invlet=j owornmask=0 name="remove curse" o_id=82 otyp=327 owt=5 quan=1 spe=0 known=1 dknown=1 bknown=1 rknown=1 corpsenm=-1 age=1
-probe pack invlet=k owornmask=0 name="light" o_id=83 otyp=332 owt=5 quan=1 spe=0 known=1 dknown=1 bknown=1 rknown=1 corpsenm=-1 age=1
-probe pack invlet=l owornmask=0 name="force bolt" o_id=85 otyp=376 owt=50 quan=1 spe=0 blessed=1 known=1 dknown=1 bknown=1 rknown=1 corpsenm=-1 age=1
-probe pack invlet=m owornmask=0 name="slow monster" o_id=86 otyp=380 owt=50 quan=1 spe=0 known=1 dknown=1 bknown=1 rknown=1 corpsenm=-1 age=1
-probe pack invlet=n owornmask=0 name="magic marker" o_id=87 otyp=242 owt=2 quan=1 spe=19 known=1 dknown=1 bknown=1 rknown=1 corpsenm=-1 age=1
+probe pack invlet=a owornmask=256 name="quarterstaff" o_id=57 otyp=79 owt=40 quan=1 spe=1 blessed=1 known=1 dknown=1 bknown=1 rknown=1 corpsenm=-1 age=1
+probe pack invlet=b owornmask=2 name="cloak of magic resistance" o_id=59 otyp=148 owt=10 quan=1 spe=0 known=1 dknown=1 bknown=1 rknown=1 corpsenm=-1 age=1
+probe pack invlet=c owornmask=0 name="make invisible" o_id=61 otyp=418 owt=7 quan=1 spe=4 known=1 dknown=1 bknown=1 rknown=1 corpsenm=-1 age=1
+probe pack invlet=d owornmask=0 name="teleportation" o_id=63 otyp=194 owt=3 quan=1 spe=0 known=1 dknown=1 bknown=1 rknown=1 corpsenm=-1 age=1
+probe pack invlet=e owornmask=0 name="regeneration" o_id=65 otyp=179 owt=3 quan=1 spe=0 known=1 dknown=1 bknown=1 rknown=1 corpsenm=-1 age=1
+probe pack invlet=f owornmask=0 name="blindness" o_id=67 otyp=300 owt=20 quan=1 spe=0 known=1 dknown=1 bknown=1 rknown=1 age=1
+probe pack invlet=g owornmask=0 name="extra healing" o_id=69 otyp=308 owt=20 quan=1 spe=0 known=1 dknown=1 bknown=1 rknown=1 age=1
+probe pack invlet=h owornmask=0 name="healing" o_id=71 otyp=307 owt=20 quan=1 spe=0 known=1 dknown=1 bknown=1 rknown=1 age=1
+probe pack invlet=i owornmask=0 name="confuse monster" o_id=72 otyp=325 owt=10 quan=2 spe=0 known=1 dknown=1 bknown=1 rknown=1 corpsenm=-1 age=1
+probe pack invlet=j owornmask=0 name="taming" o_id=73 otyp=330 owt=5 quan=1 spe=0 known=1 dknown=1 bknown=1 rknown=1 corpsenm=-1 age=1
+probe pack invlet=k owornmask=0 name="force bolt" o_id=77 otyp=376 owt=50 quan=1 spe=0 blessed=1 known=1 dknown=1 bknown=1 rknown=1 corpsenm=-1 age=1
+probe pack invlet=l owornmask=0 name="magic missile" o_id=78 otyp=367 owt=50 quan=1 spe=0 known=1 dknown=1 bknown=1 rknown=1 corpsenm=-1 age=1
+probe pack invlet=m owornmask=0 name="magic marker" o_id=79 otyp=242 owt=2 quan=1 spe=22 known=1 dknown=1 bknown=1 rknown=1 corpsenm=-1 age=1
 cmd key \
 win Discoveries, by order of discovery within each class
 win
@@ -869,30 +862,29 @@ win   quarterstaff (staff)
 win Armor
 win   cloak of magic resistance (tattered cape)
 win Scrolls
-win   scroll of identify (HAPAX LEGOMENON)
-win   scroll of remove curse (ZELGO MER)
-win   scroll of light (KO BATE)
+win   scroll of confuse monster (VENZAR BORGAVVE)
+win   scroll of taming (ELAM EBOW)
 win Spellbooks
-win   spellbook of force bolt (dusty)
-win   spellbook of slow monster (glittering)
-win * spellbook of magic missile (dog eared)
-win * spellbook of sleep (mottled)
-win * spellbook of light (light green)
-win * spellbook of detect monsters (light blue)
-win * spellbook of healing (gray)
-win * spellbook of knock (thin)
-win * spellbook of confuse monster (silver)
-win * spellbook of drain life (tan)
-win * spellbook of cause fear (pink)
-win * spellbook of protection (indigo)
-win * spellbook of jumping (copper)
-win * spellbook of chain lightning (shining)
+win   spellbook of force bolt (magenta)
+win   spellbook of magic missile (parchment)
+win * spellbook of sleep (cloth)
+win * spellbook of light (turquoise)
+win * spellbook of detect monsters (dark green)
+win * spellbook of healing (bronze)
+win * spellbook of knock (checkered)
+win * spellbook of confuse monster (dull)
+win * spellbook of drain life (leathery)
+win * spellbook of slow monster (copper)
+win * spellbook of cause fear (light blue)
+win * spellbook of protection (wrinkled)
+win * spellbook of jumping (silver)
+win * spellbook of chain lightning (dark blue)
 win Potions
-win   potion of speed (pink)
-win   potion of water (clear)
-win   potion of see invisible (orange)
+win   potion of blindness (dark)
+win   potion of extra healing (murky)
+win   potion of healing (ruby)
 win Rings
-win   ring of protection (shiny)
-win   ring of increase accuracy (jade)
+win   ring of teleportation (coral)
+win   ring of regeneration (shiny)
 win Wands
-win   wand of sleep (redwood)
+win   wand of make invisible (oak)

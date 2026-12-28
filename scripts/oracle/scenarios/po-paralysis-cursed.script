@@ -1,7 +1,7 @@
 ; po-paralysis-cursed: she drinks a cursed potion of paralysis
 @turns
 @magic
-@want @peffect_paralysis potion\.c:893\b
+@want @peffect_paralysis potion\.c:902\b
 yn-default n
 setup
 identify

@@ -77,8 +77,8 @@ cmd key w
 ask What do you want to wield? [- abc or ?*]
 cmd yn c
 msg c - a +0 long sword (weapon in right hand).
-rng rn2(70)=48 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(85)=2 @moveloop_core allmain.c:360
+rng rn2(70)=48 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(85)=2 @moveloop_core allmain.c:376
 hero moves=2 track={"cnt":1,"pnt":1,"sq":[[10,5]]} pack=[{"o_id":39,"otyp":83,"quan":1,"spe":0,"corpsenm":-1,"owt":30,"blessed":1,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":97},{"o_id":40,"otyp":18,"quan":3,"spe":0,"corpsenm":-1,"owt":3,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":98},{"o_id":42,"otyp":54,"quan":1,"spe":0,"corpsenm":-1,"owt":40,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":256,"invlet":99}]
 cmd key Q
 ask What do you want to ready? [*]
@@ -88,29 +88,29 @@ hero pack=[{"o_id":39,"otyp":83,"quan":1,"spe":0,"corpsenm":-1,"owt":30,"blessed
 cmd key f
 msg You are bare handed.
 msg c - a +0 long sword (alternate weapon; not wielded).
-rng rn2(70)=45 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(85)=57 @moveloop_core allmain.c:360
+rng rn2(70)=45 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(85)=57 @moveloop_core allmain.c:376
 hero moves=3 track={"cnt":2,"pnt":2,"sq":[[10,5],[10,5]]} pack=[{"o_id":39,"otyp":83,"quan":1,"spe":0,"corpsenm":-1,"owt":30,"blessed":1,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":97},{"o_id":40,"otyp":18,"quan":3,"spe":0,"corpsenm":-1,"owt":3,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":512,"invlet":98},{"o_id":42,"otyp":54,"quan":1,"spe":0,"corpsenm":-1,"owt":40,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":1024,"invlet":99}]
 msg a - a blessed +0 bow (weapon in right hand).
-rng rn2(70)=22 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(85)=78 @moveloop_core allmain.c:360
+rng rn2(70)=22 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(85)=78 @moveloop_core allmain.c:376
 hero moves=4 track={"cnt":3,"pnt":3,"sq":[[10,5],[10,5],[10,5]]} pack=[{"o_id":39,"otyp":83,"quan":1,"spe":0,"corpsenm":-1,"owt":30,"blessed":1,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":256,"invlet":97},{"o_id":40,"otyp":18,"quan":3,"spe":0,"corpsenm":-1,"owt":3,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":512,"invlet":98},{"o_id":42,"otyp":54,"quan":1,"spe":0,"corpsenm":-1,"owt":40,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":1024,"invlet":99}]
 ask In what direction?
 cmd yn l
 rng rnd(1)=1 @throw_obj dothrow.c:233
-rng rnd(2)=2 @next_ident mkobj.c:521
-rng rn2(100)=11 @obj_resists zap.c:1470
-rng rn2(70)=51 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(85)=0 @moveloop_core allmain.c:360
-rng rnd(3)=1 @moveloop_core allmain.c:361
+rng rnd(2)=2 @next_ident mkobj.c:528
+rng rn2(100)=11 @obj_resists zap.c:1492
+rng rn2(70)=51 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(85)=0 @moveloop_core allmain.c:376
+rng rnd(3)=1 @moveloop_core allmain.c:377
 sq 19 5 pile=[{"o_id":43,"otyp":18,"quan":1,"spe":0,"corpsenm":-1,"owt":1,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":98}]
 hero moves=5 ident=45 track={"cnt":4,"pnt":4,"sq":[[10,5],[10,5],[10,5],[10,5]]} pack=[{"o_id":39,"otyp":83,"quan":1,"spe":0,"corpsenm":-1,"owt":30,"blessed":1,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":256,"invlet":97},{"o_id":40,"otyp":18,"quan":2,"spe":0,"corpsenm":-1,"owt":2,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":512,"invlet":98},{"o_id":42,"otyp":54,"quan":1,"spe":0,"corpsenm":-1,"owt":40,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":1024,"invlet":99}]
 cmd key .
-rng rn2(70)=26 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(85)=68 @moveloop_core allmain.c:360
+rng rn2(70)=26 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(85)=68 @moveloop_core allmain.c:376
 hero moves=6 track={"cnt":5,"pnt":5,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5]]}
 cmd key .
-rng rn2(70)=38 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(85)=11 @moveloop_core allmain.c:360
-rng rn2(31)=2 @moveloop_core allmain.c:415
+rng rn2(70)=38 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(85)=11 @moveloop_core allmain.c:376
+rng rn2(31)=2 @moveloop_core allmain.c:431
 hero moves=7 track={"cnt":6,"pnt":6,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}

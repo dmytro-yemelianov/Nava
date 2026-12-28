@@ -76,14 +76,14 @@ cmd key #
 cmd ext polyself
 ask Become what kind of monster? [type the name]
 cmd line human
-rng rn2(5)=4 @newman polyself.c:342
-rng rn2(10)=7 @newman polyself.c:361
+rng rn2(5)=4 @newman polyself.c:394
+rng rn2(10)=7 @newman polyself.c:413
 rng rn2(20000)=11946 @rndexp exper.c:388
 rng rn2(5)=2 @redist_attr attrib.c:749
 rng rn2(5)=3 @redist_attr attrib.c:749
 rng rn2(5)=2 @redist_attr attrib.c:749
 rng rn2(5)=3 @redist_attr attrib.c:749
-rng rn2(4)=2 @newman polyself.c:390
+rng rn2(4)=2 @newman polyself.c:442
 rng rnd(8)=8 @newhp attrib.c:1101
 rng rnd(2)=2 @newhp attrib.c:1103
 rng rnd(8)=2 @newhp attrib.c:1101
@@ -102,7 +102,7 @@ rng rnd(8)=6 @newhp attrib.c:1101
 rng rnd(2)=1 @newhp attrib.c:1103
 rng rnd(8)=5 @newhp attrib.c:1101
 rng rnd(2)=2 @newhp attrib.c:1103
-rng rn2(4)=2 @newman polyself.c:404
+rng rn2(4)=2 @newman polyself.c:456
 rng rn2(5)=3 @newpw exper.c:64
 rng rn2(5)=4 @newpw exper.c:64
 rng rn2(5)=4 @newpw exper.c:64
@@ -114,7 +114,7 @@ rng rn2(5)=4 @newpw exper.c:64
 rng rn2(5)=0 @newpw exper.c:64
 rng rn2(5)=4 @newpw exper.c:64
 rng rn2(5)=2 @newpw exper.c:64
-rng rn2(500)=398 @newman polyself.c:414
+rng rn2(500)=398 @newman polyself.c:466
 msg You feel like a new woman!
 hero hp=970 hpmax=970 ulevel=12 uhunger=898 uexp=31946 uen=531 uenmax=531 uhppeak=970 dex=14 cha=10
 cmd key #

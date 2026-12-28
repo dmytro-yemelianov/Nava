@@ -5,6 +5,7 @@ use nethacked_arena::{ItemId, ItemLocation};
 use nethacked_types::Coord;
 
 use crate::events::GameEvent;
+use crate::mtravel::is_parked;
 use crate::props::effects::dist2;
 use crate::world::SimulationWorld;
 
@@ -38,7 +39,7 @@ impl SimulationWorld {
             .map_or(0, |l| l.1 as i64);
         for mon in self.fmon() {
             let m = &self.arena.actors[mon];
-            if dist2(m.coord, at) <= radius * radius && self.canseemon(m) {
+            if !is_parked(m) && dist2(m.coord, at) <= radius * radius && self.canseemon(m) {
                 self.arena.actors[mon].mon.mtemplit = true;
             }
         }
@@ -56,7 +57,8 @@ impl SimulationWorld {
             self.look_round(events);
         }
         for mon in self.fmon() {
-            if !std::mem::take(&mut self.arena.actors[mon].mon.mtemplit) {
+            let m = &mut self.arena.actors[mon];
+            if is_parked(m) || !std::mem::take(&mut m.mon.mtemplit) {
                 continue;
             }
             let m = &self.arena.actors[mon];

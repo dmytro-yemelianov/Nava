@@ -79,7 +79,7 @@ cmd yn a
 ask In what direction?
 cmd yn l
 rng rn2(19)=11 @exercise attrib.c:509
-rng rn2(7)=6 @dobuzz zap.c:4824
-rng rn2(70)=12 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=60 @moveloop_core allmain.c:360
+rng rn2(7)=6 @dobuzz zap.c:4874
+rng rn2(70)=12 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=60 @moveloop_core allmain.c:376
 hero moves=2 track={"cnt":1,"pnt":1,"sq":[[10,5]]} hero_seq=17 pack=[{"o_id":46,"otyp":430,"quan":1,"spe":7,"corpsenm":-1,"owt":7,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":97}]

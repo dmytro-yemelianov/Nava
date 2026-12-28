@@ -22,6 +22,9 @@ pub enum MealLine {
     RotsAway,
     LikeChicken,
     PeckEyeball,
+    /// A `noncorporeal` one's corpse; `TastesFunny` to a hallucinating hero.
+    TastesRemarkable,
+    TastesFunny,
     Glutton,
     /// `maybe_cannibal`.
     BadFeelingInside,
@@ -102,6 +105,8 @@ impl MealLine {
             MealLine::Sick(false) => "You feel sick.",
             MealLine::RotsAway => "The corpse rots away completely.",
             MealLine::LikeChicken => "This tastes just like chicken!",
+            MealLine::TastesRemarkable => "This tastes remarkable!",
+            MealLine::TastesFunny => "This tastes funny.",
             MealLine::PeckEyeball => "You peck the eyeball with delight.",
             MealLine::Glutton => "You feel like a glutton!",
             MealLine::BadFeelingInside => "You have a bad feeling deep inside.",
@@ -178,6 +183,8 @@ impl MealLine {
             MealLine::Sick(false) => "Вам зле.",
             MealLine::RotsAway => "Труп повністю зотліває.",
             MealLine::LikeChicken => "На смак точнісінько як курка!",
+            MealLine::TastesRemarkable => "Смак надзвичайний!",
+            MealLine::TastesFunny => "Смак якийсь чудернацький.",
             MealLine::PeckEyeball => "Ви із задоволенням клюєте очне яблуко.",
             MealLine::Glutton => "Ви почуваєтеся ненажерою!",
             MealLine::BadFeelingInside => "Глибоко всередині у вас погане передчуття.",

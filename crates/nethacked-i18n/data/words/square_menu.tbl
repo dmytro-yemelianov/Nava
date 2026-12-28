@@ -19,6 +19,11 @@ Drop items|Викласти речі
 Rest one turn|Відпочити один хід
 Search around you|Обшукати все довкола
 Look at what is here|Оглянути, що тут
+Pray here|Помолитися тут
+Engrave here|Написати щось тут
+View attributes|Переглянути свої риси
+Access memories|Згадати останні повідомлення
+Jump|Стрибнути
 Cast a spell|Начарувати закляття
 Attempt to disarm trap|Спробувати знешкодити пастку
 Open the door|Відчинити двері
@@ -42,4 +47,4 @@ Attack %s|Напасти: %s
 Attack unseen creature|Напасти на невидиму істоту
 Throw something|Щось кинути
 Travel here|Вирушити сюди
-Look at map symbol|Дізнатися, що означає символ
+Move here|Ступити сюди

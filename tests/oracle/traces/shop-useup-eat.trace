@@ -24,6 +24,7 @@
 # debug_flags: mongen=on hunger=off
 # seed: 2974040157
 # now: 1797163200
+# script-hash: 7ef13b4c5b2e920f
 # end-St: 18/02
 # end-Dx: 12
 # end-Co: 18
@@ -66,8 +67,11 @@ level row 19 typ=20{80} flags=0O{80} bits=000002{77}00 seenv=00{80} roomno=00{80
 level row 20 typ=20{80} flags=0O{80} bits=000002{77}00 seenv=00{80} roomno=00{80}
 level room 0 rtype=19 lx=19 hx=23 ly=3 hy=5 rlit=1 irregular=0 doorct=1 nsubrooms=0 fdoor=0 orig_rtype=19 resident=56
 level doors n=1 21,6
+level dest updest=[21,9,21,9,-1,-1,-1,-1] dndest=[21,9,21,9,-1,-1,-1,-1]
 level stair 24,9 up=1 ladder=0 to=7,5 traversed=0
 level floor 75 74 73 71 70 69 67 66 64 63
+level regions n=0 list=[]
+level timers n=0 list=[]
 sq 19 3 typ=25 flags=0 lit=1 pile=[{"o_id":63,"otyp":290,"quan":2,"spe":0,"corpsenm":-1,"owt":4,"known":1,"age":1}]
 sq 20 3 typ=25 flags=0 lit=1 pile=[{"o_id":66,"otyp":293,"quan":1,"spe":0,"corpsenm":-1,"owt":20,"known":1,"age":1}]
 sq 21 3 typ=25 flags=0 lit=1 pile=[{"o_id":69,"otyp":266,"quan":1,"spe":0,"corpsenm":-1,"owt":1,"age":1}]
@@ -79,67 +83,67 @@ sq 21 4 typ=25 flags=0 lit=1 pile=[{"o_id":70,"otyp":296,"quan":1,"spe":-11,"cor
 sq 22 4 typ=25 flags=0 lit=1 pile=[{"o_id":73,"otyp":281,"quan":1,"spe":0,"corpsenm":-1,"owt":2,"known":1,"age":1}]
 sq 23 4 typ=25 flags=0 lit=1 pile=[{"o_id":75,"otyp":293,"quan":1,"spe":0,"corpsenm":-1,"owt":20,"known":1,"age":1}]
 mon 56 mnum=271 species=271 cham=-1 x=21 y=5 mux=0 muy=0 mhp=65 mhpmax=65 m_lev=11 movement=0 mtame=0 mpeaceful=1 malign=-15 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] isshk=1 meverseen=1 mtrapseen=-1 mcorpsenm=-1 eshk={"following":0,"shk":[21,5],"shd":[21,6],"shoptype":19,"shoproom":3,"billct":0,"robbed":0,"credit":0,"debit":0,"loan":0,"surcharge":0,"dismiss_kops":0,"shdnum":0,"shdlevel":1,"break_seq":0,"seq_peaceful":0,"visitct":0,"customer":"","shknam":"Djasinga","bill":[]} minvent=[{"o_id":62,"otyp":438,"quan":2680,"spe":0,"corpsenm":-1,"owt":27,"known":1,"age":1},{"o_id":61,"otyp":428,"quan":1,"spe":6,"corpsenm":-1,"owt":7,"age":1},{"o_id":60,"otyp":417,"quan":1,"spe":5,"corpsenm":-1,"owt":7,"age":1},{"o_id":58,"otyp":221,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"age":1}]
-hero x=21 y=9 dnum=0 dlevel=1 hp=16 hpmax=16 ulevel=1 str=20 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=78 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=6000 ux0=57 uy0=12 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=2 uenmax=2 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 multi=0 mon_moving=0 int=7 wis=11 dex=12 con=18 cha=8 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] multi_reason="" props=[[2,0,0,352321536]] track={"cnt":0,"pnt":0,"sq":[]} pack=[{"o_id":76,"otyp":438,"quan":6000,"spe":0,"corpsenm":-1,"owt":60,"known":1,"age":1,"invlet":36}]
+hero x=21 y=9 dnum=0 dlevel=1 hp=16 hpmax=16 ulevel=1 str=20 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=78 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=6000 ux0=57 uy0=12 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=2 uenmax=2 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 multi=0 mon_moving=0 int=7 wis=11 dex=12 con=18 cha=8 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=76 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[2,0,0,352321536]] track={"cnt":0,"pnt":0,"sq":[]} pack=[{"o_id":76,"otyp":438,"quan":6000,"spe":0,"corpsenm":-1,"owt":60,"known":1,"age":1,"invlet":36}]
 vitals 271 born=1 died=0 flags=0
 cmd key k
 rng rn2(12)=5 @mcalcmove mon.c:1164
-rng rn2(70)=0 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=0 @maybe_generate_rnd_mon allmain.c:175
 rng rn2(200)=23 @dosounds sounds.c:313
-rng rn2(76)=33 @moveloop_core allmain.c:360
+rng rn2(76)=33 @moveloop_core allmain.c:376
 mon 56 movement=12
 hero y=8 moves=2 ux0=21 uy0=9 track={"cnt":1,"pnt":1,"sq":[[21,8]]}
 cmd key k
-rng rn2(5)=2 @distfleeck monmove.c:538
+rng rn2(5)=2 @distfleeck monmove.c:539
 rng rn2(1)=0 @move_special priest.c:85
 rng rn2(2)=1 @move_special priest.c:85
 rng rn2(3)=2 @move_special priest.c:85
 rng rn2(4)=0 @move_special priest.c:85
 rng rn2(5)=2 @move_special priest.c:85
-rng rn2(5)=2 @distfleeck monmove.c:538
+rng rn2(5)=2 @distfleeck monmove.c:539
 rng rn2(12)=8 @mcalcmove mon.c:1164
-rng rn2(70)=36 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=36 @maybe_generate_rnd_mon allmain.c:175
 rng rn2(200)=106 @dosounds sounds.c:313
-rng rn2(76)=14 @moveloop_core allmain.c:360
+rng rn2(76)=14 @moveloop_core allmain.c:376
 mon 56 x=22 y=4 mux=21 muy=7
 hero y=7 moves=3 uy0=8 track={"cnt":2,"pnt":2,"sq":[[21,8],[21,7]]}
 cmd key k
 msg "Velkommen, wizard!  Welcome to Djasinga's delicatessen!"
-rng rn2(5)=2 @distfleeck monmove.c:538
-rng rn2(5)=4 @distfleeck monmove.c:538
+rng rn2(5)=2 @distfleeck monmove.c:539
+rng rn2(5)=4 @distfleeck monmove.c:539
 rng rn2(12)=8 @mcalcmove mon.c:1164
-rng rn2(70)=12 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=12 @maybe_generate_rnd_mon allmain.c:175
 rng rn2(200)=128 @dosounds sounds.c:313
-rng rn2(76)=0 @moveloop_core allmain.c:360
-rng rnd(3)=2 @moveloop_core allmain.c:361
-rng rn2(31)=14 @moveloop_core allmain.c:415
+rng rn2(76)=0 @moveloop_core allmain.c:376
+rng rnd(3)=2 @moveloop_core allmain.c:377
+rng rn2(31)=14 @moveloop_core allmain.c:431
 sq 20 4 pile=[{"o_id":67,"otyp":264,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"known":1,"dknown":1,"age":1}]
 sq 21 4 pile=[{"o_id":70,"otyp":296,"quan":1,"spe":-11,"corpsenm":70,"owt":10,"dknown":1,"age":1}]
 sq 22 4 pile=[{"o_id":73,"otyp":281,"quan":1,"spe":0,"corpsenm":-1,"owt":2,"known":1,"dknown":1,"age":1}]
 mon 56 muy=6 eshk={"following":0,"shk":[21,5],"shd":[21,6],"shoptype":19,"shoproom":3,"billct":0,"robbed":0,"credit":0,"debit":0,"loan":0,"surcharge":0,"dismiss_kops":0,"shdnum":0,"shdlevel":1,"break_seq":0,"seq_peaceful":0,"visitct":1,"customer":"wizard","shknam":"Djasinga","bill":[]}
 hero y=6 moves=4 uy0=7 ushops=[3] track={"cnt":3,"pnt":3,"sq":[[21,8],[21,7],[21,6]]}
 cmd key s
-rng rn2(5)=4 @distfleeck monmove.c:538
-rng rn2(5)=1 @distfleeck monmove.c:538
+rng rn2(5)=4 @distfleeck monmove.c:539
+rng rn2(5)=1 @distfleeck monmove.c:539
 rng rn2(12)=8 @mcalcmove mon.c:1164
-rng rn2(70)=31 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=31 @maybe_generate_rnd_mon allmain.c:175
 rng rn2(200)=159 @dosounds sounds.c:313
-rng rn2(76)=31 @moveloop_core allmain.c:360
+rng rn2(76)=31 @moveloop_core allmain.c:376
 hero moves=5 track={"cnt":4,"pnt":4,"sq":[[21,8],[21,7],[21,6],[21,6]]}
 cmd key s
-rng rn2(5)=1 @distfleeck monmove.c:538
-rng rn2(5)=4 @distfleeck monmove.c:538
+rng rn2(5)=1 @distfleeck monmove.c:539
+rng rn2(5)=4 @distfleeck monmove.c:539
 rng rn2(12)=8 @mcalcmove mon.c:1164
-rng rn2(70)=23 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=23 @maybe_generate_rnd_mon allmain.c:175
 rng rn2(200)=44 @dosounds sounds.c:313
-rng rn2(76)=20 @moveloop_core allmain.c:360
+rng rn2(76)=20 @moveloop_core allmain.c:376
 hero moves=6 track={"cnt":5,"pnt":5,"sq":[[21,8],[21,7],[21,6],[21,6],[21,6]]}
 cmd key k
-rng rn2(5)=0 @distfleeck monmove.c:538
-rng rn2(5)=4 @distfleeck monmove.c:538
+rng rn2(5)=0 @distfleeck monmove.c:539
+rng rn2(5)=4 @distfleeck monmove.c:539
 rng rn2(12)=11 @mcalcmove mon.c:1164
-rng rn2(70)=50 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=50 @maybe_generate_rnd_mon allmain.c:175
 rng rn2(200)=30 @dosounds sounds.c:313
-rng rn2(76)=5 @moveloop_core allmain.c:360
+rng rn2(76)=5 @moveloop_core allmain.c:376
 sq 20 3 pile=[{"o_id":66,"otyp":293,"quan":1,"spe":0,"corpsenm":-1,"owt":20,"known":1,"dknown":1,"age":1}]
 sq 21 3 pile=[{"o_id":69,"otyp":266,"quan":1,"spe":0,"corpsenm":-1,"owt":1,"dknown":1,"age":1}]
 sq 22 3 pile=[{"o_id":71,"otyp":296,"quan":1,"spe":-7,"corpsenm":59,"owt":10,"dknown":1,"age":1}]
@@ -149,25 +153,25 @@ mon 56 x=21 muy=5
 hero y=5 moves=7 uy0=6 ushops0=[3] track={"cnt":6,"pnt":6,"sq":[[21,8],[21,7],[21,6],[21,6],[21,6],[21,5]]}
 cmd key u
 msg You see here a banana (for sale, 12 zorkmids).
-rng rn2(5)=3 @distfleeck monmove.c:538
-rng rn2(5)=4 @distfleeck monmove.c:538
+rng rn2(5)=3 @distfleeck monmove.c:539
+rng rn2(5)=4 @distfleeck monmove.c:539
 rng rn2(12)=10 @mcalcmove mon.c:1164
-rng rn2(70)=11 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=11 @maybe_generate_rnd_mon allmain.c:175
 rng rn2(200)=132 @dosounds sounds.c:313
-rng rn2(76)=62 @moveloop_core allmain.c:360
+rng rn2(76)=62 @moveloop_core allmain.c:376
 sq 23 3 pile=[{"o_id":74,"otyp":293,"quan":1,"spe":0,"corpsenm":-1,"owt":20,"known":1,"dknown":1,"age":1}]
 mon 56 y=5 mux=22 muy=4
 hero x=22 y=4 moves=8 uy0=5 track={"cnt":7,"pnt":7,"sq":[[21,8],[21,7],[21,6],[21,6],[21,6],[21,5],[22,4]]}
 cmd key ,
-rng rn2(4)=1 @append_honorific shk.c:3611
+rng rn2(4)=1 @append_honorific shk.c:3657
 msg "For you, honored lady; only 12 zorkmids for this banana."
 msg a - a banana (unpaid, 12 zorkmids).
-rng rn2(5)=1 @distfleeck monmove.c:538
-rng rn2(5)=0 @distfleeck monmove.c:538
+rng rn2(5)=1 @distfleeck monmove.c:539
+rng rn2(5)=0 @distfleeck monmove.c:539
 rng rn2(12)=1 @mcalcmove mon.c:1164
-rng rn2(70)=35 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=35 @maybe_generate_rnd_mon allmain.c:175
 rng rn2(200)=164 @dosounds sounds.c:313
-rng rn2(76)=64 @moveloop_core allmain.c:360
+rng rn2(76)=64 @moveloop_core allmain.c:376
 sq 22 4 pile=[]
 mon 56 movement=24 eshk={"following":0,"shk":[21,5],"shd":[21,6],"shoptype":19,"shoproom":3,"billct":1,"robbed":0,"credit":0,"debit":0,"loan":0,"surcharge":0,"dismiss_kops":0,"shdnum":0,"shdlevel":1,"break_seq":0,"seq_peaceful":0,"visitct":1,"customer":"wizard","shknam":"Djasinga","bill":[[73,0,12,1]]}
 hero moves=9 track={"cnt":8,"pnt":8,"sq":[[21,8],[21,7],[21,6],[21,6],[21,6],[21,5],[22,4],[22,4]]} pack=[{"o_id":76,"otyp":438,"quan":6000,"spe":0,"corpsenm":-1,"owt":60,"known":1,"age":1,"invlet":36},{"o_id":73,"otyp":281,"quan":1,"spe":0,"corpsenm":-1,"owt":2,"known":1,"dknown":1,"unpaid":1,"age":1,"invlet":97}]
@@ -175,17 +179,17 @@ cmd key e
 ask What do you want to eat? [a or ?*]
 cmd yn a
 msg "You bite that banana, you pay for it!"
-rng rnd(2)=1 @next_ident mkobj.c:521
+rng rnd(2)=1 @next_ident mkobj.c:528
 msg This banana is delicious!
-rng rn2(5)=2 @distfleeck monmove.c:538
-rng rn2(5)=0 @distfleeck monmove.c:538
-rng rn2(5)=4 @distfleeck monmove.c:538
-rng rn2(5)=1 @distfleeck monmove.c:538
+rng rn2(5)=2 @distfleeck monmove.c:539
+rng rn2(5)=0 @distfleeck monmove.c:539
+rng rn2(5)=4 @distfleeck monmove.c:539
+rng rn2(5)=1 @distfleeck monmove.c:539
 rng rn2(12)=11 @mcalcmove mon.c:1164
-rng rn2(70)=64 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=64 @maybe_generate_rnd_mon allmain.c:175
 rng rn2(200)=121 @dosounds sounds.c:313
 rng rn2(19)=6 @exercise attrib.c:509
-rng rn2(76)=15 @moveloop_core allmain.c:360
+rng rn2(76)=15 @moveloop_core allmain.c:376
 mon 56 movement=12 eshk={"following":0,"shk":[21,5],"shd":[21,6],"shoptype":19,"shoproom":3,"billct":1,"robbed":0,"credit":0,"debit":0,"loan":0,"surcharge":0,"dismiss_kops":0,"shdnum":0,"shdlevel":1,"break_seq":0,"seq_peaceful":0,"visitct":1,"customer":"wizard","shknam":"Djasinga","bill":[[78,1,12,1]]}
 hero moves=10 ident=79 uhunger=980 track={"cnt":9,"pnt":9,"sq":[[21,8],[21,7],[21,6],[21,6],[21,6],[21,5],[22,4],[22,4],[22,4]]} pack=[{"o_id":76,"otyp":438,"quan":6000,"spe":0,"corpsenm":-1,"owt":60,"known":1,"age":1,"invlet":36}]
 cmd key p
@@ -193,18 +197,18 @@ menu Used up item:
 menu 12 Zm, a banana
 ask Pay for which items?
 cmd pick a
-rng rnd(2)=1 @next_ident mkobj.c:521
+rng rnd(2)=1 @next_ident mkobj.c:528
 msg You paid for a banana at a cost of 12 gold pieces.
 msg "Thank you for shopping in Djasinga's delicatessen!"
-rng rn2(5)=0 @distfleeck monmove.c:538
+rng rn2(5)=0 @distfleeck monmove.c:539
 rng rn2(1)=0 @move_special priest.c:85
 rng rn2(2)=0 @move_special priest.c:85
 rng rn2(3)=2 @move_special priest.c:85
 rng rn2(4)=2 @move_special priest.c:85
-rng rn2(5)=1 @distfleeck monmove.c:538
+rng rn2(5)=1 @distfleeck monmove.c:539
 rng rn2(12)=8 @mcalcmove mon.c:1164
-rng rn2(70)=24 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=24 @maybe_generate_rnd_mon allmain.c:175
 rng rn2(200)=5 @dosounds sounds.c:313
-rng rn2(76)=51 @moveloop_core allmain.c:360
+rng rn2(76)=51 @moveloop_core allmain.c:376
 mon 56 x=20 eshk={"following":0,"shk":[21,5],"shd":[21,6],"shoptype":19,"shoproom":3,"billct":0,"robbed":0,"credit":0,"debit":0,"loan":0,"surcharge":0,"dismiss_kops":0,"shdnum":0,"shdlevel":1,"break_seq":0,"seq_peaceful":0,"visitct":1,"customer":"wizard","shknam":"Djasinga","bill":[]} minvent=[{"o_id":80,"otyp":438,"quan":2692,"spe":0,"corpsenm":-1,"owt":27,"known":1,"age":1},{"o_id":61,"otyp":428,"quan":1,"spe":6,"corpsenm":-1,"owt":7,"age":1},{"o_id":60,"otyp":417,"quan":1,"spe":5,"corpsenm":-1,"owt":7,"age":1},{"o_id":58,"otyp":221,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"age":1}]
 hero moves=11 ident=81 gold=5988 track={"cnt":10,"pnt":10,"sq":[[21,8],[21,7],[21,6],[21,6],[21,6],[21,5],[22,4],[22,4],[22,4],[22,4]]} pack=[{"o_id":76,"otyp":438,"quan":5988,"spe":0,"corpsenm":-1,"owt":60,"known":1,"age":1,"invlet":36}]

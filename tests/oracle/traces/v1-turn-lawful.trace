@@ -3,11 +3,11 @@
 # race: human
 # gender: female
 # align: lawful
-# St: 13
-# Dx: 13
+# St: 8
+# Dx: 14
 # Co: 13
-# In: 9
-# Wi: 16
+# In: 11
+# Wi: 18
 # Ch: 11
 # hp: 900
 # hpmax: 900
@@ -25,11 +25,11 @@
 # seed: 1335793275
 # now: 1797163200
 # script-hash: f92ab3ad796b53d0
-# end-St: 13
-# end-Dx: 13
+# end-St: 8
+# end-Dx: 14
 # end-Co: 13
-# end-In: 9
-# end-Wi: 16
+# end-In: 11
+# end-Wi: 18
 # end-Ch: 11
 # end-hp: 900
 # end-hpmax: 900
@@ -71,58 +71,48 @@ level stair 70,18 up=1 ladder=0 to=7,5 traversed=0
 level floor
 level regions n=0 list=[]
 level timers n=0 list=[]
-mon 82 mnum=239 species=239 cham=-1 x=11 y=5 mux=0 muy=0 mhp=2 mhpmax=2 m_lev=0 movement=0 mtame=0 mpeaceful=0 malign=5 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] meverseen=1
-hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=13 luck=0 uluck=0 moreluck=0 align=1 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=84 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=337 umonster=337 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=337 race=260 gold=0 ux0=19 uy0=7 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=500 uenmax=500 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=14 ublessed=0 multi=0 mon_moving=0 int=9 wis=16 dex=13 con=13 cha=11 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[23,0,0,100]] track={"cnt":0,"pnt":0,"sq":[]} pack=[]
+mon 73 mnum=239 species=239 cham=-1 x=11 y=5 mux=0 muy=0 mhp=2 mhpmax=2 m_lev=0 movement=0 mtame=0 mpeaceful=0 malign=5 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] meverseen=1
+hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=8 luck=0 uluck=0 moreluck=0 align=1 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=75 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=337 umonster=337 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=337 race=260 gold=0 ux0=19 uy0=7 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=500 uenmax=500 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=14 ublessed=0 multi=0 mon_moving=0 int=11 wis=18 dex=14 con=13 cha=11 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[23,0,0,100]] track={"cnt":0,"pnt":0,"sq":[]} pack=[]
 vitals 239 born=1 died=0 flags=16
 cmd key #
 cmd ext turn
 word halu_gname "Thoth" @ doturn(pray.c:2429)
 msg Calling upon Thoth, you chant an arcane formula.
-rng rn2(19)=2 @exercise attrib.c:509
-rng rn2(100)=48 @resist zap.c:6142
-word rndmonnam "baby yellow dragon" code=- @ x_monnam(do_name.c:952)
+rng rn2(19)=3 @exercise attrib.c:509
+rng rn2(100)=0 @resist zap.c:6192
+word rndmonnam "baby yellow dragon" code=- @ x_monnam(do_name.c:961)
 msg The baby yellow dragon turns to flee.
+rng rn2(12)=8 @mcalcmove mon.c:1164
+rng rn2(70)=26 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=56 @moveloop_core allmain.c:376
+rng rn2(12)=8 @mcalcmove mon.c:1164
+rng rn2(70)=41 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=15 @moveloop_core allmain.c:376
+rng rn2(12)=8 @mcalcmove mon.c:1164
+rng rn2(70)=57 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=54 @moveloop_core allmain.c:376
 rng rn2(12)=4 @mcalcmove mon.c:1164
-rng rn2(70)=68 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=31 @moveloop_core allmain.c:360
-rng rn2(40)=30 @dochug monmove.c:745
-rng rn2(25)=22 @dochug monmove.c:759
-rng rn2(5)=4 @distfleeck monmove.c:538
-rng rn2(5)=3 @distfleeck monmove.c:538
-rng rn2(12)=6 @mcalcmove mon.c:1164
-rng rn2(70)=29 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=25 @moveloop_core allmain.c:360
-rng rn2(12)=5 @mcalcmove mon.c:1164
-rng rn2(70)=19 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=17 @moveloop_core allmain.c:360
-rng rn2(40)=6 @dochug monmove.c:745
-rng rn2(25)=11 @dochug monmove.c:759
-rng rn2(5)=3 @distfleeck monmove.c:538
-rng rn2(32)=18 @m_move monmove.c:1963
-rng rn2(5)=4 @distfleeck monmove.c:538
-rng rn2(12)=4 @mcalcmove mon.c:1164
-rng rn2(70)=35 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(2)=0 @exercise attrib.c:509
-rng rn2(79)=40 @moveloop_core allmain.c:360
-rng rn2(40)=6 @dochug monmove.c:745
-rng rn2(25)=11 @dochug monmove.c:759
-rng rn2(5)=1 @distfleeck monmove.c:538
-rng rn2(32)=13 @m_move monmove.c:1963
-rng rn2(5)=0 @distfleeck monmove.c:538
-rng rn2(12)=5 @mcalcmove mon.c:1164
-rng rn2(70)=43 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=14 @moveloop_core allmain.c:360
+rng rn2(70)=62 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(2)=1 @exercise attrib.c:509
+rng rn2(82)=16 @moveloop_core allmain.c:376
+rng rn2(40)=6 @dochug monmove.c:746
+rng rn2(25)=23 @dochug monmove.c:760
+rng rn2(5)=0 @distfleeck monmove.c:539
+rng rn2(5)=3 @distfleeck monmove.c:539
+rng rn2(12)=0 @mcalcmove mon.c:1164
+rng rn2(70)=20 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=79 @moveloop_core allmain.c:376
 msg You can move again.
-mon 82 x=14 y=8 mux=10 muy=5 movement=12 mtrack=[[13,7],[12,6],[11,5],[0,0]] mflee=1
+mon 73 x=12 y=6 mux=10 muy=5 movement=12 mtrack=[[11,5],[0,0],[0,0],[0,0]] mflee=1
 hero moves=6 props=[[23,0,0,95]] track={"cnt":5,"pnt":5,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5]]}
 cmd key s
-rng rn2(40)=18 @dochug monmove.c:745
-rng rn2(25)=19 @dochug monmove.c:759
-rng rn2(5)=2 @distfleeck monmove.c:538
-rng rn2(32)=21 @m_move monmove.c:1963
-rng rn2(5)=3 @distfleeck monmove.c:538
+rng rn2(40)=29 @dochug monmove.c:746
+rng rn2(25)=23 @dochug monmove.c:760
+rng rn2(5)=0 @distfleeck monmove.c:539
+rng rn2(32)=17 @m_move monmove.c:1966
+rng rn2(5)=4 @distfleeck monmove.c:539
 rng rn2(12)=5 @mcalcmove mon.c:1164
-rng rn2(70)=33 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=35 @moveloop_core allmain.c:360
-mon 82 x=13 mtrack=[[14,8],[13,7],[12,6],[11,5]]
+rng rn2(70)=19 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=70 @moveloop_core allmain.c:376
+mon 73 x=13 y=7 mtrack=[[12,6],[11,5],[0,0],[0,0]]
 hero moves=7 props=[[23,0,0,94]] track={"cnt":6,"pnt":6,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}

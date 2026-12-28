@@ -127,23 +127,6 @@ fn the_rooms_of_each_trace_level_are_c_rooms() {
     }
 }
 
-/// Where the port of `mklev` leaves C before the loop that fills each room (mklev.c:1404).
-#[derive(Debug, Clone, Copy, PartialEq)]
-enum Stop {
-    /// C's level to that loop: its map, rooms, doors and stairs.
-    None,
-    /// The rooms only: the plain traces' C makes no corridor (F198).
-    Rooms,
-}
-
-/// The step each trace level stops at, by its trace and depth.
-fn stop(name: &str, depth: usize) -> Stop {
-    match (name, depth) {
-        (n, _) if n.starts_with("level-plain") => Stop::Rooms,
-        _ => Stop::None,
-    }
-}
-
 /// A square's kind as the trace's rows tell it (the loader's `Tile` of C's `typ`); the
 /// furniture is `fill_ordinary_room`'s, after the loop.
 fn kind(t: &Tile) -> char {
@@ -223,7 +206,7 @@ fn rooms_of(w: &SimulationWorld) -> Vec<String> {
 }
 
 /// L2: C's `mklev` from the seed of each trace level makes C's level, to the loop that
-/// fills each room (mklev.c:1404) or the step [`stop`] names: its rooms and vault, doors,
+/// fills each room (mklev.c:1404): its rooms and vault, doors,
 /// corridors, niches and stairs, its branch's stairs and the stairs the hero came by.
 #[test]
 fn each_trace_level_is_c_level_to_the_loop_that_fills_each_room() {
@@ -233,12 +216,6 @@ fn each_trace_level_is_c_level_to_the_loop_that_fills_each_room() {
             let at = format!("{name} level {}", c.depth);
             let mut w = bare(c, mklev_draws(seed_of(name), n));
             w.mklev(&mut Vec::new());
-            let stop = stop(name, c.depth);
-            if stop == Stop::Rooms {
-                // the vault comes after the corridors
-                assert_eq!(room_lines(&w), room_lines(c), "{at}");
-                continue;
-            }
             assert_eq!(rooms_of(&w), rooms_of(c), "{at}");
             let (got, exp) = (stair_lines(&w), &stairs[n]);
             assert_eq!(&got, exp, "{at}");

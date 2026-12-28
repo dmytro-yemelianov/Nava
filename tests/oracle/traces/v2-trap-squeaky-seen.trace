@@ -77,42 +77,42 @@ hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=13 luck=0 uluck=0 mo
 cmd key ^
 ask In what direction?
 cmd yn l
-word trapname "roach motel (tm)" @ doidtrap(pager.c:2373)
+word trapname "roach motel (tm)" @ doidtrap(pager.c:2384)
 msg That is a roach motel (tm).
 cmd key ^
 ask In what direction?
 cmd yn l
-word trapname "pollywog trap" @ doidtrap(pager.c:2373)
+word trapname "pollywog trap" @ doidtrap(pager.c:2384)
 msg That is a pollywog trap.
 cmd key ^
 ask In what direction?
 cmd yn l
-word trapname "pit of snakes" @ doidtrap(pager.c:2373)
+word trapname "pit of snakes" @ doidtrap(pager.c:2384)
 msg That is a pit of snakes.
 cmd key ^
 ask In what direction?
 cmd yn l
-word trapname "whoopie cushion" @ doidtrap(pager.c:2373)
+word trapname "whoopie cushion" @ doidtrap(pager.c:2384)
 msg That is a whoopie cushion.
 cmd key ^
 ask In what direction?
 cmd yn l
-word trapname "illusory floor" @ doidtrap(pager.c:2373)
+word trapname "illusory floor" @ doidtrap(pager.c:2384)
 msg That is an illusory floor.
 cmd key ^
 ask In what direction?
 cmd yn l
-word trapname "polymorph trap" @ doidtrap(pager.c:2373)
+word trapname "polymorph trap" @ doidtrap(pager.c:2384)
 msg That is a polymorph trap.
 cmd key ^
 ask In what direction?
 cmd yn l
-word trapname "pool of boiling oil" @ doidtrap(pager.c:2373)
+word trapname "pool of boiling oil" @ doidtrap(pager.c:2384)
 msg That is a pool of boiling oil.
 cmd key ^
 ask In what direction?
 cmd yn l
-word trapname "entoptic phenomenon" @ doidtrap(pager.c:2373)
+word trapname "entoptic phenomenon" @ doidtrap(pager.c:2384)
 msg That is an entoptic phenomenon.
 cmd key ;
 msg Pick a monster, object or location.

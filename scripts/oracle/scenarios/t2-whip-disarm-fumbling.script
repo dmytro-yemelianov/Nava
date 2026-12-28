@@ -3,7 +3,7 @@
 @magic
 @forms
 @role Archeologist
-@want @use_whip apply\.c:3156\b
+@want @use_whip apply\.c:3173\b
 @retry 200
 yn-default n
 setup

@@ -3,12 +3,12 @@
 # race: human
 # gender: female
 # align: neutral
-# St: 18
-# Dx: 12
-# Co: 16
-# In: 10
-# Wi: 9
-# Ch: 10
+# St: 18/06
+# Dx: 10
+# Co: 15
+# In: 9
+# Wi: 8
+# Ch: 9
 # hp: 8
 # hpmax: 16
 # pw: 0
@@ -22,21 +22,24 @@
 # encumbrance: Burdened
 # setup: rest-burdened.lua
 # debug_flags: mongen=off hunger=off
-# end-St: 18
-# end-Dx: 12
-# end-Co: 16
-# end-In: 10
-# end-Wi: 9
-# end-Ch: 10
-# end-hp: 14
+# seed: 568405950
+# now: 1797163200
+# script-hash: d72703a763ae6edd
+# end-St: 18/06
+# end-Dx: 10
+# end-Co: 15
+# end-In: 9
+# end-Wi: 8
+# end-Ch: 9
+# end-hp: 10
 # end-hpmax: 16
-# end-pw: 2
+# end-pw: 1
 # end-pwmax: 2
 # end-xl: 1
 # end-exp: 0
 # end-dlvl: 1
 # end-nutrition: 900
-# end-moves: 25
+# end-moves: 28
 # end-luck: 0
 # end-encumbrance: Burdened
 cmd key 2
@@ -44,81 +47,89 @@ cmd key 0
 msg Count: 20
 cmd key s
 msg Your movements are slowed slightly because of your load.
-rng rn2(70)=20 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=63 @regen_hp allmain.c:659
-rng rn2(76)=42 @moveloop_core allmain.c:360
-rng rn2(70)=39 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=83 @regen_hp allmain.c:659
-rng rn2(76)=75 @moveloop_core allmain.c:360
-rng rn2(70)=14 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=46 @regen_hp allmain.c:659
-rng rn2(76)=56 @moveloop_core allmain.c:360
-rng rn2(70)=53 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=11 @regen_hp allmain.c:659
-rng rn2(76)=61 @moveloop_core allmain.c:360
-rng rn2(70)=59 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=25 @regen_hp allmain.c:659
-rng rn2(76)=37 @moveloop_core allmain.c:360
-rng rn2(70)=52 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=98 @regen_hp allmain.c:659
-rng rn2(76)=64 @moveloop_core allmain.c:360
-rng rn2(70)=62 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=13 @regen_hp allmain.c:659
-rng rn2(76)=57 @moveloop_core allmain.c:360
-rng rn2(70)=39 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=95 @regen_hp allmain.c:659
-rng rn2(76)=60 @moveloop_core allmain.c:360
-rng rn2(70)=59 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=88 @regen_hp allmain.c:659
-rng rn2(19)=3 @exercise attrib.c:509
-rng rn2(76)=67 @moveloop_core allmain.c:360
-rng rn2(70)=45 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=20 @regen_hp allmain.c:659
-rng rn2(76)=0 @moveloop_core allmain.c:360
-rng rnd(3)=3 @moveloop_core allmain.c:361
-rng rn2(70)=42 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=2 @regen_hp allmain.c:659
-rng rn2(76)=47 @moveloop_core allmain.c:360
-rng rn2(70)=42 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=94 @regen_hp allmain.c:659
-rng rn2(76)=10 @moveloop_core allmain.c:360
-rng rn2(70)=41 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=9 @regen_hp allmain.c:659
-rng rn2(76)=10 @moveloop_core allmain.c:360
-rng rn2(70)=23 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=49 @regen_hp allmain.c:659
-rng rn2(76)=70 @moveloop_core allmain.c:360
-rng rn2(70)=48 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=39 @regen_hp allmain.c:659
-rng rn2(76)=47 @moveloop_core allmain.c:360
-rng rn2(31)=13 @moveloop_core allmain.c:415
-rng rn2(70)=9 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=27 @regen_hp allmain.c:659
-rng rn2(76)=63 @moveloop_core allmain.c:360
-rng rn2(70)=11 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=55 @regen_hp allmain.c:659
-rng rn2(76)=23 @moveloop_core allmain.c:360
-rng rn2(70)=51 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=37 @regen_hp allmain.c:659
-rng rn2(76)=13 @moveloop_core allmain.c:360
-rng rn2(70)=1 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=38 @regen_hp allmain.c:659
-rng rn2(19)=6 @exercise attrib.c:509
-rng rn2(76)=57 @moveloop_core allmain.c:360
-rng rn2(70)=1 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=1 @regen_hp allmain.c:659
-rng rn2(76)=18 @moveloop_core allmain.c:360
-rng rn2(70)=22 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=76 @regen_hp allmain.c:659
-rng rn2(76)=57 @moveloop_core allmain.c:360
-rng rn2(70)=21 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=57 @regen_hp allmain.c:659
-rng rn2(76)=6 @moveloop_core allmain.c:360
-rng rn2(70)=56 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=90 @regen_hp allmain.c:659
-rng rn2(2)=1 @regen_pw allmain.c:612
-msg You feel full of energy.
-rng rn2(76)=66 @moveloop_core allmain.c:360
-rng rn2(70)=36 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=5 @regen_hp allmain.c:659
-rng rn2(76)=29 @moveloop_core allmain.c:360
+rng rn2(70)=40 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=21 @regen_hp allmain.c:684
+rng rn2(70)=45 @moveloop_core allmain.c:376
+rng rn2(70)=19 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=34 @regen_hp allmain.c:684
+rng rn2(70)=36 @moveloop_core allmain.c:376
+rng rn2(70)=0 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=38 @regen_hp allmain.c:684
+rng rn2(70)=49 @moveloop_core allmain.c:376
+rng rn2(70)=42 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=17 @regen_hp allmain.c:684
+rng rn2(70)=42 @moveloop_core allmain.c:376
+rng rn2(70)=7 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=61 @regen_hp allmain.c:684
+rng rn2(70)=24 @moveloop_core allmain.c:376
+rng rn2(70)=33 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=92 @regen_hp allmain.c:684
+rng rn2(70)=26 @moveloop_core allmain.c:376
+rng rn2(70)=6 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=9 @regen_hp allmain.c:684
+rng rn2(70)=15 @moveloop_core allmain.c:376
+rng rn2(70)=21 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=51 @regen_hp allmain.c:684
+rng rn2(70)=55 @moveloop_core allmain.c:376
+rng rn2(70)=37 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=49 @regen_hp allmain.c:684
+rng rn2(19)=18 @exercise attrib.c:509
+rng rn2(70)=36 @moveloop_core allmain.c:376
+rng rn2(70)=62 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=87 @regen_hp allmain.c:684
+rng rn2(70)=1 @moveloop_core allmain.c:376
+rng rn2(31)=6 @moveloop_core allmain.c:431
+rng rn2(70)=17 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=21 @regen_hp allmain.c:684
+rng rn2(70)=28 @moveloop_core allmain.c:376
+rng rn2(70)=52 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=44 @regen_hp allmain.c:684
+rng rn2(70)=39 @moveloop_core allmain.c:376
+rng rn2(70)=51 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=79 @regen_hp allmain.c:684
+rng rn2(70)=58 @moveloop_core allmain.c:376
+rng rn2(70)=33 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=89 @regen_hp allmain.c:684
+rng rn2(70)=14 @moveloop_core allmain.c:376
+rng rn2(70)=25 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=44 @regen_hp allmain.c:684
+rng rn2(70)=52 @moveloop_core allmain.c:376
+rng rn2(70)=34 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=7 @regen_hp allmain.c:684
+rng rn2(70)=39 @moveloop_core allmain.c:376
+rng rn2(70)=0 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=93 @regen_hp allmain.c:684
+rng rn2(70)=28 @moveloop_core allmain.c:376
+rng rn2(70)=1 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=57 @regen_hp allmain.c:684
+rng rn2(70)=0 @moveloop_core allmain.c:376
+rng rnd(3)=2 @moveloop_core allmain.c:377
+rng rn2(70)=44 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=47 @regen_hp allmain.c:684
+rng rn2(19)=17 @exercise attrib.c:509
+rng rn2(70)=32 @moveloop_core allmain.c:376
+rng rn2(70)=20 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=80 @regen_hp allmain.c:684
+rng rn2(70)=31 @moveloop_core allmain.c:376
+rng rn2(70)=65 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=30 @regen_hp allmain.c:684
+rng rn2(70)=9 @moveloop_core allmain.c:376
+rng rn2(70)=0 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=63 @regen_hp allmain.c:684
+rng rn2(70)=32 @moveloop_core allmain.c:376
+rng rn2(70)=62 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=80 @regen_hp allmain.c:684
+rng rn2(2)=0 @regen_pw allmain.c:637
+rng rn2(70)=37 @moveloop_core allmain.c:376
+rng rn2(70)=42 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=79 @regen_hp allmain.c:684
+rng rn2(70)=33 @moveloop_core allmain.c:376
+rng rn2(70)=25 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=33 @regen_hp allmain.c:684
+rng rn2(70)=56 @moveloop_core allmain.c:376
+rng rn2(70)=69 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=20 @regen_hp allmain.c:684
+rng rn2(70)=24 @moveloop_core allmain.c:376
+rng rn2(70)=23 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=88 @regen_hp allmain.c:684
+rng rn2(70)=33 @moveloop_core allmain.c:376

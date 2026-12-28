@@ -83,10 +83,10 @@ menu Kick the door
 ask What do you want to do?
 cmd pickrow Kick the door
 rng rn2(19)=15 @exercise attrib.c:509
-rng rnl(35)=18 @kick_door dokick.c:930
+rng rnl(35)=18 @kick_door dokick.c:931
 rng rn2(19)=10 @exercise attrib.c:509
-rng rn2(3)=1 @kick_door dokick.c:966
+rng rn2(3)=1 @kick_door dokick.c:967
 msg Whammm!!
-rng rn2(70)=36 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(82)=25 @moveloop_core allmain.c:360
+rng rn2(70)=36 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=25 @moveloop_core allmain.c:376
 hero moves=2 track={"cnt":1,"pnt":1,"sq":[[10,5]]}

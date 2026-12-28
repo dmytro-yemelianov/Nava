@@ -75,15 +75,15 @@ hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=19 luck=0 uluck=0 mo
 cmd key ^W
 ask For what do you wish?
 cmd line blessed The Heart of Ahriman
-rng rnd(2)=1 @next_ident mkobj.c:521
-rng rn2(3)=2 @nhl_rn2 nhlua.c:930
-rng rn2(2)=1 @nhl_rn2 nhlua.c:930
+rng rnd(2)=1 @next_ident mkobj.c:528
+rng rn2(3)=2 @nhl_rn2 nhlua.c:925
+rng rn2(2)=1 @nhl_rn2 nhlua.c:925
 win As you pick up the Heart of Ahriman, you feel the power of it
 win flowing through your hands.  It seems to be in two or more places
 win at once, even though you are holding it.
 rng rn2(19)=4 @exercise attrib.c:509
 msg a - a gray stone named the Heart of Ahriman.
-rng rn2(100)=26 @makewish zap.c:6422
+rng rn2(100)=26 @makewish zap.c:6470
 hero luck=3 moreluck=3 uhave=16 ident=64 props=[[6,0,0,352321536],[42,4096,0,0]] pack=[{"o_id":63,"otyp":470,"quan":1,"spe":0,"corpsenm":0,"owt":10,"oartifact":22,"blessed":1,"known":1,"dknown":1,"invlet":97,"oname":"The Heart of Ahriman"}]
 cmd key ^X
 menu Wizard the Barbarian's attributes:

@@ -8,7 +8,7 @@ use nethacked_types::{BranchId, Coord, COLNO, ROWNO};
 
 use super::levels::off_map;
 use super::{migr, Arrival, MON_LIMBO, MON_MIGRATING, MON_OFFMAP, MON_STILL_ARRIVING};
-use super::{RLOC_NOMSG, STRAT_ARRIVE};
+use super::{RLOC_NOMSG, STRAT_ARRIVE, TERRAIN_FALLOUT_MASK};
 use crate::carry_over;
 use crate::dig::DF_ALL;
 use crate::dungeon::d_level;
@@ -158,20 +158,22 @@ impl SimulationWorld {
         let m = &mut self.arena.actors[mon];
         m.mon.mstate |= MON_STILL_ARRIVING;
         m.mon.mstrategy |= STRAT_ARRIVE;
-        m.mon.mstate &= !(MON_MIGRATING | MON_LIMBO);
+        m.mon.mstate &= !(MON_MIGRATING | MON_LIMBO | TERRAIN_FALLOUT_MASK);
         (m.mon.mux, m.mon.muy) = (hero.x as i16, hero.y as i16);
         let [code, locale, ..] = m.mon.mtrack;
         self.mon_track_clear(mon);
-        // in case Protection_from_shape_changers is different now from when
-        // it went onto the migrating monsters list
-        self.restore_cham(mon, events);
         if self.is_usteed(mon) {
             self.arena.actors[mon].coord = hero;
+            self.arrived_in_shape(mon, events);
             return true;
         }
         if when == Arrival::WithYou {
             self.with_you(mon, events);
-            // one with no room went to limbo (`deal_with_overcrowding`)
+            // mnexto() might have put it in limbo (`deal_with_overcrowding`)
+            let placed = |m: &nethacked_arena::ActorRecord| m.coord.x != 0;
+            if self.arena.actors.get(mon).is_some_and(placed) {
+                self.restore_cham(mon, events);
+            }
             if let Some(m) = self.arena.actors.get_mut(mon) {
                 m.mon.mstate &= !MON_STILL_ARRIVING;
             }
@@ -194,8 +196,25 @@ impl SimulationWorld {
             }
             return false;
         }
-        self.arena.actors[mon].mon.mstate &= !MON_STILL_ARRIVING;
+        if placed {
+            self.arrived_in_shape(mon, events);
+        } else {
+            self.arena.actors[mon].mon.mstate &= !MON_STILL_ARRIVING;
+        }
         placed
+    }
+
+    /// The end of `mon_arrive`, once `mon` stands somewhere:
+    /// Protection_from_shape_changers may differ now from when it went onto
+    /// the migrating monsters list.
+    // C: part of dog.c mon_arrive
+    fn arrived_in_shape(&mut self, mon: ActorId, events: &mut Vec<GameEvent>) {
+        if self.arena.actors.contains_key(mon) {
+            self.restore_cham(mon, events);
+        }
+        if let Some(m) = self.arena.actors.get_mut(mon) {
+            m.mon.mstate &= !MON_STILL_ARRIVING;
+        }
     }
 
     /// C `mtmp->nmon = fmon; fmon = mtmp`: `mon` walks first.
@@ -378,7 +397,8 @@ impl SimulationWorld {
         if let Some(other) = othermon {
             self.mon_leaving_level(other, events);
             self.arena.actors[other].coord = off_map();
-            self.arena.actors[other].mon.mstate |= MON_OFFMAP;
+            let state = &mut self.arena.actors[other].mon.mstate;
+            *state = (*state | MON_OFFMAP) & !TERRAIN_FALLOUT_MASK;
         }
         let mut to = c;
         if !self.goodpos_mon(c, mon, MmFlags::NONE) {

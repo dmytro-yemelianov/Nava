@@ -27,6 +27,8 @@ pub struct Cxn {
     pub article: bool,
     /// `CXN_NOCORPSE`: without " corpse".
     pub nocorpse: bool,
+    /// `CXN_ADDGNDR`: "a female newt corpse".
+    pub gender: bool,
 }
 
 /// C `corpse_xname(otmp, adjective, cxn_flags)`: a corpse by its monster,
@@ -62,10 +64,15 @@ fn corpse_xname_en(o: &ObjView, adjective: &str, cxn: Cxn) -> String {
     let mut any_prefix = cxn.article && !no_prefix && !the_prefix;
 
     let the_word = if the_prefix { "the " } else { "" };
+    let gndr = match o.corpse_female().filter(|_| cxn.gender) {
+        Some(false) => "male ",
+        Some(true) => "female ",
+        None => "",
+    };
     let mut nambuf = match (adjective, possessive) {
-        ("", _) => format!("{the_word}{mnam}"),
-        (_, true) => format!("{the_word}{mnam} {adjective}"),
-        (_, false) => format!("{the_word}{adjective} {mnam}"),
+        ("", _) => format!("{the_word}{gndr}{mnam}"),
+        (_, true) => format!("{the_word}{mnam} {gndr}{adjective}"),
+        (_, false) => format!("{the_word}{adjective} {gndr}{mnam}"),
     };
     if !adjective.is_empty() {
         // C mungspaces
@@ -86,6 +93,14 @@ fn corpse_xname_en(o: &ObjView, adjective: &str, cxn: Cxn) -> String {
     nambuf
 }
 
+/// "самець", "самиця".
+pub(super) fn sex_uk(female: bool) -> &'static str {
+    match female {
+        true => "самиця",
+        false => "самець",
+    }
+}
+
 /// "труп (тритон)": neither an article nor a plural, as `xname` in Ukrainian.
 fn corpse_xname_uk(o: &ObjView, adjective: &str, cxn: Cxn) -> String {
     let name = match &o.monster {
@@ -95,6 +110,10 @@ fn corpse_xname_uk(o: &ObjView, adjective: &str, cxn: Cxn) -> String {
         Some(m) if cxn.nocorpse => crate::t_monster(&m.name, Locale::Uk),
         Some(m) => t_item(&format!("{} corpse", m.name), Locale::Uk),
         None => t_item("corpse", Locale::Uk),
+    };
+    let name = match o.corpse_female().filter(|_| cxn.gender) {
+        Some(female) => format!("{name} ({})", sex_uk(female)),
+        None => name,
     };
     match adjective.trim() {
         "" => name,

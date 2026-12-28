@@ -11,9 +11,11 @@ mod notice;
 mod teleport;
 mod wake;
 
+use nethacked_arena::MON_DETACH;
+
 pub(crate) use crate::makemon::STRAT_WAITMASK;
 pub(crate) use hide::is_pit;
-pub(crate) use limbo::is_migrating;
+pub(crate) use limbo::{is_migrating, is_parked, mon_offmap};
 
 /// C `RLOC_MSG` (hack.h:1393): tell of the monster that vanishes or appears.
 pub const RLOC_MSG: u32 = 0x02;
@@ -31,12 +33,36 @@ pub const MON_MIGRATING: i64 = 0x04;
 pub const MON_LIMBO: i64 = 0x08;
 /// C `MON_BUBBLEMOVE` (monst.h:63): a bubble of the Plane of Water holds it as it moves.
 pub const MON_BUBBLEMOVE: i64 = 0x10;
+/// C `MON_ENDGAME_FREE` (monst.h:64): `m_detach` ran for it in the endgame.
+pub const MON_ENDGAME_FREE: i64 = 0x20;
 /// C `MON_ENDGAME_MIGR` (monst.h:65): it had no room on a plane and waits on the next one.
 pub const MON_ENDGAME_MIGR: i64 = 0x40;
 /// C `MON_OBLITERATE` (monst.h:66): gone from a plane to make room for another.
 pub const MON_OBLITERATE: i64 = 0x80;
 /// C `MON_STILL_ARRIVING` (monst.h:67): `mon_arrive` has not placed it yet.
 pub const MON_STILL_ARRIVING: i64 = 0x100;
+/// C `MON_PARKED` (5.0.1 monst.h:68): a vault guard put aside at 0,0.
+pub const MON_PARKED: i64 = 0x200;
+/// C `MON_OFF_MAP_BITS` (5.0.1 monst.h:271): the bits of `mstate` that C's
+/// [`mon_offmap`] tests.
+pub const MON_OFF_MAP_BITS: i64 = MON_OFFMAP
+    | MON_DETACH
+    | MON_LIMBO
+    | MON_MIGRATING
+    | MON_ENDGAME_FREE
+    | MON_ENDGAME_MIGR
+    | MON_BUBBLEMOVE
+    | MON_PARKED;
+
+/// C `nonflyer_vs_liquid` (5.0.1 hack.h:743): one that neither flies nor
+/// floats has liquid under it. A bit of `mstate` and of
+/// [`pending_terrain_effects`](crate::attack_state::AttackGlobals::pending_terrain_effects).
+pub const NONFLYER_VS_LIQUID: i64 = 0x1000_0000;
+/// C `candrown_vs_liquid` (5.0.1 hack.h:744): one that can drown is in liquid.
+pub const CANDROWN_VS_LIQUID: i64 = 0x2000_0000;
+/// C `TERRAIN_FALLOUT_MASK` (5.0.1 monst.h:73): the bits of `mstate` kept for
+/// the terrain's effects.
+pub const TERRAIN_FALLOUT_MASK: i64 = 0x7000_0000;
 
 /// C's `MIGR_*` codes of where a monster arrives (dungeon.h:150-159), kept
 /// in `mtrack[0].x` of a migrating monster.

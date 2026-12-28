@@ -82,12 +82,16 @@ menu Drop items
 menu Rest one turn
 menu Search around you
 menu Look at what is here
+menu Pray here
+menu Engrave here
+menu View attributes
+menu Access memories
 ask What do you want to do?
 cmd pickrow Pick up
 sq 10 5 pile=[{"o_id":42,"otyp":277,"quan":1,"spe":0,"corpsenm":-1,"owt":2,"known":1,"dknown":1,"age":1}]
 msg You learn more about your items by comparing them.
 msg a - an uncursed apple (2 in total).
-rng rn2(70)=26 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(67)=43 @moveloop_core allmain.c:360
+rng rn2(70)=26 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(67)=43 @moveloop_core allmain.c:376
 sq 10 5 pile=[]
 hero moves=2 track={"cnt":1,"pnt":1,"sq":[[10,5]]} pack=[{"o_id":44,"otyp":277,"quan":2,"spe":0,"corpsenm":-1,"owt":4,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":97}]

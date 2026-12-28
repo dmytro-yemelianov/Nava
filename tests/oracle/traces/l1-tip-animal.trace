@@ -78,9 +78,9 @@ cmd key W
 ask What do you want to wear? [a or ?*]
 cmd yn a
 msg You are now wearing a fedora.
-rng rn2(12)=11 @mcalcmove mon.c:1164
-rng rn2(70)=4 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(82)=11 @moveloop_core allmain.c:360
+rng rn2(12)=6 @mcalcmove mon.c:1164
+rng rn2(70)=31 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=57 @moveloop_core allmain.c:376
 mon 58 movement=12
 hero moves=2 track={"cnt":1,"pnt":1,"sq":[[10,5]]} hero_seq=17 pack=[{"o_id":59,"otyp":92,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":4,"invlet":97}]
 cmd key #
@@ -91,18 +91,18 @@ ask At whom? (in what direction)
 cmd yn l
 msg You briefly doff your hat.
 msg The little dog barks.
-rng rn2(5)=2 @distfleeck monmove.c:538
-rng rn2(100)=63 @obj_resists zap.c:1470
+rng rn2(5)=3 @distfleeck monmove.c:539
+rng rn2(100)=85 @obj_resists zap.c:1492
 rng rn2(1)=0 @dog_move dogmove.c:1257
 rng rn2(2)=1 @dog_move dogmove.c:1257
-rng rn2(3)=0 @dog_move dogmove.c:1257
-rng rn2(4)=1 @dog_move dogmove.c:1257
-rng rn2(5)=3 @dog_move dogmove.c:1257
-rng rn2(6)=1 @dog_move dogmove.c:1257
-rng rn2(7)=3 @dog_move dogmove.c:1257
-rng rn2(5)=2 @distfleeck monmove.c:538
-rng rn2(12)=0 @mcalcmove mon.c:1164
-rng rn2(70)=34 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(82)=25 @moveloop_core allmain.c:360
-mon 58 y=4 mux=10 muy=5 movement=24 mtrack=[[11,5],[0,0],[0,0],[0,0]] edog={"droptime":0,"dropdist":10000,"apport":7,"whistletime":0,"hungrytime":1001,"ogoal":[0,-1],"abuse":0,"revivals":0,"mhpmax_penalty":0,"killed_by_u":0}
+rng rn2(3)=1 @dog_move dogmove.c:1257
+rng rn2(4)=2 @dog_move dogmove.c:1257
+rng rn2(5)=2 @dog_move dogmove.c:1257
+rng rn2(6)=0 @dog_move dogmove.c:1257
+rng rn2(7)=6 @dog_move dogmove.c:1257
+rng rn2(5)=4 @distfleeck monmove.c:539
+rng rn2(12)=10 @mcalcmove mon.c:1164
+rng rn2(70)=61 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=38 @moveloop_core allmain.c:376
+mon 58 x=12 mux=10 muy=5 mtrack=[[11,5],[0,0],[0,0],[0,0]] edog={"droptime":0,"dropdist":10000,"apport":7,"whistletime":0,"hungrytime":1001,"ogoal":[0,-1],"abuse":0,"revivals":0,"mhpmax_penalty":0,"killed_by_u":0}
 hero moves=3 track={"cnt":2,"pnt":2,"sq":[[10,5],[10,5]]} hero_seq=25

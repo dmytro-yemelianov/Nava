@@ -238,7 +238,7 @@ menu an uncursed leash
 menu an uncursed saddle
 menu an uncursed magic whistle
 cmd pick h
-menu Tie a pet to this leash
+menu Attach this leash to a pet
 menu Name this specific leash
 menu Drop this item
 menu Adjust inventory by assigning new letter

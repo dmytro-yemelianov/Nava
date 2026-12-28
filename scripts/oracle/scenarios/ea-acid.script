@@ -1,7 +1,7 @@
 ; ea-acid: she eats a acid blob corpse
 @turns
 @magic
-@want @eatcorpse eat\.c:1929\b
+@want @eatcorpse eat\.c:1934\b
 @retry 20
 yn-default n
 setup

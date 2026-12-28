@@ -2,7 +2,7 @@
 @turns
 @magic
 @forms
-@want @dogaze polyself\.c:1722\b
+@want @dogaze polyself\.c:1798\b
 @retry 20
 yn-default n
 setup

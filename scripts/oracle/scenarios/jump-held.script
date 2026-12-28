@@ -1,4 +1,5 @@
 ; jump-held: held by a monster: cannot escape, writhes (jump: ustuck)
+@seed 2
 @turns
 @magic
 @want cannot escape|writhe

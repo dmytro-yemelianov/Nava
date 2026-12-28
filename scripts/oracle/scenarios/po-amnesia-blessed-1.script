@@ -1,7 +1,7 @@
 ; po-amnesia-blessed-1: a blessed scroll of amnesia
 @turns
 @magic
-@want @seffect_amnesia read\.c:1842\b
+@want @seffect_amnesia read\.c:1846\b
 @retry 3
 yn-default n
 setup

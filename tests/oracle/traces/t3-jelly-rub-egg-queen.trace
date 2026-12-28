@@ -80,6 +80,6 @@ ask What do you want to rub the royal jelly on? [b or ?*]
 cmd yn b
 msg You smear royal jelly all over your egg.
 msg Nothing seems to happen.
-rng rn2(70)=3 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(82)=19 @moveloop_core allmain.c:360
+rng rn2(70)=3 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=19 @moveloop_core allmain.c:376
 hero moves=2 track={"cnt":1,"pnt":1,"sq":[[10,5]]} hero_seq=17 pack=[{"o_id":56,"otyp":266,"quan":1,"spe":0,"corpsenm":-1,"owt":1,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":98}]

@@ -24,13 +24,14 @@
 # debug_flags: mongen=on hunger=off
 # seed: 2272052275
 # now: 1797163200
+# script-hash: 4a39ae1af23be68a
 # end-St: 18/02
 # end-Dx: 13
 # end-Co: 17
 # end-In: 8
 # end-Wi: 9
 # end-Ch: 7
-# end-hp: 132
+# end-hp: 88
 # end-hpmax: 2000
 # end-pw: 2
 # end-pwmax: 2
@@ -64,10 +65,14 @@ level row 17 typ=20{80} flags=0O{80} bits=00{80} seenv=00{80} roomno=00{80}
 level row 18 typ=20{80} flags=0O{80} bits=00{80} seenv=00{80} roomno=00{80}
 level row 19 typ=20{80} flags=0O{80} bits=00{80} seenv=00{80} roomno=00{80}
 level row 20 typ=20{80} flags=0O{80} bits=00{80} seenv=00{80} roomno=00{80}
+level doors n=0
+level dest updest=[8,5,8,5,-1,-1,-1,-1] dndest=[8,5,8,5,-1,-1,-1,-1]
 level stair 22,5 up=1 ladder=0 to=7,5 traversed=0
 level floor
-mon 59 mnum=284 species=284 cham=-1 x=14 y=5 mux=0 muy=0 mhp=92 mhpmax=92 m_lev=19 movement=12 mtame=0 mpeaceful=0 malign=15 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] female=1 meverseen=1 mstrategy=2684354560 minvent=[{"o_id":62,"otyp":309,"quan":1,"spe":0,"corpsenm":0,"owt":20,"known":1,"age":1},{"o_id":61,"otyp":333,"quan":1,"spe":0,"corpsenm":-1,"owt":5,"cursed":1,"known":1,"age":1}]
-hero x=8 y=5 dnum=0 dlevel=1 hp=2000 hpmax=2000 ulevel=1 str=20 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=2 ident=67 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=6 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=0 ux0=5 uy0=3 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=2 uenmax=2 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 multi=0 mon_moving=0 multi_reason="" props=[[2,0,0,352321536],[68,65536,0,0]] track={"cnt":1,"pnt":1,"sq":[[8,5]]} pack=[{"o_id":52,"otyp":27,"quan":1,"spe":1,"corpsenm":-1,"owt":30,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":256,"invlet":97},{"o_id":53,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":1024,"invlet":98},{"o_id":55,"otyp":150,"quan":1,"spe":3,"corpsenm":-1,"owt":30,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":8,"invlet":99},{"o_id":57,"otyp":293,"quan":2,"spe":0,"corpsenm":-1,"owt":40,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":100},{"o_id":64,"otyp":233,"quan":1,"spe":0,"corpsenm":-1,"owt":2,"known":1,"age":1,"invlet":101},{"o_id":66,"otyp":202,"quan":1,"spe":0,"corpsenm":-1,"owt":20,"known":1,"dknown":1,"age":1,"owornmask":65536,"invlet":102}]
+level regions n=0 list=[]
+level timers n=0 list=[]
+mon 59 mnum=284 species=284 cham=-1 x=14 y=5 mux=0 muy=0 mhp=96 mhpmax=96 m_lev=19 movement=12 mtame=0 mpeaceful=0 malign=15 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] female=1 meverseen=1 mstrategy=2684354560 minvent=[{"o_id":61,"otyp":429,"quan":1,"spe":7,"corpsenm":-1,"owt":7,"age":1}]
+hero x=8 y=5 dnum=0 dlevel=1 hp=2000 hpmax=2000 ulevel=1 str=20 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=2 ident=66 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=6 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=0 ux0=5 uy0=3 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=2 uenmax=2 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 multi=0 mon_moving=0 int=8 wis=9 dex=13 con=18 cha=7 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[2,0,0,352321536],[68,65536,0,0]] track={"cnt":1,"pnt":1,"sq":[[8,5]]} pack=[{"o_id":52,"otyp":27,"quan":1,"spe":1,"corpsenm":-1,"owt":30,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":256,"invlet":97},{"o_id":53,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":1024,"invlet":98},{"o_id":55,"otyp":150,"quan":1,"spe":3,"corpsenm":-1,"owt":30,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":8,"invlet":99},{"o_id":57,"otyp":293,"quan":2,"spe":0,"corpsenm":-1,"owt":40,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":100},{"o_id":62,"otyp":233,"quan":1,"spe":0,"corpsenm":-1,"owt":2,"known":1,"age":1,"invlet":101},{"o_id":64,"otyp":202,"quan":1,"spe":0,"corpsenm":-1,"owt":20,"known":1,"dknown":1,"age":1,"owornmask":65536,"invlet":102}]
 vitals 284 born=1 died=0 flags=1
 cmd key m
 cmd key s
@@ -77,25 +82,30 @@ call gazemu 59 aatyp=15 adtyp=18 damn=0 damd=0
 msg You meet Medusa's gaze.
 msg You turn to stone...
 msg But wait...
-rng rn2(19)=5 @exercise attrib.c:509
+rng rn2(19)=2 @exercise attrib.c:509
 msg Your medallion begins to glow!
 msg You feel much better!
 msg The medallion crumbles to dust!
-hero hp=130 multi=-1 multi_reason="attempting to cheat Death" props=[[2,0,0,352321536]] pack=[{"o_id":52,"otyp":27,"quan":1,"spe":1,"corpsenm":-1,"owt":30,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":256,"invlet":97},{"o_id":53,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":1024,"invlet":98},{"o_id":55,"otyp":150,"quan":1,"spe":3,"corpsenm":-1,"owt":30,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":8,"invlet":99},{"o_id":57,"otyp":293,"quan":2,"spe":0,"corpsenm":-1,"owt":40,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":100},{"o_id":64,"otyp":233,"quan":1,"spe":0,"corpsenm":-1,"owt":2,"known":1,"age":1,"invlet":101}]
+hero hp=130 multi=-1 con=17 multi_reason="attempting to cheat Death" props=[[2,0,0,352321536]] pack=[{"o_id":52,"otyp":27,"quan":1,"spe":1,"corpsenm":-1,"owt":30,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":256,"invlet":97},{"o_id":53,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":1024,"invlet":98},{"o_id":55,"otyp":150,"quan":1,"spe":3,"corpsenm":-1,"owt":30,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":8,"invlet":99},{"o_id":57,"otyp":293,"quan":2,"spe":0,"corpsenm":-1,"owt":40,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":100},{"o_id":62,"otyp":233,"quan":1,"spe":0,"corpsenm":-1,"owt":2,"known":1,"age":1,"invlet":101}]
 ret gazemu 0
-rng rn2(5)=1 @distfleeck monmove.c:538
-msg Medusa drinks a brown potion!
-msg Medusa seems more experienced.
+rng rn2(5)=3 @distfleeck monmove.c:539
+rng rn2(5)=1 @distfleeck monmove.c:539
+mon 59 x=13 mux=8 muy=5 mtrack=[[14,5],[0,0],[0,0],[0,0]]
+call mattacku 59
+msg Medusa zaps a forked wand!
 rng rn2(19)=4 @exercise attrib.c:509
-rng rnd(8)=5 @grow_up makemon.c:2103
+rng rn2(7)=4 @dobuzz zap.c:4874
+msg The magic missile whizzes by you!
+msg The magic missile bounces!
+mon 59 mwandexp=1 minvent=[{"o_id":61,"otyp":429,"quan":1,"spe":6,"corpsenm":-1,"owt":7,"dknown":1,"age":1}]
+ret mattacku 0
 rng rn2(12)=6 @mcalcmove mon.c:1164
-rng rn2(70)=25 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=60 @regen_hp allmain.c:662
-rng rn2(79)=23 @moveloop_core allmain.c:360
+rng rn2(70)=25 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=60 @regen_hp allmain.c:684
+rng rn2(79)=23 @moveloop_core allmain.c:376
 msg You survived that attempt on your life.
 cmd key m
 cmd key s
-mon 59 mux=8 muy=5 mhp=97 mhpmax=97 m_lev=20 minvent=[{"o_id":61,"otyp":333,"quan":1,"spe":0,"corpsenm":-1,"owt":5,"cursed":1,"known":1,"age":1}]
 hero moves=3 multi=0 multi_reason="" track={"cnt":2,"pnt":2,"sq":[[8,5],[8,5]]}
 call gazemu 59 aatyp=15 adtyp=18 damn=0 damd=0
 msg You meet Medusa's gaze.
@@ -105,300 +115,356 @@ cmd yn n
 msg OK, so you don't die.
 hero multi=-1 multi_reason="attempting to cheat Death"
 ret gazemu 0
-rng rn2(5)=0 @distfleeck monmove.c:538
-rng rn2(5)=2 @distfleeck monmove.c:538
-mon 59 x=13 mtrack=[[14,5],[0,0],[0,0],[0,0]]
+rng rn2(5)=0 @distfleeck monmove.c:539
+rng rn2(32)=25 @m_move monmove.c:1966
+rng rn2(5)=2 @distfleeck monmove.c:539
+mon 59 x=12 mtrack=[[13,5],[14,5],[0,0],[0,0]]
 call mattacku 59
-mon 59 weapon_check=1
+msg Medusa zaps a wand of magic missile!
+rng rn2(7)=1 @dobuzz zap.c:4874
+rng rn2(20)=14 @zap_hit zap.c:4760
+msg The magic missile hits you!
+rng d(2,6)=5 @zhitu zap.c:4467
+rng rn2(2)=0 @exercise attrib.c:509
+mon 59 minvent=[{"o_id":61,"otyp":429,"quan":1,"spe":5,"corpsenm":-1,"owt":7,"dknown":1,"age":1}]
+hero hp=125
 ret mattacku 0
-rng rn2(12)=0 @mcalcmove mon.c:1164
-rng rn2(70)=1 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=34 @regen_hp allmain.c:662
-rng rn2(79)=48 @moveloop_core allmain.c:360
+rng rn2(12)=1 @mcalcmove mon.c:1164
+rng rn2(70)=63 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=11 @regen_hp allmain.c:684
+rng rn2(79)=6 @moveloop_core allmain.c:376
 msg You survived that attempt on your life.
 cmd key m
 cmd key s
-hero moves=4 multi=0 multi_reason="" track={"cnt":3,"pnt":3,"sq":[[8,5],[8,5],[8,5]]}
+hero hp=126 moves=4 multi=0 multi_reason="" track={"cnt":3,"pnt":3,"sq":[[8,5],[8,5],[8,5]]}
 call gazemu 59 aatyp=15 adtyp=18 damn=0 damd=0
 msg You meet Medusa's gaze.
 msg You turn to stone...
 ask Die?
 cmd yn n
 msg OK, so you don't die.
-hero multi=-1 multi_reason="attempting to cheat Death"
+hero hp=130 multi=-1 multi_reason="attempting to cheat Death"
 ret gazemu 0
-rng rn2(5)=0 @distfleeck monmove.c:538
-rng rn2(32)=30 @m_move monmove.c:1963
-rng rn2(5)=3 @distfleeck monmove.c:538
-mon 59 x=12 mtrack=[[13,5],[14,5],[0,0],[0,0]]
+rng rn2(5)=1 @distfleeck monmove.c:539
+rng rn2(32)=2 @m_move monmove.c:1966
+rng rn2(5)=1 @distfleeck monmove.c:539
+mon 59 x=11 mtrack=[[12,5],[13,5],[14,5],[0,0]]
 call mattacku 59
+msg Medusa zaps a wand of magic missile!
+rng rn2(7)=4 @dobuzz zap.c:4874
+rng rn2(20)=13 @zap_hit zap.c:4760
+msg The magic missile hits you!
+rng d(2,6)=6 @zhitu zap.c:4467
+rng rn2(2)=1 @exercise attrib.c:509
+msg The magic missile bounces!
+mon 59 minvent=[{"o_id":61,"otyp":429,"quan":1,"spe":4,"corpsenm":-1,"owt":7,"dknown":1,"age":1}]
+hero hp=124
 ret mattacku 0
-rng rn2(12)=3 @mcalcmove mon.c:1164
-rng rn2(70)=61 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=50 @regen_hp allmain.c:662
-rng rn2(79)=50 @moveloop_core allmain.c:360
+rng rn2(12)=5 @mcalcmove mon.c:1164
+rng rn2(70)=28 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=43 @regen_hp allmain.c:684
+rng rn2(79)=76 @moveloop_core allmain.c:376
 msg You survived that attempt on your life.
 cmd key P
 ask What do you want to put on? [e or ?*]
 cmd yn e
 msg You are now wearing a blindfold.
 msg You can't see any more.
-hero moves=5 multi=0 multi_reason="" props=[[2,0,0,352321536],[15,524288,0,0]] track={"cnt":4,"pnt":4,"sq":[[8,5],[8,5],[8,5],[8,5]]} pack=[{"o_id":52,"otyp":27,"quan":1,"spe":1,"corpsenm":-1,"owt":30,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":256,"invlet":97},{"o_id":53,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":1024,"invlet":98},{"o_id":55,"otyp":150,"quan":1,"spe":3,"corpsenm":-1,"owt":30,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":8,"invlet":99},{"o_id":57,"otyp":293,"quan":2,"spe":0,"corpsenm":-1,"owt":40,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":100},{"o_id":64,"otyp":233,"quan":1,"spe":0,"corpsenm":-1,"owt":2,"known":1,"age":1,"owornmask":524288,"invlet":101}]
+hero moves=5 multi=0 multi_reason="" props=[[2,0,0,352321536],[15,524288,0,0]] track={"cnt":4,"pnt":4,"sq":[[8,5],[8,5],[8,5],[8,5]]} pack=[{"o_id":52,"otyp":27,"quan":1,"spe":1,"corpsenm":-1,"owt":30,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":256,"invlet":97},{"o_id":53,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":1024,"invlet":98},{"o_id":55,"otyp":150,"quan":1,"spe":3,"corpsenm":-1,"owt":30,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":8,"invlet":99},{"o_id":57,"otyp":293,"quan":2,"spe":0,"corpsenm":-1,"owt":40,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":100},{"o_id":62,"otyp":233,"quan":1,"spe":0,"corpsenm":-1,"owt":2,"known":1,"age":1,"owornmask":524288,"invlet":101}]
 call gazemu 59 aatyp=15 adtyp=18 damn=0 damd=0
 ret gazemu 0
-rng rn2(5)=0 @distfleeck monmove.c:538
-rng rn2(32)=19 @m_move monmove.c:1963
-rng rn2(5)=4 @distfleeck monmove.c:538
-mon 59 x=11 mtrack=[[12,5],[13,5],[14,5],[0,0]]
+rng rn2(5)=2 @distfleeck monmove.c:539
+rng rn2(32)=5 @m_move monmove.c:1966
+rng rn2(5)=3 @distfleeck monmove.c:539
+mon 59 x=12 y=6 mtrack=[[11,5],[12,5],[13,5],[14,5]]
 call mattacku 59
+mon 59 weapon_check=1
 ret mattacku 0
-rng rn2(12)=1 @mcalcmove mon.c:1164
-rng rn2(70)=33 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=83 @regen_hp allmain.c:662
-rng rn2(79)=70 @moveloop_core allmain.c:360
+rng rn2(12)=3 @mcalcmove mon.c:1164
+rng rn2(70)=18 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=23 @regen_hp allmain.c:684
+rng rn2(79)=28 @moveloop_core allmain.c:376
 cmd key m
 cmd key s
 hero moves=6 track={"cnt":5,"pnt":5,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5]]}
 call gazemu 59 aatyp=15 adtyp=18 damn=0 damd=0
 ret gazemu 0
-rng rn2(5)=4 @distfleeck monmove.c:538
-rng rn2(32)=6 @m_move monmove.c:1963
-rng rn2(5)=3 @distfleeck monmove.c:538
-mon 59 x=12 y=6 mtrack=[[11,5],[12,5],[13,5],[14,5]]
+rng rn2(5)=4 @distfleeck monmove.c:539
+rng rn2(32)=5 @m_move monmove.c:1966
+rng rn2(28)=26 @m_move monmove.c:1966
+rng rn2(24)=12 @m_move monmove.c:1966
+rng rn2(5)=0 @distfleeck monmove.c:539
+mon 59 x=11 mtrack=[[12,6],[11,5],[12,5],[13,5]]
 call mattacku 59
 ret mattacku 0
-rng rn2(12)=11 @mcalcmove mon.c:1164
-rng rn2(70)=47 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=57 @regen_hp allmain.c:662
-rng rn2(79)=14 @moveloop_core allmain.c:360
+rng rn2(12)=6 @mcalcmove mon.c:1164
+rng rn2(70)=20 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=66 @regen_hp allmain.c:684
+rng rn2(79)=31 @moveloop_core allmain.c:376
 cmd key m
 cmd key s
 hero moves=7 track={"cnt":6,"pnt":6,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
 call gazemu 59 aatyp=15 adtyp=18 damn=0 damd=0
 ret gazemu 0
-rng rn2(5)=3 @distfleeck monmove.c:538
-rng rn2(32)=6 @m_move monmove.c:1963
-rng rn2(28)=11 @m_move monmove.c:1963
-rng rn2(24)=17 @m_move monmove.c:1963
-rng rn2(5)=4 @distfleeck monmove.c:538
-mon 59 x=11 mtrack=[[12,6],[11,5],[12,5],[13,5]]
+rng rn2(5)=0 @distfleeck monmove.c:539
+rng rn2(28)=9 @m_move monmove.c:1966
+rng rn2(24)=3 @m_move monmove.c:1966
+rng rn2(32)=2 @m_move monmove.c:1966
+rng rn2(5)=3 @distfleeck monmove.c:539
+mon 59 x=12 y=7 mtrack=[[11,6],[12,6],[11,5],[12,5]]
 call mattacku 59
 ret mattacku 0
-rng rn2(12)=9 @mcalcmove mon.c:1164
-rng rn2(70)=68 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=96 @regen_hp allmain.c:662
-rng rn2(79)=50 @moveloop_core allmain.c:360
+rng rn2(12)=7 @mcalcmove mon.c:1164
+rng rn2(70)=16 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=36 @regen_hp allmain.c:684
+rng rn2(79)=61 @moveloop_core allmain.c:376
 cmd key m
 cmd key s
 hero moves=8 track={"cnt":7,"pnt":7,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
 call gazemu 59 aatyp=15 adtyp=18 damn=0 damd=0
 ret gazemu 0
-rng rn2(5)=2 @distfleeck monmove.c:538
-rng rn2(28)=6 @m_move monmove.c:1963
-rng rn2(24)=10 @m_move monmove.c:1963
-rng rn2(32)=5 @m_move monmove.c:1963
-rng rn2(5)=0 @distfleeck monmove.c:538
-mon 59 x=12 y=7 mtrack=[[11,6],[12,6],[11,5],[12,5]]
+rng rn2(5)=2 @distfleeck monmove.c:539
+rng rn2(20)=3 @m_move monmove.c:1966
+rng rn2(16)=12 @m_move monmove.c:1966
+rng rn2(5)=1 @distfleeck monmove.c:539
+mon 59 x=11 mtrack=[[12,7],[11,6],[12,6],[11,5]]
 call mattacku 59
 ret mattacku 0
-rng rn2(12)=5 @mcalcmove mon.c:1164
-rng rn2(70)=45 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=38 @regen_hp allmain.c:662
-rng rn2(79)=4 @moveloop_core allmain.c:360
+rng rn2(12)=9 @mcalcmove mon.c:1164
+rng rn2(70)=55 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=52 @regen_hp allmain.c:684
+rng rn2(79)=78 @moveloop_core allmain.c:376
 cmd key m
 cmd key s
 hero moves=9 track={"cnt":8,"pnt":8,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
 call gazemu 59 aatyp=15 adtyp=18 damn=0 damd=0
 ret gazemu 0
-rng rn2(5)=4 @distfleeck monmove.c:538
-rng rn2(20)=16 @m_move monmove.c:1963
-rng rn2(16)=4 @m_move monmove.c:1963
-rng rn2(5)=4 @distfleeck monmove.c:538
-mon 59 x=11 mtrack=[[12,7],[11,6],[12,6],[11,5]]
+rng rn2(5)=4 @distfleeck monmove.c:539
+rng rn2(16)=5 @m_move monmove.c:1966
+rng rn2(12)=11 @m_move monmove.c:1966
+rng rn2(20)=0 @m_move monmove.c:1966
+rng rn2(5)=3 @distfleeck monmove.c:539
+mon 59 x=12 mtrack=[[11,7],[12,7],[11,6],[12,6]]
 call mattacku 59
 ret mattacku 0
-rng rn2(12)=4 @mcalcmove mon.c:1164
-rng rn2(70)=33 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=8 @regen_hp allmain.c:662
-rng rn2(19)=11 @exercise attrib.c:509
-rng rn2(79)=26 @moveloop_core allmain.c:360
+rng rn2(12)=6 @mcalcmove mon.c:1164
+rng rn2(70)=20 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=76 @regen_hp allmain.c:684
+rng rn2(19)=4 @exercise attrib.c:509
+rng rn2(79)=71 @moveloop_core allmain.c:376
 cmd key m
 cmd key s
-hero hp=131 moves=10 track={"cnt":9,"pnt":9,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+hero moves=10 track={"cnt":9,"pnt":9,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
 call gazemu 59 aatyp=15 adtyp=18 damn=0 damd=0
 ret gazemu 0
-rng rn2(5)=0 @distfleeck monmove.c:538
-rng rn2(16)=4 @m_move monmove.c:1963
-rng rn2(12)=11 @m_move monmove.c:1963
-rng rn2(20)=19 @m_move monmove.c:1963
-rng rn2(5)=2 @distfleeck monmove.c:538
-mon 59 x=10 mtrack=[[11,7],[12,7],[11,6],[12,6]]
+rng rn2(5)=0 @distfleeck monmove.c:539
+rng rn2(12)=2 @m_move monmove.c:1966
+rng rn2(20)=6 @m_move monmove.c:1966
+rng rn2(8)=4 @m_move monmove.c:1966
+rng rn2(5)=1 @distfleeck monmove.c:539
+mon 59 x=13 y=6 mtrack=[[12,7],[11,7],[12,7],[11,6]]
 call mattacku 59
 ret mattacku 0
-rng rn2(12)=11 @mcalcmove mon.c:1164
-rng rn2(70)=40 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=98 @regen_hp allmain.c:662
-rng rn2(79)=11 @moveloop_core allmain.c:360
+rng rn2(12)=9 @mcalcmove mon.c:1164
+rng rn2(70)=68 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=14 @regen_hp allmain.c:684
+rng rn2(79)=33 @moveloop_core allmain.c:376
 cmd key m
 cmd key s
-hero moves=11 track={"cnt":10,"pnt":10,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+hero hp=125 moves=11 track={"cnt":10,"pnt":10,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
 call gazemu 59 aatyp=15 adtyp=18 damn=0 damd=0
 ret gazemu 0
-rng rn2(5)=0 @distfleeck monmove.c:538
-rng rn2(12)=0 @m_move monmove.c:1963
-rng rn2(20)=19 @m_move monmove.c:1963
-rng rn2(5)=3 @distfleeck monmove.c:538
-mon 59 x=11 y=6 mtrack=[[10,7],[11,7],[12,7],[11,6]]
+rng rn2(5)=2 @distfleeck monmove.c:539
+rng rn2(32)=25 @m_move monmove.c:1966
+rng rn2(5)=1 @distfleeck monmove.c:539
+mon 59 x=12 y=5 mtrack=[[13,6],[12,7],[11,7],[12,7]]
 call mattacku 59
+msg You hear a nearby zap.
+rng rn2(7)=2 @dobuzz zap.c:4874
+rng rn2(20)=3 @zap_hit zap.c:4760
+msg The magic missile hits you!
+rng d(2,6)=9 @zhitu zap.c:4467
+rng rn2(2)=1 @exercise attrib.c:509
+mon 59 minvent=[{"o_id":61,"otyp":429,"quan":1,"spe":3,"corpsenm":-1,"owt":7,"age":1}]
+hero hp=116
 ret mattacku 0
 rng rn2(12)=2 @mcalcmove mon.c:1164
-rng rn2(70)=42 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=86 @regen_hp allmain.c:662
-rng rn2(79)=34 @moveloop_core allmain.c:360
+rng rn2(70)=58 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=42 @regen_hp allmain.c:684
+rng rn2(79)=74 @moveloop_core allmain.c:376
 cmd key m
 cmd key s
 hero moves=12 track={"cnt":11,"pnt":11,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
 call gazemu 59 aatyp=15 adtyp=18 damn=0 damd=0
 ret gazemu 0
-rng rn2(5)=1 @distfleeck monmove.c:538
-rng rn2(32)=17 @m_move monmove.c:1963
-rng rn2(28)=12 @m_move monmove.c:1963
-rng rn2(24)=10 @m_move monmove.c:1963
-rng rn2(5)=3 @distfleeck monmove.c:538
-mon 59 x=12 mtrack=[[11,6],[10,7],[11,7],[12,7]]
+rng rn2(5)=2 @distfleeck monmove.c:539
+rng rn2(32)=1 @m_move monmove.c:1966
+rng rn2(5)=1 @distfleeck monmove.c:539
+mon 59 x=11 mtrack=[[12,5],[13,6],[12,7],[11,7]]
 call mattacku 59
-ret mattacku 0
-rng rn2(12)=1 @mcalcmove mon.c:1164
-rng rn2(70)=11 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=36 @regen_hp allmain.c:662
-rng rn2(79)=26 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-hero moves=13 track={"cnt":12,"pnt":12,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
-call gazemu 59 aatyp=15 adtyp=18 damn=0 damd=0
-ret gazemu 0
-rng rn2(5)=3 @distfleeck monmove.c:538
-rng rn2(32)=15 @m_move monmove.c:1963
-rng rn2(24)=2 @m_move monmove.c:1963
-rng rn2(20)=1 @m_move monmove.c:1963
-rng rn2(5)=3 @distfleeck monmove.c:538
-mon 59 x=11 y=5 mtrack=[[12,6],[11,6],[10,7],[11,7]]
-call mattacku 59
+msg You hear a nearby zap.
+rng rn2(7)=3 @dobuzz zap.c:4874
+rng rn2(20)=10 @zap_hit zap.c:4760
+msg The magic missile hits you!
+rng d(2,6)=4 @zhitu zap.c:4467
+rng rn2(2)=0 @exercise attrib.c:509
+mon 59 minvent=[{"o_id":61,"otyp":429,"quan":1,"spe":2,"corpsenm":-1,"owt":7,"age":1}]
+hero hp=112
 ret mattacku 0
 rng rn2(12)=4 @mcalcmove mon.c:1164
-rng rn2(70)=2 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=52 @regen_hp allmain.c:662
-rng rn2(79)=6 @moveloop_core allmain.c:360
+rng rn2(70)=66 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=15 @regen_hp allmain.c:684
+rng rn2(79)=74 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+hero hp=113 moves=13 track={"cnt":12,"pnt":12,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+call gazemu 59 aatyp=15 adtyp=18 damn=0 damd=0
+ret gazemu 0
+rng rn2(5)=1 @distfleeck monmove.c:539
+rng rn2(32)=13 @m_move monmove.c:1966
+rng rn2(5)=0 @distfleeck monmove.c:539
+mon 59 x=12 y=6 mtrack=[[11,5],[12,5],[13,6],[12,7]]
+call mattacku 59
+ret mattacku 0
+rng rn2(12)=11 @mcalcmove mon.c:1164
+rng rn2(70)=68 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=89 @regen_hp allmain.c:684
+rng rn2(79)=72 @moveloop_core allmain.c:376
 cmd key m
 cmd key s
 hero moves=14 track={"cnt":13,"pnt":13,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
 call gazemu 59 aatyp=15 adtyp=18 damn=0 damd=0
 ret gazemu 0
-rng rn2(5)=2 @distfleeck monmove.c:538
-rng rn2(28)=21 @m_move monmove.c:1963
-rng rn2(32)=24 @m_move monmove.c:1963
-rng rn2(5)=0 @distfleeck monmove.c:538
-mon 59 x=12 y=4 mtrack=[[11,5],[12,6],[11,6],[10,7]]
-call mattacku 59
-ret mattacku 0
-rng rn2(12)=0 @mcalcmove mon.c:1164
-rng rn2(70)=8 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=32 @regen_hp allmain.c:662
-rng rn2(79)=10 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-hero moves=15 track={"cnt":14,"pnt":14,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
-call gazemu 59 aatyp=15 adtyp=18 damn=0 damd=0
-ret gazemu 0
-rng rn2(5)=1 @distfleeck monmove.c:538
-rng rn2(32)=27 @m_move monmove.c:1963
-rng rn2(5)=4 @distfleeck monmove.c:538
-mon 59 x=11 mtrack=[[12,4],[11,5],[12,6],[11,6]]
+rng rn2(5)=0 @distfleeck monmove.c:539
+rng rn2(32)=16 @m_move monmove.c:1966
+rng rn2(28)=25 @m_move monmove.c:1966
+rng rn2(20)=5 @m_move monmove.c:1966
+rng rn2(24)=13 @m_move monmove.c:1966
+rng rn2(5)=3 @distfleeck monmove.c:539
+mon 59 x=11 mtrack=[[12,6],[11,5],[12,5],[13,6]]
 call mattacku 59
 ret mattacku 0
 rng rn2(12)=4 @mcalcmove mon.c:1164
-rng rn2(70)=15 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=40 @regen_hp allmain.c:662
-rng rn2(79)=25 @moveloop_core allmain.c:360
+rng rn2(70)=34 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=3 @regen_hp allmain.c:684
+rng rn2(79)=73 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+hero hp=114 moves=15 track={"cnt":14,"pnt":14,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+call gazemu 59 aatyp=15 adtyp=18 damn=0 damd=0
+ret gazemu 0
+rng rn2(5)=3 @distfleeck monmove.c:539
+rng rn2(28)=15 @m_move monmove.c:1966
+rng rn2(24)=1 @m_move monmove.c:1966
+rng rn2(32)=2 @m_move monmove.c:1966
+rng rn2(5)=0 @distfleeck monmove.c:539
+mon 59 x=12 y=7 mtrack=[[11,6],[12,6],[11,5],[12,5]]
+call mattacku 59
+ret mattacku 0
+rng rn2(12)=1 @mcalcmove mon.c:1164
+rng rn2(70)=21 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=98 @regen_hp allmain.c:684
+rng rn2(79)=19 @moveloop_core allmain.c:376
 cmd key m
 cmd key s
 hero moves=16 track={"cnt":15,"pnt":15,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
 call gazemu 59 aatyp=15 adtyp=18 damn=0 damd=0
 ret gazemu 0
-rng rn2(5)=3 @distfleeck monmove.c:538
-rng rn2(28)=25 @m_move monmove.c:1963
-rng rn2(32)=30 @m_move monmove.c:1963
-rng rn2(5)=0 @distfleeck monmove.c:538
-mon 59 x=12 y=3 mtrack=[[11,4],[12,4],[11,5],[12,6]]
+rng rn2(5)=2 @distfleeck monmove.c:539
+rng rn2(20)=18 @m_move monmove.c:1966
+rng rn2(16)=7 @m_move monmove.c:1966
+rng rn2(5)=1 @distfleeck monmove.c:539
+mon 59 x=11 mtrack=[[12,7],[11,6],[12,6],[11,5]]
 call mattacku 59
 ret mattacku 0
-rng rn2(12)=4 @mcalcmove mon.c:1164
-rng rn2(70)=11 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=45 @regen_hp allmain.c:662
-rng rn2(79)=34 @moveloop_core allmain.c:360
+rng rn2(12)=5 @mcalcmove mon.c:1164
+rng rn2(70)=8 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=86 @regen_hp allmain.c:684
+rng rn2(79)=18 @moveloop_core allmain.c:376
 cmd key m
 cmd key s
 hero moves=17 track={"cnt":16,"pnt":16,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
 call gazemu 59 aatyp=15 adtyp=18 damn=0 damd=0
 ret gazemu 0
-rng rn2(5)=3 @distfleeck monmove.c:538
-rng rn2(20)=0 @m_move monmove.c:1963
-rng rn2(16)=4 @m_move monmove.c:1963
-rng rn2(5)=3 @distfleeck monmove.c:538
-mon 59 x=11 y=4 mtrack=[[12,3],[11,4],[12,4],[11,5]]
+rng rn2(5)=3 @distfleeck monmove.c:539
+rng rn2(16)=2 @m_move monmove.c:1966
+rng rn2(12)=10 @m_move monmove.c:1966
+rng rn2(20)=2 @m_move monmove.c:1966
+rng rn2(5)=0 @distfleeck monmove.c:539
+mon 59 x=10 mtrack=[[11,7],[12,7],[11,6],[12,6]]
 call mattacku 59
+msg You hear a nearby zap.
+rng rn2(7)=1 @dobuzz zap.c:4874
+rng rn2(20)=9 @zap_hit zap.c:4760
+msg The magic missile hits you!
+rng d(2,6)=10 @zhitu zap.c:4467
+rng rn2(2)=0 @exercise attrib.c:509
+rng rn2(75)=15 @bounce_dir zap.c:4719
+mon 59 minvent=[{"o_id":61,"otyp":429,"quan":1,"spe":1,"corpsenm":-1,"owt":7,"age":1}]
+hero hp=104
 ret mattacku 0
-rng rn2(12)=9 @mcalcmove mon.c:1164
-rng rn2(70)=18 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=91 @regen_hp allmain.c:662
-rng rn2(79)=62 @moveloop_core allmain.c:360
+rng rn2(12)=11 @mcalcmove mon.c:1164
+rng rn2(70)=65 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=13 @regen_hp allmain.c:684
+rng rn2(79)=59 @moveloop_core allmain.c:376
 cmd key m
 cmd key s
-hero moves=18 track={"cnt":17,"pnt":17,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+hero hp=105 moves=18 track={"cnt":17,"pnt":17,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
 call gazemu 59 aatyp=15 adtyp=18 damn=0 damd=0
 ret gazemu 0
-rng rn2(5)=3 @distfleeck monmove.c:538
-rng rn2(20)=5 @m_move monmove.c:1963
-rng rn2(32)=21 @m_move monmove.c:1963
-rng rn2(24)=17 @m_move monmove.c:1963
-rng rn2(5)=3 @distfleeck monmove.c:538
-mon 59 x=12 y=5 mtrack=[[11,4],[12,3],[11,4],[12,4]]
+rng rn2(5)=3 @distfleeck monmove.c:539
+rng rn2(12)=4 @m_move monmove.c:1966
+rng rn2(20)=8 @m_move monmove.c:1966
+rng rn2(5)=4 @distfleeck monmove.c:539
+mon 59 y=6 mtrack=[[10,7],[11,7],[12,7],[11,6]]
 call mattacku 59
 ret mattacku 0
-rng rn2(12)=4 @mcalcmove mon.c:1164
-rng rn2(70)=57 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=98 @regen_hp allmain.c:662
-rng rn2(79)=26 @moveloop_core allmain.c:360
+rng rn2(12)=10 @mcalcmove mon.c:1164
+rng rn2(70)=13 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=20 @regen_hp allmain.c:684
+rng rn2(79)=4 @moveloop_core allmain.c:376
 cmd key m
 cmd key s
 hero moves=19 track={"cnt":18,"pnt":18,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
 call gazemu 59 aatyp=15 adtyp=18 damn=0 damd=0
 ret gazemu 0
-rng rn2(5)=1 @distfleeck monmove.c:538
-rng rn2(32)=1 @m_move monmove.c:1963
-rng rn2(20)=18 @m_move monmove.c:1963
-rng rn2(5)=1 @distfleeck monmove.c:538
-mon 59 x=11 mtrack=[[12,5],[11,4],[12,3],[11,4]]
+rng rn2(5)=0 @distfleeck monmove.c:539
+rng rn2(32)=2 @m_move monmove.c:1966
+rng rn2(20)=18 @m_move monmove.c:1966
+rng rn2(28)=4 @m_move monmove.c:1966
+rng rn2(5)=1 @distfleeck monmove.c:539
+mon 59 x=11 y=5 mtrack=[[10,6],[10,7],[11,7],[12,7]]
 call mattacku 59
+msg You hear a nearby zap.
+rng rn2(7)=5 @dobuzz zap.c:4874
+rng rn2(20)=18 @zap_hit zap.c:4760
+msg The magic missile hits you!
+rng d(2,6)=11 @zhitu zap.c:4467
+rng rn2(2)=0 @exercise attrib.c:509
+rng rn2(20)=11 @zap_hit zap.c:4760
+msg The magic missile hits you!
+rng d(2,6)=7 @zhitu zap.c:4467
+rng rn2(2)=0 @exercise attrib.c:509
+mon 59 minvent=[{"o_id":61,"otyp":429,"quan":1,"spe":0,"corpsenm":-1,"owt":7,"age":1}]
+hero hp=87
 ret mattacku 0
-rng rn2(12)=0 @mcalcmove mon.c:1164
-rng rn2(70)=8 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=10 @regen_hp allmain.c:662
-rng rn2(19)=10 @exercise attrib.c:509
-rng rn2(79)=68 @moveloop_core allmain.c:360
+rng rn2(12)=3 @mcalcmove mon.c:1164
+rng rn2(70)=27 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=75 @regen_hp allmain.c:684
+rng rn2(19)=5 @exercise attrib.c:509
+rng rn2(79)=20 @moveloop_core allmain.c:376
 cmd key m
 cmd key s
-hero hp=132 moves=20 track={"cnt":19,"pnt":19,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+hero moves=20 track={"cnt":19,"pnt":19,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
 call gazemu 59 aatyp=15 adtyp=18 damn=0 damd=0
 ret gazemu 0
-rng rn2(5)=0 @distfleeck monmove.c:538
-rng rn2(28)=15 @m_move monmove.c:1963
-rng rn2(32)=1 @m_move monmove.c:1963
-rng rn2(5)=2 @distfleeck monmove.c:538
-mon 59 x=12 y=6 mtrack=[[11,5],[12,5],[11,4],[12,3]]
+rng rn2(5)=1 @distfleeck monmove.c:539
+rng rn2(32)=5 @m_move monmove.c:1966
+rng rn2(5)=4 @distfleeck monmove.c:539
+mon 59 x=12 y=6 mtrack=[[11,5],[10,6],[10,7],[11,7]]
 call mattacku 59
 ret mattacku 0
-rng rn2(12)=11 @mcalcmove mon.c:1164
-rng rn2(70)=14 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=40 @regen_hp allmain.c:662
-rng rn2(79)=45 @moveloop_core allmain.c:360
+rng rn2(12)=10 @mcalcmove mon.c:1164
+rng rn2(70)=69 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=1 @regen_hp allmain.c:684
+rng rn2(79)=38 @moveloop_core allmain.c:376

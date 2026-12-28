@@ -76,13 +76,13 @@ hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=18 luck=0 uluck=0 mo
 cmd key ^W
 ask For what do you wish?
 cmd line uncursed plate mail
-rng rn2(41)=19 @rnd_otyp_by_namedesc objnam.c:3522
-rng rnd(2)=1 @next_ident mkobj.c:521
-rng rn2(10)=2 @mksobj_init mkobj.c:1086
-rng rn2(11)=5 @mksobj_init mkobj.c:1090
-rng rn2(10)=6 @mksobj_init mkobj.c:1093
-rng rn2(10)=8 @blessorcurse mkobj.c:1846
+rng rn2(41)=19 @rnd_otyp_by_namedesc objnam.c:3583
+rng rnd(2)=1 @next_ident mkobj.c:528
+rng rn2(10)=2 @mksobj_init mkobj.c:1092
+rng rn2(11)=5 @mksobj_init mkobj.c:1096
+rng rn2(10)=6 @mksobj_init mkobj.c:1099
+rng rn2(10)=8 @blessorcurse mkobj.c:1879
 msg Oops!  The plate mail drops to the floor!
-rng rn2(100)=76 @makewish zap.c:6422
+rng rn2(100)=76 @makewish zap.c:6470
 sq 10 5 pile=[{"o_id":46,"otyp":121,"quan":1,"spe":0,"corpsenm":-1,"owt":450,"dknown":1,"age":1,"invlet":98}]
 hero ident=47

@@ -158,7 +158,10 @@ fn list_pile(
     let felt = felt_corpse(w, here);
     let ids = w.arena.items_at_floor(here);
     let n = felt.map_or(ids.len(), |(at, _)| at + 1);
-    let mut names: Vec<String> = ids[..n].iter().map(|&id| w.doname_observe(id)).collect();
+    let chain = ids.first().map_or(Vec::new(), |top| w.nobj_chain(*top));
+    let mut names: Vec<String> = w.telling_sexes(&chain, |w| {
+        ids[..n].iter().map(|&id| w.doname_observe(id)).collect()
+    });
     if let Some(last) = names.last_mut().filter(|_| felt.is_some()) {
         last.push_str("...");
     }

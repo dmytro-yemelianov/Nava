@@ -24,6 +24,7 @@
 # debug_flags: mongen=off hunger=off
 # seed: 3317385824
 # now: 1797163200
+# script-hash: 78027db32fade3d0
 # end-St: 18/04
 # end-Dx: 10
 # end-Co: 18
@@ -65,6 +66,7 @@ level row 18 typ=20202P{77}20 flags=0O0800{68}0100{8}08 bits=000006{77}00 seenv=
 level row 19 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
 level row 20 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
 level doors n=0
+level dest updest=[10,5,10,5,-1,-1,-1,-1] dndest=[10,5,10,5,-1,-1,-1,-1]
 level stair 70,18 up=1 ladder=0 to=7,5 traversed=0
 level floor
 level regions n=0 list=[]
@@ -75,10 +77,10 @@ vitals 116 born=1 died=0 flags=16
 cmd key #
 cmd ext sit
 msg Having fun sitting on the floor?
-rng rn2(70)=15 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(70)=5 @moveloop_core allmain.c:360
+rng rn2(70)=15 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(70)=5 @moveloop_core allmain.c:376
 hero moves=2 track={"cnt":1,"pnt":1,"sq":[[10,5]]}
 cmd key s
-rng rn2(70)=12 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(70)=31 @moveloop_core allmain.c:360
+rng rn2(70)=12 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(70)=31 @moveloop_core allmain.c:376
 hero moves=3 track={"cnt":2,"pnt":2,"sq":[[10,5],[10,5]]}

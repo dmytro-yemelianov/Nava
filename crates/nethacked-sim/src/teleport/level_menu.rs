@@ -47,13 +47,14 @@ impl SimulationWorld {
         events: &mut Vec<GameEvent>,
     ) {
         if let Some(&(newlevel, _)) = said.picked(levels).first() {
-            self.level_port_to(newlevel, events);
+            self.endgame_prerequisite(newlevel, events);
+            self.level_port_to(newlevel, self.dungeon.depth(newlevel), events);
         }
         self.after_level_tele(after, events);
     }
 
-    // C: teleport.c level_tele
-    fn level_port_to(&mut self, mut newlevel: DLevel, events: &mut Vec<GameEvent>) {
+    // C: part of teleport.c level_tele
+    fn endgame_prerequisite(&mut self, newlevel: DLevel, events: &mut Vec<GameEvent>) {
         if self.lev_in_endgame(newlevel) && !self.in_endgame() && !self.hero_has_amulet() {
             let amu = self.mksobj(K::AMULET_OF_YENDOR, true, false);
             let amu = self.addinv(amu, events);
@@ -61,6 +62,17 @@ impl SimulationWorld {
             let line = self.prinv(Some(before), amu, None, 0);
             say(events, &line);
         }
+    }
+
+    /// C's `force_dest`: she goes to `newlevel`, whatever forbids it. In the
+    /// endgame `newlev`, C's depth of it, counts instead.
+    // C: teleport.c level_tele
+    pub(super) fn level_port_to(
+        &mut self,
+        mut newlevel: DLevel,
+        newlev: i32,
+        events: &mut Vec<GameEvent>,
+    ) {
         if self.plight.utrap != 0 && self.plight.utraptype == UTrapType::BuriedBall {
             self.buried_ball_to_punishment(events);
         }
@@ -68,7 +80,7 @@ impl SimulationWorld {
         let mut post = Some(Messages::materialize_on_level(self.locale));
         if self.in_endgame() {
             // she must already be a wizard
-            let newlev = self.dungeon.depth(newlevel);
+            newlevel.dnum = self.u_uz().dnum;
             let llimit = i32::from(self.dungeon.dungeons[newlevel.dnum as usize].num_dunlevs);
             if newlev >= 0 || newlev <= -llimit {
                 return say(events, Messages::cant_get_there_from(false, self.locale));

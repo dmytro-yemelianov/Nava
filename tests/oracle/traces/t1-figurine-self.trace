@@ -123,12 +123,12 @@ rng rn2(5)=3 @collect_coords teleport.c:700
 rng rn2(4)=0 @collect_coords teleport.c:700
 rng rn2(3)=0 @collect_coords teleport.c:700
 rng rn2(2)=1 @collect_coords teleport.c:700
-rng rnd(2)=1 @next_ident mkobj.c:521
+rng rnd(2)=1 @next_ident mkobj.c:528
 rng rnd(4)=1 @newmonhp makemon.c:1039
 rng rn2(10)=3 @make_familiar dog.c:186
 rng rn2(12)=5 @mcalcmove mon.c:1164
-rng rn2(70)=21 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(82)=72 @moveloop_core allmain.c:360
+rng rn2(70)=21 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=72 @moveloop_core allmain.c:376
 mon 70 mnum=12 species=12 cham=-1 x=10 y=6 mux=10 muy=5 mhp=2 mhpmax=2 m_lev=0 movement=12 mtame=0 mpeaceful=0 malign=0 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] meverseen=1 mcorpsenm=-1 edog={"droptime":0,"dropdist":0,"apport":0,"whistletime":0,"hungrytime":0,"ogoal":[0,0],"abuse":0,"revivals":0,"mhpmax_penalty":0,"killed_by_u":0}
 hero moves=2 ident=71 track={"cnt":1,"pnt":1,"sq":[[10,5]]} hero_seq=17 pack=[]
 vitals 12 born=1 died=0 flags=0

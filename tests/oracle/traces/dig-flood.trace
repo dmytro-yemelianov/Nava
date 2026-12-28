@@ -24,6 +24,7 @@
 # debug_flags: mongen=off hunger=off
 # seed: 2087313574
 # now: 1797163200
+# script-hash: 4612e3e8fe25305f
 # end-St: 18
 # end-Dx: 13
 # end-Co: 18
@@ -65,6 +66,7 @@ level row 18 typ=20202P{77}20 flags=0O0800{68}0100{8}08 bits=000006{77}00 seenv=
 level row 19 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
 level row 20 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
 level doors n=0
+level dest updest=[10,5,10,5,-1,-1,-1,-1] dndest=[10,5,10,5,-1,-1,-1,-1]
 level stair 70,18 up=1 ladder=0 to=7,5 traversed=0
 level floor
 level regions n=0 list=[]
@@ -74,72 +76,72 @@ cmd key a
 ask What do you want to use or apply? [a or ?*]
 cmd yn a
 msg You now wield a pick-axe.
-rng rn2(70)=15 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=3 @moveloop_core allmain.c:360
+rng rn2(70)=15 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=3 @moveloop_core allmain.c:376
 hero moves=2 track={"cnt":1,"pnt":1,"sq":[[10,5]]} pack=[{"o_id":56,"otyp":259,"quan":1,"spe":3,"corpsenm":-1,"owt":100,"blessed":1,"dknown":1,"age":1,"owornmask":256,"invlet":97}]
 ask In what direction do you want to dig? [>]
 cmd yn >
 msg You start digging downward.
-rng rn2(70)=67 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=54 @moveloop_core allmain.c:360
+rng rn2(70)=67 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=54 @moveloop_core allmain.c:376
 rng rn2(5)=2 @dig dig.c:366
-rng rn2(70)=23 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=18 @moveloop_core allmain.c:360
+rng rn2(70)=23 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=18 @moveloop_core allmain.c:376
 rng rn2(5)=4 @dig dig.c:366
-rng rn2(70)=42 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=56 @moveloop_core allmain.c:360
+rng rn2(70)=42 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=56 @moveloop_core allmain.c:376
 rng rn2(5)=1 @dig dig.c:366
-rng rn2(2)=1 @fillholetyp dig.c:631
+rng rn2(2)=1 @fillholetyp dig.c:632
 msg As you dig, the hole fills with water!
 msg You fall into the moat!
 msg You sink like a rock.
-rng rn2(20)=8 @water_damage trap.c:4771
+rng rn2(20)=8 @water_damage trap.c:4792
 rng rnl(4)=1 @erode_obj trap.c:257
 msg Your pick-axe rusts!
-rng rn2(8)=0 @rnd_nextto_goodpos trap.c:4956
-rng rn2(7)=6 @rnd_nextto_goodpos trap.c:4956
-rng rn2(6)=0 @rnd_nextto_goodpos trap.c:4956
-rng rn2(5)=1 @rnd_nextto_goodpos trap.c:4956
-rng rn2(4)=2 @rnd_nextto_goodpos trap.c:4956
-rng rn2(3)=1 @rnd_nextto_goodpos trap.c:4956
-rng rn2(2)=1 @rnd_nextto_goodpos trap.c:4956
-rng rn2(1)=0 @rnd_nextto_goodpos trap.c:4956
+rng rn2(8)=0 @rnd_nextto_goodpos trap.c:4977
+rng rn2(7)=6 @rnd_nextto_goodpos trap.c:4977
+rng rn2(6)=0 @rnd_nextto_goodpos trap.c:4977
+rng rn2(5)=1 @rnd_nextto_goodpos trap.c:4977
+rng rn2(4)=2 @rnd_nextto_goodpos trap.c:4977
+rng rn2(3)=1 @rnd_nextto_goodpos trap.c:4977
+rng rn2(2)=1 @rnd_nextto_goodpos trap.c:4977
+rng rn2(1)=0 @rnd_nextto_goodpos trap.c:4977
 msg You try to crawl out of the water.
 msg Pheew!  That was close.
-rng rn2(70)=0 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=38 @moveloop_core allmain.c:360
+rng rn2(70)=0 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=38 @moveloop_core allmain.c:376
 sq 10 5 typ=17
 hero x=11 y=6 moves=6 ux0=10 uy0=5 digging={"effort":52,"level":[0,-1],"pos":[10,5],"lastdigtime":0,"down":1,"chew":0,"warned":0,"quiet":0} track={"cnt":5,"pnt":5,"sq":[[10,5],[10,5],[10,5],[10,5],[11,6]]} pack=[{"o_id":56,"otyp":259,"quan":1,"spe":3,"corpsenm":-1,"owt":100,"blessed":1,"oeroded":1,"dknown":1,"age":1,"owornmask":256,"invlet":97}]
 cmd key s
-rng rn2(70)=37 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=61 @moveloop_core allmain.c:360
+rng rn2(70)=37 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=61 @moveloop_core allmain.c:376
 hero moves=7 track={"cnt":6,"pnt":6,"sq":[[10,5],[10,5],[10,5],[10,5],[11,6],[11,6]]}
 cmd key s
-rng rn2(70)=66 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=1 @moveloop_core allmain.c:360
+rng rn2(70)=66 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=1 @moveloop_core allmain.c:376
 hero moves=8 track={"cnt":7,"pnt":7,"sq":[[10,5],[10,5],[10,5],[10,5],[11,6],[11,6],[11,6]]}
 cmd key s
-rng rn2(70)=26 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=23 @moveloop_core allmain.c:360
+rng rn2(70)=26 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=23 @moveloop_core allmain.c:376
 hero moves=9 track={"cnt":8,"pnt":8,"sq":[[10,5],[10,5],[10,5],[10,5],[11,6],[11,6],[11,6],[11,6]]}
 cmd key s
-rng rn2(70)=21 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=21 @maybe_generate_rnd_mon allmain.c:175
 rng rn2(19)=12 @exercise attrib.c:509
-rng rn2(79)=31 @moveloop_core allmain.c:360
+rng rn2(79)=31 @moveloop_core allmain.c:376
 hero moves=10 track={"cnt":9,"pnt":9,"sq":[[10,5],[10,5],[10,5],[10,5],[11,6],[11,6],[11,6],[11,6],[11,6]]}
 cmd key s
-rng rn2(70)=55 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=45 @moveloop_core allmain.c:360
+rng rn2(70)=55 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=45 @moveloop_core allmain.c:376
 hero moves=11 track={"cnt":10,"pnt":10,"sq":[[10,5],[10,5],[10,5],[10,5],[11,6],[11,6],[11,6],[11,6],[11,6],[11,6]]}
 cmd key s
-rng rn2(70)=63 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=12 @moveloop_core allmain.c:360
+rng rn2(70)=63 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=12 @moveloop_core allmain.c:376
 hero moves=12 track={"cnt":11,"pnt":11,"sq":[[10,5],[10,5],[10,5],[10,5],[11,6],[11,6],[11,6],[11,6],[11,6],[11,6],[11,6]]}
 cmd key s
-rng rn2(70)=51 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=38 @moveloop_core allmain.c:360
+rng rn2(70)=51 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=38 @moveloop_core allmain.c:376
 hero moves=13 track={"cnt":12,"pnt":12,"sq":[[10,5],[10,5],[10,5],[10,5],[11,6],[11,6],[11,6],[11,6],[11,6],[11,6],[11,6],[11,6]]}
 cmd key s
-rng rn2(70)=33 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=69 @moveloop_core allmain.c:360
+rng rn2(70)=33 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=69 @moveloop_core allmain.c:376
 hero moves=14 track={"cnt":13,"pnt":13,"sq":[[10,5],[10,5],[10,5],[10,5],[11,6],[11,6],[11,6],[11,6],[11,6],[11,6],[11,6],[11,6],[11,6]]}

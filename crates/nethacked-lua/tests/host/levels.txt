@@ -26,7 +26,7 @@ Kni-strt.lua 70 ade5aa3d71f99267
 Mon-fila.lua 32 dcabedd6b7a69490
 Mon-filb.lua 31 861fbe887d7aaa73
 Mon-goal.lua 50 cd75428434a61a77
-Mon-loca.lua 60 fdedf5e54c64c4eb
+Mon-loca.lua 70 fc072367c64fb87f
 Mon-strt.lua 79 b4bc03c9d27a7d65
 Pri-fila.lua 27 c5463cd97914b7ef
 Pri-filb.lua 32 41958a8cb0219bc2
@@ -48,11 +48,11 @@ Sam-filb.lua 34 0ce6a0d1bd7164f6
 Sam-goal.lua 71 04397405b73772d6
 Sam-loca.lua 106 9281ab0ab106c367
 Sam-strt.lua 53 ece159a7fe398e36
-Tou-fila.lua 25 9a90e5af411dd3c7
+Tou-fila.lua 32 4296e5bfa578a1cf
 Tou-filb.lua 29 c1846051f99126f9
 Tou-goal.lua 149 4f32261fa8b5668e
-Tou-loca.lua 142 bb398debd54cdd1f
-Tou-strt.lua 100 dd4de45dc4b72448
+Tou-loca.lua 152 5c6244553118c33d
+Tou-strt.lua 108 7ecd26f0be1a732b
 Val-fila.lua 30 2c52beb4ba83c703
 Val-filb.lua 32 ce350813e975adc7
 Val-goal.lua 59 6df277bc40c6e4d3
@@ -88,8 +88,8 @@ fakewiz2.lua 64 0c31e97ec4185937
 fire.lua 114 ff3957259b791174
 hellfill.lua 99 47c162b980478eda
 juiblex.lua 79 3a8bcd973f703bc5
-knox.lua 96 1e9569c2061e4392
-medusa-1.lua 74 2ad2b2f7b914a9cd
+knox.lua 101 7e9528f8b252128b
+medusa-1.lua 74 374c2ed426855b84
 medusa-2.lua 86 d0bb6b1b8aca3db4
 medusa-3.lua 103 267794cef49f8741
 medusa-4.lua 95 d064af0cdd2091a0
@@ -108,7 +108,7 @@ nhcore.lua 2 b5f6c5bc938889de
 nhlib.lua 2 b5f6c5bc938889de
 oracle.lua 43 ba84c5ab5ff4a70e
 orcus.lua 230 087f5942f2b2f70d
-quest.lua 3 9ca43200f0832ba7
+quest.lua 3 347a3a3f5fc68b55
 sanctum.lua 96 9796401e4b070ddd
 soko1-1.lua 70 d82b62350dcc622e
 soko1-2.lua 74 fb2c9a37e0fb6676
@@ -118,11 +118,11 @@ soko3-1.lua 57 6bbc78dd43c7b786
 soko3-2.lua 50 9ad1839c654ef18d
 soko4-1.lua 43 e843db3f760d834e
 soko4-2.lua 47 a4af8b69de2494e8
-themerms.lua 3481 c4dce588d4ef98bb
+themerms.lua 3586 cf6e9ed3479d8afc
 tower1.lua 39 65451abe54e90e53
 tower2.lua 38 f6fea9d3040b84a5
 tower3.lua 27 e36d43e93a4b0e89
-tut-1.lua 175 8d909ab381f5476c
+tut-1.lua 179 c18eb0dab4654835
 tut-2.lua 12 89154d18fb0166f0
 valley.lua 109 ecb9a436fbac71ed
 water.lua 68 ab98bb7219326737

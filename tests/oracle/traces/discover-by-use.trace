@@ -3,11 +3,11 @@
 # race: human
 # gender: female
 # align: neutral
-# St: 16
-# Dx: 17
-# Co: 15
-# In: 8
-# Wi: 10
+# St: 18
+# Dx: 13
+# Co: 18
+# In: 9
+# Wi: 8
 # Ch: 9
 # hp: 16
 # hpmax: 16
@@ -22,16 +22,19 @@
 # encumbrance: Unencumbered
 # setup: discover-by-use.lua
 # debug_flags: mongen=off hunger=off
-# end-St: 17
-# end-Dx: 18
-# end-Co: 16
-# end-In: 9
-# end-Wi: 11
+# seed: 1595406677
+# now: 1797163200
+# script-hash: 7009e71c0ae6bc2c
+# end-St: 18/01
+# end-Dx: 14
+# end-Co: 18
+# end-In: 10
+# end-Wi: 9
 # end-Ch: 10
-# end-hp: 24
-# end-hpmax: 24
-# end-pw: 3
-# end-pwmax: 3
+# end-hp: 26
+# end-hpmax: 26
+# end-pw: 5
+# end-pwmax: 5
 # end-xl: 2
 # end-exp: 20
 # end-dlvl: 1
@@ -43,12 +46,12 @@ cmd key i
 menu Amulets
 menu an octagonal amulet
 menu Potions
-menu a white potion
+menu a murky potion
 menu a brilliant blue potion
-menu a puce potion
+menu a white potion
 menu Rings
-menu an iron ring
-menu an iron ring
+menu a ruby ring
+menu a ruby ring
 cmd key \
 win Discoveries, by order of discovery within each class
 win
@@ -84,7 +87,7 @@ win Armor
 win * elven leather helm (leather hat)
 win * orcish helm (iron skull cap)
 win * dwarvish iron helm (hard hat)
-win * helmet (etched helmet)
+win * helmet (plumed helmet)
 win * orcish chain mail (crude chain mail)
 win * orcish ring mail (crude ring mail)
 win * orcish cloak (coarse mantelet)
@@ -94,26 +97,26 @@ win * elven shield (blue and green shield)
 win * Uruk-hai shield (white-handed shield)
 win * orcish shield (red-eyed shield)
 win * dwarvish roundshield (large round shield)
-win * pair of leather gloves (old gloves)
+win * pair of leather gloves (fencing gloves)
 win * pair of low boots (walking shoes)
 win * pair of iron shoes (hard shoes)
 win * pair of high boots (jackboots)
 win   small shield (wooden shield)
 win Potions
-win   potion (white)
+win   potion (murky)
 win   potion (brilliant blue)
-win   potion (puce)
+win   potion (white)
 win Rings
-win   ring (iron)
+win   ring (ruby)
 cmd key P
 ask What do you want to put on? [abc or ?*]
 cmd yn a
 ask Which ring-finger, Right or Left?
 cmd yn r
-rng rn2(19)=0 @exercise attrib.c:509
+rng rn2(19)=8 @exercise attrib.c:509
 msg a - a +2 ring of protection (on right hand).
-rng rn2(70)=49 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(91)=15 @moveloop_core allmain.c:360
+rng rn2(70)=36 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=74 @moveloop_core allmain.c:376
 cmd key \
 win Discoveries, by order of discovery within each class
 win
@@ -149,7 +152,7 @@ win Armor
 win * elven leather helm (leather hat)
 win * orcish helm (iron skull cap)
 win * dwarvish iron helm (hard hat)
-win * helmet (etched helmet)
+win * helmet (plumed helmet)
 win * orcish chain mail (crude chain mail)
 win * orcish ring mail (crude ring mail)
 win * orcish cloak (coarse mantelet)
@@ -159,32 +162,32 @@ win * elven shield (blue and green shield)
 win * Uruk-hai shield (white-handed shield)
 win * orcish shield (red-eyed shield)
 win * dwarvish roundshield (large round shield)
-win * pair of leather gloves (old gloves)
+win * pair of leather gloves (fencing gloves)
 win * pair of low boots (walking shoes)
 win * pair of iron shoes (hard shoes)
 win * pair of high boots (jackboots)
 win   small shield (wooden shield)
 win Potions
-win   potion (white)
+win   potion (murky)
 win   potion (brilliant blue)
-win   potion (puce)
+win   potion (white)
 win Rings
-win   ring of protection (iron)
+win   ring of protection (ruby)
 cmd key P
 ask What do you want to put on? [bc or ?*]
 cmd yn b
 msg b - a +1 ring of protection (on left hand).
-rng rn2(70)=2 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(91)=39 @moveloop_core allmain.c:360
+rng rn2(70)=56 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=75 @moveloop_core allmain.c:376
 cmd key P
 ask What do you want to put on? [c or ?*]
 cmd yn c
-rng rn2(19)=14 @exercise attrib.c:509
+rng rn2(19)=3 @exercise attrib.c:509
 msg c - an amulet of change (being worn).
 msg You are suddenly very masculine!
 msg The amulet disintegrates!
-rng rn2(70)=0 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(91)=66 @moveloop_core allmain.c:360
+rng rn2(70)=62 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=54 @moveloop_core allmain.c:376
 cmd key q
 ask What do you want to drink? [def or ?*]
 cmd yn d
@@ -192,31 +195,31 @@ msg You feel strong!
 msg You feel smart!
 msg You feel wise!
 msg You feel agile!
-msg You feel tough!
+msg You're already as tough as you can get.
 msg You feel charismatic!
-rng rn2(19)=14 @exercise attrib.c:509
-rng rn2(70)=47 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(94)=25 @moveloop_core allmain.c:360
+rng rn2(19)=12 @exercise attrib.c:509
+rng rn2(70)=15 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=12 @moveloop_core allmain.c:376
 cmd key q
 ask What do you want to drink? [ef or ?*]
 cmd yn e
 msg Wow!  This makes you feel good!
-rng rn2(6)=4 @peffect_restore_ability potion.c:662
+rng rn2(6)=2 @peffect_restore_ability potion.c:669
 ask Call a brilliant blue potion:
 cmd line fizz
-rng rn2(70)=22 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(94)=30 @moveloop_core allmain.c:360
+rng rn2(70)=19 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=11 @moveloop_core allmain.c:376
 cmd key q
 ask What do you want to drink? [f or ?*]
 cmd yn f
 msg You feel more experienced.
 rng rnd(8)=6 @newhp attrib.c:1101
 rng rnd(2)=1 @newhp attrib.c:1103
-rng rn2(6)=0 @newpw exper.c:64
+rng rn2(5)=2 @newpw exper.c:64
 msg Welcome to experience level 2.
-rng rn2(19)=8 @exercise attrib.c:509
-rng rn2(70)=29 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(94)=49 @moveloop_core allmain.c:360
+rng rn2(19)=7 @exercise attrib.c:509
+rng rn2(70)=12 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=71 @moveloop_core allmain.c:376
 cmd key \
 win Discoveries, by order of discovery within each class
 win
@@ -252,7 +255,7 @@ win Armor
 win * elven leather helm (leather hat)
 win * orcish helm (iron skull cap)
 win * dwarvish iron helm (hard hat)
-win * helmet (etched helmet)
+win * helmet (plumed helmet)
 win * orcish chain mail (crude chain mail)
 win * orcish ring mail (crude ring mail)
 win * orcish cloak (coarse mantelet)
@@ -262,17 +265,17 @@ win * elven shield (blue and green shield)
 win * Uruk-hai shield (white-handed shield)
 win * orcish shield (red-eyed shield)
 win * dwarvish roundshield (large round shield)
-win * pair of leather gloves (old gloves)
+win * pair of leather gloves (fencing gloves)
 win * pair of low boots (walking shoes)
 win * pair of iron shoes (hard shoes)
 win * pair of high boots (jackboots)
 win   small shield (wooden shield)
 win Potions
-win   potion of gain ability (white)
+win   potion of gain ability (murky)
 win   potion called fizz (brilliant blue)
-win   potion of gain level (puce)
+win   potion of gain level (white)
 win Rings
-win   ring of protection (iron)
+win   ring of protection (ruby)
 cmd key i
 menu Rings
 menu a +2 ring of protection (on right hand)

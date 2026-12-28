@@ -75,13 +75,13 @@ hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=18 luck=0 uluck=0 mo
 cmd key ^W
 ask For what do you wish?
 cmd line Sting
-rng rnd(2)=2 @next_ident mkobj.c:521
-rng rn2(11)=5 @mksobj_init mkobj.c:878
-rng rn2(10)=1 @mksobj_init mkobj.c:881
-rng rn2(10)=8 @blessorcurse mkobj.c:1846
-rng rn2(1)=0 @readobjnam objnam.c:5374
+rng rnd(2)=2 @next_ident mkobj.c:528
+rng rn2(11)=5 @mksobj_init mkobj.c:885
+rng rn2(10)=1 @mksobj_init mkobj.c:888
+rng rn2(10)=8 @blessorcurse mkobj.c:1879
+rng rn2(1)=0 @readobjnam objnam.c:5438
 msg b - an elven dagger named Sting.
-rng rn2(100)=42 @makewish zap.c:6422
+rng rn2(100)=42 @makewish zap.c:6470
 hero ident=54 pack=[{"o_id":50,"otyp":54,"quan":1,"spe":0,"corpsenm":-1,"owt":40,"age":1,"invlet":97},{"o_id":52,"otyp":35,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"oartifact":7,"dknown":1,"invlet":98,"oname":"Sting"}]
 cmd key #
 cmd ext chronicle
@@ -103,5 +103,5 @@ win  You have never had a pet.
 win  You have never genocided any monsters.
 win  You have never polymorphed an object.
 win  You have never changed form.
-win  You have used 1 wish (for an artifact).
+win  You have attempted 1 wish (for an artifact).
 cmd key \e

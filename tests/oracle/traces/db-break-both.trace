@@ -24,13 +24,14 @@
 # debug_flags: mongen=on hunger=off
 # seed: 3872850030
 # now: 1797163200
+# script-hash: 62b1ee541a06612b
 # end-St: 18/04
 # end-Dx: 10
 # end-Co: 15
 # end-In: 8
 # end-Wi: 10
 # end-Ch: 10
-# end-hp: 900
+# end-hp: 121
 # end-hpmax: 900
 # end-pw: 2
 # end-pwmax: 2
@@ -78,54 +79,89 @@ ask What do you want to zap? [a or ?*]
 cmd yn a
 ask In what direction?
 cmd yn >
-rng rn2(19)=5 @exercise attrib.c:509
+rng rn2(19)=17 @exercise attrib.c:509
 msg The drawbridge collapses into the moat!
 msg The jackal wakes up.
-rng rn2(6)=3 @destroy_drawbridge dbridge.c:949
-rng rn2(2)=0 @destroy_drawbridge dbridge.c:953
-rng rn2(2)=1 @destroy_drawbridge dbridge.c:953
-rng rnd(2)=1 @next_ident mkobj.c:521
-rng rn2(8)=7 @scatter explode.c:847
+rng rn2(6)=2 @destroy_drawbridge dbridge.c:961
+rng rn2(2)=1 @destroy_drawbridge dbridge.c:965
+rng rn2(2)=0 @destroy_drawbridge dbridge.c:965
+rng rnd(2)=2 @next_ident mkobj.c:528
+rng rn2(8)=6 @scatter explode.c:847
 rng rnd(1)=1 @scatter explode.c:853
-rng rn2(20)=1 @water_damage trap.c:4774
-rng rn2(2)=0 @destroy_drawbridge dbridge.c:953
-rng rn2(2)=1 @destroy_drawbridge dbridge.c:953
-rng rnd(2)=1 @next_ident mkobj.c:521
-rng rn2(8)=5 @scatter explode.c:847
+rng rn2(20)=10 @water_damage trap.c:4792
+rng rn2(2)=1 @destroy_drawbridge dbridge.c:965
+rng rn2(2)=0 @destroy_drawbridge dbridge.c:965
+rng rnd(2)=2 @next_ident mkobj.c:528
+rng rn2(8)=3 @scatter explode.c:847
 rng rnd(1)=1 @scatter explode.c:853
-rng rn2(2)=1 @destroy_drawbridge dbridge.c:953
-rng rn2(2)=1 @destroy_drawbridge dbridge.c:953
-rng rnd(2)=1 @next_ident mkobj.c:521
-rng rn2(8)=2 @scatter explode.c:847
-rng rnd(1)=1 @scatter explode.c:853
-rng rn2(20)=16 @water_damage trap.c:4774
+rng rn2(20)=1 @water_damage trap.c:4792
 msg The jackal is blown apart by flying debris.
 msg You kill the jackal!
-rng rnd(8)=1 @e_missed dbridge.c:524
-msg You fall into the moat!
-msg You sink like a rock.
-rng rn2(20)=12 @water_damage trap.c:4774
-rng rn2(8)=7 @rnd_nextto_goodpos trap.c:4959
-rng rn2(7)=6 @rnd_nextto_goodpos trap.c:4959
-rng rn2(6)=5 @rnd_nextto_goodpos trap.c:4959
-rng rn2(5)=0 @rnd_nextto_goodpos trap.c:4959
-rng rn2(4)=2 @rnd_nextto_goodpos trap.c:4959
-rng rn2(3)=0 @rnd_nextto_goodpos trap.c:4959
-rng rn2(2)=1 @rnd_nextto_goodpos trap.c:4959
-rng rn2(1)=0 @rnd_nextto_goodpos trap.c:4959
-msg You try to crawl out of the water.
-msg Pheew!  That was close.
+rng rnd(8)=7 @e_missed dbridge.c:524
+msg You are hit by a huge chunk of metal!
+ask Die?
+cmd yn n
+msg OK, so you don't die.
+rng rn2(8)=2 @collect_coords teleport.c:700
+rng rn2(7)=1 @collect_coords teleport.c:700
+rng rn2(6)=4 @collect_coords teleport.c:700
+rng rn2(5)=3 @collect_coords teleport.c:700
+rng rn2(4)=0 @collect_coords teleport.c:700
+rng rn2(3)=1 @collect_coords teleport.c:700
+rng rn2(2)=1 @collect_coords teleport.c:700
+rng rn2(16)=11 @collect_coords teleport.c:700
+rng rn2(15)=5 @collect_coords teleport.c:700
+rng rn2(14)=6 @collect_coords teleport.c:700
+rng rn2(13)=10 @collect_coords teleport.c:700
+rng rn2(12)=5 @collect_coords teleport.c:700
+rng rn2(11)=5 @collect_coords teleport.c:700
+rng rn2(10)=2 @collect_coords teleport.c:700
+rng rn2(9)=3 @collect_coords teleport.c:700
+rng rn2(8)=7 @collect_coords teleport.c:700
+rng rn2(7)=6 @collect_coords teleport.c:700
+rng rn2(6)=3 @collect_coords teleport.c:700
+rng rn2(5)=4 @collect_coords teleport.c:700
+rng rn2(4)=0 @collect_coords teleport.c:700
+rng rn2(3)=0 @collect_coords teleport.c:700
+rng rn2(2)=0 @collect_coords teleport.c:700
+rng rn2(24)=14 @collect_coords teleport.c:700
+rng rn2(23)=0 @collect_coords teleport.c:700
+rng rn2(22)=17 @collect_coords teleport.c:700
+rng rn2(21)=19 @collect_coords teleport.c:700
+rng rn2(20)=2 @collect_coords teleport.c:700
+rng rn2(19)=16 @collect_coords teleport.c:700
+rng rn2(18)=0 @collect_coords teleport.c:700
+rng rn2(17)=2 @collect_coords teleport.c:700
+rng rn2(16)=13 @collect_coords teleport.c:700
+rng rn2(15)=7 @collect_coords teleport.c:700
+rng rn2(14)=1 @collect_coords teleport.c:700
+rng rn2(13)=8 @collect_coords teleport.c:700
+rng rn2(12)=6 @collect_coords teleport.c:700
+rng rn2(11)=1 @collect_coords teleport.c:700
+rng rn2(10)=8 @collect_coords teleport.c:700
+rng rn2(9)=2 @collect_coords teleport.c:700
+rng rn2(8)=5 @collect_coords teleport.c:700
+rng rn2(7)=6 @collect_coords teleport.c:700
+rng rn2(6)=2 @collect_coords teleport.c:700
+rng rn2(5)=1 @collect_coords teleport.c:700
+rng rn2(4)=2 @collect_coords teleport.c:700
+rng rn2(3)=1 @collect_coords teleport.c:700
+rng rn2(2)=0 @collect_coords teleport.c:700
+msg A strange force teleports you away...
+rng rn2(100)=89 @obj_resists zap.c:1492
 rng rn2(19)=2 @exercise attrib.c:509
-rng rn2(70)=4 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(70)=25 @moveloop_core allmain.c:360
-sq 11 4 pile=[{"o_id":66,"otyp":478,"quan":1,"spe":0,"corpsenm":-1,"owt":120,"oeroded":1,"known":1,"dknown":1,"age":1}]
-sq 11 5 typ=17 flags=0
-sq 11 6 pile=[{"o_id":64,"otyp":478,"quan":1,"spe":0,"corpsenm":-1,"owt":120,"known":1,"dknown":1,"age":1}]
-sq 13 6 pile=[{"o_id":65,"otyp":478,"quan":1,"spe":0,"corpsenm":-1,"owt":120,"known":1,"dknown":1,"age":1}]
+rng rn2(70)=67 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=4 @regen_hp allmain.c:684
+rng rn2(70)=0 @moveloop_core allmain.c:376
+rng rnd(3)=1 @moveloop_core allmain.c:377
+msg You survived that attempt on your life.
+sq 11 5 typ=17 flags=0 pile=[{"o_id":66,"otyp":478,"quan":1,"spe":0,"corpsenm":-1,"owt":120,"known":1,"dknown":1,"age":1}]
+sq 11 6 pile=[{"o_id":64,"otyp":478,"quan":1,"spe":0,"corpsenm":-1,"owt":120,"oeroded":1,"known":1,"dknown":1,"age":1}]
 mongone 62
-hero x=10 y=4 moves=2 ident=67 ux0=11 uexp=1 track={"cnt":1,"pnt":1,"sq":[[10,4]]} pack=[{"o_id":60,"otyp":417,"quan":1,"spe":5,"corpsenm":-1,"owt":7,"dknown":1,"age":1,"invlet":97}]
+hero x=10 y=4 hp=121 moves=2 ident=68 ux0=11 uexp=1 track={"cnt":1,"pnt":1,"sq":[[10,4]]} pack=[{"o_id":60,"otyp":417,"quan":1,"spe":5,"corpsenm":-1,"owt":7,"dknown":1,"age":1,"invlet":97}]
 vitals 12 born=1 died=1 flags=0
 cmd key s
-rng rn2(70)=62 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(70)=69 @moveloop_core allmain.c:360
+rng rn2(70)=29 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=20 @regen_hp allmain.c:684
+rng rn2(70)=66 @moveloop_core allmain.c:376
 hero moves=3 track={"cnt":2,"pnt":2,"sq":[[10,4],[10,4]]}

@@ -75,42 +75,42 @@ hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=20 luck=0 uluck=0 mo
 cmd key W
 ask What do you want to wear? [b or ?*]
 cmd yn b
-rng rn2(70)=62 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=57 @moveloop_core allmain.c:360
-rng rn2(70)=17 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=70 @moveloop_core allmain.c:360
-rng rn2(70)=20 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=34 @moveloop_core allmain.c:360
-rng rn2(70)=14 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=22 @moveloop_core allmain.c:360
-rng rn2(70)=10 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=54 @moveloop_core allmain.c:360
+rng rn2(70)=62 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=57 @moveloop_core allmain.c:376
+rng rn2(70)=17 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=70 @moveloop_core allmain.c:376
+rng rn2(70)=20 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=34 @moveloop_core allmain.c:376
+rng rn2(70)=14 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=22 @moveloop_core allmain.c:376
+rng rn2(70)=10 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=54 @moveloop_core allmain.c:376
 msg You finish your dressing maneuver.
 hero moves=6 ac=7 track={"cnt":5,"pnt":5,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5]]} hero_seq=49 pack=[{"o_id":51,"otyp":240,"quan":1,"spe":5,"corpsenm":-1,"owt":15,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":97},{"o_id":53,"otyp":132,"quan":1,"spe":0,"corpsenm":-1,"owt":250,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":1,"invlet":98}]
 cmd key .
-rng rn2(70)=10 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=22 @moveloop_core allmain.c:360
+rng rn2(70)=10 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=22 @moveloop_core allmain.c:376
 hero moves=7 track={"cnt":6,"pnt":6,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]} hero_seq=57
 cmd key .
-rng rn2(70)=45 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=5 @moveloop_core allmain.c:360
+rng rn2(70)=45 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=5 @moveloop_core allmain.c:376
 hero moves=8 track={"cnt":7,"pnt":7,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]} hero_seq=65
 cmd key .
-rng rn2(70)=28 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=13 @moveloop_core allmain.c:360
+rng rn2(70)=28 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=13 @moveloop_core allmain.c:376
 hero moves=9 track={"cnt":8,"pnt":8,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]} hero_seq=73
 cmd key .
-rng rn2(70)=41 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=41 @maybe_generate_rnd_mon allmain.c:175
 rng rn2(19)=15 @exercise attrib.c:509
-rng rn2(79)=62 @moveloop_core allmain.c:360
+rng rn2(79)=62 @moveloop_core allmain.c:376
 hero moves=10 track={"cnt":9,"pnt":9,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]} hero_seq=81
 cmd key .
-rng rn2(70)=18 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=30 @moveloop_core allmain.c:360
+rng rn2(70)=18 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=30 @moveloop_core allmain.c:376
 hero moves=11 track={"cnt":10,"pnt":10,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]} hero_seq=89
 cmd key .
-rng rn2(70)=58 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=38 @moveloop_core allmain.c:360
+rng rn2(70)=58 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=38 @moveloop_core allmain.c:376
 hero moves=12 track={"cnt":11,"pnt":11,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]} hero_seq=97
 cmd key a
 ask What do you want to use or apply? [a or ?*]
@@ -118,6 +118,6 @@ cmd yn a
 ask What do you want to grease? [- ab or ?*]
 cmd yn b
 msg You cover your ring mail with a thick layer of grease.
-rng rn2(70)=68 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=61 @moveloop_core allmain.c:360
+rng rn2(70)=68 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=61 @moveloop_core allmain.c:376
 hero moves=13 track={"cnt":12,"pnt":12,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]} hero_seq=105 pack=[{"o_id":51,"otyp":240,"quan":1,"spe":4,"corpsenm":-1,"owt":15,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":97},{"o_id":53,"otyp":132,"quan":1,"spe":0,"corpsenm":-1,"owt":250,"greased":1,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":1,"invlet":98}]

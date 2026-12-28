@@ -24,7 +24,6 @@ SRC=$(python3 "$ROOT/scripts/nhversion.py" --root "$ROOT" tree)
 ORACLE=${NETHACKED_ORACLE:-$HOME/.cache/nethacked-oracle}
 NH=$ORACLE/nh
 PLAY=$ORACLE/play
-LUA=lua-5.4.8
 COVFLAGS=
 DRVFLAGS=
 CCARG=
@@ -42,12 +41,6 @@ mkdir -p "$ORACLE"
 # (so does a tree with other upstream fixes: scripts/nhversion.py names it in .nethacked-tree)
 stamp=$(shasum -a 256 "$KIT/rnglog.patch" | cut -c1-16)$(cat "$SRC/.nethacked-tree" 2> /dev/null || true)
 if [ ! -f "$NH/.oracle-patch" ] || [ "$(cat "$NH/.oracle-patch")" != "$stamp" ]; then
-    lua_keep=
-    if [ -d "$NH/lib/$LUA" ]; then
-        lua_keep=$ORACLE/$LUA.keep
-        rm -rf "$lua_keep"
-        mv "$NH/lib/$LUA" "$lua_keep"
-    fi
     rm -rf "$NH"
     echo "build.sh: copying $SRC"
     cp -R "$SRC/" "$NH"
@@ -55,11 +48,7 @@ if [ ! -f "$NH/.oracle-patch" ] || [ "$(cat "$NH/.oracle-patch")" != "$stamp" ];
     python3 "$KIT/patch_report.py" "$NH" "$KIT/rnglog.patch" ||
         { rm -rf "$NH"; echo "build.sh: rnglog.patch does not apply to $SRC (hunks above)" >&2; exit 1; }
     (cd "$NH" && patch -s -p1 < "$KIT/rnglog.patch")
-    (cd "$NH/sys/unix" && sh setup.sh hints/macOS.500 > "$ORACLE/setup.log" 2>&1)
-    if [ -n "$lua_keep" ]; then
-        mkdir -p "$NH/lib"
-        mv "$lua_keep" "$NH/lib/$LUA"
-    fi
+    (cd "$NH/sys/unix" && sh setup.sh hints/macOS.501 > "$ORACLE/setup.log" 2>&1)
     echo "$stamp" > "$NH/.oracle-patch"
 fi
 
@@ -72,9 +61,7 @@ for f in oraclestate.h orcmondata.h orcattack.h orclevel.h orcforms.h orcword.h 
     fi
 done
 
-# 2. Lua sources (network, once)
-[ -d "$NH/lib/$LUA" ] || (cd "$NH" && make fetch-lua > "$ORACLE/fetch-lua.log" 2>&1) ||
-    { echo "build.sh: make fetch-lua failed, see $ORACLE/fetch-lua.log" >&2; exit 1; }
+# 2. Lua: 5.0.1 carries its sources (nhlua/), and `make all` builds nhlua/lua/src/libnhlua.a
 
 # 3. build libnh.a; the first -j8 run races on include/nhlua.h, so run twice
 log=$ORACLE/build.log
@@ -83,15 +70,14 @@ log=$ORACLE/build.log
     { echo "build.sh: make failed, see $log" >&2; exit 1; }
 
 # 4. link fixes: libnhmain.c lags unixmain.c in 5.0. unixmain.o would bring a
-#    second main(); the archive also nests liblua, which is linked on its own.
-#    after_opt_showpaths is renamed by the patch; driver.c stubs the rest.
+#    second main().
+#    after_opt_showpaths is renamed by the patch.
 lib=$ORACLE/libnh-oracle.a
 cp "$NH/src/libnh.a" "$lib"
-ar d "$lib" unixmain.o
-ar d "$lib" "liblua-5.4.8.a" 2> /dev/null || true
+ar d "$lib" unixmain.o 2> /dev/null || true # 5.0.1's libtool step leaves it out already
 ranlib "$lib"
 cc -g -O1 $COVFLAGS $DRVFLAGS -o "$ORACLE/driver" "$KIT/driver.c" "$NH/src/date.o" "$lib" \
-    "$NH/src/hacklib.a" "$NH/lib/lua/liblua-5.4.8.a" \
+    "$NH/src/hacklib.a" "$NH/nhlua/lua/src/libnhlua.a" \
     -lm -lncurses -framework Foundation
 
 # 5. playground

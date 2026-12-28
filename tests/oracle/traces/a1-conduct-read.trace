@@ -79,8 +79,8 @@ msg As you read the scroll, it disappears.
 rng rn2(19)=16 @exercise attrib.c:509
 msg A lit field surrounds you!
 rng rn2(19)=10 @exercise attrib.c:509
-rng rn2(70)=27 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=48 @moveloop_core allmain.c:360
+rng rn2(70)=27 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=48 @moveloop_core allmain.c:376
 hero moves=2 track={"cnt":1,"pnt":1,"sq":[[10,5]]} pack=[]
 cmd key #
 cmd ext conduct
@@ -95,7 +95,7 @@ win  You have never had a pet.
 win  You have never genocided any monsters.
 win  You have never polymorphed an object.
 win  You have never changed form.
-win  You have used no wishes.
+win  You have attempted no wishes.
 cmd key \e
 cmd key #
 cmd ext chronicle

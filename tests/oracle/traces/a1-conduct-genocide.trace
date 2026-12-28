@@ -82,8 +82,8 @@ ask What type of monster do you want to genocide?
 cmd line jackal
 msg Wiped out all jackals.
 rng rn2(19)=12 @exercise attrib.c:509
-rng rn2(70)=55 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=59 @moveloop_core allmain.c:360
+rng rn2(70)=55 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=59 @moveloop_core allmain.c:376
 hero moves=2 track={"cnt":1,"pnt":1,"sq":[[10,5]]} pack=[]
 vitals 12 born=0 died=0 flags=18
 cmd key #
@@ -99,7 +99,7 @@ win  You have never had a pet.
 win  You have genocided 1 type of monster.
 win  You have never polymorphed an object.
 win  You have never changed form.
-win  You have used no wishes.
+win  You have attempted no wishes.
 cmd key \e
 cmd key #
 cmd ext chronicle

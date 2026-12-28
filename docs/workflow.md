@@ -213,11 +213,11 @@ Gate 2 showed what an agent outside the plan does to a red tree (F98): it delete
 
 ## Following upstream
 
-A branch follows exactly one C: a NetHack release plus, when we took any, single upstream fixes (owner, 2026-12-22; before that no fix was taken ahead of its release). `upstream/pin.toml` names the release and its commit; `upstream/patches/` holds each fix as one patch, in order, with its upstream commit and our reason. `scripts/nhversion.py` applies them to a read-only copy of the release's tree in `~/.cache/nethacked-upstream/trees`, and every tool, the oracle and CI read that copy. So the C never differs between two tools of one branch, and `NetHack-5.0.0/` itself is never edited.
+A branch follows exactly one C: a NetHack release plus, when we took any, single upstream fixes (owner, 2026-12-22; before that no fix was taken ahead of its release). `upstream/pin.toml` names the release and its commit; `upstream/patches/` holds each fix as one patch, in order, with its upstream commit and our reason. `scripts/nhversion.py` applies them to a read-only copy of the release's tree in `~/.cache/nethacked-upstream/trees`, and every tool, the oracle and CI read that copy. So the C never differs between two tools of one branch, and `NetHack-5.0.1/` itself is never edited.
 
 | | Fixes | Version |
 |---|---|---|
-| What | single upstream commits that repair C we ported | a NetHack release, `NetHack-<x.y.z>_Released` |
+| What | single upstream commits that repair C we ported | a NetHack release, `NetHack-<x.y.z>_Released` (5.0.1: `_Release`) |
 | When | between two milestones; during one only for a hang, a crash or a lost save | the first gap between two milestones after the release |
 | Branch, from `main` | `up/fixes-<n>` | `up/<x.y.z>` |
 | Our release | a patch: v0.10.0 -> v0.10.1 | a minor: v0.10.1 -> v0.11.0, nothing else in it |
@@ -231,7 +231,7 @@ A branch follows exactly one C: a NetHack release plus, when we took any, single
 
 **Taking fixes.**
 
-1. `git worktree add -b up/fixes-<n> .worktrees/up main`, and link `NetHack-5.0.0` in it.
+1. `git worktree add -b up/fixes-<n> .worktrees/up main`, and link `NetHack-5.0.1` in it.
 2. `python3 scripts/upstream.py take <sha>... --why "<what it repairs>"` writes the patches. On a conflict it lists the earlier commits it may need, and leaves a folder to resolve in.
 3. `python3 scripts/upstream.py work` prints the work list, as for a new version: functions, our files, tests, traces, parity rows. Port each change; a finding it closes becomes `fixed`, and a place where our port was already right against C loses its exception.
 4. The generators and `scripts/regen-generated.sh` (step 4 below), then the oracle in a folder of its own, `NETHACKED_ORACLE=~/.cache/nethacked-oracle-up`: `build.sh`, and record again the traces the work list names. Goldens as in step 7 below.
@@ -243,7 +243,7 @@ In a commit message, a pull request or an issue of ours write "upstream issue 17
 
 **The port moves to a new NetHack version only by the owner's decision, and in one release** (owner, 2026-12-13): no lane follows upstream on its own, and no release mixes two versions of C. This section only makes the move cheap: the work comes as a list, not as a search. `python3 scripts/upstream.py move <tag>` does step 1 and says which of our patches the release already holds; with the branch name instead of a tag (`move NetHack-5.0`) it is a rehearsal that shows the cost early.
 
-One place names the C version: `scripts/nhversion.py`. Every tool takes the C tree from it (`$NETHACK_SRC`, else the link `NetHack-5.0.0` in the repository root) and the data folder from the version in the tree's `include/patchlevel.h` (`data/nethack-<major>.<minor>`). `python3 scripts/nhversion.py tree|data|data-name|tag` prints them for a shell script.
+One place names the C version: `scripts/nhversion.py`. Every tool takes the C tree from it (`$NETHACK_SRC`, else the link `NetHack-5.0.1` in the repository root) and the data folder from the version in the tree's `include/patchlevel.h` (`data/nethack-<major>.<minor>`). `python3 scripts/nhversion.py tree|data|data-name|tag` prints them for a shell script.
 
 The steps, once the owner decides:
 
@@ -254,6 +254,14 @@ The steps, once the owner decides:
 5. **The repair cards.** One wave of cards from the list of step 2, written as any plan is (`## Writing a plan`), a card for each group of functions that one card ported, with the changed lines in its brief. A function the list names and no card ported goes to the card of its area.
 6. **The traces.** Record the scenarios again (`scripts/oracle/record.py`) and run `scripts/oracle/coverage.sh`. A trace that moved is read, not accepted: it is the new C's answer or a bug of ours.
 7. **The goldens.** `scripts/update-goldens.py`, with the new NetHack version named as the cause in the commit message, and only after steps 5 and 6 explain every move. Then `nhversion.py`'s default tree, `base` and `base_sha` of `upstream/pin.toml`, the `ref` of the NetHack checkout in CI and the data folder change, and the patches the release holds are deleted, in the same release.
+
+What the move from 5.0.0 to 5.0.1 taught (2026-12-28):
+
+- Compare the C by function first (step 2), before any card is written.
+- Record the scenes of the new C before the port, so that each card ports against them.
+- Counts and bases written into tests will move. Read them from the trace where that is possible.
+- A fault found by a scene can be the replay's, not the engine's: check both before a repair.
+- If level creation changed at all, the handbook's base, ways and counts are made again at the end.
 
 ## Report
 

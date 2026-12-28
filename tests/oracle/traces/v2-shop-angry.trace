@@ -75,7 +75,7 @@ level timers n=0 list=[]
 sq 19 3 typ=25 flags=0 lit=1 pile=[{"o_id":59,"otyp":70,"quan":1,"spe":0,"corpsenm":-1,"owt":100,"age":1}]
 sq 20 3 typ=25 flags=0 lit=1 pile=[{"o_id":61,"otyp":293,"quan":1,"spe":0,"corpsenm":-1,"owt":20,"known":1,"age":1}]
 sq 21 3 typ=25 flags=0 lit=1 pile=[{"o_id":64,"otyp":343,"quan":1,"spe":0,"corpsenm":-1,"owt":5,"known":1,"age":1}]
-sq 22 3 typ=25 flags=0 lit=1 pile=[{"o_id":67,"otyp":424,"quan":1,"spe":7,"corpsenm":-1,"owt":7,"age":1}]
+sq 22 3 typ=25 flags=0 lit=1 pile=[{"o_id":67,"otyp":425,"quan":1,"spe":7,"corpsenm":-1,"owt":7,"age":1}]
 sq 23 3 typ=25 flags=0 lit=1 pile=[{"o_id":70,"otyp":288,"quan":1,"spe":1,"corpsenm":-1,"owt":2,"known":1,"age":1}]
 sq 19 4 typ=25 flags=0 lit=1 pile=[{"o_id":60,"otyp":336,"quan":1,"spe":0,"corpsenm":-1,"owt":5,"known":1,"age":1}]
 sq 20 4 typ=25 flags=0 lit=1 pile=[{"o_id":63,"otyp":30,"quan":1,"spe":0,"corpsenm":-1,"owt":35,"age":1}]
@@ -87,41 +87,41 @@ hero x=21 y=9 dnum=0 dlevel=1 hp=16 hpmax=16 ulevel=1 str=19 luck=0 uluck=0 more
 vitals 271 born=1 died=0 flags=0
 cmd key k
 rng rn2(12)=0 @mcalcmove mon.c:1164
-rng rn2(70)=58 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=58 @maybe_generate_rnd_mon allmain.c:175
 rng rn2(200)=93 @dosounds sounds.c:313
-rng rn2(76)=25 @moveloop_core allmain.c:360
+rng rn2(76)=25 @moveloop_core allmain.c:376
 mon 49 movement=24
 hero y=8 moves=2 ux0=21 uy0=9 props=[[2,0,0,352321536],[23,0,0,99]] track={"cnt":1,"pnt":1,"sq":[[21,8]]}
 cmd key k
-rng rn2(5)=0 @distfleeck monmove.c:538
+rng rn2(5)=0 @distfleeck monmove.c:539
 rng rn2(1)=0 @move_special priest.c:85
 rng rn2(2)=0 @move_special priest.c:85
 rng rn2(3)=2 @move_special priest.c:85
 rng rn2(4)=3 @move_special priest.c:85
 rng rn2(5)=1 @move_special priest.c:85
-rng rn2(5)=0 @distfleeck monmove.c:538
-rng rn2(5)=2 @distfleeck monmove.c:538
-rng rn2(5)=0 @distfleeck monmove.c:538
+rng rn2(5)=0 @distfleeck monmove.c:539
+rng rn2(5)=2 @distfleeck monmove.c:539
+rng rn2(5)=0 @distfleeck monmove.c:539
 rng rn2(12)=4 @mcalcmove mon.c:1164
-rng rn2(70)=28 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=28 @maybe_generate_rnd_mon allmain.c:175
 rng rn2(200)=179 @dosounds sounds.c:313
-rng rn2(76)=46 @moveloop_core allmain.c:360
+rng rn2(76)=46 @moveloop_core allmain.c:376
 mon 49 x=20 mux=21 muy=7 movement=12
 hero y=7 moves=3 uy0=8 props=[[2,0,0,352321536],[23,0,0,98]] track={"cnt":2,"pnt":2,"sq":[[21,8],[21,7]]}
 cmd key k
-word rndmonnam "phelddagrif" code=- @ x_monnam(do_name.c:952)
+word rndmonnam "phelddagrif" code=- @ x_monnam(do_name.c:961)
 rng rn2(11)=3 @shkname shknam.c:884
 rng rn2(30)=27 @shkname shknam.c:888
 msg "Velkommen, wizard!  Welcome to Vals' general store!"
 msg "Will you please leave your pick-axe outside?"
-rng rn2(5)=4 @distfleeck monmove.c:538
-rng rn2(5)=4 @distfleeck monmove.c:538
-rng rn2(5)=4 @distfleeck monmove.c:538
-rng rn2(5)=4 @distfleeck monmove.c:538
+rng rn2(5)=4 @distfleeck monmove.c:539
+rng rn2(5)=4 @distfleeck monmove.c:539
+rng rn2(5)=4 @distfleeck monmove.c:539
+rng rn2(5)=4 @distfleeck monmove.c:539
 rng rn2(12)=2 @mcalcmove mon.c:1164
-rng rn2(70)=57 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=57 @maybe_generate_rnd_mon allmain.c:175
 rng rn2(200)=107 @dosounds sounds.c:313
-rng rn2(76)=40 @moveloop_core allmain.c:360
+rng rn2(76)=40 @moveloop_core allmain.c:376
 mon 49 x=21 muy=6 movement=24 eshk={"following":0,"shk":[21,5],"shd":[21,6],"shoptype":14,"shoproom":3,"billct":0,"robbed":0,"credit":0,"debit":0,"loan":0,"surcharge":0,"dismiss_kops":0,"shdnum":0,"shdlevel":1,"break_seq":0,"seq_peaceful":0,"visitct":1,"customer":"wizard","shknam":"Akranes","bill":[]}
 hero y=6 moves=4 uy0=7 ushops=[3] props=[[2,0,0,352321536],[23,0,0,97]] track={"cnt":3,"pnt":3,"sq":[[21,8],[21,7],[21,6]]}
 cmd key s
@@ -132,76 +132,76 @@ rng rn2(19)=10 @exercise attrib.c:509
 rng rnd(20)=1 @hitum uhitm.c:780
 rng rn2(19)=1 @exercise attrib.c:509
 rng rnd(2)=1 @hmon_hitmon_barehands uhitm.c:847
-rng rnd(100)=99 @hmon_hitmon_stagger uhitm.c:1576
-word rndmonnam "duct tape golem" code=- @ x_monnam(do_name.c:952)
+rng rnd(100)=99 @hmon_hitmon_stagger uhitm.c:1585
+word rndmonnam "duct tape golem" code=- @ x_monnam(do_name.c:961)
 msg You hit the duct tape golem.
-word rndmonnam "doppelganger" code=- @ x_monnam(do_name.c:952)
+word rndmonnam "doppelganger" code=- @ x_monnam(do_name.c:961)
 msg The doppelganger gets angry!
 rng rn2(25)=15 @known_hitum uhitm.c:625
-rng rn2(3)=0 @passive uhitm.c:6019
-rng rn2(5)=0 @distfleeck monmove.c:538
-word rndmonnam "dwarf lord" code=- @ x_monnam(do_name.c:952)
+rng rn2(3)=0 @passive uhitm.c:6036
+rng rn2(5)=0 @distfleeck monmove.c:539
+word rndmonnam "dwarf lord" code=- @ x_monnam(do_name.c:961)
 msg The dwarf lord zaps a wand!
-rng rn2(8)=3 @use_offensive muse.c:1884
-rng rnd(20)=7 @mbhitm muse.c:1618
+rng rn2(8)=3 @use_offensive muse.c:1909
+rng rnd(20)=7 @mbhitm muse.c:1643
 msg The wand misses you.
-rng rn2(5)=4 @distfleeck monmove.c:538
-word rndmonnam "baby long worm" code=- @ x_monnam(do_name.c:952)
+rng rn2(5)=4 @distfleeck monmove.c:539
+word rndmonnam "baby long worm" code=- @ x_monnam(do_name.c:961)
 msg The baby long worm zaps a wand!
-rng rn2(8)=0 @use_offensive muse.c:1884
-rng rnd(20)=9 @mbhitm muse.c:1618
+rng rn2(8)=0 @use_offensive muse.c:1909
+rng rnd(20)=9 @mbhitm muse.c:1643
 msg The wand hits you!
-rng d(2,12)=10 @mbhitm muse.c:1622
+rng d(2,12)=10 @mbhitm muse.c:1647
 rng rn2(19)=7 @exercise attrib.c:509
 rng rn2(12)=7 @mcalcmove mon.c:1164
-rng rn2(70)=32 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=46 @regen_hp allmain.c:662
+rng rn2(70)=32 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=46 @regen_hp allmain.c:684
 rng rn2(200)=110 @dosounds sounds.c:313
 rng rn2(2)=1 @exercise attrib.c:509
-rng rn2(76)=72 @moveloop_core allmain.c:360
+rng rn2(76)=72 @moveloop_core allmain.c:376
 mon 49 mhp=40 movement=12 mpeaceful=0 mwandexp=1 minvent=[{"o_id":57,"otyp":342,"quan":1,"spe":0,"corpsenm":-1,"owt":5,"known":1,"age":1},{"o_id":55,"otyp":438,"quan":2710,"spe":0,"corpsenm":-1,"owt":27,"known":1,"age":1},{"o_id":54,"otyp":329,"quan":1,"spe":0,"corpsenm":-1,"owt":5,"known":1,"age":1},{"o_id":52,"otyp":417,"quan":1,"spe":4,"corpsenm":-1,"owt":7,"age":1},{"o_id":51,"otyp":221,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"age":1}]
 hero hp=6 alignrecord=-1 alignabuse=1 moves=5 uy0=6 props=[[2,0,0,352321536],[23,0,0,96]] track={"cnt":4,"pnt":4,"sq":[[21,8],[21,7],[21,6],[21,6]]}
 cmd key k
 rng rn2(19)=9 @exercise attrib.c:509
 rng rnd(20)=20 @hitum uhitm.c:780
-word rndmonnam "iguana" code=- @ x_monnam(do_name.c:952)
+word rndmonnam "iguana" code=- @ x_monnam(do_name.c:961)
 msg You miss the iguana.
-rng rn2(3)=2 @passive uhitm.c:6019
-rng rn2(5)=3 @distfleeck monmove.c:538
-word rndmonnam "lungfish" code=- @ x_monnam(do_name.c:952)
+rng rn2(3)=2 @passive uhitm.c:6036
+rng rn2(5)=3 @distfleeck monmove.c:539
+word rndmonnam "lungfish" code=- @ x_monnam(do_name.c:961)
 msg The lungfish zaps a wand!
-rng rn2(8)=2 @use_offensive muse.c:1884
-rng rnd(20)=17 @mbhitm muse.c:1618
+rng rn2(8)=2 @use_offensive muse.c:1909
+rng rnd(20)=17 @mbhitm muse.c:1643
 msg The wand hits you!
-rng d(2,12)=9 @mbhitm muse.c:1622
+rng d(2,12)=9 @mbhitm muse.c:1647
 msg You die...
 ask Die?
 cmd yn n
 msg OK, so you don't die.
 rng rn2(12)=11 @mcalcmove mon.c:1164
-rng rn2(70)=65 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=65 @maybe_generate_rnd_mon allmain.c:175
 rng rn2(200)=41 @dosounds sounds.c:313
-rng rn2(76)=13 @moveloop_core allmain.c:360
+rng rn2(76)=13 @moveloop_core allmain.c:376
 msg You survived that attempt on your life.
 mon 49 minvent=[{"o_id":57,"otyp":342,"quan":1,"spe":0,"corpsenm":-1,"owt":5,"known":1,"age":1},{"o_id":55,"otyp":438,"quan":2710,"spe":0,"corpsenm":-1,"owt":27,"known":1,"age":1},{"o_id":54,"otyp":329,"quan":1,"spe":0,"corpsenm":-1,"owt":5,"known":1,"age":1},{"o_id":52,"otyp":417,"quan":1,"spe":3,"corpsenm":-1,"owt":7,"age":1},{"o_id":51,"otyp":221,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"age":1}]
 hero hp=16 moves=6 props=[[2,0,0,352321536],[23,0,0,95]] track={"cnt":5,"pnt":5,"sq":[[21,8],[21,7],[21,6],[21,6],[21,6]]}
 cmd key k
 rng rn2(19)=0 @exercise attrib.c:509
 rng rnd(20)=16 @hitum uhitm.c:780
-word rndmonnam "black pudding" code=- @ x_monnam(do_name.c:952)
+word rndmonnam "black pudding" code=- @ x_monnam(do_name.c:961)
 msg You miss the black pudding.
-rng rn2(3)=2 @passive uhitm.c:6019
-rng rn2(5)=3 @distfleeck monmove.c:538
-word rndmonnam "lieutenant" code=- @ x_monnam(do_name.c:952)
+rng rn2(3)=2 @passive uhitm.c:6036
+rng rn2(5)=3 @distfleeck monmove.c:539
+word rndmonnam "lieutenant" code=- @ x_monnam(do_name.c:961)
 msg The lieutenant zaps a wand!
-rng rn2(8)=6 @use_offensive muse.c:1884
-rng rnd(20)=5 @mbhitm muse.c:1618
+rng rn2(8)=6 @use_offensive muse.c:1909
+rng rnd(20)=5 @mbhitm muse.c:1643
 msg The wand hits you!
-rng d(2,12)=14 @mbhitm muse.c:1622
+rng d(2,12)=14 @mbhitm muse.c:1647
 rng rn2(12)=1 @mcalcmove mon.c:1164
-rng rn2(70)=37 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=43 @regen_hp allmain.c:662
+rng rn2(70)=37 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=43 @regen_hp allmain.c:684
 rng rn2(200)=45 @dosounds sounds.c:313
-rng rn2(76)=65 @moveloop_core allmain.c:360
+rng rn2(76)=65 @moveloop_core allmain.c:376
 mon 49 movement=24 minvent=[{"o_id":57,"otyp":342,"quan":1,"spe":0,"corpsenm":-1,"owt":5,"known":1,"age":1},{"o_id":55,"otyp":438,"quan":2710,"spe":0,"corpsenm":-1,"owt":27,"known":1,"age":1},{"o_id":54,"otyp":329,"quan":1,"spe":0,"corpsenm":-1,"owt":5,"known":1,"age":1},{"o_id":52,"otyp":417,"quan":1,"spe":2,"corpsenm":-1,"owt":7,"age":1},{"o_id":51,"otyp":221,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"age":1}]
 hero hp=2 moves=7 props=[[2,0,0,352321536],[23,0,0,94]] track={"cnt":6,"pnt":6,"sq":[[21,8],[21,7],[21,6],[21,6],[21,6],[21,6]]}

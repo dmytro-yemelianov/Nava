@@ -1,7 +1,7 @@
 ; po-extra-healing-cursed: she drinks a cursed potion of extra healing
 @turns
 @magic
-@want @peffect_extra_healing potion\.c:1131\b
+@want @peffect_extra_healing potion\.c:1140\b
 yn-default n
 setup
 set sick 40

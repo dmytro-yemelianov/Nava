@@ -3,12 +3,12 @@
 # race: human
 # gender: female
 # align: neutral
-# St: 7
-# Dx: 15
+# St: 8
+# Dx: 14
 # Co: 10
 # In: 25
 # Wi: 13
-# Ch: 13
+# Ch: 12
 # hp: 900
 # hpmax: 900
 # pw: 500
@@ -24,12 +24,13 @@
 # debug_flags: mongen=on hunger=off
 # seed: 1218726443
 # now: 1797163200
-# end-St: 7
-# end-Dx: 15
+# script-hash: 4ef2731c3920f429
+# end-St: 8
+# end-Dx: 14
 # end-Co: 10
 # end-In: 25
 # end-Wi: 13
-# end-Ch: 13
+# end-Ch: 12
 # end-hp: 900
 # end-hpmax: 900
 # end-pw: 463
@@ -70,8 +71,8 @@ level stair 70,18 up=1 ladder=0 to=7,5 traversed=0
 level floor
 level regions n=0 list=[]
 level timers n=0 list=[]
-mon 68 mnum=203 species=203 cham=-1 x=14 y=5 mux=0 muy=0 mhp=18 mhpmax=18 m_lev=4 movement=0 mtame=0 mpeaceful=0 malign=3 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] female=1 msleeping=1 meverseen=1 minvent=[{"o_id":69,"otyp":77,"quan":1,"spe":0,"corpsenm":-1,"owt":30,"age":1}]
-hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=30 str=7 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=70 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=343 umonster=343 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=343 race=260 gold=0 ux0=27 uy0=5 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=500 uenmax=500 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=12 ublessed=0 multi=0 mon_moving=0 int=25 wis=13 dex=15 con=10 cha=13 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[] track={"cnt":0,"pnt":0,"sq":[]} spells=[[368,4,20000],[369,4,20000]] skills=[[1,1,4,0],[2,1,3,0],[3,1,3,0],[5,1,2,0],[10,1,3,0],[11,1,2,0],[15,2,4,20],[16,1,3,0],[17,1,2,0],[18,1,2,0],[21,1,3,0],[23,1,4,0],[24,1,2,0],[28,2,4,20],[29,1,3,0],[30,1,4,0],[31,2,3,20],[32,1,3,0],[33,1,4,0],[34,1,4,0],[35,1,2,0],[37,1,2,0]] weaponslots=0 skillsadvanced=0 mh=0 mhmax=0 mtimedone=0 ulevelmax=1 macurr=[0,0,0,0,0,0] mamax=[0,0,0,0,0,0] amax=[7,25,13,15,10,13] uhpinc=[12,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0] ueninc=[8,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0] uspellprot=0 usptime=0 uspmtime=0 ugifts=0 pack=[]
+mon 68 mnum=203 species=203 cham=-1 x=14 y=5 mux=0 muy=0 mhp=11 mhpmax=11 m_lev=4 movement=0 mtame=0 mpeaceful=0 malign=3 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] female=1 msleeping=1 meverseen=1 minvent=[{"o_id":70,"otyp":77,"quan":1,"spe":1,"corpsenm":-1,"owt":30,"age":1}]
+hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=30 str=8 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=71 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=343 umonster=343 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=343 race=260 gold=0 ux0=27 uy0=5 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=500 uenmax=500 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=12 ublessed=0 multi=0 mon_moving=0 int=25 wis=13 dex=14 con=10 cha=12 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[] track={"cnt":0,"pnt":0,"sq":[]} spells=[[368,4,20000],[369,4,20000]] skills=[[1,1,4,0],[2,1,3,0],[3,1,3,0],[5,1,2,0],[10,1,3,0],[11,1,2,0],[15,2,4,20],[16,1,3,0],[17,1,2,0],[18,1,2,0],[21,1,3,0],[23,1,4,0],[24,1,2,0],[28,2,4,20],[29,1,3,0],[30,1,4,0],[31,2,3,20],[32,1,3,0],[33,1,4,0],[34,1,4,0],[35,1,2,0],[37,1,2,0]] weaponslots=0 skillsadvanced=0 mh=0 mhmax=0 mtimedone=0 ulevelmax=1 macurr=[0,0,0,0,0,0] mamax=[0,0,0,0,0,0] amax=[8,25,13,14,10,12] uhpinc=[12,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0] ueninc=[8,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0] uspellprot=0 usptime=0 uspmtime=0 ugifts=0 lastinvnr=51 umconf=0 pack=[]
 vitals 203 born=1 died=0 flags=0
 cmd key Z
 menu     Name                 Level Category     Fail Retention  turns
@@ -79,19 +80,23 @@ menu fireball               4   attack         0%      100%  20000
 menu cone of cold           4   attack         0%      100%  20000
 ask Choose which spell to cast
 cmd pick a
-rng rnd(100)=16 @spelleffects_check spell.c:1372
-rng rn2(19)=1 @exercise attrib.c:509
-rng rnd(2)=1 @next_ident mkobj.c:521
+rng rnd(100)=39 @spelleffects_check spell.c:1386
+rng rn2(19)=0 @exercise attrib.c:509
+rng rnd(2)=1 @next_ident mkobj.c:528
 ask In what direction?
 cmd yn l
-rng rn2(19)=9 @exercise attrib.c:509
-rng rn2(7)=4 @dobuzz zap.c:4824
-rng d(12,6)=36 @dobuzz zap.c:5028
+rng rn2(19)=2 @exercise attrib.c:509
+rng rn2(7)=2 @dobuzz zap.c:4874
+rng d(12,6)=35 @dobuzz zap.c:5078
 msg Boom!
 msg The ogre wakes up!
 msg The ogre screams!
 msg The ogre is caught in the fireball!
-rng rn2(5)=4 @destroy_items zap.c:5999
+rng rn2(5)=4 @destroy_items zap.c:6049
+rng rn2(5)=4 @burnarmor trap.c:113
+rng rn2(5)=2 @burnarmor trap.c:113
+rng rn2(5)=3 @burnarmor trap.c:113
+rng rn2(5)=4 @burnarmor trap.c:113
 rng rn2(5)=0 @burnarmor trap.c:113
 rng rn2(5)=4 @burnarmor trap.c:113
 rng rn2(5)=2 @burnarmor trap.c:113
@@ -100,237 +105,237 @@ rng rn2(5)=2 @burnarmor trap.c:113
 rng rn2(5)=0 @burnarmor trap.c:113
 rng rn2(5)=0 @burnarmor trap.c:113
 rng rn2(5)=1 @burnarmor trap.c:113
-rng rn2(126)=8 @resist zap.c:6142
+rng rn2(126)=8 @resist zap.c:6192
 msg You kill the ogre!
-rng rn2(6)=3 @xkilled mon.c:3600
-rng rnd(2)=2 @next_ident mkobj.c:521
-rng rn2(3)=0 @rndmonst_adj makemon.c:1716
-rng rn2(5)=4 @rndmonst_adj makemon.c:1716
-rng rn2(7)=0 @rndmonst_adj makemon.c:1716
-rng rn2(8)=4 @rndmonst_adj makemon.c:1716
-rng rn2(11)=5 @rndmonst_adj makemon.c:1716
-rng rn2(13)=5 @rndmonst_adj makemon.c:1716
-rng rn2(15)=4 @rndmonst_adj makemon.c:1716
-rng rn2(17)=1 @rndmonst_adj makemon.c:1716
-rng rn2(18)=17 @rndmonst_adj makemon.c:1716
-rng rn2(23)=5 @rndmonst_adj makemon.c:1716
-rng rn2(24)=17 @rndmonst_adj makemon.c:1716
-rng rn2(27)=14 @rndmonst_adj makemon.c:1716
-rng rn2(28)=3 @rndmonst_adj makemon.c:1716
-rng rn2(29)=18 @rndmonst_adj makemon.c:1716
-rng rn2(30)=21 @rndmonst_adj makemon.c:1716
-rng rn2(31)=19 @rndmonst_adj makemon.c:1716
-rng rn2(32)=12 @rndmonst_adj makemon.c:1716
-rng rn2(33)=9 @rndmonst_adj makemon.c:1716
-rng rn2(35)=18 @rndmonst_adj makemon.c:1716
-rng rn2(37)=2 @rndmonst_adj makemon.c:1716
-rng rn2(39)=2 @rndmonst_adj makemon.c:1716
-rng rn2(40)=2 @rndmonst_adj makemon.c:1716
-rng rn2(41)=33 @rndmonst_adj makemon.c:1716
-rng rn2(46)=33 @rndmonst_adj makemon.c:1716
-rng rn2(48)=15 @rndmonst_adj makemon.c:1716
-rng rn2(50)=46 @rndmonst_adj makemon.c:1716
-rng rn2(52)=33 @rndmonst_adj makemon.c:1716
-rng rn2(53)=40 @rndmonst_adj makemon.c:1716
-rng rn2(54)=8 @rndmonst_adj makemon.c:1716
-rng rn2(56)=10 @rndmonst_adj makemon.c:1716
-rng rn2(57)=52 @rndmonst_adj makemon.c:1716
-rng rn2(58)=9 @rndmonst_adj makemon.c:1716
-rng rn2(59)=17 @rndmonst_adj makemon.c:1716
-rng rn2(61)=39 @rndmonst_adj makemon.c:1716
-rng rn2(62)=22 @rndmonst_adj makemon.c:1716
-rng rn2(64)=11 @rndmonst_adj makemon.c:1716
-rng rn2(66)=33 @rndmonst_adj makemon.c:1716
-rng rn2(67)=1 @rndmonst_adj makemon.c:1716
-rng rn2(69)=31 @rndmonst_adj makemon.c:1716
-rng rn2(72)=12 @rndmonst_adj makemon.c:1716
-rng rn2(73)=43 @rndmonst_adj makemon.c:1716
-rng rn2(75)=67 @rndmonst_adj makemon.c:1716
-rng rn2(76)=74 @rndmonst_adj makemon.c:1716
-rng rn2(77)=41 @rndmonst_adj makemon.c:1716
-rng rn2(78)=34 @rndmonst_adj makemon.c:1716
-rng rn2(80)=16 @rndmonst_adj makemon.c:1716
-rng rn2(81)=38 @rndmonst_adj makemon.c:1716
-rng rn2(83)=5 @rndmonst_adj makemon.c:1716
-rng rn2(86)=43 @rndmonst_adj makemon.c:1716
-rng rn2(88)=24 @rndmonst_adj makemon.c:1716
-rng rn2(89)=1 @rndmonst_adj makemon.c:1716
-rng rn2(91)=13 @rndmonst_adj makemon.c:1716
-rng rn2(92)=63 @rndmonst_adj makemon.c:1716
-rng rn2(93)=76 @rndmonst_adj makemon.c:1716
-rng rn2(94)=25 @rndmonst_adj makemon.c:1716
-rng rn2(95)=33 @rndmonst_adj makemon.c:1716
-rng rn2(99)=82 @rndmonst_adj makemon.c:1716
-rng rn2(101)=24 @rndmonst_adj makemon.c:1716
-rng rn2(102)=23 @rndmonst_adj makemon.c:1716
-rng rn2(103)=93 @rndmonst_adj makemon.c:1716
-rng rn2(105)=9 @rndmonst_adj makemon.c:1716
-rng rn2(107)=26 @rndmonst_adj makemon.c:1716
-rng rn2(109)=65 @rndmonst_adj makemon.c:1716
-rng rn2(111)=103 @rndmonst_adj makemon.c:1716
-rng rn2(113)=38 @rndmonst_adj makemon.c:1716
-rng rn2(115)=19 @rndmonst_adj makemon.c:1716
-rng rn2(116)=28 @rndmonst_adj makemon.c:1716
-rng rn2(117)=74 @rndmonst_adj makemon.c:1716
-rng rn2(118)=53 @rndmonst_adj makemon.c:1716
-rng rn2(119)=106 @rndmonst_adj makemon.c:1716
-rng rn2(123)=26 @rndmonst_adj makemon.c:1716
-rng rn2(125)=17 @rndmonst_adj makemon.c:1716
-rng rn2(126)=11 @rndmonst_adj makemon.c:1716
-rng rn2(130)=95 @rndmonst_adj makemon.c:1716
-rng rn2(131)=130 @rndmonst_adj makemon.c:1716
-rng rn2(133)=18 @rndmonst_adj makemon.c:1716
-rng rn2(134)=111 @rndmonst_adj makemon.c:1716
-rng rn2(136)=125 @rndmonst_adj makemon.c:1716
-rng rn2(138)=65 @rndmonst_adj makemon.c:1716
-rng rn2(139)=55 @rndmonst_adj makemon.c:1716
-rng rn2(141)=46 @rndmonst_adj makemon.c:1716
-rng rn2(142)=19 @rndmonst_adj makemon.c:1716
-rng rn2(144)=107 @rndmonst_adj makemon.c:1716
-rng rn2(146)=11 @rndmonst_adj makemon.c:1716
-rng rn2(147)=40 @rndmonst_adj makemon.c:1716
-rng rn2(148)=144 @rndmonst_adj makemon.c:1716
-rng rn2(150)=34 @rndmonst_adj makemon.c:1716
-rng rn2(152)=61 @rndmonst_adj makemon.c:1716
-rng rn2(154)=84 @rndmonst_adj makemon.c:1716
-rng rn2(156)=92 @rndmonst_adj makemon.c:1716
-rng rn2(158)=74 @rndmonst_adj makemon.c:1716
-rng rn2(159)=79 @rndmonst_adj makemon.c:1716
-rng rn2(160)=32 @rndmonst_adj makemon.c:1716
-rng rn2(162)=139 @rndmonst_adj makemon.c:1716
-rng rn2(164)=111 @rndmonst_adj makemon.c:1716
-rng rn2(166)=75 @rndmonst_adj makemon.c:1716
-rng rn2(168)=139 @rndmonst_adj makemon.c:1716
-rng rn2(169)=62 @rndmonst_adj makemon.c:1716
-rng rn2(170)=139 @rndmonst_adj makemon.c:1716
-rng rn2(172)=162 @rndmonst_adj makemon.c:1716
-rng rn2(175)=54 @rndmonst_adj makemon.c:1716
-rng rn2(178)=139 @rndmonst_adj makemon.c:1716
-rng rn2(182)=106 @rndmonst_adj makemon.c:1716
-rng rn2(184)=87 @rndmonst_adj makemon.c:1716
-rng rn2(186)=150 @rndmonst_adj makemon.c:1716
-rng rn2(187)=169 @rndmonst_adj makemon.c:1716
-rng rn2(188)=111 @rndmonst_adj makemon.c:1716
-rng rn2(189)=83 @rndmonst_adj makemon.c:1716
-rng rn2(191)=132 @rndmonst_adj makemon.c:1716
-rng rn2(193)=74 @rndmonst_adj makemon.c:1716
-rng rn2(195)=81 @rndmonst_adj makemon.c:1716
-rng rn2(196)=27 @rndmonst_adj makemon.c:1716
-rng rn2(197)=18 @rndmonst_adj makemon.c:1716
-rng rn2(198)=55 @rndmonst_adj makemon.c:1716
-rng rn2(201)=147 @rndmonst_adj makemon.c:1716
-rng rn2(202)=118 @rndmonst_adj makemon.c:1716
-rng rn2(203)=199 @rndmonst_adj makemon.c:1716
-rng rn2(204)=9 @rndmonst_adj makemon.c:1716
-rng rn2(205)=113 @rndmonst_adj makemon.c:1716
-rng rn2(209)=25 @rndmonst_adj makemon.c:1716
-rng rn2(210)=28 @rndmonst_adj makemon.c:1716
-rng rn2(212)=83 @rndmonst_adj makemon.c:1716
-rng rn2(213)=83 @rndmonst_adj makemon.c:1716
-rng rn2(214)=128 @rndmonst_adj makemon.c:1716
-rng rn2(215)=71 @rndmonst_adj makemon.c:1716
-rng rn2(217)=13 @rndmonst_adj makemon.c:1716
-rng rn2(218)=97 @rndmonst_adj makemon.c:1716
-rng rn2(220)=39 @rndmonst_adj makemon.c:1716
-rng rn2(221)=215 @rndmonst_adj makemon.c:1716
-rng rn2(222)=40 @rndmonst_adj makemon.c:1716
-rng rn2(223)=14 @rndmonst_adj makemon.c:1716
-rng rn2(224)=53 @rndmonst_adj makemon.c:1716
-rng rn2(225)=83 @rndmonst_adj makemon.c:1716
-rng rn2(226)=47 @rndmonst_adj makemon.c:1716
-rng rn2(227)=203 @rndmonst_adj makemon.c:1716
-rng rn2(228)=179 @rndmonst_adj makemon.c:1716
-rng rn2(229)=80 @rndmonst_adj makemon.c:1716
-rng rn2(230)=111 @rndmonst_adj makemon.c:1716
-rng rn2(231)=72 @rndmonst_adj makemon.c:1716
-rng rn2(232)=172 @rndmonst_adj makemon.c:1716
-rng rn2(233)=33 @rndmonst_adj makemon.c:1716
-rng rn2(234)=211 @rndmonst_adj makemon.c:1716
-rng rn2(235)=153 @rndmonst_adj makemon.c:1716
-rng rn2(236)=144 @rndmonst_adj makemon.c:1716
-rng rn2(237)=176 @rndmonst_adj makemon.c:1716
-rng rn2(238)=72 @rndmonst_adj makemon.c:1716
-rng rn2(239)=49 @rndmonst_adj makemon.c:1716
-rng rn2(240)=53 @rndmonst_adj makemon.c:1716
-rng rn2(242)=122 @rndmonst_adj makemon.c:1716
-rng rn2(244)=166 @rndmonst_adj makemon.c:1716
-rng rn2(246)=37 @rndmonst_adj makemon.c:1716
-rng rn2(247)=154 @rndmonst_adj makemon.c:1716
-rng rn2(248)=236 @rndmonst_adj makemon.c:1716
-rng rn2(251)=132 @rndmonst_adj makemon.c:1716
-rng rn2(252)=15 @rndmonst_adj makemon.c:1716
-rng rn2(254)=2 @rndmonst_adj makemon.c:1716
-rng rn2(255)=65 @rndmonst_adj makemon.c:1716
-rng rn2(257)=2 @rndmonst_adj makemon.c:1716
-rng rn2(258)=8 @rndmonst_adj makemon.c:1716
-rng rn2(259)=24 @rndmonst_adj makemon.c:1716
-rng rn2(260)=20 @rndmonst_adj makemon.c:1716
-rng rn2(262)=57 @rndmonst_adj makemon.c:1716
-rng rn2(263)=51 @rndmonst_adj makemon.c:1716
-rng rn2(264)=96 @rndmonst_adj makemon.c:1716
-rng rn2(266)=207 @rndmonst_adj makemon.c:1716
-rng rn2(267)=121 @rndmonst_adj makemon.c:1716
-rng rn2(268)=87 @rndmonst_adj makemon.c:1716
-rng rn2(269)=110 @rndmonst_adj makemon.c:1716
-rng rn2(271)=226 @rndmonst_adj makemon.c:1716
-rng rn2(272)=191 @rndmonst_adj makemon.c:1716
-rng rn2(273)=160 @rndmonst_adj makemon.c:1716
-rng rn2(275)=210 @rndmonst_adj makemon.c:1716
-rng rn2(278)=0 @rndmonst_adj makemon.c:1716
-rng rn2(280)=202 @rndmonst_adj makemon.c:1716
-rng rn2(281)=204 @rndmonst_adj makemon.c:1716
-rng rn2(282)=276 @rndmonst_adj makemon.c:1716
-rng rn2(283)=13 @rndmonst_adj makemon.c:1716
-rng rn2(284)=211 @rndmonst_adj makemon.c:1716
-rng rn2(285)=58 @rndmonst_adj makemon.c:1716
-rng rn2(286)=4 @rndmonst_adj makemon.c:1716
-rng rn2(287)=144 @rndmonst_adj makemon.c:1716
-rng rn2(288)=162 @rndmonst_adj makemon.c:1716
-rng rn2(289)=7 @rndmonst_adj makemon.c:1716
-rng rn2(290)=150 @rndmonst_adj makemon.c:1716
-rng rn2(291)=116 @rndmonst_adj makemon.c:1716
-rng rn2(292)=147 @rndmonst_adj makemon.c:1716
-rng rn2(293)=278 @rndmonst_adj makemon.c:1716
-rng rn2(294)=58 @rndmonst_adj makemon.c:1716
-rng rn2(295)=96 @rndmonst_adj makemon.c:1716
-rng rn2(296)=274 @rndmonst_adj makemon.c:1716
-rng rn2(297)=119 @rndmonst_adj makemon.c:1716
-rng rn2(298)=90 @rndmonst_adj makemon.c:1716
-rng rn2(299)=268 @rndmonst_adj makemon.c:1716
-rng rn2(300)=202 @rndmonst_adj makemon.c:1716
-rng rn2(301)=151 @rndmonst_adj makemon.c:1716
-rng rn2(302)=174 @rndmonst_adj makemon.c:1716
-rng rn2(303)=263 @rndmonst_adj makemon.c:1716
-rng rn2(305)=82 @rndmonst_adj makemon.c:1716
-rng rn2(307)=208 @rndmonst_adj makemon.c:1716
-rng rn2(309)=34 @rndmonst_adj makemon.c:1716
-rng rn2(311)=231 @rndmonst_adj makemon.c:1716
-rng rn2(312)=150 @rndmonst_adj makemon.c:1716
-rng rn2(313)=73 @rndmonst_adj makemon.c:1716
-rng rn2(314)=295 @rndmonst_adj makemon.c:1716
-rng rn2(315)=33 @rndmonst_adj makemon.c:1716
-rng rn2(318)=205 @rndmonst_adj makemon.c:1716
-rng rn2(319)=26 @rndmonst_adj makemon.c:1716
-rng rn2(320)=265 @rndmonst_adj makemon.c:1716
-rng rn2(321)=317 @rndmonst_adj makemon.c:1716
-rng rn2(326)=82 @rndmonst_adj makemon.c:1716
-rng rn2(331)=72 @rndmonst_adj makemon.c:1716
-rng rn2(336)=316 @rndmonst_adj makemon.c:1716
-rng rn2(341)=9 @rndmonst_adj makemon.c:1716
-rng rn2(343)=72 @rndmonst_adj makemon.c:1716
-rng rn2(344)=202 @rndmonst_adj makemon.c:1716
-rng rn2(2)=1 @mksobj mkobj.c:1222
-rng rnz(10)=13 @start_corpse_timeout mkobj.c:1413
-rng rn2(70)=8 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(85)=18 @moveloop_core allmain.c:360
-sq 14 5 pile=[{"o_id":71,"otyp":265,"quan":1,"spe":1,"corpsenm":203,"owt":1600,"known":1,"age":1,"timed":1,"timers":[[1,254]]},{"o_id":69,"otyp":77,"quan":1,"spe":0,"corpsenm":-1,"owt":30,"age":1}]
-level timers n=1 list=[{"kind":3,"func":1,"when":254,"o_id":71}]
+rng rn2(6)=3 @xkilled mon.c:3605
+rng rnd(2)=2 @next_ident mkobj.c:528
+rng rn2(3)=0 @rndmonst_adj makemon.c:1719
+rng rn2(5)=4 @rndmonst_adj makemon.c:1719
+rng rn2(7)=0 @rndmonst_adj makemon.c:1719
+rng rn2(8)=4 @rndmonst_adj makemon.c:1719
+rng rn2(11)=5 @rndmonst_adj makemon.c:1719
+rng rn2(13)=5 @rndmonst_adj makemon.c:1719
+rng rn2(15)=4 @rndmonst_adj makemon.c:1719
+rng rn2(17)=1 @rndmonst_adj makemon.c:1719
+rng rn2(18)=17 @rndmonst_adj makemon.c:1719
+rng rn2(23)=5 @rndmonst_adj makemon.c:1719
+rng rn2(24)=17 @rndmonst_adj makemon.c:1719
+rng rn2(27)=14 @rndmonst_adj makemon.c:1719
+rng rn2(28)=3 @rndmonst_adj makemon.c:1719
+rng rn2(29)=18 @rndmonst_adj makemon.c:1719
+rng rn2(30)=21 @rndmonst_adj makemon.c:1719
+rng rn2(31)=19 @rndmonst_adj makemon.c:1719
+rng rn2(32)=12 @rndmonst_adj makemon.c:1719
+rng rn2(33)=9 @rndmonst_adj makemon.c:1719
+rng rn2(35)=18 @rndmonst_adj makemon.c:1719
+rng rn2(37)=2 @rndmonst_adj makemon.c:1719
+rng rn2(39)=2 @rndmonst_adj makemon.c:1719
+rng rn2(40)=2 @rndmonst_adj makemon.c:1719
+rng rn2(41)=33 @rndmonst_adj makemon.c:1719
+rng rn2(46)=33 @rndmonst_adj makemon.c:1719
+rng rn2(48)=15 @rndmonst_adj makemon.c:1719
+rng rn2(50)=46 @rndmonst_adj makemon.c:1719
+rng rn2(52)=33 @rndmonst_adj makemon.c:1719
+rng rn2(53)=40 @rndmonst_adj makemon.c:1719
+rng rn2(54)=8 @rndmonst_adj makemon.c:1719
+rng rn2(56)=10 @rndmonst_adj makemon.c:1719
+rng rn2(57)=52 @rndmonst_adj makemon.c:1719
+rng rn2(58)=9 @rndmonst_adj makemon.c:1719
+rng rn2(59)=17 @rndmonst_adj makemon.c:1719
+rng rn2(61)=39 @rndmonst_adj makemon.c:1719
+rng rn2(62)=22 @rndmonst_adj makemon.c:1719
+rng rn2(64)=11 @rndmonst_adj makemon.c:1719
+rng rn2(66)=33 @rndmonst_adj makemon.c:1719
+rng rn2(67)=1 @rndmonst_adj makemon.c:1719
+rng rn2(69)=31 @rndmonst_adj makemon.c:1719
+rng rn2(72)=12 @rndmonst_adj makemon.c:1719
+rng rn2(73)=43 @rndmonst_adj makemon.c:1719
+rng rn2(75)=67 @rndmonst_adj makemon.c:1719
+rng rn2(76)=74 @rndmonst_adj makemon.c:1719
+rng rn2(77)=41 @rndmonst_adj makemon.c:1719
+rng rn2(78)=34 @rndmonst_adj makemon.c:1719
+rng rn2(80)=16 @rndmonst_adj makemon.c:1719
+rng rn2(81)=38 @rndmonst_adj makemon.c:1719
+rng rn2(83)=5 @rndmonst_adj makemon.c:1719
+rng rn2(86)=43 @rndmonst_adj makemon.c:1719
+rng rn2(88)=24 @rndmonst_adj makemon.c:1719
+rng rn2(89)=1 @rndmonst_adj makemon.c:1719
+rng rn2(91)=13 @rndmonst_adj makemon.c:1719
+rng rn2(92)=63 @rndmonst_adj makemon.c:1719
+rng rn2(93)=76 @rndmonst_adj makemon.c:1719
+rng rn2(94)=25 @rndmonst_adj makemon.c:1719
+rng rn2(95)=33 @rndmonst_adj makemon.c:1719
+rng rn2(99)=82 @rndmonst_adj makemon.c:1719
+rng rn2(101)=24 @rndmonst_adj makemon.c:1719
+rng rn2(102)=23 @rndmonst_adj makemon.c:1719
+rng rn2(103)=93 @rndmonst_adj makemon.c:1719
+rng rn2(105)=9 @rndmonst_adj makemon.c:1719
+rng rn2(107)=26 @rndmonst_adj makemon.c:1719
+rng rn2(109)=65 @rndmonst_adj makemon.c:1719
+rng rn2(111)=103 @rndmonst_adj makemon.c:1719
+rng rn2(113)=38 @rndmonst_adj makemon.c:1719
+rng rn2(115)=19 @rndmonst_adj makemon.c:1719
+rng rn2(116)=28 @rndmonst_adj makemon.c:1719
+rng rn2(117)=74 @rndmonst_adj makemon.c:1719
+rng rn2(118)=53 @rndmonst_adj makemon.c:1719
+rng rn2(119)=106 @rndmonst_adj makemon.c:1719
+rng rn2(123)=26 @rndmonst_adj makemon.c:1719
+rng rn2(125)=17 @rndmonst_adj makemon.c:1719
+rng rn2(126)=11 @rndmonst_adj makemon.c:1719
+rng rn2(130)=95 @rndmonst_adj makemon.c:1719
+rng rn2(131)=130 @rndmonst_adj makemon.c:1719
+rng rn2(133)=18 @rndmonst_adj makemon.c:1719
+rng rn2(134)=111 @rndmonst_adj makemon.c:1719
+rng rn2(136)=125 @rndmonst_adj makemon.c:1719
+rng rn2(138)=65 @rndmonst_adj makemon.c:1719
+rng rn2(139)=55 @rndmonst_adj makemon.c:1719
+rng rn2(141)=46 @rndmonst_adj makemon.c:1719
+rng rn2(142)=19 @rndmonst_adj makemon.c:1719
+rng rn2(144)=107 @rndmonst_adj makemon.c:1719
+rng rn2(146)=11 @rndmonst_adj makemon.c:1719
+rng rn2(147)=40 @rndmonst_adj makemon.c:1719
+rng rn2(148)=144 @rndmonst_adj makemon.c:1719
+rng rn2(150)=34 @rndmonst_adj makemon.c:1719
+rng rn2(152)=61 @rndmonst_adj makemon.c:1719
+rng rn2(154)=84 @rndmonst_adj makemon.c:1719
+rng rn2(156)=92 @rndmonst_adj makemon.c:1719
+rng rn2(158)=74 @rndmonst_adj makemon.c:1719
+rng rn2(159)=79 @rndmonst_adj makemon.c:1719
+rng rn2(160)=32 @rndmonst_adj makemon.c:1719
+rng rn2(162)=139 @rndmonst_adj makemon.c:1719
+rng rn2(164)=111 @rndmonst_adj makemon.c:1719
+rng rn2(166)=75 @rndmonst_adj makemon.c:1719
+rng rn2(168)=139 @rndmonst_adj makemon.c:1719
+rng rn2(169)=62 @rndmonst_adj makemon.c:1719
+rng rn2(170)=139 @rndmonst_adj makemon.c:1719
+rng rn2(172)=162 @rndmonst_adj makemon.c:1719
+rng rn2(175)=54 @rndmonst_adj makemon.c:1719
+rng rn2(178)=139 @rndmonst_adj makemon.c:1719
+rng rn2(182)=106 @rndmonst_adj makemon.c:1719
+rng rn2(184)=87 @rndmonst_adj makemon.c:1719
+rng rn2(186)=150 @rndmonst_adj makemon.c:1719
+rng rn2(187)=169 @rndmonst_adj makemon.c:1719
+rng rn2(188)=111 @rndmonst_adj makemon.c:1719
+rng rn2(189)=83 @rndmonst_adj makemon.c:1719
+rng rn2(191)=132 @rndmonst_adj makemon.c:1719
+rng rn2(193)=74 @rndmonst_adj makemon.c:1719
+rng rn2(195)=81 @rndmonst_adj makemon.c:1719
+rng rn2(196)=27 @rndmonst_adj makemon.c:1719
+rng rn2(197)=18 @rndmonst_adj makemon.c:1719
+rng rn2(198)=55 @rndmonst_adj makemon.c:1719
+rng rn2(201)=147 @rndmonst_adj makemon.c:1719
+rng rn2(202)=118 @rndmonst_adj makemon.c:1719
+rng rn2(203)=199 @rndmonst_adj makemon.c:1719
+rng rn2(204)=9 @rndmonst_adj makemon.c:1719
+rng rn2(205)=113 @rndmonst_adj makemon.c:1719
+rng rn2(209)=25 @rndmonst_adj makemon.c:1719
+rng rn2(210)=28 @rndmonst_adj makemon.c:1719
+rng rn2(212)=83 @rndmonst_adj makemon.c:1719
+rng rn2(213)=83 @rndmonst_adj makemon.c:1719
+rng rn2(214)=128 @rndmonst_adj makemon.c:1719
+rng rn2(215)=71 @rndmonst_adj makemon.c:1719
+rng rn2(217)=13 @rndmonst_adj makemon.c:1719
+rng rn2(218)=97 @rndmonst_adj makemon.c:1719
+rng rn2(220)=39 @rndmonst_adj makemon.c:1719
+rng rn2(221)=215 @rndmonst_adj makemon.c:1719
+rng rn2(222)=40 @rndmonst_adj makemon.c:1719
+rng rn2(223)=14 @rndmonst_adj makemon.c:1719
+rng rn2(224)=53 @rndmonst_adj makemon.c:1719
+rng rn2(225)=83 @rndmonst_adj makemon.c:1719
+rng rn2(226)=47 @rndmonst_adj makemon.c:1719
+rng rn2(227)=203 @rndmonst_adj makemon.c:1719
+rng rn2(228)=179 @rndmonst_adj makemon.c:1719
+rng rn2(229)=80 @rndmonst_adj makemon.c:1719
+rng rn2(230)=111 @rndmonst_adj makemon.c:1719
+rng rn2(231)=72 @rndmonst_adj makemon.c:1719
+rng rn2(232)=172 @rndmonst_adj makemon.c:1719
+rng rn2(233)=33 @rndmonst_adj makemon.c:1719
+rng rn2(234)=211 @rndmonst_adj makemon.c:1719
+rng rn2(235)=153 @rndmonst_adj makemon.c:1719
+rng rn2(236)=144 @rndmonst_adj makemon.c:1719
+rng rn2(237)=176 @rndmonst_adj makemon.c:1719
+rng rn2(238)=72 @rndmonst_adj makemon.c:1719
+rng rn2(239)=49 @rndmonst_adj makemon.c:1719
+rng rn2(240)=53 @rndmonst_adj makemon.c:1719
+rng rn2(242)=122 @rndmonst_adj makemon.c:1719
+rng rn2(244)=166 @rndmonst_adj makemon.c:1719
+rng rn2(246)=37 @rndmonst_adj makemon.c:1719
+rng rn2(247)=154 @rndmonst_adj makemon.c:1719
+rng rn2(248)=236 @rndmonst_adj makemon.c:1719
+rng rn2(251)=132 @rndmonst_adj makemon.c:1719
+rng rn2(252)=15 @rndmonst_adj makemon.c:1719
+rng rn2(254)=2 @rndmonst_adj makemon.c:1719
+rng rn2(255)=65 @rndmonst_adj makemon.c:1719
+rng rn2(257)=2 @rndmonst_adj makemon.c:1719
+rng rn2(258)=8 @rndmonst_adj makemon.c:1719
+rng rn2(259)=24 @rndmonst_adj makemon.c:1719
+rng rn2(260)=20 @rndmonst_adj makemon.c:1719
+rng rn2(262)=57 @rndmonst_adj makemon.c:1719
+rng rn2(263)=51 @rndmonst_adj makemon.c:1719
+rng rn2(264)=96 @rndmonst_adj makemon.c:1719
+rng rn2(266)=207 @rndmonst_adj makemon.c:1719
+rng rn2(267)=121 @rndmonst_adj makemon.c:1719
+rng rn2(268)=87 @rndmonst_adj makemon.c:1719
+rng rn2(269)=110 @rndmonst_adj makemon.c:1719
+rng rn2(271)=226 @rndmonst_adj makemon.c:1719
+rng rn2(272)=191 @rndmonst_adj makemon.c:1719
+rng rn2(273)=160 @rndmonst_adj makemon.c:1719
+rng rn2(275)=210 @rndmonst_adj makemon.c:1719
+rng rn2(278)=0 @rndmonst_adj makemon.c:1719
+rng rn2(280)=202 @rndmonst_adj makemon.c:1719
+rng rn2(281)=204 @rndmonst_adj makemon.c:1719
+rng rn2(282)=276 @rndmonst_adj makemon.c:1719
+rng rn2(283)=13 @rndmonst_adj makemon.c:1719
+rng rn2(284)=211 @rndmonst_adj makemon.c:1719
+rng rn2(285)=58 @rndmonst_adj makemon.c:1719
+rng rn2(286)=4 @rndmonst_adj makemon.c:1719
+rng rn2(287)=144 @rndmonst_adj makemon.c:1719
+rng rn2(288)=162 @rndmonst_adj makemon.c:1719
+rng rn2(289)=7 @rndmonst_adj makemon.c:1719
+rng rn2(290)=150 @rndmonst_adj makemon.c:1719
+rng rn2(291)=116 @rndmonst_adj makemon.c:1719
+rng rn2(292)=147 @rndmonst_adj makemon.c:1719
+rng rn2(293)=278 @rndmonst_adj makemon.c:1719
+rng rn2(294)=58 @rndmonst_adj makemon.c:1719
+rng rn2(295)=96 @rndmonst_adj makemon.c:1719
+rng rn2(296)=274 @rndmonst_adj makemon.c:1719
+rng rn2(297)=119 @rndmonst_adj makemon.c:1719
+rng rn2(298)=90 @rndmonst_adj makemon.c:1719
+rng rn2(299)=268 @rndmonst_adj makemon.c:1719
+rng rn2(300)=202 @rndmonst_adj makemon.c:1719
+rng rn2(301)=151 @rndmonst_adj makemon.c:1719
+rng rn2(302)=174 @rndmonst_adj makemon.c:1719
+rng rn2(303)=263 @rndmonst_adj makemon.c:1719
+rng rn2(305)=82 @rndmonst_adj makemon.c:1719
+rng rn2(307)=208 @rndmonst_adj makemon.c:1719
+rng rn2(309)=34 @rndmonst_adj makemon.c:1719
+rng rn2(311)=231 @rndmonst_adj makemon.c:1719
+rng rn2(312)=150 @rndmonst_adj makemon.c:1719
+rng rn2(313)=73 @rndmonst_adj makemon.c:1719
+rng rn2(314)=295 @rndmonst_adj makemon.c:1719
+rng rn2(315)=33 @rndmonst_adj makemon.c:1719
+rng rn2(318)=205 @rndmonst_adj makemon.c:1719
+rng rn2(319)=26 @rndmonst_adj makemon.c:1719
+rng rn2(320)=265 @rndmonst_adj makemon.c:1719
+rng rn2(321)=317 @rndmonst_adj makemon.c:1719
+rng rn2(326)=82 @rndmonst_adj makemon.c:1719
+rng rn2(331)=72 @rndmonst_adj makemon.c:1719
+rng rn2(336)=316 @rndmonst_adj makemon.c:1719
+rng rn2(341)=9 @rndmonst_adj makemon.c:1719
+rng rn2(343)=72 @rndmonst_adj makemon.c:1719
+rng rn2(344)=202 @rndmonst_adj makemon.c:1719
+rng rn2(2)=1 @mandatory_initializations mkobj.c:1210
+rng rnz(10)=13 @start_corpse_timeout mkobj.c:1427
+rng rn2(70)=8 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=28 @moveloop_core allmain.c:376
+sq 14 5 pile=[{"o_id":72,"otyp":265,"quan":1,"spe":1,"corpsenm":203,"owt":1600,"known":1,"age":1,"timed":1,"timers":[[1,254]]},{"o_id":70,"otyp":77,"quan":1,"spe":1,"corpsenm":-1,"owt":30,"age":1}]
+level timers n=1 list=[{"kind":3,"func":1,"when":254,"o_id":72}]
 mongone 68
-hero alignrecord=3 moves=2 ident=73 uexp=22 uen=480 track={"cnt":1,"pnt":1,"sq":[[10,5]]} spells=[[368,4,19999],[369,4,19999]] skills=[[1,1,4,0],[2,1,3,0],[3,1,3,0],[5,1,2,0],[10,1,3,0],[11,1,2,0],[15,2,4,20],[16,1,3,0],[17,1,2,0],[18,1,2,0],[21,1,3,0],[23,1,4,0],[24,1,2,0],[28,2,4,24],[29,1,3,0],[30,1,4,0],[31,2,3,20],[32,1,3,0],[33,1,4,0],[34,1,4,0],[35,1,2,0],[37,1,2,0]]
+hero alignrecord=3 moves=2 ident=74 uexp=22 uen=480 track={"cnt":1,"pnt":1,"sq":[[10,5]]} spells=[[368,4,19999],[369,4,19999]] skills=[[1,1,4,0],[2,1,3,0],[3,1,3,0],[5,1,2,0],[10,1,3,0],[11,1,2,0],[15,2,4,20],[16,1,3,0],[17,1,2,0],[18,1,2,0],[21,1,3,0],[23,1,4,0],[24,1,2,0],[28,2,4,24],[29,1,3,0],[30,1,4,0],[31,2,3,20],[32,1,3,0],[33,1,4,0],[34,1,4,0],[35,1,2,0],[37,1,2,0]]
 vitals 203 born=1 died=1 flags=0
 cmd key s
-rng rn2(70)=52 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(85)=32 @moveloop_core allmain.c:360
+rng rn2(70)=52 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=66 @moveloop_core allmain.c:376
 hero moves=3 track={"cnt":2,"pnt":2,"sq":[[10,5],[10,5]]} spells=[[368,4,19998],[369,4,19998]]
 cmd key Z
 menu     Name                 Level Category     Fail Retention  turns
@@ -338,18 +343,18 @@ menu fireball               4   attack         0%  91%-100%  19998
 menu cone of cold           4   attack         0%  91%-100%  19998
 ask Choose which spell to cast
 cmd pick b
-rng rnd(100)=83 @spelleffects_check spell.c:1372
+rng rnd(100)=83 @spelleffects_check spell.c:1386
 rng rn2(19)=5 @exercise attrib.c:509
-rng rnd(2)=2 @next_ident mkobj.c:521
+rng rnd(2)=2 @next_ident mkobj.c:528
 ask In what direction?
 cmd yn l
 rng rn2(19)=9 @exercise attrib.c:509
-rng rn2(7)=4 @dobuzz zap.c:4824
-rng rn2(70)=12 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(3)=2 @regen_pw allmain.c:615
-rng rn2(85)=8 @moveloop_core allmain.c:360
-hero moves=4 ident=75 uen=463 track={"cnt":3,"pnt":3,"sq":[[10,5],[10,5],[10,5]]} spells=[[368,4,19997],[369,4,19997]] skills=[[1,1,4,0],[2,1,3,0],[3,1,3,0],[5,1,2,0],[10,1,3,0],[11,1,2,0],[15,2,4,20],[16,1,3,0],[17,1,2,0],[18,1,2,0],[21,1,3,0],[23,1,4,0],[24,1,2,0],[28,2,4,28],[29,1,3,0],[30,1,4,0],[31,2,3,20],[32,1,3,0],[33,1,4,0],[34,1,4,0],[35,1,2,0],[37,1,2,0]]
+rng rn2(7)=4 @dobuzz zap.c:4874
+rng rn2(70)=12 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(3)=2 @regen_pw allmain.c:637
+rng rn2(82)=55 @moveloop_core allmain.c:376
+hero moves=4 ident=76 uen=463 track={"cnt":3,"pnt":3,"sq":[[10,5],[10,5],[10,5]]} spells=[[368,4,19997],[369,4,19997]] skills=[[1,1,4,0],[2,1,3,0],[3,1,3,0],[5,1,2,0],[10,1,3,0],[11,1,2,0],[15,2,4,20],[16,1,3,0],[17,1,2,0],[18,1,2,0],[21,1,3,0],[23,1,4,0],[24,1,2,0],[28,2,4,28],[29,1,3,0],[30,1,4,0],[31,2,3,20],[32,1,3,0],[33,1,4,0],[34,1,4,0],[35,1,2,0],[37,1,2,0]]
 cmd key s
-rng rn2(70)=23 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(85)=27 @moveloop_core allmain.c:360
+rng rn2(70)=23 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=63 @moveloop_core allmain.c:376
 hero moves=5 track={"cnt":4,"pnt":4,"sq":[[10,5],[10,5],[10,5],[10,5]]} spells=[[368,4,19996],[369,4,19996]]

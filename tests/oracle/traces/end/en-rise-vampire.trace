@@ -24,7 +24,7 @@
 # debug_flags: mongen=on hunger=off
 # seed: 601857194
 # now: 1797163200
-# xlog-1: version=5.0.0	points=0	deathdnum=0	deathlev=1	maxlvl=1	hp=0	maxhp=16	deaths=1	deathdate=20261213	birthdate=20261213	uid=0	role=Val	race=Hum	gender=Fem	align=Neu	name=wizard	death=killed by a vampire	conduct=0x2fff	turns=35	achieve=0x0	achieveX=	conductX=foodless,vegan,vegetarian,atheist,weaponless,pacifist,illiterate,polyless,polyselfless,wishless,artiwishless,genocideless,petless,unrerolled	realtime=0	starttime=1797163200	endtime=1797163200	gender0=Fem	align0=Neu	flags=0x4	gold=0	wish_cnt=0	arti_wish_cnt=0	bones=0	rerolls=0
+# xlog-1: version=5.0.1	points=0	deathdnum=0	deathlev=1	maxlvl=1	hp=0	maxhp=16	deaths=1	deathdate=20261213	birthdate=20261213	uid=0	role=Val	race=Hum	gender=Fem	align=Neu	name=wizard	death=killed by a vampire	conduct=0x2fff	turns=35	achieve=0x0	achieveX=	conductX=foodless,vegan,vegetarian,atheist,weaponless,pacifist,illiterate,polyless,polyselfless,wishless,artiwishless,genocideless,petless,unrerolled	realtime=0	starttime=1797163200	endtime=1797163200	gender0=Fem	align0=Neu	flags=0x4	gold=0	wish_cnt=0	arti_wish_cnt=0	bones=0	rerolls=0
 # script-hash: 13b337c1f25a6837
 level begin dnum=0 dlevel=1 depth=1 ledger=1 cols=80 rows=21 nroom=0 flags={"noteleport":0,"hardfloor":0,"nommap":0,"shortsighted":0,"has_temple":0,"has_shop":0,"has_vault":0,"has_zoo":0,"has_court":0,"has_morgue":0,"has_beehive":0,"has_barracks":0,"has_swamp":0,"has_town":0,"sokoban_rules":0,"is_maze_lev":0,"is_cavernous_lev":0,"arboreal":0,"rndmongen":0,"deathdrops":1,"graveyard":0,"noautosearch":0,"fumaroles":0,"stormy":0,"temperature":0,"nfountains":0,"nsinks":0,"debug_mongen":0} special={"rogue":0,"water":0,"air":0,"fire":0,"earth":0,"astral":0,"stronghold":0,"knox":0,"medusa":0,"oracle":0,"valley":0,"sanctum":0,"wiz1":0,"bigroom":0,"juiblex":0,"mineend":0,"sokoban":0,"endgame":0,"hell":0,"quest":0,"mines":0,"wtower":0,"vtower":0,"invocation":0}
 level looks 146:147 147:149 149:146 159:161 161:159 166:167 167:168 168:171 169:172 170:169 171:166 172:170 173:184 174:195 175:193 176:180 177:185 179:182 180:176 182:173 183:192 184:188 185:174 186:196 187:200 188:198 190:183 192:197 193:179 194:175 195:190 196:177 197:187 198:186 199:194 200:199 201:211 202:205 204:206 205:209 206:210 207:201 209:207 210:204 211:202 297:318 298:300 299:321 300:316 302:312 304:320 305:313 306:308 307:310 308:304 309:319 310:311 311:306 312:317 313:302 314:298 315:314 316:315 317:305 318:307 319:309 320:297 321:299 323:325 324:346 325:332 326:357 327:350 328:338 329:356 330:324 331:353 332:333 333:360 334:337 335:334 336:347 337:363 338:335 339:329 340:348 341:343 342:361 343:326 344:342 345:339 346:340 347:349 348:352 349:336 350:344 351:331 352:354 353:345 354:330 355:351 356:341 357:328 358:362 360:355 361:323 362:327 363:358 366:384 367:378 368:400 369:366 370:389 371:373 372:394 373:372 374:375 375:370 376:406 377:391 378:398 379:369 380:401 381:385 382:371 383:376 384:388 385:381 386:383 387:396 388:405 389:367 390:379 391:399 392:393 393:404 394:377 396:397 397:374 398:402 399:368 400:403 401:387 402:386 403:392 404:380 405:382 406:390 410:425 411:421 413:431 414:432 415:416 416:420 417:419 418:411 419:427 420:435 421:417 423:410 424:426 425:418 426:436 427:433 428:414 429:424 430:428 431:429 432:413 433:434 434:437 435:415 436:423 437:430 446:443 448:443 457:443 479:480 480:479
@@ -63,325 +63,325 @@ msg Are you waiting to get hit?  Use 'm' prefix to force a no-op (to rest).
 cmd key m
 cmd key s
 rng rn2(3)=2 @create_gas_cloud region.c:1303
-rng rn2(4)=0 @decide_to_shapeshift mon.c:4912
+rng rn2(4)=0 @decide_to_shapeshift mon.c:4922
 rng rn2(12)=3 @mcalcmove mon.c:1164
-rng rn2(70)=49 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=83 @regen_hp allmain.c:662
-rng rn2(73)=18 @moveloop_core allmain.c:360
+rng rn2(70)=49 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=83 @regen_hp allmain.c:684
+rng rn2(73)=18 @moveloop_core allmain.c:376
 sq 9 4 region={"gas":0,"glyph":4024,"ttl":10}
 level regions n=1 list=[{"box":[9,4,9,4],"rects":[[9,4,9,4]],"attach_2_u":0,"attach_2_m":0,"ttl":10,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[49]}]
 hero moves=2 track={"cnt":1,"pnt":1,"sq":[[10,5]]}
 cmd key m
 cmd key s
-rng rn2(4)=0 @decide_to_shapeshift mon.c:4912
+rng rn2(4)=0 @decide_to_shapeshift mon.c:4922
 rng rn2(12)=10 @mcalcmove mon.c:1164
-rng rn2(70)=3 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=21 @regen_hp allmain.c:662
-rng rn2(73)=31 @moveloop_core allmain.c:360
+rng rn2(70)=3 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=21 @regen_hp allmain.c:684
+rng rn2(73)=31 @moveloop_core allmain.c:376
 sq 9 4 region={"gas":0,"glyph":4024,"ttl":14}
 level regions n=1 list=[{"box":[9,4,9,4],"rects":[[9,4,9,4]],"attach_2_u":0,"attach_2_m":0,"ttl":14,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[49]}]
 hero moves=3 track={"cnt":2,"pnt":2,"sq":[[10,5],[10,5]]}
 cmd key m
 cmd key s
-rng rn2(4)=2 @decide_to_shapeshift mon.c:4912
+rng rn2(4)=2 @decide_to_shapeshift mon.c:4922
 rng rn2(12)=9 @mcalcmove mon.c:1164
-rng rn2(70)=43 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=46 @regen_hp allmain.c:662
-rng rn2(73)=45 @moveloop_core allmain.c:360
+rng rn2(70)=43 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=46 @regen_hp allmain.c:684
+rng rn2(73)=45 @moveloop_core allmain.c:376
 sq 9 4 region={"gas":0,"glyph":4024,"ttl":18}
 level regions n=1 list=[{"box":[9,4,9,4],"rects":[[9,4,9,4]],"attach_2_u":0,"attach_2_m":0,"ttl":18,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[49]}]
 hero moves=4 track={"cnt":3,"pnt":3,"sq":[[10,5],[10,5],[10,5]]}
 cmd key m
 cmd key s
-rng rn2(4)=2 @decide_to_shapeshift mon.c:4912
+rng rn2(4)=2 @decide_to_shapeshift mon.c:4922
 rng rn2(12)=9 @mcalcmove mon.c:1164
-rng rn2(70)=10 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=74 @regen_hp allmain.c:662
-rng rn2(73)=31 @moveloop_core allmain.c:360
+rng rn2(70)=10 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=74 @regen_hp allmain.c:684
+rng rn2(73)=31 @moveloop_core allmain.c:376
 sq 9 4 region={"gas":0,"glyph":4024,"ttl":22}
 level regions n=1 list=[{"box":[9,4,9,4],"rects":[[9,4,9,4]],"attach_2_u":0,"attach_2_m":0,"ttl":22,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[49]}]
 hero moves=5 track={"cnt":4,"pnt":4,"sq":[[10,5],[10,5],[10,5],[10,5]]}
 cmd key m
 cmd key s
-rng rn2(4)=2 @decide_to_shapeshift mon.c:4912
+rng rn2(4)=2 @decide_to_shapeshift mon.c:4922
 rng rn2(12)=5 @mcalcmove mon.c:1164
-rng rn2(70)=15 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=90 @regen_hp allmain.c:662
-rng rn2(73)=52 @moveloop_core allmain.c:360
+rng rn2(70)=15 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=90 @regen_hp allmain.c:684
+rng rn2(73)=52 @moveloop_core allmain.c:376
 sq 9 4 region={"gas":0,"glyph":4024,"ttl":21}
 level regions n=1 list=[{"box":[9,4,9,4],"rects":[[9,4,9,4]],"attach_2_u":0,"attach_2_m":0,"ttl":21,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[49]}]
 hero moves=6 track={"cnt":5,"pnt":5,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5]]}
 cmd key m
 cmd key s
-rng rn2(4)=2 @decide_to_shapeshift mon.c:4912
+rng rn2(4)=2 @decide_to_shapeshift mon.c:4922
 rng rn2(12)=5 @mcalcmove mon.c:1164
-rng rn2(70)=30 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=89 @regen_hp allmain.c:662
-rng rn2(73)=50 @moveloop_core allmain.c:360
+rng rn2(70)=30 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=89 @regen_hp allmain.c:684
+rng rn2(73)=50 @moveloop_core allmain.c:376
 sq 9 4 region={"gas":0,"glyph":4024,"ttl":20}
 level regions n=1 list=[{"box":[9,4,9,4],"rects":[[9,4,9,4]],"attach_2_u":0,"attach_2_m":0,"ttl":20,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[49]}]
 hero moves=7 track={"cnt":6,"pnt":6,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
 cmd key m
 cmd key s
-rng rn2(4)=0 @decide_to_shapeshift mon.c:4912
+rng rn2(4)=0 @decide_to_shapeshift mon.c:4922
 rng rn2(12)=3 @mcalcmove mon.c:1164
-rng rn2(70)=57 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=18 @regen_hp allmain.c:662
-rng rn2(73)=53 @moveloop_core allmain.c:360
+rng rn2(70)=57 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=18 @regen_hp allmain.c:684
+rng rn2(73)=53 @moveloop_core allmain.c:376
 sq 9 4 region={"gas":0,"glyph":4024,"ttl":24}
 level regions n=1 list=[{"box":[9,4,9,4],"rects":[[9,4,9,4]],"attach_2_u":0,"attach_2_m":0,"ttl":24,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[49]}]
 hero moves=8 track={"cnt":7,"pnt":7,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
 cmd key m
 cmd key s
-rng rn2(4)=0 @decide_to_shapeshift mon.c:4912
+rng rn2(4)=0 @decide_to_shapeshift mon.c:4922
 rng rn2(12)=2 @mcalcmove mon.c:1164
-rng rn2(70)=51 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=14 @regen_hp allmain.c:662
-rng rn2(73)=12 @moveloop_core allmain.c:360
+rng rn2(70)=51 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=14 @regen_hp allmain.c:684
+rng rn2(73)=12 @moveloop_core allmain.c:376
 sq 9 4 region={"gas":0,"glyph":4024,"ttl":23}
 level regions n=1 list=[{"box":[9,4,9,4],"rects":[[9,4,9,4]],"attach_2_u":0,"attach_2_m":0,"ttl":23,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[49]}]
 hero hp=2 moves=9 track={"cnt":8,"pnt":8,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
 cmd key m
 cmd key s
-rng rn2(4)=3 @decide_to_shapeshift mon.c:4912
+rng rn2(4)=3 @decide_to_shapeshift mon.c:4922
 rng rn2(12)=9 @mcalcmove mon.c:1164
-rng rn2(70)=63 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=8 @regen_hp allmain.c:662
+rng rn2(70)=63 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=8 @regen_hp allmain.c:684
 rng rn2(19)=10 @exercise attrib.c:509
-rng rn2(73)=67 @moveloop_core allmain.c:360
+rng rn2(73)=67 @moveloop_core allmain.c:376
 sq 9 4 region={"gas":0,"glyph":4024,"ttl":22}
 level regions n=1 list=[{"box":[9,4,9,4],"rects":[[9,4,9,4]],"attach_2_u":0,"attach_2_m":0,"ttl":22,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[49]}]
 hero hp=3 moves=10 track={"cnt":9,"pnt":9,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
 cmd key m
 cmd key s
-rng rn2(4)=3 @decide_to_shapeshift mon.c:4912
+rng rn2(4)=3 @decide_to_shapeshift mon.c:4922
 rng rn2(12)=7 @mcalcmove mon.c:1164
-rng rn2(70)=49 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=74 @regen_hp allmain.c:662
-rng rn2(73)=71 @moveloop_core allmain.c:360
+rng rn2(70)=49 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=74 @regen_hp allmain.c:684
+rng rn2(73)=71 @moveloop_core allmain.c:376
 sq 9 4 region={"gas":0,"glyph":4024,"ttl":21}
 level regions n=1 list=[{"box":[9,4,9,4],"rects":[[9,4,9,4]],"attach_2_u":0,"attach_2_m":0,"ttl":21,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[49]}]
 hero moves=11 track={"cnt":10,"pnt":10,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
 cmd key m
 cmd key s
-rng rn2(4)=3 @decide_to_shapeshift mon.c:4912
+rng rn2(4)=3 @decide_to_shapeshift mon.c:4922
 rng rn2(12)=1 @mcalcmove mon.c:1164
-rng rn2(70)=20 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=24 @regen_hp allmain.c:662
-rng rn2(73)=66 @moveloop_core allmain.c:360
+rng rn2(70)=20 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=24 @regen_hp allmain.c:684
+rng rn2(73)=66 @moveloop_core allmain.c:376
 sq 9 4 region={"gas":0,"glyph":4024,"ttl":20}
 level regions n=1 list=[{"box":[9,4,9,4],"rects":[[9,4,9,4]],"attach_2_u":0,"attach_2_m":0,"ttl":20,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[49]}]
 hero moves=12 track={"cnt":11,"pnt":11,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
 cmd key m
 cmd key s
-rng rn2(4)=3 @decide_to_shapeshift mon.c:4912
+rng rn2(4)=3 @decide_to_shapeshift mon.c:4922
 rng rn2(12)=9 @mcalcmove mon.c:1164
-rng rn2(70)=43 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=91 @regen_hp allmain.c:662
-rng rn2(73)=13 @moveloop_core allmain.c:360
-rng rn2(31)=27 @moveloop_core allmain.c:415
+rng rn2(70)=43 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=91 @regen_hp allmain.c:684
+rng rn2(73)=13 @moveloop_core allmain.c:376
+rng rn2(31)=27 @moveloop_core allmain.c:431
 sq 9 4 region={"gas":0,"glyph":4024,"ttl":24}
 level regions n=1 list=[{"box":[9,4,9,4],"rects":[[9,4,9,4]],"attach_2_u":0,"attach_2_m":0,"ttl":24,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[49]}]
 hero moves=13 track={"cnt":12,"pnt":12,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
 cmd key m
 cmd key s
-rng rn2(4)=0 @decide_to_shapeshift mon.c:4912
+rng rn2(4)=0 @decide_to_shapeshift mon.c:4922
 rng rn2(12)=1 @mcalcmove mon.c:1164
-rng rn2(70)=65 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=28 @regen_hp allmain.c:662
-rng rn2(73)=45 @moveloop_core allmain.c:360
+rng rn2(70)=65 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=28 @regen_hp allmain.c:684
+rng rn2(73)=45 @moveloop_core allmain.c:376
 sq 9 4 region={"gas":0,"glyph":4024,"ttl":23}
 level regions n=1 list=[{"box":[9,4,9,4],"rects":[[9,4,9,4]],"attach_2_u":0,"attach_2_m":0,"ttl":23,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[49]}]
 hero moves=14 track={"cnt":13,"pnt":13,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
 cmd key m
 cmd key s
-rng rn2(4)=0 @decide_to_shapeshift mon.c:4912
+rng rn2(4)=0 @decide_to_shapeshift mon.c:4922
 rng rn2(12)=3 @mcalcmove mon.c:1164
-rng rn2(70)=0 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=29 @regen_hp allmain.c:662
-rng rn2(73)=63 @moveloop_core allmain.c:360
+rng rn2(70)=0 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=29 @regen_hp allmain.c:684
+rng rn2(73)=63 @moveloop_core allmain.c:376
 sq 9 4 region={"gas":0,"glyph":4024,"ttl":22}
 level regions n=1 list=[{"box":[9,4,9,4],"rects":[[9,4,9,4]],"attach_2_u":0,"attach_2_m":0,"ttl":22,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[49]}]
 hero moves=15 track={"cnt":14,"pnt":14,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
 cmd key m
 cmd key s
-rng rn2(4)=2 @decide_to_shapeshift mon.c:4912
+rng rn2(4)=2 @decide_to_shapeshift mon.c:4922
 rng rn2(12)=3 @mcalcmove mon.c:1164
-rng rn2(70)=20 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=74 @regen_hp allmain.c:662
-rng rn2(73)=53 @moveloop_core allmain.c:360
+rng rn2(70)=20 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=74 @regen_hp allmain.c:684
+rng rn2(73)=53 @moveloop_core allmain.c:376
 sq 9 4 region={"gas":0,"glyph":4024,"ttl":21}
 level regions n=1 list=[{"box":[9,4,9,4],"rects":[[9,4,9,4]],"attach_2_u":0,"attach_2_m":0,"ttl":21,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[49]}]
 hero moves=16 track={"cnt":15,"pnt":15,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
 cmd key m
 cmd key s
-rng rn2(4)=1 @decide_to_shapeshift mon.c:4912
+rng rn2(4)=1 @decide_to_shapeshift mon.c:4922
 rng rn2(12)=9 @mcalcmove mon.c:1164
-rng rn2(70)=60 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=97 @regen_hp allmain.c:662
-rng rn2(73)=6 @moveloop_core allmain.c:360
+rng rn2(70)=60 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=97 @regen_hp allmain.c:684
+rng rn2(73)=6 @moveloop_core allmain.c:376
 sq 9 4 region={"gas":0,"glyph":4024,"ttl":20}
 level regions n=1 list=[{"box":[9,4,9,4],"rects":[[9,4,9,4]],"attach_2_u":0,"attach_2_m":0,"ttl":20,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[49]}]
 hero moves=17 track={"cnt":16,"pnt":16,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
 cmd key m
 cmd key s
-rng rn2(4)=1 @decide_to_shapeshift mon.c:4912
+rng rn2(4)=1 @decide_to_shapeshift mon.c:4922
 rng rn2(12)=7 @mcalcmove mon.c:1164
-rng rn2(70)=52 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=42 @regen_hp allmain.c:662
-rng rn2(73)=16 @moveloop_core allmain.c:360
+rng rn2(70)=52 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=42 @regen_hp allmain.c:684
+rng rn2(73)=16 @moveloop_core allmain.c:376
 sq 9 4 region={"gas":0,"glyph":4024,"ttl":24}
 level regions n=1 list=[{"box":[9,4,9,4],"rects":[[9,4,9,4]],"attach_2_u":0,"attach_2_m":0,"ttl":24,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[49]}]
 hero moves=18 track={"cnt":17,"pnt":17,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
 cmd key m
 cmd key s
-rng rn2(4)=3 @decide_to_shapeshift mon.c:4912
+rng rn2(4)=3 @decide_to_shapeshift mon.c:4922
 rng rn2(12)=6 @mcalcmove mon.c:1164
-rng rn2(70)=51 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=86 @regen_hp allmain.c:662
-rng rn2(73)=7 @moveloop_core allmain.c:360
+rng rn2(70)=51 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=86 @regen_hp allmain.c:684
+rng rn2(73)=7 @moveloop_core allmain.c:376
 sq 9 4 region={"gas":0,"glyph":4024,"ttl":23}
 level regions n=1 list=[{"box":[9,4,9,4],"rects":[[9,4,9,4]],"attach_2_u":0,"attach_2_m":0,"ttl":23,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[49]}]
 hero moves=19 track={"cnt":18,"pnt":18,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
 cmd key m
 cmd key s
-rng rn2(4)=2 @decide_to_shapeshift mon.c:4912
+rng rn2(4)=2 @decide_to_shapeshift mon.c:4922
 rng rn2(12)=5 @mcalcmove mon.c:1164
-rng rn2(70)=20 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=88 @regen_hp allmain.c:662
+rng rn2(70)=20 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=88 @regen_hp allmain.c:684
 rng rn2(19)=1 @exercise attrib.c:509
-rng rn2(73)=55 @moveloop_core allmain.c:360
+rng rn2(73)=55 @moveloop_core allmain.c:376
 sq 9 4 region={"gas":0,"glyph":4024,"ttl":22}
 level regions n=1 list=[{"box":[9,4,9,4],"rects":[[9,4,9,4]],"attach_2_u":0,"attach_2_m":0,"ttl":22,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[49]}]
 hero moves=20 track={"cnt":19,"pnt":19,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
 cmd key m
 cmd key s
-rng rn2(4)=3 @decide_to_shapeshift mon.c:4912
+rng rn2(4)=3 @decide_to_shapeshift mon.c:4922
 rng rn2(12)=6 @mcalcmove mon.c:1164
-rng rn2(70)=24 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=82 @regen_hp allmain.c:662
-rng rn2(73)=6 @moveloop_core allmain.c:360
+rng rn2(70)=24 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=82 @regen_hp allmain.c:684
+rng rn2(73)=6 @moveloop_core allmain.c:376
 sq 9 4 region={"gas":0,"glyph":4024,"ttl":21}
 level regions n=1 list=[{"box":[9,4,9,4],"rects":[[9,4,9,4]],"attach_2_u":0,"attach_2_m":0,"ttl":21,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[49]}]
 hero moves=21 track={"cnt":20,"pnt":20,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
 cmd key m
 cmd key s
-rng rn2(4)=3 @decide_to_shapeshift mon.c:4912
+rng rn2(4)=3 @decide_to_shapeshift mon.c:4922
 rng rn2(12)=4 @mcalcmove mon.c:1164
-rng rn2(70)=49 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=75 @regen_hp allmain.c:662
-rng rn2(73)=5 @moveloop_core allmain.c:360
+rng rn2(70)=49 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=75 @regen_hp allmain.c:684
+rng rn2(73)=5 @moveloop_core allmain.c:376
 sq 9 4 region={"gas":0,"glyph":4024,"ttl":20}
 level regions n=1 list=[{"box":[9,4,9,4],"rects":[[9,4,9,4]],"attach_2_u":0,"attach_2_m":0,"ttl":20,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[49]}]
 hero moves=22 track={"cnt":21,"pnt":21,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
 cmd key m
 cmd key s
-rng rn2(4)=0 @decide_to_shapeshift mon.c:4912
+rng rn2(4)=0 @decide_to_shapeshift mon.c:4922
 rng rn2(12)=6 @mcalcmove mon.c:1164
-rng rn2(70)=34 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=80 @regen_hp allmain.c:662
-rng rn2(73)=51 @moveloop_core allmain.c:360
+rng rn2(70)=34 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=80 @regen_hp allmain.c:684
+rng rn2(73)=51 @moveloop_core allmain.c:376
 sq 9 4 region={"gas":0,"glyph":4024,"ttl":24}
 level regions n=1 list=[{"box":[9,4,9,4],"rects":[[9,4,9,4]],"attach_2_u":0,"attach_2_m":0,"ttl":24,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[49]}]
 hero moves=23 track={"cnt":22,"pnt":22,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
 cmd key m
 cmd key s
-rng rn2(4)=2 @decide_to_shapeshift mon.c:4912
+rng rn2(4)=2 @decide_to_shapeshift mon.c:4922
 rng rn2(12)=2 @mcalcmove mon.c:1164
-rng rn2(70)=9 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=48 @regen_hp allmain.c:662
-rng rn2(73)=13 @moveloop_core allmain.c:360
+rng rn2(70)=9 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=48 @regen_hp allmain.c:684
+rng rn2(73)=13 @moveloop_core allmain.c:376
 sq 9 4 region={"gas":0,"glyph":4024,"ttl":23}
 level regions n=1 list=[{"box":[9,4,9,4],"rects":[[9,4,9,4]],"attach_2_u":0,"attach_2_m":0,"ttl":23,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[49]}]
 hero moves=24 track={"cnt":23,"pnt":23,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
 cmd key m
 cmd key s
-rng rn2(4)=1 @decide_to_shapeshift mon.c:4912
+rng rn2(4)=1 @decide_to_shapeshift mon.c:4922
 rng rn2(12)=11 @mcalcmove mon.c:1164
-rng rn2(70)=28 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=7 @regen_hp allmain.c:662
-rng rn2(73)=0 @moveloop_core allmain.c:360
-rng rnd(3)=3 @moveloop_core allmain.c:361
+rng rn2(70)=28 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=7 @regen_hp allmain.c:684
+rng rn2(73)=0 @moveloop_core allmain.c:376
+rng rnd(3)=3 @moveloop_core allmain.c:377
 sq 9 4 region={"gas":0,"glyph":4024,"ttl":22}
 level regions n=1 list=[{"box":[9,4,9,4],"rects":[[9,4,9,4]],"attach_2_u":0,"attach_2_m":0,"ttl":22,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[49]}]
 hero hp=4 moves=25 track={"cnt":24,"pnt":24,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
 cmd key m
 cmd key s
-rng rn2(4)=1 @decide_to_shapeshift mon.c:4912
+rng rn2(4)=1 @decide_to_shapeshift mon.c:4922
 rng rn2(12)=9 @mcalcmove mon.c:1164
-rng rn2(70)=59 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=10 @regen_hp allmain.c:662
-rng rn2(73)=56 @moveloop_core allmain.c:360
+rng rn2(70)=59 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=10 @regen_hp allmain.c:684
+rng rn2(73)=56 @moveloop_core allmain.c:376
 sq 9 4 region={"gas":0,"glyph":4024,"ttl":21}
 level regions n=1 list=[{"box":[9,4,9,4],"rects":[[9,4,9,4]],"attach_2_u":0,"attach_2_m":0,"ttl":21,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[49]}]
 hero hp=5 moves=26 track={"cnt":25,"pnt":25,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
 cmd key m
 cmd key s
-rng rn2(4)=2 @decide_to_shapeshift mon.c:4912
+rng rn2(4)=2 @decide_to_shapeshift mon.c:4922
 rng rn2(12)=11 @mcalcmove mon.c:1164
-rng rn2(70)=30 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=60 @regen_hp allmain.c:662
-rng rn2(73)=35 @moveloop_core allmain.c:360
+rng rn2(70)=30 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=60 @regen_hp allmain.c:684
+rng rn2(73)=35 @moveloop_core allmain.c:376
 sq 9 4 region={"gas":0,"glyph":4024,"ttl":20}
 level regions n=1 list=[{"box":[9,4,9,4],"rects":[[9,4,9,4]],"attach_2_u":0,"attach_2_m":0,"ttl":20,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[49]}]
 hero moves=27 track={"cnt":26,"pnt":26,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
 cmd key m
 cmd key s
-rng rn2(4)=0 @decide_to_shapeshift mon.c:4912
+rng rn2(4)=0 @decide_to_shapeshift mon.c:4922
 rng rn2(12)=10 @mcalcmove mon.c:1164
-rng rn2(70)=17 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=29 @regen_hp allmain.c:662
-rng rn2(73)=24 @moveloop_core allmain.c:360
+rng rn2(70)=17 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=29 @regen_hp allmain.c:684
+rng rn2(73)=24 @moveloop_core allmain.c:376
 sq 9 4 region={"gas":0,"glyph":4024,"ttl":24}
 level regions n=1 list=[{"box":[9,4,9,4],"rects":[[9,4,9,4]],"attach_2_u":0,"attach_2_m":0,"ttl":24,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[49]}]
 hero moves=28 track={"cnt":27,"pnt":27,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
 cmd key m
 cmd key s
-rng rn2(4)=0 @decide_to_shapeshift mon.c:4912
+rng rn2(4)=0 @decide_to_shapeshift mon.c:4922
 rng rn2(12)=8 @mcalcmove mon.c:1164
-rng rn2(70)=13 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=63 @regen_hp allmain.c:662
-rng rn2(73)=53 @moveloop_core allmain.c:360
+rng rn2(70)=13 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=63 @regen_hp allmain.c:684
+rng rn2(73)=53 @moveloop_core allmain.c:376
 sq 9 4 region={"gas":0,"glyph":4024,"ttl":23}
 level regions n=1 list=[{"box":[9,4,9,4],"rects":[[9,4,9,4]],"attach_2_u":0,"attach_2_m":0,"ttl":23,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[49]}]
 hero moves=29 track={"cnt":28,"pnt":28,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
 cmd key m
 cmd key s
-rng rn2(4)=2 @decide_to_shapeshift mon.c:4912
+rng rn2(4)=2 @decide_to_shapeshift mon.c:4922
 rng rn2(12)=6 @mcalcmove mon.c:1164
-rng rn2(70)=27 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=79 @regen_hp allmain.c:662
+rng rn2(70)=27 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=79 @regen_hp allmain.c:684
 rng rn2(19)=8 @exercise attrib.c:509
-rng rn2(73)=12 @moveloop_core allmain.c:360
+rng rn2(73)=12 @moveloop_core allmain.c:376
 sq 9 4 region={"gas":0,"glyph":4024,"ttl":22}
 level regions n=1 list=[{"box":[9,4,9,4],"rects":[[9,4,9,4]],"attach_2_u":0,"attach_2_m":0,"ttl":22,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[49]}]
 hero moves=30 track={"cnt":29,"pnt":29,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
 cmd key m
 cmd key s
-rng rn2(4)=2 @decide_to_shapeshift mon.c:4912
+rng rn2(4)=2 @decide_to_shapeshift mon.c:4922
 rng rn2(12)=0 @mcalcmove mon.c:1164
-rng rn2(70)=16 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=84 @regen_hp allmain.c:662
-rng rn2(73)=1 @moveloop_core allmain.c:360
+rng rn2(70)=16 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=84 @regen_hp allmain.c:684
+rng rn2(73)=1 @moveloop_core allmain.c:376
 sq 9 4 region={"gas":0,"glyph":4024,"ttl":21}
 level regions n=1 list=[{"box":[9,4,9,4],"rects":[[9,4,9,4]],"attach_2_u":0,"attach_2_m":0,"ttl":21,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[49]}]
 mon 49 movement=12
 hero moves=31 track={"cnt":30,"pnt":30,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
 cmd key m
 cmd key s
-rng rn2(5)=3 @distfleeck monmove.c:538
+rng rn2(5)=3 @distfleeck monmove.c:539
 rng rnd(20)=8 @mattacku mhitu.c:852
 rng d(1,6)=3 @gulpmu mhitu.c:1296
 msg The fog cloud engulfs you!
-rng rnd(7)=4 @gulpmu mhitu.c:1396
+rng rnd(7)=4 @gulpmu mhitu.c:1398
 msg You are laden with moisture and can barely breathe!
-rng rn2(4)=0 @decide_to_shapeshift mon.c:4912
-rng rn2(4)=0 @pickvampshape mon.c:4980
-rng rn2(4)=1 @pickvampshape mon.c:4988
+rng rn2(4)=0 @decide_to_shapeshift mon.c:4922
+rng rn2(4)=0 @pickvampshape mon.c:4990
+rng rn2(4)=1 @pickvampshape mon.c:4998
 rng rn2(12)=5 @mcalcmove mon.c:1164
-rng rn2(70)=32 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=34 @regen_hp allmain.c:662
-rng rn2(73)=20 @moveloop_core allmain.c:360
+rng rn2(70)=32 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=34 @regen_hp allmain.c:684
+rng rn2(73)=20 @moveloop_core allmain.c:376
 sq 9 4 region={"gas":0,"glyph":4024,"ttl":20}
 level regions n=1 list=[{"box":[9,4,9,4],"rects":[[9,4,9,4]],"attach_2_u":0,"attach_2_m":0,"ttl":20,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[49]}]
 mon 49 x=10 y=5 movement=0
@@ -391,11 +391,11 @@ cmd key s
 msg What are you looking for?  The exit?
 rng rn2(3)=0 @create_gas_cloud region.c:1303
 msg You are enveloped in a cloud of steam!
-rng rn2(4)=1 @decide_to_shapeshift mon.c:4912
+rng rn2(4)=1 @decide_to_shapeshift mon.c:4922
 rng rn2(12)=4 @mcalcmove mon.c:1164
-rng rn2(70)=27 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=55 @regen_hp allmain.c:662
-rng rn2(73)=36 @moveloop_core allmain.c:360
+rng rn2(70)=27 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=55 @regen_hp allmain.c:684
+rng rn2(73)=36 @moveloop_core allmain.c:376
 sq 9 4 region={"gas":0,"glyph":4024,"ttl":24}
 sq 10 5 region={"gas":0,"glyph":4024,"ttl":8}
 level regions n=2 list=[{"box":[9,4,9,4],"rects":[[9,4,9,4]],"attach_2_u":0,"attach_2_m":0,"ttl":24,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[49]},{"box":[10,5,10,5],"rects":[[10,5,10,5]],"attach_2_u":0,"attach_2_m":0,"ttl":8,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":3,"visible":1,"glyph":4024,"arg":0,"monsters":[49]}]
@@ -403,21 +403,21 @@ hero moves=33 track={"cnt":32,"pnt":32,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],
 cmd key m
 cmd key s
 msg What are you looking for?  The exit?
-rng rn2(4)=1 @decide_to_shapeshift mon.c:4912
+rng rn2(4)=1 @decide_to_shapeshift mon.c:4922
 rng rn2(12)=2 @mcalcmove mon.c:1164
-rng rn2(70)=5 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=51 @regen_hp allmain.c:662
-rng rn2(73)=18 @moveloop_core allmain.c:360
+rng rn2(70)=5 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=51 @regen_hp allmain.c:684
+rng rn2(73)=18 @moveloop_core allmain.c:376
 sq 9 4 region={"gas":0,"glyph":4024,"ttl":23}
 sq 10 5 region={"gas":0,"glyph":4024,"ttl":12}
 level regions n=2 list=[{"box":[9,4,9,4],"rects":[[9,4,9,4]],"attach_2_u":0,"attach_2_m":0,"ttl":23,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[49]},{"box":[10,5,10,5],"rects":[[10,5,10,5]],"attach_2_u":0,"attach_2_m":0,"ttl":12,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":3,"visible":1,"glyph":4024,"arg":0,"monsters":[49]}]
 hero moves=34 track={"cnt":33,"pnt":33,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
 cmd key m
 cmd key s
-rng rn2(4)=0 @decide_to_shapeshift mon.c:4912
-rng rn2(4)=2 @pickvampshape mon.c:4980
-rng rn2(4)=0 @pickvampshape mon.c:4988
-rng rn2(10)=8 @mgender_from_permonst mon.c:5282
+rng rn2(4)=0 @decide_to_shapeshift mon.c:4922
+rng rn2(4)=2 @pickvampshape mon.c:4990
+rng rn2(4)=0 @pickvampshape mon.c:4998
+rng rn2(10)=8 @mgender_from_permonst mon.c:5292
 rng d(9,8)=46 @newmonhp makemon.c:1042
 msg You emerge from the fog cloud which was a shapeshifted the vampire!
 rng rn2(8)=6 @collect_coords teleport.c:700
@@ -466,9 +466,9 @@ rng rn2(4)=2 @collect_coords teleport.c:700
 rng rn2(3)=1 @collect_coords teleport.c:700
 rng rn2(2)=0 @collect_coords teleport.c:700
 rng rn2(12)=3 @mcalcmove mon.c:1164
-rng rn2(70)=26 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=82 @regen_hp allmain.c:662
-rng rn2(73)=71 @moveloop_core allmain.c:360
+rng rn2(70)=26 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=82 @regen_hp allmain.c:684
+rng rn2(73)=71 @moveloop_core allmain.c:376
 sq 9 4 region={"gas":0,"glyph":4024,"ttl":22}
 sq 10 5 region={"gas":0,"glyph":4024,"ttl":11}
 level regions n=2 list=[{"box":[9,4,9,4],"rects":[[9,4,9,4]],"attach_2_u":0,"attach_2_m":0,"ttl":22,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[]},{"box":[10,5,10,5],"rects":[[10,5,10,5]],"attach_2_u":0,"attach_2_m":0,"ttl":11,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":3,"visible":1,"glyph":4024,"arg":0,"monsters":[]}]
@@ -476,14 +476,14 @@ mon 49 mnum=226 species=226 y=6 mhp=1 mhpmax=46 m_lev=9 movement=12
 hero moves=35 uswallow=0 ustuck=0 uswldtim=0 track={"cnt":34,"pnt":34,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
 cmd key m
 cmd key s
-rng rn2(5)=1 @distfleeck monmove.c:538
+rng rn2(5)=1 @distfleeck monmove.c:539
 rng rnd(20)=13 @mattacku mhitu.c:810
 rng d(1,6)=4 @hitmu mhitu.c:1191
 msg The vampire hits!
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=0 @mhitm_knockback uhitm.c:5269
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=0 @mhitm_knockback uhitm.c:5286
 msg You die...
-rng rn2(1)=0 @can_make_bones bones.c:377
+rng rn2(1)=0 @can_make_bones bones.c:381
 ask Do you want to see your attributes?
 cmd yn y
 win Wizard the Valkyrie's attributes:
@@ -540,7 +540,7 @@ win  You never had a pet.
 win  You never genocided any monsters.
 win  You never polymorphed an object.
 win  You never changed form.
-win  You used no wishes.
+win  You attempted no wishes.
 ask Do you want to see the dungeon overview?
 cmd yn y
 msg Your body rises from the dead as a vampire...

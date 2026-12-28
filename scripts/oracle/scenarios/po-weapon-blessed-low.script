@@ -1,7 +1,7 @@
 ; po-weapon-blessed-low: blessed on a plain sword
 @turns
 @magic
-@want @seffect_enchant_weapon read\.c:1670\b
+@want @seffect_enchant_weapon read\.c:1674\b
 @retry 3
 yn-default n
 setup

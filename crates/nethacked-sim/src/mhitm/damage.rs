@@ -13,6 +13,7 @@ use crate::mhitm_ad::MhitmData;
 use crate::mkobj::species::Mndx;
 use crate::mon_types::MAttk;
 use crate::monmove::aggress::zombie_form;
+use crate::mtravel::mon_offmap;
 use crate::world::{say, SimulationWorld};
 
 /// C `attk_protection(aatyp)`: the armour a monster needs to touch a
@@ -66,7 +67,7 @@ impl SimulationWorld {
         if self.mhitm_knockback(magr, mdef, mattk, &mut mhm.hitflags, wielding, events)
             && (mhm.hitflags.contains(MAttk::DEF_DIED)
                 || mhm.hitflags.contains(MAttk::HIT)
-                || self.arena.actors[mdef].mon.mstate != 0)
+                || mon_offmap(&self.arena.actors[mdef]))
         {
             return mhm.hitflags;
         }

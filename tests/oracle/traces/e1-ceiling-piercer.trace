@@ -75,33 +75,33 @@ hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=18 luck=0 uluck=0 mo
 cmd key #
 cmd ext monster
 msg You are now hiding on the ceiling.
-rng rn2(70)=40 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(70)=26 @moveloop_core allmain.c:360
-rng rn2(70)=0 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(70)=56 @moveloop_core allmain.c:360
-rng rn2(70)=10 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(70)=25 @moveloop_core allmain.c:360
-rng rn2(70)=41 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(70)=60 @moveloop_core allmain.c:360
-rng rn2(70)=39 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(70)=0 @moveloop_core allmain.c:360
-rng rnd(3)=2 @moveloop_core allmain.c:361
-rng rn2(70)=47 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(70)=54 @moveloop_core allmain.c:360
-rng rn2(70)=24 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(70)=40 @moveloop_core allmain.c:360
-rng rn2(70)=21 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(70)=32 @moveloop_core allmain.c:360
-rng rn2(70)=44 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(70)=15 @moveloop_core allmain.c:360
-rng rn2(70)=0 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(70)=35 @moveloop_core allmain.c:360
-rng rn2(70)=22 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(70)=1 @moveloop_core allmain.c:360
-rng rn2(70)=51 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(70)=42 @moveloop_core allmain.c:360
-rng rn2(70)=56 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(70)=52 @moveloop_core allmain.c:360
+rng rn2(70)=40 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(70)=26 @moveloop_core allmain.c:376
+rng rn2(70)=0 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(70)=56 @moveloop_core allmain.c:376
+rng rn2(70)=10 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(70)=25 @moveloop_core allmain.c:376
+rng rn2(70)=41 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(70)=60 @moveloop_core allmain.c:376
+rng rn2(70)=39 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(70)=0 @moveloop_core allmain.c:376
+rng rnd(3)=2 @moveloop_core allmain.c:377
+rng rn2(70)=47 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(70)=54 @moveloop_core allmain.c:376
+rng rn2(70)=24 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(70)=40 @moveloop_core allmain.c:376
+rng rn2(70)=21 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(70)=32 @moveloop_core allmain.c:376
+rng rn2(70)=44 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(70)=15 @moveloop_core allmain.c:376
+rng rn2(70)=0 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(70)=35 @moveloop_core allmain.c:376
+rng rn2(70)=22 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(70)=1 @moveloop_core allmain.c:376
+rng rn2(70)=51 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(70)=42 @moveloop_core allmain.c:376
+rng rn2(70)=56 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(70)=52 @moveloop_core allmain.c:376
 hero moves=14 umovement=12 uundetected=1 track={"cnt":13,"pnt":13,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
 cmd key ^X
 menu Wizard the Valkyrie's attributes:

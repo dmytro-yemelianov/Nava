@@ -298,16 +298,38 @@ def include_libs(text):
     return re.sub(r"^--@include (\w+)$", lib, text, flags=re.M)
 
 
+_LUA = {}  # (SCENARIOS, PLAY) -> ({name: text}, {name: (mtime_ns, size) as this process wrote it})
+
+
+def sync_lua():
+    """PLAY holds the scenarios' *.lua and no other. There are thousands, so a process writes each one once
+    and again only when its stat changed: rewriting all of them took most of a recording."""
+    if (SCENARIOS, PLAY) not in _LUA:
+        _LUA[SCENARIOS, PLAY] = ({p.name: include_libs(p.read_text()) for p in SCENARIOS.glob("*.lua")}, {})
+    want, done = _LUA[SCENARIOS, PLAY]
+
+    def stamp(p):
+        s = p.stat()
+        return s.st_mtime_ns, s.st_size
+    kept = set()
+    for old in PLAY.glob("*.lua"):
+        if old.name in done and stamp(old) == done[old.name]:
+            kept.add(old.name)
+        else:
+            old.unlink()
+    for name, text in want.items():
+        if name not in kept:
+            (PLAY / name).write_text(text)
+            done[name] = stamp(PLAY / name)
+
+
 def reset_playground(name, meta, bones=None):
     for pattern in ("*wizard.*", "?lock.*", "save/*", "bon*"):
         for p in PLAY.glob(pattern):
             p.unlink()
     for f in ("record", "logfile", "xlogfile", "livelog", "perm"):
         (PLAY / f).write_text("")
-    for old in PLAY.glob("*.lua"):
-        old.unlink()
-    for src in SCENARIOS.glob("*.lua"):
-        (PLAY / src.name).write_text(include_libs(src.read_text()))
+    sync_lua()
     shutil.copy(KIT / "probe.lua", PLAY / "probe.lua")
     if meta["record"]:  # O1 (M8c): the score list the game begins with
         text = (SCENARIOS / "records" / meta["record"]).read_text()
@@ -328,7 +350,11 @@ def merged_options(fixed, extra):
     given twice, so the kit's own value must not be there."""
     named = {option_name(o) for o in extra.split(",") if o.strip()}
     kept = [o for o in fixed.split(",") if option_name(o) not in named]
-    return ",".join(kept + ([extra] if extra.strip() else []))
+    out = kept + ([o for o in extra.split(",")] if extra.strip() else [])
+    # 5.0.1 reads `mention_decor` a second time, after the tutorial's question (allmain.c moveloop), from the
+    # environment string its first parse cut at the first comma: only the option that stands first survives
+    out.sort(key=lambda o: option_name(o) != "mention_decor")
+    return ",".join(out)
 
 
 def bones_files():

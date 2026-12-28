@@ -280,6 +280,7 @@ impl SimulationWorld {
         self.level.billobjs.insert(0, obj);
         let o = &mut self.arena.items[obj].obj;
         (o.in_use, o.bypass) = (false, false);
+        o.owornmask = 0; // bill objects are never worn
     }
 
     /// C `bill_box_content(obj, ininv, dummy, shkp)`: what is in `obj`

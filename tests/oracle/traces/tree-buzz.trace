@@ -24,6 +24,7 @@
 # debug_flags: mongen=off hunger=off
 # seed: 3077284151
 # now: 1797163200
+# script-hash: 9f62e96f26c70e9a
 # end-St: 15
 # end-Dx: 12
 # end-Co: 16
@@ -75,8 +76,8 @@ vitals 70 born=1 died=0 flags=0
 cmd key ^D
 ask In what direction?
 cmd yn l
-rng rn2(3)=2 @kick_nondoor dokick.c:1139
-rng rn2(6)=0 @kick_nondoor dokick.c:1140
+rng rn2(3)=2 @kick_nondoor dokick.c:1140
+rng rn2(6)=0 @kick_nondoor dokick.c:1141
 msg You hear a low buzzing.
 msg Ouch!  That hurts!
 rng rn2(2)=1 @exercise attrib.c:509
@@ -84,7 +85,7 @@ rng rn2(2)=0 @exercise attrib.c:509
 rng rn2(3)=0 @kick_ouch dokick.c:900
 rng rnd(5)=3 @kick_ouch dokick.c:901
 rng rnd(3)=1 @kick_ouch dokick.c:902
-rng rn2(70)=31 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=21 @regen_hp allmain.c:662
-rng rn2(76)=3 @moveloop_core allmain.c:360
+rng rn2(70)=31 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=21 @regen_hp allmain.c:684
+rng rn2(76)=3 @moveloop_core allmain.c:376
 hero hp=899 moves=2 props=[[2,0,0,352321536],[26,262144,0,7]] track={"cnt":1,"pnt":1,"sq":[[10,5]]}

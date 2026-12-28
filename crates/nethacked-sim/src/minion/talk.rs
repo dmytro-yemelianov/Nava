@@ -67,7 +67,7 @@ impl SimulationWorld {
                 let female = self.hero_female();
                 say(events, &Messages::good_hunting(&who, female, self.locale));
             } else if self.canseemon(&self.arena.actors[mtmp]) {
-                say(events, &Messages::says_something(&who, self.locale));
+                say(events, &Messages::says_something(&who, true, self.locale));
             }
             if !self.tele_restrict(mtmp, events) {
                 self.rloc(mtmp, RLOC_MSG, events);

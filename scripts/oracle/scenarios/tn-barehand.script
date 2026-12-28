@@ -1,7 +1,7 @@
 ; tn-barehand: she opens a tin with no tool
 @turns
 @magic
-@want @start_tin eat\.c:1784\b
+@want @start_tin eat\.c:1789\b
 @retry 3
 yn-default n
 setup

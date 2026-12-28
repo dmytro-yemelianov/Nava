@@ -1,6 +1,6 @@
 --- a/dat/themerms.lua
 +++ b/dat/themerms.lua
-@@ -940,6 +940,9 @@
+@@ -958,6 +958,9 @@
           end
        end
        themerooms[actualrm].contents();
@@ -10,7 +10,7 @@
        return
     elseif debug_fill_idx ~= nil then
        -- when a fill is requested but not a room, still create the "default"
-@@ -1010,6 +1013,7 @@
+@@ -1028,6 +1031,7 @@
     if debug_fill_idx ~= nil then
        if is_eligible(themeroom_fills[debug_fill_idx], rm) then
           themeroom_fills[debug_fill_idx].contents(rm);
@@ -20,7 +20,7 @@
           -- some more context on whether it failed because of difficulty or
 --- a/include/hack.h
 +++ b/include/hack.h
-@@ -1569,5 +1569,9 @@
+@@ -1620,5 +1620,9 @@
  
  #endif  /* RECOVER_C */
  
@@ -81,7 +81,7 @@
 +#endif
 --- a/src/allmain.c
 +++ b/src/allmain.c
-@@ -533,6 +533,9 @@
+@@ -549,6 +549,9 @@
  #ifdef MAIL
          ckmailstatus();
  #endif
@@ -91,7 +91,7 @@
          rhack(0);
      }
      if (u.utotype)       /* change dungeon level */
-@@ -762,6 +765,13 @@
+@@ -784,6 +787,13 @@
  #endif
  }
  
@@ -105,7 +105,7 @@
  void
  newgame(void)
  {
-@@ -780,17 +790,30 @@
+@@ -813,17 +823,30 @@
      for (i = LOW_PM; i < NUMMONS; i++)
          svm.mvitals[i].mvflags = mons[i].geno & G_NOCORPSE;
  
@@ -136,7 +136,7 @@
      u_init_misc();
  
      l_nhcore_init();  /* create a Lua state that lasts until end of game */
-@@ -804,6 +827,7 @@
+@@ -837,6 +860,7 @@
  #endif
      /* quest_init();  --  Now part of role_init() */
  
@@ -144,7 +144,7 @@
      mklev();
      u_on_upstairs();
      vision_reset();          /* set up internals for level (after mklev) */
-@@ -811,8 +835,10 @@
+@@ -844,8 +868,10 @@
  
      if (MON_AT(u.ux, u.uy))
          mnexto(m_at(u.ux, u.uy), RLOC_NOMSG);
@@ -155,7 +155,7 @@
      u_init_inventory_attrs();
      docrt();
      flush_screen(1);
-@@ -821,7 +847,10 @@
+@@ -879,7 +905,10 @@
          u_init_inventory_attrs();
          bot();
      }
@@ -168,7 +168,7 @@
          read_wizkit();
 --- a/src/ball.c
 +++ b/src/ball.c
-@@ -1102,3 +1102,10 @@
+@@ -1109,3 +1109,10 @@
  }
  
  /*ball.c*/
@@ -179,6 +179,26 @@
 +{
 +    return bcrestriction;
 +}
+--- a/src/bones.c
++++ b/src/bones.c
+@@ -623,6 +623,8 @@
+     Sfo_char(nhfp, bonesid, "bonesid", (int) c);       /* DD.nnn */
+     savefruitchn(nhfp);
+     update_mlstmv(); /* update monsters for eventual restoration */
++    { extern void oracle_bones(const char *); oracle_bones("saved"); }
++#line 621
+     savelev(nhfp, ledger_no(&u.uz));
+     close_nhfile(nhfp);
+     commit_bonesfile(&u.uz);
+@@ -740,6 +742,8 @@
+     program_state.reading_bonesfile = 0;
+     sanitize_engravings();
+     u.uroleplay.numbones++;
++    { extern void oracle_bones(const char *); oracle_bones("got"); }
++#line 738
+ 
+     if (wizard) {
+         if (y_n("Unlink bones?") == 'n') {
 --- a/src/calendar.c
 +++ b/src/calendar.c
 @@ -33,6 +33,16 @@
@@ -200,7 +220,7 @@
  }
 --- a/src/do.c
 +++ b/src/do.c
-@@ -1409,7 +1409,7 @@
+@@ -1428,7 +1428,7 @@
  /* when arriving on a level, if hero and a monster are trying to share same
     spot, move one; extracted from goto_level(); also used by wiz_makemap() */
  void
@@ -211,7 +231,7 @@
  
 --- a/src/do_name.c
 +++ b/src/do_name.c
-@@ -347,7 +347,7 @@
+@@ -354,7 +354,7 @@
          bufp = !strncmpi(buf, "the ", 4) ? (buf + 4) : buf;
          do {
              wipeout_text(bufp, rnd_on_display_rng(2), (unsigned) 0);
@@ -220,7 +240,7 @@
          pline("While engraving, your %s slips.", body_part(HAND));
          display_nhwindow(WIN_MESSAGE, FALSE);
          You("engrave: \"%s\".", buf);
-@@ -566,7 +566,7 @@
+@@ -575,7 +575,7 @@
      case 'i': /* name an individual object in inventory */
          obj = getobj("name", name_ok, GETOBJ_PROMPT);
          if (obj)
@@ -229,7 +249,7 @@
          break;
      case 'o': /* name a type of object in inventory */
          obj = getobj("call", call_ok, GETOBJ_NOFLAGS);
-@@ -588,7 +588,7 @@
+@@ -597,7 +597,7 @@
          }
          break;
      case 'f': /* name a type of object visible on the floor */
@@ -238,7 +258,7 @@
          break;
      case 'd': /* name a type of object on the discoveries list */
          rename_disco();
-@@ -740,7 +740,7 @@
+@@ -749,7 +749,7 @@
          unames[5] = "Wibbly Wobbly";
          pline("%s %s to call you \"%s.\"",
                The(buf), use_plural ? "decide" : "decides",
@@ -247,7 +267,7 @@
      } else if (call_ok(obj) == GETOBJ_EXCLUDE) {
          pline("%s %s can't be assigned a type name.",
                use_plural ? "Those" : "That", buf);
-@@ -1404,7 +1404,7 @@
+@@ -1413,7 +1413,7 @@
  
  /* return a random monster name, for hallucination */
  char *
@@ -256,7 +276,7 @@
  {
      static char buf[BUFSZ];
      char *mnam;
-@@ -1424,7 +1424,7 @@
+@@ -1433,7 +1433,7 @@
      } else {
          mnam = strcpy(buf, pmname(&mons[name], rn2_on_display_rng(2)));
      }
@@ -265,7 +285,7 @@
  #undef BOGUSMONSIZE
  }
  
-@@ -1476,10 +1476,10 @@
+@@ -1485,10 +1485,10 @@
  };
  
  const char *
@@ -278,7 +298,7 @@
          : colorpref;
  }
  
-@@ -1508,7 +1508,7 @@
+@@ -1517,7 +1517,7 @@
  
  /* if hallucinating, return a random liquid instead of 'liquidpref' */
  const char *
@@ -287,7 +307,7 @@
      const char *liquidpref) /* use as-is when not hallucintg (unless empty) */
  {
      boolean hallucinate = Hallucination && !program_state.gameover;
-@@ -1522,8 +1522,8 @@
+@@ -1531,8 +1531,8 @@
              ++count;
          indx = rn2_on_display_rng(count);
          if (IndexOk(indx, hliquids))
@@ -353,7 +373,7 @@
      struct monst *mtmp,   /* caster */
      struct attack *mattk, /* caster's current attack */
      boolean thinks_it_foundyou,    /* might be mistaken if displaced */
-@@ -986,7 +986,7 @@
+@@ -994,7 +994,7 @@
  
  /* monster uses spell (ranged) */
  int
@@ -431,7 +451,7 @@
      struct monst *magr,
      struct monst *mdef,
      struct attack *mattk,
-@@ -1300,8 +1306,8 @@
+@@ -1302,8 +1308,8 @@
   * Passive responses by defenders.  Does not replicate responses already
   * handled above.  Returns same values as mattackm.
   */
@@ -518,7 +538,7 @@
  {
      struct trap *t = t_at(u.ux, u.uy);
      int tmp = d((int) mattk->damn, (int) mattk->damd);
-@@ -1665,7 +1669,7 @@
+@@ -1671,7 +1675,7 @@
  
  /* monster gazes at you */
  int
@@ -527,7 +547,7 @@
  {
      static const char *const reactions[] = {
          "confused",              /* [0] */
-@@ -1982,7 +1986,7 @@
+@@ -1988,7 +1992,7 @@
  
  /* returns 1 if monster teleported (or hero leaves monster's vicinity) */
  int
@@ -536,7 +556,7 @@
  {
      struct obj *ring, *nring;
      boolean fem = (mon->data == &mons[PM_AMOROUS_DEMON]
-@@ -2431,8 +2435,8 @@
+@@ -2438,8 +2442,8 @@
   *  to know whether hero reverted in order to decide whether passive
   *  damage applies.
   */
@@ -549,7 +569,7 @@
      struct attack *mattk)
 --- a/src/minion.c
 +++ b/src/minion.c
-@@ -56,7 +56,7 @@
+@@ -54,7 +54,7 @@
  
  /* mon summons a monster */
  int
@@ -558,7 +578,7 @@
  {
      struct permonst *ptr;
      int dtype = NON_PM, cnt = 0, result = 0, census;
-@@ -260,7 +260,7 @@
+@@ -258,7 +258,7 @@
  
  /* returns 1 if it won't attack. */
  int
@@ -569,17 +589,17 @@
  
 --- a/src/mklev.c
 +++ b/src/mklev.c
-@@ -422,6 +422,9 @@
-             } else {
-                 if (!create_room(-1, -1, -1, -1, -1, -1, OROOM, -1))
-                     break;;
+@@ -427,6 +427,9 @@
+ #else
+                 topologize(&svr.rooms[svn.nroom - 1]); /* set roomno */
+ #endif
 +#ifdef RNGLOG
-+                oracle_room_made(); /* oracle kit: NH_ORACLE_PLAINLEVEL=topologize */
++                oracle_room_made(); /* oracle kit: NH_ORACLE_PLAINLEVEL */
 +#endif
              }
          }
      }
-@@ -1578,15 +1581,29 @@
+@@ -1589,15 +1592,29 @@
  {
      reseed_random(rn2);
      reseed_random(rn2_on_display_rng);
@@ -682,7 +702,7 @@
          mv_bubble(b, b->dx + 1 - (!b->dx ? rx : (rx ? 1 : 0)),
 --- a/src/mon.c
 +++ b/src/mon.c
-@@ -1857,7 +1857,7 @@
+@@ -1859,7 +1859,7 @@
  
  /* monster picks up one item stack from the map location they are at */
  boolean
@@ -691,7 +711,7 @@
  {
      struct obj *otmp, *otmp2, *otmp3;
      int carryamt = 0;
-@@ -2150,7 +2150,7 @@
+@@ -2152,7 +2152,7 @@
  
  /* return number of acceptable neighbour positions */
  int
@@ -700,7 +720,7 @@
      struct monst *mon,
      struct mfndposdata *data,
      long flag)
-@@ -3965,7 +3965,7 @@
+@@ -3971,7 +3971,7 @@
  /* make monster mtmp next to you (if possible);
     might place monst on far side of a wall or boulder */
  void
@@ -709,7 +729,7 @@
  {
      coord mm;
  
-@@ -5288,7 +5288,7 @@
+@@ -5298,7 +5298,7 @@
     (possibly self-inflicted) become a different monster;
     returns 1 if it actually changes form */
  int
@@ -738,7 +758,7 @@
  {
      struct engr *ep;
      /* <0,0> is used by musical scaring;
-@@ -1451,8 +1451,8 @@
+@@ -1452,8 +1452,8 @@
  
  #undef SQSRCHRADIUS
  
@@ -749,7 +769,7 @@
      struct monst *mtmp,
      struct permonst *ptr,
      coordxy omx, coordxy omy,
-@@ -1712,7 +1712,7 @@
+@@ -1715,7 +1715,7 @@
   * 3: did not move, and can't do anything else either.
   */
  int
@@ -758,7 +778,7 @@
  {
      int appr;
      coordxy ggx, ggy, nix, niy;
-@@ -2195,7 +2195,7 @@
+@@ -2198,7 +2198,7 @@
  
  /* decide where the monster thinks you are standing */
  void
@@ -798,7 +818,7 @@
      coordxy dx, coordxy dy, /* direction */
 --- a/src/muse.c
 +++ b/src/muse.c
-@@ -438,7 +438,7 @@
+@@ -454,7 +454,7 @@
  /* Select a defensive item/action for a monster.  Returns TRUE iff one is
     found. */
  boolean
@@ -807,7 +827,7 @@
  {
      struct obj *obj;
      struct trap *t;
-@@ -793,7 +793,7 @@
+@@ -818,7 +818,7 @@
   * 2: did something and can't attack again (i.e. teleported).
   */
  int
@@ -816,7 +836,7 @@
  {
      static const char MissingDefensiveItem[] = "use_defensive: no %s";
      int i, fleetim;
-@@ -1418,7 +1418,7 @@
+@@ -1443,7 +1443,7 @@
   * found.
   */
  boolean
@@ -825,7 +845,7 @@
  {
      struct obj *obj, *mtmp_helmet;
      boolean reflection_skip;
-@@ -1821,7 +1821,7 @@
+@@ -1846,7 +1846,7 @@
   * after find_offensive().  Return values are same as use_defensive().
   */
  int
@@ -834,7 +854,7 @@
  {
      int i;
      struct obj *otmp = gm.m.offensive;
-@@ -2092,7 +2092,7 @@
+@@ -2117,7 +2117,7 @@
  #define MUSE_BAG 10
  
  boolean
@@ -843,7 +863,7 @@
  {
      struct obj *obj;
      struct permonst *mdat = mtmp->data;
-@@ -2380,7 +2380,7 @@
+@@ -2405,7 +2405,7 @@
  DISABLE_WARNING_UNREACHABLE_CODE
  
  int
@@ -854,7 +874,7 @@
      char nambuf[BUFSZ];
 --- a/src/nhlua.c
 +++ b/src/nhlua.c
-@@ -997,7 +997,13 @@
+@@ -992,7 +992,13 @@
          char *dbg_themerm = (char *) 0;
          boolean is_fill = lua_toboolean(L, 1);
          lua_pop(L, 1);
@@ -868,7 +888,7 @@
              dbg_themerm = getenv(is_fill ? "THEMERMFILL" : "THEMERM");
          if (!dbg_themerm || !*dbg_themerm) {
              lua_pushnil(L);
-@@ -1230,6 +1236,11 @@
+@@ -1225,6 +1231,11 @@
          return 0;
      }
  
@@ -880,7 +900,7 @@
      lua_getglobal(gl.luacore, "nh_lua_variables");
      if (!lua_istable(gl.luacore, -1)) {
          impossible("nh_lua_variables is not a lua table");
-@@ -2030,6 +2041,27 @@
+@@ -2032,6 +2043,27 @@
  staticfn int
  nhl_meta_u_newindex(lua_State *L)
  {
@@ -908,7 +928,7 @@
      nhl_error(L, "Cannot set u table values");
      /*NOTREACHED*/
      return 0;
-@@ -2042,6 +2074,11 @@
+@@ -2044,6 +2076,11 @@
  {
      while (gi.invent)
          useupall(gi.invent);
@@ -950,7 +970,7 @@
  #include "hack.h"
  
  #ifdef USE_ISAAC64
-@@ -22,6 +23,11 @@
+@@ -23,6 +24,11 @@
  };
  
  enum { CORE = 0, DISP = 1 };
@@ -962,7 +982,7 @@
  
  static struct rnglist_t rnglist[] = {
      { rn2, FALSE, { 0 } },                      /* CORE */
-@@ -49,6 +55,10 @@
+@@ -50,6 +56,10 @@
      if (rngindx < 0)
          panic("Bad rng function passed to init_isaac64().");
  
@@ -973,8 +993,8 @@
      for (i = 0; i < sizeof seed; i++) {
          new_rng_state[i] = (unsigned char) (seed & 0xFF);
          seed >>= 8;
-@@ -57,10 +67,17 @@
-                  (int) sizeof seed);
+@@ -91,10 +101,17 @@
+     return (int) (v % x);
  }
  
 +#ifdef RNGLOG
@@ -983,8 +1003,8 @@
  staticfn int
  RND(int x)
  {
--    return (isaac64_next_uint64(&rnglist[CORE].rng_state) % x);
-+    int r = (int) (isaac64_next_uint64(&rnglist[CORE].rng_state) % x);
+-    return rng_mod(isaac64_next_uint64(&rnglist[CORE].rng_state), x);
++    int r = rng_mod(isaac64_next_uint64(&rnglist[CORE].rng_state), x);
 +#ifdef RNGLOG
 +    rnglog_raw(x, r);
 +#endif
@@ -992,7 +1012,7 @@
  }
  
  /* 0 <= rn2(x) < x, but on a different sequence from the "main" rn2;
-@@ -310,3 +327,119 @@
+@@ -344,3 +361,119 @@
  }
  
  /*rnd.c*/
@@ -1114,7 +1134,7 @@
 +#endif /* RNGLOG */
 --- a/src/rumors.c
 +++ b/src/rumors.c
-@@ -951,6 +951,26 @@
+@@ -952,6 +952,26 @@
      }
      CapMonSiz = 0;
  }
@@ -1143,7 +1163,7 @@
  /*rumors.c*/
 --- a/src/sp_lev.c
 +++ b/src/sp_lev.c
-@@ -6438,6 +6438,10 @@
+@@ -6503,6 +6503,10 @@
      lua_newtable(L);
      luaL_setfuncs(L, nhl_functions, 0);
      lua_setglobal(L, "des");
@@ -1154,7 +1174,7 @@
  }
  
  void
-@@ -6456,6 +6460,10 @@
+@@ -6521,6 +6525,10 @@
      boolean result = FALSE;
      nhl_sandbox_info sbi = {NHL_SB_SAFE, 1*1024*1024, 0, 1*1024*1024};
  
@@ -1165,7 +1185,7 @@
      create_des_coder();
  
      if (!load_lua(name, &sbi))
-@@ -6493,6 +6501,10 @@
+@@ -6558,6 +6566,10 @@
      if (gc.coder->premapped)
          premap_detect();
  
@@ -1215,7 +1235,7 @@
      struct obj *otmp,
      const char *ostr,
      int type,
-@@ -7112,7 +7112,7 @@
+@@ -7142,7 +7142,7 @@
  /* Return the string name of the trap type passed in, unless the player is
     hallucinating, in which case return a random or hallucinatory trap name. */
  const char *
@@ -1224,7 +1244,7 @@
      int ttyp,
      boolean override) /* if True, ignore Hallucination */
  {
-@@ -7158,14 +7158,14 @@
+@@ -7188,14 +7188,14 @@
                                : rank_of(u.ulevel, Role_switch, fem),
                         (int) (sizeof roletrap - sizeof " trap"));
              Strcat(roletrap, " trap");
@@ -1244,7 +1264,7 @@
  
 --- a/src/u_init.c
 +++ b/src/u_init.c
-@@ -1006,7 +1006,11 @@
+@@ -1005,7 +1005,11 @@
      u.ualignbase[A_CURRENT] = u.ualignbase[A_ORIGINAL] = u.ualign.type =
          aligns[flags.initalign].value;
  
@@ -1259,7 +1279,7 @@
      (void) time(&ubirthday);
 --- a/src/uhitm.c
 +++ b/src/uhitm.c
-@@ -5244,7 +5244,7 @@
+@@ -5261,7 +5261,7 @@
  
  /* monster hits another monster hard enough to knock it back? */
  boolean
@@ -1268,7 +1288,7 @@
      struct monst *magr,   /* attacker; might be hero */
      struct monst *mdef,   /* defender; might be hero (only if magr isn't)  */
      struct attack *mattk, /* attack type and damage info */
-@@ -5862,7 +5862,7 @@
+@@ -5879,7 +5879,7 @@
  /*      Special (passive) attacks on you by monsters done here.
   */
  int
@@ -1445,7 +1465,7 @@
  staticfn void revive_egg(struct obj *) NONNULLARG1;
  staticfn boolean zap_steed(struct obj *) NONNULLARG1;
  staticfn void skiprange(int, int *, int *) NONNULLPTRS;
-@@ -4235,7 +4236,7 @@
+@@ -4285,7 +4286,7 @@
  /* used by buzz(); also used by munslime(muse.c); returns damage applied
     to mon; note: caller is responsible for killing mon if damage is fatal */
  int
@@ -1454,7 +1474,7 @@
      struct monst *mon,  /* monster being hit */
      int type,           /* zap or breath type */
      int nd,             /* number of hit dice to use */
-@@ -4397,8 +4398,8 @@
+@@ -4447,8 +4448,8 @@
      return tmp;
  }
  
@@ -1465,7 +1485,7 @@
      int type, int nd,
      const char *fltxt,
      coordxy sx, coordxy sy)
-@@ -4777,7 +4778,7 @@
+@@ -4827,7 +4828,7 @@
   * called with dx = dy = 0 for vertical bolts
   */
  void
@@ -1474,7 +1494,7 @@
      int type,               /* 0..29 (by hero) or -39..-10 (by monster) */
      int nd,                 /* damage strength ('number of dice') */
      coordxy sx, coordxy sy, /* starting point */
-@@ -5962,7 +5963,7 @@
+@@ -6012,7 +6013,7 @@
     return total amount of damage inflicted, though this is unused if mon is
     the player */
  int
@@ -1483,7 +1503,7 @@
      struct monst *mon, /* monster whose invent is being subjected to
                          * destruction */
      int dmgtyp,        /* AD_**** - currently only cold, fire, elec */
-@@ -6097,7 +6098,7 @@
+@@ -6147,7 +6148,7 @@
  }
  
  int
@@ -1518,7 +1538,7 @@
  #ifdef _M_UNIX
      init_sco_cons();
  #endif
-@@ -743,6 +753,36 @@
+@@ -747,6 +757,36 @@
      unsigned long seed = 0L;
      unsigned long pid = (unsigned long) getpid();
      boolean no_seed = TRUE;
@@ -1555,9 +1575,9 @@
  #ifdef DEV_RANDOM
      FILE *fptr;
  
---- a/sys/unix/hints/macOS.500
-+++ b/sys/unix/hints/macOS.500
-@@ -333,7 +333,7 @@
+--- a/sys/unix/hints/macOS.501
++++ b/sys/unix/hints/macOS.501
+@@ -360,7 +360,7 @@
  endif
  
  ifdef WANT_LIBNH
@@ -1566,23 +1586,13 @@
  LIBNHSYSSRC = ../sys/libnh/libnhmain.c \
  		../sys/share/ioctl.c ../sys/share/unixtty.c \
  		../sys/unix/unixunix.c ../sys/unix/unixres.c \
---- a/src/bones.c
-+++ b/src/bones.c
-@@ -618,6 +618,8 @@
-     Sfo_char(nhfp, bonesid, "bonesid", (int) c);       /* DD.nnn */
-     savefruitchn(nhfp);
-     update_mlstmv(); /* update monsters for eventual restoration */
-+    { extern void oracle_bones(const char *); oracle_bones("saved"); }
-+#line 621
-     savelev(nhfp, ledger_no(&u.uz));
-     close_nhfile(nhfp);
-     commit_bonesfile(&u.uz);
-@@ -735,6 +737,8 @@
-     program_state.reading_bonesfile = 0;
-     sanitize_engravings();
-     u.uroleplay.numbones++;
-+    { extern void oracle_bones(const char *); oracle_bones("got"); }
-+#line 738
+@@ -376,7 +376,8 @@
+ # triggers lua_support, but recover.c still pulls in hack.h -> nhlua.h
+ # transitively.  Make recover depend on lua_support explicitly.
+ ifdef MAKEFILE_TOP
+-recover: lua_support
++# oracle kit: 5.0.1 has no rule `lua_support`; the Lua library is what was meant
++recover: $(LUALIB)
+ endif
+ endif  # WANT_LIBNH
  
-     if (wizard) {
-         if (y_n("Unlink bones?") == 'n') {

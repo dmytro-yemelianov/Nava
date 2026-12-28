@@ -6,8 +6,8 @@ use nethacked_lua::{Error, Value};
 
 use super::place::{MAXDUNGEON, MAXLEVEL};
 use super::proto::{
-    boneschar, get_dgn_align, get_dgn_flags, ProtoDungeon, TmpDungeon, HELLISH, MAZELIKE,
-    ROGUELIKE, UNCONNECTED,
+    boneschar, get_dgn_align, get_dgn_flags, ProtoDungeon, TmpDungeon, D_ALIGN_MASK, HELLISH,
+    MAZELIKE, ROGUELIKE, UNCONNECTED,
 };
 use super::{Branch, BranchType, DFlags, DgnTopology, Dungeon, DungeonDef};
 use crate::shk::on_level;
@@ -218,8 +218,7 @@ impl SimulationWorld {
             hellish: flags & HELLISH != 0,
             maze_like: flags & MAZELIKE != 0,
             rogue_like: flags & ROGUELIKE != 0,
-            // C keeps three bits of a mask that is four bits up: always 0
-            align: (align & 0x07) as u8,
+            align: ((align & D_ALIGN_MASK) >> 4) as u8,
             unconnected: flags & UNCONNECTED != 0,
         };
         self.init_dungeon_place(dungeon, d, pd);

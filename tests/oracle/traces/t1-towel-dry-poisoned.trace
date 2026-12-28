@@ -78,22 +78,22 @@ ask What do you want to put on? [a or ?*]
 cmd yn a
 msg You are now wearing a towel around your head.
 msg You can't see any more.
-rng rn2(70)=63 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=59 @moveloop_core allmain.c:360
+rng rn2(70)=63 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=59 @moveloop_core allmain.c:376
 hero moves=2 props=[[2,0,0,352321536],[15,524288,0,0]] track={"cnt":1,"pnt":1,"sq":[[10,5]]} hero_seq=17 pack=[{"o_id":55,"otyp":234,"quan":1,"spe":0,"corpsenm":-1,"owt":5,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":524288,"invlet":97}]
 cmd key l
 msg A little dart shoots out at you!
-rng rnd(2)=2 @next_ident mkobj.c:521
-rng rn2(6)=1 @mksobj_init mkobj.c:877
-rng rn2(11)=4 @mksobj_init mkobj.c:878
-rng rn2(10)=3 @mksobj_init mkobj.c:881
-rng rn2(10)=4 @blessorcurse mkobj.c:1846
-rng rn2(100)=12 @mksobj_init mkobj.c:886
-rng rn2(100)=3 @mkobj_erosions mkobj.c:202
-rng rn2(80)=12 @mkobj_erosions mkobj.c:205
-rng rn2(80)=71 @mkobj_erosions mkobj.c:211
-rng rn2(1000)=98 @mkobj_erosions mkobj.c:219
-rng rn2(6)=0 @trapeffect_dart_trap trap.c:1276
+rng rnd(2)=2 @next_ident mkobj.c:528
+rng rn2(6)=1 @mksobj_init mkobj.c:884
+rng rn2(11)=4 @mksobj_init mkobj.c:885
+rng rn2(10)=3 @mksobj_init mkobj.c:888
+rng rn2(10)=4 @blessorcurse mkobj.c:1879
+rng rn2(100)=12 @mksobj_init mkobj.c:893
+rng rn2(100)=3 @mkobj_erosions mkobj.c:203
+rng rn2(80)=12 @mkobj_erosions mkobj.c:206
+rng rn2(80)=71 @mkobj_erosions mkobj.c:212
+rng rn2(1000)=98 @mkobj_erosions mkobj.c:220
+rng rn2(6)=0 @trapeffect_dart_trap trap.c:1277
 rng rnd(3)=1 @dmgval weapon.c:265
 rng rnd(20)=4 @thitu mthrowu.c:106
 msg You are hit.
@@ -101,8 +101,8 @@ rng rn2(2)=0 @exercise attrib.c:509
 msg The dart was poisoned!
 rng rn2(30)=22 @poisoned attrib.c:362
 rng rnd(6)=5 @poisoned attrib.c:388
-rng rn2(70)=68 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=86 @regen_hp allmain.c:662
-rng rn2(76)=75 @moveloop_core allmain.c:360
+rng rn2(70)=68 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=86 @regen_hp allmain.c:684
+rng rn2(76)=75 @moveloop_core allmain.c:376
 sq 11 5 trap={"ttyp":2,"seen":1,"once":1,"madeby_u":0,"dnum":-1,"dlevel":-1,"launch":[-1,-1]}
 hero x=11 hp=894 moves=3 ident=59 ux0=10 uy0=5 track={"cnt":2,"pnt":2,"sq":[[10,5],[11,5]]} hero_seq=25

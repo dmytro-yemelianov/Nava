@@ -1,7 +1,7 @@
 ; tn-opener-blessed-1: she opens a tin with a blessed tin opener
 @turns
 @magic
-@want @start_tin eat\.c:1750\b
+@want @start_tin eat\.c:1755\b
 @retry 3
 yn-default n
 setup

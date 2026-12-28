@@ -77,6 +77,6 @@ ask What do you want to use or apply? [a or ?*]
 cmd yn a
 msg You flip through the pages of the spellbook of light.
 msg The pages feel rough and dry.
-rng rn2(70)=59 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=48 @moveloop_core allmain.c:360
+rng rn2(70)=59 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=48 @moveloop_core allmain.c:376
 hero moves=2 props=[[2,0,0,352321536],[15,0,0,99]] track={"cnt":1,"pnt":1,"sq":[[10,5]]} hero_seq=17

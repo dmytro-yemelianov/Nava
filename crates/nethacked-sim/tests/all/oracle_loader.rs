@@ -393,7 +393,7 @@ fn the_numbers_of_the_engines_props_are_those_of_prop_h() {
     use nethacked_data::Prop;
     let path = concat!(
         env!("CARGO_MANIFEST_DIR"),
-        "/../../NetHack-5.0.0/include/prop.h"
+        "/../../NetHack-5.0.1/include/prop.h"
     );
     let Ok(text) = std::fs::read_to_string(path) else {
         return; // the C tree is not here
@@ -889,6 +889,13 @@ fn changed(v: &serde_json::Value) -> serde_json::Value {
             });
             a.into()
         }
+        Value::Object(o) => {
+            let mut o = o.clone();
+            if let Some(first) = o.values_mut().next() {
+                *first = changed(first);
+            }
+            o.into()
+        }
         other => other.clone(),
     }
 }
@@ -1169,7 +1176,7 @@ fn the_floor_of_a_trace_is_newest_first() {
         .collect();
     floor.sort_by_key(|(link, _)| std::cmp::Reverse(*link));
     let ids: Vec<u32> = floor.iter().map(|(_, o_id)| *o_id).collect();
-    assert_eq!(&ids[..4], &[126, 124, 122, 120], "{ids:?}");
+    assert_eq!(&ids[..4], &[78, 76, 74, 73], "{ids:?}");
     assert!(ids.windows(2).all(|p| p[0] > p[1]), "{ids:?}");
 }
 

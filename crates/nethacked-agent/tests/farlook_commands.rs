@@ -51,7 +51,7 @@ fn floor() -> SimulationWorld {
 /// is.
 fn stage() -> SimulationWorld {
     let mut w = floor();
-    show(&mut w, K::POT_BOOZE, "milky"); // the shuffle of the recording
+    show(&mut w, K::POT_BOOZE, "cyan"); // the shuffle of the recording
     w.level.set_tile(at(13, 3), Tile::VWALL);
     let state = DoorState::Closed;
     let trapped = false;

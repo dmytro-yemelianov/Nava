@@ -76,6 +76,6 @@ cmd key r
 ask What do you want to read? [*]
 cmd yn a
 msg You feel lettering on the dunce cap.  It reads:  DUNCE.
-rng rn2(70)=56 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=4 @moveloop_core allmain.c:360
+rng rn2(70)=56 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=4 @moveloop_core allmain.c:376
 hero moves=2 props=[[15,0,0,99]] track={"cnt":1,"pnt":1,"sq":[[10,5]]} hero_seq=17

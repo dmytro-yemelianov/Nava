@@ -3,11 +3,11 @@
 # race: human
 # gender: female
 # align: neutral
-# St: 16
-# Dx: 11
-# Co: 14
+# St: 17
+# Dx: 10
+# Co: 13
 # In: 13
-# Wi: 14
+# Wi: 15
 # Ch: 7
 # hp: 15
 # hpmax: 15
@@ -22,11 +22,14 @@
 # encumbrance: Unencumbered
 # setup: fire-arrows.lua
 # debug_flags: mongen=off hunger=off
-# end-St: 16
-# end-Dx: 11
-# end-Co: 14
+# seed: 915246125
+# now: 1797163200
+# script-hash: d2611d6b4200bc54
+# end-St: 17
+# end-Dx: 10
+# end-Co: 13
 # end-In: 13
-# end-Wi: 14
+# end-Wi: 15
 # end-Ch: 7
 # end-hp: 15
 # end-hpmax: 15
@@ -44,18 +47,20 @@ ask In what direction?
 cmd yn l
 rng rnd(2)=2 @throw_obj dothrow.c:233
 msg You shoot 2 arrows.
-rng rnd(2)=2 @next_ident mkobj.c:521
-rng rnd(20)=4 @thitmonst dothrow.c:2152
-rng rnd(6)=6 @dmgval weapon.c:227
+rng rnd(2)=1 @next_ident mkobj.c:528
+rng rnd(20)=13 @thitmonst dothrow.c:2245
+rng rnd(6)=3 @dmgval weapon.c:227
 msg The 1st arrow hits the straw golem!
-rng rn2(19)=0 @exercise attrib.c:509
-rng rn2(4)=3 @should_mulch_missile dothrow.c:1991
-rng rn2(100)=90 @obj_resists zap.c:1469
-rng rnd(2)=2 @next_ident mkobj.c:521
-rng rnd(20)=18 @thitmonst dothrow.c:2152
-msg The 2nd arrow misses the straw golem.
-rng rn2(3)=2 @tmiss dothrow.c:1964
-rng rn2(100)=5 @obj_resists zap.c:1469
-rng rn2(12)=6 @mcalcmove mon.c:1164
-rng rn2(70)=23 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(73)=22 @moveloop_core allmain.c:360
+rng rn2(19)=3 @exercise attrib.c:509
+rng rn2(4)=1 @should_mulch_missile dothrow.c:2084
+rng rn2(100)=73 @obj_resists zap.c:1492
+rng rnd(2)=1 @next_ident mkobj.c:528
+rng rnd(20)=8 @thitmonst dothrow.c:2245
+rng rnd(6)=2 @dmgval weapon.c:227
+msg The 2nd arrow hits the straw golem.
+rng rn2(19)=18 @exercise attrib.c:509
+rng rn2(4)=3 @should_mulch_missile dothrow.c:2084
+rng rn2(100)=79 @obj_resists zap.c:1492
+rng rn2(12)=2 @mcalcmove mon.c:1164
+rng rn2(70)=68 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(70)=34 @moveloop_core allmain.c:376

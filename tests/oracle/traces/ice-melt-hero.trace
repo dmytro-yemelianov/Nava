@@ -24,6 +24,7 @@
 # debug_flags: mongen=off hunger=off
 # seed: 968911217
 # now: 1797163200
+# script-hash: 74a78ae54617d242
 # end-St: 14
 # end-Dx: 14
 # end-Co: 18
@@ -65,6 +66,7 @@ level row 18 typ=20202P{77}20 flags=0O0800{68}0100{8}08 bits=000006{77}00 seenv=
 level row 19 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
 level row 20 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
 level doors n=0
+level dest updest=[10,5,10,5,-1,-1,-1,-1] dndest=[10,5,10,5,-1,-1,-1,-1]
 level stair 70,18 up=1 ladder=0 to=7,5 traversed=0
 level floor
 level regions n=0 list=[]
@@ -74,57 +76,57 @@ vitals 70 born=1 died=0 flags=0
 vitals 116 born=1 died=0 flags=16
 vitals 158 born=1 died=0 flags=0
 cmd key s
-rng rn2(70)=48 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(82)=10 @moveloop_core allmain.c:360
+rng rn2(70)=48 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=10 @moveloop_core allmain.c:376
 hero moves=2 track={"cnt":1,"pnt":1,"sq":[[10,5]]}
 cmd key s
-rng rn2(70)=51 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(82)=13 @moveloop_core allmain.c:360
+rng rn2(70)=51 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=13 @moveloop_core allmain.c:376
 hero moves=3 track={"cnt":2,"pnt":2,"sq":[[10,5],[10,5]]}
 cmd key s
-rng rn2(70)=42 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(82)=49 @moveloop_core allmain.c:360
+rng rn2(70)=42 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=49 @moveloop_core allmain.c:376
 hero moves=4 track={"cnt":3,"pnt":3,"sq":[[10,5],[10,5],[10,5]]}
 cmd key s
-rng rn2(70)=50 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=50 @maybe_generate_rnd_mon allmain.c:175
 msg Some ice melts away.
 msg You fall into the moat!
 msg You sink like a rock.
-rng rn2(20)=18 @water_damage trap.c:4771
+rng rn2(20)=18 @water_damage trap.c:4792
 msg Your scroll labeled PRIRUTSENIE fades.
-rng rn2(20)=4 @water_damage trap.c:4771
-rng rn2(20)=4 @water_damage trap.c:4771
-rng rn2(20)=19 @water_damage trap.c:4771
+rng rn2(20)=4 @water_damage trap.c:4792
+rng rn2(20)=4 @water_damage trap.c:4792
+rng rn2(20)=19 @water_damage trap.c:4792
 msg Your black potion dilutes.
-rng rn2(20)=15 @water_damage trap.c:4771
+rng rn2(20)=15 @water_damage trap.c:4792
 msg Your violet spellbook fades.
-rng rn2(8)=7 @rnd_nextto_goodpos trap.c:4956
-rng rn2(7)=0 @rnd_nextto_goodpos trap.c:4956
-rng rn2(6)=1 @rnd_nextto_goodpos trap.c:4956
-rng rn2(5)=1 @rnd_nextto_goodpos trap.c:4956
-rng rn2(4)=3 @rnd_nextto_goodpos trap.c:4956
-rng rn2(3)=0 @rnd_nextto_goodpos trap.c:4956
-rng rn2(2)=1 @rnd_nextto_goodpos trap.c:4956
-rng rn2(1)=0 @rnd_nextto_goodpos trap.c:4956
+rng rn2(8)=7 @rnd_nextto_goodpos trap.c:4977
+rng rn2(7)=0 @rnd_nextto_goodpos trap.c:4977
+rng rn2(6)=1 @rnd_nextto_goodpos trap.c:4977
+rng rn2(5)=1 @rnd_nextto_goodpos trap.c:4977
+rng rn2(4)=3 @rnd_nextto_goodpos trap.c:4977
+rng rn2(3)=0 @rnd_nextto_goodpos trap.c:4977
+rng rn2(2)=1 @rnd_nextto_goodpos trap.c:4977
+rng rn2(1)=0 @rnd_nextto_goodpos trap.c:4977
 msg You try to crawl out of the water.
 msg Pheew!  That was close.
-rng rn2(82)=51 @moveloop_core allmain.c:360
+rng rn2(82)=51 @moveloop_core allmain.c:376
 sq 10 5 typ=17 flags=0
 level timers n=0 list=[]
 hero y=4 moves=5 ux0=10 uy0=5 track={"cnt":4,"pnt":4,"sq":[[10,5],[10,5],[10,5],[10,5]]} pack=[{"o_id":47,"otyp":365,"quan":1,"spe":0,"corpsenm":-1,"owt":5,"known":1,"age":1,"invlet":97},{"o_id":49,"otyp":307,"quan":1,"spe":0,"corpsenm":0,"owt":20,"known":1,"dknown":1,"age":1,"invlet":98},{"o_id":50,"otyp":332,"quan":2,"spe":0,"corpsenm":-1,"owt":10,"known":1,"dknown":1,"age":1,"invlet":99},{"o_id":51,"otyp":308,"quan":1,"spe":0,"corpsenm":0,"owt":20,"oeroded":1,"known":1,"dknown":1,"age":1,"invlet":100},{"o_id":52,"otyp":407,"quan":1,"spe":0,"corpsenm":-1,"owt":50,"known":1,"age":1,"invlet":101}]
 cmd key s
-rng rn2(70)=3 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(82)=10 @moveloop_core allmain.c:360
+rng rn2(70)=3 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=10 @moveloop_core allmain.c:376
 hero moves=6 track={"cnt":5,"pnt":5,"sq":[[10,5],[10,5],[10,5],[10,5],[10,4]]}
 cmd key s
-rng rn2(70)=24 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(82)=52 @moveloop_core allmain.c:360
+rng rn2(70)=24 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=52 @moveloop_core allmain.c:376
 hero moves=7 track={"cnt":6,"pnt":6,"sq":[[10,5],[10,5],[10,5],[10,5],[10,4],[10,4]]}
 cmd key s
-rng rn2(70)=43 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(82)=76 @moveloop_core allmain.c:360
+rng rn2(70)=43 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=76 @moveloop_core allmain.c:376
 hero moves=8 track={"cnt":7,"pnt":7,"sq":[[10,5],[10,5],[10,5],[10,5],[10,4],[10,4],[10,4]]}
 cmd key s
-rng rn2(70)=33 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(82)=32 @moveloop_core allmain.c:360
+rng rn2(70)=33 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=32 @moveloop_core allmain.c:376
 hero moves=9 track={"cnt":8,"pnt":8,"sq":[[10,5],[10,5],[10,5],[10,5],[10,4],[10,4],[10,4],[10,4]]}

@@ -9,8 +9,8 @@ use crate::oracle::Draw;
 use crate::world::SimulationWorld;
 
 const RECORD: &str = "\
-5.0.0 9000 0 3 3 0 16 1 20260101 20250101 1000 Wiz Hum Mal Neu Hero0,killed by a newt
-5.0.0 8900 0 3 3 0 16 1 20260101 20250101 1001 Sam Hum Fem Neu Hero1,killed by a newt
+5.0.1 9000 0 3 3 0 16 1 20260101 20250101 1000 Wiz Hum Mal Neu Hero0,killed by a newt
+5.0.1 8900 0 3 3 0 16 1 20260101 20250101 1001 Sam Hum Fem Neu Hero1,killed by a newt
 4.0.0 8800 0 3 3 0 16 1 20260101 20250101 0 Pri Elf Mal Neu Hero2,killed by a newt
 ";
 

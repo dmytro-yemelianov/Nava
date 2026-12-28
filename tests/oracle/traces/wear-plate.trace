@@ -3,12 +3,12 @@
 # race: human
 # gender: female
 # align: neutral
-# St: 16
-# Dx: 16
-# Co: 18
-# In: 8
-# Wi: 7
-# Ch: 10
+# St: 14
+# Dx: 15
+# Co: 17
+# In: 12
+# Wi: 8
+# Ch: 12
 # hp: 16
 # hpmax: 16
 # pw: 2
@@ -22,12 +22,15 @@
 # encumbrance: Unencumbered
 # setup: wear-plate.lua
 # debug_flags: mongen=off hunger=off
-# end-St: 16
-# end-Dx: 16
-# end-Co: 18
-# end-In: 8
-# end-Wi: 7
-# end-Ch: 10
+# seed: 3605948728
+# now: 1797163200
+# script-hash: 5a6449affd609bf9
+# end-St: 14
+# end-Dx: 15
+# end-Co: 17
+# end-In: 12
+# end-Wi: 8
+# end-Ch: 12
 # end-hp: 16
 # end-hpmax: 16
 # end-pw: 2
@@ -42,16 +45,16 @@
 cmd key W
 ask What do you want to wear? [e or ?*]
 cmd yn e
-rng rn2(70)=40 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(88)=82 @moveloop_core allmain.c:360
-rng rn2(70)=68 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(88)=38 @moveloop_core allmain.c:360
-rng rn2(70)=5 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(88)=17 @moveloop_core allmain.c:360
-rng rn2(70)=25 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(88)=39 @moveloop_core allmain.c:360
-rng rn2(70)=8 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(88)=21 @moveloop_core allmain.c:360
+rng rn2(70)=7 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(85)=27 @moveloop_core allmain.c:376
+rng rn2(70)=47 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(85)=9 @moveloop_core allmain.c:376
+rng rn2(70)=54 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(85)=50 @moveloop_core allmain.c:376
+rng rn2(70)=31 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(85)=72 @moveloop_core allmain.c:376
+rng rn2(70)=62 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(85)=29 @moveloop_core allmain.c:376
 msg You finish your dressing maneuver.
 cmd key ^X
 menu Wizard the Valkyrie's attributes:
@@ -73,16 +76,16 @@ menu  Your wallet is empty.
 menu  Autopickup is off.
 menu
 menu Characteristics:
-menu  Your strength is 16.
-menu  Your dexterity is 16.
-menu  Your constitution is 18.
-menu  Your intelligence is 8.
-menu  Your wisdom is 7.
-menu  Your charisma is 10.
+menu  Your strength is 14.
+menu  Your dexterity is 15.
+menu  Your constitution is 17.
+menu  Your intelligence is 12.
+menu  Your wisdom is 8.
+menu  Your charisma is 12.
 menu
 menu Status:
 menu  You aren't hungry <900>.
-menu  You are unencumbered <-360>.
+menu  You are unencumbered <-285>.
 menu  You are wielding a spear.
 menu  You have basic skill with spear.
 menu
@@ -101,16 +104,16 @@ menu  Total elapsed playing time is none.
 cmd key T
 ask What do you want to take off? [ce or ?*]
 cmd yn e
-rng rn2(70)=66 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(88)=44 @moveloop_core allmain.c:360
-rng rn2(70)=10 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(88)=86 @moveloop_core allmain.c:360
-rng rn2(31)=5 @moveloop_core allmain.c:415
-rng rn2(70)=49 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(88)=74 @moveloop_core allmain.c:360
-rng rn2(70)=56 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(19)=2 @exercise attrib.c:509
-rng rn2(88)=48 @moveloop_core allmain.c:360
-rng rn2(70)=49 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(88)=56 @moveloop_core allmain.c:360
+rng rn2(70)=11 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(85)=83 @moveloop_core allmain.c:376
+rng rn2(70)=33 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(85)=32 @moveloop_core allmain.c:376
+rng rn2(70)=8 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(85)=39 @moveloop_core allmain.c:376
+rng rn2(70)=64 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(19)=6 @exercise attrib.c:509
+rng rn2(85)=6 @moveloop_core allmain.c:376
+rng rn2(70)=49 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(85)=0 @moveloop_core allmain.c:376
+rng rnd(3)=2 @moveloop_core allmain.c:377
 msg You finish taking off your mail.

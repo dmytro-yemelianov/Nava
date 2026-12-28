@@ -1,6 +1,6 @@
 ; w1-farsight-quick: quick_farsight: the same object, no map to look at
 @turns
-@want \A(?![\s\S]*You sense your)[\s\S]*cmd key s[\s\S]*@moveloop_core allmain.c:415
+@want \A(?![\s\S]*You sense your)[\s\S]*cmd key s[\s\S]*@moveloop_core allmain.c:431
 @options quick_farsight
 @retry 5
 yn-default n

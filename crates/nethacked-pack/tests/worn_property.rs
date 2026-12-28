@@ -83,7 +83,9 @@ fn absent_property_preserves_captured_pre_p07_export_hash_and_the_old_bundle_is_
     // Captured by pre-edit binary export/build, /tmp/netrust-p07-old.nhpack.
     // Rebaselined by M3 X1: the vanilla roles carry C's kits and skills.
     // Rebaselined by M3 R: roles carry no skill list (`RoleDef.skills` removed).
-    let old_hash = "sha256:6721aac2e52be343164b87b62b46b987db9083ee9925c32202e443ac608f53f8";
+    // Rebaselined for NetHack 5.0.1: objects.h gives the wands of stasis, locking and
+    // probing other probabilities.
+    let old_hash = "sha256:25516d74074006eff4d422957895f0dd9229c6f15bed38dfc877188ca84b2682";
     assert_eq!(ruleset_hash(&legacy), old_hash);
     let bundle =
         serde_json::json!({"format":1,"manifest":legacy.manifest,"ruleset":json,"hash":old_hash});

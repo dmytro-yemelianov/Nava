@@ -75,11 +75,11 @@ hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=11 luck=0 uluck=0 mo
 cmd key ^W
 ask For what do you wish?
 cmd line blessed The Eye of the Aethiopica
-rng rnd(2)=2 @next_ident mkobj.c:521
-rng rn2(10)=5 @mksobj_init mkobj.c:1063
-rng rn2(10)=1 @blessorcurse mkobj.c:1846
-rng rn2(3)=2 @nhl_rn2 nhlua.c:930
-rng rn2(2)=0 @nhl_rn2 nhlua.c:930
+rng rnd(2)=2 @next_ident mkobj.c:528
+rng rn2(10)=5 @mksobj_init mkobj.c:1069
+rng rn2(10)=1 @blessorcurse mkobj.c:1879
+rng rn2(3)=2 @nhl_rn2 nhlua.c:925
+rng rn2(2)=0 @nhl_rn2 nhlua.c:925
 win As you touch the Eye of the Aethiopica, its comforting power infuses you
 win with new energy.  You feel as if you can detect others' thoughts flowing
 win through it.  Although you yearn to wear the Eye of the Aethiopica and
@@ -87,7 +87,7 @@ win attack the Wizard of Yendor, you know you must return it to its rightful
 win owner, Neferet the Green.
 rng rn2(19)=12 @exercise attrib.c:509
 msg a - a pyramidal amulet named the Eye of the Aethiopica.
-rng rn2(100)=88 @makewish zap.c:6422
+rng rn2(100)=88 @makewish zap.c:6470
 hero uhave=16 ident=64 props=[[55,4096,0,0],[58,4096,0,0]] pack=[{"o_id":62,"otyp":201,"quan":1,"spe":0,"corpsenm":-1,"owt":20,"oartifact":33,"blessed":1,"known":1,"dknown":1,"invlet":97,"oname":"The Eye of the Aethiopica"}]
 cmd key ^X
 menu Wizard the Wizard's attributes:

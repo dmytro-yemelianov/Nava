@@ -28,8 +28,8 @@ class Copies(unittest.TestCase):
         self.root = Path(tempfile.mkdtemp())
         self.addCleanup(shutil.rmtree, self.root, True)
         self.write("crates/nethacked-data/src/generated/t.rs", GEN)
-        self.write("NetHack-5.0.0/include/global.h", HEADER)
-        (self.root / "NetHack-5.0.0/src").mkdir()
+        self.write("NetHack-5.0.1/include/global.h", HEADER)
+        (self.root / "NetHack-5.0.1/src").mkdir()
 
     def write(self, rel, text):
         p = self.root / rel
@@ -37,7 +37,7 @@ class Copies(unittest.TestCase):
         p.write_text(text)
 
     def run_find(self):
-        return fdc.find(self.root, self.root / "NetHack-5.0.0")
+        return fdc.find(self.root, self.root / "NetHack-5.0.1")
 
     def rules(self):
         return sorted((f[0], f[3]) for f in self.run_find())

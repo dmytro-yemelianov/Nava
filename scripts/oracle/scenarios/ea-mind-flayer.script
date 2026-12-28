@@ -1,7 +1,7 @@
 ; ea-mind-flayer: she eats a mind flayer corpse
 @turns
 @magic
-@want @cpostfx eat\.c:1284\b
+@want @cpostfx eat\.c:1289\b
 @retry 3
 yn-default n
 setup

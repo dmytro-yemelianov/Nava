@@ -75,12 +75,12 @@ hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=15 luck=0 uluck=0 mo
 cmd key ^W
 ask For what do you wish?
 cmd line novel named Mort
-rng rn2(2)=0 @rnd_otyp_by_namedesc objnam.c:3522
-rng rnd(2)=2 @next_ident mkobj.c:521
-rng rn2(17)=10 @blessorcurse mkobj.c:1846
-rng rn2(41)=29 @noveltitle do_name.c:1633
+rng rn2(2)=0 @rnd_otyp_by_namedesc objnam.c:3583
+rng rnd(2)=2 @next_ident mkobj.c:528
+rng rn2(17)=10 @blessorcurse mkobj.c:1879
+rng rn2(41)=29 @noveltitle do_name.c:1642
 msg a - a paperback book named Mort.
-rng rn2(100)=3 @makewish zap.c:6422
+rng rn2(100)=3 @makewish zap.c:6470
 hero ident=44 pack=[{"o_id":42,"otyp":408,"quan":1,"spe":0,"corpsenm":3,"owt":10,"dknown":1,"age":1,"invlet":97,"oname":"Mort"}]
 cmd key i
 menu Spellbooks
@@ -88,8 +88,8 @@ menu a paperback book named Mort
 cmd key r
 ask What do you want to read? [a or ?*]
 cmd yn a
-rng rn2(41)=40 @noveltitle do_name.c:1633
-rng rn2(11)=1 @choose_passage files.c:3463
+rng rn2(41)=40 @noveltitle do_name.c:1642
+rng rn2(11)=1 @choose_passage files.c:3491
 win Mort was getting interested in the rock.  It had curly shells in it, relics
 win of the early days of the world when the Creator had made creatures out of
 win stone, no-one knew why.
@@ -114,10 +114,10 @@ rng rnd(8)=8 @newhp attrib.c:1101
 rng rnd(2)=1 @newhp attrib.c:1103
 rng rn2(5)=2 @newpw exper.c:64
 msg Welcome to experience level 2.
-rng rn2(70)=40 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(94)=23 @moveloop_core allmain.c:360
+rng rn2(70)=40 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(94)=23 @moveloop_core allmain.c:376
 hero hp=910 hpmax=910 ulevel=2 moves=2 uexp=20 uen=503 uenmax=503 uhppeak=910 track={"cnt":1,"pnt":1,"sq":[[10,5]]}
 cmd key s
-rng rn2(70)=53 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(94)=68 @moveloop_core allmain.c:360
+rng rn2(70)=53 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(94)=68 @moveloop_core allmain.c:376
 hero moves=3 track={"cnt":2,"pnt":2,"sq":[[10,5],[10,5]]}

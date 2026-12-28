@@ -123,7 +123,7 @@ rng rn2(5)=2 @collect_coords teleport.c:700
 rng rn2(4)=3 @collect_coords teleport.c:700
 rng rn2(3)=0 @collect_coords teleport.c:700
 rng rn2(2)=0 @collect_coords teleport.c:700
-rng rnd(2)=2 @next_ident mkobj.c:521
+rng rnd(2)=2 @next_ident mkobj.c:528
 rng rnd(4)=1 @newmonhp makemon.c:1039
 rng rn2(2)=0 @makemon makemon.c:1279
 rng rn2(50)=47 @m_initinv makemon.c:826
@@ -176,7 +176,7 @@ rng rn2(5)=2 @collect_coords teleport.c:700
 rng rn2(4)=0 @collect_coords teleport.c:700
 rng rn2(3)=0 @collect_coords teleport.c:700
 rng rn2(2)=0 @collect_coords teleport.c:700
-rng rnd(2)=1 @next_ident mkobj.c:521
+rng rnd(2)=1 @next_ident mkobj.c:528
 rng rnd(4)=3 @newmonhp makemon.c:1039
 rng rn2(2)=1 @makemon makemon.c:1279
 rng rn2(50)=25 @m_initinv makemon.c:826
@@ -184,9 +184,9 @@ rng rn2(100)=58 @m_initinv makemon.c:828
 rng rn2(100)=43 @makemon makemon.c:1447
 rng rn2(12)=1 @mcalcmove mon.c:1164
 rng rn2(12)=10 @mcalcmove mon.c:1164
-rng rn2(70)=54 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=62 @moveloop_core allmain.c:360
-rng rn2(31)=15 @moveloop_core allmain.c:415
+rng rn2(70)=54 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=62 @moveloop_core allmain.c:376
+rng rn2(31)=15 @moveloop_core allmain.c:431
 mon 67 mnum=12 species=12 cham=-1 x=11 y=5 mux=10 muy=5 mhp=3 mhpmax=3 m_lev=0 movement=12 mtame=5 mpeaceful=1 malign=0 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] female=1 meverseen=1 mcorpsenm=-1 edog={"droptime":0,"dropdist":10000,"apport":8,"whistletime":0,"hungrytime":1001,"ogoal":[-1,-1],"abuse":0,"revivals":0,"mhpmax_penalty":0,"killed_by_u":0}
 mon 65 mnum=12 species=12 cham=-1 x=11 y=4 mux=10 muy=5 mhp=2 mhpmax=2 m_lev=0 movement=12 mtame=5 mpeaceful=1 malign=0 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] meverseen=1 mcorpsenm=-1 edog={"droptime":0,"dropdist":10000,"apport":8,"whistletime":0,"hungrytime":1001,"ogoal":[-1,-1],"abuse":0,"revivals":0,"mhpmax_penalty":0,"killed_by_u":0}
 hero moves=2 ident=68 uen=490 track={"cnt":1,"pnt":1,"sq":[[10,5]]} mtimedone=899 hero_seq=17

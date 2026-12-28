@@ -2,7 +2,7 @@
 @turns
 @magic
 @forms
-@want @demonpet uhitm\.c:2140\b
+@want @demonpet uhitm\.c:2156\b
 @retry 30
 yn-default n
 setup

@@ -333,6 +333,26 @@ fn a_chameleon_of_a_level_she_returns_to_is_itself_under_protection() {
     assert!(in_own_shape(&w, 1201));
 }
 
+// C: dog.c mon_arrive (With_you): `if (mtmp->mx) restore_cham(mtmp)`, for mnexto() might
+// have put it in limbo
+#[test]
+fn a_companion_without_room_goes_to_limbo_in_the_shape_it_has() {
+    let mut w = corridor(1);
+    mon(&mut w, M::HILL_ORC, at(HERO.0, HERO.1), 1203);
+    let cham = chameleon(&mut w, at(HERO.0 + 5, HERO.1 + 5), 1204);
+    walk::grant(&mut w, nethacked_data::Prop::ProtFromShapeChangers);
+    w.mon_arrive(cham, nethacked_sim::Arrival::WithYou, &mut Vec::new());
+    assert_eq!(
+        w.migrating[0].actor.mon.m_id, 1204,
+        "there is no room for it"
+    );
+    let m = &w.arena.actors[cham]; // it goes when the arrivals are over
+    let shape = w.ruleset.monster_for_actor(m).and_then(|d| d.id);
+    assert_eq!((m.coord.x, shape), (0, Some(M::JACKAL)));
+    assert!(m.mon.cham.is_some());
+    assert_eq!(m.mon.mstate & 0x100, 0, "MON_STILL_ARRIVING");
+}
+
 // C: dog.c:459-463 mon_arrive -> restore_cham
 #[test]
 fn a_chameleon_that_arrives_is_itself_under_protection() {

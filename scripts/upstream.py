@@ -44,7 +44,7 @@ import nhversion as nhv  # noqa: E402
 SCOPES = ("src", "include", "dat", "util", "sys")  # what CI checks out; a patch holds nothing else
 CLASSES = ("ported", "data", "unported", "other")
 SHA = re.compile(r"^[0-9a-f]{40}$")
-RELEASED = re.compile(r"^NetHack-(\d+)\.(\d+)\.(\d+)_Released$")
+RELEASED = re.compile(r"^NetHack-(\d+)\.(\d+)\.(\d+)_Released?$")
 SCAN_VERSION = 1  # a change of what scan_commit returns
 
 
@@ -454,8 +454,8 @@ def check(root):
         if not SHA.match(pin.get(k, "")):
             bad.append(f"pin.toml: {k} is not a full sha")
     base = Path(root) / nhv.DEFAULT_TREE
-    if base.is_dir() and nhv.tag(base) != pin["base"]:
-        bad.append(f"pin.toml: base is {pin['base']}, the tree {nhv.DEFAULT_TREE} is {nhv.tag(base)}")
+    if base.is_dir() and nhv.tag(base, root) != pin["base"]:
+        bad.append(f"pin.toml: base is {pin['base']}, the tree {nhv.DEFAULT_TREE} is {nhv.tag(base, root)}")
     seen = set()
     fixes = nhv.series(root)
     for i, p in enumerate(fixes, 1):

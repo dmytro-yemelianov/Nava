@@ -1,7 +1,7 @@
 ; ea-newt-none: she eats a newt corpse
 @turns
 @magic
-@want @eye_of_newt_buzz eat\.c:1106\b
+@want @eye_of_newt_buzz eat\.c:1111\b
 @retry 1
 yn-default n
 setup

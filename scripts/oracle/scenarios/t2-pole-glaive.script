@@ -1,9 +1,9 @@
 ; t2-pole-glaive: a glaive cuts
+@retry 150
 @turns
 @magic
 @forms
 @want glaive \(weapon in hands\)\..*?^msg You kill the jackal!
-@retry 6
 yn-default n
 setup
 identify

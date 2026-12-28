@@ -5,7 +5,7 @@
 @race human
 @gender male
 @align neutral
-@want @zap_dig dig\.c:1596\b
+@want @zap_dig dig\.c:1597\b
 @retry 3
 yn-default n
 setup

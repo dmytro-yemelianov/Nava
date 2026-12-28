@@ -89,7 +89,7 @@ msg You are blasted by the Orb of Detection's power!
 rng d(2,10)=13 @touch_artifact artifact.c:953
 rng rn2(2)=1 @exercise attrib.c:509
 msg The Orb of Detection is beyond your control!
-rng rn2(70)=14 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=7 @regen_hp allmain.c:662
-rng rn2(82)=1 @moveloop_core allmain.c:360
+rng rn2(70)=14 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=7 @regen_hp allmain.c:684
+rng rn2(82)=1 @moveloop_core allmain.c:376
 hero hp=888 moves=2 track={"cnt":1,"pnt":1,"sq":[[10,5]]}

@@ -150,7 +150,7 @@ fn ring_protection_ac_replays_the_trace() {
     // A new Valkyrie (C kit: +1 spear, +0 dagger, +3 small shield) puts on
     // an uncursed +2 ring of protection: ^X shows AC 6, then 4, "a small
     // defense bonus (+2)" and MC 1 ("You are warded.", insight.c:1800).
-    // Her kit has the lamp, as C had it: the ring is her `f`.
+    // Her kit has no lamp, as in C's game: the ring is her `e`.
     let t = oracle::load("ring-protection-ac");
     let config = CharacterConfig {
         role: RoleId::Valkyrie,
@@ -159,7 +159,7 @@ fn ring_protection_ac_replays_the_trace() {
     };
     let mut w = (1..)
         .map(|seed| SimulationWorld::new_with_character(seed, config.clone()))
-        .find(|w| w.arena.items_carried_by(w.player_id).len() == 5) // with the oil lamp
+        .find(|w| w.arena.items_carried_by(w.player_id).len() == 4) // without the oil lamp
         .unwrap();
     w.set_locale(Locale::En);
     let pid = w.player_id;
@@ -175,11 +175,11 @@ fn ring_protection_ac_replays_the_trace() {
             .iter()
             .any(|e| matches!(e, TraceEvent::Menu(m) if m.trim() == want))
     };
-    let put_on = "f - an opal ring (on right hand).";
+    let put_on = "e - a steel ring (on right hand).";
     assert_eq!(oracle::messages(&t), [put_on]);
     let ring = carry(&mut w, K::RIN_PROTECTION, 2);
     // the scenario never shows the ring, so its effect teaches nothing yet
-    unidentified(&mut w, ring, K::RIN_PROTECTION, "opal");
+    unidentified(&mut w, ring, K::RIN_PROTECTION, "steel");
     w.attach_tape(oracle::draws(&t));
     let item = w
         .arena

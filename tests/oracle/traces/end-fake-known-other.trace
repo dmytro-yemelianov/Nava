@@ -24,6 +24,7 @@
 # debug_flags: mongen=on hunger=off
 # seed: 3346286346
 # now: 1797163200
+# script-hash: 508886188090ea25
 # end-St: 16
 # end-Dx: 15
 # end-Co: 17
@@ -79,8 +80,8 @@ cmd yn a
 msg You hear a nearby thunderclap.
 msg You feel the air around you grow charged...
 msg Suddenly, you realize that Tyr has noticed you...
-rng rn2(4)=2 @godvoice pray.c:1425
-msg The voice of Tyr rings out: "So, mortal!  You dare desecrate my High Temple!"
+rng rn2(4)=0 @godvoice pray.c:1425
+msg The voice of Tyr booms out: "So, mortal!  You dare desecrate my High Temple!"
 msg Suddenly, a bolt of lightning strikes you!
 msg You fry to a crisp!
 ask Die?

@@ -24,13 +24,14 @@
 # debug_flags: mongen=on hunger=off
 # seed: 1089014216
 # now: 1797163200
+# script-hash: 720e8aab84d4097e
 # end-St: 11
 # end-Dx: 13
 # end-Co: 12
 # end-In: 12
 # end-Wi: 18
 # end-Ch: 9
-# end-hp: 896
+# end-hp: 894
 # end-hpmax: 900
 # end-pw: 500
 # end-pwmax: 500
@@ -70,43 +71,46 @@ level stair 70,18 up=1 ladder=0 to=7,5 traversed=0
 level floor
 level regions n=0 list=[]
 level timers n=0 list=[]
-mon 79 mnum=289 species=289 cham=-1 x=12 y=5 mux=0 muy=0 mhp=35 mhpmax=35 m_lev=7 movement=0 mtame=0 mpeaceful=0 malign=7 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] female=1 meverseen=1 minvent=[{"o_id":81,"otyp":80,"quan":1,"spe":0,"corpsenm":-1,"owt":15,"age":1}]
-hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=14 str=11 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=83 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=337 umonster=337 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=337 race=260 gold=0 ux0=33 uy0=15 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=500 uenmax=500 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=14 ublessed=0 multi=0 mon_moving=0 int=12 wis=18 dex=13 con=12 cha=9 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[] track={"cnt":0,"pnt":0,"sq":[]} spells=[[373,1,20000],[395,3,20000]] skills=[[10,1,4,0],[11,2,4,20],[12,1,4,0],[13,1,4,0],[14,1,4,0],[15,1,4,0],[16,1,3,0],[17,1,3,0],[18,1,3,0],[19,1,2,0],[20,1,2,0],[21,1,2,0],[22,1,2,0],[23,1,2,0],[24,1,2,0],[25,1,2,0],[27,1,3,0],[29,1,4,0],[30,1,4,0],[32,2,4,20],[35,1,2,0]] weaponslots=0 skillsadvanced=0 mh=0 mhmax=0 mtimedone=0 ulevelmax=1 macurr=[0,0,0,0,0,0] mamax=[0,0,0,0,0,0] amax=[11,12,18,13,12,9] uhpinc=[14,0,0,0,0,0,0,0,0,0,0,0,0,0] ueninc=[6,0,0,0,0,0,0,0,0,0,0,0,0,0] uspellprot=0 usptime=0 uspmtime=0 ugifts=0 pack=[]
+mon 78 mnum=289 species=289 cham=-1 x=12 y=5 mux=0 muy=0 mhp=32 mhpmax=32 m_lev=7 movement=0 mtame=0 mpeaceful=0 malign=7 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] female=1 meverseen=1 minvent=[{"o_id":83,"otyp":424,"quan":1,"spe":4,"corpsenm":-1,"owt":7,"cursed":1,"age":1},{"o_id":81,"otyp":23,"quan":12,"spe":0,"corpsenm":-1,"owt":12,"age":1},{"o_id":79,"otyp":88,"quan":1,"spe":0,"corpsenm":-1,"owt":50,"age":1}]
+hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=14 str=11 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=85 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=337 umonster=337 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=337 race=260 gold=0 ux0=33 uy0=15 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=500 uenmax=500 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=14 ublessed=0 multi=0 mon_moving=0 int=12 wis=18 dex=13 con=12 cha=9 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[] track={"cnt":0,"pnt":0,"sq":[]} spells=[[373,1,20000],[395,3,20000]] skills=[[10,1,4,0],[11,2,4,20],[12,1,4,0],[13,1,4,0],[14,1,4,0],[15,1,4,0],[16,1,3,0],[17,1,3,0],[18,1,3,0],[19,1,2,0],[20,1,2,0],[21,1,2,0],[22,1,2,0],[23,1,2,0],[24,1,2,0],[25,1,2,0],[27,1,3,0],[29,1,4,0],[30,1,4,0],[32,2,4,20],[35,1,2,0]] weaponslots=0 skillsadvanced=0 mh=0 mhmax=0 mtimedone=0 ulevelmax=1 macurr=[0,0,0,0,0,0] mamax=[0,0,0,0,0,0] amax=[11,12,18,13,12,9] uhpinc=[14,0,0,0,0,0,0,0,0,0,0,0,0,0] ueninc=[6,0,0,0,0,0,0,0,0,0,0,0,0,0] uspellprot=0 usptime=0 uspmtime=0 ugifts=0 lastinvnr=51 umconf=0 pack=[]
 vitals 289 born=1 died=0 flags=16
 cmd key #
 cmd ext turn
 msg Calling upon Raijin, you chant an arcane formula.
-rng rn2(19)=4 @exercise attrib.c:509
-rng rn2(12)=9 @mcalcmove mon.c:1164
-rng rn2(70)=46 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=64 @moveloop_core allmain.c:360
-rng rn2(31)=22 @moveloop_core allmain.c:415
-rng rn2(5)=3 @distfleeck monmove.c:538
-rng rn2(5)=3 @distfleeck monmove.c:538
-rng rn2(12)=6 @mcalcmove mon.c:1164
-rng rn2(70)=26 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=35 @moveloop_core allmain.c:360
-rng rn2(5)=1 @distfleeck monmove.c:538
-rng rn2(16)=3 @summonmu mhitu.c:972
-msg The water demon wields a thonged club!
-msg The water demon secures the tether on the thonged club.
-rng rnd(21)=9 @mattacku mhitu.c:810
-rng d(1,3)=1 @hitmu mhitu.c:1191
+rng rn2(19)=14 @exercise attrib.c:509
+rng rn2(12)=2 @mcalcmove mon.c:1164
+rng rn2(70)=20 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=39 @moveloop_core allmain.c:376
+rng rn2(31)=27 @moveloop_core allmain.c:431
+rng rn2(5)=2 @distfleeck monmove.c:539
+rng rn2(5)=2 @distfleeck monmove.c:539
+rng rn2(12)=2 @mcalcmove mon.c:1164
+rng rn2(70)=18 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=72 @moveloop_core allmain.c:376
+rng rn2(5)=2 @distfleeck monmove.c:539
+rng rn2(16)=1 @summonmu mhitu.c:972
+rng rnd(20)=11 @mattacku mhitu.c:916
+rng d(1,3)=2 @hitmu mhitu.c:1191
 msg The water demon hits!
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=2 @mhitm_knockback uhitm.c:5269
-rng rnd(22)=21 @mattacku mhitu.c:810
-rng d(1,3)=3 @hitmu mhitu.c:1191
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=1 @mhitm_knockback uhitm.c:5286
+rng rnd(21)=15 @mattacku mhitu.c:810
+rng d(1,3)=2 @hitmu mhitu.c:1191
+msg The water demon hits!
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=0 @mhitm_knockback uhitm.c:5286
+rng rnd(22)=1 @mattacku mhitu.c:810
+rng d(1,3)=2 @hitmu mhitu.c:1191
 msg The water demon bites!
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=0 @mhitm_knockback uhitm.c:5269
-rng rn2(12)=1 @mcalcmove mon.c:1164
-rng rn2(70)=56 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=28 @regen_hp allmain.c:662
-rng rn2(79)=72 @moveloop_core allmain.c:360
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=0 @mhitm_knockback uhitm.c:5286
+rng rn2(12)=6 @mcalcmove mon.c:1164
+rng rn2(70)=30 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=96 @regen_hp allmain.c:684
+rng rn2(79)=66 @moveloop_core allmain.c:376
 msg You can move again.
-mon 79 x=11 mux=10 muy=5 movement=12 mtrack=[[12,5],[0,0],[0,0],[0,0]] weapon_check=1 mw=81 minvent=[{"o_id":81,"otyp":80,"quan":1,"spe":0,"corpsenm":-1,"owt":15,"dknown":1,"bknown":1,"age":1,"owornmask":256}]
-hero hp=896 moves=4 track={"cnt":3,"pnt":3,"sq":[[10,5],[10,5],[10,5]]} spells=[[373,1,19997],[395,3,19997]]
+mon 78 x=11 mux=10 muy=5 movement=12 mtrack=[[12,5],[0,0],[0,0],[0,0]] weapon_check=1
+hero hp=894 moves=4 track={"cnt":3,"pnt":3,"sq":[[10,5],[10,5],[10,5]]} spells=[[373,1,19997],[395,3,19997]]
 cmd key s
 msg You already found a monster.  Use 'm' prefix to force another search.
 cmd key s

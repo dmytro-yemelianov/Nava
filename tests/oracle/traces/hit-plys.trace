@@ -24,13 +24,14 @@
 # debug_flags: mongen=on hunger=off
 # seed: 1036473134
 # now: 1797163200
+# script-hash: 0b5a2a3a473ac415
 # end-St: 18
 # end-Dx: 14
 # end-Co: 15
 # end-In: 8
 # end-Wi: 9
 # end-Ch: 9
-# end-hp: 1972
+# end-hp: 1961
 # end-hpmax: 2000
 # end-pw: 2
 # end-pwmax: 2
@@ -38,7 +39,7 @@
 # end-exp: 0
 # end-dlvl: 1
 # end-nutrition: 900
-# end-moves: 19
+# end-moves: 18
 # end-luck: 0
 # end-encumbrance: Unencumbered
 level begin dnum=0 dlevel=1 depth=1 ledger=1 cols=80 rows=21 nroom=0 flags={"noteleport":0,"hardfloor":0,"nommap":0,"shortsighted":0,"has_temple":0,"has_shop":0,"has_vault":0,"has_zoo":0,"has_court":0,"has_morgue":0,"has_beehive":0,"has_barracks":0,"has_swamp":0,"has_town":0,"sokoban_rules":0,"is_maze_lev":0,"is_cavernous_lev":0,"arboreal":0,"rndmongen":0,"deathdrops":1,"graveyard":0,"noautosearch":0,"fumaroles":0,"stormy":0,"temperature":0,"nfountains":0,"nsinks":0,"debug_mongen":0} special={"rogue":0,"water":0,"air":0,"fire":0,"earth":0,"astral":0,"stronghold":0,"knox":0,"medusa":0,"oracle":0,"valley":0,"sanctum":0,"wiz1":0,"bigroom":0,"juiblex":0,"mineend":0,"sokoban":0,"endgame":0,"hell":0,"quest":0,"mines":0,"wtower":0,"vtower":0,"invocation":0}
@@ -64,220 +65,253 @@ level row 17 typ=20{80} flags=0O{80} bits=00{80} seenv=00{80} roomno=00{80}
 level row 18 typ=20{80} flags=0O{80} bits=00{80} seenv=00{80} roomno=00{80}
 level row 19 typ=20{80} flags=0O{80} bits=00{80} seenv=00{80} roomno=00{80}
 level row 20 typ=20{80} flags=0O{80} bits=00{80} seenv=00{80} roomno=00{80}
+level doors n=0
+level dest updest=[8,5,8,5,-1,-1,-1,-1] dndest=[8,5,8,5,-1,-1,-1,-1]
 level stair 8,7 up=1 ladder=0 to=7,5 traversed=0
 level floor
-mon 56 mnum=8 species=8 cham=-1 x=9 y=5 mux=0 muy=0 mhp=17 mhpmax=17 m_lev=5 movement=0 mtame=0 mpeaceful=0 malign=0 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] female=1 meverseen=1
-hero x=8 y=5 dnum=0 dlevel=1 hp=2000 hpmax=2000 ulevel=1 str=18 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=57 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=6 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=0 ux0=9 uy0=11 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=2 uenmax=2 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 multi=0 mon_moving=0 multi_reason="" props=[[2,0,0,352321536]] track={"cnt":0,"pnt":0,"sq":[]} pack=[{"o_id":51,"otyp":27,"quan":1,"spe":1,"corpsenm":-1,"owt":30,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":256,"invlet":97},{"o_id":52,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":1024,"invlet":98},{"o_id":53,"otyp":150,"quan":1,"spe":3,"corpsenm":-1,"owt":30,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":8,"invlet":99},{"o_id":54,"otyp":293,"quan":1,"spe":0,"corpsenm":-1,"owt":20,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":100}]
+level regions n=0 list=[]
+level timers n=0 list=[]
+mon 56 mnum=8 species=8 cham=-1 x=9 y=5 mux=0 muy=0 mhp=23 mhpmax=23 m_lev=5 movement=0 mtame=0 mpeaceful=0 malign=0 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] female=1 meverseen=1
+hero x=8 y=5 dnum=0 dlevel=1 hp=2000 hpmax=2000 ulevel=1 str=18 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=57 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=6 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=0 ux0=9 uy0=11 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=2 uenmax=2 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 multi=0 mon_moving=0 int=8 wis=9 dex=14 con=15 cha=9 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[2,0,0,352321536]] track={"cnt":0,"pnt":0,"sq":[]} pack=[{"o_id":51,"otyp":27,"quan":1,"spe":1,"corpsenm":-1,"owt":30,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":256,"invlet":97},{"o_id":52,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":1024,"invlet":98},{"o_id":53,"otyp":150,"quan":1,"spe":3,"corpsenm":-1,"owt":30,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":8,"invlet":99},{"o_id":54,"otyp":293,"quan":1,"spe":0,"corpsenm":-1,"owt":20,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":100}]
 vitals 8 born=1 died=0 flags=0
 cmd key m
 cmd key s
-rng rn2(12)=3 @mcalcmove mon.c:1164
-rng rn2(70)=20 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(82)=4 @moveloop_core allmain.c:360
+rng rn2(12)=6 @mcalcmove mon.c:1164
+rng rn2(70)=14 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=36 @moveloop_core allmain.c:376
 cmd key m
 cmd key s
-rng rn2(5)=2 @distfleeck monmove.c:538
-rng rn2(4)=2 @dochug monmove.c:886
+rng rn2(12)=2 @mcalcmove mon.c:1164
+rng rn2(70)=19 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=8 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(5)=0 @distfleeck monmove.c:539
+rng rn2(4)=3 @dochug monmove.c:887
 mon 56 mux=8 muy=5
-hero moves=2 umovement=0 mon_moving=1 track={"cnt":1,"pnt":1,"sq":[[8,5]]}
+hero moves=3 umovement=0 mon_moving=1 track={"cnt":2,"pnt":2,"sq":[[8,5],[8,5]]}
 call mattacku 56
-rng rnd(20)=20 @mattacku mhitu.c:810
+rng rnd(20)=19 @mattacku mhitu.c:810
 call hitmu 56 aatyp=5 adtyp=14 damn=2 damd=4
-rng d(2,4)=3 @hitmu mhitu.c:1191
+rng d(2,4)=2 @hitmu mhitu.c:1191
 msg The gelatinous cube touches you!
-rng rn2(3)=1 @mhitm_ad_plys uhitm.c:3446
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=2 @mhitm_knockback uhitm.c:5269
-hero hp=1997
+rng rn2(3)=2 @mhitm_ad_plys uhitm.c:3462
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=5 @mhitm_knockback uhitm.c:5286
+hero hp=1998
 ret hitmu 1
 ret mattacku 0
 rng rn2(12)=4 @mcalcmove mon.c:1164
-rng rn2(70)=6 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=8 @regen_hp allmain.c:662
-rng rn2(82)=81 @moveloop_core allmain.c:360
+rng rn2(70)=39 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=11 @regen_hp allmain.c:684
+rng rn2(82)=49 @moveloop_core allmain.c:376
 cmd key m
 cmd key s
-rng rn2(5)=2 @distfleeck monmove.c:538
-rng rn2(4)=3 @dochug monmove.c:886
-hero hp=1998 moves=3 track={"cnt":2,"pnt":2,"sq":[[8,5],[8,5]]}
+rng rn2(5)=3 @distfleeck monmove.c:539
+rng rn2(4)=3 @dochug monmove.c:887
+hero hp=1999 moves=4 track={"cnt":3,"pnt":3,"sq":[[8,5],[8,5],[8,5]]}
 call mattacku 56
-rng rnd(20)=12 @mattacku mhitu.c:810
+rng rnd(20)=15 @mattacku mhitu.c:810
 call hitmu 56 aatyp=5 adtyp=14 damn=2 damd=4
 rng d(2,4)=4 @hitmu mhitu.c:1191
 msg The gelatinous cube touches you!
-rng rn2(3)=1 @mhitm_ad_plys uhitm.c:3446
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=4 @mhitm_knockback uhitm.c:5269
-hero hp=1994
+rng rn2(3)=0 @mhitm_ad_plys uhitm.c:3462
+rng rn2(10)=1 @mhitm_mgc_atk_negated uhitm.c:87
+msg You are frozen by the gelatinous cube!
+rng rnd(10)=6 @mhitm_ad_plys uhitm.c:3472
+rng rn2(2)=0 @exercise attrib.c:509
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=3 @mhitm_knockback uhitm.c:5286
+hero hp=1995 multi=-6 multi_reason="paralyzed by a gelatinous cube"
 ret hitmu 1
 ret mattacku 0
-rng rn2(12)=6 @mcalcmove mon.c:1164
-rng rn2(70)=34 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=71 @regen_hp allmain.c:662
-rng rn2(82)=47 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(12)=8 @mcalcmove mon.c:1164
-rng rn2(70)=19 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=11 @regen_hp allmain.c:662
-rng rn2(82)=40 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(12)=6 @mcalcmove mon.c:1164
-rng rn2(70)=5 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=7 @regen_hp allmain.c:662
-rng rn2(82)=80 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(12)=6 @mcalcmove mon.c:1164
-rng rn2(70)=1 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=92 @regen_hp allmain.c:662
-rng rn2(82)=16 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(12)=5 @mcalcmove mon.c:1164
-rng rn2(70)=15 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=44 @regen_hp allmain.c:662
-rng rn2(82)=10 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(5)=0 @distfleeck monmove.c:538
-rng rn2(4)=3 @dochug monmove.c:886
-hero hp=1996 moves=8 track={"cnt":7,"pnt":7,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+rng rn2(12)=0 @mcalcmove mon.c:1164
+rng rn2(70)=48 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=35 @regen_hp allmain.c:684
+rng rn2(82)=13 @moveloop_core allmain.c:376
+rng rn2(5)=3 @distfleeck monmove.c:539
+rng rn2(4)=2 @dochug monmove.c:887
+hero moves=5 multi=-5 track={"cnt":4,"pnt":4,"sq":[[8,5],[8,5],[8,5],[8,5]]}
 call mattacku 56
-rng rnd(20)=11 @mattacku mhitu.c:810
+rng rnd(20)=2 @mattacku mhitu.c:810
 call hitmu 56 aatyp=5 adtyp=14 damn=2 damd=4
-rng d(2,4)=5 @hitmu mhitu.c:1191
+rng d(2,4)=4 @hitmu mhitu.c:1191
 msg The gelatinous cube touches you!
-rng rn2(3)=2 @mhitm_ad_plys uhitm.c:3446
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=2 @mhitm_knockback uhitm.c:5269
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=3 @mhitm_knockback uhitm.c:5286
 hero hp=1991
 ret hitmu 1
 ret mattacku 0
+rng rn2(12)=0 @mcalcmove mon.c:1164
+rng rn2(70)=24 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=10 @regen_hp allmain.c:684
+rng rn2(82)=53 @moveloop_core allmain.c:376
+rng rn2(5)=0 @distfleeck monmove.c:539
+rng rn2(4)=1 @dochug monmove.c:887
+hero hp=1992 moves=6 multi=-4 track={"cnt":5,"pnt":5,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5]]}
+call mattacku 56
+rng rnd(20)=15 @mattacku mhitu.c:810
+call hitmu 56 aatyp=5 adtyp=14 damn=2 damd=4
+rng d(2,4)=7 @hitmu mhitu.c:1191
+msg The gelatinous cube touches you!
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=3 @mhitm_knockback uhitm.c:5286
+hero hp=1985
+ret hitmu 1
+ret mattacku 0
 rng rn2(12)=3 @mcalcmove mon.c:1164
-rng rn2(70)=45 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=58 @regen_hp allmain.c:662
-rng rn2(82)=60 @moveloop_core allmain.c:360
-rng rn2(31)=2 @moveloop_core allmain.c:415
-cmd key m
-cmd key s
-rng rn2(5)=3 @distfleeck monmove.c:538
-rng rn2(4)=3 @dochug monmove.c:886
-hero moves=9 track={"cnt":8,"pnt":8,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+rng rn2(70)=48 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=66 @regen_hp allmain.c:684
+rng rn2(82)=63 @moveloop_core allmain.c:376
+rng rn2(5)=3 @distfleeck monmove.c:539
+rng rn2(4)=3 @dochug monmove.c:887
+hero moves=7 multi=-3 track={"cnt":6,"pnt":6,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
 call mattacku 56
 rng rnd(20)=2 @mattacku mhitu.c:810
 call hitmu 56 aatyp=5 adtyp=14 damn=2 damd=4
 rng d(2,4)=3 @hitmu mhitu.c:1191
 msg The gelatinous cube touches you!
-rng rn2(3)=2 @mhitm_ad_plys uhitm.c:3446
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=1 @mhitm_knockback uhitm.c:5269
-hero hp=1988
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=5 @mhitm_knockback uhitm.c:5286
+hero hp=1982
 ret hitmu 1
 ret mattacku 0
-rng rn2(12)=6 @mcalcmove mon.c:1164
-rng rn2(70)=51 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=8 @regen_hp allmain.c:662
-rng rn2(19)=16 @exercise attrib.c:509
-rng rn2(82)=39 @moveloop_core allmain.c:360
+rng rn2(12)=7 @mcalcmove mon.c:1164
+rng rn2(70)=12 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=51 @regen_hp allmain.c:684
+rng rn2(82)=78 @moveloop_core allmain.c:376
+rng rn2(12)=7 @mcalcmove mon.c:1164
+rng rn2(70)=3 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=76 @regen_hp allmain.c:684
+rng rn2(82)=67 @moveloop_core allmain.c:376
+rng rn2(31)=28 @moveloop_core allmain.c:431
+rng rn2(12)=2 @mcalcmove mon.c:1164
+rng rn2(70)=68 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=70 @regen_hp allmain.c:684
+rng rn2(19)=6 @exercise attrib.c:509
+rng rn2(82)=42 @moveloop_core allmain.c:376
+msg You can move again.
 cmd key m
 cmd key s
-rng rn2(12)=4 @mcalcmove mon.c:1164
-rng rn2(70)=3 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=57 @regen_hp allmain.c:662
-rng rn2(82)=76 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(5)=3 @distfleeck monmove.c:538
-rng rn2(4)=2 @dochug monmove.c:886
-hero hp=1989 moves=11 track={"cnt":10,"pnt":10,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
-call mattacku 56
-rng rnd(20)=7 @mattacku mhitu.c:810
-call hitmu 56 aatyp=5 adtyp=14 damn=2 damd=4
-rng d(2,4)=6 @hitmu mhitu.c:1191
-msg The gelatinous cube touches you!
-rng rn2(3)=0 @mhitm_ad_plys uhitm.c:3446
-rng rn2(10)=8 @mhitm_mgc_atk_negated uhitm.c:87
-msg You are frozen by the gelatinous cube!
-rng rnd(10)=7 @mhitm_ad_plys uhitm.c:3456
-rng rn2(2)=1 @exercise attrib.c:509
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=5 @mhitm_knockback uhitm.c:5269
-hero hp=1983 multi=-7 multi_reason="paralyzed by a gelatinous cube"
-ret hitmu 1
-ret mattacku 0
-rng rn2(12)=1 @mcalcmove mon.c:1164
-rng rn2(70)=3 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=62 @regen_hp allmain.c:662
-rng rn2(82)=2 @moveloop_core allmain.c:360
-rng rn2(5)=3 @distfleeck monmove.c:538
-rng rn2(4)=1 @dochug monmove.c:886
-hero moves=12 multi=-6 track={"cnt":11,"pnt":11,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+rng rn2(5)=1 @distfleeck monmove.c:539
+rng rn2(4)=2 @dochug monmove.c:887
+hero moves=10 multi=0 multi_reason="" track={"cnt":9,"pnt":9,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
 call mattacku 56
 rng rnd(20)=19 @mattacku mhitu.c:810
 call hitmu 56 aatyp=5 adtyp=14 damn=2 damd=4
-rng d(2,4)=5 @hitmu mhitu.c:1191
+rng d(2,4)=7 @hitmu mhitu.c:1191
 msg The gelatinous cube touches you!
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=2 @mhitm_knockback uhitm.c:5269
-hero hp=1978
-ret hitmu 1
-ret mattacku 0
-rng rn2(12)=7 @mcalcmove mon.c:1164
-rng rn2(70)=20 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=8 @regen_hp allmain.c:662
-rng rn2(82)=54 @moveloop_core allmain.c:360
-rng rn2(12)=7 @mcalcmove mon.c:1164
-rng rn2(70)=28 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=8 @regen_hp allmain.c:662
-rng rn2(82)=33 @moveloop_core allmain.c:360
-rng rn2(12)=0 @mcalcmove mon.c:1164
-rng rn2(70)=53 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=77 @regen_hp allmain.c:662
-rng rn2(82)=14 @moveloop_core allmain.c:360
-rng rn2(5)=3 @distfleeck monmove.c:538
-rng rn2(4)=3 @dochug monmove.c:886
-hero hp=1980 moves=15 multi=-3 track={"cnt":14,"pnt":14,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
-call mattacku 56
-rng rnd(20)=14 @mattacku mhitu.c:810
-call hitmu 56 aatyp=5 adtyp=14 damn=2 damd=4
-rng d(2,4)=5 @hitmu mhitu.c:1191
-msg The gelatinous cube touches you!
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=1 @mhitm_knockback uhitm.c:5269
+rng rn2(3)=2 @mhitm_ad_plys uhitm.c:3462
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=1 @mhitm_knockback uhitm.c:5286
 hero hp=1975
 ret hitmu 1
 ret mattacku 0
+rng rn2(12)=9 @mcalcmove mon.c:1164
+rng rn2(70)=2 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=60 @regen_hp allmain.c:684
+rng rn2(82)=6 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
 rng rn2(12)=1 @mcalcmove mon.c:1164
-rng rn2(70)=57 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=44 @regen_hp allmain.c:662
-rng rn2(82)=46 @moveloop_core allmain.c:360
-rng rn2(5)=0 @distfleeck monmove.c:538
-rng rn2(4)=2 @dochug monmove.c:886
-hero moves=16 multi=-2 track={"cnt":15,"pnt":15,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+rng rn2(70)=8 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=1 @regen_hp allmain.c:684
+rng rn2(82)=52 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(5)=2 @distfleeck monmove.c:539
+rng rn2(4)=0 @dochug monmove.c:887
+rng rn2(5)=4 @distfleeck monmove.c:539
+hero hp=1976 moves=12 track={"cnt":11,"pnt":11,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+call mattacku 56
+rng rnd(20)=11 @mattacku mhitu.c:810
+call hitmu 56 aatyp=5 adtyp=14 damn=2 damd=4
+rng d(2,4)=4 @hitmu mhitu.c:1191
+msg The gelatinous cube touches you!
+rng rn2(3)=1 @mhitm_ad_plys uhitm.c:3462
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=0 @mhitm_knockback uhitm.c:5286
+hero hp=1972
+ret hitmu 1
+ret mattacku 0
+rng rn2(12)=5 @mcalcmove mon.c:1164
+rng rn2(70)=22 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=73 @regen_hp allmain.c:684
+rng rn2(82)=81 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(5)=0 @distfleeck monmove.c:539
+rng rn2(4)=1 @dochug monmove.c:887
+hero moves=13 track={"cnt":12,"pnt":12,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+call mattacku 56
+rng rnd(20)=4 @mattacku mhitu.c:810
+call hitmu 56 aatyp=5 adtyp=14 damn=2 damd=4
+rng d(2,4)=5 @hitmu mhitu.c:1191
+msg The gelatinous cube touches you!
+rng rn2(3)=2 @mhitm_ad_plys uhitm.c:3462
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=1 @mhitm_knockback uhitm.c:5286
+hero hp=1967
+ret hitmu 1
+ret mattacku 0
+rng rn2(12)=1 @mcalcmove mon.c:1164
+rng rn2(70)=57 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=44 @regen_hp allmain.c:684
+rng rn2(82)=46 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(5)=0 @distfleeck monmove.c:539
+rng rn2(4)=2 @dochug monmove.c:887
+hero moves=14 track={"cnt":13,"pnt":13,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
 call mattacku 56
 rng rnd(20)=19 @mattacku mhitu.c:810
 call hitmu 56 aatyp=5 adtyp=14 damn=2 damd=4
 rng d(2,4)=5 @hitmu mhitu.c:1191
 msg The gelatinous cube touches you!
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=3 @mhitm_knockback uhitm.c:5269
-hero hp=1970
+rng rn2(3)=0 @mhitm_ad_plys uhitm.c:3462
+rng rn2(10)=7 @mhitm_mgc_atk_negated uhitm.c:87
+msg You are frozen by the gelatinous cube!
+rng rnd(10)=1 @mhitm_ad_plys uhitm.c:3472
+rng rn2(2)=1 @exercise attrib.c:509
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=4 @mhitm_knockback uhitm.c:5286
+hero hp=1962 multi=-1 multi_reason="paralyzed by a gelatinous cube"
 ret hitmu 1
 ret mattacku 0
-rng rn2(12)=8 @mcalcmove mon.c:1164
-rng rn2(70)=43 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=13 @regen_hp allmain.c:662
-rng rn2(82)=48 @moveloop_core allmain.c:360
 rng rn2(12)=10 @mcalcmove mon.c:1164
-rng rn2(70)=24 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=77 @regen_hp allmain.c:662
-rng rn2(82)=38 @moveloop_core allmain.c:360
+rng rn2(70)=24 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=77 @regen_hp allmain.c:684
+rng rn2(82)=38 @moveloop_core allmain.c:376
 msg You can move again.
 cmd key m
 cmd key s
 rng rn2(12)=1 @mcalcmove mon.c:1164
-rng rn2(70)=44 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=8 @regen_hp allmain.c:662
-rng rn2(82)=32 @moveloop_core allmain.c:360
+rng rn2(70)=44 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=8 @regen_hp allmain.c:684
+rng rn2(82)=32 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(5)=4 @distfleeck monmove.c:539
+rng rn2(4)=1 @dochug monmove.c:887
+hero hp=1963 moves=16 multi=0 multi_reason="" track={"cnt":15,"pnt":15,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+call mattacku 56
+rng rnd(20)=3 @mattacku mhitu.c:810
+call hitmu 56 aatyp=5 adtyp=14 damn=2 damd=4
+rng d(2,4)=3 @hitmu mhitu.c:1191
+msg The gelatinous cube touches you!
+rng rn2(3)=2 @mhitm_ad_plys uhitm.c:3462
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=2 @mhitm_knockback uhitm.c:5286
+hero hp=1960
+ret hitmu 1
+ret mattacku 0
+rng rn2(12)=8 @mcalcmove mon.c:1164
+rng rn2(70)=37 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=80 @regen_hp allmain.c:684
+rng rn2(82)=67 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(12)=4 @mcalcmove mon.c:1164
+rng rn2(70)=54 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=4 @regen_hp allmain.c:684
+rng rn2(82)=27 @moveloop_core allmain.c:376

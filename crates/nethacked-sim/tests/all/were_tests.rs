@@ -153,7 +153,9 @@ fn the_were_change_draws_of_hit_were_agree() {
     assert!(!at_were, "{}", r.summary());
     // each draw, by day as hit-were was recorded, on a werejackal of the form
     // its line gives (were.c:17 the human, were.c:41 the beast)
-    let draws = were_change_draws("hit-were");
+    // the bite of 5.0.1's hit-were never turned it back; a holy water turned another
+    let mut draws = were_change_draws("hit-were");
+    draws.extend(were_change_draws("potion-water-holy-were-01"));
     assert!(draws.iter().any(|d| d.site.ends_with("were.c:17")));
     assert!(draws.iter().any(|d| d.site.ends_with("were.c:41")));
     for d in draws {

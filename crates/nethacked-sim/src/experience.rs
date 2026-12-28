@@ -198,6 +198,7 @@ impl SimulationWorld {
         if self.hero.upolyd() {
             let gain = self.monhp_per_lvl(self.player_id) as i32;
             let (mh, mhmax) = self.form_hp();
+            let mhmax = mhmax + gain; // setuhpmax
             self.set_form_hp((mh + gain).min(mhmax), mhmax);
         }
         let level = self.hero_level();

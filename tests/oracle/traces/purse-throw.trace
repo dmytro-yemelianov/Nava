@@ -3,12 +3,12 @@
 # race: human
 # gender: female
 # align: neutral
-# St: 18/04
-# Dx: 9
+# St: 15
+# Dx: 11
 # Co: 18
-# In: 9
-# Wi: 9
-# Ch: 8
+# In: 10
+# Wi: 10
+# Ch: 11
 # hp: 500
 # hpmax: 500
 # pw: 2
@@ -22,13 +22,16 @@
 # encumbrance: Unencumbered
 # setup: purse-throw.lua
 # debug_flags: mongen=off hunger=off
-# end-St: 18/04
-# end-Dx: 9
+# seed: 2400333341
+# now: 1797163200
+# script-hash: 22a384bfa45be3f1
+# end-St: 15
+# end-Dx: 11
 # end-Co: 18
-# end-In: 9
-# end-Wi: 9
-# end-Ch: 8
-# end-hp: 484
+# end-In: 10
+# end-Wi: 10
+# end-Ch: 11
+# end-hp: 477
 # end-hpmax: 500
 # end-pw: 2
 # end-pwmax: 2
@@ -43,78 +46,84 @@ cmd key t
 ask What do you want to throw? [$ or ?*]
 cmd yn 5
 cmd key $
-rng rnd(2)=1 @next_ident mkobj.c:521
+rng rnd(2)=1 @next_ident mkobj.c:528
 ask In what direction?
 cmd yn h
 msg The gold pieces miss the newt.
-rng rn2(12)=11 @mcalcmove mon.c:1164
-rng rn2(12)=7 @mcalcmove mon.c:1164
-rng rn2(70)=36 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(67)=20 @moveloop_core allmain.c:360
+rng rn2(12)=4 @mcalcmove mon.c:1164
+rng rn2(12)=1 @mcalcmove mon.c:1164
+rng rn2(70)=66 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(73)=12 @moveloop_core allmain.c:376
 cmd key t
 ask What do you want to throw? [$ or ?*]
 cmd yn 1
 cmd key $
-rng rnd(2)=1 @next_ident mkobj.c:521
+rng rnd(2)=1 @next_ident mkobj.c:528
 ask In what direction?
 cmd yn h
 msg The gold piece misses the newt.
-rng rn2(12)=8 @mcalcmove mon.c:1164
-rng rn2(12)=5 @mcalcmove mon.c:1164
-rng rn2(70)=25 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(67)=63 @moveloop_core allmain.c:360
+rng rn2(5)=4 @distfleeck monmove.c:539
+msg The soldier wields a knife!
+rng rn2(5)=4 @distfleeck monmove.c:539
+rng rnd(20)=4 @mattacku mhitu.c:810
+rng d(1,2)=2 @hitmu mhitu.c:1191
+msg The newt bites!
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=3 @mhitm_knockback uhitm.c:5286
+rng rn2(12)=7 @mcalcmove mon.c:1164
+rng rn2(12)=7 @mcalcmove mon.c:1164
+rng rn2(70)=15 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=86 @regen_hp allmain.c:684
+rng rn2(73)=42 @moveloop_core allmain.c:376
 cmd key t
 ask What do you want to throw? [$ or ?*]
 cmd yn 1
 cmd key $
-rng rnd(2)=2 @next_ident mkobj.c:521
+rng rnd(2)=1 @next_ident mkobj.c:528
 ask In what direction?
 cmd yn <
 msg The gold hits the ceiling, then falls back on top of your head.
 msg Fortunately, you are wearing a helm!
-rng rn2(5)=3 @distfleeck monmove.c:538
-msg The soldier wields a short sword!
-rng rn2(5)=3 @distfleeck monmove.c:538
-rng rnd(20)=3 @mattacku mhitu.c:806
-rng d(1,2)=1 @hitmu mhitu.c:1187
-msg The newt bites!
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=2 @mhitm_knockback uhitm.c:5269
+rng rn2(5)=4 @distfleeck monmove.c:539
+rng rn2(2)=1 @mswings_verb mhitu.c:120
+msg The soldier swings her knife.
+rng rnd(20)=11 @mattacku mhitu.c:916
+rng d(1,8)=8 @hitmu mhitu.c:1191
+rng rnd(3)=3 @dmgval weapon.c:265
+msg The soldier hits!
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=2 @mhitm_knockback uhitm.c:5286
 rng rn2(12)=7 @mcalcmove mon.c:1164
-rng rn2(12)=2 @mcalcmove mon.c:1164
-rng rn2(70)=38 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=44 @regen_hp allmain.c:659
-rng rn2(67)=35 @moveloop_core allmain.c:360
+rng rn2(12)=7 @mcalcmove mon.c:1164
+rng rn2(70)=18 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=78 @regen_hp allmain.c:684
+rng rn2(73)=36 @moveloop_core allmain.c:376
 cmd key t
 ask What do you want to throw? [$ or ?*]
 cmd yn 5
 cmd key $
-rng rnd(2)=2 @next_ident mkobj.c:521
+rng rnd(2)=2 @next_ident mkobj.c:528
 ask In what direction?
 cmd yn l
-rng rn2(4)=2 @ghitm dokick.c:317
+rng rn2(4)=1 @ghitm dokick.c:317
 msg The soldier catches the gold.
-rng rn2(3)=0 @ghitm dokick.c:379
+rng rn2(3)=2 @ghitm dokick.c:379
+rng rn2(5)=2 @ghitm dokick.c:381
 msg "That's not enough, coward!"
-rng rn2(5)=4 @distfleeck monmove.c:538
-msg The soldier thrusts her short sword.
-rng rnd(20)=9 @mattacku mhitu.c:912
-rng d(1,8)=7 @hitmu mhitu.c:1187
-rng rnd(6)=5 @dmgval weapon.c:265
+rng rn2(5)=0 @distfleeck monmove.c:539
+rng rn2(2)=0 @mswings_verb mhitu.c:120
+msg The soldier thrusts her knife.
+rng rnd(20)=13 @mattacku mhitu.c:916
+rng d(1,8)=6 @hitmu mhitu.c:1191
+rng rnd(3)=2 @dmgval weapon.c:265
 msg The soldier hits!
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=0 @mhitm_knockback uhitm.c:5269
-rng rn2(5)=3 @distfleeck monmove.c:538
-rng rnd(20)=3 @mattacku mhitu.c:806
-rng d(1,2)=2 @hitmu mhitu.c:1187
-msg The newt bites!
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=4 @mhitm_knockback uhitm.c:5269
-rng rn2(12)=10 @mcalcmove mon.c:1164
-rng rn2(12)=0 @mcalcmove mon.c:1164
-rng rn2(70)=16 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=73 @regen_hp allmain.c:659
-rng rn2(67)=50 @moveloop_core allmain.c:360
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=5 @mhitm_knockback uhitm.c:5286
+rng rn2(12)=7 @mcalcmove mon.c:1164
+rng rn2(12)=2 @mcalcmove mon.c:1164
+rng rn2(70)=30 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=87 @regen_hp allmain.c:684
+rng rn2(73)=22 @moveloop_core allmain.c:376
 cmd key t
 ask What do you want to throw? [$ or ?*]
 cmd yn 9
@@ -123,38 +132,44 @@ msg Count: 90
 cmd key 0
 msg Count: 900
 cmd key $
-rng rnd(2)=2 @next_ident mkobj.c:521
-ask In what direction?
-cmd yn l
-rng rn2(4)=3 @ghitm dokick.c:317
-msg The soldier catches the gold.
-rng rn2(3)=2 @ghitm dokick.c:379
-rng rn2(5)=2 @ghitm dokick.c:381
-msg "That should do.  Now beat it!"
-rng rn2(5)=3 @distfleeck monmove.c:538
-rng rnd(20)=18 @mattacku mhitu.c:806
-msg The newt just misses!
-rng rn2(12)=3 @mcalcmove mon.c:1164
-rng rn2(12)=7 @mcalcmove mon.c:1164
-rng rn2(70)=34 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=92 @regen_hp allmain.c:659
-rng rn2(67)=27 @moveloop_core allmain.c:360
-cmd key t
-ask What do you want to throw? [$ or ?*]
-cmd yn 5
-cmd key $
-rng rnd(2)=1 @next_ident mkobj.c:521
+rng rnd(2)=2 @next_ident mkobj.c:528
 ask In what direction?
 cmd yn l
 rng rn2(4)=1 @ghitm dokick.c:317
 msg The soldier catches the gold.
+rng rn2(3)=1 @ghitm dokick.c:379
+rng rn2(5)=4 @ghitm dokick.c:381
+msg "That should do.  Now beat it!"
+rng rn2(5)=4 @distfleeck monmove.c:539
+rng rn2(10)=2 @m_move monmove.c:1894
+rng rn2(5)=2 @distfleeck monmove.c:539
+rng rn2(5)=2 @distfleeck monmove.c:539
+rng rnd(20)=2 @mattacku mhitu.c:810
+rng d(1,2)=2 @hitmu mhitu.c:1191
+msg The newt bites!
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=4 @mhitm_knockback uhitm.c:5286
+rng rn2(12)=0 @mcalcmove mon.c:1164
+rng rn2(12)=6 @mcalcmove mon.c:1164
+rng rn2(70)=9 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=63 @regen_hp allmain.c:684
+rng rn2(73)=61 @moveloop_core allmain.c:376
+cmd key t
+ask What do you want to throw? [$ or ?*]
+cmd yn 5
+cmd key $
+rng rnd(2)=1 @next_ident mkobj.c:528
+ask In what direction?
+cmd yn l
+rng rn2(4)=3 @ghitm dokick.c:317
+msg The soldier catches the gold.
 rng rn2(3)=0 @ghitm dokick.c:379
 msg "Thanks for the tip, lady."
-rng rn2(5)=1 @distfleeck monmove.c:538
-rng rn2(10)=0 @m_move monmove.c:1891
-rng rn2(5)=0 @distfleeck monmove.c:538
+rng rn2(5)=3 @distfleeck monmove.c:539
+rng rn2(10)=6 @m_move monmove.c:1894
+rng rn2(5)=3 @distfleeck monmove.c:539
+rng rn2(12)=7 @mcalcmove mon.c:1164
 rng rn2(12)=11 @mcalcmove mon.c:1164
-rng rn2(12)=10 @mcalcmove mon.c:1164
-rng rn2(70)=18 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=40 @regen_hp allmain.c:659
-rng rn2(67)=42 @moveloop_core allmain.c:360
+rng rn2(70)=48 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=30 @regen_hp allmain.c:684
+rng rn2(73)=10 @moveloop_core allmain.c:376

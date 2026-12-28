@@ -1,7 +1,7 @@
 ; po-weapon-mid: a +5 sword
 @turns
 @magic
-@want @seffect_enchant_weapon read\.c:1669\b
+@want @seffect_enchant_weapon read\.c:1673\b
 @retry 3
 yn-default n
 setup

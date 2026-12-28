@@ -88,46 +88,46 @@ hero x=21 y=9 dnum=0 dlevel=1 hp=16 hpmax=16 ulevel=1 str=22 luck=0 uluck=0 more
 vitals 271 born=1 died=0 flags=0
 cmd key k
 rng rn2(12)=2 @mcalcmove mon.c:1164
-rng rn2(70)=55 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=55 @maybe_generate_rnd_mon allmain.c:175
 rng rn2(200)=11 @dosounds sounds.c:313
-rng rn2(70)=4 @moveloop_core allmain.c:360
+rng rn2(70)=4 @moveloop_core allmain.c:376
 mon 67 movement=24
 hero y=8 moves=2 ux0=21 uy0=9 track={"cnt":1,"pnt":1,"sq":[[21,8]]}
 cmd key k
-rng rn2(5)=2 @distfleeck monmove.c:538
+rng rn2(5)=2 @distfleeck monmove.c:539
 rng rn2(1)=0 @move_special priest.c:85
 rng rn2(2)=1 @move_special priest.c:85
 rng rn2(3)=0 @move_special priest.c:85
 rng rn2(4)=2 @move_special priest.c:85
 rng rn2(5)=0 @move_special priest.c:85
-rng rn2(5)=1 @distfleeck monmove.c:538
-rng rn2(5)=0 @distfleeck monmove.c:538
-rng rn2(5)=4 @distfleeck monmove.c:538
+rng rn2(5)=1 @distfleeck monmove.c:539
+rng rn2(5)=0 @distfleeck monmove.c:539
+rng rn2(5)=4 @distfleeck monmove.c:539
 rng rn2(12)=7 @mcalcmove mon.c:1164
-rng rn2(70)=10 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=10 @maybe_generate_rnd_mon allmain.c:175
 rng rn2(200)=110 @dosounds sounds.c:313
-rng rn2(70)=14 @moveloop_core allmain.c:360
+rng rn2(70)=14 @moveloop_core allmain.c:376
 mon 67 x=22 mux=21 muy=7 movement=12
 hero y=7 moves=3 uy0=8 track={"cnt":2,"pnt":2,"sq":[[21,8],[21,7]]}
 cmd key k
 msg "Velkommen, wizard!  Welcome to Tuktoyaktuk's general store!"
-rng rn2(5)=2 @distfleeck monmove.c:538
-rng rn2(5)=1 @distfleeck monmove.c:538
+rng rn2(5)=2 @distfleeck monmove.c:539
+rng rn2(5)=1 @distfleeck monmove.c:539
 rng rn2(12)=8 @mcalcmove mon.c:1164
-rng rn2(70)=46 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=46 @maybe_generate_rnd_mon allmain.c:175
 rng rn2(200)=110 @dosounds sounds.c:313
-rng rn2(70)=7 @moveloop_core allmain.c:360
+rng rn2(70)=7 @moveloop_core allmain.c:376
 sq 20 4 pile=[{"o_id":79,"otyp":240,"quan":1,"spe":17,"corpsenm":-1,"owt":15,"dknown":1,"age":1},{"o_id":65,"otyp":278,"quan":1,"spe":0,"corpsenm":-1,"owt":2,"known":1,"age":1}]
 sq 22 4 pile=[{"o_id":86,"otyp":293,"quan":1,"spe":0,"corpsenm":-1,"owt":20,"known":1,"dknown":1,"age":1}]
 mon 67 muy=6 eshk={"following":0,"shk":[21,5],"shd":[21,6],"shoptype":14,"shoproom":3,"billct":0,"robbed":0,"credit":0,"debit":0,"loan":0,"surcharge":0,"dismiss_kops":0,"shdnum":0,"shdlevel":1,"break_seq":0,"seq_peaceful":0,"visitct":1,"customer":"wizard","shknam":"Tuktoyaktuk","bill":[]}
 hero y=6 moves=4 uy0=7 ushops=[3] track={"cnt":3,"pnt":3,"sq":[[21,8],[21,7],[21,6]]}
 cmd key k
-rng rn2(5)=4 @distfleeck monmove.c:538
-rng rn2(5)=2 @distfleeck monmove.c:538
+rng rn2(5)=4 @distfleeck monmove.c:539
+rng rn2(5)=2 @distfleeck monmove.c:539
 rng rn2(12)=1 @mcalcmove mon.c:1164
-rng rn2(70)=3 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=3 @maybe_generate_rnd_mon allmain.c:175
 rng rn2(200)=195 @dosounds sounds.c:313
-rng rn2(70)=14 @moveloop_core allmain.c:360
+rng rn2(70)=14 @moveloop_core allmain.c:376
 sq 20 3 pile=[{"o_id":78,"otyp":333,"quan":1,"spe":0,"corpsenm":-1,"owt":5,"known":1,"dknown":1,"age":1}]
 sq 21 3 pile=[{"o_id":81,"otyp":197,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"dknown":1,"age":1}]
 sq 22 3 pile=[{"o_id":84,"otyp":292,"quan":1,"spe":0,"corpsenm":-1,"owt":15,"known":1,"dknown":1,"age":1}]
@@ -139,18 +139,18 @@ cmd key k
 win Things that are here:
 win a piece of cloth (for sale, 67 zorkmids)
 win 2 food rations (for sale, 120 zorkmids)
-rng rn2(5)=0 @distfleeck monmove.c:538
-rng rn2(5)=1 @distfleeck monmove.c:538
-rng rn2(5)=0 @distfleeck monmove.c:538
+rng rn2(5)=0 @distfleeck monmove.c:539
+rng rn2(5)=1 @distfleeck monmove.c:539
+rng rn2(5)=0 @distfleeck monmove.c:539
 rng rn2(1)=0 @move_special priest.c:85
 rng rn2(2)=1 @move_special priest.c:85
 rng rn2(3)=0 @move_special priest.c:85
 rng rn2(4)=0 @move_special priest.c:85
-rng rn2(5)=0 @distfleeck monmove.c:538
+rng rn2(5)=0 @distfleeck monmove.c:539
 rng rn2(12)=1 @mcalcmove mon.c:1164
-rng rn2(70)=60 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=60 @maybe_generate_rnd_mon allmain.c:175
 rng rn2(200)=171 @dosounds sounds.c:313
-rng rn2(70)=40 @moveloop_core allmain.c:360
+rng rn2(70)=40 @moveloop_core allmain.c:376
 sq 19 3 pile=[{"o_id":75,"otyp":336,"quan":1,"spe":0,"corpsenm":-1,"owt":5,"blessed":1,"known":1,"dknown":1,"age":1}]
 sq 23 3 pile=[{"o_id":87,"otyp":189,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"dknown":1,"age":1}]
 sq 21 4 pile=[{"o_id":82,"otyp":146,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"dknown":1,"age":1},{"o_id":63,"otyp":293,"quan":2,"spe":0,"corpsenm":-1,"owt":40,"known":1,"dknown":1,"age":1}]
@@ -162,28 +162,28 @@ cmd yn a
 msg You drop an apple.
 ask Tuktoyaktuk offers 4 gold pieces for your apple.  Sell it?
 cmd yn n
-rng rn2(5)=1 @distfleeck monmove.c:538
-rng rn2(5)=3 @distfleeck monmove.c:538
-rng rn2(5)=1 @distfleeck monmove.c:538
+rng rn2(5)=1 @distfleeck monmove.c:539
+rng rn2(5)=3 @distfleeck monmove.c:539
+rng rn2(5)=1 @distfleeck monmove.c:539
 rng rn2(1)=0 @move_special priest.c:85
 rng rn2(2)=1 @move_special priest.c:85
 rng rn2(3)=1 @move_special priest.c:85
 rng rn2(4)=2 @move_special priest.c:85
-rng rn2(5)=4 @distfleeck monmove.c:538
+rng rn2(5)=4 @distfleeck monmove.c:539
 rng rn2(12)=8 @mcalcmove mon.c:1164
-rng rn2(70)=45 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=45 @maybe_generate_rnd_mon allmain.c:175
 rng rn2(200)=26 @dosounds sounds.c:313
-rng rn2(70)=54 @moveloop_core allmain.c:360
+rng rn2(70)=54 @moveloop_core allmain.c:376
 sq 21 4 pile=[{"o_id":66,"otyp":277,"quan":1,"spe":0,"corpsenm":-1,"owt":2,"known":1,"dknown":1,"no_charge":1,"age":1,"invlet":97},{"o_id":82,"otyp":146,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"dknown":1,"age":1},{"o_id":63,"otyp":293,"quan":2,"spe":0,"corpsenm":-1,"owt":40,"known":1,"dknown":1,"age":1}]
 mon 67 x=20 y=4 movement=12
 hero moves=7 track={"cnt":6,"pnt":6,"sq":[[21,8],[21,7],[21,6],[21,5],[21,4],[21,4]]} pack=[]
 cmd key j
-rng rn2(5)=0 @distfleeck monmove.c:538
-rng rn2(5)=4 @distfleeck monmove.c:538
+rng rn2(5)=0 @distfleeck monmove.c:539
+rng rn2(5)=4 @distfleeck monmove.c:539
 rng rn2(12)=5 @mcalcmove mon.c:1164
-rng rn2(70)=35 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=35 @maybe_generate_rnd_mon allmain.c:175
 rng rn2(200)=21 @dosounds sounds.c:313
-rng rn2(70)=14 @moveloop_core allmain.c:360
+rng rn2(70)=14 @moveloop_core allmain.c:376
 mon 67 y=5 muy=5
 hero y=5 moves=8 uy0=4 track={"cnt":7,"pnt":7,"sq":[[21,8],[21,7],[21,6],[21,5],[21,4],[21,4],[21,5]]}
 cmd key k
@@ -191,12 +191,12 @@ msg a - an apple.
 win Other things that are here:
 win a piece of cloth (for sale, 67 zorkmids)
 win 2 food rations (for sale, 120 zorkmids)
-rng rn2(5)=2 @distfleeck monmove.c:538
-rng rn2(5)=0 @distfleeck monmove.c:538
+rng rn2(5)=2 @distfleeck monmove.c:539
+rng rn2(5)=0 @distfleeck monmove.c:539
 rng rn2(12)=0 @mcalcmove mon.c:1164
-rng rn2(70)=35 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=35 @maybe_generate_rnd_mon allmain.c:175
 rng rn2(200)=18 @dosounds sounds.c:313
-rng rn2(70)=23 @moveloop_core allmain.c:360
+rng rn2(70)=23 @moveloop_core allmain.c:376
 sq 21 4 pile=[{"o_id":82,"otyp":146,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"dknown":1,"age":1},{"o_id":63,"otyp":293,"quan":2,"spe":0,"corpsenm":-1,"owt":40,"known":1,"dknown":1,"age":1}]
 mon 67 x=21 muy=4 movement=24
 hero y=4 moves=9 uy0=5 track={"cnt":8,"pnt":8,"sq":[[21,8],[21,7],[21,6],[21,5],[21,4],[21,4],[21,5],[21,4]]} pack=[{"o_id":66,"otyp":277,"quan":1,"spe":0,"corpsenm":-1,"owt":2,"known":1,"dknown":1,"age":1,"invlet":97}]

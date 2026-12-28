@@ -142,9 +142,11 @@ impl Messages {
     }
 
     /// `do_oname`'s question (do_name.c:302): "What do you want to name this
-    /// dagger?"; `plural` is C's `is_plural(obj)`.
-    pub fn name_item(o: &ObjView, plural: bool, locale: Locale) -> String {
+    /// dagger?"; `plural` is C's `is_plural(obj)`, and `known` is of an
+    /// artifact that she has discovered: "... to name Sting?".
+    pub fn name_item(o: &ObjView, plural: bool, known: bool, locale: Locale) -> String {
         let (frame, last_r) = match locale {
+            Locale::En if known => (("What do you want to name ", "?"), "item"),
             Locale::En if plural => (("What do you want to name these ", "?"), "item"),
             Locale::En => (("What do you want to name this ", "?"), "item"),
             Locale::Uk => (("Яке ім'я дати: ", "?"), "предмет"),
@@ -354,7 +356,7 @@ mod tests {
         assert_eq!(q, format!("Call a ring called {}:", "x".repeat(62)));
         ring.oname = Some("y".repeat(62));
         ring.quan = 1;
-        let q = Messages::name_item(&ring, false, Locale::En);
+        let q = Messages::name_item(&ring, false, false, Locale::En);
         assert!(q.starts_with("What do you want to name this ring called x"));
         assert!(q.ends_with('?') && q.chars().count() <= 127, "{q}");
     }

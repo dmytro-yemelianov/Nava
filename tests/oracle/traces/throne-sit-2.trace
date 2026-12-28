@@ -24,6 +24,7 @@
 # debug_flags: mongen=off hunger=off
 # seed: 3213657248
 # now: 1797163200
+# script-hash: 9fae149f0adbc936
 # end-St: 17
 # end-Dx: 14
 # end-Co: 18
@@ -65,6 +66,7 @@ level row 18 typ=20202P{77}20 flags=0O0800{68}0100{8}08 bits=000006{77}00 seenv=
 level row 19 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
 level row 20 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
 level doors n=0
+level dest updest=[10,5,10,5,-1,-1,-1,-1] dndest=[10,5,10,5,-1,-1,-1,-1]
 level stair 70,18 up=1 ladder=0 to=7,5 traversed=0
 level floor
 level regions n=0 list=[]
@@ -78,8 +80,8 @@ msg You sit on the opulent throne.
 rng rnd(6)=4 @throne_sit_effect sit.c:45
 msg You feel somehow out of place...
 rng rn2(3)=2 @throne_sit_effect sit.c:225
-rng rn2(70)=59 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(82)=1 @moveloop_core allmain.c:360
+rng rn2(70)=59 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=1 @moveloop_core allmain.c:376
 hero moves=2 track={"cnt":1,"pnt":1,"sq":[[10,5]]}
 cmd key #
 cmd ext sit
@@ -92,14 +94,14 @@ rng rn2(21)=13 @safe_teleds teleport.c:738
 msg You materialize in a different location!
 rng rn2(3)=0 @throne_sit_effect sit.c:225
 msg The throne vanishes in a puff of logic.
-rng rn2(70)=55 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(82)=13 @moveloop_core allmain.c:360
-rng rn2(31)=1 @moveloop_core allmain.c:415
+rng rn2(70)=55 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=13 @moveloop_core allmain.c:376
+rng rn2(31)=1 @moveloop_core allmain.c:431
 sq 10 5 typ=25
 hero x=24 y=13 moves=3 ux0=10 uy0=5 track={"cnt":2,"pnt":2,"sq":[[10,5],[24,13]]}
 cmd key #
 cmd ext sit
 msg Having fun sitting on the floor?
-rng rn2(70)=61 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(82)=32 @moveloop_core allmain.c:360
+rng rn2(70)=61 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=32 @moveloop_core allmain.c:376
 hero moves=4 track={"cnt":3,"pnt":3,"sq":[[10,5],[24,13],[24,13]]}

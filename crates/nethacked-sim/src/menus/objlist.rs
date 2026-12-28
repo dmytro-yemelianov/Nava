@@ -41,14 +41,26 @@ impl SimulationWorld {
         sorted.extend(self.sortloot(&items, by).into_iter().map(MenuObj::Item));
         let title = flags.this_title.map(MenuLine::note);
         let mut rows: Vec<MenuLine<MenuObj>> = title.into_iter().collect();
+        let listed = items.first().map_or(Vec::new(), |id| self.nobj_chain(*id));
+        self.telling_sexes(&listed, |w| w.list_objects(&sorted, flags, &mut rows));
+        rows
+    }
+
+    /// The rows of the objects of `sorted`, by class or `flat`.
+    // C: part of pickup.c query_objlist
+    fn list_objects(
+        &mut self,
+        sorted: &[MenuObj],
+        flags: ObjlistFlags,
+        rows: &mut Vec<MenuLine<MenuObj>>,
+    ) {
         let venom = flags.venom.then_some(ItemClass::Venom);
         if flags.flat {
-            self.push_objects(&sorted, flags, true, &mut rows);
-            return rows;
+            return self.push_objects(sorted, flags, true, rows);
         }
         let mut first = true;
         for c in self.inv_order().into_iter().chain(venom) {
-            let mut of_class = sorted.clone();
+            let mut of_class = sorted.to_vec();
             of_class.retain(|obj| obj.class(self) == c);
             if of_class.is_empty() {
                 continue;
@@ -57,10 +69,9 @@ impl SimulationWorld {
                 heading: true,
                 ..MenuLine::note(Messages::let_to_name(Some(c), false, self.locale))
             });
-            self.push_objects(&of_class, flags, first, &mut rows);
+            self.push_objects(&of_class, flags, first, rows);
             first = false;
         }
-        rows
     }
 
     /// A row for each of `objs`; gold that is the first row of all has the letter `$`.

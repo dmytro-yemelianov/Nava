@@ -1,6 +1,7 @@
 ; temple-coaligned: the hero walks into a temple of her own alignment: the priest's
 ; greeting (intemple, priest.c) and two donations by #chat: 50, under what the
 ; priest asks (priest_talk: "Cheapskate."), and 1600, which buys protection
+@seed 27
 @turns
 @want ^msg The priest of Odin intones
 @timeout 60

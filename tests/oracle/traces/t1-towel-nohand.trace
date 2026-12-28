@@ -76,8 +76,8 @@ cmd key w
 ask What do you want to wield? [- b or ?*]
 cmd yn b
 msg The two-handed sword welds itself to your hands!
-rng rn2(70)=33 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=40 @moveloop_core allmain.c:360
+rng rn2(70)=33 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=40 @moveloop_core allmain.c:376
 hero moves=2 track={"cnt":1,"pnt":1,"sq":[[10,5]]} hero_seq=17 pack=[{"o_id":46,"otyp":234,"quan":1,"spe":0,"corpsenm":-1,"owt":5,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":97},{"o_id":47,"otyp":55,"quan":1,"spe":0,"corpsenm":-1,"owt":150,"cursed":1,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":256,"invlet":98}]
 cmd key a
 ask What do you want to use or apply? [a or ?*]

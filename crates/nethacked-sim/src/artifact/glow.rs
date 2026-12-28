@@ -2,13 +2,14 @@
 //! of the Master Key (C artifact.c), and the count of the monsters in view that
 //! drives the first (C display.c `see_monsters`).
 
-use nethacked_arena::ItemId;
+use nethacked_arena::{ActorId, ItemId};
 use nethacked_data::{Prop, WornMask};
 use nethacked_i18n::objnam::Shine;
 use nethacked_i18n::{Glowing, Imagined, Messages};
 use nethacked_types::{Coord, Tile};
 
 use crate::events::GameEvent;
+use crate::mtravel::{is_parked, MON_STILL_ARRIVING};
 use crate::uhitm::Shown;
 use crate::world::{say, SimulationWorld};
 
@@ -52,7 +53,12 @@ impl SimulationWorld {
             return 0;
         }
         let of_kind = |m| self.mdat(m).is_some_and(|d| d.flags2 & kinds as u32 != 0);
-        self.fmon().into_iter().filter(|m| of_kind(*m)).count() as i32
+        let counts = |&id: &ActorId| {
+            let m = &self.arena.actors[id];
+            let away = is_parked(m) || m.mon.mstate & MON_STILL_ARRIVING != 0;
+            !self.deadmonster(id) && !away && of_kind(id)
+        };
+        self.fmon().into_iter().filter(counts).count() as i32
     }
 
     /// C `Sting_effects(orc_count)`: the glow of Sting, Orcrist and Grimtooth

@@ -1,10 +1,10 @@
 ; s1-mount-rusty: rusty armor is too stiff
+@retry 150
 @turns
 @magic
 @forms
 @nowizard
 @want too stiff
-@retry 10
 yn-default n
 setup
 identify

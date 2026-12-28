@@ -24,6 +24,7 @@
 # debug_flags: mongen=on hunger=off
 # seed: 1016964896
 # now: 1797163200
+# script-hash: e179095a8b56cdab
 # end-St: 18/02
 # end-Dx: 11
 # end-Co: 18
@@ -65,6 +66,7 @@ level row 18 typ=20202P{77}20 flags=0O0800{68}0100{8}08 bits=000006{77}00 seenv=
 level row 19 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
 level row 20 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
 level doors n=0
+level dest updest=[10,5,10,5,-1,-1,-1,-1] dndest=[10,5,10,5,-1,-1,-1,-1]
 level stair 70,18 up=1 ladder=0 to=7,5 traversed=0
 level floor
 level regions n=0 list=[]
@@ -75,33 +77,33 @@ cmd key a
 ask What do you want to use or apply? [a or ?*]
 cmd yn a
 msg You now wield a pick-axe.
-rng rn2(70)=30 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(73)=4 @moveloop_core allmain.c:360
+rng rn2(70)=30 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(73)=4 @moveloop_core allmain.c:376
 hero moves=2 track={"cnt":1,"pnt":1,"sq":[[10,5]]} pack=[{"o_id":50,"otyp":259,"quan":1,"spe":3,"corpsenm":-1,"owt":100,"blessed":1,"dknown":1,"age":1,"owornmask":256,"invlet":97}]
 ask In what direction do you want to dig? [>]
 cmd yn >
 msg You start digging downward.
-rng rn2(70)=56 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(73)=65 @moveloop_core allmain.c:360
+rng rn2(70)=56 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(73)=65 @moveloop_core allmain.c:376
 rng rn2(5)=4 @dig dig.c:366
-rng rn2(70)=35 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(73)=40 @moveloop_core allmain.c:360
+rng rn2(70)=35 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(73)=40 @moveloop_core allmain.c:376
 rng rn2(5)=4 @dig dig.c:366
-rng rn2(70)=6 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(73)=53 @moveloop_core allmain.c:360
+rng rn2(70)=6 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(73)=53 @moveloop_core allmain.c:376
 rng rn2(5)=3 @dig dig.c:366
 msg You dig a pit in the floor.
 msg The headstone falls into the pit!
-rng rn2(4)=1 @digactualhole dig.c:739
+rng rn2(4)=1 @digactualhole dig.c:740
 rng rn2(2)=0 @exercise attrib.c:509
-rng rn2(5)=3 @dig_up_grave dig.c:1058
+rng rn2(5)=3 @dig_up_grave dig.c:1059
 msg You've disturbed a tomb!
-rng rn2(9)=1 @mkclass_aligned makemon.c:1934
-rng rn2(9)=1 @mkclass_aligned makemon.c:1934
-rng rn2(2)=0 @mkclass_aligned makemon.c:1946
-rng rn2(9)=0 @mkclass_aligned makemon.c:1934
-rng rn2(2)=1 @mkclass_aligned makemon.c:1946
-rng rnd(3)=3 @mkclass_aligned makemon.c:1969
+rng rn2(9)=1 @mkclass_aligned makemon.c:1937
+rng rn2(9)=1 @mkclass_aligned makemon.c:1937
+rng rn2(2)=0 @mkclass_aligned makemon.c:1949
+rng rn2(9)=0 @mkclass_aligned makemon.c:1937
+rng rn2(2)=1 @mkclass_aligned makemon.c:1949
+rng rnd(3)=3 @mkclass_aligned makemon.c:1972
 rng rn2(8)=0 @collect_coords teleport.c:700
 rng rn2(7)=4 @collect_coords teleport.c:700
 rng rn2(6)=1 @collect_coords teleport.c:700
@@ -147,26 +149,26 @@ rng rn2(5)=1 @collect_coords teleport.c:700
 rng rn2(4)=3 @collect_coords teleport.c:700
 rng rn2(3)=0 @collect_coords teleport.c:700
 rng rn2(2)=1 @collect_coords teleport.c:700
-rng rnd(2)=2 @next_ident mkobj.c:521
+rng rnd(2)=2 @next_ident mkobj.c:528
 rng d(3,8)=16 @newmonhp makemon.c:1042
 rng rn2(2)=1 @makemon makemon.c:1279
 rng rn2(7)=2 @m_initinv makemon.c:773
-rng rnd(2)=2 @next_ident mkobj.c:521
-rng rn2(10)=5 @mksobj_init mkobj.c:1086
-rng rn2(11)=3 @mksobj_init mkobj.c:1090
-rng rn2(10)=7 @mksobj_init mkobj.c:1093
-rng rn2(10)=3 @blessorcurse mkobj.c:1846
-rng rn2(100)=90 @mkobj_erosions mkobj.c:202
-rng rn2(80)=22 @mkobj_erosions mkobj.c:205
-rng rn2(80)=28 @mkobj_erosions mkobj.c:211
-rng rn2(1000)=28 @mkobj_erosions mkobj.c:219
+rng rnd(2)=2 @next_ident mkobj.c:528
+rng rn2(10)=5 @mksobj_init mkobj.c:1092
+rng rn2(11)=3 @mksobj_init mkobj.c:1096
+rng rn2(10)=7 @mksobj_init mkobj.c:1099
+rng rn2(10)=3 @blessorcurse mkobj.c:1879
+rng rn2(100)=90 @mkobj_erosions mkobj.c:203
+rng rn2(80)=22 @mkobj_erosions mkobj.c:206
+rng rn2(80)=28 @mkobj_erosions mkobj.c:212
+rng rn2(1000)=28 @mkobj_erosions mkobj.c:220
 rng rn2(50)=46 @m_initinv makemon.c:826
 rng rn2(100)=7 @m_initinv makemon.c:828
 rng rn2(100)=40 @makemon makemon.c:1447
 msg You stop digging.
 rng rn2(12)=4 @mcalcmove mon.c:1164
-rng rn2(70)=23 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(73)=63 @moveloop_core allmain.c:360
+rng rn2(70)=23 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(73)=63 @moveloop_core allmain.c:376
 sq 10 5 typ=25 trap={"ttyp":11,"seen":1,"once":0,"madeby_u":1,"dnum":-1,"dlevel":-1,"launch":[-1,-1],"conjoined":0} engr={}
 mon 51 mnum=188 species=188 cham=-1 x=9 y=4 mux=10 muy=5 mhp=16 mhpmax=16 m_lev=3 movement=12 mtame=0 mpeaceful=0 malign=5 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] female=1 invis_blkd=1 meverseen=1 misc_worn_check=2 minvent=[{"o_id":53,"otyp":138,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"dknown":1,"age":5,"owornmask":2}]
 hero moves=6 ident=55 utrap=3 utraptype=2 digging={"effort":56,"level":[0,-1],"pos":[10,5],"lastdigtime":0,"down":1,"chew":0,"warned":0,"quiet":0} track={"cnt":5,"pnt":5,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5]]}

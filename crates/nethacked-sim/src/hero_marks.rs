@@ -19,6 +19,12 @@ pub struct TrapInfo {
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct HeroMarks {
+    /// C `questlua` (questpgr.c): this program has its interpreter for the quest's texts.
+    #[serde(skip)]
+    pub questlua: bool,
+    /// C `gu.uasmon_generation`: the serial of the hero's form, one for each `set_uasmon`.
+    #[serde(skip)]
+    pub uasmon_generation: u32,
     /// C `gu.unweapon`: the next blow first says that she bashes. A load
     /// sets it again (restore.c).
     #[serde(skip)]
@@ -57,6 +63,8 @@ pub struct HeroMarks {
 impl Default for HeroMarks {
     fn default() -> Self {
         Self {
+            questlua: false,
+            uasmon_generation: 0,
             unweapon: false,
             polearm_hitmon: None,
             snickersnee_turn: 0,

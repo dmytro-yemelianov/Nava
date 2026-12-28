@@ -2,7 +2,7 @@
 @end
 @turns
 @cap 800
-@want (?=.*ask Die\?).*(You sink|burn|lava)
+@want \A(?=.*ask Die\?).*(You sink|burn|lava)
 @nowizard
 @magic
 setup

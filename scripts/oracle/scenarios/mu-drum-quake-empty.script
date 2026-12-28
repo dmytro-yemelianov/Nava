@@ -1,4 +1,5 @@
 ; mu-drum-quake-empty: the hero improvises on uncursed drum of earthquake (0:0)
+@retry 150
 @turns
 @want ^msg [^\n]*You pull off a stepper\.
 yn-default n

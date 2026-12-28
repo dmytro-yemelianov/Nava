@@ -24,6 +24,7 @@
 # debug_flags: mongen=off hunger=off
 # seed: 4168033254
 # now: 1797163200
+# script-hash: 7bed77c73c876170
 # end-St: 18
 # end-Dx: 12
 # end-Co: 16
@@ -65,6 +66,7 @@ level row 18 typ=20202P{77}20 flags=0O0800{68}0100{8}08 bits=000006{77}00 seenv=
 level row 19 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
 level row 20 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
 level doors n=0
+level dest updest=[10,5,10,5,-1,-1,-1,-1] dndest=[10,5,10,5,-1,-1,-1,-1]
 level stair 70,18 up=1 ladder=0 to=7,5 traversed=0
 level floor
 level regions n=0 list=[]
@@ -76,103 +78,103 @@ vitals 158 born=1 died=0 flags=0
 cmd key l
 ask Really step onto that arrow trap?
 cmd yn y
-rng rn2(5)=1 @dotrap trap.c:3038
+rng rn2(5)=1 @dotrap trap.c:3058
 msg An arrow shoots out at you!
-rng rnd(2)=2 @next_ident mkobj.c:521
-rng rn2(6)=5 @mksobj_init mkobj.c:877
-rng rn2(11)=1 @mksobj_init mkobj.c:878
-rng rn2(10)=5 @mksobj_init mkobj.c:881
-rng rn2(10)=5 @blessorcurse mkobj.c:1846
-rng rn2(100)=17 @mksobj_init mkobj.c:886
+rng rnd(2)=2 @next_ident mkobj.c:528
+rng rn2(6)=5 @mksobj_init mkobj.c:884
+rng rn2(11)=1 @mksobj_init mkobj.c:885
+rng rn2(10)=5 @mksobj_init mkobj.c:888
+rng rn2(10)=5 @blessorcurse mkobj.c:1879
+rng rn2(100)=17 @mksobj_init mkobj.c:893
 rng rnd(6)=5 @dmgval weapon.c:265
 rng rnd(20)=8 @thitu mthrowu.c:106
 msg You are hit by an arrow!
 rng rn2(2)=1 @exercise attrib.c:509
-rng rn2(70)=38 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=48 @regen_hp allmain.c:662
-rng rn2(76)=41 @moveloop_core allmain.c:360
+rng rn2(70)=38 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=48 @regen_hp allmain.c:684
+rng rn2(76)=41 @moveloop_core allmain.c:376
 sq 11 5 trap={"ttyp":1,"seen":1,"once":1,"madeby_u":0,"dnum":-1,"dlevel":-1,"launch":[-1,-1]}
 hero x=11 hp=895 moves=2 ident=62 ux0=10 uy0=5 track={"cnt":1,"pnt":1,"sq":[[11,5]]}
 cmd key h
-rng rn2(70)=7 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=20 @regen_hp allmain.c:662
-rng rn2(76)=27 @moveloop_core allmain.c:360
+rng rn2(70)=7 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=20 @regen_hp allmain.c:684
+rng rn2(76)=27 @moveloop_core allmain.c:376
 hero x=10 moves=3 ux0=11 track={"cnt":2,"pnt":2,"sq":[[11,5],[10,5]]}
 cmd key l
 ask Really step onto that arrow trap?
 cmd yn y
-rng rn2(5)=2 @dotrap trap.c:3038
-rng rn2(15)=12 @trapeffect_arrow_trap trap.c:1199
+rng rn2(5)=2 @dotrap trap.c:3058
+rng rn2(15)=12 @trapeffect_arrow_trap trap.c:1202
 msg An arrow shoots out at you!
-rng rnd(2)=1 @next_ident mkobj.c:521
-rng rn2(6)=5 @mksobj_init mkobj.c:877
-rng rn2(11)=5 @mksobj_init mkobj.c:878
-rng rn2(10)=0 @mksobj_init mkobj.c:881
-rng rne(3)=1 @mksobj_init mkobj.c:883
-rng rn2(100)=53 @mksobj_init mkobj.c:886
-rng rn2(100)=42 @mkobj_erosions mkobj.c:202
-rng rn2(80)=71 @mkobj_erosions mkobj.c:205
-rng rn2(80)=56 @mkobj_erosions mkobj.c:211
-rng rn2(1000)=681 @mkobj_erosions mkobj.c:219
+rng rnd(2)=1 @next_ident mkobj.c:528
+rng rn2(6)=5 @mksobj_init mkobj.c:884
+rng rn2(11)=5 @mksobj_init mkobj.c:885
+rng rn2(10)=0 @mksobj_init mkobj.c:888
+rng rne(3)=1 @mksobj_init mkobj.c:890
+rng rn2(100)=53 @mksobj_init mkobj.c:893
+rng rn2(100)=42 @mkobj_erosions mkobj.c:203
+rng rn2(80)=71 @mkobj_erosions mkobj.c:206
+rng rn2(80)=56 @mkobj_erosions mkobj.c:212
+rng rn2(1000)=681 @mkobj_erosions mkobj.c:220
 rng rnd(6)=6 @dmgval weapon.c:265
 rng rnd(20)=14 @thitu mthrowu.c:106
 msg You are almost hit by an arrow.
-rng rn2(70)=18 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=32 @regen_hp allmain.c:662
-rng rn2(76)=30 @moveloop_core allmain.c:360
+rng rn2(70)=18 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=32 @regen_hp allmain.c:684
+rng rn2(76)=30 @moveloop_core allmain.c:376
 sq 11 5 pile=[{"o_id":62,"otyp":18,"quan":1,"spe":-1,"corpsenm":-1,"owt":1,"cursed":1,"dknown":1,"age":3}]
 hero x=11 moves=4 ident=63 ux0=10 track={"cnt":3,"pnt":3,"sq":[[11,5],[10,5],[11,5]]}
 cmd key h
-rng rn2(70)=47 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=7 @regen_hp allmain.c:662
-rng rn2(76)=18 @moveloop_core allmain.c:360
+rng rn2(70)=47 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=7 @regen_hp allmain.c:684
+rng rn2(76)=18 @moveloop_core allmain.c:376
 hero x=10 hp=896 moves=5 ux0=11 track={"cnt":4,"pnt":4,"sq":[[11,5],[10,5],[11,5],[10,5]]}
 cmd key l
 ask Really step onto that arrow trap?
 cmd yn y
 msg There is an arrow trap here.
 msg You see here an arrow.
-rng rn2(5)=0 @dotrap trap.c:3038
+rng rn2(5)=0 @dotrap trap.c:3058
 msg You escape an arrow trap.
-rng rn2(70)=44 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=30 @regen_hp allmain.c:662
-rng rn2(76)=32 @moveloop_core allmain.c:360
+rng rn2(70)=44 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=30 @regen_hp allmain.c:684
+rng rn2(76)=32 @moveloop_core allmain.c:376
 hero x=11 moves=6 ux0=10 track={"cnt":5,"pnt":5,"sq":[[11,5],[10,5],[11,5],[10,5],[11,5]]}
 cmd key h
-rng rn2(70)=31 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=4 @regen_hp allmain.c:662
-rng rn2(76)=66 @moveloop_core allmain.c:360
+rng rn2(70)=31 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=4 @regen_hp allmain.c:684
+rng rn2(76)=66 @moveloop_core allmain.c:376
 hero x=10 hp=897 moves=7 ux0=11 track={"cnt":6,"pnt":6,"sq":[[11,5],[10,5],[11,5],[10,5],[11,5],[10,5]]}
 cmd key l
 ask Really step onto that arrow trap?
 cmd yn y
 msg There is an arrow trap here.
 msg You see here an arrow.
-rng rn2(5)=1 @dotrap trap.c:3038
-rng rn2(15)=3 @trapeffect_arrow_trap trap.c:1199
+rng rn2(5)=1 @dotrap trap.c:3058
+rng rn2(15)=3 @trapeffect_arrow_trap trap.c:1202
 msg An arrow shoots out at you!
-rng rnd(2)=1 @next_ident mkobj.c:521
-rng rn2(6)=4 @mksobj_init mkobj.c:877
-rng rn2(11)=5 @mksobj_init mkobj.c:878
-rng rn2(10)=6 @mksobj_init mkobj.c:881
-rng rn2(10)=5 @blessorcurse mkobj.c:1846
-rng rn2(100)=61 @mksobj_init mkobj.c:886
-rng rn2(100)=89 @mkobj_erosions mkobj.c:202
-rng rn2(80)=26 @mkobj_erosions mkobj.c:205
-rng rn2(80)=41 @mkobj_erosions mkobj.c:211
-rng rn2(1000)=220 @mkobj_erosions mkobj.c:219
+rng rnd(2)=1 @next_ident mkobj.c:528
+rng rn2(6)=4 @mksobj_init mkobj.c:884
+rng rn2(11)=5 @mksobj_init mkobj.c:885
+rng rn2(10)=6 @mksobj_init mkobj.c:888
+rng rn2(10)=5 @blessorcurse mkobj.c:1879
+rng rn2(100)=61 @mksobj_init mkobj.c:893
+rng rn2(100)=89 @mkobj_erosions mkobj.c:203
+rng rn2(80)=26 @mkobj_erosions mkobj.c:206
+rng rn2(80)=41 @mkobj_erosions mkobj.c:212
+rng rn2(1000)=220 @mkobj_erosions mkobj.c:220
 rng rnd(6)=5 @dmgval weapon.c:265
 rng rnd(20)=17 @thitu mthrowu.c:106
 msg An arrow misses you.
-rng rn2(70)=57 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=20 @regen_hp allmain.c:662
-rng rn2(76)=13 @moveloop_core allmain.c:360
+rng rn2(70)=57 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=20 @regen_hp allmain.c:684
+rng rn2(76)=13 @moveloop_core allmain.c:376
 sq 11 5 pile=[{"o_id":63,"otyp":18,"quan":1,"spe":0,"corpsenm":-1,"owt":1,"dknown":1,"age":7},{"o_id":62,"otyp":18,"quan":1,"spe":-1,"corpsenm":-1,"owt":1,"cursed":1,"dknown":1,"age":3}]
 hero x=11 moves=8 ident=64 ux0=10 track={"cnt":7,"pnt":7,"sq":[[11,5],[10,5],[11,5],[10,5],[11,5],[10,5],[11,5]]}
 cmd key h
-rng rn2(70)=58 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=68 @regen_hp allmain.c:662
-rng rn2(76)=21 @moveloop_core allmain.c:360
+rng rn2(70)=58 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=68 @regen_hp allmain.c:684
+rng rn2(76)=21 @moveloop_core allmain.c:376
 hero x=10 moves=9 ux0=11 track={"cnt":8,"pnt":8,"sq":[[11,5],[10,5],[11,5],[10,5],[11,5],[10,5],[11,5],[10,5]]}
 cmd key l
 ask Really step onto that arrow trap?
@@ -181,30 +183,30 @@ msg There is an arrow trap here.
 win Things that are here:
 win an arrow
 win an arrow
-rng rn2(5)=4 @dotrap trap.c:3038
-rng rn2(15)=3 @trapeffect_arrow_trap trap.c:1199
+rng rn2(5)=4 @dotrap trap.c:3058
+rng rn2(15)=3 @trapeffect_arrow_trap trap.c:1202
 msg An arrow shoots out at you!
-rng rnd(2)=1 @next_ident mkobj.c:521
-rng rn2(6)=0 @mksobj_init mkobj.c:877
-rng rn2(11)=2 @mksobj_init mkobj.c:878
-rng rn2(10)=0 @mksobj_init mkobj.c:881
-rng rne(3)=1 @mksobj_init mkobj.c:883
-rng rn2(100)=11 @mksobj_init mkobj.c:886
-rng rn2(100)=62 @mkobj_erosions mkobj.c:202
-rng rn2(80)=6 @mkobj_erosions mkobj.c:205
-rng rn2(80)=73 @mkobj_erosions mkobj.c:211
-rng rn2(1000)=445 @mkobj_erosions mkobj.c:219
+rng rnd(2)=1 @next_ident mkobj.c:528
+rng rn2(6)=0 @mksobj_init mkobj.c:884
+rng rn2(11)=2 @mksobj_init mkobj.c:885
+rng rn2(10)=0 @mksobj_init mkobj.c:888
+rng rne(3)=1 @mksobj_init mkobj.c:890
+rng rn2(100)=11 @mksobj_init mkobj.c:893
+rng rn2(100)=62 @mkobj_erosions mkobj.c:203
+rng rn2(80)=6 @mkobj_erosions mkobj.c:206
+rng rn2(80)=73 @mkobj_erosions mkobj.c:212
+rng rn2(1000)=445 @mkobj_erosions mkobj.c:220
 rng rnd(6)=1 @dmgval weapon.c:265
 rng rnd(20)=9 @thitu mthrowu.c:106
 msg You are hit by an arrow.
 rng rn2(2)=1 @exercise attrib.c:509
-rng rn2(70)=5 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=76 @regen_hp allmain.c:662
+rng rn2(70)=5 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=76 @regen_hp allmain.c:684
 rng rn2(19)=1 @exercise attrib.c:509
-rng rn2(76)=58 @moveloop_core allmain.c:360
+rng rn2(76)=58 @moveloop_core allmain.c:376
 hero x=11 moves=10 ident=65 ux0=10 track={"cnt":9,"pnt":9,"sq":[[11,5],[10,5],[11,5],[10,5],[11,5],[10,5],[11,5],[10,5],[11,5]]}
 cmd key h
-rng rn2(70)=40 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=44 @regen_hp allmain.c:662
-rng rn2(76)=59 @moveloop_core allmain.c:360
+rng rn2(70)=40 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=44 @regen_hp allmain.c:684
+rng rn2(76)=59 @moveloop_core allmain.c:376
 hero x=10 moves=11 ux0=11 track={"cnt":10,"pnt":10,"sq":[[11,5],[10,5],[11,5],[10,5],[11,5],[10,5],[11,5],[10,5],[11,5],[10,5]]}

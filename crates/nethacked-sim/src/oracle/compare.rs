@@ -31,7 +31,7 @@ fn diff(kind: DiffKind, text: String) -> Diff {
 pub(super) fn finish_call<F>(
     report: &mut CallReport,
     f: &mut F,
-    l: &Loader,
+    l: &mut Loader,
     c: Capture,
     ret: Option<String>,
 ) where
@@ -59,8 +59,7 @@ pub(super) fn finish_call<F>(
         Err(payload) => vec![unwound(payload)],
         Ok(out) => {
             if out.results.is_empty() {
-                let names = c.ret.fields.keys().map(|k| format!("ret.{k}"));
-                report.skipped.extend(names);
+                (report.skipped).extend(c.ret.fields.keys().map(|k| format!("ret.{k}")));
             }
             let mut d = compare_outcome(&out, &world, &c, ret.as_deref(), left);
             d.extend(compare_state(&world, l, &c.touched));
@@ -69,6 +68,9 @@ pub(super) fn finish_call<F>(
     };
     if diffs.is_empty() {
         report.agreed += 1;
+        // no line tells what she discovered in it, nor the `I`s it left on her map
+        l.world.objects = world.objects;
+        l.world.level.remembered_unseen = world.level.remembered_unseen;
         return;
     }
     let d = CallDiff {
@@ -80,8 +82,7 @@ pub(super) fn finish_call<F>(
     };
     let excuse = excusing_stubs(&log, first, taken);
     for name in &excuse {
-        let calls = report.entered.entry(name.to_string()).or_default();
-        calls.push(d.clone());
+        (report.entered.entry(name.to_string()).or_default()).push(d.clone());
     }
     if excuse.is_empty() {
         report.differed.push(d);

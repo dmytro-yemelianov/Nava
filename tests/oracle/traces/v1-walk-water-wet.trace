@@ -77,41 +77,41 @@ cmd key l
 word hliquid "slow light" @ waterbody_name(pager.c:585)
 msg You fall into the deep slow light!
 msg You sink like the Titanic.
-rng rn2(20)=3 @water_damage trap.c:4774
-rng rn2(20)=17 @water_damage trap.c:4774
+rng rn2(20)=3 @water_damage trap.c:4792
+rng rn2(20)=17 @water_damage trap.c:4792
 msg Your scroll fades.
-rng rn2(20)=11 @water_damage trap.c:4774
+rng rn2(20)=11 @water_damage trap.c:4792
 msg Your potion dilutes.
-rng rn2(20)=8 @water_damage trap.c:4774
+rng rn2(20)=8 @water_damage trap.c:4792
 msg Your spellbook fades.
-rng rnd(7)=6 @water_damage trap.c:4737
+rng rnd(7)=6 @water_damage trap.c:4755
 msg Your towel gets wet.
-word hliquid "bouillon" @ water_damage(trap.c:4757)
+word hliquid "bouillon" @ water_damage(trap.c:4775)
 msg Some bouillon gets into your bag!
-word hliquid "slow light" @ water_damage(trap.c:4764)
+word hliquid "slow light" @ water_damage(trap.c:4782)
 msg The slow light cannot get into your bag.
 rng rn2(19)=10 @exercise attrib.c:509
-rng rn2(2)=0 @water_damage trap.c:4740
+rng rn2(2)=0 @water_damage trap.c:4758
 msg The grease on your bag washes off.
-rng rn2(8)=3 @rnd_nextto_goodpos trap.c:4959
-rng rn2(7)=5 @rnd_nextto_goodpos trap.c:4959
-rng rn2(6)=1 @rnd_nextto_goodpos trap.c:4959
-rng rn2(5)=2 @rnd_nextto_goodpos trap.c:4959
-rng rn2(4)=0 @rnd_nextto_goodpos trap.c:4959
-rng rn2(3)=1 @rnd_nextto_goodpos trap.c:4959
-rng rn2(2)=1 @rnd_nextto_goodpos trap.c:4959
-rng rn2(1)=0 @rnd_nextto_goodpos trap.c:4959
-word hliquid "caramel sauce" @ drown(trap.c:5162)
+rng rn2(8)=3 @rnd_nextto_goodpos trap.c:4977
+rng rn2(7)=5 @rnd_nextto_goodpos trap.c:4977
+rng rn2(6)=1 @rnd_nextto_goodpos trap.c:4977
+rng rn2(5)=2 @rnd_nextto_goodpos trap.c:4977
+rng rn2(4)=0 @rnd_nextto_goodpos trap.c:4977
+rng rn2(3)=1 @rnd_nextto_goodpos trap.c:4977
+rng rn2(2)=1 @rnd_nextto_goodpos trap.c:4977
+rng rn2(1)=0 @rnd_nextto_goodpos trap.c:4977
+word hliquid "caramel sauce" @ drown(trap.c:5180)
 msg You try to crawl out of the caramel sauce.
 msg Pheew!  That was close.
-rng rn2(70)=22 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(88)=58 @moveloop_core allmain.c:360
+rng rn2(70)=22 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(88)=58 @moveloop_core allmain.c:376
 hero y=6 moves=2 ux0=11 uy0=5 props=[[2,0,0,352321536],[23,0,0,99]] track={"cnt":1,"pnt":1,"sq":[[10,6]]} pack=[{"o_id":59,"otyp":134,"quan":1,"spe":0,"corpsenm":-1,"owt":150,"dknown":1,"age":1,"invlet":97},{"o_id":60,"otyp":365,"quan":1,"spe":0,"corpsenm":-1,"owt":5,"known":1,"age":1,"invlet":98},{"o_id":62,"otyp":307,"quan":1,"spe":0,"corpsenm":0,"owt":20,"oeroded":1,"known":1,"age":1,"invlet":99},{"o_id":64,"otyp":407,"quan":1,"spe":0,"corpsenm":-1,"owt":50,"known":1,"age":1,"invlet":100},{"o_id":66,"otyp":234,"quan":1,"spe":6,"corpsenm":-1,"owt":5,"known":1,"age":1,"invlet":101},{"o_id":68,"otyp":217,"quan":1,"spe":0,"corpsenm":-1,"owt":15,"known":1,"age":1,"invlet":102},{"o_id":69,"otyp":218,"quan":1,"spe":0,"corpsenm":-1,"owt":15,"known":1,"age":1,"invlet":103},{"o_id":71,"otyp":217,"quan":1,"spe":0,"corpsenm":-1,"owt":15,"known":1,"age":1,"invlet":104}]
 cmd key s
-rng rn2(70)=51 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(88)=87 @moveloop_core allmain.c:360
+rng rn2(70)=51 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(88)=87 @moveloop_core allmain.c:376
 hero moves=3 props=[[2,0,0,352321536],[23,0,0,98]] track={"cnt":2,"pnt":2,"sq":[[10,6],[10,6]]}
 cmd key s
-rng rn2(70)=30 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(88)=1 @moveloop_core allmain.c:360
+rng rn2(70)=30 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(88)=1 @moveloop_core allmain.c:376
 hero moves=4 props=[[2,0,0,352321536],[23,0,0,97]] track={"cnt":3,"pnt":3,"sq":[[10,6],[10,6],[10,6]]}

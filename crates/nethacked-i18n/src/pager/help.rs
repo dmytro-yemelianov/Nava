@@ -95,8 +95,16 @@ impl Messages {
     pub fn made_after_nethack(locale: Locale) -> &'static str {
         either(
             locale,
-            "The rules, the data and the texts are those of NetHack 5.0.0.",
-            "Правила, дані й тексти взято з NetHack 5.0.0.",
+            concat!(
+                "The rules, the data and the texts are those of NetHack ",
+                nethacked_types::nethack_version!(),
+                "."
+            ),
+            concat!(
+                "Правила, дані й тексти взято з NetHack ",
+                nethacked_types::nethack_version!(),
+                "."
+            ),
         )
     }
 }

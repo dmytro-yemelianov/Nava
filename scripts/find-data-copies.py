@@ -525,7 +525,7 @@ def fmt(f):
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--root", default=str(ROOT))
-    ap.add_argument("--c-root", default=None, help="the C tree (default: $NETHACK_SRC, else <root>/NetHack-5.0.0)")
+    ap.add_argument("--c-root", default=None, help="the C tree (default: $NETHACK_SRC, else <root>/NetHack-5.0.1)")
     ap.add_argument("--allowed", default=str(ALLOWED))
     ap.add_argument("--by-lane", action="store_true")
     ap.add_argument("--trunk", default=None, help="default: the branch of the main checkout")

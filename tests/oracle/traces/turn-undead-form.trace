@@ -4,11 +4,11 @@
 # gender: female
 # align: neutral
 # St: 18/100
-# Dx: 13
-# Co: 12
-# In: 11
-# Wi: 18
-# Ch: 9
+# Dx: 11
+# Co: 13
+# In: 10
+# Wi: 13
+# Ch: 15
 # hp: 900
 # hpmax: 900
 # pw: 500
@@ -24,12 +24,13 @@
 # debug_flags: mongen=on hunger=off
 # seed: 2646837259
 # now: 1797163200
+# script-hash: f6ff749daf102abe
 # end-St: 18/100
-# end-Dx: 13
-# end-Co: 12
-# end-In: 11
-# end-Wi: 18
-# end-Ch: 9
+# end-Dx: 11
+# end-Co: 13
+# end-In: 10
+# end-Wi: 13
+# end-Ch: 15
 # end-hp: 900
 # end-hpmax: 900
 # end-pw: 500
@@ -38,7 +39,7 @@
 # end-exp: 0
 # end-dlvl: 1
 # end-nutrition: 900
-# end-moves: 4
+# end-moves: 3
 # end-luck: 0
 # end-encumbrance: Unencumbered
 level begin dnum=0 dlevel=1 depth=1 ledger=1 cols=80 rows=21 nroom=0 flags={"noteleport":0,"hardfloor":0,"nommap":0,"shortsighted":0,"has_temple":0,"has_shop":0,"has_vault":0,"has_zoo":0,"has_court":0,"has_morgue":0,"has_beehive":0,"has_barracks":0,"has_swamp":0,"has_town":0,"sokoban_rules":0,"is_maze_lev":0,"is_cavernous_lev":0,"arboreal":0,"rndmongen":0,"deathdrops":1,"graveyard":0,"noautosearch":0,"fumaroles":0,"stormy":0,"temperature":0,"nfountains":0,"nsinks":0,"debug_mongen":0} special={"rogue":0,"water":0,"air":0,"fire":0,"earth":0,"astral":0,"stronghold":0,"knox":0,"medusa":0,"oracle":0,"valley":0,"sanctum":0,"wiz1":0,"bigroom":0,"juiblex":0,"mineend":0,"sokoban":0,"endgame":0,"hell":0,"quest":0,"mines":0,"wtower":0,"vtower":0,"invocation":0}
@@ -70,32 +71,28 @@ level stair 70,18 up=1 ladder=0 to=7,5 traversed=0
 level floor
 level regions n=0 list=[]
 level timers n=0 list=[]
-mon 75 mnum=244 species=244 cham=-1 x=12 y=5 mux=0 muy=0 mhp=20 mhpmax=20 m_lev=3 movement=0 mtame=0 mpeaceful=0 malign=5 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] meverseen=1
-hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=14 str=118 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=76 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=226 umonster=337 ac=1 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=337 race=260 gold=0 ux0=56 uy0=6 uz0=0,1 uinwater=0 ulycn=-1 mfemale=1 uexp=0 uen=500 uenmax=500 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=14 ublessed=0 multi=0 mon_moving=0 int=11 wis=18 dex=13 con=12 cha=9 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[3,0,0,268435456],[6,0,0,268435456],[9,0,0,268435456],[32,0,0,33554432],[49,0,0,268435456],[57,0,0,268435456]] track={"cnt":0,"pnt":0,"sq":[]} spells=[[372,1,20000],[382,2,20000]] skills=[[10,1,4,0],[11,2,4,20],[12,1,4,0],[13,1,4,0],[14,1,4,0],[15,1,4,0],[16,1,3,0],[17,1,3,0],[18,1,3,0],[19,1,2,0],[20,1,2,0],[21,1,2,0],[22,1,2,0],[23,1,2,0],[24,1,2,0],[25,1,2,0],[27,1,3,0],[29,1,4,0],[30,1,4,0],[32,2,4,20],[35,1,2,0]] weaponslots=0 skillsadvanced=0 mh=47 mhmax=47 mtimedone=695 ulevelmax=1 macurr=[10,11,18,13,12,9] mamax=[10,11,18,13,12,9] amax=[118,11,18,13,12,9] uhpinc=[14,0,0,0,0,0,0,0,0,0,0,0,0,0] ueninc=[8,0,0,0,0,0,0,0,0,0,0,0,0,0] uspellprot=0 usptime=0 uspmtime=0 ugifts=0 pack=[]
+mon 48 mnum=244 species=244 cham=-1 x=12 y=5 mux=0 muy=0 mhp=18 mhpmax=18 m_lev=3 movement=0 mtame=0 mpeaceful=0 malign=5 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] meverseen=1
+hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=14 str=118 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=49 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=226 umonster=337 ac=1 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=337 race=260 gold=0 ux0=56 uy0=6 uz0=0,1 uinwater=0 ulycn=-1 mfemale=1 uexp=0 uen=500 uenmax=500 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=14 ublessed=0 multi=0 mon_moving=0 int=10 wis=13 dex=11 con=13 cha=15 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[3,0,0,268435456],[6,0,0,268435456],[9,0,0,268435456],[32,0,0,33554432],[49,0,0,268435456],[57,0,0,268435456]] track={"cnt":0,"pnt":0,"sq":[]} spells=[[372,1,20000],[405,3,20000]] skills=[[10,1,4,0],[11,2,4,20],[12,1,4,0],[13,1,4,0],[14,1,4,0],[15,1,4,0],[16,1,3,0],[17,1,3,0],[18,1,3,0],[19,1,2,0],[20,1,2,0],[21,1,2,0],[22,1,2,0],[23,1,2,0],[24,1,2,0],[25,1,2,0],[27,1,3,0],[29,1,4,0],[30,1,4,0],[32,2,4,20],[35,1,2,0]] weaponslots=0 skillsadvanced=0 mh=42 mhmax=42 mtimedone=889 ulevelmax=1 macurr=[13,10,13,11,13,15] mamax=[13,10,13,11,13,15] amax=[118,10,13,11,13,15] uhpinc=[14,0,0,0,0,0,0,0,0,0,0,0,0,0] ueninc=[8,0,0,0,0,0,0,0,0,0,0,0,0,0] uspellprot=0 usptime=0 uspmtime=0 ugifts=0 lastinvnr=51 umconf=0 pack=[]
 vitals 244 born=1 died=0 flags=16
 cmd key #
 cmd ext turn
 msg For some reason, Chih Sung-tzu seems to ignore you.
-rng rn2(2)=0 @exercise attrib.c:509
-rng rn2(12)=9 @mcalcmove mon.c:1164
-rng rn2(70)=10 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=50 @moveloop_core allmain.c:360
-hero moves=2 track={"cnt":1,"pnt":1,"sq":[[10,5]]} spells=[[372,1,19999],[382,2,19999]] mtimedone=694
+rng rn2(2)=1 @exercise attrib.c:509
+rng rn2(12)=3 @mcalcmove mon.c:1164
+rng rn2(70)=26 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(73)=7 @moveloop_core allmain.c:376
+mon 48 movement=12
+hero moves=2 track={"cnt":1,"pnt":1,"sq":[[10,5]]} spells=[[372,1,19999],[405,3,19999]] mtimedone=888
 cmd key s
-rng rn2(12)=4 @mcalcmove mon.c:1164
-rng rn2(70)=34 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=42 @moveloop_core allmain.c:360
-mon 75 movement=12
-hero moves=3 track={"cnt":2,"pnt":2,"sq":[[10,5],[10,5]]} spells=[[372,1,19998],[382,2,19998]] mtimedone=693
-cmd key s
-rng rn2(5)=4 @distfleeck monmove.c:538
-rng rn2(25)=14 @m_lined_up mthrowu.c:1385
-rng rn2(5)=0 @distfleeck monmove.c:538
+rng rn2(5)=3 @distfleeck monmove.c:539
+rng rn2(25)=15 @m_lined_up mthrowu.c:1385
+rng rn2(5)=1 @distfleeck monmove.c:539
 rng rn2(12)=10 @mcalcmove mon.c:1164
-rng rn2(70)=34 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=3 @moveloop_core allmain.c:360
-mon 75 x=11 mux=10 muy=5 movement=0 mtrack=[[12,5],[0,0],[0,0],[0,0]]
-hero moves=4 track={"cnt":3,"pnt":3,"sq":[[10,5],[10,5],[10,5]]} spells=[[372,1,19997],[382,2,19997]] mtimedone=692
+rng rn2(70)=45 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(73)=33 @moveloop_core allmain.c:376
+mon 48 x=11 mux=10 muy=5 movement=0 mtrack=[[12,5],[0,0],[0,0],[0,0]]
+hero moves=3 track={"cnt":2,"pnt":2,"sq":[[10,5],[10,5]]} spells=[[372,1,19998],[405,3,19998]] mtimedone=887
 cmd key s
 msg You already found a monster.  Use 'm' prefix to force another search.
+cmd key s
 cmd key s

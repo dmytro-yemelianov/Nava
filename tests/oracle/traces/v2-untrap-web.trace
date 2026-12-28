@@ -77,39 +77,39 @@ cmd key #
 cmd ext untrap
 ask In what direction?
 cmd yn l
-word trapname "thirst trap" @ untrap(trap.c:5902)
-rng rn2(8)=7 @untrap_prob trap.c:5339
-rng rnl(5)=0 @try_disarm trap.c:5484
-word trapname "singularity" @ try_disarm(trap.c:5524)
+word trapname "thirst trap" @ untrap(trap.c:5920)
+rng rn2(8)=7 @untrap_prob trap.c:5357
+rng rnl(5)=0 @try_disarm trap.c:5502
+word trapname "singularity" @ try_disarm(trap.c:5542)
 msg That singularity is difficult to remove.
-rng rn2(70)=54 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=61 @moveloop_core allmain.c:360
+rng rn2(70)=54 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=61 @moveloop_core allmain.c:376
 hero moves=2 props=[[2,0,0,352321536],[23,0,0,99]] track={"cnt":1,"pnt":1,"sq":[[10,5]]}
 cmd key #
 cmd ext untrap
 ask In what direction?
 cmd yn l
-word trapname "booby trap" @ untrap(trap.c:5902)
-rng rn2(8)=5 @untrap_prob trap.c:5339
-rng rnl(5)=0 @try_disarm trap.c:5484
-word trapname "bear trap" @ try_disarm(trap.c:5524)
+word trapname "booby trap" @ untrap(trap.c:5920)
+rng rn2(8)=5 @untrap_prob trap.c:5357
+rng rnl(5)=0 @try_disarm trap.c:5502
+word trapname "bear trap" @ try_disarm(trap.c:5542)
 msg That bear trap is difficult to remove.
-rng rn2(70)=60 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=27 @moveloop_core allmain.c:360
+rng rn2(70)=60 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=27 @moveloop_core allmain.c:376
 hero moves=3 props=[[2,0,0,352321536],[23,0,0,98]] track={"cnt":2,"pnt":2,"sq":[[10,5],[10,5]]}
 cmd key #
 cmd ext untrap
 ask In what direction?
 cmd yn l
-word trapname "jack-in-a-box" @ untrap(trap.c:5902)
-rng rn2(8)=3 @untrap_prob trap.c:5339
-rng rnl(5)=4 @try_disarm trap.c:5484
+word trapname "jack-in-a-box" @ untrap(trap.c:5920)
+rng rn2(8)=3 @untrap_prob trap.c:5357
+rng rnl(5)=4 @try_disarm trap.c:5502
 msg Whoops...
 msg You are caught by a spider web!
-rng rnd(2)=1 @trapeffect_web trap.c:2195
+rng rnd(2)=1 @trapeffect_web trap.c:2199
 rng rn2(2)=0 @exercise attrib.c:509
-rng rn2(70)=55 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=47 @moveloop_core allmain.c:360
+rng rn2(70)=55 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=47 @moveloop_core allmain.c:376
 hero x=11 moves=4 utrap=1 utraptype=3 ux0=10 uy0=5 props=[[2,0,0,352321536],[23,0,0,97]] track={"cnt":3,"pnt":3,"sq":[[10,5],[10,5],[11,5]]}
 cmd key #
 cmd ext untrap

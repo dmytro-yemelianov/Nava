@@ -1,7 +1,7 @@
 ; v1-sink-ring-protection: hcolor: a ring of protection down a sink
+@retry 150
 @turns
-@want ^word hcolor .* @ dosinkring\([^)]*:627\)
-@retry 30
+@want ^word hcolor .* @ dosinkring\([^)]*:628\)
 yn-default n
 setup
 set hallu 100

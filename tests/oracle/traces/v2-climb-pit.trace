@@ -75,65 +75,65 @@ sq 11 5 typ=25 flags=0 lit=1 trap={"ttyp":11,"seen":1,"once":0,"madeby_u":0,"dnu
 hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=20 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=32 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=0 ux0=50 uy0=4 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=500 uenmax=500 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 multi=0 mon_moving=0 int=10 wis=7 dex=9 con=18 cha=12 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[2,0,0,352321536],[23,0,0,100]] track={"cnt":0,"pnt":0,"sq":[]} pack=[]
 cmd key m
 cmd key l
-rng rn2(5)=1 @dotrap trap.c:3041
+rng rn2(5)=1 @dotrap trap.c:3058
 msg You carefully lower yourself into the pit.
-rng rn2(6)=3 @trapeffect_pit trap.c:1923
+rng rn2(6)=3 @trapeffect_pit trap.c:1925
 rng rn2(2)=0 @exercise attrib.c:509
 rng rn2(2)=0 @exercise attrib.c:509
-rng rn2(70)=27 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(67)=2 @moveloop_core allmain.c:360
-rng rn2(31)=17 @moveloop_core allmain.c:415
+rng rn2(70)=27 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(67)=2 @moveloop_core allmain.c:376
+rng rn2(31)=17 @moveloop_core allmain.c:431
 hero x=11 moves=2 utrap=5 utraptype=2 ux0=10 uy0=5 props=[[2,0,0,352321536],[23,0,0,99]] track={"cnt":1,"pnt":1,"sq":[[11,5]]}
 cmd key h
-word trapname "illusory floor" @ climb_pit(trap.c:4193)
-rng rn2(2)=1 @climb_pit trap.c:4200
-rng rn2(5)=0 @climb_pit trap.c:4229
+word trapname "illusory floor" @ climb_pit(trap.c:4211)
+rng rn2(2)=1 @climb_pit trap.c:4218
+rng rn2(5)=0 @climb_pit trap.c:4247
 msg You've fallen, and you can't get up.
-rng rn2(70)=9 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(67)=0 @moveloop_core allmain.c:360
-rng rnd(3)=1 @moveloop_core allmain.c:361
+rng rn2(70)=9 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(67)=0 @moveloop_core allmain.c:376
+rng rnd(3)=1 @moveloop_core allmain.c:377
 hero moves=3 utrap=4 ux0=11 props=[[2,0,0,352321536],[23,0,0,98]] track={"cnt":2,"pnt":2,"sq":[[11,5],[11,5]]}
 cmd key h
-word trapname "squeaky board" @ climb_pit(trap.c:4193)
-rng rn2(2)=1 @climb_pit trap.c:4200
-rng rn2(5)=1 @climb_pit trap.c:4229
+word trapname "squeaky board" @ climb_pit(trap.c:4211)
+rng rn2(2)=1 @climb_pit trap.c:4218
+rng rn2(5)=1 @climb_pit trap.c:4247
 msg You are still in a pit.
-rng rn2(70)=54 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(67)=9 @moveloop_core allmain.c:360
+rng rn2(70)=54 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(67)=9 @moveloop_core allmain.c:376
 hero moves=4 utrap=3 props=[[2,0,0,352321536],[23,0,0,97]] track={"cnt":3,"pnt":3,"sq":[[11,5],[11,5],[11,5]]}
 cmd key h
-word trapname "level teleporter" @ climb_pit(trap.c:4193)
-rng rn2(2)=0 @climb_pit trap.c:4200
-rng rn2(5)=4 @climb_pit trap.c:4229
-rng rn2(70)=67 @maybe_generate_rnd_mon allmain.c:166
+word trapname "level teleporter" @ climb_pit(trap.c:4211)
+rng rn2(2)=0 @climb_pit trap.c:4218
+rng rn2(5)=4 @climb_pit trap.c:4247
+rng rn2(70)=67 @maybe_generate_rnd_mon allmain.c:175
 rng rn2(2)=0 @exercise attrib.c:509
-rng rn2(67)=16 @moveloop_core allmain.c:360
+rng rn2(67)=16 @moveloop_core allmain.c:376
 hero moves=5 utrap=2 props=[[2,0,0,352321536],[23,0,0,96]] track={"cnt":4,"pnt":4,"sq":[[11,5],[11,5],[11,5],[11,5]]}
 cmd key h
-word trapname "trip wire" @ climb_pit(trap.c:4193)
-rng rn2(2)=1 @climb_pit trap.c:4200
-rng rn2(5)=2 @climb_pit trap.c:4229
-rng rn2(70)=35 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(67)=34 @moveloop_core allmain.c:360
+word trapname "trip wire" @ climb_pit(trap.c:4211)
+rng rn2(2)=1 @climb_pit trap.c:4218
+rng rn2(5)=2 @climb_pit trap.c:4247
+rng rn2(70)=35 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(67)=34 @moveloop_core allmain.c:376
 hero moves=6 utrap=1 props=[[2,0,0,352321536],[23,0,0,95]] track={"cnt":5,"pnt":5,"sq":[[11,5],[11,5],[11,5],[11,5],[11,5]]}
 cmd key h
-word trapname "uneven floor" @ climb_pit(trap.c:4193)
-rng rn2(2)=0 @climb_pit trap.c:4200
+word trapname "uneven floor" @ climb_pit(trap.c:4211)
+rng rn2(2)=0 @climb_pit trap.c:4218
 msg You crawl to the edge of the uneven floor.
-rng rn2(70)=30 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(67)=56 @moveloop_core allmain.c:360
+rng rn2(70)=30 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(67)=56 @moveloop_core allmain.c:376
 hero moves=7 utrap=0 utraptype=0 props=[[2,0,0,352321536],[23,0,0,94]] track={"cnt":6,"pnt":6,"sq":[[11,5],[11,5],[11,5],[11,5],[11,5],[11,5]]}
 cmd key h
-rng rn2(70)=1 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(67)=20 @moveloop_core allmain.c:360
+rng rn2(70)=1 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(67)=20 @moveloop_core allmain.c:376
 hero x=10 moves=8 props=[[2,0,0,352321536],[23,0,0,93]] track={"cnt":7,"pnt":7,"sq":[[11,5],[11,5],[11,5],[11,5],[11,5],[11,5],[10,5]]}
 cmd key h
-rng rn2(70)=56 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(67)=15 @moveloop_core allmain.c:360
+rng rn2(70)=56 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(67)=15 @moveloop_core allmain.c:376
 hero x=9 moves=9 ux0=10 props=[[2,0,0,352321536],[23,0,0,92]] track={"cnt":8,"pnt":8,"sq":[[11,5],[11,5],[11,5],[11,5],[11,5],[11,5],[10,5],[9,5]]}
 cmd key h
-rng rn2(70)=47 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=47 @maybe_generate_rnd_mon allmain.c:175
 rng rn2(19)=7 @exercise attrib.c:509
 rng rn2(2)=1 @exercise attrib.c:509
-rng rn2(67)=34 @moveloop_core allmain.c:360
+rng rn2(67)=34 @moveloop_core allmain.c:376
 hero x=8 moves=10 ux0=9 props=[[2,0,0,352321536],[23,0,0,91]] track={"cnt":9,"pnt":9,"sq":[[11,5],[11,5],[11,5],[11,5],[11,5],[11,5],[10,5],[9,5],[8,5]]}

@@ -388,5 +388,6 @@ impl SimulationWorld {
         if self.attack.current_wand == Some(obj) {
             self.attack.current_wand = None;
         }
+        self.studied_book_goes(obj, events); // C: in useup's obfree
     }
 }

@@ -76,29 +76,29 @@ hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=21 luck=0 uluck=0 mo
 cmd key ^W
 ask For what do you wish?
 cmd line apple
-rng rn2(16)=7 @rnd_otyp_by_namedesc objnam.c:3522
-rng rnd(2)=1 @next_ident mkobj.c:521
-rng rn2(6)=4 @mksobj_init mkobj.c:971
+rng rn2(16)=7 @rnd_otyp_by_namedesc objnam.c:3583
+rng rnd(2)=1 @next_ident mkobj.c:528
+rng rn2(6)=4 @mksobj_init mkobj.c:978
 msg b - an apple.
-rng rn2(100)=20 @makewish zap.c:6422
+rng rn2(100)=20 @makewish zap.c:6470
 hero ident=63 pack=[{"o_id":60,"otyp":237,"quan":1,"spe":0,"corpsenm":-1,"owt":4,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":97},{"o_id":62,"otyp":277,"quan":1,"spe":0,"corpsenm":-1,"owt":2,"known":1,"dknown":1,"age":1,"invlet":98}]
 cmd key ^W
 ask For what do you wish?
 cmd line apple
-rng rn2(16)=10 @rnd_otyp_by_namedesc objnam.c:3522
-rng rnd(2)=1 @next_ident mkobj.c:521
-rng rn2(6)=2 @mksobj_init mkobj.c:971
+rng rn2(16)=10 @rnd_otyp_by_namedesc objnam.c:3583
+rng rnd(2)=1 @next_ident mkobj.c:528
+rng rn2(6)=2 @mksobj_init mkobj.c:978
 msg b - an apple
-rng rn2(100)=93 @makewish zap.c:6422
+rng rn2(100)=93 @makewish zap.c:6470
 hero ident=64 pack=[{"o_id":60,"otyp":237,"quan":1,"spe":0,"corpsenm":-1,"owt":4,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":97},{"o_id":62,"otyp":277,"quan":2,"spe":0,"corpsenm":-1,"owt":4,"known":1,"dknown":1,"age":1,"invlet":98}]
 cmd key ^W
 ask For what do you wish?
 cmd line apple
-rng rn2(16)=3 @rnd_otyp_by_namedesc objnam.c:3522
-rng rnd(2)=2 @next_ident mkobj.c:521
-rng rn2(6)=2 @mksobj_init mkobj.c:971
+rng rn2(16)=3 @rnd_otyp_by_namedesc objnam.c:3583
+rng rnd(2)=2 @next_ident mkobj.c:528
+rng rn2(6)=2 @mksobj_init mkobj.c:978
 msg b - an apple
-rng rn2(100)=32 @makewish zap.c:6422
+rng rn2(100)=32 @makewish zap.c:6470
 hero ident=66 pack=[{"o_id":60,"otyp":237,"quan":1,"spe":0,"corpsenm":-1,"owt":4,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":97},{"o_id":62,"otyp":277,"quan":3,"spe":0,"corpsenm":-1,"owt":6,"known":1,"dknown":1,"age":1,"invlet":98}]
 cmd key i
 menu Comestibles
@@ -130,25 +130,25 @@ msg Status of wizard (nominally neutral):  Level 1  HP 900(900)  AC 10.
 cmd key e
 ask What do you want to eat? [b or ?*]
 cmd yn b
-rng rnd(2)=2 @next_ident mkobj.c:521
+rng rnd(2)=2 @next_ident mkobj.c:528
 msg Delicious!  Must be a Macintosh!
-rng rn2(70)=57 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(73)=29 @moveloop_core allmain.c:360
+rng rn2(70)=57 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(73)=29 @moveloop_core allmain.c:376
 hero moves=2 ident=68 uhunger=950 track={"cnt":1,"pnt":1,"sq":[[10,5]]} pack=[{"o_id":60,"otyp":237,"quan":1,"spe":0,"corpsenm":-1,"owt":4,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":97},{"o_id":62,"otyp":277,"quan":2,"spe":0,"corpsenm":-1,"owt":4,"known":1,"dknown":1,"age":1,"invlet":98}]
 cmd key d
 ask What do you want to drop? [ab or ?*]
 cmd yn b
 msg You drop 2 apples.
-rng rn2(70)=66 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(73)=56 @moveloop_core allmain.c:360
+rng rn2(70)=66 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(73)=56 @moveloop_core allmain.c:376
 sq 10 5 pile=[{"o_id":62,"otyp":277,"quan":2,"spe":0,"corpsenm":-1,"owt":4,"known":1,"dknown":1,"age":1,"invlet":98}]
 hero moves=3 track={"cnt":2,"pnt":2,"sq":[[10,5],[10,5]]} pack=[{"o_id":60,"otyp":237,"quan":1,"spe":0,"corpsenm":-1,"owt":4,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":97}]
 cmd key :
 msg You see here 2 apples.
 cmd key ,
 msg b - 2 apples.
-rng rn2(70)=27 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(73)=52 @moveloop_core allmain.c:360
+rng rn2(70)=27 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(73)=52 @moveloop_core allmain.c:376
 sq 10 5 pile=[]
 hero moves=4 track={"cnt":3,"pnt":3,"sq":[[10,5],[10,5],[10,5]]} pack=[{"o_id":60,"otyp":237,"quan":1,"spe":0,"corpsenm":-1,"owt":4,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":97},{"o_id":62,"otyp":277,"quan":2,"spe":0,"corpsenm":-1,"owt":4,"known":1,"dknown":1,"age":1,"invlet":98}]
 cmd key i

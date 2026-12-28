@@ -77,42 +77,42 @@ hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=18 luck=0 uluck=0 mo
 cmd key ^
 ask In what direction?
 cmd yn l
-word trapname "uneven floor" @ doidtrap(pager.c:2373)
+word trapname "uneven floor" @ doidtrap(pager.c:2384)
 msg That is an uneven floor.
 cmd key ^
 ask In what direction?
 cmd yn l
-word trapname "arrow trap" @ doidtrap(pager.c:2373)
+word trapname "arrow trap" @ doidtrap(pager.c:2384)
 msg That is an arrow trap.
 cmd key ^
 ask In what direction?
 cmd yn l
-word trapname "electrified web" @ doidtrap(pager.c:2373)
+word trapname "electrified web" @ doidtrap(pager.c:2384)
 msg That is an electrified web.
 cmd key ^
 ask In what direction?
 cmd yn l
-word trapname "pit of snakes" @ doidtrap(pager.c:2373)
+word trapname "pit of snakes" @ doidtrap(pager.c:2384)
 msg That is a pit of snakes.
 cmd key ^
 ask In what direction?
 cmd yn l
-word trapname "uneven floor" @ doidtrap(pager.c:2373)
+word trapname "uneven floor" @ doidtrap(pager.c:2384)
 msg That is an uneven floor.
 cmd key ^
 ask In what direction?
 cmd yn l
-word trapname "rat trap" @ doidtrap(pager.c:2373)
+word trapname "rat trap" @ doidtrap(pager.c:2384)
 msg That is a rat trap.
 cmd key ^
 ask In what direction?
 cmd yn l
-word trapname "squeaky board" @ doidtrap(pager.c:2373)
+word trapname "squeaky board" @ doidtrap(pager.c:2384)
 msg That is a squeaky board.
 cmd key ^
 ask In what direction?
 cmd yn l
-word trapname "falling boulder trap" @ doidtrap(pager.c:2373)
+word trapname "falling boulder trap" @ doidtrap(pager.c:2384)
 msg That is a falling boulder trap.
 cmd key ;
 msg Pick a monster, object or location.

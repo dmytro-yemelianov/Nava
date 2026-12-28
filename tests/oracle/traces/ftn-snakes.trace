@@ -24,6 +24,7 @@
 # debug_flags: mongen=on hunger=off
 # seed: 40
 # now: 1797163200
+# script-hash: 36da7c2d63e2956d
 # end-St: 18/03
 # end-Dx: 14
 # end-Co: 18
@@ -65,6 +66,7 @@ level row 18 typ=20202P{77}20 flags=0O0800{68}0100{8}08 bits=000006{77}00 seenv=
 level row 19 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
 level row 20 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
 level doors n=0
+level dest updest=[10,5,10,5,-1,-1,-1,-1] dndest=[10,5,10,5,-1,-1,-1,-1]
 level stair 70,18 up=1 ladder=0 to=7,5 traversed=0
 level floor
 level regions n=0 list=[]
@@ -121,7 +123,7 @@ rng rn2(5)=4 @collect_coords teleport.c:700
 rng rn2(4)=2 @collect_coords teleport.c:700
 rng rn2(3)=0 @collect_coords teleport.c:700
 rng rn2(2)=0 @collect_coords teleport.c:700
-rng rnd(2)=1 @next_ident mkobj.c:521
+rng rnd(2)=1 @next_ident mkobj.c:528
 rng d(3,8)=14 @newmonhp makemon.c:1042
 rng rn2(2)=0 @makemon makemon.c:1279
 rng rn2(50)=1 @m_initinv makemon.c:826
@@ -172,7 +174,7 @@ rng rn2(5)=3 @collect_coords teleport.c:700
 rng rn2(4)=1 @collect_coords teleport.c:700
 rng rn2(3)=1 @collect_coords teleport.c:700
 rng rn2(2)=1 @collect_coords teleport.c:700
-rng rnd(2)=2 @next_ident mkobj.c:521
+rng rnd(2)=2 @next_ident mkobj.c:528
 rng d(3,8)=11 @newmonhp makemon.c:1042
 rng rn2(2)=0 @makemon makemon.c:1279
 rng rn2(50)=23 @m_initinv makemon.c:826
@@ -223,7 +225,7 @@ rng rn2(5)=3 @collect_coords teleport.c:700
 rng rn2(4)=2 @collect_coords teleport.c:700
 rng rn2(3)=0 @collect_coords teleport.c:700
 rng rn2(2)=1 @collect_coords teleport.c:700
-rng rnd(2)=2 @next_ident mkobj.c:521
+rng rnd(2)=2 @next_ident mkobj.c:528
 rng d(3,8)=13 @newmonhp makemon.c:1042
 rng rn2(2)=1 @makemon makemon.c:1279
 rng rn2(50)=40 @m_initinv makemon.c:826
@@ -274,7 +276,7 @@ rng rn2(5)=1 @collect_coords teleport.c:700
 rng rn2(4)=2 @collect_coords teleport.c:700
 rng rn2(3)=2 @collect_coords teleport.c:700
 rng rn2(2)=1 @collect_coords teleport.c:700
-rng rnd(2)=1 @next_ident mkobj.c:521
+rng rnd(2)=1 @next_ident mkobj.c:528
 rng d(3,8)=14 @newmonhp makemon.c:1042
 rng rn2(2)=1 @makemon makemon.c:1279
 rng rn2(50)=22 @m_initinv makemon.c:826
@@ -285,8 +287,8 @@ rng rn2(12)=2 @mcalcmove mon.c:1164
 rng rn2(12)=3 @mcalcmove mon.c:1164
 rng rn2(12)=11 @mcalcmove mon.c:1164
 rng rn2(12)=10 @mcalcmove mon.c:1164
-rng rn2(70)=46 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(82)=14 @moveloop_core allmain.c:360
+rng rn2(70)=46 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=14 @moveloop_core allmain.c:376
 mon 57 mnum=216 species=216 cham=-1 x=11 y=6 mux=10 muy=5 mhp=14 mhpmax=14 m_lev=3 movement=24 mtame=0 mpeaceful=0 malign=0 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] female=1 meverseen=1
 mon 55 mnum=216 species=216 cham=-1 x=10 y=6 mux=10 muy=5 mhp=13 mhpmax=13 m_lev=3 movement=12 mtame=0 mpeaceful=0 malign=0 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] female=1 meverseen=1
 mon 53 mnum=216 species=216 cham=-1 x=10 y=4 mux=10 muy=5 mhp=11 mhpmax=11 m_lev=3 movement=12 mtame=0 mpeaceful=0 malign=0 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] meverseen=1

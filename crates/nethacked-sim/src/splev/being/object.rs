@@ -267,7 +267,7 @@ impl SimulationWorld {
         if self.otyp(otmp) == Some(K::SADDLE) && self.can_saddle(carrier) {
             self.put_saddle_on_mon(Some(otmp), carrier, events);
         } else if self.mpickobj(carrier, otmp, events) {
-            return Held::Gone; // C goes on with the freed object
+            return Held::Gone; // it merged
         }
         Held::At(otmp)
     }

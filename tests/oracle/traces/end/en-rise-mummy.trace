@@ -24,7 +24,7 @@
 # debug_flags: mongen=on hunger=off
 # seed: 3913095262
 # now: 1797163200
-# xlog-1: version=5.0.0	points=0	deathdnum=0	deathlev=1	maxlvl=1	hp=0	maxhp=16	deaths=1	deathdate=20261213	birthdate=20261213	uid=0	role=Val	race=Hum	gender=Fem	align=Neu	name=wizard	death=killed by a human mummy	conduct=0x2fff	turns=2	achieve=0x0	achieveX=	conductX=foodless,vegan,vegetarian,atheist,weaponless,pacifist,illiterate,polyless,polyselfless,wishless,artiwishless,genocideless,petless,unrerolled	realtime=0	starttime=1797163200	endtime=1797163200	gender0=Fem	align0=Neu	flags=0x4	gold=0	wish_cnt=0	arti_wish_cnt=0	bones=0	rerolls=0
+# xlog-1: version=5.0.1	points=0	deathdnum=0	deathlev=1	maxlvl=1	hp=0	maxhp=16	deaths=1	deathdate=20261213	birthdate=20261213	uid=0	role=Val	race=Hum	gender=Fem	align=Neu	name=wizard	death=killed by a human mummy	conduct=0x2fff	turns=2	achieve=0x0	achieveX=	conductX=foodless,vegan,vegetarian,atheist,weaponless,pacifist,illiterate,polyless,polyselfless,wishless,artiwishless,genocideless,petless,unrerolled	realtime=0	starttime=1797163200	endtime=1797163200	gender0=Fem	align0=Neu	flags=0x4	gold=0	wish_cnt=0	arti_wish_cnt=0	bones=0	rerolls=0
 # script-hash: 9cac6b70a83c40c2
 level begin dnum=0 dlevel=1 depth=1 ledger=1 cols=80 rows=21 nroom=0 flags={"noteleport":0,"hardfloor":0,"nommap":0,"shortsighted":0,"has_temple":0,"has_shop":0,"has_vault":0,"has_zoo":0,"has_court":0,"has_morgue":0,"has_beehive":0,"has_barracks":0,"has_swamp":0,"has_town":0,"sokoban_rules":0,"is_maze_lev":0,"is_cavernous_lev":0,"arboreal":0,"rndmongen":0,"deathdrops":1,"graveyard":0,"noautosearch":0,"fumaroles":0,"stormy":0,"temperature":0,"nfountains":0,"nsinks":0,"debug_mongen":0} special={"rogue":0,"water":0,"air":0,"fire":0,"earth":0,"astral":0,"stronghold":0,"knox":0,"medusa":0,"oracle":0,"valley":0,"sanctum":0,"wiz1":0,"bigroom":0,"juiblex":0,"mineend":0,"sokoban":0,"endgame":0,"hell":0,"quest":0,"mines":0,"wtower":0,"vtower":0,"invocation":0}
 level looks 97:98 98:100 100:97 160:162 161:160 162:161 166:167 167:169 168:166 169:168 171:172 172:171 173:174 174:186 175:197 176:175 177:180 178:200 179:192 180:183 181:189 182:196 183:185 184:181 185:193 186:188 187:199 188:176 189:184 190:179 191:198 192:187 193:190 196:182 197:177 198:191 199:173 200:178 201:202 202:203 203:204 204:208 205:207 207:209 208:205 209:210 210:201 297:316 298:297 299:303 300:317 301:314 302:319 303:318 304:308 305:306 306:310 307:301 308:300 309:320 310:309 311:298 312:321 313:311 314:312 315:304 316:299 317:305 318:313 319:302 320:307 321:315 323:340 324:330 325:346 326:353 327:359 329:352 330:356 331:332 332:338 333:342 334:329 335:351 336:349 337:327 338:363 339:333 340:331 341:339 342:334 343:325 344:348 345:326 346:361 347:358 348:324 349:336 350:323 351:337 352:362 353:335 354:345 355:357 356:344 357:354 358:343 359:347 361:355 362:341 363:350 366:386 367:380 368:379 369:387 370:369 371:395 372:374 373:381 374:404 375:402 376:405 377:384 378:375 379:376 380:378 381:399 382:373 383:382 384:388 385:403 386:367 387:372 388:391 389:392 390:401 391:390 392:370 393:396 394:371 395:394 396:377 397:383 398:406 399:398 401:366 402:385 403:368 404:393 405:389 406:397 410:428 411:432 412:414 413:424 414:421 415:425 416:433 417:436 419:413 420:417 421:422 422:420 423:411 424:435 425:412 426:429 427:415 428:430 429:427 430:410 432:419 433:426 435:416 436:437 437:423 446:443 457:440 479:480 480:479
@@ -63,21 +63,21 @@ msg Are you waiting to get hit?  Use 'm' prefix to force a no-op (to rest).
 cmd key m
 cmd key s
 rng rn2(12)=0 @mcalcmove mon.c:1164
-rng rn2(70)=53 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=46 @regen_hp allmain.c:662
-rng rn2(91)=6 @moveloop_core allmain.c:360
+rng rn2(70)=53 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=46 @regen_hp allmain.c:684
+rng rn2(91)=6 @moveloop_core allmain.c:376
 mon 44 movement=12
 hero moves=2 track={"cnt":1,"pnt":1,"sq":[[10,5]]}
 cmd key m
 cmd key s
-rng rn2(5)=3 @distfleeck monmove.c:538
+rng rn2(5)=3 @distfleeck monmove.c:539
 rng rnd(20)=16 @mattacku mhitu.c:810
 rng d(2,4)=5 @hitmu mhitu.c:1191
 msg The human mummy hits!
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=3 @mhitm_knockback uhitm.c:5269
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=3 @mhitm_knockback uhitm.c:5286
 msg You die...
-rng rn2(1)=0 @can_make_bones bones.c:377
+rng rn2(1)=0 @can_make_bones bones.c:381
 ask Do you want to see your attributes?
 cmd yn y
 win Wizard the Valkyrie's attributes:
@@ -134,7 +134,7 @@ win  You never had a pet.
 win  You never genocided any monsters.
 win  You never polymorphed an object.
 win  You never changed form.
-win  You used no wishes.
+win  You attempted no wishes.
 ask Do you want to see the dungeon overview?
 cmd yn y
 msg Your body rises from the dead as a human mummy...

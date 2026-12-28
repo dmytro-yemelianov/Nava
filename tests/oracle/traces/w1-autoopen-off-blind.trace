@@ -76,6 +76,6 @@ hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=17 luck=0 uluck=0 mo
 cmd key l
 msg Ouch!  You bump into a door.
 rng rn2(2)=1 @exercise attrib.c:509
-rng rn2(70)=29 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(85)=53 @moveloop_core allmain.c:360
+rng rn2(70)=29 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(85)=53 @moveloop_core allmain.c:376
 hero moves=2 ux0=10 uy0=5 props=[[2,0,0,352321536],[15,0,0,99]] track={"cnt":1,"pnt":1,"sq":[[10,5]]}

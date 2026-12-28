@@ -24,8 +24,8 @@
 # debug_flags: mongen=on hunger=off
 # seed: 2902506125
 # now: 1797163200
-# record-1: 5.0.0 400 0 9 9 0 16 1 20261213 20261213 0 Val Hum Fem Neu wizard,killed by life drainage
-# xlog-1: version=5.0.0	points=400	deathdnum=0	deathlev=9	maxlvl=9	hp=0	maxhp=16	deaths=1	deathdate=20261213	birthdate=20261213	uid=0	role=Val	race=Hum	gender=Fem	align=Neu	name=wizard	death=killed by life drainage	conduct=0x2fff	turns=3	achieve=0x0	achieveX=	conductX=foodless,vegan,vegetarian,atheist,weaponless,pacifist,illiterate,polyless,polyselfless,wishless,artiwishless,genocideless,petless,unrerolled	realtime=0	starttime=1797163200	endtime=1797163200	gender0=Fem	align0=Neu	flags=0x0	gold=0	wish_cnt=0	arti_wish_cnt=0	bones=1	rerolls=0
+# record-1: 5.0.1 400 0 9 9 0 16 1 20261213 20261213 0 Val Hum Fem Neu wizard,killed by life drainage
+# xlog-1: version=5.0.1	points=400	deathdnum=0	deathlev=9	maxlvl=9	hp=0	maxhp=16	deaths=1	deathdate=20261213	birthdate=20261213	uid=0	role=Val	race=Hum	gender=Fem	align=Neu	name=wizard	death=killed by life drainage	conduct=0x2fff	turns=3	achieve=0x0	achieveX=	conductX=foodless,vegan,vegetarian,atheist,weaponless,pacifist,illiterate,polyless,polyselfless,wishless,artiwishless,genocideless,petless,unrerolled	realtime=0	starttime=1797163200	endtime=1797163200	gender0=Fem	align0=Neu	flags=0x0	gold=0	wish_cnt=0	arti_wish_cnt=0	bones=1	rerolls=0
 # bones-from: bn-rise-wraith
 # script-hash: dc792991bfc83522
 level begin dnum=0 dlevel=8 depth=8 ledger=8 cols=80 rows=21 nroom=0 flags={"noteleport":0,"hardfloor":0,"nommap":0,"shortsighted":0,"has_temple":0,"has_shop":0,"has_vault":0,"has_zoo":0,"has_court":0,"has_morgue":0,"has_beehive":0,"has_barracks":0,"has_swamp":0,"has_town":0,"sokoban_rules":0,"is_maze_lev":0,"is_cavernous_lev":0,"arboreal":0,"rndmongen":0,"deathdrops":1,"graveyard":0,"noautosearch":0,"fumaroles":0,"stormy":0,"temperature":0,"nfountains":0,"nsinks":0,"debug_mongen":0} special={"rogue":0,"water":0,"air":0,"fire":0,"earth":0,"astral":0,"stronghold":0,"knox":0,"medusa":0,"oracle":0,"valley":0,"sanctum":0,"wiz1":0,"bigroom":0,"juiblex":0,"mineend":0,"sokoban":0,"endgame":0,"hell":0,"quest":0,"mines":0,"wtower":0,"vtower":0,"invocation":0}
@@ -64,16 +64,16 @@ vitals 116 born=1 died=0 flags=16
 vitals 322 born=1 died=0 flags=0
 seen dnum=0 dlevel=1 ureached=8 br=-1 flags=0 feat=[0,0,0,0,0,0,0,0,0,0,0,0,0] rooms=[]
 cmd key .
-rng rn2(70)=11 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=10 @regen_hp allmain.c:662
-rng rn2(73)=58 @moveloop_core allmain.c:360
+rng rn2(70)=11 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=10 @regen_hp allmain.c:684
+rng rn2(73)=58 @moveloop_core allmain.c:376
 hero hp=2 moves=2 track={"cnt":1,"pnt":1,"sq":[[10,5]]}
 cmd key >
 rng rn2(3)=0 @getbones bones.c:645
-rng rnd(2)=2 @next_ident mkobj.c:521
-rng rnd(2)=2 @next_ident mkobj.c:521
-rng rnd(2)=1 @next_ident mkobj.c:521
-rng rnd(2)=1 @next_ident mkobj.c:521
+rng rnd(2)=2 @next_ident mkobj.c:528
+rng rnd(2)=2 @next_ident mkobj.c:528
+rng rnd(2)=1 @next_ident mkobj.c:528
+rng rnd(2)=1 @next_ident mkobj.c:528
 call bones got
 level begin dnum=0 dlevel=9 depth=9 ledger=9 cols=80 rows=21 nroom=0 flags={"noteleport":0,"hardfloor":0,"nommap":0,"shortsighted":0,"has_temple":0,"has_shop":0,"has_vault":0,"has_zoo":0,"has_court":0,"has_morgue":0,"has_beehive":0,"has_barracks":0,"has_swamp":0,"has_town":0,"sokoban_rules":0,"is_maze_lev":0,"is_cavernous_lev":0,"arboreal":0,"rndmongen":0,"deathdrops":1,"graveyard":0,"noautosearch":0,"fumaroles":0,"stormy":0,"temperature":0,"nfountains":0,"nsinks":0,"debug_mongen":0} special={"rogue":0,"water":0,"air":0,"fire":0,"earth":0,"astral":0,"stronghold":0,"knox":0,"medusa":0,"oracle":0,"valley":0,"sanctum":0,"wiz1":0,"bigroom":0,"juiblex":0,"mineend":0,"sokoban":0,"endgame":0,"hell":0,"quest":0,"mines":0,"wtower":0,"vtower":0,"invocation":0}
 level looks 97:99 99:100 100:97 146:149 148:146 149:148 160:162 161:160 162:161 166:169 167:168 168:171 169:172 170:166 171:167 172:170 173:183 174:200 175:174 176:178 177:193 178:186 180:194 181:199 182:197 183:198 184:196 185:192 186:190 187:191 188:181 189:188 190:185 191:189 192:176 193:180 194:182 196:184 197:175 198:173 199:177 200:187 201:209 202:208 203:205 204:211 205:202 206:204 207:206 208:203 209:201 210:207 211:210 297:312 298:297 299:319 300:321 301:302 302:304 304:308 305:318 306:317 307:313 308:320 309:301 310:298 311:306 312:299 313:309 314:300 316:311 317:314 318:310 319:316 320:305 321:307 323:356 324:350 325:346 326:348 327:344 328:357 329:362 330:324 331:338 332:343 333:332 334:354 335:360 336:333 337:359 338:358 339:331 340:351 341:352 342:361 343:325 344:330 345:353 346:334 347:363 348:349 349:336 350:342 351:340 352:323 353:326 354:341 355:328 356:339 357:355 358:335 359:329 360:345 361:347 362:337 363:327 366:390 367:379 368:384 369:371 370:393 371:383 372:395 373:400 374:368 375:382 377:369 378:396 379:374 380:367 381:403 382:375 383:385 384:392 385:397 386:388 387:370 388:405 389:380 390:387 391:398 392:402 393:391 394:404 395:378 396:401 397:399 398:372 399:386 400:373 401:389 402:394 403:406 404:366 405:377 406:381 410:411 411:422 412:419 413:417 414:424 415:433 416:425 417:427 418:434 419:413 420:426 421:423 422:437 423:416 424:436 425:418 426:410 427:412 428:429 429:415 430:431 431:435 432:430 433:421 434:420 435:432 436:428 437:414 457:440
@@ -114,13 +114,13 @@ vitals 230 born=2 died=0 flags=0
 vitals 322 born=1 died=0 flags=0
 ret bones got
 msg You descend the stairs.
-rng rn2(4)=0 @familiar_level_msg do.c:1462
+rng rn2(4)=0 @familiar_level_msg do.c:1481
 msg You have a sense of deja vu.
 rng rn2(12)=8 @mcalcmove mon.c:1164
 rng rn2(12)=3 @mcalcmove mon.c:1164
-rng rn2(70)=22 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=13 @regen_hp allmain.c:662
-rng rn2(73)=57 @moveloop_core allmain.c:360
+rng rn2(70)=22 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=13 @regen_hp allmain.c:684
+rng rn2(73)=57 @moveloop_core allmain.c:376
 mon 124 movement=12 meverseen=1
 mon 129 movement=12
 hero y=9 hp=3 moves=3 ux0=10 uy0=9 uz0=0,9 track={"cnt":3,"pnt":3,"sq":[[10,5],[10,5],[10,9]]}
@@ -128,14 +128,14 @@ cmd jump 11 5
 cmd key m
 cmd key s
 rng rn2(7)=6 @disturb monmove.c:351
-rng rn2(5)=3 @distfleeck monmove.c:538
+rng rn2(5)=3 @distfleeck monmove.c:539
 rng rnd(20)=11 @mattacku mhitu.c:810
 rng d(1,6)=1 @hitmu mhitu.c:1191
 msg The wraith touches you!
-rng rn2(3)=0 @mhitm_ad_drli uhitm.c:2482
+rng rn2(3)=0 @mhitm_ad_drli uhitm.c:2498
 rng rn2(10)=5 @mhitm_mgc_atk_negated uhitm.c:87
 msg Farvel level 1.
-rng rn2(3)=0 @can_make_bones bones.c:377
+rng rn2(3)=0 @can_make_bones bones.c:381
 ask Do you want to see your attributes?
 cmd yn y
 win Wizard the Valkyrie's attributes:
@@ -192,7 +192,7 @@ win  You never had a pet.
 win  You never genocided any monsters.
 win  You never polymorphed an object.
 win  You never changed form.
-win  You used no wishes.
+win  You attempted no wishes.
 ask Do you want to see the dungeon overview?
 cmd yn y
 menu The Dungeons of Doom: levels 1 to 9

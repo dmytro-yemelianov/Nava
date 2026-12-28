@@ -122,8 +122,9 @@ impl SimulationWorld {
         found
     }
 
-    /// C `in_town(x, y)`: `c` is in a town: in a room with subrooms, or
-    /// anywhere on a town level that has none.
+    /// C `in_town(x, y)`: `c` is in a town: in the box of a room with
+    /// subrooms, its walls and buildings too, or anywhere on a town level
+    /// that has none.
     // C: hack.c in_town
     pub fn in_town(&self, c: Coord) -> bool {
         if !self.level.flags.has_town {
@@ -132,10 +133,13 @@ impl SimulationWorld {
         // See if (x,y) is in a room with subrooms, if so, assume it's the
         // town.  If there are no subrooms, the whole level is in town.
         let mut has_subrooms = false;
-        for (idx, sroom) in self.level.rooms.iter().enumerate() {
+        for sroom in &self.level.rooms {
             if sroom.nsubrooms > 0 {
                 has_subrooms = true;
-                if self.inside_room(idx, c) {
+                // not inside_room(): such a room is irregular, which would
+                // leave out the town's buildings
+                let r = &sroom.rect; // it holds the walls
+                if (r.x1..=r.x2).contains(&c.x) && (r.y1..=r.y2).contains(&c.y) {
                     return true;
                 }
             }

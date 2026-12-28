@@ -80,26 +80,26 @@ msg You begin praying to Odin.
 ask Force the gods to be pleased?
 cmd yn y
 msg You are surrounded by a shimmering light.
-rng rn2(70)=6 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(73)=26 @moveloop_core allmain.c:360
-rng rn2(70)=20 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(73)=52 @moveloop_core allmain.c:360
-rng rn2(70)=14 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(73)=30 @moveloop_core allmain.c:360
+rng rn2(70)=6 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(73)=26 @moveloop_core allmain.c:376
+rng rn2(70)=20 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(73)=52 @moveloop_core allmain.c:376
+rng rn2(70)=14 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(73)=30 @moveloop_core allmain.c:376
 msg You finish your prayer.
 msg You feel that Odin is satisfied.
 rng rn2(2)=1 @pleased pray.c:1126
 rng rnz(350)=714 @pleased pray.c:1356
 hero alignrecord=2 moves=4 track={"cnt":3,"pnt":3,"sq":[[10,5],[10,5],[10,5]]}
 cmd key .
-rng rn2(70)=37 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(73)=41 @moveloop_core allmain.c:360
+rng rn2(70)=37 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(73)=41 @moveloop_core allmain.c:376
 hero moves=5 track={"cnt":4,"pnt":4,"sq":[[10,5],[10,5],[10,5],[10,5]]}
 cmd key .
-rng rn2(70)=23 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(73)=21 @moveloop_core allmain.c:360
+rng rn2(70)=23 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(73)=21 @moveloop_core allmain.c:376
 hero moves=6 track={"cnt":5,"pnt":5,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5]]}
 cmd key .
-rng rn2(70)=56 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(73)=27 @moveloop_core allmain.c:360
+rng rn2(70)=56 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(73)=27 @moveloop_core allmain.c:376
 hero moves=7 track={"cnt":6,"pnt":6,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}

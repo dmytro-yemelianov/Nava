@@ -3,12 +3,12 @@
 # race: human
 # gender: female
 # align: neutral
-# St: 17
-# Dx: 11
-# Co: 16
-# In: 11
-# Wi: 10
-# Ch: 10
+# St: 18/04
+# Dx: 10
+# Co: 18
+# In: 9
+# Wi: 9
+# Ch: 7
 # hp: 16
 # hpmax: 16
 # pw: 2
@@ -22,12 +22,15 @@
 # encumbrance: Unencumbered
 # setup: throw-up.lua
 # debug_flags: mongen=off hunger=off
-# end-St: 17
-# end-Dx: 11
-# end-Co: 16
-# end-In: 11
-# end-Wi: 10
-# end-Ch: 10
+# seed: 948628241
+# now: 1797163200
+# script-hash: 6d6e8c5bcfecafd5
+# end-St: 18/04
+# end-Dx: 10
+# end-Co: 18
+# end-In: 9
+# end-Wi: 9
+# end-Ch: 7
 # end-hp: 13
 # end-hpmax: 16
 # end-pw: 2
@@ -44,13 +47,13 @@ ask What do you want to throw? [be or ?*]
 cmd yn e
 ask In what direction?
 cmd yn <
-rng rn2(5)=1 @throwit dothrow.c:1589
-rng rn2(100)=91 @obj_resists zap.c:1469
+rng rn2(5)=3 @throwit dothrow.c:1678
+rng rn2(100)=60 @obj_resists zap.c:1492
 msg A dagger hits the ceiling, then falls back on top of your head.
-rng rn2(100)=58 @obj_resists zap.c:1469
+rng rn2(100)=18 @obj_resists zap.c:1492
 rng rnd(4)=3 @dmgval weapon.c:265
 msg A dagger hits the floor.
-rng rn2(100)=99 @obj_resists zap.c:1469
-rng rn2(70)=6 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=83 @regen_hp allmain.c:659
-rng rn2(73)=35 @moveloop_core allmain.c:360
+rng rn2(100)=32 @obj_resists zap.c:1492
+rng rn2(70)=52 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=97 @regen_hp allmain.c:684
+rng rn2(70)=39 @moveloop_core allmain.c:376

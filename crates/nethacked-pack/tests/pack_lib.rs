@@ -262,6 +262,18 @@ gen_flags = {flags}
                         !["shopkeeper", "aligned cleric"].contains(&a.name.as_str())
                             && !a.name.ends_with("mimic")
                     })
+                    // themerms.lua's water-surrounded vault, joined to no corridor, has an
+                    // undead that it asks for by name
+                    .filter(|a| {
+                        !world.level.rooms.iter().any(|r| {
+                            let (x, y) = (a.coord.x as i32, a.coord.y as i32);
+                            !r.needjoining
+                                && (r.rect.x1 as i32..=r.rect.x2 as i32).contains(&x)
+                                && (r.rect.y1 as i32..=r.rect.y2 as i32).contains(&y)
+                                && ["giant zombie", "ettin zombie", "vampire lord"]
+                                    .contains(&a.name.as_str())
+                        })
+                    })
                     .collect();
                 if exclusion != "none" {
                     assert!(actors.is_empty(), "{exclusion}, seed {seed}: {actors:?}");

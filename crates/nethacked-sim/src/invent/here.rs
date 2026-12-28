@@ -205,12 +205,15 @@ impl SimulationWorld {
         let felt = self.felt_corpse(here);
         let ids = self.arena.items_at_floor(here);
         let n = felt.map_or(ids.len(), |(at, _)| at + 1);
-        for &id in &ids[..n] {
-            window.push(match felt {
-                Some((_, f)) if f == id => format!("{}...", self.doname_observe(id)),
-                _ => self.priced_name(id),
-            });
-        }
+        let chain = ids.first().map_or(Vec::new(), |top| self.nobj_chain(*top));
+        self.telling_sexes(&chain, |w| {
+            for &id in &ids[..n] {
+                window.push(match felt {
+                    Some((_, f)) if f == id => format!("{}...", w.doname_observe(id)),
+                    _ => w.priced_name(id),
+                });
+            }
+        });
         felt.map(|(_, id)| id)
     }
 
@@ -262,7 +265,7 @@ impl SimulationWorld {
             Tile::Altar { .. } => say(events, Messages::try_to_feel_here(loc)),
             Tile::Ice { .. } => {
                 feature.take();
-                let told = self.options.mention_decor && self.move_ctx.told.prev_decor != ICE;
+                let told = self.mentions_decor() && self.move_ctx.told.prev_decor != ICE;
                 if !told {
                     self.force_decor(false, events);
                 }

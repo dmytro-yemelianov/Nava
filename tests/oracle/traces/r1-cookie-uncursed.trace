@@ -82,10 +82,10 @@ rng rn2(2)=1 @exercise attrib.c:509
 msg This cookie has a scrap of paper inside.
 msg It reads:
 msg They say that a shimmering gold shield is not a polished silver shield.
-rng rn2(70)=45 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(73)=14 @moveloop_core allmain.c:360
+rng rn2(70)=45 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(73)=14 @moveloop_core allmain.c:376
 hero moves=2 uhunger=940 track={"cnt":1,"pnt":1,"sq":[[10,5]]} pack=[]
 cmd key s
-rng rn2(70)=22 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(73)=10 @moveloop_core allmain.c:360
+rng rn2(70)=22 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(73)=10 @moveloop_core allmain.c:376
 hero moves=3 track={"cnt":2,"pnt":2,"sq":[[10,5],[10,5]]}

@@ -24,6 +24,7 @@
 # debug_flags: mongen=off hunger=off
 # seed: 3669473306
 # now: 1797163200
+# script-hash: ccc2cb909f8f6aea
 # end-St: 17
 # end-Dx: 18
 # end-Co: 17
@@ -65,6 +66,7 @@ level row 18 typ=20{71}2P20{8} flags=0O{3}0800{68}080O{7} bits=000002{77}00 seen
 level row 19 typ=20{80} flags=0O{3}08{70}0O{7} bits=000002{77}00 seenv=00{80} roomno=00{80}
 level row 20 typ=20{80} flags=0O{80} bits=000002{77}00 seenv=00{80} roomno=00{80}
 level doors n=0
+level dest updest=[10,5,10,5,-1,-1,-1,-1] dndest=[10,5,10,5,-1,-1,-1,-1]
 level floor 96 87 86 82 78 75 69 65 63 62 60 57 56 55 49
 level regions n=0 list=[]
 level timers n=0 list=[]
@@ -89,15 +91,15 @@ vitals 116 born=3 died=0 flags=16
 cmd key l
 msg Click!  You trigger a rolling boulder trap!
 msg Fortunately for you, no boulder was released.
-rng rn2(70)=20 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(94)=31 @moveloop_core allmain.c:360
+rng rn2(70)=20 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(94)=31 @moveloop_core allmain.c:376
 sq 11 5 trap={"ttyp":7,"seen":1,"once":0,"madeby_u":0,"dnum":-1,"dlevel":-1,"launch":[11,5],"launch2":[11,5]}
 hero x=11 moves=2 ux0=10 uy0=5 track={"cnt":1,"pnt":1,"sq":[[11,5]]}
 cmd key s
-rng rn2(70)=66 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(94)=44 @moveloop_core allmain.c:360
+rng rn2(70)=66 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(94)=44 @moveloop_core allmain.c:376
 hero moves=3 track={"cnt":2,"pnt":2,"sq":[[11,5],[11,5]]}
 cmd key s
-rng rn2(70)=45 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(94)=28 @moveloop_core allmain.c:360
+rng rn2(70)=45 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(94)=28 @moveloop_core allmain.c:376
 hero moves=4 track={"cnt":3,"pnt":3,"sq":[[11,5],[11,5],[11,5]]}

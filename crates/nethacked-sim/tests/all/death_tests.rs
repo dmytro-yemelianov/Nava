@@ -83,8 +83,8 @@ fn every_xkilled_of_the_death_traces_agrees() {
             replayed += 1;
         }
     }
-    // the kills of the four traces, the sixteen of death-undead among them
-    assert_eq!(replayed, 25, "kills replayed");
+    // the kills of the four traces of 5.0.1
+    assert_eq!(replayed, 29, "kills replayed");
 }
 
 // C: mon.c:3377-3418 monkilled, mon.c:3253-3263 mondied
@@ -105,7 +105,8 @@ fn every_kill_of_a_pet_in_the_death_traces_agrees() {
             replayed += 1;
         }
     }
-    assert!(replayed >= 10, "{replayed} kills replayed");
+    // the nine of the traces of 5.0.1
+    assert_eq!(replayed, 9, "kills replayed");
 }
 
 /// A Valkyrie next to a jackal on (11, 5).

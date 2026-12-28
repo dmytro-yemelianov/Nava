@@ -24,6 +24,7 @@
 # debug_flags: mongen=on hunger=off
 # seed: 4247328574
 # now: 1797163200
+# script-hash: 8762bd79f60381e6
 # end-St: 10
 # end-Dx: 13
 # end-Co: 15
@@ -70,10 +71,10 @@ level stair 70,18 up=1 ladder=0 to=7,5 traversed=0
 level floor
 level regions n=0 list=[]
 level timers n=0 list=[]
-mon 68 mnum=300 species=300 cham=-1 x=15 y=5 mux=0 muy=0 mhp=51 mhpmax=51 m_lev=12 movement=0 mtame=0 mpeaceful=0 malign=13 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] female=1 meverseen=1
-mon 66 mnum=298 species=298 cham=-1 x=14 y=5 mux=0 muy=0 mhp=58 mhpmax=58 m_lev=10 movement=0 mtame=0 mpeaceful=0 malign=12 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] meverseen=1
-mon 63 mnum=291 species=291 cham=-1 x=13 y=5 mux=0 muy=0 mhp=22 mhpmax=22 m_lev=5 movement=0 mtame=0 mpeaceful=0 malign=0 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] female=1 meverseen=1
-hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=10 luck=0 uluck=0 moreluck=0 align=1 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=69 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=337 umonster=337 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=337 race=260 gold=0 ux0=43 uy0=15 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=500 uenmax=500 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=14 ublessed=0 multi=0 mon_moving=0 int=13 wis=16 dex=13 con=15 cha=8 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[] track={"cnt":0,"pnt":0,"sq":[]} spells=[[374,1,20000],[383,2,20000]] skills=[[10,1,4,0],[11,2,4,20],[12,1,4,0],[13,1,4,0],[14,1,4,0],[15,1,4,0],[16,1,3,0],[17,1,3,0],[18,1,3,0],[19,1,2,0],[20,1,2,0],[21,1,2,0],[22,1,2,0],[23,1,2,0],[24,1,2,0],[25,1,2,0],[27,1,3,0],[29,1,4,0],[30,1,4,0],[32,2,4,20],[35,1,2,0]] weaponslots=0 skillsadvanced=0 mh=0 mhmax=0 mtimedone=0 ulevelmax=1 macurr=[0,0,0,0,0,0] mamax=[0,0,0,0,0,0] amax=[10,13,16,13,15,8] uhpinc=[14] ueninc=[8] uspellprot=0 usptime=0 uspmtime=0 ugifts=0 lastinvnr=0 pack=[{"o_id":62,"otyp":74,"quan":1,"spe":3,"corpsenm":-1,"owt":36,"oartifact":12,"known":1,"dknown":1,"bknown":1,"rknown":1,"invlet":97,"oname":"Demonbane"}]
+mon 61 mnum=300 species=300 cham=-1 x=15 y=5 mux=0 muy=0 mhp=74 mhpmax=74 m_lev=12 movement=0 mtame=0 mpeaceful=0 malign=13 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] female=1 meverseen=1
+mon 59 mnum=298 species=298 cham=-1 x=14 y=5 mux=0 muy=0 mhp=45 mhpmax=45 m_lev=10 movement=0 mtame=0 mpeaceful=0 malign=12 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] female=1 meverseen=1
+mon 52 mnum=291 species=291 cham=-1 x=13 y=5 mux=0 muy=0 mhp=25 mhpmax=25 m_lev=5 movement=0 mtame=0 mpeaceful=0 malign=0 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] female=1 meverseen=1
+hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=10 luck=0 uluck=0 moreluck=0 align=1 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=65 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=337 umonster=337 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=337 race=260 gold=0 ux0=43 uy0=15 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=500 uenmax=500 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=14 ublessed=0 multi=0 mon_moving=0 int=13 wis=16 dex=13 con=15 cha=8 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[] track={"cnt":0,"pnt":0,"sq":[]} spells=[[374,1,20000],[383,2,20000]] skills=[[10,1,4,0],[11,2,4,20],[12,1,4,0],[13,1,4,0],[14,1,4,0],[15,1,4,0],[16,1,3,0],[17,1,3,0],[18,1,3,0],[19,1,2,0],[20,1,2,0],[21,1,2,0],[22,1,2,0],[23,1,2,0],[24,1,2,0],[25,1,2,0],[27,1,3,0],[29,1,4,0],[30,1,4,0],[32,2,4,20],[35,1,2,0]] weaponslots=0 skillsadvanced=0 mh=0 mhmax=0 mtimedone=0 ulevelmax=1 macurr=[0,0,0,0,0,0] mamax=[0,0,0,0,0,0] amax=[10,13,16,13,15,8] uhpinc=[14] ueninc=[8] uspellprot=0 usptime=0 uspmtime=0 ugifts=0 lastinvnr=0 umconf=0 pack=[{"o_id":51,"otyp":74,"quan":1,"spe":3,"corpsenm":-1,"owt":36,"oartifact":12,"known":1,"dknown":1,"bknown":1,"rknown":1,"invlet":97,"oname":"Demonbane"}]
 vitals 291 born=1 died=0 flags=16
 vitals 298 born=1 died=0 flags=16
 vitals 300 born=1 died=0 flags=16
@@ -81,25 +82,27 @@ cmd key w
 ask What do you want to wield? [- a or ?*]
 cmd yn a
 msg a - the +3 Demonbane (weapon in right hand).
-rng rn2(12)=7 @mcalcmove mon.c:1164
-rng rn2(12)=11 @mcalcmove mon.c:1164
+rng rn2(12)=5 @mcalcmove mon.c:1164
+rng rn2(12)=1 @mcalcmove mon.c:1164
 rng rn2(12)=3 @mcalcmove mon.c:1164
-rng rn2(70)=2 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=21 @moveloop_core allmain.c:360
-mon 63 movement=12
-hero moves=2 track={"cnt":1,"pnt":1,"sq":[[10,5]]} spells=[[374,1,19999],[383,2,19999]] pack=[{"o_id":62,"otyp":74,"quan":1,"spe":3,"corpsenm":-1,"owt":36,"oartifact":12,"known":1,"dknown":1,"bknown":1,"rknown":1,"owornmask":256,"invlet":97,"oname":"Demonbane"}]
+rng rn2(70)=68 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=45 @moveloop_core allmain.c:376
+mon 61 movement=12
+mon 59 movement=12
+mon 52 movement=12
+hero moves=2 track={"cnt":1,"pnt":1,"sq":[[10,5]]} spells=[[374,1,19999],[383,2,19999]] pack=[{"o_id":51,"otyp":74,"quan":1,"spe":3,"corpsenm":-1,"owt":36,"oartifact":12,"known":1,"dknown":1,"bknown":1,"rknown":1,"owornmask":256,"invlet":97,"oname":"Demonbane"}]
 cmd key #
 cmd ext invoke
 ask What do you want to invoke? [a or ?*]
 cmd yn a
-rng rnz(100)=79 @arti_invoke_cost artifact.c:2125
-rng rn2(24)=7 @invoke_banish artifact.c:1996
-rng rn2(24)=2 @invoke_banish artifact.c:1996
-rng rn2(24)=18 @invoke_banish artifact.c:1996
+rng rnz(100)=199 @arti_invoke_cost artifact.c:2125
+rng rn2(24)=12 @invoke_banish artifact.c:1996
+rng rn2(24)=6 @invoke_banish artifact.c:1996
+rng rn2(24)=19 @invoke_banish artifact.c:1996
 msg The demons disappear in a cloud of brimstone!
-rng rn2(70)=39 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=8 @moveloop_core allmain.c:360
-mongone 68
-mongone 63
-mongone 66
-hero moves=3 track={"cnt":2,"pnt":2,"sq":[[10,5],[10,5]]} spells=[[374,1,19998],[383,2,19998]] pack=[{"o_id":62,"otyp":74,"quan":1,"spe":3,"corpsenm":-1,"owt":36,"oartifact":12,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":81,"owornmask":256,"invlet":97,"oname":"Demonbane"}]
+rng rn2(70)=18 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=69 @moveloop_core allmain.c:376
+mongone 61
+mongone 52
+mongone 59
+hero moves=3 track={"cnt":2,"pnt":2,"sq":[[10,5],[10,5]]} spells=[[374,1,19998],[383,2,19998]] pack=[{"o_id":51,"otyp":74,"quan":1,"spe":3,"corpsenm":-1,"owt":36,"oartifact":12,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":201,"owornmask":256,"invlet":97,"oname":"Demonbane"}]
