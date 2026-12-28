@@ -1,7 +1,7 @@
 //! Persisted object timeouts on the scheduler's world clock.
 //!
-//! NetHack-5.0.0_Released SHA 16ff59115315917b93185d026aeefea06db9b0f4:
-//! timeout.c:2222-2291,2467-2482,2660-2725; do.c:1816-1823.
+//! NetHack 5.0.1: timeout.c `run_timers`, `start_timer`, `insert_timer`,
+//! `save_timers` and `restore_timers`; do.c `goto_level` (the `run_timers` call).
 //! Generated corpse recipes install into this owner without additional draws.
 //! Selected corpse transfers and absence-only legacy scheduling share this
 //! owner. Ordinary rot deletes the body; ordinary Troll revival shares it.

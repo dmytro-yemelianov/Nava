@@ -1,20 +1,20 @@
 # NetHack C to Rust (NetHackED) Migration Architecture
 
-This document specifies the technical architecture for migrating the 250,000-line C codebase in `NetHack-5.0.0/` to safe, idiomatic, deterministic Rust (**NetHackED**).
+This document specifies the technical architecture for migrating the 250,000-line C codebase in `NetHack-5.0.1/` to safe, idiomatic, deterministic Rust (**NetHackED**).
 
 ---
 
 ## 1. Architectural Paradigm Shift
 
-| Domain Area | NetHack 5.0.0 (C99 Legacy) | NetHackED (Idiomatic Rust) | Rationale & Advantage |
+| Domain Area | NetHack 5.0.1 (C99 Legacy) | NetHackED (Idiomatic Rust) | Rationale & Advantage |
 | :--- | :--- | :--- | :--- |
-| **Global State** | Ambient globals: `ga`..`gz`, `svb`..`svy`, `u`, `level` in `NetHack-5.0.0/include/decl.h`. | Explicit `World` struct passed as `&mut World` through pipeline stages. | Re-entrant, thread-safe, allows multiple games in one process, headless test runs. |
+| **Global State** | Ambient globals: `ga`..`gz`, `svb`..`svy`, `u`, `level` in `NetHack-5.0.1/include/decl.h`. | Explicit `World` struct passed as `&mut World` through pipeline stages. | Re-entrant, thread-safe, allows multiple games in one process, headless test runs. |
 | **Entity Storage** | Intrusive linked lists (`nmon`, `nobj`), raw pointers, `union vptrs`. | Generational arena storage using typed handles (`slotmap::SlotMap<ItemId, Item>`). | Eliminates dangling pointers, use-after-free, pointer aliasing, and borrow checker conflicts. |
-| **Tile Bitfields** | Overloaded 5-bit flags in `struct rm` (`NetHack-5.0.0/include/rm.h`). | Disjoint algebraic enums (`Tile`, `DoorState`). | Prevents semantic collisions between secret doors, walls, and altars by construction. |
+| **Tile Bitfields** | Overloaded 5-bit flags in `struct rm` (`NetHack-5.0.1/include/rm.h`). | Disjoint algebraic enums (`Tile`, `DoorState`). | Prevents semantic collisions between secret doors, walls, and altars by construction. |
 | **Object Data** | Monolithic `struct obj` with overloaded signed integer `spe`. | Typed enums (`ItemKind`, `ItemData`) with specific payloads. | Makes illegal states unrepresentable (e.g. wand charges cannot be stored on armor). |
 | **Game Output** | Direct side-effecting `pline()` calls embedded deep in mechanics. | Structured event stream (`Vec<GameEvent>`) emitted to presentation subscriber. | UI-agnostic core; permits TUI, Web, headless AI training, and unit test assertions without mocking. |
 | **RNG & Replay** | Global `rnd()` / `rn2()` using system C PRNG with platform variance. | Single seeded `rand_chacha::ChaCha8Rng` (rand 0.9) owned by the world. | Reproducible runs from a seed; the world JSON round-trip preserves RNG state. Cross-platform replay is not yet tested. |
-| **Level Scripts** | Embedded Lua 5.x C API hooks in `NetHack-5.0.0/src/nhlua.c`. | C's `dat/*.lua` files, unchanged, run by the project's own Lua 5.4 interpreter (`nethacked-lua`; no `mlua`/`rhai`); `des.*` acts on the world (`nethacked-sim`, `splev/`). | The levels are data, read as C reads them; no C toolchain or embedded C library. |
+| **Level Scripts** | Embedded Lua 5.x C API hooks in `NetHack-5.0.1/src/nhlua.c`. | C's `dat/*.lua` files, unchanged, run by the project's own Lua 5.4 interpreter (`nethacked-lua`; no `mlua`/`rhai`); `des.*` acts on the world (`nethacked-sim`, `splev/`). | The levels are data, read as C reads them; no C toolchain or embedded C library. |
 
 ---
 
@@ -83,7 +83,7 @@ This document specifies the technical architecture for migrating the 250,000-lin
 
 ## 3. Entity Graph: From Raw Pointers to Generational Handles
 
-### The C Problem (`NetHack-5.0.0/include/obj.h`)
+### The C Problem (`NetHack-5.0.1/include/obj.h`)
 ```c
 struct obj {
     struct obj *nobj;      /* Next in linked list */
@@ -131,7 +131,7 @@ pub struct World {
 
 ## 4. Decoupling Engine Logic from Presentation
 
-### The C Problem (`NetHack-5.0.0/src/uhitm.c`)
+### The C Problem (`NetHack-5.0.1/src/uhitm.c`)
 ```c
 if (hmon(mon, weapon, aatyp)) {
     pline("You hit %s!", mon_nam(mon));

@@ -32,14 +32,7 @@ pub const EXT_LIST_HEADING: &str = "Extended commands";
 
 /// The commands of C's table that this game's command API has no use for.
 // C: cmd.c extcmdlist
-const NOT_LISTED: [&str; 6] = [
-    "perminv",
-    "redraw",
-    "saveoptions",
-    "shell",
-    "suspend",
-    "toggle",
-];
+const NOT_LISTED: [&str; 5] = ["perminv", "redraw", "shell", "suspend", "toggle"];
 
 // decided: C has the row `z` and a second section of the debug mode's commands: a tool of
 // C's developers, which the command API does not run

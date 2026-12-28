@@ -337,8 +337,8 @@ impl Messages {
         match (locale, quan) {
             (Locale::En, 0..=1) => "You snuff the lit potion.".into(),
             (Locale::En, n) => format!("You snuff the {n} lit potions."),
-            (Locale::Uk, 0..=1) => "Ви гасите палаюче зілля.".into(),
-            (Locale::Uk, n) => format!("Ви гасите палаючі зілля ({n})."),
+            (Locale::Uk, 0..=1) => "Ви гасите запалене зілля.".into(),
+            (Locale::Uk, n) => format!("Ви гасите запалені зілля ({n})."),
         }
     }
 

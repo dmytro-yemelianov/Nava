@@ -255,6 +255,14 @@ The steps, once the owner decides:
 6. **The traces.** Record the scenarios again (`scripts/oracle/record.py`) and run `scripts/oracle/coverage.sh`. A trace that moved is read, not accepted: it is the new C's answer or a bug of ours.
 7. **The goldens.** `scripts/update-goldens.py`, with the new NetHack version named as the cause in the commit message, and only after steps 5 and 6 explain every move. Then `nhversion.py`'s default tree, `base` and `base_sha` of `upstream/pin.toml`, the `ref` of the NetHack checkout in CI and the data folder change, and the patches the release holds are deleted, in the same release.
 
+What the move from 5.0.0 to 5.0.1 taught (2026-12-28):
+
+- Compare the C by function first (step 2), before any card is written.
+- Record the scenes of the new C before the port, so that each card ports against them.
+- Counts and bases written into tests will move. Read them from the trace where that is possible.
+- A fault found by a scene can be the replay's, not the engine's: check both before a repair.
+- If level creation changed at all, the handbook's base, ways and counts are made again at the end.
+
 ## Report
 
 Reply with this and nothing else, at most 15 lines plus the handoff:

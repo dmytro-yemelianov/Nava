@@ -71,6 +71,7 @@ LIMIT_ERRORS = ("rate_limit", "overloaded", "overloaded_error")
 PROMPT_LIMIT = re.compile(r"usage limit (stopped|has reset|was reached|refused)|limit is reset|limit has reset", re.I)
 CAUSES = ("limit", "bg", "msg", "unexpl", "sleep")
 PMSET_LINE = re.compile(r"(\d{4}-\d\d-\d\d \d\d:\d\d:\d\d [+-]\d{4}) (Sleep|Wake) *\t(.*)")
+C_TREE = re.compile(r"NetHack-5\.0\.|nethacked-upstream/trees/")  # a release tree or a cached one
 PY_WRITE = re.compile(r"write_text|write_bytes|\.write\(|open\([^)]*['\"][wa]|os\.replace|shutil\.(copy|move)")
 SHELL_EDIT = re.compile(
     r"\bsed\s+(-[A-Za-z]*i|--in-place)|\bperl\s+-[A-Za-z]*i|\bawk\s+-i\s+inplace|\btee\b|apply_patch|git\s+apply|"
@@ -154,7 +155,7 @@ def bash_kind(cmd):
         return "edit:bash"
     if "oracle" in c or "record.py" in c:
         return "oracle"
-    if "NetHack-5.0.0" in c or re.search(r"\b[a-z_]+\.[ch]\b", c) and "src/" in c and "crates" not in c:
+    if C_TREE.search(c) or re.search(r"\b[a-z_]+\.[ch]\b", c) and "src/" in c and "crates" not in c:
         return "c:read"
     if re.match(r"\s*(cd [^&]+&&\s*)?git\b", c):
         return "git"
@@ -171,7 +172,7 @@ def tool_kind(name, inp):
     path = inp.get("file_path") or inp.get("path") or inp.get("pattern") or ""
     if name in ("Edit", "Write", "MultiEdit", "NotebookEdit"):
         return "edit:code" if path.endswith(".rs") else "edit:other"
-    if "NetHack-5.0.0" in path:
+    if C_TREE.search(path):
         return "c:read"
     if "/docs/" in path or path.endswith(".md"):
         return "read:docs"
