@@ -320,6 +320,7 @@ impl Turns<'_> {
         self.touched = Touched::default();
         let Some((monster, kind, text, stub)) = found else {
             self.report.agreed += 1;
+            self.exp.world.moveloop.seer_turn = actual.moveloop.seer_turn; // no line tells it
             return true;
         };
         self.report.difference = Some(TurnDiff {

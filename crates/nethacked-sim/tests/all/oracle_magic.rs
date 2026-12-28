@@ -224,10 +224,20 @@ fn before_the_log(name: &str, w: &mut SimulationWorld) {
 /// luck only for a type she does not know (write.c:322). The engine's own kit taught her others.
 // C: write.c dowrite
 fn written_type(name: &str, trace: &str, w: &mut SimulationWorld) {
-    let writes = |l: &String| l.starts_with("line ") && l.ends_with("identify");
-    if script(name).iter().any(writes) && trace.contains("\ncmd line ") {
+    let types = [
+        ("identify", K::SCR_IDENTIFY),
+        ("enchant armour", K::SCR_ENCHANT_ARMOR),
+    ];
+    let lines = script(name);
+    let written = |ty: &str| {
+        lines
+            .iter()
+            .any(|l| l.starts_with("line ") && l.ends_with(ty))
+    };
+    let ty = types.into_iter().find(|(ty, _)| written(ty));
+    if let Some((_, kind)) = ty.filter(|_| trace.contains("\ncmd line ")) {
         let known = !trace.contains("@dowrite write.c:322");
-        w.set_oc_name_known(K::SCR_IDENTIFY, known);
+        w.set_oc_name_known(kind, known);
     }
 }
 

@@ -52,9 +52,9 @@ mirror-self-02	whole	3
 mirror-self-03	whole	3
 mirror-self-blind	whole	3
 mirror-self-down	whole	3
-mirror-self-hallu-01	differs Message	0
-mirror-self-hallu-02	differs Message	0
-mirror-self-hallu-03	differs Message	0
+mirror-self-hallu-01	whole	3
+mirror-self-hallu-02	whole	3
+mirror-self-hallu-03	whole	3
 mirror-self-hulk-01	whole	3
 mirror-self-hulk-02	whole	3
 mirror-self-nymph-01	whole	3

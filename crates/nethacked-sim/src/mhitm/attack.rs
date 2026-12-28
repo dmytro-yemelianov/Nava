@@ -401,8 +401,9 @@ impl SimulationWorld {
             return;
         };
         if self.attack.vis && self.canspotmon(&self.arena.actors[mdef]) {
+            let who = self.caster_monnam(mdef);
             let whom = mon_nam(&self.monster_view(magr), self.locale);
-            let line = Messages::divides_as_hits(&self.monster_view(mdef), &whom, self.locale);
+            let line = Messages::divides_as_hits(&who, &whom, self.locale);
             say(events, &line);
         }
         self.mintrap(mclone, NO_TRAP_FLAGS, events);

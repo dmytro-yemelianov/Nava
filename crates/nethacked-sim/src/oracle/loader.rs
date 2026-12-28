@@ -247,6 +247,7 @@ pub(super) fn bare_world(t: &Trace) -> SimulationWorld {
         w.pending = None; // C asked it before the first command
         w.newgame_goes_on();
     }
+    w.decor_settled(); // C: allmain.c moveloop, whose question of the tutorial is answered
     let script = script_of(h("scenario"));
     w.play_mode = if plays_without_debug_mode(&script) {
         PlayMode::Normal

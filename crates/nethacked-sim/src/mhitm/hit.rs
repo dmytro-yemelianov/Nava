@@ -84,9 +84,10 @@ impl SimulationWorld {
         }
         let friendly = !self.arena.actors[magr].is_cancelled
             && self.could_seduce(magr, mdef, Some(mattk)) != 0;
+        let who = self.caster_monnam(magr); // named first: hallucination draws a name for each
         let same = (mdef == magr).then(|| self.pronoun_sex(mdef));
         let whom = mon_nam_too(&self.monster_view(mdef), same, self.locale);
-        let line = Messages::mon_misses_mon(&self.monster_view(magr), friendly, &whom, self.locale);
+        let line = Messages::mon_misses_mon(&who, friendly, &whom, self.locale);
         say(events, &line);
     }
 
@@ -208,9 +209,9 @@ impl SimulationWorld {
         let one_of = self.arena.items[otemp].quantity > 1;
         let his = self.pronoun_sex(magr);
         let name = self.xname_observe(otemp);
+        let who = self.caster_monnam(magr);
         let whom = mon_nam(&self.monster_view(mdef), self.locale);
-        let view = self.monster_view(magr);
-        let line = Messages::mon_swings_at_mon(&view, verb, one_of, his, &name, &whom, self.locale);
+        let line = Messages::mon_swings_at_mon(&who, verb, one_of, his, &name, &whom, self.locale);
         say(events, &line);
     }
 }

@@ -173,7 +173,7 @@ impl SimulationWorld {
     // decided: C reads it from the configuration file again also when it loads a game or leaves
     // the tutorial by `#quit`, over what she set since; the host keeps what she sets as hers
     // C: cfgfiles.c rcfile_only_this_option; part of options.c optfn_boolean
-    fn decor_settled(&mut self) {
+    pub(crate) fn decor_settled(&mut self) {
         self.progress.tutorial.decor_waits = false;
         self.move_ctx.told.prev_decor = 0; // STONE
     }
@@ -264,6 +264,9 @@ impl SimulationWorld {
         let there = self.progress.tutorial.aside.is_some();
         let spent = start.0.saturating_sub(self.scheduler.hero_energy);
         self.goto_if_scheduled(events);
+        if self.vision.full_recalc {
+            self.look_round(events);
+        }
         if there && self.progress.tutorial.aside.is_none() {
             let now = &mut self.scheduler;
             *start = (now.hero_energy, now.turn, now.hero_speed);
