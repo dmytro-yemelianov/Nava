@@ -10,6 +10,7 @@ use serde::{Deserialize, Serialize};
 use super::{PendingQuestion, QuestionKind, QuestionView};
 use crate::events::GameEvent;
 use crate::mkmap::BridgeMove;
+use crate::turn_rest::LandsRest;
 use crate::world::{say, SimulationWorld};
 
 /// Who asked for the square.
@@ -115,11 +116,12 @@ impl SimulationWorld {
         }
         self.after_the_place(q.purpose, &mut events);
         match q.after_drown.filter(|_| self.ending.game.is_none()) {
-            Some(AfterDrown::Lands { trap }) if self.pending.is_none() => {
-                self.float_down_goes_on(trap, &mut events);
+            Some(AfterDrown::Lands { trap }) => {
+                self.moveloop.lands_rest = Some(LandsRest { ball_trap: trap });
+                self.landing_goes_on(&mut events);
             }
             Some(AfterDrown::Bridge(rest)) => self.bridge_goes_on(rest, &mut events),
-            _ => {}
+            None => {}
         }
         self.scheduler.hero_act(q.spent);
         events

@@ -59,6 +59,13 @@ pub struct PrayerRest {
     pub tryct: i32,
 }
 
+/// The locals of trap.c `float_down` while the teleport of its `drown` asks something more.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+pub struct LandsRest {
+    /// The square of the trap she meets, when her ball lies in one.
+    pub ball_trap: Option<Coord>,
+}
+
 impl SimulationWorld {
     /// A question asked inside this turn waits for its answer.
     pub(crate) fn turn_asks(&self) -> bool {
@@ -99,7 +106,17 @@ impl SimulationWorld {
         true
     }
 
-    /// The answer to the pending question, then the prayer and the turn that
+    /// The rest of a landing in water, once nothing asks any more.
+    // C: trap.c float_down
+    pub(crate) fn landing_goes_on(&mut self, events: &mut Vec<GameEvent>) {
+        if self.pending.is_none() && !self.hero_gone() {
+            if let Some(rest) = self.moveloop.lands_rest.take() {
+                self.float_down_goes_on(rest.ball_trap, events);
+            }
+        }
+    }
+
+    /// The answer to the pending question, then the landing, the prayer and the turn that
     /// waited for it. One that asks again leaves them waiting.
     pub(crate) fn handle_answer(&mut self, reply: Reply) -> Vec<GameEvent> {
         self.moveloop.asked_before = false;
@@ -109,6 +126,7 @@ impl SimulationWorld {
             self.attack.mon_moving = true;
         }
         let mut events = self.take_answer(reply);
+        self.landing_goes_on(&mut events);
         if self.pending.is_none() && !self.hero_gone() {
             if let Some(prayer) = self.moveloop.prayer_rest.take() {
                 self.mend_troubles(prayer, None, &mut events);
