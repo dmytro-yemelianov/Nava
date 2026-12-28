@@ -143,9 +143,13 @@ impl AgentSession {
                 }
             }
             Ok(Plan::Show(messages)) => self.show(messages),
-            Ok(Plan::Save) => Reply::Saved {
-                bytes: self.save_bytes(),
-            },
+            Ok(Plan::Save) => {
+                let said = self.world_mut().before_dosave();
+                self.remember_events(&said);
+                Reply::Saved {
+                    bytes: self.save_bytes(),
+                }
+            }
             Ok(Plan::Quit(said)) => self.quit(said),
             Err(reply) => self.remember(reply, cursor.said()),
         };

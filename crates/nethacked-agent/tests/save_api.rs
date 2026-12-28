@@ -6,10 +6,14 @@
 use nethacked_agent::{
     command_for_key, AgentSession, Answer, Command, PromptKind, Reply, SAVE_FORMAT_VERSION,
 };
+use nethacked_arena::ItemLocation;
 use nethacked_data::roles::{CharacterConfig, RoleId};
 use nethacked_data::ruleset::{Ruleset, RulesetRef};
-use nethacked_data::MonsterSpeciesId as M;
-use nethacked_types::{Alignment, Direction, Locale};
+use nethacked_data::{
+    create_item_record, Attack, AttackType, DamageType, ItemKindId, MonsterSpeciesId as M,
+};
+use nethacked_sim::{ActionAst, SimulationWorld};
+use nethacked_types::{Alignment, Buc, Coord, Direction, Locale};
 use serde_json::Value;
 
 const DIRS: [Direction; 8] = [
@@ -364,4 +368,62 @@ fn restore_refuses_a_broken_map() {
         column.as_array_mut().unwrap().truncate(10);
     }
     assert_eq!(restore_err(env.to_string().as_bytes()), refusal);
+}
+
+// GR39-7. C: save.c dosave0, its done_object_cleanup; mhitu.c gulpmu; mon.c unstuck
+#[test]
+fn the_ball_of_an_engulfed_hero_stays_where_she_saved() {
+    let mut s = session(7);
+    let w = s.world_mut();
+    let pid = w.player_id;
+    w.arena.actors.retain(|id, _| id == pid);
+    let here = w.hero_coord();
+    let scroll = ItemLocation::CarriedBy(pid);
+    let scroll = create_item_record(ItemKindId::SCR_PUNISHMENT, scroll, Buc::Uncursed);
+    let scroll = w.arena.spawn_item(scroll);
+    let at = w.invent().iter().position(|&o| o == scroll).unwrap();
+    w.step_player_action(ActionAst::Read(at));
+    let of = |w: &SimulationWorld, kind| {
+        let mut items = w.arena.items.keys();
+        items.find(|&o| w.otyp(o) == Some(kind)).expect("punished")
+    };
+    let chain = of(w, ItemKindId::IRON_CHAIN);
+    let fog = nethacked_data::create_monster_record(M::FOG_CLOUD, here, &mut w.rng.clone());
+    let fog = w.arena.spawn_actor(fog);
+    let mattk = Attack {
+        at: AttackType::Engulf,
+        ad: DamageType::Phys,
+        n: 1,
+        d: 1,
+    };
+    for _ in 0..50 {
+        if !w.plight.uswallow {
+            w.gulpmu(fog, &mattk, &mut Vec::new());
+        }
+    }
+    assert!(w.plight.uswallow);
+    assert_eq!(w.arena.items[chain].location, ItemLocation::Limbo);
+    // a snapshot does not end the session, and leaves them where they are
+    s.save_bytes();
+    assert_eq!(s.world().arena.items[chain].location, ItemLocation::Limbo);
+    let bytes = saved(&mut s);
+    let (mut s, _) = AgentSession::restore(&bytes).unwrap();
+    let w = s.world_mut();
+    let both = [ItemKindId::HEAVY_IRON_BALL, ItemKindId::IRON_CHAIN].map(|kind| of(w, kind));
+    let lie = |w: &SimulationWorld| {
+        let there = |o| w.arena.items[o].location == ItemLocation::Floor(here);
+        both.into_iter().all(there)
+    };
+    assert!(lie(w));
+    // the engulfer carries her off, and lets her go
+    let free = |c: &Coord| w.level.is_passable(*c) && c.chebyshev_distance(here) > 3;
+    let far = (1..79).flat_map(|x| (1..20).map(move |y| Coord::new_unchecked(x, y)));
+    let far = far.into_iter().find(free).expect("a square away");
+    let fog = w.plight.ustuck.expect("still inside");
+    for who in [fog, w.player_id] {
+        w.arena.actors[who].coord = far;
+    }
+    w.expels(fog, None, true, &mut Vec::new());
+    assert!(!w.plight.uswallow);
+    assert!(lie(w));
 }

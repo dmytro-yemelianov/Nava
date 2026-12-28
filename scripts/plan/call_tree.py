@@ -96,10 +96,10 @@ GLYPH_MINES = {(f, "In_mines") for f in (
 # M8c T1: `free_tutorial` frees the pack put aside at the end of the program; at the way out it is empty (nhlua.c:1813)
 # M8c B2: `newebones` is the memory for a part that `restmon` reads; here a record is read with all its parts (restore.c:365)
 # M8c E1, E2: `#quit` is a row of the command list, whose fn is the agent's `quit` (nethacked-agent ending.rs calls `done2`);
-# the agent's `disclose` asks `should_query_disclose_option`; `dosave0` needs its cleanup only for a save at a hangup (save.c:94-98);
+# the agent's `disclose` asks `should_query_disclose_option`;
 # `prscore` runs without a game and makes the dungeons for their names, which are texts here (topten.c:1234)
 NO_CALL = {("doextlist", "done2"), ("cmd_from_ecname", "done2"), ("update_rest_on_space", "done2"),
-           ("disclose", "should_query_disclose_option"), ("dosave0", "done_object_cleanup"), ("prscore", "init_dungeons"),
+           ("disclose", "should_query_disclose_option"), ("prscore", "init_dungeons"),
            ("free_tutorial", "obfree"), ("restmon", "newebones"), ("gulpum", "snuff_lit"), ("gulpum", "Finish_digestion"), ("domonability", "dospit"),
            ("dobreathe", "ubreatheu"), ("dobreathe", "ubuzz"), ("dogaze", "destroy_items"),
            ("dogaze", "ignite_items"), ("dogaze", "killed"), ("dogaze", "done"), ("tiphat", "pronoun_gender"),
