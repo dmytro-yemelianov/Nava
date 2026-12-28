@@ -127,7 +127,7 @@ fn typed_key(text: &str) -> Result<u8, char> {
 impl SimulationWorld {
     /// `&`: which key?
     // not modelled: `altmeta`, which reads the key after an Escape as one with Alt: a
-    // frontend's option, which none has (owner: R1's gaps)
+    // frontend's option, which none has (F235)
     // C: pager.c dowhatdoes
     pub(crate) fn dowhatdoes(&mut self, events: &mut Vec<GameEvent>) {
         if !std::mem::replace(&mut self.moveloop.told_once.whatdoes, true) {
@@ -171,7 +171,7 @@ impl SimulationWorld {
     }
 
     /// The description of `key`.
-    // not modelled: `number_pad`, an option the engine does not have (owner: R1's gaps)
+    // not modelled: `number_pad`, an option the engine does not have (F235)
     // C: cmd.c key2extcmddesc
     fn key2extcmddesc(&self, key: u8) -> Option<String> {
         let loc = self.locale;

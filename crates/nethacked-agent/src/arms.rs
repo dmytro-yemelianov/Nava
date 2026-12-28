@@ -307,7 +307,7 @@ impl AgentSession {
         let stylus = match ask_item(self, "engrave", &filters::STYLUS, answers)? {
             ItemPick::Hands => None,
             ItemPick::Index(index) | ItemPick::Count(index, _) => Some(index),
-            // not modelled: coins write like fingers; the purse is no object (owner: R1's gaps)
+            // not modelled: coins write like fingers; the purse is no object (F237)
             ItemPick::Purse(_) => return Err(refuse("")),
         };
         let text = match answers.take() {

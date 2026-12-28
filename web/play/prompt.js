@@ -432,7 +432,7 @@ export function runNamed(name) {
 // there through the travel command. False when the tap is not taken.
 // not modelled: C's mouse click, cmd.c domouseaction: only a far click travels
 // (dotravel_target, no question); the hero's and adjacent squares pick their
-// own command, up, down, pickup, rest, kick, open, search or a step (M8)
+// own command, up, down, pickup, rest, kick, open, search or a step (F238)
 export function tapMap(x, y) {
   if (!state.session || state.overlay) return false;
   const at = { Position: { x, y } };

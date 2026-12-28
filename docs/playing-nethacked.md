@@ -104,6 +104,14 @@ When several messages arrive in one turn, they are shown one line at a time with
 
 ![The help overlay](images/play-help.png)
 
+### The end, bones and the explore mode
+
+A death or `#quit` asks what you want to know of your pack, attributes, vanquished, genocided, conduct and overview, shows the tombstone and writes your score. `#` on the start screen lists the scores. A level where a hero died may be left as bones, and a later hero finds it, the ghost and the cursed things included; the terminal keeps the bones in `bones/` of its data folder, the browser in its local storage.
+
+A new player is asked whether to play the tutorial, which gives the pack, the time and the knowledge back when you leave it. `!` on the start screen (`-X` in the terminal) begins the explore mode, where a death can be refused and no score is kept.
+
+The map shows blows, rays and explosions briefly (the browser's reduced-motion setting turns them off). Where a command asks for a square, the cursor takes the keys of C's: `?` for the help of the keys, moves by 8, and a menu of what is near.
+
 ### URL options
 
 | Option | Effect |

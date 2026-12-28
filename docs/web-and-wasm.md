@@ -94,6 +94,7 @@ The page finds its assets through a single `<meta name="nethacked-base">` tag. I
 | Forms (v0.16.0, `--release`) | 12.5 MB | 4.4 MB |
 | Visions and texts (v0.17.0, `--release`) | 13.6 MB | 4.8 MB |
 | Options and help (v0.18.0, `--release`) | 14.8 MB | 5.3 MB |
+| The end and the bones (v0.19.0, `--release`) | 15.6 MB | 5.6 MB |
 
 The growth up to v0.3.0 comes from `toml` and `toml_edit`, `sha2`, and the `Deserialize` impls for every data table. These are needed to build and verify packs in the browser. If first-load time becomes a problem, the pack tooling can be split into a second, lazily loaded wasm module. The clean game page would then only download the engine.
 

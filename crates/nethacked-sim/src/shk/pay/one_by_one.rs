@@ -24,8 +24,8 @@ pub struct PayEach {
 
 impl SimulationWorld {
     /// "Itemized billing?", which one thing alone does not need.
-    // not modelled: `m`, which that question takes too and which goes to the menu (owner: R1's
-    // gaps)
+    // not modelled: `m`, which that question takes too and which goes to the menu (
+    // F237)
     // C: shk.c pay_billed_items
     pub(super) fn ask_itemized(
         &mut self,
