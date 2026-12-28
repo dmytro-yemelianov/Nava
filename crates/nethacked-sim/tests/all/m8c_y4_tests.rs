@@ -265,3 +265,23 @@ fn the_bridge_waits_for_where_the_drowning_hero_teleports() {
         assert!(orc.iter().all(|&m| w.arena.actors[m].coord != NEXT));
     }
 }
+
+// C: mon.c mfndpos
+#[test]
+fn a_flyer_enters_lava_but_a_wall_of_it_only_through_walls() {
+    let mut w = hero();
+    let from = Coord::new_unchecked(40, 10);
+    let (lava, wall) = (from.step(Direction::West), from.step(Direction::East));
+    let (lava, wall) = (lava.unwrap(), wall.unwrap());
+    w.level.set_tile(from, Tile::Room);
+    w.level.set_tile(lava, Tile::Lava);
+    w.level.set_tile(wall, Tile::LavaWall);
+    for (species, passes) in [(M::BAT, false), (M::GHOST, true), (M::SALAMANDER, false)] {
+        let mon = still(&mut w, species, from);
+        let flag = w.mon_allowflags(mon);
+        let squares = w.mfndpos(mon, flag);
+        let to = |c| squares.iter().any(|s| s.at == c);
+        assert_eq!((to(lava), to(wall)), (true, passes), "{species:?}");
+        w.arena.actors.remove(mon);
+    }
+}
