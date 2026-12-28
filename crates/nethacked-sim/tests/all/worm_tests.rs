@@ -145,13 +145,13 @@ fn assert_replays(trace: &str, function: &str, calls: usize) {
 // C: worm.c:373-447 cutworm (no cut; a cut of part of the tail)
 #[test]
 fn the_cuts_of_worm_cut_are_as_in_c() {
-    assert_replays("worm-cut", "cutworm", 2);
+    assert_replays("worm-cut", "cutworm", 3);
 }
 
 // C: worm.c:448-477 cutworm (the worm cut in half, clone_mon)
 #[test]
 fn the_cuts_of_worm_split_are_as_in_c() {
-    assert_replays("worm-split", "cutworm", 5);
+    assert_replays("worm-split", "cutworm", 7);
 }
 
 // C: worm.c:196-278 worm_move (growth, the tail end let go, the hit points)

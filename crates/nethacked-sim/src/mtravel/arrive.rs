@@ -169,8 +169,14 @@ impl SimulationWorld {
         }
         if when == Arrival::WithYou {
             self.with_you(mon, events);
-            // one with no room went to limbo (`deal_with_overcrowding`)
-            self.arrived_in_shape(mon, events);
+            // mnexto() might have put it in limbo (`deal_with_overcrowding`)
+            let placed = |m: &nethacked_arena::ActorRecord| m.coord.x != 0;
+            if self.arena.actors.get(mon).is_some_and(placed) {
+                self.restore_cham(mon, events);
+            }
+            if let Some(m) = self.arena.actors.get_mut(mon) {
+                m.mon.mstate &= !MON_STILL_ARRIVING;
+            }
             return true;
         }
         let xyloc = if when == Arrival::WizArrive {

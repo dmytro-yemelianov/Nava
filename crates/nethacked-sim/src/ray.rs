@@ -290,6 +290,9 @@ impl SimulationWorld {
     pub(crate) fn ray_miss(&mut self, fltxt: &str, mon: ActorId, events: &mut Vec<GameEvent>) {
         let target = self.miss_target(mon);
         say(events, &Messages::ray_misses(fltxt, &target, self.locale));
+        if self.vision.full_recalc {
+            self.look_round(events); // C: pline.c vpline
+        }
     }
 
     /// C `Monnam(mon)`.

@@ -103,6 +103,8 @@ pub(super) fn arrive(world: &mut SimulationWorld, t: &Trace) {
         (world.current_branch, world.depth) = (dnum, dlevel);
     }
     world.level_reached();
+    // the lines before the log have told of what she achieved, not her chronicle
+    let told = std::mem::take(&mut world.progress.history.uachieved);
     let uz = world.u_uz();
     if world.In_mines(uz) {
         world.record_achievement(ACH_MINE as i8);
@@ -113,6 +115,9 @@ pub(super) fn arrive(world: &mut SimulationWorld, t: &Trace) {
     }
     world.livelog_new_level();
     world.reach_mine_town();
+    if !told.is_empty() {
+        world.progress.history.uachieved = told;
+    }
 }
 
 fn item_of(world: &mut SimulationWorld, item: &str) {

@@ -234,12 +234,12 @@ fn c_ublessed(events: &[TraceEvent], before: i32) -> i64 {
 #[test]
 fn a_priest_rewards_an_offer_as_c_does() {
     let chats = [
-        ("temple-none", "(base 184)"),
-        ("temple-coaligned", "(base 184)"),
-        ("temple-coaligned", "(base 252)"),
-        ("temple-cross", "(base 213)"),
-        ("temple-pious", "(base 184)"),
-        ("temple-generous", "(base 184)"),
+        ("temple-none", "(base 211)"),
+        ("temple-coaligned", "(base 208)"),
+        ("temple-coaligned", "(base 261)"),
+        ("temple-cross", "(base 188)"),
+        ("temple-pious", "(base 211)"),
+        ("temple-generous", "(base 211)"),
     ];
     for (name, base) in chats {
         let (l, cmd) = before(name, base, 2);
@@ -295,13 +295,14 @@ fn a_peaceful_priest_mills_around_his_altar() {
             w.intemple(3, &mut events);
         }
         w.set_apparxy(p); // dochug's, before m_move (C monmove.c)
+        let from = w.arena.actors[p].coord; // where he stays, C's line tells no square
         w.attach_tape(draws_at(&cmd, &["pri_move"]));
         let _ = w.m_move(p, false, &mut events);
         assert_eq!(w.tape_left(), 0, "cmd {n}");
         let at = w.arena.actors[p].coord;
         let was = |k: &str| c.get(k).and_then(Value::as_i64);
-        assert_eq!(was("x").unwrap_or(20), at.x as i64, "cmd {n}");
-        assert_eq!(was("y").unwrap_or(5), at.y as i64, "cmd {n}");
+        assert_eq!(was("x").unwrap_or(from.x as i64), at.x as i64, "cmd {n}");
+        assert_eq!(was("y").unwrap_or(from.y as i64), at.y as i64, "cmd {n}");
     }
 }
 
@@ -321,7 +322,8 @@ fn a_god_strikes_the_hero_who_attacks_his_priest() {
         .position(|e| matches!(e, TraceEvent::Msg(m) if m.ends_with("gets angry!")));
     let end = cmd
         .iter()
-        .position(|e| matches!(e, TraceEvent::Rng(d) if d.site.starts_with("passive")));
+        // the blow goes on: `hmon`, had it hit, and the priest's `passive`
+        .position(|e| matches!(e, TraceEvent::Rng(d) if ["hmon ", "passive "].iter().any(|f| d.site.starts_with(f))));
     let ours = &cmd[start.unwrap()..end.unwrap()];
     let draws = ours.iter().filter_map(|e| match e {
         TraceEvent::Rng(d) => Some(d.clone()),

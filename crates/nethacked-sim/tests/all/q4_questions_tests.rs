@@ -34,7 +34,7 @@ fn prompt(w: &SimulationWorld) -> Option<String> {
 /// The hero of temple-coaligned chats with the priest of her god, `gold` on her: his
 /// question waits. Its two sums.
 fn chat(gold: u32, locale: Locale) -> (SimulationWorld, ActorId, i64, i64) {
-    let (mut l, cmd) = before("temple-coaligned", "(base 184)", 2);
+    let (mut l, cmd) = before("temple-coaligned", "(base 208)", 2);
     hero_to(&mut l, &cmd);
     let mut w = l.world;
     w.move_update(false);

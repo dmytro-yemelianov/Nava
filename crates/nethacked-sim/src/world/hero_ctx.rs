@@ -95,7 +95,8 @@ pub struct MoveContext {
     /// `gp.puzzling_ilets`, while a list of names tells the sexes of corpses.
     #[serde(skip)]
     pub(crate) puzzling: Option<crate::objnam::PuzzlingLetters>,
-    /// `iflags.in_lava_effects`, while `safe_teleds` takes her out of the lava.
+    /// `iflags.in_lava_effects`, while the lava burns her pack and her, until
+    /// `safe_teleds` has taken her out of it. No step ends while it is set.
     #[serde(skip)]
     pub in_lava_effects: bool,
     /// The statics of `spoteffects`, while it works on a square.

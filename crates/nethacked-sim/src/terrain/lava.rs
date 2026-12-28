@@ -32,6 +32,9 @@ impl SimulationWorld {
     // C: trap.c lava_effects
     pub(crate) fn lava_effects(&mut self, events: &mut Vec<GameEvent>) -> bool {
         let dmg = self.d(6, 6) as i32; // only applicable for water walking
+        if self.move_ctx.in_lava_effects {
+            return false; // skipping recursive lava_effects()
+        }
         self.feel_newsym(self.hero_coord(), events); // in case Blind, map the lava here
         self.burn_away_slime(events);
         if self.youmonst_data().is_some_and(likes_lava) {
@@ -61,6 +64,9 @@ impl SimulationWorld {
                 let line = Messages::you_fall_into(false, what, false, self.locale);
                 say(events, &line);
             }
+            // the burning of the pack may take her to `spoteffects`, or let her fall again:
+            // `burns_in_lava` lowers it
+            self.move_ctx.in_lava_effects = true;
             self.lava_burns_pack(&protected, burnt, events);
             return self.burns_in_lava(dmg, events);
         }
@@ -202,13 +208,12 @@ impl SimulationWorld {
             self.liquid_line(line, events);
             events.extend(self.end_game(EndHow::Burning, Killer::by(LAVA_KILLER)));
             if self.ending.game.is_some() {
+                self.move_ctx.in_lava_effects = false;
                 return true;
             }
             // `spoteffects` waits until she is back on solid ground
-            self.move_ctx.in_lava_effects = true;
-            let saved = self.safe_teleds(Teleds::DRAG_TELEPORT, events);
-            self.move_ctx.in_lava_effects = false;
-            if saved {
+            if self.safe_teleds(Teleds::DRAG_TELEPORT, events) {
+                self.move_ctx.in_lava_effects = false;
                 self.rescued_from_terrain(EndHow::Burning, events);
                 // suppress auto-pickup for this landing...
                 self.spoteffects_here(false, events);
@@ -216,6 +221,7 @@ impl SimulationWorld {
             }
             self.liquid_line(LiquidLine::StillBurning, events);
         }
+        self.move_ctx.in_lava_effects = false;
         // saved twice and still in the lava: a chance to try something else
         if !self.fire_resistance() {
             self.set_itimeout(Prop::FireRes, 5);

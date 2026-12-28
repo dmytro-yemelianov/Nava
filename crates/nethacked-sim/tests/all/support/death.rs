@@ -184,10 +184,18 @@ fn deaths_of_command(
             });
             let k = first.map_or(k, |i| i - 1);
             let rest = &cmd[k + 1..];
-            let stop = rest
+            // what held her lets go of her as it dies: the first draw of the death itself
+            // C: mon.c m_detach, unstuck
+            let draw = |e: &TraceEvent| matches!(e, TraceEvent::Rng(_));
+            let lets_go = rest
+                .iter()
+                .position(draw)
+                .filter(|&i| matches!(&rest[i], TraceEvent::Rng(d) if caller(d) == "unstuck"));
+            let own = lets_go.map_or(0, |i| i + 1);
+            let stop = rest[own..]
                 .iter()
                 .position(|e| matches!(e, TraceEvent::Rng(d) if after_set.contains(&caller(d))))
-                .unwrap_or(rest.len());
+                .map_or(rest.len(), |i| own + i);
             let draws: Vec<Draw> = rest
                 .iter()
                 .filter_map(|e| match e {

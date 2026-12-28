@@ -81,8 +81,9 @@ impl SimulationWorld {
         if self.mdat(mdef).and_then(|d| d.id) == Some(M::SHADE) {
             // no silver teeth...
             if self.attack.vis {
+                let who = self.caster_monnam(magr);
                 let whom = mon_nam(&self.monster_view(mdef), self.locale);
-                let line = Messages::engulf_futile(&self.monster_view(magr), &whom, self.locale);
+                let line = Messages::engulf_futile(&who, &whom, self.locale);
                 say(events, &line);
             }
             return made(false);

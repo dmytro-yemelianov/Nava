@@ -247,11 +247,13 @@ const DIRS: [Direction; 8] = [
 // top of D2's potions, and with that one call taken out D2's 2_772_385_965_861_657_807 passes.
 // M7b E2: seeds 1 and 2 move with `hatch_egg` (timeout.c): an egg whose timer runs out hatches.
 // With that function returning at once the old values pass.
+// Rebaselined on 2026-12-28 for NetHack 5.0.1: all four move with its tables of monsters and
+// objects; seed 1 also with its muse.c (W1: with the old muse.rs the value before W1 comes back).
 const EXPECTED_RUNS: [u64; 4] = [
-    2_019_529_276_951_561_725,
-    7_462_729_754_400_765_473,
-    7_624_826_494_425_613_632,
-    9_759_317_377_527_790_182,
+    6_251_551_300_264_630_582,
+    1_497_839_438_395_002_804,
+    3_289_821_500_135_088_624,
+    7_864_215_017_014_014_848,
 ];
 // M3 K2: the Barbarian moved with the two-handed 3/2 Str bonus
 // (uhitm.c:1468). M3 K3: all nine move with the scripted `f` as C's
@@ -438,10 +440,14 @@ const COMBAT_ROLES: [RoleId; 3] = [RoleId::Valkyrie, RoleId::Wizard, RoleId::Rog
 // (card B2, all 3). With both left out the 3 values of card E2 pass.
 // Rebaselined on 2026-12-28 for NetHack 5.0.1's `ini_inv_mkobj_filter` (u_init.c, card G1): the
 // Wizard's random kit is refused by type, before an object is made.
+// Rebaselined on 2026-12-28 for NetHack 5.0.1's monsters: the first two move with `mcast_insects` and
+// `mcast_summon_mons` (mcastu.c, W1; with the old counts the values before pass), and all three with
+// `com_pager_core` (questpgr.c, W2: its later texts draw no shuffle; with a new state for each text
+// the values of W1 come back).
 const EXPECTED_COMBAT: [u64; 3] = [
-    3_818_260_259_640_759_847,
-    1_168_621_615_668_818_313,
-    3_104_991_369_998_504_592,
+    5_145_992_317_911_474_008,
+    5_701_673_616_014_441_685,
+    9_482_882_729_101_588_466,
 ];
 
 /// Every bestiary entry (all 383 C species) fights the hero for up to 20

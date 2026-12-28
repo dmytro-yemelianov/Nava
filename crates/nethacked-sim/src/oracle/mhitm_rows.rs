@@ -311,7 +311,7 @@ where
         out.extra.extend(mhm_diff(&mhm, &row.mhm));
         out
     };
-    finish_call(&mut report, &mut run, &expected, cap, Some("-".into()));
+    finish_call(&mut report, &mut run, &mut expected, cap, Some("-".into()));
     report.skipped = expected.skipped.iter().cloned().collect::<BTreeSet<_>>();
     report
 }

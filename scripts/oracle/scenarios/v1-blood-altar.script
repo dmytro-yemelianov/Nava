@@ -5,6 +5,7 @@
 @retry 60
 @turns
 @nowizard
+@magic
 @endgame
 yn-default n
 setup

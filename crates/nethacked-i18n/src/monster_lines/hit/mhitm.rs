@@ -83,8 +83,7 @@ impl Messages {
 
     /// C `mattackm` (mhitm.c:465): a pudding hit with iron divides; `magr`
     /// is C's `mon_nam`.
-    pub fn divides_as_hits(mdef: &MonsterView, magr: &str, locale: Locale) -> String {
-        let who = monnam_cap(mdef, locale);
+    pub fn divides_as_hits(who: &str, magr: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("{who} divides as {magr} hits it!"),
             Locale::Uk => format!("{who} розділяється від удару: {magr}!"),
@@ -92,23 +91,16 @@ impl Messages {
     }
 
     /// C `mattackm` (mhitm.c:513): a shade cannot be engulfed.
-    pub fn engulf_futile(magr: &MonsterView, mdef: &str, locale: Locale) -> String {
-        let who = monnam_cap(magr, locale);
+    pub fn engulf_futile(who: &str, mdef: &str, locale: Locale) -> String {
         match locale {
-            Locale::En => format!("{} attempt to engulf {mdef} is futile.", s_suffix(&who)),
+            Locale::En => format!("{} attempt to engulf {mdef} is futile.", s_suffix(who)),
             Locale::Uk => format!("{who} марно намагається поглинути: {mdef}."),
         }
     }
 
     /// C `missmm` (mhitm.c:84): "The jackal misses the newt."; `friendly`
     /// for a seducer's miss, `whom` is C's `mon_nam_too`.
-    pub fn mon_misses_mon(
-        magr: &MonsterView,
-        friendly: bool,
-        whom: &str,
-        locale: Locale,
-    ) -> String {
-        let who = monnam_cap(magr, locale);
+    pub fn mon_misses_mon(who: &str, friendly: bool, whom: &str, locale: Locale) -> String {
         match (locale, friendly) {
             (Locale::En, false) => format!("{who} misses {whom}."),
             (Locale::En, true) => format!("{who} pretends to be friendly to {whom}."),
@@ -215,7 +207,7 @@ impl Messages {
     /// C `mswingsm` (mhitm.c:1293): "The kobold thrusts her orcish dagger
     /// at the newt."; `one_of` for a stack, `his` is C's `mhis`.
     pub fn mon_swings_at_mon(
-        magr: &MonsterView,
+        who: &str,
         verb: SwingVerb,
         one_of: bool,
         his: Sex,
@@ -223,7 +215,6 @@ impl Messages {
         whom: &str,
         locale: Locale,
     ) -> String {
-        let who = monnam_cap(magr, locale);
         let verb = verb.text(locale);
         match locale {
             Locale::En => {
