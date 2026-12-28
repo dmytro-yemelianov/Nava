@@ -77,7 +77,7 @@ ask What do you want to read? [*]
 cmd yn a
 msg It reads:
 msg "Magic Marker(TM) Leocrotta Red Ink Marker Pen.  Water Soluble."
-rng rn2(70)=47 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(88)=51 @moveloop_core allmain.c:360
-rng rn2(31)=22 @moveloop_core allmain.c:415
+rng rn2(70)=47 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(88)=51 @moveloop_core allmain.c:376
+rng rn2(31)=22 @moveloop_core allmain.c:431
 hero moves=2 track={"cnt":1,"pnt":1,"sq":[[10,5]]} hero_seq=17

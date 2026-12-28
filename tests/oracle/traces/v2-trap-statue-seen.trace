@@ -78,42 +78,42 @@ hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=18 luck=0 uluck=0 mo
 cmd key ^
 ask In what direction?
 cmd yn l
-word trapname "entoptic phenomenon" @ doidtrap(pager.c:2373)
+word trapname "entoptic phenomenon" @ doidtrap(pager.c:2384)
 msg That is an entoptic phenomenon.
 cmd key ^
 ask In what direction?
 cmd yn l
-word trapname "fly trap" @ doidtrap(pager.c:2373)
+word trapname "fly trap" @ doidtrap(pager.c:2384)
 msg That is a fly trap.
 cmd key ^
 ask In what direction?
 cmd yn l
-word trapname "squeaky board" @ doidtrap(pager.c:2373)
+word trapname "squeaky board" @ doidtrap(pager.c:2384)
 msg That is a squeaky board.
 cmd key ^
 ask In what direction?
 cmd yn l
-word trapname "disintegration trap" @ doidtrap(pager.c:2373)
+word trapname "disintegration trap" @ doidtrap(pager.c:2384)
 msg That is a disintegration trap.
 cmd key ^
 ask In what direction?
 cmd yn l
-word trapname "statue trap" @ doidtrap(pager.c:2373)
+word trapname "statue trap" @ doidtrap(pager.c:2384)
 msg That is a statue trap.
 cmd key ^
 ask In what direction?
 cmd yn l
-word trapname "anti-magic field" @ doidtrap(pager.c:2373)
+word trapname "anti-magic field" @ doidtrap(pager.c:2384)
 msg That is an anti-magic field.
 cmd key ^
 ask In what direction?
 cmd yn l
-word trapname "trap door" @ doidtrap(pager.c:2373)
+word trapname "trap door" @ doidtrap(pager.c:2384)
 msg That is a trap door.
 cmd key ^
 ask In what direction?
 cmd yn l
-word trapname "spiked pit" @ doidtrap(pager.c:2373)
+word trapname "spiked pit" @ doidtrap(pager.c:2384)
 msg That is a spiked pit.
 cmd key ;
 msg Pick a monster, object or location.

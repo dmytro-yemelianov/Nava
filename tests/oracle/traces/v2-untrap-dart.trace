@@ -77,18 +77,18 @@ cmd key #
 cmd ext untrap
 ask In what direction?
 cmd yn l
-word trapname "slime pit" @ untrap(trap.c:5902)
-rng rn2(4)=1 @untrap_prob trap.c:5339
-rng rnl(5)=1 @try_disarm trap.c:5484
+word trapname "slime pit" @ untrap(trap.c:5920)
+rng rn2(4)=1 @untrap_prob trap.c:5357
+rng rnl(5)=1 @try_disarm trap.c:5502
 msg Whoops...
 msg A little dart shoots out at you!
-rng rnd(2)=2 @next_ident mkobj.c:521
-rng rn2(6)=2 @mksobj_init mkobj.c:877
-rng rn2(11)=3 @mksobj_init mkobj.c:878
-rng rn2(10)=0 @mksobj_init mkobj.c:881
-rng rne(3)=3 @mksobj_init mkobj.c:883
-rng rn2(100)=98 @mksobj_init mkobj.c:886
-rng rn2(6)=0 @trapeffect_dart_trap trap.c:1276
+rng rnd(2)=2 @next_ident mkobj.c:528
+rng rn2(6)=2 @mksobj_init mkobj.c:884
+rng rn2(11)=3 @mksobj_init mkobj.c:885
+rng rn2(10)=0 @mksobj_init mkobj.c:888
+rng rne(3)=3 @mksobj_init mkobj.c:890
+rng rn2(100)=98 @mksobj_init mkobj.c:893
+rng rn2(6)=0 @trapeffect_dart_trap trap.c:1277
 rng rnd(3)=2 @dmgval weapon.c:265
 rng rnd(20)=10 @thitu mthrowu.c:106
 msg You are hit by a little dart.
@@ -97,9 +97,9 @@ msg The dart was poisoned!
 rng rn2(30)=25 @poisoned attrib.c:362
 rng rnd(6)=1 @poisoned attrib.c:388
 rng rn2(2)=1 @exercise attrib.c:509
-rng rn2(70)=50 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=67 @regen_hp allmain.c:662
-rng rn2(76)=65 @moveloop_core allmain.c:360
+rng rn2(70)=50 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=67 @regen_hp allmain.c:684
+rng rn2(76)=65 @moveloop_core allmain.c:376
 sq 11 5 trap={"ttyp":2,"seen":1,"once":1,"madeby_u":0,"dnum":-1,"dlevel":-1,"launch":[-1,-1]}
 hero x=11 hp=899 moves=2 ident=42 ux0=10 uy0=5 props=[[2,0,0,352321536],[23,0,0,99]] track={"cnt":1,"pnt":1,"sq":[[11,5]]}
 cmd key #

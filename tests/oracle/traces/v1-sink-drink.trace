@@ -80,8 +80,8 @@ rng rn2(3)=1 @drinksink fountain.c:709
 rng rn2(2)=1 @drinksink fountain.c:709
 word hliquid "liquid crystal" @ drinksink(fountain.c:710)
 msg You take a sip of cold liquid crystal.
-rng rn2(70)=69 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=16 @moveloop_core allmain.c:360
+rng rn2(70)=69 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=16 @moveloop_core allmain.c:376
 hero moves=2 props=[[2,0,0,352321536],[23,0,0,99]] track={"cnt":1,"pnt":1,"sq":[[10,5]]}
 cmd key q
 ask Drink from the sink?
@@ -90,9 +90,9 @@ rng rn2(20)=2 @drinksink fountain.c:604
 word hliquid "mineral water" @ drinksink(fountain.c:612)
 msg You take a sip of scalding hot mineral water.
 rng rnd(6)=4 @drinksink fountain.c:617
-rng rn2(70)=13 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=74 @regen_hp allmain.c:662
-rng rn2(76)=20 @moveloop_core allmain.c:360
+rng rn2(70)=13 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=74 @regen_hp allmain.c:684
+rng rn2(76)=20 @moveloop_core allmain.c:376
 hero hp=896 moves=3 props=[[2,0,0,352321536],[23,0,0,98]] track={"cnt":2,"pnt":2,"sq":[[10,5],[10,5]]}
 cmd key q
 ask Drink from the sink?
@@ -100,9 +100,9 @@ cmd yn y
 rng rn2(20)=8 @drinksink fountain.c:604
 word hliquid "tea" @ drinksink(fountain.c:671)
 msg Yuk, this tea tastes awful.
-rng rn2(70)=27 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=74 @regen_hp allmain.c:662
-rng rn2(76)=16 @moveloop_core allmain.c:360
+rng rn2(70)=27 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=74 @regen_hp allmain.c:684
+rng rn2(76)=16 @moveloop_core allmain.c:376
 hero moves=4 uexp=1 props=[[2,0,0,352321536],[23,0,0,97]] track={"cnt":3,"pnt":3,"sq":[[10,5],[10,5],[10,5]]}
 cmd key q
 ask Drink from the sink?
@@ -111,14 +111,14 @@ rng rn2(20)=13 @drinksink fountain.c:604
 msg Ew, what a stench!
 rng rn2(3)=0 @create_gas_cloud region.c:1303
 msg You are enveloped in a cloud of noxious gas!
-rng rn2(70)=7 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=7 @maybe_generate_rnd_mon allmain.c:175
 msg Your eyes sting.
 msg Something is burning your lungs!
 msg You cough and spit blood!
 rng rnd(4)=4 @inside_gas_cloud region.c:1122
-rng rn2(100)=8 @regen_hp allmain.c:662
+rng rn2(100)=8 @regen_hp allmain.c:684
 rng rn2(2)=0 @exercise attrib.c:509
-rng rn2(76)=14 @moveloop_core allmain.c:360
+rng rn2(76)=14 @moveloop_core allmain.c:376
 sq 10 5 region={"gas":1,"glyph":4091,"ttl":3}
 level regions n=1 list=[{"box":[10,5,10,5],"rects":[[10,5,10,5]],"attach_2_u":0,"attach_2_m":0,"ttl":3,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":1,"visible":1,"glyph":4091,"arg":4,"monsters":[]}]
 hero hp=888 moves=5 props=[[2,0,0,352321536],[15,0,0,1],[23,0,0,96]] track={"cnt":4,"pnt":4,"sq":[[10,5],[10,5],[10,5],[10,5]]}
@@ -128,14 +128,14 @@ cmd yn y
 rng rn2(20)=1 @drinksink fountain.c:604
 word hliquid "caramel sauce" @ drinksink(fountain.c:609)
 msg You take a sip of very warm caramel sauce.
-rng rn2(70)=57 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=57 @maybe_generate_rnd_mon allmain.c:175
 msg Far out!  Everything is all cosmic again!
 msg Your eyes sting.
 msg Something is burning your lungs!
 msg You cough and spit blood!
 rng rnd(4)=4 @inside_gas_cloud region.c:1122
-rng rn2(100)=94 @regen_hp allmain.c:662
-rng rn2(76)=44 @moveloop_core allmain.c:360
+rng rn2(100)=94 @regen_hp allmain.c:684
+rng rn2(76)=44 @moveloop_core allmain.c:376
 sq 10 5 region={"gas":1,"glyph":4091,"ttl":2}
 level regions n=1 list=[{"box":[10,5,10,5],"rects":[[10,5,10,5]],"attach_2_u":0,"attach_2_m":0,"ttl":2,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":1,"visible":1,"glyph":4091,"arg":4,"monsters":[]}]
 hero hp=879 moves=6 props=[[2,0,0,352321536],[15,0,0,1],[23,0,0,95]] track={"cnt":5,"pnt":5,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5]]}
@@ -145,14 +145,14 @@ cmd yn y
 rng rn2(20)=1 @drinksink fountain.c:604
 word hliquid "milk substitute" @ drinksink(fountain.c:609)
 msg You take a sip of very warm milk substitute.
-rng rn2(70)=25 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=25 @maybe_generate_rnd_mon allmain.c:175
 msg Far out!  Everything is all cosmic again!
 msg Your eyes sting.
 msg Something is burning your lungs!
 msg You cough and spit blood!
 rng rnd(4)=4 @inside_gas_cloud region.c:1122
-rng rn2(100)=54 @regen_hp allmain.c:662
-rng rn2(76)=66 @moveloop_core allmain.c:360
+rng rn2(100)=54 @regen_hp allmain.c:684
+rng rn2(76)=66 @moveloop_core allmain.c:376
 sq 10 5 region={"gas":1,"glyph":4091,"ttl":1}
 level regions n=1 list=[{"box":[10,5,10,5],"rects":[[10,5,10,5]],"attach_2_u":0,"attach_2_m":0,"ttl":1,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":1,"visible":1,"glyph":4091,"arg":4,"monsters":[]}]
 hero hp=870 moves=7 props=[[2,0,0,352321536],[15,0,0,1],[23,0,0,94]] track={"cnt":6,"pnt":6,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
@@ -164,14 +164,14 @@ rng rn2(3)=2 @drinksink fountain.c:709
 rng rn2(2)=0 @drinksink fountain.c:709
 word hliquid "water" @ drinksink(fountain.c:710)
 msg You take a sip of warm water.
-rng rn2(70)=13 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=13 @maybe_generate_rnd_mon allmain.c:175
 msg Far out!  Everything is all cosmic again!
 msg Your eyes sting.
 msg Something is burning your lungs!
 msg You cough and spit blood!
 rng rnd(4)=1 @inside_gas_cloud region.c:1122
-rng rn2(100)=50 @regen_hp allmain.c:662
-rng rn2(76)=59 @moveloop_core allmain.c:360
+rng rn2(100)=50 @regen_hp allmain.c:684
+rng rn2(76)=59 @moveloop_core allmain.c:376
 sq 10 5 region={"gas":1,"glyph":4091,"ttl":0}
 level regions n=1 list=[{"box":[10,5,10,5],"rects":[[10,5,10,5]],"attach_2_u":0,"attach_2_m":0,"ttl":0,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":1,"visible":1,"glyph":4091,"arg":4,"monsters":[]}]
 hero hp=864 moves=8 props=[[2,0,0,352321536],[15,0,0,1],[23,0,0,93]] track={"cnt":7,"pnt":7,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
@@ -180,12 +180,12 @@ ask Drink from the sink?
 cmd yn y
 rng rn2(20)=6 @drinksink fountain.c:604
 msg The pipes break!  Water spurts out!
-rng rn2(70)=63 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=63 @maybe_generate_rnd_mon allmain.c:175
 msg Far out!  Everything is all cosmic again!
 msg The gas cloud around you dissipates.
-rng rn2(100)=11 @regen_hp allmain.c:662
+rng rn2(100)=11 @regen_hp allmain.c:684
 rng rn2(400)=69 @dosounds sounds.c:213
-rng rn2(76)=13 @moveloop_core allmain.c:360
+rng rn2(76)=13 @moveloop_core allmain.c:376
 sq 10 5 typ=28 flags=1 region={}
 level regions n=0 list=[]
 hero hp=865 moves=9 props=[[2,0,0,352321536],[23,0,0,92]] track={"cnt":8,"pnt":8,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
@@ -238,37 +238,37 @@ rng rn2(5)=0 @collect_coords teleport.c:700
 rng rn2(4)=0 @collect_coords teleport.c:700
 rng rn2(3)=2 @collect_coords teleport.c:700
 rng rn2(2)=0 @collect_coords teleport.c:700
-rng rnd(2)=2 @next_ident mkobj.c:521
+rng rnd(2)=2 @next_ident mkobj.c:528
 rng d(2,8)=4 @newmonhp makemon.c:1042
 rng rn2(5)=4 @makemon makemon.c:1332
 rng rn2(2)=0 @m_initinv makemon.c:733
-rng rnd(2)=2 @next_ident mkobj.c:521
+rng rnd(2)=2 @next_ident mkobj.c:528
 rng rn2(2)=0 @m_initinv makemon.c:735
-rng rnd(2)=1 @next_ident mkobj.c:521
-rng rn2(4)=0 @blessorcurse mkobj.c:1846
-rng rn2(2)=0 @blessorcurse mkobj.c:1847
+rng rnd(2)=1 @next_ident mkobj.c:528
+rng rn2(4)=0 @blessorcurse mkobj.c:1879
+rng rn2(2)=0 @blessorcurse mkobj.c:1880
 rng rn2(50)=2 @m_initinv makemon.c:826
 rng rn2(100)=96 @m_initinv makemon.c:828
-word rndmonnam "hezrou" code=- @ x_monnam(do_name.c:952)
-word rndmonnam "cacodemon" code=- @ x_monnam(do_name.c:952)
-word rndmonnam "monorail cat" code=- @ x_monnam(do_name.c:952)
-word rndmonnam "large cat" code=- @ x_monnam(do_name.c:952)
-word rndmonnam "elf mummy" code=- @ x_monnam(do_name.c:952)
-word rndmonnam "iguana" code=- @ x_monnam(do_name.c:952)
-word rndmonnam "nalfeshnee" code=- @ x_monnam(do_name.c:952)
-word rndmonnam "cockatrice" code=- @ x_monnam(do_name.c:952)
+word rndmonnam "hezrou" code=- @ x_monnam(do_name.c:961)
+word rndmonnam "cacodemon" code=- @ x_monnam(do_name.c:961)
+word rndmonnam "monorail cat" code=- @ x_monnam(do_name.c:961)
+word rndmonnam "large cat" code=- @ x_monnam(do_name.c:961)
+word rndmonnam "elf mummy" code=- @ x_monnam(do_name.c:961)
+word rndmonnam "iguana" code=- @ x_monnam(do_name.c:961)
+word rndmonnam "nalfeshnee" code=- @ x_monnam(do_name.c:961)
+word rndmonnam "cockatrice" code=- @ x_monnam(do_name.c:961)
 rng rn2(100)=4 @makemon makemon.c:1447
-word rndmonnam "dwarf zombie" code=- @ x_monnam(do_name.c:952)
+word rndmonnam "dwarf zombie" code=- @ x_monnam(do_name.c:961)
 msg You attract a dwarf zombie!
 rng rn2(3)=1 @dryup fountain.c:204
 rng rn2(12)=9 @mcalcmove mon.c:1164
-rng rn2(70)=10 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=25 @regen_hp allmain.c:662
+rng rn2(70)=10 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=25 @regen_hp allmain.c:684
 rng rn2(400)=220 @dosounds sounds.c:213
 rng rn2(19)=11 @exercise attrib.c:509
 rng rn2(2)=0 @exercise attrib.c:509
-rng rn2(76)=7 @moveloop_core allmain.c:360
-rng rn2(31)=20 @moveloop_core allmain.c:415
+rng rn2(76)=7 @moveloop_core allmain.c:376
+rng rn2(31)=20 @moveloop_core allmain.c:431
 mon 47 mnum=68 species=68 cham=-1 x=10 y=6 mux=10 muy=5 mhp=4 mhpmax=4 m_lev=2 movement=12 mtame=0 mpeaceful=0 malign=0 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] female=1 meverseen=1 minvent=[{"o_id":51,"otyp":312,"quan":1,"spe":0,"corpsenm":0,"owt":20,"cursed":1,"known":1,"age":9},{"o_id":49,"otyp":230,"quan":1,"spe":0,"corpsenm":-1,"owt":13,"known":1,"age":9}]
 hero moves=10 ident=52 props=[[2,0,0,352321536],[23,0,0,91]] track={"cnt":9,"pnt":9,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
 vitals 68 born=1 died=0 flags=0
@@ -280,21 +280,21 @@ msg The cool draught refreshes you.
 rng rnd(10)=10 @drinkfountain fountain.c:281
 rng rn2(3)=0 @dryup fountain.c:204
 msg The fountain dries up!
-rng rn2(5)=1 @distfleeck monmove.c:538
+rng rn2(5)=1 @distfleeck monmove.c:539
 rng rnd(20)=7 @mattacku mhitu.c:810
 rng d(0,0)=0 @hitmu mhitu.c:1191
-word rndmonnam "fog cloud" code=- @ x_monnam(do_name.c:952)
+word rndmonnam "fog cloud" code=- @ x_monnam(do_name.c:961)
 msg The fog cloud tries to rob you, but there is nothing to steal!
-rng rnd(79)=49 @rloc teleport.c:1850
-rng rn2(21)=7 @rloc teleport.c:1851
-word rndmonnam "red naga" code=- @ x_monnam(do_name.c:952)
+rng rnd(79)=49 @rloc teleport.c:1860
+rng rn2(21)=7 @rloc teleport.c:1861
+word rndmonnam "red naga" code=- @ x_monnam(do_name.c:961)
 msg The red naga vanishes and reappears farther away.
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=3 @mhitm_knockback uhitm.c:5269
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=3 @mhitm_knockback uhitm.c:5286
 rng rn2(12)=5 @mcalcmove mon.c:1164
-rng rn2(70)=1 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=63 @regen_hp allmain.c:662
-rng rn2(76)=2 @moveloop_core allmain.c:360
+rng rn2(70)=1 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=63 @regen_hp allmain.c:684
+rng rn2(76)=2 @moveloop_core allmain.c:376
 sq 10 5 typ=25 flags=0
 mon 47 x=49 y=7 mflee=1
 hero moves=11 uhunger=910 props=[[2,0,0,352321536],[23,0,0,90]] track={"cnt":10,"pnt":10,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}

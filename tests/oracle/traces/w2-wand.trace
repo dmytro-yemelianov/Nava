@@ -85,7 +85,7 @@ ask Are you really sure you want to break your wand of nothing? [yes|n] (n)
 cmd line yes
 msg Raising your wand of nothing high above your head, you break it in two!
 msg But nothing else happens...
-rng rn2(100)=94 @obj_resists zap.c:1470
-rng rn2(70)=62 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(82)=57 @moveloop_core allmain.c:360
+rng rn2(100)=94 @obj_resists zap.c:1492
+rng rn2(70)=62 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=57 @moveloop_core allmain.c:376
 hero moves=2 track={"cnt":1,"pnt":1,"sq":[[10,5]]} pack=[]

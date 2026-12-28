@@ -24,6 +24,7 @@
 # debug_flags: mongen=off hunger=off
 # seed: 1871622042
 # now: 1797163200
+# script-hash: 9769978e69d753b3
 # end-St: 18
 # end-Dx: 11
 # end-Co: 18
@@ -79,9 +80,9 @@ vitals 322 born=1 died=0 flags=0
 cmd key ^D
 ask In what direction?
 cmd yn l
-rng rn2(3)=0 @kick_nondoor dokick.c:1139
-rng rn2(15)=13 @kick_nondoor dokick.c:1145
-rng rnl(4)=2 @kick_nondoor dokick.c:1172
+rng rn2(3)=0 @kick_nondoor dokick.c:1140
+rng rn2(15)=13 @kick_nondoor dokick.c:1148
+rng rnl(4)=2 @kick_nondoor dokick.c:1175
 rng rn2(8)=2 @collect_coords teleport.c:700
 rng rn2(7)=6 @collect_coords teleport.c:700
 rng rn2(6)=1 @collect_coords teleport.c:700
@@ -263,7 +264,7 @@ rng rn2(4)=2 @collect_coords teleport.c:700
 rng rn2(3)=2 @collect_coords teleport.c:700
 rng rn2(2)=0 @collect_coords teleport.c:700
 msg You smell stale honey.
-rng rn2(70)=15 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(73)=18 @moveloop_core allmain.c:360
+rng rn2(70)=15 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(73)=18 @moveloop_core allmain.c:376
 sq 11 5 flags=3
 hero moves=2 track={"cnt":1,"pnt":1,"sq":[[10,5]]}

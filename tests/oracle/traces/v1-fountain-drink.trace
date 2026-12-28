@@ -79,9 +79,9 @@ rng rnd(30)=17 @drinkfountain fountain.c:247
 word hliquid "yoghurt" @ drinkfountain(fountain.c:385)
 msg This tepid yoghurt is tasteless.
 rng rn2(3)=1 @dryup fountain.c:204
-rng rn2(70)=49 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(70)=34 @moveloop_core allmain.c:360
-rng rn2(31)=3 @moveloop_core allmain.c:415
+rng rn2(70)=49 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(70)=34 @moveloop_core allmain.c:376
+rng rn2(31)=3 @moveloop_core allmain.c:431
 hero moves=2 props=[[2,0,0,352321536],[23,0,0,99]] track={"cnt":1,"pnt":1,"sq":[[10,5]]}
 cmd key q
 ask Drink from the fountain?
@@ -91,8 +91,8 @@ msg You see an image of someone stalking you.
 msg But it disappears.
 rng rn2(19)=7 @exercise attrib.c:509
 rng rn2(3)=1 @dryup fountain.c:204
-rng rn2(70)=39 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(70)=17 @moveloop_core allmain.c:360
+rng rn2(70)=39 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(70)=17 @moveloop_core allmain.c:376
 hero moves=3 props=[[2,0,0,352321536],[23,0,0,98],[29,0,0,67108864]] track={"cnt":2,"pnt":2,"sq":[[10,5],[10,5]]}
 cmd key q
 ask Drink from the fountain?
@@ -102,8 +102,8 @@ msg The cool draught refreshes you.
 rng rnd(10)=9 @drinkfountain fountain.c:281
 rng rn2(3)=0 @dryup fountain.c:204
 msg The fountain dries up!
-rng rn2(70)=23 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(70)=67 @moveloop_core allmain.c:360
+rng rn2(70)=23 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(70)=67 @moveloop_core allmain.c:376
 sq 10 5 typ=25
 hero moves=4 uhunger=909 props=[[2,0,0,352321536],[23,0,0,97],[29,0,0,67108864]] track={"cnt":3,"pnt":3,"sq":[[10,5],[10,5],[10,5]]}
 cmd key q

@@ -4,11 +4,11 @@
 # gender: female
 # align: neutral
 # St: 18/02
-# Dx: 6
-# Co: 17
-# In: 9
-# Wi: 10
-# Ch: 8
+# Dx: 13
+# Co: 16
+# In: 7
+# Wi: 12
+# Ch: 3
 # hp: 12
 # hpmax: 16
 # pw: 2
@@ -22,12 +22,15 @@
 # encumbrance: Unencumbered
 # setup: quaff-restore-ability.lua
 # debug_flags: mongen=off hunger=off
+# seed: 1361400791
+# now: 1797163200
+# script-hash: 7d720d0111222c80
 # end-St: 18/02
-# end-Dx: 11
-# end-Co: 17
-# end-In: 9
-# end-Wi: 10
-# end-Ch: 8
+# end-Dx: 13
+# end-Co: 16
+# end-In: 7
+# end-Wi: 12
+# end-Ch: 7
 # end-hp: 12
 # end-hpmax: 16
 # end-pw: 2
@@ -40,10 +43,10 @@
 # end-luck: 0
 # end-encumbrance: Unencumbered
 cmd key q
-ask What do you want to drink? [f or ?*]
-cmd yn f
+ask What do you want to drink? [e or ?*]
+cmd yn e
 msg Wow!  This makes you feel good!
-rng rn2(6)=3 @peffect_restore_ability potion.c:662
-rng rn2(70)=68 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=51 @regen_hp allmain.c:659
-rng rn2(73)=69 @moveloop_core allmain.c:360
+rng rn2(6)=4 @peffect_restore_ability potion.c:669
+rng rn2(70)=45 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=63 @regen_hp allmain.c:684
+rng rn2(79)=44 @moveloop_core allmain.c:376

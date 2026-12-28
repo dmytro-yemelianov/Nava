@@ -24,6 +24,7 @@
 # debug_flags: mongen=off hunger=off
 # seed: 338162546
 # now: 1797163200
+# script-hash: 9f62e96f26c70e9a
 # end-St: 16
 # end-Dx: 18
 # end-Co: 15
@@ -76,27 +77,27 @@ vitals 322 born=3 died=0 flags=0
 cmd key ^D
 ask In what direction?
 cmd yn l
-rng rn2(3)=0 @kick_nondoor dokick.c:1139
-rng rn2(15)=6 @kick_nondoor dokick.c:1145
-rng rn2(5)=4 @rnd_treefruit_at mkobj.c:1986
-rng rnd(2)=1 @next_ident mkobj.c:521
-rng rn2(6)=2 @mksobj_init mkobj.c:971
-rng rnl(7)=5 @kick_nondoor dokick.c:1147
+rng rn2(3)=0 @kick_nondoor dokick.c:1140
+rng rn2(15)=6 @kick_nondoor dokick.c:1148
+rng rn2(5)=4 @rnd_treefruit_at mkobj.c:2019
+rng rnd(2)=1 @next_ident mkobj.c:528
+rng rn2(6)=2 @mksobj_init mkobj.c:978
+rng rnl(7)=5 @kick_nondoor dokick.c:1150
 msg Some eucalyptus leaves fall from the tree!
 rng rnd(2)=1 @scatter explode.c:790
-rng rnd(2)=1 @next_ident mkobj.c:521
+rng rnd(2)=1 @next_ident mkobj.c:528
 rng rn2(8)=6 @scatter explode.c:847
 rng rnd(2)=1 @scatter explode.c:853
 rng rnd(1)=1 @scatter explode.c:790
-rng rnd(2)=2 @next_ident mkobj.c:521
+rng rnd(2)=2 @next_ident mkobj.c:528
 rng rn2(8)=5 @scatter explode.c:847
 rng rnd(2)=1 @scatter explode.c:853
 rng rn2(8)=2 @scatter explode.c:847
 rng rnd(2)=1 @scatter explode.c:853
 rng rn2(19)=6 @exercise attrib.c:509
 rng rn2(19)=10 @exercise attrib.c:509
-rng rn2(70)=59 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(94)=62 @moveloop_core allmain.c:360
+rng rn2(70)=59 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(94)=62 @moveloop_core allmain.c:376
 sq 11 4 pile=[{"o_id":58,"otyp":276,"quan":1,"spe":0,"corpsenm":-1,"owt":1,"known":1,"dknown":1,"age":1}]
 sq 11 5 flags=1
 sq 11 6 pile=[{"o_id":59,"otyp":276,"quan":1,"spe":0,"corpsenm":-1,"owt":1,"known":1,"dknown":1,"age":1}]

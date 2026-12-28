@@ -75,72 +75,72 @@ hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=19 luck=0 uluck=0 mo
 cmd key a
 ask What do you want to use or apply? [a or ?*]
 cmd yn a
-word trapname "owlbear trap" @ use_trap(apply.c:2908)
+word trapname "owlbear trap" @ use_trap(apply.c:2925)
 msg You begin setting your owlbear trap.
-rng rn2(70)=42 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(82)=71 @moveloop_core allmain.c:360
-rng rn2(70)=28 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(82)=60 @moveloop_core allmain.c:360
-rng rn2(70)=58 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(82)=69 @moveloop_core allmain.c:360
-word trapname "entoptic phenomenon" @ set_trap(apply.c:2940)
+rng rn2(70)=42 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=71 @moveloop_core allmain.c:376
+rng rn2(70)=28 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=60 @moveloop_core allmain.c:376
+rng rn2(70)=58 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=69 @moveloop_core allmain.c:376
+word trapname "entoptic phenomenon" @ set_trap(apply.c:2957)
 msg You finish arming the entoptic phenomenon.
-rng rnl(10)=7 @set_trap apply.c:2941
-rng rn2(5)=4 @dotrap trap.c:3041
-rng d(2,4)=5 @trapeffect_bear_trap trap.c:1493
-rng rn2(4)=2 @trapeffect_bear_trap trap.c:1509
+rng rnl(10)=7 @set_trap apply.c:2958
+rng rn2(5)=4 @dotrap trap.c:3058
+rng d(2,4)=5 @trapeffect_bear_trap trap.c:1495
+rng rn2(4)=2 @trapeffect_bear_trap trap.c:1511
 msg Your bear trap closes on your foot!
-rng rn2(2)=1 @trapeffect_bear_trap trap.c:1523
-rng rn2(10)=8 @trapeffect_bear_trap trap.c:1523
+rng rn2(2)=1 @trapeffect_bear_trap trap.c:1525
+rng rn2(10)=8 @trapeffect_bear_trap trap.c:1525
 rng rn2(2)=0 @exercise attrib.c:509
-rng rn2(70)=0 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=5 @regen_hp allmain.c:662
+rng rn2(70)=0 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=5 @regen_hp allmain.c:684
 rng rn2(2)=1 @exercise attrib.c:509
 rng rn2(2)=0 @exercise attrib.c:509
-rng rn2(79)=47 @moveloop_core allmain.c:360
+rng rn2(79)=47 @moveloop_core allmain.c:376
 sq 10 5 trap={"ttyp":5,"seen":1,"once":0,"madeby_u":1,"dnum":-1,"dlevel":-1,"launch":[-1,-1]}
 hero hp=896 moves=5 utrap=6 utraptype=1 props=[[2,0,0,352321536],[14,0,0,46],[23,0,0,96],[26,262144,0,17]] track={"cnt":4,"pnt":4,"sq":[[10,5],[10,5],[10,5],[10,5]]} pack=[]
 cmd key s
-rng rn2(70)=2 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=59 @regen_hp allmain.c:662
-rng rn2(79)=43 @moveloop_core allmain.c:360
-rng rn2(31)=8 @moveloop_core allmain.c:415
+rng rn2(70)=2 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=59 @regen_hp allmain.c:684
+rng rn2(79)=43 @moveloop_core allmain.c:376
+rng rn2(31)=8 @moveloop_core allmain.c:431
 hero moves=6 props=[[2,0,0,352321536],[14,0,0,45],[23,0,0,95],[26,262144,0,16]] track={"cnt":5,"pnt":5,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5]]}
 cmd key s
-rng rn2(70)=50 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=13 @regen_hp allmain.c:662
-rng rn2(79)=13 @moveloop_core allmain.c:360
+rng rn2(70)=50 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=13 @regen_hp allmain.c:684
+rng rn2(79)=13 @moveloop_core allmain.c:376
 hero hp=897 moves=7 props=[[2,0,0,352321536],[14,0,0,44],[23,0,0,94],[26,262144,0,15]] track={"cnt":6,"pnt":6,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
 cmd key s
-rng rn2(70)=23 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=20 @regen_hp allmain.c:662
-rng rn2(79)=77 @moveloop_core allmain.c:360
+rng rn2(70)=23 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=20 @regen_hp allmain.c:684
+rng rn2(79)=77 @moveloop_core allmain.c:376
 hero moves=8 props=[[2,0,0,352321536],[14,0,0,43],[23,0,0,93],[26,262144,0,14]] track={"cnt":7,"pnt":7,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
 cmd key s
-rng rn2(70)=44 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=20 @regen_hp allmain.c:662
-rng rn2(79)=53 @moveloop_core allmain.c:360
+rng rn2(70)=44 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=20 @regen_hp allmain.c:684
+rng rn2(79)=53 @moveloop_core allmain.c:376
 hero moves=9 props=[[2,0,0,352321536],[14,0,0,42],[23,0,0,92],[26,262144,0,13]] track={"cnt":8,"pnt":8,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
 cmd key s
-rng rn2(70)=46 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=86 @regen_hp allmain.c:662
+rng rn2(70)=46 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=86 @regen_hp allmain.c:684
 rng rn2(19)=6 @exercise attrib.c:509
 rng rn2(2)=1 @exercise attrib.c:509
 rng rn2(2)=1 @exercise attrib.c:509
-rng rn2(79)=11 @moveloop_core allmain.c:360
+rng rn2(79)=11 @moveloop_core allmain.c:376
 hero moves=10 props=[[2,0,0,352321536],[14,0,0,41],[23,0,0,91],[26,262144,0,12]] track={"cnt":9,"pnt":9,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
 cmd key s
-rng rn2(70)=53 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=96 @regen_hp allmain.c:662
-rng rn2(79)=25 @moveloop_core allmain.c:360
+rng rn2(70)=53 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=96 @regen_hp allmain.c:684
+rng rn2(79)=25 @moveloop_core allmain.c:376
 hero moves=11 props=[[2,0,0,352321536],[14,0,0,40],[23,0,0,90],[26,262144,0,11]] track={"cnt":10,"pnt":10,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
 cmd key s
-rng rn2(70)=50 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=60 @regen_hp allmain.c:662
-rng rn2(79)=52 @moveloop_core allmain.c:360
+rng rn2(70)=50 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=60 @regen_hp allmain.c:684
+rng rn2(79)=52 @moveloop_core allmain.c:376
 hero moves=12 props=[[2,0,0,352321536],[14,0,0,39],[23,0,0,89],[26,262144,0,10]] track={"cnt":11,"pnt":11,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
 cmd key s
-rng rn2(70)=19 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=66 @regen_hp allmain.c:662
-rng rn2(79)=23 @moveloop_core allmain.c:360
+rng rn2(70)=19 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=66 @regen_hp allmain.c:684
+rng rn2(79)=23 @moveloop_core allmain.c:376
 hero moves=13 props=[[2,0,0,352321536],[14,0,0,38],[23,0,0,88],[26,262144,0,9]] track={"cnt":12,"pnt":12,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}

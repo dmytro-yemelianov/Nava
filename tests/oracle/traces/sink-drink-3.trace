@@ -24,6 +24,7 @@
 # debug_flags: mongen=off hunger=off
 # seed: 4010966566
 # now: 1797163200
+# script-hash: 52e5a9d1536e2326
 # end-St: 18
 # end-Dx: 11
 # end-Co: 18
@@ -65,6 +66,7 @@ level row 18 typ=20202P{77}20 flags=0O0800{68}0100{8}08 bits=000006{77}00 seenv=
 level row 19 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
 level row 20 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
 level doors n=0
+level dest updest=[10,5,10,5,-1,-1,-1,-1] dndest=[10,5,10,5,-1,-1,-1,-1]
 level stair 70,18 up=1 ladder=0 to=7,5 traversed=0
 level floor
 level regions n=0 list=[]
@@ -78,32 +80,32 @@ rng rn2(20)=16 @drinksink fountain.c:604
 rng rn2(3)=2 @drinksink fountain.c:709
 rng rn2(2)=1 @drinksink fountain.c:709
 msg You take a sip of cold water.
-rng rn2(70)=27 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(73)=3 @moveloop_core allmain.c:360
+rng rn2(70)=27 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(73)=3 @moveloop_core allmain.c:376
 hero moves=2 track={"cnt":1,"pnt":1,"sq":[[10,5]]}
 cmd key q
 ask Drink from the sink?
 cmd yn y
 rng rn2(20)=12 @drinksink fountain.c:604
 msg You hear snatches of song from among the sewers...
-rng rn2(70)=4 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(73)=19 @moveloop_core allmain.c:360
+rng rn2(70)=4 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(73)=19 @moveloop_core allmain.c:376
 hero moves=3 track={"cnt":2,"pnt":2,"sq":[[10,5],[10,5]]}
 cmd key q
 ask Drink from the sink?
 cmd yn y
 rng rn2(20)=5 @drinksink fountain.c:604
 msg You find a ring in the sink!
-rng rnd(28)=15 @mkobj mkobj.c:289
-rng rnd(2)=2 @next_ident mkobj.c:521
-rng rn2(10)=2 @mksobj_init mkobj.c:1143
-rng rn2(9)=8 @mksobj_init mkobj.c:1146
+rng rnd(28)=15 @mkobj_otyp_from_oclass mkobj.c:288
+rng rnd(2)=2 @next_ident mkobj.c:528
+rng rn2(10)=2 @mksobj_init mkobj.c:1149
+rng rn2(9)=8 @mksobj_init mkobj.c:1152
 rng rn2(19)=10 @exercise attrib.c:509
-rng rn2(70)=27 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(73)=5 @moveloop_core allmain.c:360
+rng rn2(70)=27 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(73)=5 @moveloop_core allmain.c:376
 sq 10 5 flags=4 pile=[{"o_id":45,"otyp":187,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"age":3}]
 hero moves=4 ident=47 track={"cnt":3,"pnt":3,"sq":[[10,5],[10,5],[10,5]]}
 cmd key s
-rng rn2(70)=9 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(73)=48 @moveloop_core allmain.c:360
+rng rn2(70)=9 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(73)=48 @moveloop_core allmain.c:376
 hero moves=5 track={"cnt":4,"pnt":4,"sq":[[10,5],[10,5],[10,5],[10,5]]}

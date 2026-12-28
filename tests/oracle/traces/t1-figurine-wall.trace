@@ -78,6 +78,6 @@ cmd yn a
 ask In what direction?
 cmd yn l
 msg You cannot place a figurine in solid rock!
-rng rn2(70)=40 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(67)=28 @moveloop_core allmain.c:360
+rng rn2(70)=40 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(67)=28 @moveloop_core allmain.c:376
 hero moves=2 track={"cnt":1,"pnt":1,"sq":[[10,5]]} hero_seq=17

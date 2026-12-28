@@ -75,76 +75,76 @@ hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=22 luck=0 uluck=0 mo
 cmd key a
 ask What do you want to use or apply? [a or ?*]
 cmd yn a
-rng rn2(13)=1 @hornoplenty mkobj.c:2867
-rng rnd(1000)=27 @mkobj mkobj.c:289
-rng rnd(2)=1 @next_ident mkobj.c:521
-rng rn2(6)=4 @mksobj_init mkobj.c:971
+rng rn2(13)=1 @hornoplenty mkobj.c:2902
+rng rnd(1000)=27 @mkobj_otyp_from_oclass mkobj.c:288
+rng rnd(2)=1 @next_ident mkobj.c:528
+rng rn2(6)=4 @mksobj_init mkobj.c:978
 msg Some food spills out.
 msg b - a tripe ration.
-rng rn2(70)=46 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(70)=10 @moveloop_core allmain.c:360
+rng rn2(70)=46 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(70)=10 @moveloop_core allmain.c:376
 hero moves=2 ident=55 track={"cnt":1,"pnt":1,"sq":[[10,5]]} lastinvnr=1 hero_seq=17 pack=[{"o_id":53,"otyp":252,"quan":1,"spe":8,"corpsenm":-1,"owt":18,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":97},{"o_id":54,"otyp":264,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"known":1,"dknown":1,"age":1,"invlet":98}]
 cmd key a
 ask What do you want to use or apply? [a or ?*]
 cmd yn a
-rng rn2(13)=10 @hornoplenty mkobj.c:2867
-rng rnd(1000)=574 @mkobj mkobj.c:289
-rng rnd(2)=1 @next_ident mkobj.c:521
-rng rn2(6)=0 @mksobj_init mkobj.c:971
-rng rn2(7)=1 @hornoplenty mkobj.c:2880
+rng rn2(13)=10 @hornoplenty mkobj.c:2902
+rng rnd(1000)=574 @mkobj_otyp_from_oclass mkobj.c:288
+rng rnd(2)=1 @next_ident mkobj.c:528
+rng rn2(6)=0 @mksobj_init mkobj.c:978
+rng rn2(7)=1 @hornoplenty mkobj.c:2915
 msg Some food spills out.
 msg c - 2 food rations.
-rng rn2(70)=37 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(70)=26 @moveloop_core allmain.c:360
+rng rn2(70)=37 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(70)=26 @moveloop_core allmain.c:376
 hero moves=3 ident=56 track={"cnt":2,"pnt":2,"sq":[[10,5],[10,5]]} lastinvnr=2 hero_seq=25 pack=[{"o_id":53,"otyp":252,"quan":1,"spe":7,"corpsenm":-1,"owt":18,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":97},{"o_id":54,"otyp":264,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"known":1,"dknown":1,"age":1,"invlet":98},{"o_id":55,"otyp":293,"quan":2,"spe":0,"corpsenm":-1,"owt":40,"known":1,"dknown":1,"age":2,"invlet":99}]
 cmd key a
 ask What do you want to use or apply? [a or ?*]
 cmd yn a
-rng rn2(13)=12 @hornoplenty mkobj.c:2867
-rng rnd(1000)=643 @mkobj mkobj.c:289
-rng rnd(2)=1 @next_ident mkobj.c:521
-rng rn2(6)=1 @mksobj_init mkobj.c:971
-rng rn2(7)=3 @hornoplenty mkobj.c:2880
+rng rn2(13)=12 @hornoplenty mkobj.c:2902
+rng rnd(1000)=643 @mkobj_otyp_from_oclass mkobj.c:288
+rng rnd(2)=1 @next_ident mkobj.c:528
+rng rn2(6)=1 @mksobj_init mkobj.c:978
+rng rn2(7)=3 @hornoplenty mkobj.c:2915
 msg Some food spills out.
 msg c - a food ration (3 in total).
-rng rn2(70)=61 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(70)=18 @moveloop_core allmain.c:360
+rng rn2(70)=61 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(70)=18 @moveloop_core allmain.c:376
 hero moves=4 ident=57 track={"cnt":3,"pnt":3,"sq":[[10,5],[10,5],[10,5]]} hero_seq=33 pack=[{"o_id":53,"otyp":252,"quan":1,"spe":6,"corpsenm":-1,"owt":18,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":97},{"o_id":54,"otyp":264,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"known":1,"dknown":1,"age":1,"invlet":98},{"o_id":55,"otyp":293,"quan":3,"spe":0,"corpsenm":-1,"owt":60,"known":1,"dknown":1,"age":2,"invlet":99}]
 cmd key a
 ask What do you want to use or apply? [a or ?*]
 cmd yn a
-rng rn2(13)=0 @hornoplenty mkobj.c:2867
-rng rnd(1000)=187 @mkobj mkobj.c:289
-rng rnd(2)=1 @next_ident mkobj.c:521
-rng rn2(4)=1 @blessorcurse mkobj.c:1846
-rng rnd(240)=151 @rnd_class objnam.c:5413
+rng rn2(13)=0 @hornoplenty mkobj.c:2902
+rng rnd(1000)=187 @mkobj_otyp_from_oclass mkobj.c:288
+rng rnd(2)=1 @next_ident mkobj.c:528
+rng rn2(4)=1 @blessorcurse mkobj.c:1879
+rng rnd(240)=151 @rnd_class objnam.c:5478
 msg A potion spills out.
 msg d - a cloudy potion.
-rng rn2(70)=33 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(70)=46 @moveloop_core allmain.c:360
+rng rn2(70)=33 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(70)=46 @moveloop_core allmain.c:376
 hero moves=5 ident=58 track={"cnt":4,"pnt":4,"sq":[[10,5],[10,5],[10,5],[10,5]]} lastinvnr=3 hero_seq=41 pack=[{"o_id":53,"otyp":252,"quan":1,"spe":5,"corpsenm":-1,"owt":18,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":97},{"o_id":54,"otyp":264,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"known":1,"dknown":1,"age":1,"invlet":98},{"o_id":55,"otyp":293,"quan":3,"spe":0,"corpsenm":-1,"owt":60,"known":1,"dknown":1,"age":2,"invlet":99},{"o_id":57,"otyp":321,"quan":1,"spe":0,"corpsenm":0,"owt":20,"known":1,"dknown":1,"age":400,"invlet":100}]
 cmd key a
 ask What do you want to use or apply? [a or ?*]
 cmd yn a
-rng rn2(13)=5 @hornoplenty mkobj.c:2867
-rng rnd(1000)=546 @mkobj mkobj.c:289
-rng rnd(2)=2 @next_ident mkobj.c:521
-rng rn2(6)=4 @mksobj_init mkobj.c:971
-rng rn2(7)=0 @hornoplenty mkobj.c:2880
+rng rn2(13)=5 @hornoplenty mkobj.c:2902
+rng rnd(1000)=546 @mkobj_otyp_from_oclass mkobj.c:288
+rng rnd(2)=2 @next_ident mkobj.c:528
+rng rn2(6)=4 @mksobj_init mkobj.c:978
+rng rn2(7)=0 @hornoplenty mkobj.c:2915
 msg Some food spills out.
 msg e - a lump of royal jelly.
-rng rn2(70)=12 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(70)=67 @moveloop_core allmain.c:360
+rng rn2(70)=12 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(70)=67 @moveloop_core allmain.c:376
 hero moves=6 ident=60 track={"cnt":5,"pnt":5,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5]]} lastinvnr=4 hero_seq=49 pack=[{"o_id":53,"otyp":252,"quan":1,"spe":4,"corpsenm":-1,"owt":18,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":97},{"o_id":54,"otyp":264,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"known":1,"dknown":1,"age":1,"invlet":98},{"o_id":55,"otyp":293,"quan":3,"spe":0,"corpsenm":-1,"owt":60,"known":1,"dknown":1,"age":2,"invlet":99},{"o_id":57,"otyp":321,"quan":1,"spe":0,"corpsenm":0,"owt":20,"known":1,"dknown":1,"age":400,"invlet":100},{"o_id":58,"otyp":286,"quan":1,"spe":0,"corpsenm":-1,"owt":2,"known":1,"dknown":1,"age":5,"invlet":101}]
 cmd key a
 ask What do you want to use or apply? [ae or ?*]
 cmd yn a
-rng rn2(13)=7 @hornoplenty mkobj.c:2867
-rng rnd(1000)=139 @mkobj mkobj.c:289
-rng rnd(2)=2 @next_ident mkobj.c:521
-rng rn2(6)=1 @mksobj_init mkobj.c:971
+rng rn2(13)=7 @hornoplenty mkobj.c:2902
+rng rnd(1000)=139 @mkobj_otyp_from_oclass mkobj.c:288
+rng rnd(2)=2 @next_ident mkobj.c:528
+rng rn2(6)=1 @mksobj_init mkobj.c:978
 msg Some food spills out.
 msg b - a tripe ration (2 in total).
-rng rn2(70)=55 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(70)=49 @moveloop_core allmain.c:360
+rng rn2(70)=55 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(70)=49 @moveloop_core allmain.c:376
 hero moves=7 ident=62 track={"cnt":6,"pnt":6,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]} hero_seq=57 pack=[{"o_id":53,"otyp":252,"quan":1,"spe":3,"corpsenm":-1,"owt":18,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":97},{"o_id":54,"otyp":264,"quan":2,"spe":0,"corpsenm":-1,"owt":20,"known":1,"dknown":1,"age":3,"invlet":98},{"o_id":55,"otyp":293,"quan":3,"spe":0,"corpsenm":-1,"owt":60,"known":1,"dknown":1,"age":2,"invlet":99},{"o_id":57,"otyp":321,"quan":1,"spe":0,"corpsenm":0,"owt":20,"known":1,"dknown":1,"age":400,"invlet":100},{"o_id":58,"otyp":286,"quan":1,"spe":0,"corpsenm":-1,"owt":2,"known":1,"dknown":1,"age":5,"invlet":101}]

@@ -75,10 +75,10 @@ hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=19 luck=0 uluck=0 mo
 cmd key W
 ask What do you want to wear? [a or ?*]
 cmd yn a
-rng rn2(70)=56 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(70)=50 @moveloop_core allmain.c:360
-rng rn2(70)=15 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(70)=43 @moveloop_core allmain.c:360
+rng rn2(70)=56 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(70)=50 @moveloop_core allmain.c:376
+rng rn2(70)=15 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(70)=43 @moveloop_core allmain.c:376
 msg You finish your dressing maneuver.
 hero moves=3 ac=9 props=[[2,0,0,352321536],[23,0,0,98],[50,32,0,0]] track={"cnt":2,"pnt":2,"sq":[[10,5],[10,5]]} pack=[{"o_id":75,"otyp":167,"quan":1,"spe":0,"corpsenm":-1,"owt":15,"known":1,"dknown":1,"age":1,"owornmask":32,"invlet":97},{"o_id":77,"otyp":189,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"age":1,"invlet":98}]
 cmd key P
@@ -87,32 +87,32 @@ cmd yn b
 ask Which ring-finger, Right or Left?
 cmd yn l
 msg b - a ring (on left hand).
-rng rn2(70)=55 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(70)=68 @moveloop_core allmain.c:360
+rng rn2(70)=55 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(70)=68 @moveloop_core allmain.c:376
 hero moves=4 props=[[1,131072,0,0],[2,0,0,352321536],[23,0,0,97],[50,32,0,0]] track={"cnt":3,"pnt":3,"sq":[[10,5],[10,5],[10,5]]} pack=[{"o_id":75,"otyp":167,"quan":1,"spe":0,"corpsenm":-1,"owt":15,"known":1,"dknown":1,"age":1,"owornmask":32,"invlet":97},{"o_id":77,"otyp":189,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"age":1,"owornmask":131072,"invlet":98}]
 cmd key m
 cmd key l
-word hliquid "ketchup" @ surface(dungeon.c:1765)
-rng rn2(70)=19 @maybe_generate_rnd_mon allmain.c:166
+word hliquid "ketchup" @ surface(dungeon.c:1801)
+rng rn2(70)=19 @maybe_generate_rnd_mon allmain.c:175
 rng rn2(2)=0 @exercise attrib.c:509
-rng rn2(70)=67 @moveloop_core allmain.c:360
+rng rn2(70)=67 @moveloop_core allmain.c:376
 hero x=11 moves=5 ux0=10 uy0=5 props=[[1,131072,0,0],[2,0,0,352321536],[23,0,0,96],[50,32,0,0]] track={"cnt":4,"pnt":4,"sq":[[10,5],[10,5],[10,5],[11,5]]}
 cmd key ,
-word hliquid "instant coffee" @ pickup_checks(hack.c:3811)
+word hliquid "instant coffee" @ pickup_checks(hack.c:3838)
 msg You cannot dive into the instant coffee to pick things up.
 cmd key m
 cmd key l
-rng d(6,6)=20 @lava_effects trap.c:6815
+rng d(6,6)=20 @lava_effects trap.c:6834
 msg Your pair of hiking boots bursts into flame!
-rng rn2(4)=0 @lava_effects trap.c:6983
-rng rn2(4)=0 @lava_effects trap.c:6984
+rng rn2(4)=0 @lava_effects trap.c:7013
+rng rn2(4)=0 @lava_effects trap.c:7014
 word hliquid "cough syrup" @ waterbody_name(pager.c:572)
 msg You sink into the molten cough syrup, but it only burns slightly!
-rng rn2(5)=2 @destroy_items zap.c:5999
-word hliquid "vinegar" @ surface(dungeon.c:1769)
-rng rn2(70)=33 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=21 @regen_hp allmain.c:662
-rng rn2(70)=25 @moveloop_core allmain.c:360
+rng rn2(5)=2 @destroy_items zap.c:6049
+word hliquid "vinegar" @ surface(dungeon.c:1805)
+rng rn2(70)=33 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=21 @regen_hp allmain.c:684
+rng rn2(70)=25 @moveloop_core allmain.c:376
 hero x=12 hp=899 moves=6 utrap=2820 utraptype=4 ac=10 ux0=11 props=[[1,131072,0,0],[2,0,0,352321536],[23,0,0,95]] track={"cnt":5,"pnt":5,"sq":[[10,5],[10,5],[10,5],[11,5],[12,5]]} pack=[{"o_id":77,"otyp":189,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"age":1,"owornmask":131072,"invlet":98}]
 cmd key ,
 msg You would burn to a crisp trying to pick things up.

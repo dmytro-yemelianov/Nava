@@ -77,26 +77,26 @@ cmd key w
 ask What do you want to wield? [- a or ?*]
 cmd yn a
 msg a - a +0 pick-axe (weapon in right hand).
-rng rn2(70)=29 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=28 @moveloop_core allmain.c:360
+rng rn2(70)=29 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=28 @moveloop_core allmain.c:376
 hero moves=2 track={"cnt":1,"pnt":1,"sq":[[10,5]]} pack=[{"o_id":46,"otyp":259,"quan":1,"spe":0,"corpsenm":-1,"owt":100,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":256,"invlet":97}]
 cmd key >
 msg You start digging downward.
-rng rn2(70)=3 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=17 @moveloop_core allmain.c:360
+rng rn2(70)=3 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=17 @moveloop_core allmain.c:376
 rng rn2(5)=1 @dig dig.c:366
-rng rn2(70)=56 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=31 @moveloop_core allmain.c:360
+rng rn2(70)=56 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=31 @moveloop_core allmain.c:376
 rng rn2(5)=2 @dig dig.c:366
-rng rn2(70)=9 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=11 @moveloop_core allmain.c:360
+rng rn2(70)=9 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=11 @moveloop_core allmain.c:376
 rng rn2(5)=4 @dig dig.c:366
-rng rn2(70)=36 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=64 @moveloop_core allmain.c:360
+rng rn2(70)=36 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=64 @moveloop_core allmain.c:376
 rng rn2(5)=0 @dig dig.c:366
 msg You dig a pit in the floor.
-rng rn2(4)=2 @digactualhole dig.c:739
-rng rn2(70)=13 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=62 @moveloop_core allmain.c:360
+rng rn2(4)=2 @digactualhole dig.c:740
+rng rn2(70)=13 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=62 @moveloop_core allmain.c:376
 sq 10 5 trap={"ttyp":11,"seen":1,"once":0,"madeby_u":1,"dnum":-1,"dlevel":-1,"launch":[-1,-1],"conjoined":0}
 hero moves=7 utrap=4 utraptype=2 digging={"effort":55,"level":[0,-1],"pos":[10,5],"lastdigtime":0,"down":1,"chew":0,"warned":0,"quiet":0} track={"cnt":6,"pnt":6,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}

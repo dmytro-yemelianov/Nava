@@ -74,43 +74,43 @@ level timers n=0 list=[]
 sq 16 5 typ=17 flags=0 lit=1 pile=[{"o_id":70,"otyp":281,"quan":1,"spe":0,"corpsenm":-1,"owt":2,"known":1,"age":1}]
 hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=26 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=71 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=0 ux0=10 uy0=5 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=500 uenmax=500 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 multi=0 mon_moving=0 int=8 wis=9 dex=9 con=14 cha=9 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[2,0,0,352321536],[35,0,0,30]] track={"cnt":0,"pnt":0,"sq":[]} pack=[]
 cmd key s
-rng rn2(70)=61 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(67)=10 @moveloop_core allmain.c:360
+rng rn2(70)=61 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(67)=10 @moveloop_core allmain.c:376
 hero moves=2 props=[[2,0,0,352321536],[35,0,0,29]] track={"cnt":1,"pnt":1,"sq":[[10,5]]}
 cmd key s
-rng rn2(70)=67 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(67)=14 @moveloop_core allmain.c:360
+rng rn2(70)=67 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(67)=14 @moveloop_core allmain.c:376
 hero moves=3 props=[[2,0,0,352321536],[35,0,0,28]] track={"cnt":2,"pnt":2,"sq":[[10,5],[10,5]]}
 cmd key s
-rng rn2(70)=61 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(67)=15 @moveloop_core allmain.c:360
+rng rn2(70)=61 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(67)=15 @moveloop_core allmain.c:376
 hero moves=4 props=[[2,0,0,352321536],[35,0,0,27]] track={"cnt":3,"pnt":3,"sq":[[10,5],[10,5],[10,5]]}
 cmd key s
-rng rn2(70)=33 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=33 @maybe_generate_rnd_mon allmain.c:175
 rng rn2(19)=13 @exercise attrib.c:509
-rng rn2(67)=31 @moveloop_core allmain.c:360
+rng rn2(67)=31 @moveloop_core allmain.c:376
 hero moves=5 props=[[2,0,0,352321536],[35,0,0,26]] track={"cnt":4,"pnt":4,"sq":[[10,5],[10,5],[10,5],[10,5]]}
 cmd key s
-rng rn2(70)=57 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(67)=58 @moveloop_core allmain.c:360
+rng rn2(70)=57 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(67)=58 @moveloop_core allmain.c:376
 hero moves=6 props=[[2,0,0,352321536],[35,0,0,25]] track={"cnt":5,"pnt":5,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5]]}
 cmd key s
-rng rn2(70)=4 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(67)=44 @moveloop_core allmain.c:360
+rng rn2(70)=4 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(67)=44 @moveloop_core allmain.c:376
 hero moves=7 props=[[2,0,0,352321536],[35,0,0,24]] track={"cnt":6,"pnt":6,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
 cmd key s
-rng rn2(70)=2 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(67)=50 @moveloop_core allmain.c:360
+rng rn2(70)=2 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(67)=50 @moveloop_core allmain.c:376
 hero moves=8 props=[[2,0,0,352321536],[35,0,0,23]] track={"cnt":7,"pnt":7,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
 cmd key s
-rng rn2(70)=10 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(67)=53 @moveloop_core allmain.c:360
+rng rn2(70)=10 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(67)=53 @moveloop_core allmain.c:376
 hero moves=9 props=[[2,0,0,352321536],[35,0,0,22]] track={"cnt":8,"pnt":8,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
 cmd key s
-rng rn2(70)=56 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=56 @maybe_generate_rnd_mon allmain.c:175
 rng rn2(19)=17 @exercise attrib.c:509
 rng rn2(19)=9 @exercise attrib.c:509
-rng rn2(67)=34 @moveloop_core allmain.c:360
+rng rn2(67)=34 @moveloop_core allmain.c:376
 msg You sense your surroundings.
 menu Tip: Farlooking or selecting a map location
 menu
@@ -125,136 +125,136 @@ msg Move cursor to anything of interest:
 cmd key s
 msg Unknown direction: 's' (aborted).
 msg Done.
-rng rn2(31)=28 @moveloop_core allmain.c:415
+rng rn2(31)=28 @moveloop_core allmain.c:431
 hero moves=10 props=[[2,0,0,352321536],[35,0,0,21]] track={"cnt":9,"pnt":9,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
 cmd key s
-rng rn2(70)=65 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(67)=58 @moveloop_core allmain.c:360
+rng rn2(70)=65 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(67)=58 @moveloop_core allmain.c:376
 hero moves=11 props=[[2,0,0,352321536],[35,0,0,20]] track={"cnt":10,"pnt":10,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
 cmd key s
-rng rn2(70)=5 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(67)=7 @moveloop_core allmain.c:360
+rng rn2(70)=5 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(67)=7 @moveloop_core allmain.c:376
 hero moves=12 props=[[2,0,0,352321536],[35,0,0,19]] track={"cnt":11,"pnt":11,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
 cmd key s
-rng rn2(70)=20 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(67)=23 @moveloop_core allmain.c:360
+rng rn2(70)=20 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(67)=23 @moveloop_core allmain.c:376
 hero moves=13 props=[[2,0,0,352321536],[35,0,0,18]] track={"cnt":12,"pnt":12,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
 cmd key s
-rng rn2(70)=62 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(67)=6 @moveloop_core allmain.c:360
+rng rn2(70)=62 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(67)=6 @moveloop_core allmain.c:376
 hero moves=14 props=[[2,0,0,352321536],[35,0,0,17]] track={"cnt":13,"pnt":13,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
 cmd key s
-rng rn2(70)=6 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=6 @maybe_generate_rnd_mon allmain.c:175
 rng rn2(19)=18 @exercise attrib.c:509
-rng rn2(67)=52 @moveloop_core allmain.c:360
+rng rn2(67)=52 @moveloop_core allmain.c:376
 hero moves=15 props=[[2,0,0,352321536],[35,0,0,16]] track={"cnt":14,"pnt":14,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
 cmd key s
-rng rn2(70)=68 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(67)=32 @moveloop_core allmain.c:360
+rng rn2(70)=68 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(67)=32 @moveloop_core allmain.c:376
 hero moves=16 props=[[2,0,0,352321536],[35,0,0,15]] track={"cnt":15,"pnt":15,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
 cmd key s
-rng rn2(70)=12 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(67)=28 @moveloop_core allmain.c:360
+rng rn2(70)=12 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(67)=28 @moveloop_core allmain.c:376
 hero moves=17 props=[[2,0,0,352321536],[35,0,0,14]] track={"cnt":16,"pnt":16,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
 cmd key s
-rng rn2(70)=18 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(67)=56 @moveloop_core allmain.c:360
+rng rn2(70)=18 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(67)=56 @moveloop_core allmain.c:376
 hero moves=18 props=[[2,0,0,352321536],[35,0,0,13]] track={"cnt":17,"pnt":17,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
 cmd key s
-rng rn2(70)=4 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(67)=37 @moveloop_core allmain.c:360
+rng rn2(70)=4 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(67)=37 @moveloop_core allmain.c:376
 hero moves=19 props=[[2,0,0,352321536],[35,0,0,12]] track={"cnt":18,"pnt":18,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
 cmd key s
-rng rn2(70)=43 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=43 @maybe_generate_rnd_mon allmain.c:175
 rng rn2(19)=18 @exercise attrib.c:509
 rng rn2(19)=8 @exercise attrib.c:509
-rng rn2(67)=44 @moveloop_core allmain.c:360
+rng rn2(67)=44 @moveloop_core allmain.c:376
 hero moves=20 props=[[2,0,0,352321536],[35,0,0,11]] track={"cnt":19,"pnt":19,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
 cmd key s
-rng rn2(70)=41 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(67)=41 @moveloop_core allmain.c:360
+rng rn2(70)=41 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(67)=41 @moveloop_core allmain.c:376
 hero moves=21 props=[[2,0,0,352321536],[35,0,0,10]] track={"cnt":20,"pnt":20,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
 cmd key s
-rng rn2(70)=42 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(67)=57 @moveloop_core allmain.c:360
+rng rn2(70)=42 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(67)=57 @moveloop_core allmain.c:376
 hero moves=22 props=[[2,0,0,352321536],[35,0,0,9]] track={"cnt":21,"pnt":21,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
 cmd key s
-rng rn2(70)=50 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(67)=56 @moveloop_core allmain.c:360
+rng rn2(70)=50 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(67)=56 @moveloop_core allmain.c:376
 hero moves=23 props=[[2,0,0,352321536],[35,0,0,8]] track={"cnt":22,"pnt":22,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
 cmd key s
-rng rn2(70)=61 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(67)=20 @moveloop_core allmain.c:360
+rng rn2(70)=61 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(67)=20 @moveloop_core allmain.c:376
 hero moves=24 props=[[2,0,0,352321536],[35,0,0,7]] track={"cnt":23,"pnt":23,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
 cmd key s
-rng rn2(70)=19 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=19 @maybe_generate_rnd_mon allmain.c:175
 rng rn2(19)=4 @exercise attrib.c:509
-rng rn2(67)=16 @moveloop_core allmain.c:360
+rng rn2(67)=16 @moveloop_core allmain.c:376
 hero moves=25 props=[[2,0,0,352321536],[35,0,0,6]] track={"cnt":24,"pnt":24,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
 cmd key s
-rng rn2(70)=58 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(67)=12 @moveloop_core allmain.c:360
+rng rn2(70)=58 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(67)=12 @moveloop_core allmain.c:376
 hero moves=26 props=[[2,0,0,352321536],[35,0,0,5]] track={"cnt":25,"pnt":25,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
 cmd key s
-rng rn2(70)=52 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(67)=3 @moveloop_core allmain.c:360
+rng rn2(70)=52 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(67)=3 @moveloop_core allmain.c:376
 hero moves=27 props=[[2,0,0,352321536],[35,0,0,4]] track={"cnt":26,"pnt":26,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
 cmd key s
-rng rn2(70)=54 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(67)=11 @moveloop_core allmain.c:360
+rng rn2(70)=54 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(67)=11 @moveloop_core allmain.c:376
 hero moves=28 props=[[2,0,0,352321536],[35,0,0,3]] track={"cnt":27,"pnt":27,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
 cmd key s
-rng rn2(70)=17 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(67)=16 @moveloop_core allmain.c:360
+rng rn2(70)=17 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(67)=16 @moveloop_core allmain.c:376
 hero moves=29 props=[[2,0,0,352321536],[35,0,0,2]] track={"cnt":28,"pnt":28,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
 cmd key s
-rng rn2(70)=16 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=16 @maybe_generate_rnd_mon allmain.c:175
 rng rn2(19)=16 @exercise attrib.c:509
 rng rn2(19)=1 @exercise attrib.c:509
-rng rn2(67)=46 @moveloop_core allmain.c:360
+rng rn2(67)=46 @moveloop_core allmain.c:376
 hero moves=30 props=[[2,0,0,352321536],[35,0,0,1]] track={"cnt":29,"pnt":29,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
 cmd key s
-rng rn2(70)=2 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(67)=16 @moveloop_core allmain.c:360
+rng rn2(70)=2 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(67)=16 @moveloop_core allmain.c:376
 hero moves=31 props=[[2,0,0,352321536]] track={"cnt":30,"pnt":30,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
 cmd key s
-rng rn2(70)=50 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(67)=42 @moveloop_core allmain.c:360
+rng rn2(70)=50 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(67)=42 @moveloop_core allmain.c:376
 hero moves=32 track={"cnt":31,"pnt":31,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
 cmd key s
-rng rn2(70)=58 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(67)=32 @moveloop_core allmain.c:360
+rng rn2(70)=58 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(67)=32 @moveloop_core allmain.c:376
 hero moves=33 track={"cnt":32,"pnt":32,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
 cmd key s
-rng rn2(70)=69 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(67)=54 @moveloop_core allmain.c:360
+rng rn2(70)=69 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(67)=54 @moveloop_core allmain.c:376
 hero moves=34 track={"cnt":33,"pnt":33,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
 cmd key s
-rng rn2(70)=33 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(67)=5 @moveloop_core allmain.c:360
+rng rn2(70)=33 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(67)=5 @moveloop_core allmain.c:376
 hero moves=35 track={"cnt":34,"pnt":34,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
 cmd key s
-rng rn2(70)=15 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(67)=57 @moveloop_core allmain.c:360
+rng rn2(70)=15 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(67)=57 @moveloop_core allmain.c:376
 hero moves=36 track={"cnt":35,"pnt":35,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
 cmd key s
-rng rn2(70)=1 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(67)=10 @moveloop_core allmain.c:360
+rng rn2(70)=1 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(67)=10 @moveloop_core allmain.c:376
 hero moves=37 track={"cnt":36,"pnt":36,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
 cmd key s
-rng rn2(70)=7 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(67)=61 @moveloop_core allmain.c:360
+rng rn2(70)=7 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(67)=61 @moveloop_core allmain.c:376
 hero moves=38 track={"cnt":37,"pnt":37,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
 cmd key s
-rng rn2(70)=27 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(67)=15 @moveloop_core allmain.c:360
+rng rn2(70)=27 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(67)=15 @moveloop_core allmain.c:376
 hero moves=39 track={"cnt":38,"pnt":38,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
 cmd key s
-rng rn2(70)=36 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=36 @maybe_generate_rnd_mon allmain.c:175
 rng rn2(19)=12 @exercise attrib.c:509
-rng rn2(67)=25 @moveloop_core allmain.c:360
+rng rn2(67)=25 @moveloop_core allmain.c:376
 hero moves=40 track={"cnt":39,"pnt":39,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
 cmd key .
-rng rn2(70)=12 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(67)=18 @moveloop_core allmain.c:360
+rng rn2(70)=12 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(67)=18 @moveloop_core allmain.c:376
 hero moves=41 track={"cnt":40,"pnt":40,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}

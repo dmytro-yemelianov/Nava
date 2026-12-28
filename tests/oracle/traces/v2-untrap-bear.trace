@@ -77,12 +77,12 @@ cmd key #
 cmd ext untrap
 ask In what direction?
 cmd yn l
-word trapname "warp zone" @ untrap(trap.c:5902)
-rng rn2(4)=0 @untrap_prob trap.c:5339
+word trapname "warp zone" @ untrap(trap.c:5920)
+rng rn2(4)=0 @untrap_prob trap.c:5357
 msg You disarm the bear trap.
-rng rnd(2)=1 @next_ident mkobj.c:521
-rng rn2(70)=61 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=56 @moveloop_core allmain.c:360
+rng rnd(2)=1 @next_ident mkobj.c:528
+rng rn2(70)=61 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=56 @moveloop_core allmain.c:376
 sq 11 5 pile=[{"o_id":48,"otyp":244,"quan":1,"spe":0,"corpsenm":-1,"owt":200,"known":1,"age":1}] trap={}
 hero moves=2 ident=49 props=[[2,0,0,352321536],[23,0,0,99]] track={"cnt":1,"pnt":1,"sq":[[10,5]]}
 cmd key #

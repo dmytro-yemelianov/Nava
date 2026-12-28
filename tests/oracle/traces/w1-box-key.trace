@@ -75,8 +75,8 @@ sq 11 5 typ=25 flags=0 lit=1 pile=[{"o_id":54,"otyp":215,"quan":1,"spe":0,"corps
 hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=21 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=62 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=0 ux0=43 uy0=7 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=500 uenmax=500 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 multi=0 mon_moving=0 int=11 wis=8 dex=11 con=17 cha=7 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[2,0,0,352321536]] track={"cnt":0,"pnt":0,"sq":[]} pack=[{"o_id":61,"otyp":222,"quan":1,"spe":0,"corpsenm":-1,"owt":4,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":97}]
 cmd key l
 msg You see here a chest.
-rng rn2(70)=60 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(73)=69 @moveloop_core allmain.c:360
+rng rn2(70)=60 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(73)=69 @moveloop_core allmain.c:376
 sq 11 5 pile=[{"o_id":54,"otyp":215,"quan":1,"spe":0,"corpsenm":-1,"owt":602,"known":1,"dknown":1,"olocked":1,"age":1,"contents":[{"o_id":60,"otyp":277,"quan":1,"spe":0,"corpsenm":-1,"owt":2,"known":1,"age":1}]}]
 hero x=11 moves=2 ux0=10 uy0=5 track={"cnt":1,"pnt":1,"sq":[[11,5]]}
 cmd key #
@@ -84,20 +84,20 @@ cmd ext loot
 msg Hmmm, the chest turns out to be locked.
 ask Unlock it with your lock pick?
 cmd yn y
-rng rn2(70)=3 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(73)=22 @moveloop_core allmain.c:360
+rng rn2(70)=3 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(73)=22 @moveloop_core allmain.c:376
 rng rn2(100)=60 @picklock lock.c:98
-rng rn2(70)=40 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(73)=0 @moveloop_core allmain.c:360
-rng rnd(3)=2 @moveloop_core allmain.c:361
+rng rn2(70)=40 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(73)=0 @moveloop_core allmain.c:376
+rng rnd(3)=2 @moveloop_core allmain.c:377
 rng rn2(100)=0 @picklock lock.c:98
 msg You succeed in picking the lock.
 rng rn2(19)=11 @exercise attrib.c:509
-rng rn2(70)=20 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(73)=5 @moveloop_core allmain.c:360
+rng rn2(70)=20 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(73)=5 @moveloop_core allmain.c:376
 sq 11 5 pile=[{"o_id":54,"otyp":215,"quan":1,"spe":0,"corpsenm":-1,"owt":602,"known":1,"dknown":1,"lknown":1,"age":1,"contents":[{"o_id":60,"otyp":277,"quan":1,"spe":0,"corpsenm":-1,"owt":2,"known":1,"age":1}]}]
 hero moves=5 track={"cnt":4,"pnt":4,"sq":[[11,5],[11,5],[11,5],[11,5]]}
 cmd key s
-rng rn2(70)=65 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(73)=6 @moveloop_core allmain.c:360
+rng rn2(70)=65 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(73)=6 @moveloop_core allmain.c:376
 hero moves=6 track={"cnt":5,"pnt":5,"sq":[[11,5],[11,5],[11,5],[11,5],[11,5]]}

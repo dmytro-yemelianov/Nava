@@ -79,34 +79,34 @@ cmd ext pray
 ask Are you sure you want to pray?
 cmd yn y
 msg You begin praying to Tyr.
-rng rn2(70)=52 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(82)=37 @moveloop_core allmain.c:360
-rng rn2(70)=19 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(82)=38 @moveloop_core allmain.c:360
-rng rn2(70)=6 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(82)=1 @moveloop_core allmain.c:360
+rng rn2(70)=41 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=75 @moveloop_core allmain.c:376
+rng rn2(70)=12 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=46 @moveloop_core allmain.c:376
+rng rn2(70)=15 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=49 @moveloop_core allmain.c:376
 msg You finish your prayer.
 word hcolor "ecru" @ water_prayer(pray.c:1409)
 msg The potion on the altar glows ecru for a moment.
-rng rnz(250)=390 @prayer_done pray.c:2329
+rng rnz(250)=232 @prayer_done pray.c:2329
 rng rn2(4)=2 @angrygods pray.c:725
-rng rn2(4)=2 @godvoice pray.c:1425
-msg The voice of Odin rings out:
+rng rn2(4)=3 @godvoice pray.c:1425
+msg The voice of Odin booms:
 msg "Thou art arrogant, mortal."
 msg "Thou must relearn thy lessons!"
 msg You feel foolish!
-rng rnz(300)=578 @angrygods pray.c:780
+rng rnz(300)=368 @angrygods pray.c:780
 sq 10 5 pile=[{"o_id":62,"otyp":322,"quan":1,"spe":0,"corpsenm":0,"owt":20,"cursed":1,"known":1,"age":1}]
-level endgame tune=GEGGC uheard=0 uopened=0 ascended=0 alignbase=0,0 ugangr=1 ublesscnt=578 udg_cnt=0 invpos=0,0 gehennom=0 pets=0 conflict=0
+level endgame tune=GEGGC uheard=0 uopened=0 ascended=0 alignbase=0,0 ugangr=1 ublesscnt=368 udg_cnt=0 invpos=0,0 gehennom=0 pets=0 conflict=0
 hero luck=-3 uluck=-3 moves=4 wis=9 props=[[2,0,0,352321536],[23,0,0,97]] track={"cnt":3,"pnt":3,"sq":[[10,5],[10,5],[10,5]]}
 cmd key s
-rng rn2(70)=33 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(2)=0 @exercise attrib.c:509
-rng rn2(82)=41 @moveloop_core allmain.c:360
-level endgame tune=GEGGC uheard=0 uopened=0 ascended=0 alignbase=0,0 ugangr=1 ublesscnt=577 udg_cnt=0 invpos=0,0 gehennom=0 pets=0 conflict=0
+rng rn2(70)=42 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(2)=1 @exercise attrib.c:509
+rng rn2(82)=7 @moveloop_core allmain.c:376
+level endgame tune=GEGGC uheard=0 uopened=0 ascended=0 alignbase=0,0 ugangr=1 ublesscnt=367 udg_cnt=0 invpos=0,0 gehennom=0 pets=0 conflict=0
 hero moves=5 props=[[2,0,0,352321536],[23,0,0,96]] track={"cnt":4,"pnt":4,"sq":[[10,5],[10,5],[10,5],[10,5]]}
 cmd key s
-rng rn2(70)=45 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(82)=2 @moveloop_core allmain.c:360
-level endgame tune=GEGGC uheard=0 uopened=0 ascended=0 alignbase=0,0 ugangr=1 ublesscnt=576 udg_cnt=0 invpos=0,0 gehennom=0 pets=0 conflict=0
+rng rn2(70)=28 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=65 @moveloop_core allmain.c:376
+level endgame tune=GEGGC uheard=0 uopened=0 ascended=0 alignbase=0,0 ugangr=1 ublesscnt=366 udg_cnt=0 invpos=0,0 gehennom=0 pets=0 conflict=0
 hero moves=6 props=[[2,0,0,352321536],[23,0,0,95]] track={"cnt":5,"pnt":5,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5]]}

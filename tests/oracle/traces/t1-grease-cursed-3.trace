@@ -75,9 +75,9 @@ hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=23 luck=0 uluck=0 mo
 cmd key a
 ask What do you want to use or apply? [a or ?*]
 cmd yn a
-rng rn2(2)=0 @use_grease apply.c:2618
+rng rn2(2)=0 @use_grease apply.c:2635
 msg The can of grease slips from your fingers.
-rng rn2(70)=64 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=54 @moveloop_core allmain.c:360
+rng rn2(70)=64 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=54 @moveloop_core allmain.c:376
 sq 10 5 pile=[{"o_id":70,"otyp":240,"quan":1,"spe":4,"corpsenm":-1,"owt":15,"cursed":1,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":97}]
 hero moves=2 track={"cnt":1,"pnt":1,"sq":[[10,5]]} hero_seq=17 pack=[{"o_id":71,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":98}]

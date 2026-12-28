@@ -24,6 +24,7 @@
 # debug_flags: mongen=off hunger=off
 # seed: 1210918969
 # now: 1797163200
+# script-hash: 4ec42a2ec13995e6
 # end-St: 18/01
 # end-Dx: 14
 # end-Co: 18
@@ -65,39 +66,42 @@ level row 18 typ=20{71}2P20{8} flags=0O{3}0800{68}080O{7} bits=000002{77}00 seen
 level row 19 typ=20{80} flags=0O{3}08{70}0O{7} bits=000002{77}00 seenv=00{80} roomno=00{80}
 level row 20 typ=20{80} flags=0O{80} bits=000002{77}00 seenv=00{80} roomno=00{80}
 level doors n=0
-level floor 89 87 86 84 83 76 75 74 70 68 66 62 60 57
+level dest updest=[10,5,10,5,-1,-1,-1,-1] dndest=[10,5,10,5,-1,-1,-1,-1]
+level floor 101 99 98 96 95 88 87 86 82 80 78 74 72 69
 level regions n=0 list=[]
 level timers n=0 list=[]
-sq 45 5 typ=0 flags=0 lit=1 pile=[{"o_id":70,"otyp":438,"quan":58,"spe":0,"corpsenm":-1,"owt":1,"known":1,"age":1}]
-sq 64 7 typ=0 flags=0 lit=1 pile=[{"o_id":84,"otyp":463,"quan":1,"spe":0,"corpsenm":0,"owt":1,"known":1,"age":1},{"o_id":83,"otyp":467,"quan":2,"spe":0,"corpsenm":0,"owt":2,"known":1,"age":1}]
-sq 36 10 typ=0 flags=0 lit=1 pile=[{"o_id":62,"otyp":438,"quan":28,"spe":0,"corpsenm":-1,"owt":1,"known":1,"age":1}]
-sq 67 10 typ=0 flags=0 lit=1 pile=[{"o_id":87,"otyp":438,"quan":4,"spe":0,"corpsenm":-1,"owt":1,"known":1,"age":1}]
-sq 44 11 typ=0 flags=0 lit=1 pile=[{"o_id":68,"otyp":438,"quan":3,"spe":0,"corpsenm":-1,"owt":1,"known":1,"age":1}]
-sq 43 12 typ=0 flags=0 lit=1 pile=[{"o_id":66,"otyp":471,"quan":1,"spe":0,"corpsenm":0,"owt":500,"cursed":1,"known":1,"age":1}]
-sq 32 13 typ=0 flags=0 lit=1 pile=[{"o_id":57,"otyp":438,"quan":17,"spe":0,"corpsenm":-1,"owt":1,"known":1,"age":1}]
-sq 34 13 typ=0 flags=0 lit=1 pile=[{"o_id":60,"otyp":438,"quan":22,"spe":0,"corpsenm":-1,"owt":1,"known":1,"age":1}]
-sq 64 13 typ=0 flags=0 lit=1 pile=[{"o_id":86,"otyp":438,"quan":18,"spe":0,"corpsenm":-1,"owt":1,"known":1,"age":1}]
-sq 48 14 typ=0 flags=0 lit=1 pile=[{"o_id":74,"otyp":438,"quan":27,"spe":0,"corpsenm":-1,"owt":1,"known":1,"age":1}]
-sq 69 14 typ=0 flags=0 lit=1 pile=[{"o_id":89,"otyp":438,"quan":53,"spe":0,"corpsenm":-1,"owt":1,"known":1,"age":1}]
-sq 48 15 typ=0 flags=0 lit=1 pile=[{"o_id":76,"otyp":464,"quan":1,"spe":0,"corpsenm":0,"owt":1,"known":1,"age":1},{"o_id":75,"otyp":468,"quan":1,"spe":0,"corpsenm":0,"owt":1,"known":1,"age":1}]
-hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=19 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=94 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=0 ux0=52 uy0=17 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=2 uenmax=2 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=1 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 multi=0 mon_moving=0 int=8 wis=9 dex=14 con=18 cha=9 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[2,0,0,352321536]] track={"cnt":0,"pnt":0,"sq":[]} pack=[{"o_id":92,"otyp":333,"quan":2,"spe":0,"corpsenm":-1,"owt":10,"known":1,"age":1,"invlet":97},{"o_id":93,"otyp":195,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"age":1,"invlet":98}]
-vitals 322 born=1 died=0 flags=0
+sq 45 6 typ=0 flags=0 lit=1 pile=[{"o_id":82,"otyp":438,"quan":58,"spe":0,"corpsenm":-1,"owt":1,"known":1,"age":1}]
+sq 64 8 typ=0 flags=0 lit=1 pile=[{"o_id":96,"otyp":463,"quan":1,"spe":0,"corpsenm":0,"owt":1,"known":1,"age":1},{"o_id":95,"otyp":467,"quan":2,"spe":0,"corpsenm":0,"owt":2,"known":1,"age":1}]
+sq 36 11 typ=0 flags=0 lit=1 pile=[{"o_id":74,"otyp":438,"quan":28,"spe":0,"corpsenm":-1,"owt":1,"known":1,"age":1}]
+sq 67 11 typ=0 flags=0 lit=1 pile=[{"o_id":99,"otyp":438,"quan":4,"spe":0,"corpsenm":-1,"owt":1,"known":1,"age":1}]
+sq 44 12 typ=0 flags=0 lit=1 pile=[{"o_id":80,"otyp":438,"quan":3,"spe":0,"corpsenm":-1,"owt":1,"known":1,"age":1}]
+sq 43 13 typ=0 flags=0 lit=1 pile=[{"o_id":78,"otyp":471,"quan":1,"spe":0,"corpsenm":0,"owt":500,"cursed":1,"known":1,"age":1}]
+sq 32 14 typ=0 flags=0 lit=1 pile=[{"o_id":69,"otyp":438,"quan":17,"spe":0,"corpsenm":-1,"owt":1,"known":1,"age":1}]
+sq 34 14 typ=0 flags=0 lit=1 pile=[{"o_id":72,"otyp":438,"quan":22,"spe":0,"corpsenm":-1,"owt":1,"known":1,"age":1}]
+sq 64 14 typ=0 flags=0 lit=1 pile=[{"o_id":98,"otyp":438,"quan":18,"spe":0,"corpsenm":-1,"owt":1,"known":1,"age":1}]
+sq 48 15 typ=0 flags=0 lit=1 pile=[{"o_id":86,"otyp":438,"quan":27,"spe":0,"corpsenm":-1,"owt":1,"known":1,"age":1}]
+sq 69 15 typ=0 flags=0 lit=1 pile=[{"o_id":101,"otyp":438,"quan":53,"spe":0,"corpsenm":-1,"owt":1,"known":1,"age":1}]
+sq 48 16 typ=0 flags=0 lit=1 pile=[{"o_id":88,"otyp":464,"quan":1,"spe":0,"corpsenm":0,"owt":1,"known":1,"age":1},{"o_id":87,"otyp":468,"quan":1,"spe":0,"corpsenm":0,"owt":1,"known":1,"age":1}]
+hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=19 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=106 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=0 ux0=53 uy0=6 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=2 uenmax=2 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=1 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 multi=0 mon_moving=0 int=8 wis=9 dex=14 con=18 cha=9 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[2,0,0,352321536]] track={"cnt":0,"pnt":0,"sq":[]} pack=[{"o_id":104,"otyp":333,"quan":2,"spe":0,"corpsenm":-1,"owt":10,"known":1,"age":1,"invlet":97},{"o_id":105,"otyp":195,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"age":1,"invlet":98}]
+vitals 59 born=1 died=0 flags=0
+vitals 116 born=1 died=0 flags=16
+vitals 158 born=1 died=0 flags=0
 cmd key P
 ask What do you want to put on? [b or ?*]
 cmd yn b
 ask Which ring-finger, Right or Left?
 cmd yn l
 msg b - a silver ring (on left hand).
-rng rn2(70)=12 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(82)=69 @moveloop_core allmain.c:360
-hero moves=2 props=[[2,0,0,352321536],[47,131072,0,0]] track={"cnt":1,"pnt":1,"sq":[[10,5]]} pack=[{"o_id":92,"otyp":333,"quan":2,"spe":0,"corpsenm":-1,"owt":10,"known":1,"age":1,"invlet":97},{"o_id":93,"otyp":195,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"dknown":1,"age":1,"owornmask":131072,"invlet":98}]
+rng rn2(70)=31 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=76 @moveloop_core allmain.c:376
+hero moves=2 props=[[2,0,0,352321536],[47,131072,0,0]] track={"cnt":1,"pnt":1,"sq":[[10,5]]} pack=[{"o_id":104,"otyp":333,"quan":2,"spe":0,"corpsenm":-1,"owt":10,"known":1,"age":1,"invlet":97},{"o_id":105,"otyp":195,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"dknown":1,"age":1,"owornmask":131072,"invlet":98}]
 cmd key r
 ask What do you want to read? [a or ?*]
 cmd yn a
 msg As you read the scroll, it disappears.
-rng rn2(19)=13 @exercise attrib.c:509
-msg Where do you want to be teleported?
 rng rn2(19)=15 @exercise attrib.c:509
+msg Where do you want to be teleported?
+rng rn2(19)=14 @exercise attrib.c:509
 menu Tip: Farlooking or selecting a map location
 menu
 menu You are now in a "farlook" mode - the movement keys move the cursor,
@@ -116,10 +120,10 @@ cmd key j
 msg floor of a room
 cmd key .
 msg You materialize in a different location!
-rng rn2(70)=59 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(82)=21 @moveloop_core allmain.c:360
-hero x=12 y=6 moves=3 ux0=10 uy0=5 track={"cnt":2,"pnt":2,"sq":[[10,5],[12,6]]} pack=[{"o_id":92,"otyp":333,"quan":1,"spe":0,"corpsenm":-1,"owt":5,"known":1,"age":1,"invlet":97},{"o_id":93,"otyp":195,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"dknown":1,"age":1,"owornmask":131072,"invlet":98}]
+rng rn2(70)=27 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=56 @moveloop_core allmain.c:376
+hero x=12 y=6 moves=3 ux0=10 uy0=5 track={"cnt":2,"pnt":2,"sq":[[10,5],[12,6]]} pack=[{"o_id":104,"otyp":333,"quan":1,"spe":0,"corpsenm":-1,"owt":5,"known":1,"age":1,"invlet":97},{"o_id":105,"otyp":195,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"dknown":1,"age":1,"owornmask":131072,"invlet":98}]
 cmd key s
-rng rn2(70)=48 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(82)=3 @moveloop_core allmain.c:360
+rng rn2(70)=36 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=55 @moveloop_core allmain.c:376
 hero moves=4 track={"cnt":3,"pnt":3,"sq":[[10,5],[12,6],[12,6]]}

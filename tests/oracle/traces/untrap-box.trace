@@ -24,6 +24,7 @@
 # debug_flags: mongen=off hunger=off
 # seed: 70978821
 # now: 1797163200
+# script-hash: 9771b517d4cb6698
 # end-St: 17
 # end-Dx: 13
 # end-Co: 14
@@ -65,6 +66,7 @@ level row 18 typ=20202P{77}20 flags=0O0800{68}0100{8}08 bits=000006{77}00 seenv=
 level row 19 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
 level row 20 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
 level doors n=0
+level dest updest=[10,5,10,5,-1,-1,-1,-1] dndest=[10,5,10,5,-1,-1,-1,-1]
 level stair 70,18 up=1 ladder=0 to=7,5 traversed=0
 level floor 42
 level regions n=0 list=[]
@@ -79,17 +81,17 @@ ask In what direction?
 cmd yn .
 ask There is a chest here.  Check it for traps?
 cmd yn y
-rng rn2(30)=18 @untrap_box trap.c:5827
+rng rn2(30)=18 @untrap_box trap.c:5853
 msg You find no traps on the chest.
-rng rn2(70)=15 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=58 @moveloop_core allmain.c:360
+rng rn2(70)=15 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=58 @moveloop_core allmain.c:376
 sq 10 5 pile=[{"o_id":42,"otyp":215,"quan":1,"spe":0,"corpsenm":-1,"owt":630,"known":1,"dknown":1,"otrapped":1,"age":1,"opoisoned":1,"contents":[{"o_id":48,"otyp":307,"quan":1,"spe":0,"corpsenm":0,"owt":20,"known":1,"age":1},{"o_id":47,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"age":1}]}]
 hero moves=2 track={"cnt":1,"pnt":1,"sq":[[10,5]]}
 cmd key s
-rng rn2(70)=53 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=62 @moveloop_core allmain.c:360
+rng rn2(70)=53 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=62 @moveloop_core allmain.c:376
 hero moves=3 track={"cnt":2,"pnt":2,"sq":[[10,5],[10,5]]}
 cmd key s
-rng rn2(70)=11 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=26 @moveloop_core allmain.c:360
+rng rn2(70)=11 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=26 @moveloop_core allmain.c:376
 hero moves=4 track={"cnt":3,"pnt":3,"sq":[[10,5],[10,5],[10,5]]}

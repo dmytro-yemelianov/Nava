@@ -76,6 +76,6 @@ cmd key a
 ask What do you want to use or apply? [a or ?*]
 cmd yn a
 msg You wipe off your hands.
-rng rn2(70)=65 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=39 @moveloop_core allmain.c:360
+rng rn2(70)=65 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=39 @moveloop_core allmain.c:376
 hero moves=2 props=[[2,0,0,352321536]] track={"cnt":1,"pnt":1,"sq":[[10,5]]} hero_seq=17 pack=[{"o_id":58,"otyp":234,"quan":1,"spe":2,"corpsenm":-1,"owt":5,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":97}]

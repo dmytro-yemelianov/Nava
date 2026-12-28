@@ -24,6 +24,7 @@
 # debug_flags: mongen=on hunger=on
 # seed: 3331607678
 # now: 1797163200
+# script-hash: 217dd0f387520cf4
 step init_objects ident=2
 rng rn2(2)=0 @randomize_gem_colors o_init.c:89
 rng rn2(2)=0 @randomize_gem_colors o_init.c:92
@@ -231,9 +232,9 @@ step init_artifacts ident=2
 draws 0
 step u_init_misc ident=2
 rng rnd(2)=1 @newpw exper.c:52
-rng rn2(10)=4 @u_init_misc u_init.c:1035
-rng rn2(3)=0 @nhl_rn2 nhlua.c:930
-rng rn2(2)=1 @nhl_rn2 nhlua.c:930
+rng rn2(10)=4 @u_init_misc u_init.c:1034
+rng rn2(3)=0 @nhl_rn2 nhlua.c:925
+rng rn2(2)=1 @nhl_rn2 nhlua.c:925
 step mklev ident=2
 draws 1816
 step makedog ident=58
@@ -301,84 +302,84 @@ mon 40 mnum=12 species=12 cham=-1 x=60 y=16 mux=0 muy=0 mhp=2 mhpmax=2 m_lev=0 m
 mon 37 mnum=322 species=322 cham=-1 x=46 y=14 mux=0 muy=0 mhp=4 mhpmax=4 m_lev=0 movement=0 mtame=0 mpeaceful=0 malign=0 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] mgenmklev=1
 mon 29 mnum=116 species=116 cham=-1 x=35 y=5 mux=0 muy=0 mhp=2 mhpmax=2 m_lev=0 movement=0 mtame=0 mpeaceful=0 malign=0 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] female=1 mgenmklev=1
 mon 12 mnum=88 species=88 cham=-1 x=7 y=6 mux=0 muy=0 mhp=2 mhpmax=2 m_lev=0 movement=0 mtame=0 mpeaceful=0 malign=0 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] female=1 mgenmklev=1
-hero x=62 y=14 dnum=0 dlevel=1 hp=14 hpmax=14 ulevel=1 str=3 luck=0 uluck=0 moreluck=0 align=0 alignrecord=10 alignabuse=0 uhave=0 moves=0 ident=58 umovement=0 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=336 umonster=336 ac=0 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=336 race=260 gold=0 ux0=62 uy0=14 uz0=0,0 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=4 uenmax=4 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=14 ublessed=0 multi=0 mon_moving=0 int=0 wis=0 dex=0 con=0 cha=0 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[3,0,0,83886080],[29,0,0,83886080],[64,0,0,83886080]] track={"cnt":0,"pnt":0,"sq":[]} spells=[] skills=[] weaponslots=0 skillsadvanced=0 mh=0 mhmax=0 mtimedone=0 ulevelmax=1 macurr=[0,0,0,0,0,0] mamax=[0,0,0,0,0,0] amax=[0,0,0,0,0,0] uhpinc=[14] ueninc=[4] uspellprot=0 usptime=0 uspmtime=0 ugifts=0 lastinvnr=51 pack=[]
+hero x=62 y=14 dnum=0 dlevel=1 hp=14 hpmax=14 ulevel=1 str=3 luck=0 uluck=0 moreluck=0 align=0 alignrecord=10 alignabuse=0 uhave=0 moves=0 ident=58 umovement=0 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=336 umonster=336 ac=0 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=336 race=260 gold=0 ux0=62 uy0=14 uz0=0,0 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=4 uenmax=4 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=14 ublessed=0 multi=0 mon_moving=0 int=0 wis=0 dex=0 con=0 cha=0 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[3,0,0,83886080],[29,0,0,83886080],[64,0,0,83886080]] track={"cnt":0,"pnt":0,"sq":[]} spells=[] skills=[] weaponslots=0 skillsadvanced=0 mh=0 mhmax=0 mtimedone=0 ulevelmax=1 macurr=[0,0,0,0,0,0] mamax=[0,0,0,0,0,0] amax=[0,0,0,0,0,0] uhpinc=[14] ueninc=[4] uspellprot=0 usptime=0 uspmtime=0 ugifts=0 lastinvnr=51 umconf=0 pack=[]
 vitals 12 born=1 died=0 flags=0
 vitals 88 born=1 died=0 flags=0
 vitals 116 born=1 died=0 flags=16
 vitals 322 born=1 died=0 flags=0
 step u_init_inventory_attrs ident=58
-rng rn2(1)=0 @trquan u_init.c:1117
-rng rnd(2)=2 @next_ident mkobj.c:521
-rng rn2(10)=5 @mksobj_init mkobj.c:1086
-rng rn2(11)=8 @mksobj_init mkobj.c:1090
-rng rn2(10)=5 @mksobj_init mkobj.c:1093
-rng rn2(10)=3 @blessorcurse mkobj.c:1846
-rng rn2(1)=0 @trquan u_init.c:1117
-rng rnd(2)=2 @next_ident mkobj.c:521
-rng rn2(10)=7 @mksobj_init mkobj.c:1086
-rng rn2(11)=2 @mksobj_init mkobj.c:1090
-rng rn2(10)=2 @mksobj_init mkobj.c:1093
-rng rn2(10)=1 @blessorcurse mkobj.c:1846
-rng rn2(1)=0 @trquan u_init.c:1117
-rng rnd(1000)=937 @mkobj mkobj.c:289
-rng rnd(2)=1 @next_ident mkobj.c:521
-rng rn2(4)=3 @blessorcurse mkobj.c:1846
-rng rn2(1)=0 @trquan u_init.c:1117
-rng rnd(2)=2 @next_ident mkobj.c:521
-rng rn2(4)=0 @blessorcurse mkobj.c:1846
-rng rn2(2)=0 @blessorcurse mkobj.c:1847
-rng rnd(2)=1 @next_ident mkobj.c:521
-rng rn2(4)=2 @blessorcurse mkobj.c:1846
-rng rnd(2)=2 @next_ident mkobj.c:521
-rng rn2(4)=1 @blessorcurse mkobj.c:1846
-rng rn2(1)=0 @trquan u_init.c:1117
-rng rnd(2)=2 @next_ident mkobj.c:521
-rng rn2(6)=0 @mksobj_init mkobj.c:971
-rng rnd(2)=1 @next_ident mkobj.c:521
-rng rn2(6)=1 @mksobj_init mkobj.c:971
-rng rnd(2)=1 @next_ident mkobj.c:521
-rng rn2(6)=2 @mksobj_init mkobj.c:971
-rng rn2(1)=0 @trquan u_init.c:1117
-rng rnd(2)=2 @next_ident mkobj.c:521
-rng rn2(6)=3 @mksobj_init mkobj.c:971
-rng rnd(2)=2 @next_ident mkobj.c:521
-rng rn2(6)=3 @mksobj_init mkobj.c:971
-rng rnd(2)=2 @next_ident mkobj.c:521
-rng rn2(6)=0 @mksobj_init mkobj.c:971
-rng rnd(2)=1 @next_ident mkobj.c:521
-rng rn2(6)=0 @mksobj_init mkobj.c:971
-rng rnd(2)=2 @next_ident mkobj.c:521
-rng rn2(6)=4 @mksobj_init mkobj.c:971
-rng rn2(1)=0 @trquan u_init.c:1117
-rng rnd(2)=1 @next_ident mkobj.c:521
-rng rn2(6)=5 @mksobj_init mkobj.c:971
-rng rnd(2)=1 @next_ident mkobj.c:521
-rng rn2(6)=3 @mksobj_init mkobj.c:971
-rng rnd(2)=2 @next_ident mkobj.c:521
-rng rn2(6)=4 @mksobj_init mkobj.c:971
-rng rnd(2)=2 @next_ident mkobj.c:521
-rng rn2(6)=3 @mksobj_init mkobj.c:971
-rng rnd(2)=2 @next_ident mkobj.c:521
-rng rn2(6)=4 @mksobj_init mkobj.c:971
-rng rn2(1)=0 @trquan u_init.c:1117
-rng rnd(2)=2 @next_ident mkobj.c:521
-rng rn2(6)=2 @mksobj_init mkobj.c:971
-rng rnd(2)=2 @next_ident mkobj.c:521
-rng rn2(6)=4 @mksobj_init mkobj.c:971
-rng rnd(2)=2 @next_ident mkobj.c:521
-rng rn2(6)=2 @mksobj_init mkobj.c:971
+rng rn2(1)=0 @trquan u_init.c:1116
+rng rnd(2)=2 @next_ident mkobj.c:528
+rng rn2(10)=5 @mksobj_init mkobj.c:1092
+rng rn2(11)=8 @mksobj_init mkobj.c:1096
+rng rn2(10)=5 @mksobj_init mkobj.c:1099
+rng rn2(10)=3 @blessorcurse mkobj.c:1879
+rng rn2(1)=0 @trquan u_init.c:1116
+rng rnd(2)=2 @next_ident mkobj.c:528
+rng rn2(10)=7 @mksobj_init mkobj.c:1092
+rng rn2(11)=2 @mksobj_init mkobj.c:1096
+rng rn2(10)=2 @mksobj_init mkobj.c:1099
+rng rn2(10)=1 @blessorcurse mkobj.c:1879
+rng rn2(1)=0 @trquan u_init.c:1116
+rng rnd(1000)=937 @mkobj_otyp_from_oclass mkobj.c:288
+rng rnd(2)=1 @next_ident mkobj.c:528
+rng rn2(4)=3 @blessorcurse mkobj.c:1879
+rng rn2(1)=0 @trquan u_init.c:1116
+rng rnd(2)=2 @next_ident mkobj.c:528
+rng rn2(4)=0 @blessorcurse mkobj.c:1879
+rng rn2(2)=0 @blessorcurse mkobj.c:1880
+rng rnd(2)=1 @next_ident mkobj.c:528
+rng rn2(4)=2 @blessorcurse mkobj.c:1879
+rng rnd(2)=2 @next_ident mkobj.c:528
+rng rn2(4)=1 @blessorcurse mkobj.c:1879
+rng rn2(1)=0 @trquan u_init.c:1116
+rng rnd(2)=2 @next_ident mkobj.c:528
+rng rn2(6)=0 @mksobj_init mkobj.c:978
+rng rnd(2)=1 @next_ident mkobj.c:528
+rng rn2(6)=1 @mksobj_init mkobj.c:978
+rng rnd(2)=1 @next_ident mkobj.c:528
+rng rn2(6)=2 @mksobj_init mkobj.c:978
+rng rn2(1)=0 @trquan u_init.c:1116
+rng rnd(2)=2 @next_ident mkobj.c:528
+rng rn2(6)=3 @mksobj_init mkobj.c:978
+rng rnd(2)=2 @next_ident mkobj.c:528
+rng rn2(6)=3 @mksobj_init mkobj.c:978
+rng rnd(2)=2 @next_ident mkobj.c:528
+rng rn2(6)=0 @mksobj_init mkobj.c:978
+rng rnd(2)=1 @next_ident mkobj.c:528
+rng rn2(6)=0 @mksobj_init mkobj.c:978
+rng rnd(2)=2 @next_ident mkobj.c:528
+rng rn2(6)=4 @mksobj_init mkobj.c:978
+rng rn2(1)=0 @trquan u_init.c:1116
+rng rnd(2)=1 @next_ident mkobj.c:528
+rng rn2(6)=5 @mksobj_init mkobj.c:978
+rng rnd(2)=1 @next_ident mkobj.c:528
+rng rn2(6)=3 @mksobj_init mkobj.c:978
+rng rnd(2)=2 @next_ident mkobj.c:528
+rng rn2(6)=4 @mksobj_init mkobj.c:978
+rng rnd(2)=2 @next_ident mkobj.c:528
+rng rn2(6)=3 @mksobj_init mkobj.c:978
+rng rnd(2)=2 @next_ident mkobj.c:528
+rng rn2(6)=4 @mksobj_init mkobj.c:978
+rng rn2(1)=0 @trquan u_init.c:1116
+rng rnd(2)=2 @next_ident mkobj.c:528
+rng rn2(6)=2 @mksobj_init mkobj.c:978
+rng rnd(2)=2 @next_ident mkobj.c:528
+rng rn2(6)=4 @mksobj_init mkobj.c:978
+rng rnd(2)=2 @next_ident mkobj.c:528
+rng rn2(6)=2 @mksobj_init mkobj.c:978
 rng rn2(90)=54 @u_init_role u_init.c:699
-rng rn2(1)=0 @trquan u_init.c:1117
-rng rnd(2)=1 @next_ident mkobj.c:521
-rng rn2(17)=1 @blessorcurse mkobj.c:1846
+rng rn2(1)=0 @trquan u_init.c:1116
+rng rnd(2)=1 @next_ident mkobj.c:528
+rng rn2(17)=1 @blessorcurse mkobj.c:1879
 rng rn2(4)=2 @u_init_role u_init.c:700
 rng rn2(10)=0 @u_init_role u_init.c:702
-rng rn2(1)=0 @trquan u_init.c:1117
-rng rnd(2)=1 @next_ident mkobj.c:521
-rng rn2(500)=119 @mksobj_init mkobj.c:1001
-rng rn2(5)=0 @blessorcurse mkobj.c:1846
-rng rn2(2)=0 @blessorcurse mkobj.c:1847
-rng rn2(1)=0 @trquan u_init.c:1117
+rng rn2(1)=0 @trquan u_init.c:1116
+rng rnd(2)=1 @next_ident mkobj.c:528
+rng rn2(500)=119 @mksobj_init mkobj.c:1007
+rng rn2(5)=0 @blessorcurse mkobj.c:1879
+rng rn2(2)=0 @blessorcurse mkobj.c:1880
+rng rn2(1)=0 @trquan u_init.c:1116
 rng rn2(100)=27 @rnd_attr attrib.c:684
 rng rn2(100)=60 @rnd_attr attrib.c:684
 rng rn2(100)=9 @rnd_attr attrib.c:684

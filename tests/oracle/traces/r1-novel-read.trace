@@ -75,8 +75,8 @@ hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=23 luck=0 uluck=0 mo
 cmd key r
 ask What do you want to read? [a or ?*]
 cmd yn a
-rng rn2(41)=14 @noveltitle do_name.c:1633
-rng rn2(13)=5 @choose_passage files.c:3463
+rng rn2(41)=14 @noveltitle do_name.c:1642
+rng rn2(13)=5 @choose_passage files.c:3491
 win 'A good wizard, Rincewind,' said the Chair of Indefinite Studies.  'Not
 win particularly bright, but, frankly, I've never been quite happy with
 win intelligence.  An overrated talent, in my humble opinion.'
@@ -100,14 +100,14 @@ rng rnd(8)=7 @newhp attrib.c:1101
 rng rnd(2)=2 @newhp attrib.c:1103
 rng rn2(6)=0 @newpw exper.c:64
 msg Welcome to experience level 2.
-rng rn2(70)=63 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(73)=27 @moveloop_core allmain.c:360
+rng rn2(70)=63 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(73)=27 @moveloop_core allmain.c:376
 hero hp=909 hpmax=909 ulevel=2 moves=2 uexp=20 uen=501 uenmax=501 uhppeak=909 track={"cnt":1,"pnt":1,"sq":[[10,5]]}
 cmd key r
 ask What do you want to read? [a or ?*]
 cmd yn a
-rng rn2(41)=6 @noveltitle do_name.c:1633
-rng rn2(12)=2 @choose_passage files.c:3463
+rng rn2(41)=6 @noveltitle do_name.c:1642
+rng rn2(12)=2 @choose_passage files.c:3491
 win 'And they're /heroes/,' said Mr Betteridge of the Guild of Historians.
 win
 win 'And that means, exactly?' said the Patrician, sighing.
@@ -123,18 +123,18 @@ win Lord Vetinari sighed again.  He did not like to live in a world of
 win heroes.  You had civilisation, such as it was, and you had heroes.
 win
 win   [The Last Hero, written by Terry Pratchett, illustrated by Paul Kidby]
-rng rn2(70)=63 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(73)=67 @moveloop_core allmain.c:360
+rng rn2(70)=63 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(73)=67 @moveloop_core allmain.c:376
 hero moves=3 track={"cnt":2,"pnt":2,"sq":[[10,5],[10,5]]}
 cmd key r
 ask What do you want to read? [a or ?*]
 cmd yn a
-rng rn2(41)=3 @noveltitle do_name.c:1633
-rng rn2(11)=2 @choose_passage files.c:3463
+rng rn2(41)=3 @noveltitle do_name.c:1642
+rng rn2(11)=2 @choose_passage files.c:3491
 win On the /Kite/, the situation was being 'workshopped.'  This is the means by
 win which people who don't know anything get together to pool their ignorance.
 win
 win   [The Last Hero, written by Terry Pratchett, illustrated by Paul Kidby]
-rng rn2(70)=67 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(73)=67 @moveloop_core allmain.c:360
+rng rn2(70)=67 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(73)=67 @moveloop_core allmain.c:376
 hero moves=4 track={"cnt":3,"pnt":3,"sq":[[10,5],[10,5],[10,5]]}

@@ -75,34 +75,34 @@ sq 11 5 typ=25 flags=0 lit=1 trap={"ttyp":1,"seen":0,"once":0,"madeby_u":0,"dnum
 hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=25 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=57 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=0 ux0=12 uy0=3 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=500 uenmax=500 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 multi=0 mon_moving=0 int=9 wis=7 dex=13 con=18 cha=7 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[2,0,0,352321536],[23,0,0,100]] track={"cnt":0,"pnt":0,"sq":[]} pack=[]
 cmd key l
 msg An arrow shoots out at you!
-rng rnd(2)=2 @next_ident mkobj.c:521
-rng rn2(6)=1 @mksobj_init mkobj.c:877
-rng rn2(11)=1 @mksobj_init mkobj.c:878
-rng rn2(10)=4 @mksobj_init mkobj.c:881
-rng rn2(10)=7 @blessorcurse mkobj.c:1846
-rng rn2(100)=71 @mksobj_init mkobj.c:886
+rng rnd(2)=2 @next_ident mkobj.c:528
+rng rn2(6)=1 @mksobj_init mkobj.c:884
+rng rn2(11)=1 @mksobj_init mkobj.c:885
+rng rn2(10)=4 @mksobj_init mkobj.c:888
+rng rn2(10)=7 @blessorcurse mkobj.c:1879
+rng rn2(100)=71 @mksobj_init mkobj.c:893
 rng rnd(6)=4 @dmgval weapon.c:265
 rng rnd(20)=15 @thitu mthrowu.c:106
 msg You are hit by an arrow.
 rng rn2(2)=1 @exercise attrib.c:509
-rng rn2(70)=53 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=63 @regen_hp allmain.c:662
-rng rn2(79)=70 @moveloop_core allmain.c:360
+rng rn2(70)=53 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=63 @regen_hp allmain.c:684
+rng rn2(79)=70 @moveloop_core allmain.c:376
 sq 11 5 trap={"ttyp":1,"seen":1,"once":1,"madeby_u":0,"dnum":-1,"dlevel":-1,"launch":[-1,-1]}
 hero x=11 hp=896 moves=2 ident=59 ux0=10 uy0=5 props=[[2,0,0,352321536],[23,0,0,99]] track={"cnt":1,"pnt":1,"sq":[[11,5]]}
 cmd key s
-rng rn2(70)=4 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=34 @regen_hp allmain.c:662
-rng rn2(79)=43 @moveloop_core allmain.c:360
+rng rn2(70)=4 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=34 @regen_hp allmain.c:684
+rng rn2(79)=43 @moveloop_core allmain.c:376
 hero moves=3 props=[[2,0,0,352321536],[23,0,0,98]] track={"cnt":2,"pnt":2,"sq":[[11,5],[11,5]]}
 cmd key h
-rng rn2(70)=2 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=93 @regen_hp allmain.c:662
-rng rn2(79)=9 @moveloop_core allmain.c:360
+rng rn2(70)=2 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=93 @regen_hp allmain.c:684
+rng rn2(79)=9 @moveloop_core allmain.c:376
 hero x=10 moves=4 ux0=11 props=[[2,0,0,352321536],[23,0,0,97]] track={"cnt":3,"pnt":3,"sq":[[11,5],[11,5],[10,5]]}
 cmd key s
-rng rn2(70)=20 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=18 @regen_hp allmain.c:662
+rng rn2(70)=20 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=18 @regen_hp allmain.c:684
 rng rn2(2)=1 @exercise attrib.c:509
-rng rn2(79)=71 @moveloop_core allmain.c:360
+rng rn2(79)=71 @moveloop_core allmain.c:376
 hero hp=897 moves=5 props=[[2,0,0,352321536],[23,0,0,96]] track={"cnt":4,"pnt":4,"sq":[[11,5],[11,5],[10,5],[10,5]]}

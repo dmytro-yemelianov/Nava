@@ -76,17 +76,17 @@ cmd key w
 ask What do you want to wield? [- a or ?*]
 cmd yn a
 msg a - a +0 bullwhip (weapon in left hand).
-rng rn2(70)=48 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(82)=56 @moveloop_core allmain.c:360
+rng rn2(70)=48 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=56 @moveloop_core allmain.c:376
 hero moves=2 track={"cnt":1,"pnt":1,"sq":[[10,5]]} hero_seq=17 pack=[{"o_id":55,"otyp":82,"quan":1,"spe":0,"corpsenm":-1,"owt":20,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":256,"invlet":97}]
 cmd key a
 ask What do you want to use or apply? [a or ?*]
 cmd yn a
 ask In what direction?
 cmd yn .
-rng rnd(2)=1 @use_whip apply.c:3057
+rng rnd(2)=1 @use_whip apply.c:3074
 msg You hit your foot with your bullwhip.
-rng rn2(70)=65 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=30 @regen_hp allmain.c:662
-rng rn2(82)=18 @moveloop_core allmain.c:360
+rng rn2(70)=65 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=30 @regen_hp allmain.c:684
+rng rn2(82)=18 @moveloop_core allmain.c:376
 hero hp=898 moves=3 track={"cnt":2,"pnt":2,"sq":[[10,5],[10,5]]} hero_seq=25

@@ -78,19 +78,19 @@ cmd yn a
 msg As you read the scroll, it disappears.
 msg Being so trippy, you screw up...
 rng rn2(19)=14 @exercise attrib.c:509
-word hcolor "tuneless" @ seffect_confuse_monster(read.c:1416)
+word hcolor "tuneless" @ seffect_confuse_monster(read.c:1420)
 msg Your hands begin to glow tuneless.
-rng rnd(100)=76 @seffect_confuse_monster read.c:1417
-rng rn2(70)=31 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(85)=14 @moveloop_core allmain.c:360
+rng rnd(100)=76 @seffect_confuse_monster read.c:1421
+rng rn2(70)=31 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(85)=14 @moveloop_core allmain.c:376
 hero moves=2 props=[[2,0,0,352321536],[14,0,0,175],[23,0,0,99]] track={"cnt":1,"pnt":1,"sq":[[10,5]]} pack=[]
 cmd key m
 cmd key .
-rng rn2(70)=17 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(85)=45 @moveloop_core allmain.c:360
+rng rn2(70)=17 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(85)=45 @moveloop_core allmain.c:376
 hero moves=3 props=[[2,0,0,352321536],[14,0,0,174],[23,0,0,98]] track={"cnt":2,"pnt":2,"sq":[[10,5],[10,5]]}
 cmd key m
 cmd key .
-rng rn2(70)=13 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(85)=61 @moveloop_core allmain.c:360
+rng rn2(70)=13 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(85)=61 @moveloop_core allmain.c:376
 hero moves=4 props=[[2,0,0,352321536],[14,0,0,173],[23,0,0,97]] track={"cnt":3,"pnt":3,"sq":[[10,5],[10,5],[10,5]]}

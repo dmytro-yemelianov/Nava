@@ -77,38 +77,38 @@ cmd key #
 cmd ext untrap
 ask In what direction?
 cmd yn l
-word trapname "electrified web" @ untrap(trap.c:5902)
-rng rn2(4)=2 @untrap_prob trap.c:5339
-rng rnl(5)=0 @try_disarm trap.c:5484
-word trapname "roach motel (tm)" @ try_disarm(trap.c:5524)
+word trapname "electrified web" @ untrap(trap.c:5920)
+rng rn2(4)=2 @untrap_prob trap.c:5357
+rng rnl(5)=0 @try_disarm trap.c:5502
+word trapname "roach motel (tm)" @ try_disarm(trap.c:5542)
 msg That roach motel (tm) is difficult to disarm.
-rng rn2(70)=61 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(73)=7 @moveloop_core allmain.c:360
+rng rn2(70)=61 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(73)=7 @moveloop_core allmain.c:376
 hero moves=2 props=[[2,0,0,352321536],[23,0,0,99]] track={"cnt":1,"pnt":1,"sq":[[10,5]]}
 cmd key #
 cmd ext untrap
 ask In what direction?
 cmd yn l
-word trapname "magic trap" @ untrap(trap.c:5902)
-rng rn2(4)=2 @untrap_prob trap.c:5339
-rng rnl(5)=2 @try_disarm trap.c:5484
+word trapname "magic trap" @ untrap(trap.c:5920)
+rng rn2(4)=2 @untrap_prob trap.c:5357
+rng rnl(5)=2 @try_disarm trap.c:5502
 msg Whoops...
-rng rnd(16)=5 @trapeffect_landmine trap.c:2536
+rng rnd(16)=5 @trapeffect_landmine trap.c:2548
 msg KAABLAMM!!!  You triggered a land mine!
-rng rn2(35)=29 @trapeffect_landmine trap.c:2584
-rng rn2(35)=23 @trapeffect_landmine trap.c:2585
+rng rn2(35)=29 @trapeffect_landmine trap.c:2599
+rng rn2(35)=23 @trapeffect_landmine trap.c:2600
 rng rn2(2)=1 @exercise attrib.c:509
-rng rn2(5)=4 @dotrap trap.c:3041
+rng rn2(5)=4 @dotrap trap.c:3058
 msg You fall into a pit!
-rng rn2(6)=1 @trapeffect_pit trap.c:1923
-rng rnd(6)=6 @trapeffect_pit trap.c:1953
+rng rn2(6)=1 @trapeffect_pit trap.c:1925
+rng rnd(6)=6 @trapeffect_pit trap.c:1956
 rng rn2(2)=0 @exercise attrib.c:509
 rng rn2(2)=0 @exercise attrib.c:509
 rng rn2(2)=1 @exercise attrib.c:509
-rng rn2(70)=62 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=88 @regen_hp allmain.c:662
-rng rn2(70)=5 @moveloop_core allmain.c:360
-rng rn2(31)=14 @moveloop_core allmain.c:415
+rng rn2(70)=62 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=88 @regen_hp allmain.c:684
+rng rn2(70)=5 @moveloop_core allmain.c:376
+rng rn2(31)=14 @moveloop_core allmain.c:431
 sq 11 5 trap={"ttyp":11,"seen":1,"once":0,"madeby_u":0,"dnum":-1,"dlevel":-1,"launch":[-1,-1],"conjoined":0}
 hero x=11 hp=889 moves=3 utrap=3 utraptype=2 ux0=10 props=[[2,0,0,352321536],[23,0,0,98],[26,393216,0,69]] track={"cnt":2,"pnt":2,"sq":[[10,5],[11,5]]}
 cmd key #

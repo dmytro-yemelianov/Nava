@@ -3,12 +3,12 @@
 # race: human
 # gender: female
 # align: neutral
-# St: 18/01
-# Dx: 11
+# St: 13
+# Dx: 13
 # Co: 18
-# In: 9
-# Wi: 8
-# Ch: 10
+# In: 12
+# Wi: 10
+# Ch: 9
 # hp: 16
 # hpmax: 16
 # pw: 2
@@ -22,12 +22,15 @@
 # encumbrance: Unencumbered
 # setup: quaff-gain-level-cursed-dl2.lua
 # debug_flags: mongen=off hunger=off
-# end-St: 18/01
-# end-Dx: 11
+# seed: 3731147348
+# now: 1797163200
+# script-hash: 5a3c51b73e3aedf8
+# end-St: 13
+# end-Dx: 13
 # end-Co: 18
-# end-In: 9
-# end-Wi: 8
-# end-Ch: 10
+# end-In: 12
+# end-Wi: 10
+# end-Ch: 9
 # end-hp: 16
 # end-hpmax: 16
 # end-pw: 2
@@ -40,10 +43,11 @@
 # end-luck: 0
 # end-encumbrance: Unencumbered
 cmd key q
-ask What do you want to drink? [e or ?*]
-cmd yn e
+ask What do you want to drink? [f or ?*]
+cmd yn f
+rng rn2(13)=11 @dodrink potion.c:610
 msg You rise up, through the ceiling!
 rng rn2(1)=0 @place_lregion mkmaze.c:396
 rng rn2(1)=0 @place_lregion mkmaze.c:397
-rng rn2(70)=35 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(73)=57 @moveloop_core allmain.c:360
+rng rn2(70)=33 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=18 @moveloop_core allmain.c:376

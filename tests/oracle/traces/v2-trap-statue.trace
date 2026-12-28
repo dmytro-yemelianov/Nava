@@ -104,14 +104,14 @@ rng rn2(5)=4 @collect_coords teleport.c:700
 rng rn2(4)=2 @collect_coords teleport.c:700
 rng rn2(3)=2 @collect_coords teleport.c:700
 rng rn2(2)=0 @collect_coords teleport.c:700
-rng rnd(2)=1 @next_ident mkobj.c:521
+rng rnd(2)=1 @next_ident mkobj.c:528
 rng d(3,8)=11 @newmonhp makemon.c:1042
 rng rn2(2)=0 @makemon makemon.c:1279
 msg The statue comes to life!
-rng rn2(100)=43 @obj_resists zap.c:1470
+rng rn2(100)=43 @obj_resists zap.c:1492
 rng rn2(12)=11 @mcalcmove mon.c:1164
-rng rn2(70)=28 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(82)=53 @moveloop_core allmain.c:360
+rng rn2(70)=28 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=53 @moveloop_core allmain.c:376
 sq 11 5 trap={} pile=[]
 mon 45 mnum=9 species=9 cham=-1 x=10 y=5 mux=11 muy=5 mhp=11 mhpmax=11 m_lev=3 movement=0 mtame=0 mpeaceful=0 malign=0 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] meverseen=1
 mongone 43
@@ -124,12 +124,12 @@ rng rn2(19)=18 @exercise attrib.c:509
 rng rnd(20)=10 @hitum uhitm.c:780
 rng rn2(19)=15 @exercise attrib.c:509
 rng rnd(2)=1 @hmon_hitmon_barehands uhitm.c:847
-rng rnd(100)=38 @hmon_hitmon_stagger uhitm.c:1576
-word rndmonnam "water nymph" code=- @ x_monnam(do_name.c:952)
+rng rnd(100)=38 @hmon_hitmon_stagger uhitm.c:1585
+word rndmonnam "water nymph" code=- @ x_monnam(do_name.c:961)
 msg You hit the water nymph.
 rng rn2(25)=7 @known_hitum uhitm.c:625
 msg You turn to stone...
-rng rn2(1)=0 @can_make_bones bones.c:377
+rng rn2(1)=0 @can_make_bones bones.c:381
 ask Do you want to see your attributes?
 cmd yn n
 ask Do you want to see your conduct?

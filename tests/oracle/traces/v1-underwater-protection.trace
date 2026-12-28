@@ -76,19 +76,19 @@ cmd key P
 ask What do you want to put on? [a or ?*]
 cmd yn a
 msg a - a circular amulet (being worn).
-rng rn2(70)=8 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(85)=70 @moveloop_core allmain.c:360
+rng rn2(70)=8 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(85)=70 @moveloop_core allmain.c:376
 hero moves=2 props=[[2,0,0,352321536],[23,0,0,99],[52,65536,0,0]] track={"cnt":1,"pnt":1,"sq":[[10,5]]} spells=[[403,1,99]] pack=[{"o_id":54,"otyp":209,"quan":1,"spe":0,"corpsenm":-1,"owt":20,"known":1,"dknown":1,"age":1,"owornmask":65536,"invlet":97}]
 cmd key m
 cmd key l
 word hliquid "oil" @ waterbody_name(pager.c:585)
 msg You fall into the deep oil.
 msg You sink like the Titanic.
-rng rn2(20)=19 @water_damage trap.c:4774
+rng rn2(20)=19 @water_damage trap.c:4792
 msg But you aren't drowning.
 msg Your keel hits the bottom.
-rng rn2(70)=24 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(85)=32 @moveloop_core allmain.c:360
+rng rn2(70)=24 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(85)=32 @moveloop_core allmain.c:376
 hero x=11 moves=3 ux0=10 uy0=5 uinwater=1 props=[[2,0,0,352321536],[23,0,0,98],[52,65536,0,0]] track={"cnt":2,"pnt":2,"sq":[[10,5],[11,5]]} spells=[[403,1,98]]
 cmd key Z
 menu     Name                 Level Category     Fail Retention
@@ -96,17 +96,17 @@ menu protection             1   clerical      30%    1%-25%
 ask Choose which spell to cast
 cmd pick a
 msg You strain to recall the spell.
-rng rnd(100)=68 @spelleffects_check spell.c:1372
+rng rnd(100)=68 @spelleffects_check spell.c:1386
 rng rn2(19)=17 @exercise attrib.c:509
-rng rnd(2)=2 @next_ident mkobj.c:521
-word hcolor "round" @ cast_protection(spell.c:1145)
-word hliquid "oobleck" @ cast_protection(spell.c:1159)
+rng rnd(2)=2 @next_ident mkobj.c:528
+word hcolor "round" @ cast_protection(spell.c:1159)
+word hliquid "oobleck" @ cast_protection(spell.c:1173)
 msg The oobleck around you begins to shimmer with a round haze.
-rng rn2(70)=4 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(85)=73 @moveloop_core allmain.c:360
+rng rn2(70)=4 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(85)=73 @moveloop_core allmain.c:376
 hero moves=4 ident=58 ac=5 uhunger=890 uen=495 props=[[2,0,0,352321536],[23,0,0,97],[52,65536,0,0]] track={"cnt":3,"pnt":3,"sq":[[10,5],[11,5],[11,5]]} spells=[[403,1,97]] uspellprot=5 usptime=9 uspmtime=10
 cmd key s
-rng rn2(70)=18 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=18 @maybe_generate_rnd_mon allmain.c:175
 rng rn2(2)=0 @exercise attrib.c:509
-rng rn2(85)=17 @moveloop_core allmain.c:360
+rng rn2(85)=17 @moveloop_core allmain.c:376
 hero moves=5 props=[[2,0,0,352321536],[23,0,0,96],[52,65536,0,0]] track={"cnt":4,"pnt":4,"sq":[[10,5],[11,5],[11,5],[11,5]]} spells=[[403,1,96]] usptime=8

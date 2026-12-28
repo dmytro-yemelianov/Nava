@@ -3,12 +3,12 @@
 # race: human
 # gender: female
 # align: neutral
-# St: 18/01
+# St: 18
 # Dx: 11
-# Co: 18
-# In: 9
-# Wi: 11
-# Ch: 7
+# Co: 16
+# In: 11
+# Wi: 7
+# Ch: 12
 # hp: 16
 # hpmax: 16
 # pw: 2
@@ -22,12 +22,15 @@
 # encumbrance: Unencumbered
 # setup: quaff-gain-ability-blessed.lua
 # debug_flags: mongen=off hunger=off
-# end-St: 18/02
+# seed: 378653477
+# now: 1797163200
+# script-hash: 6bfcbb881cbeb33d
+# end-St: 18/01
 # end-Dx: 12
-# end-Co: 18
-# end-In: 10
-# end-Wi: 12
-# end-Ch: 8
+# end-Co: 17
+# end-In: 12
+# end-Wi: 8
+# end-Ch: 13
 # end-hp: 16
 # end-hpmax: 16
 # end-pw: 2
@@ -40,14 +43,13 @@
 # end-luck: 0
 # end-encumbrance: Unencumbered
 cmd key q
-ask What do you want to drink? [e or ?*]
-cmd yn e
-rng rn2(13)=9 @dodrink potion.c:603
+ask What do you want to drink? [f or ?*]
+cmd yn f
 msg You feel strong!
 msg You feel smart!
 msg You feel wise!
 msg You feel agile!
-msg You're already as tough as you can get.
+msg You feel tough!
 msg You feel charismatic!
-rng rn2(70)=39 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=6 @moveloop_core allmain.c:360
+rng rn2(70)=47 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=16 @moveloop_core allmain.c:376

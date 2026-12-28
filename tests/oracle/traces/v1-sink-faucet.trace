@@ -76,22 +76,22 @@ cmd key q
 ask Drink from the sink?
 cmd yn y
 rng rn2(20)=4 @drinksink fountain.c:604
-rng rnd(1000)=642 @mkobj mkobj.c:289
-rng rnd(2)=2 @next_ident mkobj.c:521
-rng rn2(4)=1 @blessorcurse mkobj.c:1846
+rng rnd(1000)=642 @mkobj_otyp_from_oclass mkobj.c:288
+rng rnd(2)=2 @next_ident mkobj.c:528
+rng rn2(4)=1 @blessorcurse mkobj.c:1879
 word hcolor "sangria" @ drinksink(fountain.c:643)
 msg Some sangria liquid flows from the faucet.
 msg You have a normal feeling for a moment, then it passes.
-rng rn2(70)=32 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(70)=41 @moveloop_core allmain.c:360
+rng rn2(70)=32 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(70)=41 @moveloop_core allmain.c:376
 hero moves=2 ident=37 props=[[2,0,0,352321536],[23,0,0,99]] track={"cnt":1,"pnt":1,"sq":[[10,5]]}
 cmd key m
 cmd key .
-rng rn2(70)=38 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(70)=62 @moveloop_core allmain.c:360
+rng rn2(70)=38 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(70)=62 @moveloop_core allmain.c:376
 hero moves=3 props=[[2,0,0,352321536],[23,0,0,98]] track={"cnt":2,"pnt":2,"sq":[[10,5],[10,5]]}
 cmd key m
 cmd key .
-rng rn2(70)=3 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(70)=34 @moveloop_core allmain.c:360
+rng rn2(70)=3 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(70)=34 @moveloop_core allmain.c:376
 hero moves=4 props=[[2,0,0,352321536],[23,0,0,97]] track={"cnt":3,"pnt":3,"sq":[[10,5],[10,5],[10,5]]}

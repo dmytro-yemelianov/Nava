@@ -353,7 +353,7 @@ rng rn2(5)=4 @collect_coords teleport.c:700
 rng rn2(4)=3 @collect_coords teleport.c:700
 rng rn2(3)=2 @collect_coords teleport.c:700
 rng rn2(2)=1 @collect_coords teleport.c:700
-rng rnd(2)=1 @next_ident mkobj.c:521
+rng rnd(2)=1 @next_ident mkobj.c:528
 rng d(2,8)=13 @newmonhp makemon.c:1042
 rng rn2(2)=1 @makemon makemon.c:1279
 step u_init_inventory_attrs ident=45
@@ -396,7 +396,7 @@ win  You have been illiterate.
 win  You have never genocided any monsters.
 win  You have never polymorphed an object.
 win  You have never changed form.
-win  You have used no wishes.
+win  You have attempted no wishes.
 cmd key \e
 cmd key /
 menu something on the map

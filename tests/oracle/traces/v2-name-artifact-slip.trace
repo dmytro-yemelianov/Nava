@@ -86,16 +86,16 @@ ask What do you want to name? [*]
 cmd yn a
 ask What do you want to name this long sword?
 cmd line Excalibur
-rng rn2(9)=0 @wipeout_text engrave.c:134
-rng rn2(4)=2 @wipeout_text engrave.c:135
-rng rn2(5)=4 @wipeout_text engrave.c:164
-rng rn2(9)=0 @wipeout_text engrave.c:134
-rng rn2(4)=1 @wipeout_text engrave.c:135
-word do_oname " xcalibur" @ docallcmd(do_name.c:569)
+rng rn2(9)=0 @wipeout_text engrave.c:135
+rng rn2(4)=2 @wipeout_text engrave.c:136
+rng rn2(5)=4 @wipeout_text engrave.c:165
+rng rn2(9)=0 @wipeout_text engrave.c:135
+rng rn2(4)=1 @wipeout_text engrave.c:136
+word do_oname " xcalibur" @ docallcmd(do_name.c:578)
 msg While engraving, your hand slips.
 msg You engrave: " xcalibur".
 hero pack=[{"o_id":58,"otyp":54,"quan":1,"spe":0,"corpsenm":-1,"owt":40,"age":1,"invlet":97,"oname":" xcalibur"}]
 cmd key s
-rng rn2(70)=27 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=8 @moveloop_core allmain.c:360
+rng rn2(70)=27 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=8 @moveloop_core allmain.c:376
 hero moves=2 props=[[2,0,0,352321536],[23,0,0,99]] track={"cnt":1,"pnt":1,"sq":[[10,5]]}

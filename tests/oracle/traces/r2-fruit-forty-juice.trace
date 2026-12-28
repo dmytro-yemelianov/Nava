@@ -76,8 +76,8 @@ cmd key q
 ask What do you want to drink? [a or ?*]
 cmd yn a
 msg This tastes like abcdefghijklmnopqrstuvwxyzabcde juice.
-rng rn2(70)=0 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=42 @moveloop_core allmain.c:360
+rng rn2(70)=0 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=42 @moveloop_core allmain.c:376
 hero moves=2 uhunger=920 track={"cnt":1,"pnt":1,"sq":[[10,5]]} pack=[]
 cmd key i
 msg Not carrying anything.

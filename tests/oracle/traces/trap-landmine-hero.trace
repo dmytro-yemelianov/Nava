@@ -24,6 +24,7 @@
 # debug_flags: mongen=off hunger=off
 # seed: 187053896
 # now: 1797163200
+# script-hash: e15dbf94e6ad38f4
 # end-St: 18/01
 # end-Dx: 13
 # end-Co: 17
@@ -65,6 +66,7 @@ level row 18 typ=20202P{77}20 flags=0O0800{68}0100{8}08 bits=000006{77}00 seenv=
 level row 19 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
 level row 20 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
 level doors n=0
+level dest updest=[10,5,10,5,-1,-1,-1,-1] dndest=[10,5,10,5,-1,-1,-1,-1]
 level stair 70,18 up=1 ladder=0 to=7,5 traversed=0
 level floor
 level regions n=0 list=[]
@@ -72,47 +74,47 @@ level timers n=0 list=[]
 sq 11 5 typ=25 flags=0 lit=1 trap={"ttyp":6,"seen":0,"once":0,"madeby_u":0,"dnum":-1,"dlevel":-1,"launch":[-1,-1]}
 hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=19 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=40 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=6 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=0 ux0=33 uy0=14 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=2 uenmax=2 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=1 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 multi=0 mon_moving=0 int=8 wis=9 dex=14 con=17 cha=8 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[2,0,0,352321536]] track={"cnt":0,"pnt":0,"sq":[]} pack=[{"o_id":34,"otyp":27,"quan":1,"spe":1,"corpsenm":-1,"owt":30,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":256,"invlet":97},{"o_id":36,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":1024,"invlet":98},{"o_id":37,"otyp":150,"quan":1,"spe":3,"corpsenm":-1,"owt":30,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":8,"invlet":99},{"o_id":38,"otyp":293,"quan":1,"spe":0,"corpsenm":-1,"owt":20,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":100}]
 cmd key l
-rng rnd(16)=11 @trapeffect_landmine trap.c:2533
+rng rnd(16)=11 @trapeffect_landmine trap.c:2548
 msg KAABLAMM!!!  You triggered a land mine!
-rng rn2(35)=1 @trapeffect_landmine trap.c:2581
-rng rn2(35)=26 @trapeffect_landmine trap.c:2582
+rng rn2(35)=1 @trapeffect_landmine trap.c:2599
+rng rn2(35)=26 @trapeffect_landmine trap.c:2600
 rng rn2(2)=0 @exercise attrib.c:509
-rng rn2(5)=0 @dotrap trap.c:3038
+rng rn2(5)=0 @dotrap trap.c:3058
 msg You escape a pit.
-rng rn2(70)=27 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=12 @regen_hp allmain.c:662
-rng rn2(79)=48 @moveloop_core allmain.c:360
+rng rn2(70)=27 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=12 @regen_hp allmain.c:684
+rng rn2(79)=48 @moveloop_core allmain.c:376
 sq 11 5 trap={"ttyp":11,"seen":1,"once":0,"madeby_u":0,"dnum":-1,"dlevel":-1,"launch":[-1,-1],"conjoined":0}
 hero x=11 hp=890 moves=2 ux0=10 uy0=5 props=[[2,0,0,352321536],[26,393216,0,66]] track={"cnt":1,"pnt":1,"sq":[[11,5]]}
 cmd key h
-rng rn2(70)=33 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=25 @regen_hp allmain.c:662
-rng rn2(79)=75 @moveloop_core allmain.c:360
+rng rn2(70)=33 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=25 @regen_hp allmain.c:684
+rng rn2(79)=75 @moveloop_core allmain.c:376
 hero x=10 moves=3 ux0=11 props=[[2,0,0,352321536],[26,393216,0,65]] track={"cnt":2,"pnt":2,"sq":[[11,5],[10,5]]}
 cmd key h
-rng rn2(70)=15 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=21 @regen_hp allmain.c:662
-rng rn2(79)=28 @moveloop_core allmain.c:360
+rng rn2(70)=15 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=21 @regen_hp allmain.c:684
+rng rn2(79)=28 @moveloop_core allmain.c:376
 hero x=9 moves=4 ux0=10 props=[[2,0,0,352321536],[26,393216,0,64]] track={"cnt":3,"pnt":3,"sq":[[11,5],[10,5],[9,5]]}
 cmd key h
-rng rn2(70)=29 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=44 @regen_hp allmain.c:662
+rng rn2(70)=29 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=44 @regen_hp allmain.c:684
 rng rn2(2)=0 @exercise attrib.c:509
-rng rn2(79)=39 @moveloop_core allmain.c:360
+rng rn2(79)=39 @moveloop_core allmain.c:376
 hero x=8 moves=5 ux0=9 props=[[2,0,0,352321536],[26,393216,0,63]] track={"cnt":4,"pnt":4,"sq":[[11,5],[10,5],[9,5],[8,5]]}
 cmd key h
-rng rn2(70)=43 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=84 @regen_hp allmain.c:662
-rng rn2(79)=32 @moveloop_core allmain.c:360
+rng rn2(70)=43 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=84 @regen_hp allmain.c:684
+rng rn2(79)=32 @moveloop_core allmain.c:376
 hero x=7 moves=6 ux0=8 props=[[2,0,0,352321536],[26,393216,0,62]] track={"cnt":5,"pnt":5,"sq":[[11,5],[10,5],[9,5],[8,5],[7,5]]}
 cmd key s
-rng rn2(70)=18 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=23 @regen_hp allmain.c:662
-rng rn2(79)=73 @moveloop_core allmain.c:360
+rng rn2(70)=18 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=23 @regen_hp allmain.c:684
+rng rn2(79)=73 @moveloop_core allmain.c:376
 hero moves=7 props=[[2,0,0,352321536],[26,393216,0,61]] track={"cnt":6,"pnt":6,"sq":[[11,5],[10,5],[9,5],[8,5],[7,5],[7,5]]}
 cmd key s
-rng rn2(70)=69 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=68 @regen_hp allmain.c:662
-rng rn2(79)=0 @moveloop_core allmain.c:360
-rng rnd(3)=3 @moveloop_core allmain.c:361
+rng rn2(70)=69 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=68 @regen_hp allmain.c:684
+rng rn2(79)=0 @moveloop_core allmain.c:376
+rng rnd(3)=3 @moveloop_core allmain.c:377
 hero moves=8 props=[[2,0,0,352321536],[26,393216,0,60]] track={"cnt":7,"pnt":7,"sq":[[11,5],[10,5],[9,5],[8,5],[7,5],[7,5],[7,5]]}

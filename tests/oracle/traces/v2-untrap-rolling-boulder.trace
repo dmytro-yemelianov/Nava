@@ -78,24 +78,24 @@ cmd key #
 cmd ext untrap
 ask In what direction?
 cmd yn l
-word trapname "rat trap" @ untrap(trap.c:5902)
+word trapname "rat trap" @ untrap(trap.c:5920)
 msg You cannot disable that trap.
 cmd key #
 cmd ext untrap
 ask In what direction?
 cmd yn l
-rng rn2(3)=0 @trapname trap.c:7156
-word trapname "stripling trap" @ untrap(trap.c:5902)
+rng rn2(3)=0 @trapname trap.c:7186
+word trapname "stripling trap" @ untrap(trap.c:5920)
 msg You cannot disable that trap.
 cmd key #
 cmd ext untrap
 ask In what direction?
 cmd yn l
-word trapname "slime pit" @ untrap(trap.c:5902)
+word trapname "slime pit" @ untrap(trap.c:5920)
 msg You cannot disable that trap.
 cmd key #
 cmd ext untrap
 ask In what direction?
 cmd yn l
-word trapname "suntrap" @ untrap(trap.c:5902)
+word trapname "suntrap" @ untrap(trap.c:5920)
 msg You cannot disable that trap.

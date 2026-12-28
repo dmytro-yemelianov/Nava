@@ -77,82 +77,82 @@ vitals 158 born=1 died=0 flags=0
 cmd key ^D
 ask In what direction?
 cmd yn l
-rng rn2(5)=4 @kick_nondoor dokick.c:1201
+rng rn2(5)=4 @kick_nondoor dokick.c:1204
 msg Klunk!  The pipes vibrate noisily.
 rng rn2(19)=11 @exercise attrib.c:509
-rng rn2(70)=12 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(82)=52 @moveloop_core allmain.c:360
+rng rn2(70)=12 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=52 @moveloop_core allmain.c:376
 hero moves=2 props=[[2,0,0,352321536],[23,0,0,99]] track={"cnt":1,"pnt":1,"sq":[[10,5]]}
 cmd key ^D
 ask In what direction?
 cmd yn l
-rng rn2(5)=0 @kick_nondoor dokick.c:1201
-rng rn2(3)=0 @kick_nondoor dokick.c:1209
-word hcolor "guernsey-spotted" @ kick_nondoor(dokick.c:1217)
+rng rn2(5)=0 @kick_nondoor dokick.c:1204
+rng rn2(3)=0 @kick_nondoor dokick.c:1212
+word hcolor "guernsey-spotted" @ kick_nondoor(dokick.c:1220)
 msg A guernsey-spotted ooze gushes up from the drain!
 rng rn2(19)=15 @exercise attrib.c:509
-rng rn2(70)=3 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(82)=24 @moveloop_core allmain.c:360
+rng rn2(70)=3 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=24 @moveloop_core allmain.c:376
 sq 11 5 flags=1
 hero moves=3 props=[[2,0,0,352321536],[23,0,0,98]] track={"cnt":2,"pnt":2,"sq":[[10,5],[10,5]]}
 cmd key ^D
 ask In what direction?
 cmd yn l
-rng rn2(5)=1 @kick_nondoor dokick.c:1201
+rng rn2(5)=1 @kick_nondoor dokick.c:1204
 msg Klunk!  The pipes vibrate noisily.
 rng rn2(19)=5 @exercise attrib.c:509
-rng rn2(70)=3 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(82)=12 @moveloop_core allmain.c:360
+rng rn2(70)=3 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=12 @moveloop_core allmain.c:376
 hero moves=4 props=[[2,0,0,352321536],[23,0,0,97]] track={"cnt":3,"pnt":3,"sq":[[10,5],[10,5],[10,5]]}
 cmd key ^D
 ask In what direction?
 cmd yn l
-rng rn2(5)=4 @kick_nondoor dokick.c:1201
+rng rn2(5)=4 @kick_nondoor dokick.c:1204
 msg Klunk!  The pipes vibrate noisily.
 rng rn2(19)=18 @exercise attrib.c:509
-rng rn2(70)=28 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=28 @maybe_generate_rnd_mon allmain.c:175
 rng rn2(2)=1 @exercise attrib.c:509
-rng rn2(82)=32 @moveloop_core allmain.c:360
+rng rn2(82)=32 @moveloop_core allmain.c:376
 hero moves=5 props=[[2,0,0,352321536],[23,0,0,96]] track={"cnt":4,"pnt":4,"sq":[[10,5],[10,5],[10,5],[10,5]]}
 cmd key ^D
 ask In what direction?
 cmd yn l
-rng rn2(5)=4 @kick_nondoor dokick.c:1201
+rng rn2(5)=4 @kick_nondoor dokick.c:1204
 msg Klunk!  The pipes vibrate noisily.
 rng rn2(19)=10 @exercise attrib.c:509
-rng rn2(70)=24 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(82)=36 @moveloop_core allmain.c:360
+rng rn2(70)=24 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=36 @moveloop_core allmain.c:376
 hero moves=6 props=[[2,0,0,352321536],[23,0,0,95]] track={"cnt":5,"pnt":5,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5]]}
 cmd key ^D
 ask In what direction?
 cmd yn l
-rng rn2(5)=1 @kick_nondoor dokick.c:1201
+rng rn2(5)=1 @kick_nondoor dokick.c:1204
 msg Klunk!  The pipes vibrate noisily.
 rng rn2(19)=14 @exercise attrib.c:509
-rng rn2(70)=65 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(82)=76 @moveloop_core allmain.c:360
+rng rn2(70)=65 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=76 @moveloop_core allmain.c:376
 hero moves=7 props=[[2,0,0,352321536],[23,0,0,94]] track={"cnt":6,"pnt":6,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
 cmd key ^D
 ask In what direction?
 cmd yn l
-rng rn2(5)=3 @kick_nondoor dokick.c:1201
+rng rn2(5)=3 @kick_nondoor dokick.c:1204
 msg Klunk!  The pipes vibrate noisily.
 rng rn2(19)=17 @exercise attrib.c:509
-rng rn2(70)=54 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(82)=79 @moveloop_core allmain.c:360
+rng rn2(70)=54 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=79 @moveloop_core allmain.c:376
 hero moves=8 props=[[2,0,0,352321536],[23,0,0,93]] track={"cnt":7,"pnt":7,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
 cmd key ^D
 ask In what direction?
 cmd yn l
-rng rn2(5)=0 @kick_nondoor dokick.c:1201
-rng rn2(3)=1 @kick_nondoor dokick.c:1224
-rng rn2(3)=2 @kick_nondoor dokick.c:1235
+rng rn2(5)=0 @kick_nondoor dokick.c:1204
+rng rn2(3)=1 @kick_nondoor dokick.c:1227
+rng rn2(3)=2 @kick_nondoor dokick.c:1238
 msg Ouch!  That hurts!
 rng rn2(2)=0 @exercise attrib.c:509
 rng rn2(2)=1 @exercise attrib.c:509
 rng rn2(3)=2 @kick_ouch dokick.c:900
 rng rnd(3)=3 @kick_ouch dokick.c:902
-rng rn2(70)=9 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=88 @regen_hp allmain.c:662
-rng rn2(82)=34 @moveloop_core allmain.c:360
+rng rn2(70)=9 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=88 @regen_hp allmain.c:684
+rng rn2(82)=34 @moveloop_core allmain.c:376
 hero hp=897 moves=9 props=[[2,0,0,352321536],[23,0,0,92]] track={"cnt":8,"pnt":8,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}

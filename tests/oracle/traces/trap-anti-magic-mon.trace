@@ -24,6 +24,7 @@
 # debug_flags: mongen=on hunger=off
 # seed: 55963651
 # now: 1797163200
+# script-hash: ba6287ccca06f8b6
 # end-St: 18/01
 # end-Dx: 13
 # end-Co: 17
@@ -65,6 +66,7 @@ level row 18 typ=20{71}2P20{8} flags=0O{8}0800{63}080O{7} bits=000002{77}00 seen
 level row 19 typ=20{80} flags=0O{8}08{65}0O{7} bits=000002{77}00 seenv=00{80} roomno=00{80}
 level row 20 typ=20{80} flags=0O{80} bits=000002{77}00 seenv=00{80} roomno=00{80}
 level doors n=0
+level dest updest=[10,5,10,5,-1,-1,-1,-1] dndest=[10,5,10,5,-1,-1,-1,-1]
 level floor 98 96 94 93 87 86 81 79 73 72 71 70 64 60
 level regions n=0 list=[]
 level timers n=0 list=[]
@@ -87,100 +89,101 @@ hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=19 luck=0 uluck=0 mo
 vitals 167 born=1 died=0 flags=0
 cmd key m
 cmd key s
-rng rn2(12)=0 @mcalcmove mon.c:1164
-rng rn2(70)=23 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=16 @moveloop_core allmain.c:360
+rng rn2(12)=7 @mcalcmove mon.c:1164
+rng rn2(70)=22 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=76 @moveloop_core allmain.c:376
 mon 99 movement=12
 hero moves=2 track={"cnt":1,"pnt":1,"sq":[[10,5]]}
 cmd key m
 cmd key s
-rng rn2(5)=1 @distfleeck monmove.c:538
-rng rn2(2)=1 @choose_monster_spell mcastu.c:111
-rng rn2(5)=3 @distfleeck monmove.c:538
-rng rn2(12)=3 @mcalcmove mon.c:1164
-rng rn2(70)=30 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=20 @moveloop_core allmain.c:360
+rng rn2(5)=4 @distfleeck monmove.c:539
+rng rn2(2)=0 @choose_monster_spell mcastu.c:111
+rng rn2(5)=3 @distfleeck monmove.c:539
+rng rn2(12)=6 @mcalcmove mon.c:1164
+rng rn2(70)=66 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=24 @moveloop_core allmain.c:376
 mon 99 x=15 mux=10 muy=5 mtrack=[[16,5],[0,0],[0,0],[0,0]]
 hero moves=3 track={"cnt":2,"pnt":2,"sq":[[10,5],[10,5]]}
 cmd key m
 cmd key s
-rng rn2(5)=4 @distfleeck monmove.c:538
+rng rn2(5)=1 @distfleeck monmove.c:539
 rng rn2(2)=0 @choose_monster_spell mcastu.c:111
-rng rn2(8)=4 @m_move monmove.c:1963
-rng rn2(5)=2 @distfleeck monmove.c:538
-rng rn2(12)=4 @mcalcmove mon.c:1164
-rng rn2(70)=48 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=16 @moveloop_core allmain.c:360
-mon 99 x=14 mtrack=[[15,5],[16,5],[0,0],[0,0]]
+rng rn2(8)=4 @m_move monmove.c:1966
+rng rn2(5)=4 @distfleeck monmove.c:539
+rng rn2(12)=10 @mcalcmove mon.c:1164
+rng rn2(70)=54 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=44 @moveloop_core allmain.c:376
+mon 99 x=14 movement=0 mtrack=[[15,5],[16,5],[0,0],[0,0]]
 hero moves=4 track={"cnt":3,"pnt":3,"sq":[[10,5],[10,5],[10,5]]}
 cmd key m
 cmd key s
-rng rn2(5)=1 @distfleeck monmove.c:538
-rng rn2(2)=1 @choose_monster_spell mcastu.c:111
-rng rn2(8)=5 @m_move monmove.c:1963
-rng d(2,6)=8 @trapeffect_anti_magic trap.c:2409
-msg The gnomish wizard seems lethargic.
-rng rn2(5)=1 @distfleeck monmove.c:538
 rng rn2(12)=9 @mcalcmove mon.c:1164
-rng rn2(70)=28 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=71 @moveloop_core allmain.c:360
-sq 13 5 trap={"ttyp":21,"seen":1,"once":0,"madeby_u":0,"dnum":-1,"dlevel":-1,"launch":[-1,-1]}
-mon 99 x=13 mtrack=[[14,5],[15,5],[16,5],[0,0]] mspec_used=7 mtrapseen=1048576
+rng rn2(70)=43 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=47 @moveloop_core allmain.c:376
+mon 99 movement=12
 hero moves=5 track={"cnt":4,"pnt":4,"sq":[[10,5],[10,5],[10,5],[10,5]]}
 cmd key m
 cmd key s
-rng rn2(5)=0 @distfleeck monmove.c:538
-rng rn2(8)=2 @m_move monmove.c:1963
-rng rn2(5)=2 @distfleeck monmove.c:538
-rng rn2(12)=5 @mcalcmove mon.c:1164
-rng rn2(70)=7 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=60 @moveloop_core allmain.c:360
-mon 99 x=12 mtrack=[[13,5],[14,5],[15,5],[16,5]] mspec_used=6
+rng rn2(5)=0 @distfleeck monmove.c:539
+rng rn2(2)=1 @choose_monster_spell mcastu.c:111
+rng rn2(8)=5 @m_move monmove.c:1966
+rng d(2,6)=5 @trapeffect_anti_magic trap.c:2424
+msg The gnomish wizard seems lethargic.
+rng rn2(5)=0 @distfleeck monmove.c:539
+rng rn2(12)=2 @mcalcmove mon.c:1164
+rng rn2(70)=22 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=45 @moveloop_core allmain.c:376
+sq 13 5 trap={"ttyp":21,"seen":1,"once":0,"madeby_u":0,"dnum":-1,"dlevel":-1,"launch":[-1,-1]}
+mon 99 x=13 mtrack=[[14,5],[15,5],[16,5],[0,0]] mspec_used=4 mtrapseen=1048576
 hero moves=6 track={"cnt":5,"pnt":5,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5]]}
 cmd key m
 cmd key s
-rng rn2(5)=3 @distfleeck monmove.c:538
-rng rn2(5)=1 @distfleeck monmove.c:538
-rng rn2(12)=9 @mcalcmove mon.c:1164
-rng rn2(70)=35 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=53 @moveloop_core allmain.c:360
-mon 99 x=11 mtrack=[[12,5],[13,5],[14,5],[15,5]] mspec_used=5
+rng rn2(5)=2 @distfleeck monmove.c:539
+rng rn2(8)=5 @m_move monmove.c:1966
+rng rn2(5)=3 @distfleeck monmove.c:539
+rng rn2(12)=3 @mcalcmove mon.c:1164
+rng rn2(70)=37 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=78 @moveloop_core allmain.c:376
+mon 99 x=12 mtrack=[[13,5],[14,5],[15,5],[16,5]] mspec_used=3
 hero moves=7 track={"cnt":6,"pnt":6,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
 cmd key m
 cmd key s
-rng rn2(5)=2 @distfleeck monmove.c:538
-rng rn2(2)=0 @choose_monster_spell mcastu.c:111
-msg The gnomish wizard points at you, then curses.
-rng rn2(12)=8 @mcalcmove mon.c:1164
-rng rn2(70)=64 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=49 @moveloop_core allmain.c:360
-mon 99 mspec_used=4
+rng rn2(5)=3 @distfleeck monmove.c:539
+rng rn2(5)=2 @distfleeck monmove.c:539
+rng rn2(12)=6 @mcalcmove mon.c:1164
+rng rn2(70)=42 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=38 @moveloop_core allmain.c:376
+mon 99 x=11 mtrack=[[12,5],[13,5],[14,5],[15,5]] mspec_used=2
 hero moves=8 track={"cnt":7,"pnt":7,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
 cmd key m
 cmd key s
-rng rn2(5)=1 @distfleeck monmove.c:538
+rng rn2(5)=3 @distfleeck monmove.c:539
 rng rn2(2)=1 @choose_monster_spell mcastu.c:111
 msg The gnomish wizard points at you, then curses.
-rng rn2(12)=10 @mcalcmove mon.c:1164
-rng rn2(70)=62 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=9 @moveloop_core allmain.c:360
-mon 99 movement=0 mspec_used=3
+rng rn2(12)=5 @mcalcmove mon.c:1164
+rng rn2(70)=58 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=64 @moveloop_core allmain.c:376
+mon 99 mspec_used=1
 hero moves=9 track={"cnt":8,"pnt":8,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
 cmd key m
 cmd key s
-rng rn2(12)=6 @mcalcmove mon.c:1164
-rng rn2(70)=41 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(19)=7 @exercise attrib.c:509
-rng rn2(79)=58 @moveloop_core allmain.c:360
-mon 99 movement=12 mspec_used=2
+rng rn2(5)=4 @distfleeck monmove.c:539
+rng rn2(2)=0 @choose_monster_spell mcastu.c:111
+msg The gnomish wizard points at you, then curses.
+rng rn2(12)=3 @mcalcmove mon.c:1164
+rng rn2(70)=33 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(19)=1 @exercise attrib.c:509
+rng rn2(79)=38 @moveloop_core allmain.c:376
+mon 99 mspec_used=0
 hero moves=10 track={"cnt":9,"pnt":9,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
 cmd key m
 cmd key s
-rng rn2(5)=2 @distfleeck monmove.c:538
-rng rn2(2)=1 @choose_monster_spell mcastu.c:111
-msg The gnomish wizard points at you, then curses.
+rng rn2(5)=3 @distfleeck monmove.c:539
+rng rn2(2)=0 @choose_monster_spell mcastu.c:111
+rng rn2(20)=7 @castmu mcastu.c:208
+msg The air crackles around the gnomish wizard.
 rng rn2(12)=4 @mcalcmove mon.c:1164
-rng rn2(70)=47 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=76 @moveloop_core allmain.c:360
-mon 99 mspec_used=1
+rng rn2(70)=28 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=69 @moveloop_core allmain.c:376
+mon 99 mspec_used=7
 hero moves=11 track={"cnt":10,"pnt":10,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}

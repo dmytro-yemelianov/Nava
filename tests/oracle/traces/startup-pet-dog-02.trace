@@ -24,6 +24,7 @@
 # debug_flags: mongen=on hunger=on
 # seed: 4264623462
 # now: 1797163200
+# script-hash: efb922bac244a164
 # end-St: 18/02
 # end-Dx: 12
 # end-Co: 18
@@ -275,16 +276,20 @@ level row 17 typ=20{15}2O20{64} flags=0O{4}0800{73}080O bits=00{80} seenv=00{80}
 level row 18 typ=20{80} flags=0O{4}08{75}0O bits=00{80} seenv=00{80} roomno=00{80}
 level row 19 typ=20{80} flags=0O{80} bits=00{80} seenv=00{80} roomno=00{80}
 level row 20 typ=20{80} flags=0O{80} bits=00{80} seenv=00{80} roomno=00{80}
-level room 0 rtype=0 lx=9 hx=19 ly=13 hy=15 rlit=1 irregular=0 doorct=3 nsubrooms=0
-level room 1 rtype=0 lx=19 hx=31 ly=2 hy=4 rlit=1 irregular=0 doorct=2 nsubrooms=0
-level room 2 rtype=0 lx=33 hx=43 ly=13 hy=15 rlit=1 irregular=0 doorct=3 nsubrooms=0
-level room 3 rtype=0 lx=44 hx=52 ly=2 hy=4 rlit=1 irregular=0 doorct=4 nsubrooms=0
-level room 4 rtype=0 lx=59 hx=61 ly=4 hy=6 rlit=1 irregular=0 doorct=2 nsubrooms=0
-level room 5 rtype=0 lx=60 hx=64 ly=12 hy=15 rlit=1 irregular=0 doorct=3 nsubrooms=0
-level room 6 rtype=0 lx=74 hx=76 ly=6 hy=10 rlit=1 irregular=0 doorct=2 nsubrooms=0
-level room 7 rtype=4 lx=6 hx=7 ly=3 hy=4 rlit=1 irregular=0 doorct=0 nsubrooms=0
+level room 0 rtype=0 lx=9 hx=19 ly=13 hy=15 rlit=1 irregular=0 doorct=3 nsubrooms=0 fdoor=0 orig_rtype=0 resident=0
+level room 1 rtype=0 lx=19 hx=31 ly=2 hy=4 rlit=1 irregular=0 doorct=2 nsubrooms=0 fdoor=3 orig_rtype=0 resident=0
+level room 2 rtype=0 lx=33 hx=43 ly=13 hy=15 rlit=1 irregular=0 doorct=3 nsubrooms=0 fdoor=5 orig_rtype=0 resident=0
+level room 3 rtype=0 lx=44 hx=52 ly=2 hy=4 rlit=1 irregular=0 doorct=4 nsubrooms=0 fdoor=8 orig_rtype=0 resident=0
+level room 4 rtype=0 lx=59 hx=61 ly=4 hy=6 rlit=1 irregular=0 doorct=2 nsubrooms=0 fdoor=12 orig_rtype=0 resident=0
+level room 5 rtype=0 lx=60 hx=64 ly=12 hy=15 rlit=1 irregular=0 doorct=3 nsubrooms=0 fdoor=14 orig_rtype=0 resident=0
+level room 6 rtype=0 lx=74 hx=76 ly=6 hy=10 rlit=1 irregular=0 doorct=2 nsubrooms=0 fdoor=17 orig_rtype=0 resident=0
+level room 7 rtype=4 lx=6 hx=7 ly=3 hy=4 rlit=1 irregular=0 doorct=0 nsubrooms=0 fdoor=19 orig_rtype=4 resident=0
+level doors n=19 15,16 20,15 18,12 32,3 27,5 39,12 44,14 32,14 45,5 49,5 53,2 43,3 61,7 58,5 64,11 65,13 62,11 75,5 73,10
 level stair 46,4 up=1 ladder=0 to=7,5 traversed=1
 level stair 24,4 up=0 ladder=0 to=0,2 traversed=0
+level floor 63 62 61 59 56 51 49 45 43 39 37 36 26 25 22 20 18 13 9 7 6 5 4 3 2
+level regions n=0 list=[]
+level timers n=0 list=[]
 sq 13 2 typ=0 flags=0 lit=0 pile=[{"o_id":49,"otyp":438,"quan":9,"spe":0,"corpsenm":-1,"owt":1,"known":1,"age":1}]
 sq 45 2 typ=25 flags=0 lit=1 pile=[{"o_id":25,"otyp":296,"quan":1,"spe":-6,"corpsenm":158,"owt":10,"age":1}]
 sq 6 3 typ=25 flags=0 lit=1 pile=[{"o_id":5,"otyp":438,"quan":180,"spe":0,"corpsenm":-1,"owt":2,"known":1,"age":1}]
@@ -316,7 +321,7 @@ mon 23 mnum=322 species=322 cham=-1 x=46 y=3 mux=0 muy=0 mhp=2 mhpmax=2 m_lev=0 
 mon 19 mnum=12 species=12 cham=-1 x=43 y=15 mux=0 muy=0 mhp=3 mhpmax=3 m_lev=0 movement=0 mtame=0 mpeaceful=0 malign=0 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] mgenmklev=1
 mon 15 mnum=70 species=70 cham=-1 x=30 y=4 mux=0 muy=0 mhp=4 mhpmax=4 m_lev=0 movement=0 mtame=0 mpeaceful=0 malign=3 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] female=1 mgenmklev=1 misc_worn_check=4 minvent=[{"o_id":17,"otyp":90,"quan":1,"spe":0,"corpsenm":-1,"owt":30,"dknown":1,"age":1,"owornmask":4}]
 mon 11 mnum=158 species=158 cham=-1 x=12 y=15 mux=0 muy=0 mhp=4 mhpmax=4 m_lev=0 movement=0 mtame=0 mpeaceful=0 malign=0 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] mgenmklev=1
-hero x=46 y=4 dnum=0 dlevel=1 hp=16 hpmax=16 ulevel=1 str=3 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=0 ident=66 umovement=0 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=0 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=0 ux0=46 uy0=4 uz0=0,0 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=2 uenmax=2 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 props=[[2,0,0,352321536]] track={"cnt":0,"pnt":0,"sq":[]} pack=[]
+hero x=46 y=4 dnum=0 dlevel=1 hp=16 hpmax=16 ulevel=1 str=3 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=0 ident=66 umovement=0 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=0 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=0 ux0=46 uy0=4 uz0=0,0 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=2 uenmax=2 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 multi=0 mon_moving=0 int=0 wis=0 dex=0 con=0 cha=0 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[2,0,0,352321536]] track={"cnt":0,"pnt":0,"sq":[]} pack=[]
 vitals 12 born=1 died=0 flags=0
 vitals 70 born=1 died=0 flags=0
 vitals 116 born=1 died=0 flags=16
@@ -367,37 +372,37 @@ rng rn2(5)=1 @collect_coords teleport.c:700
 rng rn2(4)=2 @collect_coords teleport.c:700
 rng rn2(3)=2 @collect_coords teleport.c:700
 rng rn2(2)=1 @collect_coords teleport.c:700
-rng rnd(2)=2 @next_ident mkobj.c:521
+rng rnd(2)=2 @next_ident mkobj.c:528
 rng d(1,8)=5 @newmonhp makemon.c:1042
 rng rn2(2)=1 @makemon makemon.c:1279
-rng rn2(16)=13 @peace_minded makemon.c:2306
-rng rn2(2)=1 @peace_minded makemon.c:2307
+rng rn2(16)=13 @peace_minded makemon.c:2309
+rng rn2(2)=1 @peace_minded makemon.c:2310
 step u_init_inventory_attrs ident=68
 mon 66 mnum=16 species=16 cham=-1 x=47 y=3 mux=46 muy=4 mhp=5 mhpmax=5 m_lev=1 movement=0 mtame=10 mpeaceful=1 malign=-9 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] female=1 mcorpsenm=-1 edog={"droptime":0,"dropdist":10000,"apport":3,"whistletime":0,"hungrytime":1000,"ogoal":[-1,-1],"abuse":0,"revivals":0,"mhpmax_penalty":0,"killed_by_u":0}
 hero ident=68
 vitals 16 born=1 died=0 flags=0
-rng rn2(1)=0 @trquan u_init.c:1117
-rng rnd(2)=1 @next_ident mkobj.c:521
-rng rn2(11)=9 @mksobj_init mkobj.c:878
-rng rn2(10)=5 @mksobj_init mkobj.c:881
-rng rn2(10)=4 @blessorcurse mkobj.c:1846
-rng rn2(1)=0 @trquan u_init.c:1117
-rng rn2(1)=0 @trquan u_init.c:1117
-rng rnd(2)=1 @next_ident mkobj.c:521
-rng rn2(11)=9 @mksobj_init mkobj.c:878
-rng rn2(10)=3 @mksobj_init mkobj.c:881
-rng rn2(10)=8 @blessorcurse mkobj.c:1846
-rng rn2(1)=0 @trquan u_init.c:1117
-rng rn2(1)=0 @trquan u_init.c:1117
-rng rnd(2)=1 @next_ident mkobj.c:521
-rng rn2(10)=4 @mksobj_init mkobj.c:1086
-rng rn2(11)=4 @mksobj_init mkobj.c:1090
-rng rn2(10)=7 @mksobj_init mkobj.c:1093
-rng rn2(10)=0 @blessorcurse mkobj.c:1846
-rng rn2(2)=1 @blessorcurse mkobj.c:1847
-rng rn2(1)=0 @trquan u_init.c:1117
-rng rnd(2)=2 @next_ident mkobj.c:521
-rng rn2(6)=3 @mksobj_init mkobj.c:971
+rng rn2(1)=0 @trquan u_init.c:1116
+rng rnd(2)=1 @next_ident mkobj.c:528
+rng rn2(11)=9 @mksobj_init mkobj.c:885
+rng rn2(10)=5 @mksobj_init mkobj.c:888
+rng rn2(10)=4 @blessorcurse mkobj.c:1879
+rng rn2(1)=0 @trquan u_init.c:1116
+rng rn2(1)=0 @trquan u_init.c:1116
+rng rnd(2)=1 @next_ident mkobj.c:528
+rng rn2(11)=9 @mksobj_init mkobj.c:885
+rng rn2(10)=3 @mksobj_init mkobj.c:888
+rng rn2(10)=8 @blessorcurse mkobj.c:1879
+rng rn2(1)=0 @trquan u_init.c:1116
+rng rn2(1)=0 @trquan u_init.c:1116
+rng rnd(2)=1 @next_ident mkobj.c:528
+rng rn2(10)=4 @mksobj_init mkobj.c:1092
+rng rn2(11)=4 @mksobj_init mkobj.c:1096
+rng rn2(10)=7 @mksobj_init mkobj.c:1099
+rng rn2(10)=0 @blessorcurse mkobj.c:1879
+rng rn2(2)=1 @blessorcurse mkobj.c:1880
+rng rn2(1)=0 @trquan u_init.c:1116
+rng rnd(2)=2 @next_ident mkobj.c:528
+rng rn2(6)=3 @mksobj_init mkobj.c:978
 rng rn2(6)=3 @u_init_role u_init.c:769
 rng rn2(100)=63 @rnd_attr attrib.c:684
 rng rn2(100)=86 @rnd_attr attrib.c:684
@@ -438,7 +443,7 @@ rng rn2(20)=19 @vary_init_attr attrib.c:769
 step u_init_skills_discoveries ident=73
 mon 66 meverseen=1
 mon 23 meverseen=1
-hero str=20 moves=1 ident=73 pack=[{"o_id":68,"otyp":27,"quan":1,"spe":1,"corpsenm":-1,"owt":30,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":97},{"o_id":69,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":98},{"o_id":70,"otyp":150,"quan":1,"spe":3,"corpsenm":-1,"owt":30,"blessed":1,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":99},{"o_id":71,"otyp":293,"quan":1,"spe":0,"corpsenm":-1,"owt":20,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":100}]
+hero str=20 moves=1 ident=73 int=10 wis=7 dex=12 con=18 cha=8 pack=[{"o_id":68,"otyp":27,"quan":1,"spe":1,"corpsenm":-1,"owt":30,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":97},{"o_id":69,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":98},{"o_id":70,"otyp":150,"quan":1,"spe":3,"corpsenm":-1,"owt":30,"blessed":1,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":99},{"o_id":71,"otyp":293,"quan":1,"spe":0,"corpsenm":-1,"owt":20,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":100}]
 step newgame_end ident=73
 draws 2
 hero ac=6 pack=[{"o_id":68,"otyp":27,"quan":1,"spe":1,"corpsenm":-1,"owt":30,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":256,"invlet":97},{"o_id":69,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":1024,"invlet":98},{"o_id":70,"otyp":150,"quan":1,"spe":3,"corpsenm":-1,"owt":30,"blessed":1,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":8,"invlet":99},{"o_id":71,"otyp":293,"quan":1,"spe":0,"corpsenm":-1,"owt":20,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":100}]

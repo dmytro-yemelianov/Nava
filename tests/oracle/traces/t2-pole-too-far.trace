@@ -76,8 +76,8 @@ cmd key w
 ask What do you want to wield? [- a or ?*]
 cmd yn a
 msg a - a -1 halberd (weapon in hands).
-rng rn2(70)=17 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=17 @moveloop_core allmain.c:360
+rng rn2(70)=17 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=17 @moveloop_core allmain.c:376
 hero moves=2 track={"cnt":1,"pnt":1,"sq":[[10,5]]} unweapon=1 hero_seq=17 pack=[{"o_id":46,"otyp":63,"quan":1,"spe":-1,"corpsenm":-1,"owt":150,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":256,"invlet":97}]
 cmd key a
 ask What do you want to use or apply? [a or ?*]

@@ -76,8 +76,8 @@ hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=24 luck=0 uluck=0 mo
 cmd key d
 ask What do you want to drop? [a or ?*]
 cmd yn a
-rng rn2(70)=27 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(70)=37 @moveloop_core allmain.c:360
+rng rn2(70)=27 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(70)=37 @moveloop_core allmain.c:376
 sq 10 5 pile=[{"o_id":46,"otyp":281,"quan":1,"spe":0,"corpsenm":-1,"owt":2,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":97}]
 hero moves=2 track={"cnt":1,"pnt":1,"sq":[[10,5]]} pack=[]
 cmd key :

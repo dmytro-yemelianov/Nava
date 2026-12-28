@@ -78,7 +78,7 @@ vitals 239 born=1 died=0 flags=16
 vitals 322 born=2 died=0 flags=0
 cmd key g
 cmd key l
-rng rn2(70)=27 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(82)=64 @moveloop_core allmain.c:360
+rng rn2(70)=27 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=64 @moveloop_core allmain.c:376
 msg The corridor widens here.
 hero x=13 moves=2 track={"cnt":1,"pnt":1,"sq":[[13,3]]}

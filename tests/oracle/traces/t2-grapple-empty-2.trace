@@ -76,8 +76,8 @@ cmd key w
 ask What do you want to wield? [- a or ?*]
 cmd yn a
 msg a - a +0 grappling hook (weapon in right hand).
-rng rn2(70)=2 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(82)=1 @moveloop_core allmain.c:360
+rng rn2(70)=2 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=1 @moveloop_core allmain.c:376
 hero moves=2 track={"cnt":1,"pnt":1,"sq":[[10,5]]} hero_seq=17 pack=[{"o_id":37,"otyp":260,"quan":1,"spe":0,"corpsenm":-1,"owt":30,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":256,"invlet":97}]
 cmd key a
 ask What do you want to use or apply? [a or ?*]
@@ -98,11 +98,11 @@ msg floor of a room
 cmd key l
 msg floor of a room
 cmd key .
-rng rn2(5)=4 @use_grapple apply.c:3776
-rng rn2(2)=1 @use_grapple apply.c:3809
+rng rn2(5)=4 @use_grapple apply.c:3792
+rng rn2(2)=1 @use_grapple apply.c:3825
 msg You hook yourself!
-rng rn2(10)=2 @use_grapple apply.c:3865
-rng rn2(70)=53 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=10 @regen_hp allmain.c:662
-rng rn2(82)=72 @moveloop_core allmain.c:360
+rng rn2(10)=2 @use_grapple apply.c:3880
+rng rn2(70)=53 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=10 @regen_hp allmain.c:684
+rng rn2(82)=72 @moveloop_core allmain.c:376
 hero hp=889 moves=3 track={"cnt":2,"pnt":2,"sq":[[10,5],[10,5]]} hero_seq=25

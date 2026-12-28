@@ -76,10 +76,10 @@ cmd key w
 ask What do you want to wield? [- a or ?*]
 cmd yn a
 msg a - the +0 Snickersnee (weapon in right hand).
-rng rn2(70)=10 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(3)=1 @u_calc_moveamt allmain.c:131
-rng rn2(85)=77 @moveloop_core allmain.c:360
-rng rn2(31)=13 @moveloop_core allmain.c:415
+rng rn2(70)=10 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(3)=1 @u_calc_moveamt allmain.c:140
+rng rn2(85)=77 @moveloop_core allmain.c:376
+rng rn2(31)=13 @moveloop_core allmain.c:431
 hero moves=2 track={"cnt":1,"pnt":1,"sq":[[10,5]]} hero_seq=17 pack=[{"o_id":48,"otyp":56,"quan":1,"spe":0,"corpsenm":-1,"owt":40,"oartifact":19,"known":1,"dknown":1,"bknown":1,"rknown":1,"owornmask":256,"invlet":97,"oname":"Snickersnee"}]
 cmd key a
 ask What do you want to use or apply? [a or ?*]
@@ -101,7 +101,7 @@ cmd key l
 msg floor of a room
 cmd key .
 msg You miss; there is no one there to hit.
-rng rn2(70)=9 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(3)=1 @u_calc_moveamt allmain.c:131
-rng rn2(85)=37 @moveloop_core allmain.c:360
+rng rn2(70)=9 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(3)=1 @u_calc_moveamt allmain.c:140
+rng rn2(85)=37 @moveloop_core allmain.c:376
 hero moves=3 track={"cnt":2,"pnt":2,"sq":[[10,5],[10,5]]} hero_seq=25

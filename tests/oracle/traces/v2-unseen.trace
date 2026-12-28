@@ -72,92 +72,96 @@ level floor
 level regions n=0 list=[]
 level timers n=0 list=[]
 mon 38 mnum=12 species=12 cham=-1 x=11 y=5 mux=0 muy=0 mhp=2 mhpmax=2 m_lev=0 movement=0 mtame=0 mpeaceful=0 malign=0 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] female=1 meverseen=1
-hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=18 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=39 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=0 ux0=32 uy0=15 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=500 uenmax=500 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 multi=0 mon_moving=0 int=8 wis=10 dex=15 con=15 cha=9 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[2,0,0,352321536],[15,0,0,100],[23,0,0,100]] track={"cnt":0,"pnt":0,"sq":[]} pack=[]
+hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=18 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=40 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=0 ux0=32 uy0=15 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=500 uenmax=500 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 multi=0 mon_moving=0 int=8 wis=10 dex=15 con=15 cha=9 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[2,0,0,352321536],[15,0,0,100],[23,0,0,100]] track={"cnt":0,"pnt":0,"sq":[]} pack=[]
 vitals 12 born=1 died=0 flags=0
 cmd key F
 cmd key l
-rng rn2(19)=5 @exercise attrib.c:509
-rng rnd(20)=12 @hitum uhitm.c:780
-rng rn2(19)=13 @exercise attrib.c:509
-rng rnd(2)=1 @hmon_hitmon_barehands uhitm.c:847
-rng rnd(100)=92 @hmon_hitmon_stagger uhitm.c:1576
+rng rn2(19)=6 @exercise attrib.c:509
+rng rnd(20)=4 @hitum uhitm.c:780
+rng rn2(19)=3 @exercise attrib.c:509
+rng rnd(2)=2 @hmon_hitmon_barehands uhitm.c:847
+rng rnd(100)=5 @hmon_hitmon_stagger uhitm.c:1585
 msg You kill it!
-rng rn2(6)=2 @xkilled mon.c:3600
-rng rn2(2)=0 @corpse_chance mon.c:3261
-rng rnd(2)=1 @next_ident mkobj.c:521
-rng rn2(3)=2 @rndmonst_adj makemon.c:1716
-rng rn2(4)=3 @rndmonst_adj makemon.c:1716
-rng rn2(5)=1 @rndmonst_adj makemon.c:1716
-rng rn2(7)=6 @rndmonst_adj makemon.c:1716
-rng rn2(8)=6 @rndmonst_adj makemon.c:1716
-rng rn2(11)=5 @rndmonst_adj makemon.c:1716
-rng rn2(15)=6 @rndmonst_adj makemon.c:1716
-rng rn2(16)=15 @rndmonst_adj makemon.c:1716
-rng rn2(21)=17 @rndmonst_adj makemon.c:1716
-rng rn2(2)=0 @mksobj mkobj.c:1222
-rng rnz(10)=28 @start_corpse_timeout mkobj.c:1413
-rng rn2(70)=1 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(85)=78 @moveloop_core allmain.c:360
-rng rn2(31)=14 @moveloop_core allmain.c:415
-sq 11 5 pile=[{"o_id":39,"otyp":265,"quan":1,"spe":1,"corpsenm":12,"owt":300,"known":1,"age":1,"timed":1,"timers":[[1,269]]}]
-level timers n=1 list=[{"kind":3,"func":1,"when":269,"o_id":39}]
+rng rn2(6)=0 @xkilled mon.c:3605
+rng rnd(100)=87 @mkobj_otyp_from_oclass mkobj.c:279
+rng rnd(1000)=933 @mkobj_otyp_from_oclass mkobj.c:288
+rng rnd(2)=2 @next_ident mkobj.c:528
+rng rn2(4)=2 @blessorcurse mkobj.c:1879
+rng rn2(2)=0 @corpse_chance mon.c:3264
+rng rnd(2)=1 @next_ident mkobj.c:528
+rng rn2(3)=2 @rndmonst_adj makemon.c:1719
+rng rn2(4)=0 @rndmonst_adj makemon.c:1719
+rng rn2(5)=4 @rndmonst_adj makemon.c:1719
+rng rn2(7)=3 @rndmonst_adj makemon.c:1719
+rng rn2(8)=4 @rndmonst_adj makemon.c:1719
+rng rn2(11)=6 @rndmonst_adj makemon.c:1719
+rng rn2(15)=8 @rndmonst_adj makemon.c:1719
+rng rn2(16)=10 @rndmonst_adj makemon.c:1719
+rng rn2(21)=8 @rndmonst_adj makemon.c:1719
+rng rn2(2)=1 @mandatory_initializations mkobj.c:1210
+rng rnz(10)=3 @start_corpse_timeout mkobj.c:1427
+rng rn2(70)=22 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(85)=70 @moveloop_core allmain.c:376
+rng rn2(31)=13 @moveloop_core allmain.c:431
+sq 11 5 pile=[{"o_id":42,"otyp":265,"quan":1,"spe":1,"corpsenm":12,"owt":300,"known":1,"age":1,"timed":1,"timers":[[1,244]]},{"o_id":40,"otyp":341,"quan":1,"spe":0,"corpsenm":-1,"owt":5,"known":1,"age":1}]
+level timers n=1 list=[{"kind":3,"func":1,"when":244,"o_id":42}]
 mongone 38
-hero moves=2 ident=40 ux0=10 uy0=5 uexp=1 props=[[2,0,0,352321536],[15,0,0,99],[23,0,0,99]] track={"cnt":1,"pnt":1,"sq":[[10,5]]}
+hero moves=2 ident=43 ux0=10 uy0=5 uexp=1 props=[[2,0,0,352321536],[15,0,0,99],[23,0,0,99]] track={"cnt":1,"pnt":1,"sq":[[10,5]]}
 vitals 12 born=1 died=1 flags=0
 cmd key F
 cmd key l
 msg You attack thin air.
-rng rn2(70)=10 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(85)=78 @moveloop_core allmain.c:360
+rng rn2(70)=45 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(85)=61 @moveloop_core allmain.c:376
 hero moves=3 props=[[2,0,0,352321536],[15,0,0,98],[23,0,0,98]] track={"cnt":2,"pnt":2,"sq":[[10,5],[10,5]]}
 cmd key F
 cmd key l
 msg You attack thin air.
-rng rn2(70)=22 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(85)=70 @moveloop_core allmain.c:360
+rng rn2(70)=11 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(85)=57 @moveloop_core allmain.c:376
 hero moves=4 props=[[2,0,0,352321536],[15,0,0,97],[23,0,0,97]] track={"cnt":3,"pnt":3,"sq":[[10,5],[10,5],[10,5]]}
 cmd key F
 cmd key l
 msg You attack thin air.
-rng rn2(70)=36 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(2)=1 @exercise attrib.c:509
-rng rn2(85)=61 @moveloop_core allmain.c:360
+rng rn2(70)=21 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(2)=0 @exercise attrib.c:509
+rng rn2(85)=12 @moveloop_core allmain.c:376
 hero moves=5 props=[[2,0,0,352321536],[15,0,0,96],[23,0,0,96]] track={"cnt":4,"pnt":4,"sq":[[10,5],[10,5],[10,5],[10,5]]}
 cmd key F
 cmd key l
 msg You attack thin air.
-rng rn2(70)=11 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(85)=57 @moveloop_core allmain.c:360
+rng rn2(70)=8 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(85)=29 @moveloop_core allmain.c:376
 hero moves=6 props=[[2,0,0,352321536],[15,0,0,95],[23,0,0,95]] track={"cnt":5,"pnt":5,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5]]}
 cmd key F
 cmd key l
 msg You attack thin air.
-rng rn2(70)=21 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(85)=76 @moveloop_core allmain.c:360
+rng rn2(70)=60 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(85)=49 @moveloop_core allmain.c:376
 hero moves=7 props=[[2,0,0,352321536],[15,0,0,94],[23,0,0,94]] track={"cnt":6,"pnt":6,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
 cmd key F
 cmd key l
 msg You attack thin air.
-rng rn2(70)=32 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(85)=8 @moveloop_core allmain.c:360
+rng rn2(70)=10 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(85)=28 @moveloop_core allmain.c:376
 hero moves=8 props=[[2,0,0,352321536],[15,0,0,93],[23,0,0,93]] track={"cnt":7,"pnt":7,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
 cmd key F
 cmd key l
 msg You attack thin air.
-rng rn2(70)=39 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(85)=50 @moveloop_core allmain.c:360
+rng rn2(70)=9 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(85)=53 @moveloop_core allmain.c:376
 hero moves=9 props=[[2,0,0,352321536],[15,0,0,92],[23,0,0,92]] track={"cnt":8,"pnt":8,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
 cmd key F
 cmd key l
 msg You attack thin air.
-rng rn2(70)=49 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(19)=11 @exercise attrib.c:509
-rng rn2(2)=0 @exercise attrib.c:509
-rng rn2(85)=59 @moveloop_core allmain.c:360
+rng rn2(70)=67 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(19)=9 @exercise attrib.c:509
+rng rn2(2)=1 @exercise attrib.c:509
+rng rn2(85)=40 @moveloop_core allmain.c:376
 hero moves=10 props=[[2,0,0,352321536],[15,0,0,91],[23,0,0,91]] track={"cnt":9,"pnt":9,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
 cmd key F
 cmd key l
 msg You attack thin air.
-rng rn2(70)=13 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(85)=7 @moveloop_core allmain.c:360
+rng rn2(70)=57 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(85)=51 @moveloop_core allmain.c:376
 hero moves=11 props=[[2,0,0,352321536],[15,0,0,90],[23,0,0,90]] track={"cnt":10,"pnt":10,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}

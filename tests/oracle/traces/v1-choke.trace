@@ -63,53 +63,53 @@ cmd yn e
 rng rn2(19)=14 @exercise attrib.c:509
 msg e - an amulet of strangulation (being worn).
 msg It constricts your throat!
-rng rn2(70)=26 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=26 @maybe_generate_rnd_mon allmain.c:175
 rng rn2(2)=1 @exercise attrib.c:509
-rng rn2(76)=43 @moveloop_core allmain.c:360
+rng rn2(76)=43 @moveloop_core allmain.c:376
 hero moves=2 props=[[2,0,0,352321536],[19,65536,0,5],[23,0,0,99]] track={"cnt":1,"pnt":1,"sq":[[10,5]]} pack=[{"o_id":53,"otyp":27,"quan":1,"spe":1,"corpsenm":-1,"owt":30,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":256,"invlet":97},{"o_id":54,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":1024,"invlet":98},{"o_id":55,"otyp":150,"quan":1,"spe":3,"corpsenm":-1,"owt":30,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":8,"invlet":99},{"o_id":56,"otyp":293,"quan":1,"spe":0,"corpsenm":-1,"owt":20,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":100},{"o_id":57,"otyp":203,"quan":1,"spe":0,"corpsenm":-1,"owt":20,"known":1,"dknown":1,"age":1,"owornmask":65536,"invlet":101}]
 cmd key m
 cmd key s
-rng rn2(70)=62 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=62 @maybe_generate_rnd_mon allmain.c:175
 rng rn2(50)=19 @choke_dialogue timeout.c:300
 msg You find it hard to breathe.
 rng rn2(2)=0 @exercise attrib.c:509
-rng rn2(76)=34 @moveloop_core allmain.c:360
+rng rn2(76)=34 @moveloop_core allmain.c:376
 hero moves=3 props=[[2,0,0,352321536],[19,65536,0,4],[23,0,0,98]] track={"cnt":2,"pnt":2,"sq":[[10,5],[10,5]]}
 cmd key m
 cmd key s
-rng rn2(70)=66 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=66 @maybe_generate_rnd_mon allmain.c:175
 rng rn2(50)=21 @choke_dialogue timeout.c:300
 msg You're gasping for air.
 rng rn2(2)=1 @exercise attrib.c:509
-rng rn2(76)=63 @moveloop_core allmain.c:360
+rng rn2(76)=63 @moveloop_core allmain.c:376
 hero moves=4 props=[[2,0,0,352321536],[19,65536,0,3],[23,0,0,97]] track={"cnt":3,"pnt":3,"sq":[[10,5],[10,5],[10,5]]}
 cmd key m
 cmd key s
-rng rn2(70)=42 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=42 @maybe_generate_rnd_mon allmain.c:175
 rng rn2(50)=43 @choke_dialogue timeout.c:300
 msg You can no longer breathe.
 rng rn2(2)=1 @exercise attrib.c:509
 rng rn2(2)=1 @exercise attrib.c:509
-rng rn2(76)=10 @moveloop_core allmain.c:360
+rng rn2(76)=10 @moveloop_core allmain.c:376
 hero moves=5 props=[[2,0,0,352321536],[19,65536,0,2],[23,0,0,96]] track={"cnt":4,"pnt":4,"sq":[[10,5],[10,5],[10,5],[10,5]]}
 cmd key m
 cmd key s
-rng rn2(70)=66 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=66 @maybe_generate_rnd_mon allmain.c:175
 rng rn2(50)=8 @choke_dialogue timeout.c:300
 word hcolor "incandescent" @ choke_dialogue(timeout.c:307)
 msg You're turning incandescent.
 rng rn2(2)=0 @exercise attrib.c:509
-rng rn2(76)=30 @moveloop_core allmain.c:360
+rng rn2(76)=30 @moveloop_core allmain.c:376
 hero moves=6 props=[[2,0,0,352321536],[19,65536,0,1],[23,0,0,95]] track={"cnt":5,"pnt":5,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5]]}
 cmd key m
 cmd key s
-rng rn2(70)=32 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=32 @maybe_generate_rnd_mon allmain.c:175
 rng rn2(50)=6 @choke_dialogue timeout.c:300
 msg You suffocate.
 rng rn2(2)=1 @exercise attrib.c:509
 ask Die?
 cmd yn y
-rng rn2(1)=0 @can_make_bones bones.c:377
+rng rn2(1)=0 @can_make_bones bones.c:381
 ask Do you want your possessions identified?
 cmd yn y
 menu Amulets
@@ -181,33 +181,33 @@ win  You never had a pet.
 win  You never genocided any monsters.
 win  You never polymorphed an object.
 win  You never changed form.
-win  You used no wishes.
+win  You attempted no wishes.
 ask Do you want to see the dungeon overview?
 cmd yn y
-rng rnd(2)=1 @next_ident mkobj.c:521
-rng rn2(3)=1 @rndmonst_adj makemon.c:1716
-rng rn2(4)=2 @rndmonst_adj makemon.c:1716
-rng rn2(5)=1 @rndmonst_adj makemon.c:1716
-rng rn2(7)=4 @rndmonst_adj makemon.c:1716
-rng rn2(8)=7 @rndmonst_adj makemon.c:1716
-rng rn2(11)=8 @rndmonst_adj makemon.c:1716
-rng rn2(15)=4 @rndmonst_adj makemon.c:1716
-rng rn2(16)=3 @rndmonst_adj makemon.c:1716
-rng rn2(21)=0 @rndmonst_adj makemon.c:1716
-rng rn2(2)=0 @mksobj mkobj.c:1222
-rng rnz(10)=25 @start_corpse_timeout mkobj.c:1413
+rng rnd(2)=1 @next_ident mkobj.c:528
+rng rn2(3)=1 @rndmonst_adj makemon.c:1719
+rng rn2(4)=2 @rndmonst_adj makemon.c:1719
+rng rn2(5)=1 @rndmonst_adj makemon.c:1719
+rng rn2(7)=4 @rndmonst_adj makemon.c:1719
+rng rn2(8)=7 @rndmonst_adj makemon.c:1719
+rng rn2(11)=8 @rndmonst_adj makemon.c:1719
+rng rn2(15)=4 @rndmonst_adj makemon.c:1719
+rng rn2(16)=3 @rndmonst_adj makemon.c:1719
+rng rn2(21)=0 @rndmonst_adj makemon.c:1719
+rng rn2(2)=0 @mandatory_initializations mkobj.c:1210
+rng rnz(10)=25 @start_corpse_timeout mkobj.c:1427
 ask Save bones?
 cmd yn y
-rng rn2(5)=1 @drop_upon_death bones.c:290
-rng rn2(8)=2 @drop_upon_death bones.c:296
-rng rn2(5)=3 @drop_upon_death bones.c:290
-rng rn2(8)=3 @drop_upon_death bones.c:296
-rng rn2(5)=1 @drop_upon_death bones.c:290
-rng rn2(8)=1 @drop_upon_death bones.c:296
-rng rn2(5)=1 @drop_upon_death bones.c:290
-rng rn2(8)=6 @drop_upon_death bones.c:296
-rng rn2(5)=1 @drop_upon_death bones.c:290
-rng rn2(8)=7 @drop_upon_death bones.c:296
+rng rn2(5)=1 @drop_upon_death bones.c:294
+rng rn2(8)=2 @drop_upon_death bones.c:300
+rng rn2(5)=3 @drop_upon_death bones.c:294
+rng rn2(8)=3 @drop_upon_death bones.c:300
+rng rn2(5)=1 @drop_upon_death bones.c:294
+rng rn2(8)=1 @drop_upon_death bones.c:300
+rng rn2(5)=1 @drop_upon_death bones.c:294
+rng rn2(8)=6 @drop_upon_death bones.c:300
+rng rn2(5)=1 @drop_upon_death bones.c:294
+rng rn2(8)=7 @drop_upon_death bones.c:300
 win
 win                        ----------
 win                       /          \

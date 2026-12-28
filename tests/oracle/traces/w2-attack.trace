@@ -37,11 +37,11 @@
 # end-pw: 500
 # end-pwmax: 500
 # end-xl: 1
-# end-exp: 0
+# end-exp: 7
 # end-dlvl: 1
 # end-nutrition: 900
 # end-moves: 2
-# end-luck: 0
+# end-luck: -1
 # end-encumbrance: Unencumbered
 level begin dnum=0 dlevel=1 depth=1 ledger=1 cols=80 rows=21 nroom=0 flags={"noteleport":0,"hardfloor":0,"nommap":0,"shortsighted":0,"has_temple":0,"has_shop":0,"has_vault":0,"has_zoo":0,"has_court":0,"has_morgue":0,"has_beehive":0,"has_barracks":0,"has_swamp":0,"has_town":0,"sokoban_rules":0,"is_maze_lev":0,"is_cavernous_lev":0,"arboreal":0,"rndmongen":0,"deathdrops":1,"graveyard":0,"noautosearch":0,"fumaroles":0,"stormy":0,"temperature":0,"nfountains":0,"nsinks":0,"debug_mongen":0} special={"rogue":0,"water":0,"air":0,"fire":0,"earth":0,"astral":0,"stronghold":0,"knox":0,"medusa":0,"oracle":0,"valley":0,"sanctum":0,"wiz1":0,"bigroom":0,"juiblex":0,"mineend":0,"sokoban":0,"endgame":0,"hell":0,"quest":0,"mines":0,"wtower":0,"vtower":0,"invocation":0}
 level looks 98:100 99:98 100:99 147:148 148:149 149:147 168:171 171:172 172:168 173:185 174:189 175:195 176:183 177:182 178:174 179:186 180:198 181:190 182:184 183:176 184:173 185:188 186:180 187:196 188:175 189:199 190:192 192:193 193:178 194:181 195:200 196:197 197:194 198:187 199:179 200:177 201:208 202:210 203:204 204:202 205:207 206:203 207:209 208:206 209:211 210:205 211:201 297:314 298:318 299:317 300:305 301:300 302:301 303:304 304:310 305:308 306:309 307:321 308:302 309:307 310:306 311:319 312:299 313:297 314:320 316:303 317:311 318:313 319:298 320:316 321:312 323:358 324:359 325:353 326:362 327:332 328:330 329:348 330:356 331:338 332:344 333:326 334:324 335:333 336:328 337:352 338:342 339:341 340:337 341:345 342:335 343:355 344:357 345:360 346:331 347:346 348:329 349:350 350:361 351:334 352:349 353:351 354:336 355:339 356:347 357:340 358:325 359:343 360:354 361:327 362:363 363:323 366:396 367:386 368:387 369:377 370:398 371:393 372:388 373:375 374:379 375:381 376:401 377:383 378:376 379:400 380:371 381:391 382:406 383:389 384:367 385:372 386:394 387:385 388:382 389:384 391:392 392:368 393:369 394:395 395:374 396:380 398:399 399:403 400:366 401:373 402:405 403:378 405:402 406:370 410:413 411:431 412:436 413:418 414:425 415:412 416:410 417:434 418:421 419:426 420:424 421:422 422:432 423:416 424:430 425:419 426:417 427:433 428:420 430:414 431:437 432:435 433:427 434:428 435:415 436:423 437:411 448:443 457:443
@@ -72,8 +72,8 @@ level stair 70,18 up=1 ladder=0 to=7,5 traversed=0
 level floor
 level regions n=0 list=[]
 level timers n=0 list=[]
-mon 63 mnum=165 species=165 cham=-1 x=11 y=5 mux=0 muy=0 mhp=6 mhpmax=6 m_lev=1 movement=0 mtame=0 mpeaceful=1 malign=-9 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] female=1 msleeping=1 meverseen=1
-hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=20 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=64 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=0 ux0=23 uy0=14 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=500 uenmax=500 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 multi=0 mon_moving=0 int=7 wis=10 dex=12 con=18 cha=8 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[2,0,0,352321536]] track={"cnt":0,"pnt":0,"sq":[]} pack=[]
+mon 63 mnum=165 species=165 cham=-1 x=11 y=5 mux=0 muy=0 mhp=3 mhpmax=3 m_lev=1 movement=0 mtame=0 mpeaceful=1 malign=-9 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] female=1 msleeping=1 meverseen=1
+hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=20 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=65 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=0 ux0=23 uy0=14 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=500 uenmax=500 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 multi=0 mon_moving=0 int=7 wis=10 dex=12 con=18 cha=8 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[2,0,0,352321536]] track={"cnt":0,"pnt":0,"sq":[]} pack=[]
 vitals 165 born=1 died=0 flags=0
 cmd key l
 ask Really attack the gnome? [yes|n] (n)
@@ -82,12 +82,17 @@ hero ux0=10 uy0=5
 cmd key l
 ask Really attack the gnome? [yes|n] (n)
 cmd line yes
-rng rn2(19)=1 @exercise attrib.c:509
-rng rnd(20)=17 @hitum uhitm.c:780
-msg You miss the gnome.
-rng rn2(3)=1 @passive uhitm.c:6019
-rng rn2(12)=4 @mcalcmove mon.c:1164
-rng rn2(70)=11 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=29 @moveloop_core allmain.c:360
-mon 63 movement=12
-hero moves=2 track={"cnt":1,"pnt":1,"sq":[[10,5]]}
+rng rn2(19)=2 @exercise attrib.c:509
+rng rnd(20)=15 @hitum uhitm.c:780
+rng rn2(19)=13 @exercise attrib.c:509
+rng rnd(2)=2 @hmon_hitmon_barehands uhitm.c:847
+rng rnd(100)=90 @hmon_hitmon_stagger uhitm.c:1585
+msg You kill the gnome!
+rng rn2(6)=4 @xkilled mon.c:3605
+rng rn2(3)=1 @corpse_chance mon.c:3264
+rng rn2(2)=0 @xkilled mon.c:3682
+rng rn2(70)=31 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=14 @moveloop_core allmain.c:376
+mongone 63
+hero luck=-1 uluck=-1 alignrecord=-14 alignabuse=14 moves=2 uexp=7 track={"cnt":1,"pnt":1,"sq":[[10,5]]}
+vitals 165 born=1 died=1 flags=0

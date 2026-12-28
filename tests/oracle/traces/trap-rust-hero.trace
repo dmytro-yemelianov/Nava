@@ -24,6 +24,7 @@
 # debug_flags: mongen=off hunger=off
 # seed: 1507273868
 # now: 1797163200
+# script-hash: 7f40d9d9ddb6e26a
 # end-St: 15
 # end-Dx: 12
 # end-Co: 18
@@ -65,6 +66,7 @@ level row 18 typ=20202P{77}20 flags=0O0800{68}0100{8}08 bits=000006{77}00 seenv=
 level row 19 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
 level row 20 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
 level doors n=0
+level dest updest=[10,5,10,5,-1,-1,-1,-1] dndest=[10,5,10,5,-1,-1,-1,-1]
 level stair 70,18 up=1 ladder=0 to=7,5 traversed=0
 level floor
 level regions n=0 list=[]
@@ -74,33 +76,33 @@ hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=15 luck=0 uluck=0 mo
 vitals 59 born=1 died=0 flags=0
 vitals 322 born=2 died=0 flags=0
 cmd key l
-rng rn2(5)=0 @trapeffect_rust_trap trap.c:1610
+rng rn2(5)=0 @trapeffect_rust_trap trap.c:1615
 msg A gush of water hits you on the head!
-rng rn2(70)=2 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=5 @moveloop_core allmain.c:360
+rng rn2(70)=2 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=5 @moveloop_core allmain.c:376
 sq 11 5 trap={"ttyp":9,"seen":1,"once":0,"madeby_u":0,"dnum":-1,"dlevel":-1,"launch":[-1,-1]}
 hero x=11 moves=2 ux0=10 uy0=5 track={"cnt":1,"pnt":1,"sq":[[11,5]]}
 cmd key h
-rng rn2(70)=22 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=4 @moveloop_core allmain.c:360
+rng rn2(70)=22 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=4 @moveloop_core allmain.c:376
 hero x=10 moves=3 ux0=11 track={"cnt":2,"pnt":2,"sq":[[11,5],[10,5]]}
 cmd key h
-rng rn2(70)=5 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=47 @moveloop_core allmain.c:360
+rng rn2(70)=5 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=47 @moveloop_core allmain.c:376
 hero x=9 moves=4 ux0=10 track={"cnt":3,"pnt":3,"sq":[[11,5],[10,5],[9,5]]}
 cmd key h
-rng rn2(70)=59 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=68 @moveloop_core allmain.c:360
+rng rn2(70)=59 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=68 @moveloop_core allmain.c:376
 hero x=8 moves=5 ux0=9 track={"cnt":4,"pnt":4,"sq":[[11,5],[10,5],[9,5],[8,5]]}
 cmd key h
-rng rn2(70)=13 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=17 @moveloop_core allmain.c:360
+rng rn2(70)=13 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=17 @moveloop_core allmain.c:376
 hero x=7 moves=6 ux0=8 track={"cnt":5,"pnt":5,"sq":[[11,5],[10,5],[9,5],[8,5],[7,5]]}
 cmd key s
-rng rn2(70)=9 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=63 @moveloop_core allmain.c:360
+rng rn2(70)=9 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=63 @moveloop_core allmain.c:376
 hero moves=7 track={"cnt":6,"pnt":6,"sq":[[11,5],[10,5],[9,5],[8,5],[7,5],[7,5]]}
 cmd key s
-rng rn2(70)=33 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=2 @moveloop_core allmain.c:360
+rng rn2(70)=33 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=2 @moveloop_core allmain.c:376
 hero moves=8 track={"cnt":7,"pnt":7,"sq":[[11,5],[10,5],[9,5],[8,5],[7,5],[7,5],[7,5]]}

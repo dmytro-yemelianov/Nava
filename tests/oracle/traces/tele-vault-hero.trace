@@ -24,6 +24,7 @@
 # debug_flags: mongen=off hunger=off
 # seed: 3904771311
 # now: 1797163200
+# script-hash: e9c743c0554648e4
 # end-St: 18
 # end-Dx: 13
 # end-Co: 18
@@ -66,6 +67,7 @@ level row 19 typ=20{80} flags=0O{3}08{70}0O{7} bits=000002{77}00 seenv=00{80} ro
 level row 20 typ=20{80} flags=0O{80} bits=000002{77}00 seenv=00{80} roomno=00{80}
 level room 0 rtype=4 lx=42 hx=43 ly=5 hy=6 rlit=1 irregular=0 doorct=0 nsubrooms=0 fdoor=0 orig_rtype=4 resident=0
 level doors n=0
+level dest updest=[10,5,10,5,-1,-1,-1,-1] dndest=[10,5,10,5,-1,-1,-1,-1]
 level floor 73 72 67 65 63 61 59 57 55 52 51 49
 level regions n=0 list=[]
 level timers n=0 list=[]
@@ -86,18 +88,18 @@ hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=18 luck=0 uluck=0 mo
 vitals 116 born=1 died=0 flags=16
 vitals 322 born=1 died=0 flags=0
 cmd key l
-rng rn2(2)=0 @somex mkroom.c:668
-rng rn2(2)=1 @somey mkroom.c:674
+rng rn2(2)=0 @somex mkroom.c:678
+rng rn2(2)=1 @somey mkroom.c:684
 msg You materialize in a different location!
-rng rn2(70)=56 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=71 @moveloop_core allmain.c:360
+rng rn2(70)=56 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=71 @moveloop_core allmain.c:376
 sq 11 5 trap={}
 hero x=42 y=6 moves=2 ux0=11 uy0=5 uinvault=1 track={"cnt":1,"pnt":1,"sq":[[42,6]]}
 cmd key s
-rng rn2(70)=41 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=75 @moveloop_core allmain.c:360
+rng rn2(70)=41 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=75 @moveloop_core allmain.c:376
 hero moves=3 uinvault=2 track={"cnt":2,"pnt":2,"sq":[[42,6],[42,6]]}
 cmd key s
-rng rn2(70)=14 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=66 @moveloop_core allmain.c:360
+rng rn2(70)=14 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=66 @moveloop_core allmain.c:376
 hero moves=4 uinvault=3 track={"cnt":3,"pnt":3,"sq":[[42,6],[42,6],[42,6]]}

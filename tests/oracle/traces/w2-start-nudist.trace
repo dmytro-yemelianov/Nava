@@ -3,11 +3,11 @@
 # race: human
 # gender: female
 # align: neutral
-# St: 18/06
-# Dx: 10
-# Co: 16
+# St: 18/01
+# Dx: 12
+# Co: 17
 # In: 7
-# Wi: 11
+# Wi: 13
 # Ch: 7
 # hp: 16
 # hpmax: 16
@@ -26,11 +26,11 @@
 # now: 1797163200
 # options: nudist
 # script-hash: 64c49d1152ea57ed
-# end-St: 18/06
-# end-Dx: 10
-# end-Co: 16
+# end-St: 18/01
+# end-Dx: 12
+# end-Co: 17
 # end-In: 7
-# end-Wi: 11
+# end-Wi: 13
 # end-Ch: 7
 # end-hp: 16
 # end-hpmax: 16
@@ -315,34 +315,34 @@ hero x=70 y=5 dnum=0 dlevel=1 hp=16 hpmax=16 ulevel=1 str=3 luck=0 uluck=0 morel
 vitals 13 born=1 died=0 flags=0
 vitals 116 born=1 died=0 flags=16
 step u_init_inventory_attrs ident=37
-rng rn2(1)=0 @trquan u_init.c:1117
-rng rnd(2)=2 @next_ident mkobj.c:521
-rng rn2(11)=4 @mksobj_init mkobj.c:878
-rng rn2(10)=1 @mksobj_init mkobj.c:881
-rng rn2(10)=2 @blessorcurse mkobj.c:1846
-rng rn2(1)=0 @trquan u_init.c:1117
-rng rn2(1)=0 @trquan u_init.c:1117
-rng rnd(2)=1 @next_ident mkobj.c:521
-rng rn2(11)=3 @mksobj_init mkobj.c:878
-rng rn2(10)=5 @mksobj_init mkobj.c:881
-rng rn2(10)=2 @blessorcurse mkobj.c:1846
-rng rn2(1)=0 @trquan u_init.c:1117
-rng rn2(1)=0 @trquan u_init.c:1117
-rng rnd(2)=2 @next_ident mkobj.c:521
-rng rn2(10)=5 @mksobj_init mkobj.c:1086
-rng rn2(11)=10 @mksobj_init mkobj.c:1090
-rng rn2(10)=0 @mksobj_init mkobj.c:1093
-rng rn2(2)=1 @mksobj_init mkobj.c:1094
-rng rne(3)=1 @mksobj_init mkobj.c:1095
-rng rnd(2)=2 @next_ident mkobj.c:521
-rng rn2(6)=0 @mksobj_init mkobj.c:971
-rng rn2(6)=0 @u_init_role u_init.c:769
-rng rn2(1)=0 @trquan u_init.c:1117
-rng rnd(2)=1 @next_ident mkobj.c:521
-rng rn2(500)=146 @mksobj_init mkobj.c:1001
-rng rn2(5)=0 @blessorcurse mkobj.c:1846
-rng rn2(2)=0 @blessorcurse mkobj.c:1847
-rng rn2(1)=0 @trquan u_init.c:1117
+rng rn2(1)=0 @trquan u_init.c:1116
+rng rnd(2)=2 @next_ident mkobj.c:528
+rng rn2(11)=4 @mksobj_init mkobj.c:885
+rng rn2(10)=1 @mksobj_init mkobj.c:888
+rng rn2(10)=2 @blessorcurse mkobj.c:1879
+rng rn2(1)=0 @trquan u_init.c:1116
+rng rn2(1)=0 @trquan u_init.c:1116
+rng rnd(2)=1 @next_ident mkobj.c:528
+rng rn2(11)=3 @mksobj_init mkobj.c:885
+rng rn2(10)=5 @mksobj_init mkobj.c:888
+rng rn2(10)=2 @blessorcurse mkobj.c:1879
+rng rn2(1)=0 @trquan u_init.c:1116
+rng rn2(1)=0 @trquan u_init.c:1116
+rng rn2(1)=0 @trquan u_init.c:1116
+rng rnd(2)=2 @next_ident mkobj.c:528
+rng rn2(6)=3 @mksobj_init mkobj.c:978
+rng rn2(6)=2 @u_init_role u_init.c:769
+rng rn2(100)=41 @rnd_attr attrib.c:684
+rng rn2(100)=9 @rnd_attr attrib.c:684
+rng rn2(100)=89 @rnd_attr attrib.c:684
+rng rn2(100)=50 @rnd_attr attrib.c:684
+rng rn2(100)=36 @rnd_attr attrib.c:684
+rng rn2(100)=10 @rnd_attr attrib.c:684
+rng rn2(100)=64 @rnd_attr attrib.c:684
+rng rn2(100)=46 @rnd_attr attrib.c:684
+rng rn2(100)=40 @rnd_attr attrib.c:684
+rng rn2(100)=50 @rnd_attr attrib.c:684
+rng rn2(100)=72 @rnd_attr attrib.c:684
 rng rn2(100)=71 @rnd_attr attrib.c:684
 rng rn2(100)=88 @rnd_attr attrib.c:684
 rng rn2(100)=66 @rnd_attr attrib.c:684
@@ -359,28 +359,18 @@ rng rn2(100)=12 @rnd_attr attrib.c:684
 rng rn2(100)=12 @rnd_attr attrib.c:684
 rng rn2(100)=29 @rnd_attr attrib.c:684
 rng rn2(100)=12 @rnd_attr attrib.c:684
-rng rn2(100)=0 @rnd_attr attrib.c:684
-rng rn2(100)=54 @rnd_attr attrib.c:684
-rng rn2(100)=19 @rnd_attr attrib.c:684
-rng rn2(100)=41 @rnd_attr attrib.c:684
-rng rn2(100)=6 @rnd_attr attrib.c:684
-rng rn2(100)=88 @rnd_attr attrib.c:684
-rng rn2(100)=89 @rnd_attr attrib.c:684
-rng rn2(100)=19 @rnd_attr attrib.c:684
-rng rn2(100)=7 @rnd_attr attrib.c:684
-rng rn2(100)=16 @rnd_attr attrib.c:684
-rng rn2(100)=0 @rnd_attr attrib.c:684
-rng rn2(20)=3 @vary_init_attr attrib.c:769
-rng rn2(20)=18 @vary_init_attr attrib.c:769
-rng rn2(20)=12 @vary_init_attr attrib.c:769
-rng rn2(20)=15 @vary_init_attr attrib.c:769
-rng rn2(20)=13 @vary_init_attr attrib.c:769
-rng rn2(20)=17 @vary_init_attr attrib.c:769
-step u_init_skills_discoveries ident=45
-hero str=24 moves=1 ident=45 int=7 wis=11 dex=10 con=16 cha=7 pack=[{"o_id":37,"otyp":27,"quan":1,"spe":1,"corpsenm":-1,"owt":30,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":97},{"o_id":39,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":98},{"o_id":42,"otyp":293,"quan":2,"spe":0,"corpsenm":-1,"owt":40,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":99},{"o_id":44,"otyp":227,"quan":1,"spe":1,"corpsenm":-1,"owt":20,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1146,"invlet":100}]
-step newgame_end ident=45
+rng rn2(20)=0 @vary_init_attr attrib.c:769
+rng rn2(7)=2 @vary_init_attr attrib.c:770
+rng rn2(20)=19 @vary_init_attr attrib.c:769
+rng rn2(20)=1 @vary_init_attr attrib.c:769
+rng rn2(20)=6 @vary_init_attr attrib.c:769
+rng rn2(20)=8 @vary_init_attr attrib.c:769
+rng rn2(20)=9 @vary_init_attr attrib.c:769
+step u_init_skills_discoveries ident=42
+hero str=19 moves=1 ident=42 int=7 wis=13 dex=12 con=17 cha=7 pack=[{"o_id":37,"otyp":27,"quan":1,"spe":1,"corpsenm":-1,"owt":30,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":97},{"o_id":39,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":98},{"o_id":40,"otyp":293,"quan":1,"spe":0,"corpsenm":-1,"owt":20,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":99}]
+step newgame_end ident=42
 draws 2
-hero ac=10 pack=[{"o_id":37,"otyp":27,"quan":1,"spe":1,"corpsenm":-1,"owt":30,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":256,"invlet":97},{"o_id":39,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":1024,"invlet":98},{"o_id":42,"otyp":293,"quan":2,"spe":0,"corpsenm":-1,"owt":40,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":99},{"o_id":44,"otyp":227,"quan":1,"spe":1,"corpsenm":-1,"owt":20,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1146,"invlet":100}]
+hero ac=10 pack=[{"o_id":37,"otyp":27,"quan":1,"spe":1,"corpsenm":-1,"owt":30,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":256,"invlet":97},{"o_id":39,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":1024,"invlet":98},{"o_id":40,"otyp":293,"quan":1,"spe":0,"corpsenm":-1,"owt":20,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":99}]
 msg Velkommen wizard, welcome to NetHack!  You are a neutral human Valkyrie.
 hero umovement=12 uz0=0,1
 cmd key #
@@ -397,14 +387,12 @@ win  You have never had a pet.
 win  You have never genocided any monsters.
 win  You have never polymorphed an object.
 win  You have never changed form.
-win  You have used no wishes.
+win  You have attempted no wishes.
 cmd key \e
 cmd key i
 menu Weapons
 menu a +1 spear (weapon in right hand)
 menu a +0 dagger (alternate weapon; not wielded)
 menu Comestibles
-menu 2 uncursed food rations
-menu Tools
-menu an uncursed oil lamp
+menu an uncursed food ration
 cmd key \e

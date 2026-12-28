@@ -76,59 +76,59 @@ cmd key P
 ask What do you want to put on? [a or ?*]
 cmd yn a
 msg a - a triangular amulet (being worn).
-rng rn2(70)=0 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(85)=48 @moveloop_core allmain.c:360
-rng rn2(31)=5 @moveloop_core allmain.c:415
+rng rn2(70)=0 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(85)=48 @moveloop_core allmain.c:376
+rng rn2(31)=5 @moveloop_core allmain.c:431
 hero moves=2 props=[[2,0,0,352321536],[23,0,0,99],[52,65536,0,0]] track={"cnt":1,"pnt":1,"sq":[[10,5]]} pack=[{"o_id":55,"otyp":209,"quan":1,"spe":0,"corpsenm":-1,"owt":20,"known":1,"dknown":1,"age":1,"owornmask":65536,"invlet":97},{"o_id":56,"otyp":339,"quan":1,"spe":0,"corpsenm":-1,"owt":5,"known":1,"age":1,"invlet":98}]
 cmd key m
 cmd key l
 word hliquid "fruit juice" @ waterbody_name(pager.c:585)
 msg You fall into the deep fruit juice.
 msg You sink like the Titanic.
-rng rn2(20)=1 @water_damage trap.c:4774
-rng rn2(20)=0 @water_damage trap.c:4774
+rng rn2(20)=1 @water_damage trap.c:4792
+rng rn2(20)=0 @water_damage trap.c:4792
 msg But you aren't drowning.
 msg Your keel hits the bottom.
-rng rn2(70)=52 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(85)=62 @moveloop_core allmain.c:360
+rng rn2(70)=52 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(85)=62 @moveloop_core allmain.c:376
 hero x=11 moves=3 ux0=10 uy0=5 uinwater=1 props=[[2,0,0,352321536],[23,0,0,98],[52,65536,0,0]] track={"cnt":2,"pnt":2,"sq":[[10,5],[11,5]]}
 cmd key r
 ask What do you want to read? [b or ?*]
 cmd yn b
 msg You read the scroll.
 rng rn2(19)=7 @exercise attrib.c:509
-rng rn2(3)=1 @seffect_fire read.c:1864
+rng rn2(3)=1 @seffect_fire read.c:1868
 rng rn2(19)=11 @exercise attrib.c:509
-word hliquid "creosote" @ seffect_fire(read.c:1891)
+word hliquid "creosote" @ seffect_fire(read.c:1895)
 msg The creosote around you vaporizes violently!
 msg Boom!
-rng rnd(5)=1 @zap_over_floor zap.c:5187
+rng rnd(5)=1 @zap_over_floor zap.c:5237
 rng rn2(3)=1 @create_gas_cloud region.c:1303
 msg Some water evaporates.
 rng rn2(5)=3 @burnarmor trap.c:113
 rng rn2(5)=2 @burnarmor trap.c:113
 rng rn2(5)=3 @burnarmor trap.c:113
 rng rn2(5)=1 @burnarmor trap.c:113
-rng rn2(5)=1 @destroy_items zap.c:5999
+rng rn2(5)=1 @destroy_items zap.c:6049
 rng rn2(2)=0 @exercise attrib.c:509
-rng rn2(70)=10 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=11 @regen_hp allmain.c:662
-rng rn2(85)=42 @moveloop_core allmain.c:360
+rng rn2(70)=10 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=11 @regen_hp allmain.c:684
+rng rn2(85)=42 @moveloop_core allmain.c:376
 sq 11 5 region={"gas":0,"glyph":4024,"ttl":4}
 level regions n=1 list=[{"box":[11,5,11,5],"rects":[[11,5,11,5]],"attach_2_u":0,"attach_2_m":0,"ttl":4,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":1,"visible":1,"glyph":4024,"arg":0,"monsters":[]}]
 hero hp=898 moves=4 props=[[2,0,0,352321536],[23,0,0,97],[52,65536,0,0]] track={"cnt":3,"pnt":3,"sq":[[10,5],[11,5],[11,5]]} pack=[{"o_id":55,"otyp":209,"quan":1,"spe":0,"corpsenm":-1,"owt":20,"known":1,"dknown":1,"age":1,"owornmask":65536,"invlet":97}]
 cmd key .
-rng rn2(70)=3 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=16 @regen_hp allmain.c:662
+rng rn2(70)=3 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=16 @regen_hp allmain.c:684
 rng rn2(2)=1 @exercise attrib.c:509
-rng rn2(85)=60 @moveloop_core allmain.c:360
+rng rn2(85)=60 @moveloop_core allmain.c:376
 sq 11 5 region={"gas":0,"glyph":4024,"ttl":3}
 level regions n=1 list=[{"box":[11,5,11,5],"rects":[[11,5,11,5]],"attach_2_u":0,"attach_2_m":0,"ttl":3,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":1,"visible":1,"glyph":4024,"arg":0,"monsters":[]}]
 hero hp=899 moves=5 props=[[2,0,0,352321536],[23,0,0,96],[52,65536,0,0]] track={"cnt":4,"pnt":4,"sq":[[10,5],[11,5],[11,5],[11,5]]}
 cmd key s
-rng rn2(70)=34 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=14 @regen_hp allmain.c:662
-rng rn2(85)=66 @moveloop_core allmain.c:360
+rng rn2(70)=34 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=14 @regen_hp allmain.c:684
+rng rn2(85)=66 @moveloop_core allmain.c:376
 sq 11 5 region={"gas":0,"glyph":4024,"ttl":2}
 level regions n=1 list=[{"box":[11,5,11,5],"rects":[[11,5,11,5]],"attach_2_u":0,"attach_2_m":0,"ttl":2,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":1,"visible":1,"glyph":4024,"arg":0,"monsters":[]}]
 hero hp=900 moves=6 props=[[2,0,0,352321536],[23,0,0,95],[52,65536,0,0]] track={"cnt":5,"pnt":5,"sq":[[10,5],[11,5],[11,5],[11,5],[11,5]]}

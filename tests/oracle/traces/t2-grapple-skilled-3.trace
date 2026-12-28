@@ -31,12 +31,12 @@
 # end-In: 9
 # end-Wi: 8
 # end-Ch: 7
-# end-hp: 899
+# end-hp: 900
 # end-hpmax: 900
 # end-pw: 500
 # end-pwmax: 500
 # end-xl: 1
-# end-exp: 0
+# end-exp: 1
 # end-dlvl: 1
 # end-nutrition: 900
 # end-moves: 3
@@ -71,18 +71,17 @@ level stair 70,18 up=1 ladder=0 to=7,5 traversed=0
 level floor
 level regions n=0 list=[]
 level timers n=0 list=[]
-mon 50 mnum=322 species=322 cham=-1 x=12 y=5 mux=0 muy=0 mhp=4 mhpmax=4 m_lev=0 movement=0 mtame=0 mpeaceful=0 malign=0 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] meverseen=1
-hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=20 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=52 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=0 ux0=19 uy0=8 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=500 uenmax=500 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 multi=0 mon_moving=0 int=9 wis=8 dex=13 con=18 cha=7 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[2,0,0,352321536]] track={"cnt":0,"pnt":0,"sq":[]} spells=[] skills=[[1,2,4,20],[3,1,4,0],[4,1,3,0],[5,1,3,0],[6,1,3,0],[7,1,4,0],[8,1,4,0],[9,1,2,0],[13,3,3,0],[14,1,4,0],[15,1,2,0],[16,1,3,0],[17,2,4,20],[18,1,2,0],[19,1,3,0],[21,1,2,0],[28,1,2,0],[33,1,2,0],[35,1,4,0],[36,1,3,0],[37,1,3,0]] weaponslots=0 skillsadvanced=0 mh=0 mhmax=0 mtimedone=0 ulevelmax=1 macurr=[0,0,0,0,0,0] mamax=[0,0,0,0,0,0] amax=[20,9,8,13,18,7] uhpinc=[16] ueninc=[2] uspellprot=0 usptime=0 uspmtime=0 ugifts=0 lastinvnr=0 umconf=0 unweapon=0 ucreamed=0 ugallop=0 hitmon=0 snickersnee_turn=0 hero_seq=8 stethoscope_seq=0 bcrestriction=0 trapinfo={"tobj":0,"tx":0,"ty":0,"time_needed":0,"force_bungle":0} leader_m_id=0 leader_is_dead=0 got_thanks=0 qcompleted=0 pack=[{"o_id":51,"otyp":260,"quan":1,"spe":0,"corpsenm":-1,"owt":30,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":97}]
+mon 50 mnum=322 species=322 cham=-1 x=12 y=5 mux=0 muy=0 mhp=2 mhpmax=2 m_lev=0 movement=0 mtame=0 mpeaceful=0 malign=0 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] meverseen=1
+hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=20 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=54 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=0 ux0=19 uy0=8 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=500 uenmax=500 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 multi=0 mon_moving=0 int=9 wis=8 dex=13 con=18 cha=7 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[2,0,0,352321536]] track={"cnt":0,"pnt":0,"sq":[]} spells=[] skills=[[1,2,4,20],[3,1,4,0],[4,1,3,0],[5,1,3,0],[6,1,3,0],[7,1,4,0],[8,1,4,0],[9,1,2,0],[13,3,3,0],[14,1,4,0],[15,1,2,0],[16,1,3,0],[17,2,4,20],[18,1,2,0],[19,1,3,0],[21,1,2,0],[28,1,2,0],[33,1,2,0],[35,1,4,0],[36,1,3,0],[37,1,3,0]] weaponslots=0 skillsadvanced=0 mh=0 mhmax=0 mtimedone=0 ulevelmax=1 macurr=[0,0,0,0,0,0] mamax=[0,0,0,0,0,0] amax=[20,9,8,13,18,7] uhpinc=[16] ueninc=[2] uspellprot=0 usptime=0 uspmtime=0 ugifts=0 lastinvnr=0 umconf=0 unweapon=0 ucreamed=0 ugallop=0 hitmon=0 snickersnee_turn=0 hero_seq=8 stethoscope_seq=0 bcrestriction=0 trapinfo={"tobj":0,"tx":0,"ty":0,"time_needed":0,"force_bungle":0} leader_m_id=0 leader_is_dead=0 got_thanks=0 qcompleted=0 pack=[{"o_id":52,"otyp":260,"quan":1,"spe":0,"corpsenm":-1,"owt":30,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":97}]
 vitals 322 born=1 died=0 flags=0
 cmd key w
 ask What do you want to wield? [- a or ?*]
 cmd yn a
 msg a - a +0 grappling hook (weapon in right hand).
-rng rn2(12)=1 @mcalcmove mon.c:1164
-rng rn2(70)=33 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=20 @moveloop_core allmain.c:360
-mon 50 movement=12
-hero moves=2 track={"cnt":1,"pnt":1,"sq":[[10,5]]} hero_seq=17 pack=[{"o_id":51,"otyp":260,"quan":1,"spe":0,"corpsenm":-1,"owt":30,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":256,"invlet":97}]
+rng rn2(12)=7 @mcalcmove mon.c:1164
+rng rn2(70)=39 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=8 @moveloop_core allmain.c:376
+hero moves=2 track={"cnt":1,"pnt":1,"sq":[[10,5]]} hero_seq=17 pack=[{"o_id":52,"otyp":260,"quan":1,"spe":0,"corpsenm":-1,"owt":30,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":256,"invlet":97}]
 cmd key a
 ask What do you want to use or apply? [a or ?*]
 cmd yn a
@@ -102,71 +101,38 @@ msg floor of a room
 cmd key l
 msg newt
 cmd key .
-rng rn2(5)=4 @use_grapple apply.c:3776
+rng rn2(5)=0 @use_grapple apply.c:3792
 menu an object on the floor
 menu a monster
 menu the floor
 ask Aim for what?
-rng rn2(4)=3 @use_grapple apply.c:3799
+rng rn2(4)=3 @use_grapple apply.c:3815
 cmd pickrow monster
-rng rn2(2)=1 @use_grapple apply.c:3801
-rng rnd(2)=2 @use_grapple apply.c:3810
-rng rn2(4)=0 @use_grapple apply.c:3832
-rng rn2(8)=7 @collect_coords teleport.c:700
-rng rn2(7)=2 @collect_coords teleport.c:700
-rng rn2(6)=1 @collect_coords teleport.c:700
-rng rn2(5)=3 @collect_coords teleport.c:700
-rng rn2(4)=2 @collect_coords teleport.c:700
-rng rn2(3)=2 @collect_coords teleport.c:700
-rng rn2(2)=0 @collect_coords teleport.c:700
-rng rn2(16)=2 @collect_coords teleport.c:700
-rng rn2(15)=5 @collect_coords teleport.c:700
-rng rn2(14)=13 @collect_coords teleport.c:700
-rng rn2(13)=10 @collect_coords teleport.c:700
-rng rn2(12)=10 @collect_coords teleport.c:700
-rng rn2(11)=2 @collect_coords teleport.c:700
-rng rn2(10)=3 @collect_coords teleport.c:700
-rng rn2(9)=5 @collect_coords teleport.c:700
-rng rn2(8)=7 @collect_coords teleport.c:700
-rng rn2(7)=4 @collect_coords teleport.c:700
-rng rn2(6)=3 @collect_coords teleport.c:700
-rng rn2(5)=1 @collect_coords teleport.c:700
-rng rn2(4)=3 @collect_coords teleport.c:700
-rng rn2(3)=1 @collect_coords teleport.c:700
-rng rn2(2)=1 @collect_coords teleport.c:700
-rng rn2(24)=14 @collect_coords teleport.c:700
-rng rn2(23)=2 @collect_coords teleport.c:700
-rng rn2(22)=10 @collect_coords teleport.c:700
-rng rn2(21)=13 @collect_coords teleport.c:700
-rng rn2(20)=13 @collect_coords teleport.c:700
-rng rn2(19)=0 @collect_coords teleport.c:700
-rng rn2(18)=15 @collect_coords teleport.c:700
-rng rn2(17)=7 @collect_coords teleport.c:700
-rng rn2(16)=12 @collect_coords teleport.c:700
-rng rn2(15)=0 @collect_coords teleport.c:700
-rng rn2(14)=4 @collect_coords teleport.c:700
-rng rn2(13)=12 @collect_coords teleport.c:700
-rng rn2(12)=11 @collect_coords teleport.c:700
-rng rn2(11)=2 @collect_coords teleport.c:700
-rng rn2(10)=3 @collect_coords teleport.c:700
-rng rn2(9)=3 @collect_coords teleport.c:700
-rng rn2(8)=4 @collect_coords teleport.c:700
-rng rn2(7)=1 @collect_coords teleport.c:700
-rng rn2(6)=0 @collect_coords teleport.c:700
-rng rn2(5)=0 @collect_coords teleport.c:700
-rng rn2(4)=2 @collect_coords teleport.c:700
-rng rn2(3)=0 @collect_coords teleport.c:700
-rng rn2(2)=1 @collect_coords teleport.c:700
-msg You pull in the newt!
-rng rn2(5)=2 @distfleeck monmove.c:538
-rng rnd(20)=11 @mattacku mhitu.c:810
-rng d(1,2)=1 @hitmu mhitu.c:1191
-msg The newt bites!
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=2 @mhitm_knockback uhitm.c:5269
-rng rn2(12)=8 @mcalcmove mon.c:1164
-rng rn2(70)=4 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=47 @regen_hp allmain.c:662
-rng rn2(79)=15 @moveloop_core allmain.c:360
-mon 50 x=11 y=6 mux=10 muy=5 movement=0
-hero hp=899 moves=3 track={"cnt":2,"pnt":2,"sq":[[10,5],[10,5]]} hero_seq=25
+rng rn2(2)=1 @use_grapple apply.c:3817
+rng rnd(2)=1 @use_grapple apply.c:3826
+rng rn2(4)=3 @use_grapple apply.c:3848
+rng rnd(20)=12 @thitmonst dothrow.c:2245
+rng rnd(2)=2 @dmgval weapon.c:265
+msg You kill the newt!
+rng rn2(6)=3 @xkilled mon.c:3605
+rng rn2(3)=0 @corpse_chance mon.c:3264
+rng rnd(2)=2 @next_ident mkobj.c:528
+rng rn2(3)=0 @rndmonst_adj makemon.c:1719
+rng rn2(4)=2 @rndmonst_adj makemon.c:1719
+rng rn2(5)=0 @rndmonst_adj makemon.c:1719
+rng rn2(7)=6 @rndmonst_adj makemon.c:1719
+rng rn2(8)=2 @rndmonst_adj makemon.c:1719
+rng rn2(11)=4 @rndmonst_adj makemon.c:1719
+rng rn2(15)=4 @rndmonst_adj makemon.c:1719
+rng rn2(16)=15 @rndmonst_adj makemon.c:1719
+rng rn2(21)=14 @rndmonst_adj makemon.c:1719
+rng rn2(2)=1 @mandatory_initializations mkobj.c:1210
+rng rnz(10)=14 @start_corpse_timeout mkobj.c:1427
+rng rn2(19)=0 @exercise attrib.c:509
+rng rn2(70)=64 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=5 @moveloop_core allmain.c:376
+sq 12 5 pile=[{"o_id":54,"otyp":265,"quan":1,"spe":2,"corpsenm":322,"owt":10,"known":1,"age":2,"timed":1,"timers":[[1,256]]}]
+level timers n=1 list=[{"kind":3,"func":1,"when":256,"o_id":54}]
+mongone 50
+hero moves=3 ident=56 uexp=1 track={"cnt":2,"pnt":2,"sq":[[10,5],[10,5]]} skills=[[1,2,4,20],[3,1,4,0],[4,1,3,0],[5,1,3,0],[6,1,3,0],[7,1,4,0],[8,1,4,0],[9,1,2,0],[13,3,3,1],[14,1,4,0],[15,1,2,0],[16,1,3,0],[17,2,4,20],[18,1,2,0],[19,1,3,0],[21,1,2,0],[28,1,2,0],[33,1,2,0],[35,1,4,0],[36,1,3,0],[37,1,3,0]] hero_seq=25
+vitals 322 born=1 died=1 flags=0

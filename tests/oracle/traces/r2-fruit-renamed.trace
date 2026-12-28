@@ -75,18 +75,18 @@ hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=16 luck=0 uluck=0 mo
 cmd key ^W
 ask For what do you wish?
 cmd line kumquat
-rng rnd(2)=1 @next_ident mkobj.c:521
-rng rn2(6)=2 @mksobj_init mkobj.c:971
+rng rnd(2)=1 @next_ident mkobj.c:528
+rng rn2(6)=2 @mksobj_init mkobj.c:978
 msg b - a kumquat.
-rng rn2(100)=39 @makewish zap.c:6422
+rng rn2(100)=39 @makewish zap.c:6470
 hero ident=45 pack=[{"o_id":43,"otyp":285,"quan":1,"spe":1,"corpsenm":-1,"owt":5,"known":1,"dknown":1,"age":1,"invlet":97},{"o_id":44,"otyp":285,"quan":1,"spe":2,"corpsenm":-1,"owt":5,"known":1,"dknown":1,"age":1,"invlet":98}]
 cmd key ^W
 ask For what do you wish?
 cmd line slime mold
-rng rnd(2)=2 @next_ident mkobj.c:521
-rng rn2(6)=5 @mksobj_init mkobj.c:971
+rng rnd(2)=2 @next_ident mkobj.c:528
+rng rn2(6)=5 @mksobj_init mkobj.c:978
 msg a - a slime mold
-rng rn2(100)=79 @makewish zap.c:6422
+rng rn2(100)=79 @makewish zap.c:6470
 hero ident=47 pack=[{"o_id":43,"otyp":285,"quan":2,"spe":1,"corpsenm":-1,"owt":10,"known":1,"dknown":1,"age":1,"invlet":97},{"o_id":44,"otyp":285,"quan":1,"spe":2,"corpsenm":-1,"owt":5,"known":1,"dknown":1,"age":1,"invlet":98}]
 cmd key i
 menu Comestibles

@@ -88,68 +88,68 @@ vitals 271 born=1 died=0 flags=0
 cmd key ^W
 ask For what do you wish?
 cmd line papaya
-rng rnd(2)=1 @next_ident mkobj.c:521
-rng rn2(6)=0 @mksobj_init mkobj.c:971
+rng rnd(2)=1 @next_ident mkobj.c:528
+rng rn2(6)=0 @mksobj_init mkobj.c:978
 msg a - 2 papayas.
-rng rn2(100)=95 @makewish zap.c:6422
+rng rn2(100)=95 @makewish zap.c:6470
 hero ident=99 pack=[{"o_id":97,"otyp":438,"quan":6000,"spe":0,"corpsenm":-1,"owt":60,"known":1,"age":1,"invlet":36},{"o_id":98,"otyp":285,"quan":2,"spe":1,"corpsenm":-1,"owt":10,"known":1,"dknown":1,"age":1,"invlet":97}]
 cmd key k
 rng rn2(12)=6 @mcalcmove mon.c:1164
-rng rn2(70)=53 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=53 @maybe_generate_rnd_mon allmain.c:175
 rng rn2(200)=34 @dosounds sounds.c:313
-rng rn2(67)=3 @moveloop_core allmain.c:360
+rng rn2(67)=3 @moveloop_core allmain.c:376
 mon 75 movement=12
 hero y=8 moves=2 ux0=21 uy0=9 track={"cnt":1,"pnt":1,"sq":[[21,8]]}
 cmd key k
-rng rn2(5)=0 @distfleeck monmove.c:538
+rng rn2(5)=0 @distfleeck monmove.c:539
 rng rn2(1)=0 @move_special priest.c:85
 rng rn2(2)=1 @move_special priest.c:85
 rng rn2(3)=0 @move_special priest.c:85
 rng rn2(4)=3 @move_special priest.c:85
 rng rn2(5)=4 @move_special priest.c:85
-rng rn2(5)=3 @distfleeck monmove.c:538
+rng rn2(5)=3 @distfleeck monmove.c:539
 rng rn2(12)=8 @mcalcmove mon.c:1164
-rng rn2(70)=40 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=40 @maybe_generate_rnd_mon allmain.c:175
 rng rn2(200)=104 @dosounds sounds.c:313
-rng rn2(67)=37 @moveloop_core allmain.c:360
+rng rn2(67)=37 @moveloop_core allmain.c:376
 mon 75 y=4 mux=21 muy=7
 hero y=7 moves=3 uy0=8 track={"cnt":2,"pnt":2,"sq":[[21,8],[21,7]]}
 cmd key k
 msg "Velkommen, wizard!  Welcome to Njalindoeng's delicatessen!"
-rng rn2(5)=4 @distfleeck monmove.c:538
-rng rn2(5)=0 @distfleeck monmove.c:538
+rng rn2(5)=4 @distfleeck monmove.c:539
+rng rn2(5)=0 @distfleeck monmove.c:539
 rng rn2(12)=7 @mcalcmove mon.c:1164
-rng rn2(70)=9 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=9 @maybe_generate_rnd_mon allmain.c:175
 rng rn2(200)=52 @dosounds sounds.c:313
-rng rn2(67)=17 @moveloop_core allmain.c:360
+rng rn2(67)=17 @moveloop_core allmain.c:376
 sq 20 4 pile=[{"o_id":87,"otyp":293,"quan":1,"spe":0,"corpsenm":-1,"owt":20,"known":1,"dknown":1,"age":1}]
 sq 21 4 pile=[{"o_id":90,"otyp":322,"quan":1,"spe":0,"corpsenm":0,"owt":20,"blessed":1,"known":1,"dknown":1,"age":1}]
 sq 22 4 pile=[{"o_id":94,"otyp":264,"quan":2,"spe":0,"corpsenm":-1,"owt":20,"known":1,"dknown":1,"age":1}]
 mon 75 muy=6 eshk={"following":0,"shk":[21,5],"shd":[21,6],"shoptype":19,"shoproom":3,"billct":0,"robbed":0,"credit":0,"debit":0,"loan":0,"surcharge":0,"dismiss_kops":0,"shdnum":0,"shdlevel":1,"break_seq":0,"seq_peaceful":0,"visitct":1,"customer":"wizard","shknam":"Njalindoeng","bill":[]}
 hero y=6 moves=4 uy0=7 ushops=[3] track={"cnt":3,"pnt":3,"sq":[[21,8],[21,7],[21,6]]}
 cmd key s
-rng rn2(5)=3 @distfleeck monmove.c:538
-rng rn2(5)=3 @distfleeck monmove.c:538
+rng rn2(5)=3 @distfleeck monmove.c:539
+rng rn2(5)=3 @distfleeck monmove.c:539
 rng rn2(12)=9 @mcalcmove mon.c:1164
-rng rn2(70)=60 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=60 @maybe_generate_rnd_mon allmain.c:175
 rng rn2(200)=189 @dosounds sounds.c:313
-rng rn2(67)=6 @moveloop_core allmain.c:360
+rng rn2(67)=6 @moveloop_core allmain.c:376
 hero moves=5 track={"cnt":4,"pnt":4,"sq":[[21,8],[21,7],[21,6],[21,6]]}
 cmd key s
-rng rn2(5)=0 @distfleeck monmove.c:538
-rng rn2(5)=1 @distfleeck monmove.c:538
+rng rn2(5)=0 @distfleeck monmove.c:539
+rng rn2(5)=1 @distfleeck monmove.c:539
 rng rn2(12)=5 @mcalcmove mon.c:1164
-rng rn2(70)=4 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=4 @maybe_generate_rnd_mon allmain.c:175
 rng rn2(200)=2 @dosounds sounds.c:313
-rng rn2(67)=11 @moveloop_core allmain.c:360
+rng rn2(67)=11 @moveloop_core allmain.c:376
 hero moves=6 track={"cnt":5,"pnt":5,"sq":[[21,8],[21,7],[21,6],[21,6],[21,6]]}
 cmd key k
-rng rn2(5)=4 @distfleeck monmove.c:538
-rng rn2(5)=0 @distfleeck monmove.c:538
+rng rn2(5)=4 @distfleeck monmove.c:539
+rng rn2(5)=0 @distfleeck monmove.c:539
 rng rn2(12)=0 @mcalcmove mon.c:1164
-rng rn2(70)=19 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=19 @maybe_generate_rnd_mon allmain.c:175
 rng rn2(200)=35 @dosounds sounds.c:313
-rng rn2(67)=29 @moveloop_core allmain.c:360
+rng rn2(67)=29 @moveloop_core allmain.c:376
 sq 20 3 pile=[{"o_id":85,"otyp":296,"quan":2,"spe":-5,"corpsenm":70,"owt":20,"dknown":1,"age":1}]
 sq 21 3 pile=[{"o_id":88,"otyp":293,"quan":1,"spe":0,"corpsenm":-1,"owt":20,"known":1,"dknown":1,"age":1}]
 sq 22 3 pile=[{"o_id":92,"otyp":319,"quan":1,"spe":0,"corpsenm":0,"owt":20,"known":1,"dknown":1,"age":1}]
@@ -158,18 +158,18 @@ sq 23 4 pile=[{"o_id":96,"otyp":264,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"kno
 mon 75 muy=5 movement=24
 hero y=5 moves=7 uy0=6 ushops0=[3] track={"cnt":6,"pnt":6,"sq":[[21,8],[21,7],[21,6],[21,6],[21,6],[21,5]]}
 cmd key h
-rng rn2(5)=2 @distfleeck monmove.c:538
-rng rn2(5)=3 @distfleeck monmove.c:538
-rng rn2(5)=4 @distfleeck monmove.c:538
+rng rn2(5)=2 @distfleeck monmove.c:539
+rng rn2(5)=3 @distfleeck monmove.c:539
+rng rn2(5)=4 @distfleeck monmove.c:539
 rng rn2(1)=0 @move_special priest.c:85
 rng rn2(2)=1 @move_special priest.c:85
 rng rn2(3)=2 @move_special priest.c:85
 rng rn2(4)=2 @move_special priest.c:85
-rng rn2(5)=3 @distfleeck monmove.c:538
+rng rn2(5)=3 @distfleeck monmove.c:539
 rng rn2(12)=11 @mcalcmove mon.c:1164
-rng rn2(70)=34 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=34 @maybe_generate_rnd_mon allmain.c:175
 rng rn2(200)=19 @dosounds sounds.c:313
-rng rn2(67)=29 @moveloop_core allmain.c:360
+rng rn2(67)=29 @moveloop_core allmain.c:376
 sq 19 3 pile=[{"o_id":81,"otyp":291,"quan":1,"spe":0,"corpsenm":-1,"owt":5,"known":1,"dknown":1,"age":1}]
 mon 75 x=20 mux=20 movement=12
 hero x=20 moves=8 uy0=5 track={"cnt":7,"pnt":7,"sq":[[21,8],[21,7],[21,6],[21,6],[21,6],[21,5],[20,5]]}
@@ -179,14 +179,14 @@ cmd yn a
 msg You drop 2 papayas.
 ask Njalindoeng offers 17 gold pieces for your papayas.  Sell them?
 cmd yn y
-rng rnd(2)=2 @next_ident mkobj.c:521
+rng rnd(2)=2 @next_ident mkobj.c:528
 msg You sold 2 papayas for 17 gold pieces.
-rng rn2(5)=3 @distfleeck monmove.c:538
-rng rn2(5)=1 @distfleeck monmove.c:538
+rng rn2(5)=3 @distfleeck monmove.c:539
+rng rn2(5)=1 @distfleeck monmove.c:539
 rng rn2(12)=2 @mcalcmove mon.c:1164
-rng rn2(70)=68 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=68 @maybe_generate_rnd_mon allmain.c:175
 rng rn2(200)=149 @dosounds sounds.c:313
-rng rn2(67)=6 @moveloop_core allmain.c:360
+rng rn2(67)=6 @moveloop_core allmain.c:376
 sq 20 5 pile=[{"o_id":98,"otyp":285,"quan":2,"spe":1,"corpsenm":-1,"owt":10,"known":1,"dknown":1,"age":1,"invlet":97}]
 mon 75 x=21 y=5 movement=24 minvent=[{"o_id":79,"otyp":438,"quan":3743,"spe":0,"corpsenm":-1,"owt":37,"known":1,"age":1},{"o_id":77,"otyp":417,"quan":1,"spe":6,"corpsenm":-1,"owt":7,"age":1},{"o_id":76,"otyp":221,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"age":1}]
 hero moves=9 ident=101 gold=6017 track={"cnt":8,"pnt":8,"sq":[[21,8],[21,7],[21,6],[21,6],[21,6],[21,5],[20,5],[20,5]]} pack=[{"o_id":97,"otyp":438,"quan":6017,"spe":0,"corpsenm":-1,"owt":60,"known":1,"age":1,"invlet":36}]

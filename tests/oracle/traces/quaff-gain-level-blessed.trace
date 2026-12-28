@@ -3,12 +3,12 @@
 # race: human
 # gender: female
 # align: neutral
-# St: 18/01
-# Dx: 12
+# St: 18/02
+# Dx: 16
 # Co: 18
-# In: 10
+# In: 9
 # Wi: 7
-# Ch: 8
+# Ch: 7
 # hp: 16
 # hpmax: 16
 # pw: 2
@@ -22,18 +22,21 @@
 # encumbrance: Unencumbered
 # setup: quaff-gain-level-blessed.lua
 # debug_flags: mongen=off hunger=off
-# end-St: 18/01
-# end-Dx: 12
+# seed: 2179237007
+# now: 1797163200
+# script-hash: 3c14eaada30547fc
+# end-St: 18/02
+# end-Dx: 16
 # end-Co: 18
-# end-In: 10
+# end-In: 9
 # end-Wi: 7
-# end-Ch: 8
-# end-hp: 22
-# end-hpmax: 22
+# end-Ch: 7
+# end-hp: 27
+# end-hpmax: 27
 # end-pw: 3
 # end-pwmax: 3
 # end-xl: 2
-# end-exp: 24
+# end-exp: 35
 # end-dlvl: 1
 # end-nutrition: 900
 # end-moves: 2
@@ -43,10 +46,10 @@ cmd key q
 ask What do you want to drink? [e or ?*]
 cmd yn e
 msg You feel more experienced.
-rng rnd(8)=2 @newhp attrib.c:1101
-rng rnd(2)=1 @newhp attrib.c:1103
+rng rnd(8)=6 @newhp attrib.c:1101
+rng rnd(2)=2 @newhp attrib.c:1103
 rng rn2(4)=0 @newpw exper.c:64
 msg Welcome to experience level 2.
-rng rn2(20)=4 @rndexp exper.c:388
-rng rn2(70)=56 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=6 @moveloop_core allmain.c:360
+rng rn2(20)=15 @rndexp exper.c:388
+rng rn2(70)=2 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(88)=42 @moveloop_core allmain.c:376

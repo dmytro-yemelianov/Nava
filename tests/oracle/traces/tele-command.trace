@@ -24,6 +24,7 @@
 # debug_flags: mongen=off hunger=off
 # seed: 2401538039
 # now: 1797163200
+# script-hash: 113ff1fc3a011885
 # end-St: 18/01
 # end-Dx: 11
 # end-Co: 18
@@ -65,6 +66,7 @@ level row 18 typ=20202P{77}20 flags=0O0800{68}0100{8}08 bits=000006{77}00 seenv=
 level row 19 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
 level row 20 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
 level doors n=0
+level dest updest=[10,5,10,5,-1,-1,-1,-1] dndest=[10,5,10,5,-1,-1,-1,-1]
 level stair 70,18 up=1 ladder=0 to=7,5 traversed=0
 level floor
 level regions n=0 list=[]
@@ -72,16 +74,17 @@ level timers n=0 list=[]
 hero x=10 y=5 dnum=0 dlevel=1 hp=1018 hpmax=1018 ulevel=14 str=19 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=56 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=0 ux0=31 uy0=16 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=80000 uen=35 uenmax=35 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=1 uswldtim=0 usick_type=0 uhppeak=1018 ublessed=0 multi=0 mon_moving=0 int=11 wis=9 dex=11 con=18 cha=6 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[2,0,0,352321536],[42,0,0,16777216],[64,0,0,16777216]] track={"cnt":0,"pnt":0,"sq":[]} pack=[{"o_id":54,"otyp":194,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"age":1,"invlet":97}]
 vitals 88 born=1 died=0 flags=0
 vitals 116 born=1 died=0 flags=16
+achieved list=[-23,-24,-25,-26]
 cmd key P
 ask What do you want to put on? [a or ?*]
 cmd yn a
 ask Which ring-finger, Right or Left?
 cmd yn l
 msg a - a silver ring (on left hand).
-rng rn2(70)=67 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(3)=0 @u_calc_moveamt allmain.c:131
-rng rn2(85)=32 @moveloop_core allmain.c:308
-rng rn2(73)=37 @moveloop_core allmain.c:360
+rng rn2(70)=67 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(3)=0 @u_calc_moveamt allmain.c:140
+rng rn2(85)=32 @moveloop_core allmain.c:324
+rng rn2(73)=37 @moveloop_core allmain.c:376
 hero moves=2 umovement=24 props=[[2,0,0,352321536],[42,0,0,16777216],[46,131072,0,0],[64,0,0,16777216]] track={"cnt":1,"pnt":1,"sq":[[10,5]]} pack=[{"o_id":54,"otyp":194,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"dknown":1,"age":1,"owornmask":131072,"invlet":97}]
 cmd key ^T
 rng rnd(79)=35 @safe_teleds teleport.c:737
@@ -89,16 +92,16 @@ rng rn2(21)=11 @safe_teleds teleport.c:738
 msg You materialize in a different location!
 hero x=35 y=11 umovement=12 uhunger=800 ux0=10 uy0=5 uen=5
 cmd key s
-rng rn2(70)=32 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(3)=2 @u_calc_moveamt allmain.c:131
-rng rn2(85)=57 @moveloop_core allmain.c:308
-rng rn2(73)=62 @moveloop_core allmain.c:360
+rng rn2(70)=32 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(3)=2 @u_calc_moveamt allmain.c:140
+rng rn2(85)=57 @moveloop_core allmain.c:324
+rng rn2(73)=62 @moveloop_core allmain.c:376
 hero moves=3 track={"cnt":2,"pnt":2,"sq":[[10,5],[35,11]]}
 cmd key ^T
 msg You lack the energy to teleport.
 cmd key s
-rng rn2(70)=36 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(3)=2 @u_calc_moveamt allmain.c:131
-rng rn2(85)=32 @moveloop_core allmain.c:308
-rng rn2(73)=7 @moveloop_core allmain.c:360
+rng rn2(70)=36 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(3)=2 @u_calc_moveamt allmain.c:140
+rng rn2(85)=32 @moveloop_core allmain.c:324
+rng rn2(73)=7 @moveloop_core allmain.c:376
 hero moves=4 track={"cnt":3,"pnt":3,"sq":[[10,5],[35,11],[35,11]]}

@@ -21,9 +21,13 @@ level row 17 typ=20{80} flags=0O{80} bits=00{80} seenv=00{80} roomno=00{80}
 level row 18 typ=20{80} flags=0O{80} bits=00{80} seenv=00{80} roomno=00{80}
 level row 19 typ=20{80} flags=0O{80} bits=00{80} seenv=00{80} roomno=00{80}
 level row 20 typ=20{80} flags=0O{80} bits=00{80} seenv=00{80} roomno=00{80}
+level doors n=0
+level dest updest=[8,5,8,5,-1,-1,-1,-1] dndest=[8,5,8,5,-1,-1,-1,-1]
 level stair 21,6 up=1 ladder=0 to=7,5 traversed=0
 level floor
-hero x=8 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=23 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=60 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=6 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=0 ux0=22 uy0=17 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=2 uenmax=2 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 multi=0 mon_moving=0 multi_reason="" props=[[2,0,0,352321536]] track={"cnt":0,"pnt":0,"sq":[]} pack=[{"o_id":55,"otyp":27,"quan":1,"spe":1,"corpsenm":-1,"owt":30,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":256,"invlet":97},{"o_id":57,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":1024,"invlet":98},{"o_id":58,"otyp":150,"quan":1,"spe":3,"corpsenm":-1,"owt":30,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":8,"invlet":99},{"o_id":59,"otyp":293,"quan":1,"spe":0,"corpsenm":-1,"owt":20,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":100}]
+level regions n=0 list=[]
+level timers n=0 list=[]
+hero x=8 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=23 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=60 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=6 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=0 ux0=22 uy0=17 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=2 uenmax=2 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 multi=0 mon_moving=0 int=9 wis=9 dex=9 con=16 cha=9 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[2,0,0,352321536]] track={"cnt":0,"pnt":0,"sq":[]} pack=[{"o_id":55,"otyp":27,"quan":1,"spe":1,"corpsenm":-1,"owt":30,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":256,"invlet":97},{"o_id":57,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":1024,"invlet":98},{"o_id":58,"otyp":150,"quan":1,"spe":3,"corpsenm":-1,"owt":30,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":8,"invlet":99},{"o_id":59,"otyp":293,"quan":1,"spe":0,"corpsenm":-1,"owt":20,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":100}]
 mon 60 mnum=165 species=165 cham=-1 x=9 y=5 mux=0 muy=0 mhp=4 mhpmax=4 m_lev=1 movement=0 mtame=0 mpeaceful=0 malign=3 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] female=1 meverseen=1
 hero ident=61
 vitals 165 born=1 died=0 flags=0
@@ -608,7 +612,7 @@ hero ident=169
 vitals 165 born=13 died=0 flags=0
 case 36 dren hvm mc=0 resist=0 seed=4036 aatyp=1 adtyp=16 damn=2 damd=6 magr=0 mdef=167 damage=4 dieroll=10
 rng 643 rn2(10)=8 @mhitm_mgc_atk_negated uhitm.c:87 raw=[8/10]
-rng 644 rn2(4)=3 @mhitm_ad_dren uhitm.c:2426 raw=[3/4]
+rng 644 rn2(4)=3 @mhitm_ad_dren uhitm.c:2442 raw=[3/4]
 mhm damage=0 hitflags=0 done=0 permdmg=0 specialdmg=0 dieroll=10
 cleanup
 mongone 167
@@ -618,7 +622,7 @@ hero ident=173
 vitals 165 born=14 died=0 flags=0
 case 37 dren hvm mc=0 resist=1 seed=4037 aatyp=1 adtyp=16 damn=2 damd=6 magr=0 mdef=169 damage=4 dieroll=10
 rng 658 rn2(10)=7 @mhitm_mgc_atk_negated uhitm.c:87 raw=[7/10]
-rng 659 rn2(4)=2 @mhitm_ad_dren uhitm.c:2426 raw=[2/4]
+rng 659 rn2(4)=2 @mhitm_ad_dren uhitm.c:2442 raw=[2/4]
 mhm damage=0 hitflags=0 done=0 permdmg=0 specialdmg=0 dieroll=10
 cleanup
 mongone 169
@@ -647,9 +651,9 @@ vitals 109 born=1 died=0 flags=16
 case 40 dren mvh mc=0 resist=0 seed=4040 aatyp=1 adtyp=16 damn=2 damd=6 magr=179 mdef=0 damage=4 dieroll=10
 rng 703 rn2(10)=7 @mhitm_mgc_atk_negated uhitm.c:87 raw=[7/10]
 msg The energy vortex hits!
-rng 704 rn2(4)=0 @mhitm_ad_dren uhitm.c:2432 raw=[0/4]
-rng 705 rnd(4)=4 @drain_en trap.c:5222 raw=[3/4]
-rng 706 rnd(2)=2 @drain_en trap.c:5230 raw=[1/2]
+rng 704 rn2(4)=0 @mhitm_ad_dren uhitm.c:2448 raw=[0/4]
+rng 705 rnd(4)=4 @drain_en trap.c:5243 raw=[3/4]
+rng 706 rnd(2)=2 @drain_en trap.c:5251 raw=[1/2]
 msg You feel your magical energy drain away!
 hero uen=0 uenmax=0
 mhm damage=0 hitflags=0 done=0 permdmg=0 specialdmg=0 dieroll=10
@@ -663,7 +667,7 @@ vitals 109 born=2 died=0 flags=16
 case 41 dren mvh mc=0 resist=1 seed=4041 aatyp=1 adtyp=16 damn=2 damd=6 magr=181 mdef=0 damage=4 dieroll=10
 rng 712 rn2(10)=2 @mhitm_mgc_atk_negated uhitm.c:87 raw=[2/10]
 msg The energy vortex hits!
-rng 713 rn2(4)=2 @mhitm_ad_dren uhitm.c:2432 raw=[2/4]
+rng 713 rn2(4)=2 @mhitm_ad_dren uhitm.c:2448 raw=[2/4]
 mhm damage=0 hitflags=0 done=0 permdmg=0 specialdmg=0 dieroll=10
 cleanup
 mongone 181
@@ -675,7 +679,7 @@ vitals 109 born=3 died=0 flags=16
 case 42 dren mvh mc=1 resist=0 seed=4042 aatyp=1 adtyp=16 damn=2 damd=6 magr=182 mdef=0 damage=4 dieroll=10
 rng 724 rn2(10)=9 @mhitm_mgc_atk_negated uhitm.c:87 raw=[9/10]
 msg The energy vortex hits!
-rng 725 rn2(4)=1 @mhitm_ad_dren uhitm.c:2432 raw=[1/4]
+rng 725 rn2(4)=1 @mhitm_ad_dren uhitm.c:2448 raw=[1/4]
 mhm damage=0 hitflags=0 done=0 permdmg=0 specialdmg=0 dieroll=10
 cleanup
 mongone 182
@@ -687,9 +691,9 @@ vitals 109 born=4 died=0 flags=16
 case 43 dren mvh mc=1 resist=1 seed=4043 aatyp=1 adtyp=16 damn=2 damd=6 magr=185 mdef=0 damage=4 dieroll=10
 rng 736 rn2(10)=9 @mhitm_mgc_atk_negated uhitm.c:87 raw=[9/10]
 msg The energy vortex hits!
-rng 737 rn2(4)=0 @mhitm_ad_dren uhitm.c:2432 raw=[0/4]
-rng 738 rnd(4)=3 @drain_en trap.c:5222 raw=[2/4]
-rng 739 rnd(1)=1 @drain_en trap.c:5230 raw=[0/1]
+rng 737 rn2(4)=0 @mhitm_ad_dren uhitm.c:2448 raw=[0/4]
+rng 738 rnd(4)=3 @drain_en trap.c:5243 raw=[2/4]
+rng 739 rnd(1)=1 @drain_en trap.c:5251 raw=[0/1]
 msg You feel your magical energy drain away!
 hero uen=0 uenmax=1
 mhm damage=0 hitflags=0 done=0 permdmg=0 specialdmg=0 dieroll=10
@@ -704,7 +708,7 @@ vitals 109 born=5 died=0 flags=16
 vitals 165 born=17 died=0 flags=0
 case 44 dren mvm mc=0 resist=0 seed=4044 aatyp=1 adtyp=16 damn=2 damd=6 magr=187 mdef=189 damage=4 dieroll=10
 rng 765 rn2(10)=2 @mhitm_mgc_atk_negated uhitm.c:87 raw=[2/10]
-rng 766 rn2(4)=0 @mhitm_ad_dren uhitm.c:2437 raw=[0/4]
+rng 766 rn2(4)=0 @mhitm_ad_dren uhitm.c:2453 raw=[0/4]
 mhm damage=0 hitflags=0 done=0 permdmg=0 specialdmg=0 dieroll=10
 cleanup
 mongone 189
@@ -717,7 +721,7 @@ vitals 109 born=6 died=0 flags=16
 vitals 165 born=18 died=0 flags=0
 case 45 dren mvm mc=0 resist=1 seed=4045 aatyp=1 adtyp=16 damn=2 damd=6 magr=192 mdef=193 damage=4 dieroll=10
 rng 787 rn2(10)=2 @mhitm_mgc_atk_negated uhitm.c:87 raw=[2/10]
-rng 788 rn2(4)=2 @mhitm_ad_dren uhitm.c:2437 raw=[2/4]
+rng 788 rn2(4)=2 @mhitm_ad_dren uhitm.c:2453 raw=[2/4]
 mhm damage=0 hitflags=0 done=0 permdmg=0 specialdmg=0 dieroll=10
 cleanup
 mongone 193
@@ -751,13 +755,13 @@ mon 207 mnum=165 species=165 cham=-1 x=9 y=5 mux=0 muy=0 mhp=5 mhpmax=5 m_lev=1 
 hero ident=208
 vitals 165 born=21 died=0 flags=0
 case 48 drli hvm mc=0 resist=0 seed=4048 aatyp=2 adtyp=15 damn=2 damd=6 magr=0 mdef=207 damage=4 dieroll=10
-rng 847 rn2(3)=0 @mhitm_ad_drli uhitm.c:2451 raw=[0/3]
+rng 847 rn2(3)=0 @mhitm_ad_drli uhitm.c:2467 raw=[0/3]
 rng 848 rn2(10)=8 @mhitm_mgc_atk_negated uhitm.c:87 raw=[8/10]
-rng 849 d(2,6)=6 @mhitm_ad_drli uhitm.c:2453 raw=[1/6,3/6]
+rng 849 d(2,6)=6 @mhitm_ad_drli uhitm.c:2469 raw=[1/6,3/6]
 msg The gnome becomes weaker!
 msg The gnome dies!
-rng 850 rn2(6)=1 @xkilled mon.c:3587 raw=[1/6]
-rng 851 rn2(3)=2 @corpse_chance mon.c:3248 raw=[2/3]
+rng 850 rn2(6)=1 @xkilled mon.c:3605 raw=[1/6]
+rng 851 rn2(3)=2 @corpse_chance mon.c:3264 raw=[2/3]
 mon 207 mhp=0 mhpmax=2 mstate=2
 hero alignrecord=3 uexp=7
 vitals 165 born=21 died=1 flags=0
@@ -770,7 +774,7 @@ mon 208 mnum=240 species=240 cham=-1 x=9 y=5 mux=0 muy=0 mhp=5 mhpmax=5 m_lev=1 
 hero ident=210
 vitals 240 born=1 died=0 flags=16
 case 49 drli hvm mc=0 resist=1 seed=4049 aatyp=2 adtyp=15 damn=2 damd=6 magr=0 mdef=208 damage=4 dieroll=10
-rng 858 rn2(3)=2 @mhitm_ad_drli uhitm.c:2451 raw=[2/3]
+rng 858 rn2(3)=2 @mhitm_ad_drli uhitm.c:2467 raw=[2/3]
 mhm damage=4 hitflags=0 done=0 permdmg=0 specialdmg=0 dieroll=10
 cleanup
 mongone 208
@@ -779,7 +783,7 @@ mon 210 mnum=165 species=165 cham=-1 x=9 y=5 mux=0 muy=0 mhp=2 mhpmax=2 m_lev=1 
 hero ident=212
 vitals 165 born=22 died=1 flags=0
 case 50 drli hvm mc=1 resist=0 seed=4050 aatyp=2 adtyp=15 damn=2 damd=6 magr=0 mdef=210 damage=4 dieroll=10
-rng 873 rn2(3)=1 @mhitm_ad_drli uhitm.c:2451 raw=[1/3]
+rng 873 rn2(3)=1 @mhitm_ad_drli uhitm.c:2467 raw=[1/3]
 mhm damage=4 hitflags=0 done=0 permdmg=0 specialdmg=0 dieroll=10
 cleanup
 mongone 210
@@ -788,7 +792,7 @@ mon 212 mnum=240 species=240 cham=-1 x=9 y=5 mux=0 muy=0 mhp=6 mhpmax=6 m_lev=1 
 hero ident=216
 vitals 240 born=2 died=0 flags=16
 case 51 drli hvm mc=1 resist=1 seed=4051 aatyp=2 adtyp=15 damn=2 damd=6 magr=0 mdef=212 damage=4 dieroll=10
-rng 886 rn2(3)=2 @mhitm_ad_drli uhitm.c:2451 raw=[2/3]
+rng 886 rn2(3)=2 @mhitm_ad_drli uhitm.c:2467 raw=[2/3]
 mhm damage=4 hitflags=0 done=0 permdmg=0 specialdmg=0 dieroll=10
 cleanup
 mongone 212
@@ -798,7 +802,7 @@ hero ident=217 props=[[2,0,0,352321536],[68,65536,0,0]]
 vitals 226 born=1 died=0 flags=16
 case 52 drli mvh mc=0 resist=0 seed=4052 aatyp=2 adtyp=15 damn=2 damd=6 magr=216 mdef=0 damage=4 dieroll=10
 msg The vampire bat bites!
-rng 894 rn2(3)=1 @mhitm_ad_drli uhitm.c:2482 raw=[1/3]
+rng 894 rn2(3)=1 @mhitm_ad_drli uhitm.c:2498 raw=[1/3]
 mhm damage=4 hitflags=0 done=0 permdmg=0 specialdmg=0 dieroll=10
 cleanup
 mongone 216
@@ -809,7 +813,7 @@ hero ident=218 props=[[2,0,0,352321536],[9,0,0,67108864],[68,65536,0,0]]
 vitals 226 born=2 died=0 flags=16
 case 53 drli mvh mc=0 resist=1 seed=4053 aatyp=2 adtyp=15 damn=2 damd=6 magr=217 mdef=0 damage=4 dieroll=10
 msg The fog cloud bites!
-rng 900 rn2(3)=0 @mhitm_ad_drli uhitm.c:2482 raw=[0/3]
+rng 900 rn2(3)=0 @mhitm_ad_drli uhitm.c:2498 raw=[0/3]
 mhm damage=4 hitflags=0 done=0 permdmg=0 specialdmg=0 dieroll=10
 cleanup
 mongone 217
@@ -820,7 +824,7 @@ hero ident=220 props=[[2,0,0,352321536],[59,2,0,0],[68,65536,0,0]] pack=[{"o_id"
 vitals 226 born=3 died=0 flags=16
 case 54 drli mvh mc=1 resist=0 seed=4054 aatyp=2 adtyp=15 damn=2 damd=6 magr=218 mdef=0 damage=4 dieroll=10
 msg The fog cloud bites!
-rng 912 rn2(3)=0 @mhitm_ad_drli uhitm.c:2482 raw=[0/3]
+rng 912 rn2(3)=0 @mhitm_ad_drli uhitm.c:2498 raw=[0/3]
 rng 913 rn2(10)=6 @mhitm_mgc_atk_negated uhitm.c:87 raw=[6/10]
 msg You avoid harm.
 mhm damage=4 hitflags=0 done=0 permdmg=0 specialdmg=0 dieroll=10
@@ -833,7 +837,7 @@ hero ident=223 props=[[2,0,0,352321536],[9,0,0,67108864],[59,2,0,0],[68,65536,0,
 vitals 226 born=4 died=0 flags=16
 case 55 drli mvh mc=1 resist=1 seed=4055 aatyp=2 adtyp=15 damn=2 damd=6 magr=220 mdef=0 damage=4 dieroll=10
 msg The vampire bat bites!
-rng 925 rn2(3)=1 @mhitm_ad_drli uhitm.c:2482 raw=[1/3]
+rng 925 rn2(3)=1 @mhitm_ad_drli uhitm.c:2498 raw=[1/3]
 mhm damage=4 hitflags=0 done=0 permdmg=0 specialdmg=0 dieroll=10
 cleanup
 mongone 220
@@ -845,7 +849,7 @@ hero ident=226
 vitals 165 born=23 died=1 flags=0
 vitals 226 born=5 died=0 flags=16
 case 56 drli mvm mc=0 resist=0 seed=4056 aatyp=2 adtyp=15 damn=2 damd=6 magr=223 mdef=225 damage=4 dieroll=10
-rng 941 rn2(3)=1 @mhitm_ad_drli uhitm.c:2495 raw=[1/3]
+rng 941 rn2(3)=1 @mhitm_ad_drli uhitm.c:2511 raw=[1/3]
 mhm damage=4 hitflags=0 done=0 permdmg=0 specialdmg=0 dieroll=10
 cleanup
 mongone 225
@@ -857,7 +861,7 @@ hero ident=229
 vitals 226 born=6 died=0 flags=16
 vitals 240 born=3 died=0 flags=16
 case 57 drli mvm mc=0 resist=1 seed=4057 aatyp=2 adtyp=15 damn=2 damd=6 magr=226 mdef=227 damage=4 dieroll=10
-rng 954 rn2(3)=0 @mhitm_ad_drli uhitm.c:2495 raw=[0/3]
+rng 954 rn2(3)=0 @mhitm_ad_drli uhitm.c:2511 raw=[0/3]
 mhm damage=4 hitflags=0 done=0 permdmg=0 specialdmg=0 dieroll=10
 cleanup
 mongone 227
@@ -869,7 +873,7 @@ hero ident=235
 vitals 165 born=24 died=1 flags=0
 vitals 226 born=7 died=0 flags=16
 case 58 drli mvm mc=1 resist=0 seed=4058 aatyp=2 adtyp=15 damn=2 damd=6 magr=229 mdef=231 damage=4 dieroll=10
-rng 976 rn2(3)=2 @mhitm_ad_drli uhitm.c:2495 raw=[2/3]
+rng 976 rn2(3)=2 @mhitm_ad_drli uhitm.c:2511 raw=[2/3]
 mhm damage=4 hitflags=0 done=0 permdmg=0 specialdmg=0 dieroll=10
 cleanup
 mongone 231
@@ -881,7 +885,7 @@ hero ident=239
 vitals 226 born=8 died=0 flags=16
 vitals 240 born=4 died=0 flags=16
 case 59 drli mvm mc=1 resist=1 seed=4059 aatyp=2 adtyp=15 damn=2 damd=6 magr=235 mdef=237 damage=4 dieroll=10
-rng 995 rn2(3)=2 @mhitm_ad_drli uhitm.c:2495 raw=[2/3]
+rng 995 rn2(3)=2 @mhitm_ad_drli uhitm.c:2511 raw=[2/3]
 mhm damage=4 hitflags=0 done=0 permdmg=0 specialdmg=0 dieroll=10
 cleanup
 mongone 237
@@ -893,7 +897,7 @@ vitals 165 born=25 died=1 flags=0
 case 60 fire hvm mc=0 resist=0 seed=4060 aatyp=1 adtyp=2 damn=2 damd=6 magr=0 mdef=239 damage=4 dieroll=10
 rng 1006 rn2(10)=3 @mhitm_mgc_atk_negated uhitm.c:87 raw=[3/10]
 msg The gnome is on fire!
-rng 1007 rn2(5)=3 @destroy_items_real zap.c:5999 raw=[3/5]
+rng 1007 rn2(5)=3 @destroy_items_real zap.c:6049 raw=[3/5]
 mhm damage=4 hitflags=0 done=0 permdmg=0 specialdmg=0 dieroll=10
 cleanup
 mongone 239
@@ -905,7 +909,7 @@ case 61 fire hvm mc=0 resist=1 seed=4061 aatyp=1 adtyp=2 damn=2 damd=6 magr=0 md
 rng 1017 rn2(10)=5 @mhitm_mgc_atk_negated uhitm.c:87 raw=[5/10]
 msg The gnome is on fire!
 msg The fire doesn't heat the gnome!
-rng 1018 rn2(5)=1 @destroy_items_real zap.c:5999 raw=[1/5]
+rng 1018 rn2(5)=1 @destroy_items_real zap.c:6049 raw=[1/5]
 mhm damage=0 hitflags=0 done=0 permdmg=0 specialdmg=0 dieroll=10
 cleanup
 mongone 241
@@ -916,9 +920,9 @@ vitals 165 born=27 died=1 flags=0
 case 62 fire hvm mc=1 resist=0 seed=4062 aatyp=1 adtyp=2 damn=2 damd=6 magr=0 mdef=242 damage=4 dieroll=10
 rng 1049 rn2(10)=9 @mhitm_mgc_atk_negated uhitm.c:87 raw=[9/10]
 msg The gnome is on fire!
-rng 1050 rn2(5)=1 @destroy_items_real zap.c:5999 raw=[1/5]
-rng 1051 rnd(6)=3 @maybe_destroy_item zap.c:5843 raw=[2/6]
-rng 1052 rn2(3)=2 @maybe_destroy_item zap.c:5898 raw=[2/3]
+rng 1050 rn2(5)=1 @destroy_items_real zap.c:6049 raw=[1/5]
+rng 1051 rnd(6)=3 @maybe_destroy_item zap.c:5893 raw=[2/6]
+rng 1052 rn2(3)=2 @maybe_destroy_item zap.c:5948 raw=[2/3]
 mhm damage=4 hitflags=0 done=0 permdmg=0 specialdmg=0 dieroll=10
 cleanup
 mongone 242
@@ -939,8 +943,8 @@ case 64 fire mvh mc=0 resist=0 seed=4064 aatyp=1 adtyp=2 damn=2 damd=6 magr=254 
 msg The fire ant hits!
 rng 1087 rn2(10)=8 @mhitm_mgc_atk_negated uhitm.c:87 raw=[8/10]
 msg You're on fire!
-rng 1088 rn2(20)=1 @mhitm_ad_fire uhitm.c:2579 raw=[1/20]
-rng 1089 rn2(5)=0 @destroy_items_real zap.c:5999 raw=[0/5]
+rng 1088 rn2(20)=1 @mhitm_ad_fire uhitm.c:2595 raw=[1/20]
+rng 1089 rn2(5)=0 @destroy_items_real zap.c:6049 raw=[0/5]
 mhm damage=4 hitflags=0 done=0 permdmg=0 specialdmg=0 dieroll=10
 cleanup
 mongone 254
@@ -954,7 +958,7 @@ msg The fire ant hits!
 rng 1096 rn2(10)=2 @mhitm_mgc_atk_negated uhitm.c:87 raw=[2/10]
 msg You're on fire!
 msg The fire doesn't feel hot!
-rng 1097 rn2(20)=18 @mhitm_ad_fire uhitm.c:2579 raw=[18/20]
+rng 1097 rn2(20)=18 @mhitm_ad_fire uhitm.c:2595 raw=[18/20]
 mon 256 seen_resistance=2
 mhm damage=0 hitflags=0 done=0 permdmg=0 specialdmg=0 dieroll=10
 cleanup
@@ -992,7 +996,7 @@ vitals 3 born=5 died=0 flags=0
 vitals 165 born=29 died=1 flags=0
 case 68 fire mvm mc=0 resist=0 seed=4068 aatyp=1 adtyp=2 damn=2 damd=6 magr=265 mdef=266 damage=4 dieroll=10
 rng 1139 rn2(10)=1 @mhitm_mgc_atk_negated uhitm.c:87 raw=[1/10]
-rng 1140 rn2(5)=2 @destroy_items_real zap.c:5999 raw=[2/5]
+rng 1140 rn2(5)=2 @destroy_items_real zap.c:6049 raw=[2/5]
 mhm damage=4 hitflags=0 done=0 permdmg=0 specialdmg=0 dieroll=10
 cleanup
 mongone 266
@@ -1005,7 +1009,7 @@ vitals 3 born=6 died=0 flags=0
 vitals 165 born=30 died=1 flags=0
 case 69 fire mvm mc=0 resist=1 seed=4069 aatyp=1 adtyp=2 damn=2 damd=6 magr=268 mdef=269 damage=4 dieroll=10
 rng 1167 rn2(10)=4 @mhitm_mgc_atk_negated uhitm.c:87 raw=[4/10]
-rng 1168 rn2(5)=2 @destroy_items_real zap.c:5999 raw=[2/5]
+rng 1168 rn2(5)=2 @destroy_items_real zap.c:6049 raw=[2/5]
 mhm damage=0 hitflags=0 done=0 permdmg=0 specialdmg=0 dieroll=10
 cleanup
 mongone 269
@@ -1030,7 +1034,7 @@ vitals 3 born=8 died=0 flags=0
 vitals 165 born=32 died=1 flags=0
 case 71 fire mvm mc=1 resist=1 seed=4071 aatyp=1 adtyp=2 damn=2 damd=6 magr=277 mdef=278 damage=4 dieroll=10
 rng 1220 rn2(10)=9 @mhitm_mgc_atk_negated uhitm.c:87 raw=[9/10]
-rng 1221 rn2(5)=1 @destroy_items_real zap.c:5999 raw=[1/5]
+rng 1221 rn2(5)=1 @destroy_items_real zap.c:6049 raw=[1/5]
 mhm damage=0 hitflags=0 done=0 permdmg=0 specialdmg=0 dieroll=10
 cleanup
 mongone 278
@@ -1042,7 +1046,7 @@ vitals 165 born=33 died=1 flags=0
 case 72 cold hvm mc=0 resist=0 seed=4072 aatyp=1 adtyp=3 damn=2 damd=6 magr=0 mdef=282 damage=4 dieroll=10
 rng 1243 rn2(10)=2 @mhitm_mgc_atk_negated uhitm.c:87 raw=[2/10]
 msg The gnome is covered in frost!
-rng 1244 rn2(5)=3 @destroy_items_real zap.c:5999 raw=[3/5]
+rng 1244 rn2(5)=3 @destroy_items_real zap.c:6049 raw=[3/5]
 mhm damage=4 hitflags=0 done=0 permdmg=0 specialdmg=0 dieroll=10
 cleanup
 mongone 282
@@ -1054,7 +1058,7 @@ case 73 cold hvm mc=0 resist=1 seed=4073 aatyp=1 adtyp=3 damn=2 damd=6 magr=0 md
 rng 1263 rn2(10)=9 @mhitm_mgc_atk_negated uhitm.c:87 raw=[9/10]
 msg The gnome is covered in frost!
 msg The frost doesn't chill the gnome!
-rng 1264 rn2(5)=1 @destroy_items_real zap.c:5999 raw=[1/5]
+rng 1264 rn2(5)=1 @destroy_items_real zap.c:6049 raw=[1/5]
 mhm damage=0 hitflags=0 done=0 permdmg=0 specialdmg=0 dieroll=10
 cleanup
 mongone 287
@@ -1085,7 +1089,7 @@ msg The winter wolf cub hits!
 rng 1325 rn2(10)=3 @mhitm_mgc_atk_negated uhitm.c:87 raw=[3/10]
 msg You're covered in frost!
 msg The frost doesn't seem cold!
-rng 1326 rn2(20)=9 @mhitm_ad_cold uhitm.c:2660 raw=[9/20]
+rng 1326 rn2(20)=9 @mhitm_ad_cold uhitm.c:2676 raw=[9/20]
 mon 299 seen_resistance=4
 mhm damage=0 hitflags=0 done=0 permdmg=0 specialdmg=0 dieroll=10
 cleanup
@@ -1100,7 +1104,7 @@ msg The winter wolf cub hits!
 rng 1333 rn2(10)=2 @mhitm_mgc_atk_negated uhitm.c:87 raw=[2/10]
 msg You're covered in frost!
 msg The frost doesn't seem cold!
-rng 1334 rn2(20)=10 @mhitm_ad_cold uhitm.c:2660 raw=[10/20]
+rng 1334 rn2(20)=10 @mhitm_ad_cold uhitm.c:2676 raw=[10/20]
 mon 301 seen_resistance=4
 mhm damage=0 hitflags=0 done=0 permdmg=0 specialdmg=0 dieroll=10
 cleanup
@@ -1138,7 +1142,7 @@ vitals 22 born=5 died=0 flags=0
 vitals 165 born=37 died=1 flags=0
 case 80 cold mvm mc=0 resist=0 seed=4080 aatyp=1 adtyp=3 damn=2 damd=6 magr=308 mdef=310 damage=4 dieroll=10
 rng 1385 rn2(10)=0 @mhitm_mgc_atk_negated uhitm.c:87 raw=[0/10]
-rng 1386 rn2(5)=0 @destroy_items_real zap.c:5999 raw=[0/5]
+rng 1386 rn2(5)=0 @destroy_items_real zap.c:6049 raw=[0/5]
 mhm damage=4 hitflags=0 done=0 permdmg=0 specialdmg=0 dieroll=10
 cleanup
 mongone 310
@@ -1151,7 +1155,7 @@ vitals 22 born=6 died=0 flags=0
 vitals 165 born=38 died=1 flags=0
 case 81 cold mvm mc=0 resist=1 seed=4081 aatyp=1 adtyp=3 damn=2 damd=6 magr=314 mdef=316 damage=4 dieroll=10
 rng 1409 rn2(10)=1 @mhitm_mgc_atk_negated uhitm.c:87 raw=[1/10]
-rng 1410 rn2(5)=4 @destroy_items_real zap.c:5999 raw=[4/5]
+rng 1410 rn2(5)=4 @destroy_items_real zap.c:6049 raw=[4/5]
 mhm damage=0 hitflags=0 done=0 permdmg=0 specialdmg=0 dieroll=10
 cleanup
 mongone 316
@@ -1187,7 +1191,7 @@ vitals 165 born=41 died=1 flags=0
 case 84 elec hvm mc=0 resist=0 seed=4084 aatyp=1 adtyp=6 damn=2 damd=6 magr=0 mdef=331 damage=4 dieroll=10
 rng 1484 rn2(10)=6 @mhitm_mgc_atk_negated uhitm.c:87 raw=[6/10]
 msg The gnome is zapped!
-rng 1485 rn2(5)=3 @destroy_items_real zap.c:5999 raw=[3/5]
+rng 1485 rn2(5)=3 @destroy_items_real zap.c:6049 raw=[3/5]
 mhm damage=4 hitflags=0 done=0 permdmg=0 specialdmg=0 dieroll=10
 cleanup
 mongone 331
@@ -1199,7 +1203,7 @@ case 85 elec hvm mc=0 resist=1 seed=4085 aatyp=1 adtyp=6 damn=2 damd=6 magr=0 md
 rng 1497 rn2(10)=2 @mhitm_mgc_atk_negated uhitm.c:87 raw=[2/10]
 msg The gnome is zapped!
 msg The zap doesn't shock the gnome!
-rng 1498 rn2(5)=1 @destroy_items_real zap.c:5999 raw=[1/5]
+rng 1498 rn2(5)=1 @destroy_items_real zap.c:6049 raw=[1/5]
 mhm damage=0 hitflags=0 done=0 permdmg=0 specialdmg=0 dieroll=10
 cleanup
 mongone 334
@@ -1229,8 +1233,8 @@ case 88 elec mvh mc=0 resist=0 seed=4088 aatyp=1 adtyp=6 damn=2 damd=6 magr=346 
 msg The shocking sphere hits!
 rng 1549 rn2(10)=7 @mhitm_mgc_atk_negated uhitm.c:87 raw=[7/10]
 msg You get zapped!
-rng 1550 rn2(20)=0 @mhitm_ad_elec uhitm.c:2718 raw=[0/20]
-rng 1551 rn2(5)=3 @destroy_items_real zap.c:5999 raw=[3/5]
+rng 1550 rn2(20)=0 @mhitm_ad_elec uhitm.c:2734 raw=[0/20]
+rng 1551 rn2(5)=3 @destroy_items_real zap.c:6049 raw=[3/5]
 mhm damage=4 hitflags=0 done=0 permdmg=0 specialdmg=0 dieroll=10
 cleanup
 mongone 346
@@ -1244,8 +1248,8 @@ msg The shocking sphere hits!
 rng 1557 rn2(10)=8 @mhitm_mgc_atk_negated uhitm.c:87 raw=[8/10]
 msg You get zapped!
 msg The zap doesn't shock you!
-rng 1558 rn2(20)=0 @mhitm_ad_elec uhitm.c:2718 raw=[0/20]
-rng 1559 rn2(5)=4 @destroy_items_real zap.c:5999 raw=[4/5]
+rng 1558 rn2(20)=0 @mhitm_ad_elec uhitm.c:2734 raw=[0/20]
+rng 1559 rn2(5)=4 @destroy_items_real zap.c:6049 raw=[4/5]
 mon 347 seen_resistance=32
 mhm damage=0 hitflags=0 done=0 permdmg=0 specialdmg=0 dieroll=10
 cleanup
@@ -1283,7 +1287,7 @@ vitals 31 born=5 died=0 flags=16
 vitals 165 born=45 died=1 flags=0
 case 92 elec mvm mc=0 resist=0 seed=4092 aatyp=1 adtyp=6 damn=2 damd=6 magr=357 mdef=358 damage=4 dieroll=10
 rng 1596 rn2(10)=6 @mhitm_mgc_atk_negated uhitm.c:87 raw=[6/10]
-rng 1597 rn2(5)=4 @destroy_items_real zap.c:5999 raw=[4/5]
+rng 1597 rn2(5)=4 @destroy_items_real zap.c:6049 raw=[4/5]
 mhm damage=4 hitflags=0 done=0 permdmg=0 specialdmg=0 dieroll=10
 cleanup
 mongone 358
@@ -1296,7 +1300,7 @@ vitals 31 born=6 died=0 flags=16
 vitals 165 born=46 died=1 flags=0
 case 93 elec mvm mc=0 resist=1 seed=4093 aatyp=1 adtyp=6 damn=2 damd=6 magr=359 mdef=360 damage=4 dieroll=10
 rng 1617 rn2(10)=0 @mhitm_mgc_atk_negated uhitm.c:87 raw=[0/10]
-rng 1618 rn2(5)=4 @destroy_items_real zap.c:5999 raw=[4/5]
+rng 1618 rn2(5)=4 @destroy_items_real zap.c:6049 raw=[4/5]
 mhm damage=0 hitflags=0 done=0 permdmg=0 specialdmg=0 dieroll=10
 cleanup
 mongone 360
@@ -1363,7 +1367,7 @@ hero ident=388 props=[[2,0,0,352321536],[68,65536,0,0]]
 vitals 6 born=1 died=0 flags=0
 case 100 acid mvh mc=0 resist=0 seed=4100 aatyp=1 adtyp=8 damn=2 damd=6 magr=387 mdef=0 damage=4 dieroll=10
 msg The acid blob hits!
-rng 1742 rn2(3)=1 @mhitm_ad_acid uhitm.c:2753 raw=[1/3]
+rng 1742 rn2(3)=1 @mhitm_ad_acid uhitm.c:2769 raw=[1/3]
 mhm damage=0 hitflags=0 done=0 permdmg=0 specialdmg=0 dieroll=10
 cleanup
 mongone 387
@@ -1374,7 +1378,7 @@ hero ident=389 props=[[2,0,0,352321536],[7,0,0,67108864],[68,65536,0,0]]
 vitals 6 born=2 died=0 flags=0
 case 101 acid mvh mc=0 resist=1 seed=4101 aatyp=1 adtyp=8 damn=2 damd=6 magr=388 mdef=0 damage=4 dieroll=10
 msg The acid blob hits!
-rng 1750 rn2(3)=0 @mhitm_ad_acid uhitm.c:2753 raw=[0/3]
+rng 1750 rn2(3)=0 @mhitm_ad_acid uhitm.c:2769 raw=[0/3]
 msg You're covered in acid, but it seems harmless.
 mon 388 seen_resistance=128
 mhm damage=0 hitflags=0 done=0 permdmg=0 specialdmg=0 dieroll=10
@@ -1387,7 +1391,7 @@ hero ident=392 props=[[2,0,0,352321536],[59,2,0,0],[68,65536,0,0]] pack=[{"o_id"
 vitals 6 born=3 died=0 flags=0
 case 102 acid mvh mc=1 resist=0 seed=4102 aatyp=1 adtyp=8 damn=2 damd=6 magr=389 mdef=0 damage=4 dieroll=10
 msg The acid blob hits!
-rng 1763 rn2(3)=0 @mhitm_ad_acid uhitm.c:2753 raw=[0/3]
+rng 1763 rn2(3)=0 @mhitm_ad_acid uhitm.c:2769 raw=[0/3]
 msg You're covered in acid!  It burns!
 rng 1764 rn2(2)=1 @exercise attrib.c:509 raw=[1/2]
 mhm damage=4 hitflags=0 done=0 permdmg=0 specialdmg=0 dieroll=10
@@ -1400,7 +1404,7 @@ hero ident=394 props=[[2,0,0,352321536],[7,0,0,67108864],[59,2,0,0],[68,65536,0,
 vitals 6 born=4 died=0 flags=0
 case 103 acid mvh mc=1 resist=1 seed=4103 aatyp=1 adtyp=8 damn=2 damd=6 magr=392 mdef=0 damage=4 dieroll=10
 msg The acid blob hits!
-rng 1777 rn2(3)=1 @mhitm_ad_acid uhitm.c:2753 raw=[1/3]
+rng 1777 rn2(3)=1 @mhitm_ad_acid uhitm.c:2769 raw=[1/3]
 mhm damage=0 hitflags=0 done=0 permdmg=0 specialdmg=0 dieroll=10
 cleanup
 mongone 392
@@ -1412,8 +1416,8 @@ hero ident=400
 vitals 6 born=5 died=0 flags=0
 vitals 165 born=53 died=1 flags=0
 case 104 acid mvm mc=0 resist=0 seed=4104 aatyp=1 adtyp=8 damn=2 damd=6 magr=394 mdef=396 damage=4 dieroll=10
-rng 1805 rn2(30)=2 @mhitm_ad_acid uhitm.c:2781 raw=[2/30]
-rng 1806 rn2(6)=4 @mhitm_ad_acid uhitm.c:2783 raw=[4/6]
+rng 1805 rn2(30)=2 @mhitm_ad_acid uhitm.c:2797 raw=[2/30]
+rng 1806 rn2(6)=4 @mhitm_ad_acid uhitm.c:2799 raw=[4/6]
 mhm damage=4 hitflags=0 done=0 permdmg=0 specialdmg=0 dieroll=10
 cleanup
 mongone 396
@@ -1425,8 +1429,8 @@ hero ident=404
 vitals 6 born=6 died=0 flags=0
 vitals 165 born=54 died=1 flags=0
 case 105 acid mvm mc=0 resist=1 seed=4105 aatyp=1 adtyp=8 damn=2 damd=6 magr=400 mdef=401 damage=4 dieroll=10
-rng 1828 rn2(30)=6 @mhitm_ad_acid uhitm.c:2781 raw=[6/30]
-rng 1829 rn2(6)=0 @mhitm_ad_acid uhitm.c:2783 raw=[0/6]
+rng 1828 rn2(30)=6 @mhitm_ad_acid uhitm.c:2797 raw=[6/30]
+rng 1829 rn2(6)=0 @mhitm_ad_acid uhitm.c:2799 raw=[0/6]
 mhm damage=0 hitflags=0 done=0 permdmg=0 specialdmg=0 dieroll=10
 cleanup
 mongone 401
@@ -1438,8 +1442,8 @@ hero ident=412
 vitals 6 born=7 died=0 flags=0
 vitals 165 born=55 died=1 flags=0
 case 106 acid mvm mc=1 resist=0 seed=4106 aatyp=1 adtyp=8 damn=2 damd=6 magr=404 mdef=405 damage=4 dieroll=10
-rng 1863 rn2(30)=16 @mhitm_ad_acid uhitm.c:2781 raw=[16/30]
-rng 1864 rn2(6)=3 @mhitm_ad_acid uhitm.c:2783 raw=[3/6]
+rng 1863 rn2(30)=16 @mhitm_ad_acid uhitm.c:2797 raw=[16/30]
+rng 1864 rn2(6)=3 @mhitm_ad_acid uhitm.c:2799 raw=[3/6]
 mhm damage=4 hitflags=0 done=0 permdmg=0 specialdmg=0 dieroll=10
 cleanup
 mongone 405
@@ -1451,8 +1455,8 @@ hero ident=417
 vitals 6 born=8 died=0 flags=0
 vitals 165 born=56 died=1 flags=0
 case 107 acid mvm mc=1 resist=1 seed=4107 aatyp=1 adtyp=8 damn=2 damd=6 magr=412 mdef=414 damage=4 dieroll=10
-rng 1896 rn2(30)=25 @mhitm_ad_acid uhitm.c:2781 raw=[25/30]
-rng 1897 rn2(6)=3 @mhitm_ad_acid uhitm.c:2783 raw=[3/6]
+rng 1896 rn2(30)=25 @mhitm_ad_acid uhitm.c:2797 raw=[25/30]
+rng 1897 rn2(6)=3 @mhitm_ad_acid uhitm.c:2799 raw=[3/6]
 mhm damage=0 hitflags=0 done=0 permdmg=0 specialdmg=0 dieroll=10
 cleanup
 mongone 414
@@ -1583,36 +1587,36 @@ hero ident=470
 vitals 165 born=65 died=1 flags=0
 case 120 tlpt hvm mc=0 resist=0 seed=4120 aatyp=1 adtyp=23 damn=2 damd=6 magr=0 mdef=469 damage=4 dieroll=10
 rng 2128 rn2(10)=4 @mhitm_mgc_atk_negated uhitm.c:87 raw=[4/10]
-rng 2129 rnd(79)=35 @rloc teleport.c:1850 raw=[34/79]
-rng 2130 rn2(21)=4 @rloc teleport.c:1851 raw=[4/21]
-rng 2131 rnd(79)=4 @rloc teleport.c:1850 raw=[3/79]
-rng 2132 rn2(21)=14 @rloc teleport.c:1851 raw=[14/21]
-rng 2133 rnd(79)=11 @rloc teleport.c:1850 raw=[10/79]
-rng 2134 rn2(21)=11 @rloc teleport.c:1851 raw=[11/21]
-rng 2135 rnd(79)=3 @rloc teleport.c:1850 raw=[2/79]
-rng 2136 rn2(21)=19 @rloc teleport.c:1851 raw=[19/21]
-rng 2137 rnd(79)=25 @rloc teleport.c:1850 raw=[24/79]
-rng 2138 rn2(21)=13 @rloc teleport.c:1851 raw=[13/21]
-rng 2139 rnd(79)=72 @rloc teleport.c:1850 raw=[71/79]
-rng 2140 rn2(21)=16 @rloc teleport.c:1851 raw=[16/21]
-rng 2141 rnd(79)=70 @rloc teleport.c:1850 raw=[69/79]
-rng 2142 rn2(21)=8 @rloc teleport.c:1851 raw=[8/21]
-rng 2143 rnd(79)=30 @rloc teleport.c:1850 raw=[29/79]
-rng 2144 rn2(21)=1 @rloc teleport.c:1851 raw=[1/21]
-rng 2145 rnd(79)=28 @rloc teleport.c:1850 raw=[27/79]
-rng 2146 rn2(21)=3 @rloc teleport.c:1851 raw=[3/21]
-rng 2147 rnd(79)=29 @rloc teleport.c:1850 raw=[28/79]
-rng 2148 rn2(21)=1 @rloc teleport.c:1851 raw=[1/21]
-rng 2149 rnd(79)=33 @rloc teleport.c:1850 raw=[32/79]
-rng 2150 rn2(21)=13 @rloc teleport.c:1851 raw=[13/21]
-rng 2151 rnd(79)=49 @rloc teleport.c:1850 raw=[48/79]
-rng 2152 rn2(21)=5 @rloc teleport.c:1851 raw=[5/21]
-rng 2153 rnd(79)=29 @rloc teleport.c:1850 raw=[28/79]
-rng 2154 rn2(21)=5 @rloc teleport.c:1851 raw=[5/21]
-rng 2155 rnd(79)=50 @rloc teleport.c:1850 raw=[49/79]
-rng 2156 rn2(21)=1 @rloc teleport.c:1851 raw=[1/21]
-rng 2157 rnd(79)=7 @rloc teleport.c:1850 raw=[6/79]
-rng 2158 rn2(21)=5 @rloc teleport.c:1851 raw=[5/21]
+rng 2129 rnd(79)=35 @rloc teleport.c:1860 raw=[34/79]
+rng 2130 rn2(21)=4 @rloc teleport.c:1861 raw=[4/21]
+rng 2131 rnd(79)=4 @rloc teleport.c:1860 raw=[3/79]
+rng 2132 rn2(21)=14 @rloc teleport.c:1861 raw=[14/21]
+rng 2133 rnd(79)=11 @rloc teleport.c:1860 raw=[10/79]
+rng 2134 rn2(21)=11 @rloc teleport.c:1861 raw=[11/21]
+rng 2135 rnd(79)=3 @rloc teleport.c:1860 raw=[2/79]
+rng 2136 rn2(21)=19 @rloc teleport.c:1861 raw=[19/21]
+rng 2137 rnd(79)=25 @rloc teleport.c:1860 raw=[24/79]
+rng 2138 rn2(21)=13 @rloc teleport.c:1861 raw=[13/21]
+rng 2139 rnd(79)=72 @rloc teleport.c:1860 raw=[71/79]
+rng 2140 rn2(21)=16 @rloc teleport.c:1861 raw=[16/21]
+rng 2141 rnd(79)=70 @rloc teleport.c:1860 raw=[69/79]
+rng 2142 rn2(21)=8 @rloc teleport.c:1861 raw=[8/21]
+rng 2143 rnd(79)=30 @rloc teleport.c:1860 raw=[29/79]
+rng 2144 rn2(21)=1 @rloc teleport.c:1861 raw=[1/21]
+rng 2145 rnd(79)=28 @rloc teleport.c:1860 raw=[27/79]
+rng 2146 rn2(21)=3 @rloc teleport.c:1861 raw=[3/21]
+rng 2147 rnd(79)=29 @rloc teleport.c:1860 raw=[28/79]
+rng 2148 rn2(21)=1 @rloc teleport.c:1861 raw=[1/21]
+rng 2149 rnd(79)=33 @rloc teleport.c:1860 raw=[32/79]
+rng 2150 rn2(21)=13 @rloc teleport.c:1861 raw=[13/21]
+rng 2151 rnd(79)=49 @rloc teleport.c:1860 raw=[48/79]
+rng 2152 rn2(21)=5 @rloc teleport.c:1861 raw=[5/21]
+rng 2153 rnd(79)=29 @rloc teleport.c:1860 raw=[28/79]
+rng 2154 rn2(21)=5 @rloc teleport.c:1861 raw=[5/21]
+rng 2155 rnd(79)=50 @rloc teleport.c:1860 raw=[49/79]
+rng 2156 rn2(21)=1 @rloc teleport.c:1861 raw=[1/21]
+rng 2157 rnd(79)=7 @rloc teleport.c:1860 raw=[6/79]
+rng 2158 rn2(21)=5 @rloc teleport.c:1861 raw=[5/21]
 msg The gnome vanishes and reappears next to you.
 mon 469 x=7 mux=8 muy=5
 mhm damage=1 hitflags=0 done=0 permdmg=0 specialdmg=0 dieroll=10
@@ -1624,8 +1628,8 @@ hero ident=472
 vitals 165 born=66 died=1 flags=0
 case 121 tlpt hvm mc=0 resist=1 seed=4121 aatyp=1 adtyp=23 damn=2 damd=6 magr=0 mdef=470 damage=4 dieroll=10
 rng 2175 rn2(10)=8 @mhitm_mgc_atk_negated uhitm.c:87 raw=[8/10]
-rng 2176 rnd(79)=7 @rloc teleport.c:1850 raw=[6/79]
-rng 2177 rn2(21)=7 @rloc teleport.c:1851 raw=[7/21]
+rng 2176 rnd(79)=7 @rloc teleport.c:1860 raw=[6/79]
+rng 2177 rn2(21)=7 @rloc teleport.c:1861 raw=[7/21]
 msg The gnome vanishes and reappears close by.
 mon 470 x=7 y=7 mux=8 muy=5
 mhm damage=4 hitflags=0 done=0 permdmg=0 specialdmg=0 dieroll=10
@@ -2017,7 +2021,7 @@ hero ident=540
 vitals 107 born=5 died=0 flags=16
 vitals 165 born=75 died=1 flags=0
 case 140 blnd mvm mc=0 resist=0 seed=4140 aatyp=15 adtyp=11 damn=2 damd=6 magr=533 mdef=535 damage=4 dieroll=10
-rng 2652 d(2,6)=6 @mhitm_ad_blnd uhitm.c:3002 raw=[1/6,3/6]
+rng 2652 d(2,6)=6 @mhitm_ad_blnd uhitm.c:3018 raw=[1/6,3/6]
 mon 535 mcansee=0 mblinded=6
 mhm damage=0 hitflags=0 done=0 permdmg=0 specialdmg=0 dieroll=10
 cleanup
@@ -2030,7 +2034,7 @@ hero ident=543
 vitals 27 born=3 died=0 flags=16
 vitals 107 born=6 died=0 flags=16
 case 141 blnd mvm mc=0 resist=1 seed=4141 aatyp=15 adtyp=11 damn=2 damd=6 magr=540 mdef=541 damage=4 dieroll=10
-rng 2665 d(2,6)=4 @mhitm_ad_blnd uhitm.c:3002 raw=[0/6,2/6]
+rng 2665 d(2,6)=4 @mhitm_ad_blnd uhitm.c:3018 raw=[0/6,2/6]
 mon 541 mcansee=0 mblinded=4
 mhm damage=0 hitflags=0 done=0 permdmg=0 specialdmg=0 dieroll=10
 cleanup
@@ -2043,7 +2047,7 @@ hero ident=548
 vitals 107 born=7 died=0 flags=16
 vitals 165 born=76 died=1 flags=0
 case 142 blnd mvm mc=1 resist=0 seed=4142 aatyp=15 adtyp=11 damn=2 damd=6 magr=543 mdef=545 damage=4 dieroll=10
-rng 2685 d(2,6)=3 @mhitm_ad_blnd uhitm.c:3002 raw=[0/6,1/6]
+rng 2685 d(2,6)=3 @mhitm_ad_blnd uhitm.c:3018 raw=[0/6,1/6]
 mon 545 mcansee=0 mblinded=3
 mhm damage=0 hitflags=0 done=0 permdmg=0 specialdmg=0 dieroll=10
 cleanup
@@ -2056,7 +2060,7 @@ hero ident=553
 vitals 27 born=4 died=0 flags=16
 vitals 107 born=8 died=0 flags=16
 case 143 blnd mvm mc=1 resist=1 seed=4143 aatyp=15 adtyp=11 damn=2 damd=6 magr=548 mdef=550 damage=4 dieroll=10
-rng 2703 d(2,6)=8 @mhitm_ad_blnd uhitm.c:3002 raw=[2/6,4/6]
+rng 2703 d(2,6)=8 @mhitm_ad_blnd uhitm.c:3018 raw=[2/6,4/6]
 mon 550 mcansee=0 mblinded=8
 mhm damage=0 hitflags=0 done=0 permdmg=0 specialdmg=0 dieroll=10
 cleanup
@@ -2184,7 +2188,7 @@ hero ident=600
 vitals 165 born=85 died=1 flags=0
 case 156 drst hvm mc=0 resist=0 seed=4156 aatyp=6 adtyp=7 damn=2 damd=6 magr=0 mdef=598 damage=4 dieroll=10
 rng 2907 rn2(10)=7 @mhitm_mgc_atk_negated uhitm.c:87 raw=[7/10]
-rng 2908 rn2(8)=4 @mhitm_ad_drst uhitm.c:3131 raw=[4/8]
+rng 2908 rn2(8)=4 @mhitm_ad_drst uhitm.c:3147 raw=[4/8]
 mhm damage=4 hitflags=0 done=0 permdmg=0 specialdmg=0 dieroll=10
 cleanup
 mongone 598
@@ -2194,7 +2198,7 @@ hero ident=603
 vitals 165 born=86 died=1 flags=0
 case 157 drst hvm mc=0 resist=1 seed=4157 aatyp=6 adtyp=7 damn=2 damd=6 magr=0 mdef=600 damage=4 dieroll=10
 rng 2923 rn2(10)=1 @mhitm_mgc_atk_negated uhitm.c:87 raw=[1/10]
-rng 2924 rn2(8)=6 @mhitm_ad_drst uhitm.c:3131 raw=[6/8]
+rng 2924 rn2(8)=6 @mhitm_ad_drst uhitm.c:3147 raw=[6/8]
 mhm damage=4 hitflags=0 done=0 permdmg=0 specialdmg=0 dieroll=10
 cleanup
 mongone 600
@@ -2223,7 +2227,7 @@ vitals 1 born=1 died=0 flags=0
 case 160 drst mvh mc=0 resist=0 seed=4160 aatyp=6 adtyp=7 damn=2 damd=6 magr=613 mdef=0 damage=4 dieroll=10
 rng 2970 rn2(10)=0 @mhitm_mgc_atk_negated uhitm.c:87 raw=[0/10]
 msg The killer bee stings!
-rng 2971 rn2(8)=5 @mhitm_ad_drst uhitm.c:3154 raw=[5/8]
+rng 2971 rn2(8)=5 @mhitm_ad_drst uhitm.c:3170 raw=[5/8]
 mhm damage=4 hitflags=0 done=0 permdmg=0 specialdmg=0 dieroll=10
 cleanup
 mongone 613
@@ -2235,7 +2239,7 @@ vitals 1 born=2 died=0 flags=0
 case 161 drst mvh mc=0 resist=1 seed=4161 aatyp=6 adtyp=7 damn=2 damd=6 magr=614 mdef=0 damage=4 dieroll=10
 rng 2977 rn2(10)=1 @mhitm_mgc_atk_negated uhitm.c:87 raw=[1/10]
 msg The killer bee stings!
-rng 2978 rn2(8)=6 @mhitm_ad_drst uhitm.c:3154 raw=[6/8]
+rng 2978 rn2(8)=6 @mhitm_ad_drst uhitm.c:3170 raw=[6/8]
 mhm damage=4 hitflags=0 done=0 permdmg=0 specialdmg=0 dieroll=10
 cleanup
 mongone 614
@@ -2270,7 +2274,7 @@ vitals 1 born=5 died=0 flags=0
 vitals 165 born=89 died=1 flags=0
 case 164 drst mvm mc=0 resist=0 seed=4164 aatyp=6 adtyp=7 damn=2 damd=6 magr=620 mdef=621 damage=4 dieroll=10
 rng 3019 rn2(10)=8 @mhitm_mgc_atk_negated uhitm.c:87 raw=[8/10]
-rng 3020 rn2(8)=7 @mhitm_ad_drst uhitm.c:3161 raw=[7/8]
+rng 3020 rn2(8)=7 @mhitm_ad_drst uhitm.c:3177 raw=[7/8]
 mhm damage=4 hitflags=0 done=0 permdmg=0 specialdmg=0 dieroll=10
 cleanup
 mongone 621
@@ -2283,7 +2287,7 @@ vitals 1 born=6 died=0 flags=0
 vitals 165 born=90 died=1 flags=0
 case 165 drst mvm mc=0 resist=1 seed=4165 aatyp=6 adtyp=7 damn=2 damd=6 magr=624 mdef=626 damage=4 dieroll=10
 rng 3036 rn2(10)=8 @mhitm_mgc_atk_negated uhitm.c:87 raw=[8/10]
-rng 3037 rn2(8)=6 @mhitm_ad_drst uhitm.c:3161 raw=[6/8]
+rng 3037 rn2(8)=6 @mhitm_ad_drst uhitm.c:3177 raw=[6/8]
 mhm damage=4 hitflags=0 done=0 permdmg=0 specialdmg=0 dieroll=10
 cleanup
 mongone 626
@@ -2317,9 +2321,9 @@ mon 639 mnum=165 species=165 cham=-1 x=9 y=5 mux=0 muy=0 mhp=7 mhpmax=7 m_lev=1 
 hero ident=643
 vitals 165 born=93 died=1 flags=0
 case 168 drin hvm mc=0 resist=0 seed=4168 aatyp=16 adtyp=32 damn=2 damd=6 magr=0 mdef=639 damage=4 dieroll=10
-rng 3113 rnd(10)=6 @eat_brains eat.c:611 raw=[5/10]
+rng 3113 rnd(10)=6 @eat_brains eat.c:616 raw=[5/10]
 msg You eat the gnome's brain!
-rng 3114 rnd(30)=25 @eat_brains eat.c:678 raw=[24/30]
+rng 3114 rnd(30)=25 @eat_brains eat.c:683 raw=[24/30]
 rng 3115 rn2(19)=3 @exercise attrib.c:509 raw=[3/19]
 hero uhunger=925
 mhm damage=10 hitflags=0 done=0 permdmg=0 specialdmg=0 dieroll=10
@@ -2340,9 +2344,9 @@ mon 645 mnum=165 species=165 cham=-1 x=9 y=5 mux=0 muy=0 mhp=2 mhpmax=2 m_lev=1 
 hero ident=651
 vitals 165 born=94 died=1 flags=0
 case 170 drin hvm mc=1 resist=0 seed=4170 aatyp=16 adtyp=32 damn=2 damd=6 magr=0 mdef=645 damage=4 dieroll=10
-rng 3149 rnd(10)=7 @eat_brains eat.c:611 raw=[6/10]
+rng 3149 rnd(10)=7 @eat_brains eat.c:616 raw=[6/10]
 msg You eat the gnome's brain!
-rng 3150 rnd(30)=3 @eat_brains eat.c:678 raw=[2/30]
+rng 3150 rnd(30)=3 @eat_brains eat.c:683 raw=[2/30]
 rng 3151 rn2(19)=4 @exercise attrib.c:509 raw=[4/19]
 hero uhunger=903
 mhm damage=11 hitflags=0 done=0 permdmg=0 specialdmg=0 dieroll=10
@@ -2364,74 +2368,74 @@ hero ident=659 props=[[2,0,0,352321536],[68,65536,0,0]]
 vitals 48 born=1 died=0 flags=0
 case 172 drin mvh mc=0 resist=0 seed=4172 aatyp=16 adtyp=32 damn=2 damd=6 magr=655 mdef=0 damage=4 dieroll=10
 msg The mind flayer's tentacles suck your brain!
-rng 3177 rnd(10)=7 @eat_brains eat.c:611 raw=[6/10]
+rng 3177 rnd(10)=7 @eat_brains eat.c:616 raw=[6/10]
 msg Your brain is eaten!
 rng 3178 rn2(2)=1 @exercise attrib.c:509 raw=[1/2]
-rng 3179 rnd(2)=1 @mhitm_ad_drin uhitm.c:3263 raw=[0/2]
+rng 3179 rnd(2)=1 @mhitm_ad_drin uhitm.c:3279 raw=[0/2]
 msg You feel stupid!
-rng 3180 rn2(5)=4 @mhitm_ad_drin uhitm.c:3264 raw=[4/5]
-rng 3181 rn2(5)=4 @mhitm_ad_drin uhitm.c:3268 raw=[4/5]
-hero hp=896
+rng 3180 rn2(5)=4 @mhitm_ad_drin uhitm.c:3280 raw=[4/5]
+rng 3181 rn2(5)=4 @mhitm_ad_drin uhitm.c:3284 raw=[4/5]
+hero hp=896 int=8
 mhm damage=0 hitflags=0 done=0 permdmg=0 specialdmg=0 dieroll=10
 cleanup
 mongone 655
-hero hp=900 props=[[2,0,0,352321536]]
+hero hp=900 int=9 props=[[2,0,0,352321536]]
 end
 mon 659 mnum=48 species=48 cham=-1 x=9 y=5 mux=0 muy=0 mhp=32 mhpmax=32 m_lev=8 movement=0 mtame=0 mpeaceful=0 malign=8 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] female=1 meverseen=1 minvent=[{"o_id":660,"otyp":309,"quan":1,"spe":0,"corpsenm":0,"owt":20,"blessed":1,"known":1,"age":1}]
 hero ident=661 props=[[2,0,0,352321536],[68,65536,0,0]]
 vitals 48 born=2 died=0 flags=0
 case 173 drin mvh mc=0 resist=1 seed=4173 aatyp=16 adtyp=32 damn=2 damd=6 magr=659 mdef=0 damage=4 dieroll=10
 msg The mind flayer's tentacles suck your brain!
-rng 3196 rnd(10)=9 @eat_brains eat.c:611 raw=[8/10]
+rng 3196 rnd(10)=9 @eat_brains eat.c:616 raw=[8/10]
 msg Your brain is eaten!
 rng 3197 rn2(2)=0 @exercise attrib.c:509 raw=[0/2]
-rng 3198 rnd(2)=2 @mhitm_ad_drin uhitm.c:3263 raw=[1/2]
+rng 3198 rnd(2)=2 @mhitm_ad_drin uhitm.c:3279 raw=[1/2]
 msg You feel very stupid!
-rng 3199 rn2(5)=4 @mhitm_ad_drin uhitm.c:3264 raw=[4/5]
-rng 3200 rn2(5)=0 @mhitm_ad_drin uhitm.c:3268 raw=[0/5]
-rng 3201 rnd(2)=1 @mhitm_ad_drin uhitm.c:3269 raw=[0/2]
-hero hp=896
+rng 3199 rn2(5)=4 @mhitm_ad_drin uhitm.c:3280 raw=[4/5]
+rng 3200 rn2(5)=0 @mhitm_ad_drin uhitm.c:3284 raw=[0/5]
+rng 3201 rnd(2)=1 @mhitm_ad_drin uhitm.c:3285 raw=[0/2]
+hero hp=896 int=7
 mhm damage=0 hitflags=0 done=0 permdmg=0 specialdmg=0 dieroll=10
 cleanup
 mongone 659
-hero hp=900 props=[[2,0,0,352321536]]
+hero hp=900 int=9 props=[[2,0,0,352321536]]
 end
 mon 661 mnum=48 species=48 cham=-1 x=9 y=5 mux=0 muy=0 mhp=28 mhpmax=28 m_lev=8 movement=0 mtame=0 mpeaceful=0 malign=8 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] meverseen=1 minvent=[{"o_id":662,"otyp":418,"quan":1,"spe":4,"corpsenm":-1,"owt":7,"age":1}]
 hero ident=666 props=[[2,0,0,352321536],[59,2,0,0],[68,65536,0,0]] pack=[{"o_id":55,"otyp":27,"quan":1,"spe":1,"corpsenm":-1,"owt":30,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":256,"invlet":97},{"o_id":57,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":1024,"invlet":98},{"o_id":58,"otyp":150,"quan":1,"spe":3,"corpsenm":-1,"owt":30,"oeroded2":3,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":8,"invlet":99},{"o_id":59,"otyp":293,"quan":1,"spe":0,"corpsenm":-1,"owt":20,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":100},{"o_id":664,"otyp":146,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"dknown":1,"age":1,"owornmask":2,"invlet":71}]
 vitals 48 born=3 died=0 flags=0
 case 174 drin mvh mc=1 resist=0 seed=4174 aatyp=16 adtyp=32 damn=2 damd=6 magr=661 mdef=0 damage=4 dieroll=10
 msg The mind flayer's tentacles suck your brain!
-rng 3223 rnd(10)=7 @eat_brains eat.c:611 raw=[6/10]
+rng 3223 rnd(10)=7 @eat_brains eat.c:616 raw=[6/10]
 msg Your brain is eaten!
 rng 3224 rn2(2)=1 @exercise attrib.c:509 raw=[1/2]
-rng 3225 rnd(2)=2 @mhitm_ad_drin uhitm.c:3263 raw=[1/2]
+rng 3225 rnd(2)=2 @mhitm_ad_drin uhitm.c:3279 raw=[1/2]
 msg You feel very stupid!
-rng 3226 rn2(5)=3 @mhitm_ad_drin uhitm.c:3264 raw=[3/5]
-rng 3227 rn2(5)=0 @mhitm_ad_drin uhitm.c:3268 raw=[0/5]
-rng 3228 rnd(2)=1 @mhitm_ad_drin uhitm.c:3269 raw=[0/2]
-hero hp=896
+rng 3226 rn2(5)=3 @mhitm_ad_drin uhitm.c:3280 raw=[3/5]
+rng 3227 rn2(5)=0 @mhitm_ad_drin uhitm.c:3284 raw=[0/5]
+rng 3228 rnd(2)=1 @mhitm_ad_drin uhitm.c:3285 raw=[0/2]
+hero hp=896 int=7
 mhm damage=0 hitflags=0 done=0 permdmg=0 specialdmg=0 dieroll=10
 cleanup
 mongone 661
-hero hp=900 props=[[2,0,0,352321536]] pack=[{"o_id":55,"otyp":27,"quan":1,"spe":1,"corpsenm":-1,"owt":30,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":256,"invlet":97},{"o_id":57,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":1024,"invlet":98},{"o_id":58,"otyp":150,"quan":1,"spe":3,"corpsenm":-1,"owt":30,"oeroded2":3,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":8,"invlet":99},{"o_id":59,"otyp":293,"quan":1,"spe":0,"corpsenm":-1,"owt":20,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":100}]
+hero hp=900 int=9 props=[[2,0,0,352321536]] pack=[{"o_id":55,"otyp":27,"quan":1,"spe":1,"corpsenm":-1,"owt":30,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":256,"invlet":97},{"o_id":57,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":1024,"invlet":98},{"o_id":58,"otyp":150,"quan":1,"spe":3,"corpsenm":-1,"owt":30,"oeroded2":3,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":8,"invlet":99},{"o_id":59,"otyp":293,"quan":1,"spe":0,"corpsenm":-1,"owt":20,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":100}]
 end
 mon 666 mnum=48 species=48 cham=-1 x=9 y=5 mux=0 muy=0 mhp=35 mhpmax=35 m_lev=8 movement=0 mtame=0 mpeaceful=0 malign=8 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] meverseen=1
 hero ident=669 props=[[2,0,0,352321536],[59,2,0,0],[68,65536,0,0]] pack=[{"o_id":55,"otyp":27,"quan":1,"spe":1,"corpsenm":-1,"owt":30,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":256,"invlet":97},{"o_id":57,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":1024,"invlet":98},{"o_id":58,"otyp":150,"quan":1,"spe":3,"corpsenm":-1,"owt":30,"oeroded2":3,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":8,"invlet":99},{"o_id":59,"otyp":293,"quan":1,"spe":0,"corpsenm":-1,"owt":20,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":100},{"o_id":668,"otyp":146,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"dknown":1,"age":1,"owornmask":2,"invlet":72}]
 vitals 48 born=4 died=0 flags=0
 case 175 drin mvh mc=1 resist=1 seed=4175 aatyp=16 adtyp=32 damn=2 damd=6 magr=666 mdef=0 damage=4 dieroll=10
 msg The mind flayer's tentacles suck your brain!
-rng 3243 rnd(10)=2 @eat_brains eat.c:611 raw=[1/10]
+rng 3243 rnd(10)=2 @eat_brains eat.c:616 raw=[1/10]
 msg Your brain is eaten!
 rng 3244 rn2(2)=0 @exercise attrib.c:509 raw=[0/2]
-rng 3245 rnd(2)=2 @mhitm_ad_drin uhitm.c:3263 raw=[1/2]
+rng 3245 rnd(2)=2 @mhitm_ad_drin uhitm.c:3279 raw=[1/2]
 msg You feel very stupid!
-rng 3246 rn2(5)=2 @mhitm_ad_drin uhitm.c:3264 raw=[2/5]
-rng 3247 rn2(5)=3 @mhitm_ad_drin uhitm.c:3268 raw=[3/5]
-hero hp=896
+rng 3246 rn2(5)=2 @mhitm_ad_drin uhitm.c:3280 raw=[2/5]
+rng 3247 rn2(5)=3 @mhitm_ad_drin uhitm.c:3284 raw=[3/5]
+hero hp=896 int=7
 mhm damage=0 hitflags=0 done=0 permdmg=0 specialdmg=0 dieroll=10
 cleanup
 mongone 666
-hero hp=900 props=[[2,0,0,352321536]] pack=[{"o_id":55,"otyp":27,"quan":1,"spe":1,"corpsenm":-1,"owt":30,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":256,"invlet":97},{"o_id":57,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":1024,"invlet":98},{"o_id":58,"otyp":150,"quan":1,"spe":3,"corpsenm":-1,"owt":30,"oeroded2":3,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":8,"invlet":99},{"o_id":59,"otyp":293,"quan":1,"spe":0,"corpsenm":-1,"owt":20,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":100}]
+hero hp=900 int=9 props=[[2,0,0,352321536]] pack=[{"o_id":55,"otyp":27,"quan":1,"spe":1,"corpsenm":-1,"owt":30,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":256,"invlet":97},{"o_id":57,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":1024,"invlet":98},{"o_id":58,"otyp":150,"quan":1,"spe":3,"corpsenm":-1,"owt":30,"oeroded2":3,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":8,"invlet":99},{"o_id":59,"otyp":293,"quan":1,"spe":0,"corpsenm":-1,"owt":20,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":100}]
 end
 mon 670 mnum=165 species=165 cham=-1 x=13 y=5 mux=0 muy=0 mhp=7 mhpmax=7 m_lev=1 movement=0 mtame=0 mpeaceful=0 malign=3 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] meverseen=1
 mon 669 mnum=48 species=48 cham=-1 x=12 y=5 mux=0 muy=0 mhp=32 mhpmax=32 m_lev=8 movement=0 mtame=0 mpeaceful=0 malign=8 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] meverseen=1
@@ -2439,7 +2443,7 @@ hero ident=671
 vitals 48 born=5 died=0 flags=0
 vitals 165 born=95 died=1 flags=0
 case 176 drin mvm mc=0 resist=0 seed=4176 aatyp=16 adtyp=32 damn=2 damd=6 magr=669 mdef=670 damage=4 dieroll=10
-rng 3265 rnd(10)=5 @eat_brains eat.c:611 raw=[4/10]
+rng 3265 rnd(10)=5 @eat_brains eat.c:616 raw=[4/10]
 mhm damage=9 hitflags=1 done=0 permdmg=0 specialdmg=0 dieroll=10
 cleanup
 mongone 670
@@ -2462,7 +2466,7 @@ hero ident=683
 vitals 48 born=7 died=0 flags=0
 vitals 165 born=96 died=1 flags=0
 case 178 drin mvm mc=1 resist=0 seed=4178 aatyp=16 adtyp=32 damn=2 damd=6 magr=675 mdef=679 damage=4 dieroll=10
-rng 3307 rnd(10)=10 @eat_brains eat.c:611 raw=[9/10]
+rng 3307 rnd(10)=10 @eat_brains eat.c:616 raw=[9/10]
 mhm damage=14 hitflags=1 done=0 permdmg=0 specialdmg=0 dieroll=10
 cleanup
 mongone 679
@@ -2653,7 +2657,7 @@ mon 745 mnum=98 species=98 cham=-1 x=9 y=5 mux=0 muy=0 mhp=30 mhpmax=30 m_lev=9 
 hero ident=746 props=[[2,0,0,352321536],[68,65536,0,0]]
 vitals 98 born=1 died=0 flags=0
 case 196 wrap mvh mc=0 resist=0 seed=4196 aatyp=7 adtyp=28 damn=2 damd=6 magr=745 mdef=0 damage=4 dieroll=10
-rng 3604 rn2(10)=4 @mhitm_ad_wrap uhitm.c:3379 raw=[4/10]
+rng 3604 rn2(10)=4 @mhitm_ad_wrap uhitm.c:3395 raw=[4/10]
 msg The lurker above brushes against your leg.
 mhm damage=0 hitflags=0 done=0 permdmg=0 specialdmg=0 dieroll=10
 cleanup
@@ -2664,7 +2668,7 @@ mon 746 mnum=98 species=98 cham=-1 x=9 y=5 mux=0 muy=0 mhp=45 mhpmax=45 m_lev=9 
 hero ident=747 props=[[2,0,0,352321536],[68,65536,0,0]]
 vitals 98 born=2 died=0 flags=0
 case 197 wrap mvh mc=0 resist=1 seed=4197 aatyp=7 adtyp=28 damn=2 damd=6 magr=746 mdef=0 damage=4 dieroll=10
-rng 3611 rn2(10)=6 @mhitm_ad_wrap uhitm.c:3379 raw=[6/10]
+rng 3611 rn2(10)=6 @mhitm_ad_wrap uhitm.c:3395 raw=[6/10]
 msg The lurker above brushes against your leg.
 mhm damage=0 hitflags=0 done=0 permdmg=0 specialdmg=0 dieroll=10
 cleanup
@@ -2675,7 +2679,7 @@ mon 747 mnum=98 species=98 cham=-1 x=9 y=5 mux=0 muy=0 mhp=47 mhpmax=47 m_lev=9 
 hero ident=751 props=[[2,0,0,352321536],[59,2,0,0],[68,65536,0,0]] pack=[{"o_id":55,"otyp":27,"quan":1,"spe":1,"corpsenm":-1,"owt":30,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":256,"invlet":97},{"o_id":57,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":1024,"invlet":98},{"o_id":58,"otyp":150,"quan":1,"spe":3,"corpsenm":-1,"owt":30,"oeroded2":3,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":8,"invlet":99},{"o_id":59,"otyp":293,"quan":1,"spe":0,"corpsenm":-1,"owt":20,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":100},{"o_id":749,"otyp":146,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"dknown":1,"age":1,"owornmask":2,"invlet":75}]
 vitals 98 born=3 died=0 flags=0
 case 198 wrap mvh mc=1 resist=0 seed=4198 aatyp=7 adtyp=28 damn=2 damd=6 magr=747 mdef=0 damage=4 dieroll=10
-rng 3623 rn2(10)=8 @mhitm_ad_wrap uhitm.c:3379 raw=[8/10]
+rng 3623 rn2(10)=8 @mhitm_ad_wrap uhitm.c:3395 raw=[8/10]
 msg The lurker above brushes against your leg.
 mhm damage=0 hitflags=0 done=0 permdmg=0 specialdmg=0 dieroll=10
 cleanup
@@ -2686,7 +2690,7 @@ mon 751 mnum=98 species=98 cham=-1 x=9 y=5 mux=0 muy=0 mhp=44 mhpmax=44 m_lev=9 
 hero ident=753 props=[[2,0,0,352321536],[59,2,0,0],[68,65536,0,0]] pack=[{"o_id":55,"otyp":27,"quan":1,"spe":1,"corpsenm":-1,"owt":30,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":256,"invlet":97},{"o_id":57,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":1024,"invlet":98},{"o_id":58,"otyp":150,"quan":1,"spe":3,"corpsenm":-1,"owt":30,"oeroded2":3,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":8,"invlet":99},{"o_id":59,"otyp":293,"quan":1,"spe":0,"corpsenm":-1,"owt":20,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":100},{"o_id":752,"otyp":146,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"dknown":1,"age":1,"owornmask":2,"invlet":76}]
 vitals 98 born=4 died=0 flags=0
 case 199 wrap mvh mc=1 resist=1 seed=4199 aatyp=7 adtyp=28 damn=2 damd=6 magr=751 mdef=0 damage=4 dieroll=10
-rng 3635 rn2(10)=3 @mhitm_ad_wrap uhitm.c:3379 raw=[3/10]
+rng 3635 rn2(10)=3 @mhitm_ad_wrap uhitm.c:3395 raw=[3/10]
 msg The lurker above brushes against your leg.
 mhm damage=0 hitflags=0 done=0 permdmg=0 specialdmg=0 dieroll=10
 cleanup
@@ -2741,7 +2745,7 @@ mon 772 mnum=165 species=165 cham=-1 x=9 y=5 mux=0 muy=0 mhp=3 mhpmax=3 m_lev=1 
 hero ident=773
 vitals 165 born=113 died=1 flags=0
 case 204 plys hvm mc=0 resist=0 seed=4204 aatyp=5 adtyp=14 damn=2 damd=6 magr=0 mdef=772 damage=4 dieroll=10
-rng 3736 rn2(3)=0 @mhitm_ad_plys uhitm.c:3437 raw=[0/3]
+rng 3736 rn2(3)=0 @mhitm_ad_plys uhitm.c:3453 raw=[0/3]
 mhm damage=4 hitflags=0 done=0 permdmg=0 specialdmg=0 dieroll=10
 cleanup
 mongone 772
@@ -2750,7 +2754,7 @@ mon 773 mnum=165 species=165 cham=-1 x=9 y=5 mux=0 muy=0 mhp=2 mhpmax=2 m_lev=1 
 hero ident=775
 vitals 165 born=114 died=1 flags=0
 case 205 plys hvm mc=0 resist=1 seed=4205 aatyp=5 adtyp=14 damn=2 damd=6 magr=0 mdef=773 damage=4 dieroll=10
-rng 3746 rn2(3)=0 @mhitm_ad_plys uhitm.c:3437 raw=[0/3]
+rng 3746 rn2(3)=0 @mhitm_ad_plys uhitm.c:3453 raw=[0/3]
 mhm damage=4 hitflags=0 done=0 permdmg=0 specialdmg=0 dieroll=10
 cleanup
 mongone 773
@@ -2759,7 +2763,7 @@ mon 775 mnum=165 species=165 cham=-1 x=9 y=5 mux=0 muy=0 mhp=5 mhpmax=5 m_lev=1 
 hero ident=779
 vitals 165 born=115 died=1 flags=0
 case 206 plys hvm mc=1 resist=0 seed=4206 aatyp=5 adtyp=14 damn=2 damd=6 magr=0 mdef=775 damage=4 dieroll=10
-rng 3772 rn2(3)=2 @mhitm_ad_plys uhitm.c:3437 raw=[2/3]
+rng 3772 rn2(3)=2 @mhitm_ad_plys uhitm.c:3453 raw=[2/3]
 mhm damage=4 hitflags=0 done=0 permdmg=0 specialdmg=0 dieroll=10
 cleanup
 mongone 775
@@ -2768,7 +2772,7 @@ mon 779 mnum=165 species=165 cham=-1 x=9 y=5 mux=0 muy=0 mhp=7 mhpmax=7 m_lev=1 
 hero ident=782
 vitals 165 born=116 died=1 flags=0
 case 207 plys hvm mc=1 resist=1 seed=4207 aatyp=5 adtyp=14 damn=2 damd=6 magr=0 mdef=779 damage=4 dieroll=10
-rng 3791 rn2(3)=0 @mhitm_ad_plys uhitm.c:3437 raw=[0/3]
+rng 3791 rn2(3)=0 @mhitm_ad_plys uhitm.c:3453 raw=[0/3]
 rng 3792 rn2(10)=8 @mhitm_mgc_atk_negated uhitm.c:87 raw=[8/10]
 mhm damage=4 hitflags=0 done=0 permdmg=0 specialdmg=0 dieroll=10
 cleanup
@@ -2779,7 +2783,7 @@ hero ident=784 props=[[2,0,0,352321536],[68,65536,0,0]]
 vitals 8 born=1 died=0 flags=0
 case 208 plys mvh mc=0 resist=0 seed=4208 aatyp=5 adtyp=14 damn=2 damd=6 magr=782 mdef=0 damage=4 dieroll=10
 msg The gelatinous cube touches you!
-rng 3799 rn2(3)=1 @mhitm_ad_plys uhitm.c:3446 raw=[1/3]
+rng 3799 rn2(3)=1 @mhitm_ad_plys uhitm.c:3462 raw=[1/3]
 mhm damage=4 hitflags=0 done=0 permdmg=0 specialdmg=0 dieroll=10
 cleanup
 mongone 782
@@ -2790,7 +2794,7 @@ hero ident=785 props=[[2,0,0,352321536],[66,0,0,67108864],[68,65536,0,0]]
 vitals 8 born=2 died=0 flags=0
 case 209 plys mvh mc=0 resist=1 seed=4209 aatyp=5 adtyp=14 damn=2 damd=6 magr=784 mdef=0 damage=4 dieroll=10
 msg The gelatinous cube touches you!
-rng 3805 rn2(3)=2 @mhitm_ad_plys uhitm.c:3446 raw=[2/3]
+rng 3805 rn2(3)=2 @mhitm_ad_plys uhitm.c:3462 raw=[2/3]
 mhm damage=4 hitflags=0 done=0 permdmg=0 specialdmg=0 dieroll=10
 cleanup
 mongone 784
@@ -2801,7 +2805,7 @@ hero ident=788 props=[[2,0,0,352321536],[59,2,0,0],[68,65536,0,0]] pack=[{"o_id"
 vitals 8 born=3 died=0 flags=0
 case 210 plys mvh mc=1 resist=0 seed=4210 aatyp=5 adtyp=14 damn=2 damd=6 magr=785 mdef=0 damage=4 dieroll=10
 msg The gelatinous cube touches you!
-rng 3816 rn2(3)=1 @mhitm_ad_plys uhitm.c:3446 raw=[1/3]
+rng 3816 rn2(3)=1 @mhitm_ad_plys uhitm.c:3462 raw=[1/3]
 mhm damage=4 hitflags=0 done=0 permdmg=0 specialdmg=0 dieroll=10
 cleanup
 mongone 785
@@ -2812,7 +2816,7 @@ hero ident=791 props=[[2,0,0,352321536],[59,2,0,0],[66,0,0,67108864],[68,65536,0
 vitals 8 born=4 died=0 flags=0
 case 211 plys mvh mc=1 resist=1 seed=4211 aatyp=5 adtyp=14 damn=2 damd=6 magr=788 mdef=0 damage=4 dieroll=10
 msg The gelatinous cube touches you!
-rng 3827 rn2(3)=1 @mhitm_ad_plys uhitm.c:3446 raw=[1/3]
+rng 3827 rn2(3)=1 @mhitm_ad_plys uhitm.c:3462 raw=[1/3]
 mhm damage=4 hitflags=0 done=0 permdmg=0 specialdmg=0 dieroll=10
 cleanup
 mongone 788
@@ -2824,7 +2828,7 @@ hero ident=794
 vitals 8 born=5 died=0 flags=0
 vitals 165 born=117 died=1 flags=0
 case 212 plys mvm mc=0 resist=0 seed=4212 aatyp=5 adtyp=14 damn=2 damd=6 magr=791 mdef=793 damage=4 dieroll=10
-rng 3842 rn2(3)=2 @mhitm_ad_plys uhitm.c:3465 raw=[2/3]
+rng 3842 rn2(3)=2 @mhitm_ad_plys uhitm.c:3481 raw=[2/3]
 mhm damage=4 hitflags=0 done=0 permdmg=0 specialdmg=0 dieroll=10
 cleanup
 mongone 793
@@ -2836,9 +2840,9 @@ hero ident=797
 vitals 8 born=6 died=0 flags=0
 vitals 165 born=118 died=1 flags=0
 case 213 plys mvm mc=0 resist=1 seed=4213 aatyp=5 adtyp=14 damn=2 damd=6 magr=794 mdef=796 damage=4 dieroll=10
-rng 3857 rn2(3)=0 @mhitm_ad_plys uhitm.c:3465 raw=[0/3]
+rng 3857 rn2(3)=0 @mhitm_ad_plys uhitm.c:3481 raw=[0/3]
 rng 3858 rn2(10)=4 @mhitm_mgc_atk_negated uhitm.c:87 raw=[4/10]
-rng 3859 rnd(10)=4 @mhitm_ad_plys uhitm.c:3473 raw=[3/10]
+rng 3859 rnd(10)=4 @mhitm_ad_plys uhitm.c:3489 raw=[3/10]
 mon 796 mcanmove=0 mfrozen=4
 mhm damage=4 hitflags=0 done=0 permdmg=0 specialdmg=0 dieroll=10
 cleanup
@@ -2851,7 +2855,7 @@ hero ident=801
 vitals 8 born=7 died=0 flags=0
 vitals 165 born=119 died=1 flags=0
 case 214 plys mvm mc=1 resist=0 seed=4214 aatyp=5 adtyp=14 damn=2 damd=6 magr=797 mdef=798 damage=4 dieroll=10
-rng 3879 rn2(3)=2 @mhitm_ad_plys uhitm.c:3465 raw=[2/3]
+rng 3879 rn2(3)=2 @mhitm_ad_plys uhitm.c:3481 raw=[2/3]
 mhm damage=4 hitflags=0 done=0 permdmg=0 specialdmg=0 dieroll=10
 cleanup
 mongone 798
@@ -2863,7 +2867,7 @@ hero ident=805
 vitals 8 born=8 died=0 flags=0
 vitals 165 born=120 died=1 flags=1
 case 215 plys mvm mc=1 resist=1 seed=4215 aatyp=5 adtyp=14 damn=2 damd=6 magr=801 mdef=802 damage=4 dieroll=10
-rng 3901 rn2(3)=2 @mhitm_ad_plys uhitm.c:3465 raw=[2/3]
+rng 3901 rn2(3)=2 @mhitm_ad_plys uhitm.c:3481 raw=[2/3]
 mhm damage=4 hitflags=0 done=0 permdmg=0 specialdmg=0 dieroll=10
 cleanup
 mongone 802
@@ -2874,7 +2878,7 @@ hero ident=809
 vitals 165 born=121 died=1 flags=1
 case 216 slee hvm mc=0 resist=0 seed=4216 aatyp=2 adtyp=4 damn=2 damd=6 magr=0 mdef=805 damage=4 dieroll=10
 rng 3923 rn2(10)=8 @mhitm_mgc_atk_negated uhitm.c:87 raw=[8/10]
-rng 3924 rnd(10)=5 @mhitm_ad_slee uhitm.c:3487 raw=[4/10]
+rng 3924 rnd(10)=5 @mhitm_ad_slee uhitm.c:3503 raw=[4/10]
 msg The gnome is put to sleep by you!
 mon 805 mcanmove=0 mfrozen=5
 mhm damage=4 hitflags=0 done=0 permdmg=0 specialdmg=0 dieroll=10
@@ -2886,7 +2890,7 @@ hero ident=812
 vitals 165 born=122 died=1 flags=1
 case 217 slee hvm mc=0 resist=1 seed=4217 aatyp=2 adtyp=4 damn=2 damd=6 magr=0 mdef=809 damage=4 dieroll=10
 rng 3941 rn2(10)=4 @mhitm_mgc_atk_negated uhitm.c:87 raw=[4/10]
-rng 3942 rnd(10)=10 @mhitm_ad_slee uhitm.c:3487 raw=[9/10]
+rng 3942 rnd(10)=10 @mhitm_ad_slee uhitm.c:3503 raw=[9/10]
 mhm damage=4 hitflags=0 done=0 permdmg=0 specialdmg=0 dieroll=10
 cleanup
 mongone 809
@@ -2914,7 +2918,7 @@ hero ident=818 props=[[2,0,0,352321536],[68,65536,0,0]]
 vitals 51 born=1 died=0 flags=0
 case 220 slee mvh mc=0 resist=0 seed=4220 aatyp=2 adtyp=4 damn=2 damd=6 magr=817 mdef=0 damage=4 dieroll=10
 msg The homunculus bites!
-rng 3982 rn2(5)=3 @mhitm_ad_slee uhitm.c:3495 raw=[3/5]
+rng 3982 rn2(5)=3 @mhitm_ad_slee uhitm.c:3511 raw=[3/5]
 mhm damage=4 hitflags=0 done=0 permdmg=0 specialdmg=0 dieroll=10
 cleanup
 mongone 817
@@ -2925,7 +2929,7 @@ hero ident=820 props=[[2,0,0,352321536],[3,0,0,67108864],[68,65536,0,0]]
 vitals 51 born=2 died=0 flags=0
 case 221 slee mvh mc=0 resist=1 seed=4221 aatyp=2 adtyp=4 damn=2 damd=6 magr=818 mdef=0 damage=4 dieroll=10
 msg The homunculus bites!
-rng 3989 rn2(5)=0 @mhitm_ad_slee uhitm.c:3495 raw=[0/5]
+rng 3989 rn2(5)=0 @mhitm_ad_slee uhitm.c:3511 raw=[0/5]
 rng 3990 rn2(10)=9 @mhitm_mgc_atk_negated uhitm.c:87 raw=[9/10]
 mon 818 seen_resistance=8
 mhm damage=4 hitflags=0 done=0 permdmg=0 specialdmg=0 dieroll=10
@@ -2938,7 +2942,7 @@ hero ident=823 props=[[2,0,0,352321536],[59,2,0,0],[68,65536,0,0]] pack=[{"o_id"
 vitals 51 born=3 died=0 flags=0
 case 222 slee mvh mc=1 resist=0 seed=4222 aatyp=2 adtyp=4 damn=2 damd=6 magr=820 mdef=0 damage=4 dieroll=10
 msg The homunculus bites!
-rng 4002 rn2(5)=3 @mhitm_ad_slee uhitm.c:3495 raw=[3/5]
+rng 4002 rn2(5)=3 @mhitm_ad_slee uhitm.c:3511 raw=[3/5]
 mhm damage=4 hitflags=0 done=0 permdmg=0 specialdmg=0 dieroll=10
 cleanup
 mongone 820
@@ -2949,7 +2953,7 @@ hero ident=826 props=[[2,0,0,352321536],[3,0,0,67108864],[59,2,0,0],[68,65536,0,
 vitals 51 born=4 died=0 flags=0
 case 223 slee mvh mc=1 resist=1 seed=4223 aatyp=2 adtyp=4 damn=2 damd=6 magr=823 mdef=0 damage=4 dieroll=10
 msg The homunculus bites!
-rng 4013 rn2(5)=2 @mhitm_ad_slee uhitm.c:3495 raw=[2/5]
+rng 4013 rn2(5)=2 @mhitm_ad_slee uhitm.c:3511 raw=[2/5]
 mhm damage=4 hitflags=0 done=0 permdmg=0 specialdmg=0 dieroll=10
 cleanup
 mongone 823
@@ -2961,8 +2965,8 @@ hero ident=829
 vitals 51 born=5 died=0 flags=0
 vitals 165 born=125 died=1 flags=1
 case 224 slee mvm mc=0 resist=0 seed=4224 aatyp=2 adtyp=4 damn=2 damd=6 magr=826 mdef=827 damage=4 dieroll=10
-rng 4029 rnd(10)=2 @mhitm_ad_slee uhitm.c:3510 raw=[1/10]
-rng 4030 rnd(10)=10 @mhitm_ad_slee uhitm.c:3511 raw=[9/10]
+rng 4029 rnd(10)=2 @mhitm_ad_slee uhitm.c:3526 raw=[1/10]
+rng 4030 rnd(10)=10 @mhitm_ad_slee uhitm.c:3527 raw=[9/10]
 mon 827 mcanmove=0 mfrozen=2
 mhm damage=4 hitflags=0 done=0 permdmg=0 specialdmg=0 dieroll=10
 cleanup
@@ -2975,7 +2979,7 @@ hero ident=832
 vitals 51 born=6 died=0 flags=0
 vitals 165 born=126 died=1 flags=1
 case 225 slee mvm mc=0 resist=1 seed=4225 aatyp=2 adtyp=4 damn=2 damd=6 magr=829 mdef=831 damage=4 dieroll=10
-rng 4046 rnd(10)=7 @mhitm_ad_slee uhitm.c:3510 raw=[6/10]
+rng 4046 rnd(10)=7 @mhitm_ad_slee uhitm.c:3526 raw=[6/10]
 mhm damage=4 hitflags=0 done=0 permdmg=0 specialdmg=0 dieroll=10
 cleanup
 mongone 831
@@ -2987,8 +2991,8 @@ hero ident=837
 vitals 51 born=7 died=0 flags=0
 vitals 165 born=127 died=1 flags=1
 case 226 slee mvm mc=1 resist=0 seed=4226 aatyp=2 adtyp=4 damn=2 damd=6 magr=832 mdef=834 damage=4 dieroll=10
-rng 4067 rnd(10)=7 @mhitm_ad_slee uhitm.c:3510 raw=[6/10]
-rng 4068 rnd(10)=1 @mhitm_ad_slee uhitm.c:3511 raw=[0/10]
+rng 4067 rnd(10)=7 @mhitm_ad_slee uhitm.c:3526 raw=[6/10]
+rng 4068 rnd(10)=1 @mhitm_ad_slee uhitm.c:3527 raw=[0/10]
 mon 834 mcanmove=0 mfrozen=7
 mhm damage=4 hitflags=0 done=0 permdmg=0 specialdmg=0 dieroll=10
 cleanup
@@ -3001,7 +3005,7 @@ hero ident=843
 vitals 51 born=8 died=0 flags=0
 vitals 165 born=128 died=1 flags=1
 case 227 slee mvm mc=1 resist=1 seed=4227 aatyp=2 adtyp=4 damn=2 damd=6 magr=837 mdef=838 damage=4 dieroll=10
-rng 4103 rnd(10)=6 @mhitm_ad_slee uhitm.c:3510 raw=[5/10]
+rng 4103 rnd(10)=6 @mhitm_ad_slee uhitm.c:3526 raw=[5/10]
 mhm damage=4 hitflags=0 done=0 permdmg=0 specialdmg=0 dieroll=10
 cleanup
 mongone 838
@@ -3012,7 +3016,7 @@ hero ident=845
 vitals 165 born=129 died=1 flags=1
 case 228 slim hvm mc=0 resist=0 seed=4228 aatyp=5 adtyp=40 damn=2 damd=6 magr=0 mdef=843 damage=4 dieroll=10
 rng 4116 rn2(10)=7 @mhitm_mgc_atk_negated uhitm.c:87 raw=[7/10]
-rng 4117 rn2(4)=1 @mhitm_ad_slim uhitm.c:3537 raw=[1/4]
+rng 4117 rn2(4)=1 @mhitm_ad_slim uhitm.c:3553 raw=[1/4]
 mhm damage=4 hitflags=0 done=0 permdmg=0 specialdmg=0 dieroll=10
 cleanup
 mongone 843
@@ -3022,7 +3026,7 @@ hero ident=847
 vitals 155 born=1 died=0 flags=16
 case 229 slim hvm mc=0 resist=1 seed=4229 aatyp=5 adtyp=40 damn=2 damd=6 magr=0 mdef=845 damage=4 dieroll=10
 rng 4125 rn2(10)=3 @mhitm_mgc_atk_negated uhitm.c:87 raw=[3/10]
-rng 4126 rn2(4)=1 @mhitm_ad_slim uhitm.c:3537 raw=[1/4]
+rng 4126 rn2(4)=1 @mhitm_ad_slim uhitm.c:3553 raw=[1/4]
 mhm damage=4 hitflags=0 done=0 permdmg=0 specialdmg=0 dieroll=10
 cleanup
 mongone 845
@@ -3052,7 +3056,7 @@ case 232 slim mvh mc=0 resist=0 seed=4232 aatyp=5 adtyp=40 damn=2 damd=6 magr=85
 rng 4161 rn2(10)=2 @mhitm_mgc_atk_negated uhitm.c:87 raw=[2/10]
 msg The green slime touches you!
 msg You don't feel very well.
-hero props=[[2,0,0,352321536],[22,0,0,10],[68,65536,0,0]]
+hero dkillers=[[22,0,"green slime"]] props=[[2,0,0,352321536],[22,0,0,10],[68,65536,0,0]]
 mhm damage=4 hitflags=0 done=0 permdmg=0 specialdmg=0 dieroll=10
 cleanup
 mongone 854
@@ -3102,7 +3106,7 @@ vitals 165 born=131 died=1 flags=1
 vitals 208 born=5 died=0 flags=16
 case 236 slim mvm mc=0 resist=0 seed=4236 aatyp=5 adtyp=40 damn=2 damd=6 magr=865 mdef=866 damage=4 dieroll=10
 rng 4215 rn2(10)=1 @mhitm_mgc_atk_negated uhitm.c:87 raw=[1/10]
-rng 4216 rn2(4)=3 @mhitm_ad_slim uhitm.c:3579 raw=[3/4]
+rng 4216 rn2(4)=3 @mhitm_ad_slim uhitm.c:3595 raw=[3/4]
 mhm damage=4 hitflags=0 done=0 permdmg=0 specialdmg=0 dieroll=10
 cleanup
 mongone 866
@@ -3115,7 +3119,7 @@ vitals 155 born=3 died=0 flags=16
 vitals 208 born=6 died=0 flags=16
 case 237 slim mvm mc=0 resist=1 seed=4237 aatyp=5 adtyp=40 damn=2 damd=6 magr=870 mdef=872 damage=4 dieroll=10
 rng 4231 rn2(10)=4 @mhitm_mgc_atk_negated uhitm.c:87 raw=[4/10]
-rng 4232 rn2(4)=1 @mhitm_ad_slim uhitm.c:3579 raw=[1/4]
+rng 4232 rn2(4)=1 @mhitm_ad_slim uhitm.c:3595 raw=[1/4]
 mhm damage=4 hitflags=0 done=0 permdmg=0 specialdmg=0 dieroll=10
 cleanup
 mongone 872
@@ -3183,7 +3187,7 @@ vitals 213 born=1 died=0 flags=0
 case 244 ench mvh mc=0 resist=0 seed=4244 aatyp=5 adtyp=41 damn=2 damd=6 magr=891 mdef=0 damage=4 dieroll=10
 rng 4335 rn2(10)=6 @mhitm_mgc_atk_negated uhitm.c:87 raw=[6/10]
 msg The disenchanter touches you!
-rng 4336 rn2(100)=81 @obj_resists zap.c:1470 raw=[81/100]
+rng 4336 rn2(100)=81 @obj_resists zap.c:1492 raw=[81/100]
 msg Your small shield seems less effective.
 hero pack=[{"o_id":55,"otyp":27,"quan":1,"spe":1,"corpsenm":-1,"owt":30,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":256,"invlet":97},{"o_id":57,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":1024,"invlet":98},{"o_id":58,"otyp":150,"quan":1,"spe":2,"corpsenm":-1,"owt":30,"oeroded2":3,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":8,"invlet":99},{"o_id":59,"otyp":293,"quan":1,"spe":0,"corpsenm":-1,"owt":20,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":100}]
 mhm damage=4 hitflags=0 done=0 permdmg=0 specialdmg=0 dieroll=10
@@ -3197,7 +3201,7 @@ vitals 213 born=2 died=0 flags=0
 case 245 ench mvh mc=0 resist=1 seed=4245 aatyp=5 adtyp=41 damn=2 damd=6 magr=893 mdef=0 damage=4 dieroll=10
 rng 4343 rn2(10)=7 @mhitm_mgc_atk_negated uhitm.c:87 raw=[7/10]
 msg The disenchanter touches you!
-rng 4344 rn2(100)=0 @obj_resists zap.c:1470 raw=[0/100]
+rng 4344 rn2(100)=0 @obj_resists zap.c:1492 raw=[0/100]
 mhm damage=4 hitflags=0 done=0 permdmg=0 specialdmg=0 dieroll=10
 cleanup
 mongone 893
@@ -3454,7 +3458,7 @@ hero ident=975 props=[[2,0,0,352321536],[68,65536,0,0]]
 vitals 304 born=1 died=0 flags=17
 case 268 conf mvh mc=0 resist=0 seed=4268 aatyp=1 adtyp=25 damn=2 damd=6 magr=971 mdef=0 damage=4 dieroll=10
 msg Yeenoghu hits!
-rng 4734 rn2(4)=3 @mhitm_ad_conf uhitm.c:3704 raw=[3/4]
+rng 4734 rn2(4)=3 @mhitm_ad_conf uhitm.c:3720 raw=[3/4]
 mhm damage=0 hitflags=0 done=0 permdmg=0 specialdmg=0 dieroll=10
 cleanup
 mongone 971
@@ -3465,8 +3469,8 @@ hero ident=980 props=[[2,0,0,352321536],[68,65536,0,0]]
 vitals 304 born=2 died=0 flags=17
 case 269 conf mvh mc=0 resist=1 seed=4269 aatyp=1 adtyp=25 damn=2 damd=6 magr=975 mdef=0 damage=4 dieroll=10
 msg Yeenoghu hits!
-rng 4751 rn2(4)=0 @mhitm_ad_conf uhitm.c:3704 raw=[0/4]
-rng 4752 rn2(6)=2 @mhitm_ad_conf uhitm.c:3705 raw=[2/6]
+rng 4751 rn2(4)=0 @mhitm_ad_conf uhitm.c:3720 raw=[0/4]
+rng 4752 rn2(6)=2 @mhitm_ad_conf uhitm.c:3721 raw=[2/6]
 msg You are getting confused.
 mon 975 mspec_used=6
 hero props=[[2,0,0,352321536],[14,0,0,4],[68,65536,0,0]]
@@ -3480,7 +3484,7 @@ hero ident=988 props=[[2,0,0,352321536],[59,2,0,0],[68,65536,0,0]] pack=[{"o_id"
 vitals 304 born=3 died=0 flags=17
 case 270 conf mvh mc=1 resist=0 seed=4270 aatyp=1 adtyp=25 damn=2 damd=6 magr=980 mdef=0 damage=4 dieroll=10
 msg Yeenoghu hits!
-rng 4778 rn2(4)=1 @mhitm_ad_conf uhitm.c:3704 raw=[1/4]
+rng 4778 rn2(4)=1 @mhitm_ad_conf uhitm.c:3720 raw=[1/4]
 mhm damage=0 hitflags=0 done=0 permdmg=0 specialdmg=0 dieroll=10
 cleanup
 mongone 980
@@ -3491,7 +3495,7 @@ hero ident=996 props=[[2,0,0,352321536],[59,2,0,0],[68,65536,0,0]] pack=[{"o_id"
 vitals 304 born=4 died=0 flags=17
 case 271 conf mvh mc=1 resist=1 seed=4271 aatyp=1 adtyp=25 damn=2 damd=6 magr=988 mdef=0 damage=4 dieroll=10
 msg Yeenoghu hits!
-rng 4805 rn2(4)=2 @mhitm_ad_conf uhitm.c:3704 raw=[2/4]
+rng 4805 rn2(4)=2 @mhitm_ad_conf uhitm.c:3720 raw=[2/4]
 mhm damage=0 hitflags=0 done=0 permdmg=0 specialdmg=0 dieroll=10
 cleanup
 mongone 988
@@ -3588,28 +3592,28 @@ case 280 poly mvh mc=0 resist=0 seed=4280 aatyp=1 adtyp=43 damn=2 damd=6 magr=10
 rng 5026 rn2(10)=3 @mhitm_mgc_atk_negated uhitm.c:87 raw=[3/10]
 msg The genetic engineer hits!
 msg You are subjected to a freakish metamorphosis.
-rng 5027 rn2(20)=3 @polyself polyself.c:490 raw=[3/20]
-rng 5028 rn2(330)=268 @polyself polyself.c:702 raw=[268/330]
-rng 5029 rn2(5)=0 @polyself polyself.c:712 raw=[0/5]
-rng 5030 rn2(5)=3 @newman polyself.c:342 raw=[3/5]
-rng 5031 rn2(10)=1 @newman polyself.c:361 raw=[1/10]
+rng 5027 rn2(20)=3 @polyself polyself.c:542 raw=[3/20]
+rng 5028 rn2(330)=268 @polyself polyself.c:752 raw=[268/330]
+rng 5029 rn2(5)=0 @polyself polyself.c:762 raw=[0/5]
+rng 5030 rn2(5)=3 @newman polyself.c:394 raw=[3/5]
+rng 5031 rn2(10)=1 @newman polyself.c:413 raw=[1/10]
 rng 5032 rn2(20)=13 @rndexp exper.c:388 raw=[13/20]
 rng 5033 rn2(5)=2 @redist_attr attrib.c:749 raw=[2/5]
 rng 5034 rn2(5)=4 @redist_attr attrib.c:749 raw=[4/5]
 rng 5035 rn2(5)=4 @redist_attr attrib.c:749 raw=[4/5]
 rng 5036 rn2(5)=1 @redist_attr attrib.c:749 raw=[1/5]
-rng 5037 rn2(4)=1 @newman polyself.c:390 raw=[1/4]
+rng 5037 rn2(4)=1 @newman polyself.c:442 raw=[1/4]
 rng 5038 rnd(8)=6 @newhp attrib.c:1101 raw=[5/8]
 rng 5039 rnd(2)=2 @newhp attrib.c:1103 raw=[1/2]
-rng 5040 rn2(4)=0 @newman polyself.c:404 raw=[0/4]
+rng 5040 rn2(4)=0 @newman polyself.c:456 raw=[0/4]
 rng 5041 rn2(5)=3 @newpw exper.c:64 raw=[3/5]
-rng 5042 rn2(500)=334 @newman polyself.c:414 raw=[334/500]
+rng 5042 rn2(500)=334 @newman polyself.c:466 raw=[334/500]
 msg You feel like a new woman!
-hero hp=823 hpmax=823 ulevel=2 ac=8 uhunger=834 uexp=33 uen=5 uenmax=5 uhppeak=823
+hero hp=823 hpmax=823 ulevel=2 ac=8 uhunger=834 uexp=33 uen=5 uenmax=5 uhppeak=823 dex=11 con=18 cha=8
 mhm damage=0 hitflags=1 done=1 permdmg=0 specialdmg=0 dieroll=10
 cleanup
 mongone 1042
-hero hp=900 hpmax=900 ulevel=1 ac=6 uhunger=900 uexp=0 uen=2 uenmax=2 uhppeak=16 props=[[2,0,0,352321536]]
+hero hp=900 hpmax=900 ulevel=1 ac=6 uhunger=900 uexp=0 uen=2 uenmax=2 uhppeak=16 dex=9 con=16 cha=9 props=[[2,0,0,352321536]]
 end
 mon 1044 mnum=211 species=211 cham=-1 x=9 y=5 mux=0 muy=0 mhp=54 mhpmax=54 m_lev=11 movement=0 mtame=0 mpeaceful=0 malign=0 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] female=1 meverseen=1
 hero ident=1046 props=[[2,0,0,352321536],[12,0,0,67108864],[68,65536,0,0]]
@@ -3730,7 +3734,7 @@ vitals 313 born=1 died=0 flags=1
 case 292 famn mvh mc=0 resist=0 seed=4292 aatyp=15 adtyp=39 damn=2 damd=6 magr=1085 mdef=0 damage=4 dieroll=10
 msg Famine reaches out, and your body shrivels.
 rng 5250 rn2(2)=1 @exercise attrib.c:509 raw=[1/2]
-rng 5251 rn2(40)=29 @mhitm_ad_famn uhitm.c:3795 raw=[29/40]
+rng 5251 rn2(40)=29 @mhitm_ad_famn uhitm.c:3812 raw=[29/40]
 hero uhunger=831
 mhm damage=4 hitflags=0 done=0 permdmg=0 specialdmg=0 dieroll=10
 cleanup
@@ -3743,7 +3747,7 @@ vitals 313 born=2 died=0 flags=1
 case 293 famn mvh mc=0 resist=1 seed=4293 aatyp=15 adtyp=39 damn=2 damd=6 magr=1088 mdef=0 damage=4 dieroll=10
 msg Famine reaches out, and your body shrivels.
 rng 5259 rn2(2)=1 @exercise attrib.c:509 raw=[1/2]
-rng 5260 rn2(40)=22 @mhitm_ad_famn uhitm.c:3795 raw=[22/40]
+rng 5260 rn2(40)=22 @mhitm_ad_famn uhitm.c:3812 raw=[22/40]
 hero uhunger=838
 mhm damage=4 hitflags=0 done=0 permdmg=0 specialdmg=0 dieroll=10
 cleanup
@@ -3756,7 +3760,7 @@ vitals 313 born=3 died=0 flags=1
 case 294 famn mvh mc=1 resist=0 seed=4294 aatyp=15 adtyp=39 damn=2 damd=6 magr=1089 mdef=0 damage=4 dieroll=10
 msg Famine reaches out, and your body shrivels.
 rng 5276 rn2(2)=0 @exercise attrib.c:509 raw=[0/2]
-rng 5277 rn2(40)=35 @mhitm_ad_famn uhitm.c:3795 raw=[35/40]
+rng 5277 rn2(40)=35 @mhitm_ad_famn uhitm.c:3812 raw=[35/40]
 hero uhunger=825
 mhm damage=4 hitflags=0 done=0 permdmg=0 specialdmg=0 dieroll=10
 cleanup
@@ -3769,7 +3773,7 @@ vitals 313 born=4 died=0 flags=1
 case 295 famn mvh mc=1 resist=1 seed=4295 aatyp=15 adtyp=39 damn=2 damd=6 magr=1094 mdef=0 damage=4 dieroll=10
 msg Famine reaches out, and your body shrivels.
 rng 5300 rn2(2)=1 @exercise attrib.c:509 raw=[1/2]
-rng 5301 rn2(40)=2 @mhitm_ad_famn uhitm.c:3795 raw=[2/40]
+rng 5301 rn2(40)=2 @mhitm_ad_famn uhitm.c:3812 raw=[2/40]
 hero uhunger=858
 mhm damage=4 hitflags=0 done=0 permdmg=0 specialdmg=0 dieroll=10
 cleanup
@@ -3860,7 +3864,7 @@ msg Pestilence reaches out, and you feel fever and chills.
 rng 5494 rn2(16)=7 @diseasemu mhitu.c:1043 raw=[7/16]
 msg You feel deathly sick.
 rng 5495 rn2(2)=1 @exercise attrib.c:509 raw=[1/2]
-hero usick_type=2 props=[[2,0,0,352321536],[17,0,0,27],[68,65536,0,0]]
+hero usick_type=2 dkillers=[[17,0,"Pestilence"],[22,0,"green slime"]] props=[[2,0,0,352321536],[17,0,0,27],[68,65536,0,0]]
 mhm damage=4 hitflags=0 done=0 permdmg=0 specialdmg=0 dieroll=10
 cleanup
 mongone 1134
@@ -3956,7 +3960,7 @@ mon 1186 mnum=165 species=165 cham=-1 x=9 y=5 mux=0 muy=0 mhp=2 mhpmax=2 m_lev=1
 hero ident=1190
 vitals 165 born=181 died=1 flags=1
 case 312 deth hvm mc=0 resist=0 seed=4312 aatyp=5 adtyp=37 damn=2 damd=6 magr=0 mdef=1186 damage=4 dieroll=10
-rng 5696 rn2(3)=2 @mhitm_ad_drli uhitm.c:2451 raw=[2/3]
+rng 5696 rn2(3)=2 @mhitm_ad_drli uhitm.c:2467 raw=[2/3]
 mhm damage=4 hitflags=0 done=0 permdmg=0 specialdmg=0 dieroll=10
 cleanup
 mongone 1186
@@ -3965,7 +3969,7 @@ mon 1190 mnum=165 species=165 cham=-1 x=9 y=5 mux=0 muy=0 mhp=4 mhpmax=4 m_lev=1
 hero ident=1193
 vitals 165 born=182 died=1 flags=1
 case 313 deth hvm mc=0 resist=1 seed=4313 aatyp=5 adtyp=37 damn=2 damd=6 magr=0 mdef=1190 damage=4 dieroll=10
-rng 5712 rn2(3)=1 @mhitm_ad_drli uhitm.c:2451 raw=[1/3]
+rng 5712 rn2(3)=1 @mhitm_ad_drli uhitm.c:2467 raw=[1/3]
 mhm damage=4 hitflags=0 done=0 permdmg=0 specialdmg=0 dieroll=10
 cleanup
 mongone 1190
@@ -3974,7 +3978,7 @@ mon 1193 mnum=165 species=165 cham=-1 x=9 y=5 mux=0 muy=0 mhp=2 mhpmax=2 m_lev=1
 hero ident=1197
 vitals 165 born=183 died=1 flags=1
 case 314 deth hvm mc=1 resist=0 seed=4314 aatyp=5 adtyp=37 damn=2 damd=6 magr=0 mdef=1193 damage=4 dieroll=10
-rng 5733 rn2(3)=1 @mhitm_ad_drli uhitm.c:2451 raw=[1/3]
+rng 5733 rn2(3)=1 @mhitm_ad_drli uhitm.c:2467 raw=[1/3]
 mhm damage=4 hitflags=0 done=0 permdmg=0 specialdmg=0 dieroll=10
 cleanup
 mongone 1193
@@ -3983,7 +3987,7 @@ mon 1197 mnum=165 species=165 cham=-1 x=9 y=5 mux=0 muy=0 mhp=3 mhpmax=3 m_lev=1
 hero ident=1201
 vitals 165 born=184 died=1 flags=1
 case 315 deth hvm mc=1 resist=1 seed=4315 aatyp=5 adtyp=37 damn=2 damd=6 magr=0 mdef=1197 damage=4 dieroll=10
-rng 5750 rn2(3)=1 @mhitm_ad_drli uhitm.c:2451 raw=[1/3]
+rng 5750 rn2(3)=1 @mhitm_ad_drli uhitm.c:2467 raw=[1/3]
 mhm damage=4 hitflags=0 done=0 permdmg=0 specialdmg=0 dieroll=10
 cleanup
 mongone 1197
@@ -3993,7 +3997,7 @@ hero ident=1204 props=[[2,0,0,352321536],[68,65536,0,0]]
 vitals 311 born=1 died=0 flags=1
 case 316 deth mvh mc=0 resist=0 seed=4316 aatyp=5 adtyp=37 damn=2 damd=6 magr=1201 mdef=0 damage=4 dieroll=10
 msg Death reaches out with its deadly touch.
-rng 5761 rn2(20)=15 @mhitm_ad_deth uhitm.c:3858 raw=[15/20]
+rng 5761 rn2(20)=15 @mhitm_ad_deth uhitm.c:3875 raw=[15/20]
 msg You feel your life force draining away...
 mhm damage=4 hitflags=0 done=0 permdmg=1 specialdmg=0 dieroll=10
 cleanup
@@ -4005,7 +4009,7 @@ hero ident=1206 props=[[2,0,0,352321536],[12,0,0,67108864],[68,65536,0,0]]
 vitals 311 born=2 died=0 flags=1
 case 317 deth mvh mc=0 resist=1 seed=4317 aatyp=5 adtyp=37 damn=2 damd=6 magr=1204 mdef=0 damage=4 dieroll=10
 msg Death reaches out with its deadly touch.
-rng 5772 rn2(20)=16 @mhitm_ad_deth uhitm.c:3858 raw=[16/20]
+rng 5772 rn2(20)=16 @mhitm_ad_deth uhitm.c:3875 raw=[16/20]
 msg You feel your life force draining away...
 mhm damage=4 hitflags=0 done=0 permdmg=1 specialdmg=0 dieroll=10
 cleanup
@@ -4017,7 +4021,7 @@ hero ident=1213 props=[[2,0,0,352321536],[59,2,0,0],[68,65536,0,0]] pack=[{"o_id
 vitals 311 born=3 died=0 flags=1
 case 318 deth mvh mc=1 resist=0 seed=4318 aatyp=5 adtyp=37 damn=2 damd=6 magr=1206 mdef=0 damage=4 dieroll=10
 msg Death reaches out with its deadly touch.
-rng 5791 rn2(20)=2 @mhitm_ad_deth uhitm.c:3858 raw=[2/20]
+rng 5791 rn2(20)=2 @mhitm_ad_deth uhitm.c:3875 raw=[2/20]
 msg Lucky for you, it didn't work!
 mhm damage=0 hitflags=0 done=0 permdmg=0 specialdmg=0 dieroll=10
 cleanup
@@ -4029,7 +4033,7 @@ hero ident=1217 props=[[2,0,0,352321536],[12,0,0,67108864],[59,2,0,0],[68,65536,
 vitals 311 born=4 died=0 flags=1
 case 319 deth mvh mc=1 resist=1 seed=4319 aatyp=5 adtyp=37 damn=2 damd=6 magr=1213 mdef=0 damage=4 dieroll=10
 msg Death reaches out with its deadly touch.
-rng 5805 rn2(20)=11 @mhitm_ad_deth uhitm.c:3858 raw=[11/20]
+rng 5805 rn2(20)=11 @mhitm_ad_deth uhitm.c:3875 raw=[11/20]
 msg You feel your life force draining away...
 mhm damage=4 hitflags=0 done=0 permdmg=1 specialdmg=0 dieroll=10
 cleanup
@@ -4322,17 +4326,17 @@ vitals 165 born=205 died=1 flags=1
 case 348 ston hvm mc=0 resist=0 seed=4348 aatyp=5 adtyp=18 damn=2 damd=6 magr=0 mdef=1323 damage=4 dieroll=10
 msg The gnome is slowing down.
 msg The gnome turns to stone.
-rng 6290 rn2(100)=97 @obj_resists zap.c:1470 raw=[97/100]
-rng 6291 rnd(2)=2 @next_ident mkobj.c:521 raw=[1/2]
-rng 6292 rn2(3)=0 @rndmonst_adj makemon.c:1716 raw=[0/3]
-rng 6293 rn2(4)=3 @rndmonst_adj makemon.c:1716 raw=[3/4]
-rng 6294 rn2(5)=1 @rndmonst_adj makemon.c:1716 raw=[1/5]
-rng 6295 rn2(7)=2 @rndmonst_adj makemon.c:1716 raw=[2/7]
-rng 6296 rn2(8)=5 @rndmonst_adj makemon.c:1716 raw=[5/8]
-rng 6297 rn2(11)=6 @rndmonst_adj makemon.c:1716 raw=[6/11]
-rng 6298 rn2(15)=0 @rndmonst_adj makemon.c:1716 raw=[0/15]
-rng 6299 rn2(16)=13 @rndmonst_adj makemon.c:1716 raw=[13/16]
-rng 6300 rn2(21)=16 @rndmonst_adj makemon.c:1716 raw=[16/21]
+rng 6290 rn2(100)=97 @obj_resists zap.c:1492 raw=[97/100]
+rng 6291 rnd(2)=2 @next_ident mkobj.c:528 raw=[1/2]
+rng 6292 rn2(3)=0 @rndmonst_adj makemon.c:1719 raw=[0/3]
+rng 6293 rn2(4)=3 @rndmonst_adj makemon.c:1719 raw=[3/4]
+rng 6294 rn2(5)=1 @rndmonst_adj makemon.c:1719 raw=[1/5]
+rng 6295 rn2(7)=2 @rndmonst_adj makemon.c:1719 raw=[2/7]
+rng 6296 rn2(8)=5 @rndmonst_adj makemon.c:1719 raw=[5/8]
+rng 6297 rn2(11)=6 @rndmonst_adj makemon.c:1719 raw=[6/11]
+rng 6298 rn2(15)=0 @rndmonst_adj makemon.c:1719 raw=[0/15]
+rng 6299 rn2(16)=13 @rndmonst_adj makemon.c:1719 raw=[13/16]
+rng 6300 rn2(21)=16 @rndmonst_adj makemon.c:1719 raw=[16/21]
 sq 9 5 pile=[{"o_id":1325,"otyp":476,"quan":1,"spe":2,"corpsenm":165,"owt":990,"known":1,"dknown":1,"age":1,"contents":[{"o_id":1324,"otyp":80,"quan":1,"spe":0,"corpsenm":-1,"owt":15,"age":1}]}]
 mon 1323 mhp=0 mstate=2 minvent=[]
 hero alignrecord=3 ident=1327 uexp=7
@@ -4356,18 +4360,18 @@ vitals 165 born=207 died=2 flags=1
 case 350 ston hvm mc=1 resist=0 seed=4350 aatyp=5 adtyp=18 damn=2 damd=6 magr=0 mdef=1331 damage=4 dieroll=10
 msg The gnome is slowing down.
 msg The gnome turns to stone.
-rng 6338 rn2(100)=47 @obj_resists zap.c:1470 raw=[47/100]
-rng 6339 rnd(2)=2 @next_ident mkobj.c:521 raw=[1/2]
-rng 6340 rn2(3)=1 @rndmonst_adj makemon.c:1716 raw=[1/3]
-rng 6341 rn2(4)=2 @rndmonst_adj makemon.c:1716 raw=[2/4]
-rng 6342 rn2(5)=1 @rndmonst_adj makemon.c:1716 raw=[1/5]
-rng 6343 rn2(7)=5 @rndmonst_adj makemon.c:1716 raw=[5/7]
-rng 6344 rn2(8)=3 @rndmonst_adj makemon.c:1716 raw=[3/8]
-rng 6345 rn2(11)=8 @rndmonst_adj makemon.c:1716 raw=[8/11]
-rng 6346 rn2(15)=10 @rndmonst_adj makemon.c:1716 raw=[10/15]
-rng 6347 rn2(16)=0 @rndmonst_adj makemon.c:1716 raw=[0/16]
-rng 6348 rn2(21)=12 @rndmonst_adj makemon.c:1716 raw=[12/21]
-rng 6349 rn2(2)=0 @mksobj mkobj.c:1222 raw=[0/2]
+rng 6338 rn2(100)=47 @obj_resists zap.c:1492 raw=[47/100]
+rng 6339 rnd(2)=2 @next_ident mkobj.c:528 raw=[1/2]
+rng 6340 rn2(3)=1 @rndmonst_adj makemon.c:1719 raw=[1/3]
+rng 6341 rn2(4)=2 @rndmonst_adj makemon.c:1719 raw=[2/4]
+rng 6342 rn2(5)=1 @rndmonst_adj makemon.c:1719 raw=[1/5]
+rng 6343 rn2(7)=5 @rndmonst_adj makemon.c:1719 raw=[5/7]
+rng 6344 rn2(8)=3 @rndmonst_adj makemon.c:1719 raw=[3/8]
+rng 6345 rn2(11)=8 @rndmonst_adj makemon.c:1719 raw=[8/11]
+rng 6346 rn2(15)=10 @rndmonst_adj makemon.c:1719 raw=[10/15]
+rng 6347 rn2(16)=0 @rndmonst_adj makemon.c:1719 raw=[0/16]
+rng 6348 rn2(21)=12 @rndmonst_adj makemon.c:1719 raw=[12/21]
+rng 6349 rn2(2)=0 @mandatory_initializations mkobj.c:1210 raw=[0/2]
 sq 9 5 pile=[{"o_id":1334,"otyp":476,"quan":1,"spe":1,"corpsenm":165,"owt":985,"known":1,"dknown":1,"age":1,"contents":[{"o_id":1333,"otyp":146,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"dknown":1,"age":1}]},{"o_id":1325,"otyp":476,"quan":1,"spe":2,"corpsenm":165,"owt":990,"known":1,"dknown":1,"age":1,"contents":[{"o_id":1324,"otyp":80,"quan":1,"spe":0,"corpsenm":-1,"owt":15,"age":1}]}]
 mon 1331 mhp=0 mstate=2 misc_worn_check=536870912 minvent=[]
 hero alignrecord=3 ident=1336 uexp=7
@@ -4390,7 +4394,7 @@ hero ident=1340 props=[[2,0,0,352321536],[68,65536,0,0]]
 vitals 9 born=1 died=0 flags=0
 case 352 ston mvh mc=0 resist=0 seed=4352 aatyp=5 adtyp=18 damn=2 damd=6 magr=1339 mdef=0 damage=4 dieroll=10
 msg The chickatrice touches you!
-rng 6371 rn2(3)=2 @mhitm_ad_ston uhitm.c:4215 raw=[2/3]
+rng 6371 rn2(3)=2 @mhitm_ad_ston uhitm.c:4232 raw=[2/3]
 mhm damage=4 hitflags=0 done=0 permdmg=0 specialdmg=0 dieroll=10
 cleanup
 mongone 1339
@@ -4401,7 +4405,7 @@ hero ident=1341 props=[[2,0,0,352321536],[8,0,0,67108864],[68,65536,0,0]]
 vitals 9 born=2 died=0 flags=0
 case 353 ston mvh mc=0 resist=1 seed=4353 aatyp=5 adtyp=18 damn=2 damd=6 magr=1340 mdef=0 damage=4 dieroll=10
 msg The chickatrice touches you!
-rng 6378 rn2(3)=2 @mhitm_ad_ston uhitm.c:4215 raw=[2/3]
+rng 6378 rn2(3)=2 @mhitm_ad_ston uhitm.c:4232 raw=[2/3]
 mhm damage=4 hitflags=0 done=0 permdmg=0 specialdmg=0 dieroll=10
 cleanup
 mongone 1340
@@ -4412,7 +4416,7 @@ hero ident=1345 props=[[2,0,0,352321536],[59,2,0,0],[68,65536,0,0]] pack=[{"o_id
 vitals 9 born=3 died=0 flags=0
 case 354 ston mvh mc=1 resist=0 seed=4354 aatyp=5 adtyp=18 damn=2 damd=6 magr=1341 mdef=0 damage=4 dieroll=10
 msg The chickatrice touches you!
-rng 6390 rn2(3)=2 @mhitm_ad_ston uhitm.c:4215 raw=[2/3]
+rng 6390 rn2(3)=2 @mhitm_ad_ston uhitm.c:4232 raw=[2/3]
 mhm damage=4 hitflags=0 done=0 permdmg=0 specialdmg=0 dieroll=10
 cleanup
 mongone 1341
@@ -4423,7 +4427,7 @@ hero ident=1347 props=[[2,0,0,352321536],[8,0,0,67108864],[59,2,0,0],[68,65536,0
 vitals 9 born=4 died=0 flags=0
 case 355 ston mvh mc=1 resist=1 seed=4355 aatyp=5 adtyp=18 damn=2 damd=6 magr=1345 mdef=0 damage=4 dieroll=10
 msg The chickatrice touches you!
-rng 6402 rn2(3)=1 @mhitm_ad_ston uhitm.c:4215 raw=[1/3]
+rng 6402 rn2(3)=1 @mhitm_ad_ston uhitm.c:4232 raw=[1/3]
 mhm damage=4 hitflags=0 done=0 permdmg=0 specialdmg=0 dieroll=10
 cleanup
 mongone 1345
@@ -4435,19 +4439,19 @@ hero ident=1352
 vitals 9 born=5 died=0 flags=0
 vitals 165 born=209 died=3 flags=1
 case 356 ston mvm mc=0 resist=0 seed=4356 aatyp=5 adtyp=18 damn=2 damd=6 magr=1347 mdef=1348 damage=4 dieroll=10
-rng 6422 rn2(100)=94 @obj_resists zap.c:1470 raw=[94/100]
-rng 6423 rnd(2)=1 @next_ident mkobj.c:521 raw=[0/2]
-rng 6424 rn2(3)=2 @rndmonst_adj makemon.c:1716 raw=[2/3]
-rng 6425 rn2(4)=2 @rndmonst_adj makemon.c:1716 raw=[2/4]
-rng 6426 rn2(5)=1 @rndmonst_adj makemon.c:1716 raw=[1/5]
-rng 6427 rn2(7)=2 @rndmonst_adj makemon.c:1716 raw=[2/7]
-rng 6428 rn2(8)=5 @rndmonst_adj makemon.c:1716 raw=[5/8]
-rng 6429 rn2(11)=3 @rndmonst_adj makemon.c:1716 raw=[3/11]
-rng 6430 rn2(15)=4 @rndmonst_adj makemon.c:1716 raw=[4/15]
-rng 6431 rn2(16)=13 @rndmonst_adj makemon.c:1716 raw=[13/16]
-rng 6432 rn2(21)=9 @rndmonst_adj makemon.c:1716 raw=[9/21]
-rng 6433 rn2(2)=0 @mksobj mkobj.c:1222 raw=[0/2]
-rng 6434 rnd(2)=1 @grow_up makemon.c:2095 raw=[0/2]
+rng 6422 rn2(100)=94 @obj_resists zap.c:1492 raw=[94/100]
+rng 6423 rnd(2)=1 @next_ident mkobj.c:528 raw=[0/2]
+rng 6424 rn2(3)=2 @rndmonst_adj makemon.c:1719 raw=[2/3]
+rng 6425 rn2(4)=2 @rndmonst_adj makemon.c:1719 raw=[2/4]
+rng 6426 rn2(5)=1 @rndmonst_adj makemon.c:1719 raw=[1/5]
+rng 6427 rn2(7)=2 @rndmonst_adj makemon.c:1719 raw=[2/7]
+rng 6428 rn2(8)=5 @rndmonst_adj makemon.c:1719 raw=[5/8]
+rng 6429 rn2(11)=3 @rndmonst_adj makemon.c:1719 raw=[3/11]
+rng 6430 rn2(15)=4 @rndmonst_adj makemon.c:1719 raw=[4/15]
+rng 6431 rn2(16)=13 @rndmonst_adj makemon.c:1719 raw=[13/16]
+rng 6432 rn2(21)=9 @rndmonst_adj makemon.c:1719 raw=[9/21]
+rng 6433 rn2(2)=0 @mandatory_initializations mkobj.c:1210 raw=[0/2]
+rng 6434 rnd(2)=1 @grow_up makemon.c:2098 raw=[0/2]
 sq 13 5 pile=[{"o_id":1352,"otyp":476,"quan":1,"spe":2,"corpsenm":165,"owt":995,"known":1,"dknown":1,"age":1,"contents":[{"o_id":1350,"otyp":307,"quan":1,"spe":0,"corpsenm":0,"owt":20,"blessed":1,"known":1,"age":1}]}]
 mon 1348 mhp=0 mstate=2 minvent=[]
 mon 1347 mhpmax=18
@@ -4475,19 +4479,19 @@ hero ident=1363
 vitals 9 born=7 died=0 flags=0
 vitals 165 born=211 died=4 flags=1
 case 358 ston mvm mc=1 resist=0 seed=4358 aatyp=5 adtyp=18 damn=2 damd=6 magr=1359 mdef=1361 damage=4 dieroll=10
-rng 6479 rn2(100)=92 @obj_resists zap.c:1470 raw=[92/100]
-rng 6480 rnd(2)=2 @next_ident mkobj.c:521 raw=[1/2]
-rng 6481 rn2(3)=0 @rndmonst_adj makemon.c:1716 raw=[0/3]
-rng 6482 rn2(4)=1 @rndmonst_adj makemon.c:1716 raw=[1/4]
-rng 6483 rn2(5)=0 @rndmonst_adj makemon.c:1716 raw=[0/5]
-rng 6484 rn2(7)=1 @rndmonst_adj makemon.c:1716 raw=[1/7]
-rng 6485 rn2(8)=4 @rndmonst_adj makemon.c:1716 raw=[4/8]
-rng 6486 rn2(11)=1 @rndmonst_adj makemon.c:1716 raw=[1/11]
-rng 6487 rn2(15)=7 @rndmonst_adj makemon.c:1716 raw=[7/15]
-rng 6488 rn2(16)=2 @rndmonst_adj makemon.c:1716 raw=[2/16]
-rng 6489 rn2(21)=5 @rndmonst_adj makemon.c:1716 raw=[5/21]
-rng 6490 rn2(2)=1 @mksobj mkobj.c:1222 raw=[1/2]
-rng 6491 rnd(2)=1 @grow_up makemon.c:2095 raw=[0/2]
+rng 6479 rn2(100)=92 @obj_resists zap.c:1492 raw=[92/100]
+rng 6480 rnd(2)=2 @next_ident mkobj.c:528 raw=[1/2]
+rng 6481 rn2(3)=0 @rndmonst_adj makemon.c:1719 raw=[0/3]
+rng 6482 rn2(4)=1 @rndmonst_adj makemon.c:1719 raw=[1/4]
+rng 6483 rn2(5)=0 @rndmonst_adj makemon.c:1719 raw=[0/5]
+rng 6484 rn2(7)=1 @rndmonst_adj makemon.c:1719 raw=[1/7]
+rng 6485 rn2(8)=4 @rndmonst_adj makemon.c:1719 raw=[4/8]
+rng 6486 rn2(11)=1 @rndmonst_adj makemon.c:1719 raw=[1/11]
+rng 6487 rn2(15)=7 @rndmonst_adj makemon.c:1719 raw=[7/15]
+rng 6488 rn2(16)=2 @rndmonst_adj makemon.c:1719 raw=[2/16]
+rng 6489 rn2(21)=5 @rndmonst_adj makemon.c:1719 raw=[5/21]
+rng 6490 rn2(2)=1 @mandatory_initializations mkobj.c:1210 raw=[1/2]
+rng 6491 rnd(2)=1 @grow_up makemon.c:2098 raw=[0/2]
 sq 13 5 pile=[{"o_id":1363,"otyp":476,"quan":1,"spe":2,"corpsenm":165,"owt":985,"known":1,"dknown":1,"age":1,"contents":[{"o_id":1362,"otyp":146,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"dknown":1,"age":1}]},{"o_id":1352,"otyp":476,"quan":1,"spe":2,"corpsenm":165,"owt":995,"known":1,"dknown":1,"age":1,"contents":[{"o_id":1350,"otyp":307,"quan":1,"spe":0,"corpsenm":0,"owt":20,"blessed":1,"known":1,"age":1}]}]
 mon 1361 mhp=0 mstate=2 misc_worn_check=536870912 minvent=[]
 mon 1359 mhpmax=16
@@ -4546,7 +4550,7 @@ hero ident=1388 props=[[2,0,0,352321536],[68,65536,0,0]]
 vitals 15 born=1 died=0 flags=16
 case 364 were mvh mc=0 resist=0 seed=4364 aatyp=2 adtyp=29 damn=2 damd=6 magr=1387 mdef=0 damage=4 dieroll=10
 msg The werejackal bites!
-rng 6599 rn2(4)=2 @mhitm_ad_were uhitm.c:4279 raw=[2/4]
+rng 6599 rn2(4)=2 @mhitm_ad_were uhitm.c:4296 raw=[2/4]
 mhm damage=4 hitflags=0 done=0 permdmg=0 specialdmg=0 dieroll=10
 cleanup
 mongone 1387
@@ -4557,7 +4561,7 @@ hero ident=1389 props=[[2,0,0,352321536],[68,65536,0,0]]
 vitals 15 born=2 died=0 flags=16
 case 365 were mvh mc=0 resist=1 seed=4365 aatyp=2 adtyp=29 damn=2 damd=6 magr=1388 mdef=0 damage=4 dieroll=10
 msg The werejackal bites!
-rng 6606 rn2(4)=1 @mhitm_ad_were uhitm.c:4279 raw=[1/4]
+rng 6606 rn2(4)=1 @mhitm_ad_were uhitm.c:4296 raw=[1/4]
 mhm damage=4 hitflags=0 done=0 permdmg=0 specialdmg=0 dieroll=10
 cleanup
 mongone 1388
@@ -4568,7 +4572,7 @@ hero ident=1393 props=[[2,0,0,352321536],[59,2,0,0],[68,65536,0,0]] pack=[{"o_id
 vitals 15 born=3 died=0 flags=16
 case 366 were mvh mc=1 resist=0 seed=4366 aatyp=2 adtyp=29 damn=2 damd=6 magr=1389 mdef=0 damage=4 dieroll=10
 msg The werejackal bites!
-rng 6618 rn2(4)=0 @mhitm_ad_were uhitm.c:4279 raw=[0/4]
+rng 6618 rn2(4)=0 @mhitm_ad_were uhitm.c:4296 raw=[0/4]
 rng 6619 rn2(10)=3 @mhitm_mgc_atk_negated uhitm.c:87 raw=[3/10]
 msg You avoid harm.
 mhm damage=4 hitflags=0 done=0 permdmg=0 specialdmg=0 dieroll=10
@@ -4581,7 +4585,7 @@ hero ident=1396 props=[[2,0,0,352321536],[59,2,0,0],[68,65536,0,0]] pack=[{"o_id
 vitals 15 born=4 died=0 flags=16
 case 367 were mvh mc=1 resist=1 seed=4367 aatyp=2 adtyp=29 damn=2 damd=6 magr=1393 mdef=0 damage=4 dieroll=10
 msg The werejackal bites!
-rng 6631 rn2(4)=3 @mhitm_ad_were uhitm.c:4279 raw=[3/4]
+rng 6631 rn2(4)=3 @mhitm_ad_were uhitm.c:4296 raw=[3/4]
 mhm damage=4 hitflags=0 done=0 permdmg=0 specialdmg=0 dieroll=10
 cleanup
 mongone 1393
@@ -4792,7 +4796,7 @@ hero ident=1468 props=[[2,0,0,352321536],[68,65536,0,0]]
 vitals 160 born=1 died=0 flags=0
 case 388 stun mvh mc=0 resist=0 seed=4388 aatyp=1 adtyp=12 damn=2 damd=6 magr=1466 mdef=0 damage=4 dieroll=10
 msg The yellow mold hits!
-rng 6951 rn2(4)=3 @mhitm_ad_stun uhitm.c:4406 raw=[3/4]
+rng 6951 rn2(4)=3 @mhitm_ad_stun uhitm.c:4423 raw=[3/4]
 mhm damage=4 hitflags=0 done=0 permdmg=0 specialdmg=0 dieroll=10
 cleanup
 mongone 1466
@@ -4803,7 +4807,7 @@ hero ident=1469 props=[[2,0,0,352321536],[68,65536,0,0]]
 vitals 160 born=2 died=0 flags=0
 case 389 stun mvh mc=0 resist=1 seed=4389 aatyp=1 adtyp=12 damn=2 damd=6 magr=1468 mdef=0 damage=4 dieroll=10
 msg The yellow mold hits!
-rng 6957 rn2(4)=1 @mhitm_ad_stun uhitm.c:4406 raw=[1/4]
+rng 6957 rn2(4)=1 @mhitm_ad_stun uhitm.c:4423 raw=[1/4]
 mhm damage=4 hitflags=0 done=0 permdmg=0 specialdmg=0 dieroll=10
 cleanup
 mongone 1468
@@ -4814,7 +4818,7 @@ hero ident=1472 props=[[2,0,0,352321536],[59,2,0,0],[68,65536,0,0]] pack=[{"o_id
 vitals 160 born=3 died=0 flags=0
 case 390 stun mvh mc=1 resist=0 seed=4390 aatyp=1 adtyp=12 damn=2 damd=6 magr=1469 mdef=0 damage=4 dieroll=10
 msg The yellow mold hits!
-rng 6968 rn2(4)=1 @mhitm_ad_stun uhitm.c:4406 raw=[1/4]
+rng 6968 rn2(4)=1 @mhitm_ad_stun uhitm.c:4423 raw=[1/4]
 mhm damage=4 hitflags=0 done=0 permdmg=0 specialdmg=0 dieroll=10
 cleanup
 mongone 1469
@@ -4825,7 +4829,7 @@ hero ident=1476 props=[[2,0,0,352321536],[59,2,0,0],[68,65536,0,0]] pack=[{"o_id
 vitals 160 born=4 died=0 flags=0
 case 391 stun mvh mc=1 resist=1 seed=4391 aatyp=1 adtyp=12 damn=2 damd=6 magr=1472 mdef=0 damage=4 dieroll=10
 msg The yellow mold hits!
-rng 6978 rn2(4)=2 @mhitm_ad_stun uhitm.c:4406 raw=[2/4]
+rng 6978 rn2(4)=2 @mhitm_ad_stun uhitm.c:4423 raw=[2/4]
 mhm damage=4 hitflags=0 done=0 permdmg=0 specialdmg=0 dieroll=10
 cleanup
 mongone 1472
@@ -4919,9 +4923,9 @@ mon 1505 mnum=117 species=117 cham=-1 x=9 y=5 mux=0 muy=0 mhp=28 mhpmax=28 m_lev
 hero ident=1506 props=[[2,0,0,352321536],[68,65536,0,0]]
 vitals 117 born=1 died=0 flags=0
 case 400 legs mvh mc=0 resist=0 seed=4400 aatyp=3 adtyp=17 damn=2 damd=6 magr=1505 mdef=0 damage=4 dieroll=10
-rng 7138 rn2(2)=0 @mhitm_ad_legs uhitm.c:4442 raw=[0/2]
+rng 7138 rn2(2)=0 @mhitm_ad_legs uhitm.c:4459 raw=[0/2]
 msg The xan pricks your left leg!
-rng 7139 rnd(51)=28 @mhitm_ad_legs uhitm.c:4475 raw=[27/51]
+rng 7139 rnd(51)=28 @mhitm_ad_legs uhitm.c:4492 raw=[27/51]
 rng 7140 rn2(2)=0 @exercise attrib.c:509 raw=[0/2]
 rng 7141 rn2(2)=0 @exercise attrib.c:509 raw=[0/2]
 hero props=[[2,0,0,352321536],[26,131072,0,28],[68,65536,0,0]]
@@ -4934,9 +4938,9 @@ mon 1506 mnum=117 species=117 cham=-1 x=9 y=5 mux=0 muy=0 mhp=32 mhpmax=32 m_lev
 hero ident=1508 props=[[2,0,0,352321536],[68,65536,0,0]]
 vitals 117 born=2 died=0 flags=0
 case 401 legs mvh mc=0 resist=1 seed=4401 aatyp=3 adtyp=17 damn=2 damd=6 magr=1506 mdef=0 damage=4 dieroll=10
-rng 7148 rn2(2)=0 @mhitm_ad_legs uhitm.c:4442 raw=[0/2]
+rng 7148 rn2(2)=0 @mhitm_ad_legs uhitm.c:4459 raw=[0/2]
 msg The xan pricks your left leg!
-rng 7149 rnd(51)=31 @mhitm_ad_legs uhitm.c:4475 raw=[30/51]
+rng 7149 rnd(51)=31 @mhitm_ad_legs uhitm.c:4492 raw=[30/51]
 rng 7150 rn2(2)=0 @exercise attrib.c:509 raw=[0/2]
 rng 7151 rn2(2)=0 @exercise attrib.c:509 raw=[0/2]
 hero props=[[2,0,0,352321536],[26,131072,0,31],[68,65536,0,0]]
@@ -4949,9 +4953,9 @@ mon 1508 mnum=117 species=117 cham=-1 x=9 y=5 mux=0 muy=0 mhp=27 mhpmax=27 m_lev
 hero ident=1511 props=[[2,0,0,352321536],[59,2,0,0],[68,65536,0,0]] pack=[{"o_id":55,"otyp":27,"quan":1,"spe":1,"corpsenm":-1,"owt":30,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":256,"invlet":97},{"o_id":57,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":1024,"invlet":98},{"o_id":58,"otyp":150,"quan":1,"spe":2,"corpsenm":-1,"owt":30,"oeroded2":3,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":8,"invlet":99},{"o_id":59,"otyp":293,"quan":1,"spe":0,"corpsenm":-1,"owt":20,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":100},{"o_id":1510,"otyp":146,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"dknown":1,"age":1,"owornmask":2,"invlet":119}]
 vitals 117 born=3 died=0 flags=0
 case 402 legs mvh mc=1 resist=0 seed=4402 aatyp=3 adtyp=17 damn=2 damd=6 magr=1508 mdef=0 damage=4 dieroll=10
-rng 7163 rn2(2)=0 @mhitm_ad_legs uhitm.c:4442 raw=[0/2]
+rng 7163 rn2(2)=0 @mhitm_ad_legs uhitm.c:4459 raw=[0/2]
 msg The xan pricks your left leg!
-rng 7164 rnd(51)=4 @mhitm_ad_legs uhitm.c:4475 raw=[3/51]
+rng 7164 rnd(51)=4 @mhitm_ad_legs uhitm.c:4492 raw=[3/51]
 rng 7165 rn2(2)=1 @exercise attrib.c:509 raw=[1/2]
 rng 7166 rn2(2)=1 @exercise attrib.c:509 raw=[1/2]
 hero props=[[2,0,0,352321536],[26,131072,0,4],[59,2,0,0],[68,65536,0,0]]
@@ -4964,9 +4968,9 @@ mon 1511 mnum=117 species=117 cham=-1 x=9 y=5 mux=0 muy=0 mhp=25 mhpmax=25 m_lev
 hero ident=1514 props=[[2,0,0,352321536],[59,2,0,0],[68,65536,0,0]] pack=[{"o_id":55,"otyp":27,"quan":1,"spe":1,"corpsenm":-1,"owt":30,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":256,"invlet":97},{"o_id":57,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":1024,"invlet":98},{"o_id":58,"otyp":150,"quan":1,"spe":2,"corpsenm":-1,"owt":30,"oeroded2":3,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":8,"invlet":99},{"o_id":59,"otyp":293,"quan":1,"spe":0,"corpsenm":-1,"owt":20,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":100},{"o_id":1512,"otyp":146,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"dknown":1,"age":1,"owornmask":2,"invlet":120}]
 vitals 117 born=4 died=0 flags=0
 case 403 legs mvh mc=1 resist=1 seed=4403 aatyp=3 adtyp=17 damn=2 damd=6 magr=1511 mdef=0 damage=4 dieroll=10
-rng 7178 rn2(2)=1 @mhitm_ad_legs uhitm.c:4442 raw=[1/2]
+rng 7178 rn2(2)=1 @mhitm_ad_legs uhitm.c:4459 raw=[1/2]
 msg The xan pricks your right leg!
-rng 7179 rnd(51)=8 @mhitm_ad_legs uhitm.c:4475 raw=[7/51]
+rng 7179 rnd(51)=8 @mhitm_ad_legs uhitm.c:4492 raw=[7/51]
 rng 7180 rn2(2)=1 @exercise attrib.c:509 raw=[1/2]
 rng 7181 rn2(2)=0 @exercise attrib.c:509 raw=[0/2]
 hero props=[[2,0,0,352321536],[26,262144,0,8],[59,2,0,0],[68,65536,0,0]]
@@ -5094,7 +5098,7 @@ vitals 115 born=5 died=0 flags=0
 vitals 165 born=249 died=5 flags=1
 case 416 dgst mvm mc=0 resist=0 seed=4416 aatyp=11 adtyp=26 damn=2 damd=6 magr=1551 mdef=1553 damage=4 dieroll=10
 msg "Burrrrp!"
-rng 7371 rn2(3)=1 @corpse_chance mon.c:3248 raw=[1/3]
+rng 7371 rn2(3)=1 @corpse_chance mon.c:3264 raw=[1/3]
 mhm damage=6 hitflags=0 done=0 permdmg=0 specialdmg=0 dieroll=10
 cleanup
 mongone 1553
@@ -5107,7 +5111,7 @@ vitals 115 born=6 died=0 flags=0
 vitals 165 born=250 died=5 flags=1
 case 417 dgst mvm mc=0 resist=1 seed=4417 aatyp=11 adtyp=26 damn=2 damd=6 magr=1554 mdef=1555 damage=4 dieroll=10
 msg "Burrrrp!"
-rng 7395 rn2(3)=1 @corpse_chance mon.c:3248 raw=[1/3]
+rng 7395 rn2(3)=1 @corpse_chance mon.c:3264 raw=[1/3]
 mhm damage=6 hitflags=0 done=0 permdmg=0 specialdmg=0 dieroll=10
 cleanup
 mongone 1555
@@ -5120,7 +5124,7 @@ vitals 115 born=7 died=0 flags=0
 vitals 165 born=251 died=5 flags=1
 case 418 dgst mvm mc=1 resist=0 seed=4418 aatyp=11 adtyp=26 damn=2 damd=6 magr=1560 mdef=1561 damage=4 dieroll=10
 msg "Burrrrp!"
-rng 7418 rn2(3)=2 @corpse_chance mon.c:3248 raw=[2/3]
+rng 7418 rn2(3)=2 @corpse_chance mon.c:3264 raw=[2/3]
 mhm damage=8 hitflags=0 done=0 permdmg=0 specialdmg=0 dieroll=10
 cleanup
 mongone 1561
@@ -5133,7 +5137,7 @@ vitals 115 born=8 died=0 flags=0
 vitals 165 born=252 died=5 flags=1
 case 419 dgst mvm mc=1 resist=1 seed=4419 aatyp=11 adtyp=26 damn=2 damd=6 magr=1563 mdef=1564 damage=4 dieroll=10
 msg "Burrrrp!"
-rng 7440 rn2(3)=1 @corpse_chance mon.c:3248 raw=[1/3]
+rng 7440 rn2(3)=1 @corpse_chance mon.c:3264 raw=[1/3]
 mhm damage=4 hitflags=0 done=0 permdmg=0 specialdmg=0 dieroll=10
 cleanup
 mongone 1564
@@ -5175,7 +5179,7 @@ hero ident=1586 no_of_wizards=1 props=[[2,0,0,352321536],[68,65536,0,0]]
 vitals 285 born=1 died=0 flags=1
 case 424 samu mvh mc=0 resist=0 seed=4424 aatyp=1 adtyp=252 damn=2 damd=6 magr=1582 mdef=0 damage=4 dieroll=10
 msg The Wizard of Yendor hits!
-rng 7519 rn2(20)=1 @mhitm_ad_samu uhitm.c:4583 raw=[1/20]
+rng 7519 rn2(20)=1 @mhitm_ad_samu uhitm.c:4600 raw=[1/20]
 mhm damage=4 hitflags=0 done=0 permdmg=0 specialdmg=0 dieroll=10
 cleanup
 mongone 1582
@@ -5186,7 +5190,7 @@ hero ident=1590 no_of_wizards=1 props=[[2,0,0,352321536],[68,65536,0,0]]
 vitals 285 born=2 died=0 flags=1
 case 425 samu mvh mc=0 resist=1 seed=4425 aatyp=1 adtyp=252 damn=2 damd=6 magr=1586 mdef=0 damage=4 dieroll=10
 msg The Wizard of Yendor hits!
-rng 7530 rn2(20)=0 @mhitm_ad_samu uhitm.c:4583 raw=[0/20]
+rng 7530 rn2(20)=0 @mhitm_ad_samu uhitm.c:4600 raw=[0/20]
 mhm damage=4 hitflags=0 done=0 permdmg=0 specialdmg=0 dieroll=10
 cleanup
 mongone 1586
@@ -5197,7 +5201,7 @@ hero ident=1595 no_of_wizards=1 props=[[2,0,0,352321536],[59,2,0,0],[68,65536,0,
 vitals 285 born=3 died=0 flags=1
 case 426 samu mvh mc=1 resist=0 seed=4426 aatyp=1 adtyp=252 damn=2 damd=6 magr=1590 mdef=0 damage=4 dieroll=10
 msg The Wizard of Yendor hits!
-rng 7551 rn2(20)=16 @mhitm_ad_samu uhitm.c:4583 raw=[16/20]
+rng 7551 rn2(20)=16 @mhitm_ad_samu uhitm.c:4600 raw=[16/20]
 mhm damage=4 hitflags=0 done=0 permdmg=0 specialdmg=0 dieroll=10
 cleanup
 mongone 1590
@@ -5208,7 +5212,7 @@ hero ident=1601 no_of_wizards=1 props=[[2,0,0,352321536],[59,2,0,0],[68,65536,0,
 vitals 285 born=4 died=0 flags=1
 case 427 samu mvh mc=1 resist=1 seed=4427 aatyp=1 adtyp=252 damn=2 damd=6 magr=1595 mdef=0 damage=4 dieroll=10
 msg The Wizard of Yendor hits!
-rng 7572 rn2(20)=8 @mhitm_ad_samu uhitm.c:4583 raw=[8/20]
+rng 7572 rn2(20)=8 @mhitm_ad_samu uhitm.c:4600 raw=[8/20]
 mhm damage=4 hitflags=0 done=0 permdmg=0 specialdmg=0 dieroll=10
 cleanup
 mongone 1595
@@ -5294,7 +5298,7 @@ msg Juiblex hits!
 rng 7737 rn2(16)=1 @diseasemu mhitu.c:1043 raw=[1/16]
 msg You feel deathly sick.
 rng 7738 rn2(2)=0 @exercise attrib.c:509 raw=[0/2]
-hero usick_type=2 props=[[2,0,0,352321536],[17,0,0,21],[68,65536,0,0]]
+hero usick_type=2 dkillers=[[17,0,"Juiblex"],[22,0,"green slime"]] props=[[2,0,0,352321536],[17,0,0,21],[68,65536,0,0]]
 mhm damage=4 hitflags=0 done=0 permdmg=0 specialdmg=0 dieroll=10
 cleanup
 mongone 1636
@@ -5417,26 +5421,26 @@ case 448 sedu mvh mc=0 resist=0 seed=4448 aatyp=2 adtyp=22 damn=2 damd=6 magr=16
 rng 7926 rn2(8)=2 @steal_real steal.c:421 raw=[2/8]
 msg The wood nymph charms you.  You gladly hand over your shield.
 msg She stole an uncursed thoroughly rotted +2 small shield.
-rng 7927 rnd(79)=48 @rloc teleport.c:1850 raw=[47/79]
-rng 7928 rn2(21)=9 @rloc teleport.c:1851 raw=[9/21]
-rng 7929 rnd(79)=13 @rloc teleport.c:1850 raw=[12/79]
-rng 7930 rn2(21)=15 @rloc teleport.c:1851 raw=[15/21]
-rng 7931 rnd(79)=59 @rloc teleport.c:1850 raw=[58/79]
-rng 7932 rn2(21)=9 @rloc teleport.c:1851 raw=[9/21]
-rng 7933 rnd(79)=52 @rloc teleport.c:1850 raw=[51/79]
-rng 7934 rn2(21)=4 @rloc teleport.c:1851 raw=[4/21]
-rng 7935 rnd(79)=68 @rloc teleport.c:1850 raw=[67/79]
-rng 7936 rn2(21)=20 @rloc teleport.c:1851 raw=[20/21]
-rng 7937 rnd(79)=26 @rloc teleport.c:1850 raw=[25/79]
-rng 7938 rn2(21)=7 @rloc teleport.c:1851 raw=[7/21]
-rng 7939 rnd(79)=19 @rloc teleport.c:1850 raw=[18/79]
-rng 7940 rn2(21)=18 @rloc teleport.c:1851 raw=[18/21]
-rng 7941 rnd(79)=60 @rloc teleport.c:1850 raw=[59/79]
-rng 7942 rn2(21)=10 @rloc teleport.c:1851 raw=[10/21]
-rng 7943 rnd(79)=56 @rloc teleport.c:1850 raw=[55/79]
-rng 7944 rn2(21)=13 @rloc teleport.c:1851 raw=[13/21]
-rng 7945 rnd(79)=8 @rloc teleport.c:1850 raw=[7/79]
-rng 7946 rn2(21)=6 @rloc teleport.c:1851 raw=[6/21]
+rng 7927 rnd(79)=48 @rloc teleport.c:1860 raw=[47/79]
+rng 7928 rn2(21)=9 @rloc teleport.c:1861 raw=[9/21]
+rng 7929 rnd(79)=13 @rloc teleport.c:1860 raw=[12/79]
+rng 7930 rn2(21)=15 @rloc teleport.c:1861 raw=[15/21]
+rng 7931 rnd(79)=59 @rloc teleport.c:1860 raw=[58/79]
+rng 7932 rn2(21)=9 @rloc teleport.c:1861 raw=[9/21]
+rng 7933 rnd(79)=52 @rloc teleport.c:1860 raw=[51/79]
+rng 7934 rn2(21)=4 @rloc teleport.c:1861 raw=[4/21]
+rng 7935 rnd(79)=68 @rloc teleport.c:1860 raw=[67/79]
+rng 7936 rn2(21)=20 @rloc teleport.c:1861 raw=[20/21]
+rng 7937 rnd(79)=26 @rloc teleport.c:1860 raw=[25/79]
+rng 7938 rn2(21)=7 @rloc teleport.c:1861 raw=[7/21]
+rng 7939 rnd(79)=19 @rloc teleport.c:1860 raw=[18/79]
+rng 7940 rn2(21)=18 @rloc teleport.c:1861 raw=[18/21]
+rng 7941 rnd(79)=60 @rloc teleport.c:1860 raw=[59/79]
+rng 7942 rn2(21)=10 @rloc teleport.c:1861 raw=[10/21]
+rng 7943 rnd(79)=56 @rloc teleport.c:1860 raw=[55/79]
+rng 7944 rn2(21)=13 @rloc teleport.c:1861 raw=[13/21]
+rng 7945 rnd(79)=8 @rloc teleport.c:1860 raw=[7/79]
+rng 7946 rn2(21)=6 @rloc teleport.c:1861 raw=[6/21]
 msg The wood nymph vanishes and reappears next to you.
 mon 1679 x=8 y=6 mux=8 muy=5 mavenge=1 mflee=1 minvent=[{"o_id":58,"otyp":150,"quan":1,"spe":2,"corpsenm":-1,"owt":30,"oeroded2":3,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":99},{"o_id":1682,"otyp":333,"quan":1,"spe":0,"corpsenm":-1,"owt":5,"known":1,"age":1},{"o_id":1681,"otyp":230,"quan":1,"spe":0,"corpsenm":-1,"owt":13,"known":1,"age":1}]
 hero multi_reason="taking off clothes" pack=[{"o_id":55,"otyp":27,"quan":1,"spe":1,"corpsenm":-1,"owt":30,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":256,"invlet":97},{"o_id":57,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":1024,"invlet":98},{"o_id":59,"otyp":293,"quan":1,"spe":0,"corpsenm":-1,"owt":20,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":100}]
@@ -5452,12 +5456,12 @@ case 449 sedu mvh mc=0 resist=1 seed=4449 aatyp=2 adtyp=22 damn=2 damd=6 magr=16
 rng 7960 rn2(3)=0 @steal_real steal.c:421 raw=[0/3]
 msg The wood nymph disarms your +1 spear (weapon in right hand).
 msg She stole a +1 spear.
-rng 7961 rnd(79)=57 @rloc teleport.c:1850 raw=[56/79]
-rng 7962 rn2(21)=20 @rloc teleport.c:1851 raw=[20/21]
-rng 7963 rnd(79)=18 @rloc teleport.c:1850 raw=[17/79]
-rng 7964 rn2(21)=1 @rloc teleport.c:1851 raw=[1/21]
-rng 7965 rnd(79)=23 @rloc teleport.c:1850 raw=[22/79]
-rng 7966 rn2(21)=4 @rloc teleport.c:1851 raw=[4/21]
+rng 7961 rnd(79)=57 @rloc teleport.c:1860 raw=[56/79]
+rng 7962 rn2(21)=20 @rloc teleport.c:1861 raw=[20/21]
+rng 7963 rnd(79)=18 @rloc teleport.c:1860 raw=[17/79]
+rng 7964 rn2(21)=1 @rloc teleport.c:1861 raw=[1/21]
+rng 7965 rnd(79)=23 @rloc teleport.c:1860 raw=[22/79]
+rng 7966 rn2(21)=4 @rloc teleport.c:1861 raw=[4/21]
 msg The wood nymph vanishes and reappears farther away.
 mon 1683 x=23 y=4 mux=8 muy=5 mavenge=1 mflee=1 minvent=[{"o_id":55,"otyp":27,"quan":1,"spe":1,"corpsenm":-1,"owt":30,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":97},{"o_id":1685,"otyp":312,"quan":1,"spe":0,"corpsenm":0,"owt":20,"known":1,"age":1}]
 hero multi_reason="" pack=[{"o_id":57,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":1024,"invlet":98},{"o_id":59,"otyp":293,"quan":1,"spe":0,"corpsenm":-1,"owt":20,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":100}]
@@ -5473,82 +5477,82 @@ case 450 sedu mvh mc=1 resist=0 seed=4450 aatyp=2 adtyp=22 damn=2 damd=6 magr=16
 rng 7984 rn2(7)=4 @steal_real steal.c:421 raw=[4/7]
 msg The wood nymph charms you.  You gladly hand over your cloak.
 msg She stole an opera cloak.
-rng 7985 rnd(79)=38 @rloc teleport.c:1850 raw=[37/79]
-rng 7986 rn2(21)=20 @rloc teleport.c:1851 raw=[20/21]
-rng 7987 rnd(79)=58 @rloc teleport.c:1850 raw=[57/79]
-rng 7988 rn2(21)=13 @rloc teleport.c:1851 raw=[13/21]
-rng 7989 rnd(79)=43 @rloc teleport.c:1850 raw=[42/79]
-rng 7990 rn2(21)=14 @rloc teleport.c:1851 raw=[14/21]
-rng 7991 rnd(79)=57 @rloc teleport.c:1850 raw=[56/79]
-rng 7992 rn2(21)=19 @rloc teleport.c:1851 raw=[19/21]
-rng 7993 rnd(79)=30 @rloc teleport.c:1850 raw=[29/79]
-rng 7994 rn2(21)=17 @rloc teleport.c:1851 raw=[17/21]
-rng 7995 rnd(79)=69 @rloc teleport.c:1850 raw=[68/79]
-rng 7996 rn2(21)=6 @rloc teleport.c:1851 raw=[6/21]
-rng 7997 rnd(79)=16 @rloc teleport.c:1850 raw=[15/79]
-rng 7998 rn2(21)=8 @rloc teleport.c:1851 raw=[8/21]
-rng 7999 rnd(79)=18 @rloc teleport.c:1850 raw=[17/79]
-rng 8000 rn2(21)=10 @rloc teleport.c:1851 raw=[10/21]
-rng 8001 rnd(79)=22 @rloc teleport.c:1850 raw=[21/79]
-rng 8002 rn2(21)=9 @rloc teleport.c:1851 raw=[9/21]
-rng 8003 rnd(79)=11 @rloc teleport.c:1850 raw=[10/79]
-rng 8004 rn2(21)=18 @rloc teleport.c:1851 raw=[18/21]
-rng 8005 rnd(79)=8 @rloc teleport.c:1850 raw=[7/79]
-rng 8006 rn2(21)=19 @rloc teleport.c:1851 raw=[19/21]
-rng 8007 rnd(79)=74 @rloc teleport.c:1850 raw=[73/79]
-rng 8008 rn2(21)=18 @rloc teleport.c:1851 raw=[18/21]
-rng 8009 rnd(79)=26 @rloc teleport.c:1850 raw=[25/79]
-rng 8010 rn2(21)=6 @rloc teleport.c:1851 raw=[6/21]
-rng 8011 rnd(79)=61 @rloc teleport.c:1850 raw=[60/79]
-rng 8012 rn2(21)=2 @rloc teleport.c:1851 raw=[2/21]
-rng 8013 rnd(79)=60 @rloc teleport.c:1850 raw=[59/79]
-rng 8014 rn2(21)=20 @rloc teleport.c:1851 raw=[20/21]
-rng 8015 rnd(79)=47 @rloc teleport.c:1850 raw=[46/79]
-rng 8016 rn2(21)=18 @rloc teleport.c:1851 raw=[18/21]
-rng 8017 rnd(79)=48 @rloc teleport.c:1850 raw=[47/79]
-rng 8018 rn2(21)=13 @rloc teleport.c:1851 raw=[13/21]
-rng 8019 rnd(79)=64 @rloc teleport.c:1850 raw=[63/79]
-rng 8020 rn2(21)=6 @rloc teleport.c:1851 raw=[6/21]
-rng 8021 rnd(79)=49 @rloc teleport.c:1850 raw=[48/79]
-rng 8022 rn2(21)=10 @rloc teleport.c:1851 raw=[10/21]
-rng 8023 rnd(79)=60 @rloc teleport.c:1850 raw=[59/79]
-rng 8024 rn2(21)=19 @rloc teleport.c:1851 raw=[19/21]
-rng 8025 rnd(79)=60 @rloc teleport.c:1850 raw=[59/79]
-rng 8026 rn2(21)=1 @rloc teleport.c:1851 raw=[1/21]
-rng 8027 rnd(79)=16 @rloc teleport.c:1850 raw=[15/79]
-rng 8028 rn2(21)=19 @rloc teleport.c:1851 raw=[19/21]
-rng 8029 rnd(79)=65 @rloc teleport.c:1850 raw=[64/79]
-rng 8030 rn2(21)=14 @rloc teleport.c:1851 raw=[14/21]
-rng 8031 rnd(79)=38 @rloc teleport.c:1850 raw=[37/79]
-rng 8032 rn2(21)=13 @rloc teleport.c:1851 raw=[13/21]
-rng 8033 rnd(79)=21 @rloc teleport.c:1850 raw=[20/79]
-rng 8034 rn2(21)=14 @rloc teleport.c:1851 raw=[14/21]
-rng 8035 rnd(79)=42 @rloc teleport.c:1850 raw=[41/79]
-rng 8036 rn2(21)=9 @rloc teleport.c:1851 raw=[9/21]
-rng 8037 rnd(79)=55 @rloc teleport.c:1850 raw=[54/79]
-rng 8038 rn2(21)=10 @rloc teleport.c:1851 raw=[10/21]
-rng 8039 rnd(79)=71 @rloc teleport.c:1850 raw=[70/79]
-rng 8040 rn2(21)=15 @rloc teleport.c:1851 raw=[15/21]
-rng 8041 rnd(79)=64 @rloc teleport.c:1850 raw=[63/79]
-rng 8042 rn2(21)=8 @rloc teleport.c:1851 raw=[8/21]
-rng 8043 rnd(79)=79 @rloc teleport.c:1850 raw=[78/79]
-rng 8044 rn2(21)=20 @rloc teleport.c:1851 raw=[20/21]
-rng 8045 rnd(79)=1 @rloc teleport.c:1850 raw=[0/79]
-rng 8046 rn2(21)=2 @rloc teleport.c:1851 raw=[2/21]
-rng 8047 rnd(79)=40 @rloc teleport.c:1850 raw=[39/79]
-rng 8048 rn2(21)=10 @rloc teleport.c:1851 raw=[10/21]
-rng 8049 rnd(79)=2 @rloc teleport.c:1850 raw=[1/79]
-rng 8050 rn2(21)=19 @rloc teleport.c:1851 raw=[19/21]
-rng 8051 rnd(79)=64 @rloc teleport.c:1850 raw=[63/79]
-rng 8052 rn2(21)=8 @rloc teleport.c:1851 raw=[8/21]
-rng 8053 rnd(79)=66 @rloc teleport.c:1850 raw=[65/79]
-rng 8054 rn2(21)=8 @rloc teleport.c:1851 raw=[8/21]
-rng 8055 rnd(79)=58 @rloc teleport.c:1850 raw=[57/79]
-rng 8056 rn2(21)=17 @rloc teleport.c:1851 raw=[17/21]
-rng 8057 rnd(79)=36 @rloc teleport.c:1850 raw=[35/79]
-rng 8058 rn2(21)=9 @rloc teleport.c:1851 raw=[9/21]
-rng 8059 rnd(79)=15 @rloc teleport.c:1850 raw=[14/79]
-rng 8060 rn2(21)=5 @rloc teleport.c:1851 raw=[5/21]
+rng 7985 rnd(79)=38 @rloc teleport.c:1860 raw=[37/79]
+rng 7986 rn2(21)=20 @rloc teleport.c:1861 raw=[20/21]
+rng 7987 rnd(79)=58 @rloc teleport.c:1860 raw=[57/79]
+rng 7988 rn2(21)=13 @rloc teleport.c:1861 raw=[13/21]
+rng 7989 rnd(79)=43 @rloc teleport.c:1860 raw=[42/79]
+rng 7990 rn2(21)=14 @rloc teleport.c:1861 raw=[14/21]
+rng 7991 rnd(79)=57 @rloc teleport.c:1860 raw=[56/79]
+rng 7992 rn2(21)=19 @rloc teleport.c:1861 raw=[19/21]
+rng 7993 rnd(79)=30 @rloc teleport.c:1860 raw=[29/79]
+rng 7994 rn2(21)=17 @rloc teleport.c:1861 raw=[17/21]
+rng 7995 rnd(79)=69 @rloc teleport.c:1860 raw=[68/79]
+rng 7996 rn2(21)=6 @rloc teleport.c:1861 raw=[6/21]
+rng 7997 rnd(79)=16 @rloc teleport.c:1860 raw=[15/79]
+rng 7998 rn2(21)=8 @rloc teleport.c:1861 raw=[8/21]
+rng 7999 rnd(79)=18 @rloc teleport.c:1860 raw=[17/79]
+rng 8000 rn2(21)=10 @rloc teleport.c:1861 raw=[10/21]
+rng 8001 rnd(79)=22 @rloc teleport.c:1860 raw=[21/79]
+rng 8002 rn2(21)=9 @rloc teleport.c:1861 raw=[9/21]
+rng 8003 rnd(79)=11 @rloc teleport.c:1860 raw=[10/79]
+rng 8004 rn2(21)=18 @rloc teleport.c:1861 raw=[18/21]
+rng 8005 rnd(79)=8 @rloc teleport.c:1860 raw=[7/79]
+rng 8006 rn2(21)=19 @rloc teleport.c:1861 raw=[19/21]
+rng 8007 rnd(79)=74 @rloc teleport.c:1860 raw=[73/79]
+rng 8008 rn2(21)=18 @rloc teleport.c:1861 raw=[18/21]
+rng 8009 rnd(79)=26 @rloc teleport.c:1860 raw=[25/79]
+rng 8010 rn2(21)=6 @rloc teleport.c:1861 raw=[6/21]
+rng 8011 rnd(79)=61 @rloc teleport.c:1860 raw=[60/79]
+rng 8012 rn2(21)=2 @rloc teleport.c:1861 raw=[2/21]
+rng 8013 rnd(79)=60 @rloc teleport.c:1860 raw=[59/79]
+rng 8014 rn2(21)=20 @rloc teleport.c:1861 raw=[20/21]
+rng 8015 rnd(79)=47 @rloc teleport.c:1860 raw=[46/79]
+rng 8016 rn2(21)=18 @rloc teleport.c:1861 raw=[18/21]
+rng 8017 rnd(79)=48 @rloc teleport.c:1860 raw=[47/79]
+rng 8018 rn2(21)=13 @rloc teleport.c:1861 raw=[13/21]
+rng 8019 rnd(79)=64 @rloc teleport.c:1860 raw=[63/79]
+rng 8020 rn2(21)=6 @rloc teleport.c:1861 raw=[6/21]
+rng 8021 rnd(79)=49 @rloc teleport.c:1860 raw=[48/79]
+rng 8022 rn2(21)=10 @rloc teleport.c:1861 raw=[10/21]
+rng 8023 rnd(79)=60 @rloc teleport.c:1860 raw=[59/79]
+rng 8024 rn2(21)=19 @rloc teleport.c:1861 raw=[19/21]
+rng 8025 rnd(79)=60 @rloc teleport.c:1860 raw=[59/79]
+rng 8026 rn2(21)=1 @rloc teleport.c:1861 raw=[1/21]
+rng 8027 rnd(79)=16 @rloc teleport.c:1860 raw=[15/79]
+rng 8028 rn2(21)=19 @rloc teleport.c:1861 raw=[19/21]
+rng 8029 rnd(79)=65 @rloc teleport.c:1860 raw=[64/79]
+rng 8030 rn2(21)=14 @rloc teleport.c:1861 raw=[14/21]
+rng 8031 rnd(79)=38 @rloc teleport.c:1860 raw=[37/79]
+rng 8032 rn2(21)=13 @rloc teleport.c:1861 raw=[13/21]
+rng 8033 rnd(79)=21 @rloc teleport.c:1860 raw=[20/79]
+rng 8034 rn2(21)=14 @rloc teleport.c:1861 raw=[14/21]
+rng 8035 rnd(79)=42 @rloc teleport.c:1860 raw=[41/79]
+rng 8036 rn2(21)=9 @rloc teleport.c:1861 raw=[9/21]
+rng 8037 rnd(79)=55 @rloc teleport.c:1860 raw=[54/79]
+rng 8038 rn2(21)=10 @rloc teleport.c:1861 raw=[10/21]
+rng 8039 rnd(79)=71 @rloc teleport.c:1860 raw=[70/79]
+rng 8040 rn2(21)=15 @rloc teleport.c:1861 raw=[15/21]
+rng 8041 rnd(79)=64 @rloc teleport.c:1860 raw=[63/79]
+rng 8042 rn2(21)=8 @rloc teleport.c:1861 raw=[8/21]
+rng 8043 rnd(79)=79 @rloc teleport.c:1860 raw=[78/79]
+rng 8044 rn2(21)=20 @rloc teleport.c:1861 raw=[20/21]
+rng 8045 rnd(79)=1 @rloc teleport.c:1860 raw=[0/79]
+rng 8046 rn2(21)=2 @rloc teleport.c:1861 raw=[2/21]
+rng 8047 rnd(79)=40 @rloc teleport.c:1860 raw=[39/79]
+rng 8048 rn2(21)=10 @rloc teleport.c:1861 raw=[10/21]
+rng 8049 rnd(79)=2 @rloc teleport.c:1860 raw=[1/79]
+rng 8050 rn2(21)=19 @rloc teleport.c:1861 raw=[19/21]
+rng 8051 rnd(79)=64 @rloc teleport.c:1860 raw=[63/79]
+rng 8052 rn2(21)=8 @rloc teleport.c:1861 raw=[8/21]
+rng 8053 rnd(79)=66 @rloc teleport.c:1860 raw=[65/79]
+rng 8054 rn2(21)=8 @rloc teleport.c:1861 raw=[8/21]
+rng 8055 rnd(79)=58 @rloc teleport.c:1860 raw=[57/79]
+rng 8056 rn2(21)=17 @rloc teleport.c:1861 raw=[17/21]
+rng 8057 rnd(79)=36 @rloc teleport.c:1860 raw=[35/79]
+rng 8058 rn2(21)=9 @rloc teleport.c:1861 raw=[9/21]
+rng 8059 rnd(79)=15 @rloc teleport.c:1860 raw=[14/79]
+rng 8060 rn2(21)=5 @rloc teleport.c:1861 raw=[5/21]
 msg The wood nymph vanishes and reappears close by.
 mon 1686 x=15 mux=8 muy=5 mavenge=1 mflee=1 minvent=[{"o_id":1688,"otyp":146,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"dknown":1,"age":1,"invlet":69},{"o_id":1687,"otyp":312,"quan":1,"spe":0,"corpsenm":0,"owt":20,"known":1,"age":1}]
 hero multi_reason="taking off clothes" props=[[2,0,0,352321536],[68,65536,0,0]] pack=[{"o_id":57,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":1024,"invlet":98},{"o_id":59,"otyp":293,"quan":1,"spe":0,"corpsenm":-1,"owt":20,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":100}]
@@ -5564,22 +5568,22 @@ case 451 sedu mvh mc=1 resist=1 seed=4451 aatyp=2 adtyp=22 damn=2 damd=6 magr=16
 rng 8078 rn2(7)=5 @steal_real steal.c:421 raw=[5/7]
 msg The wood nymph charms you.  You gladly hand over your cloak.
 msg She stole an opera cloak.
-rng 8079 rnd(79)=34 @rloc teleport.c:1850 raw=[33/79]
-rng 8080 rn2(21)=6 @rloc teleport.c:1851 raw=[6/21]
-rng 8081 rnd(79)=11 @rloc teleport.c:1850 raw=[10/79]
-rng 8082 rn2(21)=14 @rloc teleport.c:1851 raw=[14/21]
-rng 8083 rnd(79)=62 @rloc teleport.c:1850 raw=[61/79]
-rng 8084 rn2(21)=3 @rloc teleport.c:1851 raw=[3/21]
-rng 8085 rnd(79)=72 @rloc teleport.c:1850 raw=[71/79]
-rng 8086 rn2(21)=18 @rloc teleport.c:1851 raw=[18/21]
-rng 8087 rnd(79)=64 @rloc teleport.c:1850 raw=[63/79]
-rng 8088 rn2(21)=11 @rloc teleport.c:1851 raw=[11/21]
-rng 8089 rnd(79)=18 @rloc teleport.c:1850 raw=[17/79]
-rng 8090 rn2(21)=17 @rloc teleport.c:1851 raw=[17/21]
-rng 8091 rnd(79)=41 @rloc teleport.c:1850 raw=[40/79]
-rng 8092 rn2(21)=4 @rloc teleport.c:1851 raw=[4/21]
-rng 8093 rnd(79)=18 @rloc teleport.c:1850 raw=[17/79]
-rng 8094 rn2(21)=7 @rloc teleport.c:1851 raw=[7/21]
+rng 8079 rnd(79)=34 @rloc teleport.c:1860 raw=[33/79]
+rng 8080 rn2(21)=6 @rloc teleport.c:1861 raw=[6/21]
+rng 8081 rnd(79)=11 @rloc teleport.c:1860 raw=[10/79]
+rng 8082 rn2(21)=14 @rloc teleport.c:1861 raw=[14/21]
+rng 8083 rnd(79)=62 @rloc teleport.c:1860 raw=[61/79]
+rng 8084 rn2(21)=3 @rloc teleport.c:1861 raw=[3/21]
+rng 8085 rnd(79)=72 @rloc teleport.c:1860 raw=[71/79]
+rng 8086 rn2(21)=18 @rloc teleport.c:1861 raw=[18/21]
+rng 8087 rnd(79)=64 @rloc teleport.c:1860 raw=[63/79]
+rng 8088 rn2(21)=11 @rloc teleport.c:1861 raw=[11/21]
+rng 8089 rnd(79)=18 @rloc teleport.c:1860 raw=[17/79]
+rng 8090 rn2(21)=17 @rloc teleport.c:1861 raw=[17/21]
+rng 8091 rnd(79)=41 @rloc teleport.c:1860 raw=[40/79]
+rng 8092 rn2(21)=4 @rloc teleport.c:1861 raw=[4/21]
+rng 8093 rnd(79)=18 @rloc teleport.c:1860 raw=[17/79]
+rng 8094 rn2(21)=7 @rloc teleport.c:1861 raw=[7/21]
 msg The wood nymph vanishes and reappears farther away.
 mon 1689 x=18 y=7 mux=8 muy=5 mavenge=1 mflee=1 minvent=[{"o_id":1692,"otyp":146,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"dknown":1,"age":1,"invlet":70},{"o_id":1691,"otyp":312,"quan":1,"spe":0,"corpsenm":0,"owt":20,"known":1,"age":1}]
 hero props=[[2,0,0,352321536],[68,65536,0,0]] pack=[{"o_id":57,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":1024,"invlet":98},{"o_id":59,"otyp":293,"quan":1,"spe":0,"corpsenm":-1,"owt":20,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":100}]
@@ -5593,62 +5597,62 @@ mon 1693 mnum=67 species=67 cham=-1 x=12 y=5 mux=0 muy=0 mhp=13 mhpmax=13 m_lev=
 hero ident=1698
 vitals 67 born=5 died=0 flags=0
 case 452 sedu mvm mc=0 resist=0 seed=4452 aatyp=2 adtyp=22 damn=2 damd=6 magr=1693 mdef=1695 damage=4 dieroll=10
-rng 8118 rnd(79)=20 @rloc teleport.c:1850 raw=[19/79]
-rng 8119 rn2(21)=13 @rloc teleport.c:1851 raw=[13/21]
-rng 8120 rnd(79)=60 @rloc teleport.c:1850 raw=[59/79]
-rng 8121 rn2(21)=18 @rloc teleport.c:1851 raw=[18/21]
-rng 8122 rnd(79)=66 @rloc teleport.c:1850 raw=[65/79]
-rng 8123 rn2(21)=10 @rloc teleport.c:1851 raw=[10/21]
-rng 8124 rnd(79)=51 @rloc teleport.c:1850 raw=[50/79]
-rng 8125 rn2(21)=1 @rloc teleport.c:1851 raw=[1/21]
-rng 8126 rnd(79)=56 @rloc teleport.c:1850 raw=[55/79]
-rng 8127 rn2(21)=15 @rloc teleport.c:1851 raw=[15/21]
-rng 8128 rnd(79)=8 @rloc teleport.c:1850 raw=[7/79]
-rng 8129 rn2(21)=10 @rloc teleport.c:1851 raw=[10/21]
-rng 8130 rnd(79)=73 @rloc teleport.c:1850 raw=[72/79]
-rng 8131 rn2(21)=15 @rloc teleport.c:1851 raw=[15/21]
-rng 8132 rnd(79)=69 @rloc teleport.c:1850 raw=[68/79]
-rng 8133 rn2(21)=14 @rloc teleport.c:1851 raw=[14/21]
-rng 8134 rnd(79)=21 @rloc teleport.c:1850 raw=[20/79]
-rng 8135 rn2(21)=12 @rloc teleport.c:1851 raw=[12/21]
-rng 8136 rnd(79)=23 @rloc teleport.c:1850 raw=[22/79]
-rng 8137 rn2(21)=11 @rloc teleport.c:1851 raw=[11/21]
-rng 8138 rnd(79)=51 @rloc teleport.c:1850 raw=[50/79]
-rng 8139 rn2(21)=20 @rloc teleport.c:1851 raw=[20/21]
-rng 8140 rnd(79)=17 @rloc teleport.c:1850 raw=[16/79]
-rng 8141 rn2(21)=15 @rloc teleport.c:1851 raw=[15/21]
-rng 8142 rnd(79)=31 @rloc teleport.c:1850 raw=[30/79]
-rng 8143 rn2(21)=9 @rloc teleport.c:1851 raw=[9/21]
-rng 8144 rnd(79)=74 @rloc teleport.c:1850 raw=[73/79]
-rng 8145 rn2(21)=9 @rloc teleport.c:1851 raw=[9/21]
-rng 8146 rnd(79)=37 @rloc teleport.c:1850 raw=[36/79]
-rng 8147 rn2(21)=7 @rloc teleport.c:1851 raw=[7/21]
-rng 8148 rnd(79)=36 @rloc teleport.c:1850 raw=[35/79]
-rng 8149 rn2(21)=16 @rloc teleport.c:1851 raw=[16/21]
-rng 8150 rnd(79)=67 @rloc teleport.c:1850 raw=[66/79]
-rng 8151 rn2(21)=15 @rloc teleport.c:1851 raw=[15/21]
-rng 8152 rnd(79)=25 @rloc teleport.c:1850 raw=[24/79]
-rng 8153 rn2(21)=2 @rloc teleport.c:1851 raw=[2/21]
-rng 8154 rnd(79)=72 @rloc teleport.c:1850 raw=[71/79]
-rng 8155 rn2(21)=3 @rloc teleport.c:1851 raw=[3/21]
-rng 8156 rnd(79)=19 @rloc teleport.c:1850 raw=[18/79]
-rng 8157 rn2(21)=14 @rloc teleport.c:1851 raw=[14/21]
-rng 8158 rnd(79)=31 @rloc teleport.c:1850 raw=[30/79]
-rng 8159 rn2(21)=16 @rloc teleport.c:1851 raw=[16/21]
-rng 8160 rnd(79)=56 @rloc teleport.c:1850 raw=[55/79]
-rng 8161 rn2(21)=12 @rloc teleport.c:1851 raw=[12/21]
-rng 8162 rnd(79)=61 @rloc teleport.c:1850 raw=[60/79]
-rng 8163 rn2(21)=4 @rloc teleport.c:1851 raw=[4/21]
-rng 8164 rnd(79)=39 @rloc teleport.c:1850 raw=[38/79]
-rng 8165 rn2(21)=12 @rloc teleport.c:1851 raw=[12/21]
-rng 8166 rnd(79)=36 @rloc teleport.c:1850 raw=[35/79]
-rng 8167 rn2(21)=5 @rloc teleport.c:1851 raw=[5/21]
-rng 8168 rnd(79)=51 @rloc teleport.c:1850 raw=[50/79]
-rng 8169 rn2(21)=1 @rloc teleport.c:1851 raw=[1/21]
-rng 8170 rnd(79)=79 @rloc teleport.c:1850 raw=[78/79]
-rng 8171 rn2(21)=5 @rloc teleport.c:1851 raw=[5/21]
-rng 8172 rnd(79)=21 @rloc teleport.c:1850 raw=[20/79]
-rng 8173 rn2(21)=7 @rloc teleport.c:1851 raw=[7/21]
+rng 8118 rnd(79)=20 @rloc teleport.c:1860 raw=[19/79]
+rng 8119 rn2(21)=13 @rloc teleport.c:1861 raw=[13/21]
+rng 8120 rnd(79)=60 @rloc teleport.c:1860 raw=[59/79]
+rng 8121 rn2(21)=18 @rloc teleport.c:1861 raw=[18/21]
+rng 8122 rnd(79)=66 @rloc teleport.c:1860 raw=[65/79]
+rng 8123 rn2(21)=10 @rloc teleport.c:1861 raw=[10/21]
+rng 8124 rnd(79)=51 @rloc teleport.c:1860 raw=[50/79]
+rng 8125 rn2(21)=1 @rloc teleport.c:1861 raw=[1/21]
+rng 8126 rnd(79)=56 @rloc teleport.c:1860 raw=[55/79]
+rng 8127 rn2(21)=15 @rloc teleport.c:1861 raw=[15/21]
+rng 8128 rnd(79)=8 @rloc teleport.c:1860 raw=[7/79]
+rng 8129 rn2(21)=10 @rloc teleport.c:1861 raw=[10/21]
+rng 8130 rnd(79)=73 @rloc teleport.c:1860 raw=[72/79]
+rng 8131 rn2(21)=15 @rloc teleport.c:1861 raw=[15/21]
+rng 8132 rnd(79)=69 @rloc teleport.c:1860 raw=[68/79]
+rng 8133 rn2(21)=14 @rloc teleport.c:1861 raw=[14/21]
+rng 8134 rnd(79)=21 @rloc teleport.c:1860 raw=[20/79]
+rng 8135 rn2(21)=12 @rloc teleport.c:1861 raw=[12/21]
+rng 8136 rnd(79)=23 @rloc teleport.c:1860 raw=[22/79]
+rng 8137 rn2(21)=11 @rloc teleport.c:1861 raw=[11/21]
+rng 8138 rnd(79)=51 @rloc teleport.c:1860 raw=[50/79]
+rng 8139 rn2(21)=20 @rloc teleport.c:1861 raw=[20/21]
+rng 8140 rnd(79)=17 @rloc teleport.c:1860 raw=[16/79]
+rng 8141 rn2(21)=15 @rloc teleport.c:1861 raw=[15/21]
+rng 8142 rnd(79)=31 @rloc teleport.c:1860 raw=[30/79]
+rng 8143 rn2(21)=9 @rloc teleport.c:1861 raw=[9/21]
+rng 8144 rnd(79)=74 @rloc teleport.c:1860 raw=[73/79]
+rng 8145 rn2(21)=9 @rloc teleport.c:1861 raw=[9/21]
+rng 8146 rnd(79)=37 @rloc teleport.c:1860 raw=[36/79]
+rng 8147 rn2(21)=7 @rloc teleport.c:1861 raw=[7/21]
+rng 8148 rnd(79)=36 @rloc teleport.c:1860 raw=[35/79]
+rng 8149 rn2(21)=16 @rloc teleport.c:1861 raw=[16/21]
+rng 8150 rnd(79)=67 @rloc teleport.c:1860 raw=[66/79]
+rng 8151 rn2(21)=15 @rloc teleport.c:1861 raw=[15/21]
+rng 8152 rnd(79)=25 @rloc teleport.c:1860 raw=[24/79]
+rng 8153 rn2(21)=2 @rloc teleport.c:1861 raw=[2/21]
+rng 8154 rnd(79)=72 @rloc teleport.c:1860 raw=[71/79]
+rng 8155 rn2(21)=3 @rloc teleport.c:1861 raw=[3/21]
+rng 8156 rnd(79)=19 @rloc teleport.c:1860 raw=[18/79]
+rng 8157 rn2(21)=14 @rloc teleport.c:1861 raw=[14/21]
+rng 8158 rnd(79)=31 @rloc teleport.c:1860 raw=[30/79]
+rng 8159 rn2(21)=16 @rloc teleport.c:1861 raw=[16/21]
+rng 8160 rnd(79)=56 @rloc teleport.c:1860 raw=[55/79]
+rng 8161 rn2(21)=12 @rloc teleport.c:1861 raw=[12/21]
+rng 8162 rnd(79)=61 @rloc teleport.c:1860 raw=[60/79]
+rng 8163 rn2(21)=4 @rloc teleport.c:1861 raw=[4/21]
+rng 8164 rnd(79)=39 @rloc teleport.c:1860 raw=[38/79]
+rng 8165 rn2(21)=12 @rloc teleport.c:1861 raw=[12/21]
+rng 8166 rnd(79)=36 @rloc teleport.c:1860 raw=[35/79]
+rng 8167 rn2(21)=5 @rloc teleport.c:1861 raw=[5/21]
+rng 8168 rnd(79)=51 @rloc teleport.c:1860 raw=[50/79]
+rng 8169 rn2(21)=1 @rloc teleport.c:1861 raw=[1/21]
+rng 8170 rnd(79)=79 @rloc teleport.c:1860 raw=[78/79]
+rng 8171 rn2(21)=5 @rloc teleport.c:1861 raw=[5/21]
+rng 8172 rnd(79)=21 @rloc teleport.c:1860 raw=[20/79]
+rng 8173 rn2(21)=7 @rloc teleport.c:1861 raw=[7/21]
 mon 1695 minvent=[]
 mon 1693 x=21 y=7 mux=8 muy=5 minvent=[{"o_id":1696,"otyp":80,"quan":1,"spe":0,"corpsenm":-1,"owt":15,"age":1}]
 mhm damage=0 hitflags=8 done=0 permdmg=0 specialdmg=0 dieroll=10
@@ -5671,96 +5675,96 @@ mon 1704 mnum=67 species=67 cham=-1 x=12 y=5 mux=0 muy=0 mhp=12 mhpmax=12 m_lev=
 hero ident=1711
 vitals 67 born=7 died=0 flags=0
 case 454 sedu mvm mc=1 resist=0 seed=4454 aatyp=2 adtyp=22 damn=2 damd=6 magr=1704 mdef=1707 damage=4 dieroll=10
-rng 8224 rnd(79)=12 @rloc teleport.c:1850 raw=[11/79]
-rng 8225 rn2(21)=12 @rloc teleport.c:1851 raw=[12/21]
-rng 8226 rnd(79)=63 @rloc teleport.c:1850 raw=[62/79]
-rng 8227 rn2(21)=8 @rloc teleport.c:1851 raw=[8/21]
-rng 8228 rnd(79)=79 @rloc teleport.c:1850 raw=[78/79]
-rng 8229 rn2(21)=20 @rloc teleport.c:1851 raw=[20/21]
-rng 8230 rnd(79)=20 @rloc teleport.c:1850 raw=[19/79]
-rng 8231 rn2(21)=9 @rloc teleport.c:1851 raw=[9/21]
-rng 8232 rnd(79)=2 @rloc teleport.c:1850 raw=[1/79]
-rng 8233 rn2(21)=3 @rloc teleport.c:1851 raw=[3/21]
-rng 8234 rnd(79)=50 @rloc teleport.c:1850 raw=[49/79]
-rng 8235 rn2(21)=18 @rloc teleport.c:1851 raw=[18/21]
-rng 8236 rnd(79)=2 @rloc teleport.c:1850 raw=[1/79]
-rng 8237 rn2(21)=19 @rloc teleport.c:1851 raw=[19/21]
-rng 8238 rnd(79)=60 @rloc teleport.c:1850 raw=[59/79]
-rng 8239 rn2(21)=19 @rloc teleport.c:1851 raw=[19/21]
-rng 8240 rnd(79)=61 @rloc teleport.c:1850 raw=[60/79]
-rng 8241 rn2(21)=3 @rloc teleport.c:1851 raw=[3/21]
-rng 8242 rnd(79)=68 @rloc teleport.c:1850 raw=[67/79]
-rng 8243 rn2(21)=11 @rloc teleport.c:1851 raw=[11/21]
-rng 8244 rnd(79)=29 @rloc teleport.c:1850 raw=[28/79]
-rng 8245 rn2(21)=12 @rloc teleport.c:1851 raw=[12/21]
-rng 8246 rnd(79)=62 @rloc teleport.c:1850 raw=[61/79]
-rng 8247 rn2(21)=3 @rloc teleport.c:1851 raw=[3/21]
-rng 8248 rnd(79)=23 @rloc teleport.c:1850 raw=[22/79]
-rng 8249 rn2(21)=12 @rloc teleport.c:1851 raw=[12/21]
-rng 8250 rnd(79)=51 @rloc teleport.c:1850 raw=[50/79]
-rng 8251 rn2(21)=14 @rloc teleport.c:1851 raw=[14/21]
-rng 8252 rnd(79)=14 @rloc teleport.c:1850 raw=[13/79]
-rng 8253 rn2(21)=19 @rloc teleport.c:1851 raw=[19/21]
-rng 8254 rnd(79)=25 @rloc teleport.c:1850 raw=[24/79]
-rng 8255 rn2(21)=8 @rloc teleport.c:1851 raw=[8/21]
-rng 8256 rnd(79)=17 @rloc teleport.c:1850 raw=[16/79]
-rng 8257 rn2(21)=10 @rloc teleport.c:1851 raw=[10/21]
-rng 8258 rnd(79)=69 @rloc teleport.c:1850 raw=[68/79]
-rng 8259 rn2(21)=5 @rloc teleport.c:1851 raw=[5/21]
-rng 8260 rnd(79)=77 @rloc teleport.c:1850 raw=[76/79]
-rng 8261 rn2(21)=17 @rloc teleport.c:1851 raw=[17/21]
-rng 8262 rnd(79)=38 @rloc teleport.c:1850 raw=[37/79]
-rng 8263 rn2(21)=8 @rloc teleport.c:1851 raw=[8/21]
-rng 8264 rnd(79)=44 @rloc teleport.c:1850 raw=[43/79]
-rng 8265 rn2(21)=7 @rloc teleport.c:1851 raw=[7/21]
-rng 8266 rnd(79)=10 @rloc teleport.c:1850 raw=[9/79]
-rng 8267 rn2(21)=8 @rloc teleport.c:1851 raw=[8/21]
-rng 8268 rnd(79)=14 @rloc teleport.c:1850 raw=[13/79]
-rng 8269 rn2(21)=18 @rloc teleport.c:1851 raw=[18/21]
-rng 8270 rnd(79)=72 @rloc teleport.c:1850 raw=[71/79]
-rng 8271 rn2(21)=16 @rloc teleport.c:1851 raw=[16/21]
-rng 8272 rnd(79)=43 @rloc teleport.c:1850 raw=[42/79]
-rng 8273 rn2(21)=15 @rloc teleport.c:1851 raw=[15/21]
-rng 8274 rnd(79)=6 @rloc teleport.c:1850 raw=[5/79]
-rng 8275 rn2(21)=16 @rloc teleport.c:1851 raw=[16/21]
-rng 8276 rnd(79)=17 @rloc teleport.c:1850 raw=[16/79]
-rng 8277 rn2(21)=2 @rloc teleport.c:1851 raw=[2/21]
-rng 8278 rnd(79)=54 @rloc teleport.c:1850 raw=[53/79]
-rng 8279 rn2(21)=1 @rloc teleport.c:1851 raw=[1/21]
-rng 8280 rnd(79)=67 @rloc teleport.c:1850 raw=[66/79]
-rng 8281 rn2(21)=13 @rloc teleport.c:1851 raw=[13/21]
-rng 8282 rnd(79)=4 @rloc teleport.c:1850 raw=[3/79]
-rng 8283 rn2(21)=1 @rloc teleport.c:1851 raw=[1/21]
-rng 8284 rnd(79)=45 @rloc teleport.c:1850 raw=[44/79]
-rng 8285 rn2(21)=10 @rloc teleport.c:1851 raw=[10/21]
-rng 8286 rnd(79)=15 @rloc teleport.c:1850 raw=[14/79]
-rng 8287 rn2(21)=0 @rloc teleport.c:1851 raw=[0/21]
-rng 8288 rnd(79)=62 @rloc teleport.c:1850 raw=[61/79]
-rng 8289 rn2(21)=8 @rloc teleport.c:1851 raw=[8/21]
-rng 8290 rnd(79)=77 @rloc teleport.c:1850 raw=[76/79]
-rng 8291 rn2(21)=7 @rloc teleport.c:1851 raw=[7/21]
-rng 8292 rnd(79)=76 @rloc teleport.c:1850 raw=[75/79]
-rng 8293 rn2(21)=12 @rloc teleport.c:1851 raw=[12/21]
-rng 8294 rnd(79)=57 @rloc teleport.c:1850 raw=[56/79]
-rng 8295 rn2(21)=9 @rloc teleport.c:1851 raw=[9/21]
-rng 8296 rnd(79)=12 @rloc teleport.c:1850 raw=[11/79]
-rng 8297 rn2(21)=15 @rloc teleport.c:1851 raw=[15/21]
-rng 8298 rnd(79)=5 @rloc teleport.c:1850 raw=[4/79]
-rng 8299 rn2(21)=19 @rloc teleport.c:1851 raw=[19/21]
-rng 8300 rnd(79)=5 @rloc teleport.c:1850 raw=[4/79]
-rng 8301 rn2(21)=18 @rloc teleport.c:1851 raw=[18/21]
-rng 8302 rnd(79)=41 @rloc teleport.c:1850 raw=[40/79]
-rng 8303 rn2(21)=9 @rloc teleport.c:1851 raw=[9/21]
-rng 8304 rnd(79)=22 @rloc teleport.c:1850 raw=[21/79]
-rng 8305 rn2(21)=17 @rloc teleport.c:1851 raw=[17/21]
-rng 8306 rnd(79)=37 @rloc teleport.c:1850 raw=[36/79]
-rng 8307 rn2(21)=10 @rloc teleport.c:1851 raw=[10/21]
-rng 8308 rnd(79)=37 @rloc teleport.c:1850 raw=[36/79]
-rng 8309 rn2(21)=11 @rloc teleport.c:1851 raw=[11/21]
-rng 8310 rnd(79)=1 @rloc teleport.c:1850 raw=[0/79]
-rng 8311 rn2(21)=7 @rloc teleport.c:1851 raw=[7/21]
-rng 8312 rnd(79)=19 @rloc teleport.c:1850 raw=[18/79]
-rng 8313 rn2(21)=3 @rloc teleport.c:1851 raw=[3/21]
+rng 8224 rnd(79)=12 @rloc teleport.c:1860 raw=[11/79]
+rng 8225 rn2(21)=12 @rloc teleport.c:1861 raw=[12/21]
+rng 8226 rnd(79)=63 @rloc teleport.c:1860 raw=[62/79]
+rng 8227 rn2(21)=8 @rloc teleport.c:1861 raw=[8/21]
+rng 8228 rnd(79)=79 @rloc teleport.c:1860 raw=[78/79]
+rng 8229 rn2(21)=20 @rloc teleport.c:1861 raw=[20/21]
+rng 8230 rnd(79)=20 @rloc teleport.c:1860 raw=[19/79]
+rng 8231 rn2(21)=9 @rloc teleport.c:1861 raw=[9/21]
+rng 8232 rnd(79)=2 @rloc teleport.c:1860 raw=[1/79]
+rng 8233 rn2(21)=3 @rloc teleport.c:1861 raw=[3/21]
+rng 8234 rnd(79)=50 @rloc teleport.c:1860 raw=[49/79]
+rng 8235 rn2(21)=18 @rloc teleport.c:1861 raw=[18/21]
+rng 8236 rnd(79)=2 @rloc teleport.c:1860 raw=[1/79]
+rng 8237 rn2(21)=19 @rloc teleport.c:1861 raw=[19/21]
+rng 8238 rnd(79)=60 @rloc teleport.c:1860 raw=[59/79]
+rng 8239 rn2(21)=19 @rloc teleport.c:1861 raw=[19/21]
+rng 8240 rnd(79)=61 @rloc teleport.c:1860 raw=[60/79]
+rng 8241 rn2(21)=3 @rloc teleport.c:1861 raw=[3/21]
+rng 8242 rnd(79)=68 @rloc teleport.c:1860 raw=[67/79]
+rng 8243 rn2(21)=11 @rloc teleport.c:1861 raw=[11/21]
+rng 8244 rnd(79)=29 @rloc teleport.c:1860 raw=[28/79]
+rng 8245 rn2(21)=12 @rloc teleport.c:1861 raw=[12/21]
+rng 8246 rnd(79)=62 @rloc teleport.c:1860 raw=[61/79]
+rng 8247 rn2(21)=3 @rloc teleport.c:1861 raw=[3/21]
+rng 8248 rnd(79)=23 @rloc teleport.c:1860 raw=[22/79]
+rng 8249 rn2(21)=12 @rloc teleport.c:1861 raw=[12/21]
+rng 8250 rnd(79)=51 @rloc teleport.c:1860 raw=[50/79]
+rng 8251 rn2(21)=14 @rloc teleport.c:1861 raw=[14/21]
+rng 8252 rnd(79)=14 @rloc teleport.c:1860 raw=[13/79]
+rng 8253 rn2(21)=19 @rloc teleport.c:1861 raw=[19/21]
+rng 8254 rnd(79)=25 @rloc teleport.c:1860 raw=[24/79]
+rng 8255 rn2(21)=8 @rloc teleport.c:1861 raw=[8/21]
+rng 8256 rnd(79)=17 @rloc teleport.c:1860 raw=[16/79]
+rng 8257 rn2(21)=10 @rloc teleport.c:1861 raw=[10/21]
+rng 8258 rnd(79)=69 @rloc teleport.c:1860 raw=[68/79]
+rng 8259 rn2(21)=5 @rloc teleport.c:1861 raw=[5/21]
+rng 8260 rnd(79)=77 @rloc teleport.c:1860 raw=[76/79]
+rng 8261 rn2(21)=17 @rloc teleport.c:1861 raw=[17/21]
+rng 8262 rnd(79)=38 @rloc teleport.c:1860 raw=[37/79]
+rng 8263 rn2(21)=8 @rloc teleport.c:1861 raw=[8/21]
+rng 8264 rnd(79)=44 @rloc teleport.c:1860 raw=[43/79]
+rng 8265 rn2(21)=7 @rloc teleport.c:1861 raw=[7/21]
+rng 8266 rnd(79)=10 @rloc teleport.c:1860 raw=[9/79]
+rng 8267 rn2(21)=8 @rloc teleport.c:1861 raw=[8/21]
+rng 8268 rnd(79)=14 @rloc teleport.c:1860 raw=[13/79]
+rng 8269 rn2(21)=18 @rloc teleport.c:1861 raw=[18/21]
+rng 8270 rnd(79)=72 @rloc teleport.c:1860 raw=[71/79]
+rng 8271 rn2(21)=16 @rloc teleport.c:1861 raw=[16/21]
+rng 8272 rnd(79)=43 @rloc teleport.c:1860 raw=[42/79]
+rng 8273 rn2(21)=15 @rloc teleport.c:1861 raw=[15/21]
+rng 8274 rnd(79)=6 @rloc teleport.c:1860 raw=[5/79]
+rng 8275 rn2(21)=16 @rloc teleport.c:1861 raw=[16/21]
+rng 8276 rnd(79)=17 @rloc teleport.c:1860 raw=[16/79]
+rng 8277 rn2(21)=2 @rloc teleport.c:1861 raw=[2/21]
+rng 8278 rnd(79)=54 @rloc teleport.c:1860 raw=[53/79]
+rng 8279 rn2(21)=1 @rloc teleport.c:1861 raw=[1/21]
+rng 8280 rnd(79)=67 @rloc teleport.c:1860 raw=[66/79]
+rng 8281 rn2(21)=13 @rloc teleport.c:1861 raw=[13/21]
+rng 8282 rnd(79)=4 @rloc teleport.c:1860 raw=[3/79]
+rng 8283 rn2(21)=1 @rloc teleport.c:1861 raw=[1/21]
+rng 8284 rnd(79)=45 @rloc teleport.c:1860 raw=[44/79]
+rng 8285 rn2(21)=10 @rloc teleport.c:1861 raw=[10/21]
+rng 8286 rnd(79)=15 @rloc teleport.c:1860 raw=[14/79]
+rng 8287 rn2(21)=0 @rloc teleport.c:1861 raw=[0/21]
+rng 8288 rnd(79)=62 @rloc teleport.c:1860 raw=[61/79]
+rng 8289 rn2(21)=8 @rloc teleport.c:1861 raw=[8/21]
+rng 8290 rnd(79)=77 @rloc teleport.c:1860 raw=[76/79]
+rng 8291 rn2(21)=7 @rloc teleport.c:1861 raw=[7/21]
+rng 8292 rnd(79)=76 @rloc teleport.c:1860 raw=[75/79]
+rng 8293 rn2(21)=12 @rloc teleport.c:1861 raw=[12/21]
+rng 8294 rnd(79)=57 @rloc teleport.c:1860 raw=[56/79]
+rng 8295 rn2(21)=9 @rloc teleport.c:1861 raw=[9/21]
+rng 8296 rnd(79)=12 @rloc teleport.c:1860 raw=[11/79]
+rng 8297 rn2(21)=15 @rloc teleport.c:1861 raw=[15/21]
+rng 8298 rnd(79)=5 @rloc teleport.c:1860 raw=[4/79]
+rng 8299 rn2(21)=19 @rloc teleport.c:1861 raw=[19/21]
+rng 8300 rnd(79)=5 @rloc teleport.c:1860 raw=[4/79]
+rng 8301 rn2(21)=18 @rloc teleport.c:1861 raw=[18/21]
+rng 8302 rnd(79)=41 @rloc teleport.c:1860 raw=[40/79]
+rng 8303 rn2(21)=9 @rloc teleport.c:1861 raw=[9/21]
+rng 8304 rnd(79)=22 @rloc teleport.c:1860 raw=[21/79]
+rng 8305 rn2(21)=17 @rloc teleport.c:1861 raw=[17/21]
+rng 8306 rnd(79)=37 @rloc teleport.c:1860 raw=[36/79]
+rng 8307 rn2(21)=10 @rloc teleport.c:1861 raw=[10/21]
+rng 8308 rnd(79)=37 @rloc teleport.c:1860 raw=[36/79]
+rng 8309 rn2(21)=11 @rloc teleport.c:1861 raw=[11/21]
+rng 8310 rnd(79)=1 @rloc teleport.c:1860 raw=[0/79]
+rng 8311 rn2(21)=7 @rloc teleport.c:1861 raw=[7/21]
+rng 8312 rnd(79)=19 @rloc teleport.c:1860 raw=[18/79]
+rng 8313 rn2(21)=3 @rloc teleport.c:1861 raw=[3/21]
 mon 1707 misc_worn_check=536870912 minvent=[{"o_id":1709,"otyp":80,"quan":1,"spe":0,"corpsenm":-1,"owt":15,"age":1}]
 mon 1704 x=19 y=3 mux=8 muy=5 minvent=[{"o_id":1710,"otyp":146,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"dknown":1,"age":1},{"o_id":1705,"otyp":230,"quan":1,"spe":0,"corpsenm":-1,"owt":13,"known":1,"age":1}]
 mhm damage=0 hitflags=8 done=0 permdmg=0 specialdmg=0 dieroll=10
@@ -5773,107 +5777,107 @@ mon 1711 mnum=67 species=67 cham=-1 x=12 y=5 mux=0 muy=0 mhp=13 mhpmax=13 m_lev=
 hero ident=1718
 vitals 67 born=8 died=0 flags=0
 case 455 sedu mvm mc=1 resist=1 seed=4455 aatyp=2 adtyp=22 damn=2 damd=6 magr=1711 mdef=1715 damage=4 dieroll=10
-rng 8342 rnd(79)=69 @rloc teleport.c:1850 raw=[68/79]
-rng 8343 rn2(21)=15 @rloc teleport.c:1851 raw=[15/21]
-rng 8344 rnd(79)=45 @rloc teleport.c:1850 raw=[44/79]
-rng 8345 rn2(21)=19 @rloc teleport.c:1851 raw=[19/21]
-rng 8346 rnd(79)=55 @rloc teleport.c:1850 raw=[54/79]
-rng 8347 rn2(21)=6 @rloc teleport.c:1851 raw=[6/21]
-rng 8348 rnd(79)=10 @rloc teleport.c:1850 raw=[9/79]
-rng 8349 rn2(21)=14 @rloc teleport.c:1851 raw=[14/21]
-rng 8350 rnd(79)=45 @rloc teleport.c:1850 raw=[44/79]
-rng 8351 rn2(21)=9 @rloc teleport.c:1851 raw=[9/21]
-rng 8352 rnd(79)=34 @rloc teleport.c:1850 raw=[33/79]
-rng 8353 rn2(21)=10 @rloc teleport.c:1851 raw=[10/21]
-rng 8354 rnd(79)=4 @rloc teleport.c:1850 raw=[3/79]
-rng 8355 rn2(21)=5 @rloc teleport.c:1851 raw=[5/21]
-rng 8356 rnd(79)=2 @rloc teleport.c:1850 raw=[1/79]
-rng 8357 rn2(21)=1 @rloc teleport.c:1851 raw=[1/21]
-rng 8358 rnd(79)=35 @rloc teleport.c:1850 raw=[34/79]
-rng 8359 rn2(21)=11 @rloc teleport.c:1851 raw=[11/21]
-rng 8360 rnd(79)=46 @rloc teleport.c:1850 raw=[45/79]
-rng 8361 rn2(21)=7 @rloc teleport.c:1851 raw=[7/21]
-rng 8362 rnd(79)=33 @rloc teleport.c:1850 raw=[32/79]
-rng 8363 rn2(21)=16 @rloc teleport.c:1851 raw=[16/21]
-rng 8364 rnd(79)=58 @rloc teleport.c:1850 raw=[57/79]
-rng 8365 rn2(21)=19 @rloc teleport.c:1851 raw=[19/21]
-rng 8366 rnd(79)=33 @rloc teleport.c:1850 raw=[32/79]
-rng 8367 rn2(21)=18 @rloc teleport.c:1851 raw=[18/21]
-rng 8368 rnd(79)=57 @rloc teleport.c:1850 raw=[56/79]
-rng 8369 rn2(21)=0 @rloc teleport.c:1851 raw=[0/21]
-rng 8370 rnd(79)=59 @rloc teleport.c:1850 raw=[58/79]
-rng 8371 rn2(21)=2 @rloc teleport.c:1851 raw=[2/21]
-rng 8372 rnd(79)=63 @rloc teleport.c:1850 raw=[62/79]
-rng 8373 rn2(21)=14 @rloc teleport.c:1851 raw=[14/21]
-rng 8374 rnd(79)=7 @rloc teleport.c:1850 raw=[6/79]
-rng 8375 rn2(21)=14 @rloc teleport.c:1851 raw=[14/21]
-rng 8376 rnd(79)=44 @rloc teleport.c:1850 raw=[43/79]
-rng 8377 rn2(21)=6 @rloc teleport.c:1851 raw=[6/21]
-rng 8378 rnd(79)=75 @rloc teleport.c:1850 raw=[74/79]
-rng 8379 rn2(21)=9 @rloc teleport.c:1851 raw=[9/21]
-rng 8380 rnd(79)=40 @rloc teleport.c:1850 raw=[39/79]
-rng 8381 rn2(21)=20 @rloc teleport.c:1851 raw=[20/21]
-rng 8382 rnd(79)=70 @rloc teleport.c:1850 raw=[69/79]
-rng 8383 rn2(21)=20 @rloc teleport.c:1851 raw=[20/21]
-rng 8384 rnd(79)=75 @rloc teleport.c:1850 raw=[74/79]
-rng 8385 rn2(21)=19 @rloc teleport.c:1851 raw=[19/21]
-rng 8386 rnd(79)=59 @rloc teleport.c:1850 raw=[58/79]
-rng 8387 rn2(21)=17 @rloc teleport.c:1851 raw=[17/21]
-rng 8388 rnd(79)=49 @rloc teleport.c:1850 raw=[48/79]
-rng 8389 rn2(21)=8 @rloc teleport.c:1851 raw=[8/21]
-rng 8390 rnd(79)=31 @rloc teleport.c:1850 raw=[30/79]
-rng 8391 rn2(21)=14 @rloc teleport.c:1851 raw=[14/21]
-rng 8392 rnd(79)=10 @rloc teleport.c:1850 raw=[9/79]
-rng 8393 rn2(21)=12 @rloc teleport.c:1851 raw=[12/21]
-rng 8394 rnd(79)=63 @rloc teleport.c:1850 raw=[62/79]
-rng 8395 rn2(21)=13 @rloc teleport.c:1851 raw=[13/21]
-rng 8396 rnd(79)=12 @rloc teleport.c:1850 raw=[11/79]
-rng 8397 rn2(21)=14 @rloc teleport.c:1851 raw=[14/21]
-rng 8398 rnd(79)=31 @rloc teleport.c:1850 raw=[30/79]
-rng 8399 rn2(21)=6 @rloc teleport.c:1851 raw=[6/21]
-rng 8400 rnd(79)=8 @rloc teleport.c:1850 raw=[7/79]
-rng 8401 rn2(21)=0 @rloc teleport.c:1851 raw=[0/21]
-rng 8402 rnd(79)=49 @rloc teleport.c:1850 raw=[48/79]
-rng 8403 rn2(21)=2 @rloc teleport.c:1851 raw=[2/21]
-rng 8404 rnd(79)=73 @rloc teleport.c:1850 raw=[72/79]
-rng 8405 rn2(21)=9 @rloc teleport.c:1851 raw=[9/21]
-rng 8406 rnd(79)=30 @rloc teleport.c:1850 raw=[29/79]
-rng 8407 rn2(21)=6 @rloc teleport.c:1851 raw=[6/21]
-rng 8408 rnd(79)=4 @rloc teleport.c:1850 raw=[3/79]
-rng 8409 rn2(21)=16 @rloc teleport.c:1851 raw=[16/21]
-rng 8410 rnd(79)=20 @rloc teleport.c:1850 raw=[19/79]
-rng 8411 rn2(21)=11 @rloc teleport.c:1851 raw=[11/21]
-rng 8412 rnd(79)=40 @rloc teleport.c:1850 raw=[39/79]
-rng 8413 rn2(21)=10 @rloc teleport.c:1851 raw=[10/21]
-rng 8414 rnd(79)=17 @rloc teleport.c:1850 raw=[16/79]
-rng 8415 rn2(21)=15 @rloc teleport.c:1851 raw=[15/21]
-rng 8416 rnd(79)=51 @rloc teleport.c:1850 raw=[50/79]
-rng 8417 rn2(21)=14 @rloc teleport.c:1851 raw=[14/21]
-rng 8418 rnd(79)=27 @rloc teleport.c:1850 raw=[26/79]
-rng 8419 rn2(21)=17 @rloc teleport.c:1851 raw=[17/21]
-rng 8420 rnd(79)=1 @rloc teleport.c:1850 raw=[0/79]
-rng 8421 rn2(21)=13 @rloc teleport.c:1851 raw=[13/21]
-rng 8422 rnd(79)=51 @rloc teleport.c:1850 raw=[50/79]
-rng 8423 rn2(21)=7 @rloc teleport.c:1851 raw=[7/21]
-rng 8424 rnd(79)=60 @rloc teleport.c:1850 raw=[59/79]
-rng 8425 rn2(21)=1 @rloc teleport.c:1851 raw=[1/21]
-rng 8426 rnd(79)=35 @rloc teleport.c:1850 raw=[34/79]
-rng 8427 rn2(21)=11 @rloc teleport.c:1851 raw=[11/21]
-rng 8428 rnd(79)=17 @rloc teleport.c:1850 raw=[16/79]
-rng 8429 rn2(21)=9 @rloc teleport.c:1851 raw=[9/21]
-rng 8430 rnd(79)=17 @rloc teleport.c:1850 raw=[16/79]
-rng 8431 rn2(21)=14 @rloc teleport.c:1851 raw=[14/21]
-rng 8432 rnd(79)=4 @rloc teleport.c:1850 raw=[3/79]
-rng 8433 rn2(21)=15 @rloc teleport.c:1851 raw=[15/21]
-rng 8434 rnd(79)=54 @rloc teleport.c:1850 raw=[53/79]
-rng 8435 rn2(21)=15 @rloc teleport.c:1851 raw=[15/21]
-rng 8436 rnd(79)=4 @rloc teleport.c:1850 raw=[3/79]
-rng 8437 rn2(21)=9 @rloc teleport.c:1851 raw=[9/21]
-rng 8438 rnd(79)=36 @rloc teleport.c:1850 raw=[35/79]
-rng 8439 rn2(21)=10 @rloc teleport.c:1851 raw=[10/21]
-rng 8440 rnd(79)=21 @rloc teleport.c:1850 raw=[20/79]
-rng 8441 rn2(21)=2 @rloc teleport.c:1851 raw=[2/21]
-rng 8442 rn2(93)=56 @rloc teleport.c:1868 raw=[56/93]
+rng 8342 rnd(79)=69 @rloc teleport.c:1860 raw=[68/79]
+rng 8343 rn2(21)=15 @rloc teleport.c:1861 raw=[15/21]
+rng 8344 rnd(79)=45 @rloc teleport.c:1860 raw=[44/79]
+rng 8345 rn2(21)=19 @rloc teleport.c:1861 raw=[19/21]
+rng 8346 rnd(79)=55 @rloc teleport.c:1860 raw=[54/79]
+rng 8347 rn2(21)=6 @rloc teleport.c:1861 raw=[6/21]
+rng 8348 rnd(79)=10 @rloc teleport.c:1860 raw=[9/79]
+rng 8349 rn2(21)=14 @rloc teleport.c:1861 raw=[14/21]
+rng 8350 rnd(79)=45 @rloc teleport.c:1860 raw=[44/79]
+rng 8351 rn2(21)=9 @rloc teleport.c:1861 raw=[9/21]
+rng 8352 rnd(79)=34 @rloc teleport.c:1860 raw=[33/79]
+rng 8353 rn2(21)=10 @rloc teleport.c:1861 raw=[10/21]
+rng 8354 rnd(79)=4 @rloc teleport.c:1860 raw=[3/79]
+rng 8355 rn2(21)=5 @rloc teleport.c:1861 raw=[5/21]
+rng 8356 rnd(79)=2 @rloc teleport.c:1860 raw=[1/79]
+rng 8357 rn2(21)=1 @rloc teleport.c:1861 raw=[1/21]
+rng 8358 rnd(79)=35 @rloc teleport.c:1860 raw=[34/79]
+rng 8359 rn2(21)=11 @rloc teleport.c:1861 raw=[11/21]
+rng 8360 rnd(79)=46 @rloc teleport.c:1860 raw=[45/79]
+rng 8361 rn2(21)=7 @rloc teleport.c:1861 raw=[7/21]
+rng 8362 rnd(79)=33 @rloc teleport.c:1860 raw=[32/79]
+rng 8363 rn2(21)=16 @rloc teleport.c:1861 raw=[16/21]
+rng 8364 rnd(79)=58 @rloc teleport.c:1860 raw=[57/79]
+rng 8365 rn2(21)=19 @rloc teleport.c:1861 raw=[19/21]
+rng 8366 rnd(79)=33 @rloc teleport.c:1860 raw=[32/79]
+rng 8367 rn2(21)=18 @rloc teleport.c:1861 raw=[18/21]
+rng 8368 rnd(79)=57 @rloc teleport.c:1860 raw=[56/79]
+rng 8369 rn2(21)=0 @rloc teleport.c:1861 raw=[0/21]
+rng 8370 rnd(79)=59 @rloc teleport.c:1860 raw=[58/79]
+rng 8371 rn2(21)=2 @rloc teleport.c:1861 raw=[2/21]
+rng 8372 rnd(79)=63 @rloc teleport.c:1860 raw=[62/79]
+rng 8373 rn2(21)=14 @rloc teleport.c:1861 raw=[14/21]
+rng 8374 rnd(79)=7 @rloc teleport.c:1860 raw=[6/79]
+rng 8375 rn2(21)=14 @rloc teleport.c:1861 raw=[14/21]
+rng 8376 rnd(79)=44 @rloc teleport.c:1860 raw=[43/79]
+rng 8377 rn2(21)=6 @rloc teleport.c:1861 raw=[6/21]
+rng 8378 rnd(79)=75 @rloc teleport.c:1860 raw=[74/79]
+rng 8379 rn2(21)=9 @rloc teleport.c:1861 raw=[9/21]
+rng 8380 rnd(79)=40 @rloc teleport.c:1860 raw=[39/79]
+rng 8381 rn2(21)=20 @rloc teleport.c:1861 raw=[20/21]
+rng 8382 rnd(79)=70 @rloc teleport.c:1860 raw=[69/79]
+rng 8383 rn2(21)=20 @rloc teleport.c:1861 raw=[20/21]
+rng 8384 rnd(79)=75 @rloc teleport.c:1860 raw=[74/79]
+rng 8385 rn2(21)=19 @rloc teleport.c:1861 raw=[19/21]
+rng 8386 rnd(79)=59 @rloc teleport.c:1860 raw=[58/79]
+rng 8387 rn2(21)=17 @rloc teleport.c:1861 raw=[17/21]
+rng 8388 rnd(79)=49 @rloc teleport.c:1860 raw=[48/79]
+rng 8389 rn2(21)=8 @rloc teleport.c:1861 raw=[8/21]
+rng 8390 rnd(79)=31 @rloc teleport.c:1860 raw=[30/79]
+rng 8391 rn2(21)=14 @rloc teleport.c:1861 raw=[14/21]
+rng 8392 rnd(79)=10 @rloc teleport.c:1860 raw=[9/79]
+rng 8393 rn2(21)=12 @rloc teleport.c:1861 raw=[12/21]
+rng 8394 rnd(79)=63 @rloc teleport.c:1860 raw=[62/79]
+rng 8395 rn2(21)=13 @rloc teleport.c:1861 raw=[13/21]
+rng 8396 rnd(79)=12 @rloc teleport.c:1860 raw=[11/79]
+rng 8397 rn2(21)=14 @rloc teleport.c:1861 raw=[14/21]
+rng 8398 rnd(79)=31 @rloc teleport.c:1860 raw=[30/79]
+rng 8399 rn2(21)=6 @rloc teleport.c:1861 raw=[6/21]
+rng 8400 rnd(79)=8 @rloc teleport.c:1860 raw=[7/79]
+rng 8401 rn2(21)=0 @rloc teleport.c:1861 raw=[0/21]
+rng 8402 rnd(79)=49 @rloc teleport.c:1860 raw=[48/79]
+rng 8403 rn2(21)=2 @rloc teleport.c:1861 raw=[2/21]
+rng 8404 rnd(79)=73 @rloc teleport.c:1860 raw=[72/79]
+rng 8405 rn2(21)=9 @rloc teleport.c:1861 raw=[9/21]
+rng 8406 rnd(79)=30 @rloc teleport.c:1860 raw=[29/79]
+rng 8407 rn2(21)=6 @rloc teleport.c:1861 raw=[6/21]
+rng 8408 rnd(79)=4 @rloc teleport.c:1860 raw=[3/79]
+rng 8409 rn2(21)=16 @rloc teleport.c:1861 raw=[16/21]
+rng 8410 rnd(79)=20 @rloc teleport.c:1860 raw=[19/79]
+rng 8411 rn2(21)=11 @rloc teleport.c:1861 raw=[11/21]
+rng 8412 rnd(79)=40 @rloc teleport.c:1860 raw=[39/79]
+rng 8413 rn2(21)=10 @rloc teleport.c:1861 raw=[10/21]
+rng 8414 rnd(79)=17 @rloc teleport.c:1860 raw=[16/79]
+rng 8415 rn2(21)=15 @rloc teleport.c:1861 raw=[15/21]
+rng 8416 rnd(79)=51 @rloc teleport.c:1860 raw=[50/79]
+rng 8417 rn2(21)=14 @rloc teleport.c:1861 raw=[14/21]
+rng 8418 rnd(79)=27 @rloc teleport.c:1860 raw=[26/79]
+rng 8419 rn2(21)=17 @rloc teleport.c:1861 raw=[17/21]
+rng 8420 rnd(79)=1 @rloc teleport.c:1860 raw=[0/79]
+rng 8421 rn2(21)=13 @rloc teleport.c:1861 raw=[13/21]
+rng 8422 rnd(79)=51 @rloc teleport.c:1860 raw=[50/79]
+rng 8423 rn2(21)=7 @rloc teleport.c:1861 raw=[7/21]
+rng 8424 rnd(79)=60 @rloc teleport.c:1860 raw=[59/79]
+rng 8425 rn2(21)=1 @rloc teleport.c:1861 raw=[1/21]
+rng 8426 rnd(79)=35 @rloc teleport.c:1860 raw=[34/79]
+rng 8427 rn2(21)=11 @rloc teleport.c:1861 raw=[11/21]
+rng 8428 rnd(79)=17 @rloc teleport.c:1860 raw=[16/79]
+rng 8429 rn2(21)=9 @rloc teleport.c:1861 raw=[9/21]
+rng 8430 rnd(79)=17 @rloc teleport.c:1860 raw=[16/79]
+rng 8431 rn2(21)=14 @rloc teleport.c:1861 raw=[14/21]
+rng 8432 rnd(79)=4 @rloc teleport.c:1860 raw=[3/79]
+rng 8433 rn2(21)=15 @rloc teleport.c:1861 raw=[15/21]
+rng 8434 rnd(79)=54 @rloc teleport.c:1860 raw=[53/79]
+rng 8435 rn2(21)=15 @rloc teleport.c:1861 raw=[15/21]
+rng 8436 rnd(79)=4 @rloc teleport.c:1860 raw=[3/79]
+rng 8437 rn2(21)=9 @rloc teleport.c:1861 raw=[9/21]
+rng 8438 rnd(79)=36 @rloc teleport.c:1860 raw=[35/79]
+rng 8439 rn2(21)=10 @rloc teleport.c:1861 raw=[10/21]
+rng 8440 rnd(79)=21 @rloc teleport.c:1860 raw=[20/79]
+rng 8441 rn2(21)=2 @rloc teleport.c:1861 raw=[2/21]
+rng 8442 rn2(93)=56 @rloc teleport.c:1878 raw=[56/93]
 mon 1715 misc_worn_check=536870912 minvent=[]
 mon 1711 x=13 y=4 mux=8 muy=5 minvent=[{"o_id":1716,"otyp":146,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"dknown":1,"age":1},{"o_id":1714,"otyp":312,"quan":1,"spe":0,"corpsenm":0,"owt":20,"known":1,"age":1},{"o_id":1712,"otyp":230,"quan":1,"spe":0,"corpsenm":-1,"owt":13,"known":1,"age":1}]
 mhm damage=0 hitflags=8 done=0 permdmg=0 specialdmg=0 dieroll=10
