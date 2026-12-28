@@ -1,7 +1,7 @@
 ; ea-jelly-poly-full: she eats lump of royal jelly
 @turns
 @magic
-@want @fpostfx eat\.c:2542\b
+@want @fpostfx eat\.c:2551\b
 @retry 20
 yn-default n
 setup

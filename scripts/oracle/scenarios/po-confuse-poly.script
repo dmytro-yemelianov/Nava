@@ -1,7 +1,7 @@
 ; po-confuse-poly: a jackal reads confuse monster
 @turns
 @magic
-@want @seffect_confuse_monster read\.c:1411\b
+@want @seffect_confuse_monster read\.c:1415\b
 @retry 30
 yn-default n
 setup

@@ -1,7 +1,7 @@
 ; po-booze-cursed: cursed booze knocks her out
 @turns
 @magic
-@want @peffect_booze potion\.c:789\b
+@want @peffect_booze potion\.c:798\b
 @retry 10
 yn-default n
 setup

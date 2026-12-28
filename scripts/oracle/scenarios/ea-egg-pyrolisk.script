@@ -1,7 +1,7 @@
 ; ea-egg-pyrolisk: she eats a pyrolisk egg
 @turns
 @magic
-@want @fprefx eat\.c:2111\b
+@want @fprefx eat\.c:2120\b
 yn-default n
 setup
 identify

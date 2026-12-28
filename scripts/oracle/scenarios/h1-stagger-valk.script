@@ -2,7 +2,7 @@
 @turns
 @magic
 @forms
-@want @hmon_hitmon_stagger uhitm\.c:1576\b
+@want @hmon_hitmon_stagger uhitm\.c:1585\b
 @retry 30
 yn-default n
 setup

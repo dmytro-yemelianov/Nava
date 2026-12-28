@@ -1,7 +1,7 @@
 ; ea-palatable-rot: she eats a jackal corpse
 @turns
 @magic
-@want @eatcorpse eat\.c:1992\b
+@want @eatcorpse eat\.c:2001\b
 @retry 60
 yn-default n
 setup

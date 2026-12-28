@@ -1,7 +1,7 @@
 ; po-hallucination-blessed: she drinks a blessed potion of hallucination
 @turns
 @magic
-@want @peffect_hallucination potion\.c:705\b
+@want @peffect_hallucination potion\.c:712\b
 yn-default n
 setup
 identify

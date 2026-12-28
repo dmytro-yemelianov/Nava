@@ -1,7 +1,7 @@
 ; ea-jelly: she eats lump of royal jelly
 @turns
 @magic
-@want @fpostfx eat\.c:2549\b
+@want @fpostfx eat\.c:2558\b
 @retry 5
 yn-default n
 setup

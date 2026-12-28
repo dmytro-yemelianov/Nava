@@ -1,7 +1,7 @@
 ; ea-displacer: she eats a displacer beast corpse
 @turns
 @magic
-@want @cpostfx eat\.c:1268\b
+@want @cpostfx eat\.c:1273\b
 @retry 3
 yn-default n
 setup

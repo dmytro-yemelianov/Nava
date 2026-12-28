@@ -2,7 +2,7 @@
 @turns
 @magic
 @forms
-@want \A(?!.*You swallow).*@gulpum uhitm\.c:4962\b
+@want \A(?!.*You swallow).*@gulpum uhitm\.c:4979\b
 @retry 25
 yn-default n
 setup

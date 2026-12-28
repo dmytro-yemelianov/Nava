@@ -2,7 +2,7 @@
 @turns
 @magic
 @forms
-@want @gulpum uhitm\.c:4962\b
+@want @gulpum uhitm\.c:4979\b
 @retry 25
 yn-default n
 setup

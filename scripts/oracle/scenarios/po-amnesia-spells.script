@@ -1,7 +1,7 @@
 ; po-amnesia-spells: she forgets a spell
 @turns
 @magic
-@want @forget read\.c:1031\b
+@want @forget read\.c:1035\b
 @retry 3
 yn-default n
 setup

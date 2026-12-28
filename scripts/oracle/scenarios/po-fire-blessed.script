@@ -1,7 +1,7 @@
 ; po-fire-blessed: a blessed scroll of fire is aimed
 @turns
 @magic
-@want @seffect_fire read\.c:1864\b
+@want @seffect_fire read\.c:1868\b
 @retry 2
 yn-default n
 setup

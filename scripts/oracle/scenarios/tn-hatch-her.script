@@ -1,7 +1,7 @@
 ; tn-hatch-her: an egg hatches from her pack
 @turns
 @magic
-@want @hatch_egg timeout\.c:1042\b
+@want @hatch_egg timeout\.c:1040\b
 @retry 20
 yn-default n
 setup

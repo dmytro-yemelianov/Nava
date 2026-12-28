@@ -1,7 +1,7 @@
 ; ea-tripe-vomit: she eats tripe ration
 @turns
 @magic
-@want @fprefx eat\.c:2147\b
+@want @fprefx eat\.c:2156\b
 @retry 20
 yn-default n
 setup

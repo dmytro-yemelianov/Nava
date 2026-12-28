@@ -1,7 +1,7 @@
 ; ea-poisonous-rn2: she eats a killer bee corpse
 @turns
 @magic
-@want @eatcorpse eat\.c:1931\b
+@want @eatcorpse eat\.c:1936\b
 @retry 10
 yn-default n
 setup

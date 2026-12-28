@@ -1,7 +1,7 @@
 ; tn-made-deep-fried: a tin of deep fried newt
 @turns
 @magic
-@want @consume_tin eat\.c:1641\b
+@want @consume_tin eat\.c:1646\b
 @retry 8
 yn-default n
 setup

@@ -1,7 +1,7 @@
 ; ea-garlic-undead: she eats clove of garlic
 @turns
 @magic
-@want @fprefx eat\.c:2167\b
+@want @fprefx eat\.c:2176\b
 @retry 3
 yn-default n
 setup

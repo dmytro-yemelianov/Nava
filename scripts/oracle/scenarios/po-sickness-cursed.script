@@ -1,7 +1,7 @@
 ; po-sickness-cursed: she drinks a cursed potion of sickness
 @turns
 @magic
-@want @peffect_sickness potion\.c:981\b
+@want @peffect_sickness potion\.c:990\b
 @retry 30
 yn-default n
 setup

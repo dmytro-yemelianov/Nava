@@ -1,7 +1,7 @@
 ; ea-egg-stale: she eats a stale egg
 @turns
 @magic
-@want @fprefx eat\.c:2118\b
+@want @fprefx eat\.c:2127\b
 @retry 1
 yn-default n
 setup

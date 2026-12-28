@@ -2,7 +2,7 @@
 @turns
 @magic
 @forms
-@want @hmonas uhitm\.c:5571\b
+@want @hmonas uhitm\.c:5588\b
 @retry 6
 yn-default n
 setup

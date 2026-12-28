@@ -1,7 +1,7 @@
 ; ea-acidres-1: she eats a spotted jelly corpse
 @turns
 @magic
-@want @givit eat\.c:1087\b
+@want @givit eat\.c:1092\b
 @retry 80
 yn-default n
 setup

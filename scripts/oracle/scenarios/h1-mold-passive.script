@@ -2,7 +2,7 @@
 @turns
 @magic
 @forms
-@want @passiveum mhitu\.c:2462\n(?:rng [^\n]*\n)*msg It staggers\.
+@want @passiveum mhitu\.c:2469\n(?:rng [^\n]*\n)*msg It staggers\.
 @retry 6
 yn-default n
 setup

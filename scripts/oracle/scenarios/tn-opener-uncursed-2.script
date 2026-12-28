@@ -1,7 +1,7 @@
 ; tn-opener-uncursed-2: she opens a tin with a uncursed tin opener
 @turns
 @magic
-@want @start_tin eat\.c:1750\b
+@want @start_tin eat\.c:1755\b
 @retry 3
 yn-default n
 setup

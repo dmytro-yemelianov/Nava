@@ -2,7 +2,7 @@
 @turns
 @magic
 @forms
-@want @domindblast polyself\.c:1922\b
+@want @domindblast polyself\.c:1998\b
 @retry 40
 yn-default n
 setup

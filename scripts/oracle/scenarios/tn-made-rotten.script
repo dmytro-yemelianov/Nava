@@ -1,7 +1,7 @@
 ; tn-made-rotten: a tin of rotten newt
 @turns
 @magic
-@want @consume_tin eat\.c:1618\b
+@want @consume_tin eat\.c:1623\b
 @retry 8
 yn-default n
 setup

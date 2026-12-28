@@ -1,7 +1,7 @@
 ; ea-old-1: she eats a jackal corpse
 @turns
 @magic
-@want @eatcorpse eat\.c:1942\b
+@want @eatcorpse eat\.c:1947\b
 @retry 30
 yn-default n
 setup

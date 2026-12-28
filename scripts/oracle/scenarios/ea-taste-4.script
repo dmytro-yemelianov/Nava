@@ -1,7 +1,7 @@
 ; ea-taste-4: she eats a jackal corpse
 @turns
 @magic
-@want @eatcorpse eat\.c:1999\b
+@want @eatcorpse eat\.c:2008\b
 @retry 14
 yn-default n
 setup

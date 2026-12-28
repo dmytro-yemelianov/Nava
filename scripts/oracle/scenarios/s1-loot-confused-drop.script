@@ -3,7 +3,7 @@
 @magic
 @forms
 @nowizard
-@want @reverse_loot pickup\.c:2361
+@want @reverse_loot pickup\.c:2388
 @retry 30
 yn-default n
 setup

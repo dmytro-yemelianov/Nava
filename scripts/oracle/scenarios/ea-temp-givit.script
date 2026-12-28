@@ -1,7 +1,7 @@
 ; ea-temp-givit: she eats a lizard corpse
 @turns
 @magic
-@want @temp_givit eat\.c:996\b
+@want @temp_givit eat\.c:1001\b
 @retry 10
 yn-default n
 setup

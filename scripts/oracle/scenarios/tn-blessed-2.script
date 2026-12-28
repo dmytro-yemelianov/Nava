@@ -1,7 +1,7 @@
 ; tn-blessed-2: a blessed tin opens at once or nearly
 @turns
 @magic
-@want @start_tin eat\.c:1741\b
+@want @start_tin eat\.c:1746\b
 @retry 3
 yn-default n
 setup

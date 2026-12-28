@@ -1,7 +1,7 @@
 ; ea-rotten-old-rn2: rotten food: old-rn2
 @turns
 @magic
-@want @doeat eat\.c:3034\b
+@want @doeat eat\.c:3043\b
 @retry 10
 yn-default n
 setup

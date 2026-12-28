@@ -1,7 +1,7 @@
 ; ea-cannibal-2: she eats a human corpse
 @turns
 @magic
-@want @maybe_cannibal eat\.c:784\b
+@want @maybe_cannibal eat\.c:789\b
 @retry 5
 yn-default n
 setup
