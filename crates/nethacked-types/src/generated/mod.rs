@@ -6,5 +6,7 @@ pub mod grammar;
 pub mod skills;
 /// C's circles of sight (vision.c).
 pub mod circles;
+/// C's version (patchlevel.h).
+pub mod version;
 /// C's monster resistance bits (monflag.h).
 pub mod mresist;

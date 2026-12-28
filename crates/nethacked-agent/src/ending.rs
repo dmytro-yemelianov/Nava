@@ -254,7 +254,11 @@ impl AgentSession {
             'a' => self.attributes_page(end),
             'v' => vanquished_page(self.world(), false),
             'g' => genocided_page(self.world(), false),
-            'c' => conduct_page(self.world()),
+            // C: insight.c show_achievements, which the page of the conducts calls
+            'c' => {
+                self.world_mut().ascension_goes_last();
+                conduct_page(self.world())
+            }
             _ => overview_page(self.world_mut(), end),
         };
         page(answers, lines)

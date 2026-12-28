@@ -151,7 +151,7 @@ impl SimulationWorld {
     /// The Amulet and the ascension come last, whenever they were recorded:
     /// they are taken out and recorded again.
     // C: part of insight.c show_achievements
-    pub(super) fn ascension_goes_last(&mut self) {
+    pub fn ascension_goes_last(&mut self) {
         if self.remove_achievement(ACH_UWIN) {
             if self.remove_achievement(ACH_AMUL) {
                 self.record_achievement(ACH_AMUL as i8);
