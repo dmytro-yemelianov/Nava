@@ -73,8 +73,9 @@ impl SimulationWorld {
                 _ => 2,
             };
             let view = self.monster_view(magr);
-            say(
+            self.say_of(
                 events,
+                magr,
                 &Messages::rider_swallowed(&view, rider, self.locale),
             );
         }
@@ -304,8 +305,9 @@ impl SimulationWorld {
                 return;
             }
             let leg = (!coil).then(|| self.body_part(self.player_id, Part::Leg));
-            say(
+            self.say_of(
                 events,
+                magr,
                 &Messages::brushes_against_you(&view, leg, self.locale),
             );
         }

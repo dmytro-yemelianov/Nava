@@ -58,7 +58,7 @@ impl SimulationWorld {
         let name = self.distant_name(obj, objnam::doname);
         if self.options.verbose {
             let view = self.monster_view(mon);
-            say(events, &Messages::mon_eats(&view, &name, self.locale));
+            self.say_of(events, mon, &Messages::mon_eats(&view, &name, self.locale));
         }
     }
 
@@ -143,7 +143,11 @@ impl SimulationWorld {
             let name = self.distant_name(otmp, objnam::doname);
             let view = self.monster_view(mon);
             if self.options.verbose {
-                say(events, &Messages::mon_spits_out(&view, &name, self.locale));
+                self.say_of(
+                    events,
+                    mon,
+                    &Messages::mon_spits_out(&view, &name, self.locale),
+                );
             }
         }
     }

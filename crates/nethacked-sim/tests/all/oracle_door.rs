@@ -36,6 +36,7 @@ fn lines(events: &[GameEvent]) -> Vec<String> {
     let line = |e: &GameEvent| match e {
         GameEvent::LogMessage { text } => Some(text.clone()),
         GameEvent::DoorToggled {
+            told: None,
             new_state: DoorState::Open,
             ..
         } => Some(Messages::door_opens(Locale::En).to_string()),

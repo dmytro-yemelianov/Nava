@@ -97,7 +97,7 @@ impl SimulationWorld {
         if givemsg && !m.is_peaceful && self.canspotmon(m) {
             let view = self.monster_view(mon);
             let line = Messages::mon_seems_amiable(&view, self.hallucination(), self.locale);
-            say(events, &line);
+            self.say_of(events, mon, &line);
             givemsg = false; // no other line below
         }
         self.arena.actors[mon].is_peaceful = true;
@@ -140,8 +140,9 @@ impl SimulationWorld {
             let big_corpse = self.otyp(obj) == Some(nethacked_data::ItemKindId::CORPSE)
                 && self.species_of(obj).map(|d| d.size) > self.mdat(mon).map(|d| d.size);
             let (view, what) = (self.monster_view(mon), self.the_xname(obj));
-            say(
+            self.say_of(
                 events,
+                mon,
                 &Messages::mon_catches(&view, &what, big_corpse, self.locale),
             );
         } else if self.cansee(at) {
@@ -215,7 +216,7 @@ impl SimulationWorld {
         if givemsg && self.canspotmon(&self.arena.actors[mon]) {
             let view = self.monster_view(mon);
             let line = Messages::mon_seems_friendly(&view, self.hallucination(), self.locale);
-            say(events, &line);
+            self.say_of(events, mon, &line);
         }
         if self.arena.actors[mon].mon.wormno != 0 {
             self.redraw_worm(mon); // C: dog.c tamedog
@@ -269,8 +270,9 @@ impl SimulationWorld {
             if !quietly && self.canspotmon(&self.arena.actors[mon]) {
                 let peaceful = self.arena.actors[mon].is_peaceful;
                 let view = self.monster_view(mon);
-                say(
+                self.say_of(
                     events,
+                    mon,
                     &Messages::mon_no_longer_tame(&view, peaceful, self.locale),
                 );
             }
@@ -299,7 +301,7 @@ impl SimulationWorld {
         } else {
             Messages::mon_avoids_your_gaze(&view, self.locale)
         };
-        say(events, &line);
+        self.say_of(events, mon, &line);
     }
 
     /// It is still a pet: a clean slate; one that was dead starts its

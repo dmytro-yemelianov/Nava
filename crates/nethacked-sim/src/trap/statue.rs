@@ -334,7 +334,11 @@ impl SimulationWorld {
         } else {
             let spotted = self.canspotmon(&self.arena.actors[s.mon]);
             let view = spotted.then(|| self.monster_view(s.mon));
-            say(events, &Messages::posing_as_a_statue(view.as_ref(), locale));
+            self.say_at(
+                events,
+                s.at,
+                &Messages::posing_as_a_statue(view.as_ref(), locale),
+            );
             if !spotted && self.blind() {
                 self.map_invisible(s.at);
             }

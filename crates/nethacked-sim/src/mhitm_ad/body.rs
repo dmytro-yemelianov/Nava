@@ -292,7 +292,11 @@ impl SimulationWorld {
         };
         if d.mon.mspeed != oldspeed && seen {
             let view = self.monster_view(mdef);
-            say(events, &Messages::mon_slows_down(&view, self.locale));
+            self.say_of(
+                events,
+                if by_hero { magr } else { mdef },
+                &Messages::mon_slows_down(&view, self.locale),
+            );
         }
     }
 
@@ -331,7 +335,11 @@ impl SimulationWorld {
         } else if !mcan && !self.arena.actors[mdef].mon.mconf && mspec_used == 0 {
             if self.attack.vis && self.canseemon(&self.arena.actors[mdef]) {
                 let view = self.monster_view(mdef);
-                say(events, &Messages::mon_looks_confused(&view, self.locale));
+                self.say_of(
+                    events,
+                    mdef,
+                    &Messages::mon_looks_confused(&view, self.locale),
+                );
             }
             let m = &mut self.arena.actors[mdef].mon;
             m.mconf = true;
@@ -363,7 +371,8 @@ impl SimulationWorld {
         };
         if seen {
             let text = self.staggers_line(mdef);
-            say(events, &text);
+            let at = if by_hero { magr } else { mdef };
+            self.say_of(events, at, &text);
         }
         self.arena.actors[mdef].mon.mstun = true;
         self.mhitm_ad_phys(magr, mattk, mdef, mhm, events);

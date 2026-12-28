@@ -263,7 +263,11 @@ impl SimulationWorld {
             if l.boulder && giant && self.rn2(3) != 0 {
                 if self.cansee(l.at) {
                     let who = self.monster_view(mon);
-                    say(events, &Messages::snatches_the_boulder(&who, self.locale));
+                    self.say_of(
+                        events,
+                        mon,
+                        &Messages::snatches_the_boulder(&who, self.locale),
+                    );
                 }
                 self.arena.items[l.obj].trapped = false;
                 let _ = self.mpickobj(mon, l.obj, events);
@@ -357,7 +361,12 @@ impl SimulationWorld {
     // C: trap.c launch_obj
     fn boulder_on_mine(&mut self, l: Launched, events: &mut Vec<GameEvent>) {
         let seen = self.cansee(l.at);
-        say(events, Messages::boulder_triggers_a_mine(seen, self.locale));
+        // C: set_msg_xy only when the square is seen
+        let line = Messages::boulder_triggers_a_mine(seen, self.locale);
+        match seen {
+            true => self.say_at(events, l.at, line),
+            false => say(events, line),
+        }
         self.deltrap(l.at, events);
         let _ = self.level.remove_engraving(l.at); // del_engr_at
         self.lay_down(l.obj, l.at, events);
@@ -372,7 +381,11 @@ impl SimulationWorld {
     // C: trap.c launch_obj
     fn boulder_teleports(&mut self, l: Launched, newlev: Option<i32>, events: &mut Vec<GameEvent>) {
         if self.cansee(l.at) {
-            say(events, Messages::rolling_boulder_disappears(self.locale));
+            self.say_at(
+                events,
+                l.at,
+                Messages::rolling_boulder_disappears(self.locale),
+            );
         } else if !self.deaf() {
             if let Some(hears) = self.you_hear() {
                 say(events, &Messages::rumbling_stops(hears, self.locale));
@@ -429,8 +442,9 @@ impl SimulationWorld {
             return;
         }
         if self.cansee(l.at) {
-            say(
+            self.say_at(
                 events,
+                l.at,
                 Messages::boulder_crashes_through_a_door(self.locale),
             );
         }

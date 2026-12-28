@@ -229,7 +229,7 @@ impl SimulationWorld {
                     }
                     None => Messages::mon_looks_uneasy(&view, self.locale),
                 };
-                say(events, &line);
+                self.say_of(events, mon, &line);
                 self.trycall(obj);
             }
             self.m_useup(mon, obj, events);
@@ -240,7 +240,11 @@ impl SimulationWorld {
         }
         if vismon {
             let view = self.monster_view(mon);
-            say(events, &Messages::mon_more_experienced(&view, self.locale));
+            self.say_of(
+                events,
+                mon,
+                &Messages::mon_more_experienced(&view, self.locale),
+            );
         }
         if oseen {
             self.makeknown(K::POT_GAIN_LEVEL);

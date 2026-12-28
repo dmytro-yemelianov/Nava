@@ -10,7 +10,7 @@ use nethacked_i18n::Messages;
 use crate::end::more_experienced;
 use crate::events::GameEvent;
 use crate::props::effects::dist2;
-use crate::world::{say, SimulationWorld};
+use crate::world::SimulationWorld;
 
 impl SimulationWorld {
     /// The option `spot_monsters` (C `a11y.mon_notices`), which tells of each
@@ -50,7 +50,7 @@ impl SimulationWorld {
             self.arena.actors[mon].mon.mspotted = true;
             let (view, peaceful) = (self.monster_view(mon), self.arena.actors[mon].is_peaceful);
             let who = nethacked_i18n::monnam::noticed_nam(&view, peaceful, self.locale);
-            say(events, &Messages::you_notice(&who, seen, self.locale));
+            self.say_of(events, mon, &Messages::you_notice(&who, seen, self.locale));
         } else if !spot {
             self.arena.actors[mon].mon.mspotted = false;
         }

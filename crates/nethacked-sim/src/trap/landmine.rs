@@ -207,7 +207,7 @@ impl SimulationWorld {
         if self.m_in_air(mon) {
             let already_seen = self.level.traps.get(&trap).is_some_and(|t| t.tseen);
             if in_sight && !already_seen {
-                say(events, &Messages::mine_trigger_below_mon(&who, locale));
+                self.say_of(events, mon, &Messages::mine_trigger_below_mon(&who, locale));
                 self.seetrap(trap);
             }
             if self.rn2(3) != 0 {
@@ -218,8 +218,9 @@ impl SimulationWorld {
             }
         } else if in_sight {
             let yours = self.made_by_hero(trap);
-            say(
+            self.say_of(
                 events,
+                mon,
                 &Messages::mon_triggers_a_mine(&who, deaf, yours, locale),
             );
         }

@@ -69,8 +69,9 @@ impl SimulationWorld {
             let rec = &self.arena.actors[mtmp];
             let who = self.canseemon(rec).then(|| self.caster_monnam(mtmp));
             let water = self.level.get_tile(self.mux(mtmp)).is_waterwall();
-            say(
+            self.say_of(
                 events,
+                mtmp,
                 &Messages::casts_at_nothing(who.as_deref(), water, self.locale),
             );
             return MAttk::MISS;
@@ -80,7 +81,7 @@ impl SimulationWorld {
         if self.rn2(ml * 10) < if mconf { 100 } else { 20 } {
             if self.canseemon(&self.arena.actors[mtmp]) && !self.deaf() {
                 let who = self.mon_nam(&self.arena.actors[mtmp]);
-                say(events, &Messages::air_crackles(&who, self.locale));
+                self.say_of(events, mtmp, &Messages::air_crackles(&who, self.locale));
             }
             return MAttk::MISS;
         }
@@ -124,8 +125,9 @@ impl SimulationWorld {
                 true => SpellAim::Undirected,
                 false => self.spell_aim(mtmp),
             };
-            say(
+            self.say_of(
                 events,
+                mtmp,
                 &Messages::casts_a_spell(who.as_deref(), aim, self.locale),
             );
         }
@@ -253,7 +255,7 @@ impl SimulationWorld {
             self.nomul();
             if self.canseemon(&self.arena.actors[mtmp]) {
                 let (who, flash) = (self.caster_monnam(mtmp), self.flash_str(ofs, false));
-                say(events, &Messages::zaps_you(&who, &flash, self.locale));
+                self.say_of(events, mtmp, &Messages::zaps_you(&who, &flash, self.locale));
             }
             self.attack.buzzer = Some(mtmp);
             let at = self.arena.actors[mtmp].coord;

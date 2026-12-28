@@ -35,7 +35,7 @@ use nethacked_types::{Coord, Tile, TrapType};
 use crate::attributes::Attr;
 use crate::events::GameEvent;
 use crate::run::UDir;
-use crate::world::{say, SimulationWorld};
+use crate::world::SimulationWorld;
 
 impl SimulationWorld {
     /// Step the simulation with a player action, processing subsequent
@@ -311,7 +311,7 @@ impl SimulationWorld {
             self.exercise(Attr::Wis, true, events);
             self.nomul();
             self.feel_location(c, events); // make sure it shows up
-            say(events, Messages::find_hidden_door(self.locale));
+            self.say_at(events, c, Messages::find_hidden_door(self.locale));
             return false;
         }
         if *self.level.get_tile(c) == Tile::SecretCorr {
@@ -321,7 +321,7 @@ impl SimulationWorld {
                 self.exercise(Attr::Wis, true, events);
                 self.nomul();
                 self.feel_newsym(c, events);
-                say(events, Messages::find_hidden_passage(self.locale));
+                self.say_at(events, c, Messages::find_hidden_passage(self.locale));
             }
             return false;
         }
@@ -376,6 +376,6 @@ impl SimulationWorld {
         // decided: C draws the map redrawn without what lies on the trap: the frontends draw the
         // screen from the world at each step
         let name = self.trapname(kind);
-        say(events, &Messages::find_trap(&name, self.locale));
+        self.say_at(events, c, &Messages::find_trap(&name, self.locale));
     }
 }

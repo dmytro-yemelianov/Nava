@@ -212,7 +212,11 @@ impl SimulationWorld {
                     Messages::tries_to_move_out_of_way(&view, &whom, rider, sex, self.locale);
                 say(events, &line);
             }
-            say(events, &Messages::mon_turns_to_stone(&view, self.locale));
+            self.say_of(
+                events,
+                magr,
+                &Messages::mon_turns_to_stone(&view, self.locale),
+            );
         }
         self.monstone(magr, events);
         let m = &self.arena.actors[magr];

@@ -106,7 +106,7 @@ impl SimulationWorld {
         // does not depend on seeing the monster; the shield effect is visible
         if self.cansee(self.arena.actors[mon].coord) {
             let view = self.monster_view(mon);
-            say(events, &Messages::mon_resists(&view, self.locale));
+            self.say_of(events, mon, &Messages::mon_resists(&view, self.locale));
         }
     }
 

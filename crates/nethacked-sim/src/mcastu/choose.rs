@@ -12,7 +12,7 @@ use nethacked_i18n::{CastLine, Messages, SpellAim};
 use nethacked_types::DamageType;
 
 use crate::events::GameEvent;
-use crate::world::{say, SimulationWorld};
+use crate::world::SimulationWorld;
 
 /// C `is_undirected_spell(spellnum)` (mcastu.c:898): the spell does not aim
 /// at the hero.
@@ -44,7 +44,11 @@ impl SimulationWorld {
                 }
             };
             let who = self.caster_monnam(mtmp);
-            say(events, &Messages::caster_points(&who, aim, self.locale));
+            self.say_of(
+                events,
+                mtmp,
+                &Messages::caster_points(&who, aim, self.locale),
+            );
         } else if (self.scheduler.turn % 4 == 0 || self.rn2(4) == 0) && !self.deaf() {
             self.norep(
                 events,

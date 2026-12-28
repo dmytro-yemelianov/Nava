@@ -177,7 +177,7 @@ impl SimulationWorld {
                 let line = Messages::drops_out_of(&mon, &verb, from, then, loc);
                 say(events, &line);
             }
-            ItemLocation::Floor(_) if seen => {
+            ItemLocation::Floor(at) if seen => {
                 let line = match hidden {
                     true => {
                         let name = self.xname_observe(figurine);
@@ -186,7 +186,7 @@ impl SimulationWorld {
                     }
                     false => Messages::figurine_becomes(&mon, then, loc),
                 };
-                say(events, &line);
+                self.say_at(events, at, &line);
             }
             _ => {}
         }

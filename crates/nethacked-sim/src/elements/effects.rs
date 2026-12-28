@@ -10,7 +10,7 @@ use nethacked_types::{DamageType, ItemClass};
 use crate::attributes::Attr;
 use crate::events::GameEvent;
 use crate::weapon::is_weptool;
-use crate::world::{say, SimulationWorld};
+use crate::world::SimulationWorld;
 
 impl SimulationWorld {
     /// C `golemeffects(mon, damtype, dam)` (mon.c:5680): fire, cold and
@@ -38,7 +38,7 @@ impl SimulationWorld {
             let at = self.arena.actors[mon].coord;
             if self.cansee(at) {
                 let view = self.monster_view(mon);
-                say(events, &Messages::seems_healthier(&view, self.locale));
+                self.say_of(events, mon, &Messages::seems_healthier(&view, self.locale));
             }
         }
     }

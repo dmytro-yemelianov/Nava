@@ -107,6 +107,10 @@ impl SimulationWorld {
             })
         };
         let who = self.caster_monnam(mtmp);
-        say(events, &Messages::insects_seen(seen, &who, &what, locale));
+        self.say_of(
+            events,
+            mtmp,
+            &Messages::insects_seen(seen, &who, &what, locale),
+        );
     }
 }

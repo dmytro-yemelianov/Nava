@@ -120,8 +120,9 @@ impl SimulationWorld {
         }
         if vismon {
             let view = self.monster_view(mon);
-            say(
+            self.say_of(
                 events,
+                mon,
                 &Messages::mon_escapes(&view, Escape::Dungeon, self.locale),
             );
         }

@@ -153,6 +153,10 @@ pub enum GameEvent {
     DoorToggled {
         coord: Coord,
         new_state: DoorState,
+        /// The door's line with its place before it (C `set_msg_xy`); `None`
+        /// when the frontend words it from `new_state`.
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        told: Option<String>,
     },
     ItemPickedUp {
         actor: ActorId,

@@ -21,8 +21,8 @@ The board of M8b is in the git history (`d5ba8e75c`); its reports are in `~/.cac
 | M1 | mode | Opus | done | `ccc19b496` | with T1, 13 more scenes whole |
 | R1 | rest | Opus | done | `e2150a545` | 144 markers down to 79 on its lane; F206, F225 closed |
 | R2 | beasts | Opus | done | `7258b2ebf` | its 3 scenes whole; a monster's question ends its move after the answer |
-| P1 | rest | Sonnet | running | | |
-| A1 | rest | Sonnet | waits | | |
+| P1 | rest | Sonnet | done | `3db7348b0` | |
+| A1 | rest | Sonnet | running | | |
 | F1 | surface | Sonnet | done | `48e0ee111` | |
 | F2 | surface | Sonnet | running | | |
 | OR | oracle | Sonnet | done | | the kit's repair: 15 more scenes whole; F231 to F233 |

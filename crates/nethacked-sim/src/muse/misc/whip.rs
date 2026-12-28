@@ -64,8 +64,9 @@ impl SimulationWorld {
         let hands = (hand.as_str(), hands);
         let view = self.monster_view(mon);
         if vismon {
-            say(
+            self.say_of(
                 events,
+                mon,
                 &Messages::flicks_bullwhip(&view, hands, self.locale),
             );
         }
@@ -112,18 +113,19 @@ impl SimulationWorld {
         match where_to {
             1 => {
                 let line = Messages::whip_yanks_from(&view, the_weapon, hands, self.locale);
-                say(events, &line);
+                self.say_of(events, mon, &line);
                 self.place_object_with(obj, self.arena.actors[mon].coord, events);
             }
             2 => {
                 let surface = self.surface(self.hero_coord());
                 let line = Messages::whip_yanks_to(&view, the_weapon, surface, self.locale);
-                say(events, &line);
+                self.say_of(events, mon, &line);
                 self.dropy(obj, events);
             }
             _ => {
-                say(
+                self.say_of(
                     events,
+                    mon,
                     &Messages::whip_snatches(&view, the_weapon, self.locale),
                 );
                 self.mpickobj(mon, obj, events);

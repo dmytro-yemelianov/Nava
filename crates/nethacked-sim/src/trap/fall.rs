@@ -66,14 +66,14 @@ impl SimulationWorld {
                 self.seetrap(trap);
                 let trapdoor = self.trap_at(trap) == Some(TrapType::TrapDoor);
                 let line = Messages::mon_doesnt_fall_through(&who, trapdoor, self.locale);
-                say(events, &line);
+                self.say_of(events, mon, &line);
             }
             return false;
         }
         let inescapable = forcetrap || (sokoban && !self.made_by_hero(trap));
         if inescapable && in_sight {
             // sokoban hole
-            say(events, &Messages::mon_yanked_down(&who, self.locale));
+            self.say_of(events, mon, &Messages::mon_yanked_down(&who, self.locale));
             self.seetrap(trap);
         }
         inescapable

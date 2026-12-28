@@ -52,7 +52,7 @@ impl SimulationWorld {
                 );
             } else if s.seewho {
                 let who = monnam_cap(&self.monster_view(mon), self.locale);
-                say(events, &Messages::appears_to_sigh(&who, self.locale));
+                self.say_of(events, mon, &Messages::appears_to_sigh(&who, self.locale));
             } // else no regret message if can't see or hear seducer
             self.seducer_rlocs(mon, events);
             return 1;
@@ -194,7 +194,11 @@ impl SimulationWorld {
                 .youmonst_data()
                 .is_some_and(|d| d.id == Some(M::LEPRECHAUN))
         {
-            say(events, &Messages::fails_to_take_gold(&who, self.locale));
+            self.say_of(
+                events,
+                mon,
+                &Messages::fails_to_take_gold(&who, self.locale),
+            );
         } else {
             let umoney = self.money_cnt();
             let largest = i64::from(i32::MAX); // LARGEST_INT
@@ -211,7 +215,7 @@ impl SimulationWorld {
             } else {
                 let cur = self.currency(cost);
                 let line = Messages::takes_for_services(&who, cost, &cur, self.locale);
-                say(events, &line);
+                self.say_of(events, mon, &line);
                 self.money2mon(mon, cost, events);
             }
         }

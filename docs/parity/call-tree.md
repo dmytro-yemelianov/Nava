@@ -10,12 +10,12 @@ Missing calls: observable (the callee or what it calls draws, prints or asks, so
 
 | Milestone of the file | Functions | Ported | Unported | Unported C lines | Missing calls: observable | silent |
 |---|---:|---:|---:|---:|---:|---:|
-| done | 3222 | 2843 | 379 | 9,733 | 370 | 807 |
+| done | 3222 | 2845 | 377 | 9,717 | 370 | 808 |
 | M6b | 338 | 320 | 18 | 541 | 6 | 57 |
 | M6c | 72 | 70 | 2 | 30 | 1 | 29 |
 | M8 | 214 | 158 | 56 | 1,357 | 2 | 57 |
 | ui | 1234 | 294 | 940 | 24,807 | 25 | 108 |
-| **all** | 5080 | 3685 | 1395 | 36,468 | 404 | 1058 |
+| **all** | 5080 | 3687 | 1393 | 36,452 | 404 | 1059 |
 
 ## The plan's tree (M8c)
 
@@ -269,7 +269,7 @@ Silent calls are in italics.
 | detect.c `detecting` | `findone` (callback), `openone` (callback) |
 | detect.c `dosearch` | `dosearch0` |
 | detect.c `dosearch0` | *`t_at`* |
-| detect.c `find_trap` | *`In_hell`*, *`In_mines`*, *`on_level`* |
+| detect.c `find_trap` | *`In_hell`*, *`In_mines`*, *`on_level`*, *`rn2_on_display_rng`* |
 | detect.c `findone` | *`In_hell`*, *`In_mines`*, *`closed_door`*, *`on_level`*, *`t_at`* |
 | detect.c `monster_detect` | *`In_hell`*, *`In_mines`*, *`on_level`* |
 | detect.c `openit` | *`dmgtype_fromattack`* |

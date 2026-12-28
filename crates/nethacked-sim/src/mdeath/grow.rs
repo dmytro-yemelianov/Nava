@@ -203,7 +203,11 @@ impl SimulationWorld {
             };
             Messages::grows_up(&view, how, &name(fem), self.locale)
         };
-        say(events, &line);
+        // C: pline for the one that dies of it, pline_mon for the grown one
+        match newtype.is_some_and(|m| self.is_genod(m)) {
+            true => say(events, &line),
+            false => self.say_of(events, mon, &line),
+        }
     }
 }
 

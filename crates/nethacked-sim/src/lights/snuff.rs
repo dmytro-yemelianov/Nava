@@ -81,10 +81,8 @@ impl SimulationWorld {
                 dunk = dunked;
                 if sees || hears {
                     let who = self.yname2_observe(obj);
-                    say(
-                        events,
-                        &Messages::lantern_crackles(&who, hears, sees, self.locale),
-                    );
+                    let line = Messages::lantern_crackles(&who, hears, sees, self.locale);
+                    self.say_of_floor(obj, &line, events);
                 }
                 if !dunk {
                     return false;
@@ -159,7 +157,7 @@ impl SimulationWorld {
             let who = self.yname2_observe(obj);
             let line =
                 Messages::catches_light(&who, self.is_plural(obj), self.blind(), self.locale);
-            say(events, &line);
+            self.say_of_floor(obj, &line, events);
         }
         if otyp == Some(K::POT_OIL) {
             self.makeknown(K::POT_OIL);
@@ -169,6 +167,15 @@ impl SimulationWorld {
         }
         self.begin_burn(obj, false, events);
         true
+    }
+
+    /// A line of the light `obj`: C names its square only when it lies on the floor.
+    // C: part of splash_lit, catch_lit (apply.c)
+    fn say_of_floor(&self, obj: ItemId, line: &str, events: &mut Vec<GameEvent>) {
+        match self.arena.items[obj].location {
+            ItemLocation::Floor(at) => self.say_at(events, at, line),
+            _ => say(events, line),
+        }
     }
 
     /// An unpaid light that begins to burn in the hero's hands in a shop: she

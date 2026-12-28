@@ -78,7 +78,11 @@ impl SimulationWorld {
         }
         if verbosely && self.cansee(at) {
             let view = self.monster_view(mon);
-            say(events, &Messages::mon_drops(&view, &obj_name, self.locale));
+            self.say_of(
+                events,
+                mon,
+                &Messages::mon_drops(&view, &obj_name, self.locale),
+            );
         }
         if !self.flooreffects(obj, at, "fall", events) {
             self.place_object_with(obj, at, events);

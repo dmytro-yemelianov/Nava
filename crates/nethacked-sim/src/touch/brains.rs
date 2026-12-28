@@ -125,7 +125,11 @@ impl SimulationWorld {
         // mind flayers don't have those capabilities
         if visflag && self.canseemon(&self.arena.actors[magr]) {
             let view = self.monster_view(magr);
-            say(events, &Messages::mon_turns_to_stone(&view, self.locale));
+            self.say_of(
+                events,
+                magr,
+                &Messages::mon_turns_to_stone(&view, self.locale),
+            );
         }
         let tame = self.arena.actors[magr].tameness > 0;
         self.monstone(magr, events);

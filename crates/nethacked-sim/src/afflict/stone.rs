@@ -40,7 +40,11 @@ impl SimulationWorld {
             }
             if self.attack.vis && self.canseemon(&self.arena.actors[mdef]) {
                 let view = self.monster_view(mdef);
-                say(events, &Messages::mon_turns_to_stone(&view, self.locale));
+                self.say_of(
+                    events,
+                    mdef,
+                    &Messages::mon_turns_to_stone(&view, self.locale),
+                );
             }
             self.monstone_port(mdef, events);
         }
@@ -76,8 +80,9 @@ impl SimulationWorld {
         self.mon_adjust_speed(mon, -3, None, events);
         if self.cansee(self.arena.actors[mon].coord) {
             let view = self.monster_view(mon);
-            say(
+            self.say_of(
                 events,
+                mon,
                 &Messages::mon_turns_to_stone_quietly(&view, self.locale),
             );
         }
@@ -99,7 +104,7 @@ impl SimulationWorld {
         let seen = |w: &Self| w.canseemon(&w.arena.actors[mtmp]);
         if seen(self) {
             let view = self.monster_view(mtmp);
-            say(events, &Messages::solidifies(&view, self.locale));
+            self.say_of(events, mtmp, &Messages::solidifies(&view, self.locale));
         }
         let mut all = self.ruleset.monsters.iter();
         let to = all.position(|d| d.id == Some(Pm::STONE_GOLEM));

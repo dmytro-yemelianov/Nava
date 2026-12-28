@@ -99,8 +99,9 @@ impl SimulationWorld {
     pub(crate) fn mind_blast(&mut self, mon: ActorId, events: &mut Vec<GameEvent>) {
         let locale = self.locale;
         if self.canseemon(&self.arena.actors[mon]) {
-            say(
+            self.say_of(
                 events,
+                mon,
                 &Messages::mon_concentrates(&self.monster_view(mon), locale),
             );
         }
@@ -229,10 +230,8 @@ impl SimulationWorld {
                 nethacked_types::Locale::En => nethacked_i18n::grammar::an(&name),
                 nethacked_types::Locale::Uk => name,
             };
-            say(
-                events,
-                &Messages::bee_eats(&self.monster_view(mon), &what, self.locale),
-            );
+            let line = Messages::bee_eats(&self.monster_view(mon), &what, self.locale);
+            self.say_of(events, mon, &line);
         }
         self.delobj(obj, events);
         let queen = self
@@ -327,12 +326,13 @@ impl SimulationWorld {
             if let Some(view) = view {
                 let gesture = self.angry_gesture_of(mon);
                 let line = Messages::mon_yells(Some(&view), Some(&gesture), self.locale);
-                say(events, &line);
+                self.say_of(events, mon, &line);
             }
             return;
         }
-        say(
+        self.say_of(
             events,
+            mon,
             &Messages::mon_yells(view.as_ref(), None, self.locale),
         );
         say(events, &format!("\"{shout}\""));
@@ -407,6 +407,7 @@ impl SimulationWorld {
         };
         let gait = self.mdat(mon).map_or(Gait::Walks, gait);
         let line = Messages::mon_movement(&self.monster_view(mon), gait, way, self.locale);
-        say(events, &line);
+        // C: pline_xy(nix, niy), where it has moved to
+        self.say_at(events, at, &line);
     }
 }

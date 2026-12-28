@@ -193,7 +193,11 @@ impl SimulationWorld {
             self.maybe_unhide_at(self.arena.actors[mon].coord, events);
             if !alreadyspotted && self.canseemon(&self.arena.actors[mon]) {
                 let who = self.monster_view(mon);
-                say(events, &Messages::trapped_mon_appears(&who, self.locale));
+                self.say_of(
+                    events,
+                    mon,
+                    &Messages::trapped_mon_appears(&who, self.locale),
+                );
             }
         }
         result
@@ -246,8 +250,9 @@ impl SimulationWorld {
             {
                 let who = nethacked_i18n::monnam::monnam_cap(&self.monster_view(mon), self.locale);
                 let name = self.trapname(tt);
-                say(
+                self.say_of(
                     events,
+                    mon,
                     &Messages::mon_pulls_free_of(&who, &name, self.locale),
                 );
             }
@@ -286,7 +291,7 @@ impl SimulationWorld {
         events: &mut Vec<GameEvent>,
     ) {
         if self.canseemon(&self.arena.actors[mon]) {
-            say(events, &line(&self.monster_view(mon), self.locale));
+            self.say_of(events, mon, &line(&self.monster_view(mon), self.locale));
         }
     }
 
