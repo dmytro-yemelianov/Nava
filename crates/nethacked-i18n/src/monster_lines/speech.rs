@@ -18,6 +18,17 @@ pub enum Wail {
 }
 
 impl Messages {
+    /// C `says()`: the verb of one who speaks to a hero who may be deaf.
+    // C: shk.c says
+    pub fn says(deaf: bool, locale: Locale) -> &'static str {
+        match (deaf, locale) {
+            (true, Locale::En) => "signs",
+            (false, Locale::En) => "says",
+            (true, Locale::Uk) => "показує жестами",
+            (false, Locale::Uk) => "каже",
+        }
+    }
+
     /// C `maybe_wail` (hack.c:4229-4241). `who` is her role or "Elf", or the
     /// opening of `You_hear`.
     pub fn wail(who: &str, what: Wail, locale: Locale) -> String {

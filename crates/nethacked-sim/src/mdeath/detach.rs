@@ -8,11 +8,9 @@ use nethacked_data::monsters::MonsterSound;
 use crate::events::GameEvent;
 use crate::mkobj::species::Mndx;
 use crate::mon_types::{MigratingMon, MonList};
+use crate::mtravel::MON_ENDGAME_FREE;
 use crate::steed::Dismount;
 use crate::world::SimulationWorld;
-
-/// C `MON_ENDGAME_FREE` (monst.h:64).
-const MON_ENDGAME_FREE: i64 = 0x20;
 
 impl SimulationWorld {
     /// C `mon_leaving_level(mon)`: `mon` leaves the map, by migration or by
