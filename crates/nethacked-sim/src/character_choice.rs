@@ -76,7 +76,8 @@ pub struct CharacterChoice {
     pub seed: u64,
     pub rng: ChaCha8Rng,
     pub question: Option<ChoiceQuestion>,
-    /// C `picksomething`: she had something to choose, so what she picked is confirmed.
+    /// C `picksomething`: she had something to choose, over what her role forces, so what
+    /// she picked is confirmed.
     #[serde(default)]
     pub(crate) picksomething: bool,
     /// The menu that led to the filter, which C goes back to.

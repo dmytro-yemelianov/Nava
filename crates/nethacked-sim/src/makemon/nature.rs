@@ -38,7 +38,9 @@ impl SimulationWorld {
             'm' => self.set_mimic_sym(mon),
             's' | 'S' if self.in_mklev => {
                 let at = self.arena.actors[mon].coord;
-                self.mkobj_at(None, at, true);
+                if at.x != 0 && at.y != 0 {
+                    self.mkobj_at(None, at, true); // C makes none on the top row
+                }
                 self.hideunder(mon, events);
             }
             ';' if self.in_mklev => {

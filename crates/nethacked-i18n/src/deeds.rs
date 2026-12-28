@@ -31,6 +31,7 @@ pub enum Deed {
     Wishes {
         all: u32,
         artifacts: u32,
+        failed: u32,
     },
     NoArtifactWished,
     SokobanCheats(u32),
@@ -63,18 +64,25 @@ fn times(n: u32) -> String {
     Messages::n_times(n.into(), Locale::Uk)
 }
 
-/// C's "used %ld wish%s" with how many were for artifacts.
-fn wishes(all: u32, artifacts: u32) -> String {
-    let used = uk_n(all.into(), "бажання", "бажання", "бажань");
+/// C's "attempted %ld wish%s" with how many were for artifacts and how many failed.
+fn wishes(all: u32, artifacts: u32, failed: u32) -> String {
+    let tried = uk_n(all.into(), "бажання", "бажання", "бажань");
     let forms = ("артефакт", "артефакти", "артефактів");
     let of = match artifacts {
-        0 => return format!("Ви використали {used}"),
+        0 => String::new(),
         1 if all == 1 => " (на артефакт)".to_string(),
         2 if all == 2 => " (обидва на артефакти)".to_string(),
         n if n == all => " (усі на артефакти)".to_string(),
         n => format!(" ({})", uk_n(n.into(), forms.0, forms.1, forms.2)),
     };
-    format!("Ви використали {used}{of}")
+    let failed = match failed {
+        0 => String::new(),
+        n => {
+            let what = uk_n(n.into(), "невдале", "невдалі", "невдалих");
+            format!(", {what}")
+        }
+    };
+    format!("Ви загадали {tried}{of}{failed}")
 }
 
 impl Messages {
@@ -135,8 +143,12 @@ impl Messages {
             }
             Deed::Polyselfs(0) => "Ви ніколи не змінювали подоби".into(),
             Deed::Polyselfs(n) => format!("Ви змінили подобу {}", times(n)),
-            Deed::Wishes { all: 0, .. } => "Ви не використали жодного бажання".into(),
-            Deed::Wishes { all, artifacts } => wishes(all, artifacts),
+            Deed::Wishes { all: 0, .. } => "Ви не загадали жодного бажання".into(),
+            Deed::Wishes {
+                all,
+                artifacts,
+                failed,
+            } => wishes(all, artifacts, failed),
             Deed::NoArtifactWished => "Ви не бажали жодного артефакту".into(),
             Deed::SokobanCheats(0) => "Ви не порушили жодного особливого правила Сокобану".into(),
             Deed::SokobanCheats(n) => {

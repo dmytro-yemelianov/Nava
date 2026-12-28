@@ -3,7 +3,7 @@
 
 use nethacked_data::monster_tables::{ShopClass, SHTYPES};
 use nethacked_dungeon::room::rtype::*;
-use nethacked_dungeon::room::FILL_NORMAL;
+use nethacked_dungeon::room::{FILL_NORMAL, ROOMOFFSET};
 use nethacked_dungeon::{Rect, Room, RoomType};
 use nethacked_types::{Alignment, Coord, ItemClass, Tile};
 
@@ -106,6 +106,7 @@ impl SimulationWorld {
     }
 
     /// C `shrine_pos(roomno)`: the middle of room `idx`; of two middle squares, one by chance.
+    /// Where the room is irregular or something blocks it, a free square of the room.
     // C: mkroom.c shrine_pos
     fn shrine_pos(&mut self, idx: usize) -> Coord {
         let Rect { x1, y1, x2, y2 } = self.level.rooms[idx].rect;
@@ -114,7 +115,14 @@ impl SimulationWorld {
             lo + delta / 2 + usize::from(delta % 2 != 0 && self.rn2(2) != 0)
         };
         let x = middle(x1 + 1, x2 - 1);
-        Coord::new_unchecked(x, middle(y1 + 1, y2 - 1))
+        let at = Coord::new_unchecked(x, middle(y1 + 1, y2 - 1));
+        let tile = self.level.get_tile(at);
+        let floor = matches!(tile, Tile::Room | Tile::Cloud) || tile.is_ice();
+        if floor && usize::from(self.level.roomno(at)) == idx + usize::from(ROOMOFFSET) {
+            return at;
+        }
+        let room = self.level.rooms[idx];
+        self.somexyspace_last(&room).1
     }
 
     /// C `mktemple()`: a room without stairs is a temple, with its altar and its priest.

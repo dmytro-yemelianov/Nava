@@ -160,9 +160,11 @@ impl SimulationWorld {
     fn monsters_settle(&mut self, fmon: &[ActorId]) {
         // the hero is not there: nothing is seen
         let quiet = &mut Vec::new();
+        self.carry.loading = true;
         for &mon in fmon {
             self.terrain_effects_again(mon);
             self.set_residency(mon, false);
+            self.arena.actors[mon].movement = 0;
             let Some(def) = self.mdat(mon).cloned() else {
                 continue;
             };
@@ -180,6 +182,7 @@ impl SimulationWorld {
             self.restore_cham(mon, quiet);
             self.hide_monst(mon, quiet);
         }
+        self.carry.loading = false;
     }
 
     /// The stairs and the portal to another dungeon lead where this game's do; a portal goes

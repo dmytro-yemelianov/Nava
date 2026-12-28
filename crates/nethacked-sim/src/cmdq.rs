@@ -329,8 +329,9 @@ impl SimulationWorld {
         if cmd == Canned::Throw {
             if let Some(&Queued::Dir { dx, dy, dz }) = self.moveloop.queue.peek(Cq::Canned) {
                 self.moveloop.queue.of(Cq::Canned).pop_front();
+                let (dx, dy) = (dx.signum(), dy.signum());
                 if dz == 0 && xytodir(dx.into(), dy.into()).is_none() {
-                    return; // C has no direction key for it, and its getdir fails
+                    return; // the queue has no way, and C's getdir fails
                 }
                 dir = Some(way(dx, dy, dz));
             }

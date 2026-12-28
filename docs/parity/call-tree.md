@@ -10,13 +10,13 @@ Missing calls: observable (the callee or what it calls draws, prints or asks, so
 
 | Milestone of the file | Functions | Ported | Unported | Unported C lines | Missing calls: observable | silent |
 |---|---:|---:|---:|---:|---:|---:|
-| done | 3241 | 2857 | 384 | 9,742 | 393 | 821 |
-| M6b | 340 | 321 | 19 | 551 | 9 | 55 |
+| done | 3241 | 2859 | 382 | 9,718 | 394 | 821 |
+| M6b | 340 | 322 | 18 | 541 | 8 | 54 |
 | M6c | 72 | 70 | 2 | 30 | 4 | 29 |
 | M8 | 215 | 159 | 56 | 1,356 | 2 | 62 |
-| ui | 1252 | 304 | 948 | 25,116 | 30 | 112 |
+| ui | 1252 | 304 | 948 | 25,125 | 29 | 112 |
 | ? | 6 | 0 | 6 | 132 | 0 | 0 |
-| **all** | 5126 | 3711 | 1415 | 36,927 | 438 | 1079 |
+| **all** | 5126 | 3714 | 1412 | 36,902 | 437 | 1078 |
 
 ## The plan's tree (M8d)
 
@@ -72,6 +72,7 @@ Silent calls are in italics.
 | Port | Calls, missing in its Rust |
 |---|---|
 | allmain.c `maybe_do_tutorial` | *`assign_level`* |
+| allmain.c `moveloop` | `moveloop_core`, `moveloop_preamble` |
 | allmain.c `moveloop_core` | *`on_level`* |
 | allmain.c `moveloop_preamble` | *`initrack`* |
 | allmain.c `newgame` | `obj_delivery` |
@@ -146,7 +147,7 @@ Silent calls are in italics.
 | botl.c `do_statusline1` | *`acurr`* |
 | botl.c `do_statusline2` | *`money_cnt`*, `near_capacity` |
 | botl.c `get_strength_str` | *`acurr`* |
-| cmd.c `act_on_act` | *`cmdq_add_key`*, *`xytodir`*, `doattributes` (callback), `doddrop` (callback), `doengrave` (callback), `dojump` (callback), `dolook` (callback), `dopray` (callback) |
+| cmd.c `act_on_act` | *`cmdq_add_key`*, *`xytodir`*, `doattributes` (callback), `doddrop` (callback), `doengrave` (callback), `dojump` (callback), `dopray` (callback) |
 | cmd.c `cmd_from_ecname` | *`dohistory` (table)*, `adjust_split` (table), `dip_into` (table), `do_gamelog` (table), `do_repeat` (table), `do_reqmenu` (table), `do_run` (table), `do_rush` (table), `doapply` (table), `doattributes` (table), `docallcmd` (table), `docast` (table), `doclassdisco` (table), `doclose` (table), `doconduct` (table), `doddoremarm` (table), `doddrop` (table), `dodip` (table), `dodiscovered` (table), `dodown` (table), `dodrink` (table), `dodrop` (table), `doeat` (table), `doengrave` (table), `doextlist` (table), `dofire` (table), `doforce` (table), `dogenocided` (table), `dohelp` (table), `doherecmdmenu` (table), `doidtrap` (table), `doinvoke` (table), `dojump` (table), `dokick` (table), `dolook` (table), `dolookaround` (table), `doloot` (table), `domonability` (table), `donamelevel` (table), `donull` (table), `doopen` (table), `doorganize` (table), `dooverview` (table), `dopay` (table), `dopickup` (table), `dopray` (table), `doprgold` (table), `doputon` (table), `doquickwhatis` (table), `doread` (table), `doremring` (table), `doride` (table), `dorub` (table), `dosacrifice` (table), `dosearch` (table), `dosit` (table), `doswapweapon` (table), `dotakeoff` (table), `dotalk` (table), `dotelecmd` (table), `doterrain` (table), `dotherecmdmenu` (table), `dothrow` (table), `dotip` (table), `dotravel_target` (table), `doturn` (table), `dotwoweapon` (table), `dotypeinv` (table), `dountrap` (table), `doup` (table), `dovanquished` (table), `dovspell` (table), `dowear` (table), `dowhatdoes` (table), `dowhatis` (table), `dowield` (table), `dowieldquiver` (table), `dowipe` (table), `dowizcast` (table), `dozap` (table), `enhance_weapon_skill` (table), `enter_explore_mode` (table), `ia_dotakeoff` (table), `remarm_swapwep` (table) |
 | cmd.c `confdir` | `u_maybe_impaired` |
 | cmd.c `do_repeat` | *`cmdq_clear`* |
@@ -359,7 +360,6 @@ Silent calls are in italics.
 | explode.c `mon_explodes` | *`Mgender`* |
 | fountain.c `dipfountain` | *`exist_artifact`*, *`money_cnt`* |
 | fountain.c `dryup` | *`get_iter_mons`* |
-| getpos.c `auto_describe` | `is_valid_travelpt` |
 | getpos.c `getpos` | *`cmdq_add_key`*, *`movecmd`*, `cmd_from_func`, `do_run` (callback), `do_rush` (callback) |
 | getpos.c `getpos_help` | `cmd_from_func`, `do_run` (callback), `do_rush` (callback) |
 | getpos.c `getpos_sethilite` | *`selection_free`*, *`selection_new`* |
@@ -494,7 +494,6 @@ Silent calls are in italics.
 | mkobj.c `start_glob_timeout` | *`simpleonames`* |
 | mkobj.c `weight` | *`simpleonames`* |
 | mkroom.c `mkshop` | `mkswamp`, `mktemple`, `mkzoo` |
-| mkroom.c `shrine_pos` | `somexyspace` |
 | mon.c `can_be_hatched` | *`little_to_big`* |
 | mon.c `corpse_chance` | *`Mgender`*, *`on_level`* |
 | mon.c `dead_species` | *`big_to_little`* |
@@ -742,7 +741,7 @@ Silent calls are in italics.
 | sp_lev.c `ensure_way_out` | *`selection_free`* |
 | sp_lev.c `find_montype` | *`name_to_monplus`* |
 | sp_lev.c `flip_level` | *`flip_dbridge_horizontal`*, *`flip_dbridge_vertical`* |
-| sp_lev.c `generate_way_out_method` | *`selection_free`*, *`selection_getbounds`* |
+| sp_lev.c `generate_way_out_method` | *`selection_free`* |
 | sp_lev.c `get_table_objtype` | `get_table_objclass` |
 | sp_lev.c `is_ok_location` | *`on_level`* |
 | sp_lev.c `l_create_stairway` | *`good_stair_loc` (callback)* |

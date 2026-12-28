@@ -436,9 +436,11 @@ const COMBAT_ROLES: [RoleId; 3] = [RoleId::Valkyrie, RoleId::Wizard, RoleId::Rog
 // Rebaselined on 2026-12-27 for the merge of two causes: a death draws `can_make_bones` (card B1,
 // the first value alone), and a blow that ends the game with a drained level knocks nobody back
 // (card B2, all 3). With both left out the 3 values of card E2 pass.
+// Rebaselined on 2026-12-28 for NetHack 5.0.1's `ini_inv_mkobj_filter` (u_init.c, card G1): the
+// Wizard's random kit is refused by type, before an object is made.
 const EXPECTED_COMBAT: [u64; 3] = [
     3_818_260_259_640_759_847,
-    542_515_033_901_268_243,
+    1_168_621_615_668_818_313,
     3_104_991_369_998_504_592,
 ];
 

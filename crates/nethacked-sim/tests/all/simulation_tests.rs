@@ -4178,7 +4178,7 @@ fn test_quest_nemesis_kill_completes_tourist() {
     quest_nemesis_kill_completes_for(
         "Tourist",
         "Master of Thieves",
-        "You turn in the direction of the Master of Thieves.  As his earthly body begins",
+        "The Master of Thieves' body buckles.  As he gasps for breath, he manages to",
     );
 }
 

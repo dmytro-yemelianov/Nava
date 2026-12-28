@@ -36,11 +36,10 @@ impl SimulationWorld {
             go("", '^', "First page"),
             go("", '|', "Last page"),
             String::new(),
-            // the typo is C's
             go(
                 &say("Search"),
                 ':',
-                "Exter a target string and invert all matching entries",
+                "Enter a target string and invert all matching entries",
             ),
             String::new(),
         ];

@@ -380,6 +380,9 @@ nhl_gamestate = { rust = "nhl_gamestate", seen = "crates/nethacked-sim/src/tutor
 free_tutorial = { rust = "game_comes_back", seen = "crates/nethacked-sim/src/tutorial/aside.rs game_comes_back" }
 # From the `map:` lines of report F3
 tty_askname = { rust = "nethacked_sim::askname::askname_line", seen = "crates/nethacked-sim/src/askname.rs askname_line" }
+# From the `map:` lines of report G1G2
+ini_inv_mkobj_filter = { rust = "SimulationWorld::ini_inv_mkobj_filter", seen = "crates/nethacked-sim/src/u_init.rs ini_inv_mkobj_filter" }
+rcfile_only_this_option = { rust = "SimulationWorld::decor_settled", seen = "crates/nethacked-sim/src/tutorial.rs decor_settled" }
 
 [call]
 # M4 object state (X1)
