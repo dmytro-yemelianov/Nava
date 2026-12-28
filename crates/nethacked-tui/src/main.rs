@@ -27,6 +27,8 @@ mod args;
 mod bones_files;
 mod chargen;
 mod cursor;
+#[cfg(test)]
+mod end_flow_tests;
 mod endgame;
 #[cfg(test)]
 mod flow_tests;
@@ -37,6 +39,8 @@ mod keep;
 mod keys;
 #[cfg(test)]
 mod level_tests;
+#[cfg(test)]
+mod map_tests;
 mod modals;
 #[cfg(test)]
 mod page_tests;
@@ -296,6 +300,7 @@ fn main() -> io::Result<()> {
             Ok(Start::Refused(message)) => Some(message),
             Ok(Start::Play(session, legend, greeting)) => {
                 let mut session = *session;
+                session.set_less_motion(tui_args.no_motion);
                 execute!(stdout, Clear(ClearType::All))?;
                 endgame::set_context(&mut session, &saves::data_dir());
                 keeper.attach(&mut session);

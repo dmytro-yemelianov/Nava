@@ -1,6 +1,14 @@
 // M5c W1: a shop, a temple and a vault at a phone's width, by finger: every
 // answer is a touch on a button of the bar or on the screen. The rooms are
 // staged in dev mode (?dev=1); only a search and a wait come from a keyboard.
+// C welcome and ask_do_tutorial: the legend's window and the welcome's --More--, then the question.
+export async function pastStart({ key, t, must }) {
+  const asked = /Do you want a tutorial\?|Бажаєте пройти навчання\?/;
+  for (let i = 0; i < 6 && !asked.test(await t()); i++) await key(' ');
+  await must('the tutorial question', asked);
+  await key('n');
+}
+
 export async function shopScenes({ key, js, must, t, sleep, send }) {
   const check = (what, ok, seen = '') => { console.log(ok ? 'ok  ' : 'FAIL', what, ok ? '' : seen); if (!ok) process.exitCode = 1; };
   const touch = async (at) => {
@@ -34,6 +42,7 @@ export async function shopScenes({ key, js, must, t, sleep, send }) {
   for (let i = 0; i < 40 && !/Valkyrie/.test(await t().catch(() => '')); i++) await sleep(250);
   await key('a');
   await must('a new game', /Dlvl:1/);
+  await pastStart({ key, t, must });
   await send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 1, mobile: true });
   await send('Emulation.setTouchEmulationEnabled', { enabled: true });
   const gold = [{ name: 'gold piece', qty: 2000 }];
@@ -145,6 +154,7 @@ export async function shopScenes({ key, js, must, t, sleep, send }) {
   for (let i = 0; i < 40 && !(await js(`document.getElementById('term')?.textContent.length > 0`).catch(() => false)); i++) await sleep(250);
   await key('a');
   await sleep(500);
+  await pastStart({ key, t, must });
   await answerBoth('uk');
 
   await send('Emulation.clearDeviceMetricsOverride');

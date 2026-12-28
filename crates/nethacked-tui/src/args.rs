@@ -16,6 +16,8 @@ pub struct TuiArgs {
     pub name: String,
     /// `-X`: the explore mode, as C's; the start's `!` turns it too.
     pub explore: bool,
+    /// `--no-motion`: the effects a step draws for a moment are not shown.
+    pub no_motion: bool,
 }
 
 /// The login name, which C takes for hers when `-u` gives none.
@@ -56,16 +58,39 @@ fn time_seed() -> u64 {
         .unwrap_or(42)
 }
 
+/// The arguments that only turn something on.
+#[derive(Default)]
+struct Switches {
+    dev: bool,
+    explore: bool,
+    no_motion: bool,
+}
+
+impl Switches {
+    /// Turns on what `flag` names; false for another argument.
+    fn take(&mut self, flag: &str) -> bool {
+        match flag {
+            "--dev" => self.dev = true,
+            "-X" => self.explore = true,
+            // no brief effect is drawn over the map
+            "--no-motion" => self.no_motion = true,
+            _ => return false,
+        }
+        true
+    }
+}
+
 pub fn parse_args(args: &[String]) -> Result<TuiArgs, String> {
     let mut locale = Locale::En;
     let mut seed = None;
     let mut pack_path = None;
-    let mut dev = nethacked_agent::stage::dev_from_env();
+    let mut switches = Switches {
+        dev: nethacked_agent::stage::dev_from_env(),
+        ..Default::default()
+    };
     let mut stage = None;
     let mut pet = None;
     let mut name = None;
-    let mut explore = false;
-
     let mut i = 1;
     while i < args.len() {
         match args[i].as_str() {
@@ -93,8 +118,7 @@ pub fn parse_args(args: &[String]) -> Result<TuiArgs, String> {
                 name = Some(value(args, i, "-u requires a name")?.clone());
                 i += 1;
             }
-            "--dev" => dev = true,
-            "-X" => explore = true,
+            flag if switches.take(flag) => {}
             "--stage" => {
                 stage = Some(value(args, i, "--stage requires a JSON argument")?.clone());
                 i += 1;
@@ -108,11 +132,12 @@ pub fn parse_args(args: &[String]) -> Result<TuiArgs, String> {
         locale,
         seed: seed.unwrap_or_else(time_seed),
         pack_path,
-        dev,
+        dev: switches.dev,
         stage,
         pet,
         name: name.unwrap_or_else(login_name),
-        explore,
+        explore: switches.explore,
+        no_motion: switches.no_motion,
     })
 }
 

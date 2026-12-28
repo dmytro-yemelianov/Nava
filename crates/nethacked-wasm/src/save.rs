@@ -75,12 +75,6 @@ impl WasmGameSession {
         self.session.more_label()
     }
 
-    /// Where the cursor of a position prompt starts, as `{x, y}` JSON.
-    #[wasm_bindgen(js_name = cursorStartJson)]
-    pub fn cursor_start_json(&self, prompt_id: &str) -> String {
-        serde_json::to_string(&self.session.cursor_start(prompt_id)).unwrap_or_default()
-    }
-
     /// `{"window": [..], "line": ".."}` at the first cursor of a game (C's tip), else `null`.
     #[wasm_bindgen(js_name = cursorTipJson)]
     pub fn cursor_tip_json(&mut self, prompt_id: &str, text: &str) -> String {
