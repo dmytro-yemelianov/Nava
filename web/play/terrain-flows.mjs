@@ -134,6 +134,16 @@ export function runTerrainFlows(t, lang) {
     hero(at('box', 0, { unlocked: true }));
     assert.ok(JSON.parse(state.session.actionsJson()).includes('tip'), 'the bar offers it');
     keys(meta('T'));
+    // she carries no container: the question names the only place, and no menu asks for one
+    asked(/There is an? .*box here, tip it onto the \w+\?/, 'YesNo', 'ynq');
+    keys('y');
+    if (lang === 'en') assert.match(seen(), /box is empty\./);
+    over();
+  });
+
+  test(tag('M-T asks where to tip the box when she has a sack (C pickup.c tipcontainer_gettarget)'), () => {
+    hero({ items: [{ name: 'sack' }], ...at('box', 0, { unlocked: true }) });
+    keys(meta('T'));
     asked(/There is an? .*box here, tip it\?/, 'YesNo', 'ynq');
     keys('y');
     assert.equal(id(), 'select_menu:tip_into');

@@ -111,7 +111,7 @@ class RealTree(unittest.TestCase):
 
     def test_counterparts_match_the_index_join(self):
         """Every file the index's own join finds for a function holds a citation engine_map lists."""
-        c = em.CTree(em.REPO, em.REPO / "NetHack-5.0.0", em.REPO / "data/nethack-5.0/logic-index.json")
+        c = em.CTree(em.REPO, em.REPO / "NetHack-5.0.1", em.REPO / "data/nethack-5.0/logic-index.json")
         for name in ("dowear", "canwearobj"):
             rec = c.resolve(name)[0]
             engine = em.Engine(em.REPO)
@@ -140,10 +140,10 @@ def make_tree(root, lib):
     """A tree of its own: C functions `lonely` and `cited` (which calls it), a Rust lib, a plan."""
     r = Path(root)
     (r / "data/nethack-5.0").mkdir(parents=True)
-    (r / "NetHack-5.0.0/src").mkdir(parents=True)
+    (r / "NetHack-5.0.1/src").mkdir(parents=True)
     (r / "crates/x/src").mkdir(parents=True)
     (r / "docs").mkdir()
-    (r / "NetHack-5.0.0/src/t.c").write_text(
+    (r / "NetHack-5.0.1/src/t.c").write_text(
         "void\nlonely(void)\n{\n    if (Blind)\n        You(\"see nothing.\");\n}\n\n"
         "void\ncited(void)\n{\n    lonely();\n}\n\n"
         "void\nunindexed(void)\n{\n    lonely();\n    lonely();\n}\n")
@@ -176,7 +176,7 @@ class Fixture(unittest.TestCase):
         self.root = self.tmp.name
         make_tree(self.root, LIB)
         # the fixture's C tree wins over an exported NETHACK_SRC
-        patch = mock.patch.dict(os.environ, {"NETHACK_SRC": str(Path(self.root) / "NetHack-5.0.0")})
+        patch = mock.patch.dict(os.environ, {"NETHACK_SRC": str(Path(self.root) / "NetHack-5.0.1")})
         patch.start()
         self.addCleanup(patch.stop)
 
@@ -220,7 +220,7 @@ class Fixture(unittest.TestCase):
             with mock.patch.dict(os.environ, env):
                 if not env:
                     os.environ.pop("NETHACK_SRC", None)
-                text = run("--root", self.root, "--src", str(Path(self.root) / "NetHack-5.0.0"),
+                text = run("--root", self.root, "--src", str(Path(self.root) / "NetHack-5.0.1"),
                            "--card", "Z3", "--plan", "docs/plan.md")
                 self.assertEqual(re.findall(r"^## (\S+)$", text, re.M), ["t.c:lonely", "t.c:unindexed"])
 
@@ -241,9 +241,9 @@ class Callees(unittest.TestCase):
         self.root = self.tmp.name
         make_tree(self.root, LIB)
         r = Path(self.root)
-        (r / "NetHack-5.0.0/include").mkdir()
-        (r / "NetHack-5.0.0/include/z.h").write_text("#define FN_MACRO(x) ((x) + 1)\n#define PLAIN 3\n")
-        (r / "NetHack-5.0.0/src/u.c").write_text(
+        (r / "NetHack-5.0.1/include").mkdir()
+        (r / "NetHack-5.0.1/include/z.h").write_text("#define FN_MACRO(x) ((x) + 1)\n#define PLAIN 3\n")
+        (r / "NetHack-5.0.1/src/u.c").write_text(
             c_fn("bodyonly", "lonely()", "named_fn()", "FN_MACRO(1)", 'Sprintf(buf, "x")', "rn2(3)", "strcmp(a, b)",
                  "if (Underwater) lonely()")
             + c_fn("named_fn") + c_fn("many", *[f"f{i:02d}()" for i in range(45)])
@@ -253,7 +253,7 @@ class Callees(unittest.TestCase):
             fh.write("pub fn named_fn() {}\npub fn fn_macro() {}\npub enum Where {\n    Underwater,\n}\n"
                      "pub fn f01() {}\n")
         subprocess.run(["git", "add", "-A"], cwd=r, check=True)
-        patch = mock.patch.dict(os.environ, {"NETHACK_SRC": str(r / "NetHack-5.0.0")})
+        patch = mock.patch.dict(os.environ, {"NETHACK_SRC": str(r / "NetHack-5.0.1")})
         patch.start()
         self.addCleanup(patch.stop)
 
@@ -295,7 +295,7 @@ class Callees(unittest.TestCase):
 
     def test_places_are_ordered_same_name_first_sim_then_others_tests_last(self):
         r = Path(self.root)
-        (r / "NetHack-5.0.0/src/u.c").write_text((r / "NetHack-5.0.0/src/u.c").read_text()
+        (r / "NetHack-5.0.1/src/u.c").write_text((r / "NetHack-5.0.1/src/u.c").read_text()
                                                  + c_fn("ordered_fn") + c_fn("orderer", "ordered_fn()"))
         for rel, text in (("crates/x/src/a.rs", "// C: u.c ordered_fn\nfn zz_other() {}\n"),
                           ("crates/nethacked-sim/src/b.rs", "// C: u.c ordered_fn\nfn sim_user() {}\n"),
