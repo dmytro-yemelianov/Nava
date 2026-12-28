@@ -1,9 +1,12 @@
 //! Save files: `<data dir>/save/<name>.ned`, the bytes the engine's `Save`
 //! command hands back. The terminal only moves bytes; the engine reads them.
 
-use std::io;
+use std::io::{self, Stdout};
 use std::path::{Path, PathBuf};
 
+use nethacked_agent::{Answer, Prompt, PromptKind};
+
+use crate::app::{ask_key, draw, read_key, show_messages, App};
 use crate::bones_files;
 
 /// `$XDG_DATA_HOME/nethacked`, else `~/.local/share/nethacked`.
@@ -18,6 +21,40 @@ fn data_dir_from(xdg: Option<std::ffi::OsString>, home: Option<std::ffi::OsStrin
             .join(".local/share")
             .join("nethacked"),
     }
+}
+
+/// The greeting, then the lines of the clock; between them C's question about the file of
+/// a restored explore or debug game, which goes unless the answer is yes.
+// C: unixmain.c main
+pub(crate) fn greet(
+    stdout: &mut Stdout,
+    app: &mut App,
+    mut greeting: Vec<String>,
+    clock: Vec<String>,
+) -> io::Result<()> {
+    let kept = app.session.keep_save_question();
+    let Some(text) = kept.filter(|_| app.save_file.exists()) else {
+        greeting.extend(clock);
+        return show_messages(stdout, app, &greeting);
+    };
+    show_messages(stdout, app, &greeting)?;
+    if !app.message.is_empty() {
+        let waiting = format!("{} {}", app.message, app.session.more_label());
+        draw(stdout, app, &waiting)?;
+        read_key(stdout)?;
+        app.message.clear();
+    }
+    let prompt = Prompt {
+        id: "keep_save".into(),
+        text,
+        kind: PromptKind::YesNo {
+            choices: "yn".into(),
+        },
+    };
+    if ask_key(stdout, app, &prompt)? != Answer::YesNo('y') {
+        std::fs::remove_file(&app.save_file)?;
+    }
+    show_messages(stdout, app, &clock)
 }
 
 /// A hero's name as a file name: letters, digits and `-`, else `_`.

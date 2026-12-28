@@ -90,12 +90,30 @@ pub(crate) fn set_context(session: &mut AgentSession, dir: &Path) {
 
 /// Add this game's line to the record file (C `topten`'s rewrite).
 fn update_record(dir: &Path, line: &str) -> io::Result<()> {
+    std::fs::create_dir_all(dir)?;
+    // held until this returns
+    let _lock = lock_record(dir)?;
     let mut list = read_record(dir);
     if let Some(entry) = parse_record(line).pop() {
         insert_entry(&mut list, entry);
     }
-    std::fs::create_dir_all(dir)?;
-    std::fs::write(record_path(dir), record_text(&list))
+    crate::saves::write_save(&record_path(dir), record_text(&list).as_bytes())
+}
+
+/// Waits for the record's lock: one game reads and rewrites it at a time. The system drops
+/// the lock of a process that died. Without `flock` the file is only opened.
+// C: files.c lock_file
+fn lock_record(dir: &Path) -> io::Result<std::fs::File> {
+    let lock = std::fs::File::create(dir.join("record_lock"))?;
+    #[cfg(unix)]
+    {
+        use std::os::fd::AsRawFd;
+        // SAFETY: the descriptor is that of `lock`, which is open
+        if unsafe { libc::flock(lock.as_raw_fd(), libc::LOCK_EX) } != 0 {
+            return Err(io::Error::last_os_error());
+        }
+    }
+    Ok(lock)
 }
 
 fn write_dumplog(dir: &Path, name: &str, turn: u64, text: &str) -> io::Result<()> {
@@ -170,6 +188,14 @@ pub(crate) fn end_questions(
     Ok(())
 }
 
+/// What C reads at a question once the terminal is gone.
+pub(crate) fn refusal(kind: &PromptKind) -> Answer {
+    match kind {
+        PromptKind::YesNo { .. } => Answer::YesNo('n'),
+        _ => Answer::Cancel,
+    }
+}
+
 /// C `done()` after a hangup (`done_hup`): nothing is drawn or asked. The
 /// disclosure questions are skipped (`done_stopprint`), the record line and
 /// the dumplog are kept. Leaves the session done.
@@ -178,10 +204,7 @@ pub(crate) fn end_without_input(app: &mut App, dir: &Path) {
     let mut answers = Vec::new();
     loop {
         match app.session.command(Command::Disclose, &answers) {
-            Reply::Ask(prompt) => answers.push(match prompt.kind {
-                PromptKind::YesNo { .. } => Answer::YesNo('n'),
-                _ => Answer::Cancel,
-            }),
+            Reply::Ask(prompt) => answers.push(refusal(&prompt.kind)),
             Reply::Ended(summary) => {
                 keep_results(app, dir, &summary);
                 break;
@@ -211,6 +234,28 @@ mod tests {
             farewell: None,
             keeper: Default::default(),
         }
+    }
+
+    // GR39-19: two games that end at once both stay in the record
+    #[test]
+    fn two_ends_at_once_lose_no_line() {
+        let dir = std::env::temp_dir().join(format!("nh-tui-lock-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        // a record holds few lines of one hero, so each end is another's
+        let add = |who: char| {
+            for i in 0..40 {
+                let numbers = "3.7.0 100 0 1 1 0 10 1 20261228 20261228";
+                let uid = u32::from(who) * 100 + i;
+                let line = format!("{numbers} {uid} Val Hum Fem Law {who}{i},quit");
+                update_record(&dir, &line).unwrap();
+            }
+        };
+        std::thread::scope(|s| {
+            s.spawn(|| add('a'));
+            s.spawn(|| add('b'));
+        });
+        assert_eq!(read_record(&dir).len(), 80);
+        let _ = std::fs::remove_dir_all(&dir);
     }
 
     #[test]

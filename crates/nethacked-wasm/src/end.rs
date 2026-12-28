@@ -27,8 +27,21 @@ impl WasmGameSession {
         self.session.give_bones(bonesid, file);
     }
 
+    /// The ruleset's part of the key of the page's bones.
+    #[wasm_bindgen(getter, js_name = bonesRuleset)]
+    pub fn bones_ruleset(&self) -> String {
+        self.session.bones_ruleset()
+    }
+
+    /// Brings one level's bones to what the page stores now; no `file` when it stores
+    /// none.
+    #[wasm_bindgen(js_name = syncBones)]
+    pub fn sync_bones(&mut self, bonesid: &str, file: Option<String>) {
+        self.session.sync_bones(bonesid, file.as_deref());
+    }
+
     /// The bones to store and to delete since the last call, as a JSON array of
-    /// `{ bonesid, file }`; no `file` is a deletion.
+    /// `{ bonesid, file, header }`; no `file` is a deletion.
     #[wasm_bindgen(js_name = bonesChangesJson)]
     pub fn bones_changes_json(&mut self) -> String {
         let changes = self.session.bones_changes();

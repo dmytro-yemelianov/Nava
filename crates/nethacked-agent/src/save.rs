@@ -6,7 +6,7 @@
 use std::sync::Arc;
 
 use nethacked_data::ruleset::{Ruleset, RulesetRef};
-use nethacked_i18n::Messages;
+use nethacked_i18n::{DebugLine, Messages};
 use nethacked_sim::options::PlayMode;
 use nethacked_sim::{GameEvent, LoadError, SimulationWorld};
 use nethacked_types::{Locale, Tile, COLNO, ROWNO};
@@ -106,7 +106,8 @@ impl AgentSession {
         let mut greeting = session.greeted(false);
         // C restore.c:948-949: welcome(FALSE), then check_special_room(FALSE)
         let here = session.world().hero_coord();
-        let events = session.world_mut().check_special_room(false, here, here);
+        let mut events = session.world_mut().check_special_room(false, here, here);
+        session.world().wd_message(&mut events);
         greeting.extend(events.into_iter().filter_map(|e| match e {
             GameEvent::LogMessage { text } => Some(text),
             _ => None,
@@ -119,6 +120,14 @@ impl AgentSession {
     // C: restore.c restgamestate
     pub fn restored_under(&mut self, mode: PlayMode) {
         self.world_mut().restored_under(mode);
+    }
+
+    /// The question about the file of a restored game, which the host deletes unless the
+    /// answer is yes; `None` for a normal game, whose file goes at once.
+    // C: restore.c dorecover; unixmain.c main
+    pub fn keep_save_question(&self) -> Option<String> {
+        let w = self.world();
+        (w.wizard() || w.discover()).then(|| DebugLine::KeepSaveFile.text(w.locale).into())
     }
 
     /// What C shows once the save is written (C `dosave`): "Saving..." on

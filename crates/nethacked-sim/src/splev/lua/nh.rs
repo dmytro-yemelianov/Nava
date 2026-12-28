@@ -14,6 +14,7 @@ use super::args::nhl_error;
 use super::coord::nhl_abs_coord;
 use super::des::{register_global, HostFns};
 use super::{nh_level, nh_timer, State};
+use crate::options::option_of;
 use crate::whatdoes::cmd_from_ecname;
 use crate::wish::names::name_to_mon;
 use crate::world::{say, SimulationWorld};
@@ -135,6 +136,20 @@ fn nhl_get_cmd_key(lua: &mut State, _: &mut SimulationWorld, args: Vec<Value>) -
     }
 }
 
+/// Sets `option` for this game only, where that changes its value.
+// C: nhlua.c nhl_parse_config
+fn script_sets(world: &mut SimulationWorld, option: &str) {
+    let Some(name) = option_of(option) else {
+        return;
+    };
+    let before = world.option_value(name);
+    world.change_option(option, false);
+    if world.option_value(name) != before {
+        let kept_out = &mut world.progress.tutorial.script_options;
+        kept_out.insert(name.into());
+    }
+}
+
 /// `nh.parse_config("OPTIONS=mention_walls")`: a line of C's configuration file. A script
 /// sets options alone, and without a word.
 // C: nhlua.c nhl_parse_config; cfgfiles.c parse_config_line
@@ -142,7 +157,7 @@ fn nhl_parse_config(lua: &mut State, world: &mut SimulationWorld, args: Vec<Valu
     let line = only_str(lua, &args)?;
     if let Some(options) = line.strip_prefix("OPTIONS=") {
         for option in options.rsplit(',') {
-            world.change_option(option, false);
+            script_sets(world, option);
         }
     }
     Ok(Vec::new())

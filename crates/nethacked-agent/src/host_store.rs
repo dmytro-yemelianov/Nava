@@ -9,11 +9,13 @@ use nethacked_types::Locale;
 use crate::session::AgentSession;
 use crate::topten::{parse_record, prscore, record_text};
 
-/// A bones file the host is to keep, or with no file to delete.
+/// A bones file the host is to keep, or with no file to delete. `header` is the first
+/// line of the file made, or of the one taken: the host deletes no other.
 #[derive(Debug, Clone, PartialEq, Eq, serde::Serialize)]
 pub struct BonesChange {
     pub bonesid: String,
     pub file: Option<String>,
+    pub header: String,
 }
 
 /// The host's files as an API gives them to a game and gets them back: the bones by
@@ -37,17 +39,57 @@ impl AgentSession {
         self.world_mut().give_bones(bonesid, file);
     }
 
+    /// The ruleset's name in the host's key or folder for its bones: two rulesets share
+    /// no bones. It has no `.` and no path, and no version: C's check of an older build's
+    /// file is the header's.
+    pub fn bones_ruleset(&self) -> String {
+        let ruleset = &self.world().ruleset_ref;
+        let plain = |c: char| match c.is_ascii_alphanumeric() || c == '-' {
+            true => c,
+            false => '_',
+        };
+        let name = format!("{}-{}", ruleset.id, ruleset.hash);
+        name.chars().map(plain).collect()
+    }
+
+    /// The `bonesid`s of the files the game was given or gave.
+    pub fn held_bones(&self) -> Vec<String> {
+        self.bones_held.keys().cloned().collect()
+    }
+
+    /// Whether the game has the file of `bonesid` whose first line is `first`: then the
+    /// host need not read the rest.
+    pub fn holds_bones(&self, bonesid: &str, first: &str) -> bool {
+        self.bones_held.get(bonesid).is_some_and(|h| h == first)
+    }
+
+    /// Brings one level's bones of a running game to what the host has now, as C opens the
+    /// file when the level is made: with no `file` another game took them, and a file
+    /// with another first line is given.
+    // C: bones.c getbones
+    pub fn sync_bones(&mut self, bonesid: &str, file: Option<&str>) {
+        match file {
+            Some(file) if self.holds_bones(bonesid, &header(file)) => {}
+            Some(file) => self.give_bones(bonesid, file),
+            None => {
+                self.world_mut().take_bones(bonesid, &mut Vec::new());
+                self.bones_held.remove(bonesid);
+            }
+        }
+    }
+
     /// The files to keep and to delete since the last call, by the games' events
     /// `BonesMade` and `BonesTaken`: read from the store, so none is missed in a command
     /// of many steps.
     pub fn bones_changes(&mut self) -> Vec<BonesChange> {
         let now: BTreeMap<&str, &str> = self.world().bones_files().collect();
-        let gone = self.bones_held.keys();
-        let gone = gone.filter(|id| !now.contains_key(id.as_str()));
+        let gone = self.bones_held.iter();
+        let gone = gone.filter(|(id, _)| !now.contains_key(id.as_str()));
         let mut changes: Vec<BonesChange> = gone
-            .map(|id| BonesChange {
+            .map(|(id, header)| BonesChange {
                 bonesid: id.clone(),
                 file: None,
+                header: header.clone(),
             })
             .collect();
         for (id, file) in &now {
@@ -55,6 +97,7 @@ impl AgentSession {
                 changes.push(BonesChange {
                     bonesid: (*id).into(),
                     file: Some((*file).into()),
+                    header: header(file),
                 });
             }
         }
@@ -139,6 +182,7 @@ mod tests {
         let taken = BonesChange {
             bonesid: "D0.3".into(),
             file: None,
+            header: "head".into(),
         };
         assert_eq!(s.bones_changes(), [taken]);
         assert_eq!(s.bones_changes(), []);

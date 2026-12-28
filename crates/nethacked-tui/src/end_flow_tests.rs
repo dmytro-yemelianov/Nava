@@ -161,3 +161,30 @@ fn escape_stops_the_rest_of_the_end() {
         }
     }
 }
+
+// GR39-16: the bones of a step the hang-up broke off are deleted before the save
+#[test]
+fn a_hang_up_deletes_the_bones_the_game_took() {
+    let dir = std::env::temp_dir().join(format!("nh-tui-end-{}-hup-bones", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    let mut session = AgentSession::new(3).unwrap();
+    let folder = dir.join("bones").join(session.bones_ruleset());
+    std::fs::create_dir_all(&folder).unwrap();
+    std::fs::write(folder.join("D0.3"), "head\nbody").unwrap();
+    std::fs::write(dir.join("options"), "").unwrap();
+    let mut keeper = crate::keep::Keeper::load(&dir);
+    keeper.attach(&mut session);
+    session.world_mut().take_bones("D0.3", &mut Vec::new());
+    let mut app = App {
+        session,
+        seed: 3,
+        message: String::new(),
+        save_file: dir.join("save/hero.ned"),
+        done: false,
+        farewell: None,
+        keeper,
+    };
+    crate::app::end_after_hangup(&mut app, &dir).unwrap();
+    assert!(app.save_file.exists() && !folder.join("D0.3").exists());
+    let _ = std::fs::remove_dir_all(&dir);
+}

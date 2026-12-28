@@ -41,7 +41,7 @@ export function runOptionFlows(t, lang) {
   });
 
   test(tag('the next game takes the kept options, the drawn ones too'), () => {
-    hero().keepOptions(localStorage.getItem('nethacked.options') ?? '');
+    hero().keepOptions(localStorage.getItem('nethacked.options') ?? '', false);
     keys('O');
     pick('time');
     keys('<Escape>');

@@ -14,7 +14,7 @@ use crate::world::{say, SimulationWorld};
 impl SimulationWorld {
     /// Whether "Die?" waits for its answer: until then the game is over for whatever killed
     /// her, so that the rest of its work does not run on a dead hero.
-    pub(crate) fn asks_die(&self) -> bool {
+    pub fn asks_die(&self) -> bool {
         matches!(
             &self.pending,
             Some(PendingQuestion::Ask(AskQuestion {

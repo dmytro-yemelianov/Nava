@@ -131,6 +131,7 @@ impl SimulationWorld {
         self.progress.history.started_female = config.gender == nethacked_data::Gender::Female;
         self.first_fruit(start.fruit.as_deref().unwrap_or(&config.fruit));
         self.progress.tutorial.asks = start.asks_tutorial;
+        self.progress.tutorial.skip_key = start.tutorial_key;
         self.newgame(player_id, config);
         self
     }

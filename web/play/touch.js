@@ -96,7 +96,7 @@ export const panelDraw = () => panelSync(...panel);
 export function touchSync() {
   const at = splashOpen() ? null : fpShows(), hall = at === 'hall' ? hallBarData() : null;
   const choice = !splashOpen() && !hall && state.mode === 'pick' ? choiceBarData() : null;
-  const spec = splashOpen() || !(state.session || hall || choice) ? null : barFor(state, STR.bar, { hall, choice, fp: at === 'game', help: helpOpen() });
+  const spec = splashOpen() || !(state.session || hall || choice || state.mode === 'scores') ? null : barFor(state, STR.bar, { hall, choice, fp: at === 'game', help: helpOpen() });
   // the start screen's button of the hero's name
   if (spec && (hall || (choice && spec.kind === 'choice'))) (hall ? spec.pad : spec.keys).push({ key: '&', label: nameLabel() });
   root.hidden = !spec;

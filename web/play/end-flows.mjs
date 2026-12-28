@@ -7,6 +7,7 @@ import test from 'node:test';
 const WORDS = {
   en: {
     improvise: 'Improvise?', tune: 'What tune', attach: 'Attach', climb: 'Still climb?',
+    recordFail: 'Cannot write record file: forbidden',
     reward: 'You went to your reward with',
     asks: ['Do you want your possessions identified?', 'Do you want to see your attributes?',
       'Do you want to see your conduct?', 'Do you want to see the dungeon overview?'],
@@ -14,6 +15,7 @@ const WORDS = {
   uk: {
     improvise: 'Імпровізувати?', tune: 'Яку мелодію', attach: 'Приєднати', climb: 'Все одно піднятися?',
     reward: 'Ви отримали свою нагороду з',
+    recordFail: 'Не вдалося записати файл рекордів: forbidden',
     asks: ['Бажаєте розпізнати свої речі?', 'Бажаєте переглянути свої характеристики?',
       'Бажаєте переглянути свої обітниці?', 'Бажаєте переглянути огляд підземелля?'],
   },
@@ -110,6 +112,26 @@ export function runEndFlows(t, lang) {
       assert.ok(state.over.dumplog.includes(words.reward), state.over.dumplog);
       const record = [...stored.values()].join('\n');
       assert.match(record, /,ascended/);
+    } finally {
+      globalThis.localStorage = before;
+    }
+  });
+
+  // GR39-20. C: topten.c topten ("Cannot write record file")
+  test(tag('an end whose record cannot be stored says why'), () => {
+    const before = globalThis.localStorage;
+    globalThis.localStorage = { getItem: () => null, setItem: () => { throw new Error('forbidden'); } };
+    try {
+      hero({ items: [{ name: 'gold piece', qty: 500 }] });
+      state.messages = [];
+      keys('#quit', '<Enter>', 'y');
+      for (let i = 0; i < 100 && state.mode !== 'ended'; i++) {
+        if (state.messages.length) keys(' ');
+        else if (state.mode === 'prompt' && state.pending.kind === 'YesNo') keys('n');
+        else keys('<Escape>');
+      }
+      assert.equal(state.mode, 'ended', `the game ended, saw: ${seen()}`);
+      assert.ok(seen().includes(words.recordFail), seen());
     } finally {
       globalThis.localStorage = before;
     }

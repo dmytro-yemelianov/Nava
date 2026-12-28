@@ -63,6 +63,9 @@ pub struct NewGameOptions {
     /// No option of C's: the host can answer "Do you want a tutorial?", which a new game asks
     /// where C does. A bot and an API leave it off and are never asked.
     pub asks_tutorial: bool,
+    /// The key by which the host's own screen turns that question off, which its note then
+    /// names; `None` leaves C's note about the configuration file.
+    pub tutorial_key: Option<char>,
 }
 
 /// Where a value goes.
@@ -140,6 +143,10 @@ impl SimulationWorld {
         let mut out = SetOutcome::new(true, self.locale);
         let before = self.pack_options();
         let mut fruit = None;
+        // hers again, not a script's
+        for name in text.split(',').filter_map(option_of) {
+            self.progress.tutorial.script_options.remove(name);
+        }
         let mut store = Store {
             options: &mut self.options,
             roleplay: &mut self.progress.history.roleplay,

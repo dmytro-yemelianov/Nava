@@ -46,6 +46,7 @@ fn a_later_game_takes_the_bones_it_was_given() {
         let taken = BonesChange {
             bonesid: id.clone(),
             file: None,
+            header: file.lines().next().unwrap().into(),
         };
         if s.bones_changes() == [taken] {
             return;

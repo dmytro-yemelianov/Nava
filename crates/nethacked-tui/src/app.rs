@@ -51,7 +51,8 @@ impl App {
 
     fn is_dead(&self) -> bool {
         let w = self.session.world();
-        w.arena.actors.get(w.player_id).is_none_or(|p| p.is_dead)
+        // while "Die?" waits she may still live (C end.c done)
+        !w.asks_die() && w.arena.actors.get(w.player_id).is_none_or(|p| p.is_dead)
     }
 }
 
@@ -195,6 +196,7 @@ fn run_command(stdout: &mut Stdout, app: &mut App, cmd: Command) -> io::Result<(
     }
     let mut answers = Vec::new();
     loop {
+        app.keeper.sync_bones(&mut app.session);
         match app.session.command(cmd.clone(), &answers) {
             Reply::Ask(prompt) => answers.push(ask_answer(stdout, app, &prompt)?),
             Reply::Done {
@@ -270,11 +272,15 @@ pub(crate) fn end_after_hangup(app: &mut App, data_dir: &std::path::Path) -> Res
     if app.done {
         return Ok(());
     }
+    // C: end.c done: after a hangup "Die?" is answered no, and the game is saved
+    answer_no(app);
     let over = app.is_dead() || app.session.world().game_end().is_some();
     if over {
         crate::endgame::end_without_input(app, data_dir);
         return Ok(());
     }
+    // the bones of a step the hang-up broke off
+    app.keep();
     write_game(&app.save_file, &app.session.save_bytes()).map_err(|e| {
         format!(
             "nethacked: the terminal is gone and the game was not saved ({}): {e}",
@@ -283,6 +289,16 @@ pub(crate) fn end_after_hangup(app: &mut App, data_dir: &std::path::Path) -> Res
     })?;
     app.done = true;
     Ok(())
+}
+
+/// Says no to a "Die?" that waits.
+fn answer_no(app: &mut App) {
+    while app.session.world().asks_die() {
+        let mut answers = Vec::new();
+        while let Reply::Ask(prompt) = app.session.command(Command::Answer, &answers) {
+            answers.push(crate::endgame::refusal(&prompt.kind));
+        }
+    }
 }
 
 /// Show a step's lines as top-line pages; a page that ends in `--More--` waits

@@ -38,6 +38,10 @@ pub enum DebugLine {
     NowExploring,
     /// C `cmd.c enter_explore_mode`; `true` with the debug mode.
     Continuing(bool),
+    /// C `unixmain.c wd_message`.
+    NonScoring,
+    /// C `unixmain.c main`, after a restore in the explore or debug mode.
+    KeepSaveFile,
 }
 
 impl DebugLine {
@@ -98,6 +102,14 @@ impl DebugLine {
             ),
             Self::Continuing(false) => ("Continuing with normal game.", "Звичайна гра триває."),
             Self::Continuing(true) => ("Continuing with debug mode.", "Режим налагодження триває."),
+            Self::NonScoring => (
+                "You are in non-scoring explore/discovery mode.",
+                "Ви в режимі дослідження, без рахунку.",
+            ),
+            Self::KeepSaveFile => (
+                "Do you want to keep the save file?",
+                "Залишити файл збереження?",
+            ),
         }
     }
 }

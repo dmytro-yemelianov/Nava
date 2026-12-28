@@ -145,6 +145,8 @@ impl WasmChoice {
         let (mut start, refused) = kept.new_game(locale);
         // the page answers C's "Do you want a tutorial?"; a bot's session is never asked
         start.asks_tutorial = true;
+        // the page has no configuration file: `^` on its start screen
+        start.tutorial_key = Some('^');
         if self.explore {
             start.options.playmode = PlayMode::Explore;
         }

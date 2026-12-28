@@ -28,6 +28,16 @@ impl Messages {
         "Put \"OPTIONS=!tutorial\" in your configuration file to skip this query.",
         "Додайте \"OPTIONS=!tutorial\" у файл налаштувань, щоб не бачити цього запитання."
     );
+    /// The note of a host whose own start screen turns the question off by `key`.
+    pub fn tutorial_skip_key(key: char, locale: Locale) -> String {
+        match locale {
+            Locale::En => format!("Press {key} on the start screen to skip this query."),
+            Locale::Uk => {
+                format!("Натисніть {key} на початковому екрані, щоб не бачити цього запитання.")
+            }
+        }
+    }
+
     line!(
         "C `ask_do_tutorial`'s second asking.",
         tutorial_choose,

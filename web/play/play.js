@@ -7,14 +7,14 @@ import { state } from './state.js';
 import { COLS, STR, ROLES, PETS } from './strings.js';
 import { moreKey, overKey, commandOf, itemList, showPages, openPages, nextPage, arrowKey, keyLabel, runCommand, askPending, promptKey, runNamed, spaceKey, extKey, startExt, prevMessage } from './prompt.js';
 import { draw } from './draw.js';
-import { keepOptions, storedOptions, toggleDrawn } from './options.js';
+import { keepOptions, storedOptions, toggleDrawn, toggleTutorial } from './options.js';
 import { pagesOf, queueWindows } from './windows.js';
 import { saves, readSave, forgetSave } from './saves.js';
 import { setEndContext, downloadDumplog, scoreLines } from './records.js';
 import { giveBones } from './bones.js';
 import { latinKey } from './layout.js';
 import { forgetSeed, startClock, packBytes } from './start.js';
-import { askFruit, toggleExplore, choiceBegun, choiceDrop, choiceKey, choicePet, choiceRole, choiceSession, lineTyping, savesOpen } from './choice.js';
+import { askFruit, toggleExplore, choiceBegun, choiceDrop, choiceKey, choicePet, choiceRole, choiceSession, exploreOn, lineTyping, savesOpen } from './choice.js';
 import { fpCommand, fpDying, fpHallKey, fpHallShown, fpHurry, fpKey, fpSmall, fpStart, fpToggle } from './fp.js';
 import { soundKey } from './sound.js';
 import { splashKey, splashStart } from './splash.js';
@@ -113,10 +113,12 @@ function continueGame(name) {
   try {
     const bytes = readSave(name);
     const r = wasm.restoreSave(bytes);
-    forgetSave(name);
     choiceDrop();
     state.session = r.take();
-    state.session.keepOptions(storedOptions());
+    state.session.keepOptions(storedOptions(), exploreOn());
+    // C: the file of an explore or debug game goes only if she does not keep it
+    const asks = state.session.keepSaveQuestion();
+    if (!asks) forgetSave(name);
     giveBones(state.session);
     keepOptions();
     if (params.get('dev') === '1') state.session.setDev(true);
@@ -124,13 +126,38 @@ function continueGame(name) {
     state.over = null;
     state.messages = [];
     state.prev = null;
-    greet([...JSON.parse(r.greetingJson()), ...startClock(state.session)]);
+    const greeting = JSON.parse(r.greetingJson());
     state.pickMessage = '';
     state.mode = 'play';
-    askPending();
+    if (asks) askKeepSave(name, greeting, asks);
+    else goOn(greeting);
   } catch (e) {
     state.pickMessage = String(e.message || e);
   }
+}
+
+// The restored game's clock starts, after its greeting and the question of the save file.
+function goOn(greeting) {
+  greet([...greeting, ...startClock(state.session)]);
+  askPending();
+}
+
+// C unixmain.c: `y_n` after the greeting, each of whose pages is read first.
+let keptName = null;
+function askKeepSave(name, greeting, question) {
+  keptName = name;
+  state.messages = packed(greeting).map((page) => `${page} ${state.session.moreLabel()}`);
+  state.message = `${question} [yn] (n)`;
+  state.mode = 'keep';
+}
+
+// Only `y` keeps the file; `n`, Escape, Space and Enter are the default, no.
+function keepSaveKey(key) {
+  if (!['y', 'n', 'Escape', ' ', 'Enter'].includes(key)) return;
+  if (key !== 'y') forgetSave(keptName);
+  state.message = '';
+  state.mode = 'play';
+  goOn([]);
 }
 
 // The list of scores over the start screen; a key turns its pages, then goes back.
@@ -150,6 +177,7 @@ function pickKey(key) {
   if (key === '&') return void choiceKey(key);
   if (key === '%') return askFruit();
   if (key === '!') return toggleExplore();
+  if (key === '^') return toggleTutorial();
   if (key === '#') return openScores();
   if (key === '=' || (key === 'p' && !choiceBegun())) {
     state.pet = (state.pet + 1) % PETS.length;
@@ -182,7 +210,8 @@ function modalKey(key) {
   if (state.messages.length) {
     // --More--: any key advances.
     moreKey();
-  } else if (state.mode === 'saved') {
+  } else if (state.mode === 'keep') keepSaveKey(key);
+  else if (state.mode === 'saved') {
     endGame();
     state.pickMessage = state.bye;
   } else if (state.mode === 'over') overKey(key);

@@ -173,10 +173,14 @@ impl AgentSession {
         if self.effects_drawn.swap(true, Ordering::Relaxed) || self.less_motion {
             return Vec::new();
         }
-        let mut effects = crate::effects::effects_of(&self.last_events, &self.world);
+        // what was drawn on a level she left is not drawn on the one she came to
+        let left = |e: &GameEvent| matches!(e, GameEvent::LevelChanged { .. });
+        let from = self.last_events.iter().rposition(left).map_or(0, |i| i + 1);
+        let shown = &self.last_events[from..];
+        let mut effects = crate::effects::effects_of(shown, &self.world);
         // C: display.c shieldeff draws nothing without `sparkle`
         if !self.draws("sparkle") {
-            effects = self.without_shields();
+            effects = self.without_shields(shown);
         }
         if crate::screen::on_rogue_level(&self.world) || !self.world.options.shows.color {
             effects.iter_mut().for_each(|e| e.uncolour());
@@ -194,15 +198,10 @@ impl AgentSession {
         self.less_motion
     }
 
-    fn without_shields(&self) -> Vec<crate::effects::ScreenEffect> {
+    fn without_shields(&self, shown: &[GameEvent]) -> Vec<crate::effects::ScreenEffect> {
         use nethacked_sim::events::BriefGlyph::Shield;
         let shield = |e: &&GameEvent| matches!(e, GameEvent::BriefDrawn { glyph: Shield, .. });
-        let kept: Vec<_> = self
-            .last_events
-            .iter()
-            .filter(|e| !shield(e))
-            .cloned()
-            .collect();
+        let kept: Vec<_> = shown.iter().filter(|e| !shield(e)).cloned().collect();
         crate::effects::effects_of(&kept, &self.world)
     }
 
@@ -396,7 +395,8 @@ pub(crate) fn observe_world(world: &SimulationWorld, last_events: &[GameEvent]) 
     let player_hp = player.map(|p| p.hp).unwrap_or(0);
     let player_max_hp = player.map(|p| p.max_hp).unwrap_or(0);
     let player_ac = player.map(|p| p.ac).unwrap_or(10);
-    let is_game_over = game_over(world);
+    // C: end.c done: she is not dead for good while "Die?" waits
+    let is_game_over = game_over(world) && !world.asks_die();
 
     let perception = world.compute_perception();
     let detected_monsters = &perception.1;
