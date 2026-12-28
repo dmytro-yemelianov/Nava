@@ -33,6 +33,13 @@ pub fn is_end_question(q: &str) -> bool {
         })
 }
 
+/// Whether `q` is the question to C's developers after a quit in debug mode, which the engine's
+/// `done2` leaves out.
+// C: end.c done2
+pub(super) fn is_dump_core(q: &str) -> bool {
+    q.trim_end() == "Dump core?"
+}
+
 /// What C wrote in a command that ended the game.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct EndLog {
@@ -66,8 +73,7 @@ pub fn end_log(events: &[TraceEvent]) -> EndLog {
             // C: end.c really_done; topten.c topten
             TraceEvent::Win(_) if log.stopped() => {}
             TraceEvent::Win(m) | TraceEvent::Menu(m) => lines.push(m.clone()),
-            // C: end.c done2's "Dump core?", which only its debug mode asks
-            TraceEvent::Ask(q) if q.trim_end() == "Dump core?" => {}
+            TraceEvent::Ask(q) if is_dump_core(q) => {}
             TraceEvent::Ask(q) if !log.asks.is_empty() || is_end_question(q) => {
                 log.asks.push(q.trim_end().to_string());
                 log.answers.push(None);

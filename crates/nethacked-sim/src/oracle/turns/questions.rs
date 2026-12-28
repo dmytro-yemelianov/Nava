@@ -2,6 +2,7 @@
 //! otherwise, is a difference; and where the log ends at a question, which tells nothing of the
 //! rest of the command, it is the only proof that the engine stopped there too.
 
+use crate::oracle::ending::is_dump_core;
 use crate::world::SimulationWorld;
 
 /// The difference of the questions of a command: C asked `asked`, and `actual` asked
@@ -16,9 +17,24 @@ pub(super) fn not_asked(
         return None;
     }
     answered.extend(actual.pending_question().map(|q| q.text));
+    missing(asked, &answered, one_dungeon(actual))
+}
+
+/// [`not_asked`] of the command that ended the game: C asked `asked` before the disclosure. What
+/// is pending is the disclosure's, and counts for nothing here.
+pub(super) fn before_the_end(
+    actual: &SimulationWorld,
+    asked: &[String],
+    answered: &[String],
+) -> Option<String> {
+    let asked: Vec<String> = asked.iter().filter(|q| !is_dump_core(q)).cloned().collect();
+    missing(&asked, answered, one_dungeon(actual))
+}
+
+/// Whether she has reached no more than one dungeon.
+fn one_dungeon(actual: &SimulationWorld) -> bool {
     let reached = actual.dungeon.dungeons.iter();
-    let one = reached.filter(|d| d.dunlev_ureached != 0).count() <= 1;
-    missing(asked, &answered, one)
+    reached.filter(|d| d.dunlev_ureached != 0).count() <= 1
 }
 
 /// The questions of C that a frontend asks before it gives the engine the action, by their whole
@@ -125,7 +141,9 @@ pub(super) fn stops_elsewhere(q: &str, pending: Option<&str>, asked: bool) -> Op
 
 #[cfg(test)]
 mod tests {
-    use super::{missing, stops_elsewhere};
+    use super::{before_the_end, missing, stops_elsewhere};
+    use crate::world::SimulationWorld;
+    use crate::{EndHow, Killer};
 
     fn texts(of: &[&str]) -> Vec<String> {
         of.iter().map(|q| q.to_string()).collect()
@@ -170,6 +188,20 @@ mod tests {
         assert!(differs(&["Die?", kinds], &["Die?"]));
         let (menu, spell) = ("What do you want to do?", "Choose which spell to cast");
         assert!(differs(&[menu, spell], &[menu]));
+    }
+
+    #[test]
+    fn the_command_that_ends_the_game_asks_what_c_asked_before_the_disclosure() {
+        let mut w = SimulationWorld::new_with_seed(1);
+        w.set_end_waits(true);
+        w.end_game(EndHow::Died, Killer::bare("tested"));
+        assert!(w.game_end().is_some());
+        let asked = texts(&["What do you want to zap? [a or ?*]", "Die?"]);
+        assert!(before_the_end(&w, &asked, &[]).is_some());
+        assert!(before_the_end(&w, &asked, &texts(&["Die?"])).is_none());
+        // C: end.c done2
+        let quit = texts(&["Really quit without saving?", "Dump core?"]);
+        assert!(before_the_end(&w, &quit, &quit[..1]).is_none());
     }
 
     #[test]
