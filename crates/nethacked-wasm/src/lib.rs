@@ -8,6 +8,7 @@ use nethacked_data::roles::{CharacterConfig, RoleId};
 use nethacked_data::ruleset::{Ruleset, RulesetRef};
 use wasm_bindgen::prelude::*;
 
+mod askname;
 mod choice;
 mod command;
 mod end;

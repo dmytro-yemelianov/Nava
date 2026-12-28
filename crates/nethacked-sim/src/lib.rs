@@ -9,6 +9,7 @@ mod apply_food;
 mod apply_reach;
 mod apply_tools;
 mod artifact;
+pub mod askname;
 pub mod attack_state;
 pub mod attributes;
 pub mod bones;

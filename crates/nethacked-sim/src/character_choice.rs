@@ -207,6 +207,19 @@ impl CharacterChoice {
         }
     }
 
+    /// `name` without the suffixes that pick a role, for a role picked after the name was.
+    // decided: a portrait of the hall is taken after her name was typed, and is the later
+    // wish: its role stands over the name's `-Rog`, as C's `-p` does not
+    pub fn without_role_suffix(name: &str) -> String {
+        let mut words = name.split('-');
+        let mut kept = words.next().unwrap_or_default().to_string();
+        for word in words.filter(|word| str2role(word) == Pick::None) {
+            kept.push('-');
+            kept.push_str(word);
+        }
+        kept
+    }
+
     /// C `newgame` of the chosen character, on the stream the choice has left;
     /// `None` while a pick is open.
     pub fn newgame(self) -> Option<SimulationWorld> {
