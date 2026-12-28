@@ -25,6 +25,7 @@ Extended Commands List|Перелік розширених команд
 Extended commands|Розширені команди
 Select encumbrance level:|Виберіть рівень навантаження:
 Select loot sorting type:|Виберіть спосіб сортування здобичі:
+Select location filtering when going for next/previous map position:|Виберіть, які місця перебирає курсор, шукаючи наступне чи попереднє:
 Actions requiring extra confirmation:|Дії, що потребують додаткового підтвердження:
 Ordering of discoveries|Порядок відкриттів
 Autopickup what?|Що підбирати самому?

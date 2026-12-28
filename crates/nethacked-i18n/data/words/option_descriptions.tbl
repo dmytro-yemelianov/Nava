@@ -42,6 +42,10 @@ message when hero spots a monster|повідомляти, коли персон�
 show some helpful tips during gameplay|іноді показувати корисні поради під час гри
 enable traveling via mouse click|дозволити подорож клацанням миші
 show coordinates when auto-describing cursor position|показувати координати, коли описується місце під курсором
+describe terrain under cursor|описувати місце під курсором
+filter coordinate locations when targeting next or previous|які місця перебирає курсор, шукаючи наступне чи попереднє
+show menu when getting a map location|показувати меню, коли вибирається місце на карті
+skip same glyph when getting map location|минати однакові символи, коли вибирається місце на карті
 your character is permanently blind|ваш персонаж назавжди сліпий
 your character is permanently deaf|ваш персонаж назавжди глухий
 start your character without armor|почати гру без обладунків

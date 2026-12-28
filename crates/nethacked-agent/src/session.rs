@@ -53,6 +53,8 @@ pub struct AgentSession {
     less_motion: bool,
     /// How many steps set [`Self::last_events`]: the scene tracker gives each step's effects once.
     steps: u64,
+    /// What the cursor said as it ended ([`Self::said_first`]).
+    pub(crate) cursor_said: Vec<String>,
 }
 
 impl AgentSession {
@@ -124,6 +126,7 @@ impl AgentSession {
             host_clock: false,
             effects_drawn: AtomicBool::new(false),
             less_motion: false,
+            cursor_said: Vec::new(),
             steps: 0,
         })
     }

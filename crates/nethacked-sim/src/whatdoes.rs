@@ -87,7 +87,7 @@ pub(crate) fn cmd_from_ecname(ecname: &str) -> String {
 
 /// `key` as C writes it.
 // C: hacklib.c visctrl
-fn visctrl(key: u8) -> String {
+pub fn visctrl(key: u8) -> String {
     let meta = if key & 0x80 != 0 { "M-" } else { "" };
     match key & 0x7f {
         c @ 0..=0x1f => format!("{meta}^{}", char::from(c | 0x40)),

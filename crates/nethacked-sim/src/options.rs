@@ -13,6 +13,7 @@ mod drawn_tests;
 mod end;
 mod escapes;
 mod exceptions;
+mod getpos;
 mod keep;
 mod paranoia;
 mod set;
@@ -22,6 +23,7 @@ mod value;
 
 pub use end::{EndOptions, DISCLOSURE_OPTIONS};
 pub use exceptions::AutopickupException;
+pub use getpos::GetposOptions;
 pub(crate) use keep::BURDEN_LETTERS;
 pub use set::{option_of, NewGameOptions, SetOutcome};
 pub use shows::Shows;
@@ -134,6 +136,8 @@ pub struct Options {
     pub vanq_sortmode: u8,
     /// `iflags.getpos_coords`: `n` none, `c` compass, `f` full compass, `m` map, `s` screen.
     pub whatis_coord: char,
+    /// What the keys of the cursor change.
+    pub getpos: GetposOptions,
     /// `gc.catname`. Start only.
     pub catname: String,
     /// `gd.dogname`. Start only.
@@ -203,6 +207,7 @@ impl Default for Options {
             sortloot: d::SORTLOOT,
             vanq_sortmode: d::SORTVANQUISHED,
             whatis_coord: d::WHATIS_COORD,
+            getpos: GetposOptions::default(),
             catname: d::CATNAME.into(),
             dogname: d::DOGNAME.into(),
             horsename: d::HORSENAME.into(),

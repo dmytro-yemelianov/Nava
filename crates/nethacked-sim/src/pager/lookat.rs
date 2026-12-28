@@ -113,7 +113,7 @@ impl SimulationWorld {
 
     /// The symbol of an engraving at `c`, whatever covers it.
     // C: display.h engraving_to_glyph
-    pub(super) fn engraving_sym(&self, c: Coord) -> usize {
+    pub(crate) fn engraving_sym(&self, c: Coord) -> usize {
         match self.level.get_tile(c) {
             Tile::Corr => S_engrcorr,
             _ => S_engroom,

@@ -6,6 +6,8 @@ mod do_entity;
 mod entity;
 mod work;
 
+pub use entity::BridgeMove;
+
 use nethacked_dungeon::W_NONDIGGABLE;
 use nethacked_types::{Coord, DbDir, DoorState, Tile};
 

@@ -132,7 +132,7 @@ impl SimulationWorld {
                 purpose: PositionPurpose::PayWhom { one_by_one },
                 from: self.hero_coord(),
                 spent: 0,
-                floats_down: false,
+                after_drown: None,
             }));
             return None;
         }

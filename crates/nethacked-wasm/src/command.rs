@@ -83,11 +83,15 @@ pub(crate) fn action_args_for(
         ..ActionArgs::default()
     };
     if a == "engrave_with" {
-        // one string, the item then what to write: "2 Elbereth"
+        // one string, the item then what to write: "2 Elbereth"; without the
+        // text the engine asks for it
         let arg = arg.unwrap_or_default();
-        let (item, text) = arg.split_once(' ').unwrap_or((&arg, ""));
+        let (item, text) = match arg.split_once(' ') {
+            Some((item, text)) => (item, Some(text.to_string())),
+            None => (arg.as_str(), None),
+        };
         args.index = item.parse().ok();
-        args.text = Some(text.into());
+        args.text = text;
     } else if INDEX_ACTIONS.contains(&a.as_str()) {
         args.index = arg.and_then(|s| s.trim().parse::<usize>().ok());
     } else if DIRECTION_ACTIONS.contains(&a.as_str()) {

@@ -29,6 +29,19 @@ alias = ""
 src = "include/optlist.h:143"
 
 [[options]]
+name = "autodescribe"
+kind = "bool"
+section = "Advanced"
+default = "true"
+flag = "iflags.autodescribe"
+description = "describe terrain under cursor"
+negate_ok = true
+start_only = false
+min_match = 6
+alias = ""
+src = "include/optlist.h:175"
+
+[[options]]
 name = "autodig"
 kind = "bool"
 section = "Behavior"
@@ -586,6 +599,45 @@ start_only = false
 min_match = 8
 alias = ""
 src = "include/optlist.h:868"
+
+[[options]]
+name = "whatis_filter"
+kind = "compound"
+section = "Advanced"
+default = "n"
+flag = ""
+description = "filter coordinate locations when targeting next or previous"
+negate_ok = true
+start_only = false
+min_match = 8
+alias = ""
+src = "include/optlist.h:871"
+
+[[options]]
+name = "whatis_menu"
+kind = "bool"
+section = "Advanced"
+default = "false"
+flag = "iflags.getloc_usemenu"
+description = "show menu when getting a map location"
+negate_ok = true
+start_only = false
+min_match = 9
+alias = ""
+src = "include/optlist.h:874"
+
+[[options]]
+name = "whatis_moveskip"
+kind = "bool"
+section = "Advanced"
+default = "false"
+flag = "iflags.getloc_moveskip"
+description = "skip same glyph when getting map location"
+negate_ok = true
+start_only = false
+min_match = 9
+alias = ""
+src = "include/optlist.h:877"
 
 [[options]]
 name = "blind"

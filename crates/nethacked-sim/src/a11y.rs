@@ -155,7 +155,7 @@ impl SimulationWorld {
     }
 
     /// What the map shows at `at`, in the words of a look (C `firstmatch`).
-    pub(crate) fn first_match(&mut self, at: Coord) -> String {
+    pub fn first_match(&mut self, at: Coord) -> String {
         self.describe_square(at).first
     }
 }

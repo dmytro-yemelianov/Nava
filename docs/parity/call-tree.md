@@ -10,12 +10,12 @@ Missing calls: observable (the callee or what it calls draws, prints or asks, so
 
 | Milestone of the file | Functions | Ported | Unported | Unported C lines | Missing calls: observable | silent |
 |---|---:|---:|---:|---:|---:|---:|
-| done | 3222 | 2847 | 375 | 9,676 | 375 | 809 |
+| done | 3222 | 2848 | 374 | 9,666 | 374 | 808 |
 | M6b | 338 | 320 | 18 | 541 | 6 | 57 |
-| M6c | 72 | 70 | 2 | 30 | 1 | 29 |
+| M6c | 72 | 70 | 2 | 30 | 3 | 29 |
 | M8 | 214 | 159 | 55 | 1,349 | 2 | 58 |
-| ui | 1234 | 295 | 939 | 24,702 | 25 | 108 |
-| **all** | 5080 | 3691 | 1389 | 36,298 | 409 | 1061 |
+| ui | 1234 | 304 | 930 | 24,356 | 29 | 110 |
+| **all** | 5080 | 3701 | 1379 | 35,942 | 414 | 1062 |
 
 ## The plan's tree (M8c)
 
@@ -270,7 +270,7 @@ Silent calls are in italics.
 | cmd.c `u_have_seen_whole_selection` | *`isok`* |
 | cmd.c `update_rest_on_space` | *`dohistory` (table)*, `adjust_split` (table), `dip_into` (table), `do_gamelog` (table), `do_repeat` (table), `do_reqmenu` (table), `do_run` (table), `do_rush` (table), `doapply` (table), `doattributes` (table), `docallcmd` (table), `docast` (table), `doclassdisco` (table), `doclose` (table), `doconduct` (table), `doddoremarm` (table), `doddrop` (table), `dodip` (table), `dodiscovered` (table), `dodown` (table), `dodrink` (table), `dodrop` (table), `doeat` (table), `doengrave` (table), `doextlist` (table), `dofire` (table), `doforce` (table), `dogenocided` (table), `dohelp` (table), `doherecmdmenu` (table), `doidtrap` (table), `doinvoke` (table), `dojump` (table), `dokick` (table), `dolook` (table), `dolookaround` (table), `doloot` (table), `domonability` (table), `donamelevel` (table), `donull` (callback), `donull` (table), `doopen` (table), `doorganize` (table), `dooverview` (table), `dopay` (table), `dopickup` (table), `dopray` (table), `doprgold` (table), `doputon` (table), `doquickwhatis` (table), `doread` (table), `doremring` (table), `doride` (table), `dorub` (table), `dosacrifice` (table), `dosearch` (table), `dosit` (table), `doswapweapon` (table), `dotakeoff` (table), `dotalk` (table), `dotelecmd` (table), `doterrain` (table), `dotherecmdmenu` (table), `dothrow` (table), `dotip` (table), `dotravel_target` (table), `dotravel` (table), `doturn` (table), `dotwoweapon` (table), `dotypeinv` (table), `dountrap` (table), `doup` (table), `dovanquished` (table), `dovspell` (table), `dowear` (table), `dowhatdoes` (table), `dowhatis` (table), `dowield` (table), `dowieldquiver` (table), `dowipe` (table), `dowizcast` (table), `dozap` (table), `enhance_weapon_skill` (table), `enter_explore_mode` (table), `ia_dotakeoff` (table), `remarm_swapwep` (table) |
 | cmd.c `yn_function` | *`cmdq_add_key`* |
-| dbridge.c `close_drawbridge` | *`t_at`* |
+| dbridge.c `close_drawbridge` | *`t_at`*, `deltrap` |
 | dbridge.c `destroy_drawbridge` | *`does_block`*, *`on_level`*, *`t_at`*, *`unblock_point`* |
 | dbridge.c `e_jumps` | `E_phrase` |
 | dbridge.c `e_survives_at` | *`on_level`* |
@@ -280,7 +280,7 @@ Silent calls are in italics.
 | dbridge.c `is_moat` | *`isok`*, *`on_level`* |
 | dbridge.c `is_pool` | *`isok`* |
 | dbridge.c `is_waterwall` | *`isok`* |
-| dbridge.c `open_drawbridge` | *`on_level`*, *`t_at`* |
+| dbridge.c `open_drawbridge` | *`on_level`*, *`t_at`*, `deltrap` |
 | detect.c `cvt_sdoor_to_door` | *`on_level`* |
 | detect.c `detect_obj_traps` | *`In_hell`*, *`In_mines`*, *`get_obj_location`*, *`isok`*, *`on_level`* |
 | detect.c `detecting` | `findone` (callback), `openone` (callback) |
@@ -457,9 +457,11 @@ Silent calls are in italics.
 | fountain.c `dipfountain` | *`exist_artifact`*, *`money_cnt`* |
 | fountain.c `dryup` | *`get_iter_mons`* |
 | getpos.c `auto_describe` | `is_valid_travelpt` |
-| getpos.c `gather_locs_interesting` | *`selection_getpoint`* |
 | getpos.c `getpos` | *`cmdq_add_key`*, *`movecmd`*, `cmd_from_func`, `do_run` (callback), `do_rush` (callback) |
+| getpos.c `getpos_help` | `cmd_from_func`, `do_run` (callback), `do_rush` (callback) |
 | getpos.c `getpos_sethilite` | *`selection_free`*, *`selection_new`* |
+| getpos.c `gloc_filter_floodfill` | *`selection_floodfill`*, *`set_selection_floodfillchk`* |
+| getpos.c `gloc_filter_init` | *`selection_new`* |
 | getpos.c `known_vibrating_square_at` | *`t_at`* |
 | hack.c `air_turbulence` | *`on_level`* |
 | hack.c `avoid_moving_on_liquid` | *`is_pool_or_lava`* |
@@ -487,7 +489,7 @@ Silent calls are in italics.
 | hack.c `u_simple_floortyp` | *`is_waterwall`* |
 | hack.c `water_turbulence` | *`on_level`* |
 | hack.c `weight_cap` | *`float_vs_flight`*, *`on_level`*, `Boots_on` (callback) |
-| iactions.c `itemactions_pushkeys` | *`cmdq_add_key`* |
+| iactions.c `itemactions_pushkeys` | *`cmdq_add_key`*, `doengrave` (callback) |
 | insight.c `attributes_enlightenment` | *`on_level`* |
 | insight.c `background_enlightenment` | *`on_level`* |
 | insight.c `mstatusline` | *`dmgtype_fromattack`*, *`sticks`* |
@@ -509,7 +511,7 @@ Silent calls are in italics.
 | invent.c `freeinv` | *`extract_nobj`* |
 | invent.c `freeinv_core` | *`is_quest_artifact`* |
 | invent.c `getobj` | *`cmdq_add_key`*, *`reassign`*, `sortloot` |
-| invent.c `look_here` | *`db_under_typ`*, *`on_level`*, *`t_at`*, `trapname` |
+| invent.c `look_here` | *`db_under_typ`*, *`on_level`*, *`t_at`* |
 | invent.c `loot_classify` | *`is_art`* |
 | invent.c `mergable` | *`splitting_obj_exception`* |
 | invent.c `merged` | `obj_extract_self` |
@@ -903,7 +905,7 @@ Silent calls are in italics.
 | trap.c `dotrap` | *`isok`*, *`t_at`* |
 | trap.c `drown` | *`on_level`* |
 | trap.c `fall_through` | *`assign_level`*, *`depth`*, *`on_level`* |
-| trap.c `float_down` | *`assign_level`*, *`dmgtype_fromattack`*, *`on_level`*, *`sticks`*, *`t_at`* |
+| trap.c `float_down` | *`assign_level`*, *`dmgtype_fromattack`*, *`on_level`*, *`sticks`* |
 | trap.c `float_up` | *`on_level`* |
 | trap.c `lava_effects` | *`on_level`* |
 | trap.c `m_harmless_trap` | *`check_in_air`* |

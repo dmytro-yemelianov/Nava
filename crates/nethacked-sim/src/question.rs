@@ -97,7 +97,7 @@ pub use pages::{PagesAsk, PagesQuestion};
 pub use pay::PayQuestion;
 pub(crate) use pay::{BillStatus, SortBillItem};
 pub use pay_damage::{PayDamageQuestion, ZapRest};
-pub use position::{PositionPurpose, PositionQuestion};
+pub use position::{AfterDrown, PositionPurpose, PositionQuestion};
 pub use priest::PriestQuestion;
 pub(crate) use sell::Sale;
 pub use sell::SellQuestion;

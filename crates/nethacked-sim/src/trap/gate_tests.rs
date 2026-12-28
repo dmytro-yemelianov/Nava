@@ -109,7 +109,9 @@ fn a_blow_may_knock_a_monster_off_the_level() {
             let mace = put(w, K::MACE, ItemLocation::CarriedBy(w.player_id));
             w.worn.uwep = Some(mace);
             let at = w.arena.actors[newt].coord;
-            w.do_attack((newt, at), true, e);
+            w.attack.forcefight = true;
+            w.do_attack((newt, at), e);
+            w.attack.forcefight = false;
         });
         knocked_off(typ, |w, newt, e| {
             let here = w.hero_coord();

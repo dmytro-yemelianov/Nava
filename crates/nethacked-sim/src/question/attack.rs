@@ -82,9 +82,9 @@ impl SimulationWorld {
                 (self.kickedloc, self.moveloop.kicked_now) = (Some(at), true);
                 self.kick_agreed(q.target, at, &mut events);
             }
-            Asker::Blow if yes => _ = self.attack_blow(q.target, false, &mut events),
+            Asker::Blow if yes => _ = self.attack_blow(q.target, &mut events),
             Asker::Dig { tool, way } => {
-                if yes && !self.attack_blow(q.target, false, &mut events) {
+                if yes && !self.attack_blow(q.target, &mut events) {
                     self.dig_where_dodged(tool, way, &mut events);
                 }
             }

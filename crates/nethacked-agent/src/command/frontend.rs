@@ -84,6 +84,34 @@ impl AgentSession {
         outcome
     }
 
+    /// Sets an option as a key does: C's line of the option is not said.
+    pub(crate) fn set_quietly(&mut self, statement: &str) {
+        self.world_mut().set_option(statement);
+    }
+
+    /// `lines` that the cursor said as it ended come before those of the command.
+    pub(crate) fn said_first(&mut self, lines: Vec<String>) {
+        self.remember_lines(&lines);
+        self.cursor_said = lines;
+    }
+
+    /// Puts the lines of [`Self::said_first`] into `reply`.
+    pub(crate) fn with_cursor_lines(&mut self, reply: &mut Reply) {
+        let mut lines = std::mem::take(&mut self.cursor_said);
+        match reply {
+            _ if lines.is_empty() => {}
+            Reply::Done { messages, .. } => {
+                lines.append(messages);
+                *messages = lines;
+            }
+            Reply::Refused { message } => {
+                lines.extend((!message.is_empty()).then(|| message.clone()));
+                *message = lines.join("  ");
+            }
+            _ => self.cursor_said = lines,
+        }
+    }
+
     /// [`Self::set_option`] by name, which the games this session is reset into keep.
     pub fn set_named_option(&mut self, statement: &str) -> SetOutcome {
         let outcome = self.set_option(statement);

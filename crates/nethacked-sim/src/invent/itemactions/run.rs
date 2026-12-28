@@ -143,7 +143,7 @@ impl SimulationWorld {
             ItemDeed::Drop { .. } => ActionAst::Drop(idx),
             ItemDeed::OpenTin { .. } | ItemDeed::Eat { .. } => requested(ActionAst::Eat(idx)),
             ItemDeed::WipeFloor | ItemDeed::Graffiti | ItemDeed::Engrave { .. } => {
-                return self.engrave_deed(obj, idx, events);
+                return self.queue_action(ActionAst::EngraveAsk(Some(idx)));
             }
             ItemDeed::Fire { .. } => return self.fire_deed(events),
             ItemDeed::Adjust => return self.ask_slot(obj, None, 1),
@@ -240,17 +240,6 @@ impl SimulationWorld {
             Some(prompt) => self.ask_for(obj, action, prompt, AskForm::Line),
             None => self.queue_action(action),
         }
-    }
-
-    // C: engrave.c doengrave
-    fn engrave_deed(&mut self, obj: ItemId, item_index: usize, events: &mut Vec<GameEvent>) {
-        if self.check_capacity(events) {
-            return;
-        }
-        let prompt = self.engrave_prompt(Some(obj));
-        let text = String::new();
-        let action = ActionAst::EngraveWith { item_index, text };
-        self.ask_for(obj, action, prompt, AskForm::Line);
     }
 
     /// C queues `W` for what `P` puts on: its tests come before a finger is asked for.

@@ -4,14 +4,14 @@ import re
 from pathlib import Path
 
 # The options the engine keeps, by C's name (the plan of M8b, "Which options").
-KEPT = """accessiblemsg acoustics autodig autoopen autopickup autoquiver autounlock boulder cmdassist
+KEPT = """accessiblemsg acoustics autodescribe autodig autoopen autopickup autoquiver autounlock boulder cmdassist
 confirm dropped_nopick fireassist fixinv fruit goldX help implicit_uncursed lootabc mention_decor
 mention_map mention_walls mon_movement packorder paranoid_confirmation pickup_burden pickup_stolen
 pickup_thrown pickup_types pile_limit price_quotes pushweapon quick_farsight rest_on_space safe_pet
 safe_wait showrace sortdiscoveries sortloot sortpack sortvanquished spot_monsters tips travel verbose
-whatis_coord blind deaf nudist pauper reroll legacy catname dogname horsename bones disclose playmode
-scores tombstone toptenwin tutorial color dark_room hilite_pile lit_corridor
-showdamage""".split()
+whatis_coord whatis_filter whatis_menu whatis_moveskip blind deaf nudist pauper reroll legacy
+catname dogname horsename bones disclose playmode scores tombstone toptenwin tutorial color dark_room
+hilite_pile lit_corridor showdamage""".split()
 
 TEXTS = ["help", "hh", "keyhelp", "opthelp", "optmenu", "history", "license"]
 
@@ -114,6 +114,8 @@ def compound_defaults(c, classes):
         "sortloot": need(r"flags\.sortloot = '(\w)';"),
         "sortvanquished": str(int(need(r"flags\.vanq_sortmode = (VANQ_MLVL_MNDX);") == "VANQ_NONE")),
         "whatis_coord": {"NONE": "n"}[need(r"iflags\.getpos_coords = GPCOORDS_(\w+);")],
+        # no line sets it at the start: `iflags` is zeroed, and that is GFILTER_NONE
+        "whatis_filter": {"0": "n"}[re.search(r"GFILTER_NONE = (\d+),", (c / "include" / "flag.h").read_text())[1]],
     }
 
 

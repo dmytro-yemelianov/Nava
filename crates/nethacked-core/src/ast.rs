@@ -238,6 +238,9 @@ pub enum ActionAst {
         item_index: usize,
         text: String,
     },
+    /// Engrave with a carried object, or her fingers (`None`): C `doengrave` asks for the text
+    /// once it told her what she writes with.
+    EngraveAsk(Option<usize>),
     /// Apply a wand to break it (C `do_break_wand`).
     BreakWand(usize),
     Pay,

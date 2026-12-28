@@ -54,8 +54,6 @@ impl SimulationWorld {
 
     /// C `browse_map(ter_typ, ter_explain)`: she may look about the map with
     /// the cursor; the square she picks means nothing.
-    // decided: C describes each square under the cursor (`autodescribe`) and lets it step to
-    // the kinds of `ter_typ` only: the frontends move the cursor themselves (the terminal)
     // C: detect.c browse_map
     pub(crate) fn browse_map(&mut self, view: BrowseView, ter_explain: &str) {
         let prompt = Messages::move_cursor_to(ter_explain, self.locale);

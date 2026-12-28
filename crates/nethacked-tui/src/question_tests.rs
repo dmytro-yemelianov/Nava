@@ -2,13 +2,14 @@
 //! teleport, and what is done to the square underfoot, by the terminal's keys.
 //! `pending` answers as `app::run` does.
 
-use crate::cursor::{position_step, PosStep};
+use crate::cursor::cursor_key;
 use crate::flow_tests::{session, Played};
 use crate::prompts::{answer_for_input, key_char, PromptInput, PromptStep};
 use crate::render::screen_lines;
 use crossterm::event::{KeyCode, KeyEvent, KeyModifiers};
 use nethacked_agent::{
-    command_for_key, command_for_name, AgentSession, Answer, CellKind, Command, PromptKind, Reply,
+    command_for_key, command_for_name, AgentSession, Answer, CellKind, Command, GetposCursor,
+    PromptKind, Reply,
 };
 use nethacked_data::symbols::MAP_SYMS;
 use nethacked_sim::question::PendingQuestion;
@@ -54,13 +55,12 @@ fn run(s: &mut AgentSession, cmd: Command, keys: &str) -> Played {
                     line.extend(keys.by_ref().take_while(|c| *c != '\n'));
                     Answer::Text(line)
                 } else if p.kind == PromptKind::Position {
-                    let mut cursor = s.cursor_start(&p.id);
+                    let mut cursor = GetposCursor::open(s, &p.id, &p.text);
                     let mut next = Some(next);
                     loop {
-                        match position_step(cursor, key(next.expect("no square picked"))) {
-                            PosStep::Moved(to) => cursor = to,
-                            PosStep::Picked(at) => break Answer::Position(at),
-                            PosStep::Cancelled => break Answer::Cancel,
+                        let c = cursor_key(key(next.expect("no square picked"))).unwrap();
+                        if let Some(answer) = cursor.key(s, c).end {
+                            break answer;
                         }
                         next = keys.next();
                     }

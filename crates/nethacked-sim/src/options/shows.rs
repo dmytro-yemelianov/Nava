@@ -28,3 +28,18 @@ impl Default for Shows {
         }
     }
 }
+
+impl Shows {
+    /// The field of the option `name`.
+    pub(super) fn flag(&mut self, name: &str) -> Option<&mut bool> {
+        // typed: an option's name, options.c:489 parseoptions
+        Some(match name {
+            "color" => &mut self.color,
+            "dark_room" => &mut self.dark_room,
+            "hilite_pile" => &mut self.hilite_pile,
+            "lit_corridor" => &mut self.lit_corridor,
+            "showdamage" => &mut self.showdamage,
+            _ => return None,
+        })
+    }
+}

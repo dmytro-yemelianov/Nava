@@ -14,9 +14,7 @@ use nethacked_sim::{ActionAst, GoldUse, SimulationWorld};
 use nethacked_types::{Coord, Direction, ItemClass, Tile};
 
 use crate::actions::corpse_here;
-use crate::command::{
-    ask_direction, refuse, Answer, Command, MenuMode, Plan, Prompt, PromptKind, Reply,
-};
+use crate::command::{ask_direction, refuse, Answer, Command, MenuMode, Plan, Reply};
 use crate::filters::{self, is_worn, otyp};
 use crate::getobj::{ask_item, carried, carried_ids, Answers, Fit, ItemPick, ItemQuery};
 use crate::menus::{heading, line, MenuAsk};
@@ -29,7 +27,7 @@ mod loot;
 mod m3;
 mod naming;
 mod remarm;
-mod stacks;
+pub(crate) mod stacks;
 mod tip;
 mod travel;
 mod typeinv;
@@ -300,10 +298,12 @@ impl AgentSession {
         Ok(Plan::Act(ActionAst::Sacrifice(index)))
     }
 
-    /// The text is asked before the command, by what is known of the stylus.
+    /// The engine asks for the text; one given already answers it.
     // C: engrave.c doengrave
     fn engrave(&self, answers: &mut Answers) -> Arm {
-        self.load_allows()?;
+        if let Some(why) = self.world().engrave_refusal() {
+            return Err(refuse(why));
+        }
         let stylus = match ask_item(self, "engrave", &filters::STYLUS, answers)? {
             ItemPick::Hands => None,
             ItemPick::Index(index) | ItemPick::Count(index, _) => Some(index),
@@ -311,15 +311,7 @@ impl AgentSession {
             ItemPick::Purse(_) => return Err(refuse("")),
         };
         let text = match answers.take() {
-            None => {
-                let w = self.world();
-                let otmp = stylus.and_then(|i| carried_ids(w).get(i).copied());
-                return Err(Reply::Ask(Prompt {
-                    id: "getlin:engrave".into(),
-                    text: w.engrave_prompt(otmp),
-                    kind: PromptKind::Text,
-                }));
-            }
+            None => return Ok(Plan::Act(ActionAst::EngraveAsk(stylus))),
             Some(Answer::Text(text)) => text.clone(),
             // C goes on with no text: a wand has spent its charge
             Some(Answer::Cancel) => String::new(),
