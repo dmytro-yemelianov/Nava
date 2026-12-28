@@ -239,14 +239,14 @@ GNOME|gnome|гном
 ORC|orc|орк";
 
 /// The dungeons of `dungeon.lua`.
-const DUNGEON: &str = "The Dungeons of Doom|The Dungeons of Doom|Підземелля Приречення
-Gehennom|Gehennom|Геєна
-The Gnomish Mines|The Gnomish Mines|Гномські копальні
-The Quest|The Quest|Місія
+const DUNGEON: &str = "The Dungeons of Doom|The Dungeons of Doom|Підземелля Загибелі
+Gehennom|Gehennom|Геєнна
+The Gnomish Mines|The Gnomish Mines|Гном'ячі Копальні
+The Quest|The Quest|Завдання Героя
 Sokoban|Sokoban|Сокобан
 Fort Ludios|Fort Ludios|Форт Лудіос
 Vlad's Tower|Vlad's Tower|Вежа Влада
-The Elemental Planes|The Elemental Planes|Площини стихій
+The Elemental Planes|The Elemental Planes|Стихійні Плани
 The Tutorial|The Tutorial|Навчання";
 
 /// The special levels of `dungeon.lua`.

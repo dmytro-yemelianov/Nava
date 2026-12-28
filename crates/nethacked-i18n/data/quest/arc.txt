@@ -1,0 +1,1 @@
+# dat/quest.lua, the section of arc: not translated yet. Format: see common.txt.

@@ -6,6 +6,9 @@ mod convert;
 mod onquest;
 #[cfg(test)]
 mod tests;
+mod uk;
+#[cfg(test)]
+mod uk_tests;
 
 use nethacked_lua::Value;
 use nethacked_types::{Coord, BUFSZ};
@@ -23,6 +26,10 @@ struct QuestText {
     text: String,
     window: bool,
     synopsis: Option<String>,
+    /// Whether the synopsis is made up of the text.
+    made: bool,
+    /// The section, id and line of an array where the text was found.
+    found: (String, String, Option<usize>),
 }
 
 /// The line that stands for a long text without one of its own.
@@ -30,6 +37,33 @@ struct QuestText {
 fn made_synopsis(text: &str) -> String {
     let cut: String = text.chars().take(BUFSZ - 1 - 2).collect();
     format!("[{}]", cut.replace('\n', " "))
+}
+
+/// The text as C puts it: a text of several lines or a very long one goes to a window by
+/// default, and gets a line for `^P` made of it.
+// C: questpgr.c com_pager_core
+fn put(
+    text: String,
+    synopsis: Option<String>,
+    how: &str,
+    (section, id): (String, String),
+    number: Option<usize>,
+) -> Option<QuestText> {
+    let long = text.contains('\n') || text.len() >= BUFSZ - 1;
+    let window = match how {
+        "pline" => false,
+        "default" => long,
+        _ => true,
+    };
+    let made = how == "default" && long && synopsis.is_none();
+    let synopsis = synopsis.or_else(|| made.then(|| made_synopsis(&text)));
+    Some(QuestText {
+        text,
+        window,
+        synopsis,
+        made,
+        found: (section, id, number),
+    })
 }
 
 impl SimulationWorld {
@@ -80,7 +114,6 @@ impl SimulationWorld {
     /// C `com_pager_core(section, msgid, showerror, rawtext)`: the text `msgid`
     /// of `section` in `quest.lua`, or in the text `source` of a test. False when
     /// there is none.
-    // not modelled: the texts in Ukrainian (F195)
     // C: questpgr.c com_pager_core
     fn com_pager_core(
         &mut self,
@@ -89,17 +122,20 @@ impl SimulationWorld {
         source: Option<&str>,
         events: &mut Vec<GameEvent>,
     ) -> bool {
-        let text = self.pager_text(section, msgid, source);
-        match &text {
-            Some(told) if told.window => self.deliver_by_window(&told.text, events),
-            Some(told) => self.deliver_by_pline(&told.text, events),
-            None => {}
+        let Some(told) = self.pager_text(section, msgid, source) else {
+            return false;
+        };
+        // how it is put and whether `^P` gets a line are the English text's
+        let said = self.said(&told);
+        match told.window {
+            true => self.deliver_by_window(&said.text, said.uk, events),
+            false => self.deliver_by_pline(&said.text, said.uk, events),
         }
-        if let Some(synopsis) = text.as_ref().and_then(|told| told.synopsis.as_deref()) {
-            let text = self.convert_line(synopsis);
+        if let Some((synopsis, uk)) = &said.synopsis {
+            let text = self.convert_in(synopsis, *uk);
             events.push(GameEvent::MsgHistory { text });
         }
-        text.is_some()
+        true
     }
 
     /// The text of `com_pager_core`, not told (C `rawtext`).
@@ -147,38 +183,28 @@ impl SimulationWorld {
         let questtext = lua.global("questtext");
         let texts = lua.get(&questtext, &Value::str(section));
         let mut found = lua.get(&texts, &Value::str(msgid));
+        let mut other = None;
         if !matches!(found, Value::Table(_)) && matches!(texts, Value::Table(_)) {
             let fallbacks = lua.get(&questtext, &Value::str("msg_fallbacks"));
-            if let Some(other) = get_table_str_opt(lua, self, &[fallbacks], msgid, None)? {
-                found = lua.get(&texts, &Value::str(other));
+            if let Some(fallback) = get_table_str_opt(lua, self, &[fallbacks], msgid, None)? {
+                found = lua.get(&texts, &Value::str(fallback.clone()));
+                other = Some(fallback);
             }
         }
         if !matches!(found, Value::Table(_)) {
             return Ok(None);
         }
+        let id = other.unwrap_or_else(|| msgid.to_owned());
         let entry = [found];
         let text = get_table_str_opt(lua, self, &entry, "text", None)?;
         let synopsis = get_table_str_opt(lua, self, &entry, "synopsis", None)?;
         let howtoput = ["pline", "window", "text", "menu", "default"];
         let output = get_table_option(lua, &entry, "output", Some("default"), &howtoput)?;
         // a text of several lines or a very long one goes to a window by default
-        let told = |text: String| {
-            let long = text.contains('\n') || text.len() >= BUFSZ - 1;
-            let window = match howtoput[output] {
-                "pline" => false,
-                "default" => long,
-                _ => true,
-            };
-            let made = howtoput[output] == "default" && long;
-            let synopsis = synopsis.or_else(|| made.then(|| made_synopsis(&text)));
-            Some(QuestText {
-                text,
-                window,
-                synopsis,
-            })
-        };
+        let found = (section.to_owned(), id);
+        let told = |text, number| put(text, synopsis, howtoput[output], found, number);
         if let Some(text) = text {
-            return Ok(told(text));
+            return Ok(told(text, None));
         }
         let nelems = lua.len(&entry[0]);
         if nelems < 2 {
@@ -187,16 +213,17 @@ impl SimulationWorld {
         let n = i64::from(self.rn2(nelems as u32)) + 1;
         let line = lua.get(&entry[0], &Value::Int(n));
         let line = lua.check_str(Some(&line), -1)?;
-        Ok(told(String::from_utf8_lossy(&line).into_owned()))
+        let line = String::from_utf8_lossy(&line).into_owned();
+        Ok(told(line, Some(n as usize)))
     }
 
     /// C `deliver_by_pline(str)`: each line of `text`, converted.
     // C: questpgr.c deliver_by_pline
-    fn deliver_by_pline(&self, text: &str, events: &mut Vec<GameEvent>) {
+    fn deliver_by_pline(&self, text: &str, uk: bool, events: &mut Vec<GameEvent>) {
         let mut rest = text;
         while !rest.is_empty() {
             let (line, next) = rest.split_once('\n').unwrap_or((rest, ""));
-            let line = self.convert_line(line);
+            let line = self.convert_in(line, uk);
             if !line.is_empty() {
                 say(events, &line); // C pline says nothing of an empty line
             }
@@ -207,20 +234,28 @@ impl SimulationWorld {
     /// C `deliver_by_window(msg, how)`: the converted lines on a page, the
     /// empty ones too.
     // C: questpgr.c deliver_by_window
-    fn deliver_by_window(&self, msg: &str, events: &mut Vec<GameEvent>) {
-        let msg = msg.strip_suffix('\n').unwrap_or(msg);
-        let lines = msg.split('\n').map(|line| self.convert_line(line));
+    fn deliver_by_window(&self, msg: &str, uk: bool, events: &mut Vec<GameEvent>) {
         events.push(GameEvent::Page {
             title: String::new(),
-            lines: lines.collect(),
+            lines: self.page_lines(msg, uk),
         });
+    }
+
+    /// The converted lines of a page.
+    fn page_lines(&self, msg: &str, uk: bool) -> Vec<String> {
+        let msg = msg.strip_suffix('\n').unwrap_or(msg);
+        let lines = msg.split('\n').map(|line| self.convert_in(line, uk));
+        lines.collect()
     }
 
     /// C `deliver_splev_message()`: what the level's file had to say, once.
     // C: questpgr.c deliver_splev_message
     pub fn deliver_splev_message(&mut self, events: &mut Vec<GameEvent>) {
         if let Some(text) = self.lev_message.take() {
-            self.deliver_by_pline(&text, events);
+            for line in text.lines() {
+                let (line, uk) = self.arrival_line(line);
+                self.deliver_by_pline(line, uk, events);
+            }
         }
     }
 }

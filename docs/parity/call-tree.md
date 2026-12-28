@@ -12,11 +12,11 @@ Missing calls: observable (the callee or what it calls draws, prints or asks, so
 |---|---:|---:|---:|---:|---:|---:|
 | done | 3241 | 2867 | 374 | 9,533 | 394 | 834 |
 | M6b | 340 | 322 | 18 | 541 | 8 | 54 |
-| M6c | 72 | 70 | 2 | 30 | 4 | 29 |
+| M6c | 72 | 70 | 2 | 30 | 4 | 28 |
 | M8 | 215 | 159 | 56 | 1,356 | 2 | 62 |
 | ui | 1252 | 303 | 949 | 25,139 | 29 | 111 |
 | ? | 6 | 0 | 6 | 132 | 0 | 0 |
-| **all** | 5126 | 3721 | 1405 | 36,731 | 437 | 1090 |
+| **all** | 5126 | 3721 | 1405 | 36,731 | 437 | 1089 |
 
 ## The plan's tree (M8e)
 
@@ -481,7 +481,6 @@ Silent calls are in italics.
 | mkmaze.c `movebubbles` | *`on_level`*, *`t_at`* |
 | mkmaze.c `mv_bubble` | *`on_level`* |
 | mkmaze.c `restore_waterlevel` | *`on_level`* |
-| mkmaze.c `set_levltyp` | *`isok`* |
 | mkmaze.c `set_levltyp_lit` | *`isok`* |
 | mkmaze.c `setup_waterlevel` | *`In_hell`*, *`In_mines`*, *`on_level`* |
 | mkobj.c `add_to_migration` | *`simpleonames`* |
