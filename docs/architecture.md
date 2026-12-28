@@ -2,7 +2,7 @@
 
 This article is for contributors and engineers reading the repository. It describes how the NetHackED engine is put together today. It compares each part with the NetHack 5.0 C code it is modelled on, and it explains which choices aim to make the engine fast, reliable, compatible and fail-proof. It also lists where NetHackED falls short of NetHack and where it is known to diverge from it.
 
-The content and size figures describe v0.19.0; the timings of §5 were measured on 2026-10-04 (Apple Silicon, Rust 1.88.0). References to NetHack C use paths inside the local `NetHack-5.0.1/` reference tree. That tree is git-ignored, so those paths are written as code, not links.
+The content and size figures describe v0.20.0; the timings of §5 were measured on 2026-10-04 (Apple Silicon, Rust 1.88.0). References to NetHack C use paths inside the local `NetHack-5.0.1/` reference tree. That tree is git-ignored, so those paths are written as code, not links.
 
 ---
 
@@ -362,7 +362,7 @@ C supports display back ends through one `window_procs` vtable. NetHackED has a 
 
 ## 9. Limitations and roadmap
 
-### 9.1 Scope of v0.19.0 compared with NetHack 5.0
+### 9.1 Scope of v0.20.0 compared with NetHack 5.0
 
 | | NetHack 5.0 C | NetHackED |
 |---|---:|---:|
@@ -386,7 +386,7 @@ The feature-by-feature status is in [parity/](parity/README.md).
 
 ### 9.2 Next
 
-v0.19.0 is the last part of M8 (flavor and meta); what 1.0 still needs is in the [roadmap](roadmap.md#what-10-still-needs).
+v0.19.0 was the last part of M8 (flavor and meta), and v0.20.0 moved the port to NetHack 5.0.1; what 1.0 still needs is in the [roadmap](roadmap.md#what-10-still-needs).
 
 ### 9.3 Rule packs
 
