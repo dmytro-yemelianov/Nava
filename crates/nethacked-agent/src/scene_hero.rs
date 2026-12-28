@@ -243,8 +243,8 @@ mod tests {
     #[test]
     fn every_condition_word_of_the_status_line_is_known() {
         for word in [
-            "Stone", "Slime", "Strngl", "FoodPois", "TermIll", "Blind", "Stun", "Conf", "Hallu",
-            "Lev", "Fly", "Ride", "Grab",
+            "Stone", "Slime", "Strngl", "FoodPois", "TermIll", "Blind", "Deaf", "Stun", "Conf",
+            "Hallu", "Lev", "Fly", "Ride", "Grab",
         ] {
             assert!(condition(word).is_some(), "{word}");
         }
