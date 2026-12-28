@@ -29,6 +29,8 @@ The board of M8b is in the git history (`d5ba8e75c`); its reports are in `~/.cac
 | Y1 | end | Opus | done | `8907a8ef4` | GR38-1 to GR38-9 of gate 1's review |
 | Y2 | beasts | Opus | done | `c615c6fc6` | GR38-10 to GR38-17 of gate 1's review |
 | Y3 | surface | Opus | running | | the rest of the cursor's keys |
+| Y4 | end | Opus | running | | the audit's differences |
+| F3 | surface | Sonnet | waits | | the hero's name on the page |
 | Z1 | sim | Sonnet | waits | | |
 
 ## Open, for later milestones
