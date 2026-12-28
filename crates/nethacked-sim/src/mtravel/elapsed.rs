@@ -33,6 +33,7 @@ impl SimulationWorld {
         let now = self.scheduler.turn as i64;
         let mut events = Vec::new();
         for mon in self.fmon().into_iter().filter(|m| restored.contains(m)) {
+            self.terrain_effects_again(mon);
             self.set_residency(mon, false);
             self.pet_times_stood_still(mon, now);
             let m = &self.arena.actors[mon];

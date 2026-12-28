@@ -26,7 +26,7 @@ impl SimulationWorld {
         };
         let oldseen = self.monster_census(true);
         let ml = self.arena.actors[mtmp].level;
-        let quan = if ml < 2 { 1 } else { self.rnd(ml / 2) }.max(3);
+        let quan = if ml < 4 { 1 } else { self.rnd(ml / 4) }.max(2);
         let m = &self.arena.actors[mtmp];
         let target = Coord {
             x: m.mon.mux as usize,

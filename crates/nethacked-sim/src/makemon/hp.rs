@@ -71,13 +71,7 @@ impl SimulationWorld {
     // C: makemon.c monhp_per_lvl
     pub fn monhp_per_lvl(&mut self, mon: ActorId) -> u32 {
         let rules = Arc::clone(&self.ruleset);
-        // C never sets the hero's own m_lev
         let is_you = mon == self.player_id;
-        let m_lev = if is_you {
-            0
-        } else {
-            self.arena.actors[mon].level
-        };
         let def = match is_you {
             true => self.youmonst_data().cloned(),
             false => rules.monster_for_actor(&self.arena.actors[mon]).cloned(),
@@ -87,6 +81,11 @@ impl SimulationWorld {
         let Some(def) = def else {
             return hp;
         };
+        // of the hero, the level of her form
+        let level = match is_you {
+            true => def.level,
+            false => self.arena.actors[mon].level,
+        };
         let adult = def.id.is_some_and(|id| id >= M::GRAY_DRAGON);
         if mondata::is_golem(def) {
             golem_hp(def.id).unwrap_or(0) / def.level.max(1)
@@ -94,7 +93,7 @@ impl SimulationWorld {
             4 + self.rnd(4)
         } else if def.glyph == 'D' && adult {
             4 + self.rn2(5)
-        } else if m_lev == 0 {
+        } else if level == 0 {
             self.rnd(4)
         } else {
             hp

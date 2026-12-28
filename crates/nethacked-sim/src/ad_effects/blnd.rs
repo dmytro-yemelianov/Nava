@@ -98,6 +98,7 @@ impl SimulationWorld {
             || !m.mcansee
             || !haseyes(ptr)
             || m.msleeping
+            || (m.mtimed_sleep && m.mfrozen != 0 && !m.mcanmove) // C timed_sleep
             || ptr.attacks.iter().any(|a| blinder(&a))
             || self.resists_blnd_by_arti(mon) // Sunsword
     }

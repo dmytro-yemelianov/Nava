@@ -50,7 +50,8 @@ impl SimulationWorld {
                 Some(can_move) => can_move,
                 None => {
                     self.encumber_msg(events);
-                    self.attack.mon_moving = true; // allmain.c:210
+                    self.attack.mon_moving = true; // allmain.c:221
+                    self.terrain_effects(events);
                     self.movemon(events)
                 }
             };

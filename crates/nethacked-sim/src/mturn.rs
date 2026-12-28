@@ -18,4 +18,5 @@ pub mod post;
 mod round;
 mod special;
 pub(crate) mod swap;
+mod terrain;
 mod web;

@@ -5,7 +5,7 @@ use nethacked_arena::{ActorId, ActorRecord};
 use nethacked_dungeon::room::{rtype::VAULT, ROOMOFFSET};
 use nethacked_types::Coord;
 
-use crate::mturn::post::MON_FLOOR;
+use crate::mtravel::{MON_OFF_MAP_BITS, TERRAIN_FALLOUT_MASK};
 use crate::shk::{cstr, on_level};
 use crate::world::SimulationWorld;
 
@@ -25,6 +25,8 @@ impl SimulationWorld {
         // C remove_monster and newsym of his square: the map is drawn from it
         let origin = Coord::new_unchecked(0, 0);
         if self.m_at(origin) != Some(grd) {
+            // C's MON_PARKED goes again as he is placed
+            self.arena.actors[grd].mon.mstate &= !TERRAIN_FALLOUT_MASK;
             self.place_monster(grd, origin);
         }
         // [grd->mx,my just got set to 0,0 by place_monster(), so this just
@@ -86,7 +88,8 @@ impl SimulationWorld {
         let m = &mut self.arena.actors[mtmp];
         (m.mon.mux, m.mon.muy) = (hero.x as i16, hero.y as i16);
         m.coord = Coord::new_unchecked(0, 0); // not on map
-        m.mon.mstate = MON_FLOOR; // C's place_monster, in parkguard: he is on fmon again
+                                              // C's place_monster, in parkguard: he is on fmon again
+        m.mon.mstate &= !(MON_OFF_MAP_BITS | TERRAIN_FALLOUT_MASK);
         self.parkguard(mtmp);
         Some(mtmp)
     }

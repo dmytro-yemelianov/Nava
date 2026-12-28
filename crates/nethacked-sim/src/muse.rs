@@ -23,8 +23,10 @@ mod tele_level;
 pub(crate) use escape::MIGR_RANDOM;
 pub(crate) use offense_use::bz_ofs_wan;
 
+use crate::monmove::flags::IGNORE_MONSTERS;
 use crate::monmove::isok;
 use crate::monmove::traps::ttyp;
+use crate::mtravel::mon_offmap;
 use crate::props::effects::dist2;
 use crate::world::SimulationWorld;
 use defensive::*;
@@ -59,8 +61,7 @@ impl SimulationWorld {
             return false;
         }
         let next2u = dist2(at, self.hero_coord()) <= 2;
-        let knox = self.at_level(self.dungeon.topology.knox_level);
-        if tryescape && knox && !next2u && self.m_next2m(mon) {
+        if tryescape && !next2u && self.m_blocked_by_monsters(mon) {
             return false;
         }
         let stuck = self.plight.ustuck == Some(mon);
@@ -70,9 +71,14 @@ impl SimulationWorld {
         if let Some(found) = self.defensive_cure(mon, mdat) {
             return found;
         }
+        let wounded = self.wounded_enough(mon);
         if !tryescape {
-            if let Some(found) = self.wants_healing(mon, mdat) {
-                return found;
+            // do we try to heal?
+            if !wounded {
+                return false;
+            }
+            if self.arena.actors[mon].is_peaceful {
+                return !nohands(mdat) && self.m_use_healing(mon);
             }
         }
         self.escape_route(mon, mdat, stuck);
@@ -86,7 +92,7 @@ impl SimulationWorld {
             }
         }
         if self.attack.muse.has_defense == 0 {
-            self.defensive_pack(mon, mdat, stuck);
+            self.defensive_pack(mon, mdat, stuck, (wounded, tryescape));
         }
         self.attack.muse.has_defense != 0
     }
@@ -166,10 +172,9 @@ impl SimulationWorld {
         wand.is_some_and(|w| self.set_defense(Some(w), MUSE_WAN_UNDEAD_TURNING))
     }
 
-    /// `find_defensive`'s "do we try to heal?" (muse.c:542-556): `Some` when
-    /// the search ends, for a monster not hurt enough or a peaceful one.
-    // C: muse.c find_defensive
-    fn wants_healing(&mut self, mon: ActorId, mdat: &MonsterDef) -> Option<bool> {
+    /// C `wounded_enough`: `mon` is hurt so that healing is worth its while.
+    // C: part of muse.c find_defensive
+    fn wounded_enough(&self, mon: ActorId) -> bool {
         let ulevel = self.hero_level();
         let fraction = if ulevel < 10 {
             5
@@ -180,19 +185,13 @@ impl SimulationWorld {
         };
         let m = &self.arena.actors[mon];
         let (hp, max) = (i64::from(m.hp), i64::from(m.max_hp));
-        if hp >= max || (hp >= 10 && hp * fraction >= max) {
-            return Some(false);
-        }
-        if m.is_peaceful {
-            return Some(!nohands(mdat) && self.m_use_healing(mon));
-        }
-        None
+        !(hp >= max || (hp >= 10 && hp * fraction >= max))
     }
 
-    /// The pack search of `find_defensive` (muse.c:646-745), after the stairs,
-    /// traps and the bugle found nothing.
+    /// The pack search of `find_defensive`, after the stairs, traps and the
+    /// bugle found nothing. `why` is C's `wounded_enough` and `tryescape`.
     // C: muse.c find_defensive
-    fn defensive_pack(&mut self, mon: ActorId, mdat: &MonsterDef, stuck: bool) {
+    fn defensive_pack(&mut self, mon: ActorId, mdat: &MonsterDef, stuck: bool, why: (bool, bool)) {
         let at = self.arena.actors[mon].coord;
         // kludge to cut down on trap destruction (particularly portals)
         use TrapType::{BearTrap, Pit, SpikedPit, Web};
@@ -208,14 +207,21 @@ impl SimulationWorld {
             if has == MUSE_WAN_DIGGING {
                 break;
             }
-            self.defensive_pick(mon, mdat, obj, dig_ok);
+            self.defensive_pick(mon, mdat, obj, dig_ok, why);
         }
     }
 
-    /// One object of `find_defensive`'s pack loop (muse.c:661-743); a C
-    /// `continue` is a return.
+    /// One object of `find_defensive`'s pack loop; a C `continue` is a return.
+    /// Healing is for the wounded, and company no help to one that is stuck.
     // C: muse.c find_defensive
-    fn defensive_pick(&mut self, mon: ActorId, mdat: &MonsterDef, obj: ItemId, dig_ok: bool) {
+    fn defensive_pick(
+        &mut self,
+        mon: ActorId,
+        mdat: &MonsterDef,
+        obj: ItemId,
+        dig_ok: bool,
+        (wounded, tryescape): (bool, bool),
+    ) {
         let otyp = self.otyp(obj);
         let item = &self.arena.items[obj];
         let (spe, cursed) = (item.enchantment, item.buc == Buc::Cursed);
@@ -240,32 +246,30 @@ impl SimulationWorld {
         if otyp == Some(K::SCR_TELEPORTATION) && reads && self.tele_useful(mon) {
             self.set_defense(Some(obj), MUSE_SCR_TELEPORTATION);
         }
-        let pick = |w: &mut Self, kind: K, how: i32| {
-            if otyp == Some(kind) {
+        let pick = |w: &mut Self, kind: K, how: i32, may: bool| {
+            if may && otyp == Some(kind) {
                 w.set_defense(Some(obj), how);
             }
         };
+        let wand = spe > 0 && !tryescape;
         if mdat.id != Some(Pm::PESTILENCE) {
             nomore!(self, MUSE_POT_FULL_HEALING);
-            pick(self, K::POT_FULL_HEALING, MUSE_POT_FULL_HEALING);
+            pick(self, K::POT_FULL_HEALING, MUSE_POT_FULL_HEALING, wounded);
             nomore!(self, MUSE_POT_EXTRA_HEALING);
-            pick(self, K::POT_EXTRA_HEALING, MUSE_POT_EXTRA_HEALING);
+            pick(self, K::POT_EXTRA_HEALING, MUSE_POT_EXTRA_HEALING, wounded);
             nomore!(self, MUSE_WAN_CREATE_MONSTER);
-            if spe > 0 {
-                pick(self, K::WAN_CREATE_MONSTER, MUSE_WAN_CREATE_MONSTER);
-            }
+            pick(self, K::WAN_CREATE_MONSTER, MUSE_WAN_CREATE_MONSTER, wand);
             nomore!(self, MUSE_POT_HEALING);
-            pick(self, K::POT_HEALING, MUSE_POT_HEALING);
+            pick(self, K::POT_HEALING, MUSE_POT_HEALING, wounded);
         } else {
             nomore!(self, MUSE_POT_FULL_HEALING);
-            pick(self, K::POT_SICKNESS, MUSE_POT_FULL_HEALING);
+            pick(self, K::POT_SICKNESS, MUSE_POT_FULL_HEALING, wounded);
             nomore!(self, MUSE_WAN_CREATE_MONSTER);
-            if spe > 0 {
-                pick(self, K::WAN_CREATE_MONSTER, MUSE_WAN_CREATE_MONSTER);
-            }
+            pick(self, K::WAN_CREATE_MONSTER, MUSE_WAN_CREATE_MONSTER, wand);
         }
         nomore!(self, MUSE_SCR_CREATE_MONSTER);
-        pick(self, K::SCR_CREATE_MONSTER, MUSE_SCR_CREATE_MONSTER);
+        let summon = MUSE_SCR_CREATE_MONSTER;
+        pick(self, K::SCR_CREATE_MONSTER, summon, !tryescape);
     }
 
     /// The teleportation tests of `find_defensive` (muse.c:687, 702): the
@@ -344,17 +348,25 @@ impl SimulationWorld {
         false
     }
 
-    /// C `m_next2m(mon)`: another monster is next to it.
-    // C: muse.c m_next2m
-    fn m_next2m(&self, mon: ActorId) -> bool {
+    /// C `m_blocked_by_monsters(mon)`: other monsters alone keep it where it is,
+    /// and one of them at least can move away; the sessile are as terrain.
+    // C: muse.c m_blocked_by_monsters
+    fn m_blocked_by_monsters(&mut self, mon: ActorId) -> bool {
+        let speed = |w: &Self, m| w.mdat(m).map_or(0, |d| d.speed);
         let m = &self.arena.actors[mon];
-        // C mon_offmap (monst.h:255): `mstate != MON_FLOOR`
-        if self.deadmonster(mon) || m.mon.mstate != 0 {
+        if self.deadmonster(mon) || mon_offmap(m) || m.mon.mtrapped || speed(self, mon) == 0 {
             return false;
         }
-        let (x, y) = (m.coord.x as i32, m.coord.y as i32);
-        let near = (x - 1..=x + 1).flat_map(|xx| (y - 1..=y + 1).map(move |yy| (xx, yy)));
-        let mut squares = near.filter_map(|(xx, yy)| isok(xx, yy));
-        squares.any(|c| self.m_at(c).is_some_and(|o| o != mon))
+        let flags = self.mon_allowflags(mon) | IGNORE_MONSTERS;
+        let mut has_mobile = false;
+        for square in self.mfndpos(mon, flags) {
+            // an empty spot or the worm's own tail: monsters are not the only
+            // obstacle
+            let Some(blocker) = self.m_at(square.at).filter(|b| *b != mon) else {
+                return false;
+            };
+            has_mobile |= speed(self, blocker) > 0;
+        }
+        has_mobile
     }
 }

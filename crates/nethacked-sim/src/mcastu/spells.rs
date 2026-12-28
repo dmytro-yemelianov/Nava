@@ -152,6 +152,13 @@ impl SimulationWorld {
                 &Messages::monsters_appear(count == 1, aim, self.locale),
             );
         }
+        // prevent repeated rapid summoning: the created monsters block the
+        // hero's way to the caster, who summons more and more
+        let rest = self.rn2(10);
+        let m = &mut self.arena.actors[mtmp];
+        if u32::from(m.mspec_used) < rest {
+            m.mspec_used += 4;
+        }
         0
     }
 

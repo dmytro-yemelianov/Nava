@@ -10,13 +10,13 @@ Missing calls: observable (the callee or what it calls draws, prints or asks, so
 
 | Milestone of the file | Functions | Ported | Unported | Unported C lines | Missing calls: observable | silent |
 |---|---:|---:|---:|---:|---:|---:|
-| done | 3241 | 2853 | 388 | 9,843 | 396 | 818 |
+| done | 3241 | 2856 | 385 | 9,756 | 396 | 818 |
 | M6b | 340 | 320 | 20 | 566 | 9 | 55 |
 | M6c | 72 | 70 | 2 | 30 | 4 | 29 |
 | M8 | 215 | 159 | 56 | 1,356 | 3 | 62 |
 | ui | 1252 | 304 | 948 | 25,116 | 30 | 112 |
 | ? | 6 | 0 | 6 | 132 | 0 | 0 |
-| **all** | 5126 | 3706 | 1420 | 37,043 | 442 | 1076 |
+| **all** | 5126 | 3709 | 1417 | 36,956 | 442 | 1076 |
 
 ## The plan's tree (M8d)
 
@@ -507,6 +507,7 @@ Silent calls are in italics.
 | mon.c `m_poisongas_ok` | *`attacktype_fordmg`*, *`on_level`* |
 | mon.c `m_respond` | *`um_dist`* |
 | mon.c `make_corpse` | *`dmgtype`*, *`free_mgivenname`* |
+| mon.c `maybe_set_terrain_effects` | *`on_level`* |
 | mon.c `mcalcdistress` | *`iter_mons`* |
 | mon.c `meatbox` | *`isok`*, `obj_extract_self` |
 | mon.c `meatcorpse` | *`nxtobj`*, *`sobj_at`* |
@@ -782,7 +783,6 @@ Silent calls are in italics.
 | teleport.c `mlevel_tele_trap` | *`assign_level`*, *`ledger_no`*, *`on_level`* |
 | teleport.c `mtele_trap` | *`isok`* |
 | teleport.c `random_teleport_level` | *`In_hell`*, *`dunlevs_in_dungeon`* |
-| teleport.c `rloc_to_core` | *`place_monster`* |
 | teleport.c `safe_teleds` | *`t_at`* |
 | teleport.c `scrolltele` | `make_blinded` |
 | teleport.c `tele_jump_ok` | *`isok`* |

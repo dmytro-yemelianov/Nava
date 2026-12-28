@@ -66,7 +66,10 @@ impl SimulationWorld {
                 };
                 say(events, &line);
             }
-            ItemLocation::Floor(_) => self.revived_from_floor(mtmp, &c, events),
+            ItemLocation::Floor(_) => {
+                self.revived_from_floor(mtmp, &c, events);
+                self.maybe_set_terrain_effects(mtmp);
+            }
             ItemLocation::CarriedBy(_) => self.revived_from_minvent(mtmp, &c, events),
             ItemLocation::InContainer(_) => self.revived_from_container(mtmp, &c, events),
             ItemLocation::Limbo | ItemLocation::Migrating => {} // C: impossible("revive_corpse: lost corpse")

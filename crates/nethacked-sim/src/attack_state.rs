@@ -113,7 +113,7 @@ pub struct AttackGlobals {
     pub mon_moving: bool,
     /// C `gp.pending_terrain_effects` (5.0.1 decl.h:788): the bits of
     /// `TERRAIN_FALLOUT_MASK` set on a monster whose terrain has yet to act on
-    /// it. Nothing sets it yet (M8d W1).
+    /// it.
     pub pending_terrain_effects: i64,
     /// C `svc.context.forcefight` (context.h): the hero attacks as with `F`. Set only while
     /// she does: never between two commands, nor in the monsters' turn.

@@ -10,13 +10,12 @@ use nethacked_data::{ItemKindId as K, MonsterSpeciesId as M};
 use nethacked_types::{AttackType, Coord};
 
 use super::flee::Reach;
-use super::post::MON_FLOOR;
 use crate::events::GameEvent;
 use crate::makemon::STRAT_WAITFORU;
 use crate::mgear::species::attacktype;
 use crate::mon_types::MMove;
 use crate::monmove::RLOC_MSG;
-use crate::mtravel::{STRAT_ARRIVE, STRAT_WAITMASK};
+use crate::mtravel::{mon_offmap, STRAT_ARRIVE, STRAT_WAITMASK};
 use crate::props::effects::dist2;
 use crate::world::SimulationWorld;
 use nethacked_types::BOLT_LIM;
@@ -321,7 +320,7 @@ impl SimulationWorld {
         events: &mut Vec<GameEvent>,
     ) -> Result<(Moved, Reach), bool> {
         let m = self.arena.actors.get(mon);
-        if m.is_none_or(|m| m.mon.mstate != MON_FLOOR) {
+        if m.is_none_or(mon_offmap) {
             return Err(true);
         }
         if moved.status != MMove::Died {

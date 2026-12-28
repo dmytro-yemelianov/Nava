@@ -161,6 +161,7 @@ impl SimulationWorld {
         // the hero is not there: nothing is seen
         let quiet = &mut Vec::new();
         for &mon in fmon {
+            self.terrain_effects_again(mon);
             self.set_residency(mon, false);
             let Some(def) = self.mdat(mon).cloned() else {
                 continue;

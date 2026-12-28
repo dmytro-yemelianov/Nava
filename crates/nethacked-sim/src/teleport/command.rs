@@ -11,6 +11,7 @@ use nethacked_types::{Coord, TrapType};
 use crate::attributes::Attr;
 use crate::events::GameEvent;
 use crate::mtrap::mintrapflags;
+use crate::mtravel::mon_offmap;
 use crate::question::{PositionPurpose, TeleportAfter, TeleportStage};
 use crate::u_init::spell_level;
 use crate::world::{say, SimulationWorld};
@@ -62,7 +63,7 @@ impl SimulationWorld {
         let (mut pet, mut cnt) = (None, 0);
         for mon in self.fmon() {
             let m = &self.arena.actors[mon];
-            if m.hp > 0 && m.is_tame && m.mon.mstate == 0 {
+            if m.hp > 0 && m.is_tame && !mon_offmap(m) {
                 cnt += 1;
                 if self.rn2(cnt) == 0 {
                     pet = Some(mon);

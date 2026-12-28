@@ -210,9 +210,9 @@ impl SimulationWorld {
     }
 
     /// C `stuff_prevents_passage(mon)`: something in the pack does not go
-    /// under a door. For the hero too. Any gold stops it: C asks the limit of
-    /// 100 pieces of the object's type, where its class was meant
-    /// (monmove.c:2329).
+    /// under a door. For the hero too. Any gold stops it: C lets no more than
+    /// 100 pieces past its first test, but coins are not of what its second
+    /// one lets through (monmove.c:2337).
     // C: monmove.c stuff_prevents_passage
     pub fn stuff_prevents_passage(&self, mon: ActorId) -> bool {
         // the hero's gold is no object of the engine's, but one of C's `invent`

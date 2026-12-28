@@ -11,6 +11,7 @@ use nethacked_types::{AttackType, DamageType};
 use crate::events::GameEvent;
 use crate::mgear::species::attacktype;
 use crate::monmove::resist::dmgtype;
+use crate::mtravel::is_parked;
 use crate::props::effects::dist2;
 use crate::world::{say, SimulationWorld};
 use nethacked_types::BOLT_LIM;
@@ -140,7 +141,7 @@ impl SimulationWorld {
     // C: monmove.c dochug
     pub(super) fn guard_vanished(&self, mon: ActorId) -> bool {
         let gone = |m: &nethacked_arena::ActorRecord| {
-            m.mon.isgd && (self.deadmonster(mon) || m.coord.x == 0)
+            is_parked(m) || (m.mon.isgd && self.deadmonster(mon))
         };
         self.arena.actors.get(mon).is_some_and(gone)
     }

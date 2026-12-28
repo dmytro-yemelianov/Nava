@@ -18,6 +18,7 @@ use crate::mon_types::{DoorTools, MMove, MTrap};
 use crate::monmove::gait::gait;
 use crate::monmove::resist::dmgtype;
 use crate::mtrap::mintrapflags::NO_TRAP_FLAGS;
+use crate::mtravel::{is_migrating, mon_offmap};
 use crate::props::effects::dist2;
 use crate::throw::closed_door;
 use crate::world::{say, SimulationWorld};
@@ -29,8 +30,6 @@ pub const SPOTTED: u8 = 2;
 
 /// C `TRAPPED_DOOR` (trap.h:90): the trap that is part of a door.
 const TRAPPED_DOOR: i32 = 24;
-/// C `MON_FLOOR` (monst.h:58): the monster is on the map.
-pub(crate) const MON_FLOOR: i64 = 0;
 
 /// What C `postmov` keeps of the monster's species before its meals, which
 /// may change it (C's cached `ptr`).
@@ -63,7 +62,7 @@ impl SimulationWorld {
         self.notice_mon(mon, events);
         if mmoved == MMove::Moved {
             // the engine's word of the step, for its frontends (not C's)
-            if at != from && !crate::mtravel::is_migrating(&self.arena.actors[mon]) {
+            if at != from && !is_migrating(&self.arena.actors[mon]) {
                 let actor = mon;
                 events.push(GameEvent::ActorMoved {
                     actor,
@@ -108,7 +107,7 @@ impl SimulationWorld {
         self.fog_under_the_door(mon, from, seenflgs, events);
         match self.mintrap(mon, NO_TRAP_FLAGS, events) {
             MTrap::Killed | MTrap::Moved => return Some(MMove::Died),
-            _ if self.arena.actors.get(mon)?.mon.mstate != MON_FLOOR => {
+            _ if mon_offmap(self.arena.actors.get(mon)?) => {
                 return Some(MMove::Done);
             }
             _ => {}

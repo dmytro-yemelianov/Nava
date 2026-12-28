@@ -7,6 +7,7 @@
 use nethacked_arena::ActorRecord;
 use nethacked_core::peace::A_NONE;
 
+use crate::mtravel::is_parked;
 use crate::world::SimulationWorld;
 
 mod dlords;
@@ -65,7 +66,7 @@ impl SimulationWorld {
                 continue;
             }
             let m = &self.arena.actors[mtmp];
-            if m.mon.isgd && m.coord.x == 0 {
+            if is_parked(m) {
                 continue;
             }
             if spotted && !self.canspotmon(m) {
