@@ -2,7 +2,7 @@
 //! level (C's bones files). The terminal only moves them; the engine reads and makes them.
 
 use std::collections::BTreeMap;
-use std::io::Write;
+use std::io::{BufRead, BufReader, Write};
 use std::path::{Path, PathBuf};
 
 use nethacked_agent::{AgentSession, BonesChange};
@@ -20,14 +20,25 @@ fn is_bonesid(id: &str) -> bool {
     plain && !part && id.contains('.') && !id.starts_with('.')
 }
 
-/// Every bones file under `folder`, by `bonesid`. One that cannot be read as text is left.
-fn read_all(folder: &Path) -> BTreeMap<String, String> {
+/// The first line of the file at `path`, its header, without the rest being read.
+fn first_line(path: &Path) -> Option<String> {
+    let mut line = String::new();
+    let file = std::fs::File::open(path).ok()?;
+    BufReader::new(file).read_line(&mut line).ok()?;
+    if line.ends_with('\n') {
+        line.pop();
+    }
+    Some(line)
+}
+
+/// The `bonesid` and first line of every bones file under `folder`. One that cannot be
+/// read as text is left.
+fn headers(folder: &Path) -> BTreeMap<String, String> {
     let entries = std::fs::read_dir(folder).into_iter().flatten().flatten();
     let read = |entry: std::fs::DirEntry| {
         let id = entry.file_name().into_string().ok();
         let id = id.filter(|id| is_bonesid(id))?;
-        let file = std::fs::read_to_string(entry.path()).ok()?;
-        Some((id, file))
+        Some((id, first_line(&entry.path())?))
     };
     entries.filter_map(read).collect()
 }
@@ -38,14 +49,21 @@ fn read_all(folder: &Path) -> BTreeMap<String, String> {
 // decided: two games that reach one level within one command can both load its bones
 pub(crate) fn sync(session: &mut AgentSession, dir: &Path) {
     keep(session, dir);
-    let files = read_all(&folder(dir).join(session.bones_ruleset()));
+    let folder = folder(dir).join(session.bones_ruleset());
+    let found = headers(&folder);
     for id in session.held_bones() {
-        if !files.contains_key(&id) {
+        if !found.contains_key(&id) {
             session.sync_bones(&id, None);
         }
     }
-    for (id, file) in &files {
-        session.sync_bones(id, Some(file));
+    // only a new file, or one with another first line, is read whole
+    for (id, first) in &found {
+        if session.holds_bones(id, first) {
+            continue;
+        }
+        if let Ok(file) = std::fs::read_to_string(folder.join(id)) {
+            session.sync_bones(id, Some(&file));
+        }
     }
 }
 
@@ -66,8 +84,7 @@ fn write_new(path: &Path, file: &str) -> std::io::Result<()> {
 /// Deletes the file at `path` if its first line is `header`: another is another game's.
 // C: files.c delete_bonesfile
 fn delete_taken(path: &Path, header: &str) {
-    let found = std::fs::read_to_string(path);
-    if found.is_ok_and(|f| f.split('\n').next() == Some(header)) {
+    if first_line(path).is_some_and(|first| first == header) {
         let _ = std::fs::remove_file(path);
     }
 }
@@ -135,6 +152,16 @@ mod tests {
         sync(&mut second, &dir);
         assert_eq!(second.world().bones_file("D0.3"), None);
         assert!(make_room(&dir) && !make_room(&dir));
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn a_file_that_did_not_change_is_not_given_again() {
+        let (dir, folder, mut first, _) = two_games("unchanged");
+        // the same first line: the rest is not read, so the game keeps what it was given
+        std::fs::write(folder.join("D0.3"), "head\nother").unwrap();
+        sync(&mut first, &dir);
+        assert_eq!(first.world().bones_file("D0.3"), Some("head\nbody"));
         let _ = std::fs::remove_dir_all(&dir);
     }
 

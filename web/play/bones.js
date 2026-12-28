@@ -20,23 +20,49 @@ function knownBy(session) {
   return known.get(session);
 }
 
-// Brings the game's bones to what the storage holds now: every file for a new or restored game,
-// and before a command what another tab made or took, as C opens the file when the level is made.
-export function giveBones(session) {
-  if (!session.syncBones) return;
+// How often another tab has changed bones, and what each game had seen of that.
+let changes = 0;
+const seenChanges = new WeakMap();
+export function bonesStored({ key }) {
+  if (key === null || key.startsWith(PREFIX)) changes += 1;
+}
+globalThis.window?.addEventListener?.('storage', bonesStored);
+
+// The stored files of the game's ruleset: `bonesid` and key.
+function stored(session) {
   const prefix = prefixOf(session);
+  return new Map(ids(prefix).map((k) => [k.slice(prefix.length), k]));
+}
+
+// Takes back what is no longer stored, and reads and gives the files `read` says to.
+function bring(session, read) {
   const seen = knownBy(session);
-  const now = new Map(ids(prefix).map((k) => [k.slice(prefix.length), localStorage.getItem(k)]));
+  const now = stored(session);
   for (const id of [...seen.keys()]) {
-    if (now.get(id)) continue;
+    if (now.has(id)) continue;
     session.syncBones(id, undefined);
     seen.delete(id);
   }
-  for (const [id, file] of now) {
+  for (const [id, key] of now) {
+    const file = read(id, seen) ? localStorage.getItem(key) : null;
     if (!file || seen.get(id) === file) continue;
     session.syncBones(id, file);
     seen.set(id, file);
   }
+}
+
+// Every file for a new or restored game.
+export function giveBones(session) {
+  if (!session.syncBones) return;
+  seenChanges.set(session, changes);
+  bring(session, () => true);
+}
+
+// Before a command: what another tab made or took, as C opens the file when the level is made.
+// A file is read again only after a `storage` event; else only the list of keys is compared.
+export function freshenBones(session) {
+  if (seenChanges.get(session) !== changes) return giveBones(session);
+  if (session.syncBones) bring(session, (id, seen) => !seen.has(id));
 }
 
 // Deletes the bones the game took and stores those it made where none lie. One that does not fit

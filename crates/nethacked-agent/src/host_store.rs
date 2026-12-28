@@ -57,13 +57,19 @@ impl AgentSession {
         self.bones_held.keys().cloned().collect()
     }
 
+    /// Whether the game has the file of `bonesid` whose first line is `first`: then the
+    /// host need not read the rest.
+    pub fn holds_bones(&self, bonesid: &str, first: &str) -> bool {
+        self.bones_held.get(bonesid).is_some_and(|h| h == first)
+    }
+
     /// Brings one level's bones of a running game to what the host has now, as C opens the
     /// file when the level is made: with no `file` another game took them, and a file
     /// with another first line is given.
     // C: bones.c getbones
     pub fn sync_bones(&mut self, bonesid: &str, file: Option<&str>) {
         match file {
-            Some(file) if self.bones_held.get(bonesid) == Some(&header(file)) => {}
+            Some(file) if self.holds_bones(bonesid, &header(file)) => {}
             Some(file) => self.give_bones(bonesid, file),
             None => {
                 self.world_mut().take_bones(bonesid, &mut Vec::new());

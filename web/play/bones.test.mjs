@@ -1,7 +1,7 @@
 // node --test web/play/bones.test.mjs
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { giveBones, keepBones, writeWithRoom } from './bones.js';
+import { bonesStored, freshenBones, giveBones, keepBones, writeWithRoom } from './bones.js';
 
 // A localStorage that holds `room` characters; its keys are its own properties, as the
 // browser's are.
@@ -55,7 +55,7 @@ test('bones one tab took are gone from the other, which deletes no newer ones', 
   for (const s of [first, second, third]) giveBones(s);
   first.changes.push(take('D0.3'));
   keepBones(first);
-  giveBones(second);
+  freshenBones(second);
   assert.deepEqual([...second.held], []);
   keepBones(session([make('D0.3', 'newer\nbody')]));
   // the third takes the copy it was given, and dies on the same level
@@ -63,8 +63,35 @@ test('bones one tab took are gone from the other, which deletes no newer ones', 
   keepBones(third);
   keepBones(session([make('D0.3', 'fourth\nbody')]));
   assert.equal(items['nethacked.bones.vanilla/D0.3'], 'newer\nbody');
-  giveBones(second);
+  bonesStored({ key: 'nethacked.bones.vanilla/D0.3' });
+  freshenBones(second);
   assert.equal(second.held.get('D0.3'), 'newer\nbody');
+});
+
+test('a file that did not change is not given again, nor read without a storage event', () => {
+  const items = storage(1000);
+  keepBones(session([make('D0.3', 'head\nbody')]));
+  const game = session([]);
+  const given = [];
+  const sync = game.syncBones;
+  game.syncBones = (id, f) => { given.push(id); sync(id, f); };
+  giveBones(game);
+  freshenBones(game);
+  bonesStored({ key: 'nethacked.bones.vanilla/D0.3' });
+  freshenBones(game);
+  assert.deepEqual(given, ['D0.3']);
+  // another tab's file under the same key is read after the event only
+  items.setItem('nethacked.bones.vanilla/D0.3', 'newer\nbody');
+  bonesStored({ key: 'nethacked.name' });
+  freshenBones(game);
+  assert.equal(game.held.get('D0.3'), 'head\nbody');
+  bonesStored({ key: null });
+  freshenBones(game);
+  assert.equal(game.held.get('D0.3'), 'newer\nbody');
+  // the list of keys is compared before every command
+  items.removeItem('nethacked.bones.vanilla/D0.3');
+  freshenBones(game);
+  assert.deepEqual([...game.held], []);
 });
 
 test('two rulesets share no bones', () => {

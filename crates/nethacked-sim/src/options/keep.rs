@@ -37,6 +37,7 @@ impl SimulationWorld {
         in_play
             .filter_map(|o| {
                 let now = self.option_value(o.name)?;
+                // typed: an option's name, as a configuration file has it
                 let hers = !self.progress.tutorial.script_options.contains(o.name);
                 let changed = default.value(o.name).as_ref() != Some(&now) && !now.is_empty();
                 let changed = changed && hers;

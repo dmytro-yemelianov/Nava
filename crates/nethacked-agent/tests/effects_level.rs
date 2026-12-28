@@ -45,5 +45,5 @@ fn the_blast_stays_on_the_level_she_left() {
         .find(|(_, events)| events.iter().any(fell))
         .expect("one of the seeds opens a hole");
     assert!(events.iter().any(drawn), "{events:?}");
-    assert!(s.effects().is_empty(), "{:?}", events);
+    assert!(s.effects().is_empty(), "{events:?}");
 }
