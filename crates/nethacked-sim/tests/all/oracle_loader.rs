@@ -889,6 +889,13 @@ fn changed(v: &serde_json::Value) -> serde_json::Value {
             });
             a.into()
         }
+        Value::Object(o) => {
+            let mut o = o.clone();
+            if let Some(first) = o.values_mut().next() {
+                *first = changed(first);
+            }
+            o.into()
+        }
         other => other.clone(),
     }
 }
@@ -1169,7 +1176,7 @@ fn the_floor_of_a_trace_is_newest_first() {
         .collect();
     floor.sort_by_key(|(link, _)| std::cmp::Reverse(*link));
     let ids: Vec<u32> = floor.iter().map(|(_, o_id)| *o_id).collect();
-    assert_eq!(&ids[..4], &[126, 124, 122, 120], "{ids:?}");
+    assert_eq!(&ids[..4], &[78, 76, 74, 73], "{ids:?}");
     assert!(ids.windows(2).all(|p| p[0] > p[1]), "{ids:?}");
 }
 

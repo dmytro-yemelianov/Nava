@@ -22,6 +22,7 @@ impl SimulationWorld {
             item.buc = Buc::Blessed;
             self.carried_luck_changed(id);
             self.stop_fig_transform(id);
+            self.maybe_reset_magic_key(id);
         }
     }
 
@@ -40,6 +41,7 @@ impl SimulationWorld {
         // drop_uswapwep in two-weapon combat is `buc_of_lit`'s, by which every
         // object of her pack is cursed; book_cursed is rndcurse's, for nothing
         // else curses her pack while she reads
+        self.maybe_reset_magic_key(id);
         // some cursed items need immediate updating
         if self.carried_luck_changed(id) {
             return;
@@ -98,6 +100,7 @@ impl SimulationWorld {
             item.buc = Buc::Uncursed;
         }
         self.carried_luck_changed(id);
+        self.maybe_reset_magic_key(id);
     }
 
     /// C `uncurse(otmp)`.
@@ -109,6 +112,7 @@ impl SimulationWorld {
         }
         self.carried_luck_changed(id);
         self.stop_fig_transform(id);
+        self.maybe_reset_magic_key(id);
     }
 
     /// C `bcsign(otmp)`: 1 blessed, -1 cursed, else 0.

@@ -41,8 +41,7 @@ fn give(w: &mut SimulationWorld, (kind, quan, look): (K, u32, &str)) -> ItemId {
         K::DWARVISH_IRON_HELM => item.erosion = 1,
         K::OIL_LAMP => item.obj.lamplit = true,
         K::WAX_CANDLE => item.obj.age = 400, // not used yet
-        // "dagger" and "2 uncursed daggers" of the wishes do not merge
-        K::DAGGER if quan == 1 => item.enchantment = 1,
+        K::DART => item.poisoned = true,
         K::CORPSE => item.corpse_species = species("KOBOLD"),
         K::FIGURINE => item.obj.corpsenm = species("JACKAL"),
         K::STATUE => item.obj.corpsenm = species("GNOME"),
@@ -52,25 +51,24 @@ fn give(w: &mut SimulationWorld, (kind, quan, look): (K, u32, &str)) -> ItemId {
 }
 
 /// What `names-pack.lua` gives, in its order, so `a` is the dagger.
-const NAMES_PACK: [(K, u32, &str); 37] = [
-    (K::DAGGER, 1, ""),
-    (K::DAGGER, 2, ""),
+const NAMES_PACK: [(K, u32, &str); 36] = [
+    (K::DAGGER, 3, ""), // two wishes, which merge
     (K::DART, 3, ""),
     (K::DWARVISH_IRON_HELM, 1, ""),
     (K::LONG_SWORD, 1, ""),
-    (K::KICKING_BOOTS, 1, "jungle boots"),
-    (K::CLOAK_OF_PROTECTION, 1, "tattered cape"),
-    (K::RIN_PROTECTION, 1, "brass"),
-    (K::RIN_FREE_ACTION, 1, "ruby"),
+    (K::JUMPING_BOOTS, 1, "riding boots"),
+    (K::CLOAK_OF_PROTECTION, 1, "piece of cloth"),
+    (K::RIN_PROTECTION, 1, "clay"),
+    (K::RIN_FREE_ACTION, 1, "black onyx"),
     (K::AMULET_OF_LIFE_SAVING, 1, "triangular"),
-    (K::POT_HEALING, 1, "ruby"),
+    (K::POT_HEALING, 1, "white"),
     (K::POT_WATER, 3, "clear"),
-    (K::POT_SLEEPING, 1, "bubbly"),
-    (K::SCR_IDENTIFY, 2, "STRC PRST SKRZ KRK"),
-    (K::SCR_TELEPORTATION, 1, "KIRJE"),
-    (K::SPE_FORCE_BOLT, 1, "light green"),
-    (K::WAN_STRIKING, 1, "zinc"),
-    (K::WAN_DIGGING, 1, "maple"),
+    (K::POT_SLEEPING, 1, "emerald"),
+    (K::SCR_IDENTIFY, 2, "ABRA KA DABRA"),
+    (K::SCR_TELEPORTATION, 1, "NR 9"),
+    (K::SPE_FORCE_BOLT, 1, "violet"),
+    (K::WAN_STRIKING, 1, "iridium"),
+    (K::WAN_DIGGING, 1, "runed"),
     (K::FOOD_RATION, 3, ""),
     (K::TIN, 1, ""),
     (K::EGG, 1, ""),
@@ -84,7 +82,7 @@ const NAMES_PACK: [(K, u32, &str); 37] = [
     (K::STATUE, 1, ""),
     (K::RUBY, 1, "red"),
     (K::WORTHLESS_BLUE_GLASS, 1, "blue"),
-    (K::TOUCHSTONE, 1, "gray"),
+    (K::LUCKSTONE, 1, "gray"),
     (K::LEASH, 1, ""),
     (K::TOWEL, 1, ""),
     (K::FORTUNE_COOKIE, 1, ""),
@@ -102,7 +100,7 @@ fn names_pack_lists_the_pack_as_c() {
     let rows = menu(&w);
     assert_eq!(texts(&rows), i_lists("names-pack")[0]);
     // the classes in C's order, the letters in theirs inside each
-    assert_eq!(letters(&rows), "jabcedfgstuvIJnopklmhiqrwxyzABGHDEFCK");
+    assert_eq!(letters(&rows), "iabdcefrstuHImnojklghpqvwxyzAFGCDEBJ");
 }
 
 // C: invent.c display_pickinv
@@ -111,10 +109,10 @@ fn names_events_lists_the_pack_as_c() {
     let mut w = hero();
     for found in [
         (K::DAGGER, 3, ""),
-        (K::FUMBLE_BOOTS, 1, "riding boots"),
-        (K::SCR_TELEPORTATION, 1, "ETAOIN SHRDLU"),
-        (K::POT_SLEEPING, 1, "effervescent"),
-        (K::RIN_PROTECTION, 1, "black onyx"),
+        (K::FUMBLE_BOOTS, 1, "jungle boots"),
+        (K::SCR_TELEPORTATION, 1, "ABRA KA DABRA"),
+        (K::POT_SLEEPING, 1, "golden"),
+        (K::RIN_PROTECTION, 1, "opal"),
     ] {
         give(&mut w, found);
     }

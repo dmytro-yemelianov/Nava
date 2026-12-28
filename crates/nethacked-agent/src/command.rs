@@ -182,13 +182,14 @@ impl AgentSession {
     /// as the hero sees it (C `doname`; nothing is stored).
     pub fn inventory(&self) -> Vec<ItemChoice> {
         let w = self.world();
+        let puzzling = w.puzzling_pack();
         carried_ids(w)
             .into_iter()
             .enumerate()
             .map(|(index, id)| ItemChoice {
                 letter: w.inv_letter(id),
                 index: Some(index),
-                name: w.doname(id),
+                name: w.doname_with_cgender(id, puzzling.as_ref()),
             })
             .collect()
     }

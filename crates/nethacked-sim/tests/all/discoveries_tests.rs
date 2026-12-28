@@ -62,13 +62,13 @@ fn the_lists_of_discover_by_use_are_the_traces() {
     let mut w = valkyrie();
     oracle::hero_from_header(&mut w, &t);
     for (kind, look) in [
-        (K::HELMET, "etched helmet"),
-        (K::LEATHER_GLOVES, "old gloves"),
+        (K::HELMET, "plumed helmet"),
+        (K::LEATHER_GLOVES, "fencing gloves"),
         (K::AMULET_OF_CHANGE, "octagonal"),
-        (K::POT_GAIN_ABILITY, "white"),
+        (K::POT_GAIN_ABILITY, "murky"),
         (K::POT_RESTORE_ABILITY, "brilliant blue"),
-        (K::POT_GAIN_LEVEL, "puce"),
-        (K::RIN_PROTECTION, "iron"),
+        (K::POT_GAIN_LEVEL, "white"),
+        (K::RIN_PROTECTION, "ruby"),
     ] {
         show(&mut w, kind, look);
     }
@@ -118,16 +118,16 @@ fn orders_hero() -> SimulationWorld {
     // in the order the trace's first list has: C observes the pack while it
     // sorts it, so the order is its qsort's
     for (kind, look) in [
-        (K::HELMET, "etched helmet"),
+        (K::HELMET, "visored helmet"),
         (K::LEATHER_GLOVES, "riding gloves"),
-        (K::GAUNTLETS_OF_POWER, "fencing gloves"),
+        (K::GAUNTLETS_OF_POWER, "padded gloves"),
         (K::ELVEN_CLOAK, "faded pall"),
-        (K::SCR_LIGHT, "ZELGO MER"),
+        (K::SCR_LIGHT, "ELBIB YLOH"),
         (K::SPE_BOOK_OF_THE_DEAD, "papyrus"),
-        (K::SPE_SLEEP, "wrinkled"),
-        (K::POT_BOOZE, "ruby"),
-        (K::RIN_HUNGER, "engagement"),
-        (K::WAN_SLEEP, "steel"),
+        (K::SPE_SLEEP, "yellow"),
+        (K::POT_BOOZE, "swirly"),
+        (K::RIN_HUNGER, "iron"),
+        (K::WAN_SLEEP, "aluminum"),
         (K::BELL_OF_OPENING, "silver bell"),
         (K::MAGIC_HARP, "harp"),
         (K::SACK, "bag"),
@@ -378,7 +378,7 @@ fn the_list_is_ukrainian_for_a_ukrainian_hero() {
     ];
     assert_eq!(list[2..6], relics);
     assert!(
-        list.contains(&"  каблучка під назвою Alpha (заручальна)".to_string()),
+        list.contains(&"  каблучка під назвою Alpha (залізна)".to_string()),
         "{list:#?}"
     );
     // and no row shows C's word for a look; a name the hero gave is hers

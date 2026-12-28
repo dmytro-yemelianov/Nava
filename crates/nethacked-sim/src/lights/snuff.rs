@@ -197,7 +197,7 @@ impl SimulationWorld {
             true => Messages::potion_cost_too(self.locale).to_string(),
             false => {
                 let one = self.arena.items[obj].quantity == 1;
-                Messages::in_addition_to_cost(&self.yname_observe(obj), one, self.locale)
+                Messages::in_addition_to_cost(&self.my_your_name_observe(obj), one, self.locale)
             }
         };
         say(events, &line); // the shopkeeper says it

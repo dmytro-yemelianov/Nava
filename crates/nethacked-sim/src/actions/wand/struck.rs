@@ -3,7 +3,7 @@
 use nethacked_arena::{ItemId, ItemLocation};
 use nethacked_data::mondata::{hides_under, nonliving, type_is_pname};
 use nethacked_data::{ItemKindId as K, RoleId};
-use nethacked_i18n::monnam::{monnam_cap, noname_monnam, Article};
+use nethacked_i18n::monnam::{monnam_cap, y_monnam_cap};
 use nethacked_i18n::{grammar, Messages};
 use nethacked_types::{Buc, Coord, ItemClass, TrapType};
 
@@ -362,7 +362,10 @@ impl SimulationWorld {
         let learns = !self.attack.mon_moving || self.attack.zap_oseen;
         if at.is_some_and(|c| self.cansee(c)) {
             if spotted {
-                let who = noname_monnam(&view, Article::The, loc);
+                let who = match view.tame {
+                    true => y_monnam_cap(&view, loc),
+                    false => monnam_cap(&view, loc),
+                };
                 say(events, &Messages::is_resurrected(&who, loc));
                 return learns;
             }

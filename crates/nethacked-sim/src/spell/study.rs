@@ -242,11 +242,25 @@ impl SimulationWorld {
         }
     }
 
+    /// The part of `book_disappears` that speaks: the study of a book that is
+    /// about to be destroyed stops. `obfree` has no log to say it in.
+    // C: part of spell.c book_disappears
+    pub(crate) fn studied_book_goes(&mut self, obj: ItemId, events: &mut Vec<GameEvent>) {
+        let studying = self.moveloop.occupation == Some(Occupation::Studying);
+        if studying && self.spells.spbook.book == Some(obj) {
+            self.stop_occupation(events);
+        }
+    }
+
     /// C `learn()`, the occupation of study: whether she is still busy.
     // C: spell.c learn
     pub(crate) fn learn(&mut self, events: &mut Vec<GameEvent>) -> bool {
-        let known = |id: &ItemId| self.arena.items.contains_key(*id);
-        let Some(book) = self.spells.spbook.book.filter(known) else {
+        // it may be destroyed, or go blank, while she studies it
+        let there = |id: &ItemId| {
+            self.arena.items.contains_key(*id) && self.otyp(*id) != Some(K::SPE_BLANK_PAPER)
+        };
+        let Some(book) = self.spells.spbook.book.filter(there) else {
+            self.spells.spbook.delay = 0;
             return false;
         };
         // lenses give 50% faster reading; 33% smaller read time

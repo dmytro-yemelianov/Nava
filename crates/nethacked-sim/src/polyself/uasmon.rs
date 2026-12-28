@@ -111,8 +111,9 @@ impl SimulationWorld {
         self.propset(Prop::Infravision, sees_heat);
         self.float_vs_flight(); // maybe toggle (BFlying & I_SPECIAL)
         self.polysense();
-        self.marks.uasmon_generation += 1; // note_uasmon_install
-                                           // having just done what it is meant to trigger
+        // note_uasmon_install
+        self.marks.uasmon_generation += 1;
+        // having just done what it is meant to trigger
         self.attack.were_changes = 0;
     }
 

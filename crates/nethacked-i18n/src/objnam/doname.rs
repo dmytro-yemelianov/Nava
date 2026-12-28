@@ -290,6 +290,7 @@ fn corpse_prefix(o: &ObjView, prefix: &str) -> String {
     let cxn = Cxn {
         article: o.quan == 1,
         nocorpse: true,
+        gender: o.corpse_gender,
         ..Cxn::default()
     };
     format!("{} ", corpse_xname(o, prefix, cxn, Locale::En))

@@ -101,7 +101,7 @@ pub const CASES: [Asked; 8] = [
         name: "Tip",
         stage: r#"{"terrain":[{"kind":"box","unlocked":true}]}"#,
         action: ("tip", None, None),
-        text: Text("here, tip it?"),
+        text: Text("here, tip it onto the "),
         answer: "q",
     },
 ];

@@ -88,6 +88,16 @@ impl SimulationWorld {
         }
     }
 
+    /// C `maybe_reset_magic_key(otmp)`: how good the Master Key of Thievery
+    /// is at the lock under way goes by its blessing, which has changed.
+    // C: lock.c maybe_reset_magic_key
+    pub(crate) fn maybe_reset_magic_key(&mut self, otmp: ItemId) {
+        let artifact = self.arena.items[otmp].artifact_id.is_some();
+        if artifact && self.carry.xlock.picktyp == picktyp(self.otyp(otmp)) {
+            self.carry.xlock.magic_key = self.is_magic_key(otmp);
+        }
+    }
+
     /// The lock of a saved world: C saves no `gx.xlock`, so an attempt that was
     /// interrupted starts afresh. The engine also saves a question and an
     /// occupation, in which C cannot save; those keep their lock.

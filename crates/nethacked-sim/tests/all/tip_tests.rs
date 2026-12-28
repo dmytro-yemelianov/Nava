@@ -90,11 +90,10 @@ fn a_chest_is_tipped_out_on_the_floor_in_one_turn() {
     let mut w = room();
     let (chest, things) = filled(&mut w, K::CHEST);
     act(&mut w, ActionAst::Tip);
-    assert_eq!(text(&w), "There is a chest here, tip it?");
+    assert_eq!(text(&w), "There is a chest here, tip it onto the floor?");
     let before = w.scheduler.turn;
-    answer(&mut w, Reply::Yes);
-    assert_eq!(text(&w), "Where to tip the contents of a chest");
-    let said = pick(&mut w, '-');
+    // there is only the floor to choose
+    let said = answer(&mut w, Reply::Yes);
     assert_eq!(said[0], "Objects spill out:");
     assert!(said[1].ends_with(',') && said[2].ends_with('.'), "{said:?}");
     assert!(things.iter().all(|&t| on_floor(&w, t)));
@@ -102,8 +101,7 @@ fn a_chest_is_tipped_out_on_the_floor_in_one_turn() {
     assert_eq!(w.scheduler.turn, before + 1);
     // and again: it is empty
     act(&mut w, ActionAst::Tip);
-    answer(&mut w, Reply::Yes);
-    let said = pick(&mut w, '-');
+    let said = answer(&mut w, Reply::Yes);
     assert!(has(&said, "The chest is empty."), "{said:?}");
 }
 
@@ -144,6 +142,7 @@ fn of_several_containers_one_is_chosen_or_the_pack() {
     filled(&mut w, K::CHEST);
     filled(&mut w, K::SACK);
     held(&mut w, K::APPLE);
+    held(&mut w, K::SACK);
     act(&mut w, ActionAst::Tip);
     assert_eq!(text(&w), "Tip which container?");
     assert_eq!(letters(&w), "abi");
@@ -166,8 +165,7 @@ fn a_locked_or_a_trapped_chest_keeps_its_things() {
         let c = &mut w.arena.items[chest];
         (c.locked, c.trapped) = (!trapped, trapped);
         act(&mut w, ActionAst::Tip);
-        answer(&mut w, Reply::Yes);
-        let said = pick(&mut w, '-');
+        let said = answer(&mut w, Reply::Yes);
         assert_eq!(has(&said, "The chest is locked."), !trapped, "{said:?}");
         let kept = |&t: &ItemId| w.arena.items.get(t).is_none_or(|_| !on_floor(&w, t));
         assert!(things.iter().all(kept));
@@ -216,7 +214,6 @@ fn a_cursed_bag_of_holding_loses_some_of_what_falls_out() {
         w.arena.items[bag].buc = Buc::Cursed;
         act(&mut w, ActionAst::Tip);
         answer(&mut w, Reply::Yes);
-        pick(&mut w, '-');
         lost += things
             .iter()
             .filter(|t| !w.arena.items.contains_key(**t))
@@ -234,14 +231,12 @@ fn a_bag_of_tricks_is_emptied_of_its_monsters() {
     w.arena.items[bag].enchantment = 3;
     let before = w.arena.actors.len();
     tip_held(&mut w, bag);
-    pick(&mut w, '-');
     assert_eq!(w.arena.items[bag].enchantment, 0);
     assert!(w.arena.items[bag].obj.cknown);
     assert!(w.arena.actors.len() >= before + 3);
     let hero = &mut w.arena.actors[w.player_id];
     (hero.hp, hero.max_hp) = (500, 500);
-    tip_held(&mut w, bag);
-    let said = pick(&mut w, '-');
+    let said = tip_held(&mut w, bag);
     assert!(has(&said, "It's empty."), "{said:?}");
 }
 
@@ -252,8 +247,7 @@ fn a_horn_of_plenty_spills_all_its_food() {
     let horn = held(&mut w, K::HORN_OF_PLENTY);
     w.arena.items[horn].enchantment = 4;
     w.arena.items[horn].buc = Buc::Blessed;
-    tip_held(&mut w, horn);
-    let said = pick(&mut w, '-');
+    let said = tip_held(&mut w, horn);
     let spilt = said.iter().filter(|l| l.contains("spill")).count();
     assert_eq!(spilt, 4, "{said:?}");
     let floor = w.arena.items_at_floor(w.hero_coord());
@@ -294,8 +288,7 @@ fn what_falls_out_of_a_shops_chest_is_not_hers() {
     let ware = pack::floor(&mut w, K::DAGGER, 1, here);
     w.arena.items[ware].location = ItemLocation::InContainer(chest);
     act(&mut w, ActionAst::Tip);
-    answer(&mut w, Reply::Yes);
-    let said = pick(&mut w, '-');
+    let said = answer(&mut w, Reply::Yes);
     assert_eq!(said[0], "An object spills out.");
     assert!(has(&said, "drops to the "), "{said:?}");
     assert!(on_floor(&w, ware));

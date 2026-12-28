@@ -77,8 +77,9 @@ impl SimulationWorld {
         self.role_name().chars().take(3).collect()
     }
 
-    /// C `com_pager_core(section, msgid, showerror, rawtext)`: the text `msgid` of `section` in `quest.lua`, or in the text
-    /// `source` of a test. False when there is none.
+    /// C `com_pager_core(section, msgid, showerror, rawtext)`: the text `msgid`
+    /// of `section` in `quest.lua`, or in the text `source` of a test. False when
+    /// there is none.
     // not modelled: the texts in Ukrainian (F195)
     // C: questpgr.c com_pager_core
     fn com_pager_core(

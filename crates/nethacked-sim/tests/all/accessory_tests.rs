@@ -330,7 +330,7 @@ fn every_ring_and_amulet_puts_on() {
 
 /// The trace's Valkyrie, her starting kit with its oil lamp (`e`), at (10,5)
 /// on a lit floor.
-fn trace_world(t: &Trace) -> SimulationWorld {
+fn trace_world(t: &Trace, kit: usize) -> SimulationWorld {
     let config = CharacterConfig {
         name: "wizard".into(),
         role: RoleId::Valkyrie,
@@ -342,7 +342,7 @@ fn trace_world(t: &Trace) -> SimulationWorld {
     };
     let mut w = (1..)
         .map(|seed| SimulationWorld::new_with_character(seed, config.clone()))
-        .find(|w| w.arena.items_carried_by(w.player_id).len() == 5)
+        .find(|w| w.arena.items_carried_by(w.player_id).len() == kit)
         .unwrap();
     w.set_locale(Locale::En);
     let pid = w.player_id;
@@ -367,14 +367,14 @@ fn unidentified(w: &mut SimulationWorld, id: ItemId) {
 #[test]
 fn ring_levitation_replays_the_trace() {
     let t = oracle::load("ring-levitation");
-    let mut w = trace_world(&t);
+    let mut w = trace_world(&t, 5); // she has the lamp
     let way = w.hero_coord();
     support_made::stairs_at(&mut w, way, false);
     let ring = carry(&mut w, K::RIN_LEVITATION, Buc::Uncursed);
     unidentified(&mut w, ring);
-    // the trace's game shows levitation as a granite ring
-    let granite = ObjIdx::all().find(|i| objclass(*i).descr == Some("granite"));
-    w.set_oc_descr_idx(K::RIN_LEVITATION, granite.unwrap());
+    // the trace's game shows levitation as an engagement ring
+    let shown = ObjIdx::all().find(|i| objclass(*i).descr == Some("engagement"));
+    w.set_oc_descr_idx(K::RIN_LEVITATION, shown.unwrap());
     assert!(!w.oc_name_known(K::RIN_LEVITATION));
     w.attach_tape(oracle::draws(&t));
     let mut events = put_on(&mut w, ring, Some(RingHand::Right));
@@ -390,7 +390,7 @@ fn ring_levitation_replays_the_trace() {
 #[test]
 fn amulet_strangulation_replays_the_trace() {
     let t = oracle::load("amulet-strangulation");
-    let mut w = trace_world(&t);
+    let mut w = trace_world(&t, 4); // no lamp
     let amulet = carry(&mut w, K::AMULET_OF_STRANGULATION, Buc::Uncursed);
     unidentified(&mut w, amulet);
     // the last draw of the death is the bones'

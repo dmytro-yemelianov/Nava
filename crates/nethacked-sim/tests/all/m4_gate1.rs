@@ -305,10 +305,10 @@ fn names_events_world(t: &Trace) -> (SimulationWorld, Vec<ItemId>) {
     w.level.set_tile(here, Tile::Room);
     oracle::hero_from_header(&mut w, t);
     for (kind, look) in [
-        (K::FUMBLE_BOOTS, "riding boots"),
-        (K::RIN_PROTECTION, "black onyx"),
-        (K::POT_SLEEPING, "effervescent"),
-        (K::SCR_TELEPORTATION, "ETAOIN SHRDLU"),
+        (K::FUMBLE_BOOTS, "jungle boots"),
+        (K::RIN_PROTECTION, "opal"),
+        (K::POT_SLEEPING, "golden"),
+        (K::SCR_TELEPORTATION, "ABRA KA DABRA"),
     ] {
         w.set_oc_name_known(kind, false);
         set_look(&mut w, kind, look);
@@ -328,8 +328,8 @@ fn names_events_world(t: &Trace) -> (SimulationWorld, Vec<ItemId>) {
         made.push(id);
     }
     // the setup names no enchantment for the ring: the trace's game drew the
-    // +1 that its `P` line shows
-    w.arena.items[made[4]].enchantment = 1;
+    // -1 that its `P` line shows
+    w.arena.items[made[4]].enchantment = -1;
     (w, made)
 }
 
@@ -366,13 +366,13 @@ fn replay_names_events(upto: Upto) {
         "Weapons",
         "3 daggers",
         "Armor",
-        "a pair of riding boots",
+        "a pair of jungle boots",
         "Scrolls",
-        "a scroll labeled ETAOIN SHRDLU",
+        "a scroll labeled ABRA KA DABRA",
         "Potions",
-        "an effervescent potion",
+        "a golden potion",
         "Rings",
-        "a black onyx ring",
+        "an opal ring",
     ];
     assert_eq!(seg[0].menus, floor_menu);
     // `i`: the pack with its headings, unidentified
@@ -413,7 +413,7 @@ fn replay_names_events(upto: Upto) {
         return;
     }
 
-    // `P`, `e`, right: the ring teaches its type and shows its +1
+    // `P`, `e`, right: the ring teaches its type and shows its -1
     w.attach_tape(seg[5].draws.clone());
     let item = position(&w, made[4]);
     let hand = Some(RingHand::Right);

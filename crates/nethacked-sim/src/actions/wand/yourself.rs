@@ -32,6 +32,8 @@ impl SimulationWorld {
         let Some(otyp) = self.otyp(obj) else {
             return 0;
         };
+        // dozap() tracks the wand being zapped
+        let tracked = self.attack.current_wand == Some(obj);
         let (damage, learn_it) = match otyp {
             K::WAN_STRIKING | K::SPE_FORCE_BOLT => self.bash_self(obj, ordinary, events),
             K::WAN_LIGHTNING => self.shock_self(events),
@@ -65,7 +67,8 @@ impl SimulationWorld {
             _ => (0, self.change_self(obj, otyp, events)),
         };
         // C does not come back from the hero's death
-        if learn_it && self.ending.game.is_none() {
+        let used_up = tracked && self.attack.current_wand.is_none();
+        if learn_it && !used_up && self.ending.game.is_none() {
             self.learnwand(obj);
         }
         damage
@@ -357,7 +360,7 @@ impl SimulationWorld {
                 let state = &mut self.arena.items[otmp].obj;
                 state.lknown = true;
                 state.cknown |= !cat;
-            } else if otyp == Some(K::TIN) {
+            } else if matches!(otyp, Some(K::TIN | K::EGG)) {
                 self.arena.items[otmp].obj.known = true;
             }
         }

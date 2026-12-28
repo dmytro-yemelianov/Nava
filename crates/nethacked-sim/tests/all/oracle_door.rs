@@ -75,7 +75,7 @@ fn door_opens_or_resists_as_in_c() {
         assert_eq!(w.scheduler.turn, moves, "{name}: moves");
         resisted += usize::from(!opened);
     }
-    assert_eq!(resisted, 1, "door-open-07 resists, the others open");
+    assert_eq!(resisted, 4, "door-open-03, -04, -05 and -11 resist");
 }
 
 #[test]

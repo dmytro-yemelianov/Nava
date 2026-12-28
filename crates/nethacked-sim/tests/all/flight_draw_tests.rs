@@ -165,6 +165,18 @@ fn a_flight_into_the_dark_is_drawn_while_she_sees_it() {
     );
 }
 
+// C: display.c tmp_at: the tether is drawn between two squares she sees
+#[test]
+fn a_tether_in_the_dark_is_drawn_where_she_sees_both_its_ends() {
+    let (mut w, aklys) = hero_with(K::AKLYS);
+    w.set_uwep(Some(aklys));
+    w.level.lit = Some(vec![vec![false; ROWNO]; COLNO]);
+    w.vision_recalc();
+    let drawn = drawn(&throw_east(&mut w, 1));
+    assert!(drawn.concat().iter().all(|c| c.x == 11), "{drawn:?}");
+    assert_eq!(w.uwep(), Some(aklys));
+}
+
 // C: display.c tmp_at (cansee)
 #[test]
 fn a_blind_hero_sees_no_flight() {

@@ -346,7 +346,7 @@ mod wear_form;
 pub use wear_form::FormRefusal;
 
 pub use kick::{CannotKick, Evasion, KickLine, WoundedLeg};
-pub use loot::{CannotLoot, LootRow, QuantumCat};
+pub use loot::{CannotLoot, LootRow, LootWhat, QuantumCat};
 pub use loot_mon::{LootAt, LootBack};
 pub use stacks::{Fixture, LiftFrom};
 pub use tip::{HornGift, SpillEnd, Spillage};

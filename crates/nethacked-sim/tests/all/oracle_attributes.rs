@@ -109,9 +109,9 @@ fn a_blessed_potion_of_gain_ability_raises_every_attribute() {
 fn a_potion_of_restore_ability_restores_the_lost_attribute() {
     let t = oracle::load("quaff-restore-ability");
     let (mut w, idx) = world(&t, "potion of restore ability", Buc::Uncursed);
-    // The scenario's potion of sickness took Dex from 11 to 6; the other
+    // The scenario's potion of sickness took Cha from 7 to 3; the other
     // attributes are at their maximum, which the end state shows.
-    w.progress.attr_max[Attr::Dex.index()] = 11;
-    assert_eq!(t.end["Dx"], "11");
+    w.progress.attr_max[Attr::Cha.index()] = 7;
+    assert_eq!(t.end["Ch"], "7");
     replay("quaff-restore-ability", w, idx);
 }

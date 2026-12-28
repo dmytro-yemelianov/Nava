@@ -29,7 +29,7 @@ impl SimulationWorld {
         let (mut notcaught, mut hits_thrower, mut dmg) = (false, false, 0);
         if self.rn2(100) != 0 {
             // it made it back to thrower's location
-            at = self.mtoss_flies_back(magr, otmp, at, tethered, events);
+            at = self.mtoss_flies_back(magr, otmp, at, events);
             if !impaired && self.rn2(100) != 0 {
                 self.mtoss_caught(magr, otmp, tethered, events);
             } else {
@@ -84,13 +84,12 @@ impl SimulationWorld {
         magr: ActorId,
         otmp: ItemId,
         at: Coord,
-        tethered: bool,
         events: &mut Vec<GameEvent>,
     ) -> Coord {
         let home = self.arena.actors[magr].coord;
         let way = |a: usize, b: usize| (a as isize - b as isize).signum();
         let way = (way(at.x, home.x), way(at.y, home.y));
-        self.draw_flight_back(otmp, (at, home), way, tethered, events);
+        self.draw_flight_back(otmp, (at, home), way, events);
         home
     }
 

@@ -2,7 +2,8 @@
 
 use nethacked_arena::ItemId;
 use nethacked_data::mondata::{
-    acidic, carnivorous, flesh_petrifies, herbivorous, poisonous, type_is_pname, vegan, vegetarian,
+    acidic, carnivorous, flesh_petrifies, herbivorous, noncorporeal, poisonous, type_is_pname,
+    vegan, vegetarian,
 };
 use nethacked_data::{ItemKindId as K, MonsterSpeciesId as M, Prop};
 use nethacked_i18n::objnam::Cxn;
@@ -261,6 +262,13 @@ impl SimulationWorld {
             return; // she was told so; don't add "it tastes okay"
         }
         let def = &self.ruleset.monsters[mnum];
+        if noncorporeal(def) {
+            let line = match hallu {
+                true => MealLine::TastesFunny,
+                false => MealLine::TastesRemarkable,
+            };
+            return say(events, line.text(self.locale));
+        }
         let (veggy, vegan) = (vegetarian(def), vegan(def));
         let (meat_eater, plant_eater) = self
             .youmonst_data()

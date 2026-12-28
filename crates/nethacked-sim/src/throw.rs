@@ -55,6 +55,8 @@ pub(crate) struct Shot {
     pub(crate) kicked: bool,
     /// C `iflags.returning_missile`.
     pub(crate) returning: bool,
+    /// C `tethered_weapon`: a wielded aklys, whose tether has not come off.
+    pub(crate) tethered: bool,
     /// C `context.objsplit`: the last part split off and its stack.
     pub(crate) split: Option<(ItemId, ItemId)>,
 }
@@ -79,6 +81,7 @@ impl Shot {
             thrown: None,
             kicked: false,
             returning: false,
+            tethered: false,
             split: None,
         }
     }

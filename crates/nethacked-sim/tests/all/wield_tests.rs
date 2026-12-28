@@ -445,8 +445,18 @@ fn swap_and_twoweapon_trace_replays() {
         let t = oracle::load(&name);
         let mut w = hero(RoleId::Valkyrie);
         oracle::hero_from_header(&mut w, &t);
-        let spear = carry(&mut w, K::SPEAR, Buc::Uncursed, 1, 1);
-        let dagger = carry(&mut w, K::DAGGER, Buc::Uncursed, 0, 1);
+        // u_init's draws of her kit and her hand are not in the trace: its
+        // text tells them
+        let kit = oracle::messages(&t);
+        let buc = |i: usize| match kit[i].contains(" blessed ") {
+            true => Buc::Blessed,
+            false => Buc::Uncursed,
+        };
+        let spear = carry(&mut w, K::SPEAR, buc(1), 1, 1);
+        let dagger = carry(&mut w, K::DAGGER, buc(0), 0, 1);
+        if kit[0].contains("left hand") {
+            w.hero.uhandedness = nethacked_types::Handedness::Left;
+        }
         w.set_uwep(Some(spear));
         w.set_uswapwep(Some(dagger));
         let golem = target(&mut w, MonsterSpeciesId::STRAW_GOLEM, 10, 20);
@@ -463,7 +473,11 @@ fn swap_and_twoweapon_trace_replays() {
         let (said, took) = act(&mut w, ActionAst::Swap);
         assert_eq!((said.as_slice(), took), (&msgs[..2], true), "{name}");
         let (said, took) = act(&mut w, ActionAst::TwoWeapon);
-        assert_eq!((said.as_slice(), took), (&msgs[2..3], true), "{name}");
+        // it takes the turn if rnd(20) is more than her dexterity
+        let draws = oracle::draws(&t);
+        let rnd = draws.iter().find(|d| d.site.starts_with("dotwoweapon"));
+        let slow = rnd.unwrap().result > t.header["Dx"].parse::<i64>().unwrap();
+        assert_eq!((said.as_slice(), took), (&msgs[2..3], slow), "{name}");
         let hp = w.arena.actors[golem].hp;
         let events = w.step_player_action(ActionAst::MeleeAttack(EAST));
         assert_eq!(w.tape_left(), 0, "{name}: C draws Rust did not make");
