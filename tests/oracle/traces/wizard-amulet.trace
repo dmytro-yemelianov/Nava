@@ -24,7 +24,7 @@
 # debug_flags: mongen=on hunger=off
 # seed: 1
 # now: 1797163200
-# script-hash: 8325889163120062
+# script-hash: 1fd61940730e50c2
 # end-St: 3
 # end-Dx: 11
 # end-Co: 18
@@ -72,7 +72,7 @@ level floor
 level regions n=0 list=[]
 level timers n=0 list=[]
 mon 65 mnum=285 species=285 cham=-1 x=9 y=5 mux=0 muy=0 mhp=140 mhpmax=140 m_lev=30 movement=12 mtame=0 mpeaceful=0 malign=20 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] iswiz=1 meverseen=1 mstrategy=2684354560 minvent=[{"o_id":67,"otyp":315,"quan":1,"spe":0,"corpsenm":0,"owt":20,"cursed":1,"known":1,"age":1}]
-hero x=8 y=5 dnum=0 dlevel=1 hp=2000 hpmax=2000 ulevel=1 str=21 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=1 moves=2 ident=71 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=6 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=0 ux0=50 uy0=13 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=2 uenmax=2 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=1 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 multi=0 mon_moving=0 int=7 wis=8 dex=14 con=18 cha=8 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[2,0,0,352321536]] track={"cnt":1,"pnt":1,"sq":[[8,5]]} pack=[{"o_id":59,"otyp":27,"quan":1,"spe":1,"corpsenm":-1,"owt":30,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":256,"invlet":97},{"o_id":60,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":1024,"invlet":98},{"o_id":62,"otyp":150,"quan":1,"spe":3,"corpsenm":-1,"owt":30,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":8,"invlet":99},{"o_id":63,"otyp":293,"quan":1,"spe":0,"corpsenm":-1,"owt":20,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":100},{"o_id":68,"otyp":233,"quan":1,"spe":0,"corpsenm":-1,"owt":2,"known":1,"age":1,"invlet":101},{"o_id":69,"otyp":213,"quan":1,"spe":0,"corpsenm":-1,"owt":20,"blessed":1,"dknown":1,"age":1,"owornmask":65536,"invlet":102}]
+hero x=8 y=5 dnum=0 dlevel=1 hp=2000 hpmax=2000 ulevel=1 str=21 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=1 moves=2 ident=71 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=6 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=0 ux0=50 uy0=13 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=2 uenmax=2 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=1 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 multi=0 mon_moving=0 int=7 wis=8 dex=14 con=18 cha=8 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[2,0,0,352321536]] track={"cnt":1,"pnt":1,"sq":[[8,5]]} spells=[] skills=[[1,2,4,20],[3,1,4,0],[4,1,3,0],[5,1,3,0],[6,1,3,0],[7,1,4,0],[8,1,4,0],[9,1,2,0],[14,1,4,0],[15,1,2,0],[16,1,3,0],[17,2,4,20],[18,1,2,0],[19,1,3,0],[21,1,2,0],[28,1,2,0],[33,1,2,0],[35,1,4,0],[36,1,3,0],[37,1,3,0]] weaponslots=0 skillsadvanced=0 mh=0 mhmax=0 mtimedone=0 ulevelmax=1 macurr=[0,0,0,0,0,0] mamax=[0,0,0,0,0,0] amax=[21,7,8,14,18,8] uhpinc=[16] ueninc=[2] uspellprot=0 usptime=0 uspmtime=0 ugifts=0 lastinvnr=5 umconf=0 pack=[{"o_id":59,"otyp":27,"quan":1,"spe":1,"corpsenm":-1,"owt":30,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":256,"invlet":97},{"o_id":60,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":1024,"invlet":98},{"o_id":62,"otyp":150,"quan":1,"spe":3,"corpsenm":-1,"owt":30,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":8,"invlet":99},{"o_id":63,"otyp":293,"quan":1,"spe":0,"corpsenm":-1,"owt":20,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":100},{"o_id":68,"otyp":233,"quan":1,"spe":0,"corpsenm":-1,"owt":2,"known":1,"age":1,"invlet":101},{"o_id":69,"otyp":213,"quan":1,"spe":0,"corpsenm":-1,"owt":20,"blessed":1,"dknown":1,"age":1,"owornmask":65536,"invlet":102}]
 vitals 285 born=1 died=0 flags=1
 achieved list=[6]
 cmd key m
@@ -3651,7 +3651,7 @@ rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
 rng rn2(6)=0 @mhitm_knockback uhitm.c:5286
 sq 8 5 pile=[{"o_id":62,"otyp":150,"quan":1,"spe":3,"corpsenm":-1,"owt":30,"cursed":1,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":99}]
 mon 91 mspec_used=1
-hero str=118 umonnum=200 ac=2 mfemale=1 props=[[2,0,0,83886080],[6,0,0,268435456],[7,0,0,268435456],[8,0,0,268435456],[26,393216,0,43]] pack=[{"o_id":59,"otyp":27,"quan":1,"spe":1,"corpsenm":-1,"owt":30,"cursed":1,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":97},{"o_id":60,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"cursed":1,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":1024,"invlet":98},{"o_id":63,"otyp":293,"quan":1,"spe":0,"corpsenm":-1,"owt":20,"cursed":1,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":100},{"o_id":68,"otyp":233,"quan":1,"spe":0,"corpsenm":-1,"owt":2,"cursed":1,"known":1,"age":1,"invlet":101}]
+hero str=118 umonnum=200 ac=2 mfemale=1 props=[[2,0,0,83886080],[6,0,0,268435456],[7,0,0,268435456],[8,0,0,268435456],[26,393216,0,43]] mh=37 mhmax=37 mtimedone=91 macurr=[3,7,8,14,18,8] mamax=[21,7,8,14,18,8] amax=[118,7,8,14,18,8] pack=[{"o_id":59,"otyp":27,"quan":1,"spe":1,"corpsenm":-1,"owt":30,"cursed":1,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":97},{"o_id":60,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"cursed":1,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":1024,"invlet":98},{"o_id":63,"otyp":293,"quan":1,"spe":0,"corpsenm":-1,"owt":20,"cursed":1,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":100},{"o_id":68,"otyp":233,"quan":1,"spe":0,"corpsenm":-1,"owt":2,"cursed":1,"known":1,"age":1,"invlet":101}]
 vitals 200 born=0 died=0 flags=8
 ret mattacku 0
 rng rn2(5)=3 @distfleeck monmove.c:539
@@ -3663,6 +3663,7 @@ msg The iron golem hits!
 rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
 rng rn2(6)=3 @mhitm_knockback uhitm.c:5286
 rng rn2(3)=0 @passiveum mhitu.c:2534
+hero mh=11
 ret mattacku 0
 rng rn2(5)=1 @distfleeck monmove.c:539
 mon 88 movement=0
@@ -3688,7 +3689,7 @@ rng d(1,4)=1 @hitmu mhitu.c:1191
 msg The silver dragon hits again!
 rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
 rng rn2(6)=5 @mhitm_knockback uhitm.c:5286
-hero hp=656 str=3 umonnum=342 ac=10 multi=-1 multi_reason="moving through the air" props=[[2,0,0,352321536],[26,393216,0,43]]
+hero hp=656 str=3 umonnum=342 ac=10 multi=-1 multi_reason="moving through the air" props=[[2,0,0,352321536],[26,393216,0,43]] mh=0 mhmax=0 mtimedone=0 amax=[21,7,8,14,18,8]
 ret mattacku 0
 rng rn2(5)=1 @distfleeck monmove.c:539
 mon 87 movement=12
@@ -3950,7 +3951,7 @@ rng rnd(2)=1 @mon_poly mhitm.c:1210
 rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
 rng rn2(6)=4 @mhitm_knockback uhitm.c:5286
 mon 91 mspec_used=1
-hero umonnum=6 ac=8 props=[[2,0,0,83886080],[3,0,0,268435456],[6,0,0,268435456],[7,0,0,268435456],[8,0,0,268435456],[15,0,0,268435456],[26,393216,0,41]]
+hero umonnum=6 ac=8 props=[[2,0,0,83886080],[3,0,0,268435456],[6,0,0,268435456],[7,0,0,268435456],[8,0,0,268435456],[15,0,0,268435456],[26,393216,0,41]] mh=6 mhmax=6 mtimedone=612 amax=[18,7,8,14,18,8]
 ret mattacku 0
 rng rn2(5)=0 @distfleeck monmove.c:539
 mon 89 movement=0
@@ -3969,7 +3970,7 @@ msg The iron golem is splashed by acid!
 rng rn2(30)=15 @passiveum mhitu.c:2488
 rng rn2(6)=0 @passiveum mhitu.c:2490
 mon 89 mhp=113
-hero umonnum=342 ac=10 props=[[2,0,0,352321536],[26,393216,0,41]] pack=[{"o_id":59,"otyp":27,"quan":1,"spe":1,"corpsenm":-1,"owt":30,"cursed":1,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":97},{"o_id":60,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"cursed":1,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":1024,"invlet":98},{"o_id":63,"otyp":293,"quan":1,"spe":0,"corpsenm":-1,"owt":20,"cursed":1,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":100},{"o_id":68,"otyp":233,"quan":1,"spe":0,"corpsenm":-1,"owt":2,"cursed":1,"known":1,"dknown":1,"age":1,"invlet":101}]
+hero umonnum=342 ac=10 props=[[2,0,0,352321536],[26,393216,0,41]] mh=0 mhmax=0 mtimedone=0 amax=[21,7,8,14,18,8] pack=[{"o_id":59,"otyp":27,"quan":1,"spe":1,"corpsenm":-1,"owt":30,"cursed":1,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":97},{"o_id":60,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"cursed":1,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":1024,"invlet":98},{"o_id":63,"otyp":293,"quan":1,"spe":0,"corpsenm":-1,"owt":20,"cursed":1,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":100},{"o_id":68,"otyp":233,"quan":1,"spe":0,"corpsenm":-1,"owt":2,"cursed":1,"known":1,"dknown":1,"age":1,"invlet":101}]
 ret mattacku 0
 rng rn2(5)=1 @distfleeck monmove.c:539
 mon 88 movement=0
@@ -4233,7 +4234,7 @@ rng rnd(2)=2 @mon_poly mhitm.c:1210
 rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
 rng rn2(6)=0 @mhitm_knockback uhitm.c:5286
 mon 91 mspec_used=2
-hero str=118 umonnum=41 ac=-4 props=[[2,0,0,83886080],[8,0,0,268435456],[26,393216,0,40]]
+hero str=118 umonnum=41 ac=-4 props=[[2,0,0,83886080],[8,0,0,268435456],[26,393216,0,40]] mh=20 mhmax=20 mtimedone=93 amax=[118,7,8,14,18,8]
 ret mattacku 0
 rng rn2(5)=2 @distfleeck monmove.c:539
 mon 89 movement=0
@@ -4246,6 +4247,7 @@ rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
 rng rn2(6)=0 @mhitm_knockback uhitm.c:5286
 rng rnd(4)=1 @hitmu mhitu.c:1213
 rng rn2(3)=0 @passiveum mhitu.c:2534
+hero mh=3
 ret mattacku 0
 rng rn2(5)=0 @distfleeck monmove.c:539
 mon 88 movement=0
@@ -4273,7 +4275,7 @@ rng rn2(2)=1 @mhitm_knockback uhitm.c:5391
 msg The silver dragon knocks you back with a forceful blow!
 msg You bump into a xan.
 rng rn2(4)=2 @mhitm_knockback uhitm.c:5414
-hero hp=136 str=3 umonnum=342 ac=10 multi=-2 multi_reason="moving through the air" props=[[2,0,0,352321536],[26,393216,0,40]]
+hero hp=136 str=3 umonnum=342 ac=10 multi=-2 multi_reason="moving through the air" props=[[2,0,0,352321536],[26,393216,0,40]] mh=0 mhmax=0 mtimedone=0 amax=[21,7,8,14,18,8]
 ret mattacku 0
 rng rn2(5)=4 @distfleeck monmove.c:539
 mon 87 movement=12
@@ -4700,7 +4702,7 @@ rng rn2(500)=244 @newman polyself.c:466
 msg You feel like a new woman!
 rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
 rng rn2(6)=1 @mhitm_knockback uhitm.c:5286
-hero hp=83 hpmax=1587 ulevel=3 uhunger=744 uexp=75 uen=9 uenmax=9 dex=16 cha=9 props=[[2,0,0,352321536],[26,393216,0,44],[42,0,0,16777216]]
+hero hp=83 hpmax=1587 ulevel=3 uhunger=744 uexp=75 uen=9 uenmax=9 dex=16 cha=9 props=[[2,0,0,352321536],[26,393216,0,44],[42,0,0,16777216]] weaponslots=2 ulevelmax=3 amax=[21,7,8,16,18,9] uhpinc=[16,10,13] ueninc=[2,4,3]
 ret mattacku 0
 rng rn2(5)=0 @distfleeck monmove.c:539
 mon 89 movement=0
@@ -4891,7 +4893,7 @@ rng rnd(2)=1 @mon_poly mhitm.c:1210
 rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
 rng rn2(6)=4 @mhitm_knockback uhitm.c:5286
 mon 91 mspec_used=1
-hero umonnum=33 ac=5 props=[[2,0,0,83886080],[26,393216,0,43],[36,0,0,268435456],[42,0,0,16777216]]
+hero umonnum=33 ac=5 props=[[2,0,0,83886080],[26,393216,0,43],[36,0,0,268435456],[42,0,0,16777216]] mh=19 mhmax=19 mtimedone=627 macurr=[3,7,8,12,18,9] mamax=[21,7,8,16,18,9] amax=[18,7,8,16,18,9]
 ret mattacku 0
 rng rn2(5)=2 @distfleeck monmove.c:539
 mon 89 movement=0
@@ -4903,7 +4905,7 @@ rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
 rng rn2(6)=2 @mhitm_knockback uhitm.c:5286
 msg You return to human form!
 msg Your movements are now unencumbered.
-hero umonnum=342 ac=10 props=[[2,0,0,352321536],[26,393216,0,43],[42,0,0,16777216]]
+hero umonnum=342 ac=10 props=[[2,0,0,352321536],[26,393216,0,43],[42,0,0,16777216]] mh=0 mhmax=0 mtimedone=0 amax=[21,7,8,16,18,9]
 ret mattacku 0
 rng rn2(5)=1 @distfleeck monmove.c:539
 mon 88 movement=0

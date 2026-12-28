@@ -3,7 +3,9 @@
 ; the priest 500 (a cross-aligned priest takes it all the same), then attacks him
 ; (`F`; she confirms): he turns hostile and her god strikes
 @turns
-@want ^msg .*forbidding
+@want ^msg .*forbidding.*^msg .*gets angry!
+@reseed
+@retry 600
 @cap 400
 @timeout 60
 setup

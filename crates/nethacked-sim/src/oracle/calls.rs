@@ -330,6 +330,9 @@ where
                 l.end_group();
                 let name = line.words.first().cloned().unwrap_or_default();
                 if cap.is_none() && name == function {
+                    // before the call C has looked round, and told her of her load (`go.oldcap`)
+                    l.world.vision_recalc();
+                    l.world.progress.last_reported_encumbrance = l.world.hero_encumbrance();
                     cap = Some(Capture::new(line, i, stack.len(), l.world.clone()));
                 }
                 stack.push(name);
@@ -340,7 +343,7 @@ where
                     let mut c = cap.take().expect("capture");
                     let ret = line.words.get(1).cloned();
                     c.ret = line;
-                    finish_call(&mut report, &mut f, &l, c, ret);
+                    finish_call(&mut report, &mut f, &mut l, c, ret);
                 }
             }
             _ => cap.iter_mut().for_each(|c| c.touch(&line)),

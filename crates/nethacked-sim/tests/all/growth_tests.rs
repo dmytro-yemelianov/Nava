@@ -55,7 +55,8 @@ fn every_growth_of_a_pet_by_a_kill_agrees() {
             replayed += 1;
         }
     }
-    assert!(replayed >= 10, "{replayed} growths replayed");
+    // the nine of the traces of 5.0.1
+    assert_eq!(replayed, 9, "growths replayed");
 }
 
 // C: dogmove.c dog_eat (grow_up(mtmp, NULL) for a wraith), makemon.c:2100

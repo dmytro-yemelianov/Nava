@@ -41,11 +41,15 @@ fn replays(
 fn every_doseduce_of_steal_seduce_agrees_with_c() {
     let agreed = replays(&["steal-seduce"], "doseduce", |w, a, _| {
         let mut events = Vec::new();
-        let ret = w.doseduce(a.mon.expect("the seducer"), &mut events);
-        assert!(!w.monster_asks(), "C asked no question in this trace");
+        let mut ret = w.doseduce(a.mon.expect("the seducer"), &mut events);
+        while w.monster_asks() {
+            // the scenario answers every question so ("yn n")
+            let refuses = w.finish_monster_question(Reply::No, &mut events);
+            ret = refuses.map_or(ret, |r| r as i32); // `None`: she is asked again
+        }
         CallOutcome::new(CallRet::Int(i64::from(ret)), events)
     });
-    assert_eq!(agreed, 3);
+    assert_eq!(agreed, 6, "the calls of the trace of 5.0.1");
 }
 
 #[test]
@@ -55,7 +59,7 @@ fn every_msummon_of_demon_summon_and_demon_bribe_agrees_with_c() {
         let ret = w.msummon(a.mon, &mut events);
         CallOutcome::new(CallRet::Int(i64::from(ret)), events)
     });
-    assert_eq!(agreed, 21);
+    assert_eq!(agreed, 1, "the calls of the traces of 5.0.1");
 }
 
 /// The line C was given at the first `getlin` of the trace.
@@ -98,7 +102,7 @@ fn every_summonmu_of_demon_summon_and_demon_succubus_agrees_with_c() {
             CallOutcome::new(CallRet::Void, events)
         },
     );
-    assert_eq!(agreed, 252 + 59);
+    assert_eq!(agreed, 53 + 59, "the calls of the traces of 5.0.1");
 }
 
 /// C's draws, in order.

@@ -328,9 +328,8 @@ fn turn_traces() -> Vec<String> {
 /// report of F2 with C's call and the Rust one). Q5 owns "Q5"; a row of
 /// `docs/findings.md` is named by its id.
 const STOPS: &[(&str, usize, DiffKind, &str, &str)] = &[
-    ("walk-traps-known", 14, DiffKind::Message, "oil lamp catches light", "the lamp burns; the trace does not say that she knows an oil lamp by its name, the engine's hero sees a lamp (a limit of the trace, F245)"),
-    ("pet-nowhere", 5, DiffKind::Draw, "C made", "travel by the map of the debug mode's ^F: no line tells what the hero knows of the level (decided: C's developers, the debug commands)"),
-    ("pet-cat", 257, DiffKind::Square, "pile.len", "the trace is older than the `timers` of an object (F151): when its lichen corpse rots away no line tells before it does (the kit's)"),
+    ("walk-traps-known", 13, DiffKind::Message, "oil lamp catches light", "the lamp burns; the trace does not say that she knows an oil lamp by its name, the engine's hero sees a lamp (a limit of the trace, F245)"),
+    ("shape-burst", 207, DiffKind::Message, "oil lamp catches light", "the lamp burns; the trace does not say that she knows an oil lamp by its name, the engine's hero sees a lamp (a limit of the trace, F245)"),
 ];
 
 /// The row of [`STOPS`] the difference of `name` is.

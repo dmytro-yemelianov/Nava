@@ -99,7 +99,8 @@ const UNMARKED: [&str; 17] = [
     "l2b", "l3b",
 ];
 
-/// The traces whose hero's line has the `@magic` fields, and M8a's and M8b's.
+/// The traces whose hero's line has the `@magic` fields, and M8a's and M8b's; not a scene of
+/// calls alone (without `@turns` no line tells the world between two commands).
 fn magic_traces() -> Vec<String> {
     let files = std::fs::read_dir(format!("{ROOT}/traces")).expect("the traces");
     let unmarked = |p: &std::path::Path| {
@@ -111,12 +112,19 @@ fn magic_traces() -> Vec<String> {
         .map(|e| e.expect("a file").path())
         .filter(|p| p.extension().is_some_and(|x| x == "trace"))
         .filter(|p| {
-            unmarked(p) || std::fs::read_to_string(p).is_ok_and(|t| t.contains(" spells=["))
+            let marked = std::fs::read_to_string(p).is_ok_and(|t| t.contains(" spells=["));
+            unmarked(p) || marked && has_turns(p)
         })
         .filter_map(|p| p.file_stem().map(|s| s.to_string_lossy().into_owned()))
         .collect();
     names.sort();
     names
+}
+
+/// The scene has a line of the world after each command.
+fn has_turns(trace: &std::path::Path) -> bool {
+    let name = trace.file_stem().and_then(|n| n.to_str());
+    name.is_some_and(|n| script(n).iter().any(|line| line == "@turns"))
 }
 
 /// The lines of the trace's script.

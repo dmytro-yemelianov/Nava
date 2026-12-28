@@ -40,11 +40,12 @@ fn before_each_command(t: &Trace, key: &str) -> Vec<(usize, SimulationWorld)> {
 }
 
 /// What C did from event `i` on, up to the first state line: the draws after
-/// the one at `site`, and the messages after it.
+/// the one at `site`, and the messages after it, before the monsters move (`distfleeck`).
 fn after_site(t: &Trace, i: usize, site: &str) -> (Vec<Draw>, Vec<String>) {
     let (mut draws, mut msgs, mut past) = (Vec::new(), Vec::new(), false);
     for e in &t.events[i..] {
         match e {
+            TraceEvent::Rng(d) if past && d.site.starts_with("distfleeck ") => break,
             TraceEvent::Rng(d) if past => draws.push(d.clone()),
             TraceEvent::Rng(d) => past = d.site.starts_with(site),
             TraceEvent::Msg(m) if past => msgs.push(m.clone()),

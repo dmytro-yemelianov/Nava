@@ -40,7 +40,7 @@ use pages::{compared, helps_to_a_direction, shows_a_passage, ATTRIBUTES};
 use play::play;
 pub use report::{Ending, TurnDiff, TurnReport};
 use setup::{
-    as_she_was_told, in_tutorial, is_jump, is_setup, jump, looked, rerolled, set_up, with_all_sets,
+    as_she_was_told, is_jump, is_setup, jump, left_behind, looked, rerolled, set_up, with_all_sets,
 };
 use way_keys::after_prefixes;
 
@@ -268,7 +268,7 @@ impl Turns<'_> {
             let group = with_all_sets(&mut self.sets, group);
             self.touched = Touched::default();
             self.words.clear();
-            let there = in_tutorial(self.actual.take());
+            let there = left_behind(&mut self.exp.world, self.actual.take());
             set_up(there.as_ref().unwrap_or(&self.exp.world), &group, draws)
         });
     }
