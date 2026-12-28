@@ -11,6 +11,7 @@ use crate::question::{AskForm, QuestionRow, Said, Then};
 use crate::world::{say, SimulationWorld};
 
 mod extlist;
+mod menukeys;
 pub use extlist::{ExtList, EXT_LIST_HEADING};
 
 /// What a row of the help shows.
@@ -23,6 +24,7 @@ enum HelpItem {
     Key,
     Options,
     ExtendedCommands,
+    MenuKeys,
 }
 
 /// The files of the help.
@@ -62,10 +64,13 @@ pub struct ToldOnce {
     pub lua_version: bool,
 }
 
-/// The rows of C's `help_menu_items` that this game keeps. Left out, for the frontends know
-/// them or there are none: the full list of keys, the menu's control keys, the command line,
-/// the support address, the debug commands.
-const HELP_ROWS: [(HelpItem, &str); 11] = [
+/// The rows of C's `help_menu_items` that this game keeps.
+// decided: C lists every key (`dokeylist`): the frontends list their own keys
+// decided: C describes its program's command line (`dispfile_usagehelp`): this game has its own
+// decided: C tells whom to ask for local support (`docontact`, `port_help`): there is no
+// installation with a support address
+// decided: C lists the debug mode's commands (`dispfile_debughelp`): a tool of C's developers
+const HELP_ROWS: [(HelpItem, &str); 12] = [
     (HelpItem::Version, "About NetHack (version information)."),
     (
         HelpItem::File(HelpFile::Help),
@@ -88,6 +93,7 @@ const HELP_ROWS: [(HelpItem, &str); 11] = [
         "Using the %s command to set options.",
     ),
     (HelpItem::ExtendedCommands, "List of extended commands."),
+    (HelpItem::MenuKeys, "List menu control keys."),
     (HelpItem::File(HelpFile::License), "The NetHack license."),
 ];
 
@@ -160,6 +166,7 @@ impl SimulationWorld {
             HelpItem::Key => self.dowhatdoes(events),
             HelpItem::Options => self.option_help(events),
             HelpItem::ExtendedCommands => self.doextlist(),
+            HelpItem::MenuKeys => self.domenucontrols(events),
         }
     }
 

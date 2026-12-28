@@ -82,3 +82,19 @@ fn the_attribution_of_a_novel_is_told_by_the_list_of_old_lines_alone() {
     let shown = s.get_observation();
     assert!(!shown.pages.is_empty() && !shown.pages[0].iter().any(old));
 }
+
+// C: pager.c domenucontrols; options.c show_menu_controls
+#[test]
+fn the_help_lists_the_keys_of_a_menu() {
+    let mut s = session(Locale::En);
+    let row = row_of(&mut s, "menu control keys");
+    let page = help_page(&mut s, row);
+    assert_eq!(page[0], "Menu control keys:");
+    assert_eq!(page[4], "  Select     .      ,");
+    assert_eq!(page[8], "   Go to     >      Next page");
+    assert_eq!(
+        page[15],
+        "   Other   Return   Accept current choice(s) and dismiss menu"
+    );
+    assert_eq!(page[16], "           Enter    Same as Return");
+}

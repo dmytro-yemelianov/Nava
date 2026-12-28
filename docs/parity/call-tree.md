@@ -13,9 +13,9 @@ Missing calls: observable (the callee or what it calls draws, prints or asks, so
 | done | 3222 | 2846 | 376 | 9,683 | 372 | 809 |
 | M6b | 338 | 320 | 18 | 541 | 6 | 57 |
 | M6c | 72 | 70 | 2 | 30 | 1 | 29 |
-| M8 | 214 | 158 | 56 | 1,357 | 2 | 57 |
-| ui | 1234 | 294 | 940 | 24,807 | 25 | 108 |
-| **all** | 5080 | 3688 | 1392 | 36,418 | 406 | 1060 |
+| M8 | 214 | 159 | 55 | 1,349 | 2 | 58 |
+| ui | 1234 | 295 | 939 | 24,702 | 25 | 108 |
+| **all** | 5080 | 3690 | 1390 | 36,305 | 406 | 1061 |
 
 ## The plan's tree (M8c)
 
@@ -690,6 +690,7 @@ Silent calls are in italics.
 | options.c `optfn_sortvanquished` | `set_vanq_order` |
 | pager.c `add_cmap_descr` | *`on_level`* |
 | pager.c `do_screen_description` | *`In_hell`*, *`In_mines`* |
+| pager.c `dohelp` | *`domenucontrols` (table)* |
 | pager.c `ice_descr` | *`db_under_typ`* |
 | pager.c `look_at_monster` | *`Mgender`*, *`dmgtype_fromattack`*, *`sticks`* |
 | pager.c `look_engrs` | *`In_hell`*, *`In_mines`*, *`on_level`* |

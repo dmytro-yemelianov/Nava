@@ -48,3 +48,25 @@ Extended command list search phrase?|Що шукати в переліку ро�
 no matches|нічого не знайдено
 [A] Command autocompletes|[A] Команда автодоповнюється
 [m] Command accepts 'm' prefix|[m] Команда приймає префікс 'm'
+List menu control keys.|Клавіші керування меню.
+Menu control keys:|Клавіші керування меню:
+Whole|Усе
+Current|Поточна
+Menu|меню
+Page|стор.
+Select|Вибрати
+Invert|Обернути
+Deselect|Зняти
+Go to|Перейти
+Next page|Наступна сторінка
+Previous page|Попередня сторінка
+First page|Перша сторінка
+Last page|Остання сторінка
+Search|Пошук
+Exter a target string and invert all matching entries|Введіть рядок і оберніть вибір усіх збігів
+Accept current choice(s) and dismiss menu|Прийняти вибір і закрити меню
+Same as Return|Те саме, що Return
+If not on last page, advance one page;|Якщо сторінка не остання, перейти далі;
+when on last page, treat like Return|на останній сторінці діє як Return
+Cancel menu without making any choice(s)|Закрити меню без вибору
+Other |Інше 
