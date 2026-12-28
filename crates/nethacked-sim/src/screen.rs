@@ -277,7 +277,10 @@ impl<'a> View<'a> {
     }
 
     fn memory_layer(&self, c: Coord) -> Option<Cell> {
-        self.memory.at(c).map(|g| cell(g, CellKind::Remembered))
+        let remembered = |g| self.world.remembered_floor(c, g);
+        self.memory
+            .at(c)
+            .map(|g| cell(remembered(g), CellKind::Remembered))
     }
 }
 

@@ -71,7 +71,7 @@ test('the item count is capped at LARGEST_INT and echoed as Count: N', () => {
 });
 
 test('the getpos cursor starts where the engine says for the prompt', () => {
-  state.session = session({ cursorStartJson: (id) => JSON.stringify(id === 'getpos:travel' ? { x: 40, y: 3 } : { x: 12, y: 7 }) });
+  state.session = session({ cursorStartJson: (id) => JSON.stringify(id === 'getpos:travel' ? { x: 40, y: 3 } : { x: 12, y: 7 }), cursorMarksJson: () => '{"symbol":null,"squares":[]}' });
   cursorStart('getpos:travel');
   assert.deepEqual(state.cursor, { x: 40, y: 3 });
   cursorStart('getpos:call');

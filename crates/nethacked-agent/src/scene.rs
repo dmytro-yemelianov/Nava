@@ -122,7 +122,9 @@ impl SceneTracker {
                     boots: boots(world),
                     look: &|o| seen_look(world, o),
                 };
-                scene.effects = effects_of(&session.last_events, &sight);
+                if !session.less_motion() {
+                    scene.effects = effects_of(&session.last_events, &sight);
+                }
             }
         }
         scene

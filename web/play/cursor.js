@@ -10,7 +10,10 @@ const ROWNO = 21;
 // this prompt (C dotravel: the cached goal, else the hero).
 export function cursorStart(promptId) {
   state.cursor = JSON.parse(state.session.cursorStartJson(promptId));
+  loadMarks();
 }
+
+const loadMarks = () => (state.marks = JSON.parse(state.session.cursorMarksJson()));
 
 // The cursor of `prompt` opens. The first of a game shows C's tip in a window,
 // and the line over the map is then the one it names (C getpos).
@@ -23,9 +26,15 @@ export function cursorOpened(prompt) {
 }
 
 // One key: move (8 for a capital) and return null, or return the picked
-// position on . , ; :
+// position on . , ; : . The engine takes the keys of the map's things and marks.
 export function cursorKey(key) {
   const c = state.cursor;
+  const stepped = JSON.parse(state.session.cursorKeyJson(key, c.x, c.y));
+  if (stepped) {
+    state.cursor = stepped;
+    loadMarks();
+    return null;
+  }
   const d = key.length === 1 ? dirOf(key.toLowerCase()) : null;
   if (d && (d[1] || d[2])) {
     const n = key === key.toLowerCase() ? 1 : 8;

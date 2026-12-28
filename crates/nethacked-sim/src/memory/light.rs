@@ -2,6 +2,7 @@
 //! one looks from afar.
 
 use nethacked_data::symbols::cmap::{S_corr, S_darkroom, S_litcorr, S_room, S_stone};
+use nethacked_dungeon::SeenGround;
 use nethacked_types::{Coord, Tile};
 
 use crate::world::SimulationWorld;
@@ -38,6 +39,21 @@ impl SimulationWorld {
             Tile::Room if sym == S_room && !self.is_rogue_level() => S_darkroom,
             Tile::Room if sym == S_room && !self.level.waslit(at) => S_stone,
             _ => sym,
+        }
+    }
+
+    /// What the map shows of `glyph`, remembered at `at`: a room's bare floor out of sight is
+    /// the dark floor (on the Rogue level, nothing for a floor that was not lit).
+    // C: display.c newsym (`S_room` to `DARKROOMSYM`)
+    pub(crate) fn remembered_floor(&self, at: Coord, glyph: (char, u8)) -> (char, u8) {
+        let saw = self.level.last_seen.get(&at);
+        let bare = saw.is_some_and(|saw| {
+            let floor = |g: &SeenGround| g.sym as usize == S_room && !g.engraving;
+            saw.object.is_none() && saw.trap.is_none() && saw.ground.as_ref().is_some_and(floor)
+        });
+        match bare && glyph == self.cmap_glyph(S_room) {
+            true => self.cmap_glyph(self.darkened(at, S_room)),
+            false => glyph,
         }
     }
 

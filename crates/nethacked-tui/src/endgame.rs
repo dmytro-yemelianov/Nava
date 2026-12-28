@@ -7,7 +7,7 @@ use crate::app::{ask_answer, draw, App};
 use crate::saves::{data_dir, safe_name};
 use nethacked_agent::{
     insert_entry, parse_record, record_text, score_list, AgentSession, Answer, Command, EndSummary,
-    PromptKind, Reply,
+    Prompt, PromptKind, Reply,
 };
 use nethacked_i18n::Locale;
 use std::io::{self, Stdout};
@@ -132,13 +132,30 @@ pub(crate) fn run_end_flow(stdout: &mut Stdout, app: &mut App) -> io::Result<()>
         draw(stdout, app, &format!("{last} {}", app.session.more_label()))?;
         crate::app::read_key(stdout)?;
     }
-    set_context(&mut app.session, &data_dir());
+    let dir = data_dir();
+    end_questions(app, &dir, |app, prompt| ask_answer(stdout, app, prompt))?;
+    let note = std::mem::take(&mut app.message);
+    if !note.is_empty() {
+        draw(stdout, app, &note)?;
+        crate::app::read_key(stdout)?;
+    }
+    Ok(())
+}
+
+/// The questions and pages of the end, each answered by `ask`, up to `Ended`,
+/// whose results are kept in `dir`. Leaves the session done.
+pub(crate) fn end_questions(
+    app: &mut App,
+    dir: &Path,
+    mut ask: impl FnMut(&mut App, &Prompt) -> io::Result<Answer>,
+) -> io::Result<()> {
+    set_context(&mut app.session, dir);
     let mut answers = Vec::new();
     loop {
         match app.session.command(Command::Disclose, &answers) {
-            Reply::Ask(prompt) => answers.push(ask_answer(stdout, app, &prompt)?),
+            Reply::Ask(prompt) => answers.push(ask(app, &prompt)?),
             Reply::Ended(summary) => {
-                keep_results(app, &data_dir(), &summary);
+                keep_results(app, dir, &summary);
                 break;
             }
             Reply::Refused { message } => {
@@ -150,11 +167,6 @@ pub(crate) fn run_end_flow(stdout: &mut Stdout, app: &mut App) -> io::Result<()>
     }
     // The results are kept: a hangup from here on has nothing left to do.
     app.done = true;
-    let note = std::mem::take(&mut app.message);
-    if !note.is_empty() {
-        draw(stdout, app, &note)?;
-        crate::app::read_key(stdout)?;
-    }
     Ok(())
 }
 

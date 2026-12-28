@@ -1,9 +1,14 @@
-//! The `Position` prompt's cursor: pure key handling, no terminal access.
+//! The `Position` prompt's cursor: its keys, and the map it is moved over.
 
+use crate::app::{read_key, App};
+use crate::modals::show_page;
 use crate::prompts::key_char;
+use crate::render::render_marked;
 use crossterm::event::{KeyCode, KeyEvent};
+use nethacked_agent::{AgentSession, Answer, GetposCursor, Prompt};
 use nethacked_data::commands::DIRECTION_KEYS;
 use nethacked_sim::{Coord, COLNO, ROWNO};
+use std::io::{self, Stdout};
 
 /// What one key press does to the cursor.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -28,6 +33,62 @@ pub fn position_step(cursor: Coord, key: KeyEvent) -> PosStep {
     match step_of(c) {
         Some((dx, dy, n)) => PosStep::Moved(shifted(cursor, dx * n, dy * n)),
         None => PosStep::Moved(cursor),
+    }
+}
+
+/// What a key does, the keys of the map's things and of its marks first.
+pub(crate) fn cursor_step(
+    session: &mut AgentSession,
+    keys: &mut GetposCursor,
+    at: Coord,
+    key: KeyEvent,
+) -> PosStep {
+    let mut to = at;
+    match key_char(key) {
+        Some(c) if keys.key(session, c, &mut to) => PosStep::Moved(to),
+        _ => position_step(at, key),
+    }
+}
+
+/// C `getpos` of a command's prompt.
+pub(crate) fn ask_position(
+    stdout: &mut Stdout,
+    app: &mut App,
+    prompt: &Prompt,
+) -> io::Result<Answer> {
+    let start = app.session.cursor_start(&prompt.id);
+    let mut text = prompt.text.clone();
+    if let Some(tip) = app.session.cursor_tip(&prompt.id, &text) {
+        show_page(stdout, &tip.window, &app.session.more_label())?;
+        text = tip.line;
+    }
+    let picked = pick_position(stdout, app, &text, start)?;
+    Ok(picked.map_or(Answer::Cancel, Answer::Position))
+}
+
+/// C `getpos`: a cursor on the map from `cursor`; `None` for an escape.
+fn pick_position(
+    stdout: &mut Stdout,
+    app: &mut App,
+    text: &str,
+    mut cursor: Coord,
+) -> io::Result<Option<Coord>> {
+    // C getpos: `autodescribe` puts the square's line where the question stood
+    let mut top = text.to_string();
+    let mut keys = GetposCursor::open(&mut app.session);
+    loop {
+        let marks = keys.marks();
+        render_marked(stdout, &app.session, &top, app.seed, Some(cursor), marks)?;
+        let key = read_key(stdout)?;
+        match cursor_step(&mut app.session, &mut keys, cursor, key) {
+            PosStep::Moved(to) if to != cursor => {
+                cursor = to;
+                top = app.session.farlook(to);
+            }
+            PosStep::Moved(_) => {}
+            PosStep::Picked(at) => return Ok(Some(at)),
+            PosStep::Cancelled => return Ok(None),
+        }
     }
 }
 

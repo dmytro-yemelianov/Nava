@@ -1,4 +1,4 @@
-import { withEffects } from './effects.js';
+import { withEffects, withMarks } from './effects.js';
 
 // Mutable game state shared by the modules: read and write state.x.
 export const state = {
@@ -13,6 +13,7 @@ export const state = {
   actions: [], // the names of the commands that fit now
   screen: [], // [ch, kind, color] cells, 21 rows of 80
   cursor: null, // getpos cursor {x, y}
+  marks: null, // the squares the cursor's question takes
   prev: null, // ^P position in the message ring
   packLabel: '',
   over: null, // the finished game: { dumplog, name }
@@ -25,6 +26,8 @@ export const state = {
 
 // The engine's screen: what the hero sees and remembers.
 export function loadScreen() {
-  state.screen = withEffects(JSON.parse(state.session.screen_json()), state.session);
+  const rows = withEffects(JSON.parse(state.session.screen_json()), state.session);
+  // the marks stand as long as the cursor does
+  state.screen = state.mode === 'prompt' && state.cursor ? withMarks(rows, state.marks) : rows;
   state.actions = state.mode === 'play' || state.mode === 'prev' ? JSON.parse(state.session.actionsJson()) : [];
 }
