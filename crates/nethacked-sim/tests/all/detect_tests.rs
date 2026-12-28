@@ -154,7 +154,7 @@ fn caret_names_the_trap_she_has_seen_beside_her() {
     w.level.set_tile(east, Tile::Room);
     let look = |w: &mut SimulationWorld| act(w, ActionAst::ShowTrap(Direction::East));
     let mut trap = TrapRecord::new(TrapType::Pit, east);
-    w.level.traps.insert(east, trap.clone());
+    w.level.traps.insert(east, trap);
     assert_eq!(look(&mut w), ["I can't see a trap there."]);
     trap.tseen = true;
     w.level.traps.insert(east, trap);
