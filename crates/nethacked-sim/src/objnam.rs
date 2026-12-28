@@ -8,5 +8,5 @@ mod puzzling;
 mod view;
 mod xname;
 
-pub(crate) use puzzling::PuzzlingLetters;
+pub use puzzling::PuzzlingLetters;
 pub(crate) use view::the_unique_pm;

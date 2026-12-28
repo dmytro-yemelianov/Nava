@@ -27,7 +27,7 @@ impl SimulationWorld {
             let line = Messages::cannot_tip_loaded(many, self.locale);
             if !self.check_capacity_saying(line, events) && self.able_to_loot(here, false, events) {
                 return match boxes[..] {
-                    [only] => self.ask_tip_here(only),
+                    [only] => self.ask_tip_here(only, events),
                     _ => self.ask_tip_which(boxes),
                 };
             }
@@ -51,10 +51,13 @@ impl SimulationWorld {
     }
 
     // C: pickup.c dotip
-    fn ask_tip_here(&mut self, cobj: ItemId) {
-        let [before, after] = Messages::tip_it_question(self.locale);
+    fn ask_tip_here(&mut self, cobj: ItemId, events: &mut Vec<GameEvent>) {
+        // the question tells where the things go when there is one place only
+        let floor_only = !(self.tip_targets(cobj, events).iter()).any(|(_, takes)| *takes);
+        let onto = floor_only.then(|| self.surface(self.hero_coord()));
+        let [before, after] = Messages::tip_it_question(onto, self.locale);
         let alt = Some(&ansimpleoname as _);
-        let prompt = self.safe_qbuf_observe(before, after, cobj, &doname, alt, "container");
+        let prompt = self.safe_qbuf_observe(&before, &after, cobj, &doname, alt, "container");
         self.ask_tip(prompt, TipStage::Here(cobj), Vec::new(), Vec::new());
     }
 
@@ -100,28 +103,43 @@ impl SimulationWorld {
         self.ask_tip(prompt, TipStage::What, rows, Vec::new());
     }
 
-    /// `tipcontainer_gettarget`: the floor, or a container she carries.
-    // C: pickup.c tipcontainer_gettarget
+    /// The containers she carries that `bx` could be tipped into, and whether
+    /// each takes things as far as she knows.
+    // C: part of pickup.c tipcontainer_gettarget
+    fn tip_targets(&mut self, bx: ItemId, events: &mut Vec<GameEvent>) -> Vec<(ItemId, bool)> {
+        let tricks_known = self.oc_name_known(K::BAG_OF_TRICKS);
+        let mut boxes = self.invent();
+        boxes.retain(|&o| {
+            let known = self.otyp(o) == Some(K::BAG_OF_TRICKS) && self.arena.items[o].obj.dknown;
+            o != bx && self.otyp(o).is_some_and(is_container) && !(known && tricks_known)
+        });
+        // tipping into a container takes free hands, which may be told
+        let hands = !boxes.is_empty() && self.u_handsy(events);
+        let takes = |o: ItemId| {
+            let item = &self.arena.items[o];
+            hands && !(item.locked && item.obj.lknown)
+        };
+        boxes.into_iter().map(|o| (o, takes(o))).collect()
+    }
+
+    /// `tipcontainer` from the choice of its target on: the floor, or a
+    /// container she carries. She is not asked when there is only the floor.
+    // C: pickup.c tipcontainer_gettarget, tipcontainer
     pub(super) fn ask_tip_into(&mut self, bx: ItemId, events: &mut Vec<GameEvent>) {
+        let targets = self.tip_targets(bx, events);
+        if !targets.iter().any(|(_, takes)| *takes) {
+            self.tipcontainer(bx, None, events);
+            return self.tip_took_time();
+        }
         let mut rows = vec![QuestionRow {
             item: ItemId::default(),
             letter: '-',
-            text: Messages::on_the_floor(self.locale).into(),
+            text: Messages::on_the_surface(self.surface(self.hero_coord()), self.locale),
         }];
         let mut heads = vec![(1, String::new())];
-        let mut hands = None;
-        for item in self.invent() {
-            let tricks = self.otyp(item) == Some(K::BAG_OF_TRICKS);
-            let known =
-                tricks && self.arena.items[item].obj.dknown && self.oc_name_known(K::BAG_OF_TRICKS);
-            if item == bx || known || !self.otyp(item).is_some_and(is_container) {
-                continue;
-            }
-            // tipping into a container takes free hands, which may be told
-            let hands = *hands.get_or_insert_with(|| self.u_handsy(events));
+        for (item, takes) in targets {
             let text = self.doname_observe(item);
-            let record = &self.arena.items[item];
-            if !hands || (record.locked && record.obj.lknown) {
+            if !takes {
                 heads.push((rows.len(), format!("    {text}")));
                 continue;
             }

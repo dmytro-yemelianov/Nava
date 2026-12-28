@@ -3,7 +3,8 @@
 
 use nethacked_arena::{ActorId, ItemId};
 use nethacked_data::{ItemKindId as K, MonsterSpeciesId as M, RoleId};
-use nethacked_i18n::{objnam, BoxVerb, DoorHands, LockWork, Messages, NoLock, NoLonger};
+use nethacked_i18n::objnam::{self, ObjView};
+use nethacked_i18n::{BoxVerb, DoorHands, LockWork, Messages, NoLock, NoLonger};
 use nethacked_types::{Coord, DoorState, Tile};
 
 use super::context::picktyp;
@@ -187,8 +188,7 @@ impl SimulationWorld {
             let Some(pick) = pick else {
                 return DID_NOTHING;
             };
-            let tool = self.yname_observe(pick);
-            Messages::unlock_it_with(&tool, loc)
+            self.unlock_it_with(pick)
         } else {
             let item = &self.arena.items[b];
             let verb = match self.otyp(pick) {
@@ -201,6 +201,16 @@ impl SimulationWorld {
         };
         self.ask_lock(prompt, LockStage::Box { pick, b, auto });
         DID_NOTHING
+    }
+
+    /// Autounlock's question, where a long name is shortened to fit.
+    // C: lock.c pick_lock
+    fn unlock_it_with(&mut self, pick: ItemId) -> String {
+        let (prefix, suffix, last_r) = Messages::unlock_it_with(self.locale);
+        let whose = self.whose(pick);
+        let yname = |v: &ObjView, l| objnam::yname(v, whose, l);
+        let simple = |v: &ObjView, l| objnam::ysimple_name(v, whose, l);
+        self.safe_qbuf_observe(prefix, suffix, pick, &yname, Some(&simple), last_r)
     }
 
     /// The next box of the pile under her, after `after`; with `only`, that
@@ -265,7 +275,7 @@ impl SimulationWorld {
             chance /= 2;
         }
         (self.carry.xlock.container, self.carry.xlock.door) = (Some(b), None);
-        self.start_picking(pick, chance)
+        self.start_picking(pick, chance, events)
     }
 
     /// The chance of `otyp` to turn a lock in a move (C's `ch`).
@@ -282,7 +292,15 @@ impl SimulationWorld {
 
     /// The end of `pick_lock`: the occupation begins.
     // C: lock.c pick_lock
-    fn start_picking(&mut self, pick: Option<ItemId>, chance: i32) -> i32 {
+    fn start_picking(
+        &mut self,
+        pick: Option<ItemId>,
+        chance: i32,
+        events: &mut Vec<GameEvent>,
+    ) -> i32 {
+        if let Some(pick) = pick {
+            self.arti_speak(pick, events);
+        }
         let magic_key = pick.is_some_and(|p| self.is_magic_key(p));
         let typ = picktyp(self.otyp(pick));
         let x = &mut self.carry.xlock;
@@ -366,8 +384,7 @@ impl SimulationWorld {
             return LEARNED_SOMETHING;
         }
         let prompt = if auto {
-            let tool = self.yname_observe(pick);
-            Messages::unlock_it_with(&tool, loc)
+            self.unlock_it_with(pick)
         } else {
             Messages::lock_or_unlock_it(locked, loc).into()
         };
@@ -422,6 +439,6 @@ impl SimulationWorld {
         }
         let chance = self.lock_odds(self.otyp(pick), &DOOR_ODDS);
         (self.carry.xlock.door, self.carry.xlock.container) = (Some(at), None);
-        self.start_picking(Some(pick), chance)
+        self.start_picking(Some(pick), chance, events)
     }
 }

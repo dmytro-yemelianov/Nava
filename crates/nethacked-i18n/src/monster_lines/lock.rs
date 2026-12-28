@@ -321,10 +321,12 @@ impl Messages {
     }
 
     /// C `pick_lock`: `"Unlock it with %s?"`.
-    pub fn unlock_it_with(tool: &str, locale: Locale) -> String {
+    ///
+    /// Its prefix, suffix and last resort for `safe_qbuf`, around `yname`.
+    pub fn unlock_it_with(locale: Locale) -> (&'static str, &'static str, &'static str) {
         match locale {
-            Locale::En => format!("Unlock it with {tool}?"),
-            Locale::Uk => format!("Відімкнути ({tool})?"),
+            Locale::En => ("Unlock it with ", "?", "that"),
+            Locale::Uk => ("Відімкнути (", ")?", "цим"),
         }
     }
 

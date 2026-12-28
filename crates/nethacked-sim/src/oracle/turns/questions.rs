@@ -90,15 +90,16 @@ fn of_the_frontend(q: &str) -> bool {
 /// the container.
 // C: pickup.c menu_loot
 fn kinds_of_loot(q: &str) -> bool {
-    [
-        "Put in what type of objects?",
-        "Take out what type of objects?",
-    ]
-    .contains(&q)
+    let kinds = [
+        "Put what type of objects into ",
+        "Take what type of objects out of ",
+    ];
+    kinds.iter().any(|k| q.starts_with(k))
 }
 
 fn of_a_container(q: &str) -> bool {
-    q.contains("Do what with ") || q == "Take out what?" || q == "Put in what?"
+    let what = ["Take what out of ", "Put what into "];
+    q.contains("Do what with ") || what.iter().any(|w| q.starts_with(w))
 }
 
 /// A menu's title that the driver logs and that asks nothing: C shows the window of a
@@ -179,12 +180,10 @@ mod tests {
         assert!(differs(&["Call a scroll labeled ZELGO MER:"], &[]));
         let (what, kinds) = (
             "Your sack is empty.  Do what with it?",
-            "Put in what type of objects?",
+            "Put what type of objects into your sack?",
         );
-        assert!(!differs(
-            &[what, kinds, "Put in what?"],
-            &[what, "Put in what?"]
-        ));
+        let put = "Put what into your sack?";
+        assert!(!differs(&[what, kinds, put], &[what, put]));
         assert!(differs(&["Die?", kinds], &["Die?"]));
         let (menu, spell) = ("What do you want to do?", "Choose which spell to cast");
         assert!(differs(&[menu, spell], &[menu]));

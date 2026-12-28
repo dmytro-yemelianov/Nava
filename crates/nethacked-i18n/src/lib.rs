@@ -62,7 +62,9 @@ pub use equipment::FormRefusal; // what a form cannot wear (M7c Y2)
 pub use equipment::QuantumCat;
 pub(crate) use equipment::{surface_onto_uk, surface_uk};
 pub use equipment::{CannotKick, Evasion, KickLine, WoundedLeg};
-pub use equipment::{CannotLoot, Fixture, HornGift, LiftFrom, LootRow, SpillEnd, Spillage};
+pub use equipment::{
+    CannotLoot, Fixture, HornGift, LiftFrom, LootRow, LootWhat, SpillEnd, Spillage,
+};
 pub use equipment::{LootAt, LootBack}; // #loot towards a direction
 pub use gait::Gait;
 pub use hero::{
@@ -765,11 +767,20 @@ impl Messages {
     /// " \[*\]" with no letters.
     pub fn getobj_prompt(verb: &str, letters: &str, locale: Locale) -> String {
         let v = Self::getobj_verb(verb, locale);
+        let question = match locale {
+            Locale::En => format!("What do you want to {v}?"),
+            Locale::Uk => format!("Що ви хочете {v}?"),
+        };
+        Self::with_letters(&question, letters, locale)
+    }
+
+    /// `getobj`'s `question` with the letters it takes after it.
+    // C: invent.c getobj
+    pub fn with_letters(question: &str, letters: &str, locale: Locale) -> String {
         match (locale, letters.is_empty()) {
-            (Locale::En, true) => format!("What do you want to {v}? [*]"),
-            (Locale::En, false) => format!("What do you want to {v}? [{letters} or ?*]"),
-            (Locale::Uk, true) => format!("Що ви хочете {v}? [*]"),
-            (Locale::Uk, false) => format!("Що ви хочете {v}? [{letters} або ?*]"),
+            (_, true) => format!("{question} [*]"),
+            (Locale::En, false) => format!("{question} [{letters} or ?*]"),
+            (Locale::Uk, false) => format!("{question} [{letters} або ?*]"),
         }
     }
 

@@ -300,7 +300,7 @@ impl AgentSession {
             .iter()
             .map(|c| c.index.map_or(query.gold, |i| (query.fit)(w, i)))
             .collect();
-        let prompt = item_prompt("question", query, all, &fits, w.locale)?;
+        let prompt = item_prompt("question", None, query, all, &fits, w.locale)?;
         Ok(Prompt {
             id: "question:answer".into(),
             ..prompt

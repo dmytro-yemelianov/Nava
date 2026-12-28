@@ -15,7 +15,7 @@ use super::{item_menu, nothing, Arm};
 use crate::command::{Command, MenuMode, Plan, Prompt, PromptKind, Reply};
 use crate::getobj::{carried_ids, Answers};
 use crate::menus::{heading, line, Row};
-use crate::naming::{doname, xprname};
+use crate::naming::xprname;
 use crate::session::AgentSession;
 
 /// The slots C rates as in use, least to most (C `inuse_classify`), each
@@ -186,12 +186,14 @@ fn in_use_rows(
     hands: bool,
 ) -> Vec<Row<ItemId>> {
     let loc = w.locale;
+    let puzzling = w.puzzling_pack();
     let mut listed: Vec<(usize, u8, Row<ItemId>)> = ids
         .iter()
         .map(|id| {
             let (rating, class) = classify(w, *id);
             let letter = crate::naming::letter(w, *id);
-            (rating, class, (Some(*id), line(doname(w, *id), letter)))
+            let name = w.doname_with_cgender(*id, puzzling.as_ref());
+            (rating, class, (Some(*id), line(name, letter)))
         })
         .collect();
     if hands {

@@ -40,7 +40,7 @@ pub const CURRENCIES: [&str; 21] = [
     "cirbozoid",
     "credit chit",
     "cubit",
-    "Flanian Pobble Bead",
+    "Flainian Pobble Bead",
     "fretzer",
     "imperial credit",
     "Hong Kong Luna Dollar",

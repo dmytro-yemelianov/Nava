@@ -10,13 +10,13 @@ Missing calls: observable (the callee or what it calls draws, prints or asks, so
 
 | Milestone of the file | Functions | Ported | Unported | Unported C lines | Missing calls: observable | silent |
 |---|---:|---:|---:|---:|---:|---:|
-| done | 3241 | 2860 | 381 | 9,666 | 397 | 832 |
+| done | 3241 | 2861 | 380 | 9,658 | 396 | 831 |
 | M6b | 340 | 320 | 20 | 566 | 9 | 55 |
 | M6c | 72 | 70 | 2 | 30 | 4 | 29 |
 | M8 | 215 | 159 | 56 | 1,356 | 3 | 62 |
-| ui | 1252 | 304 | 948 | 25,116 | 30 | 112 |
+| ui | 1252 | 304 | 948 | 25,116 | 30 | 111 |
 | ? | 6 | 0 | 6 | 132 | 0 | 0 |
-| **all** | 5126 | 3713 | 1413 | 36,866 | 443 | 1090 |
+| **all** | 5126 | 3714 | 1412 | 36,858 | 442 | 1088 |
 
 ## The plan's tree (M8d)
 
@@ -250,7 +250,6 @@ Silent calls are in italics.
 | do.c `wipeoff` | *`incr_itimeout`*, *`set_itimeout`* |
 | do_name.c `distant_monnam` | *`on_level`* |
 | do_name.c `do_mgivenname` | *`isok`* |
-| do_name.c `do_oname` | `fully_identify_obj` |
 | do_name.c `docall` | *`carrying`* |
 | do_name.c `docallcmd` | *`cmdq_clear`*, `do_mgivenname`, `donamelevel`, `namefloorobj`, `rename_disco` |
 | do_name.c `mon_nam_too` | `pronoun_gender` |
@@ -391,7 +390,6 @@ Silent calls are in italics.
 | hack.c `u_simple_floortyp` | *`is_waterwall`* |
 | hack.c `water_turbulence` | *`on_level`* |
 | hack.c `weight_cap` | *`float_vs_flight`*, *`on_level`*, `Boots_on` (callback) |
-| iactions.c `itemactions` | *`find_mid`* |
 | iactions.c `itemactions_pushkeys` | *`cmdq_add_key`*, `doengrave` (callback) |
 | insight.c `attributes_enlightenment` | *`on_level`* |
 | insight.c `background_enlightenment` | *`In_quest`*, *`depth`*, *`dunlev`*, *`observable_depth`*, *`on_level`* |
@@ -407,7 +405,7 @@ Silent calls are in italics.
 | invent.c `dfeature_at` | *`is_lava`* |
 | invent.c `display_binventory` | *`is_pool_or_lava`* |
 | invent.c `display_inventory` | *`cmdq_clear`*, *`cmdq_pop`* |
-| invent.c `display_pickinv` | *`check_for_puzzling_nonmerge`*, *`count_unidentified`*, *`inv_cnt`*, *`not_fully_identified`*, `identify_pack`, `identify` |
+| invent.c `display_pickinv` | *`count_unidentified`*, *`inv_cnt`*, *`not_fully_identified`*, `identify_pack`, `identify` |
 | invent.c `doorganize_core` | `display_used_invlets` |
 | invent.c `dotypeinv` | *`this_type_only` (callback)*, `query_category` |
 | invent.c `dounpaid` | *`reassign`*, `doname` (callback), `unpaid_cost`, `xname`, `xprname` |

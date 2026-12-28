@@ -2,9 +2,10 @@
 
 use nethacked_arena::ItemId;
 use nethacked_data::ItemKindId as K;
-use nethacked_i18n::ApplyTo;
+use nethacked_i18n::{monnam, ApplyTo};
 use nethacked_types::ItemClass;
 
+use crate::corpse_revival::revive::FM_FMON;
 use crate::identify::is_container;
 use crate::world::SimulationWorld;
 
@@ -35,6 +36,9 @@ impl SimulationWorld {
                 }
             }
             K::OIL_LAMP | K::MAGIC_LAMP | K::BRASS_LANTERN => ApplyTo::LightSource { lit },
+            K::LEASH => ApplyTo::Leash {
+                pet: self.leashed_name(obj),
+            },
             K::POT_OIL if known => ApplyTo::Oil { lit },
             K::HORN_OF_PLENTY if known => ApplyTo::HornOfPlenty,
             _ if (K::WOODEN_FLUTE..=K::DRUM_OF_EARTHQUAKE).contains(&otyp) => ApplyTo::Instrument,
@@ -45,6 +49,14 @@ impl SimulationWorld {
                 _ => return None,
             },
         })
+    }
+
+    /// The pet on the leash `obj`, as `some_mon_nam` has it.
+    // C: part of `itemactions` (iactions.c)
+    fn leashed_name(&self, obj: ItemId) -> Option<String> {
+        let leashmon = self.arena.items[obj].obj.leashmon;
+        let pet = self.find_mid((leashmon != 0).then_some(leashmon)?, FM_FMON)?;
+        Some(monnam::some_mon_nam(&self.monster_view(pet), self.locale))
     }
 }
 
@@ -57,7 +69,6 @@ fn plain_tool(otyp: K) -> Option<ApplyTo> {
         K::CAN_OF_GREASE => ApplyTo::Grease,
         K::LOCK_PICK | K::CREDIT_CARD | K::SKELETON_KEY => ApplyTo::LockTool,
         K::TINNING_KIT => ApplyTo::TinningKit,
-        K::LEASH => ApplyTo::Leash,
         K::SADDLE => ApplyTo::Saddle,
         K::MAGIC_WHISTLE | K::TIN_WHISTLE => ApplyTo::Whistle,
         K::EUCALYPTUS_LEAF => ApplyTo::Leaf,

@@ -610,7 +610,7 @@ fn literal_birth_transition_streams_preserve_installed_and_cancelled_serials() {
                     (timer.kind, timer.due),
                     match final_kind {
                         1 => (Kind::ReviveMonster, 75),
-                        3 => (Kind::ReviveMonster, 85), // the 12th turn
+                        3 => (Kind::ReviveMonster, 140), // rn2(4) is never 0: the 67th turn
                         _ => (Kind::RotCorpse, 323),
                     }
                 );

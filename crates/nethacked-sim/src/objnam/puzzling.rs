@@ -1,17 +1,16 @@
 //! Corpses that look alike but do not merge, for their sexes differ: a list of
 //! them tells the sexes.
 
-use nethacked_arena::ItemId;
+use nethacked_arena::{ItemId, ItemLocation};
+use nethacked_i18n::objnam;
 use nethacked_types::{CORPSTAT_FEMALE, CORPSTAT_MALE};
 
+use crate::invent::letters::INVLET_BASIC;
 use crate::world::SimulationWorld;
-
-/// C `invlet_basic` (hack.h).
-const INVLET_BASIC: usize = 52;
 
 /// C `gp.puzzling_ilets`: the inventory letters, A-Z before a-z, of the
 /// corpses whose sex is told.
-pub(crate) type PuzzlingLetters = [bool; INVLET_BASIC];
+pub type PuzzlingLetters = [bool; INVLET_BASIC];
 
 /// The place of `invlet` in C's `puzzling_ilets`.
 // C: invent.c check_for_puzzling_nonmerge
@@ -55,11 +54,46 @@ impl SimulationWorld {
         any.then(|| kinds.map(puzzles))
     }
 
+    /// [`Self::check_for_puzzling_nonmerge`] of her whole pack.
+    pub fn puzzling_pack(&self) -> Option<PuzzlingLetters> {
+        self.check_for_puzzling_nonmerge(&self.invent())
+    }
+
+    /// C `doname_with_cgender(obj)` where `puzzling` tells its sex, else its
+    /// `doname`; nothing is stored.
+    // C: objnam.c doname_with_cgender
+    pub fn doname_with_cgender(&self, obj: ItemId, puzzling: Option<&PuzzlingLetters>) -> String {
+        let mut view = self.obj_view(obj);
+        view.corpse_gender = self.sex_is_told(obj, puzzling);
+        objnam::doname(&view, self.locale)
+    }
+
+    /// The `nobj` chain that `obj` is in, as far as a list of its things looks:
+    /// the pack or the container it is in, or the level's things from the top
+    /// of its pile on.
+    pub fn nobj_chain(&self, obj: ItemId) -> Vec<ItemId> {
+        match self.arena.items[obj].location {
+            ItemLocation::Floor(at) => {
+                let mut chain = self.floor_chain();
+                let top = self.arena.items_at_floor(at)[0];
+                let from = chain.iter().position(|o| *o == top);
+                chain.split_off(from.unwrap_or(0))
+            }
+            ItemLocation::InContainer(within) => self.arena.items_in_container(within),
+            ItemLocation::CarriedBy(mon) if mon == self.player_id => self.invent(),
+            ItemLocation::CarriedBy(mon) => self.minvent(mon),
+            _ => vec![obj],
+        }
+    }
+
     /// Whether `doname_base` adds the sex of the corpse `obj`.
     // C: part of objnam.c doname_base
     pub(super) fn tells_sex(&self, obj: ItemId) -> bool {
+        self.sex_is_told(obj, self.move_ctx.puzzling.as_ref())
+    }
+
+    fn sex_is_told(&self, obj: ItemId, letters: Option<&PuzzlingLetters>) -> bool {
         let idx = puzzling_idx(self.arena.items[obj].obj.invlet);
-        let letters = self.move_ctx.puzzling.as_ref();
         letters.zip(idx).is_some_and(|(letters, i)| letters[i])
     }
 }

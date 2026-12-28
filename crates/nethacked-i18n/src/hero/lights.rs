@@ -332,11 +332,13 @@ impl Messages {
         Self::verbalize(words, locale)
     }
 
-    /// C `light_cocktail`.
-    pub fn you_snuff_the_potion(locale: Locale) -> &'static str {
-        match locale {
-            Locale::En => "You snuff the lit potion.",
-            Locale::Uk => "Ви гасите палаюче зілля.",
+    /// C `light_cocktail` of `quan` burning potions.
+    pub fn you_snuff_the_potion(quan: u32, locale: Locale) -> String {
+        match (locale, quan) {
+            (Locale::En, 0..=1) => "You snuff the lit potion.".into(),
+            (Locale::En, n) => format!("You snuff the {n} lit potions."),
+            (Locale::Uk, 0..=1) => "Ви гасите палаюче зілля.".into(),
+            (Locale::Uk, n) => format!("Ви гасите палаючі зілля ({n})."),
         }
     }
 

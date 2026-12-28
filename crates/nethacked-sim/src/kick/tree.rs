@@ -22,7 +22,7 @@ impl SimulationWorld {
         events: &mut Vec<GameEvent>,
     ) {
         if self.rn2(3) != 0 {
-            if self.rn2(6) == 0 && !self.species_gone(M::KILLER_BEE) {
+            if self.rn2(6) == 0 && !self.species_gone(M::KILLER_BEE) && !swarm {
                 if let Some(hears) = self.you_hear() {
                     say(events, &Messages::hears_buzzing(hears, self.locale)); // a warning
                 }

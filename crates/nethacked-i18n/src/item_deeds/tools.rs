@@ -12,7 +12,10 @@ pub enum ApplyTo {
     Grease,
     LockTool,
     TinningKit,
-    Leash,
+    /// The pet it is tied to, if it is.
+    Leash {
+        pet: Option<String>,
+    },
     Saddle,
     Whistle,
     Leaf,
@@ -77,7 +80,10 @@ impl ApplyTo {
             ),
             Self::LockTool => ("Use this tool to pick a lock", "Відімкнути цим замок"),
             Self::TinningKit => ("Use this kit to tin a corpse", "Законсервувати труп"),
-            Self::Leash => ("Tie a pet to this leash", "Узяти улюбленця на цей повідець"),
+            Self::Leash { pet: None } => (
+                "Attach this leash to a pet",
+                "Узяти улюбленця на цей повідець",
+            ),
             Self::Saddle => ("Place this saddle on a pet", "Осідлати улюбленця"),
             Self::Whistle => ("Blow this whistle", "Свиснути в цей свисток"),
             Self::Leaf => ("Use this leaf as a whistle", "Свиснути крізь цей листок"),
@@ -128,6 +134,7 @@ impl ApplyTo {
                 format!("{} {these} {name}", light(lit))
             }
             Self::LightSource { lit } => format!("{} this light source", light(lit)),
+            Self::Leash { pet: Some(pet) } => format!("Detach this leash from {pet}"),
             Self::Oil { lit } => format!("{} this oil", light(lit)),
             Self::DipInto { many: true } => "Dip something into one of these potions".into(),
             Self::DipInto { many: false } => "Dip something into this potion".into(),
@@ -151,6 +158,7 @@ impl ApplyTo {
             }
             Self::Candles { lit, name, .. } => format!("{}: {name}", light(lit)),
             Self::LightSource { lit } => format!("{} це світло", light(lit)),
+            Self::Leash { pet: Some(pet) } => format!("Відпустити з цього повідця: {pet}"),
             Self::Oil { lit } => format!("{} цю олію", light(lit)),
             Self::DipInto { many: true } => "Занурити щось в одне з цих зіль".into(),
             Self::DipInto { many: false } => "Занурити щось у це зілля".into(),

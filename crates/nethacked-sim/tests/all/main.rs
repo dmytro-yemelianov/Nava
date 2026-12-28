@@ -230,6 +230,7 @@ mod music_tests;
 mod mwield_tests;
 mod naming_tests;
 mod natural_hp_regeneration_tests;
+mod nh501_pack_tests;
 mod nh501_things_tests;
 mod no_true_names_tests;
 mod o_init_tests;

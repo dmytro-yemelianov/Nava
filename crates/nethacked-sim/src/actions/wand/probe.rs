@@ -12,7 +12,7 @@ use crate::question::QBUFSZ;
 use crate::world::{say, SimulationWorld};
 
 /// C `cinv_doname(obj)`: `doname` with "trapped" before the state of the lock
-/// (`trapped` is C `obj->otrapped`).
+/// (`trapped`: it is, and `doname` does not say so).
 // C: invent.c cinv_doname
 fn cinv_doname(obj: &ObjView, trapped: bool, locale: Locale) -> String {
     let name = objnam::doname(obj, locale);
@@ -52,7 +52,10 @@ impl SimulationWorld {
     // C: invent.c display_cinventory, invdisp_nothing, cinv_ansimpleoname
     pub(crate) fn display_cinventory(&mut self, obj: ItemId, events: &mut Vec<GameEvent>) {
         let loc = self.locale;
-        let trapped = self.arena.items[obj].trapped;
+        // doname tells of a trap that she knows
+        let item = &self.arena.items[obj];
+        let is_box = self.otyp(obj).is_some_and(crate::identify::is_box);
+        let trapped = item.trapped && !(is_box && item.trap_known && item.obj.dknown);
         let (prefix, suffix, last_r) = Messages::contents_of_box(loc);
         let name = |v: &ObjView, l| cinv_doname(v, trapped, l);
         let simple = |v: &ObjView, l| objnam::ansimpleoname(v, l);
@@ -64,10 +67,12 @@ impl SimulationWorld {
         }
         let mut inside = self.sortloot(&inside, self.menu_sort(false));
         self.group_by_class(&mut inside);
-        for item in inside {
-            let name = self.doname_observe(item);
-            say(events, &name);
-        }
+        self.telling_sexes(&self.arena.items_in_container(obj), |w| {
+            for item in inside {
+                let name = w.doname_observe(item);
+                say(events, &name);
+            }
+        });
         self.arena.items[obj].obj.cknown = true;
     }
 }

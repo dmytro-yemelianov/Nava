@@ -10,6 +10,7 @@ use nethacked_types::ItemClass;
 
 use super::letters::{GOLD_SYM, NOINVSYM};
 use super::sortloot::SortLoot;
+use crate::objnam::PuzzlingLetters;
 use crate::world::SimulationWorld;
 
 /// C `HANDS_SYM`.
@@ -51,6 +52,8 @@ struct Shown {
     purse: bool,
     /// The hero saw all of them before their glyphs were taken.
     observed: bool,
+    /// The corpses whose sex is told.
+    puzzling: Option<PuzzlingLetters>,
 }
 
 /// The place of a letter in a list: gold, `a`-`z`, `A`-`Z`, `#`.
@@ -125,6 +128,7 @@ impl SimulationWorld {
             purse: lets.is_none_or(|lets| lets.contains(GOLD_SYM)),
             // sortloot classifies, and so observes, a pack of two or more
             observed: self.listed() > 1 && self.observes(),
+            puzzling: self.puzzling_pack(),
         };
         self.rows_by_class(&invent, shown, Some(ItemClass::Venom), &mut rows);
         rows
@@ -176,14 +180,15 @@ impl SimulationWorld {
         if !self.hallucination() {
             return;
         }
-        for row in rows {
-            if let InvRow::Item {
-                id: Some(id), text, ..
-            } = row
-            {
-                *text = self.doname_drawn(*id);
+        let named = rows.iter_mut().filter_map(|row| match row {
+            InvRow::Item { id, text, .. } => Some(((*id)?, text)),
+            InvRow::Heading(_) => None,
+        });
+        self.telling_sexes(&self.invent(), |w| {
+            for (id, text) in named {
+                *text = w.doname_drawn(id);
             }
-        }
+        });
     }
 
     /// `i`: the objects with the letters `lets`, or the whole pack. Not
@@ -205,6 +210,7 @@ impl SimulationWorld {
         let shown = Shown {
             purse: avoid != Some(GOLD_SYM),
             observed: false,
+            puzzling: None,
         };
         self.rows_by_class(&invent, shown, None, &mut rows);
         rows
@@ -290,7 +296,7 @@ impl SimulationWorld {
         InvRow::Item {
             id: Some(id),
             letter: self.inv_letter(id),
-            text: self.doname(id),
+            text: self.doname_with_cgender(id, shown.puzzling.as_ref()),
             color: self.obj_to_glyph(item, dknown).1,
         }
     }
