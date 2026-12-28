@@ -5,7 +5,7 @@
 use nethacked_data::mondata::{needspick, tunnels};
 use nethacked_data::ItemKindId as K;
 use nethacked_i18n::Messages;
-use nethacked_types::{Coord, Tile, COLNO, ROWNO};
+use nethacked_types::{Coord, Tile, TrapType, COLNO, ROWNO};
 
 use crate::actions::impaired::DIRS_ORD;
 use crate::events::GameEvent;
@@ -361,11 +361,11 @@ impl SimulationWorld {
         !diagonal || passes || (self.doorless_door(to) && !self.block_door(to, events))
     }
 
-    /// Travel's squares to keep off (C `context.run == 8`): a trap she has seen, water or
-    /// lava she knows of and would fall in.
+    /// Travel's squares to keep off (C `context.run == 8`): a trap she has seen (the
+    /// vibrating square is terrain), water or lava she knows of and would fall in.
     // C: hack.c test_move
     fn travel_avoids(&mut self, to: Coord) -> bool {
-        if self.trap_seen_at(to) {
+        if self.trap_seen_at(to) && self.trap_at(to) != Some(TrapType::VibratingSquare) {
             return true;
         }
         let tile = self.level.get_tile(to);

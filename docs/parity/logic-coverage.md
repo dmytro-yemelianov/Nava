@@ -9,7 +9,7 @@ Referenced is not the same as ported exactly.
 
 |  | Functions | Mechanics | Referenced | Tested |
 |---|---:|---:|---:|---:|
-| all | 5086 | 1664 | 1541 | 887 |
+| all | 5086 | 1664 | 1542 | 891 |
 
 ## By area
 
@@ -17,11 +17,11 @@ Referenced is not the same as ported exactly.
 |---|---:|---:|---:|---:|
 | combat | 251 | 169 | 169 | 109 |
 | hero | 229 | 90 | 89 | 36 |
-| interface | 1619 | 233 | 139 | 78 |
+| interface | 1619 | 233 | 140 | 80 |
 | items | 1305 | 541 | 522 | 272 |
 | levelgen | 572 | 125 | 120 | 42 |
 | monsters | 462 | 184 | 184 | 140 |
-| world | 648 | 322 | 318 | 210 |
+| world | 648 | 322 | 318 | 212 |
 
 ## By file
 
@@ -37,10 +37,10 @@ Referenced is not the same as ported exactly.
 | botl.c | interface | 76 | 9 | 0 | 0 |
 | calendar.c | interface | 11 | 0 | 0 | 0 |
 | cfgfiles.c | interface | 92 | 5 | 1 | 0 |
-| cmd.c | interface | 148 | 36 | 25 | 17 |
+| cmd.c | interface | 148 | 36 | 25 | 18 |
 | coloratt.c | interface | 24 | 2 | 0 | 0 |
 | date.c | interface | 2 | 0 | 0 | 0 |
-| dbridge.c | world | 28 | 8 | 8 | 3 |
+| dbridge.c | world | 28 | 8 | 8 | 4 |
 | decl.c | interface | 3 | 0 | 0 | 0 |
 | detect.c | world | 42 | 22 | 22 | 11 |
 | dig.c | world | 34 | 19 | 18 | 13 |
@@ -140,7 +140,7 @@ Referenced is not the same as ported exactly.
 | timeout.c | world | 54 | 19 | 19 | 11 |
 | topten.c | interface | 24 | 2 | 2 | 1 |
 | track.c | world | 6 | 0 | 0 | 0 |
-| trap.c | world | 124 | 73 | 73 | 50 |
+| trap.c | world | 124 | 73 | 73 | 51 |
 | u_init.c | hero | 17 | 6 | 6 | 6 |
 | uhitm.c | combat | 102 | 80 | 80 | 46 |
 | utf8map.c | interface | 6 | 0 | 0 | 0 |
@@ -150,7 +150,7 @@ Referenced is not the same as ported exactly.
 | weapon.c | items | 40 | 13 | 13 | 7 |
 | were.c | combat | 8 | 5 | 5 | 5 |
 | wield.c | items | 26 | 14 | 14 | 8 |
-| windows.c | interface | 73 | 5 | 1 | 1 |
+| windows.c | interface | 73 | 5 | 2 | 2 |
 | wizard.c | monsters | 21 | 10 | 10 | 9 |
 | wizcmds.c | interface | 48 | 22 | 3 | 1 |
 | worm.c | combat | 27 | 3 | 3 | 3 |

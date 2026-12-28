@@ -396,10 +396,13 @@ impl SimulationWorld {
         pets_too: bool,
         events: &mut Vec<GameEvent>,
     ) -> bool {
-        let forcefight = pets_too || !tame(&self.arena.actors[mtmp]);
-        if !forcefight && self.is_safemon(mtmp) && !self.blade_wants(mtmp) {
+        let saved = self.attack.forcefight;
+        self.attack.forcefight |= pets_too || !tame(&self.arena.actors[mtmp]);
+        if !self.attack.forcefight && self.is_safemon(mtmp) && !self.blade_wants(mtmp) {
             return self.bump_safemon(mtmp, at, events);
         }
-        self.do_attack((mtmp, at), forcefight, events)
+        let attacked = self.do_attack((mtmp, at), events);
+        self.attack.forcefight = saved;
+        attacked
     }
 }

@@ -55,6 +55,7 @@ impl SimulationWorld {
         // 3.6 tribute
         if mkspecl && sells_novels(SHOPBASE + shop as i8) {
             self.mksobj_at(K::SPE_NOVEL, at, false, false);
+            self.progress.history.bookstock = true;
             return;
         }
         if (self.rn2(100) as i32) < self.cur_depth() && self.m_at(at).is_none() {
@@ -77,16 +78,6 @@ impl SimulationWorld {
                 self.mkobj_at(class, at, true);
             }
         }
-    }
-
-    /// C `svc.context.tribute.bookstock`: a bookstore of this game has had its novel. C keeps
-    /// it in the context; here the rooms tell it, as a shop's `orig_rtype` stays when its
-    /// keeper is gone.
-    fn bookstock(&self, idx: usize) -> bool {
-        let here = self.level.rooms.iter().take(idx).map(|r| r.rtype);
-        let stored = self.stored_levels.iter();
-        let kept = stored.flat_map(|(_, l)| l.level.rooms.iter().map(|r| r.orig_rtype));
-        here.chain(kept).any(sells_novels)
     }
 
     /// C `stock_room_goodpos(sroom, rmno, sh, sx, sy)`: a floor square of the shop that is
@@ -129,7 +120,7 @@ impl SimulationWorld {
         // C's tribute.enabled is always set. Out of the number of spots where we're actually
         // going to put stuff, randomly single out one in particular.
         let count = squares.iter().filter(|&&c| good(self, c)).count() as u32;
-        let specialspot = match self.bookstock(sroom) {
+        let specialspot = match self.progress.history.bookstock {
             true => 0,
             false => self.rnd(count),
         };

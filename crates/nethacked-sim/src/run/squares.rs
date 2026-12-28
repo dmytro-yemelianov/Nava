@@ -6,7 +6,7 @@ use nethacked_core::EngravingMedium;
 use nethacked_data::mondata::{throws_rocks, verysmall};
 use nethacked_data::ItemKindId as K;
 use nethacked_i18n::Messages;
-use nethacked_types::{Coord, Tile};
+use nethacked_types::{Coord, Tile, TrapType};
 
 use crate::events::GameEvent;
 use crate::monmove::flags::nodiag;
@@ -17,8 +17,8 @@ use crate::world::SimulationWorld;
 const WT_SQUEEZABLE_INV: i64 = 850;
 
 impl SimulationWorld {
-    /// A trap the hero has seen at `at` (C `t_at(x, y)->tseen`; the engine has no vibrating
-    /// square) stops a runner.
+    /// A trap the hero has seen at `at` stops a runner. The vibrating square is a trap in the
+    /// code only: to her it is terrain.
     // C: hack.c avoid_moving_on_trap
     pub(crate) fn avoid_moving_on_trap(
         &mut self,
@@ -26,7 +26,7 @@ impl SimulationWorld {
         msg: bool,
         events: &mut Vec<GameEvent>,
     ) -> bool {
-        let seen = self.trap_seen_at(at);
+        let seen = self.trap_seen_at(at) && self.trap_at(at) != Some(TrapType::VibratingSquare);
         if let Some(kind) = self
             .trap_at(at)
             .filter(|_| seen && msg && self.options.mention_walls)
