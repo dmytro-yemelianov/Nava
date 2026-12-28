@@ -6,7 +6,7 @@ use nethacked_core::Reply;
 use nethacked_data::ItemKindId as K;
 use nethacked_sim::question::{MagicAsk, PendingQuestion};
 use nethacked_sim::{ActionAst, Attr, Buc, Coord, SimulationWorld, Tile};
-use nethacked_types::{TrapRecord, TrapType};
+use nethacked_types::{Direction, TrapRecord, TrapType};
 
 #[path = "support/pack_hero.rs"]
 mod pack_hero;
@@ -143,4 +143,20 @@ fn a_ball_asked_for_no_symbol_says_how_far_a_level_is() {
         .iter()
         .find(|l| l.starts_with("You see ") && far.iter().any(|d| l.ends_with(d)));
     assert!(seen.is_some(), "{said:?}");
+}
+
+// C: pager.c doidtrap
+#[test]
+fn caret_names_the_trap_she_has_seen_beside_her() {
+    let mut w = hero();
+    let at = w.arena.actors[w.player_id].coord;
+    let east = at.step(Direction::East).expect("a square");
+    w.level.set_tile(east, Tile::Room);
+    let look = |w: &mut SimulationWorld| act(w, ActionAst::ShowTrap(Direction::East));
+    let mut trap = TrapRecord::new(TrapType::Pit, east);
+    w.level.traps.insert(east, trap.clone());
+    assert_eq!(look(&mut w), ["I can't see a trap there."]);
+    trap.tseen = true;
+    w.level.traps.insert(east, trap);
+    assert_eq!(look(&mut w), ["That is a pit."]);
 }
