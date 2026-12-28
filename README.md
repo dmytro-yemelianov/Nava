@@ -2,7 +2,7 @@
 
 *NetHackED — from Yemelianov (Emelyanov Dmytro)*
 
-NetHackED is a Rust reimplementation of selected **NetHack** mechanics (derived from the NetHack 5.0.0 source), accompanied by **Lean 4** models of those mechanics in `NetMechanics/`.
+NetHackED is a Rust reimplementation of selected **NetHack** mechanics (derived from the NetHack 5.0.1 source), accompanied by **Lean 4** models of those mechanics in `NetMechanics/`.
 
 **Play now:** [nethacked.yemelianov.dev](https://nethacked.yemelianov.dev/) (clean keyboard terminal) · [developer web client](https://dmytro-yemelianov.github.io/NetHackED/) · [pack manager](https://dmytro-yemelianov.github.io/NetHackED/packs.html) · terminal and SSH: see [Playing NetHackED](docs/playing-nethacked.md)
 
@@ -31,7 +31,7 @@ Not in it: the page asks for no name and the Python environment cannot choose a 
 
 **Before it, [v0.14.0](https://github.com/dmytro-yemelianov/NetHackED/releases/tag/v0.14.0) (M7a)** brought magic: spells, prayer and sacrifice, wands, potions, engraving and the change of form, with spell failure and prayer calculators in the handbook. The game can be won since v0.13.0.
 
-It follows NetHack 5.0.0 with 30 later upstream fixes, six of them for bugs we reported (`upstream/patches/`).
+It follows NetHack 5.0.1. That release holds the fixes of six C bugs we found and reported while porting 5.0.0 (the list is in [docs/findings.md](docs/findings.md#upstream-candidates-nethack-50-c)).
 
 What is and is not claimed:
 

@@ -2,7 +2,9 @@
 
 These tables compare NetHackED with the NetHack 5.0 C source, one player-visible feature per row. They are what [the roadmap](../roadmap.md) is planned and measured against.
 
-**Audit baseline:** 2026-10-05, NetHackED `main` @ `cdd7f2d` (v0.3.0 plus the pixel renderer). C reference: the NetHack 5.0.0 tree (`src/`, `include/`, `dat/`).
+**Audit baseline:** 2026-10-05, NetHackED `main` @ `cdd7f2d` (v0.3.0 plus the pixel renderer). The audit read the NetHack 5.0.0 tree.
+
+**C reference:** the NetHack 5.0.1 tree (`src/`, `include/`, `dat/`).
 
 **Current-evidence note (2026-10-07):** P01a reconciled 15 recently affected rows after independent source review: four moved from missing to partial, with no present promotions. The [obligation register](obligations/2026-10-07-p01a.json) records supported subsets, test gaps and remaining work. [P04a](../plans/2026-10-07-attribute-to-hit.md) subsequently refreshes the combined attribute hit/damage row to partial; its bounded integration is covered by the approved P04–P10 rebaseline and [final999-test/12-gate acceptance](obligations/2026-10-07-p04-p10-final-acceptance.json). Unrefreshed statuses retain their historical audit. Use the [full-parity plan](../plans/2026-10-06-full-parity.md) for scope and verification policy; reference coverage and catalog counts are not semantic parity percentages.
 

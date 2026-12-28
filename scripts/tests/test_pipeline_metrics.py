@@ -89,6 +89,11 @@ class Metrics(unittest.TestCase):
         for c in no:
             self.assertFalse(pm.bash_edits(c, rs_only=True), c)
 
+    def test_every_c_tree_counts_as_reading_c(self):
+        for tree in ("NetHack-5.0.0", "NetHack-5.0.1", "/c/nethacked-upstream/trees/NetHack-08eef34d84"):
+            self.assertEqual(pm.bash_kind(f"ls {tree}"), "c:read", tree)
+            self.assertEqual(pm.tool_kind("Grep", {"path": tree}), "c:read", tree)
+
     def test_first_rs_edit_through_bash_and_edit_tool(self):
         t = Transcript()
         c = t.call(1, "Bash", {"command": "ls"})

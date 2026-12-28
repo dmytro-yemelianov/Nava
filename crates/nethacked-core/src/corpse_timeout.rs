@@ -1,6 +1,6 @@
 //! Initial corpse timeout sampling, without an age or timer owner.
-//! NetHack-5.0.0_Released 16ff59115315917b93185d026aeefea06db9b0f4:
-//! mkobj.c:1389-1431, rnd.c:192-229, hack.h ROT_AGE=250.
+//! NetHack 5.0.1:
+//! mkobj.c `start_corpse_timeout`, rnd.c `rne` and `rnz`, hack.h ROT_AGE=250.
 
 /// Existing represented elapsed age, and the actual scheduling context.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

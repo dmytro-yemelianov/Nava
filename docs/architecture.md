@@ -2,7 +2,7 @@
 
 This article is for contributors and engineers reading the repository. It describes how the NetHackED engine is put together today. It compares each part with the NetHack 5.0 C code it is modelled on, and it explains which choices aim to make the engine fast, reliable, compatible and fail-proof. It also lists where NetHackED falls short of NetHack and where it is known to diverge from it.
 
-The content and size figures describe v0.19.0; the timings of §5 were measured on 2026-10-04 (Apple Silicon, Rust 1.88.0). References to NetHack C use paths inside the local `NetHack-5.0.0/` reference tree. That tree is git-ignored, so those paths are written as code, not links.
+The content and size figures describe v0.19.0; the timings of §5 were measured on 2026-10-04 (Apple Silicon, Rust 1.88.0). References to NetHack C use paths inside the local `NetHack-5.0.1/` reference tree. That tree is git-ignored, so those paths are written as code, not links.
 
 ---
 
@@ -26,7 +26,7 @@ NetHack is a single-process C program that grew over decades. To understand NetH
 | Global state | ~46 global `struct instance_globals_*` objects (`include/decl.h`), accessed as `ga.`, `gb.`, ..., `svc.`, `svl.`, `svm.`; the hero is the global `struct you u` (`include/decl.h:99`); inventory is the global list `invent`. |
 | Entities | Intrusive linked lists and raw pointers: `struct obj { struct obj *nobj; union vptrs v; ... }` (`include/obj.h`), where `vptrs` means "next object on this square", "my container" or "monster carrying me" depending on `obj->where`. Monsters chain through `struct monst *nmon`. The level map holds `objects[COLNO][ROWNO]` and `monsters[COLNO][ROWNO]` pointer grids (`include/rm.h`). |
 | Main loop | `moveloop()` → `moveloop_core()` (`src/allmain.c`). The hero accumulates `u.umovement`; monsters move in a `do { movemon(); } while (...)` loop; per-monster speed comes from `mcalcmove()` (`src/mon.c:1126-1170`), which applies MSLOW/MFAST and **randomly rounds** movement to a multiple of 12. |
-| Persistence | `savelev()` / `getlev()` (`src/save.c`, `src/restore.c`) write and read binary, struct-layout-dependent files and rebuild pointer chains on load. Bones files remap object IDs on load (`add_id_mapping`, `src/restore.c:254-258`). |
+| Persistence | `savelev()` / `getlev()` (`src/save.c`, `src/restore.c`) write and read binary, struct-layout-dependent files and rebuild pointer chains on load. Bones files remap object IDs on load (`add_id_mapping`, `src/restore.c:255-259`). |
 | RNG | `rn2()` / `rnd()` (`src/rnd.c`) over two streams (`CORE`, `DISP`), ISAAC64 when enabled, seeded from the OS per platform (`sys_random_seed()`), with optional reseeding. The RNG was not designed for replay. |
 | Output | `struct window_procs` (`include/winprocs.h`) is a vtable of about 100 function pointers. Game code calls `pline()` and window procedures directly. Ports: `win/{tty,curses,Qt,X11,win32,...}`. |
 | Levels | Special levels and the dungeon layout are Lua scripts (`dat/*.lua`, `dat/dungeon.lua`) run by an embedded Lua interpreter. |
