@@ -170,6 +170,14 @@ pub(crate) fn end_questions(
     Ok(())
 }
 
+/// What C reads at a question once the terminal is gone.
+pub(crate) fn refusal(kind: &PromptKind) -> Answer {
+    match kind {
+        PromptKind::YesNo { .. } => Answer::YesNo('n'),
+        _ => Answer::Cancel,
+    }
+}
+
 /// C `done()` after a hangup (`done_hup`): nothing is drawn or asked. The
 /// disclosure questions are skipped (`done_stopprint`), the record line and
 /// the dumplog are kept. Leaves the session done.
@@ -178,10 +186,7 @@ pub(crate) fn end_without_input(app: &mut App, dir: &Path) {
     let mut answers = Vec::new();
     loop {
         match app.session.command(Command::Disclose, &answers) {
-            Reply::Ask(prompt) => answers.push(match prompt.kind {
-                PromptKind::YesNo { .. } => Answer::YesNo('n'),
-                _ => Answer::Cancel,
-            }),
+            Reply::Ask(prompt) => answers.push(refusal(&prompt.kind)),
             Reply::Ended(summary) => {
                 keep_results(app, dir, &summary);
                 break;

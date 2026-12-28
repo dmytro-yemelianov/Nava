@@ -150,6 +150,23 @@ impl Client {
         String::from_utf8_lossy(&self.out.lock().unwrap()).into_owned()
     }
 
+    /// Forgets what was on the screen, so that the next wait is for new output.
+    pub fn clear(&self) {
+        self.out.lock().unwrap().clear();
+    }
+
+    /// The exit code of a client that ends by itself.
+    pub fn exit_code(&mut self) -> Option<i32> {
+        let end = Instant::now() + Duration::from_secs(20);
+        while Instant::now() < end {
+            if let Some(status) = self.child.try_wait().unwrap() {
+                return status.code();
+            }
+            std::thread::sleep(Duration::from_millis(20));
+        }
+        None
+    }
+
     /// Wait until the output holds `text`; panics with the output otherwise.
     pub fn wait_for(&self, text: &str) {
         let end = Instant::now() + Duration::from_secs(20);

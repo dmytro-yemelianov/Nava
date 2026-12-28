@@ -184,10 +184,8 @@ impl NetHackEDEnv {
             .actors
             .get(self.session.world().player_id)
             .cloned();
-        let is_dead = player
-            .as_ref()
-            .map(|p| p.is_dead || p.hp == 0)
-            .unwrap_or(true);
+        let is_dead = (player.as_ref()).is_none_or(|p| p.is_dead || p.hp == 0)
+            && !self.session.world().asks_die();
         let won = events.iter().any(|e| matches!(e, GameEvent::Victory));
 
         if won {

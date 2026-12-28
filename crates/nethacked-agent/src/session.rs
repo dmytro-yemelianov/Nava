@@ -396,7 +396,8 @@ pub(crate) fn observe_world(world: &SimulationWorld, last_events: &[GameEvent]) 
     let player_hp = player.map(|p| p.hp).unwrap_or(0);
     let player_max_hp = player.map(|p| p.max_hp).unwrap_or(0);
     let player_ac = player.map(|p| p.ac).unwrap_or(10);
-    let is_game_over = game_over(world);
+    // C: end.c done: she is not dead for good while "Die?" waits
+    let is_game_over = game_over(world) && !world.asks_die();
 
     let perception = world.compute_perception();
     let detected_monsters = &perception.1;
