@@ -24,7 +24,7 @@ The board of M8b is in the git history (`d5ba8e75c`); its reports are in `~/.cac
 | P1 | rest | Sonnet | done | `3db7348b0` | |
 | A1 | rest | Sonnet | running | | |
 | F1 | surface | Sonnet | done | `48e0ee111` | |
-| F2 | surface | Sonnet | running | | |
+| F2 | surface | Sonnet | done | `f33515b7d` | |
 | OR | oracle | Sonnet | done | | the kit's repair: 15 more scenes whole; F231 to F233 |
 | Y1 | end | Opus | done | `8907a8ef4` | GR38-1 to GR38-9 of gate 1's review |
 | Y2 | beasts | Opus | done | `c615c6fc6` | GR38-10 to GR38-17 of gate 1's review |
