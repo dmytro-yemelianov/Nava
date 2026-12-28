@@ -51,6 +51,8 @@ impl SimulationWorld {
         let Some(otyp) = self.otyp(otmp) else {
             return false;
         };
+        // dozap() tracks the wand being zapped
+        let tracked = self.attack.current_wand == Some(otmp);
         let m = &self.arena.actors[mtmp];
         self.attack.notonhead = self.attack.bhitpos != Some(m.coord);
         let mut z = Zap {
@@ -84,7 +86,8 @@ impl SimulationWorld {
                 self.map_invisible(at);
             }
         }
-        if z.learn_it {
+        // an angered priest's god may have destroyed the wand
+        if z.learn_it && !(tracked && self.attack.current_wand.is_none()) {
             self.learnwand(otmp);
         }
         z.stops

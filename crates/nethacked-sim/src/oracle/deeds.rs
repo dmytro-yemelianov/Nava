@@ -174,6 +174,7 @@ fn counted<'a>(c: &'a mut ConductTracker, field: &str) -> Option<&'a mut u32> {
         "polyselfs" => &mut c.polyselfs,
         "wishes" => &mut c.wishes,
         "wisharti" => &mut c.wisharti,
+        "failed_wishes" => &mut c.failed_wishes,
         "sokocheat" => &mut c.sokocheat,
         "pets" => &mut c.pets,
         _ => return None,

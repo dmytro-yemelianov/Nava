@@ -50,6 +50,8 @@ impl SimulationWorld {
             return;
         };
         let was_unkn = !self.oc_name_known(otyp);
+        // dozap() tracks the wand being zapped
+        let tracked = self.attack.current_wand == Some(obj);
         self.exercise(Attr::Wis, true, events);
         let dir = self.oc_dir(otyp);
         let at_steed = self.usteed().is_some() && dir != Some(WandDir::NoDir);
@@ -66,8 +68,9 @@ impl SimulationWorld {
                 true
             }
         };
+        let used_up = tracked && self.attack.current_wand.is_none();
         // C does not come back from the hero's death
-        if self.ending.game.is_none() && !self.zap_waits_for_payment(obj, disclose) {
+        if self.ending.game.is_none() && !used_up && !self.zap_waits_for_payment(obj, disclose) {
             self.zap_discloses(obj, disclose, was_unkn);
         }
     }

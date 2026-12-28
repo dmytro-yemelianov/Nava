@@ -28,7 +28,6 @@ pub struct ConductTracker {
     /// C `wisharti` (you.h:158: wished for an artifact).
     pub wisharti: u32,
     /// C `failed_wishes` (5.0.1 you.h:166): wished for an artifact and was refused.
-    /// 0 until the wish counts it (M8d T1).
     pub failed_wishes: u32,
     /// C `sokocheat` (you.h:160: broke the rules of Sokoban).
     pub sokocheat: u32,

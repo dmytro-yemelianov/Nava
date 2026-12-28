@@ -275,7 +275,6 @@ impl SimulationWorld {
             self.reach_says(ReachLine::BladeTooShort, events);
             return false;
         }
-        self.check_caitiff(mtmp, events);
         let mut freehit = false;
         if self.is_art(Some(obj), "ART_SNICKERSNEE") {
             freehit = true;

@@ -2,7 +2,7 @@
 //! data: the simulation collects it (`SimulationWorld::obj_view`), and the
 //! functions of this module render it in either language.
 
-use nethacked_types::{Buc, ItemClass};
+use nethacked_types::{Buc, ItemClass, CORPSTAT_FEMALE, CORPSTAT_MALE};
 
 use super::worn::{Bound, WornPhrase};
 
@@ -250,6 +250,8 @@ pub struct ObjView {
     pub implicit_uncursed: bool,
     /// What `append_price_quote` adds: the prices the hero saw for the type.
     pub price_quote: String,
+    /// C `CXN_ADDGNDR` of `doname_base`: a corpse says its sex.
+    pub corpse_gender: bool,
 }
 
 /// What `doname` adds to "(weapon in right hand)" of an artifact that shines.
@@ -339,11 +341,22 @@ impl Default for ObjView {
             unpaid: None,
             implicit_uncursed: true,
             price_quote: String::new(),
+            corpse_gender: false,
         }
     }
 }
 
 impl ObjView {
+    /// The sex of a corpse, by its `spe`: whether it is female, if known.
+    pub(super) fn corpse_female(&self) -> Option<bool> {
+        let is = |bit: i8| self.spe & i32::from(bit) != 0;
+        match () {
+            _ if is(CORPSTAT_MALE) => Some(false),
+            _ if is(CORPSTAT_FEMALE) => Some(true),
+            _ => None,
+        }
+    }
+
     /// `quan` of a named object with every flag at its staged default: a
     /// weapon whose name is shown as it is.
     pub fn plain(name: &str, quan: u32) -> Self {

@@ -2,7 +2,7 @@
 
 use std::sync::Arc;
 
-use nethacked_arena::{ActorId, ItemId, ItemLocation};
+use nethacked_arena::{ActorId, ItemId, ItemLocation, MonState};
 use nethacked_data::corpses::CorpseDefinition;
 use nethacked_data::{mondata, ItemKindId as K, MonsterSpeciesId as M};
 use nethacked_dungeon::room::rtype::SHOPBASE;
@@ -64,8 +64,8 @@ impl SimulationWorld {
         if by_hero {
             self.revived_by_hero(one, one_of, mon, events);
         }
-        self.recorporealize(one, mon, events);
-        self.leave_the_corpse(one, mon, events);
+        let named = self.recorporealize(one, mon, events);
+        self.leave_the_corpse(one, mon, !named, events);
         Some(mon)
     }
 
@@ -195,12 +195,19 @@ impl SimulationWorld {
         }
     }
 
-    /// `revive`: an active ghost goes back into its body.
+    /// `revive`: an active ghost goes back into its body, with its name and
+    /// what it was. Whether it had a name.
     // C: part of zap.c revive
-    fn recorporealize(&mut self, corpse: ItemId, mtmp: ActorId, events: &mut Vec<GameEvent>) {
+    fn recorporealize(
+        &mut self,
+        corpse: ItemId,
+        mtmp: ActorId,
+        events: &mut Vec<GameEvent>,
+    ) -> bool {
         let Some(m_id) = self.arena.items[corpse].obj.omid else {
-            return;
+            return false;
         };
+        let mut named = false;
         let is_ghost = |g: &ActorId| self.mdat(*g).is_some_and(|d| d.id == Some(M::GHOST));
         if let Some(ghost) = self.find_mid(m_id, FM_FMON).filter(is_ghost) {
             let rec = self.arena.actors[ghost].clone();
@@ -218,12 +225,43 @@ impl SimulationWorld {
             if rec.tameness > 0 && !tame && self.tamedog(mtmp, None, false, events) {
                 self.set_mtame(mtmp, rec.tameness);
             }
-            // was ghost, now alive, it's all very confusing
+            named = rec.mon.mgivenname.is_some();
+            self.copy_mextra(mtmp, &rec.mon); // C's christen_monst is in it
+                                              // was ghost, now alive, it's all very confusing
             self.arena.actors[mtmp].mon.mconf = true;
             // separate ghost monster no longer exists
             self.mongone(ghost, events);
         }
         self.arena.items[corpse].obj.free_omid();
+        named
+    }
+
+    /// C `copy_mextra(mtmp2, mtmp1)`: `mtmp` gets each extension that `from` has.
+    // C: mon.c copy_mextra
+    fn copy_mextra(&mut self, mtmp: ActorId, from: &MonState) {
+        let to = &mut self.arena.actors[mtmp].mon;
+        if from.mgivenname.is_some() {
+            to.mgivenname.clone_from(&from.mgivenname);
+        }
+        if from.egd.is_some() {
+            to.egd.clone_from(&from.egd);
+        }
+        if from.epri.is_some() {
+            to.epri.clone_from(&from.epri);
+        }
+        if from.eshk.is_some() {
+            to.eshk.clone_from(&from.eshk);
+        }
+        if from.emin.is_some() {
+            to.emin.clone_from(&from.emin);
+        }
+        if from.edog.is_some() {
+            to.edog.clone_from(&from.edog);
+        }
+        if from.ebones.is_some() {
+            to.ebones.clone_from(&from.ebones);
+        }
+        to.mcorpsenm = from.mcorpsenm.or(to.mcorpsenm);
     }
 
     /// C `find_mid(nid, fmflags)`: the monster of that number.
@@ -299,16 +337,27 @@ impl SimulationWorld {
     }
 
     /// The end of C `revive`: the creature shows itself, with the wounds of a
-    /// corpse that was eaten from and its name, and the corpse is gone.
+    /// corpse that was eaten from and its name (`rename`), and the corpse is gone.
     // C: zap.c revive
-    fn leave_the_corpse(&mut self, one: ItemId, mon: ActorId, events: &mut Vec<GameEvent>) {
+    fn leave_the_corpse(
+        &mut self,
+        one: ItemId,
+        mon: ActorId,
+        rename: bool,
+        events: &mut Vec<GameEvent>,
+    ) {
         if self.arena.items[one].obj.oeaten > 0 {
             let hp = self.arena.actors[mon].hp;
             self.arena.actors[mon].hp = self.eaten_stat(hp, one);
         }
         let def = self.ruleset.monster_for_actor(&self.arena.actors[mon]);
         let unique = def.is_some_and(mondata::unique_corpstat);
-        if let Some(name) = self.arena.items[one].obj.oname.clone().filter(|_| !unique) {
+        if let Some(name) = self.arena.items[one]
+            .obj
+            .oname
+            .clone()
+            .filter(|_| rename && !unique)
+        {
             self.christen_monst(mon, &name);
         }
         self.arena.actors[mon].mon.mrevived = true;

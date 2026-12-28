@@ -57,6 +57,7 @@ impl SimulationWorld {
         }
         let (dex, guaranteed_hit) = (self.acurr(Attr::Dex), self.engulfing_u(mon));
         let dieroll = self.rnd(20) as i32;
+        self.check_caitiff(mon, events);
         let weaponlike = matches!(wobj.class, ItemClass::Weapon | ItemClass::Gem)
             || is_weptool(wobj.class, wobj.skill);
         if weaponlike {

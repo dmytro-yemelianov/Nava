@@ -242,14 +242,16 @@ impl SimulationWorld {
     }
 
     /// `doname_base`'s quote of `obj` with the option `price_quotes`: what the
-    /// hero saw asked and offered for a type she does not know.
+    /// hero saw asked and offered for a type she does not know, if she saw the
+    /// object (`dknown`).
     // C: part of `doname_base` (objnam.c)
-    pub(crate) fn shown_quote(&self, obj: ItemId) -> String {
+    pub(crate) fn shown_quote(&self, obj: ItemId, dknown: bool) -> String {
         let mut quote = String::new();
         if !self.options.price_quotes || self.move_ctx.suppress_price != 0 {
             return quote;
         }
-        if let Some(otyp) = self.obj_idx(obj).filter(|i| !self.oc_name_known_at(*i)) {
+        let unknown = |i: &ObjIdx| dknown && !self.oc_name_known_at(*i);
+        if let Some(otyp) = self.obj_idx(obj).filter(unknown) {
             self.append_price_quote(&mut quote, otyp);
         }
         quote
@@ -296,7 +298,8 @@ impl SimulationWorld {
         if asked.is_empty() {
             return name;
         }
-        let quote = self.shown_quote(obj);
+        let dknown = self.arena.items[obj].obj.dknown || self.observes();
+        let quote = self.shown_quote(obj, dknown);
         name.strip_suffix(quote.as_str())
             .unwrap_or(&name)
             .to_owned()

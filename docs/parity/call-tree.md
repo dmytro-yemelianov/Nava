@@ -10,13 +10,13 @@ Missing calls: observable (the callee or what it calls draws, prints or asks, so
 
 | Milestone of the file | Functions | Ported | Unported | Unported C lines | Missing calls: observable | silent |
 |---|---:|---:|---:|---:|---:|---:|
-| done | 3241 | 2853 | 388 | 9,843 | 396 | 818 |
+| done | 3241 | 2860 | 381 | 9,666 | 397 | 832 |
 | M6b | 340 | 320 | 20 | 566 | 9 | 55 |
 | M6c | 72 | 70 | 2 | 30 | 4 | 29 |
 | M8 | 215 | 159 | 56 | 1,356 | 3 | 62 |
 | ui | 1252 | 304 | 948 | 25,116 | 30 | 112 |
 | ? | 6 | 0 | 6 | 132 | 0 | 0 |
-| **all** | 5126 | 3706 | 1420 | 37,043 | 442 | 1076 |
+| **all** | 5126 | 3713 | 1413 | 36,866 | 443 | 1090 |
 
 ## The plan's tree (M8d)
 
@@ -294,7 +294,6 @@ Silent calls are in italics.
 | dothrow.c `mhurtle_step` | *`place_monster`* |
 | dothrow.c `sho_obj_return_to_u` | *`rn2_on_display_rng`* |
 | dothrow.c `swallowit` | *`throwit_return`* |
-| dothrow.c `thitmonst` | `check_caitiff` |
 | dothrow.c `throw_gold` | *`dmgtype_fromattack`*, *`on_level`* |
 | dothrow.c `throw_ok` | *`acurr`* |
 | dothrow.c `throwit` | *`autoreturn_weapon`*, *`on_level`*, *`throwing_weapon`*, `addinv_before` |
@@ -408,14 +407,14 @@ Silent calls are in italics.
 | invent.c `dfeature_at` | *`is_lava`* |
 | invent.c `display_binventory` | *`is_pool_or_lava`* |
 | invent.c `display_inventory` | *`cmdq_clear`*, *`cmdq_pop`* |
-| invent.c `display_pickinv` | *`count_unidentified`*, *`inv_cnt`*, *`not_fully_identified`*, `identify_pack`, `identify` |
+| invent.c `display_pickinv` | *`check_for_puzzling_nonmerge`*, *`count_unidentified`*, *`inv_cnt`*, *`not_fully_identified`*, `identify_pack`, `identify` |
 | invent.c `doorganize_core` | `display_used_invlets` |
 | invent.c `dotypeinv` | *`this_type_only` (callback)*, `query_category` |
 | invent.c `dounpaid` | *`reassign`*, `doname` (callback), `unpaid_cost`, `xname`, `xprname` |
 | invent.c `freeinv` | *`extract_nobj`* |
 | invent.c `freeinv_core` | *`is_quest_artifact`* |
 | invent.c `getobj` | *`cmdq_add_key`*, *`reassign`* |
-| invent.c `look_here` | *`db_under_typ`*, *`on_level`*, *`t_at`* |
+| invent.c `look_here` | *`check_for_puzzling_nonmerge`*, *`db_under_typ`*, *`on_level`*, *`t_at`* |
 | invent.c `loot_classify` | *`is_art`* |
 | invent.c `mergable` | *`splitting_obj_exception`* |
 | invent.c `merged` | `obj_extract_self` |
@@ -477,8 +476,10 @@ Silent calls are in italics.
 | mkmaze.c `setup_waterlevel` | *`In_hell`*, *`In_mines`*, *`on_level`* |
 | mkobj.c `add_to_migration` | *`simpleonames`* |
 | mkobj.c `bill_dummy_object` | *`free_omid`* |
+| mkobj.c `copy_oextra` | *`copy_mextra`* |
 | mkobj.c `corpse_revive_type` | *`get_mtraits`* |
 | mkobj.c `curse` | `book_cursed` |
+| mkobj.c `get_mtraits` | *`copy_mextra`* |
 | mkobj.c `hornoplenty` | *`on_level`* |
 | mkobj.c `item_on_ice` | *`get_obj_location`* |
 | mkobj.c `mkbox_cnts` | *`stop_timer`* |
@@ -489,6 +490,7 @@ Silent calls are in italics.
 | mkobj.c `peek_at_iced_corpse_age` | `doname` |
 | mkobj.c `remove_object` | *`extract_nobj`* |
 | mkobj.c `replace_object` | *`extract_nobj`* |
+| mkobj.c `save_mtraits` | *`copy_mextra`* |
 | mkobj.c `shrink_glob` | *`get_obj_location`* |
 | mkobj.c `splitobj` | *`free_omid`*, `copy_oextra` |
 | mkobj.c `start_glob_timeout` | *`simpleonames`* |
@@ -496,6 +498,7 @@ Silent calls are in italics.
 | mkroom.c `mkshop` | `mkswamp`, `mktemple`, `mkzoo` |
 | mkroom.c `shrine_pos` | `somexyspace` |
 | mon.c `can_be_hatched` | *`little_to_big`* |
+| mon.c `copy_mextra` | *`new_mgivenname`*, *`newebones`*, *`newedog`*, *`newegd`*, *`newemin`*, *`newepri`*, *`neweshk`* |
 | mon.c `corpse_chance` | *`Mgender`*, *`on_level`* |
 | mon.c `dead_species` | *`big_to_little`* |
 | mon.c `deal_with_overcrowding` | `m_monnam` |
@@ -625,7 +628,7 @@ Silent calls are in italics.
 | pickup.c `out_container` | `obj_extract_self` |
 | pickup.c `pick_obj` | `obj_extract_self` |
 | pickup.c `pickup` | *`allow_category`*, *`t_at`* |
-| pickup.c `query_objlist` | *`dmgtype_fromattack`* |
+| pickup.c `query_objlist` | *`check_for_puzzling_nonmerge`*, *`dmgtype_fromattack`* |
 | pickup.c `reverse_loot` | *`g_at`*, *`inv_cnt`* |
 | pickup.c `tipcontainer` | *`get_obj_location`*, `obj_extract_self` |
 | pickup.c `tipcontainer_checks` | *`get_obj_location`* |
@@ -719,6 +722,7 @@ Silent calls are in italics.
 | shk.c `make_itemized_bill` | *`sortbill_cmp` (callback)* |
 | shk.c `money2mon` | *`findgold`*, `remove_worn_item` |
 | shk.c `money2u` | `obj_extract_self` |
+| shk.c `my_your` | *`the_unique_pm`* |
 | shk.c `restshk` | *`assign_level`* |
 | shk.c `same_price` | *`next_shkp`* |
 | shk.c `sellobj` | *`money_cnt`* |
@@ -883,10 +887,11 @@ Silent calls are in italics.
 | zap.c `break_statue` | `obj_extract_self` |
 | zap.c `dobuzz` | *`on_level`*, *`xytodir`* |
 | zap.c `fracture_rock` | `obj_extract_self` |
-| zap.c `makewish` | *`artifact_origin`*, *`on_level`*, *`wish_history_add`*, `readobjnam` |
+| zap.c `makewish` | *`artifact_origin`*, *`on_level`*, *`wish_history_add`*, `readobjnam`, `tally_wish` |
 | zap.c `melt_ice` | *`t_at`* |
 | zap.c `montraits` | *`dmgtype`*, *`get_mtraits`*, *`neweshk`* |
 | zap.c `release_hold` | *`dmgtype_fromattack`*, *`sticks`* |
+| zap.c `tally_wish` | `doname` |
 | zap.c `zap_map` | *`on_level`* |
 | zap.c `zap_over_floor` | *`on_level`*, *`t_at`* |
 | zap.c `zap_updown` | `ok_to_quest` |

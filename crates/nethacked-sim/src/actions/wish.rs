@@ -76,7 +76,7 @@ impl SimulationWorld {
         let Some(PendingQuestion::Wish(WishQuestion { giver, .. })) = self.pending.take() else {
             return events;
         };
-        let oldwisharti = self.conducts.wisharti;
+        let old = (self.conducts.wisharti, self.conducts.failed_wishes);
         let mut wished = self.readobjnam(Some(line), wizard);
         if wished == Wished::NoMatch {
             say(&mut events, Messages::nothing_fits(locale));
@@ -95,43 +95,44 @@ impl SimulationWorld {
         if wizard && wished != Wished::Nothing {
             self.wish_history_add(line);
         }
+        let asked = String::from_utf8_lossy(&mungspaces(line.bytes())).into_owned();
         match wished {
             Wished::Object(otmp) => {
-                let asked = String::from_utf8_lossy(&mungspaces(line.bytes())).into_owned();
                 self.artifact_origin(otmp, ONAME_WISH | ONAME_KNOW_ARTI, &mut events);
-                self.livelog_wish(otmp, &asked, oldwisharti);
+                let got = self.in_english(|w| w.doname_observe(otmp));
+                self.tally_wish(&format!("\"{asked}\", got \"{got}\""), old);
                 self.grant_wish(otmp, &mut events);
             }
+            Wished::Refused => self.tally_wish(&format!("\"{asked}\""), old),
             // presumably to retain wishless conduct
             Wished::Nothing => self.livelog_printf(LL_WISH, "declined to make a wish"),
-            _ => {}
+            Wished::NoMatch => {} // "should never happen"
         }
         self.wish_is_over(giver, &mut events);
         events
     }
 
-    /// The wish counts, and the chronicle has what she asked for and got.
-    // C: part of zap.c makewish
-    fn livelog_wish(&mut self, otmp: ItemId, asked: &str, oldwisharti: u32) {
-        let wisharti = self.conducts.wisharti;
-        let arti = if oldwisharti < wisharti {
-            LL_ARTIFACT
-        } else {
-            0
-        };
+    /// The wish counts, and the chronicle has what she asked for and got:
+    /// `wish`. `old` is `wisharti` and `failed_wishes` before the wish.
+    // C: zap.c tally_wish
+    fn tally_wish(&mut self, wish: &str, old: (u32, u32)) {
+        let new_arti = old.0 < self.conducts.wisharti;
+        let arti = if new_arti { LL_ARTIFACT } else { 0 };
         let first = self.conducts.wishes == 0;
         nethacked_core::conducts::record_wish(&mut self.conducts);
-        let got = self.in_english(|w| w.doname_observe(otmp));
-        let (wish, his) = (format!("\"{asked}\", got \"{got}\""), self.uhis());
-        let (flags, line) = if first {
-            (LL_CONDUCT | arti, format!("made {his} first wish - {wish}"))
-        } else if oldwisharti == 0 && wisharti != 0 {
-            let line = format!("made {his} first artifact wish - {wish}");
-            (LL_CONDUCT | LL_ARTIFACT, line)
+        let line = if first {
+            format!("made {} first wish - {wish}", self.uhis())
+        } else if new_arti && old.0 == 0 {
+            format!("made {} first artifact wish - {wish}", self.uhis())
+        } else if new_arti {
+            format!("made an artifact wish - {wish}")
         } else {
-            (arti, format!("wished for {wish}"))
+            format!("made a wish - {wish}")
         };
-        self.livelog_printf(LL_WISH | flags, line);
+        self.livelog_printf(LL_CONDUCT | LL_WISH | arti, line);
+        if old.1 < self.conducts.failed_wishes {
+            self.livelog_printf(LL_WISH | arti, format!("wish failed for {wish}"));
+        }
     }
 
     /// The end of `makewish`: the hero holds the object if

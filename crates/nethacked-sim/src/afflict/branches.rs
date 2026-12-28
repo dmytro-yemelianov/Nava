@@ -2,7 +2,7 @@
 //! `mhitm_ad_drli`, `mhitm_ad_ston`, `mhitm_ad_blnd`, `mhitm_ad_slim`,
 //! `mhitm_ad_stun`) and what they ask.
 
-use nethacked_arena::ActorId;
+use nethacked_arena::{ActorId, ItemLocation};
 use nethacked_data::mondata::{
     flaming, haseyes, is_demon, is_undead, is_were, noncorporeal, nonliving, slimeproof,
 };
@@ -428,8 +428,10 @@ impl SimulationWorld {
         if talk {
             self.make_blinded_line(old, xtime, (u_could_see, can_see_now), events);
         }
-        // before the hero goes blind, set the ball and chain variables
-        if u_could_see && !can_see_now && self.punished() {
+        // before the hero goes blind, set the ball and chain variables; one who
+        // falls to another level has no chain on the floor
+        let chained = |c| matches!(self.arena.items[c].location, ItemLocation::Floor(_));
+        if u_could_see && !can_see_now && self.worn.uchain.is_some_and(chained) {
             self.set_bc(false);
         }
         self.hero.afflictions.transient.blinded = xtime;

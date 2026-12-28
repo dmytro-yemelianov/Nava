@@ -182,6 +182,9 @@ impl SimulationWorld {
         if self.attack.thrownobj == Some(id) {
             self.attack.thrownobj = None;
         }
+        if self.attack.current_wand == Some(id) {
+            self.attack.current_wand = None;
+        }
         if self.arena.items.contains_key(id) && self.obj_sheds_light(id) {
             self.vision.full_recalc = true; // C `del_light_source`
         }

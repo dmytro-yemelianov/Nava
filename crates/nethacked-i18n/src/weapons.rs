@@ -15,6 +15,7 @@ mod objnam;
 mod skip;
 mod slippery;
 mod steal;
+mod tether;
 mod throw;
 mod unseen;
 mod up;
