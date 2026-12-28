@@ -16,9 +16,9 @@ python3 scripts/oracle/record.py --check tests/oracle/traces/*.trace
 ```
 
 Needs macOS with the Xcode command line tools (clang, make) and, for the
-first build, network access: `make fetch-lua` downloads Lua 5.4.8.
+first build, nothing else: 5.0.1 carries Lua (5.5.1) in `nhlua/`.
 `build.sh` exits on any other system; the link fixes were only tried on
-macOS. Linux would need a `hints/linux.500` hunk in the patch and the link
+macOS. Linux would need a `hints/linux.501` hunk in the patch and the link
 line without `-framework Foundation`.
 
 Environment:
@@ -32,16 +32,15 @@ Environment:
 `build.sh` does, in order:
 
 1. Copy `$NETHACK_SRC` to `nh/`, apply `rnglog.patch`, run
-   `sys/unix/setup.sh hints/macOS.500`. A changed patch starts this over. Before it
+   `sys/unix/setup.sh hints/macOS.501`. A changed patch starts this over. Before it
    applies the patch, `patch_report.py` tries each hunk alone: on a new C tree, every
    hunk that does not apply is named with its C function and the build stops.
-2. `make fetch-lua`, once.
+2. Nothing for Lua: `make all` builds `nhlua/lua/src/libnhlua.a`.
 3. `make -j8 WANT_LIBNH=1 all`, then `make` again: the parallel run races on
    the generated `include/nhlua.h`.
 4. Link fixes, because `sys/libnh/libnhmain.c` lags `unixmain.c` in 5.0: drop
-   `unixmain.o` (a second `main`) and the nested Lua archive from `libnh.a`,
-   and link `driver.c` against it; the driver stubs `whoami`, `get_nhuuid`
-   and `free_nhuuid`.
+   `unixmain.o` (a second `main`), should `libnh.a` hold it,
+   and link `driver.c` against it.
 5. The playground: `nhdat`, `license`, `symbols`, the libnh `sysconf` with
    `WIZARDS=*`, empty `perm record logfile xlogfile livelog`, `save/`.
 
@@ -51,7 +50,8 @@ Environment:
   through `rnglog_*` with `__func__`, `__FILE__` and `__LINE__`.
 - `src/rnd.c`: defines `RND_C` (no macros there) and logs one line per outer
   call, with its raw ISAAC64 draws, to `$NH_RNGLOG`.
-- `hints/macOS.500`: `-DRNGLOG` for the libnh build.
+- `hints/macOS.501`: `-DRNGLOG` for the libnh build; `recover` depends on
+  `$(LUALIB)` (5.0.1 names a rule `lua_support` that it does not have).
 - `sys/libnh/libnhmain.c`: renames its `after_opt_showpaths` (it clashes with
   `earlyarg.o`), and sets `iflags.window_inited` after `init_nhwindows`, as
   tty does once its windows are up. Without it `done()` skips the tombstone.
@@ -165,7 +165,8 @@ no doors, no corridors and (the vault needs a corridor) no shops or vault.
 `level-plain` records exactly that (three seeds). `@plainlevel topologize`
 (`NH_ORACLE_PLAINLEVEL=topologize`) is a **named deviation from C**: the hook
 `oracle_room_made`, after each successful `create_room(-1,...)` in
-`makerooms`, calls `topologize` on the room. Doors, corridors, vaults and shops
+`makerooms`, calls `topologize` on the room (since 5.0.1 C does that itself there, so
+`topologize` and `plain` make the same level; `fill` still sets `needfill`). Doors, corridors, vaults and shops
 then come out (`level-door`, three seeds; seeds 2 and 3 have a shop). Use
 `level-plain` for what C does and `level-door` for the corridor and door code.
 

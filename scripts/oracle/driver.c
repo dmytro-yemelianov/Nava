@@ -489,8 +489,3 @@ int main(int argc, char *argv[]) {
     argv[1] = argv[0];
     return nhmain(argc - 1, argv + 1);
 }
-
-/* libnhmain.c lags unixmain.c in 5.0: stubs for what it no longer defines */
-int whoami(void) { return 0; }
-void get_nhuuid(void) { }
-void free_nhuuid(void) { }
