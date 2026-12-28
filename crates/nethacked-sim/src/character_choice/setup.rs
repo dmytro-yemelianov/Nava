@@ -23,9 +23,10 @@ impl CharacterChoice {
     /// are C's `-@`, which is not asked about.
     // C: role.c genl_player_setup, genl_player_selection
     pub fn genl_player_setup(&mut self, locale: Locale) {
-        self.picksomething = self.any_open();
         self.filter_from = None;
         self.rigid_role_checks();
+        // what a role forces is no choice of hers
+        self.picksomething = self.any_open();
         if self.any_open() {
             let prompt = Messages::shall_i_pick(&self.plselection_prompt(), locale);
             self.ask(ChoiceAsk::PickForMe, prompt, Vec::new());

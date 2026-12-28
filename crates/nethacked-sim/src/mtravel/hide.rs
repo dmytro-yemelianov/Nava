@@ -194,7 +194,7 @@ impl SimulationWorld {
     /// not for a pet under a cursed one, and not in water or lava.
     // C: mon.c hideunder
     fn hiding_place(&self, mon: ActorId, at: Coord) -> Option<ItemId> {
-        let obj = *self.arena.items_at_floor(at).first()?;
+        let obj = self.placed_top(at)?;
         let tile = self.level.get_tile(at);
         let mdat = match mon == self.player_id {
             true => self.youmonst_data(),
@@ -208,6 +208,14 @@ impl SimulationWorld {
             && !tile.is_pool()
             && !tile.is_lava())
         .then_some(obj)
+    }
+
+    /// C `svl.level.objects[x][y]`: the top object of the floor at `at`. There is none while the
+    /// level is read.
+    // C: restore.c getlev
+    pub(crate) fn placed_top(&self, at: Coord) -> Option<ItemId> {
+        let top = self.arena.items_at_floor(at).first().copied();
+        top.filter(|_| !self.carry.loading)
     }
 
     /// Most monsters will not hide under a cockatrice corpse, but under a

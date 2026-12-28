@@ -24,13 +24,8 @@ use crate::props::effects::dist2;
 use crate::question::{
     AskForm, PendingQuestion, PositionPurpose, PositionQuestion, QuestionRow, Said, Then,
 };
-use crate::screen::screen_of;
 use crate::travel::TEST_MOVE;
 use crate::world::{say, SimulationWorld};
-
-/// C `CLICK_1`, the left button, and `CLICK_2`, the right one.
-const CLICK_1: u8 = 1;
-const CLICK_2: u8 = 2;
 
 /// C `enum menucmd`: what a row of the menu does.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
@@ -61,18 +56,26 @@ pub enum MenuCmd {
     Drop,
     Rest,
     LookHere,
-    LookAt,
     Attack,
     Offer,
     Inventory,
     CastSpell,
     Throw,
     Travel,
+    Pray,
+    Engrave,
+    Attributes,
+    PreviousMessages,
+    Jump,
 }
 
-/// The rows of a menu, C's text with its `%s` and the name that goes in.
+/// The rows of a menu, C's text with its `%s` and the name that goes in, and C's `act`: what
+/// is done at once when its row is the only one.
 #[derive(Default)]
-struct Rows(Vec<(MenuCmd, &'static str, Option<String>)>);
+struct Rows(
+    Vec<(MenuCmd, &'static str, Option<String>)>,
+    Option<MenuCmd>,
+);
 
 impl Rows {
     fn add(&mut self, cmd: MenuCmd, text: &'static str) {
@@ -88,7 +91,7 @@ impl SimulationWorld {
     /// `#herecmdmenu`.
     // C: cmd.c doherecmdmenu, here_cmd_menu
     pub(crate) fn doherecmdmenu(&mut self, events: &mut Vec<GameEvent>) {
-        self.there_cmd_menu(self.hero_coord(), CLICK_1, events);
+        self.there_cmd_menu(self.hero_coord(), events);
     }
 
     /// `#therecmdmenu`: which square? [`Self::there_way_told`] goes on.
@@ -124,35 +127,30 @@ impl SimulationWorld {
         let u = self.hero_coord();
         let way = self.getdir_click(reply, events);
         let at = way.and_then(|(dx, dy, ..)| isok(u.x as i32 + dx, u.y as i32 + dy));
-        let (Some((.., click)), Some(at)) = (way, at) else {
-            return self.cmdq_clear(Cq::Repeat); // ECMD_CANCEL
-        };
-        match at == u {
-            true => self.there_cmd_menu(u, CLICK_1, events),
-            // a direction key is neither click
-            false => self.there_cmd_menu(at, click.unwrap_or(CLICK_1 | CLICK_2), events),
+        match at {
+            Some(at) => self.there_cmd_menu(at, events),
+            None => self.cmdq_clear(Cq::Repeat), // ECMD_CANCEL
         }
     }
 
-    /// The menu of `at`; `click` is the button. An attack that is all there is to do
-    /// happens at once, and with nothing to do she walks there.
+    /// The menu of `at`. An attack or a step that is all there is to do happens at once, and
+    /// with nothing to do she walks there.
+    // decided: C's "Look at map symbol" is for a mouse without `clicklook`, which C binds to
+    // the right button (cmd.c mousebtn_has_lookat); the port has no other binding
     // C: cmd.c there_cmd_menu
-    fn there_cmd_menu(&mut self, at: Coord, click: u8, events: &mut Vec<GameEvent>) {
+    fn there_cmd_menu(&mut self, at: Coord, events: &mut Vec<GameEvent>) {
         let u = self.hero_coord();
         let mut rows = Rows::default();
         if at == u {
             self.rows_self(at, &mut rows);
         } else if u.is_adjacent(at) {
-            self.rows_next2u(at, click, &mut rows);
-        } else if click == CLICK_1 {
+            self.rows_next2u(at, &mut rows, events);
+        } else {
             self.rows_far(at, &mut rows);
         }
-        if matches!(click, CLICK_1 | CLICK_2) && (at != u || self.looks_unlike_herself()) {
-            rows.add(MenuCmd::LookAt, "Look at map symbol");
-        }
-        match rows.0.as_slice() {
-            [] => self.go_there(at, events),
-            [(MenuCmd::Attack, ..)] => self.act_on_act(MenuCmd::Attack, at, events),
+        match (rows.0.len(), rows.1) {
+            (0, _) => self.go_there(at, events),
+            (1, Some(act)) => self.act_on_act(act, at, events),
             _ => self.ask_there(at, rows),
         }
     }
@@ -175,14 +173,6 @@ impl SimulationWorld {
         let prompt = words.say("What do you want to do?", self.locale);
         let then = Then::SquareMenu { at, picks };
         self.ask(prompt.to_string(), form, then);
-    }
-
-    /// The hero is not drawn as herself: a rider, one she cannot see, another form.
-    // C: part of cmd.c there_cmd_menu_common
-    fn looks_unlike_herself(&self) -> bool {
-        let u = self.hero_coord();
-        let shown = screen_of(self).rows[u.y][u.x].ch;
-        self.hero.upolyd() || shown != '@'
     }
 
     /// What she can do where she stands.
@@ -222,11 +212,18 @@ impl SimulationWorld {
         rows.add(MenuCmd::Rest, "Rest one turn");
         rows.add(MenuCmd::Search, "Search around you");
         rows.add(MenuCmd::LookHere, "Look at what is here");
+        rows.add(MenuCmd::Pray, "Pray here");
+        rows.add(MenuCmd::Engrave, "Engrave here");
+        rows.add(MenuCmd::Attributes, "View attributes");
+        rows.add(MenuCmd::PreviousMessages, "Access memories");
         if self.num_spells() > 0 {
             rows.add(MenuCmd::CastSpell, "Cast a spell");
         }
         if self.disarmable(at) == Some(true) {
             rows.add(MenuCmd::Untrap, "Attempt to disarm trap");
+        }
+        if self.jumping() {
+            rows.add(MenuCmd::Jump, "Jump");
         }
     }
 
@@ -266,10 +263,10 @@ impl SimulationWorld {
 
     /// What she can do with a square next to her.
     // C: cmd.c there_cmd_menu_next2u
-    fn rows_next2u(&self, at: Coord, click: u8, rows: &mut Rows) {
+    fn rows_next2u(&mut self, at: Coord, rows: &mut Rows, events: &mut Vec<GameEvent>) {
         let tile = self.level.get_tile(at);
         if let Tile::Door { state, .. } = tile {
-            self.rows_door(*state, click, rows);
+            self.rows_door(*state, rows);
         }
         // C `typ <= SCORR`
         if tile.typ() <= Tile::SecretCorr.typ() {
@@ -288,10 +285,16 @@ impl SimulationWorld {
             rows.add(MenuCmd::MoveDir, "Push the boulder");
         }
         self.rows_monster(at, rows);
+        let u = self.hero_coord();
+        let way = (at.x as i32 - u.x as i32, at.y as i32 - u.y as i32);
+        if rows.1.is_none() && self.test_move(u, way, TEST_MOVE, events) {
+            rows.add(MenuCmd::MoveDir, "Move here");
+            rows.1 = Some(MenuCmd::MoveDir);
+        }
     }
 
     // C: part of cmd.c there_cmd_menu_next2u
-    fn rows_door(&self, door: DoorState, click: u8, rows: &mut Rows) {
+    fn rows_door(&self, door: DoorState, rows: &mut Rows) {
         match door {
             DoorState::Closed | DoorState::Locked => {
                 rows.add(MenuCmd::OpenDoor, "Open the door");
@@ -304,7 +307,7 @@ impl SimulationWorld {
                 rows.add(MenuCmd::Untrap, "Search the door for a trap");
                 rows.add(MenuCmd::KickDoor, "Kick the door");
             }
-            DoorState::Open if click == CLICK_2 => {
+            DoorState::Open => {
                 rows.add(MenuCmd::CloseDoor, "Close the door");
             }
             _ => {}
@@ -319,6 +322,7 @@ impl SimulationWorld {
         let Some(mon) = mtmp else {
             if self.level.remembered_unseen.contains(&at) {
                 rows.add(MenuCmd::Attack, "Attack unseen creature");
+                rows.1 = Some(MenuCmd::Attack);
             }
             return;
         };
@@ -334,7 +338,9 @@ impl SimulationWorld {
         }
         let mtmp = &self.arena.actors[mon];
         if !(mtmp.is_peaceful || mtmp.is_tame) {
-            return rows.of(MenuCmd::Attack, "Attack %s", name);
+            rows.of(MenuCmd::Attack, "Attack %s", name);
+            rows.1 = Some(MenuCmd::Attack);
+            return;
         }
         rows.of(MenuCmd::Talk, "Talk to %s", name.clone());
         rows.of(MenuCmd::MoveDir, "Swap places with %s", name.clone());
@@ -357,7 +363,7 @@ impl SimulationWorld {
         )
     }
 
-    /// What she can do with a far square, by the left button.
+    /// What she can do with a far square.
     // C: cmd.c there_cmd_menu_far
     fn rows_far(&mut self, at: Coord, rows: &mut Rows) {
         let u = self.hero_coord();

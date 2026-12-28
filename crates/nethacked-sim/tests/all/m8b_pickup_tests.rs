@@ -168,9 +168,9 @@ fn the_question_of_the_load_stands_before_a_trap_and_after_a_pit() {
     }
 }
 
-// C: allmain.c moveloop_preamble
+// C: allmain.c maybe_do_tutorial, moveloop: `mention_decor` holds once the tutorial is refused
 #[test]
-fn a_new_game_looks_at_the_ground_after_the_moon() {
+fn a_new_game_tells_of_the_ground_only_when_she_comes_back_to_it() {
     for (set, told) in [("mention_decor,autopickup", true), ("autopickup", false)] {
         let mut stream = Stream::from(7);
         assert!(stream.start.set(set).accepted);
@@ -180,12 +180,27 @@ fn a_new_game_looks_at_the_ground_after_the_moon() {
         };
         let (ruleset, of) = (Ruleset::vanilla(), RulesetRef::vanilla());
         let mut w = SimulationWorld::new_with_character_and_ruleset(stream, config, ruleset, of);
-        let said = lines(&w.start_session(0));
         let stairs = "There is a staircase up out of the dungeon here.";
+        let mut said = lines(&w.start_session(0));
+        while w.pending_question().is_some() {
+            said.extend(lines(&w.step_player_action(ActionAst::Answer(Reply::No))));
+        }
+        assert!(said.iter().all(|l| l != stairs), "{said:?}");
+
+        let here = w.hero_coord();
+        let ways = [
+            (Direction::East, Direction::West),
+            (Direction::West, Direction::East),
+            (Direction::North, Direction::South),
+            (Direction::South, Direction::North),
+        ];
+        let open = |(dir, _): &(Direction, Direction)| {
+            here.step(*dir).is_some_and(|to| w.level.is_passable(to))
+        };
+        let (away, back) = ways.into_iter().find(open).expect("a way from the stairs");
+        w.step_player_action(ActionAst::Move(away));
+        let said = lines(&w.step_player_action(ActionAst::Move(back)));
+        assert_eq!(w.hero_coord(), here);
         assert_eq!(said.iter().any(|l| l == stairs), told, "{said:?}");
-        assert!(
-            lines(&w.start_session(0)).iter().all(|l| l != stairs),
-            "once"
-        );
     }
 }

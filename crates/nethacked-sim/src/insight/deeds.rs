@@ -79,8 +79,13 @@ impl SimulationWorld {
         tell(true, Deed::Genocides(self.num_genocides() as u32));
         tell(c.polypileless() || wizard, Deed::Polypiles(c.polypiles));
         tell(c.polyselfs == 0 || wizard, Deed::Polyselfs(c.polyselfs));
-        let (all, artifacts) = (c.wishes, c.wisharti);
-        tell(true, Deed::Wishes { all, artifacts });
+        let (all, artifacts, failed) = (c.wishes, c.wisharti, c.failed_wishes);
+        let wishes = Deed::Wishes {
+            all,
+            artifacts,
+            failed,
+        };
+        tell(true, wishes);
         tell(all > 0 && artifacts == 0, Deed::NoArtifactWished);
         // only if the Sokoban branch has been entered
         tell(self.sokoban_in_play(), Deed::SokobanCheats(c.sokocheat));
@@ -126,16 +131,15 @@ fn conduct_en(deed: Deed, page: &mut Enlightenment) {
         Deed::Polypiles(n) => page.you_have_x(&format!("polymorphed {n} item{}", plur(n))),
         Deed::Polyselfs(0) => page.you_have_never("changed form"),
         Deed::Polyselfs(n) => page.you_have_x(&times("changed form", n)),
-        Deed::Wishes { all: 0, .. } => page.you_have_x("used no wishes"),
-        Deed::Wishes { all, artifacts } => page.you_have_x(&wishes_en(all, artifacts)),
+        Deed::Wishes { all: 0, .. } => page.you_have_x("attempted no wishes"),
+        Deed::Wishes {
+            all,
+            artifacts,
+            failed,
+        } => page.you_have_x(&(wishes_en(all, artifacts) + &failed_wishes_en(failed))),
         Deed::NoArtifactWished => {
-            page.msg(
-                you,
-                "have not wished",
-                "did not wish",
-                " for any artifacts",
-                "",
-            );
+            let what = " for any artifacts";
+            page.msg(you, "have not wished", "did not wish", what, "");
         }
         Deed::SokobanCheats(0) => {
             let rules = " any of the special Sokoban rules";
@@ -149,12 +153,12 @@ fn conduct_en(deed: Deed, page: &mut Enlightenment) {
     }
 }
 
-/// "used 3 wishes (all for artifacts)".
+/// "attempted 3 wishes (all for artifacts)".
 // C: part of insight.c show_conduct
 fn wishes_en(all: u32, artifacts: u32) -> String {
-    let used = format!("used {all} wish{}", if all > 1 { "es" } else { "" });
+    let tried = format!("attempted {all} wish{}", if all > 1 { "es" } else { "" });
     let how_many = match artifacts {
-        0 => return used,
+        0 => return tried,
         1 if all == 1 => String::new(),
         2 if all == 2 => "both ".to_string(),
         n if n == all => "all ".to_string(),
@@ -165,5 +169,15 @@ fn wishes_en(all: u32, artifacts: u32) -> String {
     } else {
         "artifacts"
     };
-    format!("{used} ({how_many}for {what})")
+    format!("{tried} ({how_many}for {what})")
+}
+
+/// ", 2 failed wishes", nothing without one.
+// C: part of insight.c show_conduct
+fn failed_wishes_en(failed: u32) -> String {
+    match failed {
+        0 => String::new(),
+        1 => ", 1 failed wish".to_string(),
+        n => format!(", {n} failed wishes"),
+    }
 }

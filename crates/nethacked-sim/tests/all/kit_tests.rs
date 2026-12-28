@@ -260,9 +260,9 @@ fn check_pack(w: &SimulationWorld, t: &Trace) {
 const STARTUPS: [(&str, RoleId); 5] = [
     ("startup-valkyrie-01", RoleId::Valkyrie),
     ("startup-valkyrie-02", RoleId::Valkyrie),
-    ("startup-wizard-01", RoleId::Wizard),
-    ("startup-wizard-02", RoleId::Wizard),
-    ("startup-wizard-03", RoleId::Wizard),
+    ("startup-wizard-04", RoleId::Wizard),
+    ("startup-wizard-05", RoleId::Wizard),
+    ("startup-wizard-06", RoleId::Wizard),
 ];
 
 // C: u_init.c u_init_inventory_attrs

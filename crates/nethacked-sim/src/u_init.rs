@@ -15,7 +15,7 @@ use nethacked_data::props::intrinsic::FROMOUTSIDE;
 use nethacked_data::u_init as kits;
 use nethacked_data::{
     item_skill_id, objclass_of, race_kit_substitute, role_kits, role_skill_max, ItemDef,
-    ItemKindId as K, KitItem, Prop, RaceId, RoleId, SkillLevel, WornMask,
+    ItemKindId as K, KitItem, ObjIdx, Prop, RaceId, RoleId, SkillLevel, WornMask,
 };
 use nethacked_types::{Alignment, Buc, ItemClass};
 
@@ -219,17 +219,21 @@ impl SimulationWorld {
             return;
         }
         let mut got_sp1 = false;
-        let mut left = None; // C's `quan` goes over to the entry after refused armor
+        let place = self.birthplace();
         for trop in kit {
-            let mut quan = left.take().unwrap_or_else(|| self.trquan(trop));
+            let mut quan = self.trquan(trop);
             while quan > 0 {
                 quan -= 1;
-                let id = match trop.trotyp {
+                let otyp = match trop.trotyp {
                     // a ruleset without the type gives nothing for it
                     Some(otyp) if self.ruleset.item_by_id(otyp).is_none() => continue,
-                    Some(otyp) => self.mksobj(otyp, true, false),
-                    None => self.ini_inv_mkobj(trop.trclass, got_sp1, nc),
+                    Some(otyp) => otyp.obj_index(),
+                    None => self.ini_inv_otyp(trop.trclass, got_sp1, nc),
                 };
+                if born.nudist && self.objects.row(otyp).class == ItemClass::Armor {
+                    break;
+                }
+                let id = self.mksobj_at_index(otyp, false, place);
                 if trop.trclass == ItemClass::Coin {
                     // C ini_inv_adjust_obj: no "blessed" or "identified" money
                     self.arena.items[id].quantity = self.ending.umoney0;
@@ -237,11 +241,6 @@ impl SimulationWorld {
                     continue;
                 }
                 self.ini_inv_obj_substitution(id);
-                if born.nudist && self.arena.items[id].class == ItemClass::Armor {
-                    self.dealloc_obj(id);
-                    left = Some(quan + 1);
-                    break;
-                }
                 if self.ini_inv_adjust_obj(trop, id) {
                     quan = 0;
                 }
@@ -264,12 +263,11 @@ impl SimulationWorld {
         u32::from(trop.trquan_min) + self.rn2(span)
     }
 
-    /// A class-only entry's object, and the kinds it bars from later entries.
+    /// A class-only entry's type, and the kinds it bars from later entries.
     // C: u_init.c ini_inv
-    fn ini_inv_mkobj(&mut self, class: ItemClass, got_sp1: bool, nc: &mut NoCreate) -> ItemId {
-        let id = self.ini_inv_mkobj_filter(class, got_sp1, nc);
-        let otyp = self.otyp(id);
-        match otyp {
+    fn ini_inv_otyp(&mut self, class: ItemClass, got_sp1: bool, nc: &mut NoCreate) -> ObjIdx {
+        let otyp = self.ini_inv_mkobj_filter(class, got_sp1, nc);
+        match otyp.kind() {
             Some(K::WAN_POLYMORPH | K::RIN_POLYMORPH | K::POT_POLYMORPH) => {
                 nc[0] = Some(K::RIN_POLYMORPH_CONTROL);
             }
@@ -281,39 +279,34 @@ impl SimulationWorld {
             _ => {}
         }
         // C: don't have 2 of the same ring or spellbook
-        let class = self.arena.items[id].class;
+        let class = self.objects.row(otyp).class;
         if matches!(class, ItemClass::Ring | ItemClass::Spellbook) {
-            nc[3] = otyp;
+            nc[3] = otyp.kind();
         }
-        id
+        otyp
     }
 
-    /// A random object of `class`, remade while C refuses it; a pancake after
+    /// A random type of `class`, drawn again while C refuses it; a pancake after
     /// 1000 refusals, or if a pack turned the class off.
     // C: u_init.c ini_inv_mkobj_filter
-    fn ini_inv_mkobj_filter(&mut self, class: ItemClass, got_sp1: bool, nc: &NoCreate) -> ItemId {
-        let place = self.birthplace();
+    fn ini_inv_mkobj_filter(&mut self, class: ItemClass, got_sp1: bool, nc: &NoCreate) -> ObjIdx {
         for _ in 0..=1000 {
-            let Some(id) = self.mkobj_in(Some(class), false, place) else {
-                break;
-            };
-            if !self.ini_inv_refuses(id, got_sp1, nc) {
-                return id;
+            match self.random_type(class) {
+                Some(otyp) if self.ini_inv_refuses(otyp, got_sp1, nc) => {}
+                Some(otyp) => return otyp,
+                None => break,
             }
-            self.dealloc_obj(id);
         }
-        self.mksobj(K::PANCAKE, true, false)
+        K::PANCAKE.obj_index()
     }
 
     /// C `ini_inv_mkobj_filter`'s test: too powerful, useless, or a spell
     /// the hero should not start with.
     // C: u_init.c ini_inv_mkobj_filter
-    fn ini_inv_refuses(&self, id: ItemId, got_sp1: bool, nc: &NoCreate) -> bool {
-        let item = &self.arena.items[id];
-        let book = item.class == ItemClass::Spellbook;
-        let Some((otyp, def)) =
-            resolve_item_def(item, &self.ruleset).and_then(|d| d.id.map(|o| (o, d)))
-        else {
+    fn ini_inv_refuses(&self, otyp: ObjIdx, got_sp1: bool, nc: &NoCreate) -> bool {
+        let book = self.objects.row(otyp).class == ItemClass::Spellbook;
+        let def = |otyp| self.ruleset.item_by_id(otyp).map(|def| (otyp, def));
+        let Some((otyp, def)) = otyp.kind().and_then(def) else {
             // A pack's own spellbook has no school: C's P_NONE is restricted.
             return book;
         };

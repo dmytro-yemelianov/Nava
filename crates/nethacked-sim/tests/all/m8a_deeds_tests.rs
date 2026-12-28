@@ -49,10 +49,26 @@ fn the_conducts_are_told_in_the_present_and_at_the_end_in_the_past() {
     let mut w = SimulationWorld::new_with_seed(5);
     w.conducts.wishes = 0;
     let now = page(&mut w, ActionAst::Conduct);
-    assert!(now.contains(&" You have used no wishes.".to_string()));
+    assert!(now.contains(&" You have attempted no wishes.".to_string()));
     let end = lines(w.show_conduct(true));
-    assert!(end.contains(&" You used no wishes.".to_string()));
+    assert!(end.contains(&" You attempted no wishes.".to_string()));
     assert_eq!(now.len(), end.len());
+}
+
+// C: insight.c show_conduct
+#[test]
+fn the_wishes_that_failed_are_told_too() {
+    let mut w = SimulationWorld::new_with_seed(5);
+    for (all, artifacts, failed, told) in [
+        (1, 0, 1, "1 wish, 1 failed wish"),
+        (3, 1, 2, "3 wishes (1 for an artifact), 2 failed wishes"),
+    ] {
+        w.conducts.wishes = all;
+        (w.conducts.wisharti, w.conducts.failed_wishes) = (artifacts, failed);
+        let now = page(&mut w, ActionAst::Conduct);
+        let line = format!(" You have attempted {told}.");
+        assert!(now.contains(&line), "{now:?}");
+    }
 }
 
 #[test]

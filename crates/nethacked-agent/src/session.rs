@@ -205,9 +205,17 @@ impl AgentSession {
         crate::effects::effects_of(&kept, &self.world)
     }
 
-    /// The events of the step just taken, whose effects are not drawn yet.
+    /// The events of the step just taken, whose effects are not drawn yet. The last lines
+    /// that it shows are a page of the ring.
     pub(crate) fn set_last_events(&mut self, events: Vec<GameEvent>) {
-        self.last_events = events;
+        let shown = events.into_iter().map(|event| match event {
+            GameEvent::PrevMessages => GameEvent::Page {
+                title: String::new(),
+                lines: self.ring.lines(),
+            },
+            event => event,
+        });
+        self.last_events = shown.collect();
         self.page_after.clear();
         self.effects_drawn.store(false, Ordering::Relaxed);
         self.steps += 1;

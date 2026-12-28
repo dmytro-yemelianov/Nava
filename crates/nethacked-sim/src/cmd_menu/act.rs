@@ -62,17 +62,20 @@ impl SimulationWorld {
             M::Loot => vec![Q::Action(A::Loot)],
             M::Tip => vec![Q::Action(A::Tip), yes],
             M::Eat => vec![Q::Action(A::EatHere), yes],
-            M::Drop => vec![Q::Command(Canned::Drop), Q::UserInput],
+            M::Drop => vec![Q::Action(A::DropTypes)],
+            M::Pray => vec![Q::Action(A::Pray)],
+            M::Engrave => vec![Q::Action(A::EngraveAsk(None))],
+            M::Attributes => vec![Q::Action(A::Attributes)],
+            M::Jump => vec![Q::Action(A::Jump)],
             M::Rest => vec![Q::Action(A::Wait)],
             // dosacrifice's floorfood asks for the corpse here first
             M::Offer => vec![Q::Action(A::OfferHere)],
-            M::Name | M::Inventory | M::LookHere | M::CastSpell | M::LookAt => {
+            M::Name | M::Inventory | M::LookHere | M::CastSpell | M::PreviousMessages => {
                 return self.show_or_ask(act, at, events);
             }
         };
-        for entry in queued {
-            self.cmdq_add(Cq::Canned, entry);
-        }
+        let later = queued.into_iter();
+        later.for_each(|entry| self.cmdq_add(Cq::Canned, entry));
     }
 
     /// `#apply` of `tool` with `answers`; nothing without it.
@@ -97,11 +100,7 @@ impl SimulationWorld {
                 Some(prompt) => self.ask(prompt, AskForm::Line, Then::NameMonster { at }),
                 None => self.do_mgivenname(at, "", events), // it says why not
             },
-            // C: getpos.c auto_describe
-            MenuCmd::LookAt => {
-                let found = self.describe_square(at);
-                say(events, &found.first);
-            }
+            MenuCmd::PreviousMessages => events.push(GameEvent::PrevMessages),
             MenuCmd::Inventory => {
                 let lines = match self.display_inventory(None) {
                     InvView::Empty(line) | InvView::Line(line) => return say(events, &line),

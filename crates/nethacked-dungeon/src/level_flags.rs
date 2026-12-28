@@ -61,8 +61,8 @@ pub struct LevelFlags {
     /// `hero_memory`: the hero remembers what she saw. True on a new level.
     #[serde(skip_serializing_if = "Clone::clone")]
     pub hero_memory: bool,
-    /// `stasis_until`: the move a wand of stasis lasts to. Of a level she is
-    /// away from: the moves it had left when she went.
+    /// `stasis_until`: the move a wand of stasis lasts to. Of a level in bones: the moves it
+    /// had left when the hero died.
     #[serde(skip_serializing_if = "is_zero")]
     pub stasis_until: i64,
 }

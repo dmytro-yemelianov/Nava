@@ -49,7 +49,10 @@ fn paged_messages(events: &[GameEvent], locale: Locale) -> (Vec<String>, Vec<usi
     };
     let (mut lines, mut before) = (Vec::new(), Vec::new());
     for (i, ev) in events.iter().enumerate() {
-        if matches!(ev, GameEvent::Page { .. } | GameEvent::ShowFile { .. }) {
+        if matches!(
+            ev,
+            GameEvent::Page { .. } | GameEvent::ShowFile { .. } | GameEvent::PrevMessages
+        ) {
             before.push(lines.len());
         }
         let around = Around {

@@ -70,7 +70,7 @@ fn a_left_level_knows_when_she_left_it() {
 
 // C: save.c save_adjust_levelflags; restore.c rest_adjust_levelflags
 #[test]
-fn the_stasis_of_a_level_stands_still_while_she_is_away() {
+fn the_stasis_of_a_level_runs_out_while_she_is_away() {
     let mut world = SimulationWorld::new_with_seed(7);
     let (branch, depth) = (world.current_branch, world.depth);
     world.scheduler.turn = 1002;
@@ -78,5 +78,5 @@ fn the_stasis_of_a_level_stands_still_while_she_is_away() {
     world.pack_current_level(&[]);
     world.scheduler.turn = 1100;
     world.unpack_or_generate_level(branch, depth);
-    assert_eq!(world.level.flags.stasis_until, 1123);
+    assert_eq!(world.level.flags.stasis_until, 1025);
 }

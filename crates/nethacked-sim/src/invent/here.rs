@@ -262,7 +262,7 @@ impl SimulationWorld {
             Tile::Altar { .. } => say(events, Messages::try_to_feel_here(loc)),
             Tile::Ice { .. } => {
                 feature.take();
-                let told = self.options.mention_decor && self.move_ctx.told.prev_decor != ICE;
+                let told = self.mentions_decor() && self.move_ctx.told.prev_decor != ICE;
                 if !told {
                     self.force_decor(false, events);
                 }
