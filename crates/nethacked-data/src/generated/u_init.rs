@@ -257,7 +257,7 @@ pub static ROLE_KITS: &[(&str, &[&[KitItem]])] = &[
 /// C `M_spell[]` (src/u_init.c:694): the Monk's spellbook, picked with `rn2(90) / 30`.
 pub static M_SPELL: &[&[KitItem]] = &[HEALING_BOOK, PROTECTION_BOOK, CONFUSE_MONSTER_BOOK];
 
-/// C `trotyp[]` (src/u_init.c:806): `u_init_race`'s instrument for an elven cleric or wizard.
+/// C `trotyp[]` (src/u_init.c:805): `u_init_race`'s instrument for an elven cleric or wizard.
 pub static ELF_INSTRUMENTS: &[ItemKindId] = &[
     ItemKindId::WOODEN_FLUTE,
     ItemKindId::TOOLED_HORN,

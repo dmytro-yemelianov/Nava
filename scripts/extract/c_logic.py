@@ -260,6 +260,9 @@ def clang_cmd(path, src, filt=None):
     cmd += ["-I", str(HERE / "stubs")]
     if src:
         cmd += ["-I", str(Path(src) / "include")]
+        lua = Path(src) / "nhlua" / "lua" / "src"  # 5.0.1: include/nhlua.h includes the Lua the tree carries
+        if lua.is_dir():
+            cmd += ["-I", str(lua)]
     return cmd + [str(path)]
 
 

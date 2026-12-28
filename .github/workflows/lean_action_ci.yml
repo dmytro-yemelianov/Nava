@@ -106,6 +106,7 @@ jobs:
             /sys/
             /dat/
             /util/
+            /nhlua/
           sparse-checkout-cone-mode: false
       - run: python3 scripts/upstream.py check
       - run: python3 scripts/extract/c_tables.py --check

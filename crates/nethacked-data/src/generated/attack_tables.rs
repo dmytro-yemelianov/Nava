@@ -17,48 +17,48 @@ pub const MCF_INDIRECT: u32 = 0x0001;
 pub const MCF_SIGHT: u32 = 0x0002;
 pub const MCF_HOSTILE: u32 = 0x0004;
 
-/// C `MCAST_PSI_BOLT` (include/mcastu.h:18).
+/// C `MCAST_PSI_BOLT` (include/mcastu.h:20).
 pub const MCAST_PSI_BOLT: usize = 0;
-/// C `MCAST_OPEN_WOUNDS` (include/mcastu.h:19).
+/// C `MCAST_OPEN_WOUNDS` (include/mcastu.h:21).
 pub const MCAST_OPEN_WOUNDS: usize = 1;
-/// C `MCAST_CURE_SELF` (include/mcastu.h:20).
+/// C `MCAST_CURE_SELF` (include/mcastu.h:22).
 pub const MCAST_CURE_SELF: usize = 2;
-/// C `MCAST_HASTE_SELF` (include/mcastu.h:21).
+/// C `MCAST_HASTE_SELF` (include/mcastu.h:23).
 pub const MCAST_HASTE_SELF: usize = 3;
-/// C `MCAST_CONFUSE_YOU` (include/mcastu.h:22).
+/// C `MCAST_CONFUSE_YOU` (include/mcastu.h:24).
 pub const MCAST_CONFUSE_YOU: usize = 4;
-/// C `MCAST_STUN_YOU` (include/mcastu.h:23).
+/// C `MCAST_STUN_YOU` (include/mcastu.h:25).
 pub const MCAST_STUN_YOU: usize = 5;
-/// C `MCAST_DISAPPEAR` (include/mcastu.h:24).
+/// C `MCAST_DISAPPEAR` (include/mcastu.h:26).
 pub const MCAST_DISAPPEAR: usize = 6;
-/// C `MCAST_PARALYZE` (include/mcastu.h:25).
+/// C `MCAST_PARALYZE` (include/mcastu.h:27).
 pub const MCAST_PARALYZE: usize = 7;
-/// C `MCAST_BLIND_YOU` (include/mcastu.h:26).
+/// C `MCAST_BLIND_YOU` (include/mcastu.h:28).
 pub const MCAST_BLIND_YOU: usize = 8;
-/// C `MCAST_WEAKEN_YOU` (include/mcastu.h:27).
+/// C `MCAST_WEAKEN_YOU` (include/mcastu.h:29).
 pub const MCAST_WEAKEN_YOU: usize = 9;
-/// C `MCAST_DESTRY_ARMR` (include/mcastu.h:28).
+/// C `MCAST_DESTRY_ARMR` (include/mcastu.h:30).
 pub const MCAST_DESTRY_ARMR: usize = 10;
-/// C `MCAST_INSECTS` (include/mcastu.h:29).
+/// C `MCAST_INSECTS` (include/mcastu.h:31).
 pub const MCAST_INSECTS: usize = 11;
-/// C `MCAST_CURSE_ITEMS` (include/mcastu.h:30).
+/// C `MCAST_CURSE_ITEMS` (include/mcastu.h:32).
 pub const MCAST_CURSE_ITEMS: usize = 12;
-/// C `MCAST_LIGHTNING` (include/mcastu.h:31).
+/// C `MCAST_LIGHTNING` (include/mcastu.h:33).
 pub const MCAST_LIGHTNING: usize = 13;
-/// C `MCAST_FIRE_PILLAR` (include/mcastu.h:32).
+/// C `MCAST_FIRE_PILLAR` (include/mcastu.h:34).
 pub const MCAST_FIRE_PILLAR: usize = 14;
-/// C `MCAST_GEYSER` (include/mcastu.h:33).
+/// C `MCAST_GEYSER` (include/mcastu.h:35).
 pub const MCAST_GEYSER: usize = 15;
-/// C `MCAST_AGGRAVATION` (include/mcastu.h:34).
+/// C `MCAST_AGGRAVATION` (include/mcastu.h:36).
 pub const MCAST_AGGRAVATION: usize = 16;
-/// C `MCAST_SUMMON_MONS` (include/mcastu.h:35).
+/// C `MCAST_SUMMON_MONS` (include/mcastu.h:37).
 pub const MCAST_SUMMON_MONS: usize = 17;
-/// C `MCAST_CLONE_WIZ` (include/mcastu.h:36).
+/// C `MCAST_CLONE_WIZ` (include/mcastu.h:38).
 pub const MCAST_CLONE_WIZ: usize = 18;
-/// C `MCAST_DEATH_TOUCH` (include/mcastu.h:37).
+/// C `MCAST_DEATH_TOUCH` (include/mcastu.h:39).
 pub const MCAST_DEATH_TOUCH: usize = 19;
 
-/// C `mcast_data[]` (include/mcastu.h:18), by `MCAST_*`.
+/// C `mcast_data[]` (include/mcastu.h:20), by `MCAST_*`.
 pub static MCAST_DATA: &[McastData] = &[
     McastData { level: 0, flags: 6 },
     McastData { level: 0, flags: 6 },
@@ -267,7 +267,7 @@ pub static HALLUBLASTS: &[&str] = &[
     "zorkmids",
 ];
 
-/// C `flash_types[]` (src/zap.c:71).
+/// C `flash_types[]` (src/zap.c:73).
 pub static FLASH_TYPES: &[&str] = &[
     "magic missile",
     "bolt of fire",
@@ -301,7 +301,7 @@ pub static FLASH_TYPES: &[&str] = &[
     "",
 ];
 
-/// C `destroy_strings[][3]` (src/zap.c:5778): one item, several, the killer.
+/// C `destroy_strings[][3]` (src/zap.c:5828): one item, several, the killer.
 pub static DESTROY_STRINGS: &[[&str; 3]] = &[
     ["freezes and shatters", "freeze and shatter", "shattered potion"],
     ["boils and explodes", "boil and explode", "boiling potion"],
@@ -319,21 +319,21 @@ pub static EXPLOSION: [[usize; 3]; 3] = [
     [cmap::S_expl_tr, cmap::S_expl_mr, cmap::S_expl_br],
 ];
 
-/// C `ZT_MAGIC_MISSILE` (src/zap.c:45).
+/// C `ZT_MAGIC_MISSILE` (src/zap.c:47).
 pub const ZT_MAGIC_MISSILE: i32 = 0;
-/// C `ZT_FIRE` (src/zap.c:46).
+/// C `ZT_FIRE` (src/zap.c:48).
 pub const ZT_FIRE: i32 = 1;
-/// C `ZT_COLD` (src/zap.c:47).
+/// C `ZT_COLD` (src/zap.c:49).
 pub const ZT_COLD: i32 = 2;
-/// C `ZT_SLEEP` (src/zap.c:48).
+/// C `ZT_SLEEP` (src/zap.c:50).
 pub const ZT_SLEEP: i32 = 3;
-/// C `ZT_DEATH` (src/zap.c:49).
+/// C `ZT_DEATH` (src/zap.c:51).
 pub const ZT_DEATH: i32 = 4;
-/// C `ZT_LIGHTNING` (src/zap.c:50).
+/// C `ZT_LIGHTNING` (src/zap.c:52).
 pub const ZT_LIGHTNING: i32 = 5;
-/// C `ZT_POISON_GAS` (src/zap.c:51).
+/// C `ZT_POISON_GAS` (src/zap.c:53).
 pub const ZT_POISON_GAS: i32 = 6;
-/// C `ZT_ACID` (src/zap.c:52).
+/// C `ZT_ACID` (src/zap.c:54).
 pub const ZT_ACID: i32 = 7;
 
 /// C `EXPL_DARK` (include/display.h:316).

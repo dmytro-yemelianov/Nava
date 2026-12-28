@@ -6,9 +6,9 @@ The port work left, derived from the C call graph: each cluster is a group of un
 
 ## How it is derived
 
-- **Graph.** 1664 mechanics functions. 1537 are ported (`rust_src` is not empty) and 7 more are c_logic's own draw, message and prompt primitives (`You`, `yn_function`, ...): both are fixed points that cut the graph. 120 unported functions remain, with 64 calls among them.
+- **Graph.** 1666 mechanics functions. 1540 are ported (`rust_src` is not empty) and 7 more are c_logic's own draw, message and prompt primitives (`You`, `yn_function`, ...): both are fixed points that cut the graph. 119 unported functions remain, with 63 calls among them.
 - **Clusters.** Strongly connected parts first: 0 with more than one function ( functions); a part above the slice size is cut by file, then into callee-first runs. Then a group called from one group only joins it; then groups that call each other in the same file join; then what is left of a file packs in source order, one milestone hint at a time. No merge goes above the slice size; a single function above it is a cluster of its own.
-- **Slice size.** The median engine slice of the M2, M3, M4, M5A, M5B, M5C, M6A, M6B, M6B, M6C, M7A, M7B, M7C, M8A, M8B and M8C plans (below): at most 14 functions and 822 C lines (`end - line`). Draws and messages are shown, not capped.
+- **Slice size.** The median engine slice of the M2, M3, M4, M5A, M5B, M5C, M6A, M6B, M6B, M6C, M7A, M7B, M7C, M8A, M8B and M8C plans (below): at most 14 functions and 799 C lines (`end - line`). Draws and messages are shown, not capped.
 - **Milestone.** Through the parity rows that cite a cluster's functions in their C column (the earliest open milestone among them; a row's milestone comes from the roadmap's exit criteria and scope, rules in the script). Else the roadmap's scope by file (the `.c` files the scope names, and those a ruled parity section names), else by area (`monsters` M5, `levelgen` M6c, `hero` M7). Else unassigned, with the first milestone that calls it.
 - **Order.** Inside a milestone a cluster's callees come first; in a cycle, the cluster with the fewest open callees goes first. *Later* lists the callees that sit in a later milestone or are unassigned: the order of the milestones runs against the calls there.
 
@@ -22,58 +22,58 @@ Each engine slice (lanes `arti`, `beasts`, `bill`, `bones`, `bridge`, `calls`, `
 | 2026-12-10-m2 | S1a | 5 | 873 | 3 | 14 |
 | 2026-12-10-m2 | S1b | 7 | 358 | 9 | 24 |
 | 2026-12-10-m2 | S1c | 6 | 514 | 12 | 17 |
-| 2026-12-10-m2 | S2a | 8 | 741 | 18 | 14 |
+| 2026-12-10-m2 | S2a | 8 | 748 | 18 | 14 |
 | 2026-12-10-m2 | S2b | 3 | 225 | 0 | 10 |
 | 2026-12-10-m2 | K1 | 3 | 362 | 1 | 11 |
-| 2026-12-11-m3 | X1 | 4 | 286 | 24 | 1 |
+| 2026-12-11-m3 | X1 | 4 | 285 | 24 | 1 |
 | 2026-12-11-m3 | S1 | 7 | 931 | 15 | 47 |
-| 2026-12-11-m3 | S2 | 10 | 772 | 24 | 57 |
-| 2026-12-11-m3 | S3 | 34 | 2223 | 8 | 126 |
+| 2026-12-11-m3 | S2 | 10 | 773 | 24 | 57 |
+| 2026-12-11-m3 | S3 | 34 | 2240 | 8 | 126 |
 | 2026-12-11-m3 | S4 | 18 | 1366 | 13 | 88 |
 | 2026-12-11-m3 | K1 | 4 | 245 | 13 | 3 |
 | 2026-12-11-m3 | K2 | 22 | 1213 | 15 | 64 |
-| 2026-12-11-m3 | S5 | 12 | 1131 | 20 | 20 |
+| 2026-12-11-m3 | S5 | 12 | 1138 | 20 | 20 |
 | 2026-12-11-m3 | S6 | 3 | 267 | 0 | 8 |
-| 2026-12-11-m3 | K3 | 30 | 3021 | 51 | 115 |
+| 2026-12-11-m3 | K3 | 30 | 3059 | 51 | 121 |
 | 2026-12-11-m4 | I1 | 6 | 236 | 5 | 0 |
-| 2026-12-11-m4 | I2 | 17 | 587 | 22 | 1 |
+| 2026-12-11-m4 | I2 | 17 | 586 | 22 | 1 |
 | 2026-12-11-m4 | I3 | 6 | 107 | 0 | 3 |
 | 2026-12-11-m4 | N1 | 12 | 667 | 0 | 0 |
-| 2026-12-11-m4 | N2 | 15 | 780 | 0 | 0 |
+| 2026-12-11-m4 | N2 | 15 | 789 | 0 | 0 |
 | 2026-12-11-m4 | E1 | 8 | 259 | 0 | 0 |
 | 2026-12-11-m4 | E2 | 6 | 489 | 0 | 0 |
-| 2026-12-11-m4 | N3 | 8 | 375 | 0 | 0 |
-| 2026-12-11-m4 | E3 | 15 | 248 | 0 | 0 |
-| 2026-12-11-m4 | G1 | 20 | 822 | 65 | 0 |
-| 2026-12-11-m4 | G2 | 18 | 401 | 12 | 0 |
-| 2026-12-11-m4 | G3 | 5 | 197 | 3 | 1 |
+| 2026-12-11-m4 | N3 | 8 | 380 | 0 | 0 |
+| 2026-12-11-m4 | E3 | 15 | 255 | 0 | 0 |
+| 2026-12-11-m4 | G1 | 20 | 765 | 64 | 0 |
+| 2026-12-11-m4 | G2 | 18 | 375 | 10 | 0 |
+| 2026-12-11-m4 | G3 | 5 | 189 | 3 | 1 |
 | 2026-12-11-m4 | K1 | 20 | 941 | 0 | 8 |
 | 2026-12-11-m4 | K2 | 6 | 403 | 0 | 7 |
-| 2026-12-11-m4 | K3 | 1 | 239 | 0 | 2 |
+| 2026-12-11-m4 | K3 | 1 | 243 | 0 | 2 |
 | 2026-12-11-m4 | Q1 | 14 | 1389 | 6 | 0 |
-| 2026-12-11-m4 | Q2 | 3 | 654 | 13 | 15 |
+| 2026-12-11-m4 | Q2 | 3 | 653 | 13 | 15 |
 | 2026-12-11-m4 | D1 | 9 | 518 | 0 | 5 |
-| 2026-12-11-m4 | D2 | 8 | 400 | 0 | 10 |
+| 2026-12-11-m4 | D2 | 8 | 407 | 0 | 10 |
 | 2026-12-11-m4 | D3 | 4 | 183 | 5 | 9 |
-| 2026-12-11-m4 | V1 | 4 | 481 | 0 | 1 |
+| 2026-12-11-m4 | V1 | 4 | 486 | 0 | 1 |
 | 2026-12-11-m4 | V2 | 3 | 301 | 0 | 9 |
 | 2026-12-13-m5 | S1 | 16 | 1194 | 0 | 0 |
 | 2026-12-13-m5 | N1 | 31 | 682 | 2 | 10 |
 | 2026-12-13-m5 | W1 | 46 | 1046 | 2 | 0 |
 | 2026-12-13-m5 | W2 | 22 | 1048 | 20 | 2 |
 | 2026-12-13-m5 | C1 | 14 | 757 | 24 | 4 |
-| 2026-12-13-m5 | C2 | 13 | 557 | 18 | 1 |
+| 2026-12-13-m5 | C2 | 13 | 560 | 18 | 1 |
 | 2026-12-13-m5 | C3 | 8 | 858 | 152 | 0 |
-| 2026-12-13-m5 | G1 | 14 | 694 | 0 | 11 |
+| 2026-12-13-m5 | G1 | 14 | 695 | 0 | 11 |
 | 2026-12-13-m5 | G2 | 9 | 428 | 0 | 11 |
 | 2026-12-13-m5 | G3 | 11 | 601 | 4 | 20 |
-| 2026-12-13-m5 | T1 | 12 | 529 | 11 | 22 |
-| 2026-12-13-m5 | T2 | 30 | 1353 | 38 | 37 |
-| 2026-12-13-m5 | D1 | 21 | 909 | 9 | 27 |
-| 2026-12-13-m5 | D2 | 24 | 1098 | 25 | 34 |
+| 2026-12-13-m5 | T1 | 12 | 531 | 11 | 22 |
+| 2026-12-13-m5 | T2 | 30 | 1358 | 38 | 37 |
+| 2026-12-13-m5 | D1 | 21 | 910 | 9 | 27 |
+| 2026-12-13-m5 | D2 | 24 | 1105 | 25 | 34 |
 | 2026-12-13-m5 | P1 | 16 | 867 | 11 | 12 |
 | 2026-12-13-m5 | P2 | 13 | 1109 | 18 | 18 |
-| 2026-12-13-m5 | V1 | 25 | 1175 | 12 | 13 |
+| 2026-12-13-m5 | V1 | 25 | 1186 | 12 | 13 |
 | 2026-12-13-m5 | V2 | 18 | 578 | 10 | 11 |
 | 2026-12-13-m5 | P3 | 7 | 465 | 10 | 5 |
 | 2026-12-13-m5 | V3 | 7 | 311 | 0 | 8 |
@@ -82,64 +82,64 @@ Each engine slice (lanes `arti`, `beasts`, `bill`, `bones`, `bridge`, `calls`, `
 | 2026-12-19-m5 | H1 | 18 | 1383 | 21 | 46 |
 | 2026-12-19-m5 | H2 | 9 | 647 | 3 | 17 |
 | 2026-12-19-m5 | D1 | 15 | 1079 | 22 | 43 |
-| 2026-12-19-m5 | D2 | 25 | 1002 | 34 | 62 |
+| 2026-12-19-m5 | D2 | 25 | 1004 | 34 | 62 |
 | 2026-12-19-m5 | G1 | 16 | 916 | 18 | 27 |
-| 2026-12-19-m5 | G2 | 18 | 1164 | 44 | 74 |
+| 2026-12-19-m5 | G2 | 18 | 1165 | 44 | 74 |
 | 2026-12-19-m5 | R1 | 14 | 1260 | 46 | 57 |
 | 2026-12-19-m5 | R2 | 5 | 762 | 2 | 11 |
-| 2026-12-19-m5 | M1 | 24 | 1784 | 29 | 73 |
+| 2026-12-19-m5 | M1 | 24 | 1787 | 29 | 73 |
 | 2026-12-19-m5 | S6 | 3 | 757 | 18 | 23 |
-| 2026-12-19-m5 | E1 | 15 | 1740 | 67 | 106 |
-| 2026-12-19-m5 | U1 | 19 | 1396 | 24 | 55 |
+| 2026-12-19-m5 | E1 | 15 | 1746 | 67 | 106 |
+| 2026-12-19-m5 | U1 | 18 | 1388 | 24 | 55 |
 | 2026-12-19-m5 | U2 | 9 | 531 | 5 | 6 |
 | 2026-12-19-m5 | U3 | 11 | 903 | 13 | 39 |
 | 2026-12-19-m5 | W1 | 8 | 320 | 11 | 17 |
-| 2026-12-19-m5 | C1 | 35 | 1162 | 30 | 68 |
-| 2026-12-19-m5 | C2 | 14 | 895 | 40 | 62 |
-| 2026-12-19-m5 | Y1 | 26 | 1071 | 31 | 16 |
+| 2026-12-19-m5 | C1 | 35 | 1175 | 31 | 68 |
+| 2026-12-19-m5 | C2 | 14 | 897 | 40 | 62 |
+| 2026-12-19-m5 | Y1 | 26 | 1075 | 31 | 16 |
 | 2026-12-19-m5 | L1 | 34 | 1271 | 31 | 9 |
 | 2026-12-19-m5 | Q1 | 8 | 1283 | 52 | 42 |
 | 2026-12-19-m5 | Q2 | 1 | 19 | 0 | 2 |
 | 2026-12-19-m5 | S9 | 1 | 53 | 0 | 2 |
-| 2026-12-19-m5 | Q3 | 3 | 200 | 2 | 10 |
+| 2026-12-19-m5 | Q3 | 3 | 201 | 2 | 10 |
 | 2026-12-19-m5 | S10 | 4 | 140 | 6 | 7 |
-| 2026-12-20-m5 | H0 | 58 | 1017 | 4 | 4 |
-| 2026-12-20-m5 | Q1 | 40 | 5631 | 25 | 86 |
-| 2026-12-20-m5 | Q2 | 35 | 4100 | 48 | 162 |
-| 2026-12-20-m5 | Q3 | 34 | 4101 | 52 | 63 |
-| 2026-12-20-m5 | L1 | 35 | 1198 | 35 | 3 |
-| 2026-12-20-m5 | L2 | 34 | 959 | 32 | 1 |
-| 2026-12-20-m5 | B1 | 52 | 1820 | 6 | 33 |
+| 2026-12-20-m5 | H0 | 58 | 1069 | 4 | 4 |
+| 2026-12-20-m5 | Q1 | 40 | 5622 | 24 | 86 |
+| 2026-12-20-m5 | Q2 | 35 | 4118 | 48 | 168 |
+| 2026-12-20-m5 | Q3 | 34 | 4178 | 52 | 63 |
+| 2026-12-20-m5 | L1 | 35 | 1203 | 35 | 3 |
+| 2026-12-20-m5 | L2 | 34 | 965 | 32 | 1 |
+| 2026-12-20-m5 | B1 | 52 | 1828 | 6 | 33 |
 | 2026-12-20-m5 | S1 | 31 | 1204 | 9 | 74 |
-| 2026-12-20-m5 | T1 | 10 | 519 | 14 | 31 |
-| 2026-12-20-m5 | V1 | 16 | 1080 | 6 | 50 |
+| 2026-12-20-m5 | T1 | 10 | 518 | 14 | 31 |
+| 2026-12-20-m5 | V1 | 16 | 1081 | 6 | 50 |
 | 2026-12-20-m5 | R1 | 37 | 853 | 2 | 11 |
-| 2026-12-20-m5 | C1 | 15 | 1077 | 41 | 43 |
-| 2026-12-20-m5 | L3 | 17 | 921 | 42 | 3 |
-| 2026-12-20-m5 | P1 | 18 | 1118 | 2 | 54 |
+| 2026-12-20-m5 | C1 | 15 | 1068 | 40 | 44 |
+| 2026-12-20-m5 | L3 | 17 | 929 | 42 | 3 |
+| 2026-12-20-m5 | P1 | 18 | 1121 | 2 | 54 |
 | 2026-12-20-m5 | P2 | 10 | 716 | 1 | 18 |
-| 2026-12-20-m5 | S2 | 16 | 870 | 5 | 37 |
+| 2026-12-20-m5 | S2 | 16 | 873 | 5 | 37 |
 | 2026-12-22-m6 | H0 | 55 | 1268 | 7 | 12 |
-| 2026-12-22-m6 | T1 | 17 | 1362 | 59 | 85 |
+| 2026-12-22-m6 | T1 | 17 | 1372 | 59 | 85 |
 | 2026-12-22-m6 | M1 | 13 | 767 | 27 | 0 |
-| 2026-12-22-m6 | T2 | 18 | 1215 | 26 | 77 |
-| 2026-12-22-m6 | T3 | 13 | 773 | 5 | 16 |
-| 2026-12-22-m6 | W1 | 25 | 1569 | 24 | 78 |
-| 2026-12-22-m6 | E1 | 19 | 1041 | 9 | 50 |
+| 2026-12-22-m6 | T2 | 18 | 1222 | 26 | 77 |
+| 2026-12-22-m6 | T3 | 13 | 774 | 5 | 16 |
+| 2026-12-22-m6 | W1 | 25 | 1582 | 24 | 78 |
+| 2026-12-22-m6 | E1 | 19 | 1057 | 9 | 51 |
 | 2026-12-22-m6 | R1 | 30 | 841 | 7 | 15 |
-| 2026-12-22-m6 | D1 | 22 | 1413 | 23 | 75 |
+| 2026-12-22-m6 | D1 | 22 | 1414 | 23 | 75 |
 | 2026-12-22-m6 | Y2 | 1 | 7 | 0 | 0 |
-| 2026-12-22-m6 | L1 | 18 | 850 | 5 | 50 |
+| 2026-12-22-m6 | L1 | 18 | 858 | 5 | 50 |
 | 2026-12-22-m6 | T4 | 24 | 1216 | 32 | 72 |
-| 2026-12-22-m6 | F1 | 19 | 1004 | 30 | 93 |
+| 2026-12-22-m6 | F1 | 19 | 1006 | 30 | 93 |
 | 2026-12-22-m6 | F2 | 6 | 553 | 31 | 75 |
-| 2026-12-22-m6 | D2 | 33 | 1635 | 19 | 44 |
-| 2026-12-23-m6 | G1 | 94 | 2148 | 8 | 2 |
-| 2026-12-23-m6 | D1 | 45 | 1089 | 11 | 9 |
+| 2026-12-22-m6 | D2 | 33 | 1639 | 19 | 44 |
+| 2026-12-23-m6 | G1 | 94 | 2095 | 8 | 2 |
+| 2026-12-23-m6 | D1 | 45 | 1106 | 11 | 9 |
 | 2026-12-23-m6 | R1 | 7 | 313 | 23 | 0 |
 | 2026-12-23-m6 | E1 | 55 | 1459 | 7 | 0 |
-| 2026-12-23-m6 | L1 | 28 | 1113 | 14 | 0 |
-| 2026-12-23-m6 | L4 | 21 | 1401 | 67 | 0 |
+| 2026-12-23-m6 | L1 | 28 | 1136 | 15 | 0 |
+| 2026-12-23-m6 | L4 | 21 | 1427 | 67 | 0 |
 | 2026-12-23-m6 | L2 | 34 | 1116 | 6 | 0 |
 | 2026-12-23-m6 | L3 | 35 | 1114 | 23 | 0 |
 | 2026-12-23-m6 | M1 | 32 | 1351 | 57 | 6 |
@@ -148,60 +148,60 @@ Each engine slice (lanes `arti`, `beasts`, `bill`, `bones`, `bridge`, `calls`, `
 | 2026-12-23-m6 | C2 | 2 | 41 | 0 | 0 |
 | 2026-12-23-m6 | C3 | 1 | 10 | 0 | 0 |
 | 2026-12-23-m6 | V1 | 33 | 1285 | 0 | 1 |
-| 2026-12-24-m6 | B1 | 18 | 689 | 5 | 53 |
-| 2026-12-24-m6 | U1 | 13 | 798 | 23 | 55 |
-| 2026-12-24-m6 | W1 | 10 | 410 | 24 | 9 |
+| 2026-12-24-m6 | B1 | 18 | 701 | 5 | 53 |
+| 2026-12-24-m6 | U1 | 13 | 799 | 23 | 55 |
+| 2026-12-24-m6 | W1 | 10 | 411 | 24 | 9 |
 | 2026-12-24-m6 | R1 | 8 | 449 | 0 | 25 |
 | 2026-12-24-m6 | E1 | 14 | 344 | 21 | 30 |
-| 2026-12-24-m6 | Y1 | 7 | 384 | 18 | 16 |
-| 2026-12-24-m7 | S1 | 48 | 2222 | 22 | 81 |
+| 2026-12-24-m6 | Y1 | 7 | 387 | 18 | 16 |
+| 2026-12-24-m7 | S1 | 48 | 2241 | 22 | 81 |
 | 2026-12-24-m7 | P1 | 22 | 1337 | 14 | 53 |
 | 2026-12-24-m7 | P2 | 25 | 1178 | 22 | 73 |
-| 2026-12-24-m7 | W1 | 71 | 3600 | 51 | 148 |
-| 2026-12-24-m7 | Q1 | 27 | 1645 | 37 | 61 |
-| 2026-12-24-m7 | G1 | 14 | 1369 | 17 | 76 |
-| 2026-12-24-m7 | C1 | 34 | 1964 | 31 | 73 |
-| 2026-12-24-m7 | B1 | 8 | 467 | 15 | 12 |
-| 2026-12-25-m7 | R1 | 48 | 2249 | 17 | 4 |
-| 2026-12-25-m7 | E1 | 42 | 2208 | 57 | 121 |
+| 2026-12-24-m7 | W1 | 71 | 3632 | 51 | 148 |
+| 2026-12-24-m7 | Q1 | 27 | 1651 | 37 | 61 |
+| 2026-12-24-m7 | G1 | 14 | 1393 | 17 | 76 |
+| 2026-12-24-m7 | C1 | 34 | 2006 | 31 | 73 |
+| 2026-12-24-m7 | B1 | 8 | 473 | 15 | 12 |
+| 2026-12-25-m7 | R1 | 48 | 2253 | 17 | 4 |
+| 2026-12-25-m7 | E1 | 42 | 2220 | 57 | 122 |
 | 2026-12-25-m7 | E2 | 17 | 782 | 14 | 38 |
-| 2026-12-25-m7 | L1 | 22 | 989 | 11 | 47 |
+| 2026-12-25-m7 | L1 | 22 | 1003 | 11 | 47 |
 | 2026-12-25-m7 | K1 | 1 | 207 | 2 | 9 |
 | 2026-12-25-m7 | A1 | 43 | 1667 | 25 | 48 |
 | 2026-12-25-m7 | A2 | 22 | 559 | 12 | 21 |
 | 2026-12-25-m7 | D2 | 48 | 1840 | 44 | 96 |
 | 2026-12-25-m7 | D1 | 22 | 1366 | 16 | 43 |
 | 2026-12-25-m7 | Y1 | 1 | 100 | 0 | 3 |
-| 2026-12-25-m7 | Y2 | 1 | 265 | 8 | 13 |
-| 2026-12-25-m7 | H1 | 19 | 1302 | 21 | 48 |
+| 2026-12-25-m7 | Y2 | 1 | 271 | 8 | 13 |
+| 2026-12-25-m7 | H1 | 19 | 1303 | 21 | 48 |
 | 2026-12-25-m7 | H2 | 11 | 616 | 7 | 54 |
-| 2026-12-25-m7 | L1 | 25 | 1710 | 24 | 68 |
-| 2026-12-25-m7 | S1 | 17 | 1183 | 22 | 65 |
+| 2026-12-25-m7 | L1 | 25 | 1713 | 24 | 68 |
+| 2026-12-25-m7 | S1 | 17 | 1188 | 22 | 65 |
 | 2026-12-25-m7 | T1 | 12 | 706 | 16 | 49 |
 | 2026-12-25-m7 | T3 | 8 | 514 | 12 | 38 |
-| 2026-12-25-m7 | T2 | 22 | 1356 | 18 | 69 |
+| 2026-12-25-m7 | T2 | 22 | 1354 | 18 | 69 |
 | 2026-12-26-m8 | V1 | 5 | 90 | 2 | 0 |
 | 2026-12-26-m8 | V2 | 4 | 102 | 1 | 0 |
-| 2026-12-26-m8 | R1 | 9 | 551 | 6 | 16 |
+| 2026-12-26-m8 | R1 | 9 | 552 | 6 | 16 |
 | 2026-12-26-m8 | R2 | 6 | 273 | 1 | 0 |
-| 2026-12-26-m8 | A1 | 14 | 600 | 0 | 1 |
+| 2026-12-26-m8 | A1 | 14 | 605 | 0 | 1 |
 | 2026-12-26-m8 | A2 | 9 | 488 | 0 | 2 |
-| 2026-12-26-m8 | E1 | 16 | 1146 | 0 | 1 |
+| 2026-12-26-m8 | E1 | 16 | 1154 | 0 | 1 |
 | 2026-12-26-m8 | E2 | 14 | 1067 | 0 | 0 |
 | 2026-12-27-m8 | P1 | 5 | 152 | 0 | 3 |
 | 2026-12-27-m8 | P2 | 4 | 178 | 0 | 1 |
 | 2026-12-27-m8 | W1 | 1 | 126 | 0 | 1 |
-| 2026-12-27-m8 | W2 | 3 | 95 | 0 | 0 |
-| 2026-12-27-m8 | I2 | 13 | 845 | 0 | 7 |
-| 2026-12-27-m8 | L1 | 10 | 1197 | 0 | 6 |
+| 2026-12-27-m8 | W2 | 3 | 91 | 0 | 0 |
+| 2026-12-27-m8 | I2 | 13 | 853 | 0 | 7 |
+| 2026-12-27-m8 | L1 | 10 | 1208 | 0 | 6 |
 | 2026-12-27-m8 | L2 | 14 | 572 | 0 | 7 |
-| 2026-12-27-m8 | L3 | 20 | 1162 | 0 | 9 |
-| 2026-12-27-m8 | B1 | 15 | 626 | 4 | 2 |
+| 2026-12-27-m8 | L3 | 20 | 1192 | 0 | 9 |
+| 2026-12-27-m8 | B1 | 15 | 631 | 4 | 2 |
 | 2026-12-27-m8 | B2 | 8 | 253 | 2 | 6 |
-| 2026-12-27-m8 | E1 | 4 | 173 | 0 | 0 |
+| 2026-12-27-m8 | E1 | 4 | 176 | 0 | 0 |
 | 2026-12-27-m8 | E2 | 13 | 572 | 0 | 0 |
-| 2026-12-27-m8 | T1 | 6 | 227 | 0 | 2 |
-| **median** | | **14** | **822** | **10** | **11** |
+| 2026-12-27-m8 | T1 | 6 | 233 | 0 | 3 |
+| **median** | | **14** | **799** | **10** | **11** |
 
 ## Totals
 
@@ -211,10 +211,10 @@ Unassigned clusters are split by the first milestone that calls them, directly o
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | M5 Living monsters | 1 | 1 | 76 | 0 | 2 | 0 | 0 | 1 |
 | M7 Content breadth | 2 | 2 | 18 | 2 | 0 | 0 | 1 | 1 |
-| M8 Text, flavor and meta | 5 | 26 | 1560 | 3 | 22 | 1 | 4 | 0 |
+| M8 Text, flavor and meta | 5 | 25 | 1559 | 3 | 21 | 1 | 4 | 0 |
 | unassigned, first called from M8 | 3 | 8 | 390 | 0 | 8 | 0 | 0 | 0 |
-| unassigned, first called from no milestone | 26 | 83 | 4601 | 28 | 128 | 0 | 0 | 0 |
-| all | 37 | 120 | 6645 | 33 | 160 | | | |
+| unassigned, first called from no milestone | 28 | 83 | 4351 | 28 | 104 | 0 | 0 | 0 |
+| all | 39 | 119 | 6394 | 33 | 135 | | | |
 
 ## Calls against the milestone order
 
@@ -243,14 +243,14 @@ Calls from a cluster into a cluster of a later milestone, or into an unassigned 
 
 ## M8 — Text, flavor and meta
 
-5 clusters, 26 functions, 1560 C lines, 3 draws, 22 messages.
+5 clusters, 25 functions, 1559 C lines, 3 draws, 21 messages.
 
 | # | Functions | Lines | Draws | Msgs | Why | Parity rows | Later |
 |---|---|---:|---:|---:|---|---|---|
-| M8-01 | options.c: handler_windowborders, rejectoption, feature_alert_opts, add_menu_cmd_alias, doset | 297 | 0 | 4 | rows | flow-ui: O options; flow-ui: In-game options menu | U-01 |
-| M8-02 | questpgr.c: deliver_by_pline, com_pager_core | 166 | 1 | 1 | file | - | U-02 |
+| M8-01 | questpgr.c: deliver_by_pline, com_pager_core | 170 | 1 | 1 | file | - | U-02 |
+| M8-02 | options.c: handler_windowborders, rejectoption, feature_alert_opts, doset | 287 | 0 | 3 | rows | flow-ui: O options; flow-ui: In-game options menu | U-01 |
 | M8-03 | mail.c: getmailstatus, md_stop, md_rush, newmail | 233 | 2 | 9 | file | - | - |
-| M8-04 | options.c: optfn_versinfo, handler_menustyle, handler_align_misc, handler_disclose, handler_menu_objsyms, handler_msg_window, handler_number_pad, handler_perminv_mode, handler_runmode, handler_menu_colors, handler_msgtype, handler_versinfo, query_msgtype, handle_add_list_remove | 758 | 0 | 7 | file | - | U-01, U-03 |
+| M8-04 | options.c: optfn_versinfo, handler_menustyle, handler_align_misc, handler_disclose, handler_menu_objsyms, handler_msg_window, handler_number_pad, handler_perminv_mode, handler_runmode, handler_menu_colors, handler_msgtype, handler_versinfo, query_msgtype, handle_add_list_remove | 763 | 0 | 7 | file | - | U-01, U-03 |
 | M8-05 | rumors.c: rumor_check | 106 | 0 | 1 | file | - | - |
 
 ## M9 — Shape of the engine and its data
@@ -262,38 +262,40 @@ Calls from a cluster into a cluster of a later milestone, or into an unassigned 
 
 ## Unassigned
 
-29 clusters, 91 functions, 4991 C lines, 28 draws, 136 messages.
+31 clusters, 91 functions, 4741 C lines, 28 draws, 112 messages.
 
 No parity row, scope file or area places these. *First called from* is the earliest milestone that calls one, directly or through other unassigned clusters; *Callers* are the clusters that call it from there.
 
 | # | Functions | Lines | Draws | Msgs | First called from | Callers | Parity rows |
 |---|---|---:|---:|---:|---|---|---|
-| U-01 | windows.c: genl_message_menu, genl_putmsghistory, choose_classes_menu, add_menu | 176 | 0 | 3 | M8 | M8-01, M8-04, U-03 | - |
-| U-02 | pline.c: impossible, execplinehandler | 95 | 0 | 5 | M8 | M8-02 | - |
+| U-01 | windows.c: genl_message_menu, genl_putmsghistory, choose_classes_menu, add_menu | 176 | 0 | 3 | M8 | M8-02, M8-04, U-03 | - |
+| U-02 | pline.c: impossible, execplinehandler | 95 | 0 | 5 | M8 | M8-01 | - |
 | U-03 | coloratt.c: query_attr, query_color | 119 | 0 | 0 | M8 | M8-04 | - |
 | U-04 | do_wear.c: already_wearing2 | 3 | 0 | 1 | - | - | - |
-| U-05 | cmd.c: can_do_extcmd, extcmd_via_menu, dotoggleoption, handler_rebind_keys_add, handler_rebind_keys, handler_change_autocompletions, cmdname_from_func, randomkey, rnd_extcmd_idx, yn_function_menu, dosuspend_core | 555 | 12 | 11 | - | - | - |
+| U-05 | cmd.c: can_do_extcmd, extcmd_via_menu, dotoggleoption, handler_rebind_keys_add, handler_rebind_keys, handler_change_autocompletions, cmdname_from_func, randomkey, rnd_extcmd_idx, yn_function_menu, dosuspend_core | 560 | 12 | 11 | - | - | - |
 | U-06 | version.c: check_version | 49 | 0 | 2 | - | - | - |
-| U-07 | cfgfiles.c: do_write_config_file, choose_random_part, handle_config_section, config_error_done | 140 | 1 | 8 | - | - | - |
-| U-08 | files.c: commit_bonesfile, docompress_file, livelog_add | 245 | 0 | 3 | - | - | - |
+| U-07 | cfgfiles.c: choose_random_part, handle_config_section, config_error_done | 99 | 1 | 3 | - | - | - |
+| U-08 | files.c: commit_bonesfile, docompress_file, livelog_add | 247 | 0 | 3 | - | - | - |
 | U-09 | botl.c: cond_menu, status_hilite_menu_choose_updownboth | 154 | 0 | 0 | - | - | - |
 | U-10 | teleport.c: control_mon_tele | 35 | 0 | 2 | - | - | - |
-| U-11 | read.c: p_glow2, p_glow3, seffect_blank_paper, create_particular_creation, create_particular; wizcmds.c: wiz_genesis | 168 | 0 | 8 | - | - | - |
+| U-11 | read.c: p_glow2, p_glow3, seffect_blank_paper, create_particular_creation, create_particular; wizcmds.c: wiz_genesis | 174 | 0 | 8 | - | - | - |
 | U-12 | do.c: currentlevel_rewrite | 23 | 0 | 1 | - | - | - |
-| U-13 | objnam.c: wizterrainwish, dbterrainmesg | 368 | 2 | 22 | - | - | - |
-| U-14 | symbols.c: do_symset | 190 | 0 | 3 | - | - | - |
+| U-13 | objnam.c: dbterrainmesg | 6 | 0 | 1 | - | - | - |
+| U-14 | symbols.c: do_symset | 201 | 0 | 3 | - | - | - |
 | U-15 | report.c: dobugreport | 10 | 0 | 1 | - | - | - |
 | U-16 | invent.c: ggetobj, doperminv, repopulate_perminvent, invdisp_nothing, sync_perminvent | 322 | 0 | 12 | - | - | - |
 | U-17 | end.c: fuzzer_savelife | 71 | 6 | 0 | - | - | - |
-| U-18 | pickup.c: simple_look, query_classes, is_boh_item_gone, traditional_loot | 177 | 1 | 3 | - | - | - |
-| U-19 | wizcmds.c: list_migrating_mons, wiz_show_nhuuid, wiz_migrate_mons, wiz_custom | 215 | 0 | 6 | - | - | - |
-| U-20 | sfstruct.c: mread | 45 | 0 | 1 | - | - | - |
-| U-21 | nhlua.c: nhl_getlin, nhl_menu, nhl_text, nhl_test | 161 | 0 | 1 | - | - | - |
-| U-22 | dungeon.c: print_level_annotation | 6 | 0 | 1 | - | - | - |
-| U-23 | botl.c: query_arrayvalue, query_conditions, status_hilite_menu_choose_field, status_hilite_menu_choose_behavior, status_hilite_menu_add, status_hilite_menu_fld, status_hilite_menu | 784 | 0 | 11 | - | - | - |
-| U-24 | restore.c: restore_msghistory, restore_menu | 108 | 0 | 1 | - | - | - |
-| U-25 | save.c: tricked_fileremoved, savestateinlock, save_msghistory | 110 | 0 | 4 | - | - | - |
-| U-26 | display.c: show_glyph | 195 | 0 | 1 | - | - | - |
-| U-27 | mkmaze.c: water_friction | 31 | 5 | 1 | - | - | - |
-| U-28 | dig.c: wiz_debug_cmd_bury | 32 | 0 | 3 | - | - | - |
-| U-29 | wizcmds.c: wiz_identify, wiz_makemap, wiz_map, wiz_where, wiz_detect, wiz_load_lua, wiz_load_splua, wiz_level_tele, wiz_flip_level, wiz_telekinesis, wiz_panic, wiz_fuzzer, wiz_smell, wiz_intrinsic | 404 | 1 | 21 | - | - | - |
+| U-18 | pickup.c: simple_look, query_classes, is_boh_item_gone, traditional_loot | 195 | 1 | 3 | - | - | - |
+| U-19 | wizcmds.c: list_migrating_mons, wiz_show_nhuuid, wiz_migrate_mons, wiz_custom | 217 | 0 | 6 | - | - | - |
+| U-20 | mkobj.c: mandatory_initializations | 63 | 1 | 0 | - | - | - |
+| U-21 | sfstruct.c: mread | 45 | 0 | 1 | - | - | - |
+| U-22 | nhlua.c: nhl_getlin, nhl_menu, nhl_text, nhl_test | 161 | 0 | 1 | - | - | - |
+| U-23 | dungeon.c: print_level_annotation | 6 | 0 | 1 | - | - | - |
+| U-24 | botl.c: query_arrayvalue, query_conditions, status_hilite_menu_choose_field, status_hilite_menu_choose_behavior, status_hilite_menu_add, status_hilite_menu_fld, status_hilite_menu | 790 | 0 | 11 | - | - | - |
+| U-25 | restore.c: restore_msghistory, restore_menu | 117 | 0 | 1 | - | - | - |
+| U-26 | save.c: tricked_fileremoved, savestateinlock, save_msghistory | 113 | 0 | 4 | - | - | - |
+| U-27 | display.c: show_glyph | 195 | 0 | 1 | - | - | - |
+| U-28 | mkmaze.c: water_friction | 31 | 5 | 1 | - | - | - |
+| U-29 | sp_lev.c: way_out_draw | 9 | 1 | 0 | - | - | - |
+| U-30 | dig.c: wiz_debug_cmd_bury | 32 | 0 | 3 | - | - | - |
+| U-31 | wizcmds.c: wiz_identify, wiz_makemap, wiz_map, wiz_where, wiz_detect, wiz_load_lua, wiz_load_splua, wiz_level_tele, wiz_flip_level, wiz_telekinesis, wiz_panic, wiz_fuzzer, wiz_smell, wiz_intrinsic | 423 | 1 | 23 | - | - | - |

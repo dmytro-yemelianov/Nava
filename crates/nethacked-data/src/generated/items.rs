@@ -10021,7 +10021,7 @@ pub static ITEM_CATALOG: &[ItemArchetype] = &[
         oc_magic: true,
         wand_dir: Some(WandDir::NoDir),
         nutrition: 30,
-        prob: 45,
+        prob: 25,
         oc_delay: 0,
         oprop: None,
         material: "wood",
@@ -10285,7 +10285,7 @@ pub static ITEM_CATALOG: &[ItemArchetype] = &[
         oc_magic: true,
         wand_dir: Some(WandDir::Immediate),
         nutrition: 30,
-        prob: 30,
+        prob: 40,
         oc_delay: 0,
         oprop: None,
         material: "metal",
@@ -10309,7 +10309,7 @@ pub static ITEM_CATALOG: &[ItemArchetype] = &[
         oc_magic: true,
         wand_dir: Some(WandDir::Immediate),
         nutrition: 30,
-        prob: 30,
+        prob: 40,
         oc_delay: 0,
         oprop: None,
         material: "metal",
@@ -15656,7 +15656,7 @@ pub static ITEM_COLORS: &[u8] = &[
     6,
 ];
 
-/// C `mkobjprobs[]` (src/mkobj.c:36): `(percent, class)`, rolled with `rnd(100)`.
+/// C `mkobjprobs[]` (src/mkobj.c:37): `(percent, class)`, rolled with `rnd(100)`.
 pub static MKOBJPROBS: &[(u32, ItemClass)] = &[
     (10, ItemClass::Weapon),
     (11, ItemClass::Armor),
@@ -15671,7 +15671,7 @@ pub static MKOBJPROBS: &[(u32, ItemClass)] = &[
     (1, ItemClass::Amulet),
 ];
 
-/// C `boxiprobs[]` (src/mkobj.c:48): `(percent, class)`, rolled with `rnd(100)`.
+/// C `boxiprobs[]` (src/mkobj.c:49): `(percent, class)`, rolled with `rnd(100)`.
 pub static BOXIPROBS: &[(u32, ItemClass)] = &[
     (18, ItemClass::Gem),
     (15, ItemClass::Food),
@@ -15684,7 +15684,7 @@ pub static BOXIPROBS: &[(u32, ItemClass)] = &[
     (1, ItemClass::Amulet),
 ];
 
-/// C `rogueprobs[]` (src/mkobj.c:58): `(percent, class)`, rolled with `rnd(100)`.
+/// C `rogueprobs[]` (src/mkobj.c:59): `(percent, class)`, rolled with `rnd(100)`.
 pub static ROGUEPROBS: &[(u32, ItemClass)] = &[
     (12, ItemClass::Weapon),
     (12, ItemClass::Armor),
@@ -15695,7 +15695,7 @@ pub static ROGUEPROBS: &[(u32, ItemClass)] = &[
     (5, ItemClass::Ring),
 ];
 
-/// C `hellprobs[]` (src/mkobj.c:66): `(percent, class)`, rolled with `rnd(100)`.
+/// C `hellprobs[]` (src/mkobj.c:67): `(percent, class)`, rolled with `rnd(100)`.
 pub static HELLPROBS: &[(u32, ItemClass)] = &[
     (20, ItemClass::Weapon),
     (20, ItemClass::Armor),
