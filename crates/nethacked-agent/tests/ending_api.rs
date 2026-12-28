@@ -347,7 +347,7 @@ fn score_list_as_c_shows_it() {
     assert_eq!(summary.score, 1000);
     assert!(summary
         .record_line
-        .starts_with("5.0.0 1000 0 1 1 16 16 0 20261210 20261210 0 Val Hum Fem Neu wizard,quit"));
+        .starts_with("5.0.1 1000 0 1 1 16 16 0 20261210 20261210 0 Val Hum Fem Neu wizard,quit"));
     let list = &pages.last().unwrap()[1..]; // C prints an empty line first
     assert_eq!(list[0], "You reached the 13th place on the top 100 list.");
     assert_eq!(list[1], "");
@@ -820,7 +820,7 @@ fn escape_counts_and_lists_valuables_as_c() {
     let (_, pages, summary) = disclose_all(&mut s);
     assert_eq!(summary.score, 25_550);
     assert!(
-        summary.record_line.starts_with("5.0.0 25550 "),
+        summary.record_line.starts_with("5.0.1 25550 "),
         "{}",
         summary.record_line
     );

@@ -9,7 +9,7 @@ pub use artiexist::*;
 #[path = "generated/mod.rs"]
 pub mod generated;
 pub use generated::skills::{Skill, SkillLevel};
-pub use generated::{circles::*, mresist::MResist};
+pub use generated::{circles::*, mresist::MResist, version::NETHACK_VERSION};
 mod skill_tree;
 pub use skill_tree::SkillTree;
 mod branch_id;

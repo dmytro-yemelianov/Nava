@@ -74,7 +74,7 @@ fn a_cyrillic_name_goes_through_the_save_and_the_end() {
         summary.dumplog
     );
     // a game of no points ends C's list: give this one some
-    let record = summary.record_line.replacen("5.0.0 0 ", "5.0.0 100 ", 1);
+    let record = summary.record_line.replacen("5.0.1 0 ", "5.0.1 100 ", 1);
     let listed = score_list(&record, Locale::Uk);
     assert!(
         listed.iter().any(|l| l.contains("Мар_яна_Ґу")),

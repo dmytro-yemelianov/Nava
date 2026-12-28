@@ -114,10 +114,12 @@ fn captured_preedit_full_bundle_hash_and_bytes_still_load_without_new_facts() {
     // rather than an expected value sampled from the new implementation.
     // Rebaselined by M3 X1: the vanilla roles carry C's kits and skills.
     // Rebaselined by M3 R: roles carry no skill list (`RoleDef.skills` removed).
+    // Rebaselined for NetHack 5.0.1: objects.h gives the wands of stasis, locking and
+    // probing other probabilities.
     const OLD_HASH: &str =
-        "sha256:ca162c5df6f5da9629cb3ae5fae8bff3ddcf90ed7e21a8db1fda4a300bc00610";
+        "sha256:67c528a26e2c84d436eb826f3ecf84031409da7e501a2003eaeb44affc5fd429";
     const OLD_BYTES_SHA256: &str =
-        "4fb878c89729e83f6d0abde9fafc29574cbca4479e622ecc6d4683d7a4289ff3";
+        "95340ab06f74a52932025c056166affcc0750bcc7bee8e0fdb092fb6ee7871c7";
     let (mut old, _) = build_from_files(&vanilla_pack_files()).unwrap();
     old.format = 1; // the bundle of v0.7
     for def in &mut old.ruleset.monsters {

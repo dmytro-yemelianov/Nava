@@ -1852,6 +1852,8 @@ def main():
         "epitaphs.toml": to_toml_tables("epitaphs of dat/epitaph.txt in makedefs' layout", *epitaphs().items()),
         "rumors.toml": to_toml_tables("rumors and random engravings (dat/rumors.tru, rumors.fal, engrave.txt) in "
                                       "makedefs' layout", *rumors().items()),
+        "version.toml": to_toml("version", [dict(zip(("major", "minor", "patch"), nhv.version(C)))],
+                                "VERSION_MAJOR, VERSION_MINOR and PATCHLEVEL of include/patchlevel.h"),
         "display_words.toml": to_toml_tables(
             "words of hallucination (do_name.c, pray.c, trap.c) and dat/bogusmon.txt in makedefs' layout",
             *display_words().items()),

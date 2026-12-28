@@ -27,7 +27,7 @@ pub const POINTSMIN: i64 = 1;
 pub const PERSMAX: usize = 3;
 pub const ENTRYMAX: usize = 100;
 /// C `VERSION_MAJOR`, `VERSION_MINOR`, `PATCHLEVEL` (patchlevel.h).
-const VERSION: [i32; 3] = [5, 0, 0];
+const VERSION: [i32; 3] = nethacked_types::NETHACK_VERSION;
 
 /// One line of the record (C `struct toptenentry`).
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
