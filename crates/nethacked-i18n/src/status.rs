@@ -14,7 +14,19 @@ impl Messages {
     pub fn rank_title(en: &str, locale: Locale) -> String {
         match locale {
             Locale::En => en.into(),
-            Locale::Uk => uk_from_table(RANKS_UK_TSV, en).unwrap_or(en).into(),
+            Locale::Uk => {
+                let row = uk_from_table(RANKS_UK_TSV, en);
+                // the status line's title is the first of the row's fields
+                row.and_then(|r| r.split('\t').next()).unwrap_or(en).into()
+            }
+        }
+    }
+
+    /// [`Messages::rank_title`] for a hero of either gender.
+    pub fn rank_title_by(en: &str, female: bool, locale: Locale) -> String {
+        match (locale, crate::quest::rank_forms(en, female)) {
+            (Locale::Uk, Some(forms)) => forms.singular[0].into(),
+            _ => Self::rank_title(en, locale),
         }
     }
 

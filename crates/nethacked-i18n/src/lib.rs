@@ -35,6 +35,7 @@ pub use religion::prayer::{Contentment, PrayerLine, ProgressGift};
 pub use religion::wrath::{EngulferStruck, WrathLine};
 pub mod objnam;
 mod pager;
+pub mod quest;
 mod religion;
 pub mod role_choice;
 pub mod stairs;
@@ -1240,7 +1241,7 @@ pub fn t_monster(name: &str, locale: Locale) -> String {
         "master kaen" => "майстер Каен".into(),
         "master of thieves" => "Майстер Злодіїв".into(),
         "cyclops" => "Циклоп".into(),
-        "minion of huhetotl" => "Слуга Хухетотля".into(),
+        "minion of huhetotl" => "Слуга Уеуетотля".into(),
         "student" => "студент".into(),
         "chieftain" => "вождь".into(),
         "attendant" => "санітар".into(),

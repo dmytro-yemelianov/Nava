@@ -1,0 +1,1 @@
+# dat/quest.lua, the section of wiz: not translated yet. Format: see common.txt.

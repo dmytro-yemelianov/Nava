@@ -19,6 +19,14 @@ pub enum Warmth {
     Warm,
 }
 
+/// The Wizard's insult as his sentence takes it: in Ukrainian, the vocative.
+fn in_vocative(insult: &str, locale: Locale) -> &str {
+    match locale {
+        Locale::En => insult,
+        Locale::Uk => crate::quest::insult_uk(insult).unwrap_or(insult),
+    }
+}
+
 impl Messages {
     /// C `amulet` (wizard.c:78-82): `feels` is C's `Tobjnam(amu, "feel")`.
     pub fn amulet_feels(feels: &str, warmth: Warmth, locale: Locale) -> String {
@@ -88,6 +96,7 @@ impl Messages {
 
     /// C `cuss` (wizard.c:855).
     pub fn relinquish_amulet(insult: &str, locale: Locale) -> String {
+        let insult = in_vocative(insult, locale);
         match locale {
             Locale::En => format!("\"Relinquish the amulet, {insult}!\""),
             Locale::Uk => format!("\"Віддай амулет, {insult}!\""),
@@ -96,6 +105,7 @@ impl Messages {
 
     /// C `cuss` (wizard.c:859): panic; `ebbs` for C's `rn2(2)`.
     pub fn life_ebbs(ebbs: bool, insult: &str, locale: Locale) -> String {
+        let insult = in_vocative(insult, locale);
         match (locale, ebbs) {
             (Locale::En, true) => format!("\"Even now thy life force ebbs, {insult}!\""),
             (Locale::En, false) => format!("\"Savor thy breath, {insult}, it be thy last!\""),
@@ -115,7 +125,13 @@ impl Messages {
     }
 
     /// C `cuss` (wizard.c:867): a malediction and an insult.
-    pub fn malediction(malediction: &str, insult: &str, _locale: Locale) -> String {
+    pub fn malediction(malediction: &str, insult: &str, locale: Locale) -> String {
+        let insult = in_vocative(insult, locale);
+        let said = match locale {
+            Locale::En => None,
+            Locale::Uk => crate::quest::malediction_uk(malediction),
+        };
+        let malediction = said.unwrap_or(malediction);
         format!("\"{malediction} {insult}!\"")
     }
 

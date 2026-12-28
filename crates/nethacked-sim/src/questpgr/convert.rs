@@ -129,7 +129,7 @@ impl SimulationWorld {
 
     /// C `align_gtitle` of the god she began with, whose gender is `quest_status.godgend`.
     // C: questpgr.c convert_arg
-    fn gtitle(&self) -> &'static str {
+    pub(super) fn gtitle(&self) -> &'static str {
         let align = alignment_of(self.ualignbase_original());
         (self.pantheon_role()).map_or("god", |role| align_gtitle(role, align))
     }
@@ -176,7 +176,7 @@ fn align_str(alignment: i32) -> &'static str {
 }
 
 /// The alignment of C's number.
-fn alignment_of(alignment: i32) -> Option<Alignment> {
+pub(super) fn alignment_of(alignment: i32) -> Option<Alignment> {
     match alignment {
         -1 => Some(Alignment::Chaotic),
         0 => Some(Alignment::Neutral),
