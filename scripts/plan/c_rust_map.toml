@@ -378,6 +378,8 @@ tutorial = { rust = "tutorial", seen = "crates/nethacked-sim/src/tutorial.rs tut
 nhl_callback = { rust = "nhl_callback", seen = "crates/nethacked-sim/src/tutorial.rs nhl_callback" }
 nhl_gamestate = { rust = "nhl_gamestate", seen = "crates/nethacked-sim/src/tutorial/aside.rs nhl_gamestate" }
 free_tutorial = { rust = "game_comes_back", seen = "crates/nethacked-sim/src/tutorial/aside.rs game_comes_back" }
+# From the `map:` lines of report F3
+tty_askname = { rust = "nethacked_sim::askname::askname_line", seen = "crates/nethacked-sim/src/askname.rs askname_line" }
 
 [call]
 # M4 object state (X1)
