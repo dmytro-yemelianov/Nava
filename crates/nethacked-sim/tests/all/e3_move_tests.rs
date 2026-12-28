@@ -1,7 +1,11 @@
 //! M9 E3: what the monster's move did otherwise than C (F242), and what comes after a question
 //! asked inside it (F234).
 
+use nethacked_arena::ActorSpecies;
 use nethacked_data::{ItemKindId as K, MonsterSpeciesId as M, Prop};
+use nethacked_types::{AttackType, DamageType, TrapType};
+
+use crate::theft_tests::{attacker, heroine, lines};
 
 #[allow(dead_code)]
 #[path = "support/one_hero.rs"]
@@ -9,7 +13,7 @@ mod one_hero;
 #[path = "support/walk.rs"]
 mod walk;
 
-use walk::{at, give, grant, room, spawn, HERO};
+use walk::{at, give, grant, room, set_trap, spawn, HERO};
 
 // C: monmove.c m_move_aggress
 #[test]
@@ -71,4 +75,28 @@ fn a_leprechaun_beside_a_purse_steals_and_does_not_step_aside() {
         }
         assert_eq!(left > 0, steps, "{purse}: {left}");
     }
+}
+
+// C: monmove.c dochug (`noattacks(mdat)`)
+#[test]
+fn a_shape_with_attacks_does_not_use_them_in_the_turn_it_got_them() {
+    let mut bats = 0;
+    for seed in 0..60 {
+        let mut w = heroine();
+        one_hero::dice(&mut w, seed);
+        // a vampire bat that spits; the blob has no attack of its own
+        let bat = attacker(&mut w, M::VAMPIRE_BAT, AttackType::Spit, DamageType::Blind);
+        w.arena.actors.remove(bat);
+        let blob = spawn(&mut w, M::ACID_BLOB, at(HERO.0 + 7, HERO.1));
+        w.arena.actors[blob].mon.cham = Some(ActorSpecies::Vanilla(M::VAMPIRE.c_name().into()));
+        for y in [HERO.1 - 1, HERO.1, HERO.1 + 1] {
+            set_trap(&mut w, at(HERO.0 + 6, y), TrapType::Polymorph);
+        }
+        let mut events = Vec::new();
+        w.dochugw(blob, true, &mut events);
+        let shape = w.ruleset.monster_for_actor(&w.arena.actors[blob]).unwrap();
+        bats += u32::from(shape.id == Some(M::VAMPIRE_BAT));
+        assert!(!lines(&events).iter().any(|l| l.contains("spit")), "{seed}");
+    }
+    assert!(bats > 10, "{bats}");
 }
