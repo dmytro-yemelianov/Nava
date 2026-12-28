@@ -44,9 +44,8 @@ impl SimulationWorld {
             } else if !self.create_room(RoomSpec::ORDINARY) {
                 break;
             } else {
-                // F198: C's own game makes this room through themerms.lua's des.room, whose
-                // build_room (sp_lev.c:2824) topologizes and fills it; C's mklev without
-                // themes does neither.
+                // C of 5.0.1 topologizes here itself (F198). It leaves such a room without its
+                // things, which the des.room of themerms.lua asks for.
                 let idx = self.level.rooms.len() - 1;
                 self.topologize(idx);
                 self.level.rooms[idx].needfill = FILL_NORMAL;

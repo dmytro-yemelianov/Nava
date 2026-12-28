@@ -70,6 +70,12 @@ impl Messages {
         "Починається навчання."
     );
     line!(
+        "`tutorial` (nhlua.c) to a hero who comes in.",
+        tutorial_armor_off,
+        "Note that your AC changed because your armor has been removed for the tutorial.",
+        "Зауважте, що ваш КБ змінився, бо на час навчання з вас зняли обладунки."
+    );
+    line!(
         "`tutorial_turn` (dat/nhlib.lua) to a hungry hero.",
         tutorial_hungry,
         "Looks like you're getting hungry.  You'll starve to death, unless you eat something.",

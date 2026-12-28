@@ -1,6 +1,6 @@
 //! `des.object`: what a level file says of an object.
 
-use nethacked_data::{ItemClass, ItemKindId, ItemKindId as K};
+use nethacked_data::{ItemClass, ItemKindId, ItemKindId as K, MonGender};
 use nethacked_lua::{Error, Value};
 use nethacked_types::{CORPSTAT_FEMALE, CORPSTAT_HISTORIC, CORPSTAT_MALE};
 
@@ -194,18 +194,24 @@ fn object_species(
     let Some(id @ (K::STATUE | K::EGG | K::CORPSE | K::TIN | K::FIGURINE)) = o.id else {
         return Ok(());
     };
-    let mut food = None;
+    let (mut food, mut lflags) = (None, 0);
     if let Some(montype) = get_table_str_opt(lua, world, args, "montype", None)? {
         food = without_species(id, &montype);
         if food.is_none() {
             let pm = species_of_montype(world, &montype);
-            o.corpsenm = Some(pm.ok_or_else(|| nhl_error(lua, "Unknown montype"))?);
+            let (pm, gender) = pm.ok_or_else(|| nhl_error(lua, "Unknown montype"))?;
+            o.corpsenm = Some(pm);
+            match gender {
+                Some(MonGender::Male) => lflags = i32::from(CORPSTAT_MALE),
+                Some(MonGender::Female) => lflags = i32::from(CORPSTAT_FEMALE),
+                Some(MonGender::Neutral) => o.spe = 0,
+                None => {}
+            }
         }
     }
     let is = |name| Ok::<_, Error>(get_table_boolean_opt(lua, args, name, 0)? != 0);
     o.spe = match id {
-        K::STATUE | K::CORPSE => {
-            let mut lflags = 0;
+        K::STATUE | K::FIGURINE | K::CORPSE => {
             for (name, flag) in [
                 ("historic", CORPSTAT_HISTORIC),
                 ("male", CORPSTAT_MALE),
@@ -215,7 +221,12 @@ fn object_species(
                     lflags |= i32::from(flag);
                 }
             }
-            lflags
+            // without one the file's `spe` stays, or what the object was made with
+            if lflags != 0 {
+                lflags
+            } else {
+                o.spe
+            }
         }
         K::EGG => is("laid_by_you")?.into(),
         _ => food.unwrap_or(0),
@@ -236,8 +247,12 @@ fn without_species(id: K, montype: &str) -> Option<i32> {
     }
 }
 
+/// The species of a letter of a class or of a name, and the name's sex.
 // C: part of lspo_object (sp_lev.c)
-fn species_of_montype(world: &mut SimulationWorld, montype: &str) -> Option<usize> {
+fn species_of_montype(
+    world: &mut SimulationWorld,
+    montype: &str,
+) -> Option<(usize, Option<MonGender>)> {
     match one_letter(montype).filter(|c| is_monclass(*c)) {
         Some(class) => {
             let pick = ClassPick {
@@ -245,8 +260,8 @@ fn species_of_montype(world: &mut SimulationWorld, montype: &str) -> Option<usiz
                 ignore: true,
                 ..ClassPick::default()
             };
-            world.mkclass(class, pick)
+            Some((world.mkclass(class, pick)?, None))
         }
-        None => species_called(world, montype),
+        None => species_called(world, montype).map(|(pm, gender)| (pm, Some(gender))),
     }
 }

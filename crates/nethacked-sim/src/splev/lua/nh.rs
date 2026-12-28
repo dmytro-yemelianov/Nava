@@ -142,6 +142,10 @@ fn script_sets(world: &mut SimulationWorld, option: &str) {
     let Some(name) = option_of(option) else {
         return;
     };
+    // typed: a script's word for an option, which C disregards while it makes the tutorial
+    if name == "mention_decor" && world.progress.tutorial.decor_waits {
+        return;
+    }
     let before = world.option_value(name);
     world.change_option(option, false);
     if world.option_value(name) != before {

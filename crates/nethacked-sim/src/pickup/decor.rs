@@ -33,10 +33,10 @@ impl SimulationWorld {
     /// C `deferred_decor(setup)`: the description waits for her to trip, or is made up for.
     // C: pickup.c deferred_decor
     pub(crate) fn deferred_decor(&mut self, setup: bool, events: &mut Vec<GameEvent>) {
-        if self.options.mention_decor && !setup {
+        if self.mentions_decor() && !setup {
             self.describe_decor(events);
         }
-        self.move_ctx.told.defer_decor = self.options.mention_decor && setup;
+        self.move_ctx.told.defer_decor = self.mentions_decor() && setup;
     }
 
     /// C `describe_decor()`: the feature she walks onto, or that she is back on the ground.
@@ -59,7 +59,7 @@ impl SimulationWorld {
         let news = ground.typ() != prev || ground.is_furniture();
         if let (true, Some(feature)) = (news, &feature) {
             let line = self.decor_line(here, &ground, feature);
-            match ground.is_ice() && self.options.mention_decor {
+            match ground.is_ice() && self.mentions_decor() {
                 true => self.norep(events, &line),
                 false => say(events, &line),
             }
@@ -69,7 +69,7 @@ impl SimulationWorld {
                 self.back_on_ground(false, events);
             }
         }
-        self.move_ctx.told.prev_decor = match self.options.mention_decor {
+        self.move_ctx.told.prev_decor = match self.mentions_decor() {
             true => ground.typ(),
             false => Tile::Stone.typ(),
         };

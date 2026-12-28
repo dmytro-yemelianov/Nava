@@ -60,8 +60,8 @@ impl SimulationWorld {
     /// anything.
     // C: makemon.c set_mimic_sym
     fn mimic_shape(&mut self, at: Coord) -> Shape {
-        if let Some(top) = self.arena.items_at_floor(at).first() {
-            return self.shape_of(*top);
+        if let Some(top) = self.placed_top(at) {
+            return self.shape_of(top);
         }
         if let Tile::Door { .. }
         | Tile::Wall { .. }

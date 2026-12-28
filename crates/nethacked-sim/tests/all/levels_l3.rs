@@ -23,18 +23,18 @@ macro_rules! replays {
 // All draws agree.
 replays! {
     archeologist_fill_a: "Arc-fila", 3209;
-    minetown_2: "minetn-2", 1322;
-    minetown_3: "minetn-3", 1159;
-    minetown_4: "minetn-4", 1610;
+    minetown_2: "minetn-2", 1165;
+    minetown_3: "minetn-3", 924;
+    minetown_4: "minetn-4", 1321;
     minetown_7: "minetn-7", 1302;
     archeologist_fill_b: "Arc-filb", 1929;
-    monk_fill_a: "Mon-fila", 621;
+    monk_fill_a: "Mon-fila", 617;
     monk_fill_b: "Mon-filb", 186;
-    priest_fill_a: "Pri-fila", 942;
+    priest_fill_a: "Pri-fila", 822;
     priest_fill_b: "Pri-filb", 700;
     rogue_fill_a: "Rog-fila", 1620;
     rogue_fill_b: "Rog-filb", 703;
-    wizard_fill_a: "Wiz-fila", 849;
+    wizard_fill_a: "Wiz-fila", 785;
     wizard_fill_b: "Wiz-filb", 194;
 }
 

@@ -104,6 +104,8 @@ pub enum GameEvent {
     MsgHistory {
         text: String,
     },
+    /// C `doprev_message` (`^P`) from a queue: the host, which keeps the last lines, shows them.
+    PrevMessages,
     /// A page C shows in a window: its title and lines.
     Page {
         title: String,

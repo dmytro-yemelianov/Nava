@@ -118,6 +118,10 @@ pub struct CarryOver {
     /// Ids of objects that left the pack may stay in it.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub(crate) invent_chain: Vec<nethacked_arena::ItemId>,
+    /// C `level_status.loading`, while the monsters of a level that is read settle: the
+    /// objects of its floor have no place yet (restore.c `find_lev_obj` runs after them).
+    #[serde(skip)]
+    pub(crate) loading: bool,
 }
 
 impl CarryOver {

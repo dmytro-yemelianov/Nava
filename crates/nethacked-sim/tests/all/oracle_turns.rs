@@ -239,8 +239,8 @@ fn the_turn_wipe_wears_the_engraving_under_the_hero() {
     let t = oracle::load("rest-xl1");
     let turn = "rng rn2(70)=1 @maybe_generate_rnd_mon allmain.c:166\n\
                 rng rn2(100)=8 @regen_hp allmain.c:659\n\
-                rng rn2(70)=0 @moveloop_core allmain.c:360\n\
-                rng rnd(3)=3 @moveloop_core allmain.c:361\n";
+                rng rn2(79)=0 @moveloop_core allmain.c:376\n\
+                rng rnd(3)=3 @moveloop_core allmain.c:377\n";
     let wipe = |r: u32| format!("rng rn2(13)={r} @wipe_engr_at engrave.c:280\n");
     // engrave.c:134, :135 and :164; 'A' has the one substitute '^'
     let rub = |at: u32, how: u32| {
