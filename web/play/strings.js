@@ -34,7 +34,7 @@ export const STR = {
     pickList: { hands: 'your bare hands', whole: 'show everything you carry', fit: 'show only what fits' },
     pageOf: (n, m) => `(${n} of ${m})`,
     bar: {
-      page: 'Page', ok: 'OK', esc: 'Esc', more: 'More', here: 'Here', yes: 'Yes', no: 'No', quit: 'Quit', all: 'All',
+      page: 'Page', dumplog: 'Save dumplog', newGame: 'New game', ok: 'OK', esc: 'Esc', more: 'More', here: 'Here', yes: 'Yes', no: 'No', quit: 'Quit', all: 'All',
       chat: 'Talk', run: 'Run', travel: 'Travel', retravel: 'Resume', inventorybill: 'Bill',
       inventory: 'Items', pickup: 'Take', drop: 'Drop', pay: 'Pay',
       open: 'Open', close: 'Close', kick: 'Kick', untrap: 'Untrap', loot: 'Loot', tip: 'Tip out', up: 'Up', down: 'Down', offer: 'Offer',
@@ -80,7 +80,7 @@ export const STR = {
     pickList: { hands: 'голі руки', whole: 'показати все, що несете', fit: 'показати лише те, що підходить' },
     pageOf: (n, m) => `(${n} з ${m})`,
     bar: {
-      page: 'Сторінка', ok: 'OK', esc: 'Esc', more: 'Далі', here: 'Тут', yes: 'Так', no: 'Ні', quit: 'Вийти', all: 'Усе',
+      page: 'Сторінка', dumplog: 'Зберегти дамплог', newGame: 'Нова гра', ok: 'OK', esc: 'Esc', more: 'Далі', here: 'Тут', yes: 'Так', no: 'Ні', quit: 'Вийти', all: 'Усе',
       chat: 'Говорити', run: 'Бігти', travel: 'Іти', retravel: 'Далі йти', inventorybill: 'Рахунок',
       inventory: 'Речі', pickup: 'Підняти', drop: 'Покласти', pay: 'Платити',
       open: 'Відчинити', close: 'Зачинити', kick: 'Копнути', untrap: 'Знешкодити', loot: 'Заглянути', tip: 'Висипати', up: 'Нагору', down: 'Униз', offer: 'Пожертвувати',

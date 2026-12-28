@@ -80,9 +80,12 @@ export function barFor(state, words, { hall = null, fp = false, help = false, ch
   if (help) return bar('page', [key(' ', w.more), key('Escape', w.esc)]);
   if (hall) return hallBar(hall, w);
   if (choice) return choiceBar(choice, w);
-  if (state.mode === 'pick' || state.mode === 'ended' || state.mode === 'saved') return null;
+  if (state.mode === 'pick') return null;
   const more = state.messages.length || state.mode === 'over' || state.mode === 'overlay' || state.mode === 'scores';
   if (more || (state.mode === 'prompt' && state.overlay)) return bar('page', [key(' ', w.more), key('Escape', w.esc)]);
+  // the end's last line takes `d` or any other key, and so does the saved game's
+  if (state.mode === 'ended') return bar('page', [key('d', w.dumplog), key(' ', w.newGame)]);
+  if (state.mode === 'saved') return bar('page', [key(' ', w.more)]);
   if (state.mode === 'prompt') return promptBar(state.pending, w, fp);
   // What fits now comes first; the rest fits always. Where something is underfoot one can look.
   const now = (state.actions ?? []).filter((n) => w[n]);

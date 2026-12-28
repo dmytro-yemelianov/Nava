@@ -7,6 +7,14 @@ export async function steps({ key, type, screen, js, sleep, send }) {
   // C askname: a player with no name kept is asked for one, once
   await must('the name is asked', /Who are you\? /); await type('Tester'); await key('Enter');
   await must('the name is kept and shown', /& - Name: Tester/);
+  // a phone has the bar's buttons alone: out of the score list before there is a game
+  const tap = async (k, what, re) => {
+    const found = await js(`(() => { const b = document.querySelector('#touch:not([hidden]) [data-key="${k}"]'); b?.click(); return !!b; })()`);
+    if (!found) { console.log('FAIL', what, `no button '${k}'`); process.exitCode = 1; return; }
+    await sleep(200); await must(what, re);
+  };
+  await tap('#', 'the score list opens by a tap', /^(?![\s\S]*Shall I pick)/);
+  await tap(' ', 'and a tap leaves it', /Shall I pick/);
   // C's own questions (role.c genl_player_setup): not picked for her, a valkyrie, human, neutral
   await must('the first question', /Shall I pick character's race, role, gender and alignment for you\?[\s\S]*Pet: by the role/);
   await key('='); await must('pet row', /Pet: little dog/); await key('n'); await must('role menu', /Pick a role[\s\S]*v - a Valkyrie/);
