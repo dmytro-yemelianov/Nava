@@ -44,5 +44,5 @@ fn rooms_are_sorted_as_c_sorts_them() {
             unstable += usize::from(stable != c);
         }
     }
-    assert_eq!((sorted, unstable), (72, 5));
+    assert_eq!((sorted, unstable), (75, 5));
 }

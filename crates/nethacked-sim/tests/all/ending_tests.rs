@@ -87,9 +87,15 @@ fn beside(w: &mut SimulationWorld, to: Coord) -> Direction {
         (Direction::South, Direction::North),
     ];
     let free = |c: &Coord| w.level.is_passable(*c) && !w.level.traps.contains_key(c);
-    let mut ways = ways.into_iter();
-    let way = ways.find_map(|(dir, back)| Some((dir, to.step(back).filter(free)?)));
-    let (dir, from) = way.expect("a way to it");
+    let mut squares = ways.map(|(dir, back)| (dir, to.step(back))).into_iter();
+    let way = squares.clone().find(|(_, c)| c.as_ref().is_some_and(free));
+    // a square of the Earth may be alone in the rock
+    let way = way.or_else(|| squares.find(|(_, c)| c.is_some()));
+    let (dir, from) = way.expect("a square beside it");
+    let from = from.unwrap();
+    if !free(&from) {
+        w.level.set_tile(from, Tile::Room);
+    }
     w.arena.actors[pid].coord = from;
     dir
 }

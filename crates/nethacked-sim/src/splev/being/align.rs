@@ -72,21 +72,15 @@ impl SimulationWorld {
     }
 
     /// The alignment mask of a level file without C's extra values. By chance it is the
-    /// hero's or the level's in 80 of 100 cases.
+    /// hero's or the level's in 80 of 100 cases. The one that is not the hero's is drawn on
+    /// every call, whatever the mask is.
     // C: sp_lev.c sp_amask_to_amask
     pub fn sp_amask_to_amask(&mut self, sp_amask: u32) -> u32 {
+        let original = self.ualignbase_original();
+        let ncoaresult = self.noncoalignment(original);
         match sp_amask {
-            AM_SPLEV_CO => align2amask(self.ualignbase_original()),
-            AM_SPLEV_NONCO => {
-                // C's macro Align2amask draws anew each time it reads its argument, so that
-                // what is no lawful one at first can still be the mask 3
-                let original = self.ualignbase_original();
-                self.noncoalignment(original); // == A_NONE is never so
-                match self.noncoalignment(original) {
-                    1 => AM_LAWFUL as u32,
-                    _ => (self.noncoalignment(original) + 2) as u32,
-                }
-            }
+            AM_SPLEV_CO => align2amask(original),
+            AM_SPLEV_NONCO => align2amask(ncoaresult),
             AM_SPLEV_RANDOM => self.induced_align(80),
             _ => sp_amask & AM_MASK as u32,
         }

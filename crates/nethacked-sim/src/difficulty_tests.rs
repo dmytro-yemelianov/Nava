@@ -170,8 +170,7 @@ fn a_statue_in_the_mines_may_hold_a_book() {
     let mut rules = (*w.ruleset).clone();
     let jackal = Some(nethacked_data::MonsterSpeciesId::JACKAL);
     for def in &mut rules.monsters {
-        // the jackal's chance is 1: C's dungeons keep no alignment of dungeon.lua's
-        // (dungeon.c:1092, three bits of a mask four bits up)
+        // the jackal's chance is 1, and 2 more in the lawful Mines
         (def.frequency, def.maligntyp) = (u32::from(def.id == jackal), 0);
         if def.id != jackal {
             def.gen_flags.push("nogen".into());
@@ -180,7 +179,7 @@ fn a_statue_in_the_mines_may_hold_a_book() {
     w.ruleset = std::sync::Arc::new(rules);
     w.attach_tape(tape(&[
         ("rnd", 2, 1),
-        ("rn2", 1, 0),  // a jackal
+        ("rn2", 3, 0),  // a jackal
         ("rn2", 12, 0), // empty; on the first level no statue holds a book
         ("rn2", 2, 0),
     ]));

@@ -17,6 +17,9 @@ const ANYWHERE: [(&str, i64, i64); 2] = [("rn2", 79, 10), ("rn2", 21, 5)];
 /// `nhlib.lua` shuffles the three alignments before each file.
 const SHUFFLE: [(&str, i64, i64); 2] = [("rn2", 3, 2), ("rn2", 2, 1)];
 
+/// The alignment that is not the hero's, which C draws whatever the file says.
+const NONCO: (&str, i64, i64) = ("rn2", 2, 0);
+
 /// The file's {10, 5}: without a map its columns begin at 1.
 const SPOT: Coord = Coord { x: 11, y: 5 };
 
@@ -77,7 +80,7 @@ fn error(text: &str) -> String {
 #[test]
 fn every_form_of_a_monster_with_a_place_makes_the_same() {
     // the sex by chance, then the alignment, which only a roamer uses
-    let rolls = [("rn2", 2, 1), ("rn2", 3, 0)];
+    let rolls = [("rn2", 2, 1), NONCO, ("rn2", 3, 0)];
     for form in [
         r#"des.monster("jackal", 10, 5)"#,
         r#"des.monster("jackal", {10, 5})"#,
@@ -97,7 +100,7 @@ fn every_form_of_a_monster_with_a_place_makes_the_same() {
 
 #[test]
 fn a_monster_without_a_place_or_a_species_is_drawn() {
-    let align = [("rn2", 3, 0)];
+    let align = [NONCO, ("rn2", 3, 0)];
     let sex = [("rn2", 2, 1)];
     let w = load(
         r#"des.monster("jackal")"#,
@@ -151,44 +154,46 @@ fn a_monster_has_each_field_of_its_table() {
     for (field, holds) in fields {
         let text =
             format!(r#"des.monster({{ id = "jackal", x = 10, y = 5, group = 0, {field} }})"#);
-        let w = load(&text, &[("rn2", 2, 0), ("rn2", 3, 0)]).unwrap();
+        let w = load(&text, &[("rn2", 2, 0), NONCO, ("rn2", 3, 0)]).unwrap();
         assert!(holds(monster(&w).1), "{field}");
     }
 }
 
-/// C's macro reads `noncoalignment(..)` up to three times, and each is a draw.
+/// Every alignment of a file draws the non-coaligned one once.
+// C: sp_lev.c sp_amask_to_amask
 #[test]
 fn an_alignment_of_the_file_makes_a_roamer() {
     let sex = ("rn2", 2, 0);
-    let made = |align: &str, rolls: Rolls| {
+    let made = |align: &str| {
         let text =
             format!(r#"des.monster({{ id = "Woodland-elf", x = 10, y = 5, align = "{align}" }})"#);
-        let w = load(&text, &[&[sex][..], rolls].concat()).unwrap();
-        species(&w)
+        species(&load(&text, &[sex, NONCO]).unwrap())
     };
-    for align in ["noalign", "law", "neutral", "chaos", "coaligned"] {
-        assert_eq!(made(align, &[]), "woodland-elf");
+    for align in [
+        "noalign",
+        "law",
+        "neutral",
+        "chaos",
+        "coaligned",
+        "noncoaligned",
+    ] {
+        assert_eq!(made(align), "woodland-elf");
     }
-    // a hero that is neutral: 0 is lawful at the second draw
-    assert_eq!(
-        made("noncoaligned", &[("rn2", 2, 1), ("rn2", 2, 0)]),
-        "woodland-elf"
-    );
-    let thrice = [("rn2", 2, 0), ("rn2", 2, 1), ("rn2", 2, 1)];
-    assert_eq!(made("noncoaligned", &thrice), "woodland-elf");
 }
 
-/// The third draw of a non-coaligned mask can make it 3, which C reads as lawful.
+/// The hero is neutral: her other alignments are lawful for 0 and chaotic for 1.
+// C: sp_lev.c noncoalignment, sp_amask_to_amask
 #[test]
-fn a_noncoaligned_altar_of_the_mask_3_is_lawful() {
-    let thrice = [("rn2", 2, 0), ("rn2", 2, 1), ("rn2", 2, 0)];
+fn a_noncoaligned_altar_is_of_the_alignment_drawn_once() {
     let text = r#"des.altar({ x = 10, y = 5, align = "noncoaligned", type = "altar" })"#;
-    let w = load(text, &thrice).unwrap();
-    let altar = w.level.get_tile(SPOT);
-    assert!(
-        matches!(altar, Tile::Altar { align, .. } if *align == Alignment::Lawful),
-        "{altar:?}"
-    );
+    for (roll, want) in [(0, Alignment::Lawful), (1, Alignment::Chaotic)] {
+        let w = load(text, &[("rn2", 2, roll)]).unwrap();
+        let altar = w.level.get_tile(SPOT);
+        assert!(
+            matches!(altar, Tile::Altar { align, .. } if *align == want),
+            "{altar:?}"
+        );
+    }
 }
 
 #[test]
@@ -196,7 +201,7 @@ fn a_mimic_and_a_shapeshifter_take_the_look_of_the_file() {
     let made = |id: &str, look: &str| {
         let text =
             format!(r#"des.monster({{ id = "{id}", x = 10, y = 5, appear_as = "{look}" }})"#);
-        load(&text, &[("rn2", 2, 0), ("rn2", 3, 0)]).unwrap()
+        load(&text, &[("rn2", 2, 0), NONCO, ("rn2", 3, 0)]).unwrap()
     };
     let look = |w: &SimulationWorld| {
         let m = &monster(w).1.mon;
@@ -230,7 +235,7 @@ fn an_inventory_of_the_file_takes_the_place_of_the_own_one() {
             r#"des.monster({{ id = "soldier", x = 10, y = 5, {keep}
                 inventory = function() des.object("dagger") des.object("helmet") end }})"#
         );
-        load(&text, &[("rn2", 2, 0), ("rn2", 3, 0)]).unwrap()
+        load(&text, &[("rn2", 2, 0), NONCO, ("rn2", 3, 0)]).unwrap()
     };
     let w = made("");
     let carried = w.minvent(monster(&w).0);
@@ -252,7 +257,7 @@ fn an_inventory_of_the_file_takes_the_place_of_the_own_one() {
 /// A level file's player monster: C's `special` is false, so it has no name of a player.
 #[test]
 fn a_role_is_a_player_monster() {
-    let w = load(r#"des.monster("valkyrie", 10, 5)"#, &[("rn2", 3, 0)]).unwrap();
+    let w = load(r#"des.monster("valkyrie", 10, 5)"#, &[NONCO, ("rn2", 3, 0)]).unwrap();
     let (id, m) = monster(&w);
     assert!((1..=16).contains(&m.level) && m.hp > 30 && !m.is_peaceful);
     assert_eq!((m.hp, m.mon.mgivenname.as_deref()), (m.max_hp, None));

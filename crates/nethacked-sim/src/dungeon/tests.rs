@@ -164,8 +164,9 @@ fn a_level_by_chance_stays_in_its_dungeon() {
     }
 }
 
-// C: dungeon.c induced_align, makemon.c align_shift. The Oracle's level is neutral by itself; the
-// "lawful" of the Mines is lost: init_dungeon_dungeons puts D_ALIGN_LAWFUL (0x40) in three bits.
+// C: dungeon.c induced_align, makemon.c align_shift. The Oracle's level is neutral by itself, and
+// the Mines' End is lawful by its dungeon. For monsters only a level that is not special takes
+// after its dungeon.
 #[test]
 fn an_altar_and_the_monsters_take_after_the_level() {
     let mut sim = made(6, "oracle");
@@ -185,8 +186,11 @@ fn an_altar_and_the_monsters_take_after_the_level() {
     let mines = sim_level(&sim, "minend");
     put(&mut sim, mines);
     let align = sim.induced_align(100);
-    assert_eq!((align, sim.rng.clone()), (1 << copy.rn2(3), copy.rng));
+    copy.rn2(100);
+    assert_eq!((align, sim.rng.clone()), (4, copy.rng));
     assert_eq!(sim.monster_context(place(&sim)).align, DungeonAlign::None);
+    put(&mut sim, lev(mines.dnum, 1));
+    assert_eq!(sim.monster_context(place(&sim)).align, DungeonAlign::Lawful);
 }
 
 // C: dungeon.c In_W_tower, On_W_tower_level, Can_rise_up; mon.c mm_2way_aggression
