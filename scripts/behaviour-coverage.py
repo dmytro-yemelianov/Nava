@@ -92,13 +92,20 @@ def strip_cfg_test(text):
         i = k
 
 
+def expand_aliases(text):
+    """`D::X` as `DamageType::X` in a file that imports `DamageType as D` (also inside a fn)."""
+    for alias in set(re.findall(r"\bDamageType as (\w+)", text)):
+        text = re.sub(rf"\b{alias}::(?=\w)", "DamageType::", text)
+    return text
+
+
 def engine_text():
     parts = []
     for d in ENGINE:
         for p in sorted(d.rglob("*.rs")):
             # test-only files and inline `#[cfg(test)]` items name objects without acting on them
             if "generated" not in p.parts and not p.name.endswith("tests.rs"):
-                parts.append(strip_cfg_test(p.read_text()))
+                parts.append(expand_aliases(strip_cfg_test(p.read_text())))
     return "\n".join(parts)
 
 
