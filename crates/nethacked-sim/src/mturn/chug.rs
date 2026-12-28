@@ -204,12 +204,14 @@ impl SimulationWorld {
     /// is, its items, a demon's blackmail, the watch or a mind blast, and a
     /// weapon to wield. `Err` ends the turn (true: it died).
     // C: monmove.c dochug
-    fn special_actions(
+    pub(super) fn special_actions(
         &mut self,
         mon: ActorId,
         mdat: &MonsterDef,
         events: &mut Vec<GameEvent>,
     ) -> Result<Reach, bool> {
+        // inrange and the rest depend on where it takes the hero to be
+        self.set_apparxy(mon);
         if is_covetous(mdat) {
             self.tactics(mon, events); // monmove.c:783
 
@@ -217,8 +219,8 @@ impl SimulationWorld {
             if !matches!(self.arena.actors.get(mon), Some(m) if m.mon.mstate == 0) {
                 return Err(false);
             }
+            self.set_apparxy(mon);
         }
-        self.set_apparxy(mon);
         let reach = self.distfleeck(mon, events);
         let used = if self.find_defensive(mon, false) {
             self.use_defensive(mon, events) // monmove.c:794
