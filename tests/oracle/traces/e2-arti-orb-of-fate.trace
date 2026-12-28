@@ -75,18 +75,18 @@ hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=18 luck=0 uluck=0 mo
 cmd key ^W
 ask For what do you wish?
 cmd line blessed The Orb of Fate
-rng rnd(2)=2 @next_ident mkobj.c:521
-rng rn2(5)=0 @mksobj_init mkobj.c:1033
-rng rn2(2)=1 @blessorcurse mkobj.c:1846
-rng rn2(3)=0 @nhl_rn2 nhlua.c:930
-rng rn2(2)=1 @nhl_rn2 nhlua.c:930
+rng rnd(2)=2 @next_ident mkobj.c:528
+rng rn2(5)=0 @mksobj_init mkobj.c:1039
+rng rn2(2)=1 @blessorcurse mkobj.c:1879
+rng rn2(3)=0 @nhl_rn2 nhlua.c:925
+rng rn2(2)=1 @nhl_rn2 nhlua.c:925
 win As you pick up the Orb of Fate, your mind is suddenly filled with images,
 win and you perceive all of the possibilities of each potential choice you
 win could make.  As you begin to control and channel your thoughts, you
 win realize that you must return the Orb of Fate to the Norn immediately.
 rng rn2(19)=17 @exercise attrib.c:509
 msg a - a glass orb named the Orb of Fate.
-rng rn2(100)=94 @makewish zap.c:6422
+rng rn2(100)=94 @makewish zap.c:6470
 hero luck=3 moreluck=3 uhave=16 ident=64 props=[[2,0,0,352321536],[31,4096,0,0],[55,4096,0,0],[56,4096,0,0]] pack=[{"o_id":62,"otyp":231,"quan":1,"spe":3,"corpsenm":-1,"owt":150,"oartifact":32,"blessed":1,"dknown":1,"invlet":97,"oname":"The Orb of Fate"}]
 cmd key ^X
 menu Wizard the Valkyrie's attributes:

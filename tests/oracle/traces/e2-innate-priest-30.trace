@@ -3,12 +3,12 @@
 # race: human
 # gender: female
 # align: lawful
-# St: 11
+# St: 10
 # Dx: 13
-# Co: 14
-# In: 11
+# Co: 13
+# In: 10
 # Wi: 18
-# Ch: 8
+# Ch: 11
 # hp: 900
 # hpmax: 900
 # pw: 500
@@ -25,16 +25,16 @@
 # seed: 1520225721
 # now: 1797163200
 # script-hash: fdc0903b5bc11c73
-# end-St: 11
+# end-St: 10
 # end-Dx: 13
-# end-Co: 14
-# end-In: 11
+# end-Co: 13
+# end-In: 10
 # end-Wi: 18
-# end-Ch: 8
-# end-hp: 984
-# end-hpmax: 984
-# end-pw: 888
-# end-pwmax: 888
+# end-Ch: 11
+# end-hp: 979
+# end-hpmax: 979
+# end-pw: 884
+# end-pwmax: 884
 # end-xl: 30
 # end-exp: 100000000
 # end-dlvl: 1
@@ -71,119 +71,119 @@ level stair 70,18 up=1 ladder=0 to=7,5 traversed=0
 level floor
 level regions n=0 list=[]
 level timers n=0 list=[]
-hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=11 luck=0 uluck=0 moreluck=0 align=1 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=57 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=337 umonster=337 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=337 race=260 gold=0 ux0=68 uy0=14 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=500 uenmax=500 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=14 ublessed=0 multi=0 mon_moving=0 int=11 wis=18 dex=13 con=14 cha=8 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[] track={"cnt":0,"pnt":0,"sq":[]} pack=[]
+hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=10 luck=0 uluck=0 moreluck=0 align=1 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=55 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=337 umonster=337 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=337 race=260 gold=0 ux0=68 uy0=14 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=500 uenmax=500 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=14 ublessed=0 multi=0 mon_moving=0 int=10 wis=18 dex=13 con=13 cha=11 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[] track={"cnt":0,"pnt":0,"sq":[]} pack=[]
 cmd key #
 cmd ext levelchange
 ask To what experience level do you want to be set?
 cmd line 30
 msg You feel more experienced.
+rng rnd(8)=2 @newhp attrib.c:1101
+rng rnd(2)=1 @newhp attrib.c:1103
+rng rn2(11)=4 @newpw exper.c:64
+msg Welcome to experience level 2.
+msg You feel more experienced.
 rng rnd(8)=1 @newhp attrib.c:1101
 rng rnd(2)=1 @newhp attrib.c:1103
 rng rn2(11)=0 @newpw exper.c:64
-msg Welcome to experience level 2.
+msg Welcome to experience level 3.
 msg You feel more experienced.
 rng rnd(8)=4 @newhp attrib.c:1101
 rng rnd(2)=1 @newhp attrib.c:1103
 rng rn2(11)=4 @newpw exper.c:64
-msg Welcome to experience level 3.
+msg Welcome to experience level 4.
 msg You feel more experienced.
 rng rnd(8)=2 @newhp attrib.c:1101
 rng rnd(2)=1 @newhp attrib.c:1103
 rng rn2(11)=1 @newpw exper.c:64
-msg Welcome to experience level 4.
+msg Welcome to experience level 5.
 msg You feel more experienced.
 rng rnd(8)=5 @newhp attrib.c:1101
 rng rnd(2)=2 @newhp attrib.c:1103
 rng rn2(11)=1 @newpw exper.c:64
-msg Welcome to experience level 5.
+msg Welcome to experience level 6.
 msg You feel more experienced.
 rng rnd(8)=1 @newhp attrib.c:1101
 rng rnd(2)=1 @newhp attrib.c:1103
 rng rn2(11)=6 @newpw exper.c:64
-msg Welcome to experience level 6.
+msg Welcome to experience level 7.
 msg You feel more experienced.
 rng rnd(8)=7 @newhp attrib.c:1101
 rng rnd(2)=1 @newhp attrib.c:1103
 rng rn2(11)=7 @newpw exper.c:64
-msg Welcome to experience level 7.
+msg Welcome to experience level 8.
 msg You feel more experienced.
 rng rnd(8)=1 @newhp attrib.c:1101
 rng rnd(2)=1 @newhp attrib.c:1103
 rng rn2(11)=6 @newpw exper.c:64
-msg Welcome to experience level 8.
+msg Welcome to experience level 9.
 msg You feel more experienced.
 rng rnd(8)=6 @newhp attrib.c:1101
 rng rnd(2)=1 @newhp attrib.c:1103
 rng rn2(11)=8 @newpw exper.c:64
-msg Welcome to experience level 9.
-msg You feel more experienced.
-rng rnd(8)=6 @newhp attrib.c:1101
-rng rnd(2)=2 @newhp attrib.c:1103
-rng rn2(11)=5 @newpw exper.c:64
 msg Welcome to experience level 10.
 msg You feel more experienced.
-rng rn2(11)=6 @newpw exper.c:64
+rng rn2(11)=1 @newpw exper.c:64
 msg Welcome to experience level 11.
 msg You feel more experienced.
-rng rn2(11)=3 @newpw exper.c:64
+rng rn2(11)=2 @newpw exper.c:64
 msg Welcome to experience level 12.
 msg You feel more experienced.
-rng rn2(11)=2 @newpw exper.c:64
+rng rn2(11)=5 @newpw exper.c:64
 msg Welcome to experience level 13.
 msg You feel more experienced.
-rng rn2(11)=1 @newpw exper.c:64
+rng rn2(11)=6 @newpw exper.c:64
 msg Welcome to experience level 14.
 msg You feel more experienced.
-rng rn2(11)=7 @newpw exper.c:64
+rng rn2(11)=3 @newpw exper.c:64
 msg Welcome to experience level 15.
 msg You feel sensitive!
 msg You feel more experienced.
-rng rn2(11)=10 @newpw exper.c:64
+rng rn2(11)=2 @newpw exper.c:64
 msg Welcome to experience level 16.
 msg You feel more experienced.
-rng rn2(11)=7 @newpw exper.c:64
+rng rn2(11)=1 @newpw exper.c:64
 msg Welcome to experience level 17.
 msg You feel more experienced.
-rng rn2(11)=3 @newpw exper.c:64
+rng rn2(11)=7 @newpw exper.c:64
 msg Welcome to experience level 18.
 msg You feel more experienced.
-rng rn2(11)=7 @newpw exper.c:64
+rng rn2(11)=10 @newpw exper.c:64
 msg Welcome to experience level 19.
 msg You feel more experienced.
-rng rn2(11)=9 @newpw exper.c:64
+rng rn2(11)=7 @newpw exper.c:64
 msg Welcome to experience level 20.
 msg You feel cool!
 msg You feel more experienced.
-rng rn2(11)=7 @newpw exper.c:64
+rng rn2(11)=3 @newpw exper.c:64
 msg Welcome to experience level 21.
 msg You feel more experienced.
-rng rn2(11)=1 @newpw exper.c:64
+rng rn2(11)=7 @newpw exper.c:64
 msg Welcome to experience level 22.
 msg You feel more experienced.
-rng rn2(11)=10 @newpw exper.c:64
+rng rn2(11)=9 @newpw exper.c:64
 msg Welcome to experience level 23.
 msg You feel more experienced.
-rng rn2(11)=6 @newpw exper.c:64
+rng rn2(11)=7 @newpw exper.c:64
 msg Welcome to experience level 24.
 msg You feel more experienced.
 rng rn2(11)=1 @newpw exper.c:64
 msg Welcome to experience level 25.
 msg You feel more experienced.
-rng rn2(11)=1 @newpw exper.c:64
+rng rn2(11)=10 @newpw exper.c:64
 msg Welcome to experience level 26.
 msg You feel more experienced.
-rng rn2(11)=8 @newpw exper.c:64
+rng rn2(11)=6 @newpw exper.c:64
 msg Welcome to experience level 27.
 msg You feel more experienced.
 rng rn2(11)=1 @newpw exper.c:64
 msg Welcome to experience level 28.
 msg You feel more experienced.
-rng rn2(11)=3 @newpw exper.c:64
+rng rn2(11)=1 @newpw exper.c:64
 msg Welcome to experience level 29.
 msg You feel more experienced.
-rng rn2(11)=5 @newpw exper.c:64
+rng rn2(11)=8 @newpw exper.c:64
 msg Welcome to experience level 30.
-hero hp=984 hpmax=984 ulevel=30 uexp=100000000 uen=888 uenmax=888 uhppeak=984 props=[[1,0,0,16777216],[31,0,0,16777216]]
+hero hp=979 hpmax=979 ulevel=30 uexp=100000000 uen=884 uenmax=884 uhppeak=979 props=[[1,0,0,16777216],[31,0,0,16777216]]
 cmd key ^X
 menu Wizard the Priestess's attributes:
 menu
@@ -197,23 +197,23 @@ menu  You have just started your adventure.
 menu  You have 100000000 experience points.
 menu
 menu Basics:
-menu  You have all 984 hit points.
-menu  You have all 888 energy points (spell power).
+menu  You have all 979 hit points.
+menu  You have all 884 energy points (spell power).
 menu  Your armor class is 10.
 menu  Your wallet is empty.
 menu  Autopickup is off.
 menu
 menu Characteristics:
-menu  Your strength is 11.
+menu  Your strength is 10.
 menu  Your dexterity is 13.
-menu  Your constitution is 14.
-menu  Your intelligence is 11.
+menu  Your constitution is 13.
+menu  Your intelligence is 10.
 menu  Your wisdom is 18.
-menu  Your charisma is 8.
+menu  Your charisma is 11.
 menu
 menu Status:
 menu  You aren't hungry <900>.
-menu  You are unencumbered <-675>.
+menu  You are unencumbered <-625>.
 menu  You are bare handed.
 menu  You are unskilled in bare handed combat.
 menu  You aren't wearing any armor.

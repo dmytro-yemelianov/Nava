@@ -75,17 +75,17 @@ hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=9 luck=1 uluck=1 mor
 cmd key ^W
 ask For what do you wish?
 cmd line blessed The Orb of Detection
-rng rnd(2)=2 @next_ident mkobj.c:521
-rng rn2(5)=1 @mksobj_init mkobj.c:1033
-rng rn2(2)=1 @blessorcurse mkobj.c:1846
-rng rn2(3)=2 @nhl_rn2 nhlua.c:930
-rng rn2(2)=0 @nhl_rn2 nhlua.c:930
+rng rnd(2)=2 @next_ident mkobj.c:528
+rng rn2(5)=1 @mksobj_init mkobj.c:1039
+rng rn2(2)=1 @blessorcurse mkobj.c:1879
+rng rn2(3)=2 @nhl_rn2 nhlua.c:925
+rng rn2(2)=0 @nhl_rn2 nhlua.c:925
 win The power of the Orb of Detection flows through your body!  You feel
 win as if you could now take on the Wizard of Yendor himself and win, but
 win you know you must return the Orb of Detection to Lord Carnarvon.
 rng rn2(19)=0 @exercise attrib.c:509
 msg a - a glass orb named the Orb of Detection.
-rng rn2(100)=58 @makewish zap.c:6422
+rng rn2(100)=58 @makewish zap.c:6470
 hero uhave=16 ident=59 props=[[12,4096,0,0],[30,4096,0,0],[34,0,0,83886080],[55,4096,0,0]] pack=[{"o_id":57,"otyp":231,"quan":1,"spe":4,"corpsenm":-1,"owt":150,"oartifact":21,"blessed":1,"dknown":1,"invlet":97,"oname":"The Orb of Detection"}]
 cmd key ^X
 menu Wizard the Archeologist's attributes:

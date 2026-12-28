@@ -80,18 +80,19 @@ cmd yn l
 menu Examine trap
 menu Attempt to disarm trap
 menu Move on the trap
+menu Move here
 ask What do you want to do?
 cmd pickrow Attempt to disarm
-rng rn2(3)=0 @untrap_prob trap.c:5339
+rng rn2(3)=0 @untrap_prob trap.c:5357
 msg You disarm the trap.
-rng rnl(50)=41 @disarm_shooting_trap trap.c:5674
-rng rnd(2)=1 @next_ident mkobj.c:521
-rng rn2(6)=0 @mksobj_init mkobj.c:877
-rng rn2(11)=5 @mksobj_init mkobj.c:878
-rng rn2(10)=4 @mksobj_init mkobj.c:881
-rng rn2(10)=2 @blessorcurse mkobj.c:1846
-rng rn2(100)=90 @mksobj_init mkobj.c:886
-rng rn2(70)=26 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(82)=70 @moveloop_core allmain.c:360
+rng rnl(50)=41 @disarm_shooting_trap trap.c:5692
+rng rnd(2)=1 @next_ident mkobj.c:528
+rng rn2(6)=0 @mksobj_init mkobj.c:884
+rng rn2(11)=5 @mksobj_init mkobj.c:885
+rng rn2(10)=4 @mksobj_init mkobj.c:888
+rng rn2(10)=2 @blessorcurse mkobj.c:1879
+rng rn2(100)=90 @mksobj_init mkobj.c:893
+rng rn2(70)=26 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=70 @moveloop_core allmain.c:376
 sq 11 5 pile=[{"o_id":48,"otyp":18,"quan":9,"spe":0,"corpsenm":-1,"owt":9,"age":1}] trap={}
 hero moves=2 ident=49 track={"cnt":1,"pnt":1,"sq":[[10,5]]}

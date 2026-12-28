@@ -3,12 +3,12 @@
 # race: human
 # gender: female
 # align: neutral
-# St: 18/01
-# Dx: 10
-# Co: 18
-# In: 9
-# Wi: 10
-# Ch: 9
+# St: 18
+# Dx: 15
+# Co: 17
+# In: 8
+# Wi: 9
+# Ch: 7
 # hp: 900
 # hpmax: 900
 # pw: 2
@@ -22,14 +22,15 @@
 # encumbrance: Unencumbered
 # setup: ftn-foul.lua
 # debug_flags: mongen=off hunger=off
-# seed: 58
+# seed: 79
 # now: 1797163200
-# end-St: 18/01
-# end-Dx: 10
-# end-Co: 18
-# end-In: 9
-# end-Wi: 10
-# end-Ch: 9
+# script-hash: 36d178ca4c3d941b
+# end-St: 18
+# end-Dx: 15
+# end-Co: 17
+# end-In: 8
+# end-Wi: 9
+# end-Ch: 7
 # end-hp: 900
 # end-hpmax: 900
 # end-pw: 2
@@ -37,12 +38,12 @@
 # end-xl: 1
 # end-exp: 0
 # end-dlvl: 1
-# end-nutrition: 872
+# end-nutrition: 885
 # end-moves: 4
 # end-luck: 0
 # end-encumbrance: Unencumbered
 level begin dnum=0 dlevel=1 depth=1 ledger=1 cols=80 rows=21 nroom=0 flags={"noteleport":0,"hardfloor":0,"nommap":0,"shortsighted":0,"has_temple":0,"has_shop":0,"has_vault":0,"has_zoo":0,"has_court":0,"has_morgue":0,"has_beehive":0,"has_barracks":0,"has_swamp":0,"has_town":0,"sokoban_rules":0,"is_maze_lev":0,"is_cavernous_lev":0,"arboreal":0,"rndmongen":1,"deathdrops":1,"graveyard":0,"noautosearch":0,"fumaroles":0,"stormy":0,"temperature":0,"nfountains":0,"nsinks":0,"debug_mongen":1} special={"rogue":0,"water":0,"air":0,"fire":0,"earth":0,"astral":0,"stronghold":0,"knox":0,"medusa":0,"oracle":0,"valley":0,"sanctum":0,"wiz1":0,"bigroom":0,"juiblex":0,"mineend":0,"sokoban":0,"endgame":0,"hell":0,"quest":0,"mines":0,"wtower":0,"vtower":0,"invocation":0}
-level looks 97:98 98:100 100:97 146:149 147:148 148:147 149:146 159:162 160:161 161:159 162:160 166:171 167:169 168:166 169:170 170:167 171:172 172:168 173:193 174:186 175:198 176:175 177:197 178:176 179:180 180:178 181:179 182:191 183:199 184:177 185:181 186:184 187:192 188:194 189:185 190:173 191:182 192:196 193:188 194:174 195:200 196:187 197:189 198:183 199:190 200:195 202:210 203:206 204:207 205:202 206:203 207:211 208:209 209:204 210:205 211:208 298:307 299:306 300:302 301:316 302:321 303:311 304:309 305:308 306:313 307:299 308:301 309:320 310:300 311:315 312:318 313:312 314:298 315:319 316:314 317:303 318:317 319:305 320:304 321:310 323:354 324:328 325:343 326:358 327:335 328:340 329:355 330:333 331:332 332:326 333:325 334:336 335:334 336:342 337:359 338:363 339:353 340:323 341:351 342:349 343:338 344:345 345:361 346:357 347:337 348:331 349:346 350:329 351:330 352:347 353:350 354:356 355:362 356:341 357:324 358:327 359:348 360:352 361:360 362:344 363:339 366:384 367:403 368:391 369:404 370:378 371:374 372:385 373:392 374:393 375:402 376:400 377:370 378:399 379:397 380:367 381:377 382:383 383:376 384:390 385:369 386:406 388:396 389:388 390:395 391:373 392:380 393:375 394:386 395:368 396:381 397:372 398:394 399:405 400:398 401:379 402:401 403:389 404:382 405:371 406:366 410:427 411:430 412:420 414:428 415:421 416:431 417:434 418:436 419:422 420:417 421:429 422:418 423:425 424:419 425:410 426:437 427:432 428:414 429:415 430:433 431:423 432:416 433:426 434:411 435:412 436:424 437:435 448:443 457:445
+level looks 97:99 98:97 99:100 100:98 146:149 147:146 149:147 167:170 169:172 170:171 171:169 172:167 173:182 174:180 175:186 176:185 177:187 178:194 179:193 180:181 181:184 182:192 183:195 184:200 185:183 186:189 187:174 189:198 190:175 191:173 192:197 193:191 194:196 195:199 196:179 197:176 198:190 199:177 200:178 201:202 202:204 203:207 204:209 205:206 206:205 207:210 208:203 209:208 210:211 211:201 297:320 298:313 299:319 300:299 302:318 303:309 305:312 306:298 307:308 308:316 309:307 310:314 311:310 312:305 313:321 314:315 315:317 316:303 317:297 318:311 319:306 320:302 321:300 323:353 324:347 325:334 326:354 327:335 328:361 329:356 331:327 332:338 333:326 334:343 335:331 336:333 337:339 338:351 339:325 340:341 341:363 342:358 343:357 344:346 345:344 346:360 347:323 348:329 349:342 350:328 351:345 352:362 353:337 354:352 355:340 356:350 357:349 358:332 359:336 360:359 361:355 362:348 363:324 366:376 367:384 368:370 369:381 370:402 371:382 372:388 373:392 374:373 375:378 376:396 377:404 378:371 379:372 380:393 381:406 382:405 383:391 384:398 385:367 386:374 387:377 388:400 389:375 391:401 392:395 393:369 394:368 395:383 396:380 397:394 398:397 399:387 400:379 401:386 402:403 403:366 404:385 405:399 406:389 410:411 411:416 412:432 413:435 414:424 415:436 416:427 417:422 418:414 419:415 420:429 422:423 423:410 424:418 425:428 426:413 427:430 428:433 429:426 430:431 431:419 432:425 433:437 435:412 436:420 437:417 446:443 448:443
 level row 0 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
 level row 1 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
 level row 2 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
@@ -65,27 +66,30 @@ level row 18 typ=20202P{77}20 flags=0O0800{68}0100{8}08 bits=000006{77}00 seenv=
 level row 19 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
 level row 20 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
 level doors n=0
+level dest updest=[10,5,10,5,-1,-1,-1,-1] dndest=[10,5,10,5,-1,-1,-1,-1]
 level stair 70,18 up=1 ladder=0 to=7,5 traversed=0
 level floor
 level regions n=0 list=[]
 level timers n=0 list=[]
-hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=19 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=52 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=6 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=0 ux0=21 uy0=18 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=2 uenmax=2 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=1 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 multi=0 mon_moving=0 int=9 wis=10 dex=10 con=18 cha=9 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[2,0,0,352321536]] track={"cnt":0,"pnt":0,"sq":[]} pack=[{"o_id":46,"otyp":27,"quan":1,"spe":1,"corpsenm":-1,"owt":30,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":256,"invlet":97},{"o_id":48,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":1024,"invlet":98},{"o_id":49,"otyp":150,"quan":1,"spe":3,"corpsenm":-1,"owt":30,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":8,"invlet":99},{"o_id":50,"otyp":293,"quan":1,"spe":0,"corpsenm":-1,"owt":20,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":100}]
-vitals 70 born=2 died=0 flags=0
-vitals 158 born=1 died=0 flags=0
+hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=18 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=37 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=6 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=0 ux0=12 uy0=3 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=2 uenmax=2 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=1 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 multi=0 mon_moving=0 int=8 wis=9 dex=15 con=17 cha=7 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[2,0,0,352321536]] track={"cnt":0,"pnt":0,"sq":[]} pack=[{"o_id":31,"otyp":27,"quan":1,"spe":1,"corpsenm":-1,"owt":30,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":256,"invlet":97},{"o_id":32,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":1024,"invlet":98},{"o_id":34,"otyp":150,"quan":1,"spe":3,"corpsenm":-1,"owt":30,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":8,"invlet":99},{"o_id":35,"otyp":293,"quan":1,"spe":0,"corpsenm":-1,"owt":20,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":100}]
+vitals 12 born=1 died=0 flags=0
+vitals 13 born=1 died=0 flags=0
+vitals 70 born=1 died=0 flags=0
+vitals 116 born=1 died=0 flags=16
 cmd key q
 ask Drink from the fountain?
 cmd yn y
 rng rnd(30)=20 @drinkfountain fountain.c:247
 msg The water is foul!  You gag and vomit.
-rng rn2(20)=17 @drinkfountain fountain.c:296
-rng rn2(3)=2 @dryup fountain.c:204
-rng rn2(70)=68 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(70)=63 @moveloop_core allmain.c:360
-rng rn2(70)=15 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(70)=42 @moveloop_core allmain.c:360
+rng rn2(20)=4 @drinkfountain fountain.c:296
+rng rn2(3)=1 @dryup fountain.c:204
+rng rn2(70)=65 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(85)=3 @moveloop_core allmain.c:376
+rng rn2(70)=63 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(85)=1 @moveloop_core allmain.c:376
 msg You can move again.
-hero moves=3 uhunger=872 track={"cnt":2,"pnt":2,"sq":[[10,5],[10,5]]}
+hero moves=3 uhunger=885 track={"cnt":2,"pnt":2,"sq":[[10,5],[10,5]]}
 cmd key s
-rng rn2(70)=45 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(70)=60 @moveloop_core allmain.c:360
+rng rn2(70)=1 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(85)=8 @moveloop_core allmain.c:376
 hero moves=4 track={"cnt":3,"pnt":3,"sq":[[10,5],[10,5],[10,5]]}

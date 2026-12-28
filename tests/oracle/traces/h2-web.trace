@@ -76,7 +76,7 @@ vitals 96 born=0 died=0 flags=8
 cmd key #
 cmd ext monster
 msg You spin a web.
-rng rn2(70)=53 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=32 @moveloop_core allmain.c:360
+rng rn2(70)=53 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=32 @moveloop_core allmain.c:376
 sq 10 5 trap={"ttyp":18,"seen":1,"once":0,"madeby_u":1,"dnum":-1,"dlevel":-1,"launch":[-1,-1]}
 hero moves=2 umovement=15 track={"cnt":1,"pnt":1,"sq":[[10,5]]} mtimedone=899 hero_seq=17

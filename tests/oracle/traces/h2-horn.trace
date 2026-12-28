@@ -76,9 +76,9 @@ cmd key #
 cmd ext monster
 rng RND(3)=1 @? ?:0
 rng RND(2)=0 @? ?:0
-rng d(2,2)=3 @use_unicorn_horn apply.c:2341
-rng rn2(3)=1 @use_unicorn_horn apply.c:2341
+rng d(2,2)=3 @use_unicorn_horn apply.c:2358
+rng rn2(3)=1 @use_unicorn_horn apply.c:2358
 msg You feel a bit steadier now.
-rng rn2(70)=3 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(88)=57 @moveloop_core allmain.c:360
+rng rn2(70)=3 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(88)=57 @moveloop_core allmain.c:376
 hero moves=2 umovement=24 props=[[2,0,0,83886080],[6,0,0,268435456],[14,0,0,39],[17,0,0,59]] track={"cnt":1,"pnt":1,"sq":[[10,5]]} mtimedone=899 hero_seq=17

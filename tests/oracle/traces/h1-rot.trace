@@ -31,8 +31,8 @@
 # end-In: 8
 # end-Wi: 10
 # end-Ch: 8
-# end-hp: 913
-# end-hpmax: 913
+# end-hp: 907
+# end-hpmax: 907
 # end-pw: 505
 # end-pwmax: 505
 # end-xl: 2
@@ -76,218 +76,210 @@ hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=17 luck=0 uluck=0 mo
 vitals 253 born=1 died=0 flags=16
 cmd key l
 msg Wait!  There's something there you can't see!
-rng rn2(12)=10 @mcalcmove mon.c:1164
-rng rn2(70)=33 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(82)=74 @moveloop_core allmain.c:360
-rng rn2(12)=11 @mcalcmove mon.c:1164
-rng rn2(70)=57 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(82)=12 @moveloop_core allmain.c:360
-rng rn2(12)=5 @mcalcmove mon.c:1164
-rng rn2(70)=11 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(82)=69 @moveloop_core allmain.c:360
-rng rn2(5)=2 @distfleeck monmove.c:538
-rng rnd(20)=9 @mattacku mhitu.c:810
-rng d(1,6)=4 @hitmu mhitu.c:1191
-msg It hits!
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=3 @mhitm_knockback uhitm.c:5269
-rng rn2(3)=0 @passiveum mhitu.c:2527
-rng rnd(21)=17 @mattacku mhitu.c:810
-rng d(1,6)=5 @hitmu mhitu.c:1191
-msg It hits again!
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=2 @mhitm_knockback uhitm.c:5269
-rng rn2(3)=2 @passiveum mhitu.c:2527
-rng rn2(12)=2 @mcalcmove mon.c:1164
-rng rn2(70)=36 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(82)=35 @moveloop_core allmain.c:360
-rng rn2(5)=4 @distfleeck monmove.c:538
+rng rn2(12)=3 @mcalcmove mon.c:1164
+rng rn2(70)=68 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=13 @moveloop_core allmain.c:376
+rng rn2(5)=2 @distfleeck monmove.c:539
 rng rnd(20)=15 @mattacku mhitu.c:810
 rng d(1,6)=6 @hitmu mhitu.c:1191
 msg It hits!
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=5 @mhitm_knockback uhitm.c:5269
-rng rn2(3)=0 @passiveum mhitu.c:2527
-rng rnd(21)=8 @mattacku mhitu.c:810
-rng d(1,6)=1 @hitmu mhitu.c:1191
-msg It hits again!
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=5 @mhitm_knockback uhitm.c:5269
-rng rn2(3)=0 @passiveum mhitu.c:2527
-rng rn2(12)=8 @mcalcmove mon.c:1164
-rng rn2(70)=6 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(82)=3 @moveloop_core allmain.c:360
-rng rn2(31)=23 @moveloop_core allmain.c:415
-mon 48 mux=10 muy=5
-hero moves=6 umovement=12 ux0=10 uy0=5 track={"cnt":5,"pnt":5,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5]]} mh=584 mtimedone=895 hero_seq=49
-cmd key l
-rng rnd(20)=15 @hmonas uhitm.c:5571
-msg You miss it.
-rng rn2(3)=1 @passive uhitm.c:6019
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=0 @mhitm_knockback uhitm.c:5269
-rng rn2(12)=3 @mcalcmove mon.c:1164
-rng rn2(70)=57 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(82)=71 @moveloop_core allmain.c:360
-rng rn2(5)=1 @distfleeck monmove.c:538
-rng rnd(20)=1 @mattacku mhitu.c:810
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=3 @mhitm_knockback uhitm.c:5286
+rng rn2(3)=0 @passiveum mhitu.c:2534
+rng rnd(21)=3 @mattacku mhitu.c:810
 rng d(1,6)=4 @hitmu mhitu.c:1191
-msg It hits!
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=2 @mhitm_knockback uhitm.c:5269
-rng rn2(3)=0 @passiveum mhitu.c:2527
-rng rnd(21)=18 @mattacku mhitu.c:810
-rng d(1,6)=5 @hitmu mhitu.c:1191
 msg It hits again!
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=1 @mhitm_knockback uhitm.c:5269
-rng rn2(3)=1 @passiveum mhitu.c:2527
-rng rn2(12)=9 @mcalcmove mon.c:1164
-rng rn2(70)=20 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(82)=37 @moveloop_core allmain.c:360
-rng rn2(12)=3 @mcalcmove mon.c:1164
-rng rn2(70)=52 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(82)=20 @moveloop_core allmain.c:360
-rng rn2(5)=4 @distfleeck monmove.c:538
-rng rnd(20)=20 @mattacku mhitu.c:810
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=3 @mhitm_knockback uhitm.c:5286
+rng rn2(3)=0 @passiveum mhitu.c:2534
+rng rn2(12)=1 @mcalcmove mon.c:1164
+rng rn2(70)=22 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=53 @moveloop_core allmain.c:376
+rng rn2(5)=1 @distfleeck monmove.c:539
+rng rnd(20)=4 @mattacku mhitu.c:810
 rng d(1,6)=3 @hitmu mhitu.c:1191
 msg It hits!
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=2 @mhitm_knockback uhitm.c:5269
-rng rn2(3)=2 @passiveum mhitu.c:2527
-rng rnd(21)=5 @mattacku mhitu.c:810
-rng d(1,6)=1 @hitmu mhitu.c:1191
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=5 @mhitm_knockback uhitm.c:5286
+rng rn2(3)=2 @passiveum mhitu.c:2534
+rng rnd(21)=14 @mattacku mhitu.c:810
+rng d(1,6)=6 @hitmu mhitu.c:1191
 msg It hits again!
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=3 @mhitm_knockback uhitm.c:5269
-rng rn2(3)=1 @passiveum mhitu.c:2527
-rng rn2(12)=11 @mcalcmove mon.c:1164
-rng rn2(70)=4 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(82)=11 @moveloop_core allmain.c:360
-hero moves=10 track={"cnt":9,"pnt":9,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]} mh=571 mtimedone=891 hero_seq=81
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=5 @mhitm_knockback uhitm.c:5286
+rng rn2(3)=0 @passiveum mhitu.c:2534
+rng rn2(12)=4 @mcalcmove mon.c:1164
+rng rn2(70)=60 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=71 @moveloop_core allmain.c:376
+rng rn2(5)=2 @distfleeck monmove.c:539
+rng rnd(20)=6 @mattacku mhitu.c:810
+rng d(1,6)=3 @hitmu mhitu.c:1191
+msg It hits!
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=3 @mhitm_knockback uhitm.c:5286
+rng rn2(3)=0 @passiveum mhitu.c:2534
+rng rnd(21)=7 @mattacku mhitu.c:810
+rng d(1,6)=2 @hitmu mhitu.c:1191
+msg It hits again!
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=0 @mhitm_knockback uhitm.c:5286
+rng rn2(3)=0 @passiveum mhitu.c:2534
+rng rn2(12)=5 @mcalcmove mon.c:1164
+rng rn2(70)=61 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=51 @moveloop_core allmain.c:376
+rng rn2(5)=0 @distfleeck monmove.c:539
+rng rnd(20)=16 @mattacku mhitu.c:810
+rng d(1,6)=3 @hitmu mhitu.c:1191
+msg It hits!
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=3 @mhitm_knockback uhitm.c:5286
+rng rn2(3)=2 @passiveum mhitu.c:2534
+rng rnd(21)=20 @mattacku mhitu.c:810
+rng d(1,6)=6 @hitmu mhitu.c:1191
+msg It hits again!
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=1 @mhitm_knockback uhitm.c:5286
+rng rn2(3)=0 @passiveum mhitu.c:2534
+rng rn2(12)=2 @mcalcmove mon.c:1164
+rng rn2(70)=7 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=9 @moveloop_core allmain.c:376
+rng rn2(31)=27 @moveloop_core allmain.c:431
+mon 48 mux=10 muy=5 movement=12
+hero moves=6 umovement=12 ux0=10 uy0=5 track={"cnt":5,"pnt":5,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5]]} mh=567 mtimedone=895 hero_seq=49
 cmd key l
-rng rnd(20)=9 @hmonas uhitm.c:5571
+rng rnd(20)=5 @hmonas uhitm.c:5588
 msg You bite it.
-rng d(0,0)=0 @damageum uhitm.c:4842
+rng d(0,0)=0 @damageum uhitm.c:4859
 msg It falls to pieces!
-rng rn2(6)=5 @xkilled mon.c:3600
-rng d(2,4)=4 @make_corpse mon.c:696
+rng rn2(6)=2 @xkilled mon.c:3605
+rng d(2,4)=5 @make_corpse mon.c:696
+rng rn2(4)=3 @make_corpse mon.c:698
+rng rnd(2)=1 @next_ident mkobj.c:528
+rng rn2(10)=0 @mksobj_init mkobj.c:1092
+rng rn2(10)=8 @mksobj_init mkobj.c:1099
+rng rn2(10)=6 @blessorcurse mkobj.c:1879
+rng rn2(100)=60 @mkobj_erosions mkobj.c:203
+rng rn2(80)=17 @mkobj_erosions mkobj.c:206
+rng rn2(80)=46 @mkobj_erosions mkobj.c:212
+rng rn2(1000)=995 @mkobj_erosions mkobj.c:220
+rng rn2(4)=0 @make_corpse mon.c:698
+rng rn2(3)=0 @make_corpse mon.c:699
+rng rnd(2)=1 @next_ident mkobj.c:528
+rng rn2(4)=3 @make_corpse mon.c:698
+rng rnd(2)=2 @next_ident mkobj.c:528
+rng rn2(10)=5 @mksobj_init mkobj.c:1092
+rng rn2(11)=3 @mksobj_init mkobj.c:1096
+rng rn2(10)=8 @mksobj_init mkobj.c:1099
+rng rn2(10)=7 @blessorcurse mkobj.c:1879
+rng rn2(100)=1 @mkobj_erosions mkobj.c:203
+rng rn2(80)=62 @mkobj_erosions mkobj.c:206
+rng rn2(80)=17 @mkobj_erosions mkobj.c:212
+rng rn2(1000)=820 @mkobj_erosions mkobj.c:220
+rng rn2(4)=2 @make_corpse mon.c:698
+rng rnd(2)=1 @next_ident mkobj.c:528
+rng rn2(10)=4 @mksobj_init mkobj.c:1092
+rng rn2(11)=7 @mksobj_init mkobj.c:1096
+rng rn2(10)=2 @mksobj_init mkobj.c:1099
+rng rn2(10)=5 @blessorcurse mkobj.c:1879
+rng rn2(100)=20 @mkobj_erosions mkobj.c:203
+rng rn2(80)=66 @mkobj_erosions mkobj.c:206
+rng rn2(80)=49 @mkobj_erosions mkobj.c:212
+rng rn2(1000)=605 @mkobj_erosions mkobj.c:220
 rng rn2(4)=0 @make_corpse mon.c:698
 rng rn2(3)=1 @make_corpse mon.c:699
-rng rnd(2)=2 @next_ident mkobj.c:521
-rng rn2(10)=1 @mksobj_init mkobj.c:1086
-rng rn2(11)=10 @mksobj_init mkobj.c:1090
-rng rn2(10)=7 @mksobj_init mkobj.c:1093
-rng rn2(10)=0 @blessorcurse mkobj.c:1846
-rng rn2(2)=0 @blessorcurse mkobj.c:1847
-rng rn2(100)=12 @mkobj_erosions mkobj.c:202
-rng rn2(80)=4 @mkobj_erosions mkobj.c:205
-rng rn2(80)=37 @mkobj_erosions mkobj.c:211
-rng rn2(1000)=502 @mkobj_erosions mkobj.c:219
-rng rn2(4)=3 @make_corpse mon.c:698
-rng rnd(2)=1 @next_ident mkobj.c:521
-rng rn2(10)=6 @mksobj_init mkobj.c:1086
-rng rn2(11)=0 @mksobj_init mkobj.c:1090
-rng rne(3)=1 @mksobj_init mkobj.c:1092
-rng rn2(100)=20 @mkobj_erosions mkobj.c:202
-rng rn2(80)=0 @mkobj_erosions mkobj.c:205
-rng rn2(9)=5 @mkobj_erosions mkobj.c:209
-rng rn2(80)=11 @mkobj_erosions mkobj.c:211
-rng rn2(1000)=997 @mkobj_erosions mkobj.c:219
-rng rn2(4)=2 @make_corpse mon.c:698
-rng rnd(2)=2 @next_ident mkobj.c:521
-rng rn2(10)=3 @mksobj_init mkobj.c:1086
-rng rn2(11)=7 @mksobj_init mkobj.c:1090
-rng rn2(10)=6 @mksobj_init mkobj.c:1093
-rng rn2(10)=7 @blessorcurse mkobj.c:1846
-rng rn2(100)=76 @mkobj_erosions mkobj.c:202
-rng rn2(80)=24 @mkobj_erosions mkobj.c:205
-rng rn2(80)=23 @mkobj_erosions mkobj.c:211
-rng rn2(1000)=41 @mkobj_erosions mkobj.c:219
-rng rn2(4)=3 @make_corpse mon.c:698
-rng rnd(2)=2 @next_ident mkobj.c:521
-rng rn2(10)=5 @mksobj_init mkobj.c:1086
-rng rn2(11)=10 @mksobj_init mkobj.c:1090
-rng rn2(10)=8 @mksobj_init mkobj.c:1093
-rng rn2(10)=9 @blessorcurse mkobj.c:1846
-rng rn2(100)=6 @mkobj_erosions mkobj.c:202
-rng rn2(80)=71 @mkobj_erosions mkobj.c:205
-rng rn2(80)=74 @mkobj_erosions mkobj.c:211
-rng rn2(1000)=441 @mkobj_erosions mkobj.c:219
-rng rnd(8)=5 @monhp_per_lvl makemon.c:989
-rng rnd(4)=2 @monhp_per_lvl makemon.c:1004
-rng rnd(8)=8 @newhp attrib.c:1101
+rng rnd(2)=1 @next_ident mkobj.c:528
+rng rn2(10)=1 @mksobj_init mkobj.c:1092
+rng rn2(11)=7 @mksobj_init mkobj.c:1096
+rng rn2(10)=0 @mksobj_init mkobj.c:1099
+rng rn2(2)=1 @mksobj_init mkobj.c:1100
+rng rne(3)=2 @mksobj_init mkobj.c:1101
+rng rn2(100)=86 @mkobj_erosions mkobj.c:203
+rng rn2(80)=7 @mkobj_erosions mkobj.c:206
+rng rn2(80)=76 @mkobj_erosions mkobj.c:212
+rng rn2(1000)=744 @mkobj_erosions mkobj.c:220
+rng rnd(8)=8 @monhp_per_lvl makemon.c:989
+rng rnd(8)=2 @newhp attrib.c:1101
 rng rnd(2)=2 @newhp attrib.c:1103
 rng rn2(6)=5 @newpw exper.c:64
 msg Welcome to experience level 2.
+rng rn2(5)=0 @erode_armor uhitm.c:137
+rng rn2(5)=3 @erode_armor uhitm.c:137
+rng rn2(5)=3 @erode_armor uhitm.c:137
+rng rn2(5)=4 @erode_armor uhitm.c:137
 rng rn2(5)=1 @erode_armor uhitm.c:137
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=4 @mhitm_knockback uhitm.c:5269
-rng rn2(70)=28 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(82)=21 @moveloop_core allmain.c:360
-rng rn2(70)=4 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(82)=2 @moveloop_core allmain.c:360
-rng rn2(70)=47 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(82)=65 @moveloop_core allmain.c:360
-rng rn2(70)=0 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(82)=63 @moveloop_core allmain.c:360
-sq 11 5 pile=[{"o_id":55,"otyp":134,"quan":1,"spe":0,"corpsenm":-1,"owt":150,"dknown":1,"age":10},{"o_id":53,"otyp":134,"quan":1,"spe":0,"corpsenm":-1,"owt":150,"dknown":1,"age":10},{"o_id":52,"otyp":134,"quan":1,"spe":-1,"corpsenm":-1,"owt":150,"cursed":1,"oeroded":1,"dknown":1,"age":10},{"o_id":50,"otyp":145,"quan":1,"spe":0,"corpsenm":-1,"owt":15,"cursed":1,"dknown":1,"age":10}]
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=4 @mhitm_knockback uhitm.c:5286
+rng rn2(70)=1 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=50 @moveloop_core allmain.c:376
+rng rn2(70)=11 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=15 @moveloop_core allmain.c:376
+rng rn2(70)=35 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=43 @moveloop_core allmain.c:376
+rng rn2(70)=56 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=41 @moveloop_core allmain.c:376
+sq 11 5 pile=[{"o_id":55,"otyp":145,"quan":1,"spe":2,"corpsenm":-1,"owt":15,"blessed":1,"dknown":1,"age":6},{"o_id":54,"otyp":134,"quan":1,"spe":0,"corpsenm":-1,"owt":150,"dknown":1,"age":6},{"o_id":52,"otyp":134,"quan":1,"spe":0,"corpsenm":-1,"owt":150,"dknown":1,"age":6},{"o_id":51,"otyp":235,"quan":1,"spe":0,"corpsenm":-1,"owt":200,"known":1,"age":6,"leashmon":-1},{"o_id":50,"otyp":134,"quan":1,"spe":0,"corpsenm":-1,"owt":150,"dknown":1,"age":6}]
 mongone 48
-hero hp=913 hpmax=913 ulevel=2 moves=14 ident=57 uexp=26 uen=505 uenmax=505 uhppeak=913 track={"cnt":13,"pnt":13,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]} weaponslots=1 mh=573 mtimedone=887 ulevelmax=2 uhpinc=[16,13] ueninc=[2,5] hero_seq=113
+hero hp=907 hpmax=907 ulevel=2 moves=10 ident=56 uexp=26 uen=505 uenmax=505 uhppeak=907 track={"cnt":9,"pnt":9,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]} weaponslots=1 mh=575 mhmax=608 mtimedone=891 ulevelmax=2 uhpinc=[16,7] ueninc=[2,5] hero_seq=81
 vitals 253 born=1 died=1 flags=16
 cmd key l
 msg You try to feel what is lying here on the floor.
-win Things that you feel here:
-win a leather armor
-win a leather armor
-win a burnt leather armor
-win a leather cloak
-rng rn2(70)=44 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(82)=64 @moveloop_core allmain.c:360
-rng rn2(70)=50 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(82)=12 @moveloop_core allmain.c:360
-rng rn2(70)=63 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(82)=58 @moveloop_core allmain.c:360
-rng rn2(70)=25 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(82)=39 @moveloop_core allmain.c:360
-hero x=11 moves=18 track={"cnt":17,"pnt":17,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[11,5],[11,5],[11,5],[11,5]]} mtimedone=883 hero_seq=145
+msg There are several objects here.
+rng rn2(70)=64 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=26 @moveloop_core allmain.c:376
+rng rn2(70)=59 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=42 @moveloop_core allmain.c:376
+rng rn2(70)=54 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=63 @moveloop_core allmain.c:376
+rng rn2(70)=1 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=46 @moveloop_core allmain.c:376
+hero x=11 moves=14 track={"cnt":13,"pnt":13,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[11,5],[11,5],[11,5],[11,5]]} mtimedone=887 hero_seq=113
 cmd key l
-rng rn2(70)=57 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(82)=21 @moveloop_core allmain.c:360
-rng rn2(70)=16 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(82)=34 @moveloop_core allmain.c:360
-rng rn2(70)=59 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(82)=9 @moveloop_core allmain.c:360
-rng rn2(70)=31 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(82)=39 @moveloop_core allmain.c:360
-hero x=12 moves=22 ux0=11 track={"cnt":21,"pnt":21,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[11,5],[11,5],[11,5],[11,5],[12,5],[12,5],[12,5],[12,5]]} mh=574 mtimedone=879 hero_seq=177
+rng rn2(70)=31 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=40 @moveloop_core allmain.c:376
+rng rn2(70)=46 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=54 @moveloop_core allmain.c:376
+rng rn2(70)=30 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=9 @moveloop_core allmain.c:376
+rng rn2(70)=32 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=51 @moveloop_core allmain.c:376
+hero x=12 moves=18 ux0=11 track={"cnt":17,"pnt":17,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[11,5],[11,5],[11,5],[11,5],[12,5],[12,5],[12,5],[12,5]]} mtimedone=883 hero_seq=145
 cmd key l
-rng rn2(70)=56 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(82)=65 @moveloop_core allmain.c:360
-rng rn2(70)=11 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(82)=76 @moveloop_core allmain.c:360
-rng rn2(70)=38 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(82)=5 @moveloop_core allmain.c:360
-rng rn2(70)=67 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(82)=15 @moveloop_core allmain.c:360
-hero x=13 moves=26 ux0=12 track={"cnt":25,"pnt":25,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[11,5],[11,5],[11,5],[11,5],[12,5],[12,5],[12,5],[12,5],[13,5],[13,5],[13,5],[13,5]]} mtimedone=875 hero_seq=209
+rng rn2(70)=15 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=71 @moveloop_core allmain.c:376
+rng rn2(70)=11 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=36 @moveloop_core allmain.c:376
+rng rn2(70)=48 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=45 @moveloop_core allmain.c:376
+rng rn2(70)=41 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=9 @moveloop_core allmain.c:376
+hero x=13 moves=22 ux0=12 track={"cnt":21,"pnt":21,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[11,5],[11,5],[11,5],[11,5],[12,5],[12,5],[12,5],[12,5],[13,5],[13,5],[13,5],[13,5]]} mh=576 mtimedone=879 hero_seq=177
 cmd key l
-rng rn2(70)=59 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(82)=35 @moveloop_core allmain.c:360
-rng rn2(70)=56 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(82)=69 @moveloop_core allmain.c:360
-rng rn2(70)=64 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(82)=6 @moveloop_core allmain.c:360
-rng rn2(70)=5 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(82)=67 @moveloop_core allmain.c:360
-hero x=14 moves=30 ux0=13 track={"cnt":29,"pnt":29,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[11,5],[11,5],[11,5],[11,5],[12,5],[12,5],[12,5],[12,5],[13,5],[13,5],[13,5],[13,5],[14,5],[14,5],[14,5],[14,5]]} mtimedone=871 hero_seq=241
+rng rn2(70)=33 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=40 @moveloop_core allmain.c:376
+rng rn2(70)=7 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=29 @moveloop_core allmain.c:376
+rng rn2(70)=6 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=56 @moveloop_core allmain.c:376
+rng rn2(70)=57 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=13 @moveloop_core allmain.c:376
+hero x=14 moves=26 ux0=13 track={"cnt":25,"pnt":25,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[11,5],[11,5],[11,5],[11,5],[12,5],[12,5],[12,5],[12,5],[13,5],[13,5],[13,5],[13,5],[14,5],[14,5],[14,5],[14,5]]} mtimedone=875 hero_seq=209
 cmd key l
-rng rn2(70)=51 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(82)=19 @moveloop_core allmain.c:360
-rng rn2(70)=4 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(82)=64 @moveloop_core allmain.c:360
-rng rn2(70)=60 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(82)=71 @moveloop_core allmain.c:360
-rng rn2(70)=29 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(82)=12 @moveloop_core allmain.c:360
-hero x=15 moves=34 ux0=14 track={"cnt":33,"pnt":33,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[11,5],[11,5],[11,5],[11,5],[12,5],[12,5],[12,5],[12,5],[13,5],[13,5],[13,5],[13,5],[14,5],[14,5],[14,5],[14,5],[15,5],[15,5],[15,5],[15,5]]} mtimedone=867 hero_seq=273
+rng rn2(70)=5 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=49 @moveloop_core allmain.c:376
+rng rn2(70)=7 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=66 @moveloop_core allmain.c:376
+rng rn2(70)=51 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=28 @moveloop_core allmain.c:376
+rng rn2(70)=66 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=35 @moveloop_core allmain.c:376
+hero x=15 moves=30 ux0=14 track={"cnt":29,"pnt":29,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[11,5],[11,5],[11,5],[11,5],[12,5],[12,5],[12,5],[12,5],[13,5],[13,5],[13,5],[13,5],[14,5],[14,5],[14,5],[14,5],[15,5],[15,5],[15,5],[15,5]]} mtimedone=871 hero_seq=241
+cmd key l
+rng rn2(70)=33 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=5 @moveloop_core allmain.c:376
+rng rn2(70)=41 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=42 @moveloop_core allmain.c:376
+rng rn2(70)=40 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=34 @moveloop_core allmain.c:376
+rng rn2(70)=59 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=33 @moveloop_core allmain.c:376
+hero x=16 moves=34 ux0=15 track={"cnt":33,"pnt":33,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[11,5],[11,5],[11,5],[11,5],[12,5],[12,5],[12,5],[12,5],[13,5],[13,5],[13,5],[13,5],[14,5],[14,5],[14,5],[14,5],[15,5],[15,5],[15,5],[15,5],[16,5],[16,5],[16,5],[16,5]]} mtimedone=867 hero_seq=273

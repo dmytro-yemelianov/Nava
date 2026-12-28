@@ -75,20 +75,20 @@ hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=21 luck=0 uluck=0 mo
 cmd key ^W
 ask For what do you wish?
 cmd line blessed Grayswandir
-rng rnd(2)=2 @next_ident mkobj.c:521
-rng rn2(11)=9 @mksobj_init mkobj.c:878
-rng rn2(10)=4 @mksobj_init mkobj.c:881
-rng rn2(10)=2 @blessorcurse mkobj.c:1846
-rng rn2(1)=0 @readobjnam objnam.c:5374
+rng rnd(2)=2 @next_ident mkobj.c:528
+rng rn2(11)=9 @mksobj_init mkobj.c:885
+rng rn2(10)=4 @mksobj_init mkobj.c:888
+rng rn2(10)=2 @blessorcurse mkobj.c:1879
+rng rn2(1)=0 @readobjnam objnam.c:5438
 msg a - a silver saber named Grayswandir.
-rng rn2(100)=34 @makewish zap.c:6422
+rng rn2(100)=34 @makewish zap.c:6470
 hero ident=59 pack=[{"o_id":57,"otyp":51,"quan":1,"spe":0,"corpsenm":-1,"owt":40,"oartifact":14,"blessed":1,"dknown":1,"invlet":97,"oname":"Grayswandir"}]
 cmd key w
 ask What do you want to wield? [- a or ?*]
 cmd yn a
 msg a - a silver saber named Grayswandir (weapon in right hand).
-rng rn2(70)=62 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(67)=47 @moveloop_core allmain.c:360
+rng rn2(70)=62 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(67)=47 @moveloop_core allmain.c:376
 hero moves=2 props=[[2,0,0,352321536],[24,256,0,0]] track={"cnt":1,"pnt":1,"sq":[[10,5]]} pack=[{"o_id":57,"otyp":51,"quan":1,"spe":0,"corpsenm":-1,"owt":40,"oartifact":14,"blessed":1,"dknown":1,"owornmask":256,"invlet":97,"oname":"Grayswandir"}]
 cmd key ^X
 menu Wizard the Valkyrie's attributes:

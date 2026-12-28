@@ -82,13 +82,17 @@ menu Drop items
 menu Rest one turn
 menu Search around you
 menu Look at what is here
+menu Pray here
+menu Engrave here
+menu View attributes
+menu Access memories
 ask What do you want to do?
 cmd pickrow Eat
 sq 10 5 pile=[{"o_id":35,"otyp":277,"quan":1,"spe":0,"corpsenm":-1,"owt":2,"known":1,"dknown":1,"age":1}]
 msg Delicious!  Must be a Macintosh!
-rng rn2(100)=40 @obj_resists zap.c:1470
-rng rn2(70)=28 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(82)=0 @moveloop_core allmain.c:360
-rng rnd(3)=3 @moveloop_core allmain.c:361
+rng rn2(100)=40 @obj_resists zap.c:1492
+rng rn2(70)=28 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=0 @moveloop_core allmain.c:376
+rng rnd(3)=3 @moveloop_core allmain.c:377
 sq 10 5 pile=[]
 hero moves=2 uhunger=950 track={"cnt":1,"pnt":1,"sq":[[10,5]]}

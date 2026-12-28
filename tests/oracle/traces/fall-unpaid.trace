@@ -24,6 +24,7 @@
 # debug_flags: mongen=on hunger=off
 # seed: 693891936
 # now: 1797163200
+# script-hash: 83fe246ee2f56085
 # end-St: 18/02
 # end-Dx: 15
 # end-Co: 13
@@ -98,7 +99,7 @@ level floor 181 180 179 178 177 176 174 173 172 171 157 156 154 152 150 148 146 
 level regions n=0 list=[]
 level timers n=0 list=[]
 sq 19 3 typ=25 flags=0 lit=1 pile=[{"o_id":171,"otyp":131,"quan":1,"spe":0,"corpsenm":-1,"owt":200,"blessed":1,"dknown":1,"age":1}]
-sq 20 3 typ=25 flags=0 lit=1 pile=[{"o_id":173,"otyp":424,"quan":1,"spe":5,"corpsenm":-1,"owt":7,"age":1},{"o_id":117,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"age":1}]
+sq 20 3 typ=25 flags=0 lit=1 pile=[{"o_id":173,"otyp":425,"quan":1,"spe":5,"corpsenm":-1,"owt":7,"age":1},{"o_id":117,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"age":1}]
 sq 21 3 typ=25 flags=0 lit=1 trap={"ttyp":13,"seen":1,"once":0,"madeby_u":0,"dnum":0,"dlevel":2,"launch":[-1,-1]} pile=[{"o_id":176,"otyp":266,"quan":2,"spe":0,"corpsenm":-1,"owt":2,"age":1}]
 sq 22 3 typ=25 flags=0 lit=1 pile=[{"o_id":178,"otyp":325,"quan":1,"spe":0,"corpsenm":-1,"owt":5,"known":1,"age":1}]
 sq 23 3 typ=25 flags=0 lit=1 pile=[{"o_id":180,"otyp":231,"quan":1,"spe":5,"corpsenm":-1,"owt":150,"age":1}]
@@ -128,21 +129,22 @@ mon 159 mnum=271 species=271 cham=-1 x=21 y=5 mux=0 muy=0 mhp=48 mhpmax=48 m_lev
 hero x=20 y=3 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=20 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=183 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=0 ux0=31 uy0=9 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=2 uenmax=2 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 multi=0 mon_moving=0 int=9 wis=8 dex=15 con=13 cha=8 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[3] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[2,0,0,352321536]] track={"cnt":0,"pnt":0,"sq":[]} pack=[]
 vitals 239 born=1 died=0 flags=16
 vitals 271 born=2 died=0 flags=0
+achieved list=[17]
 cmd key l
 ask Really step into that hole?
 cmd yn y
 msg There is a hole here.
 msg You see here 2 eggs (for sale, 24 zorkmids).
-rng rn2(5)=2 @dotrap trap.c:3041
+rng rn2(5)=2 @dotrap trap.c:3058
 msg There's a gaping hole under you!
-rng rn2(3)=0 @impact_drop dokick.c:1569
+rng rn2(3)=0 @impact_drop dokick.c:1575
 msg All the adjacent objects fall through the hole.
 msg You owe Ouiatchouane 24 zorkmids for goods lost.
 msg You escaped the shop without paying!
 msg You stole 24 zorkmids worth of merchandise.
 msg An alarm sounds!
 msg The Keystone Kops are after you!
-rng rnd(5)=5 @makekops shk.c:5129
+rng rnd(5)=5 @makekops shk.c:5166
 rng rn2(8)=5 @collect_coords teleport.c:700
 rng rn2(7)=3 @collect_coords teleport.c:700
 rng rn2(6)=0 @collect_coords teleport.c:700
@@ -188,15 +190,15 @@ rng rn2(5)=0 @collect_coords teleport.c:700
 rng rn2(4)=2 @collect_coords teleport.c:700
 rng rn2(3)=0 @collect_coords teleport.c:700
 rng rn2(2)=0 @collect_coords teleport.c:700
-rng rnd(2)=1 @next_ident mkobj.c:521
+rng rnd(2)=1 @next_ident mkobj.c:528
 rng d(1,8)=1 @newmonhp makemon.c:1042
 rng rn2(4)=1 @m_initweap makemon.c:405
 rng rn2(3)=0 @m_initweap makemon.c:407
 rng rn2(2)=0 @m_initweap makemon.c:408
-rng rnd(2)=2 @next_ident mkobj.c:521
-rng rn2(11)=6 @mksobj_init mkobj.c:878
-rng rn2(10)=3 @mksobj_init mkobj.c:881
-rng rn2(10)=5 @blessorcurse mkobj.c:1846
+rng rnd(2)=2 @next_ident mkobj.c:528
+rng rn2(11)=6 @mksobj_init mkobj.c:885
+rng rn2(10)=3 @mksobj_init mkobj.c:888
+rng rn2(10)=5 @blessorcurse mkobj.c:1879
 rng rn2(75)=68 @m_initweap makemon.c:570
 rng rn2(50)=21 @m_initinv makemon.c:826
 rng rn2(100)=13 @m_initinv makemon.c:828
@@ -246,7 +248,7 @@ rng rn2(5)=2 @collect_coords teleport.c:700
 rng rn2(4)=1 @collect_coords teleport.c:700
 rng rn2(3)=0 @collect_coords teleport.c:700
 rng rn2(2)=1 @collect_coords teleport.c:700
-rng rnd(2)=2 @next_ident mkobj.c:521
+rng rnd(2)=2 @next_ident mkobj.c:528
 rng d(1,8)=1 @newmonhp makemon.c:1042
 rng rn2(4)=2 @m_initweap makemon.c:405
 rng rn2(3)=2 @m_initweap makemon.c:407
@@ -299,7 +301,7 @@ rng rn2(5)=4 @collect_coords teleport.c:700
 rng rn2(4)=3 @collect_coords teleport.c:700
 rng rn2(3)=2 @collect_coords teleport.c:700
 rng rn2(2)=1 @collect_coords teleport.c:700
-rng rnd(2)=2 @next_ident mkobj.c:521
+rng rnd(2)=2 @next_ident mkobj.c:528
 rng d(1,8)=1 @newmonhp makemon.c:1042
 rng rn2(4)=2 @m_initweap makemon.c:405
 rng rn2(3)=1 @m_initweap makemon.c:407
@@ -352,15 +354,15 @@ rng rn2(5)=0 @collect_coords teleport.c:700
 rng rn2(4)=0 @collect_coords teleport.c:700
 rng rn2(3)=2 @collect_coords teleport.c:700
 rng rn2(2)=1 @collect_coords teleport.c:700
-rng rnd(2)=1 @next_ident mkobj.c:521
+rng rnd(2)=1 @next_ident mkobj.c:528
 rng d(1,8)=3 @newmonhp makemon.c:1042
 rng rn2(4)=2 @m_initweap makemon.c:405
 rng rn2(3)=0 @m_initweap makemon.c:407
 rng rn2(2)=0 @m_initweap makemon.c:408
-rng rnd(2)=1 @next_ident mkobj.c:521
-rng rn2(11)=6 @mksobj_init mkobj.c:878
-rng rn2(10)=7 @mksobj_init mkobj.c:881
-rng rn2(10)=8 @blessorcurse mkobj.c:1846
+rng rnd(2)=1 @next_ident mkobj.c:528
+rng rn2(11)=6 @mksobj_init mkobj.c:885
+rng rn2(10)=7 @mksobj_init mkobj.c:888
+rng rn2(10)=8 @blessorcurse mkobj.c:1879
 rng rn2(75)=74 @m_initweap makemon.c:570
 rng rn2(50)=30 @m_initinv makemon.c:826
 rng rn2(100)=60 @m_initinv makemon.c:828
@@ -410,7 +412,7 @@ rng rn2(5)=4 @collect_coords teleport.c:700
 rng rn2(4)=2 @collect_coords teleport.c:700
 rng rn2(3)=2 @collect_coords teleport.c:700
 rng rn2(2)=0 @collect_coords teleport.c:700
-rng rnd(2)=1 @next_ident mkobj.c:521
+rng rnd(2)=1 @next_ident mkobj.c:528
 rng d(1,8)=4 @newmonhp makemon.c:1042
 rng rn2(4)=2 @m_initweap makemon.c:405
 rng rn2(3)=1 @m_initweap makemon.c:407
@@ -463,7 +465,7 @@ rng rn2(5)=0 @collect_coords teleport.c:700
 rng rn2(4)=1 @collect_coords teleport.c:700
 rng rn2(3)=0 @collect_coords teleport.c:700
 rng rn2(2)=0 @collect_coords teleport.c:700
-rng rnd(2)=2 @next_ident mkobj.c:521
+rng rnd(2)=2 @next_ident mkobj.c:528
 rng d(1,8)=3 @newmonhp makemon.c:1042
 rng rn2(4)=1 @m_initweap makemon.c:405
 rng rn2(3)=1 @m_initweap makemon.c:407
@@ -516,7 +518,7 @@ rng rn2(5)=2 @collect_coords teleport.c:700
 rng rn2(4)=1 @collect_coords teleport.c:700
 rng rn2(3)=1 @collect_coords teleport.c:700
 rng rn2(2)=1 @collect_coords teleport.c:700
-rng rnd(2)=2 @next_ident mkobj.c:521
+rng rnd(2)=2 @next_ident mkobj.c:528
 rng d(1,8)=3 @newmonhp makemon.c:1042
 rng rn2(4)=1 @m_initweap makemon.c:405
 rng rn2(3)=1 @m_initweap makemon.c:407
@@ -569,15 +571,15 @@ rng rn2(5)=1 @collect_coords teleport.c:700
 rng rn2(4)=2 @collect_coords teleport.c:700
 rng rn2(3)=2 @collect_coords teleport.c:700
 rng rn2(2)=1 @collect_coords teleport.c:700
-rng rnd(2)=2 @next_ident mkobj.c:521
+rng rnd(2)=2 @next_ident mkobj.c:528
 rng d(1,8)=5 @newmonhp makemon.c:1042
 rng rn2(4)=2 @m_initweap makemon.c:405
 rng rn2(3)=0 @m_initweap makemon.c:407
 rng rn2(2)=1 @m_initweap makemon.c:408
-rng rnd(2)=1 @next_ident mkobj.c:521
-rng rn2(11)=5 @mksobj_init mkobj.c:878
-rng rn2(10)=2 @mksobj_init mkobj.c:881
-rng rn2(10)=6 @blessorcurse mkobj.c:1846
+rng rnd(2)=1 @next_ident mkobj.c:528
+rng rn2(11)=5 @mksobj_init mkobj.c:885
+rng rn2(10)=2 @mksobj_init mkobj.c:888
+rng rn2(10)=6 @blessorcurse mkobj.c:1879
 rng rn2(75)=38 @m_initweap makemon.c:570
 rng rn2(50)=4 @m_initinv makemon.c:826
 rng rn2(100)=62 @m_initinv makemon.c:828
@@ -627,7 +629,7 @@ rng rn2(5)=4 @collect_coords teleport.c:700
 rng rn2(4)=0 @collect_coords teleport.c:700
 rng rn2(3)=1 @collect_coords teleport.c:700
 rng rn2(2)=0 @collect_coords teleport.c:700
-rng rnd(2)=2 @next_ident mkobj.c:521
+rng rnd(2)=2 @next_ident mkobj.c:528
 rng d(1,8)=1 @newmonhp makemon.c:1042
 rng rn2(4)=1 @m_initweap makemon.c:405
 rng rn2(3)=2 @m_initweap makemon.c:407
@@ -680,29 +682,29 @@ rng rn2(5)=0 @collect_coords teleport.c:700
 rng rn2(4)=0 @collect_coords teleport.c:700
 rng rn2(3)=0 @collect_coords teleport.c:700
 rng rn2(2)=1 @collect_coords teleport.c:700
-rng rnd(2)=1 @next_ident mkobj.c:521
+rng rnd(2)=1 @next_ident mkobj.c:528
 rng d(2,8)=12 @newmonhp makemon.c:1042
 rng rn2(4)=3 @m_initweap makemon.c:405
 rng rn2(3)=0 @m_initweap makemon.c:407
 rng rn2(2)=0 @m_initweap makemon.c:408
-rng rnd(2)=1 @next_ident mkobj.c:521
-rng rn2(11)=5 @mksobj_init mkobj.c:878
-rng rn2(10)=2 @mksobj_init mkobj.c:881
-rng rn2(10)=0 @blessorcurse mkobj.c:1846
-rng rn2(2)=1 @blessorcurse mkobj.c:1847
+rng rnd(2)=1 @next_ident mkobj.c:528
+rng rn2(11)=5 @mksobj_init mkobj.c:885
+rng rn2(10)=2 @mksobj_init mkobj.c:888
+rng rn2(10)=0 @blessorcurse mkobj.c:1879
+rng rn2(2)=1 @blessorcurse mkobj.c:1880
 rng rn2(75)=61 @m_initweap makemon.c:570
 rng rn2(50)=9 @m_initinv makemon.c:826
 rng rn2(100)=89 @m_initinv makemon.c:828
 rng rn2(100)=84 @makemon makemon.c:1447
 rng rn2(79)=1 @place_lregion mkmaze.c:396
 rng rn2(21)=8 @place_lregion mkmaze.c:397
-rng rn2(100)=95 @obj_resists zap.c:1470
+rng rn2(100)=95 @obj_resists zap.c:1492
 msg Splat!
-rng rn2(100)=85 @obj_resists zap.c:1470
-rng d(1,6)=1 @goto_level do.c:1990
-rng rn2(70)=42 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=43 @regen_hp allmain.c:662
-rng rn2(85)=13 @moveloop_core allmain.c:360
+rng rn2(100)=85 @obj_resists zap.c:1492
+rng d(1,6)=1 @goto_level do.c:2009
+rng rn2(70)=42 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=43 @regen_hp allmain.c:684
+rng rn2(85)=13 @moveloop_core allmain.c:376
 level begin dnum=0 dlevel=2 depth=2 ledger=2 cols=80 rows=21 nroom=0 flags={"noteleport":0,"hardfloor":0,"nommap":0,"shortsighted":0,"has_temple":0,"has_shop":0,"has_vault":0,"has_zoo":0,"has_court":0,"has_morgue":0,"has_beehive":0,"has_barracks":0,"has_swamp":0,"has_town":0,"sokoban_rules":0,"is_maze_lev":0,"is_cavernous_lev":0,"arboreal":0,"rndmongen":1,"deathdrops":1,"graveyard":0,"noautosearch":0,"fumaroles":0,"stormy":0,"temperature":0,"nfountains":0,"nsinks":0,"debug_mongen":0} special={"rogue":0,"water":0,"air":0,"fire":0,"earth":0,"astral":0,"stronghold":0,"knox":0,"medusa":0,"oracle":0,"valley":0,"sanctum":0,"wiz1":0,"bigroom":0,"juiblex":0,"mineend":0,"sokoban":0,"endgame":0,"hell":0,"quest":0,"mines":0,"wtower":0,"vtower":0,"invocation":0}
 level looks 97:99 98:97 99:98 146:147 147:146 148:149 149:148 159:160 160:161 161:159 166:170 167:168 168:169 169:172 170:166 172:167 173:190 174:200 175:178 176:186 177:185 178:175 179:192 180:181 181:177 182:184 183:196 184:180 185:191 186:199 187:182 189:187 190:189 191:193 192:174 193:197 194:173 195:176 196:179 197:183 198:195 199:198 200:194 201:204 202:209 203:208 204:202 205:206 206:201 207:203 208:205 209:207 297:316 298:318 299:313 300:307 301:304 302:311 303:312 304:306 305:301 306:298 307:314 308:310 309:308 310:320 311:302 312:297 313:319 314:305 315:321 316:315 317:300 318:309 319:303 320:317 321:299 323:350 324:353 325:342 326:348 327:351 328:330 329:357 330:324 331:323 332:339 333:358 334:337 335:336 336:328 337:346 338:340 339:332 340:347 341:355 342:349 343:334 344:329 345:360 346:326 347:327 348:335 349:338 350:344 351:356 352:362 353:352 354:333 355:361 356:345 357:331 358:325 359:343 360:341 361:354 362:363 363:359 366:391 367:382 368:375 369:390 370:393 371:386 372:394 374:368 375:405 376:402 377:371 378:366 379:376 380:404 381:397 382:388 383:374 384:370 385:369 386:395 387:385 388:387 389:406 390:389 391:398 392:381 393:400 394:384 395:399 396:383 397:401 398:367 399:403 400:396 401:372 402:380 403:392 404:379 405:378 406:377 410:411 411:426 412:417 413:428 414:410 415:416 416:433 417:432 418:436 419:423 420:431 421:412 422:421 423:435 424:429 425:424 426:414 427:434 428:419 429:420 430:425 431:437 432:430 433:415 434:427 435:422 436:418 437:413 448:443 457:445
 level row 0 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000m1G{54}1W10{21}00 roomno=00{80}
@@ -739,15 +741,15 @@ vitals 271 born=2 died=0 flags=0
 cmd key ,
 msg There is nothing here to pick up.
 cmd key l
-rng rn2(70)=40 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=13 @regen_hp allmain.c:662
-rng rn2(85)=54 @moveloop_core allmain.c:360
+rng rn2(70)=40 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=13 @regen_hp allmain.c:684
+rng rn2(85)=54 @moveloop_core allmain.c:376
 hero x=3 hp=900 moves=3 track={"cnt":2,"pnt":2,"sq":[[2,8],[3,8]]}
 cmd key s
-rng rn2(70)=45 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(85)=79 @moveloop_core allmain.c:360
+rng rn2(70)=45 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(85)=79 @moveloop_core allmain.c:376
 hero moves=4 track={"cnt":3,"pnt":3,"sq":[[2,8],[3,8],[3,8]]}
 cmd key s
-rng rn2(70)=57 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(85)=51 @moveloop_core allmain.c:360
+rng rn2(70)=57 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(85)=51 @moveloop_core allmain.c:376
 hero moves=5 track={"cnt":4,"pnt":4,"sq":[[2,8],[3,8],[3,8],[3,8]]}

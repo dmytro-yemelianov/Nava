@@ -24,6 +24,7 @@
 # debug_flags: mongen=on hunger=off
 # seed: 4013692054
 # now: 1797163200
+# script-hash: 0594b78d6fcafcd5
 # end-St: 10
 # end-Dx: 13
 # end-Co: 14
@@ -71,15 +72,15 @@ level floor
 level regions n=0 list=[]
 level timers n=0 list=[]
 sq 10 5 typ=25 flags=0 lit=1 trap={"ttyp":8,"seen":0,"once":0,"madeby_u":0,"dnum":-1,"dlevel":-1,"launch":[-1,-1]}
-hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=30 str=10 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=67 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=343 umonster=343 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=343 race=260 gold=0 ux0=10 uy0=5 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=500 uenmax=500 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=12 ublessed=0 multi=0 mon_moving=0 int=25 wis=10 dex=13 con=14 cha=10 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[] track={"cnt":0,"pnt":0,"sq":[]} spells=[[404,1,20000]] skills=[[1,1,4,0],[2,1,3,0],[3,1,3,0],[5,1,2,0],[10,1,3,0],[11,1,2,0],[15,2,4,20],[16,1,3,0],[17,1,2,0],[18,1,2,0],[21,1,3,0],[23,1,4,0],[24,1,2,0],[28,2,4,20],[29,1,3,0],[30,1,4,0],[31,2,3,20],[32,1,3,0],[33,1,4,0],[34,1,4,0],[35,1,2,0],[37,1,2,0]] weaponslots=0 skillsadvanced=0 mh=0 mhmax=0 mtimedone=0 ulevelmax=1 macurr=[0,0,0,0,0,0] mamax=[0,0,0,0,0,0] amax=[10,25,10,13,14,10] uhpinc=[12,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0] ueninc=[7,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0] uspellprot=0 usptime=0 uspmtime=0 ugifts=0 pack=[]
+hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=30 str=10 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=67 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=343 umonster=343 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=343 race=260 gold=0 ux0=10 uy0=5 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=500 uenmax=500 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=12 ublessed=0 multi=0 mon_moving=0 int=25 wis=10 dex=13 con=14 cha=10 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[] track={"cnt":0,"pnt":0,"sq":[]} spells=[[404,1,20000]] skills=[[1,1,4,0],[2,1,3,0],[3,1,3,0],[5,1,2,0],[10,1,3,0],[11,1,2,0],[15,2,4,20],[16,1,3,0],[17,1,2,0],[18,1,2,0],[21,1,3,0],[23,1,4,0],[24,1,2,0],[28,2,4,20],[29,1,3,0],[30,1,4,0],[31,2,3,20],[32,1,3,0],[33,1,4,0],[34,1,4,0],[35,1,2,0],[37,1,2,0]] weaponslots=0 skillsadvanced=0 mh=0 mhmax=0 mtimedone=0 ulevelmax=1 macurr=[0,0,0,0,0,0] mamax=[0,0,0,0,0,0] amax=[10,25,10,13,14,10] uhpinc=[12,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0] ueninc=[7,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0] uspellprot=0 usptime=0 uspmtime=0 ugifts=0 lastinvnr=51 umconf=0 pack=[]
 cmd key Z
 menu     Name                 Level Category     Fail Retention  turns
 menu jumping                1   escape         0%      100%  20000
 ask Choose which spell to cast
 cmd pick a
-rng rnd(100)=30 @spelleffects_check spell.c:1372
+rng rnd(100)=30 @spelleffects_check spell.c:1386
 rng rn2(19)=11 @exercise attrib.c:509
-rng rnd(2)=1 @next_ident mkobj.c:521
+rng rnd(2)=1 @next_ident mkobj.c:528
 msg Where do you want to jump?
 menu Tip: Farlooking or selecting a map location
 menu
@@ -94,55 +95,55 @@ msg Move cursor to the desired position:
 cmd key .
 msg You jump up and come back down.
 msg A cloud of gas puts you to sleep!
-rng rnd(25)=21 @trapeffect_slp_gas_trap trap.c:1578
-rng rn2(70)=52 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=25 @moveloop_core allmain.c:360
-rng rn2(70)=32 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=27 @moveloop_core allmain.c:360
-rng rn2(70)=22 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(3)=0 @regen_pw allmain.c:615
-rng rn2(79)=8 @moveloop_core allmain.c:360
-rng rn2(70)=53 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=59 @moveloop_core allmain.c:360
-rng rn2(70)=31 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=46 @moveloop_core allmain.c:360
-rng rn2(70)=15 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=42 @moveloop_core allmain.c:360
-rng rn2(70)=20 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(3)=0 @regen_pw allmain.c:615
-rng rn2(79)=68 @moveloop_core allmain.c:360
-rng rn2(70)=30 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=47 @moveloop_core allmain.c:360
-rng rn2(70)=5 @maybe_generate_rnd_mon allmain.c:166
+rng rnd(25)=21 @trapeffect_slp_gas_trap trap.c:1580
+rng rn2(70)=52 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=25 @moveloop_core allmain.c:376
+rng rn2(70)=32 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=27 @moveloop_core allmain.c:376
+rng rn2(70)=22 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(3)=0 @regen_pw allmain.c:637
+rng rn2(79)=8 @moveloop_core allmain.c:376
+rng rn2(70)=53 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=59 @moveloop_core allmain.c:376
+rng rn2(70)=31 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=46 @moveloop_core allmain.c:376
+rng rn2(70)=15 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=42 @moveloop_core allmain.c:376
+rng rn2(70)=20 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(3)=0 @regen_pw allmain.c:637
+rng rn2(79)=68 @moveloop_core allmain.c:376
+rng rn2(70)=30 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=47 @moveloop_core allmain.c:376
+rng rn2(70)=5 @maybe_generate_rnd_mon allmain.c:175
 rng rn2(19)=12 @exercise attrib.c:509
-rng rn2(79)=49 @moveloop_core allmain.c:360
-rng rn2(70)=52 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=43 @moveloop_core allmain.c:360
-rng rn2(70)=59 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(3)=2 @regen_pw allmain.c:615
-rng rn2(79)=32 @moveloop_core allmain.c:360
-rng rn2(70)=3 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=63 @moveloop_core allmain.c:360
-rng rn2(70)=53 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=23 @moveloop_core allmain.c:360
-rng rn2(70)=9 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=32 @moveloop_core allmain.c:360
-rng rn2(70)=40 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=51 @moveloop_core allmain.c:360
-rng rn2(31)=18 @moveloop_core allmain.c:415
-rng rn2(70)=3 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=37 @moveloop_core allmain.c:360
-rng rn2(70)=38 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=42 @moveloop_core allmain.c:360
-rng rn2(70)=68 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=30 @moveloop_core allmain.c:360
-rng rn2(70)=36 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(79)=49 @moveloop_core allmain.c:376
+rng rn2(70)=52 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=43 @moveloop_core allmain.c:376
+rng rn2(70)=59 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(3)=2 @regen_pw allmain.c:637
+rng rn2(79)=32 @moveloop_core allmain.c:376
+rng rn2(70)=3 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=63 @moveloop_core allmain.c:376
+rng rn2(70)=53 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=23 @moveloop_core allmain.c:376
+rng rn2(70)=9 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=32 @moveloop_core allmain.c:376
+rng rn2(70)=40 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=51 @moveloop_core allmain.c:376
+rng rn2(31)=18 @moveloop_core allmain.c:431
+rng rn2(70)=3 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=37 @moveloop_core allmain.c:376
+rng rn2(70)=38 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=42 @moveloop_core allmain.c:376
+rng rn2(70)=68 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=30 @moveloop_core allmain.c:376
+rng rn2(70)=36 @maybe_generate_rnd_mon allmain.c:175
 rng rn2(19)=0 @exercise attrib.c:509
-rng rn2(79)=44 @moveloop_core allmain.c:360
-rng rn2(70)=4 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=45 @moveloop_core allmain.c:360
-rng rn2(70)=26 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=20 @moveloop_core allmain.c:360
+rng rn2(79)=44 @moveloop_core allmain.c:376
+rng rn2(70)=4 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=45 @moveloop_core allmain.c:376
+rng rn2(70)=26 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=20 @moveloop_core allmain.c:376
 msg You wake up.
 sq 10 5 trap={"ttyp":8,"seen":1,"once":0,"madeby_u":0,"dnum":-1,"dlevel":-1,"launch":[-1,-1]}
 hero moves=22 ident=68 track={"cnt":21,"pnt":21,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]} spells=[[404,1,19979]] skills=[[1,1,4,0],[2,1,3,0],[3,1,3,0],[5,1,2,0],[10,1,3,0],[11,1,2,0],[15,2,4,20],[16,1,3,0],[17,1,2,0],[18,1,2,0],[21,1,3,0],[23,1,4,0],[24,1,2,0],[28,2,4,20],[29,1,3,0],[30,1,4,0],[31,2,3,20],[32,1,3,0],[33,1,4,1],[34,1,4,0],[35,1,2,0],[37,1,2,0]]
@@ -151,20 +152,20 @@ menu     Name                 Level Category     Fail Retention  turns
 menu jumping                1   escape         0%  76%-100%  19979
 ask Choose which spell to cast
 cmd pick a
-rng rnd(100)=28 @spelleffects_check spell.c:1372
+rng rnd(100)=28 @spelleffects_check spell.c:1386
 rng rn2(19)=5 @exercise attrib.c:509
-rng rnd(2)=1 @next_ident mkobj.c:521
+rng rnd(2)=1 @next_ident mkobj.c:528
 msg Where do you want to jump?
 msg (For instructions type a '?')
 cmd key l
 msg floor of a room
 cmd key .
-rng rnd(25)=11 @jump apply.c:2161
-rng rn2(70)=31 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=24 @moveloop_core allmain.c:360
+rng rnd(25)=11 @jump apply.c:2178
+rng rn2(70)=31 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=24 @moveloop_core allmain.c:376
 hero x=11 moves=23 ident=69 uhunger=889 ux0=11 uen=495 track={"cnt":22,"pnt":22,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[11,5]]} spells=[[404,1,19978]] skills=[[1,1,4,0],[2,1,3,0],[3,1,3,0],[5,1,2,0],[10,1,3,0],[11,1,2,0],[15,2,4,20],[16,1,3,0],[17,1,2,0],[18,1,2,0],[21,1,3,0],[23,1,4,0],[24,1,2,0],[28,2,4,20],[29,1,3,0],[30,1,4,0],[31,2,3,20],[32,1,3,0],[33,1,4,2],[34,1,4,0],[35,1,2,0],[37,1,2,0]]
 cmd key s
-rng rn2(70)=48 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(3)=2 @regen_pw allmain.c:615
-rng rn2(79)=33 @moveloop_core allmain.c:360
+rng rn2(70)=48 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(3)=2 @regen_pw allmain.c:637
+rng rn2(79)=33 @moveloop_core allmain.c:376
 hero moves=24 uen=498 track={"cnt":23,"pnt":23,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[11,5],[11,5]]} spells=[[404,1,19977]]

@@ -24,13 +24,14 @@
 # debug_flags: mongen=on hunger=off
 # seed: 3195536759
 # now: 1797163200
+# script-hash: db9baf002408a98c
 # end-St: 17
 # end-Dx: 10
 # end-Co: 18
 # end-In: 10
 # end-Wi: 9
 # end-Ch: 11
-# end-hp: 1938
+# end-hp: 1947
 # end-hpmax: 2000
 # end-pw: 2
 # end-pwmax: 2
@@ -64,1134 +65,1141 @@ level row 17 typ=20{80} flags=0O{80} bits=00{80} seenv=00{80} roomno=00{80}
 level row 18 typ=20{80} flags=0O{80} bits=00{80} seenv=00{80} roomno=00{80}
 level row 19 typ=20{80} flags=0O{80} bits=00{80} seenv=00{80} roomno=00{80}
 level row 20 typ=20{80} flags=0O{80} bits=00{80} seenv=00{80} roomno=00{80}
+level doors n=0
+level dest updest=[8,5,8,5,-1,-1,-1,-1] dndest=[8,5,8,5,-1,-1,-1,-1]
 level stair 9,3 up=1 ladder=0 to=7,5 traversed=0
 level floor
-mon 123 mnum=6 species=6 cham=-1 x=9 y=5 mux=0 muy=0 mhp=700 mhpmax=700 m_lev=1 movement=0 mtame=0 mpeaceful=0 malign=3 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] meverseen=1
-hero x=8 y=5 dnum=0 dlevel=1 hp=2000 hpmax=2000 ulevel=1 str=17 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=125 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=6 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=0 ux0=59 uy0=5 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=2 uenmax=2 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 multi=0 mon_moving=0 int=10 wis=9 dex=10 con=18 cha=11 multi_reason="" props=[[2,0,0,352321536]] track={"cnt":0,"pnt":0,"sq":[]} pack=[{"o_id":115,"otyp":27,"quan":1,"spe":1,"corpsenm":-1,"owt":30,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":256,"invlet":97},{"o_id":117,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":1024,"invlet":98},{"o_id":119,"otyp":150,"quan":1,"spe":3,"corpsenm":-1,"owt":30,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":8,"invlet":99},{"o_id":121,"otyp":293,"quan":2,"spe":0,"corpsenm":-1,"owt":40,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":100}]
+level regions n=0 list=[]
+level timers n=0 list=[]
+mon 84 mnum=6 species=6 cham=-1 x=9 y=5 mux=0 muy=0 mhp=700 mhpmax=700 m_lev=1 movement=0 mtame=0 mpeaceful=0 malign=3 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] meverseen=1
+hero x=8 y=5 dnum=0 dlevel=1 hp=2000 hpmax=2000 ulevel=1 str=17 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=86 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=6 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=0 ux0=66 uy0=9 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=2 uenmax=2 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 multi=0 mon_moving=0 int=10 wis=9 dex=10 con=18 cha=11 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[2,0,0,352321536]] track={"cnt":0,"pnt":0,"sq":[]} pack=[{"o_id":76,"otyp":27,"quan":1,"spe":1,"corpsenm":-1,"owt":30,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":256,"invlet":97},{"o_id":78,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":1024,"invlet":98},{"o_id":80,"otyp":150,"quan":1,"spe":3,"corpsenm":-1,"owt":30,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":8,"invlet":99},{"o_id":82,"otyp":293,"quan":2,"spe":0,"corpsenm":-1,"owt":40,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":100}]
 vitals 6 born=1 died=0 flags=0
 cmd key F
 cmd key l
-rng rn2(19)=7 @exercise attrib.c:509
-rng rnd(20)=12 @hitum uhitm.c:780
-rng rn2(19)=16 @exercise attrib.c:509
-rng rnd(6)=1 @dmgval weapon.c:265
-msg You hit the acid blob.
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=3 @mhitm_knockback uhitm.c:5269
-rng rn2(25)=24 @known_hitum uhitm.c:625
-mon 123 mhp=697
-hero ux0=8
-call passive 123 weapon=115 mhitb=1 maliveb=1 aatyp=254 wep_was_destroyed=0
-rng d(1,8)=7 @passive uhitm.c:5886
-rng rn2(2)=1 @passive uhitm.c:5907
-msg You are splashed by the acid blob's acid!
-rng rn2(30)=19 @passive uhitm.c:5920
-rng rn2(6)=2 @passive_obj uhitm.c:6165
-rng rn2(2)=0 @exercise attrib.c:509
-rng rn2(3)=1 @passive uhitm.c:6019
-hero hp=1993
-ret passive 1
-rng rn2(12)=5 @mcalcmove mon.c:1164
-rng rn2(70)=23 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=87 @regen_hp allmain.c:662
-rng rn2(70)=16 @moveloop_core allmain.c:360
-cmd key F
-cmd key l
-rng rn2(19)=18 @exercise attrib.c:509
-rng rnd(20)=18 @hitum uhitm.c:780
-msg You miss the acid blob.
-hero moves=2 track={"cnt":1,"pnt":1,"sq":[[8,5]]}
-call passive 123 weapon=115 mhitb=0 maliveb=1 aatyp=254 wep_was_destroyed=0
-rng d(1,8)=5 @passive uhitm.c:5886
-rng rn2(2)=0 @exercise attrib.c:509
-rng rn2(3)=2 @passive uhitm.c:6019
-ret passive 1
-rng rn2(12)=8 @mcalcmove mon.c:1164
-rng rn2(70)=42 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=27 @regen_hp allmain.c:662
-rng rn2(70)=50 @moveloop_core allmain.c:360
-cmd key F
-cmd key l
-rng rn2(19)=16 @exercise attrib.c:509
-rng rnd(20)=13 @hitum uhitm.c:780
-msg You miss the acid blob.
-hero moves=3 track={"cnt":2,"pnt":2,"sq":[[8,5],[8,5]]}
-call passive 123 weapon=115 mhitb=0 maliveb=1 aatyp=254 wep_was_destroyed=0
-rng d(1,8)=7 @passive uhitm.c:5886
-rng rn2(2)=0 @exercise attrib.c:509
-rng rn2(3)=1 @passive uhitm.c:6019
-ret passive 1
-rng rn2(12)=8 @mcalcmove mon.c:1164
-rng rn2(70)=69 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=31 @regen_hp allmain.c:662
-rng rn2(70)=15 @moveloop_core allmain.c:360
-cmd key F
-cmd key l
 rng rn2(19)=0 @exercise attrib.c:509
-rng rnd(20)=6 @hitum uhitm.c:780
+rng rnd(20)=3 @hitum uhitm.c:780
 rng rn2(19)=8 @exercise attrib.c:509
-rng rnd(6)=3 @dmgval weapon.c:265
+rng rnd(6)=4 @dmgval weapon.c:265
 msg You hit the acid blob!
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=5 @mhitm_knockback uhitm.c:5269
-rng rn2(25)=9 @known_hitum uhitm.c:625
-mon 123 mhp=692
-hero moves=4 track={"cnt":3,"pnt":3,"sq":[[8,5],[8,5],[8,5]]}
-call passive 123 weapon=115 mhitb=1 maliveb=1 aatyp=254 wep_was_destroyed=0
-rng d(1,8)=5 @passive uhitm.c:5886
-rng rn2(2)=1 @passive uhitm.c:5907
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=0 @mhitm_knockback uhitm.c:5286
+rng rn2(25)=3 @known_hitum uhitm.c:625
+mon 84 mhp=694
+hero ux0=8 uy0=5
+call passive 84 weapon=76 mhitb=1 maliveb=1 aatyp=254 wep_was_destroyed=0
+rng d(1,8)=4 @passive uhitm.c:5903
+rng rn2(2)=1 @passive uhitm.c:5924
 msg You are splashed by the acid blob's acid!
-rng rn2(30)=11 @passive uhitm.c:5920
-rng rn2(6)=3 @passive_obj uhitm.c:6165
-rng rn2(2)=1 @exercise attrib.c:509
-rng rn2(3)=1 @passive uhitm.c:6019
-hero hp=1988
-ret passive 1
-rng rn2(12)=6 @mcalcmove mon.c:1164
-rng rn2(70)=26 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=52 @regen_hp allmain.c:662
-rng rn2(70)=28 @moveloop_core allmain.c:360
-cmd key F
-cmd key l
-rng rn2(19)=18 @exercise attrib.c:509
-rng rnd(20)=20 @hitum uhitm.c:780
-msg You miss the acid blob.
-hero moves=5 track={"cnt":4,"pnt":4,"sq":[[8,5],[8,5],[8,5],[8,5]]}
-call passive 123 weapon=115 mhitb=0 maliveb=1 aatyp=254 wep_was_destroyed=0
-rng d(1,8)=4 @passive uhitm.c:5886
+rng rn2(30)=2 @passive uhitm.c:5937
+rng rn2(6)=4 @passive_obj uhitm.c:6182
 rng rn2(2)=0 @exercise attrib.c:509
-rng rn2(3)=0 @passive uhitm.c:6019
+rng rn2(3)=2 @passive uhitm.c:6036
+hero hp=1996
 ret passive 1
 rng rn2(12)=7 @mcalcmove mon.c:1164
-rng rn2(70)=61 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=3 @regen_hp allmain.c:662
-rng rn2(70)=16 @moveloop_core allmain.c:360
-cmd key F
-cmd key l
-rng rn2(19)=6 @exercise attrib.c:509
-rng rnd(20)=20 @hitum uhitm.c:780
-msg You miss the acid blob.
-hero hp=1989 moves=6 track={"cnt":5,"pnt":5,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5]]}
-call passive 123 weapon=115 mhitb=0 maliveb=1 aatyp=254 wep_was_destroyed=0
-rng d(1,8)=6 @passive uhitm.c:5886
-rng rn2(2)=1 @exercise attrib.c:509
-rng rn2(3)=1 @passive uhitm.c:6019
-ret passive 1
-rng rn2(12)=6 @mcalcmove mon.c:1164
-rng rn2(70)=63 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=16 @regen_hp allmain.c:662
-rng rn2(70)=28 @moveloop_core allmain.c:360
+rng rn2(70)=67 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=26 @regen_hp allmain.c:684
+rng rn2(70)=55 @moveloop_core allmain.c:376
 cmd key F
 cmd key l
 rng rn2(19)=15 @exercise attrib.c:509
-rng rnd(20)=7 @hitum uhitm.c:780
-rng rn2(19)=5 @exercise attrib.c:509
-rng rnd(6)=5 @dmgval weapon.c:265
-msg You hit the acid blob!
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=2 @mhitm_knockback uhitm.c:5269
-rng rn2(25)=23 @known_hitum uhitm.c:625
-mon 123 mhp=685
-hero hp=1990 moves=7 track={"cnt":6,"pnt":6,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
-call passive 123 weapon=115 mhitb=1 maliveb=1 aatyp=254 wep_was_destroyed=0
-rng d(1,8)=2 @passive uhitm.c:5886
-rng rn2(2)=1 @passive uhitm.c:5907
-msg You are splashed by the acid blob's acid!
-rng rn2(30)=4 @passive uhitm.c:5920
-rng rn2(6)=1 @passive_obj uhitm.c:6165
-rng rn2(2)=0 @exercise attrib.c:509
-rng rn2(3)=1 @passive uhitm.c:6019
-hero hp=1988
-ret passive 1
-rng rn2(12)=1 @mcalcmove mon.c:1164
-rng rn2(70)=33 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=99 @regen_hp allmain.c:662
-rng rn2(70)=27 @moveloop_core allmain.c:360
-cmd key F
-cmd key l
-rng rn2(19)=12 @exercise attrib.c:509
-rng rnd(20)=18 @hitum uhitm.c:780
+rng rnd(20)=17 @hitum uhitm.c:780
 msg You miss the acid blob.
-mon 123 movement=12
-hero moves=8 track={"cnt":7,"pnt":7,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
-call passive 123 weapon=115 mhitb=0 maliveb=1 aatyp=254 wep_was_destroyed=0
-rng d(1,8)=7 @passive uhitm.c:5886
-rng rn2(2)=0 @exercise attrib.c:509
-rng rn2(3)=1 @passive uhitm.c:6019
-ret passive 1
-rng rn2(5)=1 @distfleeck monmove.c:538
-rng rn2(4)=1 @dochug monmove.c:886
-rng rn2(12)=1 @mcalcmove mon.c:1164
-rng rn2(70)=9 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=12 @regen_hp allmain.c:662
-rng rn2(70)=40 @moveloop_core allmain.c:360
-cmd key F
-cmd key l
-rng rn2(19)=3 @exercise attrib.c:509
-rng rnd(20)=14 @hitum uhitm.c:780
-msg You miss the acid blob.
-mon 123 mux=8 muy=5
-hero hp=1989 moves=9 track={"cnt":8,"pnt":8,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
-call passive 123 weapon=115 mhitb=0 maliveb=1 aatyp=254 wep_was_destroyed=0
-rng d(1,8)=3 @passive uhitm.c:5886
+hero moves=2 track={"cnt":1,"pnt":1,"sq":[[8,5]]}
+call passive 84 weapon=76 mhitb=0 maliveb=1 aatyp=254 wep_was_destroyed=0
+rng d(1,8)=7 @passive uhitm.c:5903
 rng rn2(2)=1 @exercise attrib.c:509
-rng rn2(3)=0 @passive uhitm.c:6019
+rng rn2(3)=2 @passive uhitm.c:6036
 ret passive 1
-rng rn2(5)=3 @distfleeck monmove.c:538
-rng rn2(4)=1 @dochug monmove.c:886
-rng rn2(12)=0 @mcalcmove mon.c:1164
-rng rn2(70)=59 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=10 @regen_hp allmain.c:662
-rng rn2(19)=13 @exercise attrib.c:509
-rng rn2(70)=43 @moveloop_core allmain.c:360
-cmd key F
-cmd key l
-rng rn2(19)=10 @exercise attrib.c:509
-rng rnd(20)=10 @hitum uhitm.c:780
-rng rn2(19)=5 @exercise attrib.c:509
-rng rnd(6)=6 @dmgval weapon.c:265
-msg You hit the acid blob!
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=3 @mhitm_knockback uhitm.c:5269
-rng rn2(25)=8 @known_hitum uhitm.c:625
-mon 123 mhp=677
-hero hp=1990 moves=10 track={"cnt":9,"pnt":9,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
-call passive 123 weapon=115 mhitb=1 maliveb=1 aatyp=254 wep_was_destroyed=0
-rng d(1,8)=7 @passive uhitm.c:5886
-rng rn2(2)=1 @passive uhitm.c:5907
-msg You are splashed by the acid blob's acid!
-rng rn2(30)=7 @passive uhitm.c:5920
-rng rn2(6)=0 @passive_obj uhitm.c:6165
-hero hp=1983
-call erode_obj - obj=115 otyp=27 type=3 ef_flags=1 ostr=-
-msg Your spear corrodes!
-hero pack=[{"o_id":115,"otyp":27,"quan":1,"spe":1,"corpsenm":-1,"owt":30,"oeroded2":1,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":256,"invlet":97},{"o_id":117,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":1024,"invlet":98},{"o_id":119,"otyp":150,"quan":1,"spe":3,"corpsenm":-1,"owt":30,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":8,"invlet":99},{"o_id":121,"otyp":293,"quan":2,"spe":0,"corpsenm":-1,"owt":40,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":100}]
-ret erode_obj 2
-rng rn2(2)=0 @exercise attrib.c:509
-rng rn2(3)=1 @passive uhitm.c:6019
-ret passive 1
-rng rn2(5)=0 @distfleeck monmove.c:538
-rng rn2(4)=3 @dochug monmove.c:886
-rng rn2(12)=5 @mcalcmove mon.c:1164
-rng rn2(70)=10 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=45 @regen_hp allmain.c:662
-rng rn2(70)=61 @moveloop_core allmain.c:360
+rng rn2(12)=4 @mcalcmove mon.c:1164
+rng rn2(70)=7 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=0 @regen_hp allmain.c:684
+rng rn2(70)=59 @moveloop_core allmain.c:376
 cmd key F
 cmd key l
 rng rn2(19)=4 @exercise attrib.c:509
-rng rnd(20)=13 @hitum uhitm.c:780
+rng rnd(20)=19 @hitum uhitm.c:780
 msg You miss the acid blob.
-mon 123 movement=0
-hero moves=11 track={"cnt":10,"pnt":10,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
-call passive 123 weapon=115 mhitb=0 maliveb=1 aatyp=254 wep_was_destroyed=0
-rng d(1,8)=5 @passive uhitm.c:5886
+hero hp=1997 moves=3 track={"cnt":2,"pnt":2,"sq":[[8,5],[8,5]]}
+call passive 84 weapon=76 mhitb=0 maliveb=1 aatyp=254 wep_was_destroyed=0
+rng d(1,8)=7 @passive uhitm.c:5903
 rng rn2(2)=1 @exercise attrib.c:509
-rng rn2(3)=0 @passive uhitm.c:6019
+rng rn2(3)=2 @passive uhitm.c:6036
 ret passive 1
-rng rn2(12)=10 @mcalcmove mon.c:1164
-rng rn2(70)=16 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=23 @regen_hp allmain.c:662
-rng rn2(70)=67 @moveloop_core allmain.c:360
+rng rn2(12)=1 @mcalcmove mon.c:1164
+rng rn2(70)=1 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=15 @regen_hp allmain.c:684
+rng rn2(70)=46 @moveloop_core allmain.c:376
+cmd key F
+cmd key l
+rng rn2(19)=17 @exercise attrib.c:509
+rng rnd(20)=18 @hitum uhitm.c:780
+msg You miss the acid blob.
+mon 84 movement=12
+hero hp=1998 moves=4 track={"cnt":3,"pnt":3,"sq":[[8,5],[8,5],[8,5]]}
+call passive 84 weapon=76 mhitb=0 maliveb=1 aatyp=254 wep_was_destroyed=0
+rng d(1,8)=5 @passive uhitm.c:5903
+rng rn2(2)=1 @exercise attrib.c:509
+rng rn2(3)=2 @passive uhitm.c:6036
+ret passive 1
+rng rn2(5)=4 @distfleeck monmove.c:539
+rng rn2(4)=0 @dochug monmove.c:887
+rng rn2(5)=3 @distfleeck monmove.c:539
+rng rn2(12)=5 @mcalcmove mon.c:1164
+rng rn2(70)=45 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=21 @regen_hp allmain.c:684
+rng rn2(70)=16 @moveloop_core allmain.c:376
+cmd key F
+cmd key l
+rng rn2(19)=5 @exercise attrib.c:509
+rng rnd(20)=7 @hitum uhitm.c:780
+rng rn2(19)=9 @exercise attrib.c:509
+rng rnd(6)=5 @dmgval weapon.c:265
+msg You hit the acid blob!
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=5 @mhitm_knockback uhitm.c:5286
+rng rn2(25)=8 @known_hitum uhitm.c:625
+mon 84 mux=8 muy=5 mhp=687 movement=0
+hero moves=5 track={"cnt":4,"pnt":4,"sq":[[8,5],[8,5],[8,5],[8,5]]}
+call passive 84 weapon=76 mhitb=1 maliveb=1 aatyp=254 wep_was_destroyed=0
+rng d(1,8)=5 @passive uhitm.c:5903
+rng rn2(2)=0 @passive uhitm.c:5924
+rng rn2(6)=1 @passive_obj uhitm.c:6182
+rng rn2(2)=1 @exercise attrib.c:509
+rng rn2(3)=2 @passive uhitm.c:6036
+ret passive 1
+rng rn2(12)=4 @mcalcmove mon.c:1164
+rng rn2(70)=68 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=19 @regen_hp allmain.c:684
+rng rn2(70)=67 @moveloop_core allmain.c:376
+cmd key F
+cmd key l
+rng rn2(19)=3 @exercise attrib.c:509
+rng rnd(20)=5 @hitum uhitm.c:780
+rng rn2(19)=8 @exercise attrib.c:509
+rng rnd(6)=2 @dmgval weapon.c:265
+msg You hit the acid blob.
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=2 @mhitm_knockback uhitm.c:5286
+rng rn2(25)=9 @known_hitum uhitm.c:625
+mon 84 mhp=683
+hero moves=6 track={"cnt":5,"pnt":5,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5]]}
+call passive 84 weapon=76 mhitb=1 maliveb=1 aatyp=254 wep_was_destroyed=0
+rng d(1,8)=7 @passive uhitm.c:5903
+rng rn2(2)=0 @passive uhitm.c:5924
+rng rn2(6)=4 @passive_obj uhitm.c:6182
+rng rn2(2)=1 @exercise attrib.c:509
+rng rn2(3)=2 @passive uhitm.c:6036
+ret passive 1
+rng rn2(12)=5 @mcalcmove mon.c:1164
+rng rn2(70)=49 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=77 @regen_hp allmain.c:684
+rng rn2(70)=34 @moveloop_core allmain.c:376
+cmd key F
+cmd key l
+rng rn2(19)=16 @exercise attrib.c:509
+rng rnd(20)=17 @hitum uhitm.c:780
+msg You miss the acid blob.
+hero moves=7 track={"cnt":6,"pnt":6,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+call passive 84 weapon=76 mhitb=0 maliveb=1 aatyp=254 wep_was_destroyed=0
+rng d(1,8)=7 @passive uhitm.c:5903
+rng rn2(2)=1 @exercise attrib.c:509
+rng rn2(3)=2 @passive uhitm.c:6036
+ret passive 1
+rng rn2(12)=7 @mcalcmove mon.c:1164
+rng rn2(70)=27 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=63 @regen_hp allmain.c:684
+rng rn2(70)=37 @moveloop_core allmain.c:376
 cmd key F
 cmd key l
 rng rn2(19)=1 @exercise attrib.c:509
-rng rnd(20)=18 @hitum uhitm.c:780
+rng rnd(20)=1 @hitum uhitm.c:780
+rng rn2(19)=15 @exercise attrib.c:509
+rng rnd(6)=2 @dmgval weapon.c:265
+msg You hit the acid blob.
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=1 @mhitm_knockback uhitm.c:5286
+rng rn2(25)=9 @known_hitum uhitm.c:625
+mon 84 mhp=679
+hero moves=8 track={"cnt":7,"pnt":7,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+call passive 84 weapon=76 mhitb=1 maliveb=1 aatyp=254 wep_was_destroyed=0
+rng d(1,8)=5 @passive uhitm.c:5903
+rng rn2(2)=0 @passive uhitm.c:5924
+rng rn2(6)=0 @passive_obj uhitm.c:6182
+call erode_obj - obj=76 otyp=27 type=3 ef_flags=1 ostr=-
+msg Your spear corrodes!
+hero pack=[{"o_id":76,"otyp":27,"quan":1,"spe":1,"corpsenm":-1,"owt":30,"oeroded2":1,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":256,"invlet":97},{"o_id":78,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":1024,"invlet":98},{"o_id":80,"otyp":150,"quan":1,"spe":3,"corpsenm":-1,"owt":30,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":8,"invlet":99},{"o_id":82,"otyp":293,"quan":2,"spe":0,"corpsenm":-1,"owt":40,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":100}]
+ret erode_obj 2
+rng rn2(2)=1 @exercise attrib.c:509
+rng rn2(3)=1 @passive uhitm.c:6036
+ret passive 1
+rng rn2(12)=7 @mcalcmove mon.c:1164
+rng rn2(70)=1 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=23 @regen_hp allmain.c:684
+rng rn2(70)=51 @moveloop_core allmain.c:376
+cmd key F
+cmd key l
+rng rn2(19)=10 @exercise attrib.c:509
+rng rnd(20)=20 @hitum uhitm.c:780
+msg You miss the acid blob.
+hero moves=9 track={"cnt":8,"pnt":8,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+call passive 84 weapon=76 mhitb=0 maliveb=1 aatyp=254 wep_was_destroyed=0
+rng d(1,8)=3 @passive uhitm.c:5903
+rng rn2(2)=0 @exercise attrib.c:509
+rng rn2(3)=2 @passive uhitm.c:6036
+ret passive 1
+rng rn2(12)=10 @mcalcmove mon.c:1164
+rng rn2(70)=39 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=29 @regen_hp allmain.c:684
+rng rn2(19)=15 @exercise attrib.c:509
+rng rn2(70)=36 @moveloop_core allmain.c:376
+cmd key F
+cmd key l
+rng rn2(19)=8 @exercise attrib.c:509
+rng rnd(20)=19 @hitum uhitm.c:780
+msg You miss the acid blob.
+hero moves=10 track={"cnt":9,"pnt":9,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+call passive 84 weapon=76 mhitb=0 maliveb=1 aatyp=254 wep_was_destroyed=0
+rng d(1,8)=7 @passive uhitm.c:5903
+rng rn2(2)=1 @exercise attrib.c:509
+rng rn2(3)=1 @passive uhitm.c:6036
+ret passive 1
+rng rn2(12)=6 @mcalcmove mon.c:1164
+rng rn2(70)=66 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=85 @regen_hp allmain.c:684
+rng rn2(70)=10 @moveloop_core allmain.c:376
+cmd key F
+cmd key l
+rng rn2(19)=0 @exercise attrib.c:509
+rng rnd(20)=2 @hitum uhitm.c:780
+rng rn2(19)=9 @exercise attrib.c:509
+rng rnd(6)=4 @dmgval weapon.c:265
+msg You hit the acid blob!
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=0 @mhitm_knockback uhitm.c:5286
+rng rn2(25)=22 @known_hitum uhitm.c:625
+mon 84 mhp=674
+hero moves=11 track={"cnt":10,"pnt":10,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+call passive 84 weapon=76 mhitb=1 maliveb=1 aatyp=254 wep_was_destroyed=0
+rng d(1,8)=5 @passive uhitm.c:5903
+rng rn2(2)=1 @passive uhitm.c:5924
+msg You are splashed by the acid blob's acid!
+rng rn2(30)=15 @passive uhitm.c:5937
+rng rn2(6)=4 @passive_obj uhitm.c:6182
+rng rn2(2)=0 @exercise attrib.c:509
+rng rn2(3)=0 @passive uhitm.c:6036
+hero hp=1993
+ret passive 1
+rng rn2(12)=3 @mcalcmove mon.c:1164
+rng rn2(70)=21 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=57 @regen_hp allmain.c:684
+rng rn2(70)=7 @moveloop_core allmain.c:376
+cmd key F
+cmd key l
+rng rn2(19)=5 @exercise attrib.c:509
+rng rnd(20)=17 @hitum uhitm.c:780
 msg You miss the acid blob.
 hero moves=12 track={"cnt":11,"pnt":11,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
-call passive 123 weapon=115 mhitb=0 maliveb=1 aatyp=254 wep_was_destroyed=0
-rng d(1,8)=6 @passive uhitm.c:5886
-rng rn2(2)=0 @exercise attrib.c:509
-rng rn2(3)=1 @passive uhitm.c:6019
+call passive 84 weapon=76 mhitb=0 maliveb=1 aatyp=254 wep_was_destroyed=0
+rng d(1,8)=6 @passive uhitm.c:5903
+rng rn2(2)=1 @exercise attrib.c:509
+rng rn2(3)=1 @passive uhitm.c:6036
 ret passive 1
 rng rn2(12)=5 @mcalcmove mon.c:1164
-rng rn2(70)=37 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=3 @regen_hp allmain.c:662
-rng rn2(70)=51 @moveloop_core allmain.c:360
+rng rn2(70)=22 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=8 @regen_hp allmain.c:684
+rng rn2(70)=67 @moveloop_core allmain.c:376
 cmd key F
 cmd key l
-rng rn2(19)=14 @exercise attrib.c:509
-rng rnd(20)=9 @hitum uhitm.c:780
-rng rn2(19)=13 @exercise attrib.c:509
-rng rnd(6)=3 @dmgval weapon.c:265
-msg You hit the acid blob.
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=0 @mhitm_knockback uhitm.c:5269
-rng rn2(25)=13 @known_hitum uhitm.c:625
-mon 123 mhp=673
-hero hp=1984 moves=13 track={"cnt":12,"pnt":12,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
-call passive 123 weapon=115 mhitb=1 maliveb=1 aatyp=254 wep_was_destroyed=0
-rng d(1,8)=4 @passive uhitm.c:5886
-rng rn2(2)=0 @passive uhitm.c:5907
-rng rn2(6)=0 @passive_obj uhitm.c:6165
-call erode_obj - obj=115 otyp=27 type=3 ef_flags=1 ostr=-
-msg Your spear corrodes further!
-hero pack=[{"o_id":115,"otyp":27,"quan":1,"spe":1,"corpsenm":-1,"owt":30,"oeroded2":2,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":256,"invlet":97},{"o_id":117,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":1024,"invlet":98},{"o_id":119,"otyp":150,"quan":1,"spe":3,"corpsenm":-1,"owt":30,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":8,"invlet":99},{"o_id":121,"otyp":293,"quan":2,"spe":0,"corpsenm":-1,"owt":40,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":100}]
-ret erode_obj 2
+rng rn2(19)=7 @exercise attrib.c:509
+rng rnd(20)=20 @hitum uhitm.c:780
+msg You miss the acid blob.
+hero hp=1994 moves=13 track={"cnt":12,"pnt":12,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+call passive 84 weapon=76 mhitb=0 maliveb=1 aatyp=254 wep_was_destroyed=0
+rng d(1,8)=3 @passive uhitm.c:5903
 rng rn2(2)=1 @exercise attrib.c:509
-rng rn2(3)=0 @passive uhitm.c:6019
+rng rn2(3)=2 @passive uhitm.c:6036
 ret passive 1
-rng rn2(12)=2 @mcalcmove mon.c:1164
-rng rn2(70)=22 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=95 @regen_hp allmain.c:662
-rng rn2(70)=0 @moveloop_core allmain.c:360
-rng rnd(3)=2 @moveloop_core allmain.c:361
+rng rn2(12)=10 @mcalcmove mon.c:1164
+rng rn2(70)=22 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=19 @regen_hp allmain.c:684
+rng rn2(70)=31 @moveloop_core allmain.c:376
 cmd key F
 cmd key l
-rng rn2(19)=14 @exercise attrib.c:509
-rng rnd(20)=10 @hitum uhitm.c:780
-rng rn2(19)=3 @exercise attrib.c:509
-rng rnd(6)=1 @dmgval weapon.c:265
-msg You hit the acid blob.
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=0 @mhitm_knockback uhitm.c:5269
-rng rn2(25)=15 @known_hitum uhitm.c:625
-mon 123 mhp=671 movement=12
+rng rn2(19)=12 @exercise attrib.c:509
+rng rnd(20)=13 @hitum uhitm.c:780
+msg You miss the acid blob.
 hero moves=14 track={"cnt":13,"pnt":13,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
-call passive 123 weapon=115 mhitb=1 maliveb=1 aatyp=254 wep_was_destroyed=0
-rng d(1,8)=8 @passive uhitm.c:5886
-rng rn2(2)=0 @passive uhitm.c:5907
-rng rn2(6)=0 @passive_obj uhitm.c:6165
-call erode_obj - obj=115 otyp=27 type=3 ef_flags=1 ostr=-
-msg Your spear corrodes completely!
-hero pack=[{"o_id":115,"otyp":27,"quan":1,"spe":1,"corpsenm":-1,"owt":30,"oeroded2":3,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":256,"invlet":97},{"o_id":117,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":1024,"invlet":98},{"o_id":119,"otyp":150,"quan":1,"spe":3,"corpsenm":-1,"owt":30,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":8,"invlet":99},{"o_id":121,"otyp":293,"quan":2,"spe":0,"corpsenm":-1,"owt":40,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":100}]
-ret erode_obj 2
-rng rn2(2)=1 @exercise attrib.c:509
-rng rn2(3)=2 @passive uhitm.c:6019
+call passive 84 weapon=76 mhitb=0 maliveb=1 aatyp=254 wep_was_destroyed=0
+rng d(1,8)=4 @passive uhitm.c:5903
+rng rn2(2)=0 @exercise attrib.c:509
+rng rn2(3)=1 @passive uhitm.c:6036
 ret passive 1
-rng rn2(5)=3 @distfleeck monmove.c:538
-rng rn2(4)=0 @dochug monmove.c:886
-rng rn2(5)=1 @distfleeck monmove.c:538
-rng rn2(12)=1 @mcalcmove mon.c:1164
-rng rn2(70)=8 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=95 @regen_hp allmain.c:662
-rng rn2(70)=54 @moveloop_core allmain.c:360
+rng rn2(12)=9 @mcalcmove mon.c:1164
+rng rn2(70)=59 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=53 @regen_hp allmain.c:684
+rng rn2(70)=48 @moveloop_core allmain.c:376
 cmd key F
 cmd key l
-rng rn2(19)=2 @exercise attrib.c:509
-rng rnd(20)=7 @hitum uhitm.c:780
-rng rn2(19)=5 @exercise attrib.c:509
-rng rnd(6)=5 @dmgval weapon.c:265
-msg You hit the acid blob.
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=5 @mhitm_knockback uhitm.c:5269
-rng rn2(25)=24 @known_hitum uhitm.c:625
-mon 123 mhp=667
+rng rn2(19)=15 @exercise attrib.c:509
+rng rnd(20)=5 @hitum uhitm.c:780
+rng rn2(19)=13 @exercise attrib.c:509
+rng rnd(6)=4 @dmgval weapon.c:265
+msg You hit the acid blob!
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=0 @mhitm_knockback uhitm.c:5286
+rng rn2(25)=17 @known_hitum uhitm.c:625
+mon 84 mhp=669
 hero moves=15 track={"cnt":14,"pnt":14,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
-call passive 123 weapon=115 mhitb=1 maliveb=1 aatyp=254 wep_was_destroyed=0
-rng d(1,8)=7 @passive uhitm.c:5886
-rng rn2(2)=0 @passive uhitm.c:5907
-rng rn2(6)=0 @passive_obj uhitm.c:6165
-call erode_obj - obj=115 otyp=27 type=3 ef_flags=1 ostr=-
-ret erode_obj 0
+call passive 84 weapon=76 mhitb=1 maliveb=1 aatyp=254 wep_was_destroyed=0
+rng d(1,8)=8 @passive uhitm.c:5903
+rng rn2(2)=0 @passive uhitm.c:5924
+rng rn2(6)=2 @passive_obj uhitm.c:6182
 rng rn2(2)=1 @exercise attrib.c:509
-rng rn2(3)=2 @passive uhitm.c:6019
+rng rn2(3)=1 @passive uhitm.c:6036
 ret passive 1
-rng rn2(5)=2 @distfleeck monmove.c:538
-rng rn2(4)=2 @dochug monmove.c:886
-rng rn2(12)=2 @mcalcmove mon.c:1164
-rng rn2(70)=12 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=48 @regen_hp allmain.c:662
-rng rn2(70)=55 @moveloop_core allmain.c:360
+rng rn2(12)=4 @mcalcmove mon.c:1164
+rng rn2(70)=5 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=74 @regen_hp allmain.c:684
+rng rn2(70)=12 @moveloop_core allmain.c:376
+cmd key F
+cmd key l
+rng rn2(19)=4 @exercise attrib.c:509
+rng rnd(20)=3 @hitum uhitm.c:780
+rng rn2(19)=16 @exercise attrib.c:509
+rng rnd(6)=4 @dmgval weapon.c:265
+msg You hit the acid blob!
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=3 @mhitm_knockback uhitm.c:5286
+rng rn2(25)=5 @known_hitum uhitm.c:625
+mon 84 mhp=664
+hero moves=16 track={"cnt":15,"pnt":15,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+call passive 84 weapon=76 mhitb=1 maliveb=1 aatyp=254 wep_was_destroyed=0
+rng d(1,8)=5 @passive uhitm.c:5903
+rng rn2(2)=0 @passive uhitm.c:5924
+rng rn2(6)=3 @passive_obj uhitm.c:6182
+rng rn2(2)=1 @exercise attrib.c:509
+rng rn2(3)=0 @passive uhitm.c:6036
+ret passive 1
+rng rn2(12)=10 @mcalcmove mon.c:1164
+rng rn2(70)=40 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=72 @regen_hp allmain.c:684
+rng rn2(70)=48 @moveloop_core allmain.c:376
+rng rn2(31)=13 @moveloop_core allmain.c:431
 cmd key F
 cmd key l
 rng rn2(19)=12 @exercise attrib.c:509
 rng rnd(20)=14 @hitum uhitm.c:780
 msg You miss the acid blob.
-hero moves=16 track={"cnt":15,"pnt":15,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
-call passive 123 weapon=115 mhitb=0 maliveb=1 aatyp=254 wep_was_destroyed=0
-rng d(1,8)=4 @passive uhitm.c:5886
-rng rn2(2)=1 @exercise attrib.c:509
-rng rn2(3)=1 @passive uhitm.c:6019
-ret passive 1
-rng rn2(5)=1 @distfleeck monmove.c:538
-rng rn2(4)=3 @dochug monmove.c:886
-rng rn2(12)=8 @mcalcmove mon.c:1164
-rng rn2(70)=32 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=35 @regen_hp allmain.c:662
-rng rn2(70)=25 @moveloop_core allmain.c:360
-rng rn2(31)=12 @moveloop_core allmain.c:415
-cmd key F
-cmd key l
-rng rn2(19)=5 @exercise attrib.c:509
-rng rnd(20)=16 @hitum uhitm.c:780
-msg You miss the acid blob.
-mon 123 movement=0
 hero moves=17 track={"cnt":16,"pnt":16,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
-call passive 123 weapon=115 mhitb=0 maliveb=1 aatyp=254 wep_was_destroyed=0
-rng d(1,8)=6 @passive uhitm.c:5886
+call passive 84 weapon=76 mhitb=0 maliveb=1 aatyp=254 wep_was_destroyed=0
+rng d(1,8)=4 @passive uhitm.c:5903
 rng rn2(2)=1 @exercise attrib.c:509
-rng rn2(3)=2 @passive uhitm.c:6019
+rng rn2(3)=1 @passive uhitm.c:6036
 ret passive 1
-rng rn2(12)=0 @mcalcmove mon.c:1164
-rng rn2(70)=53 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=85 @regen_hp allmain.c:662
-rng rn2(70)=69 @moveloop_core allmain.c:360
+rng rn2(12)=5 @mcalcmove mon.c:1164
+rng rn2(70)=5 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=48 @regen_hp allmain.c:684
+rng rn2(70)=32 @moveloop_core allmain.c:376
 cmd key F
 cmd key l
-rng rn2(19)=10 @exercise attrib.c:509
-rng rnd(20)=10 @hitum uhitm.c:780
-rng rn2(19)=18 @exercise attrib.c:509
-rng rnd(6)=6 @dmgval weapon.c:265
-msg You hit the acid blob!
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=4 @mhitm_knockback uhitm.c:5269
-rng rn2(25)=3 @known_hitum uhitm.c:625
-mon 123 mhp=662 movement=12
-hero moves=18 track={"cnt":17,"pnt":17,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
-call passive 123 weapon=115 mhitb=1 maliveb=1 aatyp=254 wep_was_destroyed=0
-rng d(1,8)=3 @passive uhitm.c:5886
-rng rn2(2)=0 @passive uhitm.c:5907
-rng rn2(6)=0 @passive_obj uhitm.c:6165
-call erode_obj - obj=115 otyp=27 type=3 ef_flags=1 ostr=-
-ret erode_obj 0
-rng rn2(2)=0 @exercise attrib.c:509
-rng rn2(3)=2 @passive uhitm.c:6019
-ret passive 1
-rng rn2(5)=4 @distfleeck monmove.c:538
-rng rn2(4)=0 @dochug monmove.c:886
-rng rn2(5)=4 @distfleeck monmove.c:538
-rng rn2(12)=2 @mcalcmove mon.c:1164
-rng rn2(70)=8 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=57 @regen_hp allmain.c:662
-rng rn2(70)=26 @moveloop_core allmain.c:360
-cmd key F
-cmd key l
-rng rn2(19)=8 @exercise attrib.c:509
-rng rnd(20)=3 @hitum uhitm.c:780
-rng rn2(19)=11 @exercise attrib.c:509
-rng rnd(6)=1 @dmgval weapon.c:265
-msg You hit the acid blob.
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=5 @mhitm_knockback uhitm.c:5269
-rng rn2(25)=11 @known_hitum uhitm.c:625
-mon 123 mhp=660
-hero moves=19 track={"cnt":18,"pnt":18,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
-call passive 123 weapon=115 mhitb=1 maliveb=1 aatyp=254 wep_was_destroyed=0
-rng d(1,8)=2 @passive uhitm.c:5886
-rng rn2(2)=1 @passive uhitm.c:5907
-msg You are splashed by the acid blob's acid!
-rng rn2(30)=12 @passive uhitm.c:5920
-rng rn2(6)=5 @passive_obj uhitm.c:6165
-rng rn2(2)=1 @exercise attrib.c:509
-rng rn2(3)=1 @passive uhitm.c:6019
-hero hp=1982
-ret passive 1
-rng rn2(5)=3 @distfleeck monmove.c:538
-rng rn2(4)=2 @dochug monmove.c:886
-rng rn2(12)=6 @mcalcmove mon.c:1164
-rng rn2(70)=5 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=19 @regen_hp allmain.c:662
 rng rn2(19)=5 @exercise attrib.c:509
-rng rn2(70)=13 @moveloop_core allmain.c:360
+rng rnd(20)=6 @hitum uhitm.c:780
+rng rn2(19)=9 @exercise attrib.c:509
+rng rnd(6)=5 @dmgval weapon.c:265
+msg You hit the acid blob!
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=3 @mhitm_knockback uhitm.c:5286
+rng rn2(25)=14 @known_hitum uhitm.c:625
+mon 84 mhp=658
+hero moves=18 track={"cnt":17,"pnt":17,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+call passive 84 weapon=76 mhitb=1 maliveb=1 aatyp=254 wep_was_destroyed=0
+rng d(1,8)=3 @passive uhitm.c:5903
+rng rn2(2)=0 @passive uhitm.c:5924
+rng rn2(6)=1 @passive_obj uhitm.c:6182
+rng rn2(2)=1 @exercise attrib.c:509
+rng rn2(3)=2 @passive uhitm.c:6036
+ret passive 1
+rng rn2(12)=2 @mcalcmove mon.c:1164
+rng rn2(70)=69 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=88 @regen_hp allmain.c:684
+rng rn2(70)=41 @moveloop_core allmain.c:376
+cmd key F
+cmd key l
+rng rn2(19)=7 @exercise attrib.c:509
+rng rnd(20)=17 @hitum uhitm.c:780
+msg You miss the acid blob.
+mon 84 movement=12
+hero moves=19 track={"cnt":18,"pnt":18,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+call passive 84 weapon=76 mhitb=0 maliveb=1 aatyp=254 wep_was_destroyed=0
+rng d(1,8)=6 @passive uhitm.c:5903
+rng rn2(2)=0 @exercise attrib.c:509
+rng rn2(3)=0 @passive uhitm.c:6036
+ret passive 1
+rng rn2(5)=1 @distfleeck monmove.c:539
+rng rn2(4)=2 @dochug monmove.c:887
+rng rn2(12)=11 @mcalcmove mon.c:1164
+rng rn2(70)=39 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=88 @regen_hp allmain.c:684
+rng rn2(19)=7 @exercise attrib.c:509
+rng rn2(70)=28 @moveloop_core allmain.c:376
+cmd key F
+cmd key l
+rng rn2(19)=14 @exercise attrib.c:509
+rng rnd(20)=18 @hitum uhitm.c:780
+msg You miss the acid blob.
+mon 84 movement=0
+hero moves=20 track={"cnt":19,"pnt":19,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+call passive 84 weapon=76 mhitb=0 maliveb=1 aatyp=254 wep_was_destroyed=0
+rng d(1,8)=5 @passive uhitm.c:5903
+rng rn2(2)=0 @exercise attrib.c:509
+rng rn2(3)=2 @passive uhitm.c:6036
+ret passive 1
+rng rn2(12)=1 @mcalcmove mon.c:1164
+rng rn2(70)=62 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=42 @regen_hp allmain.c:684
+rng rn2(70)=61 @moveloop_core allmain.c:376
+cmd key F
+cmd key l
+rng rn2(19)=7 @exercise attrib.c:509
+rng rnd(20)=18 @hitum uhitm.c:780
+msg You miss the acid blob.
+mon 84 mhp=659 movement=12
+hero moves=21 track={"cnt":20,"pnt":20,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+call passive 84 weapon=76 mhitb=0 maliveb=1 aatyp=254 wep_was_destroyed=0
+rng d(1,8)=2 @passive uhitm.c:5903
+rng rn2(2)=0 @exercise attrib.c:509
+rng rn2(3)=2 @passive uhitm.c:6036
+ret passive 1
+rng rn2(5)=0 @distfleeck monmove.c:539
+rng rn2(4)=2 @dochug monmove.c:887
+rng rn2(12)=0 @mcalcmove mon.c:1164
+rng rn2(70)=14 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=46 @regen_hp allmain.c:684
+rng rn2(70)=5 @moveloop_core allmain.c:376
 cmd key F
 cmd key l
 rng rn2(19)=7 @exercise attrib.c:509
 rng rnd(20)=15 @hitum uhitm.c:780
 msg You miss the acid blob.
-mon 123 movement=0
-hero moves=20 track={"cnt":19,"pnt":19,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
-call passive 123 weapon=115 mhitb=0 maliveb=1 aatyp=254 wep_was_destroyed=0
-rng d(1,8)=7 @passive uhitm.c:5886
+hero moves=22 track={"cnt":21,"pnt":21,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+call passive 84 weapon=76 mhitb=0 maliveb=1 aatyp=254 wep_was_destroyed=0
+rng d(1,8)=6 @passive uhitm.c:5903
 rng rn2(2)=1 @exercise attrib.c:509
-rng rn2(3)=1 @passive uhitm.c:6019
+rng rn2(3)=1 @passive uhitm.c:6036
 ret passive 1
-rng rn2(12)=11 @mcalcmove mon.c:1164
-rng rn2(70)=26 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=81 @regen_hp allmain.c:662
-rng rn2(70)=38 @moveloop_core allmain.c:360
+rng rn2(5)=1 @distfleeck monmove.c:539
+rng rn2(4)=1 @dochug monmove.c:887
+rng rn2(12)=1 @mcalcmove mon.c:1164
+rng rn2(70)=49 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=76 @regen_hp allmain.c:684
+rng rn2(70)=41 @moveloop_core allmain.c:376
 cmd key F
 cmd key l
-rng rn2(19)=11 @exercise attrib.c:509
-rng rnd(20)=4 @hitum uhitm.c:780
+rng rn2(19)=7 @exercise attrib.c:509
+rng rnd(20)=12 @hitum uhitm.c:780
 rng rn2(19)=2 @exercise attrib.c:509
+rng rnd(6)=4 @dmgval weapon.c:265
+msg You hit the acid blob!
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=1 @mhitm_knockback uhitm.c:5286
+rng rn2(25)=9 @known_hitum uhitm.c:625
+mon 84 mhp=654
+hero moves=23 track={"cnt":22,"pnt":22,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+call passive 84 weapon=76 mhitb=1 maliveb=1 aatyp=254 wep_was_destroyed=0
+rng d(1,8)=4 @passive uhitm.c:5903
+rng rn2(2)=1 @passive uhitm.c:5924
+msg You are splashed by the acid blob's acid!
+rng rn2(30)=3 @passive uhitm.c:5937
+rng rn2(6)=1 @passive_obj uhitm.c:6182
+rng rn2(2)=1 @exercise attrib.c:509
+rng rn2(3)=1 @passive uhitm.c:6036
+hero hp=1990
+ret passive 1
+rng rn2(5)=3 @distfleeck monmove.c:539
+rng rn2(4)=3 @dochug monmove.c:887
+rng rn2(12)=6 @mcalcmove mon.c:1164
+rng rn2(70)=63 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=89 @regen_hp allmain.c:684
+rng rn2(70)=22 @moveloop_core allmain.c:376
+cmd key F
+cmd key l
+rng rn2(19)=8 @exercise attrib.c:509
+rng rnd(20)=1 @hitum uhitm.c:780
+rng rn2(19)=0 @exercise attrib.c:509
 rng rnd(6)=6 @dmgval weapon.c:265
 msg You hit the acid blob!
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=4 @mhitm_knockback uhitm.c:5269
-rng rn2(25)=16 @known_hitum uhitm.c:625
-mon 123 mhp=656
-hero moves=21 track={"cnt":20,"pnt":20,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
-call passive 123 weapon=115 mhitb=1 maliveb=1 aatyp=254 wep_was_destroyed=0
-rng d(1,8)=4 @passive uhitm.c:5886
-rng rn2(2)=1 @passive uhitm.c:5907
-msg You are splashed by the acid blob's acid!
-rng rn2(30)=1 @passive uhitm.c:5920
-rng rn2(6)=1 @passive_obj uhitm.c:6165
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=0 @mhitm_knockback uhitm.c:5286
+rng rn2(25)=6 @known_hitum uhitm.c:625
+mon 84 mhp=647 movement=0
+hero moves=24 track={"cnt":23,"pnt":23,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+call passive 84 weapon=76 mhitb=1 maliveb=1 aatyp=254 wep_was_destroyed=0
+rng d(1,8)=5 @passive uhitm.c:5903
+rng rn2(2)=0 @passive uhitm.c:5924
+rng rn2(6)=4 @passive_obj uhitm.c:6182
 rng rn2(2)=1 @exercise attrib.c:509
-rng rn2(3)=0 @passive uhitm.c:6019
-hero hp=1978
+rng rn2(3)=0 @passive uhitm.c:6036
 ret passive 1
-rng rn2(12)=7 @mcalcmove mon.c:1164
-rng rn2(70)=46 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=3 @regen_hp allmain.c:662
-rng rn2(70)=59 @moveloop_core allmain.c:360
+rng rn2(12)=3 @mcalcmove mon.c:1164
+rng rn2(70)=55 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=16 @regen_hp allmain.c:684
+rng rn2(70)=11 @moveloop_core allmain.c:376
 cmd key F
 cmd key l
 rng rn2(19)=13 @exercise attrib.c:509
-rng rnd(20)=9 @hitum uhitm.c:780
-rng rn2(19)=3 @exercise attrib.c:509
-rng rnd(6)=1 @dmgval weapon.c:265
-msg You hit the acid blob.
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=2 @mhitm_knockback uhitm.c:5269
-rng rn2(25)=15 @known_hitum uhitm.c:625
-mon 123 mhp=654
-hero hp=1979 moves=22 track={"cnt":21,"pnt":21,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
-call passive 123 weapon=115 mhitb=1 maliveb=1 aatyp=254 wep_was_destroyed=0
-rng d(1,8)=8 @passive uhitm.c:5886
-rng rn2(2)=0 @passive uhitm.c:5907
-rng rn2(6)=4 @passive_obj uhitm.c:6165
+rng rnd(20)=16 @hitum uhitm.c:780
+msg You miss the acid blob.
+hero hp=1991 moves=25 track={"cnt":24,"pnt":24,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+call passive 84 weapon=76 mhitb=0 maliveb=1 aatyp=254 wep_was_destroyed=0
+rng d(1,8)=1 @passive uhitm.c:5903
 rng rn2(2)=0 @exercise attrib.c:509
-rng rn2(3)=2 @passive uhitm.c:6019
+rng rn2(3)=1 @passive uhitm.c:6036
 ret passive 1
-rng rn2(12)=9 @mcalcmove mon.c:1164
-rng rn2(70)=37 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=5 @regen_hp allmain.c:662
-rng rn2(70)=16 @moveloop_core allmain.c:360
+rng rn2(12)=0 @mcalcmove mon.c:1164
+rng rn2(70)=6 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=28 @regen_hp allmain.c:684
+rng rn2(70)=61 @moveloop_core allmain.c:376
 cmd key F
 cmd key l
-rng rn2(19)=11 @exercise attrib.c:509
-rng rnd(20)=11 @hitum uhitm.c:780
-rng rn2(19)=9 @exercise attrib.c:509
-rng rnd(6)=5 @dmgval weapon.c:265
-msg You hit the acid blob.
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=1 @mhitm_knockback uhitm.c:5269
-rng rn2(25)=8 @known_hitum uhitm.c:625
-mon 123 mhp=650
-hero hp=1980 moves=23 track={"cnt":22,"pnt":22,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
-call passive 123 weapon=115 mhitb=1 maliveb=1 aatyp=254 wep_was_destroyed=0
-rng d(1,8)=7 @passive uhitm.c:5886
-rng rn2(2)=0 @passive uhitm.c:5907
-rng rn2(6)=3 @passive_obj uhitm.c:6165
-rng rn2(2)=0 @exercise attrib.c:509
-rng rn2(3)=0 @passive uhitm.c:6019
-ret passive 1
-rng rn2(12)=9 @mcalcmove mon.c:1164
-rng rn2(70)=8 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=43 @regen_hp allmain.c:662
-rng rn2(70)=7 @moveloop_core allmain.c:360
-cmd key F
-cmd key l
-rng rn2(19)=11 @exercise attrib.c:509
+rng rn2(19)=1 @exercise attrib.c:509
 rng rnd(20)=5 @hitum uhitm.c:780
-rng rn2(19)=9 @exercise attrib.c:509
+rng rn2(19)=13 @exercise attrib.c:509
 rng rnd(6)=3 @dmgval weapon.c:265
 msg You hit the acid blob.
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=3 @mhitm_knockback uhitm.c:5269
-rng rn2(25)=0 @known_hitum uhitm.c:625
-mon 123 mhp=648
-hero moves=24 track={"cnt":23,"pnt":23,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
-call passive 123 weapon=115 mhitb=1 maliveb=1 aatyp=254 wep_was_destroyed=0
-rng d(1,8)=8 @passive uhitm.c:5886
-rng rn2(2)=1 @passive uhitm.c:5907
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=5 @mhitm_knockback uhitm.c:5286
+rng rn2(25)=2 @known_hitum uhitm.c:625
+mon 84 mhp=643 movement=12
+hero moves=26 track={"cnt":25,"pnt":25,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+call passive 84 weapon=76 mhitb=1 maliveb=1 aatyp=254 wep_was_destroyed=0
+rng d(1,8)=5 @passive uhitm.c:5903
+rng rn2(2)=1 @passive uhitm.c:5924
 msg You are splashed by the acid blob's acid!
-rng rn2(30)=15 @passive uhitm.c:5920
-rng rn2(6)=3 @passive_obj uhitm.c:6165
+rng rn2(30)=20 @passive uhitm.c:5937
+rng rn2(6)=5 @passive_obj uhitm.c:6182
 rng rn2(2)=1 @exercise attrib.c:509
-rng rn2(3)=1 @passive uhitm.c:6019
-hero hp=1972
+rng rn2(3)=0 @passive uhitm.c:6036
+hero hp=1986
 ret passive 1
-rng rn2(12)=1 @mcalcmove mon.c:1164
-rng rn2(70)=7 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=15 @regen_hp allmain.c:662
-rng rn2(70)=41 @moveloop_core allmain.c:360
+rng rn2(5)=4 @distfleeck monmove.c:539
+rng rn2(4)=3 @dochug monmove.c:887
+rng rn2(12)=9 @mcalcmove mon.c:1164
+rng rn2(70)=49 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=89 @regen_hp allmain.c:684
+rng rn2(70)=66 @moveloop_core allmain.c:376
 cmd key F
 cmd key l
-rng rn2(19)=10 @exercise attrib.c:509
-rng rnd(20)=20 @hitum uhitm.c:780
+rng rn2(19)=1 @exercise attrib.c:509
+rng rnd(20)=18 @hitum uhitm.c:780
 msg You miss the acid blob.
-mon 123 movement=12
-hero hp=1973 moves=25 track={"cnt":24,"pnt":24,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
-call passive 123 weapon=115 mhitb=0 maliveb=1 aatyp=254 wep_was_destroyed=0
-rng d(1,8)=2 @passive uhitm.c:5886
-rng rn2(2)=0 @exercise attrib.c:509
-rng rn2(3)=1 @passive uhitm.c:6019
+mon 84 movement=0
+hero moves=27 track={"cnt":26,"pnt":26,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+call passive 84 weapon=76 mhitb=0 maliveb=1 aatyp=254 wep_was_destroyed=0
+rng d(1,8)=8 @passive uhitm.c:5903
+rng rn2(2)=1 @exercise attrib.c:509
+rng rn2(3)=1 @passive uhitm.c:6036
 ret passive 1
-rng rn2(5)=0 @distfleeck monmove.c:538
-rng rn2(4)=3 @dochug monmove.c:886
 rng rn2(12)=3 @mcalcmove mon.c:1164
-rng rn2(70)=34 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=96 @regen_hp allmain.c:662
-rng rn2(70)=46 @moveloop_core allmain.c:360
+rng rn2(70)=69 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=78 @regen_hp allmain.c:684
+rng rn2(70)=65 @moveloop_core allmain.c:376
 cmd key F
 cmd key l
 rng rn2(19)=15 @exercise attrib.c:509
 rng rnd(20)=12 @hitum uhitm.c:780
-rng rn2(19)=0 @exercise attrib.c:509
-rng rnd(6)=3 @dmgval weapon.c:265
+rng rn2(19)=2 @exercise attrib.c:509
+rng rnd(6)=1 @dmgval weapon.c:265
 msg You hit the acid blob.
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=2 @mhitm_knockback uhitm.c:5269
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=2 @mhitm_knockback uhitm.c:5286
 rng rn2(25)=24 @known_hitum uhitm.c:625
-mon 123 mhp=646 movement=0
-hero moves=26 track={"cnt":25,"pnt":25,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
-call passive 123 weapon=115 mhitb=1 maliveb=1 aatyp=254 wep_was_destroyed=0
-rng d(1,8)=7 @passive uhitm.c:5886
-rng rn2(2)=0 @passive uhitm.c:5907
-rng rn2(6)=1 @passive_obj uhitm.c:6165
+mon 84 mhp=641
+hero moves=28 track={"cnt":27,"pnt":27,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+call passive 84 weapon=76 mhitb=1 maliveb=1 aatyp=254 wep_was_destroyed=0
+rng d(1,8)=4 @passive uhitm.c:5903
+rng rn2(2)=0 @passive uhitm.c:5924
+rng rn2(6)=2 @passive_obj uhitm.c:6182
 rng rn2(2)=1 @exercise attrib.c:509
-rng rn2(3)=0 @passive uhitm.c:6019
+rng rn2(3)=2 @passive uhitm.c:6036
 ret passive 1
-rng rn2(12)=1 @mcalcmove mon.c:1164
-rng rn2(70)=34 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=81 @regen_hp allmain.c:662
-rng rn2(70)=44 @moveloop_core allmain.c:360
+rng rn2(12)=7 @mcalcmove mon.c:1164
+rng rn2(70)=32 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=60 @regen_hp allmain.c:684
+rng rn2(70)=69 @moveloop_core allmain.c:376
 cmd key F
 cmd key l
-rng rn2(19)=15 @exercise attrib.c:509
-rng rnd(20)=3 @hitum uhitm.c:780
-rng rn2(19)=10 @exercise attrib.c:509
-rng rnd(6)=2 @dmgval weapon.c:265
+rng rn2(19)=2 @exercise attrib.c:509
+rng rnd(20)=5 @hitum uhitm.c:780
+rng rn2(19)=11 @exercise attrib.c:509
+rng rnd(6)=1 @dmgval weapon.c:265
 msg You hit the acid blob.
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=4 @mhitm_knockback uhitm.c:5269
-rng rn2(25)=21 @known_hitum uhitm.c:625
-mon 123 mhp=644 movement=12
-hero moves=27 track={"cnt":26,"pnt":26,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
-call passive 123 weapon=115 mhitb=1 maliveb=1 aatyp=254 wep_was_destroyed=0
-rng d(1,8)=5 @passive uhitm.c:5886
-rng rn2(2)=0 @passive uhitm.c:5907
-rng rn2(6)=0 @passive_obj uhitm.c:6165
-call erode_obj - obj=115 otyp=27 type=3 ef_flags=1 ostr=-
-ret erode_obj 0
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=2 @mhitm_knockback uhitm.c:5286
+rng rn2(25)=19 @known_hitum uhitm.c:625
+mon 84 mhp=639
+hero moves=29 track={"cnt":28,"pnt":28,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+call passive 84 weapon=76 mhitb=1 maliveb=1 aatyp=254 wep_was_destroyed=0
+rng d(1,8)=7 @passive uhitm.c:5903
+rng rn2(2)=0 @passive uhitm.c:5924
+rng rn2(6)=1 @passive_obj uhitm.c:6182
 rng rn2(2)=0 @exercise attrib.c:509
-rng rn2(3)=2 @passive uhitm.c:6019
+rng rn2(3)=1 @passive uhitm.c:6036
 ret passive 1
-rng rn2(5)=2 @distfleeck monmove.c:538
-rng rn2(4)=0 @dochug monmove.c:886
-rng rn2(5)=0 @distfleeck monmove.c:538
-rng rn2(12)=1 @mcalcmove mon.c:1164
-rng rn2(70)=57 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=22 @regen_hp allmain.c:662
-rng rn2(70)=19 @moveloop_core allmain.c:360
+rng rn2(12)=9 @mcalcmove mon.c:1164
+rng rn2(70)=62 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=60 @regen_hp allmain.c:684
+rng rn2(19)=7 @exercise attrib.c:509
+rng rn2(70)=16 @moveloop_core allmain.c:376
 cmd key F
 cmd key l
-rng rn2(19)=10 @exercise attrib.c:509
-rng rnd(20)=11 @hitum uhitm.c:780
+rng rn2(19)=0 @exercise attrib.c:509
+rng rnd(20)=3 @hitum uhitm.c:780
 rng rn2(19)=13 @exercise attrib.c:509
 rng rnd(6)=4 @dmgval weapon.c:265
-msg You hit the acid blob.
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=4 @mhitm_knockback uhitm.c:5269
-rng rn2(25)=3 @known_hitum uhitm.c:625
-mon 123 mhp=641
-hero moves=28 track={"cnt":27,"pnt":27,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
-call passive 123 weapon=115 mhitb=1 maliveb=1 aatyp=254 wep_was_destroyed=0
-rng d(1,8)=5 @passive uhitm.c:5886
-rng rn2(2)=0 @passive uhitm.c:5907
-rng rn2(6)=5 @passive_obj uhitm.c:6165
-rng rn2(2)=0 @exercise attrib.c:509
-rng rn2(3)=0 @passive uhitm.c:6019
-ret passive 1
-rng rn2(5)=2 @distfleeck monmove.c:538
-rng rn2(4)=2 @dochug monmove.c:886
-rng rn2(12)=7 @mcalcmove mon.c:1164
-rng rn2(70)=17 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=87 @regen_hp allmain.c:662
-rng rn2(70)=41 @moveloop_core allmain.c:360
-cmd key F
-cmd key l
-rng rn2(19)=8 @exercise attrib.c:509
-rng rnd(20)=16 @hitum uhitm.c:780
-msg You miss the acid blob.
-mon 123 movement=0
-hero moves=29 track={"cnt":28,"pnt":28,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
-call passive 123 weapon=115 mhitb=0 maliveb=1 aatyp=254 wep_was_destroyed=0
-rng d(1,8)=5 @passive uhitm.c:5886
+msg You hit the acid blob!
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=3 @mhitm_knockback uhitm.c:5286
+rng rn2(25)=22 @known_hitum uhitm.c:625
+mon 84 mhp=634
+hero moves=30 track={"cnt":29,"pnt":29,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+call passive 84 weapon=76 mhitb=1 maliveb=1 aatyp=254 wep_was_destroyed=0
+rng d(1,8)=4 @passive uhitm.c:5903
+rng rn2(2)=1 @passive uhitm.c:5924
+msg You are splashed by the acid blob's acid!
+rng rn2(30)=10 @passive uhitm.c:5937
+rng rn2(6)=3 @passive_obj uhitm.c:6182
 rng rn2(2)=1 @exercise attrib.c:509
-rng rn2(3)=1 @passive uhitm.c:6019
+rng rn2(3)=2 @passive uhitm.c:6036
+hero hp=1982
 ret passive 1
-rng rn2(12)=4 @mcalcmove mon.c:1164
-rng rn2(70)=66 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=17 @regen_hp allmain.c:662
-rng rn2(19)=12 @exercise attrib.c:509
-rng rn2(70)=56 @moveloop_core allmain.c:360
+rng rn2(12)=10 @mcalcmove mon.c:1164
+rng rn2(70)=28 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=8 @regen_hp allmain.c:684
+rng rn2(70)=56 @moveloop_core allmain.c:376
 cmd key F
 cmd key l
 rng rn2(19)=3 @exercise attrib.c:509
-rng rnd(20)=20 @hitum uhitm.c:780
-msg You miss the acid blob.
-hero hp=1974 moves=30 track={"cnt":29,"pnt":29,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
-call passive 123 weapon=115 mhitb=0 maliveb=1 aatyp=254 wep_was_destroyed=0
-rng d(1,8)=1 @passive uhitm.c:5886
+rng rnd(20)=9 @hitum uhitm.c:780
+rng rn2(19)=16 @exercise attrib.c:509
+rng rnd(6)=4 @dmgval weapon.c:265
+msg You hit the acid blob!
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=1 @mhitm_knockback uhitm.c:5286
+rng rn2(25)=7 @known_hitum uhitm.c:625
+mon 84 mhp=629
+hero hp=1983 moves=31 track={"cnt":30,"pnt":30,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+call passive 84 weapon=76 mhitb=1 maliveb=1 aatyp=254 wep_was_destroyed=0
+rng d(1,8)=8 @passive uhitm.c:5903
+rng rn2(2)=1 @passive uhitm.c:5924
+msg You are splashed by the acid blob's acid!
+rng rn2(30)=24 @passive uhitm.c:5937
+rng rn2(6)=5 @passive_obj uhitm.c:6182
 rng rn2(2)=0 @exercise attrib.c:509
-rng rn2(3)=2 @passive uhitm.c:6019
+rng rn2(3)=0 @passive uhitm.c:6036
+hero hp=1975
 ret passive 1
-rng rn2(12)=6 @mcalcmove mon.c:1164
-rng rn2(70)=45 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=62 @regen_hp allmain.c:662
-rng rn2(70)=13 @moveloop_core allmain.c:360
+rng rn2(12)=10 @mcalcmove mon.c:1164
+rng rn2(70)=58 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=86 @regen_hp allmain.c:684
+rng rn2(70)=37 @moveloop_core allmain.c:376
 cmd key F
 cmd key l
-rng rn2(19)=1 @exercise attrib.c:509
-rng rnd(20)=2 @hitum uhitm.c:780
-rng rn2(19)=6 @exercise attrib.c:509
-rng rnd(6)=3 @dmgval weapon.c:265
-msg You hit the acid blob.
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=1 @mhitm_knockback uhitm.c:5269
-rng rn2(25)=0 @known_hitum uhitm.c:625
-mon 123 mhp=639
-hero moves=31 track={"cnt":30,"pnt":30,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
-call passive 123 weapon=115 mhitb=1 maliveb=1 aatyp=254 wep_was_destroyed=0
-rng d(1,8)=1 @passive uhitm.c:5886
-rng rn2(2)=0 @passive uhitm.c:5907
-rng rn2(6)=0 @passive_obj uhitm.c:6165
-call erode_obj - obj=115 otyp=27 type=3 ef_flags=1 ostr=-
-ret erode_obj 0
+rng rn2(19)=12 @exercise attrib.c:509
+rng rnd(20)=17 @hitum uhitm.c:780
+msg You miss the acid blob.
+hero moves=32 track={"cnt":31,"pnt":31,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+call passive 84 weapon=76 mhitb=0 maliveb=1 aatyp=254 wep_was_destroyed=0
+rng d(1,8)=7 @passive uhitm.c:5903
 rng rn2(2)=1 @exercise attrib.c:509
-rng rn2(3)=0 @passive uhitm.c:6019
+rng rn2(3)=2 @passive uhitm.c:6036
 ret passive 1
 rng rn2(12)=0 @mcalcmove mon.c:1164
-rng rn2(70)=27 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=38 @regen_hp allmain.c:662
-rng rn2(70)=5 @moveloop_core allmain.c:360
+rng rn2(70)=47 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=78 @regen_hp allmain.c:684
+rng rn2(70)=45 @moveloop_core allmain.c:376
 cmd key F
 cmd key l
-rng rn2(19)=16 @exercise attrib.c:509
-rng rnd(20)=8 @hitum uhitm.c:780
 rng rn2(19)=15 @exercise attrib.c:509
-rng rnd(6)=1 @dmgval weapon.c:265
-msg You hit the acid blob.
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=4 @mhitm_knockback uhitm.c:5269
-rng rn2(25)=17 @known_hitum uhitm.c:625
-mon 123 mhp=637 movement=12
-hero moves=32 track={"cnt":31,"pnt":31,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
-call passive 123 weapon=115 mhitb=1 maliveb=1 aatyp=254 wep_was_destroyed=0
-rng d(1,8)=6 @passive uhitm.c:5886
-rng rn2(2)=1 @passive uhitm.c:5907
-msg You are splashed by the acid blob's acid!
-rng rn2(30)=0 @passive uhitm.c:5920
-rng rn2(5)=3 @erode_armor uhitm.c:137
-rng rn2(5)=0 @erode_armor uhitm.c:137
-rng rn2(5)=3 @erode_armor uhitm.c:137
-rng rn2(5)=3 @erode_armor uhitm.c:137
-rng rn2(5)=3 @erode_armor uhitm.c:137
-rng rn2(5)=0 @erode_armor uhitm.c:137
-rng rn2(5)=4 @erode_armor uhitm.c:137
-rng rn2(5)=3 @erode_armor uhitm.c:137
-rng rn2(5)=4 @erode_armor uhitm.c:137
-rng rn2(5)=1 @erode_armor uhitm.c:137
-rng rn2(6)=2 @passive_obj uhitm.c:6165
+rng rnd(20)=14 @hitum uhitm.c:780
+msg You miss the acid blob.
+mon 84 movement=12
+hero moves=33 track={"cnt":32,"pnt":32,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+call passive 84 weapon=76 mhitb=0 maliveb=1 aatyp=254 wep_was_destroyed=0
+rng d(1,8)=2 @passive uhitm.c:5903
 rng rn2(2)=1 @exercise attrib.c:509
-rng rn2(3)=1 @passive uhitm.c:6019
-hero hp=1968
+rng rn2(3)=0 @passive uhitm.c:6036
 ret passive 1
-rng rn2(5)=0 @distfleeck monmove.c:538
-rng rn2(4)=0 @dochug monmove.c:886
-rng rn2(5)=3 @distfleeck monmove.c:538
-rng rn2(12)=10 @mcalcmove mon.c:1164
-rng rn2(70)=21 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=46 @regen_hp allmain.c:662
-rng rn2(70)=54 @moveloop_core allmain.c:360
+rng rn2(5)=3 @distfleeck monmove.c:539
+rng rn2(4)=2 @dochug monmove.c:887
+rng rn2(12)=7 @mcalcmove mon.c:1164
+rng rn2(70)=60 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=36 @regen_hp allmain.c:684
+rng rn2(70)=46 @moveloop_core allmain.c:376
 cmd key F
 cmd key l
-rng rn2(19)=17 @exercise attrib.c:509
-rng rnd(20)=8 @hitum uhitm.c:780
-rng rn2(19)=6 @exercise attrib.c:509
+rng rn2(19)=0 @exercise attrib.c:509
+rng rnd(20)=16 @hitum uhitm.c:780
+msg You miss the acid blob.
+mon 84 movement=0
+hero moves=34 track={"cnt":33,"pnt":33,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+call passive 84 weapon=76 mhitb=0 maliveb=1 aatyp=254 wep_was_destroyed=0
+rng d(1,8)=1 @passive uhitm.c:5903
+rng rn2(2)=0 @exercise attrib.c:509
+rng rn2(3)=1 @passive uhitm.c:6036
+ret passive 1
+rng rn2(12)=2 @mcalcmove mon.c:1164
+rng rn2(70)=5 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=86 @regen_hp allmain.c:684
+rng rn2(70)=67 @moveloop_core allmain.c:376
+cmd key F
+cmd key l
+rng rn2(19)=15 @exercise attrib.c:509
+rng rnd(20)=13 @hitum uhitm.c:780
+msg You miss the acid blob.
+mon 84 movement=12
+hero moves=35 track={"cnt":34,"pnt":34,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+call passive 84 weapon=76 mhitb=0 maliveb=1 aatyp=254 wep_was_destroyed=0
+rng d(1,8)=1 @passive uhitm.c:5903
+rng rn2(2)=0 @exercise attrib.c:509
+rng rn2(3)=2 @passive uhitm.c:6036
+ret passive 1
+rng rn2(5)=0 @distfleeck monmove.c:539
+rng rn2(4)=1 @dochug monmove.c:887
+rng rn2(12)=0 @mcalcmove mon.c:1164
+rng rn2(70)=68 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=85 @regen_hp allmain.c:684
+rng rn2(70)=33 @moveloop_core allmain.c:376
+cmd key F
+cmd key l
+rng rn2(19)=15 @exercise attrib.c:509
+rng rnd(20)=14 @hitum uhitm.c:780
+msg You miss the acid blob.
+hero moves=36 track={"cnt":35,"pnt":35,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+call passive 84 weapon=76 mhitb=0 maliveb=1 aatyp=254 wep_was_destroyed=0
+rng d(1,8)=2 @passive uhitm.c:5903
+rng rn2(2)=0 @exercise attrib.c:509
+rng rn2(3)=2 @passive uhitm.c:6036
+ret passive 1
+rng rn2(5)=4 @distfleeck monmove.c:539
+rng rn2(4)=3 @dochug monmove.c:887
+rng rn2(12)=8 @mcalcmove mon.c:1164
+rng rn2(70)=3 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=94 @regen_hp allmain.c:684
+rng rn2(70)=65 @moveloop_core allmain.c:376
+cmd key F
+cmd key l
+rng rn2(19)=10 @exercise attrib.c:509
+rng rnd(20)=9 @hitum uhitm.c:780
+rng rn2(19)=14 @exercise attrib.c:509
 rng rnd(6)=6 @dmgval weapon.c:265
 msg You hit the acid blob!
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=3 @mhitm_knockback uhitm.c:5269
-rng rn2(25)=21 @known_hitum uhitm.c:625
-mon 123 mhp=632 movement=0
-hero moves=33 track={"cnt":32,"pnt":32,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
-call passive 123 weapon=115 mhitb=1 maliveb=1 aatyp=254 wep_was_destroyed=0
-rng d(1,8)=7 @passive uhitm.c:5886
-rng rn2(2)=1 @passive uhitm.c:5907
-msg You are splashed by the acid blob's acid!
-rng rn2(30)=19 @passive uhitm.c:5920
-rng rn2(6)=3 @passive_obj uhitm.c:6165
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=4 @mhitm_knockback uhitm.c:5286
+rng rn2(25)=14 @known_hitum uhitm.c:625
+mon 84 mhp=622 movement=0
+hero moves=37 track={"cnt":36,"pnt":36,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+call passive 84 weapon=76 mhitb=1 maliveb=1 aatyp=254 wep_was_destroyed=0
+rng d(1,8)=8 @passive uhitm.c:5903
+rng rn2(2)=0 @passive uhitm.c:5924
+rng rn2(6)=5 @passive_obj uhitm.c:6182
 rng rn2(2)=1 @exercise attrib.c:509
-rng rn2(3)=2 @passive uhitm.c:6019
-hero hp=1961
+rng rn2(3)=0 @passive uhitm.c:6036
 ret passive 1
-rng rn2(12)=6 @mcalcmove mon.c:1164
-rng rn2(70)=51 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=40 @regen_hp allmain.c:662
-rng rn2(70)=50 @moveloop_core allmain.c:360
+rng rn2(12)=9 @mcalcmove mon.c:1164
+rng rn2(70)=16 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=95 @regen_hp allmain.c:684
+rng rn2(70)=29 @moveloop_core allmain.c:376
 cmd key F
 cmd key l
-rng rn2(19)=16 @exercise attrib.c:509
-rng rnd(20)=9 @hitum uhitm.c:780
-rng rn2(19)=9 @exercise attrib.c:509
-rng rnd(6)=5 @dmgval weapon.c:265
+rng rn2(19)=15 @exercise attrib.c:509
+rng rnd(20)=4 @hitum uhitm.c:780
+rng rn2(19)=5 @exercise attrib.c:509
+rng rnd(6)=1 @dmgval weapon.c:265
 msg You hit the acid blob.
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=2 @mhitm_knockback uhitm.c:5269
-rng rn2(25)=13 @known_hitum uhitm.c:625
-mon 123 mhp=628
-hero moves=34 track={"cnt":33,"pnt":33,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
-call passive 123 weapon=115 mhitb=1 maliveb=1 aatyp=254 wep_was_destroyed=0
-rng d(1,8)=6 @passive uhitm.c:5886
-rng rn2(2)=0 @passive uhitm.c:5907
-rng rn2(6)=3 @passive_obj uhitm.c:6165
-rng rn2(2)=1 @exercise attrib.c:509
-rng rn2(3)=0 @passive uhitm.c:6019
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=4 @mhitm_knockback uhitm.c:5286
+rng rn2(25)=5 @known_hitum uhitm.c:625
+mon 84 mhp=620
+hero moves=38 track={"cnt":37,"pnt":37,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+call passive 84 weapon=76 mhitb=1 maliveb=1 aatyp=254 wep_was_destroyed=0
+rng d(1,8)=2 @passive uhitm.c:5903
+rng rn2(2)=0 @passive uhitm.c:5924
+rng rn2(6)=3 @passive_obj uhitm.c:6182
+rng rn2(2)=0 @exercise attrib.c:509
+rng rn2(3)=1 @passive uhitm.c:6036
 ret passive 1
-rng rn2(12)=11 @mcalcmove mon.c:1164
-rng rn2(70)=68 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=10 @regen_hp allmain.c:662
-rng rn2(70)=26 @moveloop_core allmain.c:360
+rng rn2(12)=2 @mcalcmove mon.c:1164
+rng rn2(70)=28 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=65 @regen_hp allmain.c:684
+rng rn2(70)=16 @moveloop_core allmain.c:376
 cmd key F
 cmd key l
 rng rn2(19)=1 @exercise attrib.c:509
-rng rnd(20)=11 @hitum uhitm.c:780
-rng rn2(19)=10 @exercise attrib.c:509
-rng rnd(6)=5 @dmgval weapon.c:265
-msg You hit the acid blob.
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=0 @mhitm_knockback uhitm.c:5269
-rng rn2(25)=16 @known_hitum uhitm.c:625
-mon 123 mhp=624
-hero hp=1962 moves=35 track={"cnt":34,"pnt":34,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
-call passive 123 weapon=115 mhitb=1 maliveb=1 aatyp=254 wep_was_destroyed=0
-rng d(1,8)=2 @passive uhitm.c:5886
-rng rn2(2)=0 @passive uhitm.c:5907
-rng rn2(6)=0 @passive_obj uhitm.c:6165
-call erode_obj - obj=115 otyp=27 type=3 ef_flags=1 ostr=-
-ret erode_obj 0
+rng rnd(20)=6 @hitum uhitm.c:780
+rng rn2(19)=17 @exercise attrib.c:509
+rng rnd(6)=6 @dmgval weapon.c:265
+msg You hit the acid blob!
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=4 @mhitm_knockback uhitm.c:5286
+rng rn2(25)=11 @known_hitum uhitm.c:625
+mon 84 mhp=613 movement=12
+hero moves=39 track={"cnt":38,"pnt":38,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+call passive 84 weapon=76 mhitb=1 maliveb=1 aatyp=254 wep_was_destroyed=0
+rng d(1,8)=3 @passive uhitm.c:5903
+rng rn2(2)=0 @passive uhitm.c:5924
+rng rn2(6)=1 @passive_obj uhitm.c:6182
 rng rn2(2)=0 @exercise attrib.c:509
-rng rn2(3)=2 @passive uhitm.c:6019
+rng rn2(3)=2 @passive uhitm.c:6036
 ret passive 1
-rng rn2(12)=6 @mcalcmove mon.c:1164
-rng rn2(70)=65 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=0 @regen_hp allmain.c:662
-rng rn2(70)=9 @moveloop_core allmain.c:360
+rng rn2(5)=2 @distfleeck monmove.c:539
+rng rn2(4)=0 @dochug monmove.c:887
+rng rn2(5)=4 @distfleeck monmove.c:539
+rng rn2(12)=2 @mcalcmove mon.c:1164
+rng rn2(70)=56 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=14 @regen_hp allmain.c:684
+rng rn2(19)=16 @exercise attrib.c:509
+rng rn2(70)=32 @moveloop_core allmain.c:376
 cmd key F
 cmd key l
-rng rn2(19)=8 @exercise attrib.c:509
+rng rn2(19)=9 @exercise attrib.c:509
+rng rnd(20)=1 @hitum uhitm.c:780
+rng rn2(19)=14 @exercise attrib.c:509
+rng rnd(6)=1 @dmgval weapon.c:265
+msg You hit the acid blob.
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=5 @mhitm_knockback uhitm.c:5286
+rng rn2(25)=0 @known_hitum uhitm.c:625
+mon 84 mhp=611
+hero hp=1976 moves=40 track={"cnt":39,"pnt":39,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+call passive 84 weapon=76 mhitb=1 maliveb=1 aatyp=254 wep_was_destroyed=0
+rng d(1,8)=4 @passive uhitm.c:5903
+rng rn2(2)=1 @passive uhitm.c:5924
+msg You are splashed by the acid blob's acid!
+rng rn2(30)=11 @passive uhitm.c:5937
+rng rn2(6)=4 @passive_obj uhitm.c:6182
+rng rn2(2)=0 @exercise attrib.c:509
+rng rn2(3)=2 @passive uhitm.c:6036
+hero hp=1972
+ret passive 1
+rng rn2(5)=3 @distfleeck monmove.c:539
+rng rn2(4)=0 @dochug monmove.c:887
+rng rn2(5)=1 @distfleeck monmove.c:539
+rng rn2(12)=0 @mcalcmove mon.c:1164
+rng rn2(70)=7 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=23 @regen_hp allmain.c:684
+rng rn2(70)=19 @moveloop_core allmain.c:376
+cmd key F
+cmd key l
+rng rn2(19)=9 @exercise attrib.c:509
+rng rnd(20)=2 @hitum uhitm.c:780
+rng rn2(19)=3 @exercise attrib.c:509
+rng rnd(6)=2 @dmgval weapon.c:265
+msg You hit the acid blob.
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=2 @mhitm_knockback uhitm.c:5286
+rng rn2(25)=20 @known_hitum uhitm.c:625
+mon 84 mhp=609
+hero moves=41 track={"cnt":40,"pnt":40,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+call passive 84 weapon=76 mhitb=1 maliveb=1 aatyp=254 wep_was_destroyed=0
+rng d(1,8)=1 @passive uhitm.c:5903
+rng rn2(2)=1 @passive uhitm.c:5924
+msg You are splashed by the acid blob's acid!
+rng rn2(30)=9 @passive uhitm.c:5937
+rng rn2(6)=2 @passive_obj uhitm.c:6182
+rng rn2(2)=1 @exercise attrib.c:509
+rng rn2(3)=0 @passive uhitm.c:6036
+hero hp=1971
+ret passive 1
+rng rn2(5)=2 @distfleeck monmove.c:539
+rng rn2(4)=1 @dochug monmove.c:887
+rng rn2(12)=4 @mcalcmove mon.c:1164
+rng rn2(70)=5 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=51 @regen_hp allmain.c:684
+rng rn2(70)=42 @moveloop_core allmain.c:376
+cmd key F
+cmd key l
+rng rn2(19)=11 @exercise attrib.c:509
 rng rnd(20)=20 @hitum uhitm.c:780
 msg You miss the acid blob.
-hero hp=1963 moves=36 track={"cnt":35,"pnt":35,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
-call passive 123 weapon=115 mhitb=0 maliveb=1 aatyp=254 wep_was_destroyed=0
-rng d(1,8)=6 @passive uhitm.c:5886
+mon 84 movement=0
+hero moves=42 track={"cnt":41,"pnt":41,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+call passive 84 weapon=76 mhitb=0 maliveb=1 aatyp=254 wep_was_destroyed=0
+rng d(1,8)=2 @passive uhitm.c:5903
 rng rn2(2)=0 @exercise attrib.c:509
-rng rn2(3)=2 @passive uhitm.c:6019
+rng rn2(3)=1 @passive uhitm.c:6036
 ret passive 1
 rng rn2(12)=11 @mcalcmove mon.c:1164
-rng rn2(70)=51 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=84 @regen_hp allmain.c:662
-rng rn2(70)=28 @moveloop_core allmain.c:360
+rng rn2(70)=50 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=42 @regen_hp allmain.c:684
+rng rn2(70)=56 @moveloop_core allmain.c:376
 cmd key F
 cmd key l
 rng rn2(19)=4 @exercise attrib.c:509
+rng rnd(20)=2 @hitum uhitm.c:780
+rng rn2(19)=5 @exercise attrib.c:509
+rng rnd(6)=1 @dmgval weapon.c:265
+msg You hit the acid blob.
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=4 @mhitm_knockback uhitm.c:5286
+rng rn2(25)=3 @known_hitum uhitm.c:625
+mon 84 mhp=607
+hero moves=43 track={"cnt":42,"pnt":42,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+call passive 84 weapon=76 mhitb=1 maliveb=1 aatyp=254 wep_was_destroyed=0
+rng d(1,8)=6 @passive uhitm.c:5903
+rng rn2(2)=0 @passive uhitm.c:5924
+rng rn2(6)=0 @passive_obj uhitm.c:6182
+call erode_obj - obj=76 otyp=27 type=3 ef_flags=1 ostr=-
+msg Your spear corrodes further!
+hero pack=[{"o_id":76,"otyp":27,"quan":1,"spe":1,"corpsenm":-1,"owt":30,"oeroded2":2,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":256,"invlet":97},{"o_id":78,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":1024,"invlet":98},{"o_id":80,"otyp":150,"quan":1,"spe":3,"corpsenm":-1,"owt":30,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":8,"invlet":99},{"o_id":82,"otyp":293,"quan":2,"spe":0,"corpsenm":-1,"owt":40,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":100}]
+ret erode_obj 2
+rng rn2(2)=1 @exercise attrib.c:509
+rng rn2(3)=1 @passive uhitm.c:6036
+ret passive 1
+rng rn2(12)=1 @mcalcmove mon.c:1164
+rng rn2(70)=31 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=95 @regen_hp allmain.c:684
+rng rn2(70)=28 @moveloop_core allmain.c:376
+cmd key F
+cmd key l
+rng rn2(19)=16 @exercise attrib.c:509
+rng rnd(20)=2 @hitum uhitm.c:780
+rng rn2(19)=8 @exercise attrib.c:509
+rng rnd(6)=3 @dmgval weapon.c:265
+msg You hit the acid blob.
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=0 @mhitm_knockback uhitm.c:5286
+rng rn2(25)=16 @known_hitum uhitm.c:625
+mon 84 mhp=604 movement=12
+hero moves=44 track={"cnt":43,"pnt":43,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+call passive 84 weapon=76 mhitb=1 maliveb=1 aatyp=254 wep_was_destroyed=0
+rng d(1,8)=7 @passive uhitm.c:5903
+rng rn2(2)=1 @passive uhitm.c:5924
+msg You are splashed by the acid blob's acid!
+rng rn2(30)=16 @passive uhitm.c:5937
+rng rn2(6)=4 @passive_obj uhitm.c:6182
+rng rn2(2)=0 @exercise attrib.c:509
+rng rn2(3)=0 @passive uhitm.c:6036
+hero hp=1964
+ret passive 1
+rng rn2(5)=2 @distfleeck monmove.c:539
+rng rn2(4)=0 @dochug monmove.c:887
+rng rn2(5)=4 @distfleeck monmove.c:539
+rng rn2(12)=9 @mcalcmove mon.c:1164
+rng rn2(70)=6 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=69 @regen_hp allmain.c:684
+rng rn2(70)=38 @moveloop_core allmain.c:376
+rng rn2(31)=3 @moveloop_core allmain.c:431
+cmd key F
+cmd key l
+rng rn2(19)=18 @exercise attrib.c:509
+rng rnd(20)=9 @hitum uhitm.c:780
+rng rn2(19)=12 @exercise attrib.c:509
+rng rnd(6)=1 @dmgval weapon.c:265
+msg You hit the acid blob.
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=1 @mhitm_knockback uhitm.c:5286
+rng rn2(25)=24 @known_hitum uhitm.c:625
+mon 84 mhp=602 movement=0
+hero moves=45 track={"cnt":44,"pnt":44,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+call passive 84 weapon=76 mhitb=1 maliveb=1 aatyp=254 wep_was_destroyed=0
+rng d(1,8)=6 @passive uhitm.c:5903
+rng rn2(2)=1 @passive uhitm.c:5924
+msg You are splashed by the acid blob's acid!
+rng rn2(30)=23 @passive uhitm.c:5937
+rng rn2(6)=1 @passive_obj uhitm.c:6182
+rng rn2(2)=1 @exercise attrib.c:509
+rng rn2(3)=0 @passive uhitm.c:6036
+hero hp=1958
+ret passive 1
+rng rn2(12)=8 @mcalcmove mon.c:1164
+rng rn2(70)=7 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=51 @regen_hp allmain.c:684
+rng rn2(70)=48 @moveloop_core allmain.c:376
+cmd key F
+cmd key l
+rng rn2(19)=13 @exercise attrib.c:509
+rng rnd(20)=16 @hitum uhitm.c:780
+msg You miss the acid blob.
+hero moves=46 track={"cnt":45,"pnt":45,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+call passive 84 weapon=76 mhitb=0 maliveb=1 aatyp=254 wep_was_destroyed=0
+rng d(1,8)=1 @passive uhitm.c:5903
+rng rn2(2)=1 @exercise attrib.c:509
+rng rn2(3)=2 @passive uhitm.c:6036
+ret passive 1
+rng rn2(12)=1 @mcalcmove mon.c:1164
+rng rn2(70)=47 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=3 @regen_hp allmain.c:684
+rng rn2(70)=65 @moveloop_core allmain.c:376
+cmd key F
+cmd key l
+rng rn2(19)=15 @exercise attrib.c:509
+rng rnd(20)=1 @hitum uhitm.c:780
+rng rn2(19)=11 @exercise attrib.c:509
+rng rnd(6)=3 @dmgval weapon.c:265
+msg You hit the acid blob.
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=2 @mhitm_knockback uhitm.c:5286
+rng rn2(25)=5 @known_hitum uhitm.c:625
+mon 84 mhp=599 movement=12
+hero hp=1959 moves=47 track={"cnt":46,"pnt":46,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+call passive 84 weapon=76 mhitb=1 maliveb=1 aatyp=254 wep_was_destroyed=0
+rng d(1,8)=3 @passive uhitm.c:5903
+rng rn2(2)=1 @passive uhitm.c:5924
+msg You are splashed by the acid blob's acid!
+rng rn2(30)=4 @passive uhitm.c:5937
+rng rn2(6)=3 @passive_obj uhitm.c:6182
+rng rn2(2)=1 @exercise attrib.c:509
+rng rn2(3)=2 @passive uhitm.c:6036
+hero hp=1956
+ret passive 1
+rng rn2(5)=2 @distfleeck monmove.c:539
+rng rn2(4)=1 @dochug monmove.c:887
+rng rn2(12)=5 @mcalcmove mon.c:1164
+rng rn2(70)=34 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=42 @regen_hp allmain.c:684
+rng rn2(70)=4 @moveloop_core allmain.c:376
+cmd key F
+cmd key l
+rng rn2(19)=3 @exercise attrib.c:509
 rng rnd(20)=14 @hitum uhitm.c:780
 msg You miss the acid blob.
-hero moves=37 track={"cnt":36,"pnt":36,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
-call passive 123 weapon=115 mhitb=0 maliveb=1 aatyp=254 wep_was_destroyed=0
-rng d(1,8)=5 @passive uhitm.c:5886
+mon 84 movement=0
+hero moves=48 track={"cnt":47,"pnt":47,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+call passive 84 weapon=76 mhitb=0 maliveb=1 aatyp=254 wep_was_destroyed=0
+rng d(1,8)=7 @passive uhitm.c:5903
 rng rn2(2)=0 @exercise attrib.c:509
-rng rn2(3)=0 @passive uhitm.c:6019
+rng rn2(3)=2 @passive uhitm.c:6036
 ret passive 1
-rng rn2(12)=5 @mcalcmove mon.c:1164
-rng rn2(70)=3 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=89 @regen_hp allmain.c:662
-rng rn2(70)=69 @moveloop_core allmain.c:360
+rng rn2(12)=0 @mcalcmove mon.c:1164
+rng rn2(70)=31 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=71 @regen_hp allmain.c:684
+rng rn2(70)=41 @moveloop_core allmain.c:376
+cmd key F
+cmd key l
+rng rn2(19)=6 @exercise attrib.c:509
+rng rnd(20)=14 @hitum uhitm.c:780
+msg You miss the acid blob.
+mon 84 movement=12
+hero moves=49 track={"cnt":48,"pnt":48,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+call passive 84 weapon=76 mhitb=0 maliveb=1 aatyp=254 wep_was_destroyed=0
+rng d(1,8)=1 @passive uhitm.c:5903
+rng rn2(2)=1 @exercise attrib.c:509
+rng rn2(3)=1 @passive uhitm.c:6036
+ret passive 1
+rng rn2(5)=1 @distfleeck monmove.c:539
+rng rn2(4)=0 @dochug monmove.c:887
+rng rn2(5)=0 @distfleeck monmove.c:539
+rng rn2(12)=6 @mcalcmove mon.c:1164
+rng rn2(70)=46 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=29 @regen_hp allmain.c:684
+rng rn2(19)=4 @exercise attrib.c:509
+rng rn2(70)=7 @moveloop_core allmain.c:376
 cmd key F
 cmd key l
 rng rn2(19)=14 @exercise attrib.c:509
 rng rnd(20)=13 @hitum uhitm.c:780
 msg You miss the acid blob.
-hero moves=38 track={"cnt":37,"pnt":37,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
-call passive 123 weapon=115 mhitb=0 maliveb=1 aatyp=254 wep_was_destroyed=0
-rng d(1,8)=4 @passive uhitm.c:5886
+mon 84 movement=0
+hero moves=50 track={"cnt":49,"pnt":49,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+call passive 84 weapon=76 mhitb=0 maliveb=1 aatyp=254 wep_was_destroyed=0
+rng d(1,8)=4 @passive uhitm.c:5903
 rng rn2(2)=1 @exercise attrib.c:509
-rng rn2(3)=2 @passive uhitm.c:6019
+rng rn2(3)=1 @passive uhitm.c:6036
 ret passive 1
-rng rn2(12)=3 @mcalcmove mon.c:1164
-rng rn2(70)=38 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=57 @regen_hp allmain.c:662
-rng rn2(70)=49 @moveloop_core allmain.c:360
-cmd key F
-cmd key l
-rng rn2(19)=17 @exercise attrib.c:509
-rng rnd(20)=8 @hitum uhitm.c:780
-rng rn2(19)=4 @exercise attrib.c:509
-rng rnd(6)=1 @dmgval weapon.c:265
-msg You hit the acid blob.
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=4 @mhitm_knockback uhitm.c:5269
-rng rn2(25)=15 @known_hitum uhitm.c:625
-mon 123 mhp=622
-hero moves=39 track={"cnt":38,"pnt":38,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
-call passive 123 weapon=115 mhitb=1 maliveb=1 aatyp=254 wep_was_destroyed=0
-rng d(1,8)=8 @passive uhitm.c:5886
-rng rn2(2)=0 @passive uhitm.c:5907
-rng rn2(6)=2 @passive_obj uhitm.c:6165
-rng rn2(2)=1 @exercise attrib.c:509
-rng rn2(3)=1 @passive uhitm.c:6019
-ret passive 1
-rng rn2(12)=8 @mcalcmove mon.c:1164
-rng rn2(70)=62 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=47 @regen_hp allmain.c:662
-rng rn2(19)=3 @exercise attrib.c:509
-rng rn2(70)=52 @moveloop_core allmain.c:360
-cmd key F
-cmd key l
-rng rn2(19)=1 @exercise attrib.c:509
-rng rnd(20)=1 @hitum uhitm.c:780
-rng rn2(19)=10 @exercise attrib.c:509
-rng rnd(6)=3 @dmgval weapon.c:265
-msg You hit the acid blob.
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=1 @mhitm_knockback uhitm.c:5269
-rng rn2(25)=19 @known_hitum uhitm.c:625
-mon 123 mhp=620
-hero moves=40 track={"cnt":39,"pnt":39,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
-call passive 123 weapon=115 mhitb=1 maliveb=1 aatyp=254 wep_was_destroyed=0
-rng d(1,8)=5 @passive uhitm.c:5886
-rng rn2(2)=1 @passive uhitm.c:5907
-msg You are splashed by the acid blob's acid!
-rng rn2(30)=22 @passive uhitm.c:5920
-rng rn2(6)=0 @passive_obj uhitm.c:6165
-hero hp=1958
-call erode_obj - obj=115 otyp=27 type=3 ef_flags=1 ostr=-
-ret erode_obj 0
-rng rn2(2)=1 @exercise attrib.c:509
-rng rn2(3)=1 @passive uhitm.c:6019
-ret passive 1
-rng rn2(12)=1 @mcalcmove mon.c:1164
-rng rn2(70)=31 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=95 @regen_hp allmain.c:662
-rng rn2(70)=28 @moveloop_core allmain.c:360
-cmd key F
-cmd key l
-rng rn2(19)=16 @exercise attrib.c:509
-rng rnd(20)=2 @hitum uhitm.c:780
-rng rn2(19)=8 @exercise attrib.c:509
-rng rnd(6)=3 @dmgval weapon.c:265
-msg You hit the acid blob.
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=0 @mhitm_knockback uhitm.c:5269
-rng rn2(25)=16 @known_hitum uhitm.c:625
-mon 123 mhp=619 movement=12
-hero moves=41 track={"cnt":40,"pnt":40,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
-call passive 123 weapon=115 mhitb=1 maliveb=1 aatyp=254 wep_was_destroyed=0
-rng d(1,8)=7 @passive uhitm.c:5886
-rng rn2(2)=1 @passive uhitm.c:5907
-msg You are splashed by the acid blob's acid!
-rng rn2(30)=16 @passive uhitm.c:5920
-rng rn2(6)=4 @passive_obj uhitm.c:6165
-rng rn2(2)=0 @exercise attrib.c:509
-rng rn2(3)=0 @passive uhitm.c:6019
-hero hp=1951
-ret passive 1
-rng rn2(5)=2 @distfleeck monmove.c:538
-rng rn2(4)=0 @dochug monmove.c:886
-rng rn2(5)=4 @distfleeck monmove.c:538
-rng rn2(12)=9 @mcalcmove mon.c:1164
-rng rn2(70)=6 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=69 @regen_hp allmain.c:662
-rng rn2(70)=38 @moveloop_core allmain.c:360
+rng rn2(12)=0 @mcalcmove mon.c:1164
+rng rn2(70)=39 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=22 @regen_hp allmain.c:684
+rng rn2(70)=10 @moveloop_core allmain.c:376
 cmd key F
 cmd key l
 rng rn2(19)=13 @exercise attrib.c:509
-rng rnd(20)=14 @hitum uhitm.c:780
-msg You miss the acid blob.
-mon 123 movement=0
-hero moves=42 track={"cnt":41,"pnt":41,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
-call passive 123 weapon=115 mhitb=0 maliveb=1 aatyp=254 wep_was_destroyed=0
-rng d(1,8)=1 @passive uhitm.c:5886
+rng rnd(20)=1 @hitum uhitm.c:780
+rng rn2(19)=0 @exercise attrib.c:509
+rng rnd(6)=3 @dmgval weapon.c:265
+msg You hit the acid blob.
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=3 @mhitm_knockback uhitm.c:5286
+rng rn2(25)=13 @known_hitum uhitm.c:625
+mon 84 mhp=596 movement=12
+hero moves=51 track={"cnt":50,"pnt":50,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+call passive 84 weapon=76 mhitb=1 maliveb=1 aatyp=254 wep_was_destroyed=0
+rng d(1,8)=4 @passive uhitm.c:5903
+rng rn2(2)=0 @passive uhitm.c:5924
+rng rn2(6)=5 @passive_obj uhitm.c:6182
 rng rn2(2)=0 @exercise attrib.c:509
-rng rn2(3)=0 @passive uhitm.c:6019
+rng rn2(3)=2 @passive uhitm.c:6036
 ret passive 1
-rng rn2(12)=1 @mcalcmove mon.c:1164
-rng rn2(70)=33 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=24 @regen_hp allmain.c:662
-rng rn2(70)=61 @moveloop_core allmain.c:360
-cmd key F
-cmd key l
-rng rn2(19)=5 @exercise attrib.c:509
-rng rnd(20)=4 @hitum uhitm.c:780
-rng rn2(19)=4 @exercise attrib.c:509
-rng rnd(6)=2 @dmgval weapon.c:265
-msg You hit the acid blob.
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=2 @mhitm_knockback uhitm.c:5269
-rng rn2(25)=22 @known_hitum uhitm.c:625
-mon 123 mhp=617 movement=12
-hero moves=43 track={"cnt":42,"pnt":42,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
-call passive 123 weapon=115 mhitb=1 maliveb=1 aatyp=254 wep_was_destroyed=0
-rng d(1,8)=4 @passive uhitm.c:5886
-rng rn2(2)=0 @passive uhitm.c:5907
-rng rn2(6)=2 @passive_obj uhitm.c:6165
-rng rn2(2)=1 @exercise attrib.c:509
-rng rn2(3)=1 @passive uhitm.c:6019
-ret passive 1
-rng rn2(5)=3 @distfleeck monmove.c:538
-rng rn2(4)=3 @dochug monmove.c:886
-rng rn2(12)=1 @mcalcmove mon.c:1164
-rng rn2(70)=47 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=3 @regen_hp allmain.c:662
-rng rn2(70)=65 @moveloop_core allmain.c:360
-rng rn2(31)=9 @moveloop_core allmain.c:415
-cmd key F
-cmd key l
-rng rn2(19)=10 @exercise attrib.c:509
-rng rnd(20)=2 @hitum uhitm.c:780
-rng rn2(19)=11 @exercise attrib.c:509
-rng rnd(6)=4 @dmgval weapon.c:265
-msg You hit the acid blob.
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=5 @mhitm_knockback uhitm.c:5269
-rng rn2(25)=16 @known_hitum uhitm.c:625
-mon 123 mhp=614
-hero hp=1952 moves=44 track={"cnt":43,"pnt":43,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
-call passive 123 weapon=115 mhitb=1 maliveb=1 aatyp=254 wep_was_destroyed=0
-rng d(1,8)=2 @passive uhitm.c:5886
-rng rn2(2)=0 @passive uhitm.c:5907
-rng rn2(6)=3 @passive_obj uhitm.c:6165
-rng rn2(2)=1 @exercise attrib.c:509
-rng rn2(3)=2 @passive uhitm.c:6019
-ret passive 1
-rng rn2(5)=2 @distfleeck monmove.c:538
-rng rn2(4)=1 @dochug monmove.c:886
-rng rn2(12)=5 @mcalcmove mon.c:1164
-rng rn2(70)=34 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=42 @regen_hp allmain.c:662
-rng rn2(70)=4 @moveloop_core allmain.c:360
+rng rn2(5)=0 @distfleeck monmove.c:539
+rng rn2(4)=0 @dochug monmove.c:887
+rng rn2(5)=1 @distfleeck monmove.c:539
+rng rn2(12)=0 @mcalcmove mon.c:1164
+rng rn2(70)=21 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=11 @regen_hp allmain.c:684
+rng rn2(70)=14 @moveloop_core allmain.c:376
 cmd key F
 cmd key l
 rng rn2(19)=3 @exercise attrib.c:509
-rng rnd(20)=14 @hitum uhitm.c:780
-msg You miss the acid blob.
-mon 123 movement=0
-hero moves=45 track={"cnt":44,"pnt":44,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
-call passive 123 weapon=115 mhitb=0 maliveb=1 aatyp=254 wep_was_destroyed=0
-rng d(1,8)=7 @passive uhitm.c:5886
-rng rn2(2)=0 @exercise attrib.c:509
-rng rn2(3)=2 @passive uhitm.c:6019
-ret passive 1
-rng rn2(12)=0 @mcalcmove mon.c:1164
-rng rn2(70)=31 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=71 @regen_hp allmain.c:662
-rng rn2(70)=41 @moveloop_core allmain.c:360
-cmd key F
-cmd key l
-rng rn2(19)=6 @exercise attrib.c:509
-rng rnd(20)=14 @hitum uhitm.c:780
-msg You miss the acid blob.
-mon 123 movement=12
-hero moves=46 track={"cnt":45,"pnt":45,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
-call passive 123 weapon=115 mhitb=0 maliveb=1 aatyp=254 wep_was_destroyed=0
-rng d(1,8)=1 @passive uhitm.c:5886
-rng rn2(2)=1 @exercise attrib.c:509
-rng rn2(3)=1 @passive uhitm.c:6019
-ret passive 1
-rng rn2(5)=1 @distfleeck monmove.c:538
-rng rn2(4)=0 @dochug monmove.c:886
-rng rn2(5)=0 @distfleeck monmove.c:538
-rng rn2(12)=6 @mcalcmove mon.c:1164
-rng rn2(70)=46 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=29 @regen_hp allmain.c:662
-rng rn2(70)=2 @moveloop_core allmain.c:360
-cmd key F
-cmd key l
-rng rn2(19)=10 @exercise attrib.c:509
-rng rnd(20)=6 @hitum uhitm.c:780
+rng rnd(20)=2 @hitum uhitm.c:780
 rng rn2(19)=12 @exercise attrib.c:509
-rng rnd(6)=6 @dmgval weapon.c:265
-msg You hit the acid blob!
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=1 @mhitm_knockback uhitm.c:5269
-rng rn2(25)=18 @known_hitum uhitm.c:625
-mon 123 mhp=609 movement=0
-hero moves=47 track={"cnt":46,"pnt":46,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
-call passive 123 weapon=115 mhitb=1 maliveb=1 aatyp=254 wep_was_destroyed=0
-rng d(1,8)=6 @passive uhitm.c:5886
-rng rn2(2)=0 @passive uhitm.c:5907
-rng rn2(6)=4 @passive_obj uhitm.c:6165
-rng rn2(2)=0 @exercise attrib.c:509
-rng rn2(3)=1 @passive uhitm.c:6019
-ret passive 1
-rng rn2(12)=5 @mcalcmove mon.c:1164
-rng rn2(70)=36 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=30 @regen_hp allmain.c:662
-rng rn2(70)=45 @moveloop_core allmain.c:360
-cmd key F
-cmd key l
-rng rn2(19)=0 @exercise attrib.c:509
-rng rnd(20)=16 @hitum uhitm.c:780
-msg You miss the acid blob.
-hero moves=48 track={"cnt":47,"pnt":47,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
-call passive 123 weapon=115 mhitb=0 maliveb=1 aatyp=254 wep_was_destroyed=0
-rng d(1,8)=3 @passive uhitm.c:5886
-rng rn2(2)=1 @exercise attrib.c:509
-rng rn2(3)=1 @passive uhitm.c:6019
-ret passive 1
-rng rn2(12)=5 @mcalcmove mon.c:1164
-rng rn2(70)=15 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=52 @regen_hp allmain.c:662
-rng rn2(70)=21 @moveloop_core allmain.c:360
-cmd key F
-cmd key l
-rng rn2(19)=0 @exercise attrib.c:509
-rng rnd(20)=12 @hitum uhitm.c:780
-rng rn2(19)=17 @exercise attrib.c:509
-rng rnd(6)=5 @dmgval weapon.c:265
+rng rnd(6)=2 @dmgval weapon.c:265
 msg You hit the acid blob.
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=3 @mhitm_knockback uhitm.c:5269
-rng rn2(25)=3 @known_hitum uhitm.c:625
-mon 123 mhp=605
-hero moves=49 track={"cnt":48,"pnt":48,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
-call passive 123 weapon=115 mhitb=1 maliveb=1 aatyp=254 wep_was_destroyed=0
-rng d(1,8)=6 @passive uhitm.c:5886
-rng rn2(2)=1 @passive uhitm.c:5907
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=4 @mhitm_knockback uhitm.c:5286
+rng rn2(25)=11 @known_hitum uhitm.c:625
+mon 84 mhp=594
+hero hp=1957 moves=52 track={"cnt":51,"pnt":51,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+call passive 84 weapon=76 mhitb=1 maliveb=1 aatyp=254 wep_was_destroyed=0
+rng d(1,8)=3 @passive uhitm.c:5903
+rng rn2(2)=1 @passive uhitm.c:5924
 msg You are splashed by the acid blob's acid!
-rng rn2(30)=16 @passive uhitm.c:5920
-rng rn2(6)=4 @passive_obj uhitm.c:6165
-rng rn2(2)=0 @exercise attrib.c:509
-rng rn2(3)=2 @passive uhitm.c:6019
-hero hp=1946
+rng rn2(30)=0 @passive uhitm.c:5937
+rng rn2(5)=2 @erode_armor uhitm.c:137
+hero hp=1954
+call erode_obj - obj=80 otyp=150 type=3 ef_flags=1 ostr="small shield"
+ret erode_obj 0
+rng rn2(5)=3 @erode_armor uhitm.c:137
+rng rn2(5)=1 @erode_armor uhitm.c:137
+rng rn2(6)=0 @passive_obj uhitm.c:6182
+call erode_obj - obj=76 otyp=27 type=3 ef_flags=1 ostr=-
+msg Your spear corrodes completely!
+hero pack=[{"o_id":76,"otyp":27,"quan":1,"spe":1,"corpsenm":-1,"owt":30,"oeroded2":3,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":256,"invlet":97},{"o_id":78,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":1024,"invlet":98},{"o_id":80,"otyp":150,"quan":1,"spe":3,"corpsenm":-1,"owt":30,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":8,"invlet":99},{"o_id":82,"otyp":293,"quan":2,"spe":0,"corpsenm":-1,"owt":40,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":100}]
+ret erode_obj 2
+rng rn2(2)=1 @exercise attrib.c:509
+rng rn2(3)=0 @passive uhitm.c:6036
 ret passive 1
-rng rn2(12)=6 @mcalcmove mon.c:1164
-rng rn2(70)=32 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=13 @regen_hp allmain.c:662
-rng rn2(19)=11 @exercise attrib.c:509
-rng rn2(70)=38 @moveloop_core allmain.c:360
+rng rn2(5)=3 @distfleeck monmove.c:539
+rng rn2(4)=2 @dochug monmove.c:887
+rng rn2(12)=7 @mcalcmove mon.c:1164
+rng rn2(70)=45 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=50 @regen_hp allmain.c:684
+rng rn2(70)=56 @moveloop_core allmain.c:376
 cmd key F
 cmd key l
-rng rn2(19)=11 @exercise attrib.c:509
-rng rnd(20)=16 @hitum uhitm.c:780
-msg You miss the acid blob.
-hero hp=1947 moves=50 track={"cnt":49,"pnt":49,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
-call passive 123 weapon=115 mhitb=0 maliveb=1 aatyp=254 wep_was_destroyed=0
-rng d(1,8)=3 @passive uhitm.c:5886
-rng rn2(2)=0 @exercise attrib.c:509
-rng rn2(3)=1 @passive uhitm.c:6019
-ret passive 1
-rng rn2(12)=11 @mcalcmove mon.c:1164
-rng rn2(70)=10 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=26 @regen_hp allmain.c:662
-rng rn2(70)=18 @moveloop_core allmain.c:360
-cmd key F
-cmd key l
-rng rn2(19)=7 @exercise attrib.c:509
-rng rnd(20)=7 @hitum uhitm.c:780
+rng rn2(19)=16 @exercise attrib.c:509
+rng rnd(20)=9 @hitum uhitm.c:780
 rng rn2(19)=14 @exercise attrib.c:509
 rng rnd(6)=2 @dmgval weapon.c:265
 msg You hit the acid blob.
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=3 @mhitm_knockback uhitm.c:5269
-rng rn2(25)=3 @known_hitum uhitm.c:625
-mon 123 mhp=603
-hero moves=51 track={"cnt":50,"pnt":50,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
-call passive 123 weapon=115 mhitb=1 maliveb=1 aatyp=254 wep_was_destroyed=0
-rng d(1,8)=6 @passive uhitm.c:5886
-rng rn2(2)=0 @passive uhitm.c:5907
-rng rn2(6)=2 @passive_obj uhitm.c:6165
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=5 @mhitm_knockback uhitm.c:5286
+rng rn2(25)=12 @known_hitum uhitm.c:625
+mon 84 mhp=592 movement=0
+hero moves=53 track={"cnt":52,"pnt":52,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+call passive 84 weapon=76 mhitb=1 maliveb=1 aatyp=254 wep_was_destroyed=0
+rng d(1,8)=3 @passive uhitm.c:5903
+rng rn2(2)=1 @passive uhitm.c:5924
+msg You are splashed by the acid blob's acid!
+rng rn2(30)=12 @passive uhitm.c:5937
+rng rn2(6)=2 @passive_obj uhitm.c:6182
 rng rn2(2)=1 @exercise attrib.c:509
-rng rn2(3)=0 @passive uhitm.c:6019
+rng rn2(3)=0 @passive uhitm.c:6036
+hero hp=1951
 ret passive 1
 rng rn2(12)=0 @mcalcmove mon.c:1164
-rng rn2(70)=47 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=99 @regen_hp allmain.c:662
-rng rn2(70)=45 @moveloop_core allmain.c:360
+rng rn2(70)=47 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=99 @regen_hp allmain.c:684
+rng rn2(70)=45 @moveloop_core allmain.c:376
 cmd key F
 cmd key l
 rng rn2(19)=0 @exercise attrib.c:509
@@ -1199,57 +1207,57 @@ rng rnd(20)=7 @hitum uhitm.c:780
 rng rn2(19)=15 @exercise attrib.c:509
 rng rnd(6)=1 @dmgval weapon.c:265
 msg You hit the acid blob.
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=0 @mhitm_knockback uhitm.c:5269
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=0 @mhitm_knockback uhitm.c:5286
 rng rn2(25)=15 @known_hitum uhitm.c:625
-mon 123 mhp=601 movement=12
-hero moves=52 track={"cnt":51,"pnt":51,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
-call passive 123 weapon=115 mhitb=1 maliveb=1 aatyp=254 wep_was_destroyed=0
-rng d(1,8)=6 @passive uhitm.c:5886
-rng rn2(2)=0 @passive uhitm.c:5907
-rng rn2(6)=3 @passive_obj uhitm.c:6165
+mon 84 mhp=590 movement=12
+hero moves=54 track={"cnt":53,"pnt":53,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+call passive 84 weapon=76 mhitb=1 maliveb=1 aatyp=254 wep_was_destroyed=0
+rng d(1,8)=6 @passive uhitm.c:5903
+rng rn2(2)=0 @passive uhitm.c:5924
+rng rn2(6)=3 @passive_obj uhitm.c:6182
 rng rn2(2)=1 @exercise attrib.c:509
-rng rn2(3)=0 @passive uhitm.c:6019
+rng rn2(3)=0 @passive uhitm.c:6036
 ret passive 1
-rng rn2(5)=2 @distfleeck monmove.c:538
-rng rn2(4)=3 @dochug monmove.c:886
+rng rn2(5)=2 @distfleeck monmove.c:539
+rng rn2(4)=3 @dochug monmove.c:887
 rng rn2(12)=2 @mcalcmove mon.c:1164
-rng rn2(70)=38 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=43 @regen_hp allmain.c:662
-rng rn2(70)=28 @moveloop_core allmain.c:360
+rng rn2(70)=38 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=43 @regen_hp allmain.c:684
+rng rn2(70)=28 @moveloop_core allmain.c:376
 cmd key F
 cmd key l
 rng rn2(19)=9 @exercise attrib.c:509
 rng rnd(20)=17 @hitum uhitm.c:780
 msg You miss the acid blob.
-hero moves=53 track={"cnt":52,"pnt":52,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
-call passive 123 weapon=115 mhitb=0 maliveb=1 aatyp=254 wep_was_destroyed=0
-rng d(1,8)=8 @passive uhitm.c:5886
+hero moves=55 track={"cnt":54,"pnt":54,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+call passive 84 weapon=76 mhitb=0 maliveb=1 aatyp=254 wep_was_destroyed=0
+rng d(1,8)=8 @passive uhitm.c:5903
 rng rn2(2)=0 @exercise attrib.c:509
-rng rn2(3)=2 @passive uhitm.c:6019
+rng rn2(3)=2 @passive uhitm.c:6036
 ret passive 1
-rng rn2(5)=4 @distfleeck monmove.c:538
-rng rn2(4)=1 @dochug monmove.c:886
+rng rn2(5)=4 @distfleeck monmove.c:539
+rng rn2(4)=1 @dochug monmove.c:887
 rng rn2(12)=3 @mcalcmove mon.c:1164
-rng rn2(70)=41 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=20 @regen_hp allmain.c:662
-rng rn2(70)=44 @moveloop_core allmain.c:360
+rng rn2(70)=41 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=20 @regen_hp allmain.c:684
+rng rn2(70)=44 @moveloop_core allmain.c:376
 cmd key F
 cmd key l
 rng rn2(19)=7 @exercise attrib.c:509
 rng rnd(20)=16 @hitum uhitm.c:780
 msg You miss the acid blob.
-mon 123 movement=0
-hero moves=54 track={"cnt":53,"pnt":53,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
-call passive 123 weapon=115 mhitb=0 maliveb=1 aatyp=254 wep_was_destroyed=0
-rng d(1,8)=5 @passive uhitm.c:5886
+mon 84 movement=0
+hero moves=56 track={"cnt":55,"pnt":55,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+call passive 84 weapon=76 mhitb=0 maliveb=1 aatyp=254 wep_was_destroyed=0
+rng d(1,8)=5 @passive uhitm.c:5903
 rng rn2(2)=1 @exercise attrib.c:509
-rng rn2(3)=2 @passive uhitm.c:6019
+rng rn2(3)=2 @passive uhitm.c:6036
 ret passive 1
 rng rn2(12)=4 @mcalcmove mon.c:1164
-rng rn2(70)=13 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=49 @regen_hp allmain.c:662
-rng rn2(70)=43 @moveloop_core allmain.c:360
+rng rn2(70)=13 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=49 @regen_hp allmain.c:684
+rng rn2(70)=43 @moveloop_core allmain.c:376
 cmd key F
 cmd key l
 rng rn2(19)=18 @exercise attrib.c:509
@@ -1257,125 +1265,68 @@ rng rnd(20)=11 @hitum uhitm.c:780
 rng rn2(19)=11 @exercise attrib.c:509
 rng rnd(6)=5 @dmgval weapon.c:265
 msg You hit the acid blob.
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=1 @mhitm_knockback uhitm.c:5269
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=1 @mhitm_knockback uhitm.c:5286
 rng rn2(25)=21 @known_hitum uhitm.c:625
-mon 123 mhp=597
-hero moves=55 track={"cnt":54,"pnt":54,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
-call passive 123 weapon=115 mhitb=1 maliveb=1 aatyp=254 wep_was_destroyed=0
-rng d(1,8)=4 @passive uhitm.c:5886
-rng rn2(2)=1 @passive uhitm.c:5907
+mon 84 mhp=586
+hero moves=57 track={"cnt":56,"pnt":56,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+call passive 84 weapon=76 mhitb=1 maliveb=1 aatyp=254 wep_was_destroyed=0
+rng d(1,8)=4 @passive uhitm.c:5903
+rng rn2(2)=1 @passive uhitm.c:5924
 msg You are splashed by the acid blob's acid!
-rng rn2(30)=12 @passive uhitm.c:5920
-rng rn2(6)=3 @passive_obj uhitm.c:6165
+rng rn2(30)=12 @passive uhitm.c:5937
+rng rn2(6)=3 @passive_obj uhitm.c:6182
 rng rn2(2)=0 @exercise attrib.c:509
-rng rn2(3)=1 @passive uhitm.c:6019
-hero hp=1943
+rng rn2(3)=1 @passive uhitm.c:6036
+hero hp=1947
 ret passive 1
 rng rn2(12)=3 @mcalcmove mon.c:1164
-rng rn2(70)=26 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=23 @regen_hp allmain.c:662
-rng rn2(70)=41 @moveloop_core allmain.c:360
+rng rn2(70)=26 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=23 @regen_hp allmain.c:684
+rng rn2(70)=41 @moveloop_core allmain.c:376
 cmd key F
 cmd key l
 rng rn2(19)=14 @exercise attrib.c:509
 rng rnd(20)=19 @hitum uhitm.c:780
 msg You miss the acid blob.
-hero moves=56 track={"cnt":55,"pnt":55,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
-call passive 123 weapon=115 mhitb=0 maliveb=1 aatyp=254 wep_was_destroyed=0
-rng d(1,8)=3 @passive uhitm.c:5886
+hero moves=58 track={"cnt":57,"pnt":57,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+call passive 84 weapon=76 mhitb=0 maliveb=1 aatyp=254 wep_was_destroyed=0
+rng d(1,8)=3 @passive uhitm.c:5903
 rng rn2(2)=0 @exercise attrib.c:509
-rng rn2(3)=1 @passive uhitm.c:6019
+rng rn2(3)=1 @passive uhitm.c:6036
 ret passive 1
 rng rn2(12)=7 @mcalcmove mon.c:1164
-rng rn2(70)=62 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=25 @regen_hp allmain.c:662
-rng rn2(70)=68 @moveloop_core allmain.c:360
+rng rn2(70)=62 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=25 @regen_hp allmain.c:684
+rng rn2(70)=68 @moveloop_core allmain.c:376
 cmd key F
 cmd key l
 rng rn2(19)=3 @exercise attrib.c:509
 rng rnd(20)=14 @hitum uhitm.c:780
 msg You miss the acid blob.
-hero moves=57 track={"cnt":56,"pnt":56,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
-call passive 123 weapon=115 mhitb=0 maliveb=1 aatyp=254 wep_was_destroyed=0
-rng d(1,8)=8 @passive uhitm.c:5886
+hero moves=59 track={"cnt":58,"pnt":58,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+call passive 84 weapon=76 mhitb=0 maliveb=1 aatyp=254 wep_was_destroyed=0
+rng d(1,8)=8 @passive uhitm.c:5903
 rng rn2(2)=1 @exercise attrib.c:509
-rng rn2(3)=2 @passive uhitm.c:6019
+rng rn2(3)=2 @passive uhitm.c:6036
 ret passive 1
 rng rn2(12)=8 @mcalcmove mon.c:1164
-rng rn2(70)=58 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=99 @regen_hp allmain.c:662
-rng rn2(70)=29 @moveloop_core allmain.c:360
-cmd key F
-cmd key l
-rng rn2(19)=1 @exercise attrib.c:509
-rng rnd(20)=2 @hitum uhitm.c:780
-rng rn2(19)=9 @exercise attrib.c:509
-rng rnd(6)=5 @dmgval weapon.c:265
-msg You hit the acid blob.
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=1 @mhitm_knockback uhitm.c:5269
-rng rn2(25)=15 @known_hitum uhitm.c:625
-mon 123 mhp=593
-hero moves=58 track={"cnt":57,"pnt":57,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
-call passive 123 weapon=115 mhitb=1 maliveb=1 aatyp=254 wep_was_destroyed=0
-rng d(1,8)=7 @passive uhitm.c:5886
-rng rn2(2)=0 @passive uhitm.c:5907
-rng rn2(6)=3 @passive_obj uhitm.c:6165
-rng rn2(2)=1 @exercise attrib.c:509
-rng rn2(3)=1 @passive uhitm.c:6019
-ret passive 1
-rng rn2(12)=6 @mcalcmove mon.c:1164
-rng rn2(70)=32 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=23 @regen_hp allmain.c:662
-rng rn2(70)=58 @moveloop_core allmain.c:360
-cmd key F
-cmd key l
-rng rn2(19)=9 @exercise attrib.c:509
-rng rnd(20)=12 @hitum uhitm.c:780
-rng rn2(19)=15 @exercise attrib.c:509
-rng rnd(6)=4 @dmgval weapon.c:265
-msg You hit the acid blob.
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=1 @mhitm_knockback uhitm.c:5269
-rng rn2(25)=22 @known_hitum uhitm.c:625
-mon 123 mhp=590
-hero moves=59 track={"cnt":58,"pnt":58,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
-call passive 123 weapon=115 mhitb=1 maliveb=1 aatyp=254 wep_was_destroyed=0
-rng d(1,8)=4 @passive uhitm.c:5886
-rng rn2(2)=0 @passive uhitm.c:5907
-rng rn2(6)=2 @passive_obj uhitm.c:6165
-rng rn2(2)=1 @exercise attrib.c:509
-rng rn2(3)=1 @passive uhitm.c:6019
-ret passive 1
-rng rn2(12)=10 @mcalcmove mon.c:1164
-rng rn2(70)=21 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=79 @regen_hp allmain.c:662
-rng rn2(19)=15 @exercise attrib.c:509
-rng rn2(70)=15 @moveloop_core allmain.c:360
-cmd key F
-cmd key l
-rng rn2(19)=3 @exercise attrib.c:509
-rng rnd(20)=8 @hitum uhitm.c:780
+rng rn2(70)=58 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=99 @regen_hp allmain.c:684
 rng rn2(19)=4 @exercise attrib.c:509
-rng rnd(6)=1 @dmgval weapon.c:265
-msg You hit the acid blob.
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=4 @mhitm_knockback uhitm.c:5269
-rng rn2(25)=24 @known_hitum uhitm.c:625
-mon 123 mhp=588
+rng rn2(70)=40 @moveloop_core allmain.c:376
+cmd key F
+cmd key l
+rng rn2(19)=5 @exercise attrib.c:509
+rng rnd(20)=15 @hitum uhitm.c:780
+msg You miss the acid blob.
 hero moves=60 track={"cnt":59,"pnt":59,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
-call passive 123 weapon=115 mhitb=1 maliveb=1 aatyp=254 wep_was_destroyed=0
-rng d(1,8)=5 @passive uhitm.c:5886
-rng rn2(2)=1 @passive uhitm.c:5907
-msg You are splashed by the acid blob's acid!
-rng rn2(30)=14 @passive uhitm.c:5920
-rng rn2(6)=4 @passive_obj uhitm.c:6165
+call passive 84 weapon=76 mhitb=0 maliveb=1 aatyp=254 wep_was_destroyed=0
+rng d(1,8)=5 @passive uhitm.c:5903
 rng rn2(2)=0 @exercise attrib.c:509
-rng rn2(3)=0 @passive uhitm.c:6019
-hero hp=1938
+rng rn2(3)=1 @passive uhitm.c:6036
 ret passive 1
-rng rn2(12)=6 @mcalcmove mon.c:1164
-rng rn2(70)=35 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=56 @regen_hp allmain.c:662
-rng rn2(70)=31 @moveloop_core allmain.c:360
+rng rn2(12)=3 @mcalcmove mon.c:1164
+rng rn2(70)=60 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=66 @regen_hp allmain.c:684
+rng rn2(70)=63 @moveloop_core allmain.c:376

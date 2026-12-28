@@ -24,6 +24,7 @@
 # debug_flags: mongen=off hunger=off
 # seed: 207418806
 # now: 1797163200
+# script-hash: 593d5ee5a7931403
 # end-St: 18/08
 # end-Dx: 12
 # end-Co: 18
@@ -65,6 +66,7 @@ level row 18 typ=20202P{77}20 flags=0O0800{68}0100{8}08 bits=000006{77}00 seenv=
 level row 19 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
 level row 20 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
 level doors n=0
+level dest updest=[10,5,10,5,-1,-1,-1,-1] dndest=[10,5,10,5,-1,-1,-1,-1]
 level stair 70,18 up=1 ladder=0 to=7,5 traversed=0
 level floor 51
 level regions n=0 list=[]
@@ -78,17 +80,17 @@ cmd yn a
 ask In what direction?
 cmd yn j
 rng rn2(19)=3 @exercise attrib.c:509
-rng rn2(8)=2 @weffects zap.c:3449
+rng rn2(8)=2 @weffects zap.c:3485
 msg Klick!
 rng rn2(19)=3 @exercise attrib.c:509
-rng rn2(70)=39 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=31 @moveloop_core allmain.c:360
-rng rn2(31)=5 @moveloop_core allmain.c:415
+rng rn2(70)=39 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=31 @moveloop_core allmain.c:376
+rng rn2(31)=5 @moveloop_core allmain.c:431
 sq 10 6 pile=[{"o_id":51,"otyp":214,"quan":1,"spe":0,"corpsenm":-1,"owt":412,"known":1,"age":1,"contents":[{"o_id":60,"otyp":381,"quan":1,"spe":0,"corpsenm":-1,"owt":50,"known":1,"age":1},{"o_id":58,"otyp":327,"quan":1,"spe":0,"corpsenm":-1,"owt":5,"known":1,"age":1},{"o_id":56,"otyp":285,"quan":1,"spe":1,"corpsenm":-1,"owt":5,"known":1,"age":1},{"o_id":55,"otyp":466,"quan":1,"spe":0,"corpsenm":0,"owt":1,"known":1,"age":1},{"o_id":53,"otyp":438,"quan":82,"spe":0,"corpsenm":-1,"owt":1,"known":1,"age":1}]}]
 hero moves=2 track={"cnt":1,"pnt":1,"sq":[[10,5]]} pack=[{"o_id":49,"otyp":425,"quan":1,"spe":7,"corpsenm":-1,"owt":7,"dknown":1,"age":1,"invlet":97}]
 cmd key s
-rng rn2(70)=32 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=14 @moveloop_core allmain.c:360
+rng rn2(70)=32 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=14 @moveloop_core allmain.c:376
 hero moves=3 track={"cnt":2,"pnt":2,"sq":[[10,5],[10,5]]}
 cmd key z
 ask What do you want to zap? [a or ?*]
@@ -96,11 +98,11 @@ cmd yn a
 ask In what direction?
 cmd yn l
 rng rn2(19)=14 @exercise attrib.c:509
-rng rn2(8)=3 @weffects zap.c:3449
-rng rn2(70)=5 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=65 @moveloop_core allmain.c:360
+rng rn2(8)=3 @weffects zap.c:3485
+rng rn2(70)=5 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=65 @moveloop_core allmain.c:376
 hero moves=4 track={"cnt":3,"pnt":3,"sq":[[10,5],[10,5],[10,5]]} pack=[{"o_id":49,"otyp":425,"quan":1,"spe":6,"corpsenm":-1,"owt":7,"dknown":1,"age":1,"invlet":97}]
 cmd key s
-rng rn2(70)=8 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=19 @moveloop_core allmain.c:360
+rng rn2(70)=8 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=19 @moveloop_core allmain.c:376
 hero moves=5 track={"cnt":4,"pnt":4,"sq":[[10,5],[10,5],[10,5],[10,5]]}

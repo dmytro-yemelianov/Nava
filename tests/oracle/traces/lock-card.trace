@@ -24,6 +24,7 @@
 # debug_flags: mongen=off hunger=off
 # seed: 922324070
 # now: 1797163200
+# script-hash: 9a1fcfd0460abb35
 # end-St: 18/02
 # end-Dx: 10
 # end-Co: 16
@@ -65,6 +66,7 @@ level row 18 typ=20202P{77}20 flags=0O0800{68}0100{8}08 bits=000006{77}00 seenv=
 level row 19 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
 level row 20 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
 level doors n=0
+level dest updest=[10,5,10,5,-1,-1,-1,-1] dndest=[10,5,10,5,-1,-1,-1,-1]
 level stair 70,18 up=1 ladder=0 to=7,5 traversed=0
 level floor
 level regions n=0 list=[]
@@ -78,68 +80,68 @@ ask In what direction?
 cmd yn l
 ask Unlock it?
 cmd yn y
-rng rn2(70)=47 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(70)=21 @moveloop_core allmain.c:360
+rng rn2(70)=47 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(70)=21 @moveloop_core allmain.c:376
 rng rn2(100)=94 @picklock lock.c:98
-rng rn2(70)=31 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(70)=55 @moveloop_core allmain.c:360
+rng rn2(70)=31 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(70)=55 @moveloop_core allmain.c:376
 rng rn2(100)=39 @picklock lock.c:98
-rng rn2(70)=9 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(70)=56 @moveloop_core allmain.c:360
+rng rn2(70)=9 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(70)=56 @moveloop_core allmain.c:376
 rng rn2(100)=78 @picklock lock.c:98
-rng rn2(70)=22 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(70)=57 @moveloop_core allmain.c:360
-rng rn2(31)=4 @moveloop_core allmain.c:415
+rng rn2(70)=22 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(70)=57 @moveloop_core allmain.c:376
+rng rn2(31)=4 @moveloop_core allmain.c:431
 rng rn2(100)=68 @picklock lock.c:98
-rng rn2(70)=50 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(70)=31 @moveloop_core allmain.c:360
+rng rn2(70)=50 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(70)=31 @moveloop_core allmain.c:376
 rng rn2(100)=82 @picklock lock.c:98
-rng rn2(70)=47 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(70)=53 @moveloop_core allmain.c:360
+rng rn2(70)=47 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(70)=53 @moveloop_core allmain.c:376
 rng rn2(100)=33 @picklock lock.c:98
-rng rn2(70)=24 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(70)=23 @moveloop_core allmain.c:360
+rng rn2(70)=24 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(70)=23 @moveloop_core allmain.c:376
 rng rn2(100)=83 @picklock lock.c:98
-rng rn2(70)=58 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(70)=3 @moveloop_core allmain.c:360
+rng rn2(70)=58 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(70)=3 @moveloop_core allmain.c:376
 rng rn2(100)=63 @picklock lock.c:98
-rng rn2(70)=10 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=10 @maybe_generate_rnd_mon allmain.c:175
 rng rn2(19)=6 @exercise attrib.c:509
-rng rn2(70)=57 @moveloop_core allmain.c:360
+rng rn2(70)=57 @moveloop_core allmain.c:376
 rng rn2(100)=50 @picklock lock.c:98
-rng rn2(70)=64 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(70)=56 @moveloop_core allmain.c:360
+rng rn2(70)=64 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(70)=56 @moveloop_core allmain.c:376
 rng rn2(100)=29 @picklock lock.c:98
-rng rn2(70)=28 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(70)=38 @moveloop_core allmain.c:360
+rng rn2(70)=28 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(70)=38 @moveloop_core allmain.c:376
 rng rn2(100)=97 @picklock lock.c:98
-rng rn2(70)=47 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(70)=44 @moveloop_core allmain.c:360
+rng rn2(70)=47 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(70)=44 @moveloop_core allmain.c:376
 rng rn2(100)=32 @picklock lock.c:98
-rng rn2(70)=46 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(70)=10 @moveloop_core allmain.c:360
+rng rn2(70)=46 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(70)=10 @moveloop_core allmain.c:376
 rng rn2(100)=0 @picklock lock.c:98
 msg You succeed in picking the lock.
 rng rn2(19)=1 @exercise attrib.c:509
-rng rn2(70)=46 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(70)=1 @moveloop_core allmain.c:360
+rng rn2(70)=46 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(70)=1 @moveloop_core allmain.c:376
 sq 11 5 flags=4 doormask=4
 hero moves=15 track={"cnt":14,"pnt":14,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
 cmd key s
-rng rn2(70)=52 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(70)=10 @moveloop_core allmain.c:360
+rng rn2(70)=52 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(70)=10 @moveloop_core allmain.c:376
 hero moves=16 track={"cnt":15,"pnt":15,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
 cmd key s
-rng rn2(70)=10 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(70)=24 @moveloop_core allmain.c:360
+rng rn2(70)=10 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(70)=24 @moveloop_core allmain.c:376
 hero moves=17 track={"cnt":16,"pnt":16,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
 cmd key s
-rng rn2(70)=34 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(70)=66 @moveloop_core allmain.c:360
+rng rn2(70)=34 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(70)=66 @moveloop_core allmain.c:376
 hero moves=18 track={"cnt":17,"pnt":17,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
 cmd key s
-rng rn2(70)=40 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(70)=18 @moveloop_core allmain.c:360
+rng rn2(70)=40 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(70)=18 @moveloop_core allmain.c:376
 hero moves=19 track={"cnt":18,"pnt":18,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
 cmd key a
 ask What do you want to use or apply? [a or ?*]
@@ -147,24 +149,24 @@ cmd yn a
 ask In what direction?
 cmd yn l
 msg You can't lock a door with a credit card.
-rng rn2(70)=46 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=46 @maybe_generate_rnd_mon allmain.c:175
 rng rn2(19)=7 @exercise attrib.c:509
-rng rn2(70)=18 @moveloop_core allmain.c:360
+rng rn2(70)=18 @moveloop_core allmain.c:376
 hero moves=20 track={"cnt":19,"pnt":19,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
 cmd key s
-rng rn2(70)=54 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(70)=48 @moveloop_core allmain.c:360
+rng rn2(70)=54 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(70)=48 @moveloop_core allmain.c:376
 hero moves=21 track={"cnt":20,"pnt":20,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
 cmd key s
-rng rn2(70)=68 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(70)=19 @moveloop_core allmain.c:360
+rng rn2(70)=68 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(70)=19 @moveloop_core allmain.c:376
 hero moves=22 track={"cnt":21,"pnt":21,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
 cmd key s
-rng rn2(70)=56 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(70)=1 @moveloop_core allmain.c:360
+rng rn2(70)=56 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(70)=1 @moveloop_core allmain.c:376
 hero moves=23 track={"cnt":22,"pnt":22,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
 cmd key s
-rng rn2(70)=23 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(70)=42 @moveloop_core allmain.c:360
-rng rn2(31)=0 @moveloop_core allmain.c:415
+rng rn2(70)=23 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(70)=42 @moveloop_core allmain.c:376
+rng rn2(31)=0 @moveloop_core allmain.c:431
 hero moves=24 track={"cnt":23,"pnt":23,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}

@@ -75,19 +75,19 @@ hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=16 luck=0 uluck=0 mo
 cmd key e
 ask What do you want to eat? [a or ?*]
 cmd yn a
-rng rnd(2)=1 @next_ident mkobj.c:521
+rng rnd(2)=1 @next_ident mkobj.c:528
 msg Delicious!  Must be a Macintosh!
-rng rn2(70)=44 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(91)=8 @moveloop_core allmain.c:360
+rng rn2(70)=44 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(91)=8 @moveloop_core allmain.c:376
 hero moves=2 ident=63 uhunger=950 track={"cnt":1,"pnt":1,"sq":[[10,5]]} pack=[{"o_id":61,"otyp":277,"quan":2,"spe":0,"corpsenm":-1,"owt":4,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":97}]
 cmd key ^A
-rng rnd(2)=2 @next_ident mkobj.c:521
+rng rnd(2)=2 @next_ident mkobj.c:528
 msg Delicious!  Must be a Macintosh!
-rng rn2(70)=23 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(91)=69 @moveloop_core allmain.c:360
+rng rn2(70)=23 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(91)=69 @moveloop_core allmain.c:376
 hero moves=3 ident=65 uhunger=1000 track={"cnt":2,"pnt":2,"sq":[[10,5],[10,5]]} pack=[{"o_id":61,"otyp":277,"quan":1,"spe":0,"corpsenm":-1,"owt":2,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":97}]
 cmd key ^A
 msg Delicious!  Must be a Macintosh!
-rng rn2(70)=33 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(91)=85 @moveloop_core allmain.c:360
+rng rn2(70)=33 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(91)=85 @moveloop_core allmain.c:376
 hero moves=4 uhunger=1050 uhs=0 track={"cnt":3,"pnt":3,"sq":[[10,5],[10,5],[10,5]]} pack=[]

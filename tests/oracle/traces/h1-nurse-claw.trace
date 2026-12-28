@@ -71,230 +71,230 @@ level stair 70,18 up=1 ladder=0 to=7,5 traversed=0
 level floor
 level regions n=0 list=[]
 level timers n=0 list=[]
-mon 74 mnum=171 species=171 cham=-1 x=11 y=5 mux=0 muy=0 mhp=400 mhpmax=400 m_lev=7 movement=0 mtame=0 mpeaceful=0 malign=2 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] female=1 meverseen=1
-hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=18 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=79 umovement=6 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=279 umonster=342 ac=0 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=0 ux0=24 uy0=15 uz0=0,1 uinwater=0 ulycn=-1 mfemale=1 uexp=0 uen=500 uenmax=500 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 multi=0 mon_moving=0 int=9 wis=9 dex=15 con=15 cha=8 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[2,0,0,83886080],[6,0,0,268435456]] track={"cnt":0,"pnt":0,"sq":[]} spells=[] skills=[[1,2,4,20],[3,1,4,0],[4,1,3,0],[5,1,3,0],[6,1,3,0],[7,1,4,0],[8,1,4,0],[9,1,2,0],[14,1,4,0],[15,1,2,0],[16,1,3,0],[17,2,4,20],[18,1,2,0],[19,1,3,0],[21,1,2,0],[28,1,2,0],[33,1,2,0],[35,1,4,0],[36,1,3,0],[37,1,3,0]] weaponslots=0 skillsadvanced=0 mh=600 mhmax=600 mtimedone=900 ulevelmax=1 macurr=[19,9,9,15,15,8] mamax=[19,9,9,15,15,8] amax=[18,9,9,15,15,8] uhpinc=[16] ueninc=[2] uspellprot=0 usptime=0 uspmtime=0 ugifts=0 lastinvnr=51 umconf=0 unweapon=0 ucreamed=0 ugallop=0 hitmon=0 snickersnee_turn=0 hero_seq=8 stethoscope_seq=0 bcrestriction=0 trapinfo={"tobj":0,"tx":0,"ty":0,"time_needed":0,"force_bungle":0} leader_m_id=0 leader_is_dead=0 got_thanks=0 qcompleted=0 pack=[]
+mon 76 mnum=171 species=171 cham=-1 x=11 y=5 mux=0 muy=0 mhp=400 mhpmax=400 m_lev=7 movement=0 mtame=0 mpeaceful=0 malign=2 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] female=1 meverseen=1
+hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=18 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=81 umovement=6 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=279 umonster=342 ac=0 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=0 ux0=5 uy0=3 uz0=0,1 uinwater=0 ulycn=-1 mfemale=1 uexp=0 uen=500 uenmax=500 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 multi=0 mon_moving=0 int=9 wis=9 dex=15 con=15 cha=8 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[2,0,0,83886080],[6,0,0,268435456]] track={"cnt":0,"pnt":0,"sq":[]} spells=[] skills=[[1,2,4,20],[3,1,4,0],[4,1,3,0],[5,1,3,0],[6,1,3,0],[7,1,4,0],[8,1,4,0],[9,1,2,0],[14,1,4,0],[15,1,2,0],[16,1,3,0],[17,2,4,20],[18,1,2,0],[19,1,3,0],[21,1,2,0],[28,1,2,0],[33,1,2,0],[35,1,4,0],[36,1,3,0],[37,1,3,0]] weaponslots=0 skillsadvanced=0 mh=600 mhmax=600 mtimedone=900 ulevelmax=1 macurr=[19,9,9,15,15,8] mamax=[19,9,9,15,15,8] amax=[18,9,9,15,15,8] uhpinc=[16] ueninc=[2] uspellprot=0 usptime=0 uspmtime=0 ugifts=0 lastinvnr=51 umconf=0 unweapon=0 ucreamed=0 ugallop=0 hitmon=0 snickersnee_turn=0 hero_seq=8 stethoscope_seq=0 bcrestriction=0 trapinfo={"tobj":0,"tx":0,"ty":0,"time_needed":0,"force_bungle":0} leader_m_id=0 leader_is_dead=0 got_thanks=0 qcompleted=0 pack=[]
 vitals 171 born=1 died=0 flags=0
 cmd key l
-rng rnd(20)=13 @hmonas uhitm.c:5571
+rng rnd(20)=13 @hmonas uhitm.c:5588
 msg You hit the hill giant.
-rng d(2,6)=10 @damageum uhitm.c:4842
-rng rn2(3)=0 @passive uhitm.c:6019
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=2 @mhitm_knockback uhitm.c:5269
+rng d(2,6)=10 @damageum uhitm.c:4859
+rng rn2(3)=0 @passive uhitm.c:6036
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=2 @mhitm_knockback uhitm.c:5286
 rng rn2(12)=0 @mcalcmove mon.c:1164
-rng rn2(70)=8 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(85)=5 @moveloop_core allmain.c:360
-rng rn2(5)=3 @distfleeck monmove.c:538
+rng rn2(70)=8 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(85)=5 @moveloop_core allmain.c:376
+rng rn2(5)=3 @distfleeck monmove.c:539
 rng rn2(25)=16 @m_lined_up mthrowu.c:1385
 rng rnd(20)=1 @mattacku mhitu.c:916
 rng d(2,8)=10 @hitmu mhitu.c:1191
 msg The hill giant hits!
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=5 @mhitm_knockback uhitm.c:5269
-rng rn2(3)=2 @passiveum mhitu.c:2527
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=5 @mhitm_knockback uhitm.c:5286
+rng rn2(3)=2 @passiveum mhitu.c:2534
 rng rn2(12)=3 @mcalcmove mon.c:1164
-rng rn2(70)=6 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(85)=44 @moveloop_core allmain.c:360
-rng rn2(5)=1 @distfleeck monmove.c:538
+rng rn2(70)=6 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(85)=44 @moveloop_core allmain.c:376
+rng rn2(5)=1 @distfleeck monmove.c:539
 rng rn2(25)=14 @m_lined_up mthrowu.c:1385
 rng rnd(20)=6 @mattacku mhitu.c:916
 rng d(2,8)=9 @hitmu mhitu.c:1191
 msg The hill giant hits!
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=2 @mhitm_knockback uhitm.c:5269
-rng rn2(3)=2 @passiveum mhitu.c:2527
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=2 @mhitm_knockback uhitm.c:5286
+rng rn2(3)=2 @passiveum mhitu.c:2534
 rng rn2(12)=5 @mcalcmove mon.c:1164
-rng rn2(70)=31 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(85)=3 @moveloop_core allmain.c:360
-mon 74 mux=10 muy=5 mhp=390 movement=12 weapon_check=1
+rng rn2(70)=31 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(85)=3 @moveloop_core allmain.c:376
+mon 76 mux=10 muy=5 mhp=390 movement=12 weapon_check=1
 hero moves=4 umovement=12 ux0=10 uy0=5 track={"cnt":3,"pnt":3,"sq":[[10,5],[10,5],[10,5]]} mh=581 mtimedone=897 hero_seq=33
 cmd key l
-rng rnd(20)=18 @hmonas uhitm.c:5571
+rng rnd(20)=18 @hmonas uhitm.c:5588
 msg You hit the hill giant.
-rng d(2,6)=8 @damageum uhitm.c:4842
-rng rn2(3)=2 @passive uhitm.c:6019
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=5 @mhitm_knockback uhitm.c:5269
-rng rn2(5)=2 @distfleeck monmove.c:538
+rng d(2,6)=8 @damageum uhitm.c:4859
+rng rn2(3)=2 @passive uhitm.c:6036
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=5 @mhitm_knockback uhitm.c:5286
+rng rn2(5)=2 @distfleeck monmove.c:539
 rng rn2(25)=9 @m_lined_up mthrowu.c:1385
 rng rnd(20)=14 @mattacku mhitu.c:916
 rng d(2,8)=8 @hitmu mhitu.c:1191
 msg The hill giant hits!
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=1 @mhitm_knockback uhitm.c:5269
-rng rn2(3)=2 @passiveum mhitu.c:2527
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=1 @mhitm_knockback uhitm.c:5286
+rng rn2(3)=2 @passiveum mhitu.c:2534
 rng rn2(12)=8 @mcalcmove mon.c:1164
-rng rn2(70)=60 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(85)=81 @moveloop_core allmain.c:360
-rng rn2(5)=3 @distfleeck monmove.c:538
+rng rn2(70)=60 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(85)=81 @moveloop_core allmain.c:376
+rng rn2(5)=3 @distfleeck monmove.c:539
 rng rn2(25)=8 @m_lined_up mthrowu.c:1385
 rng rnd(20)=8 @mattacku mhitu.c:916
 rng d(2,8)=8 @hitmu mhitu.c:1191
 msg The hill giant hits!
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=0 @mhitm_knockback uhitm.c:5269
-rng rn2(2)=0 @mhitm_knockback uhitm.c:5374
-rng rn2(2)=0 @mhitm_knockback uhitm.c:5374
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=0 @mhitm_knockback uhitm.c:5286
+rng rn2(2)=0 @mhitm_knockback uhitm.c:5391
+rng rn2(2)=0 @mhitm_knockback uhitm.c:5391
 msg The hill giant knocks you backward with a powerful strike!
-rng rn2(4)=2 @mhitm_knockback uhitm.c:5397
-rng rn2(3)=0 @passiveum mhitu.c:2527
+rng rn2(4)=2 @mhitm_knockback uhitm.c:5414
+rng rn2(3)=0 @passiveum mhitu.c:2534
 rng rn2(12)=10 @mcalcmove mon.c:1164
-rng rn2(70)=2 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(85)=1 @moveloop_core allmain.c:360
-mon 74 mux=9 mhp=382 movement=0
+rng rn2(70)=2 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(85)=1 @moveloop_core allmain.c:376
+mon 76 mux=9 mhp=382 movement=0
 hero x=9 moves=6 track={"cnt":5,"pnt":5,"sq":[[10,5],[10,5],[10,5],[10,5],[9,5]]} mh=565 mtimedone=895 hero_seq=49
 cmd key l
 rng rn2(12)=2 @mcalcmove mon.c:1164
-rng rn2(70)=23 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(85)=28 @moveloop_core allmain.c:360
-rng rn2(5)=3 @distfleeck monmove.c:538
+rng rn2(70)=23 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(85)=28 @moveloop_core allmain.c:376
+rng rn2(5)=3 @distfleeck monmove.c:539
 rng rn2(25)=12 @m_lined_up mthrowu.c:1385
 rng rnd(20)=9 @mattacku mhitu.c:916
 rng d(2,8)=6 @hitmu mhitu.c:1191
 msg The hill giant hits!
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=1 @mhitm_knockback uhitm.c:5269
-rng rn2(3)=2 @passiveum mhitu.c:2527
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=1 @mhitm_knockback uhitm.c:5286
+rng rn2(3)=2 @passiveum mhitu.c:2534
 rng rn2(12)=7 @mcalcmove mon.c:1164
-rng rn2(70)=14 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(85)=74 @moveloop_core allmain.c:360
-mon 74 mux=10 movement=12
+rng rn2(70)=14 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(85)=74 @moveloop_core allmain.c:376
+mon 76 mux=10 movement=12
 hero x=10 moves=8 ux0=9 track={"cnt":7,"pnt":7,"sq":[[10,5],[10,5],[10,5],[10,5],[9,5],[10,5],[10,5]]} mh=559 mtimedone=893 hero_seq=65
 cmd key l
-rng rnd(20)=6 @hmonas uhitm.c:5571
+rng rnd(20)=6 @hmonas uhitm.c:5588
 msg You hit the hill giant.
-rng d(2,6)=7 @damageum uhitm.c:4842
-rng rn2(3)=1 @passive uhitm.c:6019
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=5 @mhitm_knockback uhitm.c:5269
-rng rn2(5)=0 @distfleeck monmove.c:538
+rng d(2,6)=7 @damageum uhitm.c:4859
+rng rn2(3)=1 @passive uhitm.c:6036
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=5 @mhitm_knockback uhitm.c:5286
+rng rn2(5)=0 @distfleeck monmove.c:539
 rng rn2(25)=22 @m_lined_up mthrowu.c:1385
 rng rnd(20)=10 @mattacku mhitu.c:916
 rng d(2,8)=16 @hitmu mhitu.c:1191
 msg The hill giant hits!
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=2 @mhitm_knockback uhitm.c:5269
-rng rn2(3)=0 @passiveum mhitu.c:2527
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=2 @mhitm_knockback uhitm.c:5286
+rng rn2(3)=0 @passiveum mhitu.c:2534
 rng rn2(12)=8 @mcalcmove mon.c:1164
-rng rn2(70)=68 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(85)=3 @moveloop_core allmain.c:360
-rng rn2(5)=4 @distfleeck monmove.c:538
+rng rn2(70)=68 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(85)=3 @moveloop_core allmain.c:376
+rng rn2(5)=4 @distfleeck monmove.c:539
 rng rn2(25)=12 @m_lined_up mthrowu.c:1385
 rng rnd(20)=17 @mattacku mhitu.c:916
 msg The hill giant just misses!
 rng rn2(12)=0 @mcalcmove mon.c:1164
-rng rn2(70)=45 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(85)=69 @moveloop_core allmain.c:360
-rng rn2(31)=17 @moveloop_core allmain.c:415
-mon 74 mhp=375
+rng rn2(70)=45 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(85)=69 @moveloop_core allmain.c:376
+rng rn2(31)=17 @moveloop_core allmain.c:431
+mon 76 mhp=375
 hero moves=10 ux0=10 track={"cnt":9,"pnt":9,"sq":[[10,5],[10,5],[10,5],[10,5],[9,5],[10,5],[10,5],[10,5],[10,5]]} mh=543 mtimedone=891 hero_seq=81
 cmd key l
-rng rnd(20)=20 @hmonas uhitm.c:5571
+rng rnd(20)=20 @hmonas uhitm.c:5588
 msg You hit the hill giant.
-rng d(2,6)=4 @damageum uhitm.c:4842
-rng rn2(3)=0 @passive uhitm.c:6019
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=1 @mhitm_knockback uhitm.c:5269
-rng rn2(5)=0 @distfleeck monmove.c:538
+rng d(2,6)=4 @damageum uhitm.c:4859
+rng rn2(3)=0 @passive uhitm.c:6036
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=1 @mhitm_knockback uhitm.c:5286
+rng rn2(5)=0 @distfleeck monmove.c:539
 rng rn2(25)=1 @m_lined_up mthrowu.c:1385
 rng rnd(20)=7 @mattacku mhitu.c:916
 rng d(2,8)=10 @hitmu mhitu.c:1191
 msg The hill giant hits!
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=1 @mhitm_knockback uhitm.c:5269
-rng rn2(3)=0 @passiveum mhitu.c:2527
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=1 @mhitm_knockback uhitm.c:5286
+rng rn2(3)=0 @passiveum mhitu.c:2534
 rng rn2(12)=8 @mcalcmove mon.c:1164
-rng rn2(70)=12 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(85)=49 @moveloop_core allmain.c:360
-rng rn2(5)=2 @distfleeck monmove.c:538
+rng rn2(70)=12 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(85)=49 @moveloop_core allmain.c:376
+rng rn2(5)=2 @distfleeck monmove.c:539
 rng rn2(25)=4 @m_lined_up mthrowu.c:1385
 rng rnd(20)=19 @mattacku mhitu.c:916
 msg The hill giant misses!
 rng rn2(12)=5 @mcalcmove mon.c:1164
-rng rn2(70)=29 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(85)=75 @moveloop_core allmain.c:360
-mon 74 mhp=371
+rng rn2(70)=29 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(85)=75 @moveloop_core allmain.c:376
+mon 76 mhp=371
 hero moves=12 track={"cnt":11,"pnt":11,"sq":[[10,5],[10,5],[10,5],[10,5],[9,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]} mh=533 mtimedone=889 hero_seq=97
 cmd key l
-rng rnd(20)=5 @hmonas uhitm.c:5571
+rng rnd(20)=5 @hmonas uhitm.c:5588
 msg You hit the hill giant.
-rng d(2,6)=6 @damageum uhitm.c:4842
-rng rn2(3)=2 @passive uhitm.c:6019
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=1 @mhitm_knockback uhitm.c:5269
-rng rn2(5)=4 @distfleeck monmove.c:538
+rng d(2,6)=6 @damageum uhitm.c:4859
+rng rn2(3)=2 @passive uhitm.c:6036
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=1 @mhitm_knockback uhitm.c:5286
+rng rn2(5)=4 @distfleeck monmove.c:539
 rng rn2(25)=12 @m_lined_up mthrowu.c:1385
 rng rnd(20)=5 @mattacku mhitu.c:916
 rng d(2,8)=4 @hitmu mhitu.c:1191
 msg The hill giant hits!
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=3 @mhitm_knockback uhitm.c:5269
-rng rn2(3)=1 @passiveum mhitu.c:2527
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=3 @mhitm_knockback uhitm.c:5286
+rng rn2(3)=1 @passiveum mhitu.c:2534
 rng rn2(12)=10 @mcalcmove mon.c:1164
-rng rn2(70)=64 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(85)=13 @moveloop_core allmain.c:360
+rng rn2(70)=64 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(85)=13 @moveloop_core allmain.c:376
 rng rn2(12)=5 @mcalcmove mon.c:1164
-rng rn2(70)=7 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(85)=36 @moveloop_core allmain.c:360
-mon 74 mhp=365
+rng rn2(70)=7 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(85)=36 @moveloop_core allmain.c:376
+mon 76 mhp=365
 hero moves=14 track={"cnt":13,"pnt":13,"sq":[[10,5],[10,5],[10,5],[10,5],[9,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]} mh=529 mtimedone=887 hero_seq=113
 cmd key l
-rng rnd(20)=6 @hmonas uhitm.c:5571
+rng rnd(20)=6 @hmonas uhitm.c:5588
 msg You hit the hill giant.
-rng d(2,6)=7 @damageum uhitm.c:4842
-rng rn2(3)=1 @passive uhitm.c:6019
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=5 @mhitm_knockback uhitm.c:5269
-rng rn2(5)=0 @distfleeck monmove.c:538
+rng d(2,6)=7 @damageum uhitm.c:4859
+rng rn2(3)=1 @passive uhitm.c:6036
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=5 @mhitm_knockback uhitm.c:5286
+rng rn2(5)=0 @distfleeck monmove.c:539
 rng rn2(25)=22 @m_lined_up mthrowu.c:1385
 rng rnd(20)=6 @mattacku mhitu.c:916
 rng d(2,8)=13 @hitmu mhitu.c:1191
 msg The hill giant hits!
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=2 @mhitm_knockback uhitm.c:5269
-rng rn2(3)=0 @passiveum mhitu.c:2527
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=2 @mhitm_knockback uhitm.c:5286
+rng rn2(3)=0 @passiveum mhitu.c:2534
 rng rn2(12)=9 @mcalcmove mon.c:1164
-rng rn2(70)=43 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(85)=49 @moveloop_core allmain.c:360
-rng rn2(5)=2 @distfleeck monmove.c:538
+rng rn2(70)=43 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(85)=49 @moveloop_core allmain.c:376
+rng rn2(5)=2 @distfleeck monmove.c:539
 rng rn2(25)=18 @m_lined_up mthrowu.c:1385
 rng rnd(20)=5 @mattacku mhitu.c:916
 rng d(2,8)=10 @hitmu mhitu.c:1191
 msg The hill giant hits!
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=0 @mhitm_knockback uhitm.c:5269
-rng rn2(2)=1 @mhitm_knockback uhitm.c:5374
-rng rn2(2)=1 @mhitm_knockback uhitm.c:5374
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=0 @mhitm_knockback uhitm.c:5286
+rng rn2(2)=1 @mhitm_knockback uhitm.c:5391
+rng rn2(2)=1 @mhitm_knockback uhitm.c:5391
 msg The hill giant knocks you backward with a forceful blow!
-rng rn2(4)=1 @mhitm_knockback uhitm.c:5397
-rng rn2(3)=0 @passiveum mhitu.c:2527
+rng rn2(4)=1 @mhitm_knockback uhitm.c:5414
+rng rn2(3)=0 @passiveum mhitu.c:2534
 rng rn2(12)=0 @mcalcmove mon.c:1164
-rng rn2(70)=68 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(85)=5 @moveloop_core allmain.c:360
-mon 74 mux=9 mhp=358
+rng rn2(70)=68 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(85)=5 @moveloop_core allmain.c:376
+mon 76 mux=9 mhp=358
 hero x=9 moves=16 track={"cnt":15,"pnt":15,"sq":[[10,5],[10,5],[10,5],[10,5],[9,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[9,5]]} mh=506 mtimedone=885 hero_seq=129
 cmd key l
-rng rn2(5)=0 @distfleeck monmove.c:538
+rng rn2(5)=0 @distfleeck monmove.c:539
 rng rn2(25)=7 @m_lined_up mthrowu.c:1385
 rng rnd(20)=4 @mattacku mhitu.c:916
 rng d(2,8)=12 @hitmu mhitu.c:1191
 msg The hill giant hits!
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=1 @mhitm_knockback uhitm.c:5269
-rng rn2(3)=1 @passiveum mhitu.c:2527
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=1 @mhitm_knockback uhitm.c:5286
+rng rn2(3)=1 @passiveum mhitu.c:2534
 rng rn2(12)=3 @mcalcmove mon.c:1164
-rng rn2(70)=14 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(85)=37 @moveloop_core allmain.c:360
-rng rn2(5)=3 @distfleeck monmove.c:538
+rng rn2(70)=14 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(85)=37 @moveloop_core allmain.c:376
+rng rn2(5)=3 @distfleeck monmove.c:539
 rng rn2(25)=18 @m_lined_up mthrowu.c:1385
 rng rnd(20)=6 @mattacku mhitu.c:916
 rng d(2,8)=13 @hitmu mhitu.c:1191
 msg The hill giant hits!
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=4 @mhitm_knockback uhitm.c:5269
-rng rn2(3)=1 @passiveum mhitu.c:2527
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=4 @mhitm_knockback uhitm.c:5286
+rng rn2(3)=1 @passiveum mhitu.c:2534
 rng rn2(12)=9 @mcalcmove mon.c:1164
-rng rn2(70)=59 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(85)=72 @moveloop_core allmain.c:360
-mon 74 mux=10
+rng rn2(70)=59 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(85)=72 @moveloop_core allmain.c:376
+mon 76 mux=10
 hero x=10 moves=18 ux0=9 track={"cnt":17,"pnt":17,"sq":[[10,5],[10,5],[10,5],[10,5],[9,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[9,5],[10,5],[10,5]]} mh=481 mtimedone=883 hero_seq=145

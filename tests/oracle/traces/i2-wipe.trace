@@ -76,47 +76,47 @@ cmd key a
 ask What do you want to use or apply? [ab or ?*]
 cmd yn a
 msg You immerse your face in the cream pie.
-rng rnd(25)=24 @use_cream_pie apply.c:3585
+rng rnd(25)=24 @use_cream_pie apply.c:3601
 msg You can't see through all the sticky goop on your face.
-rng rn2(100)=89 @obj_resists zap.c:1470
+rng rn2(100)=89 @obj_resists zap.c:1492
 hero props=[[2,0,0,352321536],[15,0,0,24]] pack=[{"o_id":66,"otyp":234,"quan":1,"spe":0,"corpsenm":-1,"owt":5,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":98}]
 cmd key .
-rng rn2(70)=67 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(73)=68 @moveloop_core allmain.c:360
-rng rn2(31)=26 @moveloop_core allmain.c:415
+rng rn2(70)=67 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(73)=68 @moveloop_core allmain.c:376
+rng rn2(31)=26 @moveloop_core allmain.c:431
 hero moves=2 props=[[2,0,0,352321536],[15,0,0,23]] track={"cnt":1,"pnt":1,"sq":[[10,5]]}
 cmd key #
 cmd ext wipe
-rng rn2(70)=14 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(73)=49 @moveloop_core allmain.c:360
-rng rn2(70)=25 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(73)=32 @moveloop_core allmain.c:360
-rng rn2(70)=65 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(73)=21 @moveloop_core allmain.c:360
-rng rn2(70)=46 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(73)=3 @moveloop_core allmain.c:360
-rng rn2(70)=32 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(73)=7 @moveloop_core allmain.c:360
+rng rn2(70)=14 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(73)=49 @moveloop_core allmain.c:376
+rng rn2(70)=25 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(73)=32 @moveloop_core allmain.c:376
+rng rn2(70)=65 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(73)=21 @moveloop_core allmain.c:376
+rng rn2(70)=46 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(73)=3 @moveloop_core allmain.c:376
+rng rn2(70)=32 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(73)=7 @moveloop_core allmain.c:376
 msg You've got the glop off.
 msg You can see again.
-rng rn2(70)=11 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(73)=0 @moveloop_core allmain.c:360
-rng rnd(3)=1 @moveloop_core allmain.c:361
+rng rn2(70)=11 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(73)=0 @moveloop_core allmain.c:376
+rng rnd(3)=1 @moveloop_core allmain.c:377
 hero moves=8 props=[[2,0,0,352321536]] track={"cnt":7,"pnt":7,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
 cmd key .
-rng rn2(70)=8 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(73)=69 @moveloop_core allmain.c:360
+rng rn2(70)=8 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(73)=69 @moveloop_core allmain.c:376
 hero moves=9 track={"cnt":8,"pnt":8,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
 cmd key .
-rng rn2(70)=15 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=15 @maybe_generate_rnd_mon allmain.c:175
 rng rn2(19)=0 @exercise attrib.c:509
-rng rn2(73)=40 @moveloop_core allmain.c:360
+rng rn2(73)=40 @moveloop_core allmain.c:376
 hero moves=10 track={"cnt":9,"pnt":9,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
 cmd key .
-rng rn2(70)=66 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(73)=18 @moveloop_core allmain.c:360
+rng rn2(70)=66 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(73)=18 @moveloop_core allmain.c:376
 hero moves=11 track={"cnt":10,"pnt":10,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
 cmd key .
-rng rn2(70)=17 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(73)=28 @moveloop_core allmain.c:360
+rng rn2(70)=17 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(73)=28 @moveloop_core allmain.c:376
 hero moves=12 track={"cnt":11,"pnt":11,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}

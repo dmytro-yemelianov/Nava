@@ -180,7 +180,6 @@ win #history              show a summary of the game's development
 win #lookaround           describe what you can see
 win #optionsfull          show all option settings, possibly change them
 win #quit                 exit without saving current game
-win #saveoptions          save the game configuration
 win #therecmdmenu         menu of commands you can do from here to adjacent spot
 win #toggle               toggle boolean option
 win
@@ -277,6 +276,7 @@ win #wizseenv             show map locations' seen vectors
 win #wizshownhuuid        show NHUUID for this game
 win #wizsmell             smell monster
 win #wiztelekinesis       telekinesis
+win #wizthrowranges       throw/hurtle range calc
 win #wizwhere             show locations of special levels
 win #wmode                show wall modes
 cmd key \e

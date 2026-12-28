@@ -75,16 +75,16 @@ hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=18 luck=0 uluck=0 mo
 cmd key ^W
 ask For what do you wish?
 cmd line blessed Stormbringer
-rng rnd(2)=1 @next_ident mkobj.c:521
-rng rn2(11)=10 @mksobj_init mkobj.c:878
-rng rn2(10)=4 @mksobj_init mkobj.c:881
-rng rn2(10)=4 @blessorcurse mkobj.c:1846
-rng rn2(1)=0 @readobjnam objnam.c:5374
+rng rnd(2)=1 @next_ident mkobj.c:528
+rng rn2(11)=10 @mksobj_init mkobj.c:885
+rng rn2(10)=4 @mksobj_init mkobj.c:888
+rng rn2(10)=4 @blessorcurse mkobj.c:1879
+rng rn2(1)=0 @readobjnam objnam.c:5438
 msg You are blasted by the runesword named Stormbringer's power!
 rng d(4,10)=19 @touch_artifact artifact.c:953
 rng rn2(2)=1 @exercise attrib.c:509
 msg a - a runesword named Stormbringer.
-rng rn2(100)=86 @makewish zap.c:6422
+rng rn2(100)=86 @makewish zap.c:6470
 hero hp=881 ident=54 pack=[{"o_id":53,"otyp":58,"quan":1,"spe":0,"corpsenm":-1,"owt":40,"oartifact":2,"blessed":1,"dknown":1,"invlet":97,"oname":"Stormbringer"}]
 cmd key w
 ask What do you want to wield? [- a or ?*]
@@ -93,10 +93,10 @@ msg You are blasted by the runesword named Stormbringer's power!
 rng d(4,10)=27 @touch_artifact artifact.c:953
 rng rn2(2)=0 @exercise attrib.c:509
 msg a - a runesword named Stormbringer (weapon in right hand).
-rng rn2(70)=40 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=30 @regen_hp allmain.c:662
-rng rn2(79)=0 @moveloop_core allmain.c:360
-rng rnd(3)=2 @moveloop_core allmain.c:361
+rng rn2(70)=40 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=30 @regen_hp allmain.c:684
+rng rn2(79)=0 @moveloop_core allmain.c:376
+rng rnd(3)=2 @moveloop_core allmain.c:377
 hero hp=854 moves=2 props=[[2,0,0,352321536],[9,256,0,0]] track={"cnt":1,"pnt":1,"sq":[[10,5]]} pack=[{"o_id":53,"otyp":58,"quan":1,"spe":0,"corpsenm":-1,"owt":40,"oartifact":2,"blessed":1,"dknown":1,"owornmask":256,"invlet":97,"oname":"Stormbringer"}]
 cmd key ^X
 menu Wizard the Valkyrie's attributes:

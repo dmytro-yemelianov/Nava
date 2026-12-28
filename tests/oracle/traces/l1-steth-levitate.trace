@@ -79,8 +79,8 @@ ask Which ring-finger, Right or Left?
 cmd yn r
 msg You start to float in the air!
 msg b - an uncursed ring of levitation (on right hand).
-rng rn2(70)=58 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=10 @moveloop_core allmain.c:360
+rng rn2(70)=58 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=10 @moveloop_core allmain.c:376
 hero moves=2 props=[[2,0,0,352321536],[48,262144,0,0],[49,0,536870912,0]] track={"cnt":1,"pnt":1,"sq":[[10,5]]} hero_seq=17 pack=[{"o_id":48,"otyp":237,"quan":1,"spe":0,"corpsenm":-1,"owt":4,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":97},{"o_id":50,"otyp":183,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":262144,"invlet":98}]
 cmd key a
 ask What do you want to use or apply? [a or ?*]

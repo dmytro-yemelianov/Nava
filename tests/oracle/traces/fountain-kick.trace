@@ -24,6 +24,7 @@
 # debug_flags: mongen=off hunger=off
 # seed: 506472987
 # now: 1797163200
+# script-hash: 9e8511097615806b
 # end-St: 18/04
 # end-Dx: 10
 # end-Co: 17
@@ -65,6 +66,7 @@ level row 18 typ=20202P{77}20 flags=0O0800{68}0100{8}08 bits=000006{77}00 seenv=
 level row 19 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
 level row 20 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
 level doors n=0
+level dest updest=[10,5,10,5,-1,-1,-1,-1] dndest=[10,5,10,5,-1,-1,-1,-1]
 level stair 70,18 up=1 ladder=0 to=7,5 traversed=0
 level floor
 level regions n=0 list=[]
@@ -76,27 +78,27 @@ cmd key ^D
 ask In what direction?
 cmd yn l
 msg You kick the fountain.
-rng rn2(3)=1 @kick_nondoor dokick.c:1085
+rng rn2(3)=1 @kick_nondoor dokick.c:1086
 rng rn2(19)=4 @exercise attrib.c:509
-rng rn2(70)=15 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(70)=3 @moveloop_core allmain.c:360
+rng rn2(70)=15 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(70)=3 @moveloop_core allmain.c:376
 hero moves=2 track={"cnt":1,"pnt":1,"sq":[[10,5]]}
 cmd key ^D
 ask In what direction?
 cmd yn l
 msg You kick the fountain.
-rng rn2(3)=0 @kick_nondoor dokick.c:1085
+rng rn2(3)=0 @kick_nondoor dokick.c:1086
 msg Ouch!  That hurts!
 rng rn2(2)=1 @exercise attrib.c:509
 rng rn2(2)=0 @exercise attrib.c:509
 rng rn2(3)=1 @kick_ouch dokick.c:900
 rng rnd(3)=3 @kick_ouch dokick.c:902
-rng rn2(70)=9 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=35 @regen_hp allmain.c:662
-rng rn2(70)=57 @moveloop_core allmain.c:360
+rng rn2(70)=9 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=35 @regen_hp allmain.c:684
+rng rn2(70)=57 @moveloop_core allmain.c:376
 hero hp=897 moves=3 track={"cnt":2,"pnt":2,"sq":[[10,5],[10,5]]}
 cmd key s
-rng rn2(70)=57 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=32 @regen_hp allmain.c:662
-rng rn2(70)=26 @moveloop_core allmain.c:360
+rng rn2(70)=57 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=32 @regen_hp allmain.c:684
+rng rn2(70)=26 @moveloop_core allmain.c:376
 hero moves=4 track={"cnt":3,"pnt":3,"sq":[[10,5],[10,5],[10,5]]}

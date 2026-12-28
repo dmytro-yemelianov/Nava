@@ -75,16 +75,16 @@ hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=20 luck=0 uluck=0 mo
 cmd key W
 ask What do you want to wear? [a or ?*]
 cmd yn a
-rng rn2(70)=53 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=10 @moveloop_core allmain.c:360
-rng rn2(70)=22 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=12 @moveloop_core allmain.c:360
-rng rn2(70)=66 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=44 @moveloop_core allmain.c:360
-rng rn2(70)=48 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=35 @moveloop_core allmain.c:360
-rng rn2(70)=43 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=22 @moveloop_core allmain.c:360
+rng rn2(70)=53 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=10 @moveloop_core allmain.c:376
+rng rn2(70)=22 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=12 @moveloop_core allmain.c:376
+rng rn2(70)=66 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=44 @moveloop_core allmain.c:376
+rng rn2(70)=48 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=35 @moveloop_core allmain.c:376
+rng rn2(70)=43 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=22 @moveloop_core allmain.c:376
 msg You finish your dressing maneuver.
 msg You speed up.
 hero moves=6 ac=-1 props=[[2,0,0,352321536],[5,1,0,0],[64,1,0,0]] track={"cnt":5,"pnt":5,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5]]} pack=[{"o_id":57,"otyp":108,"quan":1,"spe":2,"corpsenm":-1,"owt":40,"known":1,"dknown":1,"age":1,"owornmask":1,"invlet":97}]

@@ -24,6 +24,7 @@
 # debug_flags: mongen=off hunger=off
 # seed: 1496123829
 # now: 1797163200
+# script-hash: 817d89b601c0198f
 # end-St: 18/02
 # end-Dx: 14
 # end-Co: 14
@@ -65,6 +66,7 @@ level row 18 typ=20202P{77}20 flags=0O0800{68}0100{8}08 bits=000006{77}00 seenv=
 level row 19 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
 level row 20 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
 level doors n=0
+level dest updest=[10,5,10,5,-1,-1,-1,-1] dndest=[10,5,10,5,-1,-1,-1,-1]
 level stair 70,18 up=1 ladder=0 to=7,5 traversed=0
 level floor 45
 level regions n=0 list=[]
@@ -80,9 +82,9 @@ cmd key l
 rng rn2(10)=8 @boulder_hits_pool do.c:61
 msg There is a large splash as the boulder falls into the molten lava.
 msg It sinks without a trace!
-rng rn2(100)=86 @obj_resists zap.c:1470
-rng rn2(70)=43 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(82)=57 @moveloop_core allmain.c:360
+rng rn2(100)=86 @obj_resists zap.c:1492
+rng rn2(70)=43 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=57 @moveloop_core allmain.c:376
 sq 11 5 pile=[]
 hero x=11 moves=2 ux0=10 uy0=5 track={"cnt":1,"pnt":1,"sq":[[11,5]]}
 cmd key l

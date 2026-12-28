@@ -87,6 +87,6 @@ menu Look up information about this
 ask Do what with the apple?
 cmd pickrow Eat
 msg Delicious!  Must be a Macintosh!
-rng rn2(70)=28 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(82)=14 @moveloop_core allmain.c:360
+rng rn2(70)=28 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=14 @moveloop_core allmain.c:376
 hero moves=2 uhunger=950 track={"cnt":1,"pnt":1,"sq":[[10,5]]} pack=[]

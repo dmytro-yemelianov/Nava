@@ -76,86 +76,83 @@ hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=18 luck=0 uluck=0 mo
 vitals 12 born=1 died=0 flags=0
 cmd key l
 msg Wait!  There's something there you can't see!
-rng rn2(12)=4 @mcalcmove mon.c:1164
-rng rn2(70)=65 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=39 @moveloop_core allmain.c:360
+rng rn2(12)=11 @mcalcmove mon.c:1164
+rng rn2(70)=49 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=65 @moveloop_core allmain.c:376
 mon 63 movement=12
 hero moves=2 umovement=20 ux0=10 uy0=5 track={"cnt":1,"pnt":1,"sq":[[10,5]]} mtimedone=899 hero_seq=17
 cmd key l
-rng rnd(20)=18 @hmonas uhitm.c:5773
+rng rnd(20)=20 @hmonas uhitm.c:5790
 msg You miss it.
-rng rn2(3)=1 @passive uhitm.c:6019
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=1 @mhitm_knockback uhitm.c:5269
-rng rn2(5)=3 @distfleeck monmove.c:538
-rng rnd(20)=3 @mattacku mhitu.c:810
+rng rn2(3)=2 @passive uhitm.c:6036
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=0 @mhitm_knockback uhitm.c:5286
+rng rn2(5)=2 @distfleeck monmove.c:539
+rng rnd(20)=8 @mattacku mhitu.c:810
 rng d(1,2)=2 @hitmu mhitu.c:1191
 msg It bites!
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=4 @mhitm_knockback uhitm.c:5269
-rng rn2(3)=2 @passiveum mhitu.c:2527
-rng rn2(12)=2 @mcalcmove mon.c:1164
-rng rn2(70)=54 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=44 @moveloop_core allmain.c:360
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=5 @mhitm_knockback uhitm.c:5286
+rng rn2(3)=2 @passiveum mhitu.c:2534
+rng rn2(12)=0 @mcalcmove mon.c:1164
+rng rn2(70)=56 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=0 @moveloop_core allmain.c:376
+rng rnd(3)=1 @moveloop_core allmain.c:377
 mon 63 mux=10 muy=5
 hero moves=3 umovement=28 track={"cnt":2,"pnt":2,"sq":[[10,5],[10,5]]} mh=598 mtimedone=898 hero_seq=25
 cmd key l
-rng rnd(20)=1 @hmonas uhitm.c:5773
-rng d(1,6)=1 @gulpum uhitm.c:4962
-msg You engulf it!
-rng rn2(2)=1 @gulpum uhitm.c:5153
-msg It is freezing to death!
-msg You expel it!
-rng rn2(3)=1 @passive uhitm.c:6019
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=3 @mhitm_knockback uhitm.c:5269
-rng rn2(5)=4 @distfleeck monmove.c:538
+rng rnd(20)=18 @hmonas uhitm.c:5790
+msg You miss it.
+rng rn2(3)=1 @passive uhitm.c:6036
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=3 @mhitm_knockback uhitm.c:5286
+rng rn2(5)=4 @distfleeck monmove.c:539
 rng rnd(20)=14 @mattacku mhitu.c:810
 msg It misses!
-mon 63 mhp=299 movement=0
+mon 63 movement=0
 hero umovement=16 hero_seq=26
 cmd key l
-rng rnd(20)=9 @hmonas uhitm.c:5773
-rng d(1,6)=1 @gulpum uhitm.c:4962
+rng rnd(20)=9 @hmonas uhitm.c:5790
+rng d(1,6)=1 @gulpum uhitm.c:4979
 msg You engulf it!
-rng rn2(2)=0 @gulpum uhitm.c:5153
+rng rn2(2)=0 @gulpum uhitm.c:5170
 msg You expel it!
-rng rn2(3)=1 @passive uhitm.c:6019
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=5 @mhitm_knockback uhitm.c:5269
+rng rn2(3)=1 @passive uhitm.c:6036
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=5 @mhitm_knockback uhitm.c:5286
 rng rn2(12)=1 @mcalcmove mon.c:1164
-rng rn2(70)=56 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=44 @moveloop_core allmain.c:360
+rng rn2(70)=56 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=44 @moveloop_core allmain.c:376
 mon 63 movement=12
 hero moves=4 umovement=24 track={"cnt":3,"pnt":3,"sq":[[10,5],[10,5],[10,5]]} mtimedone=897 hero_seq=33
 cmd key l
-rng rnd(20)=20 @hmonas uhitm.c:5773
+rng rnd(20)=20 @hmonas uhitm.c:5790
 msg You miss it.
-rng rn2(3)=0 @passive uhitm.c:6019
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=5 @mhitm_knockback uhitm.c:5269
-rng rn2(5)=2 @distfleeck monmove.c:538
+rng rn2(3)=0 @passive uhitm.c:6036
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=5 @mhitm_knockback uhitm.c:5286
+rng rn2(5)=2 @distfleeck monmove.c:539
 rng rnd(20)=6 @mattacku mhitu.c:810
 rng d(1,2)=2 @hitmu mhitu.c:1191
 msg It bites!
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=4 @mhitm_knockback uhitm.c:5269
-rng rn2(3)=2 @passiveum mhitu.c:2527
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=4 @mhitm_knockback uhitm.c:5286
+rng rn2(3)=2 @passiveum mhitu.c:2534
 mon 63 movement=0
 hero umovement=12 mh=596 hero_seq=34
 cmd key l
-rng rnd(20)=3 @hmonas uhitm.c:5773
-rng d(1,6)=3 @gulpum uhitm.c:4962
+rng rnd(20)=3 @hmonas uhitm.c:5790
+rng d(1,6)=3 @gulpum uhitm.c:4979
 msg You engulf it!
-rng rn2(2)=1 @gulpum uhitm.c:5153
+rng rn2(2)=1 @gulpum uhitm.c:5170
 msg It is freezing to death!
 msg You expel it!
-rng rn2(3)=2 @passive uhitm.c:6019
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=0 @mhitm_knockback uhitm.c:5269
+rng rn2(3)=2 @passive uhitm.c:6036
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=0 @mhitm_knockback uhitm.c:5286
 rng rn2(12)=10 @mcalcmove mon.c:1164
-rng rn2(70)=55 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=50 @moveloop_core allmain.c:360
-rng rn2(31)=28 @moveloop_core allmain.c:415
-mon 63 mhp=296 movement=12
+rng rn2(70)=55 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=50 @moveloop_core allmain.c:376
+rng rn2(31)=28 @moveloop_core allmain.c:431
+mon 63 mhp=297 movement=12
 hero moves=5 umovement=20 track={"cnt":4,"pnt":4,"sq":[[10,5],[10,5],[10,5],[10,5]]} mtimedone=896 hero_seq=41

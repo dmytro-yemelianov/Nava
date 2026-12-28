@@ -24,6 +24,7 @@
 # debug_flags: mongen=off hunger=off
 # seed: 3763028052
 # now: 1797163200
+# script-hash: f2c27b5c1988ccfb
 # end-St: 14
 # end-Dx: 17
 # end-Co: 14
@@ -65,6 +66,7 @@ level row 18 typ=20202P{77}20 flags=0O0800{68}0100{8}08 bits=000006{77}00 seenv=
 level row 19 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
 level row 20 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
 level doors n=0
+level dest updest=[10,5,10,5,-1,-1,-1,-1] dndest=[10,5,10,5,-1,-1,-1,-1]
 level stair 70,18 up=1 ladder=0 to=7,5 traversed=0
 level floor
 level regions n=1 list=[{"box":[10,5,10,5],"rects":[[10,5,10,5]],"attach_2_u":0,"attach_2_m":0,"ttl":5,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":1,"visible":1,"glyph":4091,"arg":8,"monsters":[]}]
@@ -74,106 +76,106 @@ hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=14 luck=0 uluck=0 mo
 vitals 59 born=1 died=0 flags=0
 vitals 70 born=2 died=0 flags=0
 cmd key s
-rng rn2(70)=6 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=6 @maybe_generate_rnd_mon allmain.c:175
 msg Your eyes sting.
 msg Something is burning your lungs!
 msg You cough and spit blood!
 rng rnd(8)=3 @inside_gas_cloud region.c:1122
-rng rn2(100)=17 @regen_hp allmain.c:662
-rng rn2(91)=73 @moveloop_core allmain.c:360
+rng rn2(100)=17 @regen_hp allmain.c:684
+rng rn2(91)=73 @moveloop_core allmain.c:376
 sq 10 5 region={"gas":1,"glyph":4091,"ttl":4}
 level regions n=1 list=[{"box":[10,5,10,5],"rects":[[10,5,10,5]],"attach_2_u":0,"attach_2_m":0,"ttl":4,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":1,"visible":1,"glyph":4091,"arg":8,"monsters":[]}]
 hero hp=892 moves=2 props=[[2,0,0,352321536],[15,0,0,1]] track={"cnt":1,"pnt":1,"sq":[[10,5]]}
 cmd key s
-rng rn2(70)=22 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=22 @maybe_generate_rnd_mon allmain.c:175
 msg You can see again.
 msg Your eyes sting.
 msg Something is burning your lungs!
 msg You cough and spit blood!
 rng rnd(8)=7 @inside_gas_cloud region.c:1122
-rng rn2(100)=60 @regen_hp allmain.c:662
-rng rn2(91)=55 @moveloop_core allmain.c:360
+rng rn2(100)=60 @regen_hp allmain.c:684
+rng rn2(91)=55 @moveloop_core allmain.c:376
 sq 10 5 region={"gas":1,"glyph":4091,"ttl":3}
 level regions n=1 list=[{"box":[10,5,10,5],"rects":[[10,5,10,5]],"attach_2_u":0,"attach_2_m":0,"ttl":3,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":1,"visible":1,"glyph":4091,"arg":8,"monsters":[]}]
 hero hp=880 moves=3 track={"cnt":2,"pnt":2,"sq":[[10,5],[10,5]]}
 cmd key s
-rng rn2(70)=51 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=51 @maybe_generate_rnd_mon allmain.c:175
 msg You can see again.
 msg Your eyes sting.
 msg Something is burning your lungs!
 msg You cough and spit blood!
 rng rnd(8)=5 @inside_gas_cloud region.c:1122
-rng rn2(100)=75 @regen_hp allmain.c:662
-rng rn2(91)=17 @moveloop_core allmain.c:360
+rng rn2(100)=75 @regen_hp allmain.c:684
+rng rn2(91)=17 @moveloop_core allmain.c:376
 sq 10 5 region={"gas":1,"glyph":4091,"ttl":2}
 level regions n=1 list=[{"box":[10,5,10,5],"rects":[[10,5,10,5]],"attach_2_u":0,"attach_2_m":0,"ttl":2,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":1,"visible":1,"glyph":4091,"arg":8,"monsters":[]}]
 hero hp=870 moves=4 track={"cnt":3,"pnt":3,"sq":[[10,5],[10,5],[10,5]]}
 cmd key s
-rng rn2(70)=23 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=23 @maybe_generate_rnd_mon allmain.c:175
 msg You can see again.
 msg Your eyes sting.
 msg Something is burning your lungs!
 msg You cough and spit blood!
 rng rnd(8)=2 @inside_gas_cloud region.c:1122
-rng rn2(100)=81 @regen_hp allmain.c:662
-rng rn2(91)=2 @moveloop_core allmain.c:360
+rng rn2(100)=81 @regen_hp allmain.c:684
+rng rn2(91)=2 @moveloop_core allmain.c:376
 sq 10 5 region={"gas":1,"glyph":4091,"ttl":1}
 level regions n=1 list=[{"box":[10,5,10,5],"rects":[[10,5,10,5]],"attach_2_u":0,"attach_2_m":0,"ttl":1,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":1,"visible":1,"glyph":4091,"arg":8,"monsters":[]}]
 hero hp=863 moves=5 track={"cnt":4,"pnt":4,"sq":[[10,5],[10,5],[10,5],[10,5]]}
 cmd key s
-rng rn2(70)=33 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=33 @maybe_generate_rnd_mon allmain.c:175
 msg You can see again.
 msg Your eyes sting.
 msg Something is burning your lungs!
 msg You cough and spit blood!
 rng rnd(8)=3 @inside_gas_cloud region.c:1122
-rng rn2(100)=93 @regen_hp allmain.c:662
-rng rn2(91)=0 @moveloop_core allmain.c:360
-rng rnd(3)=3 @moveloop_core allmain.c:361
+rng rn2(100)=93 @regen_hp allmain.c:684
+rng rn2(91)=0 @moveloop_core allmain.c:376
+rng rnd(3)=3 @moveloop_core allmain.c:377
 sq 10 5 region={"gas":1,"glyph":4091,"ttl":0}
 level regions n=1 list=[{"box":[10,5,10,5],"rects":[[10,5,10,5]],"attach_2_u":0,"attach_2_m":0,"ttl":0,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":1,"visible":1,"glyph":4091,"arg":8,"monsters":[]}]
 hero hp=855 moves=6 track={"cnt":5,"pnt":5,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5]]}
 cmd key s
-rng rn2(70)=57 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=57 @maybe_generate_rnd_mon allmain.c:175
 msg You can see again.
 msg Your eyes sting.
 msg Something is burning your lungs!
 msg You cough and spit blood!
 rng rnd(4)=4 @inside_gas_cloud region.c:1122
-rng rn2(100)=59 @regen_hp allmain.c:662
-rng rn2(91)=76 @moveloop_core allmain.c:360
+rng rn2(100)=59 @regen_hp allmain.c:684
+rng rn2(91)=76 @moveloop_core allmain.c:376
 sq 10 5 region={"gas":1,"glyph":4091,"ttl":1}
 level regions n=1 list=[{"box":[10,5,10,5],"rects":[[10,5,10,5]],"attach_2_u":0,"attach_2_m":0,"ttl":1,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":1,"visible":1,"glyph":4091,"arg":4,"monsters":[]}]
 hero hp=846 moves=7 track={"cnt":6,"pnt":6,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
 cmd key s
-rng rn2(70)=60 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=60 @maybe_generate_rnd_mon allmain.c:175
 msg You can see again.
 msg Your eyes sting.
 msg Something is burning your lungs!
 msg You cough and spit blood!
 rng rnd(4)=3 @inside_gas_cloud region.c:1122
-rng rn2(100)=87 @regen_hp allmain.c:662
-rng rn2(91)=24 @moveloop_core allmain.c:360
+rng rn2(100)=87 @regen_hp allmain.c:684
+rng rn2(91)=24 @moveloop_core allmain.c:376
 sq 10 5 region={"gas":1,"glyph":4091,"ttl":0}
 level regions n=1 list=[{"box":[10,5,10,5],"rects":[[10,5,10,5]],"attach_2_u":0,"attach_2_m":0,"ttl":0,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":1,"visible":1,"glyph":4091,"arg":4,"monsters":[]}]
 hero hp=838 moves=8 track={"cnt":7,"pnt":7,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
 cmd key s
-rng rn2(70)=58 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=58 @maybe_generate_rnd_mon allmain.c:175
 msg You can see again.
 msg The gas cloud around you dissipates.
-rng rn2(100)=0 @regen_hp allmain.c:662
-rng rn2(91)=33 @moveloop_core allmain.c:360
+rng rn2(100)=0 @regen_hp allmain.c:684
+rng rn2(91)=33 @moveloop_core allmain.c:376
 sq 10 5 region={}
 level regions n=0 list=[]
 hero hp=839 moves=9 props=[[2,0,0,352321536]] track={"cnt":8,"pnt":8,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
 cmd key s
-rng rn2(70)=46 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=76 @regen_hp allmain.c:662
+rng rn2(70)=46 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=76 @regen_hp allmain.c:684
 rng rn2(19)=13 @exercise attrib.c:509
-rng rn2(91)=60 @moveloop_core allmain.c:360
+rng rn2(91)=60 @moveloop_core allmain.c:376
 hero moves=10 track={"cnt":9,"pnt":9,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
 cmd key s
-rng rn2(70)=66 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=10 @regen_hp allmain.c:662
-rng rn2(91)=57 @moveloop_core allmain.c:360
+rng rn2(70)=66 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=10 @regen_hp allmain.c:684
+rng rn2(91)=57 @moveloop_core allmain.c:376
 hero hp=840 moves=11 track={"cnt":10,"pnt":10,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}

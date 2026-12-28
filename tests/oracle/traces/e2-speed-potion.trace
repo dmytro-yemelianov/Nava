@@ -75,13 +75,13 @@ hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=17 luck=0 uluck=0 mo
 cmd key q
 ask What do you want to drink? [a or ?*]
 cmd yn a
-rng rn2(10)=7 @peffect_speed potion.c:1063
+rng rn2(10)=7 @peffect_speed potion.c:1072
 msg You are suddenly moving much faster.
 rng rn2(19)=5 @exercise attrib.c:509
 msg Your quickness feels very natural.
-rng rn2(70)=31 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(3)=0 @u_calc_moveamt allmain.c:127
-rng rn2(88)=32 @moveloop_core allmain.c:360
+rng rn2(70)=31 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(3)=0 @u_calc_moveamt allmain.c:136
+rng rn2(88)=32 @moveloop_core allmain.c:376
 hero moves=2 props=[[2,0,0,352321536],[64,0,0,67108970]] track={"cnt":1,"pnt":1,"sq":[[10,5]]} pack=[]
 cmd key ^X
 menu Wizard the Valkyrie's attributes:

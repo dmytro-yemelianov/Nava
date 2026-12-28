@@ -77,10 +77,10 @@ vitals 214 born=0 died=0 flags=8
 cmd key #
 cmd ext monster
 msg You are now hiding underneath a tripe ration.
-rng rn2(70)=3 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=32 @moveloop_core allmain.c:360
-rng rn2(70)=65 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=29 @moveloop_core allmain.c:360
+rng rn2(70)=3 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=32 @moveloop_core allmain.c:376
+rng rn2(70)=65 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=29 @moveloop_core allmain.c:376
 hero moves=3 umovement=12 uundetected=1 track={"cnt":2,"pnt":2,"sq":[[10,5],[10,5]]}
 cmd key ^X
 menu Wizard the Valkyrie's attributes:

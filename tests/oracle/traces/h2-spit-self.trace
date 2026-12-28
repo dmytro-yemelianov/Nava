@@ -77,11 +77,11 @@ cmd key #
 cmd ext monster
 ask In what direction?
 cmd yn .
-rng rnd(2)=2 @next_ident mkobj.c:521
-rng rn2(100)=75 @obj_resists zap.c:1470
+rng rnd(2)=2 @next_ident mkobj.c:528
+rng rn2(100)=75 @obj_resists zap.c:1492
 msg Splash!
-rng rn2(100)=88 @obj_resists zap.c:1470
-rng rn2(70)=23 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(70)=19 @moveloop_core allmain.c:360
-rng rn2(31)=9 @moveloop_core allmain.c:415
+rng rn2(100)=88 @obj_resists zap.c:1492
+rng rn2(70)=23 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(70)=19 @moveloop_core allmain.c:376
+rng rn2(31)=9 @moveloop_core allmain.c:431
 hero moves=2 ident=31 umovement=18 track={"cnt":1,"pnt":1,"sq":[[10,5]]} mtimedone=899 hero_seq=17

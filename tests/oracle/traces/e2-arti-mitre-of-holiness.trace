@@ -3,12 +3,12 @@
 # race: human
 # gender: female
 # align: lawful
-# St: 14
-# Dx: 15
+# St: 17
+# Dx: 11
 # Co: 10
-# In: 7
+# In: 10
 # Wi: 18
-# Ch: 10
+# Ch: 9
 # hp: 900
 # hpmax: 900
 # pw: 500
@@ -25,12 +25,12 @@
 # seed: 1184577569
 # now: 1797163200
 # script-hash: f3bfe8c749488134
-# end-St: 14
-# end-Dx: 15
+# end-St: 17
+# end-Dx: 11
 # end-Co: 10
-# end-In: 7
+# end-In: 10
 # end-Wi: 18
-# end-Ch: 10
+# end-Ch: 9
 # end-hp: 900
 # end-hpmax: 900
 # end-pw: 500
@@ -71,17 +71,17 @@ level stair 70,18 up=1 ladder=0 to=7,5 traversed=0
 level floor
 level regions n=0 list=[]
 level timers n=0 list=[]
-hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=14 luck=0 uluck=0 moreluck=0 align=1 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=67 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=337 umonster=337 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=337 race=260 gold=0 ux0=54 uy0=3 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=500 uenmax=500 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=14 ublessed=0 multi=0 mon_moving=0 int=7 wis=18 dex=15 con=10 cha=10 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[] track={"cnt":0,"pnt":0,"sq":[]} pack=[]
+hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=17 luck=0 uluck=0 moreluck=0 align=1 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=64 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=337 umonster=337 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=337 race=260 gold=0 ux0=54 uy0=3 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=500 uenmax=500 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=14 ublessed=0 multi=0 mon_moving=0 int=10 wis=18 dex=11 con=10 cha=9 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[] track={"cnt":0,"pnt":0,"sq":[]} pack=[]
 cmd key ^W
 ask For what do you wish?
 cmd line blessed The Mitre of Holiness
-rng rnd(2)=1 @next_ident mkobj.c:521
-rng rn2(10)=5 @mksobj_init mkobj.c:1086
-rng rn2(11)=3 @mksobj_init mkobj.c:1090
-rng rn2(10)=8 @mksobj_init mkobj.c:1093
-rng rn2(10)=5 @blessorcurse mkobj.c:1846
-rng rn2(3)=2 @nhl_rn2 nhlua.c:930
-rng rn2(2)=0 @nhl_rn2 nhlua.c:930
+rng rnd(2)=2 @next_ident mkobj.c:528
+rng rn2(10)=8 @mksobj_init mkobj.c:1092
+rng rn2(11)=7 @mksobj_init mkobj.c:1096
+rng rn2(10)=7 @mksobj_init mkobj.c:1099
+rng rn2(10)=4 @blessorcurse mkobj.c:1879
+rng rn2(3)=2 @nhl_rn2 nhlua.c:925
+rng rn2(2)=0 @nhl_rn2 nhlua.c:925
 win As you pick up the Mitre of Holiness, you feel the essence of
 win Shan Lai Ching fill your soul.  You know now why Nalzok stole it from
 win the Great Temple, for with it, a Priestess of Shan Lai Ching could
@@ -90,17 +90,17 @@ win
 win You sense a message from Shan Lai Ching.  Though not verbal, you
 win get the impression that you must return to the Arch Priest as soon
 win as possible.
-rng rn2(19)=6 @exercise attrib.c:509
+rng rn2(19)=15 @exercise attrib.c:509
 msg a - a blessed crystal helmet named the Mitre of Holiness.
-rng rn2(100)=2 @makewish zap.c:6422
-hero uhave=16 ident=68 props=[[1,4096,0,0]] pack=[{"o_id":67,"otyp":96,"quan":1,"spe":0,"corpsenm":-1,"owt":40,"oartifact":27,"blessed":1,"dknown":1,"bknown":1,"invlet":97,"oname":"The Mitre of Holiness"}]
+rng rn2(100)=62 @makewish zap.c:6470
+hero uhave=16 ident=66 props=[[1,4096,0,0]] pack=[{"o_id":64,"otyp":96,"quan":1,"spe":0,"corpsenm":-1,"owt":40,"oartifact":27,"blessed":1,"dknown":1,"bknown":1,"invlet":97,"oname":"The Mitre of Holiness"}]
 cmd key W
 ask What do you want to wear? [a or ?*]
 cmd yn a
-rng rn2(70)=32 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(85)=84 @moveloop_core allmain.c:360
+rng rn2(70)=8 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(73)=23 @moveloop_core allmain.c:376
 msg You finish your dressing maneuver.
-hero moves=2 ac=9 props=[[1,4096,0,0],[59,4,0,0]] track={"cnt":1,"pnt":1,"sq":[[10,5]]} pack=[{"o_id":67,"otyp":96,"quan":1,"spe":0,"corpsenm":-1,"owt":40,"oartifact":27,"blessed":1,"known":1,"dknown":1,"bknown":1,"owornmask":4,"invlet":97,"oname":"The Mitre of Holiness"}]
+hero moves=2 ac=9 props=[[1,4096,0,0],[59,4,0,0]] track={"cnt":1,"pnt":1,"sq":[[10,5]]} pack=[{"o_id":64,"otyp":96,"quan":1,"spe":0,"corpsenm":-1,"owt":40,"oartifact":27,"blessed":1,"known":1,"dknown":1,"bknown":1,"owornmask":4,"invlet":97,"oname":"The Mitre of Holiness"}]
 cmd key ^X
 menu Wizard the Priestess's attributes:
 menu
@@ -121,16 +121,16 @@ menu  Your wallet is empty.
 menu  Autopickup is off.
 menu
 menu Characteristics:
-menu  Your strength is 14.
-menu  Your dexterity is 15.
+menu  Your strength is 17.
+menu  Your dexterity is 11.
 menu  Your constitution is 10.
-menu  Your intelligence is 7.
+menu  Your intelligence is 10.
 menu  Your wisdom is 18.
-menu  Your charisma is 10.
+menu  Your charisma is 9.
 menu
 menu Status:
 menu  You aren't hungry <900>.
-menu  You are unencumbered <-610>.
+menu  You are unencumbered <-685>.
 menu  You are bare handed.
 menu  You are unskilled in bare handed combat.
 menu
@@ -141,7 +141,7 @@ menu  You are fire resistant because of the Mitre of Holiness.
 menu  Your items are protected from fire.
 menu  You are warded.
 menu  Your luck is zero.
-menu  You can't safely pray (351).
+menu  You can't safely pray (411).
 menu
 menu Miscellaneous:
 menu  You are running in debug mode.

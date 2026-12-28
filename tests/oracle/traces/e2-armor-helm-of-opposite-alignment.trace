@@ -75,8 +75,8 @@ hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=16 luck=0 uluck=0 mo
 cmd key W
 ask What do you want to wear? [a or ?*]
 cmd yn a
-rng rn2(70)=42 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(82)=6 @moveloop_core allmain.c:360
+rng rn2(70)=42 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=6 @moveloop_core allmain.c:376
 msg You finish your dressing maneuver.
 msg Your mind oscillates briefly.
 rng rn2(2)=0 @uchangealign attrib.c:1346

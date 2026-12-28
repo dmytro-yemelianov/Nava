@@ -24,6 +24,7 @@
 # debug_flags: mongen=off hunger=off
 # seed: 4285455237
 # now: 1797163200
+# script-hash: 358e89adb82b614d
 level begin dnum=0 dlevel=1 depth=1 ledger=1 cols=80 rows=21 nroom=0 flags={"noteleport":0,"hardfloor":0,"nommap":0,"shortsighted":0,"has_temple":0,"has_shop":0,"has_vault":0,"has_zoo":0,"has_court":0,"has_morgue":0,"has_beehive":0,"has_barracks":0,"has_swamp":0,"has_town":0,"sokoban_rules":0,"is_maze_lev":0,"is_cavernous_lev":0,"arboreal":0,"rndmongen":1,"deathdrops":1,"graveyard":0,"noautosearch":0,"fumaroles":0,"stormy":0,"temperature":0,"nfountains":0,"nsinks":0,"debug_mongen":1} special={"rogue":0,"water":0,"air":0,"fire":0,"earth":0,"astral":0,"stronghold":0,"knox":0,"medusa":0,"oracle":0,"valley":0,"sanctum":0,"wiz1":0,"bigroom":0,"juiblex":0,"mineend":0,"sokoban":0,"endgame":0,"hell":0,"quest":0,"mines":0,"wtower":0,"vtower":0,"invocation":0}
 level looks 98:100 99:98 100:99 146:148 148:146 160:161 161:160 167:168 168:170 169:172 170:169 172:167 173:182 174:187 176:177 177:188 178:197 179:173 180:181 181:179 182:185 183:189 184:199 185:195 186:196 187:178 188:198 189:194 190:180 191:186 192:184 194:176 195:183 196:190 197:191 198:192 199:200 200:174 201:207 202:205 203:208 204:211 205:209 206:210 207:203 208:204 209:201 210:206 211:202 297:313 298:303 299:312 300:306 301:308 302:310 303:300 304:316 305:297 306:317 307:304 308:315 309:314 310:302 311:298 312:321 313:307 314:301 315:299 316:305 317:319 318:309 319:320 320:311 321:318 323:330 324:332 325:329 326:334 327:331 328:337 329:324 330:350 331:352 332:348 333:354 334:340 335:361 336:338 337:327 338:341 339:336 340:357 341:359 342:346 343:326 345:347 346:323 347:345 348:343 349:360 350:358 351:333 352:353 353:335 354:339 355:356 356:363 357:362 358:325 359:351 360:355 361:342 362:328 363:349 366:389 367:398 368:375 369:394 370:401 371:366 372:381 373:383 374:385 375:376 376:405 377:404 378:388 379:395 380:367 381:369 382:371 383:387 384:400 385:377 386:403 387:397 388:382 389:380 390:392 391:386 392:390 393:370 394:391 395:396 396:393 397:406 398:374 399:372 400:368 401:378 402:379 403:384 404:399 405:373 406:402 410:435 411:419 412:421 413:410 414:422 415:423 416:425 417:434 418:436 419:413 420:433 421:424 422:418 423:414 424:437 425:431 426:432 427:416 428:417 429:427 430:415 431:429 432:411 433:426 434:412 435:430 436:420 437:428 457:445
 level row 0 typ=20{80} flags=0O{80} bits=000002{77}00 seenv=00{80} roomno=00{80}
@@ -48,6 +49,7 @@ level row 18 typ=20{71}2P20{8} flags=0O{3}0800{68}080O{7} bits=000002{77}00 seen
 level row 19 typ=20{80} flags=0O{3}08{70}0O{7} bits=000002{77}00 seenv=00{80} roomno=00{80}
 level row 20 typ=20{80} flags=0O{80} bits=000002{77}00 seenv=00{80} roomno=00{80}
 level doors n=0
+level dest updest=[10,5,10,5,-1,-1,-1,-1] dndest=[10,5,10,5,-1,-1,-1,-1]
 level floor 89 85 83 78 77 75 73 72 68 66 65 59 57
 level regions n=0 list=[]
 level timers n=0 list=[]
@@ -71,8 +73,8 @@ cmd yn b
 ask Which ring-finger, Right or Left?
 cmd yn l
 msg b - an agate ring (on left hand).
-rng rn2(70)=68 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(67)=13 @moveloop_core allmain.c:360
+rng rn2(70)=68 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(67)=13 @moveloop_core allmain.c:376
 hero moves=2 props=[[2,0,0,352321536],[47,131072,0,0]] track={"cnt":1,"pnt":1,"sq":[[10,5]]} pack=[{"o_id":91,"otyp":333,"quan":1,"spe":0,"corpsenm":-1,"owt":5,"cursed":1,"known":1,"age":1,"invlet":97},{"o_id":92,"otyp":195,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"dknown":1,"age":1,"owornmask":131072,"invlet":98}]
 cmd key r
 ask What do you want to read? [a or ?*]
@@ -143,7 +145,7 @@ win  You never had a pet.
 win  You never genocided any monsters.
 win  You never polymorphed an object.
 win  You never changed form.
-win  You used no wishes.
+win  You attempted no wishes.
 ask Do you want to see the dungeon overview?
 cmd yn y
 win

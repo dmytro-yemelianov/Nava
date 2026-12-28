@@ -24,13 +24,14 @@
 # debug_flags: mongen=on hunger=off
 # seed: 4213135996
 # now: 1797163200
+# script-hash: 0d31455a4e97acdf
 # end-St: 18
 # end-Dx: 11
 # end-Co: 18
 # end-In: 8
 # end-Wi: 13
 # end-Ch: 7
-# end-hp: 86
+# end-hp: 47
 # end-hpmax: 900
 # end-pw: 2
 # end-pwmax: 2
@@ -38,7 +39,7 @@
 # end-exp: 0
 # end-dlvl: 1
 # end-nutrition: 900
-# end-moves: 68
+# end-moves: 60
 # end-luck: 0
 # end-encumbrance: Unencumbered
 level begin dnum=0 dlevel=1 depth=1 ledger=1 cols=80 rows=21 nroom=0 flags={"noteleport":0,"hardfloor":0,"nommap":0,"shortsighted":0,"has_temple":0,"has_shop":0,"has_vault":0,"has_zoo":0,"has_court":0,"has_morgue":0,"has_beehive":0,"has_barracks":0,"has_swamp":0,"has_town":0,"sokoban_rules":0,"is_maze_lev":0,"is_cavernous_lev":0,"arboreal":0,"rndmongen":0,"deathdrops":1,"graveyard":0,"noautosearch":0,"fumaroles":0,"stormy":0,"temperature":0,"nfountains":0,"nsinks":0,"debug_mongen":0} special={"rogue":0,"water":0,"air":0,"fire":0,"earth":0,"astral":0,"stronghold":0,"knox":0,"medusa":0,"oracle":0,"valley":0,"sanctum":0,"wiz1":0,"bigroom":0,"juiblex":0,"mineend":0,"sokoban":0,"endgame":0,"hell":0,"quest":0,"mines":0,"wtower":0,"vtower":0,"invocation":0}
@@ -64,8 +65,13 @@ level row 17 typ=20{80} flags=0O{80} bits=00{80} seenv=00{80} roomno=00{80}
 level row 18 typ=20{80} flags=0O{80} bits=00{80} seenv=00{80} roomno=00{80}
 level row 19 typ=20{80} flags=0O{80} bits=00{80} seenv=00{80} roomno=00{80}
 level row 20 typ=20{80} flags=0O{80} bits=00{80} seenv=00{80} roomno=00{80}
+level doors n=0
+level dest updest=[24,5,24,5,-1,-1,-1,-1] dndest=[24,5,24,5,-1,-1,-1,-1]
 level stair 19,6 up=1 ladder=0 to=7,5 traversed=0
-sq 20 4 typ=25 flags=0 lit=1 pile=[{"o_id":76,"otyp":265,"quan":1,"spe":0,"corpsenm":220,"owt":800,"known":1,"age":1,"timed":1}]
+level floor 89 88 86 84 82 78 76 70 69 68 67 66
+level regions n=0 list=[]
+level timers n=2 list=[{"kind":3,"func":2,"when":14,"o_id":76},{"kind":3,"func":1,"when":249,"o_id":89}]
+sq 20 4 typ=25 flags=0 lit=1 pile=[{"o_id":76,"otyp":265,"quan":1,"spe":0,"corpsenm":220,"owt":800,"known":1,"age":1,"timed":1,"timers":[[2,14]]}]
 sq 10 5 typ=25 flags=0 lit=1 pile=[{"o_id":66,"otyp":293,"quan":2,"spe":0,"corpsenm":-1,"owt":40,"known":1,"age":1}]
 sq 11 5 typ=25 flags=0 lit=1 pile=[{"o_id":67,"otyp":277,"quan":1,"spe":0,"corpsenm":-1,"owt":2,"known":1,"age":1}]
 sq 12 5 typ=25 flags=0 lit=1 pile=[{"o_id":68,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"age":1}]
@@ -75,93 +81,105 @@ sq 15 5 typ=25 flags=0 lit=1 pile=[{"o_id":82,"otyp":336,"quan":1,"spe":0,"corps
 sq 16 5 typ=25 flags=0 lit=1 pile=[{"o_id":84,"otyp":146,"quan":1,"spe":-1,"corpsenm":-1,"owt":10,"cursed":1,"dknown":1,"age":1}]
 sq 17 5 typ=25 flags=0 lit=1 pile=[{"o_id":86,"otyp":322,"quan":1,"spe":0,"corpsenm":0,"owt":20,"known":1,"age":1}]
 sq 18 5 typ=25 flags=0 lit=1 pile=[{"o_id":88,"otyp":265,"quan":1,"spe":0,"corpsenm":326,"owt":10,"known":1,"age":1}]
-sq 19 5 typ=25 flags=0 lit=1 pile=[{"o_id":89,"otyp":265,"quan":1,"spe":0,"corpsenm":230,"owt":0,"known":1,"age":1,"timed":1}]
+sq 19 5 typ=25 flags=0 lit=1 pile=[{"o_id":89,"otyp":265,"quan":1,"spe":0,"corpsenm":230,"owt":0,"known":1,"age":1,"timed":1,"timers":[[1,249]]}]
 sq 21 5 typ=25 flags=0 lit=1 pile=[{"o_id":78,"otyp":215,"quan":1,"spe":0,"corpsenm":-1,"owt":640,"known":1,"age":1,"contents":[{"o_id":81,"otyp":296,"quan":2,"spe":0,"corpsenm":59,"owt":20,"age":1},{"o_id":80,"otyp":293,"quan":1,"spe":0,"corpsenm":-1,"owt":20,"known":1,"age":1}]}]
-mon 91 mnum=8 species=8 cham=-1 x=8 y=5 mux=0 muy=0 mhp=28 mhpmax=28 m_lev=5 movement=0 mtame=0 mpeaceful=0 malign=0 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] female=1 meverseen=1
-hero x=24 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=18 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=92 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=6 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=0 ux0=58 uy0=4 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=2 uenmax=2 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 props=[[2,0,0,352321536]] track={"cnt":0,"pnt":0,"sq":[]} pack=[{"o_id":59,"otyp":27,"quan":1,"spe":1,"corpsenm":-1,"owt":30,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":256,"invlet":97},{"o_id":60,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":1024,"invlet":98},{"o_id":62,"otyp":150,"quan":1,"spe":3,"corpsenm":-1,"owt":30,"blessed":1,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":8,"invlet":99},{"o_id":64,"otyp":293,"quan":1,"spe":0,"corpsenm":-1,"owt":20,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":100}]
+mon 91 mnum=8 species=8 cham=-1 x=8 y=5 mux=0 muy=0 mhp=34 mhpmax=34 m_lev=5 movement=0 mtame=0 mpeaceful=0 malign=0 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] female=1 meverseen=1
+hero x=24 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=18 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=93 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=6 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=0 ux0=58 uy0=4 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=2 uenmax=2 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 multi=0 mon_moving=0 int=8 wis=13 dex=11 con=18 cha=7 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[2,0,0,352321536]] track={"cnt":0,"pnt":0,"sq":[]} pack=[{"o_id":59,"otyp":27,"quan":1,"spe":1,"corpsenm":-1,"owt":30,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":256,"invlet":97},{"o_id":60,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":1024,"invlet":98},{"o_id":62,"otyp":150,"quan":1,"spe":3,"corpsenm":-1,"owt":30,"blessed":1,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":8,"invlet":99},{"o_id":64,"otyp":293,"quan":1,"spe":0,"corpsenm":-1,"owt":20,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":100}]
 vitals 8 born=1 died=0 flags=0
 cmd key m
 cmd key s
-rng rn2(12)=7 @mcalcmove mon.c:1164
-rng rn2(70)=51 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(73)=62 @moveloop_core allmain.c:360
+rng rn2(12)=1 @mcalcmove mon.c:1164
+rng rn2(70)=42 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(73)=38 @moveloop_core allmain.c:376
+mon 91 movement=12
 hero moves=2 track={"cnt":1,"pnt":1,"sq":[[24,5]]}
 cmd key m
 cmd key s
-rng rn2(12)=3 @mcalcmove mon.c:1164
-rng rn2(70)=29 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(73)=16 @moveloop_core allmain.c:360
-mon 91 movement=12
-hero moves=3 track={"cnt":2,"pnt":2,"sq":[[24,5],[24,5]]}
-cmd key m
-cmd key s
-rng rn2(5)=3 @distfleeck monmove.c:538
+rng rn2(5)=4 @distfleeck monmove.c:539
 mon 91 mux=24 muy=5 movement=0
-hero umovement=0
+hero umovement=0 mon_moving=1
 call m_move 91 after=0
 mon 91 x=9 mtrack=[[8,5],[0,0],[0,0],[0,0]]
 call postmov 91 ptr=8 omx=8 omy=5 mmoved=1 seenflgs=3 can_tunnel=0 can_unlock=0 can_open=0
 ret postmov 1
 ret m_move 1
-rng rn2(5)=1 @distfleeck monmove.c:538
-rng rn2(12)=2 @mcalcmove mon.c:1164
-rng rn2(70)=30 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(73)=2 @moveloop_core allmain.c:360
-mon 91 movement=12
-hero moves=4 umovement=12 track={"cnt":3,"pnt":3,"sq":[[24,5],[24,5],[24,5]]}
+rng rn2(5)=0 @distfleeck monmove.c:539
+rng rn2(12)=10 @mcalcmove mon.c:1164
+rng rn2(70)=31 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(73)=62 @moveloop_core allmain.c:376
+hero moves=3 umovement=12 mon_moving=0 track={"cnt":2,"pnt":2,"sq":[[24,5],[24,5]]}
 cmd key m
 cmd key s
-rng rn2(5)=0 @distfleeck monmove.c:538
+rng rn2(12)=2 @mcalcmove mon.c:1164
+rng rn2(70)=48 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(73)=64 @moveloop_core allmain.c:376
+mon 91 movement=12
+hero moves=4 track={"cnt":3,"pnt":3,"sq":[[24,5],[24,5],[24,5]]}
+cmd key m
+cmd key s
+rng rn2(5)=0 @distfleeck monmove.c:539
 mon 91 movement=0
-hero umovement=0
+hero umovement=0 mon_moving=1
 call m_move 91 after=0
-rng rn2(32)=24 @m_move monmove.c:1963
+rng rn2(32)=29 @m_move monmove.c:1966
 mon 91 x=10 mtrack=[[9,5],[8,5],[0,0],[0,0]]
 call postmov 91 ptr=8 omx=9 omy=5 mmoved=1 seenflgs=3 can_tunnel=0 can_unlock=0 can_open=0
-rng rn2(100)=73 @obj_resists zap.c:1469
+rng rn2(100)=53 @obj_resists zap.c:1492
 msg The gelatinous cube eats 2 food rations!
-rng rn2(100)=53 @obj_resists zap.c:1469
+rng rn2(100)=34 @obj_resists zap.c:1492
 sq 10 5 pile=[]
 call mpickstuff 91
 ret mpickstuff 0
 ret postmov 1
 ret m_move 1
-rng rn2(5)=4 @distfleeck monmove.c:538
-rng rn2(12)=3 @mcalcmove mon.c:1164
-rng rn2(70)=69 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(73)=38 @moveloop_core allmain.c:360
-mon 91 movement=12
-hero moves=5 umovement=12 track={"cnt":4,"pnt":4,"sq":[[24,5],[24,5],[24,5],[24,5]]}
+rng rn2(5)=2 @distfleeck monmove.c:539
+rng rn2(12)=9 @mcalcmove mon.c:1164
+rng rn2(70)=35 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(73)=49 @moveloop_core allmain.c:376
+hero moves=5 umovement=12 mon_moving=0 track={"cnt":4,"pnt":4,"sq":[[24,5],[24,5],[24,5],[24,5]]}
 cmd key m
 cmd key s
-rng rn2(5)=1 @distfleeck monmove.c:538
+rng rn2(12)=7 @mcalcmove mon.c:1164
+rng rn2(70)=13 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(73)=57 @moveloop_core allmain.c:376
+hero moves=6 track={"cnt":5,"pnt":5,"sq":[[24,5],[24,5],[24,5],[24,5],[24,5]]}
+cmd key m
+cmd key s
+rng rn2(12)=2 @mcalcmove mon.c:1164
+rng rn2(70)=31 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(73)=67 @moveloop_core allmain.c:376
+mon 91 movement=12
+hero moves=7 track={"cnt":6,"pnt":6,"sq":[[24,5],[24,5],[24,5],[24,5],[24,5],[24,5]]}
+cmd key m
+cmd key s
+rng rn2(5)=1 @distfleeck monmove.c:539
 mon 91 movement=0
-hero umovement=0
+hero umovement=0 mon_moving=1
 call m_move 91 after=0
-rng rn2(32)=7 @m_move monmove.c:1963
+rng rn2(32)=16 @m_move monmove.c:1966
 mon 91 x=11 mtrack=[[10,5],[9,5],[8,5],[0,0]]
 call postmov 91 ptr=8 omx=10 omy=5 mmoved=1 seenflgs=3 can_tunnel=0 can_unlock=0 can_open=0
-rng rn2(100)=93 @obj_resists zap.c:1469
+rng rn2(100)=14 @obj_resists zap.c:1492
 msg The gelatinous cube eats an apple!
-rng rn2(100)=10 @obj_resists zap.c:1469
+rng rn2(100)=18 @obj_resists zap.c:1492
 sq 11 5 pile=[]
 call mpickstuff 91
 ret mpickstuff 0
 ret postmov 1
 ret m_move 1
-rng rn2(5)=1 @distfleeck monmove.c:538
-rng rn2(12)=1 @mcalcmove mon.c:1164
-rng rn2(70)=12 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(73)=8 @moveloop_core allmain.c:360
+rng rn2(5)=0 @distfleeck monmove.c:539
+rng rn2(12)=2 @mcalcmove mon.c:1164
+rng rn2(70)=33 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(73)=18 @moveloop_core allmain.c:376
 mon 91 movement=12
-hero moves=6 umovement=12 track={"cnt":5,"pnt":5,"sq":[[24,5],[24,5],[24,5],[24,5],[24,5]]}
+hero moves=8 umovement=12 mon_moving=0 track={"cnt":7,"pnt":7,"sq":[[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5]]}
 cmd key m
 cmd key s
-rng rn2(5)=4 @distfleeck monmove.c:538
+rng rn2(5)=2 @distfleeck monmove.c:539
 mon 91 movement=0
-hero umovement=0
+hero umovement=0 mon_moving=1
 call m_move 91 after=0
-rng rn2(32)=30 @m_move monmove.c:1963
+rng rn2(32)=23 @m_move monmove.c:1966
 mon 91 x=12 mtrack=[[11,5],[10,5],[9,5],[8,5]]
 call postmov 91 ptr=8 omx=11 omy=5 mmoved=1 seenflgs=3 can_tunnel=0 can_unlock=0 can_open=0
 msg The gelatinous cube engulfs a dagger.
@@ -171,508 +189,454 @@ call mpickstuff 91
 ret mpickstuff 0
 ret postmov 1
 ret m_move 1
-rng rn2(5)=3 @distfleeck monmove.c:538
-rng rn2(12)=11 @mcalcmove mon.c:1164
-rng rn2(70)=14 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(73)=72 @moveloop_core allmain.c:360
-hero moves=7 umovement=12 track={"cnt":6,"pnt":6,"sq":[[24,5],[24,5],[24,5],[24,5],[24,5],[24,5]]}
-cmd key m
-cmd key s
+rng rn2(5)=0 @distfleeck monmove.c:539
 rng rn2(12)=10 @mcalcmove mon.c:1164
-rng rn2(70)=37 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(73)=14 @moveloop_core allmain.c:360
-hero moves=8 track={"cnt":7,"pnt":7,"sq":[[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5]]}
+rng rn2(70)=61 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(73)=15 @moveloop_core allmain.c:376
+hero moves=9 umovement=12 mon_moving=0 track={"cnt":8,"pnt":8,"sq":[[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5]]}
 cmd key m
 cmd key s
-rng rn2(12)=10 @mcalcmove mon.c:1164
-rng rn2(70)=12 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(73)=11 @moveloop_core allmain.c:360
-hero moves=9 track={"cnt":8,"pnt":8,"sq":[[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5]]}
-cmd key m
-cmd key s
-rng rn2(12)=3 @mcalcmove mon.c:1164
-rng rn2(70)=63 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(19)=18 @exercise attrib.c:509
-rng rn2(73)=32 @moveloop_core allmain.c:360
+rng rn2(12)=1 @mcalcmove mon.c:1164
+rng rn2(70)=56 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(19)=3 @exercise attrib.c:509
+rng rn2(73)=4 @moveloop_core allmain.c:376
 mon 91 movement=12
 hero moves=10 track={"cnt":9,"pnt":9,"sq":[[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5]]}
 cmd key m
 cmd key s
-rng rn2(5)=2 @distfleeck monmove.c:538
+rng rn2(5)=1 @distfleeck monmove.c:539
 mon 91 movement=0
-hero umovement=0
+hero umovement=0 mon_moving=1
 call m_move 91 after=0
-rng rn2(32)=20 @m_move monmove.c:1963
+rng rn2(32)=30 @m_move monmove.c:1966
 mon 91 x=13 mtrack=[[12,5],[11,5],[10,5],[9,5]]
 call postmov 91 ptr=8 omx=12 omy=5 mmoved=1 seenflgs=3 can_tunnel=0 can_unlock=0 can_open=0
-rng rn2(100)=18 @obj_resists zap.c:1469
+rng rn2(100)=35 @obj_resists zap.c:1492
 msg The gelatinous cube eats a leather armor!
-rng rn2(100)=35 @obj_resists zap.c:1469
+rng rn2(100)=66 @obj_resists zap.c:1492
 sq 13 5 pile=[]
 call mpickstuff 91
 ret mpickstuff 0
 ret postmov 1
 ret m_move 1
-rng rn2(5)=1 @distfleeck monmove.c:538
-rng rn2(12)=3 @mcalcmove mon.c:1164
-rng rn2(70)=58 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(73)=27 @moveloop_core allmain.c:360
+rng rn2(5)=0 @distfleeck monmove.c:539
+rng rn2(12)=2 @mcalcmove mon.c:1164
+rng rn2(70)=29 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(73)=43 @moveloop_core allmain.c:376
 mon 91 movement=12
-hero moves=11 umovement=12 track={"cnt":10,"pnt":10,"sq":[[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5]]}
+hero moves=11 umovement=12 mon_moving=0 track={"cnt":10,"pnt":10,"sq":[[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5]]}
 cmd key m
 cmd key s
-rng rn2(5)=1 @distfleeck monmove.c:538
+rng rn2(5)=2 @distfleeck monmove.c:539
 mon 91 movement=0
-hero umovement=0
+hero umovement=0 mon_moving=1
 call m_move 91 after=0
-rng rn2(32)=5 @m_move monmove.c:1963
+rng rn2(32)=4 @m_move monmove.c:1966
 mon 91 x=14 mtrack=[[13,5],[12,5],[11,5],[10,5]]
 call postmov 91 ptr=8 omx=13 omy=5 mmoved=1 seenflgs=3 can_tunnel=0 can_unlock=0 can_open=0
-rng rn2(100)=48 @obj_resists zap.c:1469
+rng rn2(100)=73 @obj_resists zap.c:1492
 msg The gelatinous cube eats a large box!
-rng rn2(100)=73 @obj_resists zap.c:1469
+rng rn2(100)=45 @obj_resists zap.c:1492
 sq 14 5 pile=[]
 mon 91 minvent=[{"o_id":73,"otyp":277,"quan":1,"spe":0,"corpsenm":-1,"owt":2,"known":1,"age":1},{"o_id":74,"otyp":336,"quan":1,"spe":0,"corpsenm":-1,"owt":5,"known":1,"age":1},{"o_id":68,"otyp":34,"quan":2,"spe":0,"corpsenm":-1,"owt":20,"age":1}]
 call mpickstuff 91
 ret mpickstuff 0
 ret postmov 1
 ret m_move 1
-rng rn2(5)=0 @distfleeck monmove.c:538
-rng rn2(12)=9 @mcalcmove mon.c:1164
-rng rn2(70)=55 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(73)=52 @moveloop_core allmain.c:360
-hero moves=12 umovement=12 track={"cnt":11,"pnt":11,"sq":[[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5]]}
+rng rn2(5)=2 @distfleeck monmove.c:539
+rng rn2(12)=5 @mcalcmove mon.c:1164
+rng rn2(70)=4 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(73)=22 @moveloop_core allmain.c:376
+mon 91 movement=12
+hero moves=12 umovement=12 mon_moving=0 track={"cnt":11,"pnt":11,"sq":[[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5]]}
 cmd key m
 cmd key s
-rng rn2(12)=11 @mcalcmove mon.c:1164
-rng rn2(70)=56 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(73)=35 @moveloop_core allmain.c:360
+rng rn2(5)=1 @distfleeck monmove.c:539
+rng rn2(100)=37 @obj_resists zap.c:1492
+rng rn2(12)=2 @mcalcmove mon.c:1164
+rng rn2(70)=3 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(73)=21 @moveloop_core allmain.c:376
+mon 91 meating=1 minvent=[{"o_id":74,"otyp":336,"quan":1,"spe":0,"corpsenm":-1,"owt":5,"known":1,"age":1},{"o_id":68,"otyp":34,"quan":2,"spe":0,"corpsenm":-1,"owt":20,"age":1}]
 hero moves=13 track={"cnt":12,"pnt":12,"sq":[[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5]]}
 cmd key m
 cmd key s
-rng rn2(12)=2 @mcalcmove mon.c:1164
-rng rn2(70)=3 @maybe_generate_rnd_mon allmain.c:166
-rng rnd(2)=1 @next_ident mkobj.c:521
-rng d(6,8)=31 @newmonhp makemon.c:1042
-rng rn2(2)=0 @makemon makemon.c:1279
+rng rn2(5)=4 @distfleeck monmove.c:539
+mon 91 movement=0
+hero umovement=0 mon_moving=1
+call m_move 91 after=0
+mon 91 meating=0
+ret m_move 3
+rng rn2(5)=3 @distfleeck monmove.c:539
+rng rn2(12)=10 @mcalcmove mon.c:1164
+rng rn2(70)=51 @maybe_generate_rnd_mon allmain.c:175
+rng rnd(2)=2 @next_ident mkobj.c:528
+rng d(6,8)=29 @newmonhp makemon.c:1042
+rng rn2(2)=1 @makemon makemon.c:1279
 msg The troll rises from the dead!
-rng rn2(73)=10 @moveloop_core allmain.c:360
+rng rn2(73)=37 @moveloop_core allmain.c:376
 sq 20 4 pile=[]
-mon 92 mnum=220 species=220 cham=-1 x=20 y=4 mux=0 muy=0 mhp=31 mhpmax=31 m_lev=6 movement=0 mtame=0 mpeaceful=0 malign=5 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] mrevived=1 meverseen=1
-mon 91 movement=12
-hero moves=14 ident=93 track={"cnt":13,"pnt":13,"sq":[[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5]]}
+level timers n=1 list=[{"kind":3,"func":1,"when":249,"o_id":89}]
+mon 93 mnum=220 species=220 cham=-1 x=20 y=4 mux=0 muy=0 mhp=29 mhpmax=29 m_lev=6 movement=0 mtame=0 mpeaceful=0 malign=5 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] female=1 mrevived=1 meverseen=1
+hero moves=14 ident=95 umovement=12 mon_moving=0 track={"cnt":13,"pnt":13,"sq":[[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5]]}
 cmd key m
 cmd key s
-rng rn2(5)=1 @distfleeck monmove.c:538
-rng rn2(100)=32 @obj_resists zap.c:1469
-rng rn2(12)=3 @mcalcmove mon.c:1164
-rng rn2(12)=1 @mcalcmove mon.c:1164
-rng rn2(70)=25 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(73)=52 @moveloop_core allmain.c:360
-mon 92 movement=12
-mon 91 meating=1 minvent=[{"o_id":74,"otyp":336,"quan":1,"spe":0,"corpsenm":-1,"owt":5,"known":1,"age":1},{"o_id":68,"otyp":34,"quan":2,"spe":0,"corpsenm":-1,"owt":20,"age":1}]
+rng rn2(12)=9 @mcalcmove mon.c:1164
+rng rn2(12)=11 @mcalcmove mon.c:1164
+rng rn2(70)=62 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(73)=65 @moveloop_core allmain.c:376
+mon 93 movement=12
 hero moves=15 track={"cnt":14,"pnt":14,"sq":[[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5]]}
 cmd key m
 cmd key s
-rng rn2(5)=1 @distfleeck monmove.c:538
-mon 92 mux=24 muy=5 movement=0
-hero umovement=0
-call m_move 92 after=0
-mon 92 x=21 y=5 mtrack=[[20,4],[0,0],[0,0],[0,0]]
-call postmov 92 ptr=220 omx=20 omy=4 mmoved=1 seenflgs=3 can_tunnel=0 can_unlock=0 can_open=1
-call mpickstuff 92
+rng rn2(5)=2 @distfleeck monmove.c:539
+mon 93 mux=24 muy=5 movement=0
+hero umovement=0 mon_moving=1
+call m_move 93 after=0
+mon 93 x=21 y=5 mtrack=[[20,4],[0,0],[0,0],[0,0]]
+call postmov 93 ptr=220 omx=20 omy=4 mmoved=1 seenflgs=3 can_tunnel=0 can_unlock=0 can_open=1
+call mpickstuff 93
 msg The troll picks up a chest.
 sq 21 5 pile=[]
-mon 92 misc_worn_check=536870912 minvent=[{"o_id":78,"otyp":215,"quan":1,"spe":0,"corpsenm":-1,"owt":640,"known":1,"age":1,"contents":[{"o_id":81,"otyp":296,"quan":2,"spe":0,"corpsenm":59,"owt":20,"age":1},{"o_id":80,"otyp":293,"quan":1,"spe":0,"corpsenm":-1,"owt":20,"known":1,"age":1}]}]
+mon 93 misc_worn_check=536870912 minvent=[{"o_id":78,"otyp":215,"quan":1,"spe":0,"corpsenm":-1,"owt":640,"known":1,"age":1,"contents":[{"o_id":81,"otyp":296,"quan":2,"spe":0,"corpsenm":59,"owt":20,"age":1},{"o_id":80,"otyp":293,"quan":1,"spe":0,"corpsenm":-1,"owt":20,"known":1,"age":1}]}]
 ret mpickstuff 1
 ret postmov 3
 ret m_move 3
-rng rn2(5)=2 @distfleeck monmove.c:538
-rng rn2(5)=3 @distfleeck monmove.c:538
-mon 91 movement=0
-call m_move 91 after=0
-mon 91 meating=0
-ret m_move 3
-rng rn2(5)=2 @distfleeck monmove.c:538
-rng rn2(12)=11 @mcalcmove mon.c:1164
+rng rn2(5)=3 @distfleeck monmove.c:539
 rng rn2(12)=2 @mcalcmove mon.c:1164
-rng rn2(70)=53 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(73)=31 @moveloop_core allmain.c:360
-mon 92 movement=12
+rng rn2(12)=3 @mcalcmove mon.c:1164
+rng rn2(70)=57 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(73)=59 @moveloop_core allmain.c:376
+mon 93 movement=12
 mon 91 movement=12
-hero moves=16 umovement=12 track={"cnt":15,"pnt":15,"sq":[[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5]]}
+hero moves=16 umovement=12 mon_moving=0 track={"cnt":15,"pnt":15,"sq":[[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5]]}
 cmd key m
 cmd key s
-rng rn2(5)=2 @distfleeck monmove.c:538
-rng rn2(5)=0 @find_misc muse.c:2235
-rng rn2(10)=3 @mloot_container muse.c:2281
-rng rn2(3)=0 @mloot_container muse.c:2318
-mon 92 movement=0
-hero umovement=0
-call m_move 92 after=0
-rng rn2(32)=24 @m_move monmove.c:1963
-mon 92 x=22 mtrack=[[21,5],[20,4],[0,0],[0,0]]
-call postmov 92 ptr=220 omx=21 omy=5 mmoved=1 seenflgs=3 can_tunnel=0 can_unlock=0 can_open=1
+rng rn2(5)=0 @distfleeck monmove.c:539
+rng rn2(5)=3 @find_misc muse.c:2260
+mon 93 movement=0
+hero umovement=0 mon_moving=1
+call m_move 93 after=0
+rng rn2(32)=1 @m_move monmove.c:1966
+mon 93 x=22 mtrack=[[21,5],[20,4],[0,0],[0,0]]
+call postmov 93 ptr=220 omx=21 omy=5 mmoved=1 seenflgs=3 can_tunnel=0 can_unlock=0 can_open=1
 ret postmov 1
 ret m_move 1
-rng rn2(5)=4 @distfleeck monmove.c:538
-mon 92 weapon_check=2
-call mon_wield_item 92
-mon 92 weapon_check=1
+rng rn2(5)=4 @distfleeck monmove.c:539
+mon 93 weapon_check=2
+call mon_wield_item 93
+mon 93 weapon_check=1
 ret mon_wield_item 0
-rng rn2(5)=1 @distfleeck monmove.c:538
-rng rn2(100)=44 @obj_resists zap.c:1469
-rng rn2(12)=2 @mcalcmove mon.c:1164
-rng rn2(12)=10 @mcalcmove mon.c:1164
-rng rn2(70)=40 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(73)=4 @moveloop_core allmain.c:360
-rng rn2(31)=7 @moveloop_core allmain.c:415
-mon 92 movement=12
-mon 91 movement=0 meating=1 minvent=[{"o_id":68,"otyp":34,"quan":2,"spe":0,"corpsenm":-1,"owt":20,"age":1}]
-hero moves=17 umovement=12 track={"cnt":16,"pnt":16,"sq":[[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5]]}
-cmd key m
-cmd key s
-rng rn2(5)=3 @distfleeck monmove.c:538
-rng rn2(5)=2 @find_misc muse.c:2235
-mon 92 movement=0 weapon_check=3
-hero umovement=0
-call mon_wield_item 92
-mon 92 weapon_check=1
-ret mon_wield_item 0
-call m_move 92 after=0
-rng rn2(32)=24 @m_move monmove.c:1963
-mon 92 x=23 mtrack=[[22,5],[21,5],[20,4],[0,0]]
-call postmov 92 ptr=220 omx=22 omy=5 mmoved=1 seenflgs=3 can_tunnel=0 can_unlock=0 can_open=1
-ret postmov 1
-ret m_move 1
-rng rn2(5)=2 @distfleeck monmove.c:538
-rng rn2(12)=2 @mcalcmove mon.c:1164
-rng rn2(12)=11 @mcalcmove mon.c:1164
-rng rn2(70)=19 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(73)=14 @moveloop_core allmain.c:360
-mon 92 movement=12
-hero moves=18 umovement=12 track={"cnt":17,"pnt":17,"sq":[[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5]]}
-cmd key m
-cmd key s
-rng rn2(5)=2 @distfleeck monmove.c:538
-rng rn2(5)=3 @find_misc muse.c:2235
-mon 92 movement=0 weapon_check=3
-hero umovement=0
-call mon_wield_item 92
-mon 92 weapon_check=1
-ret mon_wield_item 0
-mon 92 weapon_check=3
-call mon_wield_item 92
-mon 92 weapon_check=1
-ret mon_wield_item 0
-rng rnd(20)=9 @mattacku mhitu.c:912
-rng d(4,2)=7 @hitmu mhitu.c:1187
-msg The troll hits!
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=2 @mhitm_knockback uhitm.c:5269
-rng rnd(21)=19 @mattacku mhitu.c:806
-rng d(4,2)=5 @hitmu mhitu.c:1187
-msg The troll hits!
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=3 @mhitm_knockback uhitm.c:5269
-rng rnd(22)=3 @mattacku mhitu.c:806
-rng d(2,6)=7 @hitmu mhitu.c:1187
-msg The troll bites!
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=2 @mhitm_knockback uhitm.c:5269
-rng rn2(12)=6 @mcalcmove mon.c:1164
-rng rn2(12)=8 @mcalcmove mon.c:1164
-rng rn2(70)=66 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=94 @regen_hp allmain.c:662
-rng rn2(73)=48 @moveloop_core allmain.c:360
-mon 92 movement=12
-hero hp=881 moves=19 umovement=12 track={"cnt":18,"pnt":18,"sq":[[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5]]}
-cmd key m
-cmd key s
-rng rn2(5)=1 @distfleeck monmove.c:538
-rng rn2(5)=3 @find_misc muse.c:2235
-mon 92 movement=0 weapon_check=3
-hero umovement=0
-call mon_wield_item 92
-mon 92 weapon_check=1
-ret mon_wield_item 0
-mon 92 weapon_check=3
-call mon_wield_item 92
-mon 92 weapon_check=1
-ret mon_wield_item 0
-rng rnd(20)=10 @mattacku mhitu.c:912
-rng d(4,2)=6 @hitmu mhitu.c:1187
-msg The troll hits!
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=5 @mhitm_knockback uhitm.c:5269
-rng rnd(21)=9 @mattacku mhitu.c:806
-rng d(4,2)=7 @hitmu mhitu.c:1187
-msg The troll hits!
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=1 @mhitm_knockback uhitm.c:5269
-rng rnd(22)=7 @mattacku mhitu.c:806
-rng d(2,6)=6 @hitmu mhitu.c:1187
-msg The troll bites!
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=2 @mhitm_knockback uhitm.c:5269
-rng rn2(12)=7 @mcalcmove mon.c:1164
-rng rn2(12)=1 @mcalcmove mon.c:1164
-rng rn2(70)=62 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=85 @regen_hp allmain.c:662
-rng rn2(19)=15 @exercise attrib.c:509
-rng rn2(73)=39 @moveloop_core allmain.c:360
-mon 92 movement=12
-mon 91 movement=12
-hero hp=862 moves=20 umovement=12 track={"cnt":19,"pnt":19,"sq":[[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5]]}
-cmd key m
-cmd key s
-rng rn2(5)=1 @distfleeck monmove.c:538
-rng rn2(5)=0 @find_misc muse.c:2235
-rng rn2(10)=5 @mloot_container muse.c:2281
-rng rn2(3)=0 @mloot_container muse.c:2318
-mon 92 movement=0 weapon_check=3
-hero umovement=0
-call mon_wield_item 92
-mon 92 weapon_check=1
-ret mon_wield_item 0
-mon 92 weapon_check=3
-call mon_wield_item 92
-mon 92 weapon_check=1
-ret mon_wield_item 0
-rng rnd(20)=6 @mattacku mhitu.c:912
-rng d(4,2)=6 @hitmu mhitu.c:1187
-msg The troll hits!
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=0 @mhitm_knockback uhitm.c:5269
-rng rnd(21)=7 @mattacku mhitu.c:806
-rng d(4,2)=6 @hitmu mhitu.c:1187
-msg The troll hits!
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=0 @mhitm_knockback uhitm.c:5269
-rng rnd(22)=22 @mattacku mhitu.c:806
-msg The troll just misses!
-rng rn2(5)=3 @distfleeck monmove.c:538
-mon 91 movement=0
-hero hp=850
-call m_move 91 after=0
-mon 91 meating=0
-ret m_move 3
-rng rn2(5)=2 @distfleeck monmove.c:538
-rng rn2(12)=2 @mcalcmove mon.c:1164
-rng rn2(12)=8 @mcalcmove mon.c:1164
-rng rn2(70)=28 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=97 @regen_hp allmain.c:662
-rng rn2(73)=30 @moveloop_core allmain.c:360
-mon 92 movement=12
-hero moves=21 umovement=12 track={"cnt":20,"pnt":20,"sq":[[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5]]}
-cmd key m
-cmd key s
-rng rn2(5)=3 @distfleeck monmove.c:538
-rng rn2(5)=4 @find_misc muse.c:2235
-mon 92 movement=0 weapon_check=3
-hero umovement=0
-call mon_wield_item 92
-mon 92 weapon_check=1
-ret mon_wield_item 0
-mon 92 weapon_check=3
-call mon_wield_item 92
-mon 92 weapon_check=1
-ret mon_wield_item 0
-rng rnd(20)=4 @mattacku mhitu.c:912
-rng d(4,2)=7 @hitmu mhitu.c:1187
-msg The troll hits!
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=5 @mhitm_knockback uhitm.c:5269
-rng rnd(21)=6 @mattacku mhitu.c:806
-rng d(4,2)=6 @hitmu mhitu.c:1187
-msg The troll hits!
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=1 @mhitm_knockback uhitm.c:5269
-rng rnd(22)=2 @mattacku mhitu.c:806
-rng d(2,6)=6 @hitmu mhitu.c:1187
-msg The troll bites!
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=1 @mhitm_knockback uhitm.c:5269
+rng rn2(5)=4 @distfleeck monmove.c:539
+rng rn2(100)=26 @obj_resists zap.c:1492
 rng rn2(12)=4 @mcalcmove mon.c:1164
-rng rn2(12)=1 @mcalcmove mon.c:1164
-rng rn2(70)=46 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=75 @regen_hp allmain.c:662
-rng rn2(73)=16 @moveloop_core allmain.c:360
-mon 92 movement=12
-mon 91 movement=12
-hero hp=831 moves=22 umovement=12 track={"cnt":21,"pnt":21,"sq":[[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5]]}
+rng rn2(12)=2 @mcalcmove mon.c:1164
+rng rn2(70)=54 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(73)=39 @moveloop_core allmain.c:376
+rng rn2(31)=16 @moveloop_core allmain.c:431
+mon 93 movement=12
+mon 91 meating=1 minvent=[{"o_id":68,"otyp":34,"quan":2,"spe":0,"corpsenm":-1,"owt":20,"age":1}]
+hero moves=17 umovement=12 mon_moving=0 track={"cnt":16,"pnt":16,"sq":[[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5]]}
 cmd key m
 cmd key s
-rng rn2(5)=3 @distfleeck monmove.c:538
-rng rn2(5)=3 @find_misc muse.c:2235
-mon 92 movement=0 weapon_check=3
-hero umovement=0
-call mon_wield_item 92
-mon 92 weapon_check=1
+rng rn2(5)=2 @distfleeck monmove.c:539
+rng rn2(5)=3 @find_misc muse.c:2260
+mon 93 movement=0 weapon_check=3
+hero umovement=0 mon_moving=1
+call mon_wield_item 93
+mon 93 weapon_check=1
 ret mon_wield_item 0
-mon 92 weapon_check=3
-call mon_wield_item 92
-mon 92 weapon_check=1
-ret mon_wield_item 0
-rng rnd(20)=18 @mattacku mhitu.c:912
-rng d(4,2)=5 @hitmu mhitu.c:1187
-msg The troll hits!
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=2 @mhitm_knockback uhitm.c:5269
-rng rnd(21)=5 @mattacku mhitu.c:806
-rng d(4,2)=7 @hitmu mhitu.c:1187
-msg The troll hits!
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=0 @mhitm_knockback uhitm.c:5269
-rng rnd(22)=5 @mattacku mhitu.c:806
-rng d(2,6)=5 @hitmu mhitu.c:1187
-msg The troll bites!
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=4 @mhitm_knockback uhitm.c:5269
-rng rn2(5)=4 @distfleeck monmove.c:538
+call m_move 93 after=0
+rng rn2(32)=1 @m_move monmove.c:1966
+mon 93 x=23 mtrack=[[22,5],[21,5],[20,4],[0,0]]
+call postmov 93 ptr=220 omx=22 omy=5 mmoved=1 seenflgs=3 can_tunnel=0 can_unlock=0 can_open=1
+ret postmov 1
+ret m_move 1
+rng rn2(5)=0 @distfleeck monmove.c:539
+rng rn2(5)=2 @distfleeck monmove.c:539
 mon 91 movement=0
-hero hp=814
 call m_move 91 after=0
-rng rn2(32)=0 @m_move monmove.c:1963
+mon 91 meating=0
+ret m_move 3
+rng rn2(5)=3 @distfleeck monmove.c:539
+rng rn2(12)=11 @mcalcmove mon.c:1164
+rng rn2(12)=9 @mcalcmove mon.c:1164
+rng rn2(70)=48 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(73)=47 @moveloop_core allmain.c:376
+mon 93 movement=12
+hero moves=18 umovement=12 mon_moving=0 track={"cnt":17,"pnt":17,"sq":[[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5]]}
+cmd key m
+cmd key s
+rng rn2(5)=3 @distfleeck monmove.c:539
+rng rn2(5)=3 @find_misc muse.c:2260
+mon 93 movement=0 weapon_check=3
+hero umovement=0 mon_moving=1
+call mon_wield_item 93
+mon 93 weapon_check=1
+ret mon_wield_item 0
+mon 93 weapon_check=3
+call mon_wield_item 93
+mon 93 weapon_check=1
+ret mon_wield_item 0
+rng rnd(20)=12 @mattacku mhitu.c:916
+rng d(4,2)=7 @hitmu mhitu.c:1191
+msg The troll hits!
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=3 @mhitm_knockback uhitm.c:5286
+rng rnd(21)=20 @mattacku mhitu.c:810
+rng d(4,2)=6 @hitmu mhitu.c:1191
+msg The troll hits!
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=2 @mhitm_knockback uhitm.c:5286
+rng rnd(22)=21 @mattacku mhitu.c:810
+rng d(2,6)=6 @hitmu mhitu.c:1191
+msg The troll bites!
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=0 @mhitm_knockback uhitm.c:5286
+rng rn2(12)=8 @mcalcmove mon.c:1164
+rng rn2(12)=10 @mcalcmove mon.c:1164
+rng rn2(70)=4 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=94 @regen_hp allmain.c:684
+rng rn2(73)=32 @moveloop_core allmain.c:376
+mon 93 movement=12
+hero hp=881 moves=19 umovement=12 mon_moving=0 track={"cnt":18,"pnt":18,"sq":[[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5]]}
+cmd key m
+cmd key s
+rng rn2(5)=3 @distfleeck monmove.c:539
+rng rn2(5)=4 @find_misc muse.c:2260
+mon 93 movement=0 weapon_check=3
+hero umovement=0 mon_moving=1
+call mon_wield_item 93
+mon 93 weapon_check=1
+ret mon_wield_item 0
+mon 93 weapon_check=3
+call mon_wield_item 93
+mon 93 weapon_check=1
+ret mon_wield_item 0
+rng rnd(20)=1 @mattacku mhitu.c:916
+rng d(4,2)=7 @hitmu mhitu.c:1191
+msg The troll hits!
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=5 @mhitm_knockback uhitm.c:5286
+rng rnd(21)=7 @mattacku mhitu.c:810
+rng d(4,2)=7 @hitmu mhitu.c:1191
+msg The troll hits!
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=2 @mhitm_knockback uhitm.c:5286
+rng rnd(22)=21 @mattacku mhitu.c:810
+rng d(2,6)=8 @hitmu mhitu.c:1191
+msg The troll bites!
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=1 @mhitm_knockback uhitm.c:5286
+rng rn2(12)=1 @mcalcmove mon.c:1164
+rng rn2(12)=0 @mcalcmove mon.c:1164
+rng rn2(70)=15 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=99 @regen_hp allmain.c:684
+rng rn2(19)=10 @exercise attrib.c:509
+rng rn2(73)=30 @moveloop_core allmain.c:376
+mon 93 movement=12
+mon 91 movement=12
+hero hp=859 moves=20 umovement=12 mon_moving=0 track={"cnt":19,"pnt":19,"sq":[[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5]]}
+cmd key m
+cmd key s
+rng rn2(5)=0 @distfleeck monmove.c:539
+rng rn2(5)=0 @find_misc muse.c:2260
+rng rn2(10)=6 @mloot_container muse.c:2306
+rng rn2(3)=1 @mloot_container muse.c:2343
+rng rn2(2)=0 @mloot_container muse.c:2345
+msg The troll removes 2 tins from a chest.
+rng rn2(2)=0 @mloot_container muse.c:2343
+rng rn2(5)=0 @distfleeck monmove.c:539
+mon 93 movement=0 minvent=[{"o_id":81,"otyp":296,"quan":2,"spe":0,"corpsenm":59,"owt":20,"dknown":1,"age":1},{"o_id":78,"otyp":215,"quan":1,"spe":0,"corpsenm":-1,"owt":620,"known":1,"dknown":1,"age":1,"contents":[{"o_id":80,"otyp":293,"quan":1,"spe":0,"corpsenm":-1,"owt":20,"known":1,"age":1}]}]
+mon 91 movement=0
+hero umovement=0 mon_moving=1
+call m_move 91 after=0
+rng rn2(32)=31 @m_move monmove.c:1966
 mon 91 x=15 mtrack=[[14,5],[13,5],[12,5],[11,5]]
 call postmov 91 ptr=8 omx=14 omy=5 mmoved=1 seenflgs=3 can_tunnel=0 can_unlock=0 can_open=0
-rng rn2(100)=37 @obj_resists zap.c:1469
+rng rn2(100)=50 @obj_resists zap.c:1492
 msg The gelatinous cube eats a scroll!
-rng rn2(100)=75 @obj_resists zap.c:1469
+rng rn2(100)=76 @obj_resists zap.c:1492
 sq 15 5 pile=[]
 call mpickstuff 91
 ret mpickstuff 0
 ret postmov 1
 ret m_move 1
-rng rn2(5)=4 @distfleeck monmove.c:538
-rng rn2(12)=10 @mcalcmove mon.c:1164
+rng rn2(5)=1 @distfleeck monmove.c:539
+rng rn2(12)=9 @mcalcmove mon.c:1164
+rng rn2(12)=11 @mcalcmove mon.c:1164
+rng rn2(70)=0 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=20 @regen_hp allmain.c:684
+rng rn2(73)=14 @moveloop_core allmain.c:376
+mon 93 movement=12
+hero moves=21 umovement=12 mon_moving=0 track={"cnt":20,"pnt":20,"sq":[[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5]]}
+cmd key m
+cmd key s
+rng rn2(5)=0 @distfleeck monmove.c:539
+rng rn2(5)=0 @find_misc muse.c:2260
+rng rn2(10)=8 @mloot_container muse.c:2306
+rng rn2(2)=1 @mloot_container muse.c:2343
+rng rn2(1)=0 @mloot_container muse.c:2345
+msg The troll removes a food ration from a chest.
+rng rn2(12)=8 @mcalcmove mon.c:1164
 rng rn2(12)=6 @mcalcmove mon.c:1164
-rng rn2(70)=36 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=34 @regen_hp allmain.c:662
-rng rn2(73)=15 @moveloop_core allmain.c:360
-mon 92 movement=12
-hero moves=23 umovement=12 track={"cnt":22,"pnt":22,"sq":[[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5]]}
+rng rn2(70)=17 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=64 @regen_hp allmain.c:684
+rng rn2(73)=54 @moveloop_core allmain.c:376
+mon 93 minvent=[{"o_id":80,"otyp":293,"quan":1,"spe":0,"corpsenm":-1,"owt":20,"known":1,"dknown":1,"age":1},{"o_id":81,"otyp":296,"quan":2,"spe":0,"corpsenm":59,"owt":20,"dknown":1,"age":1},{"o_id":78,"otyp":215,"quan":1,"spe":0,"corpsenm":-1,"owt":600,"known":1,"dknown":1,"age":1}]
+hero moves=22 track={"cnt":21,"pnt":21,"sq":[[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5]]}
 cmd key m
 cmd key s
-rng rn2(5)=4 @distfleeck monmove.c:538
-rng rn2(5)=1 @find_misc muse.c:2235
-mon 92 movement=0 weapon_check=3
-hero umovement=0
-call mon_wield_item 92
-mon 92 weapon_check=1
+rng rn2(5)=4 @distfleeck monmove.c:539
+rng rn2(5)=3 @find_misc muse.c:2260
+mon 93 movement=0 weapon_check=3
+hero umovement=0 mon_moving=1
+call mon_wield_item 93
+mon 93 weapon_check=1
 ret mon_wield_item 0
-mon 92 weapon_check=3
-call mon_wield_item 92
-mon 92 weapon_check=1
+mon 93 weapon_check=3
+call mon_wield_item 93
+mon 93 weapon_check=1
 ret mon_wield_item 0
-rng rnd(20)=1 @mattacku mhitu.c:912
-rng d(4,2)=6 @hitmu mhitu.c:1187
+rng rnd(20)=4 @mattacku mhitu.c:916
+rng d(4,2)=6 @hitmu mhitu.c:1191
 msg The troll hits!
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=5 @mhitm_knockback uhitm.c:5269
-rng rnd(21)=21 @mattacku mhitu.c:806
-rng d(4,2)=7 @hitmu mhitu.c:1187
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=2 @mhitm_knockback uhitm.c:5286
+rng rnd(21)=14 @mattacku mhitu.c:810
+rng d(4,2)=7 @hitmu mhitu.c:1191
 msg The troll hits!
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=2 @mhitm_knockback uhitm.c:5269
-rng rnd(22)=6 @mattacku mhitu.c:806
-rng d(2,6)=3 @hitmu mhitu.c:1187
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=1 @mhitm_knockback uhitm.c:5286
+rng rnd(22)=8 @mattacku mhitu.c:810
+rng d(2,6)=6 @hitmu mhitu.c:1191
 msg The troll bites!
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=1 @mhitm_knockback uhitm.c:5269
-rng rn2(12)=5 @mcalcmove mon.c:1164
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=4 @mhitm_knockback uhitm.c:5286
 rng rn2(12)=1 @mcalcmove mon.c:1164
-rng rn2(70)=65 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=3 @regen_hp allmain.c:662
-rng rn2(73)=40 @moveloop_core allmain.c:360
-mon 92 movement=12
+rng rn2(12)=2 @mcalcmove mon.c:1164
+rng rn2(70)=5 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=45 @regen_hp allmain.c:684
+rng rn2(73)=46 @moveloop_core allmain.c:376
+mon 93 movement=12
 mon 91 movement=12
-hero hp=799 moves=24 umovement=12 track={"cnt":23,"pnt":23,"sq":[[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5]]}
+hero hp=840 moves=23 umovement=12 mon_moving=0 track={"cnt":22,"pnt":22,"sq":[[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5]]}
 cmd key m
 cmd key s
-rng rn2(5)=3 @distfleeck monmove.c:538
-rng rn2(5)=1 @find_misc muse.c:2235
-mon 92 movement=0 weapon_check=3
-hero umovement=0
-call mon_wield_item 92
-mon 92 weapon_check=1
+rng rn2(5)=3 @distfleeck monmove.c:539
+rng rn2(5)=2 @find_misc muse.c:2260
+mon 93 movement=0 weapon_check=3
+hero umovement=0 mon_moving=1
+call mon_wield_item 93
+mon 93 weapon_check=1
 ret mon_wield_item 0
-mon 92 weapon_check=3
-call mon_wield_item 92
-mon 92 weapon_check=1
+mon 93 weapon_check=3
+call mon_wield_item 93
+mon 93 weapon_check=1
 ret mon_wield_item 0
-rng rnd(20)=1 @mattacku mhitu.c:912
-rng d(4,2)=7 @hitmu mhitu.c:1187
+rng rnd(20)=7 @mattacku mhitu.c:916
+rng d(4,2)=5 @hitmu mhitu.c:1191
 msg The troll hits!
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=0 @mhitm_knockback uhitm.c:5269
-rng rnd(21)=11 @mattacku mhitu.c:806
-rng d(4,2)=5 @hitmu mhitu.c:1187
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=1 @mhitm_knockback uhitm.c:5286
+rng rnd(21)=12 @mattacku mhitu.c:810
+rng d(4,2)=7 @hitmu mhitu.c:1191
 msg The troll hits!
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=4 @mhitm_knockback uhitm.c:5269
-rng rnd(22)=13 @mattacku mhitu.c:806
-rng d(2,6)=7 @hitmu mhitu.c:1187
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=0 @mhitm_knockback uhitm.c:5286
+rng rnd(22)=15 @mattacku mhitu.c:810
+rng d(2,6)=5 @hitmu mhitu.c:1191
 msg The troll bites!
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=2 @mhitm_knockback uhitm.c:5269
-rng rn2(5)=1 @distfleeck monmove.c:538
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=5 @mhitm_knockback uhitm.c:5286
+rng rn2(5)=1 @distfleeck monmove.c:539
 mon 91 movement=0
-hero hp=780
+hero hp=823
 call m_move 91 after=0
-rng rn2(32)=22 @m_move monmove.c:1963
+rng rn2(32)=25 @m_move monmove.c:1966
 mon 91 x=16 mtrack=[[15,5],[14,5],[13,5],[12,5]]
 call postmov 91 ptr=8 omx=15 omy=5 mmoved=1 seenflgs=3 can_tunnel=0 can_unlock=0 can_open=0
-rng rn2(100)=61 @obj_resists zap.c:1469
+rng rn2(100)=75 @obj_resists zap.c:1492
 msg The gelatinous cube eats a tattered cape!
-rng rn2(100)=25 @obj_resists zap.c:1469
+rng rn2(100)=54 @obj_resists zap.c:1492
 sq 16 5 pile=[]
 call mpickstuff 91
 ret mpickstuff 0
 ret postmov 1
 ret m_move 1
-rng rn2(5)=2 @distfleeck monmove.c:538
-rng rn2(12)=9 @mcalcmove mon.c:1164
-rng rn2(12)=4 @mcalcmove mon.c:1164
-rng rn2(70)=49 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=11 @regen_hp allmain.c:662
-rng rn2(73)=16 @moveloop_core allmain.c:360
-mon 92 movement=12
-mon 91 movement=12
-hero hp=781 moves=25 umovement=12 track={"cnt":24,"pnt":24,"sq":[[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5]]}
+rng rn2(5)=2 @distfleeck monmove.c:539
+rng rn2(12)=6 @mcalcmove mon.c:1164
+rng rn2(12)=10 @mcalcmove mon.c:1164
+rng rn2(70)=24 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=88 @regen_hp allmain.c:684
+rng rn2(73)=27 @moveloop_core allmain.c:376
+mon 93 movement=12
+hero moves=24 umovement=12 mon_moving=0 track={"cnt":23,"pnt":23,"sq":[[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5]]}
 cmd key m
 cmd key s
-rng rn2(5)=1 @distfleeck monmove.c:538
-rng rn2(5)=1 @find_misc muse.c:2235
-mon 92 movement=0 weapon_check=3
-hero umovement=0
-call mon_wield_item 92
-mon 92 weapon_check=1
+rng rn2(5)=1 @distfleeck monmove.c:539
+rng rn2(5)=0 @find_misc muse.c:2260
+mon 93 movement=0 weapon_check=3
+hero umovement=0 mon_moving=1
+call mon_wield_item 93
+mon 93 weapon_check=1
 ret mon_wield_item 0
-mon 92 weapon_check=3
-call mon_wield_item 92
-mon 92 weapon_check=1
+mon 93 weapon_check=3
+call mon_wield_item 93
+mon 93 weapon_check=1
 ret mon_wield_item 0
-rng rnd(20)=11 @mattacku mhitu.c:912
-rng d(4,2)=7 @hitmu mhitu.c:1187
+rng rnd(20)=2 @mattacku mhitu.c:916
+rng d(4,2)=6 @hitmu mhitu.c:1191
 msg The troll hits!
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=0 @mhitm_knockback uhitm.c:5269
-rng rnd(21)=12 @mattacku mhitu.c:806
-rng d(4,2)=6 @hitmu mhitu.c:1187
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=5 @mhitm_knockback uhitm.c:5286
+rng rnd(21)=18 @mattacku mhitu.c:810
+rng d(4,2)=6 @hitmu mhitu.c:1191
 msg The troll hits!
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=0 @mhitm_knockback uhitm.c:5269
-rng rnd(22)=12 @mattacku mhitu.c:806
-rng d(2,6)=8 @hitmu mhitu.c:1187
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=1 @mhitm_knockback uhitm.c:5286
+rng rnd(22)=22 @mattacku mhitu.c:810
+msg The troll just misses!
+rng rn2(12)=0 @mcalcmove mon.c:1164
+rng rn2(12)=0 @mcalcmove mon.c:1164
+rng rn2(70)=21 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=13 @regen_hp allmain.c:684
+rng rn2(73)=35 @moveloop_core allmain.c:376
+mon 93 movement=12
+mon 91 movement=12
+hero hp=812 moves=25 umovement=12 mon_moving=0 track={"cnt":24,"pnt":24,"sq":[[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5]]}
+cmd key m
+cmd key s
+rng rn2(5)=0 @distfleeck monmove.c:539
+rng rn2(5)=3 @find_misc muse.c:2260
+mon 93 movement=0 weapon_check=3
+hero umovement=0 mon_moving=1
+call mon_wield_item 93
+mon 93 weapon_check=1
+ret mon_wield_item 0
+mon 93 weapon_check=3
+call mon_wield_item 93
+mon 93 weapon_check=1
+ret mon_wield_item 0
+rng rnd(20)=1 @mattacku mhitu.c:916
+rng d(4,2)=4 @hitmu mhitu.c:1191
+msg The troll hits!
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=1 @mhitm_knockback uhitm.c:5286
+rng rnd(21)=21 @mattacku mhitu.c:810
+rng d(4,2)=5 @hitmu mhitu.c:1191
+msg The troll hits!
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=5 @mhitm_knockback uhitm.c:5286
+rng rnd(22)=1 @mattacku mhitu.c:810
+rng d(2,6)=9 @hitmu mhitu.c:1191
 msg The troll bites!
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=1 @mhitm_knockback uhitm.c:5269
-rng rn2(5)=2 @distfleeck monmove.c:538
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=1 @mhitm_knockback uhitm.c:5286
+rng rn2(5)=4 @distfleeck monmove.c:539
 mon 91 movement=0
-hero hp=760
+hero hp=794
 call m_move 91 after=0
-rng rn2(32)=25 @m_move monmove.c:1963
+rng rn2(32)=10 @m_move monmove.c:1966
 mon 91 x=17 mtrack=[[16,5],[15,5],[14,5],[13,5]]
 call postmov 91 ptr=8 omx=16 omy=5 mmoved=1 seenflgs=3 can_tunnel=0 can_unlock=0 can_open=0
 msg The gelatinous cube engulfs a potion.
@@ -682,1645 +646,1390 @@ call mpickstuff 91
 ret mpickstuff 0
 ret postmov 1
 ret m_move 1
-rng rn2(5)=1 @distfleeck monmove.c:538
+rng rn2(5)=4 @distfleeck monmove.c:539
+rng rn2(12)=7 @mcalcmove mon.c:1164
 rng rn2(12)=10 @mcalcmove mon.c:1164
-rng rn2(12)=1 @mcalcmove mon.c:1164
-rng rn2(70)=41 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=0 @regen_hp allmain.c:662
-rng rn2(73)=15 @moveloop_core allmain.c:360
-mon 92 movement=12
-mon 91 movement=12
-hero hp=761 moves=26 umovement=12 track={"cnt":25,"pnt":25,"sq":[[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5]]}
+rng rn2(70)=51 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=25 @regen_hp allmain.c:684
+rng rn2(73)=22 @moveloop_core allmain.c:376
+mon 93 movement=12
+hero moves=26 umovement=12 mon_moving=0 track={"cnt":25,"pnt":25,"sq":[[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5]]}
 cmd key m
 cmd key s
-rng rn2(5)=0 @distfleeck monmove.c:538
-rng rn2(5)=1 @find_misc muse.c:2235
-mon 92 movement=0 weapon_check=3
-hero umovement=0
-call mon_wield_item 92
-mon 92 weapon_check=1
+rng rn2(5)=3 @distfleeck monmove.c:539
+rng rn2(5)=2 @find_misc muse.c:2260
+mon 93 movement=0 weapon_check=3
+hero umovement=0 mon_moving=1
+call mon_wield_item 93
+mon 93 weapon_check=1
 ret mon_wield_item 0
-mon 92 weapon_check=3
-call mon_wield_item 92
-mon 92 weapon_check=1
+mon 93 weapon_check=3
+call mon_wield_item 93
+mon 93 weapon_check=1
 ret mon_wield_item 0
-rng rnd(20)=1 @mattacku mhitu.c:912
-rng d(4,2)=6 @hitmu mhitu.c:1187
+rng rnd(20)=10 @mattacku mhitu.c:916
+rng d(4,2)=6 @hitmu mhitu.c:1191
 msg The troll hits!
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=0 @mhitm_knockback uhitm.c:5269
-rng rnd(21)=8 @mattacku mhitu.c:806
-rng d(4,2)=7 @hitmu mhitu.c:1187
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=3 @mhitm_knockback uhitm.c:5286
+rng rnd(21)=11 @mattacku mhitu.c:810
+rng d(4,2)=7 @hitmu mhitu.c:1191
 msg The troll hits!
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=3 @mhitm_knockback uhitm.c:5269
-rng rnd(22)=12 @mattacku mhitu.c:806
-rng d(2,6)=7 @hitmu mhitu.c:1187
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=5 @mhitm_knockback uhitm.c:5286
+rng rnd(22)=12 @mattacku mhitu.c:810
+rng d(2,6)=8 @hitmu mhitu.c:1191
 msg The troll bites!
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=2 @mhitm_knockback uhitm.c:5269
-rng rn2(5)=4 @distfleeck monmove.c:538
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=0 @mhitm_knockback uhitm.c:5286
+rng rn2(12)=7 @mcalcmove mon.c:1164
+rng rn2(12)=3 @mcalcmove mon.c:1164
+rng rn2(70)=47 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=52 @regen_hp allmain.c:684
+rng rn2(73)=63 @moveloop_core allmain.c:376
+mon 93 movement=12
+mon 91 movement=12
+hero hp=773 moves=27 umovement=12 mon_moving=0 track={"cnt":26,"pnt":26,"sq":[[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5]]}
+cmd key m
+cmd key s
+rng rn2(5)=2 @distfleeck monmove.c:539
+rng rn2(5)=4 @find_misc muse.c:2260
+mon 93 movement=0 weapon_check=3
+hero umovement=0 mon_moving=1
+call mon_wield_item 93
+mon 93 weapon_check=1
+ret mon_wield_item 0
+mon 93 weapon_check=3
+call mon_wield_item 93
+mon 93 weapon_check=1
+ret mon_wield_item 0
+rng rnd(20)=17 @mattacku mhitu.c:916
+rng d(4,2)=6 @hitmu mhitu.c:1191
+msg The troll hits!
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=2 @mhitm_knockback uhitm.c:5286
+rng rnd(21)=7 @mattacku mhitu.c:810
+rng d(4,2)=6 @hitmu mhitu.c:1191
+msg The troll hits!
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=0 @mhitm_knockback uhitm.c:5286
+rng rnd(22)=3 @mattacku mhitu.c:810
+rng d(2,6)=4 @hitmu mhitu.c:1191
+msg The troll bites!
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=3 @mhitm_knockback uhitm.c:5286
+rng rn2(5)=2 @distfleeck monmove.c:539
 mon 91 movement=0
-hero hp=741
+hero hp=757
 call m_move 91 after=0
-rng rn2(32)=0 @m_move monmove.c:1963
+rng rn2(32)=8 @m_move monmove.c:1966
 mon 91 x=18 mtrack=[[17,5],[16,5],[15,5],[14,5]]
 call postmov 91 ptr=8 omx=17 omy=5 mmoved=1 seenflgs=3 can_tunnel=0 can_unlock=0 can_open=0
-rng rn2(100)=95 @obj_resists zap.c:1469
+rng rn2(100)=87 @obj_resists zap.c:1492
 msg The gelatinous cube eats a lizard corpse!
-rng rn2(100)=55 @obj_resists zap.c:1469
-rng rn2(1)=0 @corpse_intrinsic eat.c:1363
-rng rn2(15)=14 @should_givit eat.c:988
+rng rn2(100)=5 @obj_resists zap.c:1492
+rng rn2(1)=0 @corpse_intrinsic eat.c:1368
+rng rn2(15)=9 @should_givit eat.c:993
 sq 18 5 pile=[]
 call mpickstuff 91
 ret mpickstuff 0
 ret postmov 1
 ret m_move 1
-rng rn2(5)=2 @distfleeck monmove.c:538
-rng rn2(12)=2 @mcalcmove mon.c:1164
-rng rn2(12)=1 @mcalcmove mon.c:1164
-rng rn2(70)=28 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=45 @regen_hp allmain.c:662
-rng rn2(73)=41 @moveloop_core allmain.c:360
-mon 92 movement=12
+rng rn2(5)=1 @distfleeck monmove.c:539
+rng rn2(12)=8 @mcalcmove mon.c:1164
+rng rn2(12)=5 @mcalcmove mon.c:1164
+rng rn2(70)=50 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=95 @regen_hp allmain.c:684
+rng rn2(73)=51 @moveloop_core allmain.c:376
+mon 93 movement=12
 mon 91 movement=12
-hero moves=27 umovement=12 track={"cnt":26,"pnt":26,"sq":[[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5]]}
+hero moves=28 umovement=12 mon_moving=0 track={"cnt":27,"pnt":27,"sq":[[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5]]}
 cmd key m
 cmd key s
-rng rn2(5)=0 @distfleeck monmove.c:538
-rng rn2(5)=4 @find_misc muse.c:2235
-mon 92 movement=0 weapon_check=3
-hero umovement=0
-call mon_wield_item 92
-mon 92 weapon_check=1
+rng rn2(5)=4 @distfleeck monmove.c:539
+rng rn2(5)=4 @find_misc muse.c:2260
+mon 93 movement=0 weapon_check=3
+hero umovement=0 mon_moving=1
+call mon_wield_item 93
+mon 93 weapon_check=1
 ret mon_wield_item 0
-mon 92 weapon_check=3
-call mon_wield_item 92
-mon 92 weapon_check=1
+mon 93 weapon_check=3
+call mon_wield_item 93
+mon 93 weapon_check=1
 ret mon_wield_item 0
-rng rnd(20)=16 @mattacku mhitu.c:912
-rng d(4,2)=7 @hitmu mhitu.c:1187
+rng rnd(20)=18 @mattacku mhitu.c:916
+rng d(4,2)=6 @hitmu mhitu.c:1191
 msg The troll hits!
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=5 @mhitm_knockback uhitm.c:5269
-rng rnd(21)=4 @mattacku mhitu.c:806
-rng d(4,2)=6 @hitmu mhitu.c:1187
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=1 @mhitm_knockback uhitm.c:5286
+rng rnd(21)=16 @mattacku mhitu.c:810
+rng d(4,2)=7 @hitmu mhitu.c:1191
 msg The troll hits!
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=1 @mhitm_knockback uhitm.c:5269
-rng rnd(22)=4 @mattacku mhitu.c:806
-rng d(2,6)=2 @hitmu mhitu.c:1187
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=1 @mhitm_knockback uhitm.c:5286
+rng rnd(22)=18 @mattacku mhitu.c:810
+rng d(2,6)=8 @hitmu mhitu.c:1191
 msg The troll bites!
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=5 @mhitm_knockback uhitm.c:5269
-rng rn2(5)=4 @distfleeck monmove.c:538
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=1 @mhitm_knockback uhitm.c:5286
+rng rn2(5)=0 @distfleeck monmove.c:539
 mon 91 movement=0
-hero hp=726
+hero hp=736
 call m_move 91 after=0
-rng rn2(32)=8 @m_move monmove.c:1963
+rng rn2(32)=27 @m_move monmove.c:1966
 mon 91 x=19 mtrack=[[18,5],[17,5],[16,5],[15,5]]
 call postmov 91 ptr=8 omx=18 omy=5 mmoved=1 seenflgs=3 can_tunnel=0 can_unlock=0 can_open=0
-rng rn2(100)=98 @obj_resists zap.c:1469
+rng rn2(100)=81 @obj_resists zap.c:1492
 msg The gelatinous cube eats a wraith corpse!
-rng rn2(100)=44 @obj_resists zap.c:1469
-rng rnd(8)=8 @grow_up makemon.c:2103
+rng rn2(100)=57 @obj_resists zap.c:1492
+rng rnd(8)=7 @grow_up makemon.c:2106
 sq 19 5 pile=[]
-mon 91 mhp=36 mhpmax=36 m_lev=6
+level timers n=0 list=[]
+mon 91 mhp=41 mhpmax=41 m_lev=6
 call mpickstuff 91
 ret mpickstuff 0
 ret postmov 1
 ret m_move 1
-rng rn2(5)=2 @distfleeck monmove.c:538
+rng rn2(5)=1 @distfleeck monmove.c:539
 rng rn2(12)=8 @mcalcmove mon.c:1164
-rng rn2(12)=0 @mcalcmove mon.c:1164
-rng rn2(70)=53 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=97 @regen_hp allmain.c:662
-rng rn2(73)=68 @moveloop_core allmain.c:360
-mon 92 movement=12
+rng rn2(12)=5 @mcalcmove mon.c:1164
+rng rn2(70)=14 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=56 @regen_hp allmain.c:684
+rng rn2(73)=59 @moveloop_core allmain.c:376
+mon 93 movement=12
 mon 91 movement=12
-hero moves=28 umovement=12 track={"cnt":27,"pnt":27,"sq":[[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5]]}
+hero moves=29 umovement=12 mon_moving=0 track={"cnt":28,"pnt":28,"sq":[[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5]]}
 cmd key m
 cmd key s
-rng rn2(5)=4 @distfleeck monmove.c:538
-rng rn2(5)=3 @find_misc muse.c:2235
-mon 92 movement=0 weapon_check=3
-hero umovement=0
-call mon_wield_item 92
-mon 92 weapon_check=1
+rng rn2(5)=4 @distfleeck monmove.c:539
+rng rn2(5)=4 @find_misc muse.c:2260
+mon 93 movement=0 weapon_check=3
+hero umovement=0 mon_moving=1
+call mon_wield_item 93
+mon 93 weapon_check=1
 ret mon_wield_item 0
-mon 92 weapon_check=3
-call mon_wield_item 92
-mon 92 weapon_check=1
+mon 93 weapon_check=3
+call mon_wield_item 93
+mon 93 weapon_check=1
 ret mon_wield_item 0
-rng rnd(20)=7 @mattacku mhitu.c:912
-rng d(4,2)=6 @hitmu mhitu.c:1187
+rng rnd(20)=3 @mattacku mhitu.c:916
+rng d(4,2)=6 @hitmu mhitu.c:1191
 msg The troll hits!
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=5 @mhitm_knockback uhitm.c:5269
-rng rnd(21)=19 @mattacku mhitu.c:806
-rng d(4,2)=6 @hitmu mhitu.c:1187
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=3 @mhitm_knockback uhitm.c:5286
+rng rnd(21)=2 @mattacku mhitu.c:810
+rng d(4,2)=5 @hitmu mhitu.c:1191
 msg The troll hits!
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=5 @mhitm_knockback uhitm.c:5269
-rng rnd(22)=4 @mattacku mhitu.c:806
-rng d(2,6)=2 @hitmu mhitu.c:1187
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=2 @mhitm_knockback uhitm.c:5286
+rng rnd(22)=10 @mattacku mhitu.c:810
+rng d(2,6)=5 @hitmu mhitu.c:1191
 msg The troll bites!
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=2 @mhitm_knockback uhitm.c:5269
-rng rn2(5)=0 @distfleeck monmove.c:538
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=0 @mhitm_knockback uhitm.c:5286
+rng rn2(5)=1 @distfleeck monmove.c:539
 mon 91 movement=0
-hero hp=712
+hero hp=720
 call m_move 91 after=0
-rng rn2(32)=22 @m_move monmove.c:1963
+rng rn2(32)=6 @m_move monmove.c:1966
 mon 91 x=20 mtrack=[[19,5],[18,5],[17,5],[16,5]]
 call postmov 91 ptr=8 omx=19 omy=5 mmoved=1 seenflgs=3 can_tunnel=0 can_unlock=0 can_open=0
 ret postmov 1
 ret m_move 1
-rng rn2(5)=4 @distfleeck monmove.c:538
-rng rn2(12)=11 @mcalcmove mon.c:1164
-rng rn2(12)=7 @mcalcmove mon.c:1164
-rng rn2(70)=6 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=55 @regen_hp allmain.c:662
-rng rn2(73)=68 @moveloop_core allmain.c:360
-mon 92 movement=12
-hero moves=29 umovement=12 track={"cnt":28,"pnt":28,"sq":[[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5]]}
-cmd key m
-cmd key s
-rng rn2(5)=4 @distfleeck monmove.c:538
-rng rn2(5)=4 @find_misc muse.c:2235
-mon 92 movement=0 weapon_check=3
-hero umovement=0
-call mon_wield_item 92
-mon 92 weapon_check=1
-ret mon_wield_item 0
-mon 92 weapon_check=3
-call mon_wield_item 92
-mon 92 weapon_check=1
-ret mon_wield_item 0
-rng rnd(20)=10 @mattacku mhitu.c:912
-rng d(4,2)=7 @hitmu mhitu.c:1187
-msg The troll hits!
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=2 @mhitm_knockback uhitm.c:5269
-rng rnd(21)=20 @mattacku mhitu.c:806
-rng d(4,2)=6 @hitmu mhitu.c:1187
-msg The troll hits!
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=3 @mhitm_knockback uhitm.c:5269
-rng rnd(22)=8 @mattacku mhitu.c:806
-rng d(2,6)=9 @hitmu mhitu.c:1187
-msg The troll bites!
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=3 @mhitm_knockback uhitm.c:5269
+rng rn2(5)=0 @distfleeck monmove.c:539
 rng rn2(12)=9 @mcalcmove mon.c:1164
-rng rn2(12)=1 @mcalcmove mon.c:1164
-rng rn2(70)=14 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=22 @regen_hp allmain.c:662
-rng rn2(19)=7 @exercise attrib.c:509
-rng rn2(73)=32 @moveloop_core allmain.c:360
-mon 92 movement=12
-mon 91 movement=12
-hero hp=690 moves=30 umovement=12 track={"cnt":29,"pnt":29,"sq":[[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5]]}
+rng rn2(12)=6 @mcalcmove mon.c:1164
+rng rn2(70)=68 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=25 @regen_hp allmain.c:684
+rng rn2(19)=9 @exercise attrib.c:509
+rng rn2(73)=58 @moveloop_core allmain.c:376
+mon 93 movement=12
+hero moves=30 umovement=12 mon_moving=0 track={"cnt":29,"pnt":29,"sq":[[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5]]}
 cmd key m
 cmd key s
-rng rn2(5)=3 @distfleeck monmove.c:538
-rng rn2(5)=1 @find_misc muse.c:2235
-mon 92 movement=0 weapon_check=3
-hero umovement=0
-call mon_wield_item 92
-mon 92 weapon_check=1
+rng rn2(5)=1 @distfleeck monmove.c:539
+rng rn2(5)=4 @find_misc muse.c:2260
+mon 93 movement=0 weapon_check=3
+hero umovement=0 mon_moving=1
+call mon_wield_item 93
+mon 93 weapon_check=1
 ret mon_wield_item 0
-mon 92 weapon_check=3
-call mon_wield_item 92
-mon 92 weapon_check=1
+mon 93 weapon_check=3
+call mon_wield_item 93
+mon 93 weapon_check=1
 ret mon_wield_item 0
-rng rnd(20)=9 @mattacku mhitu.c:912
-rng d(4,2)=6 @hitmu mhitu.c:1187
+rng rnd(20)=8 @mattacku mhitu.c:916
+rng d(4,2)=6 @hitmu mhitu.c:1191
 msg The troll hits!
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=0 @mhitm_knockback uhitm.c:5269
-rng rnd(21)=14 @mattacku mhitu.c:806
-rng d(4,2)=6 @hitmu mhitu.c:1187
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=0 @mhitm_knockback uhitm.c:5286
+rng rnd(21)=17 @mattacku mhitu.c:810
+rng d(4,2)=7 @hitmu mhitu.c:1191
 msg The troll hits!
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=3 @mhitm_knockback uhitm.c:5269
-rng rnd(22)=15 @mattacku mhitu.c:806
-rng d(2,6)=7 @hitmu mhitu.c:1187
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=2 @mhitm_knockback uhitm.c:5286
+rng rnd(22)=6 @mattacku mhitu.c:810
+rng d(2,6)=8 @hitmu mhitu.c:1191
 msg The troll bites!
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=1 @mhitm_knockback uhitm.c:5269
-rng rn2(5)=1 @distfleeck monmove.c:538
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=4 @mhitm_knockback uhitm.c:5286
+rng rn2(12)=11 @mcalcmove mon.c:1164
+rng rn2(12)=9 @mcalcmove mon.c:1164
+rng rn2(70)=51 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=17 @regen_hp allmain.c:684
+rng rn2(73)=48 @moveloop_core allmain.c:376
+mon 93 movement=12
+hero hp=700 moves=31 umovement=12 mon_moving=0 track={"cnt":30,"pnt":30,"sq":[[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5]]}
+cmd key m
+cmd key s
+rng rn2(5)=3 @distfleeck monmove.c:539
+rng rn2(5)=3 @find_misc muse.c:2260
+mon 93 movement=0 weapon_check=3
+hero umovement=0 mon_moving=1
+call mon_wield_item 93
+mon 93 weapon_check=1
+ret mon_wield_item 0
+mon 93 weapon_check=3
+call mon_wield_item 93
+mon 93 weapon_check=1
+ret mon_wield_item 0
+rng rnd(20)=6 @mattacku mhitu.c:916
+rng d(4,2)=6 @hitmu mhitu.c:1191
+msg The troll hits!
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=1 @mhitm_knockback uhitm.c:5286
+rng rnd(21)=3 @mattacku mhitu.c:810
+rng d(4,2)=6 @hitmu mhitu.c:1191
+msg The troll hits!
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=4 @mhitm_knockback uhitm.c:5286
+rng rnd(22)=9 @mattacku mhitu.c:810
+rng d(2,6)=7 @hitmu mhitu.c:1191
+msg The troll bites!
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=4 @mhitm_knockback uhitm.c:5286
+rng rn2(12)=7 @mcalcmove mon.c:1164
+rng rn2(12)=5 @mcalcmove mon.c:1164
+rng rn2(70)=57 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=6 @regen_hp allmain.c:684
+rng rn2(73)=33 @moveloop_core allmain.c:376
+mon 93 movement=12
+mon 91 movement=12
+hero hp=682 moves=32 umovement=12 mon_moving=0 track={"cnt":31,"pnt":31,"sq":[[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5]]}
+cmd key m
+cmd key s
+rng rn2(5)=3 @distfleeck monmove.c:539
+rng rn2(5)=0 @find_misc muse.c:2260
+mon 93 movement=0 weapon_check=3
+hero umovement=0 mon_moving=1
+call mon_wield_item 93
+mon 93 weapon_check=1
+ret mon_wield_item 0
+mon 93 weapon_check=3
+call mon_wield_item 93
+mon 93 weapon_check=1
+ret mon_wield_item 0
+rng rnd(20)=8 @mattacku mhitu.c:916
+rng d(4,2)=6 @hitmu mhitu.c:1191
+msg The troll hits!
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=1 @mhitm_knockback uhitm.c:5286
+rng rnd(21)=7 @mattacku mhitu.c:810
+rng d(4,2)=7 @hitmu mhitu.c:1191
+msg The troll hits!
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=3 @mhitm_knockback uhitm.c:5286
+rng rnd(22)=14 @mattacku mhitu.c:810
+rng d(2,6)=8 @hitmu mhitu.c:1191
+msg The troll bites!
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=2 @mhitm_knockback uhitm.c:5286
+rng rn2(5)=1 @distfleeck monmove.c:539
 mon 91 movement=0
-hero hp=671
+hero hp=661
 call m_move 91 after=0
-rng rn2(32)=22 @m_move monmove.c:1963
+rng rn2(32)=11 @m_move monmove.c:1966
 mon 91 x=21 mtrack=[[20,5],[19,5],[18,5],[17,5]]
 call postmov 91 ptr=8 omx=20 omy=5 mmoved=1 seenflgs=3 can_tunnel=0 can_unlock=0 can_open=0
 ret postmov 1
 ret m_move 1
-rng rn2(5)=1 @distfleeck monmove.c:538
-rng rn2(12)=8 @mcalcmove mon.c:1164
-rng rn2(12)=4 @mcalcmove mon.c:1164
-rng rn2(70)=31 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=46 @regen_hp allmain.c:662
-rng rn2(73)=45 @moveloop_core allmain.c:360
-mon 92 movement=12
-mon 91 movement=12
-hero moves=31 umovement=12 track={"cnt":30,"pnt":30,"sq":[[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5]]}
+rng rn2(5)=1 @distfleeck monmove.c:539
+rng rn2(12)=7 @mcalcmove mon.c:1164
+rng rn2(12)=9 @mcalcmove mon.c:1164
+rng rn2(70)=20 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=56 @regen_hp allmain.c:684
+rng rn2(73)=23 @moveloop_core allmain.c:376
+mon 93 movement=12
+hero moves=33 umovement=12 mon_moving=0 track={"cnt":32,"pnt":32,"sq":[[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5]]}
 cmd key m
 cmd key s
-rng rn2(5)=1 @distfleeck monmove.c:538
-rng rn2(5)=4 @find_misc muse.c:2235
-mon 92 movement=0 weapon_check=3
-hero umovement=0
-call mon_wield_item 92
-mon 92 weapon_check=1
+rng rn2(5)=2 @distfleeck monmove.c:539
+rng rn2(5)=0 @find_misc muse.c:2260
+mon 93 movement=0 weapon_check=3
+hero umovement=0 mon_moving=1
+call mon_wield_item 93
+mon 93 weapon_check=1
 ret mon_wield_item 0
-mon 92 weapon_check=3
-call mon_wield_item 92
-mon 92 weapon_check=1
+mon 93 weapon_check=3
+call mon_wield_item 93
+mon 93 weapon_check=1
 ret mon_wield_item 0
-rng rnd(20)=18 @mattacku mhitu.c:912
-rng d(4,2)=6 @hitmu mhitu.c:1187
+rng rnd(20)=1 @mattacku mhitu.c:916
+rng d(4,2)=6 @hitmu mhitu.c:1191
 msg The troll hits!
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=0 @mhitm_knockback uhitm.c:5269
-rng rnd(21)=21 @mattacku mhitu.c:806
-rng d(4,2)=8 @hitmu mhitu.c:1187
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=5 @mhitm_knockback uhitm.c:5286
+rng rnd(21)=4 @mattacku mhitu.c:810
+rng d(4,2)=6 @hitmu mhitu.c:1191
 msg The troll hits!
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=2 @mhitm_knockback uhitm.c:5269
-rng rnd(22)=7 @mattacku mhitu.c:806
-rng d(2,6)=5 @hitmu mhitu.c:1187
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=3 @mhitm_knockback uhitm.c:5286
+rng rnd(22)=8 @mattacku mhitu.c:810
+rng d(2,6)=10 @hitmu mhitu.c:1191
 msg The troll bites!
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=2 @mhitm_knockback uhitm.c:5269
-rng rn2(5)=1 @distfleeck monmove.c:538
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=5 @mhitm_knockback uhitm.c:5286
+rng rn2(12)=2 @mcalcmove mon.c:1164
+rng rn2(12)=3 @mcalcmove mon.c:1164
+rng rn2(70)=58 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=36 @regen_hp allmain.c:684
+rng rn2(73)=62 @moveloop_core allmain.c:376
+mon 93 movement=12
+mon 91 movement=12
+hero hp=639 moves=34 umovement=12 mon_moving=0 track={"cnt":33,"pnt":33,"sq":[[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5]]}
+cmd key m
+cmd key s
+rng rn2(5)=1 @distfleeck monmove.c:539
+rng rn2(5)=3 @find_misc muse.c:2260
+mon 93 movement=0 weapon_check=3
+hero umovement=0 mon_moving=1
+call mon_wield_item 93
+mon 93 weapon_check=1
+ret mon_wield_item 0
+mon 93 weapon_check=3
+call mon_wield_item 93
+mon 93 weapon_check=1
+ret mon_wield_item 0
+rng rnd(20)=17 @mattacku mhitu.c:916
+rng d(4,2)=7 @hitmu mhitu.c:1191
+msg The troll hits!
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=1 @mhitm_knockback uhitm.c:5286
+rng rnd(21)=11 @mattacku mhitu.c:810
+rng d(4,2)=5 @hitmu mhitu.c:1191
+msg The troll hits!
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=2 @mhitm_knockback uhitm.c:5286
+rng rnd(22)=4 @mattacku mhitu.c:810
+rng d(2,6)=7 @hitmu mhitu.c:1191
+msg The troll bites!
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=3 @mhitm_knockback uhitm.c:5286
+rng rn2(5)=3 @distfleeck monmove.c:539
 mon 91 movement=0
-hero hp=652
+hero hp=620
 call m_move 91 after=0
-rng rn2(32)=16 @m_move monmove.c:1963
+rng rn2(32)=24 @m_move monmove.c:1966
 mon 91 x=22 mtrack=[[21,5],[20,5],[19,5],[18,5]]
 call postmov 91 ptr=8 omx=21 omy=5 mmoved=1 seenflgs=3 can_tunnel=0 can_unlock=0 can_open=0
 ret postmov 1
 ret m_move 1
-rng rn2(5)=0 @distfleeck monmove.c:538
-rng rn2(12)=8 @mcalcmove mon.c:1164
+rng rn2(5)=0 @distfleeck monmove.c:539
+rng rn2(12)=6 @mcalcmove mon.c:1164
 rng rn2(12)=2 @mcalcmove mon.c:1164
-rng rn2(70)=35 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=40 @regen_hp allmain.c:662
-rng rn2(73)=55 @moveloop_core allmain.c:360
-mon 92 movement=12
+rng rn2(70)=63 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=6 @regen_hp allmain.c:684
+rng rn2(73)=57 @moveloop_core allmain.c:376
+mon 93 movement=12
 mon 91 movement=12
-hero moves=32 umovement=12 track={"cnt":31,"pnt":31,"sq":[[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5]]}
+hero hp=621 moves=35 umovement=12 mon_moving=0 track={"cnt":34,"pnt":34,"sq":[[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5]]}
 cmd key m
 cmd key s
-rng rn2(5)=2 @distfleeck monmove.c:538
-rng rn2(5)=0 @find_misc muse.c:2235
-rng rn2(10)=0 @mloot_container muse.c:2281
-rng rn2(3)=2 @mloot_container muse.c:2318
-rng rn2(2)=1 @mloot_container muse.c:2320
-msg The troll removes a food ration from a chest.
-rng rn2(5)=0 @distfleeck monmove.c:538
-mon 92 movement=0 minvent=[{"o_id":80,"otyp":293,"quan":1,"spe":0,"corpsenm":-1,"owt":20,"known":1,"dknown":1,"age":1},{"o_id":78,"otyp":215,"quan":1,"spe":0,"corpsenm":-1,"owt":620,"known":1,"dknown":1,"age":1,"contents":[{"o_id":81,"otyp":296,"quan":2,"spe":0,"corpsenm":59,"owt":20,"age":1}]}]
+rng rn2(5)=4 @distfleeck monmove.c:539
+rng rn2(5)=2 @find_misc muse.c:2260
+mon 93 movement=0 weapon_check=3
+hero umovement=0 mon_moving=1
+call mon_wield_item 93
+mon 93 weapon_check=1
+ret mon_wield_item 0
+mon 93 weapon_check=3
+call mon_wield_item 93
+mon 93 weapon_check=1
+ret mon_wield_item 0
+rng rnd(20)=4 @mattacku mhitu.c:916
+rng d(4,2)=7 @hitmu mhitu.c:1191
+msg The troll hits!
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=5 @mhitm_knockback uhitm.c:5286
+rng rnd(21)=1 @mattacku mhitu.c:810
+rng d(4,2)=7 @hitmu mhitu.c:1191
+msg The troll hits!
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=4 @mhitm_knockback uhitm.c:5286
+rng rnd(22)=1 @mattacku mhitu.c:810
+rng d(2,6)=10 @hitmu mhitu.c:1191
+msg The troll bites!
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=2 @mhitm_knockback uhitm.c:5286
+rng rn2(5)=2 @distfleeck monmove.c:539
 mon 91 movement=0
-hero umovement=0
+hero hp=597
 call m_move 91 after=0
-rng rn2(28)=24 @m_move monmove.c:1963
+rng rn2(28)=16 @m_move monmove.c:1966
 mon 91 x=23 y=4 mtrack=[[22,5],[21,5],[20,5],[19,5]]
 call postmov 91 ptr=8 omx=22 omy=5 mmoved=1 seenflgs=3 can_tunnel=0 can_unlock=0 can_open=0
 ret postmov 1
 ret m_move 1
-rng rn2(5)=3 @distfleeck monmove.c:538
-rng rn2(12)=7 @mcalcmove mon.c:1164
-rng rn2(12)=5 @mcalcmove mon.c:1164
-rng rn2(70)=62 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=39 @regen_hp allmain.c:662
-rng rn2(73)=12 @moveloop_core allmain.c:360
-mon 92 movement=12
-mon 91 movement=12
-hero moves=33 umovement=12 track={"cnt":32,"pnt":32,"sq":[[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5]]}
+rng rn2(5)=3 @distfleeck monmove.c:539
+rng rn2(12)=9 @mcalcmove mon.c:1164
+rng rn2(12)=8 @mcalcmove mon.c:1164
+rng rn2(70)=64 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=80 @regen_hp allmain.c:684
+rng rn2(73)=60 @moveloop_core allmain.c:376
+mon 93 movement=12
+hero moves=36 umovement=12 mon_moving=0 track={"cnt":35,"pnt":35,"sq":[[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5]]}
 cmd key m
 cmd key s
-rng rn2(5)=1 @distfleeck monmove.c:538
-rng rn2(5)=1 @find_misc muse.c:2235
-mon 92 movement=0 weapon_check=3
-hero umovement=0
-call mon_wield_item 92
-mon 92 weapon_check=1
+rng rn2(5)=1 @distfleeck monmove.c:539
+rng rn2(5)=4 @find_misc muse.c:2260
+mon 93 movement=0 weapon_check=3
+hero umovement=0 mon_moving=1
+call mon_wield_item 93
+mon 93 weapon_check=1
 ret mon_wield_item 0
-mon 92 weapon_check=3
-call mon_wield_item 92
-mon 92 weapon_check=1
+mon 93 weapon_check=3
+call mon_wield_item 93
+mon 93 weapon_check=1
 ret mon_wield_item 0
-rng rnd(20)=2 @mattacku mhitu.c:912
-rng d(4,2)=5 @hitmu mhitu.c:1187
+rng rnd(20)=19 @mattacku mhitu.c:916
+rng d(4,2)=7 @hitmu mhitu.c:1191
 msg The troll hits!
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=5 @mhitm_knockback uhitm.c:5269
-rng rnd(21)=18 @mattacku mhitu.c:806
-rng d(4,2)=6 @hitmu mhitu.c:1187
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=0 @mhitm_knockback uhitm.c:5286
+rng rnd(21)=4 @mattacku mhitu.c:810
+rng d(4,2)=6 @hitmu mhitu.c:1191
 msg The troll hits!
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=4 @mhitm_knockback uhitm.c:5269
-rng rnd(22)=16 @mattacku mhitu.c:806
-rng d(2,6)=9 @hitmu mhitu.c:1187
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=1 @mhitm_knockback uhitm.c:5286
+rng rnd(22)=3 @mattacku mhitu.c:810
+rng d(2,6)=11 @hitmu mhitu.c:1191
 msg The troll bites!
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=5 @mhitm_knockback uhitm.c:5269
-rng rn2(5)=3 @distfleeck monmove.c:538
-rng rn2(4)=3 @dochug monmove.c:886
-rng rnd(20)=19 @mattacku mhitu.c:806
-rng d(2,4)=3 @hitmu mhitu.c:1187
-msg The gelatinous cube touches you!
-rng rn2(3)=0 @mhitm_ad_plys uhitm.c:3446
-rng rn2(10)=0 @mhitm_mgc_atk_negated uhitm.c:87
-msg You are frozen by the gelatinous cube!
-rng rnd(10)=4 @mhitm_ad_plys uhitm.c:3456
-rng rn2(2)=0 @exercise attrib.c:509
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=0 @mhitm_knockback uhitm.c:5269
-rng rn2(12)=7 @mcalcmove mon.c:1164
-rng rn2(12)=11 @mcalcmove mon.c:1164
-rng rn2(70)=41 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=23 @regen_hp allmain.c:662
-rng rn2(73)=10 @moveloop_core allmain.c:360
-rng rn2(5)=1 @distfleeck monmove.c:538
-rng rn2(5)=2 @find_misc muse.c:2235
-mon 92 weapon_check=3
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=0 @mhitm_knockback uhitm.c:5286
+rng rn2(12)=9 @mcalcmove mon.c:1164
+rng rn2(12)=5 @mcalcmove mon.c:1164
+rng rn2(70)=45 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=13 @regen_hp allmain.c:684
+rng rn2(73)=38 @moveloop_core allmain.c:376
+mon 93 movement=12
+mon 91 movement=12
+hero hp=574 moves=37 umovement=12 mon_moving=0 track={"cnt":36,"pnt":36,"sq":[[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5]]}
+cmd key m
+cmd key s
+rng rn2(5)=1 @distfleeck monmove.c:539
+rng rn2(5)=4 @find_misc muse.c:2260
+mon 93 movement=0 weapon_check=3
+hero umovement=0 mon_moving=1
+call mon_wield_item 93
+mon 93 weapon_check=1
+ret mon_wield_item 0
+mon 93 weapon_check=3
+call mon_wield_item 93
+mon 93 weapon_check=1
+ret mon_wield_item 0
+rng rnd(20)=16 @mattacku mhitu.c:916
+rng d(4,2)=5 @hitmu mhitu.c:1191
+msg The troll hits!
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=1 @mhitm_knockback uhitm.c:5286
+rng rnd(21)=11 @mattacku mhitu.c:810
+rng d(4,2)=6 @hitmu mhitu.c:1191
+msg The troll hits!
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=0 @mhitm_knockback uhitm.c:5286
+rng rnd(22)=13 @mattacku mhitu.c:810
+rng d(2,6)=9 @hitmu mhitu.c:1191
+msg The troll bites!
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=3 @mhitm_knockback uhitm.c:5286
+rng rn2(5)=4 @distfleeck monmove.c:539
+rng rn2(4)=0 @dochug monmove.c:887
 mon 91 movement=0
-hero hp=629 moves=34 track={"cnt":33,"pnt":33,"sq":[[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5]]}
-call mon_wield_item 92
-mon 92 weapon_check=1
+hero hp=554
+call m_move 91 after=0
+rng rn2(28)=4 @m_move monmove.c:1966
+ret m_move 0
+rng rn2(5)=2 @distfleeck monmove.c:539
+rng rnd(20)=18 @mattacku mhitu.c:810
+rng d(2,4)=5 @hitmu mhitu.c:1191
+msg The gelatinous cube touches you!
+rng rn2(3)=1 @mhitm_ad_plys uhitm.c:3462
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=3 @mhitm_knockback uhitm.c:5286
+rng rn2(12)=8 @mcalcmove mon.c:1164
+rng rn2(12)=0 @mcalcmove mon.c:1164
+rng rn2(70)=45 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=84 @regen_hp allmain.c:684
+rng rn2(73)=69 @moveloop_core allmain.c:376
+mon 93 movement=12
+mon 91 movement=12
+hero hp=549 moves=38 umovement=12 mon_moving=0 track={"cnt":37,"pnt":37,"sq":[[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5]]}
+cmd key m
+cmd key s
+rng rn2(5)=2 @distfleeck monmove.c:539
+rng rn2(5)=1 @find_misc muse.c:2260
+mon 93 movement=0 weapon_check=3
+hero umovement=0 mon_moving=1
+call mon_wield_item 93
+mon 93 weapon_check=1
 ret mon_wield_item 0
-mon 92 weapon_check=3
-call mon_wield_item 92
-mon 92 weapon_check=1
+mon 93 weapon_check=3
+call mon_wield_item 93
+mon 93 weapon_check=1
 ret mon_wield_item 0
-rng rnd(20)=14 @mattacku mhitu.c:912
-rng d(4,2)=7 @hitmu mhitu.c:1187
+rng rnd(20)=7 @mattacku mhitu.c:916
+rng d(4,2)=5 @hitmu mhitu.c:1191
 msg The troll hits!
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=0 @mhitm_knockback uhitm.c:5269
-rng rnd(21)=17 @mattacku mhitu.c:806
-rng d(4,2)=6 @hitmu mhitu.c:1187
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=0 @mhitm_knockback uhitm.c:5286
+rng rnd(21)=19 @mattacku mhitu.c:810
+rng d(4,2)=8 @hitmu mhitu.c:1191
 msg The troll hits!
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=0 @mhitm_knockback uhitm.c:5269
-rng rnd(22)=13 @mattacku mhitu.c:806
-rng d(2,6)=9 @hitmu mhitu.c:1187
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=5 @mhitm_knockback uhitm.c:5286
+rng rnd(22)=1 @mattacku mhitu.c:810
+rng d(2,6)=9 @hitmu mhitu.c:1191
 msg The troll bites!
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=0 @mhitm_knockback uhitm.c:5269
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=4 @mhitm_knockback uhitm.c:5286
+rng rn2(5)=4 @distfleeck monmove.c:539
+rng rn2(4)=3 @dochug monmove.c:887
+rng rnd(20)=3 @mattacku mhitu.c:810
+rng d(2,4)=5 @hitmu mhitu.c:1191
+msg The gelatinous cube touches you!
+rng rn2(3)=0 @mhitm_ad_plys uhitm.c:3462
+rng rn2(10)=3 @mhitm_mgc_atk_negated uhitm.c:87
+msg You are frozen by the gelatinous cube!
+rng rnd(10)=1 @mhitm_ad_plys uhitm.c:3472
+rng rn2(2)=1 @exercise attrib.c:509
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=4 @mhitm_knockback uhitm.c:5286
+rng rn2(12)=7 @mcalcmove mon.c:1164
+rng rn2(12)=3 @mcalcmove mon.c:1164
+rng rn2(70)=69 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=69 @regen_hp allmain.c:684
+rng rn2(73)=43 @moveloop_core allmain.c:376
+msg You can move again.
+mon 93 movement=12
+hero hp=522 moves=39 umovement=12 mon_moving=0 track={"cnt":38,"pnt":38,"sq":[[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5]]}
+cmd key m
+cmd key s
+rng rn2(5)=3 @distfleeck monmove.c:539
+rng rn2(5)=1 @find_misc muse.c:2260
+mon 93 movement=0 weapon_check=3
+hero umovement=0 mon_moving=1
+call mon_wield_item 93
+mon 93 weapon_check=1
+ret mon_wield_item 0
+mon 93 weapon_check=3
+call mon_wield_item 93
+mon 93 weapon_check=1
+ret mon_wield_item 0
+rng rnd(20)=5 @mattacku mhitu.c:916
+rng d(4,2)=5 @hitmu mhitu.c:1191
+msg The troll hits!
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=4 @mhitm_knockback uhitm.c:5286
+rng rnd(21)=6 @mattacku mhitu.c:810
+rng d(4,2)=7 @hitmu mhitu.c:1191
+msg The troll hits!
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=0 @mhitm_knockback uhitm.c:5286
+rng rnd(22)=7 @mattacku mhitu.c:810
+rng d(2,6)=7 @hitmu mhitu.c:1191
+msg The troll bites!
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=5 @mhitm_knockback uhitm.c:5286
+rng rn2(5)=1 @distfleeck monmove.c:539
+rng rn2(4)=3 @dochug monmove.c:887
+rng rnd(20)=8 @mattacku mhitu.c:810
+rng d(2,4)=8 @hitmu mhitu.c:1191
+msg The gelatinous cube touches you!
+rng rn2(3)=1 @mhitm_ad_plys uhitm.c:3462
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=2 @mhitm_knockback uhitm.c:5286
+rng rn2(12)=6 @mcalcmove mon.c:1164
+rng rn2(12)=2 @mcalcmove mon.c:1164
+rng rn2(70)=1 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=65 @regen_hp allmain.c:684
+rng rn2(19)=6 @exercise attrib.c:509
+rng rn2(73)=2 @moveloop_core allmain.c:376
+mon 93 movement=12
+hero hp=495 moves=40 umovement=12 mon_moving=0 track={"cnt":39,"pnt":39,"sq":[[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5]]}
+cmd key m
+cmd key s
+rng rn2(5)=0 @distfleeck monmove.c:539
+rng rn2(5)=3 @find_misc muse.c:2260
+mon 93 movement=0 weapon_check=3
+hero umovement=0 mon_moving=1
+call mon_wield_item 93
+mon 93 weapon_check=1
+ret mon_wield_item 0
+mon 93 weapon_check=3
+call mon_wield_item 93
+mon 93 weapon_check=1
+ret mon_wield_item 0
+rng rnd(20)=10 @mattacku mhitu.c:916
+rng d(4,2)=7 @hitmu mhitu.c:1191
+msg The troll hits!
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=2 @mhitm_knockback uhitm.c:5286
+rng rnd(21)=15 @mattacku mhitu.c:810
+rng d(4,2)=5 @hitmu mhitu.c:1191
+msg The troll hits!
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=2 @mhitm_knockback uhitm.c:5286
+rng rnd(22)=5 @mattacku mhitu.c:810
+rng d(2,6)=8 @hitmu mhitu.c:1191
+msg The troll bites!
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=2 @mhitm_knockback uhitm.c:5286
+rng rn2(5)=3 @distfleeck monmove.c:539
+rng rn2(4)=0 @dochug monmove.c:887
+mon 91 movement=0
+hero hp=475
+call m_move 91 after=0
+rng rn2(28)=12 @m_move monmove.c:1966
+ret m_move 0
+rng rn2(5)=2 @distfleeck monmove.c:539
+rng rnd(20)=4 @mattacku mhitu.c:810
+rng d(2,4)=4 @hitmu mhitu.c:1191
+msg The gelatinous cube touches you!
+rng rn2(3)=1 @mhitm_ad_plys uhitm.c:3462
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=2 @mhitm_knockback uhitm.c:5286
+rng rn2(12)=4 @mcalcmove mon.c:1164
+rng rn2(12)=10 @mcalcmove mon.c:1164
+rng rn2(70)=21 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=19 @regen_hp allmain.c:684
+rng rn2(73)=30 @moveloop_core allmain.c:376
+mon 93 movement=12
+hero hp=471 moves=41 umovement=12 mon_moving=0 track={"cnt":40,"pnt":40,"sq":[[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5]]}
+cmd key m
+cmd key s
+rng rn2(5)=3 @distfleeck monmove.c:539
+rng rn2(5)=1 @find_misc muse.c:2260
+mon 93 movement=0 weapon_check=3
+hero umovement=0 mon_moving=1
+call mon_wield_item 93
+mon 93 weapon_check=1
+ret mon_wield_item 0
+mon 93 weapon_check=3
+call mon_wield_item 93
+mon 93 weapon_check=1
+ret mon_wield_item 0
+rng rnd(20)=14 @mattacku mhitu.c:916
+rng d(4,2)=5 @hitmu mhitu.c:1191
+msg The troll hits!
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=4 @mhitm_knockback uhitm.c:5286
+rng rnd(21)=7 @mattacku mhitu.c:810
+rng d(4,2)=7 @hitmu mhitu.c:1191
+msg The troll hits!
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=3 @mhitm_knockback uhitm.c:5286
+rng rnd(22)=16 @mattacku mhitu.c:810
+rng d(2,6)=7 @hitmu mhitu.c:1191
+msg The troll bites!
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=1 @mhitm_knockback uhitm.c:5286
+rng rn2(12)=7 @mcalcmove mon.c:1164
+rng rn2(12)=5 @mcalcmove mon.c:1164
+rng rn2(70)=36 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=93 @regen_hp allmain.c:684
+rng rn2(73)=66 @moveloop_core allmain.c:376
+mon 93 movement=12
+mon 91 movement=12
+hero hp=452 moves=42 umovement=12 mon_moving=0 track={"cnt":41,"pnt":41,"sq":[[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5]]}
+cmd key m
+cmd key s
+rng rn2(5)=3 @distfleeck monmove.c:539
+rng rn2(5)=3 @find_misc muse.c:2260
+mon 93 movement=0 weapon_check=3
+hero umovement=0 mon_moving=1
+call mon_wield_item 93
+mon 93 weapon_check=1
+ret mon_wield_item 0
+mon 93 weapon_check=3
+call mon_wield_item 93
+mon 93 weapon_check=1
+ret mon_wield_item 0
+rng rnd(20)=16 @mattacku mhitu.c:916
+rng d(4,2)=7 @hitmu mhitu.c:1191
+msg The troll hits!
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=2 @mhitm_knockback uhitm.c:5286
+rng rnd(21)=3 @mattacku mhitu.c:810
+rng d(4,2)=7 @hitmu mhitu.c:1191
+msg The troll hits!
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=1 @mhitm_knockback uhitm.c:5286
+rng rnd(22)=1 @mattacku mhitu.c:810
+rng d(2,6)=11 @hitmu mhitu.c:1191
+msg The troll bites!
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=3 @mhitm_knockback uhitm.c:5286
+rng rn2(5)=1 @distfleeck monmove.c:539
+rng rn2(4)=2 @dochug monmove.c:887
+rng rnd(20)=11 @mattacku mhitu.c:810
+rng d(2,4)=5 @hitmu mhitu.c:1191
+msg The gelatinous cube touches you!
+rng rn2(3)=2 @mhitm_ad_plys uhitm.c:3462
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=1 @mhitm_knockback uhitm.c:5286
+rng rn2(12)=1 @mcalcmove mon.c:1164
+rng rn2(12)=0 @mcalcmove mon.c:1164
+rng rn2(70)=52 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=98 @regen_hp allmain.c:684
+rng rn2(73)=57 @moveloop_core allmain.c:376
+mon 93 movement=12
+hero hp=422 moves=43 umovement=12 mon_moving=0 track={"cnt":42,"pnt":42,"sq":[[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5]]}
+cmd key m
+cmd key s
+rng rn2(5)=0 @distfleeck monmove.c:539
+rng rn2(5)=1 @find_misc muse.c:2260
+mon 93 movement=0 weapon_check=3
+hero umovement=0 mon_moving=1
+call mon_wield_item 93
+mon 93 weapon_check=1
+ret mon_wield_item 0
+mon 93 weapon_check=3
+call mon_wield_item 93
+mon 93 weapon_check=1
+ret mon_wield_item 0
+rng rnd(20)=2 @mattacku mhitu.c:916
+rng d(4,2)=8 @hitmu mhitu.c:1191
+msg The troll hits!
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=4 @mhitm_knockback uhitm.c:5286
+rng rnd(21)=6 @mattacku mhitu.c:810
+rng d(4,2)=5 @hitmu mhitu.c:1191
+msg The troll hits!
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=0 @mhitm_knockback uhitm.c:5286
+rng rnd(22)=11 @mattacku mhitu.c:810
+rng d(2,6)=10 @hitmu mhitu.c:1191
+msg The troll bites!
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=5 @mhitm_knockback uhitm.c:5286
+rng rn2(5)=4 @distfleeck monmove.c:539
+rng rn2(4)=1 @dochug monmove.c:887
+rng rnd(20)=18 @mattacku mhitu.c:810
+rng d(2,4)=6 @hitmu mhitu.c:1191
+msg The gelatinous cube touches you!
+rng rn2(3)=1 @mhitm_ad_plys uhitm.c:3462
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=1 @mhitm_knockback uhitm.c:5286
+rng rn2(12)=0 @mcalcmove mon.c:1164
+rng rn2(12)=3 @mcalcmove mon.c:1164
+rng rn2(70)=44 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=99 @regen_hp allmain.c:684
+rng rn2(73)=43 @moveloop_core allmain.c:376
+mon 93 movement=12
+hero hp=393 moves=44 umovement=12 mon_moving=0 track={"cnt":43,"pnt":43,"sq":[[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5]]}
+cmd key m
+cmd key s
+rng rn2(5)=2 @distfleeck monmove.c:539
+rng rn2(5)=3 @find_misc muse.c:2260
+mon 93 movement=0 weapon_check=3
+hero umovement=0 mon_moving=1
+call mon_wield_item 93
+mon 93 weapon_check=1
+ret mon_wield_item 0
+mon 93 weapon_check=3
+call mon_wield_item 93
+mon 93 weapon_check=1
+ret mon_wield_item 0
+rng rnd(20)=13 @mattacku mhitu.c:916
+rng d(4,2)=4 @hitmu mhitu.c:1191
+msg The troll hits!
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=3 @mhitm_knockback uhitm.c:5286
+rng rnd(21)=21 @mattacku mhitu.c:810
+rng d(4,2)=5 @hitmu mhitu.c:1191
+msg The troll hits!
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=4 @mhitm_knockback uhitm.c:5286
+rng rnd(22)=20 @mattacku mhitu.c:810
+rng d(2,6)=9 @hitmu mhitu.c:1191
+msg The troll bites!
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=5 @mhitm_knockback uhitm.c:5286
+rng rn2(5)=0 @distfleeck monmove.c:539
+rng rn2(4)=3 @dochug monmove.c:887
+rng rnd(20)=8 @mattacku mhitu.c:810
+rng d(2,4)=5 @hitmu mhitu.c:1191
+msg The gelatinous cube touches you!
+rng rn2(3)=2 @mhitm_ad_plys uhitm.c:3462
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=1 @mhitm_knockback uhitm.c:5286
+rng rn2(12)=8 @mcalcmove mon.c:1164
+rng rn2(12)=6 @mcalcmove mon.c:1164
+rng rn2(70)=3 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=96 @regen_hp allmain.c:684
+rng rn2(73)=59 @moveloop_core allmain.c:376
+mon 93 movement=12
+mon 91 movement=0
+hero hp=370 moves=45 umovement=12 mon_moving=0 track={"cnt":44,"pnt":44,"sq":[[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5]]}
+cmd key m
+cmd key s
+rng rn2(5)=3 @distfleeck monmove.c:539
+rng rn2(5)=3 @find_misc muse.c:2260
+mon 93 movement=0 weapon_check=3
+hero umovement=0 mon_moving=1
+call mon_wield_item 93
+mon 93 weapon_check=1
+ret mon_wield_item 0
+mon 93 weapon_check=3
+call mon_wield_item 93
+mon 93 weapon_check=1
+ret mon_wield_item 0
+rng rnd(20)=2 @mattacku mhitu.c:916
+rng d(4,2)=4 @hitmu mhitu.c:1191
+msg The troll hits!
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=5 @mhitm_knockback uhitm.c:5286
+rng rnd(21)=6 @mattacku mhitu.c:810
+rng d(4,2)=6 @hitmu mhitu.c:1191
+msg The troll hits!
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=4 @mhitm_knockback uhitm.c:5286
+rng rnd(22)=9 @mattacku mhitu.c:810
+rng d(2,6)=9 @hitmu mhitu.c:1191
+msg The troll bites!
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=0 @mhitm_knockback uhitm.c:5286
+rng rn2(12)=5 @mcalcmove mon.c:1164
+rng rn2(12)=8 @mcalcmove mon.c:1164
+rng rn2(70)=65 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=25 @regen_hp allmain.c:684
+rng rn2(73)=29 @moveloop_core allmain.c:376
+mon 93 movement=12
+hero hp=351 moves=46 umovement=12 mon_moving=0 track={"cnt":45,"pnt":45,"sq":[[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5]]}
+cmd key m
+cmd key s
+rng rn2(5)=2 @distfleeck monmove.c:539
+rng rn2(5)=2 @find_misc muse.c:2260
+mon 93 movement=0 weapon_check=3
+hero umovement=0 mon_moving=1
+call mon_wield_item 93
+mon 93 weapon_check=1
+ret mon_wield_item 0
+mon 93 weapon_check=3
+call mon_wield_item 93
+mon 93 weapon_check=1
+ret mon_wield_item 0
+rng rnd(20)=3 @mattacku mhitu.c:916
+rng d(4,2)=7 @hitmu mhitu.c:1191
+msg The troll hits!
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=2 @mhitm_knockback uhitm.c:5286
+rng rnd(21)=13 @mattacku mhitu.c:810
+rng d(4,2)=5 @hitmu mhitu.c:1191
+msg The troll hits!
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=1 @mhitm_knockback uhitm.c:5286
+rng rnd(22)=17 @mattacku mhitu.c:810
+rng d(2,6)=10 @hitmu mhitu.c:1191
+msg The troll bites!
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=4 @mhitm_knockback uhitm.c:5286
+rng rn2(12)=4 @mcalcmove mon.c:1164
+rng rn2(12)=8 @mcalcmove mon.c:1164
+rng rn2(70)=21 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=61 @regen_hp allmain.c:684
+rng rn2(73)=17 @moveloop_core allmain.c:376
+mon 93 movement=12
+hero hp=329 moves=47 umovement=12 mon_moving=0 track={"cnt":46,"pnt":46,"sq":[[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5]]}
+cmd key m
+cmd key s
+rng rn2(5)=1 @distfleeck monmove.c:539
+rng rn2(5)=0 @find_misc muse.c:2260
+mon 93 movement=0 weapon_check=3
+hero umovement=0 mon_moving=1
+call mon_wield_item 93
+mon 93 weapon_check=1
+ret mon_wield_item 0
+mon 93 weapon_check=3
+call mon_wield_item 93
+mon 93 weapon_check=1
+ret mon_wield_item 0
+rng rnd(20)=11 @mattacku mhitu.c:916
+rng d(4,2)=5 @hitmu mhitu.c:1191
+msg The troll hits!
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=2 @mhitm_knockback uhitm.c:5286
+rng rnd(21)=1 @mattacku mhitu.c:810
+rng d(4,2)=4 @hitmu mhitu.c:1191
+msg The troll hits!
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=4 @mhitm_knockback uhitm.c:5286
+rng rnd(22)=14 @mattacku mhitu.c:810
+rng d(2,6)=6 @hitmu mhitu.c:1191
+msg The troll bites!
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=1 @mhitm_knockback uhitm.c:5286
+rng rn2(12)=1 @mcalcmove mon.c:1164
+rng rn2(12)=11 @mcalcmove mon.c:1164
+rng rn2(70)=0 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=78 @regen_hp allmain.c:684
+rng rn2(73)=67 @moveloop_core allmain.c:376
+rng rn2(31)=20 @moveloop_core allmain.c:431
+mon 93 movement=12
+hero hp=314 moves=48 umovement=12 mon_moving=0 track={"cnt":47,"pnt":47,"sq":[[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5]]}
+cmd key m
+cmd key s
+rng rn2(5)=3 @distfleeck monmove.c:539
+rng rn2(5)=1 @find_misc muse.c:2260
+mon 93 movement=0 weapon_check=3
+hero umovement=0 mon_moving=1
+call mon_wield_item 93
+mon 93 weapon_check=1
+ret mon_wield_item 0
+mon 93 weapon_check=3
+call mon_wield_item 93
+mon 93 weapon_check=1
+ret mon_wield_item 0
+rng rnd(20)=2 @mattacku mhitu.c:916
+rng d(4,2)=6 @hitmu mhitu.c:1191
+msg The troll hits!
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=4 @mhitm_knockback uhitm.c:5286
+rng rnd(21)=1 @mattacku mhitu.c:810
+rng d(4,2)=7 @hitmu mhitu.c:1191
+msg The troll hits!
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=4 @mhitm_knockback uhitm.c:5286
+rng rnd(22)=10 @mattacku mhitu.c:810
+rng d(2,6)=7 @hitmu mhitu.c:1191
+msg The troll bites!
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=2 @mhitm_knockback uhitm.c:5286
+rng rn2(12)=3 @mcalcmove mon.c:1164
+rng rn2(12)=5 @mcalcmove mon.c:1164
+rng rn2(70)=47 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=18 @regen_hp allmain.c:684
+rng rn2(73)=11 @moveloop_core allmain.c:376
+mon 93 movement=12
+mon 91 movement=12
+hero hp=295 moves=49 umovement=12 mon_moving=0 track={"cnt":48,"pnt":48,"sq":[[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5]]}
+cmd key m
+cmd key s
+rng rn2(5)=4 @distfleeck monmove.c:539
+rng rn2(5)=2 @find_misc muse.c:2260
+mon 93 movement=0 weapon_check=3
+hero umovement=0 mon_moving=1
+call mon_wield_item 93
+mon 93 weapon_check=1
+ret mon_wield_item 0
+mon 93 weapon_check=3
+call mon_wield_item 93
+mon 93 weapon_check=1
+ret mon_wield_item 0
+rng rnd(20)=20 @mattacku mhitu.c:916
+rng d(4,2)=6 @hitmu mhitu.c:1191
+msg The troll hits!
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=3 @mhitm_knockback uhitm.c:5286
+rng rnd(21)=3 @mattacku mhitu.c:810
+rng d(4,2)=5 @hitmu mhitu.c:1191
+msg The troll hits!
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=0 @mhitm_knockback uhitm.c:5286
+rng rnd(22)=20 @mattacku mhitu.c:810
+rng d(2,6)=9 @hitmu mhitu.c:1191
+msg The troll bites!
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=5 @mhitm_knockback uhitm.c:5286
+rng rn2(5)=3 @distfleeck monmove.c:539
+rng rn2(4)=1 @dochug monmove.c:887
+rng rnd(20)=18 @mattacku mhitu.c:810
+rng d(2,4)=6 @hitmu mhitu.c:1191
+msg The gelatinous cube touches you!
+rng rn2(3)=0 @mhitm_ad_plys uhitm.c:3462
+rng rn2(10)=1 @mhitm_mgc_atk_negated uhitm.c:87
+msg You are frozen by the gelatinous cube!
+rng rnd(10)=10 @mhitm_ad_plys uhitm.c:3472
+rng rn2(2)=1 @exercise attrib.c:509
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=4 @mhitm_knockback uhitm.c:5286
+rng rn2(12)=10 @mcalcmove mon.c:1164
+rng rn2(12)=4 @mcalcmove mon.c:1164
+rng rn2(70)=4 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=68 @regen_hp allmain.c:684
+rng rn2(19)=6 @exercise attrib.c:509
+rng rn2(73)=51 @moveloop_core allmain.c:376
+rng rn2(5)=2 @distfleeck monmove.c:539
+rng rn2(5)=0 @find_misc muse.c:2260
+mon 93 weapon_check=3
+hero hp=269 moves=50 multi=-9 multi_reason="paralyzed by a gelatinous cube" track={"cnt":49,"pnt":49,"sq":[[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5]]}
+call mon_wield_item 93
+mon 93 weapon_check=1
+ret mon_wield_item 0
+mon 93 weapon_check=3
+call mon_wield_item 93
+mon 93 weapon_check=1
+ret mon_wield_item 0
+rng rnd(20)=6 @mattacku mhitu.c:916
+rng d(4,2)=5 @hitmu mhitu.c:1191
+msg The troll hits!
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=4 @mhitm_knockback uhitm.c:5286
+rng rnd(21)=16 @mattacku mhitu.c:810
+rng d(4,2)=8 @hitmu mhitu.c:1191
+msg The troll hits!
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=3 @mhitm_knockback uhitm.c:5286
+rng rnd(22)=15 @mattacku mhitu.c:810
+rng d(2,6)=4 @hitmu mhitu.c:1191
+msg The troll bites!
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=5 @mhitm_knockback uhitm.c:5286
+rng rn2(5)=4 @distfleeck monmove.c:539
+rng rn2(4)=0 @dochug monmove.c:887
+mon 91 movement=0
+hero hp=252
+call m_move 91 after=0
+rng rn2(28)=14 @m_move monmove.c:1966
+ret m_move 0
+rng rn2(5)=0 @distfleeck monmove.c:539
+rng rnd(20)=6 @mattacku mhitu.c:810
+rng d(2,4)=7 @hitmu mhitu.c:1191
+msg The gelatinous cube touches you!
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=0 @mhitm_knockback uhitm.c:5286
+rng rn2(12)=10 @mcalcmove mon.c:1164
+rng rn2(12)=8 @mcalcmove mon.c:1164
+rng rn2(70)=28 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=46 @regen_hp allmain.c:684
+rng rn2(73)=35 @moveloop_core allmain.c:376
+rng rn2(5)=3 @distfleeck monmove.c:539
+rng rn2(5)=4 @find_misc muse.c:2260
+mon 93 weapon_check=3
+hero hp=245 moves=51 multi=-8 track={"cnt":50,"pnt":50,"sq":[[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5]]}
+call mon_wield_item 93
+mon 93 weapon_check=1
+ret mon_wield_item 0
+mon 93 weapon_check=3
+call mon_wield_item 93
+mon 93 weapon_check=1
+ret mon_wield_item 0
+rng rnd(20)=4 @mattacku mhitu.c:916
+rng d(4,2)=5 @hitmu mhitu.c:1191
+msg The troll hits!
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=3 @mhitm_knockback uhitm.c:5286
+rng rnd(21)=16 @mattacku mhitu.c:810
+rng d(4,2)=6 @hitmu mhitu.c:1191
+msg The troll hits!
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=1 @mhitm_knockback uhitm.c:5286
+rng rnd(22)=16 @mattacku mhitu.c:810
+rng d(2,6)=8 @hitmu mhitu.c:1191
+msg The troll bites!
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=4 @mhitm_knockback uhitm.c:5286
+rng rn2(12)=5 @mcalcmove mon.c:1164
+rng rn2(12)=8 @mcalcmove mon.c:1164
+rng rn2(70)=65 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=30 @regen_hp allmain.c:684
+rng rn2(73)=9 @moveloop_core allmain.c:376
+rng rn2(5)=0 @distfleeck monmove.c:539
+rng rn2(5)=2 @find_misc muse.c:2260
+mon 93 weapon_check=3
+hero hp=226 moves=52 multi=-7 track={"cnt":51,"pnt":51,"sq":[[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5]]}
+call mon_wield_item 93
+mon 93 weapon_check=1
+ret mon_wield_item 0
+mon 93 weapon_check=3
+call mon_wield_item 93
+mon 93 weapon_check=1
+ret mon_wield_item 0
+rng rnd(20)=13 @mattacku mhitu.c:916
+rng d(4,2)=7 @hitmu mhitu.c:1191
+msg The troll hits!
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=0 @mhitm_knockback uhitm.c:5286
+rng rnd(21)=9 @mattacku mhitu.c:810
+rng d(4,2)=5 @hitmu mhitu.c:1191
+msg The troll hits!
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=1 @mhitm_knockback uhitm.c:5286
+rng rnd(22)=12 @mattacku mhitu.c:810
+rng d(2,6)=6 @hitmu mhitu.c:1191
+msg The troll bites!
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=3 @mhitm_knockback uhitm.c:5286
+rng rn2(12)=0 @mcalcmove mon.c:1164
+rng rn2(12)=1 @mcalcmove mon.c:1164
+rng rn2(70)=49 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=51 @regen_hp allmain.c:684
+rng rn2(73)=1 @moveloop_core allmain.c:376
+rng rn2(5)=0 @distfleeck monmove.c:539
+rng rn2(5)=4 @find_misc muse.c:2260
+mon 93 weapon_check=3
+mon 91 movement=12
+hero hp=208 moves=53 multi=-6 track={"cnt":52,"pnt":52,"sq":[[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5]]}
+call mon_wield_item 93
+mon 93 weapon_check=1
+ret mon_wield_item 0
+mon 93 weapon_check=3
+call mon_wield_item 93
+mon 93 weapon_check=1
+ret mon_wield_item 0
+rng rnd(20)=8 @mattacku mhitu.c:916
+rng d(4,2)=7 @hitmu mhitu.c:1191
+msg The troll hits!
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=5 @mhitm_knockback uhitm.c:5286
+rng rnd(21)=4 @mattacku mhitu.c:810
+rng d(4,2)=6 @hitmu mhitu.c:1191
+msg The troll hits!
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=3 @mhitm_knockback uhitm.c:5286
+rng rnd(22)=7 @mattacku mhitu.c:810
+rng d(2,6)=6 @hitmu mhitu.c:1191
+msg The troll bites!
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=3 @mhitm_knockback uhitm.c:5286
+rng rn2(5)=4 @distfleeck monmove.c:539
+rng rn2(4)=1 @dochug monmove.c:887
+rng rnd(20)=15 @mattacku mhitu.c:810
+rng d(2,4)=4 @hitmu mhitu.c:1191
+msg The gelatinous cube touches you!
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=2 @mhitm_knockback uhitm.c:5286
+rng rn2(12)=6 @mcalcmove mon.c:1164
+rng rn2(12)=10 @mcalcmove mon.c:1164
+rng rn2(70)=60 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=73 @regen_hp allmain.c:684
+rng rn2(73)=46 @moveloop_core allmain.c:376
+rng rn2(5)=3 @distfleeck monmove.c:539
+rng rn2(5)=4 @find_misc muse.c:2260
+mon 93 weapon_check=3
+mon 91 movement=0
+hero hp=185 moves=54 multi=-5 track={"cnt":53,"pnt":53,"sq":[[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5]]}
+call mon_wield_item 93
+mon 93 weapon_check=1
+ret mon_wield_item 0
+mon 93 weapon_check=3
+call mon_wield_item 93
+mon 93 weapon_check=1
+ret mon_wield_item 0
+rng rnd(20)=18 @mattacku mhitu.c:916
+rng d(4,2)=7 @hitmu mhitu.c:1191
+msg The troll hits!
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=4 @mhitm_knockback uhitm.c:5286
+rng rnd(21)=2 @mattacku mhitu.c:810
+rng d(4,2)=7 @hitmu mhitu.c:1191
+msg The troll hits!
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=2 @mhitm_knockback uhitm.c:5286
+rng rnd(22)=4 @mattacku mhitu.c:810
+rng d(2,6)=3 @hitmu mhitu.c:1191
+msg The troll bites!
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=1 @mhitm_knockback uhitm.c:5286
+rng rn2(12)=3 @mcalcmove mon.c:1164
+rng rn2(12)=4 @mcalcmove mon.c:1164
+rng rn2(70)=15 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=83 @regen_hp allmain.c:684
+rng rn2(73)=23 @moveloop_core allmain.c:376
+rng rn2(5)=4 @distfleeck monmove.c:539
+rng rn2(5)=4 @find_misc muse.c:2260
+mon 93 weapon_check=3
+mon 91 movement=12
+hero hp=168 moves=55 multi=-4 track={"cnt":54,"pnt":54,"sq":[[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5]]}
+call mon_wield_item 93
+mon 93 weapon_check=1
+ret mon_wield_item 0
+mon 93 weapon_check=3
+call mon_wield_item 93
+mon 93 weapon_check=1
+ret mon_wield_item 0
+rng rnd(20)=1 @mattacku mhitu.c:916
+rng d(4,2)=6 @hitmu mhitu.c:1191
+msg The troll hits!
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=3 @mhitm_knockback uhitm.c:5286
+rng rnd(21)=1 @mattacku mhitu.c:810
+rng d(4,2)=8 @hitmu mhitu.c:1191
+msg The troll hits!
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=5 @mhitm_knockback uhitm.c:5286
+rng rnd(22)=17 @mattacku mhitu.c:810
+rng d(2,6)=7 @hitmu mhitu.c:1191
+msg The troll bites!
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=0 @mhitm_knockback uhitm.c:5286
+rng rn2(5)=2 @distfleeck monmove.c:539
+rng rn2(4)=1 @dochug monmove.c:887
+rng rnd(20)=12 @mattacku mhitu.c:810
+rng d(2,4)=5 @hitmu mhitu.c:1191
+msg The gelatinous cube touches you!
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=3 @mhitm_knockback uhitm.c:5286
+rng rn2(12)=11 @mcalcmove mon.c:1164
+rng rn2(12)=8 @mcalcmove mon.c:1164
+rng rn2(70)=32 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=50 @regen_hp allmain.c:684
+rng rn2(73)=52 @moveloop_core allmain.c:376
+rng rn2(5)=4 @distfleeck monmove.c:539
+rng rn2(5)=2 @find_misc muse.c:2260
+mon 93 weapon_check=3
+mon 91 movement=0
+hero hp=142 moves=56 multi=-3 track={"cnt":55,"pnt":55,"sq":[[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5]]}
+call mon_wield_item 93
+mon 93 weapon_check=1
+ret mon_wield_item 0
+mon 93 weapon_check=3
+call mon_wield_item 93
+mon 93 weapon_check=1
+ret mon_wield_item 0
+rng rnd(20)=15 @mattacku mhitu.c:916
+rng d(4,2)=5 @hitmu mhitu.c:1191
+msg The troll hits!
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=1 @mhitm_knockback uhitm.c:5286
+rng rnd(21)=16 @mattacku mhitu.c:810
+rng d(4,2)=5 @hitmu mhitu.c:1191
+msg The troll hits!
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=0 @mhitm_knockback uhitm.c:5286
+rng rnd(22)=12 @mattacku mhitu.c:810
+rng d(2,6)=12 @hitmu mhitu.c:1191
+msg The troll bites!
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=5 @mhitm_knockback uhitm.c:5286
+rng rn2(12)=10 @mcalcmove mon.c:1164
+rng rn2(12)=6 @mcalcmove mon.c:1164
+rng rn2(70)=9 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=23 @regen_hp allmain.c:684
+rng rn2(73)=4 @moveloop_core allmain.c:376
+rng rn2(5)=4 @distfleeck monmove.c:539
+rng rn2(5)=2 @find_misc muse.c:2260
+mon 93 weapon_check=3
+hero hp=120 moves=57 multi=-2 track={"cnt":56,"pnt":56,"sq":[[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5]]}
+call mon_wield_item 93
+mon 93 weapon_check=1
+ret mon_wield_item 0
+mon 93 weapon_check=3
+call mon_wield_item 93
+mon 93 weapon_check=1
+ret mon_wield_item 0
+rng rnd(20)=1 @mattacku mhitu.c:916
+rng d(4,2)=8 @hitmu mhitu.c:1191
+msg The troll hits!
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=1 @mhitm_knockback uhitm.c:5286
+rng rnd(21)=4 @mattacku mhitu.c:810
+rng d(4,2)=6 @hitmu mhitu.c:1191
+msg The troll hits!
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=3 @mhitm_knockback uhitm.c:5286
+rng rnd(22)=15 @mattacku mhitu.c:810
+rng d(2,6)=8 @hitmu mhitu.c:1191
+msg The troll bites!
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=5 @mhitm_knockback uhitm.c:5286
 rng rn2(12)=0 @mcalcmove mon.c:1164
 rng rn2(12)=2 @mcalcmove mon.c:1164
-rng rn2(70)=66 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=14 @regen_hp allmain.c:662
-rng rn2(73)=32 @moveloop_core allmain.c:360
-rng rn2(5)=2 @distfleeck monmove.c:538
-rng rn2(5)=3 @find_misc muse.c:2235
-mon 92 weapon_check=3
+rng rn2(70)=18 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=75 @regen_hp allmain.c:684
+rng rn2(73)=29 @moveloop_core allmain.c:376
+rng rn2(5)=1 @distfleeck monmove.c:539
+rng rn2(5)=0 @find_misc muse.c:2260
+mon 93 weapon_check=3
 mon 91 movement=12
-hero hp=608 moves=35 track={"cnt":34,"pnt":34,"sq":[[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5]]}
-call mon_wield_item 92
-mon 92 weapon_check=1
+hero hp=98 moves=58 multi=-1 track={"cnt":57,"pnt":57,"sq":[[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5]]}
+call mon_wield_item 93
+mon 93 weapon_check=1
 ret mon_wield_item 0
-mon 92 weapon_check=3
-call mon_wield_item 92
-mon 92 weapon_check=1
+mon 93 weapon_check=3
+call mon_wield_item 93
+mon 93 weapon_check=1
 ret mon_wield_item 0
-rng rnd(20)=1 @mattacku mhitu.c:912
-rng d(4,2)=6 @hitmu mhitu.c:1187
+rng rnd(20)=3 @mattacku mhitu.c:916
+rng d(4,2)=6 @hitmu mhitu.c:1191
 msg The troll hits!
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=0 @mhitm_knockback uhitm.c:5269
-rng rnd(21)=12 @mattacku mhitu.c:806
-rng d(4,2)=7 @hitmu mhitu.c:1187
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=2 @mhitm_knockback uhitm.c:5286
+rng rnd(21)=21 @mattacku mhitu.c:810
+rng d(4,2)=6 @hitmu mhitu.c:1191
 msg The troll hits!
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=4 @mhitm_knockback uhitm.c:5269
-rng rnd(22)=9 @mattacku mhitu.c:806
-rng d(2,6)=5 @hitmu mhitu.c:1187
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=4 @mhitm_knockback uhitm.c:5286
+rng rnd(22)=21 @mattacku mhitu.c:810
+rng d(2,6)=8 @hitmu mhitu.c:1191
 msg The troll bites!
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=5 @mhitm_knockback uhitm.c:5269
-rng rn2(5)=3 @distfleeck monmove.c:538
-rng rn2(4)=0 @dochug monmove.c:886
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=0 @mhitm_knockback uhitm.c:5286
+rng rn2(5)=3 @distfleeck monmove.c:539
+rng rn2(4)=0 @dochug monmove.c:887
 mon 91 movement=0
-hero hp=590
+hero hp=78
 call m_move 91 after=0
-rng rn2(28)=27 @m_move monmove.c:1963
+rng rn2(28)=24 @m_move monmove.c:1966
 ret m_move 0
-rng rn2(5)=4 @distfleeck monmove.c:538
-rng rnd(20)=16 @mattacku mhitu.c:806
-rng d(2,4)=4 @hitmu mhitu.c:1187
+rng rn2(5)=2 @distfleeck monmove.c:539
+rng rnd(20)=10 @mattacku mhitu.c:810
+rng d(2,4)=6 @hitmu mhitu.c:1191
 msg The gelatinous cube touches you!
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=3 @mhitm_knockback uhitm.c:5269
-rng rn2(12)=10 @mcalcmove mon.c:1164
-rng rn2(12)=7 @mcalcmove mon.c:1164
-rng rn2(70)=24 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=89 @regen_hp allmain.c:662
-rng rn2(73)=63 @moveloop_core allmain.c:360
-rng rn2(5)=1 @distfleeck monmove.c:538
-rng rn2(5)=2 @find_misc muse.c:2235
-mon 92 weapon_check=3
-hero hp=586 moves=36 track={"cnt":35,"pnt":35,"sq":[[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5]]}
-call mon_wield_item 92
-mon 92 weapon_check=1
-ret mon_wield_item 0
-mon 92 weapon_check=3
-call mon_wield_item 92
-mon 92 weapon_check=1
-ret mon_wield_item 0
-rng rnd(20)=6 @mattacku mhitu.c:912
-rng d(4,2)=5 @hitmu mhitu.c:1187
-msg The troll hits!
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=3 @mhitm_knockback uhitm.c:5269
-rng rnd(21)=3 @mattacku mhitu.c:806
-rng d(4,2)=6 @hitmu mhitu.c:1187
-msg The troll hits!
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=4 @mhitm_knockback uhitm.c:5269
-rng rnd(22)=9 @mattacku mhitu.c:806
-rng d(2,6)=10 @hitmu mhitu.c:1187
-msg The troll bites!
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=0 @mhitm_knockback uhitm.c:5269
-rng rn2(12)=1 @mcalcmove mon.c:1164
-rng rn2(12)=8 @mcalcmove mon.c:1164
-rng rn2(70)=60 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=52 @regen_hp allmain.c:662
-rng rn2(73)=69 @moveloop_core allmain.c:360
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=1 @mhitm_knockback uhitm.c:5286
+rng rn2(12)=11 @mcalcmove mon.c:1164
+rng rn2(12)=11 @mcalcmove mon.c:1164
+rng rn2(70)=48 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=60 @regen_hp allmain.c:684
+rng rn2(73)=11 @moveloop_core allmain.c:376
 msg You can move again.
-mon 92 movement=12
-hero hp=565 moves=37 umovement=12 track={"cnt":36,"pnt":36,"sq":[[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5]]}
+mon 93 movement=12
+hero hp=72 moves=59 umovement=12 multi=0 mon_moving=0 multi_reason="" track={"cnt":58,"pnt":58,"sq":[[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5]]}
 cmd key m
 cmd key s
-rng rn2(5)=1 @distfleeck monmove.c:538
-rng rn2(5)=3 @find_misc muse.c:2235
-mon 92 movement=0 weapon_check=3
-hero umovement=0
-call mon_wield_item 92
-mon 92 weapon_check=1
+rng rn2(5)=2 @distfleeck monmove.c:539
+rng rn2(5)=2 @find_misc muse.c:2260
+mon 93 movement=0 weapon_check=3
+hero umovement=0 mon_moving=1
+call mon_wield_item 93
+mon 93 weapon_check=1
 ret mon_wield_item 0
-mon 92 weapon_check=3
-call mon_wield_item 92
-mon 92 weapon_check=1
+mon 93 weapon_check=3
+call mon_wield_item 93
+mon 93 weapon_check=1
 ret mon_wield_item 0
-rng rnd(20)=9 @mattacku mhitu.c:912
-rng d(4,2)=5 @hitmu mhitu.c:1187
+rng rnd(20)=8 @mattacku mhitu.c:916
+rng d(4,2)=6 @hitmu mhitu.c:1191
 msg The troll hits!
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=5 @mhitm_knockback uhitm.c:5269
-rng rnd(21)=13 @mattacku mhitu.c:806
-rng d(4,2)=7 @hitmu mhitu.c:1187
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=1 @mhitm_knockback uhitm.c:5286
+rng rnd(21)=4 @mattacku mhitu.c:810
+rng d(4,2)=7 @hitmu mhitu.c:1191
 msg The troll hits!
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=5 @mhitm_knockback uhitm.c:5269
-rng rnd(22)=13 @mattacku mhitu.c:806
-rng d(2,6)=11 @hitmu mhitu.c:1187
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=3 @mhitm_knockback uhitm.c:5286
+rng rnd(22)=11 @mattacku mhitu.c:810
+rng d(2,6)=12 @hitmu mhitu.c:1191
 msg The troll bites!
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=5 @mhitm_knockback uhitm.c:5269
-rng rn2(12)=10 @mcalcmove mon.c:1164
-rng rn2(12)=3 @mcalcmove mon.c:1164
-rng rn2(70)=12 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=33 @regen_hp allmain.c:662
-rng rn2(73)=4 @moveloop_core allmain.c:360
-mon 92 movement=12
-mon 91 movement=12
-hero hp=542 moves=38 umovement=12 track={"cnt":37,"pnt":37,"sq":[[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5]]}
-cmd key m
-cmd key s
-rng rn2(5)=0 @distfleeck monmove.c:538
-rng rn2(5)=2 @find_misc muse.c:2235
-mon 92 movement=0 weapon_check=3
-hero umovement=0
-call mon_wield_item 92
-mon 92 weapon_check=1
-ret mon_wield_item 0
-mon 92 weapon_check=3
-call mon_wield_item 92
-mon 92 weapon_check=1
-ret mon_wield_item 0
-rng rnd(20)=16 @mattacku mhitu.c:912
-rng d(4,2)=7 @hitmu mhitu.c:1187
-msg The troll hits!
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=4 @mhitm_knockback uhitm.c:5269
-rng rnd(21)=5 @mattacku mhitu.c:806
-rng d(4,2)=6 @hitmu mhitu.c:1187
-msg The troll hits!
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=4 @mhitm_knockback uhitm.c:5269
-rng rnd(22)=8 @mattacku mhitu.c:806
-rng d(2,6)=8 @hitmu mhitu.c:1187
-msg The troll bites!
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=5 @mhitm_knockback uhitm.c:5269
-rng rn2(5)=3 @distfleeck monmove.c:538
-rng rn2(4)=3 @dochug monmove.c:886
-rng rnd(20)=18 @mattacku mhitu.c:806
-rng d(2,4)=4 @hitmu mhitu.c:1187
-msg The gelatinous cube touches you!
-rng rn2(3)=2 @mhitm_ad_plys uhitm.c:3446
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=3 @mhitm_knockback uhitm.c:5269
-rng rn2(12)=5 @mcalcmove mon.c:1164
-rng rn2(12)=1 @mcalcmove mon.c:1164
-rng rn2(70)=27 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=7 @regen_hp allmain.c:662
-rng rn2(73)=60 @moveloop_core allmain.c:360
-rng rn2(31)=15 @moveloop_core allmain.c:415
-mon 92 movement=12
-hero hp=518 moves=39 umovement=12 track={"cnt":38,"pnt":38,"sq":[[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5]]}
-cmd key m
-cmd key s
-rng rn2(5)=2 @distfleeck monmove.c:538
-rng rn2(5)=0 @find_misc muse.c:2235
-rng rn2(10)=2 @mloot_container muse.c:2281
-rng rn2(2)=0 @mloot_container muse.c:2318
-mon 92 movement=0 weapon_check=3
-hero umovement=0
-call mon_wield_item 92
-mon 92 weapon_check=1
-ret mon_wield_item 0
-mon 92 weapon_check=3
-call mon_wield_item 92
-mon 92 weapon_check=1
-ret mon_wield_item 0
-rng rnd(20)=11 @mattacku mhitu.c:912
-rng d(4,2)=8 @hitmu mhitu.c:1187
-msg The troll hits!
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=4 @mhitm_knockback uhitm.c:5269
-rng rnd(21)=17 @mattacku mhitu.c:806
-rng d(4,2)=7 @hitmu mhitu.c:1187
-msg The troll hits!
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=2 @mhitm_knockback uhitm.c:5269
-rng rnd(22)=19 @mattacku mhitu.c:806
-rng d(2,6)=6 @hitmu mhitu.c:1187
-msg The troll bites!
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=2 @mhitm_knockback uhitm.c:5269
-rng rn2(5)=3 @distfleeck monmove.c:538
-rng rn2(4)=2 @dochug monmove.c:886
-rng rnd(20)=11 @mattacku mhitu.c:806
-rng d(2,4)=4 @hitmu mhitu.c:1187
-msg The gelatinous cube touches you!
-rng rn2(3)=1 @mhitm_ad_plys uhitm.c:3446
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=3 @mhitm_knockback uhitm.c:5269
-rng rn2(12)=0 @mcalcmove mon.c:1164
-rng rn2(12)=8 @mcalcmove mon.c:1164
-rng rn2(70)=67 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=3 @regen_hp allmain.c:662
-rng rn2(19)=2 @exercise attrib.c:509
-rng rn2(73)=63 @moveloop_core allmain.c:360
-mon 92 movement=12
-mon 91 movement=0
-hero hp=494 moves=40 umovement=12 track={"cnt":39,"pnt":39,"sq":[[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5]]}
-cmd key m
-cmd key s
-rng rn2(5)=0 @distfleeck monmove.c:538
-rng rn2(5)=3 @find_misc muse.c:2235
-mon 92 movement=0 weapon_check=3
-hero umovement=0
-call mon_wield_item 92
-mon 92 weapon_check=1
-ret mon_wield_item 0
-mon 92 weapon_check=3
-call mon_wield_item 92
-mon 92 weapon_check=1
-ret mon_wield_item 0
-rng rnd(20)=5 @mattacku mhitu.c:912
-rng d(4,2)=6 @hitmu mhitu.c:1187
-msg The troll hits!
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=0 @mhitm_knockback uhitm.c:5269
-rng rnd(21)=7 @mattacku mhitu.c:806
-rng d(4,2)=6 @hitmu mhitu.c:1187
-msg The troll hits!
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=2 @mhitm_knockback uhitm.c:5269
-rng rnd(22)=9 @mattacku mhitu.c:806
-rng d(2,6)=5 @hitmu mhitu.c:1187
-msg The troll bites!
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=4 @mhitm_knockback uhitm.c:5269
-rng rn2(12)=7 @mcalcmove mon.c:1164
-rng rn2(12)=0 @mcalcmove mon.c:1164
-rng rn2(70)=19 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=15 @regen_hp allmain.c:662
-rng rn2(73)=21 @moveloop_core allmain.c:360
-mon 92 movement=12
-mon 91 movement=12
-hero hp=478 moves=41 umovement=12 track={"cnt":40,"pnt":40,"sq":[[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5]]}
-cmd key m
-cmd key s
-rng rn2(5)=3 @distfleeck monmove.c:538
-rng rn2(5)=4 @find_misc muse.c:2235
-mon 92 movement=0 weapon_check=3
-hero umovement=0
-call mon_wield_item 92
-mon 92 weapon_check=1
-ret mon_wield_item 0
-mon 92 weapon_check=3
-call mon_wield_item 92
-mon 92 weapon_check=1
-ret mon_wield_item 0
-rng rnd(20)=10 @mattacku mhitu.c:912
-rng d(4,2)=7 @hitmu mhitu.c:1187
-msg The troll hits!
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=0 @mhitm_knockback uhitm.c:5269
-rng rnd(21)=20 @mattacku mhitu.c:806
-rng d(4,2)=7 @hitmu mhitu.c:1187
-msg The troll hits!
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=3 @mhitm_knockback uhitm.c:5269
-rng rnd(22)=11 @mattacku mhitu.c:806
-rng d(2,6)=5 @hitmu mhitu.c:1187
-msg The troll bites!
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=5 @mhitm_knockback uhitm.c:5269
-rng rn2(5)=0 @distfleeck monmove.c:538
-rng rn2(4)=2 @dochug monmove.c:886
-rng rnd(20)=18 @mattacku mhitu.c:806
-rng d(2,4)=6 @hitmu mhitu.c:1187
-msg The gelatinous cube touches you!
-rng rn2(3)=2 @mhitm_ad_plys uhitm.c:3446
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=3 @mhitm_knockback uhitm.c:5269
-rng rn2(12)=8 @mcalcmove mon.c:1164
-rng rn2(12)=10 @mcalcmove mon.c:1164
-rng rn2(70)=20 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=14 @regen_hp allmain.c:662
-rng rn2(73)=47 @moveloop_core allmain.c:360
-mon 92 movement=12
-mon 91 movement=0
-hero hp=454 moves=42 umovement=12 track={"cnt":41,"pnt":41,"sq":[[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5]]}
-cmd key m
-cmd key s
-rng rn2(5)=4 @distfleeck monmove.c:538
-rng rn2(5)=4 @find_misc muse.c:2235
-mon 92 movement=0 weapon_check=3
-hero umovement=0
-call mon_wield_item 92
-mon 92 weapon_check=1
-ret mon_wield_item 0
-mon 92 weapon_check=3
-call mon_wield_item 92
-mon 92 weapon_check=1
-ret mon_wield_item 0
-rng rnd(20)=6 @mattacku mhitu.c:912
-rng d(4,2)=5 @hitmu mhitu.c:1187
-msg The troll hits!
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=4 @mhitm_knockback uhitm.c:5269
-rng rnd(21)=12 @mattacku mhitu.c:806
-rng d(4,2)=8 @hitmu mhitu.c:1187
-msg The troll hits!
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=5 @mhitm_knockback uhitm.c:5269
-rng rnd(22)=3 @mattacku mhitu.c:806
-rng d(2,6)=4 @hitmu mhitu.c:1187
-msg The troll bites!
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=2 @mhitm_knockback uhitm.c:5269
-rng rn2(12)=5 @mcalcmove mon.c:1164
-rng rn2(12)=3 @mcalcmove mon.c:1164
-rng rn2(70)=52 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=94 @regen_hp allmain.c:662
-rng rn2(73)=69 @moveloop_core allmain.c:360
-mon 92 movement=12
-mon 91 movement=12
-hero hp=437 moves=43 umovement=12 track={"cnt":42,"pnt":42,"sq":[[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5]]}
-cmd key m
-cmd key s
-rng rn2(5)=0 @distfleeck monmove.c:538
-rng rn2(5)=0 @find_misc muse.c:2235
-rng rn2(10)=9 @mloot_container muse.c:2281
-rng rn2(2)=0 @mloot_container muse.c:2318
-mon 92 movement=0 weapon_check=3
-hero umovement=0
-call mon_wield_item 92
-mon 92 weapon_check=1
-ret mon_wield_item 0
-mon 92 weapon_check=3
-call mon_wield_item 92
-mon 92 weapon_check=1
-ret mon_wield_item 0
-rng rnd(20)=14 @mattacku mhitu.c:912
-rng d(4,2)=7 @hitmu mhitu.c:1187
-msg The troll hits!
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=1 @mhitm_knockback uhitm.c:5269
-rng rnd(21)=7 @mattacku mhitu.c:806
-rng d(4,2)=6 @hitmu mhitu.c:1187
-msg The troll hits!
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=5 @mhitm_knockback uhitm.c:5269
-rng rnd(22)=17 @mattacku mhitu.c:806
-rng d(2,6)=8 @hitmu mhitu.c:1187
-msg The troll bites!
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=4 @mhitm_knockback uhitm.c:5269
-rng rn2(5)=0 @distfleeck monmove.c:538
-rng rn2(4)=1 @dochug monmove.c:886
-rng rnd(20)=7 @mattacku mhitu.c:806
-rng d(2,4)=3 @hitmu mhitu.c:1187
-msg The gelatinous cube touches you!
-rng rn2(3)=0 @mhitm_ad_plys uhitm.c:3446
-rng rn2(10)=8 @mhitm_mgc_atk_negated uhitm.c:87
-msg You are frozen by the gelatinous cube!
-rng rnd(10)=8 @mhitm_ad_plys uhitm.c:3456
-rng rn2(2)=0 @exercise attrib.c:509
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=3 @mhitm_knockback uhitm.c:5269
-rng rn2(12)=10 @mcalcmove mon.c:1164
-rng rn2(12)=0 @mcalcmove mon.c:1164
-rng rn2(70)=53 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=75 @regen_hp allmain.c:662
-rng rn2(73)=34 @moveloop_core allmain.c:360
-rng rn2(5)=2 @distfleeck monmove.c:538
-rng rn2(5)=0 @find_misc muse.c:2235
-rng rn2(10)=1 @mloot_container muse.c:2281
-rng rn2(2)=0 @mloot_container muse.c:2318
-mon 92 weapon_check=3
-hero hp=413 moves=44 track={"cnt":43,"pnt":43,"sq":[[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5]]}
-call mon_wield_item 92
-mon 92 weapon_check=1
-ret mon_wield_item 0
-mon 92 weapon_check=3
-call mon_wield_item 92
-mon 92 weapon_check=1
-ret mon_wield_item 0
-rng rnd(20)=12 @mattacku mhitu.c:912
-rng d(4,2)=6 @hitmu mhitu.c:1187
-msg The troll hits!
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=5 @mhitm_knockback uhitm.c:5269
-rng rnd(21)=17 @mattacku mhitu.c:806
-rng d(4,2)=5 @hitmu mhitu.c:1187
-msg The troll hits!
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=0 @mhitm_knockback uhitm.c:5269
-rng rnd(22)=16 @mattacku mhitu.c:806
-rng d(2,6)=12 @hitmu mhitu.c:1187
-msg The troll bites!
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=1 @mhitm_knockback uhitm.c:5269
-rng rn2(5)=2 @distfleeck monmove.c:538
-rng rn2(4)=0 @dochug monmove.c:886
-mon 91 movement=0
-hero hp=390
-call m_move 91 after=0
-rng rn2(28)=16 @m_move monmove.c:1963
-ret m_move 0
-rng rn2(5)=1 @distfleeck monmove.c:538
-rng rnd(20)=9 @mattacku mhitu.c:806
-rng d(2,4)=5 @hitmu mhitu.c:1187
-msg The gelatinous cube touches you!
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=0 @mhitm_knockback uhitm.c:5269
-rng rn2(12)=5 @mcalcmove mon.c:1164
-rng rn2(12)=8 @mcalcmove mon.c:1164
-rng rn2(70)=65 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=25 @regen_hp allmain.c:662
-rng rn2(73)=29 @moveloop_core allmain.c:360
-rng rn2(5)=2 @distfleeck monmove.c:538
-rng rn2(5)=2 @find_misc muse.c:2235
-mon 92 weapon_check=3
-hero hp=385 moves=45 track={"cnt":44,"pnt":44,"sq":[[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5]]}
-call mon_wield_item 92
-mon 92 weapon_check=1
-ret mon_wield_item 0
-mon 92 weapon_check=3
-call mon_wield_item 92
-mon 92 weapon_check=1
-ret mon_wield_item 0
-rng rnd(20)=3 @mattacku mhitu.c:912
-rng d(4,2)=7 @hitmu mhitu.c:1187
-msg The troll hits!
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=2 @mhitm_knockback uhitm.c:5269
-rng rnd(21)=13 @mattacku mhitu.c:806
-rng d(4,2)=5 @hitmu mhitu.c:1187
-msg The troll hits!
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=1 @mhitm_knockback uhitm.c:5269
-rng rnd(22)=17 @mattacku mhitu.c:806
-rng d(2,6)=10 @hitmu mhitu.c:1187
-msg The troll bites!
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=4 @mhitm_knockback uhitm.c:5269
-rng rn2(12)=4 @mcalcmove mon.c:1164
-rng rn2(12)=8 @mcalcmove mon.c:1164
-rng rn2(70)=21 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=61 @regen_hp allmain.c:662
-rng rn2(73)=17 @moveloop_core allmain.c:360
-rng rn2(5)=1 @distfleeck monmove.c:538
-rng rn2(5)=0 @find_misc muse.c:2235
-rng rn2(10)=0 @mloot_container muse.c:2281
-rng rn2(2)=0 @mloot_container muse.c:2318
-mon 92 weapon_check=3
-hero hp=363 moves=46 track={"cnt":45,"pnt":45,"sq":[[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5]]}
-call mon_wield_item 92
-mon 92 weapon_check=1
-ret mon_wield_item 0
-mon 92 weapon_check=3
-call mon_wield_item 92
-mon 92 weapon_check=1
-ret mon_wield_item 0
-rng rnd(20)=6 @mattacku mhitu.c:912
-rng d(4,2)=4 @hitmu mhitu.c:1187
-msg The troll hits!
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=4 @mhitm_knockback uhitm.c:5269
-rng rnd(21)=5 @mattacku mhitu.c:806
-rng d(4,2)=5 @hitmu mhitu.c:1187
-msg The troll hits!
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=1 @mhitm_knockback uhitm.c:5269
-rng rnd(22)=6 @mattacku mhitu.c:806
-rng d(2,6)=6 @hitmu mhitu.c:1187
-msg The troll bites!
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=5 @mhitm_knockback uhitm.c:5269
-rng rn2(12)=6 @mcalcmove mon.c:1164
-rng rn2(12)=6 @mcalcmove mon.c:1164
-rng rn2(70)=56 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=15 @regen_hp allmain.c:662
-rng rn2(73)=41 @moveloop_core allmain.c:360
-rng rn2(5)=1 @distfleeck monmove.c:538
-rng rn2(5)=1 @find_misc muse.c:2235
-mon 92 weapon_check=3
-hero hp=349 moves=47 track={"cnt":46,"pnt":46,"sq":[[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5]]}
-call mon_wield_item 92
-mon 92 weapon_check=1
-ret mon_wield_item 0
-mon 92 weapon_check=3
-call mon_wield_item 92
-mon 92 weapon_check=1
-ret mon_wield_item 0
-rng rnd(20)=2 @mattacku mhitu.c:912
-rng d(4,2)=5 @hitmu mhitu.c:1187
-msg The troll hits!
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=0 @mhitm_knockback uhitm.c:5269
-rng rnd(21)=6 @mattacku mhitu.c:806
-rng d(4,2)=7 @hitmu mhitu.c:1187
-msg The troll hits!
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=1 @mhitm_knockback uhitm.c:5269
-rng rnd(22)=12 @mattacku mhitu.c:806
-rng d(2,6)=5 @hitmu mhitu.c:1187
-msg The troll bites!
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=3 @mhitm_knockback uhitm.c:5269
-rng rn2(12)=5 @mcalcmove mon.c:1164
-rng rn2(12)=11 @mcalcmove mon.c:1164
-rng rn2(70)=28 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=51 @regen_hp allmain.c:662
-rng rn2(73)=40 @moveloop_core allmain.c:360
-rng rn2(5)=2 @distfleeck monmove.c:538
-rng rn2(5)=4 @find_misc muse.c:2235
-mon 92 weapon_check=3
-hero hp=332 moves=48 track={"cnt":47,"pnt":47,"sq":[[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5]]}
-call mon_wield_item 92
-mon 92 weapon_check=1
-ret mon_wield_item 0
-mon 92 weapon_check=3
-call mon_wield_item 92
-mon 92 weapon_check=1
-ret mon_wield_item 0
-rng rnd(20)=16 @mattacku mhitu.c:912
-rng d(4,2)=6 @hitmu mhitu.c:1187
-msg The troll hits!
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=5 @mhitm_knockback uhitm.c:5269
-rng rnd(21)=5 @mattacku mhitu.c:806
-rng d(4,2)=6 @hitmu mhitu.c:1187
-msg The troll hits!
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=3 @mhitm_knockback uhitm.c:5269
-rng rnd(22)=11 @mattacku mhitu.c:806
-rng d(2,6)=7 @hitmu mhitu.c:1187
-msg The troll bites!
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=2 @mhitm_knockback uhitm.c:5269
-rng rn2(12)=9 @mcalcmove mon.c:1164
-rng rn2(12)=5 @mcalcmove mon.c:1164
-rng rn2(70)=3 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=55 @regen_hp allmain.c:662
-rng rn2(73)=42 @moveloop_core allmain.c:360
-rng rn2(5)=1 @distfleeck monmove.c:538
-rng rn2(5)=4 @find_misc muse.c:2235
-mon 92 weapon_check=3
-mon 91 movement=12
-hero hp=313 moves=49 track={"cnt":48,"pnt":48,"sq":[[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5]]}
-call mon_wield_item 92
-mon 92 weapon_check=1
-ret mon_wield_item 0
-mon 92 weapon_check=3
-call mon_wield_item 92
-mon 92 weapon_check=1
-ret mon_wield_item 0
-rng rnd(20)=16 @mattacku mhitu.c:912
-rng d(4,2)=5 @hitmu mhitu.c:1187
-msg The troll hits!
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=0 @mhitm_knockback uhitm.c:5269
-rng rnd(21)=8 @mattacku mhitu.c:806
-rng d(4,2)=7 @hitmu mhitu.c:1187
-msg The troll hits!
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=0 @mhitm_knockback uhitm.c:5269
-rng rnd(22)=11 @mattacku mhitu.c:806
-rng d(2,6)=5 @hitmu mhitu.c:1187
-msg The troll bites!
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=3 @mhitm_knockback uhitm.c:5269
-rng rn2(5)=4 @distfleeck monmove.c:538
-rng rn2(4)=1 @dochug monmove.c:886
-rng rnd(20)=18 @mattacku mhitu.c:806
-rng d(2,4)=6 @hitmu mhitu.c:1187
-msg The gelatinous cube touches you!
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=4 @mhitm_knockback uhitm.c:5269
-rng rn2(12)=8 @mcalcmove mon.c:1164
-rng rn2(12)=0 @mcalcmove mon.c:1164
-rng rn2(70)=69 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=89 @regen_hp allmain.c:662
-rng rn2(19)=12 @exercise attrib.c:509
-rng rn2(73)=68 @moveloop_core allmain.c:360
-rng rn2(5)=1 @distfleeck monmove.c:538
-rng rn2(5)=0 @find_misc muse.c:2235
-rng rn2(10)=5 @mloot_container muse.c:2281
-rng rn2(2)=1 @mloot_container muse.c:2318
-rng rn2(1)=0 @mloot_container muse.c:2320
-msg The troll removes 2 tins from a chest.
-rng rn2(5)=3 @distfleeck monmove.c:538
-rng rn2(4)=0 @dochug monmove.c:886
-mon 92 minvent=[{"o_id":81,"otyp":296,"quan":2,"spe":0,"corpsenm":59,"owt":20,"dknown":1,"age":1},{"o_id":80,"otyp":293,"quan":1,"spe":0,"corpsenm":-1,"owt":20,"known":1,"dknown":1,"age":1},{"o_id":78,"otyp":215,"quan":1,"spe":0,"corpsenm":-1,"owt":600,"known":1,"dknown":1,"age":1}]
-mon 91 movement=0
-hero hp=290 moves=50 track={"cnt":49,"pnt":49,"sq":[[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5]]}
-call m_move 91 after=0
-rng rn2(28)=6 @m_move monmove.c:1963
-ret m_move 0
-rng rn2(5)=0 @distfleeck monmove.c:538
-rng rnd(20)=9 @mattacku mhitu.c:806
-rng d(2,4)=5 @hitmu mhitu.c:1187
-msg The gelatinous cube touches you!
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=0 @mhitm_knockback uhitm.c:5269
-rng rn2(12)=11 @mcalcmove mon.c:1164
-rng rn2(12)=10 @mcalcmove mon.c:1164
-rng rn2(70)=13 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=28 @regen_hp allmain.c:662
-rng rn2(73)=70 @moveloop_core allmain.c:360
-msg You can move again.
-mon 92 movement=12
-hero hp=285 moves=51 umovement=12 track={"cnt":50,"pnt":50,"sq":[[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5]]}
-cmd key m
-cmd key s
-rng rn2(5)=2 @distfleeck monmove.c:538
-rng rn2(5)=2 @find_misc muse.c:2235
-mon 92 movement=0 weapon_check=3
-hero umovement=0
-call mon_wield_item 92
-mon 92 weapon_check=1
-ret mon_wield_item 0
-mon 92 weapon_check=3
-call mon_wield_item 92
-mon 92 weapon_check=1
-ret mon_wield_item 0
-rng rnd(20)=10 @mattacku mhitu.c:912
-rng d(4,2)=6 @hitmu mhitu.c:1187
-msg The troll hits!
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=1 @mhitm_knockback uhitm.c:5269
-rng rnd(21)=14 @mattacku mhitu.c:806
-rng d(4,2)=5 @hitmu mhitu.c:1187
-msg The troll hits!
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=2 @mhitm_knockback uhitm.c:5269
-rng rnd(22)=4 @mattacku mhitu.c:806
-rng d(2,6)=4 @hitmu mhitu.c:1187
-msg The troll bites!
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=4 @mhitm_knockback uhitm.c:5269
-rng rn2(12)=0 @mcalcmove mon.c:1164
-rng rn2(12)=9 @mcalcmove mon.c:1164
-rng rn2(70)=35 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=79 @regen_hp allmain.c:662
-rng rn2(73)=42 @moveloop_core allmain.c:360
-mon 92 movement=12
-hero hp=270 moves=52 umovement=12 track={"cnt":51,"pnt":51,"sq":[[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5]]}
-cmd key m
-cmd key s
-rng rn2(5)=2 @distfleeck monmove.c:538
-rng rn2(5)=3 @find_misc muse.c:2235
-mon 92 movement=0 weapon_check=3
-hero umovement=0
-call mon_wield_item 92
-mon 92 weapon_check=1
-ret mon_wield_item 0
-mon 92 weapon_check=3
-call mon_wield_item 92
-mon 92 weapon_check=1
-ret mon_wield_item 0
-rng rnd(20)=1 @mattacku mhitu.c:912
-rng d(4,2)=5 @hitmu mhitu.c:1187
-msg The troll hits!
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=1 @mhitm_knockback uhitm.c:5269
-rng rnd(21)=6 @mattacku mhitu.c:806
-rng d(4,2)=7 @hitmu mhitu.c:1187
-msg The troll hits!
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=1 @mhitm_knockback uhitm.c:5269
-rng rnd(22)=18 @mattacku mhitu.c:806
-rng d(2,6)=5 @hitmu mhitu.c:1187
-msg The troll bites!
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=3 @mhitm_knockback uhitm.c:5269
-rng rn2(12)=3 @mcalcmove mon.c:1164
-rng rn2(12)=5 @mcalcmove mon.c:1164
-rng rn2(70)=18 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=23 @regen_hp allmain.c:662
-rng rn2(73)=0 @moveloop_core allmain.c:360
-rng rnd(3)=1 @moveloop_core allmain.c:361
-mon 92 movement=12
-mon 91 movement=12
-hero hp=253 moves=53 umovement=12 track={"cnt":52,"pnt":52,"sq":[[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5]]}
-cmd key m
-cmd key s
-rng rn2(5)=3 @distfleeck monmove.c:538
-rng rn2(5)=4 @find_misc muse.c:2235
-mon 92 movement=0 weapon_check=3
-hero umovement=0
-call mon_wield_item 92
-mon 92 weapon_check=1
-ret mon_wield_item 0
-mon 92 weapon_check=3
-call mon_wield_item 92
-mon 92 weapon_check=1
-ret mon_wield_item 0
-rng rnd(20)=16 @mattacku mhitu.c:912
-rng d(4,2)=6 @hitmu mhitu.c:1187
-msg The troll hits!
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=4 @mhitm_knockback uhitm.c:5269
-rng rnd(21)=13 @mattacku mhitu.c:806
-rng d(4,2)=6 @hitmu mhitu.c:1187
-msg The troll hits!
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=0 @mhitm_knockback uhitm.c:5269
-rng rnd(22)=6 @mattacku mhitu.c:806
-rng d(2,6)=8 @hitmu mhitu.c:1187
-msg The troll bites!
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=0 @mhitm_knockback uhitm.c:5269
-rng rn2(5)=4 @distfleeck monmove.c:538
-rng rn2(4)=2 @dochug monmove.c:886
-rng rnd(20)=14 @mattacku mhitu.c:806
-rng d(2,4)=6 @hitmu mhitu.c:1187
-msg The gelatinous cube touches you!
-rng rn2(3)=0 @mhitm_ad_plys uhitm.c:3446
-rng rn2(10)=7 @mhitm_mgc_atk_negated uhitm.c:87
-msg You are frozen by the gelatinous cube!
-rng rnd(10)=6 @mhitm_ad_plys uhitm.c:3456
-rng rn2(2)=1 @exercise attrib.c:509
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=1 @mhitm_knockback uhitm.c:5269
-rng rn2(12)=11 @mcalcmove mon.c:1164
-rng rn2(12)=10 @mcalcmove mon.c:1164
-rng rn2(70)=50 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=21 @regen_hp allmain.c:662
-rng rn2(73)=71 @moveloop_core allmain.c:360
-rng rn2(5)=2 @distfleeck monmove.c:538
-rng rn2(5)=1 @find_misc muse.c:2235
-mon 92 weapon_check=3
-mon 91 movement=0
-hero hp=227 moves=54 track={"cnt":53,"pnt":53,"sq":[[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5]]}
-call mon_wield_item 92
-mon 92 weapon_check=1
-ret mon_wield_item 0
-mon 92 weapon_check=3
-call mon_wield_item 92
-mon 92 weapon_check=1
-ret mon_wield_item 0
-rng rnd(20)=2 @mattacku mhitu.c:912
-rng d(4,2)=6 @hitmu mhitu.c:1187
-msg The troll hits!
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=1 @mhitm_knockback uhitm.c:5269
-rng rnd(21)=16 @mattacku mhitu.c:806
-rng d(4,2)=7 @hitmu mhitu.c:1187
-msg The troll hits!
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=2 @mhitm_knockback uhitm.c:5269
-rng rnd(22)=9 @mattacku mhitu.c:806
-rng d(2,6)=9 @hitmu mhitu.c:1187
-msg The troll bites!
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=0 @mhitm_knockback uhitm.c:5269
-rng rn2(12)=4 @mcalcmove mon.c:1164
-rng rn2(12)=9 @mcalcmove mon.c:1164
-rng rn2(70)=63 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=63 @regen_hp allmain.c:662
-rng rn2(73)=4 @moveloop_core allmain.c:360
-rng rn2(5)=3 @distfleeck monmove.c:538
-rng rn2(5)=0 @find_misc muse.c:2235
-mon 92 weapon_check=3
-hero hp=205 moves=55 track={"cnt":54,"pnt":54,"sq":[[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5]]}
-call mon_wield_item 92
-mon 92 weapon_check=1
-ret mon_wield_item 0
-mon 92 weapon_check=3
-call mon_wield_item 92
-mon 92 weapon_check=1
-ret mon_wield_item 0
-rng rnd(20)=15 @mattacku mhitu.c:912
-rng d(4,2)=6 @hitmu mhitu.c:1187
-msg The troll hits!
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=0 @mhitm_knockback uhitm.c:5269
-rng rnd(21)=5 @mattacku mhitu.c:806
-rng d(4,2)=7 @hitmu mhitu.c:1187
-msg The troll hits!
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=3 @mhitm_knockback uhitm.c:5269
-rng rnd(22)=10 @mattacku mhitu.c:806
-rng d(2,6)=8 @hitmu mhitu.c:1187
-msg The troll bites!
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=3 @mhitm_knockback uhitm.c:5269
-rng rn2(12)=1 @mcalcmove mon.c:1164
-rng rn2(12)=11 @mcalcmove mon.c:1164
-rng rn2(70)=54 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=16 @regen_hp allmain.c:662
-rng rn2(73)=26 @moveloop_core allmain.c:360
-rng rn2(5)=1 @distfleeck monmove.c:538
-rng rn2(5)=0 @find_misc muse.c:2235
-mon 92 weapon_check=3
-hero hp=185 moves=56 track={"cnt":55,"pnt":55,"sq":[[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5]]}
-call mon_wield_item 92
-mon 92 weapon_check=1
-ret mon_wield_item 0
-mon 92 weapon_check=3
-call mon_wield_item 92
-mon 92 weapon_check=1
-ret mon_wield_item 0
-rng rnd(20)=9 @mattacku mhitu.c:912
-rng d(4,2)=6 @hitmu mhitu.c:1187
-msg The troll hits!
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=0 @mhitm_knockback uhitm.c:5269
-rng rnd(21)=15 @mattacku mhitu.c:806
-rng d(4,2)=7 @hitmu mhitu.c:1187
-msg The troll hits!
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=5 @mhitm_knockback uhitm.c:5269
-rng rnd(22)=11 @mattacku mhitu.c:806
-rng d(2,6)=5 @hitmu mhitu.c:1187
-msg The troll bites!
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=0 @mhitm_knockback uhitm.c:5269
-rng rn2(12)=4 @mcalcmove mon.c:1164
-rng rn2(12)=5 @mcalcmove mon.c:1164
-rng rn2(70)=20 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=15 @regen_hp allmain.c:662
-rng rn2(73)=18 @moveloop_core allmain.c:360
-rng rn2(5)=1 @distfleeck monmove.c:538
-rng rn2(5)=0 @find_misc muse.c:2235
-mon 92 weapon_check=3
-mon 91 movement=12
-hero hp=168 moves=57 track={"cnt":56,"pnt":56,"sq":[[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5]]}
-call mon_wield_item 92
-mon 92 weapon_check=1
-ret mon_wield_item 0
-mon 92 weapon_check=3
-call mon_wield_item 92
-mon 92 weapon_check=1
-ret mon_wield_item 0
-rng rnd(20)=4 @mattacku mhitu.c:912
-rng d(4,2)=7 @hitmu mhitu.c:1187
-msg The troll hits!
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=1 @mhitm_knockback uhitm.c:5269
-rng rnd(21)=15 @mattacku mhitu.c:806
-rng d(4,2)=5 @hitmu mhitu.c:1187
-msg The troll hits!
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=5 @mhitm_knockback uhitm.c:5269
-rng rnd(22)=3 @mattacku mhitu.c:806
-rng d(2,6)=6 @hitmu mhitu.c:1187
-msg The troll bites!
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=2 @mhitm_knockback uhitm.c:5269
-rng rn2(5)=1 @distfleeck monmove.c:538
-rng rn2(4)=2 @dochug monmove.c:886
-rng rnd(20)=3 @mattacku mhitu.c:806
-rng d(2,4)=5 @hitmu mhitu.c:1187
-msg The gelatinous cube touches you!
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=2 @mhitm_knockback uhitm.c:5269
-rng rn2(12)=1 @mcalcmove mon.c:1164
-rng rn2(12)=8 @mcalcmove mon.c:1164
-rng rn2(70)=27 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=88 @regen_hp allmain.c:662
-rng rn2(73)=28 @moveloop_core allmain.c:360
-rng rn2(5)=1 @distfleeck monmove.c:538
-rng rn2(5)=1 @find_misc muse.c:2235
-mon 92 weapon_check=3
-mon 91 movement=0
-hero hp=145 moves=58 track={"cnt":57,"pnt":57,"sq":[[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5]]}
-call mon_wield_item 92
-mon 92 weapon_check=1
-ret mon_wield_item 0
-mon 92 weapon_check=3
-call mon_wield_item 92
-mon 92 weapon_check=1
-ret mon_wield_item 0
-rng rnd(20)=10 @mattacku mhitu.c:912
-rng d(4,2)=4 @hitmu mhitu.c:1187
-msg The troll hits!
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=0 @mhitm_knockback uhitm.c:5269
-rng rnd(21)=15 @mattacku mhitu.c:806
-rng d(4,2)=6 @hitmu mhitu.c:1187
-msg The troll hits!
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=0 @mhitm_knockback uhitm.c:5269
-rng rnd(22)=21 @mattacku mhitu.c:806
-rng d(2,6)=8 @hitmu mhitu.c:1187
-msg The troll bites!
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=0 @mhitm_knockback uhitm.c:5269
-rng rn2(12)=8 @mcalcmove mon.c:1164
-rng rn2(12)=8 @mcalcmove mon.c:1164
-rng rn2(70)=12 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=77 @regen_hp allmain.c:662
-rng rn2(73)=12 @moveloop_core allmain.c:360
-msg You can move again.
-mon 92 movement=12
-hero hp=127 moves=59 umovement=12 track={"cnt":58,"pnt":58,"sq":[[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5]]}
-cmd key m
-cmd key s
-rng rn2(5)=2 @distfleeck monmove.c:538
-rng rn2(5)=4 @find_misc muse.c:2235
-mon 92 movement=0 weapon_check=3
-hero umovement=0
-call mon_wield_item 92
-mon 92 weapon_check=1
-ret mon_wield_item 0
-mon 92 weapon_check=3
-call mon_wield_item 92
-mon 92 weapon_check=1
-ret mon_wield_item 0
-rng rnd(20)=17 @mattacku mhitu.c:912
-rng d(4,2)=7 @hitmu mhitu.c:1187
-msg The troll hits!
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=1 @mhitm_knockback uhitm.c:5269
-rng rnd(21)=7 @mattacku mhitu.c:806
-rng d(4,2)=6 @hitmu mhitu.c:1187
-msg The troll hits!
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=5 @mhitm_knockback uhitm.c:5269
-rng rnd(22)=16 @mattacku mhitu.c:806
-rng d(2,6)=8 @hitmu mhitu.c:1187
-msg The troll bites!
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=0 @mhitm_knockback uhitm.c:5269
-rng rn2(12)=4 @mcalcmove mon.c:1164
-rng rn2(12)=7 @mcalcmove mon.c:1164
-rng rn2(70)=52 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=25 @regen_hp allmain.c:662
-rng rn2(19)=3 @exercise attrib.c:509
-rng rn2(73)=52 @moveloop_core allmain.c:360
-mon 92 movement=12
-hero hp=106 moves=60 umovement=12 track={"cnt":59,"pnt":59,"sq":[[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5]]}
-cmd key m
-cmd key s
-rng rn2(5)=0 @distfleeck monmove.c:538
-rng rn2(5)=1 @find_misc muse.c:2235
-mon 92 movement=0 weapon_check=3
-hero umovement=0
-call mon_wield_item 92
-mon 92 weapon_check=1
-ret mon_wield_item 0
-mon 92 weapon_check=3
-call mon_wield_item 92
-mon 92 weapon_check=1
-ret mon_wield_item 0
-rng rnd(20)=17 @mattacku mhitu.c:912
-rng d(4,2)=5 @hitmu mhitu.c:1187
-msg The troll hits!
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=2 @mhitm_knockback uhitm.c:5269
-rng rnd(21)=4 @mattacku mhitu.c:806
-rng d(4,2)=7 @hitmu mhitu.c:1187
-msg The troll hits!
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=0 @mhitm_knockback uhitm.c:5269
-rng rnd(22)=17 @mattacku mhitu.c:806
-rng d(2,6)=6 @hitmu mhitu.c:1187
-msg The troll bites!
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=5 @mhitm_knockback uhitm.c:5269
-rng rn2(12)=11 @mcalcmove mon.c:1164
-rng rn2(12)=10 @mcalcmove mon.c:1164
-rng rn2(70)=27 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=31 @regen_hp allmain.c:662
-rng rn2(73)=36 @moveloop_core allmain.c:360
-mon 92 movement=12
-hero hp=88 moves=61 umovement=12 track={"cnt":60,"pnt":60,"sq":[[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5]]}
-cmd key m
-cmd key s
-rng rn2(5)=1 @distfleeck monmove.c:538
-rng rn2(5)=0 @find_misc muse.c:2235
-mon 92 movement=0 weapon_check=3
-hero umovement=0
-call mon_wield_item 92
-mon 92 weapon_check=1
-ret mon_wield_item 0
-mon 92 weapon_check=3
-call mon_wield_item 92
-mon 92 weapon_check=1
-ret mon_wield_item 0
-rng rnd(20)=16 @mattacku mhitu.c:912
-rng d(4,2)=6 @hitmu mhitu.c:1187
-msg The troll hits!
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=2 @mhitm_knockback uhitm.c:5269
-rng rnd(21)=8 @mattacku mhitu.c:806
-rng d(4,2)=6 @hitmu mhitu.c:1187
-msg The troll hits!
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=0 @mhitm_knockback uhitm.c:5269
-rng rnd(22)=8 @mattacku mhitu.c:806
-rng d(2,6)=5 @hitmu mhitu.c:1187
-msg The troll bites!
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=1 @mhitm_knockback uhitm.c:5269
-rng rn2(12)=0 @mcalcmove mon.c:1164
-rng rn2(12)=7 @mcalcmove mon.c:1164
-rng rn2(70)=19 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=51 @regen_hp allmain.c:662
-rng rn2(73)=19 @moveloop_core allmain.c:360
-mon 92 movement=12
-hero hp=71 moves=62 umovement=12 track={"cnt":61,"pnt":61,"sq":[[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5]]}
-cmd key m
-cmd key s
-rng rn2(5)=4 @distfleeck monmove.c:538
-rng rn2(5)=3 @find_misc muse.c:2235
-mon 92 movement=0 weapon_check=3
-hero umovement=0
-call mon_wield_item 92
-mon 92 weapon_check=1
-ret mon_wield_item 0
-mon 92 weapon_check=3
-call mon_wield_item 92
-mon 92 weapon_check=1
-ret mon_wield_item 0
-rng rnd(20)=14 @mattacku mhitu.c:912
-rng d(4,2)=7 @hitmu mhitu.c:1187
-msg The troll hits!
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=1 @mhitm_knockback uhitm.c:5269
-rng rnd(21)=19 @mattacku mhitu.c:806
-rng d(4,2)=6 @hitmu mhitu.c:1187
-msg The troll hits!
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=3 @mhitm_knockback uhitm.c:5269
-rng rnd(22)=4 @mattacku mhitu.c:806
-rng d(2,6)=7 @hitmu mhitu.c:1187
-msg The troll bites!
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=0 @mhitm_knockback uhitm.c:5269
-rng rn2(12)=1 @mcalcmove mon.c:1164
-rng rn2(12)=4 @mcalcmove mon.c:1164
-rng rn2(70)=58 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=72 @regen_hp allmain.c:662
-rng rn2(73)=21 @moveloop_core allmain.c:360
-mon 92 movement=12
-mon 91 movement=12
-hero hp=51 moves=63 umovement=12 track={"cnt":62,"pnt":62,"sq":[[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5]]}
-cmd key m
-cmd key s
-rng rn2(5)=1 @distfleeck monmove.c:538
-rng rn2(5)=3 @find_misc muse.c:2235
-mon 92 movement=0 weapon_check=3
-hero umovement=0
-call mon_wield_item 92
-mon 92 weapon_check=1
-ret mon_wield_item 0
-mon 92 weapon_check=3
-call mon_wield_item 92
-mon 92 weapon_check=1
-ret mon_wield_item 0
-rng rnd(20)=2 @mattacku mhitu.c:912
-rng d(4,2)=5 @hitmu mhitu.c:1187
-msg The troll hits!
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=3 @mhitm_knockback uhitm.c:5269
-rng rnd(21)=9 @mattacku mhitu.c:806
-rng d(4,2)=6 @hitmu mhitu.c:1187
-msg The troll hits!
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=3 @mhitm_knockback uhitm.c:5269
-rng rnd(22)=21 @mattacku mhitu.c:806
-rng d(2,6)=5 @hitmu mhitu.c:1187
-msg The troll bites!
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=4 @mhitm_knockback uhitm.c:5269
-rng rn2(5)=1 @distfleeck monmove.c:538
-rng rn2(4)=1 @dochug monmove.c:886
-rng rnd(20)=2 @mattacku mhitu.c:806
-rng d(2,4)=2 @hitmu mhitu.c:1187
-msg The gelatinous cube touches you!
-rng rn2(3)=0 @mhitm_ad_plys uhitm.c:3446
-rng rn2(10)=6 @mhitm_mgc_atk_negated uhitm.c:87
-msg You are frozen by the gelatinous cube!
-rng rnd(10)=6 @mhitm_ad_plys uhitm.c:3456
-rng rn2(2)=0 @exercise attrib.c:509
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=4 @mhitm_knockback uhitm.c:5269
-rng rn2(12)=1 @mcalcmove mon.c:1164
-rng rn2(12)=10 @mcalcmove mon.c:1164
-rng rn2(70)=40 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=88 @regen_hp allmain.c:662
-rng rn2(73)=0 @moveloop_core allmain.c:360
-rng rnd(3)=1 @moveloop_core allmain.c:361
-rng rn2(5)=4 @distfleeck monmove.c:538
-rng rn2(5)=2 @find_misc muse.c:2235
-mon 92 weapon_check=3
-mon 91 movement=0
-hero hp=33 moves=64 track={"cnt":63,"pnt":63,"sq":[[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5]]}
-call mon_wield_item 92
-mon 92 weapon_check=1
-ret mon_wield_item 0
-mon 92 weapon_check=3
-call mon_wield_item 92
-mon 92 weapon_check=1
-ret mon_wield_item 0
-rng rnd(20)=20 @mattacku mhitu.c:912
-rng d(4,2)=7 @hitmu mhitu.c:1187
-msg The troll hits!
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=1 @mhitm_knockback uhitm.c:5269
-rng rnd(21)=1 @mattacku mhitu.c:806
-rng d(4,2)=5 @hitmu mhitu.c:1187
-msg The troll hits!
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=3 @mhitm_knockback uhitm.c:5269
-rng rnd(22)=14 @mattacku mhitu.c:806
-rng d(2,6)=7 @hitmu mhitu.c:1187
-msg The troll bites!
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=3 @mhitm_knockback uhitm.c:5269
-rng rn2(12)=5 @mcalcmove mon.c:1164
-rng rn2(12)=4 @mcalcmove mon.c:1164
-rng rn2(70)=26 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=88 @regen_hp allmain.c:662
-rng rn2(73)=39 @moveloop_core allmain.c:360
-rng rn2(5)=3 @distfleeck monmove.c:538
-rng rn2(5)=0 @find_misc muse.c:2235
-mon 92 weapon_check=3
-mon 91 movement=12
-hero hp=14 moves=65 track={"cnt":64,"pnt":64,"sq":[[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5]]}
-call mon_wield_item 92
-mon 92 weapon_check=1
-ret mon_wield_item 0
-mon 92 weapon_check=3
-call mon_wield_item 92
-mon 92 weapon_check=1
-ret mon_wield_item 0
-rng rnd(20)=12 @mattacku mhitu.c:912
-rng d(4,2)=6 @hitmu mhitu.c:1187
-msg The troll hits!
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=1 @mhitm_knockback uhitm.c:5269
-rng rnd(21)=14 @mattacku mhitu.c:806
-rng d(4,2)=6 @hitmu mhitu.c:1187
-msg The troll hits!
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=3 @mhitm_knockback uhitm.c:5269
-rng rnd(22)=20 @mattacku mhitu.c:806
-rng d(2,6)=3 @hitmu mhitu.c:1187
-msg The troll bites!
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=1 @mhitm_knockback uhitm.c:5269
-msg You die...
-ask Die?
-cmd yn n
-msg OK, so you don't die.
-rng rn2(5)=4 @distfleeck monmove.c:538
-rng rn2(4)=0 @dochug monmove.c:886
-mon 91 movement=0
-hero hp=140
-call m_move 91 after=0
-rng rn2(28)=7 @m_move monmove.c:1963
-ret m_move 0
-rng rn2(5)=1 @distfleeck monmove.c:538
-rng rnd(20)=5 @mattacku mhitu.c:806
-rng d(2,4)=8 @hitmu mhitu.c:1187
-msg The gelatinous cube touches you!
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=5 @mhitm_knockback uhitm.c:5269
-rng rn2(12)=8 @mcalcmove mon.c:1164
-rng rn2(12)=5 @mcalcmove mon.c:1164
-rng rn2(70)=1 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=1 @regen_hp allmain.c:662
-rng rn2(73)=60 @moveloop_core allmain.c:360
-msg You survived that attempt on your life.
-mon 92 movement=12
-mon 91 movement=12
-hero hp=133 moves=66 umovement=12 track={"cnt":65,"pnt":65,"sq":[[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5]]}
-cmd key m
-cmd key s
-rng rn2(5)=4 @distfleeck monmove.c:538
-rng rn2(5)=4 @find_misc muse.c:2235
-mon 92 movement=0 weapon_check=3
-hero umovement=0
-call mon_wield_item 92
-mon 92 weapon_check=1
-ret mon_wield_item 0
-mon 92 weapon_check=3
-call mon_wield_item 92
-mon 92 weapon_check=1
-ret mon_wield_item 0
-rng rnd(20)=16 @mattacku mhitu.c:912
-rng d(4,2)=8 @hitmu mhitu.c:1187
-msg The troll hits!
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=5 @mhitm_knockback uhitm.c:5269
-rng rnd(21)=15 @mattacku mhitu.c:806
-rng d(4,2)=6 @hitmu mhitu.c:1187
-msg The troll hits!
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=5 @mhitm_knockback uhitm.c:5269
-rng rnd(22)=14 @mattacku mhitu.c:806
-rng d(2,6)=6 @hitmu mhitu.c:1187
-msg The troll bites!
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=4 @mhitm_knockback uhitm.c:5269
-rng rn2(5)=0 @distfleeck monmove.c:538
-rng rn2(4)=3 @dochug monmove.c:886
-rng rnd(20)=14 @mattacku mhitu.c:806
-rng d(2,4)=6 @hitmu mhitu.c:1187
-msg The gelatinous cube touches you!
-rng rn2(3)=2 @mhitm_ad_plys uhitm.c:3446
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=2 @mhitm_knockback uhitm.c:5269
-rng rn2(12)=9 @mcalcmove mon.c:1164
-rng rn2(12)=8 @mcalcmove mon.c:1164
-rng rn2(70)=32 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=68 @regen_hp allmain.c:662
-rng rn2(73)=34 @moveloop_core allmain.c:360
-mon 92 movement=12
-mon 91 movement=0
-hero hp=107 moves=67 umovement=12 track={"cnt":66,"pnt":66,"sq":[[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5]]}
-cmd key m
-cmd key s
-rng rn2(5)=3 @distfleeck monmove.c:538
-rng rn2(5)=0 @find_misc muse.c:2235
-mon 92 movement=0 weapon_check=3
-hero umovement=0
-call mon_wield_item 92
-mon 92 weapon_check=1
-ret mon_wield_item 0
-mon 92 weapon_check=3
-call mon_wield_item 92
-mon 92 weapon_check=1
-ret mon_wield_item 0
-rng rnd(20)=7 @mattacku mhitu.c:912
-rng d(4,2)=6 @hitmu mhitu.c:1187
-msg The troll hits!
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=2 @mhitm_knockback uhitm.c:5269
-rng rnd(21)=17 @mattacku mhitu.c:806
-rng d(4,2)=7 @hitmu mhitu.c:1187
-msg The troll hits!
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=5 @mhitm_knockback uhitm.c:5269
-rng rnd(22)=13 @mattacku mhitu.c:806
-rng d(2,6)=9 @hitmu mhitu.c:1187
-msg The troll bites!
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=1 @mhitm_knockback uhitm.c:5269
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=3 @mhitm_knockback uhitm.c:5286
 rng rn2(12)=3 @mcalcmove mon.c:1164
 rng rn2(12)=4 @mcalcmove mon.c:1164
-rng rn2(70)=61 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=6 @regen_hp allmain.c:662
-rng rn2(73)=65 @moveloop_core allmain.c:360
-mon 92 movement=12
+rng rn2(70)=54 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=76 @regen_hp allmain.c:684
+rng rn2(19)=15 @exercise attrib.c:509
+rng rn2(73)=70 @moveloop_core allmain.c:376
+mon 93 movement=12
 mon 91 movement=12
-hero hp=86 moves=68 umovement=12 track={"cnt":67,"pnt":67,"sq":[[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5]]}
+hero hp=47 moves=60 umovement=12 mon_moving=0 track={"cnt":59,"pnt":59,"sq":[[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5],[24,5]]}

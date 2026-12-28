@@ -75,22 +75,22 @@ hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=23 luck=0 uluck=0 mo
 cmd key ^W
 ask For what do you wish?
 cmd line blessed Grimtooth
-rng rnd(2)=1 @next_ident mkobj.c:521
-rng rn2(11)=3 @mksobj_init mkobj.c:878
-rng rn2(10)=2 @mksobj_init mkobj.c:881
-rng rn2(10)=8 @blessorcurse mkobj.c:1846
-rng rn2(1)=0 @readobjnam objnam.c:5374
+rng rnd(2)=1 @next_ident mkobj.c:528
+rng rn2(11)=3 @mksobj_init mkobj.c:885
+rng rn2(10)=2 @mksobj_init mkobj.c:888
+rng rn2(10)=8 @blessorcurse mkobj.c:1879
+rng rn2(1)=0 @readobjnam objnam.c:5438
 rng rn2(4)=1 @touch_artifact artifact.c:945
 msg a - a poisoned orcish dagger named Grimtooth.
-rng rn2(100)=60 @makewish zap.c:6422
+rng rn2(100)=60 @makewish zap.c:6470
 hero ident=48 pack=[{"o_id":47,"otyp":36,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"oartifact":5,"blessed":1,"dknown":1,"otrapped":1,"invlet":97,"opoisoned":1,"oname":"Grimtooth"}]
 cmd key w
 ask What do you want to wield? [- a or ?*]
 cmd yn a
 rng rn2(4)=3 @touch_artifact artifact.c:945
 msg a - a poisoned orcish dagger named Grimtooth (weapon in right hand).
-rng rn2(70)=19 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(73)=67 @moveloop_core allmain.c:360
+rng rn2(70)=19 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(73)=67 @moveloop_core allmain.c:376
 hero moves=2 props=[[2,0,0,352321536],[6,256,0,0],[32,256,0,0]] track={"cnt":1,"pnt":1,"sq":[[10,5]]} pack=[{"o_id":47,"otyp":36,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"oartifact":5,"blessed":1,"dknown":1,"otrapped":1,"owornmask":256,"invlet":97,"opoisoned":1,"oname":"Grimtooth"}]
 cmd key ^X
 menu Wizard the Valkyrie's attributes:

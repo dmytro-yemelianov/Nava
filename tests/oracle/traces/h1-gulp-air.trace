@@ -76,76 +76,74 @@ hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=118 luck=0 uluck=0 m
 vitals 12 born=1 died=0 flags=0
 cmd key l
 msg Wait!  There's something there you can't see!
-rng rn2(12)=9 @mcalcmove mon.c:1164
-rng rn2(70)=65 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(91)=38 @moveloop_core allmain.c:360
+rng rn2(12)=11 @mcalcmove mon.c:1164
+rng rn2(70)=52 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(91)=76 @moveloop_core allmain.c:376
 mon 41 movement=12
 hero moves=2 umovement=36 ux0=10 uy0=5 track={"cnt":1,"pnt":1,"sq":[[10,5]]} mtimedone=899 hero_seq=17
 cmd key l
-rng rnd(20)=12 @hmonas uhitm.c:5773
-rng d(1,10)=9 @gulpum uhitm.c:4962
+rng rnd(20)=19 @hmonas uhitm.c:5790
+rng d(1,10)=9 @gulpum uhitm.c:4979
 msg You engulf it!
 msg It is pummeled with your debris!
 msg You expel it!
-rng rn2(3)=1 @passive uhitm.c:6019
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=5 @mhitm_knockback uhitm.c:5269
-rng rn2(5)=2 @distfleeck monmove.c:538
-rng rnd(20)=9 @mattacku mhitu.c:810
-rng d(1,2)=1 @hitmu mhitu.c:1191
-msg It bites!
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=5 @mhitm_knockback uhitm.c:5269
-rng rn2(3)=1 @passiveum mhitu.c:2527
+rng rn2(3)=1 @passive uhitm.c:6036
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=4 @mhitm_knockback uhitm.c:5286
+rng rn2(5)=3 @distfleeck monmove.c:539
+rng rnd(20)=15 @mattacku mhitu.c:810
+msg It misses!
 mon 41 mux=10 muy=5 mhp=191 movement=0
-hero umovement=24 mh=599 hero_seq=18
+hero umovement=24 hero_seq=18
 cmd key l
-rng rnd(20)=8 @hmonas uhitm.c:5773
-rng d(1,10)=5 @gulpum uhitm.c:4962
+rng rnd(20)=3 @hmonas uhitm.c:5790
+rng d(1,10)=8 @gulpum uhitm.c:4979
 msg You engulf it!
 msg It is pummeled with your debris!
 msg You expel it!
-rng rn2(3)=1 @passive uhitm.c:6019
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=2 @mhitm_knockback uhitm.c:5269
-mon 41 mhp=186
+rng rn2(3)=1 @passive uhitm.c:6036
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=4 @mhitm_knockback uhitm.c:5286
+mon 41 mhp=183
 hero umovement=12 hero_seq=19
 cmd key l
-rng rnd(20)=10 @hmonas uhitm.c:5773
-rng d(1,10)=10 @gulpum uhitm.c:4962
+rng rnd(20)=3 @hmonas uhitm.c:5790
+rng d(1,10)=7 @gulpum uhitm.c:4979
 msg You engulf it!
 msg It is pummeled with your debris!
 msg You expel it!
-rng rn2(3)=1 @passive uhitm.c:6019
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=5 @mhitm_knockback uhitm.c:5269
-rng rn2(12)=0 @mcalcmove mon.c:1164
-rng rn2(70)=9 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(91)=67 @moveloop_core allmain.c:360
+rng rn2(3)=2 @passive uhitm.c:6036
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=5 @mhitm_knockback uhitm.c:5286
+rng rn2(12)=4 @mcalcmove mon.c:1164
+rng rn2(70)=33 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(91)=0 @moveloop_core allmain.c:376
+rng rnd(3)=1 @moveloop_core allmain.c:377
 mon 41 mhp=176 movement=12
 hero moves=3 umovement=36 track={"cnt":2,"pnt":2,"sq":[[10,5],[10,5]]} mtimedone=898 hero_seq=25
 cmd key l
-rng rnd(20)=6 @hmonas uhitm.c:5773
-rng d(1,10)=9 @gulpum uhitm.c:4962
-msg You engulf it!
-msg It is pummeled with your debris!
-msg You expel it!
-rng rn2(3)=2 @passive uhitm.c:6019
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=5 @mhitm_knockback uhitm.c:5269
-rng rn2(5)=2 @distfleeck monmove.c:538
-rng rnd(20)=14 @mattacku mhitu.c:810
-msg It misses!
-mon 41 mhp=167 movement=0
-hero umovement=24 hero_seq=26
+rng rnd(20)=20 @hmonas uhitm.c:5790
+msg You miss it.
+rng rn2(3)=1 @passive uhitm.c:6036
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=0 @mhitm_knockback uhitm.c:5286
+rng rn2(5)=0 @distfleeck monmove.c:539
+rng rnd(20)=1 @mattacku mhitu.c:810
+rng d(1,2)=2 @hitmu mhitu.c:1191
+msg It bites!
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=5 @mhitm_knockback uhitm.c:5286
+rng rn2(3)=1 @passiveum mhitu.c:2534
+mon 41 movement=0
+hero umovement=24 mh=598 hero_seq=26
 cmd key l
-rng rnd(20)=1 @hmonas uhitm.c:5773
-rng d(1,10)=4 @gulpum uhitm.c:4962
+rng rnd(20)=14 @hmonas uhitm.c:5790
+rng d(1,10)=3 @gulpum uhitm.c:4979
 msg You engulf it!
 msg It is pummeled with your debris!
 msg You expel it!
-rng rn2(3)=0 @passive uhitm.c:6019
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=5 @mhitm_knockback uhitm.c:5269
-mon 41 mhp=163
+rng rn2(3)=0 @passive uhitm.c:6036
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=2 @mhitm_knockback uhitm.c:5286
+mon 41 mhp=173
 hero umovement=12 hero_seq=27

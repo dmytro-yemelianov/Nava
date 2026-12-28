@@ -76,69 +76,68 @@ hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=118 luck=0 uluck=0 m
 vitals 115 born=0 died=0 flags=8
 vitals 208 born=1 died=0 flags=16
 cmd key l
-rng rnd(20)=18 @hmonas uhitm.c:5571
+rng rnd(20)=5 @hmonas uhitm.c:5588
 msg You bite the green slime.
-rng d(2,8)=2 @damageum uhitm.c:4842
-rng rn2(3)=0 @passive uhitm.c:6019
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=5 @mhitm_knockback uhitm.c:5269
-rng rnd(21)=19 @hmonas uhitm.c:5773
-rng d(1,10)=7 @gulpum uhitm.c:4962
+rng d(2,8)=4 @damageum uhitm.c:4859
+rng rn2(3)=1 @passive uhitm.c:6036
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=3 @mhitm_knockback uhitm.c:5286
+rng rnd(21)=5 @hmonas uhitm.c:5790
+rng d(1,10)=6 @gulpum uhitm.c:4979
 msg You swallow the green slime whole!
 msg You kill the green slime!
-rng rnd(8)=8 @monhp_per_lvl makemon.c:989
-rng rnd(4)=1 @monhp_per_lvl makemon.c:1004
+rng rnd(8)=5 @monhp_per_lvl makemon.c:989
 rng rnd(8)=8 @newhp attrib.c:1101
 rng rnd(2)=1 @newhp attrib.c:1103
 rng rn2(4)=3 @newpw exper.c:64
 msg Welcome to experience level 2.
 msg You totally digest the green slime.
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=2 @mhitm_knockback uhitm.c:5269
-rng rn2(70)=31 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=2 @mhitm_knockback uhitm.c:5286
+rng rn2(70)=31 @maybe_generate_rnd_mon allmain.c:175
 msg Your skin begins to peel away.
-rng rn2(76)=52 @moveloop_core allmain.c:360
-rng rn2(70)=45 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=67 @moveloop_core allmain.c:360
+rng rn2(76)=52 @moveloop_core allmain.c:376
+rng rn2(70)=45 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=67 @moveloop_core allmain.c:376
 mongone 68
-hero hp=912 hpmax=912 ulevel=2 moves=3 umovement=15 ux0=10 uy0=5 uexp=39 uen=503 uenmax=503 uhppeak=912 props=[[2,0,0,83886080],[22,0,0,3],[32,0,0,33554432]] track={"cnt":2,"pnt":2,"sq":[[10,5],[10,5]]} weaponslots=1 mtimedone=898 ulevelmax=2 uhpinc=[16,12] ueninc=[2,3] hero_seq=25
+hero hp=912 hpmax=912 ulevel=2 moves=3 umovement=15 ux0=10 uy0=5 uexp=39 uen=503 uenmax=503 uhppeak=912 props=[[2,0,0,83886080],[22,0,0,3],[32,0,0,33554432]] track={"cnt":2,"pnt":2,"sq":[[10,5],[10,5]]} weaponslots=1 mh=605 mhmax=605 mtimedone=898 ulevelmax=2 uhpinc=[16,12] ueninc=[2,3] hero_seq=25
 vitals 208 born=1 died=1 flags=16
 cmd key l
-rng rn2(70)=53 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=53 @maybe_generate_rnd_mon allmain.c:175
 msg You are turning into a green slime.
-rng rn2(76)=49 @moveloop_core allmain.c:360
+rng rn2(76)=49 @moveloop_core allmain.c:376
 hero x=11 moves=4 umovement=12 props=[[2,0,0,83886080],[22,0,0,2],[32,0,0,33554432]] track={"cnt":3,"pnt":3,"sq":[[10,5],[10,5],[11,5]]} mtimedone=897 hero_seq=33
 cmd key l
-rng rn2(70)=13 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=57 @moveloop_core allmain.c:360
-rng rn2(70)=62 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=13 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=57 @moveloop_core allmain.c:376
+rng rn2(70)=62 @maybe_generate_rnd_mon allmain.c:175
 msg You have become a green slime.
 rng rn2(19)=12 @exercise attrib.c:509
 msg You turn into a green slime!
-rng rn2(500)=410 @polymon polyself.c:813
-rng d(6,8)=20 @polymon polyself.c:868
+rng rn2(500)=410 @polymon polyself.c:852
+rng d(6,8)=20 @polymon polyself.c:910
 ask Die?
 cmd yn n
 msg OK, so you don't die.
-rng rn2(76)=28 @moveloop_core allmain.c:360
+rng rn2(76)=28 @moveloop_core allmain.c:376
 msg You survived that attempt on your life.
 msg You are a green slime.
 hero x=12 hp=140 str=18 moves=6 umonnum=208 ux0=11 props=[[2,0,0,352321536],[5,0,0,268435456],[6,0,0,268435456],[7,0,0,268435456],[8,0,0,268435456],[15,0,0,268435456]] track={"cnt":5,"pnt":5,"sq":[[10,5],[10,5],[11,5],[12,5],[12,5]]} mh=20 mhmax=20 mtimedone=303 amax=[18,8,7,12,18,7] hero_seq=49
 cmd key l
-rng rn2(70)=51 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=32 @moveloop_core allmain.c:360
-rng rn2(70)=3 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=67 @moveloop_core allmain.c:360
+rng rn2(70)=51 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=32 @moveloop_core allmain.c:376
+rng rn2(70)=3 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=67 @moveloop_core allmain.c:376
 hero x=13 moves=8 ux0=12 track={"cnt":7,"pnt":7,"sq":[[10,5],[10,5],[11,5],[12,5],[12,5],[13,5],[13,5]]} mtimedone=301 hero_seq=65
 cmd key l
-rng rn2(70)=50 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=53 @moveloop_core allmain.c:360
-rng rn2(70)=17 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=8 @moveloop_core allmain.c:360
+rng rn2(70)=50 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=53 @moveloop_core allmain.c:376
+rng rn2(70)=17 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=8 @moveloop_core allmain.c:376
 hero x=14 moves=10 ux0=13 track={"cnt":9,"pnt":9,"sq":[[10,5],[10,5],[11,5],[12,5],[12,5],[13,5],[13,5],[14,5],[14,5]]} mtimedone=299 hero_seq=81
 cmd key l
-rng rn2(70)=63 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=12 @moveloop_core allmain.c:360
-rng rn2(70)=41 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=41 @moveloop_core allmain.c:360
+rng rn2(70)=63 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=12 @moveloop_core allmain.c:376
+rng rn2(70)=41 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=41 @moveloop_core allmain.c:376
 hero x=15 moves=12 ux0=14 track={"cnt":11,"pnt":11,"sq":[[10,5],[10,5],[11,5],[12,5],[12,5],[13,5],[13,5],[14,5],[14,5],[15,5],[15,5]]} mtimedone=297 hero_seq=97

@@ -79,13 +79,17 @@ menu Dip something into the fountain
 menu Rest one turn
 menu Search around you
 menu Look at what is here
+menu Pray here
+menu Engrave here
+menu View attributes
+menu Access memories
 ask What do you want to do?
 cmd pickrow Drink from
 rng rnd(30)=26 @drinkfountain fountain.c:247
 msg The water tastes like nothing.
 rng rn2(19)=14 @exercise attrib.c:509
 rng rn2(3)=2 @dryup fountain.c:204
-rng rn2(70)=36 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=36 @maybe_generate_rnd_mon allmain.c:175
 rng rn2(400)=238 @dosounds sounds.c:213
-rng rn2(79)=9 @moveloop_core allmain.c:360
+rng rn2(79)=9 @moveloop_core allmain.c:376
 hero moves=2 track={"cnt":1,"pnt":1,"sq":[[10,5]]}

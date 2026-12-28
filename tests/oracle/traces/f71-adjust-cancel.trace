@@ -24,6 +24,7 @@
 # debug_flags: mongen=on hunger=off
 # seed: 1292481345
 # now: 1797163200
+# script-hash: 0eec60336fdc95b9
 # end-St: 18/02
 # end-Dx: 15
 # end-Co: 16
@@ -45,8 +46,8 @@ cmd key #
 cmd ext wizloadlua
 ask Load which lua file?
 cmd line f71-adjust-dump.lua
-rng rn2(3)=2 @nhl_rn2 nhlua.c:930
-rng rn2(2)=0 @nhl_rn2 nhlua.c:930
+rng rn2(3)=2 @nhl_rn2 nhlua.c:925
+rng rn2(2)=0 @nhl_rn2 nhlua.c:925
 probe eggs invlet=a quan=5 corpsenm=214 hatch-egg=179 now=1
 probe pack objects=52 eggs=5
 cmd key #
@@ -54,7 +55,7 @@ cmd ext adjust
 ask What do you want to adjust? [a-zA-Z or ?*]
 cmd yn 2
 cmd key a
-rng rnd(2)=1 @next_ident mkobj.c:521
+rng rnd(2)=1 @next_ident mkobj.c:528
 ask Split 2 to what [a] (? see used letters)?
 cmd yn 
 msg Never mind.
@@ -62,8 +63,8 @@ cmd key #
 cmd ext wizloadlua
 ask Load which lua file?
 cmd line f71-adjust-dump.lua
-rng rn2(3)=1 @nhl_rn2 nhlua.c:930
-rng rn2(2)=0 @nhl_rn2 nhlua.c:930
+rng rn2(3)=1 @nhl_rn2 nhlua.c:925
+rng rn2(2)=0 @nhl_rn2 nhlua.c:925
 probe eggs invlet=a quan=5 corpsenm=214 hatch-egg=179 now=1
 probe pack objects=52 eggs=5
 cmd key i

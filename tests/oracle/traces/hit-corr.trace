@@ -24,13 +24,14 @@
 # debug_flags: mongen=on hunger=off
 # seed: 2282905802
 # now: 1797163200
+# script-hash: 06247d9f4a307461
 # end-St: 18/04
 # end-Dx: 12
 # end-Co: 18
 # end-In: 7
 # end-Wi: 8
 # end-Ch: 8
-# end-hp: 1954
+# end-hp: 1913
 # end-hpmax: 2000
 # end-pw: 2
 # end-pwmax: 2
@@ -64,134 +65,211 @@ level row 17 typ=20{80} flags=0O{80} bits=00{80} seenv=00{80} roomno=00{80}
 level row 18 typ=20{80} flags=0O{80} bits=00{80} seenv=00{80} roomno=00{80}
 level row 19 typ=20{80} flags=0O{80} bits=00{80} seenv=00{80} roomno=00{80}
 level row 20 typ=20{80} flags=0O{80} bits=00{80} seenv=00{80} roomno=00{80}
+level doors n=0
+level dest updest=[8,5,8,5,-1,-1,-1,-1] dndest=[8,5,8,5,-1,-1,-1,-1]
 level stair 17,4 up=1 ladder=0 to=7,5 traversed=0
 level floor
-mon 66 mnum=209 species=209 cham=-1 x=9 y=5 mux=0 muy=0 mhp=29 mhpmax=29 m_lev=9 movement=0 mtame=0 mpeaceful=0 malign=0 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] meverseen=1
-hero x=8 y=5 dnum=0 dlevel=1 hp=2000 hpmax=2000 ulevel=1 str=22 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=67 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=6 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=0 ux0=21 uy0=4 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=2 uenmax=2 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 multi=0 mon_moving=0 int=7 wis=8 dex=12 con=18 cha=8 multi_reason="" props=[[2,0,0,352321536]] track={"cnt":0,"pnt":0,"sq":[]} pack=[{"o_id":59,"otyp":27,"quan":1,"spe":1,"corpsenm":-1,"owt":30,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":256,"invlet":97},{"o_id":61,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":1024,"invlet":98},{"o_id":63,"otyp":150,"quan":1,"spe":3,"corpsenm":-1,"owt":30,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":8,"invlet":99},{"o_id":65,"otyp":293,"quan":1,"spe":0,"corpsenm":-1,"owt":20,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":100}]
+level regions n=0 list=[]
+level timers n=0 list=[]
+mon 62 mnum=209 species=209 cham=-1 x=9 y=5 mux=0 muy=0 mhp=32 mhpmax=32 m_lev=9 movement=0 mtame=0 mpeaceful=0 malign=0 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] meverseen=1
+hero x=8 y=5 dnum=0 dlevel=1 hp=2000 hpmax=2000 ulevel=1 str=22 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=63 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=6 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=0 ux0=35 uy0=4 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=2 uenmax=2 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 multi=0 mon_moving=0 int=7 wis=8 dex=12 con=18 cha=8 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[2,0,0,352321536]] track={"cnt":0,"pnt":0,"sq":[]} pack=[{"o_id":55,"otyp":27,"quan":1,"spe":1,"corpsenm":-1,"owt":30,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":256,"invlet":97},{"o_id":57,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":1024,"invlet":98},{"o_id":59,"otyp":150,"quan":1,"spe":3,"corpsenm":-1,"owt":30,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":8,"invlet":99},{"o_id":61,"otyp":293,"quan":1,"spe":0,"corpsenm":-1,"owt":20,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":100}]
 vitals 209 born=1 died=0 flags=16
 cmd key m
 cmd key s
-rng rn2(12)=8 @mcalcmove mon.c:1164
-rng rn2(70)=47 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=66 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
 rng rn2(12)=11 @mcalcmove mon.c:1164
-rng rn2(70)=65 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=2 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(12)=6 @mcalcmove mon.c:1164
-rng rn2(70)=62 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=12 @moveloop_core allmain.c:360
+rng rn2(70)=10 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=71 @moveloop_core allmain.c:376
 cmd key m
 cmd key s
 rng rn2(12)=7 @mcalcmove mon.c:1164
-rng rn2(70)=37 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=34 @moveloop_core allmain.c:360
+rng rn2(70)=56 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=38 @moveloop_core allmain.c:376
 cmd key m
 cmd key s
-rng rn2(12)=9 @mcalcmove mon.c:1164
-rng rn2(70)=50 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=74 @moveloop_core allmain.c:360
+rng rn2(12)=4 @mcalcmove mon.c:1164
+rng rn2(70)=12 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=7 @moveloop_core allmain.c:376
 cmd key m
 cmd key s
-rng rn2(12)=7 @mcalcmove mon.c:1164
-rng rn2(70)=65 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=55 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(12)=0 @mcalcmove mon.c:1164
-rng rn2(70)=25 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=10 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(5)=3 @distfleeck monmove.c:538
-mon 66 mux=8 muy=5
-hero moves=8 umovement=0 mon_moving=1 track={"cnt":7,"pnt":7,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
-call mattacku 66
-rng rnd(20)=19 @mattacku mhitu.c:810
-call hitmu 66 aatyp=2 adtyp=42 damn=3 damd=8
+rng rn2(5)=2 @distfleeck monmove.c:539
+mon 62 mux=8 muy=5
+hero moves=4 umovement=0 mon_moving=1 track={"cnt":3,"pnt":3,"sq":[[8,5],[8,5],[8,5]]}
+call mattacku 62
+rng rnd(20)=3 @mattacku mhitu.c:810
+call hitmu 62 aatyp=2 adtyp=42 damn=3 damd=8
 rng d(3,8)=12 @hitmu mhitu.c:1191
 msg The black pudding bites!
+rng rn2(5)=4 @erode_armor uhitm.c:137
+rng rn2(5)=0 @erode_armor uhitm.c:137
+rng rn2(5)=3 @erode_armor uhitm.c:137
+rng rn2(5)=4 @erode_armor uhitm.c:137
+rng rn2(5)=0 @erode_armor uhitm.c:137
+rng rn2(5)=0 @erode_armor uhitm.c:137
+rng rn2(5)=3 @erode_armor uhitm.c:137
+rng rn2(5)=3 @erode_armor uhitm.c:137
+rng rn2(5)=3 @erode_armor uhitm.c:137
+rng rn2(5)=0 @erode_armor uhitm.c:137
+rng rn2(5)=3 @erode_armor uhitm.c:137
 rng rn2(5)=3 @erode_armor uhitm.c:137
 rng rn2(5)=1 @erode_armor uhitm.c:137
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=2 @mhitm_knockback uhitm.c:5269
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=2 @mhitm_knockback uhitm.c:5286
 hero hp=1988
 ret hitmu 1
 ret mattacku 0
 rng rn2(12)=0 @mcalcmove mon.c:1164
-rng rn2(70)=17 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=96 @regen_hp allmain.c:662
-rng rn2(76)=67 @moveloop_core allmain.c:360
+rng rn2(70)=17 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=96 @regen_hp allmain.c:684
+rng rn2(76)=67 @moveloop_core allmain.c:376
 cmd key m
 cmd key s
-rng rn2(5)=4 @distfleeck monmove.c:538
-hero moves=9 track={"cnt":8,"pnt":8,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
-call mattacku 66
+rng rn2(5)=4 @distfleeck monmove.c:539
+hero moves=5 track={"cnt":4,"pnt":4,"sq":[[8,5],[8,5],[8,5],[8,5]]}
+call mattacku 62
 rng rnd(20)=1 @mattacku mhitu.c:810
-call hitmu 66 aatyp=2 adtyp=42 damn=3 damd=8
+call hitmu 62 aatyp=2 adtyp=42 damn=3 damd=8
 rng d(3,8)=14 @hitmu mhitu.c:1191
 msg The black pudding bites!
 rng rn2(5)=3 @erode_armor uhitm.c:137
 rng rn2(5)=0 @erode_armor uhitm.c:137
 rng rn2(5)=2 @erode_armor uhitm.c:137
-call erode_obj - obj=63 otyp=150 type=3 ef_flags=1 ostr="small shield"
+call erode_obj - obj=59 otyp=150 type=3 ef_flags=1 ostr="small shield"
 ret erode_obj 0
 rng rn2(5)=1 @erode_armor uhitm.c:137
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=0 @mhitm_knockback uhitm.c:5269
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=0 @mhitm_knockback uhitm.c:5286
 hero hp=1974
 ret hitmu 1
 ret mattacku 0
 rng rn2(12)=6 @mcalcmove mon.c:1164
-rng rn2(70)=9 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=53 @regen_hp allmain.c:662
-rng rn2(19)=2 @exercise attrib.c:509
-rng rn2(76)=22 @moveloop_core allmain.c:360
+rng rn2(70)=9 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=53 @regen_hp allmain.c:684
+rng rn2(76)=59 @moveloop_core allmain.c:376
 cmd key m
 cmd key s
-rng rn2(12)=3 @mcalcmove mon.c:1164
-rng rn2(70)=23 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=15 @regen_hp allmain.c:662
-rng rn2(76)=28 @moveloop_core allmain.c:360
+rng rn2(12)=2 @mcalcmove mon.c:1164
+rng rn2(70)=35 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=43 @regen_hp allmain.c:684
+rng rn2(76)=3 @moveloop_core allmain.c:376
 cmd key m
 cmd key s
-rng rn2(5)=3 @distfleeck monmove.c:538
-hero hp=1975 moves=11 track={"cnt":10,"pnt":10,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
-call mattacku 66
-rng rnd(20)=9 @mattacku mhitu.c:810
-call hitmu 66 aatyp=2 adtyp=42 damn=3 damd=8
-rng d(3,8)=22 @hitmu mhitu.c:1191
+rng rn2(5)=2 @distfleeck monmove.c:539
+hero moves=7 track={"cnt":6,"pnt":6,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+call mattacku 62
+rng rnd(20)=19 @mattacku mhitu.c:810
+call hitmu 62 aatyp=2 adtyp=42 damn=3 damd=8
+rng d(3,8)=16 @hitmu mhitu.c:1191
 msg The black pudding bites!
+rng rn2(5)=4 @erode_armor uhitm.c:137
 rng rn2(5)=0 @erode_armor uhitm.c:137
 rng rn2(5)=4 @erode_armor uhitm.c:137
 rng rn2(5)=0 @erode_armor uhitm.c:137
 rng rn2(5)=2 @erode_armor uhitm.c:137
-call erode_obj - obj=63 otyp=150 type=3 ef_flags=1 ostr="small shield"
+call erode_obj - obj=59 otyp=150 type=3 ef_flags=1 ostr="small shield"
 ret erode_obj 0
 rng rn2(5)=4 @erode_armor uhitm.c:137
 rng rn2(5)=2 @erode_armor uhitm.c:137
-call erode_obj - obj=63 otyp=150 type=3 ef_flags=1 ostr="small shield"
+call erode_obj - obj=59 otyp=150 type=3 ef_flags=1 ostr="small shield"
 ret erode_obj 0
 rng rn2(5)=0 @erode_armor uhitm.c:137
 rng rn2(5)=4 @erode_armor uhitm.c:137
 rng rn2(5)=4 @erode_armor uhitm.c:137
 rng rn2(5)=0 @erode_armor uhitm.c:137
 rng rn2(5)=1 @erode_armor uhitm.c:137
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=4 @mhitm_knockback uhitm.c:5269
-hero hp=1953
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=4 @mhitm_knockback uhitm.c:5286
+hero hp=1958
 ret hitmu 1
 ret mattacku 0
 rng rn2(12)=6 @mcalcmove mon.c:1164
-rng rn2(70)=55 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=49 @regen_hp allmain.c:662
-rng rn2(76)=36 @moveloop_core allmain.c:360
+rng rn2(70)=55 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=49 @regen_hp allmain.c:684
+rng rn2(76)=36 @moveloop_core allmain.c:376
 cmd key m
 cmd key s
 rng rn2(12)=4 @mcalcmove mon.c:1164
-rng rn2(70)=11 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=15 @regen_hp allmain.c:662
-rng rn2(76)=42 @moveloop_core allmain.c:360
+rng rn2(70)=11 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=15 @regen_hp allmain.c:684
+rng rn2(76)=42 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(5)=4 @distfleeck monmove.c:539
+hero hp=1959 moves=9 track={"cnt":8,"pnt":8,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+call mattacku 62
+rng rnd(20)=12 @mattacku mhitu.c:810
+call hitmu 62 aatyp=2 adtyp=42 damn=3 damd=8
+rng d(3,8)=23 @hitmu mhitu.c:1191
+msg The black pudding bites!
+rng rn2(5)=1 @erode_armor uhitm.c:137
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=2 @mhitm_knockback uhitm.c:5286
+hero hp=1936
+ret hitmu 1
+ret mattacku 0
+rng rn2(12)=0 @mcalcmove mon.c:1164
+rng rn2(70)=49 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=13 @regen_hp allmain.c:684
+rng rn2(19)=8 @exercise attrib.c:509
+rng rn2(76)=66 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(5)=1 @distfleeck monmove.c:539
+hero hp=1937 moves=10 track={"cnt":9,"pnt":9,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+call mattacku 62
+rng rnd(20)=19 @mattacku mhitu.c:810
+call hitmu 62 aatyp=2 adtyp=42 damn=3 damd=8
+rng d(3,8)=14 @hitmu mhitu.c:1191
+msg The black pudding bites!
+rng rn2(5)=0 @erode_armor uhitm.c:137
+rng rn2(5)=3 @erode_armor uhitm.c:137
+rng rn2(5)=2 @erode_armor uhitm.c:137
+call erode_obj - obj=59 otyp=150 type=3 ef_flags=1 ostr="small shield"
+ret erode_obj 0
+rng rn2(5)=1 @erode_armor uhitm.c:137
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=5 @mhitm_knockback uhitm.c:5286
+hero hp=1923
+ret hitmu 1
+ret mattacku 0
+rng rn2(12)=0 @mcalcmove mon.c:1164
+rng rn2(70)=21 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=83 @regen_hp allmain.c:684
+rng rn2(76)=23 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(5)=3 @distfleeck monmove.c:539
+hero moves=11 track={"cnt":10,"pnt":10,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+call mattacku 62
+rng rnd(20)=5 @mattacku mhitu.c:810
+call hitmu 62 aatyp=2 adtyp=42 damn=3 damd=8
+rng d(3,8)=11 @hitmu mhitu.c:1191
+msg The black pudding bites!
+rng rn2(5)=3 @erode_armor uhitm.c:137
+rng rn2(5)=0 @erode_armor uhitm.c:137
+rng rn2(5)=2 @erode_armor uhitm.c:137
+call erode_obj - obj=59 otyp=150 type=3 ef_flags=1 ostr="small shield"
+ret erode_obj 0
+rng rn2(5)=3 @erode_armor uhitm.c:137
+rng rn2(5)=2 @erode_armor uhitm.c:137
+call erode_obj - obj=59 otyp=150 type=3 ef_flags=1 ostr="small shield"
+ret erode_obj 0
+rng rn2(5)=2 @erode_armor uhitm.c:137
+call erode_obj - obj=59 otyp=150 type=3 ef_flags=1 ostr="small shield"
+ret erode_obj 0
+rng rn2(5)=4 @erode_armor uhitm.c:137
+rng rn2(5)=1 @erode_armor uhitm.c:137
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=5 @mhitm_knockback uhitm.c:5286
+hero hp=1912
+ret hitmu 1
+ret mattacku 0
+rng rn2(12)=8 @mcalcmove mon.c:1164
+rng rn2(70)=0 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=40 @regen_hp allmain.c:684
+rng rn2(76)=23 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(12)=5 @mcalcmove mon.c:1164
+rng rn2(70)=8 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=4 @regen_hp allmain.c:684
+rng rn2(76)=54 @moveloop_core allmain.c:376

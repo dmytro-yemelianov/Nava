@@ -71,32 +71,32 @@ level stair 70,18 up=1 ladder=0 to=7,5 traversed=0
 level floor
 level regions n=0 list=[]
 level timers n=0 list=[]
-hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=8 luck=0 uluck=0 moreluck=0 align=0 alignrecord=10 alignabuse=0 uhave=0 moves=1 ident=93 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=334 umonster=334 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=334 race=260 gold=0 ux0=42 uy0=15 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=500 uenmax=500 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=13 ublessed=0 multi=0 mon_moving=0 int=10 wis=16 dex=10 con=15 cha=16 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[6,0,0,352321536]] track={"cnt":0,"pnt":0,"sq":[]} pack=[]
+hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=8 luck=0 uluck=0 moreluck=0 align=0 alignrecord=10 alignabuse=0 uhave=0 moves=1 ident=122 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=334 umonster=334 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=334 race=260 gold=0 ux0=48 uy0=13 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=500 uenmax=500 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=13 ublessed=0 multi=0 mon_moving=0 int=10 wis=16 dex=10 con=15 cha=16 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[6,0,0,352321536]] track={"cnt":0,"pnt":0,"sq":[]} pack=[]
 cmd key ^W
 ask For what do you wish?
 cmd line blessed The Staff of Aesculapius
-rng rnd(2)=1 @next_ident mkobj.c:521
-rng rn2(11)=3 @mksobj_init mkobj.c:878
-rng rn2(10)=0 @mksobj_init mkobj.c:881
-rng rne(3)=1 @mksobj_init mkobj.c:883
-rng rn2(3)=1 @nhl_rn2 nhlua.c:930
-rng rn2(2)=1 @nhl_rn2 nhlua.c:930
+rng rnd(2)=1 @next_ident mkobj.c:528
+rng rn2(11)=3 @mksobj_init mkobj.c:885
+rng rn2(10)=0 @mksobj_init mkobj.c:888
+rng rne(3)=1 @mksobj_init mkobj.c:890
+rng rn2(3)=1 @nhl_rn2 nhlua.c:925
+rng rn2(2)=1 @nhl_rn2 nhlua.c:925
 win As you pick up the Staff of Aesculapius, you feel its healing begin to
 win warm your soul.  You curse Zeus for taking it from its rightful owner,
 win but at least you hope that Hippocrates can put it to good use once
 win again.
 rng rn2(19)=0 @exercise attrib.c:509
 msg a - a staff named the Staff of Aesculapius.
-rng rn2(100)=76 @makewish zap.c:6422
-hero uhave=16 ident=94 pack=[{"o_id":93,"otyp":79,"quan":1,"spe":-1,"corpsenm":-1,"owt":40,"oartifact":24,"blessed":1,"dknown":1,"invlet":97,"oname":"The Staff of Aesculapius"}]
+rng rn2(100)=76 @makewish zap.c:6470
+hero uhave=16 ident=123 pack=[{"o_id":122,"otyp":79,"quan":1,"spe":-1,"corpsenm":-1,"owt":40,"oartifact":24,"blessed":1,"dknown":1,"invlet":97,"oname":"The Staff of Aesculapius"}]
 cmd key w
 ask What do you want to wield? [- a or ?*]
 cmd yn a
 msg a - a staff named the Staff of Aesculapius (weapon in hands).
-rng rn2(70)=53 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(70)=36 @moveloop_core allmain.c:360
-rng rn2(31)=19 @moveloop_core allmain.c:415
-hero moves=2 props=[[6,0,0,352321536],[9,256,0,0],[57,256,0,0]] track={"cnt":1,"pnt":1,"sq":[[10,5]]} pack=[{"o_id":93,"otyp":79,"quan":1,"spe":-1,"corpsenm":-1,"owt":40,"oartifact":24,"blessed":1,"dknown":1,"owornmask":256,"invlet":97,"oname":"The Staff of Aesculapius"}]
+rng rn2(70)=53 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(70)=36 @moveloop_core allmain.c:376
+rng rn2(31)=19 @moveloop_core allmain.c:431
+hero moves=2 props=[[6,0,0,352321536],[9,256,0,0],[57,256,0,0]] track={"cnt":1,"pnt":1,"sq":[[10,5]]} pack=[{"o_id":122,"otyp":79,"quan":1,"spe":-1,"corpsenm":-1,"owt":40,"oartifact":24,"blessed":1,"dknown":1,"owornmask":256,"invlet":97,"oname":"The Staff of Aesculapius"}]
 cmd key ^X
 menu Wizard the Healer's attributes:
 menu

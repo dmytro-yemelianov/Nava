@@ -95,7 +95,7 @@ menu Miscellaneous:
 menu  Total elapsed playing time is none.
 msg The feeling subsides.
 rng rn2(19)=5 @exercise attrib.c:509
-rng rn2(70)=22 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=73 @moveloop_core allmain.c:360
+rng rn2(70)=22 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=73 @moveloop_core allmain.c:376
 hero moves=2 track={"cnt":1,"pnt":1,"sq":[[10,5]]} pack=[{"o_id":43,"otyp":412,"quan":1,"spe":13,"corpsenm":-1,"owt":7,"age":1,"invlet":97}]
 cmd key \e

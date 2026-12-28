@@ -77,11 +77,11 @@ cmd key #
 cmd ext monster
 ask In what direction?
 cmd yn <
-rng rn2(7)=1 @dobuzz zap.c:4824
-rng rn2(20)=12 @zap_hit zap.c:4710
-rng rnd(1)=1 @zap_hit zap.c:4718
+rng rn2(7)=1 @dobuzz zap.c:4874
+rng rn2(20)=12 @zap_hit zap.c:4760
+rng rnd(1)=1 @zap_hit zap.c:4768
 msg The blast of fire hits you!
-rng d(6,6)=23 @zhitu zap.c:4423
+rng d(6,6)=23 @zhitu zap.c:4473
 msg You don't feel hot!
 rng rn2(5)=3 @burnarmor trap.c:113
 rng rn2(5)=2 @burnarmor trap.c:113
@@ -94,10 +94,10 @@ rng rn2(5)=3 @burnarmor trap.c:113
 rng rn2(5)=2 @burnarmor trap.c:113
 rng rn2(5)=2 @burnarmor trap.c:113
 rng rn2(5)=1 @burnarmor trap.c:113
-rng rn2(3)=1 @zhitu zap.c:4435
-rng rn2(3)=2 @zhitu zap.c:4437
-rng rn2(70)=49 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=74 @moveloop_core allmain.c:360
-rng rn2(70)=20 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=40 @moveloop_core allmain.c:360
+rng rn2(3)=1 @zhitu zap.c:4485
+rng rn2(3)=2 @zhitu zap.c:4487
+rng rn2(70)=49 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=74 @moveloop_core allmain.c:376
+rng rn2(70)=20 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=40 @moveloop_core allmain.c:376
 hero moves=3 umovement=15 uen=485 track={"cnt":2,"pnt":2,"sq":[[10,5],[10,5]]} mtimedone=898 hero_seq=25

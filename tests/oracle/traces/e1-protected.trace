@@ -54,7 +54,7 @@ level row 6 typ=20{80} flags=0O{80} bits=00{80} seenv=00{80} roomno=00{80}
 level row 7 typ=20{80} flags=0O{80} bits=00{80} seenv=00{80} roomno=00{80}
 level row 8 typ=20{80} flags=0O{36}08{8}0O{36} bits=00{80} seenv=00{80} roomno=00{80}
 level row 9 typ=20{37}2322{4}2420{37} flags=0O{36}0801{6}080O{36} bits=00{37}0F{6}00{37} seenv=00{37}0G0W10{4}00{37} roomno=00{37}03{6}00{37}
-level row 10 typ=20{37}212P2Q2W2P2120{37} flags=0O{36}080100010A0002080O{36} bits=00{37}0E06{4}0E00{37} seenv=00{37}083/20{4}00{37} roomno=00{37}03{6}00{37}
+level row 10 typ=20{37}212P2P2W2Q2120{37} flags=0O{36}080100000A0102080O{36} bits=00{37}0E06{4}0E00{37} seenv=00{37}083/20{4}00{37} roomno=00{37}03{6}00{37}
 level row 11 typ=20{37}2522{4}2620{37} flags=0O{36}080102{4}01080O{36} bits=00{37}0F{6}00{37} seenv=00{37}040201{4}00{37} roomno=00{37}03{6}00{37}
 level row 12 typ=20{80} flags=0O{36}08{8}0O{36} bits=00{80} seenv=00{80} roomno=00{80}
 level row 13 typ=20{80} flags=0O{80} bits=00{80} seenv=00{80} roomno=00{80}
@@ -68,55 +68,56 @@ level row 20 typ=20{80} flags=0O{80} bits=00{80} seenv=00{80} roomno=00{80}
 level room 0 rtype=10 lx=38 hx=41 ly=10 hy=10 rlit=1 irregular=0 doorct=0 nsubrooms=0 fdoor=0 orig_rtype=10 resident=0
 level doors n=0
 level dest updest=[38,10,38,10,-1,-1,-1,-1] dndest=[38,10,38,10,-1,-1,-1,-1]
-level stair 39,10 up=1 ladder=0 to=7,5 traversed=0
+level stair 41,10 up=1 ladder=0 to=7,5 traversed=0
 level floor
 level regions n=0 list=[]
 level timers n=0 list=[]
-mon 52 mnum=275 species=275 cham=-1 x=41 y=10 mux=0 muy=0 mhp=54 mhpmax=54 m_lev=11 movement=0 mtame=0 mpeaceful=1 malign=-15 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] female=1 ispriest=1 meverseen=1 mgenmklev=1 mtrapseen=-1 misc_worn_check=10 mcorpsenm=-1 epri={"shralign":0,"shroom":3,"shrpos":[40,10],"shrdnum":0,"shrdlevel":1,"cheapskate_count":0,"intone_time":0,"enter_time":0,"hostile_time":0,"peaceful_time":0} minvent=[{"o_id":59,"otyp":369,"quan":1,"spe":0,"corpsenm":-1,"owt":50,"known":1,"age":1},{"o_id":58,"otyp":372,"quan":1,"spe":0,"corpsenm":-1,"owt":50,"known":1,"age":1},{"o_id":56,"otyp":438,"quan":25,"spe":0,"corpsenm":-1,"owt":1,"known":1,"age":1},{"o_id":55,"otyp":150,"quan":1,"spe":0,"corpsenm":-1,"owt":30,"dknown":1,"age":1,"owornmask":8},{"o_id":54,"otyp":143,"quan":1,"spe":0,"corpsenm":-1,"owt":15,"dknown":1,"age":1,"owornmask":2},{"o_id":53,"otyp":73,"quan":1,"spe":1,"corpsenm":-1,"owt":30,"cursed":1,"age":1}]
-hero x=38 y=10 dnum=0 dlevel=1 hp=16 hpmax=16 ulevel=1 str=17 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=62 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=600 ux0=28 uy0=4 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=2 uenmax=2 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 multi=0 mon_moving=0 int=9 wis=7 dex=15 con=18 cha=9 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=61 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[2,0,0,352321536]] track={"cnt":0,"pnt":0,"sq":[]} pack=[{"o_id":61,"otyp":438,"quan":600,"spe":0,"corpsenm":-1,"owt":6,"known":1,"age":1,"invlet":36}]
+mon 52 mnum=275 species=275 cham=-1 x=41 y=10 mux=0 muy=0 mhp=53 mhpmax=53 m_lev=11 movement=0 mtame=0 mpeaceful=1 malign=-15 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] ispriest=1 meverseen=1 mgenmklev=1 mtrapseen=-1 misc_worn_check=10 mcorpsenm=-1 epri={"shralign":0,"shroom":3,"shrpos":[40,10],"shrdnum":0,"shrdlevel":1,"cheapskate_count":0,"intone_time":0,"enter_time":0,"hostile_time":0,"peaceful_time":0} minvent=[{"o_id":68,"otyp":397,"quan":1,"spe":0,"corpsenm":-1,"owt":50,"blessed":1,"known":1,"age":1},{"o_id":66,"otyp":373,"quan":1,"spe":0,"corpsenm":-1,"owt":50,"known":1,"age":1},{"o_id":65,"otyp":366,"quan":1,"spe":0,"corpsenm":-1,"owt":50,"known":1,"age":1},{"o_id":64,"otyp":398,"quan":1,"spe":0,"corpsenm":-1,"owt":50,"known":1,"age":1},{"o_id":63,"otyp":308,"quan":1,"spe":0,"corpsenm":0,"owt":20,"cursed":1,"known":1,"age":1},{"o_id":61,"otyp":438,"quan":23,"spe":0,"corpsenm":-1,"owt":1,"known":1,"age":1},{"o_id":59,"otyp":150,"quan":1,"spe":-1,"corpsenm":-1,"owt":30,"cursed":1,"dknown":1,"age":1,"owornmask":8},{"o_id":57,"otyp":143,"quan":1,"spe":-1,"corpsenm":-1,"owt":15,"cursed":1,"dknown":1,"age":1,"owornmask":2},{"o_id":55,"otyp":300,"quan":1,"spe":0,"corpsenm":0,"owt":20,"known":1,"age":1},{"o_id":53,"otyp":73,"quan":1,"spe":2,"corpsenm":-1,"owt":30,"age":1}]
+hero x=38 y=10 dnum=0 dlevel=1 hp=16 hpmax=16 ulevel=1 str=17 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=72 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=600 ux0=28 uy0=4 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=2 uenmax=2 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 multi=0 mon_moving=0 int=9 wis=7 dex=15 con=18 cha=9 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=70 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[2,0,0,352321536]] track={"cnt":0,"pnt":0,"sq":[]} pack=[{"o_id":70,"otyp":438,"quan":600,"spe":0,"corpsenm":-1,"owt":6,"known":1,"age":1,"invlet":36}]
 vitals 275 born=1 died=0 flags=0
+achieved list=[18]
 cmd key l
 rng rn2(12)=0 @mcalcmove mon.c:1164
-rng rn2(70)=59 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(200)=162 @dosounds sounds.c:330
-rng rn2(85)=22 @moveloop_core allmain.c:360
+rng rn2(70)=61 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(200)=173 @dosounds sounds.c:330
+rng rn2(85)=41 @moveloop_core allmain.c:376
 mon 52 movement=12
 hero x=39 moves=2 ux0=38 uy0=10 track={"cnt":1,"pnt":1,"sq":[[39,10]]}
 cmd key l
-rng rn2(5)=4 @distfleeck monmove.c:538
-rng rn2(11)=1 @choose_monster_spell mcastu.c:111
-rng rn2(3)=0 @pri_move priest.c:194
-rng rn2(3)=1 @pri_move priest.c:195
-rng rn2(5)=4 @distfleeck monmove.c:538
-rng rn2(12)=5 @mcalcmove mon.c:1164
-rng rn2(70)=59 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(200)=57 @dosounds sounds.c:330
-rng rn2(85)=69 @moveloop_core allmain.c:360
+rng rn2(5)=0 @distfleeck monmove.c:539
+rng rn2(11)=7 @choose_monster_spell mcastu.c:111
+rng rn2(3)=2 @pri_move priest.c:194
+rng rn2(3)=2 @pri_move priest.c:195
+rng rn2(5)=0 @distfleeck monmove.c:539
+rng rn2(12)=1 @mcalcmove mon.c:1164
+rng rn2(70)=52 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(200)=144 @dosounds sounds.c:330
+rng rn2(85)=5 @moveloop_core allmain.c:376
 mon 52 mux=40 muy=10
 hero x=40 moves=3 ux0=39 track={"cnt":2,"pnt":2,"sq":[[39,10],[40,10]]}
 cmd key #
 cmd ext chat
 ask Talk to whom? (in what direction)
 cmd yn l
-rng rn2(101)=68 @priest_talk priest.c:638
-msg The priestess of Odin asks you for a contribution for the temple (base 218).
-ask How much will you offer (suggested: 218 or 436)?
+rng rn2(101)=48 @priest_talk priest.c:640
+msg The priest of Odin asks you for a contribution for the temple (base 198).
+ask How much will you offer (suggested: 198 or 396)?
 cmd line 500
-msg You give the priestess of Odin 500 zorkmids.
-rng rnd(2)=2 @next_ident mkobj.c:521
-rng rn2(3)=2 @priest_talk priest.c:695
+msg You give the priest of Odin 500 zorkmids.
+rng rnd(2)=2 @next_ident mkobj.c:528
+rng rn2(3)=2 @priest_talk priest.c:697
 msg "Thou hast been rewarded for thy devotion."
-rng rn2(5)=0 @distfleeck monmove.c:538
-rng rn2(11)=7 @choose_monster_spell mcastu.c:111
-rng rn2(3)=2 @pri_move priest.c:194
-rng rn2(3)=2 @pri_move priest.c:195
-rng rn2(5)=0 @distfleeck monmove.c:538
-rng rn2(12)=1 @mcalcmove mon.c:1164
-rng rn2(70)=52 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(200)=144 @dosounds sounds.c:330
-rng rn2(85)=5 @moveloop_core allmain.c:360
-mon 52 minvent=[{"o_id":59,"otyp":369,"quan":1,"spe":0,"corpsenm":-1,"owt":50,"known":1,"age":1},{"o_id":58,"otyp":372,"quan":1,"spe":0,"corpsenm":-1,"owt":50,"known":1,"age":1},{"o_id":56,"otyp":438,"quan":525,"spe":0,"corpsenm":-1,"owt":5,"known":1,"age":1},{"o_id":55,"otyp":150,"quan":1,"spe":0,"corpsenm":-1,"owt":30,"dknown":1,"age":1,"owornmask":8},{"o_id":54,"otyp":143,"quan":1,"spe":0,"corpsenm":-1,"owt":15,"dknown":1,"age":1,"owornmask":2},{"o_id":53,"otyp":73,"quan":1,"spe":1,"corpsenm":-1,"owt":30,"cursed":1,"age":1}]
-hero moves=4 ident=64 ac=6 gold=100 ublessed=4 props=[[2,0,0,352321536],[59,0,0,67108864]] track={"cnt":3,"pnt":3,"sq":[[39,10],[40,10],[40,10]]} pack=[{"o_id":61,"otyp":438,"quan":100,"spe":0,"corpsenm":-1,"owt":1,"known":1,"age":1,"invlet":36}]
+rng rn2(5)=3 @distfleeck monmove.c:539
+rng rn2(11)=4 @choose_monster_spell mcastu.c:111
+rng rn2(3)=1 @pri_move priest.c:194
+rng rn2(3)=1 @pri_move priest.c:195
+rng rn2(5)=2 @distfleeck monmove.c:539
+rng rn2(12)=10 @mcalcmove mon.c:1164
+rng rn2(70)=18 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(200)=27 @dosounds sounds.c:330
+rng rn2(85)=36 @moveloop_core allmain.c:376
+mon 52 minvent=[{"o_id":68,"otyp":397,"quan":1,"spe":0,"corpsenm":-1,"owt":50,"blessed":1,"known":1,"age":1},{"o_id":66,"otyp":373,"quan":1,"spe":0,"corpsenm":-1,"owt":50,"known":1,"age":1},{"o_id":65,"otyp":366,"quan":1,"spe":0,"corpsenm":-1,"owt":50,"known":1,"age":1},{"o_id":64,"otyp":398,"quan":1,"spe":0,"corpsenm":-1,"owt":50,"known":1,"age":1},{"o_id":63,"otyp":308,"quan":1,"spe":0,"corpsenm":0,"owt":20,"cursed":1,"known":1,"age":1},{"o_id":61,"otyp":438,"quan":523,"spe":0,"corpsenm":-1,"owt":5,"known":1,"age":1},{"o_id":59,"otyp":150,"quan":1,"spe":-1,"corpsenm":-1,"owt":30,"cursed":1,"dknown":1,"age":1,"owornmask":8},{"o_id":57,"otyp":143,"quan":1,"spe":-1,"corpsenm":-1,"owt":15,"cursed":1,"dknown":1,"age":1,"owornmask":2},{"o_id":55,"otyp":300,"quan":1,"spe":0,"corpsenm":0,"owt":20,"known":1,"age":1},{"o_id":53,"otyp":73,"quan":1,"spe":2,"corpsenm":-1,"owt":30,"age":1}]
+hero moves=4 ident=75 ac=6 gold=100 ublessed=4 props=[[2,0,0,352321536],[59,0,0,67108864]] track={"cnt":3,"pnt":3,"sq":[[39,10],[40,10],[40,10]]} pack=[{"o_id":70,"otyp":438,"quan":100,"spe":0,"corpsenm":-1,"owt":1,"known":1,"age":1,"invlet":36}]
 cmd key ^X
 menu Wizard the Valkyrie's attributes:
 menu

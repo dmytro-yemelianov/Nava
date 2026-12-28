@@ -77,8 +77,8 @@ ask What do you want to wear? [a or ?*]
 cmd yn a
 msg The oilskin cloak fits very tightly.
 msg You are now wearing an oilskin cloak.
-rng rn2(70)=16 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(88)=20 @moveloop_core allmain.c:360
+rng rn2(70)=16 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(88)=20 @moveloop_core allmain.c:376
 hero moves=2 ac=7 track={"cnt":1,"pnt":1,"sq":[[10,5]]} pack=[{"o_id":45,"otyp":142,"quan":1,"spe":2,"corpsenm":-1,"owt":10,"known":1,"dknown":1,"age":1,"owornmask":2,"invlet":97}]
 cmd key ^X
 menu Wizard the Valkyrie's attributes:
