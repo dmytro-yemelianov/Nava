@@ -562,3 +562,24 @@ fn the_hero_swaps_places_with_her_pet_by_name() {
         assert_eq!(said.as_deref(), Some(want));
     }
 }
+
+// C: mhitu.c missmu, hitmu through Monnam; do_name.c x_monnam
+#[test]
+fn a_named_monsters_turn_names_it() {
+    let mut w = hall();
+    w.options.safe_wait = false;
+    let hero = w.hero_coord();
+    let jackal = spawn(&mut w, Pm::JACKAL, at(hero.x + 1, hero.y));
+    w.christen_monst(jackal, "Rex");
+    let events: Vec<GameEvent> = (0..10)
+        .flat_map(|_| w.step_player_action(ActionAst::Wait))
+        .collect();
+    let lines: Vec<&str> = events
+        .iter()
+        .filter_map(|e| match e {
+            GameEvent::LogMessage { text } => Some(text.as_str()),
+            _ => None,
+        })
+        .collect();
+    assert!(lines.iter().any(|l| l.starts_with("Rex ")), "{lines:?}");
+}
