@@ -14,8 +14,8 @@ The board of M8c is in the git history (`5058b6950`); its reports are in `~/.cac
 | T2 | rest | Opus | waits | | |
 | W1 | beasts | Opus | running | | |
 | W2 | beasts | Opus | waits | | |
-| G1 | mode | Opus | running | | |
-| G2 | mode | Opus | waits | | |
+| G1 | mode | Opus | done | | |
+| G2 | mode | Opus | done | | |
 | F1 | surface | Sonnet | waits | | |
 | Z1 | sim | Sonnet | waits | | |
 
