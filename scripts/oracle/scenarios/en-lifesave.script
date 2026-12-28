@@ -1,0 +1,21 @@
+; en-lifesave: life saving, then a second death
+@end
+@turns
+@cap 800
+@want medallion
+@nowizard
+@magic
+setup
+probe
+log on
+key .
+yn-default y
+key P
+yn a
+key z
+yn b
+yn .
+key z
+yn c
+yn .
+repeat 40 key \s

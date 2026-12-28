@@ -2,14 +2,17 @@
 //! options and the extended commands. A frontend lists its own keys.
 
 use nethacked_arena::ItemId;
-use nethacked_data::commands::EXT_COMMANDS;
 use nethacked_data::option_defaults::OPTION_INFO;
 use nethacked_i18n::words::Words;
-use nethacked_i18n::{Locale, Messages};
+use nethacked_i18n::Messages;
 
 use crate::events::GameEvent;
 use crate::question::{AskForm, QuestionRow, Said, Then};
 use crate::world::{say, SimulationWorld};
+
+mod extlist;
+mod menukeys;
+pub use extlist::{ExtList, EXT_LIST_HEADING};
 
 /// What a row of the help shows.
 #[derive(Clone, Copy)]
@@ -21,6 +24,7 @@ enum HelpItem {
     Key,
     Options,
     ExtendedCommands,
+    MenuKeys,
 }
 
 /// The files of the help.
@@ -60,10 +64,13 @@ pub struct ToldOnce {
     pub lua_version: bool,
 }
 
-/// The rows of C's `help_menu_items` that this game keeps. Left out, for the frontends know
-/// them or there are none: the full list of keys, the menu's control keys, the command line,
-/// the support address, the debug commands.
-const HELP_ROWS: [(HelpItem, &str); 11] = [
+/// The rows of C's `help_menu_items` that this game keeps.
+// decided: C lists every key (`dokeylist`): the frontends list their own keys
+// decided: C describes its program's command line (`dispfile_usagehelp`): this game has its own
+// decided: C tells whom to ask for local support (`docontact`, `port_help`): there is no
+// installation with a support address
+// decided: C lists the debug mode's commands (`dispfile_debughelp`): a tool of C's developers
+const HELP_ROWS: [(HelpItem, &str); 12] = [
     (HelpItem::Version, "About NetHack (version information)."),
     (
         HelpItem::File(HelpFile::Help),
@@ -86,42 +93,13 @@ const HELP_ROWS: [(HelpItem, &str); 11] = [
         "Using the %s command to set options.",
     ),
     (HelpItem::ExtendedCommands, "List of extended commands."),
+    (HelpItem::MenuKeys, "List menu control keys."),
     (HelpItem::File(HelpFile::License), "The NetHack license."),
 ];
 
 /// C's name of the command that sets options, which has no key of its own.
 // C: pager.c setopt_cmd
 const SETOPT_CMD: &str = "'#optionsfull' or 'm O'";
-
-/// The commands of C's table that no player of this game has: C's debug mode, and what only
-/// its programs have a use for.
-// C: cmd.c extcmdlist, WIZMODECMD
-const NOT_LISTED: [&str; 24] = [
-    "#",
-    "?",
-    "debugfuzzer",
-    "exploremode",
-    "levelchange",
-    "lightsources",
-    "migratemons",
-    "optionsfull",
-    "panic",
-    "perminv",
-    "polyself",
-    "prevmsg",
-    "redraw",
-    "saveoptions",
-    "shell",
-    "stats",
-    "suspend",
-    "timeout",
-    "toggle",
-    "version",
-    "vision",
-    "wmode",
-    "bind",
-    "wizcustom",
-];
 
 fn page(events: &mut Vec<GameEvent>, title: &str, lines: Vec<String>) {
     let title = title.to_string();
@@ -187,7 +165,8 @@ impl SimulationWorld {
             HelpItem::Symbol => self.dowhatis(events),
             HelpItem::Key => self.dowhatdoes(events),
             HelpItem::Options => self.option_help(events),
-            HelpItem::ExtendedCommands => self.doextlist(events),
+            HelpItem::ExtendedCommands => self.doextlist(),
+            HelpItem::MenuKeys => self.domenucontrols(events),
         }
     }
 
@@ -221,7 +200,7 @@ impl SimulationWorld {
 
     /// The names of the options, and what those with a value are for.
     // not modelled: the names of the configuration file and of the environment's variable,
-    // which are the command line's, and the options of C's screen (M8c)
+    // which are the command line's, and the options of C's screen (F237)
     // C: options.c option_help
     fn option_help(&mut self, events: &mut Vec<GameEvent>) {
         let (words, loc) = (Words::HelpHeading, self.locale);
@@ -246,36 +225,6 @@ impl SimulationWorld {
             say("those items will not be selectable in the 'O' command's menu."),
         ]);
         page(events, &say("NetHack Options Help:"), lines);
-    }
-
-    /// The commands of `#` with what they do.
-    // not modelled: C's search and its marks of the commands that complete themselves or take
-    // `m`; no frontend searches its page (M8c)
-    // C: cmd.c doextlist
-    pub fn doextlist(&mut self, events: &mut Vec<GameEvent>) {
-        let (words, loc) = (Words::HelpHeading, self.locale);
-        let mut lines = vec![words.say("Extended commands", loc).to_string()];
-        let listed = EXT_COMMANDS.iter().filter(|c| {
-            let debug = c.name.starts_with("wiz") || NOT_LISTED.contains(&c.name);
-            !debug && !c.description.is_empty()
-        });
-        lines.extend(listed.map(|c| {
-            let does = Messages::command_help(c.name, c.description, loc);
-            format!(" {:<14} {}", c.name, self.of_this_game(does))
-        }));
-        page(events, words.say("Extended Commands List", loc), lines);
-    }
-
-    /// Only the debug mode tells of the extinct.
-    // C: part of cmd.c doextlist
-    fn of_this_game(&self, does: String) -> String {
-        if self.wizard() || self.discover() {
-            return does;
-        }
-        match self.locale {
-            Locale::En => does.replace(" been genocided or become extinct", " been genocided"),
-            Locale::Uk => does.replace("винищені та вимерлі", "винищені"),
-        }
     }
 }
 

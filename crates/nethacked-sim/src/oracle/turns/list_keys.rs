@@ -35,6 +35,7 @@ pub(super) fn list_command(
             let row = usize::from(*pick.strip_prefix("pick ")?.as_bytes().first()? - b'a');
             (NAME_ROWS.as_bytes().get(row) == Some(&b'm')).then_some(Command::NameMonster)
         }
+        ("C", ["pick m", ..]) => Some(Command::NameMonster),
         ("f", ["yn \\e"]) if world.uquiver().is_none() => {
             let filled = world.options.autoquiver && world.autoquiver_pick().is_some();
             (!filled).then_some(Command::FireNothing)

@@ -1,0 +1,20 @@
+; me-ball: what is remembered under the ball and chain
+@end
+@state
+@cap 800
+@want (chain|ball|dart)
+@magic
+@turns
+@retry 20
+setup
+set punished 1
+probe
+log on
+key .
+yn-default n
+keys lll
+key :
+keys hhh
+keys lllll
+key s
+probe

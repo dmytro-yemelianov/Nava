@@ -235,3 +235,22 @@ fn a_hero_who_falls_into_the_trap_she_disarms_has_moved() {
     }
     assert!(fell > 0 && stayed > 0, "{fell} {stayed}");
 }
+
+// C: pickup.c use_container: a trapped box springs on the hand that opens it
+#[test]
+fn looting_a_trapped_box_springs_its_trap() {
+    let mut sprung = 0;
+    for seed in 0..10 {
+        let mut w = seeded(seed);
+        let chest = drop_at(&mut w, HERE, K::LARGE_BOX);
+        w.arena.items[chest].trapped = true;
+        let mut lines = act(&mut w, ActionAst::Loot);
+        if w.pending_question().is_some() {
+            lines.extend(act(&mut w, ActionAst::Answer(Reply::Yes)));
+        }
+        if w.arena.items.get(chest).is_none_or(|b| !b.trapped) {
+            sprung += 1;
+        }
+    }
+    assert_eq!(sprung, 10);
+}

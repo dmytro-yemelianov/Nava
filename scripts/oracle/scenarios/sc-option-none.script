@@ -1,0 +1,19 @@
+; sc-option-none: scores: none shown
+@end
+@turns
+@cap 800
+@want Farvel
+@nowizard
+@magic
+@record others.record
+@options scores:none
+setup
+probe
+log on
+key .
+yn-default y
+key .
+key z
+yn $
+yn .
+repeat 40 key \s

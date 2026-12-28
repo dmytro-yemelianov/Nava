@@ -79,6 +79,7 @@ fn beside(s: &mut AgentSession) -> Coord {
     }
     w.level.traps.remove(&at);
     w.level.engravings.remove(&at);
+    w.level.last_seen.remove(&at); // she knows of no engraving there
     at
 }
 

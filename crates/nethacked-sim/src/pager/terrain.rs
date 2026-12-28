@@ -2,8 +2,8 @@
 //! trap, the terrain (C pager.c `lookat`, `trap_description`). `look_here` and the agent's look ask here.
 
 use nethacked_data::symbols::cmap::{
-    S_altar, S_cloud, S_ice, S_lava, S_lavawall, S_ndoor, S_poisoncloud, S_pool, S_trapped_chest,
-    S_trapped_door, S_water,
+    S_altar, S_cloud, S_ice, S_lava, S_lavawall, S_ndoor, S_poisoncloud, S_pool, S_stone,
+    S_trapped_chest, S_trapped_door, S_water,
 };
 use nethacked_data::symbols::MAP_SYMS;
 use nethacked_dungeon::Posed;
@@ -52,7 +52,7 @@ impl SimulationWorld {
             };
             return t_explain(en, self.locale);
         }
-        let sym = self.terrain_sym(c);
+        let sym = self.darkened(c, self.terrain_sym(c));
         if sym == S_ndoor && self.is_drawbridge_wall(c).is_some() {
             return Messages::portcullis(self.locale).into();
         }
@@ -74,6 +74,7 @@ impl SimulationWorld {
             Tile::Door { state, .. } if sym == S_ndoor && *state == DoorState::Broken => {
                 "broken door"
             }
+            _ if sym == S_stone && self.level.seenv(c) == 0 => "unexplored",
             _ if sym == S_cloud => self.cloud_words(),
             _ if [S_pool, S_water, S_lava, S_lavawall, S_ice].contains(&sym) => {
                 match self.true_waterbody(c).en() {

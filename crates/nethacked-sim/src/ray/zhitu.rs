@@ -11,7 +11,7 @@ use nethacked_types::{Coord, DamageType, ItemClass};
 use super::zt_breath;
 use crate::attributes::Attr;
 use crate::elements::ErodeType;
-use crate::end::{EndHow, Killer};
+use crate::end::{EndHow, GraveArise, Killer};
 use crate::events::GameEvent;
 use crate::monmove::lined::{
     M_SEEN_ACID, M_SEEN_COLD, M_SEEN_DISINT, M_SEEN_ELEC, M_SEEN_FIRE, M_SEEN_MAGR, M_SEEN_SLEEP,
@@ -22,7 +22,6 @@ use crate::world::{say, SimulationWorld};
 impl SimulationWorld {
     /// C `zhitu(type, nd, fltxt, sx, sy)` (zap.c:4401): the ray of `kind`
     /// and `nd` dice strikes the hero; `fltxt` names it for her death.
-    // shieldeff only animates the display
     // C: zap.c zhitu
     pub fn zhitu(
         &mut self,
@@ -40,6 +39,7 @@ impl SimulationWorld {
             ZT_COLD => self.zhitu_cold(nd, events),
             ZT_SLEEP => {
                 if self.sleep_resistance() {
+                    self.shieldeff_hero(events);
                     self.zhitu_says(ZhituLine::NotSleepy, events);
                     self.monstseesu(M_SEEN_SLEEP);
                 } else {
@@ -79,6 +79,7 @@ impl SimulationWorld {
     /// `zhitu`'s magic missile (zap.c:4410).
     fn zhitu_missiles(&mut self, nd: u32, events: &mut Vec<GameEvent>) -> i32 {
         if self.antimagic() {
+            self.shieldeff_hero(events);
             self.zhitu_says(ZhituLine::MissilesBounce, events);
             self.monstseesu(M_SEEN_MAGR);
             return 0;
@@ -94,6 +95,7 @@ impl SimulationWorld {
         let orig_dam = self.d(nd, 6) as i32;
         let mut dam = 0;
         if self.fire_resistance() {
+            self.shieldeff_hero(events);
             self.zhitu_says(ZhituLine::NotHot, events);
             self.monstseesu(M_SEEN_FIRE);
             self.ugolemeffects(AD_FIRE, orig_dam, events);
@@ -120,6 +122,7 @@ impl SimulationWorld {
         let orig_dam = self.d(nd, 6) as i32;
         let mut dam = 0;
         if self.cold_resistance() {
+            self.shieldeff_hero(events);
             self.zhitu_says(ZhituLine::NotCold, events);
             self.monstseesu(M_SEEN_COLD);
             self.ugolemeffects(AD_COLD, orig_dam, events);
@@ -135,7 +138,7 @@ impl SimulationWorld {
 
     /// `zhitu`'s death ray and disintegration (zap.c:4463-4508): whether
     /// it killed the hero (`done(DIED)`, from which life saving returns).
-    // not modelled: u.ugrave_arise, no corpse in the bones (M8)
+    // C: part of zap.c zhitu
     fn zhitu_death(&mut self, abstyp: i32, fltxt: &str, events: &mut Vec<GameEvent>) -> bool {
         use nethacked_core::ac::ArmorSlot;
         if abstyp == zt_breath(ZT_DEATH) {
@@ -171,14 +174,21 @@ impl SimulationWorld {
             .youmonst_data()
             .is_some_and(|d| mondata::nonliving(d) || mondata::is_demon(d))
         {
+            self.shieldeff_hero(events);
             self.zhitu_says(ZhituLine::SeemUnaffected, events);
             return false;
         } else if self.antimagic() {
+            self.shieldeff_hero(events);
             self.monstseesu(M_SEEN_MAGR);
             self.zhitu_says(ZhituLine::NotAffected, events);
             return false;
         }
         self.monstunseesu(M_SEEN_MAGR);
+        // killed by disintegration breath, she leaves no corpse
+        self.ending.ugrave_arise = match abstyp == zt_breath(ZT_DEATH) {
+            true => GraveArise::NO_CORPSE,
+            false => GraveArise::NON_PM,
+        };
         let out = self.end_game(EndHow::Died, Killer::an(fltxt));
         events.extend(out);
         true
@@ -189,6 +199,7 @@ impl SimulationWorld {
         let orig_dam = self.d(nd, 6) as i32;
         let mut dam = 0;
         if self.shock_resistance() {
+            self.shieldeff_hero(events);
             self.zhitu_says(ZhituLine::NotAffected, events);
             self.monstseesu(M_SEEN_ELEC);
             self.ugolemeffects(AD_ELEC, orig_dam, events);

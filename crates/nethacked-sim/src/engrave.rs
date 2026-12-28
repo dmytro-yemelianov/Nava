@@ -21,6 +21,7 @@ pub(crate) use crate::mklev::DUST;
 use crate::moveloop::EngraveInfo;
 use crate::naming::mungspaces;
 use crate::occupation::Occupation;
+use crate::question::MagicAsk;
 use crate::trap::parts::Part;
 use crate::untrap::GetobjOk;
 use crate::world::{say, SimulationWorld};
@@ -82,6 +83,8 @@ pub struct Doengrave {
     ptext: bool,
     zapwand: bool,
     frosted: bool,
+    /// C `eow`: what is there goes once she writes.
+    eow: bool,
     post_engr_text: Option<WandWrites>,
 }
 
@@ -105,6 +108,19 @@ impl SimulationWorld {
             Some(C::Tool) if recommended => GetobjOk::Suggest,
             _ => GetobjOk::Downplay,
         }
+    }
+
+    /// Why she cannot write here, which C says before it asks what with.
+    // C: engrave.c doengrave, u_can_engrave
+    pub fn engrave_refusal(&self) -> Option<String> {
+        let mut events = Vec::new();
+        if self.u_can_engrave(&mut events) {
+            return None;
+        }
+        events.into_iter().find_map(|e| match e {
+            GameEvent::LogMessage { text } => Some(text),
+            _ => None,
+        })
     }
 
     /// C `u_can_engrave()`: whether she can write at all where she is.
@@ -173,25 +189,27 @@ impl SimulationWorld {
             ptext: true,
             zapwand: false,
             frosted: self.level.get_tile(at).is_ice(),
+            eow: false,
             post_engr_text: None,
         }
     }
 
-    /// `#engrave` of `text` with `otmp`, or with her fingers (`None`): whether
-    /// it takes the move. The writing itself is an occupation, whose first
-    /// move is spent by it. The text comes with the command, where C asks
-    /// for it once it has told her what she writes with.
+    /// `#engrave` with `otmp`, or with her fingers (`None`): whether it takes
+    /// the move. The writing itself is an occupation, whose first move is
+    /// spent by it. A `text` given with the command answers the question for
+    /// it, which is asked once she was told what she writes with.
     // C: engrave.c doengrave
     pub(crate) fn doengrave(
         &mut self,
         otmp: Option<ItemId>,
-        text: &str,
+        text: Option<&str>,
         events: &mut Vec<GameEvent>,
     ) -> bool {
         if !self.u_can_engrave(events) {
             return false;
         }
         self.moveloop.multi = 0; // moves consumed
+        self.moveloop.nomovemsg = None; // occupation end message
         let mut de = self.doengrave_ctx_init(otmp);
         if !self.engrave_here(&de, events) {
             return false;
@@ -211,7 +229,7 @@ impl SimulationWorld {
     pub(crate) fn engrave_on(
         &mut self,
         mut de: Doengrave,
-        text: &str,
+        text: Option<&str>,
         events: &mut Vec<GameEvent>,
     ) -> bool {
         if matches!(self.level.get_tile(de.at), Tile::Grave { .. }) {
@@ -365,41 +383,17 @@ impl SimulationWorld {
         ((script(kind), adding, frosted), eloc)
     }
 
-    /// C's "What do you want to write in the dust here?" for `otmp`. A client
-    /// asks it before the command, so an unknown wand is worded as one that
-    /// writes in the dust: what it does shows only as it is used.
-    // C: part of `doengrave` (engrave.c)
-    pub fn engrave_prompt(&self, otmp: Option<ItemId>) -> String {
-        let at = self.hero_coord();
-        let known = otmp.is_none_or(|o| {
-            let known = self.otyp(o).is_some_and(|k| self.oc_name_known(k));
-            self.oclass(o) != Some(ItemClass::Wand) || known
-        });
-        let mut kind = match otmp {
-            Some(otmp) if known => self.engraves_as(otmp).unwrap_or(DUST),
-            _ => DUST,
-        };
-        if kind == ENGRAVE && matches!(self.level.get_tile(at), Tile::Grave { .. }) {
-            kind = HEADSTONE;
-        }
-        let old = self.engr_at(at);
-        let adding = old.is_some_and(|e| engr_type(e.medium) == kind);
-        let (verb, eloc) = self.doengrave_ctx_verb(at, kind, adding);
-        Messages::what_to_engrave(verb, eloc, self.locale)
-    }
-
-    /// She says what she writes with, and begins the occupation of writing
-    /// `text`, mixed up if the surface or her mind is unsound.
+    /// She is told what she writes with, and asked what to write: whether the
+    /// command took the move.
     // C: engrave.c doengrave
-    fn engrave_text(
+    fn engrave_what(
         &mut self,
         de: Doengrave,
-        eow: bool,
-        text: &str,
+        text: Option<&str>,
         events: &mut Vec<GameEvent>,
     ) -> bool {
         let loc = self.locale;
-        let (verb, eloc) = self.doengrave_ctx_verb(de.at, de.kind, de.oep.is_some() && !eow);
+        let (verb, eloc) = self.doengrave_ctx_verb(de.at, de.kind, de.oep.is_some() && !de.eow);
         let with = match de.otmp {
             Some(otmp) => {
                 let name = self.doname_observe(otmp);
@@ -411,6 +405,27 @@ impl SimulationWorld {
             None => de.writer.clone(),
         };
         say(events, &Messages::you_engrave(verb, eloc, &with, loc));
+        if let Some(text) = text {
+            return self.engrave_text(de, text, events);
+        }
+        let ask = MagicAsk::EngraveWhat {
+            writing: Box::new(de),
+        };
+        let prompt = Messages::what_to_engrave(verb, eloc, loc);
+        self.ask_magic(ask, prompt, Vec::new());
+        false
+    }
+
+    /// She begins the occupation of writing `text`, mixed up if the surface or
+    /// her mind is unsound; with no text a zapped wand is wasted.
+    // C: engrave.c doengrave
+    pub(super) fn engrave_text(
+        &mut self,
+        de: Doengrave,
+        text: &str,
+        events: &mut Vec<GameEvent>,
+    ) -> bool {
+        let loc = self.locale;
         let ebuf = mungspaces(text);
         if ebuf.is_empty() || ebuf.contains('\u{1b}') {
             match de.otmp.filter(|_| de.zapwand) {
@@ -429,7 +444,7 @@ impl SimulationWorld {
             self.became_literate(&format!("engraving \"{ebuf}\""));
         }
         let text = self.mix_up_engraving(&ebuf, de.kind);
-        if eow {
+        if de.eow {
             self.del_engr(de.at, events); // Previous engraving is overwritten
         }
         self.moveloop.engraving = EngraveInfo {

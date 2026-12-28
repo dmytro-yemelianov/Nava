@@ -1,0 +1,19 @@
+; en-esc-first: Escape at the first question
+@end
+@turns
+@cap 800
+@want You die
+@nowizard
+@magic
+setup
+set died newt 3
+set genocided gnome
+probe
+log on
+key .
+yn-default n
+key z
+yn $
+yn .
+yn \e
+repeat 40 key \s

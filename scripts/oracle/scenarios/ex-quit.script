@@ -1,0 +1,21 @@
+; ex-quit: quitting in explore mode: no score
+@end
+@turns
+@cap 800
+@want Since you were in discover mode
+@nowizard
+@magic
+setup
+probe
+log on
+key .
+yn-default n
+key #
+ext exploremode
+yn y
+key .
+key #
+ext quit
+yn y
+yn y
+repeat 40 key \s

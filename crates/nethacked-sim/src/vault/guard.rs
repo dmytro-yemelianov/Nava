@@ -37,7 +37,7 @@ impl SimulationWorld {
             }
             return self.gd_move_cleanup(grd, semi_dead, false, events);
         }
-        // not modelled: debugpline1 (the interface, M8)
+        // decided: C has debugpline1: a tool of C's developers
         let u_in_vault = self.vault_occupied(cstr(&self.hero_rooms.urooms)) != 0;
         let grd_in_vault = !self
             .in_rooms(self.arena.actors[grd].coord, VAULT)
@@ -80,7 +80,7 @@ impl SimulationWorld {
     fn gd_witnessed(&mut self, grd: ActorId, events: &mut Vec<GameEvent>) -> i32 {
         let witness = self.egd(grd).map_or(0, |e| e.witness);
         if !self.deaf() {
-            // not modelled: SetVoice (M8)
+            // decided: C calls SetVoice: the engine has no sound library
             let eat = witness & super::query::GD_EATGOLD != 0;
             say(events, &Messages::how_dare_you(eat, self.locale));
         }
@@ -235,8 +235,8 @@ impl SimulationWorld {
             w.arena.actors.get(g).is_some_and(|r| r.mon.isgd) && !w.deadmonster(g)
         };
         let Some(grd) = grd.filter(|&g| alive(self, g)) else {
-            // not modelled: impossible("escaping vault without guard?")
-            // (the interface, M8)
+            // decided: C reports impossible("escaping vault without guard?"): a check of C's own
+            // code, for its developers
             return;
         };
         // if carrying gold and arriving anywhere other than next to the

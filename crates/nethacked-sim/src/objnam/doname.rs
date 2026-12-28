@@ -75,7 +75,7 @@ impl SimulationWorld {
     /// as the hero knows it; none when `doname` prints none.
     // C: objnam.c doname_base
     // not modelled: a lit candle's turns left, by `peek_timer`, and who is
-    // on a leash, by `find_mid` (M8)
+    // on a leash, by `find_mid` (F237)
     pub fn doname_number(&self, id: ItemId) -> Option<i32> {
         objnam::doname_number(&self.obj_view(id))
     }

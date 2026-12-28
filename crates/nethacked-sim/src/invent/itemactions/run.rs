@@ -12,12 +12,13 @@ use nethacked_i18n::{ApplyTo, ItemDeed, Messages, Stack};
 use nethacked_types::ItemClass;
 
 mod aim;
+mod slot;
 mod stack;
 
 use super::PURSE;
 use crate::cmdq::{Cq, Queued};
 use crate::events::GameEvent;
-use crate::invent::{AdjustSlot, SplitAmount};
+use crate::invent::SplitAmount;
 use crate::question::repeat::{typed_line, with_line};
 use crate::question::{AskForm, Chosen, Getobj, Said, Then};
 use crate::untrap::GetobjOk;
@@ -25,9 +26,6 @@ use crate::world::{say, SimulationWorld};
 
 /// The slot of `#adjust` that is not chosen yet.
 const UNASKED: char = '\0';
-/// What C's `doorganize_core` calls a cancel.
-const ESC: char = '\u{1b}';
-
 /// `m` before the command.
 fn requested(action: ActionAst) -> ActionAst {
     ActionAst::Request(Box::new(action))
@@ -68,9 +66,7 @@ impl SimulationWorld {
             ActionAst::Wield(_) | ActionAst::WieldCount { .. } => {
                 self.stack_answered(obj, action, said, events);
             }
-            ActionAst::Adjust { from, to, count } => {
-                self.adjust_answered(obj, (from, to, count), said, events);
-            }
+            ActionAst::Adjust { .. } => self.amount_answered(obj, said, events),
             ActionAst::Dip { potion, .. } => self.dip_answered(obj, potion, said, events),
             action => self.text_answered(obj, action, said),
         }
@@ -147,10 +143,10 @@ impl SimulationWorld {
             ItemDeed::Drop { .. } => ActionAst::Drop(idx),
             ItemDeed::OpenTin { .. } | ItemDeed::Eat { .. } => requested(ActionAst::Eat(idx)),
             ItemDeed::WipeFloor | ItemDeed::Graffiti | ItemDeed::Engrave { .. } => {
-                return self.engrave_deed(obj, idx, events);
+                return self.queue_action(ActionAst::EngraveAsk(Some(idx)));
             }
             ItemDeed::Fire { .. } => return self.fire_deed(events),
-            ItemDeed::Adjust => return self.ask_slot(obj, None),
+            ItemDeed::Adjust => return self.ask_slot(obj, None, 1),
             ItemDeed::Split => return self.split_deed(obj, None, events),
             ItemDeed::OfferCorpse | ItemDeed::OfferAmulet => ActionAst::Sacrifice(idx),
             // C's letter behind dopay is no answer of it, and rhack drops it
@@ -246,17 +242,6 @@ impl SimulationWorld {
         }
     }
 
-    // C: engrave.c doengrave
-    fn engrave_deed(&mut self, obj: ItemId, item_index: usize, events: &mut Vec<GameEvent>) {
-        if self.check_capacity(events) {
-            return;
-        }
-        let prompt = self.engrave_prompt(Some(obj));
-        let text = String::new();
-        let action = ActionAst::EngraveWith { item_index, text };
-        self.ask_for(obj, action, prompt, AskForm::Line);
-    }
-
     /// C queues `W` for what `P` puts on: its tests come before a finger is asked for.
     // C: iactions.c itemactions_pushkeys (IA_WEAR_OBJ); do_wear.c dowear, accessory_or_armor_on
     fn puton_item(&mut self, obj: ItemId, item: usize) {
@@ -291,27 +276,13 @@ impl SimulationWorld {
         self.ask_stack(obj, Stack::Readied, part, whole);
     }
 
-    /// The slot for `obj`, or for `count` of it.
-    // C: part of `doorganize_core` (invent.c)
-    fn ask_slot(&mut self, obj: ItemId, count: Option<u32>) {
-        let letters = self.adjust_letters(obj, count.is_some());
-        let prompt = Messages::adjust_prompt(count, &letters, self.locale);
-        let from = self.inv_letter(obj);
-        let action = ActionAst::Adjust {
-            from,
-            to: UNASKED,
-            count,
-        };
-        self.ask_for(obj, action, prompt, AskForm::Line);
-    }
-
     /// How many of the stack go, once `amount` is typed.
     // C: invent.c adjust_split
     fn split_deed(&mut self, obj: ItemId, amount: Option<u32>, events: &mut Vec<GameEvent>) {
         match self.adjust_split(obj, amount) {
             SplitAmount::Nothing => {}
             SplitAmount::Refused(line) => say(events, &line),
-            SplitAmount::Count(n) => self.ask_slot(obj, Some(n)),
+            SplitAmount::Count(n) => self.ask_slot(obj, Some(n), 1),
             SplitAmount::Ask(prompt) => {
                 let action = ActionAst::Adjust {
                     from: self.inv_letter(obj),
@@ -323,40 +294,19 @@ impl SimulationWorld {
         }
     }
 
-    // C: invent.c adjust_split, doorganize_core
-    fn adjust_answered(
-        &mut self,
-        obj: ItemId,
-        (from, _, count): (char, char, Option<u32>),
-        said: Said,
-        events: &mut Vec<GameEvent>,
-    ) {
+    /// The amount to split off is typed.
+    // C: invent.c adjust_split
+    fn amount_answered(&mut self, obj: ItemId, said: Said, events: &mut Vec<GameEvent>) {
         let line = match said {
             Said::Line(line) => line,
             _ => String::new(),
         };
-        if count == Some(0) {
-            let digits: String = line
-                .trim()
-                .chars()
-                .take_while(char::is_ascii_digit)
-                .collect();
-            if digits.is_empty() {
-                return say(events, Messages::never_mind(self.locale));
-            }
-            let amount = digits.parse().unwrap_or(u32::MAX);
-            return self.split_deed(obj, Some(amount), events);
+        let digits = line.trim().chars().take_while(char::is_ascii_digit);
+        let digits: String = digits.collect();
+        if digits.is_empty() {
+            return say(events, Messages::never_mind(self.locale));
         }
-        let to = line.chars().next().unwrap_or(ESC);
-        // not modelled: the list that `?` shows, and the end after five tries (M8)
-        if self.adjust_slot(obj, count.is_some(), to) == AdjustSlot::Again {
-            say(events, Messages::select_an_inventory_slot(self.locale));
-            return self.ask_slot(obj, count);
-        }
-        match count {
-            Some(n) => self.adjust_part(obj, n, to, events),
-            None => self.queue_action(ActionAst::Adjust { from, to, count }),
-        }
+        self.split_deed(obj, Some(digits.parse().unwrap_or(u32::MAX)), events);
     }
 
     /// What goes into the potion `obj`?

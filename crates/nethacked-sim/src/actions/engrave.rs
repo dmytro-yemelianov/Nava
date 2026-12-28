@@ -43,7 +43,9 @@ impl SimulationWorld {
             cnt = u32::from(self.rn2(1 + 50 / (cnt + 1)) == 0);
         }
         let worn = self.wipeout_text(&text, cnt, 0);
+        let whole = worn.len();
         let worn = worn.trim_start_matches(' ');
+        let off = whole - worn.len(); // blanks
         if worn == text {
             return Vec::new();
         }
@@ -52,6 +54,7 @@ impl SimulationWorld {
         match self.level.engravings.get_mut(&at) {
             Some(ep) if remaining.is_some() => {
                 ep.text = worn.into();
+                ep.off += off;
                 events.push(GameEvent::EngravingDegraded {
                     coord: at,
                     remaining,

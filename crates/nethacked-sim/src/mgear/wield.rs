@@ -98,7 +98,7 @@ impl SimulationWorld {
             if self.cansee(at) {
                 let view = self.monster_view(mon);
                 let name = self.distant_name(mw_tmp, objnam::doname);
-                say(events, &Messages::mon_drops(&view, &name, self.locale));
+                self.say_of(events, mon, &Messages::mon_drops(&view, &name, self.locale));
             }
             self.arena.set_location(mw_tmp, ItemLocation::Limbo);
             if polyspot {
@@ -229,7 +229,15 @@ impl SimulationWorld {
             let held = self.mon_yname2(mon, mw);
             Messages::mon_tries_to_wield(&view, &name, &held, welded, locale)
         };
-        lines.iter().for_each(|line| say(events, line));
+        // C: the pick-axe's two lines are plain; of the other two the first is pline_mon
+        let named = self.otyp(obj) != Some(K::PICK_AXE);
+        lines
+            .iter()
+            .enumerate()
+            .for_each(|(i, line)| match named && i == 0 {
+                true => self.say_of(events, mon, line),
+                false => say(events, line),
+            });
     }
 
     /// The lines of a monster that the hero sees take `obj` in hand. Its
@@ -245,10 +253,18 @@ impl SimulationWorld {
         let locale = self.locale;
         let view = self.monster_view(mon);
         let name = self.doname_observe(obj);
-        say(events, &Messages::mon_wields(&view, &name, exclaim, locale));
+        self.say_of(
+            events,
+            mon,
+            &Messages::mon_wields(&view, &name, exclaim, locale),
+        );
         if self.autoreturn_weapon(obj).is_some_and(|arw| arw.tethered) {
             let name = self.xname_observe(obj);
-            say(events, &Messages::mon_secures_tether(&view, &name, locale));
+            self.say_of(
+                events,
+                mon,
+                &Messages::mon_secures_tether(&view, &name, locale),
+            );
         }
         if self.will_weld(obj) {
             let name = self.tobjnam_observe(obj, None);

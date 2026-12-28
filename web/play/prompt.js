@@ -4,10 +4,11 @@ import { wasm, LANG } from './env.js';
 import { state } from './state.js';
 import { keepOptions } from './options.js';
 import { COLS, ROWS, STR } from './strings.js';
-import { cursorOpened, cursorKey } from './cursor.js';
+import { cursorOpened, cursorKey, cursorMenu } from './cursor.js';
 import { dirOf } from './dirs.js';
 import { moved, pickRows, windowed } from './pick-list.js';
 import { writeSave } from './saves.js';
+import { freshenBones, keepBones } from './bones.js';
 import { hostNow } from './clock.js';
 import { addRecord, setEndContext } from './records.js';
 import { openPages, pagesOf, queueWindows, nextPage } from './windows.js';
@@ -55,6 +56,7 @@ const kindName = (kind) => (typeof kind === 'string' ? kind : Object.keys(kind)[
 // Run a command with the answers so far, then show the reply.
 export function run(command, answers = []) {
   state.session.setTime(hostNow()); // C reads the clock as it plays
+  freshenBones(state.session); // and opens a bones file when the level is made
   const out = state.session.command_json(JSON.stringify(command), JSON.stringify(answers), COLS);
   replied(out, command, answers);
 }
@@ -62,6 +64,7 @@ export function run(command, answers = []) {
 // Space: the engine says whether it waits or is no command (C rest_on_space).
 export function spaceKey(wait) {
   state.session.setTime(hostNow());
+  freshenBones(state.session);
   replied(state.session.spaceKey(COLS), wait, []);
 }
 
@@ -76,6 +79,7 @@ function replied(json, command, answers) {
   state.pending = null;
   state.cursor = null;
   keepOptions();
+  keepBones(state.session);
   if (reply.Ask) return ask(command, answers, reply.Ask);
   if (reply.Saved) return saved(reply.Saved.bytes);
   if (reply.Ended) return ended(reply.Ended);
@@ -148,7 +152,8 @@ export function beginEnd() {
 
 // C `topten`: the record is updated and the dumplog offered; a key starts over.
 function ended(summary) {
-  addRecord(summary.record_line);
+  const failed = addRecord(summary.record_line); // C: topten.c "Cannot write record file"
+  if (failed) state.messages = [...state.messages, `${STR.recordFail(failed)} ${state.session.moreLabel()}`];
   state.over = { dumplog: summary.dumplog, name: heroName() };
   state.overlay = null;
   state.message = STR.ended;
@@ -243,10 +248,10 @@ export function promptKey(key) {
   const { kind, prompt } = state.pending;
   if (kind === 'Page') return pageKey(answer, key);
   if (kind === 'Menu') return menuKey(key); // Esc is the window's: it stops a count first
+  if (kind === 'Position') return cursorKey(key, { answer, openMenu }); // Esc after a prefix is not the end
   if (key === 'Escape') return kind === 'Text' && state.pending.text ? clearLine() : answer('Cancel');
   if (kind === 'Item') return itemKey(key, prompt.kind.Item);
   if (kind === 'Direction') return dirKey(key);
-  if (kind === 'Position') return positionKey(key);
   if (kind === 'YesNo') return yesNoKey(key, prompt.kind.YesNo.choices);
   return textKey(key, (text) => answer({ Text: text }), false);
 }
@@ -257,16 +262,6 @@ function yesNoKey(key, choices) {
   if (!choices) return answer({ YesNo: key }); // any key answers, its case kept
   const c = /[A-Z]/.test(choices) ? key : key.toLowerCase();
   return choices.includes(c) ? answer({ YesNo: c }) : undefined;
-}
-
-function positionKey(key) {
-  const before = `${state.cursor.x},${state.cursor.y}`;
-  const at = cursorKey(key);
-  if (at) return answer({ Position: at });
-  // C getpos: `autodescribe` puts the square's line where the question stood
-  const { x, y } = state.cursor;
-  if (`${x},${y}` !== before) state.message = state.session.farlook(x, y);
-  return undefined;
 }
 
 // A menu window (C wintty.c process_menu_window). The keys, the pages, the
@@ -294,7 +289,7 @@ function menuLine() {
 // The engine's step: go on, ask for a search text, or answer.
 function menuStep(step) {
   const p = state.pending;
-  if (step.step === 'done') return answer(step.answer);
+  if (step.step === 'done') return p.over ? cursorMenu(step.answer, { answer, openMenu }) : answer(step.answer);
   if (step.step === 'search') p.search = '';
   p.view = JSON.parse(p.menu.view());
   state.message = menuLine();
@@ -342,7 +337,8 @@ export function menuWindow() {
       lines.push(it.text);
       kinds.push(it.heading ? 'heading' : 'plain');
     } else {
-      const mark = r.ticked === null ? '-' : r.ticked === 0 ? '*' : '#';
+      const unticked = it.preselected ? '+' : '-';
+      const mark = r.ticked === null ? unticked : r.ticked === 0 ? '*' : '#';
       lines.push(`${r.letter} ${mark} ${it.text}`);
       kinds.push('row');
     }
@@ -439,7 +435,7 @@ export function runNamed(name) {
 // there through the travel command. False when the tap is not taken.
 // not modelled: C's mouse click, cmd.c domouseaction: only a far click travels
 // (dotravel_target, no question); the hero's and adjacent squares pick their
-// own command, up, down, pickup, rest, kick, open, search or a step (M8)
+// own command, up, down, pickup, rest, kick, open, search or a step (F238)
 export function tapMap(x, y) {
   if (!state.session || state.overlay) return false;
   const at = { Position: { x, y } };

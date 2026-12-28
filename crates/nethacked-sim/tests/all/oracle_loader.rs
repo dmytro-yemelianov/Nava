@@ -354,11 +354,14 @@ fn replay_turns_runs_on_every_monster_trace_without_a_panic() {
 
 #[test]
 fn replay_turns_gives_the_first_difference_with_its_turn() {
-    // she dies of the third drink, and the engine leaves no bones (M8)
-    let trace = oracle::load("sink-drink-2");
+    // she dies of the third drink; of that trace the last draw is lost
+    let mut trace = oracle::load("sink-drink-2");
+    let is_draw = |e: &TraceEvent| matches!(e, TraceEvent::Rng(_));
+    let last = trace.events.iter().rposition(is_draw).expect("a draw");
+    trace.events.remove(last);
     let r = replay_turns(&trace);
     println!("{}", r.summary());
-    let d = r.difference.as_ref().expect("no bones in this tree");
+    let d = r.difference.as_ref().expect("a draw too many");
     let start = world_from_trace(&trace).scheduler.turn as i64;
     assert_eq!((d.command, d.turn), (2, start + 2), "{d:?}");
 }
@@ -380,7 +383,7 @@ fn load_table_reads_sight_and_names() {
 #[test]
 fn the_skipped_fields_are_named() {
     let (_, skipped) = oracle::world_with_skipped(&oracle::load("walk-room"));
-    assert!(skipped.contains("hero.uluck"));
+    assert!(skipped.contains("hero.uz0"));
 }
 
 // The hero's properties (C `u.uprops[]`).
@@ -943,8 +946,7 @@ fn every_field_of_a_hero_and_a_vitals_line_is_compared_or_skipped() {
             }
             let planted = format!("{tag} {}", with_key(head, key, &new));
             let kinds = plant_over(&base, &planted);
-            let known_skipped = skipped.contains(&key.as_str())
-                || ["qexpelled", "udemigod"].contains(&key.as_str());
+            let known_skipped = skipped.contains(&key.as_str()) || key == "qexpelled";
             if known_skipped {
                 assert!(!kinds.contains(&kind), "{tag} {key} is skipped");
             } else {

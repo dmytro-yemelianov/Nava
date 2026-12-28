@@ -10,7 +10,7 @@ use crossterm::{
         StyledContent,
     },
 };
-use nethacked_agent::{AgentSession, Cell, CellKind, Screen};
+use nethacked_agent::{goodpos_cell, AgentSession, Cell, CellKind, MarkStyle, Screen};
 use nethacked_i18n::t;
 use nethacked_sim::{Coord, SimulationWorld};
 use std::io::{self, Stdout, Write};
@@ -100,7 +100,22 @@ pub(crate) fn render(
     seed: u64,
     cursor: Option<Coord>,
 ) -> io::Result<()> {
-    render_at(stdout, session, top, seed, cursor, terminal_size())
+    render_marked(stdout, session, top, seed, cursor, NO_MARKS)
+}
+
+/// The marks of a map with no cursor's question.
+pub(crate) const NO_MARKS: (MarkStyle, &[Coord]) = (MarkStyle::Hidden, &[]);
+
+/// [`render`] with the squares a cursor's question marks.
+pub(crate) fn render_marked(
+    stdout: &mut Stdout,
+    session: &AgentSession,
+    top: &str,
+    seed: u64,
+    cursor: Option<Coord>,
+    marks: (MarkStyle, &[Coord]),
+) -> io::Result<()> {
+    render_at(stdout, session, top, seed, (cursor, marks), terminal_size())
 }
 
 /// `render` for a terminal of `cols` x `rows`.
@@ -109,18 +124,15 @@ fn render_at(
     session: &AgentSession,
     top: &str,
     seed: u64,
-    cursor: Option<Coord>,
+    (cursor, marks): (Option<Coord>, (MarkStyle, &[Coord])),
     (cols, rows): (u16, u16),
 ) -> io::Result<()> {
     let (ox, oy) = screen_offsets_for(cols, rows);
     let (width, height) = (cols.min(VIEW_COLS), rows.min(VIEW_ROWS));
     let world = session.world();
     draw_top(stdout, (ox, oy), width, world, top, seed)?;
-    let mut screen = session.screen();
-    if !session.draws("hilite_pet") {
-        screen.rows.iter_mut().flatten().for_each(|c| c.pet = false);
-    }
-    draw_map(stdout, &screen, (ox, oy), (width, height), cursor)?;
+    let screen = session.drawn_screen();
+    draw_map(stdout, &screen, (ox, oy), (width, height), (cursor, marks))?;
     draw_effects(stdout, &session.effects(), (ox, oy), (width, height))?;
     let lines = session.status_lines(
         width as usize,
@@ -178,23 +190,40 @@ fn draw_map(
     screen: &Screen,
     (ox, oy): (u16, u16),
     (width, height): (u16, u16),
-    cursor: Option<Coord>,
+    (cursor, marks): (Option<Coord>, (MarkStyle, &[Coord])),
 ) -> io::Result<()> {
     let map_rows = (height as usize).saturating_sub(1).min(22);
     for (y, row) in screen.rows.iter().take(map_rows).enumerate() {
         queue!(stdout, MoveTo(ox, oy + 1 + y as u16))?;
         for (x, cell) in row.iter().take(width as usize).enumerate() {
-            let mut style = style_for(cell);
-            if cursor == Some(Coord::new_unchecked(x, y)) {
+            let at = Coord::new_unchecked(x, y);
+            let (mut style, ch) = marked_cell(cell, at, marks);
+            if cursor == Some(at) {
                 style.attributes.set(Attribute::Reverse);
             }
-            queue!(
-                stdout,
-                PrintStyledContent(StyledContent::new(style, cell.ch))
-            )?;
+            queue!(stdout, PrintStyledContent(StyledContent::new(style, ch)))?;
         }
     }
     Ok(())
+}
+
+/// The style and symbol of `cell` at `at`, under the cursor's marks.
+// C: getpos.c getpos_sethilite, wintty.c (map_frame_color)
+pub(crate) fn marked_cell(
+    cell: &Cell,
+    at: Coord,
+    (style, marked): (MarkStyle, &[Coord]),
+) -> (ContentStyle, char) {
+    if !marked.contains(&at) {
+        return (style_for(cell), cell.ch);
+    }
+    if style == MarkStyle::Symbol {
+        let mark = goodpos_cell();
+        return (style_for(&mark), mark.ch);
+    }
+    let mut back = style_for(cell);
+    back.background_color = Some(Color::Blue);
+    (back, cell.ch)
 }
 
 /// What the last step drew over the map for a moment (a ray's path), square
@@ -316,13 +345,13 @@ mod tests {
                 &session,
                 "hi",
                 1,
-                Some(Coord::new_unchecked(5, 5)),
+                (Some(Coord::new_unchecked(5, 5)), NO_MARKS),
                 size,
             )
             .unwrap();
         }
         let mut out = Vec::new();
-        draw_map(&mut out, &screen(), (0, 0), (40, 10), None).unwrap();
+        draw_map(&mut out, &screen(), (0, 0), (40, 10), (None, NO_MARKS)).unwrap();
         assert!(!out.is_empty());
     }
 

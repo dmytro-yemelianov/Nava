@@ -10,13 +10,14 @@ use nethacked_types::{Coord, Tile};
 use super::work::DOORWAY;
 use crate::actions::wand::Way;
 use crate::end::Killer;
-use crate::events::GameEvent;
+use crate::events::{BriefGlyph, GameEvent};
 use crate::monmove::isok;
 use crate::mtravel::is_pit;
 use crate::shk::{SHOP_DOOR_COST, SHOP_WALL_COST};
 use crate::trap::parts::Part;
 use crate::trap::pits::{dir_180, xytodir};
 use crate::world::{maybe_half_phys, say, SimulationWorld};
+use nethacked_data::symbols::cmap::S_digbeam;
 
 /// A beam of digging on its way across the level.
 struct DigBeam {
@@ -52,13 +53,16 @@ impl SimulationWorld {
             shopdoor: false,
             shopwall: false,
         };
-        // not modelled: tmp_at of S_digbeam, the beam drawn on the map (M8)
+        let (first, mut seen) = (events.len(), Vec::new());
         let mut at = isok(here.x as i32 + dx, here.y as i32 + dy);
         let mut flow = None;
         while let Some(sq) = at {
             beam.depth -= 1;
             if beam.depth < 0 {
                 break;
+            }
+            if self.cansee(sq) {
+                seen.push(sq);
             }
             if pitdig {
                 let diridx = xytodir(dx, dy);
@@ -72,6 +76,7 @@ impl SimulationWorld {
             }
             at = isok(sq.x as i32 + dx, sq.y as i32 + dy);
         }
+        dig_beam_drawn(seen, first, events);
         if let Some(pit) = flow.filter(|p| self.trap_at(*p).is_some_and(is_pit)) {
             let filltyp = self.fillholetyp(pit, true);
             self.pit_flow(pit, filltyp, events); // of a liquid only
@@ -252,5 +257,14 @@ impl SimulationWorld {
             self.add_damage(at, SHOP_WALL_COST);
             beam.shopwall = true;
         }
+    }
+}
+
+/// `zap_dig`'s beam over the squares she saw it cross, drawn before what it did there.
+// C: part of dig.c zap_dig
+fn dig_beam_drawn(squares: Vec<Coord>, first: usize, events: &mut Vec<GameEvent>) {
+    if !squares.is_empty() {
+        let glyph = BriefGlyph::Cmap(S_digbeam as u16);
+        events.insert(first, GameEvent::BriefDrawn { glyph, squares });
     }
 }

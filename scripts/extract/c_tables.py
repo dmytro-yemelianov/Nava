@@ -1109,7 +1109,8 @@ def c_string(toks, where):
 
 
 def ext_commands():
-    """C `extcmdlist[]` (src/cmd.c): every command's key, name and description."""
+    """C `extcmdlist[]` (src/cmd.c): every command's key, name, description and the flags
+    that `doextlist` reads."""
     path = C / "src" / "cmd.c"
     body, line = c_array(path, "extcmdlist[] =")
     lines = path.read_text().splitlines()
@@ -1128,7 +1129,9 @@ def ext_commands():
             die(f"{w}: key {key:#x} bound twice")
         keys.add(key)
         src = next(n for n in range(line, len(lines) + 1) if f'"{name}"' in lines[n - 1])
+        flags = [f for f in ("AUTOCOMPLETE", "CMD_M_PREFIX", "WIZMODECMD") if f in r[4]]
         out.append({"name": name, "key": key or None, "description": c_string(r[2], w),
+                    "flags": flags or None,
                     "src": f"src/cmd.c:{src}"})
     return out
 

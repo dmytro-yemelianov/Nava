@@ -13,6 +13,7 @@ use crate::question::BrowseView;
 use crate::SimulationWorld;
 
 mod browse;
+pub use browse::detected_tails;
 
 /// What a cell shows, top layer first.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
@@ -81,7 +82,7 @@ pub fn screen_with(world: &SimulationWorld, perception: Perception) -> Screen {
         Some(view) => browse::screen(world, &view, perception),
         None => swallowed(world).unwrap_or_else(|| perceived(world, perception)),
     };
-    if on_rogue_level(world) {
+    if on_rogue_level(world) || !world.options.shows.color {
         let cells = screen.rows.iter_mut().flatten();
         cells.for_each(|c| c.color = NO_COLOR);
     }
@@ -104,14 +105,25 @@ pub fn on_rogue_level(world: &SimulationWorld) -> bool {
 
 fn perceived(world: &SimulationWorld, perception: Perception) -> Screen {
     let view = View::new(world, perception);
-    let rows = (0..ROWNO)
-        .map(|y| {
-            (0..COLNO)
-                .map(|x| view.glyph_at(Coord::new_unchecked(x, y)))
-                .collect()
-        })
-        .collect();
-    Screen { rows }
+    browse::cells(|at| match shown_under_water(world, at) {
+        true => view.glyph_at(at),
+        false => browse::blank(),
+    })
+}
+
+/// The map shows `at` to a hero under water: the water, the lava and the ice next to her, and to
+/// a blind one only her own square. True on dry land.
+// C: display.c under_water, newsym
+pub fn shown_under_water(world: &SimulationWorld, at: Coord) -> bool {
+    if !world.submerged() {
+        return true;
+    }
+    let here = world.hero_coord();
+    if at == here {
+        return true;
+    }
+    let wet = world.is_pool_or_lava(at) || world.level.get_tile(at).is_ice();
+    at.is_adjacent(here) && wet && !world.blind()
 }
 
 /// `SimulationWorld::compute_perception`: cells in sight, monsters sensed.
@@ -217,6 +229,7 @@ impl<'a> View<'a> {
             .or_else(|| self.unseen_layer(c))
             .or_else(|| self.sight_layer(c))
             .or_else(|| self.memory_layer(c))
+            .map(|cell| self.world.with_engraving(c, cell))
             .unwrap_or(Cell {
                 ch: ' ',
                 kind: CellKind::Blank,
@@ -264,7 +277,10 @@ impl<'a> View<'a> {
     }
 
     fn memory_layer(&self, c: Coord) -> Option<Cell> {
-        self.memory.at(c).map(|g| cell(g, CellKind::Remembered))
+        let remembered = |g| self.world.remembered_floor(c, g);
+        self.memory
+            .at(c)
+            .map(|g| cell(remembered(g), CellKind::Remembered))
     }
 }
 

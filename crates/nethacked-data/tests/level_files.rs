@@ -10,8 +10,9 @@ fn every_level_file_keeps_its_licence_and_matches_the_c_tree() {
     let link = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../NetHack-5.0.0");
     let dat = env.unwrap_or(link).join("dat");
     for (name, text) in LEVEL_FILES {
+        // C's own tutorial files carry no notice
         assert!(
-            text.contains("NetHack may be freely redistributed"),
+            name.starts_with("tut-") || text.contains("NetHack may be freely redistributed"),
             "{name} lost its licence notice"
         );
         if dat.is_dir() {

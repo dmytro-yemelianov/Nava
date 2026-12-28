@@ -58,7 +58,7 @@ impl SimulationWorld {
     pub(crate) fn describe_square(&mut self, c: Coord) -> Described {
         let screen = screen_of(self);
         let cell = screen.rows.get(c.y).and_then(|r| r.get(c.x));
-        let Some(cell) = cell.map(|&cell| self.with_engraving(c, cell)) else {
+        let Some(cell) = cell.copied() else {
             return Described {
                 line: Messages::never_heard(self.locale).into(),
                 first: String::new(),
@@ -97,7 +97,6 @@ impl SimulationWorld {
     }
 
     /// The symbol (`S_engroom`, `S_engrcorr`) of the engraving that C's map shows at `c`.
-    // not modelled: the map draws none, only its look tells of it (M8, `map_engraving`)
     // C: display.h engraving_to_glyph; engrave.h spot_shows_engravings
     pub(crate) fn shows_engraving(&self, c: Coord) -> Option<usize> {
         if !matches!(self.glyph_at(c), Shown::Cmap(sym) if SHOWS_ENGRAVINGS.contains(&sym)) {
@@ -114,7 +113,7 @@ impl SimulationWorld {
 
     /// The symbol of an engraving at `c`, whatever covers it.
     // C: display.h engraving_to_glyph
-    pub(super) fn engraving_sym(&self, c: Coord) -> usize {
+    pub(crate) fn engraving_sym(&self, c: Coord) -> usize {
         match self.level.get_tile(c) {
             Tile::Corr => S_engrcorr,
             _ => S_engroom,
@@ -122,11 +121,12 @@ impl SimulationWorld {
     }
 
     /// The cell of the map as C draws it: an engraving there has its symbol.
-    fn with_engraving(&self, c: Coord, cell: Cell) -> Cell {
+    // C: display.c map_engraving
+    pub(crate) fn with_engraving(&self, c: Coord, cell: Cell) -> Cell {
         let ground = matches!(cell.kind, CellKind::Terrain | CellKind::Remembered);
         let sym = ground.then(|| self.shows_engraving(c)).flatten();
-        let ch = sym.map_or(cell.ch, |sym| self.cmap_glyph(sym).0);
-        Cell { ch, ..cell }
+        let (ch, color) = sym.map_or((cell.ch, cell.color), |sym| self.cmap_glyph(sym));
+        Cell { ch, color, ..cell }
     }
 
     /// `lookat`'s name, else the first match; ice and barred stairs say more.
@@ -244,7 +244,11 @@ impl SimulationWorld {
         let en = match sym {
             S_altar => {
                 let (align, high) = self.mimic_altar(mon);
-                altar(align, high)
+                // endgame high altars are only recognizable when immediately adjacent
+                match high && self.is_astral_level() && !self.next2u(c) {
+                    true => "aligned high altar",
+                    false => altar(align, high),
+                }
             }
             _ => MAP_SYMS.get(sym)?.explain,
         };

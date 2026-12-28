@@ -16,7 +16,7 @@ use crate::screen::hero_form;
 use crate::session::AgentSession;
 
 /// C `\033`, which closes a menu or a question.
-const ESC: char = '\x1b';
+pub(crate) const ESC: char = '\x1b';
 
 /// How often `#adjust` asks for a slot.
 const ADJUST_TRIES: u32 = 5;
@@ -25,8 +25,8 @@ impl AgentSession {
     /// `,`: one object is picked up at once, of a pile the hero picks. With a
     /// count before the command, `n_or_more`: the stacks that have so many,
     /// and that many of one; inside an engulfer, of its belongings. The engine
-    /// says what stops her. Not modelled: the old style interface
-    /// (M8).
+    /// says what stops her.
+    // decided: C asks object by object in its old interface: other menu styles
     // C: hack.c dopickup; pickup.c pickup, n_or_more
     pub(crate) fn pick_up(&mut self, answers: &mut Answers) -> Arm {
         let count = self.prefix;

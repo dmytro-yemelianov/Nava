@@ -47,8 +47,7 @@ impl SimulationWorld {
                 self.see_monsters(events); // can't sense mons anymore!
             }
             Prop::SeeInvis if !self.see_invisible() => {
-                // not modelled: set_mimic_blocking and newsym of her own
-                // square, the display (M8)
+                // C's set_mimic_blocking: the view asks each time (`sight/block.rs`)
                 self.see_monsters(events);
             }
             _ => {}

@@ -16,8 +16,9 @@ import { splashDraw, splashOpen } from './splash.js';
 function cellClass(cell, x, y) {
   const cur = state.cursor;
   if (state.mode === 'prompt' && cur && cur.x === x && cur.y === y) return 'c-cur';
+  if (cell[4]) return `k${cell[2]} c-mark`; // C map_frame_color (HI_ZAP)
   if (cell[1] === 'Remembered') return 'c-dim';
-  if (cell[3]) return 'c-pet'; // C hilite_pet: wintty.c term_start_attr(petattr), ATR_INVERSE
+  if (cell[3]) return 'c-pet'; // C hilite_pet, hilite_pile: wintty.c tty_print_glyph, ATR_INVERSE
   if (cell[1] === 'Blank') return '';
   return cell[1] === 'Hero' ? `k${cell[2]} c-hero` : `k${cell[2]}`;
 }
@@ -48,6 +49,7 @@ function cellLine(row, y) {
 function cellRole(cell) {
   const [ch, kind, color] = cell;
   if (kind === 'Hero') return ROLE.hero;
+  if (cell[4]) return ROLE.accent; // a cursor's mark: the pixel palettes have no background
   if (cell[3]) return ROLE.accent; // the pet: the pixel palettes have no inverse
   if (kind === 'Monster' || kind === 'Warning') return ROLE.monster;
   if (kind === 'Remembered') return ROLE.dim;
@@ -95,6 +97,8 @@ export function draw() {
   if (state.mode === 'pick') {
     lines.push(...pickScreen());
     if (help) overlay(lines, help.lines, help.heads);
+  } else if (state.mode === 'scores') {
+    lines.push(...(state.overlay ?? []).map(pad));
   } else {
     const msg = state.messages.length ? state.messages[0] : state.message;
     lines.push(pad(msg));
@@ -106,7 +110,7 @@ export function draw() {
     if (win) overlay(lines, win, help?.heads ?? menuHeadings());
   }
   while (lines.length < ROWS) lines.push(pad(''));
-  const mapShown = !help && state.mode !== 'pick' && (state.messages.length > 0 || (!state.overlay && !menuLines()));
+  const mapShown = !help && state.mode !== 'pick' && state.mode !== 'scores' && (state.messages.length > 0 || (!state.overlay && !menuLines()));
   if (pixel) drawPixel(lines.slice(0, ROWS), mapShown);
   term.innerHTML = lines
     .slice(0, ROWS)

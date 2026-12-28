@@ -38,6 +38,14 @@ fn value(o: &Options, r: Roleplay, fruit: &str, wizard: bool, name: &str) -> Opt
             order.map(|row| row.0.to_string()).unwrap_or_default()
         }
         "whatis_coord" => coords(o.whatis_coord).to_string(),
+        "whatis_filter" => match o.getpos.filter {
+            'v' => "view".to_string(),
+            'a' => "area".to_string(),
+            _ => "none".to_string(),
+        },
+        "disclose" => super::end::disclose_value(o),
+        "scores" => super::end::scores_value(o),
+        "playmode" => super::end::playmode_value(o.playmode).to_string(),
         _ => return None,
     })
 }

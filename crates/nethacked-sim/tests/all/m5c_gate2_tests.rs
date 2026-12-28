@@ -291,8 +291,8 @@ fn the_keeper_of_a_generated_shop_takes_the_pack_of_a_hero_who_dies_there() {
     assert!(takes, "{lines:?}");
     assert_eq!((w.player_gold, owed(&w, shk)), (0, 0));
     assert_eq!(coins(&w, shk), till + 5000);
-    // her things stay in her pack: `finish_paybill`'s `drop_upon_death`, which
-    // lays them at `repo`, is the bones' (M8)
+    // her things stay in her pack here: `finish_paybill`'s `drop_upon_death`, which lays
+    // them at `repo`, runs in the end's second half, on the copy that makes the bones
     let (heir, at) = w.hero_rooms.repo.expect("where her things go");
     assert_eq!(heir, shk);
     assert!(w.clone().costly_spot(at), "inside his shop");

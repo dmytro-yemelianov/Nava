@@ -1,0 +1,19 @@
+; en-steed: she dies on her pony
+@end
+@turns
+@cap 800
+@want You die
+@nowizard
+@magic
+@retry 10
+setup
+set ride pony
+identify
+probe
+log on
+key .
+yn-default y
+key z
+yn $
+yn .
+repeat 40 key \s

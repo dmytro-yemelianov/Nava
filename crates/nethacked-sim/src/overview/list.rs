@@ -31,27 +31,16 @@ fn br_string(typ: BranchType) -> BranchWay {
 }
 
 impl SimulationWorld {
-    /// C `print_dungeon(bymenu, rlev, rdgn)`: the dungeons, their special
-    /// levels and branches. The depth of the level that was picked, which is
-    /// always 0: no one picks inside a call.
-    // not modelled: the pick of a row with `bymenu`, which the frontend makes
-    // of `dungeon_rows(true)`; no `tport_menu` here (interface, M8)
+    /// C `print_dungeon(FALSE, 0, 0)`: the dungeons, their special levels and branches. Its
+    /// menu is `ask_level_port`'s.
     // C: dungeon.c print_dungeon
-    pub fn print_dungeon(
-        &mut self,
-        bymenu: bool,
-        _rlev: &mut i32,
-        _rdgn: &mut i16,
-        events: &mut Vec<GameEvent>,
-    ) -> i32 {
-        let mut lines: Vec<String> = self.dungeon_rows(bymenu).into_iter().map(tport).collect();
-        if !bymenu {
-            self.floating_branches(&mut lines);
-            self.special_places(&mut lines);
-        }
+    pub fn print_dungeon(&mut self, events: &mut Vec<GameEvent>) {
+        let rows = self.dungeon_rows(false).into_iter();
+        let mut lines: Vec<String> = rows.map(|row| row.text).collect();
+        self.floating_branches(&mut lines);
+        self.special_places(&mut lines);
         let lines = lines.into_iter();
         events.extend(lines.map(|text| GameEvent::LogMessage { text }));
-        0
     }
 
     /// The rows of `print_dungeon` for each dungeon.
@@ -147,7 +136,7 @@ impl SimulationWorld {
 
     /// C `print_branch(win, dnum, lower_bound, upper_bound, bymenu, lchoices)`:
     /// the branches from the levels between the bounds.
-    // not modelled: a branch as a row to pick, `tport_menu` (interface, M8)
+    // a branch as a row to pick, C `tport_menu`: [`DungeonRow::level`]
     // C: dungeon.c print_branch
     fn print_branch(
         &self,
@@ -215,15 +204,5 @@ impl SimulationWorld {
             (at.is_some() || expected).then(|| Messages::portal_at(at, hero, loc))
         };
         lines.extend(line.into_iter().flat_map(|line| [String::new(), line]));
-    }
-}
-
-/// C `tport_menu`: a level that cannot be reached has no letter, and its row
-/// is padded.
-// C: dungeon.c tport_menu
-fn tport(row: DungeonRow) -> String {
-    match row.cannotreach {
-        true => format!("    {}", row.text),
-        false => row.text,
     }
 }

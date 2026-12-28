@@ -6,7 +6,7 @@
 
 use nethacked_arena::{ActorId, DLevel};
 use nethacked_data::symbols::cmap::*;
-use nethacked_types::Coord;
+use nethacked_types::{Coord, COLNO, ROWNO};
 
 use crate::events::GameEvent;
 use crate::screen::{screen_of, CellKind, Screen};
@@ -30,20 +30,47 @@ impl SimulationWorld {
     /// A line of what happens at `at`; the option `accessiblemsg` says where.
     // C: pline.c pline_xy, set_msg_xy
     pub(crate) fn say_at(&self, events: &mut Vec<GameEvent>, at: Coord, line: &str) {
-        match self.options.accessiblemsg {
+        // C: isok, else the line is said as it is
+        match self.options.accessiblemsg && at.x > 0 {
             true => say(events, &self.with_place(at, line)),
             false => say(events, line),
         }
     }
 
+    /// A line of what happens next to the hero in the direction `(dx, dy)`.
+    // C: pline.c pline_dir, set_msg_dir
+    pub(crate) fn say_dir(&self, events: &mut Vec<GameEvent>, (dx, dy): (i32, i32), line: &str) {
+        let hero = self.hero_coord();
+        let (x, y) = (hero.x as i32 + dx, hero.y as i32 + dy);
+        match (x > 0 && x < COLNO as i32) && (y >= 0 && y < ROWNO as i32) {
+            true => self.say_at(events, Coord::new_unchecked(x as usize, y as usize), line),
+            false => say(events, line),
+        }
+    }
+
     /// A line of what `mon` does, said where it is.
-    // not modelled: the place in the lines of a monster outside `mhitu`, `mhitm`, `monmove`
-    // and `lock` (M8)
     // C: pline.c pline_mon
     pub(crate) fn say_of(&self, events: &mut Vec<GameEvent>, mon: ActorId, line: &str) {
         match mon == self.player_id {
             true => say(events, line),
             false => self.say_at(events, self.arena.actors[mon].coord, line),
+        }
+    }
+
+    /// The first line said since `events` held `from` events, told at `at`: C's
+    /// `set_msg_xy` before a function that says the line.
+    // C: pline.c set_msg_xy
+    pub(crate) fn place_line_from(&self, events: &mut [GameEvent], from: usize, at: Coord) {
+        if !self.options.accessiblemsg || at.x == 0 {
+            return;
+        }
+        let new = events.iter_mut().skip(from);
+        let line = new.filter_map(|e| match e {
+            GameEvent::LogMessage { text } => Some(text),
+            _ => None,
+        });
+        if let Some(text) = line.into_iter().next() {
+            *text = self.with_place(at, text);
         }
     }
 
@@ -76,8 +103,8 @@ impl SimulationWorld {
 
     /// `mention_map`: what came into view on the map since it was noted. A level she comes to
     /// is drawn whole and not told.
-    // not modelled: what comes and goes within one command, and the place of these lines
-    // among the command's own (M8)
+    // decided: C tells a square as it draws it, within the command: the terminal, which each
+    // frontend draws once a step
     // C: part of show_glyph (display.c)
     pub(crate) fn tell_map_changes(&mut self, events: &mut Vec<GameEvent>) {
         // the map of `#terrain` is C's `docrt`, and it waits with its question
@@ -128,7 +155,7 @@ impl SimulationWorld {
     }
 
     /// What the map shows at `at`, in the words of a look (C `firstmatch`).
-    pub(crate) fn first_match(&mut self, at: Coord) -> String {
+    pub fn first_match(&mut self, at: Coord) -> String {
         self.describe_square(at).first
     }
 }

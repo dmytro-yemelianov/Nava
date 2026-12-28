@@ -46,14 +46,16 @@ impl SimulationWorld {
         self.attack.notonhead = self.arena.actors[mon].coord != at;
         let m = &self.arena.actors[mon];
         // attack even if invisible
-        let forcefight = !(m.is_peaceful || m.tameness > 0) || !self.canspotmon(m);
-        if self.attack_checks(mon, None, forcefight, events) {
+        let saved = self.attack.forcefight;
+        self.attack.forcefight |= !(m.is_peaceful || m.tameness > 0) || !self.canspotmon(m);
+        let halted = self.attack_checks(mon, None, events) || self.overexertion(events);
+        self.attack.forcefight = saved;
+        if halted {
             if let Some(PendingQuestion::Attack(q)) = &mut self.pending {
                 q.asker = crate::question::Asker::Kick(at);
             }
-            return false;
         }
-        !self.overexertion(events)
+        !halted
     }
 
     /// She said yes to "Really attack?": the kick at `at` goes on.

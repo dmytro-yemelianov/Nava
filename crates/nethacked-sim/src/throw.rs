@@ -136,9 +136,8 @@ impl SimulationWorld {
     /// getobj's cancel. A count of the whole stack splits nothing, nor
     /// does an unsplittable stack; [`Self::canletgo_part`] is told of the
     /// count of a cursed loadstone (C's `corpsenm` kludge).
-    // not modelled here: getobj's prompt, which the interface asks: its
-    // lists (`sortloot`) and its refusal of an object the command would not
-    // take (`silly_thing`, which the command says, as `drink` does) (M8)
+    // The interface asks getobj's prompt with its lists, and the command says the refusal of
+    // what it would not take (`silly_thing`).
     // C: invent.c getobj (split_otmp)
     pub(crate) fn getobj_split(
         &mut self,
@@ -184,9 +183,7 @@ impl SimulationWorld {
         if self.fire_applied(&mut events) {
             return events;
         }
-        let returns = self.uwep().is_some_and(|w| self.throw_and_return(w));
-        let quiver = self.uquiver().and_then(|q| self.weapon_obj(q));
-        let thrown_as_is = returns && quiver.is_none_or(|o| is_ammo(o.class, o.skill));
+        let thrown_as_is = self.wielded_returns();
         if !thrown_as_is && self.uquiver().is_none() {
             if self.options.autoquiver {
                 self.autoquiver(&mut events);
@@ -209,6 +206,15 @@ impl SimulationWorld {
             self.scheduler.hero_act(NORMAL_SPEED);
         }
         events
+    }
+
+    /// `f` throws the wielded aklys, boomerang or Mjollnir, which comes back, and fire-assist
+    /// is skipped: nothing else but ammunition is quivered.
+    // C: part of dothrow.c dofire
+    pub(crate) fn wielded_returns(&self) -> bool {
+        let returns = self.uwep().is_some_and(|w| self.throw_and_return(w));
+        let quiver = self.uquiver().and_then(|q| self.weapon_obj(q));
+        returns && quiver.is_none_or(|o| is_ammo(o.class, o.skill))
     }
 
     /// `f` applies the polearm or the whip in her hands ([`Self::fire_applies`]), and does no

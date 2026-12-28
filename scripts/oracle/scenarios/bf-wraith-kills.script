@@ -1,0 +1,20 @@
+; bf-wraith-kills: the risen monster kills the next
+@end
+@turns
+@cap 800
+@want (?=.*^call bones got).*You die
+@nowizard
+@magic
+@retry 40
+@bones bn-rise-wraith
+key ^V
+line 8
+setup
+probe
+log on
+key .
+yn-default y
+key >
+jump 11 5
+repeat 60 keys ms
+repeat 40 key \s

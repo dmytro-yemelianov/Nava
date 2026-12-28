@@ -214,8 +214,8 @@ impl Selection {
         format!("{shape} {dx} by {dy}")
     }
 
-    // not modelled: selection_force_newsyms, which draws again the squares `getpos` marked: the
-    // frontends mark them themselves (interface, M8)
+    // decided: C draws selection_force_newsyms, which draws again the squares `getpos` marked: the
+    // frontends mark them themselves: the frontends draw the screen from the world at each step
 }
 
 /// Whether the square waits on the stack already.

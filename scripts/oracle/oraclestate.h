@@ -245,6 +245,10 @@ orc_sq_text(OSB *b, int x, int y)
         if (e->engr_x == x && e->engr_y == y) {
             osb_put(b, " engr={\"text\":");
             osb_str(b, e->engr_txt[actual_text]);
+            /* the blanks worn off the front (engrave.c wipe_engr_at) */
+            if (e->engr_txt[actual_text] > engr_text_space(e))
+                osb_f(b, ",\"off\":%d",
+                      (int) (e->engr_txt[actual_text] - engr_text_space(e)));
             osb_f(b, ",\"type\":%d,\"guardobjects\":%d,\"nowipeout\":%d,"
                      "\"time\":%ld}",
                   (int) e->engr_type, (int) e->guardobjects,
@@ -940,6 +944,12 @@ oracle_stage(const char *item)
             make_confused((long) n, FALSE);
         else if (!strcmp(key, "deaf"))
             make_deaf((long) n, FALSE);
+        else if (!strcmp(key, "hunger")) {
+            u.uhunger = n; /* O1 (M8c): a hungry hero, without the turns */
+            newuhs(FALSE);
+        } else if (!strcmp(key, "achieve")) {
+            record_achievement((schar) n); /* O1 (M8c) */
+        }
         else if (!strcmp(key, "sanctum")) {
             /* every altar of the level becomes a high altar: des.altar makes
                one only inside a temple */
@@ -949,6 +959,13 @@ oracle_stage(const char *item)
                         levl[x][y].altarmask |= AM_SHRINE | AM_SANCTUM;
         } else
             return 0;
+        return 1;
+    }
+    if (!strcmp(item, "probe")) { /* O1 (M8c): probe.lua without wizard mode */
+        pline("@probe hp=%d hpmax=%d pw=%d pwmax=%d xl=%d dlvl=%d depth=%d "
+              "nutrition=%d moves=%ld uluck=%d enc=%d", u.uhp, u.uhpmax, u.uen,
+              u.uenmax, u.ulevel, u.uz.dlevel, depth(&u.uz), u.uhunger,
+              svm.moves, u.uluck, near_capacity());
         return 1;
     }
     if (!strcmp(item, "identify")) {
@@ -1688,6 +1705,24 @@ oracle_log_off(void)
     orc_saved_wizard = -1;
 }
 
+/* O1 (M8c): the whole level as savebones writes it, and as getbones has read
+   it (bones.c, patched): `call bones saved|got`, the block, `ret bones ...`.
+   A named record of the kit; the game is not touched. */
+void
+oracle_bones(const char *what)
+{
+    char buf[64];
+
+    orc_init();
+    if (!orc_state_on || !rnglog_enabled)
+        return;
+    snprintf(buf, sizeof buf, "call bones %s", what);
+    orc_emit(buf);
+    oracle_full();
+    snprintf(buf, sizeof buf, "ret bones %s", what);
+    orc_emit(buf);
+}
+
 /* the log was switched on: the first block, unless a block was written */
 static void orc_dgn_block(void); /* orclevel.h */
 
@@ -1709,8 +1744,10 @@ oracle_log_on(void)
         orc_stash = NULL;
         orc_stash_len = 0;
     }
-    if (orc_state_on && program_state.in_moveloop)
+    if (orc_state_on && program_state.in_moveloop) {
         oracle_full();
+        orc_past();
+    }
 }
 
 /* `trapset X Y once N`: a field of struct trap that no des.* call sets

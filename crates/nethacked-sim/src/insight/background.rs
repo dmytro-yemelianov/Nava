@@ -37,7 +37,7 @@ impl SimulationWorld {
         if !self.hero.upolyd() {
             self.enl_experience(mode, en);
         }
-        // not modelled: botl_score's line, for there is no option showscore (M8c)
+        // decided: C has botl_score's line: C's own build has no option showscore
     }
 
     /// C `vampshifted(&gy.youmonst)`: the vampire she is in another shape.
@@ -193,6 +193,11 @@ impl SimulationWorld {
     // C: part of insight.c background_enlightenment
     fn enl_place(&self, en: &mut Enlightenment) {
         let loc = self.locale;
+        if let Some(level) = self.ending.outside {
+            // C: teleport.c level_tele, `u.uz` of her death in heaven or on the surface
+            let place = phrase!("in %s, on level %s", self.enl_dungeon(0), level);
+            return en.you_are(place, "");
+        }
         if self.in_endgame() {
             let indx = self.observable_depth();
             let name = Messages::endgame_level_name(indx, loc);
@@ -207,10 +212,7 @@ impl SimulationWorld {
         if self.at_level(self.dungeon.topology.knox_level) {
             return en.you_are(phrase!("on the %s level", dname), "");
         }
-        let dname = match dname.strip_prefix("The ") {
-            Some(rest) => format!("the {rest}"),
-            None => dname.to_string(),
-        };
+        let dname = self.enl_dungeon(self.current_branch as i32);
         let bigroom = self.at_level(self.dungeon.topology.bigroom_level);
         let text = if self.is_rogue_level() {
             "in %s, on level %s, a primitive area"
@@ -220,6 +222,16 @@ impl SimulationWorld {
             "in %s, on level %s"
         };
         en.you_are(phrase!(text, dname, self.shown_level()), "");
+    }
+
+    /// The name of the dungeon `dnum` within a sentence.
+    // C: part of insight.c background_enlightenment
+    fn enl_dungeon(&self, dnum: i32) -> String {
+        let dname = Messages::dungeon_name(dnum, self.locale);
+        match dname.strip_prefix("The ") {
+            Some(rest) => format!("the {rest}"),
+            None => dname.to_string(),
+        }
     }
 
     /// How long she has been here, the hour, the moon and an unlucky day.

@@ -48,11 +48,11 @@ fn mark_list(list: Option<&mut Value>) {
 /// The fields of an object the engine cannot hold: they are neither applied
 /// nor compared, and the report names them.
 pub const SKIPPED_OBJ_FIELDS: [&str; 3] = [
-    // C `globby` (a glob of pudding): no place; mon.c meatobj (G3), M8
+    // C `globby`: `mksobj` sets it for the four globs and nothing clears it: `otyp` tells it
     "globby",
-    // C `usecount`: a spellbook's is loaded, not compared; no place for the rest, apply.c (M8)
+    // C `usecount`: a spellbook's is loaded (`spestudied`); the rest is C's `wishedfor`, 0 outside a wish
     "usecount",
-    // C `timed`: no expiry in the trace; meatcorpse (G3), start_corpse_timeout's Riders (M8)
+    // C `timed`: the number of its timers, which `timers` tells with their ends
     "timed",
 ];
 
@@ -216,9 +216,7 @@ fn spawn_object(
     place: ItemLocation,
     skipped: &mut BTreeSet<String>,
 ) -> ItemId {
-    let o = v
-        .as_object()
-        .expect("an object of a state line is a JSON object");
+    let o = v.as_object().expect("an object's state is a JSON object");
     let kind = kind_of(num(o, "otyp"));
     for key in o.keys() {
         let known = |k: &str| k == *key;
@@ -260,6 +258,7 @@ fn spawn_object(
         _ => Buc::Uncursed,
     };
     rec.enchantment = i8::try_from(num(o, "spe")).expect("spe fits the engine's i8");
+    rec.weight = u32::try_from(num(o, "owt")).unwrap_or(rec.weight);
     rec.obj.invlet = char::from_u32(num(o, "invlet") as u32).unwrap_or('\0');
     rec.obj.oname = o.get("oname").and_then(Value::as_str).map(str::to_string);
     rec.artifact_id = artifact_id(num(o, "oartifact"));

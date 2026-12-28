@@ -5,8 +5,8 @@ use std::sync::Arc;
 
 use nethacked_arena::{ActorId, ItemId, ItemLocation};
 use nethacked_data::{ItemClass, MonsterDef, MonsterSpeciesId as Pm, WornMask};
-use nethacked_i18n::{EngulfLine, Messages};
-use nethacked_types::{Attack, AttackType as At, DamageType};
+use nethacked_i18n::{EngulfLine, Felt, Messages};
+use nethacked_types::{Attack, AttackType as At, Coord, DamageType};
 
 use crate::attributes::Attr;
 use crate::polyself::{AD_COLD, AD_ELEC, AD_FIRE};
@@ -54,8 +54,20 @@ impl SimulationWorld {
         let mhit = if mhitb { MAttk::HIT } else { MAttk::MISS };
         let answer = (if malive { MAttk::HIT } else { MAttk::MISS } | mhit).0 as i32;
         let rules = Arc::clone(&self.ruleset);
-        // not modelled: the answer of one the blow knocked off the level: its
-        // record is with the travellers by now (M8)
+        if malive && !self.arena.actors.contains_key(mon) {
+            // the blow knocked it off the level: it leads those on their way, its mx is 0
+            let Some(m_id) = self.migrating.first().map(|m| m.actor.mon.m_id) else {
+                return answer;
+            };
+            let mut res = answer;
+            self.with_migrant(m_id, |w, mon| {
+                let nowhere = Coord::new_unchecked(0, 0);
+                let at = std::mem::replace(&mut w.arena.actors[mon].coord, nowhere);
+                res = w.passive(mon, weapon, mhitb, malive, aatyp, wep_was_destroyed, events);
+                w.arena.actors[mon].coord = at;
+            });
+            return res;
+        }
         let rec = self.arena.actors.get(mon);
         let Some(ptr) = rec.and_then(|m| rules.monster_for_actor(m)) else {
             return answer;
@@ -89,7 +101,6 @@ impl SimulationWorld {
 
     /// C `passive`'s first switch, what a passive attack does whether its
     /// owner lives or not. True when the hero turned to stone.
-    // shieldeff only animates the display
     // C: part of uhitm.c passive
     fn passive_dead_or_alive(
         &mut self,
@@ -134,6 +145,7 @@ impl SimulationWorld {
     fn passive_missiles(&mut self, mon: ActorId, tmp: i32, events: &mut Vec<GameEvent>) {
         // wrath of gods for attacking Oracle
         if self.antimagic() {
+            self.shieldeff_hero(events);
             self.monstseesu(M_SEEN_MAGR);
             say(
                 events,
@@ -267,7 +279,6 @@ impl SimulationWorld {
 
     /// C `passive`'s second switch, what a living, uncancelled monster's
     /// passive attack does two times in three.
-    // shieldeff only animates the display
     // C: part of uhitm.c passive
     fn passive_alive(
         &mut self,
@@ -300,6 +311,7 @@ impl SimulationWorld {
             }
             DamageType::Fire if near => {
                 if self.fire_resistance() {
+                    self.shieldeff_hero(events);
                     say(events, line(self, EngulfLine::MildlyWarm));
                     self.monstseesu(M_SEEN_FIRE);
                     self.ugolemeffects(AD_FIRE, tmp, events);
@@ -311,6 +323,7 @@ impl SimulationWorld {
             }
             DamageType::Elec => {
                 if self.shock_resistance() {
+                    self.shieldeff_hero(events);
                     say(events, line(self, EngulfLine::MildTingle));
                     self.monstseesu(M_SEEN_ELEC);
                     self.ugolemeffects(AD_ELEC, tmp, events);
@@ -329,6 +342,7 @@ impl SimulationWorld {
     // C: part of uhitm.c passive
     fn passive_chills(&mut self, mon: ActorId, tmp: i32, events: &mut Vec<GameEvent>) {
         if self.cold_resistance() {
+            self.shieldeff_hero(events);
             say(
                 events,
                 Messages::engulf_line(EngulfLine::MildChill, self.locale),
@@ -447,5 +461,21 @@ impl SimulationWorld {
             _ => return,
         };
         self.erode_obj(obj, None, kind, flags, events);
+    }
+
+    /// The monster resists the element of her skin: it sparkles, and a golem of that element
+    /// takes what it takes.
+    // C: part of mhitu.c passiveum
+    pub(super) fn passiveum_spares(
+        &mut self,
+        mon: ActorId,
+        (ad, tmp): (DamageType, i32),
+        felt: Felt,
+        events: &mut Vec<GameEvent>,
+    ) {
+        self.shieldeff_on(mon, events);
+        let line = Messages::mon_feels(&self.monster_view(mon), felt, self.locale);
+        self.say_of(events, mon, &line);
+        self.golemeffects(mon, ad, tmp, events);
     }
 }

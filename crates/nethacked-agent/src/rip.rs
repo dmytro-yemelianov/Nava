@@ -123,7 +123,10 @@ pub(crate) fn summary(w: &SimulationWorld, end: &GameEnd) -> Vec<String> {
     let bye = Messages::goodbye(w.role_name(), loc);
     let how = end.how as usize;
     let first = if matches!(end.how, EndHow::Escaped | EndHow::Ascended) {
-        Messages::escaped_with(end.how == EndHow::Ascended, end.score, loc)
+        let company = (&end.pets[..], end.cat);
+        Messages::escaped_with(end.how == EndHow::Ascended, end.score, company, loc)
+    } else if let Some(dlevel) = w.ending.outside {
+        vec![Messages::ended_beyond(how, dlevel < 0, end.score, loc)]
     } else {
         let dungeon = match w.u_uz() == w.dungeon.topology.astral_level {
             true => Messages::astral_where(loc),
@@ -132,16 +135,14 @@ pub(crate) fn summary(w: &SimulationWorld, end: &GameEnd) -> Vec<String> {
         let single =
             w.current_branch == BranchId::ElementalPlanes || w.single_level_branch(w.u_uz());
         let level = (!single).then(|| w.shown_level());
-        Messages::ended_in(how, dungeon, level, end.score, loc)
+        vec![Messages::ended_in(how, dungeon, level, end.score, loc)]
     };
     let hero = w.arena.actors.get(w.player_id);
-    let (level, maxhp) = hero.map_or((1, 0), |p| (p.level, p.max_hp));
+    let level = hero.map_or(1, |p| p.level);
+    let maxhp = u32::try_from(w.uhp().1).unwrap_or(0);
     let moves = i64::try_from(end.turn).unwrap_or(i64::MAX);
-    let mut lines = vec![
-        Messages::farewell(bye, g.name, &role, loc),
-        String::new(),
-        first,
-    ];
+    let mut lines = vec![Messages::farewell(bye, g.name, &role, loc), String::new()];
+    lines.extend(first);
     lines.extend(valuables_lines(w, end));
     lines.extend([
         Messages::gold_and_moves(end.done_money, moves, loc),
@@ -160,7 +161,7 @@ pub(crate) fn death_text(w: &SimulationWorld) -> String {
 /// `GENOCIDED`, then the summary.
 pub(crate) fn end_window(w: &SimulationWorld, end: &GameEnd, year: i32) -> Vec<String> {
     let mut lines = Vec::new();
-    if end.how < EndHow::Genocided {
+    if end.how < EndHow::Genocided && w.options.end.tombstone {
         lines.push(String::new());
         lines.extend(tombstone(
             &hero_name(w),

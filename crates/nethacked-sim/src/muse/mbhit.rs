@@ -168,10 +168,11 @@ impl SimulationWorld {
     /// `mbhitm`'s wand of striking (muse.c:1606-1648).
     // C: muse.c mbhitm
     fn mbhitm_striking(&mut self, target: Option<ActorId>, events: &mut Vec<GameEvent>) {
-        // not modelled: shieldeff and Soundeffect (M8)
+        // decided: C plays Soundeffect: the engine has no sound library
         let learnit = match target {
             None => self.striking_hits_you(events),
             Some(m) if self.resists_magm(m) => {
+                self.shieldeff_on(m, events);
                 say(events, Messages::boing(self.locale));
                 true
             }
@@ -205,6 +206,7 @@ impl SimulationWorld {
                 .is_some_and(|b| !w.arena.actors[b].mon.mwandexp)
         };
         let learnit = if self.antimagic() {
+            self.shieldeff_hero(events);
             self.monstseesu(M_SEEN_MAGR); // monsters notice hero resisting
             say(events, Messages::boing(self.locale));
             true
@@ -242,7 +244,7 @@ impl SimulationWorld {
         if self.arena.actors[m].mon.ispriest && temple {
             if self.cansee(at) {
                 let view = self.monster_view(m);
-                say(events, &Messages::resists_the_magic(&view, self.locale));
+                self.say_of(events, m, &Messages::resists_the_magic(&view, self.locale));
             }
         } else if !self.tele_restrict(m, events) {
             self.rloc(m, RLOC_MSG, events);

@@ -181,8 +181,8 @@ impl SimulationWorld {
         events: &mut Vec<GameEvent>,
     ) {
         self.obj_no_longer_held(obj, events);
-        // not modelled: a boulder's `block_point`, which the engine's vision
-        // reads off the map, and the pile's order under a boulder (M8)
+        // the vision reads a boulder off the map (C `block_point`), and the arena keeps
+        // what is not a boulder under the boulders of the pile
         self.arena.set_location(obj, ItemLocation::Limbo);
         self.obj_timer_checks(obj); // remove_object's, off the ice
         self.arena.set_location(obj, ItemLocation::Floor(at));

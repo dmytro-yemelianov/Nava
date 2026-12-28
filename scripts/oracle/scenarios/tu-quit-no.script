@@ -1,0 +1,19 @@
+; tu-quit-no: a quit there that does not
+@end
+@turns
+@cap 1200
+@log start
+@keep newgame_end
+@lua -
+@asktutorial
+@magic
+@want Really quit
+pick y
+cprobe
+log on
+key #
+ext quit
+yn n
+yn n
+key .
+repeat 10 key \s

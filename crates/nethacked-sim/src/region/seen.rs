@@ -99,8 +99,9 @@ impl SimulationWorld {
     }
 
     /// C `visible_region_summary(win)`: the lines of `#timeout` on the clouds.
-    #[allow(dead_code)] // #timeout calls it (M8)
-                        // C: region.c visible_region_summary
+    // decided: C's `#timeout` alone shows them: a debug command of C's developers, here for a test
+    #[allow(dead_code)]
+    // C: region.c visible_region_summary
     pub(crate) fn visible_region_summary(&self) -> Vec<String> {
         let mut lines = Vec::new();
         for reg in self.level.regions.iter().filter(|r| r.visible) {

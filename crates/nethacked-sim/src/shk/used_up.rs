@@ -20,7 +20,8 @@ impl SimulationWorld {
         let mut lines = vec![Messages::used_up_title(self.locale).into(), String::new()];
         let mut totused = 0;
         for bp in &bill {
-            // not modelled: impossible("Bad shopkeeper administration.") (the interface, M8)
+            // decided: C reports impossible("Bad shopkeeper administration."): a check of C's own
+            // code, for its developers
             let Some(obj) = self.bp_to_obj(bp) else {
                 return Vec::new();
             };

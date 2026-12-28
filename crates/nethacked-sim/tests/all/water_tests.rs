@@ -21,7 +21,10 @@ use rand_chacha::ChaCha8Rng;
 use walk::{at, drop_at, give, grant, put_hero, room, set_trap, spawn, HERO};
 
 /// The traces of the card that agree to their end.
-const AGREE: [&str; 18] = [
+const AGREE: [&str; 21] = [
+    "water-drown",
+    "lava-walk-in",
+    "lava-sink",
     "lava-drop",
     "water-acid",
     "water-crawl-out",
@@ -42,18 +45,12 @@ const AGREE: [&str; 18] = [
     "lava-pack",
 ];
 
-const BONES: &str = "the death's can_make_bones rn2(1) (bones.c, M8)";
 const CUT: &str = "the trace ends inside the loop of start_melt_ice_timeout";
-
-const DRAW_1: &str = "C made 1 draws Rust did not";
 
 /// The other traces: exactly the commands that agree, a word of the difference
 /// that ends the replay, and who owns it.
 #[rustfmt::skip]
-const STOPS: [(&str, usize, &str, &str); 4] = [
-    ("water-drown", 3, DRAW_1, BONES),
-    ("lava-walk-in", 0, DRAW_1, BONES),
-    ("lava-sink", 13, DRAW_1, BONES),
+const STOPS: [(&str, usize, &str, &str); 1] = [
     ("water-freeze", 0, "ice.rs", CUT),
 ];
 
@@ -286,6 +283,23 @@ fn a_drowning_hero_chooses_where_she_teleports_to() {
         assert_eq!(w.player_nutrition, nutrition - 100);
         assert_eq!(w.scheduler.turn, turn + 1);
     }
+}
+
+// F225. C: teleport.c dotele: the trap under the water sends her, not her power
+#[test]
+fn a_teleport_trap_in_the_pool_costs_her_no_hunger() {
+    let mut w = beside(Tile::Pool);
+    w.arena.actors[w.player_id].level = 12;
+    w.player_nutrition = 900;
+    w.set_option("paranoid_confirmation:none");
+    grant(&mut w, Prop::Teleport);
+    grant(&mut w, Prop::TeleportControl);
+    set_trap(&mut w, east(), TrapType::Teleport);
+    w.level.traps.get_mut(&east()).unwrap().tseen = true;
+    walk_east(&mut w);
+    act(&mut w, ActionAst::Answer(Reply::Position(at(10, 7))));
+    assert_eq!(w.hero_coord(), at(10, 7));
+    assert_eq!(w.player_nutrition, 900);
 }
 
 // C: trap.c:5132 drown goes on when she is still in the water

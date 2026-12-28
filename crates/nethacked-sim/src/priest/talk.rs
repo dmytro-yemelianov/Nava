@@ -56,7 +56,7 @@ impl SimulationWorld {
         // you desecrated the temple and now you want to chat?
         let in_temple = !self.in_rooms(rec.coord, TEMPLE).is_empty();
         if rec.is_peaceful && in_temple && !self.has_shrine(Some(priest)) {
-            // not modelled: SetVoice (M8)
+            // decided: C calls SetVoice: the engine has no sound library
             say(events, Messages::begone_desecratest(self.locale));
             self.arena.actors[priest].is_peaceful = false;
             return;
@@ -83,7 +83,7 @@ impl SimulationWorld {
             (m.mfrozen, m.msleeping, m.mcanmove) = (0, false, true);
         }
         self.arena.actors[priest].is_peaceful = false;
-        // not modelled: SetVoice (M8)
+        // decided: C calls SetVoice: the engine has no sound library
         let n = self.rn2(3);
         say(events, Messages::cranky_priest(n, self.locale));
     }
@@ -132,7 +132,7 @@ impl SimulationWorld {
         let (low, high) = (suggested * quan, suggested * quan * 2);
         let prompt = Messages::offer_prompt(low, high, self.locale);
         let who = self.priest_monnam(&self.arena.actors[priest], true);
-        // not modelled: flags.debug, whose line tells the base (the interface, M8)
+        // decided: C has flags.debug, whose line tells the base: a tool of C's developers
         say(
             events,
             &Messages::asks_contribution(&who, None, self.locale),
@@ -158,7 +158,7 @@ impl SimulationWorld {
         let strayed = self.alignment_record < 0;
         let offer = self.bribe(priest, scan_long(buf), events);
         let (suggested, base) = (ask.suggested, ask.suggested * ask.quan);
-        // not modelled: SetVoice before each line (M8)
+        // decided: C calls SetVoice before each line: the engine has no sound library
         if offer == 0 {
             say(events, Messages::priest_thanks(T::Regret, self.locale));
             if coaligned {

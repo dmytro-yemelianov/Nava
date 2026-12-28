@@ -1,0 +1,19 @@
+; en-quit-later: she quits later with gold
+@end
+@turns
+@cap 800
+@want (quit)
+@nowizard
+@magic
+setup
+probe
+log on
+key .
+yn-default y
+key .
+key .
+key .
+key #
+ext quit
+yn y
+repeat 40 key \s

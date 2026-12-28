@@ -87,6 +87,11 @@ impl SimulationWorld {
         let Some(PendingQuestion::Loot(q)) = self.pending.take() else {
             return events;
         };
+        let auto = matches!(reply, Reply::Auto(_));
+        let reply = match reply {
+            Reply::Auto(rows) => Reply::Picks(rows.into_iter().map(|row| (row, 0)).collect()),
+            reply => reply,
+        };
         let picks = match reply {
             Reply::Picks(picks) if picks.iter().all(|(row, _)| *row < q.rows.len()) => Some(picks),
             Reply::Quit => None,
@@ -117,7 +122,14 @@ impl SimulationWorld {
                 };
                 self.loot_chosen(run, key, &mut events);
             }
-            LootStage::Step(run) => self.loot_step(run, picks, &mut events),
+            LootStage::Step(mut run) => {
+                run.auto = auto;
+                let alone = auto && picks.as_ref().is_some_and(Vec::is_empty);
+                if alone {
+                    say(&mut events, Messages::no_relevant_items(self.locale));
+                }
+                self.loot_step(run, picks.filter(|_| !alone), &mut events);
+            }
         }
         events
     }
@@ -232,7 +244,6 @@ impl SimulationWorld {
     }
 
     /// The picks of a step; `None`: she named no kind of objects.
-    // not modelled: `A`'s picks that all stay where they are take no time (M8)
     // C: pickup.c menu_loot
     fn loot_step(
         &mut self,
@@ -256,7 +267,7 @@ impl SimulationWorld {
                 return self.loot_on(run, events);
             };
             self.arena.items[run.container].obj.cknown = true;
-            run.used |= !picks.is_empty(); // n_looted
+            run.used |= !picks.is_empty() && !run.auto; // n_looted
             let inside = self.arena.items_in_container(run.container);
             let quan = |o: ItemId| self.arena.items[o].quantity;
             let count = |o, n: u32| if n == 0 { quan(o) } else { n.min(quan(o)) };
@@ -269,7 +280,7 @@ impl SimulationWorld {
             picks.iter_mut().for_each(|p| p.truncate(1));
         }
         let picks = picks.unwrap_or_default();
-        run.used |= !picks.is_empty() && step == LootStep::In; // n_looted
+        run.used |= !picks.is_empty() && step == LootStep::In && !run.auto; // n_looted
         let pack = self.stashable(run.container);
         let picks = picks.into_iter().map(|(row, n)| (pack[row], n)).collect();
         if self.shops_container(run.container) {
@@ -285,7 +296,7 @@ impl SimulationWorld {
     // C: pickup.c menu_loot, out_container
     pub(crate) fn loot_out(
         &mut self,
-        run: LootRun,
+        mut run: LootRun,
         picks: Vec<(ItemId, u32)>,
         events: &mut Vec<GameEvent>,
     ) {
@@ -299,7 +310,8 @@ impl SimulationWorld {
             }
             let lift = self.lift_object(obj, Some(run.container), count, false, events);
             match self.lift(obj, lift, events) {
-                Pickup::Nothing | Pickup::Taken => {}
+                Pickup::Nothing => {}
+                Pickup::Taken => run.used = true,
                 Pickup::Stop => break,
                 Pickup::Asked => {
                     if let Some(PendingQuestion::Lift(LiftQuestion { rest, loot, .. })) =
@@ -341,7 +353,7 @@ impl SimulationWorld {
             }
             match (stashed, item.filter(|_| part)) {
                 (Stashed::Stop, _) => {
-                    run.used = true;
+                    run.used |= !run.auto; // `A` counts what went in
                     break;
                 }
                 (Stashed::Kept, Some(parent)) => {
@@ -363,7 +375,7 @@ impl SimulationWorld {
             rest,
         } = rest;
         let stashed = self.stow(obj, run.container, was_unpaid, events);
-        run.used = true;
+        run.used |= !run.auto || stashed != Stashed::Stop;
         match stashed {
             Stashed::Stop => self.loot_on(run, events),
             _ => self.loot_in(run, rest, events),
@@ -375,34 +387,9 @@ impl SimulationWorld {
     fn container_done(&mut self, run: LootRun) -> Looted {
         self.sellobj_state(SELL_NORMAL);
         let Some(item) = self.arena.items.get_mut(run.container) else {
-            return Looted::Abort(true); // it blew up
+            return Looted::Abort(run.used); // it blew up
         };
         item.obj.cknown |= run.used;
         Looted::Next(run.used)
-    }
-
-    /// C `container_contents(obj, FALSE, FALSE, TRUE)`, its window as lines.
-    // The cat of a SchroedingersBox is out, or dead, before she looks.
-    // C: end.c container_contents
-    fn container_contents(&mut self, obj: ItemId, events: &mut Vec<GameEvent>) {
-        self.arena.items[obj].obj.cknown = true; // we're looking at the contents now
-        let inside = self.arena.items_in_container(obj);
-        if inside.is_empty() {
-            let who = nethacked_i18n::capitalize_first(&self.thesimpleoname(obj));
-            return say(events, &Messages::container_empty(&who, false, self.locale));
-        }
-        let name = self.xname_observe(obj);
-        say(events, &Messages::container_holds(&name, self.locale));
-        for item in self.sortloot(&inside, self.menu_sort(false)) {
-            let name = self.doname_observe(item);
-            let name = match self.is_unpaid(item) {
-                true => name,
-                false => {
-                    self.record_shown_price(item, true);
-                    self.doname_with_price(item)
-                }
-            };
-            say(events, &format!("  {name}"));
-        }
     }
 }

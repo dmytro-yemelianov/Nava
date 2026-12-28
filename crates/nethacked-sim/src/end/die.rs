@@ -1,4 +1,7 @@
 //! "Die?", which the explore and the debug mode ask before the end (end.c `done`).
+//!
+//! C asks in the middle of a turn and goes on from there with the answer. The engine's
+//! question ends the step, and the answer plays it again ([`super::kept_step`]).
 
 use nethacked_i18n::DebugLine;
 
@@ -11,56 +14,61 @@ use crate::world::{say, SimulationWorld};
 impl SimulationWorld {
     /// Whether "Die?" waits for its answer: until then the game is over for whatever killed
     /// her, so that the rest of its work does not run on a dead hero.
-    pub(crate) fn asks_die(&self) -> bool {
+    pub fn asks_die(&self) -> bool {
         matches!(
             &self.pending,
             Some(PendingQuestion::Ask(AskQuestion {
-                then: Then::Die { .. },
+                then: Then::Die,
                 ..
             }))
         )
     }
 
-    /// Asks "Die?" where C does; whether it did.
-    // not modelled: the rest of a turn that killed her, which C goes on with when she lives
-    // on (M8c)
+    /// Asks "Die?" where C does; whether the game goes on, at the question or after its no.
     // C: part of end.c done
-    pub(super) fn done_asks(&mut self, how: EndHow, killer: &Killer) -> bool {
+    pub(super) fn done_asks(
+        &mut self,
+        how: EndHow,
+        killer: &Killer,
+        events: &mut Vec<GameEvent>,
+    ) -> bool {
+        if how <= EndHow::Genocided {
+            if let Some(answer) = self.host.dies.pop_front() {
+                self.at_the_answer(&answer);
+                let dies = answer.dies;
+                if !dies {
+                    self.live_on(how, events);
+                }
+                return !dies;
+            }
+        }
         if !(self.wizard() || self.discover()) || how > EndHow::Genocided {
             return false;
         }
-        self.ending.game = Some(GameEnd {
-            how,
-            killer: killer.clone(),
-            turn: self.scheduler.turn,
-            depth: self.cur_depth(),
-            deepest: 0,
-            maxlvl: 0,
-            score: 0,
-            done_money: 0,
-        });
-        let then = Then::Die {
-            how,
-            killer: killer.clone(),
-        };
+        self.ending.game = Some(GameEnd::now(self, how, killer.clone()));
         let prompt = DebugLine::Die.text(self.locale);
-        self.paranoid_query(self.paranoid(PARANOID_DIE), prompt, then);
+        self.paranoid_query(self.paranoid(PARANOID_DIE), prompt, Then::Die);
         true
     }
 
-    // C: end.c done
-    pub(crate) fn die_answered(
-        &mut self,
-        how: EndHow,
-        killer: Killer,
-        yes: bool,
-        events: &mut Vec<GameEvent>,
-    ) {
-        self.ending.game = None;
-        if yes {
-            self.done_for_good(how, killer, events);
-            return;
+    /// "Die?" got its answer. The game stays over for the rest of this step, which is played
+    /// again.
+    pub(crate) fn die_answered(&mut self, dies: bool) {
+        self.host.die_said = Some(dies);
+    }
+
+    /// What `done` does with the answer.
+    // C: part of end.c done
+    pub(super) fn after_die(&mut self, dies: bool, end: GameEnd, events: &mut Vec<GameEvent>) {
+        match dies {
+            true => self.done_for_good(end.how, end.killer, events),
+            false => self.live_on(end.how, events),
         }
+    }
+
+    /// "OK, so you don't die."
+    // C: part of end.c done
+    fn live_on(&mut self, how: EndHow, events: &mut Vec<GameEvent>) {
         let line = DebugLine::DontDie(how == EndHow::Choking);
         say(events, line.text(self.locale));
         self.savelife(how, events);

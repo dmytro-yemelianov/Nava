@@ -76,15 +76,15 @@ impl SimulationWorld {
     fn curs_hero(&mut self, magr: ActorId, events: &mut Vec<GameEvent>) {
         let loc = self.locale;
         if !self.deaf() {
-            // not modelled: Soundeffect(se_laughter, 40), a sound (M8)
+            // decided: C plays Soundeffect(se_laughter, 40), a sound: the engine has no sound
+            // library
             if self.blind() {
                 if let Some(you) = self.you_hear() {
                     say(events, &Messages::hear_laughter(you, loc));
                 }
             } else {
-                // not modelled: pline_mon's highlight of magr (M8)
                 let who = monnam_cap(&self.monster_view(magr), loc);
-                say(events, &Messages::chuckles(&who, loc));
+                self.say_of(events, magr, &Messages::chuckles(&who, loc));
             }
         }
         let umonnum = self.youmonst_data().and_then(|d| d.id);
@@ -131,9 +131,8 @@ impl SimulationWorld {
                     say(events, &Messages::hear_laughter(you, loc));
                 }
             } else if self.canseemon(&self.arena.actors[magr]) {
-                // not modelled: pline_mon's highlight of magr (M8)
                 let who = monnam_cap(&self.monster_view(magr), loc);
-                say(events, &Messages::chuckles(&who, loc));
+                self.say_of(events, magr, &Messages::chuckles(&who, loc));
             }
         }
     }
@@ -150,9 +149,8 @@ impl SimulationWorld {
         if self.attack.vis && self.canseemon(&self.arena.actors[mdef]) {
             let whose = s_suffix(&self.mon_nam(&self.arena.actors[mdef]));
             say(events, &Messages::writing_vanishes(Some(&whose), loc));
-            // not modelled: pline_mon's highlight of mdef (M8)
             let who = monnam_cap(&self.monster_view(mdef), loc);
-            say(events, &Messages::is_killed(true, &who, loc));
+            self.say_of(events, mdef, &Messages::is_killed(true, &who, loc));
         }
         self.mondied(mdef, events);
         if self.arena.actors[mdef].hp > 0 {

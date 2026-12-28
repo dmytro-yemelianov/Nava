@@ -1,0 +1,17 @@
+; sc-medusa: statues of the list's heroes on Medusa's level
+@end
+@turns
+@cap 800
+@want @get_rnd_toptenentry
+@nowizard
+@magic
+@record names.record
+@retry 10
+setup
+probe
+log on
+key .
+yn-default y
+key .
+mklv medusa
+repeat 40 key \s

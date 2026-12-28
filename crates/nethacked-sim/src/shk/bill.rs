@@ -44,6 +44,21 @@ impl SimulationWorld {
         count
     }
 
+    /// The unpaid objects on the floor, and those buried in it.
+    // C: part of invent.c dotypeinv
+    pub fn unpaid_beside(&self) -> (usize, usize) {
+        let (mut floor, mut buried) = (Vec::new(), Vec::new());
+        for (id, item) in self.arena.items.iter() {
+            match item.location {
+                ItemLocation::Floor(_) => floor.push(id),
+                ItemLocation::Buried(_) => buried.push(id),
+                _ => {}
+            }
+        }
+        let count = |list: &[ItemId]| usize::try_from(self.count_unpaid(list)).unwrap_or(0);
+        (count(&floor), count(&buried))
+    }
+
     /// C `addupbill(shkp)`: what `shkp`'s bill comes to.
     // C: shk.c addupbill
     pub fn addupbill(&self, shkp: ActorId) -> i64 {
@@ -93,9 +108,8 @@ impl SimulationWorld {
 
     /// C `same_price(obj1, obj2)`: two unpaid objects of one type are on the
     /// bill of one shopkeeper at one price.
-    // not modelled: next_shkp's rile_shk of an angry shopkeeper, which a
-    // merge test behind `&self` cannot do; the next look of his at the hero
-    // raises his prices all the same (M8)
+    // C's next_shkp riles an angry shopkeeper on the way: two prices of one bill are the
+    // same before and after it
     // C: shk.c same_price
     pub(crate) fn same_price(&self, obj1: ItemId, obj2: ItemId) -> bool {
         let shks = self.fmon().into_iter().filter(|&m| {

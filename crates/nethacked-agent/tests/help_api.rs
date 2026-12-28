@@ -1,7 +1,7 @@
 //! The texts of the help, the list of its commands and the lines of `^P` alone, as every
 //! frontend gets them.
 
-use nethacked_agent::{command_for_name, AgentSession, Answer, Command, MenuMode, PromptKind};
+use nethacked_agent::{AgentSession, Answer, Command, MenuMode, PromptKind};
 use nethacked_agent::{GameObservation, Reply};
 use nethacked_data::texts;
 use nethacked_data::ItemKindId as K;
@@ -64,21 +64,6 @@ fn the_help_shows_this_games_text_in_her_language_and_cs_licence() {
     assert_eq!(help_page(&mut s, help), lines(ours(Locale::Uk)));
 }
 
-// C: cmd.c doextlist
-#[test]
-fn every_command_the_help_lists_is_one_that_can_be_typed() {
-    let mut s = session(Locale::En);
-    let row = row_of(&mut s, "extended commands");
-    let page = help_page(&mut s, row);
-    let names = page.iter().filter(|l| l.starts_with(' ') && l.len() > 16);
-    let names: Vec<_> = names.filter_map(|l| l.split_whitespace().next()).collect();
-    assert!(names.len() > 80, "{page:?}");
-    let unknown: Vec<_> = { names.iter() }
-        .filter(|n| command_for_name(n).is_none())
-        .collect();
-    assert!(unknown.is_empty(), "{unknown:?}");
-}
-
 // C: files.c read_tribute (putmsghistory)
 #[test]
 fn the_attribution_of_a_novel_is_told_by_the_list_of_old_lines_alone() {
@@ -96,4 +81,20 @@ fn the_attribution_of_a_novel_is_told_by_the_list_of_old_lines_alone() {
     assert_eq!(s.messages().iter().filter(|l| old(l)).count(), 1);
     let shown = s.get_observation();
     assert!(!shown.pages.is_empty() && !shown.pages[0].iter().any(old));
+}
+
+// C: pager.c domenucontrols; options.c show_menu_controls
+#[test]
+fn the_help_lists_the_keys_of_a_menu() {
+    let mut s = session(Locale::En);
+    let row = row_of(&mut s, "menu control keys");
+    let page = help_page(&mut s, row);
+    assert_eq!(page[0], "Menu control keys:");
+    assert_eq!(page[4], "  Select     .      ,");
+    assert_eq!(page[8], "   Go to     >      Next page");
+    assert_eq!(
+        page[15],
+        "   Other   Return   Accept current choice(s) and dismiss menu"
+    );
+    assert_eq!(page[16], "           Enter    Same as Return");
 }

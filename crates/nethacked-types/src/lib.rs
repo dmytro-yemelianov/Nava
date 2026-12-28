@@ -624,33 +624,6 @@ pub enum ItemDefinition {
     Custom(String),
 }
 
-/// An item preserved in a graveyard bones file.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-pub struct BonesItem {
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub definition: Option<ItemDefinition>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub artifact_id: Option<String>,
-    pub name: String,
-    pub class: ItemClass,
-    pub weight: u32,
-    pub buc: Buc,
-    pub enchantment: i8,
-}
-
-/// Graveyard bones record capturing an adventurer's demise for cross-run persistence.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-pub struct BonesData {
-    pub depth: u32,
-    pub hero_name: String,
-    pub hero_level: u32,
-    pub max_hp: u32,
-    pub ac: i32,
-    pub death_coord: Coord,
-    pub items: Vec<BonesItem>,
-    pub killer: String,
-}
-
 /// Graveyard headstone record and death cause memorial.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct GraveRecord {

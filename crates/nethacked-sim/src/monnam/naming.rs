@@ -84,7 +84,8 @@ impl SimulationWorld {
         let def = self.ruleset.monster_for_actor(mon);
         let unique = def.is_some_and(|def| def.is_unique) && !mon.mon.ispriest;
         let ghost = def.is_some_and(|def| def.id == Some(MonsterSpeciesId::GHOST));
-        let takes_none = mon.mon.ispriest || mon.mon.isminion || mon.mon.isshk || ghost;
+        let ebones = mon.mon.ebones.is_some();
+        let takes_none = mon.mon.ispriest || mon.mon.isminion || mon.mon.isshk || ghost || ebones;
         if !unique && !takes_none {
             return None;
         }

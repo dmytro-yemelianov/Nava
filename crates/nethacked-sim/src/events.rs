@@ -38,6 +38,8 @@ pub enum BriefGlyph {
     Monster(u16),
     /// C `obj_to_glyph` of the object type with this C number.
     Object(u16),
+    /// C `GLYPH_INVISIBLE`: the mark of a monster she does not see.
+    Invisible,
 }
 
 /// Structured observable game events emitted to the UI/presentation layer.
@@ -77,10 +79,23 @@ pub enum GameEvent {
         expltype: u8,
         squares: Vec<(Coord, u8)>,
     },
+    /// The second half of `really_done` ran. `xlog` is C's extended line of the end
+    /// (the file `xlogfile`), which a host may drop.
+    GameEnded {
+        xlog: String,
+    },
+    /// The host's bones of `bonesid` were taken (C `delete_bonesfile`): it deletes them.
+    BonesTaken {
+        bonesid: String,
+    },
+    /// Bones were made (C `savebones`): the host keeps `file` under `bonesid`.
+    BonesMade {
+        bonesid: String,
+        file: String,
+    },
     /// A brief effect on squares the hero sees: C `shieldeff`, or another
     /// `tmp_at` or `flash_glyph_at` that is neither a ray, a blast nor a
     /// flight. A frontend may leave it out.
-    // not modelled: the call sites of shieldeff, tmp_at and flash_glyph_at emit none yet (M8)
     /// C `display_file`: a text of the game that the frontend shows by its name.
     ShowFile {
         name: String,
@@ -138,6 +153,10 @@ pub enum GameEvent {
     DoorToggled {
         coord: Coord,
         new_state: DoorState,
+        /// The door's line with its place before it (C `set_msg_xy`); `None`
+        /// when the frontend words it from `new_state`.
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        told: Option<String>,
     },
     ItemPickedUp {
         actor: ActorId,

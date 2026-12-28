@@ -14,7 +14,7 @@ use crate::mkobj::species::Mndx;
 use crate::monmove::flags::nodiag;
 use crate::monmove::gait::gait;
 use crate::monmove::isok;
-use crate::world::{say, SimulationWorld};
+use crate::world::SimulationWorld;
 
 impl SimulationWorld {
     /// `find_misc`'s polymorph trap on or next to `mon`, for one that can
@@ -86,7 +86,11 @@ impl SimulationWorld {
             self.m_useup(mon, obj, events);
             if vismon {
                 let view = self.monster_view(mon);
-                say(events, &Messages::mon_suddenly_mutates(&view, self.locale));
+                self.say_of(
+                    events,
+                    mon,
+                    &Messages::mon_suddenly_mutates(&view, self.locale),
+                );
             }
             NC_SHOW_MSG
         };
@@ -150,8 +154,9 @@ impl SimulationWorld {
             let verb = Messages::locomotion(ptr, Messages::jump_verb(self.locale), self.locale);
             let name = tseen.then(|| self.trapname(ttyp));
             let view = self.augmented_view(mon); // Some_Monnam
-            say(
+            self.say_of(
                 events,
+                mon,
                 &Messages::jumps_onto_trap(&view, &verb, name.as_deref(), self.locale),
             );
         }

@@ -216,7 +216,6 @@ impl SimulationWorld {
 
     /// Picks up `count` of `obj` from the floor or the engulfer, 0 for all of
     /// it. `telekinesis`: not directly by hand.
-    // not modelled: `fix_ghostly_obj` (M8)
     // C: pickup.c pickup_object
     pub(crate) fn pickup_object(
         &mut self,
@@ -371,20 +370,24 @@ impl SimulationWorld {
         if gold {
             let prefix = self.load_prefix(container.is_some());
             let line = self.prinv_gold(prefix.as_deref(), count);
-            return say(events, &line);
+            say(events, &line);
+        } else {
+            events.push(GameEvent::ItemPickedUp {
+                actor: self.player_id,
+                item: obj,
+            });
+            self.pickup_prinv(obj, count, container.is_some(), events);
         }
-        events.push(GameEvent::ItemPickedUp {
-            actor: self.player_id,
-            item: obj,
-        });
-        self.pickup_prinv(obj, count, container.is_some(), events);
+        if container.is_none() && self.arena.items.contains_key(obj) {
+            self.fix_ghostly_obj(obj, events);
+        }
     }
 
     /// C `pick_obj(otmp)`: `otmp` leaves the floor or the engulfer for the
     /// pack, by way of the bill if it lies in a shop; one taken from outside
     /// its shop is a burglary. The object it ended up in.
-    // not modelled: newsym of its square, which the
-    // clients draw from the world (M8)
+    // decided: C draws newsym of its square, which the clients draw from the world: the frontends
+    // draw the screen from the world at each step
     // C: pickup.c pick_obj
     pub(crate) fn pick_obj(&mut self, otmp: ItemId, events: &mut Vec<GameEvent>) -> ItemId {
         let at = self.get_obj_location(otmp);

@@ -42,8 +42,8 @@ impl SimulationWorld {
     /// she has teleport control and is not stunned. Whether it asked: then
     /// [`Self::answer_teleport`] goes on, and does what `after` says.
     ///
-    /// `m` before the command is for the debug mode's menu; without that mode C drops it.
-    // not modelled: that menu (`levTport_menu`), which "?" opens too (M8)
+    // decided: C goes to its menu at once for `m` before `^V`: a debug command, for C's
+    // developers
     // C: teleport.c level_tele
     pub(crate) fn level_tele(&mut self, after: TeleportAfter, events: &mut Vec<GameEvent>) -> bool {
         let sokoban = self.current_branch == BranchId::Sokoban;
@@ -71,12 +71,12 @@ impl SimulationWorld {
     }
 
     /// The answer to "To what level do you want to teleport?", `None` for
-    /// Escape; `trycnt` counts the questions. The next question, if any.
+    /// Escape; `trycnt` counts the questions, `after` is what follows. The next question, if any.
     // C: teleport.c level_tele
     pub(crate) fn level_tele_answer(
         &mut self,
         buf: Option<&str>,
-        trycnt: u32,
+        (trycnt, after): (u32, TeleportAfter),
         events: &mut Vec<GameEvent>,
     ) -> Option<TeleportStage> {
         if buf == Some("*") {
@@ -90,10 +90,7 @@ impl SimulationWorld {
         }
         let buf = buf?; // cancelled
         if self.wizard() && buf == "?" {
-            let (mut destlev, mut destdnum) = (0, 0);
-            // not modelled: the level picked from the menu: `force_dest` and
-            // the Amulet for the endgame (interface, M8)
-            let _ = self.print_dungeon(true, &mut destlev, &mut destdnum, events);
+            self.ask_level_port(after);
             return None;
         }
         let newlev = match self.lev_by_name(buf) {
@@ -187,8 +184,6 @@ impl SimulationWorld {
 
     /// `level_tele` above the dungeon: how she comes back to the surface;
     /// `None` if the game is over.
-    // not modelled: u.uz of the death, the surface or heaven, and no bones
-    // there (M8)
     // C: teleport.c level_tele
     fn level_tele_skyward(
         &mut self,
@@ -227,7 +222,12 @@ impl SimulationWorld {
                 "teleported out of the dungeon and fell to {uhis} death"
             ))
         };
+        // the place of her death, which also has no bones
+        self.ending.outside = Some(if newlev <= -10 { -10 } else { 0 });
         events.extend(self.end_game(EndHow::Died, killer));
+        if self.ending.game.is_none() {
+            self.ending.outside = None;
+        }
         // can only get here via life-saving; the hero has left the dungeon
         self.ending.game.is_none().then_some(SurfaceBy::LifeSaved)
     }
@@ -250,7 +250,8 @@ impl SimulationWorld {
         };
         // if invocation did not yet occur, teleporting into the last level
         // of Gehennom is forbidden
-        if self.inhell() && !self.plight.uevent.invoked && newlev >= deepest {
+        let barred = self.inhell() && !self.plight.uevent.invoked;
+        if !self.wizard() && barred && newlev >= deepest {
             newlev = deepest - 1;
             say(events, Messages::tele_sorry(self.locale));
         }

@@ -98,7 +98,7 @@ impl SimulationWorld {
             A::Wear(_) | A::PutOn { .. } | A::Remove(_) | A::TakeOff(_) => true,
             A::Eat(_) | A::Read(_) | A::Apply(_) | A::Rub(_) | A::Dip { .. } => true,
             A::ZapSelectedWand { .. } | A::BreakWand(_) | A::EngraveWith { .. } => true,
-            A::Invoke(_) | A::Sacrifice(_) => true,
+            A::Invoke(_) | A::Sacrifice(_) | A::EngraveAsk(Some(_)) => true,
             A::NameItem { .. } | A::CallType { .. } => true,
             _ => false,
         };

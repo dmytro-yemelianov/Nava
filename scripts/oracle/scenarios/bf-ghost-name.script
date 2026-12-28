@@ -1,0 +1,26 @@
+; bf-ghost-name: a ghost takes no other name
+@end
+@turns
+@cap 800
+@want ^call bones got
+@nowizard
+@magic
+@retry 40
+@bones bn-ghost
+@seed 361549872
+key ^V
+line 8
+setup
+probe
+log on
+key .
+yn-default y
+key >
+jump 11 5
+key C
+pick m
+key m
+key .
+line Casper
+key .
+repeat 40 key \s

@@ -239,8 +239,9 @@ impl SimulationWorld {
     ) {
         if ctx.0 {
             let view = self.monster_view(mon);
-            say(
+            self.say_of(
                 events,
+                mon,
                 &Messages::armor_bursts(&view, &what, ctx.1, self.locale),
             );
         } else if let (Some(sound), Some(you)) = (heard, self.you_hear()) {

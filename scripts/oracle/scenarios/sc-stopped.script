@@ -1,0 +1,19 @@
+; sc-stopped: q at the disclosure: no list
+@end
+@turns
+@cap 800
+@want Do you want your possessions
+@nowizard
+@magic
+@record others.record
+setup
+probe
+log on
+key .
+yn-default y
+key .
+key z
+yn $
+yn .
+yn q
+repeat 40 key \s

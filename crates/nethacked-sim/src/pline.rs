@@ -42,8 +42,8 @@ impl SimulationWorld {
 
     /// The lines a command told the hero: one said after the flagged line
     /// clears `iflags.last_msg`, as C's `pline` does (pline.c:281).
-    // not modelled: the `vision_recalc` of a view left dirty before a line
-    // (pline.c:266-272): the engine's lines are told after the deed (M8)
+    // decided: C calls vision_recalc and flushes the screen before a line (pline.c:266-272):
+    // the terminal, which each frontend draws at each step
     // C: pline.c pline
     pub(crate) fn lines_told(&mut self, events: &[GameEvent]) {
         if self.last_msg(events) == PlnMsg::Unknown {

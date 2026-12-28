@@ -6,12 +6,13 @@ use nethacked_arena::DLevel;
 use nethacked_core::skills::{can_advance, can_advance_freely, next_level};
 use nethacked_core::{ActionAst, Reply};
 use nethacked_i18n::{Locale, Messages};
-use nethacked_types::{Coord, Direction, ItemClass, RingHand, Skill};
+use nethacked_types::{Coord, Direction, ItemClass, RingHand, Skill, COLNO, ROWNO};
 
 use super::keys::{direction, Command};
 use crate::events::GameEvent;
 use crate::options::{PARANOID_CONFIRM, PARANOID_PRAY, PARANOID_QUIT};
 use crate::question::{TeleportAfter, TeleportStage, WholeWord};
+use crate::uhitm::Shown;
 use crate::weapon::is_pole;
 use crate::world::SimulationWorld;
 
@@ -97,20 +98,13 @@ fn applied(answers: &[&str], world: &SimulationWorld) -> Option<Command> {
     (item.class == ItemClass::Wand).then_some(Command::Act(ActionAst::Apply(index)))
 }
 
-/// `E` with the fingers or an object, and the text C was given, if it asked
-/// for one.
+/// `E` with the fingers or an object; the engine asks for the text.
 // C: engrave.c doengrave
 fn engraving(answers: &[&str], world: &SimulationWorld) -> Option<Command> {
-    let text = answers.iter().find_map(|a| a.strip_prefix("line "));
-    let text = text.unwrap_or_default().to_string();
-    let medium = nethacked_core::EngravingMedium::Dust;
     Some(Command::Act(match answers.first() {
         // with no answer she was refused before the question
-        Some(&"yn -") | None => ActionAst::Engrave { text, medium },
-        letter => ActionAst::EngraveWith {
-            item_index: index_of(letter, world)?,
-            text,
-        },
+        Some(&"yn -") | None => ActionAst::EngraveAsk(None),
+        letter => ActionAst::EngraveAsk(Some(index_of(letter, world)?)),
     }))
 }
 
@@ -155,8 +149,11 @@ fn extended_magic(answers: &[&str], world: &SimulationWorld) -> Option<Command> 
         "ext name" => return named(answers, world),
         // C: end.c disclose, whose questions the agent asks: its test
         // `disclose_lists_api` plays these scenes
+        "ext quit" if world.quit_leaves_tutorial() => {
+            Command::NotPorted("disclose", "the agent asks it: disclose_lists_api")
+        }
         "ext quit" if !agreed(whole_quit, really, answers, world) => Command::Inventory,
-        "ext quit" => Command::NotPorted("disclose", "M8c"),
+        "ext quit" => Command::NotPorted("disclose", "the agent asks it: disclose_lists_api"),
         _ => return None,
     })
 }
@@ -343,6 +340,23 @@ pub(super) fn browses(m: &str) -> bool {
         goals.any(|known| goal.starts_with(known))
             || [object, monster].iter().any(|own| goal.starts_with(own))
     })
+}
+
+/// The squares `m` goes through: hers first, then those where the map shows a
+/// monster, the nearest first.
+// C: getpos.c gather_locs, cmp_coord_distu, gather_locs_interesting GLOC_MONS
+pub(super) fn cursor_monsters(w: &SimulationWorld) -> Vec<Coord> {
+    let hero = w.hero_coord();
+    let squares = (1..COLNO).flat_map(|x| (0..ROWNO).map(move |y| Coord::new_unchecked(x, y)));
+    // a long worm's tail is no stop
+    let head = |at: Coord| w.m_at(at).is_none_or(|m| w.arena.actors[m].coord == at);
+    let mut mons: Vec<Coord> = squares
+        .filter(|&at| at != hero && matches!(w.glyph_at(at), Shown::Monster(_)) && head(at))
+        .collect();
+    let far = |at: &Coord| at.x.abs_diff(hero.x).max(at.y.abs_diff(hero.y));
+    mons.sort_by_key(|at| (far(at), at.y, at.x));
+    mons.insert(0, hero);
+    mons
 }
 
 /// Where the cursor starts: on what a wielded polearm can hit, else on her.

@@ -57,6 +57,10 @@ pub(super) fn set(store: &mut Store, change: Change, out: &mut SetOutcome) -> bo
         "sortloot" => sortloot(o, change, out),
         "sortvanquished" => sortvanquished(o, change, out),
         "whatis_coord" => whatis_coord(o, change, out),
+        "whatis_filter" => whatis_filter(o, change, out),
+        "disclose" => super::end::disclose(o, change, out),
+        "scores" => super::end::scores(o, change, out),
+        "playmode" => super::end::playmode(o, change, out),
         _ => false,
     }
 }
@@ -111,10 +115,10 @@ fn starts_with(word: &str, start: &str) -> bool {
         .is_some_and(|p| p.eq_ignore_ascii_case(start))
 }
 
-// not modelled: the escapes of the symbol (`\x41`, `^A`), the config file's (M8c)
 // C: options.c optfn_boulder
 fn boulder(o: &mut Options, change: Change, out: &mut SetOutcome) -> bool {
-    let Some(c) = required(change, out).and_then(|v| v.chars().next()) else {
+    let Some(c) = required(change, out).and_then(|v| super::escapes::escapes(v).chars().next())
+    else {
         return false;
     };
     let monster = nethacked_data::symbols::MONSTER_CLASS_SYMS
@@ -331,6 +335,22 @@ fn whatis_coord(o: &mut Options, change: Change, out: &mut SetOutcome) -> bool {
     };
     match value.chars().next().map(|c| c.to_ascii_lowercase()) {
         Some(c @ ('n' | 'c' | 'f' | 'm' | 's')) => o.whatis_coord = c,
+        _ => return unknown(change.info.name, value, out),
+    }
+    true
+}
+
+// C: options.c optfn_whatis_filter
+fn whatis_filter(o: &mut Options, change: Change, out: &mut SetOutcome) -> bool {
+    if change.negated {
+        o.getpos.filter = 'n';
+        return true;
+    }
+    let Some(value) = required(change, out) else {
+        return false;
+    };
+    match value.chars().next().map(|c| c.to_ascii_lowercase()) {
+        Some(c @ ('n' | 'v' | 'a')) => o.getpos.filter = c,
         _ => return unknown(change.info.name, value, out),
     }
     true

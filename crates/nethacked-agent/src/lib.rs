@@ -20,8 +20,10 @@ mod ending;
 mod endpages;
 mod filters;
 pub mod getobj;
+pub mod getpos_keys;
 mod here;
-pub mod host_time;
+pub mod host_store;
+mod host_time;
 pub mod jsonrpc;
 pub mod kept;
 pub mod keymap;
@@ -52,6 +54,7 @@ mod stage_monster;
 mod stage_question;
 mod stage_rooms;
 mod stage_terrain;
+pub use getpos_keys::{goodpos_cell, CursorStep, GetposCursor, MarkStyle};
 pub use pettype::{choose_new_game, parse_new_game, parse_pettype};
 pub mod chooser;
 pub mod status;
@@ -83,6 +86,7 @@ pub use command::{
 };
 pub use commands::{parse_action, parse_character, role_of, ActionArgs, ZAP_ENERGY};
 pub use getobj::{ask_item, Answers, Fit, ItemPick, ItemQuery};
+pub use host_store::{score_list, BonesChange, HostFiles};
 pub use jsonrpc::{handle_jsonrpc_request, run_jsonrpc_server};
 pub use kept::KeptOptions;
 pub use keymap::{
@@ -102,7 +106,7 @@ pub use question::QUESTION_STEP_ACTIONS;
 pub use save::SAVE_FORMAT_VERSION;
 pub use session::AgentSession;
 pub use status::Status;
-pub use topten::{insert_entry, parse_record, record_text, TopTenEntry};
+pub use topten::{insert_entry, parse_record, prscore, record_text, TopTenEntry};
 
 #[cfg(test)]
 mod tests {

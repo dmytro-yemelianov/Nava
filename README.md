@@ -11,7 +11,11 @@ NetHackED is a Rust reimplementation of selected **NetHack** mechanics (derived 
 ![NetHackED in the browser](docs/images/play-pixel.png)
 
 
-**Status: work in progress.** Of 543 player-visible NetHack 5.0 features audited against the C source, 417 work as in C, 117 are partial and 9 are missing. It has all 383 NetHack monster species as data (generated from the C source), all 440 object types and 33 artifacts. See the [parity tables](docs/parity/README.md) and the [roadmap](docs/roadmap.md).
+**Status: work in progress.** Of 543 player-visible NetHack 5.0 features audited against the C source, 525 work as in C, 13 are partial and 5 are missing. It has all 383 NetHack monster species as data (generated from the C source), all 440 object types and 33 artifacts. See the [parity tables](docs/parity/README.md) and the [roadmap](docs/roadmap.md).
+
+**Next: v0.19.0 (M8c, the end and the bones).** A death or a quit asks what to disclose, draws the tombstone and writes the list of scores (`#` on the start screen). A dead hero's level stays as bones, as in C, for a later hero to find, in the terminal, the page and the APIs. A new player is offered the tutorial, and `!` on the start screen (`-X` in the terminal) begins the explore mode. Blows, rays and explosions show briefly on the map (less motion in the browser turns them off), the cursor takes the keys of C's, `O` has more options of the screen (`color`, `dark_room`, `hilite_pile`, `lit_corridor`, `showdamage`), and the page asks for the hero's name.
+
+What is left for 1.0 is in the [roadmap](docs/roadmap.md#what-10-still-needs).
 
 **Latest release: [v0.18.0](https://github.com/dmytro-yemelianov/NetHackED/releases/tag/v0.18.0) (M8b, options, interface and help).** `O` opens C's menu of options and `@` turns autopickup on and off. The options rule what is picked up and what is left (exceptions by pattern included), the order of the pack and its letters, the paranoid questions, what `f` fires with (fire-assist), what a locked door or box asks (autounlock) and what is said on the way, and they are kept for the next game. A hero can start blind, deaf, nudist or pauper, or be rerolled. An object, a square and a class of things each have their menu, `D` drops by kind, `^A` repeats the last command and the prefix `m` asks first. `/` and `;` tell what is on the map and look it up in C's encyclopedia, and `?`, `&`, `#history`, `#version` and `#lookaround` work.
 

@@ -1,0 +1,27 @@
+; bn-ghost: a ghost over her things, with everything resetobjs changes
+@end
+@turns
+@cap 800
+@want ^call bones saved
+@nowizard
+@magic
+@retry 40
+@pet dog
+key ^V
+line 9
+setup
+set forget 1
+set spell force_bolt 1
+identify
+line nothing
+key ^G
+line Medusa
+yn y
+probe
+log on
+key .
+yn-default y
+key z
+yn $
+yn .
+repeat 40 key \s

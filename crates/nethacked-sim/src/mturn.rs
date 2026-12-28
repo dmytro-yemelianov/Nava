@@ -5,6 +5,9 @@
 //! walks into a pet.
 
 mod chug;
+mod chug_rest;
+#[cfg(test)]
+mod covetous_tests;
 mod dig;
 mod dochug_tests;
 mod doors;

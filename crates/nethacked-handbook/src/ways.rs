@@ -89,7 +89,7 @@ fn at<'a, V: Default>(list: &'a mut Vec<((String, String), V)>, key: (&str, &str
 
 /// The world of a new game's dungeon, with nothing of its own on the level.
 pub(crate) fn game(seed: u64) -> SimulationWorld {
-    let mut world = SimulationWorld::new_with_seed(seed);
+    let mut world = crate::untold(seed);
     world.init_dungeons();
     let hero = world.player_id;
     world.arena.items.clear();
@@ -123,7 +123,7 @@ fn load(
 
 /// The level files of the special level `proto`: its own, one of `variants`,
 /// or one for each role. A level with no file in the data has none: C makes the
-/// rogue level in code, and the tutorial's files are not extracted.
+/// rogue level in code, and the handbook leaves the tutorial out.
 // C: mkmaze.c makemaz
 fn files<'a>(proto: &str, variants: u8, roles: &'a [Role]) -> Vec<(String, Option<&'a Role>)> {
     if let Some(part) = proto.strip_prefix("x-") {
@@ -134,7 +134,8 @@ fn files<'a>(proto: &str, variants: u8, roles: &'a [Role]) -> Vec<(String, Optio
         0 => vec![format!("{proto}.lua")],
         _ => (1..=variants).map(|n| format!("{proto}-{n}.lua")).collect(),
     };
-    let there = |name: &String| LEVEL_FILES.iter().any(|f| f.0 == name);
+    let there =
+        |name: &String| !name.starts_with("tut-") && LEVEL_FILES.iter().any(|f| f.0 == name);
     names
         .into_iter()
         .filter(there)

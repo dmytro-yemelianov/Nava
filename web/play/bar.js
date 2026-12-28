@@ -34,7 +34,9 @@ function promptBar(p, w, fp) {
   if (p.kind === 'Menu') return p.view ? menuBar(p, w) : null;
   if (p.kind === 'Text') return bar('text', [key('Enter', w.ok), esc]);
   if (p.kind === 'Direction') {
-    return bar('direction', [key('?'), esc], DIRS.map(([k, l], i) => ({ ...key(k, l), ...(fp && AHEAD[i] ? { code: `Numpad${AHEAD[i]}` } : {}) })));
+    // `_` picks a far square where the engine takes it (C getdir, `#therecmdmenu`)
+    const far = p.prompt.id === 'getdir:therecmdmenu' ? [key('_')] : [];
+    return bar('direction', [key('?'), ...far, esc], DIRS.map(([k, l], i) => ({ ...key(k, l), ...(fp && AHEAD[i] ? { code: `Numpad${AHEAD[i]}` } : {}) })));
   }
   if (p.kind === 'Position') return bar('position', [key('.', w.here), esc]);
   if (p.kind === 'Page') return bar('page', [key(' ', w.more), esc]);
@@ -49,20 +51,21 @@ function promptBar(p, w, fp) {
   return bar('yesno', [...[...choices].map((c) => key(c, names[c] ?? c)), esc]);
 }
 
-// Before the hall's portraits: `hall` is { pet, saved }, what the pet's button says and the saves.
-function hallBar({ pet, fruit, saved }, w) {
+// Before the hall's portraits: `hall` is what the buttons of the pet, the fruit, the explore mode
+// and the scores say, and the saves.
+function hallBar({ pet, fruit, saved, explore, tutorial, scores }, w) {
   return bar('hall', [key('ArrowLeft', '←'), key('Enter', w.begin), key('ArrowRight', '→')],
-    [key('p', pet), key('%', fruit), key('*', w.any), ...saved.map((name, i) => key(String(i + 1), name))]);
+    [key('p', pet), key('%', fruit), key('!', explore), key('^', tutorial), key('#', scores), key('*', w.any), ...saved.map((name, i) => key(String(i + 1), name))]);
 }
 
 // The choice of a character: `choice` is what choice.js says it waits for.
-function choiceBar({ yesno, paged, rows, pet, fruit, saved, typing }, w) {
+function choiceBar({ yesno, paged, rows, pet, fruit, saved, typing, explore, tutorial, scores }, w) {
   if (typing !== undefined) return bar('text', [key('Enter', w.ok), key('Escape', w.esc)]);
   const answers = yesno ? [['y', w.yes], ['n', w.no], ['a', w.all], ['q', w.quit]] : [['Enter', w.ok], ['Escape', w.esc]];
   const turns = paged ? [key('<', '‹'), key('>', '›')] : [];
   return bar(
     'choice',
-    [...turns, ...answers.map(([k, l]) => key(k, l)), key('=', pet), key('%', fruit), ...saved.map((name, i) => key(String(i + 1), name))],
+    [...turns, ...answers.map(([k, l]) => key(k, l)), key('=', pet), key('%', fruit), key('!', explore), key('^', tutorial), key('#', scores), ...saved.map((name, i) => key(String(i + 1), name))],
     rows.map((k) => key(k)),
   );
 }
@@ -77,9 +80,13 @@ export function barFor(state, words, { hall = null, fp = false, help = false, ch
   if (help) return bar('page', [key(' ', w.more), key('Escape', w.esc)]);
   if (hall) return hallBar(hall, w);
   if (choice) return choiceBar(choice, w);
-  if (state.mode === 'pick' || state.mode === 'ended' || state.mode === 'saved') return null;
-  const more = state.messages.length || state.mode === 'over' || state.mode === 'overlay';
+  if (state.mode === 'pick') return null;
+  const more = state.messages.length || state.mode === 'over' || state.mode === 'overlay' || state.mode === 'scores';
   if (more || (state.mode === 'prompt' && state.overlay)) return bar('page', [key(' ', w.more), key('Escape', w.esc)]);
+  if (state.mode === 'keep') return bar('yesno', [key('y', w.yes), key('n', w.no), key('Escape', w.esc)]);
+  // the end's last line takes `d` or any other key, and so does the saved game's
+  if (state.mode === 'ended') return bar('page', [key('d', w.dumplog), key(' ', w.newGame)]);
+  if (state.mode === 'saved') return bar('page', [key(' ', w.more)]);
   if (state.mode === 'prompt') return promptBar(state.pending, w, fp);
   // What fits now comes first; the rest fits always. Where something is underfoot one can look.
   const now = (state.actions ?? []).filter((n) => w[n]);

@@ -13,7 +13,7 @@ use nethacked_arena::{ItemId, ItemLocation};
 use nethacked_core::{ActionAst, Reply};
 use nethacked_data::ItemKindId as K;
 use nethacked_sim::end::EndHow;
-use nethacked_sim::oracle::{self, replay_turns_from, TraceEvent, TurnReport};
+use nethacked_sim::oracle::{self, replay_turns_from, TurnReport};
 use nethacked_sim::{GameEvent, SimulationWorld};
 use nethacked_types::{BranchId, Coord, Direction, Tile, TrapType};
 
@@ -55,32 +55,12 @@ fn the_traces_of_the_end_agree_whole() {
         ("end-fake-known-high", 1),
         ("end-fake-known-low", 1),
         ("end-fake-known-other", 1),
+        ("end-offer-moloch", 1),
+        ("end-offer-moloch-life", 1),
     ] {
         let r = replay(name);
         let done = (r.agreed, r.played, r.stopped.is_none());
         assert_eq!(done, (commands, commands, true), "{name}: {}", r.summary());
-    }
-}
-
-/// The others stop where C goes on into what the engine has not: `can_make_bones`' draw
-/// (bones.c, M8).
-#[test]
-fn the_other_traces_of_the_end_stop_at_a_named_call() {
-    let bones = "C made 1 draws Rust did not";
-    for name in ["end-offer-moloch", "end-offer-moloch-life"] {
-        let r = replay(name);
-        let d = r.difference.as_ref().expect(name);
-        assert_eq!((r.agreed, d.stub), (0, None), "{name}");
-        assert!(d.text.ends_with(bones), "{name}: {}", d.text);
-    }
-    for name in ["end-offer-moloch", "end-offer-moloch-life"] {
-        let t = oracle::load(name);
-        let site = |e: &TraceEvent| match e {
-            TraceEvent::Rng(draw) => Some(draw.site.clone()),
-            _ => None,
-        };
-        let last = t.events.iter().rev().find_map(site).unwrap();
-        assert!(last.starts_with("can_make_bones"), "{name}: {last}");
     }
 }
 
@@ -151,6 +131,7 @@ fn takes_the_amulet(w: &mut SimulationWorld) -> ItemId {
     assert!(bearer.is_some_and(|m| m != w.player_id));
     w.arena.items[amulet].location = ItemLocation::CarriedBy(w.player_id);
     w.attack.made_amulet = true;
+    w.progress.history.amulet_wish = true; // the wish of its first pickup is not this test's
     amulet
 }
 
@@ -255,4 +236,23 @@ fn from_the_vibrating_square_to_her_own_altar() {
     assert_eq!(act(&mut again, offer), events);
     let won = saved_and_loaded(&again);
     assert!(won.plight.uevent.ascended && won.plight.uevent.invoked);
+}
+
+/// The extended log's two times are UTC's, though the engine's clock is the host's local one.
+// C: topten.c writexlentry; calendar.c timet_to_seconds
+#[test]
+fn the_extended_log_has_utc_times() {
+    let mut w = one_hero::new(3);
+    let local = 1_800_000_000;
+    w.set_utc_offset(7200);
+    w.start_session(local);
+    let events = w.end_game(EndHow::Starving, nethacked_sim::Killer::by("starvation"));
+    let xlog = events.iter().find_map(|e| match e {
+        nethacked_sim::GameEvent::GameEnded { xlog } => Some(xlog.clone()),
+        _ => None,
+    });
+    let xlog = xlog.expect("the end is logged");
+    let utc = local - 7200;
+    let times = [format!("starttime={utc}\t"), format!("endtime={utc}\t")];
+    assert!(times.iter().all(|t| xlog.contains(t)), "{xlog}");
 }

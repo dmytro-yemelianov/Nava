@@ -126,7 +126,7 @@ impl CharacterChoice {
 
     // C: role.c genl_player_setup
     // not modelled: `iflags.renameallowed`, "Not yet; choose another name", of the interfaces
-    // that let her (M8)
+    // that let her: its question for a name is a frontend's
     fn confirm_menu(&self, locale: Locale) -> Vec<Line> {
         let [_, yes, no] = Messages::is_this_ok(locale);
         let mut menu = self.plsel_startmenu(locale);

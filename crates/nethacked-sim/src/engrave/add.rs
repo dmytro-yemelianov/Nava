@@ -26,10 +26,10 @@ impl SimulationWorld {
 
     /// "Do you want to add to the current engraving?"
     // C: part of `doengrave` (engrave.c)
-    pub(super) fn ask_to_add(&mut self, de: Doengrave, text: &str) {
+    pub(super) fn ask_to_add(&mut self, de: Doengrave, text: Option<&str>) {
         let ask = MagicAsk::AddToEngraving {
             writing: Box::new(de),
-            text: text.into(),
+            text: text.map(str::to_string),
         };
         let prompt = Messages::add_to_engraving(self.locale).into();
         self.ask_magic(ask, prompt, Vec::new());
@@ -39,7 +39,7 @@ impl SimulationWorld {
     // C: part of `doengrave` (engrave.c)
     pub(crate) fn answer_add_to_engraving(
         &mut self,
-        (de, text): (Doengrave, &str),
+        (de, text): (Doengrave, Option<&str>),
         reply: &Reply,
         events: &mut Vec<GameEvent>,
     ) {
@@ -50,6 +50,22 @@ impl SimulationWorld {
         self.command_time(took);
     }
 
+    /// The line she gave; Escape is an empty one.
+    // C: part of `doengrave` (engrave.c), its getlin
+    pub(crate) fn answer_engrave_what(
+        &mut self,
+        de: Doengrave,
+        reply: &Reply,
+        events: &mut Vec<GameEvent>,
+    ) {
+        let text = match reply {
+            Reply::Text(text) => text,
+            _ => "",
+        };
+        let took = self.engrave_text(de, text, events);
+        self.command_time(took);
+    }
+
     /// The rest of `doengrave` when what was there stays or goes: whether it
     /// takes the move.
     // C: engrave.c doengrave
@@ -57,11 +73,14 @@ impl SimulationWorld {
         &mut self,
         mut de: Doengrave,
         add: bool,
-        text: &str,
+        text: Option<&str>,
         events: &mut Vec<GameEvent>,
     ) -> bool {
         match self.add_or_wipe_out(&mut de, add, events) {
-            Ok(eow) => self.engrave_text(de, eow, text, events),
+            Ok(eow) => {
+                de.eow = eow;
+                self.engrave_what(de, text, events)
+            }
             Err(took) => took,
         }
     }

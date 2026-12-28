@@ -157,11 +157,13 @@ impl SimulationWorld {
     }
 
     /// C `start_engulf`; `end_engulf` only takes its picture off.
-    // not modelled: her picture over the monster, `tmp_at` (M8)
     // C: uhitm.c start_engulf, end_engulf
     fn start_engulf(&mut self, mdef: ActorId, how: Engulfer, events: &mut Vec<GameEvent>) {
         if !self.invisible() {
             self.map_location(self.hero_coord());
+            if let Some(glyph) = self.brief_monster(self.youmonst_data()) {
+                self.flash_glyph_at(self.arena.actors[mdef].coord, glyph, events);
+            }
         }
         let whom = self.mon_nam(&self.arena.actors[mdef]);
         say(events, &Messages::you_take_in(how, &whom, self.locale));

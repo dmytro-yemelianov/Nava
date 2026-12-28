@@ -312,7 +312,7 @@ altarmask = { rust = "Tile::Altar", seen = "crates/nethacked-types/src/tile.rs T
 "gm.min_rx" = { rust = "found.min_rx", seen = "crates/nethacked-sim/src/mkmap/flood.rs min_rx" }
 "svl.level.flags.corrmaze" = { rust = "self.level.flags.corrmaze", seen = "crates/nethacked-sim/src/splev/map/maze.rs corrmaze" }
 # From the `map:` lines of report R1
-"sysopt.tt_oname_maxrank" = { rust = "TT_ONAME_MAXRANK", seen = "crates/nethacked-sim/src/mdeath/form.rs TT_ONAME_MAXRANK" }
+"sysopt.tt_oname_maxrank" = { rust = "TT_ONAME_MAXRANK", seen = "crates/nethacked-sim/src/topten/names.rs TT_ONAME_MAXRANK" }
 # From the `map:` lines of report V1
 "svl.lastseentyp" = { rust = "self.lastseen_sym({0})", seen = "crates/nethacked-sim/src/overview/recalc.rs lastseen_sym" }
 # From the `map:` lines of report N1
@@ -368,9 +368,18 @@ welcome = { rust = "SimulationWorld::welcome", seen = "crates/nethacked-sim/src/
 enter_explore_mode = { rust = "SimulationWorld::enter_explore_mode", seen = "crates/nethacked-sim/src/question/debug.rs enter_explore_mode" }
 paranoid_ynq = { rust = "SimulationWorld::paranoid_ynq", seen = "crates/nethacked-sim/src/question/word.rs paranoid_ynq" }
 # From the `map:` lines of report Y2
-gather_locs = { rust = "SimulationWorld::gather_locs_in_view", seen = "crates/nethacked-sim/src/getpos.rs gather_locs_in_view" }
+gather_locs = { rust = "SimulationWorld::gather_locs", seen = "crates/nethacked-sim/src/getpos/gather.rs gather_locs" }
 # From the `map:` lines of report F1
 doset = { rust = "SimulationWorld::ask_options", seen = "crates/nethacked-sim/src/question/options.rs ask_options" }
+# From the `map:` lines of report T1M1
+ask_do_tutorial = { rust = "ask_tutorial", seen = "crates/nethacked-sim/src/tutorial.rs ask_tutorial" }
+maybe_do_tutorial = { rust = "maybe_do_tutorial", seen = "crates/nethacked-sim/src/tutorial.rs maybe_do_tutorial" }
+tutorial = { rust = "tutorial", seen = "crates/nethacked-sim/src/tutorial.rs tutorial" }
+nhl_callback = { rust = "nhl_callback", seen = "crates/nethacked-sim/src/tutorial.rs nhl_callback" }
+nhl_gamestate = { rust = "nhl_gamestate", seen = "crates/nethacked-sim/src/tutorial/aside.rs nhl_gamestate" }
+free_tutorial = { rust = "game_comes_back", seen = "crates/nethacked-sim/src/tutorial/aside.rs game_comes_back" }
+# From the `map:` lines of report F3
+tty_askname = { rust = "nethacked_sim::askname::askname_line", seen = "crates/nethacked-sim/src/askname.rs askname_line" }
 
 [call]
 # M4 object state (X1)
@@ -831,7 +840,7 @@ mazexy = { rust = "self.mazexy({0})", seen = "crates/nethacked-sim/src/mkmaze/ma
 pick_vibrasquare_location = { rust = "self.pick_vibrasquare_location()", seen = "crates/nethacked-sim/src/mkmaze/maze.rs pick_vibrasquare_location" }
 mkportal = { rust = "self.mkportal({0}, {1}, {2}, {3})", seen = "crates/nethacked-sim/src/mkmaze/mod.rs mkportal" }
 is_exclusion_zone = { rust = "self.is_exclusion_zone({0}, {1}, {2})", seen = "crates/nethacked-sim/src/mkmaze/region.rs is_exclusion_zone" }
-get_rnd_toptenentry = { rust = "self.get_rnd_toptenentry()", seen = "crates/nethacked-sim/src/mdeath/form.rs get_rnd_toptenentry" }
+get_rnd_toptenentry = { rust = "self.get_rnd_toptenentry()", seen = "crates/nethacked-sim/src/topten/names.rs get_rnd_toptenentry" }
 Is_waterlevel = { rust = "self.is_waterlevel()", seen = "crates/nethacked-sim/src/dig/check.rs is_waterlevel" }
 Is_airlevel = { rust = "self.is_airlevel()", seen = "crates/nethacked-sim/src/dig/check.rs is_airlevel" }
 Is_firelevel = { rust = "self.is_firelevel()", seen = "crates/nethacked-sim/src/dig/check.rs is_firelevel" }

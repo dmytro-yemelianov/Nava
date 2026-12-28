@@ -1,0 +1,22 @@
+; ex-die-yes: she dies in the explore mode: no score, no bones
+@end
+@turns
+@cap 800
+@want Since you were in discover mode
+@nowizard
+@magic
+setup
+probe
+log on
+key .
+yn-default n
+key #
+ext exploremode
+yn y
+key .
+key z
+yn $
+yn .
+yn y
+yn y
+repeat 40 key \s

@@ -169,8 +169,9 @@ impl SimulationWorld {
             let who = monnam_cap(&self.monster_view(magr), self.locale);
             let goods = !self.minvent(magr).is_empty();
             let deaf = self.h_or_e(Prop::Deaf);
-            say(
+            self.say_of(
                 events,
+                magr,
                 &Messages::theft_remark(&who, deaf, goods, self.locale),
             );
             return self.seducer_leaves(magr, mhm, events);
@@ -221,8 +222,9 @@ impl SimulationWorld {
                 || "run".to_string(),
                 |d| Messages::locomotion(gait(d), "run", self.locale),
             );
-            say(
+            self.say_of(
                 events,
+                magr,
                 &Messages::runs_away_with(&who, &verb, buf, self.locale),
             );
         }

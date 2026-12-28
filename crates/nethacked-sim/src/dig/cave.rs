@@ -29,12 +29,26 @@ impl SimulationWorld {
         true
     }
 
+    /// The hero remembers her floor or a square near her as lit.
+    // C: dig.c rm_waslit
+    fn rm_waslit(&self) -> bool {
+        let here = self.hero_coord();
+        let (ux, uy) = (here.x as i32, here.y as i32);
+        let near = (ux - 2..ux + 3).flat_map(|x| (uy - 1..uy + 2).map(move |y| (x, y)));
+        // her own square is one of them, floor or not
+        near.filter_map(|(x, y)| isok(x, y))
+            .any(|at| self.level.waslit(at))
+    }
+
     /// C `mkcavepos(x, y, dist, waslit, rockit)`: one square becomes stone
     /// (`rockit`) or floor.
-    // not modelled: `rm_waslit` and the `waslit` it hands down, which the
-    // engine's squares do not remember (M8)
-    // C: dig.c mkcavepos, rm_waslit
-    fn mkcavepos(&mut self, (x, y): (i32, i32), rockit: bool, events: &mut Vec<GameEvent>) {
+    // C: dig.c mkcavepos
+    fn mkcavepos(
+        &mut self,
+        (x, y): (i32, i32),
+        (waslit, rockit): (bool, bool),
+        events: &mut Vec<GameEvent>,
+    ) {
         let Some(at) = isok(x, y) else { return };
         let tile = self.level.get_tile(at);
         if rockit {
@@ -54,6 +68,9 @@ impl SimulationWorld {
         self.level.set_seenv(at, 0);
         self.level.set_wall_info(at, 0); // C's doormask
         self.level.set_lit(at, !rockit); // dist < 3 always holds
+        if waslit {
+            self.level.set_waslit(at, !rockit);
+        }
         let new = if rockit { Tile::Stone } else { Tile::Room };
         self.level.set_tile(at, new);
         self.unblock_point(at);
@@ -64,6 +81,7 @@ impl SimulationWorld {
     fn mkcavearea(&mut self, rockit: bool, events: &mut Vec<GameEvent>) {
         let here: Coord = self.hero_coord();
         let corridor = *self.level.get_tile(here) == Tile::Corr;
+        let how = (self.rm_waslit(), rockit);
         say(events, Messages::cave_area(rockit, corridor, self.locale));
         let (ux, uy) = (here.x as i32, here.y as i32);
         // the area is wider than it is high
@@ -71,17 +89,20 @@ impl SimulationWorld {
             let (xmin, xmax, ymin, ymax) = (ux - dist, ux + dist, uy - 1, uy + 1);
             if dist < 2 {
                 for x in xmin + 1..xmax {
-                    self.mkcavepos((x, ymin), rockit, events);
-                    self.mkcavepos((x, ymax), rockit, events);
+                    self.mkcavepos((x, ymin), how, events);
+                    self.mkcavepos((x, ymax), how, events);
                 }
             }
             for y in ymin..=ymax {
-                self.mkcavepos((xmin, y), rockit, events);
-                self.mkcavepos((xmax, y), rockit, events);
+                self.mkcavepos((xmin, y), how, events);
+                self.mkcavepos((xmax, y), how, events);
             }
         }
         if !rockit && corridor {
             self.level.set_tile(here, Tile::Room);
+            if how.0 {
+                self.level.set_waslit(here, true);
+            }
         }
         self.vision.full_recalc = true; // everything changed
     }

@@ -23,6 +23,7 @@ mod gulpmu;
 mod inside;
 mod mm;
 mod passive;
+mod passive_freeze;
 mod passive_mon;
 mod zapped;
 
@@ -118,7 +119,7 @@ impl SimulationWorld {
     /// C `expels(mtmp, mdat, message)`: the engulfer `mon`, of the form
     /// `mdat` (C passes the old one after a change; `None`: its own), lets
     /// the hero out and steps beside her.
-    // not modelled: newsym (M8)
+    // decided: C draws newsym: the frontends draw the screen from the world at each step
     // C: mhitu.c expels
     pub fn expels(
         &mut self,
@@ -139,7 +140,11 @@ impl SimulationWorld {
                     Messages::you_get_out(Engulfer::Digests, self.locale),
                 );
             } else if enfolds(ptr) {
-                say(events, &Messages::unfolds_and_releases(&view, self.locale));
+                self.say_of(
+                    events,
+                    mon,
+                    &Messages::unfolds_and_releases(&view, self.locale),
+                );
             } else if let Some(attk) = attacktype_fordmg(ptr, AttackType::Engulf, None) {
                 let blast = match (is_whirly(ptr), attk.ad) {
                     (true, DamageType::Elec) => Blast::Sparks,

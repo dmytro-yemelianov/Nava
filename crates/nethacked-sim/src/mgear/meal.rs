@@ -11,7 +11,7 @@ use nethacked_types::DamageType;
 use super::props::res_to_mr;
 use crate::events::GameEvent;
 use crate::mkobj::species::Mndx;
-use crate::world::{say, SimulationWorld};
+use crate::world::SimulationWorld;
 
 use crate::mdeath::{NC_SHOW_MSG, NO_NC_FLAGS};
 
@@ -177,7 +177,11 @@ impl SimulationWorld {
         }
         if vis {
             let view = self.monster_view(mon);
-            say(events, &Messages::mon_turns_to_stone(&view, self.locale));
+            self.say_of(
+                events,
+                mon,
+                &Messages::mon_turns_to_stone(&view, self.locale),
+            );
         }
         self.monstone(mon, events);
     }
@@ -195,7 +199,11 @@ impl SimulationWorld {
         let eyes = self.ruleset.monster_for_actor(m).is_some_and(haseyes);
         if eyes && self.canseemon(m) {
             let view = self.monster_view(mon);
-            say(events, &Messages::mon_can_see_again(&view, self.locale));
+            self.say_of(
+                events,
+                mon,
+                &Messages::mon_can_see_again(&view, self.locale),
+            );
         }
     }
 
@@ -294,7 +302,7 @@ impl SimulationWorld {
                 } else {
                     Fading::Invisible
                 };
-                say(events, &Messages::mon_fades(&who, how, self.locale));
+                self.say_of(events, mon, &Messages::mon_fades(&who, how, self.locale));
             }
         }
         // no timeout but will eventually wear off
@@ -325,8 +333,9 @@ impl SimulationWorld {
         m.mintrinsics.0 |= intrinsic;
         if !had && self.canseemon(&self.arena.actors[mon]) {
             let view = self.monster_view(mon);
-            say(
+            self.say_of(
                 events,
+                mon,
                 &Messages::mon_gains_resistance(&view, gift, self.locale),
             );
         }

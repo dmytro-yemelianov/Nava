@@ -75,13 +75,22 @@ impl SimulationWorld {
         }
     }
 
+    /// C `u.uz` for the overview: none where she died outside the dungeon, as `level_tele` has her
+    /// on no level of it then.
+    fn overview_uz(&self) -> Option<DLevel> {
+        self.ending.outside.is_none().then(|| self.u_uz())
+    }
+
     /// The rows of [`Self::show_overview`]; `why` -1 is a menu of the levels.
     // C: dungeon.c show_overview
     pub fn overview_rows(&mut self, why: i32, reason: i32) -> Vec<OverviewRow> {
-        self.recalc_mapseen(); // lazy initialization
+        let uz = self.overview_uz();
+        if uz.is_some() {
+            self.recalc_mapseen(); // lazy initialization
+        }
         let mut rows = Vec::new();
         let mut lastdun = -1;
-        let endgame = self.lev_in_endgame(self.u_uz());
+        let endgame = uz.is_some_and(|uz| self.lev_in_endgame(uz));
         // the endgame levels come before the rest of the dungeon
         if endgame {
             self.traverse_mapseenchn(true, (why, reason), &mut lastdun, &mut rows);

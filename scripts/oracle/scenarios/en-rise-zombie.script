@@ -1,0 +1,17 @@
+; en-rise-zombie: a zombie kills her and she rises
+@end
+@turns
+@cap 800
+@want rises from the dead
+@nowizard
+@magic
+@retry 40
+setup
+key ^G
+line human zombie
+probe
+log on
+key .
+yn-default y
+repeat 60 keys ms
+repeat 40 key \s

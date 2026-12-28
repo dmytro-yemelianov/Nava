@@ -182,5 +182,63 @@ fn the_legend_is_told_when_it_is_set() {
     );
     let poor = page("legacy,pauper").expect("a pauper's legend");
     assert_ne!(poor, told);
-    assert_eq!(page("noblind"), None);
+    // on by default, as in C
+    assert_eq!(page("noblind"), Some(told));
+    assert_eq!(page("!legacy"), None);
+}
+
+/// What each role recognizes at the start, by types that no kit holds.
+// C: u_init.c u_init_role, knows_class, knows_object
+#[test]
+fn each_role_knows_the_types_of_its_case() {
+    use RoleId::*;
+    let all_weapons = [Barbarian, Knight, Valkyrie, Samurai];
+    let with_launchers = [Barbarian, Knight, Valkyrie, Samurai, Ranger];
+    let armor = [Barbarian, Knight, Valkyrie, Samurai, Monk];
+    let table: [(K, &[RoleId]); 8] = [
+        (K::AKLYS, &all_weapons),
+        (K::HALBERD, &[Knight, Samurai]),
+        (K::YA, &with_launchers),
+        (K::IRON_SHOES, &armor),
+        (K::SACK, &[Archaeologist, Rogue]),
+        (K::TOUCHSTONE, &[Archaeologist]),
+        (K::POT_FULL_HEALING, &[Healer]),
+        (K::WOODEN_HARP, &[Samurai]), // "koto"
+    ];
+    let roles = [
+        Archaeologist,
+        Barbarian,
+        Caveman,
+        Healer,
+        Knight,
+        Monk,
+        Priest,
+        Rogue,
+        Ranger,
+        Samurai,
+        Tourist,
+        Valkyrie,
+        Wizard,
+    ];
+    for role in roles {
+        let alignment = match role {
+            Knight | Samurai | Archaeologist => Alignment::Lawful,
+            Rogue => Alignment::Chaotic,
+            _ => Alignment::Neutral,
+        };
+        let w = started(
+            "noblind",
+            CharacterConfig {
+                alignment,
+                ..a(role, PetType::None)
+            },
+        );
+        for (kind, who) in &table {
+            assert_eq!(
+                w.oc_name_known(*kind),
+                who.contains(&role),
+                "{role:?} {kind:?}"
+            );
+        }
+    }
 }

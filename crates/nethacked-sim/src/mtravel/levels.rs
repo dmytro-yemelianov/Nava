@@ -94,7 +94,7 @@ impl SimulationWorld {
         } else if m.mon.meating != 0 || m.mon.mtrapped {
             if self.canseemon(m) {
                 let line = Messages::still_busy(&self.mon_nam(m), m.mon.meating != 0, self.locale);
-                say(events, &line);
+                self.say_of(events, mon, &line);
             }
             return false;
         } else if self.mon_has_amulet(mon) {

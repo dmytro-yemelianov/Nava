@@ -1,0 +1,17 @@
+; tu-save: save is not there in the tutorial
+@end
+@turns
+@cap 1200
+@log start
+@keep newgame_end
+@lua -
+@asktutorial
+@magic
+@want Entering the tutorial
+pick y
+cprobe
+log on
+key S
+key .
+key s
+repeat 10 key \s

@@ -17,14 +17,15 @@ use nethacked_scene::{
     AltarAlign, Axis, Cell, Creature, Feature, Level, Objects, Pos, Scene, Sense, Terrain, Theme,
     Trap, CONTRACT,
 };
+use nethacked_sim::question::BrowseView;
 use nethacked_sim::{Coord, SimulationWorld, COLNO, ROWNO};
 use nethacked_types::{Alignment, BranchId, TrapType};
 
-use crate::scene_detect::{detected_cells, detection};
+use crate::scene_detect::{detected_cells, detection, veil_under_water};
 use crate::scene_effects::{effects_of, Sight};
 use crate::scene_hero::{boots, build_hero, build_hud};
 use crate::scene_look::{creature_from_actor, def_look, imagined_look, seen_look};
-use crate::screen::worm_tails;
+use crate::screen::{detected_tails, worm_tails};
 use crate::session::AgentSession;
 
 /// Stateful scene translator that assigns monotonic `seq` numbers and privacy-safe
@@ -79,8 +80,8 @@ impl SceneTracker {
             if let Some(view) = &view {
                 detected_cells(world, view, &mut cells);
             }
-            let found = view.as_ref().map_or(&[][..], |view| &view.monsters);
-            let creatures = self.build_creatures(world, &perception, hero_coord, found);
+            let mut creatures = self.build_creatures(world, &perception, hero_coord, view.as_ref());
+            veil_under_water(world, &mut cells, &mut creatures);
             (cells, creatures)
         };
         Scene {
@@ -121,7 +122,9 @@ impl SceneTracker {
                     boots: boots(world),
                     look: &|o| seen_look(world, o),
                 };
-                scene.effects = effects_of(&session.last_events, &sight);
+                if !session.less_motion() {
+                    scene.effects = effects_of(&session.last_events, &sight);
+                }
             }
         }
         scene
@@ -132,7 +135,7 @@ impl SceneTracker {
         world: &SimulationWorld,
         (seen, spotted): &(HashSet<Coord>, HashSet<ActorId>),
         hero_coord: Coord,
-        found: &[(Coord, ActorId)],
+        view: Option<&BrowseView>,
     ) -> Vec<Creature> {
         let mut by_pos: BTreeMap<(usize, usize), (ActorId, Creature)> = BTreeMap::new();
         // By id: a square two share must show the same one every frame.
@@ -153,7 +156,7 @@ impl SceneTracker {
             }
         }
         // a detected monster shows over whatever else is on its square
-        for &(at, id) in found {
+        for &(at, id) in view.map_or(&[][..], |view| &view.monsters) {
             let m = world.arena.actors.get(id).filter(|_| at != hero_coord);
             if let Some(mut c) = m.and_then(|m| creature_from_actor(world, id, m)) {
                 c.at = pos(at);
@@ -177,18 +180,20 @@ impl SceneTracker {
             out.push(c);
         }
         self.tracks = next_tracks;
-        push_worm_tails(world, (seen, spotted), hero_coord, &mut occupied, &mut out);
+        let mut tails = view.map_or_else(Vec::new, |view| detected_tails(world, view));
+        tails.extend(worm_tails(world, spotted, seen));
+        push_worm_tails(world, tails, hero_coord, &mut occupied, &mut out);
         push_imagined(world, &mut occupied, &mut out);
         push_warnings_and_unseen(world, hero_coord, &mut occupied, &mut out);
         out
     }
 }
 
-/// The tail of each long worm in sight. A segment has no track: nothing tells it from the next.
+/// The tail of each long worm in sight or detected. A segment has no track: nothing tells it from the next.
 // C: display.c display_monster (worm_tail)
 fn push_worm_tails(
     world: &SimulationWorld,
-    (seen, spotted): (&HashSet<Coord>, &HashSet<ActorId>),
+    mut tails: Vec<(Coord, bool)>,
     hero_coord: Coord,
     occupied: &mut HashSet<Coord>,
     out: &mut Vec<Creature>,
@@ -197,7 +202,6 @@ fn push_worm_tails(
         .ruleset
         .monster_by_id(MonsterSpeciesId::LONG_WORM_TAIL);
     let look = def_look(tail, "long worm tail");
-    let mut tails = worm_tails(world, spotted, seen);
     tails.sort_by_key(|(c, _)| (c.y, c.x));
     for (at, pet) in tails {
         if at != hero_coord && occupied.insert(at) {

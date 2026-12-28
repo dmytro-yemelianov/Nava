@@ -1,14 +1,14 @@
 //! The terminal's game loop: keys to commands on the engine's command API,
 //! its prompts asked on the top line, its messages paged with `--More--`.
 
-use crate::cursor::{position_step, PosStep};
+use crate::cursor::ask_position;
 use crate::endgame::run_end_flow;
 use crate::keep::Keeper;
 use crate::keys::{local_key, LocalKey};
 use crate::modals::{draw_menu_items, menu_page_lines, show_help_modal, show_item_list, show_page};
 use crate::prompts::{answer_for_input, key_char, PromptInput, PromptStep};
 use crate::render::{render, top_width};
-use crate::saves::write_save;
+use crate::saves::write_game;
 use crossterm::{
     event::{Event, KeyCode, KeyEvent, KeyEventKind, KeyModifiers},
     execute,
@@ -19,7 +19,6 @@ use nethacked_agent::{
     Command, GameObservation, Prompt, PromptKind, Reply,
 };
 use nethacked_i18n::{t, Locale, Messages};
-use nethacked_sim::Coord;
 use std::io::{self, Stdout};
 use std::path::PathBuf;
 
@@ -45,14 +44,15 @@ impl App {
 
     /// Keeps the options changed since the last call.
     fn keep(&mut self) {
-        if let Some(error) = self.keeper.note(&self.session) {
+        if let Some(error) = self.keeper.note(&mut self.session) {
             self.message = error;
         }
     }
 
     fn is_dead(&self) -> bool {
         let w = self.session.world();
-        w.arena.actors.get(w.player_id).is_none_or(|p| p.is_dead)
+        // while "Die?" waits she may still live (C end.c done)
+        !w.asks_die() && w.arena.actors.get(w.player_id).is_none_or(|p| p.is_dead)
     }
 }
 
@@ -196,6 +196,7 @@ fn run_command(stdout: &mut Stdout, app: &mut App, cmd: Command) -> io::Result<(
     }
     let mut answers = Vec::new();
     loop {
+        app.keeper.sync_bones(&mut app.session);
         match app.session.command(cmd.clone(), &answers) {
             Reply::Ask(prompt) => answers.push(ask_answer(stdout, app, &prompt)?),
             Reply::Done {
@@ -253,7 +254,7 @@ fn save_and_exit(stdout: &mut Stdout, app: &mut App, bytes: &[u8]) -> io::Result
     let lines = app.session.save_lines();
     // C: save.c dosave0 "Saving..." on the top line, "Be seeing you..." last.
     draw(stdout, app, lines.first().map_or("", String::as_str))?;
-    match write_save(&app.save_file, bytes) {
+    match write_game(&app.save_file, bytes) {
         Ok(()) => {
             app.farewell = lines.get(1).cloned();
             app.done = true;
@@ -271,12 +272,16 @@ pub(crate) fn end_after_hangup(app: &mut App, data_dir: &std::path::Path) -> Res
     if app.done {
         return Ok(());
     }
+    // C: end.c done: after a hangup "Die?" is answered no, and the game is saved
+    answer_no(app);
     let over = app.is_dead() || app.session.world().game_end().is_some();
     if over {
         crate::endgame::end_without_input(app, data_dir);
         return Ok(());
     }
-    write_save(&app.save_file, &app.session.save_bytes()).map_err(|e| {
+    // the bones of a step the hang-up broke off
+    app.keep();
+    write_game(&app.save_file, &app.session.save_bytes()).map_err(|e| {
         format!(
             "nethacked: the terminal is gone and the game was not saved ({}): {e}",
             app.save_file.display()
@@ -284,6 +289,16 @@ pub(crate) fn end_after_hangup(app: &mut App, data_dir: &std::path::Path) -> Res
     })?;
     app.done = true;
     Ok(())
+}
+
+/// Says no to a "Die?" that waits.
+fn answer_no(app: &mut App) {
+    while app.session.world().asks_die() {
+        let mut answers = Vec::new();
+        while let Reply::Ask(prompt) = app.session.command(Command::Answer, &answers) {
+            answers.push(crate::endgame::refusal(&prompt.kind));
+        }
+    }
 }
 
 /// Show a step's lines as top-line pages; a page that ends in `--More--` waits
@@ -402,41 +417,6 @@ pub(crate) fn ask_key(stdout: &mut Stdout, app: &App, prompt: &Prompt) -> io::Re
             PromptStep::ShowCandidates => show_choices(stdout, app, prompt, false)?,
             PromptStep::ShowAll => show_choices(stdout, app, prompt, true)?,
             PromptStep::Search | PromptStep::Ignore => {}
-        }
-    }
-}
-
-/// C `getpos` of a command's prompt.
-fn ask_position(stdout: &mut Stdout, app: &mut App, prompt: &Prompt) -> io::Result<Answer> {
-    let start = app.session.cursor_start(&prompt.id);
-    let mut text = prompt.text.clone();
-    if let Some(tip) = app.session.cursor_tip(&prompt.id, &text) {
-        show_page(stdout, &tip.window, &app.session.more_label())?;
-        text = tip.line;
-    }
-    let picked = pick_position(stdout, app, &text, start)?;
-    Ok(picked.map_or(Answer::Cancel, Answer::Position))
-}
-
-/// C `getpos`: a cursor on the map from `cursor`; `None` for an escape.
-fn pick_position(
-    stdout: &mut Stdout,
-    app: &App,
-    text: &str,
-    mut cursor: Coord,
-) -> io::Result<Option<Coord>> {
-    // C getpos: `autodescribe` puts the square's line where the question stood
-    let mut top = text.to_string();
-    loop {
-        render(stdout, &app.session, &top, app.seed, Some(cursor))?;
-        match position_step(cursor, read_key(stdout)?) {
-            PosStep::Moved(to) if to != cursor => {
-                cursor = to;
-                top = app.session.farlook(to);
-            }
-            PosStep::Moved(_) => {}
-            PosStep::Picked(at) => return Ok(Some(at)),
-            PosStep::Cancelled => return Ok(None),
         }
     }
 }

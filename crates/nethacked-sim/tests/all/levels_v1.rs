@@ -232,6 +232,7 @@ fn a_name_is_told_on_arrival_and_takes_her_there() {
     assert_eq!(w.lev_by_name("oracle"), 0, "she has not been there");
     let lines = go(&mut w, "the market");
     assert_eq!(w.depth, 1);
+    assert_eq!(w.lev_by_name("The Market"), 1, "she came back to it");
     let told = "You remember this level as the market.";
     assert!(lines.iter().any(|l| l == told), "{lines:?}");
 }
@@ -285,7 +286,7 @@ fn a_wizard_is_told_of_every_dungeon() {
     let mut w = hero();
     support_made::stand_at(&mut w, "oracle");
     let mut events = Vec::new();
-    w.print_dungeon(false, &mut 0, &mut 0, &mut events);
+    w.print_dungeon(&mut events);
     let lines = pack_hero::lines(&events);
     let doom = &w.dungeon.dungeons[0];
     let first = format!("The Dungeons of Doom: levels 1 to {}", doom.num_dunlevs);

@@ -64,6 +64,7 @@ fn session(w: SimulationWorld) -> AgentSession {
 fn died() -> AgentSession {
     let t = oracle::load("die-jackal-dywypi");
     let mut w = hero(&t);
+    w.set_end_waits(true); // for the answers
     w.scheduler.turn = 3;
     w.end_game(EndHow::Died, Killer::an("jackal"));
     session(w)
@@ -286,18 +287,18 @@ fn entry(points: i64, name: &str, uid: i32) -> TopTenEntry {
 }
 
 #[test]
-fn garbled_record_is_skipped() {
+fn a_garbled_line_ends_the_record() {
     let good =
         "5.0.0 1234 0 3 5 0 20 1 20261210 20261201 501 Val Hum Fem Neu alice,killed by a jackal\n";
     let other = "5.0.0 99 2 4 4 7 12 1 20261210 20261209 502 Wiz Elf Mal Cha bob,quit\n";
-    let text = format!("{good}5.0.0 12 x garbage\nnot a record line\n{other}");
+    let text = format!("{good}{other}5.0.0 12 x garbage\n{good}");
     let list = parse_record(&text);
     assert_eq!(list.len(), 2);
     assert_eq!(list[0], entry(1234, "alice", 501));
     assert_eq!(list[1].death, "quit");
     // C `writeentry` writes them back as they were read.
     assert_eq!(record_text(&list), format!("{good}{other}"));
-    // Fewer than POINTSMIN points end C's list: such a line is skipped too.
+    // Fewer than POINTSMIN points end C's list too.
     assert!(
         parse_record("5.0.0 0 0 1 1 0 16 1 20261210 20261210 0 Val Hum Fem Neu x,quit").is_empty()
     );
@@ -347,7 +348,7 @@ fn score_list_as_c_shows_it() {
     assert!(summary
         .record_line
         .starts_with("5.0.0 1000 0 1 1 16 16 0 20261210 20261210 0 Val Hum Fem Neu wizard,quit"));
-    let list = pages.last().unwrap();
+    let list = &pages.last().unwrap()[1..]; // C prints an empty line first
     assert_eq!(list[0], "You reached the 13th place on the top 100 list.");
     assert_eq!(list[1], "");
     assert_eq!(list[2], format!("{:<71}Hp [max]", " No  Points     Name"));
@@ -830,6 +831,7 @@ fn escape_counts_and_lists_valuables_as_c() {
         .unwrap();
     let expected = [
         "You escaped from the dungeon with 25550 points,",
+        "The Eye of the Aethiopica (worth 4000 zorkmids and 10000 points)",
         "       4 worthless pieces of colored glass,",
         "       2 rubies (worth 7000 zorkmids),",
         "       2 emeralds (worth 5000 zorkmids),",
@@ -1096,9 +1098,8 @@ fn with_unknown_potion(w: &mut SimulationWorld) {
 fn the_disclosure_and_the_dumplog_list_the_identified_pack_by_class() {
     let mut s = died_with(with_unknown_potion);
     let before: Vec<String> = s.inventory().into_iter().map(|i| i.name).collect();
-    assert!(before
-        .iter()
-        .any(|n| n.contains("potion") && !n.contains("healing")));
+    // identified at the death, before any question
+    assert!(before.iter().any(|n| n.contains("potion of healing")));
     let (_, pages, summary) = disclose_all(&mut s);
     let page = &pages[0];
     assert_eq!(page[0], "Weapons", "{page:?}");
@@ -1111,4 +1112,20 @@ fn the_disclosure_and_the_dumplog_list_the_identified_pack_by_class() {
     assert!(d.contains("Inventory:\n Weapons\n  a - "), "{d}");
     assert!(d.contains("\n Potions\n  "), "{d}");
     assert!(d.contains("potion of healing"), "{d}");
+}
+
+// GR38-4. C: end.c really_done gives one `endtime` to rip.c genl_outrip and the dumplog
+#[test]
+fn a_host_without_an_end_context_has_the_year_of_the_engines_clock() {
+    let t = oracle::load("die-jackal-dywypi");
+    let mut s = AgentSession::new_with_world(hero(&t)).unwrap();
+    s.start_clock(1_794_528_000); // 2026-11-13 00:00
+    s.set_time(1_794_528_000 + 14 * 3600 + 23 * 60 + 5);
+    s.world_mut().end_game(EndHow::Died, Killer::an("jackal"));
+    let (_, pages, summary) = disclose_all(&mut s);
+    let year = |l: &String| l.contains("|") && l.contains(" 2026 ");
+    assert!(pages.iter().flatten().any(year), "{pages:#?}");
+    let dates = "Game began 2026-11-13 00:00:00, ended 2026-11-13 14:23:05.";
+    assert!(summary.dumplog.contains(dates), "{}", summary.dumplog);
+    assert!(summary.dumplog.lines().any(|l| year(&l.to_string())));
 }

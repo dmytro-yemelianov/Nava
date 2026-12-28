@@ -8,6 +8,16 @@ export function storedOptions() {
   try { return localStorage.getItem(KEY) || ''; } catch { return ''; }
 }
 
+// C `OPTIONS=!tutorial`: the page has no configuration file, so `^` of the start screen keeps
+// the statement among the options, or takes it out.
+const NO_TUTORIAL = '!tutorial';
+export const tutorialAsked = () => !storedOptions().split('\n').includes(NO_TUTORIAL);
+export function toggleTutorial() {
+  const lines = storedOptions().split('\n').filter((l) => l && l !== NO_TUTORIAL);
+  if (tutorialAsked()) lines.push(NO_TUTORIAL);
+  try { localStorage.setItem(KEY, lines.map((l) => `${l}\n`).join('')); } catch { /* storage unavailable */ }
+}
+
 // After anything that may set an option: take the drawn values and store what changed.
 export function keepOptions() {
   if (!state.session) return;

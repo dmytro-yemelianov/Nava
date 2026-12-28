@@ -1,0 +1,19 @@
+; en-prefix-plus: disclose:+i +a +v +g +c +o
+@end
+@turns
+@cap 800
+@want You die
+@nowizard
+@magic
+@options disclose:+i +a +v +g +c +o
+setup
+set died newt 3
+set genocided gnome
+probe
+log on
+key .
+yn-default n
+key z
+yn $
+yn .
+repeat 40 key \s

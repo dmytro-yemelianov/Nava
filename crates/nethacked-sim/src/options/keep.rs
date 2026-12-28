@@ -30,14 +30,17 @@ fn statement(name: &str, compound: bool, value: &str) -> String {
 
 impl SimulationWorld {
     /// The options that can change in play, each with the statement that sets its value
-    /// now; `None` for a value that is the default's.
+    /// now; `None` for a value that is the default's and for one a level's script set.
     pub fn option_statements(&self) -> Vec<(&'static str, Option<String>)> {
         let default = NewGameOptions::default();
         let in_play = OPTION_INFO.iter().filter(|o| !o.start_only);
         in_play
             .filter_map(|o| {
                 let now = self.option_value(o.name)?;
+                // typed: an option's name, as a configuration file has it
+                let hers = !self.progress.tutorial.script_options.contains(o.name);
                 let changed = default.value(o.name).as_ref() != Some(&now) && !now.is_empty();
+                let changed = changed && hers;
                 Some((o.name, changed.then(|| statement(o.name, o.compound, &now))))
             })
             .collect()

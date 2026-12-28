@@ -73,7 +73,7 @@ const DONE: [(u8, &str); 16] = [
 impl SimulationWorld {
     /// Her achievement `achidx`, negative for a rank gained as a woman; a
     /// second time it is not recorded. The end of the game writes no line.
-    // not modelled: SoundAchievement (M8c)
+    // decided: C plays SoundAchievement: the engine has no sound library
     // C: insight.c record_achievement
     pub fn record_achievement(&mut self, achidx: i8) {
         let number = achidx.unsigned_abs();
@@ -111,7 +111,7 @@ impl SimulationWorld {
     }
 
     /// C `rank_of(rank_to_xlev(n), Role_switch, achidx < 0)`.
-    fn achieved_rank(&self, achidx: i8) -> &'static str {
+    pub(crate) fn achieved_rank(&self, achidx: i8) -> &'static str {
         let rank = achidx.unsigned_abs() - (ACH_RNK1 - 1);
         let role = role_stats(self.role_name());
         role.map_or("Player", |r| rank_of(r, rank_to_xlev(rank), achidx < 0))
@@ -143,7 +143,7 @@ impl SimulationWorld {
 
     /// The branch of Sokoban has been entered.
     // C: insight.c sokoban_in_play
-    pub(super) fn sokoban_in_play(&self) -> bool {
+    pub(crate) fn sokoban_in_play(&self) -> bool {
         let had = &self.progress.history.uachieved;
         had.contains(&(ACH_SOKO as i8))
     }

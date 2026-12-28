@@ -104,7 +104,7 @@ impl SimulationWorld {
             CORPSTAT_MALE => MmFlags::MALE,
             _ => MmFlags::NONE,
         };
-        if let Some(instead) = self.cant_revive(montype, id) {
+        if let Some(instead) = self.cant_revive(montype, true, Some(id)) {
             let flags = MmFlags((REVIVED | sex).0 & !MmFlags::NOCOUNTBIRTH.0);
             let mon = self.makemon(Some(instead), Some(at), flags, events)?;
             // skip ghost handling
@@ -228,7 +228,7 @@ impl SimulationWorld {
 
     /// C `find_mid(nid, fmflags)`: the monster of that number.
     // not modelled: FM_MIGRATE and FM_MYDOGS, the ones off the level have no
-    // ActorId (M8)
+    // ActorId (F237)
     // C: light.c find_mid
     pub(crate) fn find_mid(&self, nid: u32, fmflags: u32) -> Option<ActorId> {
         const FM_YOU: u32 = 0x08;

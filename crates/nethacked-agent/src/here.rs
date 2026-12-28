@@ -2,13 +2,12 @@
 //! look_here`, `dfeature_at`; `pickup.c check_here`; `engrave.c
 //! read_engr_at`). They pass no time. An object they name is observed, as C's
 //! `doname` observes it; what the hero sees as she walks, the top of each pile
-//! near her, the engine observes (`u_on_newpos`, `see_nearby_objects`).
-//!
-//! The core keeps no "read" mark on engravings. A blind `:` passes no time
-//! here (C takes a move).
+//! near her, the engine observes (`u_on_newpos`, `see_nearby_objects`). The `:` of a
+//! blind hero, which may take a move, is the engine's.
 
 use nethacked_arena::{ActorId, ItemId};
 use nethacked_core::engraving::EngravingMedium;
+use nethacked_core::ActionAst;
 use nethacked_data::get_patron_deity;
 use nethacked_data::mondata::digests;
 use nethacked_i18n::{an, Messages};
@@ -32,6 +31,9 @@ impl AgentSession {
 
     /// `:` (C `dolook`): the look, and a corpse it feels.
     pub(crate) fn look(&mut self) -> Plan {
+        if self.world().blind() {
+            return Plan::Act(ActionAst::LookHere);
+        }
         match self.look_here_felt() {
             (lines, events) if events.is_empty() => Plan::Tell(lines),
             (lines, events) => Plan::Felt(lines, events),
@@ -303,8 +305,8 @@ fn read_engr_at(w: &SimulationWorld, c: Coord) -> Vec<String> {
     let ice = matches!(w.level.get_tile(c), Tile::Ice { .. });
     let loc = w.locale;
     let words = match blind {
-        true => Messages::you_feel_the_words(&e.text, loc),
-        false => Messages::you_read(&e.text, loc),
+        true => Messages::you_feel_the_words(&e.text, e.endpunct(), loc),
+        false => Messages::you_read(&e.text, e.endpunct(), loc),
     };
     vec![
         Messages::engraving_here(kind, w.true_surface(c), ice, loc),

@@ -14,7 +14,6 @@ use crate::world::{say, SimulationWorld};
 impl SimulationWorld {
     /// C `tele_trap(trap)`: the teleportation trap at `trap` sends the hero
     /// into the vault (`once`), to its fixed place, or anywhere.
-    // not modelled: shieldeff (M8)
     // C: teleport.c tele_trap
     pub(crate) fn tele_trap(&mut self, trap: Coord, events: &mut Vec<GameEvent>) {
         let Some((once, teledest)) = self.level.traps.get(&trap).map(|t| (t.once, t.launch)) else {
@@ -25,6 +24,9 @@ impl SimulationWorld {
             return;
         }
         if self.in_endgame() || self.antimagic() || self.noteleport_level(self.player_id) {
+            if self.antimagic() {
+                self.shieldeff_hero(events);
+            }
             say(events, Messages::you_feel_a_wrench(self.locale));
         } else if !self.next_to_u(events) {
             say(events, Messages::you_shudder(self.locale));
@@ -66,7 +68,6 @@ impl SimulationWorld {
 
     /// C `level_tele_trap(trap, trflags)`: the level teleporter at `trap`
     /// goes off under the hero.
-    // not modelled: shieldeff (M8)
     // C: teleport.c level_tele_trap
     pub(crate) fn level_tele_trap(
         &mut self,
@@ -78,6 +79,9 @@ impl SimulationWorld {
         let verb = (!intentional).then(|| self.u_locomotion("step"));
         let line = Messages::a_level_teleport_trap(verb.as_deref(), self.locale);
         say(events, &line);
+        if self.antimagic() && !intentional {
+            self.shieldeff_hero(events);
+        }
         if (self.antimagic() && !intentional) || self.in_endgame() {
             say(events, Messages::you_feel_a_wrench(self.locale));
             return;
@@ -108,7 +112,6 @@ impl SimulationWorld {
     /// C `domagicportal(ttmp)`: the hero steps into the portal at `trap`.
     /// C's `on_level(&u.uz, &u.uz0)` holds outside `goto_level`, so it is
     /// not asked.
-    // not modelled: the tutorial's portal, which stuns nobody (M8)
     // C: teleport.c domagicportal
     pub(crate) fn domagicportal(&mut self, trap: Coord, events: &mut Vec<GameEvent>) {
         let dst = self.level.traps.get(&trap).and_then(|t| t.dst);
@@ -129,6 +132,13 @@ impl SimulationWorld {
         let Some(dst) = dst else {
             return; // the engine makes no portal without a destination
         };
+        // coming back from tutorial doesn't trigger stunning
+        let tutorial = self.dungeon.topology.tutorial_dnum;
+        if self.u_uz().dnum == tutorial && dst.0 != tutorial {
+            // returning to normal play => arrive on level 1 stairs
+            let line = Messages::resuming_play(self.locale);
+            return self.schedule_goto(dst, utotype::ATSTAIRS, Some(line), None);
+        }
         let left = self.hero.afflictions.transient.stunned;
         let stunmsg = Messages::portal_dizziness(self.stunned(), self.locale);
         self.make_stunned(left + 3, false, events);

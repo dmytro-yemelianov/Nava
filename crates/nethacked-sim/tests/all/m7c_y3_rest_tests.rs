@@ -37,6 +37,38 @@ fn a_quaffed_acid_burns() {
     assert!((1..=8).contains(&hurt), "d(1,8): {hurt}");
 }
 
+// C: potion.c peffect_oil
+#[test]
+fn a_quaffed_lit_potion_of_oil_burns_her_face() {
+    let mut w = hero();
+    hit_points(&mut w, 100);
+    let oil = carry_spe(&mut w, K::POT_OIL, Buc::Uncursed, 0);
+    w.arena.items[oil].obj.lamplit = true;
+    let quaff = ActionAst::Quaff(Some(index(&w, oil)));
+    let said = act(&mut w, quaff);
+    assert_eq!(
+        said.first().map(String::as_str),
+        Some("You burn your face.")
+    );
+    let hurt = 100 - w.arena.actors[w.player_id].hp;
+    assert!((4..=16).contains(&hurt), "d(4,4): {hurt}");
+}
+
+// C: do_wear.c accessory_or_armor_on, the quest's dungeon
+#[test]
+fn a_helm_of_opposite_alignment_is_refused_in_the_quest() {
+    let mut w = hero();
+    w.dungeon.topology.qstart_level.dnum = w.u_uz().dnum;
+    w.divine_protection = 2;
+    let helm = carry_spe(&mut w, K::HELM_OF_OPPOSITE_ALIGNMENT, Buc::Uncursed, 0);
+    let wear = ActionAst::Wear(index(&w, helm));
+    let said = act(&mut w, wear);
+    let line = "You narrowly avoid losing all chance at your goal.";
+    assert_eq!(said, [line]);
+    assert_eq!(w.divine_protection, 0);
+    assert!(w.invent().contains(&helm) && w.owornmask(helm) == WornMask::default());
+}
+
 // C: hack.c domove_attackmon_at (displaceu), domove_core
 #[test]
 fn a_displacer_beast_swaps_places_with_who_walks_into_it() {

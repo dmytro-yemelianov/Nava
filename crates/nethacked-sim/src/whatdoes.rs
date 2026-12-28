@@ -67,9 +67,27 @@ fn bound(key: u8) -> Option<&'static ExtCommand> {
     }
 }
 
+/// C `cmd_from_ecname(ecname)`: the key of the command of the name, as C writes it, one that
+/// prints before another; `#name` for a command without a key and nothing for no command.
+// C: cmd.c cmd_from_ecname, cmd_from_func
+pub(crate) fn cmd_from_ecname(ecname: &str) -> String {
+    if !EXT_COMMANDS.iter().any(|c| c.name == ecname) {
+        return String::new();
+    }
+    // a digit counts and `-` fights with the number pad alone; C keeps the space for the last
+    let skipped = |key: u8| key.is_ascii_digit() || (key == b'-' && ecname == "fight");
+    let bound = |key: &u8| !skipped(*key) && bound(*key).is_some_and(|c| c.name == ecname);
+    let prints = (b'!'..=b'~').find(bound);
+    let other = || (0..=u8::MAX).rev().find(|key| *key != b' ' && bound(key));
+    match prints.or_else(other) {
+        Some(key) => visctrl(key),
+        None => format!("#{ecname}"),
+    }
+}
+
 /// `key` as C writes it.
 // C: hacklib.c visctrl
-fn visctrl(key: u8) -> String {
+pub fn visctrl(key: u8) -> String {
     let meta = if key & 0x80 != 0 { "M-" } else { "" };
     match key & 0x7f {
         c @ 0..=0x1f => format!("{meta}^{}", char::from(c | 0x40)),
@@ -109,7 +127,7 @@ fn typed_key(text: &str) -> Result<u8, char> {
 impl SimulationWorld {
     /// `&`: which key?
     // not modelled: `altmeta`, which reads the key after an Escape as one with Alt: a
-    // frontend's option, which none has (M8c)
+    // frontend's option, which none has (F235)
     // C: pager.c dowhatdoes
     pub(crate) fn dowhatdoes(&mut self, events: &mut Vec<GameEvent>) {
         if !std::mem::replace(&mut self.moveloop.told_once.whatdoes, true) {
@@ -153,7 +171,7 @@ impl SimulationWorld {
     }
 
     /// The description of `key`.
-    // not modelled: `number_pad`, which the frontends' own keys take the place of (M8c)
+    // not modelled: `number_pad`, an option the engine does not have (F235)
     // C: cmd.c key2extcmddesc
     fn key2extcmddesc(&self, key: u8) -> Option<String> {
         let loc = self.locale;

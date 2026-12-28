@@ -32,10 +32,14 @@ impl SimulationWorld {
         // each `u_on_newpos` on the way here, that of a bubble which took her along too, set
         // `u.ux0`: C's `u.uz0` was still the level she left
         self.plight.set_u0(self.hero_coord());
+        self.carry.goto.arriving = false;
         self.see_monsters(events); // docrt
         self.maybe_lvltport_feedback(events);
         self.deliver_splev_message(events); // a special level's own
         self.enters_gehennom(left, events);
+        if new && self.bones_include_name(&self.plname()) {
+            self.familiar_level_msg(events);
+        }
         self.special_arrival(new, left, events);
         self.temperature_change_msg(left.prev_temperature, left.uz0, events);
         if new {
@@ -46,6 +50,7 @@ impl SimulationWorld {
             crate::end::more_experienced(&mut self.progress, difficulty, 0);
             self.newexplevel(events);
         }
+        self.save_currentstate();
         self.notice_mon_on();
         self.notice_all_mons(true, events);
         self.print_level_annotation(events);
@@ -78,20 +83,25 @@ impl SimulationWorld {
         }
     }
 
-    /// She comes to Gehennom from outside it: the Valley's lines. That she has been past the
-    /// Valley (C `u.uevent.gehennom_entered`) is `dunlev_ureached` of Gehennom.
-    // not modelled: a bones level's `familiar_level_msg` (M8c)
+    /// She comes to Gehennom from outside it: the Valley's lines. Below the Valley she has
+    /// passed its stairs by, and they no longer ask.
     // C: do.c goto_level
     fn enters_gehennom(&mut self, left: &Left, events: &mut Vec<GameEvent>) {
-        if self.in_hell(left.uz0) || !self.at_level(self.dungeon.topology.valley_level) {
-            return;
+        let valley = self.at_level(self.dungeon.topology.valley_level);
+        let inhell = self.in_hell(self.u_uz());
+        if !self.in_hell(left.uz0) && inhell {
+            if valley {
+                say(events, Messages::arrive_at_valley(self.locale));
+                say(events, Messages::odor_of_burnt_flesh(self.locale));
+                if let Some(hear) = self.you_hear() {
+                    say(events, &Messages::hear_groans_and_moans(hear, self.locale));
+                }
+            }
+            self.record_achievement(ACH_HELL as i8); // reached Gehennom
         }
-        say(events, Messages::arrive_at_valley(self.locale));
-        say(events, Messages::odor_of_burnt_flesh(self.locale));
-        if let Some(hear) = self.you_hear() {
-            say(events, &Messages::hear_groans_and_moans(hear, self.locale));
+        if inhell && !valley {
+            self.plight.uevent.gehennom_entered = true;
         }
-        self.record_achievement(ACH_HELL as i8); // reached Gehennom
     }
 
     /// The messages and events of a special place.
@@ -126,7 +136,7 @@ impl SimulationWorld {
             } else if new && self.at_level(self.dungeon.topology.bigroom_level) {
                 self.record_achievement(ACH_BGRM as i8);
             }
-            self.quest_call(new, left, events);
+            self.quest_call(left, events);
         }
     }
 
@@ -174,19 +184,19 @@ impl SimulationWorld {
         }
     }
 
-    /// The main dungeon's message from her quest leader. She has had it (C `u.uevent.qcalled`)
-    /// when the level was made before.
+    /// The main dungeon's message from her quest leader, or his reminder.
     // C: do.c goto_level
-    fn quest_call(&mut self, new: bool, left: &Left, events: &mut Vec<GameEvent>) {
+    fn quest_call(&mut self, left: &Left, events: &mut Vec<GameEvent>) {
         let quest = &self.quest_state;
         let over = quest.qcompleted || quest.leader_is_dead;
         if over || self.In_quest(left.uz0) || !self.at_dgn_entrance("The Quest") {
             return;
         }
-        let msgid = match new {
-            true => "quest_portal", // main "leader needs help" message
-            false if self.role_is(RoleId::Rogue) => "quest_portal_demand",
-            false => "quest_portal_again",
+        let called = std::mem::replace(&mut self.plight.uevent.qcalled, true);
+        let msgid = match called {
+            false => "quest_portal", // main "leader needs help" message
+            true if self.role_is(RoleId::Rogue) => "quest_portal_demand",
+            true => "quest_portal_again",
         };
         self.com_pager(msgid, events);
     }

@@ -55,10 +55,13 @@ impl SimulationWorld {
             mhm.damage = 0;
             return;
         } else if self.arena.actors[magr].is_cancelled {
-            // not modelled: pline_mon's highlight of magr (M8); C names
-            // magr a second time here (Monnam, not Monst_name)
+            // C names magr a second time here (Monnam, not Monst_name)
             let again = monnam_cap(&self.monster_view(magr), loc);
-            say(events, &Messages::leg_hit(1, &again, (sidestr, leg), loc));
+            self.say_of(
+                events,
+                magr,
+                &Messages::leg_hit(1, &again, (sidestr, leg), loc),
+            );
             mhm.damage = 0;
             return;
         }

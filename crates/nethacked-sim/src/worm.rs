@@ -6,13 +6,11 @@
 //! tail through its table (`SimulationWorld::worm_tail_at`), so C's
 //! `place_worm_seg` and the `remove_monster` of a segment are the table.
 //!
-//! Not modelled: `worm_move` in `muse.c:1059, 1155, 2540, 3132` is the
-//! U lanes'; `mstatusline`'s `wseg_at` (insight.c:3294-3303, M8);
-//! `detect_wsegs` (worm.c:503-519, the glyphs of monster detection, M8);
-//! `size_wseg` (worm.c:827-830, wizard-mode statistics, M8);
-//! `sanity_check_worm` and `wormno_sanity_check` (worm.c:639-703, M8, sanity
-//! checks). `save_worm` and `rest_worm` (worm.c:528-603) are serde: the
-//! table is a field of the world and goes with the level (`stored_worms`).
+//! `save_worm` and `rest_worm` (worm.c:528-603) are serde: the table is a
+//! field of the world and goes with the level (`stored_worms`).
+//!
+//! decided: C has `size_wseg` (worm.c:827, the statistics of `#stats`), `sanity_check_worm` and
+//! `wormno_sanity_check` (worm.c:639-703): tools of C's developers
 
 mod cut;
 mod look;

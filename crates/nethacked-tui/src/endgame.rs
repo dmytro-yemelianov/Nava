@@ -6,9 +6,10 @@
 use crate::app::{ask_answer, draw, App};
 use crate::saves::{data_dir, safe_name};
 use nethacked_agent::{
-    insert_entry, parse_record, record_text, AgentSession, Answer, Command, EndSummary, PromptKind,
-    Reply,
+    insert_entry, parse_record, record_text, score_list, AgentSession, Answer, Command, EndSummary,
+    Prompt, PromptKind, Reply,
 };
+use nethacked_i18n::Locale;
 use std::io::{self, Stdout};
 use std::path::{Path, PathBuf};
 
@@ -34,6 +35,12 @@ fn record_path(dir: &Path) -> PathBuf {
 fn read_record(dir: &Path) -> Vec<nethacked_agent::TopTenEntry> {
     let text = std::fs::read(record_path(dir)).unwrap_or_default();
     parse_record(&String::from_utf8_lossy(&text))
+}
+
+/// The lines of the score list the start screen opens.
+pub(crate) fn score_lines(dir: &Path, locale: Locale) -> Vec<String> {
+    let text = std::fs::read(record_path(dir)).unwrap_or_default();
+    score_list(&String::from_utf8_lossy(&text), locale)
 }
 
 /// `(year, yyyymmdd, hhmmss)` from the output of `date +%Y%m%d%H%M%S`.
@@ -83,12 +90,30 @@ pub(crate) fn set_context(session: &mut AgentSession, dir: &Path) {
 
 /// Add this game's line to the record file (C `topten`'s rewrite).
 fn update_record(dir: &Path, line: &str) -> io::Result<()> {
+    std::fs::create_dir_all(dir)?;
+    // held until this returns
+    let _lock = lock_record(dir)?;
     let mut list = read_record(dir);
     if let Some(entry) = parse_record(line).pop() {
         insert_entry(&mut list, entry);
     }
-    std::fs::create_dir_all(dir)?;
-    std::fs::write(record_path(dir), record_text(&list))
+    crate::saves::write_save(&record_path(dir), record_text(&list).as_bytes())
+}
+
+/// Waits for the record's lock: one game reads and rewrites it at a time. The system drops
+/// the lock of a process that died. Without `flock` the file is only opened.
+// C: files.c lock_file
+fn lock_record(dir: &Path) -> io::Result<std::fs::File> {
+    let lock = std::fs::File::create(dir.join("record_lock"))?;
+    #[cfg(unix)]
+    {
+        use std::os::fd::AsRawFd;
+        // SAFETY: the descriptor is that of `lock`, which is open
+        if unsafe { libc::flock(lock.as_raw_fd(), libc::LOCK_EX) } != 0 {
+            return Err(io::Error::last_os_error());
+        }
+    }
+    Ok(lock)
 }
 
 fn write_dumplog(dir: &Path, name: &str, turn: u64, text: &str) -> io::Result<()> {
@@ -108,6 +133,8 @@ fn keep_results(app: &mut App, dir: &Path, summary: &EndSummary) {
     let turn = world.scheduler.turn;
     let results = update_record(dir, &summary.record_line)
         .and_then(|()| write_dumplog(dir, &name, turn, &summary.dumplog));
+    // the bones of the end's second half
+    let _ = app.keeper.note(&mut app.session);
     if let Err(e) = results {
         app.message = format!("{}: {e}", dir.display());
     }
@@ -123,13 +150,30 @@ pub(crate) fn run_end_flow(stdout: &mut Stdout, app: &mut App) -> io::Result<()>
         draw(stdout, app, &format!("{last} {}", app.session.more_label()))?;
         crate::app::read_key(stdout)?;
     }
-    set_context(&mut app.session, &data_dir());
+    let dir = data_dir();
+    end_questions(app, &dir, |app, prompt| ask_answer(stdout, app, prompt))?;
+    let note = std::mem::take(&mut app.message);
+    if !note.is_empty() {
+        draw(stdout, app, &note)?;
+        crate::app::read_key(stdout)?;
+    }
+    Ok(())
+}
+
+/// The questions and pages of the end, each answered by `ask`, up to `Ended`,
+/// whose results are kept in `dir`. Leaves the session done.
+pub(crate) fn end_questions(
+    app: &mut App,
+    dir: &Path,
+    mut ask: impl FnMut(&mut App, &Prompt) -> io::Result<Answer>,
+) -> io::Result<()> {
+    set_context(&mut app.session, dir);
     let mut answers = Vec::new();
     loop {
         match app.session.command(Command::Disclose, &answers) {
-            Reply::Ask(prompt) => answers.push(ask_answer(stdout, app, &prompt)?),
+            Reply::Ask(prompt) => answers.push(ask(app, &prompt)?),
             Reply::Ended(summary) => {
-                keep_results(app, &data_dir(), &summary);
+                keep_results(app, dir, &summary);
                 break;
             }
             Reply::Refused { message } => {
@@ -141,12 +185,15 @@ pub(crate) fn run_end_flow(stdout: &mut Stdout, app: &mut App) -> io::Result<()>
     }
     // The results are kept: a hangup from here on has nothing left to do.
     app.done = true;
-    let note = std::mem::take(&mut app.message);
-    if !note.is_empty() {
-        draw(stdout, app, &note)?;
-        crate::app::read_key(stdout)?;
-    }
     Ok(())
+}
+
+/// What C reads at a question once the terminal is gone.
+pub(crate) fn refusal(kind: &PromptKind) -> Answer {
+    match kind {
+        PromptKind::YesNo { .. } => Answer::YesNo('n'),
+        _ => Answer::Cancel,
+    }
 }
 
 /// C `done()` after a hangup (`done_hup`): nothing is drawn or asked. The
@@ -157,10 +204,7 @@ pub(crate) fn end_without_input(app: &mut App, dir: &Path) {
     let mut answers = Vec::new();
     loop {
         match app.session.command(Command::Disclose, &answers) {
-            Reply::Ask(prompt) => answers.push(match prompt.kind {
-                PromptKind::YesNo { .. } => Answer::YesNo('n'),
-                _ => Answer::Cancel,
-            }),
+            Reply::Ask(prompt) => answers.push(refusal(&prompt.kind)),
             Reply::Ended(summary) => {
                 keep_results(app, dir, &summary);
                 break;
@@ -192,6 +236,28 @@ mod tests {
         }
     }
 
+    // GR39-19: two games that end at once both stay in the record
+    #[test]
+    fn two_ends_at_once_lose_no_line() {
+        let dir = std::env::temp_dir().join(format!("nh-tui-lock-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        // a record holds few lines of one hero, so each end is another's
+        let add = |who: char| {
+            for i in 0..40 {
+                let numbers = "3.7.0 100 0 1 1 0 10 1 20261228 20261228";
+                let uid = u32::from(who) * 100 + i;
+                let line = format!("{numbers} {uid} Val Hum Fem Law {who}{i},quit");
+                update_record(&dir, &line).unwrap();
+            }
+        };
+        std::thread::scope(|s| {
+            s.spawn(|| add('a'));
+            s.spawn(|| add('b'));
+        });
+        assert_eq!(read_record(&dir).len(), 80);
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
     #[test]
     fn a_dead_hero_is_not_saved_after_a_hangup_but_the_end_is_kept() {
         let dir = std::env::temp_dir().join(format!("nh-tui-hupend-{}", std::process::id()));
@@ -210,10 +276,9 @@ mod tests {
     #[test]
     fn an_ascension_ends_with_her_words_and_her_line() {
         use nethacked_agent::Answer;
-        use nethacked_types::Locale;
         for (locale, words) in [
-            (Locale::En, "You went to your reward with"),
-            (Locale::Uk, "Ви отримали свою нагороду з"),
+            (Locale::En, "went to your reward with"),
+            (Locale::Uk, "отримали свою нагороду з"),
         ] {
             let dir = std::env::temp_dir()
                 .join(format!("nh-tui-ascend-{}-{locale:?}", std::process::id()));

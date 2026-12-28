@@ -407,14 +407,10 @@ fn the_keys_of_c_reach_their_commands() {
 #[test]
 fn travel_goes_where_the_cursor_picked() {
     let mut s = session(Locale::En, r#"{"room":{"temple":{}}}"#);
-    let mut cursor = s.world().hero_coord();
-    let key = |c| KeyEvent::new(KeyCode::Char(c), KeyModifiers::NONE);
-    for c in ['h', 'h', '.'] {
-        match crate::cursor::position_step(cursor, key(c)) {
-            crate::cursor::PosStep::Moved(to) | crate::cursor::PosStep::Picked(to) => cursor = to,
-            step => panic!("{step:?}"),
-        }
-    }
+    let mut keys = nethacked_agent::GetposCursor::open(&mut s, "getpos:travel", "");
+    let ends: Vec<_> = "hh.".chars().map(|c| keys.key(&mut s, c).end).collect();
+    let cursor = keys.at();
+    assert_eq!(ends, [None, None, Some(Answer::Position(cursor))]);
     let goal = format!("{},{}", cursor.x, cursor.y);
     let p = play(&mut s, "_", &[&goal]);
     p.finished();
@@ -479,6 +475,8 @@ fn the_endgames_questions_are_asked_and_answered_by_keys() {
 
         for stage in ["{}", r#"{"items":[{"name":"Amulet of Yendor"}]}"#] {
             let mut s = session(locale, stage);
+            // the staged Amulet was carried before: no wish of a first pickup
+            s.world_mut().progress.history.amulet_wish = true;
             play(&mut s, "<", &[]);
             let asked = play_question(&mut s, &["y"]);
             asked.finished();

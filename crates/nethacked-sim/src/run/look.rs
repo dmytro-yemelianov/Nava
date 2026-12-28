@@ -102,7 +102,7 @@ impl SimulationWorld {
             {
                 if self.options.mention_walls {
                     let line = Messages::blocks_your_path(&self.monster_view(m), self.locale);
-                    say(events, &line);
+                    self.say_at(events, c, &line);
                 }
                 return Look::Stop;
             }
@@ -140,7 +140,7 @@ impl SimulationWorld {
             if x != ux && y != uy {
                 Look::Pass
             } else if run != 1 && !travel {
-                self.mention_wall(WallLine::Door, events);
+                self.mention_wall_at(c, WallLine::Door, events);
                 Look::Stop
             } else {
                 Look::Corridor
@@ -241,8 +241,8 @@ impl SimulationWorld {
 
     /// The end of a run or of travel: C's `context.run` and, with `and_travel`, its
     /// `travel`, `travel1` and `mv`; the travel map; a count left.
-    // not modelled: the status line's time and terrain (`time_botl`, `classify_terrain`)
-    // (M8)
+    // decided: C updates the status line's time and terrain (`time_botl`, `classify_terrain`): the
+    // frontends draw the status line at every step
     // C: hack.c end_running
     pub fn end_running(&mut self, and_travel: bool) {
         let ctx = &mut self.move_ctx;

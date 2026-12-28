@@ -7,13 +7,14 @@ import { state } from './state.js';
 import { COLS, STR, ROLES, PETS } from './strings.js';
 import { moreKey, overKey, commandOf, itemList, showPages, openPages, nextPage, arrowKey, keyLabel, runCommand, askPending, promptKey, runNamed, spaceKey, extKey, startExt, prevMessage } from './prompt.js';
 import { draw } from './draw.js';
-import { keepOptions, storedOptions, toggleDrawn } from './options.js';
+import { keepOptions, storedOptions, toggleDrawn, toggleTutorial } from './options.js';
 import { pagesOf, queueWindows } from './windows.js';
 import { saves, readSave, forgetSave } from './saves.js';
-import { setEndContext, downloadDumplog } from './records.js';
+import { setEndContext, downloadDumplog, scoreLines } from './records.js';
+import { giveBones } from './bones.js';
 import { latinKey } from './layout.js';
 import { forgetSeed, startClock, packBytes } from './start.js';
-import { askFruit, choiceBegun, choiceDrop, choiceKey, choicePet, choiceRole, choiceSession, fruitTyping } from './choice.js';
+import { askFruit, toggleExplore, choiceBegun, choiceDrop, choiceKey, choicePet, choiceRole, choiceSession, exploreOn, lineTyping, savesOpen } from './choice.js';
 import { fpCommand, fpDying, fpHallKey, fpHallShown, fpHurry, fpKey, fpSmall, fpStart, fpToggle } from './fp.js';
 import { soundKey } from './sound.js';
 import { splashKey, splashStart } from './splash.js';
@@ -44,6 +45,7 @@ async function startGame() {
     starting = false;
   }
   forgetSeed();
+  giveBones(state.session);
   // Dev mode (`?dev=1`) allows the `stage` action: session.step('stage', json).
   if (params.get('dev') === '1') state.session.setDev(true);
   setEndContext(state.session);
@@ -83,7 +85,7 @@ function onDisplayKey(key) {
 
 // Whether the keys are the letters of a line (a name, a search text), not commands.
 function typing() {
-  if (state.mode === 'pick' && fruitTyping()) return true;
+  if (state.mode === 'pick' && lineTyping()) return true;
   const p = state.mode === 'prompt' && state.pending;
   return Boolean(p) && (p.kind === 'Text' || typeof p.search === 'string');
 }
@@ -111,38 +113,78 @@ function continueGame(name) {
   try {
     const bytes = readSave(name);
     const r = wasm.restoreSave(bytes);
-    forgetSave(name);
     choiceDrop();
     state.session = r.take();
-    state.session.keepOptions(storedOptions());
+    state.session.keepOptions(storedOptions(), exploreOn());
+    // C: the file of an explore or debug game goes only if she does not keep it
+    const asks = state.session.keepSaveQuestion();
+    if (!asks) forgetSave(name);
+    giveBones(state.session);
     keepOptions();
     if (params.get('dev') === '1') state.session.setDev(true);
     setEndContext(state.session);
     state.over = null;
     state.messages = [];
     state.prev = null;
-    greet([...JSON.parse(r.greetingJson()), ...startClock(state.session)]);
+    const greeting = JSON.parse(r.greetingJson());
     state.pickMessage = '';
     state.mode = 'play';
-    askPending();
+    if (asks) askKeepSave(name, greeting, asks);
+    else goOn(greeting);
   } catch (e) {
     state.pickMessage = String(e.message || e);
   }
+}
+
+// The restored game's clock starts, after its greeting and the question of the save file.
+function goOn(greeting) {
+  greet([...greeting, ...startClock(state.session)]);
+  askPending();
+}
+
+// C unixmain.c: `y_n` after the greeting, each of whose pages is read first.
+let keptName = null;
+function askKeepSave(name, greeting, question) {
+  keptName = name;
+  state.messages = packed(greeting).map((page) => `${page} ${state.session.moreLabel()}`);
+  state.message = `${question} [yn] (n)`;
+  state.mode = 'keep';
+}
+
+// Only `y` keeps the file; `n`, Escape, Space and Enter are the default, no.
+function keepSaveKey(key) {
+  if (!['y', 'n', 'Escape', ' ', 'Enter'].includes(key)) return;
+  if (key !== 'y') forgetSave(keptName);
+  state.message = '';
+  state.mode = 'play';
+  goOn([]);
+}
+
+// The list of scores over the start screen; a key turns its pages, then goes back.
+function openScores() {
+  state.overlayNext = [];
+  openPages(pagesOf(scoreLines()));
+  state.mode = 'scores';
 }
 
 // A key of the start screen: a saved game, the pet, else the choice of a character. `p` changes
 // the pet before the questions, as the hall's line says. A question the hall hides takes no key.
 function pickKey(key) {
   if (starting) return;
-  if (fruitTyping()) return void choiceKey(key);
+  const at = key.charCodeAt(0) - 49;
+  const game = savesOpen() && key.length === 1 && at >= 0 && at < saves().length;
+  if (lineTyping()) return game ? continueGame(saves()[at]) : void choiceKey(key);
+  if (key === '&') return void choiceKey(key);
   if (key === '%') return askFruit();
+  if (key === '!') return toggleExplore();
+  if (key === '^') return toggleTutorial();
+  if (key === '#') return openScores();
   if (key === '=' || (key === 'p' && !choiceBegun())) {
     state.pet = (state.pet + 1) % PETS.length;
     choicePet();
     return;
   }
-  const at = key.charCodeAt(0) - 49;
-  if (key.length === 1 && at >= 0 && at < saves().length) return continueGame(saves()[at]);
+  if (game) return continueGame(saves()[at]);
   if (fpHallShown()) return;
   if (choiceKey(key)) startGame();
 }
@@ -168,7 +210,8 @@ function modalKey(key) {
   if (state.messages.length) {
     // --More--: any key advances.
     moreKey();
-  } else if (state.mode === 'saved') {
+  } else if (state.mode === 'keep') keepSaveKey(key);
+  else if (state.mode === 'saved') {
     endGame();
     state.pickMessage = state.bye;
   } else if (state.mode === 'over') overKey(key);
@@ -220,7 +263,7 @@ function onKey(e) {
     if (!e.repeat) window_(draw);
     return;
   }
-  if (state.mode === 'pick' && !fruitTyping() && !e.ctrlKey && !e.metaKey && !e.altKey && fpHallKey(latinKey(e), takeHero, draw)) {
+  if (state.mode === 'pick' && !lineTyping() && !e.ctrlKey && !e.metaKey && !e.altKey && fpHallKey(latinKey(e), takeHero, draw)) {
     e.preventDefault();
     return;
   }
@@ -234,6 +277,9 @@ function onKey(e) {
   if (key === null || (key.length > 1 && !named.includes(key))) return;
   e.preventDefault();
   if (state.mode === 'pick') pickKey(key);
+  else if (state.mode === 'scores') {
+    if (!nextPage(key)) state.mode = 'pick';
+  }
   else if (state.mode === 'prev' && key === '\x10') prevMessage();
   else if (modalKey(key)) {
     /* handled */

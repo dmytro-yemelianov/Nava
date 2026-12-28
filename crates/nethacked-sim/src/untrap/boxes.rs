@@ -107,7 +107,8 @@ impl SimulationWorld {
     /// C `chest_trap(obj, bodypart, disarm)`: the trap of a box that the hero
     /// does something to. True if the box is destroyed. She may be dead
     /// after it, which the caller asks.
-    // not modelled: bot, the status line in the middle of a move (M8)
+    // decided: C updates bot, the status line in the middle of a move: the frontends draw the
+    // status line at every step
     // C: trap.c chest_trap
     pub(crate) fn chest_trap(
         &mut self,
@@ -208,13 +209,15 @@ impl SimulationWorld {
     }
 
     /// `chest_trap`, 6 to 8: electricity.
-    // not modelled: shieldeff (M8)
     // C: trap.c chest_trap
     fn chest_shocks(&mut self, events: &mut Vec<GameEvent>) {
         let loc = self.locale;
         let orig_dmg = self.d(4, 4) as i32;
         say(events, Messages::chest_line(ChestLine::Jolted, loc));
         let resists = self.shock_resistance();
+        if resists {
+            self.shieldeff_hero(events);
+        }
         if resists {
             say(events, Messages::chest_line(ChestLine::NotAffected, loc));
             self.monstseesu(M_SEEN_ELEC);

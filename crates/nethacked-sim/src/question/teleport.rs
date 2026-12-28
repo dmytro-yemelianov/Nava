@@ -73,7 +73,7 @@ impl SimulationWorld {
     /// Asks the question of `stage`; false when another one is open, which
     /// leaves this one as if it had been escaped.
     // not modelled: a second question while the hero has not answered the
-    // first (interface, M8)
+    // first (F237)
     pub(crate) fn ask_teleport(&mut self, stage: TeleportStage, after: TeleportAfter) -> bool {
         if self.pending.is_some() {
             return false;
@@ -117,7 +117,7 @@ impl SimulationWorld {
                     Reply::Text(buf) => Some(buf.as_str()),
                     _ => None,
                 };
-                if let Some(next) = self.level_tele_answer(buf, trycnt, &mut events) {
+                if let Some(next) = self.level_tele_answer(buf, (trycnt, q.after), &mut events) {
                     self.ask_teleport(next, q.after);
                 }
             }
@@ -125,16 +125,21 @@ impl SimulationWorld {
             TeleportStage::Nowhere => {}
         }
         if self.pending.is_none() && self.ending.game.is_none() {
-            match q.after {
-                TeleportAfter::Nothing => {}
-                TeleportAfter::Trap => self.level_tele_trap_ends(&mut events),
-                TeleportAfter::Scroll => {
-                    self.learnscrolltyp(K::SCR_TELEPORTATION);
-                }
-            }
+            self.after_level_tele(q.after, &mut events);
         }
         let command = if took != 0 { NORMAL_SPEED } else { 0 };
         self.scheduler.hero_act(q.spent + command);
         events
+    }
+
+    /// What C's caller of `level_tele` does once it returns.
+    pub(crate) fn after_level_tele(&mut self, after: TeleportAfter, events: &mut Vec<GameEvent>) {
+        match after {
+            TeleportAfter::Nothing => {}
+            TeleportAfter::Trap => self.level_tele_trap_ends(events),
+            TeleportAfter::Scroll => {
+                self.learnscrolltyp(K::SCR_TELEPORTATION);
+            }
+        }
     }
 }

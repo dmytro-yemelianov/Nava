@@ -110,6 +110,27 @@ impl NetHackEDEnv {
         (outcome.accepted, outcome.messages)
     }
 
+    /// Gives the game a bones file kept from an earlier one, under the key of its level
+    /// (`bonesid`). A reset game has none until it is given them.
+    pub fn give_bones(&mut self, bonesid: &str, file: &str) {
+        self.session.give_bones(bonesid, file);
+    }
+
+    /// Gives the game the record of scores, the text of NetHack's `record` file.
+    pub fn give_record(&mut self, record: &str) {
+        self.session.give_record(record);
+    }
+
+    /// The bones files the game holds, by `bonesid`; after an end, with this game's.
+    pub fn bones(&mut self) -> std::collections::BTreeMap<String, String> {
+        self.session.bones()
+    }
+
+    /// The record of scores; after an end, with this game's line.
+    pub fn record(&mut self) -> String {
+        self.session.record()
+    }
+
     /// Number of tiles explored on the current dungeon level.
     #[getter]
     pub fn explored_count(&self) -> usize {
@@ -163,10 +184,8 @@ impl NetHackEDEnv {
             .actors
             .get(self.session.world().player_id)
             .cloned();
-        let is_dead = player
-            .as_ref()
-            .map(|p| p.is_dead || p.hp == 0)
-            .unwrap_or(true);
+        let is_dead = (player.as_ref()).is_none_or(|p| p.is_dead || p.hp == 0)
+            && !self.session.world().asks_die();
         let won = events.iter().any(|e| matches!(e, GameEvent::Victory));
 
         if won {

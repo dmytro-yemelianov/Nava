@@ -30,7 +30,7 @@ impl SimulationWorld {
             let what = self.simple_typename(ap);
             let color = u32::from(self.oc_color_at(ap));
             let line = Messages::mimic_more_vivid(&what, color, self.locale);
-            say(events, &line);
+            self.say_of(events, mtmp, &line);
         }
     }
 
@@ -129,7 +129,10 @@ impl SimulationWorld {
             }
         } else if glyph == Some('m') && is_stone_shape(&self.arena.actors[mtmp].mon) {
             if self.cansee(self.arena.actors[mtmp].coord) {
+                // C: set_msg_xy before that_is_a_mimic
+                let (at, from) = (self.arena.actors[mtmp].coord, events.len());
                 self.that_is_a_mimic(mtmp, true, true, events);
+                self.place_line_from(events, from, at);
             }
         } else {
             z.wake = false;
@@ -137,17 +140,17 @@ impl SimulationWorld {
     }
 
     /// `bhitm` of drain life.
-    // not modelled: shieldeff_mon (M8)
     // C: part of zap.c bhitm
     pub(super) fn bhitm_drain_life(&mut self, z: &mut Zap, events: &mut Vec<GameEvent>) {
         let mtmp = z.mtmp;
         self.reveal_mimic(z, events);
         let dmg = self.monhp_per_lvl(mtmp) as i32;
         let dmg = self.zap_damage(z, dmg);
-        if self.resists_drli(mtmp)
-            || self.resist(mtmp, z.oclass, dmg, NOTELL, events)
-            || self.deadmonster(mtmp)
-        {
+        if self.resists_drli(mtmp) {
+            self.shieldeff_mon(mtmp, events);
+            return;
+        }
+        if self.resist(mtmp, z.oclass, dmg, NOTELL, events) || self.deadmonster(mtmp) {
             return;
         }
         let m = &mut self.arena.actors[mtmp];

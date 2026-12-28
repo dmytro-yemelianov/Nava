@@ -173,3 +173,34 @@ fn a_level_without_a_map_confuses_who_reads_magic_mapping() {
     assert!(!w.oc_name_known(K::SCR_MAGIC_MAPPING));
     assert!(!w.arena.items.contains_key(scroll));
 }
+
+// C: bones.c savebones: `if (Punished) unpunish()`; the ball stays, the chain is gone
+#[test]
+fn a_punished_hero_leaves_the_ball_without_its_chain_in_her_bones() {
+    for seed in 0..60 {
+        let mut w = hero();
+        one_hero::dice(&mut w, seed);
+        w.depth = 9;
+        read(&mut w, K::SCR_PUNISHMENT, Buc::Uncursed);
+        assert!(w.punished());
+        let events = w.end_game(
+            nethacked_sim::EndHow::Starving,
+            nethacked_sim::Killer::by("starvation"),
+        );
+        if !events
+            .iter()
+            .any(|e| matches!(e, GameEvent::BonesMade { .. }))
+        {
+            continue;
+        }
+        let id = w.bonesid(w.u_uz());
+        let body = w.open_bones(&id, &mut Vec::new());
+        let items = body.expect("this level's").expect("whole").level.items;
+        let name = |k: K| w.ruleset.item_by_id(k).unwrap().name.clone();
+        let has = |k: K| items.iter().any(|(_, i)| i.name == name(k));
+        assert!(has(K::HEAVY_IRON_BALL), "the ball lies there");
+        assert!(!has(K::IRON_CHAIN), "the chain is destroyed");
+        return;
+    }
+    panic!("no bones in 60 games");
+}

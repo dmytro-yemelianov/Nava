@@ -4,6 +4,7 @@
 //! localized ontologies, UI strings, message formatters, and status descriptions.
 
 pub mod body_parts;
+mod bones_lines;
 mod chooser_lines;
 mod commands;
 mod counts;
@@ -44,6 +45,7 @@ mod wish;
 pub mod words;
 mod worn_menus;
 
+pub use commands::Beneath;
 pub use counts::{currency, hallucinated_currency, CURRENCIES};
 pub use deeds::{Achieved, Deed};
 pub use discoveries::{
@@ -119,6 +121,7 @@ pub use monster_lines::{
     Futile, GrabTarget, HiddenUnder, HitVerb, Lunge, MimicLook, MmVerb, Smile, SwingVerb, WildMiss,
 };
 pub use monster_lines::{GetposGoal, MovedWhere, Tip, WallLine}; // `mention_walls`, the tips (M8b W1)
+pub use monster_lines::{GetposHelp, GetposLine, Gfilter, Gloc}; // the cursor (M8c Y3)
 pub use monster_lines::{GodRoar, GuardSays, PriestThanks, VaultLine};
 pub use monster_lines::{
     HeldByPet, LeashLine, LeashedTo, MagicSound, NoLeash, WhistleLine, Whistled,
@@ -680,10 +683,11 @@ impl Messages {
         }
     }
 
-    pub fn ghost_encounter(hero_name: &str, locale: Locale) -> String {
+    /// C bones.c getbones: a file that cannot be read.
+    pub fn unusable_bones(locale: Locale) -> &'static str {
         match locale {
-            Locale::En => format!("You feel an icy chill down your spine... The vengeful ghost of {hero_name} haunts this graveyard!"),
-            Locale::Uk => format!("Крижаний холод сковує ваш подих... Мстивий привид героя {hero_name} блукає цим могильником!"),
+            Locale::En => "Discarding unusable bones; no need to panic...",
+            Locale::Uk => "Непридатні кістки відкинуто; панікувати не треба...",
         }
     }
 
@@ -939,10 +943,8 @@ impl Messages {
         }
     }
 
-    /// C `read_engr_at`: You("read: \"%s\"%s"), with a period unless the
-    /// text ends in `.`, `!` or `?`.
-    pub fn you_read(text: &str, locale: Locale) -> String {
-        let stop = commands::engraving_stop(text);
+    /// C `read_engr_at`: You("read: \"%s\"%s"), `stop` as C's `endpunct`.
+    pub fn you_read(text: &str, stop: &str, locale: Locale) -> String {
         match locale {
             Locale::En => format!("You read: \"{text}\"{stop}"),
             Locale::Uk => format!("Ви читаєте: \"{text}\"{stop}"),

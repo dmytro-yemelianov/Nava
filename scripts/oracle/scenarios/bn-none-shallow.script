@@ -1,0 +1,17 @@
+; bn-none-shallow: none at depth 1
+@end
+@turns
+@cap 800
+@want \A(?!.*^call bones saved).*You die
+@nowizard
+@magic
+@retry 40
+setup
+probe
+log on
+key .
+yn-default y
+key z
+yn $
+yn .
+repeat 40 key \s

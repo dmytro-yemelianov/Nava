@@ -1,0 +1,22 @@
+; ex-lava-wait: the timeouts of the gifts run out in the lava
+@end
+@turns
+@cap 800
+@want (?=.*ask Die\?).*(You sink|burn|lava)
+@nowizard
+@magic
+setup
+probe
+log on
+key .
+yn-default n
+key #
+ext exploremode
+yn y
+key .
+key m
+key l
+yn n
+repeat 30 key .
+yn-default n
+repeat 40 key \s

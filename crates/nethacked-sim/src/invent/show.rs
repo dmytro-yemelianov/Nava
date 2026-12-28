@@ -77,8 +77,8 @@ impl SimulationWorld {
     /// the options `force_invmenu` (its "(list everything)" row) and
     /// `menu_head_objsym`, the in-use list (the
     /// agent's `see_worn`), and a hallucinated glyph (the display RNG).
-    // not modelled: the wizard's `^I` list, its `identify` and
-    // `identify_pack` (M8)
+    // decided: C has the wizard's `^I` list, its `identify` and `identify_pack`: a tool of C's
+    // developers
     // C: invent.c display_pickinv
     pub fn display_pickinv(&self, lets: Option<&str>, xtra_choice: Option<&str>) -> InvView {
         let lets = lets.filter(|lets| !lets.is_empty());

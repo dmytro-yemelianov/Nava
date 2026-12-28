@@ -1,6 +1,5 @@
 //! The spell of chain lightning (C spell.c `cast_chain_lightning`).
 
-use nethacked_arena::MApType;
 use nethacked_data::Prop;
 use nethacked_i18n::Messages;
 use nethacked_types::{Coord, DamageType, Tile};
@@ -17,6 +16,8 @@ use crate::world::{say, SimulationWorld};
 const CHAIN_LIGHTNING_LIMIT: usize = 100;
 
 /// C `AD_ELEC - 1`, the kind of the beam.
+use crate::ray::zapdir_to_glyph;
+
 const ELEC: i32 = 5;
 
 /// C `struct chain_lightning_zap`: a zap on its way through `at`.
@@ -30,13 +31,14 @@ struct Zap {
 impl SimulationWorld {
     /// C `cast_chain_lightning()`: lightning leaps from her in all
     /// directions, and on from each monster it hits; it avoids the peaceful.
-    // not modelled: tmp_at, the drawing of the beams, and its color for a
-    // hallucinating hero (M8)
+    // decided: C colors the beams at random for a hallucinating hero: a draw of
+    // the display's own stream, which the engine does not have
     // C: spell.c cast_chain_lightning
     pub(super) fn cast_chain_lightning(&mut self, events: &mut Vec<GameEvent>) {
         if self.plight.uswallow {
             return; // C: TODO: damage the engulfer
         }
+        let first = events.len();
         let mut q: Vec<Zap> = Vec::new();
         // start by propagating in all directions from the caster
         let at = self.hero_coord();
@@ -66,6 +68,22 @@ impl SimulationWorld {
             self.propagate_chain_lightning(&mut q, zap);
             zap.dir = (zap.dir + 2) % 8; // DIR_RIGHT2
             self.propagate_chain_lightning(&mut q, zap);
+        }
+        self.chain_drawn(&q, first, events);
+    }
+
+    /// The beams over the squares she sees, drawn before what they did there.
+    // C: part of spell.c cast_chain_lightning
+    fn chain_drawn(&self, q: &[Zap], first: usize, events: &mut Vec<GameEvent>) {
+        let seen = q.iter().filter(|zap| self.cansee(zap.at));
+        let squares: Vec<(Coord, u8)> = seen
+            .map(|zap| {
+                let (dx, dy) = DIRS[zap.dir];
+                (zap.at, zapdir_to_glyph(dx, dy, ELEC))
+            })
+            .collect();
+        if !squares.is_empty() {
+            events.insert(first, GameEvent::RayDrawn { squares });
         }
     }
 
@@ -97,11 +115,9 @@ impl SimulationWorld {
         if !self.deadmonster(mon) {
             // via_attack is false, else the others would see the hero attack
             // a peaceful; with context.forcefight wakeup finds a hider
-            let hides = self.arena.actors[mon].mon.m_ap_type == MApType::Nothing;
+            let saved = std::mem::replace(&mut self.attack.forcefight, true);
             self.wakeup(mon, false, events);
-            if hides {
-                self.arena.actors[mon].mon.mundetected = false;
-            }
+            self.attack.forcefight = saved;
         }
     }
 

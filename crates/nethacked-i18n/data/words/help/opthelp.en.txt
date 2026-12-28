@@ -27,6 +27,11 @@ mon_movement        say when you see a monster move                 [off]
 pile_limit          how many objects make "many objects here";
                     0 always lists them                             [5]
 whatis_coord        show coordinates when a place is described      [none]
+autodescribe        describe what is under the cursor               [on]
+whatis_filter       which things the cursor steps to: none, view
+                    or area                                         [none]
+whatis_menu         a menu of the things the cursor can step to     [off]
+whatis_moveskip     the cursor's fast move skips what looks alike   [off]
 help                tell all there is about a symbol                [on]
 cmdassist           help when a direction is given wrongly          [on]
 tips                show helpful tips                               [on]
@@ -73,12 +78,21 @@ fruit               the name of a fruit you enjoy                   [slime mold]
 showrace            show your race rather than your role            [off]
 boulder             another symbol for a boulder
 
+The end of a game:
+disclose            what is shown at the end, and if asked           [ni na nv ng nc no]
+scores              the top scores, those about yours, or your own   [3 top/2 around]
+tombstone           draw a tombstone when you die                    [on]
+toptenwin           show the scores in a window                      [off]
+
 Only when a new game starts:
+bones               leave and find the remains of dead heroes        [on]
+playmode            normal, explore or debug                         [normal]
+tutorial            do the tutorial; asked when it is not set        [on]
 blind, deaf         your character is permanently blind or deaf     [off]
 nudist              start without armor                             [off]
 pauper              start without anything                          [off]
 reroll              allow rerolling the starting kit and attributes [off]
-legacy              show the introductory message                   [off]
+legacy              show the introductory message                   [on]
 catname, dogname, horsename
                     the name of your starting pet
 

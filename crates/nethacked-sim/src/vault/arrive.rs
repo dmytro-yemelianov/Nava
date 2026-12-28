@@ -99,8 +99,8 @@ impl SimulationWorld {
             }
             dd += 1;
         }
-        // not modelled: impossible("Not a single corridor on this level?")
-        // (the interface, M8)
+        // decided: C reports impossible("Not a single corridor on this level?"): a check of C's own
+        // code, for its developers
         self.tele(events);
         None
     }
@@ -228,7 +228,8 @@ impl SimulationWorld {
             let name = pmname(Pm::GUARD, mgender(&self.arena.actors[guard]));
             let guards = makeplural(name);
             say(events, &Messages::vault_guard_enters(&guards, self.locale));
-            // not modelled: newsym of his square (display, M8)
+            // decided: C draws newsym of his square: the frontends draw the screen from the world
+            // at each step
         } else {
             say(
                 events,

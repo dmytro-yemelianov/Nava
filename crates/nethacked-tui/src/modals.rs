@@ -199,6 +199,7 @@ pub(crate) fn menu_line(item: &MenuItem, letter: Option<char>, ticked: Option<u3
     match letter {
         Some(k) => {
             let mark = match ticked {
+                None if item.preselected => '+',
                 None => '-',
                 Some(0) => '*',
                 Some(_) => '#',

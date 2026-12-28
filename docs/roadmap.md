@@ -246,6 +246,27 @@ It is a frontend card and holds up neither M6c nor M7. Released with v0.13.0. Le
 
 **Exit criteria.** [flow-ui.md](parity/flow-ui.md) sections D and F are ✅.
 
+## What 1.0 still needs
+
+M8 ends with v0.19.0. What stands between it and 1.0 is below; the findings are in [findings.md](findings.md).
+
+**Known differences from C, to be ported or decided:**
+
+- **Settings of the interface:** `number_pad`, `altmeta`, `perm_invent` (F235); the extra fields and layout of the status line, menu colours and symbols, a menu per question about an object, message types; a mapped corridor stays dark until seen under `lit_corridor` (F236).
+- **Language:** the texts of `quest.lua`, the curses of angels and demons among them, and the encyclopedia are English in the Ukrainian game (F195).
+- **Commands and lists:** small ones named in the code (coins as a stylus, a hallucinated currency in lists, the leashed monster's name, what `^A` forgets after a failed command, help's words for options, `m` to "Itemized billing?", a second teleport question) (F237).
+- **Mouse:** a tap on a near square travels, where C's click opens, kicks, takes, rests or steps (F238).
+- **`^A` and `^P`:** `^A` does not repeat a count, does not know the commands only a frontend has, and a counted command that asks runs once (F239); `^P` does not keep questions with their answers (F240).
+- **Scores:** no command line lists the scores of a name asked for (F241).
+- **Monsters:** `movemon`, `dochug` and the functions around them are compared by recorded turns, not as whole functions (F242); what follows a question inside a monster's own move is played before the answer (F234).
+- **Cursor:** C's line "(For instructions type a '?')" is not said (F243).
+- **Terminal:** Space and Enter do not give a yes/no question's default answer (F246).
+- **Objects:** one dipping scene still differs, `dip-po-magic-lamp-05` (F244).
+- **The kit and the traces:** what a replay needs and a trace does not give (a hero's form, the names she knows, hallucinated names, the level left) (F245); `cmd mklv` is not replayed in turns (F233).
+- **Smaller gaps of M8's reports:** no frontend stores the extended log; scenes whose trace gives no level 1 are not compared whole; a game saved at "Die?" asked outside a step is refused on load.
+
+**Not ported, decided (owner, 2026-12-26):** sounds; the status line's drawing and highlights; the terminal's own drawing, `^R` and the mouse's menu; shell, suspend, bug report, mail and the livelog file; C's developer and debug commands; the other menu styles; the score line that C's build leaves out; `reseed_random`; bones in the debug mode.
+
 ### M9 — Shape of the engine and its data · after 1.0 (owner, 2026-12-26)
 
 **Goal.** The engine is easier to read, change and extend, and plays exactly as before. Not planned yet; nothing of it starts before M8 is released.

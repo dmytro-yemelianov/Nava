@@ -1,8 +1,8 @@
 //! C `nhlua.c`: the table `nh`, its functions of words, chance and names, and `nhc`.
 //!
-// not modelled: nh.parse_config, nh.eckey, nh.callback, nh.text, nh.menu, nh.getlin,
-// nh.gamestate, nh.variable, nh.get_config, nh.get_config_errors, nh.dump_fmtstr, nh.pushkey,
-// nh.doturn, nh.debug_flags and nh.test, which no level file calls (M8)
+// decided: C has nh.text, nh.menu, nh.getlin, nh.variable, nh.get_config, nh.get_config_errors, nh.dump_fmtstr,
+// nh.pushkey, nh.doturn, nh.debug_flags and nh.test: no level file calls them, but C's own Lua tests: a tool of
+// C's developers
 
 use nethacked_data::monsters::{pmname, MonGender};
 use nethacked_data::{MonsterSpeciesId, ObjIdx};
@@ -14,6 +14,8 @@ use super::args::nhl_error;
 use super::coord::nhl_abs_coord;
 use super::des::{register_global, HostFns};
 use super::{nh_level, nh_timer, State};
+use crate::options::option_of;
+use crate::whatdoes::cmd_from_ecname;
 use crate::wish::names::name_to_mon;
 use crate::world::{say, SimulationWorld};
 
@@ -21,6 +23,10 @@ type Ret = Result<Vec<Value>, Error>;
 
 const NH: HostFns = &[
     ("abscoord", nhl_abs_coord),
+    ("callback", callback),
+    ("gamestate", gamestate),
+    ("eckey", nhl_get_cmd_key),
+    ("parse_config", nhl_parse_config),
     ("impossible", nhl_impossible),
     ("pline", nhl_pline),
     ("verbalize", nhl_verbalize),
@@ -78,7 +84,8 @@ fn only_int(lua: &State, args: &[Value]) -> Result<i64, Error> {
     }
 }
 
-// not modelled: the lines "Program in disorder!" and "Please report these messages" (interface, M8)
+// decided: C reports the lines "Program in disorder!" and "Please report these messages": a check
+// of C's own code, for its developers
 // C: nhlua.c nhl_impossible
 fn nhl_impossible(lua: &mut State, world: &mut SimulationWorld, args: Vec<Value>) -> Ret {
     let text = only_str(lua, &args)?;
@@ -86,7 +93,8 @@ fn nhl_impossible(lua: &mut State, world: &mut SimulationWorld, args: Vec<Value>
     Ok(Vec::new())
 }
 
-// not modelled: the --More-- a true second argument asks for (interface, M8)
+// decided: C waits for `--More--` where the second argument is true: a frontend shows every
+// line, and pages them itself
 // C: nhlua.c nhl_pline
 fn nhl_pline(lua: &mut State, world: &mut SimulationWorld, args: Vec<Value>) -> Ret {
     if !(1..=2).contains(&args.len()) {
@@ -94,6 +102,64 @@ fn nhl_pline(lua: &mut State, world: &mut SimulationWorld, args: Vec<Value>) -> 
     }
     let text = only_str(lua, &args[..1])?;
     say(&mut world.making_mut().events, &text);
+    Ok(Vec::new())
+}
+
+/// `nh.callback("end_turn", "tutorial_turn")`; a true third argument removes it.
+// C: nhlua.c nhl_callback
+fn callback(lua: &mut State, world: &mut SimulationWorld, args: Vec<Value>) -> Ret {
+    let ([when, name], rm) = match args.as_slice() {
+        [when, name] => ([when, name], false),
+        [when, name, rm] => ([when, name], rm.truthy()),
+        _ => return Ok(Vec::new()),
+    };
+    let name = only_str(lua, std::slice::from_ref(name))?;
+    let when = only_str(lua, std::slice::from_ref(when))?;
+    world.nhl_callback(&when, &name, rm);
+    Ok(Vec::new())
+}
+
+/// `nh.gamestate()` puts the game aside, `nh.gamestate(true)` brings it back.
+// C: nhlua.c nhl_gamestate
+fn gamestate(_lua: &mut State, world: &mut SimulationWorld, args: Vec<Value>) -> Ret {
+    let reststate = args.last().is_some_and(Value::truthy);
+    world.with_events(|world, events| world.nhl_gamestate(reststate, events));
+    Ok(Vec::new())
+}
+
+/// `nh.eckey("eat")`: the command's key. The frontends bind C's own.
+// C: nhlua.c nhl_get_cmd_key
+fn nhl_get_cmd_key(lua: &mut State, _: &mut SimulationWorld, args: Vec<Value>) -> Ret {
+    match args.as_slice() {
+        [_] => Ok(vec![Value::str(cmd_from_ecname(&only_str(lua, &args)?))]),
+        _ => Ok(Vec::new()),
+    }
+}
+
+/// Sets `option` for this game only, where that changes its value.
+// C: nhlua.c nhl_parse_config
+fn script_sets(world: &mut SimulationWorld, option: &str) {
+    let Some(name) = option_of(option) else {
+        return;
+    };
+    let before = world.option_value(name);
+    world.change_option(option, false);
+    if world.option_value(name) != before {
+        let kept_out = &mut world.progress.tutorial.script_options;
+        kept_out.insert(name.into());
+    }
+}
+
+/// `nh.parse_config("OPTIONS=mention_walls")`: a line of C's configuration file. A script
+/// sets options alone, and without a word.
+// C: nhlua.c nhl_parse_config; cfgfiles.c parse_config_line
+fn nhl_parse_config(lua: &mut State, world: &mut SimulationWorld, args: Vec<Value>) -> Ret {
+    let line = only_str(lua, &args)?;
+    if let Some(options) = line.strip_prefix("OPTIONS=") {
+        for option in options.rsplit(',') {
+            script_sets(world, option);
+        }
+    }
     Ok(Vec::new())
 }
 
@@ -225,7 +291,8 @@ fn nhl_int_to_pm_name(lua: &mut State, _: &mut SimulationWorld, args: Vec<Value>
 /// none, or a type without a name.
 // C: nhlua.c nhl_int_to_obj_name
 fn nhl_int_to_obj_name(lua: &mut State, world: &mut SimulationWorld, args: Vec<Value>) -> Ret {
-    // not modelled: the names of the strange and the generic objects, 0 to 17 (M8)
+    // decided: C names the strange and the generic objects, 0 to 17, too, which only its own Lua tests
+    // ask for: a tool of C's developers
     let otyp = u16::try_from(only_int(lua, &args)?).ok();
     let kind = otyp.and_then(ObjIdx::from_c_otyp).and_then(ObjIdx::kind);
     let def = kind.and_then(|kind| world.ruleset.item_by_id(kind));

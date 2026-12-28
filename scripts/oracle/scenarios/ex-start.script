@@ -1,0 +1,16 @@
+; ex-start: the explore mode from the start: the wand of wishing
+@end
+@turns
+@cap 800
+@log start
+@keep newgame_end
+@lua -
+@playmode explore
+@magic
+@want You are in non-scoring explore
+cprobe
+log on
+key i
+key \e
+key s
+repeat 20 key \s

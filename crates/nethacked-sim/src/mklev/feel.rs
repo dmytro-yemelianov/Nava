@@ -2,7 +2,7 @@
 
 #![allow(clippy::ptr_arg)] // C's `events` vector, for the engraving lines
 
-use nethacked_data::symbols::cmap::{S_darkroom, S_room};
+use nethacked_data::symbols::cmap::{S_darkroom, S_room, S_stone};
 use nethacked_data::{map_glyph, ItemKindId as K};
 use nethacked_dungeon::{LastSeen, SeenGround};
 use nethacked_types::{Coord, ItemDefinition, Tile};
@@ -15,8 +15,6 @@ impl SimulationWorld {
     /// C `feel_location(x, y)`: the hero remembers what she feels at `at`: with
     /// her hands on the floor what lies there, from the air only the walls,
     /// doors and boulders.
-    // not modelled: show_glyph (M8); a floor or corridor remembered dark (`waslit`, M8); that dust
-    // she cannot feel stays out of her map; the ball and chain (`bc_felt`) (M8)
     // C: display.c feel_location
     pub fn feel_location(&mut self, at: Coord, _events: &mut Vec<GameEvent>) {
         // she does not find the same unseen monster again each turn
@@ -34,6 +32,8 @@ impl SimulationWorld {
                 self.engraving_revealed(at);
             }
             self.map_location(at);
+            self.feels_bc(at);
+            self.feels_the_rogue_floor(at);
         } else if tile.is_obstructed() || tile.is_closed_door() {
             self.map_background(at);
         } else if let Some(boulder) = self.floor_boulder(at) {
@@ -100,6 +100,24 @@ impl SimulationWorld {
         }
     }
 
+    /// The Rogue level's floor that she felt stays on her map: `darkened` has every other
+    /// level's.
+    // C: display.c feel_location
+    fn feels_the_rogue_floor(&mut self, at: Coord) {
+        let saw = self.level.last_seen.get(&at);
+        let bare = saw.is_some_and(|s| s.object.is_none() && s.trap.is_none());
+        let ground = saw
+            .and_then(|s| s.ground)
+            .filter(|g| g.sym as usize == S_room);
+        if let Some(ground) = ground.filter(|_| bare && self.is_rogue_level()) {
+            let dark = SeenGround {
+                sym: S_darkroom as u32,
+                ..ground
+            };
+            self.remember_ground(at, self.cmap_glyph(S_darkroom), dark);
+        }
+    }
+
     /// `feel_location` over open floor or water, out of reach: only what she
     /// remembers there wrongly changes.
     // C: display.c feel_location
@@ -117,13 +135,19 @@ impl SimulationWorld {
         let bare = saw.is_none_or(|s| s.object.is_none() && s.trap.is_none());
         // C's glyphs from S_stone up to S_darkroom
         if gone || (bare && ground.is_none_or(|g| (g.sym as usize) < S_darkroom)) {
+            // with C's defaults of `dark_room` and `color` only the Rogue level
+            // shows a felt floor as she remembers its light
+            let sym = match self.is_rogue_level() && !self.level.waslit(at) {
+                true => S_stone,
+                false => S_room,
+            };
             let floor = SeenGround {
-                sym: S_room as u32,
+                sym: sym as u32,
                 altar: None,
                 lit: false,
                 engraving: false,
             };
-            self.remember_ground(at, map_glyph(S_room), floor);
+            self.remember_ground(at, map_glyph(sym), floor);
         }
     }
 

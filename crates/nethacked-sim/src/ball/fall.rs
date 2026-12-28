@@ -67,7 +67,8 @@ impl SimulationWorld {
 
     /// C `drag_down()`: a punished hero falls down the stairs with her ball.
     /// It falls forward out of her hands, or strikes her from behind.
-    // not modelled: `cls`, the display's (M8)
+    // decided: C draws `cls`, the display's: the frontends draw the screen from the world at each
+    // step
     // C: ball.c drag_down
     pub(crate) fn drag_down(&mut self, events: &mut Vec<GameEvent>) {
         let Some((ball, _, carried)) = self.ball_and_chain() else {

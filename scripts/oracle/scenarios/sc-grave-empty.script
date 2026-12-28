@@ -1,0 +1,23 @@
+; sc-grave-empty: a grave opened with an empty list: the draws of today
+@end
+@turns
+@cap 800
+@want unearth a corpse
+@nowizard
+@magic
+@retry 60
+setup
+probe
+log on
+key .
+yn-default y
+key .
+key a
+yn $
+yn >
+key .
+key .
+key .
+key .
+key :
+repeat 40 key \s

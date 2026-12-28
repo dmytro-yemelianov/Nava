@@ -178,7 +178,7 @@ impl SimulationWorld {
         if in_sight {
             let who = self.monster_view(mon);
             let line = Messages::mon_triggers_a_boulder(&who, self.deaf(), known, self.locale);
-            say(events, &line);
+            self.say_of(events, mon, &line);
         }
         let style = ROLL | if in_sight { 0 } else { LAUNCH_UNSEEN };
         let mut trapkilled = false;

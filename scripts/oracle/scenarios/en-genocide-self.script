@@ -1,0 +1,18 @@
+; en-genocide-self: she reads of genocide and names her own race
+@end
+@turns
+@cap 800
+@want You die
+@nowizard
+@magic
+@retry 3
+setup
+probe
+log on
+key .
+yn-default y
+key r
+yn $
+line human
+repeat 4 key .
+repeat 40 key \s

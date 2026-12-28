@@ -2,7 +2,7 @@
 
 use nethacked_data::roles::{race_stats, role_stats};
 use nethacked_i18n::role_choice::role_title;
-use nethacked_i18n::{t_monster, Locale, Messages};
+use nethacked_i18n::{t_monster, DebugLine, Locale, Messages};
 use nethacked_types::Alignment;
 
 use crate::events::GameEvent;
@@ -76,10 +76,21 @@ impl SimulationWorld {
             say(&mut events, Messages::filmed_undead_audience(self.locale));
         }
         match new_game {
-            true => say(&mut events, &self.greets_new()),
+            true => {
+                say(&mut events, &self.greets_new());
+                self.wd_message(&mut events);
+            }
             false => self.greets_back(&mut events),
         }
         events
+    }
+
+    /// C says it after the new game's welcome, and after the whole of a restore.
+    // C: unixmain.c wd_message
+    pub fn wd_message(&self, events: &mut Vec<GameEvent>) {
+        if self.discover() {
+            say(events, DebugLine::NonScoring.text(self.locale));
+        }
     }
 
     fn greets_new(&self) -> String {

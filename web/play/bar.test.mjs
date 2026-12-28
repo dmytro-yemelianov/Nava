@@ -25,9 +25,9 @@ test('in the first-person view the keys walk and turn, and a direction goes by t
 });
 
 test('the hall has its heroes, the pet, any hero and the saved games', () => {
-  const b = barFor(state({ mode: 'pick' }), words, { hall: { pet: 'pet: cat', fruit: 'fruit: fig', saved: ['Ann', 'Bob'] } });
+  const b = barFor(state({ mode: 'pick' }), words, { hall: { pet: 'pet: cat', fruit: 'fruit: fig', explore: 'explore: off', tutorial: 'tutorial: on', scores: 'scores', saved: ['Ann', 'Bob'] } });
   assert.deepEqual(keys(b), ['ArrowLeft', 'Enter', 'ArrowRight']);
-  assert.deepEqual(b.pad.map((x) => [x.key, x.label]), [['p', 'pet: cat'], ['%', 'fruit: fig'], ['*', 'any'], ['1', 'Ann'], ['2', 'Bob']]);
+  assert.deepEqual(b.pad.map((x) => [x.key, x.label]), [['p', 'pet: cat'], ['%', 'fruit: fig'], ['!', 'explore: off'], ['^', 'tutorial: on'], ['#', 'scores'], ['*', 'any'], ['1', 'Ann'], ['2', 'Bob']]);
 });
 
 test('the window of the keys turns its pages, whatever is under it', () => {
@@ -67,9 +67,9 @@ test('--More-- and a text window come before the question; the picker has no bar
 test('the choice of a character has a button for every row and answer', () => {
   const choice = { yesno: true, paged: false, rows: [], pet: 'pet', saved: ['Ann'] };
   const first = barFor(state({ mode: 'pick' }), words, { choice });
-  assert.deepEqual(first.keys.map((k) => k.key), ['y', 'n', 'a', 'q', '=', '%', '1']);
+  assert.deepEqual(first.keys.map((k) => k.key), ['y', 'n', 'a', 'q', '=', '%', '!', '^', '#', '1']);
   const menu = barFor(state({ mode: 'pick' }), words, { choice: { ...choice, yesno: false, paged: true, rows: ['v', 'w'] } });
-  assert.deepEqual(menu.keys.map((k) => k.key), ['<', '>', 'Enter', 'Escape', '=', '%', '1']);
+  assert.deepEqual(menu.keys.map((k) => k.key), ['<', '>', 'Enter', 'Escape', '=', '%', '!', '^', '#', '1']);
   assert.deepEqual(menu.pad.map((k) => k.key), ['v', 'w']);
   // the fruit's name is typed in the line of a text question
   const typed = barFor(state({ mode: 'pick' }), words, { choice: { typing: 'fig' } });
@@ -81,4 +81,19 @@ test('a menu keeps its pages, its page tick and its counts', () => {
   assert.deepEqual(keys(barFor(menu('Any', [1, 2]), words)), ['^', '<', '>', '|', ',', 'Enter', 'Escape']);
   assert.deepEqual(keys(barFor(menu('One', null), words)), ['Enter', 'Escape']);
   assert.equal(barFor(menu('None', null), words).pad.length, 0);
+});
+
+test('a direction has `_` only where the question takes a far square', () => {
+  const at = (id) => keys(barFor(state({ mode: 'prompt', pending: { kind: 'Direction', prompt: { id, kind: 'Direction' }, view: {} } }), words));
+  assert.deepEqual(at('getdir:therecmdmenu'), ['?', '_', 'Escape']);
+  assert.deepEqual(at('getdir:kick'), ['?', 'Escape']);
+});
+
+test('a touch player leaves the scores, the end of a game and a saved game', () => {
+  assert.deepEqual(keys(barFor(state({ mode: 'scores' }), words)), [' ', 'Escape']);
+  assert.deepEqual(keys(barFor(state({ mode: 'ended' }), words)), ['d', ' ']);
+  assert.deepEqual(keys(barFor(state({ mode: 'saved' }), words)), [' ']);
+  assert.deepEqual(keys(barFor(state({ mode: 'keep' }), words)), ['y', 'n', 'Escape']);
+  // a --More-- comes first
+  assert.deepEqual(keys(barFor(state({ mode: 'ended', messages: ['x'] }), words)), [' ', 'Escape']);
 });

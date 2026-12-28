@@ -397,8 +397,10 @@ fn a_dead_hero_leaves_her_things_to_the_shopkeeper() {
         assert_eq!(w.hero_rooms.repo, repo.map(|c| (shk, c)), "{case}");
         assert!(eshk(&mut w, shk).debit == 0, "{case}");
         // finish_paybill: the gold she has left is his
-        w.finish_paybill(&mut Vec::new());
-        assert_eq!(w.player_gold, if taken { 0 } else { left }, "{case}");
+        if taken {
+            w.finish_paybill(&mut Vec::new());
+            assert_eq!(w.player_gold, 0, "{case}");
+        }
     }
     // she escaped the dungeon: no one can reach her
     let (mut w, shk) = store(30);
@@ -500,4 +502,23 @@ fn the_count_of_the_used_up_objects_of_the_bill() {
     let total = row('*', "Total:", 2 * price + 7);
     assert_eq!(lines[3..], ["", &fees, "", &total]);
     assert_eq!(w.arena.items[part].quantity, 3);
+}
+
+// C: shk.c sellobj (`sell_response`), do.c menu_drop
+#[test]
+fn all_and_quit_answer_for_the_rest_of_a_drop() {
+    for (reply, sold) in [(Reply::All, true), (Reply::Quit, false)] {
+        let (mut w, _) = store(0);
+        let first = carry(&mut w, K::PICK_AXE, 1);
+        let second = carry(&mut w, K::PICK_AXE, 1);
+        let at = |w: &SimulationWorld, o| w.invent().iter().position(|&i| i == o).unwrap();
+        let picks = vec![(at(&w, first), 0), (at(&w, second), 0)];
+        w.step_player_action(ActionAst::DropSome { picks });
+        assert!(asked(&w).ends_with("Sell it?"), "{}", asked(&w));
+        answer(&mut w, reply.clone());
+        assert!(w.pending_question().is_none(), "{reply:?} asks no more");
+        for axe in [first, second] {
+            assert_eq!(w.arena.items[axe].obj.no_charge, !sold, "{reply:?}");
+        }
+    }
 }

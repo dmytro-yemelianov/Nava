@@ -1,0 +1,23 @@
+; me-water: the view under water
+@end
+@state
+@cap 800
+@want You fall into the moat
+@magic
+@turns
+@retry 20
+setup
+probe
+log on
+key .
+yn-default n
+key P
+yn a
+key m
+key l
+keys ll
+keys jj
+keys hh
+key :
+key s
+probe

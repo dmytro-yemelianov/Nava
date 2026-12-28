@@ -59,8 +59,7 @@ impl SimulationWorld {
 
     /// The answer: a letter of the pack, with a count before it where the
     /// caller takes one; the part of a stack counted off is what is chosen.
-    // not modelled: `?` and `*`, the lists of getobj, which each client
-    // shows by itself (M8)
+    // `?` and `*`, the lists of getobj, each client shows by itself.
     // C: invent.c getobj
     pub(crate) fn getobj_answer(
         &mut self,

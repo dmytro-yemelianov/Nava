@@ -5,7 +5,8 @@ use serde_json::{json, Value};
 
 use crate::commands::action_args_from_json;
 use crate::mcp_options::{
-    options_schema, reset_game, reset_with_character, set_option, set_option_tool,
+    files_tools, get_files, give_files, options_schema, reset_game, reset_with_character,
+    set_option, set_option_tool,
 };
 use crate::rpc::{
     self, error_response, result_response, RpcRequest, INVALID_PARAMS, METHOD_NOT_FOUND,
@@ -331,6 +332,8 @@ fn call_tool(session: &mut AgentSession, name: &str, args: &Value) -> Result<Str
         "nethacked_render_map" => Ok(crate::ascii::render_ascii_map(session.world())),
         "nethacked_reset_game" => reset_game(session, args),
         "nethacked_set_option" => set_option(session, args),
+        "nethacked_give_files" => give_files(session, args),
+        "nethacked_get_files" => get_files(session),
         "nethacked_get_roles" => {
             let rs = std::sync::Arc::clone(&session.world().ruleset);
             let data = json!({
@@ -386,6 +389,7 @@ fn with_list_tools(mut list: Value) -> Value {
     ]);
     if let (Some(all), Some(more)) = (list["tools"].as_array_mut(), tools.as_array()) {
         all.extend(more.iter().cloned());
+        all.extend(files_tools());
     }
     list
 }

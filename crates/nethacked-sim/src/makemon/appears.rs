@@ -9,6 +9,7 @@ use nethacked_types::{ItemClass, Locale, BOLT_LIM};
 
 use super::Birth;
 use crate::events::GameEvent;
+use crate::memory::played_otyp;
 use crate::mon_types::MmFlags;
 use crate::props::effects::dist2;
 use crate::world::{say, SimulationWorld};
@@ -22,7 +23,12 @@ impl SimulationWorld {
         }
         self.shows_up(birth.mon);
         if !birth.mmflags.contains(MmFlags::NOMSG) {
-            if let Some(text) = self.appears_line(birth) {
+            if let Some(mut text) = self.appears_line(birth) {
+                // C: set_msg_xy before Norep, which compares the line with its place
+                let at = self.arena.actors[birth.mon].coord;
+                if self.options.accessiblemsg && at.x > 0 {
+                    text = self.with_place(at, &text);
+                }
                 self.norep(events, &text);
             }
         }
@@ -116,7 +122,7 @@ impl SimulationWorld {
     // C: pager.c object_from_map
     pub(crate) fn mimic_object(&mut self, mon: ActorId) -> (String, bool, bool) {
         let m = &self.arena.actors[mon];
-        let (at, look, body) = (m.coord, m.mon.mappearance, m.mon.mcorpsenm);
+        let (at, look, body) = (m.coord, played_otyp(m.mon.mappearance), m.mon.mcorpsenm);
         let Some(kind) = ObjIdx::from_c_otyp(look as u16).and_then(ObjIdx::kind) else {
             self.next_ident();
             return (t_explain("strange object", self.locale), true, false);

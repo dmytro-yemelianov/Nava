@@ -1,7 +1,8 @@
 // The high-score list and the end of a game. The record file's text lives in
 // localStorage (`nethacked.record`); the engine parses, ranks and writes it,
 // and a missing or garbled record is a fresh one.
-import { wasm } from './env.js';
+import { wasm, LANG } from './env.js';
+import { writeWithRoom } from './bones.js';
 
 const KEY = 'nethacked.record';
 
@@ -13,12 +14,15 @@ export function readRecord() {
   }
 }
 
-// C `topten`: add this game's line and write the list back.
+// C `topten`: add this game's line, if it has one, and write the list back. The reason when
+// the browser cannot store it, else null.
 export function addRecord(line) {
-  try {
-    localStorage.setItem(KEY, wasm.recordUpdate(readRecord(), line));
-  } catch { /* storage unavailable */ }
+  if (!line) return null;
+  return writeWithRoom(() => localStorage.setItem(KEY, wasm.recordUpdate(readRecord(), line)));
 }
+
+// The lines of the list of every score, which the start screen opens (C `nethack -s all`).
+export const scoreLines = () => JSON.parse(wasm.scoreList(readRecord(), LANG));
 
 // The year and the date (yyyymmdd) come from the browser; so does the record
 // the engine ranks the hero against. The time of day comes from the same

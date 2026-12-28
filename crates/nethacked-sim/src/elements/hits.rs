@@ -74,7 +74,7 @@ impl SimulationWorld {
                 &Messages::element_spares(&view, e, by_monster, self.locale),
             );
         }
-        // not modelled: shieldeff, a display effect (M8)
+        self.shieldeff_on(mdef, events);
         self.golemeffects(mdef, ad, mhm.damage, events);
         mhm.damage = 0;
     }
@@ -164,8 +164,9 @@ impl SimulationWorld {
             if self.attack.vis && self.canseemon(&self.arena.actors[mdef]) {
                 let view = self.monster_view(mdef);
                 let saved = self.mlifesaver(mdef).is_some();
-                say(
+                self.say_of(
                     events,
+                    mdef,
                     &Messages::falls_to_pieces(&view, saved, self.locale),
                 );
             }
@@ -197,14 +198,14 @@ impl SimulationWorld {
                 let who = named(&view, self.locale);
                 let acid = self.hliquid("acid");
                 let line = Messages::mon_covered_in_acid(&who, acid, true, self.locale);
-                say(events, &line);
+                self.say_of(events, mdef, &line);
             }
             mhm.damage = 0;
         } else if sees {
             let who = named(&view, self.locale);
             let acid = self.hliquid("acid");
             let line = Messages::mon_covered_in_acid(&who, acid, false, self.locale);
-            say(events, &line);
+            self.say_of(events, mdef, &line);
             say(events, &Messages::it_burns_mon(&view, self.locale));
         }
         if self.rn2(30) == 0 {

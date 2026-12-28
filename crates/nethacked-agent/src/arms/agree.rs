@@ -19,7 +19,23 @@ pub(crate) fn agreed(
     be_paranoid: bool,
     answers: &mut Answers,
 ) -> Result<(), Reply> {
-    let query = query(w.locale);
+    match paranoid_ynq(w, id, query(w.locale), (be_paranoid, false), answers)? {
+        nethacked_core::Reply::Yes => Ok(()),
+        _ => Err(refuse("")),
+    }
+}
+
+/// C `paranoid_ynq(be_paranoid, query, accept_q)`: yes, no, or quit where `accept_q`.
+// C: cmd.c paranoid_ynq
+#[allow(clippy::result_large_err)]
+pub(crate) fn paranoid_ynq(
+    w: &SimulationWorld,
+    id: &str,
+    query: &str,
+    (be_paranoid, accept_q): (bool, bool),
+    answers: &mut Answers,
+) -> Result<nethacked_core::Reply, Reply> {
+    use nethacked_core::Reply as Said;
     let ask = |text: &str, kind| {
         Reply::Ask(Prompt {
             id: format!("yn_function:{id}"),
@@ -28,24 +44,23 @@ pub(crate) fn agreed(
         })
     };
     if !be_paranoid {
-        let choices = "yn".into();
+        let choices = if accept_q { "ynq" } else { "yn" }.into();
         return match answers.take() {
             None => Err(ask(query, PromptKind::YesNo { choices })),
-            Some(Answer::YesNo('y')) => Ok(()),
-            Some(_) => Err(refuse("")),
+            Some(Answer::YesNo('y')) => Ok(Said::Yes),
+            Some(Answer::YesNo('n')) => Ok(Said::No),
+            Some(_) => Ok(Said::Quit),
         };
     }
-    let mut word = WholeWord::new(w, query, false);
+    let mut word = WholeWord::new(w, query, accept_q);
     loop {
         let line = match answers.take() {
             None => return Err(ask(&word.prompt, PromptKind::Text)),
             Some(Answer::Text(line)) => line.as_str(),
             Some(_) => "\u{1b}",
         };
-        match word.typed(line) {
-            Some(nethacked_core::Reply::Yes) => return Ok(()),
-            Some(_) => return Err(refuse("")),
-            None => {}
+        if let Some(said) = word.typed(line) {
+            return Ok(said);
         }
     }
 }

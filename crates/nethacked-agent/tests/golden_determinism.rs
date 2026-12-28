@@ -248,10 +248,10 @@ const DIRS: [Direction; 8] = [
 // M7b E2: seeds 1 and 2 move with `hatch_egg` (timeout.c): an egg whose timer runs out hatches.
 // With that function returning at once the old values pass.
 const EXPECTED_RUNS: [u64; 4] = [
-    508_972_920_829_744_929,
-    14_339_749_232_467_737_944,
-    13_167_661_826_974_223_126,
-    2_112_468_904_488_551_272,
+    2_019_529_276_951_561_725,
+    7_462_729_754_400_765_473,
+    7_624_826_494_425_613_632,
+    9_759_317_377_527_790_182,
 ];
 // M3 K2: the Barbarian moved with the two-handed 3/2 Str bonus
 // (uhitm.c:1468). M3 K3: all nine move with the scripted `f` as C's
@@ -285,15 +285,15 @@ const EXPECTED_RUNS: [u64; 4] = [
 // the lance and the `f` which fire-assist queues, where the caller had to. With the queue of
 // `queue_fireassist` left empty the old value passes.
 const EXPECTED_LOGS: [u64; 9] = [
-    17_366_065_504_817_511_739,
-    927_220_254_532_349_711,
-    15_003_084_052_294_243_724,
-    11_586_492_850_141_718_931,
-    2_397_020_256_661_809_688,
-    13_326_466_896_514_377_009,
-    11_472_632_018_158_575_457,
-    13_023_278_245_593_762_634,
-    18_396_463_494_258_439_607,
+    16_099_742_778_978_287_134,
+    18_043_415_017_009_205_397,
+    7_150_609_715_162_331_756,
+    8_105_955_491_758_822_319,
+    5_893_274_647_482_656_539,
+    6_050_539_448_449_798_854,
+    983_525_807_193_923_991,
+    6_697_012_388_088_153_750,
+    12_105_856_000_502_322_545,
 ];
 
 #[test]
@@ -429,10 +429,17 @@ const COMBAT_ROLES: [RoleId; 3] = [RoleId::Valkyrie, RoleId::Wizard, RoleId::Rog
 // M7c Y3: all three move with what a nemesis says who comes to the hero (quest.c nemesis_speaks: the
 // Dark One, Thoth Amon, Ashikaga Takauji, Scorpius). With `nemesis_speaks` left out of `quest_talk`,
 // the old values pass.
+// Rebaselined on 2026-12-27 for the view's `BriefDrawn` event of `shieldeff` and the like (card S1).
+// With that event left out of the returned events and of `event_log`, all 3 old values pass.
+// Rebaselined on 2026-12-27 for the `GameEnded` event with the extended line at a death (card E2):
+// without it the 3 values of card E1 pass.
+// Rebaselined on 2026-12-27 for the merge of two causes: a death draws `can_make_bones` (card B1,
+// the first value alone), and a blow that ends the game with a drained level knocks nobody back
+// (card B2, all 3). With both left out the 3 values of card E2 pass.
 const EXPECTED_COMBAT: [u64; 3] = [
-    5_682_106_687_825_192_879,
-    11_370_718_694_653_084_941,
-    4_649_241_732_304_841_183,
+    3_818_260_259_640_759_847,
+    542_515_033_901_268_243,
+    3_104_991_369_998_504_592,
 ];
 
 /// Every bestiary entry (all 383 C species) fights the hero for up to 20

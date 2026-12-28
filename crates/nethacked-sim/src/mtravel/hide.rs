@@ -141,7 +141,7 @@ impl SimulationWorld {
 
     /// `hideunder` with `seeit`, whether the hero sees `mon`.
     // C: mon.c hideunder
-    pub(super) fn hideunder_seen(
+    pub(crate) fn hideunder_seen(
         &mut self,
         mon: ActorId,
         seeit: bool,
@@ -179,6 +179,11 @@ impl SimulationWorld {
             };
             let what = seenobj.unwrap_or_default();
             let line = Messages::you_see_hide(&who, &locomo, &what, self.locale);
+            let at = self.arena.actors[mon].coord;
+            let line = match self.options.accessiblemsg {
+                true => self.with_place(at, &line),
+                false => line,
+            };
             self.say_flagged(events, &line, PlnMsg::HideUnder); // C mon.c:4794-4796
             self.attack.last_hider = self.arena.actors[mon].mon.m_id;
         }

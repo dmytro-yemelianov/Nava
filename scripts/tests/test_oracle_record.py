@@ -15,6 +15,12 @@ sys.path.insert(0, str(ROOT / "scripts" / "oracle"))
 import record  # noqa: E402
 
 
+def stored_traces():
+    """The stored traces, with those of an end (`traces/end`, O1 of M8c)."""
+    traces = ROOT / "tests" / "oracle" / "traces"
+    return sorted(traces.glob("*.trace")) + sorted((traces / record.END).glob("*.trace"))
+
+
 class SeedTests(unittest.TestCase):
     def test_name_seed_does_not_depend_on_the_platform_or_hash_randomisation(self):
         # SHA-256 of the name, not Python's hash()
@@ -161,7 +167,7 @@ class ScriptHashTests(unittest.TestCase):
 
     def test_every_hashed_trace_matches_its_scenario(self):
         stale, hashed = [], 0
-        for path in sorted((ROOT / "tests" / "oracle" / "traces").glob("*.trace")):
+        for path in stored_traces():
             found = re.search(r"^# script-hash: (\w+)$", path.read_text()[:8000], re.M)
             name = record.scenario_of(path.stem)
             if found and name:
@@ -193,7 +199,7 @@ class StoredTraceTests(unittest.TestCase):
     """O6: every stored trace shows the subject its scenario names in `@want`."""
 
     def test_every_stored_trace_shows_its_subject(self):
-        traces = sorted((ROOT / "tests" / "oracle" / "traces").glob("*.trace"))
+        traces = stored_traces()
         self.assertTrue(traces)
         for path in traces:
             with self.subTest(trace=path.name):
@@ -202,7 +208,7 @@ class StoredTraceTests(unittest.TestCase):
     def test_every_monster_scenario_names_a_subject(self):
         # a scenario whose trace has a `# seed:` line is a monster trace of O5/O6
         missing = []
-        for path in sorted((ROOT / "tests" / "oracle" / "traces").glob("*.trace")):
+        for path in stored_traces():
             name = record.scenario_of(path.stem)
             if name is None or "# seed:" not in path.read_text()[:4000]:
                 continue
@@ -272,6 +278,37 @@ class LooseWantTests(unittest.TestCase):
         new = [f"{name}: {why}" for name, why in loose.items() if name not in self.NOT_SHOWN]
         self.assertEqual(new, [], "\n".join(new))
         self.assertEqual(sorted(set(self.NOT_SHOWN) - set(loose)), [], "no longer loose")
+
+
+class EndTests(unittest.TestCase):
+    """O1 of M8c: an end's trace and the games it starts from."""
+
+    def test_the_uid_of_the_score_list_is_zero(self):
+        uid = os.getuid()
+        line = f"5.0.0 9 0 1 1 0 9 1 20261213 20261213 {uid} Val Hum Fem Neu x,killed"
+        with tempfile.TemporaryDirectory() as tmp:
+            Path(tmp, "record").write_text(line + "\n")
+            Path(tmp, "xlogfile").write_text(f"points=9\tuid={uid}\tname=x\n")
+            saved, record.PLAY = record.PLAY, Path(tmp)
+            try:
+                out = record.end_header(dict(record.META))
+            finally:
+                record.PLAY = saved
+        self.assertEqual(out, ["# record-1: " + line.replace(f" {uid} Val", " 0 Val"),
+                               "# xlog-1: points=9\tuid=0\tname=x"])
+
+    def test_the_source_of_the_bones_is_part_of_the_hash(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            Path(tmp, "a.script").write_text("@lua -\nkey l\n")
+            Path(tmp, "b.script").write_text("@lua -\n@bones a-01\nkey l\n")
+            saved, record.SCENARIOS = record.SCENARIOS, Path(tmp)
+            try:
+                self.assertEqual(record.bones_source("b"), "a-01")
+                before = record.script_hash("b")
+                Path(tmp, "a.script").write_text("@lua -\nkey h\n")
+                self.assertNotEqual(before, record.script_hash("b"))
+            finally:
+                record.SCENARIOS = saved
 
 
 class CutTests(unittest.TestCase):

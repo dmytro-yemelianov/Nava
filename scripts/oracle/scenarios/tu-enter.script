@@ -1,0 +1,17 @@
+; tu-enter: she takes the tutorial
+@end
+@turns
+@cap 1200
+@log start
+@keep newgame_end
+@lua -
+@asktutorial
+@magic
+@want Entering the tutorial
+pick y
+cprobe
+log on
+key s
+key .
+key :
+repeat 10 key \s

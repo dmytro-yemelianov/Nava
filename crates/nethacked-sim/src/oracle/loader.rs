@@ -50,6 +50,8 @@ pub struct Loader {
     pub(super) timers: bool,
     /// `level room`: the `m_id` of each room's resident, 0 for none.
     pub(super) residents: Vec<u32>,
+    /// A `seen` line has come.
+    seen: bool,
     /// A `level begin` has come: the next one at another depth leaves it.
     pub(super) level_loaded: bool,
     /// The level is a new one of a trace older than the `level doors` lines: its lines leave
@@ -160,11 +162,16 @@ fn dungeon_of(seed: u64, mut game: SimulationWorld) -> Dungeon {
 /// The scenario's script; "" when there is none. A trace of `@runs` has the number of its run
 /// after the scenario's name.
 pub(super) fn script_of(scenario: &str) -> String {
+    scenario_file(scenario, "script")
+}
+
+/// The scenario's file of that extension; "" when there is none.
+pub(super) fn scenario_file(scenario: &str, extension: &str) -> String {
     let dir = concat!(
         env!("CARGO_MANIFEST_DIR"),
         "/../../scripts/oracle/scenarios"
     );
-    let read = |name: &str| std::fs::read_to_string(format!("{dir}/{name}.script")).ok();
+    let read = |name: &str| std::fs::read_to_string(format!("{dir}/{name}.{extension}")).ok();
     let of_runs = || {
         let (name, run) = scenario.rsplit_once('-')?;
         run.parse::<u32>().ok().and_then(|_| read(name))
@@ -181,8 +188,15 @@ fn plays_without_debug_mode(script: &str) -> bool {
 /// M8b: the new game has the options of `@options` before the hero's kit.
 fn stream_of(t: &Trace) -> Stream {
     let mut stream = Stream::from(1);
+    // the C harness records with these (scripts/oracle/record.py OPTIONS)
+    stream.start.set("!legacy,toptenwin");
     if let Some(options) = t.header.get("options") {
         stream.start.set(options);
+    }
+    // the hero of the explore mode has a wand of wishing, which she knows
+    let script = script_of(t.header.get("scenario").map_or("", String::as_str));
+    if script.lines().any(|l| l.trim() == "@playmode explore") {
+        stream.start.set("playmode:explore");
     }
     stream
 }
@@ -298,6 +312,7 @@ impl Loader {
             alignbase: None,
             block: false,
             fresh: Vec::new(),
+            seen: false,
             off: HashMap::new(),
             rows: HashMap::new(),
             risings: Vec::new(),
@@ -333,6 +348,11 @@ impl Loader {
             "mongone" => self.mongone(line),
             "hero" => self.hero_line(line),
             "vitals" => self.vitals_line(line),
+            "seen" => {
+                let first = !std::mem::replace(&mut self.seen, true);
+                super::past::seen(&mut self.world, line, first);
+            }
+            "achieved" => super::past::achieved(&mut self.world, line),
             "call" | "poss" => {}
             "ret" => self.world.level.regions.append(&mut self.new_clouds),
             other => panic!("not a state tag: {other}"),

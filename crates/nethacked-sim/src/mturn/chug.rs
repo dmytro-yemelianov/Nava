@@ -18,7 +18,6 @@ use crate::mon_types::MMove;
 use crate::monmove::RLOC_MSG;
 use crate::mtravel::{STRAT_ARRIVE, STRAT_WAITMASK};
 use crate::props::effects::dist2;
-use crate::question::MonsterStage;
 use crate::world::SimulationWorld;
 use nethacked_types::BOLT_LIM;
 
@@ -41,9 +40,8 @@ impl SimulationWorld {
         let busy = self.moveloop.occupation.is_some();
         let already_saw_mon = chug && busy && self.canspotmon(m);
         let died = chug && self.dochug(mon, events);
-        if let Some(r) = self.monster_resume() {
-            r.chugw = Some((from, already_saw_mon)); // its question waits
-            return;
+        if self.chugw_asks(mon, (from, already_saw_mon)) {
+            return; // its question waits
         }
         self.dochugw_after(mon, from, already_saw_mon, died, events);
     }
@@ -206,12 +204,14 @@ impl SimulationWorld {
     /// is, its items, a demon's blackmail, the watch or a mind blast, and a
     /// weapon to wield. `Err` ends the turn (true: it died).
     // C: monmove.c dochug
-    fn special_actions(
+    pub(super) fn special_actions(
         &mut self,
         mon: ActorId,
         mdat: &MonsterDef,
         events: &mut Vec<GameEvent>,
     ) -> Result<Reach, bool> {
+        // inrange and the rest depend on where it takes the hero to be
+        self.set_apparxy(mon);
         if is_covetous(mdat) {
             self.tactics(mon, events); // monmove.c:783
 
@@ -219,8 +219,8 @@ impl SimulationWorld {
             if !matches!(self.arena.actors.get(mon), Some(m) if m.mon.mstate == 0) {
                 return Err(false);
             }
+            self.set_apparxy(mon);
         }
-        self.set_apparxy(mon);
         let reach = self.distfleeck(mon, events);
         let used = if self.find_defensive(mon, false) {
             self.use_defensive(mon, events) // monmove.c:794
@@ -242,7 +242,7 @@ impl SimulationWorld {
     /// Phase two after the blackmail: the watch or a mind blast, and a
     /// weapon to wield.
     // C: monmove.c dochug
-    fn special_actions_rest(
+    pub(super) fn special_actions_rest(
         &mut self,
         mon: ActorId,
         mdat: &MonsterDef,
@@ -262,62 +262,15 @@ impl SimulationWorld {
         Ok(reach)
     }
 
-    /// The rest of the turn of a monster that asked the hero a question,
-    /// after the asking function returned `ret`. A bribe asked in phase two
-    /// (`demon_talk`, monmove.c:823): paid off, the turn ends; else phase two
-    /// goes on, then phases three and four. A seduction asked in `mattacku`,
-    /// which C's `M_ATTK_AGR_DONE` has ended whatever the answer: the rest of
-    /// phase four. True when it died (or was paid off).
-    // C: monmove.c dochug
-    pub(crate) fn dochug_resume(
-        &mut self,
-        mon: ActorId,
-        stage: &MonsterStage,
-        reach: Option<(bool, bool, bool)>,
-        ret: i64,
-        events: &mut Vec<GameEvent>,
-    ) -> bool {
-        let Some((inrange, nearby, scared)) = reach else {
-            return false;
-        };
-        let reach = Reach {
-            inrange,
-            nearby,
-            scared,
-        };
-        if !matches!(stage, MonsterStage::Bribe { .. }) {
-            let alive = self.arena.actors.get(mon).is_some_and(|m| m.hp > 0);
-            return alive && self.after_attacks(mon, reach, events);
-        }
-        let rules = Arc::clone(&self.ruleset);
-        let mdat = self
-            .arena
-            .actors
-            .get(mon)
-            .and_then(|m| rules.monster_for_actor(m));
-        let Some(mdat) = mdat.filter(|_| ret == 0) else {
-            return true; // you paid it off
-        };
-        let reach = match self.special_actions_rest(mon, mdat, reach, events) {
-            Ok(reach) => reach,
-            Err(end) => return end,
-        };
-        let (moved, reach) = match self.movement_phase(mon, mdat, reach, events) {
-            Ok(moved) => moved,
-            Err(end) => return end,
-        };
-        self.standard_attacks(mon, reach, moved, events)
-    }
-
     /// Phase three: a killer bee eats royal jelly, a cube digests; then,
     /// unless it is next to the hero and has nothing that holds it back, it
     /// moves. `Err` ends the turn (true: it died).
     // C: monmove.c dochug
-    fn movement_phase(
+    pub(super) fn movement_phase(
         &mut self,
         mon: ActorId,
         mdat: &MonsterDef,
-        mut reach: Reach,
+        reach: Reach,
         events: &mut Vec<GameEvent>,
     ) -> Result<(Moved, Reach), bool> {
         let at = self.arena.actors[mon].coord;
@@ -347,9 +300,26 @@ impl SimulationWorld {
             return Ok((moved, reach));
         }
         self.cast_undirected(mon, mdat, &mut moved, events); // monmove.c:890
+        let asked = self.turn_asks();
         if moved.status == MMove::Nothing {
             moved.status = self.m_move(mon, false, events); // a cast bypasses m_move
         }
+        if self.move_asks(mon, asked, moved.status) {
+            return Err(false); // the rest of its turn is `dochug_moved`
+        }
+        self.has_moved(mon, mdat, reach, moved, events)
+    }
+
+    /// Phase three after `m_move`. `Err` ends the turn (true: it died).
+    // C: part of monmove.c dochug
+    pub(super) fn has_moved(
+        &mut self,
+        mon: ActorId,
+        mdat: &MonsterDef,
+        mut reach: Reach,
+        moved: Moved,
+        events: &mut Vec<GameEvent>,
+    ) -> Result<(Moved, Reach), bool> {
         let m = self.arena.actors.get(mon);
         if m.is_none_or(|m| m.mon.mstate != MON_FLOOR) {
             return Err(true);
@@ -415,7 +385,7 @@ impl SimulationWorld {
     /// monster, unless it is done moving; then a vile one may insult her.
     /// True when it died.
     // C: monmove.c dochug
-    fn standard_attacks(
+    pub(super) fn standard_attacks(
         &mut self,
         mon: ActorId,
         reach: Reach,
@@ -434,11 +404,8 @@ impl SimulationWorld {
             {
                 return true; // monster died (e.g. exploded)
             }
-            if let Some(r) = self.monster_resume() {
-                r.reach = Some((reach.inrange, reach.nearby, reach.scared)); // she asks
-                return false;
-            }
-            return self.after_attacks(mon, reach, events);
+            // its question waits, or its turn ends here
+            return !self.chug_asks(mon, reach) && self.after_attacks(mon, reach, events);
         }
         self.cuss_at_her(mon, reach, events);
         false
@@ -447,7 +414,12 @@ impl SimulationWorld {
     /// The end of phase four after `mattacku`, also run when the hero has
     /// answered a monster's question: a long worm's tail, and a vile
     /// monster's curse.
-    fn after_attacks(&mut self, mon: ActorId, reach: Reach, events: &mut Vec<GameEvent>) -> bool {
+    pub(crate) fn after_attacks(
+        &mut self,
+        mon: ActorId,
+        reach: Reach,
+        events: &mut Vec<GameEvent>,
+    ) -> bool {
         if self.arena.actors[mon].mon.wormno != 0 && self.wormhitu(mon, events) {
             return true; // monmove.c:975
         }

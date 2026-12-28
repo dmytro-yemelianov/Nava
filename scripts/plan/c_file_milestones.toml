@@ -426,4 +426,20 @@
 "pager.c setopt_cmd" = "ui"
 "light.c wiz_light_sources" = "ui"
 "timeout.c wiz_timeout_queue" = "ui"
+# M8c: C's memory of a monster's and an object's extra data (fields here), and the score list's
+# reading and printing, which the interface has
+"makemon.c init_mextra" = "done"
+"makemon.c newmextra" = "done"
+"mkobj.c init_oextra" = "done"
+"mkobj.c newoextra" = "done"
+"mkobj.c newomid" = "done"
+"invent.c sync_perminvent" = "ui"
+"invent.c perm_invent_toggled" = "ui"
+"allmain.c timet_to_seconds" = "ui"
+"topten.c free_ttlist" = "ui"
+"topten.c outentry" = "ui"
+"topten.c outheader" = "ui"
+"topten.c readentry" = "ui"
+"topten.c topten_print" = "ui"
+"topten.c topten_print_bold" = "ui"
 "end.c done2" = "M8c"  # quitting, with the end's pages

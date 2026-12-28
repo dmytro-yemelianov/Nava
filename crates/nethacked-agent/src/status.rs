@@ -3,9 +3,8 @@
 //!
 //! Gaps: a polymorphed hero keeps her own title, HP and `Xp` (C shows the
 //! form's name, HP and `HD`); the quest's `Home n` and the endgame's plane
-//! names show as `Dlvl`; `Deaf` waits for the core to track it. `FoodPois`,
-//! `TermIll` and `Grab` are C's default conditions of the attacks (`Held` and
-//! `UHold` are `opt_in` there, off).
+//! names show as `Dlvl`. `FoodPois`, `TermIll` and `Grab` are C's default
+//! conditions of the attacks (`Held` and `UHold` are `opt_in` there, off).
 
 use nethacked_core::nutrition::HungerState;
 use nethacked_data::roles::role_stats;
@@ -216,6 +215,7 @@ pub(crate) fn conditions(w: &SimulationWorld) -> (Vec<&'static str>, Vec<&'stati
     ]);
     let others = pick(&[
         (blind, "Blind"),
+        (w.deaf(), "Deaf"),
         (w.stunned(), "Stun"),
         (t.confused > 0, "Conf"),
         (w.hallucination(), "Hallu"),

@@ -130,7 +130,8 @@ impl SimulationWorld {
             Some(mask) => mask,
             None => self.random_doormask(secret),
         };
-        // not modelled: impossible("create_door: Can't find a proper place!") (interface, M8)
+        // decided: C reports impossible("create_door: Can't find a proper place!"): a check of C's
+        // own code, for its developers
         let Some(at) = (0..100).find_map(|_| self.door_place(&dd, broom)) else {
             return;
         };

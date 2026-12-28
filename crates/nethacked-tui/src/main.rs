@@ -4,9 +4,9 @@
 //! The terminal holds no game rules: it sends commands to the engine's command
 //! API (`AgentSession::command`) and draws what comes back.
 
-use crate::app::{end_after_hangup, run, show_messages, App};
+use crate::app::{end_after_hangup, run, App};
 use crate::args::{parse_args, TuiArgs};
-use crate::chargen::choose;
+use crate::chargen::{choose, StartScreen};
 use crate::keep::Keeper;
 use crossterm::{
     cursor::{Hide, Show},
@@ -18,13 +18,17 @@ use crossterm::{
 };
 use nethacked_agent::{AgentSession, Chooser};
 use nethacked_data::ruleset::{Ruleset, RulesetRef};
+use nethacked_sim::options::{NewGameOptions, PlayMode};
 use std::io::{self, stdout, Stdout};
 use std::sync::Arc;
 
 mod app;
 mod args;
+mod bones_files;
 mod chargen;
 mod cursor;
+#[cfg(test)]
+mod end_flow_tests;
 mod endgame;
 #[cfg(test)]
 mod flow_tests;
@@ -35,6 +39,8 @@ mod keep;
 mod keys;
 #[cfg(test)]
 mod level_tests;
+#[cfg(test)]
+mod map_tests;
 mod modals;
 #[cfg(test)]
 mod page_tests;
@@ -105,24 +111,49 @@ fn install_panic_hook() {
     }));
 }
 
-/// A session and the lines it greets with.
-type Greeted = (AgentSession, Vec<String>);
+/// A restored session, the lines it greets with and those of its clock.
+type Greeted = (AgentSession, Vec<String>, Vec<String>);
 
-/// The saved game of `save_file`, deleted once read; `None` without one. `Err` is the
+/// The saved game of `save_file`, deleted once read unless she is asked about it
+/// ([`AgentSession::keep_save_question`]); `None` without one. `Err` is the
 /// engine's message for a save it refused; the file stays.
 fn restore_session(
     ruleset: Arc<Ruleset>,
     ruleset_ref: &RulesetRef,
     save_file: &std::path::Path,
+    mode: PlayMode,
 ) -> io::Result<Option<Result<Greeted, String>>> {
     let Ok(bytes) = std::fs::read(save_file) else {
         return Ok(None);
     };
     let restored = AgentSession::restore_with_ruleset(&bytes, ruleset, ruleset_ref);
-    if restored.is_ok() {
-        std::fs::remove_file(save_file)?;
+    let restored = restored.map(|(mut session, greeting)| {
+        session.restored_under(mode);
+        let clock = session.start_host_clock();
+        (session, greeting, clock)
+    });
+    // C: restore.c dorecover deletes the file of a normal game at once
+    if let Ok((session, ..)) = &restored {
+        if session.keep_save_question().is_none() {
+            std::fs::remove_file(save_file)?;
+        }
     }
-    Ok(Some(restored.map(at_host_time)))
+    Ok(Some(restored))
+}
+
+// GR38-8. C: allmain.c moveloop_preamble (`iflags.deferred_X`)
+#[test]
+fn a_restored_game_is_asked_about_the_explore_mode() {
+    let file = std::env::temp_dir().join(format!("nh-tui-mode-{}", std::process::id()));
+    for (mode, asked) in [(PlayMode::Normal, false), (PlayMode::Explore, true)] {
+        let new = AgentSession::new(7).unwrap();
+        let bytes = at_host_time((new, Vec::new())).0.save_bytes();
+        std::fs::write(&file, bytes).unwrap();
+        let (rules, of) = (Ruleset::vanilla(), RulesetRef::vanilla());
+        let restored = restore_session(rules, &of, &file, mode).unwrap();
+        let (session, ..) = restored.expect("a save").expect("whole");
+        assert_eq!(session.pending_question().is_some(), asked);
+    }
 }
 
 /// A new game of the character chosen: it, the legend and the greeting.
@@ -142,8 +173,8 @@ fn new_session(
 
 /// What comes of the start of the game.
 enum Start {
-    /// The game, the legend's window and the greeting.
-    Play(Box<AgentSession>, Vec<String>, Vec<String>),
+    /// The game, the legend's window, the greeting and the clock's lines of a restored one.
+    Play(Box<AgentSession>, Vec<String>, Vec<String>, Vec<String>),
     /// A saved game the engine refused.
     Refused(String),
     /// She left the choice.
@@ -159,25 +190,48 @@ fn open_session(
     save_file: &std::path::Path,
     keeper: &Keeper,
 ) -> io::Result<Start> {
-    if let Some(restored) = restore_session(ruleset.clone(), &ruleset_ref, save_file)? {
+    let mode = match args.explore {
+        true => PlayMode::Explore, // C: `-X` counts for a restored game too
+        false => keeper.new_game(args.locale).0.options.playmode,
+    };
+    if let Some(restored) = restore_session(ruleset.clone(), &ruleset_ref, save_file, mode)? {
         return Ok(match restored {
-            Ok((session, greeting)) => Start::Play(Box::new(session), Vec::new(), greeting),
+            Ok((session, greeting, clock)) => {
+                Start::Play(Box::new(session), Vec::new(), greeting, clock)
+            }
             Err(message) => Start::Refused(message),
         });
     }
     let pet = args.pet.unwrap_or_default();
     let picks = Default::default();
     let mut chooser = Chooser::new(args.seed, &args.name, pet, picks, args.locale);
-    if !choose(stdout, &mut chooser, args.locale)? {
+    let mut screen = StartScreen {
+        explore: args.explore,
+        scores: endgame::score_lines(&saves::data_dir(), args.locale),
+    };
+    if !choose(stdout, &mut chooser, &mut screen, args.locale)? {
         return Ok(Start::Left);
     }
-    let (start, refused) = keeper.new_game(args.locale);
+    let (start, refused) = players_game(keeper, args, screen.explore);
     let session = chooser.into_session_with(ruleset, ruleset_ref, start);
     let session = session.ok_or_else(|| io::Error::other("no character"))?;
     let session = session.map_err(io::Error::other)?;
     let (session, legend, mut greeting) = new_session(args, session)?;
     greeting.splice(0..0, refused);
-    Ok(Start::Play(Box::new(session), legend, greeting))
+    Ok(Start::Play(Box::new(session), legend, greeting, Vec::new()))
+}
+
+/// The options of a game a player starts: the kept ones, and C's "Do you want a
+/// tutorial?" where it is not set; in the explore mode when she chose it. A staged game is
+/// a test's and is not asked.
+// C: allmain.c maybe_do_tutorial; unixmain.c process_options (`-X`)
+fn players_game(keeper: &Keeper, args: &TuiArgs, explore: bool) -> (NewGameOptions, Vec<String>) {
+    let (mut start, refused) = keeper.new_game(args.locale);
+    start.asks_tutorial = !(args.dev && args.stage.is_some());
+    if explore {
+        start.options.playmode = PlayMode::Explore;
+    }
+    (start, refused)
 }
 
 /// The session starts at the host's time: C says its lines of the moon and of
@@ -211,10 +265,11 @@ fn play(
     stdout: &mut Stdout,
     app: &mut App,
     legend: &[String],
-    greeting: &[String],
+    greeting: Vec<String>,
+    clock: Vec<String>,
 ) -> io::Result<Option<String>> {
     let played = show_legend(stdout, app, legend)
-        .and_then(|()| show_messages(stdout, app, greeting))
+        .and_then(|()| saves::greet(stdout, app, greeting, clock))
         .and_then(|()| run(stdout, app));
     match played {
         Ok(()) => Ok(None),
@@ -252,8 +307,9 @@ fn main() -> io::Result<()> {
             Err(e) => return Err(e),
             Ok(Start::Left) => return Ok(()),
             Ok(Start::Refused(message)) => Some(message),
-            Ok(Start::Play(session, legend, greeting)) => {
+            Ok(Start::Play(session, legend, greeting, clock)) => {
                 let mut session = *session;
+                session.set_less_motion(tui_args.no_motion);
                 execute!(stdout, Clear(ClearType::All))?;
                 endgame::set_context(&mut session, &saves::data_dir());
                 keeper.attach(&mut session);
@@ -266,7 +322,7 @@ fn main() -> io::Result<()> {
                     farewell: None,
                     keeper,
                 };
-                not_saved = play(&mut stdout, &mut app, &legend, &greeting)?;
+                not_saved = play(&mut stdout, &mut app, &legend, greeting, clock)?;
                 farewell = app.farewell.take();
                 None
             }

@@ -182,14 +182,14 @@ impl SimulationWorld {
             if !self.deaf() && dist2(m.coord, self.hero_coord()) < 4 * 4 {
                 let prayer = m.mon.ispriest;
                 let line = Messages::mon_mutters(&self.monster_view(mon), prayer, self.locale);
-                say(events, &line);
+                self.say_of(events, mon, &line);
             }
             let cost = self.rn1(20, 10).max(0) as u8;
             let m = &mut self.arena.actors[mon];
             m.mspec_used = m.mspec_used.saturating_add(cost);
         }
         if self.cansee(at) {
-            say(events, Messages::boulder_falls_apart(self.locale));
+            self.say_at(events, at, Messages::boulder_falls_apart(self.locale));
         }
         // boulders pushed onto shop's boundary or free spot are cases where an
         // item not in hero's inventory can have its unpaid flag set; if the

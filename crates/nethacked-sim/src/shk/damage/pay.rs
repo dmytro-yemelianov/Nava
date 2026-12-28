@@ -152,8 +152,8 @@ impl SimulationWorld {
 
     /// The hero is outside: the shopkeeper shows up at the damage, and yanks whoever stands
     /// there out of his way.
-    // not modelled: SetVoice (M8); wait_synch and sleep(1), the pause after his cry: no
-    // frontend pauses inside a command (M8)
+    // decided: C does SetVoice; wait_synch and sleep(1), the pause after his cry: no frontend
+    // pauses inside a command: no frontend pauses inside a command
     // C: shk.c pay_for_damage
     fn shk_shows_up(
         &mut self,
@@ -256,7 +256,7 @@ impl SimulationWorld {
     }
 
     /// She will not pay: the shopkeeper pursues her.
-    // not modelled: SetVoice (M8)
+    // decided: C calls SetVoice: the engine has no sound library
     // C: shk.c pay_for_damage
     fn refuses_to_pay_damage(&mut self, shkp: ActorId, events: &mut Vec<GameEvent>) {
         if self.shk_is_animal(shkp) {

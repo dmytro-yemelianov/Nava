@@ -328,6 +328,7 @@ fn a_save_keeps_the_level_and_world_fields_of_the_milestone() {
         utolev: (1, 2),
         pre_msg: Some("before".into()),
         post_msg: Some("after".into()),
+        ..Default::default()
     };
     w.carry.digging = DigInfo {
         effort: 40,

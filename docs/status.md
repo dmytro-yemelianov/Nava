@@ -1,36 +1,40 @@
 # Status
 
-**M8b — options and commands** (v0.18.0): [design of M8](superpowers/specs/2026-12-26-m8-flavor-design.md) and [plan](superpowers/plans/2026-12-27-m8b-options.md).
+**M8c — the end and the bones** (v0.19.0): [design of M8](superpowers/specs/2026-12-26-m8-flavor-design.md) and [plan](superpowers/plans/2026-12-27-m8c-ending.md).
 Latest release: [v0.18.0](https://github.com/dmytro-yemelianov/NetHackED/releases/tag/v0.18.0) (M8b, [PR #97](https://github.com/dmytro-yemelianov/NetHackED/pull/97)).
-The board of M8a is in the git history (`6bd87cc7c`); its reports are in `~/.cache/nethacked-m8a/reports/`.
+The board of M8b is in the git history (`d5ba8e75c`); its reports are in `~/.cache/nethacked-m8b/reports/`.
 
 | Task | Lane | Model | State | Commit | Note |
 |---|---|---|---|---|---|
 | P | orchestrator | Opus | done | | |
-| P review | orchestrator | Opus | done | | 48 findings, 46 confirmed and put into the plan |
-| X1 | sim | Sonnet | done | `ebea940d0` | |
-| X2 | sim | Sonnet | done | `61f244054` | |
-| O1 | oracle | Sonnet | done | `c53ee5b8c` | 488 scenes; 24 of M8a recorded again |
-| O2 | oracle | Sonnet | done | `54aff1bbf` | 123 of 488 scenes whole at the start |
-| P1 | pick | Opus | done | `29633df50` | |
-| P2 | pick | Opus | done | `652d1067f` | |
-| W1 | walk | Opus | done | `0e9400baf` | |
-| W2 | walk | Opus | done | `ddaec8e94` | |
-| I1 | pack | Opus | done | `eb6d6d2d9` | |
-| I2 | pack | Opus | done | `9d0fd56ee` | |
-| L1 | look | Opus | done | `9d7ac0a3e` | |
-| L2 | look | Opus | done | `f8d69bfc5` | |
-| L3 | look | Opus | done | `e15d12153` | |
-| U1 | surface | Sonnet | done | `1905a5ddf` | |
-| Y1 | pack | Opus | done | | 13 repairs of gate 1 |
-| Y2 | look | Opus | done | | 14 repairs of gate 1 |
-| Y3 | oracle | Sonnet | done | | 2 repairs of gate 1 |
-| F1 | surface | Sonnet | done | | |
-| F2 | surface | Sonnet | done | | |
-| Z1 | sim | Sonnet | done | | |
-| Final review | orchestrator | Fable | done | | 16 findings, 16 confirmed |
-| Y4 | pack | Opus | done | | 11 repairs of the final review |
-| F3 | surface | Sonnet | done | | 5 repairs of the final review |
+| P review | orchestrator | Opus | done | | 44 findings, 41 confirmed and put into the plan |
+| X1 | sim | Sonnet | done | `91f809093` | only `legacy` moved the goldens |
+| X2 | sim | Sonnet | done | `91f809093` |  |
+| S1 | sim | Sonnet | done | `91f809093` | 204 of 420 markers closed; two combat goldens moved by the new events |
+| O1 | oracle | Sonnet | done | `328d36d1f` | 162 scenes |
+| O2 | oracle | Sonnet | done | `e8d5f916c` | 31 of 167 scenes whole at the start |
+| B1 | bones | Opus | done | `7ead2e246` | its scenes wait for E1's questions and for level 1 in the overview |
+| B2 | bones | Opus | done | `7ead2e246` | 15 of 24 scenes whole |
+| E1 | end | Opus | done | `e7a391408` | 49 of its 50 scenes whole; `v1-choke` is left |
+| E2 | end | Opus | done | `e7a391408` | 15 of 18 scenes whole; no frontend calls `prscore` yet |
+| T1 | mode | Opus | done | `ccc19b496` | the way back at a quit is wired by E1 |
+| M1 | mode | Opus | done | `ccc19b496` | with T1, 13 more scenes whole |
+| R1 | rest | Opus | done | `e2150a545` | 144 markers down to 79 on its lane; F206, F225 closed |
+| R2 | beasts | Opus | done | `7258b2ebf` | its 3 scenes whole; a monster's question ends its move after the answer |
+| P1 | rest | Sonnet | done | `3db7348b0` | |
+| A1 | rest | Sonnet | done | `6193315e1` | 508 of 543 rows present |
+| F1 | surface | Sonnet | done | `48e0ee111` | |
+| F2 | surface | Sonnet | done | `f33515b7d` | |
+| OR | oracle | Sonnet | done | | the kit's repair: 15 more scenes whole; F231 to F233 |
+| Y1 | end | Opus | done | `8907a8ef4` | GR38-1 to GR38-9 of gate 1's review |
+| Y2 | beasts | Opus | done | `c615c6fc6` | GR38-10 to GR38-17 of gate 1's review |
+| Y3 | surface | Opus | done | `3015fe639` | the rest of the cursor's keys |
+| Y4 | end | Opus | done | `489362205` | the audit's differences |
+| F3 | surface | Sonnet | done | `64a957f6a` | the hero's name on the page |
+| F4 | rest | Sonnet | done | `359398189` | what the audit found in the interface |
+| Y5 | end | Opus | done | `e371de9f5` | the final review's findings in the engine |
+| F5 | surface | Sonnet | done | `f0aac7051` | the final review's findings in the frontends |
+| Z1 | sim | Sonnet | done | `20985f56a` | |
 
 ## Open, for later milestones
 

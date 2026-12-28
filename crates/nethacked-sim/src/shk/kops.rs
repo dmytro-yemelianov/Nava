@@ -47,7 +47,7 @@ impl SimulationWorld {
 
     /// C `call_kops(shkp, nearshop)`: the alarm of a robbed shop calls the Kops, around
     /// the hero who stepped out (`nearshop`), else at the stairs down and at the keeper.
-    // not modelled: Soundeffect(se_alarm) (M8)
+    // decided: C plays Soundeffect(se_alarm): the engine has no sound library
     // C: shk.c call_kops
     pub(crate) fn call_kops(&mut self, shkp: ActorId, nearshop: bool, events: &mut Vec<GameEvent>) {
         let loc = self.locale;

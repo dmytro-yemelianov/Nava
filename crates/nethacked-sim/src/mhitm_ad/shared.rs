@@ -149,7 +149,7 @@ impl SimulationWorld {
                 say(events, Messages::avoid_harm(self.locale));
             } else if self.attack.vis && self.canseemon(&self.arena.actors[mdef]) {
                 let line = Messages::avoids_harm(&self.monster_view(mdef), self.locale);
-                say(events, &line);
+                self.say_of(events, mdef, &line);
             }
         }
         true
@@ -189,8 +189,9 @@ impl SimulationWorld {
         };
         let wrap = mattk.ad == DamageType::Wrap;
         let view = self.monster_view(mtmp);
-        say(
+        self.say_of(
             events,
+            mtmp,
             &Messages::slips_free(&view, wrap, greased, &what, self.locale),
         );
         if greased && self.rn2(2) == 0 {
@@ -208,10 +209,8 @@ impl SimulationWorld {
         // not modelled: impossible("mdamageu for negative damage? (%d)") (none)
         let n = n.max(0);
         // not modelled: disp.botl, the status line is drawn every step (M3)
-        // not modelled: showdamage(n), iflags.showdamage is an option the engine has not (M3)
-
         // u.mh -= n, or u.uhp -= n; the form that dies rehumanizes
-        let died = self.damage_hero(n, events);
+        let died = self.damage_hero(n, true, events);
         let p = &mut self.arena.actors[self.player_id];
         p.hp = p.hp.min(p.max_hp); // u.mh > u.mhmax, u.uhp > u.uhpmax
         Self::sync_hero_form_from_actor(&mut self.hero, p);
@@ -228,8 +227,9 @@ impl SimulationWorld {
         let you_stick = self.youmonst_data().is_some_and(sticks);
         let holds = self.plight.ustuck == Some(mon) && !you_stick && !self.plight.uswallow;
         if self.mon_helpless(mon) && holds {
-            say(
+            self.say_of(
                 events,
+                mon,
                 &Messages::grip_relaxes(&self.monster_view(mon), self.locale),
             );
             self.unstuck(mon, events);
@@ -246,8 +246,9 @@ impl SimulationWorld {
         if self.arena.actors[mon].mspec_used < 20 && casts {
             self.arena.actors[mon].mspec_used += self.d(2, 2) as u8;
             if givemsg {
-                say(
+                self.say_of(
                     events,
+                    mon,
                     &Messages::seems_lethargic(&self.monster_view(mon), self.locale),
                 );
             }

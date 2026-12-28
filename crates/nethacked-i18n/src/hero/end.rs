@@ -5,6 +5,14 @@ use crate::Messages;
 use nethacked_types::Locale;
 
 impl Messages {
+    /// C `showdamage` (hack.c): what `showdamage` tells of each damage.
+    pub fn show_damage(damage: i32, left: i64, locale: Locale) -> String {
+        match locale {
+            Locale::En => format!("[HP {}, {left} left]", -damage),
+            Locale::Uk => format!("[ОЗ {}, лишилося {left}]", -damage),
+        }
+    }
+
     /// C `losehp` and `done_in_by` (end.c): `You("die...")`.
     pub fn you_die(locale: Locale) -> &'static str {
         match locale {

@@ -12,6 +12,7 @@ COMPOUND_TYPES = {
     "sortdiscoveries": ("char", lambda v, c: f"'{v}'"),
     "sortloot": ("char", lambda v, c: f"'{v}'"),
     "whatis_coord": ("char", lambda v, c: f"'{v}'"),
+    "whatis_filter": ("char", lambda v, c: f"'{v}'"),
 }
 
 

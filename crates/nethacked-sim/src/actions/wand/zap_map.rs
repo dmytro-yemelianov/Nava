@@ -49,7 +49,6 @@ impl SimulationWorld {
 
     /// C `maybe_explode_trap(ttmp, otmp, learn_it)`: cancellation that hits
     /// the magical trap at `at` makes it explode.
-    // not modelled: shieldeff (M8)
     // C: zap.c maybe_explode_trap
     pub(crate) fn maybe_explode_trap(
         &mut self,
@@ -67,6 +66,7 @@ impl SimulationWorld {
         };
         let seeit = self.cansee(at);
         if undestroyable_trap(ttyp) {
+            self.shieldeff(at, events);
             if seeit {
                 self.seetrap(at);
                 *learn_it = true;
@@ -174,8 +174,6 @@ impl SimulationWorld {
     }
 
     /// `zap_map` of probing, up, down or lateral.
-    // not modelled: force_decor, the words for ice and furniture under her
-    // (display, M8)
     // C: part of zap.c zap_map
     fn probe_square(
         &mut self,

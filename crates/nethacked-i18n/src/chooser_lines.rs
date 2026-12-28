@@ -11,12 +11,53 @@ impl Messages {
         }
     }
 
+    /// The start's line of the explore mode (C's `-X`), and its key.
+    pub fn chooser_explore(on: bool, locale: Locale) -> String {
+        match locale {
+            Locale::En => format!("! - Explore mode: {}", if on { "on" } else { "off" }),
+            Locale::Uk => format!(
+                "! - Режим дослідження: {}",
+                if on {
+                    "увімкнено"
+                } else {
+                    "вимкнено"
+                }
+            ),
+        }
+    }
+
+    /// The start's line that opens the list of scores.
+    pub fn chooser_scores(locale: Locale) -> &'static str {
+        match locale {
+            Locale::En => "# - High scores",
+            Locale::Uk => "# - Таблиця рекордів",
+        }
+    }
+
     /// C `doset`'s getlin for the `fruit` option.
     // C: options.c doset_simple_menu
     pub fn chooser_fruit_prompt(locale: Locale) -> &'static str {
         match locale {
             Locale::En => "Set fruit to what?",
             Locale::Uk => "Який плід вам до вподоби?",
+        }
+    }
+
+    /// The question of the hero's name.
+    // C: wintty.c tty_askname
+    pub fn who_are_you(locale: Locale) -> &'static str {
+        match locale {
+            Locale::En => "Who are you? ",
+            Locale::Uk => "Хто ви? ",
+        }
+    }
+
+    /// The line over the question when it is asked again.
+    // C: wintty.c tty_askname
+    pub fn enter_a_name(locale: Locale) -> &'static str {
+        match locale {
+            Locale::En => "Enter a name for your character...",
+            Locale::Uk => "Введіть ім'я свого персонажа...",
         }
     }
 }

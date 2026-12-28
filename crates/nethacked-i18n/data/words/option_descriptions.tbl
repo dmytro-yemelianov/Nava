@@ -42,6 +42,10 @@ message when hero spots a monster|повідомляти, коли персон�
 show some helpful tips during gameplay|іноді показувати корисні поради під час гри
 enable traveling via mouse click|дозволити подорож клацанням миші
 show coordinates when auto-describing cursor position|показувати координати, коли описується місце під курсором
+describe terrain under cursor|описувати місце під курсором
+filter coordinate locations when targeting next or previous|які місця перебирає курсор, шукаючи наступне чи попереднє
+show menu when getting a map location|показувати меню, коли вибирається місце на карті
+skip same glyph when getting map location|минати однакові символи, коли вибирається місце на карті
 your character is permanently blind|ваш персонаж назавжди сліпий
 your character is permanently deaf|ваш персонаж назавжди глухий
 start your character without armor|почати гру без обладунків
@@ -55,3 +59,16 @@ use highlight for pets|виділяти улюбленців
 display sparkly effect when resisting magic|показувати іскри, коли опір магії спрацьовує
 show experience points in status line|показувати очки досвіду в рядку стану
 display game turns in status line|показувати в рядку стану, скільки минуло ходів
+allow loading bones files|дозволити завантажувати рівні з останками
+the kinds of information to disclose at end of game|які відомості розкрити наприкінці гри
+normal play, non-scoring explore mode, or debug mode|звичайна гра, дослідницький режим без очок або режим налагодження
+the parts of the score list you wish to see|які частини списку рекордів показувати
+show tombstone when your character dies|показувати надгробок, коли персонаж гине
+show top scores in window|показувати рекорди у вікні
+ask if you want the tutorial|запитувати, чи потрібне навчання
+edit autopickup exceptions|змінити винятки з автопідбирання
+use color in map|кольори на карті
+highlight piles of items|виділяти купи предметів
+show dark corridors as lit if in sight|темні коридори в полі зору показувати освітленими
+show damage hero takes in message line|повідомляти, скільки шкоди зазнає герой
+show floor outside line of sight differently|підлогу поза полем зору показувати інакше

@@ -94,7 +94,11 @@ impl SimulationWorld {
         m.mspec_used = (u32::from(m.mspec_used) + used).min(255) as u8;
         if self.hero.afflictions.transient.confused == 0 {
             let view = self.monster_view(mon);
-            say(events, &Messages::gaze_confuses_you(&view, self.locale));
+            self.say_of(
+                events,
+                mon,
+                &Messages::gaze_confuses_you(&view, self.locale),
+            );
         } else {
             say(
                 events,
@@ -115,7 +119,11 @@ impl SimulationWorld {
         let m = &mut self.arena.actors[mon];
         m.mspec_used = (u32::from(m.mspec_used) + used).min(255) as u8;
         let view = self.monster_view(mon);
-        say(events, &Messages::stares_piercingly(&view, self.locale));
+        self.say_of(
+            events,
+            mon,
+            &Messages::stares_piercingly(&view, self.locale),
+        );
         let hstun = self.hero.afflictions.transient.stunned;
         self.make_stunned(hstun + stun, true, events);
         self.stop_occupation(events);
@@ -152,8 +160,9 @@ impl SimulationWorld {
                 );
             } else {
                 let ugly = is_medusa && mcan && r.react == Some(0);
-                say(
+                self.say_of(
                     events,
+                    mon,
                     &Messages::gaze_ineffectual(&view, ugly, self.locale),
                 );
             }
@@ -208,7 +217,7 @@ impl SimulationWorld {
             return None;
         }
         if useeit {
-            say(events, &Messages::turned_to_stone(&view, self.locale));
+            self.say_of(events, mon, &Messages::turned_to_stone(&view, self.locale));
         }
         self.attack.stoned = true;
         self.killed(mon, events);
@@ -262,16 +271,16 @@ impl SimulationWorld {
 
     /// C `gazemu`'s `AD_FIRE` of an uncancelled gazer: a fiery gaze that
     /// burns the hero, her armor and what she carries.
-    // not modelled: shieldeff (M8)
     // C: part of mhitu.c gazemu
     fn gaze_burns(&mut self, mon: ActorId, events: &mut Vec<GameEvent>) {
         let mut dmg = self.d(2, 6) as i32;
         let orig_dmg = dmg;
         let lev = self.arena.actors[mon].level;
         let view = self.monster_view(mon);
-        say(events, &Messages::fiery_gaze(&view, self.locale));
+        self.say_of(events, mon, &Messages::fiery_gaze(&view, self.locale));
         self.stop_occupation(events);
         if self.fire_resistance() {
+            self.shieldeff_hero(events);
             say(
                 events,
                 Messages::engulf_line(EngulfLine::FireNotHot, self.locale),
@@ -319,8 +328,9 @@ impl SimulationWorld {
             3
         };
         let view = self.monster_view(mon);
-        say(
+        self.say_of(
             events,
+            mon,
             &Messages::looks_reaction(&view, degree, react, self.locale),
         );
     }

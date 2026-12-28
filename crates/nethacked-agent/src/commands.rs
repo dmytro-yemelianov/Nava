@@ -134,9 +134,9 @@ fn magic_action(name: &str, args: &ActionArgs) -> Option<Result<ActionAst, Strin
         "chronicle" => Ok(ActionAst::Chronicle),
         "spells" => Ok(ActionAst::KnownSpells),
         "offer" => Ok(ActionAst::OfferHere),
-        "engrave_with" => index().map(|item_index| ActionAst::EngraveWith {
-            item_index,
-            text: args.text.clone().unwrap_or_default(),
+        "engrave_with" => index().map(|item_index| match args.text.clone() {
+            Some(text) => ActionAst::EngraveWith { item_index, text },
+            None => ActionAst::EngraveAsk(Some(item_index)),
         }),
         "break_wand" => index().map(ActionAst::BreakWand),
         _ => return None,

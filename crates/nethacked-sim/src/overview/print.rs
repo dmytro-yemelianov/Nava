@@ -26,8 +26,8 @@ fn shop_string(rtype: u8) -> &'static str {
 }
 
 /// C `br_string2(br)`: what joins the level to the branch.
-// not modelled: "Sealed portal" of a hero expelled from the quest
-// (u.uevent.qexpelled) (M8)
+// C has a "Sealed portal" of a hero expelled from the quest (u.uevent.qexpelled), which nothing
+// in C sets: `expulsion(TRUE)` (quest.c) has no caller
 // C: dungeon.c br_string2
 fn br_string2(br: &Branch) -> OverviewWay {
     let up = br.end1_up;
@@ -131,7 +131,7 @@ impl SimulationWorld {
         if let Some(custom) = &mptr.custom {
             line += &format!(" \"{custom}\"");
         }
-        if self.u_uz() == mptr.lev {
+        if self.overview_uz() == Some(mptr.lev) {
             let mark = if fin <= 0 || (fin == 1 && how == EndHow::Ascended as i32) {
                 HereMark::Are
             } else if fin == 1 && how == EndHow::Escaped as i32 {
@@ -251,7 +251,7 @@ impl SimulationWorld {
     // C: dungeon.c print_mapseen
     fn overview_dead(&self, mptr: &MapSeen, fin: i32, lines: &mut Vec<String>) {
         let loc = self.locale;
-        let died_here = self.u_uz() == mptr.lev && fin == 2;
+        let died_here = self.overview_uz() == Some(mptr.lev) && fin == 2;
         let mut dead = Vec::new();
         if let Some(end) = self.game_end().filter(|_| died_here) {
             let mut text = self.formatkiller(&end.killer, end.how, BUFSZ, loc);

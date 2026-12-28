@@ -2,7 +2,7 @@
 //! `do_light_sources`).
 
 use nethacked_arena::{ItemId, ItemLocation, ItemRecord};
-use nethacked_dungeon::room::ROOMOFFSET;
+use nethacked_dungeon::room::{Rect, ROOMOFFSET};
 use nethacked_dungeon::{circle_squares, clear_path, view_from, ClearGrid};
 use nethacked_types::{Coord, Tile, COLNO, ROWNO};
 
@@ -24,7 +24,7 @@ impl SimulationWorld {
             lamps: items
                 .filter(|(_, item)| !self.carried_by_monster(item))
                 .filter_map(|(id, _)| self.lamp_light(id))
-                .chain(self.moveloop.glow.camera_flash.map(|at| (at, 0)))
+                .chain(self.moveloop.glow.camera_flash.iter().map(|&at| (at, 0)))
                 .collect(),
             // where she came from and the direction of her command change no view
             plight: HeroPlight {
@@ -53,6 +53,7 @@ impl SimulationWorld {
         }
         self.vision = self.view_from_here();
         self.see_sides(&self.vision.cansee.clone());
+        self.remember_light();
         self.notice_all_mons(true, events);
     }
 
@@ -163,7 +164,6 @@ impl SimulationWorld {
     /// C `rogue_vision(next, rmin, rmax)`: on the Rogue level she sees the whole of the lit room
     /// she is in, walls and all, and what is next to her. Of a dark room she has
     /// COULD_SEE alone: the light sources come after it, night vision and x-ray vision do not.
-    // not modelled: the walls of a lit room are seen from all sides, `seenv` (M8)
     // C: vision.c rogue_vision
     fn rogue_vision(&self, view: &mut Vision, at: Coord) {
         let rnum = self.level.roomno(at).checked_sub(ROOMOFFSET);
@@ -183,6 +183,18 @@ impl SimulationWorld {
             view.couldsee.insert(c);
             view.cansee.insert(c);
         }
+    }
+
+    /// The lit room of the Rogue level that a hero at `at` who sees is in, with its walls,
+    /// which she sees from all sides.
+    // C: part of vision.c rogue_vision
+    pub(crate) fn rogue_lit_room(&self, at: Coord) -> Option<Rect> {
+        if !self.is_rogue_level() || self.blind() || self.plight.uswallow {
+            return None;
+        }
+        let rnum = self.level.roomno(at).checked_sub(ROOMOFFSET)?;
+        let room = self.svr_room(usize::from(rnum))?;
+        (room.rlit != 0).then_some(room.rect)
     }
 
     /// The main loop of `vision_recalc`: a square the hero could see is in

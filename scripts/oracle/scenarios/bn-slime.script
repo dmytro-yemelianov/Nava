@@ -1,0 +1,19 @@
+; bn-slime: slime keeps her things
+@end
+@turns
+@cap 800
+@want ^call bones saved
+@nowizard
+@magic
+@retry 40
+key ^V
+line 9
+setup
+probe
+log on
+key .
+yn-default y
+key e
+yn $
+keys hlhlhlhlhlhlhlhlhlhlhlhlhlhlhlhl
+repeat 40 key \s

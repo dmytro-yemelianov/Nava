@@ -60,6 +60,12 @@ pub struct NewGameOptions {
     pub roleplay: Roleplay,
     /// The fruit's name as typed; `None` leaves the character's.
     pub fruit: Option<String>,
+    /// No option of C's: the host can answer "Do you want a tutorial?", which a new game asks
+    /// where C does. A bot and an API leave it off and are never asked.
+    pub asks_tutorial: bool,
+    /// The key by which the host's own screen turns that question off, which its note then
+    /// names; `None` leaves C's note about the configuration file.
+    pub tutorial_key: Option<char>,
 }
 
 /// Where a value goes.
@@ -137,6 +143,10 @@ impl SimulationWorld {
         let mut out = SetOutcome::new(true, self.locale);
         let before = self.pack_options();
         let mut fruit = None;
+        // hers again, not a script's
+        for name in text.split(',').filter_map(option_of) {
+            self.progress.tutorial.script_options.remove(name);
+        }
         let mut store = Store {
             options: &mut self.options,
             roleplay: &mut self.progress.history.roleplay,
@@ -288,6 +298,7 @@ pub(super) fn flag<'a>(
     Some(match name {
         "accessiblemsg" => &mut o.accessiblemsg,
         "acoustics" => &mut o.acoustics,
+        "autodescribe" => &mut o.getpos.autodescribe,
         "autodig" => &mut o.autodig,
         "autoopen" => &mut o.autoopen,
         "autopickup" => &mut o.autopickup,
@@ -319,13 +330,19 @@ pub(super) fn flag<'a>(
         "tips" => &mut o.tips,
         "travel" => &mut o.travel,
         "verbose" => &mut o.verbose,
+        "whatis_menu" => &mut o.getpos.menu,
+        "whatis_moveskip" => &mut o.getpos.moveskip,
         "legacy" => &mut o.legacy,
+        "bones" => &mut o.bones,
+        "tombstone" => &mut o.end.tombstone,
+        "toptenwin" => &mut o.end.toptenwin,
+        "tutorial" => &mut o.tutorial,
         "blind" => &mut r.blind,
         "deaf" => &mut r.deaf,
         "nudist" => &mut r.nudist,
         "pauper" => &mut r.pauper,
         "reroll" => &mut r.reroll,
-        _ => return None,
+        _ => return o.shows.flag(name),
     })
 }
 
@@ -373,6 +390,10 @@ fn set_boolean(store: &mut Store, change: Change, out: &mut SetOutcome) -> bool 
         return false;
     };
     *field = on;
+    // typed: options.c:434
+    if name == "tutorial" {
+        store.options.tutorial_set = true;
+    }
     // typed: options.c:5290
     if name == "pauper" {
         store.roleplay.nudist = on;

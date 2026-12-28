@@ -54,6 +54,8 @@ pub(super) struct Explained {
     looked: Option<(Coord, Cell)>,
     /// C `iflags.terrainmode`.
     terrainmode: u32,
+    /// C `EDetect_monsters & I_SPECIAL`: active clairvoyance.
+    senses: bool,
     parts: Vec<Part>,
     /// The first match without its article (C `firstmatch`).
     pub(super) first: &'static str,
@@ -70,10 +72,12 @@ pub(super) type Detail = (String, String);
 impl Explained {
     pub(super) fn of(w: &SimulationWorld, sym: char, looked: Option<(Coord, Cell)>) -> Self {
         let browse = w.pending_question().and_then(|q| q.browse);
+        let browse = browse.as_ref();
         let mut e = Self {
             sym,
             looked,
             terrainmode: looked.and(browse).map_or(0, |view| view.ter_typ),
+            senses: looked.and(browse).is_some_and(|view| view.senses_monsters),
             parts: Vec::new(),
             first: "",
             found: 0,
@@ -164,13 +168,14 @@ impl Explained {
 
     /// Object classes after C's `ILLEGAL_OBJECT`. True if venom was skipped on the
     /// map: C adds it back at the end if little else fits.
-    // not modelled: a statue in the letter of its monster (M8c)
     fn objects(&mut self, w: &SimulationWorld) -> bool {
         let (sym, looked, mut venom) = (self.sym, self.looked, false);
         let statue = looked.is_some_and(|(at, _)| w.shows_a_statue(at));
         // C: the level's symbols for a square, the default ones for a typed one
         let shown = OBJECT_CLASS_SYMS.iter().skip(1);
         for o in shown.filter(|o| match (looked, o.class) {
+            // a statue is shown as the monster it depicts
+            (Some(_), ItemClass::Rock) if statue => true,
             (Some(_), class) => w.class_symbol(class) == sym,
             (None, ItemClass::Rock) => w.options.boulder.unwrap_or(o.symbol) == sym,
             (None, _) => o.symbol == sym,
@@ -189,8 +194,7 @@ impl Explained {
     /// The mark of an unseen monster, and the squares never seen.
     fn unseen(&mut self, w: &SimulationWorld) {
         if self.sym == 'I' {
-            // not modelled: clairvoyance under way, which shows no mark of its own (M8c)
-            let mark = match w.blind() {
+            let mark = match self.senses || w.blind() {
                 true => "unseen creature",
                 false => "remembered, unseen, creature",
             };
@@ -353,7 +357,7 @@ fn is_swallow_sym(c: char) -> bool {
 impl SimulationWorld {
     /// C `Underwater && !Is_waterlevel(&u.uz)`.
     // C: part of pager.c do_screen_description
-    pub(super) fn submerged(&self) -> bool {
+    pub fn submerged(&self) -> bool {
         self.plight.uinwater && !self.is_waterlevel()
     }
 

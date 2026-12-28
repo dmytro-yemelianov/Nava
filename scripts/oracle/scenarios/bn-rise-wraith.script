@@ -1,0 +1,19 @@
+; bn-rise-wraith: a wraith kills her: the risen monster wears her things
+@end
+@turns
+@cap 800
+@want ^call bones saved
+@nowizard
+@magic
+@retry 40
+key ^V
+line 9
+setup
+key ^G
+line wraith
+probe
+log on
+key .
+yn-default y
+repeat 60 keys ms
+repeat 40 key \s

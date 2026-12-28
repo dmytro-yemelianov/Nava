@@ -66,7 +66,7 @@ impl SimulationWorld {
             hero: starting::starting_hero(&arena.actors[player_id]),
             locale: nethacked_types::Locale::En,
             arena,
-            bones_storage: Vec::new(),
+            host: Default::default(),
             water: Default::default(),
             vibrating_square: None,
             quest_state: nethacked_core::QuestState::default(),
@@ -89,7 +89,7 @@ impl SimulationWorld {
             pickup_encumbrance: 0,
             pending: None,
             options: stream.start.options.clone(),
-            play_mode: Default::default(),
+            play_mode: stream.start.options.playmode,
             births: Default::default(),
             mvflags: Default::default(),
             pack_mvflags: Default::default(),
@@ -130,6 +130,8 @@ impl SimulationWorld {
         self.progress.history.roleplay = start.roleplay;
         self.progress.history.started_female = config.gender == nethacked_data::Gender::Female;
         self.first_fruit(start.fruit.as_deref().unwrap_or(&config.fruit));
+        self.progress.tutorial.asks = start.asks_tutorial;
+        self.progress.tutorial.skip_key = start.tutorial_key;
         self.newgame(player_id, config);
         self
     }
@@ -186,7 +188,9 @@ impl SimulationWorld {
         self.mklev(&mut Vec::new());
         self.levels = vec![self.level.clone()];
         let mut events = Vec::new();
+        self.carry.goto.arriving = true; // C: `u.uz0` is no level yet
         self.u_on_upstairs(&mut events);
+        self.carry.goto.arriving = false;
         let (here, there) = (self.hero_coord(), self.hero_coord());
         events.extend(self.check_special_room(false, here, there));
         if let Some(mon) = self.mon_at(self.hero_coord()) {

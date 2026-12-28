@@ -3,13 +3,27 @@
 //! Provides synchronous HTTP/1.1 client communication with the NetHackED
 //! shared graveyard server using zero external HTTP dependencies.
 
-use nethacked_types::{BonesData, GraveRecord, GraveyardStats};
+use nethacked_types::{GraveRecord, GraveyardStats};
+use serde::{Deserialize, Serialize};
 use std::io::{BufRead, BufReader, Read, Write};
 use std::net::TcpStream;
 use std::time::Duration;
 
 pub const MAX_BODY_BYTES: usize = 4 * 1024 * 1024;
 pub const MAX_LINE_BYTES: usize = 8 * 1024;
+
+/// A bones file as it goes to the server, with what its headstone tells.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct BonesUpload {
+    /// C's key of the level (`SimulationWorld::bonesid`).
+    pub bonesid: String,
+    /// The file, as the engine made it.
+    pub file: String,
+    pub hero_name: String,
+    pub hero_level: u32,
+    pub depth: u32,
+    pub killer: String,
+}
 
 /// Client for communicating with the networked bones server.
 #[derive(Debug, Clone)]
@@ -42,8 +56,9 @@ impl BonesClient {
         }
     }
 
-    /// Uploads a deceased adventurer's bones to the server and retrieves the gravestone memorial.
-    pub fn upload_bones(&self, bones: &BonesData) -> Result<GraveRecord, String> {
+    /// Uploads a bones file and retrieves the gravestone memorial. The server keeps one
+    /// for a level: another is refused.
+    pub fn upload_bones(&self, bones: &BonesUpload) -> Result<GraveRecord, String> {
         let body = serde_json::to_string(bones).map_err(|e| e.to_string())?;
         let (status, resp_body) = self.send_request("POST", "/api/v1/bones", Some(&body))?;
 
@@ -55,20 +70,33 @@ impl BonesClient {
         }
     }
 
-    /// Fetches a bones file for the given dungeon depth, if one is available.
-    pub fn fetch_bones(&self, depth: u32) -> Result<Option<BonesData>, String> {
-        let path = format!("/api/v1/bones/{depth}");
-        let (status, resp_body) = self.send_request("GET", &path, None)?;
-
-        if status == 200 {
-            let bones: Option<BonesData> = serde_json::from_str(&resp_body)
-                .map_err(|e| format!("Failed to parse BonesData: {e}"))?;
-            Ok(bones)
-        } else {
-            Err(format!(
-                "Fetch bones failed with status {status}: {resp_body}"
-            ))
+    /// The `bonesid`s of the files the server keeps.
+    pub fn list_bones(&self) -> Result<Vec<String>, String> {
+        let (status, body) = self.send_request("GET", "/api/v1/bones", None)?;
+        if status != 200 {
+            return Err(format!("List bones failed with status {status}: {body}"));
         }
+        serde_json::from_str(&body).map_err(|e| format!("Failed to parse the list: {e}"))
+    }
+
+    /// The file of `bonesid`, if the server keeps one; it stays there.
+    pub fn fetch_bones(&self, bonesid: &str) -> Result<Option<String>, String> {
+        let path = format!("/api/v1/bones/{}", encode_path_segment(bonesid));
+        let (status, body) = self.send_request("GET", &path, None)?;
+        if status != 200 {
+            return Err(format!("Fetch bones failed with status {status}: {body}"));
+        }
+        serde_json::from_str(&body).map_err(|e| format!("Failed to parse bones: {e}"))
+    }
+
+    /// Deletes the file of `bonesid`, which a game has taken.
+    pub fn delete_bones(&self, bonesid: &str) -> Result<(), String> {
+        let path = format!("/api/v1/bones/{}", encode_path_segment(bonesid));
+        let (status, body) = self.send_request("DELETE", &path, None)?;
+        if status != 200 {
+            return Err(format!("Delete bones failed with status {status}: {body}"));
+        }
+        Ok(())
     }
 
     /// Fetches all registered gravestone memorials from the server.

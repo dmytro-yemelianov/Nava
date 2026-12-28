@@ -1,0 +1,18 @@
+; en-cat: a cat in its box is drawn once at the end
+@end
+@turns
+@cap 800
+@want (?i)\bcat\b
+@nowizard
+@magic
+@retry 30
+setup
+probe
+log on
+key .
+yn-default y
+key ,
+key z
+yn a
+yn .
+repeat 40 key \s

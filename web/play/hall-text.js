@@ -14,10 +14,10 @@ export function hallHero(scene, name) {
   };
 }
 
-// The panel's last lines: the keys, a refused save's reason, the saved games.
-export function hallHints(str, pet, saved, message) {
+// The panel's last lines: the keys, the explore mode and the scores, a refused save's reason, the saved games.
+export function hallHints(str, pet, saved, message, explore, tutorial) {
   const games = saved.map((name, i) => `${i + 1} ${str.cont}: ${name}`).join('   ');
-  return [str.hallKeys(pet), message, games].filter(Boolean).map(cut);
+  return [str.hallKeys(pet), `! ${explore}   # ${str.scores}`, tutorial && `^ ${tutorial}`, message, games].filter(Boolean).map(cut);
 }
 
 // What a key does before the portraits: { go: hero }, { take: hero }, or null for the form's own.

@@ -77,7 +77,7 @@ impl SimulationWorld {
     /// C `create_critters(cnt, mptr, neverask)`: `cnt` monsters next to the
     /// hero, of `species` or at random. True when she knows that monsters
     /// were made.
-    // not modelled: the wizard's question (`create_particular`, M8)
+    // decided: C has the wizard's question: a tool of C's developers
     // C: makemon.c create_critters
     pub fn create_critters(
         &mut self,

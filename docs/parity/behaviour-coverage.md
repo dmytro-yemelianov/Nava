@@ -8,7 +8,7 @@ judged in the other parity tables. Test files and inline `#[cfg(test)]` items do
 | Category | Total | Referenced | % |
 |---|---|---|---|
 | Attack types (AT_*) | 17 | 17 | 100% |
-| Damage types (AD_*) | 47 | 38 | 80% |
+| Damage types (AD_*) | 47 | 47 | 100% |
 | Objects: wands | 25 | 25 | 100% |
 | Objects: potions | 26 | 26 | 100% |
 | Objects: scrolls | 23 | 23 | 100% |
@@ -49,25 +49,25 @@ judged in the other parity tables. Test files and inline `#[cfg(test)]` items do
 | `AD_COLD` | `DamageType::Cold` | 16 | ✅ |
 | `AD_CONF` | `DamageType::Confuse` | 2 | ✅ |
 | `AD_CORR` | `DamageType::Corrode` | 1 | ✅ |
-| `AD_CURS` | `DamageType::Curse` | 1 | ❌ |
+| `AD_CURS` | `DamageType::Curse` | 1 | ✅ |
 | `AD_DCAY` | `DamageType::Decay` | 1 | ✅ |
-| `AD_DETH` | `DamageType::Death` | 1 | ❌ |
+| `AD_DETH` | `DamageType::Death` | 1 | ✅ |
 | `AD_DGST` | `DamageType::Digest` | 1 | ✅ |
 | `AD_DISE` | `DamageType::Disease` | 3 | ✅ |
 | `AD_DISN` | `DamageType::Disintegrate` | 1 | ✅ |
-| `AD_DRCO` | `DamageType::DrainCon` | 1 | ❌ |
-| `AD_DRDX` | `DamageType::DrainDex` | 1 | ❌ |
+| `AD_DRCO` | `DamageType::DrainCon` | 1 | ✅ |
+| `AD_DRDX` | `DamageType::DrainDex` | 1 | ✅ |
 | `AD_DREN` | `DamageType::DrainEnergy` | 1 | ✅ |
 | `AD_DRIN` | `DamageType::DrainInt` | 2 | ✅ |
 | `AD_DRLI` | `DamageType::DrainLife` | 7 | ✅ |
 | `AD_DRST` | `DamageType::DrainStr` | 23 | ✅ |
 | `AD_ELEC` | `DamageType::Elec` | 5 | ✅ |
 | `AD_ENCH` | `DamageType::Disenchant` | 1 | ✅ |
-| `AD_FAMN` | `DamageType::Famine` | 1 | ❌ |
+| `AD_FAMN` | `DamageType::Famine` | 1 | ✅ |
 | `AD_FIRE` | `DamageType::Fire` | 14 | ✅ |
 | `AD_HALU` | `DamageType::Hallucinate` | 1 | ✅ |
 | `AD_HEAL` | `DamageType::Heal` | 1 | ✅ |
-| `AD_LEGS` | `DamageType::Legs` | 1 | ❌ |
+| `AD_LEGS` | `DamageType::Legs` | 1 | ✅ |
 | `AD_MAGM` | `DamageType::MagicMissile` | 4 | ✅ |
 | `AD_PEST` | `DamageType::Pestilence` | 1 | ✅ |
 | `AD_PHYS` | `DamageType::Phys` | 307 | ✅ |
@@ -75,9 +75,9 @@ judged in the other parity tables. Test files and inline `#[cfg(test)]` items do
 | `AD_POLY` | `DamageType::Polymorph` | 1 | ✅ |
 | `AD_RBRE` | `DamageType::RandomBreath` | 1 | ✅ |
 | `AD_RUST` | `DamageType::Rust` | 2 | ✅ |
-| `AD_SAMU` | `DamageType::StealAmulet` | 14 | ❌ |
+| `AD_SAMU` | `DamageType::StealAmulet` | 14 | ✅ |
 | `AD_SEDU` | `DamageType::Seduce` | 3 | ✅ |
-| `AD_SGLD` | `DamageType::StealGold` | 1 | ❌ |
+| `AD_SGLD` | `DamageType::StealGold` | 1 | ✅ |
 | `AD_SITM` | `DamageType::StealItem` | 4 | ✅ |
 | `AD_SLEE` | `DamageType::Sleep` | 3 | ✅ |
 | `AD_SLIM` | `DamageType::Slime` | 1 | ✅ |
@@ -87,7 +87,7 @@ judged in the other parity tables. Test files and inline `#[cfg(test)]` items do
 | `AD_STCK` | `DamageType::Sticky` | 5 | ✅ |
 | `AD_STON` | `DamageType::Stone` | 3 | ✅ |
 | `AD_STUN` | `DamageType::Stun` | 3 | ✅ |
-| `AD_TLPT` | `DamageType::Teleport` | 1 | ❌ |
+| `AD_TLPT` | `DamageType::Teleport` | 1 | ✅ |
 | `AD_WERE` | `DamageType::Lycanthropy` | 3 | ✅ |
 | `AD_WRAP` | `DamageType::Wrap` | 8 | ✅ |
 

@@ -28,6 +28,30 @@ mod starting;
 pub use hero_ctx::{HeroRooms, MklevGlobals, MoveContext, NhRect, SpotGuard};
 pub use losehp::*;
 
+/// What a host gives a new or loaded game, and says of itself.
+#[derive(Debug, Clone, Default)]
+pub(crate) struct Host {
+    /// The bones it has, by C's `bonesid`.
+    pub bones: crate::bones::BonesStore,
+    /// What the host's zone is ahead of UTC, in seconds: its clock is local, and the
+    /// extended log's times are UTC.
+    pub utc_offset: i64,
+    /// The day (yyyymmdd) of the game's end by the host's clock, for the record.
+    pub end_date: Option<i64>,
+    /// Its record of past games, C's `record` file.
+    pub scores: Vec<crate::topten::TopTenEntry>,
+    /// It asks the disclosure's questions before the second half of the end.
+    pub end_waits: bool,
+    /// The answers "Die?" has got in the step that is played again.
+    pub dies: VecDeque<crate::end::DieAnswer>,
+    /// The step whose "Die?" waits for its answer.
+    pub before_die: Option<Box<crate::end::KeptStep>>,
+    /// The answer "Die?" got in this step.
+    pub die_said: Option<bool>,
+    /// C `iflags.deferred_X`: the options of a restored game ask for the explore mode.
+    pub deferred_explore: bool,
+}
+
 /// Stored state of a dungeon level when player travels to other floors.
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct StoredLevel {
@@ -127,7 +151,9 @@ pub struct SimulationWorld {
     pub player_luck: i32,
     pub hero: nethacked_types::Hero,
     pub locale: nethacked_types::Locale,
-    pub bones_storage: Vec<nethacked_types::BonesData>,
+    /// What the host gives and says; not saved.
+    #[serde(skip)]
+    pub(crate) host: Host,
     /// What C keeps beside the level's bubbles (mkmaze.c).
     #[serde(default, skip_serializing_if = "crate::mkmaze::WaterState::is_default")]
     pub water: crate::mkmaze::WaterState,

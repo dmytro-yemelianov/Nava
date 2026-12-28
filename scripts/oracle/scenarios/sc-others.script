@@ -1,0 +1,18 @@
+; sc-others: entries of others do not limit hers
+@end
+@turns
+@cap 800
+@want You made the top ten list
+@nowizard
+@magic
+@record others.record
+setup
+probe
+log on
+key .
+yn-default y
+key .
+key z
+yn $
+yn .
+repeat 40 key \s

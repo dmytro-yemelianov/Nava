@@ -87,7 +87,8 @@ impl SimulationWorld {
     /// C `launch_obj(otyp, x1, y1, x2, y2, style)`: moves an object of type
     /// `otyp` from `from` to `to`. 0 if there was none, 1 if it was launched
     /// and placed, 2 if it was used up.
-    // not modelled: curs_on_u and nh_delay_output, the terminal's own (M8)
+    // decided: C draws curs_on_u and nh_delay_output, the terminal's own: the frontends draw the
+    // screen from the world at each step
     // C: trap.c launch_obj
     pub(crate) fn launch_obj(
         &mut self,
@@ -211,7 +212,7 @@ impl SimulationWorld {
     }
 
     /// `launch_obj`'s line of a boulder whose trap the hero did not trigger.
-    // not modelled: Soundeffect (M8)
+    // decided: C plays Soundeffect: the engine has no sound library
     // C: trap.c launch_obj
     fn boulder_starts(&mut self, l: Launched, events: &mut Vec<GameEvent>) {
         if self.cansee(l.at) {
@@ -262,7 +263,11 @@ impl SimulationWorld {
             if l.boulder && giant && self.rn2(3) != 0 {
                 if self.cansee(l.at) {
                     let who = self.monster_view(mon);
-                    say(events, &Messages::snatches_the_boulder(&who, self.locale));
+                    self.say_of(
+                        events,
+                        mon,
+                        &Messages::snatches_the_boulder(&who, self.locale),
+                    );
                 }
                 self.arena.items[l.obj].trapped = false;
                 let _ = self.mpickobj(mon, l.obj, events);
@@ -356,7 +361,12 @@ impl SimulationWorld {
     // C: trap.c launch_obj
     fn boulder_on_mine(&mut self, l: Launched, events: &mut Vec<GameEvent>) {
         let seen = self.cansee(l.at);
-        say(events, Messages::boulder_triggers_a_mine(seen, self.locale));
+        // C: set_msg_xy only when the square is seen
+        let line = Messages::boulder_triggers_a_mine(seen, self.locale);
+        match seen {
+            true => self.say_at(events, l.at, line),
+            false => say(events, line),
+        }
         self.deltrap(l.at, events);
         let _ = self.level.remove_engraving(l.at); // del_engr_at
         self.lay_down(l.obj, l.at, events);
@@ -371,7 +381,11 @@ impl SimulationWorld {
     // C: trap.c launch_obj
     fn boulder_teleports(&mut self, l: Launched, newlev: Option<i32>, events: &mut Vec<GameEvent>) {
         if self.cansee(l.at) {
-            say(events, Messages::rolling_boulder_disappears(self.locale));
+            self.say_at(
+                events,
+                l.at,
+                Messages::rolling_boulder_disappears(self.locale),
+            );
         } else if !self.deaf() {
             if let Some(hears) = self.you_hear() {
                 say(events, &Messages::rumbling_stops(hears, self.locale));
@@ -394,7 +408,7 @@ impl SimulationWorld {
 
     /// `launch_obj`: the boulder stops at another one, which rolls on in its
     /// place.
-    // not modelled: Soundeffect (M8)
+    // decided: C plays Soundeffect: the engine has no sound library
     // C: trap.c launch_obj
     fn boulder_sets_another_rolling(&mut self, l: &mut Launched, events: &mut Vec<GameEvent>) {
         let Some(other) = self.sobj_here(K::BOULDER, l.at) else {
@@ -428,8 +442,9 @@ impl SimulationWorld {
             return;
         }
         if self.cansee(l.at) {
-            say(
+            self.say_at(
                 events,
+                l.at,
                 Messages::boulder_crashes_through_a_door(self.locale),
             );
         }

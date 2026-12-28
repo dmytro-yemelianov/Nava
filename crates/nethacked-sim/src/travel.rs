@@ -5,7 +5,7 @@
 use nethacked_data::mondata::{needspick, tunnels};
 use nethacked_data::ItemKindId as K;
 use nethacked_i18n::Messages;
-use nethacked_types::{Coord, Tile, COLNO, ROWNO};
+use nethacked_types::{Coord, Tile, TrapType, COLNO, ROWNO};
 
 use crate::actions::impaired::DIRS_ORD;
 use crate::events::GameEvent;
@@ -37,7 +37,7 @@ impl SimulationWorld {
     /// (`hero_rooms`): the next square of a path searched from the goal back to her (or,
     /// guessing, from her to the square nearest the goal), along squares she has seen.
     /// True when a step is found.
-    // not modelled: the search drawn on the map with `iflags.trav_debug` (M8)
+    // decided: C has the search drawn on the map with `iflags.trav_debug`: a tool of C's developers
     // C: hack.c findtravelpath
     pub fn findtravelpath(&mut self, mode: i32, u: &mut UDir, events: &mut Vec<GameEvent>) -> bool {
         if self.move_ctx.travelmap.is_none() {
@@ -245,7 +245,8 @@ impl SimulationWorld {
 
     /// Whether the hero could travel to `at` (the travel cursor's test): her own square, or
     /// one with a path to it; never one of unexplored rock.
-    // not modelled: the cursor of `getpos`, which the frontend is (M8)
+    // decided: C draws the cursor of `getpos`, which the frontend is: the frontends draw the screen
+    // from the world at each step
     // C: hack.c is_valid_travelpt
     pub fn is_valid_travelpt(&mut self, at: Coord, events: &mut Vec<GameEvent>) -> bool {
         let (tx, ty) = (self.hero_rooms.tx, self.hero_rooms.ty);
@@ -360,11 +361,11 @@ impl SimulationWorld {
         !diagonal || passes || (self.doorless_door(to) && !self.block_door(to, events))
     }
 
-    /// Travel's squares to keep off (C `context.run == 8`): a trap she has seen, water or
-    /// lava she knows of and would fall in.
+    /// Travel's squares to keep off (C `context.run == 8`): a trap she has seen (the
+    /// vibrating square is terrain), water or lava she knows of and would fall in.
     // C: hack.c test_move
     fn travel_avoids(&mut self, to: Coord) -> bool {
-        if self.trap_seen_at(to) {
+        if self.trap_seen_at(to) && self.trap_at(to) != Some(TrapType::VibratingSquare) {
             return true;
         }
         let tile = self.level.get_tile(to);

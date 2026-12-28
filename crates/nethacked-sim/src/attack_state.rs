@@ -84,6 +84,9 @@ pub struct MultiShot {
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct AttackGlobals {
+    /// The turn of a monster whose attack asked the hero, while the question waits.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub asker: Option<crate::mhitu::rest::AskerRest>,
     /// C `gm.mhitu_dieroll` (decl.h:613): the to-hit roll of the attack in progress.
     pub mhitu_dieroll: i32,
     /// C `gm.m_using` (decl.h:633): a monster uses an item, so `mondied` is used instead of `killed`.
@@ -108,6 +111,10 @@ pub struct AttackGlobals {
     pub no_of_wizards: u32,
     /// C `svc.context.mon_moving` (context.h:165): it is the monsters' turn to move.
     pub mon_moving: bool,
+    /// C `svc.context.forcefight` (context.h): the hero attacks as with `F`. Set only while
+    /// she does: never between two commands, nor in the monsters' turn.
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub forcefight: bool,
     /// C `in_tele_trap` (teleport.c:1497): the hero is being sent by a teleportation trap.
     pub in_tele_trap: bool,
     /// C `svc.context.made_amulet` (context.h:164): the Amulet of Yendor has been made.

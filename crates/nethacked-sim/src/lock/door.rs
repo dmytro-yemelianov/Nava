@@ -203,9 +203,13 @@ impl SimulationWorld {
             self.say_at(events, at, Messages::door_resists(self.locale));
             return;
         }
+        // C: set_msg_xy, then "The door opens."
+        let told = (self.options.accessiblemsg && at.x > 0)
+            .then(|| self.with_place(at, Messages::door_opens(self.locale)));
         events.push(GameEvent::DoorToggled {
             coord: at,
             new_state: DoorState::Open,
+            told,
         });
         if trapped {
             self.b_trapped("door", true, events);
@@ -357,6 +361,7 @@ impl SimulationWorld {
         events.push(GameEvent::DoorToggled {
             coord: at,
             new_state: state,
+            told: None,
         });
         self.feel_newsym(at, events); // the hero knows she closed it
         self.block_point(at); // vision: no longer see there

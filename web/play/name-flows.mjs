@@ -19,7 +19,7 @@ export function runNameFlows(t, lang) {
     assert.equal(state.pending?.kind, 'Menu', seen());
     keys('<Escape>');
     named('?');
-    assert.ok(shown().length > 100, seen());
+    assert.equal(state.pending?.kind, 'Menu', seen()); // C doextlist is a menu
     keys('<Escape>');
     through();
     hero();

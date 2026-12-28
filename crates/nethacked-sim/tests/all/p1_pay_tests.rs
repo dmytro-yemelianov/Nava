@@ -288,6 +288,62 @@ fn the_square_picked_for_pay_whom_must_hold_a_shopkeeper_near_enough() {
     assert_eq!(say(&mut w, Some(at)), (Some(shk), Vec::new()));
 }
 
+/// `#pay` after the prefix `m`: the question.
+fn asks_for_each(w: &mut SimulationWorld) -> String {
+    let m_pay = ActionAst::Request(Box::new(ActionAst::Pay));
+    let mut lines = said(&w.step_player_action(m_pay));
+    let q = w.pending_question().map(|q| q.text);
+    q.unwrap_or_else(|| lines.remove(0))
+}
+
+fn reply(w: &mut SimulationWorld, reply: Reply) -> (Vec<String>, String) {
+    let said = said(&w.step_player_action(ActionAst::Answer(reply)));
+    let q = w.pending_question().map(|q| q.text);
+    (said, q.unwrap_or_default())
+}
+
+// C: shk.c pay_billed_items, dopayobj (`m` before `p`)
+#[test]
+fn after_m_each_thing_is_asked_about() {
+    let (mut w, shk) = store(1000);
+    owed(&mut w, shk, K::DAGGER, 1, 4);
+    owed(&mut w, shk, K::PICK_AXE, 1, 100);
+    let bill = |w: &SimulationWorld| bill::bill(w, shk).len();
+    let before = time(&w);
+    let mut quits = w.clone();
+    assert_eq!(asks_for_each(&mut quits), "Itemized billing?");
+    reply(&mut quits, Reply::Quit);
+    assert_eq!((bill(&quits), time(&quits)), (2, before));
+
+    let mut all = w.clone();
+    asks_for_each(&mut all);
+    let (said, next) = reply(&mut all, Reply::No);
+    assert_eq!((bill(&all), next.as_str()), (0, ""));
+    assert!(said.iter().any(|l| l == THANKS), "{said:?}");
+    assert_eq!(all.player_gold, 896);
+
+    asks_for_each(&mut w);
+    let (_, first) = reply(&mut w, Reply::Yes);
+    assert!(first.ends_with(" zorkmids.  Pay?"), "{first}");
+    assert_eq!(time(&w), before);
+    reply(&mut w, Reply::No);
+    reply(&mut w, Reply::Yes);
+    assert_eq!(bill(&w), 1);
+    assert_ne!(time(&w), before);
+    // one thing alone is asked about at once
+    assert!(asks_for_each(&mut w).ends_with("Pay?"));
+}
+
+// C: shk.c pay_billed_items (PAY_BROKE)
+#[test]
+fn a_hero_too_poor_for_the_first_thing_is_not_asked() {
+    let (mut w, shk) = store(3);
+    owed(&mut w, shk, K::PICK_AXE, 1, 100);
+    let line = asks_for_each(&mut w);
+    assert!(w.pending_question().is_none(), "{line}");
+    assert_eq!(w.player_gold, 3);
+}
+
 // C: shk.c shopper_financial_report, credit_report
 #[test]
 fn the_reports_of_credit_and_debt() {

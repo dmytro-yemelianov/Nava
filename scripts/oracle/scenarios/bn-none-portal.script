@@ -1,0 +1,19 @@
+; bn-none-portal: none beside a portal on a level that is no branch
+@end
+@turns
+@cap 800
+@want \A(?!.*^call bones saved).*You die
+@nowizard
+@magic
+@retry 40
+key ^V
+line 9
+setup
+probe
+log on
+key .
+yn-default y
+key z
+yn $
+yn .
+repeat 40 key \s

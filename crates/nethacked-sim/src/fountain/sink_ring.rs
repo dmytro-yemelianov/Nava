@@ -53,7 +53,7 @@ impl SimulationWorld {
         if done.ideed {
             self.trycall(obj);
         } else if !done.nosink {
-            // not modelled: Soundeffect(se_ring_in_drain) (M8)
+            // decided: C plays Soundeffect(se_ring_in_drain): the engine has no sound library
             if let Some(you) = self.you_hear() {
                 say(events, &Messages::drain_sound(you, false, loc));
             }
@@ -96,7 +96,7 @@ impl SimulationWorld {
             }
             Some(K::RIN_SHOCK_RESISTANCE) => say(events, Line::StaticElectricity.text(loc)),
             Some(K::RIN_CONFLICT) => {
-                // not modelled: Soundeffect(se_drain_noises) (M8)
+                // decided: C plays Soundeffect(se_drain_noises): the engine has no sound library
                 if let Some(you) = self.you_hear() {
                     say(events, &Messages::drain_sound(you, true, loc));
                 }

@@ -119,7 +119,11 @@ impl SimulationWorld {
         if vis {
             let who = nethacked_i18n::monnam::monnam_cap(&self.monster_view(mon), self.locale);
             let green = (!self.green_mon(mon)).then(|| self.hcolor("green"));
-            say(events, &Messages::starts_turning(&who, green, self.locale));
+            self.say_of(
+                events,
+                mon,
+                &Messages::starts_turning(&who, green, self.locale),
+            );
         }
         // -4: sliming, a quiet loss of speed
         self.mon_adjust_speed(mon, -4, None, events);
@@ -196,8 +200,9 @@ impl SimulationWorld {
         if vis {
             let view = self.monster_view(mon);
             let sex = self.pronoun_sex(mon);
-            say(
+            self.say_of(
                 events,
+                mon,
                 &Messages::breathes_fire_on_itself(&view, sex, self.locale),
             );
         }
@@ -258,7 +263,11 @@ impl SimulationWorld {
         let saw_lit = vis && !was_lit;
         if saw_lit {
             let name = self.ansimpleoname(obj);
-            say(events, &Messages::mon_ignites(&view, &name, self.locale));
+            self.say_of(
+                events,
+                mon,
+                &Messages::mon_ignites(&view, &name, self.locale),
+            );
         }
         self.begin_burn(obj, was_lit, events);
         // a burning potion may make it seen
@@ -300,8 +309,9 @@ impl SimulationWorld {
                 // its own line, not xkilled's "You kill"
                 if vis {
                     let nonliving = self.mdat(mon).is_some_and(nonliving);
-                    say(
+                    self.say_of(
                         events,
+                        mon,
                         &Messages::killed_by_the_fire(&view, nonliving, self.locale),
                     );
                 }
@@ -315,14 +325,19 @@ impl SimulationWorld {
                 );
             }
         } else if dmg != 0 && vis {
-            say(
+            self.say_of(
                 events,
+                mon,
                 &Messages::mon_is_burned(&view, exclam(dmg), self.locale),
             );
         }
         if vis {
             if res && !self.deadmonster(mon) {
-                say(events, &Messages::mon_slime_burned_away(&view, self.locale));
+                self.say_of(
+                    events,
+                    mon,
+                    &Messages::mon_slime_burned_away(&view, self.locale),
+                );
             }
             if let Some(k) = otyp {
                 self.makeknown(k);

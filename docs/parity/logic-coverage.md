@@ -9,19 +9,19 @@ Referenced is not the same as ported exactly.
 
 |  | Functions | Mechanics | Referenced | Tested |
 |---|---:|---:|---:|---:|
-| all | 5086 | 1664 | 1531 | 876 |
+| all | 5086 | 1664 | 1544 | 894 |
 
 ## By area
 
 | Area | Functions | Mechanics | Referenced | Tested |
 |---|---:|---:|---:|---:|
-| combat | 251 | 169 | 169 | 109 |
+| combat | 251 | 169 | 169 | 110 |
 | hero | 229 | 90 | 89 | 36 |
-| interface | 1619 | 233 | 135 | 73 |
-| items | 1305 | 541 | 522 | 271 |
-| levelgen | 572 | 125 | 115 | 37 |
+| interface | 1619 | 233 | 141 | 81 |
+| items | 1305 | 541 | 522 | 272 |
+| levelgen | 572 | 125 | 120 | 42 |
 | monsters | 462 | 184 | 184 | 140 |
-| world | 648 | 322 | 317 | 210 |
+| world | 648 | 322 | 319 | 213 |
 
 ## By file
 
@@ -33,20 +33,20 @@ Referenced is not the same as ported exactly.
 | artifact.c | items | 76 | 23 | 23 | 8 |
 | attrib.c | hero | 34 | 13 | 12 | 11 |
 | ball.c | world | 17 | 7 | 7 | 0 |
-| bones.c | levelgen | 16 | 6 | 2 | 1 |
+| bones.c | levelgen | 16 | 6 | 6 | 5 |
 | botl.c | interface | 76 | 9 | 0 | 0 |
 | calendar.c | interface | 11 | 0 | 0 | 0 |
 | cfgfiles.c | interface | 92 | 5 | 1 | 0 |
-| cmd.c | interface | 148 | 36 | 25 | 16 |
+| cmd.c | interface | 148 | 36 | 25 | 18 |
 | coloratt.c | interface | 24 | 2 | 0 | 0 |
 | date.c | interface | 2 | 0 | 0 | 0 |
-| dbridge.c | world | 28 | 8 | 8 | 3 |
+| dbridge.c | world | 28 | 8 | 8 | 4 |
 | decl.c | interface | 3 | 0 | 0 | 0 |
 | detect.c | world | 42 | 22 | 22 | 11 |
 | dig.c | world | 34 | 19 | 18 | 13 |
 | display.c | interface | 71 | 1 | 1 | 1 |
 | dlb.c | interface | 0 | 0 | 0 | 0 |
-| do.c | world | 44 | 33 | 31 | 23 |
+| do.c | world | 44 | 33 | 32 | 23 |
 | do_name.c | interface | 57 | 12 | 12 | 7 |
 | do_wear.c | items | 79 | 42 | 41 | 23 |
 | dog.c | monsters | 21 | 9 | 9 | 6 |
@@ -66,7 +66,7 @@ Referenced is not the same as ported exactly.
 | fountain.c | world | 16 | 16 | 16 | 10 |
 | getpos.c | interface | 22 | 3 | 3 | 2 |
 | glyphs.c | interface | 27 | 0 | 0 | 0 |
-| hack.c | world | 95 | 45 | 44 | 31 |
+| hack.c | world | 95 | 45 | 45 | 32 |
 | hacklib.c | interface | 49 | 0 | 0 | 0 |
 | iactions.c | interface | 5 | 1 | 1 | 1 |
 | insight.c | interface | 46 | 8 | 8 | 2 |
@@ -79,7 +79,7 @@ Referenced is not the same as ported exactly.
 | mcastu.c | combat | 26 | 24 | 24 | 19 |
 | mdlib.c | interface | 13 | 0 | 0 | 0 |
 | mhitm.c | combat | 22 | 17 | 17 | 8 |
-| mhitu.c | combat | 30 | 19 | 19 | 13 |
+| mhitu.c | combat | 30 | 19 | 19 | 14 |
 | minion.c | monsters | 14 | 8 | 8 | 6 |
 | mklev.c | levelgen | 57 | 22 | 22 | 14 |
 | mkmap.c | levelgen | 14 | 3 | 3 | 0 |
@@ -96,13 +96,13 @@ Referenced is not the same as ported exactly.
 | music.c | items | 14 | 9 | 9 | 5 |
 | nhlobj.c | levelgen | 21 | 0 | 0 | 0 |
 | nhlsel.c | levelgen | 33 | 0 | 0 | 0 |
-| nhlua.c | levelgen | 89 | 9 | 4 | 0 |
+| nhlua.c | levelgen | 89 | 9 | 5 | 1 |
 | nhmd4.c | interface | 4 | 0 | 0 | 0 |
 | o_init.c | items | 27 | 7 | 7 | 5 |
 | objects.c | items | 1 | 0 | 0 | 0 |
 | objnam.c | items | 87 | 9 | 7 | 2 |
-| options.c | interface | 224 | 34 | 13 | 6 |
-| pager.c | interface | 46 | 10 | 10 | 5 |
+| options.c | interface | 224 | 34 | 16 | 8 |
+| pager.c | interface | 46 | 10 | 10 | 6 |
 | pickup.c | items | 66 | 32 | 28 | 19 |
 | pline.c | interface | 31 | 11 | 3 | 1 |
 | polyself.c | hero | 34 | 20 | 20 | 2 |
@@ -115,7 +115,7 @@ Referenced is not the same as ported exactly.
 | rect.c | levelgen | 10 | 1 | 1 | 0 |
 | region.c | world | 33 | 6 | 6 | 5 |
 | report.c | interface | 10 | 1 | 0 | 0 |
-| restore.c | interface | 32 | 6 | 2 | 2 |
+| restore.c | interface | 32 | 6 | 4 | 3 |
 | rip.c | interface | 2 | 0 | 0 | 0 |
 | rnd.c | interface | 15 | 4 | 4 | 3 |
 | role.c | hero | 47 | 12 | 12 | 3 |
@@ -124,7 +124,7 @@ Referenced is not the same as ported exactly.
 | selvar.c | interface | 26 | 5 | 5 | 0 |
 | sfbase.c | interface | 111 | 0 | 0 | 0 |
 | sfstruct.c | interface | 17 | 1 | 0 | 0 |
-| shk.c | items | 138 | 47 | 47 | 32 |
+| shk.c | items | 138 | 47 | 47 | 33 |
 | shknam.c | items | 17 | 7 | 7 | 3 |
 | sit.c | items | 7 | 7 | 7 | 6 |
 | sounds.c | interface | 28 | 15 | 15 | 6 |
@@ -138,9 +138,9 @@ Referenced is not the same as ported exactly.
 | sys.c | interface | 3 | 0 | 0 | 0 |
 | teleport.c | world | 37 | 23 | 22 | 20 |
 | timeout.c | world | 54 | 19 | 19 | 11 |
-| topten.c | interface | 24 | 2 | 2 | 0 |
+| topten.c | interface | 24 | 2 | 2 | 1 |
 | track.c | world | 6 | 0 | 0 | 0 |
-| trap.c | world | 124 | 73 | 73 | 50 |
+| trap.c | world | 124 | 73 | 73 | 51 |
 | u_init.c | hero | 17 | 6 | 6 | 6 |
 | uhitm.c | combat | 102 | 80 | 80 | 46 |
 | utf8map.c | interface | 6 | 0 | 0 | 0 |
@@ -150,7 +150,7 @@ Referenced is not the same as ported exactly.
 | weapon.c | items | 40 | 13 | 13 | 7 |
 | were.c | combat | 8 | 5 | 5 | 5 |
 | wield.c | items | 26 | 14 | 14 | 8 |
-| windows.c | interface | 73 | 5 | 1 | 1 |
+| windows.c | interface | 73 | 5 | 2 | 2 |
 | wizard.c | monsters | 21 | 10 | 10 | 9 |
 | wizcmds.c | interface | 48 | 22 | 3 | 1 |
 | worm.c | combat | 27 | 3 | 3 | 3 |

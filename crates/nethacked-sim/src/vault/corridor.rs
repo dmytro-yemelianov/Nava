@@ -26,8 +26,8 @@ impl SimulationWorld {
         mut forceshow: bool,
         events: &mut Vec<GameEvent>,
     ) -> bool {
-        // not modelled: program_state.stopprint, the end's lines the player
-        // escaped (M8): `silently` is FALSE
+        // decided: C is silent after program_state.stopprint, which only a hangup sets before
+        // really_done calls paygd: the system (signals and hangup)
         let silently = false;
         let uz = self.u_uz();
         if !self.egd(grd).is_some_and(|e| on_level(&e.gdlevel, &uz)) {
@@ -107,7 +107,7 @@ impl SimulationWorld {
             }
         }
         self.level.remove_engraving(fc);
-        // not modelled: map_location, bypassing vision (display, M8)
+        self.map_location(fc); // bypass vision
         self.recalc_block_point(fc);
         self.vision.full_recalc = true;
         saw
@@ -115,7 +115,6 @@ impl SimulationWorld {
 
     /// C `blackout(x, y)`: the stone around a square of a removed corridor
     /// is dark again, and none of them has been seen from it.
-    // not modelled: waslit (display, M8)
     // C: vault.c blackout
     pub(super) fn blackout(&mut self, c: Coord) {
         let around = (c.x as i32 - 1..=c.x as i32 + 1)
@@ -127,6 +126,9 @@ impl SimulationWorld {
             self.unset_seenv(c, at);
         }
         stone.retain(|&at| *self.level.get_tile(at) == Tile::Stone);
+        for &at in &stone {
+            self.level.set_waslit(at, false);
+        }
         let Some(grid) = self.level.lit.as_mut() else {
             return; // without a light grid stone is dark (lit_at)
         };
@@ -167,7 +169,7 @@ impl SimulationWorld {
                 self.level.set_wall_info(c, 0);
                 self.xy_set_wall_state(c); // set WM_MASK bits
                 self.level.remove_engraving(c);
-                // not modelled: newsym of the square as if in sight (display, M8)
+                self.map_location(c); // she knows that the walls are restored
                 self.block_point(c);
                 fixed = true;
             }
@@ -285,7 +287,8 @@ impl SimulationWorld {
     /// vault's squares.
     // C: vault.c move_gold
     pub(super) fn move_gold(&mut self, gold: ItemId, vroom: usize, events: &mut Vec<GameEvent>) {
-        // not modelled: newsym of the squares (display, M8)
+        // decided: C draws newsym of the squares: the frontends draw the screen from the world at
+        // each step
         let Some(r) = self.room_box(vroom) else {
             return;
         };

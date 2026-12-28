@@ -1,0 +1,16 @@
+; am-fake: a fake Amulet grants none
+@end
+@state
+@cap 800
+@want Amulet of Yendor
+@magic
+@turns
+setup
+probe
+log on
+key .
+yn-default n
+key ,
+key .
+repeat 10 key \s
+repeat 40 key \s

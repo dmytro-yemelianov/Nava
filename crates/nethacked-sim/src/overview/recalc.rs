@@ -11,7 +11,7 @@ use nethacked_dungeon::room::ROOMOFFSET;
 use nethacked_dungeon::{Posed, SeenGround};
 use nethacked_types::{Alignment, Coord, Tile, TrapRecord, TrapType, COLNO, ROWNO};
 
-use crate::dungeon::{MapSeenFeat, MapSeenFlags};
+use crate::dungeon::{Cemetery, MapSeenFeat, MapSeenFlags};
 use crate::memory::posed_as;
 use crate::walls::SVALL;
 use crate::world::SimulationWorld;
@@ -35,7 +35,7 @@ fn more(count: &mut u8) {
 impl SimulationWorld {
     /// C `svl.lastseentyp[x][y]` as a map symbol; `None` for a square she
     /// never saw.
-    pub(super) fn lastseen_sym(&self, at: Coord) -> Option<usize> {
+    pub(crate) fn lastseen_sym(&self, at: Coord) -> Option<usize> {
         let saw = self.level.last_seen.get(&at);
         saw.and_then(|s| s.ground.as_ref()).map(|g| g.sym as usize)
     }
@@ -180,6 +180,9 @@ impl SimulationWorld {
         let (blind, rogue) = (self.blind(), self.is_rogue_level());
         let qstart = self.at_level(self.dungeon.topology.qstart_level);
         let got_quest = self.quest_state.progress != QuestProgress::Unassigned;
+        let quest_summons = self.at_dgn_entrance("The Quest")
+            && self.plight.uevent.qcalled
+            && !(self.quest_state.qcompleted || self.quest_state.leader_is_dead);
         let mut revive = false;
         if let Some(mptr) = self.find_mapseen_mut(uz) {
             let f = &mut mptr.flags;
@@ -197,9 +200,7 @@ impl SimulationWorld {
             f.oracle = false; // from the rooms below
             f.castletune = false;
             f.forgot = false;
-            // not modelled: quest_summons, the leader's call at the quest's
-            // entrance (u.uevent.qcalled) (M8)
-            f.quest_summons = false;
+            f.quest_summons = quest_summons; // disabled once the quest is finished
             f.questing = qstart && got_quest;
         }
         if revive {
@@ -309,11 +310,25 @@ impl SimulationWorld {
 
     /// `recalc_mapseen`: she knows of a past hero's death once she has seen
     /// the square he died on.
-    // not modelled: level.bonesinfo, the dead of a bones level, which C
-    // copies into the entry here (M8)
+    /// The dead of a bones level are the entry's from her first look at it.
     // C: dungeon.c recalc_mapseen
     fn know_bones(&mut self) {
         let uz = self.u_uz();
+        let dead = self.level.bonesinfo.iter().map(|b| Cemetery {
+            who: b.who.clone(),
+            how: b.how.clone(),
+            when: b.when.clone(),
+            frpx: i16::from(b.frpx),
+            frpy: i16::from(b.frpy),
+            bonesknown: b.bonesknown,
+        });
+        let dead: Vec<Cemetery> = dead.collect();
+        if let Some(mptr) = self.find_mapseen_mut(uz) {
+            if mptr.final_resting_place.is_empty() {
+                mptr.final_resting_place = dead;
+            }
+            mptr.flags.knownbones = false;
+        }
         let seen = |w: &Self, x: i16, y: i16| {
             let at = Coord::new_unchecked(x as usize, y as usize);
             w.lastseen_sym(at).is_some_and(|sym| sym != S_stone)

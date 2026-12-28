@@ -1,0 +1,18 @@
+; sc-high-list: the list is full of better heroes
+@end
+@turns
+@cap 800
+@want You reached the \d+\w\w place on the top 100 list
+@nowizard
+@magic
+@record high.record
+setup
+probe
+log on
+key .
+yn-default y
+key .
+key z
+yn $
+yn .
+repeat 40 key \s

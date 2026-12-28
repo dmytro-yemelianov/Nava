@@ -43,8 +43,6 @@ impl SimulationWorld {
                 say(events, Messages::this_is_a_fire_scroll(self.locale));
             }
             dam *= 5;
-            // not modelled: getpos_sethilite of display_stinking_cloud_positions,
-            // the squares the interface marks (M8)
             let prompt = Messages::explosion_where(self.locale);
             say(events, prompt);
             let ask = ItemsAsk::ExplodeWhere { dam };
@@ -64,7 +62,7 @@ impl SimulationWorld {
         if self.plight.uinwater {
             self.say_hliquid(Messages::water_vaporizes(false, loc), "water", events);
         } else if self.fire_resistance() {
-            // not modelled: shieldeff, a display effect (M8)
+            self.shieldeff_hero(events);
             self.monstseesu(M_SEEN_FIRE);
             let (blind, feel) = (self.blind(), self.you_feel());
             say(

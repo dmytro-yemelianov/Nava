@@ -42,7 +42,10 @@ impl SimulationWorld {
     /// ([`PositionPurpose::TeleportDrowning`]): C is inside `getpos`.
     pub(crate) fn drown_waits(&self) -> bool {
         use PositionPurpose::TeleportDrowning;
-        matches!(&self.pending, Some(PendingQuestion::Position(q)) if q.purpose == TeleportDrowning)
+        let Some(PendingQuestion::Position(q)) = &self.pending else {
+            return false;
+        };
+        matches!(q.purpose, TeleportDrowning { .. })
     }
 
     /// C `drown()`: the hero is in the water of her square. True when she is
@@ -164,7 +167,7 @@ impl SimulationWorld {
         // map of the water; the one full recalculation does both
         // C: vision.c vision_recalc
         self.set_uinwater(true, events);
-        // not modelled: under_water, the map of the squares around (M8)
+        // C: display.c under_water: the frontends draw it (`screen.rs` `shown_under_water`)
         self.vision.full_recalc = true;
     }
 
@@ -188,7 +191,9 @@ impl SimulationWorld {
         let asked = self.pending.is_some(); // by someone else
         self.dotele(false, events);
         if let (false, Some(PendingQuestion::Position(q))) = (asked, &mut self.pending) {
-            q.purpose = PositionPurpose::TeleportDrowning;
+            // C: teleport.c dotele, `if (!trap) morehungry(100)`
+            let by_trap = q.purpose == PositionPurpose::TeleportByTrap;
+            q.purpose = PositionPurpose::TeleportDrowning { by_trap };
             return true;
         }
         !self.is_pool(self.hero_coord())

@@ -35,7 +35,7 @@ use nethacked_types::{Coord, Tile, TrapType};
 use crate::attributes::Attr;
 use crate::events::GameEvent;
 use crate::run::UDir;
-use crate::world::{say, SimulationWorld};
+use crate::world::SimulationWorld;
 
 impl SimulationWorld {
     /// Step the simulation with a player action, processing subsequent
@@ -66,8 +66,16 @@ impl SimulationWorld {
         self.step_held(action, false)
     }
 
-    /// One command and the turns it takes, the canned queue left alone.
+    /// One command and the turns it takes, the canned queue left alone; what a hero who died in
+    /// it and lives on does in the rest of it.
     fn step_held(&mut self, action: ActionAst, menu_requested: bool) -> Vec<GameEvent> {
+        let kept = self.keep_step(&action, menu_requested);
+        let events = self.step_once(action, menu_requested);
+        self.step_lived_through(kept, events)
+    }
+
+    /// [`Self::step_held`] up to a "Die?".
+    pub(crate) fn step_once(&mut self, action: ActionAst, menu_requested: bool) -> Vec<GameEvent> {
         let (action, menu_requested) = match action {
             ActionAst::Request(inner) => (*inner, true),
             action => (action, menu_requested),
@@ -139,7 +147,7 @@ impl SimulationWorld {
             );
         }
         if self.pending.is_none() {
-            self.goto_if_scheduled(&mut events); // C allmain.c:539, after rhack
+            self.after_rhack(&mut start, &mut events);
         }
         self.end_hero_action(start, movement_action, &mut events);
         self.migrants_leave();
@@ -303,7 +311,7 @@ impl SimulationWorld {
             self.exercise(Attr::Wis, true, events);
             self.nomul();
             self.feel_location(c, events); // make sure it shows up
-            say(events, Messages::find_hidden_door(self.locale));
+            self.say_at(events, c, Messages::find_hidden_door(self.locale));
             return false;
         }
         if *self.level.get_tile(c) == Tile::SecretCorr {
@@ -313,7 +321,7 @@ impl SimulationWorld {
                 self.exercise(Attr::Wis, true, events);
                 self.nomul();
                 self.feel_newsym(c, events);
-                say(events, Messages::find_hidden_passage(self.locale));
+                self.say_at(events, c, Messages::find_hidden_passage(self.locale));
             }
             return false;
         }
@@ -365,8 +373,9 @@ impl SimulationWorld {
         }
         self.exercise(Attr::Wis, true, events);
         self.feel_newsym(c, events);
-        // not modelled: the map redrawn without what lies on the trap (M8)
+        // decided: C draws the map redrawn without what lies on the trap: the frontends draw the
+        // screen from the world at each step
         let name = self.trapname(kind);
-        say(events, &Messages::find_trap(&name, self.locale));
+        self.say_at(events, c, &Messages::find_trap(&name, self.locale));
     }
 }

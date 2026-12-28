@@ -1,0 +1,22 @@
+; ex-die-no: she refuses to die
+@end
+@turns
+@cap 800
+@want ask Die\?
+@nowizard
+@magic
+setup
+probe
+log on
+key .
+yn-default n
+key #
+ext exploremode
+yn y
+key .
+key z
+yn $
+yn .
+yn n
+key .
+repeat 40 key \s

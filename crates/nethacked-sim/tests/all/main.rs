@@ -3,6 +3,7 @@
 
 #![allow(clippy::duplicate_mod)] // each module takes the shared files of support/ by its own `#[path]`
 
+mod a11y_place_tests;
 mod a11y_tests;
 mod accessory_tests;
 mod actor_identity_tests;
@@ -48,6 +49,10 @@ mod e1_teleport_tests;
 mod elements_tests;
 mod encumbrance_tests;
 mod end_tests;
+mod ending_bones_found_tests;
+mod ending_bones_tests;
+mod ending_ground_tests;
+mod ending_options_tests;
 mod ending_tests;
 mod engrave_tests;
 mod engulf_inside_tests;
@@ -188,6 +193,14 @@ mod m8b_starts_tests;
 mod m8b_travel_menu_tests;
 mod m8b_walk_tests;
 mod m8b_wish_history_tests;
+mod m8c_beasts_tests;
+mod m8c_die_save_tests;
+mod m8c_memory_tests;
+mod m8c_mode_tests;
+mod m8c_rest_tests;
+mod m8c_y2_tests;
+mod m8c_y4_tests;
+mod m8c_y5_tests;
 mod makemon_tests;
 mod map_object_tests;
 mod mattackm_tests;
@@ -346,6 +359,7 @@ mod worn_tests;
 mod x1_state_tests;
 mod y1_form_tests;
 mod y1_question_tests;
+mod y3_cursor_tests;
 mod y3_shop_pickup_tests;
 mod y4_room_calls_tests;
 mod y4_shop_calls_tests;

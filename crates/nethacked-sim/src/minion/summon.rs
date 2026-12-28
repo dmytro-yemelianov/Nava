@@ -346,7 +346,7 @@ impl SimulationWorld {
     fn were_help(&mut self, mon: ActorId, youseeit: bool, events: &mut Vec<GameEvent>) {
         if youseeit {
             let who = monnam_cap(&self.monster_view(mon), self.locale);
-            say(events, &Messages::summons_help(&who, self.locale));
+            self.say_of(events, mon, &Messages::summons_help(&who, self.locale));
         }
         let Some(mdat) = self.monsndx(mon) else {
             return;

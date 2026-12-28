@@ -8,7 +8,7 @@ impl SimulationWorld {
         let mut snapshot = self.clone_to_save();
         snapshot.register_existing_artifacts();
         snapshot.reconcile_object_timers();
-        serde_json::to_string(&snapshot)
+        self.save_kept_step(serde_json::to_string(&snapshot)?)
     }
 
     /// Deserialize a saved simulation world, validating ruleset reference compatibility.
@@ -19,7 +19,9 @@ impl SimulationWorld {
     ) -> Result<Self, LoadError> {
         // Keep the legacy acceptance contract, including no post-catchup
         // rejection. The bounded owner boundary additionally revalidates.
-        Ok(Self::prepare_native_import(json, rs, rref)?.catch_up_native_import())
+        let mut world = Self::prepare_native_import(json, rs, rref)?.catch_up_native_import();
+        world.load_kept_step(json)?;
+        Ok(world)
     }
 
     /// Compatibility decoder only: preserve native serde policies and error order.
@@ -123,6 +125,8 @@ impl SimulationWorld {
 
     /// Shared catchup, without broadening the public legacy load contract.
     fn catch_up_native_import(mut self) -> Self {
+        // C: restore.c getlev, before the timers
+        self.restore_waterlevel();
         // New absent-owner samples are already installed in source insertion order; saved-owner
         // restoration must not reverse their ties again. C restore.c:930 catches up after object
         // references are restored. No clock advance; off-level timers remain deferred.
@@ -130,8 +134,7 @@ impl SimulationWorld {
         if !expired.is_empty() {
             self.record_events(&expired);
         }
-        // not modelled: `restore_waterlevel`, which moves each bubble by nothing: one at an edge
-        // may turn and the Plane of Air draws; here the bubbles go on as they were saved (M8)
+        self.rest_doorindex();
         self.vision_recalc_due();
         self
     }

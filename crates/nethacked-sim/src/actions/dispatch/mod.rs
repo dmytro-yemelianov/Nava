@@ -33,7 +33,7 @@ impl SimulationWorld {
             A::Chat(_) | A::InventoryBill => self.dispatch_shops(action, events),
             A::PickUp | A::PickUpSome { .. } | A::Drop(_) | A::DropCount { .. }
             | A::Gold(_) | A::PutInContainer { .. } | A::TakeFromContainer { .. } | A::Eat(_) | A::Pay
-            => self.dispatch_pack(action, events),
+            => self.dispatch_pack(action, u.menu_requested, events),
             A::CallType { .. } | A::NameItem { .. } | A::CallFloor { .. }
             | A::RenameDiscovery { .. } | A::Adjust { .. } | A::Engrave { .. }
             | A::Answer(_) | A::Overview | A::Annotate => self.dispatch_names(action, events),
@@ -46,14 +46,14 @@ impl SimulationWorld {
             | A::ZapSelectedWand { .. } | A::CancelZapSelection | A::ZapNowhere { .. } | A::Wish(_) | A::Pray
             | A::Sacrifice(_) | A::Rub(_) | A::Apply(_)
             | A::Dip { .. } | A::CastAt { .. } | A::CastAsk(_) | A::TurnUndead | A::Jump | A::KnownSpells
-            | A::OfferHere | A::EngraveWith { .. }
+            | A::OfferHere | A::EngraveWith { .. } | A::EngraveAsk(_)
             | A::BreakWand(_) => self.dispatch_magic(action, u.menu_requested, events),
             A::Attributes | A::Conduct | A::Vanquished
             | A::Chronicle => self.dispatch_pages(action, u.menu_requested, events),
             A::Invoke(_) | A::EatHere | A::TinHere | A::Terrain | A::ShowTrap(_)
             | A::ListGenocided => self.dispatch_items(action, u.menu_requested, events),
             A::Request(_) | A::Options | A::TogglePickup | A::DropTypes | A::DropSome { .. }
-            | A::ShowGold | A::Wipe | A::LookAround | A::WhatIs | A::Glance(_) | A::Help | A::WhatDoes | A::VersionShort
+            | A::ShowGold | A::Wipe | A::LookAround | A::LookHere | A::WhatIs | A::Glance(_) | A::Help | A::WhatDoes | A::VersionShort
             | A::History | A::Repeat | A::ItemMenu(_) | A::HereMenu | A::ThereMenu | A::ExploreMode
             => self.dispatch_menus(action, u.menu_requested, events),
         }

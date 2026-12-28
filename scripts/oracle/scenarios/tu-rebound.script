@@ -1,0 +1,20 @@
+; tu-rebound: the engravings name the keys she set
+@end
+@turns
+@cap 1200
+@log start
+@keep newgame_end
+@lua -
+@asktutorial
+@magic
+@want Entering the tutorial
+@options number_pad:1
+pick y
+cprobe
+log on
+key :
+key j
+key :
+key j
+key :
+repeat 10 key \s

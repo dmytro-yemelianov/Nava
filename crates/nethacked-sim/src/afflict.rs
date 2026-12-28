@@ -50,7 +50,7 @@ impl SimulationWorld {
             || self.defended(mon, D::Sleep)
             || (how >= 0 && self.resist(mon, how, 0, NOTELL, events))
         {
-            // not modelled: shieldeff (display)
+            self.shieldeff_on(mon, events);
         } else if self.arena.actors[mon].mon.mcanmove {
             self.finish_meating(mon);
             let m = &mut self.arena.actors[mon].mon;
@@ -169,7 +169,8 @@ impl SimulationWorld {
             // only approximate, says C: when a cure of food poisoning leaves
             // a fatal illness, the killer that is there stays
             if time != 0 || old == 0 || self.find_delayed_killer(Prop::Sick).is_none() {
-                // not modelled: KILLED_BY for the cause "#wizintrinsic" (M8)
+                // decided: C gives KILLED_BY to the cause "#wizintrinsic": a debug command, for
+                // C's developers
                 self.delayed_killer(Prop::Sick, KILLED_BY_AN, cause);
             }
         } else {

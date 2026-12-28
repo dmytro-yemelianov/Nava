@@ -2,12 +2,15 @@
 //! interface's; the engine asks with C's prompt and the caller checks the
 //! square it gets.
 
+use nethacked_arena::ItemId;
 use nethacked_core::{energy::NORMAL_SPEED, Reply};
 use nethacked_types::Coord;
 use serde::{Deserialize, Serialize};
 
 use super::{PendingQuestion, QuestionKind, QuestionView};
 use crate::events::GameEvent;
+use crate::mkmap::BridgeMove;
+use crate::turn_rest::LandsRest;
 use crate::world::{say, SimulationWorld};
 
 /// Who asked for the square.
@@ -18,8 +21,10 @@ pub enum PositionPurpose {
     /// teleport.c `dotele` without a trap: hunger follows the teleport.
     TeleportAtWill,
     /// `dotele` of a drowning hero (trap.c `drown`): if she is still in the
-    /// water after it, the rest of `drown` follows.
-    TeleportDrowning,
+    /// water after it, the rest of `drown` follows. `by_trap`: without the hunger.
+    TeleportDrowning { by_trap: bool },
+    /// spell.c `cursed_book` of a book too hard for her: the rest of `study_book` follows.
+    TeleportByBook(ItemId),
     /// `tele` of the throne at this place (sit.c `throne_sit_effect`): it may
     /// vanish after the teleport.
     TeleportFromThrone(Coord),
@@ -29,6 +34,8 @@ pub enum PositionPurpose {
     Look { quick: bool },
     /// cmd.c `getdir` with `_`: a click on a far square for `#therecmdmenu`.
     Click,
+    /// shk.c `dopay`, "Pay whom?"; `one_by_one`: with `m` before it.
+    PayWhom { one_by_one: bool },
     /// cmd.c `dotravel` of a repeated `_`.
     Travel,
 }
@@ -43,9 +50,18 @@ pub struct PositionQuestion {
     /// Energy the command spent before it asked.
     #[serde(default)]
     pub spent: u32,
-    /// The drowning hero was floating down (trap.c `float_down`), which goes on.
-    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
-    pub floats_down: bool,
+    /// What called the `drown` that asks, and goes on after it.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub after_drown: Option<AfterDrown>,
+}
+
+/// The C function that waits while its `drown` asks, with what it keeps.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub enum AfterDrown {
+    /// trap.c `float_down`: the square of the trap she meets, when her ball lies in one.
+    Lands { trap: Option<Coord> },
+    /// dbridge.c `close_drawbridge` or `open_drawbridge`.
+    Bridge(BridgeMove),
 }
 
 impl PositionQuestion {
@@ -72,6 +88,16 @@ impl SimulationWorld {
             self.look_at_picked(*at, quick, &mut events);
             return events;
         }
+        if let (PositionPurpose::PayWhom { one_by_one }, Reply::Position(_) | Reply::Quit) =
+            (q.purpose, &reply)
+        {
+            let at = match reply {
+                Reply::Position(at) => Some(at),
+                _ => None,
+            };
+            self.whom_answered(at, one_by_one, &mut events);
+            return events;
+        }
         if q.purpose == PositionPurpose::Click && reply != Reply::Quit {
             self.there_clicked(reply, &mut events);
             return events;
@@ -89,9 +115,13 @@ impl SimulationWorld {
             }
         }
         self.after_the_place(q.purpose, &mut events);
-        if q.floats_down && self.ending.game.is_none() && self.pending.is_none() {
-            self.encumber_msg(&mut events);
-            self.float_down_meets(&mut events);
+        match q.after_drown.filter(|_| self.ending.game.is_none()) {
+            Some(AfterDrown::Lands { trap }) => {
+                self.moveloop.lands_rest = Some(LandsRest { ball_trap: trap });
+                self.landing_goes_on(&mut events);
+            }
+            Some(AfterDrown::Bridge(rest)) => self.bridge_goes_on(rest, &mut events),
+            None => {}
         }
         self.scheduler.hero_act(q.spent);
         events
@@ -104,9 +134,16 @@ impl SimulationWorld {
         purpose: PositionPurpose,
         events: &mut Vec<GameEvent>,
     ) {
-        let drowning = purpose == PositionPurpose::TeleportDrowning;
-        let at_will = drowning || purpose == PositionPurpose::TeleportAtWill;
-        let by_trap = purpose == PositionPurpose::TeleportByTrap;
+        use PositionPurpose as P;
+        let drowning = matches!(purpose, P::TeleportDrowning { .. });
+        let at_will = matches!(
+            purpose,
+            P::TeleportAtWill | P::TeleportDrowning { by_trap: false }
+        );
+        let by_trap = matches!(
+            purpose,
+            P::TeleportByTrap | P::TeleportDrowning { by_trap: true }
+        );
         if (at_will || by_trap) && self.ending.game.is_none() {
             let _ = self.next_to_u(events); // her leashed pets come too
         }
@@ -116,6 +153,9 @@ impl SimulationWorld {
         if let PositionPurpose::TeleportFromThrone(at) = purpose {
             self.throne_may_vanish(at, events);
             self.scheduler.hero_act(NORMAL_SPEED); // dosit's ECMD_TIME, which it left to the answer
+        }
+        if let P::TeleportByBook(book) = purpose {
+            self.book_too_hard_after(book, false, events);
         }
         if drowning && self.ending.game.is_none() && self.is_pool(self.hero_coord()) {
             self.drown_after_teleport(events);

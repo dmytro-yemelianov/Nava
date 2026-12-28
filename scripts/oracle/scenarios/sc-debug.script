@@ -1,0 +1,19 @@
+; sc-debug: debug mode takes no entry
+@end
+@turns
+@cap 800
+@want Since you were in wizard mode
+@magic
+@record others.record
+setup
+probe
+log on
+key .
+yn-default y
+key .
+key z
+yn $
+yn .
+yn y
+yn n
+repeat 40 key \s

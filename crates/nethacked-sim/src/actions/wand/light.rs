@@ -214,9 +214,9 @@ impl SimulationWorld {
         let who = monnam_cap(&self.monster_view(mon), self.locale);
         if !self.deaf() && near {
             let line = Messages::gremlin_lit(&who, Some(dmg > hp / 2), self.locale);
-            say(events, &line);
+            self.say_of(events, mon, &line);
         } else if self.canseemon(&self.arena.actors[mon]) {
-            say(events, &Messages::gremlin_lit(&who, None, self.locale));
+            self.say_of(events, mon, &Messages::gremlin_lit(&who, None, self.locale));
         }
         self.arena.actors[mon].hp = (hp - dmg).max(0) as u32;
         self.wake_nearto(at, 30, events);

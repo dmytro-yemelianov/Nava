@@ -1,8 +1,10 @@
 accessiblemsg|повідомлення з місцем події
 acoustics|слух
+autodescribe|опис місця під курсором
 autodig|автокопання
 autoopen|автовідчинення
 autopickup|автопідбирання
+autopickup exceptions|винятки з автопідбирання
 autoquiver|самому наповнювати сагайдак
 autounlock|замкнене відмикати
 boulder|символ валуна
@@ -43,6 +45,9 @@ tips|поради
 travel|подорож клацанням
 verbose|докладні повідомлення
 whatis_coord|координати
+whatis_filter|цілі курсора
+whatis_menu|цілі курсора в меню
+whatis_moveskip|курсор минає однакове
 blind|сліпота
 deaf|глухота
 nudist|без обладунків
@@ -56,3 +61,15 @@ hilite_pet|підсвічувати улюбленця
 sparkle|іскри, коли опір спрацьовує
 showexp|показувати досвід
 time|показувати лік ходів
+bones|останки загиблих
+disclose|що показати наприкінці
+playmode|режим гри
+scores|список рекордів
+tombstone|надгробок
+toptenwin|рекорди у вікні
+tutorial|навчання
+color|кольори
+hilite_pile|виділяти купи
+lit_corridor|освітлені коридори
+showdamage|показувати шкоду
+dark_room|темні кімнати

@@ -29,8 +29,7 @@ pub(crate) fn build_hero(world: &SimulationWorld, hero_coord: Coord) -> Hero {
     Hero {
         at: pos(hero_coord),
         engulfed: engulfed.flatten(),
-        // not modelled: `Underwater`, the core's `plight.uinwater` (M8)
-        underwater: false,
+        underwater: world.submerged(),
         blind: world.blind(),
         hallucinating: world.hallucination(),
         levitating: world.levitation(),
@@ -244,8 +243,8 @@ mod tests {
     #[test]
     fn every_condition_word_of_the_status_line_is_known() {
         for word in [
-            "Stone", "Slime", "Strngl", "FoodPois", "TermIll", "Blind", "Stun", "Conf", "Hallu",
-            "Lev", "Fly", "Ride", "Grab",
+            "Stone", "Slime", "Strngl", "FoodPois", "TermIll", "Blind", "Deaf", "Stun", "Conf",
+            "Hallu", "Lev", "Fly", "Ride", "Grab",
         ] {
             assert!(condition(word).is_some(), "{word}");
         }

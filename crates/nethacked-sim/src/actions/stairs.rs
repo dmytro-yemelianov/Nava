@@ -2,13 +2,14 @@
 
 use std::collections::HashMap;
 
-use nethacked_arena::{ActorId, ItemId, ItemLocation};
+use nethacked_arena::{ActorId, ActorRecord, ItemId, ItemLocation, ItemRecord};
 use nethacked_core::energy::NORMAL_SPEED;
 use nethacked_i18n::{HeldByPet, Messages};
 use nethacked_types::BranchId;
 
 use crate::events::GameEvent;
 use crate::priest::forget_temple_times;
+use crate::question::{AskForm, Then};
 use crate::world::{say, SimulationWorld, StoredLevel};
 
 impl SimulationWorld {
@@ -93,7 +94,8 @@ impl SimulationWorld {
 
     /// The map as it is stored: a stasis stands still while she is away.
     // C: save.c save_adjust_levelflags
-    fn level_to_store(&self) -> nethacked_dungeon::DungeonLevel {
+    fn level_to_store(&mut self) -> nethacked_dungeon::DungeonLevel {
+        self.rest_doorindex(); // so its file is the same after a save
         let mut level = self.level.clone();
         level.flags.stasis_until -= self.scheduler.turn as i64;
         level
@@ -117,16 +119,38 @@ impl SimulationWorld {
     /// Puts a cached level back: its monsters and objects get new handles, and
     /// every reference and object timer follows them. A bill names its
     /// objects by C's `o_id`, which they keep.
-    fn restore_stored_level(&mut self, branch: BranchId, depth: usize, stored: StoredLevel) {
+    pub(crate) fn restore_stored_level(
+        &mut self,
+        branch: BranchId,
+        depth: usize,
+        stored: StoredLevel,
+    ) {
         self.level = stored.level;
+        self.level.visited = true;
         self.level.flags.stasis_until += self.scheduler.turn as i64; // C rest_adjust_levelflags
-        self.rest_regions(self.scheduler.turn as i64 - stored.tmstamp as i64);
+        self.rest_doorindex();
+        self.rest_engravings();
+        self.rest_regions(self.scheduler.turn as i64 - stored.tmstamp as i64, None);
+        let (actor_map, item_map) = self.level_is_back(stored.monsters, stored.items);
+        self.food_and_book_are_back(&item_map);
+        self.restore_wielded_by_monsters(actor_map.values().copied(), false);
+        self.restore_object_timers(branch, depth, |old| item_map.get(&old).copied());
+        self.catch_up_restored(actor_map.into_values());
+    }
 
-        let actor_map = self.restore_monsters(stored.monsters);
+    /// The monsters and objects of a level that is read, each where it was; their new
+    /// handles by the old ones.
+    // C: part of `getlev` (restore.c)
+    pub(crate) fn level_is_back(
+        &mut self,
+        monsters: Vec<(ActorId, ActorRecord)>,
+        items: Vec<(ItemId, ItemRecord)>,
+    ) -> (HashMap<ActorId, ActorId>, HashMap<ItemId, ItemId>) {
+        let actor_map = self.restore_monsters(monsters);
         let mut item_map = HashMap::new();
-        let mut spawned = Vec::with_capacity(stored.items.len());
+        let mut spawned = Vec::with_capacity(items.len());
         // oldest first, so that each pile and pack keeps its order
-        let mut stored_items = stored.items;
+        let mut stored_items = items;
         stored_items.sort_by_key(|(_, it)| it.link);
         for (old, it) in stored_items {
             let new = self.arena.spawn_item(it);
@@ -149,10 +173,7 @@ impl SimulationWorld {
                 };
             }
         }
-        self.food_and_book_are_back(&item_map);
-        self.restore_wielded_by_monsters(actor_map.values().copied());
-        self.restore_object_timers(branch, depth, |old| item_map.get(&old).copied());
-        self.catch_up_restored(actor_map.into_values());
+        (actor_map, item_map)
     }
 
     /// The meal, the tin and the book she left on the level are hers to go on with: C finds
@@ -186,6 +207,15 @@ impl SimulationWorld {
         events
     }
 
+    /// The doors C still knows of on a level that comes back (`gd.doorindex`): those up to the
+    /// last room's. A niche's door, which an earlier room got after that, is lost from the end.
+    // C: restore.c getlev
+    pub(crate) fn rest_doorindex(&mut self) {
+        let last = self.level.rooms.last();
+        let doors = last.map_or(0, |room| room.fdoor + i32::from(room.doorct));
+        self.level.doors.truncate(doors.max(0) as usize);
+    }
+
     /// The level `branch`, `depth`, restored or made; the hero is not there yet.
     pub(crate) fn unpack_level(&mut self, branch: BranchId, depth: usize) -> Vec<GameEvent> {
         self.clear_level_structures();
@@ -215,8 +245,6 @@ impl SimulationWorld {
     /// The command `>`: down the stairway under the hero.
     // C's jump through a trap door is never reached: `uescaped_shaft` has sent the hero to
     // `dotrap`
-    // not modelled: `dodown`'s question at the gate to Gehennom, a question of
-    // its own, with `gehennom_entered` (M8)
     // C: do.c dodown
     pub(crate) fn handle_descend(&mut self) -> Vec<GameEvent> {
         let mut events = Vec::new();
@@ -227,12 +255,36 @@ impl SimulationWorld {
         let down = self.stairway_at(here).is_some_and(|s| !s.up);
         if !down {
             self.dodown_no_stairs(&mut events);
-        } else if self.pet_holds_back(&mut events) {
+        } else if self.at_level(self.dungeon.topology.valley_level)
+            && !self.plight.uevent.gehennom_entered
+        {
+            say(&mut events, Messages::gate_to_gehennom(self.locale));
+            say(&mut events, Messages::cruelty_down_there(self.locale));
+            let prompt = Messages::sure_to_enter(self.locale).to_string();
+            self.ask(prompt, AskForm::YesNo, Then::EnterGehennom);
         } else {
-            self.next_level(true, &mut events);
-            self.scheduler.hero_act(NORMAL_SPEED);
+            self.dodown_goes(&mut events);
         }
         events
+    }
+
+    /// `dodown` past the gate to Gehennom.
+    // C: do.c dodown
+    pub(crate) fn enter_gehennom_answered(&mut self, yes: bool, events: &mut Vec<GameEvent>) {
+        if yes {
+            say(events, Messages::so_be_it(self.locale));
+            self.plight.uevent.gehennom_entered = true; // don't ask again
+            self.dodown_goes(events);
+        }
+    }
+
+    /// The end of `dodown`.
+    // C: do.c dodown
+    fn dodown_goes(&mut self, events: &mut Vec<GameEvent>) {
+        if !self.pet_holds_back(events) {
+            self.next_level(true, events);
+            self.scheduler.hero_act(NORMAL_SPEED);
+        }
     }
 
     /// `dodown` and `doup`: her leashed pet cannot come along; no time.

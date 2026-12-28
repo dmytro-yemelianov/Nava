@@ -1,0 +1,182 @@
+# scenario: en-cat
+# role: Valkyrie
+# race: human
+# gender: female
+# align: neutral
+# St: 17
+# Dx: 12
+# Co: 18
+# In: 7
+# Wi: 9
+# Ch: 12
+# hp: 16
+# hpmax: 16
+# pw: 2
+# pwmax: 2
+# xl: 1
+# exp: 0
+# dlvl: 1
+# nutrition: 900
+# moves: 1
+# luck: 0
+# encumbrance: Unencumbered
+# setup: en-cat.lua
+# debug_flags: mongen=on hunger=off
+# seed: 3538083912
+# now: 1797163200
+# record-1: 5.0.0 90 0 1 1 10 26 1 20261213 20261213 0 Val Hum Fem Neu wizard,shot herself with a death ray
+# xlog-1: version=5.0.0	points=90	deathdnum=0	deathlev=1	maxlvl=1	hp=10	maxhp=26	deaths=1	deathdate=20261213	birthdate=20261213	uid=0	role=Val	race=Hum	gender=Fem	align=Neu	name=wizard	death=shot herself with a death ray	conduct=0x2fff	turns=3	achieve=0x0	achieveX=	conductX=foodless,vegan,vegetarian,atheist,weaponless,pacifist,illiterate,polyless,polyselfless,wishless,artiwishless,genocideless,petless,unrerolled	realtime=0	starttime=1797163200	endtime=1797163200	gender0=Fem	align0=Neu	flags=0x4	gold=0	wish_cnt=0	arti_wish_cnt=0	bones=0	rerolls=0
+# script-hash: 9cd04adc25fca507
+level begin dnum=0 dlevel=1 depth=1 ledger=1 cols=80 rows=21 nroom=0 flags={"noteleport":0,"hardfloor":0,"nommap":0,"shortsighted":0,"has_temple":0,"has_shop":0,"has_vault":0,"has_zoo":0,"has_court":0,"has_morgue":0,"has_beehive":0,"has_barracks":0,"has_swamp":0,"has_town":0,"sokoban_rules":0,"is_maze_lev":0,"is_cavernous_lev":0,"arboreal":0,"rndmongen":0,"deathdrops":1,"graveyard":0,"noautosearch":0,"fumaroles":0,"stormy":0,"temperature":0,"nfountains":0,"nsinks":0,"debug_mongen":0} special={"rogue":0,"water":0,"air":0,"fire":0,"earth":0,"astral":0,"stronghold":0,"knox":0,"medusa":0,"oracle":0,"valley":0,"sanctum":0,"wiz1":0,"bigroom":0,"juiblex":0,"mineend":0,"sokoban":0,"endgame":0,"hell":0,"quest":0,"mines":0,"wtower":0,"vtower":0,"invocation":0}
+level looks 97:98 98:99 99:100 100:97 146:148 147:146 148:147 159:162 161:159 162:161 166:172 167:168 168:170 169:171 170:166 171:167 172:169 173:175 174:189 175:182 176:179 177:178 178:188 179:199 180:193 181:185 182:195 183:190 184:191 185:197 186:192 187:180 188:187 189:183 190:200 191:173 192:177 193:174 195:176 196:198 197:196 198:186 199:181 200:184 201:210 202:201 203:211 204:205 205:206 206:204 207:208 208:209 209:207 210:203 211:202 297:320 298:301 299:304 300:308 301:314 302:298 303:305 304:307 305:309 306:315 307:297 308:299 309:306 310:303 311:313 312:316 313:318 314:319 315:302 316:310 317:311 318:321 319:312 320:317 321:300 323:333 324:352 325:363 326:340 327:346 328:358 329:357 330:341 331:329 332:349 333:345 334:336 335:325 336:331 337:355 338:327 339:323 340:347 341:344 342:326 344:351 345:324 346:339 347:335 348:359 349:361 350:334 351:353 352:360 353:330 354:350 355:328 356:354 357:337 358:348 359:342 360:338 361:362 362:332 363:356 366:403 367:406 368:389 369:401 370:379 371:390 372:405 373:392 374:375 375:378 376:385 377:368 378:376 379:377 380:395 381:380 382:372 383:373 384:400 385:384 386:374 387:366 388:369 389:402 390:394 392:398 393:404 394:393 395:382 396:387 397:388 398:370 399:383 400:397 401:381 402:371 403:396 404:367 405:399 406:386 410:412 411:418 412:424 413:426 414:429 415:425 416:419 417:435 418:437 419:432 420:413 421:431 422:433 423:411 424:427 425:423 426:415 427:430 428:421 429:417 430:410 431:434 432:428 433:422 434:416 435:414 436:420 437:436 446:443 448:443 457:443
+level row 0 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 1 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 2 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 3 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 4 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
+level row 5 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000008{8}3/20{68}00 roomno=00{80}
+level row 6 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 7 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 8 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 9 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 10 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 11 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 12 typ=20202P{77}20 flags=0O0800{60}0100{16}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 13 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 14 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 15 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 16 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 17 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 18 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 19 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level row 20 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
+level doors n=0
+level dest updest=[10,5,10,5,-1,-1,-1,-1] dndest=[10,5,10,5,-1,-1,-1,-1]
+level stair 62,12 up=1 ladder=0 to=7,5 traversed=0
+level floor 62
+level regions n=0 list=[]
+level timers n=1 list=[{"kind":3,"func":1,"when":247,"o_id":65}]
+sq 10 5 typ=25 flags=0 lit=1 pile=[{"o_id":62,"otyp":214,"quan":1,"spe":1,"corpsenm":-1,"owt":550,"known":1,"age":1,"contents":[{"o_id":65,"otyp":265,"quan":1,"spe":0,"corpsenm":33,"owt":200,"known":1,"age":1,"timed":1,"timers":[[1,247]]}]}]
+hero x=10 y=5 dnum=0 dlevel=1 hp=16 hpmax=16 ulevel=1 str=17 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=67 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=0 ux0=23 uy0=13 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=2 uenmax=2 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 multi=0 mon_moving=0 int=7 wis=9 dex=12 con=18 cha=12 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[2,0,0,352321536]] track={"cnt":0,"pnt":0,"sq":[]} spells=[] skills=[[1,2,4,20],[3,1,4,0],[4,1,3,0],[5,1,3,0],[6,1,3,0],[7,1,4,0],[8,1,4,0],[9,1,2,0],[14,1,4,0],[15,1,2,0],[16,1,3,0],[17,2,4,20],[18,1,2,0],[19,1,3,0],[21,1,2,0],[28,1,2,0],[33,1,2,0],[35,1,4,0],[36,1,3,0],[37,1,3,0]] weaponslots=0 skillsadvanced=0 mh=0 mhmax=0 mtimedone=0 ulevelmax=1 macurr=[0,0,0,0,0,0] mamax=[0,0,0,0,0,0] amax=[17,7,9,12,18,12] uhpinc=[16] ueninc=[2] uspellprot=0 usptime=0 uspmtime=0 ugifts=0 lastinvnr=0 umconf=0 pack=[{"o_id":60,"otyp":433,"quan":1,"spe":8,"corpsenm":-1,"owt":7,"age":1,"invlet":97}]
+cmd key .
+rng rn2(70)=8 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(76)=53 @moveloop_core allmain.c:360
+hero moves=2 track={"cnt":1,"pnt":1,"sq":[[10,5]]}
+cmd key ,
+msg b - a large box.
+rng rn2(70)=35 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(76)=49 @moveloop_core allmain.c:360
+sq 10 5 pile=[]
+hero moves=3 track={"cnt":2,"pnt":2,"sq":[[10,5],[10,5]]} lastinvnr=1 pack=[{"o_id":60,"otyp":433,"quan":1,"spe":8,"corpsenm":-1,"owt":7,"age":1,"invlet":97},{"o_id":62,"otyp":214,"quan":1,"spe":1,"corpsenm":-1,"owt":550,"known":1,"dknown":1,"age":1,"invlet":98,"contents":[{"o_id":65,"otyp":265,"quan":1,"spe":0,"corpsenm":33,"owt":200,"known":1,"age":1,"timed":1,"timers":[[1,247]]}]}]
+cmd key z
+ask What do you want to zap? [a or ?*]
+cmd yn a
+ask In what direction?
+cmd yn .
+msg You irradiate yourself with pure energy!
+msg You die.
+rng rn2(1)=0 @can_make_bones bones.c:377
+rng rn2(2)=1 @observe_quantum_cat pickup.c:2832
+rng rnz(10)=29 @start_corpse_timeout mkobj.c:1413
+rng rnd(8)=5 @newhp attrib.c:1101
+rng rnd(2)=2 @newhp attrib.c:1103
+rng rn2(5)=1 @newpw exper.c:64
+msg Welcome to experience level 2.
+ask Do you want your possessions identified?
+cmd yn y
+menu Wands
+menu a wand of death (0:7)
+menu Tools
+menu an uncursed unlocked large box containing 1 item
+win Contents of the large box:
+win
+win   an uncursed housecat corpse named Schroedinger's Cat
+ask Do you want to see your attributes?
+cmd yn y
+win Wizard the Valkyrie's attributes:
+win
+win Background:
+win  You were a Stripling, a level 2 human Valkyrie.
+win  You were neutral, on a mission for Odin
+win  who was opposed by Tyr (lawful) and Loki (chaotic).
+win  You were left-handed.
+win  You were in the Dungeons of Doom, on level 1.
+win  You entered the dungeon 3 turns ago.
+win  You had 20 experience points, 20 more were needed to attain level 3.
+win
+win Basics:
+win  You had 10 out of 26 hit points.
+win  You had all 4 energy points (spell power).
+win  Your armor class was 10.
+win  Your wallet was empty.
+win  Autopickup was off.
+win
+win Final Characteristics:
+win  Your strength was 17 (limit:18/100).
+win  Your dexterity was 12 (limit:18).
+win  Your constitution was 18 (limit:18).
+win  Your intelligence was 7 (limit:18).
+win  Your wisdom was 9 (limit:18).
+win  Your charisma was 12 (limit:18).
+win
+win Final Status:
+win  You weren't hungry.
+win  You were unencumbered.
+win  You were bare handed.
+win  You were unskilled in bare handed combat.
+win  You weren't wearing any armor.
+win
+win Final Attributes:
+win  You were nominally aligned.
+win  You were cold resistant.
+win  You are dead.
+win
+win Miscellaneous:
+win  You didn't encounter any bones levels.
+win  Total elapsed playing time was none.
+ask Do you want to see your conduct?
+cmd yn y
+win Voluntary challenges:
+win  Character rerolling was not enabled.
+win  You went without food.
+win  You were an atheist.
+win  You never hit with a wielded weapon.
+win  You were a pacifist.
+win  You were illiterate.
+win  You never had a pet.
+win  You never genocided any monsters.
+win  You never polymorphed an object.
+win  You never changed form.
+win  You used no wishes.
+ask Do you want to see the dungeon overview?
+cmd yn y
+win
+win                        ----------
+win                       /          \
+win                      /    REST    \
+win                     /      IN      \
+win                    /     PEACE      \
+win                   /                  \
+win                   |      wizard      |
+win                   |       0 Au       |
+win                   |   shot herself   |
+win                   | with a death ray |
+win                   |                  |
+win                   |                  |
+win                   |       2026       |
+win                  *|     *  *  *      | *
+win         _________)/\\_//(\/(/\)/\//\/|_)_______
+win
+win
+win Farvel wizard the Valkyrie...
+win
+win You died in The Dungeons of Doom on dungeon level 1 with 90 points,
+win and 0 pieces of gold, after 3 moves.
+win You were level 2 with a maximum of 26 hit points when you died.
+win
+win
+win You made the top ten list!
+win
+win  No  Points     Name                                                   Hp [max]
+win   1         90  wizard-Val-Hum-Fem-Neu died in The Dungeons of Doom
+win                 on level 1.  Shot herself with a death ray.            10  [26]

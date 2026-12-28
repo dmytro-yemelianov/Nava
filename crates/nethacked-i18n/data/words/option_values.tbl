@@ -29,6 +29,11 @@ full compass ('east' or '3south' or '2north,4west')|сторони світу п
 map <x,y>|карта <x,y>
 screen [row,column]|екран [рядок,стовпець]
 none (no coordinates displayed)|немає (координат не показано)
+view|у полі зору
+area|та сама місцевість
+no filtering|без обмежень
+in view only|лише в полі зору
+in same area|у тій самій місцевості
 Confirm|суворе підтвердження
 quit|вихід
 die|смерть

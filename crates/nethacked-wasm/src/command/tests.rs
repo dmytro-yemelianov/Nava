@@ -242,8 +242,10 @@ fn count_digits_repeat_a_command() {
 fn packs_a_long_greeting_into_pages() {
     let mut s = wizard();
     s.session.set_locale(Locale::Uk).unwrap();
-    let hello = s.welcome_json();
-    let full: Vec<String> = serde_json::from_str(&hello).unwrap();
+    let mut full: Vec<String> = serde_json::from_str(&s.welcome_json()).unwrap();
+    // the greeting, after the legend's lines
+    let full = vec![full.pop().expect("a greeting")];
+    let hello = serde_json::to_string(&full).unwrap();
     assert!(full[0].chars().count() > 80, "{full:?}");
     let pages: Vec<String> = serde_json::from_str(&s.pack_json(&hello, 80)).unwrap();
     assert!(pages.len() > 1, "{pages:?}");

@@ -119,7 +119,7 @@ impl SimulationWorld {
         events: &mut Vec<GameEvent>,
     ) -> i32 {
         if self.hallucination() {
-            // not modelled: SetVoice (M8)
+            // decided: C calls SetVoice: the engine has no sound library
             say(events, Messages::say_cheese(self.locale));
         } else if !self.blind() {
             let view = self.monster_view(mon);
@@ -159,7 +159,11 @@ impl SimulationWorld {
             self.observe_object(otmp);
             let view = self.monster_view(mon);
             let potion = self.singular_observe(otmp, &objnam::doname);
-            say(events, &Messages::mon_hurls(&view, &potion, self.locale));
+            self.say_of(
+                events,
+                mon,
+                &Messages::mon_hurls(&view, &potion, self.locale),
+            );
         }
         let m = &self.arena.actors[mon].mon;
         let (tx, ty) = (

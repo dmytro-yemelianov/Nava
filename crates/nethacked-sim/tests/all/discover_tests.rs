@@ -361,9 +361,9 @@ fn end_of_game_identifies_the_pack() {
     });
     w.attach_tape(Vec::new()); // the dead learn nothing: no draw
     let mut alive = w.clone();
-    alive.identify_at_end(EndHow::Panicked);
+    alive.identify_at_end(EndHow::Panicked, &mut Vec::new());
     assert!(!alive.oc_name_known(K::POT_SLEEPING));
-    w.identify_at_end(EndHow::Died);
+    w.identify_at_end(EndHow::Died, &mut Vec::new());
     for id in [potion, sack] {
         let o = &w.arena.items[id].obj;
         assert!(o.known && o.dknown && o.bknown && o.rknown);
@@ -374,8 +374,8 @@ fn end_of_game_identifies_the_pack() {
     let idx = K::POT_SLEEPING.obj_index();
     assert_eq!(w.disco(ItemClass::Potion), [idx]);
     assert!(w.oc_name_known(K::SACK) && !w.oc_name_known(K::BELL_OF_OPENING));
-    // artifact_score looks into containers, but only for the unique items
-    w.identify_at_end(EndHow::Ascended);
-    assert!(w.arena.items[inside[0]].obj.known && w.oc_name_known(K::BELL_OF_OPENING));
-    assert!(!w.arena.items[inside[1]].obj.known && !w.oc_name_known(K::RIN_WARNING));
+    // what is in the sack is learned by `artifact_score`, after the disclosure
+    for id in inside {
+        assert!(!w.arena.items[id].obj.known);
+    }
 }

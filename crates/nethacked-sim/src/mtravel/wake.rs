@@ -12,14 +12,12 @@ use crate::events::GameEvent;
 use crate::makemon::STRAT_WAITMASK;
 use crate::props::effects::dist2;
 use crate::sight::is_lightblocker_mappear;
-use crate::world::{say, SimulationWorld};
+use crate::world::SimulationWorld;
 
 impl SimulationWorld {
     /// C `wakeup(mtmp, via_attack)` (mon.c:4333): `mon` wakes with its line,
     /// a disguise that is not a monster's drops, its meal ends; after an
-    /// attack one that slept growls, and it is angry.
-    // not modelled: `context.forcefight` that finds a hider (the engine keeps
-    // no forcefight flag)
+    /// attack one that slept growls, and it is angry. A forced fight finds one that hides.
     // C: mon.c wakeup
     pub fn wakeup(&mut self, mon: ActorId, via_attack: bool, events: &mut Vec<GameEvent>) {
         let was_sleeping = self.arena.actors[mon].mon.msleeping;
@@ -28,6 +26,8 @@ impl SimulationWorld {
         let look = self.arena.actors[mon].mon.m_ap_type;
         if !matches!(look, MApType::Nothing | MApType::Monster) {
             self.seemimic(mon, events);
+        } else if look == MApType::Nothing && self.attack.forcefight && !self.attack.mon_moving {
+            self.arena.actors[mon].mon.mundetected = false;
         }
         self.finish_meating(mon);
         if via_attack {
@@ -56,8 +56,9 @@ impl SimulationWorld {
         if m.mon.msleeping && self.canseemon(m) {
             let golem = self.mdat(mon).is_some_and(|d| d.id == Some(M::FLESH_GOLEM));
             let who = self.mon_nam(m);
-            say(
+            self.say_of(
                 events,
+                mon,
                 &Messages::wakes_up(&who, interesting, golem, self.locale),
             );
         }

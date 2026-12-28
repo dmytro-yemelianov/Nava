@@ -27,6 +27,9 @@ pub enum Reply {
     /// The rows picked from a menu: each is a row's index and a count (0: all
     /// of it).
     Picks(Vec<(usize, u32)>),
+    /// The rows that `A` of a menu of kinds takes by itself; none: she chose `A` alone, which
+    /// picks nothing.
+    Auto(Vec<usize>),
     /// The square chosen with the cursor (`getpos`), picked with `.`.
     Position(Coord),
     /// The same, picked with the named one of C's four keys.
@@ -111,6 +114,8 @@ pub enum ActionAst {
     Wipe,
     /// `#lookaround` (C `dolookaround`).
     LookAround,
+    /// `:` (C `dolook`) of a blind hero, which may take a move.
+    LookHere,
     /// `/` (C `dowhatis`).
     WhatIs,
     /// `;` (C `doquickwhatis`): the square, or the player is asked for it.
@@ -233,6 +238,9 @@ pub enum ActionAst {
         item_index: usize,
         text: String,
     },
+    /// Engrave with a carried object, or her fingers (`None`): C `doengrave` asks for the text
+    /// once it told her what she writes with.
+    EngraveAsk(Option<usize>),
     /// Apply a wand to break it (C `do_break_wand`).
     BreakWand(usize),
     Pay,

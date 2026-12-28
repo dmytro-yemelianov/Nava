@@ -420,6 +420,7 @@ fn messages_for_door_open_close_and_broken() {
     let d = c(41, 10);
     let en = Locale::En;
     let toggled = |s| GameEvent::DoorToggled {
+        told: None,
         coord: d,
         new_state: s,
     };

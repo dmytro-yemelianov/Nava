@@ -58,8 +58,8 @@ pub(crate) enum Plan {
     Felt(Vec<String>, Vec<GameEvent>),
     /// Save the game and end the session.
     Save,
-    /// End the game where it stands (C `done(QUIT)`).
-    Quit,
+    /// `#quit`, answered.
+    Quit(nethacked_sim::Quitting),
 }
 
 impl AgentSession {
@@ -96,6 +96,7 @@ impl AgentSession {
         self.prefix = count;
         let mut reply = self.run(cmd, answers, repeat);
         self.drop_asked_line(&mut reply);
+        self.with_cursor_lines(&mut reply);
         self.sync_drawn();
         self.prefix = 0;
         if matches!(reply, Reply::Ask(_)) {
@@ -142,10 +143,14 @@ impl AgentSession {
                 }
             }
             Ok(Plan::Show(messages)) => self.show(messages),
-            Ok(Plan::Save) => Reply::Saved {
-                bytes: self.save_bytes(),
-            },
-            Ok(Plan::Quit) => self.quit(),
+            Ok(Plan::Save) => {
+                let said = self.world_mut().before_dosave();
+                self.remember_events(&said);
+                Reply::Saved {
+                    bytes: self.save_bytes(),
+                }
+            }
+            Ok(Plan::Quit(said)) => self.quit(said),
             Err(reply) => self.remember(reply, cursor.said()),
         };
         match stray {

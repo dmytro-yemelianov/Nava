@@ -10,7 +10,7 @@ use nethacked_types::Buc;
 use super::corpstat::{corpse_gender, CorpstatFlags};
 use super::species::Mndx;
 use crate::events::GameEvent;
-use crate::world::{say, SimulationWorld};
+use crate::world::SimulationWorld;
 
 impl SimulationWorld {
     /// What a dragon (its scales, one time in 3, in 20 if it was revived), a
@@ -54,7 +54,11 @@ impl SimulationWorld {
                 if revived && self.rn2(2) != 0 {
                     if self.canseemon(mtmp) {
                         let view = self.monster_view(mon);
-                        say(events, &Messages::regrown_horn_crumbles(&view, self.locale));
+                        self.say_of(
+                            events,
+                            mon,
+                            &Messages::regrown_horn_crumbles(&view, self.locale),
+                        );
                     }
                 } else {
                     let horn = self.mksobj_at(K::UNICORN_HORN, at, true, false);

@@ -22,7 +22,7 @@ use rand_chacha::ChaCha8Rng;
 use walk::{at, drop_at, give, grant, room, set_trap, spawn, HERO};
 
 /// The traces that agree to their end; "dig-fountain" is in `dig_tests`.
-const AGREE: [&str; 14] = [
+const AGREE: [&str; 15] = [
     "fountain-kick",
     "sink-kick",
     "fountain-dip",
@@ -35,33 +35,18 @@ const AGREE: [&str; 14] = [
     "sink-dip",
     "sink-wash",
     "sink-drink-1",
+    "sink-drink-2",
     "sink-drink-3",
     "sink-ring",
 ];
 
-/// A trace that stops: the commands that agree, a word of the difference, its owner.
-type Stop = (&'static str, usize, &'static str, &'static str);
-
-const STOPS: [Stop; 1] = [("sink-drink-2", 2, "C made 1 draws", "M8: can_make_bones")];
-
 #[test]
 fn the_traces_of_fountains_and_sinks() {
-    let mut bad = Vec::new();
-    let all = AGREE.iter().map(|n| (*n, None));
-    for (name, stop) in all.chain(STOPS.iter().map(|s| (s.0, Some(s)))) {
+    for name in AGREE {
         let r = replay_turns(&oracle::load(name));
-        let end = (r.difference.as_ref().map(|d| d.text.clone())).or(r.stopped.clone());
-        let good = match (stop, &end) {
-            (None, None) => r.agreed == r.played,
-            (Some(s), Some(text)) => r.agreed == s.1 && text.contains(s.2),
-            _ => false,
-        };
-        if !good {
-            let owner = stop.map_or("whole", |s| s.3);
-            bad.push(format!("{name} ({owner}): {} agreed, {end:?}", r.agreed));
-        }
+        let whole = r.difference.is_none() && r.stopped.is_none() && r.agreed == r.played;
+        assert!(whole, "{name}: {}", r.summary());
     }
-    assert!(bad.is_empty(), "{}", bad.join("\n"));
 }
 
 /// What stands under the hero of [`on`].
@@ -496,6 +481,16 @@ fn each_fate_of_a_drink_from_a_sink() {
     ] {
         drink(&base, text);
     }
+    let asks = |w: &SimulationWorld| w.pending_question().map(|q| q.text);
+    let stream = (0..400).find_map(|seed| {
+        let mut w = base.clone();
+        w.rng = ChaCha8Rng::seed_from_u64(seed);
+        act(&mut w, ActionAst::Quaff(None));
+        asks(&w).filter(|q| q.starts_with("Call a"))
+    });
+    let stream = stream.expect("a potion that shows nothing"); // C: docall, `fromsink`
+    let named = stream.strip_prefix("Call a stream of ");
+    assert!(named.is_some_and(|q| q.ends_with(" fluid:")), "{stream}");
     let (w, _) = drink(&base, "You take a sip of scalding hot water.");
     let hp = w.arena.actors[w.player_id].hp;
     assert!((194..200).contains(&hp), "{hp}");

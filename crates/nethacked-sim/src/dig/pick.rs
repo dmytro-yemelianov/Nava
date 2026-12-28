@@ -94,7 +94,7 @@ impl SimulationWorld {
         let held_by = self.plight.ustuck.filter(|_| self.plight.uswallow);
         if let Some(stuck) = held_by {
             let at = self.arena.actors[stuck].coord;
-            if self.do_attack((stuck, at), false, events) {
+            if self.do_attack((stuck, at), events) {
                 return true;
             }
         }
@@ -151,7 +151,7 @@ impl SimulationWorld {
             return;
         };
         if let Some(mon) = self.m_at(at) {
-            if self.do_attack((mon, at), false, events) {
+            if self.do_attack((mon, at), events) {
                 if let Some(PendingQuestion::Attack(q)) = &mut self.pending {
                     q.asker = Asker::Dig {
                         tool: obj,

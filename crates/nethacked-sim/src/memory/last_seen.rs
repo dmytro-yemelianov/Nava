@@ -10,6 +10,7 @@ use nethacked_dungeon::{LastSeen, Posed, SeenGround, SeenObject, SeenShape, Seen
 use nethacked_types::{Coord, ItemClass, ItemDefinition, TrapType};
 
 use super::posed_as;
+use crate::screen::CellKind;
 use crate::SimulationWorld;
 
 impl SimulationWorld {
@@ -92,6 +93,20 @@ impl SimulationWorld {
         self.level.last_seen.entry(at).or_default().object = Some(object);
     }
 
+    /// Whether the cell of `kind` drawn at `c` is the top of a pile: what is
+    /// in sight now, else what she remembers.
+    // C: display.h obj_is_piletop (`MG_OBJPILE`)
+    pub fn shows_pile(&self, c: Coord, kind: CellKind) -> bool {
+        match kind {
+            CellKind::Object => self.arena.items_at_floor(c).len() > 1,
+            CellKind::Remembered => {
+                let saw = self.level.last_seen.get(&c);
+                saw.is_some_and(|s| s.object.as_ref().is_some_and(|o| o.pile))
+            }
+            _ => false,
+        }
+    }
+
     /// What `unmap_object` leaves of the square: a trap the hero knows of, or the ground if
     /// she has seen the square. No object.
     // C: display.c unmap_object
@@ -119,7 +134,7 @@ impl SimulationWorld {
             sym: self.terrain_sym_from(c, seenv) as u32,
             altar,
             lit: self.level.lit_at(c),
-            engraving: self.engr_at(c).is_some(),
+            engraving: self.engr_at(c).is_some_and(|ep| ep.erevealed),
         }
     }
 
@@ -152,7 +167,6 @@ impl SimulationWorld {
     }
 
     /// The object a mimic poses as: the strange object for an `otyp` that is none.
-    // not modelled: the generic look of a potion far away (F138, M8)
     // C: display.c display_monster (M_AP_OBJECT)
     pub fn seen_pose(&self, otyp: u32, corpsenm: Option<i32>) -> SeenObject {
         let idx = u16::try_from(otyp).ok().and_then(ObjIdx::from_c_otyp);

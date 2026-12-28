@@ -11,7 +11,7 @@ use nethacked_types::Coord;
 use crate::cmdq::{Cq, Queued};
 use crate::events::GameEvent;
 use crate::question::repeat::unasked;
-use crate::world::SimulationWorld;
+use crate::world::{say, SimulationWorld};
 
 /// What `^A` put aside while it runs.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
@@ -80,6 +80,7 @@ fn items(action: &mut ActionAst) -> Vec<&mut usize> {
         | A::Apply(i)
         | A::TakeOff(i)
         | A::ItemMenu(i)
+        | A::EngraveAsk(Some(i))
         | A::Quaff(Some(i)) => vec![i],
         A::EngraveWith { item_index: i, .. }
         | A::PutOn { item: i, .. }
@@ -130,13 +131,16 @@ impl SimulationWorld {
     /// The command and its answers, for `^A`. What it repeats itself is not recorded.
     /// A given up command cannot be repeated.
     // not modelled: a command that C ends with ECMD_FAIL or ECMD_CANCEL without a question
-    // also forgets it (M8)
+    // also forgets it: no command tells its ECMD here (F237)
     // C: cmd.c rhack, reset_cmd_vars, yn_function
     pub(crate) fn record_repeat(&mut self, action: &ActionAst, menu_requested: bool) {
         if self.moveloop.queue.in_doagain() || *action == ActionAst::Repeat {
             return;
         }
         let entry = match action {
+            // C: engrave.c doengrave gives no ECMD_CANCEL when a question is left
+            ActionAst::Answer(Reply::Quit) if self.asks_to_add() => Queued::Reply(Reply::Quit),
+            ActionAst::Answer(Reply::Quit) if self.asks_what_to_engrave() => return,
             // C: a paranoid no leaves the command to be repeated
             ActionAst::Answer(_) if self.asks_beside_the_queue() => return,
             ActionAst::Answer(Reply::Quit) => return self.cmdq_clear(Cq::Repeat),
@@ -192,5 +196,24 @@ impl SimulationWorld {
             return self.norep(events, Messages::nothing_to_repeat(self.locale));
         }
         self.moveloop.queue.begin_doagain();
+    }
+
+    /// The key of a `yn` that this time was not asked: C's `getlin` takes it for the line.
+    // C: windows.c getlin
+    pub(crate) fn leftover_key(
+        &mut self,
+        query: &str,
+        events: &mut Vec<GameEvent>,
+    ) -> Option<Reply> {
+        let queue = &self.moveloop.queue;
+        let key = match queue.peek(queue.current())? {
+            Queued::Reply(Reply::Yes) => "y",
+            Queued::Reply(Reply::No) => "n",
+            Queued::Reply(Reply::Quit) => "q",
+            _ => return None,
+        };
+        self.moveloop.queue.pop();
+        say(events, &format!("{query} {key}"));
+        Some(Reply::Text(key.into()))
     }
 }

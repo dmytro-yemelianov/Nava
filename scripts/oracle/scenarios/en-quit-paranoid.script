@@ -1,0 +1,17 @@
+; en-quit-paranoid: a paranoid quit wants yes in words
+@end
+@turns
+@cap 800
+@want quit
+@nowizard
+@magic
+@options paranoid_confirmation:quit
+setup
+probe
+log on
+key .
+yn-default y
+key #
+ext quit
+line yes
+repeat 40 key \s

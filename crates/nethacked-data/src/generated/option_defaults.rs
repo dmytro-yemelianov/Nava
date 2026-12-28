@@ -45,6 +45,8 @@ pub const WARNCOUNT: u8 = 6;
 pub const ACCESSIBLEMSG: bool = false;
 /// The default of the option `acoustics` (C `flags.acoustics`).
 pub const ACOUSTICS: bool = true;
+/// The default of the option `autodescribe` (C `iflags.autodescribe`).
+pub const AUTODESCRIBE: bool = true;
 /// The default of the option `autodig` (C `flags.autodig`).
 pub const AUTODIG: bool = false;
 /// The default of the option `autoopen` (C `flags.autoopen`).
@@ -129,6 +131,12 @@ pub const TRAVEL: bool = true;
 pub const VERBOSE: bool = true;
 /// The default of the option `whatis_coord`.
 pub const WHATIS_COORD: char = 'n';
+/// The default of the option `whatis_filter`.
+pub const WHATIS_FILTER: char = 'n';
+/// The default of the option `whatis_menu` (C `iflags.getloc_usemenu`).
+pub const WHATIS_MENU: bool = false;
+/// The default of the option `whatis_moveskip` (C `iflags.getloc_moveskip`).
+pub const WHATIS_MOVESKIP: bool = false;
 /// The default of the option `blind` (C `u.uroleplay.blind`).
 pub const BLIND: bool = false;
 /// The default of the option `deaf` (C `u.uroleplay.deaf`).
@@ -147,11 +155,36 @@ pub const CATNAME: &str = "";
 pub const DOGNAME: &str = "";
 /// The default of the option `horsename`.
 pub const HORSENAME: &str = "";
+/// The default of the option `bones` (C `flags.bones`).
+pub const BONES: bool = true;
+/// The default of the option `disclose`.
+pub const DISCLOSE: &str = "ni na nv ng nc no";
+/// The default of the option `playmode`.
+pub const PLAYMODE: &str = "normal";
+/// The default of the option `scores`.
+pub const SCORES: &str = "3 top/2 around";
+/// The default of the option `tombstone` (C `flags.tombstone`).
+pub const TOMBSTONE: bool = true;
+/// The default of the option `toptenwin` (C `iflags.toptenwin`).
+pub const TOPTENWIN: bool = false;
+/// The default of the option `tutorial` (C `flags.tutorial`).
+pub const TUTORIAL: bool = true;
+/// The default of the option `color` (C `iflags.wc_color`).
+pub const COLOR: bool = true;
+/// The default of the option `dark_room` (C `flags.dark_room`).
+pub const DARK_ROOM: bool = true;
+/// The default of the option `hilite_pile` (C `iflags.hilite_pile`).
+pub const HILITE_PILE: bool = false;
+/// The default of the option `lit_corridor` (C `flags.lit_corridor`).
+pub const LIT_CORRIDOR: bool = false;
+/// The default of the option `showdamage` (C `iflags.showdamage`).
+pub const SHOWDAMAGE: bool = false;
 
 /// The options the engine keeps, in the order of the plan (include/optlist.h).
 pub static OPTION_INFO: &[OptionInfo] = &[
     OptionInfo { name: "accessiblemsg", compound: false, section: "Advanced", description: "add location information to messages", negate_ok: true, start_only: false, min_match: 3, alias: "" },
     OptionInfo { name: "acoustics", compound: false, section: "Advanced", description: "can your character hear anything", negate_ok: true, start_only: false, min_match: 3, alias: "" },
+    OptionInfo { name: "autodescribe", compound: false, section: "Advanced", description: "describe terrain under cursor", negate_ok: true, start_only: false, min_match: 6, alias: "" },
     OptionInfo { name: "autodig", compound: false, section: "Behavior", description: "dig if moving and wielding a digging tool", negate_ok: true, start_only: false, min_match: 6, alias: "" },
     OptionInfo { name: "autoopen", compound: false, section: "Behavior", description: "walking into a door attempts to open it", negate_ok: true, start_only: false, min_match: 5, alias: "" },
     OptionInfo { name: "autopickup", compound: false, section: "Behavior", description: "automatically pick up objects", negate_ok: true, start_only: false, min_match: 10, alias: "" },
@@ -195,6 +228,9 @@ pub static OPTION_INFO: &[OptionInfo] = &[
     OptionInfo { name: "travel", compound: false, section: "Advanced", description: "enable traveling via mouse click", negate_ok: true, start_only: false, min_match: 6, alias: "" },
     OptionInfo { name: "verbose", compound: false, section: "Advanced", description: "", negate_ok: true, start_only: false, min_match: 4, alias: "" },
     OptionInfo { name: "whatis_coord", compound: true, section: "Advanced", description: "show coordinates when auto-describing cursor position", negate_ok: true, start_only: false, min_match: 8, alias: "" },
+    OptionInfo { name: "whatis_filter", compound: true, section: "Advanced", description: "filter coordinate locations when targeting next or previous", negate_ok: true, start_only: false, min_match: 8, alias: "" },
+    OptionInfo { name: "whatis_menu", compound: false, section: "Advanced", description: "show menu when getting a map location", negate_ok: true, start_only: false, min_match: 9, alias: "" },
+    OptionInfo { name: "whatis_moveskip", compound: false, section: "Advanced", description: "skip same glyph when getting map location", negate_ok: true, start_only: false, min_match: 9, alias: "" },
     OptionInfo { name: "blind", compound: false, section: "Advanced", description: "your character is permanently blind", negate_ok: true, start_only: true, min_match: 3, alias: "permablind" },
     OptionInfo { name: "deaf", compound: false, section: "Advanced", description: "your character is permanently deaf", negate_ok: true, start_only: true, min_match: 3, alias: "permadeaf" },
     OptionInfo { name: "nudist", compound: false, section: "Advanced", description: "start your character without armor", negate_ok: true, start_only: true, min_match: 3, alias: "" },
@@ -204,6 +240,18 @@ pub static OPTION_INFO: &[OptionInfo] = &[
     OptionInfo { name: "catname", compound: true, section: "Advanced", description: "name of your starting pet if it is a kitten", negate_ok: false, start_only: true, min_match: 3, alias: "" },
     OptionInfo { name: "dogname", compound: true, section: "Advanced", description: "name of your starting pet if it is a little dog", negate_ok: false, start_only: true, min_match: 3, alias: "" },
     OptionInfo { name: "horsename", compound: true, section: "Advanced", description: "name of your starting pet if it is a pony", negate_ok: false, start_only: true, min_match: 3, alias: "" },
+    OptionInfo { name: "bones", compound: false, section: "Advanced", description: "allow loading bones files", negate_ok: true, start_only: true, min_match: 3, alias: "" },
+    OptionInfo { name: "disclose", compound: true, section: "Advanced", description: "the kinds of information to disclose at end of game", negate_ok: true, start_only: false, min_match: 3, alias: "" },
+    OptionInfo { name: "playmode", compound: true, section: "Advanced", description: "normal play, non-scoring explore mode, or debug mode", negate_ok: false, start_only: true, min_match: 5, alias: "" },
+    OptionInfo { name: "scores", compound: true, section: "Advanced", description: "the parts of the score list you wish to see", negate_ok: false, start_only: false, min_match: 3, alias: "" },
+    OptionInfo { name: "tombstone", compound: false, section: "Advanced", description: "show tombstone when your character dies", negate_ok: true, start_only: false, min_match: 3, alias: "" },
+    OptionInfo { name: "toptenwin", compound: false, section: "Advanced", description: "show top scores in window", negate_ok: true, start_only: false, min_match: 3, alias: "" },
+    OptionInfo { name: "tutorial", compound: false, section: "Advanced", description: "ask if you want the tutorial", negate_ok: true, start_only: true, min_match: 3, alias: "" },
+    OptionInfo { name: "color", compound: false, section: "Map", description: "use color in map", negate_ok: true, start_only: false, min_match: 3, alias: "colour" },
+    OptionInfo { name: "dark_room", compound: false, section: "Advanced", description: "show floor outside line of sight differently", negate_ok: true, start_only: false, min_match: 3, alias: "" },
+    OptionInfo { name: "hilite_pile", compound: false, section: "Map", description: "highlight piles of items", negate_ok: true, start_only: false, min_match: 9, alias: "" },
+    OptionInfo { name: "lit_corridor", compound: false, section: "Advanced", description: "show dark corridors as lit if in sight", negate_ok: true, start_only: false, min_match: 3, alias: "" },
+    OptionInfo { name: "showdamage", compound: false, section: "Advanced", description: "show damage hero takes in message line", negate_ok: true, start_only: false, min_match: 5, alias: "" },
 ];
 
 /// C `paranoia[]` (src/options.c).

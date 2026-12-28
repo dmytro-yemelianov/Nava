@@ -82,7 +82,8 @@ impl SimulationWorld {
             } else {
                 // unseen caster summoned seen critter(s)
                 let single = newseen == oldseen + 1;
-                // not modelled: Soundeffect(se_someone_summoning) (M8)
+                // decided: C plays Soundeffect(se_someone_summoning): the engine has no sound
+                // library
                 if !self.deaf() {
                     let you = self.you_hear().unwrap_or_default();
                     say(
@@ -106,6 +107,10 @@ impl SimulationWorld {
             })
         };
         let who = self.caster_monnam(mtmp);
-        say(events, &Messages::insects_seen(seen, &who, &what, locale));
+        self.say_of(
+            events,
+            mtmp,
+            &Messages::insects_seen(seen, &who, &what, locale),
+        );
     }
 }

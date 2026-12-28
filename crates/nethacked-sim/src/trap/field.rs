@@ -119,7 +119,11 @@ impl SimulationWorld {
                 if in_sight {
                     self.seetrap(trap);
                     let who = self.monster_view(mon);
-                    say(events, &Messages::mon_seems_lethargic(&who, self.locale));
+                    self.say_of(
+                        events,
+                        mon,
+                        &Messages::mon_seems_lethargic(&who, self.locale),
+                    );
                 }
             }
             return self.mtrap_result(mon, false);
@@ -176,7 +180,7 @@ impl SimulationWorld {
                 }
             }
         } else if self.antimagic() || self.unchanging() {
-            // not modelled: shieldeff(u.ux, u.uy) (M8)
+            self.shieldeff_hero(events);
             say(events, Messages::feel_polymorph_trap(false, self.locale));
             // Trap did nothing; don't remove it --KAA
         } else {

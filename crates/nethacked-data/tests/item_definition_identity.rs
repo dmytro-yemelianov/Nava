@@ -1,7 +1,7 @@
 use nethacked_arena::{EntityArena, ItemDefinition, ItemLocation, ItemRecord};
 use nethacked_data::{ItemKindId as I, Ruleset, WandDir};
 use nethacked_types::ArtiExist;
-use nethacked_types::{BonesItem, Buc};
+use nethacked_types::Buc;
 
 #[test]
 fn owned_and_static_factories_use_canonical_or_exact_normalized_custom_keys() {
@@ -97,14 +97,6 @@ fn missing_legacy_item_and_bones_identity_keeps_canonical_bytes_omitted() {
     assert!(item.definition.is_none());
     assert_eq!(
         serde_json::to_vec(&serde_json::to_value(item).unwrap()).unwrap(),
-        bytes
-    );
-    let old = serde_json::json!({"name":"wand of create monster", "class":"Wand", "weight":7, "buc":"Uncursed", "enchantment":2});
-    let bytes = serde_json::to_vec(&old).unwrap();
-    let bones: BonesItem = serde_json::from_value(old).unwrap();
-    assert!(bones.definition.is_none());
-    assert_eq!(
-        serde_json::to_vec(&serde_json::to_value(bones).unwrap()).unwrap(),
         bytes
     );
 }

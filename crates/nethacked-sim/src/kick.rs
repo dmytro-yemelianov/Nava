@@ -386,6 +386,7 @@ impl SimulationWorld {
         events.push(GameEvent::DoorToggled {
             coord: at,
             new_state: state,
+            told: None,
         });
     }
 

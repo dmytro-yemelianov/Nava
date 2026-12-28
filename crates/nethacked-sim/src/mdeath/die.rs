@@ -135,7 +135,7 @@ impl SimulationWorld {
         if self.is_quest_leader(self.arena.actors[mon].mon.m_id) {
             self.quest_state.leader_is_dead = true;
         }
-        // not modelled: the mail daemon's genocide (MAIL_STRUCTURES) (M8)
+        // decided: C does the mail daemon's genocide (MAIL_STRUCTURES): the engine has no mail
         if self.mon_data(mon).is_some_and(|d| d.glyph == 'K') {
             self.kop_returns(mon, events);
         }
@@ -223,7 +223,7 @@ impl SimulationWorld {
         if mdat.id == Some(Pm::VLAD_THE_IMPALER) || mdat.glyph == 'L' {
             if self.cansee(self.arena.actors[mon].coord) && !was_swallowed {
                 let view = self.monster_view(mon);
-                say(events, &Messages::body_crumbles(&view, self.locale));
+                self.say_of(events, mon, &Messages::body_crumbles(&view, self.locale));
             }
             return false;
         }
@@ -300,11 +300,12 @@ impl SimulationWorld {
         if self.deadmonster(magr) {
             // maybe lifesaved
             if self.canspotmon(&rec) {
-                say(events, &Messages::rips_open(&view, self.locale));
+                self.say_of(events, magr, &Messages::rips_open(&view, self.locale));
             }
         } else if self.canseemon(&rec) {
-            say(
+            self.say_of(
                 events,
+                magr,
                 &Messages::seems_to_have_indigestion(&view, self.locale),
             );
         }
@@ -374,10 +375,8 @@ impl SimulationWorld {
             Some(fltxt) => {
                 let destroy = mptr.is_some_and(mondata::nonliving);
                 let view = self.monster_view(mdef);
-                say(
-                    events,
-                    &Messages::is_killed_by(destroy, &view, fltxt, self.locale),
-                );
+                let line = Messages::is_killed_by(destroy, &view, fltxt, self.locale);
+                self.say_of(events, mdef, &line);
             }
             // sad feeling is deferred until after potential life-saving
             None => be_sad = self.arena.actors[mdef].is_tame,

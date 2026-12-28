@@ -1,0 +1,36 @@
+ex-again	whole	45
+ex-attributes	whole	45
+ex-choke	whole	74
+ex-conduct	whole	45
+ex-die-no	whole	45
+ex-die-twice	whole	6
+ex-die-yes	whole	4
+ex-enter	whole	44
+ex-lava	whole	17
+ex-lava-wait	whole	74
+ex-list	whole	45
+ex-quit	whole	4
+ex-refuse	whole	44
+ex-start	whole	23
+ex-start-priest	whole	21
+ex-start-wish	whole	24
+ex-terrain	whole	44
+ex-terrain-all	whole	44
+ex-water	whole	52
+tu-again	whole	12
+tu-burdened	whole	14
+tu-die	whole	5
+tu-enter	whole	14
+tu-esc	whole	12
+tu-hungry	whole	18
+tu-no	whole	12
+tu-pet	whole	15
+tu-portal	whole	19
+tu-portal-items	whole	19
+tu-priest	whole	18
+tu-quit-back	whole	16
+tu-quit-no	whole	13
+tu-quit-yes	whole	2
+tu-rebound	differs Message	0
+tu-save	unplayed command 1: key "S" has no action in replay_turns
+tu-terrain	whole	19

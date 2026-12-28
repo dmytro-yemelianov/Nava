@@ -1,0 +1,18 @@
+; ex-refuse: she stays in the normal game
+@end
+@turns
+@cap 800
+@want Continuing with
+@nowizard
+@magic
+setup
+probe
+log on
+key .
+yn-default n
+key .
+key #
+ext exploremode
+yn n
+key .
+repeat 40 key \s

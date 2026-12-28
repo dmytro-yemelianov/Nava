@@ -97,7 +97,7 @@ pub use pages::{PagesAsk, PagesQuestion};
 pub use pay::PayQuestion;
 pub(crate) use pay::{BillStatus, SortBillItem};
 pub use pay_damage::{PayDamageQuestion, ZapRest};
-pub use position::{PositionPurpose, PositionQuestion};
+pub use position::{AfterDrown, PositionPurpose, PositionQuestion};
 pub use priest::PriestQuestion;
 pub(crate) use sell::Sale;
 pub use sell::SellQuestion;
@@ -352,8 +352,8 @@ impl SimulationWorld {
             Some(PendingQuestion::Trap(_)) => self.answer_trap(reply),
             Some(PendingQuestion::Teleport(_)) => self.answer_teleport(reply),
             Some(PendingQuestion::Feature(_)) => self.answer_feature(reply),
-            Some(PendingQuestion::Lock(_)) => self.answer_lock(reply),
-            Some(PendingQuestion::Untrap(_)) => self.answer_untrap(reply),
+            Some(PendingQuestion::Lock(_)) => self.then_loot_on(|w| w.answer_lock(reply)),
+            Some(PendingQuestion::Untrap(_)) => self.then_loot_on(|w| w.answer_untrap(reply)),
             Some(PendingQuestion::Annotate(_)) => self.answer_annotate(reply),
             Some(PendingQuestion::Music(_)) => self.answer_music(reply),
             Some(PendingQuestion::Candle(_)) => self.answer_candle(reply),

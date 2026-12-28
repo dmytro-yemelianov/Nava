@@ -102,6 +102,7 @@ pub(super) fn arrive(world: &mut SimulationWorld, t: &Trace) {
     if let Some((dnum, dlevel)) = t.events.iter().find_map(level_begun) {
         (world.current_branch, world.depth) = (dnum, dlevel);
     }
+    world.level_reached();
     let uz = world.u_uz();
     if world.In_mines(uz) {
         world.record_achievement(ACH_MINE as i8);

@@ -346,10 +346,19 @@ fn cast_picks_a_known_spell_then_a_direction() {
 fn engrave_asks_for_the_text() {
     let w = world_with(&[I::DAGGER]);
     let mut s = session(w.clone());
-    let p = ask(s.command(Command::Engrave, &[Answer::Item('-')]));
-    assert_eq!(p.id, "getlin:engrave");
+    // the engine tells what she writes with, and then asks
+    let done = s.command(Command::Engrave, &[Answer::Item('-')]);
+    let Reply::Done { messages, .. } = done else {
+        panic!("{done:?}");
+    };
+    assert_eq!(
+        messages,
+        ["You write in the dust with your fingertip."],
+        "the question itself is the prompt"
+    );
+    let p = ask(s.command(Command::Answer, &[]));
     assert_eq!(p.text, "What do you want to write in the dust here?");
-    // with no text the engine tells what she writes with, then "Never mind."
+    // an answer given with the command is taken for it
     for text in ["", "Elbereth"] {
         let answers = [Answer::Item('-'), Answer::Text(text.into())];
         let action = ActionAst::Engrave {

@@ -131,8 +131,7 @@ impl SimulationWorld {
     }
 
     /// Asks for the order; [`Self::order_chosen`] goes on with the page.
-    // not modelled: the mark on the current order's row, for which a menu's
-    // row has no field (M8c)
+    // the order in use is marked by the frontends, which see it in the options
     // C: insight.c set_vanq_order
     pub fn set_vanq_order(&mut self, for_vanq: bool) {
         let (prompt, menu) = self.vanq_order_menu(for_vanq);

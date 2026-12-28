@@ -75,13 +75,15 @@ impl SimulationWorld {
         if let Some(posed) = self.remembered_pose(at) {
             return Shown::Posed(posed);
         }
-        let is_shown = |id: &ItemId| self.map_glyph_of(*id).0 == glyph;
+        // what she imagines in sight is remembered in place of the object
+        let imagined = self.hallucination() && self.level.posed.contains_key(&at);
+        let is_shown = |id: &ItemId| imagined || self.map_glyph_of(*id).0 == glyph;
         if let Some(id) = self.arena.items_at_floor(at).into_iter().find(is_shown) {
             return Shown::Object(id);
         }
         match self.trap_glyph(at) == Some(glyph) {
             true => Shown::Cmap(self.seen_trap_sym(at).unwrap_or_default()),
-            false => Shown::Cmap(self.terrain_sym(at)),
+            false => Shown::Cmap(self.darkened(at, self.terrain_sym(at))),
         }
     }
 
@@ -102,20 +104,18 @@ impl SimulationWorld {
 
     /// C `attack_checks(mtmp, wep)`: whether the hero's attack on `mtmp` stops
     /// before a blow, because she finds what she did not know was there or
-    /// is asked first about a peaceful one. `forcefight` is C's
-    /// `context.forcefight` (the `F` command). `flags.confirm` is on, C's
+    /// is asked first about a peaceful one. `flags.confirm` is on, C's
     /// default. A kick, which has no `wep`, calls it too.
     // C: uhitm.c attack_checks
     pub fn attack_checks(
         &mut self,
         mtmp: ActorId,
         wep: Option<ItemId>,
-        forcefight: bool,
         events: &mut Vec<GameEvent>,
     ) -> bool {
         // if you're close enough to attack, alert any waiting monster
         self.arena.actors[mtmp].mon.mstrategy &= !STRAT_WAITMASK;
-        if self.engulfing_u(mtmp) || forcefight {
+        if self.engulfing_u(mtmp) || self.attack.forcefight {
             return false; // `F`: the caller maps the 'I' after the blow
         }
         // the cases which change what the map shows return without reading it
@@ -148,7 +148,7 @@ impl SimulationWorld {
             self.arena.actors[mtmp].mon.mundetected = false;
             self.wakeup(mtmp, true, events);
         }
-        !self.wants_blood(mtmp, wep, forcefight) && self.confirm_attack(mtmp)
+        !self.wants_blood(mtmp, wep) && self.confirm_attack(mtmp)
     }
 
     /// The hero bumps into a monster she does not spot: she marks it with an
@@ -228,10 +228,10 @@ impl SimulationWorld {
     /// C `go.override_confirmation`: Stormbringer in her hand wants the blood
     /// of the peaceful `mtmp`, and she is not asked.
     // C: uhitm.c attack_checks
-    pub(crate) fn wants_blood(&self, mtmp: ActorId, wep: Option<ItemId>, forcefight: bool) -> bool {
+    pub(crate) fn wants_blood(&self, mtmp: ActorId, wep: Option<ItemId>) -> bool {
         self.is_art(wep, "ART_STORMBRINGER")
             && self.gives_pause(mtmp)
-            && !forcefight
+            && !self.attack.forcefight
             && !self.engulfing_u(mtmp)
     }
 
@@ -302,8 +302,6 @@ impl SimulationWorld {
 
     /// C `unmap_object(x, y)`: the memory of `at` forgets its object or 'I'
     /// and keeps a seen trap, else the terrain of a square seen before.
-    // not modelled: a remembered engraving (`map_engraving`), a dark room
-    // square remembered dark (M8)
     // C: display.c unmap_object
     pub(crate) fn unmap_object(&mut self, at: Coord) {
         self.level.remembered_unseen.remove(&at);
@@ -314,5 +312,6 @@ impl SimulationWorld {
         };
         self.level.remember(at, glyph, None);
         self.unmap_last_seen(at);
+        self.forget_dark_floor(at); // in sight C's callers draw it again
     }
 }

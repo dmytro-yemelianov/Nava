@@ -1,0 +1,19 @@
+; me-dark-detect: gold found by detection on a dark floor
+@end
+@state
+@cap 800
+@want You feel very greedy, and sense gold
+@magic
+@turns
+@retry 20
+setup
+probe
+log on
+key .
+yn-default n
+key r
+yn a
+key \e
+keys llll
+key s
+probe

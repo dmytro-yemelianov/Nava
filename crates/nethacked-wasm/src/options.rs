@@ -4,6 +4,7 @@
 use wasm_bindgen::prelude::*;
 
 use nethacked_agent::KeptOptions;
+use nethacked_sim::options::PlayMode;
 
 use crate::WasmGameSession;
 
@@ -24,10 +25,27 @@ impl WasmGameSession {
 
 #[wasm_bindgen]
 impl WasmGameSession {
-    /// The kept options of a restored game, which keeps its own values.
+    /// The kept options of a restored game, which keeps its own values, before
+    /// [`Self::start_clock_json`]: a `playmode` of the explore mode, or `explore` of the
+    /// start screen (C `-X`), is asked about there.
     #[wasm_bindgen(js_name = keepOptions)]
-    pub fn keep_options(&mut self, text: &str) {
-        self.keep(KeptOptions::parse(text));
+    pub fn keep_options(&mut self, text: &str, explore: bool) {
+        let kept = KeptOptions::parse(text);
+        let (start, _) = kept.new_game(self.session.world().locale);
+        let mode = if explore {
+            PlayMode::Explore
+        } else {
+            start.options.playmode
+        };
+        self.session.restored_under(mode);
+        self.keep(kept);
+    }
+
+    /// The question about the save file of a restored game; `undefined` for a normal game,
+    /// whose file is deleted at once.
+    #[wasm_bindgen(js_name = keepSaveQuestion)]
+    pub fn keep_save_question(&self) -> Option<String> {
+        self.session.keep_save_question()
     }
 
     /// The text to store if the options changed since the last call.
@@ -77,5 +95,18 @@ mod tests {
         s.set_option("autopickup");
         let text = s.changed_options().unwrap();
         assert_eq!(text, "legacy\n!hilite_pet\nzzz\nautopickup\n");
+    }
+
+    // GR38-8. C: allmain.c moveloop_preamble (`iflags.deferred_X`)
+    #[test]
+    fn a_restored_game_is_asked_about_the_kept_explore_mode() {
+        use nethacked_agent::AgentSession;
+        let mut new = AgentSession::new(3).unwrap();
+        new.start_clock(0);
+        let (restored, _) = AgentSession::restore(&new.save_bytes()).unwrap();
+        let mut s = crate::WasmGameSession::from(restored);
+        s.keep_options("playmode:explore\n", false);
+        s.start_clock_json(0.0);
+        assert!(s.session.pending_question().is_some());
     }
 }

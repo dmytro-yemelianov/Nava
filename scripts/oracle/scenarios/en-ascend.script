@@ -1,0 +1,24 @@
+; en-ascend: she offers the Amulet on the astral altar
+@end
+@turns
+@cap 800
+@want (You ascend|Demigoddess|ascend)
+@nowizard
+@magic
+@endgame
+@retry 10
+key ^V
+line ?
+pickrow  astral:
+line nothing
+setup
+set sanctum 1
+probe
+log on
+key .
+yn-default y
+key #
+ext offer
+yn $
+yn y
+repeat 40 key \s

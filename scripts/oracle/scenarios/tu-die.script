@@ -1,0 +1,17 @@
+; tu-die: a death there is a death
+@end
+@turns
+@cap 1200
+@log start
+@keep newgame_end
+@lua -
+@asktutorial
+@magic
+@want You die
+pick y
+cprobe
+log on
+yn-default y
+set hunger -3000
+repeat 8 key .
+repeat 10 key \s

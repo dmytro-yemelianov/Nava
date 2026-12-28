@@ -66,7 +66,8 @@ impl SimulationWorld {
 
     /// The first part of C `gulpmu`, for a hero not yet swallowed: `Some`
     /// of what `gulpmu` answers when she is not, `None` when she is.
-    // not modelled: swallowed(1), newsym (M8)
+    // decided: C draws swallowed(1), newsym: the frontends draw the screen from the world at each
+    // step
     // C: part of mhitu.c gulpmu
     fn gulp_swallow(
         &mut self,
@@ -293,7 +294,6 @@ impl SimulationWorld {
 
     /// C `gulpmu`'s `AD_ELEC`, `AD_COLD` and `AD_FIRE`: what is left of the
     /// damage `tmp`.
-    // shieldeff only animates the display
     // C: part of mhitu.c gulpmu
     fn gulp_element(
         &mut self,
@@ -334,14 +334,7 @@ impl SimulationWorld {
             }
         };
         let left = if res {
-            say(events, Messages::engulf_line(unhurt, self.locale));
-            self.monstseesu(seen);
-            let adtyp = match ad {
-                DamageType::Elec => AD_ELEC,
-                DamageType::Cold => AD_COLD,
-                _ => AD_FIRE,
-            };
-            self.ugolemeffects(adtyp, tmp, events);
+            self.gulp_unhurt((ad, seen, unhurt), tmp, events);
             0
         } else {
             if let Some(hurt) = hurt {
@@ -354,6 +347,25 @@ impl SimulationWorld {
             self.burn_away_slime(events);
         }
         left
+    }
+
+    /// Her resistance to what the engulfer does inside.
+    // C: part of mhitu.c gulpmu
+    fn gulp_unhurt(
+        &mut self,
+        (ad, seen, unhurt): (DamageType, u32, EngulfLine),
+        tmp: i32,
+        events: &mut Vec<GameEvent>,
+    ) {
+        self.shieldeff_hero(events);
+        say(events, Messages::engulf_line(unhurt, self.locale));
+        self.monstseesu(seen);
+        let adtyp = match ad {
+            DamageType::Elec => AD_ELEC,
+            DamageType::Cold => AD_COLD,
+            _ => AD_FIRE,
+        };
+        self.ugolemeffects(adtyp, tmp, events);
     }
 
     /// The end of C `gulpmu`: a cockatrice hero is spat out at once, and

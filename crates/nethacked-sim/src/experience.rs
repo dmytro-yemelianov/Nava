@@ -130,7 +130,7 @@ impl SimulationWorld {
 
     /// C `u.uhp`, `u.uhpmax`: the hero's own form (the player actor's HP
     /// unless polymorphed).
-    pub(crate) fn uhp(&self) -> (i32, i32) {
+    pub fn uhp(&self) -> (i32, i32) {
         if self.hero.upolyd() {
             return (self.hero.base_hp, self.hero.base_max_hp);
         }

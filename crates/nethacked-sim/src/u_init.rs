@@ -75,16 +75,16 @@ pub(crate) fn spell_level(def: &ItemDef) -> u32 {
 impl SimulationWorld {
     /// The end of C `newgame` (allmain.c:827-850): the monsters the hero notices,
     /// which [`Self::start_session`] tells after the greeting.
-    // not modelled: `obj_delivery` of the wizard's kit, which only the debug
-    // mode reads (M8)
+    // decided: C has `obj_delivery` of the wizard's kit, which only the debug mode reads: a tool of
+    // C's developers
     // C: allmain.c newgame
     pub(crate) fn newgame_end(&mut self) {
+        self.save_currentstate();
         self.notice_mon_on(); // now we can notice monsters
         self.moveloop.new_game = true;
     }
 
     /// An empty pack, the kits of the role and the race and the gold, then the attributes.
-    // not modelled: the wand of wishing of explore mode (M8)
     // C: u_init.c u_init_inventory_attrs
     pub fn u_init_inventory_attrs(&mut self) {
         self.lastinvnr = 51;
@@ -99,6 +99,9 @@ impl SimulationWorld {
         if let Some(role) = self.role_id {
             self.u_init_role(role);
             self.u_init_race(role);
+        }
+        if self.discover() {
+            self.ini_inv(kits::WISHING);
         }
         if self.ending.umoney0 > 0 {
             self.ini_inv(kits::MONEY);

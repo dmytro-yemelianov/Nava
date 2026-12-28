@@ -1,0 +1,16 @@
+; en-water: water: she drowns
+@end
+@turns
+@cap 800
+@want drown
+@nowizard
+@magic
+setup
+probe
+log on
+key .
+yn-default y
+key m
+key l
+repeat 8 key .
+repeat 40 key \s

@@ -95,7 +95,6 @@ impl SimulationWorld {
         (wtcap, moved): (Cap, bool),
         events: &mut Vec<GameEvent>,
     ) {
-        // not modelled: was_flying for the FLYING case (timed Flying is #wizintrinsic only, M8).
         if first == 0 {
             self.plight.ucreamed = self.plight.ucreamed.saturating_sub(1);
             self.spellprot_dissipates(events);
@@ -182,8 +181,7 @@ impl SimulationWorld {
                 }
             }
             Prop::SeeInvis => {
-                // not modelled: set_mimic_blocking, newsym (M8: the frontends
-                // draw from the predicates).
+                // C's set_mimic_blocking: the view asks each time (`sight/block.rs`)
                 self.see_monsters(events); // make invis mons appear
                 self.stop_occupation(events);
             }
@@ -223,8 +221,8 @@ impl SimulationWorld {
             }
             Prop::DetectMonsters => self.see_monsters(events),
             Prop::PassesWalls => self.walls_are_solid(events),
-            // not modelled: FLYING, FIRE_RES, WWALKING, WARN_OF_MON and
-            // PROT_FROM_SHAPE_CHANGERS (M8).
+            // decided: C also ends a timed FLYING, WARN_OF_MON and
+            // PROT_FROM_SHAPE_CHANGERS: only #wizintrinsic gives them (C's developers)
             _ => self.brief_gift_timed_out(p, events),
         }
     }

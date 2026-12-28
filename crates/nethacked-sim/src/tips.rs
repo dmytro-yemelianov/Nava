@@ -35,6 +35,8 @@ impl SimulationWorld {
             PendingQuestion::Position(q) => match q.purpose {
                 PositionPurpose::Look { .. } => Some(G::Location),
                 PositionPurpose::Click => None,
+                PositionPurpose::Travel => Some(G::Destination),
+                PositionPurpose::PayWhom { .. } => Some(G::Creditor),
                 _ => Some(G::Position),
             },
             PendingQuestion::Magic(q) => matches!(
@@ -50,6 +52,19 @@ impl SimulationWorld {
                 _ => None,
             },
             _ => None,
+        }
+    }
+
+    /// The cursor of the pending question stays for a key that means nothing (C `getpos`'s
+    /// `force`); `/` and a look about the map end with it.
+    // C: getpos.c getpos; its callers in apply.c, read.c, spell.c, teleport.c, shk.c, cmd.c;
+    // pager.c do_look (`quick`); detect.c browse_map
+    pub fn asked_by_force(&self) -> bool {
+        match self.pending.as_ref() {
+            Some(PendingQuestion::Position(q)) => {
+                !matches!(q.purpose, PositionPurpose::Look { quick: false })
+            }
+            _ => self.browsed().is_none(),
         }
     }
 

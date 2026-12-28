@@ -301,8 +301,9 @@ impl SimulationWorld {
                 if in_sight {
                     self.seetrap(trap);
                     let who = self.monster_view(mon);
-                    say(
+                    self.say_of(
                         events,
+                        mon,
                         &Messages::mon_doesnt_fall_into_pit(&who, self.locale),
                     );
                 }
@@ -318,7 +319,7 @@ impl SimulationWorld {
         if in_sight {
             let who = self.monster_view(mon);
             let line = Messages::mon_falls_into_pit(&who, dragged, yours, self.locale);
-            say(events, &line);
+            self.say_of(events, mon, &line);
             if of_the_pits(&mptr) {
                 say(events, Messages::how_pitiful(self.locale));
             }

@@ -126,7 +126,7 @@ fn a_shop_of_each_type_has_c_keeper_and_goods_of_its_type() {
 }
 
 /// A level with one room, whose floor is 5 by 3, and its one door in the south wall.
-fn one_room(door: Tile) -> (SimulationWorld, Coord) {
+pub(super) fn one_room(door: Tile) -> (SimulationWorld, Coord) {
     let mut w = SimulationWorld::new_with_seed(5);
     let hero = w.player_id;
     w.arena.actors.retain(|id, _| id == hero);
@@ -147,7 +147,7 @@ fn one_room(door: Tile) -> (SimulationWorld, Coord) {
     (w, at)
 }
 
-fn door(state: DoorState, trapped: bool) -> Tile {
+pub(super) fn door(state: DoorState, trapped: bool) -> Tile {
     Tile::Door { state, trapped }
 }
 

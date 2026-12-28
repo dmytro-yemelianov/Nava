@@ -40,6 +40,11 @@ impl SimulationWorld {
             ActionAst::LookAround => {
                 self.dolookaround(events);
             }
+            ActionAst::LookHere => {
+                let (at, lines) = self.dolook(events);
+                let lines = lines.into_iter();
+                events.splice(at..at, lines.map(|text| GameEvent::LogMessage { text }));
+            }
             ActionAst::WhatIs => self.dowhatis(events),
             ActionAst::Glance(at) => self.doquickwhatis(at, events),
             ActionAst::Help => self.dohelp(),

@@ -141,7 +141,7 @@ impl SimulationWorld {
             UntrapStage::Floor { at } => match self.seen_trap(at).filter(|_| yes) {
                 Some(ttyp) => {
                     // not modelled: C keeps the name that the question has; a
-                    // hallucinating hero reads another one here (M8b)
+                    // hallucinating hero reads another one here (F237)
                     let name = match self.plight.utrap {
                         0 => String::new(),
                         _ => self.trapname(ttyp),

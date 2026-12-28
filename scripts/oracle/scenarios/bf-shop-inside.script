@@ -1,0 +1,23 @@
+; bf-shop-inside: the keeper of the bones' shop
+@end
+@turns
+@cap 800
+@want ^call bones got
+@nowizard
+@magic
+@retry 40
+@bones bn-shop
+key ^V
+line 8
+setup
+probe
+log on
+key .
+yn-default y
+key >
+jump 21 7
+keys kkk
+keys ss
+key :
+key .
+repeat 40 key \s

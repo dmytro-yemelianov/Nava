@@ -13,6 +13,12 @@ pub struct ExtCommand {
     pub name: &'static str,
     /// C's description; empty for internal commands.
     pub description: &'static str,
+    /// C `AUTOCOMPLETE`.
+    pub autocomplete: bool,
+    /// C `CMD_M_PREFIX`: it takes the `m` prefix.
+    pub m_prefix: bool,
+    /// C `WIZMODECMD`: only the debug mode has it.
+    pub wizard: bool,
 }
 
 include!("generated/commands.rs");

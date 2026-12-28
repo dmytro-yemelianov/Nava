@@ -92,7 +92,7 @@ impl SimulationWorld {
     }
 
     /// `moverock_core`'s HOLE and TRAPDOOR.
-    // not modelled: Soundeffect (M8)
+    // decided: C plays Soundeffect: the engine has no sound library
     // C: hack.c moverock_core
     fn boulder_plugs(&mut self, p: &Push, trap: &TrapRecord, events: &mut Vec<GameEvent>) {
         let (what, locale) = (self.pushed_name(p), self.locale);
@@ -173,15 +173,14 @@ impl SimulationWorld {
 
     /// C `dopush(sx, sy, rx, ry, otmp, costly)`: the boulder moves on, with a
     /// line, exercise and the shop's bill.
-    // not modelled: bldrpush_oid and bldrpushtime, two fields the engine
-    // lacks: C repeats the line only after two turns without this push, here
-    // it is not repeated right after itself (M8)
     // C: hack.c dopush
     fn dopush(&mut self, p: &Push, events: &mut Vec<GameEvent>) {
         let easypush = self.hero_throws_rocks();
         let (steed, what) = (self.steed_who_pushes(), self.pushed_name(p));
         let line = Messages::boulder_moves(steed.as_deref(), easypush, &what, self.locale);
-        self.norep(events, &line);
+        if self.tells_of_push(p.obj) {
+            say(events, &line);
+        }
         if steed.is_none() && !easypush {
             self.exercise(Attr::Str, true, events);
         }
@@ -193,6 +192,20 @@ impl SimulationWorld {
         self.feel_if_blind(p.to, events);
         self.feel_if_blind(p.from, events);
         self.pushed_across_shop(p, events);
+    }
+
+    /// Whether the push is worth a line: another boulder than the last one, or two turns
+    /// since that was pushed. Unlike `Norep`, lines in between do not make it repeat.
+    // C: part of dopush (hack.c)
+    fn tells_of_push(&mut self, obj: ItemId) -> bool {
+        let (moves, o_id) = (self.scheduler.turn, self.arena.items[obj].obj.o_id);
+        let last = &mut self.moveloop.bldrpush;
+        if o_id != last.0 {
+            *last = (o_id, moves + 1);
+        }
+        let givemesg = moves > last.1 + 2 || moves < last.1;
+        last.1 = moves;
+        givemesg
     }
 
     /// `dopush`'s bill of a boulder pushed across a shop's boundary.

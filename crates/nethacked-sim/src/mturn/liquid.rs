@@ -104,8 +104,9 @@ impl SimulationWorld {
     fn golem_rusts(&mut self, mon: ActorId, dying: Dying, events: &mut Vec<GameEvent>) -> bool {
         let dam = self.d(2, 6);
         if self.cansee(self.arena.actors[mon].coord) {
-            say(
+            self.say_of(
                 events,
+                mon,
                 &Messages::mon_rusts(&self.monster_view(mon), self.locale),
             );
         }
@@ -148,8 +149,9 @@ impl SimulationWorld {
         if !self.resists_elem(mon, Prop::FireRes) {
             if seen {
                 let how = in_lava(ptr);
-                say(
+                self.say_of(
                     events,
+                    mon,
                     &Messages::mon_in_lava(&self.monster_view(mon), how, self.locale),
                 );
             }
@@ -167,8 +169,9 @@ impl SimulationWorld {
                 InLava::BurnsSlightly
             };
             if seen {
-                say(
+                self.say_of(
                     events,
+                    mon,
                     &Messages::mon_in_lava(&self.monster_view(mon), how, self.locale),
                 );
             }
@@ -195,8 +198,9 @@ impl SimulationWorld {
         }
         if self.cansee(self.arena.actors[mon].coord) {
             let view = self.monster_view(mon);
-            say(
+            self.say_of(
                 events,
+                mon,
                 &Messages::mon_drowns(&view, !dying.mon_moving, self.locale),
             );
         }

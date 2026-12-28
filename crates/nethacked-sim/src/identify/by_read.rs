@@ -67,6 +67,8 @@ impl SimulationWorld {
     /// `doread` up to the effect of the scroll `id`, whose copy is `scroll`:
     /// the hero is literate, the scroll goes, and she is told so. Blank paper
     /// stays, and is all there is to it. Returns C's `gk.known` so far.
+    // decided: C asks an illiterate hero before she reads a delivered scroll of mail (spe 0):
+    // the system, whose mail daemon alone brings one
     // C: read.c doread, seffect_blank_paper, seffect_charging
     pub(crate) fn doread_scroll(
         &mut self,
@@ -88,7 +90,8 @@ impl SimulationWorld {
         let stays = otyp == Some(K::SCR_FIRE) || (otyp == Some(K::SCR_REMOVE_CURSE) && cursed);
         let line = Messages::scroll_is_read(blind, stays, silently, self.locale);
         say(events, &line);
-        if self.confusion() {
+        // C: doread, `confused = FALSE` for mail
+        if self.confusion() && otyp != Some(K::SCR_MAIL) {
             let halluc = self.hallucination();
             let line = Messages::confused_reading(halluc, silently, self.locale);
             say(events, line);

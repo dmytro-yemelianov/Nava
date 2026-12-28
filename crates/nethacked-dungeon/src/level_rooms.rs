@@ -32,6 +32,9 @@ pub struct SqRoom {
     /// `wall_info & WM_MASK`: which symbol a wall shows.
     #[serde(default, skip_serializing_if = "is_zero")]
     pub wall_mode: u8,
+    /// `waslit`: the hero remembers the square as lit.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub waslit: bool,
 }
 
 fn is_zero(n: &u8) -> bool {
@@ -67,6 +70,18 @@ impl DungeonLevel {
     pub fn set_seenv(&mut self, c: Coord, seenv: u8) {
         if self.seenv(c) != seenv {
             self.sq_mut(c).seenv = seenv;
+        }
+    }
+
+    /// C `levl[x][y].waslit`.
+    pub fn waslit(&self, c: Coord) -> bool {
+        self.sq(c).waslit
+    }
+
+    /// C `levl[x][y].waslit = waslit`.
+    pub fn set_waslit(&mut self, c: Coord, waslit: bool) {
+        if self.waslit(c) != waslit {
+            self.sq_mut(c).waslit = waslit;
         }
     }
 

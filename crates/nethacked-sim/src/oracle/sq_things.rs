@@ -76,10 +76,9 @@ impl Loader {
             6 => EngravingMedium::Headstone,
             _ => EngravingMedium::Dust,
         };
-        self.world
-            .level
-            .engravings
-            .insert(c, Engraving::new(text, medium));
+        let mut ep = Engraving::new(text, medium);
+        ep.off = e.get("off").and_then(Value::as_u64).unwrap_or(0) as usize;
+        self.world.level.engravings.insert(c, ep);
         for k in ["guardobjects", "nowipeout", "time"] {
             self.skip("sq", &format!("engr.{k}"));
         }

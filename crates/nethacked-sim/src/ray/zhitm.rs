@@ -20,7 +20,6 @@ impl SimulationWorld {
     /// C `zhitm(mon, type, nd, ootmp)` (zap.c:4238): the ray of `kind` and
     /// `nd` dice strikes `mon`; the damage it took, and a worn armor that
     /// a disintegration destroys instead. The caller kills a dead `mon`.
-    // not modelled: shieldeff (display, M8)
     // C: zap.c zhitm
     pub fn zhitm(
         &mut self,
@@ -48,7 +47,7 @@ impl SimulationWorld {
             }
             ZT_DEATH => self.zhitm_death(mon, &mut kind, &mut ootmp, events),
             ZT_LIGHTNING => self.zhitm_lightning(mon, kind, nd, events),
-            ZT_POISON_GAS => self.zhitm_resisted(mon, Prop::PoisonRes, DamageType::DrainStr, nd),
+            ZT_POISON_GAS => self.zhitm_gas(mon, nd, events),
             ZT_ACID => self.zhitm_acid(mon, nd, events),
             _ => 0,
         };
@@ -90,6 +89,7 @@ impl SimulationWorld {
             None => self.resists_magm(mon),
         };
         if resists || self.defended(mon, adtyp) {
+            self.shieldeff_on(mon, events);
             return 0;
         }
         let mut tmp = self.d(nd, 6) as i32;
@@ -118,8 +118,9 @@ impl SimulationWorld {
     }
 
     /// `zhitm`'s poison gas (zap.c:4371): `d(nd, 6)` unless resisted.
-    fn zhitm_resisted(&mut self, mon: ActorId, prop: Prop, adtyp: DamageType, nd: u32) -> i32 {
-        if self.resists_elem(mon, prop) || self.defended(mon, adtyp) {
+    fn zhitm_gas(&mut self, mon: ActorId, nd: u32, events: &mut Vec<GameEvent>) -> i32 {
+        if self.resists_elem(mon, Prop::PoisonRes) || self.defended(mon, DamageType::DrainStr) {
+            self.shieldeff_on(mon, events);
             return 0;
         }
         self.d(nd, 6) as i32
@@ -128,6 +129,7 @@ impl SimulationWorld {
     /// `zhitm`'s acid (zap.c:4378).
     fn zhitm_acid(&mut self, mon: ActorId, nd: u32, events: &mut Vec<GameEvent>) -> i32 {
         if self.resists_elem(mon, Prop::AcidRes) || self.defended(mon, DamageType::Acid) {
+            self.shieldeff_on(mon, events);
             return 0;
         }
         let tmp = self.d(nd, 6) as i32;
@@ -166,6 +168,7 @@ impl SimulationWorld {
                 .as_ref()
                 .is_some_and(|p| mondata::nonliving(p) || mondata::is_demon(p));
             if immune || self.is_vampshifter(mon) || self.resists_magm(mon) {
+                self.shieldeff_on(mon, events);
                 return 0; // similar to player
             }
             *kind = -1; // so they don't get saving throws
@@ -174,7 +177,7 @@ impl SimulationWorld {
         let worn = self.arena.actors[mon].mon.misc_worn_check;
         let mut tmp = 0;
         if self.resists_elem(mon, Prop::DisintRes) || self.defended(mon, DamageType::Disintegrate) {
-            // shieldeff
+            self.shieldeff_on(mon, events);
         } else if worn & WornMask::W_ARMS.bits() != 0 {
             // destroy shield; victim survives
             *ootmp = self.which_armor(mon, WornMask::W_ARMS);
@@ -214,6 +217,7 @@ impl SimulationWorld {
         let orig_dmg = tmp;
         if self.resists_elem(mon, Prop::ShockRes) || self.defended(mon, DamageType::Elec) {
             tmp = 0; // can still blind the monster
+            self.shieldeff_on(mon, events);
         }
         let spared = self.resists_blnd_mon(mon) || (kind > 0 && self.engulfing_u(mon));
         if !spared && nd > 2 {

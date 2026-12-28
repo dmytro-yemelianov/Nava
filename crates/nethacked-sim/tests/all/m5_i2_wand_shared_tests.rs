@@ -226,6 +226,7 @@ fn nonlethal_beams_keep_actor_effects_and_legacy_selection_equivalent() {
 
 #[test]
 fn terrain_operations_and_appended_blocking_cell_preserve_events() {
+    use nethacked_data::symbols::cmap;
     let (mut striking, wand, _) = fixture("wand of striking", None);
     // the raised bridge's wall, with the span to the east of it
     let span = Coord::new_unchecked(TARGET.x + 1, TARGET.y);
@@ -261,9 +262,16 @@ fn terrain_operations_and_appended_blocking_cell_preserve_events() {
     ));
     assert_eq!(
         snapshot(&events),
-        snapshot(&vec![GameEvent::LogMessage {
-            text: "You reveal a secret door!".into()
-        }])
+        snapshot(&vec![
+            // C's flash_glyph_at of the closed door it finds
+            GameEvent::BriefDrawn {
+                glyph: nethacked_sim::events::BriefGlyph::Cmap(cmap::S_vcdoor as u16),
+                squares: vec![TARGET],
+            },
+            GameEvent::LogMessage {
+                text: "You reveal a secret door!".into()
+            },
+        ])
     );
     assert_eq!(
         detection

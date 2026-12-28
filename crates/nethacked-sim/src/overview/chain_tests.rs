@@ -56,3 +56,25 @@ fn a_branch_remembered_stays_the_same_when_ludios_is_placed() {
     let loaded = SimulationWorld::from_save_json(&save, w.ruleset.clone(), &w.ruleset_ref);
     assert_eq!(told(&mut loaded.unwrap()), before);
 }
+
+/// The level the quest is entered from says who calls, and a level of bones who rests there.
+// C: dungeon.c print_mapseen: `quest_summons`, "Final resting place for"
+#[test]
+fn the_overview_tells_of_the_leaders_call_and_of_the_dead() {
+    let mut w = SimulationWorld::new_with_seed(1);
+    // another level than hers, which `recalc_mapseen` leaves as it is
+    let lev = DLevel { dnum: 0, dlevel: 5 };
+    let texts = |w: &mut SimulationWorld| {
+        let rows = w.overview_rows(-1, 0);
+        rows.into_iter().map(|r| r.text).collect::<Vec<_>>()
+    };
+    w.init_mapseen(lev);
+    let entry = w.find_mapseen_mut(lev).expect("that level");
+    entry.flags.quest_summons = true;
+    entry.final_resting_place = vec![Default::default()];
+    entry.final_resting_place[0].bonesknown = true;
+    let told = texts(&mut w);
+    for part in ["Summoned by ", "Final resting place for"] {
+        assert!(told.iter().any(|t| t.contains(part)), "{part}: {told:?}");
+    }
+}

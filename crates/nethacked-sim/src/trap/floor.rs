@@ -51,7 +51,7 @@ impl SimulationWorld {
     }
 
     /// C `trapeffect_sqky_board(mtmp, trap, trflags)`.
-    // not modelled: Soundeffect of the note (M8)
+    // decided: C plays Soundeffect of the note: the engine has no sound library
     // C: trap.c trapeffect_sqky_board
     pub(super) fn trapeffect_sqky_board(
         &mut self,
@@ -98,13 +98,14 @@ impl SimulationWorld {
         if in_sight {
             let who = self.monster_view(mon);
             if !self.deaf() {
-                say(
+                self.say_of(
                     events,
+                    mon,
                     &Messages::board_beneath_mon(&who, &note, self.locale),
                 );
                 self.seetrap(trap);
             } else if !self.mdat(mon).is_some_and(mindless) {
-                say(events, &Messages::mon_cringes(&who, self.locale));
+                self.say_of(events, mon, &Messages::mon_cringes(&who, self.locale));
             }
         } else {
             // same near/far threshold as mzapmsg(): 9 or 5
@@ -223,10 +224,10 @@ impl SimulationWorld {
         if in_sight && (holds || forcetrap) {
             let (who, by_you) = (self.monster_view(mon), self.trap_madeby_u(trap));
             let line = Messages::mon_in_bear_trap(&who, by_you, !holds, self.locale);
-            say(events, &line);
+            self.say_of(events, mon, &line);
             self.seetrap(trap);
         } else if holds && bear {
-            // not modelled: Soundeffect(se_roar) (M8)
+            // decided: C plays Soundeffect(se_roar): the engine has no sound library
             if let Some(you) = self.you_hear() {
                 say(events, &Messages::hear_angry_bear(you, self.locale));
             }
@@ -269,7 +270,11 @@ impl SimulationWorld {
             let in_sight = self.trap_in_sight(mon);
             if self.gas_puts_to_sleep(mon, events) && in_sight {
                 let who = self.monster_view(mon);
-                say(events, &Messages::mon_suddenly_asleep(&who, self.locale));
+                self.say_of(
+                    events,
+                    mon,
+                    &Messages::mon_suddenly_asleep(&who, self.locale),
+                );
                 self.seetrap(trap);
             }
             return MTrap::NotCaught;

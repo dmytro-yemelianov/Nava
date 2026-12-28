@@ -1,0 +1,16 @@
+; en-ghost-jackal: a jackal kills her; every page answered y
+@end
+@turns
+@cap 800
+@want You die
+@nowizard
+@magic
+setup
+key ^G
+line jackal
+probe
+log on
+key .
+yn-default y
+repeat 60 keys ms
+repeat 40 key \s

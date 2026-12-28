@@ -61,6 +61,8 @@ pub enum Queued {
     },
     /// The player answers this one.
     UserInput,
+    /// `f` from the item menu, which asks its way when its turn comes.
+    Fire,
     /// The command that `^A` repeats.
     Again(ActionAst, Named),
     /// An answer of it.
@@ -260,7 +262,7 @@ impl SimulationWorld {
     pub(crate) fn run_canned(&mut self, events: &mut Vec<GameEvent>) {
         while self.hero_in_play() {
             if self.pending.is_some() {
-                let Some(reply) = self.queued_answer() else {
+                let Some(reply) = self.queued_answer(events) else {
                     return;
                 };
                 events.extend(self.step_player_action(ActionAst::Answer(reply)));
@@ -282,6 +284,7 @@ impl SimulationWorld {
                 }
                 Some(Queued::Action(action)) => events.extend(self.step_player_action(action)),
                 Some(Queued::Command(cmd)) => self.run_command(cmd, events),
+                Some(Queued::Fire) => self.fire_deed(events),
                 Some(Queued::Reply(reply)) => {
                     events.extend(self.step_player_action(ActionAst::Answer(reply)));
                 }
@@ -445,8 +448,11 @@ impl SimulationWorld {
 
     /// The queued answer to the waiting question; `None` when the player is to give it.
     // C: cmd.c yn_function, getdir; getpos.c getpos
-    fn queued_answer(&mut self) -> Option<Reply> {
+    fn queued_answer(&mut self, events: &mut Vec<GameEvent>) -> Option<Reply> {
         let view = self.pending_question()?;
+        if self.asks_what_to_engrave() && self.moveloop.queue.in_doagain() {
+            return self.leftover_key(&view.text, events);
+        }
         let asked = self.moveloop.queue.in_doagain() && !self.asks_a_recorded_key();
         if asked || self.asks_beside_the_queue() {
             return None;
@@ -457,7 +463,7 @@ impl SimulationWorld {
         if self.names_canned_object()
             || matches!(
                 queue.peek(queue.current())?,
-                Queued::Command(_) | Queued::Action(_) | Queued::Again(..)
+                Queued::Command(_) | Queued::Action(_) | Queued::Fire | Queued::Again(..)
             )
         {
             return None;

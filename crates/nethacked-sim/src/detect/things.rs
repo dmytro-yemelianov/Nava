@@ -21,8 +21,8 @@ use crate::world::{say, SimulationWorld};
 const WORM_TAIL: char = '~';
 
 impl SimulationWorld {
-    /// C `map_monst(mtmp, showtail)`: the monster shows while she looks about.
-    // not modelled: worm.c detect_wsegs, the tail of a long worm (display, M8)
+    /// C `map_monst(mtmp, showtail)`: the monster shows while she looks about, and
+    /// the tail of a long worm (`screen::detected_tails`).
     // C: detect.c map_monst
     pub(crate) fn map_monst(&self, mtmp: ActorId, at: Coord, view: &mut BrowseView) {
         view.monsters.push((at, mtmp));
@@ -47,6 +47,7 @@ impl SimulationWorld {
         let mut woken = false;
         let mut view = BrowseView {
             ter_typ: TER_DETECT | TER_MON,
+            senses_monsters: true,
             ..BrowseView::default()
         };
         for (mon, at) in monsters {

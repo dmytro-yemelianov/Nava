@@ -23,8 +23,7 @@ use crate::world::SimulationWorld;
 pub enum TurnStage {
     /// mon.c `movemon`: the monsters of its pass that have not moved, and
     /// its `somebody_can_move`.
-    // not modelled: the rest of the asking monster's own `dochug`, which
-    // runs before the answer: `mattacku` would need its frames kept (M8)
+    /// The rest of the asking monster's own turn is `attack.asker`'s.
     Monsters { left: Vec<ActorId>, can_move: bool },
     /// do_wear.c `glibr`: what has still to slide off, then `nh_timeout`.
     Slips { rest: Slips, wtcap: EncumbranceTier },
@@ -58,6 +57,13 @@ pub struct PrayerRest {
     pub god: Alignment,
     pub action: i32,
     pub tryct: i32,
+}
+
+/// The locals of trap.c `float_down` while the teleport of its `drown` asks something more.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+pub struct LandsRest {
+    /// The square of the trap she meets, when her ball lies in one.
+    pub ball_trap: Option<Coord>,
 }
 
 impl SimulationWorld {
@@ -100,7 +106,17 @@ impl SimulationWorld {
         true
     }
 
-    /// The answer to the pending question, then the prayer and the turn that
+    /// The rest of a landing in water, once nothing asks any more.
+    // C: trap.c float_down
+    pub(crate) fn landing_goes_on(&mut self, events: &mut Vec<GameEvent>) {
+        if self.pending.is_none() && !self.hero_gone() {
+            if let Some(rest) = self.moveloop.lands_rest.take() {
+                self.float_down_goes_on(rest.ball_trap, events);
+            }
+        }
+    }
+
+    /// The answer to the pending question, then the landing, the prayer and the turn that
     /// waited for it. One that asks again leaves them waiting.
     pub(crate) fn handle_answer(&mut self, reply: Reply) -> Vec<GameEvent> {
         self.moveloop.asked_before = false;
@@ -110,6 +126,7 @@ impl SimulationWorld {
             self.attack.mon_moving = true;
         }
         let mut events = self.take_answer(reply);
+        self.landing_goes_on(&mut events);
         if self.pending.is_none() && !self.hero_gone() {
             if let Some(prayer) = self.moveloop.prayer_rest.take() {
                 self.mend_troubles(prayer, None, &mut events);
@@ -145,6 +162,15 @@ impl SimulationWorld {
         match rest.stage {
             TurnStage::Monsters { left, can_move } => {
                 self.attack.mon_moving = true;
+                if self.asker_goes_on(events) {
+                    if let Some(r) = self.monster_resume() {
+                        r.somebody_can_move = can_move;
+                    }
+                    self.turn_stops(TurnStage::Monsters { left, can_move });
+                    self.attack.mon_moving = false;
+                    self.loop_stops(TurnStage::Done, moved, rest.owed);
+                    return;
+                }
                 let can_move = self.movemon_pass(left, can_move, events);
                 self.attack.mon_moving = false;
                 return self.turn_loop(Some(can_move), moved, rest.owed, events);

@@ -8,9 +8,11 @@ use nethacked_data::roles::{CharacterConfig, RoleId};
 use nethacked_data::ruleset::{Ruleset, RulesetRef};
 use wasm_bindgen::prelude::*;
 
+mod askname;
 mod choice;
 mod command;
 mod end;
+mod getpos;
 mod inventory;
 #[cfg(test)]
 mod levels_tests;
@@ -49,6 +51,8 @@ pub struct WasmGameSession {
     kept: nethacked_agent::KeptOptions,
     /// What the setter said of the stored options it refused.
     refused: Vec<String>,
+    /// The cursor of the position prompt that is open.
+    cursor: nethacked_agent::GetposCursor,
 }
 
 impl From<AgentSession> for WasmGameSession {
@@ -58,6 +62,7 @@ impl From<AgentSession> for WasmGameSession {
             scenes: SceneTracker::new(),
             kept: Default::default(),
             refused: Vec::new(),
+            cursor: Default::default(),
         };
         // the page draws these, so the menu of `O` lists them
         game.keep(Default::default());

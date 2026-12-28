@@ -1,0 +1,20 @@
+; bn-none-option: none with the option off
+@end
+@turns
+@cap 800
+@want \A(?!.*^call bones saved).*You die
+@nowizard
+@magic
+@retry 40
+@options !bones
+key ^V
+line 9
+setup
+probe
+log on
+key .
+yn-default y
+key z
+yn $
+yn .
+repeat 40 key \s

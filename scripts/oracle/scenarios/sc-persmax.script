@@ -1,0 +1,18 @@
+; sc-persmax: her fourth entry pushes the worst out
+@end
+@turns
+@cap 800
+@want You made the top ten list
+@nowizard
+@magic
+@record mine-low.record
+setup
+probe
+log on
+key .
+yn-default y
+key .
+key z
+yn $
+yn .
+repeat 40 key \s

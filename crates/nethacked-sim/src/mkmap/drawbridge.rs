@@ -6,6 +6,8 @@ mod do_entity;
 mod entity;
 mod work;
 
+pub use entity::BridgeMove;
+
 use nethacked_dungeon::W_NONDIGGABLE;
 use nethacked_types::{Coord, DbDir, DoorState, Tile};
 
@@ -26,7 +28,8 @@ impl SimulationWorld {
     /// raised; whether there is a wall for the portcullis.
     // C: dbridge.c create_drawbridge
     pub fn create_drawbridge(&mut self, x: i32, y: i32, dir: i32, flag: bool) -> bool {
-        // not modelled: impossible("bad direction in create_drawbridge") (interface, M8)
+        // decided: C reports impossible("bad direction in create_drawbridge"): a check of C's own
+        // code, for its developers
         let (horiz, x2, y2) = match dir {
             DB_NORTH => (true, x, y - 1),
             DB_SOUTH => (true, x, y + 1),

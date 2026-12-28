@@ -79,7 +79,7 @@ impl std::ops::BitOr for MmFlags {
 }
 
 /// C `MMOVE_*` (hack.h:1322-1326): what `m_move`, `postmov` and `dog_move` return.
-#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
 pub enum MMove {
     /// `MMOVE_NOTHING`.
     #[default]
@@ -106,7 +106,7 @@ pub enum MonList {
 
 /// C's result of `mattackm` and `mdisplacem`: the `M_ATTK_*` bits
 /// (monattk.h:108-112).
-#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize)]
 pub struct MAttk(pub u32);
 
 #[allow(missing_docs)]

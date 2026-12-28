@@ -1,0 +1,21 @@
+; ex-list: the vanquished list in the explore mode
+@end
+@turns
+@cap 800
+@want ^win +3 newts
+@nowizard
+@magic
+setup
+set died newt 3
+probe
+log on
+key .
+yn-default n
+key #
+ext exploremode
+yn y
+key .
+key #
+ext vanquished
+key \e
+repeat 40 key \s

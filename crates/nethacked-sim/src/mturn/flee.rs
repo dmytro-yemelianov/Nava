@@ -17,7 +17,7 @@ use nethacked_types::BOLT_LIM;
 
 /// What C `distfleeck` writes: the hero is in reach of a bolt, next to it,
 /// and it is scared.
-#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
 pub struct Reach {
     pub inrange: bool,
     pub nearby: bool,
@@ -79,6 +79,7 @@ impl SimulationWorld {
         let mcanmove = self.arena.actors[mon].mon.mcanmove;
         let immobile = !mcanmove || self.mdat(mon).is_some_and(|d| d.speed == 0);
         let view = self.monster_view(mon);
+        let mut shouts = false;
         let line = if immobile {
             Messages::mon_flinches(&view, loc)
         } else if !self.flees_light(mon) {
@@ -95,9 +96,13 @@ impl SimulationWorld {
             };
             Messages::gremlin_flees_light(&view, Some(&light), loc)
         } else {
+            shouts = true;
             Messages::bright_light(loc).to_string()
         };
-        say(events, &line);
+        match shouts {
+            true => say(events, &line),
+            false => self.say_of(events, mon, &line),
+        }
     }
 
     /// C `flees_light(mon)`: a gremlin that sees the light of Sunsword or of
@@ -191,8 +196,8 @@ impl SimulationWorld {
 
     /// C `set_ustuck(mon)`: who holds the hero; nobody also ends being
     /// engulfed.
-    // not modelled: the sanity check's `impossible` with its `mon_nam`, a
-    // debug option (M8)
+    // decided: C has the sanity check's `impossible` with its `mon_nam`, a debug option: a tool of
+    // C's developers
     // C: mon.c set_ustuck
     pub fn set_ustuck(&mut self, mon: Option<ActorId>) {
         self.plight.ustuck = mon;

@@ -40,7 +40,8 @@ const ROOM_TYPES: [(&str, i8); 26] = [
 ];
 
 /// C `get_mkroom_name(rtype)`: the level files' name of a type of room.
-// not modelled: impossible("get_mkroom_name unknown rtype") (interface, M8)
+// decided: C reports impossible("get_mkroom_name unknown rtype"): a check of C's own code, for its
+// developers
 // C: sp_lev.c get_mkroom_name
 pub fn get_mkroom_name(rtype: i8) -> &'static str {
     let row = ROOM_TYPES.iter().find(|row| row.1 == rtype);
@@ -48,7 +49,7 @@ pub fn get_mkroom_name(rtype: i8) -> &'static str {
 }
 
 /// The type of room the field `name` names; `defval` when it is absent or not known.
-// not modelled: impossible("Unknown room type") (interface, M8)
+// decided: C reports impossible("Unknown room type"): a check of C's own code, for its developers
 // C: sp_lev.c get_table_roomtype_opt
 pub fn get_table_roomtype_opt(
     lua: &mut Lua<SimulationWorld>,

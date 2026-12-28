@@ -49,9 +49,8 @@ impl SimulationWorld {
             self.nurse_not_bare(magr, mattk, mhm, events);
             return;
         }
-        // not modelled: pline_mon's highlight of magr (M8)
         let who = monnam_cap(&self.monster_view(magr), self.locale);
-        say(events, &Messages::nurse_hits(&who, self.locale));
+        self.say_of(events, magr, &Messages::nurse_hits(&who, self.locale));
         let goaway = self.nurse_heal_hp(polyd);
         if self.rn2(3) == 0 {
             self.exercise(Attr::Str, true, events);
@@ -90,7 +89,8 @@ impl SimulationWorld {
     ) {
         if self.role_id == Some(RoleId::Healer) {
             if !self.deaf() && self.scheduler.turn % 5 == 0 {
-                // not modelled: SetVoice(magr, 0, 80, 0), a voice (M8)
+                // decided: C calls SetVoice(magr, 0, 80, 0), a voice: the engine has no sound
+                // library
                 say(events, Messages::doc_cooperate(self.locale));
             }
             mhm.damage = 0;

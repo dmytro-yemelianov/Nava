@@ -1,14 +1,26 @@
 import { levelScenes } from './level-steps.mjs';
-import { shopScenes } from './shop-steps.mjs';
+import { pastStart, shopScenes } from './shop-steps.mjs';
 
 export async function steps({ key, type, screen, js, sleep, send }) {
   const t = () => js(`document.getElementById('term').textContent`);
   const must = async (what, re) => { const s = await t(); console.log(re.test(s) ? 'ok  ' : 'FAIL', what); if (!re.test(s)) { console.log(s.match(/.{1,80}/gs).map((l) => l.trimEnd()).filter(Boolean).join('\n')); process.exitCode = 1; } };
+  // C askname: a player with no name kept is asked for one, once
+  await must('the name is asked', /Who are you\? /); await type('Tester'); await key('Enter');
+  await must('the name is kept and shown', /& - Name: Tester/);
+  // a phone has the bar's buttons alone: out of the score list before there is a game
+  const tap = async (k, what, re) => {
+    const found = await js(`(() => { const b = document.querySelector('#touch:not([hidden]) [data-key="${k}"]'); b?.click(); return !!b; })()`);
+    if (!found) { console.log('FAIL', what, `no button '${k}'`); process.exitCode = 1; return; }
+    await sleep(200); await must(what, re);
+  };
+  await tap('#', 'the score list opens by a tap', /^(?![\s\S]*Shall I pick)/);
+  await tap(' ', 'and a tap leaves it', /Shall I pick/);
   // C's own questions (role.c genl_player_setup): not picked for her, a valkyrie, human, neutral
   await must('the first question', /Shall I pick character's race, role, gender and alignment for you\?[\s\S]*Pet: by the role/);
   await key('='); await must('pet row', /Pet: little dog/); await key('n'); await must('role menu', /Pick a role[\s\S]*v - a Valkyrie/);
   await key('v'); await must('race menu', /human[\s\S]*dwar/i); await key('h'); await must('alignment menu', /neutral/i); await key('n');
   await must('the hero is confirmed', /Is this ok\?[\s\S]*Valkyrie/); await key('y'); await must('start', /Dlvl:1/);
+  await pastStart({ key, t, must });
   // the pet is the one cell the page marks (C hilite_pet), a `d` next to the hero
   const pet = () => js(`(() => { const h = document.getElementById('term').innerHTML.replace(/<span class="c-pet">(.)<\\/span>/, '\\u0001$1').replace(/<[^>]*>/g, '').split('\\n').slice(1, 22);
     const at = (c) => { const y = h.findIndex((l) => l.includes(c)); return y < 0 ? null : [h[y].indexOf(c), y]; };

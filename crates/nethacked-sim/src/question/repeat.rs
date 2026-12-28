@@ -14,12 +14,11 @@ use crate::options::{PARANOID_CONFIRM, PARANOID_PRAY};
 use crate::world::{say, SimulationWorld};
 
 /// The line that `getlin` gives to a command which holds it: C asks for it at each `^A`.
-// C: engrave.c doengrave; do_name.c do_oname, docall
+// C: do_name.c do_oname, docall
 pub(crate) fn typed_line(action: &mut ActionAst) -> Option<&mut String> {
     use ActionAst as A;
     match action {
         A::Request(inner) => typed_line(inner),
-        A::Engrave { text, .. } | A::EngraveWith { text, .. } => Some(text),
         A::NameItem { name, .. } | A::CallType { name, .. } => Some(name),
         _ => None,
     }
@@ -27,14 +26,8 @@ pub(crate) fn typed_line(action: &mut ActionAst) -> Option<&mut String> {
 
 /// `action` with the line that `said` gives it; `None` when Escape ends the command.
 pub(crate) fn with_line(mut action: ActionAst, said: Said) -> Option<ActionAst> {
-    let engraves = matches!(
-        action,
-        ActionAst::Engrave { .. } | ActionAst::EngraveWith { .. }
-    );
     *typed_line(&mut action)? = match said {
         Said::Line(line) if !line.starts_with('\u{1b}') => line,
-        // C goes on with no text: a wand has spent its charge
-        _ if engraves => String::new(),
         _ => return None,
     };
     Some(action)
@@ -84,7 +77,7 @@ impl SimulationWorld {
                 | Then::DropCorpse { .. }
                 | Then::GlovesOff { .. }
                 | Then::Explore
-                | Then::Die { .. }
+                | Then::Die
                 | Then::Repeated { .. } => true,
                 // C: pray.c dopray suppresses this response with the one before it
                 Then::Debug(DebugAsk::ForceGods) => self.paranoid(PARANOID_PRAY),
@@ -110,9 +103,7 @@ impl SimulationWorld {
 
     /// What a client asks before it gives the engine the command, `^A` asks here. `action`
     /// comes back if nothing is to be asked; else the answer goes on with it.
-    // not modelled: C asks for the text of an engraving after "Do you want to add", and its
-    // `getlin` takes the key recorded for that as the text (M8)
-    // C: pray.c dopray; cmd.c dotravel; engrave.c doengrave; do_name.c do_oname, docall
+    // C: pray.c dopray; cmd.c dotravel; do_name.c do_oname, docall
     pub(crate) fn asked_anew(
         &mut self,
         action: ActionAst,
@@ -136,11 +127,6 @@ impl SimulationWorld {
                 self.ask_travel_goal(events);
                 return None;
             }
-            A::Engrave { .. } | A::EngraveWith { .. } if self.check_capacity(events) => {
-                return None;
-            }
-            A::Engrave { .. } => self.engrave_prompt(None),
-            A::EngraveWith { item_index, .. } => self.engrave_prompt(carried(self, item_index)),
             A::NameItem { item, .. } => match self.do_oname_prompt(carried(self, item)?) {
                 Ok(prompt) => prompt,
                 Err(refusal) => {
@@ -158,6 +144,22 @@ impl SimulationWorld {
         None
     }
 
+    /// "Do you want to add to the current engraving?" waits.
+    // C: part of engrave.c doengrave
+    pub(crate) fn asks_to_add(&self) -> bool {
+        self.asks_magic(|ask| matches!(ask, MagicAsk::AddToEngraving { .. }))
+    }
+
+    /// "What do you want to write in the dust here?" waits.
+    // C: part of engrave.c doengrave
+    pub(crate) fn asks_what_to_engrave(&self) -> bool {
+        self.asks_magic(|ask| matches!(ask, MagicAsk::EngraveWhat { .. }))
+    }
+
+    fn asks_magic(&self, is: impl Fn(&MagicAsk) -> bool) -> bool {
+        matches!(&self.pending, Some(PendingQuestion::Magic(q)) if is(&q.ask))
+    }
+
     // C: cmd.c dotravel
     fn ask_travel_goal(&mut self, events: &mut Vec<GameEvent>) {
         let prompt = Messages::travel_prompt(self.locale).to_string();
@@ -170,7 +172,7 @@ impl SimulationWorld {
             purpose: PositionPurpose::Travel,
             from: from.map_or(self.hero_coord(), |(x, y)| Coord::new_unchecked(x, y)),
             spent: 0,
-            floats_down: false,
+            after_drown: None,
         }));
     }
 
@@ -205,6 +207,8 @@ pub(crate) fn unasked(mut action: ActionAst) -> ActionAst {
         ActionAst::DropSome { .. } => ActionAst::DropTypes,
         ActionAst::PickUpSome { .. } => ActionAst::PickUp,
         ActionAst::Glance(_) => ActionAst::Glance(None),
+        ActionAst::Engrave { .. } => ActionAst::EngraveAsk(None),
+        ActionAst::EngraveWith { item_index, .. } => ActionAst::EngraveAsk(Some(item_index)),
         ActionAst::CastAt { spell_index, .. } => ActionAst::CastAsk(spell_index),
         action => action,
     }

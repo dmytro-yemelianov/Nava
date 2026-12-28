@@ -1,0 +1,15 @@
+; tu-no: she does not
+@end
+@turns
+@cap 1200
+@log start
+@keep newgame_end
+@lua -
+@asktutorial
+@magic
+@want Do you want a tutorial
+pick n
+cprobe
+log on
+key s
+repeat 10 key \s

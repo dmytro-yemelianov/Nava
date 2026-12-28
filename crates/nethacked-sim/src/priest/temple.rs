@@ -66,7 +66,7 @@ impl SimulationWorld {
     // C: priest.c mk_roamer
     pub fn mk_roamer(
         &mut self,
-        ptr: usize,
+        ptr: Option<usize>,
         alignment: i8,
         at: Coord,
         peaceful: bool,
@@ -79,7 +79,7 @@ impl SimulationWorld {
         let flags = crate::mon_types::MmFlags::ADJACENTOK
             | crate::mon_types::MmFlags::EMIN
             | crate::mon_types::MmFlags::NOMSG;
-        let roamer = self.makemon(Some(ptr), Some(at), flags, events)?;
+        let roamer = self.makemon(ptr, Some(at), flags, events)?;
         let m = &mut self.arena.actors[roamer];
         if let Some(emin) = m.mon.emin.as_mut() {
             emin.min_align = alignment;

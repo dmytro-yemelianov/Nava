@@ -1,0 +1,18 @@
+; sc-not-beat: three entries of her own that are better
+@end
+@turns
+@cap 800
+@want You didn't beat your previous score
+@nowizard
+@magic
+@record mine.record
+setup
+probe
+log on
+key .
+yn-default y
+key .
+key z
+yn $
+yn .
+repeat 40 key \s

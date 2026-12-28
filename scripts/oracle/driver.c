@@ -35,7 +35,8 @@
      yn-default X answer X to every later yn prompt the script does not
                   answer itself (endings: "Die?" and the DYWYPI questions)
      pick XY      the rows to select in the menu C asks next, by letter;
-                  digits before a letter are its count (M8b): pick 2a
+                  digits before a letter are its count (M8b): pick 2a;
+              `pick 0` picks nothing, `pick \e` is Escape (M8c)
      pick? XY     the same, but a letter with no row is skipped, and a
                   "pick?" no menu asks for is dropped (a scroll of identify
                   asks for as many rows as a roll allows, or none)
@@ -203,7 +204,7 @@ static const char *next_item(void) {
         else if (!strncmp(it, "set ", 4) || !strncmp(it, "jump ", 5)
                  || !strcmp(it, "alone")
                  || !strncmp(it, "beside ", 7) || !strncmp(it, "crowd ", 6)
-                 || !strcmp(it, "identify")) {
+                 || !strcmp(it, "identify") || !strcmp(it, "probe")) {
             note("cmd", it); /* O1 (M6c): staging no command does */
             if (!oracle_stage(it)) { note("!! could not stage", it); exit(3); }
         }
@@ -277,7 +278,7 @@ static char last_offered(const char *q) {
 }
 
 static int key_of(const char *k);
-static char yn_answer(const char *q, int def) {
+static char yn_answer(const char *q, const char *resp, int def) {
     const char *it;
     char buf[8];
     note("ask", q);
@@ -293,8 +294,14 @@ static char yn_answer(const char *q, int def) {
         const char *a = take("yn ");
 
         /* a backslash escape, ^X or M-x; a lone "^" is itself */
-        return (a[0] == '\\' || (a[0] == '^' && a[1])
-                || (a[0] == 'M' && a[1] == '-')) ? (char) key_of(a) : a[0];
+        char c = (a[0] == '\\' || (a[0] == '^' && a[1])
+                  || (a[0] == 'M' && a[1] == '-')) ? (char) key_of(a) : a[0];
+
+        /* Escape at a question with choices, as tty_yn_function takes it
+           (win/tty/topl.c) */
+        if (c == 27 && resp && *resp) /* getdir has no choices */
+            c = strchr(resp, 'q') ? 'q' : strchr(resp, 'n') ? 'n' : (char) def;
+        return c;
     }
     snprintf(buf, sizeof buf, "yn %c", yn_default ? yn_default : (def ? def : '?'));
     note("cmd", buf);
@@ -335,6 +342,11 @@ static int pick_rows(int w, int how, struct menu_item **out) {
         rnglog_note(buf);
         letters = by_name;
         goto chosen;
+    }
+    if (pos < nitems && !strcmp(items[pos], "pick \\e")) { /* O1 (M8c) */
+        pos++;
+        rnglog_note("cmd pick \\e");
+        return -1; /* Escape at the menu */
     }
     if (pos >= nitems || (strncmp(items[pos], "pick ", 5) && !optional))
         return 0;
@@ -442,8 +454,8 @@ static void cb(const char *name, void *ret, const char *fmt, ...) {
             strcpy(buf, " ");
     } else if (!strcmp(name, "shim_yn_function")) {
         const char *q = va_arg(ap, const char *);
-        (void) va_arg(ap, const char *);
-        *(char *) ret = yn_answer(q, va_arg(ap, int));
+        const char *resp = va_arg(ap, const char *);
+        *(char *) ret = yn_answer(q, resp, va_arg(ap, int));
     }
     va_end(ap);
 }

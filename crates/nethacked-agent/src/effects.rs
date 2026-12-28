@@ -129,6 +129,7 @@ fn brief_cell(world: &SimulationWorld, glyph: BriefGlyph) -> Cell {
             let (ch, color) = world.otyp_glyph(u32::from(n));
             (ch, color, CellKind::Object)
         }
+        BriefGlyph::Invisible => ('I', NO_COLOR, CellKind::Monster),
     };
     Cell {
         ch,

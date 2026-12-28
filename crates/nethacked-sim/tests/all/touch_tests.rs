@@ -7,7 +7,7 @@ use nethacked_arena::{ActorId, ItemLocation};
 use nethacked_data::props::intrinsic::FROMOUTSIDE;
 use nethacked_data::{ItemKindId as K, MonsterSpeciesId as M, Prop, WornMask};
 use nethacked_sim::oracle::{hero_diff, load_mhitm_table, replay_mhitm, MhitmRow};
-use nethacked_sim::progress::{A_CON, A_DEX, A_INT, A_WIS};
+use nethacked_sim::progress::{A_CON, A_DEX, A_INT, A_STR, A_WIS};
 use nethacked_sim::{Buc, SimulationWorld};
 use nethacked_types::{AttackType, DamageType, Skill, SkillLevel};
 
@@ -285,4 +285,30 @@ fn a_teleporting_hit_moves_the_hero() {
         "{said:?}"
     );
     assert_ne!(w.arena.actors[pid].coord, before);
+}
+
+/// C uhitm.c mhitm_ad_drst on the hero: `hitmsg`, then on `!negated &&
+/// !rn2(8)` poisoned() with the attribute of the damage type: A_DEX for
+/// AD_DRDX (a quasit's claw), A_CON for AD_DRCO.
+#[test]
+fn a_dex_or_con_poison_takes_that_attribute_and_no_other() {
+    for (ad, hit, other) in [
+        (DamageType::DrainDex, A_DEX, A_CON),
+        (DamageType::DrainCon, A_CON, A_DEX),
+    ] {
+        let mut w = heroine();
+        let quasit = attacker(&mut w, M::QUASIT, AttackType::Claw, ad);
+        // poisoned()'s one-in-30 severe case takes Con as well: not counted.
+        let only_it = (0..300).any(|_| {
+            for a in [A_STR, A_DEX, A_CON] {
+                w.progress.attr_base[a] = 15;
+                w.progress.attr_max[a] = 15;
+            }
+            let said = again(&mut w, quasit);
+            assert!(said_has(&said, "The quasit hits!"), "{said:?}");
+            let now = |a: usize| w.progress.attr_base[a];
+            now(hit) < 15 && now(other) == 15 && now(A_STR) == 15
+        });
+        assert!(only_it, "{ad:?}");
+    }
 }

@@ -60,8 +60,10 @@ impl SimulationWorld {
         let wt = resolve_item_def(item, &self.ruleset).map_or(item.weight, |d| d.weight);
         let monster = self.corpsenm(id).map(|m| &self.ruleset.monsters[m]);
         match (otyp, monster) {
-            // a glob's weight is its size, and an iron ball may be heavier
-            _ if is_pudding(otyp) || otyp == Some(K::HEAVY_IRON_BALL) => item.weight,
+            // a glob's weight is its size, an iron ball may be heavier, and a bell may have
+            // been the Bell of Opening
+            _ if is_pudding(otyp) => item.weight,
+            (Some(K::HEAVY_IRON_BALL | K::BELL), _) => item.weight,
             (Some(K::STATUE), Some(m)) => {
                 let minwt = (2 * msize(m.size) + 1) * 100;
                 (3 * m.body_weight / 2).max(minwt) * item.quantity

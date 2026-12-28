@@ -1,0 +1,19 @@
+; sc-option-list: scores: two from the top, one around, her own
+@end
+@turns
+@cap 800
+@want Points
+@nowizard
+@magic
+@record others.record
+@options scores:2 top/1 around/own
+setup
+probe
+log on
+key .
+yn-default y
+key .
+key z
+yn $
+yn .
+repeat 40 key \s

@@ -27,7 +27,7 @@ globalThis.location = { search: '' };
 
 const { state } = await import('./state.js');
 const { promptKey, run, askPending, arrowKey, extKey: promptKey2 } = await import('./prompt.js');
-const { cursorStart } = await import('./cursor.js');
+const { cursorStart, cursorMenu } = await import('./cursor.js');
 
 const blank = () => Array.from({ length: 21 }, () => Array.from({ length: 80 }, () => [' ', 'Blank', 0]));
 function session(over = {}) {
@@ -71,11 +71,41 @@ test('the item count is capped at LARGEST_INT and echoed as Count: N', () => {
 });
 
 test('the getpos cursor starts where the engine says for the prompt', () => {
-  state.session = session({ cursorStartJson: (id) => JSON.stringify(id === 'getpos:travel' ? { x: 40, y: 3 } : { x: 12, y: 7 }) });
-  cursorStart('getpos:travel');
+  state.session = session({ cursorStartJson: (id) => JSON.stringify(id === 'getpos:travel' ? { x: 40, y: 3 } : { x: 12, y: 7 }), cursorMarksJson: () => '{"symbol":null,"squares":[]}' });
+  cursorStart({ id: 'getpos:travel' });
   assert.deepEqual(state.cursor, { x: 40, y: 3 });
-  cursorStart('getpos:call');
+  cursorStart({ id: 'getpos:call' });
   assert.deepEqual(state.cursor, { x: 12, y: 7 });
+});
+
+test('the cursor draws what the engine says of a key: a line, a window, a menu, the end', () => {
+  const step = (over) => JSON.stringify({ at: { x: 5, y: 6 }, top: null, page: null, menu: null, end: null, ...over });
+  const steps = [
+    step({ top: ['one', 'two'] }),
+    step({ page: ['help'], top: ['again'] }),
+    step({ menu: { text: 'Pick', kind: { Menu: { items: [], mode: 'One' } } } }),
+    step({ end: { Position: { x: 5, y: 6 } } }),
+  ];
+  const s = session({ cursorKeyJson: () => steps.shift(), cursorMenuJson: () => step({ top: ['picked'] }), cursorMarksJson: () => '{"symbol":null,"squares":[]}' });
+  state.session = s;
+  state.mode = 'prompt';
+  state.cursor = { x: 1, y: 1 };
+  const asked = { command: 'travel', answers: [], kind: 'Position', prompt: { id: 'getpos:travel', text: 'Where?' } };
+  state.pending = asked;
+  promptKey('q');
+  assert.deepEqual([state.cursor, state.messages, state.message], [{ x: 5, y: 6 }, ['one --More--'], 'two']);
+  state.messages = [];
+  promptKey('?');
+  assert.equal(state.overlay[0], 'help');
+  assert.equal(state.message, 'again');
+  state.overlay = null;
+  promptKey('m');
+  assert.equal(state.pending.kind, 'Menu');
+  cursorMenu('Cancel', {});
+  assert.equal(state.pending, asked);
+  assert.equal(state.message, 'picked');
+  promptKey('.');
+  assert.deepEqual(s.sent.at(-1), [{ Position: { x: 5, y: 6 } }]);
 });
 
 test('yes/no lowercases the key unless the choices have a capital', () => {

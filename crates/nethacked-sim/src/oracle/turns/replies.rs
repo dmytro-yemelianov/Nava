@@ -5,7 +5,7 @@ use nethacked_core::ast::PickKey;
 use nethacked_core::Reply;
 
 use super::look_keys::place_of;
-use crate::question::AskForm;
+use crate::question::{AskForm, AskQuestion};
 use crate::question::{
     ItemsAsk, ItemsQuestion, LootQuestion, LootStage, LootStep, MagicAsk, MagicQuestion,
     MonsterQuestion, MusicStage, PagesAsk, PagesQuestion, PendingQuestion, QuestionKind,
@@ -14,9 +14,10 @@ use crate::question::{
 use crate::world::SimulationWorld;
 
 /// Whether the scene stops at the question with the `answers` it has left.
-// C: end.c done; a scene is over at "Die?", but where she says yes
-fn scene_is_over(world: &SimulationWorld, answers: &[String]) -> bool {
-    if world.asks_die() && !answers.first().is_some_and(|a| says_yes(a)) {
+pub(super) fn scene_is_over(world: &SimulationWorld, answers: &[String]) -> bool {
+    // a letter was the command's, which had asked for it
+    let decides = |a: &String| a.starts_with("line ") || ["yn y", "yn n", "yn q"].contains(&&**a);
+    if world.asks_die() && !answers.iter().any(decides) {
         return true;
     }
     // the script of the scene stopped at it
@@ -53,7 +54,9 @@ pub(super) fn shop_reply<'a>(
         Some(q) if asks_ynq(q) => return yes_no_quit(answers),
         Some(q) if asks_a_line(q) => return Some(line_reply(answers)),
         Some(q) if asks_a_key(q) => {
+            // the driver's `\e` is Escape, which gives the question up
             let key = answers.next().and_then(|a| a.strip_prefix("yn "));
+            let key = key.filter(|k| *k != "\\e");
             return Some(key.map_or(Reply::Quit, |k| Reply::Text(k.into())));
         }
         Some(
@@ -94,10 +97,6 @@ fn bills_reply(rows: &[QuestionRow], answers: &mut std::slice::Iter<'_, String>)
     let picked = |(_, r): &(usize, &QuestionRow)| letters.contains(r.letter);
     let rows = rows.iter().enumerate().filter(picked);
     Reply::Picks(rows.map(|(i, _)| (i, 0)).collect())
-}
-
-fn says_yes(answer: &str) -> bool {
-    matches!(answer, "yn y" | "line yes")
 }
 
 /// The Oracle's two offers, or the menu of the sort order.
@@ -175,7 +174,7 @@ fn asks_a_line(q: &PendingQuestion) -> bool {
             kind: QuestionKind::Text,
             ..
         }) | PendingQuestion::Magic(MagicQuestion {
-            ask: MagicAsk::BecomeKind { .. },
+            ask: MagicAsk::BecomeKind { .. } | MagicAsk::EngraveWhat { .. },
             ..
         }) | PendingQuestion::Priest(_)
             | PendingQuestion::Call(_)
@@ -202,7 +201,7 @@ fn magic_reply<'a>(q: &MagicQuestion, answers: &mut impl Iterator<Item = &'a Str
     match q.view().kind {
         QuestionKind::Position => position_reply(answers),
         QuestionKind::Text => {
-            let key = answers.next();
+            let key = answers.next().filter(|a| *a != "yn \\e");
             let key = key.and_then(|a| a.strip_prefix("yn ").or(a.strip_prefix("line ")));
             key.map_or(Reply::Quit, typed_line)
         }
@@ -265,6 +264,15 @@ fn ask_or_sell_reply<'a>(
         PendingQuestion::Ask(q) if matches!(q.then, Then::WhatDoes | Then::ThereWay) => {
             Some(key_reply(answers))
         }
+        // Escape leaves this menu, and nothing picked asks again
+        PendingQuestion::Ask(AskQuestion {
+            then: Then::Tutorial,
+            form: AskForm::Menu { rows, .. },
+            ..
+        }) => Some(match answers.next().map(String::as_str) {
+            None | Some("pick \\e") => Reply::Quit,
+            Some(pick) => picked_rows(rows, &mut std::iter::once(&pick.to_string())),
+        }),
         PendingQuestion::Ask(q) => ask_reply(&q.form, answers),
         _ => sell_reply(answers),
     }
@@ -397,7 +405,7 @@ fn yes_no_quit<'a>(answers: &mut impl Iterator<Item = &'a String>) -> Option<Rep
 /// C's line without what its debug mode adds (the kit's C has it, the engine has not):
 /// priest.c:649's " (base %ld)" and insight.c:3284's " (%d; hungry %ld; apport %d)". And
 /// eat.c:2184's line of an apple on macOS where the engine says UNIX's "Core dumped.".
-pub(super) fn without_debug(msg: &str) -> String {
+pub(in crate::oracle) fn without_debug(msg: &str) -> String {
     // version.c getversionstring: C's program is another one
     if msg.contains(" NetHack Version ") {
         return format!("NetHackED {}", env!("CARGO_PKG_VERSION"));

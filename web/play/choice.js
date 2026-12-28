@@ -1,37 +1,52 @@
 // The choice of a character before a new game: one engine object (C `genl_player_setup`) asks in
 // the page's language, takes the keys and at last becomes the game. The page holds no rule of who
 // fits whom.
-import { storedOptions } from './options.js';
+import { storedOptions, tutorialAsked } from './options.js';
 import { wasm, LANG, pixel } from './env.js';
 import { state } from './state.js';
 import { STR, PETS } from './strings.js';
+import { askName, keptName, nameAsked, nameDrop, nameKey, nameLines, nameText, setNameLine } from './name.js';
 import { saves } from './saves.js';
 import { seedNow } from './start.js';
 import { choiceKeyOf, choiceScreen, turn } from './choice-text.js';
 
 let made = null, page = 0, begun = false, shown = null;
+// The explore mode, which `!` turns: C's `-X`.
+let explore = false;
+export const toggleExplore = () => { explore = !explore; };
+export const exploreOn = () => explore;
+export const exploreLabel = () => STR.explore(explore);
+export const tutorialLabel = () => STR.tutorial(tutorialAsked());
 // The fruit's name as typed (empty leaves C's default), and the line being typed, `from` what the
 // screen showed before.
 let fruit = '', line = null;
 
 function make(role) {
-  const choice = new wasm.WasmChoice(seedNow(), STR.hero, PETS[state.pet], LANG, role);
+  const choice = new wasm.WasmChoice(seedNow(), keptName(), PETS[state.pet], LANG, role);
   choice.setFruit(fruit);
   return choice;
 }
 const now = () => made ??= make('');
 
 // Past the first screen: the hall gives way to the questions.
-export const choiceBegun = () => begun;
+export const choiceBegun = () => begun || nameAsked();
 
 export const fruitTyping = () => line !== null;
+// Whether the keys are the letters of a line: the hero's name or the fruit's.
+export const lineTyping = () => nameAsked() || fruitTyping();
 export const fruitName = () => now().fruit();
-export function setFruitLine(text) {
-  if (line) line.text = text.slice(0, 255); // C BUFSZ
+// The line as the touch bar's input has it.
+export function setTypedLine(text) {
+  if (nameAsked()) setNameLine(text);
+  else if (line) line.text = text.slice(0, 255); // C BUFSZ
 }
+// Whether a key may be the number of a saved game: not while a line has letters, and C takes no
+// digit at the start of a name.
+export const savesOpen = () => !fruitTyping() && !(nameAsked() && nameText());
 
 export function choiceDrop() {
   line = null;
+  nameDrop();
   made?.free();
   made = null;
   page = 0;
@@ -53,18 +68,27 @@ export function choiceRole(role) {
 
 export const choicePet = () => made?.setPet(PETS[state.pet]);
 
+const nameRow = () => `  & - ${STR.name}: ${keptName()}`;
+export const nameLabel = () => `${STR.name}: ${keptName()}`;
+
+const gameRows = () => saves().map((name, i) => `${i + 1} - ${STR.cont}: ${name}`);
+const titleRows = () => ['', `  ${STR.tagline}`, '  from Yemelianov (Emelyanov Dmytro)', ''];
+
 function frame() {
-  const games = saves().map((name, i) => `${i + 1} - ${STR.cont}: ${name}`).join('   ');
+  const games = gameRows().join('   ');
   const foot = [
     '',
+    nameRow(),
     `  = - ${STR.pet}: ${STR.pets[PETS[state.pet]]}`,
     `  % - ${STR.fruit}: ${now().fruit()}`,
+    `  ! - ${exploreLabel()}`,
+    `  ^ - ${tutorialLabel()}`,
+    `  # - ${STR.scores}`,
     games && `  ${games}`,
     state.packLabel && `  ${STR.pack}: ${state.packLabel}`,
   ].filter((l, i) => i === 0 || l);
   if (!begun) foot.push('', `  ${STR.pickHint}`, ...(pixel ? [`  ${STR.displayKeys}`] : []));
-  const title = ['', `  ${STR.tagline}`, '  from Yemelianov (Emelyanov Dmytro)', ''];
-  return { title, foot, message: state.pickMessage, of: STR.pageOf };
+  return { title: titleRows(), foot, message: state.pickMessage, of: STR.pageOf };
 }
 
 // `%`: the fruit's name, asked as C's option menu asks it (tty getlin). The hall gives way.
@@ -89,18 +113,45 @@ function fruitKey(key) {
   } else if ([...key].length === 1 && key >= ' ' && key !== '\x7f') line.text += key;
 }
 
+// The screen that asks for the name; the saved games wait under it (C's menu of saved games
+// stands before `askname`).
+function nameScreen() {
+  const lines = [...titleRows(), ...nameLines(), ''];
+  if (state.pickMessage) lines.push(`  ${state.pickMessage}`, '');
+  const keys = new Map();
+  gameRows().forEach((row, i) => {
+    keys.set(lines.length, String(i + 1));
+    lines.push(`  ${row}`);
+  });
+  return { lines, keys, pages: 1 };
+}
+
 // The screen's lines. A choice already made waits for its ruleset on the screen it left.
 export function choiceLines() {
+  if (nameAsked()) return (shown = nameScreen()).lines;
   if (line) return [`${STR.fruitAsk} ${line.text}`];
   const view = JSON.parse(now().viewJson());
-  if (view) shown = choiceScreen(view, page, frame());
+  if (view) {
+    shown = choiceScreen(view, page, frame());
+    const at = shown.lines.indexOf(nameRow());
+    if (at >= 0) shown.keys.set(at, '&');
+  }
   return shown.lines;
 }
 
 // A key of the choice. True when the character is chosen; a choice that was left starts over.
 export function choiceKey(key) {
+  if (nameAsked()) {
+    // a new name starts the choice over, as her `-Rog` may pick
+    if (nameKey(key)) choiceDrop();
+    return false;
+  }
   if (line) {
     fruitKey(key);
+    return false;
+  }
+  if (key === '&') {
+    askName();
     return false;
   }
   if (key === '%') {
@@ -133,6 +184,7 @@ export const choiceTapKey = (row) => shown?.keys.get(row) ?? null;
 
 // What the touch bar offers while the choice waits.
 export function choiceBarData() {
+  if (nameAsked()) return { typing: nameText() };
   if (line) return { typing: line.text };
   const view = JSON.parse(now().viewJson());
   if (!view) return null;
@@ -142,6 +194,9 @@ export function choiceBarData() {
     rows: view.lines.filter((l) => l.key).map((l) => l.key),
     pet: `${STR.pet}: ${STR.pets[PETS[state.pet]]}`,
     fruit: `${STR.fruit}: ${now().fruit()}`,
+    explore: exploreLabel(),
+    tutorial: tutorialLabel(),
+    scores: STR.scores,
     saved: saves(),
   };
 }
@@ -153,6 +208,7 @@ export function choiceSession(bytes) {
   made = null;
   choiceDrop();
   chosen.setOptions(storedOptions());
+  chosen.setExplore(explore);
   return pack ? chosen.intoPackSession(pack) : chosen.intoSession();
 }
 

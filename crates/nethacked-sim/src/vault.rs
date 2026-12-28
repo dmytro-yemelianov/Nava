@@ -50,7 +50,7 @@ impl SimulationWorld {
     }
 
     /// C `SetVoice(grd, 0, 80, 0); verbalize(...)`: what the guard says.
-    // not modelled: SetVoice, the voice of a line (M8)
+    // decided: C calls SetVoice, the voice of a line: the engine has no sound library
     fn gd_say(&self, line: GuardSays, events: &mut Vec<GameEvent>) {
         say(events, &Messages::guard_says(line, self.locale));
     }

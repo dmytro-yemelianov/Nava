@@ -229,7 +229,7 @@ impl SimulationWorld {
                     }
                     None => Messages::mon_looks_uneasy(&view, self.locale),
                 };
-                say(events, &line);
+                self.say_of(events, mon, &line);
                 self.trycall(obj);
             }
             self.m_useup(mon, obj, events);
@@ -240,7 +240,11 @@ impl SimulationWorld {
         }
         if vismon {
             let view = self.monster_view(mon);
-            say(events, &Messages::mon_more_experienced(&view, self.locale));
+            self.say_of(
+                events,
+                mon,
+                &Messages::mon_more_experienced(&view, self.locale),
+            );
         }
         if oseen {
             self.makeknown(K::POT_GAIN_LEVEL);
@@ -315,8 +319,8 @@ impl SimulationWorld {
     /// C `you_aggravate(mon)`: the hero learns where `mon` is, and comes
     /// round if she was unconscious.
     // C: muse.c you_aggravate
-    // not modelled: cls, cliparound, show_glyph, display_self, docrt and
-    // newsym, the screen's show of `mon` (display, M8)
+    // decided: C draws cls, cliparound, show_glyph, display_self, docrt and newsym, the screen's
+    // show of `mon`: the frontends draw the screen from the world at each step
     fn you_aggravate(&mut self, mon: ActorId, events: &mut Vec<GameEvent>) {
         let noit = noit_mon_nam(&self.monster_view(mon), self.locale);
         say(events, &Messages::presence_known(&noit, self.locale));

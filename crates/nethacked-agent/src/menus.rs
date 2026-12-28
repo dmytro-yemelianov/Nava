@@ -21,7 +21,7 @@ mod category;
 mod objlist;
 pub mod window;
 
-pub(crate) use category::query_category;
+pub(crate) use category::{query_category, query_counted};
 pub(crate) use nethacked_sim::menus::{
     CategoryFlags, Filter, MenuLine, MenuObj as Obj, ObjlistFlags, Pick,
 };
@@ -37,6 +37,7 @@ fn row<T>(line: MenuLine<T>) -> Row<T> {
         keys: line.keys,
         heading: line.heading,
         auto: line.auto,
+        preselected: false,
     };
     (line.pick, item)
 }
@@ -87,7 +88,7 @@ impl MenuAsk<'_> {
         Ok(Some(picked))
     }
 
-    fn ask<T>(self, rows: &mut [Row<T>]) -> Reply {
+    pub(crate) fn ask<T>(self, rows: &mut [Row<T>]) -> Reply {
         auto_letters(rows);
         if self.how == MenuMode::One {
             lone_accelerators(rows);

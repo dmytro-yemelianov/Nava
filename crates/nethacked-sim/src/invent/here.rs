@@ -3,12 +3,14 @@
 //! messages; the window C shows of a pile is returned, for the interface.
 
 use nethacked_arena::{ActorId, ItemId};
+use nethacked_core::energy::NORMAL_SPEED;
 use nethacked_data::get_patron_deity;
 use nethacked_data::mondata::digests;
 use nethacked_data::symbols::{cmap::S_lava, MAP_SYMS};
 use nethacked_i18n::{an, t_explain, Messages};
 use nethacked_types::{Alignment, BranchId, Coord, DbUnder, DoorState, Locale, Tile};
 
+use crate::attack_state::PlnMsg;
 use crate::events::GameEvent;
 use crate::world::{say, SimulationWorld};
 use nethacked_arena::DLevel;
@@ -28,6 +30,17 @@ pub struct LookHere {
 const ICE: u8 = 33;
 
 impl SimulationWorld {
+    /// `:`: the look, which takes a blind hero who can feel about her a move. The lines of its
+    /// window, and the place among `events` at which it opens.
+    // C: invent.c dolook, look_here
+    pub(crate) fn dolook(&mut self, events: &mut Vec<GameEvent>) -> (usize, Vec<String>) {
+        let shown = self.look_with_window(0, LookHere::default(), events);
+        if self.blind() && (self.engulfer().is_some() || self.can_reach_floor_here()) {
+            self.scheduler.hero_act(NORMAL_SPEED);
+        }
+        shown
+    }
+
     /// C `look_here(obj_cnt, flags)`: `obj_cnt` is 0 for `:`, else the
     /// objects the hero stepped onto. Its lines are messages in `events`; the
     /// lines of C's window (a pile, or the engulfer's stomach) are returned.
@@ -38,8 +51,20 @@ impl SimulationWorld {
         flags: LookHere,
         events: &mut Vec<GameEvent>,
     ) -> Vec<String> {
+        self.look_with_window(obj_cnt, flags, events).1
+    }
+
+    /// [`Self::look_here`], and the place among `events` at which its window opens.
+    // C: invent.c look_here
+    fn look_with_window(
+        &mut self,
+        obj_cnt: usize,
+        flags: LookHere,
+        events: &mut Vec<GameEvent>,
+    ) -> (usize, Vec<String>) {
         if let Some(mon) = self.engulfer() {
-            return self.look_inside(mon, events);
+            let window = self.look_inside(mon, events);
+            return (events.len(), window);
         }
         let (here, loc, blind) = (self.hero_coord(), self.locale, self.blind());
         let skip_objects = self.skips_pile(obj_cnt);
@@ -52,15 +77,17 @@ impl SimulationWorld {
         } else if !trap.is_empty() {
             say(events, &Messages::there_is_here(&trap, loc));
         }
-        let mut feature = self.feature_here(here);
+        let under = self.plight.uinwater; // C `Underwater`
+        let pool = self.level.get_tile(here).is_pool() && under;
+        let mut feature = self.feature_here(here).filter(|_| !pool);
         let had_feature = feature.is_some();
         feature = feature.filter(|_| !flags.skip_dfeature);
         if blind && !self.feel_floor(here, &mut feature, events) {
-            return Vec::new();
+            return (events.len(), Vec::new());
         }
         let fbuf = feature.map(|f| Messages::there_is_here(&f, loc));
         let tile = self.level.get_tile(here);
-        let sunk = tile.is_lava() || tile.is_pool();
+        let sunk = tile.is_lava() || (tile.is_pool() && !under);
         let pile = self.arena.items_at_floor(here);
         if pile.is_empty() || sunk {
             events.extend(fbuf.map(|text| GameEvent::LogMessage { text }));
@@ -75,22 +102,29 @@ impl SimulationWorld {
         } else if pile.len() == 1 {
             events.extend(fbuf.map(|text| GameEvent::LogMessage { text }));
             self.read_engr_at(here, events); // Eric Backus
-            let name = self.priced_name(pile[0]);
-            let line = match blind {
-                true => Messages::you_feel_here(&name, loc),
-                false => Messages::you_see_here(&name, loc),
-            };
-            say(events, &line);
-            self.feel_cockatrice(pile[0], false, events);
+            self.only_object_here(pile[0], events);
         } else {
             let (window, felt) = self.pile_window(here, fbuf, flags.picked_some);
+            let at = events.len();
             if let Some(felt) = felt {
                 self.feel_cockatrice(felt, false, events);
             }
             self.read_engr_at(here, events); // Eric Backus
-            return window;
+            return (at, window);
         }
-        Vec::new()
+        (events.len(), Vec::new())
+    }
+
+    /// Names the one object `iid` that lies here.
+    // C: part of invent.c look_here
+    fn only_object_here(&mut self, iid: ItemId, events: &mut Vec<GameEvent>) {
+        let (name, loc) = (self.priced_name(iid), self.locale);
+        let line = match self.blind() {
+            true => Messages::you_feel_here(&name, loc),
+            false => Messages::you_see_here(&name, loc),
+        };
+        self.say_flagged(events, &line, PlnMsg::OneItemHere);
+        self.feel_cockatrice(iid, false, events);
     }
 
     /// Whether a pile of `obj_cnt` is too big to name: the option `pile_limit`, 0 for none.
@@ -233,6 +267,9 @@ impl SimulationWorld {
                     self.force_decor(false, events);
                 }
                 say(events, Messages::try_to_feel_on_it(loc));
+            }
+            _ if self.is_airlevel() || self.is_waterlevel() => {
+                say(events, Messages::try_to_feel_floating(loc))
             }
             tile => {
                 let surf = self.surface(here);

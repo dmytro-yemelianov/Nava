@@ -49,6 +49,8 @@ pub struct ObjState {
     pub oeroded2: u8,
     /// C `greased`.
     pub greased: bool,
+    /// C `ghostly`: it has just been read from a bones file.
+    pub ghostly: bool,
     /// C `nomerge`: the object must not merge (set while it is being split).
     pub nomerge: bool,
     /// C `age`: the turn the object was made, or its fuel.
@@ -99,6 +101,9 @@ pub struct ObjState {
     /// is tied to, or of the monster a saddle is on; 0 for none.
     #[serde(skip_serializing_if = "is_zero")]
     pub leashmon: u32,
+    /// C `fromsink` (obj.h, which C keeps in `corpsenm`): a potion that ran from a sink.
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub fromsink: bool,
     /// C `ox`: the column of the square it lay on last, 0 while it never lay on one. Not its
     /// place, which is the record's `location`: a carried object keeps it.
     #[serde(skip_serializing_if = "is_origin")]
@@ -166,9 +171,11 @@ impl Default for ObjState {
             lknown: true,
             oeroded2: 0,
             greased: false,
+            ghostly: false,
             nomerge: false,
             age: 0,
             leashmon: 0,
+            fromsink: false,
             oeaten: 0,
             spestudied: 0,
             bypass: false,

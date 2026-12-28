@@ -43,7 +43,7 @@ fn gap(name: &str, d: &CallDiff) -> Option<&'static str> {
             || x.text.contains(" again!")
     };
     if d.diffs.iter().all(each) {
-        return Some("a gap of the traces' state (M8)");
+        return Some("a gap of the traces' state (F245)");
     }
     known_gap(d).or_else(|| hitmu_alone_gap(name, d))
 }

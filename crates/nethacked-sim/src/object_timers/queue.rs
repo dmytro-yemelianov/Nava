@@ -237,7 +237,7 @@ impl ObjectTimerQueue {
         }
     }
 
-    pub(super) fn insert(&mut self, timer: ObjectTimer) {
+    pub(crate) fn insert(&mut self, timer: ObjectTimer) {
         // C insert_timer stops at >=: every insertion precedes existing ties,
         // including restored records whose serial is older than live timers.
         let index = self.entries.partition_point(|old| old.due < timer.due);

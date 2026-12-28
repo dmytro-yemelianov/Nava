@@ -2,8 +2,11 @@
 //! line. The engine's setter reads them; the few that only draw the screen are read here.
 
 use nethacked_sim::options::{option_of, NewGameOptions, SetOutcome};
-use nethacked_sim::SimulationWorld;
+use nethacked_sim::{Coord, SimulationWorld};
 use nethacked_types::Locale;
+
+use crate::screen::Screen;
+use crate::session::AgentSession;
 
 /// The options the frontends draw, each with its value when nothing is set.
 pub const DRAWN: [(&str, bool); 4] = [
@@ -32,11 +35,30 @@ fn drawn_line(name: &str, on: bool) -> Option<String> {
     changed.then(|| format!("{not}{name}"))
 }
 
+/// The mapping of a statement that adds an exception of autopickup.
+// C: cfgfiles.c cnf_line_AUTOPICKUP_EXCEPTION
+fn exception_of(line: &str) -> Option<&str> {
+    let rest = line.strip_prefix("autopickup_exception")?;
+    rest.trim_start().strip_prefix([':', '='])
+}
+
+/// The statements that give the game's exceptions: each is put in front of those before it.
+// C: options.c all_options_apes
+fn exception_lines(world: &SimulationWorld) -> Vec<String> {
+    let exceptions = world.options.autopickup_exceptions.iter().rev();
+    let line = |ape: &nethacked_sim::options::AutopickupException| {
+        let grab = if ape.grab { '<' } else { '>' };
+        format!("autopickup_exception=\"{grab}{}\"", ape.pattern)
+    };
+    exceptions.map(line).collect()
+}
+
 /// The kept statements, and the values the game had when they were last compared.
 #[derive(Debug, Default, Clone)]
 pub struct KeptOptions {
     lines: Vec<String>,
     seen: Vec<(&'static str, Option<String>)>,
+    seen_exceptions: Vec<String>,
 }
 
 impl KeptOptions {
@@ -45,7 +67,7 @@ impl KeptOptions {
         let lines = lines.filter(|l| !l.is_empty() && !l.starts_with('#'));
         Self {
             lines: lines.map(String::from).collect(),
-            seen: Vec::new(),
+            ..Self::default()
         }
     }
 
@@ -93,10 +115,7 @@ impl KeptOptions {
             return SetOutcome::done();
         }
         // typed: the statement of a config file, cfgfiles.c cnf_line_AUTOPICKUP_EXCEPTION
-        let exception = line
-            .strip_prefix("autopickup_exception")
-            .and_then(|rest| rest.trim_start().strip_prefix([':', '=']));
-        match exception {
+        match exception_of(line) {
             Some(mapping) => start.add_exception_in(mapping.trim(), locale),
             None => start.set_statement_in(line, locale),
         }
@@ -119,6 +138,7 @@ impl KeptOptions {
     /// Takes the game's values as they are: only what changes from them is kept.
     pub fn watch(&mut self, world: &SimulationWorld) {
         self.seen = world.option_statements();
+        self.seen_exceptions = exception_lines(world);
     }
 
     /// Keeps what changed since [`Self::watch`] or the last call, and the drawn values;
@@ -134,6 +154,12 @@ impl KeptOptions {
             self.lines.extend(statement.clone());
         }
         self.seen = now;
+        let exceptions = exception_lines(world);
+        if exceptions != self.seen_exceptions {
+            self.lines.retain(|l| exception_of(l).is_none());
+            self.lines.extend(exceptions.iter().cloned());
+            self.seen_exceptions = exceptions;
+        }
         let kept = self.drawn();
         for (name, on) in drawn {
             if kept.iter().any(|(n, k)| n == name && k == on) {
@@ -151,6 +177,24 @@ fn sorted(lines: &[String]) -> Vec<String> {
     let mut lines = lines.to_vec();
     lines.sort();
     lines
+}
+
+impl AgentSession {
+    /// The screen as a frontend draws it: `pet` marks what it highlights, a
+    /// pet with `hilite_pet` and a pile with `hilite_pile`.
+    // C: wintty.c tty_print_glyph (MG_PET, MG_OBJPILE)
+    pub fn drawn_screen(&self) -> Screen {
+        let (world, pets) = (self.world(), self.draws("hilite_pet"));
+        let mut screen = self.screen();
+        for (y, row) in screen.rows.iter_mut().enumerate() {
+            for (x, cell) in row.iter_mut().enumerate() {
+                let at = Coord::new_unchecked(x, y);
+                let pile = world.options.shows.hilite_pile && world.shows_pile(at, cell.kind);
+                cell.pet = cell.pet && pets || pile;
+            }
+        }
+        screen
+    }
 }
 
 #[cfg(test)]

@@ -34,22 +34,6 @@ pub(super) fn is_prefix(key: &str) -> bool {
     ["m", "F", "G", "g"].contains(&key) || key.len() == 1 && key.as_bytes()[0].is_ascii_digit()
 }
 
-/// The commands of the driver, not of the hero: the world takes the lines.
-pub(super) fn is_setup(cmd: &str) -> bool {
-    // ^F is the debug mode's map of the level
-    [
-        "mkmon ",
-        "monset ",
-        "set ",
-        "maketrap ",
-        "hungry ",
-        "alone",
-        "key ^F",
-    ]
-    .iter()
-    .any(|p| cmd.starts_with(p))
-}
-
 pub(super) fn is_answer(cmd: &str) -> bool {
     // an empty line is one without a space after it; Return ends a `--More--`
     cmd == "line"
@@ -67,6 +51,8 @@ pub(super) enum Command {
     Look,
     /// Nothing for the engine to do: a key that only asked, or closed a window.
     Inventory,
+    /// The answers to a question that waits, asked before the first command.
+    Answers,
     /// Escape: she gave the command up, and `^A` has none to repeat.
     Escape,
     /// `i` (C `ddoinv`): a window and no time.
@@ -75,6 +61,8 @@ pub(super) enum Command {
     NameMonster,
     /// `^E` (C `wiz_detect`): `findit`, and no time.
     WizDetect,
+    /// `#quit`, agreed to, in a replay that plays the end.
+    Quit,
     /// `^W` (C `wiz_wish`), which takes no time.
     WizWish,
     /// `^V` to the Astral Plane, picked in the debug mode's menu of levels.
@@ -163,16 +151,20 @@ pub(super) fn asked_replies(group: &[String]) -> Vec<String> {
             .any(|p| g.starts_with(p));
         answers || *g == "line" || by_row && g.starts_with("pickrow ")
     });
-    answers.skip(object + invoke).cloned().collect()
+    let answers: Vec<String> = answers.cloned().collect();
+    // a wand with no direction, whose wish or name comes next
+    let line = object == 2 && answers.get(1).is_some_and(|a| a.starts_with("line "));
+    answers[(object + invoke - usize::from(line)).min(answers.len())..].to_vec()
 }
 
 /// A group with no key: a prefix that nothing followed does nothing, nor do the answers
 /// that C read before the first command ("Reroll this character?").
 // C: cmd.c rhack reads a prefix and waits for the key it is for
-fn no_key(prefix: &str, count: u32, answers: &[&str]) -> Result<(Command, u32), String> {
+fn no_key(prefix: &str, n: u32, answers: &[&str], asks: bool) -> Result<(Command, u32), String> {
     match prefix {
         "" if answers.is_empty() => Err("no key".into()),
-        _ => Ok((Command::Inventory, count)),
+        "" if asks => Ok((Command::Answers, n)), // C: options.c ask_do_tutorial
+        _ => Ok((Command::Inventory, n)),
     }
 }
 
@@ -192,7 +184,7 @@ fn action_of(
         _ => ("", &rest[..]),
     };
     let Some(&key) = rest.last() else {
-        return no_key(prefix, count, answers);
+        return no_key(prefix, count, answers, world.pending.is_some());
     };
     if let Some(command) = after_m(prefix, key) {
         return Ok((command, count));
@@ -377,13 +369,25 @@ pub(super) fn cursor_reply(exp: &SimulationWorld) -> String {
 /// `None` when she gave it up.
 // C: getpos.c getpos
 pub(super) fn cursor_moved(from: Coord, keys: &[String]) -> Option<String> {
+    cursor_among(from, keys, &[])
+}
+
+/// [`cursor_moved`] where `m` and `M` go through `mons`, the squares of
+/// [`super::magic_keys::cursor_monsters`].
+// C: getpos.c getpos, its mMoOdDxX
+pub(super) fn cursor_among(from: Coord, keys: &[String], mons: &[Coord]) -> Option<String> {
     let (mut x, mut y) = (from.x as i64, from.y as i64);
+    let mut at = 0;
     for key in keys.iter().filter_map(|g| g.strip_prefix("key ")) {
         let far = if key == key.to_lowercase() { 1 } else { 8 };
         if key == "\\e" || key == "\x1b" {
             return None;
         }
-        if let Some((_, (dx, dy))) = direction(&key.to_lowercase()) {
+        if matches!(key, "m" | "M") && !mons.is_empty() {
+            let step = if key == "m" { 1 } else { mons.len() - 1 };
+            at = (at + step) % mons.len();
+            (x, y) = (mons[at].x as i64, mons[at].y as i64);
+        } else if let Some((_, (dx, dy))) = direction(&key.to_lowercase()) {
             x = (x + dx * far).clamp(1, COLNO as i64 - 1);
             y = (y + dy * far).clamp(0, ROWNO as i64 - 1);
         }
