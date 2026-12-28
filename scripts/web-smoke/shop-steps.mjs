@@ -18,6 +18,8 @@ export async function shopScenes({ key, js, must, t, sleep, send }) {
   // the middle of a shown control, or null
   const spot = (sel) => js(`(() => { const r = document.querySelector(${JSON.stringify(sel)})?.getBoundingClientRect(); return r && r.width ? { x: r.x + r.width / 2, y: r.y + r.height / 2, w: r.width, h: r.height } : null; })()`);
   const tap = async (sel) => {
+    // a row of the bar scrolls sideways: the player brings the button in first
+    await js(`document.querySelector(${JSON.stringify(sel)})?.scrollIntoView({ block: 'nearest', inline: 'nearest' })`);
     const at = await spot(sel);
     check(`a finger can touch ${sel}`, Boolean(at) && at.h >= 40 && at.w >= 24, JSON.stringify(at));
     if (at) await touch(at);

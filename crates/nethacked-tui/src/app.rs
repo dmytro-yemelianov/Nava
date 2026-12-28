@@ -360,17 +360,30 @@ pub(crate) fn ask_answer(
     }
 }
 
-/// A prompt's text that is too long for the top line, cut where the engine
-/// joined its lines (two spaces): what comes before the question, and the
-/// question. C shows the earlier lines first, behind `--More--`.
-fn split_long_prompt(text: &str, width: usize) -> (Option<&str>, &str) {
+/// A prompt's text as pages of the top line. One too long for it is cut where the engine joined
+/// its lines (two spaces), and a question that is still too long at a space; the last page takes
+/// the answer.
+// C: topl.c update_topl, tty_yn_function
+fn prompt_pages(text: &str, width: usize, locale: Locale) -> Vec<String> {
     if text.chars().count() < width {
-        return (None, text);
+        return vec![text.to_string()];
     }
-    match text.rsplit_once("  ") {
-        Some((before, question)) => (Some(before), question),
-        None => (None, text),
+    let lines: Vec<String> = match text.rsplit_once("  ") {
+        Some((before, question)) => vec![before.to_string(), question.to_string()],
+        None => vec![text.to_string()],
+    };
+    pack_messages(&lines, width, locale)
+}
+
+/// Shows the pages before the last, each until a key; the last is returned.
+fn read_to_question(stdout: &mut Stdout, app: &App, text: &str) -> io::Result<String> {
+    let mut pages = prompt_pages(text, top_width(), app.locale());
+    let question = pages.pop().unwrap_or_default();
+    for page in pages {
+        draw(stdout, app, &page)?;
+        read_key(stdout)?;
     }
+    Ok(question)
 }
 
 /// The prompt as the top line shows it: the engine's text, then a yes/no
@@ -385,15 +398,7 @@ fn top_text(prompt: &Prompt) -> String {
 
 pub(crate) fn ask_key(stdout: &mut Stdout, app: &App, prompt: &Prompt) -> io::Result<Answer> {
     let mut input = PromptInput::default();
-    let full = top_text(prompt);
-    let mut question = full.clone();
-    if let (Some(before), rest) = split_long_prompt(&full, top_width()) {
-        for page in pack_messages(&[before.to_string()], top_width(), app.locale()) {
-            draw(stdout, app, &format!("{page} {}", app.session.more_label()))?;
-            read_key(stdout)?;
-        }
-        question = rest.to_string();
-    }
+    let question = read_to_question(stdout, app, &top_text(prompt))?;
     loop {
         let mut top = question.clone();
         // C get_count echoes "Count: N" from the second digit on.
@@ -467,6 +472,7 @@ impl LineEdit {
 
 /// A line editor on the top line: Enter returns the text, Esc empties it, Esc on an empty line cancels.
 fn read_line(stdout: &mut Stdout, app: &App, prompt: &str) -> io::Result<Option<String>> {
+    let prompt = read_to_question(stdout, app, prompt)?;
     let mut line = LineEdit::default();
     loop {
         draw(stdout, app, &format!("{prompt} {}_", line.text))?;

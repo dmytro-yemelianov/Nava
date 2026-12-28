@@ -127,12 +127,23 @@ fn escape_answers_every_question_kind_with_cancel_which_is_quit() {
 
 #[test]
 fn a_long_prompt_shows_its_earlier_lines_first() {
-    let long = format!("{}  What do you want to fire? [e or ?*]", "x".repeat(60));
-    let (before, question) = split_long_prompt(&long, 80);
-    assert_eq!(before, Some("x".repeat(60).as_str()));
-    assert_eq!(question, "What do you want to fire? [e or ?*]");
-    let short = "What do you want to fire? [e or ?*]";
-    assert_eq!(split_long_prompt(short, 80), (None, short));
+    let before = "x".repeat(60);
+    let question = "What do you want to fire? [e or ?*]";
+    let pages = prompt_pages(&format!("{before}  {question}"), 80, Locale::En);
+    assert_eq!(pages, [format!("{before} --More--"), question.to_string()]);
+    assert_eq!(prompt_pages(question, 80, Locale::En), [question]);
+}
+
+// C: topl.c update_topl (a long line goes on in the next row)
+#[test]
+fn a_question_longer_than_the_line_keeps_its_letters() {
+    let long = "Що ви хочете покласти в це вмістище: велика скриня (порожнє, непрокляте, незамкнене)? [a-g або ?*]";
+    let pages = prompt_pages(long, 80, Locale::Uk);
+    assert_eq!(pages.len(), 2);
+    assert!(pages.iter().all(|p| p.chars().count() <= 80), "{pages:?}");
+    assert!(pages[1].ends_with("? [a-g або ?*]"), "{pages:?}");
+    let first = pages[0].strip_suffix(" --Далі--").unwrap();
+    assert_eq!(format!("{first} {}", pages[1]), long);
 }
 
 fn typed(line: &mut LineEdit, keys: &[KeyCode]) -> Vec<Option<Option<String>>> {

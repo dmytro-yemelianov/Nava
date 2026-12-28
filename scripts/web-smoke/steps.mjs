@@ -73,9 +73,12 @@ export async function steps({ key, type, screen, js, sleep, send }) {
 async function attackScenes({ key, js, must, t, screen }) {
   const stage = (spec) => js(`(async () => { const { state } = await import('./state.js'); return state.session.step('stage', ${JSON.stringify(JSON.stringify(spec))}); })()`);
   const stageNear = async (monsters, extra = {}) => {
-    for (const dy of [0, 1, -1, 2, -2, 3, -3]) {
-      const r = await stage({ monsters: monsters.map((m) => ({ ...m, dy })), ...extra });
-      if (!/error/.test(r)) return true;
+    // a wall may be two squares to her right
+    for (const dx of [2, -2, 3, -3, 1, -1]) {
+      for (const dy of [0, 1, -1, 2, -2, 3, -3]) {
+        const r = await stage({ monsters: monsters.map((m) => ({ ...m, dx, dy })), ...extra });
+        if (!/error/.test(r)) return true;
+      }
     }
     return false;
   };
@@ -124,7 +127,7 @@ async function attackScenes({ key, js, must, t, screen }) {
   for (let i = 0; i < 12 && !/nymph/.test(await t()); i++) await pass();
   await must('the nymph is on the page', /nymph|stole|charms/);
   // 3. a fog cloud holds the hero: the map cell of the inside is drawn like any other
-  check('staged an engulfing fog cloud', await stageNear([{ name: 'fog cloud', dx: 2 }], { hero: { engulfed_by: 0 } }));
+  check('staged an engulfing fog cloud', await stageNear([{ name: 'fog cloud' }], { hero: { engulfed_by: 0 } }));
   await key('s');
   const inside = await js(`(async () => { const { state } = await import('./state.js'); return state.screen.flat().filter((c) => c[1] === 'Swallow').length; })()`);
   check(`the page draws the stomach (${inside} cells)`, inside > 0);
