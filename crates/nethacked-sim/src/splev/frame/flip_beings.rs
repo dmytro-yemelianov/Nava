@@ -13,9 +13,8 @@ impl Flip {
         self.place(&mut cc.x, &mut cc.y);
     }
 
-    /// A priest's altar, or a shopkeeper's place and the door of his shop. Whether it was
-    /// either.
-    fn keeper(&self, mtmp: &mut ActorRecord) -> bool {
+    /// A priest's altar, or a shopkeeper's place and the door of his shop.
+    fn keeper(&self, mtmp: &mut ActorRecord) {
         let (priest, shk) = (mtmp.mon.ispriest, mtmp.mon.isshk);
         if let Some(epri) = mtmp.mon.epri.as_mut().filter(|_| priest) {
             self.mcoord(&mut epri.shrpos);
@@ -23,7 +22,6 @@ impl Flip {
             self.mcoord(&mut eshk.shk);
             self.mcoord(&mut eshk.shd);
         }
-        priest || shk
     }
 
     /// The squares a vault's guard knows: his goal, where he was, and his corridor.
@@ -86,7 +84,9 @@ impl SimulationWorld {
             }
             mtmp.coord = flip.coord(mtmp.coord);
             flip.mcoord(&mut mtmp.mon.mgoal);
-            if flip.keeper(mtmp) || mtmp.mon.wormno == 0 {
+            flip.keeper(mtmp);
+            // a shopkeeper in another shape has segments too
+            if mtmp.mon.wormno == 0 {
                 continue;
             }
             if flip.vertical() {

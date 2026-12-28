@@ -6,9 +6,31 @@ use nethacked_types::{Coord, TrapType, COLNO, ROWNO};
 use crate::monmove::isok;
 use crate::splev::selection::Selection;
 use crate::trap::{pits::is_hole, undestroyable_trap};
-use crate::world::SimulationWorld;
+use crate::world::{NhRect, SimulationWorld};
+
+/// The squares of the selection, column by column.
+// C: part of sp_lev.c generate_way_out_method
+fn points(ov: &mut Selection) -> Vec<Coord> {
+    let mut rect = NhRect::default();
+    ov.selection_getbounds(&mut rect);
+    let (xs, ys) = (rect.lx..=rect.hx, rect.ly..=rect.hy);
+    let squares = xs.flat_map(|x| ys.clone().map(move |y| (i32::from(x), i32::from(y))));
+    squares
+        .filter(|&(x, y)| ov.selection_getpoint(x, y) != 0)
+        .filter_map(|(x, y)| isok(x, y))
+        .collect()
+}
 
 impl SimulationWorld {
+    /// One of the first `left` squares by chance, which goes to the end of them: with `left`
+    /// from their count down to 1, each comes once.
+    // C: sp_lev.c way_out_draw
+    fn way_out_draw(&mut self, cc: &mut [Coord], left: usize) -> Coord {
+        let i = self.rn2(left as u32) as usize;
+        cc.swap(i, left - 1);
+        cc[left - 1]
+    }
+
     fn accessible_square(&self, c: Coord) -> bool {
         self.level.get_tile(c).accessible()
     }
@@ -49,15 +71,16 @@ impl SimulationWorld {
         ];
         let mut ov2 = Selection::selection_new();
         ov2.selection_floodfill(self, nx, ny, true);
-        let mut ov3 = ov2.selection_clone();
-        while let Some(c) = ov3.selection_rndcoord(self, true) {
+        let mut cc = points(&mut ov2);
+        for left in (1..=cc.len()).rev() {
+            let c = self.way_out_draw(&mut cc, left);
             if self.sdoor_beside(c.x as i32, c.y as i32, ov) {
                 return true;
             }
         }
         if self.can_fall_thru() {
-            ov3 = ov2.selection_clone();
-            while let Some(c) = ov3.selection_rndcoord(self, true) {
+            for left in (1..=cc.len()).rev() {
+                let c = self.way_out_draw(&mut cc, left);
                 let typ = match self.rn2(2) {
                     0 => TrapType::TrapDoor,
                     _ => TrapType::Hole,
@@ -67,12 +90,13 @@ impl SimulationWorld {
                 }
             }
         }
-        if let Some(c) = ov2.selection_rndcoord(self, false) {
-            let item = ESCAPEITEMS[self.rn2(6) as usize];
-            self.mksobj_at(item, c, true, false);
-            return true;
+        if cc.is_empty() {
+            return false;
         }
-        false
+        let c = cc[self.rn2(cc.len() as u32) as usize];
+        let item = ESCAPEITEMS[self.rn2(6) as usize];
+        self.mksobj_at(item, c, true, false);
+        true
     }
 
     /// Every part of the level that no stairs, hole, portal or door leads out of gets a way out.
@@ -167,12 +191,13 @@ mod tests {
         assert!(w.level.traps.is_empty() && w.arena.items.is_empty());
     }
 
-    /// Without a wall to open, the squares are drawn anew for a hole or a trap door.
+    /// Without a wall to open, the squares, in the order the first draws left,
+    /// are drawn anew for a hole or a trap door.
     #[test]
     fn a_far_room_gets_a_hole_or_a_trap_door() {
         for (roll, trap) in [(0, TrapType::TrapDoor), (1, TrapType::Hole)] {
             let door = [("rn2", 3, 0), ("rn2", 2, 0), ("rn2", 1, 0)];
-            let hole = [("rn2", 3, 1), ("rn2", 2, roll), ("rn2", 4, 1)];
+            let hole = [("rn2", 3, 0), ("rn2", 2, roll), ("rn2", 4, 1)];
             let w = way_out(30, Tile::Stone, false, &[door, hole].concat());
             let traps: Vec<_> = w.level.traps.values().collect();
             assert_eq!((traps.len(), traps[0].trap_type), (1, trap));
@@ -185,7 +210,7 @@ mod tests {
     #[test]
     fn a_far_room_over_a_hard_floor_gets_a_thing_to_escape_with() {
         let door = [("rn2", 3, 0), ("rn2", 2, 0), ("rn2", 1, 0)];
-        let item = [("rn2", 3, 2), ("rn2", 6, 0), ("rnd", 2, 1)];
+        let item = [("rn2", 3, 1), ("rn2", 6, 0), ("rnd", 2, 1)];
         let worn = [
             ("rn2", 100, 1),
             ("rn2", 80, 1),

@@ -73,17 +73,21 @@ pub(super) fn get_table_buc(lua: &State, args: &[Value]) -> Result<usize, Error>
     get_table_option(lua, args, "buc", Some("random"), &bucs)
 }
 
-/// The species one of whose three names is `montype`, the first in C's order.
+/// The species one of whose three names is `montype`, the first in C's order, and whose name
+/// it is: of either sex, before a male's and a female's.
 // C: part of lspo_object (sp_lev.c)
-pub(super) fn species_called(world: &SimulationWorld, montype: &str) -> Option<Mndx> {
-    let called = |id: &MonsterSpeciesId| {
-        let names = PMNAMES[id.index()].iter().flatten();
-        names
-            .into_iter()
-            // typed: C compares the names (sp_lev.c:3692)
-            .any(|name| name.eq_ignore_ascii_case(montype))
+pub(super) fn species_called(world: &SimulationWorld, montype: &str) -> Option<(Mndx, MonGender)> {
+    let genders = [MonGender::Neutral, MonGender::Male, MonGender::Female];
+    let called = |id: MonsterSpeciesId| {
+        let names = &PMNAMES[id.index()];
+        let is = |gender: &MonGender| {
+            // typed: C compares a script's name with the species' own (sp_lev.c:3714)
+            names[*gender as usize].is_some_and(|name| name.eq_ignore_ascii_case(montype))
+        };
+        Some((id, genders.into_iter().find(is)?))
     };
-    world.species_index(MonsterSpeciesId::all().find(called)?)
+    let (id, gender) = MonsterSpeciesId::all().find_map(called)?;
+    Some((world.species_index(id)?, gender))
 }
 
 impl SimulationWorld {

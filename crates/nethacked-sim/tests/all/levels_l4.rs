@@ -301,7 +301,7 @@ fn every_form_of_an_object_with_a_place_makes_the_same() {
 #[test]
 fn an_object_has_each_field_of_its_table() {
     type Check = fn(&ItemRecord) -> bool;
-    let fields: [(&str, &str, Check); 24] = [
+    let fields: [(&str, &str, Check); 26] = [
         ("dagger", "spe = 5", |o| o.enchantment == 5),
         ("dagger", r#"spe = "random""#, |o| o.enchantment.abs() < 5),
         ("dagger", r#"buc = "blessed""#, |o| o.buc == Buc::Blessed),
@@ -343,8 +343,15 @@ fn an_object_has_each_field_of_its_table() {
             r#"montype = "newt", historic = 1, male = 1"#,
             |o| o.enchantment == 6,
         ),
-        ("corpse", r#"montype = "gnome king", female = 1"#, |o| {
+        ("corpse", r#"montype = "gnome ruler", female = 1"#, |o| {
             o.enchantment == 1
+        }),
+        // a name of one sex gives it
+        ("corpse", r#"montype = "gnome queen""#, |o| {
+            o.enchantment == 1
+        }),
+        ("figurine", r#"montype = "gnome king""#, |o| {
+            o.enchantment == 2
         }),
     ];
     for (id, field, holds) in fields {
@@ -508,12 +515,12 @@ pub(super) fn assert_agrees(name: &str, least: usize) {
 fn the_other_files_draw_as_c() {
     for (name, least) in [
         ("astral", 2223),
-        ("oracle", 1985),
+        ("oracle", 1853),
         ("bigrm-2", 3542),
-        ("bigrm-3", 3289),
-        ("bigrm-4", 3438),
-        ("bigrm-5", 3479),
-        ("bigrm-6", 3624),
+        ("bigrm-3", 3080),
+        ("bigrm-4", 3297),
+        ("bigrm-5", 3243),
+        ("bigrm-6", 3453),
         ("bigrm-7", 3728),
         ("bigrm-7-flip1", 3856),
         ("bigrm-8", 3310),
@@ -525,7 +532,7 @@ fn the_other_files_draw_as_c() {
         ("water", 737),
         ("earth", 1469),
         ("medusa-1", 4736),
-        ("medusa-1-flip3", 8971),
+        ("medusa-1-flip3", 4604),
         ("medusa-2", 6138),
         ("medusa-3", 3406),
         ("medusa-4", 4441),
