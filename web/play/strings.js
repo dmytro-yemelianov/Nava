@@ -52,6 +52,7 @@ export const STR = {
     unknown: (k) => `Unknown command '${k}'.  (? for help)`,
     packFail: (e) => `Could not load pack: ${e}`,
     saveFail: (e) => `Could not store the save: ${e}`,
+    recordFail: (e) => `Cannot write record file: ${e}`,
   },
   uk: {
     tagline: 'NetHackED — класичний NetHack на Rust і WebAssembly',
@@ -98,6 +99,7 @@ export const STR = {
     unknown: (k) => `Невідома команда '${k}'.  (? — довідка)`,
     packFail: (e) => `Не вдалося завантажити набір правил: ${e}`,
     saveFail: (e) => `Не вдалося зберегти гру: ${e}`,
+    recordFail: (e) => `Не вдалося записати файл рекордів: ${e}`,
   },
 }[LANG];
 

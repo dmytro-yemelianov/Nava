@@ -14,9 +14,11 @@ export function readRecord() {
   }
 }
 
-// C `topten`: add this game's line and write the list back.
+// C `topten`: add this game's line, if it has one, and write the list back. The reason when
+// the browser cannot store it, else null.
 export function addRecord(line) {
-  writeWithRoom(() => localStorage.setItem(KEY, wasm.recordUpdate(readRecord(), line)));
+  if (!line) return null;
+  return writeWithRoom(() => localStorage.setItem(KEY, wasm.recordUpdate(readRecord(), line)));
 }
 
 // The lines of the list of every score, which the start screen opens (C `nethack -s all`).
