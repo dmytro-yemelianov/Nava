@@ -7,7 +7,7 @@ import { state } from './state.js';
 import { COLS, STR, ROLES, PETS } from './strings.js';
 import { moreKey, overKey, commandOf, itemList, showPages, openPages, nextPage, arrowKey, keyLabel, runCommand, askPending, promptKey, runNamed, spaceKey, extKey, startExt, prevMessage } from './prompt.js';
 import { draw } from './draw.js';
-import { keepOptions, storedOptions, toggleDrawn } from './options.js';
+import { keepOptions, storedOptions, toggleDrawn, toggleTutorial } from './options.js';
 import { pagesOf, queueWindows } from './windows.js';
 import { saves, readSave, forgetSave } from './saves.js';
 import { setEndContext, downloadDumplog, scoreLines } from './records.js';
@@ -177,6 +177,7 @@ function pickKey(key) {
   if (key === '&') return void choiceKey(key);
   if (key === '%') return askFruit();
   if (key === '!') return toggleExplore();
+  if (key === '^') return toggleTutorial();
   if (key === '#') return openScores();
   if (key === '=' || (key === 'p' && !choiceBegun())) {
     state.pet = (state.pet + 1) % PETS.length;

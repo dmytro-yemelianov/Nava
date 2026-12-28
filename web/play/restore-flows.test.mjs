@@ -85,3 +85,26 @@ test('a restored explore game says so and asks about its file', () => {
     assert.equal(state.mode, 'play', seen());
   }
 });
+
+// GR39-21. C: options.c ask_do_tutorial (`OPTIONS=!tutorial`); the page's key is `^`
+test('the start screen turns the question of the tutorial off and on', async () => {
+  const { storedOptions, tutorialAsked } = await import('./options.js');
+  localStorage.setItem('nethacked.options', 'autopickup\n');
+  state.mode = 'pick';
+  state.session = null;
+  choiceDrop();
+  press('^');
+  assert.equal(storedOptions(), 'autopickup\n!tutorial\n');
+  const asked = () => {
+    const c = new wasm.WasmChoice(12n, 'Tester', 'cat', 'en', 'valkyrie');
+    c.key('a');
+    c.setOptions(storedOptions());
+    const s = c.intoSession();
+    s.startClockJson(0);
+    return s.pendingQuestionJson();
+  };
+  assert.doesNotMatch(asked(), /tutorial/);
+  press('^');
+  assert.ok(tutorialAsked());
+  assert.match(asked(), /Press \^ on the start screen to skip this query\./);
+});

@@ -119,6 +119,8 @@ pub struct TutorialState {
     /// ([`crate::options::NewGameOptions::asks_tutorial`]). It is taken as the game begins, so
     /// a save has it only at the question of the reroll.
     pub asks: bool,
+    /// [`crate::options::NewGameOptions::tutorial_key`], as `asks` is taken.
+    pub skip_key: Option<char>,
     /// The options a level's script changed and she has not set since: they hold for this
     /// game only (C writes no configuration file by itself).
     pub script_options: BTreeSet<String>,
@@ -135,7 +137,12 @@ impl SimulationWorld {
             text: Messages::tutorial_row(yes, loc).into(),
         };
         let rows = vec![row(true, 'y'), row(false, 'n')];
-        let mut heads = vec![(rows.len(), Messages::tutorial_skip(loc).to_string())];
+        let key = self.progress.tutorial.skip_key;
+        let note = key.map_or_else(
+            || Messages::tutorial_skip(loc).to_string(),
+            |key| Messages::tutorial_skip_key(key, loc),
+        );
+        let mut heads = vec![(rows.len(), note)];
         if again {
             heads.push((rows.len(), Messages::tutorial_choose(loc).to_string()));
         }

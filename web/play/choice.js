@@ -1,7 +1,7 @@
 // The choice of a character before a new game: one engine object (C `genl_player_setup`) asks in
 // the page's language, takes the keys and at last becomes the game. The page holds no rule of who
 // fits whom.
-import { storedOptions } from './options.js';
+import { storedOptions, tutorialAsked } from './options.js';
 import { wasm, LANG, pixel } from './env.js';
 import { state } from './state.js';
 import { STR, PETS } from './strings.js';
@@ -16,6 +16,7 @@ let explore = false;
 export const toggleExplore = () => { explore = !explore; };
 export const exploreOn = () => explore;
 export const exploreLabel = () => STR.explore(explore);
+export const tutorialLabel = () => STR.tutorial(tutorialAsked());
 // The fruit's name as typed (empty leaves C's default), and the line being typed, `from` what the
 // screen showed before.
 let fruit = '', line = null;
@@ -81,6 +82,7 @@ function frame() {
     `  = - ${STR.pet}: ${STR.pets[PETS[state.pet]]}`,
     `  % - ${STR.fruit}: ${now().fruit()}`,
     `  ! - ${exploreLabel()}`,
+    `  ^ - ${tutorialLabel()}`,
     `  # - ${STR.scores}`,
     games && `  ${games}`,
     state.packLabel && `  ${STR.pack}: ${state.packLabel}`,
@@ -193,6 +195,7 @@ export function choiceBarData() {
     pet: `${STR.pet}: ${STR.pets[PETS[state.pet]]}`,
     fruit: `${STR.fruit}: ${now().fruit()}`,
     explore: exploreLabel(),
+    tutorial: tutorialLabel(),
     scores: STR.scores,
     saved: saves(),
   };
