@@ -36,11 +36,18 @@ impl Keeper {
         self.path.as_ref()?.parent()
     }
 
+    /// Before a command: keeps the game's bones and reads what other games changed.
+    pub(crate) fn sync_bones(&self, session: &mut AgentSession) {
+        if let Some(dir) = self.dir() {
+            bones_files::sync(session, dir);
+        }
+    }
+
     /// Gives `session` the drawn options and the bones, and keeps only what changes from
     /// now on.
     pub(crate) fn attach(&mut self, session: &mut AgentSession) {
         if let Some(dir) = self.dir() {
-            bones_files::give(session, dir);
+            bones_files::sync(session, dir);
         }
         session.set_drawn(self.kept.drawn());
         self.kept.watch(session.world());

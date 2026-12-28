@@ -196,6 +196,7 @@ fn run_command(stdout: &mut Stdout, app: &mut App, cmd: Command) -> io::Result<(
     }
     let mut answers = Vec::new();
     loop {
+        app.keeper.sync_bones(&mut app.session);
         match app.session.command(cmd.clone(), &answers) {
             Reply::Ask(prompt) => answers.push(ask_answer(stdout, app, &prompt)?),
             Reply::Done {
@@ -278,6 +279,8 @@ pub(crate) fn end_after_hangup(app: &mut App, data_dir: &std::path::Path) -> Res
         crate::endgame::end_without_input(app, data_dir);
         return Ok(());
     }
+    // the bones of a step the hang-up broke off
+    app.keep();
     write_game(&app.save_file, &app.session.save_bytes()).map_err(|e| {
         format!(
             "nethacked: the terminal is gone and the game was not saved ({}): {e}",

@@ -22,28 +22,69 @@ function storage(room) {
   return items;
 }
 
-const session = (changes) => {
-  const given = [];
-  return { given, giveBones: (id, file) => given.push([id, file]), bonesChangesJson: () => JSON.stringify(changes) };
+// A game as the page sees it: its copy of the bones, and the changes it is to report once.
+const session = (changes, bonesRuleset = 'vanilla') => {
+  const held = new Map();
+  const file = (c) => ({ header: c.file?.split('\n')[0] ?? held.get(c.bonesid)?.split('\n')[0], ...c });
+  return {
+    held,
+    bonesRuleset,
+    syncBones: (id, f) => (f === undefined ? held.delete(id) : held.set(id, f)),
+    bonesChangesJson: () => JSON.stringify(changes.splice(0).map(file)),
+    changes,
+  };
 };
+const make = (id, file) => ({ bonesid: id, file });
+const take = (id) => ({ bonesid: id, file: null });
 
 test('bones are stored, given to the next game and deleted', () => {
   const items = storage(1000);
-  keepBones(session([{ bonesid: 'D0.3', file: 'head\nbody' }]));
-  const next = session([{ bonesid: 'D0.3', file: null }]);
+  keepBones(session([make('D0.3', 'head\nbody')]));
+  const next = session([]);
   giveBones(next);
-  assert.deepEqual(next.given, [['D0.3', 'head\nbody']]);
+  assert.deepEqual([...next.held], [['D0.3', 'head\nbody']]);
+  next.changes.push(take('D0.3'));
   keepBones(next);
   assert.deepEqual(Object.keys(items), []);
 });
 
+test('bones one tab took are gone from the other, which deletes no newer ones', () => {
+  const items = storage(1000);
+  keepBones(session([make('D0.3', 'head\nbody')]));
+  const [first, second, third] = [session([]), session([]), session([])];
+  for (const s of [first, second, third]) giveBones(s);
+  first.changes.push(take('D0.3'));
+  keepBones(first);
+  giveBones(second);
+  assert.deepEqual([...second.held], []);
+  keepBones(session([make('D0.3', 'newer\nbody')]));
+  // the third takes the copy it was given, and dies on the same level
+  third.changes.push(take('D0.3'));
+  keepBones(third);
+  keepBones(session([make('D0.3', 'fourth\nbody')]));
+  assert.equal(items['nethacked.bones.vanilla/D0.3'], 'newer\nbody');
+  giveBones(second);
+  assert.equal(second.held.get('D0.3'), 'newer\nbody');
+});
+
+test('two rulesets share no bones', () => {
+  const items = storage(1000);
+  keepBones(session([make('D0.4', 'vanilla\nbody')]));
+  const pack = session([], 'pack-abc');
+  giveBones(pack);
+  assert.deepEqual([...pack.held], []);
+  pack.changes.push(make('D0.4', 'pack\nbody'));
+  keepBones(pack);
+  assert.deepEqual(Object.values(items).sort(), ['pack\nbody', 'vanilla\nbody']);
+});
+
 test('a full storage drops bones for a save, the largest first, never a save for bones', () => {
-  const items = storage(200);
-  keepBones(session([{ bonesid: 'D0.3', file: 'a'.repeat(50) }, { bonesid: 'D0.4', file: 'b'.repeat(90) }]));
-  keepBones(session([{ bonesid: 'D0.5', file: 'c'.repeat(500) }])); // does not fit: not kept
+  const items = storage(220);
+  keepBones(session([make('D0.3', 'a'.repeat(50)), make('D0.4', 'b'.repeat(90))]));
+  keepBones(session([make('D0.5', 'c'.repeat(500))])); // does not fit: not kept
   assert.equal(Object.keys(items).length, 2);
   assert.equal(writeWithRoom(() => localStorage.setItem('nethacked.save.Ann', 's'.repeat(80))), null);
-  assert.deepEqual(Object.keys(items).sort(), ['nethacked.bones.D0.3', 'nethacked.save.Ann']);
+  assert.deepEqual(Object.keys(items).sort(), ['nethacked.bones.vanilla/D0.3', 'nethacked.save.Ann']);
   assert.equal(writeWithRoom(() => localStorage.setItem('nethacked.save.Bob', 's'.repeat(400))), 'full');
   assert.deepEqual(Object.keys(items), ['nethacked.save.Ann']);
 });
