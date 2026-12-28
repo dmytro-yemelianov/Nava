@@ -13,6 +13,7 @@ mod replay;
 
 use gear::{give_worn, monster, said};
 use nethacked_arena::{ActorId, ActorSpecies};
+use nethacked_core::engraving::{Engraving, EngravingMedium};
 use nethacked_data::{ItemKindId as K, MonsterSpeciesId as Pm, WornMask};
 use nethacked_sim::mdeath::{NC_SHOW_MSG, XKILL_GIVEMSG};
 use nethacked_sim::{Buc, SimulationWorld};
@@ -287,6 +288,28 @@ fn protection_from_shape_changers_shows_the_true_form() {
         w.arena.actors[cham].mon.cham.is_some(),
         "until the ring comes off"
     );
+}
+
+// GR41-2. C: mon.c newcham, whose end reads `svc.context.mon_moving`: a cancelled shapeshifter
+// takes its own shape in the monsters' move too (artifact.c Mb_hit, zap.c cancel_monst)
+#[test]
+fn a_true_form_shown_in_the_monsters_move_minds_elbereth() {
+    for mon_moving in [false, true] {
+        let mut w = hero();
+        let cham = shifter(&mut w, "jackal", Pm::CHAMELEON);
+        let here = w.hero_coord();
+        let text = Engraving::new("Elbereth", EngravingMedium::Burned);
+        w.level.engravings.insert(here, text);
+        let mon = &mut w.arena.actors[cham];
+        mon.coord = nethacked_types::Coord::new_unchecked(here.x + 1, here.y);
+        mon.is_peaceful = false;
+        (mon.mon.mux, mon.mon.muy) = (here.x as i16, here.y as i16);
+        w.attack.mon_moving = mon_moving;
+        said(&mut w, |w, ev| w.normal_shape(cham, ev));
+        assert_eq!(species(&w, cham), Pm::CHAMELEON);
+        let mon = &w.arena.actors[cham].mon;
+        assert_eq!((2..=10).contains(&mon.mfleetim), mon_moving);
+    }
 }
 
 // C: mon.c:4886-4890 (a shapeshifter rn2(6), then 3 to 12 turns of rest)

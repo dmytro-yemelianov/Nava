@@ -410,9 +410,8 @@ impl SimulationWorld {
     pub fn normal_shape(&mut self, mon: ActorId, events: &mut Vec<GameEvent>) {
         if let Some(mcham) = self.cham_of(mon) {
             let mcan = self.arena.actors[mon].is_cancelled;
-            // rescham and restore_cham are the hero's (her protection, her
-            // arrival)
-            self.newcham(mon, Some(mcham), NC_SHOW_MSG, false, events);
+            let mon_moving = self.attack.mon_moving;
+            self.newcham(mon, Some(mcham), NC_SHOW_MSG, mon_moving, events);
             if self.deadmonster(mon) {
                 return;
             }

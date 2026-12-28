@@ -67,7 +67,10 @@ impl SimulationWorld {
             // the burning of the pack may take her to `spoteffects`, or let her fall again:
             // `burns_in_lava` lowers it
             self.move_ctx.in_lava_effects = true;
-            self.lava_burns_pack(&protected, burnt, events);
+            if !self.lava_burns_pack(&protected, burnt, events) {
+                self.move_ctx.in_lava_effects = false;
+                return true;
+            }
             return self.burns_in_lava(dmg, events);
         }
         let stuck = self.plight.utrap != 0 && self.plight.utraptype == UTrapType::Lava;
@@ -147,14 +150,14 @@ impl SimulationWorld {
 
     /// `lava_effects`: the doomed things of the pack burn; only a hero who
     /// will live is told. Life-saving on the way may use up the next one: then
-    /// it starts over, with what burned gone.
+    /// it starts over, with what burned gone. False when the loss of a worn one ended the game.
     // C: trap.c lava_effects
     fn lava_burns_pack(
         &mut self,
         protected: &[ItemId],
         mut burnt: Burnt,
         events: &mut Vec<GameEvent>,
-    ) {
+    ) -> bool {
         let told = self.lifesaved() || self.discover() || self.wizard();
         let mut pack = VecDeque::from(self.invent());
         while let Some(obj) = pack.pop_front() {
@@ -173,6 +176,9 @@ impl SimulationWorld {
                         self.bursts(obj, &mut burnt, events);
                     }
                     self.remove_worn_item(obj, true, events);
+                    if self.ending.game.is_some() {
+                        return false; // C: done(STONING) does not return
+                    }
                 }
                 self.useupall(obj);
                 burnt.count += 1;
@@ -189,6 +195,7 @@ impl SimulationWorld {
             let line = Messages::items_have_been_destroyed(burnt.count, burnt.told, l);
             say(events, &line);
         }
+        true
     }
 
     /// `lava_effects`: she burns to death; saved, she lands somewhere safe,
