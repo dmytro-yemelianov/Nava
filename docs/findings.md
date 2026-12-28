@@ -25,7 +25,7 @@ Six, all reproduced in C 5.0 and unchanged on NetHack's default branch
 2026-12-13 with the owner's consent. The DevTeam fixed 1777, 1778, 1779 and 1781
 the same day (commits 5195a7895e, b08935e852, b79505b3f2, d0e22290b8), 1787 (F92)
 on 2026-12-14 (64793a634c) and 1780 (F71) on 2026-12-18 (a3705256cc): all six are
-fixed upstream, and v0.11.1 has the fixes (`upstream/patches/`): the table says what C 5.0.0 did, the
+fixed upstream, and v0.11.1 has the fixes (NetHack 5.0.1, which v0.20.0 follows, holds them): the table says what C 5.0.0 did, the
 traces and `stops/` hold the repaired C. A seventh, F198, needs a dungeon without themed rooms (an
 optional field of `dat/dungeon.lua`, or `themerms.lua` failing to load); it was
 sent on 2026-12-20 with the owner's consent. An eighth, F202, was

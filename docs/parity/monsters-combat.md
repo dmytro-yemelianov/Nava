@@ -2,7 +2,7 @@
 
 Limited refresh, 2026-10-07: P01a reconciles 15 rows across three tables. The [obligation register](obligations/2026-10-07-p01a.json) separates implemented subsets, test evidence and remaining gaps; other rows retain their historical audit.
 
-Audited 2026-10-05. C tree: the NetHack 5.0.0 source tree (src/, include/). Rust: `crates/nethacked-*`.
+Audited 2026-10-05. C tree: NetHack 5.0.1 (src/, include/; audited against 5.0.0). Rust: `crates/nethacked-*`.
 Paths: `sim/` = `crates/nethacked-sim/src/`, `core/` = `crates/nethacked-core/src/`, `data/` = `crates/nethacked-data/src/`, `types/` = `crates/nethacked-types/src/lib.rs`.
 "Spec div." means the gap is already listed under *Known divergences* in `docs/formal-mechanics-spec.md`.
 

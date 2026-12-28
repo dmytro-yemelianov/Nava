@@ -1,7 +1,7 @@
 # Gap audit: game flow, meta and player-facing UI
 
 Scope: allmain, cmd, end, rip, topten, save/restore, options, pager, invent, do_name, botl, insight, rumors, questpgr, mail, calendar, u_init, role (+ dungeon.c overview, o_init discoveries, exper/attrib where they show up in the UI).
-C tree: the NetHack 5.0.0 `src/` tree. Rust tree: `crates/*`, `web/play/play.js`.
+C tree: NetHack 5.0.1 `src/` (audited against 5.0.0). Rust tree: `crates/*`, `web/play/play.js`.
 Frontends checked: TUI (`crates/nethacked-tui/src/{keys.rs,main.rs}`), web (`web/play/play.js` + `crates/nethacked-wasm/src/lib.rs`). Agent/MCP/JSON-RPC APIs (`crates/nethacked-agent`) are mentioned only where they are the only route to a feature.
 Audit date: 2026-10-05, main @ cdd7f2d.
 

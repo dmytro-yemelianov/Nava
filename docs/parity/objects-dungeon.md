@@ -2,7 +2,7 @@
 
 Limited refresh, 2026-10-07: P01a reconciles 15 rows across three tables. The [obligation register](obligations/2026-10-07-p01a.json) separates implemented subsets, test evidence and remaining gaps; other rows retain their historical audit.
 
-Date: 2026-10-05. C: the NetHack 5.0.0 source tree (src/, include/objects.h, dat/*.lua). Rust: `crates/*`.
+Date: 2026-10-05. C: NetHack 5.0.1 (audited against 5.0.0; src/, include/objects.h, dat/*.lua). Rust: `crates/*`.
 Paths below are relative to the NetRust repo unless they start with `C:`.
 
 ## Object counts

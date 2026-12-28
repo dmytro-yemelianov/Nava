@@ -18,8 +18,9 @@ use crate::getobj::Answers;
 use crate::session::AgentSession;
 
 /// The envelope format [`AgentSession::save_bytes`] writes and
-/// [`AgentSession::restore`] reads.
-pub const SAVE_FORMAT_VERSION: u32 = 1;
+/// [`AgentSession::restore`] reads. Another is refused, as C refuses the save of another version
+/// (version.c `uptodate`): 2 since the port follows NetHack 5.0.1.
+pub const SAVE_FORMAT_VERSION: u32 = 2;
 
 const MAGIC: &str = "NetHackED-save";
 
