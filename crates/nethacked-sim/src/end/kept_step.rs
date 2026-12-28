@@ -120,7 +120,7 @@ impl SimulationWorld {
     /// The host's time is that of the answer: C reads its clock after the question, and a game
     /// loaded there may be in a later session.
     pub(super) fn at_the_answer(&mut self, answer: &DieAnswer) {
-        self.turn_clock(answer.clock.clone());
+        self.turn_clock(answer.clock.clone(), false);
         let history = &mut self.progress.history;
         history.urealtime = answer.urealtime;
         if let Some(start) = answer.urealtime.start_timing {
