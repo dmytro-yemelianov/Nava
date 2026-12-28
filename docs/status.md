@@ -1,6 +1,6 @@
 # Status
 
-**The move to NetHack 5.0.1 runs** (v0.20.0, owner, 2026-12-28): [plan](superpowers/plans/2026-12-28-nh501.md). After it comes 1.0: [what it still needs](roadmap.md#what-10-still-needs).
+**M8d, the move to NetHack 5.0.1, runs** (v0.20.0, owner, 2026-12-28): [plan](superpowers/plans/2026-12-28-m8d-nh501.md). After it comes 1.0: [what it still needs](roadmap.md#what-10-still-needs).
 Latest release: [v0.19.0](https://github.com/dmytro-yemelianov/NetHackED/releases/tag/v0.19.0) (M8c, [PR #99](https://github.com/dmytro-yemelianov/NetHackED/pull/99)).
 The board of M8c is in the git history (`5058b6950`); its reports are in `~/.cache/nethacked-m8c/reports/`.
 
