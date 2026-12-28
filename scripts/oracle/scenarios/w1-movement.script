@@ -7,17 +7,7 @@ setup
 identify
 probe
 log on
-key s
-key s
-key s
-key s
-key s
-key s
-key s
-key s
-key s
-key s
-key s
-key s
+; m: 5.0.1's games bring them next to her early, where a plain search is refused
+repeat 12 keys ms
 log off
 probe
