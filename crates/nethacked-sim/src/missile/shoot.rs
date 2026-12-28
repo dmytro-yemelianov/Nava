@@ -136,7 +136,7 @@ impl SimulationWorld {
             let target = mtarg.map(|t| self.some_mon_nam(t));
             let view = self.monster_view(mtmp);
             let line = Messages::mon_shoots(&view, shoots, &onm, target.as_deref(), self.locale);
-            say(events, &line);
+            self.say_of(events, mtmp, &line);
             self.attack.m_shot.o = wobj.otyp.map_or(0, |k| k.0 as i16);
         } else {
             self.attack.m_shot.o = 0; // STRANGE_OBJECT: no multishot feedback
@@ -257,8 +257,9 @@ impl SimulationWorld {
             let onm = objnam::xname(&view, self.locale);
             let onm = Messages::thitu_onm(&onm, objnam::obj_is_pname(&view), false, self.locale);
             let mview = self.monster_view(mtmp);
-            say(
+            self.say_of(
                 events,
+                mtmp,
                 &Messages::pole_strike(&mview, verb, &onm, self.locale),
             );
         }

@@ -81,7 +81,7 @@ impl SimulationWorld {
         }
         if self.canseemon(m) {
             let who = self.caster_monnam(mtmp);
-            say(events, &Messages::looks_better(&who, self.locale));
+            self.say_of(events, mtmp, &Messages::looks_better(&who, self.locale));
         }
         // note: player healing does 6d4; this used to do 1d8
         let amt = self.d(3, 6) as i32;
@@ -216,7 +216,11 @@ impl SimulationWorld {
         }
         if self.canseemon(m) {
             let (who, see) = (self.caster_monnam(mtmp), self.see_invisible());
-            say(events, &Messages::caster_disappears(&who, see, self.locale));
+            self.say_of(
+                events,
+                mtmp,
+                &Messages::caster_disappears(&who, see, self.locale),
+            );
         }
         self.mon_set_minvis(mtmp, false);
         let at = self.arena.actors[mtmp].coord;

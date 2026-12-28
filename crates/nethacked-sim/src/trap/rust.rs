@@ -42,7 +42,8 @@ impl SimulationWorld {
                 true => Messages::gush_hits_you(at, self.locale),
                 false => Messages::gush_hits_mon(&self.monster_view(mon), at, self.locale),
             };
-            say(events, &line);
+            // C: pline_mon for a monster, pline for the hero; `say_of` does both
+            self.say_of(events, mon, &line);
         }
         self.gush_wets(mon, at, events);
         if hero {
@@ -166,7 +167,7 @@ impl SimulationWorld {
             if in_sight {
                 let (who, saved) = (self.monster_view(mon), self.mlifesaver(mon).is_some());
                 let line = Messages::mon_falls_to_pieces(&who, saved, self.locale);
-                say(events, &line);
+                self.say_of(events, mon, &line);
             }
             let how = KilledHow::Attack(DamageType::Rust);
             self.monkilled(mon, None, how, events);

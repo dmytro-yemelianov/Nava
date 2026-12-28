@@ -51,14 +51,14 @@ impl SimulationWorld {
         if destroys {
             if domsg {
                 let line = Messages::web_is_destroyed(who.as_ref(), burns, yours, locale);
-                say(events, &line);
+                self.say_of(events, mon, &line);
             }
             self.deltrap(trap, events);
             return true;
         }
         if domsg {
             let line = Messages::flows_through_web(who.as_ref(), yours, locale);
-            say(events, &line);
+            self.say_of(events, mon, &line);
             if !isyou {
                 self.seetrap(trap);
             }
@@ -182,7 +182,11 @@ impl SimulationWorld {
         let long = self.arena.actors[mon].mon.wormno != 0 && self.count_wsegs(mon) > 5;
         if !tears_webs(&mptr) && !long {
             if in_sight {
-                say(events, &Messages::mon_caught_in_web(&who, yours, locale));
+                self.say_of(
+                    events,
+                    mon,
+                    &Messages::mon_caught_in_web(&who, yours, locale),
+                );
                 self.seetrap(trap);
             }
             self.arena.actors[mon].mon.mtrapped = true;
@@ -194,7 +198,11 @@ impl SimulationWorld {
             self.arena.actors[mon].mon.mtrapped = false;
         }
         if in_sight {
-            say(events, &Messages::mon_tears_the_web(&who, yours, locale));
+            self.say_of(
+                events,
+                mon,
+                &Messages::mon_tears_the_web(&who, yours, locale),
+            );
         }
         self.deltrap(trap, events);
         self.trap_result(mon, false)

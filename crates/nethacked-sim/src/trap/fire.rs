@@ -47,15 +47,17 @@ impl SimulationWorld {
         let surface = self.surface(self.arena.actors[mon].coord);
         if in_sight {
             let who = self.monster_view(mon);
-            say(
+            self.say_of(
                 events,
+                mon,
                 &Messages::flame_under_mon(&who, surface, self.locale),
             );
         } else if see_it {
             // evidently `mtmp' is invisible
             let you = self.you_see();
-            say(
+            self.say_of(
                 events,
+                mon,
                 &Messages::see_flame_erupt(you, surface, self.locale),
             );
         }

@@ -62,7 +62,7 @@ impl SimulationWorld {
             self.obj_extract_self(xobj);
             if self.can_carry(mon, xobj) != 0 {
                 if vismon {
-                    let said = (&view, cname, pronoun);
+                    let said = (mon, &view, cname, pronoun);
                     self.mloot_line(said, howfar, takeout_indx, xobj, events);
                 }
                 if otyp == Some(K::ICE_BOX) {
@@ -108,25 +108,28 @@ impl SimulationWorld {
     // C: muse.c mloot_container
     fn mloot_line(
         &mut self,
-        said: (&MonsterView, &str, &str),
+        said: (ActorId, &MonsterView, &str, &str),
         howfar: i64,
         takeout_indx: i32,
         xobj: ItemId,
         events: &mut Vec<GameEvent>,
     ) {
-        let (view, cname, pronoun) = said;
+        let (mon, view, cname, pronoun) = said;
         if howfar > 2 {
             let line = Messages::rummages_through(view, cname, self.locale);
             self.norep(events, &line);
             return;
         }
         let name = self.doname_observe(xobj); // C doname: xname sets dknown
-        let line = if takeout_indx == 0 {
-            Messages::removes_from(view, &name, cname, self.locale)
+        if takeout_indx == 0 {
+            let line = Messages::removes_from(view, &name, cname, self.locale);
+            self.say_of(events, mon, &line);
         } else {
-            Messages::pronoun_removes(pronoun, &name, self.locale)
-        };
-        say(events, &line);
+            say(
+                events,
+                &Messages::pronoun_removes(pronoun, &name, self.locale),
+            );
+        }
     }
 
     /// `mloot_container`'s thing `mon` cannot carry, back in the container

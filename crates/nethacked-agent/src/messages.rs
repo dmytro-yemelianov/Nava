@@ -112,6 +112,9 @@ fn event_line(ev: &GameEvent, around: Around<'_>, loc: Locale) -> Option<String>
                 );
             (!paired).then(|| t("tui.miss", loc).to_string())
         }
+        GameEvent::DoorToggled {
+            told: Some(line), ..
+        } => Some(line.clone()),
         GameEvent::DoorToggled { new_state, .. } => match new_state {
             DoorState::Open => Some(Messages::door_opens(loc).to_string()),
             DoorState::Closed => Some(Messages::door_closes(loc).to_string()),

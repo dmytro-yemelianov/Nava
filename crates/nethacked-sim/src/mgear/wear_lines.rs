@@ -44,7 +44,7 @@ impl SimulationWorld {
         let newarm = self.distant_name(best, objnam::doname);
         let view = self.monster_view(mon);
         let line = Messages::mon_puts_on(&view, oldarm.as_deref(), &newarm, self.locale);
-        say(events, &line);
+        self.say_of(events, mon, &line);
         if autocurse {
             let who = monnam_cap(&view, self.locale);
             let item = self.simpleonames(best);

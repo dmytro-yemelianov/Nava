@@ -8,7 +8,7 @@ use nethacked_i18n::{objnam, Messages};
 use nethacked_types::ItemClass;
 
 use crate::events::GameEvent;
-use crate::world::{say, SimulationWorld};
+use crate::world::SimulationWorld;
 
 impl SimulationWorld {
     /// C `mpickgold(mon)`: `mon` takes the gold where it stands.
@@ -26,7 +26,7 @@ impl SimulationWorld {
         if self.options.verbose && self.cansee(at) && !self.arena.actors[mon].mon.isgd {
             let (view, is_gold) = (self.monster_view(mon), material == Some(Material::Gold));
             let line = Messages::mon_picks_up_gold(&view, is_gold, self.locale);
-            say(events, &line);
+            self.say_of(events, mon, &line);
         }
     }
 
@@ -66,7 +66,11 @@ impl SimulationWorld {
                 let name = self.distant_name(taken, objnam::doname);
                 if self.options.verbose {
                     let view = self.monster_view(mon);
-                    say(events, &Messages::mon_picks_up(&view, &name, self.locale));
+                    self.say_of(
+                        events,
+                        mon,
+                        &Messages::mon_picks_up(&view, &name, self.locale),
+                    );
                 }
             }
             self.arena.set_location(taken, ItemLocation::Limbo); // remove from floor

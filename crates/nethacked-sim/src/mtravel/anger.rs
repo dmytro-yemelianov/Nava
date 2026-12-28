@@ -73,7 +73,7 @@ impl SimulationWorld {
         if speaks {
             if self.couldsee(target.coord) {
                 let who = self.mon_nam(&target);
-                say(events, &Messages::gets_angry(&who, self.locale));
+                self.say_of(events, mon, &Messages::gets_angry(&who, self.locale));
             }
         } else {
             self.growl(mon, events);
@@ -193,7 +193,7 @@ impl SimulationWorld {
         let m = &self.arena.actors[mon];
         if m.mon.isshk || m.mon.ispriest || leader {
             if exclaimed {
-                say(events, &Messages::then_shrugs(&buf, self.locale));
+                self.say_of(events, mon, &Messages::then_shrugs(&buf, self.locale));
             }
             return;
         }
@@ -213,8 +213,9 @@ impl SimulationWorld {
             }
         }
         if !buf.is_empty() {
-            say(
+            self.say_of(
                 events,
+                mon,
                 &format!("{buf}{}", if needpunct { "." } else { "" }),
             );
         }
@@ -255,7 +256,7 @@ impl SimulationWorld {
         self.adjalign_with(-1, lim);
         if !exclaimed {
             let who = self.mon_nam(&self.arena.actors[mon]);
-            say(events, &Messages::gets_angry(&who, self.locale));
+            self.say_of(events, mon, &Messages::gets_angry(&who, self.locale));
         }
     }
 

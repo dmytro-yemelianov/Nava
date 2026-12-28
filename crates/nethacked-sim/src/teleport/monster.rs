@@ -140,7 +140,11 @@ impl SimulationWorld {
                 _ => MonLeavesBy::Other,
             };
             let view = self.monster_view(mon);
-            say(events, &Messages::suddenly_leaves(&view, by, self.locale));
+            self.say_of(
+                events,
+                mon,
+                &Messages::suddenly_leaves(&view, by, self.locale),
+            );
             if let Some(at) = trap {
                 self.seetrap(at);
             }
@@ -174,7 +178,11 @@ impl SimulationWorld {
         if self.is_botlevel() {
             if in_sight && tseen {
                 let view = self.monster_view(mon);
-                say(events, &Messages::avoids_the_hole(&view, hole, self.locale));
+                self.say_of(
+                    events,
+                    mon,
+                    &Messages::avoids_the_hole(&view, hole, self.locale),
+                );
             }
             return None;
         }
@@ -200,7 +208,7 @@ impl SimulationWorld {
             // S_ELEMENTAL
             if in_sight && mdat.is_some_and(|d| d.glyph != 'E') {
                 let view = self.monster_view(mon);
-                say(events, &Messages::seems_to_shimmer(&view, self.locale));
+                self.say_of(events, mon, &Messages::seems_to_shimmer(&view, self.locale));
                 self.seetrap(at);
             }
             return None;
@@ -225,7 +233,11 @@ impl SimulationWorld {
         // Angels, a shopkeeper or priest inside his own special room
         if self.mon_has_amulet(mon) || self.in_endgame() || (forced && self.onscary(nowhere, mon)) {
             if in_sight {
-                say(events, &Messages::muse_seems_disoriented(&view, true, loc));
+                self.say_of(
+                    events,
+                    mon,
+                    &Messages::muse_seems_disoriented(&view, true, loc),
+                );
             }
             return None;
         }
@@ -235,7 +247,7 @@ impl SimulationWorld {
         let nlev = self.random_teleport_level();
         if nlev == self.cur_depth() {
             if in_sight {
-                say(events, &Messages::shudders_for_a_moment(&view, loc));
+                self.say_of(events, mon, &Messages::shudders_for_a_moment(&view, loc));
             }
             return None;
         }

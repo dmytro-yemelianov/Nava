@@ -475,7 +475,7 @@ impl SimulationWorld {
     ) {
         self.shieldeff_on(mon, events);
         let line = Messages::mon_feels(&self.monster_view(mon), felt, self.locale);
-        say(events, &line);
+        self.say_of(events, mon, &line);
         self.golemeffects(mon, ad, tmp, events);
     }
 }

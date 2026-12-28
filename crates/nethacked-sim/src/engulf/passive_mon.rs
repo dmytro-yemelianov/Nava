@@ -90,13 +90,18 @@ impl SimulationWorld {
             let view = self.monster_view(mon);
             let yours = self.hero.upolyd();
             let who = nethacked_i18n::monnam::monnam_cap(&view, self.locale);
-            say(
+            self.say_of(
                 events,
+                mon,
                 &Messages::splashed_by_your_acid(&who, yours, self.hliquid("acid"), self.locale),
             );
             if self.resists_elem(mon, Prop::AcidRes) {
                 let who = nethacked_i18n::monnam::monnam_cap(&view, self.locale);
-                say(events, &Messages::touch_fails(Some(&who), 0, self.locale));
+                self.say_of(
+                    events,
+                    mon,
+                    &Messages::touch_fails(Some(&who), 0, self.locale),
+                );
                 tmp = 0;
             }
         } else {
@@ -137,7 +142,11 @@ impl SimulationWorld {
             return MAttk::HIT;
         }
         let view = self.monster_view(mon);
-        say(events, &Messages::mon_turns_to_stone(&view, self.locale));
+        self.say_of(
+            events,
+            mon,
+            &Messages::mon_turns_to_stone(&view, self.locale),
+        );
         self.attack.stoned = true;
         self.xkilled(mon, XKILL_NOMSG, events);
         if !self.deadmonster(mon) {
@@ -172,7 +181,7 @@ impl SimulationWorld {
             DamageType::Paralyze => return Err(self.passiveum_freezes(mon, tmp, events)),
             DamageType::Cold if resists(self, Prop::ColdRes) => (Felt::Chilly, true),
             DamageType::Cold => {
-                say(events, &feels(self, Felt::VeryCold));
+                self.say_of(events, mon, &feels(self, Felt::VeryCold));
                 let hero = self.player_id;
                 let heal = ((tmp + self.rn2(2) as i32) / 2) as u32;
                 let you = &mut self.arena.actors[hero];
@@ -190,10 +199,8 @@ impl SimulationWorld {
                 if !self.arena.actors[mon].mon.mstun {
                     self.arena.actors[mon].mon.mstun = true;
                     let g = self.mdat(mon).map_or(Gait::Walks, gait);
-                    say(
-                        events,
-                        &Messages::mon_staggers(&view, g, false, self.locale),
-                    );
+                    let line = Messages::mon_staggers(&view, g, false, self.locale);
+                    self.say_of(events, mon, &line);
                 }
                 return Ok(0);
             }
@@ -207,7 +214,7 @@ impl SimulationWorld {
             self.passiveum_spares(mon, (pattk.ad, tmp), felt, events);
             return Ok(0);
         }
-        say(events, &feels(self, felt));
+        self.say_of(events, mon, &feels(self, felt));
         Ok(tmp)
     }
 
@@ -223,7 +230,11 @@ impl SimulationWorld {
         tmp = tmp.min(127);
         let view = self.monster_view(mon);
         if self.youmonst_data().and_then(|d| d.id) != Some(Pm::FLOATING_EYE) {
-            say(events, &Messages::frozen_by_your(&view, false, self.locale));
+            self.say_of(
+                events,
+                mon,
+                &Messages::frozen_by_your(&view, false, self.locale),
+            );
             self.paralyze_monst(mon, tmp);
             return MAttk::AGR_DONE;
         }
@@ -250,7 +261,11 @@ impl SimulationWorld {
                 if self.mon_reflects_say(mon, line, events) {
                     return MAttk::HIT;
                 }
-                say(events, &Messages::frozen_by_your(&view, true, self.locale));
+                self.say_of(
+                    events,
+                    mon,
+                    &Messages::frozen_by_your(&view, true, self.locale),
+                );
                 self.paralyze_monst(mon, tmp);
                 return MAttk::AGR_DONE;
             }
@@ -398,7 +413,7 @@ impl SimulationWorld {
             DamageType::Cold if resists(self, Prop::ColdRes) => (Felt::Chilly, true),
             DamageType::Cold => {
                 if seen {
-                    say(events, &feels(self, Felt::VeryCold));
+                    self.say_of(events, magr, &feels(self, Felt::VeryCold));
                 }
                 self.healmon(mdef, tmp / 2, tmp / 2);
                 let m = &self.arena.actors[mdef];
@@ -412,7 +427,8 @@ impl SimulationWorld {
                     self.arena.actors[magr].mon.mstun = true;
                     if seen {
                         let g = self.mdat(magr).map_or(Gait::Walks, gait);
-                        say(events, &Messages::mon_staggers(&view, g, true, self.locale));
+                        let line = Messages::mon_staggers(&view, g, true, self.locale);
+                        self.say_of(events, magr, &line);
                     }
                 }
                 return Ok(0);
@@ -424,66 +440,11 @@ impl SimulationWorld {
             _ => return Ok(0),
         };
         if seen {
-            say(events, &feels(self, felt));
+            self.say_of(events, magr, &feels(self, felt));
             if element {
                 self.golemeffects(magr, pattk.ad, tmp, events);
             }
         }
         Ok(if element { 0 } else { tmp })
-    }
-
-    /// C `passivemm`'s `AD_PLYS`: a floating eye freezes the monster that
-    /// sees it, a gelatinous cube the one that touches it. False when the
-    /// attacker does not see the eye.
-    // C: part of mhitm.c passivemm
-    fn passivemm_freezes(
-        &mut self,
-        magr: ActorId,
-        mdef: ActorId,
-        mddat: &MonsterDef,
-        mut tmp: i32,
-        events: &mut Vec<GameEvent>,
-    ) -> bool {
-        tmp = tmp.min(127);
-        let seen = |w: &Self| w.canseemon(&w.arena.actors[magr]);
-        let (a, d) = (self.monster_view(magr), self.monster_view(mdef));
-        let named = nethacked_i18n::monnam::monnam_cap;
-        if mddat.id != Some(Pm::FLOATING_EYE) {
-            let who = named(&a, self.locale);
-            if seen(self) {
-                say(events, &Messages::mon_frozen_by(&who, &d, self.locale));
-            }
-            self.paralyze_monst(magr, tmp);
-            return true;
-        }
-        if self.rn2(4) == 0 {
-            tmp = 127;
-        }
-        let (ra, rd) = (&self.arena.actors[magr], &self.arena.actors[mdef]);
-        let madat = self.mdat(magr);
-        if ra.mon.mcansee
-            && madat.is_some_and(haseyes)
-            && rd.mon.mcansee
-            && (madat.is_some_and(perceives) || !rd.mon.minvis)
-        {
-            let eye = named(&d, self.locale);
-            let reflects = match seen(self) {
-                true => {
-                    let line =
-                        |o: &_, what: &str, loc| Messages::mon_gaze_reflected(&eye, o, what, loc);
-                    self.mon_reflects_say(magr, line, events)
-                }
-                false => self.mon_reflects(magr).is_some(),
-            };
-            if !reflects {
-                let who = named(&a, self.locale);
-                if seen(self) {
-                    say(events, &Messages::mon_frozen_by_gaze(&who, &d, self.locale));
-                }
-                self.paralyze_monst(magr, tmp);
-            }
-            return true;
-        }
-        false
     }
 }

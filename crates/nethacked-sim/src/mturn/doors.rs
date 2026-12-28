@@ -52,7 +52,7 @@ impl SimulationWorld {
                 let flows = ptr.and_then(|d| d.id) == Some(M::FOG_CLOUD) || glyph == 'y'; // S_LIGHT
                 let line =
                     Messages::mon_under_the_door(&self.monster_view(mon), flows, self.locale);
-                say(events, &line);
+                self.say_of(events, mon, &line);
             }
             return false;
         }
@@ -135,7 +135,7 @@ impl SimulationWorld {
         let locale = self.locale;
         if canseeit && self.canspotmon(&self.arena.actors[mon]) {
             let line = Messages::mon_at_door(&self.monster_view(mon), change, locale);
-            say(events, &line);
+            self.say_of(events, mon, &line);
         } else if canseeit {
             say(
                 events,

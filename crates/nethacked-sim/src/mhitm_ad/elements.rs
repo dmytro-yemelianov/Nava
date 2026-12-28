@@ -60,14 +60,21 @@ impl SimulationWorld {
         let view = self.monster_view(mdef);
         let how = on_fire(self.mdat(mdef), mattk.at);
         if sees {
-            say(events, &Messages::mon_is_on_fire(&view, how, self.locale));
+            // C: a plain pline for the hero's blow, pline_mon in the mhitm branch
+            let at = if by_hero { magr } else { mdef };
+            self.say_of(
+                events,
+                at,
+                &Messages::mon_is_on_fire(&view, how, self.locale),
+            );
         }
         if self.mdat(mdef).is_some_and(completelyburns) {
             // the life-saved case is hypothetical: life-saving doesn't work for golems
             let saved = self.mlifesaver(mdef).is_some();
             if sees {
-                say(
+                self.say_of(
                     events,
+                    if by_hero { magr } else { mdef },
                     &Messages::burns_completely(&view, saved, self.locale),
                 );
             } else if by_hero {
@@ -185,8 +192,9 @@ impl SimulationWorld {
         };
         if sees {
             let view = self.monster_view(mdef);
-            say(
+            self.say_of(
                 events,
+                if by_monster { mdef } else { magr },
                 &Messages::mon_struck_by(&view, e, by_monster, self.locale),
             );
         }

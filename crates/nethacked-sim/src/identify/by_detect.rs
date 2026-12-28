@@ -102,14 +102,14 @@ impl SimulationWorld {
         let m = &self.arena.actors[mtmp];
         if !self.canspotmon(m) {
             self.map_invisible(at);
-            say(ev, Messages::feel_unseen_monster(self.locale));
+            self.say_at(ev, at, Messages::feel_unseen_monster(self.locale));
         } else if !self.sensemon(m) {
             let view = self.monster_view(mtmp);
             let name = match tame(m) {
                 true => monnam::y_monnam(&view, self.locale),
                 false => monnam::a_monnam(&view, self.locale),
             };
-            say(ev, &Messages::find_monster(&name, self.locale));
+            self.say_at(ev, at, &Messages::find_monster(&name, self.locale));
         }
         1
     }
@@ -129,7 +129,11 @@ impl SimulationWorld {
             return unseen;
         }
         if via_warning && unseen {
-            say(ev, Messages::danger_sense(self.blind(), self.locale));
+            self.say_at(
+                ev,
+                self.arena.actors[mtmp].coord,
+                Messages::danger_sense(self.blind(), self.locale),
+            );
         }
         self.arena.actors[mtmp].mon.mundetected = false;
         true

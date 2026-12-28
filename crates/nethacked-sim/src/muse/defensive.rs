@@ -157,10 +157,12 @@ impl SimulationWorld {
         let mon = u.mon;
         if u.vismon {
             let view = self.monster_view(mon);
-            say(
-                events,
-                &Messages::uses_unicorn_horn(&view, otmp.is_some(), self.locale),
-            );
+            let line = Messages::uses_unicorn_horn(&view, otmp.is_some(), self.locale);
+            // C: pline_mon for a carried horn, pline_The for its own
+            match otmp {
+                Some(_) => self.say_of(events, mon, &line),
+                None => say(events, &line),
+            }
         }
         let m = &mut self.arena.actors[mon].mon;
         if !m.mcansee {
@@ -169,7 +171,7 @@ impl SimulationWorld {
             (m.mconf, m.mstun) = (false, false);
             if u.vismon {
                 let view = self.monster_view(mon);
-                say(events, &Messages::seems_steadier(&view, self.locale));
+                self.say_of(events, u.mon, &Messages::seems_steadier(&view, self.locale));
             }
         }
         2
@@ -181,7 +183,11 @@ impl SimulationWorld {
         if u.vismon {
             let view = self.monster_view(u.mon);
             let bugle = self.doname_observe(obj);
-            say(events, &Messages::mon_plays(&view, &bugle, self.locale));
+            self.say_of(
+                events,
+                u.mon,
+                &Messages::mon_plays(&view, &bugle, self.locale),
+            );
         } else if !self.deaf() && self.you_hear().is_some() {
             // decided: C plays Soundeffect: the engine has no sound library
             let how = self.hearing();
@@ -257,15 +263,20 @@ impl SimulationWorld {
         if self.mon_has_amulet(u.mon) || endgame {
             if u.vismon {
                 let view = self.monster_view(u.mon);
-                say(
+                self.say_of(
                     events,
+                    u.mon,
                     &Messages::muse_seems_disoriented(&view, true, self.locale),
                 );
             }
         } else if nlev == self.cur_depth() {
             if u.vismon {
                 let view = self.monster_view(u.mon);
-                say(events, &Messages::shudders_for_a_moment(&view, self.locale));
+                self.say_of(
+                    events,
+                    u.mon,
+                    &Messages::shudders_for_a_moment(&view, self.locale),
+                );
             }
         } else {
             let to = self.get_level(nlev);
@@ -389,8 +400,9 @@ impl SimulationWorld {
         }
         if u.vismon {
             let view = self.monster_view(mon);
-            say(
+            self.say_of(
                 events,
+                u.mon,
                 &Messages::mon_looks_healed(&view, line, self.locale),
             );
         }
@@ -425,8 +437,9 @@ impl SimulationWorld {
         } else if (self.mon_has_amulet(mon) || w_tower) && self.rn2(3) == 0 {
             if vismon {
                 let view = self.monster_view(mon);
-                say(
+                self.say_of(
                     events,
+                    mon,
                     &Messages::muse_seems_disoriented(&view, false, self.locale),
                 );
             }

@@ -323,7 +323,8 @@ impl SimulationWorld {
             };
             Messages::teleports_into_sight(&who, place, appearmsg, self.blind(), self.locale)
         };
-        say(events, &line);
+        // C: set_msg_xy before all three
+        self.say_at(events, to, &line);
     }
 
     /// C `if (!tele_restrict(mon)) (void) rloc(mon, RLOC_MSG);`: a thief, a

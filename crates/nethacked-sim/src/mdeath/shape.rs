@@ -10,7 +10,7 @@ use crate::events::GameEvent;
 use crate::makemon::{mbirth_limit, MAXMONNO, STRAT_WAITFORU};
 use crate::mgear::species::attacktype;
 use crate::mkobj::species::Mndx;
-use crate::world::{say, SimulationWorld};
+use crate::world::SimulationWorld;
 
 /// C `NO_NC_FLAGS` (hack.h:1462).
 pub const NO_NC_FLAGS: u32 = 0;
@@ -263,14 +263,15 @@ impl SimulationWorld {
         if !self.canspotmon(&self.arena.actors[mon]) {
             // can't see or sense it now
             if seenorsensed {
-                say(events, &Messages::mon_disappears(oldname, self.locale));
+                self.say_of(events, mon, &Messages::mon_disappears(oldname, self.locale));
             }
             self.usmellmon(self.monsndx(mon), events);
         } else if !seenorsensed {
-            say(events, &Messages::mon_appears(&view, self.locale));
+            self.say_of(events, mon, &Messages::mon_appears(&view, self.locale));
         } else {
-            say(
+            self.say_of(
                 events,
+                mon,
                 &Messages::mon_turns_into(oldname, &view, self.locale),
             );
         }

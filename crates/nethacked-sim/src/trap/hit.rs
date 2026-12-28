@@ -63,7 +63,11 @@ impl SimulationWorld {
         if !strike {
             if let Some(obj) = seen {
                 let (who, what) = (self.monster_view(mon), self.doname_observe(obj));
-                say(events, &Messages::almost_hit_by(&who, &what, self.locale));
+                self.say_of(
+                    events,
+                    mon,
+                    &Messages::almost_hit_by(&who, &what, self.locale),
+                );
             }
         } else {
             let harmless = obj.is_some_and(|o| {
@@ -74,8 +78,9 @@ impl SimulationWorld {
             });
             if let Some(obj) = seen {
                 let (who, what) = (self.monster_view(mon), self.doname_observe(obj));
-                say(
+                self.say_of(
                     events,
+                    mon,
                     &Messages::hit_by(&who, &what, harmless, self.locale),
                 );
             }
@@ -189,7 +194,7 @@ impl SimulationWorld {
             };
             let (view, corpse) = (self.monster_view(mon), self.corpse_xname(mwep, "", the));
             let line = Messages::mon_touches_corpse(arg, &view, &corpse, self.locale);
-            say(events, &line);
+            self.say_of(events, mon, &line);
         }
         self.minstapetrify(mon, byplayer, events);
         // if life-saved, might not be able to continue wielding

@@ -192,6 +192,7 @@ fn diagonal_bump_into_closed_door_opens_it_like_c_autoopen() {
     // hack.c:1074-1100: the closed door is auto-opened before the diagonal
     // test; the hero stays, so C `context.move` is 0 (hack.c:1111).
     let opened = GameEvent::DoorToggled {
+        told: None,
         coord: d,
         new_state: DoorState::Open,
     };

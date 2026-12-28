@@ -424,7 +424,9 @@ impl SimulationWorld {
         if !r.forcemiss && self.zap_hit(uac, None) {
             r.range -= 2;
             let fltxt = self.flash_str(r.fltyp, false);
-            say(events, &Messages::ray_hits_you(&fltxt, self.locale));
+            // C: pline_dir(xytodir(-dx, -dy))
+            let line = Messages::ray_hits_you(&fltxt, self.locale);
+            self.say_dir(events, (-r.dx, -r.dy), &line);
             if self.h_or_e(Prop::Reflecting) {
                 self.shieldeff_hero(events);
                 if !self.blind() {

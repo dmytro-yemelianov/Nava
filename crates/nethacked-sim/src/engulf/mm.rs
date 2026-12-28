@@ -214,7 +214,7 @@ impl SimulationWorld {
         }
         if seen(self) {
             let view = self.monster_view(magr);
-            say(events, &Messages::turned_to_stone(&view, self.locale));
+            self.say_of(events, magr, &Messages::turned_to_stone(&view, self.locale));
         }
         self.monstone(magr, events);
         let dead = self.deadmonster(magr);

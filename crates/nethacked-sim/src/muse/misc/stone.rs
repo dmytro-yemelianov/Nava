@@ -75,8 +75,9 @@ impl SimulationWorld {
             let name = self.distant_name(obj, objnam::doname);
             self.arena.items[obj].quantity = quan;
             let view = self.monster_view(mon);
-            say(
+            self.say_of(
                 events,
+                mon,
                 &Messages::mon_consumes(&view, potion, tinned, &name, self.locale),
             );
         } else if let Some(hear) = self.you_hear().filter(|_| !self.deaf()) {
@@ -107,12 +108,12 @@ impl SimulationWorld {
         m.hp = m.hp.saturating_sub(dmg);
         let view = self.monster_view(mon);
         if vis {
-            say(events, &Messages::stomach_acid(&view, self.locale));
+            self.say_of(events, mon, &Messages::stomach_acid(&view, self.locale));
         }
         if !self.deadmonster(mon) {
             return false;
         }
-        say(events, &Messages::mon_dies_of_it(&view, self.locale));
+        self.say_of(events, mon, &Messages::mon_dies_of_it(&view, self.locale));
         if by_you {
             // credit and blame for the hero, but not her pacifism
             self.xkilled(mon, XKILL_NOMSG | XKILL_NOCONDUCT, events);
@@ -136,10 +137,13 @@ impl SimulationWorld {
         let (vis, stoning, lizard) = how;
         let view = self.monster_view(mon);
         if stoning && vis {
-            say(
-                events,
-                &Messages::mon_limber(&view, self.hallucination(), self.locale),
-            );
+            let art = self.hallucination();
+            let line = Messages::mon_limber(&view, art, self.locale);
+            // C: pline for the ruined piece of art, pline_mon for the limber one
+            match art {
+                true => say(events, &line),
+                false => self.say_of(events, mon, &line),
+            }
         }
         let quiet = self
             .mdat(mon)
@@ -148,7 +152,7 @@ impl SimulationWorld {
         if lizard && (m.mconf || m.mstun) {
             (m.mconf, m.mstun) = (false, false);
             if vis && !quiet {
-                say(events, &Messages::mon_steadier(&view, self.locale));
+                self.say_of(events, mon, &Messages::mon_steadier(&view, self.locale));
             }
         }
         let moves = self.scheduler.turn as i64;

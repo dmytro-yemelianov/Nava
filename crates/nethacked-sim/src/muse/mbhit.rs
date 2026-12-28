@@ -244,7 +244,7 @@ impl SimulationWorld {
         if self.arena.actors[m].mon.ispriest && temple {
             if self.cansee(at) {
                 let view = self.monster_view(m);
-                say(events, &Messages::resists_the_magic(&view, self.locale));
+                self.say_of(events, m, &Messages::resists_the_magic(&view, self.locale));
             }
         } else if !self.tele_restrict(m, events) {
             self.rloc(m, RLOC_MSG, events);

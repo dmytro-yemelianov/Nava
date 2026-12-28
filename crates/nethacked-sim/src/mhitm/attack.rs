@@ -158,7 +158,12 @@ impl SimulationWorld {
         } else {
             Messages::suddenly_notice(&a_monnam(&view, self.locale), self.locale)
         };
-        say(events, &line);
+        // C: pline_mon for the one that emerges from hiding only
+        let hid = self.last_msg(events) == PlnMsg::HideUnder && m_id == self.attack.last_hider;
+        match hid && !self.unaware() {
+            true => self.say_of(events, mdef, &line),
+            false => say(events, &line),
+        }
     }
 
     /// C mattackm: slot `i` of the loop, its attack and what follows it;

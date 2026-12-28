@@ -109,8 +109,9 @@ impl SimulationWorld {
                 mhm.damage = 0; // hitflags |= M_ATTK_MISS
             } else {
                 self.set_ustuck(Some(magr));
-                say(
+                self.say_of(
                     events,
+                    magr,
                     &Messages::grabs_you(&self.monster_view(magr), self.locale),
                 );
                 mhm.hitflags = mhm.hitflags | MAttk::HIT;
@@ -137,7 +138,7 @@ impl SimulationWorld {
             mhm.damage = 1;
             let line =
                 Messages::hits_you_with_corpse(&self.monster_view(magr), &species, self.locale);
-            say(events, &line);
+            self.say_of(events, magr, &line);
             if self.uprop(Prop::Stoned).intrinsic == 0 && self.do_stone_u(magr, events) != 0 {
                 mhm.hitflags = MAttk::HIT;
                 mhm.done = true;
@@ -310,7 +311,11 @@ impl SimulationWorld {
                     let same = (mdef == magr).then(|| self.pronoun_sex(mdef));
                     let whom = mon_nam_too(&self.monster_view(mdef), same, self.locale);
                     let who = self.monster_view(magr);
-                    say(events, &Messages::mon_hits_mon(&who, &whom, self.locale));
+                    self.say_of(
+                        events,
+                        magr,
+                        &Messages::mon_hits_mon(&who, &whom, self.locale),
+                    );
                 }
                 mhm.hitflags = mhm.hitflags | MAttk::HIT;
             }

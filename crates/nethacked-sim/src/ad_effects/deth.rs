@@ -21,7 +21,7 @@ impl SimulationWorld {
     ) {
         let rec = self.arena.actors[magr].clone();
         let who = self.mon_nam(&rec);
-        say(events, &Messages::deadly_touch(&who, self.locale));
+        self.say_of(events, magr, &Messages::deadly_touch(&who, self.locale));
         if self.youmonst_data().is_some_and(is_undead) {
             // still does some damage
             mhm.damage = (mhm.damage + 1) / 2;
