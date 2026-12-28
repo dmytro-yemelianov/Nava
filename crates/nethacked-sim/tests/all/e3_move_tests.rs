@@ -1,7 +1,7 @@
 //! M9 E3: what the monster's move did otherwise than C (F242), and what comes after a question
 //! asked inside it (F234).
 
-use nethacked_data::MonsterSpeciesId as M;
+use nethacked_data::{MonsterSpeciesId as M, Prop};
 
 #[allow(dead_code)]
 #[path = "support/one_hero.rs"]
@@ -9,7 +9,7 @@ mod one_hero;
 #[path = "support/walk.rs"]
 mod walk;
 
-use walk::{at, room, spawn};
+use walk::{at, grant, room, spawn, HERO};
 
 // C: monmove.c m_move_aggress
 #[test]
@@ -29,4 +29,24 @@ fn a_defender_that_strikes_back_never_owes_movement() {
         }
         assert!(paid > 0, "{before}");
     }
+}
+
+// C: monmove.c dochug
+#[test]
+fn conflict_asks_nothing_of_a_peaceful_one_that_has_done_its_move() {
+    let draws = |conflict: bool| {
+        let mut w = room();
+        one_hero::dice(&mut w, 1);
+        if conflict {
+            grant(&mut w, Prop::Conflict);
+        }
+        let dwarf = spawn(&mut w, M::DWARF, at(HERO.0 + 1, HERO.1));
+        w.arena.actors[dwarf].is_peaceful = true;
+        w.arena.actors[dwarf].mon.meating = 5; // `m_move`: MMOVE_DONE
+        let before = w.rng.get_word_pos();
+        w.dochugw(dwarf, true, &mut Vec::new());
+        assert_eq!(w.arena.actors[dwarf].mon.meating, 4);
+        w.rng.get_word_pos() - before
+    };
+    assert_eq!(draws(true), draws(false));
 }

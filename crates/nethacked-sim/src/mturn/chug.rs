@@ -392,8 +392,8 @@ impl SimulationWorld {
         events: &mut Vec<GameEvent>,
     ) -> bool {
         let peaceful = self.arena.actors[mon].is_peaceful;
-        let hostile = !peaceful || (self.conflict() && !self.resist_conflict(mon));
-        if moved.status != MMove::Done && hostile {
+        let mut hostile = || !peaceful || (self.conflict() && !self.resist_conflict(mon));
+        if moved.status != MMove::Done && hostile() {
             let ready = (reach.inrange && !reach.scared) || moved.panicattk;
             let hero_hp = self.arena.actors.get(self.player_id).map_or(0, |p| p.hp);
             if ready
