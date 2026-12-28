@@ -1,25 +1,26 @@
 # Status
 
-**v0.20.0 is released** (2026-12-28). Next: the measurements for M9, which change no code of the game, then the plan of 1.0: [what it still needs](roadmap.md#what-10-still-needs).
-Latest release: [v0.20.0](https://github.com/dmytro-yemelianov/NetHackED/releases/tag/v0.20.0) (M8d, [PR #101](https://github.com/dmytro-yemelianov/NetHackED/pull/101); [plan](superpowers/plans/2026-12-28-m8d-nh501.md)). The board below is M8d's.
-The board of M8c is in the git history (`5058b6950`); its reports are in `~/.cache/nethacked-m8c/reports/`.
+**In flight: M8e, release 1.0** ([plan](superpowers/plans/2026-12-29-m8e-v1.md)): every recorded difference closed or decided, the quest in Ukrainian. The [measurements for M9](m9-measurements.md) are taken.
+Latest release: [v0.20.0](https://github.com/dmytro-yemelianov/NetHackED/releases/tag/v0.20.0) (M8d, [PR #101](https://github.com/dmytro-yemelianov/NetHackED/pull/101); [plan](superpowers/plans/2026-12-28-m8d-nh501.md)).
+The board of M8d is in the git history (`a0e839372`).
 
 | Task | Lane | Model | State | Commit | Note |
 |---|---|---|---|---|---|
-| P | orchestrator | Opus | done | | |
-| P review | orchestrator | Opus | done | | 55 findings, 54 confirmed and put into the plan |
-| K1 | oracle | Sonnet | done | | 4897 scenes changed, 269 tests wait for the cards |
-| X1 | sim | Opus | done | | |
-| T1 | rest | Opus | done | | |
-| T2 | rest | Opus | done | | |
-| W1 | beasts | Opus | done | | |
-| W2 | beasts | Opus | done | | |
-| G1 | mode | Opus | done | | |
-| G2 | mode | Opus | done | | |
-| Y1 | beasts | Opus | done | | |
-| Y2 | rest | Sonnet | done | | |
-| F1 | surface | Sonnet | done | | |
-| Z1 | sim | Sonnet | done | | |
+| P | orchestrator | Opus | done | |  |
+| P review | orchestrator | Opus | done | | 54 findings confirmed and put into the plan |
+| R1 | bones | Sonnet | running | |  |
+| Q1 | lore | Sonnet | running | |  |
+| E0 | rest | Opus | running | |  |
+| E3 | beasts | Opus | running | |  |
+| K1 | oracle | Sonnet | running | |  |
+| Q2 | lore | Sonnet | waits | |  |
+| Q3 | book | Sonnet | waits | |  |
+| E1 | rest | Opus | waits | |  |
+| E2 | rest | Opus | waits | |  |
+| U1 | surface | Sonnet | waits | |  |
+| U2 | surface | Sonnet | waits | |  |
+| U3 | surface | Sonnet | waits | |  |
+| Z1 | sim | Sonnet | waits | |  |
 
 ## Open, for later milestones
 

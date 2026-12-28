@@ -25,6 +25,10 @@ Missing calls: observable (the callee or what it calls draws, prints or asks, so
 | Owner | Reached unported functions | C lines |
 |---|---:|---:|
 
+### E0
+
+0 ports, 0 ported, 0 missing calls, 0 unported functions reached.
+
 ### E1
 
 0 ports, 0 ported, 0 missing calls, 0 unported functions reached.
@@ -50,6 +54,10 @@ Missing calls: observable (the callee or what it calls draws, prints or asks, so
 0 ports, 0 ported, 0 missing calls, 0 unported functions reached.
 
 ### Q3
+
+0 ports, 0 ported, 0 missing calls, 0 unported functions reached.
+
+### R1
 
 0 ports, 0 ported, 0 missing calls, 0 unported functions reached.
 
