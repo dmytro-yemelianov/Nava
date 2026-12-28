@@ -21,7 +21,7 @@ use crate::throw::closed_door;
 use crate::uhitm::Shown;
 use crate::world::SimulationWorld;
 
-mod checkfile;
+pub(crate) mod checkfile;
 pub use checkfile::InfoStep;
 mod describe;
 mod idtrap;

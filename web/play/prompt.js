@@ -334,7 +334,8 @@ export function menuWindow() {
       lines.push(it.text);
       kinds.push(it.heading ? 'heading' : 'plain');
     } else {
-      const mark = r.ticked === null ? '-' : r.ticked === 0 ? '*' : '#';
+      const unticked = it.preselected ? '+' : '-';
+      const mark = r.ticked === null ? unticked : r.ticked === 0 ? '*' : '#';
       lines.push(`${r.letter} ${mark} ${it.text}`);
       kinds.push('row');
     }

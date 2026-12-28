@@ -17,16 +17,6 @@ fn act(w: &mut SimulationWorld, action: ActionAst) -> Vec<GameEvent> {
     w.step_player_action(action)
 }
 
-fn pages(events: &[GameEvent]) -> Vec<&[String]> {
-    fn page(e: &GameEvent) -> Option<&[String]> {
-        match e {
-            GameEvent::Page { lines, .. } => Some(lines),
-            _ => None,
-        }
-    }
-    events.iter().filter_map(page).collect()
-}
-
 /// Asks for help, and picks the row that has `words`.
 fn help_about(w: &mut SimulationWorld, words: &str) -> Vec<GameEvent> {
     act(w, ActionAst::Help);
@@ -55,10 +45,10 @@ fn a_text_of_the_help_is_shown_by_its_name() {
 #[test]
 fn the_commands_of_debug_mode_are_not_listed() {
     let mut w = pack::hero();
-    let events = help_about(&mut w, "extended commands");
-    let pages = pages(&events);
-    let names: Vec<_> = { pages[0].iter() }
-        .filter_map(|l| l.split_whitespace().next())
+    help_about(&mut w, "extended commands");
+    let view = w.pending_question().expect("the list of commands");
+    let names: Vec<_> = { view.heads.iter() }
+        .filter_map(|(_, l)| l.split_whitespace().next())
         .collect();
     assert!(names.contains(&"chat") && names.contains(&"repeat"));
     assert!(!names.iter().any(|n| n.starts_with("wiz")));

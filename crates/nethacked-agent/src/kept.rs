@@ -2,8 +2,11 @@
 //! line. The engine's setter reads them; the few that only draw the screen are read here.
 
 use nethacked_sim::options::{option_of, NewGameOptions, SetOutcome};
-use nethacked_sim::SimulationWorld;
+use nethacked_sim::{Coord, SimulationWorld};
 use nethacked_types::Locale;
+
+use crate::screen::Screen;
+use crate::session::AgentSession;
 
 /// The options the frontends draw, each with its value when nothing is set.
 pub const DRAWN: [(&str, bool); 4] = [
@@ -174,6 +177,24 @@ fn sorted(lines: &[String]) -> Vec<String> {
     let mut lines = lines.to_vec();
     lines.sort();
     lines
+}
+
+impl AgentSession {
+    /// The screen as a frontend draws it: `pet` marks what it highlights, a
+    /// pet with `hilite_pet` and a pile with `hilite_pile`.
+    // C: wintty.c tty_print_glyph (MG_PET, MG_OBJPILE)
+    pub fn drawn_screen(&self) -> Screen {
+        let (world, pets) = (self.world(), self.draws("hilite_pet"));
+        let mut screen = self.screen();
+        for (y, row) in screen.rows.iter_mut().enumerate() {
+            for (x, cell) in row.iter_mut().enumerate() {
+                let at = Coord::new_unchecked(x, y);
+                let pile = world.options.shows.hilite_pile && world.shows_pile(at, cell.kind);
+                cell.pet = cell.pet && pets || pile;
+            }
+        }
+        screen
+    }
 }
 
 #[cfg(test)]

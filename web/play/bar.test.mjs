@@ -82,3 +82,9 @@ test('a menu keeps its pages, its page tick and its counts', () => {
   assert.deepEqual(keys(barFor(menu('One', null), words)), ['Enter', 'Escape']);
   assert.equal(barFor(menu('None', null), words).pad.length, 0);
 });
+
+test('a direction has `_` only where the question takes a far square', () => {
+  const at = (id) => keys(barFor(state({ mode: 'prompt', pending: { kind: 'Direction', prompt: { id, kind: 'Direction' }, view: {} } }), words));
+  assert.deepEqual(at('getdir:therecmdmenu'), ['?', '_', 'Escape']);
+  assert.deepEqual(at('getdir:kick'), ['?', 'Escape']);
+});

@@ -391,7 +391,9 @@ impl SimulationWorld {
             },
             Tile::Wall { .. } | Tile::SecretDoor { .. } => self.wall_sym(c, seenv),
             Tile::Room => S_room,
+            // C: display.c newsym darkens it again out of sight
             Tile::Corr if self.level.waslit(c) => S_litcorr,
+            Tile::Corr if self.options.shows.lit_corridor && self.cansee(c) => S_litcorr,
             Tile::Corr => S_corr,
             Tile::Door { state, .. } => door_sym(*state, horizontal),
             Tile::Stairs { up: true } => S_upstair,

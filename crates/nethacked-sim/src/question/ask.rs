@@ -14,6 +14,7 @@ use crate::actions::DropRest;
 use crate::cmd_menu::MenuCmd;
 use crate::cmdq::{Behind, Canned};
 use crate::events::GameEvent;
+use crate::help::ExtList;
 use crate::menus::{MenuObj, Pick};
 use crate::pager::InfoStep;
 use crate::shk::PayEach;
@@ -104,6 +105,8 @@ pub enum Then {
     },
     /// `?`: its menu.
     HelpMenu,
+    /// `#?`: its menu, or the phrase to search for.
+    ExtList { list: ExtList },
     /// `&`: the key.
     WhatDoes,
     /// `#therecmdmenu`: the way to the square.
@@ -291,6 +294,7 @@ impl SimulationWorld {
                 self.answer_more_info(steps, again, said == Said::Yes, events);
             }
             Then::HelpMenu => self.help_picked(said, events),
+            Then::ExtList { list } => self.ext_list_answered(list, said),
             Then::WhatDoes => self.whatdoes_told(said, events),
             Then::ThereWay => self.there_way_told(said, events),
             Then::SquareMenu { at, picks } => {

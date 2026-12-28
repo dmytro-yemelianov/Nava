@@ -82,7 +82,7 @@ pub fn screen_with(world: &SimulationWorld, perception: Perception) -> Screen {
         Some(view) => browse::screen(world, &view, perception),
         None => swallowed(world).unwrap_or_else(|| perceived(world, perception)),
     };
-    if on_rogue_level(world) {
+    if on_rogue_level(world) || !world.options.shows.color {
         let cells = screen.rows.iter_mut().flatten();
         cells.for_each(|c| c.color = NO_COLOR);
     }

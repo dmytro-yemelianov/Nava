@@ -209,10 +209,8 @@ impl SimulationWorld {
         // not modelled: impossible("mdamageu for negative damage? (%d)") (none)
         let n = n.max(0);
         // not modelled: disp.botl, the status line is drawn every step (M3)
-        // not modelled: showdamage(n), iflags.showdamage is an option the engine has not (M3)
-
         // u.mh -= n, or u.uhp -= n; the form that dies rehumanizes
-        let died = self.damage_hero(n, events);
+        let died = self.damage_hero(n, true, events);
         let p = &mut self.arena.actors[self.player_id];
         p.hp = p.hp.min(p.max_hp); // u.mh > u.mhmax, u.uhp > u.uhpmax
         Self::sync_hero_form_from_actor(&mut self.hero, p);

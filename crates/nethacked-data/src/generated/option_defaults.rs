@@ -169,6 +169,16 @@ pub const TOMBSTONE: bool = true;
 pub const TOPTENWIN: bool = false;
 /// The default of the option `tutorial` (C `flags.tutorial`).
 pub const TUTORIAL: bool = true;
+/// The default of the option `color` (C `iflags.wc_color`).
+pub const COLOR: bool = true;
+/// The default of the option `dark_room` (C `flags.dark_room`).
+pub const DARK_ROOM: bool = true;
+/// The default of the option `hilite_pile` (C `iflags.hilite_pile`).
+pub const HILITE_PILE: bool = false;
+/// The default of the option `lit_corridor` (C `flags.lit_corridor`).
+pub const LIT_CORRIDOR: bool = false;
+/// The default of the option `showdamage` (C `iflags.showdamage`).
+pub const SHOWDAMAGE: bool = false;
 
 /// The options the engine keeps, in the order of the plan (include/optlist.h).
 pub static OPTION_INFO: &[OptionInfo] = &[
@@ -237,6 +247,11 @@ pub static OPTION_INFO: &[OptionInfo] = &[
     OptionInfo { name: "tombstone", compound: false, section: "Advanced", description: "show tombstone when your character dies", negate_ok: true, start_only: false, min_match: 3, alias: "" },
     OptionInfo { name: "toptenwin", compound: false, section: "Advanced", description: "show top scores in window", negate_ok: true, start_only: false, min_match: 3, alias: "" },
     OptionInfo { name: "tutorial", compound: false, section: "Advanced", description: "ask if you want the tutorial", negate_ok: true, start_only: true, min_match: 3, alias: "" },
+    OptionInfo { name: "color", compound: false, section: "Map", description: "use color in map", negate_ok: true, start_only: false, min_match: 3, alias: "colour" },
+    OptionInfo { name: "dark_room", compound: false, section: "Advanced", description: "show floor outside line of sight differently", negate_ok: true, start_only: false, min_match: 3, alias: "" },
+    OptionInfo { name: "hilite_pile", compound: false, section: "Map", description: "highlight piles of items", negate_ok: true, start_only: false, min_match: 9, alias: "" },
+    OptionInfo { name: "lit_corridor", compound: false, section: "Advanced", description: "show dark corridors as lit if in sight", negate_ok: true, start_only: false, min_match: 3, alias: "" },
+    OptionInfo { name: "showdamage", compound: false, section: "Advanced", description: "show damage hero takes in message line", negate_ok: true, start_only: false, min_match: 5, alias: "" },
 ];
 
 /// C `paranoia[]` (src/options.c).

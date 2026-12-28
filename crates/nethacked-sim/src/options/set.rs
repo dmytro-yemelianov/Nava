@@ -335,7 +335,7 @@ pub(super) fn flag<'a>(
         "nudist" => &mut r.nudist,
         "pauper" => &mut r.pauper,
         "reroll" => &mut r.reroll,
-        _ => return None,
+        _ => return o.shows.flag(name),
     })
 }
 

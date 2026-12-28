@@ -74,7 +74,7 @@ impl SimulationWorld {
         if b.uhurt == 2 && damu > 0 {
             events.push(GameEvent::HeroHurt);
         }
-        if b.uhurt == 2 && self.damage_hero(damu, events) {
+        if b.uhurt == 2 && self.damage_hero(damu, false, events) {
             self.boom_hero_dies(b, caught, events);
         }
         self.exercise(Attr::Str, false, events);

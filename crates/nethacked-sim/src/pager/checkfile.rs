@@ -90,7 +90,7 @@ fn simplified(name: &str) -> String {
 
 /// C `pmatch(patrn, strng)`: `*` stands for any run of characters, `?` for one.
 // C: strutil.c pmatch
-fn pmatch(pattern: &str, text: &str) -> bool {
+pub(crate) fn pmatch(pattern: &str, text: &str) -> bool {
     let mut rest = pattern.chars();
     match rest.next() {
         None => text.is_empty(),

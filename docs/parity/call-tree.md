@@ -10,12 +10,12 @@ Missing calls: observable (the callee or what it calls draws, prints or asks, so
 
 | Milestone of the file | Functions | Ported | Unported | Unported C lines | Missing calls: observable | silent |
 |---|---:|---:|---:|---:|---:|---:|
-| done | 3222 | 2846 | 376 | 9,707 | 369 | 807 |
+| done | 3222 | 2848 | 374 | 9,666 | 374 | 808 |
 | M6b | 338 | 320 | 18 | 541 | 6 | 57 |
 | M6c | 72 | 70 | 2 | 30 | 3 | 29 |
-| M8 | 214 | 158 | 56 | 1,357 | 2 | 57 |
-| ui | 1234 | 303 | 931 | 24,461 | 29 | 110 |
-| **all** | 5080 | 3697 | 1383 | 36,096 | 409 | 1060 |
+| M8 | 214 | 159 | 55 | 1,349 | 2 | 58 |
+| ui | 1234 | 304 | 930 | 24,356 | 29 | 110 |
+| **all** | 5080 | 3701 | 1379 | 35,942 | 414 | 1062 |
 
 ## The plan's tree (M8c)
 
@@ -251,6 +251,7 @@ Silent calls are in italics.
 | cmd.c `confdir` | `u_maybe_impaired` |
 | cmd.c `do_repeat` | *`cmdq_clear`* |
 | cmd.c `do_reqmenu` | `cmd_from_func` |
+| cmd.c `doc_extcmd_flagstr` | *`accept_menu_prefix`*, `cmd_from_func`, `do_reqmenu` (callback) |
 | cmd.c `dolookaround` | *`isok`* |
 | cmd.c `getdir` | *`cmdq_add_key`*, *`dxdy_moveok`*, *`xytodir`* |
 | cmd.c `key2extcmddesc` | *`movecmd`* |
@@ -451,7 +452,7 @@ Silent calls are in italics.
 | engrave.c `wipe_engr_at` | *`is_ice`* |
 | exper.c `experience` | *`find_mac`* |
 | exper.c `losexp` | *`minuhpmax`* |
-| explode.c `explode` | *`In_hell`*, *`In_mines`*, *`on_level`* |
+| explode.c `explode` | *`In_hell`*, *`In_mines`*, *`on_level`*, `rehumanize` |
 | explode.c `mon_explodes` | *`Mgender`* |
 | fountain.c `dipfountain` | *`exist_artifact`*, *`money_cnt`* |
 | fountain.c `dryup` | *`get_iter_mons`* |
@@ -475,6 +476,7 @@ Silent calls are in italics.
 | hack.c `handle_tip` | `cmd_from_func` |
 | hack.c `is_valid_travelpt` | *`isok`* |
 | hack.c `lookaround` | *`is_pool_or_lava`* |
+| hack.c `losehp` | `rehumanize` |
 | hack.c `monster_nearby` | *`isok`* |
 | hack.c `moverock_core` | *`on_level`* |
 | hack.c `near_capacity` | `calc_capacity` |
@@ -545,6 +547,7 @@ Silent calls are in italics.
 | mhitu.c `gulpmu` | *`incr_itimeout`* |
 | mhitu.c `hitmu` | *`minuhpmax`* |
 | mhitu.c `mattacku` | *`dmgtype_fromattack`*, *`find_mac`*, *`hard_helmet`*, *`is_art`*, *`on_level`*, *`sticks`*, *`which_armor`*, `killed` |
+| mhitu.c `mdamageu` | `rehumanize` |
 | mklev.c `clear_level_structures` | *`stairway_free_all`* |
 | mklev.c `dosdoor` | *`on_level`* |
 | mklev.c `fill_ordinary_room` | *`on_level`* |
@@ -691,6 +694,7 @@ Silent calls are in italics.
 | options.c `optfn_sortvanquished` | `set_vanq_order` |
 | pager.c `add_cmap_descr` | *`on_level`* |
 | pager.c `do_screen_description` | *`In_hell`*, *`In_mines`* |
+| pager.c `dohelp` | *`domenucontrols` (table)* |
 | pager.c `ice_descr` | *`db_under_typ`* |
 | pager.c `look_at_monster` | *`Mgender`*, *`dmgtype_fromattack`*, *`sticks`* |
 | pager.c `look_engrs` | *`In_hell`*, *`In_mines`*, *`on_level`* |

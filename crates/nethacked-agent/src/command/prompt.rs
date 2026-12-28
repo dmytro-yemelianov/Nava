@@ -32,6 +32,10 @@ pub struct MenuItem {
     /// of the menu; a client that pages starts again from `a` on each page.
     #[serde(default)]
     pub auto: bool,
+    /// C `MENU_ITEMFLAGS_SELECTED`: the choice in use, shown with `+` for
+    /// the `-` (C `wintty.c`). Picking it is the client's as any row's.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub preselected: bool,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]

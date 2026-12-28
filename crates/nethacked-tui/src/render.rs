@@ -131,10 +131,7 @@ fn render_at(
     let (width, height) = (cols.min(VIEW_COLS), rows.min(VIEW_ROWS));
     let world = session.world();
     draw_top(stdout, (ox, oy), width, world, top, seed)?;
-    let mut screen = session.screen();
-    if !session.draws("hilite_pet") {
-        screen.rows.iter_mut().flatten().for_each(|c| c.pet = false);
-    }
+    let screen = session.drawn_screen();
     draw_map(stdout, &screen, (ox, oy), (width, height), (cursor, marks))?;
     draw_effects(stdout, &session.effects(), (ox, oy), (width, height))?;
     let lines = session.status_lines(

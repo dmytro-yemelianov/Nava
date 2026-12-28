@@ -847,6 +847,71 @@ min_match = 3
 alias = ""
 src = "include/optlist.h:798"
 
+[[options]]
+name = "color"
+kind = "bool"
+section = "Map"
+default = "true"
+flag = "iflags.wc_color"
+description = "use color in map"
+negate_ok = true
+start_only = false
+min_match = 3
+alias = "colour"
+src = "include/optlist.h:236"
+
+[[options]]
+name = "dark_room"
+kind = "bool"
+section = "Advanced"
+default = "true"
+flag = "flags.dark_room"
+description = "show floor outside line of sight differently"
+negate_ok = true
+start_only = false
+min_match = 3
+alias = ""
+src = "include/optlist.h:264"
+
+[[options]]
+name = "hilite_pile"
+kind = "bool"
+section = "Map"
+default = "false"
+flag = "iflags.hilite_pile"
+description = "highlight piles of items"
+negate_ok = true
+start_only = false
+min_match = 9
+alias = ""
+src = "include/optlist.h:368"
+
+[[options]]
+name = "lit_corridor"
+kind = "bool"
+section = "Advanced"
+default = "false"
+flag = "flags.lit_corridor"
+description = "show dark corridors as lit if in sight"
+negate_ok = true
+start_only = false
+min_match = 3
+alias = ""
+src = "include/optlist.h:413"
+
+[[options]]
+name = "showdamage"
+kind = "bool"
+section = "Advanced"
+default = "false"
+flag = "iflags.showdamage"
+description = "show damage hero takes in message line"
+negate_ok = true
+start_only = false
+min_match = 5
+alias = ""
+src = "include/optlist.h:654"
+
 [[paranoia]]
 name = "Confirm"
 min_len = 1

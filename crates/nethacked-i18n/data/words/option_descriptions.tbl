@@ -67,3 +67,8 @@ show tombstone when your character dies|показувати надгробок,
 show top scores in window|показувати рекорди у вікні
 ask if you want the tutorial|запитувати, чи потрібне навчання
 edit autopickup exceptions|змінити винятки з автопідбирання
+use color in map|кольори на карті
+highlight piles of items|виділяти купи предметів
+show dark corridors as lit if in sight|темні коридори в полі зору показувати освітленими
+show damage hero takes in message line|повідомляти, скільки шкоди зазнає герой
+show floor outside line of sight differently|підлогу поза полем зору показувати інакше

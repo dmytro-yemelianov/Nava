@@ -178,7 +178,7 @@ impl AgentSession {
         if !self.draws("sparkle") {
             effects = self.without_shields();
         }
-        if crate::screen::on_rogue_level(&self.world) {
+        if crate::screen::on_rogue_level(&self.world) || !self.world.options.shows.color {
             effects.iter_mut().for_each(|e| e.uncolour());
         }
         effects
