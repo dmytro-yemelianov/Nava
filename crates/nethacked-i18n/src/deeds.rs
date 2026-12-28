@@ -82,7 +82,7 @@ fn wishes(all: u32, artifacts: u32, failed: u32) -> String {
             format!(", {what}")
         }
     };
-    format!("Ви загадали {tried}{of}{failed}")
+    format!("Ви пробували загадати {tried}{of}{failed}")
 }
 
 impl Messages {
@@ -143,7 +143,7 @@ impl Messages {
             }
             Deed::Polyselfs(0) => "Ви ніколи не змінювали подоби".into(),
             Deed::Polyselfs(n) => format!("Ви змінили подобу {}", times(n)),
-            Deed::Wishes { all: 0, .. } => "Ви не загадали жодного бажання".into(),
+            Deed::Wishes { all: 0, .. } => "Ви не пробували загадати жодного бажання".into(),
             Deed::Wishes {
                 all,
                 artifacts,
