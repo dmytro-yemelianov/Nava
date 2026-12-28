@@ -1,8 +1,11 @@
 //! M9 E3: what the monster's move did otherwise than C (F242), and what comes after a question
 //! asked inside it (F234).
 
-use nethacked_arena::ActorSpecies;
+use nethacked_arena::{ActorId, ActorSpecies};
+use nethacked_data::mondata::hides_under;
 use nethacked_data::{ItemKindId as K, MonsterSpeciesId as M, Prop};
+use nethacked_sim::mon_types::MMove;
+use nethacked_sim::SimulationWorld;
 use nethacked_types::{AttackType, DamageType, TrapType};
 
 use crate::theft_tests::{attacker, heroine, lines};
@@ -13,7 +16,7 @@ mod one_hero;
 #[path = "support/walk.rs"]
 mod walk;
 
-use walk::{at, give, grant, room, set_trap, spawn, HERO};
+use walk::{at, drop_at, give, grant, room, set_trap, spawn, HERO};
 
 // C: monmove.c m_move_aggress
 #[test]
@@ -99,4 +102,38 @@ fn a_shape_with_attacks_does_not_use_them_in_the_turn_it_got_them() {
         assert!(!lines(&events).iter().any(|l| l.contains("spit")), "{seed}");
     }
     assert!(bats > 10, "{bats}");
+}
+
+fn tame(w: &mut SimulationWorld, mon: ActorId) {
+    w.newedog(mon);
+    w.initedog(mon, true);
+}
+
+// C: monmove.c postmov (`ptr`)
+#[test]
+fn a_pet_made_a_snake_by_the_blow_it_provoked_does_not_hide_at_once() {
+    let mut snakes = 0;
+    for seed in 0..2500 {
+        let mut w = heroine();
+        one_hero::dice(&mut w, seed);
+        let engineer = M::GENETIC_ENGINEER;
+        let foe = attacker(&mut w, engineer, AttackType::Claw, DamageType::Polymorph);
+        (w.arena.actors[foe].hp, w.arena.actors[foe].level) = (900, 1);
+        let lair = at(HERO.0 + 2, HERO.1);
+        drop_at(&mut w, lair, K::PLATE_MAIL);
+        let dog = spawn(&mut w, M::LARGE_DOG, lair);
+        tame(&mut w, dog);
+        (w.arena.actors[dog].hp, w.arena.actors[dog].level) = (200, 20);
+        if w.m_move(dog, false, &mut Vec::new()) != MMove::Done {
+            continue;
+        }
+        let Some(m) = w.arena.actors.get(dog) else {
+            continue;
+        };
+        if w.ruleset.monster_for_actor(m).is_some_and(hides_under) && m.coord == lair {
+            snakes += 1;
+            assert!(!m.mon.mundetected, "{seed}");
+        }
+    }
+    assert!(snakes > 3, "{snakes}");
 }

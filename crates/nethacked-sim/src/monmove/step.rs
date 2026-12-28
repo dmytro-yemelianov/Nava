@@ -16,24 +16,12 @@ use crate::events::GameEvent;
 use crate::mon_types::{DoorTools, MAttk, MMove, MTrap, MonSquare};
 use crate::mtrap::mintrapflags::NO_TRAP_FLAGS;
 use crate::mtravel::RLOC_MSG;
-use crate::mturn::post::{SEEN, SPOTTED};
+use crate::mturn::post::{Kind, Step, SEEN, SPOTTED};
 use crate::props::effects::dist2;
 use crate::world::{say, SimulationWorld};
 
 /// C `MTSZ` (monst.h): how many squares of its own track a monster keeps.
 const MTSZ: usize = 4;
-
-/// What `m_move` hands to `postmov`: the start of the step, how the hero saw
-/// it, and the monster's tools, as they are at that point.
-#[derive(Debug, Clone, Copy)]
-struct Step {
-    mon: ActorId,
-    /// `omx`, `omy`.
-    from: Coord,
-    /// C `seenflgs`: [`SEEN`] and [`SPOTTED`].
-    seenflgs: u8,
-    can: DoorTools,
-}
 
 impl SimulationWorld {
     /// C `m_move(mon, after)`: `mon` takes its step. It does not attack the
@@ -58,6 +46,7 @@ impl SimulationWorld {
         let mut step = Step {
             mon,
             from,
+            kind: Kind::of(ptr),
             seenflgs,
             can: DoorTools {
                 tunnel: tunnels(ptr) && !self.is_rogue_level(),
@@ -93,7 +82,7 @@ impl SimulationWorld {
     /// The call of `postmov`.
     // C: monmove.c m_move
     fn after_step(&mut self, step: Step, mmoved: MMove, events: &mut Vec<GameEvent>) -> MMove {
-        self.postmov(step.mon, step.from, mmoved, step.seenflgs, step.can, events)
+        self.postmov_of(step, mmoved, events)
     }
 
     /// The start of `m_move`: it is caught in a trap, eats, or stays in its
