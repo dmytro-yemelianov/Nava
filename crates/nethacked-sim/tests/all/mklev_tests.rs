@@ -248,3 +248,32 @@ fn each_trace_level_is_c_level_to_the_loop_that_fills_each_room() {
         }
     }
 }
+
+/// Iron bars close a niche that has no door, with a scroll of teleportation behind them.
+// C: mklev.c makeniche
+#[test]
+fn iron_bars_close_a_niche_with_a_scroll_behind_them() {
+    let mut seen = 0;
+    let c = &c_levels(TRACES[0])[0];
+    for seed in 0..400 {
+        let mut w = bare(c, mklev_draws(seed, 0));
+        w.mklev(&mut Vec::new());
+        let bars = |t: &Tile| *t == Tile::IronBars;
+        for x in 1..79 {
+            for y in 1..20 {
+                let at = nethacked_types::Coord::new_unchecked(x, y);
+                if !bars(w.level.get_tile(at)) {
+                    continue;
+                }
+                seen += 1;
+                let behind = [y - 1, y + 1].map(|y| nethacked_types::Coord::new_unchecked(x, y));
+                let scroll = w.arena.items.iter().any(|(_, i)| {
+                    w.otyp_of(i) == Some(nethacked_data::ItemKindId::SCR_TELEPORTATION)
+                        && matches!(i.location, ItemLocation::Floor(f) if behind.contains(&f))
+                });
+                assert!(scroll, "seed {seed}: bars at {x},{y}");
+            }
+        }
+    }
+    assert!(seen > 0, "no level with iron bars in 400");
+}

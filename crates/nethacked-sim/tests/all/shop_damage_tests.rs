@@ -612,3 +612,22 @@ fn goods_that_fall_while_she_is_out_of_the_shop_are_stolen() {
     assert!(lines.contains(&format!("You removed {robbed} zorkmids worth of goods!")));
     assert!(eshk(&mut w, shk).following);
 }
+
+// C: explode.c explode (`shopdamage`), shk.c pay_for_damage
+#[test]
+fn a_blast_that_burns_the_shop_door_angers_the_keeper() {
+    let (mut w, shk) = keeper_at_post();
+    w.arena.actors[shk].coord = at(23, 3);
+    let hero = w.player_id;
+    w.arena.actors[hero].coord = at(21, 8);
+    (w.arena.actors[hero].hp, w.arena.actors[hero].max_hp) = (200, 200);
+    w.hero_rooms.ushops = [0; 5];
+    w.player_gold = 1000;
+    w.level.set_tile(DOOR, door(DoorState::Closed));
+    let mut events = Vec::new();
+    // ZT_FIRE (a wand's), EXPL_FIERY
+    w.explode(DOOR, 1, 12, 0, 5, &mut events);
+    let lines = said(&events);
+    let shout = "\"Who dared burn away my door?\"";
+    assert_eq!(lines.last().map(String::as_str), Some(shout), "{lines:?}");
+}

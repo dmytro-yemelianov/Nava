@@ -158,3 +158,32 @@ fn floor_record(w: &SimulationWorld, kind: K) -> nethacked_arena::ItemRecord {
     let buc = nethacked_types::Buc::Uncursed;
     w.ruleset.create_item_record_by_id(kind, at, buc).unwrap()
 }
+
+// C: zap.c bhitpile, mkobj.c recreate_pile_at: boulders changed by a wand leave the others on top
+#[test]
+fn boulders_stay_on_top_of_a_polypiled_pile() {
+    let mut mixed = false;
+    for seed in 0..40 {
+        let mut w = fresh();
+        one_hero::dice(&mut w, seed);
+        for _ in 0..4 {
+            floor(&mut w, K::BOULDER, 1, HERE);
+        }
+        let wand = carry(&mut w, K::WAN_POLYMORPH, 1);
+        w.arena.items[wand].enchantment = 4;
+        w.step_player_action(ActionAst::ZapSelectedWand {
+            item_index: 0,
+            expected_item: Some(wand),
+            dir: nethacked_sim::Direction::Down,
+            energy: 6,
+        });
+        let kinds: Vec<bool> = pile(&w)
+            .iter()
+            .map(|&id| w.otyp(id) == Some(K::BOULDER))
+            .collect();
+        let below = kinds.iter().skip_while(|b| **b).any(|b| *b);
+        assert!(!below, "seed {seed}: {kinds:?}");
+        mixed |= kinds.contains(&true) && kinds.contains(&false);
+    }
+    assert!(mixed, "no seed changed some of the boulders");
+}

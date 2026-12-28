@@ -7,7 +7,9 @@ mod one_hero;
 #[path = "support/stacks.rs"]
 mod stacks;
 
+use nethacked_data::symbols::cmap;
 use nethacked_data::ItemKindId as K;
+use nethacked_sim::events::{BriefGlyph, GameEvent};
 use nethacked_sim::{ActionAst, SimulationWorld};
 use nethacked_types::{Coord, Direction, Locale, Tile, WallType};
 use stacks::{act, carry, hero, index, HERE};
@@ -81,4 +83,28 @@ fn a_zap_at_the_ceiling_brings_a_rock_down() {
     let rock = w.arena.items_at_floor(HERE);
     assert_eq!(rock.len(), 1);
     assert_eq!(w.otyp(rock[0]), Some(K::ROCK));
+}
+
+// C: zap.c zap_dig, display.c tmp_at(DISP_BEAM)
+#[test]
+fn the_beam_is_drawn_on_the_squares_it_passes() {
+    let mut w = hero();
+    for dx in 1..6 {
+        w.level.set_tile(at(dx), Tile::Room);
+    }
+    w.level.set_tile(at(6), WALL);
+    let wand = carry(&mut w, K::WAN_DIGGING, 1);
+    w.arena.items[wand].enchantment = 4;
+    let events = w.step_player_action(ActionAst::ZapSelectedWand {
+        item_index: index(&w, wand) as u32,
+        expected_item: Some(wand),
+        dir: Direction::East,
+        energy: 6,
+    });
+    let beam = BriefGlyph::Cmap(cmap::S_digbeam as u16);
+    let drawn = events.iter().find_map(|e| match e {
+        GameEvent::BriefDrawn { glyph, squares } if *glyph == beam => Some(squares.clone()),
+        _ => None,
+    });
+    assert_eq!(drawn.expect("a beam")[..3], [at(1), at(2), at(3)]);
 }
