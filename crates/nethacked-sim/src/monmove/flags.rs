@@ -14,6 +14,8 @@ use crate::progress::A_CHA;
 use crate::props::effects::dist2;
 use crate::world::SimulationWorld;
 
+/// C `IGNORE_MONSTERS`: squares with a monster count as empty.
+pub const IGNORE_MONSTERS: u32 = 0x0000_0800;
 /// C `ALLOW_MDISP`: it can displace a monster out of its way.
 pub const ALLOW_MDISP: u32 = 0x0000_1000;
 /// C `ALLOW_TRAPS`: it can enter traps.

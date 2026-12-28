@@ -87,8 +87,9 @@ impl Messages {
         }
     }
 
-    /// sounds.c:1368: `pline_The("wall %s", walltalk[i])`, hallucinating.
-    pub fn wall_talks(i: usize, locale: Locale) -> String {
+    /// C `walltalkmsg`: what one who does not answer does, to a hallucinating hero.
+    // C: sounds.c walltalkmsg
+    fn walltalk(i: usize, locale: Locale) -> &'static str {
         let uk = match i {
             0 => "скаржиться на свою роботу.",
             1 => "розповідає вам кумедний анекдот!",
@@ -97,12 +98,33 @@ impl Messages {
             4 => "весело регоче!",
             5 => "зневажає ваші дослідницькі зусилля.",
             6 => "радить вам пройти курс реабілітації...",
-            _ => "здається, не зацікавлена.",
+            _ => "не виявляє жодної цікавості.",
         };
         match locale {
-            Locale::En => format!("The wall {}", WALLTALK[i]),
-            Locale::Uk => format!("Стіна {uk}"),
+            Locale::En => WALLTALK[i],
+            Locale::Uk => uk,
         }
+    }
+
+    /// C `dochat`: `pline_The("wall %s", walltalkmsg())`, hallucinating.
+    pub fn wall_talks(i: usize, locale: Locale) -> String {
+        let does = Self::walltalk(i, locale);
+        match locale {
+            Locale::En => format!("The wall {does}"),
+            Locale::Uk => format!("Стіна {does}"),
+        }
+    }
+
+    /// C `domonnoise` of a silent monster: "makes no sound.", or for a
+    /// hallucinating hero the line `imagined` of a wall.
+    // C: sounds.c domonnoise
+    pub fn silent_monster(mon: &MonsterView, imagined: Option<usize>, locale: Locale) -> String {
+        let does = match (imagined, locale) {
+            (Some(i), _) => Self::walltalk(i, locale),
+            (None, Locale::En) => "makes no sound.",
+            (None, Locale::Uk) => "не видає жодного звуку.",
+        };
+        format!("{} {does}", monnam_cap(mon, locale))
     }
 
     /// sounds.c:1394: "%s is eating noisily." with `Monnam`.

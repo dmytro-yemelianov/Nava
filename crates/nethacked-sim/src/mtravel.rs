@@ -15,7 +15,7 @@ use nethacked_arena::MON_DETACH;
 
 pub(crate) use crate::makemon::STRAT_WAITMASK;
 pub(crate) use hide::is_pit;
-pub(crate) use limbo::is_migrating;
+pub(crate) use limbo::{is_migrating, is_parked, mon_offmap};
 
 /// C `RLOC_MSG` (hack.h:1393): tell of the monster that vanishes or appears.
 pub const RLOC_MSG: u32 = 0x02;
@@ -44,7 +44,7 @@ pub const MON_STILL_ARRIVING: i64 = 0x100;
 /// C `MON_PARKED` (5.0.1 monst.h:68): a vault guard put aside at 0,0.
 pub const MON_PARKED: i64 = 0x200;
 /// C `MON_OFF_MAP_BITS` (5.0.1 monst.h:271): the bits of `mstate` that C's
-/// `mon_offmap` tests. Its readers still compare the whole `mstate` (M8d W1).
+/// [`mon_offmap`] tests.
 pub const MON_OFF_MAP_BITS: i64 = MON_OFFMAP
     | MON_DETACH
     | MON_LIMBO

@@ -400,9 +400,8 @@ impl SimulationWorld {
     }
 
     /// C `explode` (explode.c:551-580): a monster the blast killed dies by
-    /// the hero's hand or of the blast; one that lives is angry with her. A
-    /// golem the fire burns away turns the rest of the blast into AD_RBRE.
-    fn boom_kills(&mut self, b: &mut Boom, mtmp: ActorId, events: &mut Vec<GameEvent>) {
+    /// the hero's hand or of the blast; one that lives is angry with her.
+    fn boom_kills(&mut self, b: &Boom, mtmp: ActorId, events: &mut Vec<GameEvent>) {
         if self.arena.actors[mtmp].hp > 0 {
             if !self.attack.mon_moving {
                 // all affected monsters, even if mdef is set
@@ -431,10 +430,9 @@ impl SimulationWorld {
             }
             self.xkilled(mtmp, XKILL_NOMSG | XKILL_NOCONDUCT | xkflg, events);
         } else {
-            if burns {
-                b.adtyp = DamageType::RandomBreath; // no corpse
-            }
-            self.monkilled(mtmp, Some(""), KilledHow::Attack(b.adtyp), events);
+            let no_corpse = burns.then_some(DamageType::RandomBreath);
+            let how = KilledHow::Attack(no_corpse.unwrap_or(b.adtyp));
+            self.monkilled(mtmp, Some(""), how, events);
         }
     }
 

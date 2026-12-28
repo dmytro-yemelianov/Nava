@@ -246,6 +246,7 @@ impl SimulationWorld {
             return 1; // apparently queen bees have been genocided
         };
         (m.mon.mfrozen, m.mon.mcanmove) = (m_delay, false);
+        m.mon.mtimed_sleep = false;
         0
     }
 

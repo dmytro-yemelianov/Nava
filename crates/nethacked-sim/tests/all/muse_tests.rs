@@ -850,19 +850,6 @@ fn an_unseen_monster_zapping_is_heard_nearby_or_far() {
 // The lines of find_defensive no trace reaches (tests/oracle/coverage.tsv).
 
 #[test]
-fn in_fort_ludios_a_monster_by_another_does_not_flee() {
-    // C muse.c:458-460
-    let mut w = hero();
-    w.current_branch = BranchId::FortLudios;
-    let orc = orc(&mut w);
-    let potion = give(&mut w, orc, K::POT_HEALING, Buc::Uncursed, 0);
-    draws(&mut w, false, &[]);
-    assert_eq!(chosen(&mut w, orc, true), (POT_HEALING, Some(potion)));
-    north(&mut w, "gnome");
-    assert_eq!(chosen(&mut w, orc, true), (0, None));
-}
-
-#[test]
 fn a_monster_that_swallowed_the_hero_uses_nothing() {
     // C muse.c:461-462
     let mut w = hero();

@@ -170,6 +170,14 @@ impl SimulationWorld {
         self.dungeon.find_level(s)
     }
 
+    /// C `find_level_substr(s)`: `find_level`, or the level `s` of the hero's
+    /// quest: "strt" for "Arc-strt".
+    // C: dungeon.c find_level_substr
+    pub fn find_level_substr(&self, s: &str) -> Option<&SLevel> {
+        let of_quest = || self.find_level(&format!("{}-{s}", self.filecode()));
+        self.find_level(s).or_else(of_quest)
+    }
+
     /// C `dungeon_branch(s)`.
     // C: dungeon.c dungeon_branch
     pub fn dungeon_branch(&self, s: &str) -> &Branch {

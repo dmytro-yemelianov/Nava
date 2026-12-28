@@ -12,6 +12,7 @@ use crate::mon_types::{DogFood, MMove, MmFlags, MonSquare};
 use crate::monmove::flags::{ALLOW_M, ALLOW_MDISP, ALLOW_TRAPS, ALLOW_U};
 use crate::monmove::gait::gait;
 use crate::monmove::isok;
+use crate::mtravel::mon_offmap;
 use crate::props::effects::dist2;
 use crate::steed::Dismount;
 use crate::trap::pits::{xytodir, DIRS};
@@ -123,11 +124,11 @@ impl SimulationWorld {
             return Ok((false, udist, false));
         }
         let ate = self.dog_invent(mon, udist, events);
-        // dead, or off the map (C mon_offmap, monst.h:255: `mstate != MON_FLOOR`)
+        // dead, or off the map
         let m = self.arena.actors.get(mon);
         match ate {
             _ if m.is_none_or(|m| m.hp == 0) => return Err(MMove::Died),
-            _ if ate == 2 || m.is_some_and(|m| m.mon.mstate != 0) => return Err(MMove::Done),
+            _ if ate == 2 || m.is_some_and(mon_offmap) => return Err(MMove::Done),
             1 => return Err(MMove::Moved), // eating something
             _ => {}
         }

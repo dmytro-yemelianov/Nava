@@ -89,6 +89,11 @@ impl SimulationWorld {
             return None;
         }
         let buf = buf?; // cancelled
+        let named = self.find_level_substr(buf).filter(|_| self.wizard());
+        if let Some(newlevel) = named.map(|level| level.dlevel) {
+            self.level_port_to(newlevel, self.cur_depth(), events);
+            return None;
+        }
         if self.wizard() && buf == "?" {
             self.ask_level_port(after);
             return None;

@@ -348,7 +348,8 @@ impl SimulationWorld {
         if at == here || image {
             return (walk.flag & ALLOW_U != 0).then_some(info | ALLOW_U);
         }
-        let Some(mtmp2) = self.m_at(at) else {
+        let other = self.m_at(at);
+        let Some(mtmp2) = other.filter(|_| walk.flag & IGNORE_MONSTERS == 0) else {
             return self.sanctuary_lets(walk, at, info);
         };
         let mmflag = walk.flag | self.mm_aggression(mon, mtmp2);

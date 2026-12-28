@@ -44,13 +44,15 @@ impl SimulationWorld {
         }
         let (mut tmp, physical_damage) = self.gulp_damage(mon, mattk, tmp, events);
         if physical_damage {
-            // Mitigation by armor class
+            // Mitigation by armor class; not of what a digester does
             let uac = self.arena.actors[self.player_id].ac;
-            if uac < 0 {
-                tmp -= self.rnd(uac.unsigned_abs()) as i32;
-            }
-            if tmp < 0 {
-                tmp = 1;
+            if mattk.ad != DamageType::Digest {
+                if uac < 0 {
+                    tmp -= self.rnd(uac.unsigned_abs()) as i32;
+                }
+                if tmp < 0 {
+                    tmp = 1;
+                }
             }
             tmp = maybe_half_phys(tmp, self.half_physical_damage());
         }

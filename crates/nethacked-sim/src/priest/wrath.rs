@@ -52,6 +52,7 @@ impl SimulationWorld {
             return;
         };
         // bolt of lightning cast by unspecified monster
+        // (current_wand stays: the bolt may destroy the wand the hero zaps)
         let oldbuzzer = self.attack.buzzer.take();
         // C sgn(gt.tbx), sgn(gt.tby) of the last linedup: hero - (x, y)
         let u = self.hero_coord();

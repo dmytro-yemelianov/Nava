@@ -162,6 +162,7 @@ impl SimulationWorld {
         let quiet = &mut Vec::new();
         self.carry.loading = true;
         for &mon in fmon {
+            self.terrain_effects_again(mon);
             self.set_residency(mon, false);
             self.arena.actors[mon].movement = 0;
             let Some(def) = self.mdat(mon).cloned() else {

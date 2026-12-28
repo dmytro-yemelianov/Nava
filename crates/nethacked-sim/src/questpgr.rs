@@ -42,8 +42,7 @@ impl SimulationWorld {
     /// C `qt_pager(msgid)`: her role's text, else the one for every role.
     // C: questpgr.c qt_pager
     pub(crate) fn qt_pager(&mut self, msgid: &str, events: &mut Vec<GameEvent>) {
-        // C `urole.filecode`: "Arc" of "Archeologist"
-        let filecode: String = self.role_name().chars().take(3).collect();
+        let filecode = self.filecode();
         if !self.com_pager_core(&filecode, msgid, None, events) {
             self.com_pager(msgid, events);
         }
@@ -52,7 +51,7 @@ impl SimulationWorld {
     /// C `stinky_nemesis(mon)`: the words for the nemesis who died tell of noxious fumes.
     // C: questpgr.c stinky_nemesis
     fn stinky_nemesis(&mut self) -> bool {
-        let filecode: String = self.role_name().chars().take(3).collect();
+        let filecode = self.filecode();
         let Some(mesg) = self.pager_text(&filecode, "killed_nemesis", None) else {
             return false;
         };
@@ -73,9 +72,14 @@ impl SimulationWorld {
         }
     }
 
-    /// C `com_pager_core(section, msgid, showerror, rawtext)`: a new state for every text, whose
-    /// `nhlib.lua` draws, then the text `msgid` of `section` in `quest.lua`, or in the text
-    /// `source` of a test. False when there is none.
+    /// C `gu.urole.filecode`: "Arc" of "Archeologist".
+    pub(crate) fn filecode(&self) -> String {
+        self.role_name().chars().take(3).collect()
+    }
+
+    /// C `com_pager_core(section, msgid, showerror, rawtext)`: the text `msgid`
+    /// of `section` in `quest.lua`, or in the text `source` of a test. False when
+    /// there is none.
     // not modelled: the texts in Ukrainian (F195)
     // C: questpgr.c com_pager_core
     fn com_pager_core(
@@ -106,7 +110,13 @@ impl SimulationWorld {
         msgid: &str,
         source: Option<&str>,
     ) -> Option<QuestText> {
-        let mut lua = self.nhl_init().ok()?;
+        // C keeps the state of the first text, whose `nhlib.lua` draws; the engine reads the
+        // file anew, which gives the same texts
+        let mut lua = match self.marks.questlua {
+            true => self.new_state(),
+            false => self.nhl_init(),
+        }
+        .ok()?;
         let read = match source {
             Some(text) => {
                 let run = lua.exec(self, QTEXT_FILE, text.as_bytes());
@@ -115,7 +125,10 @@ impl SimulationWorld {
             None => self.nhl_loadlua(&mut lua, QTEXT_FILE),
         };
         let text = match read {
-            Ok(()) => self.quest_text(&mut lua, section, msgid).unwrap_or(None),
+            Ok(()) => {
+                self.marks.questlua = true;
+                self.quest_text(&mut lua, section, msgid).unwrap_or(None)
+            }
             Err(_) => None,
         };
         self.nhl_done(lua);

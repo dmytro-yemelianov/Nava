@@ -15,7 +15,6 @@ use crate::makemon::STRAT_APPEARMSG;
 use crate::mklev::coord_of;
 use crate::mon_types::MmFlags;
 use crate::mtrap::mintrapflags;
-use crate::mturn::post::MON_FLOOR;
 use crate::placement::Collect;
 use crate::props::effects::dist2;
 use crate::world::{say, SimulationWorld};
@@ -204,8 +203,7 @@ impl SimulationWorld {
             }
         }
         self.mon_track_clear(mon);
-        self.arena.actors[mon].coord = c; // place_monster
-        self.arena.actors[mon].mon.mstate = MON_FLOOR;
+        self.place_monster(mon, c);
         self.update_monster_region(mon);
         if worm {
             self.place_worm_tail_randomly(mon, c); // now put down tail
@@ -274,7 +272,7 @@ impl SimulationWorld {
             self.make_angry_shk(mon, from, events);
         }
         let minvent = self.arena.items_carried_by(mon);
-        if minvent.is_empty() || self.costly_spot(to) {
+        if self.in_mklev || minvent.is_empty() || self.costly_spot(to) {
             return;
         }
         let shkp = self.find_objowner(minvent[0], from);

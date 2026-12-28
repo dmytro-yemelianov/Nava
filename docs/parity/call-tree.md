@@ -10,13 +10,13 @@ Missing calls: observable (the callee or what it calls draws, prints or asks, so
 
 | Milestone of the file | Functions | Ported | Unported | Unported C lines | Missing calls: observable | silent |
 |---|---:|---:|---:|---:|---:|---:|
-| done | 3241 | 2863 | 378 | 9,634 | 397 | 831 |
-| M6b | 340 | 321 | 19 | 556 | 8 | 54 |
+| done | 3241 | 2867 | 374 | 9,533 | 394 | 834 |
+| M6b | 340 | 322 | 18 | 541 | 8 | 54 |
 | M6c | 72 | 70 | 2 | 30 | 4 | 29 |
-| M8 | 215 | 159 | 56 | 1,356 | 3 | 62 |
+| M8 | 215 | 159 | 56 | 1,356 | 2 | 62 |
 | ui | 1252 | 304 | 948 | 25,125 | 29 | 111 |
 | ? | 6 | 0 | 6 | 132 | 0 | 0 |
-| **all** | 5126 | 3717 | 1409 | 36,833 | 441 | 1087 |
+| **all** | 5126 | 3722 | 1404 | 36,717 | 437 | 1090 |
 
 ## The plan's tree (M8d)
 
@@ -133,14 +133,14 @@ Silent calls are in italics.
 | attrib.c `losestr` | *`minuhpmax`* |
 | attrib.c `poisoned` | *`name_to_mon`* |
 | attrib.c `uchangealign` | *`on_level`* |
-| ball.c `drag_ball` | *`t_at`*, `in_out_region` |
-| ball.c `drop_ball` | *`t_at`*, `in_out_region` |
+| ball.c `drag_ball` | *`t_at`* |
+| ball.c `drop_ball` | *`t_at`* |
 | ball.c `unplacebc_core` | *`on_level`* |
 | bones.c `fixuporacle` | *`on_level`* |
 | bones.c `getbones` | *`sanitize_name`* |
 | bones.c `goodfruit` | *`fruit_from_indx`* |
 | bones.c `no_bones_level` | *`In_hell`*, *`assign_level`*, *`dunlevs_in_dungeon`*, *`ledger_no`* |
-| bones.c `resetobjs` | *`artifact_exists`*, *`exist_artifact`*, *`get_obj_location`*, *`sanitize_name`*, `delete_contents` |
+| bones.c `resetobjs` | *`artifact_exists`*, *`exist_artifact`*, *`get_obj_location`*, *`sanitize_name`* |
 | bones.c `savebones` | *`iter_mons`*, *`ledger_no`* |
 | botl.c `bot_via_windowport` | *`acurr`*, *`money_cnt`*, *`unconscious`*, `near_capacity` |
 | botl.c `describe_level` | *`In_quest`*, *`dunlev`*, *`on_level`* |
@@ -507,6 +507,7 @@ Silent calls are in italics.
 | mon.c `m_poisongas_ok` | *`attacktype_fordmg`*, *`on_level`* |
 | mon.c `m_respond` | *`um_dist`* |
 | mon.c `make_corpse` | *`dmgtype`*, *`free_mgivenname`* |
+| mon.c `maybe_set_terrain_effects` | *`on_level`* |
 | mon.c `mcalcdistress` | *`iter_mons`* |
 | mon.c `meatbox` | *`isok`*, `obj_extract_self` |
 | mon.c `meatcorpse` | *`nxtobj`*, *`sobj_at`* |
@@ -633,10 +634,11 @@ Silent calls are in italics.
 | polyself.c `dobreathe` | *`attacktype_fordmg`* |
 | polyself.c `dogaze` | *`Resists_Elem`*, *`nomul`* |
 | polyself.c `dohide` | *`dmgtype_fromattack`*, *`on_level`*, *`sticks`* |
-| polyself.c `polyman` | *`find_delayed_killer`*, *`set_itimeout`*, *`sticks`* |
-| polyself.c `polymon` | *`Mgender`*, *`set_itimeout`* |
+| polyself.c `polyman` | *`find_delayed_killer`*, *`set_itimeout`*, *`sticks`*, *`uasmon_light`* |
+| polyself.c `polymon` | *`Mgender`*, *`set_itimeout`*, *`set_uasmon`* |
 | polyself.c `polyself` | *`artifact_light`*, *`were_beastie`* |
 | polyself.c `set_uasmon` | *`dmgtype_fromattack`*, *`set_mon_data`* |
+| polyself.c `uasmon_light` | *`del_light_source`* |
 | potion.c `dip_into` | *`cmdq_peek`* |
 | potion.c `dodrink` | `remove_worn_item`, `splitobj` |
 | potion.c `dopotion` | `trycall`, `useup` |
@@ -731,7 +733,7 @@ Silent calls are in italics.
 | sit.c `dosit` | *`money_cnt`*, *`on_level`*, *`sticks`* |
 | sit.c `lay_an_egg` | *`on_level`* |
 | sit.c `take_gold` | `delobj`, `remove_worn_item` |
-| sounds.c `domonnoise` | *`genus`*, *`t_at`*, `walltalkmsg` |
+| sounds.c `domonnoise` | *`genus`*, *`t_at`* |
 | sounds.c `dosounds` | *`on_level`* |
 | sounds.c `growl` | *`nomul`* |
 | sounds.c `whimper` | *`nomul`* |
@@ -783,7 +785,6 @@ Silent calls are in italics.
 | teleport.c `mlevel_tele_trap` | *`assign_level`*, *`ledger_no`*, *`on_level`* |
 | teleport.c `mtele_trap` | *`isok`* |
 | teleport.c `random_teleport_level` | *`In_hell`*, *`dunlevs_in_dungeon`* |
-| teleport.c `rloc_to_core` | *`place_monster`* |
 | teleport.c `safe_teleds` | *`t_at`* |
 | teleport.c `scrolltele` | `make_blinded` |
 | teleport.c `tele_jump_ok` | *`isok`* |

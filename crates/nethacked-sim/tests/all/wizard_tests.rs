@@ -943,14 +943,15 @@ fn common_lines(name: &str) -> Vec<String> {
 // C: wizard.c:870-881; questpgr.c:565 rn2(nelems) + 1, convert_arg %p and %D
 #[test]
 fn cuss_of_minions_and_demons() {
-    // nhlib.lua's shuffle of `align`, then the text (questpgr.c com_pager_core)
-    let pager = |n, i| [("rn2", 3, 0), ("rn2", 2, 0), ("rn2", n, i)];
+    // nhlib.lua's shuffle of `align` before the first text alone (questpgr.c com_pager_core)
+    let first = |n, i| [("rn2", 3, 0), ("rn2", 2, 0), ("rn2", n, i)];
+    let pager = |n, i| [("rn2", n, i)];
     let mut w = room();
     let angel = spawn(&mut w, M::ANGEL, at(15, 10));
     let angel_cuss = common_lines("angel_cuss");
     let n = angel_cuss.len() as u32;
     assert_eq!(
-        cuss_with(&mut w, angel, &pager(n, 0)),
+        cuss_with(&mut w, angel, &first(n, 0)),
         [angel_cuss[0].as_str()]
     );
     let name = w.arena.actors[w.player_id].name.clone();

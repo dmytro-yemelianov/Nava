@@ -137,13 +137,13 @@ impl Messages {
         )
     }
 
-    /// C `demon_talk` (minion.c:304): "%s says something."
-    pub fn says_something(who: &str, locale: Locale) -> String {
-        let who = capitalize_first(who);
+    /// C `demon_talk` (minion.c:302): "%s %s something.", as a `deaf` hero has it.
+    pub fn says_something(who: &str, deaf: bool, locale: Locale) -> String {
+        let (who, says) = (capitalize_first(who), Self::says(deaf, locale));
         tr(
             locale,
-            format!("{who} says something."),
-            format!("{who} щось каже."),
+            format!("{who} {says} something."),
+            format!("{who} щось {says}."),
         )
     }
 

@@ -201,8 +201,7 @@ impl SimulationWorld {
         } else if !self.hallucination() {
             say(events, Messages::like_talking_to_a_wall(self.locale));
         } else {
-            let walltalk = nethacked_data::shop_tables::WALLTALK.len();
-            let idx = (self.rn2(10) as usize).min(walltalk - 1);
+            let idx = self.walltalkmsg();
             say(events, &Messages::wall_talks(idx, self.locale));
         }
         true

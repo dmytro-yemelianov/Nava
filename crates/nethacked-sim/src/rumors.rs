@@ -56,7 +56,11 @@ impl SimulationWorld {
         } else {
             Telling::Plainly
         };
-        say(events, &LoreLine::TrueToHerWord(how).text(self.locale));
+        let deaf = self.deaf();
+        say(
+            events,
+            &LoreLine::TrueToHerWord { how, deaf }.text(self.locale),
+        );
         say(events, &Messages::verbalize(rumor, self.locale));
     }
 

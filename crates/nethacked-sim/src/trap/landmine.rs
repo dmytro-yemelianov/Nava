@@ -110,9 +110,9 @@ impl SimulationWorld {
     /// blast threw that; the blast may have burnt the saddle in lava.
     // C: trap.c trapeffect_landmine
     fn saddle_after_blast(&mut self, steed_mid: Option<u32>, saddle: Option<ItemId>) {
-        let saddle = saddle.filter(|s| self.arena.items.contains_key(*s));
+        let fobj: Vec<ItemId> = self.fobj().into_iter().map(|(o, _)| o).collect();
+        let saddle = saddle.filter(|s| fobj.contains(s));
         if let (Some(steed_mid), Some(saddle), None) = (steed_mid, saddle, self.usteed()) {
-            let fobj: Vec<ItemId> = self.fobj().into_iter().map(|(o, _)| o).collect();
             let _ = self.keep_saddle_with_steedcorpse(steed_mid, &fobj, saddle);
         }
     }

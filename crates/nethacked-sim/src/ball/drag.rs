@@ -322,7 +322,7 @@ impl SimulationWorld {
         if let Some(victim) = self.m_at(chain) {
             self.ball_hits(victim, events);
         }
-        if self.m_at(chain).is_none() {
+        if self.m_at(chain).is_none() && self.in_out_region(chain, events) {
             self.u_on_newpos(chain);
         }
         self.nomul();

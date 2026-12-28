@@ -9,6 +9,7 @@ use nethacked_types::{Coord, Tile, COLNO, ROWNO};
 use super::{HeroPlight, ViewKey, Vision};
 use crate::actions::equipment::resolve_item_def;
 use crate::events::GameEvent;
+use crate::mtravel::{is_migrating, is_parked, MON_STILL_ARRIVING};
 use crate::world::SimulationWorld;
 
 impl SimulationWorld {
@@ -97,8 +98,14 @@ impl SimulationWorld {
     pub(crate) fn newsym_monsters_in_view(&mut self) {
         let (hero, (seen, spotted)) = (self.player_id, self.compute_perception());
         for mon in spotted.into_iter().filter(|&m| m != hero) {
+            let m = &self.arena.actors[mon];
+            // C see_monsters: a guard put aside and one that has yet to be
+            // placed are on no square
+            if is_parked(m) || m.mon.mstate & MON_STILL_ARRIVING != 0 {
+                continue;
+            }
+            let at = m.coord;
             self.shows_up(mon);
-            let at = self.arena.actors[mon].coord;
             if seen.contains(&at) {
                 self.level.remembered_unseen.remove(&at);
             }
@@ -276,7 +283,7 @@ impl SimulationWorld {
         let yours = (glow > 0).then(|| (self.hero_coord(), glow));
         let monsters = self.arena.actors.values();
         let others = monsters
-            .filter(|mon| !mon.is_dead && !mon.is_player && !crate::mtravel::is_migrating(mon))
+            .filter(|mon| !mon.is_dead && !mon.is_player && !is_migrating(mon))
             .filter_map(|mon| {
                 let def = self.ruleset.monster_for_actor(mon)?;
                 let range = nethacked_data::mondata::emits_light(def) as usize;

@@ -9,6 +9,7 @@ use nethacked_i18n::{LevelSound, Messages, VaultSound};
 use nethacked_types::{Coord, ItemClass};
 
 use crate::events::GameEvent;
+use crate::mtravel::mon_offmap;
 use crate::shk::{cstr, ANY_SHOP};
 use crate::world::{say, SimulationWorld};
 
@@ -187,9 +188,8 @@ impl SimulationWorld {
     /// which `bfunc` holds.
     // C: mon.c get_iter_mons
     pub fn get_iter_mons(&self, bfunc: fn(&SimulationWorld, ActorId) -> bool) -> Option<ActorId> {
-        self.fmon().into_iter().find(|&m| {
-            // C mon_offmap (monst.h:255): `mstate != MON_FLOOR`
-            !self.deadmonster(m) && self.arena.actors[m].mon.mstate == 0 && bfunc(self, m)
-        })
+        self.fmon()
+            .into_iter()
+            .find(|&m| !self.deadmonster(m) && !mon_offmap(&self.arena.actors[m]) && bfunc(self, m))
     }
 }

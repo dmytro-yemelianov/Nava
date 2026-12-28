@@ -139,7 +139,7 @@ impl SimulationWorld {
         for (_, at, ad) in more.into_iter().filter(|a| abuse > a.0) {
             pm.attacks.push(Attack { at, ad, n: 3, d: 4 });
         }
-        pm.level = abuse.saturating_add(7).min(50);
+        pm.level = abuse.saturating_add(7).min(49);
         pm.difficulty = (10 + abuse / 3).min(25);
     }
 }

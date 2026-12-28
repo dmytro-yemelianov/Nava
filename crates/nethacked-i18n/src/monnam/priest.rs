@@ -45,6 +45,8 @@ pub fn priestname(
     let imagined = do_hallu.then(|| view.display.rndmonnam());
     let what = match (cleric, &imagined, view.sex) {
         (true, Some(_), _) => "poohbah",
+        // a cleric of a temple in another shape is called by it
+        (true, None, _) if !holy.aligned_priest && !holy.high_priest => &view.name,
         (true, None, Sex::Female) => "priestess",
         (true, None, _) => "priest",
         (false, Some(word), _) => &word.text,

@@ -8,7 +8,7 @@ use nethacked_data::monsters::MonsterSound;
 use crate::events::GameEvent;
 use crate::mkobj::species::Mndx;
 use crate::mon_types::{MigratingMon, MonList};
-use crate::mtravel::MON_ENDGAME_FREE;
+use crate::mtravel::{MON_ENDGAME_FREE, TERRAIN_FALLOUT_MASK};
 use crate::steed::Dismount;
 use crate::world::SimulationWorld;
 
@@ -85,6 +85,7 @@ impl SimulationWorld {
         if self.arena.actors[mon].mon.wormno != 0 {
             self.wormgone(mon); // C: mon.c m_detach
         }
+        self.arena.actors[mon].mon.mstate &= !TERRAIN_FALLOUT_MASK;
         if self.in_endgame() {
             self.arena.actors[mon].mon.mstate |= MON_ENDGAME_FREE;
         }

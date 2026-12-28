@@ -92,6 +92,9 @@ impl SimulationWorld {
         let old = self.level.last_seen.get(&at).cloned().unwrap_or_default();
         let old_glyph = self.remembered_glyph(at);
         let kept = self.magic_map_background(at);
+        if self.m_at(at).is_none() {
+            self.unmap_invisible(at); // the 'I' of a monster that is not there
+        }
         if self.level.get_tile(at).is_furniture() {
             return;
         }
