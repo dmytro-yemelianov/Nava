@@ -859,3 +859,28 @@ At list prices, for the window of `pipeline_metrics.py` from 11:39 UTC on 2026-1
 - **Idle time was 1242 of 4640 wall minutes:** 690 with the Mac asleep, 295 unexplained, 147 waiting for background work, 110 waiting for a message. In M8b it was 250 of 2036.
 - **Parity is 525 present, 13 partial and 5 missing, of 543 rows.** At v0.18.0 it was 417, 117 and 9.
 - **The page's wasm grew by 6.0%, from 14,729,093 to 15,612,418 bytes.** A save after the tour of the levels grew by 1.4%, and the bots' time per turn by about 4%.
+
+## M8d, NetHack 5.0.1, to v0.20.0 (2026-12-28)
+
+At list prices, for the window of `pipeline_metrics.py` from 12:40 to 22:10 UTC on 2026-12-28. The tests and the replays are by `gate_metrics.py v0.19.0 v0.20.0`.
+
+| Group | Agents | Dollars | Active minutes | Note |
+|---|---:|---:|---:|---|
+| Plan review (Opus) | 6 | 9.5 | 31.8 | 55 findings, 54 confirmed |
+| Tools, data and scenes K1 (Sonnet) | 1 | 4.6 | 76.8 | 5225 scenes recorded again |
+| Shared parts X1 (Opus) | 1 | 2.5 | 32.0 | |
+| Port batches (Opus) | 3 | 45.1 | 379.1 | T1 and T2, W1 and W2, G1 and G2 |
+| Gate 1 review (Opus) | 5 | 9.2 | 17.6 | GR40, 2 findings |
+| Repair Y1 (Opus) | 1 | 11.0 | 86.3 | the engine against the new scenes |
+| Y2, F1 and Z1 (Sonnet) | 3 | 3.7 | 77.7 | |
+| Final review (Fable) | 5 | 46.9 | 96.5 | GR41, 2 findings, both older than the release |
+| The orchestrator | 1 | 24.3 | 224.8 | |
+| Total | 26 | 157 | 1023 | Opus $102, Fable $47, Sonnet $8; cache write 49%, output 26%, cache read 25% |
+
+- **The three reviews cost $65.6, 42% of the release (M8c: 29%).** The final one alone cost more than the three port batches and found two defects, one of them a crash; $23 a finding.
+- **Of the recorded scenes, 4226 of 4285 replay whole (98.6%),** all recorded from 5.0.1 but four. At v0.19.0 it was 4224.
+- **The `#[test]` count went from 5273 to 5316, and `#[ignore` stayed at 3.**
+- **Idle time was 539 of 1562 wall minutes:** 366 waiting for background work, 161 with the Mac asleep, 11 unexplained. In M8c it was 1242 of 4640.
+- **The first full check failed on two tests that still expected 5.0.0** (a flow of the page and a tool's own test); neither runs in the workspace's Rust tests.
+- **Parity stays at 525 present, 13 partial and 5 missing, of 543 rows.**
+- **The page's wasm grew by 0.4%, from 15,612,418 to 15,672,998 bytes.**
