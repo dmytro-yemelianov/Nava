@@ -10,12 +10,12 @@ Missing calls: observable (the callee or what it calls draws, prints or asks, so
 
 | Milestone of the file | Functions | Ported | Unported | Unported C lines | Missing calls: observable | silent |
 |---|---:|---:|---:|---:|---:|---:|
-| done | 3222 | 2846 | 376 | 9,683 | 372 | 809 |
+| done | 3222 | 2847 | 375 | 9,676 | 375 | 809 |
 | M6b | 338 | 320 | 18 | 541 | 6 | 57 |
 | M6c | 72 | 70 | 2 | 30 | 1 | 29 |
 | M8 | 214 | 159 | 55 | 1,349 | 2 | 58 |
 | ui | 1234 | 295 | 939 | 24,702 | 25 | 108 |
-| **all** | 5080 | 3690 | 1390 | 36,305 | 406 | 1061 |
+| **all** | 5080 | 3691 | 1389 | 36,298 | 409 | 1061 |
 
 ## The plan's tree (M8c)
 
@@ -452,7 +452,7 @@ Silent calls are in italics.
 | engrave.c `wipe_engr_at` | *`is_ice`* |
 | exper.c `experience` | *`find_mac`* |
 | exper.c `losexp` | *`minuhpmax`* |
-| explode.c `explode` | *`In_hell`*, *`In_mines`*, *`on_level`* |
+| explode.c `explode` | *`In_hell`*, *`In_mines`*, *`on_level`*, `rehumanize` |
 | explode.c `mon_explodes` | *`Mgender`* |
 | fountain.c `dipfountain` | *`exist_artifact`*, *`money_cnt`* |
 | fountain.c `dryup` | *`get_iter_mons`* |
@@ -474,6 +474,7 @@ Silent calls are in italics.
 | hack.c `handle_tip` | `cmd_from_func` |
 | hack.c `is_valid_travelpt` | *`isok`* |
 | hack.c `lookaround` | *`is_pool_or_lava`* |
+| hack.c `losehp` | `rehumanize` |
 | hack.c `monster_nearby` | *`isok`* |
 | hack.c `moverock_core` | *`on_level`* |
 | hack.c `near_capacity` | `calc_capacity` |
@@ -544,6 +545,7 @@ Silent calls are in italics.
 | mhitu.c `gulpmu` | *`incr_itimeout`* |
 | mhitu.c `hitmu` | *`minuhpmax`* |
 | mhitu.c `mattacku` | *`dmgtype_fromattack`*, *`find_mac`*, *`hard_helmet`*, *`is_art`*, *`on_level`*, *`sticks`*, *`which_armor`*, `killed` |
+| mhitu.c `mdamageu` | `rehumanize` |
 | mklev.c `clear_level_structures` | *`stairway_free_all`* |
 | mklev.c `dosdoor` | *`on_level`* |
 | mklev.c `fill_ordinary_room` | *`on_level`* |

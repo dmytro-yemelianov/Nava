@@ -1,6 +1,7 @@
 //! Melee combat resolution and damage application.
 
 use nethacked_arena::{ActorId, ActorRecord};
+use nethacked_i18n::Messages;
 use nethacked_types::DamageType;
 
 use crate::events::GameEvent;
@@ -32,20 +33,32 @@ impl SimulationWorld {
     /// caller to end the game; a death of `rehumanize` ended it already
     /// (`ending.game`). Shared by melee, breath and gaze damage.
     // C: part of losehp (hack.c), mdamageu (mhitu.c), explode (explode.c)
-    pub(crate) fn damage_hero(&mut self, damage: i32, events: &mut Vec<GameEvent>) -> bool {
+    pub(crate) fn damage_hero(
+        &mut self,
+        damage: i32,
+        shown: bool,
+        events: &mut Vec<GameEvent>,
+    ) -> bool {
         let Some(target) = self.arena.actors.get_mut(self.player_id) else {
             return false;
         };
+        let left = i64::from(target.hp) - i64::from(damage.max(0));
         target.hp = target.hp.saturating_sub(damage.max(0) as u32);
         Self::sync_hero_form_from_actor(&mut self.hero, target);
-        if target.hp > 0 {
+        let alive = target.hp > 0;
+        // C: hack.c showdamage, before the form dies
+        if shown && self.options.shows.showdamage && damage > 0 {
+            let text = Messages::show_damage(damage, left, self.locale);
+            events.push(GameEvent::LogMessage { text });
+        }
+        if alive {
             return false;
         }
         if self.hero.upolyd() {
             self.rehumanize(events);
             return false;
         }
-        target.is_dead = true;
+        self.arena.actors[self.player_id].is_dead = true;
         true
     }
 

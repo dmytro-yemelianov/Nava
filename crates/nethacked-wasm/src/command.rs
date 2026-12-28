@@ -185,18 +185,17 @@ impl WasmGameSession {
     }
 
     /// The screen as 21 rows of 80 `[ch, kind, color, pet]` cells (C
-    /// `display.c`); `pet` is C's `MG_PET`, which the page draws with
-    /// `hilite_pet`.
+    /// `display.c`); `pet` marks what the page highlights: a pet with C's
+    /// `hilite_pet`, a pile with `hilite_pile`.
     pub fn screen_json(&self) -> String {
-        let hilite = self.session.draws("hilite_pet");
         let rows: Vec<Vec<(String, CellKind, u8, bool)>> = self
             .session
-            .screen()
+            .drawn_screen()
             .rows
             .iter()
             .map(|row| {
                 row.iter()
-                    .map(|c| (c.ch.to_string(), c.kind, c.color, c.pet && hilite))
+                    .map(|c| (c.ch.to_string(), c.kind, c.color, c.pet))
                     .collect()
             })
             .collect();

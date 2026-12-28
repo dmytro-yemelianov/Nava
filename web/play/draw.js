@@ -18,7 +18,7 @@ function cellClass(cell, x, y) {
   if (state.mode === 'prompt' && cur && cur.x === x && cur.y === y) return 'c-cur';
   if (cell[4]) return `k${cell[2]} c-mark`; // C map_frame_color (HI_ZAP)
   if (cell[1] === 'Remembered') return 'c-dim';
-  if (cell[3]) return 'c-pet'; // C hilite_pet: wintty.c term_start_attr(petattr), ATR_INVERSE
+  if (cell[3]) return 'c-pet'; // C hilite_pet, hilite_pile: wintty.c tty_print_glyph, ATR_INVERSE
   if (cell[1] === 'Blank') return '';
   return cell[1] === 'Hero' ? `k${cell[2]} c-hero` : `k${cell[2]}`;
 }

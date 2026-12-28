@@ -10,7 +10,8 @@ mention_map mention_walls mon_movement packorder paranoid_confirmation pickup_bu
 pickup_thrown pickup_types pile_limit price_quotes pushweapon quick_farsight rest_on_space safe_pet
 safe_wait showrace sortdiscoveries sortloot sortpack sortvanquished spot_monsters tips travel verbose
 whatis_coord blind deaf nudist pauper reroll legacy catname dogname horsename bones disclose playmode
-scores tombstone toptenwin tutorial""".split()
+scores tombstone toptenwin tutorial color dark_room hilite_pile lit_corridor
+showdamage""".split()
 
 TEXTS = ["help", "hh", "keyhelp", "opthelp", "optmenu", "history", "license"]
 
