@@ -5,7 +5,7 @@ use nethacked_core::engraving::{Engraving, EngravingMedium};
 use nethacked_core::Reply;
 use nethacked_data::{ItemKindId as K, MonsterSpeciesId as M, Prop, WornMask};
 use nethacked_sim::options::PlayMode;
-use nethacked_sim::{ActionAst, Buc, Coord, Gloc, SimulationWorld};
+use nethacked_sim::{ActionAst, Buc, Coord, Gloc, SimulationWorld, Within};
 use nethacked_types::Tile;
 
 #[allow(dead_code)]
@@ -95,9 +95,12 @@ fn the_cursor_finds_doors_objects_and_monsters_the_nearest_first() {
     walk::drop_at(&mut w, near, K::DAGGER);
     walk::spawn(&mut w, M::JACKAL, walk::at(18, 9));
     w.update_memory();
-    assert_eq!(w.gather_locs(Gloc::Objs, false), [hero, near, far]);
-    assert_eq!(w.gather_locs(Gloc::Mons, false), [hero, walk::at(18, 9)]);
-    assert_eq!(w.gather_locs(Gloc::Door, false), [hero]);
+    assert_eq!(w.gather_locs(Gloc::Objs, Within::All), [hero, near, far]);
+    assert_eq!(
+        w.gather_locs(Gloc::Mons, Within::All),
+        [hero, walk::at(18, 9)]
+    );
+    assert_eq!(w.gather_locs(Gloc::Door, Within::All), [hero]);
     assert_eq!(w.getpos_marked(), None, "nothing is asked");
 }
 

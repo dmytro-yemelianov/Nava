@@ -1,5 +1,5 @@
 //! C `getpos.c`: where a square lies, in words, and what a square shows that is worth a stop.
-//! The cursor itself is the frontends'.
+//! The cursor itself is `GetposCursor` of the agent.
 
 // C's map symbol names (`cmap::S_ndoor`).
 #![allow(non_upper_case_globals)]
@@ -7,7 +7,7 @@
 use nethacked_arena::ItemId;
 use nethacked_core::Coord;
 use nethacked_data::symbols::cmap::*;
-use nethacked_i18n::Messages;
+use nethacked_i18n::{GetposLine, Messages};
 use nethacked_types::TrapType;
 
 use crate::events::GameEvent;
@@ -18,7 +18,12 @@ use crate::uhitm::Shown;
 use crate::world::{say, SimulationWorld};
 
 mod gather;
-pub use gather::Gloc;
+mod help;
+mod shown;
+pub use gather::Within;
+pub use help::GetposAsk;
+pub use nethacked_i18n::{Gfilter, Gloc};
+pub use shown::truncate_to_map;
 
 /// C `dxdy_to_dist_descr(dx, dy, fulldir)`: "here", "northwest" or "2north,3east"; the short
 /// form of the last is "2n,3e".
@@ -109,7 +114,7 @@ impl SimulationWorld {
     /// The other kinds are [`Self::gather_locs`]'s.
     // C: getpos.c gather_locs_interesting
     pub(crate) fn gather_locs_interesting(&self, at: Coord) -> bool {
-        let shown = match self.glyph_at(at) {
+        let shown = match self.map_shows(at) {
             _ if self.shows_engraving(at).is_some() => true,
             Shown::Cmap(sym) => is_door(sym) || !is_common(sym),
             Shown::Unexplored => false,
@@ -118,25 +123,50 @@ impl SimulationWorld {
         shown || self.known_vibrating_square_at(at)
     }
 
-    /// The menu of where to travel, for `m _`.
+    /// The menu of the things of the kind `gloc`, each with its square, and its title; else
+    /// what she is told when there is none. `travel`: she picks where to go. Each square is
+    /// looked at.
     // C: getpos.c getpos_menu
-    pub(crate) fn getpos_menu(&mut self, events: &mut Vec<GameEvent>) {
+    pub fn getpos_targets(
+        &mut self,
+        gloc: Gloc,
+        within: Within,
+        travel: bool,
+    ) -> Result<(String, Vec<(Coord, String)>), String> {
+        let filter = match within {
+            Within::All => Gfilter::None,
+            Within::View => Gfilter::View,
+            Within::Area { .. } => Gfilter::Area,
+        };
         // hers is the first
-        let goals = self.gather_locs(Gloc::Interesting, true).split_off(1);
-        if goals.is_empty() {
-            return say(events, Messages::sees_nothing_interesting(self.locale));
+        let squares = self.gather_locs(gloc, within).split_off(1);
+        if squares.is_empty() {
+            return Err(GetposLine::NoTargets(gloc, filter).text(self.locale));
         }
-        let mut rows = Vec::new();
-        for &at in &goals {
+        let rows = squares.into_iter().map(|at| {
             let what = self.describe_square(at).first;
             let place = self.coord_desc(at, self.options.whatis_coord);
-            rows.push(QuestionRow {
-                item: ItemId::default(),
-                letter: row_letter(rows.len()),
-                text: format!("{what} {place}").trim_end().to_string(),
-            });
-        }
-        let prompt = Messages::pick_travel_goal(self.locale).to_string();
+            (at, format!("{what} {place}").trim_end().to_string())
+        });
+        let rows = rows.collect();
+        let title = Messages::pick_target(gloc, filter, travel, self.locale);
+        Ok((title, rows))
+    }
+
+    /// The menu of where to travel, for `m _`.
+    // C: cmd.c dotravel; getpos.c getpos_menu
+    pub(crate) fn getpos_menu(&mut self, events: &mut Vec<GameEvent>) {
+        let (prompt, found) = match self.getpos_targets(Gloc::Interesting, Within::View, true) {
+            Ok(menu) => menu,
+            Err(line) => return say(events, &line),
+        };
+        let row = |(i, (_, text)): (usize, &(Coord, String))| QuestionRow {
+            item: ItemId::default(),
+            letter: row_letter(i),
+            text: text.clone(),
+        };
+        let rows = found.iter().enumerate().map(row).collect();
+        let goals = found.into_iter().map(|(at, _)| at).collect();
         let heads = Vec::new();
         self.ask(
             prompt,

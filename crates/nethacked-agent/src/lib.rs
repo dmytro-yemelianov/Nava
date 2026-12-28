@@ -54,7 +54,7 @@ mod stage_monster;
 mod stage_question;
 mod stage_rooms;
 mod stage_terrain;
-pub use getpos_keys::{goodpos_cell, GetposCursor, MarkStyle};
+pub use getpos_keys::{goodpos_cell, CursorStep, GetposCursor, MarkStyle};
 pub use pettype::{choose_new_game, parse_new_game, parse_pettype};
 pub mod chooser;
 pub mod status;

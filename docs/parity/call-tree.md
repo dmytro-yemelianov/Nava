@@ -10,12 +10,12 @@ Missing calls: observable (the callee or what it calls draws, prints or asks, so
 
 | Milestone of the file | Functions | Ported | Unported | Unported C lines | Missing calls: observable | silent |
 |---|---:|---:|---:|---:|---:|---:|
-| done | 3222 | 2845 | 377 | 9,717 | 370 | 808 |
+| done | 3222 | 2845 | 377 | 9,717 | 369 | 808 |
 | M6b | 338 | 320 | 18 | 541 | 6 | 57 |
 | M6c | 72 | 70 | 2 | 30 | 1 | 29 |
 | M8 | 214 | 158 | 56 | 1,357 | 2 | 57 |
-| ui | 1234 | 294 | 940 | 24,807 | 25 | 108 |
-| **all** | 5080 | 3687 | 1393 | 36,452 | 404 | 1059 |
+| ui | 1234 | 302 | 932 | 24,496 | 28 | 110 |
+| **all** | 5080 | 3695 | 1385 | 36,141 | 406 | 1061 |
 
 ## The plan's tree (M8c)
 
@@ -456,9 +456,11 @@ Silent calls are in italics.
 | fountain.c `dipfountain` | *`exist_artifact`*, *`money_cnt`* |
 | fountain.c `dryup` | *`get_iter_mons`* |
 | getpos.c `auto_describe` | `is_valid_travelpt` |
-| getpos.c `gather_locs_interesting` | *`selection_getpoint`* |
 | getpos.c `getpos` | *`cmdq_add_key`*, *`movecmd`*, `cmd_from_func`, `do_run` (callback), `do_rush` (callback) |
+| getpos.c `getpos_help` | `cmd_from_func`, `do_run` (callback), `do_rush` (callback) |
 | getpos.c `getpos_sethilite` | *`selection_free`*, *`selection_new`* |
+| getpos.c `gloc_filter_floodfill` | *`selection_floodfill`*, *`set_selection_floodfillchk`* |
+| getpos.c `gloc_filter_init` | *`selection_new`* |
 | getpos.c `known_vibrating_square_at` | *`t_at`* |
 | hack.c `air_turbulence` | *`on_level`* |
 | hack.c `avoid_moving_on_liquid` | *`is_pool_or_lava`* |
@@ -507,7 +509,7 @@ Silent calls are in italics.
 | invent.c `freeinv` | *`extract_nobj`* |
 | invent.c `freeinv_core` | *`is_quest_artifact`* |
 | invent.c `getobj` | *`cmdq_add_key`*, *`reassign`*, `sortloot` |
-| invent.c `look_here` | *`db_under_typ`*, *`on_level`*, *`t_at`*, `trapname` |
+| invent.c `look_here` | *`db_under_typ`*, *`on_level`*, *`t_at`* |
 | invent.c `loot_classify` | *`is_art`* |
 | invent.c `mergable` | *`splitting_obj_exception`* |
 | invent.c `merged` | `obj_extract_self` |

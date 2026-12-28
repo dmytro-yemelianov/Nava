@@ -111,6 +111,7 @@ mod pets;
 mod pickup;
 mod whatdoes;
 pub use pickup::{AfterPickup, AutoRun};
+pub use whatdoes::visctrl;
 mod placement;
 mod pline;
 mod poly_obj;
@@ -184,7 +185,7 @@ pub use character_choice::{CharacterChoice, ChoiceAsk, ChoiceQuestion};
 pub use discoveries::{DiscoClass, DiscoLine};
 pub use end::{EndArtifact, EndHow, EndState, EndValuable, GameEnd, Killer, Quitting};
 pub use events::{Flown, GameEvent};
-pub use getpos::Gloc;
+pub use getpos::{truncate_to_map, GetposAsk, Gfilter, Gloc, Within};
 pub use invent::here::LookHere;
 pub use invent::{
     compactify, invletter_value, AdjustSlot, InvRow, InvView, SortLoot, SplitAmount, INVLET_BASIC,

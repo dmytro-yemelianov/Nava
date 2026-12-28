@@ -1,7 +1,7 @@
 //! What the terminal draws of the map: the effects a step draws for a moment and the switch
 //! that stops them, the cursor's keys and marks, the remembered dark floor and a statue.
 
-use crate::cursor::{cursor_step, PosStep};
+use crate::cursor::cursor_key;
 use crate::render::{draw_effects, marked_cell, style_for};
 use crossterm::event::{KeyCode, KeyEvent, KeyModifiers};
 use crossterm::style::{Attribute, Color};
@@ -105,30 +105,20 @@ fn the_dark_floor_she_remembers_is_drawn_and_can_be_seen() {
 fn the_cursor_keys_step_to_the_monsters_and_back() {
     let stage = r#"{"monsters":[{"name":"newt","dx":3,"dy":0,"sleeping":true}]}"#;
     let mut s = session(15, stage);
-    let (hero, mut keys) = (here(&s), GetposCursor::open(&mut s));
-    let mut at = hero;
-    let mut press = |s: &mut AgentSession, c: char, at: &mut Coord| {
-        let step = cursor_step(s, &mut keys, *at, key(c));
-        if let PosStep::Moved(to) = step {
-            *at = to;
-        }
-    };
+    let hero = here(&s);
+    let mut keys = GetposCursor::open(&mut s, "getpos:glance", "");
+    let mut press = |c: char| keys.key(&mut s, cursor_key(key(c)).unwrap()).at;
     let mut seen = Vec::new();
     for _ in 0..4 {
-        press(&mut s, 'm', &mut at);
-        seen.push(at);
+        seen.push(press('m'));
     }
     let newt = Coord::new_unchecked(hero.x + 3, hero.y);
     assert!(seen.contains(&newt), "{seen:?}");
-    press(&mut s, '@', &mut at);
-    assert_eq!(at, hero);
-    press(&mut s, 'm', &mut at);
-    assert_eq!(at, seen[0], "the list starts over after @");
-    press(&mut s, 'M', &mut at);
-    assert_eq!(at, hero, "the capital goes back");
+    assert_eq!(press('@'), hero);
+    assert_eq!(press('m'), seen[0], "the list starts over after @");
+    assert_eq!(press('M'), hero, "the capital goes back");
     // a key of the cursor stays one
-    press(&mut s, 'l', &mut at);
-    assert_eq!(at, Coord::new_unchecked(hero.x + 1, hero.y));
+    assert_eq!(press('l'), Coord::new_unchecked(hero.x + 1, hero.y));
 }
 
 // C: getpos.c getpos_sethilite, getpos_toggle_hilite_state; apply.c display_jump_positions
@@ -139,7 +129,7 @@ fn a_jump_marks_the_squares_it_takes() {
     let asked = s.command(Command::Jump, &[]);
     let pending = s.pending_question().is_some() || matches!(asked, Reply::Ask(_));
     assert!(pending, "{asked:?}");
-    let mut keys = GetposCursor::open(&mut s);
+    let mut keys = GetposCursor::open(&mut s, "question:answer", "");
     let (style, marked) = keys.marks();
     let marked = marked.to_vec();
     assert_eq!(style, MarkStyle::Background);
@@ -149,13 +139,29 @@ fn a_jump_marks_the_squares_it_takes() {
     let (drawn, ch) = marked_cell(&cell(marked[0]), marked[0], (style, &marked));
     assert_eq!(drawn.background_color, Some(Color::Blue));
     assert_eq!(ch, cell(marked[0]).ch);
-    let mut at = here(&s);
-    assert!(keys.key(&mut s, 'z', &mut at));
+    let at = keys.key(&mut s, 'z').at;
     assert!(marked.contains(&at), "z steps to a square that is taken");
-    assert!(keys.key(&mut s, '$', &mut at));
+    keys.key(&mut s, '$');
     assert!(keys.marks().1.is_empty(), "hidden");
-    assert!(keys.key(&mut s, '$', &mut at));
+    keys.key(&mut s, '$');
     let (style, marked) = keys.marks();
     let (_, ch) = marked_cell(&cell(marked[0]), marked[0], (style, marked));
     assert_eq!((style, ch), (MarkStyle::Symbol, '$'));
+}
+
+// C: getpos.c getpos, NHKF_GETPOS_HELP, NHKF_ESC and quitchars
+#[test]
+fn the_terminals_named_keys_reach_the_cursor() {
+    let mut s = session(15, "{}");
+    let mut keys = GetposCursor::open(&mut s, "getpos:call", "");
+    let mut press = |code| {
+        let key = cursor_key(KeyEvent::new(code, KeyModifiers::NONE));
+        keys.key(&mut s, key.unwrap())
+    };
+    let at = press(KeyCode::Right).at;
+    let help = press(KeyCode::Char('?'));
+    assert!(help.page.is_some_and(|page| page.len() > 10) && help.top.is_some());
+    assert_eq!((help.at, help.end), (at, None));
+    assert_eq!(press(KeyCode::Esc).end, Some(Answer::Cancel));
+    assert_eq!(press(KeyCode::Enter).end, Some(Answer::Cancel));
 }

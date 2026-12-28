@@ -121,6 +121,7 @@ pub use monster_lines::{
     Futile, GrabTarget, HiddenUnder, HitVerb, Lunge, MimicLook, MmVerb, Smile, SwingVerb, WildMiss,
 };
 pub use monster_lines::{GetposGoal, MovedWhere, Tip, WallLine}; // `mention_walls`, the tips (M8b W1)
+pub use monster_lines::{GetposHelp, GetposLine, Gfilter, Gloc}; // the cursor (M8c Y3)
 pub use monster_lines::{GodRoar, GuardSays, PriestThanks, VaultLine};
 pub use monster_lines::{
     HeldByPet, LeashLine, LeashedTo, MagicSound, NoLeash, WhistleLine, Whistled,
