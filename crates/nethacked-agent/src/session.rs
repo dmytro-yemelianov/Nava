@@ -49,6 +49,8 @@ pub struct AgentSession {
     /// The last step's effects were drawn (C `tmp_at(DISP_END, 0)` lets
     /// them go): [`Self::effects`] gives them once.
     effects_drawn: AtomicBool,
+    /// Her frontend asks for less motion: no effect is drawn.
+    less_motion: bool,
     /// How many steps set [`Self::last_events`]: the scene tracker gives each step's effects once.
     steps: u64,
 }
@@ -121,6 +123,7 @@ impl AgentSession {
             dev: false,
             host_clock: false,
             effects_drawn: AtomicBool::new(false),
+            less_motion: false,
             steps: 0,
         })
     }
@@ -164,7 +167,7 @@ impl AgentSession {
     /// ray and each blast, in order (`effects.rs`). They are given once: a
     /// redraw without a step draws none (C display.c `tmp_at`, `DISP_END`).
     pub fn effects(&self) -> Vec<crate::effects::ScreenEffect> {
-        if self.effects_drawn.swap(true, Ordering::Relaxed) {
+        if self.effects_drawn.swap(true, Ordering::Relaxed) || self.less_motion {
             return Vec::new();
         }
         let mut effects = crate::effects::effects_of(&self.last_events, &self.world);
@@ -176,6 +179,16 @@ impl AgentSession {
             effects.iter_mut().for_each(|e| e.uncolour());
         }
         effects
+    }
+
+    /// Whether the frontend asks for less motion: then it is given no effect, of the map or
+    /// of the scene.
+    pub fn set_less_motion(&mut self, less: bool) {
+        self.less_motion = less;
+    }
+
+    pub(crate) fn less_motion(&self) -> bool {
+        self.less_motion
     }
 
     fn without_shields(&self) -> Vec<crate::effects::ScreenEffect> {

@@ -1,7 +1,7 @@
 //! The terminal's game loop: keys to commands on the engine's command API,
 //! its prompts asked on the top line, its messages paged with `--More--`.
 
-use crate::cursor::{position_step, PosStep};
+use crate::cursor::ask_position;
 use crate::endgame::run_end_flow;
 use crate::keep::Keeper;
 use crate::keys::{local_key, LocalKey};
@@ -19,7 +19,6 @@ use nethacked_agent::{
     Command, GameObservation, Prompt, PromptKind, Reply,
 };
 use nethacked_i18n::{t, Locale, Messages};
-use nethacked_sim::Coord;
 use std::io::{self, Stdout};
 use std::path::PathBuf;
 
@@ -402,41 +401,6 @@ pub(crate) fn ask_key(stdout: &mut Stdout, app: &App, prompt: &Prompt) -> io::Re
             PromptStep::ShowCandidates => show_choices(stdout, app, prompt, false)?,
             PromptStep::ShowAll => show_choices(stdout, app, prompt, true)?,
             PromptStep::Search | PromptStep::Ignore => {}
-        }
-    }
-}
-
-/// C `getpos` of a command's prompt.
-fn ask_position(stdout: &mut Stdout, app: &mut App, prompt: &Prompt) -> io::Result<Answer> {
-    let start = app.session.cursor_start(&prompt.id);
-    let mut text = prompt.text.clone();
-    if let Some(tip) = app.session.cursor_tip(&prompt.id, &text) {
-        show_page(stdout, &tip.window, &app.session.more_label())?;
-        text = tip.line;
-    }
-    let picked = pick_position(stdout, app, &text, start)?;
-    Ok(picked.map_or(Answer::Cancel, Answer::Position))
-}
-
-/// C `getpos`: a cursor on the map from `cursor`; `None` for an escape.
-fn pick_position(
-    stdout: &mut Stdout,
-    app: &App,
-    text: &str,
-    mut cursor: Coord,
-) -> io::Result<Option<Coord>> {
-    // C getpos: `autodescribe` puts the square's line where the question stood
-    let mut top = text.to_string();
-    loop {
-        render(stdout, &app.session, &top, app.seed, Some(cursor))?;
-        match position_step(cursor, read_key(stdout)?) {
-            PosStep::Moved(to) if to != cursor => {
-                cursor = to;
-                top = app.session.farlook(to);
-            }
-            PosStep::Moved(_) => {}
-            PosStep::Picked(at) => return Ok(Some(at)),
-            PosStep::Cancelled => return Ok(None),
         }
     }
 }
