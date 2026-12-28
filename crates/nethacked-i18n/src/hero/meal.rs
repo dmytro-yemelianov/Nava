@@ -184,7 +184,7 @@ impl MealLine {
             MealLine::RotsAway => "Труп повністю зотліває.",
             MealLine::LikeChicken => "На смак точнісінько як курка!",
             MealLine::TastesRemarkable => "Смак надзвичайний!",
-            MealLine::TastesFunny => "Смак якийсь кумедний.",
+            MealLine::TastesFunny => "Смак якийсь чудернацький.",
             MealLine::PeckEyeball => "Ви із задоволенням клюєте очне яблуко.",
             MealLine::Glutton => "Ви почуваєтеся ненажерою!",
             MealLine::BadFeelingInside => "Глибоко всередині у вас погане передчуття.",

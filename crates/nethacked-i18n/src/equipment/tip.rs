@@ -53,13 +53,15 @@ impl Messages {
     ///
     /// `onto`: the `surface()` it can only be tipped onto.
     pub fn tip_it_question(onto: Option<&str>, locale: Locale) -> [String; 2] {
-        let (en, uk) = onto.map_or(Default::default(), |surface| {
-            let uk = surface_onto_uk(surface);
-            (format!(" onto the {surface}"), format!(" на {uk}"))
-        });
         match locale {
-            Locale::En => ["There is ".into(), format!(" here, tip it{en}?")],
-            Locale::Uk => ["Висипати: ".into(), format!("{uk}?")],
+            Locale::En => {
+                let onto = onto.map_or(String::new(), |s| format!(" onto the {s}"));
+                ["There is ".into(), format!(" here, tip it{onto}?")]
+            }
+            Locale::Uk => {
+                let onto = onto.map_or(String::new(), |s| format!(" на {}", surface_onto_uk(s)));
+                [format!("Висипати{onto}: "), "?".into()]
+            }
         }
     }
 
