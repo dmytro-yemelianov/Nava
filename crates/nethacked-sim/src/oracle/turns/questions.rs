@@ -194,7 +194,7 @@ mod tests {
     fn the_command_that_ends_the_game_asks_what_c_asked_before_the_disclosure() {
         let mut w = SimulationWorld::new_with_seed(1);
         w.set_end_waits(true);
-        w.end_game(EndHow::Died, Killer::bare("tested"));
+        w.end_game(EndHow::Quit, Killer::default());
         assert!(w.game_end().is_some());
         let asked = texts(&["What do you want to zap? [a or ?*]", "Die?"]);
         assert!(before_the_end(&w, &asked, &[]).is_some());
