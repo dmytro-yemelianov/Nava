@@ -149,9 +149,11 @@ fn extended_magic(answers: &[&str], world: &SimulationWorld) -> Option<Command> 
         "ext name" => return named(answers, world),
         // C: end.c disclose, whose questions the agent asks: its test
         // `disclose_lists_api` plays these scenes
-        "ext quit" if world.quit_leaves_tutorial() => Command::NotPorted("disclose", "M8c"),
+        "ext quit" if world.quit_leaves_tutorial() => {
+            Command::NotPorted("disclose", "the agent asks it: disclose_lists_api")
+        }
         "ext quit" if !agreed(whole_quit, really, answers, world) => Command::Inventory,
-        "ext quit" => Command::NotPorted("disclose", "M8c"),
+        "ext quit" => Command::NotPorted("disclose", "the agent asks it: disclose_lists_api"),
         _ => return None,
     })
 }

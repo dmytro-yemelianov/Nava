@@ -90,7 +90,7 @@ pub(crate) fn known_gap(d: &CallDiff) -> Option<&'static str> {
         return Some("the wizard mode's `Die?` answered no (end.c:1112): C's hero lives on, the engine's game ends (F188)");
     }
     if any("Your oil lamp catches light!") {
-        return Some("the trace does not say that she knows an oil lamp by its name; the engine's hero sees a lamp (card R1)");
+        return Some("the trace does not say that she knows an oil lamp by its name; the engine's hero sees a lamp (F245)");
     }
     None
 }

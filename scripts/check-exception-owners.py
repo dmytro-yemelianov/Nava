@@ -8,7 +8,7 @@ match arms that return one (`=> Some("reason")`, `=> "reason"`). A reason that n
 current plan (`L1's`, `E2 (`, `card Q1`) must name a card that exists in the plan, and every C function
 the reason names (a name of data/nethack-5.0/logic-index.json) must appear in the text of that card
 (or of one of the cards named). A reason that names the plan's milestone (`M5b`) and no card fails: the
-exception has no owner.
+exception has no owner. A reason that starts `decided: ` names why C's behaviour is not ported.
 
 PLAN is the newest file of docs/superpowers/plans/; its milestone is the `m5b` of its file name.
 An entry of scripts/exception-owners-allowed.txt (`<file> | <reason>  # <finding or card>`; the comment
@@ -28,7 +28,7 @@ LAST_FIELD = re.compile(r",\s*" + STRING + r"\s*,?\s*\)")
 ARM = re.compile(r"=>\s*(?:Some\(\s*)?" + STRING)
 CARD_REF = re.compile(r"\bcard ([A-Z]\d+)\b|\b([A-Z]\d+)(?:'s\b| \()")
 TASK = re.compile(r"^### Task ([A-Za-z0-9-]+):", re.M)
-OWNER = re.compile(r"\b(?:F\d+|GR\d+(?:-\d+)?|T\d+|M[67][abc]?|M8)\b")
+OWNER = re.compile(r"\b(?:F\d+|GR\d+(?:-\d+)?|T\d+|M[67][abc]?|M8)\b|\bdecided: ")
 FILTER_FN = re.compile(r"\bfn (\w+)\s*(?:<[^>]*>)?\(([^{;]*?)\)\s*->\s*(bool|Option<&'static str>)\s*\{", re.S)
 FILTER_NAMES = {"known_gap", "purse", "excuse"}
 SOME = re.compile(r"\bSome\(\s*" + STRING + r"\s*\)", re.S)

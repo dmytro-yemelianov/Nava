@@ -76,7 +76,7 @@ impl SimulationWorld {
     /// C `com_pager_core(section, msgid, showerror, rawtext)`: a new state for every text, whose
     /// `nhlib.lua` draws, then the text `msgid` of `section` in `quest.lua`, or in the text
     /// `source` of a test. False when there is none.
-    // not modelled: the texts in Ukrainian (M8)
+    // not modelled: the texts in Ukrainian (F195)
     // C: questpgr.c com_pager_core
     fn com_pager_core(
         &mut self,

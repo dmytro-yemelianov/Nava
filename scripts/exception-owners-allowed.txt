@@ -1,1 +1,0 @@
-crates/nethacked-sim/tests/all/oracle_shops.rs | decided: bones in the debug mode, with the corpse they need  # M8c E1: the plan, What is not ported
