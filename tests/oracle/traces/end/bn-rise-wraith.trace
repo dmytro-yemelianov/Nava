@@ -24,8 +24,8 @@
 # debug_flags: mongen=on hunger=off
 # seed: 1565945236
 # now: 1797163200
-# record-1: 5.0.0 400 0 9 9 0 16 1 20261213 20261213 0 Val Hum Fem Neu wizard,killed by a wraith
-# xlog-1: version=5.0.0	points=400	deathdnum=0	deathlev=9	maxlvl=9	hp=0	maxhp=16	deaths=1	deathdate=20261213	birthdate=20261213	uid=0	role=Val	race=Hum	gender=Fem	align=Neu	name=wizard	death=killed by a wraith	conduct=0x2fff	turns=3	achieve=0x0	achieveX=	conductX=foodless,vegan,vegetarian,atheist,weaponless,pacifist,illiterate,polyless,polyselfless,wishless,artiwishless,genocideless,petless,unrerolled	realtime=0	starttime=1797163200	endtime=1797163200	gender0=Fem	align0=Neu	flags=0x4	gold=0	wish_cnt=0	arti_wish_cnt=0	bones=0	rerolls=0
+# record-1: 5.0.1 400 0 9 9 0 16 1 20261213 20261213 0 Val Hum Fem Neu wizard,killed by a wraith
+# xlog-1: version=5.0.1	points=400	deathdnum=0	deathlev=9	maxlvl=9	hp=0	maxhp=16	deaths=1	deathdate=20261213	birthdate=20261213	uid=0	role=Val	race=Hum	gender=Fem	align=Neu	name=wizard	death=killed by a wraith	conduct=0x2fff	turns=3	achieve=0x0	achieveX=	conductX=foodless,vegan,vegetarian,atheist,weaponless,pacifist,illiterate,polyless,polyselfless,wishless,artiwishless,genocideless,petless,unrerolled	realtime=0	starttime=1797163200	endtime=1797163200	gender0=Fem	align0=Neu	flags=0x4	gold=0	wish_cnt=0	arti_wish_cnt=0	bones=0	rerolls=0
 # bones-left: bonD0.9.Z
 # script-hash: 98a70d1cc61e0927
 level begin dnum=0 dlevel=9 depth=9 ledger=9 cols=80 rows=21 nroom=0 flags={"noteleport":0,"hardfloor":0,"nommap":0,"shortsighted":0,"has_temple":0,"has_shop":0,"has_vault":0,"has_zoo":0,"has_court":0,"has_morgue":0,"has_beehive":0,"has_barracks":0,"has_swamp":0,"has_town":0,"sokoban_rules":0,"is_maze_lev":0,"is_cavernous_lev":0,"arboreal":0,"rndmongen":0,"deathdrops":1,"graveyard":0,"noautosearch":0,"fumaroles":0,"stormy":0,"temperature":0,"nfountains":0,"nsinks":0,"debug_mongen":0} special={"rogue":0,"water":0,"air":0,"fire":0,"earth":0,"astral":0,"stronghold":0,"knox":0,"medusa":0,"oracle":0,"valley":0,"sanctum":0,"wiz1":0,"bigroom":0,"juiblex":0,"mineend":0,"sokoban":0,"endgame":0,"hell":0,"quest":0,"mines":0,"wtower":0,"vtower":0,"invocation":0}
@@ -62,40 +62,41 @@ hero x=10 y=5 dnum=0 dlevel=9 hp=1 hpmax=16 ulevel=1 str=20 luck=0 uluck=0 morel
 vitals 59 born=1 died=0 flags=0
 vitals 70 born=2 died=0 flags=0
 vitals 230 born=1 died=0 flags=0
+seen dnum=0 dlevel=1 ureached=9 br=-1 flags=0 feat=[0,0,0,0,0,0,0,0,0,0,0,0,0] rooms=[]
 cmd key .
 msg Are you waiting to get hit?  Use 'm' prefix to force a no-op (to rest).
 cmd key m
 cmd key s
 rng rn2(12)=4 @mcalcmove mon.c:1164
-rng rn2(70)=60 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=47 @regen_hp allmain.c:662
-rng rn2(73)=38 @moveloop_core allmain.c:360
+rng rn2(70)=60 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=47 @regen_hp allmain.c:684
+rng rn2(73)=38 @moveloop_core allmain.c:376
 mon 136 movement=12
 hero moves=2 track={"cnt":1,"pnt":1,"sq":[[10,5]]}
 cmd key m
 cmd key s
-rng rn2(5)=1 @distfleeck monmove.c:538
+rng rn2(5)=1 @distfleeck monmove.c:539
 msg The wraith drinks an orange potion!
 msg The wraith seems more experienced.
 rng rn2(19)=4 @exercise attrib.c:509
-rng rnd(8)=1 @grow_up makemon.c:2103
+rng rnd(8)=1 @grow_up makemon.c:2106
 rng rn2(12)=9 @mcalcmove mon.c:1164
-rng rn2(70)=60 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=63 @regen_hp allmain.c:662
-rng rn2(73)=22 @moveloop_core allmain.c:360
+rng rn2(70)=60 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=63 @regen_hp allmain.c:684
+rng rn2(73)=22 @moveloop_core allmain.c:376
 mon 136 mhp=25 mhpmax=25 m_lev=7 minvent=[]
 hero moves=3 track={"cnt":2,"pnt":2,"sq":[[10,5],[10,5]]}
 cmd key m
 cmd key s
-rng rn2(5)=3 @distfleeck monmove.c:538
+rng rn2(5)=3 @distfleeck monmove.c:539
 rng rnd(20)=16 @mattacku mhitu.c:810
 rng d(1,6)=3 @hitmu mhitu.c:1191
 msg The wraith touches you!
-rng rn2(3)=1 @mhitm_ad_drli uhitm.c:2482
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=3 @mhitm_knockback uhitm.c:5269
+rng rn2(3)=1 @mhitm_ad_drli uhitm.c:2498
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=3 @mhitm_knockback uhitm.c:5286
 msg You die...
-rng rn2(3)=1 @can_make_bones bones.c:377
+rng rn2(3)=1 @can_make_bones bones.c:381
 ask Do you want your possessions identified?
 cmd yn y
 menu Weapons
@@ -158,17 +159,17 @@ win  You never had a pet.
 win  You never genocided any monsters.
 win  You never polymorphed an object.
 win  You never changed form.
-win  You used no wishes.
+win  You attempted no wishes.
 ask Do you want to see the dungeon overview?
 cmd yn y
 menu The Dungeons of Doom: levels 1 to 9
 menu    Level 1:
 msg Your body rises from the dead as a wraith...
-rng rnd(2)=2 @next_ident mkobj.c:521
+rng rnd(2)=2 @next_ident mkobj.c:528
 rng d(6,8)=31 @newmonhp makemon.c:1042
 rng rn2(2)=0 @makemon makemon.c:1279
-rng rn2(5)=2 @drop_upon_death bones.c:290
-rng rn2(5)=1 @drop_upon_death bones.c:290
+rng rn2(5)=2 @drop_upon_death bones.c:294
+rng rn2(5)=1 @drop_upon_death bones.c:294
 call bones saved
 level begin dnum=0 dlevel=9 depth=9 ledger=9 cols=80 rows=21 nroom=0 flags={"noteleport":0,"hardfloor":0,"nommap":0,"shortsighted":0,"has_temple":0,"has_shop":0,"has_vault":0,"has_zoo":0,"has_court":0,"has_morgue":0,"has_beehive":0,"has_barracks":0,"has_swamp":0,"has_town":0,"sokoban_rules":0,"is_maze_lev":0,"is_cavernous_lev":0,"arboreal":0,"rndmongen":0,"deathdrops":1,"graveyard":0,"noautosearch":0,"fumaroles":0,"stormy":0,"temperature":0,"nfountains":0,"nsinks":0,"debug_mongen":0} special={"rogue":0,"water":0,"air":0,"fire":0,"earth":0,"astral":0,"stronghold":0,"knox":0,"medusa":0,"oracle":0,"valley":0,"sanctum":0,"wiz1":0,"bigroom":0,"juiblex":0,"mineend":0,"sokoban":0,"endgame":0,"hell":0,"quest":0,"mines":0,"wtower":0,"vtower":0,"invocation":0}
 level looks 97:100 98:97 100:98 148:149 149:148 159:160 160:162 161:159 162:161 166:169 167:172 169:166 170:171 171:167 172:170 173:185 174:183 175:194 176:188 177:200 178:196 179:180 180:198 181:179 182:187 183:192 184:174 185:195 186:189 187:197 188:193 189:177 191:199 192:173 193:176 194:181 195:182 196:191 197:175 198:186 199:184 200:178 201:205 202:210 203:202 204:209 205:206 206:207 207:201 209:204 210:211 211:203 297:315 298:297 299:319 300:321 301:306 302:298 303:305 304:311 305:303 306:320 307:301 308:312 309:299 310:316 311:309 312:318 313:308 314:307 315:313 316:304 317:310 318:302 319:300 320:317 321:314 323:342 324:337 325:343 326:339 327:341 328:334 329:361 330:346 331:328 332:335 333:358 334:325 335:360 336:363 337:356 338:347 339:323 340:355 341:354 342:340 343:333 344:362 345:326 346:338 347:349 348:324 349:330 350:336 351:350 352:345 353:348 354:359 355:327 356:344 357:353 358:357 359:329 360:351 361:331 362:352 363:332 366:370 367:403 368:406 369:391 370:367 371:402 372:377 373:380 374:376 375:369 376:378 377:368 378:385 379:390 380:388 382:400 383:379 384:382 385:398 386:366 387:397 388:401 389:387 390:395 391:394 392:399 394:396 395:389 396:373 397:383 398:404 399:405 400:386 401:384 402:374 403:392 404:371 405:375 406:372 410:414 411:419 412:423 413:437 414:435 415:432 416:420 417:411 418:429 419:413 420:418 421:436 422:428 423:415 425:410 426:422 427:434 428:430 429:421 430:427 431:426 432:417 434:425 435:416 436:412 437:431 446:443 448:443 457:440

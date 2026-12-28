@@ -24,8 +24,8 @@
 # debug_flags: mongen=on hunger=off
 # seed: 2388497820
 # now: 1797163200
-# record-1: 5.0.0 400 0 9 9 0 16 1 20261213 20261213 0 Val Hum Fem Neu wizard,killed by a human zombie
-# xlog-1: version=5.0.0	points=400	deathdnum=0	deathlev=9	maxlvl=9	hp=0	maxhp=16	deaths=1	deathdate=20261213	birthdate=20261213	uid=0	role=Val	race=Hum	gender=Fem	align=Neu	name=wizard	death=killed by a human zombie	conduct=0x2fff	turns=5	achieve=0x0	achieveX=	conductX=foodless,vegan,vegetarian,atheist,weaponless,pacifist,illiterate,polyless,polyselfless,wishless,artiwishless,genocideless,petless,unrerolled	realtime=0	starttime=1797163200	endtime=1797163200	gender0=Fem	align0=Neu	flags=0x4	gold=0	wish_cnt=0	arti_wish_cnt=0	bones=0	rerolls=0
+# record-1: 5.0.1 400 0 9 9 0 16 1 20261213 20261213 0 Val Hum Fem Neu wizard,killed by a human zombie
+# xlog-1: version=5.0.1	points=400	deathdnum=0	deathlev=9	maxlvl=9	hp=0	maxhp=16	deaths=1	deathdate=20261213	birthdate=20261213	uid=0	role=Val	race=Hum	gender=Fem	align=Neu	name=wizard	death=killed by a human zombie	conduct=0x2fff	turns=5	achieve=0x0	achieveX=	conductX=foodless,vegan,vegetarian,atheist,weaponless,pacifist,illiterate,polyless,polyselfless,wishless,artiwishless,genocideless,petless,unrerolled	realtime=0	starttime=1797163200	endtime=1797163200	gender0=Fem	align0=Neu	flags=0x4	gold=0	wish_cnt=0	arti_wish_cnt=0	bones=0	rerolls=0
 # bones-left: bonD0.9.Z
 # script-hash: 848ddca5c9a29473
 level begin dnum=0 dlevel=9 depth=9 ledger=9 cols=80 rows=21 nroom=0 flags={"noteleport":0,"hardfloor":0,"nommap":0,"shortsighted":0,"has_temple":0,"has_shop":0,"has_vault":0,"has_zoo":0,"has_court":0,"has_morgue":0,"has_beehive":0,"has_barracks":0,"has_swamp":0,"has_town":0,"sokoban_rules":0,"is_maze_lev":0,"is_cavernous_lev":0,"arboreal":0,"rndmongen":0,"deathdrops":1,"graveyard":0,"noautosearch":0,"fumaroles":0,"stormy":0,"temperature":0,"nfountains":0,"nsinks":0,"debug_mongen":0} special={"rogue":0,"water":0,"air":0,"fire":0,"earth":0,"astral":0,"stronghold":0,"knox":0,"medusa":0,"oracle":0,"valley":0,"sanctum":0,"wiz1":0,"bigroom":0,"juiblex":0,"mineend":0,"sokoban":0,"endgame":0,"hell":0,"quest":0,"mines":0,"wtower":0,"vtower":0,"invocation":0}
@@ -62,48 +62,49 @@ hero x=10 y=5 dnum=0 dlevel=9 hp=1 hpmax=16 ulevel=1 str=17 luck=0 uluck=0 morel
 vitals 116 born=2 died=0 flags=16
 vitals 244 born=1 died=0 flags=16
 vitals 322 born=2 died=0 flags=0
+seen dnum=0 dlevel=1 ureached=9 br=-1 flags=0 feat=[0,0,0,0,0,0,0,0,0,0,0,0,0] rooms=[]
 cmd key .
 msg Are you waiting to get hit?  Use 'm' prefix to force a no-op (to rest).
 cmd key m
 cmd key s
 rng rn2(12)=9 @mcalcmove mon.c:1164
-rng rn2(70)=47 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=61 @regen_hp allmain.c:662
-rng rn2(79)=35 @moveloop_core allmain.c:360
+rng rn2(70)=47 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=61 @regen_hp allmain.c:684
+rng rn2(79)=35 @moveloop_core allmain.c:376
 hero moves=2 track={"cnt":1,"pnt":1,"sq":[[10,5]]}
 cmd key m
 cmd key s
 rng rn2(12)=9 @mcalcmove mon.c:1164
-rng rn2(70)=59 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=25 @regen_hp allmain.c:662
-rng rn2(79)=46 @moveloop_core allmain.c:360
+rng rn2(70)=59 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=25 @regen_hp allmain.c:684
+rng rn2(79)=46 @moveloop_core allmain.c:376
 hero moves=3 track={"cnt":2,"pnt":2,"sq":[[10,5],[10,5]]}
 cmd key m
 cmd key s
 rng rn2(12)=8 @mcalcmove mon.c:1164
-rng rn2(70)=7 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=70 @regen_hp allmain.c:662
-rng rn2(79)=48 @moveloop_core allmain.c:360
+rng rn2(70)=7 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=70 @regen_hp allmain.c:684
+rng rn2(79)=48 @moveloop_core allmain.c:376
 hero moves=4 track={"cnt":3,"pnt":3,"sq":[[10,5],[10,5],[10,5]]}
 cmd key m
 cmd key s
 rng rn2(12)=4 @mcalcmove mon.c:1164
-rng rn2(70)=55 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=57 @regen_hp allmain.c:662
-rng rn2(79)=3 @moveloop_core allmain.c:360
-rng rn2(31)=15 @moveloop_core allmain.c:415
+rng rn2(70)=55 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=57 @regen_hp allmain.c:684
+rng rn2(79)=3 @moveloop_core allmain.c:376
+rng rn2(31)=15 @moveloop_core allmain.c:431
 mon 115 movement=12
 hero moves=5 track={"cnt":4,"pnt":4,"sq":[[10,5],[10,5],[10,5],[10,5]]}
 cmd key m
 cmd key s
-rng rn2(5)=1 @distfleeck monmove.c:538
+rng rn2(5)=1 @distfleeck monmove.c:539
 rng rnd(20)=15 @mattacku mhitu.c:810
 rng d(1,8)=7 @hitmu mhitu.c:1191
 msg The human zombie hits!
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=4 @mhitm_knockback uhitm.c:5269
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=4 @mhitm_knockback uhitm.c:5286
 msg You die...
-rng rn2(3)=1 @can_make_bones bones.c:377
+rng rn2(3)=1 @can_make_bones bones.c:381
 ask Do you want your possessions identified?
 cmd yn y
 menu Weapons
@@ -166,17 +167,17 @@ win  You never had a pet.
 win  You never genocided any monsters.
 win  You never polymorphed an object.
 win  You never changed form.
-win  You used no wishes.
+win  You attempted no wishes.
 ask Do you want to see the dungeon overview?
 cmd yn y
 menu The Dungeons of Doom: levels 1 to 9
 menu    Level 1:
 msg Your body rises from the dead as a human zombie...
-rng rnd(2)=2 @next_ident mkobj.c:521
+rng rnd(2)=2 @next_ident mkobj.c:528
 rng d(5,8)=29 @newmonhp makemon.c:1042
 rng rn2(2)=1 @makemon makemon.c:1279
-rng rn2(5)=1 @drop_upon_death bones.c:290
-rng rn2(5)=3 @drop_upon_death bones.c:290
+rng rn2(5)=1 @drop_upon_death bones.c:294
+rng rn2(5)=3 @drop_upon_death bones.c:294
 call bones saved
 level begin dnum=0 dlevel=9 depth=9 ledger=9 cols=80 rows=21 nroom=0 flags={"noteleport":0,"hardfloor":0,"nommap":0,"shortsighted":0,"has_temple":0,"has_shop":0,"has_vault":0,"has_zoo":0,"has_court":0,"has_morgue":0,"has_beehive":0,"has_barracks":0,"has_swamp":0,"has_town":0,"sokoban_rules":0,"is_maze_lev":0,"is_cavernous_lev":0,"arboreal":0,"rndmongen":0,"deathdrops":1,"graveyard":0,"noautosearch":0,"fumaroles":0,"stormy":0,"temperature":0,"nfountains":0,"nsinks":0,"debug_mongen":0} special={"rogue":0,"water":0,"air":0,"fire":0,"earth":0,"astral":0,"stronghold":0,"knox":0,"medusa":0,"oracle":0,"valley":0,"sanctum":0,"wiz1":0,"bigroom":0,"juiblex":0,"mineend":0,"sokoban":0,"endgame":0,"hell":0,"quest":0,"mines":0,"wtower":0,"vtower":0,"invocation":0}
 level looks 97:99 98:100 99:97 100:98 146:149 147:148 148:146 149:147 159:161 160:162 161:159 162:160 166:168 167:169 168:167 169:170 170:172 171:166 172:171 173:191 174:199 175:192 176:183 177:179 178:184 179:177 180:194 181:200 182:178 183:187 184:188 185:181 186:190 187:189 188:180 189:182 190:195 191:176 192:198 193:175 194:193 195:185 196:174 198:173 199:196 200:186 201:208 202:210 203:209 204:202 205:201 206:203 207:204 208:205 209:206 210:211 211:207 298:316 299:310 300:302 301:317 302:314 303:318 304:301 305:304 306:319 307:309 308:303 309:299 310:307 311:306 312:321 313:312 314:320 315:311 316:305 317:298 318:300 319:313 320:308 321:315 323:361 324:341 325:328 326:347 327:355 328:338 329:353 330:339 331:327 332:325 333:344 334:336 335:358 336:348 337:342 338:350 339:362 341:359 342:356 343:349 344:363 345:354 346:337 347:331 348:351 349:333 350:324 351:329 352:334 353:335 354:352 355:343 356:326 357:330 358:357 359:346 360:345 361:323 362:332 363:360 366:384 367:400 368:366 369:383 370:393 371:398 372:369 373:385 374:402 375:382 376:379 377:380 378:394 379:399 380:375 381:368 382:371 383:401 384:370 385:373 386:387 387:377 388:381 389:396 390:403 391:378 392:397 393:404 394:405 395:374 396:392 397:388 398:390 399:391 400:372 401:395 402:367 403:386 404:406 405:376 406:389 410:423 411:426 412:431 413:424 414:422 415:430 416:429 417:425 418:433 420:412 421:435 422:434 423:427 424:414 425:418 426:432 427:413 428:420 429:410 430:421 431:436 432:428 433:417 434:416 435:415 436:437 437:411 448:443
