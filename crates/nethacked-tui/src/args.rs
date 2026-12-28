@@ -14,6 +14,8 @@ pub struct TuiArgs {
     /// `-u NAME` or `--name NAME`, with C's suffixes (`Ann-Wiz-Elf-Fem-Cha`, which pick and are
     /// not asked); else the login name.
     pub name: String,
+    /// `-X`: the explore mode, as C's; the start's `!` turns it too.
+    pub explore: bool,
 }
 
 /// The login name, which C takes for hers when `-u` gives none.
@@ -62,6 +64,7 @@ pub fn parse_args(args: &[String]) -> Result<TuiArgs, String> {
     let mut stage = None;
     let mut pet = None;
     let mut name = None;
+    let mut explore = false;
 
     let mut i = 1;
     while i < args.len() {
@@ -91,13 +94,12 @@ pub fn parse_args(args: &[String]) -> Result<TuiArgs, String> {
                 i += 1;
             }
             "--dev" => dev = true,
+            "-X" => explore = true,
             "--stage" => {
                 stage = Some(value(args, i, "--stage requires a JSON argument")?.clone());
                 i += 1;
             }
-            other => {
-                return Err(format!("unknown argument: {other}"));
-            }
+            other => return Err(format!("unknown argument: {other}")),
         }
         i += 1;
     }
@@ -110,6 +112,7 @@ pub fn parse_args(args: &[String]) -> Result<TuiArgs, String> {
         stage,
         pet,
         name: name.unwrap_or_else(login_name),
+        explore,
     })
 }
 
@@ -143,6 +146,14 @@ mod tests {
         );
         assert!(parse_seed_args(&s(&["nethacked", "--seed"])).is_err());
         assert!(parse_seed_args(&s(&["nethacked", "--seed", "x"])).is_err());
+    }
+
+    // C: unixmain.c process_options, -X
+    #[test]
+    fn explore_flag() {
+        let explore = |v: &[&str]| parse_args(&s(v)).map(|a| a.explore);
+        assert_eq!(explore(&["n"]), Ok(false));
+        assert_eq!(explore(&["n", "-X"]), Ok(true));
     }
 
     #[test]

@@ -71,7 +71,7 @@ async fn validation_rejects_bad_payloads() {
         bones("", 3),
         bones("Ok", 0),
         bones("Ok", 61),
-        upload("D0.3", "Ok", 3, &"k".repeat(65)),
+        upload("D0.3", "Ok", 3, &"k".repeat(101)),
         upload("../D0.3", "Ok", 3, "jackal"),
     ] {
         let a = addr.clone();

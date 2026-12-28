@@ -170,9 +170,8 @@ impl SimulationWorld {
             self.say_of(events, mon, &line);
         } else if seeobj {
             let name = self.distant_name(obj, objnam::doname);
-            self.say_of(
+            say(
                 events,
-                mon,
                 &Messages::pet_eats(None, devour, &name, self.locale),
             );
         }
@@ -202,11 +201,7 @@ impl SimulationWorld {
                 let name = self.distant_name(obj, objnam::doname);
                 if self.options.verbose {
                     let view = self.monster_view(mon);
-                    self.say_of(
-                        events,
-                        mon,
-                        &Messages::mon_spits_out(&view, &name, self.locale),
-                    );
+                    say(events, &Messages::mon_spits_out(&view, &name, self.locale));
                 }
             }
             return;

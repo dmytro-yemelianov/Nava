@@ -137,11 +137,13 @@ impl SimulationWorld {
         let (vis, stoning, lizard) = how;
         let view = self.monster_view(mon);
         if stoning && vis {
-            self.say_of(
-                events,
-                mon,
-                &Messages::mon_limber(&view, self.hallucination(), self.locale),
-            );
+            let art = self.hallucination();
+            let line = Messages::mon_limber(&view, art, self.locale);
+            // C: pline for the ruined piece of art, pline_mon for the limber one
+            match art {
+                true => say(events, &line),
+                false => self.say_of(events, mon, &line),
+            }
         }
         let quiet = self
             .mdat(mon)

@@ -162,7 +162,7 @@ impl SimulationWorld {
                     if u.vismon {
                         let him = self.pronoun_sex(mon); // mhim
                         let line = Messages::mysterious_force_on_stairs(&view, him, self.locale);
-                        self.say_of(events, u.mon, &line);
+                        say(events, &line);
                     }
                     self.migrate_to_level(mon, (b, depth + 1), (MIGR_RANDOM, None), events);
                     return 2;

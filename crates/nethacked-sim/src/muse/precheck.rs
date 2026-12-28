@@ -203,9 +203,8 @@ impl SimulationWorld {
             let view = self.monster_view(mon);
             let wand = self.doname_observe(obj);
             let sex = self.pronoun_sex(mon);
-            self.say_of(
+            say(
                 events,
-                mon,
                 &Messages::zaps_himself_with(&view, &wand, sex, self.locale),
             );
         } else {
@@ -249,9 +248,8 @@ impl SimulationWorld {
                 true => self.pronoun_sex(mon),
                 false => Default::default(),
             };
-            self.say_of(
+            say(
                 events,
-                mon,
                 &Messages::plays_horn_at(&view, &horn, self_play, sex, self.locale),
             );
             if let Some(kind) = self.otyp(obj) {

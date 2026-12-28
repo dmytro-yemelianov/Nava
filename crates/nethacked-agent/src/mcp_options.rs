@@ -1,9 +1,10 @@
-//! The MCP tools that set options and reset the game with them.
+//! The MCP tools that set options, reset the game with them, and carry the host's files.
 
 use serde_json::{json, Value};
 
 use nethacked_data::ruleset::{Ruleset, RulesetRef};
 
+use crate::host_store::HostFiles;
 use crate::pettype::choose_new_game;
 use crate::session::AgentSession;
 
@@ -18,6 +19,36 @@ pub(crate) fn set_option_tool() -> Value {
             "required": ["option"]
         }
     })
+}
+
+/// The tools that give a game the host's files and get them back.
+pub(crate) fn files_tools() -> [Value; 2] {
+    let bones = json!({ "type": "object", "additionalProperties": { "type": "string" } });
+    [
+        json!({
+            "name": "nethacked_give_files",
+            "description": "Give the game bones files, by the key of their level ('bonesid'), and the record of scores (the text of NetHack's 'record' file), as nethacked_get_files returned them from an earlier game. A reset game has none until it is given them.",
+            "inputSchema": {
+                "type": "object",
+                "properties": { "bones": bones, "record": { "type": "string" } }
+            }
+        }),
+        json!({
+            "name": "nethacked_get_files",
+            "description": "The bones files the game holds and the record of scores, to keep for later games. After the hero's death or leaving, they hold this game's bones and score.",
+            "inputSchema": { "type": "object", "properties": {} }
+        }),
+    ]
+}
+
+pub(crate) fn give_files(session: &mut AgentSession, args: &Value) -> Result<String, String> {
+    let files: HostFiles = serde_json::from_value(args.clone()).map_err(|e| e.to_string())?;
+    session.give_files(&files);
+    Ok(String::new())
+}
+
+pub(crate) fn get_files(session: &mut AgentSession) -> Result<String, String> {
+    serde_json::to_string(&session.files()).map_err(|e| e.to_string())
 }
 
 /// The `options` of a reset: config statements, kept for the resets after it.

@@ -301,11 +301,7 @@ impl SimulationWorld {
         if self.is_botlevel() && !castle {
             if self.canseemon(&self.arena.actors[mtmp]) {
                 let view = self.monster_view(mtmp);
-                self.say_of(
-                    events,
-                    mtmp,
-                    &Messages::mon_avoids_the_trap(&view, self.locale),
-                );
+                say(events, &Messages::mon_avoids_the_trap(&view, self.locale));
             }
             return;
         }

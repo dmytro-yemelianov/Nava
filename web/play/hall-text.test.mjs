@@ -28,8 +28,9 @@ test('a hero is told by the first scene of their game', () => {
 });
 
 test('no line is wider than the panel', () => {
-  const str = { cont: 'continue', hallKeys: (pet) => `keys ${pet}` };
-  const lines = hallHints(str, 'cat', ['A'.repeat(50), 'B'.repeat(50)], '');
-  assert.equal(lines.length, 2);
+  const str = { cont: 'continue', hallKeys: (pet) => `keys ${pet}`, scores: 'scores' };
+  const lines = hallHints(str, 'cat', ['A'.repeat(50), 'B'.repeat(50)], '', 'explore: off');
+  assert.equal(lines[1], '! explore: off   # scores');
+  assert.equal(lines.length, 3);
   assert.ok(lines.every((l) => l.length <= WIDE));
 });

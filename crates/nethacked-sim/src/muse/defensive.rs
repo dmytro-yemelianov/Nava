@@ -157,11 +157,12 @@ impl SimulationWorld {
         let mon = u.mon;
         if u.vismon {
             let view = self.monster_view(mon);
-            self.say_of(
-                events,
-                u.mon,
-                &Messages::uses_unicorn_horn(&view, otmp.is_some(), self.locale),
-            );
+            let line = Messages::uses_unicorn_horn(&view, otmp.is_some(), self.locale);
+            // C: pline_mon for a carried horn, pline_The for its own
+            match otmp {
+                Some(_) => self.say_of(events, mon, &line),
+                None => say(events, &line),
+            }
         }
         let m = &mut self.arena.actors[mon].mon;
         if !m.mcansee {

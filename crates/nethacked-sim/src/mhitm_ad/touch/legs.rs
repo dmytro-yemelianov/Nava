@@ -51,7 +51,7 @@ impl SimulationWorld {
         let flyer = self.mdat(magr).is_some_and(mondata::is_flyer);
         let up = self.hero.mount.is_some() || self.levitation() || self.flying();
         if up && !flyer {
-            self.say_of(events, magr, &line(0));
+            say(events, &line(0));
             mhm.damage = 0;
             return;
         } else if self.arena.actors[magr].is_cancelled {

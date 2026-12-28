@@ -263,6 +263,52 @@ fn every_file_says_where_only_with_accessiblemsg() {
     assert_placed("mhitu.c", bites, "(", "кусає", Locale::Uk);
 }
 
+fn spits_out(w: &mut SimulationWorld, events: &mut Vec<GameEvent>) {
+    let rust = spawn(w, Pm::RUST_MONSTER, east(1));
+    w.tamedog(rust, None, false, events);
+    let food = pack::floor(w, K::LONG_SWORD, 1, east(1));
+    w.arena.items[food].proofed = true;
+    w.options.verbose = true;
+    w.dog_eat(rust, food, east(1), false, true, events);
+}
+
+fn stands_in_fire(w: &mut SimulationWorld, events: &mut Vec<GameEvent>) {
+    walk::set_trap(w, east(1), TrapType::Fire);
+    let ant = spawn(w, Pm::FIRE_ANT, east(1));
+    w.arena.actors[ant].hp = 200;
+    w.mintrap(ant, 0, events);
+}
+
+fn reaches_for_her_leg(w: &mut SimulationWorld, events: &mut Vec<GameEvent>) {
+    let rat = spawn(w, Pm::SEWER_RAT, east(1));
+    w.hero_props
+        .get_mut(nethacked_data::Prop::Levitation)
+        .intrinsic = 1 << 26; // C FROMOUTSIDE
+    let bite = Attack {
+        at: AttackType::Bite,
+        ad: DamageType::Legs,
+        n: 1,
+        d: 4,
+    };
+    w.mhitm_ad_legs(rat, &bite, w.player_id, &mut Default::default(), events);
+}
+
+// C: dogmove.c dog_eat (311), trap.c trapeffect_fire_trap (1761), uhitm.c mhitm_ad_legs (4451): plain `pline`
+#[test]
+fn a_line_c_says_plainly_has_no_place() {
+    let cases: [(&str, Scene, &str); 3] = [
+        ("dogmove.c", spits_out, "in disgust"),
+        ("trap.c", stands_in_fire, "is uninjured"),
+        ("uhitm.c", reaches_for_her_leg, "tries to reach your"),
+    ];
+    for (file, scene, needle) in cases {
+        let on = told(scene, true, Locale::En);
+        let line = on.iter().find(|l| l.contains(needle));
+        let line = line.unwrap_or_else(|| panic!("{file}: {needle}: {on:?}"));
+        assert!(!line.starts_with('('), "{file}: {line}");
+    }
+}
+
 // C: cmd.c dolookaround, lookaround_known_room (pline_xy with a11y forced)
 #[test]
 fn the_look_around_says_where_each_thing_is() {

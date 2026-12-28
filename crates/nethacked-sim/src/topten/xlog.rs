@@ -46,6 +46,8 @@ impl SimulationWorld {
         let [major, minor, patch] = tt.version;
         let history = &self.progress.history;
         let endtime = self.ending.game.as_ref().and_then(|g| g.endtime);
+        // C: calendar.c timet_to_seconds: the two times are UTC's, the clock is local
+        let utc = |local: Option<i64>| local.map_or(0, |t| t - self.host.utc_offset);
         let align0 = super::align_code(self.ualignbase_original());
         let mut fields = vec![
             format!("version={major}.{minor}.{patch}"),
@@ -75,8 +77,8 @@ impl SimulationWorld {
             format!("achieveX={}", self.encode_extended_achievements()),
             format!("conductX={}", self.encode_extended_conducts()),
             format!("realtime={}", history.urealtime.realtime),
-            format!("starttime={}", history.birthday.unwrap_or_default()),
-            format!("endtime={}", endtime.unwrap_or_default()),
+            format!("starttime={}", utc(history.birthday)),
+            format!("endtime={}", utc(endtime)),
             format!("gender0={}", gender_code(history.started_female)),
             format!("align0={align0}"),
             format!("flags={:#x}", self.encodexlogflags()),

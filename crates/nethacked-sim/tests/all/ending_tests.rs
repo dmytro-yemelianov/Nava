@@ -237,3 +237,22 @@ fn from_the_vibrating_square_to_her_own_altar() {
     let won = saved_and_loaded(&again);
     assert!(won.plight.uevent.ascended && won.plight.uevent.invoked);
 }
+
+/// The extended log's two times are UTC's, though the engine's clock is the host's local one.
+// C: topten.c writexlentry; calendar.c timet_to_seconds
+#[test]
+fn the_extended_log_has_utc_times() {
+    let mut w = one_hero::new(3);
+    let local = 1_800_000_000;
+    w.set_utc_offset(7200);
+    w.start_session(local);
+    let events = w.end_game(EndHow::Starving, nethacked_sim::Killer::by("starvation"));
+    let xlog = events.iter().find_map(|e| match e {
+        nethacked_sim::GameEvent::GameEnded { xlog } => Some(xlog.clone()),
+        _ => None,
+    });
+    let xlog = xlog.expect("the end is logged");
+    let utc = local - 7200;
+    let times = [format!("starttime={utc}\t"), format!("endtime={utc}\t")];
+    assert!(times.iter().all(|t| xlog.contains(t)), "{xlog}");
+}

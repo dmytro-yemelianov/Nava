@@ -266,16 +266,16 @@ impl SimulationWorld {
         self.purse_to_pack();
         let undead = mon.is_none_or(|m| self.mdat(m).is_some_and(is_undead));
         for otmp in self.invent() {
+            // lamps don't go out when dropped; asked while it is worn, for the dragon scales
+            let smothered = cont.is_some() || self.artifact_light(otmp);
+            if smothered && self.obj_is_burning(otmp) {
+                self.end_burn(otmp, true);
+            }
             self.worn.forget(otmp);
             self.obj_extract_self(otmp);
             // when turning into green slime, all gear remains held
             if undead {
                 self.obj_no_longer_held(otmp, events);
-            }
-            // lamps don't go out when dropped
-            let smothered = cont.is_some() || self.artifact_light(otmp);
-            if smothered && self.obj_is_burning(otmp) {
-                self.end_burn(otmp, true);
             }
             self.arena.items[otmp].obj.owornmask = 0;
             if self.otyp(otmp) == Some(K::SLIME_MOLD) {

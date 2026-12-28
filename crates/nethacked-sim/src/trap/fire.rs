@@ -66,7 +66,7 @@ impl SimulationWorld {
             if in_sight {
                 self.shieldeff_on(mon, events);
                 let who = self.monster_view(mon);
-                self.say_of(events, mon, &Messages::mon_is_uninjured(&who, self.locale));
+                say(events, &Messages::mon_is_uninjured(&who, self.locale));
             }
         } else {
             killed = self.fire_trap_burns(mon, orig_dmg, events);
