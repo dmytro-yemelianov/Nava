@@ -368,6 +368,7 @@ and the M3 slices. `#n` is the row in `SKELETON.md`.
 | F243 | getpos.c:843 | crates/nethacked-agent/src/getpos_keys.rs | C's "(For instructions type a '?')" is not said at a map cursor | low | v1.0 | open |
 | F244 | potion.c `dodip` | tests/oracle/magic/Q1.tsv `dip-po-magic-lamp-05` | One dipping scene differs in a message | low | v1.0 | open |
 | F245 | the kit (scripts/oracle/oraclestate.h) | crates/nethacked-sim/tests/all (dochug, step, engulf, m5b), src/oracle/hero.rs `SKIPPED_HERO_FIELDS` | A trace does not give a hero's form, the names she knows, hallucinated names or `u.uz0`, so a replay excuses or skips them | low | v1.0 | open |
+| F246 | topl.c `tty_yn_function` | crates/nethacked-tui/src/prompts.rs `answer_for_input` | A yes/no question of the terminal takes the listed letters and Esc; C also takes Space and Enter for the default answer | low | v1.0 | open |
 | A26 | dothrow.c dofire (refill time passes after the throw) | crates/nethacked-agent/src/queue.rs `ahead` | With fire-assist, an unwielding refill may show monster turns before "In what direction?"; C passes that time after the throw | api | later M4 (A3 wiring) |
 | A27 | crates/nethacked-tui menu modal | `MenuItem.heading` rows (A0, 38d6c4f) are drawn and selected like ordinary rows; a heading should be drawn apart and skipped | api | fixed (T1) |
 

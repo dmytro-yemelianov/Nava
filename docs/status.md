@@ -33,7 +33,7 @@ The board of M8b is in the git history (`d5ba8e75c`); its reports are in `~/.cac
 | F3 | surface | Sonnet | done | `64a957f6a` | the hero's name on the page |
 | F4 | rest | Sonnet | done | `359398189` | what the audit found in the interface |
 | Y5 | end | Opus | done | `e371de9f5` | the final review's findings in the engine |
-| F5 | surface | Sonnet | running | | the final review's findings in the frontends |
+| F5 | surface | Sonnet | done | `f0aac7051` | the final review's findings in the frontends |
 | Z1 | sim | Sonnet | done | `20985f56a` | |
 
 ## Open, for later milestones
