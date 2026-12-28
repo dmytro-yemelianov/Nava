@@ -12,10 +12,12 @@ The board of M8c is in the git history (`5058b6950`); its reports are in `~/.cac
 | X1 | sim | Opus | done | | |
 | T1 | rest | Opus | done | | |
 | T2 | rest | Opus | done | | |
-| W1 | beasts | Opus | running | | |
-| W2 | beasts | Opus | waits | | |
+| W1 | beasts | Opus | done | | |
+| W2 | beasts | Opus | done | | |
 | G1 | mode | Opus | done | | |
 | G2 | mode | Opus | done | | |
+| Y1 | beasts | Opus | running | | |
+| Y2 | rest | Sonnet | running | | |
 | F1 | surface | Sonnet | waits | | |
 | Z1 | sim | Sonnet | waits | | |
 
