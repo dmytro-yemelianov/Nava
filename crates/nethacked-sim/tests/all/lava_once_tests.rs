@@ -1,0 +1,59 @@
+//! The lava takes her once: what the burning of her pack brings about does not
+//! begin it anew (C trap.c `lava_effects`, `iflags.in_lava_effects`).
+
+#[path = "support/one_hero.rs"]
+mod one_hero;
+#[path = "support/walk.rs"]
+mod walk;
+
+use nethacked_data::{ItemKindId as K, MonsterSpeciesId as M, WornMask};
+use nethacked_sim::{ActionAst, GameEvent, SimulationWorld};
+use nethacked_types::Tile;
+use walk::{at, give, room, HERO};
+
+/// A clay golem in a pool of lava, whose gloves burn off the hand that holds a
+/// cockatrice's corpse.
+fn golem_in_lava() -> SimulationWorld {
+    let mut w = room();
+    let pid = w.player_id;
+    let clay = w
+        .ruleset
+        .monsters
+        .iter()
+        .position(|d| d.id == Some(M::CLAY_GOLEM));
+    let clay = clay.expect("a clay golem");
+    let you = &mut w.arena.actors[pid];
+    (you.hp, you.max_hp) = (50, 50);
+    (w.hero.umonnum, w.hero.mh, w.hero.mhmax) = (clay, 50, 50);
+    w.set_ulycn(None); // C: polyself.c set_uasmon
+    let corpse = give(&mut w, pid, K::CORPSE);
+    let of = nethacked_arena::CorpseSpecies::Vanilla(M::COCKATRICE.c_name().into());
+    w.arena.items[corpse].corpse_species = Some(of);
+    let gloves = give(&mut w, pid, K::LEATHER_GLOVES);
+    let amulet = give(&mut w, pid, K::AMULET_OF_LIFE_SAVING);
+    w.setworn(Some(gloves), WornMask::W_ARMG);
+    w.setworn(Some(corpse), WornMask::W_WEP);
+    w.setworn(Some(amulet), WornMask::W_AMUL);
+    w.level.set_tile(at(HERO.0, HERO.1), Tile::Lava);
+    w
+}
+
+// C: trap.c lava_effects (`iflags.in_lava_effects++` before the loop over invent),
+// instapetrify -> polymon -> spoteffects
+#[test]
+fn a_golem_whose_gloves_burn_off_a_cockatrice_burns_once() {
+    let mut w = golem_in_lava();
+    let events = w.step_player_action(ActionAst::Search);
+    let said = |text: &str| {
+        let line = |e: &&GameEvent| matches!(e, GameEvent::LogMessage { text: t } if t == text);
+        events.iter().filter(line).count()
+    };
+    let form = w.ruleset.monsters[w.hero.umonnum].id;
+    assert_eq!(said("You burn to a crisp..."), 1, "{events:?}");
+    assert_ne!(form, Some(M::CLAY_GOLEM), "the corpse was touched");
+    assert!(
+        w.ending.game.is_none(),
+        "the amulet saved her once and for all"
+    );
+    assert!(!w.move_ctx.in_lava_effects);
+}
