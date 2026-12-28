@@ -952,13 +952,13 @@ fn garments_and_wrappers_are_read_once_the_game_is_over() {
         spe,
         ..view(&typ(class, kind, name, ""), K::Known)
     };
-    // rows 0 and 1 of shirt_msgs[70], row 0 of apron_msgs[10]
-    let mut shirt = over(ObjKind::TShirt, C::Armor, "T-shirt", 71, 0);
-    shirt.written = tshirt_text(71).into();
+    // rows 0 and 1 of shirt_msgs[71], row 0 of apron_msgs[10]
+    let mut shirt = over(ObjKind::TShirt, C::Armor, "T-shirt", 72, 0);
+    shirt.written = tshirt_text(72).into();
     let text = "T-shirt with text \"Is that Mjollnir in your pocket or are you \
                 just happy to see me?\"";
     assert_eq!(en(&shirt), text);
-    (shirt.o_id, shirt.written) = (70, tshirt_text(70).into());
+    (shirt.o_id, shirt.written) = (71, tshirt_text(71).into());
     let text = "T-shirt with text \"I explored the Dungeons of Doom and all I got \
                 was this lousy T-shirt!\"";
     assert_eq!(en(&shirt), text);

@@ -49,7 +49,7 @@ fn owned_never_and_rider_policies_preserve_source_draw_boundary() {
         );
     }
     let trace = [(1000, 999), (4, 1), (2, 0)];
-    let death = [(1000, 999), (4, 1), (2, 0), (3, 2), (3, 0)];
+    let death = [(1000, 999), (4, 1), (2, 0), (4, 2), (4, 0)];
     let mut draws = death.iter();
     assert_eq!(
         sample_corpse_timeout(rules.monster_by_id(M::DEATH).unwrap(), context(), |bound| {
@@ -59,7 +59,7 @@ fn owned_never_and_rider_policies_preserve_source_draw_boundary() {
         }),
         Some(Recipe::Revive {
             sampled_at: 73,
-            delay: 7,
+            delay: 13,
         })
     );
     assert_eq!(draws.len(), 0);
@@ -355,7 +355,7 @@ fn troll_class_never_and_rider_policies_precede_trials() {
         None
     );
     troll.corpse_timeout_policy = Policy::Rider;
-    let mut draws = [(1000, 0), (4, 1), (2, 1), (3, 0)].into_iter();
+    let mut draws = [(1000, 0), (4, 1), (2, 1), (4, 0)].into_iter();
     assert_eq!(
         sample_corpse_timeout(&troll, context(), |bound| {
             let (expected, value) = draws.next().expect("Rider fell through to Troll trials");
@@ -364,7 +364,7 @@ fn troll_class_never_and_rider_policies_precede_trials() {
         }),
         Some(Recipe::Revive {
             sampled_at: 73,
-            delay: 12,
+            delay: 18,
         })
     );
     assert_eq!(draws.len(), 0);

@@ -103,7 +103,7 @@ fn pmnames_follow_c_pmname() {
 fn worn_text_lists_match_the_c_row_counts() {
     use nethacked_types::generated::grammar::{APRON_MSGS, HAWAIIAN_MOTIFS, SHIRT_MSGS};
     // read.c:102 shirt_msgs, :192 hawaiian_motifs, :256 apron_msgs
-    assert_eq!(SHIRT_MSGS.len(), 70);
+    assert_eq!(SHIRT_MSGS.len(), 71);
     assert_eq!(HAWAIIAN_MOTIFS.len(), 16);
     assert_eq!(APRON_MSGS.len(), 10);
     assert_eq!(HAWAIIAN_MOTIFS[1], "parrot");
