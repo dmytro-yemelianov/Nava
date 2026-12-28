@@ -17,155 +17,46 @@ Missing calls: observable (the callee or what it calls draws, prints or asks, so
 | ui | 1234 | 304 | 930 | 24,356 | 29 | 110 |
 | **all** | 5080 | 3701 | 1379 | 35,942 | 414 | 1066 |
 
-## The plan's tree (M8c)
+## The plan's tree (M8d)
 
-46 functions on the cards' **Ports** lines, 45 ported; 18 calls their Rust does not make and no marker excuses (0 observable, the rest silent; silent ones in italics); 8 unported functions they reach (109 C lines), 0 of them without an owner.
+0 functions on the cards' **Ports** lines, 0 ported; 0 calls their Rust does not make and no marker excuses (0 observable, the rest silent; silent ones in italics); 0 unported functions they reach (0 C lines), 0 of them without an owner.
 
 | Owner | Reached unported functions | C lines |
 |---|---:|---:|
-| done | 2 | 14 |
-| interface | 6 | 95 |
-
-### A1
-
-0 ports, 0 ported, 0 missing calls, 0 unported functions reached.
-
-### B1
-
-15 ports, 15 ported, 12 missing calls, 3 unported functions reached.
-
-| Port | Missing calls |
-|---|---|
-| bones.c `fixuporacle` | *`on_level`* |
-| bones.c `goodfruit` | *`fruit_from_indx`* |
-| bones.c `no_bones_level` | *`In_hell`*, *`assign_level`*, *`dunlevs_in_dungeon`*, *`ledger_no`* |
-| bones.c `resetobjs` | *`artifact_exists`*, *`exist_artifact`*, *`sanitize_name`*, *`get_obj_location`* |
-| bones.c `savebones` | *`ledger_no`*, *`iter_mons`* |
-
-| Reached | Depth | From | C lines | Owner |
-|---|---:|---|---:|---|
-| makemon.c `newmextra` | 1 | `newebones` | 8 | done |
-| mkobj.c `free_omonst` | 1 | `resetobjs` | 13 | interface |
-| mkobj.c `newomid` | 1 | `obj_attach_mid` | 6 | done |
-
-### B2
-
-8 ports, 8 ported, 1 missing calls, 0 unported functions reached.
-
-| Port | Missing calls |
-|---|---|
-| bones.c `getbones` | *`sanitize_name`* |
-
-### E1
-
-4 ports, 4 ported, 0 missing calls, 2 unported functions reached.
-
-| Reached | Depth | From | C lines | Owner |
-|---|---:|---|---:|---|
-| end.c `done1` | 1 | `done2` (callback) | 19 | interface |
-| invent.c `perm_invent_toggled` | 1 | `done_object_cleanup` | 17 | interface |
-
-### E2
-
-13 ports, 12 ported, 2 missing calls, 2 unported functions reached.
-
-| Port | Missing calls |
-|---|---|
-| topten.c `prscore` | *`readentry`* |
-| topten.c `writexlentry` | *`money_cnt`* |
-
-| Reached | Depth | From | C lines | Owner |
-|---|---:|---|---:|---|
-| allmain.c `timet_to_seconds` | 1 | `writexlentry` | 6 | interface |
-| topten.c `free_ttlist` | 1 | `prscore` | 11 | interface |
 
 ### F1
 
 0 ports, 0 ported, 0 missing calls, 0 unported functions reached.
 
-### F2
+### G1
 
 0 ports, 0 ported, 0 missing calls, 0 unported functions reached.
 
-### F3
+### G2
 
 0 ports, 0 ported, 0 missing calls, 0 unported functions reached.
 
-### F4
-
-0 ports, 0 ported, 0 missing calls, 0 unported functions reached.
-
-### F5
-
-0 ports, 0 ported, 0 missing calls, 0 unported functions reached.
-
-### M1
-
-0 ports, 0 ported, 0 missing calls, 0 unported functions reached.
-
-### O1
-
-0 ports, 0 ported, 0 missing calls, 0 unported functions reached.
-
-### O2
-
-0 ports, 0 ported, 0 missing calls, 0 unported functions reached.
-
-### P1
-
-0 ports, 0 ported, 0 missing calls, 0 unported functions reached.
-
-### R1
-
-0 ports, 0 ported, 0 missing calls, 0 unported functions reached.
-
-### R2
-
-0 ports, 0 ported, 0 missing calls, 0 unported functions reached.
-
-### S1
+### K1
 
 0 ports, 0 ported, 0 missing calls, 0 unported functions reached.
 
 ### T1
 
-6 ports, 6 ported, 3 missing calls, 1 unported functions reached.
+0 ports, 0 ported, 0 missing calls, 0 unported functions reached.
 
-| Port | Missing calls |
-|---|---|
-| allmain.c `maybe_do_tutorial` | *`assign_level`* |
-| nhlua.c `free_tutorial` | *`extract_nobj`* |
-| nhlua.c `nhl_gamestate` | *`extract_nobj`* |
+### T2
 
-| Reached | Depth | From | C lines | Owner |
-|---|---:|---|---:|---|
-| invent.c `update_inventory` | 1 | `nhl_gamestate` | 29 | interface |
+0 ports, 0 ported, 0 missing calls, 0 unported functions reached.
+
+### W1
+
+0 ports, 0 ported, 0 missing calls, 0 unported functions reached.
+
+### W2
+
+0 ports, 0 ported, 0 missing calls, 0 unported functions reached.
 
 ### X1
-
-0 ports, 0 ported, 0 missing calls, 0 unported functions reached.
-
-### X2
-
-0 ports, 0 ported, 0 missing calls, 0 unported functions reached.
-
-### Y1
-
-0 ports, 0 ported, 0 missing calls, 0 unported functions reached.
-
-### Y2
-
-0 ports, 0 ported, 0 missing calls, 0 unported functions reached.
-
-### Y3
-
-0 ports, 0 ported, 0 missing calls, 0 unported functions reached.
-
-### Y4
-
-0 ports, 0 ported, 0 missing calls, 0 unported functions reached.
-
-### Y5
 
 0 ports, 0 ported, 0 missing calls, 0 unported functions reached.
 
