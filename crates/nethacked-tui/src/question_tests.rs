@@ -225,12 +225,12 @@ fn a_controlled_teleport_is_asked_once_and_its_first_key_moves() {
         "{read:?}"
     );
     let from = s.world().hero_coord();
-    let asked = pending(&mut s, "h.");
+    let asked = pending(&mut s, "l.");
     assert!(
         asked.screens[0].contains("want to be teleported"),
         "{asked:?}"
     );
-    let to = Coord::new_unchecked(from.x - 1, from.y);
+    let to = Coord::new_unchecked(from.x + 1, from.y); // west of her is a wall
     assert_eq!(s.world().hero_coord(), to);
 }
 

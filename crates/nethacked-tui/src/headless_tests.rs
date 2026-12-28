@@ -267,8 +267,17 @@ fn next_to_the_priest(locale: Locale, stage: &str) -> (AgentSession, String) {
     let mut s = session(locale, stage);
     play(&mut s, "k", &[]).finished();
     let priest = s.world().findpriest(3).expect("the priest");
-    let at = s.world().arena.actors[priest].coord;
-    let key = key_to(&s, at);
+    let place = |s: &AgentSession| s.world().arena.actors[priest].coord;
+    // he keeps out of line with her (C: priest.c move_special, NOTONL): she walks up to him
+    for _ in 0..50 {
+        let (me, him) = (s.world().hero_coord(), place(&s));
+        if me.x.abs_diff(him.x).max(me.y.abs_diff(him.y)) == 1 {
+            break;
+        }
+        let step = key_to(&s, him);
+        play(&mut s, &step, &[]).finished();
+    }
+    let key = key_to(&s, place(&s));
     (s, key)
 }
 
