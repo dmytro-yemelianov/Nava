@@ -147,7 +147,7 @@ impl SimulationWorld {
         let (x, y) = self.move_ctx.travelcc;
         let from = isok(i64::from(x), i64::from(y)).unwrap_or(self.hero_coord());
         self.pending = Some(PendingQuestion::Position(PositionQuestion {
-            floats_down: false,
+            after_drown: None,
             prompt,
             purpose,
             from,

@@ -14,6 +14,6 @@ pub struct Glow {
     pub warn_obj_cnt: i32,
     /// C `gm.mkot_trap_warn_count`: the traps last counted by the Master Key.
     pub mkot_trap_warn_count: i32,
-    /// The square a camera flash lights (C's light source with no object).
-    pub camera_flash: Option<Coord>,
+    /// The squares a camera flash lights until it is over (C's light sources with no object).
+    pub camera_flash: Vec<Coord>,
 }

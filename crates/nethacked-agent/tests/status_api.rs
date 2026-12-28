@@ -171,7 +171,8 @@ fn fainted_shows_on_the_status_line() {
     assert!(s.world().fainted());
     assert_eq!(s.status().hunger, "Fainted");
     let [_, two] = s.status_lines(80, false, false);
-    assert!(two.ends_with("Xp:1   Fainted"), "{two}");
+    // C: eat.c newuhs: who faints is deaf for that time
+    assert!(two.ends_with("Xp:1   Fainted  Deaf"), "{two}");
     s.set_locale(Locale::Uk).unwrap();
     assert_eq!(s.status().hunger, "Непритомний");
     s.set_locale(Locale::En).unwrap();

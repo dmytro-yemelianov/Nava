@@ -72,6 +72,7 @@ pub mod cmdq;
 mod doagain;
 pub mod fruit;
 mod help;
+pub use help::EXT_LIST_HEADING;
 pub mod history;
 pub mod insight;
 pub mod menus;

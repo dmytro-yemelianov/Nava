@@ -32,6 +32,12 @@ const SECTIONS: [&str; 4] = ["General", "Behavior", "Map", "Status"];
 /// The section of the options that C's `#optionsfull` alone shows.
 const ADVANCED: &str = "Advanced";
 
+// decided: C's `runmode` says how often a run is drawn: a run here ends in one step, and no
+// frontend animates it
+// decided: C's `msghistory` sizes tty's recall and is set only before the game
+// (`set_gameview`): each frontend keeps its own log
+// decided: C's `use_inverse` shows a detected monster in inverse: the screen of this game
+// marks a pet or a pile so, and no detected monster
 /// The options a frontend draws, each with its section and C's description.
 // C: include/optlist.h
 const DRAWN: [(&str, &str, &str); 4] = [

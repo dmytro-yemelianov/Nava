@@ -3,11 +3,12 @@
 //! state, and how the hero perceives it.
 
 use nethacked_arena::{ActorId, MApType};
+use nethacked_data::coynames::COYNAMES;
 use nethacked_data::mondata::{ceiling_hider, digests, hides_under, is_hider};
-use nethacked_data::MonsterDef;
+use nethacked_data::{MonsterDef, MonsterSpeciesId as M};
 use nethacked_dungeon::{Posed, Shown as Imagined};
 use nethacked_i18n::monnam::look::{Attitude, Held, Hidden, MonsterLook, SeenBy, Still};
-use nethacked_i18n::monnam::{distant_monnam, mon_nam, Article};
+use nethacked_i18n::monnam::{distant_monnam, mon_nam, x_monnam, Article};
 use nethacked_i18n::{an, objnam, Messages};
 use nethacked_types::{Alignment, Coord, Locale, TrapType};
 
@@ -115,8 +116,6 @@ impl SimulationWorld {
     /// C `look_at_monster(buf, monbuf, mtmp, x, y)`: what `;` says of `mon`
     /// at `at`, and how the hero perceives it ("" by sight alone). She
     /// learns the trap that holds a monster she sees.
-    // not modelled: `coyotename`, a coyote's mock Latin name (C `coynames`,
-    // not extracted)
     // C: pager.c look_at_monster
     pub fn look_at_monster(&mut self, mon: ActorId, at: Coord) -> (String, String) {
         let accurate = !self.hallucination();
@@ -138,10 +137,14 @@ impl SimulationWorld {
         let hides = m.mon.mundetected
             || m.mon.m_ap_type != MApType::Nothing
             || self.visible_region_at(at).is_some();
+        let name = match accurate && self.mdat(mon).is_some_and(|d| d.id == Some(M::COYOTE)) {
+            true => self.coyotename(mon),
+            false => distant_monnam(&self.monster_view(mon), Article::None, loc),
+        };
         let look = MonsterLook {
             tail: (m.coord != at).then_some(m.mon.isshk && accurate),
             attitude,
-            name: distant_monnam(&self.monster_view(mon), Article::None, loc),
+            name,
             held: self.held(mon),
             still,
             leashed: m.mon.mleashed,
@@ -151,6 +154,27 @@ impl SimulationWorld {
         };
         let seen = Messages::seen_by(&self.how_seen(mon), loc);
         (Messages::look_at_monster(&look, loc), seen)
+    }
+
+    /// C `coyotename(mtmp, buf)`: "coyote - Eatius Birdius", the nemesis of the road runner;
+    /// a cancelled one has its true name.
+    // C: do_name.c coyotename
+    fn coyotename(&self, mon: ActorId) -> String {
+        let [mocks @ .., latrans] = &COYNAMES;
+        let m = &self.arena.actors[mon];
+        let latin = match m.is_cancelled {
+            true => latrans,
+            false => mocks[m.mon.m_id as usize % mocks.len()],
+        };
+        let who = x_monnam(
+            &self.monster_view(mon),
+            Article::None,
+            None,
+            0,
+            true,
+            self.locale,
+        );
+        format!("{who} - {latin}")
     }
 
     /// Who holds whom, when `mon` is C's `u.ustuck`.

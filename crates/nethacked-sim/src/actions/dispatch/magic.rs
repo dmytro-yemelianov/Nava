@@ -53,12 +53,9 @@ impl SimulationWorld {
                 self.command_time(took);
             }
             ActionAst::EngraveWith { item_index, text } => {
-                let Some(&stylus) = self.invent().get(item_index) else {
-                    return;
-                };
-                let took = self.doengrave(Some(stylus), &text, events);
-                self.command_time(took);
+                self.engraves_with(Some(item_index), Some(&text), events)
             }
+            ActionAst::EngraveAsk(item) => self.engraves_with(item, None, events),
             ActionAst::BreakWand(index) => {
                 if let Some(&wand) = self.invent().get(index) {
                     self.do_break_wand(wand, events);
@@ -66,5 +63,21 @@ impl SimulationWorld {
             }
             other => debug_assert!(false, "{other:?} is not a magic command"),
         }
+    }
+
+    /// `#engrave` with the thing at `item` of the pack, or with her fingers (`None`); a
+    /// question asks for the `text` that is not given.
+    fn engraves_with(
+        &mut self,
+        item: Option<usize>,
+        text: Option<&str>,
+        events: &mut Vec<GameEvent>,
+    ) {
+        let stylus = item.and_then(|i| self.invent().get(i).copied());
+        if item.is_some() && stylus.is_none() {
+            return;
+        }
+        let took = self.doengrave(stylus, text, events);
+        self.command_time(took);
     }
 }

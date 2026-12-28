@@ -8,6 +8,8 @@
 //! fruit is the history's `fruits.pl_fruit`.
 
 mod compound;
+#[cfg(test)]
+mod drawn_tests;
 mod end;
 mod escapes;
 mod exceptions;
@@ -15,6 +17,7 @@ mod getpos;
 mod keep;
 mod paranoia;
 mod set;
+mod shows;
 mod toggle;
 mod value;
 
@@ -23,6 +26,7 @@ pub use exceptions::AutopickupException;
 pub use getpos::GetposOptions;
 pub(crate) use keep::BURDEN_LETTERS;
 pub use set::{option_of, NewGameOptions, SetOutcome};
+pub use shows::Shows;
 
 use crate::world::SimulationWorld;
 use nethacked_data::option_defaults as d;
@@ -54,6 +58,8 @@ pub struct Options {
     pub autoquiver: bool,
     /// `iflags.cmdassist`: help for a bad direction.
     pub cmdassist: bool,
+    /// What the options of the screen and of its messages say.
+    pub shows: Shows,
     /// `flags.confirm`: ask before hitting the tame or peaceful.
     pub confirm: bool,
     /// `flags.nopick_dropped`: leave what she dropped.
@@ -162,6 +168,7 @@ impl Default for Options {
             autopickup: d::AUTOPICKUP,
             autoquiver: d::AUTOQUIVER,
             cmdassist: d::CMDASSIST,
+            shows: Shows::default(),
             confirm: d::CONFIRM,
             dropped_nopick: d::DROPPED_NOPICK,
             fireassist: d::FIREASSIST,

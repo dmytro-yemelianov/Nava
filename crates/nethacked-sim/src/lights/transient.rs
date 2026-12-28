@@ -10,9 +10,8 @@ use crate::world::SimulationWorld;
 
 impl SimulationWorld {
     /// C `show_transient_light(obj, x, y)`: the lit `obj` flies by `at` and
-    /// shows what is there; without it a flash lights the square alone.
-    // C keeps a light on each square of the flash until the cleanup; here the
-    // last one shines, and what the others showed is remembered
+    /// shows what is there; without it a flash lights the square, until
+    /// [`Self::transient_light_cleanup`].
     // C: light.c show_transient_light
     pub(crate) fn show_transient_light(
         &mut self,
@@ -24,7 +23,7 @@ impl SimulationWorld {
             // no need to temporarily light an already lit spot
             None if self.level.lit_at(at) => return,
             None => {
-                self.moveloop.glow.camera_flash = Some(at);
+                self.moveloop.glow.camera_flash.push(at);
                 None
             }
             Some(obj) => {
@@ -52,7 +51,8 @@ impl SimulationWorld {
     /// only the passing light showed is remembered as unseen.
     // C: light.c transient_light_cleanup
     pub(crate) fn transient_light_cleanup(&mut self, events: &mut Vec<GameEvent>) {
-        if self.moveloop.glow.camera_flash.take().is_some() || self.vision.full_recalc {
+        let flashed = !std::mem::take(&mut self.moveloop.glow.camera_flash).is_empty();
+        if flashed || self.vision.full_recalc {
             self.look_round(events);
         }
         for mon in self.fmon() {

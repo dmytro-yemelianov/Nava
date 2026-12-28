@@ -26,7 +26,7 @@ impl SimulationWorld {
 
     /// The symbol `sym` of the ground at `at` as the map has it: out of sight a corridor and a
     /// floor are dark, the Rogue level's floor only where she remembers it so (`DARKROOMSYM`).
-    /// C's options `dark_room` and `color` are on.
+    /// Without `dark_room` or `color` a lit square stays lit and an unlit floor is blank.
     // decided: C shows a corridor that was lit as lit, when she feels it, till its next newsym:
     // the frontends draw the screen from the world at each step
     // C: part of display.c newsym
@@ -34,10 +34,12 @@ impl SimulationWorld {
         if self.cansee(at) {
             return sym;
         }
+        let (rogue, waslit) = (self.is_rogue_level(), self.level.waslit(at));
+        let shaded = self.options.shows.dark_room && self.options.shows.color;
         match self.level.get_tile(at) {
-            Tile::Corr if sym == S_litcorr => S_corr,
-            Tile::Room if sym == S_room && !self.is_rogue_level() => S_darkroom,
-            Tile::Room if sym == S_room && !self.level.waslit(at) => S_stone,
+            Tile::Corr if sym == S_litcorr && (shaded || rogue || !waslit) => S_corr,
+            Tile::Room if sym == S_room && shaded && !rogue => S_darkroom,
+            Tile::Room if sym == S_room && !waslit => S_stone,
             _ => sym,
         }
     }

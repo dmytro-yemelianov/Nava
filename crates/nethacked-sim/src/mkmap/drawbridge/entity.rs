@@ -9,6 +9,7 @@ use nethacked_data::{MonsterDef, MonsterSpeciesId, Prop};
 use nethacked_i18n::monnam::MonsterView;
 use nethacked_i18n::{BridgeFate, Messages};
 use nethacked_types::{Coord, DamageType};
+use serde::{Deserialize, Serialize};
 
 use crate::end::{EndHow, Killer};
 use crate::events::GameEvent;
@@ -29,23 +30,42 @@ pub(super) struct Entity {
 /// C `go.occupants`: whom one call of the bridge deals with. A local value,
 /// as `nokiller` empties it before the call ends.
 #[derive(Debug, Default)]
-pub(super) struct Occupants([Option<Entity>; 2]);
+pub(super) struct Occupants {
+    who: [Option<Entity>; 2],
+    /// The `do_entity` calls that wait for the other entity to make way, the outermost
+    /// first: the entity and the square it stood on.
+    pub(super) waiting: Vec<(usize, Coord)>,
+}
+
+/// A bridge that waits for the hero, who drowns under it, to say where she teleports.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct BridgeMove {
+    pub(super) at: Coord,
+    pub(super) wall: Coord,
+    /// It is raised; else lowered.
+    pub(super) up: bool,
+    /// `do_entity` of the second entity has begun.
+    pub(super) second: bool,
+    /// The [`Occupants`] who live, and where they are.
+    who: [Option<(ActorId, Coord)>; 2],
+    waiting: Vec<(usize, Coord)>,
+}
 
 impl Occupants {
     /// The entity `i`, unless there is none or it died (C tests `edata`).
     pub(super) fn get(&self, i: usize) -> Option<&Entity> {
-        self.0[i].as_ref().filter(|e| e.edata.is_some())
+        self.who[i].as_ref().filter(|e| e.edata.is_some())
     }
 
     /// C `e_at(x, y)`: which entity is at `at`.
     // C: dbridge.c e_at
     pub(super) fn e_at(&self, at: Coord) -> Option<usize> {
-        (0..self.0.len()).find(|&i| self.get(i).is_some_and(|e| e.at == at))
+        (0..self.who.len()).find(|&i| self.get(i).is_some_and(|e| e.at == at))
     }
 
     /// The entity `i` is at `at` now.
     pub(super) fn moved(&mut self, i: usize, at: Coord) {
-        if let Some(e) = &mut self.0[i] {
+        if let Some(e) = &mut self.who[i] {
             e.at = at;
         }
     }
@@ -53,7 +73,7 @@ impl Occupants {
     /// The monster `mon` died: neither of its entities is there any more (a
     /// long worm may be both).
     fn gone(&mut self, mon: ActorId) {
-        for e in self.0.iter_mut().flatten().filter(|e| e.emon == mon) {
+        for e in self.who.iter_mut().flatten().filter(|e| e.emon == mon) {
             e.edata = None;
         }
     }
@@ -71,11 +91,43 @@ impl Entity {
     }
 }
 
+impl BridgeMove {
+    /// The bridge at `at` starts to move.
+    pub(super) fn new(at: Coord, wall: Coord, up: bool) -> Self {
+        BridgeMove {
+            at,
+            wall,
+            up,
+            second: false,
+            who: [None; 2],
+            waiting: Vec::new(),
+        }
+    }
+
+    /// Keeps `occ` for the answer.
+    pub(super) fn keep(&mut self, occ: Occupants) {
+        self.who = [0, 1].map(|i| occ.get(i).map(|e| (e.emon, e.at)));
+        self.waiting = occ.waiting;
+    }
+}
+
 impl SimulationWorld {
+    /// The occupants `rest` kept; the hero is where her teleport took her.
+    pub(super) fn occupants_of(&self, rest: &BridgeMove) -> Occupants {
+        let who = rest.who.map(|kept| {
+            kept.map(|(mon, at)| match mon == self.player_id {
+                true => self.u_to_e(),
+                false => self.m_to_e(mon, at),
+            })
+        });
+        let waiting = rest.waiting.clone();
+        Occupants { who, waiting }
+    }
+
     /// C `set_entity(x, y, etmp)`: `occ`'s entity `i` is who stands at `at`.
     // C: dbridge.c set_entity
     pub(super) fn set_entity(&self, at: Coord, occ: &mut Occupants, i: usize) {
-        occ.0[i] = match at == self.hero_coord() {
+        occ.who[i] = match at == self.hero_coord() {
             true => Some(self.u_to_e()),
             false => self.m_at(at).map(|mon| self.m_to_e(mon, at)),
         };
@@ -247,9 +299,8 @@ impl SimulationWorld {
     }
 
     /// `e_died` for the hero. C does not come back from `done` unless she
-    /// was saved; here the caller asks whether the game is over.
-    // not modelled: a hero who drowns and chooses where to teleport answers after the
-    // bridge is done with the others, C before (card R2, a gap of its report)
+    /// was saved; here the caller asks whether the game is over, and whether
+    /// `drown` waits for an answer ([`SimulationWorld::drown_waits`]).
     // C: part of dbridge.c e_died
     fn hero_died(&mut self, e: &Entity, how: EndHow, killer: Killer, events: &mut Vec<GameEvent>) {
         match how {

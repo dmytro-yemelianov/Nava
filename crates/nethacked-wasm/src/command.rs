@@ -83,11 +83,15 @@ pub(crate) fn action_args_for(
         ..ActionArgs::default()
     };
     if a == "engrave_with" {
-        // one string, the item then what to write: "2 Elbereth"
+        // one string, the item then what to write: "2 Elbereth"; without the
+        // text the engine asks for it
         let arg = arg.unwrap_or_default();
-        let (item, text) = arg.split_once(' ').unwrap_or((&arg, ""));
+        let (item, text) = match arg.split_once(' ') {
+            Some((item, text)) => (item, Some(text.to_string())),
+            None => (arg.as_str(), None),
+        };
         args.index = item.parse().ok();
-        args.text = Some(text.into());
+        args.text = text;
     } else if INDEX_ACTIONS.contains(&a.as_str()) {
         args.index = arg.and_then(|s| s.trim().parse::<usize>().ok());
     } else if DIRECTION_ACTIONS.contains(&a.as_str()) {
@@ -185,18 +189,17 @@ impl WasmGameSession {
     }
 
     /// The screen as 21 rows of 80 `[ch, kind, color, pet]` cells (C
-    /// `display.c`); `pet` is C's `MG_PET`, which the page draws with
-    /// `hilite_pet`.
+    /// `display.c`); `pet` marks what the page highlights: a pet with C's
+    /// `hilite_pet`, a pile with `hilite_pile`.
     pub fn screen_json(&self) -> String {
-        let hilite = self.session.draws("hilite_pet");
         let rows: Vec<Vec<(String, CellKind, u8, bool)>> = self
             .session
-            .screen()
+            .drawn_screen()
             .rows
             .iter()
             .map(|row| {
                 row.iter()
-                    .map(|c| (c.ch.to_string(), c.kind, c.color, c.pet && hilite))
+                    .map(|c| (c.ch.to_string(), c.kind, c.color, c.pet))
                     .collect()
             })
             .collect();

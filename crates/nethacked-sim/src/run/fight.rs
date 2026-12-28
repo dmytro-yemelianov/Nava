@@ -17,6 +17,15 @@ impl SimulationWorld {
     /// where she is at the edge.
     // C: hack.c domove_core
     pub(crate) fn handle_melee_attack(&mut self, at: Coord) -> Vec<GameEvent> {
+        self.attack.forcefight = true;
+        let events = self.domove_forced(at);
+        self.attack.forcefight = false;
+        events
+    }
+
+    /// [`Self::handle_melee_attack`] while C's `context.forcefight` is set.
+    // C: hack.c domove_core
+    fn domove_forced(&mut self, at: Coord) -> Vec<GameEvent> {
         let here = self.hero_coord();
         let toward = |d: &Direction| here.step(*d).unwrap_or(here) == at;
         let dir = C_DIRS.iter().copied().find(toward);
@@ -34,7 +43,7 @@ impl SimulationWorld {
             self.u_on_newpos(at);
             self.plight.set_u0(at);
             self.nomul();
-            self.do_attack((st, at), true, &mut events);
+            self.do_attack((st, at), &mut events);
             self.scheduler.hero_act(cost);
             return events;
         }
@@ -79,12 +88,12 @@ impl SimulationWorld {
                 self.swapped_by_monster(target, (here, at), cost, events);
                 return true;
             }
-            if self.do_attack((target, at), true, events) {
+            if self.do_attack((target, at), events) {
                 return false;
             }
         }
         if !self.domove_fight_ironbars(at, events) && !self.domove_fight_web(at, events) {
-            self.domove_fight_empty(at, true, events);
+            self.domove_fight_empty(at, events);
         }
         false
     }

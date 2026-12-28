@@ -10,6 +10,7 @@ use nethacked_dungeon::{LastSeen, Posed, SeenGround, SeenObject, SeenShape, Seen
 use nethacked_types::{Coord, ItemClass, ItemDefinition, TrapType};
 
 use super::posed_as;
+use crate::screen::CellKind;
 use crate::SimulationWorld;
 
 impl SimulationWorld {
@@ -90,6 +91,20 @@ impl SimulationWorld {
         let object = self.seen_object(id, pile);
         self.level.remember(at, glyph, None);
         self.level.last_seen.entry(at).or_default().object = Some(object);
+    }
+
+    /// Whether the cell of `kind` drawn at `c` is the top of a pile: what is
+    /// in sight now, else what she remembers.
+    // C: display.h obj_is_piletop (`MG_OBJPILE`)
+    pub fn shows_pile(&self, c: Coord, kind: CellKind) -> bool {
+        match kind {
+            CellKind::Object => self.arena.items_at_floor(c).len() > 1,
+            CellKind::Remembered => {
+                let saw = self.level.last_seen.get(&c);
+                saw.is_some_and(|s| s.object.as_ref().is_some_and(|o| o.pile))
+            }
+            _ => false,
+        }
     }
 
     /// What `unmap_object` leaves of the square: a trap the hero knows of, or the ground if

@@ -3,10 +3,12 @@
 //! word of the question ([`SimulationWorld::pending_question`]); nothing here
 //! writes one.
 
+use nethacked_i18n::words::Words;
 use nethacked_i18n::Messages;
 use nethacked_sim::question::{
-    GetobjOk, ItemsAsk, PendingQuestion, QuestionKind, QuestionView, Then,
+    GetobjOk, ItemsAsk, PagesAsk, PendingQuestion, QuestionKind, QuestionView, Then,
 };
+use nethacked_sim::EXT_LIST_HEADING;
 use nethacked_sim::{ActionAst, SimulationWorld};
 use nethacked_types::{Coord, Direction};
 
@@ -54,6 +56,19 @@ fn prompt_of(q: &QuestionView, direction: bool, keys: Option<&str>) -> Option<Pr
     })
 }
 
+impl AgentSession {
+    /// The prompt of the direction that also takes `_`, a far square, under its own id:
+    /// a frontend with buttons offers the key there.
+    // C: cmd.c getdir (NHKF_GETDIR_MOUSE), dotherecmdmenu
+    fn named_getdir(&self, mut prompt: Prompt) -> Prompt {
+        let pending = &self.world().pending;
+        if matches!(pending, Some(PendingQuestion::Ask(q)) if q.then == Then::ThereWay) {
+            prompt.id = "getdir:therecmdmenu".into();
+        }
+        prompt
+    }
+}
+
 pub(crate) fn fit_of(ok: Option<GetobjOk>) -> Fit {
     match ok {
         Some(GetobjOk::Suggest) => Fit::Suggest,
@@ -81,17 +96,31 @@ pub(crate) fn menu_rows(w: &SimulationWorld, q: &QuestionView) -> Vec<Row<usize>
     for (i, row) in q.rows.iter().enumerate() {
         let class = w.arena.items.get(row.item).map(|item| item.class);
         let own = q.heads.iter().filter(|(at, _)| *at == i);
-        rows.extend(own.map(|(_, text)| (None, head(text))));
+        rows.extend(own.map(|(_, text)| (None, head_of(w, text))));
         if q.heads.is_empty() && class != shown {
             rows.push((None, heading(Messages::let_to_name(class, false, w.locale))));
             shown = class;
         }
         let keys = [Some(row.letter), group_key(w, i)].into_iter().flatten();
-        rows.push((Some(i), line(row.text.clone(), String::from_iter(keys))));
+        let mut item = line(row.text.clone(), String::from_iter(keys));
+        item.preselected = in_use(w) == Some(i);
+        rows.push((Some(i), item));
     }
     let below = q.heads.iter().filter(|(at, _)| *at >= q.rows.len());
-    rows.extend(below.map(|(_, text)| (None, head(text))));
+    rows.extend(below.map(|(_, text)| (None, head_of(w, text))));
     rows
+}
+
+/// [`head`], but `#?`'s lines are C's `add_menu_str` but for its heading.
+// C: cmd.c doextlist
+fn head_of(w: &SimulationWorld, text: &str) -> MenuItem {
+    let ext = matches!(&w.pending, Some(PendingQuestion::Ask(q))
+        if matches!(q.then, Then::ExtList { .. }));
+    let heading = Words::HelpHeading.say(EXT_LIST_HEADING, w.locale);
+    match ext && text != heading {
+        true => line(text, ""),
+        false => head(text),
+    }
 }
 
 /// A line of a menu that picks nothing: a heading, or, set in by four spaces, the text of
@@ -103,12 +132,28 @@ fn head(text: &str) -> MenuItem {
     }
 }
 
+/// The row of the order in use in the menu of the orders.
+// C: insight.c set_vanq_order
+fn in_use(w: &SimulationWorld) -> Option<usize> {
+    let Some(PendingQuestion::Pages(q)) = &w.pending else {
+        return None;
+    };
+    let PagesAsk::SortOrder { modes } = &q.ask else {
+        return None;
+    };
+    modes.iter().position(|m| *m == w.options.vanq_sortmode)
+}
+
 /// The second key of row `i` of `/`'s menu (C `gch` of `add_menu`).
 // C: pager.c do_look
 fn group_key(w: &SimulationWorld, i: usize) -> Option<char> {
     match &w.pending {
         Some(PendingQuestion::Ask(q)) => match &q.then {
             Then::LookMenu { picks } => picks.get(i)?.1,
+            // the second row: `s` searches and `:` goes back
+            Then::ExtList { list } if i == 1 => {
+                Some(if list.search.is_empty() { 's' } else { ':' })
+            }
             _ => None,
         },
         _ => None,
@@ -228,6 +273,7 @@ impl AgentSession {
                     Then::LookMenu { .. }
                         | Then::LookItem
                         | Then::HelpMenu
+                        | Then::ExtList { .. }
                         | Then::SquareMenu { .. }
                         | Then::SpellToCast
                         | Then::CannedObject { .. }
@@ -344,7 +390,7 @@ impl AgentSession {
         let query = self.item_question();
         let prompt = match query {
             Some(query) => Some(self.getobj_question(query)?),
-            None => prompt_of(&q, direction, keys),
+            None => prompt_of(&q, direction, keys).map(|p| self.named_getdir(p)),
         };
         let Some(prompt) = prompt else {
             let menu = MenuAsk {

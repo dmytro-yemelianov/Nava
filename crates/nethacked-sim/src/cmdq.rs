@@ -262,7 +262,7 @@ impl SimulationWorld {
     pub(crate) fn run_canned(&mut self, events: &mut Vec<GameEvent>) {
         while self.hero_in_play() {
             if self.pending.is_some() {
-                let Some(reply) = self.queued_answer() else {
+                let Some(reply) = self.queued_answer(events) else {
                     return;
                 };
                 events.extend(self.step_player_action(ActionAst::Answer(reply)));
@@ -448,8 +448,11 @@ impl SimulationWorld {
 
     /// The queued answer to the waiting question; `None` when the player is to give it.
     // C: cmd.c yn_function, getdir; getpos.c getpos
-    fn queued_answer(&mut self) -> Option<Reply> {
+    fn queued_answer(&mut self, events: &mut Vec<GameEvent>) -> Option<Reply> {
         let view = self.pending_question()?;
+        if self.asks_what_to_engrave() && self.moveloop.queue.in_doagain() {
+            return self.leftover_key(&view.text, events);
+        }
         let asked = self.moveloop.queue.in_doagain() && !self.asks_a_recorded_key();
         if asked || self.asks_beside_the_queue() {
             return None;

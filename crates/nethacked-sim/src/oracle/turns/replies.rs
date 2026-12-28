@@ -174,7 +174,7 @@ fn asks_a_line(q: &PendingQuestion) -> bool {
             kind: QuestionKind::Text,
             ..
         }) | PendingQuestion::Magic(MagicQuestion {
-            ask: MagicAsk::BecomeKind { .. },
+            ask: MagicAsk::BecomeKind { .. } | MagicAsk::EngraveWhat { .. },
             ..
         }) | PendingQuestion::Priest(_)
             | PendingQuestion::Call(_)

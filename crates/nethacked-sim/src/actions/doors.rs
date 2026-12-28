@@ -21,47 +21,39 @@ use crate::world::{say, SimulationWorld};
 
 impl SimulationWorld {
     /// C `do_attack(mtmp)` once the hero does not pass a safe monster: what
-    /// she finds first ([`Self::attack_checks`]), then the blow. `forcefight`
-    /// is the `F` command. The caller spends the time, which C's `do_attack`
+    /// she finds first ([`Self::attack_checks`]), then the blow. The caller spends the time, which C's `do_attack`
     /// takes in each case modelled here; a question waits with it.
     /// False when the target dodged: the hero stumbles on (C's `FALSE`).
     // C: uhitm.c do_attack
     pub(crate) fn do_attack(
         &mut self,
         (target, at): (ActorId, Coord),
-        forcefight: bool,
         events: &mut Vec<GameEvent>,
     ) -> bool {
         // the square she attacks, <u.ux + u.dx, u.uy + u.dy>: a long worm's
         // tail there is not its head
         self.attack.bhitpos = Some(at);
         self.attack.notonhead = self.arena.actors[target].coord != at;
-        self.attack_checks(target, self.uwep(), forcefight, events)
-            || self.attack_blow(target, forcefight, events)
+        self.attack_checks(target, self.uwep(), events) || self.attack_blow(target, events)
     }
 
     /// The rest of `do_attack`: too loaded, or fainting from the exertion,
     /// she does not fight; else the hero's muscles are exercised, the
     /// engraving under her rubbed, then `hitum`. Then [`Self::atk_done`].
     // C: uhitm.c do_attack
-    pub(crate) fn attack_blow(
-        &mut self,
-        target: ActorId,
-        forcefight: bool,
-        ev: &mut Vec<GameEvent>,
-    ) -> bool {
-        let bloodthirsty = self.wants_blood(target, self.uwep(), forcefight);
+    pub(crate) fn attack_blow(&mut self, target: ActorId, ev: &mut Vec<GameEvent>) -> bool {
+        let bloodthirsty = self.wants_blood(target, self.uwep());
         if self.hero.upolyd() && self.youmonst_data().is_some_and(noattacks) {
             // certain "pacifist" monsters don't attack
             say(ev, Messages::no_way_to_attack(self.locale));
             self.arena.actors[target].mon.mstrategy &= !STRAT_WAITMASK;
-            self.atk_done(target, forcefight);
+            self.atk_done(target);
             return true;
         }
         let loaded = Messages::cannot_fight_loaded(self.locale);
         // consume extra nutrition during combat; maybe pass out
         if self.check_capacity_saying(loaded, ev) || self.overexertion(ev) {
-            self.atk_done(target, forcefight);
+            self.atk_done(target);
             return true;
         }
         self.before_blow(ev);
@@ -74,7 +66,7 @@ impl SimulationWorld {
         self.hero_attacks(target, bloodthirsty, ev);
         if let Some(m) = self.arena.actors.get_mut(target) {
             m.mon.mstrategy &= !STRAT_WAITMASK;
-            self.atk_done(target, forcefight);
+            self.atk_done(target);
         }
         true
     }
@@ -101,14 +93,19 @@ impl SimulationWorld {
     /// C `atk_done` of `do_attack`: after `F` at a monster she does not spot
     /// and which lives, the map marks it with an 'I'.
     // C: uhitm.c do_attack
-    fn atk_done(&mut self, target: ActorId, forcefight: bool) {
+    fn atk_done(&mut self, target: ActorId) {
         let Some(m) = self.arena.actors.get(target) else {
             return;
         };
         let at = self.attack.bhitpos.unwrap_or(m.coord);
         let alive = !m.is_dead && m.hp > 0;
         let marked = self.level.remembered_unseen.contains(&at);
-        if forcefight && alive && !self.canspotmon(m) && !marked && !self.engulfing_u(target) {
+        if self.attack.forcefight
+            && alive
+            && !self.canspotmon(m)
+            && !marked
+            && !self.engulfing_u(target)
+        {
             self.map_invisible(at);
         }
     }
@@ -132,13 +129,8 @@ impl SimulationWorld {
     /// statue, or solid terrain. The 'I' goes. Whether she did (and spends
     /// the time).
     // C: hack.c domove_fight_empty
-    pub(crate) fn domove_fight_empty(
-        &mut self,
-        at: Coord,
-        forcefight: bool,
-        ev: &mut Vec<GameEvent>,
-    ) -> bool {
-        let glyph = self.glyph_at(at);
+    pub(crate) fn domove_fight_empty(&mut self, at: Coord, ev: &mut Vec<GameEvent>) -> bool {
+        let (glyph, forcefight) = (self.glyph_at(at), self.attack.forcefight);
         // `F`, or an 'I' remembered where no monster is, without `m`
         let empty_mark =
             glyph == Shown::Invisible && self.m_at(at).is_none() && !self.move_ctx.nopick;

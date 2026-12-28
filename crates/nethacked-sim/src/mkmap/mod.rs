@@ -9,6 +9,7 @@ use crate::vault::typ::{is_obstructed, is_wall, TREE};
 use crate::world::SimulationWorld;
 
 mod drawbridge;
+pub use drawbridge::BridgeMove;
 mod flood;
 mod join;
 
