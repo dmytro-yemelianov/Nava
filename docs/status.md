@@ -7,8 +7,9 @@ The board of M8c is in the git history (`5058b6950`); its reports are in `~/.cac
 | Task | Lane | Model | State | Commit | Note |
 |---|---|---|---|---|---|
 | P | orchestrator | Opus | done | | |
-| P review | orchestrator | Opus | running | | |
+| P review | orchestrator | Opus | done | | 55 findings, 54 confirmed and put into the plan |
 | K1 | oracle | Sonnet | running | | |
+| X1 | sim | Opus | waits | | |
 | T1 | rest | Opus | waits | | |
 | T2 | rest | Opus | waits | | |
 | W1 | beasts | Opus | waits | | |
