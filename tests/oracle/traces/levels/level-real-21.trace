@@ -24,15 +24,16 @@
 # debug_flags: mongen=on hunger=on
 # seed: 2130124403
 # now: 1797163200
+# script-hash: d194c3a2caeed3d2
 level dgn draws rn2(3)=1 rn2(2)=1 rn2(100)=53 rn2(5)=1 rn2(100)=35 rn2(100)=72 rn2(100)=27 rn2(100)=60 rn2(100)=13 rn2(4)=1 rn2(5)=1 rn2(3)=2 rn2(4)=0 rn2(1)=0 rn2(100)=63 rn2(5)=3 rn2(1)=0 rn2(100)=45 rn2(100)=86 rn2(100)=9 rn2(100)=54 rn2(100)=48 rn2(100)=99 rn2(100)=45 rn2(100)=16 rn2(100)=69 rn2(100)=53 rn2(100)=97 rn2(1)=0 rn2(1)=0 rn2(4)=0 rn2(4)=2 rn2(5)=3 rn2(6)=3 rn2(1)=0 rn2(1)=0 rn2(4)=2 rn2(4)=1 rn2(3)=2 rn2(100)=21 rn2(2)=0 rn2(3)=2 rn2(100)=20 rn2(100)=68 rn2(2)=1 rn2(1)=0 rn2(100)=73 rn2(2)=1 rn2(2)=0 rn2(100)=95 rn2(100)=0 rn2(100)=21 rn2(1)=0 rn2(1)=0 rn2(1)=0 rn2(100)=62 rn2(1)=0 rn2(100)=48 rn2(100)=40 rn2(100)=87 rn2(100)=39 rn2(1)=0 rn2(1)=0 rn2(1)=0 rn2(1)=0 rn2(100)=24 rn2(4)=0 rn2(100)=21 rn2(1)=0 rn2(100)=69 rn2(5)=2 rn2(100)=66 rn2(100)=82 rn2(100)=18 rn2(1)=0 rn2(1)=0 rn2(1)=0 rn2(100)=60 rn2(1)=0 rn2(100)=93 rn2(100)=12 rn2(100)=68 rn2(100)=38 rn2(100)=43 rn2(100)=14 rn2(1)=0 rn2(1)=0 rn2(1)=0 rn2(1)=0 rn2(1)=0 rn2(1)=0 rn2(100)=71 rn2(100)=87 rn2(100)=38 rn2(1)=0 rn2(1)=0 rn2(7)=2 rn2(7)=6 rn2(7)=0 rn2(7)=6 rn2(7)=6
 level dgn begin n=9 tune=CGAGG
 level dgn dungeon 0 name="The Dungeons of Doom" proto="" fill="" themes="themerms.lua" flags=0 entry=1 num=26 ledger=0 depth=1
 level dgn dungeon 1 name="Gehennom" proto="" fill="hellfill" themes="" flags=6 entry=1 num=23 ledger=26 depth=27
-level dgn dungeon 2 name="The Gnomish Mines" proto="" fill="minefill" themes="" flags=4 entry=1 num=8 ledger=49 depth=3
+level dgn dungeon 2 name="The Gnomish Mines" proto="" fill="minefill" themes="" flags=68 entry=1 num=8 ledger=49 depth=3
 level dgn dungeon 3 name="The Quest" proto="" fill="" themes="" flags=0 entry=1 num=6 ledger=57 depth=13
-level dgn dungeon 4 name="Sokoban" proto="" fill="" themes="" flags=4 entry=4 num=4 ledger=63 depth=3
+level dgn dungeon 4 name="Sokoban" proto="" fill="" themes="" flags=36 entry=4 num=4 ledger=63 depth=3
 level dgn dungeon 5 name="Fort Ludios" proto="" fill="" themes="" flags=4 entry=1 num=1 ledger=67 depth=19
-level dgn dungeon 6 name="Vlad's Tower" proto="tower" fill="" themes="" flags=4 entry=3 num=3 ledger=68 depth=35
+level dgn dungeon 6 name="Vlad's Tower" proto="tower" fill="" themes="" flags=20 entry=3 num=3 ledger=68 depth=35
 level dgn dungeon 7 name="The Elemental Planes" proto="" fill="" themes="" flags=4 entry=5 num=6 ledger=71 depth=-5
 level dgn dungeon 8 name="The Tutorial" proto="" fill="" themes="" flags=132 entry=1 num=2 ledger=77 depth=1
 level dgn branches list=[[6,2,0,1,7,5,1],[1,0,0,2,2,1,0],[3,0,0,7,4,4,1],[2,3,0,13,3,1,0],[0,1,0,26,1,1,0],[5,0,1,12,6,3,1],[4,3,9,19,5,1,0]]
