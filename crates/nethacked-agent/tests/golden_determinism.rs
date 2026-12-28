@@ -444,10 +444,12 @@ const COMBAT_ROLES: [RoleId; 3] = [RoleId::Valkyrie, RoleId::Wizard, RoleId::Rog
 // `mcast_summon_mons` (mcastu.c, W1; with the old counts the values before pass), and all three with
 // `com_pager_core` (questpgr.c, W2: its later texts draw no shuffle; with a new state for each text
 // the values of W1 come back).
+// Rebaselined on 2026-12-28 for the version in the record's line at a death (topten.c, card Y2): it
+// says 5.0.1. With 5.0.0 in topten.rs's `VERSION` all 3 values before pass.
 const EXPECTED_COMBAT: [u64; 3] = [
-    5_145_992_317_911_474_008,
-    5_701_673_616_014_441_685,
-    9_482_882_729_101_588_466,
+    7_582_031_485_335_191_001,
+    3_445_257_169_132_581_532,
+    5_292_436_825_113_588_659,
 ];
 
 /// Every bestiary entry (all 383 C species) fights the hero for up to 20
