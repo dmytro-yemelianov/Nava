@@ -14,7 +14,7 @@ import { setEndContext, downloadDumplog, scoreLines } from './records.js';
 import { giveBones } from './bones.js';
 import { latinKey } from './layout.js';
 import { forgetSeed, startClock, packBytes } from './start.js';
-import { askFruit, toggleExplore, choiceBegun, choiceDrop, choiceKey, choicePet, choiceRole, choiceSession, fruitTyping } from './choice.js';
+import { askFruit, toggleExplore, choiceBegun, choiceDrop, choiceKey, choicePet, choiceRole, choiceSession, lineTyping, savesOpen } from './choice.js';
 import { fpCommand, fpDying, fpHallKey, fpHallShown, fpHurry, fpKey, fpSmall, fpStart, fpToggle } from './fp.js';
 import { soundKey } from './sound.js';
 import { splashKey, splashStart } from './splash.js';
@@ -85,7 +85,7 @@ function onDisplayKey(key) {
 
 // Whether the keys are the letters of a line (a name, a search text), not commands.
 function typing() {
-  if (state.mode === 'pick' && fruitTyping()) return true;
+  if (state.mode === 'pick' && lineTyping()) return true;
   const p = state.mode === 'prompt' && state.pending;
   return Boolean(p) && (p.kind === 'Text' || typeof p.search === 'string');
 }
@@ -144,7 +144,10 @@ function openScores() {
 // the pet before the questions, as the hall's line says. A question the hall hides takes no key.
 function pickKey(key) {
   if (starting) return;
-  if (fruitTyping()) return void choiceKey(key);
+  const at = key.charCodeAt(0) - 49;
+  const game = savesOpen() && key.length === 1 && at >= 0 && at < saves().length;
+  if (lineTyping()) return game ? continueGame(saves()[at]) : void choiceKey(key);
+  if (key === '&') return void choiceKey(key);
   if (key === '%') return askFruit();
   if (key === '!') return toggleExplore();
   if (key === '#') return openScores();
@@ -153,8 +156,7 @@ function pickKey(key) {
     choicePet();
     return;
   }
-  const at = key.charCodeAt(0) - 49;
-  if (key.length === 1 && at >= 0 && at < saves().length) return continueGame(saves()[at]);
+  if (game) return continueGame(saves()[at]);
   if (fpHallShown()) return;
   if (choiceKey(key)) startGame();
 }
@@ -232,7 +234,7 @@ function onKey(e) {
     if (!e.repeat) window_(draw);
     return;
   }
-  if (state.mode === 'pick' && !fruitTyping() && !e.ctrlKey && !e.metaKey && !e.altKey && fpHallKey(latinKey(e), takeHero, draw)) {
+  if (state.mode === 'pick' && !lineTyping() && !e.ctrlKey && !e.metaKey && !e.altKey && fpHallKey(latinKey(e), takeHero, draw)) {
     e.preventDefault();
     return;
   }

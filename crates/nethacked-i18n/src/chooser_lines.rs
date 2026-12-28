@@ -42,4 +42,22 @@ impl Messages {
             Locale::Uk => "Який плід вам до вподоби?",
         }
     }
+
+    /// The question of the hero's name.
+    // C: wintty.c tty_askname
+    pub fn who_are_you(locale: Locale) -> &'static str {
+        match locale {
+            Locale::En => "Who are you? ",
+            Locale::Uk => "Хто ви? ",
+        }
+    }
+
+    /// The line over the question when it is asked again.
+    // C: wintty.c tty_askname
+    pub fn enter_a_name(locale: Locale) -> &'static str {
+        match locale {
+            Locale::En => "Enter a name for your character...",
+            Locale::Uk => "Введіть ім'я свого персонажа...",
+        }
+    }
 }

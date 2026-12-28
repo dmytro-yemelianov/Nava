@@ -4,6 +4,7 @@ use nethacked_agent::{Chooser, ChooserStep};
 use nethacked_data::choice::{CharacterPicks, Pick};
 use nethacked_data::ruleset::{Ruleset, RulesetRef};
 use nethacked_sim::options::PlayMode;
+use nethacked_sim::CharacterChoice;
 use nethacked_types::Locale;
 use wasm_bindgen::prelude::*;
 
@@ -49,7 +50,11 @@ impl WasmChoice {
                 _ => return Err(JsValue::from_str(&format!("unknown role '{role}'"))),
             };
         }
-        let chooser = Chooser::new(seed, name, pettype(pet)?, picks, locale);
+        let name = match role {
+            "" => name.to_string(),
+            _ => CharacterChoice::without_role_suffix(name),
+        };
+        let chooser = Chooser::new(seed, &name, pettype(pet)?, picks, locale);
         Ok(WasmChoice {
             chooser,
             locale,

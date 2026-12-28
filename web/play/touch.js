@@ -2,7 +2,7 @@
 // answers of a question (a menu's pages and counts, yes and no, a line, a
 // direction, an item's letter) and a tap on the map. Every control sends what
 // the page already takes (bar.js says which); no rule is kept here.
-import { choiceBarData, choiceTapKey, fruitTyping, setFruitLine } from './choice.js';
+import { choiceBarData, choiceTapKey, lineTyping, nameLabel, setTypedLine } from './choice.js';
 import { state } from './state.js';
 import { menuLines, menuTapKey, setLine, tapMap } from './prompt.js';
 import { canvas, term, pixel } from './env.js';
@@ -27,7 +27,7 @@ line.type = 'text';
 line.autocomplete = 'off';
 line.setAttribute('autocapitalize', 'off');
 line.addEventListener('input', () => {
-  (fruitTyping() ? setFruitLine : setLine)(line.value);
+  (state.mode === 'pick' && lineTyping() ? setTypedLine : setLine)(line.value);
   send('nh-redraw');
 });
 line.addEventListener('keydown', (e) => {
@@ -97,6 +97,8 @@ export function touchSync() {
   const at = splashOpen() ? null : fpShows(), hall = at === 'hall' ? hallBarData() : null;
   const choice = !splashOpen() && !hall && state.mode === 'pick' ? choiceBarData() : null;
   const spec = splashOpen() || !(state.session || hall || choice) ? null : barFor(state, STR.bar, { hall, choice, fp: at === 'game', help: helpOpen() });
+  // the start screen's button of the hero's name
+  if (spec && (hall || (choice && spec.kind === 'choice'))) (hall ? spec.pad : spec.keys).push({ key: '&', label: nameLabel() });
   root.hidden = !spec;
   document.body.classList.toggle('touch', Boolean(spec)); // the screen makes room for the bar
   document.body.classList.toggle('touch-menu', spec?.kind === 'menu');

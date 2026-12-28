@@ -10,7 +10,7 @@ use crate::world::SimulationWorld;
 pub(super) type Names = &'static [&'static str];
 
 /// C `PL_NSIZ - 1` (global.h): the longest name.
-const NAME_MAX: usize = 31;
+const NAME_MAX: usize = crate::askname::PL_NSIZ - 1;
 
 /// C `shtypes[shop].shknms`.
 // C: shknam.c shtypes

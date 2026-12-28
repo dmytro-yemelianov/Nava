@@ -147,3 +147,14 @@ fn the_record_has_no_amulet_that_lies_in_the_bones() {
     let line = &w.game_end().expect("ended").record_line;
     assert!(line.ends_with("starvation\n"), "{line}");
 }
+
+#[test]
+fn a_name_in_cyrillic_stays_with_the_ghost() {
+    let name = "Мар_яна_Ґудзь";
+    let (_, body) = bones(EndHow::Died, |w| {
+        let hero = w.player_id;
+        w.arena.actors.get_mut(hero).unwrap().name = name.into();
+    });
+    let ghost = ghost(&body).expect("a ghost");
+    assert_eq!(ghost.mon.mgivenname.as_deref(), Some(name));
+}
