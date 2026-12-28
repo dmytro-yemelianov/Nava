@@ -47,7 +47,9 @@ fn absent_delay_preserves_pre_p06_canonical_hash_and_the_old_bundle_is_refused()
     // Captured from the real pre-P06 vanilla Ruleset before source edits.
     // Rebaselined by M3 X1: the vanilla roles carry C's kits and skills.
     // Rebaselined by M3 R: roles carry no skill list (`RoleDef.skills` removed).
-    let old_hash = "sha256:0dae8da0fc30462f962ead7abdee35c287485134388a7cd2ed97afb33eb0ab4b";
+    // Rebaselined for NetHack 5.0.1: objects.h gives the wands of stasis, locking and
+    // probing other probabilities.
+    let old_hash = "sha256:da6981ab2b320830d8f1878f8080715ce8fa8055c5b067f87f7f772b44379b90";
     assert_eq!(ruleset_hash(&legacy), old_hash);
     let bundle = serde_json::json!({"format": 1, "manifest": legacy.manifest, "ruleset": json, "hash": old_hash});
     // GR4-3: a bundle of the old format is refused; the old ruleset itself still reads
