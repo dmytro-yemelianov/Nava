@@ -35,7 +35,7 @@ export async function setup(lang) {
     body: { classList: { add() {}, toggle() {}, contains: () => false }, append() {} },
   };
   globalThis.window = { addEventListener() {}, innerWidth: 800, innerHeight: 600 };
-  const stored = new Map();
+  const stored = new Map([['nethacked.name', 'Tester']]); // no name question on the way
   globalThis.localStorage = { getItem: (k) => stored.get(k) ?? null, setItem: (k, v) => stored.set(k, String(v)) };
   globalThis.location = { search: lang === 'uk' ? '?splash=0&lang=uk' : '?splash=0' }; // no title picture over the map
   // the module is read from disk, not fetched

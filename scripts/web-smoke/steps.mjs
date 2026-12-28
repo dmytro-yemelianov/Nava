@@ -4,6 +4,9 @@ import { pastStart, shopScenes } from './shop-steps.mjs';
 export async function steps({ key, type, screen, js, sleep, send }) {
   const t = () => js(`document.getElementById('term').textContent`);
   const must = async (what, re) => { const s = await t(); console.log(re.test(s) ? 'ok  ' : 'FAIL', what); if (!re.test(s)) { console.log(s.match(/.{1,80}/gs).map((l) => l.trimEnd()).filter(Boolean).join('\n')); process.exitCode = 1; } };
+  // C askname: a player with no name kept is asked for one, once
+  await must('the name is asked', /Who are you\? /); await type('Tester'); await key('Enter');
+  await must('the name is kept and shown', /& - Name: Tester/);
   // C's own questions (role.c genl_player_setup): not picked for her, a valkyrie, human, neutral
   await must('the first question', /Shall I pick character's race, role, gender and alignment for you\?[\s\S]*Pet: by the role/);
   await key('='); await must('pet row', /Pet: little dog/); await key('n'); await must('role menu', /Pick a role[\s\S]*v - a Valkyrie/);
