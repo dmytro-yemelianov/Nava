@@ -19,7 +19,10 @@ resolver = "2"
 
 # Build artifacts: line tables only for workspace crates (backtraces keep file:line),
 # no debug info for dependencies. Cuts target/ size and link time; behaviour is unchanged.
+# The engine's tests replay thousands of recorded games: at opt-level 1 they take
+# 67 s in place of 293, for 14 s more of a build (docs/m9-measurements.md).
 [profile.dev]
+opt-level = 1
 debug = "line-tables-only"
 
 [profile.dev.package."*"]

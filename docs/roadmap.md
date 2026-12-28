@@ -279,7 +279,7 @@ M8 ended with v0.19.0, and v0.20.0 moved the port to NetHack 5.0.1. What stands 
 
 ### M9 — Shape of the engine and its data · after 1.0 (owner, 2026-12-26)
 
-The measurements come first, right after v0.20.0 and before 1.0 (owner, 2026-12-28): the speed of a turn, the build, the tests, the largest modules, the repeats, the numbers written in code. They change no code of the game. The plan of M9 is written after 1.0, from them.
+The measurements come first, right after v0.20.0 and before 1.0 (owner, 2026-12-28): the speed of a turn, the build, the tests, the largest modules, the repeats, the numbers written in code. They change no code of the game and are in [m9-measurements.md](m9-measurements.md). The plan of M9 is written after 1.0, from them.
 
 **Goal.** The engine is easier to read, change and extend, and plays exactly as before. Not planned yet; nothing of it starts before M8 is released.
 
