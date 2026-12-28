@@ -24,6 +24,7 @@
 # debug_flags: mongen=on hunger=off
 # seed: 3664473715
 # now: 1797163200
+# script-hash: 83a8b1fa4862ba11
 # end-St: 18
 # end-Dx: 12
 # end-Co: 17
@@ -83,8 +84,8 @@ sq 51 15 typ=0 flags=0 lit=0 pile=[{"o_id":67,"otyp":438,"quan":10,"spe":0,"corp
 sq 58 16 typ=0 flags=0 lit=0 pile=[{"o_id":72,"otyp":438,"quan":14,"spe":0,"corpsenm":-1,"owt":1,"known":1,"age":1}]
 sq 22 17 typ=0 flags=0 lit=0 pile=[{"o_id":49,"otyp":438,"quan":10,"spe":0,"corpsenm":-1,"owt":1,"known":1,"age":1}]
 sq 48 18 typ=0 flags=0 lit=0 pile=[{"o_id":64,"otyp":467,"quan":1,"spe":0,"corpsenm":0,"owt":1,"known":1,"age":1}]
-mon 81 mnum=44 species=44 cham=-1 x=7 y=4 mux=0 muy=0 mhp=90 mhpmax=90 m_lev=1 movement=0 mtame=0 mpeaceful=1 malign=4 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] meverseen=1 misc_worn_check=36 minvent=[{"o_id":87,"otyp":91,"quan":1,"spe":0,"corpsenm":-1,"owt":40,"dknown":1,"age":1,"owornmask":4},{"o_id":86,"otyp":71,"quan":1,"spe":0,"corpsenm":-1,"owt":120,"age":1},{"o_id":84,"otyp":49,"quan":1,"spe":0,"corpsenm":-1,"owt":30,"age":1},{"o_id":82,"otyp":164,"quan":1,"spe":0,"corpsenm":-1,"owt":50,"dknown":1,"age":1,"owornmask":32}]
-hero x=6 y=4 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=18 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=88 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=6 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=0 ux0=61 uy0=6 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=2 uenmax=2 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 multi=0 mon_moving=0 int=8 wis=11 dex=12 con=17 cha=9 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[2,0,0,352321536]] track={"cnt":0,"pnt":0,"sq":[]} pack=[{"o_id":33,"otyp":27,"quan":1,"spe":1,"corpsenm":-1,"owt":30,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":256,"invlet":97},{"o_id":35,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":1024,"invlet":98},{"o_id":36,"otyp":150,"quan":1,"spe":3,"corpsenm":-1,"owt":30,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":8,"invlet":99},{"o_id":37,"otyp":293,"quan":1,"spe":0,"corpsenm":-1,"owt":20,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":100}]
+mon 81 mnum=44 species=44 cham=-1 x=7 y=4 mux=0 muy=0 mhp=90 mhpmax=90 m_lev=1 movement=0 mtame=0 mpeaceful=1 malign=4 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] meverseen=1 misc_worn_check=47 minvent=[{"o_id":94,"otyp":126,"quan":1,"spe":0,"corpsenm":-1,"owt":150,"blessed":1,"dknown":1,"age":1,"owornmask":1},{"o_id":92,"otyp":91,"quan":1,"spe":0,"corpsenm":-1,"owt":40,"dknown":1,"age":1,"owornmask":4},{"o_id":91,"otyp":157,"quan":1,"spe":0,"corpsenm":-1,"owt":100,"dknown":1,"age":1,"owornmask":8},{"o_id":89,"otyp":30,"quan":1,"spe":0,"corpsenm":-1,"owt":35,"age":1},{"o_id":87,"otyp":49,"quan":1,"spe":0,"corpsenm":-1,"owt":30,"age":1},{"o_id":85,"otyp":164,"quan":1,"spe":0,"corpsenm":-1,"owt":50,"dknown":1,"age":1,"owornmask":32},{"o_id":83,"otyp":141,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"dknown":1,"age":1,"owornmask":2}]
+hero x=6 y=4 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=18 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=95 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=6 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=0 ux0=61 uy0=6 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=2 uenmax=2 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 multi=0 mon_moving=0 int=8 wis=11 dex=12 con=17 cha=9 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[2,0,0,352321536]] track={"cnt":0,"pnt":0,"sq":[]} pack=[{"o_id":33,"otyp":27,"quan":1,"spe":1,"corpsenm":-1,"owt":30,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":256,"invlet":97},{"o_id":35,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":1024,"invlet":98},{"o_id":36,"otyp":150,"quan":1,"spe":3,"corpsenm":-1,"owt":30,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":8,"invlet":99},{"o_id":37,"otyp":293,"quan":1,"spe":0,"corpsenm":-1,"owt":20,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":100}]
 vitals 44 born=1 died=0 flags=0
 cmd key ^D
 ask In what direction?
@@ -99,24 +100,26 @@ cmd yn y
 msg The dwarf gets angry!
 msg You kick the dwarf.
 rng rn2(4)=1 @kick_monster dokick.c:257
-rng rnd(3)=2 @kickdmg dokick.c:81
-rng rn2(19)=11 @exercise attrib.c:509
-rng rn2(3)=0 @passive uhitm.c:6019
-rng rn2(12)=9 @mcalcmove mon.c:1164
-rng rn2(70)=4 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=59 @moveloop_core allmain.c:360
-mon 81 mhp=88 mpeaceful=0
+rng rnd(3)=3 @kickdmg dokick.c:81
+rng rn2(19)=7 @exercise attrib.c:509
+rng rn2(3)=2 @passive uhitm.c:6036
+rng rn2(12)=1 @mcalcmove mon.c:1164
+rng rn2(70)=34 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=18 @moveloop_core allmain.c:376
+mon 81 mhp=87 movement=12 mpeaceful=0
 hero alignrecord=-1 alignabuse=1 moves=2 track={"cnt":1,"pnt":1,"sq":[[6,4]]}
 cmd key ^D
 ask In what direction?
 cmd yn l
 msg You kick the dwarf.
 rng rn2(4)=0 @kick_monster dokick.c:257
-rng rnd(3)=2 @kickdmg dokick.c:81
-rng rn2(19)=9 @exercise attrib.c:509
-rng rn2(3)=2 @passive uhitm.c:6019
-rng rn2(12)=1 @mcalcmove mon.c:1164
-rng rn2(70)=17 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=57 @moveloop_core allmain.c:360
-mon 81 mhp=86 movement=12
+rng rnd(3)=3 @kickdmg dokick.c:81
+rng rn2(19)=16 @exercise attrib.c:509
+rng rn2(3)=2 @passive uhitm.c:6036
+rng rn2(5)=0 @distfleeck monmove.c:539
+msg The dwarf wields a dwarvish short sword!
+rng rn2(12)=6 @mcalcmove mon.c:1164
+rng rn2(70)=33 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=18 @moveloop_core allmain.c:376
+mon 81 mux=6 muy=4 mhp=84 movement=0 weapon_check=1 mw=87 minvent=[{"o_id":94,"otyp":126,"quan":1,"spe":0,"corpsenm":-1,"owt":150,"blessed":1,"dknown":1,"age":1,"owornmask":1},{"o_id":92,"otyp":91,"quan":1,"spe":0,"corpsenm":-1,"owt":40,"dknown":1,"age":1,"owornmask":4},{"o_id":91,"otyp":157,"quan":1,"spe":0,"corpsenm":-1,"owt":100,"dknown":1,"age":1,"owornmask":8},{"o_id":89,"otyp":30,"quan":1,"spe":0,"corpsenm":-1,"owt":35,"age":1},{"o_id":87,"otyp":49,"quan":1,"spe":0,"corpsenm":-1,"owt":30,"dknown":1,"age":1,"owornmask":256},{"o_id":85,"otyp":164,"quan":1,"spe":0,"corpsenm":-1,"owt":50,"dknown":1,"age":1,"owornmask":32},{"o_id":83,"otyp":141,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"dknown":1,"age":1,"owornmask":2}]
 hero moves=3 track={"cnt":2,"pnt":2,"sq":[[6,4],[6,4]]}

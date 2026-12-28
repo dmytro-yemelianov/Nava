@@ -9,7 +9,7 @@ cd "$root/tests/lua"
 for f in *.lua; do
     "$LUA" "$f" > "${f%.lua}.out"
 done
-dat=${2:-${NETHACK_SRC:-$root/../../NetHack-5.0.0}/dat}
+dat=${2:-${NETHACK_SRC:-$root/../../NetHack-5.0.1}/dat}
 if [ -d "$dat" ]; then
     cd "$root/tests"
     "$LUA" host/reference_levels.lua "$dat" > host/levels.txt

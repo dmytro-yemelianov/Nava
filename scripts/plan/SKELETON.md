@@ -7,7 +7,7 @@ starts, and what two measurements found: C expressions as engine Rust, and 8 por
 ## Use
 
 ```sh
-python3 scripts/plan/sheet_skeleton.py gainstr            # skeleton (clang + NetHack-5.0.0)
+python3 scripts/plan/sheet_skeleton.py gainstr            # skeleton (clang + NetHack-5.0.1)
 python3 scripts/plan/sheet_skeleton.py attrib.c:exerchk   # file.c:name when a name repeats
 python3 scripts/plan/sheet_skeleton.py newuhs --dump-sheet   # the sheet it reads
 python3 scripts/plan/sheet_skeleton.py newuhs --count        # if/else/case/loop/draw/msg counts

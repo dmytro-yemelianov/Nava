@@ -79,23 +79,23 @@ ask You have a little trouble lifting a plate mail.  Continue?
 cmd yn n
 msg You see here a plate mail.
 msg An arrow shoots out at you!
-rng rnd(2)=1 @next_ident mkobj.c:521
-rng rn2(6)=0 @mksobj_init mkobj.c:877
-rng rn2(11)=8 @mksobj_init mkobj.c:878
-rng rn2(10)=1 @mksobj_init mkobj.c:881
-rng rn2(10)=3 @blessorcurse mkobj.c:1846
-rng rn2(100)=67 @mksobj_init mkobj.c:886
+rng rnd(2)=1 @next_ident mkobj.c:528
+rng rn2(6)=0 @mksobj_init mkobj.c:884
+rng rn2(11)=8 @mksobj_init mkobj.c:885
+rng rn2(10)=1 @mksobj_init mkobj.c:888
+rng rn2(10)=3 @blessorcurse mkobj.c:1879
+rng rn2(100)=67 @mksobj_init mkobj.c:893
 rng rnd(6)=2 @dmgval weapon.c:265
 rng rnd(20)=1 @thitu mthrowu.c:106
 msg You are hit by an arrow.
 rng rn2(2)=0 @exercise attrib.c:509
-rng rn2(70)=68 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=16 @regen_hp allmain.c:662
-rng rn2(79)=46 @moveloop_core allmain.c:360
+rng rn2(70)=68 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=16 @regen_hp allmain.c:684
+rng rn2(79)=46 @moveloop_core allmain.c:376
 sq 11 5 trap={"ttyp":1,"seen":1,"once":1,"madeby_u":0,"dnum":-1,"dlevel":-1,"launch":[-1,-1]}
 hero x=11 hp=899 moves=2 ident=57 ux0=10 uy0=5 track={"cnt":1,"pnt":1,"sq":[[11,5]]}
 cmd key h
-rng rn2(70)=47 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=33 @regen_hp allmain.c:662
-rng rn2(79)=50 @moveloop_core allmain.c:360
+rng rn2(70)=47 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=33 @regen_hp allmain.c:684
+rng rn2(79)=50 @moveloop_core allmain.c:376
 hero x=10 moves=3 ux0=11 track={"cnt":2,"pnt":2,"sq":[[11,5],[10,5]]}

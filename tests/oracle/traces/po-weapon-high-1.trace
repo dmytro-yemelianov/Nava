@@ -76,28 +76,28 @@ cmd key w
 ask What do you want to wield? [- b or ?*]
 cmd yn b
 msg b - a +9 long sword (weapon in right hand).
-rng rn2(70)=38 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(88)=63 @moveloop_core allmain.c:360
+rng rn2(70)=38 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(88)=63 @moveloop_core allmain.c:376
 hero moves=2 track={"cnt":1,"pnt":1,"sq":[[10,5]]} pack=[{"o_id":40,"otyp":328,"quan":1,"spe":0,"corpsenm":-1,"owt":5,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":97},{"o_id":41,"otyp":54,"quan":1,"spe":9,"corpsenm":-1,"owt":40,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":256,"invlet":98}]
 cmd key r
 ask What do you want to read? [a or ?*]
 cmd yn a
 msg As you read the scroll, it disappears.
 rng rn2(19)=5 @exercise attrib.c:509
-rng rn2(9)=1 @seffect_enchant_weapon read.c:1669
+rng rn2(9)=1 @seffect_enchant_weapon read.c:1673
 rng rn2(3)=0 @chwepon wield.c:1005
 msg Your long sword violently glows blue for a while.
 rng rn2(7)=1 @chwepon wield.c:1049
-rng rn2(70)=30 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(88)=56 @moveloop_core allmain.c:360
+rng rn2(70)=30 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(88)=56 @moveloop_core allmain.c:376
 hero moves=3 track={"cnt":2,"pnt":2,"sq":[[10,5],[10,5]]} pack=[{"o_id":41,"otyp":54,"quan":1,"spe":9,"corpsenm":-1,"owt":40,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":256,"invlet":98}]
 cmd key m
 cmd key .
-rng rn2(70)=62 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(88)=18 @moveloop_core allmain.c:360
+rng rn2(70)=62 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(88)=18 @moveloop_core allmain.c:376
 hero moves=4 track={"cnt":3,"pnt":3,"sq":[[10,5],[10,5],[10,5]]}
 cmd key m
 cmd key .
-rng rn2(70)=64 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(88)=64 @moveloop_core allmain.c:360
+rng rn2(70)=64 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(88)=64 @moveloop_core allmain.c:376
 hero moves=5 track={"cnt":4,"pnt":4,"sq":[[10,5],[10,5],[10,5],[10,5]]}

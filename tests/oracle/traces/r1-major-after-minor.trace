@@ -31,10 +31,10 @@
 # end-In: 7
 # end-Wi: 12
 # end-Ch: 14
-# end-hp: 910
-# end-hpmax: 910
-# end-pw: 505
-# end-pwmax: 505
+# end-hp: 903
+# end-hpmax: 903
+# end-pw: 503
+# end-pwmax: 503
 # end-xl: 2
 # end-exp: 22
 # end-dlvl: 1
@@ -82,21 +82,19 @@ ask "Wilt thou settle for a minor consultation?" (50 zorkmids)
 cmd yn n
 ask "Then dost thou desire a major one?" (550 zorkmids)
 cmd yn y
-rng rnd(2)=2 @next_ident mkobj.c:521
-rng rnd(20)=4 @outoracle rumors.c:665
+rng rnd(2)=2 @next_ident mkobj.c:528
+rng rnd(20)=2 @outoracle rumors.c:666
 win The Oracle meditates for a moment and then intones:
 win
-win Behold the cockatrice, whose diminutive stature belies its hidden might.  The
-win cockatrice can petrify any ordinary being it contacts--save those wise
-win adventurers who eat a dead lizard or blob of acid when they feel themselves
-win slowly turning to stone.
-rng rn2(19)=18 @exercise attrib.c:509
-rng rnd(8)=8 @newhp attrib.c:1101
+win Though the shopkeepers be wary, thieves have nevertheless stolen much by using
+win their digging wands to hasten exits through the pavement.
+rng rn2(19)=10 @exercise attrib.c:509
+rng rnd(8)=1 @newhp attrib.c:1101
 rng rnd(2)=1 @newhp attrib.c:1103
-rng rn2(7)=5 @newpw exper.c:64
+rng rn2(7)=3 @newpw exper.c:64
 msg Welcome to experience level 2.
-rng rn2(12)=10 @mcalcmove mon.c:1164
-rng rn2(70)=56 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(73)=14 @moveloop_core allmain.c:360
+rng rn2(12)=0 @mcalcmove mon.c:1164
+rng rn2(70)=65 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(73)=56 @moveloop_core allmain.c:376
 mon 36 minvent=[{"o_id":38,"otyp":438,"quan":550,"spe":0,"corpsenm":-1,"owt":6,"known":1,"age":1,"invlet":36}]
-hero hp=910 hpmax=910 ulevel=2 moves=2 ident=40 gold=4450 uexp=22 uen=505 uenmax=505 uhppeak=910 track={"cnt":1,"pnt":1,"sq":[[10,5]]} pack=[{"o_id":35,"otyp":438,"quan":4450,"spe":0,"corpsenm":-1,"owt":45,"known":1,"age":1,"invlet":36}]
+hero hp=903 hpmax=903 ulevel=2 moves=2 ident=40 gold=4450 uexp=22 uen=503 uenmax=503 uhppeak=903 track={"cnt":1,"pnt":1,"sq":[[10,5]]} pack=[{"o_id":35,"otyp":438,"quan":4450,"spe":0,"corpsenm":-1,"owt":45,"known":1,"age":1,"invlet":36}]

@@ -75,7 +75,7 @@ hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=22 luck=0 uluck=0 mo
 cmd key a
 ask What do you want to use or apply? [a or ?*]
 cmd yn a
-rng rnd(2)=2 @next_ident mkobj.c:521
+rng rnd(2)=2 @next_ident mkobj.c:528
 ask What do you want to rub the royal jelly on? [*]
 cmd yn 
 msg Never mind.

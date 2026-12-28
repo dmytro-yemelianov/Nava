@@ -24,6 +24,7 @@
 # debug_flags: mongen=on hunger=off
 # seed: 3414555508
 # now: 1797163200
+# script-hash: a8b06744c54aeb9e
 # end-St: 17
 # end-Dx: 13
 # end-Co: 18
@@ -66,6 +67,7 @@ level row 19 typ=20{80} flags=0O{80} bits=000002{77}00 seenv=00{80} roomno=00{80
 level row 20 typ=20{80} flags=0O{80} bits=000002{77}00 seenv=00{80} roomno=00{80}
 level room 0 rtype=14 lx=19 hx=23 ly=3 hy=5 rlit=1 irregular=0 doorct=1 nsubrooms=0 fdoor=0 orig_rtype=14 resident=48
 level doors n=1 21,6
+level dest updest=[20,7,20,7,-1,-1,-1,-1] dndest=[20,7,20,7,-1,-1,-1,-1]
 level stair 24,9 up=1 ladder=0 to=7,5 traversed=0
 level floor 72 71 69 67 66 64 62 61 60 59
 level regions n=0 list=[]
@@ -88,31 +90,31 @@ ask What do you want to use or apply? [ab or ?*]
 cmd yn a
 msg You now wield a pick-axe.
 rng rn2(12)=6 @mcalcmove mon.c:1164
-rng rn2(70)=30 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=30 @maybe_generate_rnd_mon allmain.c:175
 rng rn2(200)=170 @dosounds sounds.c:313
-rng rn2(79)=42 @moveloop_core allmain.c:360
+rng rn2(79)=42 @moveloop_core allmain.c:376
 mon 48 movement=12
 hero moves=2 track={"cnt":1,"pnt":1,"sq":[[20,7]]} pack=[{"o_id":76,"otyp":438,"quan":600,"spe":0,"corpsenm":-1,"owt":6,"known":1,"age":1,"invlet":36},{"o_id":74,"otyp":259,"quan":1,"spe":3,"corpsenm":-1,"owt":100,"blessed":1,"dknown":1,"age":1,"owornmask":256,"invlet":97},{"o_id":77,"otyp":428,"quan":1,"spe":5,"corpsenm":-1,"owt":7,"age":1,"invlet":98}]
 ask In what direction do you want to dig? [yk>]
 cmd yn k
 msg You start digging.
-rng rn2(5)=3 @distfleeck monmove.c:538
+rng rn2(5)=3 @distfleeck monmove.c:539
 msg Budereyri drinks a purple-red potion!
 msg Budereyri seems more experienced.
 rng rn2(19)=1 @exercise attrib.c:509
-rng rnd(8)=2 @grow_up makemon.c:2103
+rng rnd(8)=2 @grow_up makemon.c:2106
 rng rn2(12)=7 @mcalcmove mon.c:1164
-rng rn2(70)=24 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=24 @maybe_generate_rnd_mon allmain.c:175
 rng rn2(200)=92 @dosounds sounds.c:313
-rng rn2(79)=18 @moveloop_core allmain.c:360
+rng rn2(79)=18 @moveloop_core allmain.c:376
 rng rn2(5)=0 @dig dig.c:366
 msg This wall seems too hard to dig into.
-rng rn2(5)=4 @distfleeck monmove.c:538
-rng rn2(5)=4 @distfleeck monmove.c:538
+rng rn2(5)=4 @distfleeck monmove.c:539
+rng rn2(5)=4 @distfleeck monmove.c:539
 rng rn2(12)=10 @mcalcmove mon.c:1164
-rng rn2(70)=19 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=19 @maybe_generate_rnd_mon allmain.c:175
 rng rn2(200)=30 @dosounds sounds.c:313
-rng rn2(79)=76 @moveloop_core allmain.c:360
+rng rn2(79)=76 @moveloop_core allmain.c:376
 mon 48 mux=20 muy=7 mhp=51 mhpmax=51 m_lev=12 minvent=[{"o_id":58,"otyp":342,"quan":1,"spe":0,"corpsenm":-1,"owt":5,"known":1,"age":1},{"o_id":56,"otyp":438,"quan":3790,"spe":0,"corpsenm":-1,"owt":38,"known":1,"age":1},{"o_id":52,"otyp":417,"quan":1,"spe":4,"corpsenm":-1,"owt":7,"age":1},{"o_id":50,"otyp":307,"quan":1,"spe":0,"corpsenm":0,"owt":20,"known":1,"age":1},{"o_id":49,"otyp":221,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"age":1}]
 hero moves=4 digging={"effort":15,"level":[0,1],"pos":[20,6],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} track={"cnt":3,"pnt":3,"sq":[[20,7],[20,7],[20,7]]}
 cmd key z
@@ -121,21 +123,21 @@ cmd yn b
 ask In what direction?
 cmd yn k
 rng rn2(19)=12 @exercise attrib.c:509
-rng rn2(18)=2 @zap_dig dig.c:1622
+rng rn2(18)=2 @zap_dig dig.c:1623
 msg Budereyri vanishes and reappears next to you.
-rng rn2(50)=49 @pay_for_damage shk.c:5297
+rng rn2(50)=49 @pay_for_damage shk.c:5344
 ask "Minx!  You did 400 zorkmids worth of damage!"  Pay?
 cmd yn y
-rng rnd(2)=1 @next_ident mkobj.c:521
+rng rnd(2)=1 @next_ident mkobj.c:528
 msg Mollified, Budereyri accepts your restitution.
 msg Budereyri shifts location.
 rng rn2(19)=15 @exercise attrib.c:509
-rng rn2(5)=3 @distfleeck monmove.c:538
-rng rn2(5)=4 @distfleeck monmove.c:538
+rng rn2(5)=3 @distfleeck monmove.c:539
+rng rn2(5)=4 @distfleeck monmove.c:539
 rng rn2(12)=11 @mcalcmove mon.c:1164
-rng rn2(70)=38 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=38 @maybe_generate_rnd_mon allmain.c:175
 rng rn2(200)=67 @dosounds sounds.c:313
-rng rn2(79)=64 @moveloop_core allmain.c:360
+rng rn2(79)=64 @moveloop_core allmain.c:376
 sq 20 2 typ=23 flags=0 doormask=0
 sq 20 6 typ=23 doormask=0
 mon 48 eshk={"following":0,"shk":[21,5],"shd":[21,6],"shoptype":14,"shoproom":3,"billct":0,"robbed":0,"credit":0,"debit":0,"loan":0,"surcharge":0,"dismiss_kops":0,"shdnum":0,"shdlevel":1,"break_seq":0,"seq_peaceful":0,"visitct":0,"customer":"wizard","shknam":"Budereyri","bill":[]} minvent=[{"o_id":58,"otyp":342,"quan":1,"spe":0,"corpsenm":-1,"owt":5,"known":1,"age":1},{"o_id":56,"otyp":438,"quan":4190,"spe":0,"corpsenm":-1,"owt":42,"known":1,"age":1},{"o_id":52,"otyp":417,"quan":1,"spe":4,"corpsenm":-1,"owt":7,"age":1},{"o_id":50,"otyp":307,"quan":1,"spe":0,"corpsenm":0,"owt":20,"known":1,"age":1},{"o_id":49,"otyp":221,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"age":1}]
@@ -143,121 +145,121 @@ hero moves=5 ident=81 gold=200 track={"cnt":4,"pnt":4,"sq":[[20,7],[20,7],[20,7]
 cmd key k
 msg "Velkommen, wizard!  Welcome to Budereyri's general store!"
 msg "Will you please leave your pick-axe outside?"
-rng rn2(5)=1 @distfleeck monmove.c:538
+rng rn2(5)=1 @distfleeck monmove.c:539
 rng rn2(1)=0 @move_special priest.c:85
 rng rn2(2)=1 @move_special priest.c:85
 rng rn2(3)=2 @move_special priest.c:85
 rng rn2(4)=2 @move_special priest.c:85
 rng rn2(5)=0 @move_special priest.c:85
-rng rn2(5)=1 @distfleeck monmove.c:538
-rng rn2(5)=3 @distfleeck monmove.c:538
-rng rn2(5)=0 @distfleeck monmove.c:538
+rng rn2(5)=1 @distfleeck monmove.c:539
+rng rn2(5)=3 @distfleeck monmove.c:539
+rng rn2(5)=0 @distfleeck monmove.c:539
 rng rn2(12)=5 @mcalcmove mon.c:1164
-rng rn2(70)=44 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=44 @maybe_generate_rnd_mon allmain.c:175
 rng rn2(200)=44 @dosounds sounds.c:313
-rng rn2(79)=71 @moveloop_core allmain.c:360
+rng rn2(79)=71 @moveloop_core allmain.c:376
 sq 19 4 pile=[{"o_id":60,"otyp":343,"quan":1,"spe":0,"corpsenm":-1,"owt":5,"known":1,"dknown":1,"age":1}]
 sq 20 4 pile=[{"o_id":62,"otyp":24,"quan":9,"spe":0,"corpsenm":-1,"owt":9,"dknown":1,"age":1}]
 mon 48 x=22 muy=6 eshk={"following":0,"shk":[21,5],"shd":[21,6],"shoptype":14,"shoproom":3,"billct":0,"robbed":0,"credit":0,"debit":0,"loan":0,"surcharge":0,"dismiss_kops":0,"shdnum":0,"shdlevel":1,"break_seq":0,"seq_peaceful":0,"visitct":1,"customer":"wizard","shknam":"Budereyri","bill":[]}
 hero y=6 moves=6 ux0=20 uy0=7 ushops=[3] track={"cnt":5,"pnt":5,"sq":[[20,7],[20,7],[20,7],[20,7],[20,6]]}
 cmd key k
-rng rn2(5)=4 @distfleeck monmove.c:538
-rng rn2(5)=3 @distfleeck monmove.c:538
+rng rn2(5)=4 @distfleeck monmove.c:539
+rng rn2(5)=3 @distfleeck monmove.c:539
 rng rn2(12)=6 @mcalcmove mon.c:1164
-rng rn2(70)=13 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=13 @maybe_generate_rnd_mon allmain.c:175
 rng rn2(200)=71 @dosounds sounds.c:313
-rng rn2(79)=6 @moveloop_core allmain.c:360
+rng rn2(79)=6 @moveloop_core allmain.c:376
 sq 20 3 pile=[{"o_id":61,"otyp":264,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"known":1,"dknown":1,"age":1}]
 sq 21 3 pile=[{"o_id":64,"otyp":317,"quan":1,"spe":0,"corpsenm":0,"owt":20,"blessed":1,"known":1,"dknown":1,"age":1}]
 sq 22 4 pile=[{"o_id":69,"otyp":332,"quan":1,"spe":0,"corpsenm":-1,"owt":5,"known":1,"dknown":1,"age":1}]
 mon 48 x=21 muy=5
 hero y=5 moves=7 uy0=6 ushops0=[3] track={"cnt":6,"pnt":6,"sq":[[20,7],[20,7],[20,7],[20,7],[20,6],[20,5]]}
 cmd key s
-rng rn2(5)=0 @distfleeck monmove.c:538
+rng rn2(5)=0 @distfleeck monmove.c:539
 rng rn2(1)=0 @move_special priest.c:85
 rng rn2(2)=1 @move_special priest.c:85
 rng rn2(3)=0 @move_special priest.c:85
 rng rn2(4)=0 @move_special priest.c:85
-rng rn2(5)=2 @distfleeck monmove.c:538
+rng rn2(5)=2 @distfleeck monmove.c:539
 rng rn2(12)=6 @mcalcmove mon.c:1164
-rng rn2(70)=32 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=32 @maybe_generate_rnd_mon allmain.c:175
 rng rn2(200)=80 @dosounds sounds.c:313
-rng rn2(79)=40 @moveloop_core allmain.c:360
+rng rn2(79)=40 @moveloop_core allmain.c:376
 mon 48 x=22
 hero moves=8 track={"cnt":7,"pnt":7,"sq":[[20,7],[20,7],[20,7],[20,7],[20,6],[20,5],[20,5]]}
 cmd key s
-rng rn2(5)=3 @distfleeck monmove.c:538
-rng rn2(5)=1 @distfleeck monmove.c:538
+rng rn2(5)=3 @distfleeck monmove.c:539
+rng rn2(5)=1 @distfleeck monmove.c:539
 rng rn2(12)=11 @mcalcmove mon.c:1164
-rng rn2(70)=42 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=42 @maybe_generate_rnd_mon allmain.c:175
 rng rn2(200)=88 @dosounds sounds.c:313
-rng rn2(79)=6 @moveloop_core allmain.c:360
+rng rn2(79)=6 @moveloop_core allmain.c:376
 mon 48 x=21
 hero moves=9 track={"cnt":8,"pnt":8,"sq":[[20,7],[20,7],[20,7],[20,7],[20,6],[20,5],[20,5],[20,5]]}
 cmd key s
-rng rn2(5)=3 @distfleeck monmove.c:538
+rng rn2(5)=3 @distfleeck monmove.c:539
 msg Budereyri whispers an incantation.
 msg Suddenly, a section of the wall closes up!
 rng rn2(1)=0 @move_special priest.c:85
 rng rn2(2)=1 @move_special priest.c:85
 rng rn2(3)=0 @move_special priest.c:85
 rng rn2(4)=2 @move_special priest.c:85
-rng rn2(5)=4 @distfleeck monmove.c:538
+rng rn2(5)=4 @distfleeck monmove.c:539
 rng rn2(12)=6 @mcalcmove mon.c:1164
-rng rn2(70)=55 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=55 @maybe_generate_rnd_mon allmain.c:175
 rng rn2(200)=18 @dosounds sounds.c:313
 rng rn2(19)=14 @exercise attrib.c:509
-rng rn2(79)=74 @moveloop_core allmain.c:360
+rng rn2(79)=74 @moveloop_core allmain.c:376
 sq 20 2 typ=2 flags=1 doormask=0
 mon 48 x=22 y=4
 hero moves=10 track={"cnt":9,"pnt":9,"sq":[[20,7],[20,7],[20,7],[20,7],[20,6],[20,5],[20,5],[20,5],[20,5]]}
 cmd key s
-rng rn2(5)=1 @distfleeck monmove.c:538
+rng rn2(5)=1 @distfleeck monmove.c:539
 msg Budereyri whispers an incantation.
 msg Suddenly, a section of the wall closes up!
-rng rn2(5)=3 @distfleeck monmove.c:538
+rng rn2(5)=3 @distfleeck monmove.c:539
 rng rn2(12)=8 @mcalcmove mon.c:1164
-rng rn2(70)=68 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=68 @maybe_generate_rnd_mon allmain.c:175
 rng rn2(200)=167 @dosounds sounds.c:313
-rng rn2(79)=22 @moveloop_core allmain.c:360
+rng rn2(79)=22 @moveloop_core allmain.c:376
 sq 20 6 typ=2 doormask=0
 hero moves=11 track={"cnt":10,"pnt":10,"sq":[[20,7],[20,7],[20,7],[20,7],[20,6],[20,5],[20,5],[20,5],[20,5],[20,5]]}
 cmd key j
 hero uy0=5
 cmd key j
 cmd key s
-rng rn2(5)=1 @distfleeck monmove.c:538
-rng rn2(5)=1 @distfleeck monmove.c:538
+rng rn2(5)=1 @distfleeck monmove.c:539
+rng rn2(5)=1 @distfleeck monmove.c:539
 rng rn2(12)=9 @mcalcmove mon.c:1164
-rng rn2(70)=31 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=31 @maybe_generate_rnd_mon allmain.c:175
 rng rn2(200)=186 @dosounds sounds.c:313
-rng rn2(79)=15 @moveloop_core allmain.c:360
+rng rn2(79)=15 @moveloop_core allmain.c:376
 hero moves=12 track={"cnt":11,"pnt":11,"sq":[[20,7],[20,7],[20,7],[20,7],[20,6],[20,5],[20,5],[20,5],[20,5],[20,5],[20,5]]}
 cmd key s
-rng rn2(5)=2 @distfleeck monmove.c:538
-rng rn2(5)=4 @distfleeck monmove.c:538
+rng rn2(5)=2 @distfleeck monmove.c:539
+rng rn2(5)=4 @distfleeck monmove.c:539
 rng rn2(12)=7 @mcalcmove mon.c:1164
-rng rn2(70)=8 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=8 @maybe_generate_rnd_mon allmain.c:175
 rng rn2(200)=75 @dosounds sounds.c:313
-rng rn2(79)=36 @moveloop_core allmain.c:360
+rng rn2(79)=36 @moveloop_core allmain.c:376
 hero moves=13 track={"cnt":12,"pnt":12,"sq":[[20,7],[20,7],[20,7],[20,7],[20,6],[20,5],[20,5],[20,5],[20,5],[20,5],[20,5],[20,5]]}
 cmd key s
-rng rn2(5)=2 @distfleeck monmove.c:538
-rng rn2(5)=0 @distfleeck monmove.c:538
+rng rn2(5)=2 @distfleeck monmove.c:539
+rng rn2(5)=0 @distfleeck monmove.c:539
 rng rn2(12)=2 @mcalcmove mon.c:1164
-rng rn2(70)=57 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=57 @maybe_generate_rnd_mon allmain.c:175
 rng rn2(200)=174 @dosounds sounds.c:313
-rng rn2(79)=40 @moveloop_core allmain.c:360
+rng rn2(79)=40 @moveloop_core allmain.c:376
 mon 48 movement=24
 hero moves=14 track={"cnt":13,"pnt":13,"sq":[[20,7],[20,7],[20,7],[20,7],[20,6],[20,5],[20,5],[20,5],[20,5],[20,5],[20,5],[20,5],[20,5]]}
 cmd key s
-rng rn2(5)=0 @distfleeck monmove.c:538
-rng rn2(5)=4 @distfleeck monmove.c:538
-rng rn2(5)=3 @distfleeck monmove.c:538
-rng rn2(5)=0 @distfleeck monmove.c:538
+rng rn2(5)=0 @distfleeck monmove.c:539
+rng rn2(5)=4 @distfleeck monmove.c:539
+rng rn2(5)=3 @distfleeck monmove.c:539
+rng rn2(5)=0 @distfleeck monmove.c:539
 rng rn2(12)=11 @mcalcmove mon.c:1164
-rng rn2(70)=62 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=62 @maybe_generate_rnd_mon allmain.c:175
 rng rn2(200)=29 @dosounds sounds.c:313
-rng rn2(79)=72 @moveloop_core allmain.c:360
+rng rn2(79)=72 @moveloop_core allmain.c:376
 mon 48 movement=12
 hero moves=15 track={"cnt":14,"pnt":14,"sq":[[20,7],[20,7],[20,7],[20,7],[20,6],[20,5],[20,5],[20,5],[20,5],[20,5],[20,5],[20,5],[20,5],[20,5]]}

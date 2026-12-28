@@ -3,7 +3,7 @@
 @magic
 @forms
 @nowizard
-@want @joust uhitm\.c:2122
+@want @joust uhitm\.c:2138
 @retry 20
 yn-default n
 setup

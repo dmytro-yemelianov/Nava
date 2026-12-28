@@ -24,6 +24,7 @@
 # debug_flags: mongen=on hunger=off
 # seed: 18
 # now: 1797163200
+# script-hash: cdccc0bd80f1be7d
 # end-St: 16
 # end-Dx: 12
 # end-Co: 18
@@ -65,6 +66,7 @@ level row 18 typ=20202P{77}20 flags=0O0800{68}0100{8}08 bits=000006{77}00 seenv=
 level row 19 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
 level row 20 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
 level doors n=0
+level dest updest=[10,5,10,5,-1,-1,-1,-1] dndest=[10,5,10,5,-1,-1,-1,-1]
 level stair 70,18 up=1 ladder=0 to=7,5 traversed=0
 level floor
 level regions n=0 list=[]
@@ -122,20 +124,20 @@ rng rn2(5)=2 @collect_coords teleport.c:700
 rng rn2(4)=2 @collect_coords teleport.c:700
 rng rn2(3)=1 @collect_coords teleport.c:700
 rng rn2(2)=1 @collect_coords teleport.c:700
-rng rnd(2)=2 @next_ident mkobj.c:521
+rng rnd(2)=2 @next_ident mkobj.c:528
 rng d(7,8)=33 @newmonhp makemon.c:1042
 rng rn2(2)=0 @makemon makemon.c:1279
 rng rnd(12)=3 @m_initweap makemon.c:533
-rng rnd(2)=2 @next_ident mkobj.c:521
-rng rn2(11)=2 @mksobj_init mkobj.c:878
-rng rn2(10)=9 @mksobj_init mkobj.c:881
-rng rn2(10)=7 @blessorcurse mkobj.c:1846
-rng rnd(2)=1 @next_ident mkobj.c:521
-rng rn2(6)=3 @mksobj_init mkobj.c:877
-rng rn2(11)=0 @mksobj_init mkobj.c:878
-rng rne(3)=1 @mksobj_init mkobj.c:879
-rng rn2(2)=1 @mksobj_init mkobj.c:880
-rng rn2(100)=47 @mksobj_init mkobj.c:886
+rng rnd(2)=2 @next_ident mkobj.c:528
+rng rn2(11)=2 @mksobj_init mkobj.c:885
+rng rn2(10)=9 @mksobj_init mkobj.c:888
+rng rn2(10)=7 @blessorcurse mkobj.c:1879
+rng rnd(2)=1 @next_ident mkobj.c:528
+rng rn2(6)=3 @mksobj_init mkobj.c:884
+rng rn2(11)=0 @mksobj_init mkobj.c:885
+rng rne(3)=1 @mksobj_init mkobj.c:886
+rng rn2(2)=1 @mksobj_init mkobj.c:887
+rng rn2(100)=47 @mksobj_init mkobj.c:893
 rng rn2(12)=9 @m_initthrow makemon.c:153
 rng rn2(75)=73 @m_initweap makemon.c:570
 rng rn2(50)=8 @m_initinv makemon.c:826
@@ -145,8 +147,8 @@ msg You unleash a water demon!
 rng rnd(100)=40 @dowaterdemon fountain.c:78
 rng rn2(3)=1 @dryup fountain.c:204
 rng rn2(12)=7 @mcalcmove mon.c:1164
-rng rn2(70)=28 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=20 @moveloop_core allmain.c:360
+rng rn2(70)=28 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=20 @moveloop_core allmain.c:376
 mon 62 mnum=289 species=289 cham=-1 x=10 y=4 mux=10 muy=5 mhp=33 mhpmax=33 m_lev=7 movement=12 mtame=0 mpeaceful=0 malign=7 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] meverseen=1 minvent=[{"o_id":66,"otyp":18,"quan":12,"spe":1,"corpsenm":-1,"owt":12,"blessed":1,"age":1},{"o_id":64,"otyp":83,"quan":1,"spe":0,"corpsenm":-1,"owt":30,"age":1}]
 hero moves=2 ident=67 track={"cnt":1,"pnt":1,"sq":[[10,5]]} pack=[{"o_id":61,"otyp":441,"quan":1,"spe":0,"corpsenm":0,"owt":1,"known":1,"dknown":1,"age":1,"invlet":97}]
 vitals 289 born=1 died=0 flags=16

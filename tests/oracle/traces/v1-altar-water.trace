@@ -73,36 +73,36 @@ level regions n=0 list=[]
 level timers n=0 list=[]
 level endgame tune=ECCCB uheard=0 uopened=0 ascended=0 alignbase=0,0 ugangr=0 ublesscnt=0 udg_cnt=0 invpos=0,0 gehennom=0 pets=0 conflict=0
 sq 10 5 typ=32 flags=2 lit=1 pile=[{"o_id":49,"otyp":322,"quan":1,"spe":0,"corpsenm":0,"owt":20,"known":1,"age":1}]
-hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=18 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=50 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=0 ux0=71 uy0=9 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=500 uenmax=500 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 multi=0 mon_moving=0 int=9 wis=10 dex=12 con=18 cha=8 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[2,0,0,352321536],[23,0,0,100]] track={"cnt":0,"pnt":0,"sq":[]} pack=[]
+hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=18 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=51 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=0 ux0=71 uy0=9 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=500 uenmax=500 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 multi=0 mon_moving=0 int=9 wis=10 dex=12 con=18 cha=8 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[2,0,0,352321536],[23,0,0,100]] track={"cnt":0,"pnt":0,"sq":[]} pack=[]
 cmd key #
 cmd ext pray
 ask Are you sure you want to pray?
 cmd yn y
 msg You begin praying to Odin.
 msg You are surrounded by a shimmering light.
-rng rn2(70)=16 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=13 @moveloop_core allmain.c:360
-rng rn2(70)=26 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=72 @moveloop_core allmain.c:360
-rng rn2(70)=9 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=44 @moveloop_core allmain.c:360
+rng rn2(70)=26 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=72 @moveloop_core allmain.c:376
+rng rn2(70)=9 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=44 @moveloop_core allmain.c:376
+rng rn2(70)=64 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=46 @moveloop_core allmain.c:376
 msg You finish your prayer.
 word hcolor "romantic" @ water_prayer(pray.c:1409)
 msg The potion on the altar glows romantic for a moment.
 msg You feel that Odin is full.
 rng rn2(3)=2 @pleased pray.c:1126
-rng rnz(350)=169 @pleased pray.c:1356
+rng rnz(350)=178 @pleased pray.c:1356
 sq 10 5 pile=[{"o_id":49,"otyp":322,"quan":1,"spe":0,"corpsenm":0,"owt":20,"blessed":1,"known":1,"age":1}]
-level endgame tune=ECCCB uheard=0 uopened=0 ascended=0 alignbase=0,0 ugangr=0 ublesscnt=169 udg_cnt=0 invpos=0,0 gehennom=0 pets=0 conflict=0
+level endgame tune=ECCCB uheard=0 uopened=0 ascended=0 alignbase=0,0 ugangr=0 ublesscnt=178 udg_cnt=0 invpos=0,0 gehennom=0 pets=0 conflict=0
 hero alignrecord=1 moves=4 track={"cnt":3,"pnt":3,"sq":[[10,5],[10,5],[10,5]]}
 cmd key s
-rng rn2(70)=6 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(2)=1 @exercise attrib.c:509
-rng rn2(76)=22 @moveloop_core allmain.c:360
-level endgame tune=ECCCB uheard=0 uopened=0 ascended=0 alignbase=0,0 ugangr=0 ublesscnt=168 udg_cnt=0 invpos=0,0 gehennom=0 pets=0 conflict=0
+rng rn2(70)=37 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(2)=0 @exercise attrib.c:509
+rng rn2(76)=1 @moveloop_core allmain.c:376
+level endgame tune=ECCCB uheard=0 uopened=0 ascended=0 alignbase=0,0 ugangr=0 ublesscnt=177 udg_cnt=0 invpos=0,0 gehennom=0 pets=0 conflict=0
 hero moves=5 props=[[2,0,0,352321536],[23,0,0,99]] track={"cnt":4,"pnt":4,"sq":[[10,5],[10,5],[10,5],[10,5]]}
 cmd key s
-rng rn2(70)=59 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=61 @moveloop_core allmain.c:360
-level endgame tune=ECCCB uheard=0 uopened=0 ascended=0 alignbase=0,0 ugangr=0 ublesscnt=167 udg_cnt=0 invpos=0,0 gehennom=0 pets=0 conflict=0
+rng rn2(70)=51 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=50 @moveloop_core allmain.c:376
+level endgame tune=ECCCB uheard=0 uopened=0 ascended=0 alignbase=0,0 ugangr=0 ublesscnt=176 udg_cnt=0 invpos=0,0 gehennom=0 pets=0 conflict=0
 hero moves=6 props=[[2,0,0,352321536],[23,0,0,98]] track={"cnt":5,"pnt":5,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5]]}

@@ -3,12 +3,12 @@
 # race: human
 # gender: female
 # align: neutral
-# St: 18
-# Dx: 13
-# Co: 15
-# In: 10
-# Wi: 10
-# Ch: 9
+# St: 18/01
+# Dx: 15
+# Co: 14
+# In: 9
+# Wi: 11
+# Ch: 7
 # hp: 16
 # hpmax: 16
 # pw: 2
@@ -22,12 +22,15 @@
 # encumbrance: Unencumbered
 # setup: naming.lua
 # debug_flags: mongen=off hunger=off
-# end-St: 18
-# end-Dx: 13
-# end-Co: 15
-# end-In: 10
-# end-Wi: 10
-# end-Ch: 9
+# seed: 1003789047
+# now: 1797163200
+# script-hash: f13170297c7e058c
+# end-St: 18/01
+# end-Dx: 15
+# end-Co: 14
+# end-In: 9
+# end-Wi: 11
+# end-Ch: 7
 # end-hp: 16
 # end-hpmax: 16
 # end-pw: 2
@@ -47,12 +50,12 @@ menu the Amulet of Yendor
 menu Weapons
 menu a dagger
 menu Spellbooks
-menu a paperback book named Thud!
+menu a paperback book named Pyramids
 menu Potions
 menu 3 brown potions
-menu an orange potion
+menu a bubbly potion
 menu Rings
-menu a silver ring
+menu a sapphire ring
 cmd key C
 menu a monster
 menu a particular object in inventory
@@ -165,7 +168,7 @@ ask What do you want to name?
 cmd pick i
 ask What do you want to name? [abdef or ?*]
 cmd yn f
-ask What do you want to name this orange potion?
+ask What do you want to name this bubbly potion?
 cmd line Wine
 cmd key i
 menu Coins
@@ -175,12 +178,12 @@ menu the Amulet of Yendor
 menu Weapons
 menu a dagger named Bob's "knife"
 menu Spellbooks
-menu a novel called tale named Thud!
+menu a novel called tale named Pyramids
 menu Potions
 menu 3 potions called abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz named three friends
-menu an orange potion named Wine
+menu a bubbly potion named Wine
 menu Rings
-menu a silver ring
+menu a sapphire ring
 cmd key C
 menu a monster
 menu a particular object in inventory
@@ -213,9 +216,9 @@ ask What do you want to name?
 cmd pick f
 msg (For instructions type a '?')
 cmd key l
-msg an ebony wand
+msg a platinum wand
 cmd key .
-ask Call an ebony wand:
+ask Call a platinum wand:
 cmd line napper
 cmd key C
 menu a monster
@@ -266,7 +269,7 @@ menu Armor
 menu elven leather helm (leather hat)
 menu orcish helm (iron skull cap)
 menu dwarvish iron helm (hard hat)
-menu helmet (visored helmet)
+menu helmet (etched helmet)
 menu orcish chain mail (crude chain mail)
 menu orcish ring mail (crude ring mail)
 menu orcish cloak (coarse mantelet)
@@ -276,7 +279,7 @@ menu elven shield (blue and green shield)
 menu Uruk-hai shield (white-handed shield)
 menu orcish shield (red-eyed shield)
 menu dwarvish roundshield (large round shield)
-menu pair of leather gloves (riding gloves)
+menu pair of leather gloves (old gloves)
 menu pair of low boots (walking shoes)
 menu pair of iron shoes (hard shoes)
 menu pair of high boots (jackboots)
@@ -285,11 +288,11 @@ menu Spellbooks
 menu book called tale (paperback)
 menu Potions
 menu potion called abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz (brown)
-menu potion (orange)
+menu potion (bubbly)
 menu Rings
-menu ring (silver)
+menu ring (sapphire)
 menu Wands
-menu wand called napper (ebony)
+menu wand called napper (platinum)
 ask Pick an object type to name
 cmd pick a
 ask Call an elven leather helm:
@@ -329,7 +332,7 @@ win Armor
 win   elven leather helm called fizz (leather hat)
 win * orcish helm (iron skull cap)
 win * dwarvish iron helm (hard hat)
-win * helmet (visored helmet)
+win * helmet (etched helmet)
 win * orcish chain mail (crude chain mail)
 win * orcish ring mail (crude ring mail)
 win * orcish cloak (coarse mantelet)
@@ -339,7 +342,7 @@ win * elven shield (blue and green shield)
 win * Uruk-hai shield (white-handed shield)
 win * orcish shield (red-eyed shield)
 win * dwarvish roundshield (large round shield)
-win * pair of leather gloves (riding gloves)
+win * pair of leather gloves (old gloves)
 win * pair of low boots (walking shoes)
 win * pair of iron shoes (hard shoes)
 win * pair of high boots (jackboots)
@@ -348,8 +351,8 @@ win Spellbooks
 win   book called tale (paperback)
 win Potions
 win   potion called abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz (brown)
-win   potion (orange)
+win   potion (bubbly)
 win Rings
-win   ring (silver)
+win   ring (sapphire)
 win Wands
-win   wand called napper (ebony)
+win   wand called napper (platinum)

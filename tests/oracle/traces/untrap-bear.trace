@@ -24,6 +24,7 @@
 # debug_flags: mongen=off hunger=off
 # seed: 3012515412
 # now: 1797163200
+# script-hash: 48092c1d859a7fe6
 # end-St: 18/03
 # end-Dx: 10
 # end-Co: 18
@@ -65,6 +66,7 @@ level row 18 typ=20202P{77}20 flags=0O0800{68}0100{8}08 bits=000006{77}00 seenv=
 level row 19 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
 level row 20 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
 level doors n=0
+level dest updest=[10,5,10,5,-1,-1,-1,-1] dndest=[10,5,10,5,-1,-1,-1,-1]
 level stair 70,18 up=1 ladder=0 to=7,5 traversed=0
 level floor
 level regions n=0 list=[]
@@ -76,33 +78,33 @@ cmd key #
 cmd ext untrap
 ask In what direction?
 cmd yn l
-rng rn2(3)=2 @untrap_prob trap.c:5336
-rng rnl(5)=2 @try_disarm trap.c:5481
+rng rn2(3)=2 @untrap_prob trap.c:5357
+rng rnl(5)=2 @try_disarm trap.c:5502
 msg Whoops...
-rng d(2,4)=7 @trapeffect_bear_trap trap.c:1490
-rng rn2(4)=3 @trapeffect_bear_trap trap.c:1506
+rng d(2,4)=7 @trapeffect_bear_trap trap.c:1495
+rng rn2(4)=3 @trapeffect_bear_trap trap.c:1511
 msg A bear trap closes on your foot!
-rng rn2(2)=0 @trapeffect_bear_trap trap.c:1520
-rng rn2(10)=2 @trapeffect_bear_trap trap.c:1520
+rng rn2(2)=0 @trapeffect_bear_trap trap.c:1525
+rng rn2(10)=2 @trapeffect_bear_trap trap.c:1525
 rng rn2(2)=0 @exercise attrib.c:509
 rng rn2(2)=1 @exercise attrib.c:509
-rng rn2(70)=61 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=78 @regen_hp allmain.c:662
-rng rn2(70)=9 @moveloop_core allmain.c:360
+rng rn2(70)=61 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=78 @regen_hp allmain.c:684
+rng rn2(70)=9 @moveloop_core allmain.c:376
 hero x=11 hp=893 moves=2 utrap=7 utraptype=1 uy0=5 props=[[2,0,0,352321536],[26,131072,0,11]] track={"cnt":1,"pnt":1,"sq":[[11,5]]}
 cmd key s
-rng rn2(70)=3 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=7 @regen_hp allmain.c:662
-rng rn2(70)=36 @moveloop_core allmain.c:360
+rng rn2(70)=3 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=7 @regen_hp allmain.c:684
+rng rn2(70)=36 @moveloop_core allmain.c:376
 hero hp=894 moves=3 props=[[2,0,0,352321536],[26,131072,0,10]] track={"cnt":2,"pnt":2,"sq":[[11,5],[11,5]]}
 cmd key s
-rng rn2(70)=3 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=27 @regen_hp allmain.c:662
-rng rn2(70)=33 @moveloop_core allmain.c:360
+rng rn2(70)=3 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=27 @regen_hp allmain.c:684
+rng rn2(70)=33 @moveloop_core allmain.c:376
 hero moves=4 props=[[2,0,0,352321536],[26,131072,0,9]] track={"cnt":3,"pnt":3,"sq":[[11,5],[11,5],[11,5]]}
 cmd key s
-rng rn2(70)=66 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=29 @regen_hp allmain.c:662
+rng rn2(70)=66 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=29 @regen_hp allmain.c:684
 rng rn2(2)=1 @exercise attrib.c:509
-rng rn2(70)=59 @moveloop_core allmain.c:360
+rng rn2(70)=59 @moveloop_core allmain.c:376
 hero moves=5 props=[[2,0,0,352321536],[26,131072,0,8]] track={"cnt":4,"pnt":4,"sq":[[11,5],[11,5],[11,5],[11,5]]}

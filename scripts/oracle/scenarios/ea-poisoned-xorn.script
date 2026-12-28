@@ -1,7 +1,7 @@
 ; ea-poisoned-xorn: a xorn eats poisoned dart
 @turns
 @magic
-@want @doeat_nonfood eat\.c:2801\b
+@want @doeat_nonfood eat\.c:2810\b
 @retry 60
 yn-default n
 setup

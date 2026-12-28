@@ -24,6 +24,7 @@
 # debug_flags: mongen=off hunger=off
 # seed: 1612370346
 # now: 1797163200
+# script-hash: 6b8209bb72101a87
 # end-St: 16
 # end-Dx: 16
 # end-Co: 16
@@ -65,6 +66,7 @@ level row 18 typ=20202P{77}20 flags=0O0800{68}0100{8}08 bits=000006{77}00 seenv=
 level row 19 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
 level row 20 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
 level doors n=0
+level dest updest=[10,5,10,5,-1,-1,-1,-1] dndest=[10,5,10,5,-1,-1,-1,-1]
 level stair 70,18 up=1 ladder=0 to=7,5 traversed=0
 level floor 57
 level regions n=0 list=[]
@@ -75,17 +77,17 @@ hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=16 luck=0 uluck=0 mo
 vitals 59 born=1 died=0 flags=0
 cmd key l
 msg The boulder triggers and plugs a trap door in the floor!
-rng rn2(100)=82 @obj_resists zap.c:1470
-rng rn2(70)=69 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(88)=41 @moveloop_core allmain.c:360
+rng rn2(100)=82 @obj_resists zap.c:1492
+rng rn2(70)=69 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(88)=41 @moveloop_core allmain.c:376
 sq 11 5 pile=[]
 sq 12 5 trap={}
 hero x=11 moves=2 ux0=10 uy0=5 track={"cnt":1,"pnt":1,"sq":[[11,5]]}
 cmd key l
-rng rn2(70)=55 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(88)=12 @moveloop_core allmain.c:360
+rng rn2(70)=55 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(88)=12 @moveloop_core allmain.c:376
 hero x=12 moves=3 ux0=11 track={"cnt":2,"pnt":2,"sq":[[11,5],[12,5]]}
 cmd key s
-rng rn2(70)=7 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(88)=45 @moveloop_core allmain.c:360
+rng rn2(70)=7 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(88)=45 @moveloop_core allmain.c:376
 hero moves=4 track={"cnt":3,"pnt":3,"sq":[[11,5],[12,5],[12,5]]}

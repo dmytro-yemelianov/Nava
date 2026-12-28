@@ -24,15 +24,16 @@
 # debug_flags: mongen=on hunger=on
 # seed: 1664472996
 # now: 1797163200
+# script-hash: 6a524e9b95164283
 level dgn draws rn2(3)=1 rn2(2)=0 rn2(100)=53 rn2(5)=2 rn2(100)=48 rn2(100)=85 rn2(100)=72 rn2(100)=63 rn2(100)=32 rn2(4)=2 rn2(5)=1 rn2(4)=1 rn2(1)=0 rn2(100)=5 rn2(5)=0 rn2(1)=0 rn2(100)=75 rn2(100)=43 rn2(100)=79 rn2(100)=32 rn2(100)=58 rn2(100)=30 rn2(100)=11 rn2(100)=65 rn2(100)=2 rn2(100)=86 rn2(100)=3 rn2(1)=0 rn2(1)=0 rn2(4)=2 rn2(3)=2 rn2(5)=0 rn2(6)=5 rn2(1)=0 rn2(1)=0 rn2(6)=2 rn2(1)=0 rn2(5)=2 rn2(1)=0 rn2(4)=0 rn2(1)=0 rn2(3)=2 rn2(2)=1 rn2(1)=0 rn2(1)=0 rn2(1)=0 rn2(5)=4 rn2(1)=0 rn2(1)=0 rn2(5)=1 rn2(1)=0 rn2(4)=2 rn2(1)=0 rn2(3)=2 rn2(1)=0 rn2(2)=1 rn2(1)=0 rn2(1)=0 rn2(1)=0 rn2(4)=1 rn2(1)=0 rn2(1)=0 rn2(3)=1 rn2(4)=3 rn2(3)=0 rn2(100)=54 rn2(2)=0 rn2(3)=2 rn2(100)=36 rn2(100)=4 rn2(2)=1 rn2(1)=0 rn2(100)=11 rn2(2)=0 rn2(2)=0 rn2(100)=35 rn2(100)=24 rn2(100)=33 rn2(1)=0 rn2(1)=0 rn2(1)=0 rn2(100)=80 rn2(1)=0 rn2(100)=84 rn2(100)=37 rn2(100)=57 rn2(100)=91 rn2(1)=0 rn2(1)=0 rn2(1)=0 rn2(1)=0 rn2(100)=84 rn2(4)=2 rn2(100)=73 rn2(1)=0 rn2(100)=49 rn2(5)=0 rn2(100)=0 rn2(100)=42 rn2(100)=45 rn2(1)=0 rn2(1)=0 rn2(1)=0 rn2(100)=74 rn2(1)=0 rn2(100)=53 rn2(100)=26 rn2(100)=90 rn2(100)=97 rn2(100)=21 rn2(100)=93 rn2(1)=0 rn2(1)=0 rn2(1)=0 rn2(1)=0 rn2(1)=0 rn2(1)=0 rn2(100)=92 rn2(100)=68 rn2(100)=0 rn2(1)=0 rn2(1)=0 rn2(7)=4 rn2(7)=4 rn2(7)=2 rn2(7)=4 rn2(7)=4
 level dgn begin n=9 tune=EECEE
 level dgn dungeon 0 name="The Dungeons of Doom" proto="" fill="" themes="themerms.lua" flags=0 entry=1 num=27 ledger=0 depth=1
 level dgn dungeon 1 name="Gehennom" proto="" fill="hellfill" themes="" flags=6 entry=1 num=20 ledger=27 depth=28
-level dgn dungeon 2 name="The Gnomish Mines" proto="" fill="minefill" themes="" flags=4 entry=1 num=8 ledger=47 depth=3
+level dgn dungeon 2 name="The Gnomish Mines" proto="" fill="minefill" themes="" flags=68 entry=1 num=8 ledger=47 depth=3
 level dgn dungeon 3 name="The Quest" proto="" fill="" themes="" flags=0 entry=1 num=5 ledger=55 depth=13
-level dgn dungeon 4 name="Sokoban" proto="" fill="" themes="" flags=4 entry=4 num=4 ledger=60 depth=3
+level dgn dungeon 4 name="Sokoban" proto="" fill="" themes="" flags=36 entry=4 num=4 ledger=60 depth=3
 level dgn dungeon 5 name="Fort Ludios" proto="" fill="" themes="" flags=4 entry=1 num=1 ledger=64 depth=21
-level dgn dungeon 6 name="Vlad's Tower" proto="tower" fill="" themes="" flags=4 entry=3 num=3 ledger=65 depth=34
+level dgn dungeon 6 name="Vlad's Tower" proto="tower" fill="" themes="" flags=20 entry=3 num=3 ledger=65 depth=34
 level dgn dungeon 7 name="The Elemental Planes" proto="" fill="" themes="" flags=4 entry=5 num=6 ledger=68 depth=-5
 level dgn dungeon 8 name="The Tutorial" proto="" fill="" themes="" flags=132 entry=1 num=2 ledger=74 depth=1
 level dgn branches list=[[6,2,0,1,7,5,1],[1,0,0,2,2,1,0],[3,0,0,7,4,4,1],[2,3,0,13,3,1,0],[0,1,0,27,1,1,0],[5,0,1,10,6,3,1],[4,3,9,21,5,1,0]]
@@ -70,8 +71,8 @@ level drawhash n=100 hash=0x1998a5705d000adc each=0MCd90eo6ioJrjbNDIez2c2HcQANo3
 level drawhash n=100 hash=0x4c03568fc94d894c each=hNhqjHb/YRAJ0QhDYRb/uTnojHFYABg1EucQWXRIaMDok1MxTKL3Do5yWaoJvKoJSyfgAZYR/sMxT5fgvKDozsL3Fj5yubL3ubL37+jH25TKfgL0L3JCDoPAcQqgtgbNqgHXeYjZn7clhXjWIveYyr9oclOKn7clAyn7clbzNAEG2c0MSaNA32xJaW2c0Mbz8kLU+y0M
 level drawhash n=100 hash=0xdb10217a653348f3 each=3y8kfW+ya4V8yrNA3B+yYRJh2clgw7JPkLHarq+oBtiA7urf1meHvnTR4H0VGAysrqh6vpHaiRgpvR/ciPIJBtYZvRaD1mFNhNxBQOeq1m0M7edL6w8yzzmLgNdS0izzxXPKHwpHXESCOq6wLXpH906wgNzzcRvFkrs6JIUYcmcRdOCddSN4sVEcXTQ/EqBLqquRw5Bx
 level drawhash n=32 hash=0xadd75be5c3b8956a each=V+hNpH+SxXU+/PBLgNU+OjgNvFOqaZ02LX02XEEcB7BLqZrYPKQNLPmLGQBLdOSJ
-rng rn2(2)=0 @flip_level_rnd sp_lev.c:975
-rng rn2(2)=0 @flip_level_rnd sp_lev.c:977
+rng rn2(2)=0 @flip_level_rnd sp_lev.c:980
+rng rn2(2)=0 @flip_level_rnd sp_lev.c:982
 level drawhash n=8 hash=0x7cba42813a8b72f6 each=OHvn5p4HcLMKvYeo
 level mark leave file=wizard2.lua draws=3101 core=0x2d0065f51351cdce seed=13108927367772817211 themes=0 align=-
 level begin dnum=1 dlevel=13 depth=40 ledger=40 cols=80 rows=21 nroom=2 flags={"noteleport":1,"hardfloor":1,"nommap":0,"shortsighted":0,"has_temple":0,"has_shop":0,"has_vault":0,"has_zoo":0,"has_court":0,"has_morgue":0,"has_beehive":0,"has_barracks":0,"has_swamp":0,"has_town":0,"sokoban_rules":0,"is_maze_lev":1,"is_cavernous_lev":0,"arboreal":0,"rndmongen":1,"deathdrops":1,"graveyard":0,"noautosearch":0,"fumaroles":0,"stormy":0,"temperature":1,"nfountains":0,"nsinks":0,"debug_mongen":0} special={"rogue":0,"water":0,"air":0,"fire":0,"earth":0,"astral":0,"stronghold":0,"knox":0,"medusa":0,"oracle":0,"valley":0,"sanctum":0,"wiz1":0,"bigroom":0,"juiblex":0,"mineend":0,"sokoban":0,"endgame":0,"hell":1,"quest":0,"mines":0,"wtower":1,"vtower":0,"invocation":0}

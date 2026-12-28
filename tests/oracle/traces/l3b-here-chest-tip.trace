@@ -81,12 +81,13 @@ menu Tip a chest
 menu Rest one turn
 menu Search around you
 menu Look at what is here
+menu Pray here
+menu Engrave here
+menu View attributes
+menu Access memories
 ask What do you want to do?
 cmd pickrow Tip
 sq 10 5 pile=[{"o_id":64,"otyp":215,"quan":1,"spe":0,"corpsenm":-1,"owt":731,"known":1,"dknown":1,"age":1,"contents":[{"o_id":73,"otyp":306,"quan":1,"spe":0,"corpsenm":0,"owt":20,"blessed":1,"known":1,"age":1},{"o_id":72,"otyp":461,"quan":1,"spe":0,"corpsenm":0,"owt":1,"known":1,"age":1},{"o_id":70,"otyp":293,"quan":1,"spe":0,"corpsenm":-1,"owt":20,"known":1,"age":1},{"o_id":68,"otyp":374,"quan":1,"spe":0,"corpsenm":-1,"owt":50,"known":1,"age":1},{"o_id":67,"otyp":321,"quan":1,"spe":0,"corpsenm":0,"owt":20,"known":1,"age":400},{"o_id":65,"otyp":318,"quan":1,"spe":0,"corpsenm":0,"owt":20,"known":1,"age":1}]}]
-menu on the floor
-menu
-ask Where to tip the contents of a chest
 msg Objects spill out:
 msg a murky potion,
 msg a white gem,
@@ -94,7 +95,7 @@ msg a food ration,
 msg a stained spellbook,
 msg a cyan potion,
 msg an effervescent potion.
-rng rn2(70)=63 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=3 @moveloop_core allmain.c:360
+rng rn2(70)=63 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=3 @moveloop_core allmain.c:376
 sq 10 5 pile=[{"o_id":65,"otyp":318,"quan":1,"spe":0,"corpsenm":0,"owt":20,"known":1,"dknown":1,"age":1},{"o_id":67,"otyp":321,"quan":1,"spe":0,"corpsenm":0,"owt":20,"known":1,"dknown":1,"age":400},{"o_id":68,"otyp":374,"quan":1,"spe":0,"corpsenm":-1,"owt":50,"known":1,"dknown":1,"age":1},{"o_id":70,"otyp":293,"quan":1,"spe":0,"corpsenm":-1,"owt":20,"known":1,"dknown":1,"age":1},{"o_id":72,"otyp":461,"quan":1,"spe":0,"corpsenm":0,"owt":1,"known":1,"dknown":1,"age":1},{"o_id":73,"otyp":306,"quan":1,"spe":0,"corpsenm":0,"owt":20,"blessed":1,"known":1,"dknown":1,"age":1},{"o_id":64,"otyp":215,"quan":1,"spe":0,"corpsenm":-1,"owt":600,"known":1,"dknown":1,"cknown":1,"lknown":1,"age":1}]
 hero moves=2 track={"cnt":1,"pnt":1,"sq":[[10,5]]}

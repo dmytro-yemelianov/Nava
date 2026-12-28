@@ -75,11 +75,11 @@ hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=19 luck=0 uluck=0 mo
 cmd key #
 cmd ext sit
 msg Having fun sitting on the floor?
-rng rn2(70)=62 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(85)=67 @moveloop_core allmain.c:360
+rng rn2(70)=62 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(85)=67 @moveloop_core allmain.c:376
 hero moves=2 track={"cnt":1,"pnt":1,"sq":[[10,5]]}
 cmd key ^A
 msg Having fun sitting on the floor?
-rng rn2(70)=32 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(85)=30 @moveloop_core allmain.c:360
+rng rn2(70)=32 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(85)=30 @moveloop_core allmain.c:376
 hero moves=3 track={"cnt":2,"pnt":2,"sq":[[10,5],[10,5]]}

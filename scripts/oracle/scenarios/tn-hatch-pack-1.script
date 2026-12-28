@@ -5,7 +5,7 @@
 @race human
 @gender male
 @align neutral
-@want @hatch_egg timeout\.c:1172\b
+@want @hatch_egg timeout\.c:1170\b
 @retry 20
 yn-default n
 setup

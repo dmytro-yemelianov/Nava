@@ -75,17 +75,17 @@ hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=24 luck=0 uluck=0 mo
 cmd key a
 ask What do you want to use or apply? [a or ?*]
 cmd yn a
-rng rnd(2)=2 @next_ident mkobj.c:521
+rng rnd(2)=2 @next_ident mkobj.c:528
 msg You immerse your face in one of the cream pies.
-rng rnd(25)=19 @use_cream_pie apply.c:3585
+rng rnd(25)=19 @use_cream_pie apply.c:3601
 msg You can't see through all the sticky goop on your face.
-rng rn2(100)=49 @obj_resists zap.c:1470
+rng rn2(100)=49 @obj_resists zap.c:1492
 hero ident=84 props=[[2,0,0,352321536],[15,0,0,19]] ucreamed=19 pack=[{"o_id":81,"otyp":287,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":97}]
 cmd key a
 ask What do you want to use or apply? [a or ?*]
 cmd yn a
 msg You immerse your face in the cream pie.
-rng rnd(25)=13 @use_cream_pie apply.c:3585
+rng rnd(25)=13 @use_cream_pie apply.c:3601
 msg There's more sticky goop all over your face.
-rng rn2(100)=24 @obj_resists zap.c:1470
+rng rn2(100)=24 @obj_resists zap.c:1492
 hero props=[[2,0,0,352321536],[15,0,0,32]] ucreamed=32 pack=[]

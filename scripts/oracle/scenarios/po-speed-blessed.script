@@ -1,7 +1,7 @@
 ; po-speed-blessed: she drinks a blessed potion of speed
 @turns
 @magic
-@want @peffect_speed potion\.c:1063\b
+@want @peffect_speed potion\.c:1072\b
 @retry 2
 yn-default n
 setup

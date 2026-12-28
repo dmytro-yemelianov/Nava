@@ -81,7 +81,7 @@ cmd yn l
 ask "Wilt thou settle for a minor consultation?" (50 zorkmids)
 cmd yn n
 cmd key s
-rng rn2(12)=0 @mcalcmove mon.c:1164
-rng rn2(70)=0 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(82)=38 @moveloop_core allmain.c:360
+rng rn2(12)=10 @mcalcmove mon.c:1164
+rng rn2(70)=46 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=42 @moveloop_core allmain.c:376
 hero moves=2 track={"cnt":1,"pnt":1,"sq":[[10,5]]}

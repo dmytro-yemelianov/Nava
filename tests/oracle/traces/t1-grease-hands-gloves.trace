@@ -75,25 +75,25 @@ hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=21 luck=0 uluck=0 mo
 cmd key W
 ask What do you want to wear? [b or ?*]
 cmd yn b
-rng rn2(70)=57 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=56 @moveloop_core allmain.c:360
+rng rn2(70)=57 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=56 @moveloop_core allmain.c:376
 msg You finish your dressing maneuver.
 hero moves=2 ac=9 track={"cnt":1,"pnt":1,"sq":[[10,5]]} hero_seq=17 pack=[{"o_id":47,"otyp":240,"quan":1,"spe":5,"corpsenm":-1,"owt":15,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":97},{"o_id":49,"otyp":159,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":16,"invlet":98}]
 cmd key .
-rng rn2(70)=16 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=63 @moveloop_core allmain.c:360
+rng rn2(70)=16 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=63 @moveloop_core allmain.c:376
 hero moves=3 track={"cnt":2,"pnt":2,"sq":[[10,5],[10,5]]} hero_seq=25
 cmd key .
-rng rn2(70)=1 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=24 @moveloop_core allmain.c:360
+rng rn2(70)=1 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=24 @moveloop_core allmain.c:376
 hero moves=4 track={"cnt":3,"pnt":3,"sq":[[10,5],[10,5],[10,5]]} hero_seq=33
 cmd key a
 ask What do you want to use or apply? [a or ?*]
 cmd yn a
 ask What do you want to grease? [- ab or ?*]
 cmd yn -
-rng rn2(11)=0 @use_grease apply.c:2643
+rng rn2(11)=0 @use_grease apply.c:2660
 msg You coat your gloves with grease.
-rng rn2(70)=45 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=42 @moveloop_core allmain.c:360
+rng rn2(70)=45 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=42 @moveloop_core allmain.c:376
 hero moves=5 props=[[2,0,0,352321536],[21,0,0,4]] track={"cnt":4,"pnt":4,"sq":[[10,5],[10,5],[10,5],[10,5]]} hero_seq=41 pack=[{"o_id":47,"otyp":240,"quan":1,"spe":4,"corpsenm":-1,"owt":15,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":97},{"o_id":49,"otyp":159,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":16,"invlet":98}]

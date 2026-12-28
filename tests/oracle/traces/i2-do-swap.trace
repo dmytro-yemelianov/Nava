@@ -76,21 +76,21 @@ cmd key w
 ask What do you want to wield? [- ab or ?*]
 cmd yn b
 msg b - a +0 dagger (weapon in right hand).
-rng rn2(70)=37 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=45 @moveloop_core allmain.c:360
+rng rn2(70)=37 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=45 @moveloop_core allmain.c:376
 hero moves=2 track={"cnt":1,"pnt":1,"sq":[[10,5]]} pack=[{"o_id":33,"otyp":54,"quan":1,"spe":0,"corpsenm":-1,"owt":40,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":97},{"o_id":34,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":256,"invlet":98}]
 cmd key x
 msg You are bare handed.
 msg b - a +0 dagger (alternate weapon; not wielded).
-rng rn2(70)=69 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=42 @moveloop_core allmain.c:360
+rng rn2(70)=69 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=42 @moveloop_core allmain.c:376
 hero moves=3 track={"cnt":2,"pnt":2,"sq":[[10,5],[10,5]]} pack=[{"o_id":33,"otyp":54,"quan":1,"spe":0,"corpsenm":-1,"owt":40,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":97},{"o_id":34,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":1024,"invlet":98}]
 cmd key w
 ask What do you want to wield? [- ab or ?*]
 cmd yn a
 msg a - a +0 long sword (weapon in right hand).
-rng rn2(70)=50 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=71 @moveloop_core allmain.c:360
+rng rn2(70)=50 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=71 @moveloop_core allmain.c:376
 hero moves=4 track={"cnt":3,"pnt":3,"sq":[[10,5],[10,5],[10,5]]} pack=[{"o_id":33,"otyp":54,"quan":1,"spe":0,"corpsenm":-1,"owt":40,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":256,"invlet":97},{"o_id":34,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":1024,"invlet":98}]
 cmd key i
 menu Weapons
@@ -111,6 +111,6 @@ ask Do what with the long sword?
 cmd pickrow Swap
 msg b - a +0 dagger (weapon in right hand).
 msg a - a +0 long sword (alternate weapon; not wielded).
-rng rn2(70)=39 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=28 @moveloop_core allmain.c:360
+rng rn2(70)=39 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=28 @moveloop_core allmain.c:376
 hero moves=5 track={"cnt":4,"pnt":4,"sq":[[10,5],[10,5],[10,5],[10,5]]} pack=[{"o_id":33,"otyp":54,"quan":1,"spe":0,"corpsenm":-1,"owt":40,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":1024,"invlet":97},{"o_id":34,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":256,"invlet":98}]

@@ -25,7 +25,7 @@ fn num<T: std::str::FromStr>(s: &str) -> T {
 /// Sets the hero's HP, Pw, level, experience, attributes, nutrition, moves
 /// and Luck from the trace header, C's debug flags (`mongen`, `hunger`) and
 /// the seer turn, which C drew before the recording: the moves of the
-/// trace's first `allmain.c:415` draw.
+/// trace's first `allmain.c:431` draw.
 ///
 /// # Panics
 ///
@@ -75,7 +75,7 @@ fn seer_turn(t: &Trace, mut moves: u64) -> u64 {
     for d in draws(t) {
         if d.site.starts_with("maybe_generate_rnd_mon ") {
             moves += 1;
-        } else if d.site == "moveloop_core allmain.c:415" {
+        } else if d.site == "moveloop_core allmain.c:431" {
             return moves;
         }
     }

@@ -96,10 +96,10 @@ menu Potions
 menu a cursed potion of booze
 ask What would you like to drop?
 cmd pick 2d
-rng rnd(2)=2 @next_ident mkobj.c:521
+rng rnd(2)=2 @next_ident mkobj.c:528
 msg You drop 2 +0 darts.
-rng rn2(70)=1 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(82)=76 @moveloop_core allmain.c:360
+rng rn2(70)=1 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=76 @moveloop_core allmain.c:376
 sq 10 5 pile=[{"o_id":33,"otyp":24,"quan":2,"spe":0,"corpsenm":-1,"owt":2,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":100}]
 hero moves=2 ident=35 track={"cnt":1,"pnt":1,"sq":[[10,5]]} pack=[{"o_id":28,"otyp":277,"quan":1,"spe":0,"corpsenm":-1,"owt":2,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":97},{"o_id":30,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"blessed":1,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":98},{"o_id":31,"otyp":317,"quan":1,"spe":0,"corpsenm":0,"owt":20,"cursed":1,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":99},{"o_id":32,"otyp":24,"quan":3,"spe":0,"corpsenm":-1,"owt":3,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":100}]
 cmd key D
@@ -127,7 +127,7 @@ menu a cursed potion of booze
 ask What would you like to drop?
 cmd pick 9d
 msg You drop 3 +0 darts.
-rng rn2(70)=57 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(82)=76 @moveloop_core allmain.c:360
+rng rn2(70)=57 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=76 @moveloop_core allmain.c:376
 sq 10 5 pile=[{"o_id":32,"otyp":24,"quan":5,"spe":0,"corpsenm":-1,"owt":5,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":100}]
 hero moves=3 track={"cnt":2,"pnt":2,"sq":[[10,5],[10,5]]} pack=[{"o_id":28,"otyp":277,"quan":1,"spe":0,"corpsenm":-1,"owt":2,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":97},{"o_id":30,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"blessed":1,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":98},{"o_id":31,"otyp":317,"quan":1,"spe":0,"corpsenm":0,"owt":20,"cursed":1,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":99}]

@@ -24,6 +24,7 @@
 # debug_flags: mongen=on hunger=off
 # seed: 1233547466
 # now: 1797163200
+# script-hash: e04fb4a8c5ba00f7
 # end-St: 18/01
 # end-Dx: 11
 # end-Co: 18
@@ -70,18 +71,18 @@ level stair 70,18 up=1 ladder=0 to=7,5 traversed=0
 level floor
 level regions n=0 list=[]
 level timers n=0 list=[]
-mon 53 mnum=12 species=12 cham=-1 x=14 y=5 mux=0 muy=0 mhp=2 mhpmax=2 m_lev=0 movement=0 mtame=0 mpeaceful=0 malign=0 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] meverseen=1
+mon 53 mnum=12 species=12 cham=-1 x=14 y=5 mux=0 muy=0 mhp=2 mhpmax=2 m_lev=0 movement=0 mtame=0 mpeaceful=0 malign=0 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] female=1 meverseen=1
 mon 52 mnum=12 species=12 cham=-1 x=13 y=5 mux=0 muy=0 mhp=2 mhpmax=2 m_lev=0 movement=0 mtame=0 mpeaceful=0 malign=0 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] meverseen=1
-hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=19 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=55 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=0 ux0=72 uy0=4 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=500 uenmax=500 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 multi=0 mon_moving=0 int=9 wis=10 dex=11 con=18 cha=8 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[2,0,0,352321536]] track={"cnt":0,"pnt":0,"sq":[]} spells=[] skills=[[1,2,4,20],[3,1,4,0],[4,1,3,0],[5,1,3,0],[6,1,3,0],[7,1,4,0],[8,1,4,0],[9,1,2,0],[14,1,4,0],[15,1,2,0],[16,1,3,0],[17,2,4,20],[18,1,2,0],[19,1,3,0],[21,1,2,0],[28,1,2,0],[33,1,2,0],[35,1,4,0],[36,1,3,0],[37,1,3,0]] weaponslots=0 skillsadvanced=0 mh=0 mhmax=0 mtimedone=0 ulevelmax=1 macurr=[0,0,0,0,0,0] mamax=[0,0,0,0,0,0] amax=[19,9,10,11,18,8] uhpinc=[16] ueninc=[2] uspellprot=0 usptime=0 uspmtime=0 ugifts=0 lastinvnr=0 pack=[{"o_id":50,"otyp":54,"quan":1,"spe":0,"corpsenm":-1,"owt":40,"oartifact":9,"cursed":1,"known":1,"dknown":1,"bknown":1,"rknown":1,"invlet":97,"oname":"Frost Brand"}]
+hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=19 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=54 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=0 ux0=72 uy0=4 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=500 uenmax=500 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 multi=0 mon_moving=0 int=9 wis=10 dex=11 con=18 cha=8 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[2,0,0,352321536]] track={"cnt":0,"pnt":0,"sq":[]} spells=[] skills=[[1,2,4,20],[3,1,4,0],[4,1,3,0],[5,1,3,0],[6,1,3,0],[7,1,4,0],[8,1,4,0],[9,1,2,0],[14,1,4,0],[15,1,2,0],[16,1,3,0],[17,2,4,20],[18,1,2,0],[19,1,3,0],[21,1,2,0],[28,1,2,0],[33,1,2,0],[35,1,4,0],[36,1,3,0],[37,1,3,0]] weaponslots=0 skillsadvanced=0 mh=0 mhmax=0 mtimedone=0 ulevelmax=1 macurr=[0,0,0,0,0,0] mamax=[0,0,0,0,0,0] amax=[19,9,10,11,18,8] uhpinc=[16] ueninc=[2] uspellprot=0 usptime=0 uspmtime=0 ugifts=0 lastinvnr=0 umconf=0 pack=[{"o_id":50,"otyp":54,"quan":1,"spe":0,"corpsenm":-1,"owt":40,"oartifact":9,"cursed":1,"known":1,"dknown":1,"bknown":1,"rknown":1,"invlet":97,"oname":"Frost Brand"}]
 vitals 12 born=2 died=0 flags=0
 cmd key w
 ask What do you want to wield? [- a or ?*]
 cmd yn a
 msg Frost Brand welds itself to your dominant right hand!
-rng rn2(12)=8 @mcalcmove mon.c:1164
-rng rn2(12)=8 @mcalcmove mon.c:1164
-rng rn2(70)=56 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(73)=72 @moveloop_core allmain.c:360
+rng rn2(12)=10 @mcalcmove mon.c:1164
+rng rn2(12)=0 @mcalcmove mon.c:1164
+rng rn2(70)=56 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(73)=70 @moveloop_core allmain.c:376
 mon 53 movement=12
 mon 52 movement=12
 hero moves=2 props=[[2,256,0,352321536]] track={"cnt":1,"pnt":1,"sq":[[10,5]]} pack=[{"o_id":50,"otyp":54,"quan":1,"spe":0,"corpsenm":-1,"owt":40,"oartifact":9,"cursed":1,"known":1,"dknown":1,"bknown":1,"rknown":1,"owornmask":256,"invlet":97,"oname":"Frost Brand"}]
@@ -89,9 +90,9 @@ cmd key #
 cmd ext invoke
 ask What do you want to invoke? [a or ?*]
 cmd yn a
-rng rnz(100)=445 @arti_invoke_cost artifact.c:2125
+rng rnz(100)=195 @arti_invoke_cost artifact.c:2125
 rng rn2(19)=1 @exercise attrib.c:509
-rng rnd(2)=2 @next_ident mkobj.c:521
+rng rnd(2)=2 @next_ident mkobj.c:528
 msg Where do you want to cast the spell?
 menu Tip: Farlooking or selecting a map location
 menu
@@ -108,67 +109,67 @@ msg floor of a room
 cmd key l
 msg floor of a room
 cmd key .
-rng rnd(8)=3 @spelleffects spell.c:1425
+rng rnd(8)=3 @spelleffects spell.c:1439
 msg Boom!
 msg The jackal is caught in the ball of cold!
-rng rn2(5)=0 @destroy_items zap.c:5999
-rng rn2(100)=56 @resist zap.c:6142
-rng rnd(3)=3 @spelleffects spell.c:1442
-rng rnd(3)=3 @spelleffects spell.c:1443
+rng rn2(5)=0 @destroy_items zap.c:6049
+rng rn2(100)=56 @resist zap.c:6192
+rng rnd(3)=3 @spelleffects spell.c:1456
+rng rnd(3)=3 @spelleffects spell.c:1457
 msg Boom!
 msg The jackal is caught in the ball of cold!
-rng rn2(5)=1 @destroy_items zap.c:5999
-rng rn2(100)=42 @resist zap.c:6142
+rng rn2(5)=1 @destroy_items zap.c:6049
+rng rn2(100)=42 @resist zap.c:6192
 msg You kill the jackal!
-rng rn2(6)=5 @xkilled mon.c:3600
-rng rn2(2)=0 @corpse_chance mon.c:3261
-rng rnd(2)=1 @next_ident mkobj.c:521
-rng rn2(3)=0 @rndmonst_adj makemon.c:1716
-rng rn2(4)=0 @rndmonst_adj makemon.c:1716
-rng rn2(5)=2 @rndmonst_adj makemon.c:1716
-rng rn2(7)=3 @rndmonst_adj makemon.c:1716
-rng rn2(8)=2 @rndmonst_adj makemon.c:1716
-rng rn2(11)=1 @rndmonst_adj makemon.c:1716
-rng rn2(15)=10 @rndmonst_adj makemon.c:1716
-rng rn2(16)=7 @rndmonst_adj makemon.c:1716
-rng rn2(21)=13 @rndmonst_adj makemon.c:1716
-rng rn2(3)=0 @rndmonst_adj makemon.c:1716
-rng rn2(4)=1 @rndmonst_adj makemon.c:1716
-rng rn2(5)=0 @rndmonst_adj makemon.c:1716
-rng rn2(7)=2 @rndmonst_adj makemon.c:1716
-rng rn2(8)=1 @rndmonst_adj makemon.c:1716
-rng rn2(11)=4 @rndmonst_adj makemon.c:1716
-rng rn2(15)=0 @rndmonst_adj makemon.c:1716
-rng rn2(16)=7 @rndmonst_adj makemon.c:1716
-rng rn2(21)=17 @rndmonst_adj makemon.c:1716
-rng rnz(10)=15 @start_corpse_timeout mkobj.c:1413
+rng rn2(6)=5 @xkilled mon.c:3605
+rng rn2(2)=0 @corpse_chance mon.c:3264
+rng rnd(2)=1 @next_ident mkobj.c:528
+rng rn2(3)=0 @rndmonst_adj makemon.c:1719
+rng rn2(4)=0 @rndmonst_adj makemon.c:1719
+rng rn2(5)=2 @rndmonst_adj makemon.c:1719
+rng rn2(7)=3 @rndmonst_adj makemon.c:1719
+rng rn2(8)=2 @rndmonst_adj makemon.c:1719
+rng rn2(11)=1 @rndmonst_adj makemon.c:1719
+rng rn2(15)=10 @rndmonst_adj makemon.c:1719
+rng rn2(16)=7 @rndmonst_adj makemon.c:1719
+rng rn2(21)=13 @rndmonst_adj makemon.c:1719
+rng rn2(3)=0 @rndmonst_adj makemon.c:1719
+rng rn2(4)=1 @rndmonst_adj makemon.c:1719
+rng rn2(5)=0 @rndmonst_adj makemon.c:1719
+rng rn2(7)=2 @rndmonst_adj makemon.c:1719
+rng rn2(8)=1 @rndmonst_adj makemon.c:1719
+rng rn2(11)=4 @rndmonst_adj makemon.c:1719
+rng rn2(15)=0 @rndmonst_adj makemon.c:1719
+rng rn2(16)=7 @rndmonst_adj makemon.c:1719
+rng rn2(21)=17 @rndmonst_adj makemon.c:1719
+rng rnz(10)=15 @start_corpse_timeout mkobj.c:1427
 msg The jackal is caught in the ball of cold!
-rng rn2(5)=1 @destroy_items zap.c:5999
-rng rn2(100)=12 @resist zap.c:6142
-rng rnd(3)=3 @spelleffects spell.c:1442
-rng rnd(3)=3 @spelleffects spell.c:1443
+rng rn2(5)=1 @destroy_items zap.c:6049
+rng rn2(100)=12 @resist zap.c:6192
+rng rnd(3)=3 @spelleffects spell.c:1456
+rng rnd(3)=3 @spelleffects spell.c:1457
 msg Boom!
 msg The jackal is caught in the ball of cold!
-rng rn2(5)=0 @destroy_items zap.c:5999
-rng rn2(100)=18 @resist zap.c:6142
+rng rn2(5)=0 @destroy_items zap.c:6049
+rng rn2(100)=18 @resist zap.c:6192
 msg You kill the jackal!
-rng rn2(6)=0 @xkilled mon.c:3600
-rng rnd(100)=34 @mkobj mkobj.c:280
-rng rnd(1000)=35 @mkobj mkobj.c:289
-rng rnd(2)=2 @next_ident mkobj.c:521
-rng rn2(6)=5 @mksobj_init mkobj.c:971
-rng rn2(100)=48 @obj_resists zap.c:1470
-rng rn2(2)=1 @corpse_chance mon.c:3261
-rng rnd(3)=2 @spelleffects spell.c:1442
-rng rnd(3)=1 @spelleffects spell.c:1443
+rng rn2(6)=0 @xkilled mon.c:3605
+rng rnd(100)=34 @mkobj_otyp_from_oclass mkobj.c:279
+rng rnd(1000)=35 @mkobj_otyp_from_oclass mkobj.c:288
+rng rnd(2)=2 @next_ident mkobj.c:528
+rng rn2(6)=5 @mksobj_init mkobj.c:978
+rng rn2(100)=48 @obj_resists zap.c:1492
+rng rn2(2)=1 @corpse_chance mon.c:3264
+rng rnd(3)=2 @spelleffects spell.c:1456
+rng rnd(3)=1 @spelleffects spell.c:1457
 msg Boom!
-rng rnd(3)=2 @spelleffects spell.c:1442
-rng rnd(3)=3 @spelleffects spell.c:1443
-rng rn2(70)=11 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(73)=61 @moveloop_core allmain.c:360
-sq 13 5 pile=[{"o_id":57,"otyp":265,"quan":1,"spe":2,"corpsenm":12,"owt":300,"known":1,"age":2,"timed":1,"timers":[[1,257]]}]
-level timers n=1 list=[{"kind":3,"func":1,"when":257,"o_id":57}]
+rng rnd(3)=2 @spelleffects spell.c:1456
+rng rnd(3)=3 @spelleffects spell.c:1457
+rng rn2(70)=11 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(73)=61 @moveloop_core allmain.c:376
+sq 13 5 pile=[{"o_id":56,"otyp":265,"quan":1,"spe":2,"corpsenm":12,"owt":300,"known":1,"age":2,"timed":1,"timers":[[1,257]]}]
+level timers n=1 list=[{"kind":3,"func":1,"when":257,"o_id":56}]
 mongone 53
 mongone 52
-hero moves=3 ident=60 uexp=2 track={"cnt":2,"pnt":2,"sq":[[10,5],[10,5]]} pack=[{"o_id":50,"otyp":54,"quan":1,"spe":0,"corpsenm":-1,"owt":40,"oartifact":9,"cursed":1,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":447,"owornmask":256,"invlet":97,"oname":"Frost Brand"}]
+hero moves=3 ident=59 uexp=2 track={"cnt":2,"pnt":2,"sq":[[10,5],[10,5]]} pack=[{"o_id":50,"otyp":54,"quan":1,"spe":0,"corpsenm":-1,"owt":40,"oartifact":9,"cursed":1,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":197,"owornmask":256,"invlet":97,"oname":"Frost Brand"}]
 vitals 12 born=2 died=2 flags=0

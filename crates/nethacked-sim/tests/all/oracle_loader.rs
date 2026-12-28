@@ -393,7 +393,7 @@ fn the_numbers_of_the_engines_props_are_those_of_prop_h() {
     use nethacked_data::Prop;
     let path = concat!(
         env!("CARGO_MANIFEST_DIR"),
-        "/../../NetHack-5.0.0/include/prop.h"
+        "/../../NetHack-5.0.1/include/prop.h"
     );
     let Ok(text) = std::fs::read_to_string(path) else {
         return; // the C tree is not here

@@ -4,11 +4,11 @@
 # gender: female
 # align: chaotic
 # St: 17
-# Dx: 10
-# Co: 11
-# In: 9
+# Dx: 11
+# Co: 10
+# In: 10
 # Wi: 12
-# Ch: 16
+# Ch: 15
 # hp: 900
 # hpmax: 900
 # pw: 500
@@ -26,11 +26,11 @@
 # now: 1797163200
 # script-hash: f1b27c41bcf9be94
 # end-St: 17
-# end-Dx: 10
-# end-Co: 11
-# end-In: 9
+# end-Dx: 11
+# end-Co: 10
+# end-In: 10
 # end-Wi: 12
-# end-Ch: 16
+# end-Ch: 15
 # end-hp: 900
 # end-hpmax: 900
 # end-pw: 500
@@ -71,7 +71,7 @@ level stair 70,18 up=1 ladder=0 to=7,5 traversed=0
 level floor
 level regions n=0 list=[]
 level timers n=0 list=[]
-hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=17 luck=0 uluck=0 moreluck=0 align=-1 alignrecord=10 alignabuse=0 uhave=0 moves=1 ident=77 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=336 umonster=336 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=336 race=260 gold=0 ux0=15 uy0=16 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=500 uenmax=500 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=14 ublessed=0 multi=0 mon_moving=0 int=9 wis=12 dex=10 con=11 cha=16 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[3,0,0,83886080],[29,0,0,83886080],[64,0,0,83886080]] track={"cnt":0,"pnt":0,"sq":[]} pack=[]
+hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=17 luck=0 uluck=0 moreluck=0 align=-1 alignrecord=10 alignabuse=0 uhave=0 moves=1 ident=76 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=336 umonster=336 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=336 race=260 gold=0 ux0=15 uy0=16 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=500 uenmax=500 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=14 ublessed=0 multi=0 mon_moving=0 int=10 wis=12 dex=11 con=10 cha=15 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[3,0,0,83886080],[29,0,0,83886080],[64,0,0,83886080]] track={"cnt":0,"pnt":0,"sq":[]} pack=[]
 cmd key ^X
 menu Wizard the Monk's attributes:
 menu
@@ -93,15 +93,15 @@ menu  Autopickup is off.
 menu
 menu Characteristics:
 menu  Your strength is 17.
-menu  Your dexterity is 10.
-menu  Your constitution is 11.
-menu  Your intelligence is 9.
+menu  Your dexterity is 11.
+menu  Your constitution is 10.
+menu  Your intelligence is 10.
 menu  Your wisdom is 12.
-menu  Your charisma is 16.
+menu  Your charisma is 15.
 menu
 menu Status:
 menu  You aren't hungry <900>.
-menu  You are unencumbered <-750>.
+menu  You are unencumbered <-725>.
 menu  You are bare handed.
 menu  You have basic skill with martial arts.
 menu  You aren't wearing any armor.

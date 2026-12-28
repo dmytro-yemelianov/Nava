@@ -78,10 +78,10 @@ menu protection             1   clerical      30%    1%-25%    100
 ask Choose which spell to cast
 cmd pick a
 msg You strain to recall the spell.
-rng rnd(100)=82 @spelleffects_check spell.c:1372
+rng rnd(100)=82 @spelleffects_check spell.c:1386
 msg You fail to cast the spell correctly.
-rng rn2(70)=55 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(70)=22 @moveloop_core allmain.c:360
+rng rn2(70)=55 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(70)=22 @moveloop_core allmain.c:376
 hero moves=2 uhunger=890 uen=498 track={"cnt":1,"pnt":1,"sq":[[10,5]]}
 cmd key ^X
 menu Wizard the Valkyrie's attributes:

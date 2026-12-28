@@ -24,6 +24,7 @@
 # debug_flags: mongen=off hunger=off
 # seed: 1873978154
 # now: 1797163200
+# script-hash: e75599d6fd84e321
 # end-St: 14
 # end-Dx: 13
 # end-Co: 18
@@ -65,6 +66,7 @@ level row 18 typ=20202P{77}20 flags=0O0800{68}0100{8}08 bits=000006{77}00 seenv=
 level row 19 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
 level row 20 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
 level doors n=0
+level dest updest=[10,5,10,5,-1,-1,-1,-1] dndest=[10,5,10,5,-1,-1,-1,-1]
 level stair 70,18 up=1 ladder=0 to=7,5 traversed=0
 level floor 59
 level regions n=0 list=[]
@@ -78,16 +80,16 @@ cmd key l
 msg You try to move the boulder, but in vain.
 msg However, you can squeeze yourself into a small opening.
 msg You see here a boulder.
-rng rn2(70)=52 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=1 @moveloop_core allmain.c:360
+rng rn2(70)=52 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=1 @moveloop_core allmain.c:376
 hero x=11 luck=-1 uluck=-1 moves=2 ux0=10 uy0=5 track={"cnt":1,"pnt":1,"sq":[[11,5]]}
 cmd key l
 hero ux0=11
 cmd key h
-rng rn2(70)=54 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=49 @moveloop_core allmain.c:360
+rng rn2(70)=54 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=49 @moveloop_core allmain.c:376
 hero x=10 moves=3 track={"cnt":2,"pnt":2,"sq":[[11,5],[10,5]]}
 cmd key s
-rng rn2(70)=11 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=9 @moveloop_core allmain.c:360
+rng rn2(70)=11 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=9 @moveloop_core allmain.c:376
 hero moves=4 track={"cnt":3,"pnt":3,"sq":[[11,5],[10,5],[10,5]]}

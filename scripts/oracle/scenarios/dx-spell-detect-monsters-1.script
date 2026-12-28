@@ -5,7 +5,7 @@
 @race human
 @gender male
 @align neutral
-@want \A(?=.*^menu detect monsters ).*?@peffect_monster_detection potion\.c:926\n
+@want \A(?=.*^menu detect monsters ).*?@peffect_monster_detection potion\.c:935\n
 @retry 30
 yn-default n
 setup

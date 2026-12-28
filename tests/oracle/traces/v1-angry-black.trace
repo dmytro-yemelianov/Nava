@@ -78,12 +78,12 @@ cmd ext pray
 ask Are you sure you want to pray?
 cmd yn y
 msg You begin praying to Odin.
-rng rn2(70)=24 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(85)=30 @moveloop_core allmain.c:360
-rng rn2(70)=32 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(85)=49 @moveloop_core allmain.c:360
-rng rn2(70)=34 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(85)=30 @moveloop_core allmain.c:360
+rng rn2(70)=24 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(85)=30 @moveloop_core allmain.c:376
+rng rn2(70)=32 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(85)=49 @moveloop_core allmain.c:376
+rng rn2(70)=34 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(85)=30 @moveloop_core allmain.c:376
 msg You finish your prayer.
 rng rn2(7)=5 @angrygods pray.c:725
 rng rn2(4)=0 @godvoice pray.c:1425
@@ -97,13 +97,13 @@ rng rnz(300)=531 @angrygods pray.c:780
 level endgame tune=CFEAD uheard=0 uopened=0 ascended=0 alignbase=0,0 ugangr=2 ublesscnt=531 udg_cnt=0 invpos=0,0 gehennom=0 pets=0 conflict=0
 hero moves=4 props=[[2,0,0,268435456],[23,0,0,97]] track={"cnt":3,"pnt":3,"sq":[[10,5],[10,5],[10,5]]}
 cmd key s
-rng rn2(70)=69 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=69 @maybe_generate_rnd_mon allmain.c:175
 rng rn2(2)=0 @exercise attrib.c:509
-rng rn2(85)=45 @moveloop_core allmain.c:360
+rng rn2(85)=45 @moveloop_core allmain.c:376
 level endgame tune=CFEAD uheard=0 uopened=0 ascended=0 alignbase=0,0 ugangr=2 ublesscnt=530 udg_cnt=0 invpos=0,0 gehennom=0 pets=0 conflict=0
 hero moves=5 props=[[2,0,0,268435456],[23,0,0,96]] track={"cnt":4,"pnt":4,"sq":[[10,5],[10,5],[10,5],[10,5]]}
 cmd key s
-rng rn2(70)=32 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(85)=24 @moveloop_core allmain.c:360
+rng rn2(70)=32 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(85)=24 @moveloop_core allmain.c:376
 level endgame tune=CFEAD uheard=0 uopened=0 ascended=0 alignbase=0,0 ugangr=2 ublesscnt=529 udg_cnt=0 invpos=0,0 gehennom=0 pets=0 conflict=0
 hero moves=6 props=[[2,0,0,268435456],[23,0,0,95]] track={"cnt":5,"pnt":5,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5]]}

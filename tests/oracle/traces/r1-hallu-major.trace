@@ -31,10 +31,10 @@
 # end-In: 8
 # end-Wi: 10
 # end-Ch: 8
-# end-hp: 909
-# end-hpmax: 909
-# end-pw: 501
-# end-pwmax: 501
+# end-hp: 908
+# end-hpmax: 908
+# end-pw: 504
+# end-pwmax: 504
 # end-xl: 2
 # end-exp: 39
 # end-dlvl: 1
@@ -71,35 +71,33 @@ level stair 70,18 up=1 ladder=0 to=7,5 traversed=0
 level floor
 level regions n=0 list=[]
 level timers n=0 list=[]
-mon 66 mnum=274 species=274 cham=-1 x=11 y=5 mux=0 muy=0 mhp=46 mhpmax=46 m_lev=11 movement=0 mtame=0 mpeaceful=1 malign=-15 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] female=1 meverseen=1 minvent=[{"o_id":67,"otyp":315,"quan":1,"spe":0,"corpsenm":0,"owt":20,"known":1,"age":1}]
-hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=20 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=69 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=5000 ux0=25 uy0=9 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=500 uenmax=500 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 multi=0 mon_moving=0 int=8 wis=10 dex=11 con=18 cha=8 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=65 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[2,0,0,352321536],[23,0,0,100]] track={"cnt":0,"pnt":0,"sq":[]} pack=[{"o_id":65,"otyp":438,"quan":5000,"spe":0,"corpsenm":-1,"owt":50,"known":1,"age":1,"invlet":36}]
+mon 66 mnum=274 species=274 cham=-1 x=11 y=5 mux=0 muy=0 mhp=39 mhpmax=39 m_lev=11 movement=0 mtame=0 mpeaceful=1 malign=-15 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] female=1 meverseen=1
+hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=20 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=68 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=5000 ux0=25 uy0=9 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=500 uenmax=500 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 multi=0 mon_moving=0 int=8 wis=10 dex=11 con=18 cha=8 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=65 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[2,0,0,352321536],[23,0,0,100]] track={"cnt":0,"pnt":0,"sq":[]} pack=[{"o_id":65,"otyp":438,"quan":5000,"spe":0,"corpsenm":-1,"owt":50,"known":1,"age":1,"invlet":36}]
 vitals 274 born=1 died=0 flags=1
 cmd key #
 cmd ext chat
 ask Talk to whom? (in what direction)
 cmd yn l
-rng rn2(21)=4 @currency invent.c:1551
-ask "Wilt thou settle for a minor consultation?" (50 cirbozoids)
+rng rn2(21)=10 @currency invent.c:1551
+ask "Wilt thou settle for a minor consultation?" (50 Hong Kong Luna Dollars)
 cmd yn n
-rng rn2(21)=4 @currency invent.c:1551
-ask "Then dost thou desire a major one?" (550 cirbozoids)
+rng rn2(21)=5 @currency invent.c:1551
+ask "Then dost thou desire a major one?" (550 credit chits)
 cmd yn y
-rng rnd(2)=2 @next_ident mkobj.c:521
-rng rnd(20)=20 @outoracle rumors.c:665
+rng rnd(2)=2 @next_ident mkobj.c:528
+rng rnd(20)=5 @outoracle rumors.c:666
 win The Oracle meditates for a moment and then intones:
 win
-win The name of Elbereth may strike fear into the hearts of thine enemies, if
-win thou dost write it upon the ground at thy feet.  If thou maintainest the
-win utmost calm, thy safety will be aided greatly, but beware lest thy clumsy
-win feet scuff the inscription, cancelling its potence, or thy wayward
-win sword-arm break the truce.
-rng rn2(19)=1 @exercise attrib.c:509
-rng rnd(8)=5 @newhp attrib.c:1101
+win While some wayfarers rely on scrounging finished armour in the dungeon, the
+win resourceful know the mystical means by which mail may be fashioned out of
+win scales from a dragon's hide.
+rng rn2(19)=18 @exercise attrib.c:509
+rng rnd(8)=4 @newhp attrib.c:1101
 rng rnd(2)=1 @newhp attrib.c:1103
-rng rn2(6)=0 @newpw exper.c:64
+rng rn2(6)=4 @newpw exper.c:64
 msg Welcome to experience level 2.
-rng rn2(12)=11 @mcalcmove mon.c:1164
-rng rn2(70)=67 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(73)=30 @moveloop_core allmain.c:360
-mon 66 minvent=[{"o_id":69,"otyp":438,"quan":550,"spe":0,"corpsenm":-1,"owt":6,"known":1,"age":1,"invlet":36},{"o_id":67,"otyp":315,"quan":1,"spe":0,"corpsenm":0,"owt":20,"known":1,"age":1}]
-hero hp=909 hpmax=909 ulevel=2 moves=2 ident=71 gold=4450 uexp=39 uen=501 uenmax=501 uhppeak=909 props=[[2,0,0,352321536],[23,0,0,99]] track={"cnt":1,"pnt":1,"sq":[[10,5]]} pack=[{"o_id":65,"otyp":438,"quan":4450,"spe":0,"corpsenm":-1,"owt":45,"known":1,"age":1,"invlet":36}]
+rng rn2(12)=0 @mcalcmove mon.c:1164
+rng rn2(70)=52 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(73)=51 @moveloop_core allmain.c:376
+mon 66 minvent=[{"o_id":69,"otyp":438,"quan":550,"spe":0,"corpsenm":-1,"owt":6,"known":1,"age":1,"invlet":36}]
+hero hp=908 hpmax=908 ulevel=2 moves=2 ident=71 gold=4450 uexp=39 uen=504 uenmax=504 uhppeak=908 props=[[2,0,0,352321536],[23,0,0,99]] track={"cnt":1,"pnt":1,"sq":[[10,5]]} pack=[{"o_id":65,"otyp":438,"quan":4450,"spe":0,"corpsenm":-1,"owt":45,"known":1,"age":1,"invlet":36}]

@@ -1,7 +1,7 @@
 ; lt-camera-flee: the flashed monster flees
 @turns
 @magic
-@want @flash_hits_mon uhitm\.c:6399\b
+@want @flash_hits_mon uhitm\.c:6416\b
 @retry 20
 yn-default n
 setup

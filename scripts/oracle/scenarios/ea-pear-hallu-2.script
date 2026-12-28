@@ -1,7 +1,7 @@
 ; ea-pear-hallu-2: she eats pear
 @turns
 @magic
-@want @fprefx eat\.c:2196\b
+@want @fprefx eat\.c:2205\b
 @retry 6
 yn-default n
 setup

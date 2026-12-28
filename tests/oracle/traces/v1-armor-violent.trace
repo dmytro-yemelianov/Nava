@@ -75,19 +75,19 @@ hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=19 luck=0 uluck=0 mo
 cmd key W
 ask What do you want to wear? [b or ?*]
 cmd yn b
-rng rn2(70)=20 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(82)=16 @moveloop_core allmain.c:360
-rng rn2(70)=9 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(82)=33 @moveloop_core allmain.c:360
-rng rn2(70)=35 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(82)=63 @moveloop_core allmain.c:360
+rng rn2(70)=20 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=16 @moveloop_core allmain.c:376
+rng rn2(70)=9 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=33 @moveloop_core allmain.c:376
+rng rn2(70)=35 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=63 @moveloop_core allmain.c:376
 msg You finish your dressing maneuver.
 hero moves=4 ac=8 props=[[2,0,0,352321536],[14,0,0,97],[23,0,0,97]] track={"cnt":3,"pnt":3,"sq":[[10,5],[10,5],[10,5]]} pack=[{"o_id":43,"otyp":323,"quan":1,"spe":0,"corpsenm":-1,"owt":5,"cursed":1,"known":1,"bknown":1,"rknown":1,"age":1,"invlet":97},{"o_id":45,"otyp":134,"quan":1,"spe":0,"corpsenm":-1,"owt":150,"cursed":1,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":1,"invlet":98}]
 cmd key m
 cmd key .
-rng rn2(70)=25 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=25 @maybe_generate_rnd_mon allmain.c:175
 rng rn2(2)=0 @exercise attrib.c:509
-rng rn2(82)=67 @moveloop_core allmain.c:360
+rng rn2(82)=67 @moveloop_core allmain.c:376
 hero moves=5 props=[[2,0,0,352321536],[14,0,0,96],[23,0,0,96]] track={"cnt":4,"pnt":4,"sq":[[10,5],[10,5],[10,5],[10,5]]}
 cmd key r
 ask What do you want to read? [a or ?*]
@@ -95,18 +95,18 @@ cmd yn a
 msg As you read the scroll, it disappears.
 msg Being so trippy, you screw up...
 rng rn2(19)=18 @exercise attrib.c:509
-word hcolor "opalescent" @ seffect_enchant_armor(read.c:1147)
+word hcolor "opalescent" @ seffect_enchant_armor(read.c:1151)
 msg Your leather armor is covered by a mottled opalescent glow!
-rng rn2(70)=26 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(82)=3 @moveloop_core allmain.c:360
+rng rn2(70)=26 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=3 @moveloop_core allmain.c:376
 hero moves=6 props=[[2,0,0,352321536],[14,0,0,95],[23,0,0,95]] track={"cnt":5,"pnt":5,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5]]} pack=[{"o_id":45,"otyp":134,"quan":1,"spe":0,"corpsenm":-1,"owt":150,"cursed":1,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":1,"invlet":98}]
 cmd key m
 cmd key .
-rng rn2(70)=57 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(82)=81 @moveloop_core allmain.c:360
+rng rn2(70)=57 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=81 @moveloop_core allmain.c:376
 hero moves=7 props=[[2,0,0,352321536],[14,0,0,94],[23,0,0,94]] track={"cnt":6,"pnt":6,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
 cmd key m
 cmd key .
-rng rn2(70)=46 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(82)=56 @moveloop_core allmain.c:360
+rng rn2(70)=46 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=56 @moveloop_core allmain.c:376
 hero moves=8 props=[[2,0,0,352321536],[14,0,0,93],[23,0,0,93]] track={"cnt":7,"pnt":7,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}

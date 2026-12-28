@@ -87,8 +87,8 @@ menu Look up information about this
 ask Do what with the potion of water?
 cmd pickrow Quaff
 msg This tastes like water.
-rng rnd(10)=4 @peffect_water potion.c:721
-rng rn2(70)=37 @maybe_generate_rnd_mon allmain.c:166
+rng rnd(10)=4 @peffect_water potion.c:728
+rng rn2(70)=37 @maybe_generate_rnd_mon allmain.c:175
 rng rn2(400)=20 @dosounds sounds.c:213
-rng rn2(73)=23 @moveloop_core allmain.c:360
+rng rn2(73)=23 @moveloop_core allmain.c:376
 hero moves=2 uhunger=904 track={"cnt":1,"pnt":1,"sq":[[10,5]]} pack=[]

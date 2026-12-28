@@ -24,6 +24,7 @@
 # debug_flags: mongen=off hunger=off
 # seed: 2515293839
 # now: 1797163200
+# script-hash: f0fa163248b70990
 # end-St: 16
 # end-Dx: 12
 # end-Co: 18
@@ -65,6 +66,7 @@ level row 18 typ=20202P{77}20 flags=0O0800{68}0100{8}08 bits=000006{77}00 seenv=
 level row 19 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
 level row 20 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
 level doors n=0
+level dest updest=[10,5,10,5,-1,-1,-1,-1] dndest=[10,5,10,5,-1,-1,-1,-1]
 level stair 70,18 up=1 ladder=0 to=7,5 traversed=0
 level floor 52
 level regions n=0 list=[]
@@ -78,17 +80,17 @@ cmd key l
 rng rn2(10)=9 @boulder_hits_pool do.c:61
 msg You push the boulder into the pool of water.
 msg Now you can cross it!
-rng rn2(100)=44 @obj_resists zap.c:1470
-rng rn2(70)=36 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=59 @moveloop_core allmain.c:360
+rng rn2(100)=44 @obj_resists zap.c:1492
+rng rn2(70)=36 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=59 @moveloop_core allmain.c:376
 sq 11 5 pile=[]
 sq 12 5 typ=25
 hero x=11 moves=2 ux0=10 uy0=5 track={"cnt":1,"pnt":1,"sq":[[11,5]]}
 cmd key l
-rng rn2(70)=65 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=12 @moveloop_core allmain.c:360
+rng rn2(70)=65 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=12 @moveloop_core allmain.c:376
 hero x=12 moves=3 ux0=11 track={"cnt":2,"pnt":2,"sq":[[11,5],[12,5]]}
 cmd key l
-rng rn2(70)=38 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=53 @moveloop_core allmain.c:360
+rng rn2(70)=38 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=53 @moveloop_core allmain.c:376
 hero x=13 moves=4 ux0=12 track={"cnt":3,"pnt":3,"sq":[[11,5],[12,5],[13,5]]}

@@ -1,7 +1,7 @@
 ; zd-rock: a ray into solid rock
 @turns
 @magic
-@want @zap_dig dig\.c:1622\b
+@want @zap_dig dig\.c:1623\b
 yn-default n
 setup
 identify

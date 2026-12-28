@@ -1,7 +1,7 @@
 ; po-confusion-blessed: she drinks a blessed potion of confusion
 @turns
 @magic
-@want @peffect_confusion potion\.c:1025\b
+@want @peffect_confusion potion\.c:1034\b
 yn-default n
 setup
 identify

@@ -78,24 +78,24 @@ cmd yn a
 rng rnd(2)=2 @use_crystal_ball detect.c:1260
 word hcolor "plaid" @ use_crystal_ball(detect.c:1265)
 msg All you see is funky plaid haze.
-rng rn2(70)=3 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=75 @moveloop_core allmain.c:360
-rng rn2(70)=58 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=13 @moveloop_core allmain.c:360
+rng rn2(70)=3 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=75 @moveloop_core allmain.c:376
+rng rn2(70)=58 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=13 @moveloop_core allmain.c:376
 hero moves=3 props=[[2,0,0,352321536],[23,0,0,98]] track={"cnt":2,"pnt":2,"sq":[[10,5],[10,5]]}
 cmd key m
 cmd key .
-rng rn2(70)=26 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=31 @moveloop_core allmain.c:360
+rng rn2(70)=26 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=31 @moveloop_core allmain.c:376
 hero moves=4 props=[[2,0,0,352321536],[23,0,0,97]] track={"cnt":3,"pnt":3,"sq":[[10,5],[10,5],[10,5]]}
 cmd key m
 cmd key .
-rng rn2(70)=39 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=39 @maybe_generate_rnd_mon allmain.c:175
 rng rn2(2)=0 @exercise attrib.c:509
-rng rn2(76)=30 @moveloop_core allmain.c:360
+rng rn2(76)=30 @moveloop_core allmain.c:376
 hero moves=5 props=[[2,0,0,352321536],[23,0,0,96]] track={"cnt":4,"pnt":4,"sq":[[10,5],[10,5],[10,5],[10,5]]}
 cmd key m
 cmd key .
-rng rn2(70)=52 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=72 @moveloop_core allmain.c:360
+rng rn2(70)=52 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=72 @moveloop_core allmain.c:376
 hero moves=6 props=[[2,0,0,352321536],[23,0,0,95]] track={"cnt":5,"pnt":5,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5]]}

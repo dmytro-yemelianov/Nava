@@ -78,11 +78,15 @@ menu Drink from the sink
 menu Rest one turn
 menu Search around you
 menu Look at what is here
+menu Pray here
+menu Engrave here
+menu View attributes
+menu Access memories
 ask What do you want to do?
 cmd pickrow Drink from
 rng rn2(20)=8 @drinksink fountain.c:604
 msg Yuk, this water tastes awful.
-rng rn2(70)=67 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=67 @maybe_generate_rnd_mon allmain.c:175
 rng rn2(300)=46 @dosounds sounds.c:220
-rng rn2(67)=62 @moveloop_core allmain.c:360
+rng rn2(67)=62 @moveloop_core allmain.c:376
 hero moves=2 uexp=1 track={"cnt":1,"pnt":1,"sq":[[10,5]]}

@@ -292,7 +292,7 @@ level regions n=0 list=[]
 level timers n=3 list=[{"kind":3,"func":1,"when":230,"o_id":13},{"kind":3,"func":1,"when":247,"o_id":8},{"kind":3,"func":1,"when":315,"o_id":21}]
 sq 57 2 typ=0 flags=0 lit=0 pile=[{"o_id":47,"otyp":438,"quan":6,"spe":0,"corpsenm":-1,"owt":1,"known":1,"age":1}]
 sq 72 3 typ=25 flags=0 lit=1 pile=[{"o_id":37,"otyp":199,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"age":1},{"o_id":34,"otyp":382,"quan":1,"spe":0,"corpsenm":-1,"owt":50,"blessed":1,"known":1,"age":1}]
-sq 74 3 typ=25 flags=0 lit=1 pile=[{"o_id":36,"otyp":417,"quan":1,"spe":8,"corpsenm":-1,"owt":7,"age":1},{"o_id":27,"otyp":214,"quan":1,"spe":0,"corpsenm":-1,"owt":423,"known":1,"olocked":1,"age":1,"contents":[{"o_id":33,"otyp":462,"quan":1,"spe":0,"corpsenm":0,"owt":1,"known":1,"age":1},{"o_id":32,"otyp":266,"quan":1,"spe":0,"corpsenm":-1,"owt":1,"age":1},{"o_id":31,"otyp":397,"quan":1,"spe":0,"corpsenm":-1,"owt":50,"known":1,"age":1},{"o_id":30,"otyp":461,"quan":1,"spe":0,"corpsenm":0,"owt":1,"known":1,"age":1},{"o_id":29,"otyp":305,"quan":1,"spe":0,"corpsenm":0,"owt":20,"known":1,"age":1}]}]
+sq 74 3 typ=25 flags=0 lit=1 pile=[{"o_id":36,"otyp":418,"quan":1,"spe":8,"corpsenm":-1,"owt":7,"age":1},{"o_id":27,"otyp":214,"quan":1,"spe":0,"corpsenm":-1,"owt":423,"known":1,"olocked":1,"age":1,"contents":[{"o_id":33,"otyp":462,"quan":1,"spe":0,"corpsenm":0,"owt":1,"known":1,"age":1},{"o_id":32,"otyp":266,"quan":1,"spe":0,"corpsenm":-1,"owt":1,"age":1},{"o_id":31,"otyp":397,"quan":1,"spe":0,"corpsenm":-1,"owt":50,"known":1,"age":1},{"o_id":30,"otyp":461,"quan":1,"spe":0,"corpsenm":0,"owt":1,"known":1,"age":1},{"o_id":29,"otyp":305,"quan":1,"spe":0,"corpsenm":0,"owt":20,"known":1,"age":1}]}]
 sq 11 4 typ=25 flags=0 lit=1 trap={"ttyp":20,"seen":0,"once":0,"madeby_u":0,"dnum":-1,"dlevel":-1,"launch":[-1,-1]} pile=[{"o_id":13,"otyp":265,"quan":1,"spe":0,"corpsenm":165,"owt":650,"known":1,"age":-50,"timed":1,"timers":[[1,230]]},{"o_id":11,"otyp":264,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"cursed":1,"known":1,"age":1}]
 sq 48 4 typ=25 flags=0 lit=1 pile=[{"o_id":24,"otyp":324,"quan":1,"spe":0,"corpsenm":-1,"owt":5,"cursed":1,"known":1,"age":1}]
 sq 74 4 typ=25 flags=0 lit=1 pile=[{"o_id":39,"otyp":299,"quan":1,"spe":0,"corpsenm":0,"owt":20,"known":1,"age":1}]
@@ -360,36 +360,36 @@ rng rn2(5)=1 @collect_coords teleport.c:700
 rng rn2(4)=1 @collect_coords teleport.c:700
 rng rn2(3)=1 @collect_coords teleport.c:700
 rng rn2(2)=0 @collect_coords teleport.c:700
-rng rnd(2)=1 @next_ident mkobj.c:521
+rng rnd(2)=1 @next_ident mkobj.c:528
 rng d(1,8)=4 @newmonhp makemon.c:1042
 rng rn2(2)=1 @makemon makemon.c:1279
-rng rn2(16)=7 @peace_minded makemon.c:2306
-rng rn2(2)=1 @peace_minded makemon.c:2307
+rng rn2(16)=7 @peace_minded makemon.c:2309
+rng rn2(2)=1 @peace_minded makemon.c:2310
 step u_init_inventory_attrs ident=53
 mon 52 mnum=16 species=16 cham=-1 x=13 y=4 mux=14 muy=4 mhp=4 mhpmax=4 m_lev=1 movement=0 mtame=10 mpeaceful=1 malign=-9 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] female=1 mgivenname="Sirius" mcorpsenm=-1 edog={"droptime":0,"dropdist":10000,"apport":3,"whistletime":0,"hungrytime":1000,"ogoal":[-1,-1],"abuse":0,"revivals":0,"mhpmax_penalty":0,"killed_by_u":0}
 hero ident=53
 vitals 16 born=1 died=0 flags=0
-rng rn2(1)=0 @trquan u_init.c:1117
-rng rnd(2)=1 @next_ident mkobj.c:521
-rng rn2(11)=4 @mksobj_init mkobj.c:878
-rng rn2(10)=6 @mksobj_init mkobj.c:881
-rng rn2(10)=5 @blessorcurse mkobj.c:1846
-rng rn2(1)=0 @trquan u_init.c:1117
-rng rn2(1)=0 @trquan u_init.c:1117
-rng rnd(2)=1 @next_ident mkobj.c:521
-rng rn2(11)=7 @mksobj_init mkobj.c:878
-rng rn2(10)=5 @mksobj_init mkobj.c:881
-rng rn2(10)=9 @blessorcurse mkobj.c:1846
-rng rn2(1)=0 @trquan u_init.c:1117
-rng rn2(1)=0 @trquan u_init.c:1117
-rng rnd(2)=1 @next_ident mkobj.c:521
-rng rn2(10)=2 @mksobj_init mkobj.c:1086
-rng rn2(11)=6 @mksobj_init mkobj.c:1090
-rng rn2(10)=6 @mksobj_init mkobj.c:1093
-rng rn2(10)=8 @blessorcurse mkobj.c:1846
-rng rn2(1)=0 @trquan u_init.c:1117
-rng rnd(2)=1 @next_ident mkobj.c:521
-rng rn2(6)=1 @mksobj_init mkobj.c:971
+rng rn2(1)=0 @trquan u_init.c:1116
+rng rnd(2)=1 @next_ident mkobj.c:528
+rng rn2(11)=4 @mksobj_init mkobj.c:885
+rng rn2(10)=6 @mksobj_init mkobj.c:888
+rng rn2(10)=5 @blessorcurse mkobj.c:1879
+rng rn2(1)=0 @trquan u_init.c:1116
+rng rn2(1)=0 @trquan u_init.c:1116
+rng rnd(2)=1 @next_ident mkobj.c:528
+rng rn2(11)=7 @mksobj_init mkobj.c:885
+rng rn2(10)=5 @mksobj_init mkobj.c:888
+rng rn2(10)=9 @blessorcurse mkobj.c:1879
+rng rn2(1)=0 @trquan u_init.c:1116
+rng rn2(1)=0 @trquan u_init.c:1116
+rng rnd(2)=1 @next_ident mkobj.c:528
+rng rn2(10)=2 @mksobj_init mkobj.c:1092
+rng rn2(11)=6 @mksobj_init mkobj.c:1096
+rng rn2(10)=6 @mksobj_init mkobj.c:1099
+rng rn2(10)=8 @blessorcurse mkobj.c:1879
+rng rn2(1)=0 @trquan u_init.c:1116
+rng rnd(2)=1 @next_ident mkobj.c:528
+rng rn2(6)=1 @mksobj_init mkobj.c:978
 rng rn2(6)=5 @u_init_role u_init.c:769
 rng rn2(100)=87 @rnd_attr attrib.c:684
 rng rn2(100)=99 @rnd_attr attrib.c:684

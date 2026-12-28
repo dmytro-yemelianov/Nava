@@ -72,36 +72,36 @@ level stair 70,18 up=1 ladder=0 to=7,5 traversed=0
 level floor
 level regions n=0 list=[]
 level timers n=0 list=[]
-mon 47 mnum=64 species=64 cham=-1 x=12 y=5 mux=0 muy=0 mhp=19 mhpmax=19 m_lev=6 movement=0 mtame=0 mpeaceful=0 malign=0 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] mappearance=475 m_ap_type=10 female=1 msleeping=1
-hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=19 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=50 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=0 ux0=67 uy0=5 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=500 uenmax=500 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 multi=0 mon_moving=0 int=10 wis=8 dex=11 con=14 cha=11 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[2,0,0,352321536]] track={"cnt":0,"pnt":0,"sq":[]} pack=[{"o_id":46,"otyp":237,"quan":1,"spe":0,"corpsenm":-1,"owt":4,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":97}]
+mon 47 mnum=64 species=64 cham=-1 x=12 y=5 mux=0 muy=0 mhp=18 mhpmax=18 m_lev=6 movement=0 mtame=0 mpeaceful=0 malign=0 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] mappearance=475 m_ap_type=10 female=1 msleeping=1
+hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=19 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=49 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=0 ux0=67 uy0=5 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=500 uenmax=500 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 multi=0 mon_moving=0 int=10 wis=8 dex=11 con=14 cha=11 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[2,0,0,352321536]] track={"cnt":0,"pnt":0,"sq":[]} pack=[{"o_id":46,"otyp":237,"quan":1,"spe":0,"corpsenm":-1,"owt":4,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":97}]
 vitals 64 born=1 died=0 flags=0
 cmd key ^W
 ask For what do you wish?
 cmd line slime mold
-rng rnd(2)=2 @next_ident mkobj.c:521
-rng rn2(6)=5 @mksobj_init mkobj.c:971
+rng rnd(2)=2 @next_ident mkobj.c:528
+rng rn2(6)=2 @mksobj_init mkobj.c:978
 msg b - a slime mold.
-rng rn2(100)=4 @makewish zap.c:6422
-hero ident=52 pack=[{"o_id":46,"otyp":237,"quan":1,"spe":0,"corpsenm":-1,"owt":4,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":97},{"o_id":50,"otyp":285,"quan":1,"spe":1,"corpsenm":-1,"owt":5,"known":1,"dknown":1,"age":1,"invlet":98}]
+rng rn2(100)=29 @makewish zap.c:6470
+hero ident=51 pack=[{"o_id":46,"otyp":237,"quan":1,"spe":0,"corpsenm":-1,"owt":4,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":97},{"o_id":49,"otyp":285,"quan":1,"spe":1,"corpsenm":-1,"owt":5,"known":1,"dknown":1,"age":1,"invlet":98}]
 cmd key ^W
 ask For what do you wish?
 cmd line slime mold
-rng rnd(2)=2 @next_ident mkobj.c:521
-rng rn2(6)=1 @mksobj_init mkobj.c:971
-msg b - a slime mold
-rng rn2(100)=68 @makewish zap.c:6422
-hero ident=54 pack=[{"o_id":46,"otyp":237,"quan":1,"spe":0,"corpsenm":-1,"owt":4,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":97},{"o_id":50,"otyp":285,"quan":2,"spe":1,"corpsenm":-1,"owt":10,"known":1,"dknown":1,"age":1,"invlet":98}]
+rng rnd(2)=2 @next_ident mkobj.c:528
+rng rn2(6)=0 @mksobj_init mkobj.c:978
+msg b - 2 slime molds
+rng rn2(100)=15 @makewish zap.c:6470
+hero ident=53 pack=[{"o_id":46,"otyp":237,"quan":1,"spe":0,"corpsenm":-1,"owt":4,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":97},{"o_id":49,"otyp":285,"quan":3,"spe":1,"corpsenm":-1,"owt":15,"known":1,"dknown":1,"age":1,"invlet":98}]
 cmd key ^W
 ask For what do you wish?
 cmd line slime mold
-rng rnd(2)=2 @next_ident mkobj.c:521
-rng rn2(6)=2 @mksobj_init mkobj.c:971
+rng rnd(2)=1 @next_ident mkobj.c:528
+rng rn2(6)=1 @mksobj_init mkobj.c:978
 msg b - a slime mold
-rng rn2(100)=25 @makewish zap.c:6422
-hero ident=56 pack=[{"o_id":46,"otyp":237,"quan":1,"spe":0,"corpsenm":-1,"owt":4,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":97},{"o_id":50,"otyp":285,"quan":3,"spe":1,"corpsenm":-1,"owt":15,"known":1,"dknown":1,"age":1,"invlet":98}]
+rng rn2(100)=21 @makewish zap.c:6470
+hero ident=54 pack=[{"o_id":46,"otyp":237,"quan":1,"spe":0,"corpsenm":-1,"owt":4,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":97},{"o_id":49,"otyp":285,"quan":4,"spe":1,"corpsenm":-1,"owt":20,"known":1,"dknown":1,"age":1,"invlet":98}]
 cmd key i
 menu Comestibles
-menu 3 slime molds
+menu 4 slime molds
 menu Tools
 menu an uncursed stethoscope
 cmd key \e
@@ -119,9 +119,9 @@ msg Move cursor to a monster, object or location:
 cmd key l
 cmd key l
 cmd key .
-rng rnd(2)=2 @next_ident mkobj.c:521
+rng rnd(2)=1 @next_ident mkobj.c:528
 msg `        a boulder or an engraving (a boulder)
-hero ident=58
+hero ident=55
 cmd key a
 ask What do you want to use or apply? [a or ?*]
 cmd yn a
@@ -131,33 +131,33 @@ msg You hear nothing special.
 cmd key e
 ask What do you want to eat? [b or ?*]
 cmd yn b
-rng rnd(2)=1 @next_ident mkobj.c:521
+rng rnd(2)=2 @next_ident mkobj.c:528
 msg My, this is a yummy slime mold!
-rng rn2(12)=5 @mcalcmove mon.c:1164
-rng rn2(70)=42 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(73)=6 @moveloop_core allmain.c:360
-hero moves=2 ident=59 uhunger=1150 uhs=0 track={"cnt":1,"pnt":1,"sq":[[10,5]]} pack=[{"o_id":46,"otyp":237,"quan":1,"spe":0,"corpsenm":-1,"owt":4,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":97},{"o_id":50,"otyp":285,"quan":2,"spe":1,"corpsenm":-1,"owt":10,"known":1,"dknown":1,"age":1,"invlet":98}]
+rng rn2(12)=6 @mcalcmove mon.c:1164
+rng rn2(70)=41 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(73)=66 @moveloop_core allmain.c:376
+hero moves=2 ident=57 uhunger=1150 uhs=0 track={"cnt":1,"pnt":1,"sq":[[10,5]]} pack=[{"o_id":46,"otyp":237,"quan":1,"spe":0,"corpsenm":-1,"owt":4,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":97},{"o_id":49,"otyp":285,"quan":3,"spe":1,"corpsenm":-1,"owt":15,"known":1,"dknown":1,"age":1,"invlet":98}]
 cmd key d
 ask What do you want to drop? [ab or ?*]
 cmd yn b
-msg You drop 2 slime molds.
-rng rn2(12)=7 @mcalcmove mon.c:1164
-rng rn2(70)=64 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(73)=49 @moveloop_core allmain.c:360
-sq 10 5 pile=[{"o_id":50,"otyp":285,"quan":2,"spe":1,"corpsenm":-1,"owt":10,"known":1,"dknown":1,"age":1,"invlet":98}]
+msg You drop 3 slime molds.
+rng rn2(12)=8 @mcalcmove mon.c:1164
+rng rn2(70)=0 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(73)=67 @moveloop_core allmain.c:376
+sq 10 5 pile=[{"o_id":49,"otyp":285,"quan":3,"spe":1,"corpsenm":-1,"owt":15,"known":1,"dknown":1,"age":1,"invlet":98}]
 hero moves=3 track={"cnt":2,"pnt":2,"sq":[[10,5],[10,5]]} pack=[{"o_id":46,"otyp":237,"quan":1,"spe":0,"corpsenm":-1,"owt":4,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":97}]
 cmd key :
-msg You see here 2 slime molds.
+msg You see here 3 slime molds.
 cmd key ,
-msg b - 2 slime molds.
-rng rn2(12)=8 @mcalcmove mon.c:1164
-rng rn2(70)=16 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(73)=58 @moveloop_core allmain.c:360
+msg b - 3 slime molds.
+rng rn2(12)=6 @mcalcmove mon.c:1164
+rng rn2(70)=16 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(73)=10 @moveloop_core allmain.c:376
 sq 10 5 pile=[]
-hero moves=4 track={"cnt":3,"pnt":3,"sq":[[10,5],[10,5],[10,5]]} pack=[{"o_id":46,"otyp":237,"quan":1,"spe":0,"corpsenm":-1,"owt":4,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":97},{"o_id":50,"otyp":285,"quan":2,"spe":1,"corpsenm":-1,"owt":10,"known":1,"dknown":1,"age":1,"invlet":98}]
+hero moves=4 track={"cnt":3,"pnt":3,"sq":[[10,5],[10,5],[10,5]]} pack=[{"o_id":46,"otyp":237,"quan":1,"spe":0,"corpsenm":-1,"owt":4,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":97},{"o_id":49,"otyp":285,"quan":3,"spe":1,"corpsenm":-1,"owt":15,"known":1,"dknown":1,"age":1,"invlet":98}]
 cmd key i
 menu Comestibles
-menu 2 slime molds
+menu 3 slime molds
 menu Tools
 menu an uncursed stethoscope
 cmd key \e

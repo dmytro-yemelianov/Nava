@@ -24,6 +24,7 @@
 # debug_flags: mongen=on hunger=off
 # seed: 1355483641
 # now: 1797163200
+# script-hash: 753b04a88269c0d4
 # end-St: 18/02
 # end-Dx: 14
 # end-Co: 18
@@ -131,15 +132,15 @@ rng rn2(3)=2 @collect_coords teleport.c:700
 rng rn2(2)=0 @collect_coords teleport.c:700
 msg A strange force teleports you away...
 rng rn2(19)=9 @exercise attrib.c:509
-rng rn2(70)=67 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=23 @regen_hp allmain.c:662
-rng rn2(82)=51 @moveloop_core allmain.c:360
+rng rn2(70)=67 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=23 @regen_hp allmain.c:684
+rng rn2(82)=51 @moveloop_core allmain.c:376
 msg You survived that attempt on your life.
 sq 11 5 typ=19
 sq 12 5 typ=12 flags=8 doormask=0
 hero x=13 y=6 hp=140 moves=2 ux0=12 track={"cnt":1,"pnt":1,"sq":[[13,6]]} pack=[{"o_id":55,"otyp":426,"quan":1,"spe":3,"corpsenm":-1,"owt":7,"dknown":1,"age":1,"invlet":97}]
 cmd key s
-rng rn2(70)=39 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=40 @regen_hp allmain.c:662
-rng rn2(82)=36 @moveloop_core allmain.c:360
+rng rn2(70)=39 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=40 @regen_hp allmain.c:684
+rng rn2(82)=36 @moveloop_core allmain.c:376
 hero moves=3 track={"cnt":2,"pnt":2,"sq":[[13,6],[13,6]]}

@@ -77,11 +77,11 @@ ask What do you want to use or apply? [a or ?*]
 cmd yn a
 ask In what direction?
 cmd yn .
-word hcolor "fuchsia" @ use_mirror(apply.c:1064)
+word hcolor "fuchsia" @ use_mirror(apply.c:1067)
 msg You look fuchsia.
-rng rn2(70)=20 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=20 @maybe_generate_rnd_mon allmain.c:175
 rng rn2(2)=1 @exercise attrib.c:509
-rng rn2(73)=43 @moveloop_core allmain.c:360
+rng rn2(73)=43 @moveloop_core allmain.c:376
 hero moves=2 props=[[2,0,0,352321536],[17,0,0,29],[23,0,0,99]] track={"cnt":1,"pnt":1,"sq":[[10,5]]}
 cmd key s
 msg Searching doesn't feel like a good idea right now.

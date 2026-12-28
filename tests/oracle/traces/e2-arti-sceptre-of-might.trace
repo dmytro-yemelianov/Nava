@@ -75,12 +75,12 @@ hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=14 luck=0 uluck=0 mo
 cmd key ^W
 ask For what do you wish?
 cmd line blessed The Sceptre of Might
-rng rnd(2)=2 @next_ident mkobj.c:521
-rng rn2(11)=2 @mksobj_init mkobj.c:878
-rng rn2(10)=1 @mksobj_init mkobj.c:881
-rng rn2(10)=7 @blessorcurse mkobj.c:1846
-rng rn2(3)=1 @nhl_rn2 nhlua.c:930
-rng rn2(2)=1 @nhl_rn2 nhlua.c:930
+rng rnd(2)=2 @next_ident mkobj.c:528
+rng rn2(11)=2 @mksobj_init mkobj.c:885
+rng rn2(10)=1 @mksobj_init mkobj.c:888
+rng rn2(10)=7 @blessorcurse mkobj.c:1879
+rng rn2(3)=1 @nhl_rn2 nhlua.c:925
+rng rn2(2)=1 @nhl_rn2 nhlua.c:925
 win As you pick up the Sceptre of Might it seems heavy at first, but as you
 win hold it strength flows into your arms.
 win
@@ -88,14 +88,14 @@ win You suddenly feel full of power, as if nothing could possibly stand
 win in your path.
 rng rn2(19)=4 @exercise attrib.c:509
 msg a - a mace named the Sceptre of Might.
-rng rn2(100)=84 @makewish zap.c:6422
+rng rn2(100)=84 @makewish zap.c:6470
 hero uhave=16 ident=78 pack=[{"o_id":76,"otyp":73,"quan":1,"spe":0,"corpsenm":-1,"owt":30,"oartifact":23,"blessed":1,"dknown":1,"invlet":97,"oname":"The Sceptre of Might"}]
 cmd key w
 ask What do you want to wield? [- a or ?*]
 cmd yn a
 msg a - a mace named the Sceptre of Might (weapon in left hand).
-rng rn2(70)=6 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(82)=33 @moveloop_core allmain.c:360
+rng rn2(70)=6 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=33 @moveloop_core allmain.c:376
 hero moves=2 props=[[12,256,0,0]] track={"cnt":1,"pnt":1,"sq":[[10,5]]} pack=[{"o_id":76,"otyp":73,"quan":1,"spe":0,"corpsenm":-1,"owt":30,"oartifact":23,"blessed":1,"dknown":1,"owornmask":256,"invlet":97,"oname":"The Sceptre of Might"}]
 cmd key ^X
 menu Wizard the Cavewoman's attributes:

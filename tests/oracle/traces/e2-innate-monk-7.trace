@@ -3,12 +3,12 @@
 # race: human
 # gender: female
 # align: neutral
-# St: 16
-# Dx: 12
-# Co: 13
-# In: 10
-# Wi: 14
-# Ch: 11
+# St: 11
+# Dx: 14
+# Co: 15
+# In: 8
+# Wi: 13
+# Ch: 14
 # hp: 900
 # hpmax: 900
 # pw: 500
@@ -25,14 +25,14 @@
 # seed: 2911995862
 # now: 1797163200
 # script-hash: a83a8aa289911119
-# end-St: 16
-# end-Dx: 12
-# end-Co: 13
-# end-In: 10
-# end-Wi: 14
-# end-Ch: 11
-# end-hp: 926
-# end-hpmax: 926
+# end-St: 11
+# end-Dx: 14
+# end-Co: 15
+# end-In: 8
+# end-Wi: 13
+# end-Ch: 14
+# end-hp: 946
+# end-hpmax: 946
 # end-pw: 533
 # end-pwmax: 533
 # end-xl: 7
@@ -71,7 +71,7 @@ level stair 70,18 up=1 ladder=0 to=7,5 traversed=0
 level floor
 level regions n=0 list=[]
 level timers n=0 list=[]
-hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=16 luck=0 uluck=0 moreluck=0 align=0 alignrecord=10 alignabuse=0 uhave=0 moves=1 ident=130 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=336 umonster=336 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=336 race=260 gold=0 ux0=60 uy0=17 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=500 uenmax=500 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=14 ublessed=0 multi=0 mon_moving=0 int=10 wis=14 dex=12 con=13 cha=11 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[3,0,0,83886080],[29,0,0,83886080],[64,0,0,83886080]] track={"cnt":0,"pnt":0,"sq":[]} pack=[]
+hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=11 luck=0 uluck=0 moreluck=0 align=0 alignrecord=10 alignabuse=0 uhave=0 moves=1 ident=130 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=336 umonster=336 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=336 race=260 gold=0 ux0=15 uy0=2 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=500 uenmax=500 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=14 ublessed=0 multi=0 mon_moving=0 int=8 wis=13 dex=14 con=15 cha=14 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[3,0,0,83886080],[29,0,0,83886080],[64,0,0,83886080]] track={"cnt":0,"pnt":0,"sq":[]} pack=[]
 cmd key #
 cmd ext levelchange
 ask To what experience level do you want to be set?
@@ -79,37 +79,37 @@ cmd line 7
 msg You feel more experienced.
 rng rnd(8)=6 @newhp attrib.c:1101
 rng rnd(2)=2 @newhp attrib.c:1103
-rng rn2(9)=0 @newpw exper.c:64
+rng rn2(8)=1 @newpw exper.c:64
 msg Welcome to experience level 2.
 msg You feel more experienced.
 rng rnd(8)=1 @newhp attrib.c:1101
-rng rnd(2)=1 @newhp attrib.c:1103
-rng rn2(9)=4 @newpw exper.c:64
+rng rnd(2)=2 @newhp attrib.c:1103
+rng rn2(8)=3 @newpw exper.c:64
 msg Welcome to experience level 3.
 msg You feel healthy!
 msg You feel more experienced.
 rng rnd(8)=2 @newhp attrib.c:1101
-rng rnd(2)=1 @newhp attrib.c:1103
-rng rn2(9)=3 @newpw exper.c:64
+rng rnd(2)=2 @newhp attrib.c:1103
+rng rn2(8)=1 @newpw exper.c:64
 msg Welcome to experience level 4.
 msg You feel more experienced.
-rng rnd(8)=1 @newhp attrib.c:1101
+rng rnd(8)=8 @newhp attrib.c:1101
 rng rnd(2)=1 @newhp attrib.c:1103
-rng rn2(9)=6 @newpw exper.c:64
+rng rn2(8)=5 @newpw exper.c:64
 msg Welcome to experience level 5.
 msg You feel stealthy!
 msg You feel more experienced.
 rng rnd(8)=5 @newhp attrib.c:1101
-rng rnd(2)=1 @newhp attrib.c:1103
-rng rn2(9)=1 @newpw exper.c:64
+rng rnd(2)=2 @newhp attrib.c:1103
+rng rn2(8)=4 @newpw exper.c:64
 msg Welcome to experience level 6.
 msg You feel more experienced.
-rng rnd(8)=4 @newhp attrib.c:1101
-rng rnd(2)=1 @newhp attrib.c:1103
-rng rn2(9)=7 @newpw exper.c:64
+rng rnd(8)=7 @newhp attrib.c:1101
+rng rnd(2)=2 @newhp attrib.c:1103
+rng rn2(8)=7 @newpw exper.c:64
 msg Welcome to experience level 7.
 msg You feel sensitive!
-hero hp=926 hpmax=926 ulevel=7 uexp=640 uen=533 uenmax=533 uhppeak=926 props=[[3,0,0,83886080],[6,0,0,16777216],[29,0,0,83886080],[31,0,0,16777216],[42,0,0,16777216],[64,0,0,83886080]]
+hero hp=946 hpmax=946 ulevel=7 uexp=640 uen=533 uenmax=533 uhppeak=946 props=[[3,0,0,83886080],[6,0,0,16777216],[29,0,0,83886080],[31,0,0,16777216],[42,0,0,16777216],[64,0,0,83886080]]
 cmd key ^X
 menu Wizard the Monk's attributes:
 menu
@@ -123,23 +123,23 @@ menu  You have just started your adventure.
 menu  You have 640 experience points, 640 more needed to attain level 8.
 menu
 menu Basics:
-menu  You have all 926 hit points.
+menu  You have all 946 hit points.
 menu  You have all 533 energy points (spell power).
 menu  Your armor class is 10.
 menu  Your wallet is empty.
 menu  Autopickup is off.
 menu
 menu Characteristics:
-menu  Your strength is 16.
-menu  Your dexterity is 12.
-menu  Your constitution is 13.
-menu  Your intelligence is 10.
-menu  Your wisdom is 14.
-menu  Your charisma is 11.
+menu  Your strength is 11.
+menu  Your dexterity is 14.
+menu  Your constitution is 15.
+menu  Your intelligence is 8.
+menu  Your wisdom is 13.
+menu  Your charisma is 14.
 menu
 menu Status:
 menu  You aren't hungry <900>.
-menu  You are unencumbered <-775>.
+menu  You are unencumbered <-700>.
 menu  You are bare handed.
 menu  You have basic skill with martial arts.
 menu  You aren't wearing any armor.

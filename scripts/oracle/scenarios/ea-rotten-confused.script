@@ -1,7 +1,7 @@
 ; ea-rotten-confused: rotten food: confused
 @turns
 @magic
-@want @rottenfood eat\.c:1822\b
+@want @rottenfood eat\.c:1827\b
 @retry 60
 yn-default n
 setup

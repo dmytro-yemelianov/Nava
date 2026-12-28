@@ -183,7 +183,7 @@ pub static HWEP: &[ItemKindId] = &[
     ItemKindId::WORM_TOOTH,
 ];
 
-/// C `syms[]` (src/makemon.c:2385): what a mimic may look like.
+/// C `syms[]` (src/makemon.c:2388): what a mimic may look like.
 pub static MIMIC_SYMS: &[MimicSym] = &[
     MimicSym::Furniture,
     MimicSym::Furniture,
@@ -204,7 +204,7 @@ pub static MIMIC_SYMS: &[MimicSym] = &[
     MimicSym::MimicDef,
 ];
 
-/// C `furnsyms[]` (src/makemon.c:2491): the furniture a mimic may look like, by `cmap` index.
+/// C `furnsyms[]` (src/makemon.c:2494): the furniture a mimic may look like, by `cmap` index.
 pub static FURNSYMS: &[usize] = &[
     cmap::S_upstair,
     cmap::S_upstair,
@@ -264,7 +264,7 @@ pub static NASTIES: &[MonsterSpeciesId] = &[
     MonsterSpeciesId::BARBED_DEVIL,
 ];
 
-/// C `ghostnames[]` (src/do_name.c:759).
+/// C `ghostnames[]` (src/do_name.c:768).
 pub static GHOSTNAMES: &[&str] = &[
     "Adri",
     "Andries",

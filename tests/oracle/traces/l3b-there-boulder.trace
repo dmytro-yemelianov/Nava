@@ -78,12 +78,13 @@ cmd ext therecmdmenu
 ask In what direction?
 cmd yn l
 menu Push the boulder
+menu Move here
 ask What do you want to do?
 cmd pickrow Push
 msg With great effort you move the boulder.
 rng rn2(19)=7 @exercise attrib.c:509
-rng rn2(70)=30 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(82)=16 @moveloop_core allmain.c:360
+rng rn2(70)=30 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=16 @moveloop_core allmain.c:376
 sq 11 5 pile=[]
 sq 12 5 pile=[{"o_id":46,"otyp":475,"quan":1,"spe":0,"corpsenm":0,"owt":6000,"known":1,"dknown":1,"age":1}]
 hero x=11 moves=2 ux0=10 uy0=5 track={"cnt":1,"pnt":1,"sq":[[11,5]]}

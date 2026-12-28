@@ -1,7 +1,7 @@
 ; ea-stalker: she eats a stalker corpse
 @turns
 @magic
-@want @cpostfx eat\.c:1164\b
+@want @cpostfx eat\.c:1169\b
 @retry 3
 yn-default n
 setup

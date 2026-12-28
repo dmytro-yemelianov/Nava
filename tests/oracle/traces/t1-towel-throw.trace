@@ -77,8 +77,8 @@ ask What do you want to throw? [*]
 cmd yn a
 ask In what direction?
 cmd yn l
-rng rn2(100)=6 @obj_resists zap.c:1470
-rng rn2(70)=34 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=47 @moveloop_core allmain.c:360
+rng rn2(100)=6 @obj_resists zap.c:1492
+rng rn2(70)=34 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=47 @moveloop_core allmain.c:376
 sq 18 5 pile=[{"o_id":56,"otyp":234,"quan":1,"spe":4,"corpsenm":-1,"owt":5,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":97}]
 hero moves=2 track={"cnt":1,"pnt":1,"sq":[[10,5]]} hero_seq=17 pack=[]

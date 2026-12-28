@@ -1,7 +1,7 @@
 ; po-enchant-vibrate: an elven helm at +5 vibrates
 @turns
 @magic
-@want @seffect_enchant_armor read\.c:1287\b
+@want @seffect_enchant_armor read\.c:1291\b
 @retry 20
 yn-default n
 setup

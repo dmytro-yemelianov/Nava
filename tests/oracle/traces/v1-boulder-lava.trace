@@ -78,33 +78,33 @@ cmd yn a
 msg As you read the scroll, it disappears.
 rng rn2(19)=7 @exercise attrib.c:509
 msg The ceiling rumbles above you!
-rng rnd(2)=1 @next_ident mkobj.c:521
-rng rnd(2)=2 @next_ident mkobj.c:521
+rng rnd(2)=1 @next_ident mkobj.c:528
+rng rnd(2)=2 @next_ident mkobj.c:528
 word hliquid "vinaigrette" @ waterbody_name(pager.c:572)
 rng rn2(10)=0 @boulder_hits_pool do.c:61
 msg There is a large splash as the boulder fills the molten vinaigrette.
 word hliquid "slow light" @ boulder_hits_pool(do.c:136)
 msg You are hit by molten slow light!
 rng d(3,6)=10 @boulder_hits_pool do.c:138
-rng rnd(2)=1 @next_ident mkobj.c:521
-rng rnd(2)=1 @next_ident mkobj.c:521
-rng rnd(2)=1 @next_ident mkobj.c:521
-rng rnd(2)=1 @next_ident mkobj.c:521
-rng rnd(2)=2 @next_ident mkobj.c:521
+rng rnd(2)=1 @next_ident mkobj.c:528
+rng rnd(2)=1 @next_ident mkobj.c:528
+rng rnd(2)=1 @next_ident mkobj.c:528
+rng rnd(2)=1 @next_ident mkobj.c:528
+rng rnd(2)=2 @next_ident mkobj.c:528
 word hliquid "liquid rainbow" @ waterbody_name(pager.c:572)
 rng rn2(10)=4 @boulder_hits_pool do.c:61
 msg There is a large splash as the boulder falls into the molten liquid rainbow.
 word hliquid "cough syrup" @ boulder_hits_pool(do.c:136)
 msg You are hit by molten cough syrup!
 rng d(3,6)=8 @boulder_hits_pool do.c:138
-rng rnd(2)=2 @next_ident mkobj.c:521
-rng rnd(2)=2 @next_ident mkobj.c:521
+rng rnd(2)=2 @next_ident mkobj.c:528
+rng rnd(2)=2 @next_ident mkobj.c:528
 msg You are hit by a boulder!
 rng rnd(20)=6 @dmgval weapon.c:265
 rng rn2(19)=5 @exercise attrib.c:509
-rng rn2(70)=31 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=89 @regen_hp allmain.c:662
-rng rn2(70)=2 @moveloop_core allmain.c:360
+rng rn2(70)=31 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=89 @regen_hp allmain.c:684
+rng rn2(70)=2 @moveloop_core allmain.c:376
 sq 9 4 pile=[{"o_id":53,"otyp":475,"quan":1,"spe":0,"corpsenm":0,"owt":6000,"known":1,"dknown":1,"age":1}]
 sq 10 4 pile=[{"o_id":57,"otyp":475,"quan":1,"spe":0,"corpsenm":0,"owt":6000,"known":1,"dknown":1,"age":1}]
 sq 11 4 pile=[{"o_id":59,"otyp":475,"quan":1,"spe":0,"corpsenm":0,"owt":6000,"known":1,"dknown":1,"age":1}]
@@ -115,7 +115,7 @@ sq 10 6 pile=[{"o_id":58,"otyp":475,"quan":1,"spe":0,"corpsenm":0,"owt":6000,"kn
 sq 11 6 pile=[{"o_id":62,"otyp":475,"quan":1,"spe":0,"corpsenm":0,"owt":6000,"known":1,"dknown":1,"age":1}]
 hero hp=876 moves=2 ident=66 props=[[2,0,0,352321536],[23,0,0,99]] track={"cnt":1,"pnt":1,"sq":[[10,5]]} pack=[]
 cmd key s
-rng rn2(70)=12 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=14 @regen_hp allmain.c:662
-rng rn2(70)=49 @moveloop_core allmain.c:360
+rng rn2(70)=12 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=14 @regen_hp allmain.c:684
+rng rn2(70)=49 @moveloop_core allmain.c:376
 hero hp=877 moves=3 props=[[2,0,0,352321536],[23,0,0,98]] track={"cnt":2,"pnt":2,"sq":[[10,5],[10,5]]}

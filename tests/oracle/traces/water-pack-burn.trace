@@ -24,6 +24,7 @@
 # debug_flags: mongen=off hunger=off
 # seed: 544627900
 # now: 1797163200
+# script-hash: b9f5b98118edcb98
 # end-St: 17
 # end-Dx: 14
 # end-Co: 16
@@ -65,6 +66,7 @@ level row 18 typ=20202P{77}20 flags=0O0800{68}0100{8}08 bits=000006{77}00 seenv=
 level row 19 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
 level row 20 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
 level doors n=0
+level dest updest=[10,5,10,5,-1,-1,-1,-1] dndest=[10,5,10,5,-1,-1,-1,-1]
 level stair 70,18 up=1 ladder=0 to=7,5 traversed=0
 level floor
 level regions n=0 list=[]
@@ -79,19 +81,19 @@ cmd yn a
 ask In what direction?
 cmd yn l
 rng rn2(19)=5 @exercise attrib.c:509
-rng rn2(7)=2 @dobuzz zap.c:4824
-rng rnd(5)=3 @zap_over_floor zap.c:5187
+rng rn2(7)=2 @dobuzz zap.c:4874
+rng rnd(5)=3 @zap_over_floor zap.c:5237
 rng rn2(4)=1 @create_gas_cloud region.c:1255
 rng rn2(3)=1 @create_gas_cloud region.c:1255
 rng rn2(2)=0 @create_gas_cloud region.c:1255
 rng rn2(1)=0 @create_gas_cloud region.c:1255
 rng rn2(3)=2 @create_gas_cloud region.c:1303
 msg You are enveloped in a cloud of steam!
-rng rnd(5)=1 @zap_over_floor zap.c:5187
+rng rnd(5)=1 @zap_over_floor zap.c:5237
 rng rn2(3)=0 @create_gas_cloud region.c:1303
 rng rn2(19)=17 @exercise attrib.c:509
-rng rn2(70)=11 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(82)=80 @moveloop_core allmain.c:360
+rng rn2(70)=11 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=80 @moveloop_core allmain.c:376
 sq 11 4 region={"gas":0,"glyph":4024,"ttl":5}
 sq 10 5 region={"gas":0,"glyph":4024,"ttl":5}
 sq 11 5 region={"gas":0,"glyph":4024,"ttl":5}
@@ -99,8 +101,8 @@ sq 12 5 region={"gas":0,"glyph":4024,"ttl":3}
 level regions n=2 list=[{"box":[10,4,11,5],"rects":[[11,5,11,5],[10,5,10,5],[11,4,11,4]],"attach_2_u":0,"attach_2_m":0,"ttl":5,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":1,"visible":1,"glyph":4024,"arg":0,"monsters":[]},{"box":[12,5,12,5],"rects":[[12,5,12,5]],"attach_2_u":0,"attach_2_m":0,"ttl":3,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":0,"visible":1,"glyph":4024,"arg":0,"monsters":[]}]
 hero moves=2 track={"cnt":1,"pnt":1,"sq":[[10,5]]} pack=[{"o_id":38,"otyp":430,"quan":1,"spe":7,"corpsenm":-1,"owt":7,"dknown":1,"age":1,"invlet":97}]
 cmd key s
-rng rn2(70)=26 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(82)=24 @moveloop_core allmain.c:360
+rng rn2(70)=26 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=24 @moveloop_core allmain.c:376
 sq 11 4 region={"gas":0,"glyph":4024,"ttl":4}
 sq 10 5 region={"gas":0,"glyph":4024,"ttl":4}
 sq 11 5 region={"gas":0,"glyph":4024,"ttl":4}

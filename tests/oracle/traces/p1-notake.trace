@@ -78,30 +78,30 @@ cmd key l
 msg You try to feel what is lying here on the floor.
 msg You feel here an apple.
 msg You are physically incapable of picking anything up.
-rng rn2(70)=5 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(82)=74 @moveloop_core allmain.c:360
-rng rn2(70)=19 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(82)=34 @moveloop_core allmain.c:360
-rng rn2(70)=13 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(82)=56 @moveloop_core allmain.c:360
-rng rn2(70)=50 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(82)=35 @moveloop_core allmain.c:360
-rng rn2(70)=32 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(82)=45 @moveloop_core allmain.c:360
-rng rn2(70)=53 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(82)=61 @moveloop_core allmain.c:360
-rng rn2(70)=30 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(82)=18 @moveloop_core allmain.c:360
-rng rn2(70)=55 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(82)=40 @moveloop_core allmain.c:360
-rng rn2(70)=54 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(82)=3 @moveloop_core allmain.c:360
-rng rn2(70)=43 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(82)=79 @moveloop_core allmain.c:360
-rng rn2(70)=36 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(82)=27 @moveloop_core allmain.c:360
-rng rn2(70)=2 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(82)=56 @moveloop_core allmain.c:360
-rng rn2(70)=53 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(82)=46 @moveloop_core allmain.c:360
+rng rn2(70)=5 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=74 @moveloop_core allmain.c:376
+rng rn2(70)=19 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=34 @moveloop_core allmain.c:376
+rng rn2(70)=13 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=56 @moveloop_core allmain.c:376
+rng rn2(70)=50 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=35 @moveloop_core allmain.c:376
+rng rn2(70)=32 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=45 @moveloop_core allmain.c:376
+rng rn2(70)=53 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=61 @moveloop_core allmain.c:376
+rng rn2(70)=30 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=18 @moveloop_core allmain.c:376
+rng rn2(70)=55 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=40 @moveloop_core allmain.c:376
+rng rn2(70)=54 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=3 @moveloop_core allmain.c:376
+rng rn2(70)=43 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=79 @moveloop_core allmain.c:376
+rng rn2(70)=36 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=27 @moveloop_core allmain.c:376
+rng rn2(70)=2 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=56 @moveloop_core allmain.c:376
+rng rn2(70)=53 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=46 @moveloop_core allmain.c:376
 hero x=11 moves=14 umovement=12 ux0=10 uy0=5 track={"cnt":13,"pnt":13,"sq":[[11,5],[11,5],[11,5],[11,5],[11,5],[11,5],[11,5],[11,5],[11,5],[11,5],[11,5],[11,5],[11,5]]}

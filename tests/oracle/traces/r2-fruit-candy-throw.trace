@@ -75,42 +75,42 @@ hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=17 luck=0 uluck=0 mo
 cmd key ^W
 ask For what do you wish?
 cmd line candy bar
-rng rn2(14)=9 @rnd_otyp_by_namedesc objnam.c:3522
-rng rnd(2)=1 @next_ident mkobj.c:521
-rng rn2(12)=5 @assign_candy_wrapper read.c:308
-rng rn2(6)=5 @mksobj_init mkobj.c:971
+rng rn2(14)=9 @rnd_otyp_by_namedesc objnam.c:3583
+rng rnd(2)=1 @next_ident mkobj.c:528
+rng rn2(12)=5 @assign_candy_wrapper read.c:309
+rng rn2(6)=5 @mksobj_init mkobj.c:978
 msg a - a candy bar.
-rng rn2(100)=14 @makewish zap.c:6422
+rng rn2(100)=14 @makewish zap.c:6470
 hero ident=48 pack=[{"o_id":47,"otyp":288,"quan":1,"spe":6,"corpsenm":-1,"owt":2,"known":1,"dknown":1,"age":1,"invlet":97}]
 cmd key ^W
 ask For what do you wish?
 cmd line candy bar
-rng rn2(14)=8 @rnd_otyp_by_namedesc objnam.c:3522
-rng rnd(2)=2 @next_ident mkobj.c:521
-rng rn2(12)=2 @assign_candy_wrapper read.c:308
-rng rn2(6)=2 @mksobj_init mkobj.c:971
+rng rn2(14)=8 @rnd_otyp_by_namedesc objnam.c:3583
+rng rnd(2)=2 @next_ident mkobj.c:528
+rng rn2(12)=2 @assign_candy_wrapper read.c:309
+rng rn2(6)=2 @mksobj_init mkobj.c:978
 msg b - a candy bar.
-rng rn2(100)=82 @makewish zap.c:6422
+rng rn2(100)=82 @makewish zap.c:6470
 hero ident=50 pack=[{"o_id":47,"otyp":288,"quan":1,"spe":6,"corpsenm":-1,"owt":2,"known":1,"dknown":1,"age":1,"invlet":97},{"o_id":48,"otyp":288,"quan":1,"spe":3,"corpsenm":-1,"owt":2,"known":1,"dknown":1,"age":1,"invlet":98}]
 cmd key t
 ask What do you want to throw? [*]
 cmd yn a
 ask In what direction?
 cmd yn l
-rng rn2(100)=85 @obj_resists zap.c:1470
-rng rn2(70)=37 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(73)=71 @moveloop_core allmain.c:360
+rng rn2(100)=85 @obj_resists zap.c:1492
+rng rn2(70)=37 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(73)=71 @moveloop_core allmain.c:376
 sq 18 5 pile=[{"o_id":47,"otyp":288,"quan":1,"spe":6,"corpsenm":-1,"owt":2,"known":1,"dknown":1,"age":1,"invlet":97}]
 hero moves=2 track={"cnt":1,"pnt":1,"sq":[[10,5]]} pack=[{"o_id":48,"otyp":288,"quan":1,"spe":3,"corpsenm":-1,"owt":2,"known":1,"dknown":1,"age":1,"invlet":98}]
 cmd key ^W
 ask For what do you wish?
 cmd line cursed candy bar
-rng rn2(14)=4 @rnd_otyp_by_namedesc objnam.c:3522
-rng rnd(2)=2 @next_ident mkobj.c:521
-rng rn2(12)=7 @assign_candy_wrapper read.c:308
-rng rn2(6)=0 @mksobj_init mkobj.c:971
+rng rn2(14)=4 @rnd_otyp_by_namedesc objnam.c:3583
+rng rnd(2)=2 @next_ident mkobj.c:528
+rng rn2(12)=7 @assign_candy_wrapper read.c:309
+rng rn2(6)=0 @mksobj_init mkobj.c:978
 msg c - a candy bar.
-rng rn2(100)=69 @makewish zap.c:6422
+rng rn2(100)=69 @makewish zap.c:6470
 hero ident=52 pack=[{"o_id":48,"otyp":288,"quan":1,"spe":3,"corpsenm":-1,"owt":2,"known":1,"dknown":1,"age":1,"invlet":98},{"o_id":50,"otyp":288,"quan":1,"spe":8,"corpsenm":-1,"owt":2,"cursed":1,"known":1,"dknown":1,"age":2,"invlet":99}]
 cmd key i
 menu Comestibles

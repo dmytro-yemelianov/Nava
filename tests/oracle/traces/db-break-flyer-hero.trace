@@ -24,6 +24,7 @@
 # debug_flags: mongen=on hunger=off
 # seed: 3388890815
 # now: 1797163200
+# script-hash: 27f8755ce120ed0c
 # end-St: 17
 # end-Dx: 11
 # end-Co: 18
@@ -78,42 +79,42 @@ ask In what direction?
 cmd yn >
 rng rn2(19)=15 @exercise attrib.c:509
 msg The drawbridge collapses into the moat!
-rng rn2(6)=4 @destroy_drawbridge dbridge.c:949
-rng rn2(2)=1 @destroy_drawbridge dbridge.c:953
-rng rn2(2)=0 @destroy_drawbridge dbridge.c:953
-rng rnd(2)=2 @next_ident mkobj.c:521
-rng rn2(100)=26 @mkobj_erosions mkobj.c:202
-rng rn2(80)=55 @mkobj_erosions mkobj.c:205
-rng rn2(80)=24 @mkobj_erosions mkobj.c:211
-rng rn2(1000)=899 @mkobj_erosions mkobj.c:219
+rng rn2(6)=4 @destroy_drawbridge dbridge.c:961
+rng rn2(2)=1 @destroy_drawbridge dbridge.c:965
+rng rn2(2)=0 @destroy_drawbridge dbridge.c:965
+rng rnd(2)=2 @next_ident mkobj.c:528
+rng rn2(100)=26 @mkobj_erosions mkobj.c:203
+rng rn2(80)=55 @mkobj_erosions mkobj.c:206
+rng rn2(80)=24 @mkobj_erosions mkobj.c:212
+rng rn2(1000)=899 @mkobj_erosions mkobj.c:220
 rng rn2(8)=7 @scatter explode.c:847
 rng rnd(1)=1 @scatter explode.c:853
-rng rn2(2)=1 @destroy_drawbridge dbridge.c:953
-rng rn2(2)=0 @destroy_drawbridge dbridge.c:953
-rng rnd(2)=1 @next_ident mkobj.c:521
-rng rn2(100)=40 @mkobj_erosions mkobj.c:202
-rng rn2(80)=20 @mkobj_erosions mkobj.c:205
-rng rn2(80)=29 @mkobj_erosions mkobj.c:211
-rng rn2(1000)=771 @mkobj_erosions mkobj.c:219
+rng rn2(2)=1 @destroy_drawbridge dbridge.c:965
+rng rn2(2)=0 @destroy_drawbridge dbridge.c:965
+rng rnd(2)=1 @next_ident mkobj.c:528
+rng rn2(100)=40 @mkobj_erosions mkobj.c:203
+rng rn2(80)=20 @mkobj_erosions mkobj.c:206
+rng rn2(80)=29 @mkobj_erosions mkobj.c:212
+rng rn2(1000)=771 @mkobj_erosions mkobj.c:220
 rng rn2(8)=6 @scatter explode.c:847
 rng rnd(1)=1 @scatter explode.c:853
-rng rn2(20)=5 @water_damage trap.c:4774
-rng rn2(2)=1 @destroy_drawbridge dbridge.c:953
-rng rn2(2)=1 @destroy_drawbridge dbridge.c:953
-rng rnd(2)=2 @next_ident mkobj.c:521
-rng rn2(100)=63 @mkobj_erosions mkobj.c:202
-rng rn2(80)=11 @mkobj_erosions mkobj.c:205
-rng rn2(80)=2 @mkobj_erosions mkobj.c:211
-rng rn2(1000)=170 @mkobj_erosions mkobj.c:219
+rng rn2(20)=5 @water_damage trap.c:4792
+rng rn2(2)=1 @destroy_drawbridge dbridge.c:965
+rng rn2(2)=1 @destroy_drawbridge dbridge.c:965
+rng rnd(2)=2 @next_ident mkobj.c:528
+rng rn2(100)=63 @mkobj_erosions mkobj.c:203
+rng rn2(80)=11 @mkobj_erosions mkobj.c:206
+rng rn2(80)=2 @mkobj_erosions mkobj.c:212
+rng rn2(1000)=170 @mkobj_erosions mkobj.c:220
 rng rn2(8)=1 @scatter explode.c:847
 rng rnd(1)=1 @scatter explode.c:853
-rng rn2(2)=1 @destroy_drawbridge dbridge.c:953
-rng rn2(2)=0 @destroy_drawbridge dbridge.c:953
-rng rnd(2)=2 @next_ident mkobj.c:521
-rng rn2(100)=73 @mkobj_erosions mkobj.c:202
-rng rn2(80)=71 @mkobj_erosions mkobj.c:205
-rng rn2(80)=7 @mkobj_erosions mkobj.c:211
-rng rn2(1000)=734 @mkobj_erosions mkobj.c:219
+rng rn2(2)=1 @destroy_drawbridge dbridge.c:965
+rng rn2(2)=0 @destroy_drawbridge dbridge.c:965
+rng rnd(2)=2 @next_ident mkobj.c:528
+rng rn2(100)=73 @mkobj_erosions mkobj.c:203
+rng rn2(80)=71 @mkobj_erosions mkobj.c:206
+rng rn2(80)=7 @mkobj_erosions mkobj.c:212
+rng rn2(1000)=734 @mkobj_erosions mkobj.c:220
 rng rn2(8)=1 @scatter explode.c:847
 rng rnd(1)=1 @scatter explode.c:853
 rng rnd(8)=5 @e_missed dbridge.c:524
@@ -123,9 +124,9 @@ cmd yn n
 msg OK, so you don't die.
 rng rnd(8)=2 @e_missed dbridge.c:524
 rng rn2(19)=16 @exercise attrib.c:509
-rng rn2(70)=63 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=27 @regen_hp allmain.c:662
-rng rn2(73)=26 @moveloop_core allmain.c:360
+rng rn2(70)=63 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=27 @regen_hp allmain.c:684
+rng rn2(73)=26 @moveloop_core allmain.c:376
 msg You survived that attempt on your life.
 sq 10 4 pile=[{"o_id":73,"otyp":478,"quan":1,"spe":0,"corpsenm":-1,"owt":120,"known":1,"dknown":1,"age":2},{"o_id":71,"otyp":478,"quan":1,"spe":0,"corpsenm":-1,"owt":120,"known":1,"dknown":1,"age":2}]
 sq 11 5 typ=17 flags=0
@@ -133,7 +134,7 @@ sq 10 6 pile=[{"o_id":68,"otyp":478,"quan":1,"spe":0,"corpsenm":-1,"owt":120,"kn
 sq 11 6 pile=[{"o_id":70,"otyp":478,"quan":1,"spe":0,"corpsenm":-1,"owt":120,"oeroded":1,"known":1,"dknown":1,"age":2}]
 hero hp=140 moves=3 ident=75 track={"cnt":2,"pnt":2,"sq":[[9,5],[11,5]]} pack=[{"o_id":65,"otyp":417,"quan":1,"spe":4,"corpsenm":-1,"owt":7,"dknown":1,"age":1,"invlet":97},{"o_id":66,"otyp":183,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"dknown":1,"age":1,"owornmask":131072,"invlet":98}]
 cmd key s
-rng rn2(70)=11 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=61 @regen_hp allmain.c:662
-rng rn2(73)=68 @moveloop_core allmain.c:360
+rng rn2(70)=11 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=61 @regen_hp allmain.c:684
+rng rn2(73)=68 @moveloop_core allmain.c:376
 hero moves=4 track={"cnt":3,"pnt":3,"sq":[[9,5],[11,5],[11,5]]}

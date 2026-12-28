@@ -72,369 +72,364 @@ level floor
 level regions n=0 list=[]
 level timers n=0 list=[]
 mon 57 mnum=12 species=12 cham=-1 x=11 y=5 mux=0 muy=0 mhp=200 mhpmax=200 m_lev=0 movement=0 mtame=0 mpeaceful=0 malign=0 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] meverseen=1
-hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=16 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=59 umovement=3 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=58 umonster=342 ac=8 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=0 ux0=74 uy0=15 uz0=0,1 uinwater=0 ulycn=-1 mfemale=1 uexp=0 uen=500 uenmax=500 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 multi=0 mon_moving=0 int=10 wis=8 dex=14 con=17 cha=10 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[2,0,0,83886080],[7,0,0,268435456],[8,0,0,268435456],[15,0,0,268435456]] track={"cnt":0,"pnt":0,"sq":[]} spells=[] skills=[[1,2,4,20],[3,1,4,0],[4,1,3,0],[5,1,3,0],[6,1,3,0],[7,1,4,0],[8,1,4,0],[9,1,2,0],[14,1,4,0],[15,1,2,0],[16,1,3,0],[17,2,4,20],[18,1,2,0],[19,1,3,0],[21,1,2,0],[28,1,2,0],[33,1,2,0],[35,1,4,0],[36,1,3,0],[37,1,3,0]] weaponslots=0 skillsadvanced=0 mh=600 mhmax=600 mtimedone=900 ulevelmax=1 macurr=[16,10,8,14,17,10] mamax=[16,10,8,14,17,10] amax=[18,10,8,14,17,10] uhpinc=[16] ueninc=[2] uspellprot=0 usptime=0 uspmtime=0 ugifts=0 lastinvnr=51 umconf=0 unweapon=0 ucreamed=0 ugallop=0 hitmon=0 snickersnee_turn=0 hero_seq=8 stethoscope_seq=0 bcrestriction=0 trapinfo={"tobj":0,"tx":0,"ty":0,"time_needed":0,"force_bungle":0} leader_m_id=0 leader_is_dead=0 got_thanks=0 qcompleted=0 pack=[]
+hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=16 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=58 umovement=3 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=58 umonster=342 ac=8 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=0 ux0=74 uy0=15 uz0=0,1 uinwater=0 ulycn=-1 mfemale=1 uexp=0 uen=500 uenmax=500 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 multi=0 mon_moving=0 int=10 wis=8 dex=14 con=17 cha=10 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[2,0,0,83886080],[7,0,0,268435456],[8,0,0,268435456],[15,0,0,268435456]] track={"cnt":0,"pnt":0,"sq":[]} spells=[] skills=[[1,2,4,20],[3,1,4,0],[4,1,3,0],[5,1,3,0],[6,1,3,0],[7,1,4,0],[8,1,4,0],[9,1,2,0],[14,1,4,0],[15,1,2,0],[16,1,3,0],[17,2,4,20],[18,1,2,0],[19,1,3,0],[21,1,2,0],[28,1,2,0],[33,1,2,0],[35,1,4,0],[36,1,3,0],[37,1,3,0]] weaponslots=0 skillsadvanced=0 mh=600 mhmax=600 mtimedone=900 ulevelmax=1 macurr=[16,10,8,14,17,10] mamax=[16,10,8,14,17,10] amax=[18,10,8,14,17,10] uhpinc=[16] ueninc=[2] uspellprot=0 usptime=0 uspmtime=0 ugifts=0 lastinvnr=51 umconf=0 unweapon=0 ucreamed=0 ugallop=0 hitmon=0 snickersnee_turn=0 hero_seq=8 stethoscope_seq=0 bcrestriction=0 trapinfo={"tobj":0,"tx":0,"ty":0,"time_needed":0,"force_bungle":0} leader_m_id=0 leader_is_dead=0 got_thanks=0 qcompleted=0 pack=[]
 vitals 12 born=1 died=0 flags=0
 cmd key l
 msg Wait!  There's something there you can't see!
-rng rn2(12)=1 @mcalcmove mon.c:1164
-rng rn2(70)=23 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(82)=37 @moveloop_core allmain.c:360
-rng rn2(5)=3 @distfleeck monmove.c:538
-rng rnd(20)=13 @mattacku mhitu.c:810
+rng rn2(12)=9 @mcalcmove mon.c:1164
+rng rn2(70)=69 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=51 @moveloop_core allmain.c:376
+rng rn2(5)=2 @distfleeck monmove.c:539
+rng rnd(20)=6 @mattacku mhitu.c:810
 rng d(1,2)=2 @hitmu mhitu.c:1191
 msg It bites!
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=3 @mhitm_knockback uhitm.c:5269
-rng d(3,6)=6 @passiveum mhitu.c:2460
-rng rn2(2)=1 @passiveum mhitu.c:2469
-rng rn2(30)=9 @passiveum mhitu.c:2481
-rng rn2(6)=3 @passiveum mhitu.c:2483
-rng rn2(12)=11 @mcalcmove mon.c:1164
-rng rn2(70)=12 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(82)=7 @moveloop_core allmain.c:360
-rng rn2(5)=0 @distfleeck monmove.c:538
-rng rnd(20)=14 @mattacku mhitu.c:810
-rng d(1,2)=1 @hitmu mhitu.c:1191
-msg It bites!
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=4 @mhitm_knockback uhitm.c:5269
-rng d(3,6)=8 @passiveum mhitu.c:2460
-rng rn2(2)=0 @passiveum mhitu.c:2469
-msg It is splashed by your acid!
-rng rn2(30)=24 @passiveum mhitu.c:2481
-rng rn2(6)=1 @passiveum mhitu.c:2483
-rng rn2(12)=5 @mcalcmove mon.c:1164
-rng rn2(70)=20 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(82)=4 @moveloop_core allmain.c:360
-rng rn2(5)=1 @distfleeck monmove.c:538
-rng rnd(20)=13 @mattacku mhitu.c:810
-rng d(1,2)=1 @hitmu mhitu.c:1191
-msg It bites!
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=2 @mhitm_knockback uhitm.c:5269
-rng d(3,6)=8 @passiveum mhitu.c:2460
-rng rn2(2)=0 @passiveum mhitu.c:2469
-msg It is splashed by your acid!
-rng rn2(30)=26 @passiveum mhitu.c:2481
-rng rn2(6)=2 @passiveum mhitu.c:2483
-rng rn2(12)=7 @mcalcmove mon.c:1164
-rng rn2(70)=39 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(82)=5 @moveloop_core allmain.c:360
-rng rn2(5)=0 @distfleeck monmove.c:538
-rng rnd(20)=9 @mattacku mhitu.c:810
-rng d(1,2)=1 @hitmu mhitu.c:1191
-msg It bites!
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=3 @mhitm_knockback uhitm.c:5269
-rng d(3,6)=13 @passiveum mhitu.c:2460
-rng rn2(2)=0 @passiveum mhitu.c:2469
-msg It is splashed by your acid!
-rng rn2(30)=14 @passiveum mhitu.c:2481
-rng rn2(6)=0 @passiveum mhitu.c:2483
-rng rn2(12)=5 @mcalcmove mon.c:1164
-rng rn2(70)=2 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(82)=1 @moveloop_core allmain.c:360
-mon 57 mux=10 muy=5 mhp=171 movement=12
-hero moves=6 umovement=12 ux0=10 uy0=5 track={"cnt":5,"pnt":5,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5]]} mh=595 mtimedone=895 hero_seq=49
-cmd key l
-rng rnd(20)=16 @hmonas uhitm.c:5773
-msg You miss it.
-rng rn2(3)=1 @passive uhitm.c:6019
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=3 @mhitm_knockback uhitm.c:5269
-rng rn2(5)=4 @distfleeck monmove.c:538
-rng rnd(20)=14 @mattacku mhitu.c:810
-rng d(1,2)=1 @hitmu mhitu.c:1191
-msg It bites!
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=3 @mhitm_knockback uhitm.c:5269
-rng d(3,6)=9 @passiveum mhitu.c:2460
-rng rn2(2)=1 @passiveum mhitu.c:2469
-rng rn2(30)=15 @passiveum mhitu.c:2481
-rng rn2(6)=4 @passiveum mhitu.c:2483
-rng rn2(12)=4 @mcalcmove mon.c:1164
-rng rn2(70)=41 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(82)=55 @moveloop_core allmain.c:360
-rng rn2(5)=4 @distfleeck monmove.c:538
-rng rnd(20)=1 @mattacku mhitu.c:810
-rng d(1,2)=2 @hitmu mhitu.c:1191
-msg It bites!
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=1 @mhitm_knockback uhitm.c:5269
-rng d(3,6)=7 @passiveum mhitu.c:2460
-rng rn2(2)=0 @passiveum mhitu.c:2469
-msg It is splashed by your acid!
-rng rn2(30)=29 @passiveum mhitu.c:2481
-rng rn2(6)=3 @passiveum mhitu.c:2483
-rng rn2(12)=1 @mcalcmove mon.c:1164
-rng rn2(70)=20 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(82)=42 @moveloop_core allmain.c:360
-rng rn2(5)=0 @distfleeck monmove.c:538
-rng rnd(20)=5 @mattacku mhitu.c:810
-rng d(1,2)=1 @hitmu mhitu.c:1191
-msg It bites!
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=5 @mhitm_knockback uhitm.c:5269
-rng d(3,6)=6 @passiveum mhitu.c:2460
-rng rn2(2)=1 @passiveum mhitu.c:2469
-rng rn2(30)=29 @passiveum mhitu.c:2481
-rng rn2(6)=1 @passiveum mhitu.c:2483
-rng rn2(12)=7 @mcalcmove mon.c:1164
-rng rn2(70)=53 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(82)=39 @moveloop_core allmain.c:360
-rng rn2(5)=2 @distfleeck monmove.c:538
-rng rnd(20)=20 @mattacku mhitu.c:810
-msg It misses!
-rng rn2(12)=6 @mcalcmove mon.c:1164
-rng rn2(70)=50 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(82)=21 @moveloop_core allmain.c:360
-mon 57 mhp=164
-hero moves=10 track={"cnt":9,"pnt":9,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]} mh=591 mtimedone=891 hero_seq=81
-cmd key l
-rng rnd(20)=6 @hmonas uhitm.c:5773
-rng d(3,6)=9 @gulpum uhitm.c:4962
-msg You engulf it!
-msg It is covered with your goo!
-msg You expel it!
-rng rn2(3)=1 @passive uhitm.c:6019
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=5 @mhitm_knockback uhitm.c:5269
-rng rn2(5)=1 @distfleeck monmove.c:538
-rng rnd(20)=10 @mattacku mhitu.c:810
-rng d(1,2)=2 @hitmu mhitu.c:1191
-msg It bites!
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=5 @mhitm_knockback uhitm.c:5269
-rng d(3,6)=6 @passiveum mhitu.c:2460
-rng rn2(2)=0 @passiveum mhitu.c:2469
-msg It is splashed by your acid!
-rng rn2(30)=17 @passiveum mhitu.c:2481
-rng rn2(6)=4 @passiveum mhitu.c:2483
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=0 @mhitm_knockback uhitm.c:5286
+rng d(3,6)=9 @passiveum mhitu.c:2467
+rng rn2(2)=1 @passiveum mhitu.c:2476
+rng rn2(30)=21 @passiveum mhitu.c:2488
+rng rn2(6)=5 @passiveum mhitu.c:2490
 rng rn2(12)=0 @mcalcmove mon.c:1164
-rng rn2(70)=33 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(82)=38 @moveloop_core allmain.c:360
-rng rn2(5)=1 @distfleeck monmove.c:538
-rng rnd(20)=1 @mattacku mhitu.c:810
-rng d(1,2)=2 @hitmu mhitu.c:1191
-msg It bites!
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=0 @mhitm_knockback uhitm.c:5269
-rng d(3,6)=8 @passiveum mhitu.c:2460
-rng rn2(2)=1 @passiveum mhitu.c:2469
-rng rn2(30)=22 @passiveum mhitu.c:2481
-rng rn2(6)=4 @passiveum mhitu.c:2483
+rng rn2(70)=45 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=43 @moveloop_core allmain.c:376
+rng rn2(5)=3 @distfleeck monmove.c:539
+rng rnd(20)=19 @mattacku mhitu.c:810
+msg It misses!
 rng rn2(12)=4 @mcalcmove mon.c:1164
-rng rn2(70)=54 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(82)=34 @moveloop_core allmain.c:360
-rng rn2(5)=2 @distfleeck monmove.c:538
-rng rnd(20)=11 @mattacku mhitu.c:810
-rng d(1,2)=2 @hitmu mhitu.c:1191
-msg It bites!
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=4 @mhitm_knockback uhitm.c:5269
-rng d(3,6)=7 @passiveum mhitu.c:2460
-rng rn2(2)=0 @passiveum mhitu.c:2469
-msg It is splashed by your acid!
-rng rn2(30)=22 @passiveum mhitu.c:2481
-rng rn2(6)=0 @passiveum mhitu.c:2483
-rng rn2(12)=9 @mcalcmove mon.c:1164
-rng rn2(70)=45 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(82)=16 @moveloop_core allmain.c:360
-rng rn2(5)=2 @distfleeck monmove.c:538
-rng rnd(20)=6 @mattacku mhitu.c:810
+rng rn2(70)=26 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=70 @moveloop_core allmain.c:376
+rng rn2(5)=4 @distfleeck monmove.c:539
+rng rnd(20)=8 @mattacku mhitu.c:810
 rng d(1,2)=1 @hitmu mhitu.c:1191
 msg It bites!
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=0 @mhitm_knockback uhitm.c:5269
-rng d(3,6)=11 @passiveum mhitu.c:2460
-rng rn2(2)=1 @passiveum mhitu.c:2469
-rng rn2(30)=19 @passiveum mhitu.c:2481
-rng rn2(6)=4 @passiveum mhitu.c:2483
-rng rn2(12)=9 @mcalcmove mon.c:1164
-rng rn2(70)=68 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(82)=25 @moveloop_core allmain.c:360
-mon 57 mhp=142
-hero moves=14 track={"cnt":13,"pnt":13,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]} mh=584 mtimedone=887 hero_seq=113
-cmd key l
-rng rnd(20)=5 @hmonas uhitm.c:5773
-rng d(3,6)=10 @gulpum uhitm.c:4962
-msg You engulf it!
-msg It is covered with your goo!
-msg You expel it!
-rng rn2(3)=0 @passive uhitm.c:6019
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=5 @mhitm_knockback uhitm.c:5269
-rng rn2(5)=0 @distfleeck monmove.c:538
-rng rnd(20)=18 @mattacku mhitu.c:810
-msg It just misses!
-rng rn2(12)=4 @mcalcmove mon.c:1164
-rng rn2(70)=19 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(82)=6 @moveloop_core allmain.c:360
-rng rn2(5)=2 @distfleeck monmove.c:538
-rng rnd(20)=6 @mattacku mhitu.c:810
-rng d(1,2)=1 @hitmu mhitu.c:1191
-msg It bites!
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=4 @mhitm_knockback uhitm.c:5269
-rng d(3,6)=12 @passiveum mhitu.c:2460
-rng rn2(2)=0 @passiveum mhitu.c:2469
-msg It is splashed by your acid!
-rng rn2(30)=10 @passiveum mhitu.c:2481
-rng rn2(6)=3 @passiveum mhitu.c:2483
-rng rn2(12)=3 @mcalcmove mon.c:1164
-rng rn2(70)=64 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(82)=20 @moveloop_core allmain.c:360
-rng rn2(5)=2 @distfleeck monmove.c:538
-rng rnd(20)=13 @mattacku mhitu.c:810
-rng d(1,2)=2 @hitmu mhitu.c:1191
-msg It bites!
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=4 @mhitm_knockback uhitm.c:5269
-rng d(3,6)=14 @passiveum mhitu.c:2460
-rng rn2(2)=0 @passiveum mhitu.c:2469
-msg It is splashed by your acid!
-rng rn2(30)=24 @passiveum mhitu.c:2481
-rng rn2(6)=0 @passiveum mhitu.c:2483
-rng rn2(12)=8 @mcalcmove mon.c:1164
-rng rn2(70)=52 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(82)=58 @moveloop_core allmain.c:360
-rng rn2(5)=0 @distfleeck monmove.c:538
-rng rnd(20)=11 @mattacku mhitu.c:810
-rng d(1,2)=1 @hitmu mhitu.c:1191
-msg It bites!
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=4 @mhitm_knockback uhitm.c:5269
-rng d(3,6)=17 @passiveum mhitu.c:2460
-rng rn2(2)=1 @passiveum mhitu.c:2469
-rng rn2(30)=15 @passiveum mhitu.c:2481
-rng rn2(6)=1 @passiveum mhitu.c:2483
-rng rn2(12)=9 @mcalcmove mon.c:1164
-rng rn2(70)=56 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(82)=66 @moveloop_core allmain.c:360
-mon 57 mhp=106
-hero moves=18 track={"cnt":17,"pnt":17,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]} mh=580 mtimedone=883 hero_seq=145
-cmd key l
-rng rnd(20)=19 @hmonas uhitm.c:5773
-msg You miss it.
-rng rn2(3)=2 @passive uhitm.c:6019
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=1 @mhitm_knockback uhitm.c:5269
-rng rn2(5)=3 @distfleeck monmove.c:538
-rng rnd(20)=7 @mattacku mhitu.c:810
-rng d(1,2)=1 @hitmu mhitu.c:1191
-msg It bites!
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=4 @mhitm_knockback uhitm.c:5269
-rng d(3,6)=5 @passiveum mhitu.c:2460
-rng rn2(2)=1 @passiveum mhitu.c:2469
-rng rn2(30)=6 @passiveum mhitu.c:2481
-rng rn2(6)=3 @passiveum mhitu.c:2483
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=1 @mhitm_knockback uhitm.c:5286
+rng d(3,6)=14 @passiveum mhitu.c:2467
+rng rn2(2)=1 @passiveum mhitu.c:2476
+rng rn2(30)=2 @passiveum mhitu.c:2488
+rng rn2(6)=2 @passiveum mhitu.c:2490
 rng rn2(12)=10 @mcalcmove mon.c:1164
-rng rn2(70)=15 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(82)=60 @moveloop_core allmain.c:360
-rng rn2(5)=0 @distfleeck monmove.c:538
+rng rn2(70)=68 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=2 @moveloop_core allmain.c:376
+rng rn2(5)=2 @distfleeck monmove.c:539
 rng rnd(20)=3 @mattacku mhitu.c:810
 rng d(1,2)=1 @hitmu mhitu.c:1191
 msg It bites!
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=1 @mhitm_knockback uhitm.c:5269
-rng d(3,6)=11 @passiveum mhitu.c:2460
-rng rn2(2)=0 @passiveum mhitu.c:2469
-msg It is splashed by your acid!
-rng rn2(30)=11 @passiveum mhitu.c:2481
-rng rn2(6)=5 @passiveum mhitu.c:2483
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=2 @mhitm_knockback uhitm.c:5286
+rng d(3,6)=14 @passiveum mhitu.c:2467
+rng rn2(2)=1 @passiveum mhitu.c:2476
+rng rn2(30)=28 @passiveum mhitu.c:2488
+rng rn2(6)=0 @passiveum mhitu.c:2490
 rng rn2(12)=8 @mcalcmove mon.c:1164
-rng rn2(70)=20 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(82)=56 @moveloop_core allmain.c:360
-rng rn2(5)=1 @distfleeck monmove.c:538
-rng rnd(20)=6 @mattacku mhitu.c:810
+rng rn2(70)=7 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=19 @moveloop_core allmain.c:376
+mon 57 mux=10 muy=5 movement=12
+hero moves=6 umovement=12 ux0=10 uy0=5 track={"cnt":5,"pnt":5,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5]]} mh=596 mtimedone=895 hero_seq=49
+cmd key l
+rng rnd(20)=17 @hmonas uhitm.c:5790
+msg You miss it.
+rng rn2(3)=1 @passive uhitm.c:6036
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=2 @mhitm_knockback uhitm.c:5286
+rng rn2(5)=0 @distfleeck monmove.c:539
+rng rnd(20)=2 @mattacku mhitu.c:810
+rng d(1,2)=1 @hitmu mhitu.c:1191
+msg It bites!
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=3 @mhitm_knockback uhitm.c:5286
+rng d(3,6)=10 @passiveum mhitu.c:2467
+rng rn2(2)=1 @passiveum mhitu.c:2476
+rng rn2(30)=23 @passiveum mhitu.c:2488
+rng rn2(6)=2 @passiveum mhitu.c:2490
+rng rn2(12)=2 @mcalcmove mon.c:1164
+rng rn2(70)=43 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=10 @moveloop_core allmain.c:376
+rng rn2(5)=4 @distfleeck monmove.c:539
+rng rnd(20)=16 @mattacku mhitu.c:810
 rng d(1,2)=2 @hitmu mhitu.c:1191
 msg It bites!
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=3 @mhitm_knockback uhitm.c:5269
-rng d(3,6)=12 @passiveum mhitu.c:2460
-rng rn2(2)=0 @passiveum mhitu.c:2469
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=4 @mhitm_knockback uhitm.c:5286
+rng d(3,6)=15 @passiveum mhitu.c:2467
+rng rn2(2)=1 @passiveum mhitu.c:2476
+rng rn2(30)=10 @passiveum mhitu.c:2488
+rng rn2(6)=5 @passiveum mhitu.c:2490
+rng rn2(12)=6 @mcalcmove mon.c:1164
+rng rn2(70)=59 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=60 @moveloop_core allmain.c:376
+rng rn2(5)=1 @distfleeck monmove.c:539
+rng rnd(20)=8 @mattacku mhitu.c:810
+rng d(1,2)=1 @hitmu mhitu.c:1191
+msg It bites!
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=3 @mhitm_knockback uhitm.c:5286
+rng d(3,6)=12 @passiveum mhitu.c:2467
+rng rn2(2)=0 @passiveum mhitu.c:2476
 msg It is splashed by your acid!
-rng rn2(30)=24 @passiveum mhitu.c:2481
-rng rn2(6)=1 @passiveum mhitu.c:2483
+rng rn2(30)=24 @passiveum mhitu.c:2488
+rng rn2(6)=4 @passiveum mhitu.c:2490
+rng rn2(12)=10 @mcalcmove mon.c:1164
+rng rn2(70)=51 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=26 @moveloop_core allmain.c:376
+rng rn2(5)=1 @distfleeck monmove.c:539
+rng rnd(20)=7 @mattacku mhitu.c:810
+rng d(1,2)=2 @hitmu mhitu.c:1191
+msg It bites!
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=1 @mhitm_knockback uhitm.c:5286
+rng d(3,6)=8 @passiveum mhitu.c:2467
+rng rn2(2)=0 @passiveum mhitu.c:2476
+msg It is splashed by your acid!
+rng rn2(30)=9 @passiveum mhitu.c:2488
+rng rn2(6)=0 @passiveum mhitu.c:2490
+rng rn2(12)=10 @mcalcmove mon.c:1164
+rng rn2(70)=41 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=11 @moveloop_core allmain.c:376
+mon 57 mhp=180
+hero moves=10 track={"cnt":9,"pnt":9,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]} mh=590 mtimedone=891 hero_seq=81
+cmd key l
+rng rnd(20)=8 @hmonas uhitm.c:5790
+rng d(3,6)=8 @gulpum uhitm.c:4979
+msg You engulf it!
+msg It is covered with your goo!
+msg You expel it!
+rng rn2(3)=1 @passive uhitm.c:6036
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=1 @mhitm_knockback uhitm.c:5286
+rng rn2(5)=4 @distfleeck monmove.c:539
+rng rnd(20)=6 @mattacku mhitu.c:810
+rng d(1,2)=1 @hitmu mhitu.c:1191
+msg It bites!
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=2 @mhitm_knockback uhitm.c:5286
+rng d(3,6)=8 @passiveum mhitu.c:2467
+rng rn2(2)=1 @passiveum mhitu.c:2476
+rng rn2(30)=28 @passiveum mhitu.c:2488
+rng rn2(6)=0 @passiveum mhitu.c:2490
+rng rn2(12)=5 @mcalcmove mon.c:1164
+rng rn2(70)=62 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=45 @moveloop_core allmain.c:376
+rng rn2(5)=0 @distfleeck monmove.c:539
+rng rnd(20)=2 @mattacku mhitu.c:810
+rng d(1,2)=2 @hitmu mhitu.c:1191
+msg It bites!
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=0 @mhitm_knockback uhitm.c:5286
+rng d(3,6)=11 @passiveum mhitu.c:2467
+rng rn2(2)=0 @passiveum mhitu.c:2476
+msg It is splashed by your acid!
+rng rn2(30)=22 @passiveum mhitu.c:2488
+rng rn2(6)=4 @passiveum mhitu.c:2490
+rng rn2(12)=8 @mcalcmove mon.c:1164
+rng rn2(70)=32 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=75 @moveloop_core allmain.c:376
+rng rn2(5)=0 @distfleeck monmove.c:539
+rng rnd(20)=18 @mattacku mhitu.c:810
+msg It just misses!
+rng rn2(12)=8 @mcalcmove mon.c:1164
+rng rn2(70)=40 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=64 @moveloop_core allmain.c:376
+rng rn2(5)=3 @distfleeck monmove.c:539
+rng rnd(20)=9 @mattacku mhitu.c:810
+rng d(1,2)=1 @hitmu mhitu.c:1191
+msg It bites!
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=0 @mhitm_knockback uhitm.c:5286
+rng d(3,6)=9 @passiveum mhitu.c:2467
+rng rn2(2)=1 @passiveum mhitu.c:2476
+rng rn2(30)=25 @passiveum mhitu.c:2488
+rng rn2(6)=4 @passiveum mhitu.c:2490
+rng rn2(12)=1 @mcalcmove mon.c:1164
+rng rn2(70)=22 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=0 @moveloop_core allmain.c:376
+rng rnd(3)=3 @moveloop_core allmain.c:377
+mon 57 mhp=161
+hero moves=14 track={"cnt":13,"pnt":13,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]} mh=586 mtimedone=887 hero_seq=113
+cmd key l
+rng rnd(20)=3 @hmonas uhitm.c:5790
+rng d(3,6)=9 @gulpum uhitm.c:4979
+msg You engulf it!
+msg It is covered with your goo!
+msg You expel it!
+rng rn2(3)=0 @passive uhitm.c:6036
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=1 @mhitm_knockback uhitm.c:5286
+rng rn2(5)=4 @distfleeck monmove.c:539
+rng rnd(20)=8 @mattacku mhitu.c:810
+rng d(1,2)=1 @hitmu mhitu.c:1191
+msg It bites!
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=0 @mhitm_knockback uhitm.c:5286
+rng d(3,6)=11 @passiveum mhitu.c:2467
+rng rn2(2)=1 @passiveum mhitu.c:2476
+rng rn2(30)=4 @passiveum mhitu.c:2488
+rng rn2(6)=1 @passiveum mhitu.c:2490
+rng rn2(12)=6 @mcalcmove mon.c:1164
+rng rn2(70)=27 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=15 @moveloop_core allmain.c:376
+rng rn2(5)=1 @distfleeck monmove.c:539
+rng rnd(20)=13 @mattacku mhitu.c:810
+rng d(1,2)=1 @hitmu mhitu.c:1191
+msg It bites!
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=0 @mhitm_knockback uhitm.c:5286
+rng d(3,6)=11 @passiveum mhitu.c:2467
+rng rn2(2)=1 @passiveum mhitu.c:2476
+rng rn2(30)=15 @passiveum mhitu.c:2488
+rng rn2(6)=0 @passiveum mhitu.c:2490
+rng rn2(12)=10 @mcalcmove mon.c:1164
+rng rn2(70)=57 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=12 @moveloop_core allmain.c:376
+rng rn2(5)=4 @distfleeck monmove.c:539
+rng rnd(20)=9 @mattacku mhitu.c:810
+rng d(1,2)=1 @hitmu mhitu.c:1191
+msg It bites!
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=4 @mhitm_knockback uhitm.c:5286
+rng d(3,6)=9 @passiveum mhitu.c:2467
+rng rn2(2)=0 @passiveum mhitu.c:2476
+msg It is splashed by your acid!
+rng rn2(30)=14 @passiveum mhitu.c:2488
+rng rn2(6)=0 @passiveum mhitu.c:2490
+rng rn2(12)=4 @mcalcmove mon.c:1164
+rng rn2(70)=60 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=20 @moveloop_core allmain.c:376
+rng rn2(5)=4 @distfleeck monmove.c:539
+rng rnd(20)=3 @mattacku mhitu.c:810
+rng d(1,2)=1 @hitmu mhitu.c:1191
+msg It bites!
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=5 @mhitm_knockback uhitm.c:5286
+rng d(3,6)=13 @passiveum mhitu.c:2467
+rng rn2(2)=1 @passiveum mhitu.c:2476
+rng rn2(30)=21 @passiveum mhitu.c:2488
+rng rn2(6)=2 @passiveum mhitu.c:2490
 rng rn2(12)=2 @mcalcmove mon.c:1164
-rng rn2(70)=9 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(82)=4 @moveloop_core allmain.c:360
-rng rn2(5)=4 @distfleeck monmove.c:538
+rng rn2(70)=38 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=73 @moveloop_core allmain.c:376
+mon 57 mhp=143
+hero moves=18 track={"cnt":17,"pnt":17,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]} mh=582 mtimedone=883 hero_seq=145
+cmd key l
+rng rnd(20)=10 @hmonas uhitm.c:5790
+rng d(3,6)=6 @gulpum uhitm.c:4979
+msg You engulf it!
+msg It is covered with your goo!
+msg You expel it!
+rng rn2(3)=2 @passive uhitm.c:6036
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=4 @mhitm_knockback uhitm.c:5286
+rng rn2(5)=1 @distfleeck monmove.c:539
+rng rnd(20)=19 @mattacku mhitu.c:810
+msg It misses!
+rng rn2(12)=0 @mcalcmove mon.c:1164
+rng rn2(70)=51 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=66 @moveloop_core allmain.c:376
+rng rn2(5)=1 @distfleeck monmove.c:539
+rng rnd(20)=11 @mattacku mhitu.c:810
+rng d(1,2)=2 @hitmu mhitu.c:1191
+msg It bites!
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=0 @mhitm_knockback uhitm.c:5286
+rng d(3,6)=9 @passiveum mhitu.c:2467
+rng rn2(2)=1 @passiveum mhitu.c:2476
+rng rn2(30)=26 @passiveum mhitu.c:2488
+rng rn2(6)=1 @passiveum mhitu.c:2490
+rng rn2(12)=11 @mcalcmove mon.c:1164
+rng rn2(70)=18 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=29 @moveloop_core allmain.c:376
+rng rn2(5)=3 @distfleeck monmove.c:539
 rng rnd(20)=17 @mattacku mhitu.c:810
 rng d(1,2)=1 @hitmu mhitu.c:1191
 msg It bites!
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=3 @mhitm_knockback uhitm.c:5269
-rng d(3,6)=16 @passiveum mhitu.c:2460
-rng rn2(2)=1 @passiveum mhitu.c:2469
-rng rn2(30)=14 @passiveum mhitu.c:2481
-rng rn2(6)=4 @passiveum mhitu.c:2483
-rng rn2(12)=0 @mcalcmove mon.c:1164
-rng rn2(70)=53 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(82)=72 @moveloop_core allmain.c:360
-mon 57 mhp=84
-hero moves=22 track={"cnt":21,"pnt":21,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]} mh=576 mtimedone=879 hero_seq=177
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=3 @mhitm_knockback uhitm.c:5286
+rng d(3,6)=16 @passiveum mhitu.c:2467
+rng rn2(2)=1 @passiveum mhitu.c:2476
+rng rn2(30)=27 @passiveum mhitu.c:2488
+rng rn2(6)=4 @passiveum mhitu.c:2490
+rng rn2(12)=8 @mcalcmove mon.c:1164
+rng rn2(70)=56 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=44 @moveloop_core allmain.c:376
+rng rn2(5)=2 @distfleeck monmove.c:539
+rng rnd(20)=7 @mattacku mhitu.c:810
+rng d(1,2)=2 @hitmu mhitu.c:1191
+msg It bites!
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=1 @mhitm_knockback uhitm.c:5286
+rng d(3,6)=7 @passiveum mhitu.c:2467
+rng rn2(2)=1 @passiveum mhitu.c:2476
+rng rn2(30)=15 @passiveum mhitu.c:2488
+rng rn2(6)=5 @passiveum mhitu.c:2490
+rng rn2(12)=11 @mcalcmove mon.c:1164
+rng rn2(70)=1 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=0 @moveloop_core allmain.c:376
+rng rnd(3)=2 @moveloop_core allmain.c:377
+mon 57 mhp=138
+hero moves=22 track={"cnt":21,"pnt":21,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]} mh=578 mtimedone=879 hero_seq=177
 cmd key l
-rng rnd(20)=20 @hmonas uhitm.c:5773
-msg You miss it.
-rng rn2(3)=2 @passive uhitm.c:6019
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=5 @mhitm_knockback uhitm.c:5269
-rng rn2(5)=1 @distfleeck monmove.c:538
+rng rnd(20)=5 @hmonas uhitm.c:5790
+rng d(3,6)=13 @gulpum uhitm.c:4979
+msg You engulf it!
+msg It is covered with your goo!
+msg You expel it!
+rng rn2(3)=2 @passive uhitm.c:6036
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=5 @mhitm_knockback uhitm.c:5286
+rng rn2(5)=1 @distfleeck monmove.c:539
 rng rnd(20)=12 @mattacku mhitu.c:810
 rng d(1,2)=2 @hitmu mhitu.c:1191
 msg It bites!
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=0 @mhitm_knockback uhitm.c:5269
-rng d(3,6)=9 @passiveum mhitu.c:2460
-rng rn2(2)=0 @passiveum mhitu.c:2469
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=0 @mhitm_knockback uhitm.c:5286
+rng d(3,6)=9 @passiveum mhitu.c:2467
+rng rn2(2)=0 @passiveum mhitu.c:2476
 msg It is splashed by your acid!
-rng rn2(30)=29 @passiveum mhitu.c:2481
-rng rn2(6)=5 @passiveum mhitu.c:2483
+rng rn2(30)=29 @passiveum mhitu.c:2488
+rng rn2(6)=5 @passiveum mhitu.c:2490
 rng rn2(12)=10 @mcalcmove mon.c:1164
-rng rn2(70)=51 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(82)=68 @moveloop_core allmain.c:360
-rng rn2(5)=1 @distfleeck monmove.c:538
+rng rn2(70)=51 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=68 @moveloop_core allmain.c:376
+rng rn2(5)=1 @distfleeck monmove.c:539
 rng rnd(20)=4 @mattacku mhitu.c:810
 rng d(1,2)=1 @hitmu mhitu.c:1191
 msg It bites!
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=0 @mhitm_knockback uhitm.c:5269
-rng d(3,6)=5 @passiveum mhitu.c:2460
-rng rn2(2)=1 @passiveum mhitu.c:2469
-rng rn2(30)=5 @passiveum mhitu.c:2481
-rng rn2(6)=5 @passiveum mhitu.c:2483
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=0 @mhitm_knockback uhitm.c:5286
+rng d(3,6)=5 @passiveum mhitu.c:2467
+rng rn2(2)=1 @passiveum mhitu.c:2476
+rng rn2(30)=5 @passiveum mhitu.c:2488
+rng rn2(6)=5 @passiveum mhitu.c:2490
 rng rn2(12)=3 @mcalcmove mon.c:1164
-rng rn2(70)=0 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(82)=3 @moveloop_core allmain.c:360
-rng rn2(5)=2 @distfleeck monmove.c:538
+rng rn2(70)=0 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=3 @moveloop_core allmain.c:376
+rng rn2(5)=2 @distfleeck monmove.c:539
 rng rnd(20)=14 @mattacku mhitu.c:810
 rng d(1,2)=1 @hitmu mhitu.c:1191
 msg It bites!
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=3 @mhitm_knockback uhitm.c:5269
-rng d(3,6)=12 @passiveum mhitu.c:2460
-rng rn2(2)=0 @passiveum mhitu.c:2469
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=3 @mhitm_knockback uhitm.c:5286
+rng d(3,6)=12 @passiveum mhitu.c:2467
+rng rn2(2)=0 @passiveum mhitu.c:2476
 msg It is splashed by your acid!
-rng rn2(30)=20 @passiveum mhitu.c:2481
-rng rn2(6)=5 @passiveum mhitu.c:2483
+rng rn2(30)=20 @passiveum mhitu.c:2488
+rng rn2(6)=5 @passiveum mhitu.c:2490
 rng rn2(12)=2 @mcalcmove mon.c:1164
-rng rn2(70)=65 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(82)=73 @moveloop_core allmain.c:360
-rng rn2(5)=2 @distfleeck monmove.c:538
+rng rn2(70)=65 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=73 @moveloop_core allmain.c:376
+rng rn2(5)=2 @distfleeck monmove.c:539
 rng rnd(20)=4 @mattacku mhitu.c:810
 rng d(1,2)=2 @hitmu mhitu.c:1191
 msg It bites!
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=1 @mhitm_knockback uhitm.c:5269
-rng d(3,6)=9 @passiveum mhitu.c:2460
-rng rn2(2)=0 @passiveum mhitu.c:2469
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=1 @mhitm_knockback uhitm.c:5286
+rng d(3,6)=9 @passiveum mhitu.c:2467
+rng rn2(2)=0 @passiveum mhitu.c:2476
 msg It is splashed by your acid!
-rng rn2(30)=3 @passiveum mhitu.c:2481
-rng rn2(6)=3 @passiveum mhitu.c:2483
+rng rn2(30)=3 @passiveum mhitu.c:2488
+rng rn2(6)=3 @passiveum mhitu.c:2490
 rng rn2(12)=10 @mcalcmove mon.c:1164
-rng rn2(70)=40 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(82)=73 @moveloop_core allmain.c:360
-mon 57 mhp=54
-hero moves=26 track={"cnt":25,"pnt":25,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]} mh=570 mtimedone=875 hero_seq=209
+rng rn2(70)=40 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=73 @moveloop_core allmain.c:376
+mon 57 mhp=95
+hero moves=26 track={"cnt":25,"pnt":25,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]} mh=572 mtimedone=875 hero_seq=209

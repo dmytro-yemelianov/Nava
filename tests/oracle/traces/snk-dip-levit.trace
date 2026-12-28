@@ -24,6 +24,7 @@
 # debug_flags: mongen=off hunger=off
 # seed: 3654804800
 # now: 1797163200
+# script-hash: 8a1f360dc2575003
 # end-St: 18/01
 # end-Dx: 13
 # end-Co: 18
@@ -65,14 +66,14 @@ level row 18 typ=20202P{77}20 flags=0O0800{68}0100{8}08 bits=000006{77}00 seenv=
 level row 19 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
 level row 20 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
 level doors n=0
+level dest updest=[10,5,10,5,-1,-1,-1,-1] dndest=[10,5,10,5,-1,-1,-1,-1]
 level stair 70,18 up=1 ladder=0 to=7,5 traversed=0
 level floor
 level regions n=0 list=[]
 level timers n=0 list=[]
-hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=19 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=54 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=0 ux0=15 uy0=6 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=2 uenmax=2 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=1 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 multi=0 mon_moving=0 int=13 wis=7 dex=13 con=18 cha=8 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[2,0,0,352321536]] track={"cnt":0,"pnt":0,"sq":[]} pack=[{"o_id":53,"otyp":303,"quan":1,"spe":0,"corpsenm":0,"owt":20,"known":1,"age":1,"invlet":97}]
-vitals 64 born=2 died=0 flags=0
-vitals 158 born=1 died=0 flags=0
-vitals 322 born=2 died=0 flags=0
+hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=19 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=52 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=0 ux0=36 uy0=16 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=2 uenmax=2 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=1 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 multi=0 mon_moving=0 int=13 wis=7 dex=13 con=18 cha=8 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[2,0,0,352321536]] track={"cnt":0,"pnt":0,"sq":[]} pack=[{"o_id":51,"otyp":303,"quan":1,"spe":0,"corpsenm":0,"owt":20,"known":1,"age":1,"invlet":97}]
+vitals 64 born=1 died=0 flags=0
+vitals 322 born=1 died=0 flags=0
 cmd key #
 cmd ext dip
 ask What do you want to dip? [a or ?*]
@@ -83,22 +84,22 @@ rng rn2(25)=16 @dipsink fountain.c:722
 msg You pour the dark potion down the drain.
 msg Flupp!  Muddy waste pops up from the drain.
 msg You see a ring shining in its midst.
-rng rnd(28)=6 @mkobj mkobj.c:289
-rng rnd(2)=2 @next_ident mkobj.c:521
-rng rn2(3)=1 @blessorcurse mkobj.c:1846
-rng rn2(10)=6 @mksobj_init mkobj.c:1131
-rng rn2(10)=9 @mksobj_init mkobj.c:1132
-rng rn2(2)=1 @mksobj_init mkobj.c:1135
-rng rne(3)=1 @mksobj_init mkobj.c:1135
+rng rnd(28)=6 @mkobj_otyp_from_oclass mkobj.c:288
+rng rnd(2)=2 @next_ident mkobj.c:528
+rng rn2(3)=1 @blessorcurse mkobj.c:1879
+rng rn2(10)=6 @mksobj_init mkobj.c:1137
+rng rn2(10)=9 @mksobj_init mkobj.c:1138
+rng rn2(2)=1 @mksobj_init mkobj.c:1141
+rng rne(3)=1 @mksobj_init mkobj.c:1141
 rng rn2(19)=2 @exercise attrib.c:509
 rng rn2(19)=5 @exercise attrib.c:509
 ask Call a dark potion:
 cmd line x
-rng rn2(70)=66 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=68 @moveloop_core allmain.c:360
-sq 10 5 flags=4 pile=[{"o_id":54,"otyp":178,"quan":1,"spe":1,"corpsenm":-1,"owt":3,"age":1}]
-hero moves=2 ident=56 track={"cnt":1,"pnt":1,"sq":[[10,5]]} pack=[]
+rng rn2(70)=66 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=68 @moveloop_core allmain.c:376
+sq 10 5 flags=4 pile=[{"o_id":52,"otyp":178,"quan":1,"spe":1,"corpsenm":-1,"owt":3,"age":1}]
+hero moves=2 ident=54 track={"cnt":1,"pnt":1,"sq":[[10,5]]} pack=[]
 cmd key s
-rng rn2(70)=65 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=23 @moveloop_core allmain.c:360
+rng rn2(70)=65 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=23 @moveloop_core allmain.c:376
 hero moves=3 track={"cnt":2,"pnt":2,"sq":[[10,5],[10,5]]}

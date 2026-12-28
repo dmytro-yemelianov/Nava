@@ -319,7 +319,7 @@ fn a_hero_who_will_not_pay_is_pursued() {
 /// `pay_for_damage`'s first draw to the end of the turn.
 fn before_the_zap() -> (SimulationWorld, Vec<TraceEvent>) {
     let t = oracle::load("shop-striking");
-    let first = |e: &TraceEvent| matches!(e, TraceEvent::Rng(d) if d.site.contains("shk.c:5297"));
+    let first = |e: &TraceEvent| matches!(e, TraceEvent::Rng(d) if d.site.contains("shk.c:5334"));
     let first = t.events.iter().position(first).expect("C's roll");
     let is_zap = |e: &TraceEvent| matches!(e, TraceEvent::Cmd(c) if c == "key z");
     let zap = t.events[..first].iter().rposition(is_zap).expect("the zap");

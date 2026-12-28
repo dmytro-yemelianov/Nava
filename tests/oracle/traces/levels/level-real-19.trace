@@ -24,15 +24,16 @@
 # debug_flags: mongen=on hunger=on
 # seed: 2770040784
 # now: 1797163200
+# script-hash: 2969c2f2a7a2fa89
 level dgn draws rn2(3)=2 rn2(2)=1 rn2(100)=44 rn2(5)=1 rn2(100)=60 rn2(100)=68 rn2(100)=7 rn2(100)=30 rn2(100)=17 rn2(4)=3 rn2(5)=4 rn2(3)=0 rn2(4)=0 rn2(1)=0 rn2(100)=84 rn2(5)=4 rn2(1)=0 rn2(100)=50 rn2(100)=21 rn2(100)=72 rn2(100)=46 rn2(100)=90 rn2(100)=42 rn2(100)=59 rn2(100)=91 rn2(100)=92 rn2(100)=81 rn2(100)=84 rn2(1)=0 rn2(1)=0 rn2(4)=1 rn2(4)=0 rn2(4)=1 rn2(6)=2 rn2(1)=0 rn2(1)=0 rn2(3)=0 rn2(4)=3 rn2(3)=0 rn2(100)=46 rn2(2)=0 rn2(3)=1 rn2(100)=27 rn2(100)=77 rn2(2)=0 rn2(1)=0 rn2(100)=0 rn2(2)=1 rn2(2)=1 rn2(100)=41 rn2(100)=17 rn2(100)=89 rn2(1)=0 rn2(1)=0 rn2(1)=0 rn2(100)=11 rn2(1)=0 rn2(100)=3 rn2(100)=36 rn2(100)=12 rn2(100)=63 rn2(1)=0 rn2(1)=0 rn2(1)=0 rn2(1)=0 rn2(100)=28 rn2(4)=3 rn2(100)=58 rn2(1)=0 rn2(100)=74 rn2(5)=3 rn2(100)=22 rn2(100)=78 rn2(100)=66 rn2(1)=0 rn2(1)=0 rn2(1)=0 rn2(100)=18 rn2(1)=0 rn2(100)=48 rn2(100)=91 rn2(100)=77 rn2(100)=89 rn2(100)=23 rn2(100)=97 rn2(1)=0 rn2(1)=0 rn2(1)=0 rn2(1)=0 rn2(1)=0 rn2(1)=0 rn2(100)=88 rn2(100)=30 rn2(100)=78 rn2(1)=0 rn2(1)=0 rn2(7)=0 rn2(7)=2 rn2(7)=0 rn2(7)=6 rn2(7)=2
 level dgn begin n=9 tune=ACAGC
 level dgn dungeon 0 name="The Dungeons of Doom" proto="" fill="" themes="themerms.lua" flags=0 entry=1 num=26 ledger=0 depth=1
 level dgn dungeon 1 name="Gehennom" proto="" fill="hellfill" themes="" flags=6 entry=1 num=24 ledger=26 depth=27
-level dgn dungeon 2 name="The Gnomish Mines" proto="" fill="minefill" themes="" flags=4 entry=1 num=8 ledger=50 depth=5
+level dgn dungeon 2 name="The Gnomish Mines" proto="" fill="minefill" themes="" flags=68 entry=1 num=8 ledger=50 depth=5
 level dgn dungeon 3 name="The Quest" proto="" fill="" themes="" flags=0 entry=1 num=6 ledger=58 depth=15
-level dgn dungeon 4 name="Sokoban" proto="" fill="" themes="" flags=4 entry=4 num=4 ledger=64 depth=6
+level dgn dungeon 4 name="Sokoban" proto="" fill="" themes="" flags=36 entry=4 num=4 ledger=64 depth=6
 level dgn dungeon 5 name="Fort Ludios" proto="" fill="" themes="" flags=4 entry=1 num=1 ledger=68 depth=18
-level dgn dungeon 6 name="Vlad's Tower" proto="tower" fill="" themes="" flags=4 entry=3 num=3 ledger=69 depth=36
+level dgn dungeon 6 name="Vlad's Tower" proto="tower" fill="" themes="" flags=20 entry=3 num=3 ledger=69 depth=36
 level dgn dungeon 7 name="The Elemental Planes" proto="" fill="" themes="" flags=4 entry=5 num=6 ledger=72 depth=-5
 level dgn dungeon 8 name="The Tutorial" proto="" fill="" themes="" flags=132 entry=1 num=2 ledger=78 depth=1
 level dgn branches list=[[6,2,0,1,7,5,1],[1,0,0,4,2,1,0],[3,0,0,10,4,4,1],[2,3,0,15,3,1,0],[0,1,0,26,1,1,0],[5,0,1,13,6,3,1],[4,3,9,18,5,1,0]]
@@ -176,7 +177,7 @@ sq 69 12 typ=0 flags=0 lit=0 pile=[{"o_id":176,"otyp":438,"quan":2,"spe":0,"corp
 sq 32 14 typ=0 flags=0 lit=0 pile=[{"o_id":154,"otyp":438,"quan":78,"spe":0,"corpsenm":-1,"owt":1,"known":1,"age":1}]
 sq 41 14 typ=0 flags=0 lit=0 pile=[{"o_id":167,"otyp":438,"quan":14,"spe":0,"corpsenm":-1,"owt":1,"known":1,"age":1}]
 sq 46 14 typ=25 flags=0 lit=1 pile=[{"o_id":48,"otyp":304,"quan":1,"spe":0,"corpsenm":0,"owt":20,"known":1,"age":1}]
-sq 48 14 typ=25 flags=0 lit=1 pile=[{"o_id":47,"otyp":416,"quan":1,"spe":4,"corpsenm":-1,"owt":7,"age":1}]
+sq 48 14 typ=25 flags=0 lit=1 pile=[{"o_id":47,"otyp":417,"quan":1,"spe":4,"corpsenm":-1,"owt":7,"age":1}]
 sq 77 14 typ=25 flags=0 lit=1 trap={"ttyp":3,"seen":0,"once":0,"madeby_u":0,"dnum":-1,"dlevel":-1,"launch":[-1,-1]}
 sq 33 15 typ=0 flags=0 lit=0 pile=[{"o_id":157,"otyp":469,"quan":1,"spe":0,"corpsenm":0,"owt":1,"known":1,"age":1}]
 sq 73 16 typ=25 flags=0 lit=1 trap={"ttyp":22,"seen":0,"once":0,"madeby_u":0,"dnum":-1,"dlevel":-1,"launch":[-1,-1]}

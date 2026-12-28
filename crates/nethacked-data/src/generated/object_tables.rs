@@ -56,7 +56,7 @@ pub static JAPANESE_ITEMS: &[(ItemKindId, &str)] = &[
     (ItemKindId::POT_BOOZE, "sake"),
 ];
 
-/// C `wrp[]` (src/objnam.c:2517); `WRPSYM` is its class by index.
+/// C `wrp[]` (src/objnam.c:2572); `WRPSYM` is its class by index.
 pub static WRP: &[&str] = &[
     "wand",
     "ring",
@@ -73,7 +73,7 @@ pub static WRP: &[&str] = &[
     "comestible",
 ];
 
-/// C `wrpsym[]` (src/objnam.c:2523).
+/// C `wrpsym[]` (src/objnam.c:2578).
 pub static WRPSYM: &[ItemClass] = &[
     ItemClass::Wand,
     ItemClass::Ring,
@@ -90,7 +90,7 @@ pub static WRPSYM: &[ItemClass] = &[
     ItemClass::Food,
 ];
 
-/// C `o_ranges[]` (src/objnam.c:3346).
+/// C `o_ranges[]` (src/objnam.c:3401).
 pub static O_RANGES: &[ORange] = &[
     ORange { name: "bag", oclass: ItemClass::Tool, first: ObjIdx(199), last: ObjIdx(202) },
     ORange { name: "lamp", oclass: ItemClass::Tool, first: ObjIdx(209), last: ObjIdx(210) },
@@ -113,7 +113,7 @@ pub static O_RANGES: &[ORange] = &[
     ORange { name: "grey stone", oclass: ItemClass::Gem, first: ObjIdx(452), last: ObjIdx(455) },
 ];
 
-/// C `spellings[]` (src/objnam.c:3377): `(spelling, object)`.
+/// C `spellings[]` (src/objnam.c:3432): `(spelling, object)`.
 pub static SPELLINGS: &[(&str, ItemKindId)] = &[
     ("pickax", ItemKindId::PICK_AXE),
     ("whip", ItemKindId::BULLWHIP),
@@ -125,6 +125,7 @@ pub static SPELLINGS: &[(&str, ItemKindId)] = &[
     ("iron ball", ItemKindId::HEAVY_IRON_BALL),
     ("lantern", ItemKindId::BRASS_LANTERN),
     ("mattock", ItemKindId::DWARVISH_MATTOCK),
+    ("amulet of flight", ItemKindId::AMULET_OF_FLYING),
     ("amulet of poison resistance", ItemKindId::AMULET_VERSUS_POISON),
     ("amulet of protection", ItemKindId::AMULET_OF_GUARDING),
     ("amulet of telepathy", ItemKindId::AMULET_OF_ESP),
@@ -135,6 +136,8 @@ pub static SPELLINGS: &[(&str, ItemKindId)] = &[
     ("silver shield", ItemKindId::SHIELD_OF_REFLECTION),
     ("potion of sleep", ItemKindId::POT_SLEEPING),
     ("scroll of recharging", ItemKindId::SCR_CHARGING),
+    ("scroll of identification", ItemKindId::SCR_IDENTIFY),
+    ("spellbook of identification", ItemKindId::SPE_IDENTIFY),
     ("recharging", ItemKindId::SCR_CHARGING),
     ("stone", ItemKindId::ROCK),
     ("camera", ItemKindId::EXPENSIVE_CAMERA),
@@ -156,6 +159,9 @@ pub static SPELLINGS: &[(&str, ItemKindId)] = &[
     ("grapple", ItemKindId::GRAPPLING_HOOK),
     ("protection from shape shifters", ItemKindId::RIN_PROTECTION_FROM_SHAPE_CHAN),
     ("accuracy", ItemKindId::RIN_INCREASE_ACCURACY),
+    ("ring of constitution", ItemKindId::RIN_GAIN_CONSTITUTION),
+    ("ring of strength", ItemKindId::RIN_GAIN_STRENGTH),
+    ("ring of damage", ItemKindId::RIN_INCREASE_DAMAGE),
     ("box", ItemKindId::LARGE_BOX),
     ("luck stone", ItemKindId::LUCKSTONE),
     ("load stone", ItemKindId::LOADSTONE),
@@ -209,7 +215,7 @@ pub static DEF_INV_ORDER: &[ItemClass] = &[
     ItemClass::Chain,
 ];
 
-/// C `dknowns[]` (src/mkobj.c:828).
+/// C `dknowns[]` (src/mkobj.c:835).
 pub static DKNOWNS: &[ItemClass] = &[
     ItemClass::Wand,
     ItemClass::Ring,
@@ -222,7 +228,7 @@ pub static DKNOWNS: &[ItemClass] = &[
     ItemClass::Venom,
 ];
 
-/// C `grownups[][2]` (src/mondata.c:1228), in C order without the `NON_PM` terminator: `(little, big)`. Some species appear in two rows; C's loops take the first match.
+/// C `grownups[][2]` (src/mondata.c:1226), in C order without the `NON_PM` terminator: `(little, big)`. Some species appear in two rows; C's loops take the first match.
 pub static GROWNUPS: &[(MonsterSpeciesId, MonsterSpeciesId)] = &[
     (MonsterSpeciesId::CHICKATRICE, MonsterSpeciesId::COCKATRICE),
     (MonsterSpeciesId::LITTLE_DOG, MonsterSpeciesId::DOG),
@@ -293,7 +299,7 @@ pub static GROWNUPS: &[(MonsterSpeciesId, MonsterSpeciesId)] = &[
     (MonsterSpeciesId::KOP_LIEUTENANT, MonsterSpeciesId::KOP_KAPTAIN),
 ];
 
-/// C `names[]` of `name_to_monplus` (src/mondata.c:946), in C order without its terminator: the alternate spellings, outdated names and irregular plurals of monsters. C takes the first row whose name starts the string.
+/// C `names[]` of `name_to_monplus` (src/mondata.c:944), in C order without its terminator: the alternate spellings, outdated names and irregular plurals of monsters. C takes the first row whose name starts the string.
 pub static ALT_NAMES: &[AltSpl] = &[
     AltSpl { name: "grey dragon", species: MonsterSpeciesId::GRAY_DRAGON, gender: GenderHint::Neutral },
     AltSpl { name: "baby grey dragon", species: MonsterSpeciesId::BABY_GRAY_DRAGON, gender: GenderHint::Neutral },

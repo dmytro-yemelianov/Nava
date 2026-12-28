@@ -24,13 +24,14 @@
 # debug_flags: mongen=on hunger=off
 # seed: 3705568453
 # now: 1797163200
+# script-hash: 6feb0a22ea9eea99
 # end-St: 18/02
 # end-Dx: 13
 # end-Co: 15
 # end-In: 9
 # end-Wi: 9
 # end-Ch: 9
-# end-hp: 891
+# end-hp: 895
 # end-hpmax: 900
 # end-pw: 2
 # end-pwmax: 2
@@ -70,11 +71,11 @@ level stair 20,7 up=1 ladder=0 to=7,5 traversed=0
 level floor
 level regions n=0 list=[]
 level timers n=0 list=[]
-mon 61 mnum=12 species=12 cham=-1 x=9 y=5 mux=0 muy=0 mhp=4 mhpmax=4 m_lev=0 movement=0 mtame=0 mpeaceful=0 malign=0 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] female=1 msleeping=1 meverseen=1
-mon 48 mnum=277 species=277 cham=-1 x=16 y=4 mux=0 muy=0 mhp=24 mhpmax=24 m_lev=5 movement=0 mtame=0 mpeaceful=0 malign=5 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] msleeping=1 meverseen=1 misc_worn_check=25 minvent=[{"o_id":60,"otyp":295,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"known":1,"age":1},{"o_id":58,"otyp":159,"quan":1,"spe":-1,"corpsenm":-1,"owt":10,"cursed":1,"dknown":1,"age":1,"owornmask":16},{"o_id":56,"otyp":156,"quan":1,"spe":-1,"corpsenm":-1,"owt":100,"cursed":1,"dknown":1,"age":1,"owornmask":8},{"o_id":54,"otyp":131,"quan":1,"spe":0,"corpsenm":-1,"owt":200,"dknown":1,"age":1,"owornmask":1},{"o_id":52,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"age":1},{"o_id":50,"otyp":70,"quan":1,"spe":0,"corpsenm":-1,"owt":100,"age":1}]
-mon 46 mnum=68 species=68 cham=-1 x=7 y=4 mux=0 muy=0 mhp=9 mhpmax=9 m_lev=2 movement=0 mtame=0 mpeaceful=0 malign=0 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] female=1 msleeping=1 meverseen=1
-mon 45 mnum=215 species=215 cham=-1 x=13 y=7 mux=0 muy=0 mhp=13 mhpmax=13 m_lev=3 movement=0 mtame=0 mpeaceful=0 malign=0 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] female=1 meverseen=1
-hero x=10 y=7 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=20 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=65 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=0 ux0=33 uy0=4 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=2 uenmax=2 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 multi=0 mon_moving=0 int=9 wis=9 dex=13 con=15 cha=9 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[2,0,0,352321536]] track={"cnt":0,"pnt":0,"sq":[]} pack=[{"o_id":63,"otyp":248,"quan":1,"spe":5,"corpsenm":-1,"owt":5,"age":1,"invlet":97}]
+mon 60 mnum=12 species=12 cham=-1 x=9 y=5 mux=0 muy=0 mhp=2 mhpmax=2 m_lev=0 movement=0 mtame=0 mpeaceful=0 malign=0 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] female=1 msleeping=1 meverseen=1
+mon 49 mnum=277 species=277 cham=-1 x=16 y=4 mux=0 muy=0 mhp=31 mhpmax=31 m_lev=5 movement=0 mtame=0 mpeaceful=0 malign=5 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] female=1 msleeping=1 meverseen=1 misc_worn_check=13 minvent=[{"o_id":58,"otyp":295,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"known":1,"age":1},{"o_id":56,"otyp":156,"quan":1,"spe":2,"corpsenm":-1,"owt":100,"dknown":1,"age":1,"owornmask":8},{"o_id":54,"otyp":97,"quan":1,"spe":0,"corpsenm":-1,"owt":30,"dknown":1,"age":1,"owornmask":4},{"o_id":53,"otyp":131,"quan":1,"spe":0,"corpsenm":-1,"owt":200,"dknown":1,"age":1,"owornmask":1},{"o_id":51,"otyp":40,"quan":1,"spe":0,"corpsenm":-1,"owt":5,"age":1},{"o_id":50,"otyp":70,"quan":1,"spe":0,"corpsenm":-1,"owt":100,"age":1}]
+mon 46 mnum=68 species=68 cham=-1 x=7 y=4 mux=0 muy=0 mhp=10 mhpmax=10 m_lev=2 movement=0 mtame=0 mpeaceful=0 malign=0 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] female=1 msleeping=1 meverseen=1 minvent=[{"o_id":48,"otyp":312,"quan":1,"spe":0,"corpsenm":0,"owt":20,"known":1,"age":1},{"o_id":47,"otyp":230,"quan":1,"spe":0,"corpsenm":-1,"owt":13,"known":1,"age":1}]
+mon 45 mnum=215 species=215 cham=-1 x=13 y=7 mux=0 muy=0 mhp=12 mhpmax=12 m_lev=3 movement=0 mtame=0 mpeaceful=0 malign=0 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] female=1 meverseen=1
+hero x=10 y=7 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=20 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=64 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=0 ux0=33 uy0=4 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=2 uenmax=2 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 multi=0 mon_moving=0 int=9 wis=9 dex=13 con=15 cha=9 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[2,0,0,352321536]] track={"cnt":0,"pnt":0,"sq":[]} pack=[{"o_id":62,"otyp":248,"quan":1,"spe":5,"corpsenm":-1,"owt":5,"age":1,"invlet":97}]
 vitals 12 born=1 died=0 flags=0
 vitals 68 born=1 died=0 flags=0
 vitals 215 born=1 died=0 flags=0
@@ -84,88 +85,77 @@ ask What do you want to use or apply? [a or ?*]
 cmd yn a
 ask Improvise?
 cmd yn y
-rng rn2(2)=1 @do_improvisation music.c:535
+rng rn2(2)=0 @do_improvisation music.c:536
 msg You start playing your flute.
-rng rnd(5)=4 @improvised_notes music.c:742
-rng rn2(7)=4 @improvised_notes music.c:745
-rng rn2(7)=2 @improvised_notes music.c:745
-rng rn2(7)=3 @improvised_notes music.c:745
-rng rn2(7)=3 @improvised_notes music.c:745
+rng rnd(5)=5 @improvised_notes music.c:743
+rng rn2(7)=0 @improvised_notes music.c:746
+rng rn2(7)=6 @improvised_notes music.c:746
+rng rn2(7)=0 @improvised_notes music.c:746
+rng rn2(7)=2 @improvised_notes music.c:746
+rng rn2(7)=2 @improvised_notes music.c:746
 msg You produce soft music.
-rng rn2(19)=9 @exercise attrib.c:509
+rng rn2(19)=11 @exercise attrib.c:509
+rng rn2(12)=4 @mcalcmove mon.c:1164
 rng rn2(12)=10 @mcalcmove mon.c:1164
-rng rn2(12)=5 @mcalcmove mon.c:1164
+rng rn2(12)=2 @mcalcmove mon.c:1164
 rng rn2(12)=9 @mcalcmove mon.c:1164
-rng rn2(12)=0 @mcalcmove mon.c:1164
-rng rn2(70)=28 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=1 @moveloop_core allmain.c:360
-rng rn2(31)=30 @moveloop_core allmain.c:415
-mon 61 movement=12
-mon 48 movement=12
+rng rn2(70)=25 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=55 @moveloop_core allmain.c:376
+rng rn2(31)=21 @moveloop_core allmain.c:431
+mon 60 movement=12
 mon 46 movement=12
-mon 45 movement=24
-hero moves=2 track={"cnt":1,"pnt":1,"sq":[[10,7]]} pack=[{"o_id":63,"otyp":248,"quan":1,"spe":4,"corpsenm":-1,"owt":5,"dknown":1,"age":1,"invlet":97}]
+mon 45 movement=12
+hero moves=2 track={"cnt":1,"pnt":1,"sq":[[10,7]]} pack=[{"o_id":62,"otyp":248,"quan":1,"spe":4,"corpsenm":-1,"owt":5,"dknown":1,"age":1,"invlet":97}]
 cmd key m
 cmd key s
 msg The jackal wakes up!
-rng rn2(5)=0 @distfleeck monmove.c:538
-rng rn2(5)=2 @distfleeck monmove.c:538
-msg The soldier wakes up!
-rng rn2(5)=4 @distfleeck monmove.c:538
-rng rn2(5)=1 @distfleeck monmove.c:538
-rng rn2(50)=25 @disturb monmove.c:348
-rng rn2(5)=0 @distfleeck monmove.c:538
-rng rn2(5)=1 @postmov monmove.c:1696
-rng rn2(5)=1 @distfleeck monmove.c:538
-rng rn2(5)=4 @distfleeck monmove.c:538
-rng rn2(32)=30 @m_move monmove.c:1963
-rng rn2(5)=4 @postmov monmove.c:1696
-rng rn2(5)=2 @distfleeck monmove.c:538
-rng rn2(12)=2 @mcalcmove mon.c:1164
-rng rn2(12)=0 @mcalcmove mon.c:1164
+rng rn2(5)=4 @distfleeck monmove.c:539
+rng rn2(5)=1 @distfleeck monmove.c:539
+rng rn2(50)=34 @disturb monmove.c:348
+rng rn2(5)=2 @distfleeck monmove.c:539
+rng rn2(5)=2 @postmov monmove.c:1699
+rng rn2(5)=1 @distfleeck monmove.c:539
 rng rn2(12)=8 @mcalcmove mon.c:1164
 rng rn2(12)=2 @mcalcmove mon.c:1164
-rng rn2(70)=68 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=37 @moveloop_core allmain.c:360
-mon 61 x=10 y=6 mux=10 muy=7 mtrack=[[9,5],[0,0],[0,0],[0,0]] msleeping=0
-mon 48 x=15 y=5 mux=10 muy=7 mtrack=[[16,4],[0,0],[0,0],[0,0]] weapon_check=1 msleeping=0
-mon 45 x=11 mux=10 muy=7 mtrack=[[12,7],[13,7],[0,0],[0,0]]
+rng rn2(12)=8 @mcalcmove mon.c:1164
+rng rn2(12)=2 @mcalcmove mon.c:1164
+rng rn2(70)=8 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=34 @moveloop_core allmain.c:376
+mon 60 x=10 y=6 mux=10 muy=7 mtrack=[[9,5],[0,0],[0,0],[0,0]] msleeping=0
+mon 49 movement=12
+mon 45 x=12 mux=10 muy=7 movement=24 mtrack=[[13,7],[0,0],[0,0],[0,0]]
 hero moves=3 track={"cnt":2,"pnt":2,"sq":[[10,7],[10,7]]}
 cmd key m
 cmd key s
-rng rn2(5)=3 @distfleeck monmove.c:538
-rng rnd(20)=12 @mattacku mhitu.c:810
-rng d(1,2)=1 @hitmu mhitu.c:1191
+rng rn2(5)=3 @distfleeck monmove.c:539
+rng rnd(20)=2 @mattacku mhitu.c:810
+rng d(1,2)=2 @hitmu mhitu.c:1191
 msg The jackal bites!
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=3 @mhitm_knockback uhitm.c:5269
-rng rn2(5)=4 @distfleeck monmove.c:538
-rng rn2(32)=2 @m_move monmove.c:1963
-rng rn2(5)=0 @distfleeck monmove.c:538
-rng rn2(50)=33 @disturb monmove.c:348
-rng rn2(5)=3 @distfleeck monmove.c:538
-rng rnd(20)=17 @mattacku mhitu.c:810
-rng d(1,6)=5 @hitmu mhitu.c:1191
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=2 @mhitm_knockback uhitm.c:5286
+msg The soldier wakes up!
+rng rn2(5)=0 @distfleeck monmove.c:539
+rng rn2(5)=3 @distfleeck monmove.c:539
+rng rn2(50)=13 @disturb monmove.c:348
+rng rn2(5)=1 @distfleeck monmove.c:539
+rng rn2(32)=30 @m_move monmove.c:1966
+rng rn2(5)=1 @postmov monmove.c:1699
+rng rn2(5)=0 @distfleeck monmove.c:539
+rng rn2(5)=4 @distfleeck monmove.c:539
+rng rnd(20)=16 @mattacku mhitu.c:810
+rng d(1,6)=3 @hitmu mhitu.c:1191
 rng rn2(10)=6 @mhitm_mgc_atk_negated uhitm.c:87
 msg The snake bites!
-rng rn2(8)=6 @mhitm_ad_drst uhitm.c:3154
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=3 @mhitm_knockback uhitm.c:5269
-rng rn2(5)=3 @distfleeck monmove.c:538
-rng rnd(20)=7 @mattacku mhitu.c:810
-rng d(1,6)=4 @hitmu mhitu.c:1191
-rng rn2(10)=2 @mhitm_mgc_atk_negated uhitm.c:87
-msg The snake bites!
-rng rn2(8)=4 @mhitm_ad_drst uhitm.c:3154
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=2 @mhitm_knockback uhitm.c:5269
+rng rn2(8)=7 @mhitm_ad_drst uhitm.c:3170
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=2 @mhitm_knockback uhitm.c:5286
+rng rn2(12)=2 @mcalcmove mon.c:1164
+rng rn2(12)=8 @mcalcmove mon.c:1164
 rng rn2(12)=0 @mcalcmove mon.c:1164
 rng rn2(12)=4 @mcalcmove mon.c:1164
-rng rn2(12)=2 @mcalcmove mon.c:1164
-rng rn2(12)=6 @mcalcmove mon.c:1164
-rng rn2(70)=49 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=13 @regen_hp allmain.c:662
-rng rn2(79)=53 @moveloop_core allmain.c:360
-mon 48 x=14 y=6 mtrack=[[15,5],[16,4],[0,0],[0,0]]
-mon 45 movement=12
-hero hp=891 moves=4 track={"cnt":3,"pnt":3,"sq":[[10,7],[10,7],[10,7]]}
+rng rn2(70)=32 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=78 @regen_hp allmain.c:684
+rng rn2(79)=42 @moveloop_core allmain.c:376
+mon 49 x=15 y=5 mux=10 muy=7 mtrack=[[16,4],[0,0],[0,0],[0,0]] weapon_check=1 msleeping=0
+mon 45 x=11 movement=12 mtrack=[[12,7],[13,7],[0,0],[0,0]]
+hero hp=895 moves=4 track={"cnt":3,"pnt":3,"sq":[[10,7],[10,7],[10,7]]}

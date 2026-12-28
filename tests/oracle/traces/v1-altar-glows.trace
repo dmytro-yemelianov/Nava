@@ -29,7 +29,7 @@
 # end-Dx: 11
 # end-Co: 18
 # end-In: 9
-# end-Wi: 8
+# end-Wi: 7
 # end-Ch: 7
 # end-hp: 900
 # end-hpmax: 900
@@ -68,48 +68,45 @@ level row 20 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{
 level doors n=0
 level dest updest=[10,5,10,5,-1,-1,-1,-1] dndest=[10,5,10,5,-1,-1,-1,-1]
 level stair 70,18 up=1 ladder=0 to=7,5 traversed=0
-level floor 47
+level floor 49
 level regions n=0 list=[]
 level timers n=0 list=[]
 level endgame tune=FDFGA uheard=0 uopened=0 ascended=0 alignbase=0,0 ugangr=0 ublesscnt=300 udg_cnt=0 invpos=0,0 gehennom=0 pets=0 conflict=0
-sq 10 5 typ=32 flags=1 lit=1 pile=[{"o_id":47,"otyp":322,"quan":1,"spe":0,"corpsenm":0,"owt":20,"known":1,"age":1}]
-hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=22 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=48 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=0 ux0=39 uy0=14 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=500 uenmax=500 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 multi=0 mon_moving=0 int=9 wis=8 dex=11 con=18 cha=7 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[2,0,0,352321536],[23,0,0,100]] track={"cnt":0,"pnt":0,"sq":[]} pack=[]
+sq 10 5 typ=32 flags=1 lit=1 pile=[{"o_id":49,"otyp":322,"quan":1,"spe":0,"corpsenm":0,"owt":20,"known":1,"age":1}]
+hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=22 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=50 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=0 ux0=39 uy0=14 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=500 uenmax=500 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 multi=0 mon_moving=0 int=9 wis=8 dex=11 con=18 cha=7 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[2,0,0,352321536],[23,0,0,100]] track={"cnt":0,"pnt":0,"sq":[]} pack=[]
 cmd key #
 cmd ext pray
 ask Are you sure you want to pray?
 cmd yn y
 msg You begin praying to Loki.
-rng rn2(70)=63 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(73)=13 @moveloop_core allmain.c:360
-rng rn2(70)=16 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(73)=6 @moveloop_core allmain.c:360
-rng rn2(70)=32 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(73)=42 @moveloop_core allmain.c:360
+rng rn2(70)=52 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(73)=8 @moveloop_core allmain.c:376
+rng rn2(70)=40 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(73)=30 @moveloop_core allmain.c:376
+rng rn2(70)=58 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(73)=21 @moveloop_core allmain.c:376
 msg You finish your prayer.
 word hcolor "noisy" @ water_prayer(pray.c:1409)
 msg The potion on the altar glows noisy for a moment.
-rng rnz(250)=144 @prayer_done pray.c:2319
-rng rn2(6)=4 @angrygods pray.c:725
+rng rnz(250)=1217 @prayer_done pray.c:2319
+rng rn2(6)=3 @angrygods pray.c:725
 rng rn2(4)=1 @godvoice pray.c:1425
-msg The voice of Odin thunders: "Thou hast angered me."
-word hcolor "swirly" @ angrygods(pray.c:756)
-msg A swirly glow surrounds you.
-rng rn2(2)=1 @angrygods pray.c:757
-msg You feel a malignant aura surround you.
-rng rnd(6)=4 @rndcurse sit.c:593
-rng rnz(300)=415 @angrygods pray.c:780
-sq 10 5 pile=[{"o_id":47,"otyp":322,"quan":1,"spe":0,"corpsenm":0,"owt":20,"cursed":1,"known":1,"age":1}]
-level endgame tune=FDFGA uheard=0 uopened=0 ascended=0 alignbase=0,0 ugangr=1 ublesscnt=441 udg_cnt=0 invpos=0,0 gehennom=0 pets=0 conflict=0
-hero luck=-3 uluck=-3 moves=4 props=[[2,0,0,352321536],[23,0,0,97]] track={"cnt":3,"pnt":3,"sq":[[10,5],[10,5],[10,5]]}
+msg The voice of Odin thunders:
+msg "Thou art arrogant, mortal."
+msg "Thou must relearn thy lessons!"
+msg You feel foolish!
+rng rnz(300)=326 @angrygods pray.c:780
+sq 10 5 pile=[{"o_id":49,"otyp":322,"quan":1,"spe":0,"corpsenm":0,"owt":20,"cursed":1,"known":1,"age":1}]
+level endgame tune=FDFGA uheard=0 uopened=0 ascended=0 alignbase=0,0 ugangr=1 ublesscnt=1514 udg_cnt=0 invpos=0,0 gehennom=0 pets=0 conflict=0
+hero luck=-3 uluck=-3 moves=4 wis=7 props=[[2,0,0,352321536],[23,0,0,97]] track={"cnt":3,"pnt":3,"sq":[[10,5],[10,5],[10,5]]}
 cmd key s
-rng rn2(70)=31 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(2)=0 @exercise attrib.c:509
-rng rn2(73)=10 @moveloop_core allmain.c:360
-level endgame tune=FDFGA uheard=0 uopened=0 ascended=0 alignbase=0,0 ugangr=1 ublesscnt=440 udg_cnt=0 invpos=0,0 gehennom=0 pets=0 conflict=0
+rng rn2(70)=46 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(2)=1 @exercise attrib.c:509
+rng rn2(73)=22 @moveloop_core allmain.c:376
+level endgame tune=FDFGA uheard=0 uopened=0 ascended=0 alignbase=0,0 ugangr=1 ublesscnt=1513 udg_cnt=0 invpos=0,0 gehennom=0 pets=0 conflict=0
 hero moves=5 props=[[2,0,0,352321536],[23,0,0,96]] track={"cnt":4,"pnt":4,"sq":[[10,5],[10,5],[10,5],[10,5]]}
 cmd key s
-rng rn2(70)=67 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(73)=0 @moveloop_core allmain.c:360
-rng rnd(3)=2 @moveloop_core allmain.c:361
-level endgame tune=FDFGA uheard=0 uopened=0 ascended=0 alignbase=0,0 ugangr=1 ublesscnt=439 udg_cnt=0 invpos=0,0 gehennom=0 pets=0 conflict=0
+rng rn2(70)=55 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(73)=23 @moveloop_core allmain.c:376
+level endgame tune=FDFGA uheard=0 uopened=0 ascended=0 alignbase=0,0 ugangr=1 ublesscnt=1512 udg_cnt=0 invpos=0,0 gehennom=0 pets=0 conflict=0
 hero moves=6 props=[[2,0,0,352321536],[23,0,0,95]] track={"cnt":5,"pnt":5,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5]]}

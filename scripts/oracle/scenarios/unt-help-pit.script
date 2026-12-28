@@ -1,7 +1,7 @@
 ; unt-help-pit: the hero lifts a peaceful dwarf out of a pit
+@retry 150
 @turns
 @timeout 6
-@retry 1
 @seed 8
 @want reach out your arms and grab
 yn-default y

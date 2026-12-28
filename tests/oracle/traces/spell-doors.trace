@@ -8,7 +8,7 @@
 # Co: 15
 # In: 25
 # Wi: 12
-# Ch: 11
+# Ch: 10
 # hp: 900
 # hpmax: 900
 # pw: 500
@@ -30,7 +30,7 @@
 # end-Co: 15
 # end-In: 25
 # end-Wi: 12
-# end-Ch: 11
+# end-Ch: 10
 # end-hp: 900
 # end-hpmax: 900
 # end-pw: 500
@@ -71,7 +71,7 @@ level stair 70,18 up=1 ladder=0 to=7,5 traversed=0
 level floor
 level regions n=0 list=[]
 level timers n=0 list=[]
-hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=30 str=10 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=80 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=343 umonster=343 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=343 race=260 gold=0 ux0=62 uy0=7 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=500 uenmax=500 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=12 ublessed=0 multi=0 mon_moving=0 int=25 wis=12 dex=13 con=15 cha=11 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[] track={"cnt":0,"pnt":0,"sq":[]} spells=[[375,1,20000],[381,2,20000],[366,5,20000]] skills=[[1,1,4,0],[2,1,3,0],[3,1,3,0],[5,1,2,0],[10,1,3,0],[11,1,2,0],[15,2,4,20],[16,1,3,0],[17,1,2,0],[18,1,2,0],[21,1,3,0],[23,1,4,0],[24,1,2,0],[28,2,4,20],[29,1,3,0],[30,1,4,0],[31,2,3,20],[32,1,3,0],[33,1,4,0],[34,1,4,0],[35,1,2,0],[37,1,2,0]] weaponslots=0 skillsadvanced=0 mh=0 mhmax=0 mtimedone=0 ulevelmax=1 macurr=[0,0,0,0,0,0] mamax=[0,0,0,0,0,0] amax=[10,25,12,13,15,11] uhpinc=[12,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0] ueninc=[7,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0] uspellprot=0 usptime=0 uspmtime=0 ugifts=0 lastinvnr=51 umconf=0 pack=[]
+hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=30 str=10 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=76 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=343 umonster=343 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=343 race=260 gold=0 ux0=62 uy0=7 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=500 uenmax=500 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=12 ublessed=0 multi=0 mon_moving=0 int=25 wis=12 dex=13 con=15 cha=10 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[] track={"cnt":0,"pnt":0,"sq":[]} spells=[[375,1,20000],[381,2,20000],[366,5,20000]] skills=[[1,1,4,0],[2,1,3,0],[3,1,3,0],[5,1,2,0],[10,1,3,0],[11,1,2,0],[15,2,4,20],[16,1,3,0],[17,1,2,0],[18,1,2,0],[21,1,3,0],[23,1,4,0],[24,1,2,0],[28,2,4,20],[29,1,3,0],[30,1,4,0],[31,2,3,20],[32,1,3,0],[33,1,4,0],[34,1,4,0],[35,1,2,0],[37,1,2,0]] weaponslots=0 skillsadvanced=0 mh=0 mhmax=0 mtimedone=0 ulevelmax=1 macurr=[0,0,0,0,0,0] mamax=[0,0,0,0,0,0] amax=[10,25,12,13,15,10] uhpinc=[12,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0] ueninc=[7,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0] uspellprot=0 usptime=0 uspmtime=0 ugifts=0 lastinvnr=51 umconf=0 pack=[]
 cmd key #
 cmd ext wizcast
 menu dig
@@ -117,15 +117,15 @@ menu stone to flesh
 menu chain lightning
 ask Cast which spell?
 cmd pickrow knock
-rng rn2(19)=5 @exercise attrib.c:509
-rng rnd(2)=1 @next_ident mkobj.c:521
+rng rn2(19)=14 @exercise attrib.c:509
+rng rnd(2)=1 @next_ident mkobj.c:528
 ask In what direction?
 cmd yn l
-rng rn2(19)=0 @exercise attrib.c:509
-rng rn2(8)=1 @weffects zap.c:3449
-rng rn2(70)=4 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=4 @moveloop_core allmain.c:360
-hero moves=2 ident=81 track={"cnt":1,"pnt":1,"sq":[[10,5]]} spells=[[375,1,19999],[381,2,19999],[366,5,19999]]
+rng rn2(19)=3 @exercise attrib.c:509
+rng rn2(8)=7 @weffects zap.c:3485
+rng rn2(70)=2 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=7 @moveloop_core allmain.c:376
+hero moves=2 ident=77 track={"cnt":1,"pnt":1,"sq":[[10,5]]} spells=[[375,1,19999],[381,2,19999],[366,5,19999]]
 cmd key #
 cmd ext wizcast
 menu dig
@@ -171,17 +171,17 @@ menu stone to flesh
 menu chain lightning
 ask Cast which spell?
 cmd pickrow wizard lock
-rng rn2(19)=4 @exercise attrib.c:509
-rng rnd(2)=1 @next_ident mkobj.c:521
+rng rn2(19)=5 @exercise attrib.c:509
+rng rnd(2)=1 @next_ident mkobj.c:528
 ask In what direction?
 cmd yn l
-rng rn2(19)=14 @exercise attrib.c:509
-rng rn2(8)=2 @weffects zap.c:3449
+rng rn2(19)=16 @exercise attrib.c:509
+rng rn2(8)=4 @weffects zap.c:3485
 msg The door locks!
-rng rn2(70)=14 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=65 @moveloop_core allmain.c:360
+rng rn2(70)=38 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=31 @moveloop_core allmain.c:376
 sq 11 5 flags=8 doormask=8
-hero moves=3 ident=82 track={"cnt":2,"pnt":2,"sq":[[10,5],[10,5]]} spells=[[375,1,19998],[381,2,19998],[366,5,19998]]
+hero moves=3 ident=78 track={"cnt":2,"pnt":2,"sq":[[10,5],[10,5]]} spells=[[375,1,19998],[381,2,19998],[366,5,19998]]
 cmd key #
 cmd ext wizcast
 menu dig
@@ -227,17 +227,17 @@ menu stone to flesh
 menu chain lightning
 ask Cast which spell?
 cmd pickrow knock
-rng rn2(19)=12 @exercise attrib.c:509
-rng rnd(2)=1 @next_ident mkobj.c:521
+rng rn2(19)=8 @exercise attrib.c:509
+rng rnd(2)=1 @next_ident mkobj.c:528
 ask In what direction?
 cmd yn l
-rng rn2(19)=12 @exercise attrib.c:509
-rng rn2(8)=6 @weffects zap.c:3449
+rng rn2(19)=5 @exercise attrib.c:509
+rng rn2(8)=3 @weffects zap.c:3485
 msg The door unlocks!
-rng rn2(70)=56 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=67 @moveloop_core allmain.c:360
+rng rn2(70)=52 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=69 @moveloop_core allmain.c:376
 sq 11 5 flags=4 doormask=4
-hero moves=4 ident=83 track={"cnt":3,"pnt":3,"sq":[[10,5],[10,5],[10,5]]} spells=[[375,1,19997],[381,2,19997],[366,5,19997]]
+hero moves=4 ident=79 track={"cnt":3,"pnt":3,"sq":[[10,5],[10,5],[10,5]]} spells=[[375,1,19997],[381,2,19997],[366,5,19997]]
 cmd key #
 cmd ext wizcast
 menu dig
@@ -283,17 +283,17 @@ menu stone to flesh
 menu chain lightning
 ask Cast which spell?
 cmd pickrow dig
-rng rn2(19)=3 @exercise attrib.c:509
-rng rnd(2)=1 @next_ident mkobj.c:521
+rng rn2(19)=10 @exercise attrib.c:509
+rng rnd(2)=1 @next_ident mkobj.c:528
 ask In what direction?
 cmd yn l
-rng rn2(19)=7 @exercise attrib.c:509
-rng rn2(18)=16 @zap_dig dig.c:1622
+rng rn2(19)=17 @exercise attrib.c:509
+rng rn2(18)=9 @zap_dig dig.c:1623
 msg The door is razed!
-rng rn2(70)=61 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=64 @moveloop_core allmain.c:360
+rng rn2(70)=2 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=45 @moveloop_core allmain.c:376
 sq 11 5 flags=0 doormask=0
-hero moves=5 ident=84 track={"cnt":4,"pnt":4,"sq":[[10,5],[10,5],[10,5],[10,5]]} spells=[[375,1,19996],[381,2,19996],[366,5,19996]]
+hero moves=5 ident=80 track={"cnt":4,"pnt":4,"sq":[[10,5],[10,5],[10,5],[10,5]]} spells=[[375,1,19996],[381,2,19996],[366,5,19996]]
 cmd key #
 cmd ext wizcast
 menu dig
@@ -339,17 +339,17 @@ menu stone to flesh
 menu chain lightning
 ask Cast which spell?
 cmd pickrow knock
-rng rn2(19)=11 @exercise attrib.c:509
-rng rnd(2)=1 @next_ident mkobj.c:521
+rng rn2(19)=18 @exercise attrib.c:509
+rng rnd(2)=2 @next_ident mkobj.c:528
 ask In what direction?
 cmd yn \e
 msg The magical energy is released!
-rng rn2(19)=9 @exercise attrib.c:509
-rng rn2(8)=3 @weffects zap.c:3449
-rng rn2(70)=1 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=29 @moveloop_core allmain.c:360
-hero moves=6 ident=85 track={"cnt":5,"pnt":5,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5]]} spells=[[375,1,19995],[381,2,19995],[366,5,19995]]
+rng rn2(19)=8 @exercise attrib.c:509
+rng rn2(8)=3 @weffects zap.c:3485
+rng rn2(70)=28 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=3 @moveloop_core allmain.c:376
+hero moves=6 ident=82 track={"cnt":5,"pnt":5,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5]]} spells=[[375,1,19995],[381,2,19995],[366,5,19995]]
 cmd key s
-rng rn2(70)=5 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=31 @moveloop_core allmain.c:360
+rng rn2(70)=5 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=59 @moveloop_core allmain.c:376
 hero moves=7 track={"cnt":6,"pnt":6,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]} spells=[[375,1,19994],[381,2,19994],[366,5,19994]]

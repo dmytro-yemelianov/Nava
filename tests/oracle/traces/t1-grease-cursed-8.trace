@@ -75,12 +75,12 @@ hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=22 luck=0 uluck=0 mo
 cmd key a
 ask What do you want to use or apply? [a or ?*]
 cmd yn a
-rng rn2(2)=1 @use_grease apply.c:2618
+rng rn2(2)=1 @use_grease apply.c:2635
 ask What do you want to grease? [- ab or ?*]
 cmd yn b
 msg You cover your dagger with a thick layer of grease.
-rng rn2(6)=3 @use_grease apply.c:2638
+rng rn2(6)=3 @use_grease apply.c:2655
 msg Some of the grease gets all over your fingers.
-rng rn2(70)=67 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(64)=21 @moveloop_core allmain.c:360
+rng rn2(70)=67 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(64)=21 @moveloop_core allmain.c:376
 hero moves=2 props=[[2,0,0,352321536],[21,0,0,12]] track={"cnt":1,"pnt":1,"sq":[[10,5]]} hero_seq=17 pack=[{"o_id":64,"otyp":240,"quan":1,"spe":4,"corpsenm":-1,"owt":15,"cursed":1,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":97},{"o_id":66,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"greased":1,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":98}]

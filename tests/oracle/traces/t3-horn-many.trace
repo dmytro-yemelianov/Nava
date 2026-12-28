@@ -80,11 +80,11 @@ rng RND(5)=2 @? ?:0
 rng RND(4)=1 @? ?:0
 rng RND(3)=1 @? ?:0
 rng RND(2)=0 @? ?:0
-rng d(2,4)=4 @use_unicorn_horn apply.c:2341
-rng rn2(4)=3 @use_unicorn_horn apply.c:2341
+rng d(2,4)=4 @use_unicorn_horn apply.c:2358
+rng rn2(4)=3 @use_unicorn_horn apply.c:2358
 msg You feel less wobbly now.
 msg You feel cured.  What a relief!
 msg You feel less trippy now.
-rng rn2(70)=19 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(73)=68 @moveloop_core allmain.c:360
+rng rn2(70)=19 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(73)=68 @moveloop_core allmain.c:376
 hero moves=2 usick_type=0 dkillers=[] props=[[2,0,0,352321536],[15,0,0,99],[16,0,0,99],[23,0,0,99]] track={"cnt":1,"pnt":1,"sq":[[10,5]]} hero_seq=17

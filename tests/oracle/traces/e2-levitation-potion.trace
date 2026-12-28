@@ -76,9 +76,9 @@ cmd key q
 ask What do you want to drink? [a or ?*]
 cmd yn a
 msg You start to float in the air!
-rng rn2(140)=47 @peffect_levitation potion.c:1215
-rng rn2(70)=0 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=14 @moveloop_core allmain.c:360
+rng rn2(140)=47 @peffect_levitation potion.c:1225
+rng rn2(70)=0 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=14 @moveloop_core allmain.c:376
 hero moves=2 props=[[2,0,0,352321536],[48,0,0,57],[49,0,536870912,0]] track={"cnt":1,"pnt":1,"sq":[[10,5]]} pack=[]
 cmd key ^X
 menu Wizard the Valkyrie's attributes:

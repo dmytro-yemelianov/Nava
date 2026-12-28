@@ -75,8 +75,8 @@ hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=20 luck=0 uluck=0 mo
 cmd key r
 ask What do you want to read? [a or ?*]
 cmd yn a
-rng rn2(41)=23 @noveltitle do_name.c:1633
-rng rn2(14)=13 @choose_passage files.c:3463
+rng rn2(41)=23 @noveltitle do_name.c:1642
+rng rn2(14)=13 @choose_passage files.c:3491
 win Greebo leapt.
 win
 win Cats are like witches.  They don't fight to kill, but to win.  There is a
@@ -104,20 +104,20 @@ rng rnd(8)=7 @newhp attrib.c:1101
 rng rnd(2)=2 @newhp attrib.c:1103
 rng rn2(5)=4 @newpw exper.c:64
 msg Welcome to experience level 2.
-rng rn2(70)=4 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=12 @moveloop_core allmain.c:360
+rng rn2(70)=4 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=12 @moveloop_core allmain.c:376
 hero hp=912 hpmax=912 ulevel=2 moves=2 uexp=20 uen=504 uenmax=504 uhppeak=912 props=[[2,0,0,352321536],[14,0,0,99]] track={"cnt":1,"pnt":1,"sq":[[10,5]]}
 cmd key r
 ask What do you want to read? [a or ?*]
 cmd yn a
-rng rn2(41)=4 @noveltitle do_name.c:1633
-rng rn2(13)=11 @choose_passage files.c:3463
+rng rn2(41)=4 @noveltitle do_name.c:1642
+rng rn2(13)=11 @choose_passage files.c:3491
 win Greebo wasn't a happy cat.  [...]
 win
 win Then he'd smelled the kitchen.  Cats gravitate to kitchens like rocks
 win gravitate to gravity.
 win
 win   [Witches Abroad, by Terry Pratchett]
-rng rn2(70)=37 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=23 @moveloop_core allmain.c:360
+rng rn2(70)=37 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=23 @moveloop_core allmain.c:376
 hero moves=3 props=[[2,0,0,352321536],[14,0,0,98]] track={"cnt":2,"pnt":2,"sq":[[10,5],[10,5]]}

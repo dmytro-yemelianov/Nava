@@ -4,10 +4,10 @@
 # gender: female
 # align: neutral
 # St: 18
-# Dx: 11
+# Dx: 14
 # Co: 18
-# In: 11
-# Wi: 9
+# In: 8
+# Wi: 13
 # Ch: 8
 # hp: 16
 # hpmax: 16
@@ -22,16 +22,19 @@
 # encumbrance: Unencumbered
 # setup: eat-wraith.lua
 # debug_flags: mongen=off hunger=off
+# seed: 3116999572
+# now: 1797163200
+# script-hash: f47a3411739df85c
 # end-St: 18
-# end-Dx: 11
+# end-Dx: 14
 # end-Co: 18
-# end-In: 11
-# end-Wi: 9
+# end-In: 8
+# end-Wi: 13
 # end-Ch: 8
-# end-hp: 24
-# end-hpmax: 24
-# end-pw: 6
-# end-pwmax: 6
+# end-hp: 26
+# end-hpmax: 26
+# end-pw: 7
+# end-pwmax: 7
 # end-xl: 2
 # end-exp: 20
 # end-dlvl: 1
@@ -42,15 +45,15 @@
 cmd key e
 ask What do you want to eat? [de or ?*]
 cmd yn e
-rng rn2(20)=19 @eatcorpse eat.c:1887
-rng rn2(7)=1 @eatcorpse eat.c:1949
-rng rn2(10)=2 @eatcorpse eat.c:1988
-rng rn2(5)=2 @eatcorpse eat.c:1996
-msg This wraith corpse is gamey.
+rng rn2(20)=10 @eatcorpse eat.c:1893
+rng rn2(7)=6 @eatcorpse eat.c:1957
+rng rn2(10)=4 @eatcorpse eat.c:2000
+rng rn2(5)=3 @eatcorpse eat.c:2008
+msg This wraith corpse is fatty.
 msg You feel more experienced.
-rng rnd(8)=3 @newhp attrib.c:1101
+rng rnd(8)=5 @newhp attrib.c:1101
 rng rnd(2)=2 @newhp attrib.c:1103
-rng rn2(5)=4 @newpw exper.c:64
+rng rn2(7)=5 @newpw exper.c:64
 msg Welcome to experience level 2.
-rng rn2(70)=39 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(73)=52 @moveloop_core allmain.c:360
+rng rn2(70)=23 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=55 @moveloop_core allmain.c:376

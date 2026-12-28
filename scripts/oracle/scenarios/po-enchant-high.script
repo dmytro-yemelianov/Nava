@@ -1,7 +1,7 @@
 ; po-enchant-high: a +4 suit resists
 @turns
 @magic
-@want @seffect_enchant_armor read\.c:1214\b
+@want @seffect_enchant_armor read\.c:1218\b
 @retry 3
 yn-default n
 setup

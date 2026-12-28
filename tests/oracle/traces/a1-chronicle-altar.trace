@@ -77,14 +77,14 @@ cmd ext offer
 ask What do you want to sacrifice? [a or ?*]
 cmd yn a
 msg Your sacrifice is consumed in a plume of smoke!
-rng rn2(19)=1 @exercise attrib.c:509
+rng rn2(19)=13 @exercise attrib.c:509
 msg You sense a conflict between Odin and Loki.
 rng rn2(9)=2 @offer_different_alignment_altar pray.c:1661
 msg Unluckily, you feel the power of Odin decrease.
 rng rn2(2)=0 @exercise attrib.c:509
 rng rnl(1)=0 @offer_different_alignment_altar pray.c:1690
-rng rn2(70)=54 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(70)=21 @moveloop_core allmain.c:360
+rng rn2(70)=21 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(70)=64 @moveloop_core allmain.c:376
 level timers n=0 list=[]
 hero luck=-1 uluck=-1 moves=2 track={"cnt":1,"pnt":1,"sq":[[10,5]]} pack=[]
 cmd key #

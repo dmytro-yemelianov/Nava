@@ -3,11 +3,11 @@
 # race: human
 # gender: female
 # align: neutral
-# St: 18/01
-# Dx: 10
+# St: 14
+# Dx: 15
 # Co: 18
-# In: 10
-# Wi: 8
+# In: 9
+# Wi: 9
 # Ch: 10
 # hp: 800
 # hpmax: 800
@@ -22,16 +22,16 @@
 # encumbrance: Unencumbered
 # setup: e1-swallowed.lua
 # debug_flags: mongen=on hunger=off
-# seed: 2224854244
+# seed: 2224854243
 # now: 1797163200
 # script-hash: 4095416cedfee104
-# end-St: 18/01
-# end-Dx: 10
+# end-St: 14
+# end-Dx: 15
 # end-Co: 18
-# end-In: 10
-# end-Wi: 8
+# end-In: 9
+# end-Wi: 9
 # end-Ch: 10
-# end-hp: 767
+# end-hp: 777
 # end-hpmax: 800
 # end-pw: 500
 # end-pwmax: 500
@@ -43,7 +43,7 @@
 # end-luck: 0
 # end-encumbrance: Unencumbered
 level begin dnum=0 dlevel=1 depth=1 ledger=1 cols=80 rows=21 nroom=0 flags={"noteleport":0,"hardfloor":0,"nommap":0,"shortsighted":0,"has_temple":0,"has_shop":0,"has_vault":0,"has_zoo":0,"has_court":0,"has_morgue":0,"has_beehive":0,"has_barracks":0,"has_swamp":0,"has_town":0,"sokoban_rules":0,"is_maze_lev":0,"is_cavernous_lev":0,"arboreal":0,"rndmongen":0,"deathdrops":1,"graveyard":0,"noautosearch":0,"fumaroles":0,"stormy":0,"temperature":0,"nfountains":0,"nsinks":0,"debug_mongen":0} special={"rogue":0,"water":0,"air":0,"fire":0,"earth":0,"astral":0,"stronghold":0,"knox":0,"medusa":0,"oracle":0,"valley":0,"sanctum":0,"wiz1":0,"bigroom":0,"juiblex":0,"mineend":0,"sokoban":0,"endgame":0,"hell":0,"quest":0,"mines":0,"wtower":0,"vtower":0,"invocation":0}
-level looks 97:98 98:97 99:100 100:99 146:148 147:146 148:149 149:147 159:160 160:159 161:162 162:161 166:172 167:166 168:167 169:170 170:168 171:169 172:171 173:178 174:181 175:176 176:180 177:186 178:173 179:184 180:177 181:200 183:193 184:189 185:195 186:191 188:198 189:175 190:188 191:199 192:185 193:192 194:196 195:190 196:194 197:179 198:174 199:197 200:183 202:209 203:202 204:211 205:204 206:210 207:206 209:203 210:205 211:207 297:302 298:317 299:307 300:305 301:318 302:300 303:301 304:308 305:312 306:309 307:315 308:303 309:298 310:319 312:297 313:314 314:316 315:313 316:306 317:310 318:320 319:299 320:304 323:342 324:363 326:355 327:347 328:336 329:334 330:358 331:324 332:337 333:341 334:346 335:323 336:333 337:343 338:353 339:328 340:339 341:356 342:329 343:330 344:345 345:332 346:359 347:338 348:351 349:348 350:354 351:352 352:350 353:340 354:335 355:360 356:357 357:349 358:331 359:361 360:326 361:327 363:344 366:376 367:375 368:384 369:373 370:368 371:390 372:397 373:399 374:377 375:374 376:380 377:405 378:367 379:366 380:398 381:382 382:370 383:404 384:403 385:395 386:396 387:401 388:387 389:383 390:385 391:379 392:400 394:391 395:402 396:381 397:394 398:388 399:372 400:406 401:371 402:378 403:389 404:386 405:392 406:369 410:434 411:436 412:435 413:416 414:420 415:414 416:425 418:419 419:415 420:421 421:418 422:424 423:413 424:431 425:432 426:430 427:412 428:426 430:411 431:437 432:423 433:422 434:410 435:427 436:433 437:428 446:443 448:443 457:443 479:480 480:479
+level looks 97:100 98:97 99:98 100:99 146:149 149:146 159:160 160:161 161:162 162:159 166:169 167:166 169:167 171:172 172:171 173:200 174:198 175:178 176:188 177:185 178:187 179:192 180:176 181:199 182:175 183:180 184:186 185:197 186:179 187:183 188:196 189:173 190:195 191:182 192:189 193:177 194:181 195:193 196:184 197:190 198:194 199:191 200:174 201:210 202:209 203:207 204:205 205:204 206:211 207:206 208:201 209:203 210:208 211:202 297:314 298:301 299:304 300:312 301:309 302:306 303:308 304:313 305:310 306:315 307:300 308:298 309:319 310:303 311:302 312:317 313:297 314:307 315:299 316:321 317:320 319:316 320:311 321:305 323:326 324:358 325:355 326:347 327:328 328:332 329:363 330:352 331:329 332:343 333:354 334:338 335:361 336:345 337:360 338:349 339:344 341:348 342:336 343:334 344:342 345:331 346:356 347:330 348:335 349:339 351:327 352:346 353:325 354:333 355:337 356:359 357:362 358:323 359:357 360:353 361:341 362:351 363:324 366:381 367:403 368:377 369:388 370:394 371:389 372:393 373:371 374:366 375:402 376:385 377:390 378:399 379:387 380:392 381:396 382:386 383:370 384:376 385:401 386:372 387:406 388:379 389:395 390:384 391:397 392:373 393:380 394:400 395:382 396:368 397:383 398:405 399:398 400:391 401:367 402:369 403:404 404:378 405:375 406:374 410:413 411:424 412:437 413:423 414:418 415:411 416:417 417:433 418:432 420:416 421:410 422:425 423:431 424:436 425:421 426:428 427:420 428:429 429:434 430:415 431:427 432:426 433:430 434:414 436:422 437:412 446:443 448:443 457:440
 level row 0 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
 level row 1 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
 level row 2 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
@@ -71,77 +71,75 @@ level stair 70,18 up=1 ladder=0 to=7,5 traversed=0
 level floor
 level regions n=0 list=[]
 level timers n=0 list=[]
-mon 64 mnum=115 species=115 cham=-1 x=11 y=5 mux=0 muy=0 mhp=65 mhpmax=65 m_lev=14 movement=0 mtame=0 mpeaceful=0 malign=0 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] female=1 meverseen=1
-hero x=10 y=5 dnum=0 dlevel=1 hp=800 hpmax=800 ulevel=1 str=19 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=65 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=0 ux0=49 uy0=15 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=500 uenmax=500 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 multi=0 mon_moving=0 int=10 wis=8 dex=10 con=18 cha=10 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[2,0,0,352321536]] track={"cnt":0,"pnt":0,"sq":[]} pack=[]
+mon 49 mnum=115 species=115 cham=-1 x=11 y=5 mux=0 muy=0 mhp=56 mhpmax=56 m_lev=14 movement=0 mtame=0 mpeaceful=0 malign=0 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] meverseen=1
+hero x=10 y=5 dnum=0 dlevel=1 hp=800 hpmax=800 ulevel=1 str=14 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=51 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=0 ux0=44 uy0=3 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=500 uenmax=500 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 multi=0 mon_moving=0 int=9 wis=9 dex=15 con=18 cha=10 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[2,0,0,352321536]] track={"cnt":0,"pnt":0,"sq":[]} pack=[]
 vitals 115 born=1 died=0 flags=0
 cmd key m
 cmd key s
-rng rn2(12)=4 @mcalcmove mon.c:1164
-rng rn2(70)=12 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(70)=62 @moveloop_core allmain.c:360
-mon 64 movement=12
+rng rn2(12)=11 @mcalcmove mon.c:1164
+rng rn2(70)=6 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(85)=77 @moveloop_core allmain.c:376
 hero moves=2 track={"cnt":1,"pnt":1,"sq":[[10,5]]}
 cmd key m
 cmd key s
-rng rn2(5)=4 @distfleeck monmove.c:538
-rng rnd(20)=2 @mattacku mhitu.c:810
-rng d(2,8)=9 @hitmu mhitu.c:1191
+rng rn2(12)=8 @mcalcmove mon.c:1164
+rng rn2(70)=9 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(85)=23 @moveloop_core allmain.c:376
+mon 49 movement=12
+hero moves=3 track={"cnt":2,"pnt":2,"sq":[[10,5],[10,5]]}
+cmd key m
+cmd key s
+rng rn2(5)=1 @distfleeck monmove.c:539
+rng rnd(20)=1 @mattacku mhitu.c:810
+rng d(2,8)=6 @hitmu mhitu.c:1191
 msg The purple worm bites!
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=4 @mhitm_knockback uhitm.c:5269
-rng rnd(21)=10 @mattacku mhitu.c:852
-rng d(1,10)=10 @gulpmu mhitu.c:1296
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=0 @mhitm_knockback uhitm.c:5286
+rng rnd(21)=6 @mattacku mhitu.c:852
+rng d(1,10)=3 @gulpmu mhitu.c:1296
 msg The purple worm swallows you whole!
-rng rn2(20)=0 @gulpmu mhitu.c:1389
+rng rn2(20)=19 @gulpmu mhitu.c:1391
+msg The purple worm digests you!
+rng rn2(2)=1 @exercise attrib.c:509
+rng rn2(12)=11 @mcalcmove mon.c:1164
+rng rn2(70)=49 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=18 @regen_hp allmain.c:684
+rng rn2(85)=30 @moveloop_core allmain.c:376
+mon 49 x=10 mux=10 muy=5 movement=0
+hero hp=792 moves=4 uswallow=1 ustuck=49 uswldtim=4 track={"cnt":3,"pnt":3,"sq":[[10,5],[10,5],[10,5]]}
+cmd key m
+cmd key s
+msg What are you looking for?  The exit?
+rng rn2(12)=5 @mcalcmove mon.c:1164
+rng rn2(70)=15 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=32 @regen_hp allmain.c:684
+rng rn2(85)=19 @moveloop_core allmain.c:376
+mon 49 movement=12
+hero moves=5 track={"cnt":4,"pnt":4,"sq":[[10,5],[10,5],[10,5],[10,5]]}
+cmd key m
+cmd key s
+rng rn2(5)=0 @distfleeck monmove.c:539
+rng d(1,10)=7 @gulpmu mhitu.c:1296
 msg The purple worm digests you!
 rng rn2(2)=0 @exercise attrib.c:509
 rng rn2(12)=5 @mcalcmove mon.c:1164
-rng rn2(70)=2 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=81 @regen_hp allmain.c:662
-rng rn2(70)=1 @moveloop_core allmain.c:360
-mon 64 x=10 mux=10 muy=5
-hero hp=781 moves=3 uswallow=1 ustuck=64 uswldtim=3 track={"cnt":2,"pnt":2,"sq":[[10,5],[10,5]]}
+rng rn2(70)=41 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=8 @regen_hp allmain.c:684
+rng rn2(85)=61 @moveloop_core allmain.c:376
+rng rn2(31)=28 @moveloop_core allmain.c:431
+hero hp=786 moves=6 uswldtim=3 track={"cnt":5,"pnt":5,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5]]}
 cmd key m
 cmd key s
 msg What are you looking for?  The exit?
-rng rn2(5)=2 @distfleeck monmove.c:538
-rng d(1,10)=5 @gulpmu mhitu.c:1296
+rng rn2(5)=4 @distfleeck monmove.c:539
+rng d(1,10)=9 @gulpmu mhitu.c:1296
 msg The purple worm thoroughly digests you!
 rng rn2(2)=1 @exercise attrib.c:509
-rng rn2(12)=7 @mcalcmove mon.c:1164
-rng rn2(70)=1 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=33 @regen_hp allmain.c:662
-rng rn2(70)=17 @moveloop_core allmain.c:360
-hero hp=776 moves=4 uswldtim=2 track={"cnt":3,"pnt":3,"sq":[[10,5],[10,5],[10,5]]}
-cmd key m
-cmd key s
-msg What are you looking for?  The exit?
-rng rn2(5)=4 @distfleeck monmove.c:538
-rng d(1,10)=9 @gulpmu mhitu.c:1296
-msg The purple worm utterly digests you!
-rng rn2(2)=0 @exercise attrib.c:509
-rng rn2(12)=10 @mcalcmove mon.c:1164
-rng rn2(70)=50 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=88 @regen_hp allmain.c:662
-rng rn2(70)=0 @moveloop_core allmain.c:360
-rng rnd(3)=2 @moveloop_core allmain.c:361
-mon 64 movement=0
-hero hp=767 moves=5 uswldtim=1 track={"cnt":4,"pnt":4,"sq":[[10,5],[10,5],[10,5],[10,5]]}
-cmd key m
-cmd key s
-msg What are you looking for?  The exit?
-rng rn2(12)=11 @mcalcmove mon.c:1164
-rng rn2(70)=50 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=40 @regen_hp allmain.c:662
-rng rn2(70)=41 @moveloop_core allmain.c:360
-hero moves=6 track={"cnt":5,"pnt":5,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5]]}
-cmd key m
-cmd key s
-rng rn2(12)=9 @mcalcmove mon.c:1164
-rng rn2(70)=58 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=94 @regen_hp allmain.c:662
-rng rn2(70)=63 @moveloop_core allmain.c:360
-hero moves=7 track={"cnt":6,"pnt":6,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+rng rn2(12)=4 @mcalcmove mon.c:1164
+rng rn2(70)=59 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=80 @regen_hp allmain.c:684
+rng rn2(85)=66 @moveloop_core allmain.c:376
+hero hp=777 moves=7 uswldtim=2 track={"cnt":6,"pnt":6,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
 cmd key ^X
 menu Wizard the Valkyrie's attributes:
 menu
@@ -155,24 +153,24 @@ menu  You entered the dungeon 7 turns ago.
 menu  You have 0 experience points, 20 needed to attain level 2.
 menu
 menu Basics:
-menu  You have 767 out of 800 hit points.
+menu  You have 777 out of 800 hit points.
 menu  You have all 500 energy points (spell power).
 menu  Your armor class is 10.
 menu  Your wallet is empty.
 menu  Autopickup is off.
 menu
 menu Characteristics:
-menu  Your strength is 18/01.
-menu  Your dexterity is 10.
+menu  Your strength is 14.
+menu  Your dexterity is 15.
 menu  Your constitution is 18.
-menu  Your intelligence is 10.
-menu  Your wisdom is 8.
+menu  Your intelligence is 9.
+menu  Your wisdom is 9.
 menu  Your charisma is 10.
 menu
 menu Status:
-menu  You are swallowed by the purple worm and are being digested (1).
+menu  You are swallowed by the purple worm and are being digested (2).
 menu  You aren't hungry <900>.
-menu  You are unencumbered <-975>.
+menu  You are unencumbered <-850>.
 menu  You are bare handed.
 menu  You are unskilled in bare handed combat.
 menu  You aren't wearing any armor.

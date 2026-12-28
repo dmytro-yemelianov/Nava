@@ -3,6 +3,7 @@
 .DS_Store
 *.tgz
 /NetHack-5.0.0
+/NetHack-5.0.1
 *.so
 __pycache__/
 *.egg-info/

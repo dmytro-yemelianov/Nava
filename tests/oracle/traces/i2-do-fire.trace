@@ -90,9 +90,9 @@ cmd pickrow Throw
 ask In what direction?
 cmd yn l
 rng rnd(1)=1 @throw_obj dothrow.c:233
-rng rnd(2)=1 @next_ident mkobj.c:521
-rng rn2(100)=61 @obj_resists zap.c:1470
-rng rn2(70)=64 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(82)=38 @moveloop_core allmain.c:360
+rng rnd(2)=1 @next_ident mkobj.c:528
+rng rn2(100)=61 @obj_resists zap.c:1492
+rng rn2(70)=64 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=38 @moveloop_core allmain.c:376
 sq 18 5 pile=[{"o_id":56,"otyp":24,"quan":1,"spe":0,"corpsenm":-1,"owt":1,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":97}]
 hero moves=2 ident=57 track={"cnt":1,"pnt":1,"sq":[[10,5]]} pack=[{"o_id":54,"otyp":24,"quan":4,"spe":0,"corpsenm":-1,"owt":4,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":97}]

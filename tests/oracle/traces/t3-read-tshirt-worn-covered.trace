@@ -76,73 +76,73 @@ cmd key W
 ask What do you want to wear? [ab or ?*]
 cmd yn a
 msg You are now wearing a T-shirt.
-rng rn2(70)=44 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=69 @moveloop_core allmain.c:360
+rng rn2(70)=44 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=69 @moveloop_core allmain.c:376
 hero moves=2 track={"cnt":1,"pnt":1,"sq":[[10,5]]} hero_seq=17 pack=[{"o_id":38,"otyp":137,"quan":1,"spe":0,"corpsenm":-1,"owt":5,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":64,"invlet":97},{"o_id":40,"otyp":132,"quan":1,"spe":3,"corpsenm":-1,"owt":250,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":98}]
 cmd key .
-rng rn2(70)=33 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=53 @moveloop_core allmain.c:360
+rng rn2(70)=33 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=53 @moveloop_core allmain.c:376
 hero moves=3 track={"cnt":2,"pnt":2,"sq":[[10,5],[10,5]]} hero_seq=25
 cmd key .
-rng rn2(70)=58 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=42 @moveloop_core allmain.c:360
+rng rn2(70)=58 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=42 @moveloop_core allmain.c:376
 hero moves=4 track={"cnt":3,"pnt":3,"sq":[[10,5],[10,5],[10,5]]} hero_seq=33
 cmd key .
-rng rn2(70)=34 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=50 @moveloop_core allmain.c:360
+rng rn2(70)=34 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=50 @moveloop_core allmain.c:376
 hero moves=5 track={"cnt":4,"pnt":4,"sq":[[10,5],[10,5],[10,5],[10,5]]} hero_seq=41
 cmd key .
-rng rn2(70)=28 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=68 @moveloop_core allmain.c:360
+rng rn2(70)=28 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=68 @moveloop_core allmain.c:376
 hero moves=6 track={"cnt":5,"pnt":5,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5]]} hero_seq=49
 cmd key W
 ask What do you want to wear? [b or ?*]
 cmd yn b
-rng rn2(70)=14 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=72 @moveloop_core allmain.c:360
-rng rn2(70)=43 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=9 @moveloop_core allmain.c:360
-rng rn2(70)=16 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=43 @moveloop_core allmain.c:360
-rng rn2(31)=3 @moveloop_core allmain.c:415
-rng rn2(70)=20 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=14 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=72 @moveloop_core allmain.c:376
+rng rn2(70)=43 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=9 @moveloop_core allmain.c:376
+rng rn2(70)=16 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=43 @moveloop_core allmain.c:376
+rng rn2(31)=3 @moveloop_core allmain.c:431
+rng rn2(70)=20 @maybe_generate_rnd_mon allmain.c:175
 rng rn2(19)=11 @exercise attrib.c:509
-rng rn2(79)=27 @moveloop_core allmain.c:360
-rng rn2(70)=3 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=61 @moveloop_core allmain.c:360
+rng rn2(79)=27 @moveloop_core allmain.c:376
+rng rn2(70)=3 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=61 @moveloop_core allmain.c:376
 msg You finish your dressing maneuver.
 hero moves=11 ac=4 track={"cnt":10,"pnt":10,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]} hero_seq=89 pack=[{"o_id":38,"otyp":137,"quan":1,"spe":0,"corpsenm":-1,"owt":5,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":64,"invlet":97},{"o_id":40,"otyp":132,"quan":1,"spe":3,"corpsenm":-1,"owt":250,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":1,"invlet":98}]
 cmd key .
-rng rn2(70)=17 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=59 @moveloop_core allmain.c:360
+rng rn2(70)=17 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=59 @moveloop_core allmain.c:376
 hero moves=12 track={"cnt":11,"pnt":11,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]} hero_seq=97
 cmd key .
-rng rn2(70)=69 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=59 @moveloop_core allmain.c:360
+rng rn2(70)=69 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=59 @moveloop_core allmain.c:376
 hero moves=13 track={"cnt":12,"pnt":12,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]} hero_seq=105
 cmd key .
-rng rn2(70)=28 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=64 @moveloop_core allmain.c:360
+rng rn2(70)=28 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=64 @moveloop_core allmain.c:376
 hero moves=14 track={"cnt":13,"pnt":13,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]} hero_seq=113
 cmd key .
-rng rn2(70)=54 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=12 @moveloop_core allmain.c:360
+rng rn2(70)=54 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=12 @moveloop_core allmain.c:376
 hero moves=15 track={"cnt":14,"pnt":14,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]} hero_seq=121
 cmd key .
-rng rn2(70)=35 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=64 @moveloop_core allmain.c:360
+rng rn2(70)=35 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=64 @moveloop_core allmain.c:376
 hero moves=16 track={"cnt":15,"pnt":15,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]} hero_seq=129
 cmd key .
-rng rn2(70)=11 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=77 @moveloop_core allmain.c:360
+rng rn2(70)=11 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=77 @moveloop_core allmain.c:376
 hero moves=17 track={"cnt":16,"pnt":16,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]} hero_seq=137
 cmd key .
-rng rn2(70)=63 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=21 @moveloop_core allmain.c:360
+rng rn2(70)=63 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=21 @moveloop_core allmain.c:376
 hero moves=18 track={"cnt":17,"pnt":17,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]} hero_seq=145
 cmd key .
-rng rn2(70)=57 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=10 @moveloop_core allmain.c:360
+rng rn2(70)=57 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=10 @moveloop_core allmain.c:376
 hero moves=19 track={"cnt":18,"pnt":18,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]} hero_seq=153
 cmd key r
 ask What do you want to read? [*]

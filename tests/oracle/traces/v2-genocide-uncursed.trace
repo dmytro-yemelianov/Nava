@@ -82,11 +82,11 @@ ask What type of monster do you want to genocide?
 cmd line jackal
 msg Wiped out all valkyries.
 rng rn2(19)=5 @exercise attrib.c:509
-rng rn2(70)=41 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=65 @moveloop_core allmain.c:360
+rng rn2(70)=41 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=65 @moveloop_core allmain.c:376
 hero moves=2 props=[[2,0,0,352321536],[23,0,0,99]] track={"cnt":1,"pnt":1,"sq":[[10,5]]} pack=[]
 vitals 12 born=0 died=0 flags=18
 cmd key s
-rng rn2(70)=7 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=14 @moveloop_core allmain.c:360
+rng rn2(70)=7 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=14 @moveloop_core allmain.c:376
 hero moves=3 props=[[2,0,0,352321536],[23,0,0,98]] track={"cnt":2,"pnt":2,"sq":[[10,5],[10,5]]}

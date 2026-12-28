@@ -24,6 +24,7 @@
 # debug_flags: mongen=off hunger=off
 # seed: 3453995371
 # now: 1797163200
+# script-hash: 12ef9fc6910ddcf0
 # end-St: 18/01
 # end-Dx: 11
 # end-Co: 18
@@ -65,6 +66,7 @@ level row 18 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{
 level row 19 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
 level row 20 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
 level doors n=0
+level dest updest=[10,5,10,5,-1,-1,-1,-1] dndest=[10,5,10,5,-1,-1,-1,-1]
 level floor
 level regions n=0 list=[]
 level timers n=0 list=[]
@@ -92,6 +94,7 @@ level row 18 typ=20202P{77}20 flags=0O0800{68}0100{8}08 bits=000006{77}00 seenv=
 level row 19 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
 level row 20 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
 level doors n=0
+level dest updest=[10,5,10,5,-1,-1,-1,-1] dndest=[10,5,10,5,-1,-1,-1,-1]
 level stair 70,18 up=1 ladder=0 to=7,5 traversed=0
 level floor
 level regions n=0 list=[]
@@ -108,27 +111,27 @@ ask Which ring-finger, Right or Left?
 cmd yn l
 msg You start to float in the air!
 msg a - an emerald ring (on left hand).
-rng rn2(70)=42 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(73)=31 @moveloop_core allmain.c:360
+rng rn2(70)=42 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(73)=31 @moveloop_core allmain.c:376
 hero moves=2 props=[[2,0,0,352321536],[48,131072,0,0],[49,0,536870912,0]] track={"cnt":1,"pnt":1,"sq":[[10,5]]} pack=[{"o_id":80,"otyp":183,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"dknown":1,"age":1,"owornmask":131072,"invlet":97},{"o_id":81,"otyp":214,"quan":1,"spe":0,"corpsenm":-1,"owt":361,"known":1,"olocked":1,"age":1,"invlet":98,"contents":[{"o_id":86,"otyp":334,"quan":1,"spe":0,"corpsenm":-1,"owt":5,"blessed":1,"known":1,"age":1},{"o_id":84,"otyp":438,"quan":70,"spe":0,"corpsenm":-1,"owt":1,"known":1,"age":1},{"o_id":83,"otyp":325,"quan":1,"spe":0,"corpsenm":-1,"owt":5,"known":1,"age":1}]}]
 cmd key l
 msg You float over a hole.
-rng rn2(70)=66 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(73)=72 @moveloop_core allmain.c:360
+rng rn2(70)=66 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(73)=72 @moveloop_core allmain.c:376
 hero x=11 moves=3 ux0=10 uy0=5 track={"cnt":2,"pnt":2,"sq":[[10,5],[11,5]]}
 cmd key d
 ask What do you want to drop? [ab or ?*]
 cmd yn b
 msg You drop a large box.
 msg A large box hits the edge of the hole.
-rng rn2(100)=92 @obj_resists zap.c:1470
-rng rn2(3)=0 @ship_object dokick.c:1660
+rng rn2(100)=92 @obj_resists zap.c:1492
+rng rn2(3)=0 @ship_object dokick.c:1666
 msg The large box falls through the hole.
-rng rn2(100)=13 @obj_resists zap.c:1470
-rng rn2(70)=49 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(73)=1 @moveloop_core allmain.c:360
+rng rn2(100)=13 @obj_resists zap.c:1492
+rng rn2(70)=49 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(73)=1 @moveloop_core allmain.c:376
 hero moves=4 track={"cnt":3,"pnt":3,"sq":[[10,5],[11,5],[11,5]]} pack=[{"o_id":80,"otyp":183,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"dknown":1,"age":1,"owornmask":131072,"invlet":97}]
 cmd key s
-rng rn2(70)=46 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(73)=13 @moveloop_core allmain.c:360
+rng rn2(70)=46 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(73)=13 @moveloop_core allmain.c:376
 hero moves=5 track={"cnt":4,"pnt":4,"sq":[[10,5],[11,5],[11,5],[11,5]]}

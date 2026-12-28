@@ -1,7 +1,7 @@
 ; ea-tainted-1: she eats a jackal corpse
 @turns
 @magic
-@want @eatcorpse eat\.c:1912\b
+@want @eatcorpse eat\.c:1917\b
 @retry 10
 yn-default n
 setup

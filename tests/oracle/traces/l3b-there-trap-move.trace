@@ -80,6 +80,7 @@ cmd yn l
 menu Examine trap
 menu Attempt to disarm trap
 menu Move on the trap
+menu Move here
 ask What do you want to do?
 cmd pickrow Move on the trap
 ask Really step onto that arrow trap?

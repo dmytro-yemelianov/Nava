@@ -71,21 +71,21 @@ level stair 70,18 up=1 ladder=0 to=7,5 traversed=0
 level floor
 level regions n=0 list=[]
 level timers n=0 list=[]
-hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=13 luck=0 uluck=0 moreluck=0 align=1 alignrecord=10 alignabuse=0 uhave=0 moves=1 ident=113 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=335 umonster=335 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=335 race=260 gold=0 ux0=27 uy0=4 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=500 uenmax=500 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 multi=0 mon_moving=0 int=9 wis=15 dex=8 con=13 cha=17 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[45,0,0,67108864]] track={"cnt":0,"pnt":0,"sq":[]} pack=[]
+hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=13 luck=0 uluck=0 moreluck=0 align=1 alignrecord=10 alignabuse=0 uhave=0 moves=1 ident=84 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=335 umonster=335 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=335 race=260 gold=0 ux0=29 uy0=9 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=500 uenmax=500 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 multi=0 mon_moving=0 int=9 wis=15 dex=8 con=13 cha=17 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[45,0,0,67108864]] track={"cnt":0,"pnt":0,"sq":[]} pack=[]
 cmd key ^W
 ask For what do you wish?
 cmd line blessed The Magic Mirror of Merlin
-rng rnd(2)=2 @next_ident mkobj.c:521
-rng rn2(3)=0 @nhl_rn2 nhlua.c:930
-rng rn2(2)=1 @nhl_rn2 nhlua.c:930
+rng rnd(2)=2 @next_ident mkobj.c:528
+rng rn2(3)=0 @nhl_rn2 nhlua.c:925
+rng rn2(2)=1 @nhl_rn2 nhlua.c:925
 win As you pick up the Magic Mirror of Merlin, you feel its protective fields
 win form around your body.  You also feel a faint stirring in your mind, as
 win if you are in two places at once, and in the second, you are waking from
 win a long sleep.
 rng rn2(19)=17 @exercise attrib.c:509
 msg a - a looking glass named the Magic Mirror of Merlin.
-rng rn2(100)=84 @makewish zap.c:6422
-hero uhave=16 ident=115 props=[[12,4096,0,0],[30,4096,0,0],[45,0,0,67108864]] pack=[{"o_id":113,"otyp":230,"quan":1,"spe":0,"corpsenm":-1,"owt":13,"oartifact":25,"blessed":1,"known":1,"dknown":1,"invlet":97,"oname":"The Magic Mirror of Merlin"}]
+rng rn2(100)=84 @makewish zap.c:6470
+hero uhave=16 ident=86 props=[[12,4096,0,0],[30,4096,0,0],[45,0,0,67108864]] pack=[{"o_id":84,"otyp":230,"quan":1,"spe":0,"corpsenm":-1,"owt":13,"oartifact":25,"blessed":1,"known":1,"dknown":1,"invlet":97,"oname":"The Magic Mirror of Merlin"}]
 cmd key w
 ask What do you want to wield? [- or ?*]
 cmd yn a
@@ -95,9 +95,9 @@ rng RND(24924)=8550 @? ?:0
 rng rn2(19)=16 @exercise attrib.c:509
 msg The looking glass named the Magic Mirror of Merlin whispers:
 msg "Read the manual before entering the cave -- you might get killed otherwise."
-rng rn2(70)=48 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(64)=1 @moveloop_core allmain.c:360
-hero moves=2 track={"cnt":1,"pnt":1,"sq":[[10,5]]} pack=[{"o_id":113,"otyp":230,"quan":1,"spe":0,"corpsenm":-1,"owt":13,"oartifact":25,"blessed":1,"known":1,"dknown":1,"owornmask":256,"invlet":97,"oname":"The Magic Mirror of Merlin"}]
+rng rn2(70)=48 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(64)=1 @moveloop_core allmain.c:376
+hero moves=2 track={"cnt":1,"pnt":1,"sq":[[10,5]]} pack=[{"o_id":84,"otyp":230,"quan":1,"spe":0,"corpsenm":-1,"owt":13,"oartifact":25,"blessed":1,"known":1,"dknown":1,"owornmask":256,"invlet":97,"oname":"The Magic Mirror of Merlin"}]
 cmd key ^X
 menu Wizard the Knight's attributes:
 menu

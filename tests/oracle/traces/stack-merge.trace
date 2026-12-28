@@ -3,12 +3,12 @@
 # race: human
 # gender: female
 # align: neutral
-# St: 18/04
-# Dx: 11
-# Co: 17
-# In: 10
-# Wi: 7
-# Ch: 8
+# St: 17
+# Dx: 14
+# Co: 18
+# In: 9
+# Wi: 9
+# Ch: 9
 # hp: 16
 # hpmax: 16
 # pw: 2
@@ -22,12 +22,15 @@
 # encumbrance: Unencumbered
 # setup: stack-merge.lua
 # debug_flags: mongen=off hunger=off
-# end-St: 18/04
-# end-Dx: 11
-# end-Co: 17
-# end-In: 10
-# end-Wi: 7
-# end-Ch: 8
+# seed: 89655169
+# now: 1797163200
+# script-hash: 5ab68bd18f2f3865
+# end-St: 17
+# end-Dx: 14
+# end-Co: 18
+# end-In: 9
+# end-Wi: 9
+# end-Ch: 9
 # end-hp: 16
 # end-hpmax: 16
 # end-pw: 2
@@ -41,45 +44,46 @@
 # end-encumbrance: Unencumbered
 cmd key ,
 msg a - a dagger.
-rng rn2(70)=62 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(73)=42 @moveloop_core allmain.c:360
+rng rn2(70)=36 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=56 @moveloop_core allmain.c:376
 cmd key l
 msg You see here a dagger.
-rng rn2(70)=39 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(73)=22 @moveloop_core allmain.c:360
+rng rn2(70)=42 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=29 @moveloop_core allmain.c:376
 cmd key ,
 msg a - a dagger (2 in total).
-rng rn2(70)=19 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(73)=59 @moveloop_core allmain.c:360
+rng rn2(70)=23 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=53 @moveloop_core allmain.c:376
 cmd key l
 msg You see here a dagger.
-rng rn2(70)=58 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(73)=59 @moveloop_core allmain.c:360
+rng rn2(70)=32 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=72 @moveloop_core allmain.c:376
 cmd key ,
 msg a - a dagger (3 in total).
-rng rn2(70)=4 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(73)=12 @moveloop_core allmain.c:360
+rng rn2(70)=14 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=27 @moveloop_core allmain.c:376
 cmd key t
 ask What do you want to throw? [a or ?*]
 cmd yn a
 ask In what direction?
 cmd yn >
 rng rnd(1)=1 @throw_obj dothrow.c:233
-rng rnd(2)=2 @next_ident mkobj.c:521
+rng rnd(2)=1 @next_ident mkobj.c:528
 msg A dagger hits the floor.
-rng rn2(100)=84 @obj_resists zap.c:1469
-rng rn2(70)=13 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(73)=20 @moveloop_core allmain.c:360
+rng rn2(100)=34 @obj_resists zap.c:1492
+rng rn2(70)=36 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=13 @moveloop_core allmain.c:376
+rng rn2(31)=20 @moveloop_core allmain.c:431
 cmd key ,
 msg a - a dagger (3 in total).
-rng rn2(70)=49 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(73)=53 @moveloop_core allmain.c:360
+rng rn2(70)=62 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=52 @moveloop_core allmain.c:376
 cmd key #
 cmd ext adjust
 ask What do you want to adjust? [a or ?*]
 cmd yn 1
 cmd key a
-rng rnd(2)=1 @next_ident mkobj.c:521
+rng rnd(2)=2 @next_ident mkobj.c:528
 ask Split 1 to what [a-zA-Z] (? see used letters)?
 cmd yn b
 msg Splitting: b - a dagger.

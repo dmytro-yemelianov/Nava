@@ -1,7 +1,7 @@
 ; ea-stoneres: she eats a lizard corpse
 @turns
 @magic
-@want @givit eat\.c:1094\b
+@want @givit eat\.c:1099\b
 @retry 60
 yn-default n
 setup

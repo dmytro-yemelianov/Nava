@@ -76,21 +76,21 @@ hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=23 luck=0 uluck=0 mo
 cmd key e
 ask There is a lizard corpse here; eat it?
 cmd yn y
-rng rn2(10)=3 @eatcorpse eat.c:1991
-rng rn2(5)=0 @eatcorpse eat.c:1999
+rng rn2(10)=3 @eatcorpse eat.c:2000
+rng rn2(5)=0 @eatcorpse eat.c:2008
 msg This lizard corpse tastes okay.
-rng rn2(70)=56 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(70)=31 @moveloop_core allmain.c:360
-rng rn2(70)=39 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(70)=64 @moveloop_core allmain.c:360
-rng rn2(70)=55 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(70)=58 @moveloop_core allmain.c:360
+rng rn2(70)=56 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(70)=31 @moveloop_core allmain.c:376
+rng rn2(70)=39 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(70)=64 @moveloop_core allmain.c:376
+rng rn2(70)=55 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(70)=58 @moveloop_core allmain.c:376
 msg You finish eating the lizard corpse.
-rng rn2(1)=0 @corpse_intrinsic eat.c:1363
-rng rn2(15)=9 @should_givit eat.c:988
-rng rn2(6)=5 @temp_givit eat.c:996
-rng rn2(100)=98 @obj_resists zap.c:1470
-rng rn2(70)=11 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(70)=1 @moveloop_core allmain.c:360
+rng rn2(1)=0 @corpse_intrinsic eat.c:1368
+rng rn2(15)=9 @should_givit eat.c:993
+rng rn2(6)=5 @temp_givit eat.c:1001
+rng rn2(100)=98 @obj_resists zap.c:1492
+rng rn2(70)=11 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(70)=1 @moveloop_core allmain.c:376
 sq 10 5 pile=[]
 hero moves=5 uhunger=939 track={"cnt":4,"pnt":4,"sq":[[10,5],[10,5],[10,5],[10,5]]} hero_seq=41

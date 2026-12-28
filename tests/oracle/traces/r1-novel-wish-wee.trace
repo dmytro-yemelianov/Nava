@@ -75,12 +75,12 @@ hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=18 luck=0 uluck=0 mo
 cmd key ^W
 ask For what do you wish?
 cmd line novel named The Wee Free Men
-rng rn2(2)=1 @rnd_otyp_by_namedesc objnam.c:3522
-rng rnd(2)=2 @next_ident mkobj.c:521
-rng rn2(17)=16 @blessorcurse mkobj.c:1846
-rng rn2(41)=1 @noveltitle do_name.c:1633
+rng rn2(2)=1 @rnd_otyp_by_namedesc objnam.c:3583
+rng rnd(2)=2 @next_ident mkobj.c:528
+rng rn2(17)=16 @blessorcurse mkobj.c:1879
+rng rn2(41)=1 @noveltitle do_name.c:1642
 msg a - a paperback book named The Wee Free Men.
-rng rn2(100)=2 @makewish zap.c:6422
+rng rn2(100)=2 @makewish zap.c:6470
 hero ident=51 pack=[{"o_id":49,"otyp":408,"quan":1,"spe":0,"corpsenm":29,"owt":10,"dknown":1,"age":1,"invlet":97,"oname":"The Wee Free Men"}]
 cmd key i
 menu Spellbooks
@@ -88,8 +88,8 @@ menu a paperback book named The Wee Free Men
 cmd key r
 ask What do you want to read? [a or ?*]
 cmd yn a
-rng rn2(41)=27 @noveltitle do_name.c:1633
-rng rn2(13)=6 @choose_passage files.c:3463
+rng rn2(41)=27 @noveltitle do_name.c:1642
+rng rn2(13)=6 @choose_passage files.c:3491
 win "Them as can do has to do for them as can't.  And someone has to speak up
 win for them as has no voices."
 win
@@ -99,10 +99,10 @@ rng rnd(8)=8 @newhp attrib.c:1101
 rng rnd(2)=2 @newhp attrib.c:1103
 rng rn2(5)=4 @newpw exper.c:64
 msg Welcome to experience level 2.
-rng rn2(70)=67 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=62 @moveloop_core allmain.c:360
+rng rn2(70)=67 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=62 @moveloop_core allmain.c:376
 hero hp=913 hpmax=913 ulevel=2 moves=2 uexp=20 uen=504 uenmax=504 uhppeak=913 track={"cnt":1,"pnt":1,"sq":[[10,5]]}
 cmd key s
-rng rn2(70)=29 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=50 @moveloop_core allmain.c:360
+rng rn2(70)=29 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=50 @moveloop_core allmain.c:376
 hero moves=3 track={"cnt":2,"pnt":2,"sq":[[10,5],[10,5]]}

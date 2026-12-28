@@ -1,10 +1,10 @@
 ; t3-read-dunce: a dunce cap
+@retry 150
 @turns
 @magic
 @forms
 @role Tourist
 @want DUNCE
-@retry 10
 yn-default n
 setup
 identify

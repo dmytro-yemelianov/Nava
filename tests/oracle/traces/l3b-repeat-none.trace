@@ -234,31 +234,31 @@ draws 0
 step u_init_misc ident=2
 draws 3
 step mklev ident=2
-draws 2874
-step makedog ident=81
-step u_init_inventory_attrs ident=81
-rng rn2(1)=0 @trquan u_init.c:1117
-rng rnd(2)=2 @next_ident mkobj.c:521
-rng rn2(11)=6 @mksobj_init mkobj.c:878
-rng rn2(10)=3 @mksobj_init mkobj.c:881
-rng rn2(10)=5 @blessorcurse mkobj.c:1846
-rng rn2(1)=0 @trquan u_init.c:1117
-rng rn2(1)=0 @trquan u_init.c:1117
-rng rnd(2)=2 @next_ident mkobj.c:521
-rng rn2(11)=6 @mksobj_init mkobj.c:878
-rng rn2(10)=2 @mksobj_init mkobj.c:881
-rng rn2(10)=0 @blessorcurse mkobj.c:1846
-rng rn2(2)=1 @blessorcurse mkobj.c:1847
-rng rn2(1)=0 @trquan u_init.c:1117
-rng rn2(1)=0 @trquan u_init.c:1117
-rng rnd(2)=2 @next_ident mkobj.c:521
-rng rn2(10)=6 @mksobj_init mkobj.c:1086
-rng rn2(11)=7 @mksobj_init mkobj.c:1090
-rng rn2(10)=8 @mksobj_init mkobj.c:1093
-rng rn2(10)=2 @blessorcurse mkobj.c:1846
-rng rn2(1)=0 @trquan u_init.c:1117
-rng rnd(2)=2 @next_ident mkobj.c:521
-rng rn2(6)=0 @mksobj_init mkobj.c:971
+draws 3086
+step makedog ident=97
+step u_init_inventory_attrs ident=97
+rng rn2(1)=0 @trquan u_init.c:1116
+rng rnd(2)=2 @next_ident mkobj.c:528
+rng rn2(11)=6 @mksobj_init mkobj.c:885
+rng rn2(10)=3 @mksobj_init mkobj.c:888
+rng rn2(10)=5 @blessorcurse mkobj.c:1879
+rng rn2(1)=0 @trquan u_init.c:1116
+rng rn2(1)=0 @trquan u_init.c:1116
+rng rnd(2)=2 @next_ident mkobj.c:528
+rng rn2(11)=6 @mksobj_init mkobj.c:885
+rng rn2(10)=2 @mksobj_init mkobj.c:888
+rng rn2(10)=0 @blessorcurse mkobj.c:1879
+rng rn2(2)=1 @blessorcurse mkobj.c:1880
+rng rn2(1)=0 @trquan u_init.c:1116
+rng rn2(1)=0 @trquan u_init.c:1116
+rng rnd(2)=2 @next_ident mkobj.c:528
+rng rn2(10)=6 @mksobj_init mkobj.c:1092
+rng rn2(11)=7 @mksobj_init mkobj.c:1096
+rng rn2(10)=8 @mksobj_init mkobj.c:1099
+rng rn2(10)=2 @blessorcurse mkobj.c:1879
+rng rn2(1)=0 @trquan u_init.c:1116
+rng rnd(2)=2 @next_ident mkobj.c:528
+rng rn2(6)=0 @mksobj_init mkobj.c:978
 rng rn2(6)=2 @u_init_role u_init.c:769
 rng rn2(100)=67 @rnd_attr attrib.c:684
 rng rn2(100)=84 @rnd_attr attrib.c:684
@@ -299,8 +299,8 @@ rng rn2(20)=12 @vary_init_attr attrib.c:769
 rng rn2(20)=2 @vary_init_attr attrib.c:769
 rng rn2(20)=19 @vary_init_attr attrib.c:769
 rng rn2(20)=10 @vary_init_attr attrib.c:769
-step u_init_skills_discoveries ident=89
-step newgame_end ident=89
+step u_init_skills_discoveries ident=105
+step newgame_end ident=105
 draws 2
 msg Velkommen wizard, welcome to NetHack!  You are a neutral human Valkyrie.
 cmd key ^A

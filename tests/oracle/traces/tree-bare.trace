@@ -24,6 +24,7 @@
 # debug_flags: mongen=off hunger=off
 # seed: 4111948452
 # now: 1797163200
+# script-hash: 5862ac662f07c08d
 # end-St: 18/01
 # end-Dx: 13
 # end-Co: 16
@@ -77,14 +78,14 @@ vitals 116 born=1 died=0 flags=16
 cmd key ^D
 ask In what direction?
 cmd yn l
-rng rn2(3)=0 @kick_nondoor dokick.c:1139
-rng rn2(15)=1 @kick_nondoor dokick.c:1145
+rng rn2(3)=0 @kick_nondoor dokick.c:1140
+rng rn2(15)=1 @kick_nondoor dokick.c:1148
 msg Ouch!  That hurts!
 rng rn2(2)=1 @exercise attrib.c:509
 rng rn2(2)=1 @exercise attrib.c:509
 rng rn2(3)=2 @kick_ouch dokick.c:900
 rng rnd(3)=2 @kick_ouch dokick.c:902
-rng rn2(70)=64 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=87 @regen_hp allmain.c:662
-rng rn2(79)=6 @moveloop_core allmain.c:360
+rng rn2(70)=64 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=87 @regen_hp allmain.c:684
+rng rn2(79)=6 @moveloop_core allmain.c:376
 hero hp=898 moves=2 track={"cnt":1,"pnt":1,"sq":[[10,5]]}

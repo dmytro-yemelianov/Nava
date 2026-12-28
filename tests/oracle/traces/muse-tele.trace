@@ -24,6 +24,7 @@
 # debug_flags: mongen=on hunger=off
 # seed: 4026741290
 # now: 1797163200
+# script-hash: 1c24d9ac01aabc35
 # end-St: 18/02
 # end-Dx: 12
 # end-Co: 18
@@ -64,184 +65,255 @@ level row 17 typ=20{80} flags=0O{80} bits=00{80} seenv=00{80} roomno=00{80}
 level row 18 typ=20{80} flags=0O{80} bits=00{80} seenv=00{80} roomno=00{80}
 level row 19 typ=20{80} flags=0O{80} bits=00{80} seenv=00{80} roomno=00{80}
 level row 20 typ=20{80} flags=0O{80} bits=00{80} seenv=00{80} roomno=00{80}
+level doors n=0
+level dest updest=[8,5,8,5,-1,-1,-1,-1] dndest=[8,5,8,5,-1,-1,-1,-1]
 level stair 17,3 up=1 ladder=0 to=7,5 traversed=0
 level floor
-mon 76 mnum=166 species=166 cham=-1 x=11 y=6 mux=0 muy=0 mhp=2 mhpmax=40 m_lev=2 movement=0 mtame=0 mpeaceful=0 malign=3 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] meverseen=1 minvent=[{"o_id":80,"otyp":424,"quan":1,"spe":5,"corpsenm":-1,"owt":7,"age":1}]
-mon 73 mnum=165 species=165 cham=-1 x=11 y=4 mux=0 muy=0 mhp=2 mhpmax=40 m_lev=1 movement=0 mtame=0 mpeaceful=0 malign=3 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] female=1 meverseen=1 minvent=[{"o_id":75,"otyp":333,"quan":1,"spe":0,"corpsenm":-1,"owt":5,"known":1,"age":1}]
-hero x=8 y=5 dnum=0 dlevel=1 hp=2000 hpmax=2000 ulevel=1 str=20 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=82 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=6 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=0 ux0=42 uy0=17 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=2 uenmax=2 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 props=[[2,0,0,352321536]] track={"cnt":0,"pnt":0,"sq":[]} pack=[{"o_id":65,"otyp":27,"quan":1,"spe":1,"corpsenm":-1,"owt":30,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":256,"invlet":97},{"o_id":67,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":1024,"invlet":98},{"o_id":69,"otyp":150,"quan":1,"spe":3,"corpsenm":-1,"owt":30,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":8,"invlet":99},{"o_id":71,"otyp":293,"quan":1,"spe":0,"corpsenm":-1,"owt":20,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":100}]
+level regions n=0 list=[]
+level timers n=0 list=[]
+mon 78 mnum=166 species=166 cham=-1 x=11 y=6 mux=0 muy=0 mhp=2 mhpmax=40 m_lev=2 movement=0 mtame=0 mpeaceful=0 malign=3 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] meverseen=1 minvent=[{"o_id":81,"otyp":424,"quan":1,"spe":7,"corpsenm":-1,"owt":7,"age":1}]
+mon 73 mnum=165 species=165 cham=-1 x=11 y=4 mux=0 muy=0 mhp=2 mhpmax=40 m_lev=1 movement=0 mtame=0 mpeaceful=0 malign=3 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] female=1 meverseen=1 minvent=[{"o_id":76,"otyp":333,"quan":1,"spe":0,"corpsenm":-1,"owt":5,"known":1,"age":1}]
+hero x=8 y=5 dnum=0 dlevel=1 hp=2000 hpmax=2000 ulevel=1 str=20 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=83 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=6 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=0 ux0=42 uy0=17 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=2 uenmax=2 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 multi=0 mon_moving=0 int=10 wis=7 dex=12 con=18 cha=8 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[2,0,0,352321536]] track={"cnt":0,"pnt":0,"sq":[]} pack=[{"o_id":65,"otyp":27,"quan":1,"spe":1,"corpsenm":-1,"owt":30,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":256,"invlet":97},{"o_id":67,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":1024,"invlet":98},{"o_id":69,"otyp":150,"quan":1,"spe":3,"corpsenm":-1,"owt":30,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":8,"invlet":99},{"o_id":71,"otyp":293,"quan":1,"spe":0,"corpsenm":-1,"owt":20,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":100}]
 vitals 165 born=1 died=0 flags=0
 vitals 166 born=1 died=0 flags=0
 cmd key m
 cmd key s
-rng rn2(12)=8 @mcalcmove mon.c:1164
-rng rn2(12)=3 @mcalcmove mon.c:1164
-rng rn2(70)=58 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=44 @moveloop_core allmain.c:360
+rng rn2(12)=9 @mcalcmove mon.c:1164
+rng rn2(12)=7 @mcalcmove mon.c:1164
+rng rn2(70)=45 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=68 @moveloop_core allmain.c:376
 cmd key m
 cmd key s
-rng rn2(5)=4 @distfleeck monmove.c:538
-mon 73 mux=8 muy=5
-hero moves=2 umovement=0 track={"cnt":1,"pnt":1,"sq":[[8,5]]}
-call find_defensive 73 tryescape=0
-ret find_defensive 1 defensive=75 has_defense=1
-call use_defensive 73
-msg The gnome reads a scroll labeled DUAM XNAHT!
-rng rn2(19)=5 @exercise attrib.c:509
-rng rnd(79)=8 @rloc teleport.c:1850
-rng rn2(21)=14 @rloc teleport.c:1851
-rng rnd(79)=63 @rloc teleport.c:1850
-rng rn2(21)=2 @rloc teleport.c:1851
-rng rnd(79)=36 @rloc teleport.c:1850
-rng rn2(21)=12 @rloc teleport.c:1851
-rng rnd(79)=58 @rloc teleport.c:1850
-rng rn2(21)=15 @rloc teleport.c:1851
-rng rnd(79)=6 @rloc teleport.c:1850
-rng rn2(21)=7 @rloc teleport.c:1851
-msg The gnome vanishes and reappears close by.
-mon 73 x=6 y=7 mflee=1 mfleetim=32 minvent=[]
-ret use_defensive 2 defensive=75
 rng rn2(12)=7 @mcalcmove mon.c:1164
 rng rn2(12)=9 @mcalcmove mon.c:1164
-rng rn2(70)=39 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=45 @moveloop_core allmain.c:360
+rng rn2(70)=20 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=7 @moveloop_core allmain.c:376
 cmd key m
 cmd key s
-rng rn2(5)=0 @distfleeck monmove.c:538
-mon 76 mux=8 muy=5
-mon 73 mfleetim=31
-hero moves=3 track={"cnt":2,"pnt":2,"sq":[[8,5],[8,5]]}
-call find_defensive 76 tryescape=0
-ret find_defensive 1 defensive=80 has_defense=2
-call use_defensive 76
+rng rn2(5)=0 @distfleeck monmove.c:539
+mon 78 mux=8 muy=5
+hero moves=3 umovement=0 mon_moving=1 track={"cnt":2,"pnt":2,"sq":[[8,5],[8,5]]}
+call find_defensive 78 tryescape=0
+ret find_defensive 1 defensive=81 has_defense=2
+call use_defensive 78
 msg The gnome lord zaps himself with a short wand!
-rng rn2(19)=5 @exercise attrib.c:509
-rng rnd(79)=20 @rloc teleport.c:1850
-rng rn2(21)=6 @rloc teleport.c:1851
+rng rn2(19)=8 @exercise attrib.c:509
+rng rnd(79)=51 @rloc teleport.c:1860
+rng rn2(21)=4 @rloc teleport.c:1861
+rng rnd(79)=33 @rloc teleport.c:1860
+rng rn2(21)=0 @rloc teleport.c:1861
+rng rnd(79)=35 @rloc teleport.c:1860
+rng rn2(21)=19 @rloc teleport.c:1861
+rng rnd(79)=26 @rloc teleport.c:1860
+rng rn2(21)=8 @rloc teleport.c:1861
+rng rnd(79)=47 @rloc teleport.c:1860
+rng rn2(21)=1 @rloc teleport.c:1861
+rng rnd(79)=35 @rloc teleport.c:1860
+rng rn2(21)=17 @rloc teleport.c:1861
+rng rnd(79)=55 @rloc teleport.c:1860
+rng rn2(21)=2 @rloc teleport.c:1861
+rng rnd(79)=52 @rloc teleport.c:1860
+rng rn2(21)=2 @rloc teleport.c:1861
+rng rnd(79)=45 @rloc teleport.c:1860
+rng rn2(21)=19 @rloc teleport.c:1861
+rng rnd(79)=77 @rloc teleport.c:1860
+rng rn2(21)=1 @rloc teleport.c:1861
+rng rnd(79)=22 @rloc teleport.c:1860
+rng rn2(21)=3 @rloc teleport.c:1861
 msg The gnome lord vanishes and reappears farther away.
-mon 76 x=20 mflee=1 mfleetim=32 minvent=[{"o_id":80,"otyp":424,"quan":1,"spe":4,"corpsenm":-1,"owt":7,"dknown":1,"age":1}]
-ret use_defensive 2 defensive=80
-rng rn2(12)=11 @mcalcmove mon.c:1164
-rng rn2(12)=11 @mcalcmove mon.c:1164
-rng rn2(70)=53 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=32 @moveloop_core allmain.c:360
+mon 78 x=22 y=3 mflee=1 mfleetim=32 minvent=[{"o_id":81,"otyp":424,"quan":1,"spe":6,"corpsenm":-1,"owt":7,"dknown":1,"age":1}]
+ret use_defensive 2 defensive=81
+rng rn2(12)=5 @mcalcmove mon.c:1164
+rng rn2(12)=6 @mcalcmove mon.c:1164
+rng rn2(70)=32 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=70 @moveloop_core allmain.c:376
 cmd key m
 cmd key s
-rng rn2(12)=4 @mcalcmove mon.c:1164
-rng rn2(12)=1 @mcalcmove mon.c:1164
-rng rn2(70)=28 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=54 @moveloop_core allmain.c:360
+rng rn2(40)=32 @dochug monmove.c:746
+rng rn2(5)=2 @distfleeck monmove.c:539
+mon 78 mfleetim=31
+hero moves=4 track={"cnt":3,"pnt":3,"sq":[[8,5],[8,5],[8,5]]}
+call find_defensive 78 tryescape=0
+ret find_defensive 0 defensive=0 has_defense=0
+rng rn2(5)=4 @distfleeck monmove.c:539
+rng rn2(12)=6 @mcalcmove mon.c:1164
+rng rn2(12)=9 @mcalcmove mon.c:1164
+rng rn2(70)=42 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=52 @moveloop_core allmain.c:376
 cmd key m
 cmd key s
-rng rn2(40)=30 @dochug monmove.c:745
-rng rn2(5)=4 @distfleeck monmove.c:538
-mon 76 mfleetim=30
-mon 73 movement=12 mfleetim=29
+rng rn2(40)=30 @dochug monmove.c:746
+rng rn2(5)=3 @distfleeck monmove.c:539
+mon 78 x=23 mtrack=[[22,3],[0,0],[0,0],[0,0]] mfleetim=30
 hero moves=5 track={"cnt":4,"pnt":4,"sq":[[8,5],[8,5],[8,5],[8,5]]}
-call find_defensive 76 tryescape=0
+call find_defensive 78 tryescape=0
 ret find_defensive 0 defensive=0 has_defense=0
-rng rn2(5)=3 @distfleeck monmove.c:538
-rng rn2(40)=31 @dochug monmove.c:745
-rng rn2(5)=4 @distfleeck monmove.c:538
-mon 76 x=21 y=7 mtrack=[[20,6],[0,0],[0,0],[0,0]]
-mon 73 movement=0
-call find_defensive 73 tryescape=0
-ret find_defensive 0 defensive=0 has_defense=0
-rng rn2(5)=3 @distfleeck monmove.c:538
+rng rn2(20)=8 @m_move monmove.c:1966
+rng rn2(5)=1 @distfleeck monmove.c:539
+rng rn2(12)=1 @mcalcmove mon.c:1164
 rng rn2(12)=5 @mcalcmove mon.c:1164
-rng rn2(12)=7 @mcalcmove mon.c:1164
-rng rn2(70)=51 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=66 @moveloop_core allmain.c:360
+rng rn2(70)=23 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=43 @moveloop_core allmain.c:376
 cmd key m
 cmd key s
-rng rn2(40)=21 @dochug monmove.c:745
-rng rn2(5)=1 @distfleeck monmove.c:538
-mon 76 mfleetim=29
-mon 73 x=7 mtrack=[[6,7],[0,0],[0,0],[0,0]] mfleetim=28 weapon_check=1
+rng rn2(40)=3 @dochug monmove.c:746
+rng rn2(5)=4 @distfleeck monmove.c:539
+mon 78 x=24 mtrack=[[23,3],[22,3],[0,0],[0,0]] mfleetim=29
+mon 73 movement=12
 hero moves=6 track={"cnt":5,"pnt":5,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5]]}
-call find_defensive 76 tryescape=0
+call find_defensive 78 tryescape=0
 ret find_defensive 0 defensive=0 has_defense=0
-rng rn2(20)=12 @m_move monmove.c:1963
-rng rn2(5)=3 @distfleeck monmove.c:538
-rng rn2(12)=4 @mcalcmove mon.c:1164
-rng rn2(12)=0 @mcalcmove mon.c:1164
-rng rn2(70)=3 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=53 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(40)=18 @dochug monmove.c:745
-rng rn2(5)=2 @distfleeck monmove.c:538
-mon 76 x=22 mtrack=[[21,7],[20,6],[0,0],[0,0]] mfleetim=28
-mon 73 movement=12 mfleetim=27
-hero moves=7 track={"cnt":6,"pnt":6,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
-call find_defensive 76 tryescape=0
-ret find_defensive 0 defensive=0 has_defense=0
-rng rn2(20)=6 @m_move monmove.c:1963
-rng rn2(5)=2 @distfleeck monmove.c:538
-rng rn2(40)=17 @dochug monmove.c:745
-rng rn2(5)=4 @distfleeck monmove.c:538
-mon 76 x=23 mtrack=[[22,7],[21,7],[20,6],[0,0]]
-mon 73 movement=0
+rng rn2(12)=1 @m_move monmove.c:1966
+rng rn2(5)=2 @distfleeck monmove.c:539
+rng rn2(5)=2 @distfleeck monmove.c:539
+mon 78 y=4 mtrack=[[24,3],[23,3],[22,3],[0,0]]
+mon 73 mux=8 muy=5 movement=0
 call find_defensive 73 tryescape=0
-ret find_defensive 0 defensive=0 has_defense=0
-rng rn2(20)=6 @m_move monmove.c:1963
-rng rn2(5)=0 @distfleeck monmove.c:538
-rng rn2(12)=6 @mcalcmove mon.c:1164
-rng rn2(12)=0 @mcalcmove mon.c:1164
-rng rn2(70)=20 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=7 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(40)=8 @dochug monmove.c:745
-rng rn2(5)=1 @distfleeck monmove.c:538
-mon 76 mfleetim=27
-mon 73 x=6 y=6 movement=12 mtrack=[[7,7],[6,7],[0,0],[0,0]] mfleetim=26
-hero moves=8 track={"cnt":7,"pnt":7,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
-call find_defensive 76 tryescape=0
-ret find_defensive 0 defensive=0 has_defense=0
-rng rn2(20)=1 @m_move monmove.c:1963
-rng rn2(5)=4 @distfleeck monmove.c:538
-rng rn2(40)=33 @dochug monmove.c:745
-rng rn2(5)=3 @distfleeck monmove.c:538
-mon 76 x=24 mtrack=[[23,7],[22,7],[21,7],[20,6]]
-mon 73 movement=0
-call find_defensive 73 tryescape=0
-ret find_defensive 0 defensive=0 has_defense=0
-rng rn2(16)=11 @m_move monmove.c:1963
-rng rn2(20)=4 @m_move monmove.c:1963
-rng rn2(5)=1 @distfleeck monmove.c:538
-rng rn2(12)=6 @mcalcmove mon.c:1164
-rng rn2(12)=10 @mcalcmove mon.c:1164
-rng rn2(70)=65 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=75 @moveloop_core allmain.c:360
-cmd key m
-cmd key s
-rng rn2(40)=20 @dochug monmove.c:745
-rng rn2(5)=1 @distfleeck monmove.c:538
-mon 76 mfleetim=26
-mon 73 y=5 mtrack=[[6,6],[7,7],[6,7],[0,0]] mfleetim=25
-hero moves=9 track={"cnt":8,"pnt":8,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
-call find_defensive 76 tryescape=0
-ret find_defensive 0 defensive=0 has_defense=0
-rng rn2(12)=5 @m_move monmove.c:1963
-rng rn2(5)=4 @distfleeck monmove.c:538
-rng rn2(12)=5 @mcalcmove mon.c:1164
-rng rn2(12)=8 @mcalcmove mon.c:1164
-rng rn2(70)=15 @maybe_generate_rnd_mon allmain.c:166
+ret find_defensive 1 defensive=76 has_defense=1
+call use_defensive 73
+msg The gnome reads a scroll labeled DUAM XNAHT!
 rng rn2(19)=1 @exercise attrib.c:509
-rng rn2(76)=66 @moveloop_core allmain.c:360
+rng rnd(79)=58 @rloc teleport.c:1860
+rng rn2(21)=10 @rloc teleport.c:1861
+rng rnd(79)=55 @rloc teleport.c:1860
+rng rn2(21)=17 @rloc teleport.c:1861
+rng rnd(79)=31 @rloc teleport.c:1860
+rng rn2(21)=11 @rloc teleport.c:1861
+rng rnd(79)=62 @rloc teleport.c:1860
+rng rn2(21)=1 @rloc teleport.c:1861
+rng rnd(79)=2 @rloc teleport.c:1860
+rng rn2(21)=3 @rloc teleport.c:1861
+rng rnd(79)=74 @rloc teleport.c:1860
+rng rn2(21)=5 @rloc teleport.c:1861
+rng rnd(79)=6 @rloc teleport.c:1860
+rng rn2(21)=2 @rloc teleport.c:1861
+rng rnd(79)=9 @rloc teleport.c:1860
+rng rn2(21)=13 @rloc teleport.c:1861
+rng rnd(79)=44 @rloc teleport.c:1860
+rng rn2(21)=13 @rloc teleport.c:1861
+rng rnd(79)=65 @rloc teleport.c:1860
+rng rn2(21)=4 @rloc teleport.c:1861
+rng rnd(79)=61 @rloc teleport.c:1860
+rng rn2(21)=14 @rloc teleport.c:1861
+rng rnd(79)=78 @rloc teleport.c:1860
+rng rn2(21)=15 @rloc teleport.c:1861
+rng rnd(79)=66 @rloc teleport.c:1860
+rng rn2(21)=19 @rloc teleport.c:1861
+rng rnd(79)=73 @rloc teleport.c:1860
+rng rn2(21)=12 @rloc teleport.c:1861
+rng rnd(79)=61 @rloc teleport.c:1860
+rng rn2(21)=6 @rloc teleport.c:1861
+rng rnd(79)=52 @rloc teleport.c:1860
+rng rn2(21)=15 @rloc teleport.c:1861
+rng rnd(79)=25 @rloc teleport.c:1860
+rng rn2(21)=14 @rloc teleport.c:1861
+rng rnd(79)=35 @rloc teleport.c:1860
+rng rn2(21)=11 @rloc teleport.c:1861
+rng rnd(79)=59 @rloc teleport.c:1860
+rng rn2(21)=5 @rloc teleport.c:1861
+rng rnd(79)=44 @rloc teleport.c:1860
+rng rn2(21)=1 @rloc teleport.c:1861
+rng rnd(79)=21 @rloc teleport.c:1860
+rng rn2(21)=12 @rloc teleport.c:1861
+rng rnd(79)=73 @rloc teleport.c:1860
+rng rn2(21)=14 @rloc teleport.c:1861
+rng rnd(79)=54 @rloc teleport.c:1860
+rng rn2(21)=19 @rloc teleport.c:1861
+rng rnd(79)=8 @rloc teleport.c:1860
+rng rn2(21)=1 @rloc teleport.c:1861
+rng rnd(79)=54 @rloc teleport.c:1860
+rng rn2(21)=6 @rloc teleport.c:1861
+rng rnd(79)=56 @rloc teleport.c:1860
+rng rn2(21)=5 @rloc teleport.c:1861
+rng rnd(79)=18 @rloc teleport.c:1860
+rng rn2(21)=19 @rloc teleport.c:1861
+rng rnd(79)=30 @rloc teleport.c:1860
+rng rn2(21)=7 @rloc teleport.c:1861
+rng rnd(79)=31 @rloc teleport.c:1860
+rng rn2(21)=1 @rloc teleport.c:1861
+rng rnd(79)=64 @rloc teleport.c:1860
+rng rn2(21)=19 @rloc teleport.c:1861
+rng rnd(79)=26 @rloc teleport.c:1860
+rng rn2(21)=7 @rloc teleport.c:1861
+rng rnd(79)=29 @rloc teleport.c:1860
+rng rn2(21)=17 @rloc teleport.c:1861
+rng rnd(79)=29 @rloc teleport.c:1860
+rng rn2(21)=5 @rloc teleport.c:1861
+rng rnd(79)=66 @rloc teleport.c:1860
+rng rn2(21)=14 @rloc teleport.c:1861
+rng rnd(79)=72 @rloc teleport.c:1860
+rng rn2(21)=18 @rloc teleport.c:1861
+rng rnd(79)=37 @rloc teleport.c:1860
+rng rn2(21)=9 @rloc teleport.c:1861
+rng rnd(79)=19 @rloc teleport.c:1860
+rng rn2(21)=14 @rloc teleport.c:1861
+rng rnd(79)=8 @rloc teleport.c:1860
+rng rn2(21)=7 @rloc teleport.c:1861
+msg The gnome vanishes and reappears close by.
+mon 73 x=8 y=7 mflee=1 mfleetim=32 minvent=[]
+ret use_defensive 2 defensive=76
+rng rn2(12)=3 @mcalcmove mon.c:1164
+rng rn2(12)=8 @mcalcmove mon.c:1164
+rng rn2(70)=50 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=30 @moveloop_core allmain.c:376
 cmd key m
 cmd key s
-rng rn2(40)=6 @dochug monmove.c:745
-rng rn2(5)=2 @distfleeck monmove.c:538
-mon 76 y=6 mtrack=[[24,7],[23,7],[22,7],[21,7]] mfleetim=25
-mon 73 mfleetim=24
-hero moves=10 track={"cnt":9,"pnt":9,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
-call find_defensive 76 tryescape=0
+rng rn2(40)=7 @dochug monmove.c:746
+rng rn2(5)=0 @distfleeck monmove.c:539
+mon 78 mfleetim=28
+mon 73 mfleetim=31
+hero moves=7 track={"cnt":6,"pnt":6,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+call find_defensive 78 tryescape=0
 ret find_defensive 0 defensive=0 has_defense=0
-rng rn2(16)=8 @m_move monmove.c:1963
-rng rn2(20)=3 @m_move monmove.c:1963
-rng rn2(5)=4 @distfleeck monmove.c:538
-rng rn2(12)=4 @mcalcmove mon.c:1164
+rng rn2(16)=0 @m_move monmove.c:1966
+rng rn2(20)=11 @m_move monmove.c:1966
+rng rn2(5)=0 @distfleeck monmove.c:539
 rng rn2(12)=11 @mcalcmove mon.c:1164
-rng rn2(70)=13 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=40 @moveloop_core allmain.c:360
+rng rn2(12)=2 @mcalcmove mon.c:1164
+rng rn2(70)=69 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=29 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(40)=9 @dochug monmove.c:746
+rng rn2(5)=3 @distfleeck monmove.c:539
+mon 78 y=5 mtrack=[[24,4],[24,3],[23,3],[22,3]] mfleetim=27
+mon 73 mfleetim=30
+hero moves=8 track={"cnt":7,"pnt":7,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+call find_defensive 73 tryescape=0
+ret find_defensive 0 defensive=0 has_defense=0
+rng rn2(5)=1 @distfleeck monmove.c:539
+rng rn2(12)=9 @mcalcmove mon.c:1164
+rng rn2(12)=1 @mcalcmove mon.c:1164
+rng rn2(70)=40 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=52 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(40)=12 @dochug monmove.c:746
+rng rn2(5)=0 @distfleeck monmove.c:539
+mon 78 mfleetim=26
+mon 73 x=9 mtrack=[[8,7],[0,0],[0,0],[0,0]] mfleetim=29 weapon_check=1
+hero moves=9 track={"cnt":8,"pnt":8,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+call find_defensive 73 tryescape=0
+ret find_defensive 0 defensive=0 has_defense=0
+rng rn2(20)=4 @m_move monmove.c:1966
+rng rn2(5)=1 @distfleeck monmove.c:539
+rng rn2(12)=1 @mcalcmove mon.c:1164
+rng rn2(12)=9 @mcalcmove mon.c:1164
+rng rn2(70)=68 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(19)=2 @exercise attrib.c:509
+rng rn2(76)=37 @moveloop_core allmain.c:376
+cmd key m
+cmd key s
+rng rn2(40)=35 @dochug monmove.c:746
+rng rn2(5)=1 @distfleeck monmove.c:539
+mon 78 mfleetim=25
+mon 73 x=10 mtrack=[[9,7],[8,7],[0,0],[0,0]] mfleetim=28
+hero moves=10 track={"cnt":9,"pnt":9,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+call find_defensive 78 tryescape=0
+ret find_defensive 0 defensive=0 has_defense=0
+rng rn2(20)=6 @m_move monmove.c:1966
+rng rn2(5)=3 @distfleeck monmove.c:539
+rng rn2(12)=1 @mcalcmove mon.c:1164
+rng rn2(12)=8 @mcalcmove mon.c:1164
+rng rn2(70)=9 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=65 @moveloop_core allmain.c:376

@@ -24,6 +24,7 @@
 # debug_flags: mongen=off hunger=off
 # seed: 764205188
 # now: 1797163200
+# script-hash: 8a78024be51de02f
 # end-St: 18/01
 # end-Dx: 14
 # end-Co: 17
@@ -65,6 +66,7 @@ level row 18 typ=20202P{77}20 flags=0O0800{68}0100{8}08 bits=000006{77}00 seenv=
 level row 19 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
 level row 20 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
 level doors n=0
+level dest updest=[10,5,10,5,-1,-1,-1,-1] dndest=[10,5,10,5,-1,-1,-1,-1]
 level stair 70,18 up=1 ladder=0 to=7,5 traversed=0
 level floor 66
 level regions n=0 list=[]
@@ -80,14 +82,14 @@ ask In what direction?
 cmd yn .
 ask There is a trapped large box here.  Check it for traps?
 cmd yn y
-rng rnd(75)=9 @disarm_box trap.c:5802
+rng rnd(75)=9 @disarm_box trap.c:5823
 msg You disarm it!
 rng rn2(19)=12 @exercise attrib.c:509
-rng rn2(70)=13 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(82)=31 @moveloop_core allmain.c:360
+rng rn2(70)=13 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=31 @moveloop_core allmain.c:376
 sq 10 5 pile=[{"o_id":66,"otyp":214,"quan":1,"spe":0,"corpsenm":-1,"owt":351,"known":1,"dknown":1,"tknown":1,"age":1,"contents":[{"o_id":67,"otyp":438,"quan":18,"spe":0,"corpsenm":-1,"owt":1,"known":1,"age":1}]}]
 hero moves=2 uexp=8 track={"cnt":1,"pnt":1,"sq":[[10,5]]}
 cmd key s
-rng rn2(70)=1 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(82)=11 @moveloop_core allmain.c:360
+rng rn2(70)=1 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=11 @moveloop_core allmain.c:376
 hero moves=3 track={"cnt":2,"pnt":2,"sq":[[10,5],[10,5]]}

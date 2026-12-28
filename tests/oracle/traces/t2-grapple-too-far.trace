@@ -76,8 +76,8 @@ cmd key w
 ask What do you want to wield? [- a or ?*]
 cmd yn a
 msg a - a +0 grappling hook (weapon in right hand).
-rng rn2(70)=40 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=8 @moveloop_core allmain.c:360
+rng rn2(70)=40 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=8 @moveloop_core allmain.c:376
 hero moves=2 track={"cnt":1,"pnt":1,"sq":[[10,5]]} hero_seq=17 pack=[{"o_id":36,"otyp":260,"quan":1,"spe":0,"corpsenm":-1,"owt":30,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":256,"invlet":97}]
 cmd key a
 ask What do you want to use or apply? [a or ?*]

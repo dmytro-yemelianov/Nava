@@ -24,6 +24,7 @@
 # debug_flags: mongen=on hunger=off
 # seed: 1982237393
 # now: 1797163200
+# script-hash: 662816b2c6f06169
 # end-St: 18/04
 # end-Dx: 10
 # end-Co: 18
@@ -77,40 +78,40 @@ cmd yn a
 ask In what direction?
 cmd yn l
 rng rn2(19)=8 @exercise attrib.c:509
-rng rn2(8)=4 @weffects zap.c:3449
+rng rn2(8)=4 @weffects zap.c:3485
 msg The portcullis of the drawbridge falls into the moat!
-rng rn2(6)=5 @destroy_drawbridge dbridge.c:949
-rng rn2(2)=0 @destroy_drawbridge dbridge.c:953
-rng rn2(2)=1 @destroy_drawbridge dbridge.c:953
-rng rnd(2)=1 @next_ident mkobj.c:521
+rng rn2(6)=5 @destroy_drawbridge dbridge.c:961
+rng rn2(2)=0 @destroy_drawbridge dbridge.c:965
+rng rn2(2)=1 @destroy_drawbridge dbridge.c:965
+rng rnd(2)=1 @next_ident mkobj.c:528
 rng rn2(8)=5 @scatter explode.c:847
 rng rnd(1)=1 @scatter explode.c:853
-rng rn2(2)=0 @destroy_drawbridge dbridge.c:953
-rng rn2(2)=1 @destroy_drawbridge dbridge.c:953
-rng rnd(2)=2 @next_ident mkobj.c:521
+rng rn2(2)=0 @destroy_drawbridge dbridge.c:965
+rng rn2(2)=1 @destroy_drawbridge dbridge.c:965
+rng rnd(2)=2 @next_ident mkobj.c:528
 rng rn2(8)=2 @scatter explode.c:847
 rng rnd(1)=1 @scatter explode.c:853
-rng rn2(2)=1 @destroy_drawbridge dbridge.c:953
-rng rn2(2)=0 @destroy_drawbridge dbridge.c:953
-rng rnd(2)=2 @next_ident mkobj.c:521
+rng rn2(2)=1 @destroy_drawbridge dbridge.c:965
+rng rn2(2)=0 @destroy_drawbridge dbridge.c:965
+rng rnd(2)=2 @next_ident mkobj.c:528
 rng rn2(8)=7 @scatter explode.c:847
 rng rnd(1)=1 @scatter explode.c:853
-rng rn2(2)=0 @destroy_drawbridge dbridge.c:953
-rng rn2(2)=0 @destroy_drawbridge dbridge.c:953
-rng rnd(2)=1 @next_ident mkobj.c:521
+rng rn2(2)=0 @destroy_drawbridge dbridge.c:965
+rng rn2(2)=0 @destroy_drawbridge dbridge.c:965
+rng rnd(2)=1 @next_ident mkobj.c:528
 rng rn2(8)=7 @scatter explode.c:847
 rng rnd(1)=1 @scatter explode.c:853
-rng rn2(20)=17 @water_damage trap.c:4774
-rng rn2(2)=1 @destroy_drawbridge dbridge.c:953
-rng rn2(2)=0 @destroy_drawbridge dbridge.c:953
-rng rnd(2)=1 @next_ident mkobj.c:521
+rng rn2(20)=17 @water_damage trap.c:4792
+rng rn2(2)=1 @destroy_drawbridge dbridge.c:965
+rng rn2(2)=0 @destroy_drawbridge dbridge.c:965
+rng rnd(2)=1 @next_ident mkobj.c:528
 rng rn2(8)=4 @scatter explode.c:847
 rng rnd(1)=1 @scatter explode.c:853
 rng rn2(19)=18 @exercise attrib.c:509
-rng rn2(100)=6 @obj_resists zap.c:1470
-rng rn2(100)=93 @obj_resists zap.c:1470
-rng rn2(70)=31 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(70)=47 @moveloop_core allmain.c:360
+rng rn2(100)=6 @obj_resists zap.c:1492
+rng rn2(100)=93 @obj_resists zap.c:1492
+rng rn2(70)=31 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(70)=47 @moveloop_core allmain.c:376
 sq 11 5 typ=17 flags=0
 sq 12 5 typ=23 flags=0 doormask=0 pile=[{"o_id":63,"otyp":478,"quan":1,"spe":0,"corpsenm":-1,"owt":120,"known":1,"dknown":1,"age":1},{"o_id":58,"otyp":478,"quan":1,"spe":0,"corpsenm":-1,"owt":120,"known":1,"dknown":1,"age":1}]
 sq 10 6 pile=[{"o_id":60,"otyp":478,"quan":1,"spe":0,"corpsenm":-1,"owt":120,"known":1,"dknown":1,"age":1}]
@@ -118,6 +119,6 @@ sq 11 6 pile=[{"o_id":62,"otyp":478,"quan":1,"spe":0,"corpsenm":-1,"owt":120,"oe
 sq 13 6 pile=[{"o_id":57,"otyp":478,"quan":1,"spe":0,"corpsenm":-1,"owt":120,"known":1,"dknown":1,"age":1}]
 hero moves=2 ident=64 track={"cnt":1,"pnt":1,"sq":[[9,5]]} pack=[{"o_id":55,"otyp":417,"quan":1,"spe":6,"corpsenm":-1,"owt":7,"dknown":1,"age":1,"invlet":97}]
 cmd key s
-rng rn2(70)=60 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(70)=45 @moveloop_core allmain.c:360
+rng rn2(70)=60 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(70)=45 @moveloop_core allmain.c:376
 hero moves=3 track={"cnt":2,"pnt":2,"sq":[[9,5],[9,5]]}

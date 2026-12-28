@@ -1,4 +1,5 @@
 ; af-rings-both: silver rings on both hands
+@seed 1
 @turns
 @magic
 @want @special_dmgval weapon\.c:412\b

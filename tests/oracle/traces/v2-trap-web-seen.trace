@@ -77,42 +77,42 @@ hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=19 luck=0 uluck=0 mo
 cmd key ^
 ask In what direction?
 cmd yn l
-word trapname "yellow snow" @ doidtrap(pager.c:2373)
+word trapname "yellow snow" @ doidtrap(pager.c:2384)
 msg That is a yellow snow.
 cmd key ^
 ask In what direction?
 cmd yn l
-word trapname "owlbear trap" @ doidtrap(pager.c:2373)
+word trapname "owlbear trap" @ doidtrap(pager.c:2384)
 msg That is an owlbear trap.
 cmd key ^
 ask In what direction?
 cmd yn l
-word trapname "poisoned nail" @ doidtrap(pager.c:2373)
+word trapname "poisoned nail" @ doidtrap(pager.c:2384)
 msg That is a poisoned nail.
 cmd key ^
 ask In what direction?
 cmd yn l
-word trapname "snare" @ doidtrap(pager.c:2373)
+word trapname "snare" @ doidtrap(pager.c:2384)
 msg That is a snare.
 cmd key ^
 ask In what direction?
 cmd yn l
-word trapname "banana peel" @ doidtrap(pager.c:2373)
+word trapname "banana peel" @ doidtrap(pager.c:2384)
 msg That is a banana peel.
 cmd key ^
 ask In what direction?
 cmd yn l
-word trapname "magic trap" @ doidtrap(pager.c:2373)
+word trapname "magic trap" @ doidtrap(pager.c:2384)
 msg That is a magic trap.
 cmd key ^
 ask In what direction?
 cmd yn l
-word trapname "death trap" @ doidtrap(pager.c:2373)
+word trapname "death trap" @ doidtrap(pager.c:2384)
 msg That is a death trap.
 cmd key ^
 ask In what direction?
 cmd yn l
-word trapname "thermal detonator" @ doidtrap(pager.c:2373)
+word trapname "thermal detonator" @ doidtrap(pager.c:2384)
 msg That is a thermal detonator.
 cmd key ;
 msg Pick a monster, object or location.

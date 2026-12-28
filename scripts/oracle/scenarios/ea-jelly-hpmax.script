@@ -1,7 +1,7 @@
 ; ea-jelly-hpmax: she eats lump of royal jelly
 @turns
 @magic
-@want @fpostfx eat\.c:2551\b
+@want @fpostfx eat\.c:2560\b
 @retry 5
 yn-default n
 setup

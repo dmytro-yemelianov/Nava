@@ -75,22 +75,22 @@ hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=23 luck=0 uluck=0 mo
 cmd key ^W
 ask For what do you wish?
 cmd line slime mold
-rng rnd(2)=2 @next_ident mkobj.c:521
-rng rn2(6)=2 @mksobj_init mkobj.c:971
+rng rnd(2)=2 @next_ident mkobj.c:528
+rng rn2(6)=2 @mksobj_init mkobj.c:978
 msg b - a slime mold.
-rng rn2(100)=48 @makewish zap.c:6422
+rng rn2(100)=48 @makewish zap.c:6470
 hero ident=34 pack=[{"o_id":31,"otyp":319,"quan":1,"spe":0,"corpsenm":0,"owt":20,"known":1,"bknown":1,"rknown":1,"age":1,"invlet":97},{"o_id":32,"otyp":285,"quan":1,"spe":1,"corpsenm":-1,"owt":5,"known":1,"age":1,"invlet":98}]
 cmd key e
 ask What do you want to eat? [b or ?*]
 cmd yn b
 msg My, this is a primo slime mold!
-rng rn2(70)=36 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(70)=36 @moveloop_core allmain.c:360
+rng rn2(70)=36 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(70)=36 @moveloop_core allmain.c:376
 hero moves=2 uhunger=1150 uhs=0 props=[[2,0,0,352321536],[23,0,0,99]] track={"cnt":1,"pnt":1,"sq":[[10,5]]} pack=[{"o_id":31,"otyp":319,"quan":1,"spe":0,"corpsenm":0,"owt":20,"known":1,"bknown":1,"rknown":1,"age":1,"invlet":97}]
 cmd key q
 ask What do you want to drink? [a or ?*]
 cmd yn a
 msg This tastes like 10% real slime mold juice all-natural beverage.
-rng rn2(70)=53 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(70)=35 @moveloop_core allmain.c:360
+rng rn2(70)=53 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(70)=35 @moveloop_core allmain.c:376
 hero moves=3 uhunger=1170 props=[[2,0,0,352321536],[23,0,0,98]] track={"cnt":2,"pnt":2,"sq":[[10,5],[10,5]]} pack=[]

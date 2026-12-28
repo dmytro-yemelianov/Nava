@@ -76,11 +76,11 @@ cmd key a
 ask What do you want to use or apply? [a or ?*]
 cmd yn a
 msg You ring the bell.
-rng rn2(4)=0 @use_bell apply.c:1224
-rng rn2(9)=7 @mkclass_aligned makemon.c:1934
-rng rn2(9)=5 @mkclass_aligned makemon.c:1934
-rng rn2(9)=8 @mkclass_aligned makemon.c:1934
-rng rnd(9)=2 @mkclass_aligned makemon.c:1969
+rng rn2(4)=0 @use_bell apply.c:1227
+rng rn2(9)=7 @mkclass_aligned makemon.c:1937
+rng rn2(9)=5 @mkclass_aligned makemon.c:1937
+rng rn2(9)=8 @mkclass_aligned makemon.c:1937
+rng rnd(9)=2 @mkclass_aligned makemon.c:1972
 rng rn2(8)=5 @collect_coords teleport.c:700
 rng rn2(7)=2 @collect_coords teleport.c:700
 rng rn2(6)=3 @collect_coords teleport.c:700
@@ -126,16 +126,16 @@ rng rn2(5)=3 @collect_coords teleport.c:700
 rng rn2(4)=3 @collect_coords teleport.c:700
 rng rn2(3)=0 @collect_coords teleport.c:700
 rng rn2(2)=0 @collect_coords teleport.c:700
-rng rnd(2)=1 @next_ident mkobj.c:521
+rng rnd(2)=1 @next_ident mkobj.c:528
 rng d(2,8)=8 @newmonhp makemon.c:1042
 rng rn2(5)=3 @makemon makemon.c:1332
 msg You summon a wood nymph!
-rng rn2(100)=9 @obj_resists zap.c:1470
-rng rn2(3)=1 @use_bell apply.c:1237
+rng rn2(100)=9 @obj_resists zap.c:1492
+rng rn2(3)=1 @use_bell apply.c:1240
 msg The wood nymph wakes up.
 rng rn2(12)=2 @mcalcmove mon.c:1164
-rng rn2(70)=15 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(73)=27 @moveloop_core allmain.c:360
+rng rn2(70)=15 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(73)=27 @moveloop_core allmain.c:376
 mon 74 mnum=67 species=67 cham=-1 x=9 y=6 mux=10 muy=5 mhp=8 mhpmax=8 m_lev=2 movement=24 mtame=0 mpeaceful=0 malign=0 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] female=1 mspeed=2 permspeed=2 meverseen=1
 hero moves=2 ident=75 track={"cnt":1,"pnt":1,"sq":[[10,5]]} hero_seq=17
 vitals 67 born=1 died=0 flags=0

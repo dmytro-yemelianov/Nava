@@ -1,7 +1,7 @@
 ; po-speed-cursed: she drinks a cursed potion of speed
 @turns
 @magic
-@want @peffect_speed potion\.c:1063\b
+@want @peffect_speed potion\.c:1072\b
 @retry 2
 yn-default n
 setup

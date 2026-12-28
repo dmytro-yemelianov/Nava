@@ -1,7 +1,7 @@
 ; po-booze-uncursed: she drinks a uncursed potion of booze
 @turns
 @magic
-@want @peffect_booze potion\.c:779\b
+@want @peffect_booze potion\.c:788\b
 @retry 5
 yn-default n
 setup

@@ -93,57 +93,57 @@ hero digging={"effort":90,"level":[0,1],"pos":[10,4],"lastdigtime":0,"down":0,"c
 cmd key k
 rng rnd(20)=4 @still_chewing hack.c:730
 msg You chew a hole in the wall.
-rng rn2(70)=27 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=62 @moveloop_core allmain.c:360
-rng rn2(70)=27 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=9 @moveloop_core allmain.c:360
-rng rn2(70)=58 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=14 @moveloop_core allmain.c:360
-rng rn2(70)=49 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=4 @moveloop_core allmain.c:360
-rng rn2(70)=20 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=67 @moveloop_core allmain.c:360
+rng rn2(70)=27 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=62 @moveloop_core allmain.c:376
+rng rn2(70)=27 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=9 @moveloop_core allmain.c:376
+rng rn2(70)=58 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=14 @moveloop_core allmain.c:376
+rng rn2(70)=49 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=4 @moveloop_core allmain.c:376
+rng rn2(70)=20 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=67 @moveloop_core allmain.c:376
 sq 10 4 typ=23 doormask=0
 hero y=4 moves=6 umovement=12 uhunger=904 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} track={"cnt":5,"pnt":5,"sq":[[10,4],[10,4],[10,4],[10,4],[10,4]]} mtimedone=209 hero_seq=49
 cmd key k
-rng rn2(70)=54 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=13 @moveloop_core allmain.c:360
-rng rn2(70)=62 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=36 @moveloop_core allmain.c:360
-rng rn2(70)=67 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=53 @moveloop_core allmain.c:360
-rng rn2(70)=40 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=69 @moveloop_core allmain.c:360
+rng rn2(70)=54 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=13 @moveloop_core allmain.c:376
+rng rn2(70)=62 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=36 @moveloop_core allmain.c:376
+rng rn2(70)=67 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=53 @moveloop_core allmain.c:376
+rng rn2(70)=40 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=69 @moveloop_core allmain.c:376
 hero y=3 moves=10 uy0=4 track={"cnt":9,"pnt":9,"sq":[[10,4],[10,4],[10,4],[10,4],[10,4],[10,3],[10,3],[10,3],[10,3]]} mtimedone=205 hero_seq=81
 cmd key k
-rng rn2(70)=32 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=52 @moveloop_core allmain.c:360
-rng rn2(70)=33 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=37 @moveloop_core allmain.c:360
-rng rn2(70)=24 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=62 @moveloop_core allmain.c:360
-rng rn2(70)=18 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=3 @moveloop_core allmain.c:360
+rng rn2(70)=32 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=52 @moveloop_core allmain.c:376
+rng rn2(70)=33 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=37 @moveloop_core allmain.c:376
+rng rn2(70)=24 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=62 @moveloop_core allmain.c:376
+rng rn2(70)=18 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=3 @moveloop_core allmain.c:376
 hero y=2 moves=14 uy0=3 track={"cnt":13,"pnt":13,"sq":[[10,4],[10,4],[10,4],[10,4],[10,4],[10,3],[10,3],[10,3],[10,3],[10,2],[10,2],[10,2],[10,2]]} mtimedone=201 hero_seq=113
 cmd key k
-rng rn2(70)=42 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=55 @moveloop_core allmain.c:360
-rng rn2(70)=26 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=16 @moveloop_core allmain.c:360
-rng rn2(70)=28 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=46 @moveloop_core allmain.c:360
-rng rn2(70)=9 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=66 @moveloop_core allmain.c:360
+rng rn2(70)=42 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=55 @moveloop_core allmain.c:376
+rng rn2(70)=26 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=16 @moveloop_core allmain.c:376
+rng rn2(70)=28 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=46 @moveloop_core allmain.c:376
+rng rn2(70)=9 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=66 @moveloop_core allmain.c:376
 hero y=1 moves=18 uy0=2 track={"cnt":17,"pnt":17,"sq":[[10,4],[10,4],[10,4],[10,4],[10,4],[10,3],[10,3],[10,3],[10,3],[10,2],[10,2],[10,2],[10,2],[10,1],[10,1],[10,1],[10,1]]} mtimedone=197 hero_seq=145
 cmd key k
-rng rn2(70)=21 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=34 @moveloop_core allmain.c:360
-rng rn2(70)=63 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=60 @moveloop_core allmain.c:360
-rng rn2(70)=49 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=30 @moveloop_core allmain.c:360
-rng rn2(70)=59 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=4 @moveloop_core allmain.c:360
+rng rn2(70)=21 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=34 @moveloop_core allmain.c:376
+rng rn2(70)=63 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=60 @moveloop_core allmain.c:376
+rng rn2(70)=49 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=30 @moveloop_core allmain.c:376
+rng rn2(70)=59 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=4 @moveloop_core allmain.c:376
 hero y=0 moves=22 uy0=1 track={"cnt":21,"pnt":21,"sq":[[10,4],[10,4],[10,4],[10,4],[10,4],[10,3],[10,3],[10,3],[10,3],[10,2],[10,2],[10,2],[10,2],[10,1],[10,1],[10,1],[10,1],[10,0],[10,0],[10,0],[10,0]]} mtimedone=193 hero_seq=177
 cmd key k
 cmd key k

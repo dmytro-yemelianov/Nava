@@ -90,12 +90,12 @@ cmd key l
 msg open door
 cmd key .
 menu Close the door
-menu Look at map symbol
+menu Move here
 ask What do you want to do?
 cmd pickrow Close
-rng rn2(25)=0 @doclose lock.c:1039
+rng rn2(25)=0 @doclose lock.c:1059
 msg The door closes.
-rng rn2(70)=34 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(73)=53 @moveloop_core allmain.c:360
+rng rn2(70)=34 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(73)=53 @moveloop_core allmain.c:376
 sq 11 5 flags=4 doormask=4
 hero moves=2 track={"cnt":1,"pnt":1,"sq":[[10,5]]}

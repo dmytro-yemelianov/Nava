@@ -3,12 +3,12 @@
 # race: human
 # gender: female
 # align: neutral
-# St: 18/02
-# Dx: 13
-# Co: 18
-# In: 9
-# Wi: 8
-# Ch: 9
+# St: 17
+# Dx: 12
+# Co: 17
+# In: 8
+# Wi: 10
+# Ch: 11
 # hp: 16
 # hpmax: 16
 # pw: 2
@@ -22,6 +22,9 @@
 # encumbrance: Unencumbered
 # setup: farlook.lua
 # debug_flags: mongen=off hunger=off
+# seed: 3423532005
+# now: 1797163200
+# script-hash: 49c1563d1f8a94c0
 cmd key ;
 msg Pick a monster, object or location.
 menu Tip: Farlooking or selecting a map location
@@ -38,10 +41,10 @@ msg floor of a room
 cmd key l
 msg floor of a room
 cmd key l
-rng rnd(2)=2 @next_ident mkobj.c:521
+rng rnd(2)=1 @next_ident mkobj.c:528
 msg a potion
 cmd key .
-rng rnd(2)=2 @next_ident mkobj.c:521
+rng rnd(2)=2 @next_ident mkobj.c:528
 msg !        a potion (a potion)
 cmd key ;
 msg Pick a monster, object or location.
@@ -50,7 +53,7 @@ msg floor of a room
 cmd key l
 msg floor of a room
 cmd key l
-rng rnd(2)=2 @next_ident mkobj.c:521
+rng rnd(2)=1 @next_ident mkobj.c:528
 msg a potion
 cmd key l
 msg some scrolls
@@ -63,15 +66,15 @@ msg floor of a room
 cmd key l
 msg floor of a room
 cmd key l
-rng rnd(2)=1 @next_ident mkobj.c:521
+rng rnd(2)=1 @next_ident mkobj.c:528
 msg a potion
 cmd key l
 msg some scrolls
 cmd key l
-rng rnd(2)=2 @next_ident mkobj.c:521
+rng rnd(2)=2 @next_ident mkobj.c:528
 msg a gem
 cmd key .
-rng rnd(2)=2 @next_ident mkobj.c:521
+rng rnd(2)=2 @next_ident mkobj.c:528
 msg *        a gem or rock (a gem)
 cmd key ;
 msg Pick a monster, object or location.
@@ -80,18 +83,18 @@ msg floor of a room
 cmd key l
 msg floor of a room
 cmd key l
-rng rnd(2)=2 @next_ident mkobj.c:521
+rng rnd(2)=2 @next_ident mkobj.c:528
 msg a potion
 cmd key l
 msg some scrolls
 cmd key l
-rng rnd(2)=2 @next_ident mkobj.c:521
+rng rnd(2)=2 @next_ident mkobj.c:528
 msg a gem
 cmd key l
-rng rnd(2)=2 @next_ident mkobj.c:521
+rng rnd(2)=2 @next_ident mkobj.c:528
 msg a spellbook
 cmd key .
-rng rnd(2)=1 @next_ident mkobj.c:521
+rng rnd(2)=1 @next_ident mkobj.c:528
 msg +        a spellbook or a closed door (a spellbook)
 cmd key ;
 msg Pick a monster, object or location.
@@ -100,15 +103,15 @@ msg floor of a room
 cmd key l
 msg floor of a room
 cmd key l
-rng rnd(2)=2 @next_ident mkobj.c:521
+rng rnd(2)=1 @next_ident mkobj.c:528
 msg a potion
 cmd key l
 msg some scrolls
 cmd key l
-rng rnd(2)=2 @next_ident mkobj.c:521
+rng rnd(2)=1 @next_ident mkobj.c:528
 msg a gem
 cmd key l
-rng rnd(2)=1 @next_ident mkobj.c:521
+rng rnd(2)=1 @next_ident mkobj.c:528
 msg a spellbook
 cmd key l
 msg some gold pieces
@@ -127,7 +130,7 @@ msg floor of a room
 cmd key l
 msg floor of a room
 cmd key l
-rng rnd(2)=2 @next_ident mkobj.c:521
+rng rnd(2)=2 @next_ident mkobj.c:528
 msg a potion
 cmd key k
 msg floor of a room
@@ -142,7 +145,7 @@ msg floor of a room
 cmd key l
 msg floor of a room
 cmd key l
-rng rnd(2)=2 @next_ident mkobj.c:521
+rng rnd(2)=1 @next_ident mkobj.c:528
 msg a potion
 cmd key j
 msg floor of a room
@@ -157,7 +160,7 @@ msg floor of a room
 cmd key l
 msg floor of a room
 cmd key l
-rng rnd(2)=1 @next_ident mkobj.c:521
+rng rnd(2)=1 @next_ident mkobj.c:528
 msg a potion
 cmd key k
 msg floor of a room
@@ -174,7 +177,7 @@ msg floor of a room
 cmd key l
 msg floor of a room
 cmd key l
-rng rnd(2)=2 @next_ident mkobj.c:521
+rng rnd(2)=2 @next_ident mkobj.c:528
 msg a potion
 cmd key j
 msg floor of a room
@@ -197,9 +200,9 @@ msg %        a piece of food (an apple dangling in a tree)
 cmd key ;
 msg Pick a monster, object or location.
 cmd key n
-msg a milky potion
+msg a cyan potion
 cmd key .
-msg !        a potion (a milky potion)
+msg !        a potion (a cyan potion)
 cmd key ;
 msg Pick a monster, object or location.
 cmd key l
@@ -207,7 +210,7 @@ msg floor of a room
 cmd key l
 msg floor of a room
 cmd key l
-rng rnd(2)=2 @next_ident mkobj.c:521
+rng rnd(2)=1 @next_ident mkobj.c:528
 msg a potion
 cmd key k
 msg floor of a room

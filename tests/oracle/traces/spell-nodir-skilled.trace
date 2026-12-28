@@ -3,12 +3,12 @@
 # race: human
 # gender: female
 # align: neutral
-# St: 13
+# St: 8
 # Dx: 14
-# Co: 12
+# Co: 11
 # In: 25
 # Wi: 10
-# Ch: 11
+# Ch: 15
 # hp: 900
 # hpmax: 900
 # pw: 500
@@ -22,15 +22,16 @@
 # encumbrance: Unencumbered
 # setup: spell-nodir-skilled.lua
 # debug_flags: mongen=on hunger=off
-# seed: 2685888894
+# seed: 2685888895
 # now: 1797163200
-# end-St: 13
+# script-hash: bcd264ef75312072
+# end-St: 8
 # end-Dx: 14
-# end-Co: 12
+# end-Co: 11
 # end-In: 25
 # end-Wi: 10
-# end-Ch: 11
-# end-hp: 896
+# end-Ch: 15
+# end-hp: 900
 # end-hpmax: 900
 # end-pw: 420
 # end-pwmax: 500
@@ -42,7 +43,7 @@
 # end-luck: 0
 # end-encumbrance: Unencumbered
 level begin dnum=0 dlevel=1 depth=1 ledger=1 cols=80 rows=21 nroom=0 flags={"noteleport":0,"hardfloor":0,"nommap":0,"shortsighted":0,"has_temple":0,"has_shop":0,"has_vault":0,"has_zoo":0,"has_court":0,"has_morgue":0,"has_beehive":0,"has_barracks":0,"has_swamp":0,"has_town":0,"sokoban_rules":0,"is_maze_lev":0,"is_cavernous_lev":0,"arboreal":0,"rndmongen":0,"deathdrops":1,"graveyard":0,"noautosearch":0,"fumaroles":0,"stormy":0,"temperature":0,"nfountains":0,"nsinks":0,"debug_mongen":0} special={"rogue":0,"water":0,"air":0,"fire":0,"earth":0,"astral":0,"stronghold":0,"knox":0,"medusa":0,"oracle":0,"valley":0,"sanctum":0,"wiz1":0,"bigroom":0,"juiblex":0,"mineend":0,"sokoban":0,"endgame":0,"hell":0,"quest":0,"mines":0,"wtower":0,"vtower":0,"invocation":0}
-level looks 97:100 98:97 100:98 146:149 147:146 149:147 159:160 160:159 167:169 168:170 169:168 170:171 171:167 173:175 174:198 175:176 176:182 177:179 178:174 179:189 180:186 181:194 182:173 183:200 184:199 185:177 186:190 187:197 188:191 189:196 190:195 191:180 192:181 193:178 194:185 195:187 196:192 197:184 198:188 199:193 200:183 201:204 202:205 204:210 205:202 206:201 208:209 209:211 210:208 211:206 297:316 298:309 299:317 300:299 301:315 302:308 303:313 304:318 305:300 306:297 307:298 308:304 309:314 310:320 311:301 312:302 313:305 314:311 315:307 316:303 317:310 318:319 319:321 320:312 321:306 323:353 324:352 325:336 326:339 327:328 328:358 329:343 330:337 332:359 333:355 335:329 336:345 337:332 338:340 339:333 340:344 341:357 342:354 343:338 344:330 345:324 346:341 347:360 348:346 349:363 350:326 351:350 352:361 353:356 354:323 355:351 356:349 357:347 358:325 359:362 360:342 361:335 362:327 363:348 366:368 367:382 368:403 369:366 370:380 371:390 372:377 373:384 374:373 376:387 377:406 378:396 379:388 380:395 381:397 382:370 383:394 384:399 385:372 386:401 387:386 388:389 389:402 390:371 391:385 392:404 393:398 394:369 395:400 396:376 397:405 398:383 399:391 400:374 401:381 402:393 403:367 404:392 405:379 406:378 410:428 411:433 412:419 413:414 414:422 415:417 416:435 417:437 418:423 419:416 420:418 421:425 422:427 423:421 424:420 425:432 427:434 428:429 429:436 430:412 431:413 432:431 433:415 434:424 435:411 436:430 437:410 446:443 457:445 479:480 480:479
+level looks 97:99 99:97 146:149 147:146 148:147 149:148 159:160 160:161 161:159 166:171 167:166 168:169 169:168 170:167 171:172 172:170 173:197 174:192 175:173 176:189 177:184 178:185 179:180 180:194 181:196 182:174 183:187 184:195 185:181 186:183 187:178 189:199 190:198 191:176 192:190 193:182 194:175 195:191 196:186 197:177 198:179 199:193 201:205 202:208 205:210 207:202 208:211 209:201 210:207 211:209 297:300 298:314 299:310 300:321 301:320 302:318 303:312 304:306 305:311 306:299 307:298 308:305 309:302 310:304 311:303 312:297 314:317 315:319 316:309 317:301 318:308 319:316 320:307 321:315 323:328 324:325 325:333 326:340 327:356 328:347 329:337 330:342 331:338 332:354 333:327 334:331 335:360 336:341 337:345 338:363 339:361 340:329 341:324 342:344 343:336 344:332 345:343 346:359 347:355 348:350 349:358 350:346 352:357 353:334 354:353 355:348 356:362 357:339 358:352 359:326 360:323 361:335 362:349 363:330 366:398 367:389 368:400 369:374 370:371 371:380 372:367 373:379 374:406 375:391 376:395 377:404 378:372 379:384 380:392 381:385 382:368 383:401 384:387 385:396 386:383 387:402 388:377 389:375 390:382 391:403 392:376 393:378 394:390 395:388 396:370 397:373 398:397 399:393 400:399 401:394 402:366 403:381 404:405 405:369 406:386 410:426 411:417 412:431 413:432 414:419 415:436 416:413 417:428 418:433 419:423 420:412 421:434 422:421 423:437 424:414 425:422 426:424 427:415 428:418 429:430 430:416 431:435 432:420 433:410 434:429 435:427 436:425 437:411 457:445
 level row 0 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
 level row 1 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
 level row 2 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
@@ -70,8 +71,8 @@ level stair 70,18 up=1 ladder=0 to=7,5 traversed=0
 level floor
 level regions n=0 list=[]
 level timers n=0 list=[]
-mon 77 mnum=165 species=165 cham=-1 x=13 y=5 mux=0 muy=0 mhp=2 mhpmax=2 m_lev=1 movement=0 mtame=0 mpeaceful=0 malign=3 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] msleeping=1 meverseen=1
-hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=30 str=13 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=79 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=343 umonster=343 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=343 race=260 gold=0 ux0=54 uy0=15 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=500 uenmax=500 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=12 ublessed=0 multi=0 mon_moving=0 int=25 wis=10 dex=14 con=12 cha=11 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[] track={"cnt":0,"pnt":0,"sq":[]} spells=[[395,3,20000],[397,3,20000],[377,1,20000],[383,2,20000],[384,3,20000],[387,5,20000]] skills=[[1,1,4,0],[2,1,3,0],[3,1,3,0],[5,1,2,0],[10,1,3,0],[11,1,2,0],[15,2,4,20],[16,1,3,0],[17,1,2,0],[18,1,2,0],[21,1,3,0],[23,1,4,0],[24,1,2,0],[28,2,4,20],[29,1,3,0],[30,4,4,0],[31,4,4,20],[32,4,4,0],[33,1,4,0],[34,1,4,0],[35,1,2,0],[37,1,2,0]] weaponslots=0 skillsadvanced=0 mh=0 mhmax=0 mtimedone=0 ulevelmax=1 macurr=[0,0,0,0,0,0] mamax=[0,0,0,0,0,0] amax=[13,25,10,14,12,11] uhpinc=[12,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0] ueninc=[7,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0] uspellprot=0 usptime=0 uspmtime=0 ugifts=0 pack=[{"o_id":74,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"cursed":1,"age":1,"invlet":97},{"o_id":75,"otyp":277,"quan":1,"spe":0,"corpsenm":-1,"owt":2,"known":1,"age":1,"invlet":98}]
+mon 85 mnum=165 species=165 cham=-1 x=13 y=5 mux=0 muy=0 mhp=6 mhpmax=6 m_lev=1 movement=0 mtame=0 mpeaceful=0 malign=3 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] female=1 msleeping=1 meverseen=1
+hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=30 str=8 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=86 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=343 umonster=343 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=343 race=260 gold=0 ux0=74 uy0=7 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=500 uenmax=500 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=12 ublessed=0 multi=0 mon_moving=0 int=25 wis=10 dex=14 con=11 cha=15 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[] track={"cnt":0,"pnt":0,"sq":[]} spells=[[395,3,20000],[397,3,20000],[377,1,20000],[383,2,20000],[384,3,20000],[387,5,20000]] skills=[[1,1,4,0],[2,1,3,0],[3,1,3,0],[5,1,2,0],[10,1,3,0],[11,1,2,0],[15,2,4,20],[16,1,3,0],[17,1,2,0],[18,1,2,0],[21,1,3,0],[23,1,4,0],[24,1,2,0],[28,2,4,20],[29,1,3,0],[30,4,4,0],[31,4,4,20],[32,4,4,0],[33,1,4,0],[34,1,4,0],[35,1,2,0],[37,1,2,0]] weaponslots=0 skillsadvanced=0 mh=0 mhmax=0 mtimedone=0 ulevelmax=1 macurr=[0,0,0,0,0,0] mamax=[0,0,0,0,0,0] amax=[8,25,10,14,11,15] uhpinc=[12,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0] ueninc=[6,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0] uspellprot=0 usptime=0 uspmtime=0 ugifts=0 lastinvnr=1 umconf=0 pack=[{"o_id":81,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"cursed":1,"age":1,"invlet":97},{"o_id":83,"otyp":277,"quan":1,"spe":0,"corpsenm":-1,"owt":2,"known":1,"age":1,"invlet":98}]
 vitals 165 born=1 died=0 flags=0
 cmd key Z
 menu     Name                 Level Category     Fail Retention
@@ -83,16 +84,16 @@ menu cause fear             3   enchantment    0%      100%
 menu charm monster          5   enchantment    0%      100%
 ask Choose which spell to cast
 cmd pick a
-rng rnd(100)=63 @spelleffects_check spell.c:1372
-rng rn2(19)=2 @exercise attrib.c:509
-rng rnd(2)=1 @next_ident mkobj.c:521
-rng rn2(19)=5 @exercise attrib.c:509
+rng rnd(100)=25 @spelleffects_check spell.c:1386
+rng rn2(19)=4 @exercise attrib.c:509
+rng rnd(2)=1 @next_ident mkobj.c:528
+rng rn2(19)=8 @exercise attrib.c:509
 msg You feel like someone is helping you.
-rng rn2(12)=0 @mcalcmove mon.c:1164
-rng rn2(70)=54 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(82)=10 @moveloop_core allmain.c:360
-mon 77 movement=12
-hero moves=2 ident=80 uen=485 track={"cnt":1,"pnt":1,"sq":[[10,5]]} spells=[[395,3,19999],[397,3,19999],[377,1,19999],[383,2,19999],[384,3,19999],[387,5,19999]] skills=[[1,1,4,0],[2,1,3,0],[3,1,3,0],[5,1,2,0],[10,1,3,0],[11,1,2,0],[15,2,4,20],[16,1,3,0],[17,1,2,0],[18,1,2,0],[21,1,3,0],[23,1,4,0],[24,1,2,0],[28,2,4,20],[29,1,3,0],[30,4,4,0],[31,4,4,20],[32,4,4,3],[33,1,4,0],[34,1,4,0],[35,1,2,0],[37,1,2,0]] pack=[{"o_id":74,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"age":1,"invlet":97},{"o_id":75,"otyp":277,"quan":1,"spe":0,"corpsenm":-1,"owt":2,"known":1,"age":1,"invlet":98}]
+rng rn2(12)=4 @mcalcmove mon.c:1164
+rng rn2(70)=50 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=64 @moveloop_core allmain.c:376
+mon 85 movement=12
+hero moves=2 ident=87 uen=485 track={"cnt":1,"pnt":1,"sq":[[10,5]]} spells=[[395,3,19999],[397,3,19999],[377,1,19999],[383,2,19999],[384,3,19999],[387,5,19999]] skills=[[1,1,4,0],[2,1,3,0],[3,1,3,0],[5,1,2,0],[10,1,3,0],[11,1,2,0],[15,2,4,20],[16,1,3,0],[17,1,2,0],[18,1,2,0],[21,1,3,0],[23,1,4,0],[24,1,2,0],[28,2,4,20],[29,1,3,0],[30,4,4,0],[31,4,4,20],[32,4,4,3],[33,1,4,0],[34,1,4,0],[35,1,2,0],[37,1,2,0]] pack=[{"o_id":81,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"age":1,"invlet":97},{"o_id":83,"otyp":277,"quan":1,"spe":0,"corpsenm":-1,"owt":2,"known":1,"age":1,"invlet":98}]
 cmd key Z
 menu     Name                 Level Category     Fail Retention
 menu remove curse           3   clerical       0%  99%-100%
@@ -103,22 +104,27 @@ menu cause fear             3   enchantment    0%  99%-100%
 menu charm monster          5   enchantment    0%  99%-100%
 ask Choose which spell to cast
 cmd pick b
-rng rnd(100)=97 @spelleffects_check spell.c:1372
-rng rn2(19)=0 @exercise attrib.c:509
-rng rnd(2)=2 @next_ident mkobj.c:521
-rng rn2(19)=7 @exercise attrib.c:509
-rng rn2(5)=4 @seffect_identify read.c:2087
+rng rnd(100)=12 @spelleffects_check spell.c:1386
+rng rn2(19)=17 @exercise attrib.c:509
+rng rnd(2)=2 @next_ident mkobj.c:528
+rng rn2(19)=8 @exercise attrib.c:509
+rng rn2(5)=1 @seffect_identify read.c:2091
+menu Weapons
+menu a dagger
+menu Comestibles
+menu an apple
+ask What would you like to identify first?
+cmd pick a
 msg a - a +0 dagger.
-msg b - an uncursed apple.
 rng rn2(7)=0 @disturb monmove.c:351
 msg The gnome wakes up!
-rng rn2(5)=4 @distfleeck monmove.c:538
-rng rn2(5)=0 @distfleeck monmove.c:538
-rng rn2(12)=0 @mcalcmove mon.c:1164
-rng rn2(70)=67 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(82)=39 @moveloop_core allmain.c:360
-mon 77 x=12 mux=10 muy=5 mtrack=[[13,5],[0,0],[0,0],[0,0]] weapon_check=1 msleeping=0
-hero moves=3 ident=82 uen=470 track={"cnt":2,"pnt":2,"sq":[[10,5],[10,5]]} spells=[[395,3,19998],[397,3,19998],[377,1,19998],[383,2,19998],[384,3,19998],[387,5,19998]] skills=[[1,1,4,0],[2,1,3,0],[3,1,3,0],[5,1,2,0],[10,1,3,0],[11,1,2,0],[15,2,4,20],[16,1,3,0],[17,1,2,0],[18,1,2,0],[21,1,3,0],[23,1,4,0],[24,1,2,0],[28,2,4,20],[29,1,3,0],[30,4,4,3],[31,4,4,20],[32,4,4,3],[33,1,4,0],[34,1,4,0],[35,1,2,0],[37,1,2,0]] pack=[{"o_id":74,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":97},{"o_id":75,"otyp":277,"quan":1,"spe":0,"corpsenm":-1,"owt":2,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":98}]
+rng rn2(5)=2 @distfleeck monmove.c:539
+rng rn2(5)=4 @distfleeck monmove.c:539
+rng rn2(12)=7 @mcalcmove mon.c:1164
+rng rn2(70)=46 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=6 @moveloop_core allmain.c:376
+mon 85 x=12 mux=10 muy=5 movement=0 mtrack=[[13,5],[0,0],[0,0],[0,0]] weapon_check=1 msleeping=0
+hero moves=3 ident=89 uen=470 track={"cnt":2,"pnt":2,"sq":[[10,5],[10,5]]} spells=[[395,3,19998],[397,3,19998],[377,1,19998],[383,2,19998],[384,3,19998],[387,5,19998]] skills=[[1,1,4,0],[2,1,3,0],[3,1,3,0],[5,1,2,0],[10,1,3,0],[11,1,2,0],[15,2,4,20],[16,1,3,0],[17,1,2,0],[18,1,2,0],[21,1,3,0],[23,1,4,0],[24,1,2,0],[28,2,4,20],[29,1,3,0],[30,4,4,3],[31,4,4,20],[32,4,4,3],[33,1,4,0],[34,1,4,0],[35,1,2,0],[37,1,2,0]] pack=[{"o_id":81,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":97},{"o_id":83,"otyp":277,"quan":1,"spe":0,"corpsenm":-1,"owt":2,"known":1,"dknown":1,"age":1,"invlet":98}]
 cmd key Z
 menu     Name                 Level Category     Fail Retention
 menu remove curse           3   clerical       0%  99%-100%
@@ -129,21 +135,18 @@ menu cause fear             3   enchantment    0%  99%-100%
 menu charm monster          5   enchantment    0%  99%-100%
 ask Choose which spell to cast
 cmd pick c
-rng rnd(100)=80 @spelleffects_check spell.c:1372
-rng rn2(19)=10 @exercise attrib.c:509
-rng rnd(2)=2 @next_ident mkobj.c:521
-rng rn2(19)=9 @exercise attrib.c:509
+rng rnd(100)=88 @spelleffects_check spell.c:1386
+rng rn2(19)=16 @exercise attrib.c:509
+rng rnd(2)=2 @next_ident mkobj.c:528
+rng rn2(19)=0 @exercise attrib.c:509
 msg Your hands glow a brilliant red.
-rng rn2(8)=0 @seffect_confuse_monster read.c:1444
-rng rn2(5)=1 @distfleeck monmove.c:538
-rng rn2(32)=23 @m_move monmove.c:1963
-rng rn2(5)=4 @distfleeck monmove.c:538
-rng rn2(12)=3 @mcalcmove mon.c:1164
-rng rn2(70)=67 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(3)=2 @regen_pw allmain.c:615
-rng rn2(82)=50 @moveloop_core allmain.c:360
-mon 77 x=11 mtrack=[[12,5],[13,5],[0,0],[0,0]]
-hero moves=4 ident=84 uen=468 track={"cnt":3,"pnt":3,"sq":[[10,5],[10,5],[10,5]]} spells=[[395,3,19997],[397,3,19997],[377,1,19997],[383,2,19997],[384,3,19997],[387,5,19997]] skills=[[1,1,4,0],[2,1,3,0],[3,1,3,0],[5,1,2,0],[10,1,3,0],[11,1,2,0],[15,2,4,20],[16,1,3,0],[17,1,2,0],[18,1,2,0],[21,1,3,0],[23,1,4,0],[24,1,2,0],[28,2,4,20],[29,1,3,0],[30,4,4,3],[31,4,4,21],[32,4,4,3],[33,1,4,0],[34,1,4,0],[35,1,2,0],[37,1,2,0]]
+rng rn2(8)=2 @seffect_confuse_monster read.c:1448
+rng rn2(12)=1 @mcalcmove mon.c:1164
+rng rn2(70)=7 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(3)=2 @regen_pw allmain.c:637
+rng rn2(82)=80 @moveloop_core allmain.c:376
+mon 85 movement=12
+hero moves=4 ident=91 uen=468 track={"cnt":3,"pnt":3,"sq":[[10,5],[10,5],[10,5]]} spells=[[395,3,19997],[397,3,19997],[377,1,19997],[383,2,19997],[384,3,19997],[387,5,19997]] skills=[[1,1,4,0],[2,1,3,0],[3,1,3,0],[5,1,2,0],[10,1,3,0],[11,1,2,0],[15,2,4,20],[16,1,3,0],[17,1,2,0],[18,1,2,0],[21,1,3,0],[23,1,4,0],[24,1,2,0],[28,2,4,20],[29,1,3,0],[30,4,4,3],[31,4,4,21],[32,4,4,3],[33,1,4,0],[34,1,4,0],[35,1,2,0],[37,1,2,0]] umconf=4
 cmd key Z
 menu     Name                 Level Category     Fail Retention
 menu remove curse           3   clerical       0%  99%-100%
@@ -154,23 +157,19 @@ menu cause fear             3   enchantment    0%  99%-100%
 menu charm monster          5   enchantment    0%  99%-100%
 ask Choose which spell to cast
 cmd pick d
-rng rnd(100)=8 @spelleffects_check spell.c:1372
-rng rn2(19)=13 @exercise attrib.c:509
-rng rnd(2)=1 @next_ident mkobj.c:521
+rng rnd(100)=25 @spelleffects_check spell.c:1386
 rng rn2(19)=8 @exercise attrib.c:509
+rng rnd(2)=2 @next_ident mkobj.c:528
+rng rn2(19)=13 @exercise attrib.c:509
 msg Your nose twitches then starts to tingle.
-rng rn2(5)=4 @distfleeck monmove.c:538
-rng rnd(20)=3 @mattacku mhitu.c:916
-rng d(1,6)=6 @hitmu mhitu.c:1191
-msg The gnome hits!
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=2 @mhitm_knockback uhitm.c:5269
-rng rn2(12)=11 @mcalcmove mon.c:1164
-rng rn2(70)=45 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=82 @regen_hp allmain.c:662
-rng rn2(82)=44 @moveloop_core allmain.c:360
-mon 77 movement=0
-hero hp=894 moves=5 ident=85 uen=458 track={"cnt":4,"pnt":4,"sq":[[10,5],[10,5],[10,5],[10,5]]} spells=[[395,3,19996],[397,3,19996],[377,1,19996],[383,2,19996],[384,3,19996],[387,5,19996]] skills=[[1,1,4,0],[2,1,3,0],[3,1,3,0],[5,1,2,0],[10,1,3,0],[11,1,2,0],[15,2,4,20],[16,1,3,0],[17,1,2,0],[18,1,2,0],[21,1,3,0],[23,1,4,0],[24,1,2,0],[28,2,4,20],[29,1,3,0],[30,4,4,5],[31,4,4,21],[32,4,4,3],[33,1,4,0],[34,1,4,0],[35,1,2,0],[37,1,2,0]]
+rng rn2(5)=1 @distfleeck monmove.c:539
+rng rn2(32)=14 @m_move monmove.c:1966
+rng rn2(5)=2 @distfleeck monmove.c:539
+rng rn2(12)=6 @mcalcmove mon.c:1164
+rng rn2(70)=35 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=62 @moveloop_core allmain.c:376
+mon 85 x=11 movement=0 mtrack=[[12,5],[13,5],[0,0],[0,0]]
+hero moves=5 ident=93 uen=458 track={"cnt":4,"pnt":4,"sq":[[10,5],[10,5],[10,5],[10,5]]} spells=[[395,3,19996],[397,3,19996],[377,1,19996],[383,2,19996],[384,3,19996],[387,5,19996]] skills=[[1,1,4,0],[2,1,3,0],[3,1,3,0],[5,1,2,0],[10,1,3,0],[11,1,2,0],[15,2,4,20],[16,1,3,0],[17,1,2,0],[18,1,2,0],[21,1,3,0],[23,1,4,0],[24,1,2,0],[28,2,4,20],[29,1,3,0],[30,4,4,5],[31,4,4,21],[32,4,4,3],[33,1,4,0],[34,1,4,0],[35,1,2,0],[37,1,2,0]]
 cmd key Z
 menu     Name                 Level Category     Fail Retention
 menu remove curse           3   clerical       0%  99%-100%
@@ -181,17 +180,16 @@ menu cause fear             3   enchantment    0%  99%-100%
 menu charm monster          5   enchantment    0%  99%-100%
 ask Choose which spell to cast
 cmd pick e
-rng rnd(100)=28 @spelleffects_check spell.c:1372
+rng rnd(100)=43 @spelleffects_check spell.c:1386
 rng rn2(19)=9 @exercise attrib.c:509
-rng rnd(2)=1 @next_ident mkobj.c:521
-rng rn2(19)=14 @exercise attrib.c:509
-rng rn2(129)=99 @resist zap.c:6142
-rng rn2(12)=10 @mcalcmove mon.c:1164
-rng rn2(70)=2 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=83 @regen_hp allmain.c:662
-rng rn2(82)=23 @moveloop_core allmain.c:360
-mon 77 mtrack=[[0,0],[0,0],[0,0],[0,0]] mflee=1
-hero moves=6 ident=86 uen=443 track={"cnt":5,"pnt":5,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5]]} spells=[[395,3,19995],[397,3,19995],[377,1,19995],[383,2,19995],[384,3,19995],[387,5,19995]] skills=[[1,1,4,0],[2,1,3,0],[3,1,3,0],[5,1,2,0],[10,1,3,0],[11,1,2,0],[15,2,4,20],[16,1,3,0],[17,1,2,0],[18,1,2,0],[21,1,3,0],[23,1,4,0],[24,1,2,0],[28,2,4,20],[29,1,3,0],[30,4,4,5],[31,4,4,24],[32,4,4,3],[33,1,4,0],[34,1,4,0],[35,1,2,0],[37,1,2,0]]
+rng rnd(2)=1 @next_ident mkobj.c:528
+rng rn2(19)=17 @exercise attrib.c:509
+rng rn2(129)=11 @resist zap.c:6192
+rng rn2(12)=1 @mcalcmove mon.c:1164
+rng rn2(70)=56 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=32 @moveloop_core allmain.c:376
+mon 85 movement=12 mtrack=[[0,0],[0,0],[0,0],[0,0]] mflee=1
+hero moves=6 ident=94 uen=443 track={"cnt":5,"pnt":5,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5]]} spells=[[395,3,19995],[397,3,19995],[377,1,19995],[383,2,19995],[384,3,19995],[387,5,19995]] skills=[[1,1,4,0],[2,1,3,0],[3,1,3,0],[5,1,2,0],[10,1,3,0],[11,1,2,0],[15,2,4,20],[16,1,3,0],[17,1,2,0],[18,1,2,0],[21,1,3,0],[23,1,4,0],[24,1,2,0],[28,2,4,20],[29,1,3,0],[30,4,4,5],[31,4,4,24],[32,4,4,3],[33,1,4,0],[34,1,4,0],[35,1,2,0],[37,1,2,0]]
 cmd key Z
 menu     Name                 Level Category     Fail Retention
 menu remove curse           3   clerical       0%  99%-100%
@@ -202,34 +200,31 @@ menu cause fear             3   enchantment    0%  99%-100%
 menu charm monster          5   enchantment    0%  99%-100%
 ask Choose which spell to cast
 cmd pick f
-rng rnd(100)=21 @spelleffects_check spell.c:1372
-rng rn2(19)=12 @exercise attrib.c:509
-rng rnd(2)=1 @next_ident mkobj.c:521
-rng rn2(19)=10 @exercise attrib.c:509
-rng rn2(129)=78 @resist zap.c:6142
+rng rnd(100)=99 @spelleffects_check spell.c:1386
+rng rn2(19)=13 @exercise attrib.c:509
+rng rnd(2)=2 @next_ident mkobj.c:528
+rng rn2(19)=8 @exercise attrib.c:509
+rng rn2(129)=109 @resist zap.c:6192
 msg The neighborhood is friendlier.
-rng rn2(12)=0 @mcalcmove mon.c:1164
-rng rn2(70)=24 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=22 @regen_hp allmain.c:662
-rng rn2(82)=58 @moveloop_core allmain.c:360
-mon 77 movement=12 mtame=5 mpeaceful=1 malign=-9 mcorpsenm=-1 edog={"droptime":0,"dropdist":10000,"apport":11,"whistletime":0,"hungrytime":1006,"ogoal":[-1,-1],"abuse":0,"revivals":0,"mhpmax_penalty":0,"killed_by_u":0} mflee=0
-hero hp=895 moves=7 ident=87 uen=418 track={"cnt":6,"pnt":6,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]} spells=[[395,3,19994],[397,3,19994],[377,1,19994],[383,2,19994],[384,3,19994],[387,5,19994]] skills=[[1,1,4,0],[2,1,3,0],[3,1,3,0],[5,1,2,0],[10,1,3,0],[11,1,2,0],[15,2,4,20],[16,1,3,0],[17,1,2,0],[18,1,2,0],[21,1,3,0],[23,1,4,0],[24,1,2,0],[28,2,4,20],[29,1,3,0],[30,4,4,5],[31,4,4,29],[32,4,4,3],[33,1,4,0],[34,1,4,0],[35,1,2,0],[37,1,2,0]]
-cmd key s
-rng rn2(5)=1 @distfleeck monmove.c:538
-rng rn2(100)=33 @obj_resists zap.c:1470
-rng rn2(100)=14 @obj_resists zap.c:1470
+rng rn2(5)=3 @distfleeck monmove.c:539
+rng rn2(100)=38 @obj_resists zap.c:1492
+rng rn2(100)=25 @obj_resists zap.c:1492
 rng rn2(1)=0 @dog_move dogmove.c:1257
 rng rn2(2)=1 @dog_move dogmove.c:1257
 rng rn2(12)=4 @dog_move dogmove.c:1259
 rng rn2(12)=0 @dog_move dogmove.c:1259
-rng rn2(12)=4 @dog_move dogmove.c:1259
 rng rn2(12)=0 @dog_move dogmove.c:1259
-rng rn2(12)=6 @dog_move dogmove.c:1259
-rng rn2(5)=3 @distfleeck monmove.c:538
-rng rn2(12)=8 @mcalcmove mon.c:1164
-rng rn2(70)=53 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=10 @regen_hp allmain.c:662
-rng rn2(3)=1 @regen_pw allmain.c:615
-rng rn2(82)=15 @moveloop_core allmain.c:360
-mon 77 x=12 movement=0 mtrack=[[11,5],[0,0],[0,0],[0,0]] edog={"droptime":0,"dropdist":10000,"apport":11,"whistletime":0,"hungrytime":1006,"ogoal":[0,-1],"abuse":0,"revivals":0,"mhpmax_penalty":0,"killed_by_u":0}
-hero hp=896 moves=8 uen=420 track={"cnt":7,"pnt":7,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]} spells=[[395,3,19993],[397,3,19993],[377,1,19993],[383,2,19993],[384,3,19993],[387,5,19993]]
+rng rn2(12)=7 @dog_move dogmove.c:1259
+rng rn2(5)=0 @distfleeck monmove.c:539
+rng rn2(12)=9 @mcalcmove mon.c:1164
+rng rn2(70)=28 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=20 @moveloop_core allmain.c:376
+mon 85 x=12 movement=0 mtame=5 mpeaceful=1 malign=-9 mtrack=[[11,5],[0,0],[0,0],[0,0]] mcorpsenm=-1 edog={"droptime":0,"dropdist":10000,"apport":15,"whistletime":0,"hungrytime":1006,"ogoal":[0,-1],"abuse":0,"revivals":0,"mhpmax_penalty":0,"killed_by_u":0} mflee=0
+hero moves=7 ident=96 uen=418 track={"cnt":6,"pnt":6,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]} spells=[[395,3,19994],[397,3,19994],[377,1,19994],[383,2,19994],[384,3,19994],[387,5,19994]] skills=[[1,1,4,0],[2,1,3,0],[3,1,3,0],[5,1,2,0],[10,1,3,0],[11,1,2,0],[15,2,4,20],[16,1,3,0],[17,1,2,0],[18,1,2,0],[21,1,3,0],[23,1,4,0],[24,1,2,0],[28,2,4,20],[29,1,3,0],[30,4,4,5],[31,4,4,29],[32,4,4,3],[33,1,4,0],[34,1,4,0],[35,1,2,0],[37,1,2,0]]
+cmd key s
+rng rn2(12)=3 @mcalcmove mon.c:1164
+rng rn2(70)=10 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(3)=1 @regen_pw allmain.c:637
+rng rn2(82)=44 @moveloop_core allmain.c:376
+mon 85 movement=12
+hero moves=8 uen=420 track={"cnt":7,"pnt":7,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]} spells=[[395,3,19993],[397,3,19993],[377,1,19993],[383,2,19993],[384,3,19993],[387,5,19993]]

@@ -3,9 +3,9 @@
 # race: human
 # gender: female
 # align: lawful
-# St: 10
-# Dx: 13
-# Co: 15
+# St: 14
+# Dx: 11
+# Co: 16
 # In: 11
 # Wi: 18
 # Ch: 8
@@ -25,9 +25,9 @@
 # seed: 2121666462
 # now: 1797163200
 # script-hash: 9c9d713cdca8e5d5
-# end-St: 10
-# end-Dx: 13
-# end-Co: 15
+# end-St: 14
+# end-Dx: 11
+# end-Co: 16
 # end-In: 11
 # end-Wi: 18
 # end-Ch: 8
@@ -71,7 +71,7 @@ level stair 70,18 up=1 ladder=0 to=7,5 traversed=0
 level floor
 level regions n=0 list=[]
 level timers n=0 list=[]
-hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=10 luck=0 uluck=0 moreluck=0 align=1 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=112 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=337 umonster=337 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=337 race=260 gold=0 ux0=58 uy0=13 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=500 uenmax=500 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=14 ublessed=0 multi=0 mon_moving=0 int=11 wis=18 dex=13 con=15 cha=8 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[] track={"cnt":0,"pnt":0,"sq":[]} pack=[]
+hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=14 luck=0 uluck=0 moreluck=0 align=1 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=79 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=337 umonster=337 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=337 race=260 gold=0 ux0=58 uy0=13 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=500 uenmax=500 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=14 ublessed=0 multi=0 mon_moving=0 int=11 wis=18 dex=11 con=16 cha=8 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[] track={"cnt":0,"pnt":0,"sq":[]} pack=[]
 cmd key ^X
 menu Wizard the Priestess's attributes:
 menu
@@ -92,16 +92,16 @@ menu  Your wallet is empty.
 menu  Autopickup is off.
 menu
 menu Characteristics:
-menu  Your strength is 10.
-menu  Your dexterity is 13.
-menu  Your constitution is 15.
+menu  Your strength is 14.
+menu  Your dexterity is 11.
+menu  Your constitution is 16.
 menu  Your intelligence is 11.
 menu  Your wisdom is 18.
 menu  Your charisma is 8.
 menu
 menu Status:
 menu  You aren't hungry <900>.
-menu  You are unencumbered <-675>.
+menu  You are unencumbered <-800>.
 menu  You are bare handed.
 menu  You are unskilled in bare handed combat.
 menu  You aren't wearing any armor.

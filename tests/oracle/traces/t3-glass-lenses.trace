@@ -77,10 +77,10 @@ ask What do you want to throw? [*]
 cmd yn a
 ask In what direction?
 cmd yn l
-rng rn2(100)=77 @obj_resists zap.c:1470
+rng rn2(100)=77 @obj_resists zap.c:1492
 msg An uncursed pair of lenses shatters into a thousand pieces!
-rng rn2(100)=27 @obj_resists zap.c:1470
-rng rn2(70)=21 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=56 @moveloop_core allmain.c:360
-rng rn2(31)=30 @moveloop_core allmain.c:415
+rng rn2(100)=27 @obj_resists zap.c:1492
+rng rn2(70)=21 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=56 @moveloop_core allmain.c:376
+rng rn2(31)=30 @moveloop_core allmain.c:431
 hero moves=2 track={"cnt":1,"pnt":1,"sq":[[10,5]]} hero_seq=17 pack=[]

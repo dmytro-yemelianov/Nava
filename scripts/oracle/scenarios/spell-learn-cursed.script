@@ -1,4 +1,5 @@
 ; spell-learn-cursed: a cursed book (study_book too_hard, cursed_book)
+@seed 1
 @turns
 @magic
 @want spellbook|wrenching|threatened|runes|poison|explodes

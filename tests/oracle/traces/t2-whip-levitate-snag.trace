@@ -80,15 +80,15 @@ ask Which ring-finger, Right or Left?
 cmd yn r
 msg You start to float in the air!
 msg b - an uncursed ring of levitation (on right hand).
-rng rn2(70)=60 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(94)=79 @moveloop_core allmain.c:360
+rng rn2(70)=60 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(94)=79 @moveloop_core allmain.c:376
 hero moves=2 props=[[34,0,0,83886080],[48,262144,0,0],[49,0,536870912,0]] track={"cnt":1,"pnt":1,"sq":[[10,5]]} hero_seq=17 pack=[{"o_id":89,"otyp":82,"quan":1,"spe":0,"corpsenm":-1,"owt":20,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":97},{"o_id":90,"otyp":183,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":262144,"invlet":98}]
 cmd key w
 ask What do you want to wield? [- a or ?*]
 cmd yn a
 msg a - a +0 bullwhip (weapon in right hand).
-rng rn2(70)=57 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(94)=47 @moveloop_core allmain.c:360
+rng rn2(70)=57 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(94)=47 @moveloop_core allmain.c:376
 hero moves=3 track={"cnt":2,"pnt":2,"sq":[[10,5],[10,5]]} hero_seq=25 pack=[{"o_id":89,"otyp":82,"quan":1,"spe":0,"corpsenm":-1,"owt":20,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":256,"invlet":97},{"o_id":90,"otyp":183,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":262144,"invlet":98}]
 cmd key a
 ask What do you want to use or apply? [a or ?*]
@@ -96,9 +96,9 @@ cmd yn a
 ask In what direction?
 cmd yn .
 msg You wrap your bullwhip around a dagger on the floor.
-rng rnl(6)=2 @use_whip apply.c:3052
+rng rnl(6)=2 @use_whip apply.c:3069
 msg The bullwhip slips free.
-rng rn2(70)=7 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(94)=41 @moveloop_core allmain.c:360
+rng rn2(70)=7 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(94)=41 @moveloop_core allmain.c:376
 sq 10 5 pile=[{"o_id":91,"otyp":34,"quan":1,"spe":-1,"corpsenm":-1,"owt":10,"cursed":1,"dknown":1,"age":1}]
 hero moves=4 track={"cnt":3,"pnt":3,"sq":[[10,5],[10,5],[10,5]]} hero_seq=33

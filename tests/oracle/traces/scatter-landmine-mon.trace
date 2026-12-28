@@ -24,6 +24,7 @@
 # debug_flags: mongen=on hunger=off
 # seed: 1189889693
 # now: 1797163200
+# script-hash: 9eba11587bd7590c
 # end-St: 18
 # end-Dx: 12
 # end-Co: 16
@@ -65,12 +66,13 @@ level row 18 typ=20{71}2P20{8} flags=0O{70}0800080O{7} bits=000002{77}00 seenv=0
 level row 19 typ=20{80} flags=0O{70}08{3}0O{7} bits=000002{77}00 seenv=00{80} roomno=00{80}
 level row 20 typ=20{80} flags=0O{80} bits=000002{77}00 seenv=00{80} roomno=00{80}
 level doors n=0
+level dest updest=[10,5,10,5,-1,-1,-1,-1] dndest=[10,5,10,5,-1,-1,-1,-1]
 level floor 80 78 76 74
 level regions n=0 list=[]
 level timers n=0 list=[]
 sq 13 5 typ=25 flags=24 lit=1 trap={"ttyp":6,"seen":0,"once":0,"madeby_u":0,"dnum":-1,"dlevel":-1,"launch":[-1,-1]} pile=[{"o_id":80,"otyp":307,"quan":1,"spe":0,"corpsenm":0,"owt":20,"cursed":1,"known":1,"age":1},{"o_id":78,"otyp":34,"quan":1,"spe":-1,"corpsenm":-1,"owt":10,"cursed":1,"age":1},{"o_id":76,"otyp":34,"quan":3,"spe":0,"corpsenm":-1,"owt":30,"age":1},{"o_id":74,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"blessed":1,"age":1}]
-mon 81 mnum=73 species=73 cham=-1 x=16 y=5 mux=0 muy=0 mhp=6 mhpmax=6 m_lev=1 movement=0 mtame=0 mpeaceful=0 malign=4 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] misc_worn_check=4 minvent=[{"o_id":85,"otyp":36,"quan":1,"spe":1,"corpsenm":-1,"owt":10,"age":1},{"o_id":83,"otyp":90,"quan":1,"spe":0,"corpsenm":-1,"owt":30,"dknown":1,"age":1,"owornmask":4}]
-hero x=73 y=9 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=18 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=87 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=6 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=0 ux0=73 uy0=9 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=2 uenmax=2 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 multi=0 mon_moving=0 int=10 wis=9 dex=12 con=16 cha=10 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[2,0,0,352321536],[48,0,67108864,0],[49,0,67108864,0]] track={"cnt":0,"pnt":0,"sq":[]} pack=[{"o_id":66,"otyp":27,"quan":1,"spe":1,"corpsenm":-1,"owt":30,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":256,"invlet":97},{"o_id":68,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":1024,"invlet":98},{"o_id":69,"otyp":150,"quan":1,"spe":3,"corpsenm":-1,"owt":30,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":8,"invlet":99},{"o_id":71,"otyp":293,"quan":1,"spe":0,"corpsenm":-1,"owt":20,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":100}]
+mon 81 mnum=73 species=73 cham=-1 x=16 y=5 mux=0 muy=0 mhp=5 mhpmax=5 m_lev=1 movement=0 mtame=0 mpeaceful=0 malign=4 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] misc_worn_check=4 minvent=[{"o_id":83,"otyp":90,"quan":1,"spe":0,"corpsenm":-1,"owt":30,"dknown":1,"age":1,"owornmask":4}]
+hero x=73 y=9 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=18 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=85 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=6 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=0 ux0=73 uy0=9 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=2 uenmax=2 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 multi=0 mon_moving=0 int=10 wis=9 dex=12 con=16 cha=10 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[2,0,0,352321536],[48,0,67108864,0],[49,0,67108864,0]] track={"cnt":0,"pnt":0,"sq":[]} pack=[{"o_id":66,"otyp":27,"quan":1,"spe":1,"corpsenm":-1,"owt":30,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":256,"invlet":97},{"o_id":68,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":1024,"invlet":98},{"o_id":69,"otyp":150,"quan":1,"spe":3,"corpsenm":-1,"owt":30,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":8,"invlet":99},{"o_id":71,"otyp":293,"quan":1,"spe":0,"corpsenm":-1,"owt":20,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":100}]
 vitals 73 born=1 died=0 flags=0
 cmd monset hill_orc hpmax 200
 mon 81 mhpmax=200
@@ -78,79 +80,78 @@ cmd monset hill_orc hp 200
 mon 81 mhp=200
 cmd key m
 cmd key s
-rng rn2(12)=7 @mcalcmove mon.c:1164
-rng rn2(70)=46 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=58 @moveloop_core allmain.c:360
-mon 81 movement=12
+rng rn2(12)=9 @mcalcmove mon.c:1164
+rng rn2(70)=48 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=72 @moveloop_core allmain.c:376
 hero moves=2 track={"cnt":1,"pnt":1,"sq":[[73,9]]}
 cmd key m
 cmd key s
-rng rn2(5)=4 @distfleeck monmove.c:538
-rng rn2(5)=2 @distfleeck monmove.c:538
-rng rn2(12)=4 @mcalcmove mon.c:1164
-rng rn2(70)=40 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=36 @moveloop_core allmain.c:360
-mon 81 x=15 mux=73 muy=9 mtrack=[[16,5],[0,0],[0,0],[0,0]]
+rng rn2(12)=1 @mcalcmove mon.c:1164
+rng rn2(70)=17 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=4 @moveloop_core allmain.c:376
+mon 81 movement=12
 hero moves=3 track={"cnt":2,"pnt":2,"sq":[[73,9],[73,9]]}
 cmd key m
 cmd key s
-rng rn2(5)=3 @distfleeck monmove.c:538
-rng rn2(8)=1 @m_move monmove.c:1963
-rng rn2(5)=2 @distfleeck monmove.c:538
-rng rn2(12)=7 @mcalcmove mon.c:1164
-rng rn2(70)=8 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=10 @moveloop_core allmain.c:360
-mon 81 x=14 mtrack=[[15,5],[16,5],[0,0],[0,0]]
+rng rn2(5)=0 @distfleeck monmove.c:539
+rng rn2(5)=4 @distfleeck monmove.c:539
+rng rn2(12)=5 @mcalcmove mon.c:1164
+rng rn2(70)=10 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=8 @moveloop_core allmain.c:376
+mon 81 x=15 mux=73 muy=9 mtrack=[[16,5],[0,0],[0,0],[0,0]]
 hero moves=4 track={"cnt":3,"pnt":3,"sq":[[73,9],[73,9],[73,9]]}
 cmd key m
 cmd key s
-rng rn2(5)=0 @distfleeck monmove.c:538
-rng rn2(8)=0 @m_move monmove.c:1963
-rng rnd(16)=9 @trapeffect_landmine trap.c:2533
-rng rn2(1001)=847 @trapeffect_landmine trap.c:2606
+rng rn2(5)=0 @distfleeck monmove.c:539
+rng rn2(8)=6 @m_move monmove.c:1966
+rng rn2(5)=2 @distfleeck monmove.c:539
+rng rn2(12)=3 @mcalcmove mon.c:1164
+rng rn2(70)=49 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=22 @moveloop_core allmain.c:376
+mon 81 x=14 mtrack=[[15,5],[16,5],[0,0],[0,0]]
+hero moves=5 track={"cnt":4,"pnt":4,"sq":[[73,9],[73,9],[73,9],[73,9]]}
+cmd key m
+cmd key s
+rng rn2(5)=2 @distfleeck monmove.c:539
+rng rn2(8)=4 @m_move monmove.c:1966
+rng rnd(16)=9 @trapeffect_landmine trap.c:2548
+rng rn2(1001)=856 @trapeffect_landmine trap.c:2626
 msg Kaablamm!  You hear an explosion in the distance!
-rng rn2(10)=2 @scatter explode.c:809
-rng rn2(100)=63 @obj_resists zap.c:1470
+rng rn2(10)=0 @scatter explode.c:835
+rng rn2(100)=12 @obj_resists zap.c:1492
 msg You hear something shatter!
-rng rn2(100)=57 @obj_resists zap.c:1470
-rng rn2(10)=0 @scatter explode.c:809
-rng rn2(100)=89 @obj_resists zap.c:1470
-rng rn2(8)=7 @scatter explode.c:821
-rng rnd(4)=2 @scatter explode.c:827
-rng rnd(2)=2 @scatter explode.c:764
-rng rnd(2)=2 @next_ident mkobj.c:521
-rng rn2(10)=1 @scatter explode.c:809
-rng rn2(8)=1 @scatter explode.c:821
-rng rnd(4)=1 @scatter explode.c:827
-rng rn2(10)=7 @scatter explode.c:809
-rng rn2(8)=0 @scatter explode.c:821
-rng rnd(4)=1 @scatter explode.c:827
-rng rn2(10)=3 @scatter explode.c:809
-rng rn2(8)=1 @scatter explode.c:821
-rng rnd(4)=4 @scatter explode.c:827
-rng rnd(6)=1 @trapeffect_pit trap.c:2003
-rng rn2(5)=3 @distfleeck monmove.c:538
-rng rn2(12)=9 @mcalcmove mon.c:1164
-rng rn2(70)=31 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=46 @moveloop_core allmain.c:360
-sq 12 5 pile=[{"o_id":76,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"age":1}]
-sq 13 5 trap={"ttyp":11,"seen":1,"once":0,"madeby_u":0,"dnum":-1,"dlevel":-1,"launch":[-1,-1],"conjoined":0} pile=[{"o_id":88,"otyp":34,"quan":2,"spe":0,"corpsenm":-1,"owt":20,"age":1},{"o_id":78,"otyp":34,"quan":1,"spe":-1,"corpsenm":-1,"owt":10,"cursed":1,"age":1}]
-mon 81 x=13 mhp=190 movement=0 mtrack=[[14,5],[15,5],[16,5],[0,0]] mtrapped=1 mtrapseen=1056 misc_worn_check=536870916 minvent=[{"o_id":74,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"blessed":1,"age":1},{"o_id":85,"otyp":36,"quan":1,"spe":1,"corpsenm":-1,"owt":10,"age":1},{"o_id":83,"otyp":90,"quan":1,"spe":0,"corpsenm":-1,"owt":30,"dknown":1,"age":1,"owornmask":4}]
-hero moves=5 ident=90 track={"cnt":4,"pnt":4,"sq":[[73,9],[73,9],[73,9],[73,9]]}
+rng rn2(100)=63 @obj_resists zap.c:1492
+rng rn2(10)=7 @scatter explode.c:835
+rng rn2(8)=0 @scatter explode.c:847
+rng rnd(4)=2 @scatter explode.c:853
+rng rnd(2)=2 @scatter explode.c:790
+rng rnd(2)=2 @next_ident mkobj.c:528
+rng rn2(10)=7 @scatter explode.c:835
+rng rn2(8)=1 @scatter explode.c:847
+rng rnd(4)=4 @scatter explode.c:853
+rng rn2(10)=1 @scatter explode.c:835
+rng rn2(8)=0 @scatter explode.c:847
+rng rnd(4)=4 @scatter explode.c:853
+rng rn2(10)=8 @scatter explode.c:835
+rng rn2(8)=0 @scatter explode.c:847
+rng rnd(4)=2 @scatter explode.c:853
+rng rnd(6)=2 @trapeffect_pit trap.c:2010
+rng rn2(5)=4 @distfleeck monmove.c:539
+rng rn2(12)=6 @mcalcmove mon.c:1164
+rng rn2(70)=23 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=61 @moveloop_core allmain.c:376
+sq 9 5 pile=[{"o_id":76,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"age":1}]
+sq 11 5 pile=[{"o_id":74,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"blessed":1,"age":1},{"o_id":78,"otyp":34,"quan":1,"spe":-1,"corpsenm":-1,"owt":10,"cursed":1,"age":1}]
+sq 13 5 trap={"ttyp":11,"seen":1,"once":0,"madeby_u":0,"dnum":-1,"dlevel":-1,"launch":[-1,-1],"conjoined":0} pile=[]
+mon 81 x=13 mhp=189 mtrack=[[14,5],[15,5],[16,5],[0,0]] mtrapped=1 mtrapseen=1056 misc_worn_check=536870916 minvent=[{"o_id":88,"otyp":34,"quan":2,"spe":0,"corpsenm":-1,"owt":20,"age":1},{"o_id":83,"otyp":90,"quan":1,"spe":0,"corpsenm":-1,"owt":30,"dknown":1,"age":1,"owornmask":4}]
+hero moves=6 ident=90 track={"cnt":5,"pnt":5,"sq":[[73,9],[73,9],[73,9],[73,9],[73,9]]}
 cmd key m
 cmd key s
-rng rn2(12)=1 @mcalcmove mon.c:1164
-rng rn2(70)=25 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=70 @moveloop_core allmain.c:360
-mon 81 movement=12
-hero moves=6 track={"cnt":5,"pnt":5,"sq":[[73,9],[73,9],[73,9],[73,9],[73,9]]}
-cmd key m
-cmd key s
-rng rn2(5)=0 @distfleeck monmove.c:538
-rng rn2(40)=27 @mintrap trap.c:3751
-rng rn2(5)=3 @distfleeck monmove.c:538
-rng rn2(12)=0 @mcalcmove mon.c:1164
-rng rn2(70)=20 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=71 @moveloop_core allmain.c:360
+rng rn2(5)=1 @distfleeck monmove.c:539
+rng rn2(40)=22 @mintrap trap.c:3772
+rng rn2(5)=4 @distfleeck monmove.c:539
+rng rn2(12)=3 @mcalcmove mon.c:1164
+rng rn2(70)=16 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=1 @moveloop_core allmain.c:376
 mon 81 misc_worn_check=4
 hero moves=7 track={"cnt":6,"pnt":6,"sq":[[73,9],[73,9],[73,9],[73,9],[73,9],[73,9]]}

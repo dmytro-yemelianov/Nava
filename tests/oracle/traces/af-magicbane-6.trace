@@ -24,18 +24,19 @@
 # debug_flags: mongen=on hunger=off
 # seed: 623419100
 # now: 1797163200
+# script-hash: 50ff92190c59b4be
 # end-St: 9
 # end-Dx: 10
 # end-Co: 15
 # end-In: 18
 # end-Wi: 12
 # end-Ch: 11
-# end-hp: 870
-# end-hpmax: 900
-# end-pw: 500
-# end-pwmax: 500
-# end-xl: 1
-# end-exp: 0
+# end-hp: 791
+# end-hpmax: 907
+# end-pw: 514
+# end-pwmax: 514
+# end-xl: 2
+# end-exp: 39
 # end-dlvl: 1
 # end-nutrition: 900
 # end-moves: 22
@@ -70,282 +71,350 @@ level stair 70,18 up=1 ladder=0 to=7,5 traversed=0
 level floor
 level regions n=0 list=[]
 level timers n=0 list=[]
-mon 81 mnum=235 species=235 cham=-1 x=11 y=5 mux=0 muy=0 mhp=24 mhpmax=24 m_lev=4 movement=0 mtame=0 mpeaceful=0 malign=0 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] female=1 meverseen=1
-hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=9 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=83 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=343 umonster=343 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=343 race=260 gold=0 ux0=71 uy0=16 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=500 uenmax=500 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=12 ublessed=0 multi=0 mon_moving=0 int=18 wis=12 dex=10 con=15 cha=11 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[] track={"cnt":0,"pnt":0,"sq":[]} spells=[[376,1,20000],[378,2,20000]] skills=[[1,1,4,0],[2,1,3,0],[3,1,3,0],[5,1,2,0],[10,1,3,0],[11,1,2,0],[15,2,4,20],[16,1,3,0],[17,1,2,0],[18,1,2,0],[21,1,3,0],[23,1,4,0],[24,1,2,0],[28,2,4,20],[29,1,3,0],[30,1,4,0],[31,2,3,20],[32,1,3,0],[33,1,4,0],[34,1,4,0],[35,1,2,0],[37,1,2,0]] weaponslots=0 skillsadvanced=0 mh=0 mhmax=0 mtimedone=0 ulevelmax=1 macurr=[0,0,0,0,0,0] mamax=[0,0,0,0,0,0] amax=[9,18,12,10,15,11] uhpinc=[12] ueninc=[8] uspellprot=0 usptime=0 uspmtime=0 ugifts=0 lastinvnr=0 pack=[{"o_id":79,"otyp":38,"quan":1,"spe":2,"corpsenm":-1,"owt":10,"oartifact":8,"cursed":1,"known":1,"dknown":1,"bknown":1,"rknown":1,"invlet":97,"oname":"Magicbane"}]
+mon 81 mnum=235 species=235 cham=-1 x=11 y=5 mux=0 muy=0 mhp=23 mhpmax=23 m_lev=4 movement=0 mtame=0 mpeaceful=0 malign=0 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] female=1 meverseen=1
+hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=9 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=83 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=343 umonster=343 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=343 race=260 gold=0 ux0=71 uy0=16 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=500 uenmax=500 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=12 ublessed=0 multi=0 mon_moving=0 int=18 wis=12 dex=10 con=15 cha=11 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[] track={"cnt":0,"pnt":0,"sq":[]} spells=[[376,1,20000],[378,2,20000]] skills=[[1,1,4,0],[2,1,3,0],[3,1,3,0],[5,1,2,0],[10,1,3,0],[11,1,2,0],[15,2,4,20],[16,1,3,0],[17,1,2,0],[18,1,2,0],[21,1,3,0],[23,1,4,0],[24,1,2,0],[28,2,4,20],[29,1,3,0],[30,1,4,0],[31,2,3,20],[32,1,3,0],[33,1,4,0],[34,1,4,0],[35,1,2,0],[37,1,2,0]] weaponslots=0 skillsadvanced=0 mh=0 mhmax=0 mtimedone=0 ulevelmax=1 macurr=[0,0,0,0,0,0] mamax=[0,0,0,0,0,0] amax=[9,18,12,10,15,11] uhpinc=[12] ueninc=[8] uspellprot=0 usptime=0 uspmtime=0 ugifts=0 lastinvnr=0 umconf=0 pack=[{"o_id":79,"otyp":38,"quan":1,"spe":2,"corpsenm":-1,"owt":10,"oartifact":8,"cursed":1,"known":1,"dknown":1,"bknown":1,"rknown":1,"invlet":97,"oname":"Magicbane"}]
 vitals 235 born=1 died=0 flags=0
 cmd key w
 ask What do you want to wield? [- a or ?*]
 cmd yn a
 msg Magicbane welds itself to your dominant right hand!
-rng rn2(12)=10 @mcalcmove mon.c:1164
-rng rn2(70)=57 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(70)=10 @moveloop_core allmain.c:360
+rng rn2(12)=9 @mcalcmove mon.c:1164
+rng rn2(70)=10 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(70)=68 @moveloop_core allmain.c:376
 mon 81 movement=12
 hero moves=2 props=[[12,256,0,0]] track={"cnt":1,"pnt":1,"sq":[[10,5]]} spells=[[376,1,19999],[378,2,19999]] pack=[{"o_id":79,"otyp":38,"quan":1,"spe":2,"corpsenm":-1,"owt":10,"oartifact":8,"cursed":1,"known":1,"dknown":1,"bknown":1,"rknown":1,"owornmask":256,"invlet":97,"oname":"Magicbane"}]
 cmd key l
-rng rn2(19)=13 @exercise attrib.c:509
-rng rn2(100)=75 @spec_applies artifact.c:1048
-rng rnd(3)=3 @spec_abon artifact.c:1085
-rng rnd(20)=10 @hitum uhitm.c:780
-rng rn2(19)=4 @exercise attrib.c:509
-rng rnd(3)=2 @dmgval weapon.c:227
-rng rn2(100)=93 @spec_applies artifact.c:1048
-rng rnd(4)=2 @spec_dbon artifact.c:1107
-msg You hit the owlbear.
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=1 @mhitm_knockback uhitm.c:5269
-rng rn2(25)=21 @known_hitum uhitm.c:625
-rng rn2(3)=0 @passive uhitm.c:6019
-rng rn2(5)=4 @distfleeck monmove.c:538
+rng rn2(19)=9 @exercise attrib.c:509
+rng rn2(100)=63 @spec_applies artifact.c:1048
+rng rnd(3)=2 @spec_abon artifact.c:1085
+rng rnd(20)=15 @hitum uhitm.c:780
+msg You miss the owlbear.
+rng rn2(3)=1 @passive uhitm.c:6036
+rng rn2(5)=3 @distfleeck monmove.c:539
 rng rnd(20)=10 @mattacku mhitu.c:810
-rng d(1,6)=1 @hitmu mhitu.c:1191
+rng d(1,6)=3 @hitmu mhitu.c:1191
 msg The owlbear hits!
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=5 @mhitm_knockback uhitm.c:5269
-rng rnd(21)=20 @mattacku mhitu.c:810
-rng d(1,6)=6 @hitmu mhitu.c:1191
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=1 @mhitm_knockback uhitm.c:5286
+rng rnd(21)=16 @mattacku mhitu.c:810
+rng d(1,6)=3 @hitmu mhitu.c:1191
 msg The owlbear hits again!
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=0 @mhitm_knockback uhitm.c:5269
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=0 @mhitm_knockback uhitm.c:5286
 rng d(2,8)=14 @hitmu mhitu.c:1191
-rng rn2(2)=1 @mhitm_ad_phys uhitm.c:4024
-msg The owlbear grabs you!
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=5 @mhitm_knockback uhitm.c:5269
-rng rn2(12)=4 @mcalcmove mon.c:1164
-rng rn2(70)=37 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=2 @regen_hp allmain.c:662
-rng rn2(70)=20 @moveloop_core allmain.c:360
-mon 81 mux=10 muy=5 mhp=20
-hero hp=880 moves=3 ustuck=81 ux0=10 uy0=5 track={"cnt":2,"pnt":2,"sq":[[10,5],[10,5]]} spells=[[376,1,19998],[378,2,19998]] skills=[[1,1,4,1],[2,1,3,0],[3,1,3,0],[5,1,2,0],[10,1,3,0],[11,1,2,0],[15,2,4,20],[16,1,3,0],[17,1,2,0],[18,1,2,0],[21,1,3,0],[23,1,4,0],[24,1,2,0],[28,2,4,20],[29,1,3,0],[30,1,4,0],[31,2,3,20],[32,1,3,0],[33,1,4,0],[34,1,4,0],[35,1,2,0],[37,1,2,0]]
+rng rn2(2)=0 @mhitm_ad_phys uhitm.c:4041
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=2 @mhitm_knockback uhitm.c:5286
+rng rn2(12)=6 @mcalcmove mon.c:1164
+rng rn2(70)=55 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=75 @regen_hp allmain.c:684
+rng rn2(70)=53 @moveloop_core allmain.c:376
+mon 81 mux=10 muy=5
+hero hp=880 moves=3 ux0=10 uy0=5 track={"cnt":2,"pnt":2,"sq":[[10,5],[10,5]]} spells=[[376,1,19998],[378,2,19998]]
 cmd key l
-rng rn2(19)=6 @exercise attrib.c:509
-rng rn2(100)=19 @spec_applies artifact.c:1048
+rng rn2(19)=10 @exercise attrib.c:509
+rng rn2(100)=63 @spec_applies artifact.c:1048
+rng rnd(3)=2 @spec_abon artifact.c:1085
+rng rnd(20)=18 @hitum uhitm.c:780
+msg You miss the owlbear.
+rng rn2(3)=2 @passive uhitm.c:6036
+rng rn2(5)=0 @distfleeck monmove.c:539
+rng rnd(20)=18 @mattacku mhitu.c:810
+rng d(1,6)=2 @hitmu mhitu.c:1191
+msg The owlbear hits!
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=4 @mhitm_knockback uhitm.c:5286
+rng rnd(21)=17 @mattacku mhitu.c:810
+rng d(1,6)=3 @hitmu mhitu.c:1191
+msg The owlbear hits again!
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=1 @mhitm_knockback uhitm.c:5286
+rng d(2,8)=8 @hitmu mhitu.c:1191
+rng rn2(2)=0 @mhitm_ad_phys uhitm.c:4041
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=1 @mhitm_knockback uhitm.c:5286
+rng rn2(12)=7 @mcalcmove mon.c:1164
+rng rn2(70)=39 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=38 @regen_hp allmain.c:684
+rng rn2(70)=55 @moveloop_core allmain.c:376
+hero hp=867 moves=4 track={"cnt":3,"pnt":3,"sq":[[10,5],[10,5],[10,5]]} spells=[[376,1,19997],[378,2,19997]]
+cmd key l
+rng rn2(19)=5 @exercise attrib.c:509
+rng rn2(100)=43 @spec_applies artifact.c:1048
+rng rnd(3)=1 @spec_abon artifact.c:1085
+rng rnd(20)=20 @hitum uhitm.c:780
+msg You miss the owlbear.
+rng rn2(3)=0 @passive uhitm.c:6036
+rng rn2(5)=0 @distfleeck monmove.c:539
+rng rnd(20)=9 @mattacku mhitu.c:810
+rng d(1,6)=4 @hitmu mhitu.c:1191
+msg The owlbear hits!
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=0 @mhitm_knockback uhitm.c:5286
+rng rnd(21)=14 @mattacku mhitu.c:810
+rng d(1,6)=3 @hitmu mhitu.c:1191
+msg The owlbear hits again!
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=1 @mhitm_knockback uhitm.c:5286
+rng d(2,8)=6 @hitmu mhitu.c:1191
+rng rn2(2)=1 @mhitm_ad_phys uhitm.c:4041
+msg The owlbear grabs you!
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=4 @mhitm_knockback uhitm.c:5286
+rng rn2(12)=8 @mcalcmove mon.c:1164
+rng rn2(70)=61 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=16 @regen_hp allmain.c:684
+rng rn2(70)=67 @moveloop_core allmain.c:376
+hero hp=854 moves=5 ustuck=81 track={"cnt":4,"pnt":4,"sq":[[10,5],[10,5],[10,5],[10,5]]} spells=[[376,1,19996],[378,2,19996]]
+cmd key l
+rng rn2(19)=11 @exercise attrib.c:509
+rng rn2(100)=43 @spec_applies artifact.c:1048
 rng rnd(3)=3 @spec_abon artifact.c:1085
-rng rnd(20)=3 @hitum uhitm.c:780
+rng rnd(20)=17 @hitum uhitm.c:780
+msg You miss the owlbear.
+rng rn2(3)=1 @passive uhitm.c:6036
+rng rn2(5)=3 @distfleeck monmove.c:539
+rng rnd(20)=15 @mattacku mhitu.c:810
+rng d(1,6)=2 @hitmu mhitu.c:1191
+msg The owlbear hits!
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=1 @mhitm_knockback uhitm.c:5286
+rng rnd(21)=2 @mattacku mhitu.c:810
+rng d(1,6)=1 @hitmu mhitu.c:1191
+msg The owlbear hits again!
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=3 @mhitm_knockback uhitm.c:5286
+rng d(2,8)=9 @hitmu mhitu.c:1191
+rng rn2(2)=1 @exercise attrib.c:509
+msg You are being crushed.
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=4 @mhitm_knockback uhitm.c:5286
+rng rn2(12)=9 @mcalcmove mon.c:1164
+rng rn2(70)=16 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=57 @regen_hp allmain.c:684
+rng rn2(70)=6 @moveloop_core allmain.c:376
+hero hp=842 moves=6 track={"cnt":5,"pnt":5,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5]]} spells=[[376,1,19995],[378,2,19995]]
+cmd key l
+rng rn2(19)=3 @exercise attrib.c:509
+rng rn2(100)=98 @spec_applies artifact.c:1048
+rng rnd(3)=2 @spec_abon artifact.c:1085
+rng rnd(20)=15 @hitum uhitm.c:780
+msg You miss the owlbear.
+rng rn2(3)=0 @passive uhitm.c:6036
+rng rn2(5)=0 @distfleeck monmove.c:539
+rng rnd(20)=5 @mattacku mhitu.c:810
+rng d(1,6)=4 @hitmu mhitu.c:1191
+msg The owlbear hits!
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=1 @mhitm_knockback uhitm.c:5286
+rng rnd(21)=9 @mattacku mhitu.c:810
+rng d(1,6)=2 @hitmu mhitu.c:1191
+msg The owlbear hits again!
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=0 @mhitm_knockback uhitm.c:5286
+rng d(2,8)=10 @hitmu mhitu.c:1191
+rng rn2(2)=1 @exercise attrib.c:509
+msg You are being crushed.
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=0 @mhitm_knockback uhitm.c:5286
+rng rn2(12)=1 @mcalcmove mon.c:1164
+rng rn2(70)=1 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=71 @regen_hp allmain.c:684
+rng rn2(70)=68 @moveloop_core allmain.c:376
+hero hp=826 moves=7 track={"cnt":6,"pnt":6,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]} spells=[[376,1,19994],[378,2,19994]]
+cmd key l
+rng rn2(19)=15 @exercise attrib.c:509
+rng rn2(100)=22 @spec_applies artifact.c:1048
+rng rnd(3)=3 @spec_abon artifact.c:1085
+rng rnd(20)=1 @hitum uhitm.c:780
 rng rn2(19)=0 @exercise attrib.c:509
-rng rnd(3)=3 @dmgval weapon.c:227
-rng rn2(100)=34 @spec_applies artifact.c:1048
-rng rnd(4)=2 @spec_dbon artifact.c:1107
-rng rn2(11)=10 @Mb_hit artifact.c:1277
+rng rnd(3)=1 @dmgval weapon.c:227
+rng rn2(100)=28 @spec_applies artifact.c:1048
+rng rnd(4)=3 @spec_dbon artifact.c:1107
+rng rn2(11)=4 @Mb_hit artifact.c:1277
 rng rnd(4)=1 @Mb_hit artifact.c:1287
 rng rnd(4)=1 @Mb_hit artifact.c:1290
 rng rnd(4)=2 @Mb_hit artifact.c:1294
-msg The magic-absorbing blade scares the owlbear!
-rng rn2(2)=1 @Mb_hit artifact.c:1368
-rng rn2(106)=103 @resist zap.c:6142
-rng rnd(2)=2 @unstuck mon.c:3478
-msg You get released!
-msg The owlbear turns to flee.
-rng rn2(12)=6 @Mb_hit artifact.c:1400
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=5 @mhitm_knockback uhitm.c:5269
-rng rn2(25)=18 @known_hitum uhitm.c:625
-rng rn2(3)=0 @passive uhitm.c:6019
-rng rn2(40)=39 @dochug monmove.c:745
-rng rn2(5)=2 @distfleeck monmove.c:538
-rng rn2(5)=0 @distfleeck monmove.c:538
-rng rn2(12)=4 @mcalcmove mon.c:1164
-rng rn2(70)=35 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=2 @regen_hp allmain.c:662
-rng rn2(70)=32 @moveloop_core allmain.c:360
-mon 81 x=12 y=6 mhp=11 mtrack=[[11,5],[0,0],[0,0],[0,0]] mspec_used=1 mflee=1 mfleetim=2
-hero hp=881 moves=4 ustuck=0 track={"cnt":3,"pnt":3,"sq":[[10,5],[10,5],[10,5]]} spells=[[376,1,19997],[378,2,19997]] skills=[[1,1,4,2],[2,1,3,0],[3,1,3,0],[5,1,2,0],[10,1,3,0],[11,1,2,0],[15,2,4,20],[16,1,3,0],[17,1,2,0],[18,1,2,0],[21,1,3,0],[23,1,4,0],[24,1,2,0],[28,2,4,20],[29,1,3,0],[30,1,4,0],[31,2,3,20],[32,1,3,0],[33,1,4,0],[34,1,4,0],[35,1,2,0],[37,1,2,0]]
-cmd key l
-rng rn2(40)=28 @dochug monmove.c:745
-rng rn2(5)=0 @distfleeck monmove.c:538
-rng rn2(32)=19 @m_move monmove.c:1963
-rng rn2(5)=0 @distfleeck monmove.c:538
+rng rnd(4)=4 @Mb_hit artifact.c:1298
+msg The magic-absorbing blade cancels the owlbear!
+rng rn2(106)=25 @resist zap.c:6192
+rng rn2(12)=4 @Mb_hit artifact.c:1400
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=5 @mhitm_knockback uhitm.c:5286
+rng rn2(25)=4 @known_hitum uhitm.c:625
+rng rn2(5)=1 @distfleeck monmove.c:539
+rng rnd(20)=6 @mattacku mhitu.c:810
+rng d(1,6)=2 @hitmu mhitu.c:1191
+msg The owlbear hits!
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=1 @mhitm_knockback uhitm.c:5286
+rng rnd(21)=3 @mattacku mhitu.c:810
+rng d(1,6)=2 @hitmu mhitu.c:1191
+msg The owlbear hits again!
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=3 @mhitm_knockback uhitm.c:5286
+rng d(2,8)=16 @hitmu mhitu.c:1191
+rng rn2(2)=1 @exercise attrib.c:509
+msg You are being crushed.
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=1 @mhitm_knockback uhitm.c:5286
 rng rn2(12)=1 @mcalcmove mon.c:1164
-rng rn2(70)=23 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=87 @regen_hp allmain.c:662
-rng rn2(70)=61 @moveloop_core allmain.c:360
-mon 81 x=13 y=7 mux=11 mtrack=[[12,6],[11,5],[0,0],[0,0]] mfleetim=1 mspec_used=0
-hero x=11 moves=5 track={"cnt":4,"pnt":4,"sq":[[10,5],[10,5],[10,5],[11,5]]} spells=[[376,1,19996],[378,2,19996]]
+rng rn2(70)=4 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=5 @regen_hp allmain.c:684
+rng rn2(70)=22 @moveloop_core allmain.c:376
+mon 81 mhp=11 mcan=1
+hero hp=807 moves=8 track={"cnt":7,"pnt":7,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]} spells=[[376,1,19993],[378,2,19993]] skills=[[1,1,4,1],[2,1,3,0],[3,1,3,0],[5,1,2,0],[10,1,3,0],[11,1,2,0],[15,2,4,20],[16,1,3,0],[17,1,2,0],[18,1,2,0],[21,1,3,0],[23,1,4,0],[24,1,2,0],[28,2,4,20],[29,1,3,0],[30,1,4,0],[31,2,3,20],[32,1,3,0],[33,1,4,0],[34,1,4,0],[35,1,2,0],[37,1,2,0]]
 cmd key l
-rng rn2(40)=4 @dochug monmove.c:745
-rng rn2(5)=1 @distfleeck monmove.c:538
-rng rn2(32)=5 @m_move monmove.c:1963
-rng rn2(5)=1 @distfleeck monmove.c:538
-rng rn2(12)=3 @mcalcmove mon.c:1164
-rng rn2(70)=12 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=43 @regen_hp allmain.c:662
-rng rn2(70)=4 @moveloop_core allmain.c:360
-mon 81 x=14 y=8 mux=12 mtrack=[[13,7],[12,6],[11,5],[0,0]] mflee=0 mfleetim=0
-hero x=12 moves=6 ux0=11 track={"cnt":5,"pnt":5,"sq":[[10,5],[10,5],[10,5],[11,5],[12,5]]} spells=[[376,1,19995],[378,2,19995]]
+rng rn2(19)=7 @exercise attrib.c:509
+rng rn2(100)=51 @spec_applies artifact.c:1048
+rng rnd(3)=1 @spec_abon artifact.c:1085
+rng rnd(20)=16 @hitum uhitm.c:780
+msg You miss the owlbear.
+rng rn2(5)=2 @distfleeck monmove.c:539
+rng rnd(20)=13 @mattacku mhitu.c:810
+rng d(1,6)=2 @hitmu mhitu.c:1191
+msg The owlbear hits!
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=4 @mhitm_knockback uhitm.c:5286
+rng rnd(21)=12 @mattacku mhitu.c:810
+rng d(1,6)=3 @hitmu mhitu.c:1191
+msg The owlbear hits again!
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=0 @mhitm_knockback uhitm.c:5286
+rng d(2,8)=6 @hitmu mhitu.c:1191
+rng rn2(2)=1 @exercise attrib.c:509
+msg You are being crushed.
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=1 @mhitm_knockback uhitm.c:5286
+rng rn2(12)=5 @mcalcmove mon.c:1164
+rng rn2(70)=24 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=60 @regen_hp allmain.c:684
+rng rn2(70)=30 @moveloop_core allmain.c:376
+hero hp=796 moves=9 track={"cnt":8,"pnt":8,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]} spells=[[376,1,19992],[378,2,19992]]
 cmd key l
-rng rn2(5)=1 @distfleeck monmove.c:538
-rng rn2(32)=31 @m_move monmove.c:1963
-rng rn2(5)=3 @distfleeck monmove.c:538
-rng rn2(12)=6 @mcalcmove mon.c:1164
-rng rn2(70)=31 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=74 @regen_hp allmain.c:662
-rng rn2(70)=49 @moveloop_core allmain.c:360
-mon 81 y=7 mux=13 mtrack=[[14,8],[13,7],[12,6],[11,5]]
-hero x=13 moves=7 ux0=12 track={"cnt":6,"pnt":6,"sq":[[10,5],[10,5],[10,5],[11,5],[12,5],[13,5]]} spells=[[376,1,19994],[378,2,19994]]
-cmd key l
-rng rn2(5)=1 @distfleeck monmove.c:538
-rng rn2(28)=0 @m_move monmove.c:1963
-rng rn2(32)=4 @m_move monmove.c:1963
-rng rn2(5)=3 @distfleeck monmove.c:538
-rng rn2(12)=9 @mcalcmove mon.c:1164
-rng rn2(70)=28 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=41 @regen_hp allmain.c:662
-rng rn2(70)=41 @moveloop_core allmain.c:360
-mon 81 y=6 mux=14 mtrack=[[14,7],[14,8],[13,7],[12,6]]
-hero x=14 moves=8 ux0=13 track={"cnt":7,"pnt":7,"sq":[[10,5],[10,5],[10,5],[11,5],[12,5],[13,5],[14,5]]} spells=[[376,1,19993],[378,2,19993]]
-cmd key l
-rng rn2(5)=0 @distfleeck monmove.c:538
-rng rnd(20)=14 @mattacku mhitu.c:810
+rng rn2(19)=9 @exercise attrib.c:509
+rng rn2(100)=60 @spec_applies artifact.c:1048
+rng rnd(3)=1 @spec_abon artifact.c:1085
+rng rnd(20)=17 @hitum uhitm.c:780
+msg You miss the owlbear.
+rng rn2(5)=4 @distfleeck monmove.c:539
+rng rnd(20)=20 @mattacku mhitu.c:810
 rng d(1,6)=5 @hitmu mhitu.c:1191
 msg The owlbear hits!
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=0 @mhitm_knockback uhitm.c:5269
-rng rnd(21)=21 @mattacku mhitu.c:810
-rng d(1,6)=1 @hitmu mhitu.c:1191
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=2 @mhitm_knockback uhitm.c:5286
+rng rnd(21)=4 @mattacku mhitu.c:810
+rng d(1,6)=3 @hitmu mhitu.c:1191
 msg The owlbear hits again!
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=2 @mhitm_knockback uhitm.c:5269
-rng d(2,8)=8 @hitmu mhitu.c:1191
-rng rn2(2)=0 @mhitm_ad_phys uhitm.c:4024
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=2 @mhitm_knockback uhitm.c:5269
-rng rn2(12)=1 @mcalcmove mon.c:1164
-rng rn2(70)=50 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=43 @regen_hp allmain.c:662
-rng rn2(70)=55 @moveloop_core allmain.c:360
-mon 81 mux=15
-hero x=15 hp=867 moves=9 ux0=14 track={"cnt":8,"pnt":8,"sq":[[10,5],[10,5],[10,5],[11,5],[12,5],[13,5],[14,5],[15,5]]} spells=[[376,1,19992],[378,2,19992]]
-cmd key l
-rng rn2(5)=0 @distfleeck monmove.c:538
-rng rn2(24)=13 @m_move monmove.c:1963
-rng rn2(32)=11 @m_move monmove.c:1963
-rng rn2(5)=0 @distfleeck monmove.c:538
-rng rn2(12)=4 @mcalcmove mon.c:1164
-rng rn2(70)=6 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=9 @regen_hp allmain.c:662
-rng rn2(19)=6 @exercise attrib.c:509
-rng rn2(70)=61 @moveloop_core allmain.c:360
-mon 81 x=15 y=5 mux=16 mtrack=[[14,6],[14,7],[14,8],[13,7]]
-hero x=16 hp=868 moves=10 ux0=15 track={"cnt":9,"pnt":9,"sq":[[10,5],[10,5],[10,5],[11,5],[12,5],[13,5],[14,5],[15,5],[16,5]]} spells=[[376,1,19991],[378,2,19991]]
-cmd key l
-rng rn2(5)=3 @distfleeck monmove.c:538
-rng rn2(32)=11 @m_move monmove.c:1963
-rng rn2(5)=2 @distfleeck monmove.c:538
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=4 @mhitm_knockback uhitm.c:5286
+rng d(2,8)=5 @hitmu mhitu.c:1191
+rng rn2(2)=0 @exercise attrib.c:509
+msg You are being crushed.
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=0 @mhitm_knockback uhitm.c:5286
 rng rn2(12)=8 @mcalcmove mon.c:1164
-rng rn2(70)=50 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=86 @regen_hp allmain.c:662
-rng rn2(70)=4 @moveloop_core allmain.c:360
-mon 81 x=16 mux=17 mtrack=[[15,5],[14,6],[14,7],[14,8]]
-hero x=17 moves=11 ux0=16 track={"cnt":10,"pnt":10,"sq":[[10,5],[10,5],[10,5],[11,5],[12,5],[13,5],[14,5],[15,5],[16,5],[17,5]]} spells=[[376,1,19990],[378,2,19990]]
+rng rn2(70)=33 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=73 @regen_hp allmain.c:684
+rng rn2(19)=10 @exercise attrib.c:509
+rng rn2(70)=63 @moveloop_core allmain.c:376
+hero hp=783 moves=10 track={"cnt":9,"pnt":9,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]} spells=[[376,1,19991],[378,2,19991]]
 cmd key l
-rng rn2(5)=3 @distfleeck monmove.c:538
-rng rn2(32)=6 @m_move monmove.c:1963
-rng rn2(5)=3 @distfleeck monmove.c:538
-rng rn2(12)=8 @mcalcmove mon.c:1164
-rng rn2(70)=34 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=21 @regen_hp allmain.c:662
-rng rn2(70)=69 @moveloop_core allmain.c:360
-mon 81 x=17 mux=18 mtrack=[[16,5],[15,5],[14,6],[14,7]]
-hero x=18 moves=12 ux0=17 track={"cnt":11,"pnt":11,"sq":[[10,5],[10,5],[10,5],[11,5],[12,5],[13,5],[14,5],[15,5],[16,5],[17,5],[18,5]]} spells=[[376,1,19989],[378,2,19989]]
+rng rn2(19)=11 @exercise attrib.c:509
+rng rn2(100)=81 @spec_applies artifact.c:1048
+rng rnd(3)=3 @spec_abon artifact.c:1085
+rng rnd(20)=7 @hitum uhitm.c:780
+rng rn2(19)=1 @exercise attrib.c:509
+rng rnd(3)=3 @dmgval weapon.c:227
+rng rn2(100)=97 @spec_applies artifact.c:1048
+rng rnd(4)=4 @spec_dbon artifact.c:1107
+rng rn2(11)=7 @Mb_hit artifact.c:1277
+rng rnd(4)=2 @Mb_hit artifact.c:1287
+rng rnd(4)=2 @Mb_hit artifact.c:1290
+msg The magic-absorbing blade stuns the owlbear!
+rng rn2(12)=11 @Mb_hit artifact.c:1400
+msg You kill the owlbear!
+rng rnd(2)=2 @unstuck mon.c:3483
+rng rn2(6)=4 @xkilled mon.c:3605
+rng rnd(2)=1 @next_ident mkobj.c:528
+rng rn2(3)=1 @rndmonst_adj makemon.c:1719
+rng rn2(4)=1 @rndmonst_adj makemon.c:1719
+rng rn2(5)=3 @rndmonst_adj makemon.c:1719
+rng rn2(7)=2 @rndmonst_adj makemon.c:1719
+rng rn2(8)=3 @rndmonst_adj makemon.c:1719
+rng rn2(11)=5 @rndmonst_adj makemon.c:1719
+rng rn2(15)=5 @rndmonst_adj makemon.c:1719
+rng rn2(16)=5 @rndmonst_adj makemon.c:1719
+rng rn2(21)=10 @rndmonst_adj makemon.c:1719
+rng rn2(2)=0 @mandatory_initializations mkobj.c:1210
+rng rnz(10)=16 @start_corpse_timeout mkobj.c:1427
+rng rnd(8)=4 @newhp attrib.c:1101
+rng rnd(2)=2 @newhp attrib.c:1103
+rng rn2(8)=5 @newpw exper.c:64
+msg Welcome to experience level 2.
+rng rn2(70)=46 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=77 @regen_hp allmain.c:684
+rng rn2(70)=25 @moveloop_core allmain.c:376
+sq 11 5 pile=[{"o_id":83,"otyp":265,"quan":1,"spe":1,"corpsenm":235,"owt":1700,"known":1,"age":10,"timed":1,"timers":[[1,266]]}]
+level timers n=1 list=[{"kind":3,"func":1,"when":266,"o_id":83}]
+mongone 81
+hero hp=790 hpmax=907 ulevel=2 moves=11 ident=84 ustuck=0 uexp=39 uen=514 uenmax=514 uhppeak=907 track={"cnt":10,"pnt":10,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]} spells=[[376,1,19990],[378,2,19990]] skills=[[1,1,4,2],[2,1,3,0],[3,1,3,0],[5,1,2,0],[10,1,3,0],[11,1,2,0],[15,2,4,20],[16,1,3,0],[17,1,2,0],[18,1,2,0],[21,1,3,0],[23,1,4,0],[24,1,2,0],[28,2,4,20],[29,1,3,0],[30,1,4,0],[31,2,3,20],[32,1,3,0],[33,1,4,0],[34,1,4,0],[35,1,2,0],[37,1,2,0]] weaponslots=1 ulevelmax=2 uhpinc=[12,7] ueninc=[8,14]
+vitals 235 born=1 died=1 flags=0
 cmd key l
-rng rn2(5)=2 @distfleeck monmove.c:538
-rng rn2(32)=28 @m_move monmove.c:1963
-rng rn2(5)=2 @distfleeck monmove.c:538
-rng rn2(12)=11 @mcalcmove mon.c:1164
-rng rn2(70)=59 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=56 @regen_hp allmain.c:662
-rng rn2(70)=45 @moveloop_core allmain.c:360
-mon 81 x=18 mux=19 mtrack=[[17,5],[16,5],[15,5],[14,6]]
-hero x=19 moves=13 ux0=18 track={"cnt":12,"pnt":12,"sq":[[10,5],[10,5],[10,5],[11,5],[12,5],[13,5],[14,5],[15,5],[16,5],[17,5],[18,5],[19,5]]} spells=[[376,1,19988],[378,2,19988]]
+msg You see here an owlbear corpse.
+rng rn2(70)=24 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=3 @regen_hp allmain.c:684
+rng rn2(70)=22 @moveloop_core allmain.c:376
+sq 11 5 pile=[{"o_id":83,"otyp":265,"quan":1,"spe":1,"corpsenm":235,"owt":1700,"known":1,"dknown":1,"age":10,"timed":1,"timers":[[1,266]]}]
+hero x=11 hp=791 moves=12 track={"cnt":11,"pnt":11,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[11,5]]} spells=[[376,1,19989],[378,2,19989]]
 cmd key l
-rng rn2(5)=2 @distfleeck monmove.c:538
-rng rn2(32)=13 @m_move monmove.c:1963
-rng rn2(5)=4 @distfleeck monmove.c:538
-rng rn2(12)=5 @mcalcmove mon.c:1164
-rng rn2(70)=15 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=7 @regen_hp allmain.c:662
-rng rn2(70)=35 @moveloop_core allmain.c:360
-mon 81 x=19 mux=20 mtrack=[[18,5],[17,5],[16,5],[15,5]]
-hero x=20 hp=869 moves=14 ux0=19 track={"cnt":13,"pnt":13,"sq":[[10,5],[10,5],[10,5],[11,5],[12,5],[13,5],[14,5],[15,5],[16,5],[17,5],[18,5],[19,5],[20,5]]} spells=[[376,1,19987],[378,2,19987]]
+rng rn2(70)=0 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=24 @regen_hp allmain.c:684
+rng rn2(70)=17 @moveloop_core allmain.c:376
+hero x=12 moves=13 ux0=11 track={"cnt":12,"pnt":12,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[11,5],[12,5]]} spells=[[376,1,19988],[378,2,19988]]
 cmd key l
-rng rn2(5)=1 @distfleeck monmove.c:538
-rng rn2(32)=7 @m_move monmove.c:1963
-rng rn2(5)=2 @distfleeck monmove.c:538
-rng rn2(12)=9 @mcalcmove mon.c:1164
-rng rn2(70)=25 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=45 @regen_hp allmain.c:662
-rng rn2(70)=4 @moveloop_core allmain.c:360
-mon 81 x=20 mux=21 mtrack=[[19,5],[18,5],[17,5],[16,5]]
-hero x=21 moves=15 ux0=20 track={"cnt":14,"pnt":14,"sq":[[10,5],[10,5],[10,5],[11,5],[12,5],[13,5],[14,5],[15,5],[16,5],[17,5],[18,5],[19,5],[20,5],[21,5]]} spells=[[376,1,19986],[378,2,19986]]
+rng rn2(70)=17 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=19 @regen_hp allmain.c:684
+rng rn2(70)=26 @moveloop_core allmain.c:376
+hero x=13 moves=14 ux0=12 track={"cnt":13,"pnt":13,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[11,5],[12,5],[13,5]]} spells=[[376,1,19987],[378,2,19987]]
 cmd key l
-rng rn2(5)=0 @distfleeck monmove.c:538
-rng rn2(32)=24 @m_move monmove.c:1963
-rng rn2(5)=4 @distfleeck monmove.c:538
-rng rn2(12)=11 @mcalcmove mon.c:1164
-rng rn2(70)=19 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=95 @regen_hp allmain.c:662
-rng rn2(70)=37 @moveloop_core allmain.c:360
-mon 81 x=21 mux=22 mtrack=[[20,5],[19,5],[18,5],[17,5]]
-hero x=22 moves=16 ux0=21 track={"cnt":15,"pnt":15,"sq":[[10,5],[10,5],[10,5],[11,5],[12,5],[13,5],[14,5],[15,5],[16,5],[17,5],[18,5],[19,5],[20,5],[21,5],[22,5]]} spells=[[376,1,19985],[378,2,19985]]
+rng rn2(70)=51 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=64 @regen_hp allmain.c:684
+rng rn2(70)=28 @moveloop_core allmain.c:376
+hero x=14 moves=15 ux0=13 track={"cnt":14,"pnt":14,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[11,5],[12,5],[13,5],[14,5]]} spells=[[376,1,19986],[378,2,19986]]
 cmd key l
-rng rn2(5)=2 @distfleeck monmove.c:538
-rng rn2(32)=21 @m_move monmove.c:1963
-rng rn2(5)=3 @distfleeck monmove.c:538
-rng rn2(12)=10 @mcalcmove mon.c:1164
-rng rn2(70)=4 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=80 @regen_hp allmain.c:662
-rng rn2(70)=19 @moveloop_core allmain.c:360
-mon 81 x=22 mux=23 mtrack=[[21,5],[20,5],[19,5],[18,5]]
-hero x=23 moves=17 ux0=22 track={"cnt":16,"pnt":16,"sq":[[10,5],[10,5],[10,5],[11,5],[12,5],[13,5],[14,5],[15,5],[16,5],[17,5],[18,5],[19,5],[20,5],[21,5],[22,5],[23,5]]} spells=[[376,1,19984],[378,2,19984]]
+rng rn2(70)=62 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=33 @regen_hp allmain.c:684
+rng rn2(70)=6 @moveloop_core allmain.c:376
+hero x=15 moves=16 ux0=14 track={"cnt":15,"pnt":15,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[11,5],[12,5],[13,5],[14,5],[15,5]]} spells=[[376,1,19985],[378,2,19985]]
 cmd key l
-rng rn2(5)=1 @distfleeck monmove.c:538
-rng rn2(32)=4 @m_move monmove.c:1963
-rng rn2(5)=3 @distfleeck monmove.c:538
-rng rn2(12)=11 @mcalcmove mon.c:1164
-rng rn2(70)=35 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=73 @regen_hp allmain.c:662
-rng rn2(70)=33 @moveloop_core allmain.c:360
-mon 81 x=23 mux=24 mtrack=[[22,5],[21,5],[20,5],[19,5]]
-hero x=24 moves=18 ux0=23 track={"cnt":17,"pnt":17,"sq":[[10,5],[10,5],[10,5],[11,5],[12,5],[13,5],[14,5],[15,5],[16,5],[17,5],[18,5],[19,5],[20,5],[21,5],[22,5],[23,5],[24,5]]} spells=[[376,1,19983],[378,2,19983]]
+rng rn2(70)=29 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=51 @regen_hp allmain.c:684
+rng rn2(70)=38 @moveloop_core allmain.c:376
+hero x=16 moves=17 ux0=15 track={"cnt":16,"pnt":16,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[11,5],[12,5],[13,5],[14,5],[15,5],[16,5]]} spells=[[376,1,19984],[378,2,19984]]
 cmd key l
-rng rn2(5)=4 @distfleeck monmove.c:538
-rng rn2(32)=8 @m_move monmove.c:1963
-rng rn2(5)=0 @distfleeck monmove.c:538
-rng rn2(12)=6 @mcalcmove mon.c:1164
-rng rn2(70)=50 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=54 @regen_hp allmain.c:662
-rng rn2(70)=26 @moveloop_core allmain.c:360
-mon 81 x=24 mux=25 mtrack=[[23,5],[22,5],[21,5],[20,5]]
-hero x=25 moves=19 ux0=24 track={"cnt":18,"pnt":18,"sq":[[10,5],[10,5],[10,5],[11,5],[12,5],[13,5],[14,5],[15,5],[16,5],[17,5],[18,5],[19,5],[20,5],[21,5],[22,5],[23,5],[24,5],[25,5]]} spells=[[376,1,19982],[378,2,19982]]
+rng rn2(70)=54 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=33 @regen_hp allmain.c:684
+rng rn2(70)=47 @moveloop_core allmain.c:376
+hero x=17 moves=18 ux0=16 track={"cnt":17,"pnt":17,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[11,5],[12,5],[13,5],[14,5],[15,5],[16,5],[17,5]]} spells=[[376,1,19983],[378,2,19983]]
 cmd key l
-rng rn2(5)=4 @distfleeck monmove.c:538
-rng rn2(32)=31 @m_move monmove.c:1963
-rng rn2(5)=1 @distfleeck monmove.c:538
-rng rn2(12)=1 @mcalcmove mon.c:1164
-rng rn2(70)=24 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=10 @regen_hp allmain.c:662
-rng rn2(19)=9 @exercise attrib.c:509
-rng rn2(70)=65 @moveloop_core allmain.c:360
-mon 81 x=25 mux=26 mtrack=[[24,5],[23,5],[22,5],[21,5]]
-hero x=26 hp=870 moves=20 ux0=25 track={"cnt":19,"pnt":19,"sq":[[10,5],[10,5],[10,5],[11,5],[12,5],[13,5],[14,5],[15,5],[16,5],[17,5],[18,5],[19,5],[20,5],[21,5],[22,5],[23,5],[24,5],[25,5],[26,5]]} spells=[[376,1,19981],[378,2,19981]]
+rng rn2(70)=11 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=71 @regen_hp allmain.c:684
+rng rn2(70)=60 @moveloop_core allmain.c:376
+hero x=18 moves=19 ux0=17 track={"cnt":18,"pnt":18,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[11,5],[12,5],[13,5],[14,5],[15,5],[16,5],[17,5],[18,5]]} spells=[[376,1,19982],[378,2,19982]]
 cmd key l
-rng rn2(5)=2 @distfleeck monmove.c:538
-rng rn2(32)=17 @m_move monmove.c:1963
-rng rn2(5)=0 @distfleeck monmove.c:538
-rng rn2(12)=10 @mcalcmove mon.c:1164
-rng rn2(70)=67 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=76 @regen_hp allmain.c:662
-rng rn2(70)=4 @moveloop_core allmain.c:360
-mon 81 x=26 mux=27 mhp=12 mtrack=[[25,5],[24,5],[23,5],[22,5]]
-hero x=27 moves=21 ux0=26 track={"cnt":20,"pnt":20,"sq":[[10,5],[10,5],[10,5],[11,5],[12,5],[13,5],[14,5],[15,5],[16,5],[17,5],[18,5],[19,5],[20,5],[21,5],[22,5],[23,5],[24,5],[25,5],[26,5],[27,5]]} spells=[[376,1,19980],[378,2,19980]]
+rng rn2(70)=59 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=27 @regen_hp allmain.c:684
+rng rn2(19)=7 @exercise attrib.c:509
+rng rn2(70)=46 @moveloop_core allmain.c:376
+hero x=19 moves=20 ux0=18 track={"cnt":19,"pnt":19,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[11,5],[12,5],[13,5],[14,5],[15,5],[16,5],[17,5],[18,5],[19,5]]} spells=[[376,1,19981],[378,2,19981]]
 cmd key l
-rng rn2(5)=3 @distfleeck monmove.c:538
-rng rn2(32)=13 @m_move monmove.c:1963
-rng rn2(5)=2 @distfleeck monmove.c:538
-rng rn2(12)=1 @mcalcmove mon.c:1164
-rng rn2(70)=8 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=81 @regen_hp allmain.c:662
-rng rn2(70)=9 @moveloop_core allmain.c:360
-mon 81 x=27 mux=28 mtrack=[[26,5],[25,5],[24,5],[23,5]]
-hero x=28 moves=22 ux0=27 track={"cnt":21,"pnt":21,"sq":[[10,5],[10,5],[10,5],[11,5],[12,5],[13,5],[14,5],[15,5],[16,5],[17,5],[18,5],[19,5],[20,5],[21,5],[22,5],[23,5],[24,5],[25,5],[26,5],[27,5],[28,5]]} spells=[[376,1,19979],[378,2,19979]]
+rng rn2(70)=26 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=81 @regen_hp allmain.c:684
+rng rn2(70)=67 @moveloop_core allmain.c:376
+hero x=20 moves=21 ux0=19 track={"cnt":20,"pnt":20,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[11,5],[12,5],[13,5],[14,5],[15,5],[16,5],[17,5],[18,5],[19,5],[20,5]]} spells=[[376,1,19980],[378,2,19980]]
+cmd key l
+rng rn2(70)=50 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=81 @regen_hp allmain.c:684
+rng rn2(70)=35 @moveloop_core allmain.c:376
+hero x=21 moves=22 ux0=20 track={"cnt":21,"pnt":21,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[11,5],[12,5],[13,5],[14,5],[15,5],[16,5],[17,5],[18,5],[19,5],[20,5],[21,5]]} spells=[[376,1,19979],[378,2,19979]]

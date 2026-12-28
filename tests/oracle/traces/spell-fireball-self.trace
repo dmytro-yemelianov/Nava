@@ -3,12 +3,12 @@
 # race: human
 # gender: female
 # align: neutral
-# St: 9
+# St: 10
 # Dx: 13
 # Co: 13
 # In: 25
 # Wi: 12
-# Ch: 10
+# Ch: 9
 # hp: 900
 # hpmax: 900
 # pw: 500
@@ -24,13 +24,14 @@
 # debug_flags: mongen=on hunger=off
 # seed: 825662788
 # now: 1797163200
-# end-St: 9
+# script-hash: 6a706fdbe1c55f7d
+# end-St: 10
 # end-Dx: 13
 # end-Co: 13
 # end-In: 25
 # end-Wi: 12
-# end-Ch: 10
-# end-hp: 672
+# end-Ch: 9
+# end-hp: 711
 # end-hpmax: 900
 # end-pw: 462
 # end-pwmax: 500
@@ -70,16 +71,16 @@ level stair 70,18 up=1 ladder=0 to=7,5 traversed=0
 level floor
 level regions n=0 list=[]
 level timers n=0 list=[]
-hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=30 str=9 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=79 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=343 umonster=343 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=343 race=260 gold=0 ux0=74 uy0=5 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=500 uenmax=500 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=12 ublessed=0 multi=0 mon_moving=0 int=25 wis=12 dex=13 con=13 cha=10 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[] track={"cnt":0,"pnt":0,"sq":[]} spells=[[368,4,20000],[369,4,20000]] skills=[[1,1,4,0],[2,1,3,0],[3,1,3,0],[5,1,2,0],[10,1,3,0],[11,1,2,0],[15,2,4,20],[16,1,3,0],[17,1,2,0],[18,1,2,0],[21,1,3,0],[23,1,4,0],[24,1,2,0],[28,4,4,20],[29,1,3,0],[30,1,4,0],[31,2,3,20],[32,1,3,0],[33,1,4,0],[34,1,4,0],[35,1,2,0],[37,1,2,0]] weaponslots=0 skillsadvanced=0 mh=0 mhmax=0 mtimedone=0 ulevelmax=1 macurr=[0,0,0,0,0,0] mamax=[0,0,0,0,0,0] amax=[9,25,12,13,13,10] uhpinc=[12,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0] ueninc=[6,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0] uspellprot=0 usptime=0 uspmtime=0 ugifts=0 pack=[]
+hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=30 str=10 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=77 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=343 umonster=343 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=343 race=260 gold=0 ux0=74 uy0=5 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=500 uenmax=500 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=12 ublessed=0 multi=0 mon_moving=0 int=25 wis=12 dex=13 con=13 cha=9 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[] track={"cnt":0,"pnt":0,"sq":[]} spells=[[368,4,20000],[369,4,20000]] skills=[[1,1,4,0],[2,1,3,0],[3,1,3,0],[5,1,2,0],[10,1,3,0],[11,1,2,0],[15,2,4,20],[16,1,3,0],[17,1,2,0],[18,1,2,0],[21,1,3,0],[23,1,4,0],[24,1,2,0],[28,4,4,20],[29,1,3,0],[30,1,4,0],[31,2,3,20],[32,1,3,0],[33,1,4,0],[34,1,4,0],[35,1,2,0],[37,1,2,0]] weaponslots=0 skillsadvanced=0 mh=0 mhmax=0 mtimedone=0 ulevelmax=1 macurr=[0,0,0,0,0,0] mamax=[0,0,0,0,0,0] amax=[10,25,12,13,13,9] uhpinc=[12,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0] ueninc=[6,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0] uspellprot=0 usptime=0 uspmtime=0 ugifts=0 lastinvnr=51 umconf=0 pack=[]
 cmd key Z
 menu     Name                 Level Category     Fail Retention  turns
 menu fireball               4   attack         0%      100%  20000
 menu cone of cold           4   attack         0%      100%  20000
 ask Choose which spell to cast
 cmd pick a
-rng rnd(100)=82 @spelleffects_check spell.c:1372
-rng rn2(19)=16 @exercise attrib.c:509
-rng rnd(2)=1 @next_ident mkobj.c:521
+rng rnd(100)=63 @spelleffects_check spell.c:1386
+rng rn2(19)=6 @exercise attrib.c:509
+rng rnd(2)=1 @next_ident mkobj.c:528
 msg Where do you want to cast the spell?
 menu Tip: Farlooking or selecting a map location
 menu
@@ -92,25 +93,31 @@ menu and pressing ? will show the key help.
 msg (For instructions type a '?')
 msg Move cursor to the desired position:
 cmd key .
-rng rnd(8)=4 @spelleffects spell.c:1425
+rng rnd(8)=2 @spelleffects spell.c:1439
 msg Boom!
 msg You are caught in the fireball!
+rng rn2(5)=0 @burnarmor trap.c:113
+rng rn2(5)=0 @burnarmor trap.c:113
 rng rn2(5)=1 @burnarmor trap.c:113
-rng rn2(5)=2 @destroy_items zap.c:5999
+rng rn2(5)=1 @destroy_items zap.c:6049
 rng rn2(2)=0 @exercise attrib.c:509
-rng rnd(3)=2 @spelleffects spell.c:1442
-rng rnd(3)=2 @spelleffects spell.c:1443
+rng rnd(3)=1 @spelleffects spell.c:1456
+rng rnd(3)=3 @spelleffects spell.c:1457
 msg Boom!
 msg You are caught in the fireball!
 rng rn2(5)=2 @burnarmor trap.c:113
-rng rn2(5)=2 @burnarmor trap.c:113
+rng rn2(5)=0 @burnarmor trap.c:113
 rng rn2(5)=1 @burnarmor trap.c:113
-rng rn2(5)=2 @destroy_items zap.c:5999
+rng rn2(5)=3 @destroy_items zap.c:6049
 rng rn2(2)=1 @exercise attrib.c:509
-rng rnd(3)=1 @spelleffects spell.c:1442
-rng rnd(3)=1 @spelleffects spell.c:1443
+rng rnd(3)=1 @spelleffects spell.c:1456
+rng rnd(3)=1 @spelleffects spell.c:1457
 msg Boom!
 msg You are caught in the fireball!
+rng rn2(5)=2 @burnarmor trap.c:113
+rng rn2(5)=4 @burnarmor trap.c:113
+rng rn2(5)=2 @burnarmor trap.c:113
+rng rn2(5)=0 @burnarmor trap.c:113
 rng rn2(5)=4 @burnarmor trap.c:113
 rng rn2(5)=4 @burnarmor trap.c:113
 rng rn2(5)=4 @burnarmor trap.c:113
@@ -123,104 +130,81 @@ rng rn2(5)=3 @burnarmor trap.c:113
 rng rn2(5)=4 @burnarmor trap.c:113
 rng rn2(5)=0 @burnarmor trap.c:113
 rng rn2(5)=1 @burnarmor trap.c:113
-rng rn2(5)=1 @destroy_items zap.c:5999
+rng rn2(5)=1 @destroy_items zap.c:6049
 rng rn2(2)=1 @exercise attrib.c:509
-rng rnd(3)=2 @spelleffects spell.c:1442
-rng rnd(3)=3 @spelleffects spell.c:1443
-msg Boom!
-msg You are caught in the fireball!
-rng rn2(5)=2 @burnarmor trap.c:113
-rng rn2(5)=2 @burnarmor trap.c:113
-rng rn2(5)=2 @burnarmor trap.c:113
-rng rn2(5)=0 @burnarmor trap.c:113
-rng rn2(5)=0 @burnarmor trap.c:113
-rng rn2(5)=2 @burnarmor trap.c:113
-rng rn2(5)=0 @burnarmor trap.c:113
-rng rn2(5)=2 @burnarmor trap.c:113
-rng rn2(5)=2 @burnarmor trap.c:113
-rng rn2(5)=1 @burnarmor trap.c:113
-rng rn2(5)=3 @destroy_items zap.c:5999
-rng rn2(2)=1 @exercise attrib.c:509
-rng rnd(3)=1 @spelleffects spell.c:1442
-rng rnd(3)=1 @spelleffects spell.c:1443
-msg Boom!
-msg You are caught in the fireball!
-rng rn2(5)=1 @burnarmor trap.c:113
-rng rn2(5)=4 @destroy_items zap.c:5999
-rng rn2(2)=0 @exercise attrib.c:509
-rng rnd(3)=2 @spelleffects spell.c:1442
-rng rnd(3)=1 @spelleffects spell.c:1443
-rng rn2(70)=21 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=83 @regen_hp allmain.c:662
-rng rn2(79)=27 @moveloop_core allmain.c:360
-hero hp=805 moves=2 ident=80 uen=480 track={"cnt":1,"pnt":1,"sq":[[10,5]]} spells=[[368,4,19999],[369,4,19999]] skills=[[1,1,4,0],[2,1,3,0],[3,1,3,0],[5,1,2,0],[10,1,3,0],[11,1,2,0],[15,2,4,20],[16,1,3,0],[17,1,2,0],[18,1,2,0],[21,1,3,0],[23,1,4,0],[24,1,2,0],[28,4,4,24],[29,1,3,0],[30,1,4,0],[31,2,3,20],[32,1,3,0],[33,1,4,0],[34,1,4,0],[35,1,2,0],[37,1,2,0]]
+rng rnd(3)=2 @spelleffects spell.c:1456
+rng rnd(3)=3 @spelleffects spell.c:1457
+rng rn2(70)=12 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=47 @regen_hp allmain.c:684
+rng rn2(79)=69 @moveloop_core allmain.c:376
+hero hp=843 moves=2 ident=78 uen=480 track={"cnt":1,"pnt":1,"sq":[[10,5]]} spells=[[368,4,19999],[369,4,19999]] skills=[[1,1,4,0],[2,1,3,0],[3,1,3,0],[5,1,2,0],[10,1,3,0],[11,1,2,0],[15,2,4,20],[16,1,3,0],[17,1,2,0],[18,1,2,0],[21,1,3,0],[23,1,4,0],[24,1,2,0],[28,4,4,24],[29,1,3,0],[30,1,4,0],[31,2,3,20],[32,1,3,0],[33,1,4,0],[34,1,4,0],[35,1,2,0],[37,1,2,0]]
 cmd key s
-rng rn2(70)=12 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=71 @regen_hp allmain.c:662
-rng rn2(79)=13 @moveloop_core allmain.c:360
-hero moves=3 track={"cnt":2,"pnt":2,"sq":[[10,5],[10,5]]} spells=[[368,4,19998],[369,4,19998]]
+rng rn2(70)=20 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=35 @regen_hp allmain.c:684
+rng rn2(79)=43 @moveloop_core allmain.c:376
+hero hp=844 moves=3 track={"cnt":2,"pnt":2,"sq":[[10,5],[10,5]]} spells=[[368,4,19998],[369,4,19998]]
 cmd key Z
 menu     Name                 Level Category     Fail Retention  turns
 menu fireball               4   attack         0%  99%-100%  19998
 menu cone of cold           4   attack         0%  99%-100%  19998
 ask Choose which spell to cast
 cmd pick b
-rng rnd(100)=81 @spelleffects_check spell.c:1372
+rng rnd(100)=91 @spelleffects_check spell.c:1386
 rng rn2(19)=7 @exercise attrib.c:509
-rng rnd(2)=2 @next_ident mkobj.c:521
+rng rnd(2)=2 @next_ident mkobj.c:528
 msg Where do you want to cast the spell?
 msg (For instructions type a '?')
 cmd key .
-rng rnd(8)=6 @spelleffects spell.c:1425
+rng rnd(8)=6 @spelleffects spell.c:1439
 msg Boom!
 msg You are caught in the ball of cold!
-rng rn2(5)=1 @destroy_items zap.c:5999
+rng rn2(5)=3 @destroy_items zap.c:6049
 rng rn2(2)=1 @exercise attrib.c:509
-rng rnd(3)=2 @spelleffects spell.c:1442
-rng rnd(3)=3 @spelleffects spell.c:1443
+rng rnd(3)=1 @spelleffects spell.c:1456
+rng rnd(3)=1 @spelleffects spell.c:1457
 msg Boom!
 msg You are caught in the ball of cold!
-rng rn2(5)=0 @destroy_items zap.c:5999
-rng rn2(2)=0 @exercise attrib.c:509
-rng rnd(3)=1 @spelleffects spell.c:1442
-rng rnd(3)=2 @spelleffects spell.c:1443
-msg Boom!
-msg You are caught in the ball of cold!
-rng rn2(5)=4 @destroy_items zap.c:5999
-rng rn2(2)=0 @exercise attrib.c:509
-rng rnd(3)=3 @spelleffects spell.c:1442
-rng rnd(3)=2 @spelleffects spell.c:1443
-msg Boom!
-msg You are caught in the ball of cold!
-rng rn2(5)=0 @destroy_items zap.c:5999
+rng rn2(5)=1 @destroy_items zap.c:6049
 rng rn2(2)=1 @exercise attrib.c:509
-rng rnd(3)=3 @spelleffects spell.c:1442
-rng rnd(3)=2 @spelleffects spell.c:1443
+rng rnd(3)=3 @spelleffects spell.c:1456
+rng rnd(3)=2 @spelleffects spell.c:1457
 msg Boom!
 msg You are caught in the ball of cold!
-rng rn2(5)=3 @destroy_items zap.c:5999
-rng rn2(2)=0 @exercise attrib.c:509
-rng rnd(3)=2 @spelleffects spell.c:1442
-rng rnd(3)=2 @spelleffects spell.c:1443
+rng rn2(5)=0 @destroy_items zap.c:6049
+rng rn2(2)=1 @exercise attrib.c:509
+rng rnd(3)=3 @spelleffects spell.c:1456
+rng rnd(3)=1 @spelleffects spell.c:1457
 msg Boom!
 msg You are caught in the ball of cold!
-rng rn2(5)=3 @destroy_items zap.c:5999
-rng rn2(2)=0 @exercise attrib.c:509
-rng rnd(3)=1 @spelleffects spell.c:1442
-rng rnd(3)=2 @spelleffects spell.c:1443
+rng rn2(5)=2 @destroy_items zap.c:6049
+rng rn2(2)=1 @exercise attrib.c:509
+rng rnd(3)=3 @spelleffects spell.c:1456
+rng rnd(3)=2 @spelleffects spell.c:1457
 msg Boom!
 msg You are caught in the ball of cold!
-rng rn2(5)=1 @destroy_items zap.c:5999
+rng rn2(5)=1 @destroy_items zap.c:6049
+rng rn2(2)=1 @exercise attrib.c:509
+rng rnd(3)=1 @spelleffects spell.c:1456
+rng rnd(3)=1 @spelleffects spell.c:1457
+msg Boom!
+msg You are caught in the ball of cold!
+rng rn2(5)=3 @destroy_items zap.c:6049
 rng rn2(2)=0 @exercise attrib.c:509
-rng rnd(3)=2 @spelleffects spell.c:1442
-rng rnd(3)=2 @spelleffects spell.c:1443
-rng rn2(70)=56 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=60 @regen_hp allmain.c:662
-rng rn2(3)=1 @regen_pw allmain.c:615
-rng rn2(79)=19 @moveloop_core allmain.c:360
-hero hp=672 moves=4 ident=82 uen=462 track={"cnt":3,"pnt":3,"sq":[[10,5],[10,5],[10,5]]} spells=[[368,4,19997],[369,4,19997]] skills=[[1,1,4,0],[2,1,3,0],[3,1,3,0],[5,1,2,0],[10,1,3,0],[11,1,2,0],[15,2,4,20],[16,1,3,0],[17,1,2,0],[18,1,2,0],[21,1,3,0],[23,1,4,0],[24,1,2,0],[28,4,4,28],[29,1,3,0],[30,1,4,0],[31,2,3,20],[32,1,3,0],[33,1,4,0],[34,1,4,0],[35,1,2,0],[37,1,2,0]]
+rng rnd(3)=3 @spelleffects spell.c:1456
+rng rnd(3)=2 @spelleffects spell.c:1457
+msg Boom!
+msg You are caught in the ball of cold!
+rng rn2(5)=1 @destroy_items zap.c:6049
+rng rn2(2)=0 @exercise attrib.c:509
+rng rnd(3)=2 @spelleffects spell.c:1456
+rng rnd(3)=3 @spelleffects spell.c:1457
+rng rn2(70)=12 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=93 @regen_hp allmain.c:684
+rng rn2(3)=1 @regen_pw allmain.c:637
+rng rn2(79)=68 @moveloop_core allmain.c:376
+hero hp=711 moves=4 ident=80 uen=462 track={"cnt":3,"pnt":3,"sq":[[10,5],[10,5],[10,5]]} spells=[[368,4,19997],[369,4,19997]] skills=[[1,1,4,0],[2,1,3,0],[3,1,3,0],[5,1,2,0],[10,1,3,0],[11,1,2,0],[15,2,4,20],[16,1,3,0],[17,1,2,0],[18,1,2,0],[21,1,3,0],[23,1,4,0],[24,1,2,0],[28,4,4,28],[29,1,3,0],[30,1,4,0],[31,2,3,20],[32,1,3,0],[33,1,4,0],[34,1,4,0],[35,1,2,0],[37,1,2,0]]
 cmd key s
-rng rn2(70)=56 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=85 @regen_hp allmain.c:662
-rng rn2(79)=30 @moveloop_core allmain.c:360
+rng rn2(70)=29 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=48 @regen_hp allmain.c:684
+rng rn2(79)=25 @moveloop_core allmain.c:376
 hero moves=5 track={"cnt":4,"pnt":4,"sq":[[10,5],[10,5],[10,5],[10,5]]} spells=[[368,4,19996],[369,4,19996]]

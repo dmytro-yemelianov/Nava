@@ -79,6 +79,6 @@ rng rn2(3)=1 @use_towel apply.c:125
 rng rn2(10)=3 @use_towel apply.c:137
 msg Yecch!  Your face now has gunk on it!
 msg A cloud of darkness falls upon you.
-rng rn2(70)=16 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=31 @moveloop_core allmain.c:360
+rng rn2(70)=16 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=31 @moveloop_core allmain.c:376
 hero moves=2 props=[[2,0,0,352321536],[15,0,0,5]] track={"cnt":1,"pnt":1,"sq":[[10,5]]} ucreamed=5 hero_seq=17

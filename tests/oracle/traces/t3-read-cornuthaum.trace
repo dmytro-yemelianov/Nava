@@ -76,7 +76,7 @@ cmd key r
 ask What do you want to read? [*]
 cmd yn a
 msg There is writing on the cornuthaum.  It reads:  WIZZARD.
-rng rn2(70)=36 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(82)=4 @moveloop_core allmain.c:360
-rng rn2(31)=11 @moveloop_core allmain.c:415
+rng rn2(70)=36 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=4 @moveloop_core allmain.c:376
+rng rn2(31)=11 @moveloop_core allmain.c:431
 hero moves=2 track={"cnt":1,"pnt":1,"sq":[[10,5]]} hero_seq=17

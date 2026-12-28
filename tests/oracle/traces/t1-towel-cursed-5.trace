@@ -78,7 +78,7 @@ cmd yn a
 rng rn2(3)=2 @use_towel apply.c:125
 rng rn2(10)=5 @use_towel apply.c:128
 msg Your hands get slimy!
-rng rn2(70)=13 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(70)=7 @moveloop_core allmain.c:360
-rng rn2(31)=23 @moveloop_core allmain.c:415
+rng rn2(70)=13 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(70)=7 @moveloop_core allmain.c:376
+rng rn2(31)=23 @moveloop_core allmain.c:431
 hero moves=2 props=[[2,0,0,352321536],[21,0,0,7]] track={"cnt":1,"pnt":1,"sq":[[10,5]]} hero_seq=17

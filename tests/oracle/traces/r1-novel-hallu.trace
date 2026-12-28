@@ -75,8 +75,8 @@ hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=19 luck=0 uluck=0 mo
 cmd key r
 ask What do you want to read? [a or ?*]
 cmd yn a
-rng rn2(41)=30 @noveltitle do_name.c:1633
-rng rn2(13)=5 @choose_passage files.c:3463
+rng rn2(41)=30 @noveltitle do_name.c:1642
+rng rn2(13)=5 @choose_passage files.c:3491
 win What is magic?
 win
 win There is the wizards' explanation, which comes in two forms, depending on
@@ -103,14 +103,14 @@ rng rnd(8)=1 @newhp attrib.c:1101
 rng rnd(2)=2 @newhp attrib.c:1103
 rng rn2(5)=4 @newpw exper.c:64
 msg Welcome to experience level 2.
-rng rn2(70)=68 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(82)=52 @moveloop_core allmain.c:360
+rng rn2(70)=68 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=52 @moveloop_core allmain.c:376
 hero hp=903 hpmax=903 ulevel=2 moves=2 uexp=20 uen=504 uenmax=504 uhppeak=903 props=[[2,0,0,352321536],[23,0,0,99]] track={"cnt":1,"pnt":1,"sq":[[10,5]]}
 cmd key r
 ask What do you want to read? [a or ?*]
 cmd yn a
-rng rn2(41)=12 @noveltitle do_name.c:1633
-rng rn2(12)=9 @choose_passage files.c:3463
+rng rn2(41)=12 @noveltitle do_name.c:1642
+rng rn2(12)=9 @choose_passage files.c:3491
 win "I'm the head wizard now.  I've only got to give an order and a thousand
 win wizards will... uh... disobey, come to think of it, or say 'What?', or
 win start to argue.  But they have to take notice.
@@ -121,6 +121,6 @@ win
 win "That's right!  That's /them/!"
 win
 win   [Lords and Ladies, by Terry Pratchett]
-rng rn2(70)=3 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(82)=25 @moveloop_core allmain.c:360
+rng rn2(70)=3 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=25 @moveloop_core allmain.c:376
 hero moves=3 props=[[2,0,0,352321536],[23,0,0,98]] track={"cnt":2,"pnt":2,"sq":[[10,5],[10,5]]}

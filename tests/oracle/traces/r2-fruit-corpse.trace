@@ -76,26 +76,26 @@ hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=20 luck=0 uluck=0 mo
 cmd key ^W
 ask For what do you wish?
 cmd line candied newt corpse
-rng rnd(2)=1 @next_ident mkobj.c:521
-rng rn2(6)=3 @mksobj_init mkobj.c:971
+rng rnd(2)=1 @next_ident mkobj.c:528
+rng rn2(6)=3 @mksobj_init mkobj.c:978
 msg b - a candied newt corpse.
-rng rn2(100)=66 @makewish zap.c:6422
+rng rn2(100)=66 @makewish zap.c:6470
 hero ident=79 pack=[{"o_id":76,"otyp":237,"quan":1,"spe":0,"corpsenm":-1,"owt":4,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":97},{"o_id":78,"otyp":285,"quan":1,"spe":1,"corpsenm":-1,"owt":5,"known":1,"dknown":1,"age":1,"invlet":98}]
 cmd key ^W
 ask For what do you wish?
 cmd line candied newt corpse
-rng rnd(2)=1 @next_ident mkobj.c:521
-rng rn2(6)=0 @mksobj_init mkobj.c:971
+rng rnd(2)=1 @next_ident mkobj.c:528
+rng rn2(6)=0 @mksobj_init mkobj.c:978
 msg b - 2 candied newt corpses
-rng rn2(100)=25 @makewish zap.c:6422
+rng rn2(100)=25 @makewish zap.c:6470
 hero ident=80 pack=[{"o_id":76,"otyp":237,"quan":1,"spe":0,"corpsenm":-1,"owt":4,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":97},{"o_id":78,"otyp":285,"quan":3,"spe":1,"corpsenm":-1,"owt":15,"known":1,"dknown":1,"age":1,"invlet":98}]
 cmd key ^W
 ask For what do you wish?
 cmd line candied newt corpse
-rng rnd(2)=2 @next_ident mkobj.c:521
-rng rn2(6)=2 @mksobj_init mkobj.c:971
+rng rnd(2)=2 @next_ident mkobj.c:528
+rng rn2(6)=2 @mksobj_init mkobj.c:978
 msg b - a candied newt corpse
-rng rn2(100)=60 @makewish zap.c:6422
+rng rn2(100)=60 @makewish zap.c:6470
 hero ident=82 pack=[{"o_id":76,"otyp":237,"quan":1,"spe":0,"corpsenm":-1,"owt":4,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":97},{"o_id":78,"otyp":285,"quan":4,"spe":1,"corpsenm":-1,"owt":20,"known":1,"dknown":1,"age":1,"invlet":98}]
 cmd key i
 menu Comestibles
@@ -127,25 +127,25 @@ msg Status of wizard (nominally neutral):  Level 1  HP 900(900)  AC 10.
 cmd key e
 ask What do you want to eat? [b or ?*]
 cmd yn b
-rng rnd(2)=1 @next_ident mkobj.c:521
+rng rnd(2)=1 @next_ident mkobj.c:528
 msg My, this is a yummy candied newt corpse!
-rng rn2(70)=41 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=74 @moveloop_core allmain.c:360
+rng rn2(70)=41 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=74 @moveloop_core allmain.c:376
 hero moves=2 ident=83 uhunger=1150 uhs=0 track={"cnt":1,"pnt":1,"sq":[[10,5]]} pack=[{"o_id":76,"otyp":237,"quan":1,"spe":0,"corpsenm":-1,"owt":4,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":97},{"o_id":78,"otyp":285,"quan":3,"spe":1,"corpsenm":-1,"owt":15,"known":1,"dknown":1,"age":1,"invlet":98}]
 cmd key d
 ask What do you want to drop? [ab or ?*]
 cmd yn b
 msg You drop 3 candied newt corpses.
-rng rn2(70)=54 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=18 @moveloop_core allmain.c:360
+rng rn2(70)=54 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=18 @moveloop_core allmain.c:376
 sq 10 5 pile=[{"o_id":78,"otyp":285,"quan":3,"spe":1,"corpsenm":-1,"owt":15,"known":1,"dknown":1,"age":1,"invlet":98}]
 hero moves=3 track={"cnt":2,"pnt":2,"sq":[[10,5],[10,5]]} pack=[{"o_id":76,"otyp":237,"quan":1,"spe":0,"corpsenm":-1,"owt":4,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":97}]
 cmd key :
 msg You see here 3 candied newt corpses.
 cmd key ,
 msg b - 3 candied newt corpses.
-rng rn2(70)=37 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=53 @moveloop_core allmain.c:360
+rng rn2(70)=37 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=53 @moveloop_core allmain.c:376
 sq 10 5 pile=[]
 hero moves=4 track={"cnt":3,"pnt":3,"sq":[[10,5],[10,5],[10,5]]} pack=[{"o_id":76,"otyp":237,"quan":1,"spe":0,"corpsenm":-1,"owt":4,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":97},{"o_id":78,"otyp":285,"quan":3,"spe":1,"corpsenm":-1,"owt":15,"known":1,"dknown":1,"age":1,"invlet":98}]
 cmd key i

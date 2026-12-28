@@ -77,8 +77,8 @@ ask What do you want to use or apply? [ac or ?*]
 cmd yn a
 ask What do you want to rub on the stone? [*]
 cmd yn b
-rng rn2(100)=85 @obj_resists zap.c:1470
+rng rn2(100)=85 @obj_resists zap.c:1492
 msg A sharp crack shatters the worthless piece of red glass.
-rng rn2(70)=51 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(82)=24 @moveloop_core allmain.c:360
+rng rn2(70)=51 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=24 @moveloop_core allmain.c:376
 hero moves=2 track={"cnt":1,"pnt":1,"sq":[[10,5]]} hero_seq=17 pack=[{"o_id":59,"otyp":472,"quan":1,"spe":0,"corpsenm":0,"owt":10,"cursed":1,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":97},{"o_id":61,"otyp":234,"quan":1,"spe":0,"corpsenm":-1,"owt":5,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":99}]

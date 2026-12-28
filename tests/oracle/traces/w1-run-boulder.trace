@@ -77,17 +77,17 @@ hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=16 luck=0 uluck=0 mo
 cmd key g
 cmd key l
 msg You rebalance your load.  Movement is difficult.
-rng rn2(70)=5 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=78 @moveloop_core allmain.c:360
-rng rn2(70)=13 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=6 @moveloop_core allmain.c:360
-rng rn2(70)=26 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=3 @moveloop_core allmain.c:360
-rng rn2(70)=9 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=28 @moveloop_core allmain.c:360
-rng rn2(70)=2 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=50 @moveloop_core allmain.c:360
-rng rn2(70)=37 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=22 @moveloop_core allmain.c:360
+rng rn2(70)=5 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=78 @moveloop_core allmain.c:376
+rng rn2(70)=13 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=6 @moveloop_core allmain.c:376
+rng rn2(70)=26 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=3 @moveloop_core allmain.c:376
+rng rn2(70)=9 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=28 @moveloop_core allmain.c:376
+rng rn2(70)=2 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=50 @moveloop_core allmain.c:376
+rng rn2(70)=37 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=22 @moveloop_core allmain.c:376
 msg A boulder blocks your path.
 hero x=13 moves=7 ux0=13 uy0=5 track={"cnt":6,"pnt":6,"sq":[[11,5],[11,5],[12,5],[12,5],[13,5],[13,5]]}

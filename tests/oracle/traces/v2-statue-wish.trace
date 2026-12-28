@@ -75,22 +75,22 @@ hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=17 luck=0 uluck=0 mo
 cmd key ^W
 ask For what do you wish?
 cmd line statue of a newt
-rng rn2(901)=499 @rnd_otyp_by_namedesc objnam.c:3522
-rng rnd(2)=2 @next_ident mkobj.c:521
-rng rn2(3)=1 @rndmonst_adj makemon.c:1716
-rng rn2(4)=2 @rndmonst_adj makemon.c:1716
-rng rn2(5)=4 @rndmonst_adj makemon.c:1716
-rng rn2(7)=3 @rndmonst_adj makemon.c:1716
-rng rn2(8)=4 @rndmonst_adj makemon.c:1716
-rng rn2(11)=7 @rndmonst_adj makemon.c:1716
-rng rn2(15)=7 @rndmonst_adj makemon.c:1716
-rng rn2(16)=14 @rndmonst_adj makemon.c:1716
-rng rn2(21)=5 @rndmonst_adj makemon.c:1716
-rng rn2(10)=2 @mksobj_init mkobj.c:1155
-rng rn2(2)=1 @mksobj mkobj.c:1222
-rng rn2(2)=1 @readobjnam objnam.c:5163
+rng rn2(901)=499 @rnd_otyp_by_namedesc objnam.c:3583
+rng rnd(2)=2 @next_ident mkobj.c:528
+rng rn2(3)=1 @rndmonst_adj makemon.c:1719
+rng rn2(4)=2 @rndmonst_adj makemon.c:1719
+rng rn2(5)=4 @rndmonst_adj makemon.c:1719
+rng rn2(7)=3 @rndmonst_adj makemon.c:1719
+rng rn2(8)=4 @rndmonst_adj makemon.c:1719
+rng rn2(11)=7 @rndmonst_adj makemon.c:1719
+rng rn2(15)=7 @rndmonst_adj makemon.c:1719
+rng rn2(16)=14 @rndmonst_adj makemon.c:1719
+rng rn2(21)=5 @rndmonst_adj makemon.c:1719
+rng rn2(10)=2 @mksobj_init mkobj.c:1161
+rng rn2(2)=1 @mandatory_initializations mkobj.c:1210
+rng rn2(2)=1 @readobjnam objnam.c:5227
 msg a - a statue of a newt.
-rng rn2(100)=24 @makewish zap.c:6422
+rng rn2(100)=24 @makewish zap.c:6470
 hero ident=45 pack=[{"o_id":43,"otyp":476,"quan":1,"spe":2,"corpsenm":322,"owt":100,"known":1,"dknown":1,"age":1,"invlet":97}]
 cmd key i
 menu Boulders/Statues

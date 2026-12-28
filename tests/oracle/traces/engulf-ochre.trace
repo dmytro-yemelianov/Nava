@@ -24,16 +24,17 @@
 # debug_flags: mongen=on hunger=off
 # seed: 2099321479
 # now: 1797163200
+# script-hash: e201a2e3591960e8
 # end-St: 17
 # end-Dx: 11
 # end-Co: 18
 # end-In: 10
 # end-Wi: 8
 # end-Ch: 11
-# end-hp: 1988
-# end-hpmax: 2013
-# end-pw: 4
-# end-pwmax: 4
+# end-hp: 1997
+# end-hpmax: 2011
+# end-pw: 6
+# end-pwmax: 6
 # end-xl: 2
 # end-exp: 39
 # end-dlvl: 1
@@ -64,457 +65,350 @@ level row 17 typ=20{80} flags=0O{80} bits=00{80} seenv=00{80} roomno=00{80}
 level row 18 typ=20{80} flags=0O{80} bits=00{80} seenv=00{80} roomno=00{80}
 level row 19 typ=20{80} flags=0O{80} bits=00{80} seenv=00{80} roomno=00{80}
 level row 20 typ=20{80} flags=0O{80} bits=00{80} seenv=00{80} roomno=00{80}
+level doors n=0
+level dest updest=[8,5,8,5,-1,-1,-1,-1] dndest=[8,5,8,5,-1,-1,-1,-1]
 level stair 24,5 up=1 ladder=0 to=7,5 traversed=0
 level floor
-mon 50 mnum=58 species=58 cham=-1 x=9 y=5 mux=0 muy=0 mhp=18 mhpmax=18 m_lev=5 movement=0 mtame=0 mpeaceful=0 malign=0 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] meverseen=1
-hero x=8 y=5 dnum=0 dlevel=1 hp=2000 hpmax=2000 ulevel=1 str=17 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=51 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=6 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=0 ux0=15 uy0=18 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=2 uenmax=2 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 multi=0 mon_moving=0 multi_reason="" props=[[2,0,0,352321536]] track={"cnt":0,"pnt":0,"sq":[]} pack=[{"o_id":44,"otyp":27,"quan":1,"spe":1,"corpsenm":-1,"owt":30,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":256,"invlet":97},{"o_id":45,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":1024,"invlet":98},{"o_id":46,"otyp":150,"quan":1,"spe":3,"corpsenm":-1,"owt":30,"blessed":1,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":8,"invlet":99},{"o_id":48,"otyp":293,"quan":1,"spe":0,"corpsenm":-1,"owt":20,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":100}]
+level regions n=0 list=[]
+level timers n=0 list=[]
+mon 50 mnum=58 species=58 cham=-1 x=9 y=5 mux=0 muy=0 mhp=16 mhpmax=16 m_lev=5 movement=0 mtame=0 mpeaceful=0 malign=0 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] meverseen=1
+hero x=8 y=5 dnum=0 dlevel=1 hp=2000 hpmax=2000 ulevel=1 str=17 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=51 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=6 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=0 ux0=15 uy0=18 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=2 uenmax=2 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 multi=0 mon_moving=0 int=10 wis=8 dex=11 con=18 cha=11 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[2,0,0,352321536]] track={"cnt":0,"pnt":0,"sq":[]} pack=[{"o_id":44,"otyp":27,"quan":1,"spe":1,"corpsenm":-1,"owt":30,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":256,"invlet":97},{"o_id":45,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":1024,"invlet":98},{"o_id":46,"otyp":150,"quan":1,"spe":3,"corpsenm":-1,"owt":30,"blessed":1,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":8,"invlet":99},{"o_id":48,"otyp":293,"quan":1,"spe":0,"corpsenm":-1,"owt":20,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":100}]
 vitals 58 born=1 died=0 flags=0
 cmd key F
 cmd key l
-rng rn2(19)=5 @exercise attrib.c:509
-rng rnd(20)=19 @hitum uhitm.c:780
+rng rn2(19)=12 @exercise attrib.c:509
+rng rnd(20)=13 @hitum uhitm.c:780
 msg You miss the ochre jelly.
 hero ux0=8 uy0=5
 call passive 50 weapon=44 mhitb=0 maliveb=1 aatyp=254 wep_was_destroyed=0
-rng d(3,6)=7 @passive uhitm.c:5886
-rng rn2(2)=0 @exercise attrib.c:509
-rng rn2(3)=2 @passive uhitm.c:6019
+rng d(3,6)=11 @passive uhitm.c:5903
+rng rn2(2)=1 @exercise attrib.c:509
+rng rn2(3)=1 @passive uhitm.c:6036
 ret passive 1
-rng rn2(12)=7 @mcalcmove mon.c:1164
-rng rn2(70)=37 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(73)=71 @moveloop_core allmain.c:360
+rng rn2(12)=3 @mcalcmove mon.c:1164
+rng rn2(70)=45 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(73)=10 @moveloop_core allmain.c:376
 cmd key F
 cmd key l
-rng rn2(19)=16 @exercise attrib.c:509
-rng rnd(20)=2 @hitum uhitm.c:780
-rng rn2(19)=8 @exercise attrib.c:509
-rng rnd(6)=5 @dmgval weapon.c:265
+rng rn2(19)=18 @exercise attrib.c:509
+rng rnd(20)=10 @hitum uhitm.c:780
+rng rn2(19)=5 @exercise attrib.c:509
+rng rnd(6)=3 @dmgval weapon.c:265
 msg You hit the ochre jelly!
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=0 @mhitm_knockback uhitm.c:5269
-rng rn2(25)=11 @known_hitum uhitm.c:625
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=3 @mhitm_knockback uhitm.c:5286
+rng rn2(25)=22 @known_hitum uhitm.c:625
 mon 50 mhp=11
 hero moves=2 track={"cnt":1,"pnt":1,"sq":[[8,5]]}
 call passive 50 weapon=44 mhitb=1 maliveb=1 aatyp=254 wep_was_destroyed=0
-rng d(3,6)=10 @passive uhitm.c:5886
-rng rn2(2)=1 @passive uhitm.c:5907
+rng d(3,6)=10 @passive uhitm.c:5903
+rng rn2(2)=1 @passive uhitm.c:5924
 msg You are splashed by the ochre jelly's acid!
-rng rn2(30)=15 @passive uhitm.c:5920
-rng rn2(6)=1 @passive_obj uhitm.c:6165
+rng rn2(30)=13 @passive uhitm.c:5937
+rng rn2(6)=4 @passive_obj uhitm.c:6182
 rng rn2(2)=0 @exercise attrib.c:509
-rng rn2(3)=1 @passive uhitm.c:6019
+rng rn2(3)=1 @passive uhitm.c:6036
 hero hp=1990
 ret passive 1
-rng rn2(12)=1 @mcalcmove mon.c:1164
-rng rn2(70)=67 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=66 @regen_hp allmain.c:662
-rng rn2(73)=5 @moveloop_core allmain.c:360
+rng rn2(12)=3 @mcalcmove mon.c:1164
+rng rn2(70)=46 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=0 @regen_hp allmain.c:684
+rng rn2(73)=52 @moveloop_core allmain.c:376
 cmd key F
 cmd key l
-rng rn2(19)=7 @exercise attrib.c:509
-rng rnd(20)=5 @hitum uhitm.c:780
 rng rn2(19)=5 @exercise attrib.c:509
+rng rnd(20)=6 @hitum uhitm.c:780
+rng rn2(19)=11 @exercise attrib.c:509
+rng rnd(6)=2 @dmgval weapon.c:265
+msg You hit the ochre jelly.
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=1 @mhitm_knockback uhitm.c:5286
+rng rn2(25)=8 @known_hitum uhitm.c:625
+mon 50 mhp=7
+hero hp=1991 moves=3 track={"cnt":2,"pnt":2,"sq":[[8,5],[8,5]]}
+call passive 50 weapon=44 mhitb=1 maliveb=1 aatyp=254 wep_was_destroyed=0
+rng d(3,6)=12 @passive uhitm.c:5903
+rng rn2(2)=0 @passive uhitm.c:5924
+rng rn2(6)=1 @passive_obj uhitm.c:6182
+rng rn2(2)=0 @exercise attrib.c:509
+rng rn2(3)=1 @passive uhitm.c:6036
+ret passive 1
+rng rn2(12)=6 @mcalcmove mon.c:1164
+rng rn2(70)=69 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=20 @regen_hp allmain.c:684
+rng rn2(73)=53 @moveloop_core allmain.c:376
+cmd key F
+cmd key l
+rng rn2(19)=17 @exercise attrib.c:509
+rng rnd(20)=16 @hitum uhitm.c:780
+msg You miss the ochre jelly.
+hero moves=4 track={"cnt":3,"pnt":3,"sq":[[8,5],[8,5],[8,5]]}
+call passive 50 weapon=44 mhitb=0 maliveb=1 aatyp=254 wep_was_destroyed=0
+rng d(3,6)=12 @passive uhitm.c:5903
+rng rn2(2)=0 @exercise attrib.c:509
+rng rn2(3)=0 @passive uhitm.c:6036
+ret passive 1
+rng rn2(12)=9 @mcalcmove mon.c:1164
+rng rn2(70)=31 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=25 @regen_hp allmain.c:684
+rng rn2(73)=23 @moveloop_core allmain.c:376
+cmd key F
+cmd key l
+rng rn2(19)=13 @exercise attrib.c:509
+rng rnd(20)=12 @hitum uhitm.c:780
+rng rn2(19)=9 @exercise attrib.c:509
 rng rnd(6)=1 @dmgval weapon.c:265
 msg You hit the ochre jelly.
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=2 @mhitm_knockback uhitm.c:5269
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=2 @mhitm_knockback uhitm.c:5286
 rng rn2(25)=4 @known_hitum uhitm.c:625
-mon 50 mhp=8 movement=12
-hero moves=3 track={"cnt":2,"pnt":2,"sq":[[8,5],[8,5]]}
+mon 50 mhp=4
+hero moves=5 track={"cnt":4,"pnt":4,"sq":[[8,5],[8,5],[8,5],[8,5]]}
 call passive 50 weapon=44 mhitb=1 maliveb=1 aatyp=254 wep_was_destroyed=0
-rng d(3,6)=12 @passive uhitm.c:5886
-rng rn2(2)=0 @passive uhitm.c:5907
-rng rn2(6)=2 @passive_obj uhitm.c:6165
+rng d(3,6)=7 @passive uhitm.c:5903
+rng rn2(2)=0 @passive uhitm.c:5924
+rng rn2(6)=1 @passive_obj uhitm.c:6182
 rng rn2(2)=1 @exercise attrib.c:509
-rng rn2(3)=1 @passive uhitm.c:6019
+rng rn2(3)=0 @passive uhitm.c:6036
 ret passive 1
-rng rn2(5)=4 @distfleeck monmove.c:538
-mon 50 mux=8 muy=5 movement=0
-hero umovement=0 mon_moving=1
-call mattacku 50
-rng rnd(20)=19 @mattacku mhitu.c:852
-call gulpmu 50 aatyp=11 adtyp=8 damn=3 damd=6
-rng d(3,6)=13 @gulpmu mhitu.c:1296
-msg The ochre jelly engulfs you!
-rng rnd(10)=1 @gulpmu mhitu.c:1396
-msg You are covered in slime!  It burns!
-rng rn2(2)=1 @exercise attrib.c:509
-mon 50 x=8
-hero hp=1977 uswallow=1 ustuck=50 uswldtim=1
-ret gulpmu 1
-ret mattacku 0
-rng rn2(12)=1 @mcalcmove mon.c:1164
-rng rn2(70)=27 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=17 @regen_hp allmain.c:662
-rng rn2(73)=56 @moveloop_core allmain.c:360
+rng rn2(12)=5 @mcalcmove mon.c:1164
+rng rn2(70)=58 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=88 @regen_hp allmain.c:684
+rng rn2(73)=19 @moveloop_core allmain.c:376
 cmd key F
 cmd key l
-rng rn2(19)=2 @exercise attrib.c:509
-rng rnd(20)=6 @hitum uhitm.c:780
-rng rn2(19)=7 @exercise attrib.c:509
+rng rn2(19)=9 @exercise attrib.c:509
+rng rnd(20)=10 @hitum uhitm.c:780
+rng rn2(19)=15 @exercise attrib.c:509
 rng rnd(6)=4 @dmgval weapon.c:265
-msg You hit the ochre jelly.
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=4 @mhitm_knockback uhitm.c:5269
-rng rn2(25)=11 @known_hitum uhitm.c:625
-mon 50 mhp=2 movement=12
-hero hp=1978 moves=4 umovement=12 mon_moving=0 track={"cnt":3,"pnt":3,"sq":[[8,5],[8,5],[8,5]]}
-call passive 50 weapon=44 mhitb=1 maliveb=1 aatyp=254 wep_was_destroyed=0
-rng d(3,6)=6 @passive uhitm.c:5886
-rng rn2(2)=0 @passive uhitm.c:5907
-rng rn2(6)=2 @passive_obj uhitm.c:6165
-rng rn2(2)=1 @exercise attrib.c:509
-rng rn2(3)=0 @passive uhitm.c:6019
-ret passive 1
-rng rn2(5)=1 @distfleeck monmove.c:538
-mon 50 movement=0
-hero umovement=0 mon_moving=1
-call mattacku 50
-call gulpmu 50 aatyp=11 adtyp=8 damn=3 damd=6
-rng d(3,6)=7 @gulpmu mhitu.c:1296
-msg You are covered in slime!  It burns!
-rng rn2(2)=0 @exercise attrib.c:509
-msg You get expelled!
-hero hp=1971 uswldtim=0
-call expels 50 mdat=58 message=0
-rng rnd(2)=2 @unstuck mon.c:3465
-rng rn2(8)=4 @collect_coords teleport.c:700
-rng rn2(7)=3 @collect_coords teleport.c:700
-rng rn2(6)=4 @collect_coords teleport.c:700
-rng rn2(5)=2 @collect_coords teleport.c:700
-rng rn2(4)=1 @collect_coords teleport.c:700
-rng rn2(3)=0 @collect_coords teleport.c:700
-rng rn2(2)=1 @collect_coords teleport.c:700
-rng rn2(16)=11 @collect_coords teleport.c:700
-rng rn2(15)=11 @collect_coords teleport.c:700
-rng rn2(14)=8 @collect_coords teleport.c:700
-rng rn2(13)=11 @collect_coords teleport.c:700
-rng rn2(12)=11 @collect_coords teleport.c:700
-rng rn2(11)=0 @collect_coords teleport.c:700
-rng rn2(10)=1 @collect_coords teleport.c:700
-rng rn2(9)=8 @collect_coords teleport.c:700
-rng rn2(8)=3 @collect_coords teleport.c:700
-rng rn2(7)=4 @collect_coords teleport.c:700
-rng rn2(6)=4 @collect_coords teleport.c:700
-rng rn2(5)=1 @collect_coords teleport.c:700
-rng rn2(4)=2 @collect_coords teleport.c:700
-rng rn2(3)=1 @collect_coords teleport.c:700
-rng rn2(2)=0 @collect_coords teleport.c:700
-rng rn2(24)=2 @collect_coords teleport.c:700
-rng rn2(23)=22 @collect_coords teleport.c:700
-rng rn2(22)=16 @collect_coords teleport.c:700
-rng rn2(21)=9 @collect_coords teleport.c:700
-rng rn2(20)=1 @collect_coords teleport.c:700
-rng rn2(19)=15 @collect_coords teleport.c:700
-rng rn2(18)=9 @collect_coords teleport.c:700
-rng rn2(17)=3 @collect_coords teleport.c:700
-rng rn2(16)=10 @collect_coords teleport.c:700
-rng rn2(15)=14 @collect_coords teleport.c:700
-rng rn2(14)=6 @collect_coords teleport.c:700
-rng rn2(13)=11 @collect_coords teleport.c:700
-rng rn2(12)=6 @collect_coords teleport.c:700
-rng rn2(11)=3 @collect_coords teleport.c:700
-rng rn2(10)=7 @collect_coords teleport.c:700
-rng rn2(9)=3 @collect_coords teleport.c:700
-rng rn2(8)=2 @collect_coords teleport.c:700
-rng rn2(7)=6 @collect_coords teleport.c:700
-rng rn2(6)=2 @collect_coords teleport.c:700
-rng rn2(5)=1 @collect_coords teleport.c:700
-rng rn2(4)=1 @collect_coords teleport.c:700
-rng rn2(3)=2 @collect_coords teleport.c:700
-rng rn2(2)=0 @collect_coords teleport.c:700
-mon 50 x=9 mspec_used=2
-hero uswallow=0 ustuck=0
-ret expels -
-ret gulpmu 1
-ret mattacku 0
-rng rn2(12)=2 @mcalcmove mon.c:1164
-rng rn2(70)=17 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=70 @regen_hp allmain.c:662
-rng rn2(73)=15 @moveloop_core allmain.c:360
-cmd key F
-cmd key l
-rng rn2(19)=1 @exercise attrib.c:509
-rng rnd(20)=15 @hitum uhitm.c:780
-msg You miss the ochre jelly.
-mon 50 movement=12 mspec_used=1
-hero moves=5 umovement=12 mon_moving=0 track={"cnt":4,"pnt":4,"sq":[[8,5],[8,5],[8,5],[8,5]]}
-call passive 50 weapon=44 mhitb=0 maliveb=1 aatyp=254 wep_was_destroyed=0
-rng d(3,6)=15 @passive uhitm.c:5886
-rng rn2(2)=1 @exercise attrib.c:509
-rng rn2(3)=1 @passive uhitm.c:6019
-ret passive 1
-rng rn2(5)=2 @distfleeck monmove.c:538
-mon 50 movement=0
-hero umovement=0 mon_moving=1
-call mattacku 50
-rng rnd(20)=12 @mattacku mhitu.c:810
-rng d(1,6)=2 @hitmu mhitu.c:1191
-msg The ochre jelly touches you!
-rng rn2(3)=2 @mhitm_ad_acid uhitm.c:2753
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=5 @mhitm_knockback uhitm.c:5269
-ret mattacku 0
-rng rn2(12)=9 @mcalcmove mon.c:1164
-rng rn2(70)=37 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=49 @regen_hp allmain.c:662
-rng rn2(73)=31 @moveloop_core allmain.c:360
-cmd key F
-cmd key l
-rng rn2(19)=1 @exercise attrib.c:509
-rng rnd(20)=2 @hitum uhitm.c:780
-rng rn2(19)=5 @exercise attrib.c:509
-rng rnd(6)=2 @dmgval weapon.c:265
 msg You kill the ochre jelly!
-rng rn2(6)=0 @xkilled mon.c:3587
-rng rnd(100)=7 @mkobj mkobj.c:280
-rng rnd(1002)=978 @mkobj mkobj.c:289
-rng rnd(2)=1 @next_ident mkobj.c:521
-rng rn2(11)=1 @mksobj_init mkobj.c:878
-rng rn2(10)=9 @mksobj_init mkobj.c:881
-rng rn2(10)=5 @blessorcurse mkobj.c:1846
-rng rn2(20)=7 @mksobj_init mkobj.c:889
-rng rn2(100)=7 @mkobj_erosions mkobj.c:202
-rng rn2(80)=42 @mkobj_erosions mkobj.c:205
-rng rn2(80)=69 @mkobj_erosions mkobj.c:211
-rng rn2(1000)=894 @mkobj_erosions mkobj.c:219
-rng rn2(2)=0 @corpse_chance mon.c:3248
-rng rnd(2)=2 @next_ident mkobj.c:521
-rng rn2(3)=1 @rndmonst_adj makemon.c:1716
-rng rn2(4)=1 @rndmonst_adj makemon.c:1716
-rng rn2(5)=0 @rndmonst_adj makemon.c:1716
-rng rn2(7)=6 @rndmonst_adj makemon.c:1716
-rng rn2(8)=6 @rndmonst_adj makemon.c:1716
-rng rn2(11)=8 @rndmonst_adj makemon.c:1716
-rng rn2(15)=1 @rndmonst_adj makemon.c:1716
-rng rn2(16)=15 @rndmonst_adj makemon.c:1716
-rng rn2(21)=2 @rndmonst_adj makemon.c:1716
-rng rn2(2)=0 @mksobj mkobj.c:1222
-rng rnz(10)=38 @start_corpse_timeout mkobj.c:1413
-rng rnd(8)=8 @newhp attrib.c:1101
-rng rnd(2)=2 @newhp attrib.c:1103
-rng rn2(5)=1 @newpw exper.c:64
+rng rn2(6)=3 @xkilled mon.c:3605
+rng rn2(2)=1 @corpse_chance mon.c:3264
+rng rnd(8)=7 @newhp attrib.c:1101
+rng rnd(2)=1 @newhp attrib.c:1103
+rng rn2(5)=4 @newpw exper.c:64
 msg Welcome to experience level 2.
-sq 9 5 pile=[{"o_id":52,"otyp":265,"quan":1,"spe":0,"corpsenm":58,"owt":50,"known":1,"age":6,"timed":1,"timers":[[1,284]]},{"o_id":51,"otyp":88,"quan":1,"spe":0,"corpsenm":-1,"owt":50,"age":6}]
-mon 50 mhp=0 mstate=2 mspec_used=0
-hero hp=1984 hpmax=2013 ulevel=2 moves=6 ident=54 umovement=12 uexp=39 uen=4 uenmax=4 uhppeak=2013 mon_moving=0 track={"cnt":5,"pnt":5,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5]]}
+mon 50 mhp=0 mstate=2
+hero hp=2002 hpmax=2011 ulevel=2 moves=6 uexp=39 uen=6 uenmax=6 uhppeak=2011 track={"cnt":5,"pnt":5,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5]]}
 vitals 58 born=1 died=1 flags=0
 call passive 50 weapon=44 mhitb=1 maliveb=0 aatyp=254 wep_was_destroyed=0
-rng d(3,6)=10 @passive uhitm.c:5886
-rng rn2(2)=0 @passive uhitm.c:5907
-rng rn2(6)=1 @passive_obj uhitm.c:6165
-rng rn2(2)=0 @exercise attrib.c:509
+rng d(3,6)=12 @passive uhitm.c:5903
+rng rn2(2)=1 @passive uhitm.c:5924
+msg You are splashed by the ochre jelly's acid!
+rng rn2(30)=10 @passive uhitm.c:5937
+rng rn2(6)=4 @passive_obj uhitm.c:6182
+rng rn2(2)=1 @exercise attrib.c:509
+hero hp=1990
 ret passive 1
-rng rn2(70)=33 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=89 @regen_hp allmain.c:662
-rng rn2(73)=42 @moveloop_core allmain.c:360
+rng rn2(70)=28 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=72 @regen_hp allmain.c:684
+rng rn2(73)=36 @moveloop_core allmain.c:376
 cmd key F
 cmd key l
 msg You attack thin air.
-rng rn2(70)=30 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=73 @regen_hp allmain.c:662
-rng rn2(73)=13 @moveloop_core allmain.c:360
+rng rn2(70)=18 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=45 @regen_hp allmain.c:684
+rng rn2(73)=34 @moveloop_core allmain.c:376
 cmd key F
 cmd key l
 msg You attack thin air.
-rng rn2(70)=64 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=99 @regen_hp allmain.c:662
-rng rn2(73)=40 @moveloop_core allmain.c:360
+rng rn2(70)=23 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=41 @regen_hp allmain.c:684
+rng rn2(73)=26 @moveloop_core allmain.c:376
 cmd key F
 cmd key l
 msg You attack thin air.
-rng rn2(70)=19 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=94 @regen_hp allmain.c:662
-rng rn2(19)=18 @exercise attrib.c:509
-rng rn2(73)=64 @moveloop_core allmain.c:360
+rng rn2(70)=47 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=49 @regen_hp allmain.c:684
+rng rn2(19)=17 @exercise attrib.c:509
+rng rn2(73)=25 @moveloop_core allmain.c:376
 cmd key F
 cmd key l
 msg You attack thin air.
-rng rn2(70)=10 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=50 @regen_hp allmain.c:662
-rng rn2(73)=72 @moveloop_core allmain.c:360
+rng rn2(70)=34 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=46 @regen_hp allmain.c:684
+rng rn2(73)=72 @moveloop_core allmain.c:376
 cmd key F
 cmd key l
 msg You attack thin air.
-rng rn2(70)=49 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=44 @regen_hp allmain.c:662
-rng rn2(73)=45 @moveloop_core allmain.c:360
+rng rn2(70)=24 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=47 @regen_hp allmain.c:684
+rng rn2(73)=37 @moveloop_core allmain.c:376
 cmd key F
 cmd key l
 msg You attack thin air.
-rng rn2(70)=44 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=79 @regen_hp allmain.c:662
-rng rn2(73)=36 @moveloop_core allmain.c:360
-rng rn2(31)=0 @moveloop_core allmain.c:415
+rng rn2(70)=0 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=11 @regen_hp allmain.c:684
+rng rn2(73)=16 @moveloop_core allmain.c:376
+rng rn2(31)=22 @moveloop_core allmain.c:431
 cmd key F
 cmd key l
 msg You attack thin air.
-rng rn2(70)=67 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=88 @regen_hp allmain.c:662
-rng rn2(73)=35 @moveloop_core allmain.c:360
+rng rn2(70)=17 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=7 @regen_hp allmain.c:684
+rng rn2(73)=17 @moveloop_core allmain.c:376
 cmd key F
 cmd key l
 msg You attack thin air.
-rng rn2(70)=54 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=82 @regen_hp allmain.c:662
-rng rn2(73)=4 @moveloop_core allmain.c:360
+rng rn2(70)=40 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=7 @regen_hp allmain.c:684
+rng rn2(73)=17 @moveloop_core allmain.c:376
 cmd key F
 cmd key l
 msg You attack thin air.
-rng rn2(70)=48 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=40 @regen_hp allmain.c:662
-rng rn2(73)=35 @moveloop_core allmain.c:360
+rng rn2(70)=2 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=60 @regen_hp allmain.c:684
+rng rn2(73)=48 @moveloop_core allmain.c:376
 cmd key F
 cmd key l
 msg You attack thin air.
-rng rn2(70)=66 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=77 @regen_hp allmain.c:662
-rng rn2(73)=21 @moveloop_core allmain.c:360
+rng rn2(70)=68 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=85 @regen_hp allmain.c:684
+rng rn2(73)=51 @moveloop_core allmain.c:376
 cmd key F
 cmd key l
 msg You attack thin air.
-rng rn2(70)=59 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=43 @regen_hp allmain.c:662
-rng rn2(73)=3 @moveloop_core allmain.c:360
+rng rn2(70)=63 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=34 @regen_hp allmain.c:684
+rng rn2(73)=42 @moveloop_core allmain.c:376
 cmd key F
 cmd key l
 msg You attack thin air.
-rng rn2(70)=13 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=26 @regen_hp allmain.c:662
-rng rn2(73)=60 @moveloop_core allmain.c:360
+rng rn2(70)=61 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=25 @regen_hp allmain.c:684
+rng rn2(73)=5 @moveloop_core allmain.c:376
 cmd key F
 cmd key l
 msg You attack thin air.
-rng rn2(70)=41 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=67 @regen_hp allmain.c:662
+rng rn2(70)=21 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=1 @regen_hp allmain.c:684
 rng rn2(19)=0 @exercise attrib.c:509
-rng rn2(73)=67 @moveloop_core allmain.c:360
+rng rn2(73)=1 @moveloop_core allmain.c:376
 cmd key F
 cmd key l
 msg You attack thin air.
-rng rn2(70)=17 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=65 @regen_hp allmain.c:662
-rng rn2(73)=50 @moveloop_core allmain.c:360
+rng rn2(70)=69 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=7 @regen_hp allmain.c:684
+rng rn2(73)=7 @moveloop_core allmain.c:376
 cmd key F
 cmd key l
 msg You attack thin air.
-rng rn2(70)=40 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=87 @regen_hp allmain.c:662
-rng rn2(73)=34 @moveloop_core allmain.c:360
+rng rn2(70)=41 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=78 @regen_hp allmain.c:684
+rng rn2(73)=11 @moveloop_core allmain.c:376
 cmd key F
 cmd key l
 msg You attack thin air.
-rng rn2(70)=32 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=46 @regen_hp allmain.c:662
-rng rn2(73)=29 @moveloop_core allmain.c:360
+rng rn2(70)=58 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=6 @regen_hp allmain.c:684
+rng rn2(73)=11 @moveloop_core allmain.c:376
 cmd key F
 cmd key l
 msg You attack thin air.
-rng rn2(70)=3 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=75 @regen_hp allmain.c:662
-rng rn2(73)=2 @moveloop_core allmain.c:360
+rng rn2(70)=48 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=37 @regen_hp allmain.c:684
+rng rn2(73)=52 @moveloop_core allmain.c:376
 cmd key F
 cmd key l
 msg You attack thin air.
-rng rn2(70)=19 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=95 @regen_hp allmain.c:662
-rng rn2(73)=5 @moveloop_core allmain.c:360
+rng rn2(70)=65 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=27 @regen_hp allmain.c:684
+rng rn2(73)=17 @moveloop_core allmain.c:376
 cmd key F
 cmd key l
 msg You attack thin air.
-rng rn2(70)=6 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=77 @regen_hp allmain.c:662
-rng rn2(73)=17 @moveloop_core allmain.c:360
+rng rn2(70)=42 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=89 @regen_hp allmain.c:684
+rng rn2(73)=40 @moveloop_core allmain.c:376
 cmd key F
 cmd key l
 msg You attack thin air.
-rng rn2(70)=47 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=34 @regen_hp allmain.c:662
-rng rn2(73)=72 @moveloop_core allmain.c:360
+rng rn2(70)=32 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=55 @regen_hp allmain.c:684
+rng rn2(73)=22 @moveloop_core allmain.c:376
 cmd key F
 cmd key l
 msg You attack thin air.
-rng rn2(70)=64 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=94 @regen_hp allmain.c:662
-rng rn2(73)=27 @moveloop_core allmain.c:360
-rng rn2(31)=5 @moveloop_core allmain.c:415
+rng rn2(70)=41 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=75 @regen_hp allmain.c:684
+rng rn2(73)=18 @moveloop_core allmain.c:376
 cmd key F
 cmd key l
 msg You attack thin air.
-rng rn2(70)=59 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=76 @regen_hp allmain.c:662
-rng rn2(73)=42 @moveloop_core allmain.c:360
+rng rn2(70)=28 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=89 @regen_hp allmain.c:684
+rng rn2(73)=34 @moveloop_core allmain.c:376
 cmd key F
 cmd key l
 msg You attack thin air.
-rng rn2(70)=33 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=84 @regen_hp allmain.c:662
-rng rn2(19)=0 @exercise attrib.c:509
-rng rn2(73)=20 @moveloop_core allmain.c:360
+rng rn2(70)=57 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=34 @regen_hp allmain.c:684
+rng rn2(19)=5 @exercise attrib.c:509
+rng rn2(73)=53 @moveloop_core allmain.c:376
 cmd key F
 cmd key l
 msg You attack thin air.
-rng rn2(70)=52 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=40 @regen_hp allmain.c:662
-rng rn2(73)=44 @moveloop_core allmain.c:360
+rng rn2(70)=64 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=27 @regen_hp allmain.c:684
+rng rn2(73)=47 @moveloop_core allmain.c:376
 cmd key F
 cmd key l
 msg You attack thin air.
-rng rn2(70)=6 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=1 @regen_hp allmain.c:662
-rng rn2(73)=71 @moveloop_core allmain.c:360
+rng rn2(70)=29 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=13 @regen_hp allmain.c:684
+rng rn2(73)=14 @moveloop_core allmain.c:376
 cmd key F
 cmd key l
 msg You attack thin air.
-rng rn2(70)=62 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=79 @regen_hp allmain.c:662
-rng rn2(73)=4 @moveloop_core allmain.c:360
+rng rn2(70)=26 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=74 @regen_hp allmain.c:684
+rng rn2(73)=56 @moveloop_core allmain.c:376
 cmd key F
 cmd key l
 msg You attack thin air.
-rng rn2(70)=28 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=57 @regen_hp allmain.c:662
-rng rn2(73)=67 @moveloop_core allmain.c:360
+rng rn2(70)=0 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=57 @regen_hp allmain.c:684
+rng rn2(73)=4 @moveloop_core allmain.c:376
 cmd key F
 cmd key l
 msg You attack thin air.
-rng rn2(70)=66 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=15 @regen_hp allmain.c:662
-rng rn2(73)=30 @moveloop_core allmain.c:360
+rng rn2(70)=33 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=89 @regen_hp allmain.c:684
+rng rn2(73)=42 @moveloop_core allmain.c:376
 cmd key F
 cmd key l
 msg You attack thin air.
-rng rn2(70)=27 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=51 @regen_hp allmain.c:662
-rng rn2(73)=60 @moveloop_core allmain.c:360
+rng rn2(70)=30 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=73 @regen_hp allmain.c:684
+rng rn2(73)=13 @moveloop_core allmain.c:376
 cmd key F
 cmd key l
 msg You attack thin air.
-rng rn2(70)=21 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=18 @regen_hp allmain.c:662
-rng rn2(73)=46 @moveloop_core allmain.c:360
+rng rn2(70)=64 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=99 @regen_hp allmain.c:684
+rng rn2(73)=40 @moveloop_core allmain.c:376
 cmd key F
 cmd key l
 msg You attack thin air.
-rng rn2(70)=62 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=73 @regen_hp allmain.c:662
-rng rn2(73)=71 @moveloop_core allmain.c:360
+rng rn2(70)=19 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=94 @regen_hp allmain.c:684
+rng rn2(73)=19 @moveloop_core allmain.c:376
 cmd key F
 cmd key l
 msg You attack thin air.
-rng rn2(70)=11 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=98 @regen_hp allmain.c:662
-rng rn2(73)=46 @moveloop_core allmain.c:360
+rng rn2(70)=65 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=90 @regen_hp allmain.c:684
+rng rn2(73)=49 @moveloop_core allmain.c:376
 cmd key F
 cmd key l
 msg You attack thin air.
-rng rn2(70)=30 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=19 @regen_hp allmain.c:662
-rng rn2(19)=15 @exercise attrib.c:509
-rng rn2(73)=56 @moveloop_core allmain.c:360
+rng rn2(70)=42 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=29 @regen_hp allmain.c:684
+rng rn2(19)=8 @exercise attrib.c:509
+rng rn2(73)=45 @moveloop_core allmain.c:376
 cmd key F
 cmd key l
 msg You attack thin air.
-rng rn2(70)=3 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=72 @regen_hp allmain.c:662
-rng rn2(73)=17 @moveloop_core allmain.c:360
+rng rn2(70)=44 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=79 @regen_hp allmain.c:684
+rng rn2(73)=36 @moveloop_core allmain.c:376

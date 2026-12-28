@@ -92,12 +92,12 @@ ask What would you like to drop?
 cmd pick ab
 msg You drop an uncursed +2 ring of adornment down the drain.
 msg The faucets flash brightly for a moment.
-rng rn2(20)=9 @dosinkring do.c:649
-rng rn2(5)=2 @dosinkring do.c:653
+rng rn2(20)=9 @dosinkring do.c:650
+rng rn2(5)=2 @dosinkring do.c:654
 msg You drop an uncursed apple.
-rng rn2(70)=64 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=64 @maybe_generate_rnd_mon allmain.c:175
 rng rn2(300)=94 @dosounds sounds.c:220
-rng rn2(82)=56 @moveloop_core allmain.c:360
-rng rn2(31)=21 @moveloop_core allmain.c:415
+rng rn2(82)=56 @moveloop_core allmain.c:376
+rng rn2(31)=21 @moveloop_core allmain.c:431
 sq 10 5 pile=[{"o_id":59,"otyp":277,"quan":1,"spe":0,"corpsenm":-1,"owt":2,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":98}]
 hero moves=2 track={"cnt":1,"pnt":1,"sq":[[10,5]]} pack=[]

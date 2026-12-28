@@ -82,36 +82,36 @@ cmd yn y
 rng rn2(20)=9 @drinksink fountain.c:604
 msg Gaggg... this tastes like sewage!  You vomit.
 rng rn2(12)=4 @drinksink fountain.c:677
-rng rn2(70)=20 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(85)=64 @moveloop_core allmain.c:360
-rng rn2(70)=31 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(85)=14 @moveloop_core allmain.c:360
+rng rn2(70)=20 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(85)=64 @moveloop_core allmain.c:376
+rng rn2(70)=31 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(85)=14 @moveloop_core allmain.c:376
 msg You can move again.
 hero moves=3 uhunger=885 props=[[2,0,0,352321536],[23,0,0,98]] track={"cnt":2,"pnt":2,"sq":[[10,5],[10,5]]}
 cmd key q
 ask Drink from the sink?
 cmd yn y
 rng rn2(20)=4 @drinksink fountain.c:604
-rng rnd(1000)=430 @mkobj mkobj.c:289
-rng rnd(2)=2 @next_ident mkobj.c:521
-rng rn2(4)=3 @blessorcurse mkobj.c:1846
+rng rnd(1000)=430 @mkobj_otyp_from_oclass mkobj.c:288
+rng rnd(2)=2 @next_ident mkobj.c:528
+rng rn2(4)=3 @blessorcurse mkobj.c:1879
 word hcolor "opaque" @ drinksink(fountain.c:643)
 msg Some opaque liquid flows from the faucet.
 msg You feel better.
-rng d(4,4)=8 @peffect_healing potion.c:1122
+rng d(4,4)=8 @peffect_healing potion.c:1131
 rng rn2(19)=4 @exercise attrib.c:509
-rng rn2(70)=7 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(85)=62 @moveloop_core allmain.c:360
+rng rn2(70)=7 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(85)=62 @moveloop_core allmain.c:376
 hero hp=901 hpmax=901 moves=4 ident=81 uhppeak=901 props=[[2,0,0,352321536],[23,0,0,97]] track={"cnt":3,"pnt":3,"sq":[[10,5],[10,5],[10,5]]}
 cmd key q
 ask Drink from the sink?
 cmd yn y
 rng rn2(20)=3 @drinksink fountain.c:604
-rng rn2(70)=59 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=59 @maybe_generate_rnd_mon allmain.c:175
 rng rn2(2)=0 @exercise attrib.c:509
-rng rn2(85)=3 @moveloop_core allmain.c:360
+rng rn2(85)=3 @moveloop_core allmain.c:376
 hero moves=5 props=[[2,0,0,352321536],[23,0,0,96]] track={"cnt":4,"pnt":4,"sq":[[10,5],[10,5],[10,5],[10,5]]}
 cmd key s
-rng rn2(70)=18 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(85)=15 @moveloop_core allmain.c:360
+rng rn2(70)=18 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(85)=15 @moveloop_core allmain.c:376
 hero moves=6 props=[[2,0,0,352321536],[23,0,0,95]] track={"cnt":5,"pnt":5,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5]]}

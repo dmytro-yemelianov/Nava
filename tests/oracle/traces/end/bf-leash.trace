@@ -60,18 +60,18 @@ vitals 116 born=3 died=0 flags=16
 vitals 158 born=1 died=0 flags=0
 seen dnum=0 dlevel=1 ureached=8 br=-1 flags=0 feat=[1,0,0,0,0,0,0,0,0,0,0,0,0] rooms=[]
 cmd key .
-rng rn2(70)=50 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(85)=76 @moveloop_core allmain.c:360
+rng rn2(70)=50 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(85)=76 @moveloop_core allmain.c:376
 hero moves=2 track={"cnt":1,"pnt":1,"sq":[[10,5]]}
 cmd key >
 rng rn2(3)=0 @getbones bones.c:645
-rng rnd(2)=1 @next_ident mkobj.c:521
-rng rnd(2)=2 @next_ident mkobj.c:521
-rng rnd(2)=1 @next_ident mkobj.c:521
-rng rnd(2)=2 @next_ident mkobj.c:521
-rng rnd(2)=2 @next_ident mkobj.c:521
-rng rn2(16)=14 @peace_minded makemon.c:2306
-rng rn2(2)=0 @peace_minded makemon.c:2307
+rng rnd(2)=1 @next_ident mkobj.c:528
+rng rnd(2)=2 @next_ident mkobj.c:528
+rng rnd(2)=1 @next_ident mkobj.c:528
+rng rnd(2)=2 @next_ident mkobj.c:528
+rng rnd(2)=2 @next_ident mkobj.c:528
+rng rn2(16)=14 @peace_minded makemon.c:2309
+rng rn2(2)=0 @peace_minded makemon.c:2310
 call bones got
 level begin dnum=0 dlevel=9 depth=9 ledger=9 cols=80 rows=21 nroom=0 flags={"noteleport":0,"hardfloor":0,"nommap":0,"shortsighted":0,"has_temple":0,"has_shop":0,"has_vault":0,"has_zoo":0,"has_court":0,"has_morgue":0,"has_beehive":0,"has_barracks":0,"has_swamp":0,"has_town":0,"sokoban_rules":0,"is_maze_lev":0,"is_cavernous_lev":0,"arboreal":0,"rndmongen":0,"deathdrops":1,"graveyard":0,"noautosearch":0,"fumaroles":0,"stormy":0,"temperature":0,"nfountains":0,"nsinks":0,"debug_mongen":0} special={"rogue":0,"water":0,"air":0,"fire":0,"earth":0,"astral":0,"stronghold":0,"knox":0,"medusa":0,"oracle":0,"valley":0,"sanctum":0,"wiz1":0,"bigroom":0,"juiblex":0,"mineend":0,"sokoban":0,"endgame":0,"hell":0,"quest":0,"mines":0,"wtower":0,"vtower":0,"invocation":0}
 level looks 97:100 98:97 100:98 146:148 147:146 148:147 159:161 160:159 161:162 162:160 166:170 169:166 170:169 173:181 174:185 176:190 177:184 178:176 179:193 180:194 181:186 182:198 184:174 185:179 186:195 187:200 188:191 189:178 190:188 191:196 192:189 193:182 194:197 195:192 196:187 197:173 198:177 200:180 201:210 202:204 203:201 204:207 205:211 206:208 207:202 208:206 209:203 210:205 211:209 297:305 298:299 299:302 300:312 301:314 302:306 303:310 304:309 305:308 306:301 307:315 308:304 309:303 310:316 311:298 312:307 313:319 314:300 315:321 316:297 318:320 319:311 320:318 321:313 323:346 324:360 325:357 326:359 327:330 328:362 329:338 330:334 331:343 332:329 333:339 334:355 335:328 336:347 337:349 338:341 339:325 340:327 341:324 342:326 343:356 344:342 345:336 346:323 347:331 348:332 349:340 350:354 351:333 352:358 354:348 355:352 356:361 357:351 358:345 359:350 360:344 361:335 362:363 363:337 366:393 367:405 368:396 369:400 370:387 371:368 372:373 373:376 374:398 375:395 376:401 377:403 378:370 379:397 380:388 381:369 383:380 384:371 385:366 386:374 387:367 388:379 389:377 390:392 391:390 392:384 393:375 394:399 395:383 396:385 397:402 398:406 399:381 400:386 401:391 402:372 403:394 405:378 406:389 410:425 411:437 412:423 413:417 414:416 415:436 416:435 417:431 418:421 419:430 420:426 421:414 422:410 423:424 424:411 425:434 426:432 427:412 428:415 429:413 430:419 431:418 432:422 433:428 434:427 435:420 436:433 437:429 446:443 448:443 457:440
@@ -101,10 +101,10 @@ level dest updest=[10,5,10,5,-1,-1,-1,-1] dndest=[10,5,10,5,-1,-1,-1,-1]
 level stair 10,9 up=1 ladder=0 to=0,8 traversed=0
 level floor 124 125 127
 level regions n=0 list=[]
-level timers n=1 list=[{"kind":3,"func":1,"when":268,"o_id":127}]
-sq 10 5 typ=31 flags=1 lit=1 engr={"text":"wizard, shot herself with a death ray","type":6,"guardobjects":0,"nowipeout":0,"time":2} pile=[{"o_id":124,"otyp":433,"quan":1,"spe":7,"corpsenm":-1,"owt":7,"cursed":1,"age":1},{"o_id":125,"otyp":236,"quan":1,"spe":0,"corpsenm":0,"owt":12,"cursed":1,"known":1,"age":1},{"o_id":127,"otyp":265,"quan":1,"spe":0,"corpsenm":260,"owt":1450,"known":1,"age":2,"timed":1,"timers":[[1,268]]}]
+level timers n=1 list=[{"kind":3,"func":1,"when":258,"o_id":127}]
+sq 10 5 typ=31 flags=1 lit=1 engr={"text":"wizard, shot herself with a death ray","type":6,"guardobjects":0,"nowipeout":0,"time":2} pile=[{"o_id":124,"otyp":433,"quan":1,"spe":7,"corpsenm":-1,"owt":7,"cursed":1,"age":1},{"o_id":125,"otyp":236,"quan":1,"spe":0,"corpsenm":0,"owt":12,"cursed":1,"known":1,"age":1},{"o_id":127,"otyp":265,"quan":1,"spe":0,"corpsenm":260,"owt":1450,"known":1,"age":2,"timed":1,"timers":[[1,258]]}]
 mon 121 mnum=287 species=287 cham=-1 x=10 y=5 mux=0 muy=0 mhp=16 mhpmax=16 m_lev=1 movement=0 mtame=0 mpeaceful=0 malign=5 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] female=1 msleeping=1 mgenmklev=1 mlstmv=2 mgivenname="wizard" mcorpsenm=-1
-mon 122 mnum=16 species=16 cham=-1 x=11 y=5 mux=0 muy=0 mhp=18 mhpmax=18 m_lev=3 movement=24 mtame=0 mpeaceful=0 malign=3 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] female=1 meverseen=1 mlstmv=2
+mon 122 mnum=16 species=16 cham=-1 x=11 y=5 mux=0 muy=0 mhp=16 mhpmax=16 m_lev=3 movement=0 mtame=0 mpeaceful=0 malign=3 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] female=1 meverseen=1 mlstmv=2
 hero x=10 y=5 dnum=0 dlevel=9 hp=16 hpmax=16 ulevel=1 str=20 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=2 ident=129 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=0 ux0=66 uy0=7 uz0=0,8 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=2 uenmax=2 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 multi=0 mon_moving=0 int=10 wis=10 dex=15 con=12 cha=9 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[2,0,0,352321536]] track={"cnt":1,"pnt":1,"sq":[[10,5]]} spells=[] skills=[[1,2,4,20],[3,1,4,0],[4,1,3,0],[5,1,3,0],[6,1,3,0],[7,1,4,0],[8,1,4,0],[9,1,2,0],[14,1,4,0],[15,1,2,0],[16,1,3,0],[17,2,4,20],[18,1,2,0],[19,1,3,0],[21,1,2,0],[28,1,2,0],[33,1,2,0],[35,1,4,0],[36,1,3,0],[37,1,3,0]] weaponslots=0 skillsadvanced=0 mh=0 mhmax=0 mtimedone=0 ulevelmax=1 macurr=[0,0,0,0,0,0] mamax=[0,0,0,0,0,0] amax=[20,10,10,15,12,9] uhpinc=[16] ueninc=[2] uspellprot=0 usptime=0 uspmtime=0 ugifts=0 lastinvnr=51 umconf=0 pack=[]
 vitals 16 born=1 died=0 flags=0
 vitals 116 born=3 died=0 flags=16
@@ -112,34 +112,35 @@ vitals 158 born=1 died=0 flags=0
 vitals 287 born=1 died=0 flags=16
 ret bones got
 msg You descend the stairs.
-rng rn2(4)=0 @familiar_level_msg do.c:1462
+rng rn2(4)=0 @familiar_level_msg do.c:1481
 msg You have a sense of deja vu.
-rng rn2(5)=0 @distfleeck monmove.c:538
-rng rn2(5)=4 @distfleeck monmove.c:538
-rng rn2(5)=2 @distfleeck monmove.c:538
-rng rn2(28)=24 @m_move monmove.c:1963
-rng rn2(5)=2 @distfleeck monmove.c:538
-rng rn2(12)=5 @mcalcmove mon.c:1164
-rng rn2(12)=9 @mcalcmove mon.c:1164
-rng rn2(70)=29 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(85)=57 @moveloop_core allmain.c:360
-rng rn2(31)=25 @moveloop_core allmain.c:415
+rng rn2(12)=11 @mcalcmove mon.c:1164
+rng rn2(12)=10 @mcalcmove mon.c:1164
+rng rn2(70)=22 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(85)=58 @moveloop_core allmain.c:376
+rng rn2(31)=23 @moveloop_core allmain.c:431
 mon 121 meverseen=1
-mon 122 x=10 y=7 mux=10 muy=9 movement=12 mtrack=[[10,6],[11,5],[0,0],[0,0]]
+mon 122 movement=12
 hero y=9 moves=3 ux0=10 uy0=9 uz0=0,9 track={"cnt":2,"pnt":2,"sq":[[10,5],[10,9]]}
 cmd key .
-rng rn2(5)=1 @distfleeck monmove.c:538
-rng rn2(32)=28 @m_move monmove.c:1963
-rng rn2(5)=1 @distfleeck monmove.c:538
-rng rn2(12)=2 @mcalcmove mon.c:1164
-rng rn2(12)=10 @mcalcmove mon.c:1164
-rng rn2(70)=13 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(85)=37 @moveloop_core allmain.c:360
-mon 121 movement=12
-mon 122 y=8 mtrack=[[10,7],[10,6],[11,5],[0,0]]
+rng rn2(5)=1 @distfleeck monmove.c:539
+rng rn2(5)=3 @distfleeck monmove.c:539
+rng rn2(12)=7 @mcalcmove mon.c:1164
+rng rn2(12)=7 @mcalcmove mon.c:1164
+rng rn2(70)=35 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(85)=56 @moveloop_core allmain.c:376
+mon 122 x=10 y=6 mux=10 muy=9 mtrack=[[11,5],[0,0],[0,0],[0,0]]
 hero moves=4 track={"cnt":3,"pnt":3,"sq":[[10,5],[10,9],[10,9]]}
 cmd key .
-msg Are you waiting to get hit?  Use 'm' prefix to force a no-op (to rest).
+rng rn2(5)=0 @distfleeck monmove.c:539
+rng rn2(28)=3 @m_move monmove.c:1966
+rng rn2(5)=1 @distfleeck monmove.c:539
+rng rn2(12)=10 @mcalcmove mon.c:1164
+rng rn2(12)=5 @mcalcmove mon.c:1164
+rng rn2(70)=2 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(85)=64 @moveloop_core allmain.c:376
+mon 122 y=7 movement=24 mtrack=[[10,6],[11,5],[0,0],[0,0]]
+hero moves=5 track={"cnt":4,"pnt":4,"sq":[[10,5],[10,9],[10,9],[10,9]]}
 cmd key :
 msg There is a staircase up to level 8 here.
 cmd key #

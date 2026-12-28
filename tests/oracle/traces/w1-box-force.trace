@@ -78,14 +78,14 @@ cmd key w
 ask What do you want to wield? [- a or ?*]
 cmd yn a
 msg a - a +0 long sword (weapon in right hand).
-rng rn2(70)=61 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=48 @moveloop_core allmain.c:360
+rng rn2(70)=61 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=48 @moveloop_core allmain.c:376
 hero moves=2 track={"cnt":1,"pnt":1,"sq":[[10,5]]} pack=[{"o_id":57,"otyp":54,"quan":1,"spe":0,"corpsenm":-1,"owt":40,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":256,"invlet":97}]
 cmd key l
 msg You see here a chest.
-rng rn2(70)=53 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=71 @moveloop_core allmain.c:360
-rng rn2(31)=27 @moveloop_core allmain.c:415
+rng rn2(70)=53 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=71 @moveloop_core allmain.c:376
+rng rn2(31)=27 @moveloop_core allmain.c:431
 sq 11 5 pile=[{"o_id":51,"otyp":215,"quan":1,"spe":0,"corpsenm":-1,"owt":604,"known":1,"dknown":1,"olocked":1,"age":1,"contents":[{"o_id":55,"otyp":277,"quan":2,"spe":0,"corpsenm":-1,"owt":4,"known":1,"age":1}]}]
 hero x=11 moves=3 ux0=10 uy0=5 track={"cnt":2,"pnt":2,"sq":[[10,5],[11,5]]}
 cmd key #
@@ -95,6 +95,6 @@ sq 11 5 pile=[{"o_id":51,"otyp":215,"quan":1,"spe":0,"corpsenm":-1,"owt":604,"kn
 ask There is a locked chest here; force its lock?
 cmd yn n
 msg You decide not to force the issue.
-rng rn2(70)=39 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=4 @moveloop_core allmain.c:360
+rng rn2(70)=39 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=4 @moveloop_core allmain.c:376
 hero moves=4 track={"cnt":3,"pnt":3,"sq":[[10,5],[11,5],[11,5]]}

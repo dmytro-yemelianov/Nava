@@ -75,26 +75,26 @@ hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=18 luck=0 uluck=0 mo
 cmd key W
 ask What do you want to wear? [b or ?*]
 cmd yn b
-rng rn2(70)=61 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=26 @moveloop_core allmain.c:360
-rng rn2(70)=3 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=44 @moveloop_core allmain.c:360
+rng rn2(70)=61 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=26 @moveloop_core allmain.c:376
+rng rn2(70)=3 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=44 @moveloop_core allmain.c:376
 msg You finish your dressing maneuver.
 hero moves=3 ac=9 props=[[2,0,0,352321536],[23,0,0,98],[50,32,0,0]] track={"cnt":2,"pnt":2,"sq":[[10,5],[10,5]]} pack=[{"o_id":41,"otyp":222,"quan":1,"spe":0,"corpsenm":-1,"owt":4,"known":1,"age":1,"invlet":97},{"o_id":42,"otyp":167,"quan":1,"spe":0,"corpsenm":-1,"owt":15,"known":1,"dknown":1,"age":1,"owornmask":32,"invlet":98}]
 cmd key m
 cmd key l
-word hliquid "ink" @ surface(dungeon.c:1765)
-rng rn2(70)=55 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=61 @moveloop_core allmain.c:360
+word hliquid "ink" @ surface(dungeon.c:1801)
+rng rn2(70)=55 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=61 @moveloop_core allmain.c:376
 hero x=11 moves=4 ux0=10 uy0=5 props=[[2,0,0,352321536],[23,0,0,97],[50,32,0,0]] track={"cnt":3,"pnt":3,"sq":[[10,5],[10,5],[11,5]]}
 cmd key a
 ask What do you want to use or apply? [a or ?*]
 cmd yn a
 ask In what direction?
 cmd yn .
-word hliquid "liquid crystal" @ pick_lock(lock.c:443)
+word hliquid "liquid crystal" @ pick_lock(lock.c:455)
 msg The liquid crystal has no lock.
-rng rn2(70)=47 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=47 @maybe_generate_rnd_mon allmain.c:175
 rng rn2(2)=0 @exercise attrib.c:509
-rng rn2(79)=25 @moveloop_core allmain.c:360
+rng rn2(79)=25 @moveloop_core allmain.c:376
 hero moves=5 props=[[2,0,0,352321536],[23,0,0,96],[50,32,0,0]] track={"cnt":4,"pnt":4,"sq":[[10,5],[10,5],[11,5],[11,5]]}

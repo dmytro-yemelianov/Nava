@@ -1,7 +1,7 @@
 ; ea-tripe: she eats tripe ration
 @turns
 @magic
-@want @fprefx eat\.c:2146\b
+@want @fprefx eat\.c:2155\b
 @retry 3
 yn-default n
 setup

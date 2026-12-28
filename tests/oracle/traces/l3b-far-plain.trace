@@ -95,6 +95,5 @@ msg floor of a room
 cmd key ,
 menu Throw something
 menu Travel here
-menu Look at map symbol
 ask What do you want to do?
 cmd key \e

@@ -94,13 +94,13 @@ ask What would you like to drop?
 cmd pick ab
 msg You drop an uncursed apple.
 msg An uncursed apple hits the floor.
-rng rn2(100)=43 @obj_resists zap.c:1470
+rng rn2(100)=65 @obj_resists zap.c:1492
 msg You drop a +0 dagger.
 msg A +0 dagger hits the floor.
-rng rn2(100)=67 @obj_resists zap.c:1470
-rng rn2(12)=5 @mcalcmove mon.c:1164
-rng rn2(70)=28 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=8 @moveloop_core allmain.c:360
+rng rn2(100)=18 @obj_resists zap.c:1492
+rng rn2(12)=4 @mcalcmove mon.c:1164
+rng rn2(70)=66 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=43 @moveloop_core allmain.c:376
 sq 11 5 pile=[{"o_id":51,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":98},{"o_id":50,"otyp":277,"quan":1,"spe":0,"corpsenm":-1,"owt":2,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":97}]
 mon 52 movement=12
 hero moves=2 track={"cnt":1,"pnt":1,"sq":[[11,5]]} pack=[]

@@ -24,6 +24,7 @@
 # debug_flags: mongen=off hunger=off
 # seed: 2655913279
 # now: 1797163200
+# script-hash: 1ad9fcf935c855b9
 # end-St: 18/06
 # end-Dx: 10
 # end-Co: 18
@@ -47,26 +48,26 @@ cmd yn b
 ask In what direction?
 cmd yn >
 msg A +0 dagger hits the floor.
-rng rn2(100)=11 @obj_resists zap.c:1470
-rng rn2(70)=57 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(70)=17 @moveloop_core allmain.c:360
+rng rn2(100)=11 @obj_resists zap.c:1492
+rng rn2(70)=57 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(70)=17 @moveloop_core allmain.c:376
 cmd key l
 msg You see here a dagger.
-rng rn2(70)=3 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(70)=0 @moveloop_core allmain.c:360
-rng rnd(3)=2 @moveloop_core allmain.c:361
+rng rn2(70)=3 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(70)=0 @moveloop_core allmain.c:376
+rng rnd(3)=2 @moveloop_core allmain.c:377
 cmd key ,
 msg e - a dagger.
-rng rn2(70)=6 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(70)=23 @moveloop_core allmain.c:360
+rng rn2(70)=6 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(70)=23 @moveloop_core allmain.c:376
 cmd key h
 msg You see here a +0 dagger.
-rng rn2(70)=10 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(70)=4 @moveloop_core allmain.c:360
+rng rn2(70)=10 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(70)=4 @moveloop_core allmain.c:376
 cmd key ,
 msg e - a +0 dagger (2 in total).
-rng rn2(70)=55 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(70)=31 @moveloop_core allmain.c:360
+rng rn2(70)=55 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(70)=31 @moveloop_core allmain.c:376
 cmd key i
 menu Weapons
 menu a +1 spear (weapon in right hand)

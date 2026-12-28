@@ -24,13 +24,14 @@
 # debug_flags: mongen=on hunger=off
 # seed: 882286672
 # now: 1797163200
+# script-hash: 2af58928aae3e2b7
 # end-St: 18
 # end-Dx: 11
 # end-Co: 16
 # end-In: 10
 # end-Wi: 11
 # end-Ch: 9
-# end-hp: 886
+# end-hp: 880
 # end-hpmax: 900
 # end-pw: 2
 # end-pwmax: 2
@@ -86,43 +87,116 @@ sq 38 15 typ=0 flags=0 lit=0 pile=[{"o_id":69,"otyp":467,"quan":1,"spe":0,"corps
 sq 8 16 typ=0 flags=0 lit=0 pile=[{"o_id":54,"otyp":438,"quan":6,"spe":0,"corpsenm":-1,"owt":1,"known":1,"age":1}]
 sq 36 18 typ=0 flags=0 lit=0 pile=[{"o_id":67,"otyp":438,"quan":11,"spe":0,"corpsenm":-1,"owt":1,"known":1,"age":1}]
 sq 63 18 typ=0 flags=0 lit=0 pile=[{"o_id":80,"otyp":438,"quan":39,"spe":0,"corpsenm":-1,"owt":1,"known":1,"age":1}]
-mon 87 mnum=322 species=322 cham=-1 x=7 y=4 mux=0 muy=0 mhp=90 mhpmax=90 m_lev=0 movement=0 mtame=0 mpeaceful=0 malign=0 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] female=1 meverseen=1
-hero x=6 y=4 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=18 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=2 ident=90 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=6 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=0 ux0=41 uy0=5 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=2 uenmax=2 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 multi=0 mon_moving=0 int=10 wis=11 dex=11 con=16 cha=9 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[2,0,0,352321536],[48,262144,0,0],[49,0,536870912,0]] track={"cnt":1,"pnt":1,"sq":[[6,4]]} pack=[{"o_id":49,"otyp":27,"quan":1,"spe":1,"corpsenm":-1,"owt":30,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":256,"invlet":97},{"o_id":50,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":1024,"invlet":98},{"o_id":52,"otyp":150,"quan":1,"spe":3,"corpsenm":-1,"owt":30,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":8,"invlet":99},{"o_id":53,"otyp":293,"quan":1,"spe":0,"corpsenm":-1,"owt":20,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":100},{"o_id":89,"otyp":183,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"dknown":1,"age":1,"owornmask":262144,"invlet":101}]
+mon 87 mnum=322 species=322 cham=-1 x=7 y=4 mux=0 muy=0 mhp=90 mhpmax=90 m_lev=0 movement=12 mtame=0 mpeaceful=0 malign=0 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] female=1 meverseen=1
+hero x=6 y=4 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=18 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=2 ident=89 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=6 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=0 ux0=41 uy0=5 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=2 uenmax=2 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 multi=0 mon_moving=0 int=10 wis=11 dex=11 con=16 cha=9 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[2,0,0,352321536],[48,262144,0,0],[49,0,536870912,0]] track={"cnt":1,"pnt":1,"sq":[[6,4]]} pack=[{"o_id":49,"otyp":27,"quan":1,"spe":1,"corpsenm":-1,"owt":30,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":256,"invlet":97},{"o_id":50,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":1024,"invlet":98},{"o_id":52,"otyp":150,"quan":1,"spe":3,"corpsenm":-1,"owt":30,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":8,"invlet":99},{"o_id":53,"otyp":293,"quan":1,"spe":0,"corpsenm":-1,"owt":20,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":100},{"o_id":88,"otyp":183,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"dknown":1,"age":1,"owornmask":262144,"invlet":101}]
 vitals 322 born=1 died=0 flags=0
+cmd key ^D
+ask In what direction?
+cmd yn l
+rng rn2(3)=2 @kick_monster dokick.c:154
+msg You kick the newt.
+rng rn2(4)=0 @kick_monster dokick.c:257
+rng rnd(3)=1 @kickdmg dokick.c:81
+rng rn2(19)=8 @exercise attrib.c:509
+rng rn2(3)=0 @passive uhitm.c:6036
+msg You float in the opposite direction.
+msg Ouch!
+rng rnd(3)=1 @hurtle_step dothrow.c:838
+rng rn2(5)=2 @distfleeck monmove.c:539
+rng rnd(20)=8 @mattacku mhitu.c:810
+rng d(1,2)=1 @hitmu mhitu.c:1191
+msg The newt bites!
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=3 @mhitm_knockback uhitm.c:5286
+rng rn2(12)=0 @mcalcmove mon.c:1164
+rng rn2(70)=56 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=11 @regen_hp allmain.c:684
+rng rn2(73)=44 @moveloop_core allmain.c:376
+mon 87 mux=6 muy=4 mhp=89
+hero hp=899 moves=3 track={"cnt":2,"pnt":2,"sq":[[6,4],[6,4]]}
 cmd key ^D
 ask In what direction?
 cmd yn l
 rng rn2(3)=0 @kick_monster dokick.c:154
 msg Floating in the air, you miss wildly!
 rng rn2(2)=1 @exercise attrib.c:509
-rng rn2(3)=2 @passive uhitm.c:6019
+rng rn2(3)=1 @passive uhitm.c:6036
 msg You float in the opposite direction.
 msg Ouch!
-rng rnd(3)=2 @hurtle_step dothrow.c:835
-rng rn2(12)=9 @mcalcmove mon.c:1164
-rng rn2(70)=39 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=93 @regen_hp allmain.c:662
-rng rn2(73)=61 @moveloop_core allmain.c:360
-hero hp=898 moves=3 track={"cnt":2,"pnt":2,"sq":[[6,4],[6,4]]}
+rng rnd(3)=3 @hurtle_step dothrow.c:838
+rng rn2(5)=3 @distfleeck monmove.c:539
+rng rnd(20)=20 @mattacku mhitu.c:810
+msg The newt just misses!
+rng rn2(12)=0 @mcalcmove mon.c:1164
+rng rn2(70)=56 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=91 @regen_hp allmain.c:684
+rng rn2(73)=27 @moveloop_core allmain.c:376
+rng rn2(31)=29 @moveloop_core allmain.c:431
+hero hp=896 moves=4 track={"cnt":3,"pnt":3,"sq":[[6,4],[6,4],[6,4]]}
 cmd key ^D
 ask In what direction?
 cmd yn l
 rng rn2(3)=2 @kick_monster dokick.c:154
 msg You kick the newt.
-rng rn2(4)=3 @kick_monster dokick.c:257
-rng rnd(3)=1 @kickdmg dokick.c:81
-rng rn2(19)=1 @exercise attrib.c:509
-rng rn2(3)=0 @passive uhitm.c:6019
+rng rn2(4)=0 @kick_monster dokick.c:257
+rng rnd(3)=3 @kickdmg dokick.c:81
+rng rn2(19)=7 @exercise attrib.c:509
+rng rn2(3)=0 @passive uhitm.c:6036
 msg You float in the opposite direction.
 msg Ouch!
-rng rnd(3)=1 @hurtle_step dothrow.c:835
-rng rn2(12)=8 @mcalcmove mon.c:1164
-rng rn2(70)=11 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=75 @regen_hp allmain.c:662
-rng rn2(73)=53 @moveloop_core allmain.c:360
-rng rn2(31)=0 @moveloop_core allmain.c:415
-mon 87 mhp=89
-hero hp=897 moves=4 track={"cnt":3,"pnt":3,"sq":[[6,4],[6,4],[6,4]]}
+rng rnd(3)=2 @hurtle_step dothrow.c:838
+rng rn2(5)=1 @distfleeck monmove.c:539
+rng rnd(20)=10 @mattacku mhitu.c:810
+rng d(1,2)=1 @hitmu mhitu.c:1191
+msg The newt bites!
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=4 @mhitm_knockback uhitm.c:5286
+rng rn2(12)=4 @mcalcmove mon.c:1164
+rng rn2(70)=63 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=68 @regen_hp allmain.c:684
+rng rn2(73)=26 @moveloop_core allmain.c:376
+mon 87 mhp=86
+hero hp=893 moves=5 track={"cnt":4,"pnt":4,"sq":[[6,4],[6,4],[6,4],[6,4]]}
+cmd key ^D
+ask In what direction?
+cmd yn l
+rng rn2(3)=0 @kick_monster dokick.c:154
+msg Floating in the air, you miss wildly!
+rng rn2(2)=1 @exercise attrib.c:509
+rng rn2(3)=2 @passive uhitm.c:6036
+msg You float in the opposite direction.
+msg Ouch!
+rng rnd(3)=3 @hurtle_step dothrow.c:838
+rng rn2(5)=0 @distfleeck monmove.c:539
+rng rnd(20)=16 @mattacku mhitu.c:810
+rng d(1,2)=1 @hitmu mhitu.c:1191
+msg The newt bites!
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=5 @mhitm_knockback uhitm.c:5286
+rng rn2(12)=9 @mcalcmove mon.c:1164
+rng rn2(70)=45 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=37 @regen_hp allmain.c:684
+rng rn2(73)=50 @moveloop_core allmain.c:376
+mon 87 movement=0
+hero hp=889 moves=6 track={"cnt":5,"pnt":5,"sq":[[6,4],[6,4],[6,4],[6,4],[6,4]]}
+cmd key ^D
+ask In what direction?
+cmd yn l
+rng rn2(3)=1 @kick_monster dokick.c:154
+msg You kick the newt.
+rng rn2(4)=0 @kick_monster dokick.c:257
+rng rnd(3)=1 @kickdmg dokick.c:81
+rng rn2(19)=6 @exercise attrib.c:509
+rng rn2(3)=0 @passive uhitm.c:6036
+msg You float in the opposite direction.
+msg Ouch!
+rng rnd(3)=3 @hurtle_step dothrow.c:838
+rng rn2(12)=9 @mcalcmove mon.c:1164
+rng rn2(70)=43 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=9 @regen_hp allmain.c:684
+rng rn2(73)=13 @moveloop_core allmain.c:376
+mon 87 mhp=85
+hero hp=887 moves=7 track={"cnt":6,"pnt":6,"sq":[[6,4],[6,4],[6,4],[6,4],[6,4],[6,4]]}
 cmd key ^D
 ask In what direction?
 cmd yn l
@@ -130,112 +204,55 @@ rng rn2(3)=1 @kick_monster dokick.c:154
 msg You kick the newt.
 rng rn2(4)=1 @kick_monster dokick.c:257
 rng rnd(3)=3 @kickdmg dokick.c:81
-rng rn2(19)=2 @exercise attrib.c:509
-rng rn2(3)=0 @passive uhitm.c:6019
+rng rn2(19)=13 @exercise attrib.c:509
+rng rn2(3)=2 @passive uhitm.c:6036
 msg You float in the opposite direction.
 msg Ouch!
-rng rnd(3)=3 @hurtle_step dothrow.c:835
-rng rn2(12)=11 @mcalcmove mon.c:1164
-rng rn2(70)=38 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=5 @regen_hp allmain.c:662
-rng rn2(73)=20 @moveloop_core allmain.c:360
-mon 87 mhp=86
-hero hp=895 moves=5 track={"cnt":4,"pnt":4,"sq":[[6,4],[6,4],[6,4],[6,4]]}
+rng rnd(3)=1 @hurtle_step dothrow.c:838
+rng rn2(12)=9 @mcalcmove mon.c:1164
+rng rn2(70)=39 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=90 @regen_hp allmain.c:684
+rng rn2(73)=56 @moveloop_core allmain.c:376
+mon 87 mhp=82
+hero hp=886 moves=8 track={"cnt":7,"pnt":7,"sq":[[6,4],[6,4],[6,4],[6,4],[6,4],[6,4],[6,4]]}
+cmd key ^D
+ask In what direction?
+cmd yn l
+rng rn2(3)=1 @kick_monster dokick.c:154
+msg You kick the newt.
+rng rn2(4)=0 @kick_monster dokick.c:257
+rng rnd(3)=2 @kickdmg dokick.c:81
+rng rn2(19)=17 @exercise attrib.c:509
+rng rn2(3)=1 @passive uhitm.c:6036
+msg You float in the opposite direction.
+msg Ouch!
+rng rnd(3)=2 @hurtle_step dothrow.c:838
+rng rn2(12)=3 @mcalcmove mon.c:1164
+rng rn2(70)=64 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=48 @regen_hp allmain.c:684
+rng rn2(73)=21 @moveloop_core allmain.c:376
+mon 87 mhp=80 movement=12
+hero hp=884 moves=9 track={"cnt":8,"pnt":8,"sq":[[6,4],[6,4],[6,4],[6,4],[6,4],[6,4],[6,4],[6,4]]}
 cmd key ^D
 ask In what direction?
 cmd yn l
 rng rn2(3)=0 @kick_monster dokick.c:154
 msg Floating in the air, you miss wildly!
 rng rn2(2)=0 @exercise attrib.c:509
-rng rn2(3)=1 @passive uhitm.c:6019
+rng rn2(3)=1 @passive uhitm.c:6036
 msg You float in the opposite direction.
 msg Ouch!
-rng rnd(3)=1 @hurtle_step dothrow.c:835
-rng rn2(12)=10 @mcalcmove mon.c:1164
-rng rn2(70)=31 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=29 @regen_hp allmain.c:662
-rng rn2(73)=19 @moveloop_core allmain.c:360
-hero hp=894 moves=6 track={"cnt":5,"pnt":5,"sq":[[6,4],[6,4],[6,4],[6,4],[6,4]]}
-cmd key ^D
-ask In what direction?
-cmd yn l
-rng rn2(3)=1 @kick_monster dokick.c:154
-msg You kick the newt.
-rng rn2(4)=2 @kick_monster dokick.c:257
-rng rnd(3)=2 @kickdmg dokick.c:81
-rng rn2(19)=10 @exercise attrib.c:509
-rng rn2(3)=2 @passive uhitm.c:6019
-msg You float in the opposite direction.
-msg Ouch!
-rng rnd(3)=3 @hurtle_step dothrow.c:835
-rng rn2(12)=0 @mcalcmove mon.c:1164
-rng rn2(70)=23 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=8 @regen_hp allmain.c:662
-rng rn2(73)=52 @moveloop_core allmain.c:360
-mon 87 mhp=84 movement=12
-hero hp=892 moves=7 track={"cnt":6,"pnt":6,"sq":[[6,4],[6,4],[6,4],[6,4],[6,4],[6,4]]}
-cmd key ^D
-ask In what direction?
-cmd yn l
-rng rn2(3)=2 @kick_monster dokick.c:154
-msg You kick the newt.
-rng rn2(4)=3 @kick_monster dokick.c:257
-rng rnd(3)=1 @kickdmg dokick.c:81
-rng rn2(19)=3 @exercise attrib.c:509
-rng rn2(3)=2 @passive uhitm.c:6019
-msg You float in the opposite direction.
-msg Ouch!
-rng rnd(3)=1 @hurtle_step dothrow.c:835
-rng rn2(5)=0 @distfleeck monmove.c:538
-rng rnd(20)=18 @mattacku mhitu.c:810
-rng d(1,2)=1 @hitmu mhitu.c:1191
+rng rnd(3)=2 @hurtle_step dothrow.c:838
+rng rn2(5)=0 @distfleeck monmove.c:539
+rng rnd(20)=19 @mattacku mhitu.c:810
+rng d(1,2)=2 @hitmu mhitu.c:1191
 msg The newt bites!
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=4 @mhitm_knockback uhitm.c:5269
-rng rn2(12)=6 @mcalcmove mon.c:1164
-rng rn2(70)=67 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=95 @regen_hp allmain.c:662
-rng rn2(73)=25 @moveloop_core allmain.c:360
-mon 87 mux=6 muy=4 mhp=83 movement=0
-hero hp=890 moves=8 track={"cnt":7,"pnt":7,"sq":[[6,4],[6,4],[6,4],[6,4],[6,4],[6,4],[6,4]]}
-cmd key ^D
-ask In what direction?
-cmd yn l
-rng rn2(3)=0 @kick_monster dokick.c:154
-msg Floating in the air, you miss wildly!
-rng rn2(2)=1 @exercise attrib.c:509
-rng rn2(3)=2 @passive uhitm.c:6019
-msg You float in the opposite direction.
-msg Ouch!
-rng rnd(3)=1 @hurtle_step dothrow.c:835
-rng rn2(12)=4 @mcalcmove mon.c:1164
-rng rn2(70)=33 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=69 @regen_hp allmain.c:662
-rng rn2(73)=40 @moveloop_core allmain.c:360
-mon 87 movement=12
-hero hp=889 moves=9 track={"cnt":8,"pnt":8,"sq":[[6,4],[6,4],[6,4],[6,4],[6,4],[6,4],[6,4],[6,4]]}
-cmd key ^D
-ask In what direction?
-cmd yn l
-rng rn2(3)=2 @kick_monster dokick.c:154
-msg You kick the newt.
-rng rn2(4)=2 @kick_monster dokick.c:257
-rng rnd(3)=1 @kickdmg dokick.c:81
-rng rn2(19)=10 @exercise attrib.c:509
-rng rn2(3)=2 @passive uhitm.c:6019
-msg You float in the opposite direction.
-msg Ouch!
-rng rnd(3)=3 @hurtle_step dothrow.c:835
-rng rn2(5)=3 @distfleeck monmove.c:538
-rng rnd(20)=5 @mattacku mhitu.c:810
-rng d(1,2)=1 @hitmu mhitu.c:1191
-msg The newt bites!
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=1 @mhitm_knockback uhitm.c:5269
-rng rn2(12)=7 @mcalcmove mon.c:1164
-rng rn2(70)=21 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=4 @regen_hp allmain.c:662
-rng rn2(19)=9 @exercise attrib.c:509
-rng rn2(73)=21 @moveloop_core allmain.c:360
-mon 87 mhp=82 movement=0
-hero hp=886 moves=10 track={"cnt":9,"pnt":9,"sq":[[6,4],[6,4],[6,4],[6,4],[6,4],[6,4],[6,4],[6,4],[6,4]]}
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=2 @mhitm_knockback uhitm.c:5286
+rng rn2(12)=8 @mcalcmove mon.c:1164
+rng rn2(70)=65 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=28 @regen_hp allmain.c:684
+rng rn2(19)=4 @exercise attrib.c:509
+rng rn2(73)=33 @moveloop_core allmain.c:376
+mon 87 movement=0
+hero hp=880 moves=10 track={"cnt":9,"pnt":9,"sq":[[6,4],[6,4],[6,4],[6,4],[6,4],[6,4],[6,4],[6,4],[6,4]]}

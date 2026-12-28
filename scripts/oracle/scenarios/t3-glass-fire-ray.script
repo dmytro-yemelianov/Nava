@@ -2,7 +2,7 @@
 @turns
 @magic
 @forms
-@want \A(?=.*^sq 12 5 [^\n]*"otyp":122,).*?@dobuzz zap\.c:4824\n
+@want \A(?=.*^sq 12 5 [^\n]*"otyp":122,).*?@dobuzz zap\.c:4874\n
 @retry 10
 yn-default n
 setup

@@ -3,12 +3,12 @@
 # race: human
 # gender: female
 # align: neutral
-# St: 18/01
-# Dx: 13
-# Co: 15
+# St: 18
+# Dx: 15
+# Co: 16
 # In: 3
 # Wi: 8
-# Ch: 11
+# Ch: 7
 # hp: 900
 # hpmax: 900
 # pw: 500
@@ -22,14 +22,15 @@
 # encumbrance: Unencumbered
 # setup: dx-ball-oops-1.lua
 # debug_flags: mongen=on hunger=off
-# seed: 1512050552
+# seed: 1512050558
 # now: 1797163200
-# end-St: 18/01
-# end-Dx: 13
-# end-Co: 15
+# script-hash: 3236845cab32b402
+# end-St: 18
+# end-Dx: 15
+# end-Co: 16
 # end-In: 3
 # end-Wi: 8
-# end-Ch: 11
+# end-Ch: 7
 # end-hp: 900
 # end-hpmax: 900
 # end-pw: 500
@@ -42,7 +43,7 @@
 # end-luck: 0
 # end-encumbrance: Unencumbered
 level begin dnum=0 dlevel=1 depth=1 ledger=1 cols=80 rows=21 nroom=0 flags={"noteleport":0,"hardfloor":0,"nommap":0,"shortsighted":0,"has_temple":0,"has_shop":0,"has_vault":0,"has_zoo":0,"has_court":0,"has_morgue":0,"has_beehive":0,"has_barracks":0,"has_swamp":0,"has_town":0,"sokoban_rules":0,"is_maze_lev":0,"is_cavernous_lev":0,"arboreal":0,"rndmongen":0,"deathdrops":1,"graveyard":0,"noautosearch":0,"fumaroles":0,"stormy":0,"temperature":0,"nfountains":0,"nsinks":0,"debug_mongen":0} special={"rogue":0,"water":0,"air":0,"fire":0,"earth":0,"astral":0,"stronghold":0,"knox":0,"medusa":0,"oracle":0,"valley":0,"sanctum":0,"wiz1":0,"bigroom":0,"juiblex":0,"mineend":0,"sokoban":0,"endgame":0,"hell":0,"quest":0,"mines":0,"wtower":0,"vtower":0,"invocation":0}
-level looks 97:98 98:99 99:97 146:147 147:146 159:160 160:159 161:162 162:161 166:169 167:170 168:172 169:167 170:168 172:166 173:192 174:182 175:200 176:188 177:174 178:173 179:196 180:185 181:175 182:179 183:191 184:197 185:199 187:178 188:177 189:195 190:184 191:176 192:180 193:194 194:181 195:183 196:187 197:189 198:193 199:198 200:190 201:203 202:207 203:208 204:205 205:204 206:210 207:202 208:211 209:201 210:209 211:206 297:305 298:309 299:320 301:304 302:311 303:317 304:321 305:312 306:299 307:303 308:318 309:306 310:315 311:298 312:319 313:297 314:310 315:314 316:308 317:316 318:307 319:302 320:301 321:313 323:362 324:344 325:334 326:335 327:332 328:331 329:339 330:360 331:361 332:341 333:354 334:363 335:343 336:345 337:353 338:356 339:358 340:349 341:352 343:325 344:337 345:359 346:324 347:327 348:338 349:346 350:329 352:357 353:328 354:355 355:336 356:348 357:347 358:333 359:350 360:330 361:326 362:340 363:323 366:389 367:387 368:396 369:395 370:367 371:397 372:384 373:399 374:375 375:378 376:403 377:383 378:385 379:404 380:370 381:377 382:405 383:373 384:380 385:368 386:401 387:374 388:376 389:393 390:392 392:366 393:400 394:371 395:379 396:402 397:369 398:390 399:394 400:386 401:381 402:398 403:382 404:406 405:388 406:372 410:413 411:424 412:419 413:430 414:426 415:431 416:420 417:414 418:411 419:417 420:433 421:428 422:432 423:410 424:422 425:418 426:437 428:415 429:423 430:436 431:425 432:416 433:429 435:412 436:435 437:421 448:443 457:445 479:480 480:479
+level looks 97:99 99:100 100:97 146:147 147:146 160:162 161:160 162:161 166:167 167:168 168:166 169:172 170:169 172:170 173:197 174:195 176:180 177:185 178:192 179:198 180:183 181:188 182:179 183:193 184:173 185:191 186:200 187:178 188:174 189:176 190:196 191:187 192:190 193:199 194:182 195:184 196:186 197:194 198:181 199:177 200:189 201:206 202:207 203:204 204:205 205:211 206:203 207:208 208:210 209:202 210:209 211:201 297:321 298:316 299:305 300:313 301:312 302:306 303:307 304:299 305:308 306:302 307:315 308:320 309:300 310:304 311:310 312:314 313:303 314:301 315:297 316:311 317:309 318:298 319:318 320:319 321:317 323:328 324:354 325:338 326:362 327:357 328:345 329:327 331:336 332:331 333:342 334:346 335:352 336:341 337:349 338:350 339:323 340:360 341:329 342:351 343:347 344:343 345:363 346:355 347:348 348:335 349:361 350:326 351:332 352:353 353:334 354:358 355:344 356:340 357:359 358:337 359:325 360:324 361:356 362:333 363:339 366:382 367:369 368:388 369:383 370:386 371:403 372:406 373:376 374:387 375:405 376:374 377:399 378:379 379:366 380:390 381:368 382:371 383:394 384:400 385:384 386:393 387:401 388:377 389:367 390:378 391:395 392:389 393:380 394:397 395:385 396:391 397:370 398:402 399:396 400:404 401:392 402:375 403:381 404:372 405:373 406:398 410:415 411:419 412:413 413:436 414:437 415:433 416:432 417:430 418:417 419:431 420:421 421:425 422:427 423:416 424:422 425:435 426:410 427:429 428:423 429:426 430:414 431:434 432:424 433:412 434:420 435:428 436:411 437:418
 level row 0 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
 level row 1 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
 level row 2 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
@@ -70,28 +71,28 @@ level stair 70,18 up=1 ladder=0 to=7,5 traversed=0
 level floor
 level regions n=0 list=[]
 level timers n=0 list=[]
-hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=19 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=91 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=0 ux0=73 uy0=7 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=500 uenmax=500 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 multi=0 mon_moving=0 int=3 wis=8 dex=13 con=15 cha=11 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[2,0,0,352321536]] track={"cnt":0,"pnt":0,"sq":[]} spells=[] skills=[[1,2,4,20],[3,1,4,0],[4,1,3,0],[5,1,3,0],[6,1,3,0],[7,1,4,0],[8,1,4,0],[9,1,2,0],[14,1,4,0],[15,1,2,0],[16,1,3,0],[17,2,4,20],[18,1,2,0],[19,1,3,0],[21,1,2,0],[28,1,2,0],[33,1,2,0],[35,1,4,0],[36,1,3,0],[37,1,3,0]] weaponslots=0 skillsadvanced=0 mh=0 mhmax=0 mtimedone=0 ulevelmax=1 macurr=[0,0,0,0,0,0] mamax=[0,0,0,0,0,0] amax=[19,9,8,13,15,11] uhpinc=[16] ueninc=[2] uspellprot=0 usptime=0 uspmtime=0 ugifts=0 lastinvnr=0 pack=[{"o_id":89,"otyp":231,"quan":1,"spe":5,"corpsenm":-1,"owt":150,"cursed":1,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":97}]
+hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=18 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=43 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=0 ux0=18 uy0=15 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=500 uenmax=500 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 multi=0 mon_moving=0 int=3 wis=8 dex=15 con=16 cha=7 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[2,0,0,352321536]] track={"cnt":0,"pnt":0,"sq":[]} spells=[] skills=[[1,2,4,20],[3,1,4,0],[4,1,3,0],[5,1,3,0],[6,1,3,0],[7,1,4,0],[8,1,4,0],[9,1,2,0],[14,1,4,0],[15,1,2,0],[16,1,3,0],[17,2,4,20],[18,1,2,0],[19,1,3,0],[21,1,2,0],[28,1,2,0],[33,1,2,0],[35,1,4,0],[36,1,3,0],[37,1,3,0]] weaponslots=0 skillsadvanced=0 mh=0 mhmax=0 mtimedone=0 ulevelmax=1 macurr=[0,0,0,0,0,0] mamax=[0,0,0,0,0,0] amax=[18,9,8,15,16,7] uhpinc=[16] ueninc=[2] uspellprot=0 usptime=0 uspmtime=0 ugifts=0 lastinvnr=0 umconf=0 pack=[{"o_id":42,"otyp":231,"quan":1,"spe":5,"corpsenm":-1,"owt":150,"cursed":1,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":97}]
 cmd key a
 ask What do you want to use or apply? [a or ?*]
 cmd yn a
-rng rnd(91)=4 @use_crystal_ball detect.c:1219
+rng rnd(91)=43 @use_crystal_ball detect.c:1219
 rng rnd(5)=1 @use_crystal_ball detect.c:1221
 msg The crystal ball is too much to comprehend!
-rng rn2(70)=62 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=68 @moveloop_core allmain.c:360
-hero moves=2 track={"cnt":1,"pnt":1,"sq":[[10,5]]} pack=[{"o_id":89,"otyp":231,"quan":1,"spe":4,"corpsenm":-1,"owt":150,"cursed":1,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":97}]
+rng rn2(70)=24 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(85)=34 @moveloop_core allmain.c:376
+hero moves=2 track={"cnt":1,"pnt":1,"sq":[[10,5]]} pack=[{"o_id":42,"otyp":231,"quan":1,"spe":4,"corpsenm":-1,"owt":150,"cursed":1,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":97}]
 cmd key m
 cmd key .
-rng rn2(70)=47 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=45 @moveloop_core allmain.c:360
+rng rn2(70)=39 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(85)=71 @moveloop_core allmain.c:376
 hero moves=3 track={"cnt":2,"pnt":2,"sq":[[10,5],[10,5]]}
 cmd key m
 cmd key .
-rng rn2(70)=18 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=78 @moveloop_core allmain.c:360
+rng rn2(70)=68 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(85)=66 @moveloop_core allmain.c:376
 hero moves=4 track={"cnt":3,"pnt":3,"sq":[[10,5],[10,5],[10,5]]}
 cmd key m
 cmd key .
-rng rn2(70)=19 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=24 @moveloop_core allmain.c:360
+rng rn2(70)=39 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(85)=76 @moveloop_core allmain.c:376
 hero moves=5 track={"cnt":4,"pnt":4,"sq":[[10,5],[10,5],[10,5],[10,5]]}

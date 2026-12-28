@@ -17,7 +17,7 @@ Three checks on each Markdown file given:
   or "**Files:**" block, and those on a line (or after a line) that says
   "new", "Create" or "Tests".
 
-Needs the C tree at NetHack-5.0.0, so it runs locally, not in CI.
+Needs the C tree at NetHack-5.0.1, so it runs locally, not in CI.
 
 Usage: python3 scripts/check-plan-refs.py docs/superpowers/plans/x.md [...]
 Exit status 1 when anything is reported.

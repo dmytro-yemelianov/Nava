@@ -88,11 +88,11 @@ ask Do what with the bag?
 cmd pick b
 menu Comestibles
 menu an uncursed apple
-ask Put in what?
+ask Put what into a bag?
 cmd pick a
 msg You put an uncursed apple into the bag.
-rng rn2(70)=17 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(82)=67 @moveloop_core allmain.c:360
+rng rn2(70)=17 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=67 @moveloop_core allmain.c:376
 sq 10 5 pile=[{"o_id":39,"otyp":217,"quan":1,"spe":0,"corpsenm":-1,"owt":17,"known":1,"dknown":1,"cknown":1,"lknown":1,"age":1,"contents":[{"o_id":41,"otyp":277,"quan":1,"spe":0,"corpsenm":-1,"owt":2,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":97}]}]
 hero moves=2 track={"cnt":1,"pnt":1,"sq":[[10,5]]} pack=[]
 cmd key \e

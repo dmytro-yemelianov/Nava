@@ -1,7 +1,7 @@
 ; po-sickness-resisted: poison resistance against sickness
 @turns
 @magic
-@want @peffect_sickness potion\.c:1001\b
+@want @peffect_sickness potion\.c:1010\b
 @retry 30
 yn-default n
 setup

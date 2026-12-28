@@ -3,12 +3,12 @@
 # race: human
 # gender: female
 # align: neutral
-# St: 18/01
-# Dx: 11
-# Co: 18
-# In: 7
-# Wi: 9
-# Ch: 11
+# St: 18/02
+# Dx: 13
+# Co: 14
+# In: 8
+# Wi: 11
+# Ch: 9
 # hp: 2000
 # hpmax: 2000
 # pw: 2
@@ -22,16 +22,16 @@
 # encumbrance: Unencumbered
 # setup: muse-slime.lua
 # debug_flags: mongen=on hunger=off
-# seed: 3386602712
+# seed: 3386602710
 # now: 1797163200
 # script-hash: 0d4a3665bf19fe9d
-# end-St: 18/01
-# end-Dx: 11
-# end-Co: 18
-# end-In: 7
-# end-Wi: 9
-# end-Ch: 11
-# end-hp: 1984
+# end-St: 18/02
+# end-Dx: 13
+# end-Co: 14
+# end-In: 8
+# end-Wi: 11
+# end-Ch: 9
+# end-hp: 1947
 # end-hpmax: 2000
 # end-pw: 2
 # end-pwmax: 2
@@ -43,14 +43,14 @@
 # end-luck: 0
 # end-encumbrance: Unencumbered
 level begin dnum=0 dlevel=1 depth=1 ledger=1 cols=80 rows=21 nroom=0 flags={"noteleport":0,"hardfloor":0,"nommap":0,"shortsighted":0,"has_temple":0,"has_shop":0,"has_vault":0,"has_zoo":0,"has_court":0,"has_morgue":0,"has_beehive":0,"has_barracks":0,"has_swamp":0,"has_town":0,"sokoban_rules":0,"is_maze_lev":0,"is_cavernous_lev":0,"arboreal":0,"rndmongen":0,"deathdrops":1,"graveyard":0,"noautosearch":0,"fumaroles":0,"stormy":0,"temperature":0,"nfountains":0,"nsinks":0,"debug_mongen":0} special={"rogue":0,"water":0,"air":0,"fire":0,"earth":0,"astral":0,"stronghold":0,"knox":0,"medusa":0,"oracle":0,"valley":0,"sanctum":0,"wiz1":0,"bigroom":0,"juiblex":0,"mineend":0,"sokoban":0,"endgame":0,"hell":0,"quest":0,"mines":0,"wtower":0,"vtower":0,"invocation":0}
-level looks 97:100 98:99 99:97 100:98 146:148 147:149 148:147 149:146 166:167 167:171 168:166 169:168 171:172 172:169 173:178 174:188 175:187 176:189 177:175 178:190 179:173 180:177 181:199 182:198 183:181 184:193 186:179 187:196 188:191 189:192 190:180 191:183 192:176 193:194 194:200 195:186 196:197 197:174 198:184 199:195 200:182 201:209 202:205 203:201 205:207 207:208 208:203 209:202 297:319 298:299 299:314 300:298 301:297 302:317 303:305 304:318 305:304 306:302 307:301 308:321 309:315 310:300 311:307 313:316 314:320 315:313 316:310 317:311 318:306 319:308 320:303 321:309 323:325 324:357 325:347 326:353 327:341 328:338 329:350 330:332 331:344 332:360 333:361 334:340 335:352 336:356 337:334 338:326 340:351 341:330 342:328 343:337 344:331 345:342 346:343 347:363 348:329 349:327 350:323 351:349 352:333 353:336 354:346 355:345 356:362 357:355 358:354 359:358 360:348 361:324 362:359 363:335 366:377 367:397 368:404 369:374 370:394 371:375 372:385 373:366 374:395 375:386 376:398 377:376 378:379 379:382 380:373 381:391 382:405 383:387 384:383 385:396 386:370 387:403 388:406 389:402 390:371 391:381 392:393 393:369 394:401 395:399 396:380 397:384 398:390 399:367 400:372 401:368 402:392 403:388 404:378 405:400 406:389 410:413 411:431 412:434 413:433 414:419 415:426 416:430 417:428 418:437 419:417 421:415 422:410 423:427 424:416 425:435 426:423 427:418 428:432 429:412 430:422 431:421 432:414 433:436 434:429 435:425 436:411 437:424 457:440 479:480 480:479
+level looks 98:100 100:98 146:149 147:148 148:147 149:146 159:162 160:161 161:159 162:160 166:170 167:168 168:169 169:166 170:172 172:167 173:198 174:180 175:179 176:197 177:192 178:174 179:190 180:189 181:175 182:200 183:176 184:196 185:194 186:177 187:193 188:185 189:178 190:188 191:186 192:182 193:191 194:195 195:181 196:184 197:199 198:173 199:183 200:187 201:202 202:208 203:210 205:206 206:203 207:211 208:205 209:207 210:201 211:209 297:303 298:297 299:306 300:310 301:321 302:301 303:305 304:307 305:316 306:320 307:311 308:300 309:304 310:313 311:319 312:299 313:318 315:309 316:302 318:315 319:308 320:312 321:298 323:335 324:344 325:351 326:346 327:349 328:340 329:332 330:362 331:324 332:338 333:341 334:343 335:345 336:337 337:330 338:334 339:353 340:356 341:323 342:352 343:350 344:329 345:363 346:358 347:333 348:361 349:326 350:357 351:348 352:360 353:347 354:339 355:359 356:355 357:328 358:327 359:336 360:342 361:354 362:331 363:325 366:400 367:375 368:367 369:394 370:393 371:381 372:398 373:376 374:396 375:371 376:379 378:401 379:386 380:374 381:372 382:397 383:404 384:389 385:391 386:383 387:406 388:392 389:384 390:368 391:399 392:387 393:405 394:370 395:402 396:380 397:366 398:378 399:385 400:373 401:395 402:390 403:382 404:403 405:369 406:388 410:425 411:422 412:413 413:410 414:424 415:434 416:415 417:432 418:419 419:423 420:430 421:411 422:426 423:418 424:433 425:435 426:421 427:436 429:427 430:416 431:437 432:420 433:412 434:414 435:417 436:429 437:431 446:443 448:443 479:480 480:479
 level row 0 typ=20{80} flags=0O{80} bits=00{80} seenv=00{80} roomno=00{80}
 level row 1 typ=20{80} flags=0O{4}08{23}0O{53} bits=00{80} seenv=00{80} roomno=00{80}
 level row 2 typ=20{5}2322{19}2420{54} flags=0O{4}0801{21}080O{53} bits=00{5}07{21}00{54} seenv=00{5}0G{3}0W10{17}00{54} roomno=00{80}
 level row 3 typ=20{5}212P{19}2120{54} flags=0O{4}080100{19}02080O{53} bits=00{5}06{21}00{54} seenv=00{5}0G{3}0W10{17}00{54} roomno=00{80}
 level row 4 typ=20{5}212P{19}2120{54} flags=0O{4}080100{19}02080O{53} bits=00{5}06{21}00{54} seenv=00{5}0G{3}0W10{17}00{54} roomno=00{80}
 level row 5 typ=20{5}212P{19}2120{54} flags=0O{4}080100{19}02080O{53} bits=00{5}06{21}00{54} seenv=00{5}08{3}3/20{17}00{54} roomno=00{80}
-level row 6 typ=20{5}212P{19}2120{54} flags=0O{4}080100{14}0100{4}02080O{53} bits=00{5}06{21}00{54} seenv=00{5}04{3}0201{17}00{54} roomno=00{80}
+level row 6 typ=20{5}212P{19}2120{54} flags=0O{4}080100{10}0100{8}02080O{53} bits=00{5}06{21}00{54} seenv=00{5}04{3}0201{17}00{54} roomno=00{80}
 level row 7 typ=20{5}212P{19}2120{54} flags=0O{4}080100{19}02080O{53} bits=00{5}06{21}00{54} seenv=00{5}04{3}0201{17}00{54} roomno=00{80}
 level row 8 typ=20{5}2522{19}2620{54} flags=0O{4}080102{19}01080O{53} bits=00{5}07{21}00{54} seenv=00{5}04{3}0201{17}00{54} roomno=00{80}
 level row 9 typ=20{80} flags=0O{4}08{23}0O{53} bits=00{80} seenv=00{80} roomno=00{80}
@@ -67,363 +67,590 @@ level row 19 typ=20{80} flags=0O{80} bits=00{80} seenv=00{80} roomno=00{80}
 level row 20 typ=20{80} flags=0O{80} bits=00{80} seenv=00{80} roomno=00{80}
 level doors n=0
 level dest updest=[8,5,8,5,-1,-1,-1,-1] dndest=[8,5,8,5,-1,-1,-1,-1]
-level stair 20,6 up=1 ladder=0 to=7,5 traversed=0
+level stair 16,6 up=1 ladder=0 to=7,5 traversed=0
 level floor
 level regions n=0 list=[]
 level timers n=0 list=[]
-mon 75 mnum=208 species=208 cham=-1 x=13 y=5 mux=0 muy=0 mhp=21 mhpmax=21 m_lev=5 movement=12 mtame=0 mpeaceful=0 malign=0 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] meverseen=1
-mon 72 mnum=165 species=165 cham=-1 x=12 y=5 mux=0 muy=0 mhp=4 mhpmax=4 m_lev=1 movement=0 mtame=0 mpeaceful=0 malign=3 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] female=1 meverseen=1 minvent=[{"o_id":74,"otyp":339,"quan":1,"spe":0,"corpsenm":-1,"owt":5,"known":1,"age":1}]
-hero x=8 y=5 dnum=0 dlevel=1 hp=2000 hpmax=2000 ulevel=1 str=19 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=2 ident=78 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=6 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=0 ux0=65 uy0=6 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=2 uenmax=2 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 multi=0 mon_moving=0 int=7 wis=9 dex=11 con=18 cha=11 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[2,0,0,352321536],[23,0,0,99],[44,262144,0,0]] track={"cnt":1,"pnt":1,"sq":[[8,5]]} pack=[{"o_id":68,"otyp":27,"quan":1,"spe":1,"corpsenm":-1,"owt":30,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":256,"invlet":97},{"o_id":69,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"blessed":1,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":1024,"invlet":98},{"o_id":70,"otyp":150,"quan":1,"spe":3,"corpsenm":-1,"owt":30,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":8,"invlet":99},{"o_id":71,"otyp":293,"quan":1,"spe":0,"corpsenm":-1,"owt":20,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":100},{"o_id":76,"otyp":186,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"age":1,"owornmask":262144,"invlet":101}]
+mon 59 mnum=208 species=208 cham=-1 x=13 y=5 mux=0 muy=0 mhp=22 mhpmax=22 m_lev=5 movement=12 mtame=0 mpeaceful=0 malign=0 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] meverseen=1
+mon 53 mnum=165 species=165 cham=-1 x=12 y=5 mux=0 muy=0 mhp=8 mhpmax=8 m_lev=1 movement=0 mtame=0 mpeaceful=0 malign=3 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] female=1 meverseen=1 minvent=[{"o_id":57,"otyp":339,"quan":1,"spe":0,"corpsenm":-1,"owt":5,"known":1,"age":1}]
+hero x=8 y=5 dnum=0 dlevel=1 hp=2000 hpmax=2000 ulevel=1 str=20 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=2 ident=63 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=6 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=0 ux0=40 uy0=9 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=2 uenmax=2 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 multi=0 mon_moving=0 int=8 wis=11 dex=13 con=14 cha=9 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[2,0,0,352321536],[23,0,0,99],[44,262144,0,0]] track={"cnt":1,"pnt":1,"sq":[[8,5]]} pack=[{"o_id":47,"otyp":27,"quan":1,"spe":1,"corpsenm":-1,"owt":30,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":256,"invlet":97},{"o_id":49,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":1024,"invlet":98},{"o_id":51,"otyp":150,"quan":1,"spe":3,"corpsenm":-1,"owt":30,"blessed":1,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":8,"invlet":99},{"o_id":52,"otyp":293,"quan":1,"spe":0,"corpsenm":-1,"owt":20,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":100},{"o_id":61,"otyp":186,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"age":1,"owornmask":262144,"invlet":101}]
 vitals 165 born=1 died=0 flags=0
 vitals 208 born=1 died=0 flags=16
-vitals 227 born=1 died=0 flags=16
 cmd key m
 cmd key s
-rng rnd(20)=6 @resist_conflict mondata.c:1612
-rng rnd(20)=5 @mattackm mhitm.c:447
-word rndmonnam "orange dragon" code=- @ x_monnam(do_name.c:952)
-word rndmonnam "iguana" code=- @ x_monnam(do_name.c:952)
-msg The orange dragon touches the iguana.
-rng d(1,4)=1 @mdamagem mhitm.c:1031
-rng rn2(10)=8 @mhitm_mgc_atk_negated uhitm.c:87
-rng rn2(4)=0 @mhitm_ad_slim uhitm.c:3579
-word rndmonnam "hill giant" code=- @ x_monnam(do_name.c:952)
-word hcolor "mauve" @ muse_unslime(muse.c:3116)
-msg The hill giant starts turning mauve.
-word rndmonnam "pit fiend" code=- @ x_monnam(do_name.c:952)
-msg The pit fiend reads a scroll!
-rng rn2(3)=1 @muse_unslime muse.c:3161
-msg Boom!
-word rndmonnam "pager golem" code=- @ x_monnam(do_name.c:952)
-msg The pager golem is caught in the tower of flame!
-rng rn2(5)=1 @destroy_items zap.c:5999
-rng rn2(5)=2 @burnarmor trap.c:113
-rng rn2(5)=1 @burnarmor trap.c:113
-rng rn2(108)=63 @resist zap.c:6142
-word rndmonnam "lynx" code=- @ x_monnam(do_name.c:952)
-msg The lynx is caught in the tower of flame!
-rng rn2(5)=1 @destroy_items zap.c:5999
-rng rn2(5)=4 @burnarmor trap.c:113
-rng rn2(5)=3 @burnarmor trap.c:113
-rng rn2(5)=1 @burnarmor trap.c:113
-rng rn2(104)=97 @resist zap.c:6142
-word rndmonnam "stalker" code=- @ x_monnam(do_name.c:952)
-msg The stalker's slime is burned away!
-rng rn2(19)=6 @exercise attrib.c:509
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=2 @mhitm_knockback uhitm.c:5269
-rng rn2(3)=1 @passivemm mhitm.c:1369
-rng rn2(4)=2 @fightm mhitm.c:163
-rng rn2(12)=11 @fightm mhitm.c:163
+rng rnd(20)=13 @resist_conflict mondata.c:1610
+rng rn2(5)=4 @distfleeck monmove.c:539
+rng rnd(20)=12 @resist_conflict mondata.c:1610
+rng rn2(5)=3 @distfleeck monmove.c:539
+rng rn2(12)=9 @mcalcmove mon.c:1164
 rng rn2(12)=11 @mcalcmove mon.c:1164
-rng rn2(12)=3 @mcalcmove mon.c:1164
-rng rn2(70)=60 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(73)=14 @moveloop_core allmain.c:360
-mon 75 mhp=15 movement=0 mlstmv=2
-mon 72 mhp=1 mlstmv=2 minvent=[]
+rng rn2(70)=40 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=9 @moveloop_core allmain.c:376
+mon 59 x=12 y=4 mux=8 muy=5 movement=0 mtrack=[[13,5],[0,0],[0,0],[0,0]]
 hero moves=3 props=[[2,0,0,352321536],[23,0,0,98],[44,262144,0,0]] track={"cnt":2,"pnt":2,"sq":[[8,5],[8,5]]}
+cmd key m
+cmd key s
+rng rn2(12)=11 @mcalcmove mon.c:1164
+rng rn2(12)=11 @mcalcmove mon.c:1164
+rng rn2(70)=12 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=69 @moveloop_core allmain.c:376
+hero moves=4 props=[[2,0,0,352321536],[23,0,0,97],[44,262144,0,0]] track={"cnt":3,"pnt":3,"sq":[[8,5],[8,5],[8,5]]}
+cmd key m
+cmd key s
+rng rn2(12)=4 @mcalcmove mon.c:1164
+rng rn2(12)=2 @mcalcmove mon.c:1164
+rng rn2(70)=69 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(2)=1 @exercise attrib.c:509
+rng rn2(79)=49 @moveloop_core allmain.c:376
+mon 59 movement=12
+mon 53 movement=12
+hero moves=5 props=[[2,0,0,352321536],[23,0,0,96],[44,262144,0,0]] track={"cnt":4,"pnt":4,"sq":[[8,5],[8,5],[8,5],[8,5]]}
+cmd key m
+cmd key s
+rng rnd(20)=6 @resist_conflict mondata.c:1610
+rng rn2(5)=1 @distfleeck monmove.c:539
+rng rnd(20)=14 @resist_conflict mondata.c:1610
+rng rn2(28)=19 @m_move monmove.c:1966
+rng rn2(5)=0 @distfleeck monmove.c:539
+rng rnd(20)=19 @resist_conflict mondata.c:1610
+rng rn2(5)=3 @distfleeck monmove.c:539
+rng rnd(20)=19 @resist_conflict mondata.c:1610
+rng rn2(5)=1 @distfleeck monmove.c:539
+rng rn2(12)=10 @mcalcmove mon.c:1164
+rng rn2(12)=5 @mcalcmove mon.c:1164
+rng rn2(70)=28 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=23 @moveloop_core allmain.c:376
+mon 59 x=11 y=5 movement=0 mtrack=[[12,4],[13,5],[0,0],[0,0]]
+mon 53 x=11 y=4 mux=8 muy=5 mtrack=[[12,5],[0,0],[0,0],[0,0]] weapon_check=1
+hero moves=6 props=[[2,0,0,352321536],[23,0,0,95],[44,262144,0,0]] track={"cnt":5,"pnt":5,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5]]}
+cmd key m
+cmd key s
+rng rnd(20)=14 @resist_conflict mondata.c:1610
+rng rn2(5)=0 @distfleeck monmove.c:539
+rng rnd(20)=17 @resist_conflict mondata.c:1610
+rng rn2(28)=25 @m_move monmove.c:1966
+rng rn2(5)=0 @distfleeck monmove.c:539
+rng rn2(12)=5 @mcalcmove mon.c:1164
+rng rn2(12)=10 @mcalcmove mon.c:1164
+rng rn2(70)=52 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=31 @moveloop_core allmain.c:376
+rng rn2(31)=26 @moveloop_core allmain.c:431
+mon 59 movement=12
+mon 53 x=10 y=5 movement=0 mtrack=[[11,4],[12,5],[0,0],[0,0]]
+hero moves=7 props=[[2,0,0,352321536],[23,0,0,94],[44,262144,0,0]] track={"cnt":6,"pnt":6,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+cmd key m
+cmd key s
+rng rnd(20)=13 @resist_conflict mondata.c:1610
+rng rn2(5)=3 @distfleeck monmove.c:539
+rng rnd(20)=16 @resist_conflict mondata.c:1610
+rng rn2(28)=24 @m_move monmove.c:1966
+rng rn2(5)=3 @distfleeck monmove.c:539
+rng rn2(12)=10 @mcalcmove mon.c:1164
+rng rn2(12)=7 @mcalcmove mon.c:1164
+rng rn2(70)=54 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=13 @moveloop_core allmain.c:376
+mon 59 x=10 y=4 movement=0 mtrack=[[11,5],[12,4],[13,5],[0,0]]
+hero moves=8 props=[[2,0,0,352321536],[23,0,0,93],[44,262144,0,0]] track={"cnt":7,"pnt":7,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+cmd key m
+cmd key s
+rng rn2(12)=2 @mcalcmove mon.c:1164
+rng rn2(12)=4 @mcalcmove mon.c:1164
+rng rn2(70)=22 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=55 @moveloop_core allmain.c:376
+mon 59 movement=12
+mon 53 movement=12
+hero moves=9 props=[[2,0,0,352321536],[23,0,0,92],[44,262144,0,0]] track={"cnt":8,"pnt":8,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+cmd key m
+cmd key s
+rng rnd(20)=17 @resist_conflict mondata.c:1610
+rng rn2(5)=2 @distfleeck monmove.c:539
+rng rnd(20)=18 @resist_conflict mondata.c:1610
+rng rn2(28)=21 @m_move monmove.c:1966
+rng rn2(5)=2 @distfleeck monmove.c:539
+rng rnd(20)=5 @resist_conflict mondata.c:1610
+rng rnd(20)=7 @mattackm mhitm.c:447
+word rndmonnam "kelpie" code=- @ x_monnam(do_name.c:961)
+word rndmonnam "werejackal" code=- @ x_monnam(do_name.c:961)
+msg The kelpie misses the werejackal.
+rng rn2(3)=2 @passivemm mhitm.c:1371
+rng rn2(5)=0 @distfleeck monmove.c:539
+rng rnd(20)=17 @resist_conflict mondata.c:1610
+rng rn2(28)=1 @m_move monmove.c:1966
+rng rn2(5)=2 @distfleeck monmove.c:539
+rng rn2(12)=9 @mcalcmove mon.c:1164
+rng rn2(12)=8 @mcalcmove mon.c:1164
+rng rn2(70)=52 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(19)=15 @exercise attrib.c:509
+rng rn2(2)=0 @exercise attrib.c:509
+rng rn2(79)=6 @moveloop_core allmain.c:376
+mon 59 x=9 y=5 movement=0 mtrack=[[10,4],[11,5],[12,4],[13,5]]
+mon 53 x=9 y=4 movement=0 mtrack=[[10,5],[11,4],[12,5],[0,0]] mlstmv=9
+hero moves=10 props=[[2,0,0,352321536],[23,0,0,91],[44,262144,0,0]] track={"cnt":9,"pnt":9,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+cmd key m
+cmd key s
+rng rn2(12)=1 @mcalcmove mon.c:1164
+rng rn2(12)=1 @mcalcmove mon.c:1164
+rng rn2(70)=44 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=39 @moveloop_core allmain.c:376
+mon 59 movement=12
+mon 53 movement=12
+hero moves=11 props=[[2,0,0,352321536],[23,0,0,90],[44,262144,0,0]] track={"cnt":10,"pnt":10,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+cmd key m
+cmd key s
+rng rnd(20)=13 @resist_conflict mondata.c:1610
+rng rn2(5)=0 @distfleeck monmove.c:539
+rng rnd(20)=11 @resist_conflict mondata.c:1610
+rng rn2(28)=10 @m_move monmove.c:1966
+rng rn2(5)=3 @distfleeck monmove.c:539
+rng rnd(20)=4 @mattacku mhitu.c:810
+rng d(1,4)=2 @hitmu mhitu.c:1191
+rng rn2(10)=5 @mhitm_mgc_atk_negated uhitm.c:87
+word rndmonnam "red naga" code=- @ x_monnam(do_name.c:961)
+msg The red naga touches you!
+msg You don't feel very well.
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=4 @mhitm_knockback uhitm.c:5286
+rng rnd(20)=4 @resist_conflict mondata.c:1610
+rng rnd(20)=9 @mattackm mhitm.c:447
+word rndmonnam "gargoyle" code=- @ x_monnam(do_name.c:961)
+word rndmonnam "dwarf zombie" code=- @ x_monnam(do_name.c:961)
+msg The gargoyle misses the dwarf zombie.
+rng rn2(3)=0 @passivemm mhitm.c:1371
+rng rn2(5)=1 @distfleeck monmove.c:539
+rng rnd(20)=6 @resist_conflict mondata.c:1610
+rng rn2(28)=18 @m_move monmove.c:1966
+rng rn2(5)=4 @distfleeck monmove.c:539
+rng rnd(20)=10 @mattacku mhitu.c:916
+rng d(1,6)=1 @hitmu mhitu.c:1191
+word rndmonnam "ice troll" code=- @ x_monnam(do_name.c:961)
+msg The ice troll hits!
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=2 @mhitm_knockback uhitm.c:5286
+rng rn2(12)=8 @mcalcmove mon.c:1164
+rng rn2(12)=0 @mcalcmove mon.c:1164
+rng rn2(70)=47 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(2)=1 @exercise attrib.c:509
+rng rn2(100)=94 @regen_hp allmain.c:684
+rng rn2(79)=70 @moveloop_core allmain.c:376
+mon 59 movement=0
+mon 53 mlstmv=11
+hero hp=1997 moves=12 dkillers=[[22,0,"green slime"]] props=[[2,0,0,352321536],[22,0,0,9],[23,0,0,89],[44,262144,0,0]] track={"cnt":11,"pnt":11,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+cmd key m
+cmd key s
+rng rnd(20)=6 @resist_conflict mondata.c:1610
+rng rnd(20)=3 @mattackm mhitm.c:447
+word rndmonnam "red dragon" code=- @ x_monnam(do_name.c:961)
+word rndmonnam "rat-ant" code=- @ x_monnam(do_name.c:961)
+msg The red dragon hits the rat-ant.
+rng d(1,6)=3 @mdamagem mhitm.c:1031
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=3 @mhitm_knockback uhitm.c:5286
+rng rn2(3)=0 @passivemm mhitm.c:1371
+rng rn2(4)=2 @fightm mhitm.c:163
+rng rn2(12)=0 @fightm mhitm.c:163
+rng rn2(12)=10 @mcalcmove mon.c:1164
+rng rn2(12)=1 @mcalcmove mon.c:1164
+rng rn2(70)=55 @maybe_generate_rnd_mon allmain.c:175
+word hcolor "gamboge" @ slime_dialogue(timeout.c:414)
+msg You are turning a little gamboge.
+rng rn2(2)=1 @exercise attrib.c:509
+rng rn2(100)=32 @regen_hp allmain.c:684
+rng rn2(79)=15 @moveloop_core allmain.c:376
+mon 59 mhp=19
+mon 53 mlstmv=12
+hero moves=13 props=[[2,0,0,352321536],[22,0,0,8],[23,0,0,88],[44,262144,0,0]] track={"cnt":12,"pnt":12,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+cmd key m
+cmd key s
+rng rnd(20)=14 @resist_conflict mondata.c:1610
+rng rn2(5)=2 @distfleeck monmove.c:539
+rng rnd(20)=12 @resist_conflict mondata.c:1610
+rng rn2(28)=3 @m_move monmove.c:1966
+rng rn2(5)=4 @distfleeck monmove.c:539
+rng rnd(20)=12 @mattacku mhitu.c:916
+rng d(1,6)=6 @hitmu mhitu.c:1191
+word rndmonnam "elf zombie" code=- @ x_monnam(do_name.c:961)
+msg The elf zombie hits!
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=4 @mhitm_knockback uhitm.c:5286
+rng rn2(12)=10 @mcalcmove mon.c:1164
+rng rn2(12)=1 @mcalcmove mon.c:1164
+rng rn2(70)=18 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(2)=1 @exercise attrib.c:509
+rng rn2(100)=54 @regen_hp allmain.c:684
+rng rn2(79)=66 @moveloop_core allmain.c:376
+hero hp=1991 moves=14 props=[[2,0,0,352321536],[22,0,0,7],[23,0,0,87],[44,262144,0,0]] track={"cnt":13,"pnt":13,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+cmd key m
+cmd key s
+rng rnd(20)=13 @resist_conflict mondata.c:1610
+rng rn2(5)=3 @distfleeck monmove.c:539
+rng rnd(20)=8 @resist_conflict mondata.c:1610
+rng rn2(28)=13 @m_move monmove.c:1966
+rng rn2(5)=3 @distfleeck monmove.c:539
+rng rnd(20)=4 @mattacku mhitu.c:916
+rng d(1,6)=2 @hitmu mhitu.c:1191
+word rndmonnam "master mind flayer" code=- @ x_monnam(do_name.c:961)
+msg The master mind flayer hits!
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=5 @mhitm_knockback uhitm.c:5286
+rng rn2(12)=10 @mcalcmove mon.c:1164
+rng rn2(12)=6 @mcalcmove mon.c:1164
+rng rn2(70)=50 @maybe_generate_rnd_mon allmain.c:175
+msg Your limbs are getting oozy.
+rng rn2(2)=0 @exercise attrib.c:509
+rng rn2(100)=90 @regen_hp allmain.c:684
+rng rn2(2)=1 @exercise attrib.c:509
+rng rn2(79)=57 @moveloop_core allmain.c:376
+mon 53 movement=0
+hero hp=1989 moves=15 props=[[2,0,0,352321536],[22,0,0,6],[23,0,0,86],[44,262144,0,0]] track={"cnt":14,"pnt":14,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
 cmd key m
 cmd key s
 rng rn2(12)=4 @mcalcmove mon.c:1164
 rng rn2(12)=5 @mcalcmove mon.c:1164
-rng rn2(70)=7 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(73)=38 @moveloop_core allmain.c:360
-mon 75 movement=12
-mon 72 movement=12
-hero moves=4 props=[[2,0,0,352321536],[23,0,0,97],[44,262144,0,0]] track={"cnt":3,"pnt":3,"sq":[[8,5],[8,5],[8,5]]}
-cmd key m
-cmd key s
-rng rnd(20)=5 @resist_conflict mondata.c:1612
-rng rnd(20)=7 @mattackm mhitm.c:447
-word rndmonnam "flying monkey" code=- @ x_monnam(do_name.c:952)
-word rndmonnam "jackal" code=- @ x_monnam(do_name.c:952)
-msg The flying monkey touches the jackal.
-rng d(1,4)=1 @mdamagem mhitm.c:1031
-rng rn2(10)=1 @mhitm_mgc_atk_negated uhitm.c:87
-rng rn2(4)=3 @mhitm_ad_slim uhitm.c:3579
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=1 @mhitm_knockback uhitm.c:5269
-word rndmonnam "jackal" code=- @ x_monnam(do_name.c:952)
-msg The jackal is killed!
-rng rn2(3)=1 @corpse_chance mon.c:3248
-rng rnd(2)=1 @grow_up makemon.c:2095
-rng rn2(12)=7 @mcalcmove mon.c:1164
-rng rn2(70)=36 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(2)=0 @exercise attrib.c:509
-rng rn2(73)=25 @moveloop_core allmain.c:360
-mon 75 mhpmax=22 movement=0 mlstmv=4
-mongone 72
-hero moves=5 props=[[2,0,0,352321536],[23,0,0,96],[44,262144,0,0]] track={"cnt":4,"pnt":4,"sq":[[8,5],[8,5],[8,5],[8,5]]}
-vitals 165 born=1 died=1 flags=0
-cmd key m
-cmd key s
-rng rn2(12)=6 @mcalcmove mon.c:1164
-rng rn2(70)=33 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(73)=6 @moveloop_core allmain.c:360
-hero moves=6 props=[[2,0,0,352321536],[23,0,0,95],[44,262144,0,0]] track={"cnt":5,"pnt":5,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5]]}
-cmd key m
-cmd key s
-rng rn2(12)=6 @mcalcmove mon.c:1164
-rng rn2(70)=17 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(73)=8 @moveloop_core allmain.c:360
-rng rn2(31)=17 @moveloop_core allmain.c:415
-hero moves=7 props=[[2,0,0,352321536],[23,0,0,94],[44,262144,0,0]] track={"cnt":6,"pnt":6,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
-cmd key m
-cmd key s
-rng rn2(12)=3 @mcalcmove mon.c:1164
-rng rn2(70)=47 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(73)=38 @moveloop_core allmain.c:360
-mon 75 movement=12
-hero moves=8 props=[[2,0,0,352321536],[23,0,0,93],[44,262144,0,0]] track={"cnt":7,"pnt":7,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
-cmd key m
-cmd key s
-rng rnd(20)=10 @resist_conflict mondata.c:1612
-rng rn2(5)=2 @distfleeck monmove.c:538
-rng rnd(20)=12 @resist_conflict mondata.c:1612
-rng rn2(5)=4 @distfleeck monmove.c:538
-rng rn2(12)=9 @mcalcmove mon.c:1164
-rng rn2(70)=24 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(73)=23 @moveloop_core allmain.c:360
-mon 75 x=12 mux=8 muy=5 movement=0 mtrack=[[13,5],[0,0],[0,0],[0,0]]
-hero moves=9 props=[[2,0,0,352321536],[23,0,0,92],[44,262144,0,0]] track={"cnt":8,"pnt":8,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
-cmd key m
-cmd key s
-rng rn2(12)=11 @mcalcmove mon.c:1164
-rng rn2(70)=20 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(19)=4 @exercise attrib.c:509
+rng rn2(70)=31 @maybe_generate_rnd_mon allmain.c:175
 rng rn2(2)=1 @exercise attrib.c:509
-rng rn2(73)=65 @moveloop_core allmain.c:360
-hero moves=10 props=[[2,0,0,352321536],[23,0,0,91],[44,262144,0,0]] track={"cnt":9,"pnt":9,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+rng rn2(100)=24 @regen_hp allmain.c:684
+rng rn2(79)=51 @moveloop_core allmain.c:376
+mon 59 movement=12
+mon 53 movement=12
+hero moves=16 props=[[2,0,0,352321536],[22,0,0,5],[23,0,0,85],[44,262144,0,0]] track={"cnt":15,"pnt":15,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
 cmd key m
 cmd key s
-rng rn2(12)=5 @mcalcmove mon.c:1164
-rng rn2(70)=3 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(73)=55 @moveloop_core allmain.c:360
-mon 75 movement=12
-hero moves=11 props=[[2,0,0,352321536],[23,0,0,90],[44,262144,0,0]] track={"cnt":10,"pnt":10,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
-cmd key m
-cmd key s
-rng rnd(20)=7 @resist_conflict mondata.c:1612
-rng rn2(5)=2 @distfleeck monmove.c:538
-rng rnd(20)=7 @resist_conflict mondata.c:1612
-rng rn2(32)=30 @m_move monmove.c:1963
-rng rn2(5)=0 @distfleeck monmove.c:538
-rng rn2(12)=7 @mcalcmove mon.c:1164
-rng rn2(70)=20 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(73)=50 @moveloop_core allmain.c:360
-mon 75 x=11 movement=0 mtrack=[[12,5],[13,5],[0,0],[0,0]]
-hero moves=12 props=[[2,0,0,352321536],[23,0,0,89],[44,262144,0,0]] track={"cnt":11,"pnt":11,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
-cmd key m
-cmd key s
-rng rn2(12)=9 @mcalcmove mon.c:1164
-rng rn2(70)=27 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(73)=56 @moveloop_core allmain.c:360
-hero moves=13 props=[[2,0,0,352321536],[23,0,0,88],[44,262144,0,0]] track={"cnt":12,"pnt":12,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
-cmd key m
-cmd key s
-rng rn2(12)=11 @mcalcmove mon.c:1164
-rng rn2(70)=54 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(73)=41 @moveloop_core allmain.c:360
-hero moves=14 props=[[2,0,0,352321536],[23,0,0,87],[44,262144,0,0]] track={"cnt":13,"pnt":13,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
-cmd key m
-cmd key s
-rng rn2(12)=8 @mcalcmove mon.c:1164
-rng rn2(70)=15 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(2)=1 @exercise attrib.c:509
-rng rn2(73)=51 @moveloop_core allmain.c:360
-hero moves=15 props=[[2,0,0,352321536],[23,0,0,86],[44,262144,0,0]] track={"cnt":14,"pnt":14,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
-cmd key m
-cmd key s
-rng rn2(12)=8 @mcalcmove mon.c:1164
-rng rn2(70)=13 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(73)=48 @moveloop_core allmain.c:360
-hero moves=16 props=[[2,0,0,352321536],[23,0,0,85],[44,262144,0,0]] track={"cnt":15,"pnt":15,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
-cmd key m
-cmd key s
-rng rn2(12)=0 @mcalcmove mon.c:1164
-rng rn2(70)=8 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(73)=12 @moveloop_core allmain.c:360
-mon 75 movement=12
-hero moves=17 props=[[2,0,0,352321536],[23,0,0,84],[44,262144,0,0]] track={"cnt":16,"pnt":16,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
-cmd key m
-cmd key s
-rng rnd(20)=15 @resist_conflict mondata.c:1612
-rng rn2(5)=2 @distfleeck monmove.c:538
-rng rnd(20)=4 @resist_conflict mondata.c:1612
-rng rn2(32)=23 @m_move monmove.c:1963
-rng rn2(5)=3 @distfleeck monmove.c:538
-rng rn2(12)=2 @mcalcmove mon.c:1164
-rng rn2(70)=61 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(73)=68 @moveloop_core allmain.c:360
-mon 75 x=10 mtrack=[[11,5],[12,5],[13,5],[0,0]]
-hero moves=18 props=[[2,0,0,352321536],[23,0,0,83],[44,262144,0,0]] track={"cnt":17,"pnt":17,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
-cmd key m
-cmd key s
-rng rnd(20)=20 @resist_conflict mondata.c:1612
-rng rn2(5)=3 @distfleeck monmove.c:538
-rng rnd(20)=15 @resist_conflict mondata.c:1612
-rng rn2(32)=11 @m_move monmove.c:1963
-rng rn2(5)=2 @distfleeck monmove.c:538
-rng rn2(12)=0 @mcalcmove mon.c:1164
-rng rn2(70)=26 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(73)=24 @moveloop_core allmain.c:360
-mon 75 x=9 mtrack=[[10,5],[11,5],[12,5],[13,5]]
-hero moves=19 props=[[2,0,0,352321536],[23,0,0,82],[44,262144,0,0]] track={"cnt":18,"pnt":18,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
-cmd key m
-cmd key s
-rng rnd(20)=5 @resist_conflict mondata.c:1612
-rng rn2(5)=0 @distfleeck monmove.c:538
-rng rnd(20)=18 @resist_conflict mondata.c:1612
-rng rn2(32)=19 @m_move monmove.c:1963
-rng rn2(5)=2 @distfleeck monmove.c:538
-rng rnd(20)=16 @mattacku mhitu.c:810
+rng rnd(20)=19 @resist_conflict mondata.c:1610
+rng rn2(5)=2 @distfleeck monmove.c:539
+rng rnd(20)=6 @resist_conflict mondata.c:1610
+rng rn2(28)=13 @m_move monmove.c:1966
+rng rn2(5)=3 @distfleeck monmove.c:539
+rng rnd(20)=17 @mattacku mhitu.c:810
 rng d(1,4)=4 @hitmu mhitu.c:1191
-rng rn2(10)=8 @mhitm_mgc_atk_negated uhitm.c:87
-word rndmonnam "hairnet devil" code=- @ x_monnam(do_name.c:952)
-msg The hairnet devil touches you!
-msg You don't feel very well.
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=1 @mhitm_knockback uhitm.c:5269
-rng rn2(12)=2 @mcalcmove mon.c:1164
-rng rn2(70)=0 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(2)=1 @exercise attrib.c:509
-rng rn2(100)=83 @regen_hp allmain.c:662
-rng rn2(19)=16 @exercise attrib.c:509
-rng rn2(2)=0 @exercise attrib.c:509
-rng rn2(73)=33 @moveloop_core allmain.c:360
-hero hp=1996 moves=20 dkillers=[[22,0,"green slime"]] props=[[2,0,0,352321536],[22,0,0,9],[23,0,0,81],[44,262144,0,0]] track={"cnt":19,"pnt":19,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
-cmd key m
-cmd key s
-rng rnd(20)=18 @resist_conflict mondata.c:1612
-rng rn2(5)=4 @distfleeck monmove.c:538
-rng rnd(20)=2 @resist_conflict mondata.c:1612
-rng rn2(32)=11 @m_move monmove.c:1963
-rng rn2(5)=2 @distfleeck monmove.c:538
-rng rnd(20)=4 @mattacku mhitu.c:810
-rng d(1,4)=3 @hitmu mhitu.c:1191
-rng rn2(10)=3 @mhitm_mgc_atk_negated uhitm.c:87
-word rndmonnam "ettin mummy" code=- @ x_monnam(do_name.c:952)
-msg The ettin mummy touches you!
-msg Yuck!
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=0 @mhitm_knockback uhitm.c:5269
-rng rn2(12)=3 @mcalcmove mon.c:1164
-rng rn2(70)=25 @maybe_generate_rnd_mon allmain.c:166
-word hcolor "infrared" @ slime_dialogue(timeout.c:414)
-msg You are turning a little infrared.
-rng rn2(2)=1 @exercise attrib.c:509
-rng rn2(100)=20 @regen_hp allmain.c:662
-rng rn2(73)=0 @moveloop_core allmain.c:360
-rng rnd(3)=1 @moveloop_core allmain.c:361
-mon 75 mhp=16
-hero hp=1993 moves=21 props=[[2,0,0,352321536],[22,0,0,8],[23,0,0,80],[44,262144,0,0]] track={"cnt":20,"pnt":20,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
-cmd key m
-cmd key s
-rng rnd(20)=2 @resist_conflict mondata.c:1612
-rng rn2(5)=3 @distfleeck monmove.c:538
-rng rnd(20)=3 @resist_conflict mondata.c:1612
-rng rn2(32)=31 @m_move monmove.c:1963
-rng rn2(5)=3 @distfleeck monmove.c:538
-rng rnd(20)=6 @mattacku mhitu.c:810
-rng d(1,4)=3 @hitmu mhitu.c:1191
 rng rn2(10)=1 @mhitm_mgc_atk_negated uhitm.c:87
-word rndmonnam "leocrotta" code=- @ x_monnam(do_name.c:952)
-msg The leocrotta touches you!
+word rndmonnam "cobra" code=- @ x_monnam(do_name.c:961)
+msg The cobra touches you!
 msg Yuck!
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=2 @mhitm_knockback uhitm.c:5269
-rng rn2(12)=8 @mcalcmove mon.c:1164
-rng rn2(70)=62 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(2)=0 @exercise attrib.c:509
-rng rn2(100)=71 @regen_hp allmain.c:662
-rng rn2(73)=61 @moveloop_core allmain.c:360
-mon 75 movement=0
-hero hp=1990 moves=22 props=[[2,0,0,352321536],[22,0,0,7],[23,0,0,79],[44,262144,0,0]] track={"cnt":21,"pnt":21,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
-cmd key m
-cmd key s
-rng rn2(12)=5 @mcalcmove mon.c:1164
-rng rn2(70)=52 @maybe_generate_rnd_mon allmain.c:166
-msg Your limbs are getting oozy.
-rng rn2(2)=1 @exercise attrib.c:509
-rng rn2(100)=70 @regen_hp allmain.c:662
-rng rn2(73)=21 @moveloop_core allmain.c:360
-mon 75 movement=12
-hero moves=23 props=[[2,0,0,352321536],[22,0,0,6],[23,0,0,78],[44,262144,0,0]] track={"cnt":22,"pnt":22,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
-cmd key m
-cmd key s
-rng rnd(20)=9 @resist_conflict mondata.c:1612
-rng rn2(5)=4 @distfleeck monmove.c:538
-rng rnd(20)=12 @resist_conflict mondata.c:1612
-rng rn2(32)=20 @m_move monmove.c:1963
-rng rn2(5)=2 @distfleeck monmove.c:538
-rng rnd(20)=18 @mattacku mhitu.c:810
-rng d(1,4)=2 @hitmu mhitu.c:1191
-rng rn2(10)=1 @mhitm_mgc_atk_negated uhitm.c:87
-word rndmonnam "genetic engineer" code=- @ x_monnam(do_name.c:952)
-msg The genetic engineer touches you!
-msg Yuck!
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=5 @mhitm_knockback uhitm.c:5269
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=4 @mhitm_knockback uhitm.c:5286
+rng rnd(20)=17 @resist_conflict mondata.c:1610
+rng rn2(5)=3 @distfleeck monmove.c:539
+rng rnd(20)=10 @resist_conflict mondata.c:1610
+rng rn2(28)=19 @m_move monmove.c:1966
+rng rn2(5)=4 @distfleeck monmove.c:539
+rng rnd(20)=1 @mattacku mhitu.c:916
+rng d(1,6)=4 @hitmu mhitu.c:1191
+word rndmonnam "siren" code=- @ x_monnam(do_name.c:961)
+msg The siren hits!
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=2 @mhitm_knockback uhitm.c:5286
+rng rn2(12)=4 @mcalcmove mon.c:1164
 rng rn2(12)=2 @mcalcmove mon.c:1164
-rng rn2(70)=42 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(2)=0 @exercise attrib.c:509
-rng rn2(100)=9 @regen_hp allmain.c:662
-rng rn2(73)=63 @moveloop_core allmain.c:360
-hero hp=1989 moves=24 props=[[2,0,0,352321536],[22,0,0,5],[23,0,0,77],[44,262144,0,0]] track={"cnt":23,"pnt":23,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
-cmd key m
-cmd key s
-rng rnd(20)=10 @resist_conflict mondata.c:1612
-rng rn2(5)=4 @distfleeck monmove.c:538
-rng rnd(20)=4 @resist_conflict mondata.c:1612
-rng rn2(32)=24 @m_move monmove.c:1963
-rng rn2(5)=2 @distfleeck monmove.c:538
-rng rnd(20)=5 @mattacku mhitu.c:810
-rng d(1,4)=4 @hitmu mhitu.c:1191
-rng rn2(10)=9 @mhitm_mgc_atk_negated uhitm.c:87
-word rndmonnam "gnome zombie" code=- @ x_monnam(do_name.c:952)
-msg The gnome zombie touches you!
-msg Yuck!
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=0 @mhitm_knockback uhitm.c:5269
-rng rn2(12)=9 @mcalcmove mon.c:1164
-rng rn2(70)=6 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=45 @maybe_generate_rnd_mon allmain.c:175
 msg Your skin begins to peel away.
 rng rn2(2)=0 @exercise attrib.c:509
-rng rn2(100)=4 @regen_hp allmain.c:662
+rng rn2(100)=65 @regen_hp allmain.c:684
+rng rn2(79)=66 @moveloop_core allmain.c:376
+hero hp=1981 moves=17 props=[[2,0,0,352321536],[22,0,0,4],[23,0,0,84],[44,262144,0,0]] track={"cnt":16,"pnt":16,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+cmd key m
+cmd key s
+rng rnd(20)=15 @resist_conflict mondata.c:1610
+rng rn2(5)=4 @distfleeck monmove.c:539
+rng rnd(20)=9 @resist_conflict mondata.c:1610
+rng rn2(28)=12 @m_move monmove.c:1966
+rng rn2(5)=3 @distfleeck monmove.c:539
+rng rnd(20)=5 @mattacku mhitu.c:810
+rng d(1,4)=1 @hitmu mhitu.c:1191
+rng rn2(10)=6 @mhitm_mgc_atk_negated uhitm.c:87
+word rndmonnam "stray tab" code=- @ x_monnam(do_name.c:961)
+msg The stray tab touches you!
+msg Yuck!
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=1 @mhitm_knockback uhitm.c:5286
+rng rnd(20)=19 @resist_conflict mondata.c:1610
+rng rn2(5)=0 @distfleeck monmove.c:539
+rng rnd(20)=18 @resist_conflict mondata.c:1610
+rng rn2(28)=10 @m_move monmove.c:1966
+rng rn2(5)=3 @distfleeck monmove.c:539
+rng rnd(20)=5 @mattacku mhitu.c:916
+rng d(1,6)=3 @hitmu mhitu.c:1191
+word rndmonnam "aligned proctor" code=- @ x_monnam(do_name.c:961)
+msg The aligned proctor hits!
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=4 @mhitm_knockback uhitm.c:5286
+rng rn2(12)=2 @mcalcmove mon.c:1164
+rng rn2(12)=2 @mcalcmove mon.c:1164
+rng rn2(70)=53 @maybe_generate_rnd_mon allmain.c:175
 rng rn2(2)=0 @exercise attrib.c:509
-rng rn2(73)=13 @moveloop_core allmain.c:360
-mon 75 movement=0
-hero hp=1986 moves=25 props=[[2,0,0,352321536],[22,0,0,4],[23,0,0,76],[44,262144,0,0]] track={"cnt":24,"pnt":24,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+rng rn2(100)=2 @regen_hp allmain.c:684
+rng rn2(79)=19 @moveloop_core allmain.c:376
+hero hp=1978 moves=18 props=[[2,0,0,352321536],[22,0,0,3],[23,0,0,83],[44,262144,0,0]] track={"cnt":17,"pnt":17,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
 cmd key m
 cmd key s
-rng rn2(12)=1 @mcalcmove mon.c:1164
-rng rn2(70)=31 @maybe_generate_rnd_mon allmain.c:166
+rng rnd(20)=4 @resist_conflict mondata.c:1610
+rng rnd(20)=20 @mattackm mhitm.c:447
+word rndmonnam "harpy" code=- @ x_monnam(do_name.c:961)
+word rndmonnam "ice devil" code=- @ x_monnam(do_name.c:961)
+msg The harpy misses the ice devil.
+rng rn2(3)=0 @passivemm mhitm.c:1371
+rng rn2(5)=3 @distfleeck monmove.c:539
+rng rnd(20)=13 @resist_conflict mondata.c:1610
+rng rn2(28)=19 @m_move monmove.c:1966
+rng rn2(5)=0 @distfleeck monmove.c:539
+rng rnd(20)=10 @mattacku mhitu.c:810
+rng d(1,4)=1 @hitmu mhitu.c:1191
+rng rn2(10)=2 @mhitm_mgc_atk_negated uhitm.c:87
+word rndmonnam "verbal jabberwock" code=- @ x_monnam(do_name.c:961)
+msg The verbal jabberwock touches you!
+msg Yuck!
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=3 @mhitm_knockback uhitm.c:5286
+rng rnd(20)=19 @resist_conflict mondata.c:1610
+rng rn2(5)=4 @distfleeck monmove.c:539
+rng rnd(20)=7 @resist_conflict mondata.c:1610
+rng rn2(28)=11 @m_move monmove.c:1966
+rng rn2(5)=3 @distfleeck monmove.c:539
+rng rnd(20)=6 @mattacku mhitu.c:916
+rng d(1,6)=5 @hitmu mhitu.c:1191
+word rndmonnam "ettin mummy" code=- @ x_monnam(do_name.c:961)
+msg The ettin mummy hits!
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=3 @mhitm_knockback uhitm.c:5286
+rng rn2(12)=5 @mcalcmove mon.c:1164
+rng rn2(12)=11 @mcalcmove mon.c:1164
+rng rn2(70)=69 @maybe_generate_rnd_mon allmain.c:175
+word rndmonnam "fir elemental" code=- @ slime_dialogue(timeout.c:416)
+msg You are turning into a fir elemental.
+rng rn2(2)=0 @exercise attrib.c:509
+rng rn2(100)=28 @regen_hp allmain.c:684
+rng rn2(79)=4 @moveloop_core allmain.c:376
+mon 59 mlstmv=18
+mon 53 movement=0
+hero hp=1972 moves=19 props=[[2,0,0,352321536],[22,0,0,2],[23,0,0,82],[44,262144,0,0]] track={"cnt":18,"pnt":18,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+cmd key m
+cmd key s
+rng rnd(20)=2 @resist_conflict mondata.c:1610
+rng rnd(20)=4 @mattackm mhitm.c:447
+word rndmonnam "Aleax" code=- @ x_monnam(do_name.c:961)
+word rndmonnam "baluchitherium" code=- @ x_monnam(do_name.c:961)
+msg The Aleax touches the baluchitherium.
+rng d(1,4)=2 @mdamagem mhitm.c:1031
+rng rn2(10)=5 @mhitm_mgc_atk_negated uhitm.c:87
+rng rn2(4)=0 @mhitm_ad_slim uhitm.c:3595
+word rndmonnam "xeroc" code=- @ x_monnam(do_name.c:961)
+word hcolor "infra-pink" @ muse_unslime(muse.c:3141)
+msg The xeroc starts turning infra-pink.
+word rndmonnam "stain vortex" code=- @ x_monnam(do_name.c:961)
+msg The stain vortex reads a scroll!
+rng rn2(3)=2 @muse_unslime muse.c:3186
+msg Boom!
+word rndmonnam "Christmas-tree monster" code=- @ x_monnam(do_name.c:961)
+msg The Christmas-tree monster is caught in the tower of flame!
+rng rn2(5)=4 @destroy_items zap.c:6049
+rng rn2(5)=2 @burnarmor trap.c:113
+rng rn2(5)=0 @burnarmor trap.c:113
+rng rn2(5)=3 @burnarmor trap.c:113
+rng rn2(5)=1 @burnarmor trap.c:113
+rng rn2(108)=4 @resist zap.c:6192
+word rndmonnam "tapeworm" code=- @ x_monnam(do_name.c:961)
+msg The tapeworm is caught in the tower of flame!
+rng rn2(5)=2 @destroy_items zap.c:6049
+rng rn2(5)=2 @burnarmor trap.c:113
+rng rn2(5)=1 @burnarmor trap.c:113
+rng rn2(104)=65 @resist zap.c:6192
+msg You are caught in the tower of flame!
+msg The slime that covers you is burned away!
+rng rn2(5)=4 @burnarmor trap.c:113
+rng rn2(5)=3 @burnarmor trap.c:113
+rng rn2(5)=1 @burnarmor trap.c:113
+rng rn2(5)=4 @destroy_items zap.c:6049
+rng rn2(2)=0 @exercise attrib.c:509
+word rndmonnam "aardvark" code=- @ x_monnam(do_name.c:961)
+msg The aardvark's slime is burned away!
+rng rn2(19)=4 @exercise attrib.c:509
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=5 @mhitm_knockback uhitm.c:5286
+rng rn2(3)=1 @passivemm mhitm.c:1371
+rng rn2(4)=3 @fightm mhitm.c:163
+rng rn2(12)=2 @fightm mhitm.c:163
+rng rn2(12)=0 @mcalcmove mon.c:1164
+rng rn2(12)=0 @mcalcmove mon.c:1164
+rng rn2(70)=47 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=59 @regen_hp allmain.c:684
+rng rn2(19)=16 @exercise attrib.c:509
 rng rn2(2)=1 @exercise attrib.c:509
-rng rn2(100)=25 @regen_hp allmain.c:662
-rng rn2(73)=50 @moveloop_core allmain.c:360
-mon 75 movement=12
-hero moves=26 props=[[2,0,0,352321536],[22,0,0,3],[23,0,0,75],[44,262144,0,0]] track={"cnt":25,"pnt":25,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+rng rn2(79)=61 @moveloop_core allmain.c:376
+mon 59 mhp=13 mlstmv=19
+mon 53 mhp=5 mlstmv=19 minvent=[]
+hero hp=1969 moves=20 dkillers=[] props=[[2,0,0,352321536],[23,0,0,81],[44,262144,0,0]] track={"cnt":19,"pnt":19,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
 cmd key m
 cmd key s
-rng rnd(20)=16 @resist_conflict mondata.c:1612
-rng rn2(5)=2 @distfleeck monmove.c:538
-rng rnd(20)=16 @resist_conflict mondata.c:1612
-rng rn2(32)=9 @m_move monmove.c:1963
-rng rn2(5)=0 @distfleeck monmove.c:538
-rng rnd(20)=12 @mattacku mhitu.c:810
+rng rnd(20)=8 @resist_conflict mondata.c:1610
+rng rn2(5)=2 @distfleeck monmove.c:539
+rng rnd(20)=7 @resist_conflict mondata.c:1610
+rng rn2(28)=2 @m_move monmove.c:1966
+rng rn2(5)=2 @distfleeck monmove.c:539
+rng rnd(20)=1 @mattacku mhitu.c:810
 rng d(1,4)=2 @hitmu mhitu.c:1191
-rng rn2(10)=4 @mhitm_mgc_atk_negated uhitm.c:87
-word rndmonnam "giant mimic" code=- @ x_monnam(do_name.c:952)
+rng rn2(10)=7 @mhitm_mgc_atk_negated uhitm.c:87
+word rndmonnam "phoenix" code=- @ x_monnam(do_name.c:961)
+msg The phoenix touches you!
+msg You don't feel very well.
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=5 @mhitm_knockback uhitm.c:5286
+rng rn2(12)=0 @mcalcmove mon.c:1164
+rng rn2(12)=9 @mcalcmove mon.c:1164
+rng rn2(70)=48 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(2)=0 @exercise attrib.c:509
+rng rn2(100)=4 @regen_hp allmain.c:684
+rng rn2(79)=36 @moveloop_core allmain.c:376
+mon 59 mhp=14
+mon 53 mhp=6
+hero hp=1968 moves=21 dkillers=[[22,0,"green slime"]] props=[[2,0,0,352321536],[22,0,0,9],[23,0,0,80],[44,262144,0,0]] track={"cnt":20,"pnt":20,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+cmd key m
+cmd key s
+rng rnd(20)=13 @resist_conflict mondata.c:1610
+rng rn2(5)=2 @distfleeck monmove.c:539
+rng rnd(20)=13 @resist_conflict mondata.c:1610
+rng rn2(28)=2 @m_move monmove.c:1966
+rng rn2(5)=0 @distfleeck monmove.c:539
+rng rnd(20)=18 @mattacku mhitu.c:810
+rng d(1,4)=4 @hitmu mhitu.c:1191
+rng rn2(10)=6 @mhitm_mgc_atk_negated uhitm.c:87
+word rndmonnam "giant mimic" code=- @ x_monnam(do_name.c:961)
 msg The giant mimic touches you!
 msg Yuck!
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=2 @mhitm_knockback uhitm.c:5269
-rng rn2(12)=10 @mcalcmove mon.c:1164
-rng rn2(70)=17 @maybe_generate_rnd_mon allmain.c:166
-word rndmonnam "human zombie" code=- @ slime_dialogue(timeout.c:416)
-msg You are turning into a human zombie.
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=5 @mhitm_knockback uhitm.c:5286
+rng rn2(12)=6 @mcalcmove mon.c:1164
+rng rn2(12)=8 @mcalcmove mon.c:1164
+rng rn2(70)=28 @maybe_generate_rnd_mon allmain.c:175
+word hcolor "salty" @ slime_dialogue(timeout.c:414)
+msg You are turning a little salty.
 rng rn2(2)=0 @exercise attrib.c:509
-rng rn2(100)=94 @regen_hp allmain.c:662
-rng rn2(73)=16 @moveloop_core allmain.c:360
-mon 75 movement=0
-hero hp=1984 moves=27 props=[[2,0,0,352321536],[22,0,0,2],[23,0,0,74],[44,262144,0,0]] track={"cnt":26,"pnt":26,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+rng rn2(100)=57 @regen_hp allmain.c:684
+rng rn2(79)=64 @moveloop_core allmain.c:376
+mon 59 movement=0
+hero hp=1964 moves=22 props=[[2,0,0,352321536],[22,0,0,8],[23,0,0,79],[44,262144,0,0]] track={"cnt":21,"pnt":21,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+cmd key m
+cmd key s
+rng rn2(12)=2 @mcalcmove mon.c:1164
+rng rn2(12)=2 @mcalcmove mon.c:1164
+rng rn2(70)=12 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(2)=0 @exercise attrib.c:509
+rng rn2(100)=42 @regen_hp allmain.c:684
+rng rn2(79)=61 @moveloop_core allmain.c:376
+mon 59 movement=12
+mon 53 movement=12
+hero moves=23 props=[[2,0,0,352321536],[22,0,0,7],[23,0,0,78],[44,262144,0,0]] track={"cnt":22,"pnt":22,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+cmd key m
+cmd key s
+rng rnd(20)=2 @resist_conflict mondata.c:1610
+rng rnd(20)=19 @mattackm mhitm.c:447
+word rndmonnam "black pudding" code=- @ x_monnam(do_name.c:961)
+word rndmonnam "iron piercer" code=- @ x_monnam(do_name.c:961)
+msg The black pudding misses the iron piercer.
+rng rn2(3)=0 @passivemm mhitm.c:1371
+rng rn2(5)=0 @distfleeck monmove.c:539
+rng rnd(20)=19 @resist_conflict mondata.c:1610
+rng rn2(28)=24 @m_move monmove.c:1966
+rng rn2(5)=4 @distfleeck monmove.c:539
+rng rnd(20)=6 @mattacku mhitu.c:810
+rng d(1,4)=4 @hitmu mhitu.c:1191
+rng rn2(10)=9 @mhitm_mgc_atk_negated uhitm.c:87
+word rndmonnam "tengu" code=- @ x_monnam(do_name.c:961)
+msg The tengu touches you!
+msg Yuck!
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=2 @mhitm_knockback uhitm.c:5286
+rng rnd(20)=2 @resist_conflict mondata.c:1610
+rng rnd(20)=20 @mattackm mhitm.c:447
+word rndmonnam "walking disk drive" code=- @ x_monnam(do_name.c:961)
+word rndmonnam "gnome king" code=- @ x_monnam(do_name.c:961)
+msg The walking disk drive misses the gnome king.
+rng rn2(3)=1 @passivemm mhitm.c:1371
+rng rn2(5)=0 @distfleeck monmove.c:539
+rng rnd(20)=11 @resist_conflict mondata.c:1610
+rng rn2(28)=22 @m_move monmove.c:1966
+rng rn2(5)=1 @distfleeck monmove.c:539
+rng rnd(20)=9 @mattacku mhitu.c:916
+rng d(1,6)=4 @hitmu mhitu.c:1191
+word rndmonnam "gnome zombie" code=- @ x_monnam(do_name.c:961)
+msg The gnome zombie hits!
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=0 @mhitm_knockback uhitm.c:5286
+rng rn2(12)=5 @mcalcmove mon.c:1164
+rng rn2(12)=6 @mcalcmove mon.c:1164
+rng rn2(70)=50 @maybe_generate_rnd_mon allmain.c:175
+msg Your limbs are getting oozy.
+rng rn2(2)=0 @exercise attrib.c:509
+rng rn2(100)=11 @regen_hp allmain.c:684
+rng rn2(79)=77 @moveloop_core allmain.c:376
+mon 59 mlstmv=23
+mon 53 movement=0 mlstmv=23
+hero hp=1957 moves=24 props=[[2,0,0,352321536],[22,0,0,6],[23,0,0,77],[44,262144,0,0]] track={"cnt":23,"pnt":23,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+cmd key m
+cmd key s
+rng rnd(20)=13 @resist_conflict mondata.c:1610
+rng rn2(5)=4 @distfleeck monmove.c:539
+rng rnd(20)=6 @resist_conflict mondata.c:1610
+rng rn2(28)=20 @m_move monmove.c:1966
+rng rn2(5)=0 @distfleeck monmove.c:539
+rng rnd(20)=15 @mattacku mhitu.c:810
+rng d(1,4)=4 @hitmu mhitu.c:1191
+rng rn2(10)=8 @mhitm_mgc_atk_negated uhitm.c:87
+word rndmonnam "master lichen" code=- @ x_monnam(do_name.c:961)
+msg The master lichen touches you!
+msg Yuck!
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=4 @mhitm_knockback uhitm.c:5286
+rng rn2(12)=5 @mcalcmove mon.c:1164
+rng rn2(12)=2 @mcalcmove mon.c:1164
+rng rn2(70)=6 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(2)=0 @exercise attrib.c:509
+rng rn2(100)=97 @regen_hp allmain.c:684
+rng rn2(2)=1 @exercise attrib.c:509
+rng rn2(79)=36 @moveloop_core allmain.c:376
+mon 53 movement=12
+hero hp=1953 moves=25 props=[[2,0,0,352321536],[22,0,0,5],[23,0,0,76],[44,262144,0,0]] track={"cnt":24,"pnt":24,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+cmd key m
+cmd key s
+rng rnd(20)=11 @resist_conflict mondata.c:1610
+rng rn2(5)=4 @distfleeck monmove.c:539
+rng rnd(20)=15 @resist_conflict mondata.c:1610
+rng rn2(28)=3 @m_move monmove.c:1966
+rng rn2(5)=2 @distfleeck monmove.c:539
+rng rnd(20)=15 @mattacku mhitu.c:810
+rng d(1,4)=1 @hitmu mhitu.c:1191
+rng rn2(10)=5 @mhitm_mgc_atk_negated uhitm.c:87
+word rndmonnam "freezing sphere" code=- @ x_monnam(do_name.c:961)
+msg The freezing sphere touches you!
+msg Yuck!
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=1 @mhitm_knockback uhitm.c:5286
+rng rnd(20)=20 @resist_conflict mondata.c:1610
+rng rn2(5)=4 @distfleeck monmove.c:539
+rng rnd(20)=16 @resist_conflict mondata.c:1610
+rng rn2(28)=14 @m_move monmove.c:1966
+rng rn2(5)=0 @distfleeck monmove.c:539
+rng rnd(20)=10 @mattacku mhitu.c:916
+rng d(1,6)=5 @hitmu mhitu.c:1191
+word rndmonnam "cobra" code=- @ x_monnam(do_name.c:961)
+msg The cobra hits!
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=2 @mhitm_knockback uhitm.c:5286
+rng rn2(12)=11 @mcalcmove mon.c:1164
+rng rn2(12)=10 @mcalcmove mon.c:1164
+rng rn2(70)=57 @maybe_generate_rnd_mon allmain.c:175
+msg Your skin begins to peel away.
+rng rn2(2)=1 @exercise attrib.c:509
+rng rn2(100)=79 @regen_hp allmain.c:684
+rng rn2(79)=3 @moveloop_core allmain.c:376
+mon 59 movement=0
+mon 53 movement=0
+hero hp=1947 moves=26 props=[[2,0,0,352321536],[22,0,0,4],[23,0,0,75],[44,262144,0,0]] track={"cnt":25,"pnt":25,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+cmd key m
+cmd key s
+rng rn2(12)=7 @mcalcmove mon.c:1164
+rng rn2(12)=3 @mcalcmove mon.c:1164
+rng rn2(70)=8 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(2)=0 @exercise attrib.c:509
+rng rn2(100)=17 @regen_hp allmain.c:684
+rng rn2(79)=27 @moveloop_core allmain.c:376
+mon 53 movement=12
+hero moves=27 props=[[2,0,0,352321536],[22,0,0,3],[23,0,0,74],[44,262144,0,0]] track={"cnt":26,"pnt":26,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}

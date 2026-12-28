@@ -77,8 +77,8 @@ ask What do you want to put on? [a or ?*]
 cmd yn a
 msg You are now wearing a towel around your head.
 msg You can't see any more.
-rng rn2(70)=22 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(73)=43 @moveloop_core allmain.c:360
+rng rn2(70)=22 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(73)=43 @moveloop_core allmain.c:376
 hero moves=2 props=[[2,0,0,352321536],[15,524288,0,0]] track={"cnt":1,"pnt":1,"sq":[[10,5]]} hero_seq=17 pack=[{"o_id":52,"otyp":234,"quan":1,"spe":0,"corpsenm":-1,"owt":5,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":524288,"invlet":97}]
 cmd key a
 ask What do you want to use or apply? [a or ?*]

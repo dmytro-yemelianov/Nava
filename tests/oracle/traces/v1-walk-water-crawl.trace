@@ -77,25 +77,25 @@ cmd key l
 word hliquid "pink slime" @ waterbody_name(pager.c:585)
 msg You fall into the deep pink slime!
 msg You sink like the Titanic.
-rng rn2(8)=1 @rnd_nextto_goodpos trap.c:4959
-rng rn2(7)=6 @rnd_nextto_goodpos trap.c:4959
-rng rn2(6)=3 @rnd_nextto_goodpos trap.c:4959
-rng rn2(5)=3 @rnd_nextto_goodpos trap.c:4959
-rng rn2(4)=1 @rnd_nextto_goodpos trap.c:4959
-rng rn2(3)=1 @rnd_nextto_goodpos trap.c:4959
-rng rn2(2)=0 @rnd_nextto_goodpos trap.c:4959
-rng rn2(1)=0 @rnd_nextto_goodpos trap.c:4959
-word hliquid "water" @ drown(trap.c:5162)
+rng rn2(8)=1 @rnd_nextto_goodpos trap.c:4977
+rng rn2(7)=6 @rnd_nextto_goodpos trap.c:4977
+rng rn2(6)=3 @rnd_nextto_goodpos trap.c:4977
+rng rn2(5)=3 @rnd_nextto_goodpos trap.c:4977
+rng rn2(4)=1 @rnd_nextto_goodpos trap.c:4977
+rng rn2(3)=1 @rnd_nextto_goodpos trap.c:4977
+rng rn2(2)=0 @rnd_nextto_goodpos trap.c:4977
+rng rn2(1)=0 @rnd_nextto_goodpos trap.c:4977
+word hliquid "water" @ drown(trap.c:5180)
 msg You try to crawl out of the water.
 msg Pheew!  That was close.
-rng rn2(70)=26 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(85)=34 @moveloop_core allmain.c:360
+rng rn2(70)=26 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(85)=34 @moveloop_core allmain.c:376
 hero x=11 y=4 moves=2 ux0=11 uy0=5 props=[[2,0,0,352321536],[23,0,0,99]] track={"cnt":1,"pnt":1,"sq":[[11,4]]}
 cmd key s
-rng rn2(70)=65 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(85)=21 @moveloop_core allmain.c:360
+rng rn2(70)=65 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(85)=21 @moveloop_core allmain.c:376
 hero moves=3 props=[[2,0,0,352321536],[23,0,0,98]] track={"cnt":2,"pnt":2,"sq":[[11,4],[11,4]]}
 cmd key s
-rng rn2(70)=61 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(85)=16 @moveloop_core allmain.c:360
+rng rn2(70)=61 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(85)=16 @moveloop_core allmain.c:376
 hero moves=4 props=[[2,0,0,352321536],[23,0,0,97]] track={"cnt":3,"pnt":3,"sq":[[11,4],[11,4],[11,4]]}

@@ -221,12 +221,12 @@ fn before_the_log(name: &str, w: &mut SimulationWorld) {
 }
 
 /// Whether her kit had taught her the scroll that she writes, which no line tells: C asks her
-/// luck only for a type she does not know (write.c:321). The engine's own kit taught her others.
+/// luck only for a type she does not know (write.c:322). The engine's own kit taught her others.
 // C: write.c dowrite
 fn written_type(name: &str, trace: &str, w: &mut SimulationWorld) {
     let writes = |l: &String| l.starts_with("line ") && l.ends_with("identify");
     if script(name).iter().any(writes) && trace.contains("\ncmd line ") {
-        let known = !trace.contains("@dowrite write.c:321");
+        let known = !trace.contains("@dowrite write.c:322");
         w.set_oc_name_known(K::SCR_IDENTIFY, known);
     }
 }

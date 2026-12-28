@@ -24,13 +24,14 @@
 # debug_flags: mongen=on hunger=off
 # seed: 3469493408
 # now: 1797163200
+# script-hash: 814544b255fb2afe
 # end-St: 18/01
 # end-Dx: 11
 # end-Co: 18
 # end-In: 8
 # end-Wi: 11
 # end-Ch: 8
-# end-hp: 270
+# end-hp: 126
 # end-hpmax: 900
 # end-pw: 496
 # end-pwmax: 496
@@ -38,7 +39,7 @@
 # end-exp: 0
 # end-dlvl: 1
 # end-nutrition: 900
-# end-moves: 30
+# end-moves: 41
 # end-luck: 0
 # end-encumbrance: Unencumbered
 level begin dnum=0 dlevel=1 depth=1 ledger=1 cols=80 rows=21 nroom=0 flags={"noteleport":0,"hardfloor":0,"nommap":0,"shortsighted":0,"has_temple":0,"has_shop":0,"has_vault":0,"has_zoo":0,"has_court":0,"has_morgue":0,"has_beehive":0,"has_barracks":0,"has_swamp":0,"has_town":0,"sokoban_rules":0,"is_maze_lev":0,"is_cavernous_lev":0,"arboreal":0,"rndmongen":0,"deathdrops":1,"graveyard":0,"noautosearch":0,"fumaroles":0,"stormy":0,"temperature":0,"nfountains":0,"nsinks":0,"debug_mongen":0} special={"rogue":0,"water":0,"air":0,"fire":0,"earth":0,"astral":0,"stronghold":0,"knox":0,"medusa":0,"oracle":0,"valley":0,"sanctum":0,"wiz1":0,"bigroom":0,"juiblex":0,"mineend":0,"sokoban":0,"endgame":0,"hell":0,"quest":0,"mines":0,"wtower":0,"vtower":0,"invocation":0}
@@ -70,98 +71,102 @@ level stair 70,18 up=1 ladder=0 to=7,5 traversed=0
 level floor
 level regions n=0 list=[]
 level timers n=0 list=[]
-mon 87 mnum=342 species=342 cham=-1 x=11 y=5 mux=0 muy=0 mhp=60 mhpmax=60 m_lev=4 movement=0 mtame=0 mpeaceful=0 malign=1 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] female=1 meverseen=1 minvent=[{"o_id":105,"otyp":38,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"oartifact":8,"blessed":1,"oname":"Magicbane"}]
-hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=19 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=106 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=0 ux0=36 uy0=7 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=500 uenmax=500 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 multi=0 mon_moving=0 int=8 wis=11 dex=11 con=18 cha=8 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[2,0,0,352321536]] track={"cnt":0,"pnt":0,"sq":[]} spells=[] skills=[[1,2,4,20],[3,1,4,0],[4,1,3,0],[5,1,3,0],[6,1,3,0],[7,1,4,0],[8,1,4,0],[9,1,2,0],[14,1,4,0],[15,1,2,0],[16,1,3,0],[17,2,4,20],[18,1,2,0],[19,1,3,0],[21,1,2,0],[28,1,2,0],[33,1,2,0],[35,1,4,0],[36,1,3,0],[37,1,3,0]] weaponslots=0 skillsadvanced=0 mh=0 mhmax=0 mtimedone=0 ulevelmax=1 macurr=[0,0,0,0,0,0] mamax=[0,0,0,0,0,0] amax=[19,8,11,11,18,8] uhpinc=[16] ueninc=[2] uspellprot=0 usptime=0 uspmtime=0 ugifts=0 lastinvnr=51 pack=[]
+mon 73 mnum=342 species=342 cham=-1 x=11 y=5 mux=0 muy=0 mhp=60 mhpmax=60 m_lev=4 movement=0 mtame=0 mpeaceful=0 malign=1 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] female=1 meverseen=1 minvent=[{"o_id":91,"otyp":38,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"oartifact":8,"oname":"Magicbane"}]
+hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=19 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=92 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=0 ux0=57 uy0=18 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=500 uenmax=500 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 multi=0 mon_moving=0 int=8 wis=11 dex=11 con=18 cha=8 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[2,0,0,352321536]] track={"cnt":0,"pnt":0,"sq":[]} spells=[] skills=[[1,2,4,20],[3,1,4,0],[4,1,3,0],[5,1,3,0],[6,1,3,0],[7,1,4,0],[8,1,4,0],[9,1,2,0],[14,1,4,0],[15,1,2,0],[16,1,3,0],[17,2,4,20],[18,1,2,0],[19,1,3,0],[21,1,2,0],[28,1,2,0],[33,1,2,0],[35,1,4,0],[36,1,3,0],[37,1,3,0]] weaponslots=0 skillsadvanced=0 mh=0 mhmax=0 mtimedone=0 ulevelmax=1 macurr=[0,0,0,0,0,0] mamax=[0,0,0,0,0,0] amax=[19,8,11,11,18,8] uhpinc=[16] ueninc=[2] uspellprot=0 usptime=0 uspmtime=0 ugifts=0 lastinvnr=51 umconf=0 pack=[]
 vitals 342 born=1 died=0 flags=0
 cmd key m
 cmd key .
-rng rn2(12)=4 @mcalcmove mon.c:1164
-rng rn2(70)=2 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(73)=62 @moveloop_core allmain.c:360
-mon 87 movement=12
+rng rn2(12)=8 @mcalcmove mon.c:1164
+rng rn2(70)=65 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(73)=27 @moveloop_core allmain.c:376
+mon 73 movement=12
 hero moves=2 track={"cnt":1,"pnt":1,"sq":[[10,5]]}
 cmd key m
 cmd key .
-rng rn2(5)=4 @distfleeck monmove.c:538
+rng rn2(5)=2 @distfleeck monmove.c:539
 msg The skirmisher wields an athame named Magicbane!
 rng rnd(3)=2 @spec_abon artifact.c:1085
 msg The skirmisher swings her athame named Magicbane.
-rng rnd(21)=15 @mattacku mhitu.c:916
+rng rnd(21)=9 @mattacku mhitu.c:916
 rng d(1,8)=8 @hitmu mhitu.c:1191
 rng rnd(4)=2 @dmgval weapon.c:265
 rng rnd(4)=4 @spec_dbon artifact.c:1107
 msg The skirmisher hits!
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=2 @mhitm_knockback uhitm.c:5269
-rng rn2(12)=10 @mcalcmove mon.c:1164
-rng rn2(70)=49 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=77 @regen_hp allmain.c:662
-rng rn2(73)=25 @moveloop_core allmain.c:360
-mon 87 mux=10 muy=5 weapon_check=1 mw=105 minvent=[{"o_id":105,"otyp":38,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"oartifact":8,"blessed":1,"dknown":1,"owornmask":256,"oname":"Magicbane"}]
-hero hp=886 moves=3 track={"cnt":2,"pnt":2,"sq":[[10,5],[10,5]]}
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=5 @mhitm_knockback uhitm.c:5286
+rng rn2(12)=2 @mcalcmove mon.c:1164
+rng rn2(70)=58 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=10 @regen_hp allmain.c:684
+rng rn2(73)=57 @moveloop_core allmain.c:376
+mon 73 mux=10 muy=5 weapon_check=1 mw=91 minvent=[{"o_id":91,"otyp":38,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"oartifact":8,"dknown":1,"owornmask":256,"oname":"Magicbane"}]
+hero hp=887 moves=3 track={"cnt":2,"pnt":2,"sq":[[10,5],[10,5]]}
 cmd key m
 cmd key .
-rng rn2(5)=1 @distfleeck monmove.c:538
+rng rn2(5)=2 @distfleeck monmove.c:539
 rng rnd(3)=2 @spec_abon artifact.c:1085
 msg The skirmisher swings her athame named Magicbane.
-rng rnd(20)=19 @mattacku mhitu.c:916
-rng d(1,8)=8 @hitmu mhitu.c:1191
+rng rnd(20)=12 @mattacku mhitu.c:916
+rng d(1,8)=4 @hitmu mhitu.c:1191
 rng rnd(4)=3 @dmgval weapon.c:265
-rng rnd(4)=1 @spec_dbon artifact.c:1107
+rng rnd(4)=4 @spec_dbon artifact.c:1107
 msg The skirmisher hits!
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=4 @mhitm_knockback uhitm.c:5269
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=2 @mhitm_knockback uhitm.c:5286
 rng rnd(3)=1 @spec_abon artifact.c:1085
 msg The skirmisher swings her athame named Magicbane.
-rng rnd(21)=21 @mattacku mhitu.c:916
-rng d(1,8)=5 @hitmu mhitu.c:1191
+rng rnd(21)=20 @mattacku mhitu.c:916
+rng d(1,8)=3 @hitmu mhitu.c:1191
 rng rnd(4)=1 @dmgval weapon.c:265
-rng rnd(4)=2 @spec_dbon artifact.c:1107
+rng rnd(4)=1 @spec_dbon artifact.c:1107
 msg The skirmisher hits again!
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=5 @mhitm_knockback uhitm.c:5269
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=3 @mhitm_knockback uhitm.c:5286
 rng rn2(12)=10 @mcalcmove mon.c:1164
-rng rn2(70)=43 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=14 @regen_hp allmain.c:662
-rng rn2(73)=17 @moveloop_core allmain.c:360
-hero hp=867 moves=4 track={"cnt":3,"pnt":3,"sq":[[10,5],[10,5],[10,5]]}
+rng rn2(70)=45 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=10 @regen_hp allmain.c:684
+rng rn2(73)=8 @moveloop_core allmain.c:376
+hero hp=872 moves=4 track={"cnt":3,"pnt":3,"sq":[[10,5],[10,5],[10,5]]}
 cmd key m
 cmd key .
-rng rn2(5)=3 @distfleeck monmove.c:538
-rng rnd(3)=2 @spec_abon artifact.c:1085
-msg The skirmisher swings her athame named Magicbane.
-rng rnd(20)=7 @mattacku mhitu.c:916
-rng d(1,8)=7 @hitmu mhitu.c:1191
-rng rnd(4)=1 @dmgval weapon.c:265
-rng rnd(4)=3 @spec_dbon artifact.c:1107
-rng rn2(11)=3 @Mb_hit artifact.c:1277
-rng rnd(4)=4 @Mb_hit artifact.c:1287
-rng rnd(4)=3 @Mb_hit artifact.c:1290
-msg The magic-absorbing blade stuns you!
-rng rn2(12)=4 @Mb_hit artifact.c:1400
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=2 @mhitm_knockback uhitm.c:5269
+rng rn2(5)=4 @distfleeck monmove.c:539
 rng rnd(3)=3 @spec_abon artifact.c:1085
 msg The skirmisher swings her athame named Magicbane.
-rng rnd(21)=16 @mattacku mhitu.c:916
-rng d(1,8)=8 @hitmu mhitu.c:1191
-rng rnd(4)=1 @dmgval weapon.c:265
+rng rnd(20)=9 @mattacku mhitu.c:916
+rng d(1,8)=2 @hitmu mhitu.c:1191
+rng rnd(4)=3 @dmgval weapon.c:265
 rng rnd(4)=3 @spec_dbon artifact.c:1107
 msg The skirmisher hits!
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=1 @mhitm_knockback uhitm.c:5269
-rng rn2(12)=4 @mcalcmove mon.c:1164
-rng rn2(70)=10 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=69 @regen_hp allmain.c:662
-rng rn2(2)=0 @exercise attrib.c:509
-rng rn2(73)=29 @moveloop_core allmain.c:360
-hero hp=837 moves=5 props=[[2,0,0,352321536],[13,0,0,2]] track={"cnt":4,"pnt":4,"sq":[[10,5],[10,5],[10,5],[10,5]]}
-cmd key m
-cmd key .
-rng rn2(5)=0 @distfleeck monmove.c:538
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=0 @mhitm_knockback uhitm.c:5286
 rng rnd(3)=1 @spec_abon artifact.c:1085
 msg The skirmisher swings her athame named Magicbane.
-rng rnd(20)=5 @mattacku mhitu.c:916
+rng rnd(21)=10 @mattacku mhitu.c:916
+rng d(1,8)=7 @hitmu mhitu.c:1191
+rng rnd(4)=1 @dmgval weapon.c:265
+rng rnd(4)=1 @spec_dbon artifact.c:1107
+msg The skirmisher hits again!
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=2 @mhitm_knockback uhitm.c:5286
+rng rn2(12)=9 @mcalcmove mon.c:1164
+rng rn2(70)=1 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=56 @regen_hp allmain.c:684
+rng rn2(73)=5 @moveloop_core allmain.c:376
+hero hp=855 moves=5 track={"cnt":4,"pnt":4,"sq":[[10,5],[10,5],[10,5],[10,5]]}
+cmd key m
+cmd key .
+rng rn2(5)=2 @distfleeck monmove.c:539
+rng rnd(3)=2 @spec_abon artifact.c:1085
+msg The skirmisher swings her athame named Magicbane.
+rng rnd(20)=13 @mattacku mhitu.c:916
+rng d(1,8)=5 @hitmu mhitu.c:1191
+rng rnd(4)=2 @dmgval weapon.c:265
+rng rnd(4)=3 @spec_dbon artifact.c:1107
+msg The skirmisher hits!
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=1 @mhitm_knockback uhitm.c:5286
+rng rnd(3)=1 @spec_abon artifact.c:1085
+msg The skirmisher swings her athame named Magicbane.
+rng rnd(21)=6 @mattacku mhitu.c:916
 rng d(1,8)=1 @hitmu mhitu.c:1191
 rng rnd(4)=1 @dmgval weapon.c:265
 rng rnd(4)=4 @spec_dbon artifact.c:1107
@@ -170,738 +175,1013 @@ rng rnd(4)=2 @Mb_hit artifact.c:1287
 rng rnd(4)=4 @Mb_hit artifact.c:1290
 msg The magic-absorbing blade stuns you!
 rng rn2(12)=8 @Mb_hit artifact.c:1400
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=5 @mhitm_knockback uhitm.c:5269
-rng rnd(3)=1 @spec_abon artifact.c:1085
-msg The skirmisher swings her athame named Magicbane.
-rng rnd(21)=14 @mattacku mhitu.c:916
-rng d(1,8)=1 @hitmu mhitu.c:1191
-rng rnd(4)=3 @dmgval weapon.c:265
-rng rnd(4)=2 @spec_dbon artifact.c:1107
-msg The skirmisher hits!
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=4 @mhitm_knockback uhitm.c:5269
-rng rn2(12)=2 @mcalcmove mon.c:1164
-rng rn2(70)=40 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=54 @regen_hp allmain.c:662
-rng rn2(73)=17 @moveloop_core allmain.c:360
-hero hp=819 moves=6 props=[[2,0,0,352321536],[13,0,0,4]] track={"cnt":5,"pnt":5,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5]]}
-cmd key m
-cmd key .
-rng rn2(5)=4 @distfleeck monmove.c:538
-rng rnd(3)=1 @spec_abon artifact.c:1085
-msg The skirmisher swings her athame named Magicbane.
-rng rnd(20)=15 @mattacku mhitu.c:916
-rng d(1,8)=4 @hitmu mhitu.c:1191
-rng rnd(4)=4 @dmgval weapon.c:265
-rng rnd(4)=2 @spec_dbon artifact.c:1107
-msg The skirmisher hits!
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=1 @mhitm_knockback uhitm.c:5269
-rng rnd(3)=1 @spec_abon artifact.c:1085
-msg The skirmisher swings her athame named Magicbane.
-rng rnd(21)=19 @mattacku mhitu.c:916
-rng d(1,8)=1 @hitmu mhitu.c:1191
-rng rnd(4)=4 @dmgval weapon.c:265
-rng rnd(4)=2 @spec_dbon artifact.c:1107
-msg The skirmisher hits again!
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=4 @mhitm_knockback uhitm.c:5269
-rng rn2(12)=8 @mcalcmove mon.c:1164
-rng rn2(70)=0 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=0 @regen_hp allmain.c:662
-rng rn2(73)=19 @moveloop_core allmain.c:360
-hero hp=803 moves=7 props=[[2,0,0,352321536],[13,0,0,3]] track={"cnt":6,"pnt":6,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
-cmd key m
-cmd key .
-rng rn2(5)=1 @distfleeck monmove.c:538
-rng rnd(3)=1 @spec_abon artifact.c:1085
-msg The skirmisher swings her athame named Magicbane.
-rng rnd(20)=14 @mattacku mhitu.c:916
-rng d(1,8)=8 @hitmu mhitu.c:1191
-rng rnd(4)=1 @dmgval weapon.c:265
-rng rnd(4)=2 @spec_dbon artifact.c:1107
-msg The skirmisher hits!
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=3 @mhitm_knockback uhitm.c:5269
-rng rnd(3)=2 @spec_abon artifact.c:1085
-msg The skirmisher swings her athame named Magicbane.
-rng rnd(21)=15 @mattacku mhitu.c:916
-rng d(1,8)=3 @hitmu mhitu.c:1191
-rng rnd(4)=1 @dmgval weapon.c:265
-rng rnd(4)=2 @spec_dbon artifact.c:1107
-msg The skirmisher hits again!
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=3 @mhitm_knockback uhitm.c:5269
-rng rn2(12)=0 @mcalcmove mon.c:1164
-rng rn2(70)=31 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=38 @regen_hp allmain.c:662
-rng rn2(73)=37 @moveloop_core allmain.c:360
-hero hp=786 moves=8 props=[[2,0,0,352321536],[13,0,0,2]] track={"cnt":7,"pnt":7,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
-cmd key m
-cmd key .
-rng rn2(5)=2 @distfleeck monmove.c:538
-rng rnd(3)=1 @spec_abon artifact.c:1085
-msg The skirmisher swings her athame named Magicbane.
-rng rnd(20)=8 @mattacku mhitu.c:916
-rng d(1,8)=2 @hitmu mhitu.c:1191
-rng rnd(4)=3 @dmgval weapon.c:265
-rng rnd(4)=3 @spec_dbon artifact.c:1107
-rng rn2(11)=6 @Mb_hit artifact.c:1277
-rng rnd(4)=2 @Mb_hit artifact.c:1287
-rng rnd(4)=2 @Mb_hit artifact.c:1290
-msg The magic-absorbing blade stuns you!
-rng rn2(12)=3 @Mb_hit artifact.c:1400
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=0 @mhitm_knockback uhitm.c:5269
-rng rnd(3)=3 @spec_abon artifact.c:1085
-msg The skirmisher swings her athame named Magicbane.
-rng rnd(21)=12 @mattacku mhitu.c:916
-rng d(1,8)=8 @hitmu mhitu.c:1191
-rng rnd(4)=3 @dmgval weapon.c:265
-rng rnd(4)=2 @spec_dbon artifact.c:1107
-msg The skirmisher hits!
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=0 @mhitm_knockback uhitm.c:5269
-rng rn2(12)=3 @mcalcmove mon.c:1164
-rng rn2(70)=17 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=57 @regen_hp allmain.c:662
-rng rn2(73)=4 @moveloop_core allmain.c:360
-hero hp=761 moves=9 props=[[2,0,0,352321536],[13,0,0,4]] track={"cnt":8,"pnt":8,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
-cmd key m
-cmd key .
-rng rn2(5)=2 @distfleeck monmove.c:538
-rng rnd(3)=1 @spec_abon artifact.c:1085
-msg The skirmisher swings her athame named Magicbane.
-rng rnd(20)=1 @mattacku mhitu.c:916
-rng d(1,8)=4 @hitmu mhitu.c:1191
-rng rnd(4)=4 @dmgval weapon.c:265
-rng rnd(4)=2 @spec_dbon artifact.c:1107
-rng rn2(11)=4 @Mb_hit artifact.c:1277
-rng rnd(4)=3 @Mb_hit artifact.c:1287
-rng rnd(4)=2 @Mb_hit artifact.c:1290
-rng rnd(4)=2 @Mb_hit artifact.c:1294
-rng rnd(4)=1 @Mb_hit artifact.c:1298
-msg The magic-absorbing blade cancels you!
-msg You lose magical energy!
-rng rn2(12)=4 @Mb_hit artifact.c:1400
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=2 @mhitm_knockback uhitm.c:5269
-rng rnd(3)=3 @spec_abon artifact.c:1085
-msg The skirmisher swings her athame named Magicbane.
-rng rnd(21)=6 @mattacku mhitu.c:916
-rng d(1,8)=6 @hitmu mhitu.c:1191
-rng rnd(4)=1 @dmgval weapon.c:265
-rng rnd(4)=2 @spec_dbon artifact.c:1107
-rng rn2(11)=5 @Mb_hit artifact.c:1277
-rng rnd(4)=4 @Mb_hit artifact.c:1287
-rng rnd(4)=4 @Mb_hit artifact.c:1290
-msg The magic-absorbing blade stuns you!
-rng rn2(12)=6 @Mb_hit artifact.c:1400
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=2 @mhitm_knockback uhitm.c:5269
-rng rn2(12)=11 @mcalcmove mon.c:1164
-rng rn2(70)=38 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=28 @regen_hp allmain.c:662
-rng rn2(19)=18 @exercise attrib.c:509
-rng rn2(2)=0 @exercise attrib.c:509
-rng rn2(73)=22 @moveloop_core allmain.c:360
-hero hp=726 moves=10 uen=499 uenmax=499 props=[[2,0,0,352321536],[13,0,0,6]] track={"cnt":9,"pnt":9,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
-cmd key m
-cmd key .
-rng rn2(5)=1 @distfleeck monmove.c:538
-rng rnd(3)=3 @spec_abon artifact.c:1085
-msg The skirmisher swings her athame named Magicbane.
-rng rnd(20)=19 @mattacku mhitu.c:916
-rng d(1,8)=1 @hitmu mhitu.c:1191
-rng rnd(4)=4 @dmgval weapon.c:265
-rng rnd(4)=4 @spec_dbon artifact.c:1107
-msg The skirmisher hits!
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=2 @mhitm_knockback uhitm.c:5269
-rng rnd(3)=1 @spec_abon artifact.c:1085
-msg The skirmisher swings her athame named Magicbane.
-rng rnd(21)=14 @mattacku mhitu.c:916
-rng d(1,8)=4 @hitmu mhitu.c:1191
-rng rnd(4)=4 @dmgval weapon.c:265
-rng rnd(4)=4 @spec_dbon artifact.c:1107
-msg The skirmisher hits again!
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=4 @mhitm_knockback uhitm.c:5269
-rng rn2(12)=4 @mcalcmove mon.c:1164
-rng rn2(70)=35 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=94 @regen_hp allmain.c:662
-rng rn2(73)=40 @moveloop_core allmain.c:360
-hero hp=705 moves=11 props=[[2,0,0,352321536],[13,0,0,5]] track={"cnt":10,"pnt":10,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
-cmd key m
-cmd key .
-rng rn2(5)=2 @distfleeck monmove.c:538
-rng rnd(3)=3 @spec_abon artifact.c:1085
-msg The skirmisher swings her athame named Magicbane.
-rng rnd(20)=18 @mattacku mhitu.c:916
-rng d(1,8)=2 @hitmu mhitu.c:1191
-rng rnd(4)=4 @dmgval weapon.c:265
-rng rnd(4)=3 @spec_dbon artifact.c:1107
-msg The skirmisher hits!
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=2 @mhitm_knockback uhitm.c:5269
-rng rnd(3)=3 @spec_abon artifact.c:1085
-msg The skirmisher swings her athame named Magicbane.
-rng rnd(21)=7 @mattacku mhitu.c:916
-rng d(1,8)=8 @hitmu mhitu.c:1191
-rng rnd(4)=4 @dmgval weapon.c:265
-rng rnd(4)=4 @spec_dbon artifact.c:1107
-rng rn2(11)=2 @Mb_hit artifact.c:1277
-rng rnd(4)=1 @Mb_hit artifact.c:1287
-rng rnd(4)=1 @Mb_hit artifact.c:1290
-msg The magic-absorbing blade stuns you!
-rng rn2(12)=10 @Mb_hit artifact.c:1400
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=5 @mhitm_knockback uhitm.c:5269
-rng rn2(12)=2 @mcalcmove mon.c:1164
-rng rn2(70)=41 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=93 @regen_hp allmain.c:662
-rng rn2(73)=38 @moveloop_core allmain.c:360
-hero hp=678 moves=12 props=[[2,0,0,352321536],[13,0,0,7]] track={"cnt":11,"pnt":11,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
-cmd key m
-cmd key .
-rng rn2(5)=1 @distfleeck monmove.c:538
-rng rnd(3)=3 @spec_abon artifact.c:1085
-msg The skirmisher swings her athame named Magicbane.
-rng rnd(20)=18 @mattacku mhitu.c:916
-rng d(1,8)=1 @hitmu mhitu.c:1191
-rng rnd(4)=2 @dmgval weapon.c:265
-rng rnd(4)=3 @spec_dbon artifact.c:1107
-msg The skirmisher hits!
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=5 @mhitm_knockback uhitm.c:5269
-rng rnd(3)=3 @spec_abon artifact.c:1085
-msg The skirmisher swings her athame named Magicbane.
-rng rnd(21)=4 @mattacku mhitu.c:916
-rng d(1,8)=4 @hitmu mhitu.c:1191
-rng rnd(4)=2 @dmgval weapon.c:265
-rng rnd(4)=2 @spec_dbon artifact.c:1107
-rng rn2(11)=1 @Mb_hit artifact.c:1277
-rng rnd(4)=1 @Mb_hit artifact.c:1287
-rng rnd(4)=2 @Mb_hit artifact.c:1290
-rng rnd(4)=2 @Mb_hit artifact.c:1294
-msg The magic-absorbing blade scares you!
-rng rn2(12)=0 @Mb_hit artifact.c:1400
-msg You are confused.
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=5 @mhitm_knockback uhitm.c:5269
-rng rn2(12)=10 @mcalcmove mon.c:1164
-rng rn2(70)=66 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=59 @regen_hp allmain.c:662
-rng rn2(73)=32 @moveloop_core allmain.c:360
-rng rn2(5)=1 @distfleeck monmove.c:538
-rng rnd(3)=1 @spec_abon artifact.c:1085
-msg The skirmisher swings her athame named Magicbane.
-rng rnd(20)=11 @mattacku mhitu.c:916
-rng d(1,8)=4 @hitmu mhitu.c:1191
-rng rnd(4)=3 @dmgval weapon.c:265
-rng rnd(4)=4 @spec_dbon artifact.c:1107
-msg The skirmisher hits!
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=5 @mhitm_knockback uhitm.c:5269
-rng rnd(3)=1 @spec_abon artifact.c:1085
-msg The skirmisher swings her athame named Magicbane.
-rng rnd(21)=7 @mattacku mhitu.c:916
-rng d(1,8)=3 @hitmu mhitu.c:1191
-rng rnd(4)=1 @dmgval weapon.c:265
-rng rnd(4)=1 @spec_dbon artifact.c:1107
-rng rn2(11)=5 @Mb_hit artifact.c:1277
-rng rnd(4)=3 @Mb_hit artifact.c:1287
-rng rnd(4)=2 @Mb_hit artifact.c:1290
-msg The magic-absorbing blade stuns you!
-rng rn2(12)=3 @Mb_hit artifact.c:1400
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=2 @mhitm_knockback uhitm.c:5269
-rng rn2(12)=11 @mcalcmove mon.c:1164
-rng rn2(70)=45 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=0 @regen_hp allmain.c:662
-rng rn2(73)=4 @moveloop_core allmain.c:360
-rng rn2(31)=0 @moveloop_core allmain.c:415
-rng rn2(5)=1 @distfleeck monmove.c:538
-rng rnd(3)=2 @spec_abon artifact.c:1085
-msg The skirmisher swings her athame named Magicbane.
-rng rnd(20)=6 @mattacku mhitu.c:916
-rng d(1,8)=4 @hitmu mhitu.c:1191
-rng rnd(4)=1 @dmgval weapon.c:265
-rng rnd(4)=4 @spec_dbon artifact.c:1107
-rng rn2(11)=5 @Mb_hit artifact.c:1277
-rng rnd(4)=4 @Mb_hit artifact.c:1287
-rng rnd(4)=1 @Mb_hit artifact.c:1290
-msg The magic-absorbing blade stuns you!
-rng rn2(12)=5 @Mb_hit artifact.c:1400
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=5 @mhitm_knockback uhitm.c:5269
-rng rnd(3)=3 @spec_abon artifact.c:1085
-msg The skirmisher swings her athame named Magicbane.
-rng rnd(21)=7 @mattacku mhitu.c:916
-rng d(1,8)=7 @hitmu mhitu.c:1191
-rng rnd(4)=3 @dmgval weapon.c:265
-rng rnd(4)=1 @spec_dbon artifact.c:1107
-rng rn2(11)=7 @Mb_hit artifact.c:1277
-rng rnd(4)=1 @Mb_hit artifact.c:1287
-rng rnd(4)=2 @Mb_hit artifact.c:1290
-msg The magic-absorbing blade stuns you!
-rng rn2(12)=2 @Mb_hit artifact.c:1400
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=2 @mhitm_knockback uhitm.c:5269
-rng rn2(12)=11 @mcalcmove mon.c:1164
-rng rn2(70)=35 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=29 @regen_hp allmain.c:662
-rng rn2(2)=0 @exercise attrib.c:509
-rng rn2(2)=0 @exercise attrib.c:509
-rng rn2(73)=46 @moveloop_core allmain.c:360
-hero hp=611 moves=15 props=[[2,0,0,352321536],[13,0,0,13],[14,0,0,1]] track={"cnt":14,"pnt":14,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
-cmd key m
-cmd key .
-rng rn2(5)=1 @distfleeck monmove.c:538
-rng rnd(3)=3 @spec_abon artifact.c:1085
-msg The skirmisher swings her athame named Magicbane.
-rng rnd(20)=5 @mattacku mhitu.c:916
-rng d(1,8)=8 @hitmu mhitu.c:1191
-rng rnd(4)=3 @dmgval weapon.c:265
-rng rnd(4)=1 @spec_dbon artifact.c:1107
-rng rn2(11)=6 @Mb_hit artifact.c:1277
-rng rnd(4)=1 @Mb_hit artifact.c:1287
-rng rnd(4)=4 @Mb_hit artifact.c:1290
-msg The magic-absorbing blade stuns you!
-rng rn2(12)=4 @Mb_hit artifact.c:1400
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=1 @mhitm_knockback uhitm.c:5269
-rng rnd(3)=2 @spec_abon artifact.c:1085
-msg The skirmisher swings her athame named Magicbane.
-rng rnd(21)=13 @mattacku mhitu.c:916
-rng d(1,8)=3 @hitmu mhitu.c:1191
-rng rnd(4)=2 @dmgval weapon.c:265
-rng rnd(4)=4 @spec_dbon artifact.c:1107
-msg The skirmisher hits again!
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=1 @mhitm_knockback uhitm.c:5269
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=5 @mhitm_knockback uhitm.c:5286
 rng rn2(12)=9 @mcalcmove mon.c:1164
-rng rn2(70)=24 @maybe_generate_rnd_mon allmain.c:166
-msg You feel less confused now.
-rng rn2(100)=91 @regen_hp allmain.c:662
-rng rn2(73)=13 @moveloop_core allmain.c:360
-hero hp=585 moves=16 props=[[2,0,0,352321536],[13,0,0,15]] track={"cnt":15,"pnt":15,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+rng rn2(70)=6 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=12 @regen_hp allmain.c:684
+rng rn2(73)=40 @moveloop_core allmain.c:376
+hero hp=834 moves=6 props=[[2,0,0,352321536],[13,0,0,2]] track={"cnt":5,"pnt":5,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5]]}
 cmd key m
 cmd key .
-rng rn2(5)=1 @distfleeck monmove.c:538
-rng rnd(3)=3 @spec_abon artifact.c:1085
-msg The skirmisher swings her athame named Magicbane.
-rng rnd(20)=13 @mattacku mhitu.c:916
-rng d(1,8)=6 @hitmu mhitu.c:1191
-rng rnd(4)=4 @dmgval weapon.c:265
-rng rnd(4)=1 @spec_dbon artifact.c:1107
-msg The skirmisher hits!
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=2 @mhitm_knockback uhitm.c:5269
+rng rn2(5)=2 @distfleeck monmove.c:539
 rng rnd(3)=2 @spec_abon artifact.c:1085
-msg The skirmisher swings her athame named Magicbane.
-rng rnd(21)=17 @mattacku mhitu.c:916
-rng d(1,8)=8 @hitmu mhitu.c:1191
-rng rnd(4)=2 @dmgval weapon.c:265
-rng rnd(4)=3 @spec_dbon artifact.c:1107
-msg The skirmisher hits again!
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=2 @mhitm_knockback uhitm.c:5269
-rng rn2(12)=1 @mcalcmove mon.c:1164
-rng rn2(70)=40 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=28 @regen_hp allmain.c:662
-rng rn2(73)=30 @moveloop_core allmain.c:360
-hero hp=561 moves=17 props=[[2,0,0,352321536],[13,0,0,14]] track={"cnt":16,"pnt":16,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
-cmd key m
-cmd key .
-rng rn2(5)=3 @distfleeck monmove.c:538
-rng rnd(3)=1 @spec_abon artifact.c:1085
-msg The skirmisher swings her athame named Magicbane.
-rng rnd(20)=2 @mattacku mhitu.c:916
-rng d(1,8)=5 @hitmu mhitu.c:1191
-rng rnd(4)=1 @dmgval weapon.c:265
-rng rnd(4)=2 @spec_dbon artifact.c:1107
-rng rn2(11)=7 @Mb_hit artifact.c:1277
-rng rnd(4)=1 @Mb_hit artifact.c:1287
-rng rnd(4)=4 @Mb_hit artifact.c:1290
-rng rnd(4)=1 @Mb_hit artifact.c:1294
-rng rnd(4)=2 @Mb_hit artifact.c:1298
-msg The magic-absorbing blade cancels you!
-msg You lose magical energy!
-rng rn2(12)=11 @Mb_hit artifact.c:1400
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=3 @mhitm_knockback uhitm.c:5269
-rng rnd(3)=3 @spec_abon artifact.c:1085
-msg The skirmisher swings her athame named Magicbane.
-rng rnd(21)=15 @mattacku mhitu.c:916
-rng d(1,8)=7 @hitmu mhitu.c:1191
-rng rnd(4)=3 @dmgval weapon.c:265
-rng rnd(4)=1 @spec_dbon artifact.c:1107
-msg The skirmisher hits!
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=4 @mhitm_knockback uhitm.c:5269
-rng rn2(12)=2 @mcalcmove mon.c:1164
-rng rn2(70)=39 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=11 @regen_hp allmain.c:662
-rng rn2(73)=47 @moveloop_core allmain.c:360
-hero hp=535 moves=18 uen=498 uenmax=498 props=[[2,0,0,352321536],[13,0,0,13]] track={"cnt":17,"pnt":17,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
-cmd key m
-cmd key .
-rng rn2(5)=0 @distfleeck monmove.c:538
-rng rnd(3)=2 @spec_abon artifact.c:1085
-msg The skirmisher swings her athame named Magicbane.
-rng rnd(20)=7 @mattacku mhitu.c:916
-rng d(1,8)=5 @hitmu mhitu.c:1191
-rng rnd(4)=2 @dmgval weapon.c:265
-rng rnd(4)=2 @spec_dbon artifact.c:1107
-rng rn2(11)=8 @Mb_hit artifact.c:1277
-rng rnd(4)=2 @Mb_hit artifact.c:1287
-rng rnd(4)=2 @Mb_hit artifact.c:1290
-msg The magic-absorbing blade stuns you!
-rng rn2(12)=1 @Mb_hit artifact.c:1400
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=5 @mhitm_knockback uhitm.c:5269
-rng rnd(3)=2 @spec_abon artifact.c:1085
-msg The skirmisher swings her athame named Magicbane.
-rng rnd(21)=15 @mattacku mhitu.c:916
-rng d(1,8)=1 @hitmu mhitu.c:1191
-rng rnd(4)=4 @dmgval weapon.c:265
-rng rnd(4)=1 @spec_dbon artifact.c:1107
-msg The skirmisher hits!
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=5 @mhitm_knockback uhitm.c:5269
-rng rn2(12)=6 @mcalcmove mon.c:1164
-rng rn2(70)=33 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=87 @regen_hp allmain.c:662
-rng rn2(73)=4 @moveloop_core allmain.c:360
-hero hp=516 moves=19 props=[[2,0,0,352321536],[13,0,0,15]] track={"cnt":18,"pnt":18,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
-cmd key m
-cmd key .
-rng rn2(5)=2 @distfleeck monmove.c:538
-rng rnd(3)=1 @spec_abon artifact.c:1085
-msg The skirmisher swings her athame named Magicbane.
-rng rnd(20)=5 @mattacku mhitu.c:916
-rng d(1,8)=3 @hitmu mhitu.c:1191
-rng rnd(4)=1 @dmgval weapon.c:265
-rng rnd(4)=4 @spec_dbon artifact.c:1107
-rng rn2(11)=8 @Mb_hit artifact.c:1277
-rng rnd(4)=2 @Mb_hit artifact.c:1287
-rng rnd(4)=4 @Mb_hit artifact.c:1290
-msg The magic-absorbing blade stuns you!
-rng rn2(12)=4 @Mb_hit artifact.c:1400
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=4 @mhitm_knockback uhitm.c:5269
-rng rnd(3)=1 @spec_abon artifact.c:1085
-msg The skirmisher swings her athame named Magicbane.
-rng rnd(21)=8 @mattacku mhitu.c:916
-rng d(1,8)=7 @hitmu mhitu.c:1191
-rng rnd(4)=4 @dmgval weapon.c:265
-rng rnd(4)=1 @spec_dbon artifact.c:1107
-rng rn2(11)=2 @Mb_hit artifact.c:1277
-rng rnd(4)=1 @Mb_hit artifact.c:1287
-rng rnd(4)=3 @Mb_hit artifact.c:1290
-msg The magic-absorbing blade stuns you!
-rng rn2(12)=6 @Mb_hit artifact.c:1400
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=2 @mhitm_knockback uhitm.c:5269
-rng rn2(12)=0 @mcalcmove mon.c:1164
-rng rn2(70)=15 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=32 @regen_hp allmain.c:662
-rng rn2(19)=13 @exercise attrib.c:509
-rng rn2(2)=1 @exercise attrib.c:509
-rng rn2(73)=40 @moveloop_core allmain.c:360
-hero hp=486 moves=20 props=[[2,0,0,352321536],[13,0,0,20]] track={"cnt":19,"pnt":19,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
-cmd key m
-cmd key .
-rng rn2(5)=0 @distfleeck monmove.c:538
-rng rnd(3)=3 @spec_abon artifact.c:1085
-msg The skirmisher swings her athame named Magicbane.
-rng rnd(20)=18 @mattacku mhitu.c:916
-rng d(1,8)=1 @hitmu mhitu.c:1191
-rng rnd(4)=4 @dmgval weapon.c:265
-rng rnd(4)=2 @spec_dbon artifact.c:1107
-msg The skirmisher hits!
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=5 @mhitm_knockback uhitm.c:5269
-rng rnd(3)=2 @spec_abon artifact.c:1085
-msg The skirmisher swings her athame named Magicbane.
-rng rnd(21)=5 @mattacku mhitu.c:916
-rng d(1,8)=2 @hitmu mhitu.c:1191
-rng rnd(4)=4 @dmgval weapon.c:265
-rng rnd(4)=3 @spec_dbon artifact.c:1107
-rng rn2(11)=6 @Mb_hit artifact.c:1277
-rng rnd(4)=1 @Mb_hit artifact.c:1287
-rng rnd(4)=1 @Mb_hit artifact.c:1290
-msg The magic-absorbing blade stuns you!
-rng rn2(12)=9 @Mb_hit artifact.c:1400
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=5 @mhitm_knockback uhitm.c:5269
-rng rn2(12)=9 @mcalcmove mon.c:1164
-rng rn2(70)=44 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=19 @regen_hp allmain.c:662
-rng rn2(73)=39 @moveloop_core allmain.c:360
-hero hp=468 moves=21 props=[[2,0,0,352321536],[13,0,0,22]] track={"cnt":20,"pnt":20,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
-cmd key m
-cmd key .
-rng rn2(5)=4 @distfleeck monmove.c:538
-rng rnd(3)=3 @spec_abon artifact.c:1085
-msg The skirmisher swings her athame named Magicbane.
-rng rnd(20)=10 @mattacku mhitu.c:916
-rng d(1,8)=2 @hitmu mhitu.c:1191
-rng rnd(4)=1 @dmgval weapon.c:265
-rng rnd(4)=1 @spec_dbon artifact.c:1107
-msg The skirmisher hits!
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=2 @mhitm_knockback uhitm.c:5269
-rng rnd(3)=3 @spec_abon artifact.c:1085
-msg The skirmisher swings her athame named Magicbane.
-rng rnd(21)=6 @mattacku mhitu.c:916
-rng d(1,8)=2 @hitmu mhitu.c:1191
-rng rnd(4)=3 @dmgval weapon.c:265
-rng rnd(4)=4 @spec_dbon artifact.c:1107
-rng rn2(11)=10 @Mb_hit artifact.c:1277
-rng rnd(4)=1 @Mb_hit artifact.c:1287
-rng rnd(4)=1 @Mb_hit artifact.c:1290
-msg The magic-absorbing blade stuns you!
-rng rn2(12)=10 @Mb_hit artifact.c:1400
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=2 @mhitm_knockback uhitm.c:5269
-rng rn2(12)=0 @mcalcmove mon.c:1164
-rng rn2(70)=37 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=45 @regen_hp allmain.c:662
-rng rn2(73)=47 @moveloop_core allmain.c:360
-hero hp=453 moves=22 props=[[2,0,0,352321536],[13,0,0,24]] track={"cnt":21,"pnt":21,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
-cmd key m
-cmd key .
-rng rn2(5)=0 @distfleeck monmove.c:538
-rng rnd(3)=1 @spec_abon artifact.c:1085
-msg The skirmisher swings her athame named Magicbane.
-rng rnd(20)=2 @mattacku mhitu.c:916
-rng d(1,8)=4 @hitmu mhitu.c:1191
-rng rnd(4)=3 @dmgval weapon.c:265
-rng rnd(4)=1 @spec_dbon artifact.c:1107
-rng rn2(11)=10 @Mb_hit artifact.c:1277
-rng rnd(4)=1 @Mb_hit artifact.c:1287
-rng rnd(4)=4 @Mb_hit artifact.c:1290
-rng rnd(4)=2 @Mb_hit artifact.c:1294
-rng rnd(4)=1 @Mb_hit artifact.c:1298
-msg The magic-absorbing blade cancels you!
-msg You lose magical energy!
-rng rn2(12)=5 @Mb_hit artifact.c:1400
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=1 @mhitm_knockback uhitm.c:5269
-rng rnd(3)=3 @spec_abon artifact.c:1085
-msg The skirmisher swings her athame named Magicbane.
-rng rnd(21)=13 @mattacku mhitu.c:916
-rng d(1,8)=3 @hitmu mhitu.c:1191
-rng rnd(4)=4 @dmgval weapon.c:265
-rng rnd(4)=2 @spec_dbon artifact.c:1107
-msg The skirmisher hits again!
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=2 @mhitm_knockback uhitm.c:5269
-rng rn2(12)=1 @mcalcmove mon.c:1164
-rng rn2(70)=60 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=94 @regen_hp allmain.c:662
-rng rn2(73)=65 @moveloop_core allmain.c:360
-hero hp=428 moves=23 uen=497 uenmax=497 props=[[2,0,0,352321536],[13,0,0,23]] track={"cnt":22,"pnt":22,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
-cmd key m
-cmd key .
-rng rn2(5)=3 @distfleeck monmove.c:538
-rng rnd(3)=3 @spec_abon artifact.c:1085
-msg The skirmisher swings her athame named Magicbane.
-rng rnd(20)=6 @mattacku mhitu.c:916
-rng d(1,8)=5 @hitmu mhitu.c:1191
-rng rnd(4)=4 @dmgval weapon.c:265
-rng rnd(4)=1 @spec_dbon artifact.c:1107
-rng rn2(11)=5 @Mb_hit artifact.c:1277
-rng rnd(4)=3 @Mb_hit artifact.c:1287
-rng rnd(4)=4 @Mb_hit artifact.c:1290
-msg The magic-absorbing blade stuns you!
-rng rn2(12)=7 @Mb_hit artifact.c:1400
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=0 @mhitm_knockback uhitm.c:5269
-rng rnd(3)=1 @spec_abon artifact.c:1085
-msg The skirmisher swings her athame named Magicbane.
-rng rnd(21)=6 @mattacku mhitu.c:916
-rng d(1,8)=6 @hitmu mhitu.c:1191
-rng rnd(4)=3 @dmgval weapon.c:265
-rng rnd(4)=1 @spec_dbon artifact.c:1107
-rng rn2(11)=10 @Mb_hit artifact.c:1277
-rng rnd(4)=3 @Mb_hit artifact.c:1287
-rng rnd(4)=4 @Mb_hit artifact.c:1290
-msg The magic-absorbing blade stuns you!
-rng rn2(12)=2 @Mb_hit artifact.c:1400
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=4 @mhitm_knockback uhitm.c:5269
-rng rn2(12)=0 @mcalcmove mon.c:1164
-rng rn2(70)=32 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=95 @regen_hp allmain.c:662
-rng rn2(73)=57 @moveloop_core allmain.c:360
-hero hp=394 moves=24 props=[[2,0,0,352321536],[13,0,0,28]] track={"cnt":23,"pnt":23,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
-cmd key m
-cmd key .
-rng rn2(5)=2 @distfleeck monmove.c:538
-rng rnd(3)=2 @spec_abon artifact.c:1085
-msg The skirmisher swings her athame named Magicbane.
-rng rnd(20)=16 @mattacku mhitu.c:916
-rng d(1,8)=8 @hitmu mhitu.c:1191
-rng rnd(4)=2 @dmgval weapon.c:265
-rng rnd(4)=2 @spec_dbon artifact.c:1107
-msg The skirmisher hits!
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=1 @mhitm_knockback uhitm.c:5269
-rng rnd(3)=1 @spec_abon artifact.c:1085
-msg The skirmisher swings her athame named Magicbane.
-rng rnd(21)=16 @mattacku mhitu.c:916
-rng d(1,8)=4 @hitmu mhitu.c:1191
-rng rnd(4)=3 @dmgval weapon.c:265
-rng rnd(4)=2 @spec_dbon artifact.c:1107
-msg The skirmisher hits again!
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=5 @mhitm_knockback uhitm.c:5269
-rng rn2(12)=6 @mcalcmove mon.c:1164
-rng rn2(70)=63 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=13 @regen_hp allmain.c:662
-rng rn2(2)=1 @exercise attrib.c:509
-rng rn2(73)=52 @moveloop_core allmain.c:360
-hero hp=374 moves=25 props=[[2,0,0,352321536],[13,0,0,27]] track={"cnt":24,"pnt":24,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
-cmd key m
-cmd key .
-rng rn2(5)=4 @distfleeck monmove.c:538
-rng rnd(3)=3 @spec_abon artifact.c:1085
-msg The skirmisher swings her athame named Magicbane.
-rng rnd(20)=12 @mattacku mhitu.c:916
-rng d(1,8)=2 @hitmu mhitu.c:1191
-rng rnd(4)=2 @dmgval weapon.c:265
-rng rnd(4)=1 @spec_dbon artifact.c:1107
-msg The skirmisher hits!
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=3 @mhitm_knockback uhitm.c:5269
-rng rnd(3)=3 @spec_abon artifact.c:1085
-msg The skirmisher swings her athame named Magicbane.
-rng rnd(21)=17 @mattacku mhitu.c:916
-rng d(1,8)=8 @hitmu mhitu.c:1191
-rng rnd(4)=1 @dmgval weapon.c:265
-rng rnd(4)=3 @spec_dbon artifact.c:1107
-msg The skirmisher hits again!
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=3 @mhitm_knockback uhitm.c:5269
-rng rn2(12)=5 @mcalcmove mon.c:1164
-rng rn2(70)=39 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=8 @regen_hp allmain.c:662
-rng rn2(73)=31 @moveloop_core allmain.c:360
-hero hp=358 moves=26 props=[[2,0,0,352321536],[13,0,0,26]] track={"cnt":25,"pnt":25,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
-cmd key m
-cmd key .
-rng rn2(5)=0 @distfleeck monmove.c:538
-rng rnd(3)=2 @spec_abon artifact.c:1085
-msg The skirmisher swings her athame named Magicbane.
-rng rnd(20)=10 @mattacku mhitu.c:916
-rng d(1,8)=1 @hitmu mhitu.c:1191
-rng rnd(4)=3 @dmgval weapon.c:265
-rng rnd(4)=2 @spec_dbon artifact.c:1107
-msg The skirmisher hits!
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=4 @mhitm_knockback uhitm.c:5269
-rng rnd(3)=2 @spec_abon artifact.c:1085
-msg The skirmisher swings her athame named Magicbane.
-rng rnd(21)=9 @mattacku mhitu.c:916
-rng d(1,8)=4 @hitmu mhitu.c:1191
-rng rnd(4)=4 @dmgval weapon.c:265
-rng rnd(4)=4 @spec_dbon artifact.c:1107
-msg The skirmisher hits again!
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=1 @mhitm_knockback uhitm.c:5269
-rng rn2(12)=8 @mcalcmove mon.c:1164
-rng rn2(70)=39 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=29 @regen_hp allmain.c:662
-rng rn2(73)=61 @moveloop_core allmain.c:360
-hero hp=340 moves=27 props=[[2,0,0,352321536],[13,0,0,25]] track={"cnt":26,"pnt":26,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
-cmd key m
-cmd key .
-rng rn2(5)=2 @distfleeck monmove.c:538
-rng rnd(3)=1 @spec_abon artifact.c:1085
 msg The skirmisher swings her athame named Magicbane.
 rng rnd(20)=3 @mattacku mhitu.c:916
 rng d(1,8)=3 @hitmu mhitu.c:1191
 rng rnd(4)=1 @dmgval weapon.c:265
 rng rnd(4)=3 @spec_dbon artifact.c:1107
-rng rn2(11)=4 @Mb_hit artifact.c:1277
-rng rnd(4)=3 @Mb_hit artifact.c:1287
-rng rnd(4)=1 @Mb_hit artifact.c:1290
+rng rn2(11)=7 @Mb_hit artifact.c:1277
+rng rnd(4)=4 @Mb_hit artifact.c:1287
+rng rnd(4)=4 @Mb_hit artifact.c:1290
+rng rnd(4)=3 @Mb_hit artifact.c:1294
+msg The magic-absorbing blade scares you!
+rng rn2(12)=3 @Mb_hit artifact.c:1400
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=5 @mhitm_knockback uhitm.c:5286
+rng rnd(3)=2 @spec_abon artifact.c:1085
+msg The skirmisher swings her athame named Magicbane.
+rng rnd(21)=17 @mattacku mhitu.c:916
+rng d(1,8)=5 @hitmu mhitu.c:1191
+rng rnd(4)=4 @dmgval weapon.c:265
+rng rnd(4)=1 @spec_dbon artifact.c:1107
+msg The skirmisher hits again!
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=3 @mhitm_knockback uhitm.c:5286
+rng rn2(12)=10 @mcalcmove mon.c:1164
+rng rn2(70)=8 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=8 @regen_hp allmain.c:684
+rng rn2(73)=19 @moveloop_core allmain.c:376
+rng rn2(5)=0 @distfleeck monmove.c:539
+rng rnd(3)=1 @spec_abon artifact.c:1085
+msg The skirmisher swings her athame named Magicbane.
+rng rnd(20)=7 @mattacku mhitu.c:916
+rng d(1,8)=8 @hitmu mhitu.c:1191
+rng rnd(4)=2 @dmgval weapon.c:265
+rng rnd(4)=4 @spec_dbon artifact.c:1107
+rng rn2(11)=1 @Mb_hit artifact.c:1277
+rng rnd(4)=2 @Mb_hit artifact.c:1287
+rng rnd(4)=2 @Mb_hit artifact.c:1290
+msg The magic-absorbing blade stuns you!
+rng rn2(12)=3 @Mb_hit artifact.c:1400
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=5 @mhitm_knockback uhitm.c:5286
+rng rnd(3)=2 @spec_abon artifact.c:1085
+msg The skirmisher swings her athame named Magicbane.
+rng rnd(21)=4 @mattacku mhitu.c:916
+rng d(1,8)=2 @hitmu mhitu.c:1191
+rng rnd(4)=2 @dmgval weapon.c:265
+rng rnd(4)=4 @spec_dbon artifact.c:1107
+rng rn2(11)=6 @Mb_hit artifact.c:1277
+rng rnd(4)=4 @Mb_hit artifact.c:1287
+rng rnd(4)=3 @Mb_hit artifact.c:1290
 rng rnd(4)=4 @Mb_hit artifact.c:1294
 msg The magic-absorbing blade scares you!
-rng rn2(12)=8 @Mb_hit artifact.c:1400
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=1 @mhitm_knockback uhitm.c:5269
+rng rn2(12)=2 @Mb_hit artifact.c:1400
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=1 @mhitm_knockback uhitm.c:5286
+rng rn2(12)=1 @mcalcmove mon.c:1164
+rng rn2(70)=8 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=70 @regen_hp allmain.c:684
+rng rn2(73)=10 @moveloop_core allmain.c:376
+rng rn2(5)=4 @distfleeck monmove.c:539
+rng rnd(3)=2 @spec_abon artifact.c:1085
+msg The skirmisher swings her athame named Magicbane.
+rng rnd(20)=12 @mattacku mhitu.c:916
+rng d(1,8)=2 @hitmu mhitu.c:1191
+rng rnd(4)=1 @dmgval weapon.c:265
+rng rnd(4)=1 @spec_dbon artifact.c:1107
+msg The skirmisher hits!
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=3 @mhitm_knockback uhitm.c:5286
+rng rnd(3)=1 @spec_abon artifact.c:1085
+msg The skirmisher swings her athame named Magicbane.
+rng rnd(21)=9 @mattacku mhitu.c:916
+rng d(1,8)=5 @hitmu mhitu.c:1191
+rng rnd(4)=1 @dmgval weapon.c:265
+rng rnd(4)=4 @spec_dbon artifact.c:1107
+msg The skirmisher hits again!
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=5 @mhitm_knockback uhitm.c:5286
+rng rn2(12)=10 @mcalcmove mon.c:1164
+rng rn2(70)=37 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=64 @regen_hp allmain.c:684
+rng rn2(73)=22 @moveloop_core allmain.c:376
+rng rn2(5)=1 @distfleeck monmove.c:539
+rng rnd(3)=1 @spec_abon artifact.c:1085
+msg The skirmisher swings her athame named Magicbane.
+rng rnd(20)=18 @mattacku mhitu.c:916
+rng d(1,8)=8 @hitmu mhitu.c:1191
+rng rnd(4)=3 @dmgval weapon.c:265
+rng rnd(4)=2 @spec_dbon artifact.c:1107
+msg The skirmisher hits!
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=4 @mhitm_knockback uhitm.c:5286
+rng rnd(3)=2 @spec_abon artifact.c:1085
+msg The skirmisher swings her athame named Magicbane.
+rng rnd(21)=9 @mattacku mhitu.c:916
+rng d(1,8)=5 @hitmu mhitu.c:1191
+rng rnd(4)=1 @dmgval weapon.c:265
+rng rnd(4)=4 @spec_dbon artifact.c:1107
+msg The skirmisher hits again!
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=2 @mhitm_knockback uhitm.c:5286
+rng rn2(12)=5 @mcalcmove mon.c:1164
+rng rn2(70)=69 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=47 @regen_hp allmain.c:684
+rng rn2(19)=17 @exercise attrib.c:509
+rng rn2(2)=0 @exercise attrib.c:509
+rng rn2(73)=31 @moveloop_core allmain.c:376
+hero hp=733 moves=10 props=[[2,0,0,352321536],[13,0,0,1]] track={"cnt":9,"pnt":9,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key m
+cmd key .
+rng rn2(5)=3 @distfleeck monmove.c:539
+rng rnd(3)=3 @spec_abon artifact.c:1085
+msg The skirmisher swings her athame named Magicbane.
+rng rnd(20)=19 @mattacku mhitu.c:916
+rng d(1,8)=5 @hitmu mhitu.c:1191
+rng rnd(4)=2 @dmgval weapon.c:265
+rng rnd(4)=3 @spec_dbon artifact.c:1107
+msg The skirmisher hits!
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=3 @mhitm_knockback uhitm.c:5286
+rng rnd(3)=3 @spec_abon artifact.c:1085
+msg The skirmisher swings her athame named Magicbane.
+rng rnd(21)=11 @mattacku mhitu.c:916
+rng d(1,8)=1 @hitmu mhitu.c:1191
+rng rnd(4)=4 @dmgval weapon.c:265
+rng rnd(4)=4 @spec_dbon artifact.c:1107
+msg The skirmisher hits again!
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=2 @mhitm_knockback uhitm.c:5286
+rng rn2(12)=0 @mcalcmove mon.c:1164
+rng rn2(70)=34 @maybe_generate_rnd_mon allmain.c:175
+msg You feel a bit steadier now.
+rng rn2(100)=11 @regen_hp allmain.c:684
+rng rn2(73)=68 @moveloop_core allmain.c:376
+hero hp=715 moves=11 props=[[2,0,0,352321536]] track={"cnt":10,"pnt":10,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key m
+cmd key .
+rng rn2(5)=2 @distfleeck monmove.c:539
+rng rnd(3)=2 @spec_abon artifact.c:1085
+msg The skirmisher swings her athame named Magicbane.
+rng rnd(20)=19 @mattacku mhitu.c:916
+rng d(1,8)=1 @hitmu mhitu.c:1191
+rng rnd(4)=4 @dmgval weapon.c:265
+rng rnd(4)=3 @spec_dbon artifact.c:1107
+msg The skirmisher hits!
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=0 @mhitm_knockback uhitm.c:5286
+rng rnd(3)=3 @spec_abon artifact.c:1085
+msg The skirmisher swings her athame named Magicbane.
+rng rnd(21)=17 @mattacku mhitu.c:916
+rng d(1,8)=2 @hitmu mhitu.c:1191
+rng rnd(4)=4 @dmgval weapon.c:265
+rng rnd(4)=3 @spec_dbon artifact.c:1107
+msg The skirmisher hits again!
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=2 @mhitm_knockback uhitm.c:5286
+rng rn2(12)=8 @mcalcmove mon.c:1164
+rng rn2(70)=27 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=95 @regen_hp allmain.c:684
+rng rn2(73)=20 @moveloop_core allmain.c:376
+hero hp=698 moves=12 track={"cnt":11,"pnt":11,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key m
+cmd key .
+rng rn2(5)=2 @distfleeck monmove.c:539
+rng rnd(3)=1 @spec_abon artifact.c:1085
+msg The skirmisher swings her athame named Magicbane.
+rng rnd(20)=1 @mattacku mhitu.c:916
+rng d(1,8)=1 @hitmu mhitu.c:1191
+rng rnd(4)=3 @dmgval weapon.c:265
+rng rnd(4)=2 @spec_dbon artifact.c:1107
+rng rn2(11)=8 @Mb_hit artifact.c:1277
+rng rnd(4)=3 @Mb_hit artifact.c:1287
+rng rnd(4)=4 @Mb_hit artifact.c:1290
+rng rnd(4)=2 @Mb_hit artifact.c:1294
+rng rnd(4)=3 @Mb_hit artifact.c:1298
+msg The magic-absorbing blade cancels you!
+msg You lose magical energy!
+rng rn2(12)=11 @Mb_hit artifact.c:1400
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=5 @mhitm_knockback uhitm.c:5286
+rng rnd(3)=2 @spec_abon artifact.c:1085
+msg The skirmisher swings her athame named Magicbane.
+rng rnd(21)=8 @mattacku mhitu.c:916
+rng d(1,8)=7 @hitmu mhitu.c:1191
+rng rnd(4)=4 @dmgval weapon.c:265
+rng rnd(4)=2 @spec_dbon artifact.c:1107
+rng rn2(11)=10 @Mb_hit artifact.c:1277
+rng rnd(4)=2 @Mb_hit artifact.c:1287
+rng rnd(4)=4 @Mb_hit artifact.c:1290
+msg The magic-absorbing blade stuns you!
+rng rn2(12)=1 @Mb_hit artifact.c:1400
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=0 @mhitm_knockback uhitm.c:5286
+rng rn2(12)=8 @mcalcmove mon.c:1164
+rng rn2(70)=1 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=97 @regen_hp allmain.c:684
+rng rn2(73)=24 @moveloop_core allmain.c:376
+hero hp=661 moves=13 uen=499 uenmax=499 props=[[2,0,0,352321536],[13,0,0,2]] track={"cnt":12,"pnt":12,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key m
+cmd key .
+rng rn2(5)=2 @distfleeck monmove.c:539
+rng rnd(3)=3 @spec_abon artifact.c:1085
+msg The skirmisher swings her athame named Magicbane.
+rng rnd(20)=7 @mattacku mhitu.c:916
+rng d(1,8)=1 @hitmu mhitu.c:1191
+rng rnd(4)=4 @dmgval weapon.c:265
+rng rnd(4)=3 @spec_dbon artifact.c:1107
+rng rn2(11)=4 @Mb_hit artifact.c:1277
+rng rnd(4)=1 @Mb_hit artifact.c:1287
+rng rnd(4)=3 @Mb_hit artifact.c:1290
+msg The magic-absorbing blade stuns you!
+rng rn2(12)=7 @Mb_hit artifact.c:1400
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=1 @mhitm_knockback uhitm.c:5286
+rng rnd(3)=3 @spec_abon artifact.c:1085
+msg The skirmisher swings her athame named Magicbane.
+rng rnd(21)=3 @mattacku mhitu.c:916
+rng d(1,8)=8 @hitmu mhitu.c:1191
+rng rnd(4)=3 @dmgval weapon.c:265
+rng rnd(4)=3 @spec_dbon artifact.c:1107
+rng rn2(11)=10 @Mb_hit artifact.c:1277
+rng rnd(4)=1 @Mb_hit artifact.c:1287
+rng rnd(4)=3 @Mb_hit artifact.c:1290
+rng rnd(4)=3 @Mb_hit artifact.c:1294
+msg The magic-absorbing blade scares you!
+rng rn2(12)=5 @Mb_hit artifact.c:1400
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=3 @mhitm_knockback uhitm.c:5286
+rng rn2(12)=2 @mcalcmove mon.c:1164
+rng rn2(70)=37 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=95 @regen_hp allmain.c:684
+rng rn2(73)=56 @moveloop_core allmain.c:376
+rng rn2(31)=21 @moveloop_core allmain.c:431
+rng rn2(5)=1 @distfleeck monmove.c:539
+rng rnd(3)=2 @spec_abon artifact.c:1085
+msg The skirmisher swings her athame named Magicbane.
+rng rnd(20)=10 @mattacku mhitu.c:916
+rng d(1,8)=6 @hitmu mhitu.c:1191
+rng rnd(4)=4 @dmgval weapon.c:265
+rng rnd(4)=1 @spec_dbon artifact.c:1107
+msg The skirmisher hits!
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=2 @mhitm_knockback uhitm.c:5286
+rng rnd(3)=3 @spec_abon artifact.c:1085
+msg The skirmisher swings her athame named Magicbane.
+rng rnd(21)=16 @mattacku mhitu.c:916
+rng d(1,8)=6 @hitmu mhitu.c:1191
+rng rnd(4)=2 @dmgval weapon.c:265
+rng rnd(4)=2 @spec_dbon artifact.c:1107
+msg The skirmisher hits again!
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=0 @mhitm_knockback uhitm.c:5286
+rng rn2(12)=6 @mcalcmove mon.c:1164
+rng rn2(70)=62 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=60 @regen_hp allmain.c:684
+rng rn2(2)=1 @exercise attrib.c:509
+rng rn2(73)=11 @moveloop_core allmain.c:376
+rng rn2(5)=0 @distfleeck monmove.c:539
+rng rnd(3)=3 @spec_abon artifact.c:1085
+msg The skirmisher swings her athame named Magicbane.
+rng rnd(20)=11 @mattacku mhitu.c:916
+rng d(1,8)=1 @hitmu mhitu.c:1191
+rng rnd(4)=4 @dmgval weapon.c:265
+rng rnd(4)=4 @spec_dbon artifact.c:1107
+msg The skirmisher hits!
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=2 @mhitm_knockback uhitm.c:5286
+rng rnd(3)=2 @spec_abon artifact.c:1085
+msg The skirmisher swings her athame named Magicbane.
+rng rnd(21)=16 @mattacku mhitu.c:916
+rng d(1,8)=3 @hitmu mhitu.c:1191
+rng rnd(4)=4 @dmgval weapon.c:265
+rng rnd(4)=1 @spec_dbon artifact.c:1107
+msg The skirmisher hits again!
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=0 @mhitm_knockback uhitm.c:5286
+rng rn2(12)=8 @mcalcmove mon.c:1164
+rng rn2(70)=3 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=32 @regen_hp allmain.c:684
+rng rn2(73)=54 @moveloop_core allmain.c:376
+hero hp=590 moves=16 track={"cnt":15,"pnt":15,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key m
+cmd key .
+rng rn2(5)=4 @distfleeck monmove.c:539
+rng rnd(3)=2 @spec_abon artifact.c:1085
+msg The skirmisher swings her athame named Magicbane.
+rng rnd(20)=16 @mattacku mhitu.c:916
+rng d(1,8)=5 @hitmu mhitu.c:1191
+rng rnd(4)=1 @dmgval weapon.c:265
+rng rnd(4)=3 @spec_dbon artifact.c:1107
+msg The skirmisher hits!
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=1 @mhitm_knockback uhitm.c:5286
+rng rnd(3)=1 @spec_abon artifact.c:1085
+msg The skirmisher swings her athame named Magicbane.
+rng rnd(21)=14 @mattacku mhitu.c:916
+rng d(1,8)=2 @hitmu mhitu.c:1191
+rng rnd(4)=3 @dmgval weapon.c:265
+rng rnd(4)=4 @spec_dbon artifact.c:1107
+msg The skirmisher hits again!
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=3 @mhitm_knockback uhitm.c:5286
+rng rn2(12)=11 @mcalcmove mon.c:1164
+rng rn2(70)=12 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=1 @regen_hp allmain.c:684
+rng rn2(73)=63 @moveloop_core allmain.c:376
+hero hp=573 moves=17 props=[[2,0,0,352321536],[13,0,0,1]] track={"cnt":16,"pnt":16,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key m
+cmd key .
+rng rn2(5)=0 @distfleeck monmove.c:539
+rng rnd(3)=2 @spec_abon artifact.c:1085
+msg The skirmisher swings her athame named Magicbane.
+rng rnd(20)=13 @mattacku mhitu.c:916
+rng d(1,8)=3 @hitmu mhitu.c:1191
+rng rnd(4)=2 @dmgval weapon.c:265
+rng rnd(4)=4 @spec_dbon artifact.c:1107
+msg The skirmisher hits!
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=4 @mhitm_knockback uhitm.c:5286
 rng rnd(3)=1 @spec_abon artifact.c:1085
 msg The skirmisher swings her athame named Magicbane.
 rng rnd(21)=18 @mattacku mhitu.c:916
-rng d(1,8)=8 @hitmu mhitu.c:1191
+rng d(1,8)=2 @hitmu mhitu.c:1191
 rng rnd(4)=3 @dmgval weapon.c:265
 rng rnd(4)=1 @spec_dbon artifact.c:1107
-msg The skirmisher hits!
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=2 @mhitm_knockback uhitm.c:5269
-rng rn2(12)=1 @mcalcmove mon.c:1164
-rng rn2(70)=67 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=18 @regen_hp allmain.c:662
-rng rn2(73)=33 @moveloop_core allmain.c:360
-rng rn2(5)=4 @distfleeck monmove.c:538
+msg The skirmisher hits again!
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=4 @mhitm_knockback uhitm.c:5286
+rng rn2(12)=9 @mcalcmove mon.c:1164
+rng rn2(70)=61 @maybe_generate_rnd_mon allmain.c:175
+msg You feel a bit steadier now.
+rng rn2(100)=20 @regen_hp allmain.c:684
+rng rn2(73)=21 @moveloop_core allmain.c:376
+hero hp=558 moves=18 props=[[2,0,0,352321536]] track={"cnt":17,"pnt":17,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key m
+cmd key .
+rng rn2(5)=1 @distfleeck monmove.c:539
 rng rnd(3)=3 @spec_abon artifact.c:1085
 msg The skirmisher swings her athame named Magicbane.
-rng rnd(20)=20 @mattacku mhitu.c:916
-rng d(1,8)=4 @hitmu mhitu.c:1191
-rng rnd(4)=3 @dmgval weapon.c:265
+rng rnd(20)=5 @mattacku mhitu.c:916
+rng d(1,8)=8 @hitmu mhitu.c:1191
+rng rnd(4)=1 @dmgval weapon.c:265
+rng rnd(4)=2 @spec_dbon artifact.c:1107
+rng rn2(11)=7 @Mb_hit artifact.c:1277
+rng rnd(4)=2 @Mb_hit artifact.c:1287
+rng rnd(4)=4 @Mb_hit artifact.c:1290
+msg The magic-absorbing blade stuns you!
+rng rn2(12)=11 @Mb_hit artifact.c:1400
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=0 @mhitm_knockback uhitm.c:5286
+rng rnd(3)=3 @spec_abon artifact.c:1085
+msg The skirmisher swings her athame named Magicbane.
+rng rnd(21)=5 @mattacku mhitu.c:916
+rng d(1,8)=1 @hitmu mhitu.c:1191
+rng rnd(4)=1 @dmgval weapon.c:265
+rng rnd(4)=3 @spec_dbon artifact.c:1107
+rng rn2(11)=10 @Mb_hit artifact.c:1277
+rng rnd(4)=4 @Mb_hit artifact.c:1287
+rng rnd(4)=1 @Mb_hit artifact.c:1290
+msg The magic-absorbing blade stuns you!
+rng rn2(12)=11 @Mb_hit artifact.c:1400
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=2 @mhitm_knockback uhitm.c:5286
+rng rn2(12)=0 @mcalcmove mon.c:1164
+rng rn2(70)=31 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=61 @regen_hp allmain.c:684
+rng rn2(73)=70 @moveloop_core allmain.c:376
+hero hp=531 moves=19 props=[[2,0,0,352321536],[13,0,0,5]] track={"cnt":18,"pnt":18,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key m
+cmd key .
+rng rn2(5)=1 @distfleeck monmove.c:539
+rng rnd(3)=3 @spec_abon artifact.c:1085
+msg The skirmisher swings her athame named Magicbane.
+rng rnd(20)=14 @mattacku mhitu.c:916
+rng d(1,8)=2 @hitmu mhitu.c:1191
+rng rnd(4)=2 @dmgval weapon.c:265
 rng rnd(4)=3 @spec_dbon artifact.c:1107
 msg The skirmisher hits!
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=5 @mhitm_knockback uhitm.c:5269
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=2 @mhitm_knockback uhitm.c:5286
+rng rnd(3)=1 @spec_abon artifact.c:1085
+msg The skirmisher swings her athame named Magicbane.
+rng rnd(21)=12 @mattacku mhitu.c:916
+rng d(1,8)=2 @hitmu mhitu.c:1191
+rng rnd(4)=4 @dmgval weapon.c:265
+rng rnd(4)=3 @spec_dbon artifact.c:1107
+msg The skirmisher hits again!
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=3 @mhitm_knockback uhitm.c:5286
+rng rn2(12)=5 @mcalcmove mon.c:1164
+rng rn2(70)=27 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=76 @regen_hp allmain.c:684
+rng rn2(19)=10 @exercise attrib.c:509
+rng rn2(2)=0 @exercise attrib.c:509
+rng rn2(73)=5 @moveloop_core allmain.c:376
+hero hp=515 moves=20 props=[[2,0,0,352321536],[13,0,0,4]] track={"cnt":19,"pnt":19,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key m
+cmd key .
+rng rn2(5)=3 @distfleeck monmove.c:539
 rng rnd(3)=3 @spec_abon artifact.c:1085
 msg The skirmisher swings her athame named Magicbane.
-rng rnd(21)=10 @mattacku mhitu.c:916
+rng rnd(20)=6 @mattacku mhitu.c:916
+rng d(1,8)=8 @hitmu mhitu.c:1191
+rng rnd(4)=1 @dmgval weapon.c:265
+rng rnd(4)=2 @spec_dbon artifact.c:1107
+rng rn2(11)=0 @Mb_hit artifact.c:1277
+rng rnd(4)=3 @Mb_hit artifact.c:1287
+msg The magic-absorbing blade probes you!
+rng rn2(12)=4 @Mb_hit artifact.c:1400
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=1 @mhitm_knockback uhitm.c:5286
+rng rnd(3)=2 @spec_abon artifact.c:1085
+msg The skirmisher swings her athame named Magicbane.
+rng rnd(21)=3 @mattacku mhitu.c:916
+rng d(1,8)=5 @hitmu mhitu.c:1191
+rng rnd(4)=3 @dmgval weapon.c:265
+rng rnd(4)=3 @spec_dbon artifact.c:1107
+rng rn2(11)=0 @Mb_hit artifact.c:1277
+rng rnd(4)=3 @Mb_hit artifact.c:1287
+rng rnd(4)=1 @Mb_hit artifact.c:1294
+msg The magic-absorbing blade scares you!
+rng rn2(12)=1 @Mb_hit artifact.c:1400
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=3 @mhitm_knockback uhitm.c:5286
+rng rn2(12)=7 @mcalcmove mon.c:1164
+rng rn2(70)=24 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=95 @regen_hp allmain.c:684
+rng rn2(73)=59 @moveloop_core allmain.c:376
+rng rn2(5)=2 @distfleeck monmove.c:539
+rng rnd(3)=1 @spec_abon artifact.c:1085
+msg The skirmisher swings her athame named Magicbane.
+rng rnd(20)=8 @mattacku mhitu.c:916
+rng d(1,8)=6 @hitmu mhitu.c:1191
+rng rnd(4)=4 @dmgval weapon.c:265
+rng rnd(4)=4 @spec_dbon artifact.c:1107
+rng rn2(11)=5 @Mb_hit artifact.c:1277
+rng rnd(4)=4 @Mb_hit artifact.c:1287
+rng rnd(4)=2 @Mb_hit artifact.c:1290
+msg The magic-absorbing blade stuns you!
+rng rn2(12)=11 @Mb_hit artifact.c:1400
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=3 @mhitm_knockback uhitm.c:5286
+rng rnd(3)=2 @spec_abon artifact.c:1085
+msg The skirmisher swings her athame named Magicbane.
+rng rnd(21)=6 @mattacku mhitu.c:916
+rng d(1,8)=6 @hitmu mhitu.c:1191
+rng rnd(4)=3 @dmgval weapon.c:265
+rng rnd(4)=4 @spec_dbon artifact.c:1107
+rng rn2(11)=8 @Mb_hit artifact.c:1277
+rng rnd(4)=3 @Mb_hit artifact.c:1287
+rng rnd(4)=4 @Mb_hit artifact.c:1290
+msg The magic-absorbing blade stuns you!
+rng rn2(12)=0 @Mb_hit artifact.c:1400
+msg You are confused.
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=2 @mhitm_knockback uhitm.c:5286
+rng rn2(12)=9 @mcalcmove mon.c:1164
+rng rn2(70)=39 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=52 @regen_hp allmain.c:684
+rng rn2(73)=68 @moveloop_core allmain.c:376
+rng rn2(5)=2 @distfleeck monmove.c:539
+rng rnd(3)=3 @spec_abon artifact.c:1085
+msg The skirmisher swings her athame named Magicbane.
+rng rnd(20)=5 @mattacku mhitu.c:916
+rng d(1,8)=4 @hitmu mhitu.c:1191
+rng rnd(4)=2 @dmgval weapon.c:265
+rng rnd(4)=3 @spec_dbon artifact.c:1107
+rng rn2(11)=8 @Mb_hit artifact.c:1277
+rng rnd(4)=2 @Mb_hit artifact.c:1287
+rng rnd(4)=1 @Mb_hit artifact.c:1290
+msg The magic-absorbing blade stuns you!
+rng rn2(12)=0 @Mb_hit artifact.c:1400
+msg You are confused.
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=2 @mhitm_knockback uhitm.c:5286
+rng rnd(3)=3 @spec_abon artifact.c:1085
+msg The skirmisher swings her athame named Magicbane.
+rng rnd(21)=1 @mattacku mhitu.c:916
+rng d(1,8)=8 @hitmu mhitu.c:1191
+rng rnd(4)=2 @dmgval weapon.c:265
+rng rnd(4)=4 @spec_dbon artifact.c:1107
+rng rn2(11)=0 @Mb_hit artifact.c:1277
+rng rnd(4)=4 @Mb_hit artifact.c:1287
+rng rnd(4)=2 @Mb_hit artifact.c:1294
+rng rnd(4)=4 @Mb_hit artifact.c:1298
+msg The magic-absorbing blade cancels you!
+msg You lose magical energy!
+rng rn2(12)=6 @Mb_hit artifact.c:1400
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=0 @mhitm_knockback uhitm.c:5286
+rng rn2(12)=0 @mcalcmove mon.c:1164
+rng rn2(70)=57 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=57 @regen_hp allmain.c:684
+rng rn2(73)=46 @moveloop_core allmain.c:376
+hero hp=410 moves=23 uen=498 uenmax=498 props=[[2,0,0,352321536],[13,0,0,10],[14,0,0,6]] track={"cnt":22,"pnt":22,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key m
+cmd key .
+rng rn2(5)=1 @distfleeck monmove.c:539
+rng rnd(3)=2 @spec_abon artifact.c:1085
+msg The skirmisher swings her athame named Magicbane.
+rng rnd(20)=16 @mattacku mhitu.c:916
+rng d(1,8)=1 @hitmu mhitu.c:1191
+rng rnd(4)=4 @dmgval weapon.c:265
+rng rnd(4)=3 @spec_dbon artifact.c:1107
+msg The skirmisher hits!
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=1 @mhitm_knockback uhitm.c:5286
+rng rnd(3)=3 @spec_abon artifact.c:1085
+msg The skirmisher swings her athame named Magicbane.
+rng rnd(21)=9 @mattacku mhitu.c:916
 rng d(1,8)=6 @hitmu mhitu.c:1191
 rng rnd(4)=1 @dmgval weapon.c:265
 rng rnd(4)=3 @spec_dbon artifact.c:1107
 msg The skirmisher hits again!
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=4 @mhitm_knockback uhitm.c:5269
-rng rn2(12)=4 @mcalcmove mon.c:1164
-rng rn2(70)=65 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=71 @regen_hp allmain.c:662
-rng rn2(73)=66 @moveloop_core allmain.c:360
-rng rn2(31)=3 @moveloop_core allmain.c:415
-rng rn2(5)=1 @distfleeck monmove.c:538
-rng rnd(3)=1 @spec_abon artifact.c:1085
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=1 @mhitm_knockback uhitm.c:5286
+rng rn2(12)=8 @mcalcmove mon.c:1164
+rng rn2(70)=35 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=8 @regen_hp allmain.c:684
+rng rn2(73)=61 @moveloop_core allmain.c:376
+hero hp=393 moves=24 props=[[2,0,0,352321536],[13,0,0,9],[14,0,0,5]] track={"cnt":23,"pnt":23,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key m
+cmd key .
+rng rn2(5)=2 @distfleeck monmove.c:539
+rng rnd(3)=2 @spec_abon artifact.c:1085
 msg The skirmisher swings her athame named Magicbane.
-rng rnd(20)=2 @mattacku mhitu.c:916
+rng rnd(20)=19 @mattacku mhitu.c:916
+rng d(1,8)=4 @hitmu mhitu.c:1191
+rng rnd(4)=4 @dmgval weapon.c:265
+rng rnd(4)=1 @spec_dbon artifact.c:1107
+msg The skirmisher hits!
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=0 @mhitm_knockback uhitm.c:5286
+rng rnd(3)=3 @spec_abon artifact.c:1085
+msg The skirmisher swings her athame named Magicbane.
+rng rnd(21)=13 @mattacku mhitu.c:916
 rng d(1,8)=7 @hitmu mhitu.c:1191
 rng rnd(4)=1 @dmgval weapon.c:265
 rng rnd(4)=4 @spec_dbon artifact.c:1107
-rng rn2(11)=2 @Mb_hit artifact.c:1277
-rng rnd(4)=1 @Mb_hit artifact.c:1287
+msg The skirmisher hits again!
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=3 @mhitm_knockback uhitm.c:5286
+rng rn2(12)=2 @mcalcmove mon.c:1164
+rng rn2(70)=40 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=4 @regen_hp allmain.c:684
+rng rn2(2)=0 @exercise attrib.c:509
+rng rn2(2)=0 @exercise attrib.c:509
+rng rn2(73)=52 @moveloop_core allmain.c:376
+hero hp=373 moves=25 props=[[2,0,0,352321536],[13,0,0,8],[14,0,0,4]] track={"cnt":24,"pnt":24,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key m
+cmd key .
+rng rn2(5)=1 @distfleeck monmove.c:539
+rng rnd(3)=3 @spec_abon artifact.c:1085
+msg The skirmisher swings her athame named Magicbane.
+rng rnd(20)=10 @mattacku mhitu.c:916
+rng d(1,8)=8 @hitmu mhitu.c:1191
+rng rnd(4)=4 @dmgval weapon.c:265
+rng rnd(4)=2 @spec_dbon artifact.c:1107
+msg The skirmisher hits!
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=1 @mhitm_knockback uhitm.c:5286
+rng rnd(3)=2 @spec_abon artifact.c:1085
+msg The skirmisher swings her athame named Magicbane.
+rng rnd(21)=16 @mattacku mhitu.c:916
+rng d(1,8)=1 @hitmu mhitu.c:1191
+rng rnd(4)=4 @dmgval weapon.c:265
+rng rnd(4)=3 @spec_dbon artifact.c:1107
+msg The skirmisher hits again!
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=1 @mhitm_knockback uhitm.c:5286
+rng rn2(12)=5 @mcalcmove mon.c:1164
+rng rn2(70)=34 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=73 @regen_hp allmain.c:684
+rng rn2(73)=48 @moveloop_core allmain.c:376
+hero hp=351 moves=26 props=[[2,0,0,352321536],[13,0,0,7],[14,0,0,3]] track={"cnt":25,"pnt":25,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key m
+cmd key .
+rng rn2(5)=3 @distfleeck monmove.c:539
+rng rnd(3)=3 @spec_abon artifact.c:1085
+msg The skirmisher swings her athame named Magicbane.
+rng rnd(20)=10 @mattacku mhitu.c:916
+rng d(1,8)=4 @hitmu mhitu.c:1191
+rng rnd(4)=4 @dmgval weapon.c:265
+rng rnd(4)=2 @spec_dbon artifact.c:1107
+msg The skirmisher hits!
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=4 @mhitm_knockback uhitm.c:5286
+rng rnd(3)=2 @spec_abon artifact.c:1085
+msg The skirmisher swings her athame named Magicbane.
+rng rnd(21)=19 @mattacku mhitu.c:916
+rng d(1,8)=6 @hitmu mhitu.c:1191
+rng rnd(4)=3 @dmgval weapon.c:265
+rng rnd(4)=4 @spec_dbon artifact.c:1107
+msg The skirmisher hits again!
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=0 @mhitm_knockback uhitm.c:5286
+rng rn2(12)=8 @mcalcmove mon.c:1164
+rng rn2(70)=21 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=45 @regen_hp allmain.c:684
+rng rn2(73)=68 @moveloop_core allmain.c:376
+hero hp=328 moves=27 props=[[2,0,0,352321536],[13,0,0,6],[14,0,0,2]] track={"cnt":26,"pnt":26,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key m
+cmd key .
+rng rn2(5)=3 @distfleeck monmove.c:539
+rng rnd(3)=2 @spec_abon artifact.c:1085
+msg The skirmisher swings her athame named Magicbane.
+rng rnd(20)=6 @mattacku mhitu.c:916
+rng d(1,8)=7 @hitmu mhitu.c:1191
+rng rnd(4)=2 @dmgval weapon.c:265
+rng rnd(4)=1 @spec_dbon artifact.c:1107
+rng rn2(11)=9 @Mb_hit artifact.c:1277
+rng rnd(4)=2 @Mb_hit artifact.c:1287
+rng rnd(4)=3 @Mb_hit artifact.c:1290
+msg The magic-absorbing blade stuns you!
+rng rn2(12)=10 @Mb_hit artifact.c:1400
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=2 @mhitm_knockback uhitm.c:5286
+rng rnd(3)=3 @spec_abon artifact.c:1085
+msg The skirmisher swings her athame named Magicbane.
+rng rnd(21)=3 @mattacku mhitu.c:916
+rng d(1,8)=4 @hitmu mhitu.c:1191
+rng rnd(4)=4 @dmgval weapon.c:265
+rng rnd(4)=2 @spec_dbon artifact.c:1107
+rng rn2(11)=9 @Mb_hit artifact.c:1277
+rng rnd(4)=2 @Mb_hit artifact.c:1287
+rng rnd(4)=2 @Mb_hit artifact.c:1290
+rng rnd(4)=1 @Mb_hit artifact.c:1294
+msg The magic-absorbing blade scares you!
+rng rn2(12)=7 @Mb_hit artifact.c:1400
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=2 @mhitm_knockback uhitm.c:5286
+rng rn2(12)=2 @mcalcmove mon.c:1164
+rng rn2(70)=14 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=42 @regen_hp allmain.c:684
+rng rn2(73)=57 @moveloop_core allmain.c:376
+rng rn2(5)=1 @distfleeck monmove.c:539
+rng rnd(3)=2 @spec_abon artifact.c:1085
+msg The skirmisher swings her athame named Magicbane.
+rng rnd(20)=8 @mattacku mhitu.c:916
+rng d(1,8)=5 @hitmu mhitu.c:1191
+rng rnd(4)=3 @dmgval weapon.c:265
+rng rnd(4)=4 @spec_dbon artifact.c:1107
+rng rn2(11)=9 @Mb_hit artifact.c:1277
+rng rnd(4)=3 @Mb_hit artifact.c:1287
+rng rnd(4)=4 @Mb_hit artifact.c:1290
+msg The magic-absorbing blade stuns you!
+rng rn2(12)=6 @Mb_hit artifact.c:1400
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=4 @mhitm_knockback uhitm.c:5286
+rng rnd(3)=3 @spec_abon artifact.c:1085
+msg The skirmisher swings her athame named Magicbane.
+rng rnd(21)=8 @mattacku mhitu.c:916
+rng d(1,8)=4 @hitmu mhitu.c:1191
+rng rnd(4)=3 @dmgval weapon.c:265
+rng rnd(4)=3 @spec_dbon artifact.c:1107
+rng rn2(11)=8 @Mb_hit artifact.c:1277
+rng rnd(4)=3 @Mb_hit artifact.c:1287
+rng rnd(4)=4 @Mb_hit artifact.c:1290
+msg The magic-absorbing blade stuns you!
+rng rn2(12)=7 @Mb_hit artifact.c:1400
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=4 @mhitm_knockback uhitm.c:5286
+rng rn2(12)=11 @mcalcmove mon.c:1164
+rng rn2(70)=7 @maybe_generate_rnd_mon allmain.c:175
+msg You feel less confused now.
+rng rn2(100)=40 @regen_hp allmain.c:684
+rng rn2(73)=43 @moveloop_core allmain.c:376
+rng rn2(5)=3 @distfleeck monmove.c:539
+rng rnd(3)=3 @spec_abon artifact.c:1085
+msg The skirmisher swings her athame named Magicbane.
+rng rnd(20)=3 @mattacku mhitu.c:916
+rng d(1,8)=1 @hitmu mhitu.c:1191
+rng rnd(4)=1 @dmgval weapon.c:265
+rng rnd(4)=1 @spec_dbon artifact.c:1107
+rng rn2(11)=8 @Mb_hit artifact.c:1277
+rng rnd(4)=4 @Mb_hit artifact.c:1287
+rng rnd(4)=1 @Mb_hit artifact.c:1290
+rng rnd(4)=2 @Mb_hit artifact.c:1294
+msg The magic-absorbing blade scares you!
+rng rn2(12)=0 @Mb_hit artifact.c:1400
+msg You are confused.
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=3 @mhitm_knockback uhitm.c:5286
+rng rnd(3)=3 @spec_abon artifact.c:1085
+msg The skirmisher swings her athame named Magicbane.
+rng rnd(21)=4 @mattacku mhitu.c:916
+rng d(1,8)=4 @hitmu mhitu.c:1191
+rng rnd(4)=4 @dmgval weapon.c:265
+rng rnd(4)=1 @spec_dbon artifact.c:1107
+rng rn2(11)=4 @Mb_hit artifact.c:1277
+rng rnd(4)=3 @Mb_hit artifact.c:1287
 rng rnd(4)=1 @Mb_hit artifact.c:1290
 rng rnd(4)=3 @Mb_hit artifact.c:1294
-rng rnd(4)=1 @Mb_hit artifact.c:1298
+msg The magic-absorbing blade scares you!
+rng rn2(12)=8 @Mb_hit artifact.c:1400
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=1 @mhitm_knockback uhitm.c:5286
+rng rn2(12)=11 @mcalcmove mon.c:1164
+rng rn2(70)=48 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=5 @regen_hp allmain.c:684
+rng rn2(19)=2 @exercise attrib.c:509
+rng rn2(2)=0 @exercise attrib.c:509
+rng rn2(2)=1 @exercise attrib.c:509
+rng rn2(73)=10 @moveloop_core allmain.c:376
+rng rn2(5)=2 @distfleeck monmove.c:539
+rng rnd(3)=1 @spec_abon artifact.c:1085
+msg The skirmisher swings her athame named Magicbane.
+rng rnd(20)=12 @mattacku mhitu.c:916
+rng d(1,8)=7 @hitmu mhitu.c:1191
+rng rnd(4)=3 @dmgval weapon.c:265
+rng rnd(4)=3 @spec_dbon artifact.c:1107
+msg The skirmisher hits!
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=3 @mhitm_knockback uhitm.c:5286
+rng rnd(3)=3 @spec_abon artifact.c:1085
+msg The skirmisher swings her athame named Magicbane.
+rng rnd(21)=2 @mattacku mhitu.c:916
+rng d(1,8)=2 @hitmu mhitu.c:1191
+rng rnd(4)=1 @dmgval weapon.c:265
+rng rnd(4)=2 @spec_dbon artifact.c:1107
+rng rn2(11)=7 @Mb_hit artifact.c:1277
+rng rnd(4)=4 @Mb_hit artifact.c:1287
+rng rnd(4)=4 @Mb_hit artifact.c:1290
+rng rnd(4)=3 @Mb_hit artifact.c:1294
+rng rnd(4)=4 @Mb_hit artifact.c:1298
 msg The magic-absorbing blade cancels you!
 msg You lose magical energy!
-rng rn2(12)=6 @Mb_hit artifact.c:1400
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=5 @mhitm_knockback uhitm.c:5269
+rng rn2(12)=3 @Mb_hit artifact.c:1400
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=2 @mhitm_knockback uhitm.c:5286
+rng rn2(12)=3 @mcalcmove mon.c:1164
+rng rn2(70)=34 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=88 @regen_hp allmain.c:684
+rng rn2(73)=53 @moveloop_core allmain.c:376
+rng rn2(5)=0 @distfleeck monmove.c:539
+rng rnd(3)=2 @spec_abon artifact.c:1085
+msg The skirmisher swings her athame named Magicbane.
+rng rnd(20)=11 @mattacku mhitu.c:916
+rng d(1,8)=4 @hitmu mhitu.c:1191
+rng rnd(4)=1 @dmgval weapon.c:265
+rng rnd(4)=3 @spec_dbon artifact.c:1107
+msg The skirmisher hits!
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=3 @mhitm_knockback uhitm.c:5286
+rng rnd(3)=3 @spec_abon artifact.c:1085
+msg The skirmisher swings her athame named Magicbane.
+rng rnd(21)=21 @mattacku mhitu.c:916
+rng d(1,8)=6 @hitmu mhitu.c:1191
+rng rnd(4)=2 @dmgval weapon.c:265
+rng rnd(4)=4 @spec_dbon artifact.c:1107
+msg The skirmisher hits again!
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=3 @mhitm_knockback uhitm.c:5286
+rng rn2(12)=4 @mcalcmove mon.c:1164
+rng rn2(70)=42 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=50 @regen_hp allmain.c:684
+rng rn2(73)=52 @moveloop_core allmain.c:376
+hero hp=184 moves=32 uen=497 uenmax=497 props=[[2,0,0,352321536],[13,0,0,10],[14,0,0,1]] track={"cnt":31,"pnt":31,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key m
+cmd key .
+rng rn2(5)=1 @distfleeck monmove.c:539
+rng rnd(3)=1 @spec_abon artifact.c:1085
+msg The skirmisher swings her athame named Magicbane.
+rng rnd(20)=12 @mattacku mhitu.c:916
+rng d(1,8)=8 @hitmu mhitu.c:1191
+rng rnd(4)=2 @dmgval weapon.c:265
+rng rnd(4)=1 @spec_dbon artifact.c:1107
+msg The skirmisher hits!
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=3 @mhitm_knockback uhitm.c:5286
+rng rnd(3)=1 @spec_abon artifact.c:1085
+msg The skirmisher swings her athame named Magicbane.
+rng rnd(21)=9 @mattacku mhitu.c:916
+rng d(1,8)=3 @hitmu mhitu.c:1191
+rng rnd(4)=2 @dmgval weapon.c:265
+rng rnd(4)=2 @spec_dbon artifact.c:1107
+msg The skirmisher hits again!
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=4 @mhitm_knockback uhitm.c:5286
+rng rn2(12)=6 @mcalcmove mon.c:1164
+rng rn2(70)=35 @maybe_generate_rnd_mon allmain.c:175
+msg You feel less confused now.
+rng rn2(100)=94 @regen_hp allmain.c:684
+rng rn2(73)=66 @moveloop_core allmain.c:376
+hero hp=166 moves=33 props=[[2,0,0,352321536],[13,0,0,9]] track={"cnt":32,"pnt":32,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key m
+cmd key .
+rng rn2(5)=1 @distfleeck monmove.c:539
+rng rnd(3)=3 @spec_abon artifact.c:1085
+msg The skirmisher swings her athame named Magicbane.
+rng rnd(20)=13 @mattacku mhitu.c:916
+rng d(1,8)=7 @hitmu mhitu.c:1191
+rng rnd(4)=3 @dmgval weapon.c:265
+rng rnd(4)=4 @spec_dbon artifact.c:1107
+msg The skirmisher hits!
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=2 @mhitm_knockback uhitm.c:5286
 rng rnd(3)=2 @spec_abon artifact.c:1085
 msg The skirmisher swings her athame named Magicbane.
 rng rnd(21)=21 @mattacku mhitu.c:916
-rng d(1,8)=1 @hitmu mhitu.c:1191
+rng d(1,8)=2 @hitmu mhitu.c:1191
 rng rnd(4)=2 @dmgval weapon.c:265
+rng rnd(4)=1 @spec_dbon artifact.c:1107
+msg The skirmisher hits again!
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=2 @mhitm_knockback uhitm.c:5286
+rng rn2(12)=7 @mcalcmove mon.c:1164
+rng rn2(70)=6 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=54 @regen_hp allmain.c:684
+rng rn2(73)=21 @moveloop_core allmain.c:376
+hero hp=147 moves=34 props=[[2,0,0,352321536],[13,0,0,8]] track={"cnt":33,"pnt":33,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key m
+cmd key .
+rng rn2(5)=1 @distfleeck monmove.c:539
+rng rnd(3)=2 @spec_abon artifact.c:1085
+msg The skirmisher swings her athame named Magicbane.
+rng rnd(20)=1 @mattacku mhitu.c:916
+rng d(1,8)=4 @hitmu mhitu.c:1191
+rng rnd(4)=2 @dmgval weapon.c:265
+rng rnd(4)=4 @spec_dbon artifact.c:1107
+rng rn2(11)=2 @Mb_hit artifact.c:1277
+rng rnd(4)=2 @Mb_hit artifact.c:1287
+rng rnd(4)=2 @Mb_hit artifact.c:1290
+rng rnd(4)=1 @Mb_hit artifact.c:1294
+rng rnd(4)=1 @Mb_hit artifact.c:1298
+msg The magic-absorbing blade cancels you!
+msg You lose magical energy!
+rng rn2(12)=4 @Mb_hit artifact.c:1400
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=0 @mhitm_knockback uhitm.c:5286
+rng rnd(3)=3 @spec_abon artifact.c:1085
+msg The skirmisher swings her athame named Magicbane.
+rng rnd(21)=13 @mattacku mhitu.c:916
+rng d(1,8)=6 @hitmu mhitu.c:1191
+rng rnd(4)=2 @dmgval weapon.c:265
+rng rnd(4)=1 @spec_dbon artifact.c:1107
+msg The skirmisher hits!
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=2 @mhitm_knockback uhitm.c:5286
+rng rn2(12)=6 @mcalcmove mon.c:1164
+rng rn2(70)=13 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=6 @regen_hp allmain.c:684
+rng rn2(2)=0 @exercise attrib.c:509
+rng rn2(73)=61 @moveloop_core allmain.c:376
+hero hp=123 moves=35 uen=496 uenmax=496 props=[[2,0,0,352321536],[13,0,0,7]] track={"cnt":34,"pnt":34,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key m
+cmd key .
+rng rn2(5)=0 @distfleeck monmove.c:539
+rng rnd(3)=2 @spec_abon artifact.c:1085
+msg The skirmisher swings her athame named Magicbane.
+rng rnd(20)=13 @mattacku mhitu.c:916
+rng d(1,8)=1 @hitmu mhitu.c:1191
+rng rnd(4)=4 @dmgval weapon.c:265
+rng rnd(4)=2 @spec_dbon artifact.c:1107
+msg The skirmisher hits!
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=1 @mhitm_knockback uhitm.c:5286
+rng rnd(3)=1 @spec_abon artifact.c:1085
+msg The skirmisher swings her athame named Magicbane.
+rng rnd(21)=8 @mattacku mhitu.c:916
+rng d(1,8)=4 @hitmu mhitu.c:1191
+rng rnd(4)=4 @dmgval weapon.c:265
+rng rnd(4)=2 @spec_dbon artifact.c:1107
+rng rn2(11)=3 @Mb_hit artifact.c:1277
+rng rnd(4)=3 @Mb_hit artifact.c:1287
+rng rnd(4)=3 @Mb_hit artifact.c:1290
+msg The magic-absorbing blade stuns you!
+rng rn2(12)=6 @Mb_hit artifact.c:1400
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=0 @mhitm_knockback uhitm.c:5286
+rng rn2(12)=3 @mcalcmove mon.c:1164
+rng rn2(70)=19 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=84 @regen_hp allmain.c:684
+rng rn2(73)=4 @moveloop_core allmain.c:376
+hero hp=100 moves=36 props=[[2,0,0,352321536],[13,0,0,9]] track={"cnt":35,"pnt":35,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key m
+cmd key .
+rng rn2(5)=4 @distfleeck monmove.c:539
+rng rnd(3)=2 @spec_abon artifact.c:1085
+msg The skirmisher swings her athame named Magicbane.
+rng rnd(20)=12 @mattacku mhitu.c:916
+rng d(1,8)=4 @hitmu mhitu.c:1191
+rng rnd(4)=2 @dmgval weapon.c:265
+rng rnd(4)=2 @spec_dbon artifact.c:1107
+msg The skirmisher hits!
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=3 @mhitm_knockback uhitm.c:5286
+rng rnd(3)=2 @spec_abon artifact.c:1085
+msg The skirmisher swings her athame named Magicbane.
+rng rnd(21)=3 @mattacku mhitu.c:916
+rng d(1,8)=7 @hitmu mhitu.c:1191
+rng rnd(4)=1 @dmgval weapon.c:265
+rng rnd(4)=1 @spec_dbon artifact.c:1107
+rng rn2(11)=6 @Mb_hit artifact.c:1277
+rng rnd(4)=3 @Mb_hit artifact.c:1287
+rng rnd(4)=4 @Mb_hit artifact.c:1290
+rng rnd(4)=4 @Mb_hit artifact.c:1294
+msg The magic-absorbing blade scares you!
+rng rn2(12)=0 @Mb_hit artifact.c:1400
+msg You are confused.
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=0 @mhitm_knockback uhitm.c:5286
+rng rn2(12)=4 @mcalcmove mon.c:1164
+rng rn2(70)=68 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=39 @regen_hp allmain.c:684
+rng rn2(73)=48 @moveloop_core allmain.c:376
+rng rn2(5)=2 @distfleeck monmove.c:539
+rng rnd(3)=2 @spec_abon artifact.c:1085
+msg The skirmisher swings her athame named Magicbane.
+rng rnd(20)=18 @mattacku mhitu.c:916
+rng d(1,8)=2 @hitmu mhitu.c:1191
+rng rnd(4)=1 @dmgval weapon.c:265
+rng rnd(4)=4 @spec_dbon artifact.c:1107
+msg The skirmisher hits!
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=5 @mhitm_knockback uhitm.c:5286
+rng rnd(3)=3 @spec_abon artifact.c:1085
+msg The skirmisher swings her athame named Magicbane.
+rng rnd(21)=15 @mattacku mhitu.c:916
+rng d(1,8)=5 @hitmu mhitu.c:1191
+rng rnd(4)=3 @dmgval weapon.c:265
+rng rnd(4)=2 @spec_dbon artifact.c:1107
+msg The skirmisher hits again!
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=3 @mhitm_knockback uhitm.c:5286
+rng rn2(12)=8 @mcalcmove mon.c:1164
+rng rn2(70)=4 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=48 @regen_hp allmain.c:684
+rng rn2(73)=15 @moveloop_core allmain.c:376
+rng rn2(5)=1 @distfleeck monmove.c:539
+rng rnd(3)=3 @spec_abon artifact.c:1085
+msg The skirmisher swings her athame named Magicbane.
+rng rnd(20)=4 @mattacku mhitu.c:916
+rng d(1,8)=1 @hitmu mhitu.c:1191
+rng rnd(4)=3 @dmgval weapon.c:265
+rng rnd(4)=3 @spec_dbon artifact.c:1107
+rng rn2(11)=7 @Mb_hit artifact.c:1277
+rng rnd(4)=1 @Mb_hit artifact.c:1287
+rng rnd(4)=1 @Mb_hit artifact.c:1290
+rng rnd(4)=3 @Mb_hit artifact.c:1294
+msg The magic-absorbing blade scares you!
+rng rn2(12)=4 @Mb_hit artifact.c:1400
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=0 @mhitm_knockback uhitm.c:5286
+rng rnd(3)=1 @spec_abon artifact.c:1085
+msg The skirmisher swings her athame named Magicbane.
+rng rnd(21)=12 @mattacku mhitu.c:916
+rng d(1,8)=7 @hitmu mhitu.c:1191
+rng rnd(4)=3 @dmgval weapon.c:265
+rng rnd(4)=2 @spec_dbon artifact.c:1107
+msg The skirmisher hits!
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=1 @mhitm_knockback uhitm.c:5286
+rng rn2(12)=4 @mcalcmove mon.c:1164
+rng rn2(70)=21 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=83 @regen_hp allmain.c:684
+rng rn2(73)=47 @moveloop_core allmain.c:376
+rng rn2(5)=3 @distfleeck monmove.c:539
+rng rnd(3)=3 @spec_abon artifact.c:1085
+msg The skirmisher swings her athame named Magicbane.
+rng rnd(20)=20 @mattacku mhitu.c:916
+rng d(1,8)=6 @hitmu mhitu.c:1191
+rng rnd(4)=4 @dmgval weapon.c:265
 rng rnd(4)=3 @spec_dbon artifact.c:1107
 msg The skirmisher hits!
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=3 @mhitm_knockback uhitm.c:5269
-rng rn2(12)=10 @mcalcmove mon.c:1164
-rng rn2(70)=57 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=54 @regen_hp allmain.c:662
-rng rn2(19)=1 @exercise attrib.c:509
-rng rn2(2)=0 @exercise attrib.c:509
-rng rn2(73)=72 @moveloop_core allmain.c:360
-hero hp=270 moves=30 uen=496 uenmax=496 props=[[2,0,0,352321536],[13,0,0,22]] track={"cnt":29,"pnt":29,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=5 @mhitm_knockback uhitm.c:5286
+rng rnd(3)=3 @spec_abon artifact.c:1085
+msg The skirmisher swings her athame named Magicbane.
+rng rnd(21)=12 @mattacku mhitu.c:916
+rng d(1,8)=6 @hitmu mhitu.c:1191
+rng rnd(4)=3 @dmgval weapon.c:265
+rng rnd(4)=4 @spec_dbon artifact.c:1107
+msg The skirmisher hits again!
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=2 @mhitm_knockback uhitm.c:5286
+rng rn2(12)=3 @mcalcmove mon.c:1164
+rng rn2(70)=4 @maybe_generate_rnd_mon allmain.c:175
+msg You feel less confused now.
+rng rn2(100)=95 @regen_hp allmain.c:684
+rng rn2(19)=14 @exercise attrib.c:509
+rng rn2(2)=1 @exercise attrib.c:509
+rng rn2(73)=35 @moveloop_core allmain.c:376
+rng rn2(5)=3 @distfleeck monmove.c:539
+rng rnd(3)=2 @spec_abon artifact.c:1085
+msg The skirmisher swings her athame named Magicbane.
+rng rnd(20)=6 @mattacku mhitu.c:916
+rng d(1,8)=1 @hitmu mhitu.c:1191
+rng rnd(4)=3 @dmgval weapon.c:265
+rng rnd(4)=3 @spec_dbon artifact.c:1107
+rng rn2(11)=7 @Mb_hit artifact.c:1277
+rng rnd(4)=2 @Mb_hit artifact.c:1287
+rng rnd(4)=2 @Mb_hit artifact.c:1290
+msg The magic-absorbing blade stuns you!
+rng rn2(12)=0 @Mb_hit artifact.c:1400
+msg You are confused.
+rng rn2(3)=1 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=0 @mhitm_knockback uhitm.c:5286
+msg You die...
+ask Die?

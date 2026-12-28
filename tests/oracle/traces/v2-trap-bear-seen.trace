@@ -77,42 +77,42 @@ hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=19 luck=0 uluck=0 mo
 cmd key ^
 ask In what direction?
 cmd yn l
-word trapname "rolling boulder trap" @ doidtrap(pager.c:2373)
+word trapname "rolling boulder trap" @ doidtrap(pager.c:2384)
 msg That is a rolling boulder trap.
 cmd key ^
 ask In what direction?
 cmd yn l
-word trapname "owlbear trap" @ doidtrap(pager.c:2373)
+word trapname "owlbear trap" @ doidtrap(pager.c:2384)
 msg That is an owlbear trap.
 cmd key ^
 ask In what direction?
 cmd yn l
-word trapname "poisoned nail" @ doidtrap(pager.c:2373)
+word trapname "poisoned nail" @ doidtrap(pager.c:2384)
 msg That is a poisoned nail.
 cmd key ^
 ask In what direction?
 cmd yn l
-word trapname "electrified web" @ doidtrap(pager.c:2373)
+word trapname "electrified web" @ doidtrap(pager.c:2384)
 msg That is an electrified web.
 cmd key ^
 ask In what direction?
 cmd yn l
-word trapname "event horizon" @ doidtrap(pager.c:2373)
+word trapname "event horizon" @ doidtrap(pager.c:2384)
 msg That is an event horizon.
 cmd key ^
 ask In what direction?
 cmd yn l
-word trapname "singularity" @ doidtrap(pager.c:2373)
+word trapname "singularity" @ doidtrap(pager.c:2384)
 msg That is a singularity.
 cmd key ^
 ask In what direction?
 cmd yn l
-word trapname "pool of quicksand" @ doidtrap(pager.c:2373)
+word trapname "pool of quicksand" @ doidtrap(pager.c:2384)
 msg That is a pool of quicksand.
 cmd key ^
 ask In what direction?
 cmd yn l
-word trapname "whoopie cushion" @ doidtrap(pager.c:2373)
+word trapname "whoopie cushion" @ doidtrap(pager.c:2384)
 msg That is a whoopie cushion.
 cmd key ;
 msg Pick a monster, object or location.

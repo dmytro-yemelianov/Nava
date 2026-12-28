@@ -36,11 +36,11 @@
 # end-pw: 500
 # end-pwmax: 500
 # end-xl: 1
-# end-exp: 0
+# end-exp: 7
 # end-dlvl: 1
 # end-nutrition: 900
 # end-moves: 2
-# end-luck: 0
+# end-luck: -1
 # end-encumbrance: Unencumbered
 level begin dnum=0 dlevel=1 depth=1 ledger=1 cols=80 rows=21 nroom=0 flags={"noteleport":0,"hardfloor":0,"nommap":0,"shortsighted":0,"has_temple":0,"has_shop":0,"has_vault":0,"has_zoo":0,"has_court":0,"has_morgue":0,"has_beehive":0,"has_barracks":0,"has_swamp":0,"has_town":0,"sokoban_rules":0,"is_maze_lev":0,"is_cavernous_lev":0,"arboreal":0,"rndmongen":0,"deathdrops":1,"graveyard":0,"noautosearch":0,"fumaroles":0,"stormy":0,"temperature":0,"nfountains":0,"nsinks":0,"debug_mongen":0} special={"rogue":0,"water":0,"air":0,"fire":0,"earth":0,"astral":0,"stronghold":0,"knox":0,"medusa":0,"oracle":0,"valley":0,"sanctum":0,"wiz1":0,"bigroom":0,"juiblex":0,"mineend":0,"sokoban":0,"endgame":0,"hell":0,"quest":0,"mines":0,"wtower":0,"vtower":0,"invocation":0}
 level looks 98:99 99:100 100:98 146:149 148:146 149:148 160:162 162:160 166:168 167:172 168:166 172:167 173:176 174:199 175:182 176:186 177:181 178:173 180:200 181:174 182:187 183:188 184:192 185:180 186:183 187:178 188:190 189:191 190:198 191:194 192:185 193:177 194:189 195:197 196:193 197:196 198:184 199:195 200:175 201:210 202:209 203:205 204:211 205:206 206:208 208:201 209:202 210:204 211:203 297:308 298:316 299:320 300:313 301:309 302:299 303:314 304:312 305:304 306:318 307:300 308:317 309:297 310:301 311:303 312:307 313:319 314:305 315:310 316:302 317:306 318:315 319:321 320:298 321:311 323:349 324:347 325:359 326:331 327:326 328:343 329:338 330:344 331:330 332:355 333:336 334:362 335:342 336:332 337:361 338:346 339:360 340:339 341:334 342:345 343:337 344:340 345:327 346:356 347:325 348:351 349:358 350:357 351:352 352:333 353:363 354:323 355:353 356:350 357:328 358:335 359:341 360:324 361:354 362:348 363:329 366:368 367:391 368:403 369:406 370:404 371:401 372:393 373:379 374:381 375:386 376:380 377:398 378:384 379:388 380:377 381:397 382:394 383:399 384:385 385:396 386:372 387:395 388:382 389:376 390:389 391:392 392:387 393:373 394:405 395:378 396:374 397:366 398:400 399:370 400:371 401:367 402:369 403:390 404:375 405:402 406:383 410:429 411:412 412:421 413:433 414:419 415:428 416:430 417:414 418:432 419:410 420:424 421:426 422:417 423:418 424:431 425:427 426:436 427:422 428:413 429:415 430:435 431:420 432:425 433:423 434:416 435:411 436:437 437:434 457:440
@@ -71,23 +71,30 @@ level stair 70,18 up=1 ladder=0 to=7,5 traversed=0
 level floor
 level regions n=0 list=[]
 level timers n=0 list=[]
-mon 56 mnum=165 species=165 cham=-1 x=11 y=5 mux=0 muy=0 mhp=7 mhpmax=7 m_lev=1 movement=0 mtame=0 mpeaceful=1 malign=-9 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] msleeping=1 meverseen=1 minvent=[{"o_id":57,"otyp":24,"quan":3,"spe":0,"corpsenm":-1,"owt":3,"age":1}]
-hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=14 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=58 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=0 ux0=11 uy0=8 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=500 uenmax=500 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 multi=0 mon_moving=0 int=9 wis=13 dex=13 con=18 cha=8 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[2,0,0,352321536]] track={"cnt":0,"pnt":0,"sq":[]} pack=[]
+mon 56 mnum=165 species=165 cham=-1 x=11 y=5 mux=0 muy=0 mhp=2 mhpmax=2 m_lev=1 movement=0 mtame=0 mpeaceful=1 malign=-9 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] msleeping=1 meverseen=1
+hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=14 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=57 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=0 ux0=11 uy0=8 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=500 uenmax=500 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 multi=0 mon_moving=0 int=9 wis=13 dex=13 con=18 cha=8 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[2,0,0,352321536]] track={"cnt":0,"pnt":0,"sq":[]} pack=[]
 vitals 165 born=1 died=0 flags=0
 cmd key F
 cmd key l
-rng rn2(19)=0 @exercise attrib.c:509
-rng rnd(20)=2 @hitum uhitm.c:780
-rng rn2(19)=2 @exercise attrib.c:509
-rng rnd(2)=1 @hmon_hitmon_barehands uhitm.c:847
-msg You hit the gnome.
-msg The gnome wakes up!
-msg The gnome screams!
-msg The gnome gets angry!
-rng rn2(25)=21 @known_hitum uhitm.c:625
-rng rn2(3)=2 @passive uhitm.c:6019
-rng rn2(12)=4 @mcalcmove mon.c:1164
-rng rn2(70)=25 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=1 @moveloop_core allmain.c:360
-mon 56 mhp=6 movement=12 mpeaceful=0 msleeping=0
-hero alignrecord=-1 alignabuse=1 moves=2 ux0=10 uy0=5 track={"cnt":1,"pnt":1,"sq":[[10,5]]}
+rng rn2(19)=12 @exercise attrib.c:509
+rng rnd(20)=3 @hitum uhitm.c:780
+rng rn2(19)=4 @exercise attrib.c:509
+rng rnd(2)=2 @hmon_hitmon_barehands uhitm.c:847
+rng rnd(100)=32 @hmon_hitmon_stagger uhitm.c:1585
+msg You kill the gnome!
+rng rn2(6)=0 @xkilled mon.c:3605
+rng rnd(100)=8 @mkobj_otyp_from_oclass mkobj.c:279
+rng rnd(1002)=628 @mkobj_otyp_from_oclass mkobj.c:288
+rng rnd(2)=2 @next_ident mkobj.c:528
+rng rn2(11)=7 @mksobj_init mkobj.c:885
+rng rn2(10)=1 @mksobj_init mkobj.c:888
+rng rn2(10)=4 @blessorcurse mkobj.c:1879
+rng rn2(20)=0 @mksobj_init mkobj.c:896
+rng rn2(100)=95 @obj_resists zap.c:1492
+rng rn2(3)=2 @corpse_chance mon.c:3264
+rng rn2(2)=0 @xkilled mon.c:3682
+rng rn2(70)=27 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=26 @moveloop_core allmain.c:376
+mongone 56
+hero luck=-1 uluck=-1 alignrecord=-14 alignabuse=14 moves=2 ident=59 ux0=10 uy0=5 uexp=7 track={"cnt":1,"pnt":1,"sq":[[10,5]]}
+vitals 165 born=1 died=1 flags=0

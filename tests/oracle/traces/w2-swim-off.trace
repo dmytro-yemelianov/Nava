@@ -76,16 +76,16 @@ hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=18 luck=0 uluck=0 mo
 cmd key l
 msg You fall into the moat!
 msg You sink like a rock.
-rng rn2(8)=5 @rnd_nextto_goodpos trap.c:4959
-rng rn2(7)=6 @rnd_nextto_goodpos trap.c:4959
-rng rn2(6)=1 @rnd_nextto_goodpos trap.c:4959
-rng rn2(5)=3 @rnd_nextto_goodpos trap.c:4959
-rng rn2(4)=2 @rnd_nextto_goodpos trap.c:4959
-rng rn2(3)=1 @rnd_nextto_goodpos trap.c:4959
-rng rn2(2)=0 @rnd_nextto_goodpos trap.c:4959
-rng rn2(1)=0 @rnd_nextto_goodpos trap.c:4959
+rng rn2(8)=5 @rnd_nextto_goodpos trap.c:4977
+rng rn2(7)=6 @rnd_nextto_goodpos trap.c:4977
+rng rn2(6)=1 @rnd_nextto_goodpos trap.c:4977
+rng rn2(5)=3 @rnd_nextto_goodpos trap.c:4977
+rng rn2(4)=2 @rnd_nextto_goodpos trap.c:4977
+rng rn2(3)=1 @rnd_nextto_goodpos trap.c:4977
+rng rn2(2)=0 @rnd_nextto_goodpos trap.c:4977
+rng rn2(1)=0 @rnd_nextto_goodpos trap.c:4977
 msg You try to crawl out of the water.
 msg Pheew!  That was close.
-rng rn2(70)=8 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=45 @moveloop_core allmain.c:360
+rng rn2(70)=8 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=45 @moveloop_core allmain.c:376
 hero x=12 moves=2 ux0=11 uy0=5 track={"cnt":1,"pnt":1,"sq":[[12,5]]}

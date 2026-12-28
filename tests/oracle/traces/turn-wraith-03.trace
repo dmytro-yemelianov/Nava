@@ -3,12 +3,12 @@
 # race: human
 # gender: female
 # align: neutral
-# St: 11
-# Dx: 12
-# Co: 14
-# In: 10
+# St: 10
+# Dx: 15
+# Co: 15
+# In: 8
 # Wi: 18
-# Ch: 10
+# Ch: 9
 # hp: 900
 # hpmax: 900
 # pw: 500
@@ -24,12 +24,13 @@
 # debug_flags: mongen=on hunger=off
 # seed: 866808442
 # now: 1797163200
-# end-St: 11
-# end-Dx: 12
-# end-Co: 14
-# end-In: 10
+# script-hash: 01733b19774f1b4a
+# end-St: 10
+# end-Dx: 15
+# end-Co: 15
+# end-In: 8
 # end-Wi: 18
-# end-Ch: 10
+# end-Ch: 9
 # end-hp: 900
 # end-hpmax: 900
 # end-pw: 500
@@ -70,41 +71,41 @@ level stair 70,18 up=1 ladder=0 to=7,5 traversed=0
 level floor
 level regions n=0 list=[]
 level timers n=0 list=[]
-mon 57 mnum=230 species=230 cham=-1 x=12 y=5 mux=0 muy=0 mhp=30 mhpmax=30 m_lev=5 movement=0 mtame=0 mpeaceful=0 malign=6 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] female=1 meverseen=1
-hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=14 str=11 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=58 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=337 umonster=337 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=337 race=260 gold=0 ux0=69 uy0=11 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=500 uenmax=500 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=14 ublessed=0 multi=0 mon_moving=0 int=10 wis=18 dex=12 con=14 cha=10 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[] track={"cnt":0,"pnt":0,"sq":[]} spells=[[373,1,20000],[372,1,20000]] skills=[[10,1,4,0],[11,2,4,20],[12,1,4,0],[13,1,4,0],[14,1,4,0],[15,1,4,0],[16,1,3,0],[17,1,3,0],[18,1,3,0],[19,1,2,0],[20,1,2,0],[21,1,2,0],[22,1,2,0],[23,1,2,0],[24,1,2,0],[25,1,2,0],[27,1,3,0],[29,1,4,0],[30,1,4,0],[32,2,4,20],[35,1,2,0]] weaponslots=0 skillsadvanced=0 mh=0 mhmax=0 mtimedone=0 ulevelmax=1 macurr=[0,0,0,0,0,0] mamax=[0,0,0,0,0,0] amax=[11,10,18,12,14,10] uhpinc=[14,0,0,0,0,0,0,0,0,0,0,0,0,0] ueninc=[8,0,0,0,0,0,0,0,0,0,0,0,0,0] uspellprot=0 usptime=0 uspmtime=0 ugifts=0 pack=[]
+mon 51 mnum=230 species=230 cham=-1 x=12 y=5 mux=0 muy=0 mhp=30 mhpmax=30 m_lev=5 movement=0 mtame=0 mpeaceful=0 malign=6 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] female=1 meverseen=1
+hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=14 str=10 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=53 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=337 umonster=337 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=337 race=260 gold=0 ux0=69 uy0=11 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=500 uenmax=500 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=14 ublessed=0 multi=0 mon_moving=0 int=8 wis=18 dex=15 con=15 cha=9 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[] track={"cnt":0,"pnt":0,"sq":[]} spells=[[373,1,20000],[405,3,20000]] skills=[[10,1,4,0],[11,2,4,20],[12,1,4,0],[13,1,4,0],[14,1,4,0],[15,1,4,0],[16,1,3,0],[17,1,3,0],[18,1,3,0],[19,1,2,0],[20,1,2,0],[21,1,2,0],[22,1,2,0],[23,1,2,0],[24,1,2,0],[25,1,2,0],[27,1,3,0],[29,1,4,0],[30,1,4,0],[32,2,4,20],[35,1,2,0]] weaponslots=0 skillsadvanced=0 mh=0 mhmax=0 mtimedone=0 ulevelmax=1 macurr=[0,0,0,0,0,0] mamax=[0,0,0,0,0,0] amax=[10,8,18,15,15,9] uhpinc=[14,0,0,0,0,0,0,0,0,0,0,0,0,0] ueninc=[8,0,0,0,0,0,0,0,0,0,0,0,0,0] uspellprot=0 usptime=0 uspmtime=0 ugifts=0 lastinvnr=51 umconf=0 pack=[]
 vitals 230 born=1 died=0 flags=0
 cmd key #
 cmd ext turn
 msg Calling upon Chih Sung-tzu, you chant an arcane formula.
-rng rn2(19)=6 @exercise attrib.c:509
-rng rn2(109)=106 @resist zap.c:6142
-rng rn2(109)=95 @resist zap.c:6142
+rng rn2(19)=14 @exercise attrib.c:509
+rng rn2(109)=62 @resist zap.c:6192
+rng rn2(109)=19 @resist zap.c:6192
 msg You destroy the wraith!
-rng rn2(6)=5 @xkilled mon.c:3600
-rng rn2(2)=1 @corpse_chance mon.c:3261
-rng rn2(70)=36 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=60 @moveloop_core allmain.c:360
-rng rn2(70)=8 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=72 @moveloop_core allmain.c:360
-rng rn2(70)=31 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=26 @moveloop_core allmain.c:360
+rng rn2(6)=5 @xkilled mon.c:3605
+rng rn2(2)=1 @corpse_chance mon.c:3264
+rng rn2(70)=39 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(85)=7 @moveloop_core allmain.c:376
+rng rn2(70)=26 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(85)=52 @moveloop_core allmain.c:376
+rng rn2(70)=9 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(85)=12 @moveloop_core allmain.c:376
 msg You can move again.
-mongone 57
-hero alignrecord=6 moves=4 uexp=79 track={"cnt":3,"pnt":3,"sq":[[10,5],[10,5],[10,5]]} spells=[[373,1,19997],[372,1,19997]]
+mongone 51
+hero alignrecord=6 moves=4 uexp=79 track={"cnt":3,"pnt":3,"sq":[[10,5],[10,5],[10,5]]} spells=[[373,1,19997],[405,3,19997]]
 vitals 230 born=1 died=1 flags=0
 cmd key s
-rng rn2(70)=21 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=16 @moveloop_core allmain.c:360
-hero moves=5 track={"cnt":4,"pnt":4,"sq":[[10,5],[10,5],[10,5],[10,5]]} spells=[[373,1,19996],[372,1,19996]]
+rng rn2(70)=52 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(85)=73 @moveloop_core allmain.c:376
+hero moves=5 track={"cnt":4,"pnt":4,"sq":[[10,5],[10,5],[10,5],[10,5]]} spells=[[373,1,19996],[405,3,19996]]
 cmd key s
-rng rn2(70)=1 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=47 @moveloop_core allmain.c:360
-hero moves=6 track={"cnt":5,"pnt":5,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5]]} spells=[[373,1,19995],[372,1,19995]]
+rng rn2(70)=61 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(85)=31 @moveloop_core allmain.c:376
+hero moves=6 track={"cnt":5,"pnt":5,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5]]} spells=[[373,1,19995],[405,3,19995]]
 cmd key s
-rng rn2(70)=35 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=46 @moveloop_core allmain.c:360
-hero moves=7 track={"cnt":6,"pnt":6,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]} spells=[[373,1,19994],[372,1,19994]]
+rng rn2(70)=24 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(85)=28 @moveloop_core allmain.c:376
+hero moves=7 track={"cnt":6,"pnt":6,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]} spells=[[373,1,19994],[405,3,19994]]
 cmd key s
-rng rn2(70)=46 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=3 @moveloop_core allmain.c:360
-hero moves=8 track={"cnt":7,"pnt":7,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]} spells=[[373,1,19993],[372,1,19993]]
+rng rn2(70)=46 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(85)=76 @moveloop_core allmain.c:376
+hero moves=8 track={"cnt":7,"pnt":7,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]} spells=[[373,1,19993],[405,3,19993]]

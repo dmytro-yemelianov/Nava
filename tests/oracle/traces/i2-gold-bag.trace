@@ -92,15 +92,15 @@ menu Tools
 menu
 menu Items known to be Uncursed
 menu Items you just picked up
-ask Put in what type of objects?
+ask Put what type of objects into an empty uncursed sack?
 cmd pickrow Coins
 menu Coins
 menu 20 gold pieces
-ask Put in what?
+ask Put what into an empty uncursed sack?
 cmd pick $
 msg You put 20 gold pieces into the sack.
-rng rn2(70)=35 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=47 @moveloop_core allmain.c:360
+rng rn2(70)=35 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=47 @moveloop_core allmain.c:376
 hero moves=2 gold=0 goldoid=0 track={"cnt":1,"pnt":1,"sq":[[10,5]]} pack=[{"o_id":80,"otyp":217,"quan":1,"spe":0,"corpsenm":-1,"owt":16,"known":1,"dknown":1,"bknown":1,"rknown":1,"cknown":1,"lknown":1,"age":1,"invlet":97,"contents":[{"o_id":81,"otyp":438,"quan":20,"spe":0,"corpsenm":-1,"owt":1,"known":1,"dknown":1,"age":1,"invlet":36}]}]
 cmd key $
 msg Your wallet is empty, but you have 20 zorkmids stashed away in your pack.

@@ -3,12 +3,12 @@
 # race: human
 # gender: female
 # align: neutral
-# St: 18/01
-# Dx: 14
-# Co: 15
-# In: 9
-# Wi: 9
-# Ch: 9
+# St: 18/02
+# Dx: 13
+# Co: 16
+# In: 8
+# Wi: 8
+# Ch: 10
 # hp: 900
 # hpmax: 900
 # pw: 500
@@ -22,27 +22,28 @@
 # encumbrance: Unencumbered
 # setup: wand-break-striking.lua
 # debug_flags: mongen=on hunger=off
-# seed: 1965747698
+# seed: 1001
 # now: 1797163200
-# end-St: 18/01
-# end-Dx: 14
-# end-Co: 15
-# end-In: 9
-# end-Wi: 9
-# end-Ch: 9
-# end-hp: 872
-# end-hpmax: 909
-# end-pw: 502
-# end-pwmax: 502
-# end-xl: 2
-# end-exp: 39
+# script-hash: 0febe84261f8018c
+# end-St: 18/02
+# end-Dx: 13
+# end-Co: 16
+# end-In: 8
+# end-Wi: 8
+# end-Ch: 10
+# end-hp: 866
+# end-hpmax: 900
+# end-pw: 500
+# end-pwmax: 500
+# end-xl: 1
+# end-exp: 6
 # end-dlvl: 1
 # end-nutrition: 900
-# end-moves: 4
+# end-moves: 2
 # end-luck: 0
 # end-encumbrance: Unencumbered
 level begin dnum=0 dlevel=1 depth=1 ledger=1 cols=80 rows=21 nroom=0 flags={"noteleport":0,"hardfloor":0,"nommap":0,"shortsighted":0,"has_temple":0,"has_shop":0,"has_vault":0,"has_zoo":0,"has_court":0,"has_morgue":0,"has_beehive":0,"has_barracks":0,"has_swamp":0,"has_town":0,"sokoban_rules":0,"is_maze_lev":0,"is_cavernous_lev":0,"arboreal":0,"rndmongen":0,"deathdrops":1,"graveyard":0,"noautosearch":0,"fumaroles":0,"stormy":0,"temperature":0,"nfountains":0,"nsinks":0,"debug_mongen":0} special={"rogue":0,"water":0,"air":0,"fire":0,"earth":0,"astral":0,"stronghold":0,"knox":0,"medusa":0,"oracle":0,"valley":0,"sanctum":0,"wiz1":0,"bigroom":0,"juiblex":0,"mineend":0,"sokoban":0,"endgame":0,"hell":0,"quest":0,"mines":0,"wtower":0,"vtower":0,"invocation":0}
-level looks 97:98 98:97 146:148 148:146 159:161 160:162 161:160 162:159 166:169 167:170 168:167 169:171 170:168 171:172 172:166 173:199 174:194 175:186 177:189 178:182 179:175 180:191 181:196 182:174 183:181 184:188 185:178 186:198 187:183 188:173 189:179 190:200 191:180 192:184 193:187 194:197 195:190 196:193 197:192 198:177 199:185 200:195 202:204 203:210 204:208 206:209 207:203 208:202 209:211 210:206 211:207 297:313 298:311 300:304 301:306 302:298 303:297 304:307 305:301 306:305 307:319 308:300 309:316 310:308 311:318 312:315 313:302 314:317 315:312 316:309 317:321 318:310 319:314 320:303 321:320 323:331 324:330 325:327 326:332 327:335 328:334 329:355 330:363 331:336 332:352 333:360 334:354 335:345 336:328 337:324 338:329 339:361 340:325 341:346 342:337 343:347 344:342 345:344 346:350 347:349 348:359 349:356 350:323 351:358 352:357 353:348 354:339 355:333 356:338 357:353 358:326 359:340 360:351 361:343 363:341 366:368 367:366 368:374 369:395 370:377 371:400 372:398 373:391 374:372 375:392 376:388 377:389 378:383 379:386 380:393 381:371 382:376 383:399 384:405 385:367 386:381 387:401 388:403 389:384 390:378 391:379 392:385 393:390 394:380 395:394 396:369 397:402 398:397 399:370 400:387 401:375 402:396 403:404 404:406 405:382 406:373 410:415 411:429 412:427 413:423 414:411 415:436 416:412 417:433 418:434 419:424 420:428 421:418 422:421 423:435 424:432 425:431 426:410 427:416 428:417 429:420 430:425 431:422 432:426 433:413 434:437 435:430 436:419 437:414 448:443 457:445 479:480 480:479
+level looks 97:99 99:97 148:149 149:148 159:162 161:159 162:161 167:171 168:167 169:168 170:169 171:172 172:170 173:189 174:190 176:192 178:174 179:199 180:183 181:176 182:188 183:184 184:191 185:197 186:200 187:193 188:195 189:181 190:185 191:186 192:182 193:194 194:198 195:180 196:178 197:173 198:196 199:187 200:179 201:210 202:211 203:207 204:203 205:208 207:204 208:209 209:202 210:205 211:201 297:306 299:315 300:303 302:299 303:316 304:321 305:297 306:314 307:304 308:305 309:311 311:302 312:300 313:319 314:312 315:309 316:308 317:307 319:317 320:313 321:320 323:336 324:337 325:357 326:343 327:333 328:361 329:326 331:362 332:335 333:360 334:342 335:339 336:329 337:325 338:328 339:348 340:359 341:338 342:327 343:353 344:341 345:355 346:350 347:324 348:347 349:345 350:344 351:334 352:331 353:349 354:323 355:358 356:340 357:352 358:356 359:354 360:346 361:363 362:332 363:351 366:403 367:376 368:393 369:373 370:397 371:375 372:385 373:406 374:379 375:371 376:399 377:383 378:400 379:392 380:389 381:378 382:395 383:374 384:404 385:398 386:388 387:372 388:387 389:381 390:405 391:380 392:368 393:367 394:396 395:366 396:394 397:402 398:369 399:384 400:391 401:377 402:390 403:386 404:370 405:382 406:401 410:417 411:428 412:422 413:434 414:433 415:436 416:427 417:412 418:419 419:432 421:424 422:435 423:429 424:431 425:423 426:425 427:426 428:437 429:421 430:410 431:430 432:413 433:415 434:411 435:416 436:418 437:414
 level row 0 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
 level row 1 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
 level row 2 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=00000G{8}0W10{68}00 roomno=00{80}
@@ -67,101 +68,60 @@ level row 20 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{
 level doors n=0
 level dest updest=[10,5,10,5,-1,-1,-1,-1] dndest=[10,5,10,5,-1,-1,-1,-1]
 level stair 70,18 up=1 ladder=0 to=7,5 traversed=0
-level floor 83 81 79
+level floor 56 55 54
 level regions n=0 list=[]
 level timers n=0 list=[]
-sq 9 5 typ=25 flags=0 lit=1 pile=[{"o_id":79,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"age":1}]
-sq 10 6 typ=25 flags=0 lit=1 pile=[{"o_id":83,"otyp":474,"quan":7,"spe":0,"corpsenm":0,"owt":70,"known":1,"age":1},{"o_id":81,"otyp":293,"quan":1,"spe":0,"corpsenm":-1,"owt":20,"known":1,"age":1}]
-mon 76 mnum=59 species=59 cham=-1 x=10 y=4 mux=0 muy=0 mhp=2 mhpmax=2 m_lev=0 movement=0 mtame=0 mpeaceful=0 malign=5 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] female=1 msleeping=1 meverseen=1 minvent=[{"o_id":77,"otyp":24,"quan":10,"spe":0,"corpsenm":-1,"owt":10,"age":1}]
-mon 72 mnum=171 species=171 cham=-1 x=11 y=5 mux=0 muy=0 mhp=25 mhpmax=25 m_lev=7 movement=0 mtame=0 mpeaceful=0 malign=2 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] msleeping=1 meverseen=1 minvent=[{"o_id":75,"otyp":450,"quan":4,"spe":0,"corpsenm":-1,"owt":4,"known":1,"age":1},{"o_id":73,"otyp":475,"quan":1,"spe":0,"corpsenm":0,"owt":6000,"known":1,"dknown":1,"age":1}]
-hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=19 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=85 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=0 ux0=5 uy0=15 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=500 uenmax=500 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 multi=0 mon_moving=0 int=9 wis=9 dex=14 con=15 cha=9 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[2,0,0,352321536]] track={"cnt":0,"pnt":0,"sq":[]} spells=[] skills=[[1,2,4,20],[3,1,4,0],[4,1,3,0],[5,1,3,0],[6,1,3,0],[7,1,4,0],[8,1,4,0],[9,1,2,0],[14,1,4,0],[15,1,2,0],[16,1,3,0],[17,2,4,20],[18,1,2,0],[19,1,3,0],[21,1,2,0],[28,1,2,0],[33,1,2,0],[35,1,4,0],[36,1,3,0],[37,1,3,0]] weaponslots=0 skillsadvanced=0 mh=0 mhmax=0 mtimedone=0 ulevelmax=1 macurr=[0,0,0,0,0,0] mamax=[0,0,0,0,0,0] amax=[19,9,9,14,15,9] uhpinc=[16] ueninc=[2] uspellprot=0 usptime=0 uspmtime=0 ugifts=0 pack=[{"o_id":71,"otyp":417,"quan":1,"spe":6,"corpsenm":-1,"owt":7,"age":1,"invlet":97}]
+sq 9 5 typ=25 flags=0 lit=1 pile=[{"o_id":54,"otyp":34,"quan":1,"spe":-1,"corpsenm":-1,"owt":10,"cursed":1,"age":1}]
+sq 10 6 typ=25 flags=0 lit=1 pile=[{"o_id":56,"otyp":474,"quan":6,"spe":0,"corpsenm":0,"owt":60,"known":1,"age":1},{"o_id":55,"otyp":293,"quan":1,"spe":0,"corpsenm":-1,"owt":20,"known":1,"age":1}]
+mon 52 mnum=59 species=59 cham=-1 x=10 y=4 mux=0 muy=0 mhp=2 mhpmax=2 m_lev=0 movement=0 mtame=0 mpeaceful=0 malign=5 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] female=1 msleeping=1 meverseen=1
+mon 46 mnum=171 species=171 cham=-1 x=11 y=5 mux=0 muy=0 mhp=27 mhpmax=27 m_lev=7 movement=0 mtame=0 mpeaceful=0 malign=2 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] msleeping=1 meverseen=1 minvent=[{"o_id":51,"otyp":469,"quan":4,"spe":0,"corpsenm":-1,"owt":4,"known":1,"age":1},{"o_id":49,"otyp":45,"quan":1,"spe":0,"corpsenm":-1,"owt":120,"age":1},{"o_id":48,"otyp":475,"quan":1,"spe":0,"corpsenm":0,"owt":6000,"known":1,"dknown":1,"age":1}]
+hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=20 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=58 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=0 ux0=57 uy0=4 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=500 uenmax=500 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 multi=0 mon_moving=0 int=8 wis=8 dex=13 con=16 cha=10 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[2,0,0,352321536]] track={"cnt":0,"pnt":0,"sq":[]} spells=[] skills=[[1,2,4,20],[3,1,4,0],[4,1,3,0],[5,1,3,0],[6,1,3,0],[7,1,4,0],[8,1,4,0],[9,1,2,0],[14,1,4,0],[15,1,2,0],[16,1,3,0],[17,2,4,20],[18,1,2,0],[19,1,3,0],[21,1,2,0],[28,1,2,0],[33,1,2,0],[35,1,4,0],[36,1,3,0],[37,1,3,0]] weaponslots=0 skillsadvanced=0 mh=0 mhmax=0 mtimedone=0 ulevelmax=1 macurr=[0,0,0,0,0,0] mamax=[0,0,0,0,0,0] amax=[20,8,8,13,16,10] uhpinc=[16] ueninc=[2] uspellprot=0 usptime=0 uspmtime=0 ugifts=0 lastinvnr=0 umconf=0 pack=[{"o_id":45,"otyp":417,"quan":1,"spe":5,"corpsenm":-1,"owt":7,"age":1,"invlet":97}]
 vitals 59 born=1 died=0 flags=0
 vitals 171 born=1 died=0 flags=0
 cmd key a
 ask What do you want to use or apply? [a or ?*]
 cmd yn a
-ask Are you really sure you want to break your long wand?
+ask Are you really sure you want to break your crystal wand?
 cmd yn y
-msg Raising your long wand high above your head, you break it in two!
+msg Raising your crystal wand high above your head, you break it in two!
 msg A wall of force smashes down around you!
-rng d(7,6)=19 @do_break_wand apply.c:4012
-rng rnd(19)=17 @do_break_wand apply.c:4030
+rng d(6,6)=22 @do_break_wand apply.c:4027
+rng rnd(22)=9 @do_break_wand apply.c:4045
 msg Boom!
 msg The kobold wakes up!
 msg The kobold screams!
 msg The hill giant wakes up.
 msg The kobold is caught in the magical blast!
-rng rn2(5)=1 @destroy_items zap.c:5999
-rng rn2(111)=35 @resist zap.c:6142
+rng rn2(5)=1 @destroy_items zap.c:6049
+rng rn2(111)=105 @resist zap.c:6192
 msg You kill the kobold!
-rng rn2(6)=1 @xkilled mon.c:3600
-rng rn2(3)=2 @corpse_chance mon.c:3261
+rng rn2(6)=5 @xkilled mon.c:3605
+rng rn2(3)=1 @corpse_chance mon.c:3264
 msg The hill giant is caught in the magical blast!
-rng rn2(5)=1 @destroy_items zap.c:5999
-rng rn2(105)=100 @resist zap.c:6142
+rng rn2(5)=4 @destroy_items zap.c:6049
+rng rn2(105)=69 @resist zap.c:6192
 msg You are caught in the magical blast!
-rng rn2(5)=1 @destroy_items zap.c:5999
+rng rn2(5)=1 @destroy_items zap.c:6049
 rng rn2(2)=0 @exercise attrib.c:509
-rng rn2(100)=41 @obj_resists zap.c:1470
-rng rn2(100)=54 @obj_resists zap.c:1470
-rng rnd(20)=4 @bhitm zap.c:203
-rng d(2,12)=15 @bhitm zap.c:206
+rng rn2(100)=34 @obj_resists zap.c:1492
+rng rnd(20)=12 @bhitm zap.c:207
+rng d(2,12)=10 @bhitm zap.c:210
 msg The wand hits the hill giant!
-rng rn2(105)=49 @resist zap.c:6142
-msg You kill the hill giant!
-rng rn2(6)=5 @xkilled mon.c:3600
-rng rnd(2)=2 @next_ident mkobj.c:521
-rng rn2(3)=2 @rndmonst_adj makemon.c:1716
-rng rn2(4)=2 @rndmonst_adj makemon.c:1716
-rng rn2(5)=2 @rndmonst_adj makemon.c:1716
-rng rn2(7)=4 @rndmonst_adj makemon.c:1716
-rng rn2(8)=2 @rndmonst_adj makemon.c:1716
-rng rn2(11)=1 @rndmonst_adj makemon.c:1716
-rng rn2(15)=11 @rndmonst_adj makemon.c:1716
-rng rn2(16)=9 @rndmonst_adj makemon.c:1716
-rng rn2(21)=17 @rndmonst_adj makemon.c:1716
-rng rn2(3)=2 @rndmonst_adj makemon.c:1716
-rng rn2(4)=3 @rndmonst_adj makemon.c:1716
-rng rn2(5)=4 @rndmonst_adj makemon.c:1716
-rng rn2(7)=1 @rndmonst_adj makemon.c:1716
-rng rn2(8)=7 @rndmonst_adj makemon.c:1716
-rng rn2(11)=3 @rndmonst_adj makemon.c:1716
-rng rn2(15)=9 @rndmonst_adj makemon.c:1716
-rng rn2(16)=11 @rndmonst_adj makemon.c:1716
-rng rn2(21)=3 @rndmonst_adj makemon.c:1716
-rng rn2(2)=0 @mksobj mkobj.c:1222
-rng rnz(10)=6 @start_corpse_timeout mkobj.c:1413
-rng rnd(8)=7 @newhp attrib.c:1101
-rng rnd(2)=1 @newhp attrib.c:1103
-rng rn2(5)=1 @newpw exper.c:64
-msg Welcome to experience level 2.
-rng rn2(19)=0 @exercise attrib.c:509
-msg The boulder falls apart.
-rng rn2(60)=23 @fracture_rock zap.c:5561
-rng rn2(100)=9 @obj_resists zap.c:1470
-rng rn2(100)=80 @obj_resists zap.c:1470
-rng rn2(100)=17 @obj_resists zap.c:1470
-rng d(7,6)=20 @zapyourself zap.c:2725
+rng rn2(105)=6 @resist zap.c:6192
+rng rn2(19)=17 @exercise attrib.c:509
+rng rn2(100)=94 @obj_resists zap.c:1492
+rng rn2(100)=11 @obj_resists zap.c:1492
+rng d(6,6)=25 @zapyourself zap.c:2755
 rng rn2(2)=1 @exercise attrib.c:509
-rng rn2(100)=87 @obj_resists zap.c:1470
-rng rn2(70)=46 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=76 @regen_hp allmain.c:662
-rng rn2(82)=13 @moveloop_core allmain.c:360
-sq 10 4 pile=[{"o_id":77,"otyp":24,"quan":10,"spe":0,"corpsenm":-1,"owt":10,"dknown":1,"age":1}]
-sq 11 5 pile=[{"o_id":73,"otyp":474,"quan":30,"spe":0,"corpsenm":0,"owt":300,"known":1,"age":1},{"o_id":85,"otyp":265,"quan":1,"spe":2,"corpsenm":171,"owt":2200,"known":1,"age":1,"timed":1,"timers":[[1,247]]},{"o_id":75,"otyp":450,"quan":4,"spe":0,"corpsenm":-1,"owt":4,"known":1,"dknown":1,"age":1}]
-level timers n=1 list=[{"kind":3,"func":1,"when":247,"o_id":85}]
-mongone 76
-mongone 72
-hero hp=872 hpmax=909 ulevel=2 alignrecord=7 moves=2 ident=87 uexp=39 uen=502 uenmax=502 uhppeak=909 track={"cnt":1,"pnt":1,"sq":[[10,5]]} weaponslots=1 ulevelmax=2 uhpinc=[16,9] ueninc=[2,2] pack=[]
+rng rn2(100)=74 @obj_resists zap.c:1492
+rng rn2(12)=3 @mcalcmove mon.c:1164
+rng rn2(70)=38 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=88 @regen_hp allmain.c:684
+rng rn2(79)=32 @moveloop_core allmain.c:376
+mon 46 mhp=8 movement=12 msleeping=0
+mongone 52
+hero hp=866 alignrecord=5 moves=2 uexp=6 track={"cnt":1,"pnt":1,"sq":[[10,5]]} pack=[]
 vitals 59 born=1 died=1 flags=0
-vitals 171 born=1 died=1 flags=0
 cmd key s
-rng rn2(70)=50 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=54 @regen_hp allmain.c:662
-rng rn2(82)=50 @moveloop_core allmain.c:360
-hero moves=3 track={"cnt":2,"pnt":2,"sq":[[10,5],[10,5]]}
+msg You already found a monster.  Use 'm' prefix to force another search.
 cmd key s
-rng rn2(70)=9 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=59 @regen_hp allmain.c:662
-rng rn2(82)=63 @moveloop_core allmain.c:360
-hero moves=4 track={"cnt":3,"pnt":3,"sq":[[10,5],[10,5],[10,5]]}

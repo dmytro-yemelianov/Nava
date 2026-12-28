@@ -75,10 +75,10 @@ hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=19 luck=0 uluck=0 mo
 cmd key W
 ask What do you want to wear? [a or ?*]
 cmd yn a
-rng rn2(70)=15 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(88)=58 @moveloop_core allmain.c:360
-rng rn2(70)=63 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(88)=74 @moveloop_core allmain.c:360
+rng rn2(70)=15 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(88)=58 @moveloop_core allmain.c:376
+rng rn2(70)=63 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(88)=74 @moveloop_core allmain.c:376
 msg You finish your dressing maneuver.
 rng rn2(19)=2 @exercise attrib.c:509
 msg You start to float in the air!

@@ -24,11 +24,12 @@
 # debug_flags: mongen=off hunger=off
 # seed: 2958580090
 # now: 1797163200
+# script-hash: cabc55d9a21a34f2
 # end-St: 18/03
 # end-Dx: 13
 # end-Co: 15
 # end-In: 8
-# end-Wi: 9
+# end-Wi: 10
 # end-Ch: 8
 # end-hp: 900
 # end-hpmax: 900
@@ -65,6 +66,7 @@ level row 18 typ=20202P{77}20 flags=0O0800{68}0100{8}08 bits=000006{77}00 seenv=
 level row 19 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
 level row 20 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
 level doors n=0
+level dest updest=[10,5,10,5,-1,-1,-1,-1] dndest=[10,5,10,5,-1,-1,-1,-1]
 level stair 70,18 up=1 ladder=0 to=7,5 traversed=0
 level floor
 level regions n=0 list=[]
@@ -76,15 +78,15 @@ vitals 239 born=1 died=0 flags=16
 cmd key #
 cmd ext sit
 msg You sit on the altar.
-rng rn2(4)=3 @altar_wrath pray.c:2656
-rng rn2(4)=0 @godvoice pray.c:1425
-msg The voice of Odin booms out: "How darest thou desecrate my altar!"
-msg You feel foolish!
-rng rn2(70)=32 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=28 @moveloop_core allmain.c:360
-rng rn2(31)=11 @moveloop_core allmain.c:415
-hero alignrecord=-1 moves=2 wis=9 track={"cnt":1,"pnt":1,"sq":[[10,5]]}
+rng rn2(4)=0 @altar_wrath pray.c:2656
+msg A voice (could it be Odin?) whispers:
+msg "Thou shalt pay, infidel!"
+rng rn2(6)=0 @altar_wrath pray.c:2670
+rng rn2(70)=24 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=56 @moveloop_core allmain.c:376
+rng rn2(31)=25 @moveloop_core allmain.c:431
+hero moves=2 track={"cnt":1,"pnt":1,"sq":[[10,5]]}
 cmd key s
-rng rn2(70)=11 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=33 @moveloop_core allmain.c:360
+rng rn2(70)=62 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=43 @moveloop_core allmain.c:376
 hero moves=3 track={"cnt":2,"pnt":2,"sq":[[10,5],[10,5]]}

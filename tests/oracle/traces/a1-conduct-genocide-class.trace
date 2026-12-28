@@ -96,8 +96,8 @@ msg Wiped out all winter wolves.
 msg Wiped out all hell hound pups.
 msg Wiped out all hell hounds.
 rng rn2(19)=18 @exercise attrib.c:509
-rng rn2(70)=69 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(73)=3 @moveloop_core allmain.c:360
+rng rn2(70)=69 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(73)=3 @moveloop_core allmain.c:376
 hero moves=2 track={"cnt":1,"pnt":1,"sq":[[10,5]]} pack=[]
 vitals 12 born=0 died=0 flags=18
 vitals 13 born=0 died=0 flags=18
@@ -125,7 +125,7 @@ win  You have never had a pet.
 win  You have genocided 13 types of monsters.
 win  You have never polymorphed an object.
 win  You have never changed form.
-win  You have used no wishes.
+win  You have attempted no wishes.
 cmd key \e
 cmd key #
 cmd ext chronicle

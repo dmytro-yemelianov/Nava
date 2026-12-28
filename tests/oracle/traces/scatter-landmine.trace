@@ -24,6 +24,7 @@
 # debug_flags: mongen=off hunger=off
 # seed: 3624779424
 # now: 1797163200
+# script-hash: 00145fadd7af81ac
 # end-St: 16
 # end-Dx: 9
 # end-Co: 18
@@ -65,6 +66,7 @@ level row 18 typ=20202P{77}20 flags=0O0800{68}0100{8}08 bits=000006{77}00 seenv=
 level row 19 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
 level row 20 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
 level doors n=0
+level dest updest=[10,5,10,5,-1,-1,-1,-1] dndest=[10,5,10,5,-1,-1,-1,-1]
 level stair 70,18 up=1 ladder=0 to=7,5 traversed=0
 level floor 62 61 60 58 54
 level regions n=0 list=[]
@@ -74,47 +76,47 @@ hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=16 luck=0 uluck=0 mo
 vitals 59 born=1 died=0 flags=0
 cmd key l
 msg There are several objects here.
-rng rnd(16)=3 @trapeffect_landmine trap.c:2533
+rng rnd(16)=3 @trapeffect_landmine trap.c:2548
 msg KAABLAMM!!!  You triggered a land mine!
-rng rn2(35)=26 @trapeffect_landmine trap.c:2581
-rng rn2(35)=15 @trapeffect_landmine trap.c:2582
+rng rn2(35)=26 @trapeffect_landmine trap.c:2599
+rng rn2(35)=15 @trapeffect_landmine trap.c:2600
 rng rn2(2)=0 @exercise attrib.c:509
-rng rn2(10)=2 @scatter explode.c:809
-rng rn2(8)=7 @scatter explode.c:821
-rng rnd(4)=2 @scatter explode.c:827
-rng rn2(10)=7 @scatter explode.c:809
-rng rn2(100)=65 @obj_resists zap.c:1470
+rng rn2(10)=2 @scatter explode.c:835
+rng rn2(8)=7 @scatter explode.c:847
+rng rnd(4)=2 @scatter explode.c:853
+rng rn2(10)=7 @scatter explode.c:835
+rng rn2(100)=65 @obj_resists zap.c:1492
 msg A swirly potion shatters!
 msg You smell a peculiar odor...
 rng rn2(19)=3 @exercise attrib.c:509
 ask Call a swirly potion:
 cmd line x
-rng rn2(100)=78 @obj_resists zap.c:1470
-rng rnd(2)=2 @scatter explode.c:764
-rng rnd(2)=2 @next_ident mkobj.c:521
-rng rn2(10)=0 @scatter explode.c:809
-rng rn2(100)=59 @obj_resists zap.c:1470
-rng rn2(8)=7 @scatter explode.c:821
-rng rnd(4)=3 @scatter explode.c:827
-rng rn2(10)=6 @scatter explode.c:809
-rng rn2(8)=4 @scatter explode.c:821
-rng rnd(4)=4 @scatter explode.c:827
-rng rn2(10)=1 @scatter explode.c:809
-rng rn2(8)=5 @scatter explode.c:821
-rng rnd(4)=1 @scatter explode.c:827
-rng rn2(10)=5 @scatter explode.c:809
-rng rn2(8)=1 @scatter explode.c:821
-rng rnd(4)=3 @scatter explode.c:827
-rng rn2(5)=1 @dotrap trap.c:3038
+rng rn2(100)=78 @obj_resists zap.c:1492
+rng rnd(2)=2 @scatter explode.c:790
+rng rnd(2)=2 @next_ident mkobj.c:528
+rng rn2(10)=0 @scatter explode.c:835
+rng rn2(100)=59 @obj_resists zap.c:1492
+rng rn2(8)=7 @scatter explode.c:847
+rng rnd(4)=3 @scatter explode.c:853
+rng rn2(10)=6 @scatter explode.c:835
+rng rn2(8)=4 @scatter explode.c:847
+rng rnd(4)=4 @scatter explode.c:853
+rng rn2(10)=1 @scatter explode.c:835
+rng rn2(8)=5 @scatter explode.c:847
+rng rnd(4)=1 @scatter explode.c:853
+rng rn2(10)=5 @scatter explode.c:835
+rng rn2(8)=1 @scatter explode.c:847
+rng rnd(4)=3 @scatter explode.c:853
+rng rn2(5)=1 @dotrap trap.c:3058
 msg You fall into a pit!
-rng rn2(6)=2 @trapeffect_pit trap.c:1920
-rng rnd(6)=4 @trapeffect_pit trap.c:1950
+rng rn2(6)=2 @trapeffect_pit trap.c:1925
+rng rnd(6)=4 @trapeffect_pit trap.c:1956
 rng rn2(2)=1 @exercise attrib.c:509
 rng rn2(2)=0 @exercise attrib.c:509
-rng rn2(70)=24 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=46 @regen_hp allmain.c:662
-rng rn2(67)=0 @moveloop_core allmain.c:360
-rng rnd(3)=1 @moveloop_core allmain.c:361
+rng rn2(70)=24 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=46 @regen_hp allmain.c:684
+rng rn2(67)=0 @moveloop_core allmain.c:376
+rng rnd(3)=1 @moveloop_core allmain.c:377
 sq 8 2 pile=[{"o_id":54,"otyp":34,"quan":1,"spe":-1,"corpsenm":-1,"owt":10,"cursed":1,"age":1}]
 sq 11 5 trap={"ttyp":11,"seen":1,"once":0,"madeby_u":0,"dnum":-1,"dlevel":-1,"launch":[-1,-1],"conjoined":0} pile=[]
 sq 15 5 pile=[{"o_id":60,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"age":1}]
@@ -123,7 +125,7 @@ sq 9 7 pile=[{"o_id":62,"otyp":332,"quan":1,"spe":0,"corpsenm":-1,"owt":5,"known
 sq 8 8 pile=[{"o_id":64,"otyp":34,"quan":2,"spe":0,"corpsenm":-1,"owt":20,"age":1}]
 hero x=11 hp=894 moves=2 ident=66 utrap=4 utraptype=2 ux0=10 props=[[2,0,0,352321536],[26,393216,0,66]] track={"cnt":1,"pnt":1,"sq":[[11,5]]}
 cmd key s
-rng rn2(70)=13 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=73 @regen_hp allmain.c:662
-rng rn2(67)=14 @moveloop_core allmain.c:360
+rng rn2(70)=13 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=73 @regen_hp allmain.c:684
+rng rn2(67)=14 @moveloop_core allmain.c:376
 hero moves=3 props=[[2,0,0,352321536],[26,393216,0,65]] track={"cnt":2,"pnt":2,"sq":[[11,5],[11,5]]}

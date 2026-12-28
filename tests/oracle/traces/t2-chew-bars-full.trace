@@ -75,44 +75,44 @@ hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=18 luck=0 uluck=0 mo
 cmd key e
 ask What do you want to eat? [a or ?*]
 cmd yn a
-rng rn2(70)=5 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(70)=25 @moveloop_core allmain.c:360
-rng rn2(70)=0 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(70)=68 @moveloop_core allmain.c:360
+rng rn2(70)=5 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(70)=25 @moveloop_core allmain.c:376
+rng rn2(70)=0 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(70)=68 @moveloop_core allmain.c:376
 msg You're having a hard time getting all of it down.
-rng rn2(70)=20 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(70)=47 @moveloop_core allmain.c:360
-rng rn2(70)=68 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(70)=52 @moveloop_core allmain.c:360
+rng rn2(70)=20 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(70)=47 @moveloop_core allmain.c:376
+rng rn2(70)=68 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(70)=52 @moveloop_core allmain.c:376
 msg You're finally finished.
 hero moves=5 uhunger=1700 uhs=0 track={"cnt":4,"pnt":4,"sq":[[10,5],[10,5],[10,5],[10,5]]} mtimedone=131 hero_seq=42 pack=[]
 cmd key .
-rng rn2(70)=66 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(70)=41 @moveloop_core allmain.c:360
+rng rn2(70)=66 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(70)=41 @moveloop_core allmain.c:376
 hero moves=6 umovement=18 track={"cnt":5,"pnt":5,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5]]} mtimedone=130 hero_seq=49
 cmd key .
-rng rn2(70)=16 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(70)=55 @moveloop_core allmain.c:360
+rng rn2(70)=16 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(70)=55 @moveloop_core allmain.c:376
 hero moves=7 umovement=24 track={"cnt":6,"pnt":6,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]} mtimedone=129 hero_seq=57
 cmd key .
 hero umovement=12 hero_seq=58
 cmd key .
-rng rn2(70)=54 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(70)=55 @moveloop_core allmain.c:360
+rng rn2(70)=54 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(70)=55 @moveloop_core allmain.c:376
 hero moves=8 umovement=18 track={"cnt":7,"pnt":7,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]} mtimedone=128 hero_seq=65
 cmd key .
-rng rn2(70)=3 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(70)=53 @moveloop_core allmain.c:360
+rng rn2(70)=3 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(70)=53 @moveloop_core allmain.c:376
 hero moves=9 umovement=24 track={"cnt":8,"pnt":8,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]} mtimedone=127 hero_seq=73
 cmd key .
 hero umovement=12 hero_seq=74
 cmd key .
-rng rn2(70)=8 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(70)=7 @moveloop_core allmain.c:360
+rng rn2(70)=8 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(70)=7 @moveloop_core allmain.c:376
 hero moves=10 umovement=18 track={"cnt":9,"pnt":9,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]} mtimedone=126 hero_seq=81
 cmd key .
-rng rn2(70)=1 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(70)=37 @moveloop_core allmain.c:360
+rng rn2(70)=1 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(70)=37 @moveloop_core allmain.c:376
 hero moves=11 umovement=24 track={"cnt":10,"pnt":10,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]} mtimedone=125 hero_seq=89
 cmd key l
 msg You are too full to eat the bars.

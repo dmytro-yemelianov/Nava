@@ -1,7 +1,7 @@
 ; ea-apple-cursed: she eats cursed apple
 @turns
 @magic
-@want @fpostfx eat\.c:2598\b
+@want @fpostfx eat\.c:2607\b
 @retry 3
 yn-default n
 setup

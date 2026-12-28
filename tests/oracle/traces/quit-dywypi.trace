@@ -3,12 +3,12 @@
 # race: human
 # gender: female
 # align: neutral
-# St: 18/04
-# Dx: 10
-# Co: 18
-# In: 8
-# Wi: 9
-# Ch: 8
+# St: 18/01
+# Dx: 15
+# Co: 17
+# In: 7
+# Wi: 8
+# Ch: 9
 # hp: 16
 # hpmax: 16
 # pw: 2
@@ -22,6 +22,9 @@
 # encumbrance: Unencumbered
 # setup: quit-dywypi.lua
 # debug_flags: mongen=off hunger=off
+# seed: 3034887839
+# now: 1797163200
+# script-hash: d9695abf72aa7e07
 cmd key #
 cmd ext quit
 ask Really quit without saving?
@@ -58,16 +61,16 @@ win  Your wallet was empty.
 win  Autopickup was off.
 win
 win Final Characteristics:
-win  Your strength was 18/04 (limit:18/100).
-win  Your dexterity was 10 (limit:18).
-win  Your constitution was 18 (limit:18).
-win  Your intelligence was 8 (limit:18).
-win  Your wisdom was 9 (limit:18).
-win  Your charisma was 8 (limit:18).
+win  Your strength was 18/01 (limit:18/100).
+win  Your dexterity was 15 (limit:18).
+win  Your constitution was 17 (limit:18).
+win  Your intelligence was 7 (limit:18).
+win  Your wisdom was 8 (limit:18).
+win  Your charisma was 9 (limit:18).
 win
 win Final Status:
 win  You weren't hungry <900>.
-win  You were unencumbered <-885>.
+win  You were unencumbered <-860>.
 win  You were wielding a spear.
 win  You had basic skill with spear.
 win
@@ -95,7 +98,7 @@ win  You never had a pet.
 win  You never genocided any monsters.
 win  You never polymorphed an object.
 win  You never changed form.
-win  You used no wishes.
+win  You attempted no wishes.
 ask Do you want to see the dungeon overview?
 cmd yn y
 win Farvel wizard the Valkyrie...

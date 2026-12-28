@@ -59,52 +59,54 @@ level timers n=0 list=[]
 hero x=10 y=5 dnum=0 dlevel=8 hp=16 hpmax=16 ulevel=1 str=18 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=187 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=0 ux0=9 uy0=13 uz0=0,8 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=2 uenmax=2 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 multi=0 mon_moving=0 int=9 wis=7 dex=14 con=18 cha=9 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[2,0,0,352321536]] track={"cnt":0,"pnt":0,"sq":[]} spells=[] skills=[[1,2,4,20],[3,1,4,0],[4,1,3,0],[5,1,3,0],[6,1,3,0],[7,1,4,0],[8,1,4,0],[9,1,2,0],[14,1,4,0],[15,1,2,0],[16,1,3,0],[17,2,4,20],[18,1,2,0],[19,1,3,0],[21,1,2,0],[28,1,2,0],[33,1,2,0],[35,1,4,0],[36,1,3,0],[37,1,3,0]] weaponslots=0 skillsadvanced=0 mh=0 mhmax=0 mtimedone=0 ulevelmax=1 macurr=[0,0,0,0,0,0] mamax=[0,0,0,0,0,0] amax=[18,9,7,14,18,9] uhpinc=[16] ueninc=[2] uspellprot=0 usptime=0 uspmtime=0 ugifts=0 lastinvnr=0 umconf=0 pack=[{"o_id":186,"otyp":54,"quan":1,"spe":0,"corpsenm":-1,"owt":40,"oartifact":1,"invlet":97,"oname":"Excalibur"}]
 vitals 158 born=1 died=0 flags=0
 vitals 322 born=1 died=0 flags=0
+achieved list=[17]
+seen dnum=0 dlevel=1 ureached=8 br=-1 flags=0 feat=[0,0,0,0,0,0,0,0,0,0,0,0,0] rooms=[]
 cmd key .
-rng rn2(70)=57 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(82)=24 @moveloop_core allmain.c:360
+rng rn2(70)=57 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=24 @moveloop_core allmain.c:376
 hero moves=2 track={"cnt":1,"pnt":1,"sq":[[10,5]]}
 cmd key >
 rng rn2(3)=0 @getbones bones.c:645
-rng rnd(2)=1 @next_ident mkobj.c:521
-rng rnd(2)=2 @next_ident mkobj.c:521
-rng rnd(2)=2 @next_ident mkobj.c:521
-rng rnd(2)=1 @next_ident mkobj.c:521
-rng rnd(2)=1 @next_ident mkobj.c:521
-rng rnd(2)=2 @next_ident mkobj.c:521
-rng rnd(2)=2 @next_ident mkobj.c:521
-rng rnd(2)=1 @next_ident mkobj.c:521
-rng rnd(2)=2 @next_ident mkobj.c:521
-rng rnd(2)=1 @next_ident mkobj.c:521
-rng rnd(2)=2 @next_ident mkobj.c:521
-rng rnd(2)=1 @next_ident mkobj.c:521
-rng rnd(2)=1 @next_ident mkobj.c:521
-rng rnd(2)=1 @next_ident mkobj.c:521
-rng rnd(2)=1 @next_ident mkobj.c:521
-rng rnd(2)=1 @next_ident mkobj.c:521
-rng rnd(2)=1 @next_ident mkobj.c:521
-rng rnd(2)=2 @next_ident mkobj.c:521
-rng rnd(2)=2 @next_ident mkobj.c:521
-rng rnd(2)=1 @next_ident mkobj.c:521
-rng rnd(2)=2 @next_ident mkobj.c:521
-rng rnd(2)=1 @next_ident mkobj.c:521
-rng rnd(2)=1 @next_ident mkobj.c:521
-rng rnd(2)=1 @next_ident mkobj.c:521
-rng rnd(2)=2 @next_ident mkobj.c:521
-rng rnd(2)=1 @next_ident mkobj.c:521
-rng rnd(2)=1 @next_ident mkobj.c:521
-rng rnd(2)=1 @next_ident mkobj.c:521
-rng rnd(2)=1 @next_ident mkobj.c:521
-rng rnd(2)=1 @next_ident mkobj.c:521
-rng rnd(2)=2 @next_ident mkobj.c:521
-rng rnd(2)=2 @next_ident mkobj.c:521
-rng rnd(2)=1 @next_ident mkobj.c:521
-rng rnd(2)=1 @next_ident mkobj.c:521
-rng rnd(2)=1 @next_ident mkobj.c:521
-rng rnd(2)=2 @next_ident mkobj.c:521
-rng rnd(2)=1 @next_ident mkobj.c:521
-rng rnd(2)=1 @next_ident mkobj.c:521
-rng rnd(2)=2 @next_ident mkobj.c:521
-rng rn2(16)=0 @peace_minded makemon.c:2306
+rng rnd(2)=1 @next_ident mkobj.c:528
+rng rnd(2)=2 @next_ident mkobj.c:528
+rng rnd(2)=2 @next_ident mkobj.c:528
+rng rnd(2)=1 @next_ident mkobj.c:528
+rng rnd(2)=1 @next_ident mkobj.c:528
+rng rnd(2)=2 @next_ident mkobj.c:528
+rng rnd(2)=2 @next_ident mkobj.c:528
+rng rnd(2)=1 @next_ident mkobj.c:528
+rng rnd(2)=2 @next_ident mkobj.c:528
+rng rnd(2)=1 @next_ident mkobj.c:528
+rng rnd(2)=2 @next_ident mkobj.c:528
+rng rnd(2)=1 @next_ident mkobj.c:528
+rng rnd(2)=1 @next_ident mkobj.c:528
+rng rnd(2)=1 @next_ident mkobj.c:528
+rng rnd(2)=1 @next_ident mkobj.c:528
+rng rnd(2)=1 @next_ident mkobj.c:528
+rng rnd(2)=1 @next_ident mkobj.c:528
+rng rnd(2)=2 @next_ident mkobj.c:528
+rng rnd(2)=2 @next_ident mkobj.c:528
+rng rnd(2)=1 @next_ident mkobj.c:528
+rng rnd(2)=2 @next_ident mkobj.c:528
+rng rnd(2)=1 @next_ident mkobj.c:528
+rng rnd(2)=1 @next_ident mkobj.c:528
+rng rnd(2)=1 @next_ident mkobj.c:528
+rng rnd(2)=2 @next_ident mkobj.c:528
+rng rnd(2)=1 @next_ident mkobj.c:528
+rng rnd(2)=1 @next_ident mkobj.c:528
+rng rnd(2)=1 @next_ident mkobj.c:528
+rng rnd(2)=1 @next_ident mkobj.c:528
+rng rnd(2)=1 @next_ident mkobj.c:528
+rng rnd(2)=2 @next_ident mkobj.c:528
+rng rnd(2)=2 @next_ident mkobj.c:528
+rng rnd(2)=1 @next_ident mkobj.c:528
+rng rnd(2)=1 @next_ident mkobj.c:528
+rng rnd(2)=1 @next_ident mkobj.c:528
+rng rnd(2)=2 @next_ident mkobj.c:528
+rng rnd(2)=1 @next_ident mkobj.c:528
+rng rnd(2)=1 @next_ident mkobj.c:528
+rng rnd(2)=2 @next_ident mkobj.c:528
+rng rn2(16)=0 @peace_minded makemon.c:2309
 call bones got
 level begin dnum=0 dlevel=9 depth=9 ledger=9 cols=80 rows=21 nroom=0 flags={"noteleport":0,"hardfloor":0,"nommap":0,"shortsighted":0,"has_temple":0,"has_shop":0,"has_vault":0,"has_zoo":0,"has_court":0,"has_morgue":0,"has_beehive":0,"has_barracks":0,"has_swamp":0,"has_town":0,"sokoban_rules":0,"is_maze_lev":0,"is_cavernous_lev":0,"arboreal":0,"rndmongen":0,"deathdrops":1,"graveyard":0,"noautosearch":0,"fumaroles":0,"stormy":0,"temperature":0,"nfountains":0,"nsinks":0,"debug_mongen":0} special={"rogue":0,"water":0,"air":0,"fire":0,"earth":0,"astral":0,"stronghold":0,"knox":0,"medusa":0,"oracle":0,"valley":0,"sanctum":0,"wiz1":0,"bigroom":0,"juiblex":0,"mineend":0,"sokoban":0,"endgame":0,"hell":0,"quest":0,"mines":0,"wtower":0,"vtower":0,"invocation":0}
 level looks 97:99 98:100 99:98 100:97 146:149 147:146 149:147 159:161 161:162 162:159 166:170 167:166 168:171 169:168 170:169 171:167 173:188 174:199 175:196 176:192 177:190 178:185 179:175 180:179 181:174 182:195 183:187 184:193 185:200 186:184 187:178 188:177 189:191 190:181 191:186 192:189 193:197 194:176 195:198 196:173 197:183 198:194 199:180 200:182 201:204 202:207 203:209 204:205 205:202 206:211 207:203 209:206 210:201 211:210 297:307 298:302 299:317 300:309 301:300 302:310 303:305 304:321 305:304 306:314 307:299 308:297 309:318 310:320 311:315 312:298 313:311 314:316 315:312 316:319 317:303 318:301 319:306 320:313 321:308 323:331 324:341 325:324 326:327 327:325 328:330 329:337 330:336 331:358 332:356 334:359 335:353 336:326 337:349 339:348 340:329 341:361 342:354 343:357 344:323 345:346 346:328 347:339 348:342 349:345 350:355 351:340 352:332 353:347 354:344 355:334 356:350 357:363 358:362 359:352 360:343 361:351 362:360 363:335 366:373 367:366 368:396 369:381 370:377 371:391 372:398 373:405 374:379 375:380 376:404 377:388 378:375 379:374 380:371 381:392 382:386 383:406 384:382 385:387 386:393 387:368 388:370 389:403 390:367 391:397 392:401 393:385 394:378 395:376 396:400 397:389 398:372 399:384 400:390 401:369 403:399 404:395 405:383 406:394 410:429 411:428 412:426 413:437 414:419 415:413 416:422 417:412 418:415 419:411 420:421 421:410 422:432 423:431 424:414 425:417 426:433 427:416 428:420 429:436 430:435 431:427 432:425 433:418 435:423 436:424 437:430 448:443 457:445 479:480 480:479
@@ -153,37 +155,37 @@ vitals 287 born=1 died=0 flags=16
 vitals 322 born=1 died=0 flags=0
 ret bones got
 msg You descend the stairs.
-rng rn2(4)=2 @familiar_level_msg do.c:1462
+rng rn2(4)=2 @familiar_level_msg do.c:1481
 msg This place looks familiar...
 rng rn2(12)=6 @mcalcmove mon.c:1164
 rng rn2(12)=6 @mcalcmove mon.c:1164
-rng rn2(70)=29 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(82)=25 @moveloop_core allmain.c:360
+rng rn2(70)=29 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=25 @moveloop_core allmain.c:376
 mon 187 meverseen=1
 mon 188 movement=12
 hero y=9 moves=3 ux0=10 uy0=9 uz0=0,9 track={"cnt":1,"pnt":1,"sq":[[10,9]]}
 cmd key .
-rng rn2(5)=3 @distfleeck monmove.c:538
-rng rn2(5)=0 @distfleeck monmove.c:538
+rng rn2(5)=3 @distfleeck monmove.c:539
+rng rn2(5)=0 @distfleeck monmove.c:539
 rng rn2(12)=0 @mcalcmove mon.c:1164
 rng rn2(12)=2 @mcalcmove mon.c:1164
-rng rn2(70)=48 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(82)=57 @moveloop_core allmain.c:360
+rng rn2(70)=48 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=57 @moveloop_core allmain.c:376
 mon 187 movement=12
 mon 188 x=10 y=6 muy=9 movement=24 mtrack=[[9,5],[0,0],[0,0],[0,0]] mstrategy=0
 hero moves=4 track={"cnt":2,"pnt":2,"sq":[[10,9],[10,9]]}
 cmd key .
 rng rn2(7)=2 @disturb monmove.c:351
-rng rn2(5)=1 @distfleeck monmove.c:538
-rng rn2(28)=21 @m_move monmove.c:1963
-rng rn2(5)=0 @distfleeck monmove.c:538
-rng rn2(5)=2 @distfleeck monmove.c:538
-rng rn2(32)=22 @m_move monmove.c:1963
-rng rn2(5)=1 @distfleeck monmove.c:538
+rng rn2(5)=1 @distfleeck monmove.c:539
+rng rn2(28)=21 @m_move monmove.c:1966
+rng rn2(5)=0 @distfleeck monmove.c:539
+rng rn2(5)=2 @distfleeck monmove.c:539
+rng rn2(32)=22 @m_move monmove.c:1966
+rng rn2(5)=1 @distfleeck monmove.c:539
 rng rn2(12)=6 @mcalcmove mon.c:1164
 rng rn2(12)=11 @mcalcmove mon.c:1164
-rng rn2(70)=68 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(82)=70 @moveloop_core allmain.c:360
+rng rn2(70)=68 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=70 @moveloop_core allmain.c:376
 mon 187 movement=0
 mon 188 y=8 movement=12 mtrack=[[10,7],[10,6],[9,5],[0,0]]
 hero moves=5 track={"cnt":3,"pnt":3,"sq":[[10,9],[10,9],[10,9]]}

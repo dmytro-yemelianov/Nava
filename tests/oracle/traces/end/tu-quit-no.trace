@@ -303,27 +303,27 @@ hero x=62 y=5 dnum=0 dlevel=1 hp=16 hpmax=16 ulevel=1 str=3 luck=0 uluck=0 morel
 vitals 13 born=1 died=0 flags=0
 vitals 116 born=2 died=0 flags=16
 step u_init_inventory_attrs ident=52
-rng rn2(1)=0 @trquan u_init.c:1117
-rng rnd(2)=2 @next_ident mkobj.c:521
-rng rn2(11)=0 @mksobj_init mkobj.c:878
-rng rne(3)=3 @mksobj_init mkobj.c:879
-rng rn2(2)=1 @mksobj_init mkobj.c:880
-rng rn2(1)=0 @trquan u_init.c:1117
-rng rn2(1)=0 @trquan u_init.c:1117
-rng rnd(2)=2 @next_ident mkobj.c:521
-rng rn2(11)=3 @mksobj_init mkobj.c:878
-rng rn2(10)=3 @mksobj_init mkobj.c:881
-rng rn2(10)=3 @blessorcurse mkobj.c:1846
-rng rn2(1)=0 @trquan u_init.c:1117
-rng rn2(1)=0 @trquan u_init.c:1117
-rng rnd(2)=1 @next_ident mkobj.c:521
-rng rn2(10)=4 @mksobj_init mkobj.c:1086
-rng rn2(11)=4 @mksobj_init mkobj.c:1090
-rng rn2(10)=4 @mksobj_init mkobj.c:1093
-rng rn2(10)=7 @blessorcurse mkobj.c:1846
-rng rn2(1)=0 @trquan u_init.c:1117
-rng rnd(2)=1 @next_ident mkobj.c:521
-rng rn2(6)=0 @mksobj_init mkobj.c:971
+rng rn2(1)=0 @trquan u_init.c:1116
+rng rnd(2)=2 @next_ident mkobj.c:528
+rng rn2(11)=0 @mksobj_init mkobj.c:885
+rng rne(3)=3 @mksobj_init mkobj.c:886
+rng rn2(2)=1 @mksobj_init mkobj.c:887
+rng rn2(1)=0 @trquan u_init.c:1116
+rng rn2(1)=0 @trquan u_init.c:1116
+rng rnd(2)=2 @next_ident mkobj.c:528
+rng rn2(11)=3 @mksobj_init mkobj.c:885
+rng rn2(10)=3 @mksobj_init mkobj.c:888
+rng rn2(10)=3 @blessorcurse mkobj.c:1879
+rng rn2(1)=0 @trquan u_init.c:1116
+rng rn2(1)=0 @trquan u_init.c:1116
+rng rnd(2)=1 @next_ident mkobj.c:528
+rng rn2(10)=4 @mksobj_init mkobj.c:1092
+rng rn2(11)=4 @mksobj_init mkobj.c:1096
+rng rn2(10)=4 @mksobj_init mkobj.c:1099
+rng rn2(10)=7 @blessorcurse mkobj.c:1879
+rng rn2(1)=0 @trquan u_init.c:1116
+rng rnd(2)=1 @next_ident mkobj.c:528
+rng rn2(6)=0 @mksobj_init mkobj.c:978
 rng rn2(6)=4 @u_init_role u_init.c:769
 rng rn2(100)=95 @rnd_attr attrib.c:684
 rng rn2(100)=25 @rnd_attr attrib.c:684
@@ -363,8 +363,8 @@ hero str=20 moves=1 ident=58 int=8 wis=8 dex=13 con=18 cha=8 amax=[20,8,8,13,18,
 step newgame_end ident=58
 hero ac=6 skills=[[1,2,4,20],[3,1,4,0],[4,1,3,0],[5,1,3,0],[6,1,3,0],[7,1,4,0],[8,1,4,0],[9,1,2,0],[14,1,4,0],[15,1,2,0],[16,1,3,0],[17,2,4,20],[18,1,2,0],[19,1,3,0],[21,1,2,0],[28,1,2,0],[33,1,2,0],[35,1,4,0],[36,1,3,0],[37,1,3,0]] pack=[{"o_id":52,"otyp":27,"quan":1,"spe":1,"corpsenm":-1,"owt":30,"blessed":1,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":256,"invlet":97},{"o_id":54,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":1024,"invlet":98},{"o_id":56,"otyp":150,"quan":1,"spe":3,"corpsenm":-1,"owt":30,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":8,"invlet":99},{"o_id":57,"otyp":293,"quan":2,"spe":0,"corpsenm":-1,"owt":40,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":100}]
 msg Velkommen wizard, welcome to NetHack!  You are a neutral human Valkyrie.
-rng rnd(9000)=8453 @moveloop_preamble allmain.c:72
-rng rnd(30)=13 @moveloop_preamble allmain.c:79
+rng rnd(9000)=8453 @moveloop_preamble allmain.c:78
+rng rnd(30)=13 @moveloop_preamble allmain.c:85
 menu Yes, do a tutorial
 menu No, just start play
 menu
@@ -372,176 +372,186 @@ menu Put "OPTIONS=!tutorial" in .nethackrc to skip this query.
 ask Do you want a tutorial?
 cmd pick y
 msg Entering the tutorial.
+msg Note that your AC changed because your armor has been removed for the tutorial.
 rng rn2(3)=2 @getbones bones.c:645
-rng rn2(3)=0 @nhl_rn2 nhlua.c:930
-rng rn2(2)=0 @nhl_rn2 nhlua.c:930
-rng rn2(2)=1 @splev_initlev sp_lev.c:2992
+rng rn2(3)=0 @nhl_rn2 nhlua.c:925
+rng rn2(2)=0 @nhl_rn2 nhlua.c:925
+rng rn2(2)=1 @splev_initlev sp_lev.c:3014
 rng rnd(4)=3 @mktrap mklev.c:2146
-rng rn2(100)=10 @nhl_random nhlua.c:948
-rng rn2(100)=15 @nhl_random nhlua.c:948
-rng rn2(5)=1 @nhl_rn2 nhlua.c:930
-rng rn2(4)=3 @nhl_rn2 nhlua.c:930
-rng rn2(3)=2 @nhl_rn2 nhlua.c:930
-rng rn2(2)=0 @nhl_rn2 nhlua.c:930
-rng rn2(100)=77 @nhl_random nhlua.c:948
-rng rn2(12)=0 @choose_trapnote trap.c:3101
-rng rn2(100)=47 @nhl_random nhlua.c:948
-rng rn2(100)=68 @nhl_random nhlua.c:948
-rng rn2(11)=2 @choose_trapnote trap.c:3101
-rng rn2(100)=29 @nhl_random nhlua.c:948
+rng rn2(100)=10 @nhl_random nhlua.c:943
+rng rn2(100)=15 @nhl_random nhlua.c:943
+rng rn2(5)=1 @nhl_rn2 nhlua.c:925
+rng rn2(4)=3 @nhl_rn2 nhlua.c:925
+rng rn2(3)=2 @nhl_rn2 nhlua.c:925
+rng rn2(2)=0 @nhl_rn2 nhlua.c:925
+rng rn2(100)=77 @nhl_random nhlua.c:943
+rng rn2(12)=0 @choose_trapnote trap.c:3118
+rng rn2(100)=47 @nhl_random nhlua.c:943
+rng rn2(100)=68 @nhl_random nhlua.c:943
+rng rn2(11)=2 @choose_trapnote trap.c:3118
+rng rn2(100)=29 @nhl_random nhlua.c:943
 rng rnd(4)=2 @mktrap mklev.c:2146
-rng rnd(2)=2 @next_ident mkobj.c:521
-rng rn2(10)=1 @mksobj_init mkobj.c:1086
-rng rn2(11)=3 @mksobj_init mkobj.c:1090
-rng rn2(10)=9 @mksobj_init mkobj.c:1093
-rng rn2(10)=4 @blessorcurse mkobj.c:1846
-rng rn2(40)=5 @mksobj_init mkobj.c:1098
-rng rn2(100)=21 @mkobj_erosions mkobj.c:202
-rng rn2(80)=72 @mkobj_erosions mkobj.c:205
-rng rn2(80)=60 @mkobj_erosions mkobj.c:211
-rng rn2(1000)=562 @mkobj_erosions mkobj.c:219
-rng rnd(2)=1 @next_ident mkobj.c:521
-rng rn2(11)=5 @mksobj_init mkobj.c:878
-rng rn2(10)=3 @mksobj_init mkobj.c:881
-rng rn2(10)=4 @blessorcurse mkobj.c:1846
-rng rn2(20)=4 @mksobj_init mkobj.c:889
-rng rn2(100)=47 @mkobj_erosions mkobj.c:202
-rng rn2(80)=50 @mkobj_erosions mkobj.c:205
-rng rn2(80)=4 @mkobj_erosions mkobj.c:211
-rng rn2(1000)=812 @mkobj_erosions mkobj.c:219
-rng rn2(2)=0 @find_montype sp_lev.c:3156
-rng rn2(100)=3 @induced_align dungeon.c:2005
-rng rnd(2)=1 @next_ident mkobj.c:521
-rng rnd(4)=4 @newmonhp makemon.c:1039
-rng rn2(50)=16 @m_initinv makemon.c:826
-rng rn2(100)=33 @m_initinv makemon.c:828
-rng rn2(100)=85 @makemon makemon.c:1447
-rng rnd(4)=4 @mktrap mklev.c:2146
-rng rnd(2)=2 @next_ident mkobj.c:521
-rng rnd(2)=2 @next_ident mkobj.c:521
-rng rn2(4)=2 @blessorcurse mkobj.c:1846
-rng rnd(4)=4 @mktrap mklev.c:2146
-rng rn2(50)=34 @nhl_random nhlua.c:948
-rng rnd(2)=1 @next_ident mkobj.c:521
-rng rn2(6)=3 @mksobj_init mkobj.c:981
-rng rn2(21)=12 @nhl_random nhlua.c:948
-rng rnd(2)=2 @next_ident mkobj.c:521
-rng rn2(6)=4 @mksobj_init mkobj.c:981
-rng rn2(21)=19 @nhl_random nhlua.c:948
-rng rnd(2)=1 @next_ident mkobj.c:521
-rng rn2(6)=4 @mksobj_init mkobj.c:981
-rng rn2(31)=26 @nhl_random nhlua.c:948
-rng rnd(2)=1 @next_ident mkobj.c:521
-rng rn2(6)=4 @mksobj_init mkobj.c:981
-rng rn2(31)=20 @nhl_random nhlua.c:948
-rng rnd(2)=1 @next_ident mkobj.c:521
-rng rn2(6)=2 @mksobj_init mkobj.c:981
-rng rnd(2)=1 @next_ident mkobj.c:521
-rng rn2(100)=85 @nhl_random nhlua.c:948
-rng rn2(2)=1 @find_montype sp_lev.c:3156
-rng rn2(100)=36 @induced_align dungeon.c:2005
-rng rnd(2)=1 @next_ident mkobj.c:521
-rng d(1,8)=1 @newmonhp makemon.c:1042
-rng rn2(50)=42 @m_initinv makemon.c:826
+rng rnd(2)=2 @next_ident mkobj.c:528
+rng rn2(10)=1 @mksobj_init mkobj.c:1092
+rng rn2(11)=3 @mksobj_init mkobj.c:1096
+rng rn2(10)=9 @mksobj_init mkobj.c:1099
+rng rn2(10)=4 @blessorcurse mkobj.c:1879
+rng rn2(40)=5 @mksobj_init mkobj.c:1104
+rng rn2(100)=21 @mkobj_erosions mkobj.c:203
+rng rn2(80)=72 @mkobj_erosions mkobj.c:206
+rng rn2(80)=60 @mkobj_erosions mkobj.c:212
+rng rn2(1000)=562 @mkobj_erosions mkobj.c:220
+rng rnd(2)=1 @next_ident mkobj.c:528
+rng rn2(11)=5 @mksobj_init mkobj.c:885
+rng rn2(10)=3 @mksobj_init mkobj.c:888
+rng rn2(10)=4 @blessorcurse mkobj.c:1879
+rng rn2(20)=4 @mksobj_init mkobj.c:896
+rng rn2(100)=47 @mkobj_erosions mkobj.c:203
+rng rn2(80)=50 @mkobj_erosions mkobj.c:206
+rng rn2(80)=4 @mkobj_erosions mkobj.c:212
+rng rn2(1000)=812 @mkobj_erosions mkobj.c:220
+rng rn2(2)=0 @find_montype sp_lev.c:3178
+rng rn2(2)=1 @noncoalignment sp_lev.c:1861
+rng rn2(100)=82 @induced_align dungeon.c:2041
+rng rn2(3)=2 @induced_align dungeon.c:2048
+rng rnd(2)=1 @next_ident mkobj.c:528
+rng rnd(4)=2 @newmonhp makemon.c:1039
+rng rn2(50)=35 @m_initinv makemon.c:826
 rng rn2(100)=59 @m_initinv makemon.c:828
-rng rn2(100)=8 @makemon makemon.c:1447
+rng rn2(100)=47 @makemon makemon.c:1447
 rng rnd(4)=4 @mktrap mklev.c:2146
-rng rn2(2)=1 @find_montype sp_lev.c:3156
-rng rn2(100)=46 @induced_align dungeon.c:2005
-rng rnd(2)=2 @next_ident mkobj.c:521
-rng d(4,8)=18 @newmonhp makemon.c:1042
-rng rn2(2)=1 @makemon makemon.c:1279
-rng rn2(50)=21 @m_initinv makemon.c:826
-rng rn2(100)=82 @m_initinv makemon.c:828
-rng rn2(100)=99 @makemon makemon.c:1447
-rng rnd(2)=1 @next_ident mkobj.c:521
-rng rn2(11)=10 @mksobj_init mkobj.c:878
-rng rn2(10)=6 @mksobj_init mkobj.c:881
-rng rn2(10)=2 @blessorcurse mkobj.c:1846
-rng rn2(20)=17 @mksobj_init mkobj.c:889
-rng rn2(100)=27 @mkobj_erosions mkobj.c:202
-rng rn2(80)=21 @mkobj_erosions mkobj.c:205
-rng rn2(80)=63 @mkobj_erosions mkobj.c:211
-rng rn2(1000)=536 @mkobj_erosions mkobj.c:219
-rng rnd(2)=1 @next_ident mkobj.c:521
-rng rn2(5)=4 @mksobj_init mkobj.c:1012
-rng rn2(10)=4 @mksobj_init mkobj.c:1013
-rng rn2(6)=3 @mkbox_cnts mkobj.c:338
-rng rnd(100)=40 @mkbox_cnts mkobj.c:354
-rng rnd(1000)=908 @mkobj mkobj.c:289
-rng rnd(2)=1 @next_ident mkobj.c:521
-rng rn2(4)=0 @blessorcurse mkobj.c:1846
-rng rn2(2)=1 @blessorcurse mkobj.c:1847
-rng rnd(100)=36 @mkbox_cnts mkobj.c:354
-rng rnd(1000)=701 @mkobj mkobj.c:289
-rng rnd(2)=1 @next_ident mkobj.c:521
-rng rn2(4)=2 @blessorcurse mkobj.c:1846
-rng rnd(100)=24 @mkbox_cnts mkobj.c:354
-rng rnd(1000)=813 @mkobj mkobj.c:289
-rng rnd(2)=1 @next_ident mkobj.c:521
-rng rn2(6)=4 @mksobj_init mkobj.c:971
-rng rn2(75)=74 @get_location sp_lev.c:1233
-rng rn2(18)=15 @get_location sp_lev.c:1234
-rng rn2(75)=38 @get_location sp_lev.c:1233
-rng rn2(18)=0 @get_location sp_lev.c:1234
-rng rn2(75)=55 @get_location sp_lev.c:1233
-rng rn2(18)=9 @get_location sp_lev.c:1234
-rng rn2(75)=54 @get_location sp_lev.c:1233
-rng rn2(18)=9 @get_location sp_lev.c:1234
-rng rnd(2)=1 @next_ident mkobj.c:521
-rng rn2(5)=3 @mksobj_init mkobj.c:1124
-rng rn2(17)=0 @blessorcurse mkobj.c:1846
-rng rn2(2)=0 @blessorcurse mkobj.c:1847
-rng rnd(4)=1 @mktrap mklev.c:2146
-rng rnd(2)=1 @next_ident mkobj.c:521
-rng rn2(6)=1 @mksobj_init mkobj.c:971
-rng rnd(2)=1 @next_ident mkobj.c:521
-rng rn2(12)=1 @assign_candy_wrapper read.c:308
-rng rn2(6)=4 @mksobj_init mkobj.c:971
-rng rnd(2)=2 @next_ident mkobj.c:521
-rng rn2(5)=1 @rndmonst_adj makemon.c:1716
-rng rn2(8)=0 @rndmonst_adj makemon.c:1716
-rng rn2(11)=3 @rndmonst_adj makemon.c:1716
-rng rn2(15)=0 @rndmonst_adj makemon.c:1716
-rng rn2(18)=13 @rndmonst_adj makemon.c:1716
-rng rn2(23)=12 @rndmonst_adj makemon.c:1716
-rng rn2(29)=3 @rndmonst_adj makemon.c:1716
-rng rn2(32)=17 @rndmonst_adj makemon.c:1716
-rng rn2(39)=20 @rndmonst_adj makemon.c:1716
-rng rnd(2)=2 @next_ident mkobj.c:521
-rng rn2(11)=6 @mksobj_init mkobj.c:878
-rng rn2(10)=4 @mksobj_init mkobj.c:881
-rng rn2(10)=1 @blessorcurse mkobj.c:1846
-rng rn2(20)=11 @mksobj_init mkobj.c:889
-rng rn2(100)=71 @mkobj_erosions mkobj.c:202
-rng rn2(80)=38 @mkobj_erosions mkobj.c:205
-rng rn2(80)=49 @mkobj_erosions mkobj.c:211
-rng rn2(1000)=138 @mkobj_erosions mkobj.c:219
-rng rnd(2)=1 @next_ident mkobj.c:521
-rng rn2(11)=3 @mksobj_init mkobj.c:878
-rng rn2(10)=8 @mksobj_init mkobj.c:881
-rng rn2(10)=8 @blessorcurse mkobj.c:1846
-rng rn2(20)=11 @mksobj_init mkobj.c:889
-rng rn2(100)=99 @mkobj_erosions mkobj.c:202
-rng rn2(80)=54 @mkobj_erosions mkobj.c:205
-rng rn2(80)=40 @mkobj_erosions mkobj.c:211
-rng rn2(1000)=631 @mkobj_erosions mkobj.c:219
-rng rn2(5)=3 @rnddoor sp_lev.c:1152
-rng rnd(2)=2 @next_ident mkobj.c:521
-rng rn2(10)=9 @mksobj_init mkobj.c:1143
-rng rn2(9)=4 @mksobj_init mkobj.c:1146
+rng rnd(2)=1 @next_ident mkobj.c:528
+rng rnd(2)=2 @next_ident mkobj.c:528
+rng rn2(4)=2 @blessorcurse mkobj.c:1879
+rng rnd(4)=3 @mktrap mklev.c:2146
+rng rn2(50)=45 @nhl_random nhlua.c:943
+rng rnd(2)=1 @next_ident mkobj.c:528
+rng rn2(6)=3 @mksobj_init mkobj.c:988
+rng rn2(21)=10 @nhl_random nhlua.c:943
+rng rnd(2)=2 @next_ident mkobj.c:528
+rng rn2(6)=2 @mksobj_init mkobj.c:988
+rng rn2(21)=16 @nhl_random nhlua.c:943
+rng rnd(2)=1 @next_ident mkobj.c:528
+rng rn2(6)=2 @mksobj_init mkobj.c:988
+rng rn2(31)=1 @nhl_random nhlua.c:943
+rng rnd(2)=2 @next_ident mkobj.c:528
+rng rn2(6)=2 @mksobj_init mkobj.c:988
+rng rn2(31)=28 @nhl_random nhlua.c:943
+rng rnd(2)=1 @next_ident mkobj.c:528
+rng rn2(6)=1 @mksobj_init mkobj.c:988
+rng rnd(2)=2 @next_ident mkobj.c:528
+rng rn2(100)=36 @nhl_random nhlua.c:943
+rng rn2(2)=0 @find_montype sp_lev.c:3178
+rng rn2(2)=0 @noncoalignment sp_lev.c:1861
+rng rn2(100)=42 @induced_align dungeon.c:2041
+rng rnd(2)=2 @next_ident mkobj.c:528
+rng d(1,8)=5 @newmonhp makemon.c:1042
+rng rn2(50)=45 @m_initinv makemon.c:826
+rng rn2(100)=41 @m_initinv makemon.c:828
+rng rn2(100)=46 @makemon makemon.c:1447
+rng rnd(4)=2 @mktrap mklev.c:2146
+rng rn2(2)=0 @find_montype sp_lev.c:3178
+rng rn2(2)=0 @noncoalignment sp_lev.c:1861
+rng rn2(100)=58 @induced_align dungeon.c:2041
+rng rnd(2)=1 @next_ident mkobj.c:528
+rng d(4,8)=29 @newmonhp makemon.c:1042
+rng rn2(2)=0 @makemon makemon.c:1279
+rng rn2(50)=20 @m_initinv makemon.c:826
+rng rn2(100)=66 @m_initinv makemon.c:828
+rng rn2(100)=72 @makemon makemon.c:1447
+rng rnd(2)=2 @next_ident mkobj.c:528
+rng rn2(11)=10 @mksobj_init mkobj.c:885
+rng rn2(10)=1 @mksobj_init mkobj.c:888
+rng rn2(10)=3 @blessorcurse mkobj.c:1879
+rng rn2(20)=16 @mksobj_init mkobj.c:896
+rng rn2(100)=88 @mkobj_erosions mkobj.c:203
+rng rn2(80)=4 @mkobj_erosions mkobj.c:206
+rng rn2(80)=24 @mkobj_erosions mkobj.c:212
+rng rn2(1000)=719 @mkobj_erosions mkobj.c:220
+rng rnd(2)=2 @next_ident mkobj.c:528
+rng rn2(5)=2 @mksobj_init mkobj.c:1018
+rng rn2(10)=0 @mksobj_init mkobj.c:1019
+rng rn2(100)=0 @mksobj_init mkobj.c:1020
+rng rn2(6)=5 @mkbox_cnts mkobj.c:345
+rng rnd(100)=36 @mkbox_cnts mkobj.c:361
+rng rnd(1000)=701 @mkobj_otyp_from_oclass mkobj.c:288
+rng rnd(2)=1 @next_ident mkobj.c:528
+rng rn2(4)=2 @blessorcurse mkobj.c:1879
+rng rnd(100)=24 @mkbox_cnts mkobj.c:361
+rng rnd(1000)=813 @mkobj_otyp_from_oclass mkobj.c:288
+rng rnd(2)=1 @next_ident mkobj.c:528
+rng rn2(6)=4 @mksobj_init mkobj.c:978
+rng rnd(100)=100 @mkbox_cnts mkobj.c:361
+rng rnd(1000)=112 @mkobj_otyp_from_oclass mkobj.c:288
+rng rnd(2)=2 @next_ident mkobj.c:528
+rng rn2(10)=2 @mksobj_init mkobj.c:1069
+rng rn2(10)=0 @blessorcurse mkobj.c:1879
+rng rn2(2)=1 @blessorcurse mkobj.c:1880
+rng rnd(100)=30 @mkbox_cnts mkobj.c:361
+rng rnd(1000)=2 @mkobj_otyp_from_oclass mkobj.c:288
+rng rnd(2)=1 @next_ident mkobj.c:528
+rng rn2(6)=1 @mksobj_init mkobj.c:978
+rng rnd(100)=12 @mkbox_cnts mkobj.c:361
+rng rnd(1000)=153 @mkobj_otyp_from_oclass mkobj.c:288
+rng rnd(2)=1 @next_ident mkobj.c:528
+rng rn2(6)=4 @mksobj_init mkobj.c:989
+rng rn2(75)=16 @get_location sp_lev.c:1238
+rng rn2(18)=14 @get_location sp_lev.c:1239
+rng rnd(2)=2 @next_ident mkobj.c:528
+rng rn2(5)=1 @mksobj_init mkobj.c:1130
+rng rn2(17)=14 @blessorcurse mkobj.c:1879
 rng rnd(4)=4 @mktrap mklev.c:2146
-rng rnd(2)=2 @next_ident mkobj.c:521
-rng rnd(2)=1 @next_ident mkobj.c:521
-rng rnd(2)=2 @next_ident mkobj.c:521
+rng rnd(2)=1 @next_ident mkobj.c:528
+rng rn2(6)=0 @mksobj_init mkobj.c:978
+rng rnd(2)=1 @next_ident mkobj.c:528
+rng rn2(12)=1 @assign_candy_wrapper read.c:309
+rng rn2(6)=1 @mksobj_init mkobj.c:978
+rng rnd(2)=1 @next_ident mkobj.c:528
+rng rn2(5)=0 @rndmonst_adj makemon.c:1719
+rng rn2(8)=5 @rndmonst_adj makemon.c:1719
+rng rn2(11)=8 @rndmonst_adj makemon.c:1719
+rng rn2(15)=14 @rndmonst_adj makemon.c:1719
+rng rn2(18)=8 @rndmonst_adj makemon.c:1719
+rng rn2(23)=6 @rndmonst_adj makemon.c:1719
+rng rn2(29)=20 @rndmonst_adj makemon.c:1719
+rng rn2(32)=15 @rndmonst_adj makemon.c:1719
+rng rn2(39)=36 @rndmonst_adj makemon.c:1719
+rng rn2(2)=1 @mandatory_initializations mkobj.c:1210
+rng rnz(25)=28 @start_corpse_timeout mkobj.c:1427
+rng rnd(2)=1 @next_ident mkobj.c:528
+rng rn2(11)=10 @mksobj_init mkobj.c:885
+rng rn2(10)=1 @mksobj_init mkobj.c:888
+rng rn2(10)=9 @blessorcurse mkobj.c:1879
+rng rn2(20)=14 @mksobj_init mkobj.c:896
+rng rn2(100)=60 @mkobj_erosions mkobj.c:203
+rng rn2(80)=31 @mkobj_erosions mkobj.c:206
+rng rn2(80)=18 @mkobj_erosions mkobj.c:212
+rng rn2(1000)=487 @mkobj_erosions mkobj.c:220
+rng rnd(2)=2 @next_ident mkobj.c:528
+rng rn2(11)=6 @mksobj_init mkobj.c:885
+rng rn2(10)=9 @mksobj_init mkobj.c:888
+rng rn2(10)=9 @blessorcurse mkobj.c:1879
+rng rn2(20)=4 @mksobj_init mkobj.c:896
+rng rn2(100)=91 @mkobj_erosions mkobj.c:203
+rng rn2(80)=78 @mkobj_erosions mkobj.c:206
+rng rn2(80)=68 @mkobj_erosions mkobj.c:212
+rng rn2(1000)=286 @mkobj_erosions mkobj.c:220
+rng rn2(5)=3 @rnddoor sp_lev.c:1157
+rng rnd(2)=1 @next_ident mkobj.c:528
+rng rn2(10)=7 @mksobj_init mkobj.c:1149
+rng rn2(9)=6 @mksobj_init mkobj.c:1152
+rng rnd(4)=3 @mktrap mklev.c:2146
+rng rnd(2)=2 @next_ident mkobj.c:528
+rng rnd(2)=2 @next_ident mkobj.c:528
+rng rnd(2)=2 @next_ident mkobj.c:528
 rng rn2(4)=2 @hole_destination trap.c:450
-rng rnd(4)=1 @mktrap mklev.c:2146
-rng rnd(2)=1 @next_ident mkobj.c:521
-rng rn2(17)=3 @blessorcurse mkobj.c:1846
-rng rnd(2)=1 @next_ident mkobj.c:521
-rng rn2(4)=3 @blessorcurse mkobj.c:1846
-rng rn2(10)=1 @water_has_kelp mklev.c:1439
-rng rn2(10)=6 @water_has_kelp mklev.c:1439
+rng rnd(4)=2 @mktrap mklev.c:2146
+rng rnd(2)=2 @next_ident mkobj.c:528
+rng rn2(17)=7 @blessorcurse mkobj.c:1879
+rng rnd(2)=2 @next_ident mkobj.c:528
+rng rn2(4)=1 @blessorcurse mkobj.c:1879
+rng rn2(10)=8 @water_has_kelp mklev.c:1450
+rng rn2(10)=2 @water_has_kelp mklev.c:1450
 rng rn2(1)=0 @place_lregion mkmaze.c:396
 rng rn2(1)=0 @place_lregion mkmaze.c:397
 msg Something is engraved here on the floor.
@@ -551,11 +561,11 @@ level looks 97:98 98:97 99:100 100:99 146:147 147:146 148:149 149:148 159:160 16
 level row 0 typ=20{80} flags=0O{80} bits=00{80} seenv=00{80} roomno=00{80}
 level row 1 typ=20{80} flags=0O{80} bits=00{80} seenv=00{80} roomno=00{80}
 level row 2 typ=20{80} flags=0O{80} bits=00{80} seenv=00{80} roomno=00{80}
-level row 3 typ=20{4}232224202322{7}2922{6}2922222922{4}29222922{7}2922{13}2922{7}2922{13}242020 flags=0O{3}0809{3}0809{70}0O0O bits=00{3}03{5}07{9}03{61}0000 seenv=00{8}0G{4}0W10{4}00{63} roomno=00{80}
-level row 4 typ=20{3}23262P2522262P{7}212P{6}212P2P2E2P{4}212P2M2P{7}212P{13}212P{7}212P{13}212020 flags=0O{3}090A000A090A00{7}0800{6}0800{7}08000800{7}0800{13}0800{7}0800{13}0A0O0O bits=00{3}020302070706{9}02{16}0302{22}00{7}02{15}0000 seenv=00{6}0G{6}0W10{4}00{63} roomno=00{80}
-level row 5 typ=20{3}212P222P{10}212P{6}2B22222A2P{4}212P2M2P{5}212P2B2E22{6}242P{5}212P{21}212020 flags=0O{3}09000800{10}0800{6}08{4}00{4}08000800{5}0800080008{7}00{5}0800{21}0A0O0O bits=00{3}02020706{11}02{7}030302{7}0302{8}03{8}02{6}00{7}02{15}0000 seenv=00{5}0G{7}0W10{4}00{63} roomno=00{80}
-level row 6 typ=20{3}25242P2322242P{7}212P2P2D2P{3}2N2P2P212P{4}212P2M2P{5}212P212P{7}212P{5}212P{7}212P{13}212020 flags=0O{3}090A0008{3}00{7}0800000800{3}0400000800{4}08000800{5}08000800{7}0800{5}0800{7}0800{13}0A0O0O bits=00{3}02{3}030306{9}02{16}0302{22}00{7}02{15}0000 seenv=00{8}08{4}3/20{4}00{63} roomno=00{80}
-level row 7 typ=20{4}212P212P212P{7}212P{6}2B242P212P{4}212P2M2P{5}212P212P{7}212P{5}2B22{7}262P{13}212020 flags=0O{3}08090008000800{7}0800{6}0A0A000800{4}08000800{5}08000800{7}0800{5}08{9}00{13}0A0O0O bits=00{3}02{5}06{9}02{7}0302{8}0302{22}03{8}02{14}0000 seenv=00{8}04{4}0201{4}00{63} roomno=00{80}
+level row 3 typ=20{4}232224202322{7}2922{6}2922222922{4}29222922{7}2922{13}2922{8}2922{12}242020 flags=0O{3}0809{3}0809{70}0O0O bits=00{3}03{5}07{9}03{61}0000 seenv=00{8}0G{4}0W10{4}00{63} roomno=00{80}
+level row 4 typ=20{3}23262P2522262P{7}212P{6}212P2P2E2P{4}212P2M2P{7}212P{13}212P{8}212P{12}212020 flags=0O{3}090A000A090A00{7}0800{6}0800{7}08000800{7}0800{13}0800{8}0800{12}0A0O0O bits=00{3}020302070706{9}02{16}0302{22}00{8}02{14}0000 seenv=00{6}0G{6}0W10{4}00{63} roomno=00{80}
+level row 5 typ=20{3}212P222P{10}212P{6}2B22222A2P{4}212P2M2P{5}212P2B2E22{6}242P{5}212P{21}212020 flags=0O{3}09000800{10}0800{6}08{4}00{4}08000800{5}0800080008{7}00{5}0800{21}0A0O0O bits=00{3}02020706{11}02{7}030302{7}0302{8}03{8}02{6}00{8}02{14}0000 seenv=00{5}0G{7}0W10{4}00{63} roomno=00{80}
+level row 6 typ=20{3}25242P2322242P{7}212P2P2D2P{3}2N2P2P212P{4}212P2M2P{5}212P212P{7}212P{5}212P{8}212P{12}212020 flags=0O{3}090A0008{3}00{7}0800000800{3}0200000800{4}08000800{5}08000800{7}0800{5}0800{8}0800{12}0A0O0O bits=00{3}02{3}030306{9}02{16}0302{22}00{8}02{14}0000 seenv=00{8}08{4}3/20{4}00{63} roomno=00{80}
+level row 7 typ=20{4}212P212P212P{7}212P{6}2B242P212P{4}212P2M2P{5}212P212P{7}212P{5}2B22{8}262P{12}212020 flags=0O{3}08090008000800{7}0800{6}0A0A000800{4}08000800{5}08000800{7}0800{5}08{10}00{12}0A0O0O bits=00{3}02{5}06{9}02{7}0302{8}0302{22}03{9}02{13}0000 seenv=00{8}04{4}0201{4}00{63} roomno=00{80}
 level row 8 typ=20{4}212P212P212P{7}212P{6}21212P25222P222228222822{5}262P212P{7}2B222E222922262P{21}212020 flags=0O{3}08090008000800{7}0800{6}0A090008080008{11}000800{7}08080008{4}00{21}0A0O0O bits=00{3}02{5}06{9}02{10}030203{11}020302{8}03{6}02{22}0000 seenv=00{8}04{4}0201{4}00{63} roomno=00{80}
 level row 9 typ=20{3}23282N282E28222922{5}262P2P2222242P21212P{16}2N2P{7}212P{3}212P{23}212020 flags=0O{3}090B04080008080B0A{5}0800000A{3}000A0900{16}0400{7}0800{3}0800{23}0A0O0O bits=00{3}0203{4}07{9}020203{3}02{56}0000 seenv=00{8}04{4}0201{4}00{63} roomno=00{80}
 level row 10 typ=20{3}212P{6}2120{10}212P252822{6}2922{6}2922222A2P{7}212P{3}212P{4}23222E22{3}242P{12}212020 flags=0O{3}0900{6}0A08{10}09000A0B08{6}0B0A{7}08{3}00{7}0800{3}0800{4}08080008{4}00{12}0A0O0O bits=00{3}02{8}00{10}020203{19}02{16}03{7}02{13}0000 seenv=00{80} roomno=00{80}
@@ -572,7 +582,7 @@ level row 20 typ=20{3}2522{8}26202522{6}2822{3}2822{5}2822{4}2822{6}2822{5}2822{
 level doors n=0
 level dest updest=[12,6,12,6,-1,-1,-1,-1] dndest=[12,6,12,6,-1,-1,-1,-1]
 level stair 61,13 up=0 ladder=0 to=8,2 traversed=0
-level floor 97 96 94 93 91 89 88 86 84 83 82 77 76 72 71 70 69 67 66 64 62 60 58
+level floor 104 102 100 98 96 95 93 92 91 90 89 79 77 72 71 69 68 66 65 63 62 60 58
 level regions n=0 list=[]
 level timers n=0 list=[]
 sq 24 4 typ=25 flags=0 lit=1 trap={"ttyp":17,"seen":1,"once":0,"madeby_u":0,"dnum":0,"dlevel":1,"launch":[-1,-1]}
@@ -581,37 +591,38 @@ sq 51 4 typ=25 flags=0 lit=1 engr={"text":"Use 'e' to eat edible things","type":
 sq 8 5 typ=25 flags=0 lit=1 engr={"text":"Move diagonally with b u n y","type":2,"guardobjects":0,"nowipeout":1,"time":0}
 sq 56 5 typ=25 flags=0 lit=0 engr={"text":"Use 'Z' to cast a spell","type":2,"guardobjects":0,"nowipeout":1,"time":0}
 sq 58 5 typ=25 flags=0 lit=0 engr={"text":"Read the spellbook with 'r'","type":2,"guardobjects":0,"nowipeout":1,"time":0}
-sq 60 5 typ=25 flags=0 lit=0 engr={"text":"Pick up the spellbook with ','","type":2,"guardobjects":0,"nowipeout":1,"time":0} pile=[{"o_id":96,"otyp":372,"quan":1,"spe":0,"corpsenm":-1,"owt":50,"blessed":1,"known":1,"age":1}]
-sq 62 5 typ=25 flags=0 lit=0 engr={"text":"Unfortunately you don't have enough energy to cast spells.","type":2,"guardobjects":0,"nowipeout":1,"time":0}
-sq 63 5 typ=25 flags=0 lit=1 engr={"text":"Spellcasting","type":2,"guardobjects":0,"nowipeout":1,"time":0}
+sq 60 5 typ=25 flags=0 lit=0 engr={"text":"Pick up the spellbook with ','","type":2,"guardobjects":0,"nowipeout":1,"time":0} pile=[{"o_id":102,"otyp":372,"quan":1,"spe":0,"corpsenm":-1,"owt":50,"blessed":1,"known":1,"age":1}]
+sq 62 5 typ=25 flags=0 lit=0 engr={"text":"Use '+' to see what spells you know.","type":2,"guardobjects":0,"nowipeout":1,"time":0}
+sq 63 5 typ=25 flags=0 lit=0 engr={"text":"Unfortunately you don't have enough energy to cast spells.","type":2,"guardobjects":0,"nowipeout":1,"time":0}
+sq 64 5 typ=25 flags=0 lit=1 engr={"text":"Spellcasting","type":2,"guardobjects":0,"nowipeout":1,"time":0}
 sq 69 5 typ=25 flags=0 lit=1 trap={"ttyp":17,"seen":1,"once":0,"madeby_u":0,"dnum":0,"dlevel":1,"launch":[-1,-1]}
-sq 75 5 typ=25 flags=0 lit=1 engr={"text":"You \"quaff\" potions with 'q'","type":2,"guardobjects":0,"nowipeout":1,"time":0} pile=[{"o_id":97,"otyp":312,"quan":1,"spe":0,"corpsenm":0,"owt":20,"blessed":1,"known":1,"age":1}]
+sq 75 5 typ=25 flags=0 lit=1 engr={"text":"You \"quaff\" potions with 'q'","type":2,"guardobjects":0,"nowipeout":1,"time":0} pile=[{"o_id":104,"otyp":312,"quan":1,"spe":0,"corpsenm":0,"owt":20,"blessed":1,"known":1,"age":1}]
 sq 12 6 typ=25 flags=0 lit=1 engr={"text":"Move around with h j k l","type":2,"guardobjects":0,"nowipeout":1,"time":0}
 sq 24 6 typ=25 flags=0 lit=1 engr={"text":"Avoid being burdened, it slows you down","type":2,"guardobjects":0,"nowipeout":1,"time":0}
 sq 25 6 typ=25 flags=0 lit=1 engr={"text":"Drop items with 'd'","type":2,"guardobjects":0,"nowipeout":1,"time":0}
-sq 40 6 typ=25 flags=0 lit=1 engr={"text":"Wield the sling","type":2,"guardobjects":0,"nowipeout":1,"time":0} pile=[{"o_id":76,"otyp":87,"quan":1,"spe":9,"corpsenm":-1,"owt":3,"age":1}]
-sq 53 6 typ=25 flags=0 lit=1 pile=[{"o_id":84,"otyp":265,"quan":1,"spe":0,"corpsenm":158,"owt":20,"known":1,"age":1},{"o_id":83,"otyp":288,"quan":1,"spe":2,"corpsenm":-1,"owt":2,"known":1,"age":1},{"o_id":82,"otyp":277,"quan":1,"spe":0,"corpsenm":-1,"owt":2,"known":1,"age":1}]
+sq 40 6 typ=25 flags=0 lit=1 engr={"text":"Wield the sling","type":2,"guardobjects":0,"nowipeout":1,"time":0} pile=[{"o_id":77,"otyp":87,"quan":1,"spe":9,"corpsenm":-1,"owt":3,"age":1}]
+sq 53 6 typ=25 flags=0 lit=1 pile=[{"o_id":91,"otyp":265,"quan":1,"spe":0,"corpsenm":158,"owt":20,"known":1,"age":1},{"o_id":90,"otyp":288,"quan":1,"spe":2,"corpsenm":-1,"owt":2,"known":1,"age":1},{"o_id":89,"otyp":277,"quan":2,"spe":0,"corpsenm":-1,"owt":4,"known":1,"age":1}]
 sq 68 6 typ=25 flags=0 lit=1 engr={"text":"UNDER CONSTRUCTION","type":3,"guardobjects":0,"nowipeout":1,"time":0}
 sq 5 7 typ=25 flags=0 lit=1 engr={"text":"Some actions may require multiple tries before succeeding","type":2,"guardobjects":0,"nowipeout":1,"time":0}
 sq 7 7 typ=25 flags=0 lit=1 trap={"ttyp":17,"seen":1,"once":0,"madeby_u":0,"dnum":0,"dlevel":1,"launch":[-1,-1]}
-sq 17 7 typ=25 flags=0 lit=1 pile=[{"o_id":69,"otyp":474,"quan":29,"spe":0,"corpsenm":0,"owt":290,"known":1,"age":1}]
+sq 17 7 typ=25 flags=0 lit=1 pile=[{"o_id":68,"otyp":474,"quan":26,"spe":0,"corpsenm":0,"owt":260,"known":1,"age":1}]
 sq 25 7 typ=25 flags=0 lit=1 engr={"text":"You can drop partial stacks by prefixing the item slot letter with a number","type":2,"guardobjects":0,"nowipeout":1,"time":0}
 sq 36 7 typ=25 flags=0 lit=1 engr={"text":"You can wait a turn with '.'","type":2,"guardobjects":0,"nowipeout":1,"time":0}
 sq 38 7 typ=25 flags=0 lit=1 engr={"text":"Firing launches items from your quiver; Use 'Q' to put items in it","type":2,"guardobjects":0,"nowipeout":1,"time":0}
 sq 40 7 typ=25 flags=0 lit=1 engr={"text":"Missiles, such as rocks, work better when fired from appropriate launcher","type":2,"guardobjects":0,"nowipeout":1,"time":0}
 sq 5 8 typ=25 flags=0 lit=1 engr={"text":"Open the door by moving into it","type":2,"guardobjects":0,"nowipeout":1,"time":0}
 sq 7 8 typ=25 flags=0 lit=1 engr={"text":"You can leave the tutorial via the magic portal.","type":2,"guardobjects":0,"nowipeout":1,"time":0}
-sq 17 8 typ=25 flags=0 lit=1 pile=[{"o_id":66,"otyp":474,"quan":84,"spe":0,"corpsenm":0,"owt":840,"known":1,"age":1}]
-sq 18 8 typ=25 flags=0 lit=1 pile=[{"o_id":67,"otyp":474,"quan":22,"spe":0,"corpsenm":0,"owt":220,"known":1,"age":1}]
+sq 17 8 typ=25 flags=0 lit=1 pile=[{"o_id":65,"otyp":474,"quan":95,"spe":0,"corpsenm":0,"owt":950,"known":1,"age":1}]
+sq 18 8 typ=25 flags=0 lit=1 pile=[{"o_id":66,"otyp":474,"quan":20,"spe":0,"corpsenm":0,"owt":200,"known":1,"age":1}]
 sq 28 8 typ=25 flags=0 lit=1 engr={"text":"Throw items with 't'","type":2,"guardobjects":0,"nowipeout":1,"time":0}
-sq 17 9 typ=25 flags=0 lit=1 pile=[{"o_id":72,"otyp":475,"quan":1,"spe":0,"corpsenm":0,"owt":6000,"known":1,"dknown":1,"age":1},{"o_id":71,"otyp":474,"quan":50,"spe":0,"corpsenm":0,"owt":500,"known":1,"age":1}]
-sq 18 9 typ=25 flags=0 lit=1 pile=[{"o_id":70,"otyp":474,"quan":56,"spe":0,"corpsenm":0,"owt":560,"known":1,"age":1}]
+sq 17 9 typ=25 flags=0 lit=1 pile=[{"o_id":72,"otyp":475,"quan":1,"spe":0,"corpsenm":0,"owt":6000,"known":1,"dknown":1,"age":1},{"o_id":71,"otyp":474,"quan":58,"spe":0,"corpsenm":0,"owt":580,"known":1,"age":1}]
+sq 18 9 typ=25 flags=0 lit=1 pile=[{"o_id":69,"otyp":474,"quan":31,"spe":0,"corpsenm":0,"owt":310,"known":1,"age":1}]
 sq 42 9 typ=25 flags=0 lit=1 engr={"text":"You loot containers with 'M-l'","type":2,"guardobjects":0,"nowipeout":1,"time":0}
-sq 44 9 typ=25 flags=0 lit=1 pile=[{"o_id":77,"otyp":214,"quan":1,"spe":0,"corpsenm":-1,"owt":357,"known":1,"obroken":1,"age":1,"contents":[{"o_id":81,"otyp":411,"quan":1,"spe":30,"corpsenm":-1,"owt":7,"cursed":1,"age":1}]}]
+sq 44 9 typ=25 flags=0 lit=1 pile=[{"o_id":79,"otyp":214,"quan":1,"spe":0,"corpsenm":-1,"owt":357,"known":1,"tknown":1,"obroken":1,"age":1,"contents":[{"o_id":87,"otyp":411,"quan":1,"spe":30,"corpsenm":-1,"owt":7,"age":1}]}]
 sq 45 9 typ=25 flags=0 lit=1 engr={"text":"Containers can also be emptied with 'Alt-T'","type":2,"guardobjects":0,"nowipeout":1,"time":0}
 sq 48 9 typ=25 flags=0 lit=1 engr={"text":"Magic wands are used with 'z'","type":2,"guardobjects":0,"nowipeout":1,"time":0}
 sq 5 10 typ=25 flags=0 lit=1 engr={"text":"Close the door with 'c'","type":2,"guardobjects":0,"nowipeout":1,"time":0}
-sq 51 10 typ=25 flags=0 lit=1 pile=[{"o_id":89,"otyp":183,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"age":1}]
+sq 51 10 typ=25 flags=0 lit=1 pile=[{"o_id":95,"otyp":183,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"age":1}]
 sq 9 11 typ=25 flags=0 lit=1 engr={"text":"Note: Outside the tutorial, Ctrl-key combinations are shown prefixed with a caret, like '^D'","type":2,"guardobjects":0,"nowipeout":1,"time":0}
 sq 8 12 typ=25 flags=0 lit=1 engr={"text":"This door is locked. Kick it with 'Ctrl-D'","type":2,"guardobjects":0,"nowipeout":1,"time":0}
 sq 30 12 typ=25 flags=0 lit=1 engr={"text":"Take off armor with 'T'","type":2,"guardobjects":0,"nowipeout":1,"time":0}
@@ -625,7 +636,7 @@ sq 18 14 typ=25 flags=0 lit=1 engr={"text":"There are four traps next to you! Se
 sq 19 14 typ=25 flags=0 lit=1 trap={"ttyp":4,"seen":0,"once":0,"madeby_u":0,"dnum":-1,"dlevel":-1,"launch":[-1,-1],"tnote":0}
 sq 22 14 typ=25 flags=0 lit=1 trap={"ttyp":17,"seen":1,"once":0,"madeby_u":0,"dnum":0,"dlevel":1,"launch":[-1,-1]}
 sq 25 14 typ=25 flags=0 lit=1 engr={"text":"Some items have shuffled descriptions, different each game","type":2,"guardobjects":0,"nowipeout":1,"time":0}
-sq 26 14 typ=25 flags=0 lit=1 engr={"text":"Pick up this scroll, read it with 'r', and try to remove the armor again","type":2,"guardobjects":0,"nowipeout":1,"time":0} pile=[{"o_id":64,"otyp":327,"quan":1,"spe":0,"corpsenm":-1,"owt":5,"blessed":1,"known":1,"age":1}]
+sq 26 14 typ=25 flags=0 lit=1 engr={"text":"Pick up this scroll, read it with 'r', and try to remove the armor again","type":2,"guardobjects":0,"nowipeout":1,"time":0} pile=[{"o_id":63,"otyp":327,"quan":1,"spe":0,"corpsenm":-1,"owt":5,"blessed":1,"known":1,"age":1}]
 sq 46 14 typ=25 flags=0 lit=1 engr={"text":"Use 'X' to use two weapons at once","type":3,"guardobjects":0,"nowipeout":1,"time":0}
 sq 8 15 typ=25 flags=0 lit=1 engr={"text":"Look around the map with ';', press ESC when you're done","type":2,"guardobjects":0,"nowipeout":1,"time":0}
 sq 18 15 typ=25 flags=0 lit=1 trap={"ttyp":4,"seen":0,"once":0,"madeby_u":0,"dnum":-1,"dlevel":-1,"launch":[-1,-1],"tnote":3}
@@ -636,11 +647,12 @@ sq 13 16 typ=25 flags=0 lit=1 engr={"text":"Use 's' to search for secret doors",
 sq 22 16 typ=25 flags=0 lit=1 engr={"text":"Pick up items with ','","type":2,"guardobjects":0,"nowipeout":1,"time":0}
 sq 25 16 typ=25 flags=0 lit=1 engr={"text":"Hit monsters by walking into them.","type":2,"guardobjects":0,"nowipeout":1,"time":0}
 sq 28 16 typ=25 flags=0 lit=1 engr={"text":"Push boulders by moving into them","type":2,"guardobjects":0,"nowipeout":1,"time":0}
-sq 46 16 typ=25 flags=0 lit=1 pile=[{"o_id":86,"otyp":40,"quan":1,"spe":0,"corpsenm":-1,"owt":5,"age":1}]
+sq 46 16 typ=25 flags=0 lit=1 pile=[{"o_id":92,"otyp":40,"quan":1,"spe":0,"corpsenm":-1,"owt":5,"age":1}]
+sq 73 16 typ=25 flags=0 lit=1 engr={"text":"Drop multiple items with 'D'","type":3,"guardobjects":0,"nowipeout":1,"time":0}
 sq 22 17 typ=25 flags=0 lit=1 pile=[{"o_id":58,"otyp":134,"quan":1,"spe":0,"corpsenm":-1,"owt":150,"cursed":1,"dknown":1,"age":1}]
 sq 24 17 typ=25 flags=0 lit=1 engr={"text":"Wield weapons with 'w'","type":2,"guardobjects":0,"nowipeout":1,"time":0}
 sq 30 17 typ=25 flags=0 lit=1 trap={"ttyp":17,"seen":1,"once":0,"madeby_u":0,"dnum":0,"dlevel":1,"launch":[-1,-1]}
-sq 46 17 typ=25 flags=0 lit=1 pile=[{"o_id":88,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"blessed":1,"age":1}]
+sq 46 17 typ=25 flags=0 lit=1 pile=[{"o_id":93,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"blessed":1,"age":1}]
 sq 13 18 typ=25 flags=0 lit=1 engr={"text":"Wrong secret","type":2,"guardobjects":0,"nowipeout":1,"time":0}
 sq 18 18 typ=25 flags=0 lit=1 engr={"text":"Some traps can be disabled with 'M-u'","type":2,"guardobjects":0,"nowipeout":1,"time":0}
 sq 22 18 typ=25 flags=0 lit=1 engr={"text":"Wear armor with 'W'","type":2,"guardobjects":0,"nowipeout":1,"time":0}
@@ -653,13 +665,13 @@ sq 29 19 typ=25 flags=0 lit=1 engr={"text":"Step into this portal to leave the t
 sq 30 19 typ=25 flags=0 lit=1 trap={"ttyp":17,"seen":1,"once":0,"madeby_u":0,"dnum":0,"dlevel":1,"launch":[-1,-1]}
 sq 46 19 typ=25 flags=0 lit=1 engr={"text":"Swap weapons quickly with 'x'","type":3,"guardobjects":0,"nowipeout":1,"time":0}
 sq 51 19 typ=25 flags=0 lit=1 engr={"text":"Remove accessories with 'R'","type":3,"guardobjects":0,"nowipeout":1,"time":0}
-sq 74 19 typ=25 flags=0 lit=1 pile=[{"o_id":91,"otyp":475,"quan":1,"spe":0,"corpsenm":0,"owt":6000,"known":1,"dknown":1,"age":1}]
-sq 75 19 typ=25 flags=0 lit=1 pile=[{"o_id":93,"otyp":475,"quan":1,"spe":0,"corpsenm":0,"owt":6000,"known":1,"dknown":1,"age":1}]
-sq 76 19 typ=25 flags=0 lit=1 pile=[{"o_id":94,"otyp":475,"quan":1,"spe":0,"corpsenm":0,"owt":6000,"known":1,"dknown":1,"age":1}]
-mon 74 mnum=20 species=20 cham=-1 x=32 y=5 mux=0 muy=0 mhp=18 mhpmax=18 m_lev=4 movement=0 mtame=0 mpeaceful=0 malign=0 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] female=1 mgenmklev=1 mstrategy=536870912
-mon 73 mnum=160 species=160 cham=-1 x=29 y=5 mux=0 muy=0 mhp=2 mhpmax=2 m_lev=1 movement=0 mtame=0 mpeaceful=0 malign=0 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] female=1 mgenmklev=1 mstrategy=536870912
-mon 61 mnum=158 species=158 cham=-1 x=26 y=18 mux=0 muy=0 mhp=4 mhpmax=4 m_lev=0 movement=0 mtame=0 mpeaceful=0 malign=0 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] mgenmklev=1 mstrategy=536870912
-hero x=12 y=6 dnum=8 dlevel=1 hp=16 hpmax=16 ulevel=1 str=20 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=98 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=0 ux0=12 uy0=6 uz0=8,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=2 uenmax=2 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 multi=0 mon_moving=0 int=8 wis=8 dex=13 con=18 cha=8 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[2,0,0,352321536]] track={"cnt":0,"pnt":0,"sq":[]} spells=[] skills=[[1,2,4,20],[3,1,4,0],[4,1,3,0],[5,1,3,0],[6,1,3,0],[7,1,4,0],[8,1,4,0],[9,1,2,0],[14,1,4,0],[15,1,2,0],[16,1,3,0],[17,2,4,20],[18,1,2,0],[19,1,3,0],[21,1,2,0],[28,1,2,0],[33,1,2,0],[35,1,4,0],[36,1,3,0],[37,1,3,0]] weaponslots=0 skillsadvanced=0 mh=0 mhmax=0 mtimedone=0 ulevelmax=1 macurr=[0,0,0,0,0,0] mamax=[0,0,0,0,0,0] amax=[20,8,8,13,18,8] uhpinc=[16] ueninc=[2] uspellprot=0 usptime=0 uspmtime=0 ugifts=0 lastinvnr=51 umconf=0 pack=[]
+sq 74 19 typ=25 flags=0 lit=1 pile=[{"o_id":96,"otyp":475,"quan":1,"spe":0,"corpsenm":0,"owt":6000,"known":1,"dknown":1,"age":1}]
+sq 75 19 typ=25 flags=0 lit=1 pile=[{"o_id":98,"otyp":475,"quan":1,"spe":0,"corpsenm":0,"owt":6000,"known":1,"dknown":1,"age":1}]
+sq 76 19 typ=25 flags=0 lit=1 pile=[{"o_id":100,"otyp":475,"quan":1,"spe":0,"corpsenm":0,"owt":6000,"known":1,"dknown":1,"age":1}]
+mon 76 mnum=20 species=20 cham=-1 x=32 y=5 mux=0 muy=0 mhp=29 mhpmax=29 m_lev=4 movement=0 mtame=0 mpeaceful=0 malign=0 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] mgenmklev=1 mstrategy=536870912
+mon 74 mnum=160 species=160 cham=-1 x=29 y=5 mux=0 muy=0 mhp=5 mhpmax=5 m_lev=1 movement=0 mtame=0 mpeaceful=0 malign=0 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] mgenmklev=1 mstrategy=536870912
+mon 61 mnum=158 species=158 cham=-1 x=26 y=18 mux=0 muy=0 mhp=2 mhpmax=2 m_lev=0 movement=0 mtame=0 mpeaceful=0 malign=0 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] mgenmklev=1 mstrategy=536870912
+hero x=12 y=6 dnum=8 dlevel=1 hp=16 hpmax=16 ulevel=1 str=20 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=106 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=0 ux0=12 uy0=6 uz0=8,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=2 uenmax=2 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 multi=0 mon_moving=0 int=8 wis=8 dex=13 con=18 cha=8 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[2,0,0,352321536]] track={"cnt":0,"pnt":0,"sq":[]} spells=[] skills=[[1,2,4,20],[3,1,4,0],[4,1,3,0],[5,1,3,0],[6,1,3,0],[7,1,4,0],[8,1,4,0],[9,1,2,0],[14,1,4,0],[15,1,2,0],[16,1,3,0],[17,2,4,20],[18,1,2,0],[19,1,3,0],[21,1,2,0],[28,1,2,0],[33,1,2,0],[35,1,4,0],[36,1,3,0],[37,1,3,0]] weaponslots=0 skillsadvanced=0 mh=0 mhmax=0 mtimedone=0 ulevelmax=1 macurr=[0,0,0,0,0,0] mamax=[0,0,0,0,0,0] amax=[20,8,8,13,18,8] uhpinc=[16] ueninc=[2] uspellprot=0 usptime=0 uspmtime=0 ugifts=0 lastinvnr=51 umconf=0 pack=[]
 vitals 13 born=1 died=0 flags=0
 vitals 116 born=2 died=0 flags=16
 level begin dnum=8 dlevel=1 depth=1 ledger=78 cols=80 rows=21 nroom=0 flags={"noteleport":0,"hardfloor":0,"nommap":0,"shortsighted":0,"has_temple":0,"has_shop":0,"has_vault":0,"has_zoo":0,"has_court":0,"has_morgue":0,"has_beehive":0,"has_barracks":0,"has_swamp":0,"has_town":0,"sokoban_rules":0,"is_maze_lev":1,"is_cavernous_lev":0,"arboreal":0,"rndmongen":0,"deathdrops":0,"graveyard":0,"noautosearch":1,"fumaroles":0,"stormy":0,"temperature":0,"nfountains":0,"nsinks":0,"debug_mongen":0} special={"rogue":0,"water":0,"air":0,"fire":0,"earth":0,"astral":0,"stronghold":0,"knox":0,"medusa":0,"oracle":0,"valley":0,"sanctum":0,"wiz1":0,"bigroom":0,"juiblex":0,"mineend":0,"sokoban":0,"endgame":0,"hell":0,"quest":0,"mines":0,"wtower":0,"vtower":0,"invocation":0}
@@ -667,11 +679,11 @@ level looks 97:98 98:97 99:100 100:99 146:147 147:146 148:149 149:148 159:160 16
 level row 0 typ=20{80} flags=0O{80} bits=00{80} seenv=00{80} roomno=00{80}
 level row 1 typ=20{80} flags=0O{80} bits=00{80} seenv=00{80} roomno=00{80}
 level row 2 typ=20{80} flags=0O{80} bits=00{80} seenv=00{80} roomno=00{80}
-level row 3 typ=20{4}232224202322{7}2922{6}2922222922{4}29222922{7}2922{13}2922{7}2922{13}242020 flags=0O{3}0809{3}0809{70}0O0O bits=00{3}03{5}07{9}03{61}0000 seenv=00{8}0G{4}0W10{4}00{63} roomno=00{80}
-level row 4 typ=20{3}23262P2522262P{7}212P{6}212P2P2E2P{4}212P2M2P{7}212P{13}212P{7}212P{13}212020 flags=0O{3}090A000A090A00{7}0800{6}0800{7}08000800{7}0800{13}0800{7}0800{13}0A0O0O bits=00{3}020302070706{9}02{16}0302{22}00{7}02{15}0000 seenv=00{6}0G{6}0W10{4}00{63} roomno=00{80}
-level row 5 typ=20{3}212P222P{10}212P{6}2B22222A2P{4}212P2M2P{5}212P2B2E22{6}242P{5}212P{21}212020 flags=0O{3}09000800{10}0800{6}08{4}00{4}08000800{5}0800080008{7}00{5}0800{21}0A0O0O bits=00{3}02020706{11}02{7}030302{7}0302{8}03{8}02{6}00{7}02{15}0000 seenv=00{5}0G{7}0W10{4}00{63} roomno=00{80}
-level row 6 typ=20{3}25242P2322242P{7}212P2P2D2P{3}2N2P2P212P{4}212P2M2P{5}212P212P{7}212P{5}212P{7}212P{13}212020 flags=0O{3}090A0008{3}00{7}0800000800{3}0400000800{4}08000800{5}08000800{7}0800{5}0800{7}0800{13}0A0O0O bits=00{3}02{3}030306{9}02{16}0302{22}00{7}02{15}0000 seenv=00{8}08{4}3/20{4}00{63} roomno=00{80}
-level row 7 typ=20{4}212P212P212P{7}212P{6}2B242P212P{4}212P2M2P{5}212P212P{7}212P{5}2B22{7}262P{13}212020 flags=0O{3}08090008000800{7}0800{6}0A0A000800{4}08000800{5}08000800{7}0800{5}08{9}00{13}0A0O0O bits=00{3}02{5}06{9}02{7}0302{8}0302{22}03{8}02{14}0000 seenv=00{8}04{4}0201{4}00{63} roomno=00{80}
+level row 3 typ=20{4}232224202322{7}2922{6}2922222922{4}29222922{7}2922{13}2922{8}2922{12}242020 flags=0O{3}0809{3}0809{70}0O0O bits=00{3}03{5}07{9}03{61}0000 seenv=00{8}0G{4}0W10{4}00{63} roomno=00{80}
+level row 4 typ=20{3}23262P2522262P{7}212P{6}212P2P2E2P{4}212P2M2P{7}212P{13}212P{8}212P{12}212020 flags=0O{3}090A000A090A00{7}0800{6}0800{7}08000800{7}0800{13}0800{8}0800{12}0A0O0O bits=00{3}020302070706{9}02{16}0302{22}00{8}02{14}0000 seenv=00{6}0G{6}0W10{4}00{63} roomno=00{80}
+level row 5 typ=20{3}212P222P{10}212P{6}2B22222A2P{4}212P2M2P{5}212P2B2E22{6}242P{5}212P{21}212020 flags=0O{3}09000800{10}0800{6}08{4}00{4}08000800{5}0800080008{7}00{5}0800{21}0A0O0O bits=00{3}02020706{11}02{7}030302{7}0302{8}03{8}02{6}00{8}02{14}0000 seenv=00{5}0G{7}0W10{4}00{63} roomno=00{80}
+level row 6 typ=20{3}25242P2322242P{7}212P2P2D2P{3}2N2P2P212P{4}212P2M2P{5}212P212P{7}212P{5}212P{8}212P{12}212020 flags=0O{3}090A0008{3}00{7}0800000800{3}0200000800{4}08000800{5}08000800{7}0800{5}0800{8}0800{12}0A0O0O bits=00{3}02{3}030306{9}02{16}0302{22}00{8}02{14}0000 seenv=00{8}08{4}3/20{4}00{63} roomno=00{80}
+level row 7 typ=20{4}212P212P212P{7}212P{6}2B242P212P{4}212P2M2P{5}212P212P{7}212P{5}2B22{8}262P{12}212020 flags=0O{3}08090008000800{7}0800{6}0A0A000800{4}08000800{5}08000800{7}0800{5}08{10}00{12}0A0O0O bits=00{3}02{5}06{9}02{7}0302{8}0302{22}03{9}02{13}0000 seenv=00{8}04{4}0201{4}00{63} roomno=00{80}
 level row 8 typ=20{4}212P212P212P{7}212P{6}21212P25222P222228222822{5}262P212P{7}2B222E222922262P{21}212020 flags=0O{3}08090008000800{7}0800{6}0A090008080008{11}000800{7}08080008{4}00{21}0A0O0O bits=00{3}02{5}06{9}02{10}030203{11}020302{8}03{6}02{22}0000 seenv=00{8}04{4}0201{4}00{63} roomno=00{80}
 level row 9 typ=20{3}23282N282E28222922{5}262P2P2222242P21212P{16}2N2P{7}212P{3}212P{23}212020 flags=0O{3}090B04080008080B0A{5}0800000A{3}000A0900{16}0400{7}0800{3}0800{23}0A0O0O bits=00{3}0203{4}07{9}020203{3}02{56}0000 seenv=00{8}04{4}0201{4}00{63} roomno=00{80}
 level row 10 typ=20{3}212P{6}2120{10}212P252822{6}2922{6}2922222A2P{7}212P{3}212P{4}23222E22{3}242P{12}212020 flags=0O{3}0900{6}0A08{10}09000A0B08{6}0B0A{7}08{3}00{7}0800{3}0800{4}08080008{4}00{12}0A0O0O bits=00{3}02{8}00{10}020203{19}02{16}03{7}02{13}0000 seenv=00{80} roomno=00{80}
@@ -688,7 +700,7 @@ level row 20 typ=20{3}2522{8}26202522{6}2822{3}2822{5}2822{4}2822{6}2822{5}2822{
 level doors n=0
 level dest updest=[12,6,12,6,-1,-1,-1,-1] dndest=[12,6,12,6,-1,-1,-1,-1]
 level stair 61,13 up=0 ladder=0 to=8,2 traversed=0
-level floor 97 96 94 93 91 89 88 86 84 83 82 77 76 72 71 70 69 67 66 64 62 60 58
+level floor 104 102 100 98 96 95 93 92 91 90 89 79 77 72 71 69 68 66 65 63 62 60 58
 level regions n=0 list=[]
 level timers n=0 list=[]
 sq 24 4 typ=25 flags=0 lit=1 trap={"ttyp":17,"seen":1,"once":0,"madeby_u":0,"dnum":0,"dlevel":1,"launch":[-1,-1]}
@@ -697,37 +709,38 @@ sq 51 4 typ=25 flags=0 lit=1 engr={"text":"Use 'e' to eat edible things","type":
 sq 8 5 typ=25 flags=0 lit=1 engr={"text":"Move diagonally with b u n y","type":2,"guardobjects":0,"nowipeout":1,"time":0}
 sq 56 5 typ=25 flags=0 lit=0 engr={"text":"Use 'Z' to cast a spell","type":2,"guardobjects":0,"nowipeout":1,"time":0}
 sq 58 5 typ=25 flags=0 lit=0 engr={"text":"Read the spellbook with 'r'","type":2,"guardobjects":0,"nowipeout":1,"time":0}
-sq 60 5 typ=25 flags=0 lit=0 engr={"text":"Pick up the spellbook with ','","type":2,"guardobjects":0,"nowipeout":1,"time":0} pile=[{"o_id":96,"otyp":372,"quan":1,"spe":0,"corpsenm":-1,"owt":50,"blessed":1,"known":1,"age":1}]
-sq 62 5 typ=25 flags=0 lit=0 engr={"text":"Unfortunately you don't have enough energy to cast spells.","type":2,"guardobjects":0,"nowipeout":1,"time":0}
-sq 63 5 typ=25 flags=0 lit=1 engr={"text":"Spellcasting","type":2,"guardobjects":0,"nowipeout":1,"time":0}
+sq 60 5 typ=25 flags=0 lit=0 engr={"text":"Pick up the spellbook with ','","type":2,"guardobjects":0,"nowipeout":1,"time":0} pile=[{"o_id":102,"otyp":372,"quan":1,"spe":0,"corpsenm":-1,"owt":50,"blessed":1,"known":1,"age":1}]
+sq 62 5 typ=25 flags=0 lit=0 engr={"text":"Use '+' to see what spells you know.","type":2,"guardobjects":0,"nowipeout":1,"time":0}
+sq 63 5 typ=25 flags=0 lit=0 engr={"text":"Unfortunately you don't have enough energy to cast spells.","type":2,"guardobjects":0,"nowipeout":1,"time":0}
+sq 64 5 typ=25 flags=0 lit=1 engr={"text":"Spellcasting","type":2,"guardobjects":0,"nowipeout":1,"time":0}
 sq 69 5 typ=25 flags=0 lit=1 trap={"ttyp":17,"seen":1,"once":0,"madeby_u":0,"dnum":0,"dlevel":1,"launch":[-1,-1]}
-sq 75 5 typ=25 flags=0 lit=1 engr={"text":"You \"quaff\" potions with 'q'","type":2,"guardobjects":0,"nowipeout":1,"time":0} pile=[{"o_id":97,"otyp":312,"quan":1,"spe":0,"corpsenm":0,"owt":20,"blessed":1,"known":1,"age":1}]
+sq 75 5 typ=25 flags=0 lit=1 engr={"text":"You \"quaff\" potions with 'q'","type":2,"guardobjects":0,"nowipeout":1,"time":0} pile=[{"o_id":104,"otyp":312,"quan":1,"spe":0,"corpsenm":0,"owt":20,"blessed":1,"known":1,"age":1}]
 sq 12 6 typ=25 flags=0 lit=1 engr={"text":"Move around with h j k l","type":2,"guardobjects":0,"nowipeout":1,"time":0}
 sq 24 6 typ=25 flags=0 lit=1 engr={"text":"Avoid being burdened, it slows you down","type":2,"guardobjects":0,"nowipeout":1,"time":0}
 sq 25 6 typ=25 flags=0 lit=1 engr={"text":"Drop items with 'd'","type":2,"guardobjects":0,"nowipeout":1,"time":0}
-sq 40 6 typ=25 flags=0 lit=1 engr={"text":"Wield the sling","type":2,"guardobjects":0,"nowipeout":1,"time":0} pile=[{"o_id":76,"otyp":87,"quan":1,"spe":9,"corpsenm":-1,"owt":3,"age":1}]
-sq 53 6 typ=25 flags=0 lit=1 pile=[{"o_id":84,"otyp":265,"quan":1,"spe":0,"corpsenm":158,"owt":20,"known":1,"age":1},{"o_id":83,"otyp":288,"quan":1,"spe":2,"corpsenm":-1,"owt":2,"known":1,"age":1},{"o_id":82,"otyp":277,"quan":1,"spe":0,"corpsenm":-1,"owt":2,"known":1,"age":1}]
+sq 40 6 typ=25 flags=0 lit=1 engr={"text":"Wield the sling","type":2,"guardobjects":0,"nowipeout":1,"time":0} pile=[{"o_id":77,"otyp":87,"quan":1,"spe":9,"corpsenm":-1,"owt":3,"age":1}]
+sq 53 6 typ=25 flags=0 lit=1 pile=[{"o_id":91,"otyp":265,"quan":1,"spe":0,"corpsenm":158,"owt":20,"known":1,"age":1},{"o_id":90,"otyp":288,"quan":1,"spe":2,"corpsenm":-1,"owt":2,"known":1,"age":1},{"o_id":89,"otyp":277,"quan":2,"spe":0,"corpsenm":-1,"owt":4,"known":1,"age":1}]
 sq 68 6 typ=25 flags=0 lit=1 engr={"text":"UNDER CONSTRUCTION","type":3,"guardobjects":0,"nowipeout":1,"time":0}
 sq 5 7 typ=25 flags=0 lit=1 engr={"text":"Some actions may require multiple tries before succeeding","type":2,"guardobjects":0,"nowipeout":1,"time":0}
 sq 7 7 typ=25 flags=0 lit=1 trap={"ttyp":17,"seen":1,"once":0,"madeby_u":0,"dnum":0,"dlevel":1,"launch":[-1,-1]}
-sq 17 7 typ=25 flags=0 lit=1 pile=[{"o_id":69,"otyp":474,"quan":29,"spe":0,"corpsenm":0,"owt":290,"known":1,"age":1}]
+sq 17 7 typ=25 flags=0 lit=1 pile=[{"o_id":68,"otyp":474,"quan":26,"spe":0,"corpsenm":0,"owt":260,"known":1,"age":1}]
 sq 25 7 typ=25 flags=0 lit=1 engr={"text":"You can drop partial stacks by prefixing the item slot letter with a number","type":2,"guardobjects":0,"nowipeout":1,"time":0}
 sq 36 7 typ=25 flags=0 lit=1 engr={"text":"You can wait a turn with '.'","type":2,"guardobjects":0,"nowipeout":1,"time":0}
 sq 38 7 typ=25 flags=0 lit=1 engr={"text":"Firing launches items from your quiver; Use 'Q' to put items in it","type":2,"guardobjects":0,"nowipeout":1,"time":0}
 sq 40 7 typ=25 flags=0 lit=1 engr={"text":"Missiles, such as rocks, work better when fired from appropriate launcher","type":2,"guardobjects":0,"nowipeout":1,"time":0}
 sq 5 8 typ=25 flags=0 lit=1 engr={"text":"Open the door by moving into it","type":2,"guardobjects":0,"nowipeout":1,"time":0}
 sq 7 8 typ=25 flags=0 lit=1 engr={"text":"You can leave the tutorial via the magic portal.","type":2,"guardobjects":0,"nowipeout":1,"time":0}
-sq 17 8 typ=25 flags=0 lit=1 pile=[{"o_id":66,"otyp":474,"quan":84,"spe":0,"corpsenm":0,"owt":840,"known":1,"age":1}]
-sq 18 8 typ=25 flags=0 lit=1 pile=[{"o_id":67,"otyp":474,"quan":22,"spe":0,"corpsenm":0,"owt":220,"known":1,"age":1}]
+sq 17 8 typ=25 flags=0 lit=1 pile=[{"o_id":65,"otyp":474,"quan":95,"spe":0,"corpsenm":0,"owt":950,"known":1,"age":1}]
+sq 18 8 typ=25 flags=0 lit=1 pile=[{"o_id":66,"otyp":474,"quan":20,"spe":0,"corpsenm":0,"owt":200,"known":1,"age":1}]
 sq 28 8 typ=25 flags=0 lit=1 engr={"text":"Throw items with 't'","type":2,"guardobjects":0,"nowipeout":1,"time":0}
-sq 17 9 typ=25 flags=0 lit=1 pile=[{"o_id":72,"otyp":475,"quan":1,"spe":0,"corpsenm":0,"owt":6000,"known":1,"dknown":1,"age":1},{"o_id":71,"otyp":474,"quan":50,"spe":0,"corpsenm":0,"owt":500,"known":1,"age":1}]
-sq 18 9 typ=25 flags=0 lit=1 pile=[{"o_id":70,"otyp":474,"quan":56,"spe":0,"corpsenm":0,"owt":560,"known":1,"age":1}]
+sq 17 9 typ=25 flags=0 lit=1 pile=[{"o_id":72,"otyp":475,"quan":1,"spe":0,"corpsenm":0,"owt":6000,"known":1,"dknown":1,"age":1},{"o_id":71,"otyp":474,"quan":58,"spe":0,"corpsenm":0,"owt":580,"known":1,"age":1}]
+sq 18 9 typ=25 flags=0 lit=1 pile=[{"o_id":69,"otyp":474,"quan":31,"spe":0,"corpsenm":0,"owt":310,"known":1,"age":1}]
 sq 42 9 typ=25 flags=0 lit=1 engr={"text":"You loot containers with 'M-l'","type":2,"guardobjects":0,"nowipeout":1,"time":0}
-sq 44 9 typ=25 flags=0 lit=1 pile=[{"o_id":77,"otyp":214,"quan":1,"spe":0,"corpsenm":-1,"owt":357,"known":1,"obroken":1,"age":1,"contents":[{"o_id":81,"otyp":411,"quan":1,"spe":30,"corpsenm":-1,"owt":7,"cursed":1,"age":1}]}]
+sq 44 9 typ=25 flags=0 lit=1 pile=[{"o_id":79,"otyp":214,"quan":1,"spe":0,"corpsenm":-1,"owt":357,"known":1,"tknown":1,"obroken":1,"age":1,"contents":[{"o_id":87,"otyp":411,"quan":1,"spe":30,"corpsenm":-1,"owt":7,"age":1}]}]
 sq 45 9 typ=25 flags=0 lit=1 engr={"text":"Containers can also be emptied with 'Alt-T'","type":2,"guardobjects":0,"nowipeout":1,"time":0}
 sq 48 9 typ=25 flags=0 lit=1 engr={"text":"Magic wands are used with 'z'","type":2,"guardobjects":0,"nowipeout":1,"time":0}
 sq 5 10 typ=25 flags=0 lit=1 engr={"text":"Close the door with 'c'","type":2,"guardobjects":0,"nowipeout":1,"time":0}
-sq 51 10 typ=25 flags=0 lit=1 pile=[{"o_id":89,"otyp":183,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"age":1}]
+sq 51 10 typ=25 flags=0 lit=1 pile=[{"o_id":95,"otyp":183,"quan":1,"spe":0,"corpsenm":-1,"owt":3,"known":1,"age":1}]
 sq 9 11 typ=25 flags=0 lit=1 engr={"text":"Note: Outside the tutorial, Ctrl-key combinations are shown prefixed with a caret, like '^D'","type":2,"guardobjects":0,"nowipeout":1,"time":0}
 sq 8 12 typ=25 flags=0 lit=1 engr={"text":"This door is locked. Kick it with 'Ctrl-D'","type":2,"guardobjects":0,"nowipeout":1,"time":0}
 sq 30 12 typ=25 flags=0 lit=1 engr={"text":"Take off armor with 'T'","type":2,"guardobjects":0,"nowipeout":1,"time":0}
@@ -741,7 +754,7 @@ sq 18 14 typ=25 flags=0 lit=1 engr={"text":"There are four traps next to you! Se
 sq 19 14 typ=25 flags=0 lit=1 trap={"ttyp":4,"seen":0,"once":0,"madeby_u":0,"dnum":-1,"dlevel":-1,"launch":[-1,-1],"tnote":0}
 sq 22 14 typ=25 flags=0 lit=1 trap={"ttyp":17,"seen":1,"once":0,"madeby_u":0,"dnum":0,"dlevel":1,"launch":[-1,-1]}
 sq 25 14 typ=25 flags=0 lit=1 engr={"text":"Some items have shuffled descriptions, different each game","type":2,"guardobjects":0,"nowipeout":1,"time":0}
-sq 26 14 typ=25 flags=0 lit=1 engr={"text":"Pick up this scroll, read it with 'r', and try to remove the armor again","type":2,"guardobjects":0,"nowipeout":1,"time":0} pile=[{"o_id":64,"otyp":327,"quan":1,"spe":0,"corpsenm":-1,"owt":5,"blessed":1,"known":1,"age":1}]
+sq 26 14 typ=25 flags=0 lit=1 engr={"text":"Pick up this scroll, read it with 'r', and try to remove the armor again","type":2,"guardobjects":0,"nowipeout":1,"time":0} pile=[{"o_id":63,"otyp":327,"quan":1,"spe":0,"corpsenm":-1,"owt":5,"blessed":1,"known":1,"age":1}]
 sq 46 14 typ=25 flags=0 lit=1 engr={"text":"Use 'X' to use two weapons at once","type":3,"guardobjects":0,"nowipeout":1,"time":0}
 sq 8 15 typ=25 flags=0 lit=1 engr={"text":"Look around the map with ';', press ESC when you're done","type":2,"guardobjects":0,"nowipeout":1,"time":0}
 sq 18 15 typ=25 flags=0 lit=1 trap={"ttyp":4,"seen":0,"once":0,"madeby_u":0,"dnum":-1,"dlevel":-1,"launch":[-1,-1],"tnote":3}
@@ -752,11 +765,12 @@ sq 13 16 typ=25 flags=0 lit=1 engr={"text":"Use 's' to search for secret doors",
 sq 22 16 typ=25 flags=0 lit=1 engr={"text":"Pick up items with ','","type":2,"guardobjects":0,"nowipeout":1,"time":0}
 sq 25 16 typ=25 flags=0 lit=1 engr={"text":"Hit monsters by walking into them.","type":2,"guardobjects":0,"nowipeout":1,"time":0}
 sq 28 16 typ=25 flags=0 lit=1 engr={"text":"Push boulders by moving into them","type":2,"guardobjects":0,"nowipeout":1,"time":0}
-sq 46 16 typ=25 flags=0 lit=1 pile=[{"o_id":86,"otyp":40,"quan":1,"spe":0,"corpsenm":-1,"owt":5,"age":1}]
+sq 46 16 typ=25 flags=0 lit=1 pile=[{"o_id":92,"otyp":40,"quan":1,"spe":0,"corpsenm":-1,"owt":5,"age":1}]
+sq 73 16 typ=25 flags=0 lit=1 engr={"text":"Drop multiple items with 'D'","type":3,"guardobjects":0,"nowipeout":1,"time":0}
 sq 22 17 typ=25 flags=0 lit=1 pile=[{"o_id":58,"otyp":134,"quan":1,"spe":0,"corpsenm":-1,"owt":150,"cursed":1,"dknown":1,"age":1}]
 sq 24 17 typ=25 flags=0 lit=1 engr={"text":"Wield weapons with 'w'","type":2,"guardobjects":0,"nowipeout":1,"time":0}
 sq 30 17 typ=25 flags=0 lit=1 trap={"ttyp":17,"seen":1,"once":0,"madeby_u":0,"dnum":0,"dlevel":1,"launch":[-1,-1]}
-sq 46 17 typ=25 flags=0 lit=1 pile=[{"o_id":88,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"blessed":1,"age":1}]
+sq 46 17 typ=25 flags=0 lit=1 pile=[{"o_id":93,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"blessed":1,"age":1}]
 sq 13 18 typ=25 flags=0 lit=1 engr={"text":"Wrong secret","type":2,"guardobjects":0,"nowipeout":1,"time":0}
 sq 18 18 typ=25 flags=0 lit=1 engr={"text":"Some traps can be disabled with 'M-u'","type":2,"guardobjects":0,"nowipeout":1,"time":0}
 sq 22 18 typ=25 flags=0 lit=1 engr={"text":"Wear armor with 'W'","type":2,"guardobjects":0,"nowipeout":1,"time":0}
@@ -769,15 +783,17 @@ sq 29 19 typ=25 flags=0 lit=1 engr={"text":"Step into this portal to leave the t
 sq 30 19 typ=25 flags=0 lit=1 trap={"ttyp":17,"seen":1,"once":0,"madeby_u":0,"dnum":0,"dlevel":1,"launch":[-1,-1]}
 sq 46 19 typ=25 flags=0 lit=1 engr={"text":"Swap weapons quickly with 'x'","type":3,"guardobjects":0,"nowipeout":1,"time":0}
 sq 51 19 typ=25 flags=0 lit=1 engr={"text":"Remove accessories with 'R'","type":3,"guardobjects":0,"nowipeout":1,"time":0}
-sq 74 19 typ=25 flags=0 lit=1 pile=[{"o_id":91,"otyp":475,"quan":1,"spe":0,"corpsenm":0,"owt":6000,"known":1,"dknown":1,"age":1}]
-sq 75 19 typ=25 flags=0 lit=1 pile=[{"o_id":93,"otyp":475,"quan":1,"spe":0,"corpsenm":0,"owt":6000,"known":1,"dknown":1,"age":1}]
-sq 76 19 typ=25 flags=0 lit=1 pile=[{"o_id":94,"otyp":475,"quan":1,"spe":0,"corpsenm":0,"owt":6000,"known":1,"dknown":1,"age":1}]
-mon 74 mnum=20 species=20 cham=-1 x=32 y=5 mux=0 muy=0 mhp=18 mhpmax=18 m_lev=4 movement=0 mtame=0 mpeaceful=0 malign=0 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] female=1 mgenmklev=1 mstrategy=536870912
-mon 73 mnum=160 species=160 cham=-1 x=29 y=5 mux=0 muy=0 mhp=2 mhpmax=2 m_lev=1 movement=0 mtame=0 mpeaceful=0 malign=0 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] female=1 mgenmklev=1 mstrategy=536870912
-mon 61 mnum=158 species=158 cham=-1 x=26 y=18 mux=0 muy=0 mhp=4 mhpmax=4 m_lev=0 movement=0 mtame=0 mpeaceful=0 malign=0 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] mgenmklev=1 mstrategy=536870912
-hero x=12 y=6 dnum=8 dlevel=1 hp=16 hpmax=16 ulevel=1 str=20 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=98 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=0 ux0=12 uy0=6 uz0=8,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=2 uenmax=2 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 multi=0 mon_moving=0 int=8 wis=8 dex=13 con=18 cha=8 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[2,0,0,352321536]] track={"cnt":0,"pnt":0,"sq":[]} spells=[] skills=[[1,2,4,20],[3,1,4,0],[4,1,3,0],[5,1,3,0],[6,1,3,0],[7,1,4,0],[8,1,4,0],[9,1,2,0],[14,1,4,0],[15,1,2,0],[16,1,3,0],[17,2,4,20],[18,1,2,0],[19,1,3,0],[21,1,2,0],[28,1,2,0],[33,1,2,0],[35,1,4,0],[36,1,3,0],[37,1,3,0]] weaponslots=0 skillsadvanced=0 mh=0 mhmax=0 mtimedone=0 ulevelmax=1 macurr=[0,0,0,0,0,0] mamax=[0,0,0,0,0,0] amax=[20,8,8,13,18,8] uhpinc=[16] ueninc=[2] uspellprot=0 usptime=0 uspmtime=0 ugifts=0 lastinvnr=51 umconf=0 pack=[]
+sq 74 19 typ=25 flags=0 lit=1 pile=[{"o_id":96,"otyp":475,"quan":1,"spe":0,"corpsenm":0,"owt":6000,"known":1,"dknown":1,"age":1}]
+sq 75 19 typ=25 flags=0 lit=1 pile=[{"o_id":98,"otyp":475,"quan":1,"spe":0,"corpsenm":0,"owt":6000,"known":1,"dknown":1,"age":1}]
+sq 76 19 typ=25 flags=0 lit=1 pile=[{"o_id":100,"otyp":475,"quan":1,"spe":0,"corpsenm":0,"owt":6000,"known":1,"dknown":1,"age":1}]
+mon 76 mnum=20 species=20 cham=-1 x=32 y=5 mux=0 muy=0 mhp=29 mhpmax=29 m_lev=4 movement=0 mtame=0 mpeaceful=0 malign=0 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] mgenmklev=1 mstrategy=536870912
+mon 74 mnum=160 species=160 cham=-1 x=29 y=5 mux=0 muy=0 mhp=5 mhpmax=5 m_lev=1 movement=0 mtame=0 mpeaceful=0 malign=0 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] mgenmklev=1 mstrategy=536870912
+mon 61 mnum=158 species=158 cham=-1 x=26 y=18 mux=0 muy=0 mhp=2 mhpmax=2 m_lev=0 movement=0 mtame=0 mpeaceful=0 malign=0 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] mgenmklev=1 mstrategy=536870912
+hero x=12 y=6 dnum=8 dlevel=1 hp=16 hpmax=16 ulevel=1 str=20 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=106 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=0 ux0=12 uy0=6 uz0=8,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=2 uenmax=2 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 multi=0 mon_moving=0 int=8 wis=8 dex=13 con=18 cha=8 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[2,0,0,352321536]] track={"cnt":0,"pnt":0,"sq":[]} spells=[] skills=[[1,2,4,20],[3,1,4,0],[4,1,3,0],[5,1,3,0],[6,1,3,0],[7,1,4,0],[8,1,4,0],[9,1,2,0],[14,1,4,0],[15,1,2,0],[16,1,3,0],[17,2,4,20],[18,1,2,0],[19,1,3,0],[21,1,2,0],[28,1,2,0],[33,1,2,0],[35,1,4,0],[36,1,3,0],[37,1,3,0]] weaponslots=0 skillsadvanced=0 mh=0 mhmax=0 mtimedone=0 ulevelmax=1 macurr=[0,0,0,0,0,0] mamax=[0,0,0,0,0,0] amax=[20,8,8,13,18,8] uhpinc=[16] ueninc=[2] uspellprot=0 usptime=0 uspmtime=0 ugifts=0 lastinvnr=51 umconf=0 pack=[]
 vitals 13 born=1 died=0 flags=0
 vitals 116 born=2 died=0 flags=16
+seen dnum=0 dlevel=1 ureached=1 br=-1 flags=0 feat=[0,0,0,0,0,0,0,0,0,0,0,0,0] rooms=[]
+seen dnum=8 dlevel=1 ureached=1 br=-1 flags=0 feat=[0,0,0,0,0,0,0,0,0,0,0,0,0] rooms=[]
 cmd key #
 cmd ext quit
 ask Switch from the tutorial back to regular play?
@@ -788,10 +804,10 @@ cmd key .
 rng rn2(12)=9 @mcalcmove mon.c:1164
 rng rn2(12)=8 @mcalcmove mon.c:1164
 rng rn2(12)=3 @mcalcmove mon.c:1164
-rng rn2(70)=61 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(20)=2 @gethungry eat.c:3194
-rng rn2(79)=46 @moveloop_core allmain.c:360
-mon 74 movement=12
+rng rn2(70)=61 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(20)=2 @gethungry eat.c:3203
+rng rn2(79)=46 @moveloop_core allmain.c:376
+mon 76 movement=12
 hero moves=2 uhunger=899 track={"cnt":1,"pnt":1,"sq":[[12,6]]}
 cmd key \s
 msg Unknown command ' '.

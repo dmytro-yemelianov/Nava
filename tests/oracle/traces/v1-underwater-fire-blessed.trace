@@ -76,21 +76,21 @@ cmd key P
 ask What do you want to put on? [a or ?*]
 cmd yn a
 msg a - a perforated amulet (being worn).
-rng rn2(70)=54 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=51 @moveloop_core allmain.c:360
+rng rn2(70)=54 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=51 @moveloop_core allmain.c:376
 hero moves=2 props=[[2,0,0,352321536],[14,0,0,59],[23,0,0,99],[52,65536,0,0]] track={"cnt":1,"pnt":1,"sq":[[10,5]]} pack=[{"o_id":51,"otyp":209,"quan":1,"spe":0,"corpsenm":-1,"owt":20,"known":1,"dknown":1,"age":1,"owornmask":65536,"invlet":97},{"o_id":52,"otyp":339,"quan":1,"spe":0,"corpsenm":-1,"owt":5,"blessed":1,"known":1,"age":1,"invlet":98}]
 cmd key m
 cmd key l
-rng rn2(5)=3 @u_maybe_impaired hack.c:2420
+rng rn2(5)=3 @u_maybe_impaired hack.c:2422
 word hliquid "vinaigrette" @ waterbody_name(pager.c:585)
 msg You fall into the deep vinaigrette.
 msg You sink like the Titanic.
-rng rn2(20)=11 @water_damage trap.c:4774
-rng rn2(20)=3 @water_damage trap.c:4774
+rng rn2(20)=11 @water_damage trap.c:4792
+rng rn2(20)=3 @water_damage trap.c:4792
 msg But you aren't drowning.
 msg Your keel hits the bottom.
-rng rn2(70)=33 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=5 @moveloop_core allmain.c:360
+rng rn2(70)=33 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=5 @moveloop_core allmain.c:376
 hero x=11 moves=3 ux0=10 uy0=5 uinwater=1 props=[[2,0,0,352321536],[14,0,0,58],[23,0,0,98],[52,65536,0,0]] track={"cnt":2,"pnt":2,"sq":[[10,5],[11,5]]}
 cmd key r
 ask What do you want to read? [b or ?*]
@@ -98,35 +98,35 @@ cmd yn b
 msg You read the scroll.
 msg Being so trippy, you screw up...
 rng rn2(19)=18 @exercise attrib.c:509
-rng rn2(3)=0 @seffect_fire read.c:1864
+rng rn2(3)=0 @seffect_fire read.c:1868
 rng rn2(19)=8 @exercise attrib.c:509
-word hliquid "herbal infusion" @ seffect_fire(read.c:1871)
+word hliquid "herbal infusion" @ seffect_fire(read.c:1875)
 msg A little herbal infusion around you vaporizes.
-rng rn2(70)=22 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=36 @moveloop_core allmain.c:360
+rng rn2(70)=22 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=36 @moveloop_core allmain.c:376
 hero moves=4 props=[[2,0,0,352321536],[14,0,0,57],[23,0,0,97],[52,65536,0,0]] track={"cnt":3,"pnt":3,"sq":[[10,5],[11,5],[11,5]]} pack=[{"o_id":51,"otyp":209,"quan":1,"spe":0,"corpsenm":-1,"owt":20,"known":1,"dknown":1,"age":1,"owornmask":65536,"invlet":97}]
 cmd key h
-rng rn2(5)=4 @u_maybe_impaired hack.c:2420
+rng rn2(5)=4 @u_maybe_impaired hack.c:2422
 rng rn2(3)=0 @water_friction mkmaze.c:1697
 rng rn2(3)=0 @water_friction mkmaze.c:1701
 rng rn2(3)=1 @water_friction mkmaze.c:1701
 msg Water turbulence affects your movements.
-rng rn2(70)=34 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=34 @maybe_generate_rnd_mon allmain.c:175
 rng rn2(2)=1 @exercise attrib.c:509
-rng rn2(79)=72 @moveloop_core allmain.c:360
+rng rn2(79)=72 @moveloop_core allmain.c:376
 hero moves=5 props=[[2,0,0,352321536],[14,0,0,56],[23,0,0,96],[52,65536,0,0]] track={"cnt":4,"pnt":4,"sq":[[10,5],[11,5],[11,5],[11,5]]}
 cmd key h
-rng rn2(5)=1 @u_maybe_impaired hack.c:2420
+rng rn2(5)=1 @u_maybe_impaired hack.c:2422
 rng rn2(3)=1 @water_friction mkmaze.c:1697
 msg You are back on solid ground.
-rng rn2(70)=49 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=1 @moveloop_core allmain.c:360
+rng rn2(70)=49 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=1 @moveloop_core allmain.c:376
 hero x=10 moves=6 ux0=11 uinwater=0 props=[[2,0,0,352321536],[14,0,0,55],[23,0,0,95],[52,65536,0,0]] track={"cnt":5,"pnt":5,"sq":[[10,5],[11,5],[11,5],[11,5],[10,5]]}
 cmd key .
-rng rn2(70)=67 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=1 @moveloop_core allmain.c:360
+rng rn2(70)=67 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=1 @moveloop_core allmain.c:376
 hero moves=7 props=[[2,0,0,352321536],[14,0,0,54],[23,0,0,94],[52,65536,0,0]] track={"cnt":6,"pnt":6,"sq":[[10,5],[11,5],[11,5],[11,5],[10,5],[10,5]]}
 cmd key s
-rng rn2(70)=60 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=51 @moveloop_core allmain.c:360
+rng rn2(70)=60 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=51 @moveloop_core allmain.c:376
 hero moves=8 props=[[2,0,0,352321536],[14,0,0,53],[23,0,0,93],[52,65536,0,0]] track={"cnt":7,"pnt":7,"sq":[[10,5],[11,5],[11,5],[11,5],[10,5],[10,5],[10,5]]}

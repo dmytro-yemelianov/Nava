@@ -7,8 +7,8 @@
 # Dx: 16
 # Co: 13
 # In: 25
-# Wi: 10
-# Ch: 11
+# Wi: 9
+# Ch: 10
 # hp: 900
 # hpmax: 900
 # pw: 500
@@ -24,20 +24,21 @@
 # debug_flags: mongen=on hunger=off
 # seed: 2524830486
 # now: 1797163200
+# script-hash: 8ad131a3e3dc3e8c
 # end-St: 11
 # end-Dx: 16
 # end-Co: 13
 # end-In: 25
-# end-Wi: 10
-# end-Ch: 11
+# end-Wi: 9
+# end-Ch: 10
 # end-hp: 900
 # end-hpmax: 900
-# end-pw: 481
+# end-pw: 483
 # end-pwmax: 500
 # end-xl: 30
 # end-exp: 0
 # end-dlvl: 1
-# end-nutrition: 894
+# end-nutrition: 882
 # end-moves: 7
 # end-luck: 0
 # end-encumbrance: Unencumbered
@@ -70,15 +71,15 @@ level stair 70,18 up=1 ladder=0 to=7,5 traversed=0
 level floor
 level regions n=0 list=[]
 level timers n=0 list=[]
-hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=30 str=11 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=56 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=343 umonster=343 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=343 race=260 gold=0 ux0=72 uy0=17 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=500 uenmax=500 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=12 ublessed=0 multi=0 mon_moving=0 int=25 wis=10 dex=16 con=13 cha=11 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[] track={"cnt":0,"pnt":0,"sq":[]} spells=[[404,1,20000]] skills=[[1,1,4,0],[2,1,3,0],[3,1,3,0],[5,1,2,0],[10,1,3,0],[11,1,2,0],[15,2,4,20],[16,1,3,0],[17,1,2,0],[18,1,2,0],[21,1,3,0],[23,1,4,0],[24,1,2,0],[28,2,4,20],[29,1,3,0],[30,1,4,0],[31,2,3,20],[32,1,3,0],[33,1,4,0],[34,1,4,0],[35,1,2,0],[37,1,2,0]] weaponslots=0 skillsadvanced=0 mh=0 mhmax=0 mtimedone=0 ulevelmax=1 macurr=[0,0,0,0,0,0] mamax=[0,0,0,0,0,0] amax=[11,25,10,16,13,11] uhpinc=[12,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0] ueninc=[8,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0] uspellprot=0 usptime=0 uspmtime=0 ugifts=0 pack=[]
+hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=30 str=11 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=52 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=343 umonster=343 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=343 race=260 gold=0 ux0=72 uy0=17 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=500 uenmax=500 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=12 ublessed=0 multi=0 mon_moving=0 int=25 wis=9 dex=16 con=13 cha=10 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[] track={"cnt":0,"pnt":0,"sq":[]} spells=[[404,1,20000]] skills=[[1,1,4,0],[2,1,3,0],[3,1,3,0],[5,1,2,0],[10,1,3,0],[11,1,2,0],[15,2,4,20],[16,1,3,0],[17,1,2,0],[18,1,2,0],[21,1,3,0],[23,1,4,0],[24,1,2,0],[28,2,4,20],[29,1,3,0],[30,1,4,0],[31,2,3,20],[32,1,3,0],[33,1,4,0],[34,1,4,0],[35,1,2,0],[37,1,2,0]] weaponslots=0 skillsadvanced=0 mh=0 mhmax=0 mtimedone=0 ulevelmax=1 macurr=[0,0,0,0,0,0] mamax=[0,0,0,0,0,0] amax=[11,25,9,16,13,10] uhpinc=[12,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0] ueninc=[8,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0] uspellprot=0 usptime=0 uspmtime=0 ugifts=0 lastinvnr=51 umconf=0 pack=[]
 cmd key Z
 menu     Name                 Level Category     Fail Retention  turns
 menu jumping                1   escape         0%      100%  20000
 ask Choose which spell to cast
 cmd pick a
-rng rnd(100)=65 @spelleffects_check spell.c:1372
-rng rn2(19)=10 @exercise attrib.c:509
-rng rnd(2)=1 @next_ident mkobj.c:521
+rng rnd(100)=58 @spelleffects_check spell.c:1386
+rng rn2(19)=18 @exercise attrib.c:509
+rng rnd(2)=2 @next_ident mkobj.c:528
 msg Where do you want to jump?
 menu Tip: Farlooking or selecting a map location
 menu
@@ -95,22 +96,22 @@ msg floor of a room
 cmd key l
 msg floor of a room
 cmd key .
-rng rnd(25)=6 @jump apply.c:2161
-rng rn2(70)=31 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(88)=58 @moveloop_core allmain.c:360
-hero x=12 moves=2 ident=57 uhunger=894 ux0=12 uy0=5 uen=495 track={"cnt":1,"pnt":1,"sq":[[12,5]]} spells=[[404,1,19999]] skills=[[1,1,4,0],[2,1,3,0],[3,1,3,0],[5,1,2,0],[10,1,3,0],[11,1,2,0],[15,2,4,20],[16,1,3,0],[17,1,2,0],[18,1,2,0],[21,1,3,0],[23,1,4,0],[24,1,2,0],[28,2,4,20],[29,1,3,0],[30,1,4,0],[31,2,3,20],[32,1,3,0],[33,1,4,1],[34,1,4,0],[35,1,2,0],[37,1,2,0]]
+rng rnd(25)=18 @jump apply.c:2178
+rng rn2(70)=18 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(88)=65 @moveloop_core allmain.c:376
+hero x=12 moves=2 ident=54 uhunger=882 ux0=12 uy0=5 uen=495 track={"cnt":1,"pnt":1,"sq":[[12,5]]} spells=[[404,1,19999]] skills=[[1,1,4,0],[2,1,3,0],[3,1,3,0],[5,1,2,0],[10,1,3,0],[11,1,2,0],[15,2,4,20],[16,1,3,0],[17,1,2,0],[18,1,2,0],[21,1,3,0],[23,1,4,0],[24,1,2,0],[28,2,4,20],[29,1,3,0],[30,1,4,0],[31,2,3,20],[32,1,3,0],[33,1,4,1],[34,1,4,0],[35,1,2,0],[37,1,2,0]]
 cmd key s
-rng rn2(70)=62 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(88)=86 @moveloop_core allmain.c:360
+rng rn2(70)=30 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(88)=45 @moveloop_core allmain.c:376
 hero moves=3 track={"cnt":2,"pnt":2,"sq":[[12,5],[12,5]]} spells=[[404,1,19998]]
 cmd key Z
 menu     Name                 Level Category     Fail Retention  turns
 menu jumping                1   escape         0%  76%-100%  19998
 ask Choose which spell to cast
 cmd pick a
-rng rnd(100)=78 @spelleffects_check spell.c:1372
-rng rn2(19)=10 @exercise attrib.c:509
-rng rnd(2)=1 @next_ident mkobj.c:521
+rng rnd(100)=66 @spelleffects_check spell.c:1386
+rng rn2(19)=9 @exercise attrib.c:509
+rng rnd(2)=2 @next_ident mkobj.c:528
 msg Where do you want to jump?
 msg (For instructions type a '?')
 cmd key L
@@ -118,42 +119,42 @@ msg floor of a room (invalid target)
 cmd key .
 msg Too far!
 msg Nothing happens.
-rng rn2(70)=11 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(3)=0 @regen_pw allmain.c:615
-rng rn2(88)=59 @moveloop_core allmain.c:360
-hero moves=4 ident=58 uen=491 track={"cnt":3,"pnt":3,"sq":[[12,5],[12,5],[12,5]]} spells=[[404,1,19997]] skills=[[1,1,4,0],[2,1,3,0],[3,1,3,0],[5,1,2,0],[10,1,3,0],[11,1,2,0],[15,2,4,20],[16,1,3,0],[17,1,2,0],[18,1,2,0],[21,1,3,0],[23,1,4,0],[24,1,2,0],[28,2,4,20],[29,1,3,0],[30,1,4,0],[31,2,3,20],[32,1,3,0],[33,1,4,2],[34,1,4,0],[35,1,2,0],[37,1,2,0]]
+rng rn2(70)=2 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(3)=2 @regen_pw allmain.c:637
+rng rn2(88)=85 @moveloop_core allmain.c:376
+hero moves=4 ident=56 uen=493 track={"cnt":3,"pnt":3,"sq":[[12,5],[12,5],[12,5]]} spells=[[404,1,19997]] skills=[[1,1,4,0],[2,1,3,0],[3,1,3,0],[5,1,2,0],[10,1,3,0],[11,1,2,0],[15,2,4,20],[16,1,3,0],[17,1,2,0],[18,1,2,0],[21,1,3,0],[23,1,4,0],[24,1,2,0],[28,2,4,20],[29,1,3,0],[30,1,4,0],[31,2,3,20],[32,1,3,0],[33,1,4,2],[34,1,4,0],[35,1,2,0],[37,1,2,0]]
 cmd key Z
 menu     Name                 Level Category     Fail Retention  turns
 menu jumping                1   escape         0%  76%-100%  19997
 ask Choose which spell to cast
 cmd pick a
-rng rnd(100)=53 @spelleffects_check spell.c:1372
-rng rn2(19)=12 @exercise attrib.c:509
-rng rnd(2)=1 @next_ident mkobj.c:521
+rng rnd(100)=43 @spelleffects_check spell.c:1386
+rng rn2(19)=4 @exercise attrib.c:509
+rng rnd(2)=1 @next_ident mkobj.c:528
 msg Where do you want to jump?
 msg (For instructions type a '?')
 cmd key .
 msg You decide not to jump after all.
 msg Nothing happens.
-rng rn2(70)=2 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(88)=55 @moveloop_core allmain.c:360
-hero moves=5 ident=59 uen=486 track={"cnt":4,"pnt":4,"sq":[[12,5],[12,5],[12,5],[12,5]]} spells=[[404,1,19996]] skills=[[1,1,4,0],[2,1,3,0],[3,1,3,0],[5,1,2,0],[10,1,3,0],[11,1,2,0],[15,2,4,20],[16,1,3,0],[17,1,2,0],[18,1,2,0],[21,1,3,0],[23,1,4,0],[24,1,2,0],[28,2,4,20],[29,1,3,0],[30,1,4,0],[31,2,3,20],[32,1,3,0],[33,1,4,3],[34,1,4,0],[35,1,2,0],[37,1,2,0]]
+rng rn2(70)=47 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(88)=10 @moveloop_core allmain.c:376
+hero moves=5 ident=57 uen=488 track={"cnt":4,"pnt":4,"sq":[[12,5],[12,5],[12,5],[12,5]]} spells=[[404,1,19996]] skills=[[1,1,4,0],[2,1,3,0],[3,1,3,0],[5,1,2,0],[10,1,3,0],[11,1,2,0],[15,2,4,20],[16,1,3,0],[17,1,2,0],[18,1,2,0],[21,1,3,0],[23,1,4,0],[24,1,2,0],[28,2,4,20],[29,1,3,0],[30,1,4,0],[31,2,3,20],[32,1,3,0],[33,1,4,3],[34,1,4,0],[35,1,2,0],[37,1,2,0]]
 cmd key Z
 menu     Name                 Level Category     Fail Retention  turns
 menu jumping                1   escape         0%  76%-100%  19996
 ask Choose which spell to cast
 cmd pick a
-rng rnd(100)=17 @spelleffects_check spell.c:1372
-rng rn2(19)=6 @exercise attrib.c:509
-rng rnd(2)=1 @next_ident mkobj.c:521
+rng rnd(100)=65 @spelleffects_check spell.c:1386
+rng rn2(19)=17 @exercise attrib.c:509
+rng rnd(2)=1 @next_ident mkobj.c:528
 msg Where do you want to jump?
 msg (For instructions type a '?')
 cmd key \e
 msg Nothing happens.
-rng rn2(70)=48 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(88)=12 @moveloop_core allmain.c:360
-hero moves=6 ident=60 uen=481 track={"cnt":5,"pnt":5,"sq":[[12,5],[12,5],[12,5],[12,5],[12,5]]} spells=[[404,1,19995]] skills=[[1,1,4,0],[2,1,3,0],[3,1,3,0],[5,1,2,0],[10,1,3,0],[11,1,2,0],[15,2,4,20],[16,1,3,0],[17,1,2,0],[18,1,2,0],[21,1,3,0],[23,1,4,0],[24,1,2,0],[28,2,4,20],[29,1,3,0],[30,1,4,0],[31,2,3,20],[32,1,3,0],[33,1,4,4],[34,1,4,0],[35,1,2,0],[37,1,2,0]]
+rng rn2(70)=69 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(88)=68 @moveloop_core allmain.c:376
+hero moves=6 ident=58 uen=483 track={"cnt":5,"pnt":5,"sq":[[12,5],[12,5],[12,5],[12,5],[12,5]]} spells=[[404,1,19995]] skills=[[1,1,4,0],[2,1,3,0],[3,1,3,0],[5,1,2,0],[10,1,3,0],[11,1,2,0],[15,2,4,20],[16,1,3,0],[17,1,2,0],[18,1,2,0],[21,1,3,0],[23,1,4,0],[24,1,2,0],[28,2,4,20],[29,1,3,0],[30,1,4,0],[31,2,3,20],[32,1,3,0],[33,1,4,4],[34,1,4,0],[35,1,2,0],[37,1,2,0]]
 cmd key s
-rng rn2(70)=13 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(88)=65 @moveloop_core allmain.c:360
+rng rn2(70)=68 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(88)=44 @moveloop_core allmain.c:376
 hero moves=7 track={"cnt":6,"pnt":6,"sq":[[12,5],[12,5],[12,5],[12,5],[12,5],[12,5]]} spells=[[404,1,19994]]

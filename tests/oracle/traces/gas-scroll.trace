@@ -24,13 +24,14 @@
 # debug_flags: mongen=off hunger=off
 # seed: 3837315476
 # now: 1797163200
+# script-hash: a57bf817aa2a27c4
 # end-St: 16
 # end-Dx: 14
 # end-Co: 18
 # end-In: 9
 # end-Wi: 9
 # end-Ch: 9
-# end-hp: 845
+# end-hp: 842
 # end-hpmax: 900
 # end-pw: 2
 # end-pwmax: 2
@@ -65,17 +66,20 @@ level row 18 typ=20202P{77}20 flags=0O0800{68}0100{8}08 bits=000006{77}00 seenv=
 level row 19 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
 level row 20 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
 level doors n=0
+level dest updest=[10,5,10,5,-1,-1,-1,-1] dndest=[10,5,10,5,-1,-1,-1,-1]
 level stair 70,18 up=1 ladder=0 to=7,5 traversed=0
 level floor
 level regions n=0 list=[]
 level timers n=0 list=[]
-hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=16 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=78 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=0 ux0=58 uy0=3 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=2 uenmax=2 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=1 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 multi=0 mon_moving=0 int=9 wis=9 dex=14 con=18 cha=9 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[2,0,0,352321536]] track={"cnt":0,"pnt":0,"sq":[]} pack=[{"o_id":76,"otyp":343,"quan":1,"spe":0,"corpsenm":-1,"owt":5,"known":1,"age":1,"invlet":97}]
-vitals 70 born=2 died=0 flags=0
+hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=16 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=92 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=10 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=0 ux0=18 uy0=3 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=2 uenmax=2 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=1 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 multi=0 mon_moving=0 int=9 wis=9 dex=14 con=18 cha=9 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[2,0,0,352321536]] track={"cnt":0,"pnt":0,"sq":[]} pack=[{"o_id":90,"otyp":343,"quan":1,"spe":0,"corpsenm":-1,"owt":5,"known":1,"age":1,"invlet":97}]
+vitals 59 born=1 died=0 flags=0
+vitals 116 born=1 died=0 flags=16
+vitals 322 born=1 died=0 flags=0
 cmd key r
 ask What do you want to read? [a or ?*]
 cmd yn a
 msg As you read the scroll, it disappears.
-rng rn2(19)=4 @exercise attrib.c:509
+rng rn2(19)=8 @exercise attrib.c:509
 msg You have found a scroll of stinking cloud!
 msg Where do you want to center the cloud?
 menu Tip: Farlooking or selecting a map location
@@ -89,220 +93,220 @@ menu and pressing ? will show the key help.
 msg (For instructions type a '?')
 msg Move cursor to the desired position:
 cmd key .
-rng rn2(4)=0 @create_gas_cloud region.c:1255
-rng rn2(3)=1 @create_gas_cloud region.c:1255
-rng rn2(2)=0 @create_gas_cloud region.c:1255
-rng rn2(1)=0 @create_gas_cloud region.c:1255
-rng rn2(2)=0 @create_gas_cloud region.c:1279
-rng rn2(4)=0 @create_gas_cloud region.c:1255
-rng rn2(3)=1 @create_gas_cloud region.c:1255
-rng rn2(2)=0 @create_gas_cloud region.c:1255
-rng rn2(1)=0 @create_gas_cloud region.c:1255
-rng rn2(2)=1 @create_gas_cloud region.c:1279
-rng rn2(4)=0 @create_gas_cloud region.c:1255
-rng rn2(3)=0 @create_gas_cloud region.c:1255
-rng rn2(2)=1 @create_gas_cloud region.c:1255
-rng rn2(1)=0 @create_gas_cloud region.c:1255
-rng rn2(2)=1 @create_gas_cloud region.c:1279
-rng rn2(4)=0 @create_gas_cloud region.c:1255
+rng rn2(4)=1 @create_gas_cloud region.c:1255
 rng rn2(3)=0 @create_gas_cloud region.c:1255
 rng rn2(2)=0 @create_gas_cloud region.c:1255
 rng rn2(1)=0 @create_gas_cloud region.c:1255
 rng rn2(2)=0 @create_gas_cloud region.c:1279
 rng rn2(4)=3 @create_gas_cloud region.c:1255
-rng rn2(3)=2 @create_gas_cloud region.c:1255
-rng rn2(2)=0 @create_gas_cloud region.c:1255
-rng rn2(1)=0 @create_gas_cloud region.c:1255
-rng rn2(2)=1 @create_gas_cloud region.c:1279
-rng rn2(4)=1 @create_gas_cloud region.c:1255
 rng rn2(3)=1 @create_gas_cloud region.c:1255
 rng rn2(2)=0 @create_gas_cloud region.c:1255
 rng rn2(1)=0 @create_gas_cloud region.c:1255
 rng rn2(2)=0 @create_gas_cloud region.c:1279
-rng rn2(4)=0 @create_gas_cloud region.c:1255
+rng rn2(4)=3 @create_gas_cloud region.c:1255
+rng rn2(3)=0 @create_gas_cloud region.c:1255
+rng rn2(2)=0 @create_gas_cloud region.c:1255
+rng rn2(1)=0 @create_gas_cloud region.c:1255
+rng rn2(2)=1 @create_gas_cloud region.c:1279
+rng rn2(4)=2 @create_gas_cloud region.c:1255
 rng rn2(3)=1 @create_gas_cloud region.c:1255
+rng rn2(2)=0 @create_gas_cloud region.c:1255
+rng rn2(1)=0 @create_gas_cloud region.c:1255
+rng rn2(2)=0 @create_gas_cloud region.c:1279
+rng rn2(4)=3 @create_gas_cloud region.c:1255
+rng rn2(3)=0 @create_gas_cloud region.c:1255
 rng rn2(2)=1 @create_gas_cloud region.c:1255
 rng rn2(1)=0 @create_gas_cloud region.c:1255
-rng rn2(3)=2 @create_gas_cloud region.c:1303
+rng rn2(2)=0 @create_gas_cloud region.c:1279
+rng rn2(4)=3 @create_gas_cloud region.c:1255
+rng rn2(3)=2 @create_gas_cloud region.c:1255
+rng rn2(2)=1 @create_gas_cloud region.c:1255
+rng rn2(1)=0 @create_gas_cloud region.c:1255
+rng rn2(2)=0 @create_gas_cloud region.c:1279
+rng rn2(4)=2 @create_gas_cloud region.c:1255
+rng rn2(3)=2 @create_gas_cloud region.c:1255
+rng rn2(2)=0 @create_gas_cloud region.c:1255
+rng rn2(1)=0 @create_gas_cloud region.c:1255
+rng rn2(2)=1 @create_gas_cloud region.c:1279
+rng rn2(3)=0 @create_gas_cloud region.c:1303
 msg You are enveloped in a cloud of noxious gas!
-rng rn2(19)=7 @exercise attrib.c:509
-rng rn2(70)=7 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(19)=15 @exercise attrib.c:509
+rng rn2(70)=39 @maybe_generate_rnd_mon allmain.c:175
 msg Your eyes sting.
 msg Something is burning your lungs!
 msg You cough and spit blood!
-rng rnd(8)=4 @inside_gas_cloud region.c:1122
-rng rn2(100)=22 @regen_hp allmain.c:662
-rng rn2(82)=51 @moveloop_core allmain.c:360
-sq 8 4 region={"gas":1,"glyph":4091,"ttl":5}
-sq 9 4 region={"gas":1,"glyph":4091,"ttl":5}
-sq 10 4 region={"gas":1,"glyph":4091,"ttl":5}
-sq 11 4 region={"gas":1,"glyph":4091,"ttl":5}
-sq 7 5 region={"gas":1,"glyph":4091,"ttl":5}
-sq 8 5 region={"gas":1,"glyph":4091,"ttl":5}
-sq 9 5 region={"gas":1,"glyph":4091,"ttl":5}
-sq 10 5 region={"gas":1,"glyph":4091,"ttl":5}
-sq 11 5 region={"gas":1,"glyph":4091,"ttl":5}
-sq 12 5 region={"gas":1,"glyph":4091,"ttl":5}
-sq 8 6 region={"gas":1,"glyph":4091,"ttl":5}
-sq 9 6 region={"gas":1,"glyph":4091,"ttl":5}
-sq 10 6 region={"gas":1,"glyph":4091,"ttl":5}
-sq 11 6 region={"gas":1,"glyph":4091,"ttl":5}
-sq 10 7 region={"gas":1,"glyph":4091,"ttl":5}
-level regions n=1 list=[{"box":[7,4,12,7],"rects":[[10,5,10,5],[9,5,9,5],[11,5,11,5],[10,6,10,6],[8,5,8,5],[9,6,9,6],[9,4,9,4],[11,6,11,6],[12,5,12,5],[11,4,11,4],[10,7,10,7],[8,6,8,6],[8,4,8,4],[7,5,7,5],[10,4,10,4]],"attach_2_u":0,"attach_2_m":0,"ttl":5,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":1,"visible":1,"glyph":4091,"arg":8,"monsters":[]}]
-hero hp=891 moves=2 props=[[2,0,0,352321536],[15,0,0,1]] track={"cnt":1,"pnt":1,"sq":[[10,5]]} pack=[]
+rng rnd(8)=8 @inside_gas_cloud region.c:1122
+rng rn2(100)=79 @regen_hp allmain.c:684
+rng rn2(82)=80 @moveloop_core allmain.c:376
+sq 10 3 region={"gas":1,"glyph":4091,"ttl":3}
+sq 11 3 region={"gas":1,"glyph":4091,"ttl":3}
+sq 9 4 region={"gas":1,"glyph":4091,"ttl":3}
+sq 10 4 region={"gas":1,"glyph":4091,"ttl":3}
+sq 11 4 region={"gas":1,"glyph":4091,"ttl":3}
+sq 8 5 region={"gas":1,"glyph":4091,"ttl":3}
+sq 9 5 region={"gas":1,"glyph":4091,"ttl":3}
+sq 10 5 region={"gas":1,"glyph":4091,"ttl":3}
+sq 11 5 region={"gas":1,"glyph":4091,"ttl":3}
+sq 8 6 region={"gas":1,"glyph":4091,"ttl":3}
+sq 9 6 region={"gas":1,"glyph":4091,"ttl":3}
+sq 10 6 region={"gas":1,"glyph":4091,"ttl":3}
+sq 11 6 region={"gas":1,"glyph":4091,"ttl":3}
+sq 9 7 region={"gas":1,"glyph":4091,"ttl":3}
+sq 11 7 region={"gas":1,"glyph":4091,"ttl":3}
+level regions n=1 list=[{"box":[8,3,11,7],"rects":[[10,5,10,5],[11,5,11,5],[9,5,9,5],[10,4,10,4],[11,4,11,4],[11,6,11,6],[9,6,9,6],[8,5,8,5],[9,4,9,4],[10,3,10,3],[11,3,11,3],[11,7,11,7],[10,6,10,6],[9,7,9,7],[8,6,8,6]],"attach_2_u":0,"attach_2_m":0,"ttl":3,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":1,"visible":1,"glyph":4091,"arg":8,"monsters":[]}]
+hero hp=887 moves=2 props=[[2,0,0,352321536],[15,0,0,1]] track={"cnt":1,"pnt":1,"sq":[[10,5]]} pack=[]
 cmd key s
-rng rn2(70)=16 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=31 @maybe_generate_rnd_mon allmain.c:175
 msg You can see again.
 msg Your eyes sting.
 msg Something is burning your lungs!
 msg You cough and spit blood!
-rng rnd(8)=1 @inside_gas_cloud region.c:1122
-rng rn2(100)=6 @regen_hp allmain.c:662
-rng rn2(82)=6 @moveloop_core allmain.c:360
-sq 8 4 region={"gas":1,"glyph":4091,"ttl":4}
-sq 9 4 region={"gas":1,"glyph":4091,"ttl":4}
-sq 10 4 region={"gas":1,"glyph":4091,"ttl":4}
-sq 11 4 region={"gas":1,"glyph":4091,"ttl":4}
-sq 7 5 region={"gas":1,"glyph":4091,"ttl":4}
-sq 8 5 region={"gas":1,"glyph":4091,"ttl":4}
-sq 9 5 region={"gas":1,"glyph":4091,"ttl":4}
-sq 10 5 region={"gas":1,"glyph":4091,"ttl":4}
-sq 11 5 region={"gas":1,"glyph":4091,"ttl":4}
-sq 12 5 region={"gas":1,"glyph":4091,"ttl":4}
-sq 8 6 region={"gas":1,"glyph":4091,"ttl":4}
-sq 9 6 region={"gas":1,"glyph":4091,"ttl":4}
-sq 10 6 region={"gas":1,"glyph":4091,"ttl":4}
-sq 11 6 region={"gas":1,"glyph":4091,"ttl":4}
-sq 10 7 region={"gas":1,"glyph":4091,"ttl":4}
-level regions n=1 list=[{"box":[7,4,12,7],"rects":[[10,5,10,5],[9,5,9,5],[11,5,11,5],[10,6,10,6],[8,5,8,5],[9,6,9,6],[9,4,9,4],[11,6,11,6],[12,5,12,5],[11,4,11,4],[10,7,10,7],[8,6,8,6],[8,4,8,4],[7,5,7,5],[10,4,10,4]],"attach_2_u":0,"attach_2_m":0,"ttl":4,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":1,"visible":1,"glyph":4091,"arg":8,"monsters":[]}]
-hero hp=886 moves=3 track={"cnt":2,"pnt":2,"sq":[[10,5],[10,5]]}
+rng rnd(8)=7 @inside_gas_cloud region.c:1122
+rng rn2(100)=68 @regen_hp allmain.c:684
+rng rn2(82)=0 @moveloop_core allmain.c:376
+rng rnd(3)=1 @moveloop_core allmain.c:377
+sq 10 3 region={"gas":1,"glyph":4091,"ttl":2}
+sq 11 3 region={"gas":1,"glyph":4091,"ttl":2}
+sq 9 4 region={"gas":1,"glyph":4091,"ttl":2}
+sq 10 4 region={"gas":1,"glyph":4091,"ttl":2}
+sq 11 4 region={"gas":1,"glyph":4091,"ttl":2}
+sq 8 5 region={"gas":1,"glyph":4091,"ttl":2}
+sq 9 5 region={"gas":1,"glyph":4091,"ttl":2}
+sq 10 5 region={"gas":1,"glyph":4091,"ttl":2}
+sq 11 5 region={"gas":1,"glyph":4091,"ttl":2}
+sq 8 6 region={"gas":1,"glyph":4091,"ttl":2}
+sq 9 6 region={"gas":1,"glyph":4091,"ttl":2}
+sq 10 6 region={"gas":1,"glyph":4091,"ttl":2}
+sq 11 6 region={"gas":1,"glyph":4091,"ttl":2}
+sq 9 7 region={"gas":1,"glyph":4091,"ttl":2}
+sq 11 7 region={"gas":1,"glyph":4091,"ttl":2}
+level regions n=1 list=[{"box":[8,3,11,7],"rects":[[10,5,10,5],[11,5,11,5],[9,5,9,5],[10,4,10,4],[11,4,11,4],[11,6,11,6],[9,6,9,6],[8,5,8,5],[9,4,9,4],[10,3,10,3],[11,3,11,3],[11,7,11,7],[10,6,10,6],[9,7,9,7],[8,6,8,6]],"attach_2_u":0,"attach_2_m":0,"ttl":2,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":1,"visible":1,"glyph":4091,"arg":8,"monsters":[]}]
+hero hp=875 moves=3 track={"cnt":2,"pnt":2,"sq":[[10,5],[10,5]]}
 cmd key s
-rng rn2(70)=33 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=33 @maybe_generate_rnd_mon allmain.c:175
 msg You can see again.
 msg Your eyes sting.
 msg Something is burning your lungs!
 msg You cough and spit blood!
 rng rnd(8)=3 @inside_gas_cloud region.c:1122
-rng rn2(100)=85 @regen_hp allmain.c:662
-rng rn2(82)=52 @moveloop_core allmain.c:360
-sq 8 4 region={"gas":1,"glyph":4091,"ttl":3}
-sq 9 4 region={"gas":1,"glyph":4091,"ttl":3}
-sq 10 4 region={"gas":1,"glyph":4091,"ttl":3}
-sq 11 4 region={"gas":1,"glyph":4091,"ttl":3}
-sq 7 5 region={"gas":1,"glyph":4091,"ttl":3}
-sq 8 5 region={"gas":1,"glyph":4091,"ttl":3}
-sq 9 5 region={"gas":1,"glyph":4091,"ttl":3}
-sq 10 5 region={"gas":1,"glyph":4091,"ttl":3}
-sq 11 5 region={"gas":1,"glyph":4091,"ttl":3}
-sq 12 5 region={"gas":1,"glyph":4091,"ttl":3}
-sq 8 6 region={"gas":1,"glyph":4091,"ttl":3}
-sq 9 6 region={"gas":1,"glyph":4091,"ttl":3}
-sq 10 6 region={"gas":1,"glyph":4091,"ttl":3}
-sq 11 6 region={"gas":1,"glyph":4091,"ttl":3}
-sq 10 7 region={"gas":1,"glyph":4091,"ttl":3}
-level regions n=1 list=[{"box":[7,4,12,7],"rects":[[10,5,10,5],[9,5,9,5],[11,5,11,5],[10,6,10,6],[8,5,8,5],[9,6,9,6],[9,4,9,4],[11,6,11,6],[12,5,12,5],[11,4,11,4],[10,7,10,7],[8,6,8,6],[8,4,8,4],[7,5,7,5],[10,4,10,4]],"attach_2_u":0,"attach_2_m":0,"ttl":3,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":1,"visible":1,"glyph":4091,"arg":8,"monsters":[]}]
-hero hp=878 moves=4 track={"cnt":3,"pnt":3,"sq":[[10,5],[10,5],[10,5]]}
+rng rn2(100)=85 @regen_hp allmain.c:684
+rng rn2(82)=52 @moveloop_core allmain.c:376
+sq 10 3 region={"gas":1,"glyph":4091,"ttl":1}
+sq 11 3 region={"gas":1,"glyph":4091,"ttl":1}
+sq 9 4 region={"gas":1,"glyph":4091,"ttl":1}
+sq 10 4 region={"gas":1,"glyph":4091,"ttl":1}
+sq 11 4 region={"gas":1,"glyph":4091,"ttl":1}
+sq 8 5 region={"gas":1,"glyph":4091,"ttl":1}
+sq 9 5 region={"gas":1,"glyph":4091,"ttl":1}
+sq 10 5 region={"gas":1,"glyph":4091,"ttl":1}
+sq 11 5 region={"gas":1,"glyph":4091,"ttl":1}
+sq 8 6 region={"gas":1,"glyph":4091,"ttl":1}
+sq 9 6 region={"gas":1,"glyph":4091,"ttl":1}
+sq 10 6 region={"gas":1,"glyph":4091,"ttl":1}
+sq 11 6 region={"gas":1,"glyph":4091,"ttl":1}
+sq 9 7 region={"gas":1,"glyph":4091,"ttl":1}
+sq 11 7 region={"gas":1,"glyph":4091,"ttl":1}
+level regions n=1 list=[{"box":[8,3,11,7],"rects":[[10,5,10,5],[11,5,11,5],[9,5,9,5],[10,4,10,4],[11,4,11,4],[11,6,11,6],[9,6,9,6],[8,5,8,5],[9,4,9,4],[10,3,10,3],[11,3,11,3],[11,7,11,7],[10,6,10,6],[9,7,9,7],[8,6,8,6]],"attach_2_u":0,"attach_2_m":0,"ttl":1,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":1,"visible":1,"glyph":4091,"arg":8,"monsters":[]}]
+hero hp=867 moves=4 track={"cnt":3,"pnt":3,"sq":[[10,5],[10,5],[10,5]]}
 cmd key s
-rng rn2(70)=38 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=38 @maybe_generate_rnd_mon allmain.c:175
 msg You can see again.
 msg Your eyes sting.
 msg Something is burning your lungs!
 msg You cough and spit blood!
 rng rnd(8)=5 @inside_gas_cloud region.c:1122
-rng rn2(100)=61 @regen_hp allmain.c:662
-rng rn2(82)=73 @moveloop_core allmain.c:360
-sq 8 4 region={"gas":1,"glyph":4091,"ttl":2}
-sq 9 4 region={"gas":1,"glyph":4091,"ttl":2}
-sq 10 4 region={"gas":1,"glyph":4091,"ttl":2}
-sq 11 4 region={"gas":1,"glyph":4091,"ttl":2}
-sq 7 5 region={"gas":1,"glyph":4091,"ttl":2}
-sq 8 5 region={"gas":1,"glyph":4091,"ttl":2}
-sq 9 5 region={"gas":1,"glyph":4091,"ttl":2}
-sq 10 5 region={"gas":1,"glyph":4091,"ttl":2}
-sq 11 5 region={"gas":1,"glyph":4091,"ttl":2}
-sq 12 5 region={"gas":1,"glyph":4091,"ttl":2}
-sq 8 6 region={"gas":1,"glyph":4091,"ttl":2}
-sq 9 6 region={"gas":1,"glyph":4091,"ttl":2}
-sq 10 6 region={"gas":1,"glyph":4091,"ttl":2}
-sq 11 6 region={"gas":1,"glyph":4091,"ttl":2}
-sq 10 7 region={"gas":1,"glyph":4091,"ttl":2}
-level regions n=1 list=[{"box":[7,4,12,7],"rects":[[10,5,10,5],[9,5,9,5],[11,5,11,5],[10,6,10,6],[8,5,8,5],[9,6,9,6],[9,4,9,4],[11,6,11,6],[12,5,12,5],[11,4,11,4],[10,7,10,7],[8,6,8,6],[8,4,8,4],[7,5,7,5],[10,4,10,4]],"attach_2_u":0,"attach_2_m":0,"ttl":2,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":1,"visible":1,"glyph":4091,"arg":8,"monsters":[]}]
-hero hp=868 moves=5 track={"cnt":4,"pnt":4,"sq":[[10,5],[10,5],[10,5],[10,5]]}
-cmd key s
-rng rn2(70)=32 @maybe_generate_rnd_mon allmain.c:166
-msg You can see again.
-msg Your eyes sting.
-msg Something is burning your lungs!
-msg You cough and spit blood!
-rng rnd(8)=2 @inside_gas_cloud region.c:1122
-rng rn2(100)=72 @regen_hp allmain.c:662
-rng rn2(82)=16 @moveloop_core allmain.c:360
-sq 8 4 region={"gas":1,"glyph":4091,"ttl":1}
-sq 9 4 region={"gas":1,"glyph":4091,"ttl":1}
-sq 10 4 region={"gas":1,"glyph":4091,"ttl":1}
-sq 11 4 region={"gas":1,"glyph":4091,"ttl":1}
-sq 7 5 region={"gas":1,"glyph":4091,"ttl":1}
-sq 8 5 region={"gas":1,"glyph":4091,"ttl":1}
-sq 9 5 region={"gas":1,"glyph":4091,"ttl":1}
-sq 10 5 region={"gas":1,"glyph":4091,"ttl":1}
-sq 11 5 region={"gas":1,"glyph":4091,"ttl":1}
-sq 12 5 region={"gas":1,"glyph":4091,"ttl":1}
-sq 8 6 region={"gas":1,"glyph":4091,"ttl":1}
-sq 9 6 region={"gas":1,"glyph":4091,"ttl":1}
-sq 10 6 region={"gas":1,"glyph":4091,"ttl":1}
-sq 11 6 region={"gas":1,"glyph":4091,"ttl":1}
-sq 10 7 region={"gas":1,"glyph":4091,"ttl":1}
-level regions n=1 list=[{"box":[7,4,12,7],"rects":[[10,5,10,5],[9,5,9,5],[11,5,11,5],[10,6,10,6],[8,5,8,5],[9,6,9,6],[9,4,9,4],[11,6,11,6],[12,5,12,5],[11,4,11,4],[10,7,10,7],[8,6,8,6],[8,4,8,4],[7,5,7,5],[10,4,10,4]],"attach_2_u":0,"attach_2_m":0,"ttl":1,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":1,"visible":1,"glyph":4091,"arg":8,"monsters":[]}]
-hero hp=861 moves=6 track={"cnt":5,"pnt":5,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5]]}
-cmd key s
-rng rn2(70)=39 @maybe_generate_rnd_mon allmain.c:166
-msg You can see again.
-msg Your eyes sting.
-msg Something is burning your lungs!
-msg You cough and spit blood!
-rng rnd(8)=3 @inside_gas_cloud region.c:1122
-rng rn2(100)=19 @regen_hp allmain.c:662
-rng rn2(82)=69 @moveloop_core allmain.c:360
-sq 8 4 region={"gas":1,"glyph":4091,"ttl":0}
+rng rn2(100)=61 @regen_hp allmain.c:684
+rng rn2(82)=73 @moveloop_core allmain.c:376
+sq 10 3 region={"gas":1,"glyph":4091,"ttl":0}
+sq 11 3 region={"gas":1,"glyph":4091,"ttl":0}
 sq 9 4 region={"gas":1,"glyph":4091,"ttl":0}
 sq 10 4 region={"gas":1,"glyph":4091,"ttl":0}
 sq 11 4 region={"gas":1,"glyph":4091,"ttl":0}
-sq 7 5 region={"gas":1,"glyph":4091,"ttl":0}
 sq 8 5 region={"gas":1,"glyph":4091,"ttl":0}
 sq 9 5 region={"gas":1,"glyph":4091,"ttl":0}
 sq 10 5 region={"gas":1,"glyph":4091,"ttl":0}
 sq 11 5 region={"gas":1,"glyph":4091,"ttl":0}
-sq 12 5 region={"gas":1,"glyph":4091,"ttl":0}
 sq 8 6 region={"gas":1,"glyph":4091,"ttl":0}
 sq 9 6 region={"gas":1,"glyph":4091,"ttl":0}
 sq 10 6 region={"gas":1,"glyph":4091,"ttl":0}
 sq 11 6 region={"gas":1,"glyph":4091,"ttl":0}
-sq 10 7 region={"gas":1,"glyph":4091,"ttl":0}
-level regions n=1 list=[{"box":[7,4,12,7],"rects":[[10,5,10,5],[9,5,9,5],[11,5,11,5],[10,6,10,6],[8,5,8,5],[9,6,9,6],[9,4,9,4],[11,6,11,6],[12,5,12,5],[11,4,11,4],[10,7,10,7],[8,6,8,6],[8,4,8,4],[7,5,7,5],[10,4,10,4]],"attach_2_u":0,"attach_2_m":0,"ttl":0,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":1,"visible":1,"glyph":4091,"arg":8,"monsters":[]}]
-hero hp=853 moves=7 track={"cnt":6,"pnt":6,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+sq 9 7 region={"gas":1,"glyph":4091,"ttl":0}
+sq 11 7 region={"gas":1,"glyph":4091,"ttl":0}
+level regions n=1 list=[{"box":[8,3,11,7],"rects":[[10,5,10,5],[11,5,11,5],[9,5,9,5],[10,4,10,4],[11,4,11,4],[11,6,11,6],[9,6,9,6],[8,5,8,5],[9,4,9,4],[10,3,10,3],[11,3,11,3],[11,7,11,7],[10,6,10,6],[9,7,9,7],[8,6,8,6]],"attach_2_u":0,"attach_2_m":0,"ttl":0,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":1,"visible":1,"glyph":4091,"arg":8,"monsters":[]}]
+hero hp=857 moves=5 track={"cnt":4,"pnt":4,"sq":[[10,5],[10,5],[10,5],[10,5]]}
 cmd key s
-rng rn2(70)=36 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=32 @maybe_generate_rnd_mon allmain.c:175
+msg You can see again.
+msg Your eyes sting.
+msg Something is burning your lungs!
+msg You cough and spit blood!
+rng rnd(4)=2 @inside_gas_cloud region.c:1122
+rng rn2(100)=72 @regen_hp allmain.c:684
+rng rn2(82)=16 @moveloop_core allmain.c:376
+sq 10 3 region={"gas":1,"glyph":4091,"ttl":1}
+sq 11 3 region={"gas":1,"glyph":4091,"ttl":1}
+sq 9 4 region={"gas":1,"glyph":4091,"ttl":1}
+sq 10 4 region={"gas":1,"glyph":4091,"ttl":1}
+sq 11 4 region={"gas":1,"glyph":4091,"ttl":1}
+sq 8 5 region={"gas":1,"glyph":4091,"ttl":1}
+sq 9 5 region={"gas":1,"glyph":4091,"ttl":1}
+sq 10 5 region={"gas":1,"glyph":4091,"ttl":1}
+sq 11 5 region={"gas":1,"glyph":4091,"ttl":1}
+sq 8 6 region={"gas":1,"glyph":4091,"ttl":1}
+sq 9 6 region={"gas":1,"glyph":4091,"ttl":1}
+sq 10 6 region={"gas":1,"glyph":4091,"ttl":1}
+sq 11 6 region={"gas":1,"glyph":4091,"ttl":1}
+sq 9 7 region={"gas":1,"glyph":4091,"ttl":1}
+sq 11 7 region={"gas":1,"glyph":4091,"ttl":1}
+level regions n=1 list=[{"box":[8,3,11,7],"rects":[[10,5,10,5],[11,5,11,5],[9,5,9,5],[10,4,10,4],[11,4,11,4],[11,6,11,6],[9,6,9,6],[8,5,8,5],[9,4,9,4],[10,3,10,3],[11,3,11,3],[11,7,11,7],[10,6,10,6],[9,7,9,7],[8,6,8,6]],"attach_2_u":0,"attach_2_m":0,"ttl":1,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":1,"visible":1,"glyph":4091,"arg":4,"monsters":[]}]
+hero hp=850 moves=6 track={"cnt":5,"pnt":5,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key s
+rng rn2(70)=39 @maybe_generate_rnd_mon allmain.c:175
 msg You can see again.
 msg Your eyes sting.
 msg Something is burning your lungs!
 msg You cough and spit blood!
 rng rnd(4)=3 @inside_gas_cloud region.c:1122
-rng rn2(100)=80 @regen_hp allmain.c:662
-rng rn2(82)=77 @moveloop_core allmain.c:360
-sq 8 4 region={"gas":1,"glyph":4091,"ttl":1}
-sq 9 4 region={"gas":1,"glyph":4091,"ttl":1}
-sq 10 4 region={"gas":1,"glyph":4091,"ttl":1}
-sq 11 4 region={"gas":1,"glyph":4091,"ttl":1}
-sq 7 5 region={"gas":1,"glyph":4091,"ttl":1}
-sq 8 5 region={"gas":1,"glyph":4091,"ttl":1}
-sq 9 5 region={"gas":1,"glyph":4091,"ttl":1}
-sq 10 5 region={"gas":1,"glyph":4091,"ttl":1}
-sq 11 5 region={"gas":1,"glyph":4091,"ttl":1}
-sq 12 5 region={"gas":1,"glyph":4091,"ttl":1}
-sq 8 6 region={"gas":1,"glyph":4091,"ttl":1}
-sq 9 6 region={"gas":1,"glyph":4091,"ttl":1}
-sq 10 6 region={"gas":1,"glyph":4091,"ttl":1}
-sq 11 6 region={"gas":1,"glyph":4091,"ttl":1}
-sq 10 7 region={"gas":1,"glyph":4091,"ttl":1}
-level regions n=1 list=[{"box":[7,4,12,7],"rects":[[10,5,10,5],[9,5,9,5],[11,5,11,5],[10,6,10,6],[8,5,8,5],[9,6,9,6],[9,4,9,4],[11,6,11,6],[12,5,12,5],[11,4,11,4],[10,7,10,7],[8,6,8,6],[8,4,8,4],[7,5,7,5],[10,4,10,4]],"attach_2_u":0,"attach_2_m":0,"ttl":1,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":1,"visible":1,"glyph":4091,"arg":4,"monsters":[]}]
-hero hp=845 moves=8 track={"cnt":7,"pnt":7,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+rng rn2(100)=19 @regen_hp allmain.c:684
+rng rn2(82)=69 @moveloop_core allmain.c:376
+sq 10 3 region={"gas":1,"glyph":4091,"ttl":0}
+sq 11 3 region={"gas":1,"glyph":4091,"ttl":0}
+sq 9 4 region={"gas":1,"glyph":4091,"ttl":0}
+sq 10 4 region={"gas":1,"glyph":4091,"ttl":0}
+sq 11 4 region={"gas":1,"glyph":4091,"ttl":0}
+sq 8 5 region={"gas":1,"glyph":4091,"ttl":0}
+sq 9 5 region={"gas":1,"glyph":4091,"ttl":0}
+sq 10 5 region={"gas":1,"glyph":4091,"ttl":0}
+sq 11 5 region={"gas":1,"glyph":4091,"ttl":0}
+sq 8 6 region={"gas":1,"glyph":4091,"ttl":0}
+sq 9 6 region={"gas":1,"glyph":4091,"ttl":0}
+sq 10 6 region={"gas":1,"glyph":4091,"ttl":0}
+sq 11 6 region={"gas":1,"glyph":4091,"ttl":0}
+sq 9 7 region={"gas":1,"glyph":4091,"ttl":0}
+sq 11 7 region={"gas":1,"glyph":4091,"ttl":0}
+level regions n=1 list=[{"box":[8,3,11,7],"rects":[[10,5,10,5],[11,5,11,5],[9,5,9,5],[10,4,10,4],[11,4,11,4],[11,6,11,6],[9,6,9,6],[8,5,8,5],[9,4,9,4],[10,3,10,3],[11,3,11,3],[11,7,11,7],[10,6,10,6],[9,7,9,7],[8,6,8,6]],"attach_2_u":0,"attach_2_m":0,"ttl":0,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":1,"visible":1,"glyph":4091,"arg":4,"monsters":[]}]
+hero hp=842 moves=7 track={"cnt":6,"pnt":6,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}
+cmd key s
+rng rn2(70)=36 @maybe_generate_rnd_mon allmain.c:175
+msg You can see again.
+msg The gas cloud around you dissipates.
+rng rn2(100)=34 @regen_hp allmain.c:684
+rng rn2(82)=0 @moveloop_core allmain.c:376
+rng rnd(3)=3 @moveloop_core allmain.c:377
+sq 10 3 region={}
+sq 11 3 region={}
+sq 9 4 region={}
+sq 10 4 region={}
+sq 11 4 region={}
+sq 8 5 region={}
+sq 9 5 region={}
+sq 10 5 region={}
+sq 11 5 region={}
+sq 8 6 region={}
+sq 9 6 region={}
+sq 10 6 region={}
+sq 11 6 region={}
+sq 9 7 region={}
+sq 11 7 region={}
+level regions n=0 list=[]
+hero moves=8 props=[[2,0,0,352321536]] track={"cnt":7,"pnt":7,"sq":[[10,5],[10,5],[10,5],[10,5],[10,5],[10,5],[10,5]]}

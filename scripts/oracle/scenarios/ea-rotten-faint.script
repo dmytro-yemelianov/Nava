@@ -1,7 +1,7 @@
 ; ea-rotten-faint: rotten food: faint
 @turns
 @magic
-@want @rottenfood eat\.c:1832\b
+@want @rottenfood eat\.c:1837\b
 @retry 80
 yn-default n
 setup

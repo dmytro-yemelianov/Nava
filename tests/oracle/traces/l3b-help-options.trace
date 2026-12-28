@@ -93,7 +93,7 @@ cmd pickrow List of game options
 win
 win                  NetHack Options Help:
 win
-win Set options as OPTIONS=<options> in /Users/dmytro/.cache/nethacked-oracle-m8b/home/.nethackrc
+win Set options as OPTIONS=<options> in /Users/dmytro/.cache/nethacked-oracle-nh501-w3/home/.nethackrc
 win or use `NETHACKOPTIONS="<options>"' in your environment
 win (<options> is a list of options separated by commas)
 win or press "O" while playing and use the menu.

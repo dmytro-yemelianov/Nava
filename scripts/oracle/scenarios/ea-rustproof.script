@@ -1,7 +1,7 @@
 ; ea-rustproof: a rust monster eats rustproof dagger
 @turns
 @magic
-@want @doeat eat\.c:2891\b
+@want @doeat eat\.c:2900\b
 @retry 10
 yn-default n
 setup

@@ -75,11 +75,11 @@ hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=21 luck=0 uluck=0 mo
 cmd key a
 ask What do you want to use or apply? [a or ?*]
 cmd yn a
-rng rn2(90)=28 @use_unicorn_horn apply.c:2267
-rng rn2(13)=4 @use_unicorn_horn apply.c:2269
+rng rn2(90)=28 @use_unicorn_horn apply.c:2284
+rng rn2(13)=4 @use_unicorn_horn apply.c:2286
 msg You suddenly feel confused.
-rng rn2(70)=27 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=27 @maybe_generate_rnd_mon allmain.c:175
 rng rn2(2)=1 @exercise attrib.c:509
-rng rn2(73)=0 @moveloop_core allmain.c:360
-rng rnd(3)=3 @moveloop_core allmain.c:361
+rng rn2(73)=0 @moveloop_core allmain.c:376
+rng rnd(3)=3 @moveloop_core allmain.c:377
 hero moves=2 props=[[2,0,0,352321536],[14,0,0,37],[20,0,0,19]] track={"cnt":1,"pnt":1,"sq":[[10,5]]} hero_seq=17

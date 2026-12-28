@@ -143,9 +143,11 @@ def parse(path, src):
     return {"errors": errors, "functions": funcs, "tables": tables}
 
 
-def key(path):
+def key(path, src):
+    """What a file's parse depends on: the file, the headers it can include and the clang command."""
     h = hashlib.sha256(Path(path).read_bytes())
-    for s in sorted((HERE / "stubs").glob("*.h")):
+    h.update(" ".join(cl.clang_cmd("", src)).encode())
+    for s in [*sorted((HERE / "stubs").glob("*.h")), *sorted(Path(src, "include").glob("*.h"))]:
         h.update(s.read_bytes())
     h.update(f"{FORMAT}".encode())
     return h.hexdigest()
@@ -154,7 +156,7 @@ def key(path):
 def one(args):
     path, src = args
     cf = CACHE / (Path(path).name + ".json")
-    k = key(path)
+    k = key(path, src)
     if cf.exists():
         d = json.loads(cf.read_text())
         if d.get("key") == k:

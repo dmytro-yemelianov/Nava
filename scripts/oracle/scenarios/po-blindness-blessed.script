@@ -1,7 +1,7 @@
 ; po-blindness-blessed: she drinks a blessed potion of blindness
 @turns
 @magic
-@want @peffect_blindness potion\.c:1078\b
+@want @peffect_blindness potion\.c:1087\b
 yn-default n
 setup
 identify

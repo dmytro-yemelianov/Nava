@@ -24,6 +24,7 @@
 # debug_flags: mongen=on hunger=off
 # seed: 1908394313
 # now: 1797163200
+# script-hash: e862cb24bad44f59
 # end-St: 17
 # end-Dx: 13
 # end-Co: 18
@@ -48,9 +49,9 @@ level row 1 typ=20{80} flags=0O{4}08{16}0O{60} bits=00{80} seenv=00{80} roomno=0
 level row 2 typ=20{5}2322{9}2420{64} flags=0O{4}0801{11}00{3}080O{60} bits=00{5}07{11}00{64} seenv=00{5}0G{3}0W10{7}00{64} roomno=00{80}
 level row 3 typ=20{5}212P{9}2120{64} flags=0O{4}080100{9}0200{3}080O{60} bits=00{5}06{11}00{64} seenv=00{5}0G{3}0W10{7}00{64} roomno=00{80}
 level row 4 typ=20{5}212P{9}2120{64} flags=0O{4}080100{9}0200{3}080O{60} bits=00{5}06{11}00{64} seenv=00{5}0G{3}0W10{7}00{64} roomno=00{80}
-level row 5 typ=20{5}212P{9}2N2O{3}20{61} flags=0O{4}080100{9}0400{3}080O{60} bits=00{5}06{11}00{64} seenv=00{5}08{3}3/20{7}00{64} roomno=00{80}
+level row 5 typ=20{5}212P{9}2N2O{3}20{61} flags=0O{4}080100{3}0100{5}0400{3}080O{60} bits=00{5}06{11}00{64} seenv=00{5}08{3}3/20{7}00{64} roomno=00{80}
 level row 6 typ=20{5}212P{9}2120{64} flags=0O{4}080100{9}0200{3}080O{60} bits=00{5}06{11}00{64} seenv=00{5}04{3}0201{7}00{64} roomno=00{80}
-level row 7 typ=20{5}212P{9}2120{64} flags=0O{4}080100000100{6}0200{3}080O{60} bits=00{5}06{11}00{64} seenv=00{5}04{3}0201{7}00{64} roomno=00{80}
+level row 7 typ=20{5}212P{9}2120{64} flags=0O{4}080100{9}0200{3}080O{60} bits=00{5}06{11}00{64} seenv=00{5}04{3}0201{7}00{64} roomno=00{80}
 level row 8 typ=20{5}2522{9}2620{64} flags=0O{4}080102{9}0100{3}080O{60} bits=00{5}07{11}00{64} seenv=00{5}04{3}0201{7}00{64} roomno=00{80}
 level row 9 typ=20{80} flags=0O{4}08{16}0O{60} bits=00{80} seenv=00{80} roomno=00{80}
 level row 10 typ=20{80} flags=0O{80} bits=00{80} seenv=00{80} roomno=00{80}
@@ -65,652 +66,592 @@ level row 18 typ=20{80} flags=0O{80} bits=00{80} seenv=00{80} roomno=00{80}
 level row 19 typ=20{80} flags=0O{80} bits=00{80} seenv=00{80} roomno=00{80}
 level row 20 typ=20{80} flags=0O{80} bits=00{80} seenv=00{80} roomno=00{80}
 level doors n=0
-level stair 8,7 up=1 ladder=0 to=7,5 traversed=0
+level dest updest=[8,5,8,5,-1,-1,-1,-1] dndest=[8,5,8,5,-1,-1,-1,-1]
+level stair 9,5 up=1 ladder=0 to=7,5 traversed=0
 level floor
 level regions n=0 list=[]
 level timers n=0 list=[]
-mon 67 mnum=106 species=106 cham=226 x=18 y=4 mux=0 muy=0 mhp=13 mhpmax=13 m_lev=2 movement=0 mtame=0 mpeaceful=0 malign=0 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] female=1 misc_worn_check=536870912
-mon 66 mnum=58 species=58 cham=-1 x=19 y=4 mux=0 muy=0 mhp=23 mhpmax=23 m_lev=5 movement=0 mtame=0 mpeaceful=0 malign=0 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] female=1
-mon 62 mnum=207 species=207 cham=-1 x=19 y=5 mux=0 muy=0 mhp=12 mhpmax=12 m_lev=4 movement=0 mtame=0 mpeaceful=0 malign=0 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] minvent=[{"o_id":64,"otyp":54,"quan":1,"spe":0,"corpsenm":-1,"owt":40,"age":1}]
-mon 59 mnum=106 species=106 cham=-1 x=18 y=5 mux=0 muy=0 mhp=12 mhpmax=12 m_lev=2 movement=0 mtame=0 mpeaceful=0 malign=0 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] female=1 minvent=[{"o_id":61,"otyp":438,"quan":1,"spe":0,"corpsenm":-1,"owt":1,"known":1,"age":1}]
-hero x=8 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=17 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=68 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=6 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=0 ux0=24 uy0=6 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=2 uenmax=2 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 multi=0 mon_moving=0 int=11 wis=9 dex=13 con=18 cha=7 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[2,0,0,352321536]] track={"cnt":0,"pnt":0,"sq":[]} pack=[{"o_id":54,"otyp":27,"quan":1,"spe":1,"corpsenm":-1,"owt":30,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":256,"invlet":97},{"o_id":55,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"blessed":1,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":1024,"invlet":98},{"o_id":56,"otyp":150,"quan":1,"spe":3,"corpsenm":-1,"owt":30,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":8,"invlet":99},{"o_id":58,"otyp":293,"quan":1,"spe":0,"corpsenm":-1,"owt":20,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":100}]
+mon 103 mnum=129 species=129 cham=226 x=18 y=4 mux=0 muy=0 mhp=26 mhpmax=26 m_lev=4 movement=0 mtame=0 mpeaceful=0 malign=0 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] misc_worn_check=536870912
+mon 101 mnum=58 species=58 cham=-1 x=19 y=4 mux=0 muy=0 mhp=24 mhpmax=24 m_lev=5 movement=0 mtame=0 mpeaceful=0 malign=0 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] female=1
+mon 98 mnum=207 species=207 cham=-1 x=19 y=5 mux=0 muy=0 mhp=17 mhpmax=17 m_lev=4 movement=0 mtame=0 mpeaceful=0 malign=0 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] minvent=[{"o_id":99,"otyp":54,"quan":1,"spe":0,"corpsenm":-1,"owt":40,"oartifact":20,"oname":"Sunsword"}]
+mon 96 mnum=106 species=106 cham=-1 x=18 y=5 mux=0 muy=0 mhp=8 mhpmax=8 m_lev=2 movement=0 mtame=0 mpeaceful=0 malign=0 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] female=1 minvent=[{"o_id":97,"otyp":438,"quan":1,"spe":0,"corpsenm":-1,"owt":1,"known":1,"age":1}]
+hero x=8 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=17 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=104 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=6 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=0 ux0=35 uy0=3 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=2 uenmax=2 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 multi=0 mon_moving=0 int=11 wis=9 dex=13 con=18 cha=7 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[2,0,0,352321536]] track={"cnt":0,"pnt":0,"sq":[]} pack=[{"o_id":91,"otyp":27,"quan":1,"spe":1,"corpsenm":-1,"owt":30,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":256,"invlet":97},{"o_id":92,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"blessed":1,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":1024,"invlet":98},{"o_id":93,"otyp":150,"quan":1,"spe":3,"corpsenm":-1,"owt":30,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":8,"invlet":99},{"o_id":95,"otyp":293,"quan":1,"spe":0,"corpsenm":-1,"owt":20,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":100}]
 vitals 58 born=1 died=0 flags=0
 vitals 106 born=1 died=0 flags=16
 vitals 207 born=1 died=0 flags=16
 vitals 226 born=1 died=0 flags=16
+vitals 227 born=1 died=0 flags=16
 cmd key m
 cmd key s
-rng rn2(3)=1 @create_gas_cloud region.c:1303
-rng rn2(3)=1 @create_gas_cloud region.c:1303
-rng rn2(4)=3 @decide_to_shapeshift mon.c:4899
-rng rn2(12)=2 @mcalcmove mon.c:1164
-rng rn2(12)=11 @mcalcmove mon.c:1164
-rng rn2(12)=2 @mcalcmove mon.c:1164
-rng rn2(12)=3 @mcalcmove mon.c:1164
-rng rn2(70)=46 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=51 @moveloop_core allmain.c:360
-sq 18 4 region={"gas":0,"glyph":4024,"ttl":9}
-sq 18 5 region={"gas":0,"glyph":4024,"ttl":9}
-level regions n=2 list=[{"box":[18,4,18,4],"rects":[[18,4,18,4]],"attach_2_u":0,"attach_2_m":0,"ttl":9,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[67]},{"box":[18,5,18,5],"rects":[[18,5,18,5]],"attach_2_u":0,"attach_2_m":0,"ttl":9,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[59]}]
-mon 62 movement=12
+rng rn2(3)=2 @create_gas_cloud region.c:1303
+rng rn2(12)=0 @mcalcmove mon.c:1164
+rng rn2(12)=7 @mcalcmove mon.c:1164
+rng rn2(12)=5 @mcalcmove mon.c:1164
+rng rn2(12)=1 @mcalcmove mon.c:1164
+rng rn2(70)=45 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=39 @moveloop_core allmain.c:376
+sq 18 5 region={"gas":0,"glyph":4024,"ttl":10}
+level regions n=1 list=[{"box":[18,5,18,5],"rects":[[18,5,18,5]],"attach_2_u":0,"attach_2_m":0,"ttl":10,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[96]}]
+mon 103 movement=24
 hero moves=2 track={"cnt":1,"pnt":1,"sq":[[8,5]]}
 cmd key m
 cmd key s
-mon 62 movement=0
+mon 103 movement=12 misc_worn_check=0
 hero umovement=0 mon_moving=1
-call set_apparxy 62
-mon 62 mux=8 muy=5
+call set_apparxy 103
+mon 103 mux=8 muy=5
 ret set_apparxy -
-rng rn2(5)=4 @distfleeck monmove.c:538
-call onscary 62 x=8 y=5
+rng rn2(5)=2 @distfleeck monmove.c:539
+call onscary 103 x=8 y=5
 ret onscary 0
-call m_move 62 after=0
-call set_apparxy 62
+call m_move 103 after=0
+call set_apparxy 103
 ret set_apparxy -
-call mfndpos 62 flag=0x10040000
-call onscary 62 x=18 y=5
+rng rn2(3)=1 @m_move monmove.c:1874
+call mfndpos 103 flag=0x80040000
+call onscary 103 x=17 y=5
 ret onscary 0
-ret mfndpos 0
-ret m_move 4
-rng rn2(5)=2 @distfleeck monmove.c:538
-call onscary 62 x=8 y=5
-ret onscary 0
-rng rn2(4)=3 @decide_to_shapeshift mon.c:4899
-rng rn2(12)=5 @mcalcmove mon.c:1164
-rng rn2(12)=1 @mcalcmove mon.c:1164
-rng rn2(12)=11 @mcalcmove mon.c:1164
-rng rn2(12)=5 @mcalcmove mon.c:1164
-rng rn2(70)=17 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=42 @moveloop_core allmain.c:360
-sq 18 4 region={"gas":0,"glyph":4024,"ttl":13}
-sq 18 5 region={"gas":0,"glyph":4024,"ttl":13}
-level regions n=2 list=[{"box":[18,4,18,4],"rects":[[18,4,18,4]],"attach_2_u":0,"attach_2_m":0,"ttl":13,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[67]},{"box":[18,5,18,5],"rects":[[18,5,18,5]],"attach_2_u":0,"attach_2_m":0,"ttl":13,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[59]}]
-mon 66 movement=12
-hero moves=3 umovement=12 mon_moving=0 track={"cnt":2,"pnt":2,"sq":[[8,5],[8,5]]}
-cmd key m
-cmd key s
-mon 66 movement=0
-hero umovement=0 mon_moving=1
-call set_apparxy 66
-mon 66 mux=8 muy=5
-ret set_apparxy -
-rng rn2(5)=2 @distfleeck monmove.c:538
-call onscary 66 x=8 y=5
-ret onscary 0
-call m_move 66 after=0
-call set_apparxy 66
-ret set_apparxy -
-call mfndpos 66 flag=0x10040000
-call onscary 66 x=18 y=5
-ret onscary 0
-ret mfndpos 0
-ret m_move 4
-rng rn2(5)=2 @distfleeck monmove.c:538
-call onscary 66 x=8 y=5
-ret onscary 0
-rng rn2(4)=2 @decide_to_shapeshift mon.c:4899
-rng rn2(12)=8 @mcalcmove mon.c:1164
-rng rn2(12)=1 @mcalcmove mon.c:1164
-rng rn2(12)=1 @mcalcmove mon.c:1164
-rng rn2(12)=8 @mcalcmove mon.c:1164
-rng rn2(70)=65 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=78 @moveloop_core allmain.c:360
-sq 18 4 region={"gas":0,"glyph":4024,"ttl":17}
-sq 18 5 region={"gas":0,"glyph":4024,"ttl":17}
-level regions n=2 list=[{"box":[18,4,18,4],"rects":[[18,4,18,4]],"attach_2_u":0,"attach_2_m":0,"ttl":17,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[67]},{"box":[18,5,18,5],"rects":[[18,5,18,5]],"attach_2_u":0,"attach_2_m":0,"ttl":17,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[59]}]
-mon 66 movement=12
-mon 62 movement=12
-hero moves=4 umovement=12 mon_moving=0 track={"cnt":3,"pnt":3,"sq":[[8,5],[8,5],[8,5]]}
-cmd key m
-cmd key s
-mon 66 movement=0
-hero umovement=0 mon_moving=1
-call set_apparxy 66
-ret set_apparxy -
-rng rn2(5)=3 @distfleeck monmove.c:538
-call onscary 66 x=8 y=5
-ret onscary 0
-call m_move 66 after=0
-call set_apparxy 66
-ret set_apparxy -
-call mfndpos 66 flag=0x10040000
-call onscary 66 x=18 y=5
-ret onscary 0
-ret mfndpos 0
-ret m_move 4
-rng rn2(5)=2 @distfleeck monmove.c:538
-call onscary 66 x=8 y=5
-ret onscary 0
-mon 62 movement=0
-call set_apparxy 62
-ret set_apparxy -
-rng rn2(5)=3 @distfleeck monmove.c:538
-call onscary 62 x=8 y=5
-ret onscary 0
-call m_move 62 after=0
-call set_apparxy 62
-ret set_apparxy -
-call mfndpos 62 flag=0x10040000
-call onscary 62 x=18 y=5
-ret onscary 0
-ret mfndpos 0
-ret m_move 4
-rng rn2(5)=2 @distfleeck monmove.c:538
-call onscary 62 x=8 y=5
-ret onscary 0
-rng rn2(4)=0 @decide_to_shapeshift mon.c:4899
-rng rn2(4)=2 @pickvampshape mon.c:4967
-rng rn2(4)=3 @pickvampshape mon.c:4975
-rng rn2(10)=4 @mgender_from_permonst mon.c:5269
-rng d(4,8)=17 @newmonhp makemon.c:1042
-rng rn2(12)=4 @mcalcmove mon.c:1164
-rng rn2(12)=9 @mcalcmove mon.c:1164
-rng rn2(12)=4 @mcalcmove mon.c:1164
-rng rn2(12)=10 @mcalcmove mon.c:1164
-rng rn2(70)=1 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=32 @moveloop_core allmain.c:360
-sq 18 4 region={"gas":0,"glyph":4024,"ttl":16}
-sq 18 5 region={"gas":0,"glyph":4024,"ttl":21}
-level regions n=2 list=[{"box":[18,4,18,4],"rects":[[18,4,18,4]],"attach_2_u":0,"attach_2_m":0,"ttl":16,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[67]},{"box":[18,5,18,5],"rects":[[18,5,18,5]],"attach_2_u":0,"attach_2_m":0,"ttl":21,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[59]}]
-mon 67 mnum=129 species=129 mhp=17 mhpmax=17 m_lev=4 movement=24
-hero moves=5 umovement=12 mon_moving=0 track={"cnt":4,"pnt":4,"sq":[[8,5],[8,5],[8,5],[8,5]]}
-cmd key m
-cmd key s
-mon 67 movement=12 misc_worn_check=0
-hero umovement=0 mon_moving=1
-call set_apparxy 67
-mon 67 mux=8 muy=5
-ret set_apparxy -
-rng rn2(5)=3 @distfleeck monmove.c:538
-call onscary 67 x=8 y=5
-ret onscary 0
-call m_move 67 after=0
-call set_apparxy 67
-ret set_apparxy -
-rng rn2(3)=2 @m_move monmove.c:1871
-call mfndpos 67 flag=0x80040000
-call onscary 67 x=17 y=5
-ret onscary 0
-call onscary 67 x=18 y=5
+call onscary 103 x=18 y=5
 ret onscary 0
 poss 17,5 info=0x200000
 ret mfndpos 1
-level regions n=2 list=[{"box":[18,4,18,4],"rects":[[18,4,18,4]],"attach_2_u":0,"attach_2_m":0,"ttl":16,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[]},{"box":[18,5,18,5],"rects":[[18,5,18,5]],"attach_2_u":0,"attach_2_m":0,"ttl":21,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[59]}]
-mon 67 x=17 y=5 mtrack=[[18,4],[0,0],[0,0],[0,0]]
-call postmov 67 ptr=129 omx=18 omy=4 mmoved=1 seenflgs=0 can_tunnel=0 can_unlock=0 can_open=0
+mon 103 x=17 y=5 mtrack=[[18,4],[0,0],[0,0],[0,0]]
+call postmov 103 ptr=129 omx=18 omy=4 mmoved=1 seenflgs=0 can_tunnel=0 can_unlock=0 can_open=0
 ret postmov 1
 ret m_move 1
-rng rn2(5)=3 @distfleeck monmove.c:538
-call onscary 67 x=8 y=5
+rng rn2(5)=2 @distfleeck monmove.c:539
+call onscary 103 x=8 y=5
 ret onscary 0
-mon 67 movement=0
-call set_apparxy 67
+mon 103 movement=0
+call set_apparxy 103
 ret set_apparxy -
-rng rn2(5)=3 @distfleeck monmove.c:538
-call onscary 67 x=8 y=5
+rng rn2(5)=2 @distfleeck monmove.c:539
+call onscary 103 x=8 y=5
 ret onscary 0
-call m_move 67 after=0
-call set_apparxy 67
+call m_move 103 after=0
+call set_apparxy 103
 ret set_apparxy -
-rng rn2(3)=2 @m_move monmove.c:1871
-call mfndpos 67 flag=0x80040000
-call onscary 67 x=16 y=5
+rng rn2(3)=0 @m_move monmove.c:1874
+call mfndpos 103 flag=0x80040000
+call onscary 103 x=16 y=5
 ret onscary 0
-call onscary 67 x=18 y=5
+call onscary 103 x=18 y=5
 ret onscary 0
 poss 16,5 info=0x200000
 ret mfndpos 1
-mon 67 x=16 mtrack=[[17,5],[18,4],[0,0],[0,0]]
-call postmov 67 ptr=129 omx=17 omy=5 mmoved=1 seenflgs=0 can_tunnel=0 can_unlock=0 can_open=0
+rng rn2(1)=0 @m_move monmove.c:1973
+mon 103 x=16 mtrack=[[17,5],[18,4],[0,0],[0,0]]
+call postmov 103 ptr=129 omx=17 omy=5 mmoved=1 seenflgs=0 can_tunnel=0 can_unlock=0 can_open=0
 ret postmov 1
 ret m_move 1
-rng rn2(5)=3 @distfleeck monmove.c:538
-call onscary 67 x=8 y=5
+rng rn2(5)=1 @distfleeck monmove.c:539
+call onscary 103 x=8 y=5
 ret onscary 0
+rng rn2(12)=1 @mcalcmove mon.c:1164
 rng rn2(12)=8 @mcalcmove mon.c:1164
-rng rn2(12)=6 @mcalcmove mon.c:1164
-rng rn2(12)=6 @mcalcmove mon.c:1164
-rng rn2(12)=4 @mcalcmove mon.c:1164
-rng rn2(70)=8 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=20 @moveloop_core allmain.c:360
-sq 18 4 region={"gas":0,"glyph":4024,"ttl":15}
-sq 18 5 region={"gas":0,"glyph":4024,"ttl":20}
-level regions n=2 list=[{"box":[18,4,18,4],"rects":[[18,4,18,4]],"attach_2_u":0,"attach_2_m":0,"ttl":15,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[]},{"box":[18,5,18,5],"rects":[[18,5,18,5]],"attach_2_u":0,"attach_2_m":0,"ttl":20,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[59]}]
-mon 67 movement=12
-hero moves=6 umovement=12 mon_moving=0 track={"cnt":5,"pnt":5,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5]]}
+rng rn2(12)=7 @mcalcmove mon.c:1164
+rng rn2(12)=5 @mcalcmove mon.c:1164
+rng rn2(70)=13 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=43 @moveloop_core allmain.c:376
+sq 18 5 region={"gas":0,"glyph":4024,"ttl":14}
+level regions n=1 list=[{"box":[18,5,18,5],"rects":[[18,5,18,5]],"attach_2_u":0,"attach_2_m":0,"ttl":14,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[96]}]
+mon 103 movement=24
+hero moves=3 umovement=12 mon_moving=0 track={"cnt":2,"pnt":2,"sq":[[8,5],[8,5]]}
 cmd key m
 cmd key s
-mon 67 movement=0
+mon 103 movement=12
 hero umovement=0 mon_moving=1
-call set_apparxy 67
+call set_apparxy 103
 ret set_apparxy -
-rng rn2(5)=0 @distfleeck monmove.c:538
-call onscary 67 x=8 y=5
+rng rn2(5)=3 @distfleeck monmove.c:539
+call onscary 103 x=8 y=5
 ret onscary 0
-call m_move 67 after=0
-call set_apparxy 67
+call m_move 103 after=0
+call set_apparxy 103
 ret set_apparxy -
-rng rn2(3)=1 @m_move monmove.c:1871
-call mfndpos 67 flag=0x80040000
-call onscary 67 x=15 y=5
+rng rn2(3)=1 @m_move monmove.c:1874
+call mfndpos 103 flag=0x80040000
+call onscary 103 x=15 y=5
 ret onscary 0
-call onscary 67 x=17 y=5
+call onscary 103 x=17 y=5
 ret onscary 0
 poss 15,5 info=0x200000
 poss 17,5 info=0x200000
 ret mfndpos 2
-rng rn2(8)=4 @m_move monmove.c:1963
-mon 67 x=15 mtrack=[[16,5],[17,5],[18,4],[0,0]]
-call postmov 67 ptr=129 omx=16 omy=5 mmoved=1 seenflgs=0 can_tunnel=0 can_unlock=0 can_open=0
-rng d(2,8)=13 @newmonhp makemon.c:1042
-mon 67 mnum=106 species=106 mhp=13 mhpmax=13 m_lev=2 meverseen=1 misc_worn_check=536870912
-call onscary 67 x=8 y=5
+rng rn2(8)=4 @m_move monmove.c:1966
+mon 103 x=15 mtrack=[[16,5],[17,5],[18,4],[0,0]]
+call postmov 103 ptr=129 omx=16 omy=5 mmoved=1 seenflgs=0 can_tunnel=0 can_unlock=0 can_open=0
+rng d(2,8)=11 @newmonhp makemon.c:1042
+mon 103 mnum=106 species=106 mhp=11 mhpmax=11 m_lev=2 movement=0 meverseen=1 misc_worn_check=536870912
+call onscary 103 x=8 y=5
 ret onscary 0
 msg The fog cloud flows under the door.
 ret postmov 1
 ret m_move 1
-rng rn2(5)=3 @distfleeck monmove.c:538
-call onscary 67 x=8 y=5
+rng rn2(5)=4 @distfleeck monmove.c:539
+call onscary 103 x=8 y=5
 ret onscary 0
-rng rn2(4)=0 @decide_to_shapeshift mon.c:4899
+rng rn2(4)=0 @decide_to_shapeshift mon.c:4922
+rng rn2(12)=5 @mcalcmove mon.c:1164
+rng rn2(12)=2 @mcalcmove mon.c:1164
+rng rn2(12)=2 @mcalcmove mon.c:1164
+rng rn2(12)=4 @mcalcmove mon.c:1164
+rng rn2(70)=61 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=71 @moveloop_core allmain.c:376
+sq 18 5 region={"gas":0,"glyph":4024,"ttl":18}
+level regions n=1 list=[{"box":[18,5,18,5],"rects":[[18,5,18,5]],"attach_2_u":0,"attach_2_m":0,"ttl":18,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[96]}]
+mon 101 movement=12
+mon 98 movement=12
+hero moves=4 umovement=12 mon_moving=0 track={"cnt":3,"pnt":3,"sq":[[8,5],[8,5],[8,5]]}
+cmd key m
+cmd key s
+mon 101 movement=0
+hero umovement=0 mon_moving=1
+call set_apparxy 101
+mon 101 mux=8 muy=5
+ret set_apparxy -
+rng rn2(5)=2 @distfleeck monmove.c:539
+call onscary 101 x=8 y=5
+ret onscary 0
+call m_move 101 after=0
+call set_apparxy 101
+ret set_apparxy -
+call mfndpos 101 flag=0x10040000
+call onscary 101 x=18 y=5
+ret onscary 0
+ret mfndpos 0
+ret m_move 4
+rng rn2(5)=1 @distfleeck monmove.c:539
+call onscary 101 x=8 y=5
+ret onscary 0
+mon 98 movement=0
+call set_apparxy 98
+mon 98 mux=8 muy=5
+ret set_apparxy -
+rng rn2(5)=2 @distfleeck monmove.c:539
+call onscary 98 x=8 y=5
+ret onscary 0
+call m_move 98 after=0
+call set_apparxy 98
+ret set_apparxy -
+call mfndpos 98 flag=0x10040000
+call onscary 98 x=18 y=5
+ret onscary 0
+ret mfndpos 0
+ret m_move 4
+rng rn2(5)=3 @distfleeck monmove.c:539
+call onscary 98 x=8 y=5
+ret onscary 0
+rng rn2(4)=3 @decide_to_shapeshift mon.c:4922
+rng rn2(12)=5 @mcalcmove mon.c:1164
+rng rn2(12)=3 @mcalcmove mon.c:1164
+rng rn2(12)=5 @mcalcmove mon.c:1164
+rng rn2(12)=11 @mcalcmove mon.c:1164
+rng rn2(70)=4 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=47 @moveloop_core allmain.c:376
+sq 18 5 region={"gas":0,"glyph":4024,"ttl":22}
+level regions n=1 list=[{"box":[18,5,18,5],"rects":[[18,5,18,5]],"attach_2_u":0,"attach_2_m":0,"ttl":22,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[96]}]
+hero moves=5 umovement=12 mon_moving=0 track={"cnt":4,"pnt":4,"sq":[[8,5],[8,5],[8,5],[8,5]]}
+cmd key m
+cmd key s
+rng rn2(4)=2 @decide_to_shapeshift mon.c:4922
+rng rn2(12)=4 @mcalcmove mon.c:1164
+rng rn2(12)=0 @mcalcmove mon.c:1164
+rng rn2(12)=4 @mcalcmove mon.c:1164
+rng rn2(12)=3 @mcalcmove mon.c:1164
+rng rn2(70)=10 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=9 @moveloop_core allmain.c:376
+sq 18 5 region={"gas":0,"glyph":4024,"ttl":21}
+level regions n=1 list=[{"box":[18,5,18,5],"rects":[[18,5,18,5]],"attach_2_u":0,"attach_2_m":0,"ttl":21,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[96]}]
+mon 101 movement=12
+hero moves=6 track={"cnt":5,"pnt":5,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5]]}
+cmd key m
+cmd key s
+mon 101 movement=0
+hero umovement=0 mon_moving=1
+call set_apparxy 101
+ret set_apparxy -
+rng rn2(5)=0 @distfleeck monmove.c:539
+call onscary 101 x=8 y=5
+ret onscary 0
+call m_move 101 after=0
+call set_apparxy 101
+ret set_apparxy -
+call mfndpos 101 flag=0x10040000
+call onscary 101 x=18 y=5
+ret onscary 0
+ret mfndpos 0
+ret m_move 4
+rng rn2(5)=1 @distfleeck monmove.c:539
+call onscary 101 x=8 y=5
+ret onscary 0
+rng rn2(4)=3 @decide_to_shapeshift mon.c:4922
+rng rn2(12)=4 @mcalcmove mon.c:1164
 rng rn2(12)=8 @mcalcmove mon.c:1164
 rng rn2(12)=3 @mcalcmove mon.c:1164
 rng rn2(12)=6 @mcalcmove mon.c:1164
-rng rn2(12)=11 @mcalcmove mon.c:1164
-rng rn2(70)=54 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=23 @moveloop_core allmain.c:360
-sq 18 4 region={"gas":0,"glyph":4024,"ttl":14}
-sq 18 5 region={"gas":0,"glyph":4024,"ttl":24}
-level regions n=2 list=[{"box":[18,4,18,4],"rects":[[18,4,18,4]],"attach_2_u":0,"attach_2_m":0,"ttl":14,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[]},{"box":[18,5,18,5],"rects":[[18,5,18,5]],"attach_2_u":0,"attach_2_m":0,"ttl":24,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[59]}]
+rng rn2(70)=43 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=73 @moveloop_core allmain.c:376
+sq 18 5 region={"gas":0,"glyph":4024,"ttl":20}
+level regions n=1 list=[{"box":[18,5,18,5],"rects":[[18,5,18,5]],"attach_2_u":0,"attach_2_m":0,"ttl":20,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[96]}]
 hero moves=7 umovement=12 mon_moving=0 track={"cnt":6,"pnt":6,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
 cmd key m
 cmd key s
-rng rn2(4)=3 @decide_to_shapeshift mon.c:4899
+rng rn2(4)=1 @decide_to_shapeshift mon.c:4922
+rng rn2(12)=11 @mcalcmove mon.c:1164
 rng rn2(12)=7 @mcalcmove mon.c:1164
 rng rn2(12)=8 @mcalcmove mon.c:1164
 rng rn2(12)=5 @mcalcmove mon.c:1164
-rng rn2(12)=11 @mcalcmove mon.c:1164
-rng rn2(70)=42 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=60 @moveloop_core allmain.c:360
-sq 18 4 region={"gas":0,"glyph":4024,"ttl":13}
-sq 18 5 region={"gas":0,"glyph":4024,"ttl":23}
-level regions n=2 list=[{"box":[18,4,18,4],"rects":[[18,4,18,4]],"attach_2_u":0,"attach_2_m":0,"ttl":13,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[]},{"box":[18,5,18,5],"rects":[[18,5,18,5]],"attach_2_u":0,"attach_2_m":0,"ttl":23,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[59]}]
+rng rn2(70)=63 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=70 @moveloop_core allmain.c:376
+sq 18 5 region={"gas":0,"glyph":4024,"ttl":24}
+level regions n=1 list=[{"box":[18,5,18,5],"rects":[[18,5,18,5]],"attach_2_u":0,"attach_2_m":0,"ttl":24,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[96]}]
 hero moves=8 track={"cnt":7,"pnt":7,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
 cmd key m
 cmd key s
-rng rn2(4)=0 @decide_to_shapeshift mon.c:4899
-rng rn2(12)=2 @mcalcmove mon.c:1164
-rng rn2(12)=7 @mcalcmove mon.c:1164
-rng rn2(12)=1 @mcalcmove mon.c:1164
-rng rn2(12)=0 @mcalcmove mon.c:1164
-rng rn2(70)=12 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=25 @moveloop_core allmain.c:360
-sq 18 4 region={"gas":0,"glyph":4024,"ttl":12}
-sq 18 5 region={"gas":0,"glyph":4024,"ttl":22}
-level regions n=2 list=[{"box":[18,4,18,4],"rects":[[18,4,18,4]],"attach_2_u":0,"attach_2_m":0,"ttl":12,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[]},{"box":[18,5,18,5],"rects":[[18,5,18,5]],"attach_2_u":0,"attach_2_m":0,"ttl":22,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[59]}]
-mon 62 movement=12
-mon 59 movement=12
-hero moves=9 track={"cnt":8,"pnt":8,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
-cmd key m
-cmd key s
-mon 62 movement=0
-hero umovement=0 mon_moving=1
-call set_apparxy 62
-ret set_apparxy -
-rng rn2(5)=4 @distfleeck monmove.c:538
-call onscary 62 x=8 y=5
-ret onscary 0
-call m_move 62 after=0
-call set_apparxy 62
-ret set_apparxy -
-call mfndpos 62 flag=0x10040000
-call onscary 62 x=18 y=5
-ret onscary 0
-ret mfndpos 0
-ret m_move 4
-rng rn2(5)=2 @distfleeck monmove.c:538
-call onscary 62 x=8 y=5
-ret onscary 0
-mon 59 movement=0
-call set_apparxy 59
-mon 59 mux=8 muy=5
-ret set_apparxy -
-rng rn2(5)=0 @distfleeck monmove.c:538
-call onscary 59 x=8 y=5
-ret onscary 0
-call m_move 59 after=0
-call set_apparxy 59
-ret set_apparxy -
-call mfndpos 59 flag=0x10040000
-call onscary 59 x=17 y=5
-ret onscary 0
-poss 17,5 info=0x200000
-ret mfndpos 1
-level regions n=2 list=[{"box":[18,4,18,4],"rects":[[18,4,18,4]],"attach_2_u":0,"attach_2_m":0,"ttl":12,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[]},{"box":[18,5,18,5],"rects":[[18,5,18,5]],"attach_2_u":0,"attach_2_m":0,"ttl":22,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[]}]
-mon 59 x=17 mtrack=[[18,5],[0,0],[0,0],[0,0]]
-call postmov 59 ptr=106 omx=18 omy=5 mmoved=1 seenflgs=0 can_tunnel=0 can_unlock=0 can_open=0
-ret postmov 1
-ret m_move 1
-rng rn2(5)=2 @distfleeck monmove.c:538
-call onscary 59 x=8 y=5
-ret onscary 0
-rng rn2(4)=1 @decide_to_shapeshift mon.c:4899
-rng rn2(12)=10 @mcalcmove mon.c:1164
-rng rn2(12)=6 @mcalcmove mon.c:1164
-rng rn2(12)=7 @mcalcmove mon.c:1164
-rng rn2(12)=2 @mcalcmove mon.c:1164
-rng rn2(70)=8 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(19)=7 @exercise attrib.c:509
-rng rn2(79)=26 @moveloop_core allmain.c:360
-sq 18 4 region={"gas":0,"glyph":4024,"ttl":11}
-sq 18 5 region={"gas":0,"glyph":4024,"ttl":21}
-level regions n=2 list=[{"box":[18,4,18,4],"rects":[[18,4,18,4]],"attach_2_u":0,"attach_2_m":0,"ttl":11,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[]},{"box":[18,5,18,5],"rects":[[18,5,18,5]],"attach_2_u":0,"attach_2_m":0,"ttl":21,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[]}]
-hero moves=10 umovement=12 mon_moving=0 track={"cnt":9,"pnt":9,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
-cmd key m
-cmd key s
-rng rn2(3)=2 @create_gas_cloud region.c:1303
-rng rn2(4)=1 @decide_to_shapeshift mon.c:4899
-rng rn2(12)=2 @mcalcmove mon.c:1164
-rng rn2(12)=6 @mcalcmove mon.c:1164
-rng rn2(12)=2 @mcalcmove mon.c:1164
-rng rn2(12)=0 @mcalcmove mon.c:1164
-rng rn2(70)=56 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=76 @moveloop_core allmain.c:360
-sq 18 4 region={"gas":0,"glyph":4024,"ttl":10}
-sq 17 5 region={"gas":0,"glyph":4024,"ttl":10}
-sq 18 5 region={"gas":0,"glyph":4024,"ttl":20}
-level regions n=3 list=[{"box":[18,4,18,4],"rects":[[18,4,18,4]],"attach_2_u":0,"attach_2_m":0,"ttl":10,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[]},{"box":[18,5,18,5],"rects":[[18,5,18,5]],"attach_2_u":0,"attach_2_m":0,"ttl":20,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[]},{"box":[17,5,17,5],"rects":[[17,5,17,5]],"attach_2_u":0,"attach_2_m":0,"ttl":10,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[59]}]
-mon 62 movement=12
-mon 59 movement=12
-hero moves=11 track={"cnt":10,"pnt":10,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
-cmd key m
-cmd key s
-mon 62 movement=0
-hero umovement=0 mon_moving=1
-call set_apparxy 62
-ret set_apparxy -
-rng rn2(5)=3 @distfleeck monmove.c:538
-call onscary 62 x=8 y=5
-ret onscary 0
-call m_move 62 after=0
-call set_apparxy 62
-ret set_apparxy -
-call mfndpos 62 flag=0x10040000
-call onscary 62 x=18 y=5
-ret onscary 0
-poss 18,5 info=0x200000
-ret mfndpos 1
-level regions n=3 list=[{"box":[18,4,18,4],"rects":[[18,4,18,4]],"attach_2_u":0,"attach_2_m":0,"ttl":10,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[]},{"box":[18,5,18,5],"rects":[[18,5,18,5]],"attach_2_u":0,"attach_2_m":0,"ttl":20,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[62]},{"box":[17,5,17,5],"rects":[[17,5,17,5]],"attach_2_u":0,"attach_2_m":0,"ttl":10,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[59]}]
-mon 62 x=18 mtrack=[[19,5],[0,0],[0,0],[0,0]]
-call postmov 62 ptr=207 omx=19 omy=5 mmoved=1 seenflgs=0 can_tunnel=0 can_unlock=0 can_open=0
-ret postmov 1
-ret m_move 1
-rng rn2(5)=1 @distfleeck monmove.c:538
-call onscary 62 x=8 y=5
-ret onscary 0
-mon 59 movement=0
-call set_apparxy 59
-ret set_apparxy -
-rng rn2(5)=3 @distfleeck monmove.c:538
-call onscary 59 x=8 y=5
-ret onscary 0
-call m_move 59 after=0
-call set_apparxy 59
-ret set_apparxy -
-call mfndpos 59 flag=0x10040000
-call onscary 59 x=16 y=5
-ret onscary 0
-call onscary 59 x=18 y=5
-ret onscary 0
-poss 16,5 info=0x200000
-ret mfndpos 1
-level regions n=3 list=[{"box":[18,4,18,4],"rects":[[18,4,18,4]],"attach_2_u":0,"attach_2_m":0,"ttl":10,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[]},{"box":[18,5,18,5],"rects":[[18,5,18,5]],"attach_2_u":0,"attach_2_m":0,"ttl":20,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[62]},{"box":[17,5,17,5],"rects":[[17,5,17,5]],"attach_2_u":0,"attach_2_m":0,"ttl":10,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[]}]
-mon 59 x=16 mtrack=[[17,5],[18,5],[0,0],[0,0]]
-call postmov 59 ptr=106 omx=17 omy=5 mmoved=1 seenflgs=0 can_tunnel=0 can_unlock=0 can_open=0
-ret postmov 1
-ret m_move 1
-rng rn2(5)=4 @distfleeck monmove.c:538
-call onscary 59 x=8 y=5
-ret onscary 0
-rng rn2(4)=2 @decide_to_shapeshift mon.c:4899
+rng rn2(4)=0 @decide_to_shapeshift mon.c:4922
 rng rn2(12)=4 @mcalcmove mon.c:1164
 rng rn2(12)=2 @mcalcmove mon.c:1164
 rng rn2(12)=7 @mcalcmove mon.c:1164
-rng rn2(12)=5 @mcalcmove mon.c:1164
-rng rn2(70)=26 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=51 @moveloop_core allmain.c:360
-sq 18 4 region={"gas":0,"glyph":4024,"ttl":9}
-sq 17 5 region={"gas":0,"glyph":4024,"ttl":9}
-sq 18 5 region={"gas":0,"glyph":4024,"ttl":19}
-level regions n=3 list=[{"box":[18,4,18,4],"rects":[[18,4,18,4]],"attach_2_u":0,"attach_2_m":0,"ttl":9,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[]},{"box":[18,5,18,5],"rects":[[18,5,18,5]],"attach_2_u":0,"attach_2_m":0,"ttl":19,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[62]},{"box":[17,5,17,5],"rects":[[17,5,17,5]],"attach_2_u":0,"attach_2_m":0,"ttl":9,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[]}]
-mon 66 movement=12
-hero moves=12 umovement=12 mon_moving=0 track={"cnt":11,"pnt":11,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+rng rn2(12)=1 @mcalcmove mon.c:1164
+rng rn2(70)=66 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=18 @moveloop_core allmain.c:376
+sq 18 5 region={"gas":0,"glyph":4024,"ttl":23}
+level regions n=1 list=[{"box":[18,5,18,5],"rects":[[18,5,18,5]],"attach_2_u":0,"attach_2_m":0,"ttl":23,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[96]}]
+mon 101 movement=12
+hero moves=9 track={"cnt":8,"pnt":8,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
 cmd key m
 cmd key s
-mon 66 movement=0
+mon 101 movement=0
 hero umovement=0 mon_moving=1
-call set_apparxy 66
+call set_apparxy 101
 ret set_apparxy -
-rng rn2(5)=3 @distfleeck monmove.c:538
-call onscary 66 x=8 y=5
+rng rn2(5)=3 @distfleeck monmove.c:539
+call onscary 101 x=8 y=5
 ret onscary 0
-call m_move 66 after=0
-call set_apparxy 66
+call m_move 101 after=0
+call set_apparxy 101
 ret set_apparxy -
-call mfndpos 66 flag=0x10040000
-call onscary 66 x=18 y=5
+call mfndpos 101 flag=0x10040000
+call onscary 101 x=18 y=5
 ret onscary 0
 ret mfndpos 0
 ret m_move 4
-rng rn2(5)=3 @distfleeck monmove.c:538
-call onscary 66 x=8 y=5
+rng rn2(5)=4 @distfleeck monmove.c:539
+call onscary 101 x=8 y=5
 ret onscary 0
-rng rn2(3)=2 @create_gas_cloud region.c:1303
-rng rn2(4)=0 @decide_to_shapeshift mon.c:4899
-rng rn2(12)=9 @mcalcmove mon.c:1164
+rng rn2(4)=1 @decide_to_shapeshift mon.c:4922
+rng rn2(12)=0 @mcalcmove mon.c:1164
+rng rn2(12)=8 @mcalcmove mon.c:1164
+rng rn2(12)=1 @mcalcmove mon.c:1164
+rng rn2(12)=10 @mcalcmove mon.c:1164
+rng rn2(70)=6 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(19)=12 @exercise attrib.c:509
+rng rn2(79)=29 @moveloop_core allmain.c:376
+sq 18 5 region={"gas":0,"glyph":4024,"ttl":22}
+level regions n=1 list=[{"box":[18,5,18,5],"rects":[[18,5,18,5]],"attach_2_u":0,"attach_2_m":0,"ttl":22,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[96]}]
+mon 103 movement=12
+mon 98 movement=12
+hero moves=10 umovement=12 mon_moving=0 track={"cnt":9,"pnt":9,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+cmd key m
+cmd key s
+mon 103 movement=0 misc_worn_check=0
+hero umovement=0 mon_moving=1
+call set_apparxy 103
+ret set_apparxy -
+rng rn2(5)=3 @distfleeck monmove.c:539
+call onscary 103 x=8 y=5
+ret onscary 0
+call m_move 103 after=0
+call set_apparxy 103
+ret set_apparxy -
+call mfndpos 103 flag=0x90040000
+call onscary 103 x=14 y=5
+ret onscary 0
+call onscary 103 x=16 y=5
+ret onscary 0
+poss 14,5 info=0x200000
+poss 16,5 info=0x200000
+ret mfndpos 2
+rng rn2(8)=1 @m_move monmove.c:1966
+mon 103 x=14 mtrack=[[15,5],[16,5],[17,5],[18,4]]
+call postmov 103 ptr=106 omx=15 omy=5 mmoved=1 seenflgs=3 can_tunnel=0 can_unlock=0 can_open=0
+ret postmov 1
+ret m_move 1
+rng rn2(5)=1 @distfleeck monmove.c:539
+call onscary 103 x=8 y=5
+ret onscary 0
+mon 98 movement=0
+call set_apparxy 98
+ret set_apparxy -
+rng rn2(5)=1 @distfleeck monmove.c:539
+call onscary 98 x=8 y=5
+ret onscary 0
+call m_move 98 after=0
+call set_apparxy 98
+ret set_apparxy -
+call mfndpos 98 flag=0x10040000
+call onscary 98 x=18 y=5
+ret onscary 0
+ret mfndpos 0
+ret m_move 4
+rng rn2(5)=4 @distfleeck monmove.c:539
+call onscary 98 x=8 y=5
+ret onscary 0
+rng rn2(4)=2 @decide_to_shapeshift mon.c:4922
+rng rn2(12)=6 @mcalcmove mon.c:1164
+rng rn2(12)=2 @mcalcmove mon.c:1164
+rng rn2(12)=0 @mcalcmove mon.c:1164
+rng rn2(12)=4 @mcalcmove mon.c:1164
+rng rn2(70)=24 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=53 @moveloop_core allmain.c:376
+sq 18 5 region={"gas":0,"glyph":4024,"ttl":21}
+level regions n=1 list=[{"box":[18,5,18,5],"rects":[[18,5,18,5]],"attach_2_u":0,"attach_2_m":0,"ttl":21,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[96]}]
+mon 101 movement=12
+mon 98 movement=12
+hero moves=11 umovement=12 mon_moving=0 track={"cnt":10,"pnt":10,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+cmd key m
+cmd key s
+rng rn2(3)=0 @create_gas_cloud region.c:1303
+sq 14 5 region={"gas":0,"glyph":4024,"ttl":4}
+level regions n=2 list=[{"box":[18,5,18,5],"rects":[[18,5,18,5]],"attach_2_u":0,"attach_2_m":0,"ttl":21,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[96]},{"box":[14,5,14,5],"rects":[[14,5,14,5]],"attach_2_u":0,"attach_2_m":0,"ttl":4,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[103]}]
+mon 101 movement=0
+hero umovement=0 mon_moving=1
+call set_apparxy 101
+ret set_apparxy -
+rng rn2(5)=3 @distfleeck monmove.c:539
+call onscary 101 x=8 y=5
+ret onscary 0
+call m_move 101 after=0
+call set_apparxy 101
+ret set_apparxy -
+call mfndpos 101 flag=0x10040000
+call onscary 101 x=18 y=5
+ret onscary 0
+ret mfndpos 0
+ret m_move 4
+rng rn2(5)=4 @distfleeck monmove.c:539
+call onscary 101 x=8 y=5
+ret onscary 0
+mon 98 movement=0
+call set_apparxy 98
+ret set_apparxy -
+rng rn2(5)=3 @distfleeck monmove.c:539
+call onscary 98 x=8 y=5
+ret onscary 0
+call m_move 98 after=0
+call set_apparxy 98
+ret set_apparxy -
+call mfndpos 98 flag=0x10040000
+call onscary 98 x=18 y=5
+ret onscary 0
+ret mfndpos 0
+ret m_move 4
+rng rn2(5)=4 @distfleeck monmove.c:539
+call onscary 98 x=8 y=5
+ret onscary 0
+rng rn2(4)=2 @decide_to_shapeshift mon.c:4922
+rng rn2(12)=7 @mcalcmove mon.c:1164
+rng rn2(12)=5 @mcalcmove mon.c:1164
+rng rn2(12)=2 @mcalcmove mon.c:1164
+rng rn2(12)=4 @mcalcmove mon.c:1164
+rng rn2(70)=43 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=33 @moveloop_core allmain.c:376
+sq 14 5 region={"gas":0,"glyph":4024,"ttl":8}
+sq 18 5 region={"gas":0,"glyph":4024,"ttl":20}
+level regions n=2 list=[{"box":[18,5,18,5],"rects":[[18,5,18,5]],"attach_2_u":0,"attach_2_m":0,"ttl":20,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[96]},{"box":[14,5,14,5],"rects":[[14,5,14,5]],"attach_2_u":0,"attach_2_m":0,"ttl":8,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[103]}]
+mon 98 movement=12
+hero moves=12 umovement=12 mon_moving=0 track={"cnt":11,"pnt":11,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+cmd key m
+cmd key s
+mon 98 movement=0
+hero umovement=0 mon_moving=1
+call set_apparxy 98
+ret set_apparxy -
+rng rn2(5)=3 @distfleeck monmove.c:539
+call onscary 98 x=8 y=5
+ret onscary 0
+call m_move 98 after=0
+call set_apparxy 98
+ret set_apparxy -
+call mfndpos 98 flag=0x10040000
+call onscary 98 x=18 y=5
+ret onscary 0
+ret mfndpos 0
+ret m_move 4
+rng rn2(5)=4 @distfleeck monmove.c:539
+call onscary 98 x=8 y=5
+ret onscary 0
+rng rn2(4)=1 @decide_to_shapeshift mon.c:4922
 rng rn2(12)=8 @mcalcmove mon.c:1164
 rng rn2(12)=6 @mcalcmove mon.c:1164
 rng rn2(12)=5 @mcalcmove mon.c:1164
-rng rn2(70)=15 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=64 @moveloop_core allmain.c:360
-sq 18 4 region={"gas":0,"glyph":4024,"ttl":8}
-sq 16 5 region={"gas":0,"glyph":4024,"ttl":10}
-sq 17 5 region={"gas":0,"glyph":4024,"ttl":8}
-sq 18 5 region={"gas":0,"glyph":4024,"ttl":18}
-level regions n=4 list=[{"box":[18,4,18,4],"rects":[[18,4,18,4]],"attach_2_u":0,"attach_2_m":0,"ttl":8,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[]},{"box":[18,5,18,5],"rects":[[18,5,18,5]],"attach_2_u":0,"attach_2_m":0,"ttl":18,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[62]},{"box":[17,5,17,5],"rects":[[17,5,17,5]],"attach_2_u":0,"attach_2_m":0,"ttl":8,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[]},{"box":[16,5,16,5],"rects":[[16,5,16,5]],"attach_2_u":0,"attach_2_m":0,"ttl":10,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[59]}]
+rng rn2(12)=3 @mcalcmove mon.c:1164
+rng rn2(70)=0 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=28 @moveloop_core allmain.c:376
+sq 14 5 region={"gas":0,"glyph":4024,"ttl":12}
+sq 18 5 region={"gas":0,"glyph":4024,"ttl":24}
+level regions n=2 list=[{"box":[18,5,18,5],"rects":[[18,5,18,5]],"attach_2_u":0,"attach_2_m":0,"ttl":24,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[96]},{"box":[14,5,14,5],"rects":[[14,5,14,5]],"attach_2_u":0,"attach_2_m":0,"ttl":12,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[103]}]
 hero moves=13 umovement=12 mon_moving=0 track={"cnt":12,"pnt":12,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
 cmd key m
 cmd key s
-rng rn2(4)=0 @decide_to_shapeshift mon.c:4899
-rng rn2(12)=9 @mcalcmove mon.c:1164
+rng rn2(4)=1 @decide_to_shapeshift mon.c:4922
 rng rn2(12)=6 @mcalcmove mon.c:1164
 rng rn2(12)=0 @mcalcmove mon.c:1164
 rng rn2(12)=3 @mcalcmove mon.c:1164
-rng rn2(70)=45 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=23 @moveloop_core allmain.c:360
-sq 18 4 region={"gas":0,"glyph":4024,"ttl":7}
-sq 16 5 region={"gas":0,"glyph":4024,"ttl":14}
-sq 17 5 region={"gas":0,"glyph":4024,"ttl":7}
-sq 18 5 region={"gas":0,"glyph":4024,"ttl":17}
-level regions n=4 list=[{"box":[18,4,18,4],"rects":[[18,4,18,4]],"attach_2_u":0,"attach_2_m":0,"ttl":7,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[]},{"box":[18,5,18,5],"rects":[[18,5,18,5]],"attach_2_u":0,"attach_2_m":0,"ttl":17,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[62]},{"box":[17,5,17,5],"rects":[[17,5,17,5]],"attach_2_u":0,"attach_2_m":0,"ttl":7,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[]},{"box":[16,5,16,5],"rects":[[16,5,16,5]],"attach_2_u":0,"attach_2_m":0,"ttl":14,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[59]}]
-mon 62 movement=12
+rng rn2(12)=9 @mcalcmove mon.c:1164
+rng rn2(70)=10 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=78 @moveloop_core allmain.c:376
+sq 14 5 region={"gas":0,"glyph":4024,"ttl":16}
+sq 18 5 region={"gas":0,"glyph":4024,"ttl":23}
+level regions n=2 list=[{"box":[18,5,18,5],"rects":[[18,5,18,5]],"attach_2_u":0,"attach_2_m":0,"ttl":23,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[96]},{"box":[14,5,14,5],"rects":[[14,5,14,5]],"attach_2_u":0,"attach_2_m":0,"ttl":16,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[103]}]
+mon 101 movement=12
 hero moves=14 track={"cnt":13,"pnt":13,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
 cmd key m
 cmd key s
-mon 62 movement=0
+mon 101 movement=0
 hero umovement=0 mon_moving=1
-call set_apparxy 62
+call set_apparxy 101
 ret set_apparxy -
-rng rn2(5)=4 @distfleeck monmove.c:538
-call onscary 62 x=8 y=5
+rng rn2(5)=0 @distfleeck monmove.c:539
+call onscary 101 x=8 y=5
 ret onscary 0
-call m_move 62 after=0
-call set_apparxy 62
+call m_move 101 after=0
+call set_apparxy 101
 ret set_apparxy -
-call mfndpos 62 flag=0x10040000
-call onscary 62 x=17 y=5
+call mfndpos 101 flag=0x10040000
+call onscary 101 x=18 y=5
 ret onscary 0
-poss 17,5 info=0x200000
-ret mfndpos 1
-level regions n=4 list=[{"box":[18,4,18,4],"rects":[[18,4,18,4]],"attach_2_u":0,"attach_2_m":0,"ttl":7,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[]},{"box":[18,5,18,5],"rects":[[18,5,18,5]],"attach_2_u":0,"attach_2_m":0,"ttl":17,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[]},{"box":[17,5,17,5],"rects":[[17,5,17,5]],"attach_2_u":0,"attach_2_m":0,"ttl":7,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[62]},{"box":[16,5,16,5],"rects":[[16,5,16,5]],"attach_2_u":0,"attach_2_m":0,"ttl":14,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[59]}]
-mon 62 x=17 mtrack=[[18,5],[19,5],[0,0],[0,0]]
-call postmov 62 ptr=207 omx=18 omy=5 mmoved=1 seenflgs=0 can_tunnel=0 can_unlock=0 can_open=0
-ret postmov 1
-ret m_move 1
-rng rn2(5)=0 @distfleeck monmove.c:538
-call onscary 62 x=8 y=5
+ret mfndpos 0
+ret m_move 4
+rng rn2(5)=0 @distfleeck monmove.c:539
+call onscary 101 x=8 y=5
 ret onscary 0
-rng rn2(4)=0 @decide_to_shapeshift mon.c:4899
-rng rn2(12)=5 @mcalcmove mon.c:1164
+rng rn2(4)=1 @decide_to_shapeshift mon.c:4922
 rng rn2(12)=3 @mcalcmove mon.c:1164
 rng rn2(12)=5 @mcalcmove mon.c:1164
 rng rn2(12)=2 @mcalcmove mon.c:1164
-rng rn2(70)=46 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=42 @moveloop_core allmain.c:360
-sq 18 4 region={"gas":0,"glyph":4024,"ttl":6}
-sq 16 5 region={"gas":0,"glyph":4024,"ttl":18}
-sq 17 5 region={"gas":0,"glyph":4024,"ttl":6}
-sq 18 5 region={"gas":0,"glyph":4024,"ttl":16}
-level regions n=4 list=[{"box":[18,4,18,4],"rects":[[18,4,18,4]],"attach_2_u":0,"attach_2_m":0,"ttl":6,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[]},{"box":[18,5,18,5],"rects":[[18,5,18,5]],"attach_2_u":0,"attach_2_m":0,"ttl":16,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[]},{"box":[17,5,17,5],"rects":[[17,5,17,5]],"attach_2_u":0,"attach_2_m":0,"ttl":6,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[62]},{"box":[16,5,16,5],"rects":[[16,5,16,5]],"attach_2_u":0,"attach_2_m":0,"ttl":18,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[59]}]
+rng rn2(12)=6 @mcalcmove mon.c:1164
+rng rn2(70)=5 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=59 @moveloop_core allmain.c:376
+sq 14 5 region={"gas":0,"glyph":4024,"ttl":20}
+sq 18 5 region={"gas":0,"glyph":4024,"ttl":22}
+level regions n=2 list=[{"box":[18,5,18,5],"rects":[[18,5,18,5]],"attach_2_u":0,"attach_2_m":0,"ttl":22,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[96]},{"box":[14,5,14,5],"rects":[[14,5,14,5]],"attach_2_u":0,"attach_2_m":0,"ttl":20,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[103]}]
+mon 98 movement=12
 hero moves=15 umovement=12 mon_moving=0 track={"cnt":14,"pnt":14,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
 cmd key m
 cmd key s
-rng rn2(4)=0 @decide_to_shapeshift mon.c:4899
-rng rn2(12)=6 @mcalcmove mon.c:1164
-rng rn2(12)=5 @mcalcmove mon.c:1164
-rng rn2(12)=8 @mcalcmove mon.c:1164
+mon 98 movement=0
+hero umovement=0 mon_moving=1
+call set_apparxy 98
+ret set_apparxy -
+rng rn2(5)=0 @distfleeck monmove.c:539
+call onscary 98 x=8 y=5
+ret onscary 0
+call m_move 98 after=0
+call set_apparxy 98
+ret set_apparxy -
+call mfndpos 98 flag=0x10040000
+call onscary 98 x=18 y=5
+ret onscary 0
+ret mfndpos 0
+ret m_move 4
+rng rn2(5)=0 @distfleeck monmove.c:539
+call onscary 98 x=8 y=5
+ret onscary 0
+rng rn2(4)=0 @decide_to_shapeshift mon.c:4922
 rng rn2(12)=7 @mcalcmove mon.c:1164
-rng rn2(70)=9 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=40 @moveloop_core allmain.c:360
-sq 18 4 region={"gas":0,"glyph":4024,"ttl":5}
-sq 16 5 region={"gas":0,"glyph":4024,"ttl":22}
-sq 17 5 region={"gas":0,"glyph":4024,"ttl":5}
-sq 18 5 region={"gas":0,"glyph":4024,"ttl":15}
-level regions n=4 list=[{"box":[18,4,18,4],"rects":[[18,4,18,4]],"attach_2_u":0,"attach_2_m":0,"ttl":5,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[]},{"box":[18,5,18,5],"rects":[[18,5,18,5]],"attach_2_u":0,"attach_2_m":0,"ttl":15,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[]},{"box":[17,5,17,5],"rects":[[17,5,17,5]],"attach_2_u":0,"attach_2_m":0,"ttl":5,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[62]},{"box":[16,5,16,5],"rects":[[16,5,16,5]],"attach_2_u":0,"attach_2_m":0,"ttl":22,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[59]}]
-hero moves=16 track={"cnt":15,"pnt":15,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+rng rn2(12)=1 @mcalcmove mon.c:1164
+rng rn2(12)=6 @mcalcmove mon.c:1164
+rng rn2(12)=0 @mcalcmove mon.c:1164
+rng rn2(70)=25 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=7 @moveloop_core allmain.c:376
+sq 14 5 region={"gas":0,"glyph":4024,"ttl":24}
+sq 18 5 region={"gas":0,"glyph":4024,"ttl":21}
+level regions n=2 list=[{"box":[18,5,18,5],"rects":[[18,5,18,5]],"attach_2_u":0,"attach_2_m":0,"ttl":21,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[96]},{"box":[14,5,14,5],"rects":[[14,5,14,5]],"attach_2_u":0,"attach_2_m":0,"ttl":24,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[103]}]
+mon 101 movement=12
+mon 96 movement=12
+hero moves=16 umovement=12 mon_moving=0 track={"cnt":15,"pnt":15,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
 cmd key m
 cmd key s
-rng rn2(4)=0 @decide_to_shapeshift mon.c:4899
-rng rn2(12)=5 @mcalcmove mon.c:1164
-rng rn2(12)=11 @mcalcmove mon.c:1164
-rng rn2(12)=6 @mcalcmove mon.c:1164
-rng rn2(12)=7 @mcalcmove mon.c:1164
-rng rn2(70)=44 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=35 @moveloop_core allmain.c:360
-sq 18 4 region={"gas":0,"glyph":4024,"ttl":4}
-sq 16 5 region={"gas":0,"glyph":4024,"ttl":21}
-sq 17 5 region={"gas":0,"glyph":4024,"ttl":4}
-sq 18 5 region={"gas":0,"glyph":4024,"ttl":14}
-level regions n=4 list=[{"box":[18,4,18,4],"rects":[[18,4,18,4]],"attach_2_u":0,"attach_2_m":0,"ttl":4,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[]},{"box":[18,5,18,5],"rects":[[18,5,18,5]],"attach_2_u":0,"attach_2_m":0,"ttl":14,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[]},{"box":[17,5,17,5],"rects":[[17,5,17,5]],"attach_2_u":0,"attach_2_m":0,"ttl":4,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[62]},{"box":[16,5,16,5],"rects":[[16,5,16,5]],"attach_2_u":0,"attach_2_m":0,"ttl":21,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[59]}]
-hero moves=17 track={"cnt":16,"pnt":16,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
-cmd key m
-cmd key s
-rng rn2(4)=3 @decide_to_shapeshift mon.c:4899
+mon 101 movement=0
+hero umovement=0 mon_moving=1
+call set_apparxy 101
+ret set_apparxy -
+rng rn2(5)=1 @distfleeck monmove.c:539
+call onscary 101 x=8 y=5
+ret onscary 0
+call m_move 101 after=0
+call set_apparxy 101
+ret set_apparxy -
+call mfndpos 101 flag=0x10040000
+call onscary 101 x=18 y=5
+ret onscary 0
+ret mfndpos 0
+ret m_move 4
+rng rn2(5)=1 @distfleeck monmove.c:539
+call onscary 101 x=8 y=5
+ret onscary 0
+mon 96 movement=0
+call set_apparxy 96
+mon 96 mux=8 muy=5
+ret set_apparxy -
+rng rn2(5)=4 @distfleeck monmove.c:539
+call onscary 96 x=8 y=5
+ret onscary 0
+call m_move 96 after=0
+call set_apparxy 96
+ret set_apparxy -
+call mfndpos 96 flag=0x10040000
+call onscary 96 x=17 y=5
+ret onscary 0
+poss 17,5 info=0x200000
+ret mfndpos 1
+level regions n=2 list=[{"box":[18,5,18,5],"rects":[[18,5,18,5]],"attach_2_u":0,"attach_2_m":0,"ttl":21,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[]},{"box":[14,5,14,5],"rects":[[14,5,14,5]],"attach_2_u":0,"attach_2_m":0,"ttl":24,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[103]}]
+mon 96 x=17 mtrack=[[18,5],[0,0],[0,0],[0,0]]
+call postmov 96 ptr=106 omx=18 omy=5 mmoved=1 seenflgs=0 can_tunnel=0 can_unlock=0 can_open=0
+ret postmov 1
+ret m_move 1
+rng rn2(5)=3 @distfleeck monmove.c:539
+call onscary 96 x=8 y=5
+ret onscary 0
+rng rn2(4)=3 @decide_to_shapeshift mon.c:4922
 rng rn2(12)=0 @mcalcmove mon.c:1164
 rng rn2(12)=10 @mcalcmove mon.c:1164
 rng rn2(12)=2 @mcalcmove mon.c:1164
 rng rn2(12)=1 @mcalcmove mon.c:1164
-rng rn2(70)=2 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=60 @moveloop_core allmain.c:360
-sq 18 4 region={"gas":0,"glyph":4024,"ttl":3}
-sq 16 5 region={"gas":0,"glyph":4024,"ttl":20}
-sq 17 5 region={"gas":0,"glyph":4024,"ttl":3}
-sq 18 5 region={"gas":0,"glyph":4024,"ttl":13}
-level regions n=4 list=[{"box":[18,4,18,4],"rects":[[18,4,18,4]],"attach_2_u":0,"attach_2_m":0,"ttl":3,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[]},{"box":[18,5,18,5],"rects":[[18,5,18,5]],"attach_2_u":0,"attach_2_m":0,"ttl":13,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[]},{"box":[17,5,17,5],"rects":[[17,5,17,5]],"attach_2_u":0,"attach_2_m":0,"ttl":3,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[62]},{"box":[16,5,16,5],"rects":[[16,5,16,5]],"attach_2_u":0,"attach_2_m":0,"ttl":20,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[59]}]
-mon 67 movement=12
-mon 62 movement=12
-hero moves=18 track={"cnt":17,"pnt":17,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+rng rn2(70)=2 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=60 @moveloop_core allmain.c:376
+sq 14 5 region={"gas":0,"glyph":4024,"ttl":23}
+sq 18 5 region={"gas":0,"glyph":4024,"ttl":20}
+level regions n=2 list=[{"box":[18,5,18,5],"rects":[[18,5,18,5]],"attach_2_u":0,"attach_2_m":0,"ttl":20,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[]},{"box":[14,5,14,5],"rects":[[14,5,14,5]],"attach_2_u":0,"attach_2_m":0,"ttl":23,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[103]}]
+mon 103 movement=12
+mon 98 movement=12
+hero moves=17 umovement=12 mon_moving=0 track={"cnt":16,"pnt":16,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
 cmd key m
 cmd key s
-mon 67 movement=0 misc_worn_check=0
+mon 103 movement=0
 hero umovement=0 mon_moving=1
-call set_apparxy 67
+call set_apparxy 103
 ret set_apparxy -
-rng rn2(5)=3 @distfleeck monmove.c:538
-call onscary 67 x=8 y=5
+rng rn2(5)=3 @distfleeck monmove.c:539
+call onscary 103 x=8 y=5
 ret onscary 0
-call m_move 67 after=0
-call set_apparxy 67
+call m_move 103 after=0
+call set_apparxy 103
 ret set_apparxy -
-call mfndpos 67 flag=0x90040000
-call onscary 67 x=14 y=5
+call mfndpos 103 flag=0x90040000
+call onscary 103 x=13 y=4
 ret onscary 0
-call onscary 67 x=16 y=5
+call onscary 103 x=13 y=5
 ret onscary 0
-poss 14,5 info=0x200000
-ret mfndpos 1
-mon 67 x=14 mtrack=[[15,5],[16,5],[17,5],[18,4]]
-call postmov 67 ptr=106 omx=15 omy=5 mmoved=1 seenflgs=3 can_tunnel=0 can_unlock=0 can_open=0
-ret postmov 1
-ret m_move 1
-rng rn2(5)=1 @distfleeck monmove.c:538
-call onscary 67 x=8 y=5
+call onscary 103 x=13 y=6
 ret onscary 0
-mon 62 movement=0
-call set_apparxy 62
-ret set_apparxy -
-rng rn2(5)=2 @distfleeck monmove.c:538
-call onscary 62 x=8 y=5
+call onscary 103 x=14 y=4
 ret onscary 0
-call m_move 62 after=0
-call set_apparxy 62
-ret set_apparxy -
-call mfndpos 62 flag=0x10040000
-call onscary 62 x=16 y=5
+call onscary 103 x=14 y=6
 ret onscary 0
-call onscary 62 x=18 y=5
-ret onscary 0
-poss 18,5 info=0x200000
-ret mfndpos 1
-level regions n=4 list=[{"box":[18,4,18,4],"rects":[[18,4,18,4]],"attach_2_u":0,"attach_2_m":0,"ttl":3,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[]},{"box":[18,5,18,5],"rects":[[18,5,18,5]],"attach_2_u":0,"attach_2_m":0,"ttl":13,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[62]},{"box":[17,5,17,5],"rects":[[17,5,17,5]],"attach_2_u":0,"attach_2_m":0,"ttl":3,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[]},{"box":[16,5,16,5],"rects":[[16,5,16,5]],"attach_2_u":0,"attach_2_m":0,"ttl":20,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[59]}]
-mon 62 x=18 mtrack=[[17,5],[18,5],[19,5],[0,0]]
-call postmov 62 ptr=207 omx=17 omy=5 mmoved=1 seenflgs=0 can_tunnel=0 can_unlock=0 can_open=0
-ret postmov 1
-ret m_move 1
-rng rn2(5)=1 @distfleeck monmove.c:538
-call onscary 62 x=8 y=5
-ret onscary 0
-rng rn2(4)=3 @decide_to_shapeshift mon.c:4899
-rng rn2(12)=0 @mcalcmove mon.c:1164
-rng rn2(12)=10 @mcalcmove mon.c:1164
-rng rn2(12)=9 @mcalcmove mon.c:1164
-rng rn2(12)=1 @mcalcmove mon.c:1164
-rng rn2(70)=36 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=22 @moveloop_core allmain.c:360
-sq 18 4 region={"gas":0,"glyph":4024,"ttl":2}
-sq 16 5 region={"gas":0,"glyph":4024,"ttl":24}
-sq 17 5 region={"gas":0,"glyph":4024,"ttl":2}
-sq 18 5 region={"gas":0,"glyph":4024,"ttl":12}
-level regions n=4 list=[{"box":[18,4,18,4],"rects":[[18,4,18,4]],"attach_2_u":0,"attach_2_m":0,"ttl":2,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[]},{"box":[18,5,18,5],"rects":[[18,5,18,5]],"attach_2_u":0,"attach_2_m":0,"ttl":12,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[62]},{"box":[17,5,17,5],"rects":[[17,5,17,5]],"attach_2_u":0,"attach_2_m":0,"ttl":2,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[]},{"box":[16,5,16,5],"rects":[[16,5,16,5]],"attach_2_u":0,"attach_2_m":0,"ttl":24,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[59]}]
-mon 67 movement=12
-hero moves=19 umovement=12 mon_moving=0 track={"cnt":18,"pnt":18,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
-cmd key m
-cmd key s
-rng rn2(3)=1 @create_gas_cloud region.c:1303
-sq 14 5 region={"gas":0,"glyph":4024,"ttl":5}
-level regions n=5 list=[{"box":[18,4,18,4],"rects":[[18,4,18,4]],"attach_2_u":0,"attach_2_m":0,"ttl":2,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[]},{"box":[18,5,18,5],"rects":[[18,5,18,5]],"attach_2_u":0,"attach_2_m":0,"ttl":12,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[62]},{"box":[17,5,17,5],"rects":[[17,5,17,5]],"attach_2_u":0,"attach_2_m":0,"ttl":2,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[]},{"box":[16,5,16,5],"rects":[[16,5,16,5]],"attach_2_u":0,"attach_2_m":0,"ttl":24,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[59]},{"box":[14,5,14,5],"rects":[[14,5,14,5]],"attach_2_u":0,"attach_2_m":0,"ttl":5,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[67]}]
-mon 67 movement=0
-hero umovement=0 mon_moving=1
-call set_apparxy 67
-ret set_apparxy -
-rng rn2(5)=2 @distfleeck monmove.c:538
-call onscary 67 x=8 y=5
-ret onscary 0
-call m_move 67 after=0
-call set_apparxy 67
-ret set_apparxy -
-call mfndpos 67 flag=0x90040000
-call onscary 67 x=13 y=4
-ret onscary 0
-call onscary 67 x=13 y=5
-ret onscary 0
-call onscary 67 x=13 y=6
-ret onscary 0
-call onscary 67 x=14 y=4
-ret onscary 0
-call onscary 67 x=14 y=6
-ret onscary 0
-call onscary 67 x=15 y=5
+call onscary 103 x=15 y=5
 ret onscary 0
 poss 13,4 info=0x0
 poss 13,5 info=0x200000
@@ -719,501 +660,582 @@ poss 14,4 info=0x0
 poss 14,6 info=0x0
 poss 15,5 info=0x200000
 ret mfndpos 6
-rng rn2(24)=2 @m_move monmove.c:1963
-level regions n=5 list=[{"box":[18,4,18,4],"rects":[[18,4,18,4]],"attach_2_u":0,"attach_2_m":0,"ttl":2,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[]},{"box":[18,5,18,5],"rects":[[18,5,18,5]],"attach_2_u":0,"attach_2_m":0,"ttl":12,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[62]},{"box":[17,5,17,5],"rects":[[17,5,17,5]],"attach_2_u":0,"attach_2_m":0,"ttl":2,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[]},{"box":[16,5,16,5],"rects":[[16,5,16,5]],"attach_2_u":0,"attach_2_m":0,"ttl":24,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[59]},{"box":[14,5,14,5],"rects":[[14,5,14,5]],"attach_2_u":0,"attach_2_m":0,"ttl":5,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[]}]
-mon 67 x=13 mtrack=[[14,5],[15,5],[16,5],[17,5]]
-call postmov 67 ptr=106 omx=14 omy=5 mmoved=1 seenflgs=3 can_tunnel=0 can_unlock=0 can_open=0
+rng rn2(24)=13 @m_move monmove.c:1966
+level regions n=2 list=[{"box":[18,5,18,5],"rects":[[18,5,18,5]],"attach_2_u":0,"attach_2_m":0,"ttl":20,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[]},{"box":[14,5,14,5],"rects":[[14,5,14,5]],"attach_2_u":0,"attach_2_m":0,"ttl":23,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[]}]
+mon 103 x=13 mtrack=[[14,5],[15,5],[16,5],[17,5]]
+call postmov 103 ptr=106 omx=14 omy=5 mmoved=1 seenflgs=3 can_tunnel=0 can_unlock=0 can_open=0
 ret postmov 1
 ret m_move 1
-rng rn2(5)=0 @distfleeck monmove.c:538
-call onscary 67 x=8 y=5
+rng rn2(5)=2 @distfleeck monmove.c:539
+call onscary 103 x=8 y=5
 ret onscary 0
-rng rn2(4)=3 @decide_to_shapeshift mon.c:4899
-rng rn2(12)=11 @mcalcmove mon.c:1164
-rng rn2(12)=7 @mcalcmove mon.c:1164
-rng rn2(12)=5 @mcalcmove mon.c:1164
-rng rn2(12)=7 @mcalcmove mon.c:1164
-rng rn2(70)=21 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(19)=11 @exercise attrib.c:509
-rng rn2(79)=17 @moveloop_core allmain.c:360
-sq 18 4 region={"gas":0,"glyph":4024,"ttl":1}
-sq 14 5 region={"gas":0,"glyph":4024,"ttl":4}
-sq 16 5 region={"gas":0,"glyph":4024,"ttl":23}
-sq 17 5 region={"gas":0,"glyph":4024,"ttl":1}
-sq 18 5 region={"gas":0,"glyph":4024,"ttl":11}
-level regions n=5 list=[{"box":[18,4,18,4],"rects":[[18,4,18,4]],"attach_2_u":0,"attach_2_m":0,"ttl":1,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[]},{"box":[18,5,18,5],"rects":[[18,5,18,5]],"attach_2_u":0,"attach_2_m":0,"ttl":11,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[62]},{"box":[17,5,17,5],"rects":[[17,5,17,5]],"attach_2_u":0,"attach_2_m":0,"ttl":1,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[]},{"box":[16,5,16,5],"rects":[[16,5,16,5]],"attach_2_u":0,"attach_2_m":0,"ttl":23,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[59]},{"box":[14,5,14,5],"rects":[[14,5,14,5]],"attach_2_u":0,"attach_2_m":0,"ttl":4,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[]}]
-hero moves=20 umovement=12 mon_moving=0 track={"cnt":19,"pnt":19,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
-cmd key m
-cmd key s
-rng rn2(3)=1 @create_gas_cloud region.c:1303
-rng rn2(4)=0 @decide_to_shapeshift mon.c:4899
-rng rn2(12)=0 @mcalcmove mon.c:1164
-rng rn2(12)=1 @mcalcmove mon.c:1164
-rng rn2(12)=5 @mcalcmove mon.c:1164
-rng rn2(12)=9 @mcalcmove mon.c:1164
-rng rn2(70)=10 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=15 @moveloop_core allmain.c:360
-sq 18 4 region={"gas":0,"glyph":4024,"ttl":0}
-sq 13 5 region={"gas":0,"glyph":4024,"ttl":9}
-sq 14 5 region={"gas":0,"glyph":4024,"ttl":3}
-sq 16 5 region={"gas":0,"glyph":4024,"ttl":22}
-sq 17 5 region={"gas":0,"glyph":4024,"ttl":0}
-sq 18 5 region={"gas":0,"glyph":4024,"ttl":10}
-level regions n=6 list=[{"box":[18,4,18,4],"rects":[[18,4,18,4]],"attach_2_u":0,"attach_2_m":0,"ttl":0,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[]},{"box":[18,5,18,5],"rects":[[18,5,18,5]],"attach_2_u":0,"attach_2_m":0,"ttl":10,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[62]},{"box":[17,5,17,5],"rects":[[17,5,17,5]],"attach_2_u":0,"attach_2_m":0,"ttl":0,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[]},{"box":[16,5,16,5],"rects":[[16,5,16,5]],"attach_2_u":0,"attach_2_m":0,"ttl":22,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[59]},{"box":[14,5,14,5],"rects":[[14,5,14,5]],"attach_2_u":0,"attach_2_m":0,"ttl":3,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[]},{"box":[13,5,13,5],"rects":[[13,5,13,5]],"attach_2_u":0,"attach_2_m":0,"ttl":9,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[67]}]
-mon 67 movement=12
-mon 66 movement=12
-hero moves=21 track={"cnt":20,"pnt":20,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
-cmd key m
-cmd key s
-mon 67 movement=0
-hero umovement=0 mon_moving=1
-call set_apparxy 67
+mon 98 movement=0
+call set_apparxy 98
 ret set_apparxy -
-rng rn2(5)=4 @distfleeck monmove.c:538
-call onscary 67 x=8 y=5
+rng rn2(5)=1 @distfleeck monmove.c:539
+call onscary 98 x=8 y=5
 ret onscary 0
-call m_move 67 after=0
-call set_apparxy 67
+call m_move 98 after=0
+call set_apparxy 98
 ret set_apparxy -
-call mfndpos 67 flag=0x90040000
-call onscary 67 x=12 y=4
-ret onscary 0
-call onscary 67 x=12 y=5
-ret onscary 0
-call onscary 67 x=12 y=6
-ret onscary 0
-call onscary 67 x=13 y=4
-ret onscary 0
-call onscary 67 x=13 y=6
-ret onscary 0
-call onscary 67 x=14 y=4
-ret onscary 0
-call onscary 67 x=14 y=5
-ret onscary 0
-call onscary 67 x=14 y=6
-ret onscary 0
-poss 12,4 info=0x0
-poss 12,5 info=0x200000
-poss 12,6 info=0x0
-poss 13,4 info=0x0
-poss 13,6 info=0x0
-poss 14,4 info=0x0
-poss 14,5 info=0x200000
-poss 14,6 info=0x0
-ret mfndpos 8
-rng rn2(32)=10 @m_move monmove.c:1963
-level regions n=6 list=[{"box":[18,4,18,4],"rects":[[18,4,18,4]],"attach_2_u":0,"attach_2_m":0,"ttl":0,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[]},{"box":[18,5,18,5],"rects":[[18,5,18,5]],"attach_2_u":0,"attach_2_m":0,"ttl":10,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[62]},{"box":[17,5,17,5],"rects":[[17,5,17,5]],"attach_2_u":0,"attach_2_m":0,"ttl":0,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[]},{"box":[16,5,16,5],"rects":[[16,5,16,5]],"attach_2_u":0,"attach_2_m":0,"ttl":22,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[59]},{"box":[14,5,14,5],"rects":[[14,5,14,5]],"attach_2_u":0,"attach_2_m":0,"ttl":3,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[]},{"box":[13,5,13,5],"rects":[[13,5,13,5]],"attach_2_u":0,"attach_2_m":0,"ttl":9,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[]}]
-mon 67 x=12 mtrack=[[13,5],[14,5],[15,5],[16,5]]
-call postmov 67 ptr=106 omx=13 omy=5 mmoved=1 seenflgs=3 can_tunnel=0 can_unlock=0 can_open=0
-ret postmov 1
-ret m_move 1
-rng rn2(5)=3 @distfleeck monmove.c:538
-call onscary 67 x=8 y=5
-ret onscary 0
-mon 66 movement=0
-call set_apparxy 66
-ret set_apparxy -
-rng rn2(5)=3 @distfleeck monmove.c:538
-call onscary 66 x=8 y=5
-ret onscary 0
-call m_move 66 after=0
-call set_apparxy 66
-ret set_apparxy -
-call mfndpos 66 flag=0x10040000
-call onscary 66 x=18 y=5
-ret onscary 0
-ret mfndpos 0
-ret m_move 4
-rng rn2(5)=1 @distfleeck monmove.c:538
-call onscary 66 x=8 y=5
-ret onscary 0
-rng rn2(4)=1 @decide_to_shapeshift mon.c:4899
-rng rn2(12)=7 @mcalcmove mon.c:1164
-rng rn2(12)=0 @mcalcmove mon.c:1164
-rng rn2(12)=4 @mcalcmove mon.c:1164
-rng rn2(12)=6 @mcalcmove mon.c:1164
-rng rn2(70)=23 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=18 @moveloop_core allmain.c:360
-sq 18 4 region={}
-sq 13 5 region={"gas":0,"glyph":4024,"ttl":8}
-sq 14 5 region={"gas":0,"glyph":4024,"ttl":2}
-sq 16 5 region={"gas":0,"glyph":4024,"ttl":21}
-sq 17 5 region={}
-sq 18 5 region={"gas":0,"glyph":4024,"ttl":9}
-level regions n=4 list=[{"box":[14,5,14,5],"rects":[[14,5,14,5]],"attach_2_u":0,"attach_2_m":0,"ttl":2,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[]},{"box":[18,5,18,5],"rects":[[18,5,18,5]],"attach_2_u":0,"attach_2_m":0,"ttl":9,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[62]},{"box":[13,5,13,5],"rects":[[13,5,13,5]],"attach_2_u":0,"attach_2_m":0,"ttl":8,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[]},{"box":[16,5,16,5],"rects":[[16,5,16,5]],"attach_2_u":0,"attach_2_m":0,"ttl":21,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[59]}]
-mon 66 movement=12
-hero moves=22 umovement=12 mon_moving=0 track={"cnt":21,"pnt":21,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
-cmd key m
-cmd key s
-rng rn2(3)=1 @create_gas_cloud region.c:1303
-sq 12 5 region={"gas":0,"glyph":4024,"ttl":5}
-level regions n=5 list=[{"box":[14,5,14,5],"rects":[[14,5,14,5]],"attach_2_u":0,"attach_2_m":0,"ttl":2,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[]},{"box":[18,5,18,5],"rects":[[18,5,18,5]],"attach_2_u":0,"attach_2_m":0,"ttl":9,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[62]},{"box":[13,5,13,5],"rects":[[13,5,13,5]],"attach_2_u":0,"attach_2_m":0,"ttl":8,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[]},{"box":[16,5,16,5],"rects":[[16,5,16,5]],"attach_2_u":0,"attach_2_m":0,"ttl":21,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[59]},{"box":[12,5,12,5],"rects":[[12,5,12,5]],"attach_2_u":0,"attach_2_m":0,"ttl":5,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[67]}]
-mon 66 movement=0
-hero umovement=0 mon_moving=1
-call set_apparxy 66
-ret set_apparxy -
-rng rn2(5)=2 @distfleeck monmove.c:538
-call onscary 66 x=8 y=5
-ret onscary 0
-call m_move 66 after=0
-call set_apparxy 66
-ret set_apparxy -
-call mfndpos 66 flag=0x10040000
-call onscary 66 x=18 y=5
-ret onscary 0
-ret mfndpos 0
-ret m_move 4
-rng rn2(5)=1 @distfleeck monmove.c:538
-call onscary 66 x=8 y=5
-ret onscary 0
-rng rn2(4)=2 @decide_to_shapeshift mon.c:4899
-rng rn2(12)=2 @mcalcmove mon.c:1164
-rng rn2(12)=3 @mcalcmove mon.c:1164
-rng rn2(12)=3 @mcalcmove mon.c:1164
-rng rn2(12)=2 @mcalcmove mon.c:1164
-rng rn2(70)=14 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=20 @moveloop_core allmain.c:360
-sq 12 5 region={"gas":0,"glyph":4024,"ttl":9}
-sq 13 5 region={"gas":0,"glyph":4024,"ttl":7}
-sq 14 5 region={"gas":0,"glyph":4024,"ttl":1}
-sq 16 5 region={"gas":0,"glyph":4024,"ttl":20}
-sq 18 5 region={"gas":0,"glyph":4024,"ttl":8}
-level regions n=5 list=[{"box":[14,5,14,5],"rects":[[14,5,14,5]],"attach_2_u":0,"attach_2_m":0,"ttl":1,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[]},{"box":[18,5,18,5],"rects":[[18,5,18,5]],"attach_2_u":0,"attach_2_m":0,"ttl":8,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[62]},{"box":[13,5,13,5],"rects":[[13,5,13,5]],"attach_2_u":0,"attach_2_m":0,"ttl":7,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[]},{"box":[16,5,16,5],"rects":[[16,5,16,5]],"attach_2_u":0,"attach_2_m":0,"ttl":20,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[59]},{"box":[12,5,12,5],"rects":[[12,5,12,5]],"attach_2_u":0,"attach_2_m":0,"ttl":9,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[67]}]
-hero moves=23 umovement=12 mon_moving=0 track={"cnt":22,"pnt":22,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
-cmd key m
-cmd key s
-rng rn2(4)=0 @decide_to_shapeshift mon.c:4899
-rng rn2(12)=7 @mcalcmove mon.c:1164
-rng rn2(12)=1 @mcalcmove mon.c:1164
-rng rn2(12)=4 @mcalcmove mon.c:1164
-rng rn2(12)=1 @mcalcmove mon.c:1164
-rng rn2(70)=65 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=2 @moveloop_core allmain.c:360
-sq 12 5 region={"gas":0,"glyph":4024,"ttl":13}
-sq 13 5 region={"gas":0,"glyph":4024,"ttl":6}
-sq 14 5 region={"gas":0,"glyph":4024,"ttl":0}
-sq 16 5 region={"gas":0,"glyph":4024,"ttl":24}
-sq 18 5 region={"gas":0,"glyph":4024,"ttl":7}
-level regions n=5 list=[{"box":[14,5,14,5],"rects":[[14,5,14,5]],"attach_2_u":0,"attach_2_m":0,"ttl":0,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[]},{"box":[18,5,18,5],"rects":[[18,5,18,5]],"attach_2_u":0,"attach_2_m":0,"ttl":7,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[62]},{"box":[13,5,13,5],"rects":[[13,5,13,5]],"attach_2_u":0,"attach_2_m":0,"ttl":6,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[]},{"box":[16,5,16,5],"rects":[[16,5,16,5]],"attach_2_u":0,"attach_2_m":0,"ttl":24,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[59]},{"box":[12,5,12,5],"rects":[[12,5,12,5]],"attach_2_u":0,"attach_2_m":0,"ttl":13,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[67]}]
-mon 66 movement=12
-hero moves=24 track={"cnt":23,"pnt":23,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
-cmd key m
-cmd key s
-mon 66 movement=0
-hero umovement=0 mon_moving=1
-call set_apparxy 66
-ret set_apparxy -
-rng rn2(5)=4 @distfleeck monmove.c:538
-call onscary 66 x=8 y=5
-ret onscary 0
-call m_move 66 after=0
-call set_apparxy 66
-ret set_apparxy -
-call mfndpos 66 flag=0x10040000
-call onscary 66 x=18 y=5
-ret onscary 0
-ret mfndpos 0
-ret m_move 4
-rng rn2(5)=4 @distfleeck monmove.c:538
-call onscary 66 x=8 y=5
-ret onscary 0
-rng rn2(4)=2 @decide_to_shapeshift mon.c:4899
-rng rn2(12)=11 @mcalcmove mon.c:1164
-rng rn2(12)=7 @mcalcmove mon.c:1164
-rng rn2(12)=2 @mcalcmove mon.c:1164
-rng rn2(12)=0 @mcalcmove mon.c:1164
-rng rn2(70)=36 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=71 @moveloop_core allmain.c:360
-sq 12 5 region={"gas":0,"glyph":4024,"ttl":17}
-sq 13 5 region={"gas":0,"glyph":4024,"ttl":5}
-sq 14 5 region={}
-sq 16 5 region={"gas":0,"glyph":4024,"ttl":23}
-sq 18 5 region={"gas":0,"glyph":4024,"ttl":6}
-level regions n=4 list=[{"box":[12,5,12,5],"rects":[[12,5,12,5]],"attach_2_u":0,"attach_2_m":0,"ttl":17,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[67]},{"box":[18,5,18,5],"rects":[[18,5,18,5]],"attach_2_u":0,"attach_2_m":0,"ttl":6,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[62]},{"box":[13,5,13,5],"rects":[[13,5,13,5]],"attach_2_u":0,"attach_2_m":0,"ttl":5,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[]},{"box":[16,5,16,5],"rects":[[16,5,16,5]],"attach_2_u":0,"attach_2_m":0,"ttl":23,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[59]}]
-mon 62 movement=12
-mon 59 movement=12
-hero moves=25 umovement=12 mon_moving=0 track={"cnt":24,"pnt":24,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
-cmd key m
-cmd key s
-mon 62 movement=0
-hero umovement=0 mon_moving=1
-call set_apparxy 62
-ret set_apparxy -
-rng rn2(5)=3 @distfleeck monmove.c:538
-call onscary 62 x=8 y=5
-ret onscary 0
-call m_move 62 after=0
-call set_apparxy 62
-ret set_apparxy -
-call mfndpos 62 flag=0x10040000
-call onscary 62 x=17 y=5
-ret onscary 0
-poss 17,5 info=0x200000
-ret mfndpos 1
-level regions n=4 list=[{"box":[12,5,12,5],"rects":[[12,5,12,5]],"attach_2_u":0,"attach_2_m":0,"ttl":17,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[67]},{"box":[18,5,18,5],"rects":[[18,5,18,5]],"attach_2_u":0,"attach_2_m":0,"ttl":6,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[]},{"box":[13,5,13,5],"rects":[[13,5,13,5]],"attach_2_u":0,"attach_2_m":0,"ttl":5,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[]},{"box":[16,5,16,5],"rects":[[16,5,16,5]],"attach_2_u":0,"attach_2_m":0,"ttl":23,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[59]}]
-mon 62 x=17 mtrack=[[18,5],[17,5],[18,5],[19,5]]
-call postmov 62 ptr=207 omx=18 omy=5 mmoved=1 seenflgs=0 can_tunnel=0 can_unlock=0 can_open=0
-ret postmov 1
-ret m_move 1
-rng rn2(5)=3 @distfleeck monmove.c:538
-call onscary 62 x=8 y=5
-ret onscary 0
-mon 59 movement=0
-call set_apparxy 59
-ret set_apparxy -
-rng rn2(5)=0 @distfleeck monmove.c:538
-call onscary 59 x=8 y=5
-ret onscary 0
-call m_move 59 after=0
-call set_apparxy 59
-ret set_apparxy -
-call mfndpos 59 flag=0x10040000
-call onscary 59 x=15 y=5
-ret onscary 0
-call onscary 59 x=17 y=5
-ret onscary 0
-poss 15,5 info=0x200000
-ret mfndpos 1
-level regions n=4 list=[{"box":[12,5,12,5],"rects":[[12,5,12,5]],"attach_2_u":0,"attach_2_m":0,"ttl":17,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[67]},{"box":[18,5,18,5],"rects":[[18,5,18,5]],"attach_2_u":0,"attach_2_m":0,"ttl":6,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[]},{"box":[13,5,13,5],"rects":[[13,5,13,5]],"attach_2_u":0,"attach_2_m":0,"ttl":5,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[]},{"box":[16,5,16,5],"rects":[[16,5,16,5]],"attach_2_u":0,"attach_2_m":0,"ttl":23,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[]}]
-mon 59 x=15 mtrack=[[16,5],[17,5],[18,5],[0,0]]
-call postmov 59 ptr=106 omx=16 omy=5 mmoved=1 seenflgs=0 can_tunnel=0 can_unlock=0 can_open=0
-ret postmov 1
-ret m_move 1
-rng rn2(5)=3 @distfleeck monmove.c:538
-call onscary 59 x=8 y=5
-ret onscary 0
-rng rn2(4)=1 @decide_to_shapeshift mon.c:4899
-rng rn2(12)=3 @mcalcmove mon.c:1164
-rng rn2(12)=2 @mcalcmove mon.c:1164
-rng rn2(12)=8 @mcalcmove mon.c:1164
-rng rn2(12)=11 @mcalcmove mon.c:1164
-rng rn2(70)=44 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=16 @moveloop_core allmain.c:360
-sq 12 5 region={"gas":0,"glyph":4024,"ttl":21}
-sq 13 5 region={"gas":0,"glyph":4024,"ttl":4}
-sq 16 5 region={"gas":0,"glyph":4024,"ttl":22}
-sq 18 5 region={"gas":0,"glyph":4024,"ttl":5}
-level regions n=4 list=[{"box":[12,5,12,5],"rects":[[12,5,12,5]],"attach_2_u":0,"attach_2_m":0,"ttl":21,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[67]},{"box":[18,5,18,5],"rects":[[18,5,18,5]],"attach_2_u":0,"attach_2_m":0,"ttl":5,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[]},{"box":[13,5,13,5],"rects":[[13,5,13,5]],"attach_2_u":0,"attach_2_m":0,"ttl":4,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[]},{"box":[16,5,16,5],"rects":[[16,5,16,5]],"attach_2_u":0,"attach_2_m":0,"ttl":22,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[]}]
-mon 66 movement=12
-hero moves=26 umovement=12 mon_moving=0 track={"cnt":25,"pnt":25,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
-cmd key m
-cmd key s
-mon 66 movement=0
-hero umovement=0 mon_moving=1
-call set_apparxy 66
-ret set_apparxy -
-rng rn2(5)=2 @distfleeck monmove.c:538
-call onscary 66 x=8 y=5
-ret onscary 0
-call m_move 66 after=0
-call set_apparxy 66
-ret set_apparxy -
-call mfndpos 66 flag=0x10040000
-call onscary 66 x=18 y=5
+call mfndpos 98 flag=0x10040000
+call onscary 98 x=18 y=5
 ret onscary 0
 poss 18,5 info=0x200000
 ret mfndpos 1
-level regions n=4 list=[{"box":[12,5,12,5],"rects":[[12,5,12,5]],"attach_2_u":0,"attach_2_m":0,"ttl":21,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[67]},{"box":[18,5,18,5],"rects":[[18,5,18,5]],"attach_2_u":0,"attach_2_m":0,"ttl":5,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[66]},{"box":[13,5,13,5],"rects":[[13,5,13,5]],"attach_2_u":0,"attach_2_m":0,"ttl":4,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[]},{"box":[16,5,16,5],"rects":[[16,5,16,5]],"attach_2_u":0,"attach_2_m":0,"ttl":22,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[]}]
-mon 66 x=18 y=5 mtrack=[[19,4],[0,0],[0,0],[0,0]]
-call postmov 66 ptr=58 omx=19 omy=4 mmoved=1 seenflgs=0 can_tunnel=0 can_unlock=0 can_open=0
+level regions n=2 list=[{"box":[18,5,18,5],"rects":[[18,5,18,5]],"attach_2_u":0,"attach_2_m":0,"ttl":20,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[98]},{"box":[14,5,14,5],"rects":[[14,5,14,5]],"attach_2_u":0,"attach_2_m":0,"ttl":23,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[]}]
+mon 98 x=18 mtrack=[[19,5],[0,0],[0,0],[0,0]]
+call postmov 98 ptr=207 omx=19 omy=5 mmoved=1 seenflgs=0 can_tunnel=0 can_unlock=0 can_open=0
 ret postmov 1
 ret m_move 1
-rng rn2(5)=0 @distfleeck monmove.c:538
-call onscary 66 x=8 y=5
+rng rn2(5)=0 @distfleeck monmove.c:539
+call onscary 98 x=8 y=5
 ret onscary 0
-rng rn2(4)=3 @decide_to_shapeshift mon.c:4899
-rng rn2(12)=6 @mcalcmove mon.c:1164
-rng rn2(12)=5 @mcalcmove mon.c:1164
-rng rn2(12)=3 @mcalcmove mon.c:1164
-rng rn2(12)=8 @mcalcmove mon.c:1164
-rng rn2(70)=49 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=51 @moveloop_core allmain.c:360
-rng rn2(31)=25 @moveloop_core allmain.c:415
-sq 12 5 region={"gas":0,"glyph":4024,"ttl":20}
-sq 13 5 region={"gas":0,"glyph":4024,"ttl":3}
-sq 16 5 region={"gas":0,"glyph":4024,"ttl":21}
-sq 18 5 region={"gas":0,"glyph":4024,"ttl":4}
-level regions n=4 list=[{"box":[12,5,12,5],"rects":[[12,5,12,5]],"attach_2_u":0,"attach_2_m":0,"ttl":20,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[67]},{"box":[18,5,18,5],"rects":[[18,5,18,5]],"attach_2_u":0,"attach_2_m":0,"ttl":4,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[66]},{"box":[13,5,13,5],"rects":[[13,5,13,5]],"attach_2_u":0,"attach_2_m":0,"ttl":3,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[]},{"box":[16,5,16,5],"rects":[[16,5,16,5]],"attach_2_u":0,"attach_2_m":0,"ttl":21,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[]}]
-hero moves=27 umovement=12 mon_moving=0 track={"cnt":26,"pnt":26,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
-cmd key m
-cmd key s
-rng rn2(4)=3 @decide_to_shapeshift mon.c:4899
-rng rn2(12)=3 @mcalcmove mon.c:1164
+rng rn2(3)=0 @create_gas_cloud region.c:1303
+rng rn2(4)=2 @decide_to_shapeshift mon.c:4922
 rng rn2(12)=9 @mcalcmove mon.c:1164
-rng rn2(12)=2 @mcalcmove mon.c:1164
-rng rn2(12)=8 @mcalcmove mon.c:1164
-rng rn2(70)=14 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=76 @moveloop_core allmain.c:360
-sq 12 5 region={"gas":0,"glyph":4024,"ttl":24}
-sq 13 5 region={"gas":0,"glyph":4024,"ttl":2}
-sq 16 5 region={"gas":0,"glyph":4024,"ttl":20}
-sq 18 5 region={"gas":0,"glyph":4024,"ttl":3}
-level regions n=4 list=[{"box":[12,5,12,5],"rects":[[12,5,12,5]],"attach_2_u":0,"attach_2_m":0,"ttl":24,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[67]},{"box":[18,5,18,5],"rects":[[18,5,18,5]],"attach_2_u":0,"attach_2_m":0,"ttl":3,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[66]},{"box":[13,5,13,5],"rects":[[13,5,13,5]],"attach_2_u":0,"attach_2_m":0,"ttl":2,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[]},{"box":[16,5,16,5],"rects":[[16,5,16,5]],"attach_2_u":0,"attach_2_m":0,"ttl":20,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[]}]
-mon 62 movement=12
-hero moves=28 track={"cnt":27,"pnt":27,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+rng rn2(12)=1 @mcalcmove mon.c:1164
+rng rn2(12)=6 @mcalcmove mon.c:1164
+rng rn2(12)=0 @mcalcmove mon.c:1164
+rng rn2(70)=54 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=34 @moveloop_core allmain.c:376
+sq 14 5 region={"gas":0,"glyph":4024,"ttl":22}
+sq 17 5 region={"gas":0,"glyph":4024,"ttl":8}
+sq 18 5 region={"gas":0,"glyph":4024,"ttl":19}
+level regions n=3 list=[{"box":[18,5,18,5],"rects":[[18,5,18,5]],"attach_2_u":0,"attach_2_m":0,"ttl":19,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[98]},{"box":[14,5,14,5],"rects":[[14,5,14,5]],"attach_2_u":0,"attach_2_m":0,"ttl":22,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[]},{"box":[17,5,17,5],"rects":[[17,5,17,5]],"attach_2_u":0,"attach_2_m":0,"ttl":8,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[96]}]
+mon 101 movement=12
+mon 96 movement=12
+hero moves=18 umovement=12 mon_moving=0 track={"cnt":17,"pnt":17,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
 cmd key m
 cmd key s
-mon 62 movement=0
+rng rn2(3)=2 @create_gas_cloud region.c:1303
+sq 13 5 region={"gas":0,"glyph":4024,"ttl":6}
+level regions n=4 list=[{"box":[18,5,18,5],"rects":[[18,5,18,5]],"attach_2_u":0,"attach_2_m":0,"ttl":19,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[98]},{"box":[14,5,14,5],"rects":[[14,5,14,5]],"attach_2_u":0,"attach_2_m":0,"ttl":22,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[]},{"box":[17,5,17,5],"rects":[[17,5,17,5]],"attach_2_u":0,"attach_2_m":0,"ttl":8,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[96]},{"box":[13,5,13,5],"rects":[[13,5,13,5]],"attach_2_u":0,"attach_2_m":0,"ttl":6,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[103]}]
+mon 101 movement=0
 hero umovement=0 mon_moving=1
-call set_apparxy 62
+call set_apparxy 101
 ret set_apparxy -
-rng rn2(5)=4 @distfleeck monmove.c:538
-call onscary 62 x=8 y=5
+rng rn2(5)=0 @distfleeck monmove.c:539
+call onscary 101 x=8 y=5
 ret onscary 0
-call m_move 62 after=0
-call set_apparxy 62
+call m_move 101 after=0
+call set_apparxy 101
 ret set_apparxy -
-call mfndpos 62 flag=0x10040000
-call onscary 62 x=16 y=5
+call mfndpos 101 flag=0x10040000
+call onscary 101 x=18 y=5
 ret onscary 0
-call onscary 62 x=18 y=5
+ret mfndpos 0
+ret m_move 4
+rng rn2(5)=1 @distfleeck monmove.c:539
+call onscary 101 x=8 y=5
+ret onscary 0
+mon 96 movement=0
+call set_apparxy 96
+ret set_apparxy -
+rng rn2(5)=4 @distfleeck monmove.c:539
+call onscary 96 x=8 y=5
+ret onscary 0
+call m_move 96 after=0
+call set_apparxy 96
+ret set_apparxy -
+call mfndpos 96 flag=0x10040000
+call onscary 96 x=16 y=5
+ret onscary 0
+call onscary 96 x=18 y=5
 ret onscary 0
 poss 16,5 info=0x200000
 ret mfndpos 1
-level regions n=4 list=[{"box":[12,5,12,5],"rects":[[12,5,12,5]],"attach_2_u":0,"attach_2_m":0,"ttl":24,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[67]},{"box":[18,5,18,5],"rects":[[18,5,18,5]],"attach_2_u":0,"attach_2_m":0,"ttl":3,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[66]},{"box":[13,5,13,5],"rects":[[13,5,13,5]],"attach_2_u":0,"attach_2_m":0,"ttl":2,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[]},{"box":[16,5,16,5],"rects":[[16,5,16,5]],"attach_2_u":0,"attach_2_m":0,"ttl":20,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[62]}]
-mon 62 x=16 mtrack=[[17,5],[18,5],[17,5],[18,5]]
-call postmov 62 ptr=207 omx=17 omy=5 mmoved=1 seenflgs=0 can_tunnel=0 can_unlock=0 can_open=0
+level regions n=4 list=[{"box":[18,5,18,5],"rects":[[18,5,18,5]],"attach_2_u":0,"attach_2_m":0,"ttl":19,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[98]},{"box":[14,5,14,5],"rects":[[14,5,14,5]],"attach_2_u":0,"attach_2_m":0,"ttl":22,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[]},{"box":[17,5,17,5],"rects":[[17,5,17,5]],"attach_2_u":0,"attach_2_m":0,"ttl":8,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[]},{"box":[13,5,13,5],"rects":[[13,5,13,5]],"attach_2_u":0,"attach_2_m":0,"ttl":6,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[103]}]
+mon 96 x=16 mtrack=[[17,5],[18,5],[0,0],[0,0]]
+call postmov 96 ptr=106 omx=17 omy=5 mmoved=1 seenflgs=0 can_tunnel=0 can_unlock=0 can_open=0
 ret postmov 1
 ret m_move 1
-rng rn2(5)=4 @distfleeck monmove.c:538
-call onscary 62 x=8 y=5
+rng rn2(5)=3 @distfleeck monmove.c:539
+call onscary 96 x=8 y=5
 ret onscary 0
-rng rn2(4)=2 @decide_to_shapeshift mon.c:4899
-rng rn2(12)=6 @mcalcmove mon.c:1164
+rng rn2(4)=1 @decide_to_shapeshift mon.c:4922
+rng rn2(12)=7 @mcalcmove mon.c:1164
 rng rn2(12)=5 @mcalcmove mon.c:1164
-rng rn2(12)=1 @mcalcmove mon.c:1164
+rng rn2(12)=7 @mcalcmove mon.c:1164
 rng rn2(12)=3 @mcalcmove mon.c:1164
-rng rn2(70)=16 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=48 @moveloop_core allmain.c:360
-sq 12 5 region={"gas":0,"glyph":4024,"ttl":23}
-sq 13 5 region={"gas":0,"glyph":4024,"ttl":1}
-sq 16 5 region={"gas":0,"glyph":4024,"ttl":19}
-sq 18 5 region={"gas":0,"glyph":4024,"ttl":2}
-level regions n=4 list=[{"box":[12,5,12,5],"rects":[[12,5,12,5]],"attach_2_u":0,"attach_2_m":0,"ttl":23,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[67]},{"box":[18,5,18,5],"rects":[[18,5,18,5]],"attach_2_u":0,"attach_2_m":0,"ttl":2,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[66]},{"box":[13,5,13,5],"rects":[[13,5,13,5]],"attach_2_u":0,"attach_2_m":0,"ttl":1,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[]},{"box":[16,5,16,5],"rects":[[16,5,16,5]],"attach_2_u":0,"attach_2_m":0,"ttl":19,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[62]}]
-mon 62 movement=12
-hero moves=29 umovement=12 mon_moving=0 track={"cnt":28,"pnt":28,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+rng rn2(70)=37 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=18 @moveloop_core allmain.c:376
+sq 13 5 region={"gas":0,"glyph":4024,"ttl":10}
+sq 14 5 region={"gas":0,"glyph":4024,"ttl":21}
+sq 17 5 region={"gas":0,"glyph":4024,"ttl":7}
+sq 18 5 region={"gas":0,"glyph":4024,"ttl":18}
+level regions n=4 list=[{"box":[18,5,18,5],"rects":[[18,5,18,5]],"attach_2_u":0,"attach_2_m":0,"ttl":18,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[98]},{"box":[14,5,14,5],"rects":[[14,5,14,5]],"attach_2_u":0,"attach_2_m":0,"ttl":21,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[]},{"box":[17,5,17,5],"rects":[[17,5,17,5]],"attach_2_u":0,"attach_2_m":0,"ttl":7,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[]},{"box":[13,5,13,5],"rects":[[13,5,13,5]],"attach_2_u":0,"attach_2_m":0,"ttl":10,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[103]}]
+hero moves=19 umovement=12 mon_moving=0 track={"cnt":18,"pnt":18,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
 cmd key m
 cmd key s
-mon 62 movement=0
+rng rn2(3)=0 @create_gas_cloud region.c:1303
+rng rn2(4)=1 @decide_to_shapeshift mon.c:4922
+rng rn2(12)=5 @mcalcmove mon.c:1164
+rng rn2(12)=9 @mcalcmove mon.c:1164
+rng rn2(12)=0 @mcalcmove mon.c:1164
+rng rn2(12)=0 @mcalcmove mon.c:1164
+rng rn2(70)=4 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(19)=3 @exercise attrib.c:509
+rng rn2(79)=60 @moveloop_core allmain.c:376
+sq 13 5 region={"gas":0,"glyph":4024,"ttl":14}
+sq 14 5 region={"gas":0,"glyph":4024,"ttl":20}
+sq 16 5 region={"gas":0,"glyph":4024,"ttl":8}
+sq 17 5 region={"gas":0,"glyph":4024,"ttl":6}
+sq 18 5 region={"gas":0,"glyph":4024,"ttl":17}
+level regions n=5 list=[{"box":[18,5,18,5],"rects":[[18,5,18,5]],"attach_2_u":0,"attach_2_m":0,"ttl":17,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[98]},{"box":[14,5,14,5],"rects":[[14,5,14,5]],"attach_2_u":0,"attach_2_m":0,"ttl":20,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[]},{"box":[17,5,17,5],"rects":[[17,5,17,5]],"attach_2_u":0,"attach_2_m":0,"ttl":6,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[]},{"box":[13,5,13,5],"rects":[[13,5,13,5]],"attach_2_u":0,"attach_2_m":0,"ttl":14,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[103]},{"box":[16,5,16,5],"rects":[[16,5,16,5]],"attach_2_u":0,"attach_2_m":0,"ttl":8,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[96]}]
+mon 98 movement=12
+mon 96 movement=12
+hero moves=20 track={"cnt":19,"pnt":19,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+cmd key m
+cmd key s
+mon 98 movement=0
 hero umovement=0 mon_moving=1
-call set_apparxy 62
+call set_apparxy 98
 ret set_apparxy -
-rng rn2(5)=2 @distfleeck monmove.c:538
-call onscary 62 x=8 y=5
+rng rn2(5)=3 @distfleeck monmove.c:539
+call onscary 98 x=8 y=5
 ret onscary 0
-call m_move 62 after=0
-call set_apparxy 62
+call m_move 98 after=0
+call set_apparxy 98
 ret set_apparxy -
-call mfndpos 62 flag=0x10040000
-call onscary 62 x=15 y=5
-ret onscary 0
-call onscary 62 x=17 y=5
+call mfndpos 98 flag=0x10040000
+call onscary 98 x=17 y=5
 ret onscary 0
 poss 17,5 info=0x200000
 ret mfndpos 1
-level regions n=4 list=[{"box":[12,5,12,5],"rects":[[12,5,12,5]],"attach_2_u":0,"attach_2_m":0,"ttl":23,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[67]},{"box":[18,5,18,5],"rects":[[18,5,18,5]],"attach_2_u":0,"attach_2_m":0,"ttl":2,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[66]},{"box":[13,5,13,5],"rects":[[13,5,13,5]],"attach_2_u":0,"attach_2_m":0,"ttl":1,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[]},{"box":[16,5,16,5],"rects":[[16,5,16,5]],"attach_2_u":0,"attach_2_m":0,"ttl":19,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[]}]
-mon 62 x=17 mtrack=[[16,5],[17,5],[18,5],[17,5]]
-call postmov 62 ptr=207 omx=16 omy=5 mmoved=1 seenflgs=0 can_tunnel=0 can_unlock=0 can_open=0
+level regions n=5 list=[{"box":[18,5,18,5],"rects":[[18,5,18,5]],"attach_2_u":0,"attach_2_m":0,"ttl":17,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[]},{"box":[14,5,14,5],"rects":[[14,5,14,5]],"attach_2_u":0,"attach_2_m":0,"ttl":20,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[]},{"box":[17,5,17,5],"rects":[[17,5,17,5]],"attach_2_u":0,"attach_2_m":0,"ttl":6,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[98]},{"box":[13,5,13,5],"rects":[[13,5,13,5]],"attach_2_u":0,"attach_2_m":0,"ttl":14,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[103]},{"box":[16,5,16,5],"rects":[[16,5,16,5]],"attach_2_u":0,"attach_2_m":0,"ttl":8,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[96]}]
+mon 98 x=17 mtrack=[[18,5],[19,5],[0,0],[0,0]]
+call postmov 98 ptr=207 omx=18 omy=5 mmoved=1 seenflgs=0 can_tunnel=0 can_unlock=0 can_open=0
 ret postmov 1
 ret m_move 1
-rng rn2(5)=3 @distfleeck monmove.c:538
-call onscary 62 x=8 y=5
+rng rn2(5)=1 @distfleeck monmove.c:539
+call onscary 98 x=8 y=5
 ret onscary 0
-rng rn2(4)=2 @decide_to_shapeshift mon.c:4899
+mon 96 movement=0
+call set_apparxy 96
+ret set_apparxy -
+rng rn2(5)=2 @distfleeck monmove.c:539
+call onscary 96 x=8 y=5
+ret onscary 0
+call m_move 96 after=0
+call set_apparxy 96
+ret set_apparxy -
+call mfndpos 96 flag=0x10040000
+call onscary 96 x=15 y=5
+ret onscary 0
+call onscary 96 x=17 y=5
+ret onscary 0
+poss 15,5 info=0x200000
+ret mfndpos 1
+level regions n=5 list=[{"box":[18,5,18,5],"rects":[[18,5,18,5]],"attach_2_u":0,"attach_2_m":0,"ttl":17,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[]},{"box":[14,5,14,5],"rects":[[14,5,14,5]],"attach_2_u":0,"attach_2_m":0,"ttl":20,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[]},{"box":[17,5,17,5],"rects":[[17,5,17,5]],"attach_2_u":0,"attach_2_m":0,"ttl":6,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[98]},{"box":[13,5,13,5],"rects":[[13,5,13,5]],"attach_2_u":0,"attach_2_m":0,"ttl":14,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[103]},{"box":[16,5,16,5],"rects":[[16,5,16,5]],"attach_2_u":0,"attach_2_m":0,"ttl":8,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[]}]
+mon 96 x=15 mtrack=[[16,5],[17,5],[18,5],[0,0]]
+call postmov 96 ptr=106 omx=16 omy=5 mmoved=1 seenflgs=0 can_tunnel=0 can_unlock=0 can_open=0
+ret postmov 1
+ret m_move 1
+rng rn2(5)=0 @distfleeck monmove.c:539
+call onscary 96 x=8 y=5
+ret onscary 0
+rng rn2(4)=0 @decide_to_shapeshift mon.c:4922
+rng rn2(12)=4 @mcalcmove mon.c:1164
+rng rn2(12)=6 @mcalcmove mon.c:1164
+rng rn2(12)=3 @mcalcmove mon.c:1164
+rng rn2(12)=6 @mcalcmove mon.c:1164
+rng rn2(70)=59 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=57 @moveloop_core allmain.c:376
+sq 13 5 region={"gas":0,"glyph":4024,"ttl":18}
+sq 14 5 region={"gas":0,"glyph":4024,"ttl":19}
+sq 16 5 region={"gas":0,"glyph":4024,"ttl":7}
+sq 17 5 region={"gas":0,"glyph":4024,"ttl":5}
+sq 18 5 region={"gas":0,"glyph":4024,"ttl":16}
+level regions n=5 list=[{"box":[18,5,18,5],"rects":[[18,5,18,5]],"attach_2_u":0,"attach_2_m":0,"ttl":16,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[]},{"box":[14,5,14,5],"rects":[[14,5,14,5]],"attach_2_u":0,"attach_2_m":0,"ttl":19,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[]},{"box":[17,5,17,5],"rects":[[17,5,17,5]],"attach_2_u":0,"attach_2_m":0,"ttl":5,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[98]},{"box":[13,5,13,5],"rects":[[13,5,13,5]],"attach_2_u":0,"attach_2_m":0,"ttl":18,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[103]},{"box":[16,5,16,5],"rects":[[16,5,16,5]],"attach_2_u":0,"attach_2_m":0,"ttl":7,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[]}]
+hero moves=21 umovement=12 mon_moving=0 track={"cnt":20,"pnt":20,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+cmd key m
+cmd key s
+rng rn2(4)=3 @decide_to_shapeshift mon.c:4922
+rng rn2(12)=2 @mcalcmove mon.c:1164
+rng rn2(12)=2 @mcalcmove mon.c:1164
+rng rn2(12)=3 @mcalcmove mon.c:1164
+rng rn2(12)=3 @mcalcmove mon.c:1164
+rng rn2(70)=28 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=43 @moveloop_core allmain.c:376
+sq 13 5 region={"gas":0,"glyph":4024,"ttl":22}
+sq 14 5 region={"gas":0,"glyph":4024,"ttl":18}
+sq 16 5 region={"gas":0,"glyph":4024,"ttl":6}
+sq 17 5 region={"gas":0,"glyph":4024,"ttl":4}
+sq 18 5 region={"gas":0,"glyph":4024,"ttl":15}
+level regions n=5 list=[{"box":[18,5,18,5],"rects":[[18,5,18,5]],"attach_2_u":0,"attach_2_m":0,"ttl":15,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[]},{"box":[14,5,14,5],"rects":[[14,5,14,5]],"attach_2_u":0,"attach_2_m":0,"ttl":18,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[]},{"box":[17,5,17,5],"rects":[[17,5,17,5]],"attach_2_u":0,"attach_2_m":0,"ttl":4,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[98]},{"box":[13,5,13,5],"rects":[[13,5,13,5]],"attach_2_u":0,"attach_2_m":0,"ttl":22,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[103]},{"box":[16,5,16,5],"rects":[[16,5,16,5]],"attach_2_u":0,"attach_2_m":0,"ttl":6,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[]}]
+mon 101 movement=12
+hero moves=22 track={"cnt":21,"pnt":21,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+cmd key m
+cmd key s
+mon 101 movement=0
+hero umovement=0 mon_moving=1
+call set_apparxy 101
+ret set_apparxy -
+rng rn2(5)=2 @distfleeck monmove.c:539
+call onscary 101 x=8 y=5
+ret onscary 0
+call m_move 101 after=0
+call set_apparxy 101
+ret set_apparxy -
+call mfndpos 101 flag=0x10040000
+call onscary 101 x=18 y=5
+ret onscary 0
+poss 18,5 info=0x200000
+ret mfndpos 1
+level regions n=5 list=[{"box":[18,5,18,5],"rects":[[18,5,18,5]],"attach_2_u":0,"attach_2_m":0,"ttl":15,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[101]},{"box":[14,5,14,5],"rects":[[14,5,14,5]],"attach_2_u":0,"attach_2_m":0,"ttl":18,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[]},{"box":[17,5,17,5],"rects":[[17,5,17,5]],"attach_2_u":0,"attach_2_m":0,"ttl":4,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[98]},{"box":[13,5,13,5],"rects":[[13,5,13,5]],"attach_2_u":0,"attach_2_m":0,"ttl":22,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[103]},{"box":[16,5,16,5],"rects":[[16,5,16,5]],"attach_2_u":0,"attach_2_m":0,"ttl":6,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[]}]
+mon 101 x=18 y=5 mtrack=[[19,4],[0,0],[0,0],[0,0]]
+call postmov 101 ptr=58 omx=19 omy=4 mmoved=1 seenflgs=0 can_tunnel=0 can_unlock=0 can_open=0
+ret postmov 1
+ret m_move 1
+rng rn2(5)=2 @distfleeck monmove.c:539
+call onscary 101 x=8 y=5
+ret onscary 0
+rng rn2(4)=3 @decide_to_shapeshift mon.c:4922
+rng rn2(12)=1 @mcalcmove mon.c:1164
+rng rn2(12)=4 @mcalcmove mon.c:1164
+rng rn2(12)=1 @mcalcmove mon.c:1164
+rng rn2(12)=7 @mcalcmove mon.c:1164
+rng rn2(70)=59 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=32 @moveloop_core allmain.c:376
+sq 13 5 region={"gas":0,"glyph":4024,"ttl":21}
+sq 14 5 region={"gas":0,"glyph":4024,"ttl":17}
+sq 16 5 region={"gas":0,"glyph":4024,"ttl":5}
+sq 17 5 region={"gas":0,"glyph":4024,"ttl":3}
+sq 18 5 region={"gas":0,"glyph":4024,"ttl":14}
+level regions n=5 list=[{"box":[18,5,18,5],"rects":[[18,5,18,5]],"attach_2_u":0,"attach_2_m":0,"ttl":14,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[101]},{"box":[14,5,14,5],"rects":[[14,5,14,5]],"attach_2_u":0,"attach_2_m":0,"ttl":17,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[]},{"box":[17,5,17,5],"rects":[[17,5,17,5]],"attach_2_u":0,"attach_2_m":0,"ttl":3,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[98]},{"box":[13,5,13,5],"rects":[[13,5,13,5]],"attach_2_u":0,"attach_2_m":0,"ttl":21,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[103]},{"box":[16,5,16,5],"rects":[[16,5,16,5]],"attach_2_u":0,"attach_2_m":0,"ttl":5,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[]}]
+mon 98 movement=12
+hero moves=23 umovement=12 mon_moving=0 track={"cnt":22,"pnt":22,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+cmd key m
+cmd key s
+mon 98 movement=0
+hero umovement=0 mon_moving=1
+call set_apparxy 98
+ret set_apparxy -
+rng rn2(5)=4 @distfleeck monmove.c:539
+call onscary 98 x=8 y=5
+ret onscary 0
+call m_move 98 after=0
+call set_apparxy 98
+ret set_apparxy -
+call mfndpos 98 flag=0x10040000
+call onscary 98 x=16 y=5
+ret onscary 0
+call onscary 98 x=18 y=5
+ret onscary 0
+poss 16,5 info=0x200000
+ret mfndpos 1
+level regions n=5 list=[{"box":[18,5,18,5],"rects":[[18,5,18,5]],"attach_2_u":0,"attach_2_m":0,"ttl":14,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[101]},{"box":[14,5,14,5],"rects":[[14,5,14,5]],"attach_2_u":0,"attach_2_m":0,"ttl":17,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[]},{"box":[17,5,17,5],"rects":[[17,5,17,5]],"attach_2_u":0,"attach_2_m":0,"ttl":3,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[]},{"box":[13,5,13,5],"rects":[[13,5,13,5]],"attach_2_u":0,"attach_2_m":0,"ttl":21,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[103]},{"box":[16,5,16,5],"rects":[[16,5,16,5]],"attach_2_u":0,"attach_2_m":0,"ttl":5,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[98]}]
+mon 98 x=16 mtrack=[[17,5],[18,5],[19,5],[0,0]]
+call postmov 98 ptr=207 omx=17 omy=5 mmoved=1 seenflgs=0 can_tunnel=0 can_unlock=0 can_open=0
+ret postmov 1
+ret m_move 1
+rng rn2(5)=1 @distfleeck monmove.c:539
+call onscary 98 x=8 y=5
+ret onscary 0
+rng rn2(4)=3 @decide_to_shapeshift mon.c:4922
+rng rn2(12)=7 @mcalcmove mon.c:1164
+rng rn2(12)=2 @mcalcmove mon.c:1164
+rng rn2(12)=0 @mcalcmove mon.c:1164
+rng rn2(12)=0 @mcalcmove mon.c:1164
+rng rn2(70)=47 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=57 @moveloop_core allmain.c:376
+sq 13 5 region={"gas":0,"glyph":4024,"ttl":20}
+sq 14 5 region={"gas":0,"glyph":4024,"ttl":16}
+sq 16 5 region={"gas":0,"glyph":4024,"ttl":4}
+sq 17 5 region={"gas":0,"glyph":4024,"ttl":2}
+sq 18 5 region={"gas":0,"glyph":4024,"ttl":13}
+level regions n=5 list=[{"box":[18,5,18,5],"rects":[[18,5,18,5]],"attach_2_u":0,"attach_2_m":0,"ttl":13,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[101]},{"box":[14,5,14,5],"rects":[[14,5,14,5]],"attach_2_u":0,"attach_2_m":0,"ttl":16,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[]},{"box":[17,5,17,5],"rects":[[17,5,17,5]],"attach_2_u":0,"attach_2_m":0,"ttl":2,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[]},{"box":[13,5,13,5],"rects":[[13,5,13,5]],"attach_2_u":0,"attach_2_m":0,"ttl":20,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[103]},{"box":[16,5,16,5],"rects":[[16,5,16,5]],"attach_2_u":0,"attach_2_m":0,"ttl":4,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[98]}]
+mon 101 movement=12
+mon 98 movement=12
+mon 96 movement=12
+hero moves=24 umovement=12 mon_moving=0 track={"cnt":23,"pnt":23,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+cmd key m
+cmd key s
+mon 101 movement=0
+hero umovement=0 mon_moving=1
+call set_apparxy 101
+ret set_apparxy -
+rng rn2(5)=3 @distfleeck monmove.c:539
+call onscary 101 x=8 y=5
+ret onscary 0
+call m_move 101 after=0
+call set_apparxy 101
+ret set_apparxy -
+call mfndpos 101 flag=0x10040000
+call onscary 101 x=17 y=5
+ret onscary 0
+poss 17,5 info=0x200000
+ret mfndpos 1
+level regions n=5 list=[{"box":[18,5,18,5],"rects":[[18,5,18,5]],"attach_2_u":0,"attach_2_m":0,"ttl":13,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[]},{"box":[14,5,14,5],"rects":[[14,5,14,5]],"attach_2_u":0,"attach_2_m":0,"ttl":16,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[]},{"box":[17,5,17,5],"rects":[[17,5,17,5]],"attach_2_u":0,"attach_2_m":0,"ttl":2,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[101]},{"box":[13,5,13,5],"rects":[[13,5,13,5]],"attach_2_u":0,"attach_2_m":0,"ttl":20,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[103]},{"box":[16,5,16,5],"rects":[[16,5,16,5]],"attach_2_u":0,"attach_2_m":0,"ttl":4,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[98]}]
+mon 101 x=17 mtrack=[[18,5],[19,4],[0,0],[0,0]]
+call postmov 101 ptr=58 omx=18 omy=5 mmoved=1 seenflgs=0 can_tunnel=0 can_unlock=0 can_open=0
+ret postmov 1
+ret m_move 1
+rng rn2(5)=0 @distfleeck monmove.c:539
+call onscary 101 x=8 y=5
+ret onscary 0
+mon 98 movement=0
+call set_apparxy 98
+ret set_apparxy -
+rng rn2(5)=3 @distfleeck monmove.c:539
+call onscary 98 x=8 y=5
+ret onscary 0
+call m_move 98 after=0
+call set_apparxy 98
+ret set_apparxy -
+call mfndpos 98 flag=0x10040000
+call onscary 98 x=15 y=5
+ret onscary 0
+call onscary 98 x=17 y=5
+ret onscary 0
+ret mfndpos 0
+ret m_move 4
+rng rn2(5)=1 @distfleeck monmove.c:539
+call onscary 98 x=8 y=5
+ret onscary 0
+mon 96 movement=0
+call set_apparxy 96
+ret set_apparxy -
+rng rn2(5)=4 @distfleeck monmove.c:539
+call onscary 96 x=8 y=5
+ret onscary 0
+call m_move 96 after=0
+call set_apparxy 96
+ret set_apparxy -
+rng rn2(2)=0 @linedup mthrowu.c:1369
+call mfndpos 96 flag=0x10040000
+call onscary 96 x=14 y=5
+ret onscary 0
+call onscary 96 x=16 y=5
+ret onscary 0
+poss 14,5 info=0x200000
+ret mfndpos 1
+level regions n=5 list=[{"box":[18,5,18,5],"rects":[[18,5,18,5]],"attach_2_u":0,"attach_2_m":0,"ttl":13,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[]},{"box":[14,5,14,5],"rects":[[14,5,14,5]],"attach_2_u":0,"attach_2_m":0,"ttl":16,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[96]},{"box":[17,5,17,5],"rects":[[17,5,17,5]],"attach_2_u":0,"attach_2_m":0,"ttl":2,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[101]},{"box":[13,5,13,5],"rects":[[13,5,13,5]],"attach_2_u":0,"attach_2_m":0,"ttl":20,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[103]},{"box":[16,5,16,5],"rects":[[16,5,16,5]],"attach_2_u":0,"attach_2_m":0,"ttl":4,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[98]}]
+mon 96 x=14 mtrack=[[15,5],[16,5],[17,5],[18,5]]
+call postmov 96 ptr=106 omx=15 omy=5 mmoved=1 seenflgs=0 can_tunnel=0 can_unlock=0 can_open=0
+ret postmov 1
+ret m_move 1
+rng rn2(5)=2 @distfleeck monmove.c:539
+call onscary 96 x=8 y=5
+ret onscary 0
+rng rn2(4)=3 @decide_to_shapeshift mon.c:4922
+rng rn2(12)=8 @mcalcmove mon.c:1164
+rng rn2(12)=9 @mcalcmove mon.c:1164
+rng rn2(12)=7 @mcalcmove mon.c:1164
+rng rn2(12)=9 @mcalcmove mon.c:1164
+rng rn2(70)=21 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=44 @moveloop_core allmain.c:376
+sq 13 5 region={"gas":0,"glyph":4024,"ttl":24}
+sq 14 5 region={"gas":0,"glyph":4024,"ttl":20}
+sq 16 5 region={"gas":0,"glyph":4024,"ttl":3}
+sq 17 5 region={"gas":0,"glyph":4024,"ttl":1}
+sq 18 5 region={"gas":0,"glyph":4024,"ttl":12}
+level regions n=5 list=[{"box":[18,5,18,5],"rects":[[18,5,18,5]],"attach_2_u":0,"attach_2_m":0,"ttl":12,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[]},{"box":[14,5,14,5],"rects":[[14,5,14,5]],"attach_2_u":0,"attach_2_m":0,"ttl":20,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[96]},{"box":[17,5,17,5],"rects":[[17,5,17,5]],"attach_2_u":0,"attach_2_m":0,"ttl":1,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[101]},{"box":[13,5,13,5],"rects":[[13,5,13,5]],"attach_2_u":0,"attach_2_m":0,"ttl":24,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[103]},{"box":[16,5,16,5],"rects":[[16,5,16,5]],"attach_2_u":0,"attach_2_m":0,"ttl":3,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[98]}]
+hero moves=25 umovement=12 mon_moving=0 track={"cnt":24,"pnt":24,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+cmd key m
+cmd key s
+rng rn2(4)=1 @decide_to_shapeshift mon.c:4922
+rng rn2(12)=3 @mcalcmove mon.c:1164
+rng rn2(12)=8 @mcalcmove mon.c:1164
+rng rn2(12)=11 @mcalcmove mon.c:1164
+rng rn2(12)=8 @mcalcmove mon.c:1164
+rng rn2(70)=19 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=56 @moveloop_core allmain.c:376
+sq 13 5 region={"gas":0,"glyph":4024,"ttl":23}
+sq 14 5 region={"gas":0,"glyph":4024,"ttl":24}
+sq 16 5 region={"gas":0,"glyph":4024,"ttl":2}
+sq 17 5 region={"gas":0,"glyph":4024,"ttl":0}
+sq 18 5 region={"gas":0,"glyph":4024,"ttl":11}
+level regions n=5 list=[{"box":[18,5,18,5],"rects":[[18,5,18,5]],"attach_2_u":0,"attach_2_m":0,"ttl":11,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[]},{"box":[14,5,14,5],"rects":[[14,5,14,5]],"attach_2_u":0,"attach_2_m":0,"ttl":24,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[96]},{"box":[17,5,17,5],"rects":[[17,5,17,5]],"attach_2_u":0,"attach_2_m":0,"ttl":0,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[101]},{"box":[13,5,13,5],"rects":[[13,5,13,5]],"attach_2_u":0,"attach_2_m":0,"ttl":23,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[103]},{"box":[16,5,16,5],"rects":[[16,5,16,5]],"attach_2_u":0,"attach_2_m":0,"ttl":2,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[98]}]
+hero moves=26 track={"cnt":25,"pnt":25,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+cmd key m
+cmd key s
+rng rn2(4)=3 @decide_to_shapeshift mon.c:4922
+rng rn2(12)=9 @mcalcmove mon.c:1164
+rng rn2(12)=2 @mcalcmove mon.c:1164
+rng rn2(12)=8 @mcalcmove mon.c:1164
+rng rn2(12)=2 @mcalcmove mon.c:1164
+rng rn2(70)=10 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=37 @moveloop_core allmain.c:376
+rng rn2(31)=20 @moveloop_core allmain.c:431
+sq 13 5 region={"gas":0,"glyph":4024,"ttl":22}
+sq 14 5 region={"gas":0,"glyph":4024,"ttl":23}
+sq 16 5 region={"gas":0,"glyph":4024,"ttl":1}
+sq 17 5 region={}
+sq 18 5 region={"gas":0,"glyph":4024,"ttl":10}
+level regions n=4 list=[{"box":[18,5,18,5],"rects":[[18,5,18,5]],"attach_2_u":0,"attach_2_m":0,"ttl":10,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[]},{"box":[14,5,14,5],"rects":[[14,5,14,5]],"attach_2_u":0,"attach_2_m":0,"ttl":23,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[96]},{"box":[16,5,16,5],"rects":[[16,5,16,5]],"attach_2_u":0,"attach_2_m":0,"ttl":1,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[98]},{"box":[13,5,13,5],"rects":[[13,5,13,5]],"attach_2_u":0,"attach_2_m":0,"ttl":22,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[103]}]
+mon 101 movement=12
+hero moves=27 track={"cnt":26,"pnt":26,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+cmd key m
+cmd key s
+mon 101 movement=0
+hero umovement=0 mon_moving=1
+call set_apparxy 101
+ret set_apparxy -
+rng rn2(5)=0 @distfleeck monmove.c:539
+call onscary 101 x=8 y=5
+ret onscary 0
+call m_move 101 after=0
+call set_apparxy 101
+ret set_apparxy -
+call mfndpos 101 flag=0x10040000
+call onscary 101 x=16 y=5
+ret onscary 0
+call onscary 101 x=18 y=5
+ret onscary 0
+poss 18,5 info=0x200000
+ret mfndpos 1
+level regions n=4 list=[{"box":[18,5,18,5],"rects":[[18,5,18,5]],"attach_2_u":0,"attach_2_m":0,"ttl":10,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[101]},{"box":[14,5,14,5],"rects":[[14,5,14,5]],"attach_2_u":0,"attach_2_m":0,"ttl":23,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[96]},{"box":[16,5,16,5],"rects":[[16,5,16,5]],"attach_2_u":0,"attach_2_m":0,"ttl":1,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[98]},{"box":[13,5,13,5],"rects":[[13,5,13,5]],"attach_2_u":0,"attach_2_m":0,"ttl":22,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[103]}]
+mon 101 x=18 mtrack=[[17,5],[18,5],[19,4],[0,0]]
+call postmov 101 ptr=58 omx=17 omy=5 mmoved=1 seenflgs=0 can_tunnel=0 can_unlock=0 can_open=0
+ret postmov 1
+ret m_move 1
+rng rn2(5)=0 @distfleeck monmove.c:539
+call onscary 101 x=8 y=5
+ret onscary 0
+rng rn2(4)=1 @decide_to_shapeshift mon.c:4922
+rng rn2(12)=1 @mcalcmove mon.c:1164
+rng rn2(12)=3 @mcalcmove mon.c:1164
+rng rn2(12)=4 @mcalcmove mon.c:1164
+rng rn2(12)=2 @mcalcmove mon.c:1164
+rng rn2(70)=32 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=71 @moveloop_core allmain.c:376
+sq 13 5 region={"gas":0,"glyph":4024,"ttl":21}
+sq 14 5 region={"gas":0,"glyph":4024,"ttl":22}
+sq 16 5 region={"gas":0,"glyph":4024,"ttl":0}
+sq 18 5 region={"gas":0,"glyph":4024,"ttl":9}
+level regions n=4 list=[{"box":[18,5,18,5],"rects":[[18,5,18,5]],"attach_2_u":0,"attach_2_m":0,"ttl":9,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[101]},{"box":[14,5,14,5],"rects":[[14,5,14,5]],"attach_2_u":0,"attach_2_m":0,"ttl":22,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[96]},{"box":[16,5,16,5],"rects":[[16,5,16,5]],"attach_2_u":0,"attach_2_m":0,"ttl":0,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[98]},{"box":[13,5,13,5],"rects":[[13,5,13,5]],"attach_2_u":0,"attach_2_m":0,"ttl":21,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[103]}]
+hero moves=28 umovement=12 mon_moving=0 track={"cnt":27,"pnt":27,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+cmd key m
+cmd key s
+rng rn2(4)=2 @decide_to_shapeshift mon.c:4922
 rng rn2(12)=10 @mcalcmove mon.c:1164
 rng rn2(12)=2 @mcalcmove mon.c:1164
 rng rn2(12)=1 @mcalcmove mon.c:1164
 rng rn2(12)=0 @mcalcmove mon.c:1164
-rng rn2(70)=45 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(19)=16 @exercise attrib.c:509
-rng rn2(79)=17 @moveloop_core allmain.c:360
-sq 12 5 region={"gas":0,"glyph":4024,"ttl":22}
-sq 13 5 region={"gas":0,"glyph":4024,"ttl":0}
-sq 16 5 region={"gas":0,"glyph":4024,"ttl":18}
-sq 18 5 region={"gas":0,"glyph":4024,"ttl":1}
-level regions n=4 list=[{"box":[12,5,12,5],"rects":[[12,5,12,5]],"attach_2_u":0,"attach_2_m":0,"ttl":22,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[67]},{"box":[18,5,18,5],"rects":[[18,5,18,5]],"attach_2_u":0,"attach_2_m":0,"ttl":1,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[66]},{"box":[13,5,13,5],"rects":[[13,5,13,5]],"attach_2_u":0,"attach_2_m":0,"ttl":0,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[]},{"box":[16,5,16,5],"rects":[[16,5,16,5]],"attach_2_u":0,"attach_2_m":0,"ttl":18,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[]}]
-mon 66 movement=12
-mon 62 movement=12
-mon 59 movement=12
-hero moves=30 umovement=12 mon_moving=0 track={"cnt":29,"pnt":29,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+rng rn2(70)=45 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=45 @moveloop_core allmain.c:376
+sq 13 5 region={"gas":0,"glyph":4024,"ttl":20}
+sq 14 5 region={"gas":0,"glyph":4024,"ttl":21}
+sq 16 5 region={}
+sq 18 5 region={"gas":0,"glyph":4024,"ttl":8}
+level regions n=3 list=[{"box":[18,5,18,5],"rects":[[18,5,18,5]],"attach_2_u":0,"attach_2_m":0,"ttl":8,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[101]},{"box":[14,5,14,5],"rects":[[14,5,14,5]],"attach_2_u":0,"attach_2_m":0,"ttl":21,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[96]},{"box":[13,5,13,5],"rects":[[13,5,13,5]],"attach_2_u":0,"attach_2_m":0,"ttl":20,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[103]}]
+mon 101 movement=12
+mon 98 movement=12
+mon 96 movement=12
+hero moves=29 track={"cnt":28,"pnt":28,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
 cmd key m
 cmd key s
-mon 66 movement=0
+mon 101 movement=0
 hero umovement=0 mon_moving=1
-call set_apparxy 66
+call set_apparxy 101
 ret set_apparxy -
-rng rn2(5)=2 @distfleeck monmove.c:538
-call onscary 66 x=8 y=5
+rng rn2(5)=4 @distfleeck monmove.c:539
+call onscary 101 x=8 y=5
 ret onscary 0
-call m_move 66 after=0
-call set_apparxy 66
+call m_move 101 after=0
+call set_apparxy 101
 ret set_apparxy -
-call mfndpos 66 flag=0x10040000
-call onscary 66 x=17 y=5
+call mfndpos 101 flag=0x10040000
+call onscary 101 x=17 y=5
 ret onscary 0
-ret mfndpos 0
-ret m_move 4
-rng rn2(5)=2 @distfleeck monmove.c:538
-call onscary 66 x=8 y=5
-ret onscary 0
-mon 62 movement=0
-call set_apparxy 62
-ret set_apparxy -
-rng rn2(5)=3 @distfleeck monmove.c:538
-call onscary 62 x=8 y=5
-ret onscary 0
-call m_move 62 after=0
-call set_apparxy 62
-ret set_apparxy -
-call mfndpos 62 flag=0x10040000
-call onscary 62 x=16 y=5
-ret onscary 0
-call onscary 62 x=18 y=5
-ret onscary 0
-poss 16,5 info=0x200000
+poss 17,5 info=0x200000
 ret mfndpos 1
-level regions n=4 list=[{"box":[12,5,12,5],"rects":[[12,5,12,5]],"attach_2_u":0,"attach_2_m":0,"ttl":22,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[67]},{"box":[18,5,18,5],"rects":[[18,5,18,5]],"attach_2_u":0,"attach_2_m":0,"ttl":1,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[66]},{"box":[13,5,13,5],"rects":[[13,5,13,5]],"attach_2_u":0,"attach_2_m":0,"ttl":0,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[]},{"box":[16,5,16,5],"rects":[[16,5,16,5]],"attach_2_u":0,"attach_2_m":0,"ttl":18,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[62]}]
-mon 62 x=16 mtrack=[[17,5],[16,5],[17,5],[18,5]]
-call postmov 62 ptr=207 omx=17 omy=5 mmoved=1 seenflgs=0 can_tunnel=0 can_unlock=0 can_open=0
+level regions n=3 list=[{"box":[18,5,18,5],"rects":[[18,5,18,5]],"attach_2_u":0,"attach_2_m":0,"ttl":8,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[]},{"box":[14,5,14,5],"rects":[[14,5,14,5]],"attach_2_u":0,"attach_2_m":0,"ttl":21,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[96]},{"box":[13,5,13,5],"rects":[[13,5,13,5]],"attach_2_u":0,"attach_2_m":0,"ttl":20,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[103]}]
+mon 101 x=17 mtrack=[[18,5],[17,5],[18,5],[19,4]]
+call postmov 101 ptr=58 omx=18 omy=5 mmoved=1 seenflgs=0 can_tunnel=0 can_unlock=0 can_open=0
 ret postmov 1
 ret m_move 1
-rng rn2(5)=2 @distfleeck monmove.c:538
-call onscary 62 x=8 y=5
+rng rn2(5)=2 @distfleeck monmove.c:539
+call onscary 101 x=8 y=5
 ret onscary 0
-mon 59 movement=0
-call set_apparxy 59
+mon 98 movement=0
+call set_apparxy 98
 ret set_apparxy -
-rng rn2(5)=4 @distfleeck monmove.c:538
-call onscary 59 x=8 y=5
+rng rn2(5)=2 @distfleeck monmove.c:539
+call onscary 98 x=8 y=5
 ret onscary 0
-call m_move 59 after=0
-call set_apparxy 59
+call m_move 98 after=0
+call set_apparxy 98
+ret set_apparxy -
+call mfndpos 98 flag=0x10040000
+call onscary 98 x=15 y=5
+ret onscary 0
+call onscary 98 x=17 y=5
+ret onscary 0
+poss 15,5 info=0x200000
+ret mfndpos 1
+mon 98 x=15 mtrack=[[16,5],[17,5],[18,5],[19,5]]
+call postmov 98 ptr=207 omx=16 omy=5 mmoved=1 seenflgs=0 can_tunnel=0 can_unlock=0 can_open=0
+ret postmov 1
+ret m_move 1
+rng rn2(5)=3 @distfleeck monmove.c:539
+call onscary 98 x=8 y=5
+ret onscary 0
+mon 96 movement=0
+call set_apparxy 96
+ret set_apparxy -
+rng rn2(5)=2 @distfleeck monmove.c:539
+call onscary 96 x=8 y=5
+ret onscary 0
+call m_move 96 after=0
+call set_apparxy 96
 ret set_apparxy -
 rng rn2(2)=0 @linedup mthrowu.c:1369
-call mfndpos 59 flag=0x10040000
-call onscary 59 x=14 y=5
+call mfndpos 96 flag=0x10040000
+call onscary 96 x=13 y=4
 ret onscary 0
-call onscary 59 x=16 y=5
+call onscary 96 x=13 y=5
 ret onscary 0
-poss 14,5 info=0x200000
-ret mfndpos 1
-mon 59 x=14 mtrack=[[15,5],[16,5],[17,5],[18,5]]
-call postmov 59 ptr=106 omx=15 omy=5 mmoved=1 seenflgs=0 can_tunnel=0 can_unlock=0 can_open=0
+call onscary 96 x=13 y=6
+ret onscary 0
+call onscary 96 x=14 y=4
+ret onscary 0
+call onscary 96 x=14 y=6
+ret onscary 0
+call onscary 96 x=15 y=5
+ret onscary 0
+poss 13,4 info=0x0
+poss 13,6 info=0x0
+poss 14,4 info=0x0
+poss 14,6 info=0x0
+ret mfndpos 4
+level regions n=3 list=[{"box":[18,5,18,5],"rects":[[18,5,18,5]],"attach_2_u":0,"attach_2_m":0,"ttl":8,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[]},{"box":[14,5,14,5],"rects":[[14,5,14,5]],"attach_2_u":0,"attach_2_m":0,"ttl":21,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[]},{"box":[13,5,13,5],"rects":[[13,5,13,5]],"attach_2_u":0,"attach_2_m":0,"ttl":20,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[103]}]
+mon 96 x=13 y=4 mtrack=[[14,5],[15,5],[16,5],[17,5]]
+call postmov 96 ptr=106 omx=14 omy=5 mmoved=1 seenflgs=0 can_tunnel=0 can_unlock=0 can_open=0
+mon 96 meverseen=1
 ret postmov 1
 ret m_move 1
-rng rn2(5)=2 @distfleeck monmove.c:538
-call onscary 59 x=8 y=5
+rng rn2(5)=3 @distfleeck monmove.c:539
+call onscary 96 x=8 y=5
 ret onscary 0
-rng rn2(4)=1 @decide_to_shapeshift mon.c:4899
+rng rn2(4)=0 @decide_to_shapeshift mon.c:4922
+rng rn2(12)=9 @mcalcmove mon.c:1164
 rng rn2(12)=5 @mcalcmove mon.c:1164
 rng rn2(12)=6 @mcalcmove mon.c:1164
 rng rn2(12)=10 @mcalcmove mon.c:1164
-rng rn2(12)=10 @mcalcmove mon.c:1164
-rng rn2(70)=14 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=13 @moveloop_core allmain.c:360
-sq 12 5 region={"gas":0,"glyph":4024,"ttl":21}
-sq 13 5 region={}
-sq 16 5 region={"gas":0,"glyph":4024,"ttl":17}
-sq 18 5 region={"gas":0,"glyph":4024,"ttl":0}
-level regions n=3 list=[{"box":[12,5,12,5],"rects":[[12,5,12,5]],"attach_2_u":0,"attach_2_m":0,"ttl":21,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[67]},{"box":[18,5,18,5],"rects":[[18,5,18,5]],"attach_2_u":0,"attach_2_m":0,"ttl":0,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[66]},{"box":[16,5,16,5],"rects":[[16,5,16,5]],"attach_2_u":0,"attach_2_m":0,"ttl":17,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[62]}]
-hero moves=31 umovement=12 mon_moving=0 track={"cnt":30,"pnt":30,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+rng rn2(70)=10 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(19)=7 @exercise attrib.c:509
+rng rn2(79)=13 @moveloop_core allmain.c:376
+sq 13 5 region={"gas":0,"glyph":4024,"ttl":24}
+sq 14 5 region={"gas":0,"glyph":4024,"ttl":20}
+sq 18 5 region={"gas":0,"glyph":4024,"ttl":7}
+level regions n=3 list=[{"box":[18,5,18,5],"rects":[[18,5,18,5]],"attach_2_u":0,"attach_2_m":0,"ttl":7,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[]},{"box":[14,5,14,5],"rects":[[14,5,14,5]],"attach_2_u":0,"attach_2_m":0,"ttl":20,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[]},{"box":[13,5,13,5],"rects":[[13,5,13,5]],"attach_2_u":0,"attach_2_m":0,"ttl":24,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[103]}]
+hero moves=30 umovement=12 mon_moving=0 track={"cnt":29,"pnt":29,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}
+cmd key m
+cmd key s
+rng rn2(3)=1 @create_gas_cloud region.c:1303
+rng rn2(4)=0 @decide_to_shapeshift mon.c:4922
+rng rn2(12)=5 @mcalcmove mon.c:1164
+rng rn2(12)=9 @mcalcmove mon.c:1164
+rng rn2(12)=4 @mcalcmove mon.c:1164
+rng rn2(12)=9 @mcalcmove mon.c:1164
+rng rn2(70)=22 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=50 @moveloop_core allmain.c:376
+sq 13 4 region={"gas":0,"glyph":4024,"ttl":9}
+sq 13 5 region={"gas":0,"glyph":4024,"ttl":23}
+sq 14 5 region={"gas":0,"glyph":4024,"ttl":19}
+sq 18 5 region={"gas":0,"glyph":4024,"ttl":6}
+level regions n=4 list=[{"box":[18,5,18,5],"rects":[[18,5,18,5]],"attach_2_u":0,"attach_2_m":0,"ttl":6,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[]},{"box":[14,5,14,5],"rects":[[14,5,14,5]],"attach_2_u":0,"attach_2_m":0,"ttl":19,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[]},{"box":[13,5,13,5],"rects":[[13,5,13,5]],"attach_2_u":0,"attach_2_m":0,"ttl":23,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[103]},{"box":[13,4,13,4],"rects":[[13,4,13,4]],"attach_2_u":0,"attach_2_m":0,"ttl":9,"expire_f":1,"can_enter_f":-1,"enter_f":-1,"can_leave_f":-1,"leave_f":-1,"inside_f":0,"player_flags":2,"visible":1,"glyph":4024,"arg":0,"monsters":[96]}]
+hero moves=31 track={"cnt":30,"pnt":30,"sq":[[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5],[8,5]]}

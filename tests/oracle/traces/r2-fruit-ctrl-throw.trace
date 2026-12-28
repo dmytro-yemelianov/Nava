@@ -75,37 +75,37 @@ hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=20 luck=0 uluck=0 mo
 cmd key ^W
 ask For what do you wish?
 cmd line kiwi.lime
-rng rnd(2)=2 @next_ident mkobj.c:521
-rng rn2(6)=1 @mksobj_init mkobj.c:971
+rng rnd(2)=2 @next_ident mkobj.c:528
+rng rn2(6)=1 @mksobj_init mkobj.c:978
 msg a - a kiwi.lime.
-rng rn2(100)=6 @makewish zap.c:6422
+rng rn2(100)=6 @makewish zap.c:6470
 hero ident=41 pack=[{"o_id":39,"otyp":285,"quan":1,"spe":1,"corpsenm":-1,"owt":5,"known":1,"dknown":1,"age":1,"invlet":97}]
 cmd key ^W
 ask For what do you wish?
 cmd line kiwi.lime
-rng rnd(2)=2 @next_ident mkobj.c:521
-rng rn2(6)=2 @mksobj_init mkobj.c:971
+rng rnd(2)=2 @next_ident mkobj.c:528
+rng rn2(6)=2 @mksobj_init mkobj.c:978
 msg a - a kiwi.lime
-rng rn2(100)=94 @makewish zap.c:6422
+rng rn2(100)=94 @makewish zap.c:6470
 hero ident=43 pack=[{"o_id":39,"otyp":285,"quan":2,"spe":1,"corpsenm":-1,"owt":10,"known":1,"dknown":1,"age":1,"invlet":97}]
 cmd key t
 ask What do you want to throw? [*]
 cmd yn a
 ask In what direction?
 cmd yn l
-rng rnd(2)=2 @next_ident mkobj.c:521
-rng rn2(100)=53 @obj_resists zap.c:1470
-rng rn2(70)=41 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(76)=57 @moveloop_core allmain.c:360
+rng rnd(2)=2 @next_ident mkobj.c:528
+rng rn2(100)=53 @obj_resists zap.c:1492
+rng rn2(70)=41 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=57 @moveloop_core allmain.c:376
 sq 19 5 pile=[{"o_id":43,"otyp":285,"quan":1,"spe":1,"corpsenm":-1,"owt":5,"known":1,"dknown":1,"age":1,"invlet":97}]
 hero moves=2 ident=45 track={"cnt":1,"pnt":1,"sq":[[10,5]]} pack=[{"o_id":39,"otyp":285,"quan":1,"spe":1,"corpsenm":-1,"owt":5,"known":1,"dknown":1,"age":1,"invlet":97}]
 cmd key ^W
 ask For what do you wish?
 cmd line cursed kiwi.lime
-rng rnd(2)=1 @next_ident mkobj.c:521
-rng rn2(6)=5 @mksobj_init mkobj.c:971
+rng rnd(2)=1 @next_ident mkobj.c:528
+rng rn2(6)=5 @mksobj_init mkobj.c:978
 msg b - a kiwi.lime.
-rng rn2(100)=41 @makewish zap.c:6422
+rng rn2(100)=41 @makewish zap.c:6470
 hero ident=46 pack=[{"o_id":39,"otyp":285,"quan":1,"spe":1,"corpsenm":-1,"owt":5,"known":1,"dknown":1,"age":1,"invlet":97},{"o_id":45,"otyp":285,"quan":1,"spe":1,"corpsenm":-1,"owt":5,"cursed":1,"known":1,"dknown":1,"age":2,"invlet":98}]
 cmd key i
 menu Comestibles

@@ -91,7 +91,7 @@ ask Split off how many?
 cmd yn 2
 msg Count: 2
 cmd key \n
-rng rnd(2)=1 @next_ident mkobj.c:521
+rng rnd(2)=1 @next_ident mkobj.c:528
 ask Split 2 to what [a-zA-Z] (? see used letters)?
 cmd yn z
 msg Splitting: z - 2 +0 darts.

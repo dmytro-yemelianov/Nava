@@ -3,11 +3,11 @@
 # race: human
 # gender: female
 # align: neutral
-# St: 18
-# Dx: 13
-# Co: 18
-# In: 8
-# Wi: 8
+# St: 18/03
+# Dx: 12
+# Co: 14
+# In: 9
+# Wi: 9
 # Ch: 10
 # hp: 900
 # hpmax: 900
@@ -22,15 +22,16 @@
 # encumbrance: Unencumbered
 # setup: walk-hidden.lua
 # debug_flags: mongen=on hunger=off
-# seed: 2818916891
+# seed: 2818916898
 # now: 1797163200
-# end-St: 18
-# end-Dx: 13
-# end-Co: 18
-# end-In: 8
-# end-Wi: 8
+# script-hash: eff499474ee11bcc
+# end-St: 18/03
+# end-Dx: 12
+# end-Co: 14
+# end-In: 9
+# end-Wi: 9
 # end-Ch: 10
-# end-hp: 875
+# end-hp: 886
 # end-hpmax: 900
 # end-pw: 2
 # end-pwmax: 2
@@ -42,7 +43,7 @@
 # end-luck: 0
 # end-encumbrance: Unencumbered
 level begin dnum=0 dlevel=1 depth=1 ledger=1 cols=80 rows=21 nroom=0 flags={"noteleport":0,"hardfloor":0,"nommap":0,"shortsighted":0,"has_temple":0,"has_shop":0,"has_vault":0,"has_zoo":0,"has_court":0,"has_morgue":0,"has_beehive":0,"has_barracks":0,"has_swamp":0,"has_town":0,"sokoban_rules":0,"is_maze_lev":0,"is_cavernous_lev":0,"arboreal":0,"rndmongen":0,"deathdrops":1,"graveyard":0,"noautosearch":0,"fumaroles":0,"stormy":0,"temperature":0,"nfountains":0,"nsinks":0,"debug_mongen":0} special={"rogue":0,"water":0,"air":0,"fire":0,"earth":0,"astral":0,"stronghold":0,"knox":0,"medusa":0,"oracle":0,"valley":0,"sanctum":0,"wiz1":0,"bigroom":0,"juiblex":0,"mineend":0,"sokoban":0,"endgame":0,"hell":0,"quest":0,"mines":0,"wtower":0,"vtower":0,"invocation":0}
-level looks 97:100 100:97 159:161 161:159 166:168 167:170 168:169 169:172 170:166 172:167 173:187 174:183 175:189 176:194 177:173 178:184 179:188 180:193 181:196 182:190 183:198 184:177 185:180 186:195 187:185 188:186 189:182 190:199 191:179 192:176 193:175 194:178 195:191 196:174 198:200 199:192 200:181 201:207 202:211 204:201 205:202 206:209 207:206 209:210 210:204 211:205 298:307 299:312 300:320 301:305 302:315 303:313 304:314 305:317 306:302 307:308 308:311 309:318 310:298 311:319 312:309 313:299 314:321 315:300 316:301 317:304 318:316 319:306 320:310 321:303 323:355 324:328 325:363 326:327 327:353 328:354 329:361 330:333 331:342 332:323 333:349 334:339 335:346 336:348 337:356 338:324 339:336 340:337 341:326 342:335 343:341 344:334 345:329 346:338 347:351 348:343 349:344 350:357 351:330 352:345 353:347 354:325 355:359 356:358 357:362 358:360 359:332 360:352 361:350 362:340 363:331 366:399 367:387 368:370 369:386 370:393 371:367 373:391 374:382 375:385 376:374 377:383 378:376 379:401 381:400 382:371 383:397 384:404 385:381 386:406 387:398 388:392 389:394 390:405 391:373 392:388 393:389 394:384 395:368 396:375 397:366 398:395 399:377 400:379 401:369 402:403 403:378 404:390 405:402 406:396 410:428 412:431 413:420 414:423 415:427 416:432 417:412 418:424 419:425 420:418 421:419 422:436 423:414 424:417 425:433 426:421 427:437 428:410 430:426 431:413 432:435 433:422 434:415 435:430 436:434 437:416 446:443 448:443 457:443 479:480 480:479
+level looks 97:98 98:100 100:97 146:147 147:146 160:161 161:162 162:160 166:172 167:171 171:166 172:167 173:193 174:188 175:190 176:197 177:189 178:185 179:187 180:182 182:179 183:176 185:198 186:177 187:180 188:196 189:173 190:199 191:194 193:186 194:183 195:175 196:195 197:178 198:174 199:200 200:191 201:209 202:206 203:211 204:207 205:202 206:205 207:210 208:201 209:204 210:203 211:208 297:312 299:308 300:301 301:314 302:306 303:297 304:300 305:320 306:321 307:304 308:313 309:299 310:318 311:303 312:315 313:305 314:309 315:317 316:310 317:319 318:311 319:302 320:307 321:316 323:324 324:359 325:356 326:330 327:323 328:345 329:327 330:353 331:343 332:342 333:335 334:355 335:332 336:362 337:326 338:339 339:337 341:361 342:363 343:350 344:346 345:352 346:348 347:336 348:354 349:333 350:344 351:341 352:351 353:347 354:334 355:360 356:325 357:331 358:328 359:349 360:357 361:358 362:338 363:329 366:373 367:375 368:381 369:367 370:388 371:399 372:376 373:401 374:379 375:405 376:390 377:384 378:391 379:400 380:368 381:369 382:403 383:378 384:377 385:386 386:370 387:382 388:398 389:394 390:372 391:387 392:393 393:397 394:383 395:396 396:389 397:385 398:392 399:404 400:366 401:395 402:374 403:380 404:406 405:371 406:402 410:421 411:431 412:413 413:430 414:410 415:424 416:435 418:432 419:433 420:415 421:411 422:419 424:418 425:428 426:425 427:420 428:434 429:422 430:414 431:437 432:412 433:429 434:427 435:436 436:426 437:416 446:443 457:443 479:480 480:479
 level row 0 typ=20{80} flags=0O{80} bits=00{80} seenv=00{80} roomno=00{80}
 level row 1 typ=20{80} flags=0O{4}08{23}0O{53} bits=00{80} seenv=00{80} roomno=00{80}
 level row 2 typ=20{5}2322{19}2420{54} flags=0O{4}0801{21}080O{53} bits=00{5}07{21}00{54} seenv=00{5}0G{3}0W10{17}00{54} roomno=00{80}
@@ -64,256 +65,237 @@ level row 17 typ=20{80} flags=0O{80} bits=00{80} seenv=00{80} roomno=00{80}
 level row 18 typ=20{80} flags=0O{80} bits=00{80} seenv=00{80} roomno=00{80}
 level row 19 typ=20{80} flags=0O{80} bits=00{80} seenv=00{80} roomno=00{80}
 level row 20 typ=20{80} flags=0O{80} bits=00{80} seenv=00{80} roomno=00{80}
+level doors n=0
+level dest updest=[8,5,8,5,-1,-1,-1,-1] dndest=[8,5,8,5,-1,-1,-1,-1]
 level stair 23,6 up=1 ladder=0 to=7,5 traversed=0
-sq 11 4 typ=25 flags=0 lit=1 pile=[{"o_id":67,"otyp":34,"quan":1,"spe":1,"corpsenm":-1,"owt":10,"blessed":1,"age":1}]
-sq 12 4 typ=25 flags=0 lit=1 pile=[{"o_id":69,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"age":1}]
-sq 13 4 typ=25 flags=0 lit=1 pile=[{"o_id":70,"otyp":34,"quan":1,"spe":1,"corpsenm":-1,"owt":10,"blessed":1,"age":1}]
-mon 72 mnum=215 species=215 cham=-1 x=18 y=4 mux=0 muy=0 mhp=19 mhpmax=19 m_lev=3 movement=0 mtame=0 mpeaceful=0 malign=0 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] meverseen=1
-hero x=8 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=18 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=74 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=6 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=0 ux0=68 uy0=13 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=2 uenmax=2 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 props=[[2,0,0,352321536]] track={"cnt":0,"pnt":0,"sq":[]} pack=[{"o_id":61,"otyp":27,"quan":1,"spe":1,"corpsenm":-1,"owt":30,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":256,"invlet":97},{"o_id":63,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":1024,"invlet":98},{"o_id":64,"otyp":150,"quan":1,"spe":3,"corpsenm":-1,"owt":30,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":8,"invlet":99},{"o_id":66,"otyp":293,"quan":2,"spe":0,"corpsenm":-1,"owt":40,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":100}]
+level floor 38 37 36
+level regions n=0 list=[]
+level timers n=0 list=[]
+sq 11 4 typ=25 flags=0 lit=1 pile=[{"o_id":36,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"age":1}]
+sq 12 4 typ=25 flags=0 lit=1 pile=[{"o_id":37,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"age":1}]
+sq 13 4 typ=25 flags=0 lit=1 pile=[{"o_id":38,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"age":1}]
+mon 40 mnum=215 species=215 cham=-1 x=18 y=4 mux=0 muy=0 mhp=11 mhpmax=11 m_lev=3 movement=0 mtame=0 mpeaceful=0 malign=0 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] female=1 meverseen=1
+hero x=8 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=21 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=41 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=6 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=0 ux0=53 uy0=4 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=2 uenmax=2 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 multi=0 mon_moving=0 int=9 wis=9 dex=12 con=14 cha=10 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[2,0,0,352321536]] track={"cnt":0,"pnt":0,"sq":[]} pack=[{"o_id":30,"otyp":27,"quan":1,"spe":1,"corpsenm":-1,"owt":30,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":256,"invlet":97},{"o_id":32,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":1024,"invlet":98},{"o_id":34,"otyp":150,"quan":1,"spe":3,"corpsenm":-1,"owt":30,"blessed":1,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":8,"invlet":99},{"o_id":35,"otyp":293,"quan":1,"spe":0,"corpsenm":-1,"owt":20,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":100}]
 vitals 215 born=1 died=0 flags=0
 cmd key m
 cmd key s
-rng rn2(12)=3 @mcalcmove mon.c:1164
-rng rn2(70)=11 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=13 @moveloop_core allmain.c:360
-mon 72 movement=12
+rng rn2(12)=6 @mcalcmove mon.c:1164
+rng rn2(70)=59 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=39 @moveloop_core allmain.c:376
+mon 40 movement=12
 hero moves=2 track={"cnt":1,"pnt":1,"sq":[[8,5]]}
 cmd key m
 cmd key s
-rng rn2(5)=4 @distfleeck monmove.c:538
-mon 72 mux=8 muy=5 movement=0
-hero umovement=0
-call m_move 72 after=0
-mon 72 x=17 y=5 mtrack=[[18,4],[0,0],[0,0],[0,0]]
-call postmov 72 ptr=215 omx=18 omy=4 mmoved=1 seenflgs=3 can_tunnel=0 can_unlock=0 can_open=0
-rng rn2(5)=4 @postmov monmove.c:1696
+rng rn2(5)=1 @distfleeck monmove.c:539
+mon 40 mux=8 muy=5 movement=0
+hero umovement=0 mon_moving=1
+call m_move 40 after=0
+mon 40 x=17 y=5 mtrack=[[18,4],[0,0],[0,0],[0,0]]
+call postmov 40 ptr=215 omx=18 omy=4 mmoved=1 seenflgs=3 can_tunnel=0 can_unlock=0 can_open=0
+rng rn2(5)=2 @postmov monmove.c:1699
 ret postmov 1
 ret m_move 1
-rng rn2(5)=4 @distfleeck monmove.c:538
-rng rn2(12)=3 @mcalcmove mon.c:1164
-rng rn2(70)=10 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=3 @moveloop_core allmain.c:360
-mon 72 movement=12
-hero moves=3 umovement=12 track={"cnt":2,"pnt":2,"sq":[[8,5],[8,5]]}
+rng rn2(5)=3 @distfleeck monmove.c:539
+rng rn2(12)=6 @mcalcmove mon.c:1164
+rng rn2(70)=41 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=69 @moveloop_core allmain.c:376
+mon 40 movement=12
+hero moves=3 umovement=12 mon_moving=0 track={"cnt":2,"pnt":2,"sq":[[8,5],[8,5]]}
 cmd key m
 cmd key s
-rng rn2(5)=2 @distfleeck monmove.c:538
-mon 72 movement=0
-hero umovement=0
-call m_move 72 after=0
-rng rn2(32)=19 @m_move monmove.c:1963
-mon 72 x=16 mtrack=[[17,5],[18,4],[0,0],[0,0]]
-call postmov 72 ptr=215 omx=17 omy=5 mmoved=1 seenflgs=3 can_tunnel=0 can_unlock=0 can_open=0
-rng rn2(5)=4 @postmov monmove.c:1696
+rng rn2(5)=2 @distfleeck monmove.c:539
+mon 40 movement=0
+hero umovement=0 mon_moving=1
+call m_move 40 after=0
+rng rn2(32)=12 @m_move monmove.c:1966
+mon 40 x=16 mtrack=[[17,5],[18,4],[0,0],[0,0]]
+call postmov 40 ptr=215 omx=17 omy=5 mmoved=1 seenflgs=3 can_tunnel=0 can_unlock=0 can_open=0
+rng rn2(5)=1 @postmov monmove.c:1699
 ret postmov 1
 ret m_move 1
-rng rn2(5)=2 @distfleeck monmove.c:538
+rng rn2(5)=0 @distfleeck monmove.c:539
+rng rn2(12)=6 @mcalcmove mon.c:1164
+rng rn2(70)=5 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=13 @moveloop_core allmain.c:376
+mon 40 movement=12
+hero moves=4 umovement=12 mon_moving=0 track={"cnt":3,"pnt":3,"sq":[[8,5],[8,5],[8,5]]}
+cmd key m
+cmd key s
+rng rn2(5)=2 @distfleeck monmove.c:539
+mon 40 movement=0
+hero umovement=0 mon_moving=1
+call m_move 40 after=0
+rng rn2(32)=5 @m_move monmove.c:1966
+mon 40 x=15 mtrack=[[16,5],[17,5],[18,4],[0,0]]
+call postmov 40 ptr=215 omx=16 omy=5 mmoved=1 seenflgs=3 can_tunnel=0 can_unlock=0 can_open=0
+rng rn2(5)=3 @postmov monmove.c:1699
+ret postmov 1
+ret m_move 1
+rng rn2(5)=1 @distfleeck monmove.c:539
 rng rn2(12)=8 @mcalcmove mon.c:1164
-rng rn2(70)=33 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=76 @moveloop_core allmain.c:360
-mon 72 movement=12
-hero moves=4 umovement=12 track={"cnt":3,"pnt":3,"sq":[[8,5],[8,5],[8,5]]}
-cmd key m
-cmd key s
-rng rn2(5)=4 @distfleeck monmove.c:538
-mon 72 movement=0
-hero umovement=0
-call m_move 72 after=0
-rng rn2(32)=31 @m_move monmove.c:1963
-mon 72 x=15 mtrack=[[16,5],[17,5],[18,4],[0,0]]
-call postmov 72 ptr=215 omx=16 omy=5 mmoved=1 seenflgs=3 can_tunnel=0 can_unlock=0 can_open=0
-rng rn2(5)=1 @postmov monmove.c:1696
-ret postmov 1
-ret m_move 1
-rng rn2(5)=0 @distfleeck monmove.c:538
-rng rn2(12)=5 @mcalcmove mon.c:1164
-rng rn2(70)=8 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=13 @moveloop_core allmain.c:360
-mon 72 movement=12
-hero moves=5 umovement=12 track={"cnt":4,"pnt":4,"sq":[[8,5],[8,5],[8,5],[8,5]]}
+rng rn2(70)=30 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=26 @moveloop_core allmain.c:376
+mon 40 movement=12
+hero moves=5 umovement=12 mon_moving=0 track={"cnt":4,"pnt":4,"sq":[[8,5],[8,5],[8,5],[8,5]]}
 cmd key u
-rng rn2(5)=2 @distfleeck monmove.c:538
-sq 11 4 pile=[{"o_id":67,"otyp":34,"quan":1,"spe":1,"corpsenm":-1,"owt":10,"blessed":1,"dknown":1,"age":1}]
-mon 72 mux=9 muy=4 movement=0
-hero x=9 y=4 umovement=0 ux0=8 uy0=5
-call m_move 72 after=0
-rng rn2(32)=23 @m_move monmove.c:1963
-mon 72 x=14 y=4 mtrack=[[15,5],[16,5],[17,5],[18,4]]
-call postmov 72 ptr=215 omx=15 omy=5 mmoved=1 seenflgs=3 can_tunnel=0 can_unlock=0 can_open=0
-rng rn2(5)=3 @postmov monmove.c:1696
+rng rn2(5)=1 @distfleeck monmove.c:539
+sq 11 4 pile=[{"o_id":36,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"dknown":1,"age":1}]
+mon 40 mux=9 muy=4 movement=0
+hero x=9 y=4 umovement=0 ux0=8 uy0=5 mon_moving=1
+call m_move 40 after=0
+rng rn2(32)=23 @m_move monmove.c:1966
+mon 40 x=14 y=4 mtrack=[[15,5],[16,5],[17,5],[18,4]]
+call postmov 40 ptr=215 omx=15 omy=5 mmoved=1 seenflgs=3 can_tunnel=0 can_unlock=0 can_open=0
+rng rn2(5)=4 @postmov monmove.c:1699
 ret postmov 1
 ret m_move 1
-rng rn2(5)=1 @distfleeck monmove.c:538
-rng rn2(12)=7 @mcalcmove mon.c:1164
-rng rn2(70)=22 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=16 @moveloop_core allmain.c:360
-rng rn2(31)=22 @moveloop_core allmain.c:415
-mon 72 movement=12
-hero moves=6 umovement=12 track={"cnt":5,"pnt":5,"sq":[[8,5],[8,5],[8,5],[8,5],[9,4]]}
-cmd key l
-rng rn2(5)=2 @distfleeck monmove.c:538
-sq 12 4 pile=[{"o_id":69,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"dknown":1,"age":1}]
-mon 72 mux=10 movement=0
-hero x=10 umovement=0 ux0=9 uy0=4
-call m_move 72 after=0
-rng rn2(32)=24 @m_move monmove.c:1963
-mon 72 x=13 mtrack=[[14,4],[15,5],[16,5],[17,5]]
-call postmov 72 ptr=215 omx=14 omy=4 mmoved=1 seenflgs=3 can_tunnel=0 can_unlock=0 can_open=0
-rng rn2(5)=1 @postmov monmove.c:1696
-msg You see the snake slither under a dagger.
-mon 72 mundetected=1
-ret postmov 1
-ret m_move 1
-rng rn2(5)=4 @distfleeck monmove.c:538
+rng rn2(5)=0 @distfleeck monmove.c:539
 rng rn2(12)=2 @mcalcmove mon.c:1164
-rng rn2(70)=40 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=26 @moveloop_core allmain.c:360
-mon 72 movement=24
-hero moves=7 umovement=12 track={"cnt":6,"pnt":6,"sq":[[8,5],[8,5],[8,5],[8,5],[9,4],[10,4]]}
+rng rn2(70)=37 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=3 @moveloop_core allmain.c:376
+mon 40 movement=24
+hero moves=6 umovement=12 mon_moving=0 track={"cnt":5,"pnt":5,"sq":[[8,5],[8,5],[8,5],[8,5],[9,4]]}
+cmd key l
+rng rn2(5)=4 @distfleeck monmove.c:539
+sq 12 4 pile=[{"o_id":37,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"dknown":1,"age":1}]
+mon 40 mux=10 movement=12
+hero x=10 umovement=0 ux0=9 uy0=4 mon_moving=1
+call m_move 40 after=0
+rng rn2(32)=8 @m_move monmove.c:1966
+mon 40 x=13 mtrack=[[14,4],[15,5],[16,5],[17,5]]
+call postmov 40 ptr=215 omx=14 omy=4 mmoved=1 seenflgs=3 can_tunnel=0 can_unlock=0 can_open=0
+rng rn2(5)=0 @postmov monmove.c:1699
+ret postmov 1
+ret m_move 1
+rng rn2(5)=0 @distfleeck monmove.c:539
+rng rn2(5)=4 @distfleeck monmove.c:539
+mon 40 movement=0
+call m_move 40 after=0
+rng rn2(10)=2 @m_move monmove.c:1756
+ret m_move 0
+rng rn2(5)=0 @distfleeck monmove.c:539
+rng rn2(12)=9 @mcalcmove mon.c:1164
+rng rn2(70)=47 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=3 @moveloop_core allmain.c:376
+rng rn2(31)=26 @moveloop_core allmain.c:431
+mon 40 movement=12
+hero moves=7 umovement=12 mon_moving=0 track={"cnt":6,"pnt":6,"sq":[[8,5],[8,5],[8,5],[8,5],[9,4],[10,4]]}
 cmd key l
 msg You see here a dagger.
-rng rn2(5)=4 @distfleeck monmove.c:538
-sq 13 4 pile=[{"o_id":70,"otyp":34,"quan":1,"spe":1,"corpsenm":-1,"owt":10,"blessed":1,"dknown":1,"age":1}]
-mon 72 mux=11 movement=12
-hero x=11 umovement=0 ux0=10
-call m_move 72 after=0
-rng rn2(10)=2 @m_move monmove.c:1753
-ret m_move 0
-rng rn2(5)=4 @distfleeck monmove.c:538
-rng rn2(5)=1 @distfleeck monmove.c:538
-mon 72 movement=0
-call m_move 72 after=0
-rng rn2(10)=0 @m_move monmove.c:1753
-rng rn2(32)=6 @m_move monmove.c:1963
-mon 72 x=12 mtrack=[[13,4],[14,4],[15,5],[16,5]]
-call postmov 72 ptr=215 omx=13 omy=4 mmoved=1 seenflgs=0 can_tunnel=0 can_unlock=0 can_open=0
+rng rn2(5)=3 @distfleeck monmove.c:539
+sq 13 4 pile=[{"o_id":38,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"dknown":1,"age":1}]
+mon 40 mux=11 movement=0
+hero x=11 umovement=0 ux0=10 mon_moving=1
+call m_move 40 after=0
+rng rn2(10)=0 @m_move monmove.c:1756
+rng rn2(32)=9 @m_move monmove.c:1966
+mon 40 x=12 mtrack=[[13,4],[14,4],[15,5],[16,5]]
+call postmov 40 ptr=215 omx=13 omy=4 mmoved=1 seenflgs=3 can_tunnel=0 can_unlock=0 can_open=0
+rng rn2(5)=3 @postmov monmove.c:1699
+msg You see the snake slither under a dagger.
+mon 40 mundetected=1
 ret postmov 1
 ret m_move 1
-rng rn2(5)=0 @distfleeck monmove.c:538
-rng rn2(12)=11 @mcalcmove mon.c:1164
-rng rn2(70)=27 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=64 @moveloop_core allmain.c:360
-mon 72 movement=12
-hero moves=8 umovement=12 track={"cnt":7,"pnt":7,"sq":[[8,5],[8,5],[8,5],[8,5],[9,4],[10,4],[11,4]]}
+rng rn2(5)=4 @distfleeck monmove.c:539
+rng rn2(12)=7 @mcalcmove mon.c:1164
+rng rn2(70)=5 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(76)=71 @moveloop_core allmain.c:376
+mon 40 movement=12
+hero moves=8 umovement=12 mon_moving=0 track={"cnt":7,"pnt":7,"sq":[[8,5],[8,5],[8,5],[8,5],[9,4],[10,4],[11,4]]}
 cmd key l
 msg Wait!  There's a snake hiding under a dagger!
-rng rn2(5)=3 @distfleeck monmove.c:538
-rng rnd(20)=5 @mattacku mhitu.c:806
-rng d(1,6)=5 @hitmu mhitu.c:1187
-rng rn2(10)=3 @mhitm_mgc_atk_negated uhitm.c:87
+rng rn2(5)=0 @distfleeck monmove.c:539
+rng rnd(20)=14 @mattacku mhitu.c:810
+rng d(1,6)=3 @hitmu mhitu.c:1191
+rng rn2(10)=1 @mhitm_mgc_atk_negated uhitm.c:87
 msg The snake bites!
-rng rn2(8)=3 @mhitm_ad_drst uhitm.c:3154
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=3 @mhitm_knockback uhitm.c:5269
-rng rn2(12)=6 @mcalcmove mon.c:1164
-rng rn2(70)=3 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=29 @regen_hp allmain.c:662
-rng rn2(79)=74 @moveloop_core allmain.c:360
-mon 72 mundetected=0
-hero hp=895 moves=9 ux0=11 track={"cnt":8,"pnt":8,"sq":[[8,5],[8,5],[8,5],[8,5],[9,4],[10,4],[11,4],[11,4]]}
-cmd key l
-rng rn2(19)=11 @exercise attrib.c:509
-rng rnd(20)=1 @hitum uhitm.c:780
-rng rn2(19)=14 @exercise attrib.c:509
-rng rnd(6)=1 @dmgval weapon.c:265
-msg You hit the snake.
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=4 @mhitm_knockback uhitm.c:5269
-rng rn2(25)=24 @known_hitum uhitm.c:625
-rng rn2(3)=1 @passive uhitm.c:6019
-rng rn2(5)=3 @distfleeck monmove.c:538
-rng rnd(20)=13 @mattacku mhitu.c:806
-rng d(1,6)=6 @hitmu mhitu.c:1187
-rng rn2(10)=3 @mhitm_mgc_atk_negated uhitm.c:87
-msg The snake bites!
-rng rn2(8)=3 @mhitm_ad_drst uhitm.c:3154
-rng rn2(3)=2 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=1 @mhitm_knockback uhitm.c:5269
-rng rn2(12)=8 @mcalcmove mon.c:1164
-rng rn2(70)=22 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=9 @regen_hp allmain.c:662
-rng rn2(19)=11 @exercise attrib.c:509
-rng rn2(79)=15 @moveloop_core allmain.c:360
-mon 72 mhp=15
-hero hp=890 moves=10 track={"cnt":9,"pnt":9,"sq":[[8,5],[8,5],[8,5],[8,5],[9,4],[10,4],[11,4],[11,4],[11,4]]}
-cmd key l
-rng rn2(19)=0 @exercise attrib.c:509
-rng rnd(20)=5 @hitum uhitm.c:780
-rng rn2(19)=10 @exercise attrib.c:509
-rng rnd(6)=4 @dmgval weapon.c:265
-msg You hit the snake!
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=1 @mhitm_knockback uhitm.c:5269
-rng rn2(25)=22 @known_hitum uhitm.c:625
-rng rn2(3)=2 @passive uhitm.c:6019
-rng rn2(5)=2 @distfleeck monmove.c:538
-rng rnd(20)=17 @mattacku mhitu.c:806
-rng d(1,6)=1 @hitmu mhitu.c:1187
-rng rn2(10)=5 @mhitm_mgc_atk_negated uhitm.c:87
-msg The snake bites!
-rng rn2(8)=0 @mhitm_ad_drst uhitm.c:3154
-msg The snake's bite was poisoned!
-rng rn2(30)=16 @poisoned attrib.c:362
-rng rn2(10)=6 @poisoned attrib.c:388
-rng rn2(3)=0 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=3 @mhitm_knockback uhitm.c:5269
-rng rn2(12)=9 @mcalcmove mon.c:1164
-rng rn2(70)=33 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=48 @regen_hp allmain.c:662
-rng rn2(79)=44 @moveloop_core allmain.c:360
-mon 72 mhp=8
-hero hp=877 moves=11 track={"cnt":10,"pnt":10,"sq":[[8,5],[8,5],[8,5],[8,5],[9,4],[10,4],[11,4],[11,4],[11,4],[11,4]]}
+rng rn2(8)=2 @mhitm_ad_drst uhitm.c:3170
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=3 @mhitm_knockback uhitm.c:5286
+rng rn2(12)=7 @mcalcmove mon.c:1164
+rng rn2(70)=36 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=7 @regen_hp allmain.c:684
+rng rn2(76)=21 @moveloop_core allmain.c:376
+mon 40 mundetected=0
+hero hp=898 moves=9 ux0=11 track={"cnt":8,"pnt":8,"sq":[[8,5],[8,5],[8,5],[8,5],[9,4],[10,4],[11,4],[11,4]]}
 cmd key l
 rng rn2(19)=15 @exercise attrib.c:509
-rng rnd(20)=19 @hitum uhitm.c:780
+rng rnd(20)=14 @hitum uhitm.c:780
 msg You miss the snake.
-rng rn2(3)=2 @passive uhitm.c:6019
-rng rn2(5)=1 @distfleeck monmove.c:538
-rng rnd(20)=15 @mattacku mhitu.c:806
-rng d(1,6)=3 @hitmu mhitu.c:1187
-rng rn2(10)=2 @mhitm_mgc_atk_negated uhitm.c:87
+rng rn2(3)=1 @passive uhitm.c:6036
+rng rn2(5)=4 @distfleeck monmove.c:539
+rng rnd(20)=10 @mattacku mhitu.c:810
+rng d(1,6)=2 @hitmu mhitu.c:1191
+rng rn2(10)=9 @mhitm_mgc_atk_negated uhitm.c:87
 msg The snake bites!
-rng rn2(8)=4 @mhitm_ad_drst uhitm.c:3154
-rng rn2(3)=1 @mhitm_knockback uhitm.c:5258
-rng rn2(6)=1 @mhitm_knockback uhitm.c:5269
-rng rn2(12)=5 @mcalcmove mon.c:1164
-rng rn2(70)=32 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=4 @regen_hp allmain.c:662
-rng rn2(79)=28 @moveloop_core allmain.c:360
-hero hp=875 moves=12 track={"cnt":11,"pnt":11,"sq":[[8,5],[8,5],[8,5],[8,5],[9,4],[10,4],[11,4],[11,4],[11,4],[11,4],[11,4]]}
+rng rn2(8)=3 @mhitm_ad_drst uhitm.c:3170
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=2 @mhitm_knockback uhitm.c:5286
+rng rn2(12)=8 @mcalcmove mon.c:1164
+rng rn2(70)=27 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=45 @regen_hp allmain.c:684
+rng rn2(19)=6 @exercise attrib.c:509
+rng rn2(76)=50 @moveloop_core allmain.c:376
+hero hp=896 moves=10 track={"cnt":9,"pnt":9,"sq":[[8,5],[8,5],[8,5],[8,5],[9,4],[10,4],[11,4],[11,4],[11,4]]}
 cmd key l
+rng rn2(19)=10 @exercise attrib.c:509
+rng rnd(20)=5 @hitum uhitm.c:780
 rng rn2(19)=16 @exercise attrib.c:509
-rng rnd(20)=6 @hitum uhitm.c:780
-rng rn2(19)=3 @exercise attrib.c:509
-rng rnd(6)=6 @dmgval weapon.c:265
+rng rnd(6)=4 @dmgval weapon.c:265
+msg You hit the snake!
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=1 @mhitm_knockback uhitm.c:5286
+rng rn2(25)=19 @known_hitum uhitm.c:625
+rng rn2(3)=2 @passive uhitm.c:6036
+rng rn2(5)=3 @distfleeck monmove.c:539
+rng rnd(20)=8 @mattacku mhitu.c:810
+rng d(1,6)=5 @hitmu mhitu.c:1191
+rng rn2(10)=5 @mhitm_mgc_atk_negated uhitm.c:87
+msg The snake bites!
+rng rn2(8)=5 @mhitm_ad_drst uhitm.c:3170
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=0 @mhitm_knockback uhitm.c:5286
+rng rn2(12)=5 @mcalcmove mon.c:1164
+rng rn2(70)=40 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=75 @regen_hp allmain.c:684
+rng rn2(76)=4 @moveloop_core allmain.c:376
+mon 40 mhp=3
+hero hp=891 moves=11 track={"cnt":10,"pnt":10,"sq":[[8,5],[8,5],[8,5],[8,5],[9,4],[10,4],[11,4],[11,4],[11,4],[11,4]]}
+cmd key l
+rng rn2(19)=8 @exercise attrib.c:509
+rng rnd(20)=17 @hitum uhitm.c:780
+msg You miss the snake.
+rng rn2(3)=1 @passive uhitm.c:6036
+rng rn2(5)=3 @distfleeck monmove.c:539
+rng rnd(20)=5 @mattacku mhitu.c:810
+rng d(1,6)=6 @hitmu mhitu.c:1191
+rng rn2(10)=7 @mhitm_mgc_atk_negated uhitm.c:87
+msg The snake bites!
+rng rn2(8)=4 @mhitm_ad_drst uhitm.c:3170
+rng rn2(3)=2 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=2 @mhitm_knockback uhitm.c:5286
+rng rn2(12)=8 @mcalcmove mon.c:1164
+rng rn2(70)=64 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=45 @regen_hp allmain.c:684
+rng rn2(76)=51 @moveloop_core allmain.c:376
+hero hp=885 moves=12 track={"cnt":11,"pnt":11,"sq":[[8,5],[8,5],[8,5],[8,5],[9,4],[10,4],[11,4],[11,4],[11,4],[11,4],[11,4]]}
+cmd key l
+rng rn2(19)=0 @exercise attrib.c:509
+rng rnd(20)=1 @hitum uhitm.c:780
+rng rn2(19)=4 @exercise attrib.c:509
+rng rnd(6)=4 @dmgval weapon.c:265
 msg You kill the snake!
-rng rn2(6)=3 @xkilled mon.c:3587
-rng rn2(2)=0 @corpse_chance mon.c:3248
-rng rnd(2)=2 @next_ident mkobj.c:521
-rng rn2(3)=0 @rndmonst_adj makemon.c:1716
-rng rn2(4)=3 @rndmonst_adj makemon.c:1716
-rng rn2(5)=4 @rndmonst_adj makemon.c:1716
-rng rn2(7)=2 @rndmonst_adj makemon.c:1716
-rng rn2(8)=3 @rndmonst_adj makemon.c:1716
-rng rn2(11)=5 @rndmonst_adj makemon.c:1716
-rng rn2(15)=9 @rndmonst_adj makemon.c:1716
-rng rn2(16)=10 @rndmonst_adj makemon.c:1716
-rng rn2(21)=16 @rndmonst_adj makemon.c:1716
-rng rn2(2)=0 @mksobj mkobj.c:1222
-rng rnz(10)=11 @start_corpse_timeout mkobj.c:1413
-rng rn2(70)=37 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=52 @regen_hp allmain.c:662
-rng rn2(79)=23 @moveloop_core allmain.c:360
-sq 12 4 pile=[{"o_id":74,"otyp":265,"quan":1,"spe":2,"corpsenm":215,"owt":100,"known":1,"age":12,"timed":1},{"o_id":69,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"dknown":1,"age":1}]
-mongone 72
-hero moves=13 ident=76 uexp=19 track={"cnt":12,"pnt":12,"sq":[[8,5],[8,5],[8,5],[8,5],[9,4],[10,4],[11,4],[11,4],[11,4],[11,4],[11,4],[11,4]]}
+rng rn2(6)=2 @xkilled mon.c:3605
+rng rn2(2)=1 @corpse_chance mon.c:3264
+rng rn2(70)=46 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=13 @regen_hp allmain.c:684
+rng rn2(76)=36 @moveloop_core allmain.c:376
+mongone 40
+hero hp=886 moves=13 uexp=19 track={"cnt":12,"pnt":12,"sq":[[8,5],[8,5],[8,5],[8,5],[9,4],[10,4],[11,4],[11,4],[11,4],[11,4],[11,4],[11,4]]}
 vitals 215 born=1 died=1 flags=0
 cmd key l
-win Things that are here:
-win a snake corpse
-win a dagger
-rng rn2(70)=65 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(100)=31 @regen_hp allmain.c:662
-rng rn2(79)=62 @moveloop_core allmain.c:360
-sq 12 4 pile=[{"o_id":74,"otyp":265,"quan":1,"spe":2,"corpsenm":215,"owt":100,"known":1,"dknown":1,"age":12,"timed":1},{"o_id":69,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"dknown":1,"age":1}]
+msg You see here a dagger.
+rng rn2(70)=19 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=44 @regen_hp allmain.c:684
+rng rn2(76)=59 @moveloop_core allmain.c:376
 hero x=12 moves=14 track={"cnt":13,"pnt":13,"sq":[[8,5],[8,5],[8,5],[8,5],[9,4],[10,4],[11,4],[11,4],[11,4],[11,4],[11,4],[11,4],[12,4]]}

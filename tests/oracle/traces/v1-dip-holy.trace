@@ -78,11 +78,11 @@ ask What do you want to dip? [abc or ?*]
 cmd yn a
 ask What do you want to dip a dagger into? [bc or ?*]
 cmd yn b
-word hcolor "rainbow-colored" @ H2Opotion_dip(potion.c:1553)
+word hcolor "rainbow-colored" @ H2Opotion_dip(potion.c:1564)
 msg Your dagger glows with a rainbow-colored aura.
-rng rn2(70)=24 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(91)=77 @moveloop_core allmain.c:360
-rng rn2(31)=15 @moveloop_core allmain.c:415
+rng rn2(70)=24 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(91)=77 @moveloop_core allmain.c:376
+rng rn2(31)=15 @moveloop_core allmain.c:431
 hero moves=2 props=[[2,0,0,352321536],[23,0,0,99]] track={"cnt":1,"pnt":1,"sq":[[10,5]]} pack=[{"o_id":48,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"blessed":1,"age":1,"invlet":97},{"o_id":52,"otyp":322,"quan":1,"spe":0,"corpsenm":0,"owt":20,"cursed":1,"known":1,"age":1,"invlet":99}]
 cmd key #
 cmd ext dip
@@ -90,8 +90,8 @@ ask What do you want to dip? [ac or ?*]
 cmd yn a
 ask What do you want to dip a dagger into? [c or ?*]
 cmd yn c
-word hcolor "guernsey-spotted" @ H2Opotion_dip(potion.c:1553)
+word hcolor "guernsey-spotted" @ H2Opotion_dip(potion.c:1564)
 msg Your dagger glows guernsey-spotted.
-rng rn2(70)=22 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(91)=30 @moveloop_core allmain.c:360
+rng rn2(70)=22 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(91)=30 @moveloop_core allmain.c:376
 hero moves=3 props=[[2,0,0,352321536],[23,0,0,98]] track={"cnt":2,"pnt":2,"sq":[[10,5],[10,5]]} pack=[{"o_id":48,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"age":1,"invlet":97}]

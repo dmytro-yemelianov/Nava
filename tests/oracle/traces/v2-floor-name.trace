@@ -92,10 +92,10 @@ menu and pressing ? will show the key help.
 msg (For instructions type a '?')
 msg Move cursor to object on map (or '.' for one under you):
 cmd key .
-rng rn2(3)=0 @roguename do_name.c:1455
-word namefloorobj "Lady" @ docallcmd(do_name.c:591)
+rng rn2(3)=0 @roguename do_name.c:1464
+word namefloorobj "Lady" @ docallcmd(do_name.c:600)
 msg The tripe ration decides to call you "Lady."
 cmd key s
-rng rn2(70)=24 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(79)=55 @moveloop_core allmain.c:360
+rng rn2(70)=24 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(79)=55 @moveloop_core allmain.c:376
 hero moves=2 props=[[2,0,0,352321536],[23,0,0,99]] track={"cnt":1,"pnt":1,"sq":[[10,5]]}

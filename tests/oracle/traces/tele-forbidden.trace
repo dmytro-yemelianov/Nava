@@ -24,6 +24,7 @@
 # debug_flags: mongen=off hunger=off
 # seed: 3855947498
 # now: 1797163200
+# script-hash: e720265987865117
 # end-St: 18/01
 # end-Dx: 14
 # end-Co: 14
@@ -65,6 +66,7 @@ level row 18 typ=20{71}2P20{8} flags=0O{3}0800{68}080O{7} bits=000002{77}00 seen
 level row 19 typ=20{80} flags=0O{3}08{70}0O{7} bits=000002{77}00 seenv=00{80} roomno=00{80}
 level row 20 typ=20{80} flags=0O{80} bits=000002{77}00 seenv=00{80} roomno=00{80}
 level doors n=0
+level dest updest=[10,5,10,5,-1,-1,-1,-1] dndest=[10,5,10,5,-1,-1,-1,-1]
 level floor 94 92 90 89 85 82 77 74 73 71 69 66 64 62 56 55 53 52
 level regions n=0 list=[]
 level timers n=0 list=[]
@@ -95,10 +97,10 @@ msg As you read the scroll, it disappears.
 rng rn2(19)=3 @exercise attrib.c:509
 msg A mysterious force prevents you from teleporting!
 rng rn2(19)=6 @exercise attrib.c:509
-rng rn2(70)=65 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(82)=69 @moveloop_core allmain.c:360
+rng rn2(70)=65 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=69 @moveloop_core allmain.c:376
 hero moves=2 track={"cnt":1,"pnt":1,"sq":[[10,5]]} pack=[{"o_id":96,"otyp":333,"quan":1,"spe":0,"corpsenm":-1,"owt":5,"known":1,"age":1,"invlet":97}]
 cmd key s
-rng rn2(70)=41 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(82)=75 @moveloop_core allmain.c:360
+rng rn2(70)=41 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(82)=75 @moveloop_core allmain.c:376
 hero moves=3 track={"cnt":2,"pnt":2,"sq":[[10,5],[10,5]]}

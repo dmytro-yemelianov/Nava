@@ -1,7 +1,7 @@
 ; po-amnesia-cursed-1: a cursed scroll of amnesia
 @turns
 @magic
-@want @seffect_amnesia read\.c:1842\b
+@want @seffect_amnesia read\.c:1846\b
 @retry 3
 yn-default n
 setup

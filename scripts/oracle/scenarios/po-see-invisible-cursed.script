@@ -1,7 +1,7 @@
 ; po-see-invisible-cursed: she drinks a cursed potion of see invisible
 @turns
 @magic
-@want @peffect_see_invisible potion\.c:870\b
+@want @peffect_see_invisible potion\.c:879\b
 @retry 20
 yn-default n
 setup

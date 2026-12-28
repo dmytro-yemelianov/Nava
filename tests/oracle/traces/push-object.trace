@@ -24,6 +24,7 @@
 # debug_flags: mongen=off hunger=off
 # seed: 1427089735
 # now: 1797163200
+# script-hash: b6e80689cacc148e
 # end-St: 14
 # end-Dx: 18
 # end-Co: 18
@@ -65,6 +66,7 @@ level row 18 typ=20202P{77}20 flags=0O0800{68}0100{8}08 bits=000006{77}00 seenv=
 level row 19 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
 level row 20 typ=20202P{77}20 flags=0O0800{77}08 bits=000006{77}00 seenv=000004{8}0201{68}00 roomno=00{80}
 level doors n=0
+level dest updest=[10,5,10,5,-1,-1,-1,-1] dndest=[10,5,10,5,-1,-1,-1,-1]
 level stair 70,18 up=1 ladder=0 to=7,5 traversed=0
 level floor 63 61
 level regions n=0 list=[]
@@ -77,20 +79,20 @@ vitals 322 born=1 died=0 flags=0
 cmd key l
 msg With great effort you move the boulder.
 rng rn2(19)=11 @exercise attrib.c:509
-rng rn2(70)=65 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(94)=18 @moveloop_core allmain.c:360
+rng rn2(70)=65 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(94)=18 @moveloop_core allmain.c:376
 sq 11 5 pile=[]
 sq 12 5 pile=[{"o_id":61,"otyp":475,"quan":1,"spe":0,"corpsenm":0,"owt":6000,"known":1,"dknown":1,"age":1},{"o_id":63,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"age":1}]
 hero x=11 moves=2 ux0=10 track={"cnt":1,"pnt":1,"sq":[[11,5]]}
 cmd key l
 rng rn2(19)=10 @exercise attrib.c:509
 msg You see here a dagger.
-rng rn2(70)=21 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(94)=49 @moveloop_core allmain.c:360
+rng rn2(70)=21 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(94)=49 @moveloop_core allmain.c:376
 sq 12 5 pile=[{"o_id":63,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"dknown":1,"age":1}]
 sq 13 5 pile=[{"o_id":61,"otyp":475,"quan":1,"spe":0,"corpsenm":0,"owt":6000,"known":1,"dknown":1,"age":1}]
 hero x=12 moves=3 ux0=11 track={"cnt":2,"pnt":2,"sq":[[11,5],[12,5]]}
 cmd key s
-rng rn2(70)=23 @maybe_generate_rnd_mon allmain.c:166
-rng rn2(94)=90 @moveloop_core allmain.c:360
+rng rn2(70)=23 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(94)=90 @moveloop_core allmain.c:376
 hero moves=4 track={"cnt":3,"pnt":3,"sq":[[11,5],[12,5],[12,5]]}

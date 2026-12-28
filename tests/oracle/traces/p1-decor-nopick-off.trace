@@ -77,13 +77,13 @@ hero x=10 y=5 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=20 luck=0 uluck=0 mo
 cmd key m
 cmd key l
 msg There is a fountain here.
-rng rn2(70)=66 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=66 @maybe_generate_rnd_mon allmain.c:175
 rng rn2(400)=52 @dosounds sounds.c:213
-rng rn2(73)=45 @moveloop_core allmain.c:360
+rng rn2(73)=45 @moveloop_core allmain.c:376
 sq 11 5 pile=[{"o_id":61,"otyp":277,"quan":1,"spe":0,"corpsenm":-1,"owt":2,"known":1,"dknown":1,"age":1}]
 hero x=11 moves=2 ux0=10 uy0=5 track={"cnt":1,"pnt":1,"sq":[[11,5]]}
 cmd key h
-rng rn2(70)=39 @maybe_generate_rnd_mon allmain.c:166
+rng rn2(70)=39 @maybe_generate_rnd_mon allmain.c:175
 rng rn2(400)=391 @dosounds sounds.c:213
-rng rn2(73)=8 @moveloop_core allmain.c:360
+rng rn2(73)=8 @moveloop_core allmain.c:376
 hero x=10 moves=3 ux0=11 track={"cnt":2,"pnt":2,"sq":[[11,5],[10,5]]}
