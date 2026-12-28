@@ -1,7 +1,7 @@
 ; pl-water-full: a jackal on every air square of the Plane of Water: a bubble with no room
 @turns
 @endgame
-@want ^level bubbles 
+@want \A(?=(?:[\s\S]*?^cmd key s$){4})[\s\S]*?^level bubbles 
 @cap 3000
 @timeout 60
 @reseed

@@ -1,6 +1,6 @@
 ; kick-block: the hero kicks an imp in a cell of two squares
 @turns
-@want blocks your kick
+@want \A(?=(?:[\s\S]*?^cmd yn l$){4})[\s\S]*?blocks your kick
 @retry 40
 @nowizard
 yn-default l

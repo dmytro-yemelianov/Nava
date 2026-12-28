@@ -3,12 +3,12 @@
 # race: human
 # gender: female
 # align: neutral
-# St: 18/01
-# Dx: 16
+# St: 18/02
+# Dx: 9
 # Co: 16
-# In: 8
-# Wi: 8
-# Ch: 8
+# In: 10
+# Wi: 9
+# Ch: 10
 # hp: 900
 # hpmax: 900
 # pw: 2
@@ -22,16 +22,16 @@
 # encumbrance: Unencumbered
 # setup: kick-block.lua
 # debug_flags: mongen=on hunger=off
-# seed: 3943009342
+# seed: 3943009343
 # now: 1797163200
 # script-hash: 4d25c4fc97bec343
-# end-St: 18/01
-# end-Dx: 16
+# end-St: 18/02
+# end-Dx: 9
 # end-Co: 16
-# end-In: 8
-# end-Wi: 8
-# end-Ch: 8
-# end-hp: 895
+# end-In: 10
+# end-Wi: 9
+# end-Ch: 10
+# end-hp: 891
 # end-hpmax: 900
 # end-pw: 2
 # end-pwmax: 2
@@ -42,9 +42,8 @@
 # end-moves: 5
 # end-luck: 0
 # end-encumbrance: Unencumbered
-# truncated: the full trace was 1473513 bytes; this file keeps the first 200 KB
 level begin dnum=0 dlevel=1 depth=1 ledger=1 cols=80 rows=21 nroom=0 flags={"noteleport":0,"hardfloor":0,"nommap":0,"shortsighted":0,"has_temple":0,"has_shop":0,"has_vault":0,"has_zoo":0,"has_court":0,"has_morgue":0,"has_beehive":0,"has_barracks":0,"has_swamp":0,"has_town":0,"sokoban_rules":0,"is_maze_lev":0,"is_cavernous_lev":0,"arboreal":0,"rndmongen":0,"deathdrops":1,"graveyard":0,"noautosearch":0,"fumaroles":0,"stormy":0,"temperature":0,"nfountains":0,"nsinks":0,"debug_mongen":0} special={"rogue":0,"water":0,"air":0,"fire":0,"earth":0,"astral":0,"stronghold":0,"knox":0,"medusa":0,"oracle":0,"valley":0,"sanctum":0,"wiz1":0,"bigroom":0,"juiblex":0,"mineend":0,"sokoban":0,"endgame":0,"hell":0,"quest":0,"mines":0,"wtower":0,"vtower":0,"invocation":0}
-level looks 97:99 99:100 100:97 146:147 147:149 148:146 149:148 159:162 160:161 161:160 162:159 166:170 167:168 168:171 170:172 171:167 172:166 173:196 174:190 175:173 177:184 178:179 179:186 180:175 181:200 182:192 183:197 184:188 185:193 186:198 188:183 189:182 190:174 191:185 192:195 193:189 195:199 196:177 197:178 198:180 199:191 200:181 201:207 202:209 204:210 205:202 206:211 207:208 208:201 209:204 210:206 211:205 297:316 298:320 299:311 300:299 301:319 303:301 304:303 305:318 306:304 307:315 308:310 309:306 310:314 311:305 312:313 313:298 314:307 315:300 316:321 317:312 318:309 319:308 320:297 321:317 323:349 324:363 325:361 326:334 327:345 328:346 329:362 330:325 331:337 332:343 333:350 334:324 335:354 336:328 337:332 338:360 339:351 340:331 341:344 342:326 343:352 344:353 345:340 346:342 347:327 348:358 349:333 350:341 351:336 352:335 353:330 354:339 355:323 357:355 358:357 359:329 360:348 361:338 362:359 363:347 366:392 368:390 369:397 370:369 371:387 372:401 373:404 374:396 375:398 376:375 377:380 378:394 379:400 380:384 381:366 382:385 383:379 384:403 385:376 386:391 387:395 388:389 389:405 390:374 391:402 392:406 393:383 394:373 395:377 396:381 397:371 398:393 399:378 400:372 401:399 402:370 403:388 404:382 405:386 406:368 410:436 411:419 412:430 413:421 414:411 415:433 416:414 417:435 418:420 419:425 420:415 421:416 422:429 423:428 424:412 425:431 426:427 427:424 428:418 429:422 430:410 431:417 432:413 433:423 434:426 435:437 436:434 437:432
+level looks 98:100 99:98 100:99 148:149 149:148 160:161 161:160 166:167 167:166 168:170 169:168 170:169 171:172 172:171 173:180 174:188 175:189 176:178 177:179 178:181 179:195 180:193 181:187 182:190 183:173 184:182 185:191 186:196 187:174 188:200 189:199 190:197 191:175 192:198 193:185 194:177 195:176 196:184 197:186 198:192 199:194 200:183 201:206 202:208 203:207 205:211 206:210 207:205 208:202 210:203 211:201 297:299 298:314 299:308 300:305 301:298 302:320 303:297 304:315 305:321 306:304 307:302 308:307 310:306 311:300 312:303 313:318 314:312 315:313 316:301 317:310 318:316 319:317 320:311 321:319 323:326 324:356 325:324 326:362 327:337 328:330 330:332 331:328 332:343 333:359 334:351 335:341 336:348 337:339 338:335 339:342 340:353 341:357 342:349 343:334 344:327 345:344 346:323 347:361 348:331 349:363 350:345 351:325 352:355 353:347 355:360 356:346 357:333 359:340 360:336 361:352 362:350 363:338 366:378 367:372 368:381 369:368 370:382 371:396 372:398 373:380 374:387 375:404 377:379 378:395 379:385 380:402 381:391 382:400 383:369 385:386 386:405 387:377 388:373 389:399 390:401 391:383 392:367 393:370 395:375 396:392 397:403 398:393 399:388 400:371 401:390 402:406 403:397 404:366 405:389 406:374 410:414 411:416 412:426 413:420 414:410 415:428 416:423 417:422 418:436 419:429 420:437 421:431 422:425 423:413 424:411 425:433 426:412 427:417 428:432 429:421 430:427 431:435 432:415 433:424 434:430 435:418 436:419 437:434 446:443 448:443 457:445 479:480 480:479
 level row 0 typ=20{80} flags=0O{80} bits=00{80} seenv=00{80} roomno=00{80}
 level row 1 typ=20{80} flags=0O{80} bits=00{80} seenv=00{80} roomno=00{80}
 level row 2 typ=20{80} flags=0O{4}08{69}0O{7} bits=00{80} seenv=00{80} roomno=00{80}
@@ -68,40 +67,41 @@ level row 19 typ=20{80} flags=0O{4}08{69}0O{7} bits=00{80} seenv=00{80} roomno=0
 level row 20 typ=20{80} flags=0O{80} bits=00{80} seenv=00{80} roomno=00{80}
 level doors n=0
 level dest updest=[6,4,6,4,-1,-1,-1,-1] dndest=[6,4,6,4,-1,-1,-1,-1]
-level floor 77 76 73 71 69 68 66 64 63 61 59 57 56 55 54 52 50
+level floor 109 108 105 104 97 95 93 87 86 85 83 81 79 78 77 76 75 74 72
 level regions n=0 list=[]
 level timers n=0 list=[]
-sq 41 3 typ=0 flags=0 lit=0 pile=[{"o_id":61,"otyp":438,"quan":25,"spe":0,"corpsenm":-1,"owt":1,"known":1,"age":1}]
-sq 63 3 typ=0 flags=0 lit=0 pile=[{"o_id":73,"otyp":438,"quan":48,"spe":0,"corpsenm":-1,"owt":1,"known":1,"age":1}]
-sq 66 6 typ=0 flags=0 lit=0 pile=[{"o_id":76,"otyp":438,"quan":41,"spe":0,"corpsenm":-1,"owt":1,"known":1,"age":1}]
-sq 48 7 typ=0 flags=0 lit=0 pile=[{"o_id":66,"otyp":438,"quan":54,"spe":0,"corpsenm":-1,"owt":1,"known":1,"age":1}]
-sq 40 9 typ=0 flags=0 lit=0 pile=[{"o_id":59,"otyp":438,"quan":28,"spe":0,"corpsenm":-1,"owt":1,"known":1,"age":1}]
-sq 59 9 typ=0 flags=0 lit=0 pile=[{"o_id":71,"otyp":438,"quan":22,"spe":0,"corpsenm":-1,"owt":1,"known":1,"age":1}]
-sq 20 10 typ=0 flags=0 lit=0 pile=[{"o_id":52,"otyp":438,"quan":30,"spe":0,"corpsenm":-1,"owt":1,"known":1,"age":1}]
-sq 33 11 typ=0 flags=0 lit=0 pile=[{"o_id":56,"otyp":438,"quan":60,"spe":0,"corpsenm":-1,"owt":1,"known":1,"age":1}]
-sq 47 11 typ=0 flags=0 lit=0 pile=[{"o_id":64,"otyp":470,"quan":1,"spe":0,"corpsenm":0,"owt":10,"known":1,"age":1},{"o_id":63,"otyp":460,"quan":1,"spe":0,"corpsenm":0,"owt":1,"known":1,"age":1}]
-sq 7 13 typ=0 flags=0 lit=0 pile=[{"o_id":50,"otyp":438,"quan":17,"spe":0,"corpsenm":-1,"owt":1,"known":1,"age":1}]
-sq 53 14 typ=0 flags=0 lit=0 pile=[{"o_id":69,"otyp":438,"quan":59,"spe":0,"corpsenm":-1,"owt":1,"known":1,"age":1}]
-sq 71 14 typ=0 flags=0 lit=0 pile=[{"o_id":77,"otyp":438,"quan":7,"spe":0,"corpsenm":-1,"owt":1,"known":1,"age":1}]
-sq 49 15 typ=0 flags=0 lit=0 pile=[{"o_id":68,"otyp":438,"quan":34,"spe":0,"corpsenm":-1,"owt":1,"known":1,"age":1}]
-sq 37 16 typ=0 flags=0 lit=0 pile=[{"o_id":57,"otyp":438,"quan":23,"spe":0,"corpsenm":-1,"owt":1,"known":1,"age":1}]
-sq 21 17 typ=0 flags=0 lit=0 pile=[{"o_id":54,"otyp":438,"quan":49,"spe":0,"corpsenm":-1,"owt":1,"known":1,"age":1}]
-sq 32 17 typ=0 flags=0 lit=0 pile=[{"o_id":55,"otyp":438,"quan":3,"spe":0,"corpsenm":-1,"owt":1,"known":1,"age":1}]
-mon 78 mnum=52 species=52 cham=-1 x=7 y=4 mux=0 muy=0 mhp=90 mhpmax=90 m_lev=2 movement=0 mtame=0 mpeaceful=0 malign=7 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] meverseen=1
-hero x=6 y=4 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=19 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=79 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=6 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=0 ux0=29 uy0=13 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=2 uenmax=2 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 multi=0 mon_moving=0 int=8 wis=8 dex=16 con=16 cha=8 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[2,0,0,352321536]] track={"cnt":0,"pnt":0,"sq":[]} pack=[{"o_id":40,"otyp":27,"quan":1,"spe":1,"corpsenm":-1,"owt":30,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":256,"invlet":97},{"o_id":42,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"blessed":1,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":1024,"invlet":98},{"o_id":43,"otyp":150,"quan":1,"spe":3,"corpsenm":-1,"owt":30,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":8,"invlet":99},{"o_id":45,"otyp":293,"quan":1,"spe":0,"corpsenm":-1,"owt":20,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":100}]
+sq 34 3 typ=0 flags=0 lit=0 pile=[{"o_id":86,"otyp":438,"quan":5,"spe":0,"corpsenm":-1,"owt":1,"known":1,"age":1}]
+sq 41 3 typ=0 flags=0 lit=0 pile=[{"o_id":93,"otyp":438,"quan":35,"spe":0,"corpsenm":-1,"owt":1,"known":1,"age":1}]
+sq 34 4 typ=0 flags=0 lit=0 pile=[{"o_id":87,"otyp":438,"quan":17,"spe":0,"corpsenm":-1,"owt":1,"known":1,"age":1}]
+sq 43 4 typ=0 flags=0 lit=0 pile=[{"o_id":95,"otyp":438,"quan":6,"spe":0,"corpsenm":-1,"owt":1,"known":1,"age":1}]
+sq 67 4 typ=0 flags=0 lit=0 pile=[{"o_id":108,"otyp":463,"quan":1,"spe":0,"corpsenm":0,"owt":1,"known":1,"age":1}]
+sq 25 5 typ=0 flags=0 lit=0 pile=[{"o_id":77,"otyp":438,"quan":55,"spe":0,"corpsenm":-1,"owt":1,"known":1,"age":1}]
+sq 26 7 typ=0 flags=0 lit=0 pile=[{"o_id":78,"otyp":438,"quan":31,"spe":0,"corpsenm":-1,"owt":1,"known":1,"age":1}]
+sq 32 7 typ=0 flags=0 lit=0 pile=[{"o_id":85,"otyp":438,"quan":39,"spe":0,"corpsenm":-1,"owt":1,"known":1,"age":1}]
+sq 52 7 typ=0 flags=0 lit=0 pile=[{"o_id":104,"otyp":464,"quan":1,"spe":0,"corpsenm":0,"owt":1,"known":1,"age":1}]
+sq 30 8 typ=0 flags=0 lit=0 pile=[{"o_id":83,"otyp":438,"quan":36,"spe":0,"corpsenm":-1,"owt":1,"known":1,"age":1}]
+sq 44 8 typ=0 flags=0 lit=0 pile=[{"o_id":97,"otyp":467,"quan":1,"spe":0,"corpsenm":0,"owt":1,"known":1,"age":1}]
+sq 54 8 typ=0 flags=0 lit=0 pile=[{"o_id":105,"otyp":438,"quan":16,"spe":0,"corpsenm":-1,"owt":1,"known":1,"age":1}]
+sq 14 10 typ=0 flags=0 lit=0 pile=[{"o_id":74,"otyp":438,"quan":16,"spe":0,"corpsenm":-1,"owt":1,"known":1,"age":1}]
+sq 68 12 typ=0 flags=0 lit=0 pile=[{"o_id":109,"otyp":438,"quan":61,"spe":0,"corpsenm":-1,"owt":1,"known":1,"age":1}]
+sq 27 15 typ=0 flags=0 lit=0 pile=[{"o_id":81,"otyp":451,"quan":2,"spe":0,"corpsenm":0,"owt":2,"known":1,"age":1},{"o_id":79,"otyp":465,"quan":2,"spe":0,"corpsenm":0,"owt":2,"known":1,"age":1}]
+sq 10 16 typ=0 flags=0 lit=0 pile=[{"o_id":72,"otyp":438,"quan":40,"spe":0,"corpsenm":-1,"owt":1,"known":1,"age":1}]
+sq 15 17 typ=0 flags=0 lit=0 pile=[{"o_id":76,"otyp":453,"quan":1,"spe":0,"corpsenm":0,"owt":1,"known":1,"age":1},{"o_id":75,"otyp":473,"quan":1,"spe":0,"corpsenm":0,"owt":10,"known":1,"age":1}]
+mon 111 mnum=52 species=52 cham=-1 x=7 y=4 mux=0 muy=0 mhp=90 mhpmax=90 m_lev=2 movement=0 mtame=0 mpeaceful=0 malign=7 mcansee=1 mcanmove=1 mtrack=[[0,0],[0,0],[0,0],[0,0]] meverseen=1
+hero x=6 y=4 dnum=0 dlevel=1 hp=900 hpmax=900 ulevel=1 str=20 luck=0 uluck=0 moreluck=0 align=0 alignrecord=0 alignabuse=0 uhave=0 moves=1 ident=112 umovement=12 utrap=0 utraptype=0 uswallow=0 ustuck=0 usteed=0 uundetected=0 uinvulnerable=0 umonnum=342 umonster=342 ac=6 nv_range=1 xray_range=-1 uhunger=900 uhs=1 role=342 race=260 gold=0 ux0=30 uy0=15 uz0=0,1 uinwater=0 ulycn=-1 mfemale=0 uexp=0 uen=2 uenmax=2 usleep=0 qexpelled=0 udemigod=0 invoked=0 verbose=1 in_mklev=0 no_of_wizards=0 debug_mongen=0 uswldtim=0 usick_type=0 uhppeak=16 ublessed=0 multi=0 mon_moving=0 int=10 wis=9 dex=9 con=16 cha=10 uinvault=0 tx=0 ty=0 run=0 travel=0 ushops=[] ushops0=[] goldoid=0 dkillers=[] utotype=0 digging={"effort":0,"level":[0,0],"pos":[0,0],"lastdigtime":0,"down":0,"chew":0,"warned":0,"quiet":0} multi_reason="" props=[[2,0,0,352321536]] track={"cnt":0,"pnt":0,"sq":[]} pack=[{"o_id":63,"otyp":27,"quan":1,"spe":1,"corpsenm":-1,"owt":30,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":256,"invlet":97},{"o_id":65,"otyp":34,"quan":1,"spe":0,"corpsenm":-1,"owt":10,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":1024,"invlet":98},{"o_id":66,"otyp":150,"quan":1,"spe":3,"corpsenm":-1,"owt":30,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"owornmask":8,"invlet":99},{"o_id":67,"otyp":293,"quan":2,"spe":0,"corpsenm":-1,"owt":40,"known":1,"dknown":1,"bknown":1,"rknown":1,"age":1,"invlet":100}]
 vitals 52 born=1 died=0 flags=0
 cmd key ^D
 ask In what direction?
 cmd yn l
 msg You kick the imp.
-rng rn2(4)=1 @kick_monster dokick.c:257
-rng rnd(3)=3 @kickdmg dokick.c:81
-rng rn2(19)=12 @exercise attrib.c:509
+rng rn2(4)=2 @kick_monster dokick.c:257
+rng rnd(2)=1 @kickdmg dokick.c:81
+rng rn2(19)=1 @exercise attrib.c:509
 rng rn2(3)=1 @passive uhitm.c:6036
-rng rn2(12)=10 @mcalcmove mon.c:1164
-rng rn2(70)=6 @maybe_generate_rnd_mon allmain.c:175
-rng rn2(88)=44 @moveloop_core allmain.c:376
-mon 78 mhp=88 movement=12
+rng rn2(12)=1 @mcalcmove mon.c:1164
+rng rn2(70)=55 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(67)=56 @moveloop_core allmain.c:376
+mon 111 movement=12
 hero moves=2 track={"cnt":1,"pnt":1,"sq":[[6,4]]}
 cmd key ^D
 ask In what direction?
@@ -110,14 +110,67 @@ msg You kick the imp.
 rng rn2(4)=0 @kick_monster dokick.c:257
 rng rn2(3)=0 @kick_monster dokick.c:262
 msg The imp blocks your kick.
-rng rn2(3)=2 @passive uhitm.c:6036
-rng rn2(5)=3 @distfleeck monmove.c:539
-rng rn2(4)=1 @dochug monmove.c:887
-rng rnd(20)=18 @mattacku mhitu.c:810
-msg The imp just misses!
+rng rn2(3)=1 @passive uhitm.c:6036
+rng rn2(5)=0 @distfleeck monmove.c:539
+rng rn2(4)=3 @dochug monmove.c:887
+rng rnd(20)=3 @mattacku mhitu.c:810
+rng d(1,4)=3 @hitmu mhitu.c:1191
+msg The imp hits!
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=1 @mhitm_knockback uhitm.c:5286
 rng rn2(5)=3 @dochug monmove.c:985
-rng rn2(12)=8 @mcalcmove mon.c:1164
-rng rn2(70)=12 @maybe_generate_rnd_mon allmain.c:175
-rng rn2(88)=47 @moveloop_core allmain.c:376
-mon 78 mux=6 muy=4 mhp=89
-hero moves=3 track={"cnt":2,"pnt":2,"sq":[[6,4],[6,4]]}
+rng rn2(12)=7 @mcalcmove mon.c:1164
+rng rn2(70)=24 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=47 @regen_hp allmain.c:684
+rng rn2(67)=6 @moveloop_core allmain.c:376
+mon 111 mux=6 muy=4
+hero hp=897 moves=3 track={"cnt":2,"pnt":2,"sq":[[6,4],[6,4]]}
+cmd key ^D
+ask In what direction?
+cmd yn l
+msg You kick the imp.
+rng rn2(4)=1 @kick_monster dokick.c:257
+rng rnd(2)=1 @kickdmg dokick.c:81
+rng rn2(19)=8 @exercise attrib.c:509
+rng rn2(3)=1 @passive uhitm.c:6036
+rng rn2(5)=2 @distfleeck monmove.c:539
+rng rn2(4)=0 @dochug monmove.c:887
+rng rn2(5)=1 @distfleeck monmove.c:539
+rng rnd(20)=12 @mattacku mhitu.c:810
+rng d(1,4)=2 @hitmu mhitu.c:1191
+msg The imp hits!
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=2 @mhitm_knockback uhitm.c:5286
+rng rn2(5)=0 @dochug monmove.c:985
+rng rn2(5)=2 @cuss wizard.c:878
+rng rn2(3)=0 @nhl_rn2 nhlua.c:925
+rng rn2(2)=1 @nhl_rn2 nhlua.c:925
+rng rn2(27)=25 @com_pager_core questpgr.c:573
+msg "Hold! Thy face is a most exquisite torture!"
+rng rn2(12)=9 @mcalcmove mon.c:1164
+rng rn2(70)=3 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=95 @regen_hp allmain.c:684
+rng rn2(67)=13 @moveloop_core allmain.c:376
+hero hp=895 moves=4 track={"cnt":3,"pnt":3,"sq":[[6,4],[6,4],[6,4]]}
+cmd key ^D
+ask In what direction?
+cmd yn l
+msg You kick the imp.
+rng rn2(4)=2 @kick_monster dokick.c:257
+rng rnd(2)=2 @kickdmg dokick.c:81
+rng rn2(19)=5 @exercise attrib.c:509
+rng rn2(3)=2 @passive uhitm.c:6036
+rng rn2(5)=2 @distfleeck monmove.c:539
+rng rn2(4)=1 @dochug monmove.c:887
+rng rnd(20)=14 @mattacku mhitu.c:810
+rng d(1,4)=4 @hitmu mhitu.c:1191
+msg The imp hits!
+rng rn2(3)=0 @mhitm_knockback uhitm.c:5275
+rng rn2(6)=5 @mhitm_knockback uhitm.c:5286
+rng rn2(5)=3 @dochug monmove.c:985
+rng rn2(12)=1 @mcalcmove mon.c:1164
+rng rn2(70)=9 @maybe_generate_rnd_mon allmain.c:175
+rng rn2(100)=95 @regen_hp allmain.c:684
+rng rn2(67)=5 @moveloop_core allmain.c:376
+mon 111 mhp=89
+hero hp=891 moves=5 track={"cnt":4,"pnt":4,"sq":[[6,4],[6,4],[6,4],[6,4]]}

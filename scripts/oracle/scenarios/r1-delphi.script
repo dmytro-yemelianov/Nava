@@ -1,7 +1,7 @@
 ; r1-delphi: the sounds of Delphi
-@retry 150
+@retry 300
 @turns
-@want ^msg You hear (a strange wind|convulsive ravings|snoring snakes|someone say|a loud ZOT)
+@want \A(?![\s\S]*You already found a monster)[\s\S]*?^msg You hear (a strange wind|convulsive ravings|snoring snakes|someone say|a loud ZOT)
 @cap 4000
 @timeout 200
 yn-default n
