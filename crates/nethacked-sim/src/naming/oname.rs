@@ -30,7 +30,14 @@ impl SimulationWorld {
         }
         let plural = self.is_plural(id);
         let view = self.observed_view(id);
-        Ok(Messages::name_item(&view, plural, locale))
+        let known = self.artifact_is_known(id) == Some(true);
+        Ok(Messages::name_item(&view, plural, known, locale))
+    }
+
+    /// Whether the artifact `id` has been discovered; `None`: it is none.
+    fn artifact_is_known(&self, id: ItemId) -> Option<bool> {
+        let artifact = self.arena.items.get(id)?.artifact_id.as_deref()?;
+        Some(!self.undiscovered_artifact(artifact))
     }
 
     /// The hero names the object `id`; an empty name takes the old one away.
@@ -41,13 +48,15 @@ impl SimulationWorld {
             return;
         }
         let name = name_from_player(line);
-        let artifact = self.arena.items.get(id).map(|o| o.artifact_id.is_some());
-        if artifact == Some(true) {
+        if let Some(known) = self.artifact_is_known(id) {
             let oname = self.obj_view_unobserved(id).oname;
             say(
                 events,
                 &Messages::resists_the_attempt(oname.as_deref(), self.locale),
             );
+            if !known {
+                self.fully_identify_obj(id);
+            }
         } else {
             let name = self.engraved_name(id, name, events);
             self.oname_as(id, &name, ONAME_VIA_NAMING | ONAME_KNOW_ARTI, events);

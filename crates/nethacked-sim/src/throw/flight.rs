@@ -89,7 +89,7 @@ impl SimulationWorld {
             return;
         };
         let mut impaired = self.throw_impaired();
-        let tethered = wobj.otyp == Some(K::AKLYS) && wep_mask.intersects(WornMask::W_WEP);
+        shot.tethered = wobj.otyp == Some(K::AKLYS) && wep_mask.intersects(WornMask::W_WEP);
         let (greased, cursed) = (self.arena.items[obj].obj.greased, self.is_cursed(obj));
         if (cursed || greased) && (shot.dx != 0 || shot.dy != 0) && self.rn2(7) == 0 {
             impaired |= self.throw_slips(&wobj, greased, shot, events);
@@ -103,8 +103,7 @@ impl SimulationWorld {
             self.thrown_inside(obj, m, shot);
             mon = Some(m);
         } else if shot.dz != 0 {
-            self.throw_vertical(obj, wep_mask, twoweap, impaired, shot, events);
-            return;
+            return self.throw_vertical(obj, wep_mask, twoweap, impaired, shot, events);
         } else if wobj.otyp == Some(K::BOOMERANG) && !self.plight.uinwater {
             self.throw_recoil(shot, 1, events);
             match self.boomhit(obj, shot, events) {
@@ -119,8 +118,8 @@ impl SimulationWorld {
             }
             shot.returning = false;
         } else {
-            let (range, urange) = self.throw_range(&wobj, tethered, events);
-            mon = self.bhit(obj, shot, (range, tethered), events);
+            let (range, urange) = self.throw_range(&wobj, shot.tethered, events);
+            mon = self.bhit(obj, shot, range, events);
             self.throw_recoil(shot, urange, events); // after bhit, for the hero's place
         }
         self.throwit_mon_hit(mon, obj, shot, events);
@@ -128,6 +127,7 @@ impl SimulationWorld {
             return; // C: done() does not come back
         }
         if shot.thrown.is_none() {
+            self.tether_comes_off(shot, events);
             shot.throwit_return(true); // alert shk caught it
             return;
         } else if self.plight.uswallow && !shot.returning {
@@ -303,10 +303,10 @@ impl SimulationWorld {
         &mut self,
         obj: ItemId,
         shot: &mut Shot,
-        (range, tethered): (i32, bool),
+        range: i32,
         events: &mut Vec<GameEvent>,
     ) -> Option<ActorId> {
-        let mut draw = self.flight_draw(obj, tethered, events);
+        let mut draw = self.flight_draw(obj, shot.tethered, events);
         let met = self.bhit_walk(obj, shot, range, &mut draw, events);
         draw.end(events);
         self.transient_light_cleanup(events);
@@ -371,14 +371,6 @@ impl SimulationWorld {
         }
     }
 
-    /// `throwit`: the missile returns to her hand (`caught`), or fails to.
-    // C: dothrow.c throwit
-    fn says_returns(&mut self, obj: ItemId, caught: bool, events: &mut Vec<GameEvent>) {
-        let name = self.obj_name_observe(obj);
-        let line = Messages::missile_returns(name.obj(), name.whose(), caught, self.locale);
-        say(events, &line);
-    }
-
     /// The end of `throwit`: a returning missile's catch, breaking, the floor.
     fn missile_lands(
         &mut self,
@@ -389,22 +381,8 @@ impl SimulationWorld {
         shot: &mut Shot,
         events: &mut Vec<GameEvent>,
     ) {
-        if shot.returning {
-            if self.rn2(100) != 0 {
-                self.sho_obj_return_to_u(obj, shot, events);
-                if !impaired && self.rn2(100) != 0 {
-                    self.says_returns(obj, true, events);
-                    self.catch_missile(obj, twoweap, events);
-                } else {
-                    self.missed_catch(obj, shot, events);
-                }
-                return;
-            }
-            self.says_returns(obj, false, events);
-            if self.plight.uswallow {
-                self.swallowit(obj, shot, events);
-                return;
-            }
+        if shot.returning && self.missile_returns(obj, twoweap, impaired, shot, events) {
+            return;
         }
         let at = shot.bhitpos;
         let soft = is_soft(self.level.get_tile(at));

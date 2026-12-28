@@ -74,7 +74,7 @@ fn mon_line(t: &oracle::Trace, id: u32) -> MonLine {
 fn a_long_worms_tail_and_a_minions_emin_are_written_back_and_a_plant_is_found() {
     let t = oracle::load("worm-cut");
     let (w, skipped) = world_with_skipped(&t);
-    let line = mon_line(&t, 59);
+    let line = mon_line(&t, 67);
     assert!(line.fields.contains_key("wtail") && line.fields.contains_key("wormno"));
     assert!(mon_diff(&w, &line).is_empty(), "{:?}", mon_diff(&w, &line));
     assert!(

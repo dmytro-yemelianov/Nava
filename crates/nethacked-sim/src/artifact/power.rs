@@ -329,7 +329,7 @@ impl SimulationWorld {
 
     /// C `undiscovered_artifact(m)`: it has not been fully identified.
     // C: artifact.c undiscovered_artifact
-    pub(crate) fn undiscovered_artifact(&self, id: &str) -> bool {
+    pub fn undiscovered_artifact(&self, id: &str) -> bool {
         !self.arena.artiexist.discovered().iter().any(|a| a == id)
     }
 

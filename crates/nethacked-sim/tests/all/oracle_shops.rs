@@ -139,7 +139,7 @@ fn every_new_trace_replays_without_a_panic() {
 
 /// The traces that agree with C to their end, and how many commands that is.
 #[rustfmt::skip]
-const WHOLE: [(&str, usize); 38] = [
+const WHOLE: [(&str, usize); 39] = [
     ("run-bigG", 8),
     ("run-shift", 8),
     ("shop-dwarf", 40),
@@ -177,13 +177,14 @@ const WHOLE: [(&str, usize); 38] = [
     ("temple-none", 8),
     ("temple-pious", 8),
     ("vault-croesus", 40),
+    ("vault-fred", 51),
     ("vault-stay", 50),
 ];
 
 /// Of each other trace: the commands that agree with C, what is at the first that does not (the
 /// stub it entered, or a part of the difference's text), and who owns it.
 #[rustfmt::skip]
-const STOPS: [(&str, usize, &str, &str); 8] = [
+const STOPS: [(&str, usize, &str, &str); 7] = [
     ("level-door-01", 0, "\"^V\"", "decided: C's developers, the debug commands, whose key ^V asks for a level"),
     ("level-door-02", 0, "\"^V\"", "decided: C's developers, the debug commands, whose key ^V asks for a level"),
     ("level-door-03", 0, "\"^V\"", "decided: C's developers, the debug commands, whose key ^V asks for a level"),
@@ -191,7 +192,6 @@ const STOPS: [(&str, usize, &str, &str); 8] = [
     ("level-plain-02", 0, "\"^V\"", "decided: C's developers, the debug commands, whose key ^V asks for a level"),
     ("level-plain-03", 0, "\"^V\"", "decided: C's developers, the debug commands, whose key ^V asks for a level"),
     ("temple-cross", 8, "12 draws", "decided: bones in the debug mode, with the corpse they need"),
-    ("vault-fred", 39, "newsym", "decided: C's developers, the impossible() line about a square off the map"),
 ];
 
 /// Each of the 46 traces stops where the tables say, not before and not beyond: a card that moves

@@ -155,6 +155,12 @@ impl SimulationWorld {
     /// unpaid object, or one for sale on a shop's floor.
     // C: shk.c shk_owns
     pub fn shk_owns(&mut self, obj: ItemId) -> Option<String> {
+        self.shk_owns_or_my(obj, false)
+    }
+
+    /// C `shk_owns(buf, obj, use_my)`: with `use_my` the keeper speaks: "my".
+    // C: shk.c shk_owns
+    fn shk_owns_or_my(&mut self, obj: ItemId, use_my: bool) -> Option<String> {
         let at = self.get_obj_location(obj)?;
         let o = &self.arena.items[obj];
         let on_floor = matches!(o.location, ItemLocation::Floor(_));
@@ -163,7 +169,11 @@ impl SimulationWorld {
             return None;
         }
         let shkp = self.shop_keeper(self.inside_shop(at));
-        Some(shkp.map_or_else(|| "the".into(), |k| s_suffix(&self.shkname(k))))
+        Some(match shkp {
+            Some(_) if use_my => "my".into(),
+            Some(shkp) => s_suffix(&self.shkname(shkp)),
+            None => "the".into(),
+        })
     }
 
     /// C `mon_owns(buf, obj)`: "the goblin's" for what a monster carries.
@@ -180,11 +190,17 @@ impl SimulationWorld {
 
     /// `view` of `obj` with its owner for C `shk_your`: `shk_owns`, else
     /// `mon_owns`; neither is asked of a corpse that names its monster.
-    pub(crate) fn with_owner(&mut self, mut view: ObjView, obj: ItemId) -> ObjView {
+    pub(crate) fn with_owner(&mut self, view: ObjView, obj: ItemId) -> ObjView {
+        self.with_owner_or_my(view, obj, false)
+    }
+
+    /// [`Self::with_owner`], or for C `my_your` (`use_my`).
+    // C: shk.c my_your
+    fn with_owner_or_my(&mut self, mut view: ObjView, obj: ItemId, use_my: bool) -> ObjView {
         let corpse = view.typ.kind == ObjKind::Corpse;
         let named = view.monster.as_ref().is_some_and(|m| m.pname || m.unique);
         if !(corpse && named) {
-            view.owner = match self.shk_owns(obj) {
+            view.owner = match self.shk_owns_or_my(obj, use_my) {
                 Some(owner) => Some(owner),
                 None => self.mon_owns(obj),
             };
@@ -201,6 +217,18 @@ impl SimulationWorld {
             return view;
         }
         self.with_owner(view, obj)
+    }
+
+    /// C `my_your_name(obj)`: `yname` as the shopkeeper says it: "my candle"
+    /// of one that is his.
+    // C: objnam.c my_your_name
+    pub(crate) fn my_your_name_observe(&mut self, obj: ItemId) -> String {
+        let mut view = self.cxname_view(obj);
+        let whose = self.whose(obj);
+        if !whose.carried || !objnam::obj_is_pname(&view) || whose.quest_artifact {
+            view = self.with_owner_or_my(view, obj, true);
+        }
+        objnam::yname(&view, whose, self.locale)
     }
 
     /// C `shk_your(buf, obj)`: "your ", "the ", "Izchak's ", "the goblin's ",

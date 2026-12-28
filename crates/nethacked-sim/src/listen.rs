@@ -10,7 +10,9 @@ use nethacked_core::ac::ArmorSlot;
 use nethacked_data::mondata::is_whirly;
 use nethacked_data::symbols::MAP_SYMS;
 use nethacked_data::{pmname, ItemKindId as K, MonsterSpeciesId, ObjIdx, RoleId};
-use nethacked_i18n::monnam::{self, Article, SUPPRESS_INVISIBLE, SUPPRESS_IT};
+use nethacked_i18n::monnam::{
+    self, Article, SUPPRESS_INVISIBLE, SUPPRESS_IT, SUPPRESS_MAPPEARANCE,
+};
 use nethacked_i18n::objnam::{simpleonames, ObjView};
 use nethacked_i18n::{t_explain, t_monster, CannotLoot, FoundOut, Messages, SteSound, SteWords};
 use nethacked_types::{Coord, Tile};
@@ -179,7 +181,8 @@ impl SimulationWorld {
             &self.monster_view(mtmp),
             Article::A,
             None,
-            SUPPRESS_IT | SUPPRESS_INVISIBLE,
+            // a stethoscope reveals the true form
+            SUPPRESS_IT | SUPPRESS_INVISIBLE | SUPPRESS_MAPPEARANCE,
             false,
             loc,
         );

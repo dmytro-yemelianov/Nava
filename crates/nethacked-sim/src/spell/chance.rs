@@ -265,7 +265,7 @@ impl SimulationWorld {
         if difficulty > 0 {
             // Player is too low level or unskilled.
             chance -= isqrt(900 * difficulty + 2000);
-        } else {
+        } else if lev > 0 {
             // the law of diminishing returns sets in quickly
             chance += (15 * -difficulty / lev).min(20);
         }

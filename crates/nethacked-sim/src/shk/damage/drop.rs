@@ -118,7 +118,8 @@ impl SimulationWorld {
             }
             let quan = i64::from(self.arena.items[obj].quantity);
             oct += quan; // number of objects in the pile
-            if self.is_bc(obj) {
+                         // an object in use, such as a bag of holding blowing up, stays
+            if self.is_bc(obj) || self.arena.items[obj].obj.in_use {
                 continue;
             }
 

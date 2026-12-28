@@ -49,6 +49,19 @@ pub enum LootRow {
     },
 }
 
+/// A question about what goes into a container, or comes out of it.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum LootWhat {
+    /// What kinds of objects to take out, or to put in.
+    KindsOut,
+    KindsIn,
+    /// Which objects.
+    Out,
+    In,
+    /// One object, by its letter.
+    Stash,
+}
+
 impl Messages {
     /// C `doloot_core`, `able_to_loot`, `u_handsy`; `hand` is `body_part(HAND)`.
     pub fn cannot_loot(why: CannotLoot, hand: &str, locale: Locale) -> String {
@@ -243,17 +256,32 @@ impl Messages {
         }
     }
 
-    /// C `menu_loot`: "Take out what type of objects?", then "Take out what?".
-    pub fn loot_what(put_in: bool, kinds: bool, locale: Locale) -> &'static str {
-        match (locale, put_in, kinds) {
-            (Locale::En, false, true) => "Take out what type of objects?",
-            (Locale::En, true, true) => "Put in what type of objects?",
-            (Locale::En, false, false) => "Take out what?",
-            (Locale::En, true, false) => "Put in what?",
-            (Locale::Uk, false, true) => "Речі якого виду взяти?",
-            (Locale::Uk, true, true) => "Речі якого виду покласти?",
-            (Locale::Uk, false, false) => "Що взяти?",
-            (Locale::Uk, true, false) => "Що покласти?",
+    /// What the questions about a container's things say before its name, and
+    /// what stands for a name too long. The name is its `doname`.
+    // C: pickup.c menu_loot; invent.c getobj
+    pub fn loot_what(what: LootWhat, locale: Locale) -> [&'static str; 2] {
+        use LootWhat::*;
+        match locale {
+            Locale::En => [
+                match what {
+                    KindsOut => "Take what type of objects out of ",
+                    KindsIn => "Put what type of objects into ",
+                    Out => "Take what out of ",
+                    In => "Put what into ",
+                    Stash => "What do you want to stash in ",
+                },
+                "it",
+            ],
+            Locale::Uk => [
+                match what {
+                    KindsOut => "Речі якого виду взяти? Звідки: ",
+                    KindsIn => "Речі якого виду покласти? Куди: ",
+                    Out => "Що взяти? Звідки: ",
+                    In => "Що покласти? Куди: ",
+                    Stash => "Що ви хочете покласти? Куди: ",
+                },
+                "сюди",
+            ],
         }
     }
 

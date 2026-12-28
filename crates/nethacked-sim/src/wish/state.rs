@@ -55,6 +55,7 @@ impl SimulationWorld {
                 self.arena.artiexist.remove(&art);
             }
             self.obfree(w.otmp);
+            self.conducts.failed_wishes += 1;
             return false;
         }
         if w.d.halfeaten && class == ItemClass::Food {

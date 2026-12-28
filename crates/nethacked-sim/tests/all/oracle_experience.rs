@@ -6,7 +6,7 @@
 
 use nethacked_arena::{CorpseSpecies, ItemLocation, ItemRecord};
 use nethacked_data::props::intrinsic::{FROMEXPER, FROMOUTSIDE};
-use nethacked_data::Prop;
+use nethacked_data::{objclass, ItemKindId, ObjIdx, Prop};
 use nethacked_dungeon::level::DungeonLevel;
 use nethacked_dungeon::room::{DestArea, Rect, Room, RoomType};
 use nethacked_sim::oracle::{self, Draw, Trace};
@@ -150,6 +150,14 @@ fn quaff(name: &str, buc: Buc, depth: usize) {
     // the scenario never shows the potion, so drinking it teaches nothing
     let potion = w.arena.items_carried_by(w.player_id)[idx];
     w.arena.items[potion].obj.dknown = false;
+    // dodrink asks for the ghost of a milky one, as it is in that game
+    if oracle::draws(&t)
+        .iter()
+        .any(|d| d.site.starts_with("dodrink "))
+    {
+        let milky = ObjIdx::all().find(|i| objclass(*i).descr == Some("milky"));
+        w.set_oc_descr_idx(ItemKindId::POT_GAIN_LEVEL, milky.unwrap());
+    }
     if depth > 1 {
         store_level_above(&mut w);
     }

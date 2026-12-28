@@ -49,6 +49,7 @@ const ARTICLE: Cxn = Cxn {
     pfx_the: false,
     article: true,
     nocorpse: false,
+    gender: false,
 };
 
 #[test]

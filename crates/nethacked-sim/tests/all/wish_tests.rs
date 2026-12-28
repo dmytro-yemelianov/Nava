@@ -41,25 +41,25 @@ fn unless_verbose(line: String) -> String {
 
 // ---- nothing else ----
 
-/// What C's game called the types its lines name; the two labels the wishes
-/// ask for sat on rows without a type.
+/// What C's game called the types its lines name; one label the wishes
+/// ask for sat on a row without a type.
 const LOOKS: [(K, &str); 14] = [
-    (K::POT_HEALING, "brown"),
-    (K::POT_RESTORE_ABILITY, "pink"),
-    (K::SCR_IDENTIFY, "THARR"),
-    (K::SCR_MAGIC_MAPPING, "ASHPD SODALG"),
-    (K::SCR_FOOD_DETECTION, "VENZAR BORGAVVE"),
-    (K::SCR_ENCHANT_WEAPON, "DAIYEN FOOELS"),
-    (K::RIN_SHOCK_RESISTANCE, "ruby"),
-    (K::RIN_INCREASE_DAMAGE, "brass"),
-    (K::AMULET_OF_STRANGULATION, "pyramidal"),
-    (K::WAN_SLEEP, "ebony"),
-    (K::WAN_DIGGING, "hexagonal"),
-    (K::KICKING_BOOTS, "riding boots"),
-    (K::FUMBLE_BOOTS, "combat boots"),
-    (K::ELVEN_BOOTS, "mud boots"),
+    (K::POT_HEALING, "white"),
+    (K::POT_EXTRA_HEALING, "effervescent"),
+    (K::POT_INVISIBILITY, "pink"),
+    (K::SCR_IDENTIFY, "XOR OTA"),
+    (K::SCR_MAGIC_MAPPING, "YUM YUM"),
+    (K::SCR_GENOCIDE, "FOOBIE BLETCH"),
+    (K::SCR_ENCHANT_WEAPON, "ABRA KA DABRA"),
+    (K::RIN_GAIN_CONSTITUTION, "ruby"),
+    (K::RIN_INCREASE_DAMAGE, "emerald"),
+    (K::AMULET_OF_STRANGULATION, "square"),
+    (K::WAN_SLEEP, "iron"),
+    (K::WAN_DIGGING, "jeweled"),
+    (K::KICKING_BOOTS, "hiking boots"),
+    (K::FUMBLE_BOOTS, "mud boots"),
 ];
-const LABELS: [&str; 2] = ["ELBIB YLOH", "FOOBIE BLETCH"];
+const LABELS: [&str; 1] = ["ELBIB YLOH"];
 
 /// The hero of `wish-forms`: a Valkyrie with her pack, alone on a lit floor.
 fn hero(t: &Trace) -> SimulationWorld {
@@ -90,7 +90,7 @@ fn hero(t: &Trace) -> SimulationWorld {
     }
     w.arena.actors[pid].coord = Coord::new_unchecked(10, 5);
     // C's numbers: the next object's, and the dagger's a wish adds to
-    w.ident = 48;
+    w.ident = 51;
     for id in w.invent() {
         let item = &mut w.arena.items[id];
         item.buc = Buc::Uncursed;
@@ -98,7 +98,7 @@ fn hero(t: &Trace) -> SimulationWorld {
             (item.quantity, item.weight) = (1, 20);
         }
         if item.name == "dagger" {
-            item.obj.o_id = 45;
+            item.obj.o_id = 48;
         }
     }
     w

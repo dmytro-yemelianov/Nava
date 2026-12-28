@@ -59,7 +59,7 @@ impl SimulationWorld {
                 class = now;
                 lines.push(Messages::let_to_name(class, false, self.locale));
             }
-            lines.push(row(self, id));
+            lines.push(self.telling_sexes(objs, |w| row(w, id)));
         }
         lines
     }

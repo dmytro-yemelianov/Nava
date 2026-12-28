@@ -52,7 +52,6 @@ impl SimulationWorld {
             return;
         };
         // bolt of lightning cast by unspecified monster
-        let oldcurrwand = self.attack.current_wand.take();
         let oldbuzzer = self.attack.buzzer.take();
         // C sgn(gt.tbx), sgn(gt.tby) of the last linedup: hero - (x, y)
         let u = self.hero_coord();
@@ -60,7 +59,6 @@ impl SimulationWorld {
         let dy = (u.y as i32 - at.y as i32).signum();
         self.buzz(bz_m_spell(elec), 6, at, dx, dy, events);
         self.attack.buzzer = oldbuzzer;
-        self.attack.current_wand = oldcurrwand;
         self.exercise(Attr::Wis, false, events);
     }
 

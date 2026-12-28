@@ -3,13 +3,13 @@
 //! them first, as in C.
 
 use nethacked_core::Reply as Told;
-use nethacked_i18n::Messages;
+use nethacked_i18n::{LootWhat, Messages};
 use nethacked_sim::options::PARANOID_CONFIRM;
 use nethacked_sim::question::{LootQuestion, LootStage, LootStep};
 use nethacked_sim::{ActionAst, SimulationWorld};
 
 use crate::command::{MenuMode, Plan, Reply};
-use crate::getobj::{ask_item, carried_ids, Answers, Fit, ItemPick, ItemQuery};
+use crate::getobj::{ask_item_as, carried_ids, Answers, Fit, ItemPick, ItemQuery};
 use crate::menus::{self, CategoryFlags, Filter, MenuAsk, Obj, Objlist, ObjlistFlags, Pick};
 use crate::question::menu_rows;
 use crate::session::AgentSession;
@@ -82,8 +82,10 @@ impl AgentSession {
     /// `s`: one thing, by its letter. An answer that is none puts nothing in.
     // C: pickup.c use_container
     #[allow(clippy::result_large_err)]
-    fn stash_one(&self, q: &LootQuestion, answers: &mut Answers) -> Result<Told, Reply> {
-        let (item, count) = match ask_item(self, "stash", &STASH, answers) {
+    fn stash_one(&mut self, q: &LootQuestion, answers: &mut Answers) -> Result<Told, Reply> {
+        let container = self.world().looted();
+        let title = container.map(|c| self.world_mut().loot_what(c, LootWhat::Stash));
+        let (item, count) = match ask_item_as(self, "stash", title, &STASH, answers) {
             Ok(ItemPick::Index(i)) => (Some(i), 0),
             Ok(ItemPick::Count(i, n)) => (Some(i), n),
             Ok(ItemPick::Purse(n)) => (None, n.unwrap_or(0)),
@@ -108,6 +110,19 @@ fn objs(w: &SimulationWorld, q: &LootQuestion) -> Vec<Obj> {
     q.rows.iter().map(|row| obj(row.item)).collect()
 }
 
+/// What `menu_loot` asks, of kinds or of objects.
+// C: pickup.c menu_loot
+fn loot_title(w: &mut SimulationWorld, put_in: bool, kinds: bool) -> String {
+    let what = match (put_in, kinds) {
+        (false, true) => LootWhat::KindsOut,
+        (true, true) => LootWhat::KindsIn,
+        (false, false) => LootWhat::Out,
+        (true, false) => LootWhat::In,
+    };
+    let container = w.looted();
+    container.map_or(String::new(), |c| w.loot_what(c, what))
+}
+
 /// The kinds, then the objects of those kinds; with `A`, all of them at once.
 // C: pickup.c menu_loot
 #[allow(clippy::result_large_err)]
@@ -127,7 +142,7 @@ fn menu_loot(
     };
     let ask = MenuAsk {
         id: "loot_category",
-        title: Messages::loot_what(put_in, true, w.locale).into(),
+        title: loot_title(w, put_in, true),
         how: MenuMode::Any,
     };
     let mut kinds = menus::query_counted(w, &all, flags, ask, answers)?;
@@ -161,7 +176,7 @@ fn menu_loot(
     };
     let ask = MenuAsk {
         id: "loot_objlist",
-        title: Messages::loot_what(put_in, false, w.locale).into(),
+        title: loot_title(w, put_in, false),
         how: MenuMode::Any,
     };
     let picked = match menus::query_objlist(w, &all, flags, ask, &allow, answers)? {

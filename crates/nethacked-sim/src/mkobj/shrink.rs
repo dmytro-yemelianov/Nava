@@ -138,7 +138,12 @@ impl SimulationWorld {
             self.shrinking_glob_gone(obj, events);
         } else {
             // the containers around it weigh what is in them (`weight`)
-            self.arena.items[obj].weight = (owt - delta) as u32;
+            let glob = &mut self.arena.items[obj];
+            glob.weight = (owt - delta) as u32;
+            // the nutrition that is left goes down by the same percentage
+            let percent = (100 - (owt - delta) * 100 / owt) as u32;
+            let less = (percent * glob.obj.oeaten + 50) / 100;
+            glob.obj.oeaten = glob.obj.oeaten.saturating_sub(less);
             self.start_glob_timeout(obj, moddelta); // resume regular shrinking
         }
     }

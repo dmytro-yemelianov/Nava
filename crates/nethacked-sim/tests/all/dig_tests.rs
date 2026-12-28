@@ -152,14 +152,15 @@ fn the_traces_of_the_card() {
 // C: dig.c unearth_objs, digactualhole (:739 "something unearthed")
 #[test]
 fn the_traces_of_what_is_buried() {
-    for (name, first, rots) in [("buried-dig", 80, 242), ("buried-wait", 43, 247)] {
+    // the potion, the corpse, the dagger
+    for (name, ids) in [("buried-dig", [75, 77, 78]), ("buried-wait", [43, 44, 45])] {
         let report = oracle::replay_turns_from(&oracle::load(name), |w| {
             let kinds = [K::POT_HEALING, K::CORPSE, K::DAGGER];
             for (n, kind) in kinds.into_iter().enumerate() {
                 let c = at(10 + n / 2, 5);
                 let mut item = create_item_record(kind, ItemLocation::Buried(c), Buc::Uncursed);
                 item.obj = ObjState {
-                    o_id: first + n as u32,
+                    o_id: ids[n],
                     age: 1,
                     dknown: false,
                     bknown: false,
@@ -176,7 +177,7 @@ fn the_traces_of_what_is_buried() {
                 w.arena.items[item].weight = [20, 10, 10][n];
                 if kind == K::CORPSE {
                     let corpse = ObjectTimerTarget::Active(item);
-                    let _ = w.start_object_timer(corpse, ObjectTimerKind::RotCorpse, rots - 1);
+                    let _ = w.start_object_timer(corpse, ObjectTimerKind::RotCorpse, 247 - 1);
                 }
             }
         });

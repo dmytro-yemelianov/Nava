@@ -356,6 +356,9 @@ impl SimulationWorld {
         if self.moveloop.victual.piece == Some(obj) {
             self.moveloop.victual = Victual::default();
         }
+        if self.moveloop.tin.tin == Some(obj) {
+            self.moveloop.tin.tin = None;
+        }
         self.cancel_object_timers(ObjectTimerTarget::Active(obj));
     }
 

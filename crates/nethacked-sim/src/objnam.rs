@@ -4,7 +4,9 @@
 mod corpse;
 mod doname;
 mod forms;
+mod puzzling;
 mod view;
 mod xname;
 
+pub use puzzling::PuzzlingLetters;
 pub(crate) use view::the_unique_pm;

@@ -22,7 +22,8 @@ impl SimulationWorld {
             return;
         }
         if self.arena.items[obj].obj.lamplit {
-            say(events, Messages::you_snuff_the_potion(loc));
+            let quan = self.arena.items[obj].quantity;
+            say(events, &Messages::you_snuff_the_potion(quan, loc));
             self.end_burn(obj, true);
             // free and add it to merge the potion again, which averages the
             // ages; not one in a slot of its own

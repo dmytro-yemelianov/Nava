@@ -66,7 +66,7 @@ impl SimulationWorld {
     }
 
     /// `bhit` at who and what is on a square; true when `bhitm` ends the
-    /// flight there.
+    /// flight there, or the wand is gone.
     // C: part of zap.c bhit
     fn bhit_strikes(
         &mut self,
@@ -76,7 +76,10 @@ impl SimulationWorld {
         events: &mut Vec<GameEvent>,
     ) -> bool {
         if let Some(mtmp) = self.m_at(at) {
-            if self.bhitm(mtmp, obj, events) {
+            let tracked = self.attack.current_wand == Some(obj);
+            // angering a temple priest brings down his god's lightning, which might
+            // have destroyed the wand
+            if self.bhitm(mtmp, obj, events) || (tracked && self.attack.current_wand.is_none()) {
                 return true;
             }
             *range -= 3;

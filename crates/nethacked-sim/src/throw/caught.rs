@@ -8,6 +8,7 @@ use nethacked_i18n::Messages;
 use super::Shot;
 use crate::end::Killer;
 use crate::events::GameEvent;
+use crate::trap::parts::Part;
 use crate::world::{say, SimulationWorld};
 
 impl SimulationWorld {
@@ -70,24 +71,107 @@ impl SimulationWorld {
             && self.unsplitobj(child, parent, events)
     }
 
-    /// A wielded missile returns to the hand it left (dothrow.c:1718-1727).
-    pub(super) fn catch_missile(
+    /// `throwit`'s Mjollnir or aklys on its way back: whether it is dealt with,
+    /// or falls where it flew to.
+    // C: dothrow.c throwit
+    pub(super) fn missile_returns(
         &mut self,
         obj: ItemId,
         twoweap: bool,
+        impaired: bool,
+        shot: &mut Shot,
         events: &mut Vec<GameEvent>,
-    ) {
+    ) -> bool {
+        if self.rn2(100) != 0 {
+            self.sho_obj_return_to_u(obj, shot, events);
+            if !impaired && self.rn2(100) != 0 {
+                self.says_returns(obj, true, events);
+                let obj = self.back_in_pack(obj, events);
+                self.setuwep(Some(obj), events);
+                self.set_twoweap(twoweap);
+            } else if shot.tethered {
+                self.tethered_missed_catch(obj, events);
+            } else {
+                self.missed_catch(obj, shot, events);
+            }
+            return true;
+        }
+        if shot.tethered {
+            self.tether_comes_off(shot, events);
+        } else {
+            self.says_returns(obj, false, events);
+        }
+        if self.plight.uswallow {
+            self.swallowit(obj, shot, events);
+            return true;
+        }
+        false
+    }
+
+    /// `throwit`: the missile returns to her hand (`caught`), or fails to.
+    // C: dothrow.c throwit
+    fn says_returns(&mut self, obj: ItemId, caught: bool, events: &mut Vec<GameEvent>) {
+        let name = self.obj_name_observe(obj);
+        let line = Messages::missile_returns(name.obj(), name.whose(), caught, self.locale);
+        say(events, &line);
+    }
+
+    /// "The tether comes off your arm.", if the missile had one.
+    // C: dothrow.c throwit
+    pub(super) fn tether_comes_off(&self, shot: &Shot, events: &mut Vec<GameEvent>) {
+        if shot.tethered {
+            let arm = self.body_part(self.player_id, Part::Arm);
+            say(events, &Messages::tether_comes_off(None, arm, self.locale));
+        }
+    }
+
+    /// A returning missile is in the pack again, and not in the quiver, where
+    /// `addinv` may have put it.
+    // C: part of dothrow.c throwit
+    fn back_in_pack(&mut self, obj: ItemId, events: &mut Vec<GameEvent>) -> ItemId {
         let obj = self.addinv(obj, events);
         self.encumber_msg(events);
-        // addinv may have quivered it
         if self.uquiver() == Some(obj) {
             self.set_uquiver(None);
         }
-        self.setuwep(Some(obj), events);
-        self.set_twoweap(twoweap);
+        obj
     }
 
-    /// A returning missile not caught (dothrow.c:1730-1757).
+    /// A tethered missile not caught: it is in the pack again, and its tether
+    /// off her arm, which it may have hit.
+    // C: part of dothrow.c throwit
+    fn tethered_missed_catch(&mut self, obj: ItemId, events: &mut Vec<GameEvent>) {
+        let hits = self.rn2(2) != 0;
+        let obj = self.back_in_pack(obj, events);
+        let arm = self.body_part(self.player_id, Part::Arm);
+        let name = self.simpleonames(obj);
+        let dmg = if hits { 1 + self.rnd(3) as i32 } else { 0 };
+        let line = Messages::tethered_missed_catch(&name, arm, hits, self.locale);
+        say(events, &line);
+        if hits {
+            self.missile_hits_arm(obj, dmg, events);
+            if self.ending.game.is_none() {
+                let line = Messages::tether_comes_off(Some(&name), arm, self.locale);
+                say(events, &line);
+            }
+        }
+    }
+
+    /// The damage of a returning missile that hits her arm.
+    // C: part of dothrow.c throwit
+    fn missile_hits_arm(&mut self, obj: ItemId, mut dmg: i32, events: &mut Vec<GameEvent>) {
+        if self.oartifact(obj).is_some() {
+            self.artifact_hit(None, self.player_id, obj, &mut dmg, 0, events);
+        }
+        if self.half_physical_damage() {
+            dmg = (dmg + 1) / 2;
+        }
+        // C killer_xname(obj), KILLED_BY (dothrow.c:1747): "an aklys"
+        let killer = self.killer_xname_observe(obj);
+        self.losehp(dmg, Killer::by(killer), events);
+    }
+
+    /// A returning missile without a tether not caught (dothrow.c:1730-1757).
     pub(super) fn missed_catch(
         &mut self,
         obj: ItemId,
@@ -108,15 +192,7 @@ impl SimulationWorld {
         let line = Messages::missed_catch(name.obj(), name.whose(), hits, lev, self.locale);
         say(events, &line);
         if hits {
-            if self.oartifact(obj).is_some() {
-                self.artifact_hit(None, self.player_id, obj, &mut dmg, 0, events);
-            }
-            if self.half_physical_damage() {
-                dmg = (dmg + 1) / 2;
-            }
-            // C killer_xname(obj), KILLED_BY (dothrow.c:1747): "an aklys"
-            let killer = self.killer_xname_observe(obj);
-            self.losehp(dmg, Killer::by(killer), events);
+            self.missile_hits_arm(obj, dmg, events);
         }
         if self.plight.uswallow {
             self.swallowit(obj, shot, events);

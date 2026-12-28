@@ -103,8 +103,8 @@ pub fn try_sample_corpse_timeout<E>(
     }))
 }
 
-/// C `rider_revival_time(body, retry)`: 1 chance in 3 each turn from the 12th
-/// (Death's 6th; a retry's 3rd), and at the latest on the 67th.
+/// C `rider_revival_time(body, retry)`: 1 chance in 4 each turn from the 18th
+/// (Death's 12th; a retry's 3rd), and at the latest on the 67th.
 // C: mkobj.c rider_revival_time
 pub fn rider_revival_time(death: bool, retry: bool, mut rn2: impl FnMut(u32) -> u32) -> i64 {
     try_rider_revival_time(death, retry, |n| Ok::<_, std::convert::Infallible>(rn2(n))).unwrap()
@@ -117,11 +117,11 @@ fn try_rider_revival_time<E>(
 ) -> Result<i64, E> {
     let minturn = match (retry, death) {
         (true, _) => 3,
-        (false, true) => 6,
-        (false, false) => 12,
+        (false, true) => 12,
+        (false, false) => 18,
     };
     for when in minturn..67 {
-        if rn2(3)? == 0 {
+        if rn2(4)? == 0 {
             return Ok(when);
         }
     }

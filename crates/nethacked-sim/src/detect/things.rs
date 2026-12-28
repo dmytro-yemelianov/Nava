@@ -284,7 +284,7 @@ impl SimulationWorld {
     }
 
     /// C `fobj`: the level's objects, the newest first.
-    pub(super) fn floor_chain(&self) -> Vec<ItemId> {
+    pub(crate) fn floor_chain(&self) -> Vec<ItemId> {
         let floor = self.arena.items.iter();
         let floor = floor.filter(|(_, item)| matches!(item.location, ItemLocation::Floor(_)));
         let mut ids: Vec<_> = floor.map(|(id, item)| (item.link, id)).collect();
