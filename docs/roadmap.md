@@ -270,6 +270,8 @@ M8 ends with v0.19.0. What stands between it and 1.0 is below; the findings are 
 
 ### M9 — Shape of the engine and its data · after 1.0 (owner, 2026-12-26)
 
+The measurements come first, right after v0.20.0 and before 1.0 (owner, 2026-12-28): the speed of a turn, the build, the tests, the largest modules, the repeats, the numbers written in code. They change no code of the game. The plan of M9 is written after 1.0, from them.
+
 **Goal.** The engine is easier to read, change and extend, and plays exactly as before. Not planned yet; nothing of it starts before M8 is released.
 
 Measured 2026-12-26, in `nethacked-sim`: about 1,900 dice rolls with their numbers in the code (C has about 1,970), and 413 of 1,052 files name single objects.
