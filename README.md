@@ -41,7 +41,7 @@ What is and is not claimed:
 
 Frontends: a **WebAssembly (WASM)** browser terminal, a human **terminal TUI**, a **Model Context Protocol (MCP)** server, a line-delimited **JSON** stdio stream, and a **GraphQL** API for autonomous agents and reinforcement learning.
 
-> `NetHack-5.0.0/` is a local, git-ignored reference copy of the NetHack source; obtain it from nethack.org. Paths into it in this repository are plain code paths, not links.
+> `NetHack-5.0.1/` is a local, git-ignored reference copy of the NetHack source; obtain it from nethack.org. Paths into it in this repository are plain code paths, not links.
 
 ---
 
@@ -55,7 +55,7 @@ The repository includes a comprehensive, formal architectural reference suite in
 
 2. **[docs/formal-mechanics-spec.md](docs/formal-mechanics-spec.md)**:
    * **Mathematical Specifications**: Exact formulas and state machine recurrences for BUC transitions, Acyclic container hierarchies, Bag of Holding weight scaling, Encumbrance tiers, Turn speed scheduler, Grid/Door DFAs, and AD&D descending AC combat formulas.
-   * **Legacy C Cross-References**: Mapping of formulas to legacy routines in `NetHack-5.0.0/src/`, and a list of known divergences from C.
+   * **Legacy C Cross-References**: Mapping of formulas to legacy routines in `NetHack-5.0.1/src/`, and a list of known divergences from C.
 
 3. **[docs/c-to-rust-migration-architecture.md](docs/c-to-rust-migration-architecture.md)**:
    * **Architectural Blueprint**: Eliminating global ambient state (`ga`..`gz`, `sv*`, `u`), transitioning from intrusive pointers (`union vptrs`) to generational handle arenas (`slotmap`), event-driven presentation decoupling, and a single seeded ChaCha8 RNG (cross-platform replay not yet tested).
@@ -131,7 +131,7 @@ NetHackED/
 ├── examples/                              # Agent integration examples (mcp_agent_client.py)
 ├── scripts/                               # Repository tooling (check-doc-links.sh)
 ├── Cargo.toml                             # Rust workspace manifest
-└── NetHack-5.0.0/                         # Local, git-ignored copy of the NetHack source (reference only)
+└── NetHack-5.0.1/                         # Local, git-ignored copy of the NetHack source (reference only)
 ```
 
 ---

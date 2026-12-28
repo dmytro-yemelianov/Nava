@@ -24,7 +24,7 @@ line without `-framework Foundation`.
 Environment:
 
 - `NETHACK_SRC`: the C tree (default: the tree `scripts/nhversion.py` names, the
-  `NetHack-5.0.0` link in the repository root). It is only read.
+  `NetHack-5.0.1` link in the repository root). It is only read.
 - `NETHACKED_ORACLE`: the work directory (default `~/.cache/nethacked-oracle`):
   `nh/` (patched copy), `driver`, `play/` (playground), `logs/` (the raw log
   and expanded script of each trace's last recording), `build.log`.
@@ -84,8 +84,8 @@ the lines around the real call. The switches are the environment variables
 sets from the keys above; without them the kit writes what it wrote before.
 The hooks are `oracle_step` (in `rnglog_step`), `oracle_log_on` (the driver, at
 `log on`) and `oracle_turn` (`moveloop_core`). To change the patch: copy the
-C tree twice (`cp -R NetHack-5.0.0/ a; cp -R a b`, remove the link
-`NetHack-5.0.0` inside each, `patch -p1 < rnglog.patch` in `b`), edit `b`, and
+C tree twice (`cp -R NetHack-5.0.1/ a; cp -R a b`, remove the link
+`NetHack-5.0.1` inside each, `patch -p1 < rnglog.patch` in `b`), edit `b`, and
 `scripts/oracle/mkpatch.sh a b > rnglog.patch`.
 
 ## Imagined words (O1, M8a)
@@ -408,7 +408,7 @@ cards the scenarios reach. A local tool, not a CI step; macOS, needs Xcode's `ll
   The functions are those on the `**Ports**` lines of
   `docs/superpowers/plans/2026-12-22-m6a-terrain.md` (read with `scripts/plan/engine_map.py`), their
   ranges those of `data/nethack-5.0/logic-index.json`. The counters are of the patched copy;
-  `coverage.py` maps each line to the real tree `NetHack-5.0.0` by a diff of the two files.
+  `coverage.py` maps each line to the real tree `NetHack-5.0.1` by a diff of the two files.
 
 ## The character and the hero's state (M7b)
 

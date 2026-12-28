@@ -396,13 +396,13 @@ ATIME = { rust = "self.progress.atime[{0}]", place = true, args = ["int"], seen 
 AEXE = { rust = "self.progress.attr_exercise[{0}]", place = true, args = ["int"], seen = "crates/nethacked-sim/src/progress.rs attr_exercise" }
 M_AP_TYPE = { rust = "self.arena.actors[{0}].mon.m_ap_type", type = "m_ap_type", args = ["struct monst *"], seen = "crates/nethacked-arena/src/mon_state.rs m_ap_type" }
 # C macro expansions (no engine name needed)
-STR18 = { rust = "18 + {0}", args = ["int"], seen = "NetHack-5.0.0/include/attrib.h STR18" }
-STR19 = { rust = "100 + {0}", args = ["int"], seen = "NetHack-5.0.0/include/attrib.h STR19" }
-min = { rust = "{0}.min({1})", args = ["int", "int"], seen = "NetHack-5.0.0/include/hack.h min" }
-max = { rust = "{0}.max({1})", args = ["int", "int"], seen = "NetHack-5.0.0/include/hack.h max" }
+STR18 = { rust = "18 + {0}", args = ["int"], seen = "NetHack-5.0.1/include/attrib.h STR18" }
+STR19 = { rust = "100 + {0}", args = ["int"], seen = "NetHack-5.0.1/include/attrib.h STR19" }
+min = { rust = "{0}.min({1})", args = ["int", "int"], seen = "NetHack-5.0.1/include/hack.h min" }
+max = { rust = "{0}.max({1})", args = ["int", "int"], seen = "NetHack-5.0.1/include/hack.h max" }
 abs = { rust = "{0}.abs()", args = ["int"], seen = "crates/nethacked-core/src/peace.rs abs" }
 sgn = { rust = "{0}.signum()", args = ["int"], seen = "crates/nethacked-core/src/peace.rs sgn" }
-SIZE = { rust = "{0}.len()", seen = "NetHack-5.0.0/include/global.h SIZE" }
+SIZE = { rust = "{0}.len()", seen = "NetHack-5.0.1/include/global.h SIZE" }
 near_capacity = { rust = "self.hero_encumbrance()", type = "encumbrance", args = [], seen = "crates/nethacked-sim/src/actions/inventory.rs hero_encumbrance" }
 
 amulet = { rust = "self.amulet(events)", seen = "crates/nethacked-sim/src/wizard/amulet.rs amulet" }
