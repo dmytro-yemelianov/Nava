@@ -83,6 +83,7 @@ export function barFor(state, words, { hall = null, fp = false, help = false, ch
   if (state.mode === 'pick') return null;
   const more = state.messages.length || state.mode === 'over' || state.mode === 'overlay' || state.mode === 'scores';
   if (more || (state.mode === 'prompt' && state.overlay)) return bar('page', [key(' ', w.more), key('Escape', w.esc)]);
+  if (state.mode === 'keep') return bar('yesno', [key('y', w.yes), key('n', w.no), key('Escape', w.esc)]);
   // the end's last line takes `d` or any other key, and so does the saved game's
   if (state.mode === 'ended') return bar('page', [key('d', w.dumplog), key(' ', w.newGame)]);
   if (state.mode === 'saved') return bar('page', [key(' ', w.more)]);

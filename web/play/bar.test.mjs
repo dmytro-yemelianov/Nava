@@ -93,6 +93,7 @@ test('a touch player leaves the scores, the end of a game and a saved game', () 
   assert.deepEqual(keys(barFor(state({ mode: 'scores' }), words)), [' ', 'Escape']);
   assert.deepEqual(keys(barFor(state({ mode: 'ended' }), words)), ['d', ' ']);
   assert.deepEqual(keys(barFor(state({ mode: 'saved' }), words)), [' ']);
+  assert.deepEqual(keys(barFor(state({ mode: 'keep' }), words)), ['y', 'n', 'Escape']);
   // a --More-- comes first
   assert.deepEqual(keys(barFor(state({ mode: 'ended', messages: ['x'] }), words)), [' ', 'Escape']);
 });

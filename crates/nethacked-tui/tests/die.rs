@@ -96,7 +96,8 @@ fn a_hang_up_at_die_says_no_and_the_restored_game_answers_it_too() {
     assert_eq!(save_files(&dir).len(), 1, "saved, as C's end_of_input does");
 
     let mut again = Client::start(&dir, Hup::Default, &ARGS).expect("pty");
-    again.wait_for("Dlvl:1");
+    restored(&mut again, "n");
+    assert!(save_files(&dir).is_empty(), "not kept");
     zap_self(&mut again);
     answer_no(&mut again);
     again.clear();
@@ -105,4 +106,40 @@ fn a_hang_up_at_die_says_no_and_the_restored_game_answers_it_too() {
     assert_eq!(again.exit_code(), Some(0), "{}", again.screen());
     assert!(save_files(&dir).is_empty());
     let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// GR39-14: the restored explore game says so, and asks about its file.
+fn restored(c: &mut Client, keep: &str) {
+    c.wait_for("welcome back to NetHack! --More--");
+    c.send(" ");
+    c.wait_for("non-scoring explore/discovery mode. --More--");
+    c.send(" ");
+    c.wait_for("keep the save file?");
+    c.send(keep);
+    // an Escape followed at once by a key is read as Alt and the key
+    std::thread::sleep(std::time::Duration::from_millis(200));
+    // a turn, so that the answer is done with
+    c.clear();
+    c.send("s");
+    c.wait_for("Dlvl:1");
+}
+
+// C: unixmain.c main
+#[test]
+fn a_restored_explore_game_keeps_its_file_on_yes_only() {
+    for (key, files) in [("y", 1), ("n", 0), ("\x1b", 0)] {
+        let dir = test_dir("keep", Hup::Default);
+        let Some(mut c) = armed(&dir) else {
+            return;
+        };
+        c.send("S");
+        c.wait_for("Really save");
+        c.send("y");
+        assert_eq!(c.exit_code(), Some(0), "{}", c.screen());
+        assert_eq!(save_files(&dir).len(), 1);
+        let mut again = Client::start(&dir, Hup::Default, &ARGS).expect("pty");
+        restored(&mut again, key);
+        assert_eq!(save_files(&dir).len(), files, "{key:?}");
+        let _ = std::fs::remove_dir_all(&dir);
+    }
 }

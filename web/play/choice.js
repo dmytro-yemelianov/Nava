@@ -14,6 +14,7 @@ let made = null, page = 0, begun = false, shown = null;
 // The explore mode, which `!` turns: C's `-X`.
 let explore = false;
 export const toggleExplore = () => { explore = !explore; };
+export const exploreOn = () => explore;
 export const exploreLabel = () => STR.explore(explore);
 // The fruit's name as typed (empty leaves C's default), and the line being typed, `from` what the
 // screen showed before.
