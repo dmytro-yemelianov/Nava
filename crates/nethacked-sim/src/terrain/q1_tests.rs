@@ -211,3 +211,16 @@ fn on_the_rogue_level_an_unlit_floor_and_a_lit_corridor_are_not_remembered_lit()
     w.level.set_waslit(floor, true);
     assert_eq!(w.darkened(floor, S_room), S_room);
 }
+
+// C: vision.c vision_recalc: she could see it, it is not lit, so it is not remembered lit
+#[test]
+fn a_square_she_could_see_dark_loses_its_remembered_light() {
+    let (mut w, _) = world();
+    w.level.lit = Some(vec![vec![false; ROWNO]; COLNO]);
+    let view = w.view_from_here();
+    let dark = view.couldsee.iter().find(|&c| !view.cansee.contains(c));
+    let dark = dark.expect("a dark square in line of sight");
+    w.level.set_waslit(dark, true);
+    w.remember_light();
+    assert!(!w.level.waslit(dark));
+}

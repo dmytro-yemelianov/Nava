@@ -717,3 +717,17 @@ fn a_heavy_hammer_breaks_the_bars() {
     }
     panic!("one chance in two never came");
 }
+
+// C: hack.c test_move, `flags.autodig`: walking into rock with a wielded pick digs
+#[test]
+fn with_autodig_a_step_into_a_wall_starts_the_dig() {
+    for autodig in [false, true] {
+        let (mut w, _) = digger(K::PICK_AXE);
+        w.options.autodig = autodig;
+        w.level.set_tile(east(), Tile::Stone);
+        let before = w.arena.actors[w.player_id].coord;
+        let ev = w.step_player_action(ActionAst::Move(nethacked_sim::Direction::East));
+        assert_eq!(w.arena.actors[w.player_id].coord, before);
+        assert_eq!(has(&lines(&ev), "You start digging."), autodig, "{autodig}");
+    }
+}
