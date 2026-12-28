@@ -201,11 +201,11 @@ fn stage() -> Stage {
     w.makeknown(K::SMALL_SHIELD);
     for (kind, look) in [
         (K::POT_BOOZE, "brown"),
-        (K::POT_HEALING, "orange"),
-        (K::RIN_PROTECTION, "silver"),
-        (K::WAN_SLEEP, "ebony"),
-        (K::LEATHER_GLOVES, "riding gloves"),
-        (K::HELMET, "visored helmet"),
+        (K::POT_HEALING, "bubbly"),
+        (K::RIN_PROTECTION, "sapphire"),
+        (K::WAN_SLEEP, "platinum"),
+        (K::LEATHER_GLOVES, "old gloves"),
+        (K::HELMET, "etched helmet"),
         (K::LOW_BOOTS, "walking shoes"),
     ] {
         if w.oc_descr(kind) != Some(look) {
@@ -222,7 +222,7 @@ fn stage() -> Stage {
     ]
     .map(|kind| carry(&mut w, kind));
     w.arena.items[pack[0]].quantity = 3;
-    w.arena.items[pack[2]].obj.oname = Some("Thud!".into());
+    w.arena.items[pack[2]].obj.oname = Some("Pyramids".into());
     w.player_gold = 7;
     for id in pack {
         w.observe_object(id); // `i` shows the pack to her

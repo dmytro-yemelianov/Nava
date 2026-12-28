@@ -93,18 +93,18 @@ fn the_scroll_and_its_menus_are_the_traces() {
     let mut w = hero();
     oracle::hero_from_header(&mut w, &t);
     for (kind, look) in [
-        (K::RIN_FREE_ACTION, "ivory"),
-        (K::WAN_STRIKING, "steel"),
-        (K::AMULET_OF_ESP, "square"),
-        (K::POT_HEALING, "pink"),
-        (K::SCR_TELEPORTATION, "TEMOV"),
-        (K::SPE_FORCE_BOLT, "light blue"),
+        (K::RIN_FREE_ACTION, "emerald"),
+        (K::WAN_STRIKING, "curved"),
+        (K::AMULET_OF_ESP, "triangular"),
+        (K::POT_HEALING, "sky blue"),
+        (K::SCR_TELEPORTATION, "GARVEN DEH"),
+        (K::SPE_FORCE_BOLT, "indigo"),
     ] {
         show(&mut w, kind, look);
     }
     let pack = [
         (K::RIN_FREE_ACTION, Buc::Uncursed, 0),
-        (K::WAN_STRIKING, Buc::Uncursed, 4),
+        (K::WAN_STRIKING, Buc::Uncursed, 6),
         (K::AMULET_OF_ESP, Buc::Uncursed, 0),
         (K::POT_HEALING, Buc::Uncursed, 0),
         (K::SCR_TELEPORTATION, Buc::Uncursed, 0),
@@ -683,8 +683,15 @@ fn the_unicorn_leaves_as_in_the_trace() {
     // she sees the whole lit corridor: the unicorn is farther away
     assert_eq!(said[..3], want[..3]);
     assert_eq!(w.player_luck.to_string(), t.end["luck"]);
-    let last = draws.iter().rev().find(|d| d.func == "rnd").unwrap();
-    assert_eq!(w.arena.actors[mon].coord.x as i64, last.result);
+    // rloc's 50 tries fail; rn2(35) = 9 then takes a place of collect_coords,
+    // whose rings lie around (40, 10): the first with a floor begins at (35, 5)
+    let last = draws
+        .iter()
+        .rev()
+        .find(|d| d.site.contains("rloc"))
+        .unwrap();
+    assert_eq!((&last.args[..], last.result), (&[35][..], 9));
+    assert_eq!(w.arena.actors[mon].coord, Coord::new_unchecked(35 + 9, 5));
 }
 
 #[test]

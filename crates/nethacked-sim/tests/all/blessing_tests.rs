@@ -82,7 +82,7 @@ fn the_potions_of_the_trace_look_at_their_blessing() {
     let t = oracle::load("quaff-by-blessing");
     let mut w = hero();
     oracle::hero_from_header(&mut w, &t);
-    set_look(&mut w, K::POT_OBJECT_DETECTION, "swirly");
+    set_look(&mut w, K::POT_OBJECT_DETECTION, "purple-red");
     set_look(&mut w, K::POT_LEVITATION, "effervescent");
     let monsters = carry(&mut w, K::POT_MONSTER_DETECTION, 2, Buc::Blessed, false);
     let objects = carry(&mut w, K::POT_OBJECT_DETECTION, 1, Buc::Blessed, false);

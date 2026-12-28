@@ -270,6 +270,8 @@ fn f_he02_09_save_load_persists_aexe_and_last_reported_tier() {
     // per process; cleared so the byte-equal
     // round trip below is deterministic.
     world.hero.skills.skills.clear();
+    // C's getlev forgets the door of a niche, and so does a load
+    world.level.doors.clear();
     set_load(&mut world, load, Stressed);
     let _ = exercise(&mut world);
     world.progress.attr_exercise = [-37, 0, 4, -2, 0, 0];

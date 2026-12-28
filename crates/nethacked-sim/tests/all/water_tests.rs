@@ -21,7 +21,7 @@ use rand_chacha::ChaCha8Rng;
 use walk::{at, drop_at, give, grant, put_hero, room, set_trap, spawn, HERO};
 
 /// The traces of the card that agree to their end.
-const AGREE: [&str; 21] = [
+const AGREE: [&str; 22] = [
     "water-drown",
     "lava-walk-in",
     "lava-sink",
@@ -43,33 +43,17 @@ const AGREE: [&str; 21] = [
     "ice-fire",
     "ice-fire-trap",
     "lava-pack",
-];
-
-const CUT: &str = "the trace ends inside the loop of start_melt_ice_timeout";
-
-/// The other traces: exactly the commands that agree, a word of the difference
-/// that ends the replay, and who owns it.
-#[rustfmt::skip]
-const STOPS: [(&str, usize, &str, &str); 1] = [
-    ("water-freeze", 0, "ice.rs", CUT),
+    "water-freeze",
 ];
 
 #[test]
 fn the_traces_of_water_lava_and_ice() {
     let mut bad = Vec::new();
-    let all = AGREE.iter().map(|n| (*n, None));
-    let stops = STOPS.iter().map(|s| (s.0, Some(s)));
-    for (name, stop) in all.chain(stops) {
+    for name in AGREE {
         let r = replay_turns(&oracle::load(name));
         let end = (r.difference.as_ref().map(|d| d.text.clone())).or(r.stopped.clone());
-        let good = match (stop, &end) {
-            (None, None) => r.agreed == r.played,
-            (Some(s), Some(text)) => r.agreed == s.1 && text.contains(s.2),
-            _ => false,
-        };
-        if !good {
-            let owner = stop.map_or("whole", |s| s.3);
-            bad.push(format!("{name} ({owner}): {} agreed, {end:?}", r.agreed));
+        if end.is_some() || r.agreed != r.played {
+            bad.push(format!("{name}: {} agreed, {end:?}", r.agreed));
         }
     }
     assert!(bad.is_empty(), "{}", bad.join("\n"));

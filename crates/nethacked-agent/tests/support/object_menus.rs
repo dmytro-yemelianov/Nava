@@ -42,12 +42,12 @@ pub fn stage() -> SimulationWorld {
     w.makeknown(K::SMALL_SHIELD); // her own
     w.lastinvnr = 51; // the next letter is `a`
     for (kind, look) in [
-        (K::POT_SLEEPING, "yellow"),
-        (K::POT_BOOZE, "dark green"),
-        (K::WAN_SLEEP, "iridium"),
-        (K::RIN_PROTECTION, "twisted"),
-        (K::FUMBLE_BOOTS, "combat boots"),
-        (K::SCR_TELEPORTATION, "KO BATE"),
+        (K::POT_SLEEPING, "white"),
+        (K::POT_BOOZE, "dark"),
+        (K::WAN_SLEEP, "spiked"),
+        (K::RIN_PROTECTION, "emerald"),
+        (K::FUMBLE_BOOTS, "hiking boots"),
+        (K::SCR_TELEPORTATION, "ANDOVA BEGARIN"),
     ] {
         show(&mut w, kind, look);
     }

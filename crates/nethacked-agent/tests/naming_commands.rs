@@ -313,11 +313,11 @@ fn naming_stage() -> SimulationWorld {
     w.makeknown(K::SMALL_SHIELD);
     for (kind, look) in [
         (K::POT_BOOZE, "brown"),
-        (K::POT_HEALING, "orange"),
-        (K::RIN_PROTECTION, "silver"),
-        (K::WAN_SLEEP, "ebony"),
-        (K::LEATHER_GLOVES, "riding gloves"),
-        (K::HELMET, "visored helmet"),
+        (K::POT_HEALING, "bubbly"),
+        (K::RIN_PROTECTION, "sapphire"),
+        (K::WAN_SLEEP, "platinum"),
+        (K::LEATHER_GLOVES, "old gloves"),
+        (K::HELMET, "etched helmet"),
         (K::LOW_BOOTS, "walking shoes"),
     ] {
         show(&mut w, kind, look);
@@ -664,8 +664,8 @@ fn the_discoveries_are_a_page() {
     let (class, all) = wins.split_at(all.unwrap());
     let mut w = packed();
     for (kind, look) in [
-        (K::HELMET, "etched helmet"),
-        (K::LEATHER_GLOVES, "fencing gloves"),
+        (K::HELMET, "plumed helmet"),
+        (K::LEATHER_GLOVES, "riding gloves"),
     ] {
         show(&mut w, kind, look);
     }

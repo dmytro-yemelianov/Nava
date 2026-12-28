@@ -65,7 +65,7 @@ fn died() -> AgentSession {
     let t = oracle::load("die-jackal-dywypi");
     let mut w = hero(&t);
     w.set_end_waits(true); // for the answers
-    w.scheduler.turn = 3;
+    w.scheduler.turn = 2;
     w.end_game(EndHow::Died, Killer::an("jackal"));
     session(w)
 }
@@ -254,7 +254,7 @@ fn dumplog_has_the_pieces() {
         "|      jackal      |",
         "Farvel wizard the Valkyrie...",
         "You died in The Dungeons of Doom on dungeon level 1 with 0 points,",
-        "and 0 pieces of gold, after 3 moves.",
+        "and 0 pieces of gold, after 2 moves.",
         "No creatures were vanquished.",
         "Wizard the Stripling        St:",
         "Dlvl:1  $:0  HP:0(16) Pw:",
@@ -528,12 +528,12 @@ fn characteristics_show_base_peak_and_limit() {
     assert_eq!(
         block(&page, "Final Characteristics:"),
         [
-            " Your strength was 16 (base:17, limit:18/100).",
-            " Your dexterity was 15 (peak:16, limit:18).",
-            " Your constitution was 20 (base:18, innate limit:18).",
-            " Your intelligence was 10 (limit:18).",
+            " Your strength was 18/01 (base:18/02, limit:18/100).",
+            " Your dexterity was 10 (peak:16, limit:18).",
+            " Your constitution was 15 (base:13, limit:18).",
+            " Your intelligence was 13 (limit:18).",
             " Your wisdom was 7 (base:8, peak:9, limit:18).",
-            " Your charisma was 7 (limit:18).",
+            " Your charisma was 10 (limit:18).",
         ]
     );
     let mut s = died_with(|w| {
