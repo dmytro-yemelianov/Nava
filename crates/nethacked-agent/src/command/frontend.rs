@@ -56,12 +56,11 @@ impl AgentSession {
     /// `#?`: the list of the extended commands.
     // C: cmd.c doextlist
     pub(crate) fn extended_list(&mut self) -> Reply {
-        let mut events = Vec::new();
-        self.world_mut().doextlist(&mut events);
+        self.world_mut().doextlist();
         self.count = 0;
-        self.set_last_events(events);
+        self.set_last_events(Vec::new());
         Reply::Done {
-            events: self.last_events.clone(),
+            events: Vec::new(),
             messages: Vec::new(),
             observation: self.get_observation(),
         }

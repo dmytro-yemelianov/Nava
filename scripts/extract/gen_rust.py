@@ -961,7 +961,11 @@ def rs_byte(k):
 def render_commands(cmds, dirs):
     rows = "".join(
         f"    ExtCommand {{ key: {'Some(' + rs_byte(c['key']) + ')' if 'key' in c else 'None'}, "
-        f"name: {rs(c['name'])}, description: {rs(c.get('description', ''))} }},\n" for c in cmds)
+        f"name: {rs(c['name'])}, description: {rs(c.get('description', ''))}, "
+        + ", ".join(f"{field}: {str(flag in c.get('flags', [])).lower()}" for field, flag in
+                    (("autocomplete", "AUTOCOMPLETE"), ("m_prefix", "CMD_M_PREFIX"),
+                     ("wizard", "WIZMODECMD")))
+        + " },\n" for c in cmds)
     keys = "".join(f"    ('{d['key']}', Direction::{pick(DIRS, d['dir'], d['src'])}),\n"
                    for d in dirs if d["dir"] != "self")
     own = "".join(f"    ('{d['key']}', Direction::None),\n" for d in dirs if d["dir"] == "self")

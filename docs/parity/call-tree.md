@@ -10,12 +10,12 @@ Missing calls: observable (the callee or what it calls draws, prints or asks, so
 
 | Milestone of the file | Functions | Ported | Unported | Unported C lines | Missing calls: observable | silent |
 |---|---:|---:|---:|---:|---:|---:|
-| done | 3222 | 2845 | 377 | 9,717 | 370 | 808 |
+| done | 3222 | 2846 | 376 | 9,683 | 372 | 809 |
 | M6b | 338 | 320 | 18 | 541 | 6 | 57 |
 | M6c | 72 | 70 | 2 | 30 | 1 | 29 |
 | M8 | 214 | 158 | 56 | 1,357 | 2 | 57 |
 | ui | 1234 | 294 | 940 | 24,807 | 25 | 108 |
-| **all** | 5080 | 3687 | 1393 | 36,452 | 404 | 1059 |
+| **all** | 5080 | 3688 | 1392 | 36,418 | 406 | 1060 |
 
 ## The plan's tree (M8c)
 
@@ -251,6 +251,7 @@ Silent calls are in italics.
 | cmd.c `confdir` | `u_maybe_impaired` |
 | cmd.c `do_repeat` | *`cmdq_clear`* |
 | cmd.c `do_reqmenu` | `cmd_from_func` |
+| cmd.c `doc_extcmd_flagstr` | *`accept_menu_prefix`*, `cmd_from_func`, `do_reqmenu` (callback) |
 | cmd.c `dolookaround` | *`isok`* |
 | cmd.c `getdir` | *`cmdq_add_key`*, *`dxdy_moveok`*, *`xytodir`* |
 | cmd.c `key2extcmddesc` | *`movecmd`* |

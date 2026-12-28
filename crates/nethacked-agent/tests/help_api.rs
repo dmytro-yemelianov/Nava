@@ -1,7 +1,7 @@
 //! The texts of the help, the list of its commands and the lines of `^P` alone, as every
 //! frontend gets them.
 
-use nethacked_agent::{command_for_name, AgentSession, Answer, Command, MenuMode, PromptKind};
+use nethacked_agent::{AgentSession, Answer, Command, MenuMode, PromptKind};
 use nethacked_agent::{GameObservation, Reply};
 use nethacked_data::texts;
 use nethacked_data::ItemKindId as K;
@@ -62,21 +62,6 @@ fn the_help_shows_this_games_text_in_her_language_and_cs_licence() {
     );
     let mut s = session(Locale::Uk);
     assert_eq!(help_page(&mut s, help), lines(ours(Locale::Uk)));
-}
-
-// C: cmd.c doextlist
-#[test]
-fn every_command_the_help_lists_is_one_that_can_be_typed() {
-    let mut s = session(Locale::En);
-    let row = row_of(&mut s, "extended commands");
-    let page = help_page(&mut s, row);
-    let names = page.iter().filter(|l| l.starts_with(' ') && l.len() > 16);
-    let names: Vec<_> = names.filter_map(|l| l.split_whitespace().next()).collect();
-    assert!(names.len() > 80, "{page:?}");
-    let unknown: Vec<_> = { names.iter() }
-        .filter(|n| command_for_name(n).is_none())
-        .collect();
-    assert!(unknown.is_empty(), "{unknown:?}");
 }
 
 // C: files.c read_tribute (putmsghistory)

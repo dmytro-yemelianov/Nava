@@ -3,10 +3,12 @@
 //! word of the question ([`SimulationWorld::pending_question`]); nothing here
 //! writes one.
 
+use nethacked_i18n::words::Words;
 use nethacked_i18n::Messages;
 use nethacked_sim::question::{
     GetobjOk, ItemsAsk, PagesAsk, PendingQuestion, QuestionKind, QuestionView, Then,
 };
+use nethacked_sim::EXT_LIST_HEADING;
 use nethacked_sim::{ActionAst, SimulationWorld};
 use nethacked_types::{Coord, Direction};
 
@@ -81,7 +83,7 @@ pub(crate) fn menu_rows(w: &SimulationWorld, q: &QuestionView) -> Vec<Row<usize>
     for (i, row) in q.rows.iter().enumerate() {
         let class = w.arena.items.get(row.item).map(|item| item.class);
         let own = q.heads.iter().filter(|(at, _)| *at == i);
-        rows.extend(own.map(|(_, text)| (None, head(text))));
+        rows.extend(own.map(|(_, text)| (None, head_of(w, text))));
         if q.heads.is_empty() && class != shown {
             rows.push((None, heading(Messages::let_to_name(class, false, w.locale))));
             shown = class;
@@ -92,8 +94,20 @@ pub(crate) fn menu_rows(w: &SimulationWorld, q: &QuestionView) -> Vec<Row<usize>
         rows.push((Some(i), item));
     }
     let below = q.heads.iter().filter(|(at, _)| *at >= q.rows.len());
-    rows.extend(below.map(|(_, text)| (None, head(text))));
+    rows.extend(below.map(|(_, text)| (None, head_of(w, text))));
     rows
+}
+
+/// [`head`], but `#?`'s lines are C's `add_menu_str` but for its heading.
+// C: cmd.c doextlist
+fn head_of(w: &SimulationWorld, text: &str) -> MenuItem {
+    let ext = matches!(&w.pending, Some(PendingQuestion::Ask(q))
+        if matches!(q.then, Then::ExtList { .. }));
+    let heading = Words::HelpHeading.say(EXT_LIST_HEADING, w.locale);
+    match ext && text != heading {
+        true => line(text, ""),
+        false => head(text),
+    }
 }
 
 /// A line of a menu that picks nothing: a heading, or, set in by four spaces, the text of
@@ -123,6 +137,10 @@ fn group_key(w: &SimulationWorld, i: usize) -> Option<char> {
     match &w.pending {
         Some(PendingQuestion::Ask(q)) => match &q.then {
             Then::LookMenu { picks } => picks.get(i)?.1,
+            // the second row: `s` searches and `:` goes back
+            Then::ExtList { list } if i == 1 => {
+                Some(if list.search.is_empty() { 's' } else { ':' })
+            }
             _ => None,
         },
         _ => None,
@@ -242,6 +260,7 @@ impl AgentSession {
                     Then::LookMenu { .. }
                         | Then::LookItem
                         | Then::HelpMenu
+                        | Then::ExtList { .. }
                         | Then::SquareMenu { .. }
                         | Then::SpellToCast
                         | Then::CannedObject { .. }

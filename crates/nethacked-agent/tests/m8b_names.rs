@@ -32,12 +32,13 @@ fn the_rushes_and_the_versions_are_reached_by_key_and_name() {
 #[test]
 fn the_named_commands_show_their_windows() {
     let mut s = session();
-    for command in [Command::Version, Command::ExtendedList] {
-        let Reply::Done { observation, .. } = s.command(command.clone(), &[]) else {
-            panic!("{command:?}");
-        };
-        assert_eq!(observation.pages.len(), 1, "{command:?}");
-    }
+    let Reply::Done { observation, .. } = s.command(Command::Version, &[]) else {
+        panic!("no version");
+    };
+    assert_eq!(observation.pages.len(), 1);
+    s.command(Command::ExtendedList, &[]);
+    assert!(s.pending_question().is_some());
+    s.command(Command::Answer, &[nethacked_agent::Answer::Cancel]);
     s.command(Command::OptionsFull, &[]);
     assert!(s.pending_question().is_some());
 }

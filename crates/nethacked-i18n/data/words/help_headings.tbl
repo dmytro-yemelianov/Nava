@@ -40,3 +40,11 @@ Always pickup '<'; never pickup '>'|Завжди підбирати '<'; нік�
 List of autopickup exceptions|Винятки з автопідбирання
 Remove which autopickup exceptions|Які винятки з автопідбирання прибрати
 What new autopickup exception pattern?|Який новий шаблон винятку з автопідбирання?
+Switch to including commands that don't autocomplete|Показати й команди без автодоповнення
+Switch to excluding commands that don't autocomplete|Сховати команди без автодоповнення
+Search extended commands|Шукати серед розширених команд
+Switch back from search|Повернутися з пошуку
+Extended command list search phrase?|Що шукати в переліку розширених команд?
+no matches|нічого не знайдено
+[A] Command autocompletes|[A] Команда автодоповнюється
+[m] Command accepts 'm' prefix|[m] Команда приймає префікс 'm'
