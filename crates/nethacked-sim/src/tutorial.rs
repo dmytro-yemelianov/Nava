@@ -119,6 +119,9 @@ pub struct TutorialState {
     /// ([`crate::options::NewGameOptions::asks_tutorial`]). It is taken as the game begins, so
     /// a save has it only at the question of the reroll.
     pub asks: bool,
+    /// The options a level's script changed and she has not set since: they hold for this
+    /// game only (C writes no configuration file by itself).
+    pub script_options: BTreeSet<String>,
 }
 
 impl SimulationWorld {

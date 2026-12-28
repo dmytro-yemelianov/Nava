@@ -140,6 +140,10 @@ impl SimulationWorld {
         let mut out = SetOutcome::new(true, self.locale);
         let before = self.pack_options();
         let mut fruit = None;
+        // hers again, not a script's
+        for name in text.split(',').filter_map(option_of) {
+            self.progress.tutorial.script_options.remove(name);
+        }
         let mut store = Store {
             options: &mut self.options,
             roleplay: &mut self.progress.history.roleplay,
