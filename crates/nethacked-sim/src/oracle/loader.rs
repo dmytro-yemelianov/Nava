@@ -354,6 +354,7 @@ impl Loader {
                 super::past::seen(&mut self.world, line, first);
             }
             "achieved" => super::past::achieved(&mut self.world, line),
+            "known" => super::past::known(&mut self.world, line),
             "call" | "poss" => {}
             "ret" => self.world.level.regions.append(&mut self.new_clouds),
             other => panic!("not a state tag: {other}"),

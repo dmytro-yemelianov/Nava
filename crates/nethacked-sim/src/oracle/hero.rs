@@ -237,9 +237,9 @@ const NUMS2: [(&str, Get, Set); 21] = [
 /// (the C reader) and what the engine lacks.
 #[rustfmt::skip] // check-oracle-fields.py reads a key a line
 pub const SKIPPED_HERO_FIELDS: [&str; 1] = [
-    // u.uz0: the level she left. C resets it to u.uz at the end of `goto_level`; a line written
-    // in between tells it, but the engine hands it on as an argument (`Left`) and holds no field
-    // to compare (F245)
+    // decided: C holds u.uz0, the level she left, until the end of `goto_level`, where it is u.uz
+    // again: the engine hands it on as an argument (`Left`) and holds no field, so there is
+    // nothing to compare (F245)
     "uz0",
 ];
 

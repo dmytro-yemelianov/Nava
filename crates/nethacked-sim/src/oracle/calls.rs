@@ -3,6 +3,7 @@
 //! the call, and compared with C's return value, draws, messages and changed
 //! lines (README, *Calls*).
 
+use nethacked_i18n::monnam::display::{Helper, Word};
 use std::collections::{BTreeMap, BTreeSet};
 use std::fmt::Write;
 
@@ -12,6 +13,7 @@ use nethacked_types::Coord;
 use super::compare::finish_call;
 use super::loader::{mon_by_id, Loader};
 use super::state::{Fields, StateLine};
+use super::words::has_words;
 use super::{Draw, Trace, TraceEvent};
 use crate::events::GameEvent;
 use crate::world::SimulationWorld;
@@ -252,6 +254,8 @@ pub(super) struct Capture {
     pub(super) before: SimulationWorld,
     pub(super) draws: Vec<Draw>,
     pub(super) msgs: Vec<String>,
+    /// The imagined words of the call, in a trace that records them.
+    pub(super) words: Option<Vec<(Helper, Word)>>,
     pub(super) poss: Vec<(i64, i64, i64)>,
     pub(super) touched: Touched,
     pub(super) ret: StateLine,
@@ -266,6 +270,7 @@ impl Capture {
             before,
             draws: Vec::new(),
             msgs: Vec::new(),
+            words: None,
             poss: Vec::new(),
             touched: Touched::default(),
             ret: StateLine::default(),
@@ -318,6 +323,7 @@ where
     };
     let mut stack: Vec<String> = Vec::new();
     let mut cap: Option<Capture> = None;
+    let words = has_words(t);
     for (i, e) in t.events.iter().enumerate() {
         let line = l.apply_event(e);
         if line.is_none() {
@@ -333,7 +339,9 @@ where
                     // before the call C has looked round, and told her of her load (`go.oldcap`)
                     l.world.vision_recalc();
                     l.world.progress.last_reported_encumbrance = l.world.hero_encumbrance();
-                    cap = Some(Capture::new(line, i, stack.len(), l.world.clone()));
+                    let mut c = Capture::new(line, i, stack.len(), l.world.clone());
+                    c.words = words.then(Vec::new);
+                    cap = Some(c);
                 }
                 stack.push(name);
             }
@@ -358,6 +366,10 @@ fn on_event(cap: &mut Option<Capture>, e: &TraceEvent) {
     match e {
         TraceEvent::Rng(d) => c.draws.push(d.clone()),
         TraceEvent::Msg(m) => c.msgs.push(m.clone()),
+        TraceEvent::Word(helper, word) => {
+            let words = c.words.iter_mut();
+            words.for_each(|w| w.push((*helper, word.clone())));
+        }
         _ => {}
     }
 }

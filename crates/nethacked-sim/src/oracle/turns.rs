@@ -19,6 +19,7 @@ use super::{Draw, Trace, TraceEvent};
 use crate::options::PARANOID_PRAY;
 use crate::world::SimulationWorld;
 
+mod counts;
 mod keys;
 mod list_keys;
 mod look_keys;
@@ -31,9 +32,10 @@ pub(super) mod replies;
 mod report;
 mod setup;
 mod way_keys;
+use counts::goes_on;
 use keys::{
     answers_after, asked_replies, cursor_among, cursor_moved, cursor_reply, group_action,
-    is_answer, is_prefix, picked, travel_action, travel_picking, Command,
+    is_answer, picked, travel_action, travel_picking, Command,
 };
 use look_keys::{asks_where_to_look, describe_passed, draw_for_look, looks, pick_key, place_of};
 use pages::{compared, helps_to_a_direction, shows_a_passage, ATTRIBUTES};
@@ -471,11 +473,9 @@ impl Turns<'_> {
         c: &str,
         prepare: &impl Fn(&mut SimulationWorld),
     ) -> bool {
-        let last_key = self.group.last().and_then(|g| g.strip_prefix("key "));
-        let last_is_prefix = last_key.is_some_and(is_prefix);
         let picking =
             travel_picking(&self.group) || self.cursor_moves() || list_keys::slaying(&self.group);
-        if !is_answer(c) && !last_is_prefix && !picking && !self.close() {
+        if !is_answer(c) && !goes_on(&self.group) && !picking && !self.close() {
             return false;
         }
         if self.group.is_empty() {

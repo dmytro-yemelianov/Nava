@@ -4,6 +4,7 @@
 @calls mattacku hitmu gazemu
 @cap 600
 @timeout 60
+@names
 setup
 probe
 log on

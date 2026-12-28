@@ -78,6 +78,25 @@ orc_set_deeds(const char *key, const char *val, const char *val2)
     return 1;
 }
 
+/* `@names` (NH_ORACLE_NAMES): the object types whose names she knows at the
+   start of the log (objects[].oc_name_known) */
+static void
+orc_known_names(void)
+{
+    OSB *b = &orc_line;
+    int i, c = 0;
+
+    if (!getenv("NH_ORACLE_NAMES"))
+        return;
+    osb_clear(b);
+    osb_put(b, "known list=[");
+    for (i = 0; i < NUM_OBJECTS; i++)
+        if (objects[i].oc_name_known)
+            osb_f(b, "%s%d", c++ ? "," : "", i);
+    osb_put(b, "]");
+    orc_emit(b->p);
+}
+
 /* what she had before the log, once: her achievements (u.uachieved) and, when
    she left a level, the #overview chain (svm.mapseenchn, dungeon.c) */
 static void
@@ -133,6 +152,7 @@ orc_past(void)
     mapseen *m;
     int i;
 
+    orc_known_names();
     if (u.uachieved[0]) {
         osb_clear(b);
         osb_put(b, "achieved list=[");
