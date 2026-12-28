@@ -60,12 +60,7 @@ impl AgentSession {
     /// window of its tip and the line that then stands over the map. `None`: no tip.
     // C: getpos.c getpos; hack.c handle_tip
     pub fn cursor_tip(&mut self, prompt_id: &str, text: &str) -> Option<CursorTip> {
-        let goal = match prompt_id {
-            "getpos:travel" => Some(GetposGoal::Destination),
-            "getpos:glance" => Some(GetposGoal::Location),
-            "question:answer" => self.world().asked_goal(),
-            _ => None,
-        };
+        let goal = self.cursor_goal(prompt_id);
         let window = self.world_mut().getpos_tip()?;
         let locale = self.world().locale;
         let line = goal.map_or_else(
@@ -74,6 +69,16 @@ impl AgentSession {
         );
         self.remember_lines(std::slice::from_ref(&line));
         Some(CursorTip { window, line })
+    }
+
+    /// What the prompt `prompt_id` asks for, where its line does not name it.
+    pub(crate) fn cursor_goal(&self, prompt_id: &str) -> Option<GetposGoal> {
+        match prompt_id {
+            "getpos:travel" => Some(GetposGoal::Destination),
+            "getpos:glance" => Some(GetposGoal::Location),
+            "question:answer" => self.world().asked_goal(),
+            _ => None,
+        }
     }
 
     // C: pager.c doquickwhatis
@@ -93,7 +98,7 @@ pub(crate) fn ask_position(cmd: &str, text: &str, answers: &mut Answers) -> Resu
             text: text.into(),
             kind: PromptKind::Position,
         })),
-        Some(Answer::Position(c)) => Ok(*c),
+        Some(Answer::Position(c) | Answer::Pick(c, _)) => Ok(*c),
         Some(_) => Err(refuse("")),
     }
 }

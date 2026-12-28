@@ -169,6 +169,32 @@ export function runEndFlows(t, lang) {
     });
   }
 
+  test(tag('the cursor shows its help, asks its menu and keeps its settings (C getpos.c)'), () => {
+    const s = hero({ monsters: [{ name: 'newt', dx: 3, dy: 0, sleeping: true }] });
+    keys('_');
+    through();
+    const question = state.message;
+    keys('?');
+    assert.ok(state.overlay.some((l) => l.includes("'<'")), seen());
+    while (state.overlay) keys(' ');
+    assert.equal(state.pending.kind, 'Position');
+    assert.notEqual(state.message, '');
+    keys('!');
+    through();
+    keys('m');
+    assert.equal(state.pending.kind, 'Menu', seen());
+    keys('<Escape>');
+    assert.equal(state.pending.kind, 'Position', question);
+    keys('m');
+    const at = JSON.parse(s.get_observation_json()).player_coord;
+    keys(state.pending.view.rows.find((r) => r.letter).letter);
+    if (state.pending.kind === 'Menu') keys('<Enter>');
+    assert.notDeepEqual([state.cursor.x, state.cursor.y], [at.x, at.y]);
+    keys('!', '<Escape>');
+    through();
+    assert.equal(state.mode, 'play', seen());
+  });
+
   test(tag('the cursor steps to a monster, and a jump marks its squares (C getpos.c)'), () => {
     const s = hero({ monsters: [{ name: 'newt', dx: 3, dy: 0, sleeping: true }], intrinsics: [{ prop: 'Jumping', timeout: 0 }] });
     keys('#jump', '<Enter>');

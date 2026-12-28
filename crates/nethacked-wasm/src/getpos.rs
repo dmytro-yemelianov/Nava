@@ -1,7 +1,7 @@
 //! The cursor of a position prompt for the page: where it starts, the keys that step to the
 //! things of the map, and the squares the map marks. And the page's wish for less motion.
 
-use nethacked_agent::{goodpos_cell, GetposCursor, MarkStyle};
+use nethacked_agent::{goodpos_cell, Answer, GetposCursor, MarkStyle};
 use nethacked_sim::Coord;
 use wasm_bindgen::prelude::*;
 
@@ -9,24 +9,38 @@ use crate::WasmGameSession;
 
 #[wasm_bindgen]
 impl WasmGameSession {
-    /// Opens the cursor of a position prompt: where it starts, as `{x, y}` JSON.
+    /// Opens the cursor of the position prompt `prompt_id`, `text`: where it starts, as
+    /// `{x, y}` JSON.
     #[wasm_bindgen(js_name = cursorStartJson)]
-    pub fn cursor_start_json(&mut self, prompt_id: &str) -> String {
-        self.cursor = GetposCursor::open(&mut self.session);
-        serde_json::to_string(&self.session.cursor_start(prompt_id)).unwrap_or_default()
+    pub fn cursor_start_json(&mut self, prompt_id: &str, text: &str) -> String {
+        self.cursor = GetposCursor::open(&mut self.session, prompt_id, text);
+        serde_json::to_string(&self.cursor.at()).unwrap_or_default()
     }
 
-    /// One key of the cursor at `x`, `y`: `{x, y}` JSON of where it is after a key that
-    /// steps to a thing of the map or changes the marks, `null` for any other key.
+    /// One key of the cursor at `x`, `y`: `{at, top, page, menu, end}` JSON, what the page
+    /// draws after it ([`nethacked_agent::CursorStep`]). `null` for a key that C has not.
     #[wasm_bindgen(js_name = cursorKeyJson)]
     pub fn cursor_key_json(&mut self, key: &str, x: usize, y: usize) -> String {
-        let mut at = Coord::new_unchecked(x, y);
         let mut chars = key.chars();
-        let handled = match (chars.next(), chars.next()) {
-            (Some(c), None) => self.cursor.key(&mut self.session, c, &mut at),
-            _ => false,
+        let key = match (key, chars.next(), chars.next()) {
+            ("Escape", ..) => Some('\x1b'),
+            ("Enter", ..) => Some('\r'),
+            (_, Some(c), None) => Some(c),
+            _ => None,
         };
-        serde_json::to_string(&handled.then_some(at)).unwrap_or_default()
+        // a mouse or a look in the scene may have moved it
+        self.cursor.point(Coord::new_unchecked(x, y));
+        let step = key.map(|key| self.cursor.key(&mut self.session, key));
+        serde_json::to_string(&step).unwrap_or_default()
+    }
+
+    /// The answer to the menu of [`Self::cursor_key_json`], an `Answer` as JSON; the same
+    /// JSON comes back.
+    #[wasm_bindgen(js_name = cursorMenuJson)]
+    pub fn cursor_menu_json(&mut self, answer: &str) -> String {
+        let answer = serde_json::from_str(answer).unwrap_or(Answer::Cancel);
+        let step = self.cursor.menu_picked(&mut self.session, &answer);
+        serde_json::to_string(&step).unwrap_or_default()
     }
 
     /// The squares to mark: `{"symbol": cell or null, "squares": [{x, y}]}`. With a symbol

@@ -39,6 +39,7 @@ fn the_values_of_an_option_stand_under_c_s_letters() {
         ("sortloot", "nlf"),
         ("sortvanquished", "tdacnz"),
         ("whatis_coord", "cfmsn"),
+        ("whatis_filter", "nva"),
     ] {
         let mut w = hero();
         let rows = values(&mut w, name);

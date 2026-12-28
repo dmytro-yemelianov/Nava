@@ -16,7 +16,7 @@ use crate::screen::hero_form;
 use crate::session::AgentSession;
 
 /// C `\033`, which closes a menu or a question.
-const ESC: char = '\x1b';
+pub(crate) const ESC: char = '\x1b';
 
 /// How often `#adjust` asks for a slot.
 const ADJUST_TRIES: u32 = 5;

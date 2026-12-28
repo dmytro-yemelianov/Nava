@@ -87,7 +87,7 @@ impl MenuAsk<'_> {
         Ok(Some(picked))
     }
 
-    fn ask<T>(self, rows: &mut [Row<T>]) -> Reply {
+    pub(crate) fn ask<T>(self, rows: &mut [Row<T>]) -> Reply {
         auto_letters(rows);
         if self.how == MenuMode::One {
             lone_accelerators(rows);

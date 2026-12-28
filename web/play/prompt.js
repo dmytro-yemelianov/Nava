@@ -4,7 +4,7 @@ import { wasm, LANG } from './env.js';
 import { state } from './state.js';
 import { keepOptions } from './options.js';
 import { COLS, ROWS, STR } from './strings.js';
-import { cursorOpened, cursorKey } from './cursor.js';
+import { cursorOpened, cursorKey, cursorMenu } from './cursor.js';
 import { dirOf } from './dirs.js';
 import { moved, pickRows, windowed } from './pick-list.js';
 import { writeSave } from './saves.js';
@@ -245,10 +245,10 @@ export function promptKey(key) {
   const { kind, prompt } = state.pending;
   if (kind === 'Page') return pageKey(answer, key);
   if (kind === 'Menu') return menuKey(key); // Esc is the window's: it stops a count first
+  if (kind === 'Position') return cursorKey(key, { answer, openMenu }); // Esc after a prefix is not the end
   if (key === 'Escape') return kind === 'Text' && state.pending.text ? clearLine() : answer('Cancel');
   if (kind === 'Item') return itemKey(key, prompt.kind.Item);
   if (kind === 'Direction') return dirKey(key);
-  if (kind === 'Position') return positionKey(key);
   if (kind === 'YesNo') return yesNoKey(key, prompt.kind.YesNo.choices);
   return textKey(key, (text) => answer({ Text: text }), false);
 }
@@ -259,16 +259,6 @@ function yesNoKey(key, choices) {
   if (!choices) return answer({ YesNo: key }); // any key answers, its case kept
   const c = /[A-Z]/.test(choices) ? key : key.toLowerCase();
   return choices.includes(c) ? answer({ YesNo: c }) : undefined;
-}
-
-function positionKey(key) {
-  const before = `${state.cursor.x},${state.cursor.y}`;
-  const at = cursorKey(key);
-  if (at) return answer({ Position: at });
-  // C getpos: `autodescribe` puts the square's line where the question stood
-  const { x, y } = state.cursor;
-  if (`${x},${y}` !== before) state.message = state.session.farlook(x, y);
-  return undefined;
 }
 
 // A menu window (C wintty.c process_menu_window). The keys, the pages, the
@@ -296,7 +286,7 @@ function menuLine() {
 // The engine's step: go on, ask for a search text, or answer.
 function menuStep(step) {
   const p = state.pending;
-  if (step.step === 'done') return answer(step.answer);
+  if (step.step === 'done') return p.over ? cursorMenu(step.answer, { answer, openMenu }) : answer(step.answer);
   if (step.step === 'search') p.search = '';
   p.view = JSON.parse(p.menu.view());
   state.message = menuLine();

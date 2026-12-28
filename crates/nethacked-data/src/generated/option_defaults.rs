@@ -45,6 +45,8 @@ pub const WARNCOUNT: u8 = 6;
 pub const ACCESSIBLEMSG: bool = false;
 /// The default of the option `acoustics` (C `flags.acoustics`).
 pub const ACOUSTICS: bool = true;
+/// The default of the option `autodescribe` (C `iflags.autodescribe`).
+pub const AUTODESCRIBE: bool = true;
 /// The default of the option `autodig` (C `flags.autodig`).
 pub const AUTODIG: bool = false;
 /// The default of the option `autoopen` (C `flags.autoopen`).
@@ -129,6 +131,12 @@ pub const TRAVEL: bool = true;
 pub const VERBOSE: bool = true;
 /// The default of the option `whatis_coord`.
 pub const WHATIS_COORD: char = 'n';
+/// The default of the option `whatis_filter`.
+pub const WHATIS_FILTER: char = 'n';
+/// The default of the option `whatis_menu` (C `iflags.getloc_usemenu`).
+pub const WHATIS_MENU: bool = false;
+/// The default of the option `whatis_moveskip` (C `iflags.getloc_moveskip`).
+pub const WHATIS_MOVESKIP: bool = false;
 /// The default of the option `blind` (C `u.uroleplay.blind`).
 pub const BLIND: bool = false;
 /// The default of the option `deaf` (C `u.uroleplay.deaf`).
@@ -166,6 +174,7 @@ pub const TUTORIAL: bool = true;
 pub static OPTION_INFO: &[OptionInfo] = &[
     OptionInfo { name: "accessiblemsg", compound: false, section: "Advanced", description: "add location information to messages", negate_ok: true, start_only: false, min_match: 3, alias: "" },
     OptionInfo { name: "acoustics", compound: false, section: "Advanced", description: "can your character hear anything", negate_ok: true, start_only: false, min_match: 3, alias: "" },
+    OptionInfo { name: "autodescribe", compound: false, section: "Advanced", description: "describe terrain under cursor", negate_ok: true, start_only: false, min_match: 6, alias: "" },
     OptionInfo { name: "autodig", compound: false, section: "Behavior", description: "dig if moving and wielding a digging tool", negate_ok: true, start_only: false, min_match: 6, alias: "" },
     OptionInfo { name: "autoopen", compound: false, section: "Behavior", description: "walking into a door attempts to open it", negate_ok: true, start_only: false, min_match: 5, alias: "" },
     OptionInfo { name: "autopickup", compound: false, section: "Behavior", description: "automatically pick up objects", negate_ok: true, start_only: false, min_match: 10, alias: "" },
@@ -209,6 +218,9 @@ pub static OPTION_INFO: &[OptionInfo] = &[
     OptionInfo { name: "travel", compound: false, section: "Advanced", description: "enable traveling via mouse click", negate_ok: true, start_only: false, min_match: 6, alias: "" },
     OptionInfo { name: "verbose", compound: false, section: "Advanced", description: "", negate_ok: true, start_only: false, min_match: 4, alias: "" },
     OptionInfo { name: "whatis_coord", compound: true, section: "Advanced", description: "show coordinates when auto-describing cursor position", negate_ok: true, start_only: false, min_match: 8, alias: "" },
+    OptionInfo { name: "whatis_filter", compound: true, section: "Advanced", description: "filter coordinate locations when targeting next or previous", negate_ok: true, start_only: false, min_match: 8, alias: "" },
+    OptionInfo { name: "whatis_menu", compound: false, section: "Advanced", description: "show menu when getting a map location", negate_ok: true, start_only: false, min_match: 9, alias: "" },
+    OptionInfo { name: "whatis_moveskip", compound: false, section: "Advanced", description: "skip same glyph when getting map location", negate_ok: true, start_only: false, min_match: 9, alias: "" },
     OptionInfo { name: "blind", compound: false, section: "Advanced", description: "your character is permanently blind", negate_ok: true, start_only: true, min_match: 3, alias: "permablind" },
     OptionInfo { name: "deaf", compound: false, section: "Advanced", description: "your character is permanently deaf", negate_ok: true, start_only: true, min_match: 3, alias: "permadeaf" },
     OptionInfo { name: "nudist", compound: false, section: "Advanced", description: "start your character without armor", negate_ok: true, start_only: true, min_match: 3, alias: "" },
