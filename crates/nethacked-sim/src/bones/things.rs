@@ -51,6 +51,9 @@ impl SimulationWorld {
             let contents = self.arena.items_in_container(otmp);
             self.resetobjs_saving(&contents);
             if self.arena.items[otmp].obj.in_use {
+                // a bag of holding that was blowing up takes what it still
+                // holds with it
+                self.delete_contents(otmp);
                 self.obj_extract_self(otmp);
                 self.dealloc_obj(otmp);
                 continue;
@@ -69,6 +72,9 @@ impl SimulationWorld {
             let contents = self.arena.items_in_container(otmp);
             self.resetobjs_restoring(&contents);
             if self.arena.items[otmp].obj.in_use {
+                // a bag of holding that was blowing up takes what it still
+                // holds with it
+                self.delete_contents(otmp);
                 self.obj_extract_self(otmp);
                 self.dealloc_obj(otmp);
                 continue;

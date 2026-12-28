@@ -44,7 +44,11 @@ impl SimulationWorld {
             return MTrap::NotCaught;
         }
         self.domagictrap(events);
-        self.steedintrap(trap, None, events);
+        // the flash of fire may have melted the ice under the trap, and she is
+        // elsewhere then
+        if self.hero_coord() == trap {
+            self.steedintrap(trap, None, events);
+        }
         MTrap::NotCaught
     }
 

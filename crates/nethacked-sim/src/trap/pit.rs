@@ -173,7 +173,8 @@ impl SimulationWorld {
         if !fall.spiked {
             return false;
         }
-        if self.wearing_iron_shoes(self.player_id) {
+        // her shoes are no help to her steed
+        if self.usteed().is_none() && self.wearing_iron_shoes(self.player_id) {
             if let Some(uarmf) = self.which_armor(self.player_id, WornMask::W_ARMF) {
                 let shoes = self.yname2_observe(uarmf);
                 let line = Messages::shoes_protect_from_spikes(&shoes, self.locale);

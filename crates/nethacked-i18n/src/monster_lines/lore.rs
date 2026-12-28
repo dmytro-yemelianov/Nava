@@ -2,7 +2,7 @@
 //! `outrumor`, `outoracle`; files.c `read_tribute`). The rumors, the oracles
 //! and the passages themselves are C's data and English in every game.
 
-use crate::Locale;
+use crate::{Locale, Messages};
 
 /// How the Oracle tells a rumor (C `outrumor`, `BY_ORACLE`).
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -26,8 +26,11 @@ pub enum LoreLine<'a> {
         cost: i64,
         coin: &'a str,
     },
-    /// `outrumor`: the rumor follows.
-    TrueToHerWord(Telling),
+    /// `outrumor`: the rumor follows; the hero may be `deaf`.
+    TrueToHerWord {
+        how: Telling,
+        deaf: bool,
+    },
     /// `outoracle`: over an oracle, or the `special` one of a cheapskate.
     Intones {
         special: bool,
@@ -56,14 +59,15 @@ impl LoreLine<'_> {
                 };
                 format!("\"{asked}\" ({cost} {coin})")
             }
-            Self::TrueToHerWord(how) => {
+            Self::TrueToHerWord { how, deaf } => {
                 let how = match how {
                     Telling::Offhandedly => "offhandedly ",
                     Telling::Casually => "casually ",
                     Telling::Nonchalantly => "nonchalantly ",
                     Telling::Plainly => "",
                 };
-                format!("True to her word, the Oracle {how}says: ")
+                let says = Messages::says(deaf, Locale::En);
+                format!("True to her word, the Oracle {how}{says}: ")
             }
             Self::Intones { special: true } => {
                 "The Oracle scornfully takes all your gold and says:".into()
@@ -89,14 +93,15 @@ impl LoreLine<'_> {
                 };
                 format!("«{asked}» ({cost} {coin})")
             }
-            Self::TrueToHerWord(how) => {
+            Self::TrueToHerWord { how, deaf } => {
                 let how = match how {
                     Telling::Offhandedly => "мимохідь ",
                     Telling::Casually => "невимушено ",
                     Telling::Nonchalantly => "байдуже ",
                     Telling::Plainly => "",
                 };
-                format!("Вірна своєму слову, пророчиця {how}каже: ")
+                let says = Messages::says(deaf, Locale::Uk);
+                format!("Вірна своєму слову, пророчиця {how}{says}: ")
             }
             Self::Intones { special: true } => {
                 "Пророчиця зневажливо забирає все ваше золото й каже:".into()

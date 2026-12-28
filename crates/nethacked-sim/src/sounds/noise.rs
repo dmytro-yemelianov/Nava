@@ -4,6 +4,7 @@
 use nethacked_arena::ActorId;
 use nethacked_data::mondata::is_silent;
 use nethacked_data::role_tables::race_stats;
+use nethacked_data::shop_tables::WALLTALK;
 use nethacked_data::{MonsterDef, MonsterSound as Ms, MonsterSpeciesId as M};
 use nethacked_dungeon::Shown as Imagined;
 use nethacked_i18n::{AnimalNoise, Messages, MonDoes, MonSays};
@@ -38,6 +39,12 @@ impl SimulationWorld {
         }
         // shk_chat can handle nonverbal monsters
         if silent && !self.arena.actors[mon].mon.isshk {
+            let imagined = self.hallucination().then(|| self.walltalkmsg());
+            let who = self.monster_view(mon);
+            say(
+                events,
+                &Messages::silent_monster(&who, imagined, self.locale),
+            );
             return false;
         }
         let msound = self.chat_sound(mon);
@@ -50,6 +57,12 @@ impl SimulationWorld {
         };
         self.say_reply(mon, reply, events);
         true
+    }
+
+    /// C `walltalkmsg()`: which of its lines one who does not answer gets.
+    // C: sounds.c walltalkmsg
+    pub(super) fn walltalkmsg(&mut self) -> usize {
+        (self.rn2(10) as usize).min(WALLTALK.len() - 1)
     }
 
     /// `domonnoise`'s sound for the chat: her quest leader, in another form too, gives his

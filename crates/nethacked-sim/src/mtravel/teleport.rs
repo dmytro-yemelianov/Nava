@@ -272,7 +272,7 @@ impl SimulationWorld {
             self.make_angry_shk(mon, from, events);
         }
         let minvent = self.arena.items_carried_by(mon);
-        if minvent.is_empty() || self.costly_spot(to) {
+        if self.in_mklev || minvent.is_empty() || self.costly_spot(to) {
             return;
         }
         let shkp = self.find_objowner(minvent[0], from);

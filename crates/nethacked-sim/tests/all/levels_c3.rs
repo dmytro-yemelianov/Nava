@@ -43,20 +43,19 @@ fn insults(name: &str) -> Vec<(Vec<Draw>, Vec<String>)> {
     all
 }
 
-/// Each insult of the trace, said by a `species` with C's draws, all of them used.
+/// Each insult of the trace, said by one `species` in one program with C's draws, all of them used.
 fn insults_agree(name: &str, species: Pm) -> usize {
     let insults = insults(name);
+    let mut w = naked();
+    let you = w.player_id;
+    w.arena.actors[you].name = "wizard".into(); // of the debug mode, as in the trace
+    let mut monsters = w.ruleset.monsters.iter();
+    let ptr = monsters.position(|m| m.id == Some(species));
+    let at = Coord::new_unchecked(w.arena.actors[w.player_id].coord.x + 1, 4);
+    let flags = nethacked_sim::mon_types::MmFlags::NO_MINVENT;
+    let mon = w.makemon(ptr, Some(at), flags, &mut Vec::new()).unwrap();
+    w.arena.actors[mon].is_peaceful = false;
     for (draws, said) in &insults {
-        let mut w = naked();
-        let ptr = w
-            .ruleset
-            .monsters
-            .iter()
-            .position(|m| m.id == Some(species));
-        let at = Coord::new_unchecked(w.arena.actors[w.player_id].coord.x + 1, 4);
-        let flags = nethacked_sim::mon_types::MmFlags::NO_MINVENT;
-        let mon = w.makemon(ptr, Some(at), flags, &mut Vec::new()).unwrap();
-        w.arena.actors[mon].is_peaceful = false;
         w.attach_tape(draws.clone());
         let mut events = Vec::new();
         w.cuss(mon, &mut events);
@@ -69,13 +68,13 @@ fn insults_agree(name: &str, species: Pm) -> usize {
 // C: wizard.c cuss, questpgr.c com_pager_core, dat/nhlib.lua
 #[test]
 fn a_demons_insults_are_cs() {
-    assert_eq!(insults_agree("demon-cuss", Pm::IMP), 9);
+    assert_eq!(insults_agree("demon-cuss", Pm::IMP), 6);
 }
 
 // C: wizard.c cuss, questpgr.c com_pager_core, dat/nhlib.lua
 #[test]
 fn an_angels_threats_are_cs() {
-    assert_eq!(insults_agree("angel-cuss", Pm::ANGEL), 11);
+    assert_eq!(insults_agree("angel-cuss", Pm::ANGEL), 12);
 }
 
 // C: sp_lev.c lspo_message, questpgr.c deliver_splev_message

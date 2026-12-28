@@ -8,6 +8,7 @@ use super::entity::{Entity, Occupants};
 use crate::end::{EndHow, Killer};
 use crate::events::GameEvent;
 use crate::mdeath::{XKILL_GIVEMSG, XKILL_NOCORPSE, XKILL_NOMSG};
+use crate::mtravel::RLOC_NOMSG;
 use crate::world::{say, SimulationWorld};
 
 /// What the first half of `do_entity` leaves to do.
@@ -68,9 +69,10 @@ impl SimulationWorld {
         let Some(e) = occ.get(i).cloned() else {
             return;
         };
-        // if e_at() entity = worm tail
-        if relocates && occ.e_at(new).is_none() {
-            self.goes_to(&e, new);
+        // a tail segment can't be moved on its own: it stays, and what becomes
+        // of it here decides what happens to the worm
+        if relocates && occ.e_at(new).is_none() && !e.is_worm_tail() {
+            self.goes_to(&e, new, events);
             occ.moved(i, new);
         }
         self.arrives(occ, i, self.e_canseemon(&e), events);
@@ -201,11 +203,13 @@ impl SimulationWorld {
 
     /// `e` is at `to`; the hero does not look round yet.
     // C: part of dbridge.c do_entity (690-699)
-    fn goes_to(&mut self, e: &Entity, to: Coord) {
+    fn goes_to(&mut self, e: &Entity, to: Coord, events: &mut Vec<GameEvent>) {
         if self.is_u(e) {
             let view = self.viz_array();
             self.arena.actors[e.emon].coord = to;
             self.viz_array_stands(view);
+        } else if self.arena.actors[e.emon].mon.wormno != 0 {
+            self.rloc_to_core(e.emon, to, RLOC_NOMSG, events); // it brings the tail
         } else {
             self.place_monster(e.emon, to);
             self.update_monster_region(e.emon);

@@ -6,7 +6,6 @@ use nethacked_arena::MApType;
 use nethacked_data::generation::is_home_elemental;
 use nethacked_data::mondata::*;
 use nethacked_data::monsters::{golem_hp, MonsterSize, MonsterSound};
-use nethacked_data::roles::{race_stats, RaceId, RaceStats};
 use nethacked_data::ruleset::MonsterDef;
 use nethacked_data::{pmname, MonGender, MonsterSpeciesId as M, Prop};
 use nethacked_i18n::monnam::{monnam_cap, some_monnam_cap};
@@ -30,20 +29,6 @@ struct Before {
     hiding_under: bool,
     /// C `ustuckNam`.
     holder: String,
-}
-
-/// C `character_race(pmindex)`: the player race that `id` is.
-// C: role.c character_race
-fn character_race(id: M) -> Option<&'static RaceStats> {
-    let race = match id {
-        M::HUMAN => RaceId::Human,
-        M::ELF => RaceId::Elf,
-        M::DWARF => RaceId::Dwarf,
-        M::GNOME => RaceId::Gnome,
-        M::ORC => RaceId::Orc,
-        _ => return None,
-    };
-    Some(race_stats(race))
 }
 
 /// C `MZ_SMALL` and less, or a body that nothing holds.
@@ -97,8 +82,7 @@ impl SimulationWorld {
             self.make_stoned(0, Some(&line), 0, None, events);
         }
         self.hero.mtimedone = self.rn1(500, 500);
-        self.hero.umonnum = mndx;
-        self.set_uasmon(events);
+        let form = self.install_form(mndx, events);
         let mdat = &rules.monsters[mndx];
         self.form_strength(mdat);
         self.form_cures(mdat, events);
@@ -108,11 +92,27 @@ impl SimulationWorld {
         }
         self.break_armor(mdat, events);
         self.drop_weapon(true, events);
+        if self.marks.uasmon_generation != form {
+            return 1;
+        }
         self.find_ac(); // (repeated below)
         if self.ending.game.is_none() {
-            self.settle_in_form(mdat, before, events);
+            self.settle_in_form(mdat, before, form, events);
         }
         1
+    }
+
+    /// `polymon`: the hero is `mndx` from here on, and shines as it does. The
+    /// serial of the form: when it is another, a change inside this one has
+    /// done the rest.
+    // C: polyself.c uasmon_light, part of polymon
+    fn install_form(&mut self, mndx: Mndx, events: &mut Vec<GameEvent>) -> u32 {
+        let light = |w: &Self| w.youmonst_data().map_or(0, emits_light);
+        let old_light = light(self);
+        self.hero.umonnum = mndx;
+        self.set_uasmon(events);
+        self.vision.full_recalc |= light(self) != old_light;
+        self.marks.uasmon_generation
     }
 
     /// C `pmname(ptr, flags.female ? FEMALE : MALE)`.
@@ -264,10 +264,28 @@ impl SimulationWorld {
         }
     }
 
-    /// The rest of `polymon`: the place, the holds and the traps of the hero
-    /// in her new form.
+    /// `polymon`: the hero knows the eggs of a form that lays them.
     // C: part of polyself.c polymon
-    fn settle_in_form(&mut self, mdat: &MonsterDef, was: Before, events: &mut Vec<GameEvent>) {
+    fn knows_own_eggs(&mut self) {
+        // you now know what an egg of your type looks like
+        let mnum = self.hero.umonnum;
+        self.learn_egg_type(mnum);
+        // make queen bees recognize killer bee eggs
+        let laid = self.egg_type_from_parent(mnum as i32, true);
+        self.learn_egg_type(laid as usize);
+    }
+
+    /// The rest of `polymon`: the place, the holds and the traps of the hero
+    /// in her new form, until she has another than the one of serial `form`.
+    // C: part of polyself.c polymon
+    fn settle_in_form(
+        &mut self,
+        mdat: &MonsterDef,
+        was: Before,
+        form: u32,
+        events: &mut Vec<GameEvent>,
+    ) {
+        let over = |w: &Self| w.marks.uasmon_generation != form || w.ending.game.is_some();
         // don't auto-hide when not already hiding-under
         if was.hiding_under {
             self.hideunder(self.player_id, events);
@@ -282,16 +300,14 @@ impl SimulationWorld {
             self.make_blinded(0, true, events); // remove blindness
         }
         if lays_eggs(mdat) {
-            // you now know what an egg of your type looks like
-            let mnum = self.hero.umonnum;
-            self.learn_egg_type(mnum);
-            // make queen bees recognize killer bee eggs
-            let laid = self.egg_type_from_parent(mnum as i32, true);
-            self.learn_egg_type(laid as usize);
+            self.knows_own_eggs();
         }
         let expelled = self.form_changes_hold(mdat, was, events);
+        if over(self) {
+            return;
+        }
         self.form_on_steed(events);
-        if self.ending.game.is_some() {
+        if over(self) {
             return;
         }
         self.find_ac();
@@ -303,7 +319,7 @@ impl SimulationWorld {
         if (sinks || (self.plight.uinwater && !self.swimming())) && !expelled {
             self.spoteffects_here(true, events);
         }
-        if self.ending.game.is_some() {
+        if over(self) {
             return;
         }
         self.form_leaves_trap(mdat, events);
@@ -312,6 +328,9 @@ impl SimulationWorld {
         self.see_monsters(events);
         self.encumber_msg(events);
         self.retouch_equipment(2, events);
+        if over(self) {
+            return;
+        }
         if self.worn.uarmg.is_none() {
             self.selftouch(SelfTouch::NoLongerResistant, events);
         }
@@ -442,40 +461,6 @@ impl SimulationWorld {
         }
         if lays {
             say(events, &Messages::use_the_command("sit", egg, self.locale));
-        }
-    }
-
-    /// C `uasmon_maxStr()`: the most strength the hero's form has. A form of
-    /// a player race is held to that race's.
-    // C: polyself.c uasmon_maxStr
-    #[allow(non_snake_case)]
-    pub(crate) fn uasmon_maxStr(&self) -> i32 {
-        let Some((ptr, id)) = self.youmonst_data().and_then(|d| Some((d, d.id?))) else {
-            return 18; // a test's hero of no role has no species
-        };
-        let mndx = if is_orc(ptr) {
-            if [M::URUK_HAI, M::ORC_CAPTAIN].contains(&id) {
-                id
-            } else {
-                M::ORC
-            }
-        } else if is_elf(ptr) {
-            M::ELF
-        } else if is_dwarf(ptr) {
-            M::DWARF
-        } else if is_gnome(ptr) {
-            M::GNOME
-        } else {
-            id
-        };
-        // ettins, titans and minotaurs don't pass the is_giant() test; giant
-        // mummies and giant zombies do but we throttle those
-        let live_giant = is_giant(ptr) && !is_undead(ptr);
-        match character_race(mndx) {
-            Some(race) => race.attr_max[Attr::Str as usize],
-            None if !strongmonst(ptr) => 18,
-            None if live_giant => 119, // STR19(19)
-            None => 118,               // STR18(100)
         }
     }
 }

@@ -1,5 +1,7 @@
 //! The hero in lava (C trap.c `lava_effects`, `sink_into_lava`), card W1.
 
+use std::collections::VecDeque;
+
 use nethacked_arena::ItemId;
 use nethacked_data::mondata::likes_lava;
 use nethacked_data::props::intrinsic::TIMEOUT;
@@ -39,12 +41,12 @@ impl SimulationWorld {
         let survives = resists || (self.wwalking() && dmg < self.uhp().0);
         // flagged before any message
         let protected = if survives {
-            None
+            Vec::new()
         } else {
             self.lava_dooms_pack()
         };
         let mut burnt = Burnt::default();
-        self.lava_burns_boots(protected, &mut burnt, events);
+        self.lava_burns_boots(&protected, &mut burnt, events);
         if !resists {
             if self.wwalking() {
                 self.hliquid_line(LiquidLine::LavaBurnsYou, "lava", events);
@@ -59,7 +61,7 @@ impl SimulationWorld {
                 let line = Messages::you_fall_into(false, what, false, self.locale);
                 say(events, &line);
             }
-            self.lava_burns_pack(protected, burnt, events);
+            self.lava_burns_pack(&protected, burnt, events);
             return self.burns_in_lava(dmg, events);
         }
         let stuck = self.plight.utrap != 0 && self.plight.utraptype == UTrapType::Lava;
@@ -69,15 +71,16 @@ impl SimulationWorld {
         self.burn_stuff(dmg, events)
     }
 
-    /// `lava_effects`: what is to burn is `in_use`. The one item that is so
-    /// already, which `remove_worn_item` takes off, its caller keeps.
+    /// `lava_effects`: what is to burn is `in_use`. The items that are so
+    /// already, four at most, their callers keep: what `remove_worn_item`
+    /// takes off, the scroll being read and the boots it destroys.
     // C: part of trap.c lava_effects
-    fn lava_dooms_pack(&mut self) -> Option<ItemId> {
-        let mut protected = None;
+    fn lava_dooms_pack(&mut self) -> Vec<ItemId> {
+        let mut protected = Vec::new();
         for obj in self.invent() {
             if self.arena.items[obj].obj.in_use {
-                if protected.is_none() {
-                    protected = Some(obj);
+                if protected.len() < 4 {
+                    protected.push(obj);
                     self.arena.items[obj].obj.in_use = false;
                 }
             } else if self.lava_burns(obj) {
@@ -110,7 +113,7 @@ impl SimulationWorld {
     // C: trap.c lava_effects
     fn lava_burns_boots(
         &mut self,
-        protected: Option<ItemId>,
+        protected: &[ItemId],
         burnt: &mut Burnt,
         events: &mut Vec<GameEvent>,
     ) {
@@ -121,7 +124,7 @@ impl SimulationWorld {
         if self.arena.items[boots].obj.in_use || organic {
             self.bursts(boots, burnt, events);
             self.boots_off_in(true, events);
-            if Some(boots) != protected {
+            if !protected.contains(&boots) {
                 self.useup(boots);
             }
             burnt.count += 1;
@@ -137,17 +140,19 @@ impl SimulationWorld {
     }
 
     /// `lava_effects`: the doomed things of the pack burn; only a hero who
-    /// will live is told.
+    /// will live is told. Life-saving on the way may use up the next one: then
+    /// it starts over, with what burned gone.
     // C: trap.c lava_effects
     fn lava_burns_pack(
         &mut self,
-        protected: Option<ItemId>,
+        protected: &[ItemId],
         mut burnt: Burnt,
         events: &mut Vec<GameEvent>,
     ) {
         let told = self.lifesaved() || self.discover() || self.wizard();
-        for obj in self.invent() {
-            if Some(obj) == protected {
+        let mut pack = VecDeque::from(self.invent());
+        while let Some(obj) = pack.pop_front() {
+            if protected.contains(&obj) {
                 // skipped; the caller expects to retain access
                 self.arena.items[obj].obj.in_use = true;
             } else if self.otyp(obj) == Some(K::SPE_BOOK_OF_THE_DEAD) {
@@ -165,6 +170,12 @@ impl SimulationWorld {
                 }
                 self.useupall(obj);
                 burnt.count += 1;
+                let left = self.invent();
+                if pack.front().is_some_and(|next| !left.contains(next)) {
+                    pack = left.into();
+                } else {
+                    pack.retain(|obj| left.contains(obj));
+                }
             }
         }
         if told && burnt.count > burnt.told {

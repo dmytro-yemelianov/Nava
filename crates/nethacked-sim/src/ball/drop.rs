@@ -52,17 +52,10 @@ impl SimulationWorld {
             self.fill_pit(old, events);
         }
         self.plight.set_u0(old);
-        let trap = self.level.traps.get(&at).map(|t| t.trap_type);
-        let falls_in = self.is_pool(at) || trap.is_some_and(|t| is_pit(t) || is_hole(t));
-        let free = !self.levitation() && self.m_at(at).is_none() && self.plight.utrap == 0;
-        let to = match free && falls_in {
-            true => at,
-            false => Coord::new_unchecked(
-                (at.x as isize - dir.0) as usize,
-                (at.y as isize - dir.1) as usize,
-            ),
-        };
-        self.u_on_newpos(to);
+        let to = self.dragged_to(at, dir, events).unwrap_or(old);
+        if to != old {
+            self.u_on_newpos(to);
+        }
         self.vision.full_recalc = true; // hero has moved, recalc vision later
         if self.blind() {
             self.drop_chain_glyph();
@@ -81,6 +74,31 @@ impl SimulationWorld {
         if to != old {
             self.spoteffects_here(true, events);
         }
+    }
+
+    /// `drop_ball`: where the ball drags her, unless a region holds her: into the trap or the
+    /// water it lies in, or else to the square behind it.
+    // C: part of ball.c drop_ball
+    fn dragged_to(
+        &mut self,
+        at: Coord,
+        dir: (isize, isize),
+        events: &mut Vec<GameEvent>,
+    ) -> Option<Coord> {
+        let trap = self.level.traps.get(&at).map(|t| t.trap_type);
+        let falls_in = self.is_pool(at) || trap.is_some_and(|t| is_pit(t) || is_hole(t));
+        let free = !self.levitation() && self.m_at(at).is_none() && self.plight.utrap == 0;
+        let behind = Coord::new_unchecked(
+            (at.x as isize - dir.0) as usize,
+            (at.y as isize - dir.1) as usize,
+        );
+        if free && falls_in && self.in_out_region(at, events) {
+            return Some(at);
+        }
+        if self.in_out_region(behind, events) {
+            return Some(behind);
+        }
+        None
     }
 
     /// `bhit`'s limit of a thrown iron ball's flight at `shot.bhitpos`, so

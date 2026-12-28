@@ -4,15 +4,30 @@ use nethacked_arena::ActorRecord;
 use nethacked_core::energy::NORMAL_SPEED;
 use nethacked_data::mondata::*;
 use nethacked_data::props::intrinsic::{FROMFORM, FROMRACE};
-use nethacked_data::roles::race_stats;
+use nethacked_data::roles::{race_stats, RaceId, RaceStats};
 use nethacked_data::ruleset::MonsterDef;
 use nethacked_data::{MonsterSpeciesId as M, Prop};
 use nethacked_types::{AttackType, DamageType as D, MResist};
 
+use crate::attributes::Attr;
 use crate::engulf::attacktype_fordmg;
 use crate::events::GameEvent;
 use crate::monmove::resist::dmgtype;
 use crate::world::SimulationWorld;
+
+/// C `character_race(pmindex)`: the player race that `id` is.
+// C: role.c character_race
+fn character_race(id: M) -> Option<&'static RaceStats> {
+    let race = match id {
+        M::HUMAN => RaceId::Human,
+        M::ELF => RaceId::Elf,
+        M::DWARF => RaceId::Dwarf,
+        M::GNOME => RaceId::Gnome,
+        M::ORC => RaceId::Orc,
+        _ => return None,
+    };
+    Some(race_stats(race))
+}
 
 /// C's `PROPSET(prop, on)` rows that ask only the form's species.
 // C: part of polyself.c set_uasmon
@@ -96,7 +111,8 @@ impl SimulationWorld {
         self.propset(Prop::Infravision, sees_heat);
         self.float_vs_flight(); // maybe toggle (BFlying & I_SPECIAL)
         self.polysense();
-        // having just done what it is meant to trigger
+        self.marks.uasmon_generation += 1; // note_uasmon_install
+                                           // having just done what it is meant to trigger
         self.attack.were_changes = 0;
     }
 
@@ -207,5 +223,39 @@ impl SimulationWorld {
         by_artifact
             || (self.warned_polyd() && (is_human(ptr) || is_elf(ptr)))
             || self.warned_species().is_some_and(|s| ptr.id == Some(s))
+    }
+
+    /// C `uasmon_maxStr()`: the most strength the hero's form has. A form of
+    /// a player race is held to that race's.
+    // C: polyself.c uasmon_maxStr
+    #[allow(non_snake_case)]
+    pub(crate) fn uasmon_maxStr(&self) -> i32 {
+        let Some((ptr, id)) = self.youmonst_data().and_then(|d| Some((d, d.id?))) else {
+            return 18; // a test's hero of no role has no species
+        };
+        let mndx = if is_orc(ptr) {
+            if [M::URUK_HAI, M::ORC_CAPTAIN].contains(&id) {
+                id
+            } else {
+                M::ORC
+            }
+        } else if is_elf(ptr) {
+            M::ELF
+        } else if is_dwarf(ptr) {
+            M::DWARF
+        } else if is_gnome(ptr) {
+            M::GNOME
+        } else {
+            id
+        };
+        // ettins, titans and minotaurs don't pass the is_giant() test; giant
+        // mummies and giant zombies do but we throttle those
+        let live_giant = is_giant(ptr) && !is_undead(ptr);
+        match character_race(mndx) {
+            Some(race) => race.attr_max[Attr::Str as usize],
+            None if !strongmonst(ptr) => 18,
+            None if live_giant => 119, // STR19(19)
+            None => 118,               // STR18(100)
+        }
     }
 }

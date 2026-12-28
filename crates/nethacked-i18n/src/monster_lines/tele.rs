@@ -335,6 +335,14 @@ impl Messages {
         }
     }
 
+    /// C `domagicportal` (teleport.c): the portal leads nowhere.
+    pub fn nostalgic(locale: Locale) -> &'static str {
+        match locale {
+            Locale::En => "You feel nostalgic for the Great Smoky Mountains.",
+            Locale::Uk => "Вас огортає туга за Великими Димчастими горами.",
+        }
+    }
+
     /// C `domagicportal` (teleport.c): `stunmsg`, `more` if she is
     /// stunned already.
     pub fn portal_dizziness(more: bool, locale: Locale) -> &'static str {

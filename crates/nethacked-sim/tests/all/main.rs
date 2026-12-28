@@ -92,6 +92,7 @@ mod hero_attribute_damage_tests;
 mod hero_attribute_hit_tests;
 mod hero_capacity_tests;
 mod hero_marks_tests;
+mod hero_of_501_tests;
 mod hero_weapon_damage_tests;
 mod hunger_tests;
 mod ice_box_tests;

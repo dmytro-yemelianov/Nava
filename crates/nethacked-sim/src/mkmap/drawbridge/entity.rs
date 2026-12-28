@@ -85,6 +85,11 @@ impl Entity {
         self.edata.as_ref().is_some_and(test)
     }
 
+    /// C `etmp->edata == &mons[PM_LONG_WORM_TAIL]`.
+    pub(super) fn is_worm_tail(&self) -> bool {
+        self.is(|d| d.id == Some(MonsterSpeciesId::LONG_WORM_TAIL))
+    }
+
     /// C `is_flyer(etmp->edata) || is_floater(etmp->edata)`.
     pub(super) fn is_aloft(&self) -> bool {
         self.is(is_flyer) || self.is(is_floater)
